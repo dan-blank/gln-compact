@@ -169,9 +169,6 @@ theorem normCharacter_mem_deRham : (fun g => (normCharacter Ω ℓ g : ℚ_[ℓ]
 theorem const_mem_weights (c : ℚ_[ℓ]) : (fun _ => c) ∈ weights ℓ Ω w := mem_weights.2
   ⟨Subalgebra.algebraMap_mem _ c, Subalgebra.mul_mem _ (pow_mem normCharacter_mem_deRham w) (Subalgebra.algebraMap_mem _ c)⟩
 
-theorem normCharacter_mem_weights : (fun g => (normCharacter Ω ℓ g : ℚ_[ℓ]) ^ w) ∈ weights ℓ Ω w := by
-  simpa only [mul_one] using dual_mem_weights (const_mem_weights (Ω := Ω) (w := w) (1 : ℚ_[ℓ]))
-
 theorem weights_mono : Monotone (weights ℓ Ω) := monotone_nat_of_le_succ fun _ f h =>
   mul_one f ▸ mul_mem_weights h (const_mem_weights 1)
 

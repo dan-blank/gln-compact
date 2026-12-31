@@ -12,9 +12,6 @@ variable {Λ : DepthSpace} {E F P : Bundle Λ} {δ : Λ} {y u u' : RealFiltratio
 def approximant (δ : Λ) (x : RealFiltration E.Sub) : RealFiltration E.Sub :=
   ‖δ‖₊⁻¹ • barycentre {()} (fun _ => δ) fun _ => x
 
-theorem CongruentMod.approximant_eq {x : RealFiltration E.Sub} (h : CongruentMod δ x y) :
-    approximant δ x = approximant δ y := by rw [approximant, barycentre_congr fun _ _ => h, approximant]
-
 variable [E.IsNeutral] [F.IsNeutral] [P.IsNeutral]
 
 section
@@ -79,9 +76,6 @@ theorem dist_approximant_le_of_near (hy : HtLE y h) : dist (approximant δ x) x 
   linarith [dist_triangle4 (approximant δ x) (approximant δ y) y x, dist_approximant_le hδ x y, dist_comm x y,
     dist_approximant_self_le hδ hy]
 
-theorem splits_approximant (opposite : IsOpposite u u') (hu : HtLE u 0) (hu' : HtLE u' 0) (hy : Splits u u' y) :
-    Splits u u' (approximant δ y) := (splits_barycentre (apart_unit hδ) _ opposite hu hu' fun _ _ => hy).smul _
-
 theorem approximant_mono : Monotone (approximant (E := E) δ) := fun _ _ le =>
   smul_le_smul_of_le _ (barycentre_mono (apart_unit hδ) fun _ _ => le)
 
@@ -101,84 +95,6 @@ theorem approximant_sum (t : Tensor E F P) (y : RealFiltration F.Sub) :
 
 variable {G : Ground Λ} {ι : Type*} [Countable ι]
 
-theorem filtOn_approximant {s : Set ι} {x : RealFiltration G.Sub} (hx : G.FiltOn s x) : G.FiltOn s (approximant δ x) :=
-  (filtOn_barycentre (apart_unit hδ) fun _ _ => hx).smul _
-
-theorem approximant_copySum (s : Finset ι) (x : ι → RealFiltration G.Sub) :
-    approximant δ (G.copySum s x) = G.copySum s fun i => approximant δ (x i) :=
-  (congrArg _ (barycentre_copySum (apart_unit hδ) s fun i _ => x i)).trans (G.smul_copySum ..)
-
-theorem approximant_stable (s : Finset ι) (x : ι → RealFiltration G.Sub) {z : RealFiltration G.Sub} (hz : HtLE z h) :
-    (∃ k : ι → ℝ, (∀ i, HtLE (approximant δ (x i)) (k i)) ∧
-      ∑ i ∈ s, k i ≤ h + size δ * dist z (G.copySum s x) ^ 2 / 2) ∧
-    √(∑ i ∈ s, dist (approximant δ (x i)) (x i) ^ 2) ≤ 2 * dist z (G.copySum s x) + √(2 * h / size δ) := by
-  refine ⟨⟨_, fun i => htLE_approximant hδ (x i), le_trans (le_of_eq ?_) (norm_sq_sub_approximant_le hδ _ hz)⟩, ?_⟩
-  · simp only [approximant_copySum hδ, ← inner_self, G.inner_copySum', mean_approximant hδ, ← Finset.sum_div,
-      ← Finset.mul_sum, Finset.sum_sub_distrib]
-    ring
-  · rw [← G.dist_copySum_sq fun i _ => mean_approximant hδ (x i), Real.sqrt_sq dist_nonneg, ← approximant_copySum hδ]
-    exact dist_approximant_le_of_near hδ _ hz
-
 end
-
-theorem tendsto_approximant {ι : Type*} {l : Filter ι} {δ : ι → Λ} (pos : ∀ᶠ i in l, 0 < δ i)
-    (large : Tendsto (fun i => size (δ i)) l atTop) (x : RealFiltration E.Sub) :
-    Tendsto (fun i => approximant (δ i) x) l (𝓝 x) := by
-  refine Metric.tendsto_nhds.2 fun ε hε => ?_
-  obtain ⟨y, ⟨h, hy⟩, near⟩ := (dense_htLE E).exists_dist_lt x (ε := ε / 3) (by positivity)
-  filter_upwards [pos, (large.const_div_atTop (2 * h)).sqrt.eventually_lt_const (u := ε / 3) (by simpa)] with i hδ lt
-  linarith [dist_approximant_le_of_near hδ x hy, dist_comm x y]
-
-variable (Λ) in
-theorem Pairing.exists_large_depths : ∃ δ : ℕ → Λ, (∀ n, 0 < δ n) ∧ Tendsto (fun n => size (δ n)) atTop atTop := by
-  choose δ nonneg eq using fun n : ℕ => exists_size_eq Λ n.cast_add_one_pos.le
-  exact ⟨δ, fun n => Depth.pos_of_size_pos (nonneg n) (eq n ▸ n.cast_add_one_pos),
-    by simpa only [eq] using tendsto_atTop_add_const_right _ (1 : ℝ) tendsto_natCast_atTop_atTop⟩
-
-theorem htLE_iff_approximant : HtLE y h ↔ ∀ δ : Λ, 0 < δ → size δ * (‖y‖ ^ 2 - ‖approximant δ y‖ ^ 2) / 2 ≤ h := by
-  refine ⟨fun hy δ hδ => by simpa using norm_sq_sub_approximant_le hδ y hy, fun le => ?_⟩
-  obtain ⟨δ, pos, large⟩ := Pairing.exists_large_depths Λ
-  exact .of_tendsto (tendsto_approximant (.of_forall pos) large y) tendsto_const_nhds
-    (.of_forall fun n => (htLE_approximant (pos n) y).mono (le _ (pos n)))
-
-theorem Tensor.height_sum_eq (t : Tensor E F P) (hE : E.dim = 1) (hF : F.dim = 1) (x : RealFiltration E.Sub)
-    (y : RealFiltration F.Sub) : height (t.sum x y) = height x + height y := by
-  refine le_antisymm ?_ ?_
-  · by_cases top : height x + height y = ⊤
-    · simp [top]
-    obtain ⟨hx, hy⟩ := ENNReal.add_ne_top.1 top
-    have := (t.htLE_sum (htLE_toReal hx) (htLE_toReal hy)).le
-    rwa [hE, hF, one_mul, one_mul, ← ENNReal.toReal_add hx hy, ENNReal.ofReal_toReal top] at this
-  by_cases top : height (t.sum x y) = ⊤
-  · simp [top]
-  obtain ⟨δ, pos, large⟩ := Pairing.exists_large_depths Λ
-  have closed : IsClosed {p : RealFiltration E.Sub × RealFiltration F.Sub | height p.1 + height p.2 ≤ height (t.sum x y)} :=
-    ((lowerSemicontinuous_height.comp continuous_fst).add (lowerSemicontinuous_height.comp continuous_snd)).isClosed_preimage _
-  refine closed.mem_of_tendsto ((tendsto_approximant (.of_forall pos) large x).prodMk_nhds
-    (tendsto_approximant (.of_forall pos) large y)) (.of_forall fun n => ?_)
-  have hx := htLE_approximant (pos n) x
-  have hy := htLE_approximant (pos n) y
-  have := htLE_iff_approximant.1 (htLE_toReal top) _ (pos n)
-  simp only [approximant_sum (pos n), t.norm_sum_sq, mean_approximant (pos n), hE, hF] at this
-  refine (add_le_add hx.le hy.le).trans ?_
-  rw [← ENNReal.ofReal_add hx.nonneg hy.nonneg]
-  exact ENNReal.ofReal_le_of_le_toReal (by linarith)
-
-namespace Ground
-
-variable {G : Ground Λ} {ι : Type*} [Countable ι]
-
-theorem FiltOn.height_coneAdd {s : Set ι} {x y : RealFiltration G.Sub} (hx : G.FiltOn s x) (hy : G.FiltOn sᶜ y) :
-    height (x ∔ y) = height x + height y := by rw [← hx.sum hy, Tensor.height_sum_eq _ G.dim_eq G.dim_eq]
-
-theorem height_copySum (s : Finset ι) (x : ι → RealFiltration G.Sub) :
-    height (G.copySum s x) = ∑ i ∈ s, height (x i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s hi ih =>
-    rw [G.copySum_cons, (G.filtOn_copy_self i _).height_coneAdd (G.filtOn_copySum_compl hi _), ih,
-      Embedding.height_filt, Finset.sum_cons]
-
-end Ground
 
 end FontaineMazurTheory

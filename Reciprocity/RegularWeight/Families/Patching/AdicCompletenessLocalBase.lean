@@ -132,27 +132,6 @@ def LocalDataAtP.IwahoriUnitSubgroup : Subgroup (Matrix.GeneralLinearGroup (Fin 
 theorem LocalDataAtP.mem_iwahoriUnitSubgroup_iff (u : Matrix.GeneralLinearGroup (Fin L.m) L.Op) :
     u ∈ L.IwahoriUnitSubgroup ↔ (u : L.IntegralMatrix₂) ∈ L.IwahoriSet₂ := Iff.rfl
 
-def LocalDataAtP.iwahoriToMonoidInclusion : L.IwahoriUnitSubgroup →* L.IwahoriTorusMonoid where
-  toFun k := ⟨((k : Matrix.GeneralLinearGroup (Fin L.m) L.Op) : L.IntegralMatrix₂), Submonoid.subset_closure (Or.inl k.2)⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-theorem LocalDataAtP.iwahoriToMonoidInclusion_val (k : L.IwahoriUnitSubgroup) :
-    ((L.iwahoriToMonoidInclusion k : L.IwahoriTorusMonoid) : L.IntegralMatrix₂) = ((k : Matrix.GeneralLinearGroup (Fin L.m) L.Op) : L.IntegralMatrix₂) := rfl
-
-theorem LocalDataAtP.cls_iwahoriToMonoidInclusion (k : L.IwahoriUnitSubgroup) : L.cls (L.iwahoriToMonoidInclusion k) = 1 :=
-  (Quot.sound ⟨_, k.2, 1, IwahoriGroupReduction.one_mem L, by
-    show ((k : Matrix.GeneralLinearGroup (Fin L.m) L.Op) : L.IntegralMatrix₂) = _ * 1 * 1
-    rw [mul_one, mul_one]⟩).symm
-
-abbrev LocalDataAtP.UniformizerLocalization : Type := Localization.Away L.ϖp
-
-def LocalDataAtP.eG : L.IwahoriTorusMonoid →* Matrix (Fin L.m) (Fin L.m) L.UniformizerLocalization :=
-  (RingHom.mapMatrix (m := Fin L.m) (algebraMap L.Op L.UniformizerLocalization)).toMonoidHom.comp L.IwahoriTorusMonoid.subtype
-
-theorem LocalDataAtP.eG_apply_eq_algebraMap (d : L.IwahoriTorusMonoid) (i j : Fin L.m) :
-    L.eG d i j = algebraMap L.Op L.UniformizerLocalization ((d : L.IntegralMatrix₂) i j) := rfl
-
 end
 end ChangeOfWeight
 end
@@ -198,27 +177,6 @@ end LoDf
 
 theorem LocalDataAtP.cls_eq_iff (δ δ' : L.IwahoriTorusMonoid) : L.cls δ = L.cls δ' ↔ L.DcR δ δ' :=
   ⟨fun h => (LoDf.doubleCosetRel_equivalence L).eqvGen_iff.1 (Quot.eqvGen_exact h), fun h => Quot.sound h⟩
-
-theorem LocalDataAtP.cls_eq_one_iff (k : L.IwahoriTorusMonoid) : L.cls k = 1 ↔ (k : L.IntegralMatrix₂) ∈ L.IwahoriSet₂ := by
-  rw [show (1 : L.IwahoriDoubleCoset₃) = L.cls 1 from rfl, LocalDataAtP.cls_eq_iff]
-  constructor
-  · rintro ⟨a, ha, b, hb, h⟩
-    have h1 : (1 : L.IntegralMatrix₂) = a * (k : L.IntegralMatrix₂) * b := h
-    have hk : (k : L.IntegralMatrix₂) = a⁻¹ * b⁻¹ := by
-      have := congrArg (fun x => a⁻¹ * x * b⁻¹) h1
-      simp only [mul_one] at this
-      rw [this, ← mul_assoc, ← mul_assoc, LoDf.inv_mul L ha, one_mul, mul_assoc,
-        LoDf.mul_inv L hb, mul_one]
-    rw [hk]
-    exact IwahoriGroupReduction.mul_mem L (LoDf.inv_mem_iwahoriSet L ha) (LoDf.inv_mem_iwahoriSet L hb)
-  · intro hk
-    refine ⟨(k : L.IntegralMatrix₂)⁻¹, LoDf.inv_mem_iwahoriSet L hk, 1, IwahoriGroupReduction.one_mem L, ?_⟩
-    show (1 : L.IntegralMatrix₂) = _
-    rw [mul_one, LoDf.inv_mul L hk]
-
-theorem LocalDataAtP.cls_mul_mul (k δ k' : L.IwahoriTorusMonoid) (hk : L.cls k = 1) (hk' : L.cls k' = 1) :
-    L.cls (k * δ * k') = L.cls δ :=
-  ((L.cls_eq_iff _ _).2 ⟨k, (L.cls_eq_one_iff k).1 hk, k', (L.cls_eq_one_iff k').1 hk', rfl⟩).symm
 
 end
 end ChangeOfWeight

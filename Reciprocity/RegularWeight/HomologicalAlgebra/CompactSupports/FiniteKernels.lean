@@ -258,9 +258,6 @@ theorem pmap_pointWithLine_mem_neg_thin {ε : ℝ} (hε : ε ≤ 1) {q : ℕ} {f
     obtain ⟨F, hF, hFs, hlam⟩ := lam_near X σ x hε hp
     exact eventually_eq_zero_of_lines_mem_finite X ρ hf σ x F hF hFs (fun z i => pointWithLine X σ (z i)) tendsto_id (eventually_forall_lamC_mem X σ x F hlam q)
 
-lemma pmap_pointWithLine_pmap_fst {q : ℕ} (c : AlexanderSpanierCochain₂ S X.D N q) :
-    pmap Λ (pointWithLine X) q (pmap Λ (fun _ (y : X.D × Y) => y.1) q c) = c := rfl
-
 lemma pmap_fst_pmap_pointWithLine {q : ℕ} (f : AlexanderSpanierCochain₂ S (X.D × Y) N q) :
     pmap Λ (fun _ (y : X.D × Y) => y.1) q (pmap Λ (pointWithLine X) q f) = pmap Λ (fun σ (y : X.D × Y) => pointWithLine X σ y.1) q f := rfl
 
@@ -494,13 +491,6 @@ abbrev tens (N M : Rep.{0} k Γ) : Rep.{0} k Γ := Rep.of (N.ρ.tprod M.ρ)
 def tensL {N N' : Rep.{0} k Γ} (f : N ⟶ N') (M : Rep.{0} k Γ) : tens N M ⟶ tens N' M :=
   Rep.ofHom ⟨TensorProduct.map f.hom.toLinearMap LinearMap.id, fun g => TensorProduct.ext' fun x y => by
     simp [Representation.tprod_apply, Rep.hom_comm_apply]⟩
-def tensorMapRight (N : Rep.{0} k Γ) {M M' : Rep.{0} k Γ} (f : M ⟶ M') : tens N M ⟶ tens N M' :=
-  Rep.ofHom ⟨TensorProduct.map LinearMap.id f.hom.toLinearMap, fun g => TensorProduct.ext' fun x y => by
-    simp [Representation.tprod_apply, Rep.hom_comm_apply]⟩
-theorem tensorMapLeft_tmul {N N' : Rep.{0} k Γ} (f : N ⟶ N') (M : Rep.{0} k Γ) (x : N) (y : M) :
-    (tensL f M).hom (x ⊗ₜ y) = f.hom x ⊗ₜ y := rfl
-theorem tensorMapRight_tmul (N : Rep.{0} k Γ) {M M' : Rep.{0} k Γ} (f : M ⟶ M') (x : N) (y : M) :
-    (tensorMapRight N f).hom (x ⊗ₜ y) = x ⊗ₜ f.hom y := rfl
 def piRho {J : Type} (N : J → Rep.{0} k Γ) : Representation k Γ (∀ j, N j) where
   toFun γ := LinearMap.pi fun j => (N j).ρ γ ∘ₗ LinearMap.proj j
   map_one' := by ext x j; simp
@@ -589,8 +579,6 @@ def freeIso (N : Rep.{0} k Γ) (α : Type) :
   whiskerLeftIso N (Rep.leftRegularTensorTrivialIsoFree k Γ α).symm ≪≫ whiskerLeftIso N (β_ _ _) ≪≫ (α_ _ _ _).symm
 theorem isZero_groupHomology_tensor_free (N : Rep.{0} k Γ) (α : Type) (n : ℕ) : Limits.IsZero (groupHomology (N ⊗ Rep.free k Γ α) (n + 1)) :=
   (IntegralDuality.TensorShortExact.acyc _ n).of_iso ((groupHomology.functor k Γ (n + 1)).mapIso (freeIso N α))
-theorem whiskerLeft_hom_tmul (N : Rep.{0} k Γ) {A B : Rep.{0} k Γ} (f : A ⟶ B) (x : N) (y : A) :
-    (N ◁ f).hom (x ⊗ₜ y) = x ⊗ₜ f.hom y := rfl
 theorem whiskerRight_hom_tmul {A B : Rep.{0} k Γ} (f : A ⟶ B) (N : Rep.{0} k Γ) (x : A) (y : N) :
     (f ▷ N).hom (x ⊗ₜ y) = f.hom x ⊗ₜ y := rfl
 theorem facts {X : ShortComplex (Rep.{0} k Γ)} (hX : X.ShortExact) : Function.Injective X.f.hom ∧
@@ -794,7 +782,6 @@ variable {k Γ : Type} [CommRing k] [Group Γ]
 def piTensorHomologyComparison {J : Type} (N : J → Rep.{0} k Γ) (M : Rep.{0} k Γ) (r : ℕ) :
     groupHomology (piRep N ⊗ M) r →ₗ[k] ∀ j, groupHomology (N j ⊗ M) r :=
   LinearMap.pi fun j => (groupHomology.map (MonoidHom.id Γ) (piProj N j ▷ M) r).hom
-theorem piTensorHomologyComparison_apply {J : Type} (N : J → Rep.{0} k Γ) (M : Rep.{0} k Γ) (r : ℕ) (x) : piTensorHomologyComparison N M r x = cmp N M r x := rfl
 abbrev phi {N N' : Rep.{0} k Γ} (p : N ⟶ N') (X : ShortComplex (Rep.{0} k Γ)) :
     IntegralDuality.TensorShortExact.tX N X ⟶ IntegralDuality.TensorShortExact.tX N' X :=
   X.mapNatTrans ((curriedTensor (Rep.{0} k Γ)).map p)

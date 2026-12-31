@@ -129,11 +129,6 @@ theorem deg_step_harderNarasimhan (Y : E.Lat) (a : ℝ) :
   obtain ⟨δ, h⟩ := Y.exists_boundedBy
   simpa [h.isBounded_harderNarasimhan.top _ le_rfl, RealFiltration.inner_indicator_top, deg_top] using (Y.deg_step_harderNarasimhan (-size δ)).symm
 
-theorem relVal_harderNarasimhan_le (Y Z : E.Lat) : relVal Y.hn Z.hn ≤ relVal Y Z := by
-  refine (relVal_mono le_rfl (harderNarasimhan_mono (inf_le_right : Y ⊓ Z ≤ Z))).trans_eq ?_
-  rw [relVal_of_ge (harderNarasimhan_mono inf_le_left)]
-  simp only [RealFiltration.val_eq_mean, mean_harderNarasimhan, relVal]
-
 end Bundle.Lat
 
 variable [F.IsNeutral]

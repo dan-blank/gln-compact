@@ -223,9 +223,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace FramedDeformation.AtNAut
 
-theorem mem_integerRing_sup {l : ℕ} [Fact l.Prime] (E E' : Cf l) {x : Ql l} (h : x ∈ OE E') : x ∈ OE (E ⊔ E') :=
-  LocalLiftingRing.mem_coefficientRing_iff.2 ⟨(le_sup_right : E' ≤ E ⊔ E') (LocalLiftingRing.mem_coefficientRing_iff.1 h).1, (LocalLiftingRing.mem_coefficientRing_iff.1 h).2⟩
-
 theorem one_apply_mem_integerRing {l : ℕ} [Fact l.Prime] (E : Cf l) {ι : Type} [DecidableEq ι] (i j : ι) :
     (1 : Matrix ι ι (Ql l)) i j ∈ OE E := by
   by_cases h : i = j

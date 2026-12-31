@@ -104,8 +104,6 @@ theorem v_assoc (hv : IsNormalisedAddValuation v l) {x y : 𝒪} (hx : x ≠ 0) 
   have hy : y ≠ 0 := fun h0 => hx (h.eq_zero_iff.2 h0)
   exact le_antisymm ((hv.dvd x y hx hy).1 h.dvd) ((hv.dvd y x hy hx).1 h.symm.dvd)
 
-theorem v_mul (hv : IsNormalisedAddValuation v l) {x y : 𝒪} (hx : x ≠ 0) (hy : y ≠ 0) : v (x * y) = v x + v y := hv.mul x y hx hy
-
 theorem v_pow (hv : IsNormalisedAddValuation v l) (hl : (l : 𝒪) ≠ 0) (k : ℕ) : v ((l : 𝒪) ^ k) = k := by
   induction k with
   | zero => rw [pow_zero, v_one hv]; simp

@@ -451,9 +451,6 @@ theorem ov : w₁ X X' J ≫ X'.toXL₀.f = w₂ X X' J ≫ X.toXL₀.f := by
   simp only [XL₀.f]
   rw [← Category.assoc, ← m₁, Category.assoc, J.ov, ← Category.assoc, m₂, Category.assoc]
 
-abbrev pm : pullback X'.toXL₀.f X.toXL₀.f ⟶ pullback c.cx.S.f c.cx.S.f :=
-  pullback.map _ _ _ _ X'.π X.π (𝟙 _) (by simp [XL₀.f]) (by simp [XL₀.f])
-
 theorem sq_gen {Cj Sx Xc Xc' O : Scheme} (c₁ c₂ : Cj ⟶ Sx) (π : Xc ⟶ Sx) (π' : Xc' ⟶ Sx) (f : Sx ⟶ O)
     (ov : c₁ ≫ f = c₂ ≫ f) (ov' : (pullback.snd (pullback.fst c₂ π ≫ c₁) π') ≫ π' ≫ f =
       (pullback.fst (pullback.fst c₂ π ≫ c₁) π' ≫ pullback.snd c₂ π) ≫ π ≫ f) :

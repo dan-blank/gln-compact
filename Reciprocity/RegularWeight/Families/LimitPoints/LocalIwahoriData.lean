@@ -115,8 +115,6 @@ def ldC : EichlerShimuraIwahori.IwahoriHeckeStatements.DiscretelyValuedFieldData
       have := SymplecticTransfer.norm_add_lt_of_lt_local (norm_sub_rev (κa v x) a ▸ h'') hxr
       rwa [sub_add_sub_cancel] at this
 
-theorem localData_residueCard_eq_absNorm : (ldC hl v).q = Ideal.absNorm (pa v).asIdeal := rfl
-
 theorem mem_iwahoriSubgroup₂ {m : ℕ} (g : GL (Fin m) (LA.K v)) :
     g ∈ EichlerShimuraIwahori.IwahoriHeckeStatements.iwahoriSubgroup (ldC hl v) m ↔ ChangeOfWeight.LocalMatrixDictionary.IsIwahoriElement (LA.Ov v) ((LA.ϖ v : (LA.K v)ˣ) : LA.K v) g := by
   constructor
@@ -206,17 +204,6 @@ def liftM (g : LA.G LB.m) (h : ∀ v a b, (g v).val a b ∈ LA.Ov v) : LB.Integr
 theorem op_liftM (g : LA.G LB.m) (h : ∀ v a b, (g v).val a b ∈ LA.Ov v) (a b v) :
     ((D.op (liftM D g h a b) v : LA.Ov v) : LA.K v) = (g v).val a b := by
   unfold liftM; rw [RingEquiv.apply_symm_apply]
-
-theorem eq_liftM (δ : LB.IwahoriTorusMonoid) (h : ∀ v a b, ((D.φ δ : LA.G LB.m) v).val a b ∈ LA.Ov v) :
-    (δ : LB.IntegralMatrix₂) = liftM D (D.φ δ : LA.G LB.m) h := by
-  ext a b
-  apply D.op.injective
-  funext v
-  apply Subtype.ext
-  rw [op_liftM, D.φ_eq]
-
-theorem int_φ (δ : LB.IwahoriTorusMonoid) (v a b) : ((D.φ δ : LA.G LB.m) v).val a b ∈ LA.Ov v := by
-  rw [D.φ_eq]; exact (D.op ((δ : LB.IntegralMatrix₂) a b) v).2
 
 theorem φ_inj {δ δ' : LB.IwahoriTorusMonoid} (h : (D.φ δ : LA.G LB.m) = D.φ δ') : δ = δ' := by
   apply Subtype.ext

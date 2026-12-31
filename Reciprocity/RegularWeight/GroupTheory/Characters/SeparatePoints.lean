@@ -335,8 +335,6 @@ theorem satake_firstHeckeOperator (a : ℕ) (ha : 0 < a) (S : Finset (Pl F)) (j 
 
 def lf {E : Cf p} (x : Ol p) (hx : (x : Ql p) ∈ E) : OE E := ⟨x, Subring.mem_inf.2 ⟨hx, x.2⟩⟩
 
-theorem integersInclusion_lf {E : Cf p} (x : Ol p) (hx : (x : Ql p) ∈ E) : integersInclusion E (lf x hx) = x := rfl
-
 theorem val_inv_mem {E : Cf p} (u : (Ol p)ˣ) (hu : ((u : Ol p) : Ql p) ∈ E) : (((u⁻¹ : (Ol p)ˣ) : Ol p) : Ql p) ∈ E := by
   have h : (((u⁻¹ : (Ol p)ˣ) : Ol p) : Ql p) * ((u : Ol p) : Ql p) = 1 := by
     rw [← Subring.coe_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one]; rfl

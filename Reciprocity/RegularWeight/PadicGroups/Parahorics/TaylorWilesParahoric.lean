@@ -57,31 +57,6 @@ end WeightedShifting
 end
 end
 section
-set_option linter.unusedVariables false
-noncomputable section
-namespace WeightedShifting
-namespace AuxiliaryCharacterStatement
-open scoped Classical
-open NumberField
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-def ThetaCharacterWithInertiaFacts : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (l : ℕ) [Fact l.Prime] (M : Fld) (S : Finset (Pl L)) (N₀ : ℕ)
-  (c : G), FiniteDimensional ℚ M → AutomorphicRepresentationsGL.IsCx c → ∃ (l₂ : ℕ) (q₂ : Pl L) (Q₂ : Ideal Zb) (θ : G → (Ol l)ˣ),
-    l₂.Prime ∧ N₀ < l₂ ∧ l₂ ≠ l ∧ q₂ ∉ S ∧ cP q₂ ∉ S ∧ cP q₂ ≠ q₂ ∧ TameTaylorWilesSystems.Ov q₂ Q₂ ∧
-    (∀ g ∈ Gal L, ∀ h ∈ Gal L, θ (g * h) = θ g * θ h) ∧ (∀ g ∈ Gal L, θ g ^ l₂ = 1) ∧
-    (∃ K' : Fld, FiniteDimensional ℚ K' ∧ ∀ g ∈ Gal L ⊓ Gal K', θ g = 1) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ AutomorphyLiftingStatement.Same L Q₂ P → ∀ g ∈ Ine P ⊓ Gal L, θ g = 1) ∧
-    (∃ τ ∈ Ine Q₂ ⊓ Gal L, θ τ ≠ 1) ∧
-    ∀ g ∈ Ine Q₂ ⊓ Gal L, g ∈ Gal M ⊓ (Gal L ⊓ ⨅ n : ℕ, Gal (cyc (l ^ n))) ∧
-      c⁻¹ * g * c ∈ Gal M ⊓ (Gal L ⊓ ⨅ n : ℕ, Gal (cyc (l ^ n))) ∧ c * g * c⁻¹ ∈ Gal L ∧
-      θ (c * g * c⁻¹) = 1 ∧ θ (c⁻¹ * g * c) = 1
-end AuxiliaryCharacterStatement
-end WeightedShifting
-end
-end
-section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
 set_option linter.unusedSectionVars false
@@ -301,9 +276,6 @@ theorem mapSumQ {H : Type} [Group H] (f : G →* H) {ι : Type} (s : Finset ι) 
     MonoidAlgebra.mapDomainAlgHom S S f (∑ c ∈ s, MonoidAlgebra.single (e c) (1 : S)) := rfl
   rw [this, map_sum]
   exact Finset.sum_congr rfl fun c _ => MonoidAlgebra.mapDomain_single
-theorem transQ {R : Type} [Ring R] {I : Ideal R} {x y z : R} (h : x - y ∈ I) (h' : y - z ∈ I) : x - z ∈ I := by
-  have := add_mem h h'
-  rwa [sub_add_sub_cancel] at this
 end gp
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {m M : ℕ}
 theorem leviProj_fst_mem_kone {K : Subgroup (GL (Fin (m + m)) (Fv F w))} {p : AutomorphicCohomology.parJ (Fv F w) (m + m) m →* GL (Fin m) (Fv F w) × GL (Fin m) (Fv F w)}

@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.Statement
-import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.OperationsStatement
+import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.GenericStatement
 import Reciprocity.LocalLanglands.GodementJacquet.ParameterStatement
 import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 

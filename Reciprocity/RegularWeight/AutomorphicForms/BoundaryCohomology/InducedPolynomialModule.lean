@@ -1134,7 +1134,6 @@ def toE : IndS P F M →+ CohomologyDecomposition.eqV (Y := GroupTimesSpace P Z)
   toFun f := ⟨_, toE_mem_eqV P K' F M G' e rng nat f⟩
   map_zero' := Subtype.ext (funext fun y => by show e 0 y.2 = 0; rw [map_zero]; rfl)
   map_add' f f' := Subtype.ext (funext fun y => by show e (f.1 y.1 + f'.1 y.1) y.2 = e (f.1 y.1) y.2 + e (f'.1 y.1) y.2; rw [map_add]; rfl)
-theorem toE_apply (f : IndS P F M) (y : GroupTimesSpace P Z) : (toE P K' F M G' e rng nat f).1 y = e (f.1 y.1) y.2 := rfl
 theorem toE_bijective (inj : Function.Injective e) : Function.Bijective (toE P K' F M G' e rng nat) := by
   refine ⟨fun f f' h => Subtype.ext (funext fun g => inj (funext fun z => ?_)), fun Φ => ?_⟩
   · exact congrFun (congrArg Subtype.val h) (mkY P g z)
@@ -1507,8 +1506,6 @@ def pl (o : Quotient (rel (Y := Y) (Q := Q) H)) :
     exact Φ.2 _ _⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-theorem auxMap_apply (o : Quotient (rel (Y := Y) (Q := Q) H)) (Φ : CohomologyDecomposition.eqV (Y := Y) θ) (x : H) :
-    (pl θ H hfree o Φ).1 x = Φ.1 ((x : G)⁻¹ • rep H o) := rfl
 def pmap (o : Quotient (rel (Y := Y) (Q := Q) H)) : Rep.res H.subtype (CohomologyDecomposition.eqRep (G := G) (Y := Y) θ) ⟶ OrbitCoinducedModule θ H hfree o :=
   Rep.ofHom { toLinearMap := pl θ H hfree o, isIntertwining' := fun γ => LinearMap.ext fun Φ => Subtype.ext (funext fun x => by
     show Φ.1 (((γ : H) : G)⁻¹ • ((x : H) : G)⁻¹ • rep H o) = Φ.1 ((((x * γ : H)) : G)⁻¹ • rep H o)

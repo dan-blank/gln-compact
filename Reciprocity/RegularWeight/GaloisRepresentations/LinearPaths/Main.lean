@@ -26,8 +26,6 @@ theorem mkL_zero {x : OE E} {N : ℕ} {a : (OE E)[X]} : mkL x N a = 0 ↔ a ∈ 
   Ideal.Quotient.eq_zero_iff_mem
 theorem alg_eq (x : OE E) (N : ℕ) (o : OE E) :
     algebraMap (OE E) (FramedDeformation.LinearPaths.Lam (OE E) x N) o = mkL x N (C o) := rfl
-theorem sVar_eq (x : OE E) (N : ℕ) : FramedDeformation.LinearPaths.sVar x N = mkL x N X := rfl
-
 theorem barChains_pow (x : OE E) (N : ℕ) : (mkL x N (C x)) ^ N = 0 := by
   rw [← map_pow, mkL_zero]
   exact Ideal.pow_mem_pow (Ideal.subset_span (by simp)) N
@@ -655,8 +653,6 @@ end
 
 section
 variable {m : ℕ} {O : Type} [CommRing O] {x : O} {N : ℕ}
-
-theorem dvd_iff' {s y : FramedDeformation.LinearPaths.Lam O x N} : s ∣ y ↔ y ∈ Ideal.span {s} := Ideal.mem_span_singleton.symm
 
 theorem pth_blk {pol e : Prop} {a : O} {r r' : FramedDeformation.BlockMatrix₃ m O} {γ : FramedDeformation.BlockMatrix₃ m (FramedDeformation.LinearPaths.Lam O x N)}
     (h : FramedDeformation.LinearPaths.Pth x N pol e a r r' γ) : Blk e γ := ⟨h.1.1, h.1.2.1⟩

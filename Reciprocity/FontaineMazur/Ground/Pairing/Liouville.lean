@@ -76,9 +76,6 @@ theorem sum_pairing_sub_le_of_htLE {ι : Type*} {s : Finset ι} {δ : ι → Λ}
 theorem pairing_le_of_htLE_zero (hδ : 0 ≤ δ) (hy : HtLE y k) (hx : HtLE x 0) :
     pairing δ y x ≤ size δ * ⟪y, x⟫ + k := by simpa using pairing_le_of_htLE hδ hy hx
 
-theorem pairing_eq_inner (hδ : 0 ≤ δ) (hy : HtLE y 0) (hx : HtLE x 0) : pairing δ y x = size δ * ⟪y, x⟫ :=
-  le_antisymm (by simpa using pairing_le_of_htLE hδ hy hx) (inner_le_pairing hδ y x)
-
 variable (E) in
 theorem dense_htLE : Dense {x : RealFiltration E.Sub | ∃ h, HtLE x h} :=
   Metric.dense_iff.2 fun x _ pos =>
@@ -141,10 +138,6 @@ theorem pairing_coneAdd_right_of_splits (hy : Splits u u' y) :
     (hx.coneAdd opposite opposite.splits_left).symm y
   rw [hx.coneAdd_coneAdd_eq_self opposite, hy.inner_eq_neg] at this
   linarith [le_pairing_coneAdd_of_splits hδ opposite hu hu' hx y]
-
-theorem pairing_eq_inner_of_splits' : pairing δ x u = size δ * ⟪x, u⟫ := by
-  simpa [pairing_zero_right hδ] using
-    pairing_coneAdd_right_of_splits (x := 0) hδ opposite hu hu' (by simp [Splits]) hx
 
 private theorem pairing_coneAdd_left_le (hy : Splits u u' y) :
     pairing δ (y ∔ u) x ≤ pairing δ y x + size δ * ⟪x, u⟫ := by

@@ -241,13 +241,6 @@ theorem Under.tendsto_logInner (ha : Under D a) (hb : Under E b) :
   simp only [logMass, logInner, (ha.mul hb).atDigits_apply pos, ha.atDigits_apply pos,
     hb.atDigits_apply pos, ite_zero_mul_ite_zero, and_self, Pi.mul_apply]
 
-theorem Under.mass_add (ha : Under D a) (hb : Under D b) : mass (a + b) = mass a + mass b := by
-  refine tendsto_nhds_unique_of_eventuallyEq (ha.add hb).tendsto_logMass
-    (ha.tendsto_logMass.add hb.tendsto_logMass) ((eventually_gt_atTop 0).mono fun N pos => ?_)
-  simp only [← add_div, ha.atDigits_add hb pos]
-  exact congrArg (· / _) (integral_add (ha.isCompactlySupported pos).integrable
-    (hb.isCompactlySupported pos).integrable)
-
 theorem mass_smul (c : ℝ) (a : ℝ → ℝ → ℝ) : mass (c • a) = c * mass a := by
   simp [mass, integral_const_mul]
 

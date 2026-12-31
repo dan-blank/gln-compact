@@ -493,13 +493,6 @@ theorem abs_le_sum {F : Fld} [NumberField F] {n : ℕ} (lam : (F →+* ℂ) → 
     Finset.single_le_sum (f := fun σ => ∑ j, (lam σ j).natAbs) (fun _ _ => Nat.zero_le _) (Finset.mem_univ τ)
   exact_mod_cast h1.trans h2
 
-theorem abs_ite_le {F : Fld} [NumberField F] {n : ℕ} (c : (F →+* ℂ) → Prop) (lam : (F →+* ℂ) → Fin n → ℤ)
-    (τ : F →+* ℂ) (i : Fin n) :
-    |(if c τ then lam τ else 0) i| ≤ ((∑ σ, ∑ j, (lam σ j).natAbs : ℕ) : ℤ) := by
-  split_ifs
-  · exact abs_le_sum lam τ i
-  · rw [Pi.zero_apply, abs_zero]; exact Nat.cast_nonneg _
-
 end WeightAbsoluteValueBounds
 end WeightedShifting
 end
@@ -1035,7 +1028,6 @@ variable [Rank] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMFie
   (hV : ∀ γ : ΓP, (V γ).map (algebraMap (Ol p) (Ql p)) = (tensorPowerRep w e a b (unitaryLocalComponent w (rationalToAdelicUnitary₂ F γ.1))).reindex eqU eqU)
 include hV
 def mc (eqU : TensorPowerIndex r a b ≃ Fin δ) (i : Fin δ) : ℕ := TensorIndexCount.cnt (topBlockIndex r) (Fin.append a b) (eqU.symm i)
-theorem inj : Function.Injective (algebraMap (Ol p) (Ql p)) := Subtype.val_injective
 omit hV in
 theorem inj' : Function.Injective (algebraMap (Ol p) (Ql p)) := Subtype.val_injective
 theorem ent (γ : ΓP) (i j : Fin δ) :

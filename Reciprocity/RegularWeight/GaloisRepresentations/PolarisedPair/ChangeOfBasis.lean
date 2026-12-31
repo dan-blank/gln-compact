@@ -265,8 +265,6 @@ def MidpointOfSmithForm : Prop := FlagRescalingStatements.SmithV → ExistsMidpo
 
 def MidSdL : Prop := ExistsMidpointBasis → FlagRescalingStatements.SdL
 
-theorem selfDualLattice_of_smithForm (hS : FlagRescalingStatements.SmithV) (h1 : MidpointOfSmithForm) (h2 : MidSdL) : FlagRescalingStatements.SdL := h2 (h1 hS)
-
 end SelfDualLattice
 end DeRhamReciprocity
 end
@@ -567,8 +565,6 @@ end FlagRescalingStatements
 
 namespace SelfDualLattice
 
-theorem smMid_holds : MidpointOfSmithForm := MidpointFromSmithForm.smMid
-
 theorem existsMidpointBasis_holds : ExistsMidpointBasis := MidpointFromSmithForm.smMid FlagRescalingStatements.smithV_holds
 
 theorem selfDualLattice_of_midpoint (h : MidSdL) : FlagRescalingStatements.SdL := h existsMidpointBasis_holds
@@ -592,9 +588,6 @@ variable {p n m : ℕ} [Fact p.Prime]
 
 theorem gal_anti {k k' : Fld} (h : k ≤ k') : Gal k' ≤ Gal k := fun _ hg =>
   (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => (IntermediateField.mem_fixingSubgroup_iff _ _).1 hg x (h hx)
-
-theorem rep_up {K L : Fld} {r : Rep n (Ol p)} (h : IsRep (Gal K) r) (le : K ≤ L) : IsRep (Gal L) r :=
-  ⟨fun a ha b hb => h.1 a (gal_anti le ha) b (gal_anti le hb), h.2.mono (gal_anti le)⟩
 
 theorem pol_up {K L : Fld} {e : ℤ} {r : Rep n (Ol p)} (h : IsSymmetricallyPolarised K e r) (le : K ≤ L) : IsSymmetricallyPolarised L e r := by
   intro c hc

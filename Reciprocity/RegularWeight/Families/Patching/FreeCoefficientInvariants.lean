@@ -390,9 +390,6 @@ def piCoefficientModule (X : FiniteCoefficientModule A K) (T : Type) [Finite T] 
       map_one' := LinearMap.ext fun f => funext fun t => by simp
       map_mul' := fun d d' => LinearMap.ext fun f => funext fun t => by simp [Module.End.mul_apply] }
 
-theorem piCoefficientModule_act (X : FiniteCoefficientModule A K) (T : Type) [Finite T] (d : K) (f : T → X.X) (t : T) :
-    (piCoefficientModule X T).act d f t = X.act d (f t) := rfl
-
 def piCoefficientProj (X : FiniteCoefficientModule A K) (T : Type) [Finite T] (t : T) : FiniteCoefficientModule.Hom (piCoefficientModule X T) X :=
   ⟨LinearMap.proj t, fun _ _ => rfl⟩
 

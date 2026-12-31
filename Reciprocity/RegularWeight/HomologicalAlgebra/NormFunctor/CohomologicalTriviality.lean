@@ -1302,9 +1302,6 @@ def eqFix (W σ S : Type) [Group W] [CommRing S] [MulSemiringAction W S] :
     MvPolynomial σ (FixedPoints.subring S W) ≃+* FixedPolynomialSubring W σ S :=
   RingEquiv.ofBijective (toFix W σ S) toFixBij
 
-theorem eqFix_val (p : MvPolynomial σ (FixedPoints.subring S W)) :
-    (eqFix W σ S p : MvPolynomial σ S) = map (FixedPoints.subring S W).subtype p := rfl
-
 theorem span_range_C_eq_top {G : ℕ} (γ : Fin G → S) (h : Submodule.span (FixedPoints.subring S W) (Set.range γ) = ⊤) :
     Submodule.span (FixedPolynomialSubring W σ S) (Set.range fun k => (C (γ k) : MvPolynomial σ S)) = ⊤ := by
   set T := Submodule.span (FixedPolynomialSubring W σ S) (Set.range fun k => (C (γ k) : MvPolynomial σ S))

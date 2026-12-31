@@ -85,21 +85,6 @@ theorem polar_add_right (hN : Regular N) (hD : Regular D) (hE : Regular E) : pol
 theorem polar_sub_left (hD : Regular D) (hE : Regular E) (hN : Regular N) : polar (D - E) N = polar D N - polar E N := by
   simp [sub_eq_add_neg, polar_add_left hD hE.neg hN]
 
-theorem polar_sub_right (hN : Regular N) (hD : Regular D) (hE : Regular E) : polar N (D - E) = polar N D - polar N E := by
-  simp only [polar_comm N, polar_sub_left hD hE hN]
-
-theorem polar_sum_left {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, Regular (D i)) (hN : Regular N) :
-    polar (∑ i ∈ s, D i) N = ∑ i ∈ s, polar (D i) N := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s hi ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.sum_cons, Finset.sum_cons, polar_add_left h.1 (.sum s h.2) hN, ih h.2]
-
-theorem polar_sum_right {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (hN : Regular N) (h : ∀ i ∈ s, Regular (D i)) :
-    polar N (∑ i ∈ s, D i) = ∑ i ∈ s, polar N (D i) := by
-  simp only [polar_comm N, polar_sum_left s h hN]
-
 theorem Q_add (hD : Regular D) (hE : Regular E) : Q (D + E) = Q D + 2 * polar D E + Q E := by
   rw [← polar_self, polar_add_left hD hE (hD.add hE), polar_add_right hD hD hE, polar_add_right hE hD hE,
     polar_self, polar_self, polar_comm E]
@@ -123,11 +108,6 @@ theorem sqrt_Q_add_le (hD : Regular D) (hE : Regular E) : √(Q (D + E)) ≤ √
   rw [sqrt_le_left (by positivity), Q_add hD hE, add_sq, sq_sqrt (Q_nonneg D), sq_sqrt (Q_nonneg E)]
   linarith [le_of_abs_le (abs_polar_le hD hE)]
 
-theorem sqrt_Q_sum_le {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, Regular (D i)) :
-    √(Q (∑ i ∈ s, D i)) ≤ ∑ i ∈ s, √(Q (D i)) :=
-  Finset.le_sum_of_subadditive_on_pred (fun D => √(Q D)) Regular (by simp) (fun _ _ => sqrt_Q_add_le)
-    (fun _ _ => .add) D h
-
 theorem exists_Q_le_rpow {θ : ℝ} (hθ : θ ∈ Ico 0 1) :
     ∃ K > 0, ∀ C D, RegularBy C D → Q D ≤ K * C ^ (2 - θ) * (∫ u, exp (u / 2) * |D u|) ^ θ := by
   have ha : 1 < 2 - θ := by linarith [hθ.2]
@@ -141,9 +121,6 @@ theorem exists_Q_le_rpow {θ : ℝ} (hθ : θ ∈ Ico 0 1) :
   rw [integral_mul_const, integral_const_mul, mul_rpow (by norm_num) hC] at h
   have : 0 ≤ C ^ (2 - θ) * (∫ u, exp (u / 2) * |D u|) ^ θ := by positivity
   unfold Q; linarith
-
-theorem exists_Q_le_sq : ∃ K > 0, ∀ C D, RegularBy C D → Q D ≤ K * C ^ 2 := by
-  simpa using exists_Q_le_rpow (θ := 0) (by simp)
 
 theorem isNull_iff : IsNull D ↔ Regular D ∧ ∀ᵐ t ∂zeros, hat D t = 0 := by
   have h (hD : Regular D) : Q D = 0 ↔ ∀ᵐ t ∂zeros, hat D t = 0 := by
@@ -256,13 +233,6 @@ private theorem tendsto_weilNorm_zero (hF : ∀ᶠ i in l, RegularBy C (F i))
 
 end
 
-theorem exists_weilNorm_le (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ D, RegularBy C D → ∫ u, |D u| ≤ δ → weilNorm D ≤ ε := by
-  by_contra! h
-  choose F hF le lt using fun n : ℕ => h (1 / (n + 1)) (by positivity)
-  exact hε.not_ge (ge_of_tendsto' (tendsto_weilNorm_zero (.of_forall hF)
-    (squeeze_zero (fun _ => by positivity) le tendsto_one_div_add_atTop_nhds_zero_nat)) fun n => (lt n).le)
-
 structure Converges {ι : Type*} (F : ι → ℝ → ℝ) (l : Filter ι) (D : ℝ → ℝ) : Prop where
   eventually_regular : ∀ᶠ i in l, Regular (F i)
   regular : Regular D
@@ -346,21 +316,7 @@ theorem Regular.converges_indicator {ι : Type*} {l : Filter ι} [l.IsCountablyG
   convert hD.choose_spec.mul (.indicator_one (hs i)) (b := 1) fun u => by by_cases h : u ∈ s i <;> simp [h] using 1
   ext u; by_cases h : u ∈ s i <;> simp [h]
 
-theorem Regular.converges_indicator_Iic (hD : Regular D) : Converges (fun b => (Iic b).indicator D) atTop D :=
-  hD.converges_indicator (fun _ => ordConnected_Iic) eventually_ge_atTop
-
-theorem Regular.converges_indicator_Ioi (hD : Regular D) : Converges (fun a => (Ioi a).indicator D) atBot D :=
-  hD.converges_indicator (fun _ => ordConnected_Ioi) eventually_lt_atBot
-
 theorem Regular.converges_indicator_Ioc (hD : Regular D) : Converges (fun R => (Ioc (-R) R).indicator D) atTop D :=
   hD.converges_indicator (fun _ => ordConnected_Ioc) fun u => (eventually_gt_atTop |u|).mono fun _ _ => by grind
-
-theorem Regular.converges_translate (hD : Regular D) (a : ℝ) : Converges (translate · D) (𝓝 a) (translate a D) := by
-  refine .of_ae (C := exp (3 / 2 * (|a| + 1)) * hD.choose) ?_ (hD.translate a) ?_
-  · filter_upwards [(continuous_abs.tendsto a).eventually_le_const (lt_add_one _)] with b hb
-    have := hD.choose_spec.nonneg
-    exact (hD.choose_spec.translate b).mono (by gcongr)
-  · filter_upwards [(measurePreserving_sub_right volume a).quasiMeasurePreserving.ae hD.ae_continuousAt] with u hu
-    exact hu.tendsto.comp (tendsto_id.const_sub u)
 
 end FontaineMazurTheory.Weil

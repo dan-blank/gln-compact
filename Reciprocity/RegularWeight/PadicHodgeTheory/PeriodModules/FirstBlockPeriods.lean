@@ -502,14 +502,6 @@ theorem matrixToQpBarRep_val {E' : PadicCoeffField p} (V : Γ p → Matrix (Fin 
 variable {E : PadicCoeffField p} {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {k : Fld} {P : Ideal Zb} {j : Qb →+* Qp p}
   {ρ : G → Matrix (Fin m) (Fin m) A.R} {E' : PadicCoeffField p} (x : A.R →+* OE E')
 
-theorem unit_at (hm : ∀ a ∈ loc k P, ∀ b ∈ loc k P, ρ (a * b) = ρ a * ρ b) (h1 : ρ 1 = 1)
-    {g : Γ p} (hg : g ∈ localGaloisComap j k P) : IsUnit ((ρ (res j g)).map x).det := by
-  have hg' : g⁻¹ ∈ localGaloisComap j k P := inv_mem hg
-  have e : (ρ (res j g)).map x * (ρ (res j g⁻¹)).map x = 1 := by
-    rw [← Matrix.map_mul, ← hm _ hg _ hg', ← map_mul, mul_inv_cancel, map_one, h1]
-    exact Matrix.map_one _ (map_zero x) (map_one x)
-  exact IsUnit.of_mul_eq_one ((ρ (res j g⁻¹)).map x).det (by rw [← Matrix.det_mul, e, Matrix.det_one])
-
 end
 end PointMatrixEntries
 end PeriodModule

@@ -68,8 +68,6 @@ section
 variable {L : Fld} {θ : G → (Ol l)ˣ} {cx : G} (hθ : IsHom (Gal L) θ) (hc : ∀ g ∈ Gal L, cx * g * cx⁻¹ ∈ Gal L)
 include hθ hc
 
-theorem mem_kerTh {g : G} : g ∈ kerTh L θ cx hθ hc ↔ g ∈ Gal L ∧ θ g = 1 ∧ θ (cx * g * cx⁻¹) = 1 := Iff.rfl
-
 theorem kerTh_le : kerTh L θ cx hθ hc ≤ Gal L := fun _ h => h.1
 
 theorem conj_kerTh {a h : G} (ha : a ∈ Gal L) (hh : h ∈ kerTh L θ cx hθ hc) : a * h * a⁻¹ ∈ kerTh L θ cx hθ hc := by
@@ -180,10 +178,6 @@ theorem frob_move {L : Fld} [NumberField L] {P : Ideal Zb} (hP : P.IsMaximal) {w
   have hi := (WeilDeligneTheory.isDeg_iff h₀).1 (WeilDeligneTheory.frob_iff.1 h1)
   rw [zpow_one] at hi
   exact ⟨g, hg, φ₀⁻¹ * (g⁻¹ * φ * g), hi, by simp⟩
-
-theorem isFrob_conj_complex_conjugation {L : Fld} [NumberField L] [IsCMField L] {cx : G} (hc : AutomorphicRepresentationsGL.IsCx cx) {P : Ideal Zb}
-    (hP : P.IsMaximal) {ψ : G} (h : IsFrob L P ψ) : IsFrob L (cx • P) (cx * ψ * cx⁻¹) :=
-  AutomorphicRepresentationsGL.frob_conj AutomorphicRepresentationsGL.GaloisRepresentationBasics.satRes' inferInstance (Classicality.FrobeniusConjugacy.galIff hc L) hP h
 
 end NormFunctor.PwD
 end

@@ -39,14 +39,6 @@ def KerCot : Prop := ∀ (c : Ctx) (ν : c.Ω → ℝ) (B : c.B) (p p' : c.P) (M
       (Fin c.D.N → c.𝒪 ⧸ Ideal.span {(((((0 : c.𝒪) ::ₘ (F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x).map
         fun a => Polynomial.X - Polynomial.C a).prod.derivative).eval 0 : c.𝒪)}))
 
-theorem kerMono_of (dc : DetCoker) (kc : KerCot) : KerMono := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, hiso⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨u, hu⟩ := dc c.𝒪 _ _ _ hiso
-  refine ⟨x, u, hx, ?_⟩
-  rw [← B.inc_val, RingHom.map_det]
-  exact congrArg (fun a : c.𝒪 => (a : c.Ω)) hu
-
 end IwahoriModel.LieDeterminantCokernel
 end
 end
@@ -207,126 +199,6 @@ open scoped Classical TensorProduct
 noncomputable section
 variable [Rank]
 namespace IwahoriModel.LieDeterminantCokernel
-open IwahoriModel.IwahoriLevelModel₂ Matrix
-
-theorem cokernel_baseChange {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {N : ℕ} (A : Matrix (Fin N) (Fin N) R) :
-    Nonempty ((S ⊗[R] ((Fin N → R) ⧸ ColumnSpan A)) ≃ₗ[S]
-      ((Fin N → S) ⧸ ColumnSpan ((algebraMap R S).mapMatrix A))) := by
-  let e1 := TensorProduct.AlgebraTensorModule.tensorQuotientEquiv (R := R) S R S (ColumnSpan A)
-  let e2 := TensorProduct.piScalarRight R S S (Fin N)
-  have key : (LinearMap.range (TensorProduct.AlgebraTensorModule.lTensor S S
-      ((ColumnSpan A).subtype.restrictScalars R))).map (e2 : S ⊗[R] (Fin N → R) →ₗ[S] (Fin N → S)) =
-      ColumnSpan ((algebraMap R S).mapMatrix A) := by
-    apply le_antisymm
-    · rintro _ ⟨t, ⟨u, rfl⟩, rfl⟩
-      induction u using TensorProduct.induction_on with
-      | zero => simp
-      | add a b ha hb => rw [map_add, map_add]; exact add_mem ha hb
-      | tmul s v =>
-        obtain ⟨v, c, hc⟩ := v
-        refine ⟨fun j => c j • s, ?_⟩
-        funext i
-        simp only [Matrix.mulVecLin_apply] at hc
-        simp [e2, ← hc, Matrix.mulVec, dotProduct, Algebra.smul_def, Finset.sum_mul, mul_assoc]
-    · rintro _ ⟨v, rfl⟩
-      have hcol : ∀ j, (algebraMap R S).mapMatrix A *ᵥ Pi.single j 1 ∈
-          (LinearMap.range (TensorProduct.AlgebraTensorModule.lTensor S S
-            ((ColumnSpan A).subtype.restrictScalars R))).map (e2 : S ⊗[R] (Fin N → R) →ₗ[S] (Fin N → S)) := by
-        intro j
-        refine ⟨(1 : S) ⊗ₜ (A *ᵥ Pi.single j 1),
-          ⟨(1 : S) ⊗ₜ ⟨A *ᵥ Pi.single j 1, ⟨Pi.single j 1, rfl⟩⟩, by simp⟩, ?_⟩
-        funext i
-        simp [e2, Algebra.smul_def]
-      have hv : (algebraMap R S).mapMatrix A *ᵥ v = ∑ j, v j • ((algebraMap R S).mapMatrix A *ᵥ Pi.single j 1) := by
-        simp only [Matrix.mulVec_single_one]
-        funext i
-        simp [Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
-      show (algebraMap R S).mapMatrix A *ᵥ v ∈ _
-      rw [hv]
-      exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (hcol j)
-  exact ⟨e1.trans (Submodule.Quotient.equiv _ _ e2 key)⟩
-
-def KerCotB : Prop := ∀ (c : Ctx) (ν : c.Ω → ℝ) (B : c.B) (p p' : c.P) (M : c.M B p) (M' : c.M B p')
-  (φ : Hom M.u.X M'.u.X) (d : M.u.X.Lie) (d' : M'.u.X.Lie) (Dv : c.D.O →+* Module.End B.O d.V)
-  (Dv' : c.D.O →+* Module.End B.O d'.V) (Dφ : d.V →ₗ[B.O] d'.V)
-  (e : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V))))
-  (e' : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V))))
-  (hmap : ∀ x ∈ LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V)),
-    Dφ x ∈ LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V)))
-  (F : Finset (Fin c.D.N → Kw c.w)),
-  IsNormalisedRealValuation c ν → (∀ b, Lie.IsDifferentialOf d d (End.h (M.u.i b)) (Dv b)) → (∀ b, Lie.IsDifferentialOf d' d' (End.h (M'.u.i b)) (Dv' b)) →
-  Lie.IsDifferentialOf d d' φ Dφ → IsOrderLinearHom M.u.i M'.u.i φ → HasQuasiInverse φ →
-  (∀ y ∈ F, ∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) →
-  (∀ y ∈ F, ∀ y' ∈ F, IntV (y - y') → y = y') →
-  (∀ y, (∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) → ∃ y' ∈ F, IntV (y - y')) →
-  ∃ x : (Fin c.D.N → Kw c.w) → c.𝒪,
-    (∀ y ∈ F, 0 < zv c ν M (c.l.col y) → x y ≠ 0 ∧ ν (x y : c.Ω) = zv c ν M (c.l.col y)) ∧
-    (letI := B.inc.toAlgebra; Nonempty ((c.𝒪 ⊗[B.O] ((Fin c.D.N → B.O) ⧸
-        ColumnSpan (LinearMap.toMatrix e e' (Dφ.restrict hmap)))) ≃ₗ[c.𝒪]
-      (Fin c.D.N → c.𝒪 ⧸ Ideal.span {(((((0 : c.𝒪) ::ₘ (F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x).map
-        fun a => Polynomial.X - Polynomial.C a).prod.derivative).eval 0 : c.𝒪)})))
-
-theorem kerCot_of_B (kc : KerCotB) : KerCot := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, hiso⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  let _ := B.inc.toAlgebra
-  obtain ⟨f⟩ := hiso
-  obtain ⟨g⟩ := cokernel_baseChange (S := c.𝒪) (LinearMap.toMatrix e e' (Dφ.restrict hmap))
-  exact ⟨x, hx, ⟨g.symm.trans f⟩⟩
-
-end IwahoriModel.LieDeterminantCokernel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-open UnitaryShimuraModels UnitaryShimuraModels.AbS
-open scoped Classical TensorProduct
-noncomputable section
-variable [Rank]
-namespace IwahoriModel.LieDeterminantCokernel
-open IwahoriModel.IwahoriLevelModel₂
-
-def KernelCotangentTranspose : Prop := ∀ (c : Ctx) (ν : c.Ω → ℝ) (B : c.B) (p p' : c.P) (M : c.M B p) (M' : c.M B p')
-  (φ : Hom M.u.X M'.u.X) (d : M.u.X.Lie) (d' : M'.u.X.Lie) (Dv : c.D.O →+* Module.End B.O d.V)
-  (Dv' : c.D.O →+* Module.End B.O d'.V) (Dφ : d.V →ₗ[B.O] d'.V)
-  (e : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V))))
-  (e' : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V))))
-  (hmap : ∀ x ∈ LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V)),
-    Dφ x ∈ LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V)))
-  (F : Finset (Fin c.D.N → Kw c.w)),
-  IsNormalisedRealValuation c ν → (∀ b, Lie.IsDifferentialOf d d (End.h (M.u.i b)) (Dv b)) → (∀ b, Lie.IsDifferentialOf d' d' (End.h (M'.u.i b)) (Dv' b)) →
-  Lie.IsDifferentialOf d d' φ Dφ → IsOrderLinearHom M.u.i M'.u.i φ → HasQuasiInverse φ →
-  (∀ y ∈ F, ∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) →
-  (∀ y ∈ F, ∀ y' ∈ F, IntV (y - y') → y = y') →
-  (∀ y, (∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) → ∃ y' ∈ F, IntV (y - y')) →
-  ∃ x : (Fin c.D.N → Kw c.w) → c.𝒪,
-    (∀ y ∈ F, 0 < zv c ν M (c.l.col y) → x y ≠ 0 ∧ ν (x y : c.Ω) = zv c ν M (c.l.col y)) ∧
-    (letI := B.inc.toAlgebra; Nonempty ((c.𝒪 ⊗[B.O] ((Fin c.D.N → B.O) ⧸
-        ColumnSpan (Matrix.transpose (LinearMap.toMatrix e e' (Dφ.restrict hmap))))) ≃ₗ[c.𝒪]
-      (Fin c.D.N → c.𝒪 ⧸ Ideal.span {(((((0 : c.𝒪) ::ₘ (F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x).map
-        fun a => Polynomial.X - Polynomial.C a).prod.derivative).eval 0 : c.𝒪)})))
-
-
-theorem kernel_cotangent_of_transpose (kc : KernelCotangentTranspose) : KerCotT := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, hiso⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  let _ := B.inc.toAlgebra
-  obtain ⟨f⟩ := hiso
-  obtain ⟨g⟩ := cokernel_baseChange (S := c.𝒪) (Matrix.transpose (LinearMap.toMatrix e e' (Dφ.restrict hmap)))
-  exact ⟨x, hx, ⟨g.symm.trans f⟩⟩
-
-end IwahoriModel.LieDeterminantCokernel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-open UnitaryShimuraModels UnitaryShimuraModels.AbS
-open scoped Classical TensorProduct
-noncomputable section
-variable [Rank]
-namespace IwahoriModel.LieDeterminantCokernel
 open IwahoriModel.IwahoriLevelModel₂
 
 def polyWithZeroRoot {R : Type} [CommRing R] (s : Multiset R) : Polynomial R :=
@@ -385,14 +257,6 @@ def KernelCotangentZeroSection : Prop := ∀ (c : Ctx) (ν : c.Ω → ℝ) (B : 
         ColumnSpan (Matrix.transpose (LinearMap.toMatrix e e' (Dφ.restrict hmap))))) ≃ₗ[c.𝒪]
       (Fin c.D.N → ZeroSectionCotangent c.𝒪 (polyWithZeroRoot ((F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x)) (polyWithZeroRoot_eval2_zero _))))
 
-theorem kernelCotangentTranspose_of_zeroSection (kc : KernelCotangentZeroSection) : KernelCotangentTranspose := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, hiso⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  refine ⟨x, hx, ?_⟩
-  let _ := B.inc.toAlgebra
-  obtain ⟨f⟩ := hiso
-  exact pi_zeroSectionCotangent_equiv _ _ _ f
-
 end IwahoriModel.LieDeterminantCokernel
 end
 end
@@ -428,33 +292,12 @@ def NatKer {R : Type} [CommRing R] {N : ℕ} (A : Matrix (Fin N) (Fin N) R) (W :
     ∀ (Mod Mod' : Type) [AddCommGroup Mod] [Module R Mod] [AddCommGroup Mod'] [Module R Mod']
       (g : Mod →ₗ[R] Mod') (v : MatrixKernelIn A Mod), Φ Mod' (MatrixKernelIn.map A g v) = g ∘ₗ Φ Mod v
 
-def CokernelYoneda : Prop := ∀ (R : Type) [CommRing R] (N : ℕ) (A : Matrix (Fin N) (Fin N) R) (W : Type) [AddCommGroup W]
-  [Module R W], NatKer A W → Nonempty (((Fin N → R) ⧸ ColumnSpan A.transpose) ≃ₗ[R] W)
-
 def InfKer : Prop := ∀ (R : Type) [CommRing R] (g g' : ℕ) (X : AbS R g) (Y : AbS R g') (d : X.Lie) (d' : Y.Lie)
   (φ : Hom X Y) (D : d.V →ₗ[R] d'.V), Lie.IsDifferentialOf d d' φ D →
   ∀ (T : Type) [CommRing T] [Algebra R T] (I : Ideal T) (h : I * I = ⊥),
     (∀ a : I ⊗[R] d.V, Hom.app φ _ (d.τ T I h a) = d'.τ T I h (D.lTensor I a)) ∧
     ∀ x : X.P T, P.map X (Ideal.Quotient.mkₐ R I) x = 0 → Hom.app φ _ x = 0 →
       ∃ a : I ⊗[R] d.V, d.τ T I h a = x ∧ D.lTensor I a = 0
-
-def KerCotMod : Prop := ∀ (c : Ctx) (ν : c.Ω → ℝ) (B : c.B) (p p' : c.P) (M : c.M B p) (M' : c.M B p')
-  (φ : Hom M.u.X M'.u.X) (d : M.u.X.Lie) (d' : M'.u.X.Lie) (Dv : c.D.O →+* Module.End B.O d.V)
-  (Dv' : c.D.O →+* Module.End B.O d'.V) (Dφ : d.V →ₗ[B.O] d'.V)
-  (e : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V))))
-  (e' : Module.Basis (Fin c.D.N) B.O (LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V))))
-  (hmap : ∀ x ∈ LinearMap.ker (Dv c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d.V)),
-    Dφ x ∈ LinearMap.ker (Dv' c.D.a - B.s₀ (c.D.τ c.D.a) • (1 : Module.End B.O d'.V)))
-  (F : Finset (Fin c.D.N → Kw c.w)),
-  IsNormalisedRealValuation c ν → (∀ b, Lie.IsDifferentialOf d d (End.h (M.u.i b)) (Dv b)) → (∀ b, Lie.IsDifferentialOf d' d' (End.h (M'.u.i b)) (Dv' b)) →
-  Lie.IsDifferentialOf d d' φ Dφ → IsOrderLinearHom M.u.i M'.u.i φ → HasQuasiInverse φ →
-  (∀ y ∈ F, ∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) →
-  (∀ y ∈ F, ∀ y' ∈ F, IntV (y - y') → y = y') →
-  (∀ y, (∀ z, IsIntegralExtensionPoint c M (c.l.col y) z → Hom.app φ _ z = 0) → ∃ y' ∈ F, IntV (y - y')) →
-  ∃ x : (Fin c.D.N → Kw c.w) → c.𝒪,
-    (∀ y ∈ F, 0 < zv c ν M (c.l.col y) → x y ≠ 0 ∧ ν (x y : c.Ω) = zv c ν M (c.l.col y)) ∧
-    NatKer (B.inc.mapMatrix (LinearMap.toMatrix e e' (Dφ.restrict hmap)))
-      (Fin c.D.N → ZeroSectionCotangent c.𝒪 (polyWithZeroRoot ((F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x)) (polyWithZeroRoot_eval2_zero _))
 
 end IwahoriModel.IwahoriLevelModel₂
 end
@@ -493,9 +336,6 @@ theorem lieDetKer_of_kerMono (pd : PolyDer) (km : KerMono) : LieDetKer := by
   intro y _ hy
   exact lt_of_le_of_ne (zv_valuation_nonneg c ν M _) (Ne.symm hy)
 
-theorem lieDetKer_of (pd : PolyDer) (dc : DetCoker) (kc : KerCot) : LieDetKer :=
-  lieDetKer_of_kerMono pd (kerMono_of dc kc)
-
 end IwahoriModel
 end
 end
@@ -509,42 +349,10 @@ variable [Rank]
 namespace IwahoriModel
 open IwahoriModel.IwahoriLevelModel₂ IwahoriModel.LieDeterminantCokernel
 
-theorem lieDetKer_of_kerCot (kc : KerCot) : LieDetKer :=
-  lieDetKer_of polyDer_holds detCoker_holds kc
-
 theorem lieDetKer_of_kerCotT (kc : KerCotT) : LieDetKer :=
   lieDetKer_of_kerMono polyDer_holds (kerMono_of_T kc)
 
-theorem lieDetKer_of_kerCotB (kc : KerCotB) : LieDetKer :=
-  lieDetKer_of_kerCot (kerCot_of_B kc)
-
-theorem lieDetKer_of_kernelCotangentZeroSection (kc : KernelCotangentZeroSection) : LieDetKer :=
-  lieDetKer_of_kerCotT (kernel_cotangent_of_transpose (kernelCotangentTranspose_of_zeroSection kc))
-
 end IwahoriModel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-open UnitaryShimuraModels UnitaryShimuraModels.AbS
-open scoped Classical
-noncomputable section
-variable [Rank]
-namespace IwahoriModel.IwahoriLevelModel₂
-open IwahoriModel.LieDeterminantCokernel
-
-theorem kerCotT_of_mod (kc : KerCotMod) (cy : CokernelYoneda) : KerCotT := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, hn⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  refine ⟨x, hx, ?_⟩
-  obtain ⟨w⟩ := cy c.𝒪 _ _ _ hn
-  exact pi_zeroSectionCotangent_equiv _ _ _ w
-
-theorem lieDetKer_of_mod (kc : KerCotMod) (cy : CokernelYoneda) : LieDetKer :=
-  IwahoriModel.lieDetKer_of_kerCotT (kerCotT_of_mod kc cy)
-
-end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
@@ -594,33 +402,6 @@ theorem liftK_gen {W : Type} [AddCommGroup W] [Module R W] (t : MatrixKernelIn A
     liftK A t (cokernelGenerators A i) = t.1 i := by
   simp [liftK, cokernelGenerators, finLinearCombination_apply₂, Pi.single_apply]
 
-theorem cokernelYoneda_holds : CokernelYoneda := by
-  intro R _ N A W _ _ hn
-  obtain ⟨Φ, hΦ⟩ := hn
-  let s : MatrixKernelIn A ((Fin N → R) ⧸ ColumnSpan A.transpose) := ⟨cokernelGenerators A, cokernelGenerators_mem A⟩
-  let f : W →ₗ[R] ((Fin N → R) ⧸ ColumnSpan A.transpose) := Φ _ s
-  let t : MatrixKernelIn A W := (Φ W).symm LinearMap.id
-  let g := liftK A t
-  have hgs : MatrixKernelIn.map A g s = t := by
-    apply Subtype.ext; funext i; exact liftK_gen A t i
-  have hgf : g ∘ₗ f = LinearMap.id := by
-    rw [← hΦ _ W g s, hgs]; exact (Φ W).apply_symm_apply _
-  have hft : MatrixKernelIn.map A f t = s := by
-    apply (Φ _).injective
-    rw [hΦ W _ f t, (Φ W).apply_symm_apply]; rfl
-  have hfg : f ∘ₗ g = LinearMap.id := by
-    apply Submodule.linearMap_qext
-    apply LinearMap.pi_ext'
-    intro i
-    apply LinearMap.ext_ring
-    have h1 := congrArg (fun v : MatrixKernelIn A ((Fin N → R) ⧸ ColumnSpan A.transpose) => v.1 i) hft
-    have h2 := liftK_gen A t i
-    simp only [MatrixKernelIn.map] at h1
-    simp only [cokernelGenerators] at h1 h2
-    simp only [LinearMap.comp_apply, LinearMap.coe_single, Submodule.mkQ_apply, LinearMap.id_apply]
-    rw [show g (Submodule.Quotient.mk (Pi.single i 1)) = t.1 i from h2]
-    exact h1
-  exact ⟨LinearEquiv.ofLinearMap g f hgf hfg⟩
 end
 
 section
@@ -639,9 +420,6 @@ theorem infKer_holds : InfKer := by
 
 variable [Rank]
 
-theorem kerCotT_of_kerCotMod (kc : KerCotMod) : KerCotT := kerCotT_of_mod kc cokernelYoneda_holds
-
-theorem lieDetKer_of_kerCotMod (kc : KerCotMod) : LieDetKer := lieDetKer_of_mod kc cokernelYoneda_holds
 end
 
 section
@@ -657,49 +435,8 @@ theorem cokernel_hom_ext {W : Type} [AddCommGroup W] [Module R W] (f g : ((Fin N
 
 def cokernelUniversalElement : MatrixKernelIn A ((Fin N → R) ⧸ ColumnSpan A.transpose) := ⟨cokernelGenerators A, cokernelGenerators_mem A⟩
 
-theorem liftK_map {W : Type} [AddCommGroup W] [Module R W] (g : ((Fin N → R) ⧸ ColumnSpan A.transpose) →ₗ[R] W) :
-    liftK A (MatrixKernelIn.map A g (cokernelUniversalElement A)) = g :=
-  cokernel_hom_ext A _ _ fun i => by rw [liftK_gen]; rfl
-
-theorem liftK_nat {W W' : Type} [AddCommGroup W] [Module R W] [AddCommGroup W'] [Module R W'] (g : W →ₗ[R] W')
-    (v : MatrixKernelIn A W) : liftK A (MatrixKernelIn.map A g v) = g ∘ₗ liftK A v :=
-  cokernel_hom_ext A _ _ fun i => by rw [liftK_gen, LinearMap.comp_apply, liftK_gen]; rfl
-
-theorem liftK_add {W : Type} [AddCommGroup W] [Module R W] (v v' : MatrixKernelIn A W) :
-    liftK A (v + v') = liftK A v + liftK A v' :=
-  cokernel_hom_ext A _ _ fun i => by rw [liftK_gen, LinearMap.add_apply, liftK_gen, liftK_gen]; rfl
-
-theorem liftK_smul {W : Type} [AddCommGroup W] [Module R W] (r : R) (v : MatrixKernelIn A W) :
-    liftK A (r • v) = r • liftK A v :=
-  cokernel_hom_ext A _ _ fun i => by rw [liftK_gen, LinearMap.smul_apply, liftK_gen]; rfl
-
-def cokernelHomEquiv (W : Type) [AddCommGroup W] [Module R W] :
-    MatrixKernelIn A W ≃ₗ[R] (((Fin N → R) ⧸ ColumnSpan A.transpose) →ₗ[R] W) where
-  toFun v := liftK A v
-  map_add' := liftK_add A
-  map_smul' := liftK_smul A
-  invFun g := MatrixKernelIn.map A g (cokernelUniversalElement A)
-  left_inv v := Subtype.ext (funext fun i => liftK_gen A v i)
-  right_inv g := liftK_map A g
-
-theorem natKer_of_equiv_cokernel (W : Type) [AddCommGroup W] [Module R W] (w : ((Fin N → R) ⧸ ColumnSpan A.transpose) ≃ₗ[R] W) :
-    NatKer A W := by
-  refine ⟨fun Mod _ _ => (cokernelHomEquiv A Mod).trans (LinearEquiv.arrowCongr w (LinearEquiv.refl R Mod)), ?_⟩
-  intro Mod Mod' _ _ _ _ g v
-  apply LinearMap.ext
-  intro x
-  simp only [LinearEquiv.trans_apply, LinearEquiv.arrowCongr_apply, LinearEquiv.refl_apply, LinearMap.comp_apply]
-  show liftK A (MatrixKernelIn.map A g v) _ = g (liftK A v _)
-  rw [liftK_nat]; rfl
-
 variable [Rank]
 
-theorem kerCotMod_of_T (kc : KerCotT) : KerCotMod := by
-  intro c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨x, hx, ⟨w⟩⟩ := kc c ν B p p' M M' φ d d' Dv Dv' Dφ e e' hmap F hν h1 h2 h3 h4 h5 h6 h7 h8
-  obtain ⟨w'⟩ := zeroSectionCotangent_equiv_quotient c.𝒪 _ (polyWithZeroRoot_monic ((F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x))
-    (polyWithZeroRoot_eval_zero _) (polyWithZeroRoot_eval2_zero _)
-  exact ⟨x, hx, natKer_of_equiv_cokernel _ _ (w.trans (LinearEquiv.piCongrRight fun _ => w'.symm))⟩
 end
 
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
@@ -906,8 +643,6 @@ theorem tensorKernelMatrix_holds : TensorKernelMatrix := by
 
 variable [Rank]
 
-theorem kerCotT_of_kernelCotangentTensor (kc : KernelCotangentTensor) : KerCotT := kerCotT_pureTripleTensor tensorKernelMatrix_holds kc
-
 theorem lieDetKer_of_kernelCotangentTensor (kc : KernelCotangentTensor) : LieDetKer := lieDetKer_pureTripleTensor tensorKernelMatrix_holds kc
 end
 
@@ -1039,8 +774,6 @@ theorem kernelCotangentTensor_of_first (kc : KerCotFirst) : KernelCotangentTenso
   obtain ⟨w'⟩ := zeroSectionCotangent_equiv_quotient c.𝒪 _ (polyWithZeroRoot_monic ((F.filter fun y => 0 < zv c ν M (c.l.col y)).val.map x))
     (polyWithZeroRoot_eval_zero _) (polyWithZeroRoot_eval2_zero _)
   exact ⟨x, hx, natTKer_of_first _ _ _ _ _ (LinearEquiv.piCongrRight fun _ => w') hn⟩
-
-theorem kerCotT_of_first (kc : KerCotFirst) : KerCotT := kerCotT_of_kernelCotangentTensor (kernelCotangentTensor_of_first kc)
 
 theorem lieDetKer_of_first (kc : KerCotFirst) : LieDetKer := lieDetKer_of_kernelCotangentTensor (kernelCotangentTensor_of_first kc)
 end
@@ -1185,8 +918,6 @@ theorem plusEig_holds : PlusEig := by
   · simp only [eval_sub, eval_X, eval_C]
     rw [← map_sub]
     exact unit_of_notMem c B c.D.dis c.l.dis_notMem
-
-theorem kerCotFirst_of_plus' (kp : KerCotPlus) : KerCotFirst := kerCotFirst_of_plus plusEig_holds kp
 
 theorem lieDetKer_of_plus' (kp : KerCotPlus) : LieDetKer := lieDetKer_of_plus plusEig_holds kp
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel

@@ -107,9 +107,6 @@ def term (j : ℕ) : E.Sub := (Θ.tensor j).left S ⊓ (Θ.tensor j).right (Θ.l
 
 def sub : E.Sub := Θ.s.sup (Θ.term S)
 
-include Θ in
-theorem weight_nonneg : 0 ≤ W := Θ.weight ▸ Finset.sum_nonneg fun _ _ => CompleteMetricLattice.val_nonneg _
-
 theorem term_mono {S T : E.Sub} (h : S ≤ T) (j : ℕ) : Θ.term S j ≤ Θ.term T j :=
   inf_le_inf_right _ (Tensor.left_mono _ h)
 

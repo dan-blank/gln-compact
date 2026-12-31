@@ -62,10 +62,6 @@ theorem IsBox.near_left (b : IsBox S X D kind x y Z) (h : Admits S X D N) (lt : 
   rw [gauge_dist_symm, ← gauge_dist_conj _ (x i)⁻¹ ((x' i)⁻¹ * (C i).rep k * y i)] at this
   simpa [mul_assoc] using this
 
-theorem IsBox.near_right (b : IsBox S X D kind x y Z) (h : Admits S X D N) (lt : ∀ i, (X i).gauge.dist (y i) (y' i) < 1) : IsBox S X D kind x y' Z := by
-  obtain ⟨V, _, C, s, b⟩ := b
-  exact (b.of_dist_lt h s fun i k => by simpa [Gauge.dist, mul_assoc] using lt i).isBox (s.move tame_one (tame_of_dist_lt lt) (by simp) (by simp))
-
 variable [Nonempty ι]
 
 theorem IsMarking.exists_dist_le {κ} (m : IsMarking S X D kind κ) (h : Admits S X D N) {x : ∀ i, V i → Pt K}

@@ -60,8 +60,6 @@ structure RankTwoBlockWithMonodromy (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField
     ∃ H : Subgroup (PadicHodge.Γ p), H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧ IsWeilDelignePure ι 1 H (PadicHodge.localPullbackRep j Y) ∧
       (P ∉ U → PadicHodge.Crys H (PadicHodge.localPullbackRep j Y) ∧ IsWeilDelignePureZeroMonodromy ι 1 H (PadicHodge.localPullbackRep j Y))
 namespace T
-def EllipticCurveMultiplicativeOnPlaces : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb)), Fd M →
-  IsStableFinitePlaceSet M U → U.Nonempty → ∃ (E : Rep 2 (Ol p)) (π : Cusp M (Fin 2)), RankTwoBlockWithMonodromy ι M U 0 1 E π
 def BlkSOf : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M],  Fd M →
   (∀ (B₀ : Finset ℕ) (U : Set (Ideal Zb)) (a b : ℤ) (Y : Rep 2 (Ol p)) (π : Cusp M (Fin 2)), (∀ P ∈ U, (p : Zb) ∉ P) →
     Blk ι M B₀ U 1 (fun _ => a) (fun _ => b) Y π → IsRankTwoBlock ι M U a b Y π → RankTwoBlockWithMonodromy ι M U a b Y π) ∧
@@ -83,8 +81,6 @@ namespace SemistableCompatibility.I
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DeRhamReciprocity DeRhamReciprocity.N DeRhamReciprocity.F
 variable {p n : ℕ} [Fact p.Prime]
-def HasAtMostOnePlaceOverP (p : ℕ) (M : Fld) (U : Set (Ideal Zb)) : Prop := ∀ P ∈ U, ∀ P' ∈ U, (p : Zb) ∈ P → (p : Zb) ∈ P' →
-  ∃ g ∈ Gal M, P' = g • P
 def HasLargeJInvariantAt (p : ℕ) [Fact p.Prime] (C : ℝ) (W : WeierstrassCurve Qb) (P : Ideal Zb) : Prop :=
   ∀ j : Qb →+* Ql p, PadicHodge.Ind j P → C < ‖j (W.c₄ ^ 3 / W.Δ)‖
 def TUb (p : ℕ) [Fact p.Prime] (C : ℝ) : Prop := ∀ (M : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p])
@@ -102,10 +98,6 @@ structure IsMultiplicativeOrdinaryCurve (p : ℕ) [Fact p.Prime] (M : Fld) (U : 
   ord : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → P ∉ U → ∃ a : ℤ, EllipticTateModule.GoodAt M W P a ∧ ¬ (p : ℤ) ∣ a
   big : ∀ P ∈ U, (p : Zb) ∈ P → HasLargeJInvariantAt p (tateUniformizationConstant p) W P
 namespace T
-def EllipticCurveOneMultiplicativePlace : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb)), Fd M →
-  IsStableFinitePlaceSet M U → HasAtMostOnePlaceOverP p M U → (∃ P ∈ U, (p : Zb) ∉ P) → ∃ (E : Rep 2 (Ol p)) (π : Cusp M (Fin 2)), RankTwoBlockWithMonodromy ι M U 0 1 E π
-def ExistsMultiplicativeOrdinaryCurve : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (U : Set (Ideal Zb)), Fd M → IsStableFinitePlaceSet M U →
-  HasAtMostOnePlaceOverP p M U → (∃ P ∈ U, (p : Zb) ∉ P) → ∃ W : WeierstrassCurve Qb, IsMultiplicativeOrdinaryCurve p M U W
 def CurveModularitySphericalOverP : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb))
   (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) → IsMultiplicativeOrdinaryCurve p M U W →
   EllipticTateModule.Tate M W e ρ → ∃ π : Cusp M (Fin 2), IsAttachedToUnitaryCuspForm False M ι 1 (fun _ => ({0, 1} : Multiset ℤ)) (EllipticTateModule.du ρ) π ∧
@@ -116,43 +108,9 @@ def CurveBigImage : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField 
 def CurveMonodromyAwayFromP : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (U : Set (Ideal Zb))
   (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → IsMultiplicativeOrdinaryCurve p M U W → EllipticTateModule.Tate M W e ρ →
   ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → (InertiaImageInfinite M P (EllipticTateModule.du ρ) ↔ P ∈ U)
-def EllipticDeRhamWeights : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (U : Set (Ideal Zb))
-  (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) → IsMultiplicativeOrdinaryCurve p M U W →
-  EllipticTateModule.Tate M W e ρ → DrW M (fun _ => ({0, 1} : Multiset ℤ)) (EllipticTateModule.du ρ)
-def EllipticMonodromyOverP : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (U : Set (Ideal Zb))
-  (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → HasAtMostOnePlaceOverP p M U → (∃ P ∈ U, (p : Zb) ∉ P) → IsMultiplicativeOrdinaryCurve p M U W →
-  EllipticTateModule.Tate M W e ρ → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → (NZp M P (EllipticTateModule.du ρ) ↔ P ∈ U)
 def EllipticPureOffP : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb))
   (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → IsMultiplicativeOrdinaryCurve p M U W → EllipticTateModule.Tate M W e ρ →
   ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → IsPureOfWeightAt ι M P (EllipticTateModule.du ρ) 1
-def EllipticPureOverP : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb))
-  (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → HasAtMostOnePlaceOverP p M U → (∃ P ∈ U, (p : Zb) ∉ P) →
-  IsMultiplicativeOrdinaryCurve p M U W → EllipticTateModule.Tate M W e ρ → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → ∀ j : Qb →+* Ql p, PadicHodge.Ind j P →
-    ∃ H : Subgroup (PadicHodge.Γ p), H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧ IsWeilDelignePure ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧
-      (P ∉ U → PadicHodge.Crys H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧ IsWeilDelignePureZeroMonodromy ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)))
-def EllipticBlockOnePlaceOfInputs : Prop := EllipticTateModule.T.TateModuleExistence → ExistsMultiplicativeOrdinaryCurve → CurveModularitySphericalOverP → CurveBigImage → CurveMonodromyAwayFromP → EllipticMonodromyOverP → EllipticDeRhamWeights → EllipticPureOffP → EllipticPureOverP → EllipticCurveOneMultiplicativePlace
-end T
-end SemistableCompatibility.I
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-
-noncomputable section
-namespace SemistableCompatibility.I
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-namespace T
-def TateCurvePadicMonodromy : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]) (P : Ideal Zb),
-  EllipticTateModule.IsEllipticCurveOver M W → EllipticTateModule.Tate M W e ρ → P.IsMaximal → (p : Zb) ∈ P → ¬ TotallyRealModularity.IsJIntegralAt W P → ∀ j : Qb →+* Ql p, PadicHodge.Ind j P →
-  ∃ (H : Subgroup (PadicHodge.Γ p)) (r : PadicHodge.Γ p → Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p)) (N : Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p)),
-    H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧ PadicHodge.IsWeilDeligneRepOf H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) r N ∧ N ≠ 0
-def TateSh : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]) (P : Ideal Zb),
-  EllipticTateModule.IsEllipticCurveOver M W → EllipticTateModule.Tate M W e ρ → P.IsMaximal → (p : Zb) ∈ P → ¬ TotallyRealModularity.IsJIntegralAt W P → ∀ j : Qb →+* Ql p, PadicHodge.Ind j P →
-  ∃ (H : Subgroup (PadicHodge.Γ p)) (X : GL (Fin 2) (PadicHodge.Qp p)), H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧
-    ∀ g ∈ H, (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 1 0 = 0 ∧ (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 0 0 = 1 ∧
-      (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 1 1 = ((PadicHodge.epsL g)⁻¹ : (PadicHodge.Qp p)ˣ)
 end T
 end SemistableCompatibility.I
 end
@@ -167,42 +125,9 @@ namespace SemistableCompatibility.I
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 def QuadUnr (M M' : Fld) (P : Ideal Zb) : Prop :=
   M ≤ M' ∧ FiniteDimensional ℚ M' ∧ (Gal M').relIndex (Gal M) = 2 ∧ Ine P ⊓ Gal M ≤ Gal M' ∧ ¬ loc M P ≤ Gal M'
-def IsCongruentModPrimePow {m : ℕ} {p : ℕ} [Fact p.Prime] (H : Subgroup (PadicHodge.Γ p)) (n : ℕ) (ρ ρ' : PadicHodge.LRep p m) : Prop :=
-  ∃ X : GL (Fin m) (PadicHodge.Qp p), ∀ g ∈ H, ∀ a b, ‖((X * ρ g * X⁻¹).val - (ρ' g).val) a b‖ ≤ ‖(p : PadicHodge.Qp p)‖ ^ n ∧
-    ‖(X * ρ g * X⁻¹).val a b‖ ≤ 1
 namespace T
-def TateShR : Prop := ∀ (p : ℕ) [Fact p.Prime] (M M' : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]) (P : Ideal Zb),
-  EllipticTateModule.IsEllipticCurveOver M W → EllipticTateModule.Tate M W e ρ → P.IsMaximal → (p : Zb) ∈ P → ¬ TotallyRealModularity.IsJIntegralAt W P → QuadUnr M M' P →
-  ∀ j : Qb →+* Ql p, PadicHodge.Ind j P → ∃ X : GL (Fin 2) (PadicHodge.Qp p), ∀ g ∈ PadicHodge.localGaloisComap j M' P,
-    (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 1 0 = 0 ∧ (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 0 0 = 1 ∧
-      (X * PadicHodge.localPullbackRep j (EllipticTateModule.du ρ) g * X⁻¹).val 1 1 = ((PadicHodge.epsL g)⁻¹ : (PadicHodge.Qp p)ˣ)
-def NoCrysN : Prop := ∀ (p m : ℕ) [Fact p.Prime] (H : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p m) (lo hi : ℤ),
-  IsOpen (H : Set (PadicHodge.Γ p)) → PadicHodge.IsRepL H ρ → PadicHodge.IsIntegralRepOn H ρ → ¬ PadicHodge.Crys H ρ → ∃ n : ℕ, ∀ σ : PadicHodge.LRep p m,
-    PadicHodge.IsRepL H σ → PadicHodge.IsIntegralRepOn H σ → PerfectRingCohomology.IsCrystallineWithWeights H σ (Set.Icc lo hi) → ¬ IsCongruentModPrimePow H n σ ρ
-def ApproxT : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]) (P : Ideal Zb) (n : ℕ)
-  (j : Qb →+* Ql p), EllipticTateModule.IsEllipticCurveOver M W → EllipticTateModule.Tate M W e ρ → P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P → ∃ ε > (0 : ℝ),
-  ∀ (W' : WeierstrassCurve Qb) e' (ρ' : Rep 2 ℤ_[p]), EllipticTateModule.IsEllipticCurveOver M W' → EllipticTateModule.Tate M W' e' ρ' →
-    ‖j W'.a₁ - j W.a₁‖ < ε → ‖j W'.a₂ - j W.a₂‖ < ε → ‖j W'.a₃ - j W.a₃‖ < ε → ‖j W'.a₄ - j W.a₄‖ < ε →
-    ‖j W'.a₆ - j W.a₆‖ < ε →
-    IsCongruentModPrimePow (PadicHodge.localGaloisComap j M P) n (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ')) (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ))
-def CurvePadicApproximation : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (U : Set (Ideal Zb)) (S : Finset (Ideal Zb))
-  (W₀ : Ideal Zb → WeierstrassCurve Qb) (j : Ideal Zb → Qb →+* Ql p) (ε : ℝ), Fd M → IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) →
-  0 < ε → (∀ P ∈ S, P ∈ U ∧ (p : Zb) ∈ P ∧ EllipticTateModule.IsEllipticCurveOver M (W₀ P) ∧ ¬ TotallyRealModularity.IsJIntegralAt (W₀ P) P ∧ PadicHodge.Ind (j P) P) →
-  ∃ W : WeierstrassCurve Qb, IsMultiplicativeOrdinaryCurve p M U W ∧ ∀ P ∈ S,
-    ‖j P W.a₁ - j P (W₀ P).a₁‖ < ε ∧ ‖j P W.a₂ - j P (W₀ P).a₂‖ < ε ∧ ‖j P W.a₃ - j P (W₀ P).a₃‖ < ε ∧
-    ‖j P W.a₄ - j P (W₀ P).a₄‖ < ε ∧ ‖j P W.a₆ - j P (W₀ P).a₆‖ < ε
-def KummerExtensionSemistable₂ : Prop := ∀ (p : ℕ) [Fact p.Prime] (H : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p 2), IsOpen (H : Set (PadicHodge.Γ p)) →
-  PadicHodge.IsRepL H ρ → (∀ g ∈ H, (ρ g).val 1 0 = 0 ∧ (ρ g).val 0 0 = 1 ∧ (ρ g).val 1 1 = ((PadicHodge.epsL g)⁻¹ : (PadicHodge.Qp p)ˣ)) →
-  PadicHodge.SSt H ρ ∧ PadicHodge.DeR H ρ ∧ ∀ γ, PadicHodge.HasHT H ρ γ {0, 1}
 def EllipticBlockGeneral : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb)), Fd M →
   IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) → ∃ (E : Rep 2 (Ol p)) (π : AutomorphicRepresentationsGL.Cusp M (Fin 2)), RankTwoBlockWithMonodromy ι M U 0 1 E π
-def EllipticPureOverPGeneral : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb))
-  (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) →
-  IsMultiplicativeOrdinaryCurve p M U W → EllipticTateModule.Tate M W e ρ → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → ∀ j : Qb →+* Ql p, PadicHodge.Ind j P →
-    ∃ H : Subgroup (PadicHodge.Γ p), H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧ IsWeilDelignePure ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧
-      (P ∉ U → PadicHodge.Crys H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧ IsWeilDelignePureZeroMonodromy ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)))
-def EllipticBlockGeneralOfInputs : Prop := TateCurvePadicMonodromy → TateSh → KummerExtensionSemistable₂ → ExistsMultiplicativeOrdinaryCurve → CurveModularitySphericalOverP → CurveBigImage → CurveMonodromyAwayFromP → EllipticPureOffP → EllipticPureOverPGeneral →
-  (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.WeilDeligneLaws p) → (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) → EllipticBlockGeneral
 end T
 end SemistableCompatibility.I
 end
@@ -270,25 +195,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-namespace SemistableCompatibility.I
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity DeRhamReciprocity.N DeRhamReciprocity.F
-namespace T
-def StDens : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (P₀ : Ideal Zb) (J : Type)
-  [Fintype J] (e : J → ℕ) (τ : ∀ l, Rep (e l) (Ol p)) (ν : J → HodgeTateWeightFamily p), AutomorphyLifting.IsDefiniteUnitaryBaseField p 2 M → ContainsTwoPRootsOfUnity p M → P₀.IsMaximal →
-  (p : Zb) ∈ P₀ → (∀ l, IsRep (Gal M) (τ l) ∧ AutomorphyLifting.UnrAe M (τ l) ∧ DrW M (ν l) (τ l)) →
-  ∃ m₀ : ℕ, ∀ m ≥ m₀, ∃ ε Y π, IsSteinbergBlock ι M P₀ m ε Y π ∧ ∀ l, Dens M Y (τ l)
-end T
-end SemistableCompatibility.I
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
 namespace SemistableCompatibility.AdjointSubquotientSpread
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DeRhamReciprocity DeRhamReciprocity.N DeRhamReciprocity.F PadicHodge PH
@@ -302,12 +208,6 @@ def AdSubQ : Prop := ∀ (n m : ℕ) (H : Subgroup (PadicHodge.Γ p)) (ρ : LRep
   (∀ g ∈ H, ∀ X : W, ∃ h : (ρ g).val * X.1 * (ρ g)⁻¹.val ∈ W, f ⟨_, h⟩ = (σ g).val * f X * (σ g)⁻¹.val) →
   ∀ a ∈ M', ∀ b ∈ M', a ≠ b → ∃ c ∈ M, ∃ d ∈ M, a - b = c - d
 
-def weightDiameter (M : Multiset ℤ) : ℕ := (M.map fun c => (M.map fun d => (c - d).natAbs).sup).sup
-
-theorem le_weightDiameter {M : Multiset ℤ} {c d : ℤ} (hc : c ∈ M) (hd : d ∈ M) : (c - d).natAbs ≤ weightDiameter M :=
-  le_trans (Multiset.le_sup (Multiset.mem_map_of_mem (fun d => (c - d).natAbs) hd))
-    (Multiset.le_sup (Multiset.mem_map_of_mem (fun c => (M.map fun d => (c - d).natAbs).sup) hc))
-
 end SemistableCompatibility.AdjointSubquotientSpread
 
 namespace SemistableCompatibility.AdjointSubquotientSpread
@@ -320,54 +220,7 @@ theorem restr (hLL : PadicHodge.T.HodgeTateDeRhamProperties p) {n : ℕ} {H H' :
   have h := hLL.res n H H' ρ ρ 1 1 hop (fun g hg => by simpa using hle hg) (fun g _ => by simp)
   exact ⟨h.2.2.1 hd, (AdjointHodgeTateContradiction.res_one hLL 1 hop hle (fun g _ => by simp)).2.1 (hLL.hodgeTateOfDeRham n H ρ hd) μ hh⟩
 
-theorem no_quo (hLL : PadicHodge.T.HodgeTateDeRhamProperties p) (hT : PadicHodge.T.Trans p) (hQ : AdSubQ p) {M N : Fld} {P₀ : Ideal Zb}
-    {j : Qb →+* Ql p} {m n : ℕ} {Y : Rep 2 (Ol p)} {ρ : Rep n (Ol p)} {μ : HodgeTateWeightFamily p}
-    (hMN : M ≤ N) (hN : FiniteDimensional ℚ N) (hmax : P₀.IsMaximal) (hp : (p : Zb) ∈ P₀) (hj : PadicHodge.Ind j P₀)
-    (hY : DrW M (stW p m) Y) (hρ : DrW M μ ρ) (hq : AdQuo M (Gal N) Y ρ) : 2 * m + 1 ≤ weightDiameter (μ j) := by
-  have hM : FiniteDimensional ℚ M := (hY P₀ hmax hp).1.1
-  obtain ⟨hY1, hY2⟩ := (hY P₀ hmax hp).2 j hj
-  obtain ⟨hρ1, hρ2⟩ := (hρ P₀ hmax hp).2 j hj
-  have hopN := hT.op P₀ j N hj hN
-  have hopM := hT.op P₀ j M hj hM
-  have hle : localGaloisComap j N P₀ ≤ localGaloisComap j M P₀ := by
-    rw [hopN.2.1, hopM.2.1]; exact Subgroup.comap_mono (AutomorphicRepresentationsGL.gal_anti hMN)
-  obtain ⟨dY, hY'⟩ := restr hLL hopN.1 hle hY1 hY2
-  obtain ⟨dρ, hρ'⟩ := restr hLL hopN.1 hle hρ1 hρ2
-  obtain ⟨W, f, -, hr, heq⟩ := hq
-  have hmem : ∀ g ∈ localGaloisComap j N P₀, PadicHodge.res j g ∈ Gal N := fun g hg => by rw [hopN.2.1] at hg; exact hg
-  obtain ⟨c, hc, d, hd, hcd⟩ := hQ n 2 (localGaloisComap j N P₀) (localPullbackRep j ρ) (localPullbackRep j Y) W f 1 (μ j) (stW p m j) hopN.1 dρ dY
-    hρ' hY' hr (fun g hg X => heq (PadicHodge.res j g) (hmem g hg) X) ((m : ℤ) + 1) (by simp [stW]) (-(m : ℤ))
-    (by simp [stW]) (by omega)
-  have h := le_weightDiameter hc hd
-  rw [← hcd] at h
-  omega
-
 end SemistableCompatibility.AdjointSubquotientSpread
-
-namespace SemistableCompatibility.I
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity DeRhamReciprocity.N DeRhamReciprocity.F
-
-theorem stDens_of (hF : SemistableCompatibility.T.StF) (hJ : DeRhamReciprocity.JointDensityDichotomy) (hLL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p)
-    (hT : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.Trans p) (hQ : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.AdjointSubquotientSpread.AdSubQ p) :
-    SemistableCompatibility.I.T.StDens := by
-  intro p _ ι M _ P₀ J _ e τ ν hBf hMu hmax hp hτ
-  obtain ⟨m₁, hm₁⟩ := hF p ι M P₀ hBf hMu hmax hp
-  obtain ⟨j, hj⟩ := (hT p).ex P₀ hmax hp
-  refine ⟨max m₁ (Finset.univ.sup fun l => SemistableCompatibility.AdjointSubquotientSpread.weightDiameter (ν l j)), fun m hm => ?_⟩
-  obtain ⟨ε, Y, π, hs⟩ := hm₁ m (le_of_max_le_left hm)
-  refine ⟨ε, Y, π, hs, fun l => ?_⟩
-  obtain ⟨-, N, hMN, hN, hadj, hsc⟩ := hs.big
-  rcases hJ p 2 (e l) M N Y (τ l) le_rfl hMN hN hs.aut.att.1 (hτ l).1 hadj hsc with h | h
-  · exact h
-  · exfalso
-    have h1 := SemistableCompatibility.AdjointSubquotientSpread.no_quo (hLL p) (hT p) (hQ p) hMN hN hmax hp hj hs.dr (hτ l).2.2 h
-    have h2 : SemistableCompatibility.AdjointSubquotientSpread.weightDiameter (ν l j) ≤ Finset.univ.sup fun l => SemistableCompatibility.AdjointSubquotientSpread.weightDiameter (ν l j) :=
-      Finset.le_sup (f := fun l => SemistableCompatibility.AdjointSubquotientSpread.weightDiameter (ν l j)) (Finset.mem_univ l)
-    have h3 := le_of_max_le_right hm
-    omega
-
-end SemistableCompatibility.I
 
 end
 end
@@ -923,7 +776,6 @@ def inverseCyclotomicTwistMatrix (c : Γ p → ℤ_[p]) (g : Γ p) : Matrix (Fin
 theorem isUnit_det_inverseCyclotomicTwistMatrix (c : Γ p → ℤ_[p]) (g : Γ p) : IsUnit (inverseCyclotomicTwistMatrix c g).det := by
   rw [inverseCyclotomicTwistMatrix, Matrix.det_fin_two_of]; simp
 def inverseCyclotomicTwistGL (c : Γ p → ℤ_[p]) (g : Γ p) : GL (Fin 2) ℤ_[p] := Matrix.nonsingInvUnit _ (isUnit_det_inverseCyclotomicTwistMatrix c g)
-theorem inverseCyclotomicTwistGL_val (c : Γ p → ℤ_[p]) (g : Γ p) : (inverseCyclotomicTwistGL c g).val = inverseCyclotomicTwistMatrix c g := rfl
 end
 end SemistableCompatibility.KummerExtensionCharacter
 end
@@ -1013,8 +865,6 @@ namespace SemistableCompatibility.KummerSemistableType
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 open SemistableCompatibility.KummerExtensionCharacter SemistableCompatibility.KummerPeriodMatrix
-
-theorem fdBot : FiniteDimensional ℚ_[p] (⊥ : PadicCoeffField p) := inferInstance
 
 theorem padicInt_coe_eq_algebraMap (a : ℤ_[p]) : ((a : ℤ_[p]) : Qp p) = algebraMap ℤ_[p] (Qp p) a := by
   rw [IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (Qp p)]; rfl

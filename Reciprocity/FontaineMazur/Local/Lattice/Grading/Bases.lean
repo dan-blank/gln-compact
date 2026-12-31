@@ -40,8 +40,6 @@ theorem exists_isAxis {ϖ d : R} (nil : IsNilpotent ϖ) (spans : ∀ m : Matrix 
 
 theorem trace_fst (a : Mat ι R) : a.trace.1 = (a.map Prod.fst).trace := Prod.fst_sum
 
-theorem trace_snd (a : Mat ι R) : a.trace.2 = (a.map Prod.snd).trace := Prod.snd_sum
-
 end
 
 variable {I J : Type} {S : Scale I} {R : I → Type} [∀ i, CommRing (R i)] [∀ i, Finite (R i)] {M : I → ℕ} [∀ i, NeZero (M i)]

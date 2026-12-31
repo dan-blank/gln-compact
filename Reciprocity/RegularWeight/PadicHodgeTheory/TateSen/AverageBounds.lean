@@ -803,9 +803,6 @@ theorem Phi_smul (W : Matrix (Fin n) (Fin n) R⟦X⟧) (u : Rˣ) (c : R) (v : Fi
   ext m
   simp [coeff_mul, coeff_rescale, Finset.mul_sum, mul_left_comm]
 
-theorem Phi_zero (W : Matrix (Fin n) (Fin n) R⟦X⟧) (u : Rˣ) : Phi W u 0 = 0 := by
-  simpa using Phi_smul W u 0 0
-
 theorem Phi_sub (W : Matrix (Fin n) (Fin n) R⟦X⟧) (u : Rˣ) (v v' : Fin n → R⟦X⟧) :
     Phi W u (v - v') = Phi W u v - Phi W u v' := by
   have h := Phi_add W u (v - v') v'
@@ -855,10 +852,6 @@ theorem Phi_xmul_eq_smul (W : Matrix (Fin n) (Fin n) R⟦X⟧) (u : Rˣ) (j : �
     Finset.mul_sum, Finset.smul_sum, PowerSeries.smul_eq_C_mul, mul_pow]
   refine Finset.sum_congr rfl fun l _ => ?_
   ring
-
-theorem lvl_xmul_self (j : ℕ) (v : Fin n → R⟦X⟧) : Lvl j (mulXPowVector j v) := fun m hm => by
-  funext i
-  simp [coeffVector, mulXPowVector, coeff_X_pow_mul', Nat.not_le.2 hm]
 
 section
 variable (W : Matrix (Fin n) (Fin n) R⟦X⟧) (u : Rˣ)

@@ -730,8 +730,6 @@ theorem stepRingP_holds : StepRingP p :=
     (periodPointLaw_of p (xPLimG_of p (limX_holds p)) (crystalline_character_laws p) (finPtExM p))
     (curveThroughDiagonalPoints_of p (curveFamM p) (discDensM p) (discResHolds p) (powCM p) (crystalline_character_laws p))
 
-theorem stepRingAll : StepRing p := stepRingM p (stepRingP_holds p)
-
 theorem stepRingUAll : StepRingU p := stepRingU_of_stepRingP p (stepRingP_holds p)
 
 end PeriodModule

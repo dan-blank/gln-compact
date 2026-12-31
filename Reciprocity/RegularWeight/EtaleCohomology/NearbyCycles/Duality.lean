@@ -503,7 +503,6 @@ theorem qcqs_genericFibre {O K : Type} [CommRing O] [IsLocalRing O] [Field K] [A
     (Φ : Fib O K f) : IsQuasiCompactSeparated Φ.G := by
   have : IsAffineHom Φ.g := MorphismProperty.of_isPullback (P := @IsAffineHom) Φ.sqG.flip inferInstance
   exact IsQuasiCompactSeparated.of_hom Φ.g
-theorem qcqs_of_isAffine (X : SmallScheme₂) [IsAffine X] : IsQuasiCompactSeparated X := IsQuasiCompactSeparated.of_isAffine
 theorem noeth_S {O' K' : Type} [CommRing O'] [IsLocalRing O'] [Field K'] [Algebra O' K'] {A : SmallScheme₂} {f' : A ⟶ Sp O'}
     {n : ℕ} {t : Fin n → Γ(A, ⊤)} (hA : IsAff f' t) (Φ' : Fib O' K' f') : IsAffine Φ'.S ∧ IsNoetherian Φ'.S := by
   have hS := hA.bc Φ'.sqS

@@ -69,13 +69,6 @@ theorem goodForm_mul {k k' : ℕ} {f g : InfiniteFrame F → ℂ} (hf : Gd Γ Λ
     obtain ⟨v', hv', hl'⟩ := hg.bv γ hγ
     exact ⟨fun δ => v δ * v' δ, fun c => differentiableOn_mul_boundary (hv c) (hv' c), fun ζ δ hs => (hl ζ δ hs).mul (hl' ζ δ hs)⟩
 
-theorem goodForm_pow {k : ℕ} {f : InfiniteFrame F → ℂ} (hf : Gd Γ Λ k f) (e : ℕ) : Gd Γ Λ (e * k) fun Z => f Z ^ e := by
-  induction e with
-  | zero => simpa using goodForm_const (Γ := Γ) (Λ := Λ) 1 0 (Or.inl rfl)
-  | succ e ih =>
-    have := goodForm_mul ih hf
-    simpa [pow_succ, Nat.succ_mul] using this
-
 structure IsNonvanishingFamily (k : ℕ) {ι : Type} (f : ι → InfiniteFrame F → ℂ) : Prop where
   int : ∀ Z, IsNeg Z → ∃ i, f i Z ≠ 0
   boundary₂ : ∀ g : GL BlockIndex₅ F, IsUni g → ∀ ζ δ, IsStandardBoundarySequence ζ δ →

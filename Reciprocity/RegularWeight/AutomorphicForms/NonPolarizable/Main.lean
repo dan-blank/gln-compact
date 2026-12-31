@@ -39,8 +39,6 @@ theorem nonPolarizableStatements_holds : NonPolarizableStatements :=
   ⟨nSt_holds, genericLocusProperties_holds, genP_holds, virtualTracesFromGaloisPoints_holds, faceVanishingWithCoefficients_holds, productAnnihilationWithCoefficients_holds, coefficientDevissage_holds, levelBasicProperties_holds, branching_holds, algebraicLatticeClosure_holds,
     decompositionOfHighestWeight_holds, unipotentCrossedHomAtLevel_holds, flagW_holds, twI_holds, parabolicAnnihilationOfInputs_holds, boundaryVirtualTraceInduction_holds, fullLevelVirtualTraceOfIntegral_holds, virtualTraceRankInduction_holds, eigenclassExistenceOfInputs_holds, auxiliary_statement_holds₈⟩
 theorem dsB_of_interiorClasses (s : Prop) (h : ∀ n, 0 < n → InteriorClassesShiftFamilies s n) : DsB s := dsB_of_statements_of_interiorClasses nonPolarizableStatements_holds ext_holds s h
-theorem geoN0_of_interior_regular_limit (s : Prop) (h : ∀ n, 0 < n → InteriorClassesShiftFamilies s n) (r : PolarisedRegularInWeightBox s) (l : AlgebraLimitTheorem s) : ConstituentsRegularOverGoodField s :=
-  geometricRegularOfLimit_holds s UnitaryTraceFormula.pLC FramedDeformation.CrystallineBox.tQs_holds etaWithGaloisCharacterExists_holds (dsB_of_interiorClasses s h) r l
 theorem geoB0_of_interior_box_limit (s : Prop) (h : ∀ n, 0 < n → InteriorClassesShiftFamilies s n) (r : PolarisedBoxAtPlace s) (l : BoxLimitTheorem s) : GeoB0 s :=
   geometricBoxOfLimit_holds s UnitaryTraceFormula.pLC FramedDeformation.CrystallineBox.tQs_holds etaWithGaloisCharacterExists_holds (dsB_of_interiorClasses s h) r l
 end NonPolarizableAndCovers.J

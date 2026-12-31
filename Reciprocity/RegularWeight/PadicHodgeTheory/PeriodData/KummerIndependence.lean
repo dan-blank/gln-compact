@@ -47,9 +47,6 @@ theorem le_fixingSubgroup_bot (H : Subgroup (Γ p)) : H ≤ conjugatesFixer (⊥
   rw [ha, AlgHom.commutes]
   exact g.commutes r
 
-theorem coe_cyclotomicCoeff (E : PadicCoeffField p) (g : Γ p) :
-    ((cyclotomicCharacterCoeffField E g : E) : Qp p) = algebraMap ℚ_[p] (Qp p) ((cyclotomicCharacter (Qp p) p g.toRingEquiv).val : ℤ_[p]) := rfl
-
 theorem val_bot (E : PadicCoeffField p) (x : (⊥ : PadicCoeffField p)) :
     ((algebraMap ℚ_[p] E (IntermediateField.botEquiv ℚ_[p] (Qp p) x) : E) : Qp p) = (x : Qp p) := by
   obtain ⟨r, rfl⟩ := (IntermediateField.botEquiv ℚ_[p] (Qp p)).symm.surjective x
@@ -162,7 +159,6 @@ theorem constDeRhamTensor_apply (a : Qp p) (σ : Sg E) : constDeRhamTensor E a �
 theorem deRhamTensor_algebraMap_apply (c : E) (σ : Sg E) : algebraMap E (DDr E) c σ = G.fD p (σ c) := rfl
 theorem permutedGalois_apply (g : Γ p) (x : DDr E) (σ : Sg E) :
     permutingGaloisAction E g x σ = σDp g (x (((g⁻¹ : Γ p) : Qp p →ₐ[ℚ_[p]] Qp p).comp σ)) := rfl
-theorem deRhamTensor_add_apply (x y : DDr E) (σ : Sg E) : (x + y) σ = x σ + y σ := rfl
 theorem deRhamTensor_mul_apply (x y : DDr E) (σ : Sg E) : (x * y) σ = x σ * y σ := rfl
 theorem deRhamTensor_sum_apply {α : Type} (s : Finset α) (f : α → DDr E) (σ : Sg E) :
     (∑ k ∈ s, f k) σ = ∑ k ∈ s, f k σ := Finset.sum_apply σ s f
@@ -444,9 +440,6 @@ theorem cyclotomicTwistedAction_const_mul (g : Γ p) (a : Qp p) (x : ι ⊕ Fin 
   rw [cyclotomicTwistedAction₅, firstOrderDeRhamAction_const_mul]
   funext j
   simp only [cyclotomicTwistedAction₅, Pi.smul_apply, mul_smul_comm]
-
-theorem cyclotomicTwistedAction_add (g : Γ p) (x z : ι ⊕ Fin s → DDr E) : cyclotomicTwistedAction₅ V y h g (x + z) = cyclotomicTwistedAction₅ V y h g x + cyclotomicTwistedAction₅ V y h g z := by
-  rw [cyclotomicTwistedAction₅, cyclotomicTwistedAction₅, cyclotomicTwistedAction₅, firstOrderDeRhamAction_add, smul_add]
 
 theorem cyclotomicTwistedAction_sum (g : Γ p) {α : Type} (t : Finset α) (f : α → ι ⊕ Fin s → DDr E) :
     cyclotomicTwistedAction₅ V y h g (∑ a ∈ t, f a) = ∑ a ∈ t, cyclotomicTwistedAction₅ V y h g (f a) := by

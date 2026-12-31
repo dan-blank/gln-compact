@@ -132,7 +132,6 @@ def R4 (A : Type) [CommRing A] : Matrix (EvenUnitaryIndex Rank.r) (EvenUnitaryIn
 theorem conjTranspose_reindexFin {A : Type} [CommRing A] [StarRing A] (M : Matrix (EvenUnitaryIndex Rank.r) (EvenUnitaryIndex Rank.r) A) : (R4 A M)ᴴ = R4 A Mᴴ := by
   simp only [R4, Matrix.reindexAlgEquiv_apply, Matrix.conjTranspose_reindex]
 theorem reindexGL_val₂ {A : Type} [CommRing A] (g : GL (EvenUnitaryIndex Rank.r) A) : (IwahoriModel.VH.reindexGL₃ g).val = R4 A g.val := rfl
-theorem reindexGL_inv_val {A : Type} [CommRing A] (g : GL (EvenUnitaryIndex Rank.r) A) : ((IwahoriModel.VH.reindexGL₃ g)⁻¹).val = R4 A (g⁻¹).val := rfl
 theorem scalarBlock_mem_integers {c : AutomorphicRepresentationsGL.FiniteAdeles₄ E} (h : c ∈ AutomorphicRepresentationsGL.IntegralFiniteAdeles₃ E) (i j) : ScalarBlock₂ c i j ∈ AutomorphicRepresentationsGL.IntegralFiniteAdeles₃ E := by
   simp only [ScalarBlock₂, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
   split_ifs
@@ -256,7 +255,6 @@ def splitArchimedeanData : Arc (E := E) (MatrixWithHermitianInvolution E) (2 * R
     show Module.finrank E (Matrix (EvenUnitaryIndex Rank.r) (EvenUnitaryIndex Rank.r) E) = _
     rw [Module.finrank_matrix, Module.finrank_self, card_IH]; ring
 def cFU : GL (Fin (2 * Rank.r)) ℂ := ⟨cF, cF, finDiagonalizer_mul_self, finDiagonalizer_mul_self⟩
-theorem finDiagonalizerUnit_inv_val : (cFU⁻¹).val = cF := rfl
 theorem splitArchimedeanData_form (i : (splitArchimedeanData E).I) : (splitArchimedeanData E).S i = cF * R4 ℂ (EvenFormMatrix Rank.r ℂ) * cF := finDiagonalizer_conj_hermitianForm.symm
 theorem card_filter_sign_eq_one : (Finset.univ.filter fun k => sgF k = 1).card = Rank.r := by
   have e : (Finset.univ.filter fun k => sgF k = 1).card = (Finset.univ.filter fun a : EvenUnitaryIndex Rank.r => sgH a = 1).card := by

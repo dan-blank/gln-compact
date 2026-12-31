@@ -174,13 +174,6 @@ theorem pullbackOnLimit_id {X : UnitarySimilitudeShimura.SmallScheme₃} (i : �
   change ((IntegralAdicCohomology.map fun n => ConstantSheafCohomology.pull (𝟙 X) (Zn l n) i) x).1 n = x.1 n
   rw [IntegralAdicCohomology.pull_apply, ConstantSheafCohomology.pull_id]; rfl
 
-theorem pullbackOnLimit_comp {X Y Z : UnitarySimilitudeShimura.SmallScheme₃} (a : X ⟶ Y) (b : Y ⟶ Z) (i : ℕ) :
-    pullbackOnLimit (l := l) (a ≫ b) i = pullbackOnLimit a i ∘ₗ pullbackOnLimit b i := by
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  change ((IntegralAdicCohomology.map fun n => ConstantSheafCohomology.pull (a ≫ b) (Zn l n) i) x).1 n =
-    ((IntegralAdicCohomology.map fun n => ConstantSheafCohomology.pull a (Zn l n) i) ((IntegralAdicCohomology.map fun n => ConstantSheafCohomology.pull b (Zn l n) i) x)).1 n
-  rw [IntegralAdicCohomology.pull_apply, IntegralAdicCohomology.pull_apply, IntegralAdicCohomology.pull_apply, ConstantSheafCohomology.pull_comp]; rfl
-
 theorem pull_as_op {C X' : UnitarySimilitudeShimura.SmallScheme₃} (y : C ⟶ UnitarySimilitudeShimura.Sp Qb) [LocallyOfFiniteType y] (d₁ : C ⟶ X') (i : ℕ) :
     pullbackOnLimit (l := l) d₁ i = opT d₁ (𝟙 C) i := by
   rw [opT_eq_comp, traceOnLimit_id y, LinearMap.id_comp]

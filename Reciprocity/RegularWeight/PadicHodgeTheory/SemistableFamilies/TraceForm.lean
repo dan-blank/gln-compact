@@ -462,15 +462,10 @@ theorem torsionLiu_holds (p : ℕ) [Fact p.Prime] : TorsionLiu p := by
   obtain ⟨a, b, c, d, e, f, g⟩ := H p
   exact torsionLiu_of_laws p a b c d e f g
 
-theorem modBox_of : ModBox :=
-  (modularBoxImplication_holds (fun p _ => torsionLiu_holds H p) (fun p _ => (H p).2.2.2.2.2.2) boxCW_holds).1
-
 theorem algBox_of : AlgBox :=
   (modularBoxImplication_holds (fun p _ => torsionLiu_holds H p) (fun p _ => (H p).2.2.2.2.2.2) boxCW_holds).2
 
 theorem ptBox_of : PtBox := pointBoxImplication_holds (algBox_of H) FramedDeformation.CrystallineBox.tracesToMatrices_holds
-
-theorem crLimS_of : CrystallineSemisimpleLimit := crystallineLimitImplication_holds (algBox_of H) FramedDeformation.CrystallineBox.tQs_holds
 
 theorem _root_.SemistableCompatibility.semistableBox_closed_under_limits : SemistableCompatibility.T.SemistableBoxLimit := by
   intro l m _ lo hi hle k P r d hAt hrep hd0 hd1 h

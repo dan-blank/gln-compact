@@ -1383,38 +1383,6 @@ theorem multiplier_deRham_of_tensor_summand (B : Basic) (H : Hodge) {p n : ℕ} 
   obtain ⟨ν, hν⟩ := H.subD p (n * n) F Bool _ _ τ _ hfF hsum hgt
   exact ⟨ν true, hν true⟩
 
-theorem deRham_char_potentially_eq_cyclotomic_pow (B : Basic) (H : Hodge) {p n : ℕ} [Fact p.Prime] {F : Fld} {ρ : Rep p n} {χ : AbsGaloisRat → (Ql p)ˣ} {ν : HTw p}
-    (hF : Nice F) (hχm : ∀ a ∈ GalP F, ∀ b ∈ GalP F, χ (a * b) = χ a * χ b)
-    (hχr : IsRep F (chRep χ)) (hg : Geo .dR F ν (chRep χ)) :
-    ∃ (a : ℤ) (N : Fld), IsFiniteOverRat N ∧ F ≤ N ∧ ∀ g ∈ Gal N, (χ g : Ql p) = eps p g ^ a := by
-  have hfF := finiteDimensional_field_of_nice hF
-  obtain ⟨F0, hR0, hle0, hG0⟩ := ((B.cm.2.2.2.2 F hfF).2.2.2 hF).1
-  have hsub : Gal F ≤ GalP F := le_sup_left
-  have hop : IsOpen (Gal F : Set AbsGaloisRat) := (B.gal.2.1 F hfF).1
-  let f : AbsGaloisRat → Matrix (Fin 1) (Fin 1) (Ql p) := fun g => (chRep χ g).val
-  have hcont : ContinuousOn f (Gal F0) := by
-    intro g0 hg0
-    apply ContinuousAt.continuousWithinAt
-    have hg0' : g0 ∈ GalP F := hG0 ▸ hg0
-    have hc1 : ContinuousAt f (g0⁻¹ * g0) := by
-      rw [inv_mul_cancel]; exact hχr.2.continuousAt (hop.mem_nhds (one_mem _))
-    have hcomp : ContinuousAt (fun g => f g0 * f (g0⁻¹ * g)) g0 :=
-      continuousAt_const.mul (hc1.comp (continuous_const.mul continuous_id).continuousAt)
-    refine hcomp.congr ?_
-    have hmem : {g | g0⁻¹ * g ∈ Gal F} ∈ 𝓝 g0 := by
-      apply (hop.preimage (continuous_const.mul continuous_id)).mem_nhds; simp [one_mem]
-    filter_upwards [hmem] with g hg
-    have := hχm g0 hg0' (g0⁻¹ * g) (hsub hg)
-    simp only [mul_inv_cancel_left] at this
-    simp only [f, chRep, this, map_mul, Units.val_mul]
-  have hrep0 : IsRep F0 (chRep χ) := by
-    refine ⟨fun x hx y hy => ?_, hcont⟩
-    simp only [chRep]; rw [hχm x (hG0 ▸ hx) y (hG0 ▸ hy), map_mul]
-  have hg0 := H.desc p 1 .dR F0 F ν (chRep χ) hfF hle0 hrep0 hg
-  obtain ⟨a, N, hN, h0N, hN'⟩ := H.charR p F0 ν χ hR0 hg0
-  refine ⟨a, N ⊔ F, (B.gal.1 N F).2.2.1 hN hfF, le_sup_right, fun g hg => hN' g ?_⟩
-  rw [(B.gal.1 N F).2.1] at hg; exact hg.1
-
 end PolarisationSign
 end RegularReciprocity
 end

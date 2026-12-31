@@ -18,18 +18,8 @@ theorem integrable_constantTerm (c : Continuous F) (k : ℕ) (g : G K n) :
     Integrable (fun x => F (radical k x * g)) (matrixMeasure K n) :=
   (isTorus_matrix K n).integrable (by fun_prop)
 
-@[fun_prop] theorem continuous_constantTerm (c : Continuous F) (k : ℕ) : Continuous (constantTerm k F) :=
-  (isTorus_matrix K n).continuous_integral (by fun_prop)
-
-theorem norm_constantTerm_le (h : ∀ x, ‖F (radical k x * g)‖ ≤ M) : ‖constantTerm k F g‖ ≤ M :=
-  (norm_integral_le_of_norm_le_const (.of_forall h)).trans (by simp)
-
 theorem exists_of_constantTerm_ne_zero (h : constantTerm k F g ≠ 0) : ∃ x, F (radical k x * g) ≠ 0 :=
   exists_ne_zero_of_integral_ne_zero h
-
-theorem constantTerm_mul_right (k : ℕ) (F : G K n → ℂ) (y g : G K n) :
-    constantTerm k (fun g => F (g * y)) g = constantTerm k F (g * y) := by
-  simp only [constantTerm, mul_assoc]
 
 protected theorem HasOscillation.constantTerm (h : HasOscillation N m M F) (c : Continuous F) (k : ℕ) : HasOscillation N m M (constantTerm k F) :=
   (HasOscillation.integral (.of_forall fun x => h.left (radical k x)) (integrable_const M)
@@ -78,10 +68,6 @@ theorem IsWhittaker.unipotent_mul (h : IsWhittaker W) (hu : u ∈ unipotent n (A
 theorem IsWhittaker.fixedBy (h : IsWhittaker W) : FixedBy (unipotent n K) W := fun γ hγ g => by
   rw [h.unipotent_mul (rat_mem_unipotent hγ), psi_superSum_rat, one_mul]
 
-theorem IsWhittaker.norm_upper_mul (h : IsWhittaker W) (x : Fin n → Fin n → Adele K) (g : G K n) :
-    ‖W (upper x * g)‖ = ‖W g‖ := by
-  rw [h, norm_mul, norm_psi, one_mul]
-
 theorem integrable_whittaker (c : Continuous F) (g : G K n) :
     Integrable (fun x => F (upper x * g) * psi K (superSum x)) (matrixMeasure K n) :=
   (isTorus_matrix K n).integrable (by fun_prop)
@@ -92,9 +78,6 @@ theorem integrable_whittaker (c : Continuous F) (g : G K n) :
 theorem norm_whittaker_le (h : ∀ x, ‖F (upper x * g)‖ ≤ M) : ‖whittaker F g‖ ≤ M :=
   (norm_integral_le_of_norm_le_const (C := M) (.of_forall fun x => by rw [norm_mul, norm_psi, mul_one]; exact h x)).trans
     (by simp)
-
-theorem exists_of_whittaker_ne_zero (h : whittaker F g ≠ 0) : ∃ x, F (upper x * g) ≠ 0 :=
-  (exists_ne_zero_of_integral_ne_zero h).imp fun _ => left_ne_zero_of_mul
 
 theorem whittaker_mul_right (F : G K n → ℂ) (y g : G K n) : whittaker (fun g => F (g * y)) g = whittaker F (g * y) := by
   simp only [whittaker, mul_assoc]
@@ -131,10 +114,6 @@ theorem FixedBy.whittaker_upper (h : FixedBy (unipotent n K) F) (c : Continuous 
     integral_mul_const] at e
   simp only [whittaker, ← e, ← mul_assoc]
   rw [mul_right_comm, mul_comm (conj _), psi_mul_conj, one_mul]
-
-theorem FixedBy.isWhittaker_conj (h : FixedBy (unipotent n K) F) (c : Continuous F) :
-    IsWhittaker fun g => conj (whittaker F g) := fun x g => by
-  simp only [h.whittaker_upper c, map_mul, Complex.conj_conj]
 
 theorem IsWhittaker.integral_mul (hW : IsWhittaker W) (h : FixedBy (unipotent n K) F) (m : Measurable fun g => W g * F g)
     (int : Integrable (fun g => W g * F g) (quotientMeasure (unipotent n K))) :

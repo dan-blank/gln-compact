@@ -63,15 +63,6 @@ theorem tameQuot_bot [h : c.IsTame E] : c.TameQuot fun i => (⊥ : (E i).Sub) :=
   ⟨t, h.mono fun i h => ⟨.bot, slopeExcess_le .bot_top fun X hX _ _ => by
     rw [Bundle.val_bot, Sub.deg_bot]; linarith [(h X hX).1]⟩⟩
 
-theorem isTame_of_tame {C : ℝ} (dim : ∀ᶠ i in c.filter, (E i).dim ≤ C)
-    (h : c.TameSub fun i => (⊤ : (E i).Sub)) (k : c.TameQuot fun i => (⊥ : (E i).Sub)) : c.IsTame E := by
-  refine ⟨⟨C, dim⟩, fun ε pos => ((h.eventually pos).and (k.eventually pos)).exists.imp fun t h => ?_⟩
-  filter_upwards [h.1, h.2] with i h k X hX
-  have h₁ := (le_slopeDeficit _ _ hX bot_le le_top).trans h.2
-  have h₂ := (le_slopeExcess _ _ hX bot_le le_top).trans k.2
-  simp only [Bundle.val_top, Bundle.val_bot, Sub.deg_bot] at h₁ h₂
-  constructor <;> linarith
-
 section
 
 variable [c.IsTame E] [c.IsTame F] (t : ∀ i, Tensor (E i) (F i) (P i))
@@ -118,13 +109,6 @@ theorem TameSub.left (h : c.TameSub S) : c.TameSub fun i => (t i).left (S i) := 
 
 theorem TameQuot.left (h : c.TameQuot S) : c.TameQuot fun i => (t i).left (S i) := by
   simpa using h.tensor t (c.tameQuot_bot F)
-
-variable (c) in
-include t in
-theorem isTame_of_tensor : c.IsTame P := by
-  obtain ⟨C, pos, dim⟩ := dims_le c E F
-  exact isTame_of_tame (dim.mono fun i h => (t i).dim_eq.trans_le (mul_le_mul h.1 h.2 (dim_nonneg _) pos.le))
-    (by simpa using (c.tameSub_top E).left t) (by simpa using (c.tameQuot_bot E).left t)
 
 end
 

@@ -493,8 +493,6 @@ open SmallSequenceLimit FixedMatricesTower
 
 abbrev padicAlgClosureEmbedding : Qp p →+* ℂ_[p] := algebraMap (Qp p) ℂ_[p]
 
-theorem padicAlgClosureEmbedding_eq_coe (x : Qp p) : padicAlgClosureEmbedding x = (x : ℂ_[p]) := rfl
-
 theorem norm_padicAlgClosureEmbedding (x : Qp p) : ‖padicAlgClosureEmbedding x‖ = ‖x‖ := PadicComplex.norm_extends p x
 
 theorem padicAlgClosureEmbedding_injective : Function.Injective (padicAlgClosureEmbedding (p := p)) := (padicAlgClosureEmbedding (p := p)).injective

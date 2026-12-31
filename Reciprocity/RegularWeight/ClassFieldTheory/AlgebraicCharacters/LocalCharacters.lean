@@ -33,11 +33,6 @@ theorem congr_on (H : Subgroup (Γ p)) (ho : IsOpen (H : Set (Γ p))) {n : ℕ} 
     fun g hg => by simp [e g hg]
   exact ⟨a, c, fun h γ M => by simpa using (d h).2 γ M⟩
 
-theorem isRepL_on {H : Subgroup (Γ p)} {n : ℕ} {ρ ρ' : LRep p n} (e : ∀ g ∈ H, ρ' g = ρ g)
-    (h : IsRepL H ρ) : IsRepL H ρ' :=
-  ⟨h.1, fun a ha b hb => by rw [e _ (H.mul_mem ha hb), e a ha, e b hb, h.2.1 a ha b hb],
-    h.2.2.congr fun g hg => by simp [e g hg]⟩
-
 theorem act_rank_one_apply (χ : Γ p → (Qp p)ˣ) (g : Γ p) (W : Matrix (Fin 1) (Fin 1) (Qp p ⊗[ℤ_[p]] Bcris p)) :
     act σB (dgL fun _ : Fin 1 => χ) g W 0 0 = algebraMap (Qp p) _ (χ g : Qp p) * algClosureTensorMap (σB g) (W 0 0) := by
   simp [act, dgL, Matrix.mul_apply]

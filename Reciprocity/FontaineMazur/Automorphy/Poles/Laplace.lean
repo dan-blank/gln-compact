@@ -197,9 +197,6 @@ theorem norm_term_le (h : AbsSumLEExp ℓ c M σ) (hz : σ ≤ z.re) (e : ι) :
   have := h.1 e
   rw [norm_mul, norm_kernel]; gcongr
 
-theorem norm_le (h : AbsSumLEExp ℓ c M σ) (hz : σ ≤ z.re) : ‖dirichlet ℓ c z‖ ≤ exp M :=
-  (tsum_of_norm_bounded h.2.hasSum (h.norm_term_le hz)).trans h.3
-
 theorem differentiableAt (h : AbsSumLEExp ℓ c M σ) (hz : σ < z.re) : DifferentiableAt ℂ (dirichlet ℓ c) z :=
   have o := isOpen_lt (continuous_const (y := σ)) Complex.continuous_re
   (Complex.differentiableOn_tsum_of_summable_norm (F := fun e s => c e * Complex.exp (-s * ℓ e)) h.2

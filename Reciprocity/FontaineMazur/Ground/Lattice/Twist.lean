@@ -73,9 +73,6 @@ theorem BoundedBy.vadd (h : Y.BoundedBy δ) (η : Λ) : (η +ᵥ Y).BoundedBy (|
   · rw [neg_add, add_vadd]; exact vadd_le_vadd (neg_le.1 (neg_le_abs η)) h.2
   · rw [add_vadd]; exact vadd_le_vadd (le_abs_self η) h.3
 
-theorem BoundedBy.abs_val_le (h : Y.BoundedBy δ) : |val Y| ≤ size δ * E.dim :=
-  abs_le.2 ⟨by simpa using val_mono h.2, by simpa using val_mono h.3⟩
-
 theorem BoundedBy.le_vadd (h : Y.BoundedBy δ) (h' : Z.BoundedBy η) : Y ≤ (δ + η) +ᵥ Z := by
   rw [add_vadd]; exact h.3.trans (vadd_le_vadd le_rfl (neg_vadd_le_iff.1 h'.2))
 
@@ -255,12 +252,5 @@ theorem convexOn_val_sup_vadd (Y Z : E.Lat) : ConvexOn ℝ univ fun δ : Λ => v
   rw [neg_add_cancel_right] at i
   rw [sub_eq_add_neg]
   linarith
-
-theorem concaveOn_val_inf_vadd (Y Z : E.Lat) : ConcaveOn ℝ univ fun δ : Λ => val (Y ⊓ (δ +ᵥ Z)) := by
-  refine ⟨convex_univ, fun δ _ η _ a b ha hb hab => ?_⟩
-  have c := (convexOn_val_sup_vadd Y Z).2 (mem_univ δ) (mem_univ η) ha hb hab
-  have k (δ : Λ) := eq_sub_of_add_eq' (val_sup_add_val_inf Y (δ +ᵥ Z))
-  simp only [k, val_vadd, size_add, size_smul, smul_eq_mul] at c ⊢
-  linear_combination c + (val Y + val Z) * hab
 
 end FontaineMazurTheory.Bundle.Lat

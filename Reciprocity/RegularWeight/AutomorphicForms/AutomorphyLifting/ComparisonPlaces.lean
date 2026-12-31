@@ -523,10 +523,6 @@ theorem liftX_of (T : Prop) (hT : FramedDeformation.T.StrongGlobalData) (hF : To
     (b1 : DeRhamReciprocity.BcX) (b2 : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (b3 : DeRhamReciprocity.AvoidFieldsAndWitnesses) (b4 : DeRhamReciprocity.CrystallineOverP₂) (b5 : DeRhamReciprocity.PotentiallyCrystallineLaws) (g : UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms) :
     DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory False T :=
   automorphy_lifting_crystalline T (pOneC_of hT hF hC hA hO hM hD) hS preFldM fldUpM grExM levExM autWtM crystallineBoxClosure_holds a1 a2 a3 b1 b2 b3 b4 b5 g
-theorem liftPhi_of (hT : FramedDeformation.T.StrongGlobalData) (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hA : AutomorphicCohomology.A2i) (hO : AutomorphicCohomology.A2o)
-    (hM : RegularReciprocity.W0.GaloisRepOfForms False) (hD : WeightedShifting.TraceEqOfEqOffCharacterKernel) (a1 : FramedDeformation.CrystallineBox.AlgBox) (a2 : FramedDeformation.T.BoxLaw) (a3 : FramedDeformation.T.CrystallineLinks)
-    (b1 : DeRhamReciprocity.BcX) (b2 : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (b3 : DeRhamReciprocity.AvoidFieldsAndWitnesses) (b4 : DeRhamReciprocity.CrystallineOverP₂) (g : UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms) : LiftPhi :=
-  liftPhiM (pOneC_of hT hF hC hA hO hM hD) preFldM fldUpM grExM autWtM crystallineBoxClosure_holds a1 a2 a3 b1 b2 b3 b4 g
 end NormFunctor
 end
 section
@@ -534,9 +530,6 @@ section
 namespace NormFunctor
 theorem pOneC (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.POneC :=
   pOneC_of FramedDeformation.gTop2_holds hF hC AutomorphicCohomology.a2i_holds AutomorphicCohomology.a2o_holds hM WeightedShifting.traceEqOfEqOffCharacterKernel_holds
-theorem liftPhi (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.LiftPhi :=
-  liftPhi_of FramedDeformation.gTop2_holds hF hC AutomorphicCohomology.a2i_holds AutomorphicCohomology.a2o_holds hM WeightedShifting.traceEqOfEqOffCharacterKernel_holds FramedDeformation.CrystallineBox.algBox FramedDeformation.boxLaw_holds FramedDeformation.crystallineLinks_holds
-    DeRhamReciprocity.sharedTransferHypotheses_holds.bc DeRhamReciprocity.sharedTransferHypotheses_holds.frattiniAvoidField₂ DeRhamReciprocity.sharedTransferHypotheses_holds.avoidFieldsTransfer DeRhamReciprocity.crBox UnitaryTraceFormula.Top.galW
 theorem liftX (T : Prop) (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hM : RegularReciprocity.W0.GaloisRepOfForms False) (hS : DegreeShiftingLocalGlobal) : DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory False T :=
   liftX_of T FramedDeformation.gTop2_holds hF hC AutomorphicCohomology.a2i_holds AutomorphicCohomology.a2o_holds hM WeightedShifting.traceEqOfEqOffCharacterKernel_holds hS FramedDeformation.CrystallineBox.algBox FramedDeformation.boxLaw_holds FramedDeformation.crystallineLinks_holds
     DeRhamReciprocity.sharedTransferHypotheses_holds.bc DeRhamReciprocity.sharedTransferHypotheses_holds.frattiniAvoidField₂ DeRhamReciprocity.sharedTransferHypotheses_holds.avoidFieldsTransfer DeRhamReciprocity.crBox DeRhamReciprocity.sharedTransferHypotheses_holds.relT UnitaryTraceFormula.Top.galW
@@ -546,7 +539,6 @@ section
 
 namespace NormFunctor
 theorem pOne (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.POneC := pOneC IntegralDuality.topFin_holds IntegralDuality.topC_holds hM
-theorem liftPhi' (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.LiftPhi := liftPhi IntegralDuality.topFin_holds IntegralDuality.topC_holds hM
 theorem liftOne (T : Prop) (hM : RegularReciprocity.W0.GaloisRepOfForms False) (hS : DegreeShiftingLocalGlobal) : DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory False T :=
   liftX T IntegralDuality.topFin_holds IntegralDuality.topC_holds hM hS
 end NormFunctor

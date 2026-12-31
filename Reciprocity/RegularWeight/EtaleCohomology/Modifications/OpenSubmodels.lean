@@ -44,7 +44,6 @@ theorem dvdComparable_of_associated {R : Type*} [CommMonoid R] {x x' y y' : R} (
   rcases h with h | h
   · exact Or.inl ((hx.dvd_iff_dvd_left.mp h).trans hy.dvd)
   · exact Or.inr ((hy.dvd_iff_dvd_left.mp h).trans hx.dvd)
-theorem dvdComparable_symm {R : Type*} [CommMonoid R] {x y : R} (h : dvdComparable x y) : dvdComparable y x := h.symm
 theorem appLE_constSection_preimage {T T' : SmallScheme₂} (g : T' ⟶ T) (p : T ⟶ Sp O) (V : T.Opens) (t : O) :
     g.appLE V (g ⁻¹ᵁ V) le_rfl (T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (globalConstant p t)) =
       T'.presheaf.map (homOfLE (le_top : g ⁻¹ᵁ V ≤ ⊤)).op (globalConstant (g ≫ p) t) := by
@@ -90,8 +89,6 @@ def DAt (ν : TraitValuation O) {A : IntegralModel₂ O K} {J : Type} (Δ : Degr
   ∃ (V : T.Opens) (a : Δ.I) (h : V ≤ q ⁻¹ᵁ Δ.U a) (t : O), x ∈ V ∧ t ≠ 0 ∧ ν.v t = r ∧
     (T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (globalConstant (q ≫ A.f) t) ∣ q.appLE (Δ.U a) V h (Δ.δ a j) ∨
       q.appLE (Δ.U a) V h (Δ.δ a j) ∣ T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (globalConstant (q ≫ A.f) t))
-theorem degreeDivisible_iff_forall_point {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J} {T : SmallScheme₂} (q : T ⟶ A.M) (j : J) (r : ℚ) :
-    DegreeFunctionLocallyComparable ν Δ q j r ↔ ∀ x, DAt ν Δ q j r x := Iff.rfl
 theorem dAt_img {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J} {T T' : SmallScheme₂} (q : T ⟶ A.M) (g : T' ⟶ T)
     [IsOpenImmersion g] (j : J) (r : ℚ) (x : T') (h : DAt ν Δ (g ≫ q) j r x) : DAt ν Δ q j r (g x) := by
   obtain ⟨V, a, hV, t, hx, ht, hv, hc⟩ := h
@@ -116,8 +113,6 @@ theorem top_le {V : B.M.Opens} {a : Δ.I} (hV : V ≤ α ⁻¹ᵁ Δ.U a) : ⊤ 
   exact hV hx
 def sgV (V : B.M.Opens) (a : Δ.I) (hV : V ≤ α ⁻¹ᵁ Δ.U a) : Γ((V : SmallScheme₂), ⊤) :=
   (V.ι ≫ α).appLE (Δ.U a) ⊤ (top_le α Δ hV) (Δ.δ a j)
-theorem cst_eq (hα : α ≫ A.f = B.f) {T : SmallScheme₂} (q : T ⟶ B.M) (t : O) : globalConstant ((q ≫ α) ≫ A.f) t = globalConstant (q ≫ B.f) t := by
-  rw [Category.assoc, hα]
 theorem degreeDivisible_of_locallyComparable (hα : α ≫ A.f = B.f) (V : B.M.Opens) (a : Δ.I) (hV : V ≤ α ⁻¹ᵁ Δ.U a) {T : SmallScheme₂} (p : T ⟶ V)
     (t : O) (ht : t ≠ 0) (r : ℚ) (hv : ν.v t = r) (h : LocallyDvdComparable (p ≫ V.ι ≫ B.f) (p.appTop (sgV α Δ j V a hV)) t) :
     DegreeFunctionLocallyComparable ν Δ (p ≫ V.ι ≫ α) j r := by

@@ -189,15 +189,6 @@ theorem evF_renS_eq_evF_comp [IsAdicComplete I R] (hg : Function.Injective g) {f
       exact hs
   exact IsLimSum.unique (isLimSum_nsum ((isRes_renS_of_injective hg hf).isNull_terms x)) hL'
 
-theorem isRes_prod {κ : Type} (T : Finset κ) {f : κ → MvPowerSeries ι R} (hf : ∀ k ∈ T, IsRes I (f k)) :
-    IsRes I (∏ k ∈ T, f k) := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => simpa using isRes_C (I := I) (ι := ι) (1 : R)
-  | insert a T ha ih =>
-    rw [Finset.prod_insert ha]
-    exact (hf a (Finset.mem_insert_self a T)).mul (ih fun k hk => hf k (Finset.mem_insert_of_mem hk))
-
 theorem isRes_sum {κ : Type} (T : Finset κ) {f : κ → MvPowerSeries ι R} (hf : ∀ k ∈ T, IsRes I (f k)) :
     IsRes I (∑ k ∈ T, f k) := by
   classical
@@ -206,18 +197,6 @@ theorem isRes_sum {κ : Type} (T : Finset κ) {f : κ → MvPowerSeries ι R} (h
   | insert a T ha ih =>
     rw [Finset.sum_insert ha]
     exact (hf a (Finset.mem_insert_self a T)).add (ih fun k hk => hf k (Finset.mem_insert_of_mem hk))
-
-theorem evF_prod [IsAdicComplete I R] {κ : Type} (T : Finset κ) {f : κ → MvPowerSeries ι R}
-    (hf : ∀ k ∈ T, IsRes I (f k)) (a : ι → R) : evF I (∏ k ∈ T, f k) a = ∏ k ∈ T, evF I (f k) a := by
-  classical
-  induction T using Finset.induction_on with
-  | empty =>
-    have := restricted_eval_C (I := I) (1 : R) a
-    simpa using this
-  | insert b T hb ih =>
-    have hT : ∀ k ∈ T, IsRes I (f k) := fun k hk => hf k (Finset.mem_insert_of_mem hk)
-    rw [Finset.prod_insert hb, Finset.prod_insert hb, restricted_eval_mul (hf b (Finset.mem_insert_self b T))
-      (isRes_prod T hT), ih hT]
 
 theorem evF_sum [IsAdicComplete I R] {κ : Type} (T : Finset κ) {f : κ → MvPowerSeries ι R}
     (hf : ∀ k ∈ T, IsRes I (f k)) (a : ι → R) : evF I (∑ k ∈ T, f k) a = ∑ k ∈ T, evF I (f k) a := by
@@ -248,11 +227,6 @@ def Cong (k : ℕ) (f g : MvPowerSeries σ A) : Prop :=
 
 theorem Cong.symm {k : ℕ} {f g : MvPowerSeries σ A} (h : Cong I k f g) : Cong I k g f := fun j => by
   rw [← neg_sub]; exact neg_mem (h j)
-
-theorem Cong.trans {k : ℕ} {f g h : MvPowerSeries σ A} (h1 : Cong I k f g) (h2 : Cong I k g h) :
-    Cong I k f h := fun j => by
-  have := add_mem (h1 j) (h2 j)
-  rwa [sub_add_sub_cancel] at this
 
 noncomputable def truncationPoly {f : MvPowerSeries σ A} (hf : IsRes I f) (k : ℕ) : MvPolynomial σ A :=
   ∑ j ∈ (hf k).toFinset, MvPolynomial.monomial j (MvPowerSeries.coeff j f)

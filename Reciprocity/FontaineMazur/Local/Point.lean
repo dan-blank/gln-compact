@@ -84,15 +84,8 @@ instance : (volume : Measure (Pt K)).IsHaarMeasure where
   toIsFiniteMeasureOnCompacts := Measure.IsFiniteMeasureOnCompacts.map volume (isometryProd (K := K)).symm.toHomeomorph
   toIsOpenPosMeasure := (isometryProd (K := K)).symm.continuous.isOpenPosMeasure_map isometryProd.symm.surjective
 
-theorem integrable_iff {E : Type*} [NormedAddCommGroup E] {f : Pt K → E} :
-    Integrable f ↔ Integrable fun x : ℝ × K => f ⟨x.1, x.2⟩ :=
-  (measurePreserving.integrable_comp_emb measurableProd.measurableEmbedding).symm
-
 theorem integral_eq_prod {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : Pt K → E) :
     ∫ x, f x = ∫ x : ℝ × K, f ⟨x.1, x.2⟩ := (measurePreserving.integral_comp' f).symm
-
-theorem integral_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : Pt K → E} (h : Integrable f) :
-    ∫ x, f x = ∫ u, ∫ κ, f ⟨u, κ⟩ := (integral_eq_prod f).trans (integral_prod _ (integrable_iff.1 h))
 
 theorem integral_mul (f : ℝ → ℝ) (g : K → ℝ) : ∫ x : Pt K, f x.u * g x.sheet = (∫ u, f u) * ∫ κ, g κ :=
   (integral_eq_prod _).trans (integral_prod_mul f g)

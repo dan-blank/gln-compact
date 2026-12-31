@@ -21,9 +21,6 @@ theorem _root_.FontaineMazurTheory.Automorphy.CMFields.IsAttached.areAttached (h
 
 variable [Correspondence]
 
-theorem of_totallyReal_or_cm (hF : IsTotallyReal F ∨ IsCMField F) : InducesExactly F :=
-  hF.elim (Correspondence.transfers.firstClauseTotallyReal rationals F bot_le) (Correspondence.transfers.firstClauseCM rationals F bot_le)
-
 variable (hF : InducesExactly F)
 include hF
 

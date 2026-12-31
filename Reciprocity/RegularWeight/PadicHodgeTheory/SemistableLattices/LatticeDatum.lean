@@ -1398,7 +1398,6 @@ section
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
 theorem triC : T.Tri p := _root_.SemistableCompatibility.tri _root_.SemistableCompatibility.smoothElementsInWittProduct_holds _root_.SemistableCompatibility.nForm _root_.SemistableCompatibility.triOne (_root_.SemistableCompatibility.triCore _root_.SemistableCompatibility.explicitBreuilKisinFargues_holds)
-theorem semistableLink_holds : T.SemistableLinkPotentiallyDiagonalizable p := semistablePotentialDiagonalization_of_tri p (triC p)
 end SemistableCompatibility.D
 
 end

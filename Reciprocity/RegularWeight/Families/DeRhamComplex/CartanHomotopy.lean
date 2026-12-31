@@ -293,11 +293,6 @@ theorem partialFormWeight_erase_add {K : Finset ι} {i : ι} (hi : i ∈ K) (j :
   · rw [Finset.erase_eq_of_notMem (fun h => hP (Finset.mem_filter.mp h).2)]
     simp [hP]
 
-theorem partialFormWeight_insert_sub {K : Finset ι} {l : ι} (hl : l ∉ K) {j : ι →₀ ℕ} (h : 0 < j l) :
-    partialFormWeight P (insert l K) (j - Finsupp.single l 1) = partialFormWeight P K j := by
-  have := partialFormWeight_erase_add P (Finset.mem_insert_self l K) (j - Finsupp.single l 1)
-  rwa [Finset.erase_insert hl, tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr h), eq_comm] at this
-
 end
 
 end PhiModuleTheory.O.PartialEulerHomotopy
@@ -314,15 +309,6 @@ theorem dR_sclP_comm (g : ℕ → B) (ω : FormCoefficients ι B) : deRhamDiffer
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [partialFormWeight_erase_add P hi]
   ring
-
-theorem partialEulerContraction_sclP (g : ℕ → B) (ω : FormCoefficients ι B) : partialEulerContraction P (scaleByPartialWeight P g ω) = scaleByPartialWeight P g (partialEulerContraction P ω) := by
-  funext K j
-  simp only [partialEulerContraction, scaleByPartialWeight, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun l hl => ?_
-  split_ifs with h
-  · rw [partialFormWeight_insert_sub P (Finset.mem_sdiff.mp hl).2 h.2]
-    ring
-  · simp
 
 theorem partialHomotopy_cartan (Q : ℕ → B) (θ : FormCoefficients ι B) (K : Finset ι) (j : ι →₀ ℕ) :
     deRhamDifferential₂ (partialHomotopy P Q θ) K j + partialHomotopy P Q (deRhamDifferential₂ θ) K j = (partialFormWeight P K j : B) * Q (partialFormWeight P K j - 1) * θ K j := by
@@ -371,13 +357,6 @@ noncomputable def partialHomotopyLinear (Q : ℕ → B) : FormCoefficients ι B 
     ring
 
 def AgreeOnPartialComponents (θ θ' : FormCoefficients ι B) : Prop := ∀ K : Finset ι, (∀ v ∈ K, P v) → θ K = θ' K
-
-theorem agreeOnPartial_exteriorDerivative {θ θ' : FormCoefficients ι B} (h : AgreeOnPartialComponents P θ θ') : AgreeOnPartialComponents P (deRhamDifferential₂ θ) (deRhamDifferential₂ θ') := by
-  intro K hK
-  funext j
-  simp only [ChangeOfWeight.NullFamilyForms.deRhamDifferential₂]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [h (K.erase i) fun v hv => hK v (Finset.mem_of_mem_erase hv)]
 
 theorem agreeOnPartial_partialEulerContraction {θ θ' : FormCoefficients ι B} (h : AgreeOnPartialComponents P θ θ') : AgreeOnPartialComponents P (partialEulerContraction P θ) (partialEulerContraction P θ') := by
   intro K hK

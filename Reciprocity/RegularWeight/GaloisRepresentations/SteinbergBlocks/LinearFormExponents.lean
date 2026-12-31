@@ -396,16 +396,6 @@ end SemistableCompatibility.SplitPlaceExistence
 namespace SemistableCompatibility
 open CharactersWithLocalConditions AutomorphyLiftingStatement SemistableCompatibility.MultiplierCharacterPower SemistableCompatibility.SplitPlaceExistence
 
-theorem characterStatementSplitPlaces_of : SemistableCompatibility.T.CharacterStatementSplitPlaces := by
-  intro p _ ι k K N ψ t B P hK hkK hk hrep hHT hUnr hFr hP hpP hKN hN hUN φ hφ
-  obtain ⟨r, hgood, hfin⟩ := core ι K N ψ B P hK hrep hHT hUnr hP hpP hKN hN hUN φ hφ
-  obtain ⟨Q, hQ, hQB, hpQ, hs⟩ := ex_spl k hk B p Fact.out
-  have := hQ
-  obtain ⟨φK, hφK⟩ := WeilDeligneTheory.ex_frob K Q
-  have e := (hgood Q hQ hQB hpQ φK hφK).symm.trans (hFr Q hQ hQB hs φK hφK)
-  rw [← rpow_inj (by exact_mod_cast WeilDeligneTheory.one_lt_residueCard₁₃ K Q) e]
-  exact hfin
-
 theorem characterStatementSplitPlacesSign_of : SemistableCompatibility.T.CharacterStatementSplitPlacesSign := by
   intro p _ ι k K N ψ t B P hK hkK hk hrep hHT hUnr hFr hP hpP hKN hN hUN φ hφ
   obtain ⟨r, hgood, hfin⟩ := core ι K N ψ B P hK hrep hHT hUnr hP hpP hKN hN hUN φ hφ
@@ -420,16 +410,6 @@ theorem characterStatementSplitPlacesSign_of : SemistableCompatibility.T.Charact
   · right
     rw [← rpow_inj q1 ((hgood Q hQ hQB hpQ φK hφK).symm.trans e)]
     exact hfin
-
-theorem gLu_of : SemistableCompatibility.T.GLu := by
-  intro p _ ι K N ψ t B P hK hrep hHT hFr hP hpP hKN hN hUN φ hφ
-  obtain ⟨r, hgood, hfin⟩ := core ι K N ψ B P hK hrep hHT (fun Q hQ hB => (hFr Q hQ hB).1) hP hpP hKN hN hUN φ hφ
-  obtain ⟨Q, hQ, hQB, hpQ⟩ := ex_off K hK B p Fact.out
-  have := hQ
-  obtain ⟨φK, hφK⟩ := WeilDeligneTheory.ex_frob K Q
-  have e := (hgood Q hQ hQB hpQ φK hφK).symm.trans ((hFr Q hQ hQB).2 φK hφK)
-  rw [← rpow_inj (by exact_mod_cast WeilDeligneTheory.one_lt_residueCard₁₃ K Q) e]
-  exact hfin
 
 end SemistableCompatibility
 

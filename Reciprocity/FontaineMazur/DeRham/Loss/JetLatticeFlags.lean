@@ -13,9 +13,6 @@ section Coeffs
 
 variable {α O : Type} [CommRing O] {n : ℕ} {Y : Submodule O (α → O[X])}
 
-theorem orderSupportSubmodule_mono {s s' : Set α} {j k : ℕ} (hs : s ⊆ s') (le : k ≤ j) : orderSupportSubmodule O s j ≤ orderSupportSubmodule O s' k :=
-  fun _ hf a i h => hf a i (h.imp (mt (@hs a)) (·.trans_le le))
-
 def coeffs (n : ℕ) : (α → O[X]) →ₗ[O] α × Fin n → O := .pi fun i => (lcoeff O i.2).comp (.proj i.1)
 
 theorem coeffs_apply (f : α → O[X]) (i : α × Fin n) : coeffs n f i = (f i.1).coeff i.2 := rfl

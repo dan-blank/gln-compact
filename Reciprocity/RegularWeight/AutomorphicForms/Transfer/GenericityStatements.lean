@@ -15,16 +15,9 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 def GenericForClass (k : RegularReciprocity.St.Kind) (𝒞 : RegularReciprocity.Cls) : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) (ι : Ql p ≃+* ℂ) (μ : HodgeTateWeightFamily p)
   (ρ : DworkFamily.St.Rep p n) (x : WeilDeligneTheory.Pt), RegularReciprocity.IsCMNumberField₂ F → (∀ z : Qb, z ^ (2 * p) = 1 → z ∈ F) → 2 ≤ n → RegularReciprocity.St.RegGeom k F μ ρ →
   RegularReciprocity.St.IrrInf F ρ → 𝒞 p n ι μ F ρ → x.k = F → (p : Zb) ∉ x.P → PhiModuleTheory.N.HasNoCyclotomicTwistIntertwiner x fun g => (ρ g).val
-def GenericSymmetricClass : Prop := GenericForClass .pcr RegularReciprocity.clsSym
 def GenericForLattices (k : RegularReciprocity.St.Kind) (𝒞 : RegularReciprocity.Cls) : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (μ : HodgeTateWeightFamily p) (K : Fld)
   (ρ : DworkFamily.St.Rep p n) (r : Rep n (Ol p)) (P : Ideal Zb), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → RegularReciprocity.St.RegGeom k K μ ρ → RegularReciprocity.St.IrrInf K ρ →
   𝒞 p n ι μ K ρ → IsRep (Gal K) r → RegularReciprocity.St.Iso K ρ (gen r) → P.IsMaximal → (p : Zb) ∉ P → NormFunctor.IsGenericAt K P r
-def LiftGeneric : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ μ' : HodgeTateWeightFamily p)
-  (R R' : Rep n (Ol p)) (π' : Cusp K (Fin n)) (P₀ : Ideal Zb), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsRep (Gal K) R → AutomorphyLifting.UnrAe K R →
-  IsAttachedToUnitaryCuspForm False K ι (AutomorphyLifting.E.hf n) μ' R' π' → IsSphericalOverP p π' → (∀ g ∈ Gal K, red R g = red R' g) → RegularElementsSpan₂ K R R' →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → MonEq K P R R' ∧ IsPotentiallyGenericAt K P R') →
-  IsPotCrystallineWithWeights K μ R → DworkFamily.IsRegularHodgeTate n μ → IsPotCrystallineWithWeights K μ' R' → IsBreakFreeDiagonalisable R → IsBreakFreeDiagonalisable R' → P₀.IsMaximal → (p : Zb) ∉ P₀ → NormFunctor.IsGenericAt K P₀ R
-
 end DeRhamReciprocity.GenericityAwayFromP
 end
 end

@@ -341,18 +341,6 @@ theorem HtLE.exists_round (hx : HtLE x h) {η : ℝ} (pos : 0 < η) {n : ℕ} (b
   rw [← setLIntegral_const]
   exact setLIntegral_mono' measurableSet_Ioc fun a ha => by rw [step, (fibre k a).1 ha]
 
-theorem HtLE.exists_isFinite (hx : HtLE x h) {ε : ℝ} (pos : 0 < ε) :
-    ∃ y : RealFiltration E.Sub, dist y x ≤ ε ∧ y.IsFinite ∧ (∃ R, y.IsBounded R) ∧
-      (∀ a, (y.step a).FinDeg) ∧ y.mean = x.mean ∧ HtLE y h := by
-  obtain ⟨R, near⟩ := (Metric.tendsto_nhds.1 x.tendsto_truncate _ (half_pos pos)).exists
-  obtain ⟨η, hη, small⟩ := exists_pos_mul_lt (half_pos pos) √(CompleteMetricLattice.mass E.Sub)
-  obtain ⟨n, hn⟩ := exists_nat_ge (R / η)
-  obtain ⟨y, close, bdd, fin, -, -, deg, hy⟩ :=
-    (hx.truncate R).exists_round hη ((x.isBounded_truncate R).mono ((div_le_iff₀ hη).1 hn))
-  obtain ⟨c, mean, le⟩ := Pairing.exists_translate_mean_eq y x
-  exact ⟨_, by linarith [close.dist_le hη.le, dist_triangle_left y x (x.truncate R)], fin.translate c,
-    ⟨_, Pairing.isBounded_translate bdd c⟩, fun _ => (deg _).finDeg, mean, hy.translate c⟩
-
 theorem exists_htLE_near (x : RealFiltration E.Sub) {ε : ℝ} (pos : 0 < ε) :
     ∃ y h, dist y x ≤ ε ∧ y.IsFinite ∧ (∃ R, y.IsBounded R) ∧
       (∀ a, (y.step a).FinDeg) ∧ y.mean = x.mean ∧ HtLE y h := by

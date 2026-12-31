@@ -34,11 +34,6 @@ theorem tendsto_law_normalSum (h : x.mean = 0) : Tendsto (fun M => G.probLaw (G.
     (x.integral_sq_law.trans (Real.coe_toNNReal _ (sq_nonneg _)).symm) t).congr fun M => ?_
   simp [normalSum, RealFiltration.law_smul, charFun_map_mul, charFun_law_copySum]
 
-theorem tendsto_integral_law_normalSum (h : x.mean = 0) (f : BoundedContinuousFunction ℝ ℝ) :
-    Tendsto (fun M => ∫ a, f a ∂(G.normalSum M x).law) atTop
-      (𝓝 (∫ a, f a ∂gaussianReal 0 (‖x‖ ^ 2).toNNReal)) :=
-  ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.1 (G.tendsto_law_normalSum h) f
-
 theorem tendsto_val_step_normalSum (h : x.mean = 0) (a : ℝ) :
     Tendsto (fun M => val ((G.normalSum M x).step a)) atTop
       (𝓝 ((gaussianReal 0 (‖x‖ ^ 2).toNNReal).real (Ici a))) := by

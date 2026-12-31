@@ -50,23 +50,6 @@ theorem pairing_smul (𝔭) (s : ℝ≥0) : pairing ((s : ℝ) • V 𝔭) (R.po
     𝔭.normalizedLogNorm * (limitLatticePairing 𝔭).pair y (s • x) := by
   rw [← pairing_smul_right (V.nonneg 𝔭), ← R.map_smul, R.pairing_eq]
 
-theorem pairing_prime {p : ℕ} (hp : p.Prime) : pairing (P p) (R.point y) (R.point x) =
-    ∑ 𝔭 ∈ primeSupport (p : 𝓞 F),
-      𝔭.normalizedLogNorm * (limitLatticePairing 𝔭).pair y (𝔭.nnord (p : 𝓞 F) • x) := by
-  have eq : P p = ∑ 𝔭 ∈ primeSupport (p : 𝓞 F), (𝔭.nnord (p : 𝓞 F) : ℝ) • V 𝔭 := (V.sum_eq hp).symm
-  rw [eq, pairing_sum_depth (fun 𝔭 _ => smul_nonneg (NNReal.coe_nonneg _) (V.nonneg 𝔭))
-    fun _ _ _ _ ne => Depth.smul_inf_smul_eq_zero (V.disjoint ne) (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)]
-  simp only [R.pairing_smul]
-
-theorem htLE {c : ℝ} (h : ∀ L, lipschitzHeight L 0 x ≤ c) : HtLE (R.point x) c := by
-  refine .of_approx fun ε pos => ?_
-  obtain ⟨L, large⟩ := Archimedean.arch (c + ε) pos
-  obtain ⟨y, k, le, lt⟩ := R.exists_near x ((h L).trans_lt (lt_add_of_pos_right c pos))
-  rw [nsmul_eq_mul] at large
-  rw [NNReal.coe_natCast] at lt
-  exact ⟨y, (lt_of_mul_lt_mul_left (by linarith [le.nonneg]) L.cast_nonneg).le,
-    le.mono ((le_add_of_nonneg_right (by positivity)).trans lt.le)⟩
-
 end Receives
 
 def Ground.ReceivesAll (G : Ground Λ) (V : Places Λ) : Prop :=

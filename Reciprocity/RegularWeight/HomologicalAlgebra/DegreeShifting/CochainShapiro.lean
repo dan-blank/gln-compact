@@ -407,8 +407,6 @@ def toQ : ArithmeticGroupCohomology.Fn a N →+ (𝒢 ⧸ K → N) where
     induction x using QuotientGroup.induction_on
     rfl
 
-theorem toQ_mk (F : ArithmeticGroupCohomology.Fn a N) (g : 𝒢) : toQ K a F (g : 𝒢 ⧸ K) = F.val g := rfl
-
 def ofQ : (𝒢 ⧸ K → N) →+ ArithmeticGroupCohomology.Fn a N where
   toFun h := ⟨fun g => h (g : 𝒢 ⧸ K), fun k g => by
     show h ((g * k : 𝒢) : 𝒢 ⧸ K) = _ • h (g : 𝒢 ⧸ K)
@@ -416,11 +414,6 @@ def ofQ : (𝒢 ⧸ K → N) →+ ArithmeticGroupCohomology.Fn a N where
     rw [show ((ArithmeticGroupCohomology.Level.triv S K).χ k : Sˣ) = 1 from rfl, Units.val_one, one_smul]⟩
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun _ => rfl
   map_add' _ _ := ArithmeticGroupCohomology.Fn.ext fun _ => rfl
-
-theorem toQ_ofQ (h : 𝒢 ⧸ K → N) : toQ K a (ofQ K a h) = h := by
-  funext x
-  induction x using QuotientGroup.induction_on
-  rfl
 
 theorem ofQ_toQ (F : ArithmeticGroupCohomology.Fn a N) : ofQ K a (toQ K a F) = F := ArithmeticGroupCohomology.Fn.ext fun g => rfl
 

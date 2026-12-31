@@ -116,12 +116,6 @@ theorem constantCoeffAlgHom_apply {R : Type} [CommRing R] [Algebra O R] (f : Pow
 theorem constantCoeffAlgHom_surjective {R : Type} [CommRing R] [Algebra O R] : Function.Surjective (cc0 O R) :=
   fun r => ⟨PowerSeries.C r, by rw [constantCoeffAlgHom_apply, PowerSeries.constantCoeff_C]⟩
 
-theorem ker_constantCoeffAlgHom {R : Type} [CommRing R] [Algebra O R] :
-    RingHom.ker (cc0 O R : PowerSeries R →+* R) = Ideal.span {PowerSeries.X} := by
-  ext f
-  rw [RingHom.mem_ker, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
-  rfl
-
 def kill {R S : Type} [CommRing R] [Algebra O R] [CommRing S] [Algebra O S] (φ : PowerSeries R ≃ₐ[O] S) : S →ₐ[O] R :=
   (cc0 O R).comp (φ.symm : S →ₐ[O] PowerSeries R)
 
@@ -132,18 +126,6 @@ theorem kill_surj {R S : Type} [CommRing R] [Algebra O R] [CommRing S] [Algebra 
     Function.Surjective (kill φ) := fun r => by
   obtain ⟨f, hf⟩ := constantCoeffAlgHom_surjective (O := O) r
   exact ⟨φ f, by rw [kill_apply, AlgEquiv.symm_apply_apply]; exact hf⟩
-
-theorem kill_ker {R S : Type} [CommRing R] [Algebra O R] [CommRing S] [Algebra O S] (φ : PowerSeries R ≃ₐ[O] S) :
-    RingHom.ker (kill φ : S →+* R) = Ideal.span {φ PowerSeries.X} := by
-  ext s
-  rw [RingHom.mem_ker, Ideal.mem_span_singleton]
-  change PowerSeries.constantCoeff (φ.symm s) = 0 ↔ _
-  rw [← PowerSeries.X_dvd_iff]
-  constructor
-  · rintro ⟨c, hc⟩
-    exact ⟨φ c, by rw [← map_mul, ← hc, AlgEquiv.apply_symm_apply]⟩
-  · rintro ⟨c, rfl⟩
-    exact ⟨φ.symm c, by rw [map_mul, AlgEquiv.symm_apply_apply]⟩
 
 theorem kill_ker' {R S : Type} [CommRing R] [Algebra O R] [CommRing S] [Algebra O S] (φ : PowerSeries R ≃ₐ[O] S) :
     RingHom.ker (kill φ) = Ideal.span {φ PowerSeries.X} := by
@@ -274,7 +256,6 @@ theorem p1a : permOne 0 = 1 := by decide
 theorem p1b : permOne 1 = 0 := by decide
 theorem p1c : permOne 2 = 2 := by decide
 theorem p2a : permTwo 0 = 2 := by decide
-theorem p2b : permTwo 1 = 0 := by decide
 theorem p2c : permTwo 2 = 1 := by decide
 
 theorem phiOne_X : IteratedPowerSeriesIso.psi O permOne PowerSeries.X = X 1 := by rw [IteratedPowerSeriesIso.psi_X, p1a]
@@ -285,9 +266,6 @@ theorem phiOne_C0 : IteratedPowerSeriesIso.psi O permOne (PowerSeries.C (X 0)) =
 theorem phiOne_C1 : IteratedPowerSeriesIso.psi O permOne (PowerSeries.C (X 1)) = X 2 := by
   rw [IteratedPowerSeriesIso.iteratedPowerSeriesIso_C_X]
   exact congrArg X p1c
-theorem phiTwo_C0 : IteratedPowerSeriesIso.psi O permTwo (PowerSeries.C (X 0)) = X 0 := by
-  rw [IteratedPowerSeriesIso.iteratedPowerSeriesIso_C_X]
-  exact congrArg X p2b
 theorem phiTwo_C1 : IteratedPowerSeriesIso.psi O permTwo (PowerSeries.C (X 1)) = X 1 := by
   rw [IteratedPowerSeriesIso.iteratedPowerSeriesIso_C_X]
   exact congrArg X p2c

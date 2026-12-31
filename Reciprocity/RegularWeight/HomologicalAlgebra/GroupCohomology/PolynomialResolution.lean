@@ -162,7 +162,6 @@ def fnLin (a : L.Act T) (φ : N →ₗ[ℂ] N') : ArithmeticGroupCohomology.Fn a
   map_smul' t F := ArithmeticGroupCohomology.Fn.ext fun g => by
     show φ (ArithmeticGroupCohomology.transl N (a.op t) F.val g) = ArithmeticGroupCohomology.transl N' (a.op t) (fun y => φ (F.val y)) g
     exact (transl_comp φ (a.op t) F.val g).symm
-theorem fnLin_val (a : L.Act T) (φ : N →ₗ[ℂ] N') (F : ArithmeticGroupCohomology.Fn a N) (x : 𝒢) : (fnLin a φ F).val x = φ (F.val x) := rfl
 def fnHom (a : L.Act T) (ι : Γ →* 𝒢) (ρ : Representation ℂ Γ N) (ρ' : Representation ℂ Γ N') (φ : N →ₗ[ℂ] N')
     (hφ : ∀ γ x, φ (ρ γ x) = ρ' γ (φ x)) : coefficientModule a ρ ι ⟶ coefficientModule a ρ' ι :=
   Rep.ofHom { toLinearMap := fnLin a φ, isIntertwining' := fun γ => LinearMap.ext fun F => ArithmeticGroupCohomology.Fn.ext fun g => hφ γ _ }

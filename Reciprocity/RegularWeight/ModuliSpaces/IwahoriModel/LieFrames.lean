@@ -53,21 +53,6 @@ theorem frameRatio_eigenFrame_eq_det (i : D.O →+* End X) (d : X.Lie) (b b' : F
   simp only [map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
     Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
-def baseChangeFrame {T : Type} [CommRing T] {ψ : T →+* Ω} {X : AbS T D.g} {X₁ : AbS Ω D.g} {gA : X₁.A ⟶ X.A}
-    {i : D.O →+* End X} {i₁ : D.O →+* End X₁} (hb : IsBC ψ X X₁ gA)
-    (hi : ∀ b, Hom.m (End.h (i₁ b)) ≫ gA = gA ≫ Hom.m (End.h (i b))) {d : X.Lie} (d₁ : X₁.Lie)
-    {Da : Module.End T d.V} (hD : Lie.IsDifferentialOf d d (End.h (i D.a)) Da) (s₀ : 𝓞 k →+* T) (hs : IsUnit (s₀ D.dis))
-    {f : Fin D.N → d.V} (hf : Om.Fr f Da (s₀ (D.τ D.a))) (f₁ : Fin D.N → d₁.V) (ht : IsTangentBaseChange ψ d d₁ gA f f₁) :
-    LieFr D (ψ.comp s₀) X₁ i₁ :=
-  frOf D (ψ.comp s₀) i₁ d₁ f₁ (Om.isEigenspaceFrame_baseChange hb hi hD (Adm.isD_Dv d₁ lieD_holds (i₁ D.a)) s₀ hs hf ht)
-
-theorem baseChangeFrame_basis_apply {T : Type} [CommRing T] {ψ : T →+* Ω} {X : AbS T D.g} {X₁ : AbS Ω D.g} {gA : X₁.A ⟶ X.A}
-    {i : D.O →+* End X} {i₁ : D.O →+* End X₁} (hb : IsBC ψ X X₁ gA)
-    (hi : ∀ b, Hom.m (End.h (i₁ b)) ≫ gA = gA ≫ Hom.m (End.h (i b))) {d : X.Lie} (d₁ : X₁.Lie)
-    {Da : Module.End T d.V} (hD : Lie.IsDifferentialOf d d (End.h (i D.a)) Da) (s₀ : 𝓞 k →+* T) (hs : IsUnit (s₀ D.dis))
-    {f : Fin D.N → d.V} (hf : Om.Fr f Da (s₀ (D.τ D.a))) (f₁ : Fin D.N → d₁.V) (ht : IsTangentBaseChange ψ d d₁ gA f f₁)
-    (j : Fin D.N) : ((baseChangeFrame hb hi d₁ hD s₀ hs hf f₁ ht).e j).1 = f₁ j :=
-  frOf_e (s := ψ.comp s₀) i₁ d₁ f₁ (Om.isEigenspaceFrame_baseChange hb hi hD (Adm.isD_Dv d₁ lieD_holds (i₁ D.a)) s₀ hs hf ht) j
 end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end

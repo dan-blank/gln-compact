@@ -1141,59 +1141,6 @@ open IwahoriModel (Rank)
 variable [Rank]
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS IwahoriModel
 namespace TranslationInvariantDerivation
-section
-variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] {W : Type} [Fintype W]
-  {L : SplitPlaceIdempotents O W} {g : ℕ} {κ : Type} [Field κ] [IsAlgClosed κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M]
-  [IsCentralScalar κ M] {X : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g}
-theorem order_verschiebung_kernel (rk : RkCalc) (hl : (L.l : κ) = 0) (D : SquareZeroDeformation L X) (w : W) (hR : L.HasHeightAndDimension D.X₀) :
-    Ord D.X₀'.X (L.KernelAtPlace w D.τ₀.V) (L.l ^ Rank.r) := by
-  have h := (((rk O W L g κ hl D.X₀).2 hR).2.2 w 1 D.X₀' D.τ₀).2.1
-  rw [mul_one] at h
-  exact h
-theorem pow_le_card_verschiebung_kernel (K : LocalIsogenyCalculus) (hl : (L.l : κ) = 0) (D : SquareZeroDeformation L X) (w : W) (he : L.l ^ (Rank.r - 1) ≤ primaryTorsionPointCard L w D.X₀ κ) :
-    L.l ^ (Rank.r - 1) ≤ Nat.card {y : D.X₀'.X.P κ // L.KernelAtPlace w D.τ₀.V κ y} := by
-  rw [← IwahoriModel.ModuliPoints.OrdinaryEtalePointCount.card_V L K hl D.τ₀]
-  exact he
-theorem lift_pt (D : SquareZeroDeformation L X) (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A] [Algebra κ A]
-    [IsScalarTower κ (TrivSqZeroExt κ M) A] (x₀ : D.X₀'.X.P A) :
-    ∃ x : D.X'.X.P A, x₀.1 = x.1 ≫ D.k ∧ ∀ x' : D.X'.X.P A, x₀.1 = x'.1 ≫ D.k → x' = x := by
-  obtain ⟨e, he⟩ := UnitaryShimuraModels.bcPt_holds κ (TrivSqZeroExt κ M) (inT κ M) g D.X₀'.X D.X'.X D.k D.isBaseChange₂.bc (Sp A)
-    (spm (algebraMap (TrivSqZeroExt κ M) A))
-  have ht : spm (algebraMap (TrivSqZeroExt κ M) A) ≫ spm (inT κ M) = spm (algebraMap κ A) := by
-    rw [spm, spm, spm, ← Spec.map_comp, ← CommRingCat.ofHom_comp, IsScalarTower.algebraMap_eq κ (TrivSqZeroExt κ M) A]
-  let y : D.X₀'.X.Pt (spm (algebraMap (TrivSqZeroExt κ M) A) ≫ spm (inT κ M)) := ⟨x₀.1, by rw [ht]; exact x₀.2⟩
-  refine ⟨e.symm y, ?_, fun x' hx' => ?_⟩
-  · rw [← he, AddEquiv.apply_symm_apply]
-  · apply e.injective
-    rw [AddEquiv.apply_symm_apply]
-    exact Subtype.ext (by rw [he]; exact hx'.symm)
-theorem zero_val {R : Type} [CommRing R] {g' : ℕ} (Z : AbS R g') {T : SmallScheme₄} {t₁ t₂ : T ⟶ Sp R} (h : t₁ = t₂) :
-    (0 : Z.Pt t₁).1 = (0 : Z.Pt t₂).1 := by subst h; rfl
-theorem verschiebung_app_eq_zero_of_mem_kernel (D : SquareZeroDeformation L X) (w : W) (Ab : Type) [CommRing Ab] [Algebra (TrivSqZeroExt κ M) Ab] [Algebra κ Ab]
-    [IsScalarTower κ (TrivSqZeroExt κ M) Ab] (hM : ∀ m : M, algebraMap (TrivSqZeroExt κ M) Ab (TrivSqZeroExt.inr m) = 0)
-    (y : D.X'.X.P Ab) (y₀ : D.X₀'.X.P Ab) (hy : y₀.1 = y.1 ≫ D.k) (hK : L.KernelAtPlace w D.τ₀.V Ab y₀) :
-    Hom.app D.τ.V _ y = 0 := by
-  have hfac : algebraMap (TrivSqZeroExt κ M) Ab = (algebraMap κ Ab).comp (fsT κ M) := by
-    refine RingHom.ext fun z => ?_
-    rw [← TrivSqZeroExt.inl_fst_add_inr_snd_eq z, map_add, hM, add_zero, RingHom.comp_apply, map_add,
-      IsScalarTower.algebraMap_apply κ (TrivSqZeroExt κ M) Ab, TrivSqZeroExt.algebraMap_eq_inl]
-    simp
-  have hsp : spm (algebraMap κ Ab) ≫ spm (fsT κ M) = spm (algebraMap (TrivSqZeroExt κ M) Ab) := by
-    rw [hfac, spm, spm, spm, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  have hts : y.1 ≫ D.X'.X.f = spm (algebraMap κ Ab) ≫ spm (fsT κ M) := by rw [y.2, hsp]
-  have hz := D.baseChangeStatement₂.bc.pb.lift_fst y.1 (spm (algebraMap κ Ab)) hts
-  have hz0 : D.baseChangeStatement₂.bc.pb.lift y.1 (spm (algebraMap κ Ab)) hts = y₀.1 := by
-    have h2 := congrArg (· ≫ D.k) hz
-    simp only [Category.assoc, D.sk, Category.comp_id] at h2
-    rw [hy]; exact h2
-  rw [hz0] at hz
-  obtain ⟨e, he⟩ := UnitaryShimuraModels.bcPt_holds (TrivSqZeroExt κ M) κ (fsT κ M) g X.X D.X₀.X D.e₀ D.bc₀.bc (Sp Ab) (spm (algebraMap κ Ab))
-  refine Subtype.ext ?_
-  rw [Hom.app_val, ← hz, Category.assoc, D.sV, ← Category.assoc]
-  have h1 : y₀.1 ≫ Hom.m D.τ₀.V = (Hom.app D.τ₀.V _ y₀).1 := rfl
-  rw [h1, hK.1, ← he, map_zero]
-  exact zero_val X.X hsp
-end
 def AddCore : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (l : ℕ), l.Prime → (l : κ) = 0 → ∀ (g r : ℕ) (Y : AbS κ g)
   (G : PointSubfunctor Y), G.IsGrp → Ord Y G (l ^ r) → l ^ (r - 1) ≤ Nat.card {x : Y.P κ // G κ x} →
   ∀ (f : ∀ (A : Type) [CommRing A] [Algebra κ A], Y.P A → A),

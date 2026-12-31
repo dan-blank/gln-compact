@@ -22,9 +22,6 @@ theorem inverseTranspose_val₂ {A : Type} [CommRing A] (X : GL (Fin m) A) : (in
 theorem inverseTranspose_mul₂ {A : Type} [CommRing A] (X Y : GL (Fin m) A) : inverseTransposeGL₄ (X * Y) = inverseTransposeGL₄ X * inverseTransposeGL₄ Y :=
   _root_.Units.ext (by simp [inverseTranspose_val₂, mul_inv_rev, Matrix.transpose_mul])
 
-theorem inverseTranspose_one₂ {A : Type} [CommRing A] : inverseTransposeGL₄ (1 : GL (Fin m) A) = 1 :=
-  _root_.Units.ext (by simp [inverseTranspose_val₂])
-
 theorem cyclotomicCharacter_mem_padicIntegers (g : G) : eps l g ∈ Ol l := by
   rw [Valuation.mem_valuationSubring_iff, PadicAlgCl.valuation_def, ← NNReal.coe_le_coe]
   simp [_root_.TotallyRealModularity.NebentypusCharacter.norm_eps]
@@ -101,33 +98,6 @@ namespace WeightedShifting.ConjugateDualUnramified
 open WeightedShifting.ComplexConjugationCM WeightedShifting.FrobeniusConjugation WeightedShifting.ConjugateDual
 variable {l m : ℕ} [Fact l.Prime] {L : _root_.CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L] {c : G} {S : Finset (TameTaylorWilesSystems.Pl L)}
 
-omit [Fact l.Prime] in
-theorem l_notin (hS : WeightedShifting.OkS l S) {w : TameTaylorWilesSystems.Pl L} (hw : w ∉ S) {P : Ideal Zb} (h : TameTaylorWilesSystems.Ov w P) : (l : Zb) ∉ P := by
-  intro hl
-  apply hw
-  have : (l : 𝓞 L) ∈ w.asIdeal := by
-    rw [← h.2]
-    show algebraMap (𝓞 L) Zb l ∈ P
-    simpa using hl
-  exact hS.2 this
-
-omit [Fact l.Prime] in
-theorem conjPlace_notMem (hS : WeightedShifting.OkS l S) {w : TameTaylorWilesSystems.Pl L} (hw : w ∉ S) : AutomorphyLiftingStatement.conjPlace L w ∉ S := fun h => by
-  have : AutomorphyLiftingStatement.conjPlace L (AutomorphyLiftingStatement.conjPlace L w) ∈ S := (hS.1 _ h).2
-  rw [AutomorphyLiftingStatement.cPl_cPl] at this
-  exact hw this
-
-theorem R2_unram (hc : AutomorphicRepresentationsGL.IsCx c) (hS : WeightedShifting.OkS l S) {R' : Rep m (Ol l)}
-    (hR : ∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → Unram L P R') {w : TameTaylorWilesSystems.Pl L} (hw : w ∉ S) {P : Ideal Zb} (h : TameTaylorWilesSystems.Ov w P) :
-    Unram L P (R2dual l c R') := by
-  intro g hg
-  obtain ⟨hi, hg'⟩ := Subgroup.mem_inf.1 hg
-  have e1 : R' (c * g * c) = 1 :=
-    hR _ (conjPlace_notMem hS hw) _ (liesOver_complexConj_smul hc h) _ (Subgroup.mem_inf.2 ⟨conj_mem_inertia_smul hc hi, _root_.WeightedShifting.ComplexConjugationCM.conj_mem hc hg'⟩)
-  have e2 : epsUnit l g⁻¹ = 1 :=
-    _root_.Units.ext (_root_.Subtype.ext (by simp [coe_epsUnit, LocalLiftingRing.B.cyclotomicChar_eq_one_of_mem_inertia h.1 (l_notin hS hw h) (_root_.InvMemClass.inv_mem hi)]))
-  simp [R2dual, e1, e2, inverseTranspose_one₂]
-
 theorem R2_int (hc : AutomorphicRepresentationsGL.IsCx c) {E : LocalLiftingRing.Cf l} {R' : Rep m (Ol l)} (hR : IsHom (Gal L) R')
     (hE : ∀ g ∈ Gal L, ∀ i j, (_root_.AutomorphyLiftingStatement.gen R' g).val i j ∈ LocalLiftingRing.OE E) :
     ∀ g ∈ Gal L, ∀ i j, (_root_.AutomorphyLiftingStatement.gen (R2dual l c R') g).val i j ∈ LocalLiftingRing.OE E := by
@@ -187,25 +157,6 @@ theorem R2_gram (hc : AutomorphicRepresentationsGL.IsCx c) {a₀ : ℕ} {R' : Re
   rw [e, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal, norm_mul, norm_mul, norm_prod]
   simp only [hu, norm_u, Finset.prod_const_one, one_mul, mul_one]
   exact h2
-
-theorem tr_conj_pow {A : Type} [CommRing A] (X Y : GL (Fin m) A) (k : ℕ) :
-    (((X * Y * X⁻¹ : GL (Fin m) A).val) ^ k).trace = ((Y.val) ^ k).trace := by
-  rw [← Units.val_pow_eq_pow_val, conj_pow, Units.val_mul, Units.val_mul, Matrix.trace_mul_comm,
-    ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul, Units.val_pow_eq_pow_val]
-
-theorem R2_tr (hc : AutomorphicRepresentationsGL.IsCx c) {S : Finset (TameTaylorWilesSystems.Pl L)} (hS : WeightedShifting.OkS l S) {R' : Rep m (Ol l)}
-    (hRh : IsHom (Gal L) R') (hR : ∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → Unram L P R') {w : TameTaylorWilesSystems.Pl L} {P P' : Ideal Zb}
-    {φ φ' : G} (hw : w ∉ S) (o : TameTaylorWilesSystems.Ov w P) (f : IsFrob L P φ) (o' : TameTaylorWilesSystems.Ov (AutomorphyLiftingStatement.conjPlace L w) P')
-    (f' : IsFrob L P' φ') (k : ℕ) :
-    ((_root_.AutomorphyLiftingStatement.gen (R2dual l c R') φ⁻¹).val ^ k).trace =
-      (Ideal.absNorm w.asIdeal : Ql l) ^ ((m - 1) * k) * ((_root_.AutomorphyLiftingStatement.gen R' φ').val ^ k).trace := by
-  have hq : eps l φ = (Ideal.absNorm w.asIdeal : Ql l) := by
-    rw [_root_.LocalLiftingRing.B.eps_frob o.1 (l_notin hS hw o) f, _root_.GaloisComparison.qq, o.2, Ideal.absNorm_apply, Submodule.cardQuot_apply]
-  obtain ⟨s, hs, e⟩ := frob_rel hRh (liesOver_complexConj_smul hc o) o' (hR _ (conjPlace_notMem hS hw) _ o') (isFrobenius_complexConj_conj hc f) f'
-  have e2 : _root_.AutomorphyLiftingStatement.gen R' φ' = _root_.AutomorphyLiftingStatement.gen R' s * _root_.AutomorphyLiftingStatement.gen R' (c * φ * c) * (_root_.AutomorphyLiftingStatement.gen R' s)⁻¹ := by
-    simp only [_root_.AutomorphyLiftingStatement.gen, e, map_mul, _root_.WeightedShifting.ConjugateDual.hom_inv hRh hs, map_inv]
-  rw [gen_R2 hc hRh (_root_.InvMemClass.inv_mem f.1), inv_inv, e2, tr_conj_pow, smul_pow, ← Matrix.transpose_pow, Matrix.trace_smul,
-    Matrix.trace_transpose, hq, ← pow_mul, smul_eq_mul]
 
 end WeightedShifting.ConjugateDualTrace
 end

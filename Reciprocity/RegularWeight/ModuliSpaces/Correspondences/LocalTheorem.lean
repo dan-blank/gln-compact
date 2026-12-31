@@ -16,96 +16,7 @@ open _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel.SG
 namespace LocalCorrespondenceGeometry
 instance (c : Cy) : IsAlgClosed c.κ := c.tr.cl'
 variable {E : Type} [Field E] [NumberField E] {v : AutomorphyLiftingStatement.Pl E}
-theorem gd0 (hJ : HeckeCorrespondenceExists) (hC : HeckeCorrIntegralPoints) (hR : ReductionSystemExists) (c : Cy) (w : c.D.I) (lw : PELLocalDataAtPlace c.D c.L w v) :
-    Nonempty (GD₀ c w v) := by
-  let J : ∀ j, 1 ≤ j → j ≤ 2 * Rank.r → HeckeCorrespondenceScheme c.toCx w j := fun j _ h => (hJ c.toCx w j h).some
-  have h : ∀ j h₁ h₂, ∃ T : GenericallyEtaleCorrespondence c.A, IsBaseChangeHeckeCorr (J j h₁ h₂) T := fun j h₁ h₂ => (hC c w j _ E v lw h₁ h₂).1
-  choose T hT using h
-  classical
-  exact ⟨⟨lw, J, fun j => if h : 1 ≤ j ∧ j ≤ 2 * Rank.r then T j h.1 h.2 else T 1 le_rfl (by have := Rank.pos; omega),
-    fun j h₁ h₂ => by simp only [dif_pos (And.intro h₁ h₂)]; exact hT j h₁ h₂, (hR c w E v lw).some⟩⟩
-def geo (sm : StrMem) (ga : HeckeLiftsAndCounts) (gb : OrdinaryReductionAndStrata) (gf : FrobeniusOnClosedPoints) (rw' : ReductionSystemSubspaces) {c : Cy} {w : c.D.I} (G : PlaceGeometricData c w v)
-    (hκ : (c.L.l : c.κ) = 0) (m : ℕ) (hm : m + 1 = c.dm) (hY : EtaleCohomologyTheory.TrLe c.A.fs (c.clo (c.NonOrdinaryStratum w)) m) : Geo c.A v where
-  P := G.R.P
-  act := G.R.act
-  act_one := G.R.act_one
-  act_mul := G.R.act_mul
-  pt := G.R.pt
-  pt_K := (ga c w E v G.toGD₀).1
-  red_surj := (ga c w E v G.toGD₀).2.2.1
-  T := G.T
-  cnt j h₁ h₂ := ((ga c w E v G.toGD₀).2.2.2 j h₁ h₂).1
-  Y := c.clo (c.NonOrdinaryStratum w)
-  clY := isClosed_closure
-  dimY := ⟨m, by omega, hY⟩
-  W₁ := G.R.sys.W₁
-  W₂ := G.R.sys.W₂
-  W₁_act p δ := ((rw' _ _ c.L _ c.κ E v w _ G.R.sys hκ G.lw.deg c.ht p).1 δ).1
-  W₂_act p δ := ((rw' _ _ c.L _ c.κ E v w _ G.R.sys hκ G.lw.deg c.ht p).1 δ).2
-  W_ord p h := (rw' _ _ c.L _ c.κ E v w _ G.R.sys hκ G.lw.deg c.ht p).2.2.2.2.1
-    (not_not.1 fun h' => h (((sm c w).2.2.2 _ _ (G.R.holds_at_field p)).2.2.1.2 h'))
-  W_non p h := (rw' _ _ c.L _ c.κ E v w _ G.R.sys hκ G.lw.deg c.ht p).2.2.2.2.2
-    (((sm c w).2.2.2 _ _ (G.R.holds_at_field p)).2.2.1.1 h)
-  red_eq := (gb c w E v G.toGD₀).1
-  fin := (gb c w E v G.toGD₀).2.1
-  F := G.Φ.F
-  F_over := G.Φ.ov
-  F_rel := (gf c w E v G).1
-  F_ord := (gf c w E v G).2.1
-  S := G.S
-  S_over₂ := G.S_over₂
-  S_rel := G.S_rel
-  FS := (gf c w E v G).2.2.2.2.2
 end LocalCorrespondenceGeometry
-open LocalCorrespondenceGeometry in
-theorem corLoc_of (hJ : HeckeCorrespondenceExists) (hC : HeckeCorrIntegralPoints) (hR : ReductionSystemExists) (sm : StrMem) (ga : HeckeLiftsAndCounts) (gb : OrdinaryReductionAndStrata) (gd : FrobeniusCentralElementExist) (gf : FrobeniusOnClosedPoints)
-    (rw' : ReductionSystemSubspaces) (oc : OrdinaryCMPoints₂) (cp : ClosedPointsClosure) : CorLoc := by
-  intro c ι _ w E _ _ v lw hdm hw hd
-  have hκ : (c.L.l : c.κ) = 0 := by
-    have := (residue_eq_zero_iff _).2 (map_nonunit c.r _ c.ov.1)
-    simpa using this
-  obtain ⟨m, hm⟩ : ∃ m, m + 1 = c.dm := ⟨c.dm - 1, by omega⟩
-  have hc : Fintype.card c.D.I * Rank.r = c.D.g := by rw [c.D.cardI, mul_comm]; exact c.D.rk
-  have hI : 0 < Fintype.card c.D.I := Nat.pos_of_ne_zero fun h => by
-    have := c.D.g_pos; rw [← hc, h] at this; simp at this
-  have hall : ∀ (x : c.A.Pts) u, c.AtK x u → ((∀ w', c.L.IsOrdinaryAtPlace₂ w' (toAbelianSchemeWithAction u)) ↔
-      Nat.card {y : u.X.P c.κ // c.L.l • y = 0} = c.L.l ^ c.D.g) := fun x u h =>
-    (oc _ _ c.L _ c.κ hκ (toAbelianSchemeWithAction u) ((sm c (w := c.D.cI (Classical.choice (Fintype.card_pos_iff.1 hI)))).2.2.2 x u h).2.1 hc).1
-  have : SmoothOfRelativeDimension (m + 1) c.A.fs := by
-    rw [show m + 1 = c.dm by omega]
-    have := smoothOfRelativeDimension_isStableUnderBaseChange (n := c.dm)
-    exact MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension c.dm) c.A.sqs c.A.sm
-  have : Smooth c.A.fs := SmoothOfRelativeDimension.smooth (m + 1) _
-  have : QuasiCompact c.A.f := by
-    have := c.A.qs.qc; exact (quasiCompact_iff_compactSpace _).2 this
-  have : QuasiCompact c.A.fs := MorphismProperty.of_isPullback (P := @QuasiCompact) c.A.sqs inferInstance
-  have hY : ∀ w', OrdDense c w' ∧ EtaleCohomologyTheory.TrLe c.A.fs (c.clo (c.NonOrdinaryStratum w')) m := fun w' => by
-    obtain ⟨h1, h2⟩ := (cp c.κ _ c.A.fs).2.2.2.2 m (c.clo (c.NonOrdinaryStratum w')) isClosed_closure fun U hU hne hs => by
-      obtain ⟨x, u, hx, hu, hn⟩ := hd U hU hne
-      exact ((sm c w').2.2.2 x u hu).2.2.1.1 (hs hx) ((hall x u hu).2 hn w')
-    refine ⟨?_, h2⟩
-    have h3 := (cp c.κ _ c.A.fs).2.2.1 _ isClosed_closure h1
-    refine h3.mono (Set.image_mono fun x hx hx' => ?_)
-    exact (hx : x.pt ∉ c.clo (c.NonOrdinaryStratum w')) (subset_closure ⟨x, hx', rfl⟩)
-  have hG : ∀ a, Nonempty (PlaceGeometricData c (w a) (v a)) := fun a => by
-    obtain ⟨G₀⟩ := gd0 hJ hC hR c (w a) (lw a)
-    obtain ⟨G, -⟩ := gd c _ E _ G₀ (hY _).1
-    exact ⟨G⟩
-  let G := fun a => (hG a).some
-  refine ⟨fun a => geo sm ga gb gf rw' (G a) hκ m hm (hY _).2, ?_, ?_, ?_⟩
-  · intro a a' j h₁ h₂ x' x h
-    exact ((gb c _ E _ (G a).toGD₀).2.2.1 (w a') j h₁ h₂ x' x h).1
-  · intro x u hu
-    rw [Ne, ← hall x u hu, Set.mem_iUnion]
-    constructor
-    · rintro ⟨a, ha⟩ h
-      exact ((sm c (w a)).2.2.2 x u hu).2.2.1.1 ha (h _)
-    · intro h
-      obtain ⟨w', hw'⟩ := not_forall.1 h
-      obtain ⟨a, rfl | rfl⟩ := hw w'
-      · exact ⟨a, ((sm c (w a)).2.2.2 x u hu).2.2.1.2 hw'⟩
-      · exact ⟨a, ((sm c (w a)).2.2.2 x u hu).2.2.1.2 fun h' => hw' (((sm c (w a)).2.2.2 x u hu).2.2.2.2.2.1 h')⟩
-  · exact fun a j h₁ h₂ => ⟨(G a).J j h₁ h₂, (G a).hT j h₁ h₂⟩
 end IwahoriModel.IsogenyCorrespondence
 end
 end
@@ -228,8 +139,6 @@ theorem isDifferential_comp₂ {d : X.Lie} {d' : Y.Lie} {d'' : Z.Lie} {φ : Hom 
 theorem dif_comp (d : X.Lie) (d' : Y.Lie) (d'' : Z.Lie) (φ : Hom X Y) (ψ : Hom Y Z) :
     dif d d'' (Hom.comp ψ φ) = dif d' d'' ψ ∘ₗ dif d d' φ :=
   (dif_eq (isDifferential_comp₂ (dif_spec d d' φ) (dif_spec d' d'' ψ))).symm
-theorem dif_id (d : X.Lie) : dif d d (Hom.id X) = LinearMap.id :=
-  (dif_eq (D := LinearMap.id) fun T _ _ I h a v => Subtype.ext (Category.comp_id _)).symm
 end
 section
 variable {T κ : Type} [CommRing T] [Field κ] {g g' : ℕ} {X : AbS T g} {Y : AbS T g'}
@@ -325,10 +234,6 @@ theorem tangentKernel_eq_inf_ker (w : W) (X : AbelianSchemeWithAction O κ g) (d
     have h1 : dif d d'' h = dif d' d'' (Hom.id Y) ∘ₗ dif d d' h := by
       rw [← dif_comp]; congr 1
     rw [LinearMap.mem_ker, h1, LinearMap.comp_apply, LinearMap.mem_ker.1 hv, map_zero]
-theorem tangentKernel_eq_liePlaceComponent_iff (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) {Y : AbS κ g} (d' : Y.Lie) (h : Hom X.X Y) :
-    L.TangentKernelAt w X d h = L.LieAlgebraPart w X d ↔ ∀ v, dif d d' h (dE L w X d v) = 0 := by
-  rw [tangentKernel_eq_inf_ker L w X d d' h, inf_eq_left, liePlaceComponent_eq_range]
-  exact ⟨fun H v => H ⟨v, rfl⟩, fun H _ ⟨v, e⟩ => e ▸ H v⟩
 theorem tangentKernel_eq_bot_iff (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) {Y : AbS κ g} (d' : Y.Lie) (h : Hom X.X Y) :
     L.TangentKernelAt w X d h = ⊥ ↔ ∀ v, dif d d' h (dE L w X d v) = 0 → dE L w X d v = 0 := by
   rw [tangentKernel_eq_inf_ker L w X d d' h, liePlaceComponent_eq_range, Submodule.eq_bot_iff]
@@ -356,11 +261,6 @@ structure ClosedPointLieData {T κ : Type} [CommRing T] [Field κ] {g : ℕ} (σ
   ord : ∀ w, L.IsOrdinaryAtPlace₂ w Y ↔ ∀ v, B₁ (F' w v) = 0 → F' w v = 0
 attribute [instance] ClosedPointLieData.g₀ ClosedPointLieData.g₁ ClosedPointLieData.m₀ ClosedPointLieData.m₁
 variable [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O]
-theorem differential_comm_idempotent {R : Type} [CommRing R] {g : ℕ} {X Y : AbelianSchemeWithAction O R g} (d : X.X.Lie) (d' : Y.X.Lie) (f : Hom X.X Y.X)
-    (hf : IsOrderLinearHom X.i Y.i f) (w : W) (v : d.V) : dif d d' f (dE L w X d v) = dE L w Y d' (dif d d' f v) := by
-  have h := congrArg (dif d d') (hf (L.e w))
-  rw [dif_comp d d d', dif_comp d d' d'] at h
-  exact LinearMap.congr_fun h v
 theorem nonempty_fibreData_of_isActionBaseChange (hK : LocalIsogenyCalculus) (hR : RkCalc) (hN : NilCalc) {T κ : Type} [CommRing T] [IsNoetherianRing T] [Field κ] [IsAlgClosed κ]
     {g : ℕ} (hT : (L.l : T) = 0) (σ : T →+* κ) (hs : Function.Surjective σ) {X X' : AbelianSchemeWithAction O T g} (τ₁ : L.FrobeniusTwistData₃ 1 X X')
     (d : X.X.Lie) (d' : X'.X.Lie) (Y : AbelianSchemeWithAction O κ g) (a : Y.X.A ⟶ X.X.A) (hY : IsActionBaseChange σ X Y a) (hRk : L.HasHeightAndDimension Y) :
@@ -402,9 +302,6 @@ def dt {A M : Type} [CommRing A] [AddCommGroup M] [Module A M] (ξ : Fin Rank.r 
   (Matrix.of fun i j => ξ i (a j)).det
 section
 variable {κ N N' : Type} [Field κ] [AddCommGroup N] [Module κ N] [AddCommGroup N'] [Module κ N']
-theorem ex_fn {v : N} (hv : v ≠ 0) : ∃ η : N →ₗ[κ] κ, η v ≠ 0 := by
-  by_contra h
-  exact hv ((Module.forall_dual_apply_eq_zero_iff κ v).1 fun f => by_contra fun e => h ⟨f, e⟩)
 theorem linearIndependent_of_dt_ne_zero {ξ : Fin Rank.r → N →ₗ[κ] κ} {a : Fin Rank.r → N} (h : dt ξ a ≠ 0) : LinearIndependent κ a := by
   rw [Fintype.linearIndependent_iff]
   intro c e

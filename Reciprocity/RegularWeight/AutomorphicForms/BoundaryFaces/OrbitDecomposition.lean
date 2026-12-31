@@ -45,8 +45,6 @@ def away : 𝒢 →* 𝒢 where
 
 theorem away_apply (g : 𝒢) : away e he hc g = (e g)⁻¹ * g := rfl
 
-theorem e_away (g : 𝒢) : e (away e he hc g) = 1 := by simp [away_apply, he]
-
 theorem away_e (g : 𝒢) : away e he hc (e g) = 1 := by simp [away_apply, he]
 
 theorem ext_parts {a b : 𝒢} (h1 : e a = e b) (h2 : away e he hc a = away e he hc b) : a = b := by
@@ -105,11 +103,6 @@ def pmap (x : 𝒢) (f : Fn a N) : Fn a' N := ⟨fun h => f.val (x * (e h)⁻¹ 
 
 theorem pmap_val (x : 𝒢) (f : Fn a N) (h : 𝒢) :
     (pmap (a' := a') e he hc hK' x f).val h = f.val (x * (e h)⁻¹ * h) := rfl
-
-theorem pmap_add (x : 𝒢) (f f' : Fn a N) :
-    pmap (a' := a') e he hc hK' x (f + f') = pmap e he hc hK' x f + pmap e he hc hK' x f' := rfl
-
-theorem pmap_zero (x : 𝒢) : pmap (a := a) (a' := a') (N := N) e he hc hK' x 0 = 0 := rfl
 
 theorem pmap_rho (ι : Γ →* 𝒢) (ρ : Representation Λ Γ N) (x : 𝒢) (hx : e x = x) (γ : Γ)
     (hγ : γ ∈ componentConjugateStabiliser ι e K x) (f : Fn a N) :
@@ -225,9 +218,6 @@ def lmap (c : Quotient (orbRel ι e K)) : (coefficientModule a ρ ι).V →+ (co
     show pmap (a' := a') e H.he H.hc H.hK' (rep H c) (coefficientRepresentation a ρ ι γ (f + f')) =
       pmap e H.he H.hc H.hK' (rep H c) (coefficientRepresentation a ρ ι γ f) + pmap e H.he H.hc H.hK' (rep H c) (coefficientRepresentation a ρ ι γ f')
     by rw [map_add]; rfl)
-
-theorem lmap_val (c : Quotient (orbRel ι e K)) (f : Fn a N) (γ : Γ) :
-    (lmap (a := a) (a' := a') H ρ c f).1 γ = pmap (a' := a') e H.he H.hc H.hK' (rep H c) (coefficientRepresentation a ρ ι γ f) := rfl
 
 theorem lmap_equiv (c : Quotient (orbRel ι e K)) (g : Γ) (f : Fn a N) :
     lmap (a := a) (a' := a') H ρ c ((coefficientModule a ρ ι).ρ g f) = (coR H ρ a' c).ρ g (lmap (a := a) H ρ c f) :=

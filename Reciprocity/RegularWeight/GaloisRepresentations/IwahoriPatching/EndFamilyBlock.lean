@@ -26,20 +26,6 @@ theorem conjugatedBlock_mul {B B' : CompleteNoetherianLocalAlgebra E} (A : GL (F
   rw [e, LocalLiftingRing.IsHom.push _ hsH _ (ConjugationPushforward.mem_conj hP hkk hg) _ (ConjugationPushforward.mem_conj hP hkk hg')]
   group
 
-theorem exists_field_conjugatedBlock_sub_one_mem_pow {B B' : CompleteNoetherianLocalAlgebra E} (A : GL (Fin m) B'.R) (ι : B.R →ₐ[OE E] B'.R) {s : Rep m B.R} {δ : G}
-    {k L' : Fld} {P₀ P : Ideal Zb} (hP : P = δ • P₀) (hkk : ∀ g, g ∈ Gal k ↔ δ * g * δ⁻¹ ∈ Gal L')
-    (hsC : Cont (AutomorphyLiftingStatement.loc k P₀) (maximalIdeal B.R) s) (K : ℕ) :
-    ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ AutomorphyLiftingStatement.loc L' P, g ∈ Gal N → ∀ i j,
-      ((xf A ι s δ g).val - 1) i j ∈ maximalIdeal B'.R ^ K := by
-  obtain ⟨U0, hU0, hs0⟩ := hsC K
-  obtain ⟨N, hN, hN'⟩ := ConjugationPushforward.krull_conj δ hU0
-  refine ⟨N, hN, fun g hg hgN i j => ?_⟩
-  unfold xf
-  rw [Units.val_mul, Units.val_mul]
-  refine MaximalIdealLiftMaps.conj_mem _ _ _ (fun i j => ?_) i j
-  rw [ConjugationPushforward.push_sub_one]
-  exact MaximalIdealLiftMaps.map_maxpow ι K (hs0 _ (hN' g hgN) (ConjugationPushforward.mem_conj hP hkk hg) i j)
-
 theorem xf_sub_one_mem_span_pow {B B' : CompleteNoetherianLocalAlgebra E} (A : GL (Fin m) B'.R) (ι : B.R →ₐ[OE E] B'.R) {s : Rep m B.R} {δ : G}
     {k L' : Fld} {P₀ P : Ideal Zb} (hP : P = δ • P₀) (hkk : ∀ g, g ∈ Gal k ↔ δ * g * δ⁻¹ ∈ Gal L') {c : ℕ}
     (hsl : ∀ g ∈ AutomorphyLiftingStatement.loc k P₀, ∀ a a', ((s g).val - 1) a a' ∈ Ideal.span {(l : B.R) ^ c}) :

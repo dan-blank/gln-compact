@@ -133,9 +133,6 @@ theorem Close.perturb (c : Close δ ε y y') (hδ : 0 ≤ δ) (h : dist u y ≤ 
   exact ⟨v, v', by linarith [dist_triangle u y v], by linarith [dist_triangle u' y' v'],
     le.trans (mul_le_mul_of_nonneg_left (by linarith [dist_nonneg (x := u) (y := y)]) (size_nonneg hδ))⟩
 
-theorem Close.mono (c : Close δ ε y y') (hδ : 0 ≤ δ) (le : ε ≤ ε') : Close δ ε' y y' := by
-  simpa using c.perturb (u := y) (u' := y') (ε' := ε' - ε) hδ (by simpa) (by simpa)
-
 theorem norm_le_add_dist {X : Type*} [CatZeroCone X] (x y : X) : ‖y‖ ≤ ‖x‖ + dist x y := by
   have := dist_triangle_left y 0 x
   simp only [← EuclideanCone.norm_def] at this

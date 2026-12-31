@@ -94,13 +94,6 @@ theorem mass_crude_of_freeRows {M : Matrix m n R} (h : FreeRows M) :
     P.mass (W.solutionGroupPoint M) = -((Fintype.card n - Fintype.card m) * Real.log N) := by
   classical simp [solutionGroupPoint, P.mass_coneAdd, W.mass_eq h, P.mass_neg]; ring
 
-theorem norm_crude_sq_of_freeRows {M : Matrix m n R} (h : FreeRows M) :
-    ‖W.solutionGroupPoint M‖ ^ 2 = (Fintype.card n - Fintype.card m) * Real.log N := by
-  classical
-  rw [solutionGroupPoint, norm_coneAdd_sq, (P.splits _).inner_eq_neg, ← Points.mass, W.mass_eq h, W.norm_sq h, (P.isOpposite _).norm_eq,
-    P.norm_whole_sq]
-  simp; ring
-
 end Stacks
 
 end FontaineMazurTheory.Witt

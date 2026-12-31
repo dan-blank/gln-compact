@@ -115,13 +115,6 @@ theorem norm_sq_add_le_displaced : ∃ C : ℕ, ∀ S : W.Stage, S.level ≤ L.c
   rw [S.norm_sum_zero, L.norm_low_sq _ le] at this
   linarith [mul_le_mul_of_nonneg_right h₁ (sqrt_nonneg t)]
 
-theorem isBoxData_displaced (K : ℕ) : ∃ C : ℕ, ∀ S : W.Stage, S.level ≤ L.coarse → ∀ {t n : ℕ}, 1 ≤ t →
-    t ≤ n → ∀ {X : ℝ}, (2 * t) ^ C ≤ X → ∀ (γ : Γ) {𝒮 : Type} [AddCommGroup 𝒮] [Finite 𝒮]
-    {h : ∀ p, S.Place p → 𝒮 → B.Torus}, (∀ p ∈ window 1 X, ∀ v, NearlyAdditive K (h p v)) →
-    S.IsBoxData (fun p v => R.displaced S.toPoints t n (γ⁻¹ * S.frob v) (h p v))
-      (S.sum (L.low S.toPoints t n) 0) C (C * √t) X :=
-  (hR.isBoxData_of_seed W).imp fun _ key S fine _ _ ht le _ far γ _ _ _ h _ => key S fine ht le far γ h
-
 theorem isTight_displaced (K : ℕ) (A : ℝ) : ∃ C : ℕ, ∀ S : W.Stage, S.level ≤ L.coarse → ∀ {t n : ℕ},
     1 ≤ t → t ≤ n → ∀ {X : ℝ}, (2 * t) ^ C ≤ X → ∀ (γ : Γ) {𝒮 : Type} [AddCommGroup 𝒮] [Finite 𝒮]
     {h : ∀ p, S.Place p → 𝒮 → B.Torus}, (∀ p ∈ window 1 X, ∀ v, NearlyAdditive K (h p v)) →

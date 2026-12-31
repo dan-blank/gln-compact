@@ -203,8 +203,6 @@ variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {v : Valuat
 
 def ri : GL (Fin m ⊕ Fin m) F →* GL (Fin (2 * m)) F := Units.map (reindexAlgEquiv F F (eB m)).toMonoidHom
 theorem ri_val_eq_reindex (g : GL (Fin m ⊕ Fin m) F) : (ri g).val = reindex (eB m) (eB m) g.val := rfl
-theorem ri_injective : Function.Injective (ri : GL (Fin m ⊕ Fin m) F →* GL (Fin (2 * m)) F) := fun a b h =>
-  Units.ext ((reindexAlgEquiv F F (eB m)).injective (congrArg Units.val h))
 theorem blk_eq (p : GL (Fin m) F × GL (Fin m) F) : blk p = ri (blockDiagonalGL₂ p) := rfl
 
 def upperBlockUnipotent (B : Matrix (Fin m) (Fin m) F) : GL (Fin m ⊕ Fin m) F :=

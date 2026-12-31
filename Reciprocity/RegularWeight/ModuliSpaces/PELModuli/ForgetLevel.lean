@@ -67,23 +67,6 @@ theorem comp {i j l : Lev D} {S₁ : Sh i s₀} {S₂ : Sh j s₀} {S₃ : Sh l 
   have := hb.2 Ω s p' q u' w (x ≫ a) h2 hu' hw (by rw [Category.assoc]; exact h1)
   simpa only [Category.assoc] using this
 
-theorem uniq {i j : Lev D} {S : Sh i s₀} {S' : Sh j s₀} (hs₀ : Function.Injective s₀) (lc : LevelStructureCalculus)
-    (en : Entry) (ac : Act) (gl : Glue) (hP : IsProper S.f) (hP' : IsProper S'.f) {δ : D.G}
-    {a a' : S.X ⟶ S'.X} (ha : IsHeckeMap S S' δ a) (ha' : IsHeckeMap S S' δ a') : a = a' := by
-  let Ω := AlgebraicClosure K
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have := S.red
-  refine (gl K Ω (algebraMap K Ω) S.X S'.X S.f S'.f).1 inferInstance a a' ha.1 ha'.1 fun x hx => ?_
-  obtain ⟨u, p, hu, hp⟩ := pts S hs₀ lc (algebraMap K Ω) x hx
-  obtain ⟨p', hp'⟩ := ac k D Ω _ p δ (isUnit_map_discriminant hs₀ _)
-  obtain ⟨u', hu'⟩ := en k D Ω _ j p'
-  have := mono_c S'
-  have e1 := ha.2 Ω _ p p' u u' x hp' hp hu' hu.symm
-  have e2 := ha'.2 Ω _ p p' u u' x hp' hp hu' hu.symm
-  rw [← cancel_mono S'.c]
-  simp only [Category.assoc]
-  rw [e1, e2]
-
 end SG.HeckeLevelMaps
 end
 end
@@ -109,56 +92,6 @@ theorem ok (hs₀ : Function.Injective s₀) (l : Lev D) : l.Ok s₀ :=
 theorem nonempty_shimuraVarietyModel (se : ShEx) (hs₀ : Function.Injective s₀) (l : Lev D) : Nonempty (Sh l s₀) :=
   (se k D l K s₀ hs₀ (ok hs₀ l)).1
 
-theorem exist (hs₀ : Function.Injective s₀) (hP : ∀ (i : Lev D) (S : Sh i s₀), IsProper S.f)
-    (ef : EtFor) (hf : HeckeFull) (rc : RelCalc) (ac : Act) (en : Entry) (lc : LevelStructureCalculus)
-    (se : ShEx) (ds : Desc) {i j : Lev D} {δ : D.G} (S : Sh i s₀) (S' : Sh j s₀)
-    (hK : ∀ a ∈ i.K, δ⁻¹ * a * δ ∈ j.K) : ∃ a, IsHeckeMap S S' δ a := by
-  obtain ⟨M₀, hM₀, hM⟩ := hf k D i j δ
-  obtain ⟨S₁⟩ := nonempty_shimuraVarietyModel se hs₀ (i.full M₀ hM₀)
-  obtain ⟨b, hb⟩ := hM M₀ hM₀ dvd_rfl K s₀ S₁ S' hs₀ (hP j S')
-  obtain ⟨π, hπ, hfin, het, hsur⟩ := ef k D i M₀ hM₀ K s₀ S₁ S hs₀
-  let Ω := AlgebraicClosure K
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have := hP i S; have := hP j S'; have := hP _ S₁; have := S₁.red
-  have hc' := mono_c S'; have hc := mono_c S
-  have r := rc k D Ω ((algebraMap K Ω).comp s₀)
-  obtain ⟨a, ha⟩ := ds K Ω (algebraMap K Ω) S₁.X S.X S'.X S₁.f S.f S'.f π b hπ.1 hb.1 inferInstance
-    (fun x₁ x₂ hx₁ h12 => by
-      have hx₂ : x₂ ≫ S₁.f = spm (algebraMap K Ω) := by
-        rw [← hπ.1, ← Category.assoc, ← h12, Category.assoc, hπ.1, hx₁]
-      obtain ⟨u₁, p₁, hu₁, hp₁⟩ := pts S₁ hs₀ lc _ x₁ hx₁
-      obtain ⟨u₂, p₂, hu₂, hp₂⟩ := pts S₁ hs₀ lc _ x₂ hx₂
-      obtain ⟨v₁, hv₁⟩ := en k D Ω _ i p₁
-      obtain ⟨v₂, hv₂⟩ := en k D Ω _ i p₂
-      have e₁ := hπ.2 Ω _ p₁ p₁ u₁ v₁ x₁ (r.1 p₁) hp₁ hv₁ hu₁.symm
-      have e₂ := hπ.2 Ω _ p₂ p₂ u₂ v₂ x₂ (r.1 p₂) hp₂ hv₂ hu₂.symm
-      have e : S.pt (algebraMap K Ω) v₁ = S.pt (algebraMap K Ω) v₂ := by
-        rw [← e₁, ← e₂, ← Category.assoc, h12, Category.assoc]
-      obtain ⟨c, hc, hr⟩ :=
-        ((lc k D Ω _ i (isUnit_map_discriminant hs₀ _)).2.2 p₁ p₂ v₁ v₂ hv₁ hv₂).1 ((S.pt_iff (algebraMap K Ω) v₁ v₂).1 e)
-      obtain ⟨q₁, hq₁⟩ := ac k D Ω _ p₁ δ (isUnit_map_discriminant hs₀ _)
-      obtain ⟨q₂, hq₂⟩ := ac k D Ω _ p₂ δ (isUnit_map_discriminant hs₀ _)
-      obtain ⟨w₁, hw₁⟩ := en k D Ω _ j q₁
-      obtain ⟨w₂, hw₂⟩ := en k D Ω _ j q₂
-      have hr' : Rel (δ⁻¹ * c * δ) q₁ q₂ :=
-        r.2.1 _ _ _ _ _ (r.2.1 _ _ _ _ _ (r.2.2.1 _ _ _ hq₁) hr) hq₂
-      have hw := (S'.pt_iff (algebraMap K Ω) w₁ w₂).2
-        (((lc k D Ω _ j (isUnit_map_discriminant hs₀ _)).2.2 q₁ q₂ w₁ w₂ hw₁ hw₂).2 ⟨_, hK c hc, hr'⟩)
-      have f₁ := hb.2 Ω _ p₁ q₁ u₁ w₁ x₁ hq₁ hp₁ hw₁ hu₁.symm
-      have f₂ := hb.2 Ω _ p₂ q₂ u₂ w₂ x₂ hq₂ hp₂ hw₂ hu₂.symm
-      rw [← cancel_mono S'.c, Category.assoc, Category.assoc, f₁, f₂, hw])
-  have : Epi π := Flat.epi_of_flat_of_surjective π
-  refine ⟨a, ?_, ?_⟩
-  · rw [← cancel_epi π, ← Category.assoc, ha, hb.1, hπ.1]
-  · intro Ω' _ _ _ s p p' u u' x hr hu hu' hx
-    obtain ⟨u₁, x₁, hu₁, hx₁⟩ := lift S₁ hs₀ lc en s p
-    have r' := rc k D Ω' (s.comp s₀)
-    have e := hπ.2 Ω' s p p u₁ u x₁ (r'.1 p) hu₁ hu hx₁
-    have ex : x₁ ≫ π = x := by rw [← cancel_mono S.c, Category.assoc, e, hx]
-    rw [← ex, Category.assoc, ← Category.assoc π, ha]
-    have := hb.2 Ω' s p p' u₁ u' x₁ hr hu₁ hu' hx₁
-    simpa only [Category.assoc] using this
-
 end HeckeLevelMaps
 end SG
 end
@@ -171,49 +104,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (EtTrick Glue)
 
-theorem HeckeLevelMaps.HeckeMap_of (ef : EtFor) (hf : HeckeFull) (et : EtTrick) (gl : Glue) (rc : RelCalc) (ac : Act)
-    (en : Entry) (lc : LevelStructureCalculus) (se : ShEx) (ds : HeckeMaps.Desc) : HeckeMap := by
-  intro k _ _ D K _ _ s₀ hs₀ hP i j δ S S' hK
-  obtain ⟨a, ha⟩ := HeckeLevelMaps.exist hs₀ hP ef hf rc ac en lc se ds S S' hK
-  have hu : ∀ {l l' : Lev D} {T : Sh l s₀} {T' : Sh l' s₀} {ε : D.G} {x y : T.X ⟶ T'.X},
-      IsHeckeMap T T' ε x → IsHeckeMap T T' ε y → x = y :=
-    fun hx hy => HeckeLevelMaps.uniq hs₀ lc en ac gl (hP _ _) (hP _ _) hx hy
-  obtain ⟨M₂, hM₂, h₂⟩ := hf k D j i δ⁻¹
-  obtain ⟨S₂⟩ := HeckeLevelMaps.nonempty_shimuraVarietyModel se hs₀ (j.full M₂ hM₂)
-  obtain ⟨β, hβ⟩ := h₂ M₂ hM₂ dvd_rfl K s₀ S₂ S hs₀ (hP i S)
-  obtain ⟨f₂, hf₂, -, hf₂e, hf₂s⟩ := ef k D j M₂ hM₂ K s₀ S₂ S' hs₀
-  have e₂ : β ≫ a = f₂ :=
-    hu (by have := HeckeLevelMaps.comp hs₀ en ac rc hβ ha; rwa [inv_mul_cancel] at this) hf₂
-  obtain ⟨M₃, hM₃, h₃⟩ := hf k D i (j.full M₂ hM₂) δ
-  obtain ⟨S₃⟩ := HeckeLevelMaps.nonempty_shimuraVarietyModel se hs₀ (i.full M₃ hM₃)
-  obtain ⟨α, hα⟩ := h₃ M₃ hM₃ dvd_rfl K s₀ S₃ S₂ hs₀ (hP _ S₂)
-  obtain ⟨f₃, hf₃, -, hf₃e, hf₃s⟩ := ef k D i M₃ hM₃ K s₀ S₃ S hs₀
-  have e₃ : α ≫ β = f₃ :=
-    hu (by have := HeckeLevelMaps.comp hs₀ en ac rc hα hβ; rwa [mul_inv_cancel] at this) hf₃
-  obtain ⟨M₄, hM₄, h₄⟩ := hf k D (j.full M₂ hM₂) (i.full M₃ hM₃) δ⁻¹
-  obtain ⟨S₄⟩ := HeckeLevelMaps.nonempty_shimuraVarietyModel se hs₀ ((j.full M₂ hM₂).full M₄ hM₄)
-  obtain ⟨α', hα'⟩ := h₄ M₄ hM₄ dvd_rfl K s₀ S₄ S₃ hs₀ (hP _ S₃)
-  obtain ⟨f₄, hf₄, -, -, hf₄s⟩ := ef k D (j.full M₂ hM₂) M₄ hM₄ K s₀ S₄ S₂ hs₀
-  have e₄ : α' ≫ α = f₄ :=
-    hu (by have := HeckeLevelMaps.comp hs₀ en ac rc hα' hα; rwa [inv_mul_cancel] at this) hf₄
-  have sa : Surjective a := by
-    have : Surjective (β ≫ a) := by rw [e₂]; exact hf₂s
-    exact Surjective.of_comp β a
-  have sb : Surjective β := by
-    have : Surjective (α ≫ β) := by rw [e₃]; exact hf₃s
-    exact Surjective.of_comp α β
-  have sα : Surjective α := by
-    have : Surjective (α' ≫ α) := by rw [e₄]; exact hf₄s
-    exact Surjective.of_comp α' α
-  have := hP i S; have := hP j S'; have := hP _ S₂; have := hP _ S₃
-  have : LocallyOfFiniteType α := HeckeMaps.locallyOfFiniteType_of_comp_eq α hα.1
-  have : LocallyOfFiniteType β := HeckeMaps.locallyOfFiniteType_of_comp_eq β hβ.1
-  have : LocallyOfFiniteType a := HeckeMaps.locallyOfFiniteType_of_comp_eq a ha.1
-  have : IsLocallyNoetherian S'.X := HeckeMaps.noeth S'.f
-  have hea : Etale a := et S₃.X S₂.X S.X S'.X α β a sα sb (by rw [e₃]; exact hf₃e) (by rw [e₂]; exact hf₂e)
-  have : IsProper a := HeckeMaps.isProper_of_comp_eq₂ a ha.1
-  have : LocallyQuasiFinite a := HeckeMaps.locallyQuasiFinite_of_etale₄ a
-  exact ⟨a, ha, IsFinite.of_isProper_of_locallyQuasiFinite a, hea, sa, fun a' ha' => hu ha' ha⟩
 end SG
 
 end
@@ -226,9 +116,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (EtTrick Glue)
 
-theorem heckeMap_of_levelStructureCalculus (ef : EtFor) (hf : HeckeFull) (et : EtTrick) (gl : Glue) (rc : RelCalc) (ac : Act)
-    (en : Entry) (lc : LevelStructureCalculus) (se : ShEx) : HeckeMap :=
-  HeckeLevelMaps.HeckeMap_of ef hf et gl rc ac en lc se (HeckeMaps.desc_of_glue gl)
 end SG
 
 end
@@ -273,12 +160,6 @@ def HeckeLevelMaps.ForgetEx : Prop := ∀ (k : Type) [Field k] [NumberField k] (
 def HeckeLevelMaps.ForgetFE : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ)
   (hM : 0 < M) (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀) (S' : Sh i s₀),
   Function.Injective s₀ → ∀ a, IsHeckeMap S S' 1 a → IsFinite a ∧ Etale a
-namespace HeckeLevelMaps
-open _root_.UnitaryShimuraModels.HeckeMaps
-variable {k : Type} [Field k] [NumberField k] {D : Dat k} {K : Type} [Field K] [CharZero K]
-  {s₀ : 𝓞 k →+* K}
-
-end HeckeLevelMaps
 
 theorem etaleForget_of_exists_of_finiteEtale (fx : HeckeLevelMaps.ForgetEx) (fe : HeckeLevelMaps.ForgetFE) (lc : LevelStructureCalculus) (en : Entry) (rc : RelCalc) :
     EtFor := by

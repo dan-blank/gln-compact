@@ -6,69 +6,6 @@ open ChangeOfWeight Filter
 
 noncomputable section
 namespace Classicality
-namespace SmallSlopeIteration
-variable {R : ℕ → Type} [∀ n, CommRing (R n)] {U : Ultrafilter ℕ}
-
-theorem iter {M : Type} [AddCommGroup M] [Module (∀ n, R n) M] (Ψ : M →ₗ[∀ n, R n] M) (g : ∀ n, R n) (y : M)
-    (hy : y = g • Ψ y) : ∀ k : ℕ, y = g ^ k • (Ψ ^ k) y := by
-  intro k
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    have h2 : (Ψ ^ k) y = (Ψ ^ k) (g • Ψ y) := congrArg _ hy
-    rw [map_smul] at h2
-    rw [pow_succ g k, pow_succ Ψ k, Module.End.mul_apply, mul_smul, ← h2]
-    exact ih
-
-theorem sm (T : ComplexTower₂ R) (t ϖ v v' : ∀ n, R n) (a h : ℕ) (ψ : T.Hom T) (hha : h < a) (hv : v * v' = 1)
-    (hnil : T.Nil U ϖ) (hψ : ∀ i, ∃ hi : i ≤ ψ.σ i, ∀ᶠ n in (U : Filter ℕ), ∀ j x,
-      t n • (T.tr n hi).f j x = ϖ n ^ a • (ψ.f n i).f j x)
-    (j : ℕ) (x : (T.cone (t - ϖ ^ h * v)).L U j) : ϖ ^ h • x = 0 := by
-  have hk : ∀ y : (T.cone (t - ϖ ^ h * v)).L U j, (t - ϖ ^ h * v) • y = 0 :=
-    ConeAnnihilationLemmas.limit_smul_eq_zero_of_eventually _ j _ (fun i => Filter.Eventually.of_forall fun n y => ConeAnnihilationLemmas.cone_kill (T.X n i) _ j y)
-  have hrel := ConeAnnihilationLemmas.psi_rel (U := U) T (t - ϖ ^ h * v) t (ϖ ^ a) ψ hψ j
-  have key : ∀ y, ϖ ^ h • y = (ϖ ^ (a - h) * v') • (ψ.cone (t - ϖ ^ h * v)).lm U j (ϖ ^ h • y) := by
-    intro y
-    have h1 := hk y
-    rw [sub_smul, sub_eq_zero] at h1
-    rw [map_smul, smul_smul]
-    calc ϖ ^ h • y = (v' * (ϖ ^ h * v)) • y := by
-          rw [show v' * (ϖ ^ h * v) = ϖ ^ h by rw [mul_comm, mul_assoc, hv, mul_one]]
-      _ = v' • (t • y) := by rw [mul_smul, h1]
-      _ = v' • (ϖ ^ a • (ψ.cone (t - ϖ ^ h * v)).lm U j y) := by rw [hrel]
-      _ = _ := by
-          rw [smul_smul, show ϖ ^ (a - h) * v' * ϖ ^ h = v' * ϖ ^ a by
-            rw [mul_right_comm, ← pow_add, Nat.sub_add_cancel hha.le, mul_comm]]
-  apply Subtype.ext
-  funext i
-  obtain ⟨e, he⟩ := hnil i
-  have hit := iter _ _ _ (key x) e
-  have hd : (a - h) * e = e + (a - h - 1) * e := by
-    obtain ⟨d, hd⟩ : ∃ d, a - h = d + 1 := ⟨a - h - 1, by omega⟩
-    rw [hd, Nat.add_sub_cancel]
-    ring
-  have hg : (ϖ ^ (a - h) * v') ^ e = (ϖ ^ ((a - h - 1) * e) * v' ^ e) * ϖ ^ e := by
-    rw [mul_pow, ← pow_mul, hd, pow_add]
-    ring
-  have h0 := ConeAnnihilationLemmas.comp_kill (U := U) (T.cone (t - ϖ ^ h * v)) j i (ϖ ^ e) (by
-    filter_upwards [he] with n hn
-    intro w
-    exact ConeAnnihilationLemmas.hkill _ _ (ConeAnnihilationLemmas.cone_terms _ _ _ (fun j v => by rw [Pi.pow_apply]; exact hn j v)) j w)
-    (((ψ.cone (t - ϖ ^ h * v)).lm U j ^ e) (ϖ ^ h • x))
-  rw [hit, hg, mul_smul]
-  show (ϖ ^ ((a - h - 1) * e) * v' ^ e) • ((ϖ ^ e • _ : (T.cone (t - ϖ ^ h * v)).L U j)).1 i = 0
-  rw [h0, smul_zero]
-
-end SmallSlopeIteration
-end Classicality
-end
-end
-section
-
-open ChangeOfWeight Filter
-
-noncomputable section
-namespace Classicality
 namespace SmallSlopeAbsorption
 variable {R : ℕ → Type} [∀ n, CommRing (R n)] {U : Ultrafilter ℕ}
 
@@ -189,10 +126,6 @@ section
 
 noncomputable section
 namespace Classicality
-
-theorem towerSmallSlope_holds : T.TowerSmallSlope := by
-  intro R _ U T t ϖ v v' a h ψ hha hv hnil _ _ hψ j x
-  exact SmallSlopeIteration.sm T t ϖ v v' a h ψ hha hv hnil hψ j x
 
 theorem twFin_holds (hL : T.TowerLongExactSequence) (hW : T.TwLaw) (hD : T.TwDep) : T.TwFin :=
   TowerLimitFiniteness.fin hL hW hD

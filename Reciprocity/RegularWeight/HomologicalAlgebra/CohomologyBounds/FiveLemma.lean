@@ -64,7 +64,6 @@ variable {i : NonnegCochainMap C₁ C₂} {p : NonnegCochainMap C₂ C₃} {i' :
   {b : NonnegCochainMap C₂ D₂} {c : NonnegCochainMap C₃ D₃} (H : ShortExactComplexMap i p i' p' a b c)
 include H
 
-theorem pi0 (j : ℕ) (x) : p.f j (i.f j x) = 0 := (H.ex j _).2 ⟨x, rfl⟩
 theorem pi0' (j : ℕ) (x) : p'.f j (i'.f j x) = 0 := (H.ex' j _).2 ⟨x, rfl⟩
 
 theorem surj (ha : ∀ j, Function.Bijective (hm a j)) (hc : ∀ j, Function.Bijective (hm c j)) (j : ℕ) :
@@ -179,15 +178,6 @@ theorem kill_inj {M N : Type} [AddCommGroup M] [Module A M] [AddCommGroup N] [Mo
   rw [map_smul, map_zero]
   have : r • φ v ∈ (K • ⊤ : Submodule A M) := Submodule.smul_mem_smul hr trivial
   rwa [h, Submodule.mem_bot] at this
-
-theorem smul_top_eq_bot_of_surjective {M N : Type} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] (ψ : M →ₗ[A] N)
-    (hψ : Function.Surjective ψ) (K : Ideal A) (h : (K • ⊤ : Submodule A M) = ⊥) : (K • ⊤ : Submodule A N) = ⊥ := by
-  refine eq_bot_iff.2 (Submodule.smul_le.2 fun r hr v _ => ?_)
-  obtain ⟨w, rfl⟩ := hψ v
-  rw [Submodule.mem_bot, ← map_smul]
-  have : r • w ∈ (K • ⊤ : Submodule A M) := Submodule.smul_mem_smul hr trivial
-  rw [h, Submodule.mem_bot] at this
-  rw [this, map_zero]
 
 theorem sub_kill (a : FiniteCoefficientModule A Δ) (J : Ideal A) (m : ℕ) (h : (J ^ (m + 1) • ⊤ : Submodule A a.X) = ⊥) :
     (J ^ m • ⊤ : Submodule A (idealSmulSubmodule a J).X) = ⊥ := by
@@ -555,8 +545,6 @@ def functorInducedAction (G : ModuleCat.{0} A ⥤ ModuleCat.{0} B) (a : FiniteCo
     have h : ModuleCat.ofHom (a.act (d * d')) = ModuleCat.ofHom (a.act d') ≫ ModuleCat.ofHom (a.act d) := by
       rw [map_mul]; rfl
     rw [h, G.map_comp]; rfl
-theorem functorInducedAction_apply (G : ModuleCat.{0} A ⥤ ModuleCat.{0} B) (a : FiniteCoefficientModule A Δ) (d : Δ) (v) :
-    functorInducedAction G a d v = (G.map (ModuleCat.ofHom (a.act d))).hom v := rfl
 end
 
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l : ℕ}

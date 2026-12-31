@@ -119,8 +119,6 @@ theorem sw_sub_ewt_eq_sw_sub_etaWeight (k : Fin Ks) (k' : ℕ) (i : ℕ) (δ : �
 
 theorem bA_le_bnd : bA I ≤ weightBound₂ I := by rw [bound_eq_add]; omega
 theorem mul_le_bound₂ : m * G ≤ weightBound₂ I := by rw [bound_eq_add]; omega
-theorem bZ_le_bnd : bZ I ≤ weightBound₂ I := by rw [bound_eq_add]; omega
-
 theorem abs_etaWeight_le (k : Fin Ks) (i : ℕ) (δ : Γ p) : |etaWeight I k i δ| ≤ (n₀ * m : ℕ) * (weightBound₂ I : ℤ) := by
   unfold etaWeight
   split_ifs

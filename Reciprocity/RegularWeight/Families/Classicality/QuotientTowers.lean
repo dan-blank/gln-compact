@@ -81,8 +81,6 @@ def qC {C' C : NonnegCochainComplex S} (f : NonnegCochainMap C' C) : NonnegCocha
   dd j v := by
     induction v using Submodule.Quotient.induction_on with
     | H v => exact congrArg Submodule.Quotient.mk (C.dd j v)
-theorem quotientComplex_d_mk {C' C : NonnegCochainComplex S} (f : NonnegCochainMap C' C) (j : ℕ) (v : C.X j) :
-    (qC f).d j (Submodule.Quotient.mk v) = Submodule.Quotient.mk (C.d j v) := rfl
 end cpx
 section tw
 variable {R : ℕ → Type} [∀ n, CommRing (R n)]
@@ -415,8 +413,6 @@ def cyT {𝒱 𝒲 : RepTower R Γ} (u : ∀ n i, 𝒱.N n i ⟶ 𝒲.N n i)
     simp only [coefficientChangeMap_val₂]
     exact (congrArg (u n i).hom (coefficientChangeMap_val₂ 𝒜 ℬ (𝒱.tr n h) j v y)).trans ((hu n i i' h (v.1 y)).trans
       (congrArg (𝒲.tr n h).hom (coefficientChangeMap_val₂ 𝒜 ℬ (u n i') j v y).symm)))
-theorem towerCoefficientChange_val {𝒱 𝒲 : RepTower R Γ} (u : ∀ n i, 𝒱.N n i ⟶ 𝒲.N n i) (hu) (n i j v y) :
-    (((cyT 𝒜 ℬ u hu).f n i).f j v).1 y = (u n i).hom (v.1 y) := coefficientChangeMap_val₂ 𝒜 ℬ _ j v y
 theorem cyT_strict_exact_of_exact {𝒱₁ 𝒱₂ 𝒱₃ : RepTower R Γ} (u : ∀ n i, 𝒱₁.N n i ⟶ 𝒱₂.N n i)
     (v : ∀ n i, 𝒱₂.N n i ⟶ 𝒱₃.N n i) (hu hv) (hi : ∀ n i, Function.Injective (u n i).hom)
     (hs : ∀ n i, Function.Surjective (v n i).hom) (he : ∀ n i x, (v n i).hom x = 0 ↔ x ∈ Set.range (u n i).hom) :
@@ -567,7 +563,6 @@ def rL (j : ℕ) : (cyC 𝒜' ℬ' (jRep hI.sec N b)).X j →ₗ[S] (cyC 𝒜 �
   map_smul' c v := Subtype.ext (funext fun z => Subtype.ext (funext fun x => by
     show N.ρ (x 0) (((c • v).1 _ : (Fin (b + 1) → π.ker) → N.V) _) = c • N.ρ (x 0) ((v.1 _ : (Fin (b + 1) → π.ker) → N.V) _)
     rw [← map_smul]; rfl))
-theorem inflationRetraction_val (j : ℕ) (v : (cyC 𝒜' ℬ' (jRep hI.sec N b)).X j) (z) : (rL hI N b j v).1 z = rF hI N b v z := rfl
 end rlin
 section rprop
 variable (N : Rep.{0} S Γ) (b : ℕ)

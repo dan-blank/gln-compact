@@ -331,10 +331,6 @@ theorem stable_cell₂ (d : S.J → ℕ) : (S.cell₃ d).IsStablePiece S.U := by
 theorem collarPiece_degreeCompatible (d : S.J → ℕ) (c : ℚ) : (S.col d c).IsCuttablePiece S.Δ :=
   ⟨isCuttable_upp S d 0, isCuttable_upp S d 0, isCuttable_low S d c, IsCuttable.emp⟩
 
-theorem cell_piece_condition (d : S.J → ℕ) : (S.cell₃ d).IsCuttablePiece S.Δ := by
-  refine ⟨isCuttable_upp S d 0, ?_, IsCuttable.all, IsCuttable.emp⟩
-  convert isCuttable_ne S.Δ (fun j => (d j : ℚ)) using 1
-  ext y; simp [Sys.cell₃]
 end sys
 
 variable (Λ : Type) [CommRing Λ] (l : ℕ)

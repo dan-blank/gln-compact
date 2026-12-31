@@ -591,9 +591,6 @@ def upMod (A : H → Module.End F M) (N : Submodule F M) (hN : ∀ h, ∀ x ∈ 
   zero_mem' := N.zero_mem
   smul_mem' r x hx := gen_mem A N hN r.2 x hx
 
-theorem mem_upMod (A : H → Module.End F M) (N : Submodule F M) (hN : ∀ h, ∀ x ∈ N, A h x ∈ N) (x : M) :
-    x ∈ upMod A N hN ↔ x ∈ N := Iff.rfl
-
 end FramedDeformation.GeneratedOperatorAlgebra
 
 namespace FramedDeformation.GeneratedOperatorAlgebra

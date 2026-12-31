@@ -353,12 +353,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open DeRhamReciprocity DeRhamReciprocity.N DeRhamReciprocity.F
 namespace EllipticPurityManyPlaces
 
-def EllipticPureOverPManyPlaces : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (U : Set (Ideal Zb))
-  (W : WeierstrassCurve Qb) e (ρ : Rep 2 ℤ_[p]), Fd M → IsStableFinitePlaceSet M U → (∃ P ∈ U, (p : Zb) ∉ P) →
-  IsMultiplicativeOrdinaryCurve p M U W → EllipticTateModule.Tate M W e ρ → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → ∀ j : Qb →+* Ql p, PadicHodge.Ind j P →
-    ∃ H : Subgroup (PadicHodge.Γ p), H ≤ PadicHodge.localGaloisComap j M P ∧ IsOpen (H : Set (PadicHodge.Γ p)) ∧ IsWeilDelignePure ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧
-      (P ∉ U → PadicHodge.Crys H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)) ∧ IsWeilDelignePureZeroMonodromy ι 1 H (PadicHodge.localPullbackRep j (EllipticTateModule.du ρ)))
-
 variable {p : ℕ} [Fact p.Prime]
 
 theorem det_loc (hX : EllipticTateModule.T.TateDeterminantCyclotomic) {M : Fld} {W : WeierstrassCurve Qb} {e : ℕ → Fin 2 → EllipticTateModule.Pt W}
@@ -385,35 +379,6 @@ theorem off_U (hLN : SemistableCompatibility.T.SemistableRepLaws p) (hLW : Semis
   exact ⟨_, le_rfl, hc.1.1, (PhiModuleTheory.G.purityLaws_of_weilDeligneLaws p hLN hLW).of0 ι 1 2 _ _ p0, hc, p0⟩
 
 end EllipticPurityManyPlaces
-
-theorem ellipticPureOverP_of (hLN : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) (hLW : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.WeilDeligneLaws p)
-    (hX : EllipticTateModule.T.TateModuleExistence) (hD : EllipticTateModule.T.TateDeterminantCyclotomic) (hT : EllipticTateModule.T.OrdinaryUnramifiedQuotient) (hG : EllipticTateModule.T.GoodReductionBasics) (hC : EllipticTateModule.T.GoodReductionCrystalline) (h0 : DeRhamReciprocity.JointDensityDichotomy)
-    (h1 : DeRhamReciprocity.JointDensityByDimension) (hB : T.CurveBigImage) (hZ : T.EllipticMonodromyOverP) : T.EllipticPureOverP := by
-  intro p _ ι M _ U W e ρ hM hU hO hne hW hρ P hP hpP j hj
-  by_cases hPU : P ∈ U
-  · obtain ⟨H₀, hle, ho, hT0⟩ := (hZ p M U W e ρ hM hU hO hne hW hρ P hP hpP).2 hPU j hj
-    obtain ⟨H, hH, hHo, hpure⟩ := SemistableCompatibility.RankTwoDualPurity.pure_two (hLN p) (hLW p) ι ho hT0 fun g hg =>
-      EllipticPurityManyPlaces.det_loc hD hW.ovr hρ P j g (hle hg)
-    exact ⟨H, hH.trans hle, hHo, hpure, fun h => absurd hPU h⟩
-  · obtain ⟨H, a1, a2, a3, a4, a5⟩ :=
-      EllipticPurityManyPlaces.off_U (hLN p) (hLW p) hX hD hT hG hC h0 h1 hB ι hM hU hne hW hρ hP hpP hPU hj
-    exact ⟨H, a1, a2, a3, fun _ => ⟨a4, a5⟩⟩
-
-theorem ellipticPureOverP'_of (hLN : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) (hLW : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.WeilDeligneLaws p)
-    (hX : EllipticTateModule.T.TateModuleExistence) (hD : EllipticTateModule.T.TateDeterminantCyclotomic) (hT : EllipticTateModule.T.OrdinaryUnramifiedQuotient) (hG : EllipticTateModule.T.GoodReductionBasics) (hC : EllipticTateModule.T.GoodReductionCrystalline) (h0 : DeRhamReciprocity.JointDensityDichotomy)
-    (h1 : DeRhamReciprocity.JointDensityByDimension) (hB : T.CurveBigImage) (hZ : T.TateCurvePadicMonodromy) : EllipticPurityManyPlaces.EllipticPureOverPManyPlaces := by
-  intro p _ ι M _ U W e ρ hM hU hne hW hρ P hP hpP j hj
-  by_cases hPU : P ∈ U
-  · obtain ⟨H₀, r, N, hle, ho, hr, hN0⟩ := hZ p M W e ρ P hW.ovr hρ hP hpP ((hW.mul P hP).2 hPU) j hj
-    obtain ⟨H, hH, hHo, hpure⟩ := SemistableCompatibility.RankTwoDualPurity.exists_open_pureL_one_of_monodromy_ne_zero (hLN p) (hLW p) ι ho hr hN0 fun g hg =>
-      EllipticPurityManyPlaces.det_loc hD hW.ovr hρ P j g (hle hg)
-    exact ⟨H, hH.trans hle, hHo, hpure, fun h => absurd hPU h⟩
-  · obtain ⟨H, a1, a2, a3, a4, a5⟩ :=
-      EllipticPurityManyPlaces.off_U (hLN p) (hLW p) hX hD hT hG hC h0 h1 hB ι hM hU hne hW hρ hP hpP hPU hj
-    exact ⟨H, a1, a2, a3, fun _ => ⟨a4, a5⟩⟩
-
-theorem ellipticPureOverP_of_w (h : EllipticPurityManyPlaces.EllipticPureOverPManyPlaces) : T.EllipticPureOverP :=
-  fun p _ ι M _ U W e ρ hM hU _ hne hW hρ => h p ι M U W e ρ hM hU hne hW hρ
 
 end SemistableCompatibility.I
 end

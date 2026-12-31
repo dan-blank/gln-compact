@@ -87,10 +87,6 @@ theorem mem_F (κ : CutCohomologicalCorrespondence Λ A' A s' s) (x : A.SpecialF
   · rw [a.up_spec.2]
   · rw [a.up_spec.1, hz]
 
-theorem up_eq (κ : CutCohomologicalCorrespondence Λ A' A s' s) (x : A.SpecialFibrePoints₂) {G' : SmallScheme₂} {g' : G' ⟶ κ.C} {p' : G' ⟶ Sp (ResidueField O)}
-    (hsq : IsPullback g' p' κ.c₂ x.1) (z z' : Sp (ResidueField O) ⟶ G') (hz : z ≫ p' = 𝟙 _) (hz' : z' ≫ p' = 𝟙 _)
-    (h : z ≫ g' = z' ≫ g') : z = z' := hsq.hom_ext h (by rw [hz, hz'])
-
 theorem frame_act_congr_proof {G Γ G' W : SmallScheme₂} {jΓ : Γ ⟶ G} {JG : D Λ G} (eG : DerivedArrowOver jΓ 0 (done Λ Γ) JG) {g' : G' ⟶ G}
     {J' : D Λ G'} (ψ : DerivedArrowOver g' 0 J' JG) (a : W ⟶ Γ) (a₁ a₂ : W ⟶ G') (e : a₁ = a₂) (h₁ : a₁ ≫ g' = a ≫ jΓ)
     (h₂ : a₂ ≫ g' = a ≫ jΓ) (c : EtaleHypercohomology J' 0) :
@@ -253,8 +249,6 @@ namespace NearbyCycles
 namespace SheafWeightComparison
 theorem cmpWc (Λ : Type) [CommRing Λ] (l : ℕ) : WeightComparisonStatements.ClassesAgreeOnCutFibre Λ l :=
   cmpWc_of Λ l (FibreTransportCut.cutEta Λ l) (ExtensionUnitAtPoint.pullbackEqFrobeniusAtPoint_holds Λ l)
-theorem fibreTrace_comparison_holds (Λ : Type) [CommRing Λ] (l : ℕ) : FibreTransportAtPoint.SheafCutArrowComparison Λ l :=
-  FibreTransportAtPoint.sheafCutArrowComparison_of Λ l (cmpWc Λ l) (CutFibreSurjection.cmpWd Λ l) (FibreTransportAtPoint.trNat Λ) (FibreTransportAtPoint.trEx Λ)
 end SheafWeightComparison
 end NearbyCycles
 end

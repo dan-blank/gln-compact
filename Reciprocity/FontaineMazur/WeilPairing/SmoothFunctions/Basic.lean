@@ -237,14 +237,6 @@ theorem hat_deriv (hD : IsSmooth D) (t : ℝ) :
     hat (deriv D) t = -(1 / 2 + t * Complex.I) * hat D t :=
   hD.transform_deriv (by norm_num)
 
-theorem deg_deriv (hD : IsSmooth D) : deg (deriv D) = 0 := by
-  simpa [transform_at_zero] using hD.transform_deriv (s := 0) (by norm_num)
-
-theorem wt_deriv (hD : IsSmooth D) : wt (deriv D) = -wt D := by
-  have h := hD.transform_deriv (s := 1) (by norm_num)
-  simp only [transform_at_one, neg_mul, one_mul] at h
-  exact mod_cast h
-
 theorem norm_hat_le_deriv (hD : IsSmooth D) (t : ℝ) :
     (1 + |t|) ^ 2 * ‖hat D t‖ ≤ 5 * ∫ v, exp (v / 2) * |deriv (deriv D) v| := by
   have h := Weil.norm_hat_le (deriv (deriv D)) t

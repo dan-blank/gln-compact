@@ -142,8 +142,6 @@ theorem genInj (hLv : IsOpenCompactConjugateInto K KI) (b : IwahoriBase Z KI v) 
   simpa [NearbyCycles.IntegralModel₂.Pt.gen, b.X.sq.lift_fst] using this
 theorem inv_comp_eq_ringHom_id (g : G) : ((g⁻¹ : G) : Qb →+* Qb).comp (g : Qb →+* Qb) = RingHom.id Qb :=
   RingHom.ext fun x => by simp
-theorem g_inv (g : G) : (g : Qb →+* Qb).comp ((g⁻¹ : G) : Qb →+* Qb) = RingHom.id Qb :=
-  RingHom.ext fun x => by simp
 theorem fix_k {g : G} (hk : g ∈ Gal k) : (g : Qb →+* Qb).comp (algebraMap k Qb) = algebraMap k Qb :=
   RingHom.ext fun x => (IntermediateField.mem_fixingSubgroup_iff _ _).1 hk _ x.2
 theorem gen_pt (b : IwahoriBase Z KI v) (g : G) (hg : g ∈ loc k v.P) (y : b.X.Pt) :

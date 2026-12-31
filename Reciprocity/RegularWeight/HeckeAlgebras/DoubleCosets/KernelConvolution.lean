@@ -613,15 +613,6 @@ theorem biinvariantFiniteSupport_wordHeckeScaledInv (l : List ℕ) (hl : ∀ i �
   | cons i l ih =>
     exact ih (fun k hk => hl k (List.mem_cons_of_mem _ hk)) (biinvariantFiniteSupport_simpleHeckeScaledInv (hl i List.mem_cons_self) hψ)
 
-theorem tw_smul (l : List ℕ) (hl : ∀ i ∈ l, i + 1 < m) {ψ : GL (Fin m) K → A} (hψ : IsBiinvariantFiniteSupport (iwahoriSubgroup L m) ψ) (c : A) :
-    tw L l (c • ψ) = c • tw L l ψ := by
-  induction l with
-  | nil => rfl
-  | cons i l ih =>
-    have hl' : ∀ k ∈ l, k + 1 < m := fun k hk => hl k (List.mem_cons_of_mem _ hk)
-    show tS L i (tw L l (c • ψ)) = c • tS L i (tw L l ψ)
-    rw [ih hl', simpleHecke_smul (hl i List.mem_cons_self) (biinvariantFiniteSupport_wordHecke l hl' hψ)]
-
 theorem tw'_smul (l : List ℕ) (hl : ∀ i ∈ l, i + 1 < m) {ψ : GL (Fin m) K → A} (hψ : IsBiinvariantFiniteSupport (iwahoriSubgroup L m) ψ) (c : A) :
     tw' L l (c • ψ) = c • tw' L l ψ := by
   induction l generalizing ψ with

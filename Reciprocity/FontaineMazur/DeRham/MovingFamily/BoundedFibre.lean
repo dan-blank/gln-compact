@@ -40,10 +40,6 @@ theorem marks_mem (x : RealFiltration G.Sub) (κ : K) : marks ρ x κ ∈ Icc (c
 
 variable [Fintype K] {bad : Finset ℕ} {law : ℕ → K → ℝ} {V : PlaceDepths P bad law}
 
-theorem carries_marking (x : RealFiltration G.Sub) (v : ℝ) :
-    Carries (Primes.between (exp v) (exp (v + 1))) (marking ρ x 1) v :=
-  carries_between (l := -1) (r := 0) (fun u hu => funext fun _ => if_neg (by grind)) (by simp) (by simp)
-
 theorem isBounded_markEta (hx : x.IsBounded 1) (hb : 0 < b) {X : ℝ} (hX : 0 < X) (spread : Spread ε (log X)) :
     (markEta V ρ x 1 b X).IsBounded (1 + ε) := by
   refine ((isBounded_barycentre (R := fun _ => 1) (apart_window V hb hX 1) fun v _ => isBounded_perm hx (ρ v.2)).smul _).mono ?_

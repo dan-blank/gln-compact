@@ -16,10 +16,6 @@ noncomputable section
 namespace IwahoriModel.UnIff
 open _root_.UnitaryCusps _root_.UnitaryCusps.FrameStability
 
-def matrixRealQuadForm (M : Matrix BlockIndex₅ BlockIndex₅ ℂ) (x : BlockIndex₅ → ℂ) : ℝ := (star x ⬝ᵥ (M *ᵥ x)).re
-
-theorem majorant_eq_matrixRealQuadForm (z : Matrix BlockIndex₅ (Fin Rank.r) ℂ) (x : BlockIndex₅ → ℂ) : majorantNormSq z x = matrixRealQuadForm (majorantMatrix z) x := rfl
-
 theorem majorantMatrix_mul_right (z : Matrix BlockIndex₅ (Fin Rank.r) ℂ) (h : Matrix (Fin Rank.r) (Fin Rank.r) ℂ) (hd : h.det ≠ 0) :
     majorantMatrix (z * h) = majorantMatrix z := by
   have hu : IsUnit h.det := isUnit_iff_ne_zero.mpr hd
@@ -32,40 +28,6 @@ theorem majorantMatrix_mul_right (z : Matrix BlockIndex₅ (Fin Rank.r) ℂ) (h 
   congr 2
   simp only [Matrix.mul_assoc]
   rw [Matrix.mul_nonsing_inv_cancel_left _ _ hu, Matrix.nonsing_inv_mul_cancel_left _ _ hu']
-
-theorem majorantMatrix_isometry_congr (g : Matrix BlockIndex₅ BlockIndex₅ ℂ) (z : Matrix BlockIndex₅ (Fin Rank.r) ℂ) (hg : gᴴ * Sfm ℂ * g = Sfm ℂ) :
-    gᴴ * majorantMatrix (g * z) * g = majorantMatrix z := by
-  have e : (g * z)ᴴ * Sfm ℂ * (g * z) = zᴴ * Sfm ℂ * z := by
-    rw [conjTranspose_mul]
-    calc zᴴ * gᴴ * Sfm ℂ * (g * z) = zᴴ * (gᴴ * Sfm ℂ * g) * z := by simp only [Matrix.mul_assoc]
-      _ = _ := by rw [hg]
-  unfold majorantMatrix
-  rw [e, Matrix.mul_sub, Matrix.sub_mul, hg, Matrix.mul_smul, Matrix.smul_mul]
-  congr 2
-  rw [conjTranspose_mul]
-  calc gᴴ * (Sfm ℂ * (g * z) * (zᴴ * Sfm ℂ * z)⁻¹ * (zᴴ * gᴴ) * Sfm ℂ) * g
-      = (gᴴ * Sfm ℂ * g) * z * (zᴴ * Sfm ℂ * z)⁻¹ * zᴴ * (gᴴ * Sfm ℂ * g) := by
-        simp only [Matrix.mul_assoc]
-    _ = _ := by rw [hg]
-
-theorem matrixRealQuadForm_mulVec (M : Matrix BlockIndex₅ BlockIndex₅ ℂ) (g : Matrix BlockIndex₅ BlockIndex₅ ℂ) (x : BlockIndex₅ → ℂ) :
-    matrixRealQuadForm M (g *ᵥ x) = matrixRealQuadForm (gᴴ * M * g) x := by
-  unfold matrixRealQuadForm
-  rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec (star x) gᴴ, star_mulVec]
-
-theorem matrixRealQuadForm_parallelogram (M : Matrix BlockIndex₅ BlockIndex₅ ℂ) (a b : BlockIndex₅ → ℂ) :
-    matrixRealQuadForm M (a + b) + matrixRealQuadForm M (a - b) = 2 * matrixRealQuadForm M a + 2 * matrixRealQuadForm M b := by
-  unfold matrixRealQuadForm
-  simp only [star_add, star_sub, mulVec_add, mulVec_sub, dotProduct_add, dotProduct_sub,
-    add_dotProduct, sub_dotProduct, Complex.add_re, Complex.sub_re]
-  ring
-
-theorem matrixRealQuadForm_smul (M : Matrix BlockIndex₅ BlockIndex₅ ℂ) (t : ℝ) (x : BlockIndex₅ → ℂ) :
-    matrixRealQuadForm M ((t : ℂ) • x) = t ^ 2 * matrixRealQuadForm M x := by
-  unfold matrixRealQuadForm
-  simp only [star_smul, mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, Complex.star_def,
-    Complex.conj_ofReal, Complex.re_ofReal_mul]
-  ring
 
 theorem majorant_standardFrame_eq_add (ζ : Matrix (Fin Rank.r) (Fin Rank.r) ℂ) (hQ : (-(ζ + ζᴴ)).PosDef) (b u : Fin Rank.r → ℂ) :
     majorantNormSq (fromRows ζ (1 : Matrix (Fin Rank.r) (Fin Rank.r) ℂ)) (Sum.elim ((-(ζ + ζᴴ)) *ᵥ u - ζᴴ *ᵥ b) b) =

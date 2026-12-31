@@ -39,13 +39,6 @@ theorem mem_invariantFunctions_iff {K : Subgroup ℋ} {f : Z → X} : f ∈ subZ
     | add x y _ _ hx hy => simp [hx, hy]
     | smul c x _ hx => rw [smul_eq_mul, map_mul, Module.End.mul_apply, hx, map_zero]
 
-theorem translate_comp_comm {Y : Type} [AddCommGroup Y] [Module S Y] (σ : X →ₗ[S] Y) (τ : Z → Z) (hτ : ∀ (h : ℋ) z, τ (h • z) = h • τ z)
-    (x : MonoidAlgebra S ℋ) (f : Z → X) : trZ Z Y x (fun z => σ (f (τ z))) = fun z => σ (trZ Z X x f (τ z)) := by
-  induction x using MonoidAlgebra.induction_linear with
-  | zero => funext z; simp
-  | add x y hx hy => funext z; simp only [map_add, LinearMap.add_apply, Pi.add_apply, hx, hy]
-  | single h c => funext z; rw [Classicality.translate_single₂, Classicality.translate_single₂, map_smul, hτ]
-
 variable {K : Subgroup ℋ} (a : (Level.triv S K).Act T)
 
 theorem smul_val (t : T) (f : EquivariantFunctions a Z X) : (t • f).val = trZ Z X (a.op t) f.val := rfl
@@ -59,18 +52,6 @@ theorem C_smul_equivariantFunctions {I : Type} (a : (Level.triv S K).Act (MvPoly
   rw [smul_val]
   exact (Classicality.translate_congr_of_sub_mem this f.2).trans (by rw [AlgHom.commutes]; rfl)
 
-def compBothSides {Y : Type} [AddCommGroup Y] [Module S Y] (σ : X →ₗ[S] Y) (τ : Z → Z) (hτ : ∀ (h : ℋ) z, τ (h • z) = h • τ z) :
-    EquivariantFunctions a Z X →ₗ[T] EquivariantFunctions a Z Y where
-  toFun f := ⟨fun z => σ (f.val (τ z)), mem_invariantFunctions_iff.2 fun k hk z => by
-    show σ (f.val (τ (k • z))) = σ (f.val (τ z))
-    rw [hτ]; exact congrArg σ ((mem_invariantFunctions_iff.1 f.2) k hk (τ z))⟩
-  map_add' f g := fn_ext a fun z => map_add σ _ _
-  map_smul' t f := fn_ext a fun z => by
-    show σ (trZ Z X (a.op t) f.val (τ z)) = trZ Z Y (a.op t) (fun z => σ (f.val (τ z))) z
-    rw [translate_comp_comm σ τ hτ]
-
-theorem compBothSides_val {Y : Type} [AddCommGroup Y] [Module S Y] (σ : X →ₗ[S] Y) (τ : Z → Z)
-    (hτ : ∀ (h : ℋ) z, τ (h • z) = h • τ z) (f : EquivariantFunctions a Z X) (z : Z) : (compBothSides a σ τ hτ f).val z = σ (f.val (τ z)) := rfl
 end gen
 
 section lev
@@ -462,7 +443,6 @@ def signedExponentHom : (PlaceRankIndex q (2 * r) → G) →+ (PlaceRankIndex (q
   map_add' f g := funext_castAdd_natAdd (fun i a => by rw [Pi.add_apply, signedExponent_castAdd, signedExponent_castAdd, signedExponent_castAdd]; rfl)
     (fun i a => by rw [Pi.add_apply, signedExponent_natAdd, signedExponent_natAdd, signedExponent_natAdd, Pi.add_apply, neg_add])
 
-theorem signedExponentHom_apply (f : PlaceRankIndex q (2 * r) → G) : signedExponentHom f = signedExponent f := rfl
 end
 
 def blk (r : ℕ) : Fin r ⊕ Fin r ≃ Fin (2 * r) := finSumFinEquiv.trans (finCongr (two_mul r).symm)

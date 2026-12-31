@@ -548,11 +548,6 @@ theorem Ev_apply (κ : K ≃+* F) (rk : m = r) (h : GL (Fin r) F) (a b : Fin m) 
     (ReindexMapGeneralLinear κ rk h).val a b = κ.symm (h.val (a.cast rk) (b.cast rk)) := by
   simp [ReindexMapGeneralLinear, Matrix.reindexAlgEquiv, Matrix.reindex]
 
-theorem Ev_symm_apply (κ : K ≃+* F) (rk : m = r) (x : GL (Fin m) K) (a b : Fin r) :
-    ((ReindexMapGeneralLinear κ rk).symm x).val a b = κ (x.val (a.cast rk.symm) (b.cast rk.symm)) := by
-  have e := Ev_apply κ rk ((ReindexMapGeneralLinear κ rk).symm x) (a.cast rk.symm) (b.cast rk.symm)
-  rw [MulEquiv.apply_symm_apply] at e
-  rw [e]; simp
 end ev
 
 section loc
@@ -599,14 +594,6 @@ theorem cmp_lift_off {w : Pl L} (hw : w ∉ UnitaryTraceFormula.ovP L l) (x : LA
     exact NormFunctor.LocalComponentCommutation.cmp_loc_ne (fun e => hw (by rw [e]; exact pa_mem_ovP hl v)) _
   exact DFunLike.congr_fun this x
 
-theorem cmp_lift (v : LA.V) (x : LA.G m) : localComponentGL (pa v) (lift hl rk x) = (ReindexMapGeneralLinear (κa v) rk).symm (x v) := by
-  have : (localComponentGL (pa v)).comp (lift hl rk) = (ReindexMapGeneralLinear (κa v) rk).symm.toMonoidHom.comp (Pi.evalMonoidHom _ v) :=
-    MonoidHom.pi_ext fun u y => by
-      simp only [MonoidHom.comp_apply, lift_single, Pi.evalMonoidHom_apply, MulEquiv.coe_toMonoidHom]
-      by_cases e : u = v
-      · subst e; rw [NormFunctor.LocalComponentCommutation.cmp_loc, Pi.mulSingle_eq_same]
-      · rw [NormFunctor.LocalComponentCommutation.cmp_loc_ne (hl.inj.ne (Ne.symm e)), Pi.mulSingle_eq_of_ne (Ne.symm e), map_one]
-  exact DFunLike.congr_fun this x
 theorem isIwahoriElement_ev_iff (v : LA.V) (h : GL (Fin r) (Fv L (pa v))) :
     ChangeOfWeight.LocalMatrixDictionary.IsIwahoriElement (LA.Ov v) ((LA.ϖ v : (LA.K v)ˣ) : LA.K v) (ReindexMapGeneralLinear (κa v) rk h) ↔ h ∈ AutomorphicRepresentationsGL.Iw (pa v) r := by
   subst rk

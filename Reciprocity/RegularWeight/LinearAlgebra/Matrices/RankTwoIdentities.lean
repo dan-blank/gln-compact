@@ -460,10 +460,6 @@ def RankTwoPurityPremises {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fl
     (π : Cusp K (Fin 2)) (P : Ideal Zb) : Prop :=
   Fd K ∧ Aut K ι 1 μ r π ∧ Irr (Gal K) (gen r) ∧ IsSymmetricallyPolarised K 1 r ∧ P.IsMaximal ∧ (p : Zb) ∉ P
 
-def DeterminantPureWeightTwo : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (r : Rep 2 (Ol p))
-  (π : Cusp K (Fin 2)) (P : Ideal Zb), RankTwoPurityPremises ι K μ r π P →
-    EvF K P fun N φ => ‖ι (gen r φ).val.det‖ = ((GaloisComparison.qq N P : ℕ) : ℝ)⁻¹
-
 def SphericalFrobeniusEigenvaluesNormEq : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (r : Rep 2 (Ol p))
   (π : Cusp K (Fin 2)) (P : Ideal Zb), RankTwoPurityPremises ι K μ r π P → Sph π P →
     EvF K P fun _ φ => ∀ α β, (gen r φ).val.charpoly.IsRoot α → (gen r φ).val.charpoly.IsRoot β → ‖ι α‖ = ‖ι β‖
@@ -514,46 +510,6 @@ lemma exists_field_frobenius_and_of_evF {K : Fld} {P : Ideal Zb} {Q R : Fld → 
   obtain ⟨N₂, k₂, f₂, g₂⟩ := h₂
   exact ⟨N₁ ⊔ N₂, k₁.trans le_sup_left, inferInstance, fun φ hφ =>
     ⟨g₁ _ le_sup_left inferInstance φ hφ, g₂ _ le_sup_right inferInstance φ hφ⟩⟩
-
-lemma purity_sph (D : DeterminantPureWeightTwo) (S : SphericalFrobeniusEigenvaluesNormEq) {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K : Fld} [NumberField K] {μ : HodgeTateWeightFamily p}
-    {r : Rep 2 (Ol p)} {π : Cusp K (Fin 2)} {P : Ideal Zb} (hP : RankTwoPurityPremises ι K μ r π P) (hs : Sph π P) :
-    IsPureOfWeightAt ι K P r 1 := by
-  obtain ⟨N, kN, fN, h⟩ := exists_field_frobenius_and_of_evF (D p ι K μ r π P hP) (S p ι K μ r π P hP hs)
-  refine ⟨N, kN, fN, fun φ hφ α hα => ⟨0, by simp, ?_, fun _ => rfl⟩⟩
-  obtain ⟨hd, he⟩ := h φ hφ
-  obtain ⟨hβ, hm⟩ := root_two _ α hα
-  have e1 := he α _ hα hβ
-  have e2 : ‖ι α‖ * ‖ι ((gen r φ).val.trace - α)‖ = ((GaloisComparison.qq N P : ℕ) : ℝ)⁻¹ := by
-    rw [← norm_mul, ← map_mul, hm, hd]
-  rw [← e1] at e2
-  have e3 : ((((0 : ℤ) - 1 : ℤ)) : ℝ) = -1 := by norm_num
-  rw [e3, Real.rpow_neg_one, sq, e2]
-
-lemma purity_nz (D : DeterminantPureWeightTwo) (T : InfiniteInertiaFrobeniusEigenvalues) {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K : Fld} [NumberField K] {μ : HodgeTateWeightFamily p}
-    {r : Rep 2 (Ol p)} {π : Cusp K (Fin 2)} {P : Ideal Zb} (hP : RankTwoPurityPremises ι K μ r π P) (hn : InertiaImageInfinite K P r) :
-    IsPureOfWeightAt ι K P r 1 := by
-  obtain ⟨N, kN, fN, h⟩ := exists_field_frobenius_and_of_evF (D p ι K μ r π P hP) (T p ι K μ r π P hP hn)
-  refine ⟨N, kN, fN, fun φ hφ α hα => ?_⟩
-  obtain ⟨hd, γ, hc⟩ := h φ hφ
-  have hdet := det_two _ _ _ hc
-  have hne : (gen r φ).val.det ≠ 0 := (Matrix.isUnits_det_units (gen r φ)).ne_zero
-  have hq0 : ((GaloisComparison.qq N P : ℕ) : ℝ) ≠ 0 := by
-    intro h0
-    rw [h0, inv_zero, norm_eq_zero, map_eq_zero] at hd
-    exact hne hd
-  have hg : ‖ι γ‖ ^ 2 * (GaloisComparison.qq N P : ℝ) = ((GaloisComparison.qq N P : ℕ) : ℝ)⁻¹ := by
-    rw [← hd, hdet, map_mul, map_mul, norm_mul, norm_mul, norm_nat]; ring
-  field_simp at hg
-  rcases root_of _ _ _ _ hc hα with rfl | rfl
-  · refine ⟨-1, by norm_num, ?_, fun h' => absurd hn h'⟩
-    have e3 : ((((-1 : ℤ) - 1 : ℤ)) : ℝ) = -2 := by norm_num
-    rw [e3, Real.rpow_neg (Nat.cast_nonneg _), Real.rpow_two]
-    field_simp
-    linear_combination hg
-  · refine ⟨1, by norm_num, ?_, fun h' => absurd hn h'⟩
-    have e3 : ((((1 : ℤ) - 1 : ℤ)) : ℝ) = 0 := by norm_num
-    rw [e3, Real.rpow_zero, map_mul, norm_mul, norm_nat, mul_pow]
-    linear_combination hg
 
 end DeRhamReciprocity.F.RankTwoSphericalPurity
 end

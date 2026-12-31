@@ -88,9 +88,6 @@ theorem limit_congr {c : Index → ℝ} (le : ∀ᶠ i in stages, dist (x i) (y 
   rw [dist_smul_smul, mul_pow, NNReal.coe_inv, inv_pow, inv_mul_le_iff₀ (by positivity), i.unit_sq]
   exact le
 
-theorem limit_smul (c : ℝ≥0) (x : Index → X) : limit (fun i => c • x i) = c • limit x := by
-  simp only [limit, ← ofFamily_smul, smul_comm c]
-
 namespace Rep
 
 theorem zero : Rep (fun _ => (0 : X)) 0 := by
@@ -302,10 +299,5 @@ theorem coneAdd (hη : HeightAtMost η h') : HeightAtMost (ξ ∔ η) (h + h') :
   simpa using hξ.coneAdd_sub hη ∅ 0
 
 end HeightAtMost
-
-theorem heightAtMost_coneSum {ι : Type} {s : Finset ι} {ξ : ι → Cone X} {h : ι → ℝ}
-    (le : ∀ i ∈ s, HeightAtMost (ξ i) (h i)) : HeightAtMost (coneSum s ξ) (∑ i ∈ s, h i) :=
-  coneSum_induction_on (P := fun s z => HeightAtMost z (∑ i ∈ s, h i)) s .zero
-    fun i mem _ _ _ ih => by simpa using (le i mem).coneAdd ih
 
 end FontaineMazurTheory.Gaussian

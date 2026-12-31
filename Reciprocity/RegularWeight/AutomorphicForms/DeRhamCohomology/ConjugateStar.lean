@@ -23,8 +23,6 @@ theorem cj_mulVec₂ {J : Type} (M : Matrix (Finset ι × δ) (Finset ι × δ) 
     cj (M *ᵥ v) = M.map (starRingEnd ℂ) *ᵥ cj v := by
   ext p; simp [cj, Matrix.mulVec, dotProduct, map_sum]
 theorem conjVector_conjVector (v : Finset ι × δ → ℂ) : cj (cj v) = v := by ext P; simp [cj]
-theorem cpx_map_conj (M : Matrix (Finset ι) (Finset ι) ℝ) : (complexify₂ M).map (starRingEnd ℂ) = complexify₂ M := by
-  ext P Q; simp [complexify₂]
 theorem kron_conj (M : Matrix (Finset ι) (Finset ι) ℝ) (B : Matrix δ δ ℂ) :
     (complexify₂ M ⊗ₖ B).map (starRingEnd ℂ) = complexify₂ M ⊗ₖ B.map (starRingEnd ℂ) := by
   ext p q; simp [complexify₂, Matrix.kroneckerMap_apply]

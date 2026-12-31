@@ -1,6 +1,0 @@
-import Reciprocity.FontaineMazur.Conclusions.Parameters
-import Reciprocity.FontaineMazur.Automorphy.Weights.Main
-import Reciprocity.FontaineMazur.Automorphy.NumberFields.Main
-
-theorem FontaineMazurTheory.weightsDescend : FontaineMazurTheory.HodgeTateWeightsDescend := FontaineMazurTheory.hodgeTateWeightsDescend
-theorem FontaineMazurTheory.everyPlaceIfTransfers : FontaineMazurTheory.EveryPlaceFromTransfers := FontaineMazurTheory.everyPlaceFromTransfers

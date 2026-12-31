@@ -10,17 +10,6 @@ variable {F A B T G ι V : Type} [Field F] [Ring A] [Ring B] [Ring T] [Algebra F
   [Algebra F T] [Group G] [AddCommGroup V] [Module F V]
   (H : Subgroup G) (a : A →ₐ[F] B) (σ : G → B →ₐ[F] B) (r : G → Aˣ) (P : B)
 
-def MonodromyFrobeniusRelation₂ (φ : B →ₗ[F] B) (δ : B →ₗ[F] B) (N : B) (A0 : Bˣ) (pp : F) : Submodule F (B × B) :=
-  LinearMap.ker ((LinearMap.mulRight F N + δ) ∘ₗ LinearMap.fst F B B -
-    (pp • (LinearMap.mulRight F (A0⁻¹ : Bˣ).val ∘ₗ φ) - LinearMap.id) ∘ₗ LinearMap.snd F B B)
-
-theorem mem_monodromyFrobeniusRelation {φ δ : B →ₗ[F] B} {N : B} {A0 : Bˣ} {pp : F} {x : B × B} :
-    x ∈ MonodromyFrobeniusRelation₂ φ δ N A0 pp ↔ δ x.1 + x.1 * N = pp • (φ x.2 * (A0⁻¹ : Bˣ)) - x.2 := by
-  change _ - _ = (0 : B) ↔ _
-  simp only [LinearMap.add_apply, LinearMap.mulRight_apply, LinearMap.comp_apply, LinearMap.fst_apply,
-    LinearMap.snd_apply, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero]
-  rw [add_comm]
-
 theorem finrank_range_le_add {W Z D Bt A' : Type} [AddCommGroup W] [Module F W] [AddCommGroup Z] [Module F Z]
     [AddCommGroup D] [Module F D] [AddCommGroup Bt] [Module F Bt] [AddCommGroup A'] [Module F A']
     [Module.Finite F D] [Module.Finite F V] [Module.Finite F A']
@@ -156,22 +145,17 @@ attribute [local instance] algebraBdRPlus algB
 theorem gSp_C (g : Γ p) (b) : galoisActionPolynomial (OE F) g (C b) = C (gB _ g b) := eval₂_C _ _
 theorem gSp_X (g : Γ p) : galoisActionPolynomial (OE F) g X = X + C (logKummerCocycle (OE F) g) := eval₂_X _ _
 theorem fSp_C (b) : fSp p (OE F) (C b) = C (fB _ b) := eval₂_C _ _
-theorem fSp_X : fSp p (OE F) X = (p : SemistablePeriodRing₂ p (OE F)) * X := eval₂_X _ _
 def semistableGaloisAlgHom (g : Γ p) : SemistablePeriodRing₂ p (OE F) →ₐ[F] SemistablePeriodRing₂ p (OE F) :=
   ⟨galoisActionPolynomial (OE F) g, fun x => by
     rw [Polynomial.algebraMap_apply]; exact (gSp_C g _).trans (congrArg C ((gF F g).commutes x))⟩
 def semistableFrobeniusAlgHom : SemistablePeriodRing₂ p (OE F) →ₐ[F] SemistablePeriodRing₂ p (OE F) :=
   ⟨fSp p (OE F), fun x => by
     rw [Polynomial.algebraMap_apply]; exact (fSp_C _).trans (congrArg C ((fF F).commutes x))⟩
-theorem semistableGaloisAlgHom_apply (g : Γ p) (y) : semistableGaloisAlgHom g y = galoisActionPolynomial (OE F) g y := rfl
-theorem fS_apply (y) : semistableFrobeniusAlgHom y = fSp p (OE F) y := rfl
 def semistableDerivative : SemistablePeriodRing₂ p (OE F) →ₗ[F] SemistablePeriodRing₂ p (OE F) where
   toFun := derivative
   map_add' := fun _ _ => derivative_add
   map_smul' := fun c y => by
     rw [Algebra.smul_def, Algebra.smul_def, Polynomial.algebraMap_apply, derivative_C_mul]; rfl
-theorem semistableDerivative_apply (y : SemistablePeriodRing₂ p (OE F)) : semistableDerivative y = derivative y := rfl
-
 variable [FiniteDimensional ℚ_[p] F]
 def semistableToDeRham₂ (F : PadicCoeffField p) [FiniteDimensional ℚ_[p] F] (l : BdRPlus p) (γ : Γ p) : SemistablePeriodRing₂ p (OE F) →ₐ[F] BdRPlus p :=
   eval₂AlgHom (cF F γ) (σDp γ l) fun _ => Commute.all _ _
@@ -235,23 +219,6 @@ theorem const_of (hR : ∀ k : ℕ, IsUnit ((k + 1 : ℕ) : R)) {y : R[X]} (h : 
     have e : ((k : R) + 1) = ((k + 1 : ℕ) : R) := by push_cast; ring
     rw [e] at this
     exact (hR k).mul_left_eq_zero.1 this
-theorem eq_zero_of_derivative_eq_neg_mul_of_coeff_zero (hR : ∀ k : ℕ, IsUnit ((k + 1 : ℕ) : R)) {m : ℕ} {D : Matrix (Fin m) (Fin n) R[X]}
-    {N : Matrix (Fin n) (Fin n) R} (h : D.map (fun f => derivative f) = -(D * N.map C))
-    (h0 : ∀ i j, (D i j).coeff 0 = 0) : D = 0 := by
-  have key : ∀ k, ∀ i j, (D i j).coeff k = 0 := by
-    intro k
-    induction k with
-    | zero => exact h0
-    | succ k ih =>
-      intro i j
-      have := congrArg (fun f => coeff f k) (congrFun (congrFun h i) j)
-      simp only [Matrix.map_apply, coeff_derivative, Matrix.neg_apply, Matrix.mul_apply, coeff_neg,
-        finsetSum_coeff, coeff_mul_C, ih, zero_mul, Finset.sum_const_zero, neg_zero] at this
-      have e : ((k : R) + 1) = ((k + 1 : ℕ) : R) := by push_cast; ring
-      rw [e] at this
-      exact (hR k).mul_left_eq_zero.1 this
-  ext i j k
-  simp [key]
 end gen
 
 section sp

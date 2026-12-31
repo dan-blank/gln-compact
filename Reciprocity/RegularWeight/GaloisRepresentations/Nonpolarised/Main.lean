@@ -239,8 +239,6 @@ theorem sdReg_holds : SeedBreakStatements.SdReg :=
 
 theorem sdT_of_calc (h : SeedBreakStatements.SdCalc) : SdT := SeedBreakAssembly.sdT_of sdReg_holds h
 
-theorem sdCalc_holds : SeedBreakStatements.SdCalc := SelfDualCalculation.sdCalc
-
 end DeRhamReciprocity.N.SelfDualRegularity
 
 namespace DeRhamReciprocity.N

@@ -324,9 +324,6 @@ variable {A Δ : Type} [CommRing A] [Monoid Δ] {N N₀ : ProfiniteCoefficientMo
 def quotientAddMap (G : N.X →+ N₀.X) {k i : ℕ} (h : ∀ v ∈ N.F k, G v ∈ N₀.F i) : (N.q k).X →+ (N₀.q i).X :=
   QuotientAddGroup.map (N.F k).toAddSubgroup (N₀.F i).toAddSubgroup G fun v hv => h v hv
 
-theorem qG_quotient_mk (G : N.X →+ N₀.X) {k i : ℕ} (h : ∀ v ∈ N.F k, G v ∈ N₀.F i) (v : N.X) :
-    quotientAddMap G h (Submodule.Quotient.mk v) = Submodule.Quotient.mk (G v) := rfl
-
 theorem qG_map_smul (G : N.X →+ N₀.X) {k i : ℕ} (h : ∀ v ∈ N.F k, G v ∈ N₀.F i) (c : A) (hc : ∀ v, G (c • v) = c • G v)
     (x : (N.q k).X) : quotientAddMap G h (c • x) = c • quotientAddMap G h x := by
   induction x using Submodule.Quotient.induction_on with
@@ -428,8 +425,6 @@ theorem coefficientChangeMap_v {T : Type} [CommRing T] {N₁ N₂ : Rep.{0} T Γ
   · rfl
   · rw [v.2.2 y (Or.inl hm), map_zero]
 
-theorem indMap_v {M M' : FiniteCoefficientModule A P.Δ} (φ : FiniteCoefficientModule.Hom M M') (f : IndS P F M) (x : 𝒢) :
-    ((indMap P F φ).hom f).1 x = fm F φ.1 (f.1 x) := rfl
 end
 
 section
@@ -831,11 +826,6 @@ def QuotientCoefficientMap (l : ℕ) : (filteredQuotientSMul K c).X →+ (filter
   QuotientAddGroup.map (LinearMap.range (LinearMap.lsmul A K.X c)).toAddSubgroup
     (LinearMap.range (LinearMap.lsmul A K.X c)).toAddSubgroup (D.E l) fun v hv => by
       obtain ⟨w, rfl⟩ := hv; exact ⟨D.E l w, (D.lin l c hc w).symm⟩
-
-theorem eq_mk (l : ℕ) (v : K.X) : QuotientCoefficientMap D c hc l (Submodule.Quotient.mk v) = Submodule.Quotient.mk (D.E l v) := rfl
-
-theorem eq_mkQ (l : ℕ) (v : K.X) : QuotientCoefficientMap D c hc l (Submodule.mkQ (LinearMap.range (LinearMap.lsmul A K.X c)) v) =
-    Submodule.mkQ (LinearMap.range (LinearMap.lsmul A K.X c)) (D.E l v) := rfl
 
 def down : Pre O (filteredQuotientSMul K c) Yv Λ where
   E := QuotientCoefficientMap D c hc

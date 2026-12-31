@@ -14,9 +14,6 @@ def eqv (π : A →+* D) : letI := π.toAlgebra; integralClosure A D ≃+* icl �
     right_inv := fun _ => rfl
     map_mul' := fun _ _ => rfl
     map_add' := fun _ _ => rfl }
-lemma eqv_alg (π : A →+* D) :
-    letI := π.toAlgebra
-    (eqv π).toRingHom.comp (algebraMap A (integralClosure A D)) = toIntegralClosure₂ π := rfl
 lemma fin_alg (π : A →+* D) (h : (toIntegralClosure₂ π).Finite) :
     letI := π.toAlgebra
     (algebraMap A (integralClosure A D)).Finite := by

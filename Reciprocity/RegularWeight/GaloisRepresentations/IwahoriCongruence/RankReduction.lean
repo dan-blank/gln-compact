@@ -961,11 +961,6 @@ theorem charpolyIwahori_of_supercuspidalApproximant (hG : IwahoriCharpolyStateme
   fun I hQF hL hCS hGW _ hLoc hU hDn hLim hFs _ hEs hPM =>
     IwahoriCharpolyAssembly.charpolyFrobeniusIwahori_of_eichlerShimura₂ I hDn hU hGW hFs hFs2 hLim hPM hL MonoKill NonVan ChoiceC farC_holds existsTwoCharactersOfWeight_holds UnitaryTraceFormula.mU2 hG hQF hLoc hCS hEs
 
-theorem iwahoriCharpolyReductionImplication_of_evGI (hG : IwahoriCharpolyStatements.EvGI) (hFs2 : FsI2) : IwahoriCharpolyStatements.IwahoriCharpolyReductionImplication :=
-  fun I hQF hL hCS hGW hIS hLoc hU hDn hLim hFs hEv hEs hP =>
-    charpolyIwahori_of_supercuspidalApproximant hG hFs2 I hQF hL hCS hGW hIS hLoc hU hDn hLim hFs hEv hEs
-      fun k _ _ p _ ι n P r ha _ _ w v α hw hcw hα => hP k p ι n P r ha w v α hw hcw hα
-
 end EichlerShimuraIwahori
 end
 end

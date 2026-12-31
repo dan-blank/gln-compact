@@ -106,31 +106,10 @@ theorem projAtPlace_mul_projAwayPlace_comm (g h : Lc.G N) : pjZ Lc v₀ N g * pj
   funext v; by_cases e : v = v₀
   · subst e; simp
   · simp [projAtPlace_apply_of_ne g e, projAwayPlace_apply_of_ne h e]
-theorem projAtPlace_projAwayPlace (g : Lc.G N) : pjZ Lc v₀ N (pjR Lc v₀ N g) = 1 := by
-  funext v; by_cases e : v = v₀
-  · subst e; simp
-  · simp [projAtPlace_apply_of_ne _ e]
-theorem projAwayPlace_projAtPlace (g : Lc.G N) : pjR Lc v₀ N (pjZ Lc v₀ N g) = 1 := by
-  funext v; by_cases e : v = v₀
-  · subst e; simp
-  · simp [projAwayPlace_apply_of_ne _ e, projAtPlace_apply_of_ne _ e]
-theorem projAtPlace_idem (g : Lc.G N) : pjZ Lc v₀ N (pjZ Lc v₀ N g) = pjZ Lc v₀ N g := by
-  funext v; by_cases e : v = v₀
-  · subst e; simp
-  · simp [projAtPlace_apply_of_ne _ e]
 theorem projAwayPlace_idem (g : Lc.G N) : pjR Lc v₀ N (pjR Lc v₀ N g) = pjR Lc v₀ N g := by
   funext v; by_cases e : v = v₀
   · subst e; simp
   · simp [projAwayPlace_apply_of_ne _ e]
-theorem comm_of (g h : Lc.G N) (hg : pjR Lc v₀ N g = 1) (hh : pjZ Lc v₀ N h = 1) : g * h = h * g := by
-  have e1 : g = pjZ Lc v₀ N g := by
-    conv_lhs => rw [← projAtPlace_mul_projAwayPlace (v₀ := v₀) g]
-    rw [hg, mul_one]
-  have e2 : h = pjR Lc v₀ N h := by
-    conv_lhs => rw [← projAtPlace_mul_projAwayPlace (v₀ := v₀) h]
-    rw [hh, one_mul]
-  rw [e1, e2]; exact projAtPlace_mul_projAwayPlace_comm _ _
-
 theorem mem_iwahori_iff_proj_mem (g : Lc.G N) : g ∈ Lc.SemilocalIwahoriSubgroup N ↔ pjZ Lc v₀ N g ∈ Lc.SemilocalIwahoriSubgroup N ∧ pjR Lc v₀ N g ∈ Lc.SemilocalIwahoriSubgroup N := by
   simp only [UnitaryCusps.IwahoriCompletionComparison.mem_iwahori_pi_iff]
   constructor
@@ -193,10 +172,6 @@ def prV : F.Lc.G (2 * Rank.r) →* GLv (Fin (2 * Rank.r)) (F.pv F.v₀) :=
   (Matrix.GeneralLinearGroup.map (F.κ F.v₀).toRingHom).comp (Pi.evalMonoidHom _ F.v₀)
 variable {F} {inV : InteriorCohomologyKernel.LocalGeneralLinearGroup₂ F →* F.Lc.G (2 * Rank.r)} (hI : InteriorCohomologyKernel.IsIn F inV)
 include hI
-theorem localInclusion_apply_self (u : InteriorCohomologyKernel.LocalGeneralLinearGroup₂ F) : inV u F.v₀ = (Matrix.GeneralLinearGroup.map (F.κ F.v₀).symm.toRingHom) u := by
-  apply Units.ext; ext i j
-  apply (F.κ F.v₀).injective
-  rw [(hI u).1 i j]; simp
 theorem localProjection_localInclusion (u : InteriorCohomologyKernel.LocalGeneralLinearGroup₂ F) : prV F (inV u) = u := by
   apply Units.ext; ext i j
   simp [prV, (hI u).1 i j]
@@ -250,38 +225,17 @@ theorem eqv_trans {y y' y'' : MonoidAlgebra S 𝒢} (h : Eqv K y y') (h' : Eqv K
   fun F hF => (h F hF).trans (h' F hF)
 theorem eqv_add {y₁ y₂ y₁' y₂' : MonoidAlgebra S 𝒢} (h : Eqv K y₁ y₂) (h' : Eqv K y₁' y₂') : Eqv K (y₁ + y₁') (y₂ + y₂') :=
   fun F hF => by rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, h F hF, h' F hF]
-theorem eqv_sub {y₁ y₂ y₁' y₂' : MonoidAlgebra S 𝒢} (h : Eqv K y₁ y₂) (h' : Eqv K y₁' y₂') : Eqv K (y₁ - y₁') (y₂ - y₂') :=
-  fun F hF => by rw [map_sub, map_sub, LinearMap.sub_apply, LinearMap.sub_apply, h F hF, h' F hF]
 theorem eqv_smul (c : S) {y y' : MonoidAlgebra S 𝒢} (h : Eqv K y y') : Eqv K (c • y) (c • y') :=
   fun F hF => by rw [map_smul, map_smul, LinearMap.smul_apply, LinearMap.smul_apply, h F hF]
 theorem eqv_mul {y₁ y₂ y₁' y₂' : MonoidAlgebra S 𝒢} (h : Eqv K y₁ y₂) (h' : Eqv K y₁' y₂') (hp : Pres K y₂') :
     Eqv K (y₁ * y₁') (y₂ * y₂') := fun F hF => by
   rw [map_mul, map_mul, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.comp_apply, LinearMap.comp_apply,
     h' F hF, h _ (hp F hF)]
-theorem eqv_sum {ι : Type} (s : Finset ι) {y y' : ι → MonoidAlgebra S 𝒢} (h : ∀ i ∈ s, Eqv K (y i) (y' i)) :
-    Eqv K (∑ i ∈ s, y i) (∑ i ∈ s, y' i) := by
-  induction s using Finset.induction_on with
-  | empty => simpa using eqv_refl 0
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact eqv_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-theorem pres_of_eqv {y y' : MonoidAlgebra S 𝒢} (h : Eqv K y y') (hp : Pres K y') : Pres K y :=
-  fun F hF => by rw [h F hF]; exact hp F hF
 theorem pres_add {y y' : MonoidAlgebra S 𝒢} (h : Pres K y) (h' : Pres K y') : Pres K (y + y') := fun F hF g k hk => by
   rw [map_add, LinearMap.add_apply, Pi.add_apply, Pi.add_apply, h F hF g k hk, h' F hF g k hk]
 theorem pres_smul (c : S) {y : MonoidAlgebra S 𝒢} (h : Pres K y) : Pres K (c • y) := fun F hF g k hk => by
   rw [map_smul, LinearMap.smul_apply, Pi.smul_apply, Pi.smul_apply, h F hF g k hk]
-theorem pres_mul {y y' : MonoidAlgebra S 𝒢} (h : Pres K y) (h' : Pres K y') : Pres K (y * y') := fun F hF => by
-  rw [map_mul, Module.End.mul_eq_comp, LinearMap.comp_apply]; exact h _ (h' F hF)
 theorem pres_one : Pres K (1 : MonoidAlgebra S 𝒢) := fun F hF => by rw [map_one]; exact hF
-theorem pres_zero : Pres K (0 : MonoidAlgebra S 𝒢) := fun F hF g k hk => by simp
-theorem pres_sum {ι : Type} (s : Finset ι) {y : ι → MonoidAlgebra S 𝒢} (h : ∀ i ∈ s, Pres K (y i)) :
-    Pres K (∑ i ∈ s, y i) := by
-  induction s using Finset.induction_on with
-  | empty => simpa using pres_zero
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact pres_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 theorem eqv_single_mul {k : 𝒢} (hk : k ∈ K) {y : MonoidAlgebra S 𝒢} (hp : Pres K y) :
     Eqv K (MonoidAlgebra.single k 1 * y) y := fun F hF => by
   funext g
@@ -626,8 +580,6 @@ def opA (ι' : H →* 𝒢) (P : MvPolynomial σ S) : MonoidAlgebra S 𝒢 :=
 theorem polynomialOperator_add (P Q : MvPolynomial σ S) : opA a ι' (P + Q) = opA a ι' P + opA a ι' Q := by
   unfold opA; rw [AddMonoidAlgebra.coeff_add]
   exact Finsupp.sum_add_index' (fun _ => zero_smul _ _) fun _ _ _ => add_smul _ _ _
-theorem polynomialOperator_zero : opA a ι' (0 : MvPolynomial σ S) = 0 := by
-  unfold opA; rw [AddMonoidAlgebra.coeff_zero]; exact Finsupp.sum_zero_index
 theorem polynomialOperator_monomial (m : σ →₀ ℕ) (c : S) :
     opA a ι' (MvPolynomial.monomial m c) = c • localGroupAlgebraMap (S := S) ι' (a.op (MvPolynomial.monomial m 1)) := by
   unfold opA; rw [← MvPolynomial.single_eq_monomial, AddMonoidAlgebra.coeff_single]

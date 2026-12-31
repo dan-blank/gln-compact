@@ -119,9 +119,6 @@ theorem isDiagonalPi_diamondElementPi (u : ∀ i, (Fv (w i))ˣ) (z : Fin q × Fi
 theorem isDiagonalPi_uniformizerElement (ϖ : ∀ i, (Fv (w i))ˣ) (i : Fin q) (S : Finset (Fin m)) : IsDiagonalPi (piQ ϖ i S) :=
   diag_mulSingle _ _ _ (diagonalElement_val _ _)
 
-theorem diagQ_dia (ϖ : ∀ i, (Fv (w i))ˣ) (a : Fin q → Fin m → ℤ) : IsDiagonalPi (fun i => uniformiserDiagonal₂ (ϖ i) (a i)) :=
-  fun i => ⟨_, diagonalElement_val _ _⟩
-
 theorem mon_permElementPi (σ : WQ q m) : ∀ i, Mon (permElementPi (w := w) σ i) := fun i => monomial_permutationElement _
 
 theorem permElementPi_mul (σ τ : WQ q m) : permElementPi (w := w) (σ * τ) = permElementPi σ * permElementPi τ := by

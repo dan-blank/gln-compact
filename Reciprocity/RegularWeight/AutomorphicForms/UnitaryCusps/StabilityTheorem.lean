@@ -1064,9 +1064,6 @@ theorem gram_mono (z₀ z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) 
   rw [Matrix.det_smul, Fintype.card_fin] at this
   simpa [← Complex.ofReal_pow, Complex.re_ofReal_mul] using this
 
-theorem gramDet_nonneg₂ (Z : InfiniteFrame F) (hZ : IsNeg Z) (L : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) F) : 0 ≤ gdet Z L :=
-  Finset.prod_nonneg fun w _ => (Complex.nonneg_iff.mp (gram_majorantMatrix_posSemidef (Z w) (hZ w) _).det_nonneg).1
-
 end GramDeterminantEstimate
 
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

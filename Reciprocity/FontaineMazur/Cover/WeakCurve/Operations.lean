@@ -195,8 +195,6 @@ theorem map (e : Embedding E T) : IsWeakCurve V d fun D => e.sub (S D) := by
 
 theorem tensorLeft (t : Tensor E W T) [IsSpace W] : IsWeakCurve V d fun D => t.left (S D) := h.map (t.leftEmbedding IsSpace.dim_eq)
 
-theorem tensorRight (t : Tensor W E T) [IsSpace W] : IsWeakCurve V d fun D => t.right (S D) := h.map (t.rightEmbedding IsSpace.dim_eq)
-
 theorem exists_degree (pos : 0 < d') : ∃ S' : (Pt K → ℝ) → E.Sub, IsWeakCurve V d' S' := by
   have := h.rightTranslate (.central (log (d' / d)))
   rw [Pt.frequency_central, exp_log (div_pos pos h.pos), div_mul_cancel₀ _ h.pos.ne'] at this

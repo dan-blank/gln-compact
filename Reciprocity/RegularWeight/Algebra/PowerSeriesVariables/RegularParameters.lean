@@ -110,10 +110,6 @@ theorem parameterIdeal_succ_eq_sup {A : Type} [CommRing A] {r : ℕ} (σ : Fin r
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact Ideal.subset_span ⟨⟨k, hk⟩, Nat.lt_succ_self k, rfl⟩
 
-theorem parameterIdeal_zero_le {A : Type} [CommRing A] {r : ℕ} (σ : Fin r → A) (k : ℕ) (a : Fin k → A) :
-    parI σ 0 (Fin.elim0 : Fin 0 → A) ≤ parI σ k a := by
-  rw [parameterIdeal_zero_eq_bot]; exact bot_le
-
 theorem finite_quotient_map_maximalIdeal_pow {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] (hfin : Finite (A ⧸ maximalIdeal A))
     (I : Ideal A) (i : ℕ) : Finite ((A ⧸ I) ⧸ (maximalIdeal A ^ i).map (algebraMap A (A ⧸ I))) := by
   have h2 : Finite (A ⧸ maximalIdeal A ^ i) := Ideal.finite_quotient_pow (IsNoetherian.noetherian _) i

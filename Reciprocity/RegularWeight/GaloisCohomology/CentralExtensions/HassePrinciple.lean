@@ -1126,9 +1126,6 @@ def mk (K : Fld) (z : Qb) (g : G) : GaloisPairs K := if hg : g ∈ Gal K then �
 lemma mk_val {z : Qb} {g : G} (hg : g ∈ Gal K) : (mk K z g).1 = (z, g) := by
   simp [mk, hg]
 
-lemma ext_mk (x : GaloisPairs K) : x = mk K x.1.1 x.1.2 := by
-  apply Subtype.ext; rw [mk_val x.2]
-
 lemma mk_mul (hc : FramedDeformation.LpCsSt.Coc p K c) {z w : Qb} {g h : G} (hg : g ∈ Gal K) (hh : h ∈ Gal K) :
     letI := mon hc; mk K z g * mk K w h =
       mk K (z * g w * c g h) (g * h) := by

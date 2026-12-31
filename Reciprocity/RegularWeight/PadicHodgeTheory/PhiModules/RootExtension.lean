@@ -118,9 +118,6 @@ def adjoinRootEquiv (e : R ≃+* S) (h : e π = σ) : Adj R π m ≃+* Adj S σ 
       rw [coord_amap_eq_map_coord, coord_amap_eq_map_coord]
       exact e.symm_apply_apply _)
 
-theorem adjoinRootEquiv_apply (e : R ≃+* S) (h : e π = σ) (x : Adj R π m) :
-    adjoinRootEquiv π m σ e h x = adjoinRootMap π m σ e.toRingHom (show e.toRingHom (π : R) = σ from h) x := rfl
-
 def adjoinedRootUnit : (Adj R π m)ˣ where
   val := gen π m
   inv := incl π m ((π⁻¹ : Rˣ) : R) * gen π m ^ (m - 1)
@@ -365,8 +362,6 @@ instance instNormedCommRingNormedAdjoin : NormedCommRing (NormedRootAdjunction R
     dist_eq := i.dist_eq
     norm_mul_le := nrm_mul_le }
 
-theorem norm_eq (x : NormedRootAdjunction R π m r) : ‖x‖ = nrm π m r x := rfl
-
 instance instUltrametricNormedAdjoin : IsUltrametricDist (NormedRootAdjunction R π m r) :=
   IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm nrm_add_le
 
@@ -485,8 +480,6 @@ section side
 variable {R : Type} [NormedCommRing R] [IsUltrametricDist R] [Nontrivial R]
 variable (σ : Rˣ) (r : ℝ) [hs : Sp R σ m r] (a : B →+* R) (ha : a π = σ)
 
-def adjoinToNormed : Adj B π m →+* NormedRootAdjunction R σ m r := adjoinRootMap π m σ a ha
-
 theorem amap_genU_zpow (i : ℤ) : adjoinRootMap π m σ a ha ((adjoinedRootUnit π m ^ i : (Adj B π m)ˣ) : Adj B π m)
     = ((adjoinedRootUnit σ m ^ i : (Adj R σ m)ˣ) : Adj R σ m) := by
   have h : Units.map (adjoinRootMap π m σ a ha).toMonoidHom (adjoinedRootUnit π m) = adjoinedRootUnit σ m :=
@@ -560,9 +553,6 @@ theorem rad_pos : 0 < rad A m := Real.rpow_pos_of_pos A.ρ0 _
 
 def pi1 : A.B1ˣ := Units.map (A.a1 : A.B →* A.B1) A.π
 def pi2 : A.B2ˣ := Units.map (A.a2 : A.B →* A.B2) A.π
-
-theorem pi1_val : A.a1 (A.π : A.B) = (pi1 A : A.B1) := rfl
-theorem pi2_val : A.a2 (A.π : A.B) = (pi2 A : A.B2) := rfl
 
 theorem norm_firstRestriction_teichmuller (c : F) : ‖A.a1 (A.tm c)‖ = ‖c‖ := by
   simpa using A.term1 c 0

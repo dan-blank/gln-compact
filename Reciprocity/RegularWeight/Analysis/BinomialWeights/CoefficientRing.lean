@@ -34,50 +34,6 @@ theorem mem_max_pow_of_dvd {ϖ : O} (hϖ : ¬ IsUnit ϖ) (K : ℕ) (f : PowerSer
   rw [mem_max_iff, PowerSeries.constantCoeff_C]
   exact (IsLocalRing.mem_maximalIdeal _).mpr hϖ
 
-def coefIdeal (M : Ideal O) (K : ℕ) : Ideal (PowerSeries O) where
-  carrier := {f | ∀ n, PowerSeries.coeff n f ∈ M ^ (K - n)}
-  add_mem' {f g} hf hg n := by rw [map_add]; exact Ideal.add_mem _ (hf n) (hg n)
-  zero_mem' n := by simp
-  smul_mem' c f hf n := by
-    rw [smul_eq_mul, PowerSeries.coeff_mul]
-    refine Submodule.sum_mem _ (fun q hq => Ideal.mul_mem_left _ _ ?_)
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
-    exact Ideal.pow_le_pow_right (by omega) (hf q.2)
-
-theorem max_pow_le (K : ℕ) :
-    IsLocalRing.maximalIdeal (PowerSeries O) ^ K ≤ coefIdeal (IsLocalRing.maximalIdeal O) K := by
-  induction K with
-  | zero => intro f _ n; simp
-  | succ K ih =>
-    rw [pow_succ, Ideal.mul_le]
-    intro r hr s hs n
-    have hr' := ih hr
-    have hs0 : PowerSeries.coeff 0 s ∈ IsLocalRing.maximalIdeal O := by
-      rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact (mem_max_iff s).mp hs
-    rw [PowerSeries.coeff_mul]
-    refine Submodule.sum_mem _ (fun q hq => ?_)
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
-    by_cases hq2 : q.2 = 0
-    · have hq1 : q.1 = n := by omega
-      rw [hq2]
-      have := Ideal.mul_mem_mul (hr' q.1) hs0
-      rw [← pow_succ] at this
-      exact Ideal.pow_le_pow_right (by omega) this
-    · exact Ideal.mul_mem_right _ _ (Ideal.pow_le_pow_right (by omega) (hr' q.1))
-
-theorem isHausdorff_max [IsHausdorff (IsLocalRing.maximalIdeal O) O] :
-    IsHausdorff (IsLocalRing.maximalIdeal (PowerSeries O)) (PowerSeries O) := by
-  refine ⟨fun x hx => ?_⟩
-  have hmem : ∀ K, x ∈ IsLocalRing.maximalIdeal (PowerSeries O) ^ K := by
-    intro K
-    have := hx K
-    rwa [SModEq.sub_mem, sub_zero, TateRestrictedSeries.smul_top_pow] at this
-  ext n
-  rw [map_zero]
-  refine TateRestrictedSeries.eq_zero_of_forall_mem (IsLocalRing.maximalIdeal O) (fun K => ?_)
-  have := max_pow_le (K + n) (hmem (K + n)) n
-  rwa [Nat.add_sub_cancel] at this
-
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
@@ -353,8 +309,6 @@ def congSub (ϖ : O) (c : ℕ) : Subgroup Oˣ where
     have := dvd_zpow_sub_one a ha (-1)
     rwa [zpow_neg_one] at this
 
-theorem mem_congSub {c : ℕ} (t : Oˣ) : t ∈ congSub ϖ c ↔ ϖ ^ c ∣ (t : O) - 1 := Iff.rfl
-
 def goodSub {J : Type*} [Fintype J] (ϖ : O) (c : ℕ) (δ : J → ℤ) : Subgroup (J → Oˣ) :=
   (congSub ϖ c).comap (algChar (evComp J) δ)
 
@@ -540,77 +494,6 @@ theorem binWeight_special (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e ϖ uB) 
   kap_special p e c1 d ϖ uB (subgroupComponentChar ϖ (c1 + 1 + d) δ) ν0 δ hS hϖ hd hc1 (good_hyp (c1 + 1 + d) δ) t j
 
 variable [IsLocalRing O] [IsHausdorff (IsLocalRing.maximalIdeal O) O] [IsAdicComplete (Ideal.span {ϖ}) O]
-
-theorem binWeight_isAnalyticJointWeight (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e ϖ uB) (hϖ : ϖ ≠ 0)
-    (hd : e ≤ d * (p - 1)) (ν0 δ : J → ℤ) :
-    LoFn.IsAnalyticJointWeight O (PowerSeries O) ϖ (c1 + 1 + d) (goodSub ϖ (c1 + 1 + d) δ)
-      (binWeight p e c1 d uB hS hϖ hd ν0 δ) := by
-  intro ι _ w u v hw hv
-  have hc : 1 ≤ c1 + 1 + d := by omega
-  have hC : AdicCompl ϖ := hS.2.2.2.2
-  have hϖu : ¬ IsUnit ϖ := notUnit_of_adicCompl hC
-  have hvS : ∀ j, ShiftB ϖ w (c1 + 1 + d) (v j) := fun j l => Ideal.mem_span_singleton.mp (hv j l)
-  have hyg : ∀ (x : ι → O) (y : J → Oˣ), (∀ j, (y j : O) = 1 + TateRestrictedSeries.evF (Ideal.span {ϖ}) (v j) x) →
-      y ∈ goodSub ϖ (c1 + 1 + d) δ := by
-    intro x y hy
-    rw [mem_goodSub]
-    refine algChar_dvd (evComp J) δ ϖ _ y (fun j => dvd_zpow_sub_one (y j) ?_ (δ j))
-    rw [hy j, add_sub_cancel_left]
-    exact ev_dvd hw (hvS j) (hvS j).dv x
-  by_cases hu : u ∈ goodSub ϖ (c1 + 1 + d) δ
-  swap
-  · refine ⟨0, fun K => by simp, fun l => by simp, fun x y hy h => absurd ?_ hu⟩
-    have := (goodSub ϖ (c1 + 1 + d) δ).mul_mem h ((goodSub ϖ (c1 + 1 + d) δ).inv_mem (hyg x y hy))
-    rwa [mul_inv_cancel_right] at this
-  have hu' := (mem_goodSub δ u).mp hu
-  let V : J → (MvPowerSeries ι O)ˣ := fun j => (isUnit_one_add hc hϖu (hvS j)).unit
-  have hVv : ∀ j, ((V j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) = 1 + v j :=
-    fun j => IsUnit.unit_spec _
-  have hV : ∀ j, ShiftB ϖ w (c1 + 1 + d) (((V j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) - 1) := by
-    intro j; rw [hVv, add_sub_cancel_left]; exact hvS j
-  have hVd : ShiftB ϖ w (c1 + 1 + d)
-      (((∏ j, V j ^ δ j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) - 1) :=
-    sh_prod _ _ (fun j => (zpow_sh hc (V j) (hV j) (δ j)).1)
-  have hV0 : ShiftB ϖ w (c1 + 1 + d)
-      (((∏ j, V j ^ ν0 j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) - 1) :=
-    sh_prod _ _ (fun j => (zpow_sh hc (V j) (hV j) (ν0 j)).1)
-  set E0 : MvPowerSeries ι O := MvPowerSeries.C ((algChar (evComp J) ν0 u : Oˣ) : O) *
-    ((∏ j, V j ^ ν0 j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) with hyp131
-  set Z : MvPowerSeries ι O := MvPowerSeries.C ((algChar (evComp J) δ u : Oˣ) : O) *
-    ((∏ j, V j ^ δ j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) - 1 with hZdef
-  have hE0 : ShiftB ϖ w 0 E0 :=
-    (ShiftB.C (a := 0) (by rw [pow_zero]; exact one_dvd _)).mul hV0.shiftB_zero_of_sub_one
-  have hZ : ShiftB ϖ w (c1 + 1 + d) Z := by
-    have e : Z = MvPowerSeries.C (((algChar (evComp J) δ u : Oˣ) : O) - 1) *
-        ((∏ j, V j ^ δ j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) +
-        (((∏ j, V j ^ δ j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) - 1) := by
-      rw [hZdef, map_sub, map_one]; ring
-    rw [e]; exact ((ShiftB.C hu').mul hVd.shiftB_zero_of_sub_one).add hVd
-  obtain ⟨hWZ, hW⟩ := quotSh_spec hZ
-  refine ⟨kSer p e c1 d ϖ uB E0 (quotSh ϖ w (c1 + 1 + d) Z), kSer_isRes hw p e c1 d uB hC hϖu hE0 hW,
-    hasWeightedBound_kSer p e c1 d uB hC hE0 hW, ?_⟩
-  intro x y hy h
-  have hVx : ∀ j, TateRestrictedSeries.evF (Ideal.span {ϖ}) ((V j : (MvPowerSeries ι O)ˣ) : MvPowerSeries ι O) x = y j := by
-    intro j
-    rw [hVv, TateRestrictedSeries.restricted_eval_add (ShiftB.one.isRes hw) ((hvS j).isRes hw), evF_one, hy j]
-  have hPx : ∀ ν : J → ℤ, TateRestrictedSeries.evF (Ideal.span {ϖ}) ((∏ j, V j ^ ν j : (MvPowerSeries ι O)ˣ) :
-      MvPowerSeries ι O) x = ((algChar (evComp J) ν y : Oˣ) : O) := fun ν =>
-    ev_prod hw Finset.univ (fun j => V j ^ ν j) (fun j => (zpow_sh hc (V j) (hV j) (ν j)).1) x
-      (fun j => y j ^ ν j) (fun j => ev_zpow hw hc (V j) (hV j) x (y j) (hVx j) (ν j))
-  have hE0x : TateRestrictedSeries.evF (Ideal.span {ϖ}) E0 x = ((algChar (evComp J) ν0 (u * y) : Oˣ) : O) := by
-    rw [hyp131, TateRestrictedSeries.restricted_eval_mul (TateRestrictedSeries.isRes_C _) (hV0.shiftB_zero_of_sub_one.isRes hw), TateRestrictedSeries.restricted_eval_C, hPx, map_mul, Units.val_mul]
-  have hZx : ϖ ^ (c1 + 1 + d) * TateRestrictedSeries.evF (Ideal.span {ϖ}) (quotSh ϖ w (c1 + 1 + d) Z) x =
-      ((algChar (evComp J) δ (u * y) : Oˣ) : O) - 1 := by
-    rw [← TateRestrictedSeries.restricted_eval_C (I := Ideal.span {ϖ}) (ϖ ^ (c1 + 1 + d)) x, ← TateRestrictedSeries.restricted_eval_mul (TateRestrictedSeries.isRes_C _) (hW.isRes hw), hWZ]
-    have h1 := TateRestrictedSeries.restricted_eval_add (hZ.isRes hw) (ShiftB.one.isRes hw) x
-    rw [hZdef, sub_add_cancel, evF_one, TateRestrictedSeries.restricted_eval_mul (TateRestrictedSeries.isRes_C _) (hVd.shiftB_zero_of_sub_one.isRes hw), TateRestrictedSeries.restricted_eval_C, hPx] at h1
-    rw [hZdef, map_mul, Units.val_mul]
-    linear_combination -h1
-  have hL := kSer_limSum hw p e c1 d uB hS hϖ hϖu hE0 hW x
-  rw [hE0x, hZx] at hL
-  have := isHausdorff_max (O := O)
-  rw [binWeight_val]
-  exact nsum_eq_of_isLimSum_of_isHausdorff hL
 
 end ChangeOfWeight
 

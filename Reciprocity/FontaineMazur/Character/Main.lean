@@ -44,7 +44,4 @@ theorem riemannHypothesisWithOrderOfPole : RiemannHypothesisWithOrderOfPole :=
   have : IsAlgClosure ℚ (AlgebraicClosure ℚ) := ⟨inferInstance, AlgebraicClosure.isAlgebraic ℚ⟩
   Character.riemannHypothesis_of_continues (AlgebraicClosure ℚ) fun _ _ _ _ _ _ _ _ h => h.continues
 
-theorem riemannHypothesisForPureRepresentations : RiemannHypothesisForPureRepresentations :=
-  riemannHypothesisWithOrderOfPole.forPureRepresentations
-
 end FontaineMazurTheory

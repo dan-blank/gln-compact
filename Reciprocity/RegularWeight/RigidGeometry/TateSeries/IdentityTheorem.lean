@@ -1,5 +1,5 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheoremInduction
-import Reciprocity.RegularWeight.RigidGeometry.TateSeries.Units
+import Mathlib.Tactic.LinearCombination
 
 namespace ChangeOfWeight.TateRestrictedSeries
 
@@ -42,20 +42,5 @@ theorem eq_zero_of_restricted_eval_eq_zero [Finite ι] {f : MvPowerSeries ι A} 
     rw [if_neg]
     intro hj'
     exact hj (Finset.mem_singleton.mpr (Finsupp.ext fun i => hj' i (Finset.notMem_empty i)))
-
-theorem restricted_ext_of_evalHom_eq [Finite ι] {P : Set A} (hP : ∀ k : ℕ, ∃ x ∈ P, x ≠ 0 ∧ x ∈ I ^ k)
-    (f g : RestrictedSeriesSubalgebra I ι) (h : ∀ a : ι → A, (∀ i, a i ∈ P) → evI I a f = evI I a g) : f = g := by
-  rw [← sub_eq_zero]
-  apply Subtype.ext
-  refine eq_zero_of_restricted_eval_eq_zero (f := ((f - g : RestrictedSeriesSubalgebra I ι) : MvPowerSeries ι A)) (f - g).2 hP fun a ha => ?_
-  have := h a ha
-  rw [← sub_eq_zero, ← map_sub] at this
-  exact this
-
-theorem ev_ext {R : Type*} [CommRing R] [IsLocalRing R] [IsDomain R]
-    [IsAdicComplete (IsLocalRing.maximalIdeal R) R] {σ : Type*} [Finite σ] {P : Set R}
-    (hP : ∀ k : ℕ, ∃ x ∈ P, x ≠ 0 ∧ x ∈ IsLocalRing.maximalIdeal R ^ k)
-    (f g : Res R σ) (h : ∀ a : σ → R, (∀ i, a i ∈ P) → ev a f = ev a g) : f = g :=
-  restricted_ext_of_evalHom_eq hP f g h
 
 end ChangeOfWeight.TateRestrictedSeries

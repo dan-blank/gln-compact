@@ -70,10 +70,6 @@ theorem glb_res_eq_lft (j : Qb →+* Ql l) (H : Subgroup (Γ l)) (x : LRep l N) 
   have h : ∃ γ' ∈ H, res j γ' = res j γ := ⟨γ, hγ, rfl⟩
   rw [glb, dif_pos h, res_inj j h.choose_spec.2]
 
-theorem glb_eq_one_of_not_exists (j : Qb →+* Ql l) (H : Subgroup (Γ l)) (x : LRep l N) {g : G} (hg : ¬ ∃ γ ∈ H, res j γ = g) :
-    glb j H x g = 1 := by
-  rw [glb, dif_neg hg]
-
 variable {j : Qb →+* Ql l} {H : Subgroup (Γ l)} {x : LRep l N}
 
 theorem pullL_glb (hx : ∀ γ ∈ H, IsIntegralInvertible (x γ)) {γ : Γ l} (hγ : γ ∈ H) : localPullbackRep j (glb j H x) γ = x γ := by

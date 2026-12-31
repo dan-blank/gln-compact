@@ -60,28 +60,6 @@ variable (R) in
 def Positive (a : I → B →ₐ[Q] B) (τ : I → V →ₗ[Q] V) : Prop :=
   Submodule.span B ((plus Q R B V : Set _) ∩ invariants a τ) = ⊤
 
-theorem eq_top_of_tmul {N : Submodule B (B ⊗[Q] V)} (h : ∀ v, 1 ⊗ₜ v ∈ N) : N = ⊤ :=
-  Submodule.eq_top_iff'.2 fun d => mem_of_coord d N.toAddSubmonoid fun p v => by
-    simpa [smul_tmul'] using N.smul_mem (coord p d) (h v)
-
-theorem tmul_mem_of_map {J : Type*} {a : I → B →ₐ[Q] B} {a' : J → B →ₐ[Q] B} {τ : I → V →ₗ[Q] V}
-    {τ' : J → W →ₗ[Q] W} {u : V} (hu : 1 ⊗ₜ u ∈ Submodule.span B ((plus Q R B V : Set _) ∩ invariants a τ))
-    (f : V →ₗ[Q] W) (hf : ∀ j, ∃ i, a' j = a i ∧ ∀ v, τ' j (f v) = f (τ i v)) {w : W} (hw : f u = w) :
-    1 ⊗ₜ w ∈ Submodule.span B ((plus Q R B W : Set _) ∩ invariants a' τ') := by
-  subst hw
-  refine Submodule.span_mono ?_ (Submodule.apply_mem_span_image_of_mem_span (f.baseChange B) hu)
-  rintro _ ⟨x, ⟨h1, h2⟩, rfl⟩
-  obtain ⟨n, b, v, rfl⟩ := mem_plus_iff_sum.1 h1
-  refine ⟨mem_plus_iff_sum.2 ⟨n, b, f ∘ v, by simp⟩, fun j => ?_⟩
-  obtain ⟨i, ha, hτ⟩ := hf j
-  conv_rhs => rw [← h2 i]
-  simp [ha, hτ]
-
-theorem eq_top_of_single {r : ℕ} {N : Submodule B (B ⊗[Q] (Fin r → V))}
-    (h : ∀ i v, 1 ⊗ₜ Pi.single i v ∈ N) : N = ⊤ := eq_top_of_tmul fun v => by
-  rw [← Finset.univ_sum_single v, tmul_sum]
-  exact sum_mem fun i _ => h i _
-
 end Ring
 
 variable [Field B] [Algebra Q B] [Algebra R B] {a : I → B →ₐ[Q] B} {τ : I → V →ₗ[Q] V} {t : R}
@@ -99,28 +77,6 @@ theorem positive_iff (hfix : ∀ b, (∀ i, a i b = b) → ∃ x, algebraMap R B
     simp only [Finsupp.sum, map_sum, DeRhamExamples.map_smul_left, fun y : s => (hs y.2).2 i] at h2
     exact linearIndependent_iff'ₛ.1 hli _ _ _ h2 x hx
   simpa [← hk] using Submodule.smul_mem _ k (hs x.2).1
-
-theorem positive_of_finite {F K : Type*} [Field F] [Field K] [Algebra F K] [FiniteDimensional F K]
-    (f : K →+* B) (hf : ∀ x, ∃ y, algebraMap R B y = f x) (ρ : Gal(K/F) → V → V) (h1 : ∀ v, ρ 1 v = v)
-    (h : ∀ i, ∃ s : Gal(K/F), (∀ x, a i (f x) = f (s x)) ∧ ∀ u v, τ i (ρ u v) = ρ (s * u) v) :
-    Positive R a τ := by
-  refine eq_top_of_tmul fun v => ?_
-  by_contra hv
-  obtain ⟨p, hp, hker⟩ := Submodule.exists_le_ker_of_notMem hv
-  have hli := (linearIndependent_monoidHom K B).comp
-    (fun s : Gal(K/F) => (f.comp s.toRingHom).toMonoidHom)
-    fun s u h => AlgEquiv.ext fun x => f.injective (DFunLike.congr_fun h x)
-  have := Fintype.linearIndependent_iff.1 hli (fun s => p (1 ⊗ₜ ρ s v)) (funext fun x => by
-    have hx : ∑ s : Gal(K/F), f (s x) • (1 : B) ⊗ₜ[Q] ρ s v ∈ invariants a τ := fun i => by
-      obtain ⟨s, hs, hτ⟩ := h i
-      rw [map_sum]
-      exact Fintype.sum_equiv (Equiv.mulLeft s) _ _ fun u => by simp [DeRhamExamples.map_smul_left, hs, hτ]
-    have hy : ∑ s : Gal(K/F), f (s x) • (1 : B) ⊗ₜ[Q] ρ s v ∈ plus Q R B V := sum_mem fun s _ => by
-      obtain ⟨y, hy⟩ := hf (s x)
-      rw [smul_tmul', smul_eq_mul, mul_one, ← hy]
-      exact tmul_mem_plus _ _
-    simpa [mul_comm] using hker (Submodule.subset_span ⟨hy, hx⟩)) 1
-  exact hp (by simpa [h1] using this)
 
 def IsJump (t : R) (a : I → B →ₐ[Q] B) (τ : I → V →ₗ[Q] V) (k : ℤ) : Prop :=
   ∃ d ∈ invariants a τ, algebraMap R B t ^ (-k) • d ∈ plus Q R B V ∧
@@ -204,24 +160,6 @@ theorem Reduction.twist (H : Reduction a c χ θ t) (hd : d ∈ invariants a τ)
     algebraMap R B t ^ (-k) • d ∈ invariants a fun i => χ i ^ k • τ i := fun i => by
   rw [H.eigen hd]; simp
 
-theorem Reduction.mem_span (H : Reduction a c χ θ t) (hd : d ∈ invariants a τ) {n : ℕ}
-    (h : algebraMap R B t ^ n • d ∈ plus Q R B V) :
-    d ∈ Submodule.span B ((plus Q R B V : Set _) ∩ invariants a fun i => χ i ^ (-n : ℤ) • τ i) := by
-  have := H.twist hd (-n)
-  rw [neg_neg, zpow_natCast] at this
-  exact (Submodule.smul_mem_iff _ (pow_ne_zero n H.ne_zero)).1 (Submodule.subset_span ⟨h, this⟩)
-
-theorem Reduction.positive_twist (H : Reduction a c χ θ t) (h : Positive R a τ) (n : ℕ) :
-    Positive R a fun i => χ i ^ (-n : ℤ) • τ i :=
-  top_unique (h.ge.trans (Submodule.span_le.2 fun d hd => H.mem_span hd.2 (by
-    rw [← map_pow, algebraMap_smul]; exact Submodule.smul_mem _ _ hd.1)))
-
-theorem Reduction.tmul_mem (H : Reduction a c χ θ t) {v : V} {n : ℕ} (h : ∀ i, τ i v = χ i ^ (-n : ℤ) • v) :
-    1 ⊗ₜ v ∈ Submodule.span B ((plus Q R B V : Set _) ∩ invariants a τ) :=
-  tmul_mem_of_map (H.mem_span (τ := fun _ => .id) (d := 1 ⊗ₜ (1 : Q)) (n := n) (fun i => by simp) (by
-      rw [smul_tmul', smul_eq_mul, mul_one, ← map_pow]; exact tmul_mem_plus _ _))
-    (LinearMap.toSpanSingleton Q V v) (fun i => ⟨i, rfl, fun q => by simp [h, smul_smul, mul_comm]⟩) (by simp)
-
 theorem Reduction.exists_invariant (H : Reduction a c χ θ t) {k : ℤ} (h : IsJump t a τ k) :
     ∃ x ∈ invariants c fun i => χ i ^ k • τ i, x ≠ 0 := by
   obtain ⟨d, hd, h1, h2⟩ := h
@@ -252,15 +190,6 @@ theorem eventually_plus (ht : Irreducible t) (d : B ⊗[Q] V) :
   | add x y hx hy =>
     filter_upwards [hx, hy] with n h1 h2
     rw [smul_add]; exact add_mem h1 h2
-
-theorem Reduction.eventually_mem (H : Reduction a c χ θ t) (hd : d ∈ Submodule.span B (invariants a τ)) :
-    ∀ᶠ n : ℕ in atTop,
-      d ∈ Submodule.span B ((plus Q R B V : Set _) ∩ invariants a fun i => χ i ^ (-n : ℤ) • τ i) := by
-  induction hd using Submodule.span_induction with
-  | mem d hd => exact (eventually_plus H.irreducible d).mono fun n => H.mem_span hd
-  | zero => simp
-  | add u v _ _ hu hv => exact (hu.and hv).mono fun n h => add_mem h.1 h.2
-  | smul b u _ hu => exact hu.mono fun n => Submodule.smul_mem _ _
 
 theorem subset_plus_iff (ht : Irreducible t) :
     invariants a τ ⊆ plus Q R B V ↔ ∀ k, IsJump t a τ k → 0 ≤ k := by

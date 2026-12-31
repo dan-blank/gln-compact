@@ -591,10 +591,6 @@ def ltE (a : (hyperspecialAwayLevel p n S).Act (HeckeRingGLAwayS p n S)) (k : �
     (LinearMap.ext fun f => ArithmeticGroupCohomology.Fn.ext fun y => by simp only [LinearMap.comp_apply, lt_val, LinearMap.id_apply]; simp [mul_assoc])
     (LinearMap.ext fun f => ArithmeticGroupCohomology.Fn.ext fun y => by simp only [LinearMap.comp_apply, lt_val, LinearMap.id_apply]; simp [mul_assoc])
 
-theorem leftTranslationEquiv_val (a : (hyperspecialAwayLevel p n S).Act (HeckeRingGLAwayS p n S)) (k : ℕ) (G y : GLa F n) (f : ArithmeticGroupCohomology.Fn a (Ok p k)) :
-    (ltE a k G f).val y = f.val (G * y) := by
-  show f.val (G⁻¹⁻¹ * y) = _; rw [inv_inv]
-
 theorem main : ConjugationCohomologyEquiv := by
   intro F _ _ p _ n S a Γ g k q
   set e : Γ.map (MulAut.conj g).toMonoidHom ≃* Γ := ((MulAut.conj g).subgroupMap Γ).symm
@@ -1384,31 +1380,12 @@ def SgY : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [
     R = Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP F) ∧ (∀ g h, y (g * h) = y g + y h) ∧
     (∀ γ, ∃ h : unitaryLocalComponent w₀ (rationalToAdelicUnitary₂ F γ.1) ∈ J w₀, y γ ⟨0, hR⟩ = Multiplicative.toAdd (lam ⟨_, h⟩)) ∧
     HasLatticeOfIndexPrimeTo p (ZMod (p ^ k)) (siegelUnipotentKernel S J prq) y
-def SgM : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (k : ℕ) (S : Finset (Pl F))
-  (w₀ : Pl F) (m : Pl F → ℕ) (J : ∀ w : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F w))) (lam : J w₀ →* Multiplicative (ZMod (p ^ k)))
-  (X : AddSubgroup (Matrix (Fin (2 * Rank.r)) (Fin (2 * Rank.r)) (Fv F w₀)))
-  (pr : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) →* GLa F Rank.r) (prq : siegel F →* GLq F Rank.r), Hy F p k S w₀ m J lam X pr prq →
-  ∃ (ΓM : Subgroup (GLq F Rank.r)) (π : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F) →* ΓM),
-    (∀ γ, (π γ).1 = prq ⟨γ.1, γ.2.2⟩) ∧ Function.Surjective π ∧
-    ΓM ≤ cong Rank.r S m ∧ (∀ g ∈ cong Rank.r S m, ∀ γ ∈ ΓM, g * γ * g⁻¹ ∈ ΓM) ∧ ∃ m' : Pl F → ℕ, cong Rank.r S m' ≤ ΓM
 def RationalSiegelMapsToAdelic : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (γ : UUq F), γ ∈ siegel F → rationalToAdelicUnitary₂ F γ ∈ siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)
 def SiegelProjectionCompatible : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (pr : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) →* GLa F Rank.r)
   (prq : siegel F →* GLq F Rank.r), IsSiegelProjection pr → IsSiegelProjection prq → ∀ (γ : UUq F) (h : γ ∈ siegel F) (h' : rationalToAdelicUnitary₂ F γ ∈ siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)),
     pr ⟨rationalToAdelicUnitary₂ F γ, h'⟩ = rationalToAdelicGL₅ F Rank.r (prq ⟨γ, h⟩)
 def SiegelProjectionSurjective : Prop := ∀ [Rank] (A : Type) [CommRing A] [StarRing A] (pr : siegel A →* GL (Fin Rank.r) A), IsSiegelProjection pr →
   Function.Surjective pr
-def SiegelUnipotentPowerMem : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (k : ℕ) (S : Finset (Pl F))
-  (w₀ : Pl F) (m : Pl F → ℕ) (J : ∀ w : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F w))) (lam : J w₀ →* Multiplicative (ZMod (p ^ k)))
-  (X : AddSubgroup (Matrix (Fin (2 * Rank.r)) (Fin (2 * Rank.r)) (Fv F w₀)))
-  (pr : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) →* GLa F Rank.r) (prq : siegel F →* GLq F Rank.r), Hy F p k S w₀ m J lam X pr prq →
-  ∀ g : UUa F, g ∈ siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) → ∀ γ ∈ siegelUnipotentKernel S J prq, ∃ e : ℕ, e.Coprime p ∧
-    g⁻¹ * rationalToAdelicUnitary₂ F (γ ^ e).1 * g ∈ (hyperspecialUnitaryLevel p S).K
-def SiegelRadicalStrongApproximation : Prop := ∀ [Rank] (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (k : ℕ) (S : Finset (Pl F))
-  (w₀ : Pl F) (m : Pl F → ℕ) (J : ∀ w : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F w))) (lam : J w₀ →* Multiplicative (ZMod (p ^ k)))
-  (X : AddSubgroup (Matrix (Fin (2 * Rank.r)) (Fin (2 * Rank.r)) (Fv F w₀)))
-  (pr : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) →* GLa F Rank.r) (prq : siegel F →* GLq F Rank.r), Hy F p k S w₀ m J lam X pr prq →
-  ∀ g : UUa F, g ∈ siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) → ∀ (x : UUa F) (hx : x ∈ siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)), pr ⟨x, hx⟩ = 1 →
-    ∃ γ ∈ siegelUnipotentKernel S J prq, g⁻¹ * ((rationalToAdelicUnitary₂ F γ.1)⁻¹ * x) * g ∈ (hyperspecialUnitaryLevel p S).K
 def PLatSub : Prop := ∀ (Γ : Type) [Group Γ] (p k R : ℕ) (N N' : Subgroup Γ) (y : Γ → Fin R → ZMod (p ^ k)), p.Prime →
   HasLatticeOfIndexPrimeTo p (ZMod (p ^ k)) N y → N' ≤ N → (∀ a ∈ N, ∃ e : ℕ, e.Coprime p ∧ a ^ e ∈ N') → HasLatticeOfIndexPrimeTo p (ZMod (p ^ k)) N' y
 end SiegelDataStatements

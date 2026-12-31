@@ -449,9 +449,6 @@ theorem kap_smul (c : ℚ_[l]) (x : LA.K v) : κ (c • x) = κ (algebraMap ℚ_
 theorem kap_inv_l : κ (algebraMap ℚ_[l] (LA.K v) (l : ℚ_[l])⁻¹) = ((l : Fv L w))⁻¹ := by
   rw [map_inv₀, map_natCast, map_inv₀, map_natCast]
 
-theorem kap_l : κ (algebraMap ℚ_[l] (LA.K v) (l : ℚ_[l])) = (l : Fv L w) := by
-  rw [map_natCast, map_natCast]
-
 theorem mem_of_coord (x : LA.K v) (h : ∀ i, ‖(LA.bs v).repr x i‖ ≤ 1) : x ∈ LA.Ov v :=
   (LA.int v x).2 h
 

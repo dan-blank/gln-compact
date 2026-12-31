@@ -41,11 +41,6 @@ theorem linearPathMatrix_conj (U : GL (Fin n) T) (c : Matrix (Fin n) (Fin n) T) 
   rw [linearPathMatrix, linearPathMatrix, e1, Matrix.map_mul, Matrix.map_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one, e2,
     Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc]
 
-theorem det_conj (U : GL (Fin n) T[X]) (M : Matrix (Fin n) (Fin n) T[X]) :
-    (U⁻¹.val * M * U.val).det = M.det := by
-  rw [det_mul, det_mul, mul_comm (det _) M.det, mul_assoc, ← det_mul, Units.inv_mul, det_one, mul_one]
-
-def glCst (U : GL (Fin n) T) : GL (Fin n) T[X] := Matrix.GeneralLinearGroup.map C U
 end path
 
 section phi

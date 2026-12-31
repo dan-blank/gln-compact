@@ -435,10 +435,6 @@ theorem finKronecker_mul₂ (A C : Matrix (Fin m) (Fin m) F) (B D : Matrix (Fin 
 theorem finKronecker_one₂ : kr (1 : Matrix (Fin m) (Fin m) F) (1 : Matrix (Fin m') (Fin m') F) = 1 := by
   rw [finKronecker_eq_reindex, Matrix.one_kronecker_one, Matrix.reindex_apply, Matrix.submatrix_one_equiv]
 
-theorem finKronecker_add_left (A C : Matrix (Fin m) (Fin m) F) (B : Matrix (Fin m') (Fin m') F) :
-    kr (A + C) B = kr A B + kr C B := by ext i j; simp only [finKronecker_apply₂, Matrix.add_apply]; ring
-theorem finKronecker_add_right (A : Matrix (Fin m) (Fin m) F) (B D : Matrix (Fin m') (Fin m') F) :
-    kr A (B + D) = kr A B + kr A D := by ext i j; simp only [finKronecker_apply₂, Matrix.add_apply]; ring
 theorem finKronecker_sub_left (A C : Matrix (Fin m) (Fin m) F) (B : Matrix (Fin m') (Fin m') F) :
     kr (A - C) B = kr A B - kr C B := by ext i j; simp only [finKronecker_apply₂, Matrix.sub_apply]; ring
 theorem finKronecker_sub_right (A : Matrix (Fin m) (Fin m) F) (B D : Matrix (Fin m') (Fin m') F) :

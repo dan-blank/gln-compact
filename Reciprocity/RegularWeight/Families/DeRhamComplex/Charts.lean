@@ -19,8 +19,6 @@ def pointCoordsInAlgebra (p : Pt L s S) : PositiveRootVariables L S → B := fun
 
 def ptZero (c : Cos L s) : Pt L s S := (c, fun _ _ => 0)
 
-theorem ptZero_fst (c : Cos L s) : (ptZero (S := S) c).1 = c := rfl
-
 theorem res_eq (h : FHyp L s S ϖ 𝔪 R ch) (c : Cos L s)
     (f g : RestrictedSeriesSubalgebra (Ideal.span {algebraMap A B ϖ}) (PositiveRootVariables L S))
     (hfg : ∀ p : Pt L s S, p.1 = c → evF (Ideal.span {algebraMap A B ϖ}) (f : MvPowerSeries (PositiveRootVariables L S) B) (pointCoordsInAlgebra p) =

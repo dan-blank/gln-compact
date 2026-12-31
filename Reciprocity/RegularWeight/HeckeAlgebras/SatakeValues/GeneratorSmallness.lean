@@ -129,34 +129,11 @@ def MonomialFiltrationData : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U
   IsNoetherianRing (PS E 2) ∧ IsAdicComplete (maximalIdeal (PS E 2)) (PS E 2) ∧
   ∃ (ϖ : PS E 2) (v w : (PS E 2)ˣ) (k h e : ℕ) (ls : List (PS E 2)), h < k ∧ (l : PS E 2) = ϖ ^ e * w ∧ 0 < e ∧ ϖ ∈ maximalIdeal (PS E 2) ∧ (∀ x ∈ ls, x ∈ maximalIdeal (PS E 2)) ∧
     IsTopologicallyNilpotentOn (maximalIdeal (PS E 2)) Φ.Mt ∧ CompactnessFiltrationData (F.Pt.comapGlobalGroup (siegel L).subtype) (Sum.inl ()) ϖ k ls Φ.Mt ∧ ϖ ^ h * (v : PS E 2) = Φ.uB
-def MonomialFiltrationDataOf : Prop := MonomialModuleCompactness → MonomialModuleProperties → MonomialFiltrationData
 def DiagonalMonomialAction : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ o (Φ : PowerSeriesCellFamily Z o), Φ.Ok →
   (∀ j k, j ≠ k → Φ.𝔞.a (F.Pt.t (Sum.inl ())) j k = 0) ∧ ∀ j, PowerSeries.C F.ϖ ^ LocalDataAtPrime.deg j ∣ Φ.𝔞.a (F.Pt.t (Sum.inl ())) j j
 def MonomialFiltrationDataOfDiagonal : Prop := MonomialModuleCompactness → DiagonalMonomialAction → MonomialFiltrationData
 def ConeLimitFiniteOfBounds : Prop := FinitenessAndCompactness → TwOf → TowerLongExactSequence → TwLaw → TwFin → TowerNakayama → TwDep → SiegelStratumBound → MonomialFiltrationData → ConeLimitFiniteOverWeightSpace
-def ConeLimitFiniteOfDiagonal : Prop := FinitenessAndCompactness → MonomialModuleCompactness → IwahoriLevelBounds → SiegelStratumInflation → TwOf → TowerLongExactSequence → TwLaw → TwFin → TowerNakayama → TwDep → ConcreteClassicalityData → BrF → DiagonalMonomialAction → ConeLimitFiniteOverWeightSpace
 end WeightSpaceBounds
-end Classicality
-end
-end
-section
-
-open ChangeOfWeight Filter NumberField CategoryTheory
-open CharactersWithLocalConditions (Fld G Gal Qb)
-open AutomorphyLiftingStatement (Ql Ol)
-open LocalLiftingRing (Cf OE)
-open PolarisedDeformation (PS)
-open IwahoriModel (Rank)
-open scoped Classical
-
-set_option linter.unusedVariables false
-noncomputable section
-namespace Classicality
-namespace SmallDeterminantReduction
-open T UnitTorsionStatements SmallGenerators ResidualTorusValues BlockSymmetricValues WeightSpaceBounds
-def BlockDeterminantSmallOfFinite : Prop := IntPt → ResidualCentralCharacter → CentralElementsAction → PrincipalSplitPrimeExists → RayClassFieldExists → ConeLimitFiniteOverWeightSpace → SiegelStratumBound → MonomialFiltrationData → CentralActsByCoefficients → BlockDeterminantSmall
-def ResidualTorusValueOfFinite : Prop := IntPt → ResidualCentralCharacter → CentralElementsAction → PrincipalSplitPrimeExists → RayClassFieldExists → ConeLimitFiniteOverWeightSpace → SiegelStratumBound → MonomialFiltrationData → CentralActsByCoefficients → ResidualTorusValue
-end SmallDeterminantReduction
 end Classicality
 end
 end
@@ -176,7 +153,6 @@ noncomputable section
 namespace Classicality
 namespace PointCharacterEigenvalues
 open T
-def FrobeniusTracesOfZeta : Prop := BoundaryPointStatements.PointFactorsThroughUltrafilter → PointReducibility.LimitRepFrobeniusTraces
 def ZCh : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ o (Φ : PowerSeriesCellFamily Z o), Φ.Ok → ∀ x : ∀ n, F.𝒬t.T F.I n,
   Φ.pointOnThirdRing (fun n => F.tU n (x n)) = Z.ζ (fun n => MvPolynomial.C (Z.ρW n (F.𝒬t.tW F.I n (x n))))
 def PlF : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ n (w : Pl L), w ∉ F.PlacesWithAuxiliary n → cP w ≠ w →

@@ -17,9 +17,6 @@ variable {d : ℕ} {R : Type} [CommRing R] [Algebra ℤ_[p] R] {T : Fin d → R}
 
 theorem Kummer.χ_eq (g : Γ p) : (AinfSetting p).χ g = cyclotomicCharacter (Qp p) p g.toRingEquiv := rfl
 
-theorem σF_eps (g : Γ p) (a : ℤ_[p]) : σF g (eps a) = eps (((AinfSetting p).χ g : ℤ_[p]) * a) := by
-  rw [Kummer.χ_eq, Kummer.σF_eps]
-
 variable (R) in
 def twistReductionIdentity (g : Γ p) (n : ℕ) : (padicAlgebraPoints p R).tw g ⋙ (ab (IntegralBaseChange (io p) R)).obj (RelativeModPowFunctor (io p) R n) ⟶ (ab (IntegralBaseChange (io p) R)).obj (RelativeModPowFunctor (io p) R n) where
   app := fun c : TestObjectOver (io p) R => AddCommGrpCat.ofHom (AddMonoidHom.id (ULift.{1} (RelativeTestRingModPow (io p) c n)))

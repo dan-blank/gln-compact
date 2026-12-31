@@ -125,39 +125,6 @@ theorem slopeLaw_eq_conv (hS : FinLE S' S) (hT : FinLE T' T) :
   rw [t.val_harderNarasimhanStep_eq_conv f g hS hT (slopeLaw_real_Ici f hS) (slopeLaw_real_Ici g hT), add_sub_cancel_left,
     ofReal_measureReal]
 
-theorem lintegral_exp_slopeLaw (hS : FinLE S' S) (hT : FinLE T' T) (θ : ℝ) :
-    ∫⁻ x, .ofReal (Real.exp (θ * x))
-        ∂slopeLaw h (t.left S' ⊓ t.right T ⊔ t.left S ⊓ t.right T') (t.left S ⊓ t.right T) =
-      (∫⁻ x, .ofReal (Real.exp (θ * x)) ∂slopeLaw f S' S) * ∫⁻ x, .ofReal (Real.exp (θ * x)) ∂slopeLaw g T' T := by
-  rw [t.slopeLaw_eq_conv f g hS hT, Measure.lintegral_conv (by fun_prop),
-    ← lintegral_lintegral_mul (by fun_prop) (by fun_prop)]
-  simp only [mul_add, Real.exp_add, ENNReal.ofReal_mul (Real.exp_nonneg _)]
-
-theorem integral_exp_slopeLaw (hS : FinLE S' S) (hT : FinLE T' T) (θ : ℝ) :
-    ∫ x, Real.exp (θ * x) ∂slopeLaw h (t.left S' ⊓ t.right T ⊔ t.left S ⊓ t.right T') (t.left S ⊓ t.right T) =
-      (∫ x, Real.exp (θ * x) ∂slopeLaw f S' S) * ∫ x, Real.exp (θ * x) ∂slopeLaw g T' T := by
-  have e (ρ : Measure ℝ) := integral_eq_lintegral_of_nonneg_ae (μ := ρ) (f := fun x => Real.exp (θ * x))
-    (.of_forall fun _ => Real.exp_nonneg _) (by fun_prop)
-  rw [e, e, e, t.lintegral_exp_slopeLaw f g hS hT, ENNReal.toReal_mul]
-
-theorem slopeLaw_left [F.IsNeutral] [t.Degrees f Sub.deg h] (hS : FinLE S' S) :
-    slopeLaw h (t.left S') (t.left S) = ENNReal.ofReal F.dim • slopeLaw f S' S := by
-  obtain ⟨_, -, _⟩ := t.isDegree f Sub.deg
-  refine slopeLaw_eq h ⟨t.left_mono hS.le, by fin_deg, by fin_deg⟩ fun a => ?_
-  rw [t.harderNarasimhanStep_left f hS, t.val_left, t.val_left, ← sub_mul, mul_comm, ENNReal.ofReal_mul F.dim_nonneg,
-    ← slopeLaw_Ici f hS]
-  rfl
-
-theorem slopeLaw_right [E.IsNeutral] [t.Degrees Sub.deg g h] (hT : FinLE T' T) :
-    slopeLaw h (t.right T') (t.right T) = ENNReal.ofReal E.dim • slopeLaw g T' T :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.slopeLaw_left g hT
-
 end Tensor
-
-theorem Embedding.slopeLaw_sub {Λ : DepthSpace} {E F : Bundle Λ} {g : F.Sub → ℝ} {S' S : E.Sub} (e : Embedding E F)
-    (f : E.Sub → ℝ) [e.Degrees f g] (hS : FinLE S' S) : slopeLaw g (e.sub S') (e.sub S) = slopeLaw f S' S := by
-  obtain ⟨_, _⟩ := e.isDegree f
-  exact slopeLaw_eq g (e.finLE hS) fun a => by rw [e.harderNarasimhanStep_sub f hS, e.val_sub, e.val_sub, slopeLaw_Ici f hS]
 
 end FontaineMazurTheory

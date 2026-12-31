@@ -566,16 +566,11 @@ end
 section
 variable {Γ : Type} [Group Γ] {A : Type} [AddCommGroup A]
 
-theorem mem_fix {K : Subgroup Γ} {f : Γ → A} : f ∈ RightInvariantFunctions₄ K A ↔ IsRightInvariantUnder K f := Iff.rfl
-
 def Emk (K : Subgroup Γ) (m : Γ →₀ ℤ) (hm : Pres K m) : Module.End ℤ (RightInvariantFunctions₄ K A) :=
   AddMonoidHom.toIntLinearMap
   { toFun := fun f => ⟨act m f.1, hm A f.1 f.2⟩
     map_zero' := Subtype.ext (act_zero m)
     map_add' := fun f g => Subtype.ext (act_add_fun m f.1 g.1) }
-
-theorem Emk_val (K : Subgroup Γ) (m : Γ →₀ ℤ) (hm : Pres K m) (f : RightInvariantFunctions₄ K A) :
-    (Emk (A := A) K m hm f).1 = act m f.1 := rfl
 
 def Rep (K : Subgroup Γ) (Φ : Module.End ℤ (RightInvariantFunctions₄ K A)) : Prop :=
   ∃ m, Pres K m ∧ ∀ f : RightInvariantFunctions₄ K A, (Φ f).1 = act m f.1

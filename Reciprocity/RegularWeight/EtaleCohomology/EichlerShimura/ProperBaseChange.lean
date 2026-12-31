@@ -279,7 +279,6 @@ theorem natCast_cut_eq_zero {p : ℕ} (hm : (p : O) ∈ maximalIdeal O) : ((p : 
   rw [← map_natCast (cutPi A s).appTop.hom, natCast_residueField_eq_zero hm, map_zero]
 variable {A s} {p : ℕ} (r : ℕ) (hp : p.Prime) (hm : (p : O) ∈ maximalIdeal O)
 def cutFrobenius : cutSubscheme A s ⟶ cutSubscheme A s := frob (cutSubscheme A s) p r hp (natCast_cut_eq_zero A s hm)
-theorem cutFrobenius_apply (z : cutSubscheme A s) : cutFrobenius r hp hm z = z := rfl
 theorem cutFrobenius_comp_cutPi : cutFrobenius r hp hm ≫ cutPi A s = cutPi A s ≫ frob (Sp (ResidueField O)) p r hp (natCast_residueField_eq_zero hm) :=
   frob_sq _ _ _ (p ^ r) (frob_pt _ p r hp _) (frob_pt _ p r hp _) (frob_appLE _ p r hp _) (frob_appLE _ p r hp _)
 theorem frob_comp_residue_comp_eq (σ : O ≃+* O) (hF : ∀ a : O, σ a ^ p ^ r - a ∈ maximalIdeal O) :

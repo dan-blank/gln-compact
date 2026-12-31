@@ -296,11 +296,6 @@ namespace DeRhamBaseFrame
 theorem baseFrameExists_holds : BaseFrameExists := SymPowerBlockInduction.baseFrameExists_of SymPowerBlockMove.mvS
 
 end DeRhamBaseFrame
-namespace SymPowerBlockMoveStatement
-
-theorem mvS_holds : MvS := SymPowerBlockMove.mvS
-
-end SymPowerBlockMoveStatement
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 end

@@ -424,14 +424,6 @@ theorem sc_phi (x : ZMod F → Qp p) : algClosureTensorMap φB (sc G ε x) = sc 
   simp only [sc, map_sum, map_mul, AlgHom.commutes, tmap_phi_ek_eq_succ hε hf]
   exact Fintype.sum_equiv (Equiv.addRight 1) _ _ fun ψ => by simp
 
-theorem sc_iter (x : ZMod F → Qp p) (k : ℕ) :
-    (algClosureTensorMap φB)^[k] (sc G ε x) = sc G ε (fun ψ => x (ψ - k)) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', ih, sc_phi hε hf]
-    congr 1; funext ψ; congr 1; push_cast; ring
-
 end
 end SemistableCompatibility.IdempotentScalarFrobenius
 end

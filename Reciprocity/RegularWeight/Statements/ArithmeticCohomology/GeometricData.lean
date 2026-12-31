@@ -80,34 +80,3 @@ def UnitarySPartExists : Prop := ∀ [Rank] (E : Type) [Field E] [NumberField E]
 end IntegralDuality
 end
 end
-section
-open NumberField Matrix
-open AdelicSymplecticBasics (Pl Fv)
-open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ localComponentGL prodGL IsLev IsTorsionFreeLevel)
-open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-def generalLinearSLevelSubgroup {E : Type} [Field E] [NumberField E] {N : ℕ} (J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))) (S : Finset (Pl E)) :
-    Subgroup (GLq E N) := ⨅ w ∈ S, (J w).comap ((localComponentGL w).comp (rationalToAdelicGL₅ E N))
-open Classical in
-def GeneralLinearSGeometricData : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ) (J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w)))
-  (S : Finset (Pl E)), 0 < N → IsLev J → IsTorsionFreeLevel (rationalToAdelicGL₅ E N) (prodGL J) →
-  HasGeo ((rationalToAdelicGL₅ E N).comp (generalLinearSLevelSubgroup J S).subtype) (prodGL fun w => if w ∈ S then ⊤ else J w)
-    (InvariantSubspaceFamily.prop ((stdRep E (Fin N)).comp (generalLinearSLevelSubgroup J S).subtype)).spanDownwardFamily (Fintype.card (AutomorphicRepresentationsGL.CP E) * N ^ 2 - 1)
-section unit
-variable [Rank]
-open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
-def unitarySArithmeticSubgroup {E : Type} [Field E] [NumberField E] [IsCMField E] (J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w)))
-    (S : Finset (Pl E)) : Subgroup (UUq E) := ⨅ w ∈ S, (J w).comap ((unitaryLocalComponent w).comp (rationalToAdelicUnitary₂ E))
-end unit
-open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
-open Classical in
-def UnitarySGeometricData : Prop := ∀ [Rank] (E : Type) [Field E] [NumberField E] [IsCMField E] (J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w)))
-  (S : Finset (Pl E)), UnitaryLift.Unr E → IsLev J → (∀ w, UnitaryLift.cP w ∈ S ↔ w ∈ S) → IsTorsionFreeLevel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) →
-  HasGeo ((rationalToAdelicUnitary₂ E).comp (unitarySArithmeticSubgroup J S).subtype) (unitaryProductLevel₂ fun w => if w ∈ S then ⊤ else J w)
-    (unitaryIsotropicSubspaces E (unitarySArithmeticSubgroup J S).subtype).spanDownwardFamily (2 * Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E))
-end IntegralDuality
-end
-end

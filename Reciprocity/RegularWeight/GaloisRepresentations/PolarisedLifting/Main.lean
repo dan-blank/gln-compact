@@ -8,5 +8,4 @@ namespace FramedDeformation
 theorem defSys : DefiniteSystemTruncation.T.DefSys := DefiniteSystemTruncation.defSys_final (AutomorphyLifting.X.udX AutomorphyLifting.spec) AutomorphyLifting.E.gal0Main AutomorphyLifting.E.at'
 theorem pZeroC : T.PZeroC := DefiniteSystemTruncation.pZeroC_main2 gTop defSys AutomorphyLifting.E.at' AutomorphicTensorProduct.TensorProductFromCohomology.lifting_auxiliary_third_holds AutomorphyLifting.E.towerDescent_holds_everyRank
 theorem pZero : T.PolarisedLiftingPotCrystalline := polarisedLiftingPotCrystalline_of_abstract pZeroC
-theorem liftX_crystalline_of_avoidField (hF : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) : DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory True False := liftX_crystalline_of_abstract_lifting pZeroC hF
 end FramedDeformation

@@ -38,31 +38,6 @@ theorem isCoc_map_equivariant {T' : Type} [CommRing T'] (A : Rep T Γ) (B : Rep 
     IsCoc B n (fun γ => e (f γ)) :=
   ArithmeticGroupCohomology.PolynomialOperatorMap₂.isCoc_pull (MonoidHom.id Γ) (M' := A) (M := B) (b := e) (fun g x => he g x) h
 
-theorem killsCohomologyOnCocycles_of_retract {T' : Type} [CommRing T'] {A : Rep T Γ} {B : Rep T' Γ} (e : A.V →+ B.V) (r : B.V →+ A.V)
-    (he : ∀ g x, e (A.ρ g x) = B.ρ g (e x)) (hr : ∀ g x, r (B.ρ g x) = A.ρ g (r x)) (hre : ∀ x, r (e x) = x)
-    {n : ℕ} (u : A.V → A.V) (u' : B.V → B.V) (hu : ∀ x, e (u x) = u' (e x)) (h : KillsCohomologyOnCocycles B n u') : KillsCohomologyOnCocycles A n u := by
-  intro z hz
-  have h1 := h _ (isCoc_map_equivariant A B e he hz)
-  have h2 := cob_map B A r hr h1
-  simpa [← hu, hre] using h2
-
-theorem cob_add (M : Rep T Γ) {n : ℕ} {f g : (Fin n → Γ) → M.V} (hf : IsCob M n f) (hg : IsCob M n g) :
-    IsCob M n (f + g) := by
-  cases n with
-  | zero =>
-    have e1 : f = 0 := hf
-    have e2 : g = 0 := hg
-    show f + g = 0
-    rw [e1, e2, add_zero]
-  | succ n =>
-    obtain ⟨a, rfl⟩ := hf
-    obtain ⟨b, rfl⟩ := hg
-    exact ⟨a + b, map_add _ a b⟩
-
-theorem cob_zero (M : Rep T Γ) (n : ℕ) : IsCob M n (0 : (Fin n → Γ) → M.V) := by
-  cases n with
-  | zero => rfl
-  | succ n => exact ⟨0, map_zero _⟩
 end coc
 
 section grp

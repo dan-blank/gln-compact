@@ -62,56 +62,6 @@ def LeviTensorLatticeFiltration : Prop := ∀ [Rank] (d B : ℕ), ∃ C : ℕ, �
     (∀ s' : ℕ, ∃ m' : ℕ, ∀ γ : unitaryCongruenceSubgroup S J, (∀ u ∈ UnitaryTraceFormula.ovP F p, unitaryLocalComponent u (rationalToAdelicUnitary₂ F γ.1) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u (2 * Rank.r) m') →
       ∀ x x', ∃ o : Ol p, Wu γ x x' - (1 : Matrix (TensorPowerIndex r a b) (TensorPowerIndex r a b) (Ol p)) x x' = (p : Ol p) ^ s' * o) ∧
     ∃ eq : TM r a b ≃ Fin δM, ∀ γ : ΓM, (WM γ).map (algebraMap (Ol p) (Ql p)) = (leviTensorRep ι τ a b γ.1).reindex eq eq
-def UnitEigenvalueLatticeFiltration : Prop := ∀ [Rank] (d B : ℕ), ∃ N : ℕ, ∀ (iw : Prop) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ)
-  [Fact p.Prime] (ι : Ql p ≃+* ℂ) (k : ℕ) (S : Finset (Pl F)) (w : Pl F) (J : ∀ u : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F u)))
-  (lam : (F →+* ℂ) → Fin Rank.r → ℤ) (j : ℤ) (R Ra : ℕ) (ΓM : Subgroup (GLq F Rank.r))
-  (π : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F) →* ΓM) (y : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F) → Fin R → ZMod (p ^ k))
-  (A : ΓM →* Matrix (Fin R) (Fin R) (ZMod (p ^ k))) (dd : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F)) (uI : Ol p)
-  (r : ℕ) (τ : Fin r → (F →+* ℂ)) (e : Fin r → (Fv F w →+* Ql p)) (a b : Fin r → ℕ) (prq : siegel F →* GLq F Rank.r),
-  Fintype.card (AutomorphicRepresentationsGL.CP F) = d → w ∈ S → cP w ∈ S → cP w ≠ w → J w = unitaryLocalLevel iw w → J (cP w) = SymplecticTransfer.IntegralGLSubgroup (cP w) (Fin (2 * Rank.r)) →
-  IsSiegelProjection prq → (∀ γ, (π γ).1 = prq ⟨γ.1, γ.2.2⟩) → Function.Surjective π →
-  uI * (1 + (p : Ol p)) = 1 → (∀ τ i, |lam τ i| ≤ B) → (∀ τ, Antitone (lam τ)) → |j| ≤ B →
-  (∀ g h, y (g * h) = y g + (A (π g)).mulVec (y h)) → (∀ γ, π (dd⁻¹ * γ * dd) = π γ) →
-  (∀ γ i, y (dd⁻¹ * γ * dd) i = (if R - Ra ≤ i.val then ((1 + p : ZMod (p ^ k)))⁻¹ else 1) * y γ i) →
-  (∃ x z : Fv F w, (∀ i i', (unitaryLocalComponent w (rationalToAdelicUnitary₂ F dd.1)).val i i' = if i = i' then (if i.val < Rank.r then x else z) else 0) ∧
-    ∀ i, (∃ o : Ol p, e i x - (1 + p) = (p : Ql p) ^ k * o) ∧ ∃ o : Ol p, e i z - 1 = (p : Ql p) ^ k * o) →
-  (∃ m' : Pl F → ℕ, arithmeticGroupOfLevel Rank.r S (fun u => if u = w ∨ u = cP w then iwahoriOrHyperspecialLevel₂ iw Rank.r u else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u Rank.r (m' u)) ≤ ΓM) →
-  Ra = Rank.r ^ 2 * (Finset.univ.filter fun τ => OvA ι τ w).card → w ∈ UnitaryTraceFormula.ovP F p → Ra ≤ R →
-  Function.Injective τ → (∀ σ, OvA ι σ w ↔ σ ∈ Set.range τ) → (∀ i, IsContinuousExtensionToCompletion ι (τ i) w (e i)) →
-  (∀ σ i, 0 ≤ lam σ i + j) → (∀ i, a i = ∑ t, Int.toNat (lam (τ i) t + j)) →
-  (∀ i, b i = ∑ t, Int.toNat (lam ((τ i).comp (IsCMField.complexConj F).toRingEquiv.toRingHom) t + j)) →
-  ∃ (δM : ℕ) (Wu : unitaryCongruenceSubgroup S J →* Matrix (TensorPowerIndex r a b) (TensorPowerIndex r a b) (Ol p)) (WM : ΓM →* Matrix (Fin δM) (Fin δM) (Ol p))
-    (ι₀ : Matrix (TensorPowerIndex r a b) (Fin δM) (Ol p)) (s : ℕ) (Fl : ℕ → Submodule (Ol p) (TensorPowerIndex r a b → Ok p k)) (ew0 : Ol p),
-    s + Ra ≤ N ∧ IsUnit ew0 ∧
-    (∀ γ : unitaryCongruenceSubgroup S J, (Wu γ).map (algebraMap (Ol p) (Ql p)) = tensorPowerRep w e a b (unitaryLocalComponent w (rationalToAdelicUnitary₂ F γ.1))) ∧
-    (∀ γ : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F), Wu ⟨γ.1, γ.2.1⟩ * ι₀ = ι₀ * WM (π γ)) ∧
-    Function.Injective ((ι₀.map (algebraMap (Ol p) (Ok p k))).mulVecLin) ∧
-    Fl 0 = LinearMap.range ((ι₀.map (algebraMap (Ol p) (Ok p k))).mulVecLin.restrictScalars (Ol p)) ∧ Fl s = ⊤ ∧ Monotone Fl ∧
-    (∀ i (γ : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F)), ∀ v ∈ Fl i, (Wu ⟨γ.1, γ.2.1⟩).map (algebraMap (Ol p) (Ok p k)) *ᵥ v ∈ Fl i) ∧
-    (∀ i, ∀ v ∈ Fl (i + 1), (Wu ⟨dd.1, dd.2.1⟩).map (algebraMap (Ol p) (Ok p k)) *ᵥ v - (ew0 * uI ^ (i + 1)) • v ∈ Fl i) ∧
-    (∀ i (γ : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F)), π γ = 1 → ∀ v ∈ Fl (i + 1),
-      (Wu ⟨γ.1, γ.2.1⟩).map (algebraMap (Ol p) (Ok p k)) *ᵥ v - v ∈ Fl i) ∧
-    (∀ v, (Wu ⟨dd.1, dd.2.1⟩) *ᵥ (ι₀ *ᵥ v) = ew0 • (ι₀ *ᵥ v)) ∧
-    (∀ s' : ℕ, ∃ m' : ℕ, ∀ γ : unitaryCongruenceSubgroup S J, (∀ u ∈ UnitaryTraceFormula.ovP F p, unitaryLocalComponent u (rationalToAdelicUnitary₂ F γ.1) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u (2 * Rank.r) m') →
-      ∀ x x', ∃ o : Ol p, Wu γ x x' - (1 : Matrix (TensorPowerIndex r a b) (TensorPowerIndex r a b) (Ol p)) x x' = (p : Ol p) ^ s' * o) ∧
-    ∃ eq : TM r a b ≃ Fin δM, ∀ γ : ΓM, (WM γ).map (algebraMap (Ol p) (Ql p)) = (leviTensorRep ι τ a b γ.1).reindex eq eq
-def EigenvalueDifferenceProductBound : Prop := ∀ N : ℕ, ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (uI ew0 : Ol p) (s Ra : ℕ), uI * (1 + (p : Ol p)) = 1 →
-  IsUnit ew0 → s + Ra ≤ N → ∃ d' : Ol p,
-    d' * (∏ i ∈ Finset.Icc 1 s, ∏ I ∈ (Finset.univ : Finset (Finset (Fin Ra))), (ew0 - ew0 * uI ^ i * uI ^ I.card)) = (p : Ol p) ^ C
-def LatticeSummandOfLeviTensor : Prop := ∀ [Rank] (d B : ℕ), ∃ c : ℕ, ∀ (iw : Prop) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ)
-  [Fact p.Prime] (ι : Ql p ≃+* ℂ) (S : Finset (Pl F)) (w : Pl F) (lam : (F →+* ℂ) → Fin Rank.r → ℤ) (j : ℤ)
-  (ΓM : Subgroup (GLq F Rank.r)) (r : ℕ) (τ : Fin r → (F →+* ℂ)) (a b : Fin r → ℕ) (δM : ℕ)
-  (WM : ΓM →* Matrix (Fin δM) (Fin δM) (Ol p)) (eq : TM r a b ≃ Fin δM),
-  Fintype.card (AutomorphicRepresentationsGL.CP F) = d → w ∈ S → cP w ∈ S → cP w ≠ w →
-  (∃ m' : Pl F → ℕ, arithmeticGroupOfLevel Rank.r S (fun u => if u = w ∨ u = cP w then iwahoriOrHyperspecialLevel₂ iw Rank.r u
-      else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u Rank.r (m' u)) ≤ ΓM) → (∀ τ i, |lam τ i| ≤ B) → (∀ τ, Antitone (lam τ)) → |j| ≤ B →
-  Function.Injective τ → (∀ σ, OvA ι σ w ↔ σ ∈ Set.range τ) →
-  (∀ σ k, 0 ≤ lam σ k + j) → (∀ i, a i = ∑ k, Int.toNat (lam (τ i) k + j)) →
-  (∀ i, b i = ∑ k, Int.toNat (lam ((τ i).comp (IsCMField.complexConj F).toRingEquiv.toRingHom) k + j)) →
-  w ∈ UnitaryTraceFormula.ovP F p → (∀ γ : ΓM, (WM γ).map (algebraMap (Ol p) (Ql p)) = (leviTensorRep ι τ a b γ.1).reindex eq eq) →
-  ∀ (dW : ℕ) (W : ΓM →* Matrix (Fin dW) (Fin dW) (Ol p)), IsLatticeOfWeight ι w (fun τ i => lam τ i + j) ΓM W →
-    ∃ (P : Matrix (Fin dW) (Fin δM) (Ol p)) (I : Matrix (Fin δM) (Fin dW) (Ol p)),
-      P * I = (p : Matrix (Fin dW) (Fin dW) (Ol p)) ^ c ∧ ∀ γ, WM γ * I = I * W γ ∧ P * WM γ = W γ * P
 end arith
 end AlgebraicLatticeStatements
 end WeightedShifting
@@ -164,9 +114,6 @@ def GeometricDatumIntermediateLevel (n : ℕ) : Prop := ∀ (iw : Prop) (F : Fld
   (∀ w ∈ UnitaryTraceFormula.ovP F p, w ≠ a → w ≠ cP a → k * Module.finrank ℚ F ≤ m w) →
   Γ ≤ arithmeticGroupOfLevel n S (mixedCongruenceLevel iw n a m) → arithmeticGroupOfLevel n S (mixedCongruenceLevel iw n a m') ≤ Γ →
   IntegralDuality.HasGeo ((ArithmeticGroupCohomology.rationalToAdelicGL₅ F n).comp Γ.subtype) (hyperspecialAwayLevel p n S).K (IntegralDuality.InvariantSubspaceFamily.prop ((IntegralDuality.stdRep F (Fin n)).comp Γ.subtype)).spanDownwardFamily (n ^ 2 * d - 1)
-def IntMidWOf : Prop := SiegDatW → WeightedTensorCoefficients → DecTens → InteriorDegreeShiftWeighted → AlphaInj → CupInjL → UnipotentCoefficientComparison → BocksteinFreeCoefficients → (∀ [IwahoriModel.Rank], AutomorphicCohomology.LiftCW) → IntegralDuality.SiegelStratumInteriorClassExtends →
-  IntegralDuality.UnitarySiegelStratum₂ → ResSec → Cmp → GlobalSatakeSiegel → ActExU → SiegelProjectionExists → IntegralDuality.InteriorMapNaturality → IntegralDuality.InteriorCupNaturality → IntegralDuality.FinTop → IntegralDuality.Elem → ConjugationCohomologyEquiv →
-  (∀ [IwahoriModel.Rank], AutomorphicCohomology.FSEx) → AutomorphicCohomology.TwChar → UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms → ∀ n, 0 < n → IntMidW n
 end WeightedShifting.IwahoriLevelDatumStatements
 end
 end
@@ -359,29 +306,6 @@ theorem factor_dvd (p : ℕ) [Fact p.Prime] (uI ew0 : Ol p) (huI : uI * (1 + (p 
   rw [hfac]
   exact (hu.mul (hv.pow n)).mul_left_dvd.mpr (pow_sub_dvd p n hn)
 
-theorem eigenvalueDifferenceProductBound_holds : AlgebraicLatticeStatements.EigenvalueDifferenceProductBound := by
-  intro N
-  refine ⟨2 * N * (N * 2 ^ N), ?_⟩
-  intro p _ uI ew0 s Ra huI hu hsN
-  have hall : ∀ i ∈ Finset.Icc 1 s, ∀ I ∈ (Finset.univ : Finset (Finset (Fin Ra))),
-      (ew0 - ew0 * uI ^ i * uI ^ I.card) ∣ (p : Ol p) ^ (2 * N) := by
-    intro i hi I _
-    rw [Finset.mem_Icc] at hi
-    have hI : I.card ≤ Ra := by simpa using I.card_le_univ
-    rw [mul_assoc, ← pow_add]
-    exact (factor_dvd p uI ew0 huI hu (i + I.card) (by omega)).trans (pow_dvd_pow _ (by omega))
-  have hprod := Finset.prod_dvd_prod_of_dvd _ _ (fun i hi => Finset.prod_dvd_prod_of_dvd _ _ (hall i hi))
-  simp only [Finset.prod_const, Finset.card_univ, Fintype.card_finset, Fintype.card_fin, Nat.card_Icc,
-    Nat.add_sub_cancel] at hprod
-  rw [← pow_mul, ← pow_mul] at hprod
-  have hle : 2 * N * (2 ^ Ra * s) ≤ 2 * N * (N * 2 ^ N) := by
-    have h1 : 2 ^ Ra ≤ 2 ^ N := Nat.pow_le_pow_right (by omega) (by omega)
-    have h2 : s ≤ N := by omega
-    calc 2 * N * (2 ^ Ra * s) ≤ 2 * N * (2 ^ N * N) := by gcongr
-      _ = 2 * N * (N * 2 ^ N) := by ring
-  obtain ⟨c, hc⟩ := hprod.trans (pow_dvd_pow (p : Ol p) hle)
-  exact ⟨c, by rw [hc, mul_comm]⟩
-
 end PrimeUnitDivisibility
 end WeightedShifting
 end
@@ -447,37 +371,6 @@ end WeightedShifting
 end
 end
 section
-open NumberField
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
-open IwahoriModel (Rank)
-open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-open scoped Classical
-noncomputable section
-namespace WeightedShifting
-namespace SiegelLeviLevelStatement
-def SiegelLeviQuotientLevel : Prop := ∀ [Rank] (iw : Prop) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ)
-  (k : ℕ) (S : Finset (Pl F)) (w w₀ : Pl F) (m : Pl F → ℕ) (J : ∀ u : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F u)))
-  (lam : J w₀ →* Multiplicative (ZMod (p ^ k))) (X : AddSubgroup (Matrix (Fin (2 * Rank.r)) (Fin (2 * Rank.r)) (Fv F w₀)))
-  (pr : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) →* GLa F Rank.r) (prq : siegel F →* GLq F Rank.r),
-  0 < k → UnitaryLift.Unr F → (∀ u ∈ S, cP u ≠ u ∧ cP u ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → w ∈ UnitaryTraceFormula.ovP F p → w₀ ∈ UnitaryTraceFormula.ovP F p →
-  w₀ ≠ w → w₀ ≠ cP w → AutomorphicCohomology.IsCuspidalType (w := w₀) (n := Rank.r) p k (m w₀) (J w₀) lam X → (∀ u, m (cP u) = m u ∨ u = w₀ ∨ cP u = w₀) →
-  J (cP w₀) = SymplecticTransfer.IntegralGLSubgroup (cP w₀) (Fin (2 * Rank.r)) → m (cP w₀) ≤ m w₀ → J w = unitaryLocalLevel iw w → J (cP w) = SymplecticTransfer.IntegralGLSubgroup (cP w) (Fin (2 * Rank.r)) →
-  (∀ u ∈ S, u ≠ w₀ → u ≠ cP w₀ → u ≠ w → u ≠ cP w → J u = UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u (2 * Rank.r) (m u)) →
-  (∀ u ∈ UnitaryTraceFormula.ovP F p, u ≠ w → u ≠ cP w → k * Module.finrank ℚ F ≤ m u) → IsSiegelProjection pr → IsSiegelProjection prq →
-  ∀ (ΓM : Subgroup (GLq F Rank.r)) (π : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F) →* ΓM), (∀ γ, (π γ).1 = prq ⟨γ.1, γ.2.2⟩) →
-    Function.Surjective π →
-    ΓM ≤ arithmeticGroupOfLevel Rank.r S (fun u => if u = w ∨ u = cP w then iwahoriOrHyperspecialLevel₂ iw Rank.r u else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u Rank.r (m u)) ∧
-    ∃ m' : Pl F → ℕ, arithmeticGroupOfLevel Rank.r S (fun u => if u = w ∨ u = cP w then iwahoriOrHyperspecialLevel₂ iw Rank.r u else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u Rank.r (m' u)) ≤ ΓM
-end SiegelLeviLevelStatement
-end WeightedShifting
-end
-end
-section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
@@ -516,70 +409,6 @@ theorem mem_rationalCongruenceSubgroup_iff {n : ℕ} {S : Finset (Pl F)} {L : �
   simp [arithmeticGroupOfLevel, Subgroup.mem_iInf]
 end LeviBlockLevel
 open CongruenceEntryComparison IwahoriBlockCriteria LeviBlockLevel
-theorem siegelLeviQuotientLevel_holds : SiegelLeviLevelStatement.SiegelLeviQuotientLevel := by
-  intro _ iw F _ _ p _ ι k S w w₀ m J lam X pr prq kpos unr spl ovp wover wzero ne1 ne2 isCuspidalType₂ mcp top exponent_conj_le jw level_conjPlace_eq_integral level_eq_congruence deep
-    auxProperty hp ΓM π hπ hs
-  have w0S : w₀ ∈ S := ovp wzero
-  have wS : w ∈ S := ovp wover
-  have hc : cP w₀ ∈ UnitaryTraceFormula.ovP F p := (UnitarySimilitudeShimura.E.nat_mem_cPl w₀ p).2 wzero
-  have c1 : cP w₀ ≠ w := fun e => ne2 (by rw [← e, UnitaryLift.conjPlace_conjPlace₆])
-  have c2 : cP w₀ ≠ cP w := fun e => ne1 (by have := congrArg cP e; rwa [UnitaryLift.conjPlace_conjPlace₆, UnitaryLift.conjPlace_conjPlace₆] at this)
-  have fr : 0 < Module.finrank ℚ F := Module.finrank_pos
-  have m0 : 1 ≤ m w₀ := Nat.succ_le_of_lt ((Nat.mul_pos kpos fr).trans_le (deep _ wzero ne1 ne2))
-  have m1 : 1 ≤ m (cP w₀) := Nat.succ_le_of_lt ((Nat.mul_pos kpos fr).trans_le (deep _ hc c1 c2))
-  constructor
-  · intro g hg
-    obtain ⟨γ, hγ⟩ := hs ⟨g, hg⟩
-    have eg : g = prq ⟨γ.1, γ.2.2⟩ := by rw [← hπ, hγ]
-    rw [eg, mem_rationalCongruenceSubgroup_iff]
-    intro u hu
-    have hγu := (mem_unitaryLevelSubgroup_iff.1 γ.2.1) u hu
-    by_cases ew : u = w ∨ u = cP w
-    · rw [if_pos ew]
-      have hw := (mem_unitaryLevelSubgroup_iff.1 γ.2.1) w wS
-      rw [jw] at hw
-      have hb := blk_lev iw w prq hp γ.1 γ.2.2 hw
-      rcases ew with rfl | rfl
-      · exact hb.1
-      · exact hb.2
-    · rw [if_neg ew]
-      obtain ⟨ew1, ew2⟩ := not_or.1 ew
-      by_cases e0 : u = w₀
-      · rw [e0] at hγu ⊢; exact (blk w₀ prq hp γ.1 γ.2.2 (isCuspidalType₂.le hγu)).1
-      by_cases e1 : u = cP w₀
-      · rw [e1]
-        have h0 := (mem_unitaryLevelSubgroup_iff.1 γ.2.1) w₀ w0S
-        exact lvl (blk w₀ prq hp γ.1 γ.2.2 (isCuspidalType₂.le h0)).2 exponent_conj_le
-      · rw [level_eq_congruence u hu e0 e1 ew1 ew2] at hγu; exact (blk u prq hp γ.1 γ.2.2 hγu).1
-  · obtain ⟨r₁, hr₁⟩ := isCuspidalType₂.deep
-    refine ⟨fun _ => r₁ + ∑ u ∈ S, m u, fun g hg => ?_⟩
-    have hgS := mem_rationalCongruenceSubgroup_iff.1 hg
-    have hmS : ∀ u ∈ S, m u ≤ r₁ + ∑ u ∈ S, m u := fun u hu =>
-      (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hu).trans (Nat.le_add_left _ _)
-    have gw : localComponentGL w (rationalToAdelicGL₅ F Rank.r g) ∈ iwahoriOrHyperspecialLevel₂ iw Rank.r w := by
-      have := hgS w wS; dsimp only at this; rwa [if_pos (Or.inl rfl)] at this
-    have gcw : localComponentGL (cP w) (rationalToAdelicGL₅ F Rank.r g) ∈ iwahoriOrHyperspecialLevel₂ iw Rank.r (cP w) := by
-      have := hgS _ (spl w wS).2; dsimp only at this; rwa [if_pos (Or.inr rfl)] at this
-    have hK : ∀ u ∈ S, u ≠ w → u ≠ cP w → localComponentGL u (rationalToAdelicGL₅ F Rank.r g) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ u Rank.r (r₁ + ∑ u ∈ S, m u) :=
-      fun u hu a b => by have := hgS u hu; dsimp only at this; rwa [if_neg (not_or.2 ⟨a, b⟩)] at this
-    have hd : UnitaryLift.mH (n := Rank.r) g ∈ unitaryCongruenceSubgroup S J ⊓ siegel F := by
-      refine ⟨mem_unitaryLevelSubgroup_iff.2 fun u hu => ?_, leviEmbedding_mem_siegel g⟩
-      have hcu := (spl u hu).2
-      by_cases ew : u = w
-      · rw [ew, jw]; exact diag_lev iw w g gw gcw
-      by_cases ecw : u = cP w
-      · rw [ecw, level_conjPlace_eq_integral]
-        exact mem_integralGLSubgroup_of_mem_level (leviEmbedding_mem_principalCongruence (cP w) g (mem_level_zero_of_mem_iwahoriOrHyperspecial gcw) (by rw [UnitaryLift.conjPlace_conjPlace₆]; exact mem_level_zero_of_mem_iwahoriOrHyperspecial gw) le_rfl le_rfl)
-      have ecu1 : cP u ≠ w := fun e => ecw (by rw [← e, UnitaryLift.conjPlace_conjPlace₆])
-      have ecu2 : cP u ≠ cP w := fun e => ew (by have := congrArg cP e; rwa [UnitaryLift.conjPlace_conjPlace₆, UnitaryLift.conjPlace_conjPlace₆] at this)
-      have hk := leviEmbedding_mem_principalCongruence u g (hK u hu ew ecw) (hK _ hcu ecu1 ecu2) le_rfl le_rfl
-      by_cases e0 : u = w₀
-      · rw [e0] at hk ⊢; exact (hr₁ _ (lvl hk (Nat.le_add_right _ _))).fst
-      by_cases e1 : u = cP w₀
-      · rw [e1] at hk ⊢; rw [top]; exact mem_integralGLSubgroup_of_mem_level hk
-      · rw [level_eq_congruence u hu e0 e1 ew ecw]; exact lvl hk (hmS u hu)
-    have e : (π ⟨_, hd⟩).1 = g := (hπ _).trans (siegelProjection_leviEmbedding prq hp g)
-    rw [← e]; exact (π _).2
 end WeightedShifting
 end
 end

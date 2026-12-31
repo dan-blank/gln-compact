@@ -82,9 +82,6 @@ theorem eps_nn (K : ℕ) : 0 ≤ ‖(l : Ql l)‖ ^ K := by positivity
 theorem eps_mono {K K' : ℕ} (h : K ≤ K') : ‖(l : Ql l)‖ ^ K' ≤ ‖(l : Ql l)‖ ^ K :=
   pow_le_pow_of_le_one (norm_nonneg _) LocalLiftingRing.norm_l.le h
 
-theorem small_mono {K K' : ℕ} (h : K ≤ K') {A : Matrix (Fin N) (Fin N) (Ql l)} (hA : FramedDeformation.CrystallineBox.Small K' A) :
-    FramedDeformation.CrystallineBox.Small K A := fun s t => (hA s t).trans (eps_mono h)
-
 theorem small_add {K : ℕ} {A B : Matrix (Fin N) (Fin N) (Ql l)} (hA : FramedDeformation.CrystallineBox.Small K A) (hB : FramedDeformation.CrystallineBox.Small K B) :
     FramedDeformation.CrystallineBox.Small K (A + B) := fun s t => by
   rw [Matrix.add_apply]; exact UltrametricLinearApproximation.norm_add_le_of_le₂ (hA s t) (hB s t)
@@ -100,16 +97,6 @@ theorem small_trans {K : ℕ} {A B C : Matrix (Fin N) (Fin N) (Ql l)} (h1 : Fram
     (h2 : FramedDeformation.CrystallineBox.Small K (B - C)) : FramedDeformation.CrystallineBox.Small K (A - C) := by
   have : A - C = (A - B) + (B - C) := by abel
   rw [this]; exact small_add h1 h2
-
-theorem int_of_small {K : ℕ} {A B : Matrix (Fin N) (Fin N) (Ql l)} (hB : EntriesNormLeOne B) (h : FramedDeformation.CrystallineBox.Small K (A - B)) :
-    EntriesNormLeOne A := fun s t => by
-  have : A s t = B s t + (A - B) s t := by rw [Matrix.sub_apply]; ring
-  rw [this]; exact UltrametricLinearApproximation.norm_add_le_of_le₂ (hB s t) ((h s t).trans (eps_le K))
-
-theorem int_mul {A B : Matrix (Fin N) (Fin N) (Ql l)} (hA : EntriesNormLeOne A) (hB : EntriesNormLeOne B) : EntriesNormLeOne (A * B) := fun s t => by
-  rw [Matrix.mul_apply]
-  refine UltrametricLinearApproximation.norm_sum_le_of_forall_le₂ _ zero_le_one fun k => ?_
-  rw [norm_mul]; exact mul_le_one₀ (hA s k) (norm_nonneg _) (hB k t)
 
 theorem small_mul_left {K : ℕ} {A B : Matrix (Fin N) (Fin N) (Ql l)} (hA : EntriesNormLeOne A) (hB : FramedDeformation.CrystallineBox.Small K B) :
     FramedDeformation.CrystallineBox.Small K (A * B) := fun s t => by
@@ -137,15 +124,6 @@ theorem tr_close {K : ℕ} {A B : Matrix (Fin N) (Fin N) (Ql l)} (h : FramedDefo
     ‖A.trace - B.trace‖ ≤ ‖(l : Ql l)‖ ^ K := by
   rw [← Matrix.trace_sub, Matrix.trace]
   exact UltrametricLinearApproximation.norm_sum_le_of_forall_le₂ _ (eps_nn K) fun s => h s s
-
-theorem small_one_sub {K : ℕ} : FramedDeformation.CrystallineBox.Small K ((1 : Matrix (Fin N) (Fin N) (Ql l)) - 1) := fun s t => by
-  rw [sub_self, Matrix.zero_apply, norm_zero]; exact eps_nn K
-
-theorem small_self {K : ℕ} (A : Matrix (Fin N) (Fin N) (Ql l)) : FramedDeformation.CrystallineBox.Small K (A - A) := fun s t => by
-  rw [sub_self, Matrix.zero_apply, norm_zero]; exact eps_nn K
-
-theorem int_one : EntriesNormLeOne (1 : Matrix (Fin N) (Fin N) (Ql l)) := fun s t => by
-  rw [Matrix.one_apply]; split_ifs <;> simp
 
 def NormBallIdeal (l : ℕ) [Fact l.Prime] (K : ℕ) : Ideal (Ol l) where
   carrier := {x | ‖(x : Ql l)‖ ≤ ‖(l : Ql l)‖ ^ K}

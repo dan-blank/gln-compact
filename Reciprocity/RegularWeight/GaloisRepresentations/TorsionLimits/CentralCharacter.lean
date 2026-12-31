@@ -51,11 +51,8 @@ def SatSub : Prop := ForallPointsOver fun l _ E L _ _ q U F Z 𝒢 z' => ∀ (w 
 def CentralValueResiduallyDet : Prop := ForallPointsOver fun l _ E L _ _ q U F Z 𝒢 z' => ∀ (w : ℕ → Pl L) (φ : ℕ → G) (i : ∀ n, F.𝒬₂.I n),
   (∀ n, w n ∈ 𝒢.W n ∧ FrAt (w n) (φ n) ∧ F.ix₂ n (i n) = (w n, Rank.r, true)) →
   ‖(𝒢.χU (fun n => (φ n)⁻¹) : Ql l) ^ (Rank.r * (Rank.r - 1) / 2) * valueAtOperators z' i - (𝒢.ρ fun n => (φ n)⁻¹).val.det‖ < 1
-def IntOOf : Prop := ConeLimitFiniteOverWeightSpace → PointsOverIntegral
 def CenOneOf : Prop := AbstractClassicality → ConcreteClassicalityData → CentralActsByCoefficients → MonomialModuleContinuity → PtsId → SiegelStratumInflation → TowerBaseRingChange → TwLaw → CenOne
 def PrincipalDivisorValueOfInputs : Prop := CentralElementsAction → GlobEx → PointsOverIntegral → CenOne → PrincipalDivisorValue
-def SatSubOf : Prop := BoundaryPointStatements.PointFactorsThroughUltrafilter → SatSub
-def CentralValueResiduallyDetOfInputs : Prop := PigeonholeProduct → PrincipalSplitPrimeExists → RayClassFieldExists → PointsOverIntegral → PrincipalDivisorValue → SatSub → CentralValueResiduallyDet
 def SdFinOf : Prop := PrincipalSplitPrimeExists → RayClassFieldExists → PointsOverIntegral → PrincipalDivisorValue → CentralValueResiduallyDet → SmallDeterminantSupportPoint.BlockProductCloseToFrobeniusDet
 end SatakeSubmultiset
 end Classicality
@@ -244,7 +241,6 @@ def KernelModuleIsInduced : Prop := T.LevelIsInducedModule → T.ForallBoundedGa
         (UnitaryTraceFormula.tk y.1.1 (2 * Rank.r) y.2)) (PolynomialHeckeRing.c F n (F.iU n y))) ∧
       (∀ x, AutomorphicCohomology.OpV (Λ := OE E) D.LocalWeightRep 𝓜 ev (F.pv F.v₀) (scQ (coeffDiscriminantScalar c c' x) (z x)) (PolynomialHeckeRing.x F n x)) ∧
       ∀ a a' (x : 𝓜.V), F.twistedPlaceIndex n a = F.twistedPlaceIndex n a' → PolynomialHeckeRing.c F n (MvPolynomial.X a - MvPolynomial.X a') • x = 0
-def LevNOf : Prop := KernelsCommute → KernelModuleExists → InteriorClassKillingTransfer → KernelModuleIsInduced → SingleLevelBound
 end InteriorCohomologyKernel
 end Classicality
 end
@@ -320,9 +316,6 @@ section
 namespace Classicality
 theorem genVOf_holds (hV : GenericElementValue.GenVal) : T.GenVOf :=
   BoundaryPointStatements.genVOf_of_primeMemFrameIdeal PrimeInIdeal.primeMemFrameIdeal_holds (GenericElementNonvanishing₂.genNz (GenericElementValue.genNzA hV))
-theorem bdZOf_holds (hK : T.BdAnn → BoundaryPointStatements.BdKill)
-    (hP : WeightedShifting.ProperFaceAnnihilatorPoints → T.IntPt → T.FinitenessAndCompactness → T.MonomialModuleCompactness → T.MonomialModuleProperties → BoundaryPointStatements.BdPt) : T.BdZOf :=
-  BoundaryPointStatements.bdZ_of hK hP
 end Classicality
 end
 section

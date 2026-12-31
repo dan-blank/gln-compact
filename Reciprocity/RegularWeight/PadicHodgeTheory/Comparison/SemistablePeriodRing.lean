@@ -312,10 +312,6 @@ theorem bergerUp : GlobalPotSemistableOfBerger := fun b p _ n F μ ρ hF h => by
     rw [← res_conj hγ]; exact hg
   · simp only [pullbackToLocalGalois, res_conj hγ, one_mul, inv_one, mul_one]
 
-theorem hPartS (b : BergerDeRhamPotSemistable) : GeometricSummands .pst := fun p _ n F I _ d μ ρ σ hF hs h => by
-  obtain ⟨ν, hν⟩ := hPartD p n F I d μ ρ σ hF hs
-    ⟨h.rep, h.unr, fun P h1 h2 => ⟨trivial, (h.loc P h1 h2).2⟩, h.card⟩
-  exact ⟨ν, fun i => bergerUp b p _ F _ _ hF (hν i)⟩
 end RegularReciprocity
 end
 end

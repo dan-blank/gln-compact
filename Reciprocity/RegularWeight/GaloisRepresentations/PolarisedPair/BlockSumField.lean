@@ -432,11 +432,6 @@ theorem iter_add (X : Matrix ι ι F) (n : ℕ) (f g : MvPolynomial (ι × ι) F
     (rightDirectionalDeriv X)^[n] (f + g) = (rightDirectionalDeriv X)^[n] f + (rightDirectionalDeriv X)^[n] g := by
   rw [iter_eq, iter_eq, iter_eq, map_add]
 
-theorem iter_after (X : Matrix ι ι F) (f : MvPolynomial (ι × ι) F) (a : ℕ) (h : (rightDirectionalDeriv X)^[a] f = 0)
-    (b : ℕ) (hb : a ≤ b) : (rightDirectionalDeriv X)^[b] f = 0 := by
-  obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le hb
-  rw [add_comm, Function.iterate_add_apply, h, iter_zero]
-
 theorem der_C (X : Matrix ι ι F) (c : F) : rightDirectionalDeriv X (C c) = 0 := by
   simp [rightDirectionalDeriv]
 

@@ -76,11 +76,6 @@ def Grz {κ : Type} (f : G → Matrix κ κ F) (g : G) (c : ℝ) : Prop :=
 
 variable {io}
 
-theorem zpowGrowth_congr {κ : Type} {f f' : G → Matrix κ κ F} {g : G} {c : ℝ} (h : Grz io f g c)
-    (e : ∀ k : ℤ, f (g ^ k) = f' (g ^ k)) : Grz io f' g c := fun ε hε => by
-  obtain ⟨C, C0, hC⟩ := h ε hε
-  exact ⟨C, C0, fun k i j => e k ▸ hC k i j⟩
-
 theorem zpowGrowth_kronecker {κ κ' : Type} {f : G → Matrix κ κ F} {f' : G → Matrix κ' κ' F} {g : G} {c c' : ℝ}
     (hc : 0 < c) (hc' : 0 < c') (h : Grz io f g c) (h' : Grz io f' g c') :
     Grz io (fun x => kroneckerMap (· * ·) (f x) (f' x)) g (c * c') := fun ε hε => by

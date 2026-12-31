@@ -632,8 +632,6 @@ theorem CongruentModSmul.add {x y x' y' : M} (h : CongruentModSmul π x y) (h' :
 theorem congruentModSmul_iff_sub_zero {x y : M} : CongruentModSmul π x y ↔ CongruentModSmul π (x - y) 0 := by
   simp only [CongruentModSmul, sub_zero]
 
-theorem congruentModSmul_smul_zero (z : M) : CongruentModSmul π (π • z) 0 := ⟨z, by simp⟩
-
 theorem isNilpotent_of_cg (hπ : IsNilpotent π) (T : Module.End A M) (hT : ∀ x, CongruentModSmul π (T x) 0) :
     IsNilpotent T := by
   obtain ⟨n, hn⟩ := hπ
@@ -661,13 +659,6 @@ end cong
 
 section mat
 variable {m : ℕ} {π : A}
-
-theorem entrywiseCongruent_of_congruentModSmul {X Y : Matrix (Fin m) (Fin m) A} (h : CongruentModSmul π X Y) : WeightedShifting.MCg π X Y := by
-  obtain ⟨z, hz⟩ := h
-  intro i j
-  refine ⟨z i j, ?_⟩
-  have := congrFun (congrFun hz i) j
-  simpa using this
 
 theorem congruentModSmul_of_entrywiseCongruent {X Y : Matrix (Fin m) (Fin m) A} (h : WeightedShifting.MCg π X Y) : CongruentModSmul π X Y := by
   refine ⟨Matrix.of fun i j => Classical.choose (h i j), ?_⟩
@@ -1439,7 +1430,6 @@ end
 section
 set_option linter.unusedVariables false
 namespace WeightedShifting
-theorem cycEx_main : CycEx := cycEx_holds
 theorem liftingTheExponentResidueCard_main : LiftingTheExponentResidueCard := liftingTheExponentResidueCard_holds
 theorem finOne_final : FinOne := finOne_of galoisClosureOfFinitePoints_holds frobAp_holds frobeniusPowerNormPolynomial_holds
 theorem sepLim_final : SepLim :=
@@ -1450,27 +1440,17 @@ theorem lGp_final : LGp := lGp_of glue_holds galTOf_holds frobAp_holds finOne_fi
 theorem lGb_final : LGb := lGb_of frobAp_holds finOne_final
 theorem lGq_final : LGq := AutomorphicCohomology.lGq_holds (AutomorphicCohomology.cyclotomicTwistDirectSum_holds galoisClosureOfFinitePoints_holds frobAp_holds) newtonPowerSumsCharpolyWithLoss_holds
 theorem pairRes_final : PairRes := pairRes_holds
-theorem pairSep_final : PairSep := pairSep_holds
 theorem trEq_final : TrEq := trEq_of frobAp_holds cycEx_holds
 theorem faceLevi_final (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : FaceLevi :=
   faceLevi_of SatakeDivisibilityStatements.divSat_holds FramedDeformation.PlacesOverSplitPrime.placesOverSplitPrimeInCM_main (tGn_van hV) parKillG_main twK_main actG_holds
 structure BlockDecompositionHypothesis : Prop where
   blkOf : BlkOf
-theorem lGp_main (h : BlockDecompositionHypothesis) : LGp := lGp_final
-theorem lGb_main (h : BlockDecompositionHypothesis) : LGb := lGb_final
-theorem lGq_main (h : BlockDecompositionHypothesis) : LGq := lGq_final
-theorem pairRes_main (h : BlockDecompositionHypothesis) : PairRes := pairRes_final
-theorem pairSep_main (h : BlockDecompositionHypothesis) : PairSep := pairSep_final
-theorem trEq_main (h : BlockDecompositionHypothesis) : TrEq := trEq_final
-theorem finOne_main (h : BlockDecompositionHypothesis) : FinOne := finOne_final
 theorem leviLim_main (h : BlockDecompositionHypothesis) : LeviLim :=
   leviLim_of (limTrOf_holds leviSatakeLyingOver_holds h.blkOf) frobAp_holds cycEx_holds taylorZ_holds ultraO_holds div_holds multisetEqOfPowerSumsEq_holds
-theorem faceLevi_van (h : BlockDecompositionHypothesis) (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : FaceLevi := faceLevi_final hV
 theorem bdEx_van (h : BlockDecompositionHypothesis) (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : BdEx :=
   bdEx_of (faceLevi_final hV) (bdF_of IntegralDuality.gramDim frobAp_holds cycEx_holds ultraO_holds (leviLim_main h))
 theorem symmetricBoundaryPoint_of_vanishing (h : BlockDecompositionHypothesis) (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : SymmetricBoundaryPoint :=
   bdPtS_of (trLim_holds core_holds) frobAp_holds cycEx_holds IntegralDuality.losUniformVanishing_holds traceEqOfEqOffCharacterKernel_holds (leviLim_main h) (faceLevi_final hV)
 theorem blockDecompositionHypothesis_holds : BlockDecompositionHypothesis := ⟨IntegralDuality.blkOfOf frobAp_holds IntegralDuality.losUniformVanishing_holds galoisValueApproximation_holds⟩
-theorem leviLim_final : LeviLim := leviLim_main blockDecompositionHypothesis_holds
 end WeightedShifting
 end

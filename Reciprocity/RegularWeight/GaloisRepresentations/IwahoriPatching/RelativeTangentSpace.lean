@@ -268,12 +268,6 @@ theorem rep_one {A : Type} [CommRing A] {H : Subgroup G} {ρ : Rep m A} (h : IsH
   rw [mul_one] at this
   simpa using this
 
-theorem rep_inv {A : Type} [CommRing A] {H : Subgroup G} {ρ : Rep m A} (h : IsHom H ρ) {g : G}
-    (hg : g ∈ H) : (ρ g⁻¹).val * (ρ g).val = 1 ∧ (ρ g).val * (ρ g⁻¹).val = 1 := by
-  constructor
-  · rw [← Units.val_mul, ← h g⁻¹ (H.inv_mem hg) g hg, inv_mul_cancel, rep_one h, Units.val_one]
-  · rw [← Units.val_mul, ← h g hg g⁻¹ (H.inv_mem hg), mul_inv_cancel, rep_one h, Units.val_one]
-
 def FirstBlockBaseChange {Rv R : CompleteNoetherianLocalAlgebra E} (ρ : Rep m Rv.R) (f : Rv.R →ₐ[OE E] R.R) (g : G) : Matrix (Fin m) (Fin m) R.R :=
   (ρ g).val.map f
 

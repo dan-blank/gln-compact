@@ -157,10 +157,6 @@ theorem zeros_eq_xi : zeros = criticalZeros xi :=
 
 instance sFinite_zeros : SFinite zeros := zeros_eq_xi ▸ isOrderOne_xi.sFinite
 
-theorem ae_riemannZeta_eq_zero : ∀ᵐ t : ℝ ∂zeros, riemannZeta (1 / 2 + t * I) = 0 := by
-  filter_upwards [zeros_eq_xi ▸ isOrderOne_xi.ae_mem_ordinates] with t (ht : _ = _)
-  rw [riemannZeta_eq_xi_mul (by norm_num), ht, zero_mul]
-
 end Zeta
 
 theorem integrable_zeros {a : ℝ} (ha : 1 < a) : Integrable (fun t : ℝ => (1 + |t|) ^ (-a)) zeros :=

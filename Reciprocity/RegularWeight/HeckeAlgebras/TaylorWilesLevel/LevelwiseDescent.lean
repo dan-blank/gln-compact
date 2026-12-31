@@ -66,9 +66,6 @@ def bar : X ⧸ (K • ⊤ : Submodule A X) →+ X' ⧸ (K' • ⊤ : Submodule 
       show Submodule.Quotient.mk (u v) = (0 : X' ⧸ (K' • ⊤ : Submodule A' X'))
       exact (Submodule.Quotient.mk_eq_zero _).2 (u_mem f u hu hK v hv)
 theorem bar_mk (v : X) : bar f u hu hK (Submodule.Quotient.mk v) = Submodule.Quotient.mk (u v) := rfl
-theorem bar_smul (a : A) (y : X ⧸ (K • ⊤ : Submodule A X)) : bar f u hu hK (a • y) = f a • bar f u hu hK y := by
-  induction y using Submodule.Quotient.induction_on with
-  | H v => rw [← Submodule.Quotient.mk_smul, bar_mk, bar_mk, hu, Submodule.Quotient.mk_smul]
 theorem bar_bij (hb : Function.Bijective u) (h0 : (K' • ⊤ : Submodule A' X') = ⊥) : Function.Bijective (bar f u hu hK) := by
   refine ⟨fun y y' hy => ?_, fun y' => ?_⟩
   · induction y using Submodule.Quotient.induction_on with
@@ -229,9 +226,6 @@ theorem g_add {r s : 𝒬.R J n} (hr : G hC hC' n θ ρ' r) (hs : G hC hC' n θ 
 theorem g_mul {r s : 𝒬.R J n} (hr : G hC hC' n θ ρ' r) (hs : G hC hC' n θ ρ' s) : G hC hC' n θ ρ' (r * s) := fun x => by
   rw [mul_smul, hr, hs, map_mul, mul_smul]
 theorem g_one : G hC hC' n θ ρ' 1 := fun x => by rw [one_smul, map_one, one_smul]
-theorem g_zero : G hC hC' n θ ρ' 0 := fun x => by rw [zero_smul, map_zero, map_zero, zero_smul]
-theorem g_neg {r : 𝒬.R J n} (hr : G hC hC' n θ ρ' r) : G hC hC' n θ ρ' (-r) := fun x => by
-  rw [neg_smul, map_neg, hr, map_neg, neg_smul]
 theorem g_inv (v : (𝒬.R J n)ˣ) (hv : G hC hC' n θ ρ' v.val) : G hC hC' n θ ρ' (v⁻¹).val := fun x => by
   have h1 := hv ((v⁻¹).val • x)
   rw [← mul_smul, v.mul_inv, one_smul] at h1

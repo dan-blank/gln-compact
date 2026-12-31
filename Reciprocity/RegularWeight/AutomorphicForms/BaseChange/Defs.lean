@@ -67,8 +67,6 @@ def toI (A : W0.I k) : AutomorphicTensorProduct.Isob k := A.map toF
 def ofF (π : AutomorphicTensorProduct.CF k) (u : π.f.Unitary) : W0.C k := ⟨inferInstance, ⟨π.1, π.2, u⟩⟩
 abbrev pl (k : Fld) [NumberField k] (P : Ideal Zb) (hP : P.IsMaximal) : AutomorphicTensorProduct.Pl k := (WeilDeligneTheory.ptP k inferInstance P hP).v
 theorem place_asIdeal_eq_under (P : Ideal Zb) (hP : P.IsMaximal) : (pl k P hP).asIdeal = P.under (𝓞 k) := rfl
-theorem toF_f (π : W0.C k) : (toF π).f = π.π.1.2 := rfl
-theorem toF_rank (π : W0.C k) : (toF π).rk = W0.rk π := rfl
 theorem toF_ofF (π : AutomorphicTensorProduct.CF k) (u : π.f.Unitary) : toF (ofF π u) = π := rfl
 theorem toF_injective : Function.Injective (toF (k := k)) := by
   rintro ⟨f, ⟨a, ha⟩⟩ ⟨g, ⟨b, hb⟩⟩ e
@@ -77,7 +75,6 @@ theorem toF_injective : Function.Injective (toF (k := k)) := by
   rfl
 theorem toF_unitary (π : W0.C k) : (toF π).f.Unitary := π.π.2.2
 theorem toI_injective : Function.Injective (toI (k := k)) := Multiset.map_injective toF_injective
-theorem toI_add (A B : W0.I k) : toI (A + B) = toI A + toI B := Multiset.map_add _ _ _
 theorem toI_singleton (π : W0.C k) : toI {π} = {toF π} := Multiset.map_singleton _ _
 theorem toI_unitary (A : W0.I k) : AutomorphicTensorProduct.Unit (toI A) := by
   intro π m
@@ -92,9 +89,6 @@ theorem sat_eq (π : W0.C k) (P : Ideal Zb) (hP : P.IsMaximal) :
     W0.sat π P = AutomorphicTensorProduct.sat ((toF π).f.loc (pl k P hP)) := by
   show (if hP : P.IsMaximal then _ else 0) = _
   rw [dif_pos hP]; rfl
-theorem sat_of_not (π : W0.C k) (P : Ideal Zb) (hP : ¬ P.IsMaximal) : W0.sat π P = 0 := by
-  show (if hP : P.IsMaximal then _ else 0) = _
-  rw [dif_neg hP]
 theorem sph_iff (π : W0.C k) (P : Ideal Zb) (hP : P.IsMaximal) :
     W0.sph π P ↔ ((toF π).f.loc (pl k P hP)).Sph :=
   ⟨fun ⟨_, h⟩ => h, fun h => ⟨hP, h⟩⟩
@@ -102,8 +96,6 @@ theorem inf_eq (π : W0.C k) (j : Qb →+* ℂ) : W0.inf π j = (toF π).f.inf (
 theorem satake_eq_satake_toI (A : W0.I k) (P : Ideal Zb) (hP : P.IsMaximal) : satI A P = AutomorphicTensorProduct.satI (toI A) (pl k P hP) := by
   rw [satI, AutomorphicTensorProduct.satI, toI, Multiset.bind_map]
   exact Multiset.bind_congr fun π _ => sat_eq π P hP
-theorem satake_of_not_isMaximal (A : W0.I k) (P : Ideal Zb) (hP : ¬ P.IsMaximal) : satI A P = 0 := by
-  rw [satI]; simp [sat_of_not _ _ hP]
 theorem spherical_iff_spherical_toI (A : W0.I k) (P : Ideal Zb) (hP : P.IsMaximal) : isobaricSpherical A P ↔ AutomorphicTensorProduct.SphI (toI A) (pl k P hP) := by
   rw [isobaricSpherical, AutomorphicTensorProduct.SphI, toI]; simp only [Multiset.forall_mem_map_iff]
   exact forall₂_congr fun π _ => sph_iff π P hP
@@ -152,12 +144,6 @@ theorem isTen_iff (A A' T : W0.I k) : IsSatakeTensor₂ A A' T ↔ AutomorphicTe
     exact cof_of e fun P hP e => by rw [← satake_eq_satake_toI, ← satake_eq_satake_toI, ← satake_eq_satake_toI, e]; rfl
   · intro e
     exact almostEvery_of_eventually_cofinite e fun P hP e => by rw [satake_eq_satake_toI _ _ hP, satake_eq_satake_toI _ _ hP, satake_eq_satake_toI _ _ hP, e]; rfl
-theorem isSatakeDual_iff (A A' : W0.I k) : IsSatakeDual A A' ↔ ∀ᶠ v in cofinite, AutomorphicTensorProduct.satI (toI A') v = (AutomorphicTensorProduct.satI (toI A) v).map (·⁻¹) := by
-  constructor
-  · intro e
-    exact cof_of e fun P hP e => by rw [← satake_eq_satake_toI, ← satake_eq_satake_toI, e]
-  · intro e
-    exact almostEvery_of_eventually_cofinite e fun P hP e => by rw [satake_eq_satake_toI _ _ hP, satake_eq_satake_toI _ _ hP, e]
 theorem tempered_iff_temperedAE_toI (I : AutomorphicTensorProduct.In) (A : W0.I k) : IsTemperedAlmostEverywhere₂ A ↔ CMBaseChange.IsTemperedAlmostEverywhere₃ (toI A) := by
   constructor
   · intro e

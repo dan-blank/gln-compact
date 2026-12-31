@@ -53,33 +53,6 @@ theorem not_mem_range_closedPoint_of_generic (A : IntegralModel₂ O K) (hm : ma
     rw [hr0, ← RingHom.ker_eq_comap_bot, ker_residue]
   exact hm (h2.symm.trans h1)
 
-theorem spec_fib (A : IntegralModel₂ O K) (n : ℕ) (hm : maximalIdeal O ≠ ⊥) {V : SmallScheme₂} [IsAffine V] (v : V ⟶ A.M)
-    [IsOpenImmersion v] [SmoothOfRelativeDimension n (v ≫ A.f)] :
-    ∃ (Vs : SmallScheme₂) (_ : IsQuasiCompactSeparated Vs) (g : Vs ⟶ Sp (ResidueField O)) (_ : SmoothOfRelativeDimension n g) (i : Vs ⟶ V)
-      (_ : IsClosedImmersion i), i ≫ v ≫ A.f = g ≫ specMapOfRingHom₂ (residue O) ∧ Set.range i.base = v.base ⁻¹' A.sp := by
-  haveI : IsClosedImmersion (specMapOfRingHom₂ (residue O)) :=
-    IsClosedImmersion.spec_of_surjective _ (residue_surjective (R := O))
-  haveI : SmoothOfRelativeDimension n (pullback.snd (v ≫ A.f) (specMapOfRingHom₂ (residue O))) :=
-    haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := n)
-    MorphismProperty.of_isPullback (P := @SmoothOfRelativeDimension n) (IsPullback.of_hasPullback _ _) inferInstance
-  haveI : IsAffine (pullback (v ≫ A.f) (specMapOfRingHom₂ (residue O))) :=
-    isAffine_of_isAffineHom (pullback.fst (v ≫ A.f) (specMapOfRingHom₂ (residue O)))
-  refine ⟨pullback (v ≫ A.f) (specMapOfRingHom₂ (residue O)), ⟨inferInstance, inferInstance⟩, pullback.snd _ _, inferInstance,
-    pullback.fst _ _, inferInstance, pullback.condition, ?_⟩
-  rw [Scheme.Pullback.range_fst]
-  ext p
-  simp only [Set.mem_preimage]
-  constructor
-  · intro h hg
-    exact not_mem_range_closedPoint_of_generic A hm (v p) hg (by rwa [Scheme.Hom.comp_apply] at h)
-  · intro h
-    have hc : v p ∈ Set.range A.g ∪ Set.range (pullback.fst A.f (specMapOfRingHom₂ (residue O))) := by
-      rw [ModelNoetherianSpace.cover A]; exact Set.mem_univ _
-    rcases hc with hc | ⟨w, hw⟩
-    · exact (h hc).elim
-    · refine ⟨pullback.snd A.f (specMapOfRingHom₂ (residue O)) w, ?_⟩
-      rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply, hw, Scheme.Hom.comp_apply]
-
 end AffineOpenSpecialFibre
 end NearbyCycles
 end

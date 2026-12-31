@@ -301,10 +301,6 @@ theorem add_memLattice {r : ℤ} {x y : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F
 theorem neg_memLattice {r : ℤ} {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x) :
     InP w n r (-x) := fun a b m h => by rw [Matrix.neg_apply, Valuation.map_neg]; exact hx a b m h
 
-theorem sub_memLattice {r : ℤ} {x y : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x)
-    (hy : InP w n r y) : InP w n r (x - y) := by
-  rw [sub_eq_add_neg]; exact add_memLattice w hx (neg_memLattice w hy)
-
 theorem memLattice_of_le {r s : ℤ} {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x) (h : s ≤ r) :
     InP w n s x := fun a b m hm => hx a b m (by linarith)
 
@@ -626,9 +622,6 @@ section
 open scoped Matrix
 noncomputable section
 namespace AutomorphicCohomology
-def HighestWeightUniqueness : Prop := ∀ (N d d' : ℕ) (a : Fin N → ℤ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (ξ' : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d' ℂ),
-  DefiniteUnitaryGroup.IsHighestWeightRep a ξ → DefiniteUnitaryGroup.IsHighestWeightRep a ξ' → ∃ (P : Matrix (Fin d') (Fin d) ℂ) (P' : Matrix (Fin d) (Fin d') ℂ), P * P' = 1 ∧ P' * P = 1 ∧
-    ∀ g, P * ξ g = ξ' g * P
 def tens {R : Type} [CommRing R] {N : ℕ} (m : ℕ) (g : Matrix (Fin N) (Fin N) R) : Matrix (Fin m → Fin N) (Fin m → Fin N) R :=
   fun p q => ∏ t, g (p t) (q t)
 def HighestWeightTensorSummand : Prop := ∀ (N d m : ℕ) (a : Fin N → ℤ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ), DefiniteUnitaryGroup.IsHighestWeightRep a ξ → Antitone a → (∀ i, 0 ≤ a i) →

@@ -40,15 +40,6 @@ theorem archTerm_translate (a : ℝ) (D : ℝ → ℝ) (u : ℝ) :
     ring_nf
   simp only [archTerm_eq, this, translate_apply, ← mul_assoc, ← exp_add, add_sub_cancel]
 
-theorem archTerm_reflect (D : ℝ → ℝ) (u : ℝ) : archTerm (reflect D) u = exp u * archTerm D (-u) := by
-  have (t : ℝ) : archKernel (reflect D) u t = exp (-u) * archKernel D (-u) t := by
-    rw [archKernel, archKernel, ← mul_div_assoc]
-    congr 1
-    simp only [reflect, neg_add', show -(u - t) = -u + t by ring, exp_add, exp_sub, exp_neg]
-    field
-  simp only [archTerm_eq, this, integral_const_mul, reflect]
-  ring
-
 theorem integrableOn_div_one_sub_exp {N : ℝ → ℝ} (hN : IntegrableOn N (Ioi 0)) (h : N =O[𝓝 0] fun t => t) :
     IntegrableOn (fun t => N t / (1 - exp (-2 * t))) (Ioi 0) := by
   obtain ⟨K, hK, h⟩ := h.exists_pos
@@ -144,11 +135,6 @@ theorem archTerm_add_le (hA : Regular A) (hB : Regular B) (hA0 : 0 ≤ A) (hB0 :
   have : 0 ≤ B v := hB0 v
   rw [Pi.add_apply, abs_of_nonneg (by positivity), mul_add]
   gcongr <;> simp
-
-theorem archTerm_le_of_above (hB : Regular B) (h0 : 0 ≤ B) (h : ∀ v, v < u + log 2 → B v = 0) :
-    archTerm B u ≤ 2 * exp u * deg B := by
-  simpa [mul_assoc] using archTerm_add_le (u := u) .zero hB le_rfl h0 fun v hv => by
-    simpa using h v (by linarith [(abs_lt.1 hv).2])
 
 theorem archTerm_le_of_below (hB : Regular B) (h0 : 0 ≤ B) (h : ∀ v, u - log 2 < v → B v = 0) :
     archTerm B u ≤ 2 * wt B := by
@@ -275,9 +261,6 @@ theorem Regular.integrable_archKernel (hD : Regular D) :
         rw [← exp_add]
         ring_nf
 
-theorem Regular.ae_integrableOn_archKernel (hD : Regular D) : ∀ᵐ u, IntegrableOn (archKernel D u) (Ioi 0) :=
-  hD.integrable_archKernel.prod_right_ae.mono fun u h => (integrable_const_mul_iff (exp_ne_zero (u / 2)).isUnit _).1 h
-
 theorem integrable_archKernel_mul (hD : Regular D) (hE : Regular E) :
     Integrable (Function.uncurry fun u t => exp u * E u * archKernel D u t) (volume.prod (volume.restrict (Ioi 0))) := by
   have := hE.measurable
@@ -318,11 +301,6 @@ theorem integral_mul_archKernel (hD : Regular D) (hE : Regular E) (t : ℝ) : �
   rw [archKernel, sub_add_cancel, exp_sub, exp_neg]
   ring
 
-theorem integrableOn_archForm (hD : Regular D) (hE : Regular E) : IntegrableOn (fun t =>
-    ((∫ u, exp u * (D (u + t) * E u)) + (∫ u, exp u * (E (u + t) * D u)) - 2 * exp (-t) * ∫ u, exp u * (D u * E u)) /
-      (1 - exp (-2 * t))) (Ioi 0) :=
-  (integrable_archKernel_mul hD hE).integral_prod_right.congr (.of_forall (integral_mul_archKernel hD hE))
-
 theorem archForm_eq (hD : Regular D) (hE : Regular E) :
     archForm D E = archConst * (∫ u, exp u * (D u * E u)) + ∫ t in Ioi 0,
       ((∫ u, exp u * (D (u + t) * E u)) + (∫ u, exp u * (E (u + t) * D u)) - 2 * exp (-t) * ∫ u, exp u * (D u * E u)) /
@@ -337,23 +315,11 @@ theorem archForm_comm (hD : Regular D) (hE : Regular E) : archForm D E = archFor
   congr with t
   ring
 
-theorem archForm_add_right (hA : Regular A) (hD : Regular D) (hE : Regular E) :
-    archForm A (D + E) = archForm A D + archForm A E := by
-  simp only [archForm, Pi.add_apply, mul_add]
-  exact integral_add (integrable_archTerm_mul hA hD) (integrable_archTerm_mul hA hE)
-
-theorem archForm_add_left (hD : Regular D) (hE : Regular E) (hA : Regular A) :
-    archForm (D + E) A = archForm D A + archForm E A := by
-  rw [archForm_comm (hD.add hE) hA, archForm_add_right hA hD hE, archForm_comm hA hD, archForm_comm hA hE]
-
 @[simp] theorem archForm_smul_left (c : ℝ) (D E : ℝ → ℝ) : archForm (c • D) E = c * archForm D E := by
   simp only [archForm, archTerm_smul, mul_assoc, integral_const_mul]
 
 @[simp] theorem archForm_smul_right (c : ℝ) (D E : ℝ → ℝ) : archForm D (c • E) = c * archForm D E := by
   simp only [archForm, Pi.smul_apply, smul_eq_mul, mul_left_comm _ c, integral_const_mul]
-
-theorem archForm_nonneg (hA : 0 ≤ A) (hB : 0 ≤ B) (h : ∀ u, A u = 0 ∨ B u = 0) : 0 ≤ archForm A B :=
-  integral_nonneg fun u => (h u).elim (fun h => mul_nonneg (archTerm_nonneg hA h) (hB u)) fun h => by simp [h]
 
 theorem archForm_le (hA : Regular A) (hB : Regular B) (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) {c : ℝ}
     (hAc : ∀ v, c < v → A v = 0) (hBc : ∀ v, v < c + log 2 → B v = 0) : archForm A B ≤ 2 * wt A * deg B := by

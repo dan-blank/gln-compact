@@ -29,19 +29,6 @@ theorem powerSeriesTensorEquiv_smul (Q : PowerSeries R) (z : PowerSeries R ⊗[R
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [Pi.add_apply, smul_add]
 
-theorem powerSeriesTensorEquiv_C_smul (c : R) (z : PowerSeries R ⊗[R] N) (m : ℕ) :
-    psE R N (PowerSeries.C c • z) m = c • psE R N z m := by
-  rw [powerSeriesTensorEquiv_smul, Finset.sum_eq_single (0, m)]
-  · simp
-  · intro p hp hne
-    have h1 : p.1 ≠ 0 := by
-      intro h0
-      apply hne
-      have := Finset.mem_antidiagonal.mp hp
-      ext <;> simp_all
-    simp [PowerSeries.coeff_C, h1]
-  · intro h
-    exact absurd (Finset.mem_antidiagonal.mpr (by simp)) h
 end
 
 end ScaledCohomologyLattices

@@ -64,8 +64,6 @@ def cls (hE : E = C ⋙ idealQuotientRepFunctor I) (X : ModuleCat.{0} A) (x : (C
   cast (by rw [hE]; rfl) (Submodule.Quotient.mk x : (C.obj X).V ⧸ (I • ⊤ : Submodule R (C.obj X).V))
 theorem cls_surj (hE : E = C ⋙ idealQuotientRepFunctor I) (X : ModuleCat.{0} A) (y : (E.obj X).V) : ∃ x, cls hE X x = y := by
   subst hE; exact Submodule.Quotient.mk_surjective _ y
-theorem cls_add (hE : E = C ⋙ idealQuotientRepFunctor I) (X : ModuleCat.{0} A) (x y : (C.obj X).V) : cls hE X (x + y) = cls hE X x + cls hE X y := by
-  subst hE; rfl
 theorem cls_smul (hE : E = C ⋙ idealQuotientRepFunctor I) (X : ModuleCat.{0} A) (r : R) (x : (C.obj X).V) : cls hE X (r • x) = r • cls hE X x := by
   subst hE; rfl
 theorem cls_rho (hE : E = C ⋙ idealQuotientRepFunctor I) (X : ModuleCat.{0} A) (γ : Γ) (x : (C.obj X).V) :

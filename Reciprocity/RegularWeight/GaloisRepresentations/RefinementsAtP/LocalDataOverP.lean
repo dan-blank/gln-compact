@@ -480,7 +480,6 @@ theorem limF : T.CrystallineFrobeniusFlagLimit p :=
 theorem limFm : T.PartialFlagLimitUpTo p :=
   SemistableCompatibility.limFm_of (perT p) SemistableCompatibility.fStr_holds SemistableCompatibility.flagAm_holds SemistableCompatibility.eig_holds SemistableCompatibility.filB_holds (PhiModuleTheory.X.mono p) (A.weilDeligneLaws_holds p)
 theorem theta : T.Theta p := SemistableCompatibility.theta_holds
-theorem identL : T.IdentL p := SemistableCompatibility.identL_of (A.weilDeligneLaws_holds p) (A.lawN p)
 theorem identLm : T.IdentLm p := SemistableCompatibility.identLm_of (A.weilDeligneLaws_holds p) (A.lawN p)
 theorem idFin : T.IdFin p :=
   SemistableCompatibility.idFin_of (limFm p) (identLm p) (PeriodModule.etaLim p (EichlerShimuraIwahori.laws_holds p) (EichlerShimuraIwahori.slope1T p)) (A.weilDeligneLaws_holds p) (A.lawN p)
@@ -492,8 +491,6 @@ section
 namespace SemistableCompatibility.BlockE
 theorem localGlobalIwahoriDefinite_holds : T.LocalGlobalIwahoriDefinite := SemistableCompatibility.localGlobalIwahoriDefinite_of_limF_theta NonPolarizableAndCovers.weightInterpolation_holds NonPolarizableAndCovers.sphericalPointProperty_holds NonPolarizableAndCovers.geometricDefinite_holds NonPolarizableAndCovers.largeGapsForceSphericity_holds₂ NonPolarizableAndCovers.iwLoc NonPolarizableAndCovers.glue EichlerShimuraIwahori.rDw
   fun p _ => ⟨PhiModuleTheory.T.pLim p, EichlerShimuraIwahori.cpT p, EichlerShimuraIwahori.laws_holds p, EichlerShimuraIwahori.slope1T p, limF p, theta p⟩
-theorem autS : T.AutS := SemistableCompatibility.automorphy_semistable_of_tower NonPolarizableAndCovers.towS NonPolarizableAndCovers.cuspFormPointExists_holds localGlobalIwahoriDefinite_holds NonPolarizableAndCovers.iwLoc
 theorem autB : T.IwahoriCuspFormGaloisRep := SemistableCompatibility.autB_of_localGlobalIwahoriDefinite NonPolarizableAndCovers.cuspFormPointExists_holds localGlobalIwahoriDefinite_holds
-theorem matchB : T.MatchB := SemistableCompatibility.matchB_of NonPolarizableAndCovers.cuspFormPointExists_holds NonPolarizableAndCovers.iwLoc localGlobalIwahoriDefinite_holds
 end SemistableCompatibility.BlockE
 end

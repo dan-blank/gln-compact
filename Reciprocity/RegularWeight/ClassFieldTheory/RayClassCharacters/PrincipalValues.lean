@@ -121,19 +121,6 @@ noncomputable section
 namespace Classicality
 namespace PrincipalValueAssembly
 open T UnitTorsionStatements SatakeSubmultiset CentralUnitDefs CentralUnitOperatorDefs PrincipalValueDefs ResidualValueCongruences
-section
-variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
-  {F : UnitaryHeckeFrame l E L q U}
-theorem vW_map_mul (z' : ConePolynomialRing F →+* Ql l) (x y : ∀ n, F.𝒬₂.WeylInvariantLevelRing F.I n) :
-    vW z' (fun n => x n * y n) = vW z' x * vW z' y := by
-  unfold vW
-  rw [← map_mul]
-  exact congrArg z' (funext fun n => by simp only [Pi.mul_apply, map_mul])
-theorem vW_map_one (z' : ConePolynomialRing F →+* Ql l) : vW z' (fun n => (1 : F.𝒬₂.WeylInvariantLevelRing F.I n)) = 1 := by
-  unfold vW
-  rw [← map_one z']
-  exact congrArg z' (funext fun n => by simp only [Pi.one_apply, map_one])
-end
 set_option maxHeartbeats 1000000 in
 theorem principalDivisorValue_of (hD : Deep) (hO : OpZ) (hP : ProdOneAddPowCongrOne) (hE : EsymmTopEqBlockProd) (hI : PointsOverIntegral) (hC : CenOne) : PrincipalDivisorValue := by
   intro _ l _ E L _ _ q U _ _ F Z hF hZ hZb 𝒢 h𝒢 o Φ hΦ j z' hz
@@ -339,7 +326,6 @@ def DeepLevelExistsNonConjFixed : Prop := ForallBoundedGaloisData fun l _ E L _ 
     ∃ b : Fin (q + q) → ℤ, ScalarProductMemLevel F n γ [i, i'] (ind a) b) ∧
   ∀ γ : ℕ → Lˣ, (∀ n, ∃ d, IsPrincipalWithDivisor (modulusPlaces 𝒢) (e n) 1 d (γ n)) →
     ScLim U (fun n => F.PG.ι (scE (γ n))) 1 ∧ ∀ n, F.PG.ι (scE (γ n)) ∈ F.PG.K
-def DeepROf : Prop := GlobEx → DeepLevelExistsNonConjFixed
 end DeepLevelDefs
 end Classicality
 end

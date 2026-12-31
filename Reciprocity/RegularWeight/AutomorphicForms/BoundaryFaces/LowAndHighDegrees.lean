@@ -60,7 +60,6 @@ def IntLoG : Prop := ∀ [IwahoriModel.Rank] (d : ℕ), ∃ N₁ : ℕ, ∀ (E :
       ∀ q < AutomorphicCohomology.middleDegree E, ∀ x ∈ IntegralDuality.InteriorCohomology (IntegralDuality.InvariantSubspaceFamily.prop ((IntegralDuality.stdRep E (Fin IwahoriModel.Rank.r)).comp ΓM.subtype)).spanDownwardFamily
         (AutomorphicCohomology.coefficientModule aM (1 : Representation (Ol p) ΓM (Ok p k)) ((ArithmeticGroupCohomology.rationalToAdelicGL₅ E IwahoriModel.Rank.r).comp ΓM.subtype)) q,
         ((2 : T) * g ^ (2 * N₁) * Q) • x = 0
-def IntLoOf : Prop := IntLoG → GlobalSatakeSiegel → (∀ [IwahoriModel.Rank], AutomorphicCohomology.CharacteristicZeroLift) → ActExU → SiegelProjectionExists → ∀ n, 0 < n → IntLo n
 end WeightedShifting.InteriorDegreeStatements
 end
 end

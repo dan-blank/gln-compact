@@ -24,8 +24,4 @@ theorem isExtended_matrixOf : Above.IsExtended (CharactersWithLocalConditions.Ga
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   rw [← map_mul, matrixOf_apply, matrixOf_apply, matrixOf_apply, map_mul, Units.val_mul]
 
-variable (F e) in
-theorem eventually_mem : ∀ᶠ g in 𝓝 1, Periods.restrict e g ∈ CharactersWithLocalConditions.Gal F :=
-  (F.fixingSubgroup_isOpen.preimage (continuous_restrict e)).mem_nhds ((CharactersWithLocalConditions.Gal F).comap (Periods.restrict e)).one_mem
-
 end ReciprocityAllWeights.EtaleCohomologyOfVarieties

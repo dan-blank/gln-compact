@@ -968,7 +968,6 @@ theorem towerForCurveSplit_closed : BlockFamilyStatements.TowerForCurveSplit :=
   curveTowerImplication_holds kFl iwPot attachedRepInput_holds AutomorphicTransferProperties.trA.1 jd0 jointDensityByDimension_holds tateModuleShapePairing_holds tateModuleStronglyIrreducible_closed bigOfStronglyIrreducibleUnipotent_holds (curveModularityBaseChange_of_modE CurveModularityPolarisation.ellipticCurveModularWeightTwo_holds) towerSmallDecompositionGroups_holds
 theorem yStep_holds : RankTwoBlockExtension := yStep_closed towerForCurveSplit_closed IwahoriLevelConclusion.iwahoriUnipotentBigImage_holds
 theorem yStepZ_holds : BlockInductionStep.YStepZ := yStepZ_closed towerForCurveSplit_closed IwahoriLevelConclusion.iwahoriUnipotentBigImage_holds
-theorem filPre_holds : FilPre := LocalGlobalFieldsAssembly.filPre_of_yStep yStep_holds
 theorem fil_holds (hR : BigAutomorphicHodgeTateRegular) : FIL := fil_of_leaves hR towerForCurveSplit_closed IwahoriLevelConclusion.iwahoriUnipotentBigImage_holds ClusteredWeightChoice.weightChoiceWithClusters_at
 theorem fil_of_pZero (h0 : FramedDeformation.T.PolarisedLiftingPotCrystalline) : FIL := fil_holds (bigAutomorphicHodgeTateRegular_of h0)
 end DeRhamReciprocity.F

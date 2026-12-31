@@ -373,9 +373,6 @@ theorem NearbyCyclesData.nonempty {G W S : SmallScheme₂} (g : G ⟶ W) (s : S 
 def NearbyCyclesData.IsCanonicalArrow {G' G W S : SmallScheme₂} {g' : G' ⟶ W} {g : G ⟶ W} {s : S ⟶ W} {B' : D Λ G'} {B : D Λ G} (x' : NearbyCyclesData g' s B')
     (x : NearbyCyclesData g s B) (ν : G' ⟶ G) (hν : ν ≫ g = g') (a : DerivedArrowOver ν 0 B' B) (κ : DerivedArrowOver (𝟙 S) 0 x'.B₀ x.B₀) : Prop :=
   ∃ κ₁ : DerivedArrowOver (𝟙 W) 0 x'.B₁ x.B₁, x'.φ.comp κ₁ g' 0 = a.comp x.φ g' 0 hν ∧ κ.comp x.χ s 0 = x'.χ.comp κ₁ s 0
-theorem NearbyCyclesData.can_iff {G' G W S : SmallScheme₂} {ν : G' ⟶ G} {g : G ⟶ W} {s : S ⟶ W} {B' : D Λ G'} {B : D Λ G}
-    (x' : NearbyCyclesData (ν ≫ g) s B') (x : NearbyCyclesData g s B) (a : DerivedArrowOver ν 0 B' B) (κ : DerivedArrowOver (𝟙 S) 0 x'.B₀ x.B₀) :
-    NearbyCyclesData.Can Λ x' x a κ ↔ NearbyCyclesData.IsCanonicalArrow x' x ν rfl a κ := Iff.rfl
 theorem NearbyCyclesData.existsUnique_isCanonicalArrow {G' G W S : SmallScheme₂} {g' : G' ⟶ W} {g : G ⟶ W} {s : S ⟶ W} {B' : D Λ G'} {B : D Λ G}
     (x' : NearbyCyclesData g' s B') (x : NearbyCyclesData g s B) (ν : G' ⟶ G) (hν : ν ≫ g = g') (a : DerivedArrowOver ν 0 B' B) :
     ∃! κ, NearbyCyclesData.IsCanonicalArrow x' x ν hν a κ := by
@@ -391,37 +388,6 @@ theorem NearbyCyclesData.existsUnique_isCanonicalArrow {G' G W S : SmallScheme�
 theorem NearbyCyclesData.can_existsUnique {G' G W S : SmallScheme₂} {ν : G' ⟶ G} {g : G ⟶ W} {s : S ⟶ W} {B' : D Λ G'} {B : D Λ G}
     (x' : NearbyCyclesData (ν ≫ g) s B') (x : NearbyCyclesData g s B) (a : DerivedArrowOver ν 0 B' B) : ∃! κ, NearbyCyclesData.Can Λ x' x a κ :=
   NearbyCyclesData.existsUnique_isCanonicalArrow x' x ν rfl a
-theorem NearbyCyclesData.isCanonicalArrow_comp {G'' G' G W S : SmallScheme₂} {g'' : G'' ⟶ W} {g' : G' ⟶ W} {g : G ⟶ W} {s : S ⟶ W}
-    {B'' : D Λ G''} {B' : D Λ G'} {B : D Λ G} {x'' : NearbyCyclesData g'' s B''} {x' : NearbyCyclesData g' s B'} {x : NearbyCyclesData g s B}
-    {ν' : G'' ⟶ G'} {ν : G' ⟶ G} (h' : ν' ≫ g' = g'') (h : ν ≫ g = g') {a' : DerivedArrowOver ν' 0 B'' B'} {a : DerivedArrowOver ν 0 B' B}
-    {κ' κ} (c' : NearbyCyclesData.IsCanonicalArrow x'' x' ν' h' a' κ') (c : NearbyCyclesData.IsCanonicalArrow x' x ν h a κ) :
-    NearbyCyclesData.IsCanonicalArrow x'' x (ν' ≫ ν) (by rw [Category.assoc, h, h']) (a'.comp a (ν' ≫ ν) 0) (κ'.comp κ (𝟙 S) 0) := by
-  obtain ⟨κ₁', e₁', f₁'⟩ := c'
-  obtain ⟨κ₁, e₁, f₁⟩ := c
-  refine ⟨κ₁'.comp κ₁ (𝟙 W) 0, ?_, ?_⟩
-  · rw [← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ x''.φ κ₁' κ₁ g'' (𝟙 W) g'' (by simp) (by simp) (by simp), e₁',
-      NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ a' x'.φ κ₁ g'' g' g'' h' (by simp) (by simp), e₁,
-      NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ a' a x.φ (ν' ≫ ν) g' g'' rfl h (by rw [Category.assoc, h, h'])]
-  · rw [NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ κ' κ x.χ (𝟙 S) s s (by simp) (by simp) (by simp), f₁,
-      ← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ κ' x'.χ κ₁ s s s (by simp) (by simp) (by simp), f₁',
-      NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ x''.χ κ₁' κ₁ s (𝟙 W) s (by simp) (by simp) (by simp)]
-theorem NearbyCyclesData.can_comp {G'' G' G W S : SmallScheme₂} {ν' : G'' ⟶ G'} {ν : G' ⟶ G} {g : G ⟶ W} {s : S ⟶ W}
-    {B'' : D Λ G''} {B' : D Λ G'} {B : D Λ G} {x'' : NearbyCyclesData (ν' ≫ ν ≫ g) s B''} {x' : NearbyCyclesData (ν ≫ g) s B'} {x : NearbyCyclesData g s B}
-    {a' : DerivedArrowOver ν' 0 B'' B'} {a : DerivedArrowOver ν 0 B' B} {κ' κ} (c' : NearbyCyclesData.Can Λ x'' x' a' κ') (c : NearbyCyclesData.Can Λ x' x a κ) :
-    NearbyCyclesData.IsCanonicalArrow x'' x (ν' ≫ ν) (Category.assoc _ _ _) (a'.comp a (ν' ≫ ν) 0) (κ'.comp κ (𝟙 S) 0) :=
-  NearbyCyclesData.isCanonicalArrow_comp rfl rfl c' c
-theorem NearbyCyclesData.canV_isCartesianOfDegree_id {G W S : SmallScheme₂} {g' g : G ⟶ W} {s : S ⟶ W} {B' B : D Λ G} {x' : NearbyCyclesData g' s B'} {x : NearbyCyclesData g s B}
-    (hν : 𝟙 G ≫ g = g') {a : DerivedArrowOver (𝟙 G) 0 B' B} {κ} (c : NearbyCyclesData.IsCanonicalArrow x' x (𝟙 G) hν a κ) (ha : a.IsCartesianOfDegree) : κ.IsCartesianOfDegree := by
-  obtain ⟨κ₁, e₁, f₁⟩ := c
-  have p₁ : (a.comp x.φ g' 0 hν).IsPush := DerivedArrowOver.IsPush.comp ((DerivedArrowOver.isPush_iff_isCartesianOfDegree a).2 ha) x.hφ hν (by norm_num)
-  rw [← e₁] at p₁
-  have p₂ : κ₁.IsCartesianOfDegree := (DerivedArrowOver.isPush_iff_isCartesianOfDegree κ₁).1 (DerivedArrowOver.IsPush.of_comp (by simp) (by norm_num) p₁ x'.hφ)
-  have p₃ : (x'.χ.comp κ₁ s 0).IsCartesianOfDegree := DerivedArrowOver.IsCartesianOfDegree.comp x'.hχ p₂ (by simp) (by norm_num)
-  rw [← f₁] at p₃
-  exact DerivedArrowOver.IsCartesianOfDegree.of_comp (by simp) (by norm_num) p₃ x.hχ
-theorem NearbyCyclesData.can_isCartesianOfDegree_id {G W S : SmallScheme₂} {g : G ⟶ W} {s : S ⟶ W} {B' B : D Λ G} {x' : NearbyCyclesData (𝟙 G ≫ g) s B'}
-    {x : NearbyCyclesData g s B} {a : DerivedArrowOver (𝟙 G) 0 B' B} {κ} (c : NearbyCyclesData.Can Λ x' x a κ) (ha : a.IsCartesianOfDegree) : κ.IsCartesianOfDegree :=
-  NearbyCyclesData.canV_isCartesianOfDegree_id rfl c ha
 theorem NP.nonempty (T : DerivedTensorData Λ) {G W S : SmallScheme₂} (g : G ⟶ W) (s : S ⟶ W) {ω E B : D Λ G} (π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B))
     (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) : Nonempty (NP T g s π) := by
   obtain ⟨o⟩ := NearbyCyclesData.nonempty g s hω
@@ -430,112 +396,6 @@ theorem NP.nonempty (T : DerivedTensorData Λ) {G W S : SmallScheme₂} (g : G �
   obtain ⟨π₁, h₁⟩ := (o.hφ 0 0 (by norm_num) (T.ten e.B₁ b.B₁)).2 (π.comp (T.tn e.φ b.φ) g 0)
   obtain ⟨π₀, h₀⟩ := ((T.tensor_isCartesian e.χ b.χ e.hχ b.hχ).bij (𝟙 S) s (by simp) 0 0 (by norm_num) o.B₀).2 (o.χ.comp π₁ s 0)
   exact ⟨⟨o, e, b, π₁, h₁.symm, π₀, h₀⟩⟩
-section bc
-variable {G G' W W' S : SmallScheme₂} {g : G ⟶ W} {g' : G' ⟶ W'} {h' : G' ⟶ G} {h : W' ⟶ W}
-  (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-def NearbyCyclesData.pb {B : D Λ G} (hB : Bdd B) {B' : D Λ G'} (ψ : DerivedArrowOver h' 0 B' B) (hψ : ψ.IsCartesianOfDegree) (x : NearbyCyclesData g s B) : NearbyCyclesData g' s' B' where
-  B₁ := (derivedEtalePullback Λ h).obj x.B₁
-  φ := (exists_isBC sq x.φ ψ (DerivedArrowOver.cartesianArrow h x.B₁) hψ (DerivedArrowOver.cart_isCartesianOfDegree h x.B₁)).choose
-  hφ := hbc _ _ _ _ (exists_isBC sq x.φ ψ (DerivedArrowOver.cartesianArrow h x.B₁) hψ (DerivedArrowOver.cart_isCartesianOfDegree h x.B₁)).choose_spec hB x.hφ
-  B₀ := x.B₀
-  χ := (((DerivedArrowOver.cart_isCartesianOfDegree h x.B₁).bij s' s hs 0 0 (by norm_num) x.B₀).2 x.χ).choose
-  hχ := DerivedArrowOver.IsCartesianOfDegree.of_comp hs (by norm_num)
-    ((((DerivedArrowOver.cart_isCartesianOfDegree h x.B₁).bij s' s hs 0 0 (by norm_num) x.B₀).2 x.χ).choose_spec ▸ x.hχ) (DerivedArrowOver.cart_isCartesianOfDegree h x.B₁)
-theorem NearbyCyclesData.pb_B_zero_eq {B : D Λ G} (hB : Bdd B) {B' : D Λ G'} (ψ : DerivedArrowOver h' 0 B' B) (hψ : ψ.IsCartesianOfDegree) (x : NearbyCyclesData g s B) :
-    (NearbyCyclesData.pb sq hbc hs hB ψ hψ x).B₀ = x.B₀ := rfl
-theorem NearbyCyclesData.isBC_pb_phi {B : D Λ G} (hB : Bdd B) {B' : D Λ G'} (ψ : DerivedArrowOver h' 0 B' B) (hψ : ψ.IsCartesianOfDegree) (x : NearbyCyclesData g s B) :
-    IsBC (NearbyCyclesData.pb sq hbc hs hB ψ hψ x).φ x.φ ψ (DerivedArrowOver.cartesianArrow h x.B₁) :=
-  (exists_isBC sq x.φ ψ (DerivedArrowOver.cartesianArrow h x.B₁) hψ (DerivedArrowOver.cart_isCartesianOfDegree h x.B₁)).choose_spec
-theorem NearbyCyclesData.pb_chi_comp_cart {B : D Λ G} (hB : Bdd B) {B' : D Λ G'} (ψ : DerivedArrowOver h' 0 B' B) (hψ : ψ.IsCartesianOfDegree) (x : NearbyCyclesData g s B) :
-    (NearbyCyclesData.pb sq hbc hs hB ψ hψ x).χ.comp (DerivedArrowOver.cartesianArrow h x.B₁) s 0 hs = x.χ :=
-  (((DerivedArrowOver.cart_isCartesianOfDegree h x.B₁).bij s' s hs 0 0 (by norm_num) x.B₀).2 x.χ).choose_spec
-include sq hbc hs in
-theorem NearbyCyclesData.exists_nearbyCycles_baseChange {B : D Λ G} (hB : Bdd B) {B' : D Λ G'} (ψ : DerivedArrowOver h' 0 B' B) (hψ : ψ.IsCartesianOfDegree) (x : NearbyCyclesData g s B) :
-    ∃ y : NearbyCyclesData g' s' B', y.B₀ = x.B₀ := ⟨NearbyCyclesData.pb sq hbc hs hB ψ hψ x, rfl⟩
-end bc
-namespace NearbyPushforwardPairingOver
-variable {G G' W W' S : SmallScheme₂} {g : G ⟶ W} {g' : G' ⟶ W'} {h' : G' ⟶ G} {h : W' ⟶ W} (T : DerivedTensorData Λ)
-theorem key (sq : IsPullback h' g' g h) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)}
-    {π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B')} {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hov : T.PairingLiesOver π' π w e b) {oB eB bB : D Λ W} {oφ : DerivedArrowOver g 0 ω oB} {eφ : DerivedArrowOver g 0 E eB} {bφ : DerivedArrowOver g 0 B bB}
-    {π₁ : DerivedArrowOver (𝟙 W) 0 oB (T.ten eB bB)} (ov₁ : T.PairingLiesOver π π₁ oφ eφ bφ)
-    {oB' eB' bB' : D Λ W'} {oφ' : DerivedArrowOver g' 0 ω' oB'} (hoφ' : oφ'.IsPush) {eφ' : DerivedArrowOver g' 0 E' eB'} {bφ' : DerivedArrowOver g' 0 B' bB'}
-    {co : DerivedArrowOver h 0 oB' oB} {ce : DerivedArrowOver h 0 eB' eB} {cb : DerivedArrowOver h 0 bB' bB}
-    (wo : oφ'.comp co (h' ≫ g) 0 sq.w.symm = w.comp oφ (h' ≫ g) 0)
-    (we : eφ'.comp ce (h' ≫ g) 0 sq.w.symm = e.comp eφ (h' ≫ g) 0)
-    (wb : bφ'.comp cb (h' ≫ g) 0 sq.w.symm = b.comp bφ (h' ≫ g) 0)
-    {π₁' : DerivedArrowOver (𝟙 W') 0 oB' (T.ten eB' bB')} (ov₁' : T.PairingLiesOver π' π₁' oφ' eφ' bφ') :
-    π₁'.comp (T.tn ce cb) h 0 = co.comp π₁ h 0 := by
-  have hov : π'.comp (T.tn e b) h' 0 = w.comp π h' 0 := hov
-  have ov₁ : π.comp (T.tn eφ bφ) g 0 = oφ.comp π₁ g 0 := ov₁
-  have ov₁' : π'.comp (T.tn eφ' bφ') g' 0 = oφ'.comp π₁' g' 0 := ov₁'
-  apply (hoφ'.bij h (h' ≫ g) sq.w.symm 0 0 (by norm_num) _).1
-  show oφ'.comp (π₁'.comp (T.tn ce cb) h 0) (h' ≫ g) 0 sq.w.symm = oφ'.comp (co.comp π₁ h 0) (h' ≫ g) 0 sq.w.symm
-  rw [← comp_assoc_degree_zero₂ oφ' π₁' (T.tn ce cb) g' h (h' ≫ g) (by simp) (by simp) sq.w.symm, ← ov₁',
-    comp_assoc_degree_zero₂ π' (T.tn eφ' bφ') (T.tn ce cb) g' (h' ≫ g) (h' ≫ g) (by simp) sq.w.symm sq.w.symm,
-    ← T.tensorArrow_comp sq.w.symm (by norm_num), we, wb, T.tensorArrow_comp rfl (by norm_num),
-    ← comp_assoc_degree_zero₂ π' (T.tn e b) (T.tn eφ bφ) h' (h' ≫ g) (h' ≫ g) (by simp) rfl (by simp), hov,
-    comp_assoc_degree_zero₂ w π (T.tn eφ bφ) h' g (h' ≫ g) (by simp) (by simp) (by simp), ov₁,
-    ← comp_assoc_degree_zero₂ w oφ π₁ (h' ≫ g) g (h' ≫ g) rfl (by simp) (by simp), ← wo,
-    comp_assoc_degree_zero₂ oφ' co π₁ (h' ≫ g) h (h' ≫ g) sq.w.symm (by simp) (by simp)]
-theorem ov0 {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s) {oB₀ eB₀ bB₀ : D Λ S} {π₀ : DerivedArrowOver (𝟙 S) 0 oB₀ (T.ten eB₀ bB₀)}
-    {oB eB bB : D Λ W} {oχ : DerivedArrowOver s 0 oB₀ oB} {eχ : DerivedArrowOver s 0 eB₀ eB} {bχ : DerivedArrowOver s 0 bB₀ bB} {π₁ : DerivedArrowOver (𝟙 W) 0 oB (T.ten eB bB)}
-    (ov₀ : T.PairingLiesOver π₀ π₁ oχ eχ bχ) {oB' eB' bB' : D Λ W'} {oχ' : DerivedArrowOver s' 0 oB₀ oB'} {eχ' : DerivedArrowOver s' 0 eB₀ eB'}
-    {bχ' : DerivedArrowOver s' 0 bB₀ bB'} {co : DerivedArrowOver h 0 oB' oB} {ce : DerivedArrowOver h 0 eB' eB} {cb : DerivedArrowOver h 0 bB' bB} (hce : ce.IsCartesianOfDegree)
-    (hcb : cb.IsCartesianOfDegree) (wo : oχ'.comp co s 0 hs = oχ) (we : eχ'.comp ce s 0 hs = eχ) (wb : bχ'.comp cb s 0 hs = bχ)
-    {π₁' : DerivedArrowOver (𝟙 W') 0 oB' (T.ten eB' bB')} (k : π₁'.comp (T.tn ce cb) h 0 = co.comp π₁ h 0) :
-    T.PairingLiesOver π₀ π₁' oχ' eχ' bχ' := by
-  have ov₀ : π₀.comp (T.tn eχ bχ) s 0 = oχ.comp π₁ s 0 := ov₀
-  show π₀.comp (T.tn eχ' bχ') s' 0 = oχ'.comp π₁' s' 0
-  apply ((T.tensor_isCartesian ce cb hce hcb).bij s' s hs 0 0 (by norm_num) _).1
-  show (π₀.comp (T.tn eχ' bχ') s' 0).comp (T.tn ce cb) s 0 hs = (oχ'.comp π₁' s' 0).comp (T.tn ce cb) s 0 hs
-  rw [comp_assoc_degree_zero₂ π₀ (T.tn eχ' bχ') (T.tn ce cb) s' s s (by simp) hs hs, ← T.tensorArrow_comp hs (by norm_num), we, wb, ov₀,
-    comp_assoc_degree_zero₂ oχ' π₁' (T.tn ce cb) s' h s (by simp) (by simp) hs, k,
-    ← comp_assoc_degree_zero₂ oχ' co π₁ s h s hs (by simp) (by simp), wo]
-end NearbyPushforwardPairingOver
-section npb
-variable {G G' W W' S : SmallScheme₂} {g : G ⟶ W} {g' : G' ⟶ W'} {h' : G' ⟶ G} {h : W' ⟶ W}
-def NP.baseChangePairingLevelOne (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-    (T : DerivedTensorData Λ) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)} (π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B'))
-    (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hw : w.IsCartesianOfDegree) (he : e.IsCartesianOfDegree) (hb : b.IsCartesianOfDegree) (x : NP T g s π) :
-    DerivedArrowOver (𝟙 W') 0 (NearbyCyclesData.pb sq hbc hs hω w hw x.o).B₁ (T.ten (NearbyCyclesData.pb sq hbc hs hE e he x.e).B₁ (NearbyCyclesData.pb sq hbc hs hB b hb x.b).B₁) :=
-  ((NearbyCyclesData.pb sq hbc hs hω w hw x.o).hφ 0 0 (by norm_num) _ |>.2
-    (π'.comp (T.tn (NearbyCyclesData.pb sq hbc hs hE e he x.e).φ (NearbyCyclesData.pb sq hbc hs hB b hb x.b).φ) g' 0)).choose
-theorem NP.ov_pb_pi_one (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-    (T : DerivedTensorData Λ) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)} (π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B'))
-    (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hw : w.IsCartesianOfDegree) (he : e.IsCartesianOfDegree) (hb : b.IsCartesianOfDegree) (x : NP T g s π) :
-    T.PairingLiesOver π' (NP.baseChangePairingLevelOne sq hbc hs T π' hω hE hB hw he hb x) (NearbyCyclesData.pb sq hbc hs hω w hw x.o).φ
-      (NearbyCyclesData.pb sq hbc hs hE e he x.e).φ (NearbyCyclesData.pb sq hbc hs hB b hb x.b).φ :=
-  ((NearbyCyclesData.pb sq hbc hs hω w hw x.o).hφ 0 0 (by norm_num) _ |>.2
-    (π'.comp (T.tn (NearbyCyclesData.pb sq hbc hs hE e he x.e).φ (NearbyCyclesData.pb sq hbc hs hB b hb x.b).φ) g' 0)).choose_spec.symm
-def NP.pb (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-    (T : DerivedTensorData Λ) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)} (π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B'))
-    (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hw : w.IsCartesianOfDegree) (he : e.IsCartesianOfDegree) (hb : b.IsCartesianOfDegree) (hov : T.PairingLiesOver π' π w e b) (x : NP T g s π) : NP T g' s' π' where
-  o := NearbyCyclesData.pb sq hbc hs hω w hw x.o
-  e := NearbyCyclesData.pb sq hbc hs hE e he x.e
-  b := NearbyCyclesData.pb sq hbc hs hB b hb x.b
-  π₁ := NP.baseChangePairingLevelOne sq hbc hs T π' hω hE hB hw he hb x
-  ov₁ := NP.ov_pb_pi_one sq hbc hs T π' hω hE hB hw he hb x
-  π₀ := x.π₀
-  ov₀ := NearbyPushforwardPairingOver.ov0 T hs x.ov₀ (DerivedArrowOver.cart_isCartesianOfDegree h x.e.B₁) (DerivedArrowOver.cart_isCartesianOfDegree h x.b.B₁) (NearbyCyclesData.pb_chi_comp_cart sq hbc hs hω w hw x.o)
-    (NearbyCyclesData.pb_chi_comp_cart sq hbc hs hE e he x.e) (NearbyCyclesData.pb_chi_comp_cart sq hbc hs hB b hb x.b)
-    (NearbyPushforwardPairingOver.key T sq hov x.ov₁ (NearbyCyclesData.pb sq hbc hs hω w hw x.o).hφ (NearbyCyclesData.isBC_pb_phi sq hbc hs hω w hw x.o).w
-      (NearbyCyclesData.isBC_pb_phi sq hbc hs hE e he x.e).w (NearbyCyclesData.isBC_pb_phi sq hbc hs hB b hb x.b).w (NP.ov_pb_pi_one sq hbc hs T π' hω hE hB hw he hb x))
-theorem NP.pb_pi_zero_eq (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-    (T : DerivedTensorData Λ) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)} (π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B'))
-    (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hw : w.IsCartesianOfDegree) (he : e.IsCartesianOfDegree) (hb : b.IsCartesianOfDegree) (hov : T.PairingLiesOver π' π w e b) (x : NP T g s π) :
-    (NP.pb sq hbc hs T π' hω hE hB hw he hb hov x).π₀ = x.π₀ := rfl
-theorem NP.exists_nearbyPairing_baseChange (sq : IsPullback h' g' g h) (hbc : BCAlong Λ g h) {s' : S ⟶ W'} {s : S ⟶ W} (hs : s' ≫ h = s)
-    (T : DerivedTensorData Λ) {ω E B : D Λ G} {ω' E' B' : D Λ G'} {π : DerivedArrowOver (𝟙 G) 0 ω (T.ten E B)} (π' : DerivedArrowOver (𝟙 G') 0 ω' (T.ten E' B'))
-    (hω : Bdd ω) (hE : Bdd E) (hB : Bdd B) {w : DerivedArrowOver h' 0 ω' ω} {e : DerivedArrowOver h' 0 E' E} {b : DerivedArrowOver h' 0 B' B}
-    (hw : w.IsCartesianOfDegree) (he : e.IsCartesianOfDegree) (hb : b.IsCartesianOfDegree) (hov : T.PairingLiesOver π' π w e b) (x : NP T g s π) :
-    ∃ (y : NP T g' s' π') (_ : y.o.B₀ = x.o.B₀) (_ : y.e.B₀ = x.e.B₀) (_ : y.b.B₀ = x.b.B₀),
-      HEq y.π₀ x.π₀ := ⟨NP.pb sq hbc hs T π' hω hE hB hw he hb hov x, rfl, rfl, rfl, HEq.rfl⟩
-end npb
 end NearbyCycles
 end
 end
@@ -581,8 +441,6 @@ theorem sqS : IsPullback Φ.i (nuS Φ ν h) ν (fibOf (K := K) fA).i := by
   exact Φ.sqS
 
 theorem wK : nuK Φ ν h ≫ (fibOf (K := K) fA).g = Φ.g ≫ ν := pullback.lift_fst _ _ _
-theorem wS : nuS Φ ν h ≫ (fibOf (K := K) fA).i = Φ.i ≫ ν := pullback.lift_fst _ _ _
-
 theorem closedK [IsClosedImmersion ν] : IsClosedImmersion (nuK Φ ν h) :=
   MorphismProperty.of_isPullback (sqK Φ ν h) ‹_›
 theorem closedS [IsClosedImmersion ν] : IsClosedImmersion (nuS Φ ν h) :=
@@ -1135,32 +993,6 @@ def IsCanonicalPair {G X S U Us : SmallScheme₂} {g : G ⟶ X} {s : S ⟶ X} {g
     (y : NearbyCyclesData gU iU B) (u : U ⟶ X) (us : Us ⟶ S) (hg : gU ≫ u = g) (hs : us ≫ s = iU ≫ u)
     (κ₁ : DerivedArrowOver u 0 y.B₁ x.B₁) (κ : DerivedArrowOver us 0 y.B₀ x.B₀) : Prop :=
   y.φ.comp κ₁ g 0 hg = x.φ ∧ κ.comp x.χ (iU ≫ u) 0 hs = y.χ.comp κ₁ (iU ≫ u) 0
-theorem exists_isCanonicalPair {G X S U Us : SmallScheme₂} {g : G ⟶ X} {s : S ⟶ X} {gU : G ⟶ U} {iU : Us ⟶ U} {B : D Λ G} (x : NearbyCyclesData g s B)
-    (y : NearbyCyclesData gU iU B) (u : U ⟶ X) (us : Us ⟶ S) (hg : gU ≫ u = g) (hs : us ≫ s = iU ≫ u) :
-    ∃ κ₁ κ, IsCanonicalPair x y u us hg hs κ₁ κ := by
-  obtain ⟨κ₁, h₁⟩ := (y.hφ.bij u g hg 0 0 (by simp) x.B₁).2 x.φ
-  obtain ⟨κ, h⟩ := (x.hχ.bij us (iU ≫ u) hs 0 0 (by simp) y.B₀).2 (y.χ.comp κ₁ (iU ≫ u) 0)
-  exact ⟨κ₁, κ, h₁, h⟩
-theorem isCanonicalPair_unique {G X S U Us : SmallScheme₂} {g : G ⟶ X} {s : S ⟶ X} {gU : G ⟶ U} {iU : Us ⟶ U} {B : D Λ G} {x : NearbyCyclesData g s B}
-    {y : NearbyCyclesData gU iU B} {u : U ⟶ X} {us : Us ⟶ S} {hg : gU ≫ u = g} {hs : us ≫ s = iU ≫ u}
-    {κ₁ κ₁' κ κ'} (h : IsCanonicalPair x y u us hg hs κ₁ κ) (h' : IsCanonicalPair x y u us hg hs κ₁' κ') : κ₁ = κ₁' ∧ κ = κ' := by
-  have e₁ : κ₁ = κ₁' := (y.hφ.bij u g hg 0 0 (by simp) x.B₁).1 (h.1.trans h'.1.symm)
-  subst e₁
-  exact ⟨rfl, (x.hχ.bij us (iU ≫ u) hs 0 0 (by simp) y.B₀).1 (h.2.trans h'.2.symm)⟩
-theorem isCanonicalPair_comp {G X S U Us U' Us' : SmallScheme₂} {g : G ⟶ X} {s : S ⟶ X} {gU : G ⟶ U} {iU : Us ⟶ U} {gU' : G ⟶ U'}
-    {iU' : Us' ⟶ U'} {B : D Λ G} {x : NearbyCyclesData g s B} {y : NearbyCyclesData gU iU B} {z : NearbyCyclesData gU' iU' B} {u : U ⟶ X} {us : Us ⟶ S}
-    {u' : U' ⟶ U} {us' : Us' ⟶ Us} {hg : gU ≫ u = g} {hs : us ≫ s = iU ≫ u} {hg' : gU' ≫ u' = gU}
-    {hs' : us' ≫ iU = iU' ≫ u'} {κ₁ κ κ₁' κ'} (h : IsCanonicalPair x y u us hg hs κ₁ κ) (h' : IsCanonicalPair y z u' us' hg' hs' κ₁' κ')
-    (u'' : U' ⟶ X) (hu : u' ≫ u = u'') (us'' : Us' ⟶ S) (hus : us' ≫ us = us'') :
-    IsCanonicalPair x z u'' us'' (by rw [← hu, ← Category.assoc, hg', hg])
-      (by rw [← hus, ← hu, Category.assoc, hs, ← Category.assoc, hs', Category.assoc])
-      (κ₁'.comp κ₁ u'' 0 hu) (κ'.comp κ us'' 0 hus) := by
-  subst hu hus
-  constructor
-  · rw [← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ z.φ κ₁' κ₁ gU (u' ≫ u) g hg' rfl hg, h'.1, h.1]
-  · rw [NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ κ' κ x.χ (us' ≫ us) (iU ≫ u) (iU' ≫ u' ≫ u) rfl hs (by rw [Category.assoc, hs, ← Category.assoc, hs', Category.assoc]), h.2,
-      ← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ κ' y.χ κ₁ (iU' ≫ u') (iU ≫ u) (iU' ≫ u' ≫ u) hs' rfl (by simp), h'.2,
-      NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ z.χ κ₁' κ₁ (iU' ≫ u') (u' ≫ u) (iU' ≫ u' ≫ u) rfl rfl (by simp)]
 end CanonicalArrowPair
 end NearbyCycles
 end
@@ -1181,20 +1013,6 @@ structure SchemeTowerUnder {G X : SmallScheme₂} (g : G ⟶ X) where
   gm_ρ : ∀ m, gm m ≫ ρ m = g
   gm_tr : ∀ m m' h, gm m' ≫ tr m m' h = gm m
 variable {G X S : SmallScheme₂} {g : G ⟶ X} (C : SchemeTowerUnder g) (s : S ⟶ X)
-abbrev Sm (m : ℕ) : SmallScheme₂ := pullback (C.ρ m) s
-abbrev im (m : ℕ) : Sm C s m ⟶ C.Xm m := pullback.fst _ _
-abbrev pm (m : ℕ) : Sm C s m ⟶ S := pullback.snd _ _
-theorem levelPullback_condition (m : ℕ) : pm C s m ≫ s = im C s m ≫ C.ρ m := pullback.condition.symm
-def trS (m m' : ℕ) (h : m ≤ m') : Sm C s m' ⟶ Sm C s m :=
-  pullback.lift (im C s m' ≫ C.tr m m' h) (pm C s m') (by rw [Category.assoc, C.tr_ρ, levelPullback_condition])
-@[simp] theorem pulledBackTransition_comp_proj (m m' : ℕ) (h : m ≤ m') : trS C s m m' h ≫ pm C s m = pm C s m' := pullback.lift_snd _ _ _
-@[simp] theorem pulledBackTransition_comp_levelMap (m m' : ℕ) (h : m ≤ m') : trS C s m m' h ≫ im C s m = im C s m' ≫ C.tr m m' h :=
-  pullback.lift_fst _ _ _
-theorem pulledBackTransition_comp (m m' m'' : ℕ) (h : m ≤ m') (h' : m' ≤ m'') :
-    trS C s m' m'' h' ≫ trS C s m m' h = trS C s m m'' (h.trans h') := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, pulledBackTransition_comp_levelMap]; rw [← Category.assoc, pulledBackTransition_comp_levelMap, Category.assoc, C.tr_tr]
-  · simp
 end ChartSystemTransitions
 end NearbyCycles
 end

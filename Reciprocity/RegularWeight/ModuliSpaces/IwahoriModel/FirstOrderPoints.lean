@@ -14,64 +14,6 @@ theorem opMod_central (R : Type) [CommRing R] (Mod : Type) [AddCommGroup Mod] [M
     @IsCentralScalar R Mod _ (opMod R Mod).toSMul :=
   @IsCentralScalar.mk R Mod _ (opMod R Mod).toSMul fun _ _ => rfl
 
-section
-variable {R : Type} [CommRing R] {Mod : Type} [AddCommGroup Mod] [Module R Mod] [Module Rᵐᵒᵖ Mod]
-  [IsCentralScalar R Mod]
-
-theorem aeval_inr (f : R[X]) (m : Mod) :
-    aeval (inr m : TrivSqZeroExt R Mod) f = algebraMap R _ (f.eval 0) + inr ((f.derivative.eval 0) • m) := by
-  induction f using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add, hp, hq, derivative_add, eval_add, add_smul, inr_add]; abel
-  | monomial n a =>
-    rcases n with _ | _ | n
-    · simp
-    · simp [← Algebra.smul_def]
-    · have h2 : (inr m : TrivSqZeroExt R Mod) ^ (n + 2) = 0 := by
-        rw [pow_add, pow_two, inr_mul_inr, mul_zero]
-      simp [h2]
-
-theorem aeval_inr_eq_zero (f : R[X]) (h0 : f.eval 0 = 0) (m : Mod) :
-    aeval (inr m : TrivSqZeroExt R Mod) f = 0 ↔ (f.derivative.eval 0) • m = 0 := by
-  rw [aeval_inr, h0, map_zero, zero_add]
-  exact ⟨fun h => by simpa using congrArg snd h, fun h => by rw [h, inr_zero]⟩
-end
-
-section
-variable {R : Type} [CommRing R]
-
-theorem polyWithZeroRoot_derivative_eval_zero (s : Multiset R) : (polyWithZeroRoot s).derivative.eval 0 = (s.map fun a => -a).prod := by
-  simp only [polyWithZeroRoot, Multiset.map_cons, Multiset.prod_cons, derivative_mul, eval_add, eval_mul, map_zero, sub_zero,
-    derivative_X, eval_one, one_mul, eval_X, zero_mul, add_zero, eval_multiset_prod, Multiset.map_map]
-  congr 1
-  apply Multiset.map_congr rfl
-  intro a _
-  simp
-
-variable {Mod : Type} [AddCommGroup Mod] [Module R Mod] [Module Rᵐᵒᵖ Mod] [IsCentralScalar R Mod]
-
-def monoPts (f : R[X]) (h0 : f.eval 0 = 0) :
-    {t : TrivSqZeroExt R Mod // t.fst = 0 ∧ aeval t f = 0} ≃ Tors (f.derivative.eval 0) Mod where
-  toFun t := ⟨t.1.snd, by
-    have ht : t.1 = inr t.1.snd := TrivSqZeroExt.ext t.2.1 rfl
-    exact (aeval_inr_eq_zero f h0 _).1 (ht ▸ t.2.2)⟩
-  invFun m := ⟨inr m.1, rfl, (aeval_inr_eq_zero f h0 _).2 m.2⟩
-  left_inv t := Subtype.ext (TrivSqZeroExt.ext t.2.1.symm rfl)
-  right_inv m := rfl
-
-def monoHom (f : R[X]) :
-    {u : AdjoinRoot f →ₐ[R] TrivSqZeroExt R Mod // (u (AdjoinRoot.root f)).fst = 0} ≃
-      {t : TrivSqZeroExt R Mod // t.fst = 0 ∧ aeval t f = 0} where
-  toFun u := ⟨u.1 (AdjoinRoot.root f), u.2, by
-    rw [Polynomial.aeval_algHom_apply, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self, map_zero]⟩
-  invFun t := ⟨AdjoinRoot.liftAlgHom f (Algebra.ofId R _) t.1 (by simpa [aeval_def] using t.2.2), by
-    simpa using t.2.1⟩
-  left_inv u := Subtype.ext (AdjoinRoot.algHom_ext (by simp))
-  right_inv t := Subtype.ext (by simp)
-
-theorem monoPts_nat (f : R[X]) (h0 : f.eval 0 = 0) {Mod' : Type} [AddCommGroup Mod'] [Module R Mod']
-    [Module Rᵐᵒᵖ Mod'] [IsCentralScalar R Mod'] (h : Mod →ₗ[R] Mod') (m : Tors (f.derivative.eval 0) Mod) :
-    ((monoPts f h0).symm (Tors.map _ h m)).1 = inr (h m.1) := rfl
-end
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
@@ -123,10 +65,6 @@ def ptsPlusEquiv (φ : Hom X Y) (Dφ : d.V →ₗ[R] d'.V) (hφ : Lie.IsDifferen
       refine ⟨⟨s, Submodule.mem_inf.2 ⟨(ker_iff d d' T I h φ Dφ hφ s).1 (hs ▸ x.2.2.1),
         (plus_iff d T I h b Db hb σ c0 hσ s).1 (hs ▸ x.2.2.2)⟩⟩, Subtype.ext hs⟩⟩
 
-theorem ptsPlusEquiv_apply (φ : Hom X Y) (Dφ : d.V →ₗ[R] d'.V) (hφ : Lie.IsDifferentialOf d d' φ Dφ) (b : End X)
-    (Db : d.V →ₗ[R] d.V) (hb : Lie.IsDifferentialOf d d (End.h b) Db) (σ : T →ₐ[R] T) (c0 : R)
-    (hσ : ∀ a : I, σ a = ((c0 • a : I) : T)) (s) :
-    (ptsPlusEquiv d d' T I h φ Dφ hφ b Db hb σ c0 hσ s).1 = d.τ T I h s.1 := rfl
 end
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
@@ -171,9 +109,6 @@ def eZ : letI := sqZeroExtAlgebraAlong ι Mod; letI := Module.compHom Mod ι; IZ
       simp [RingHom.algebraMap_toAlgebra, hx]
     left_inv := fun x => Subtype.ext (TrivSqZeroExt.ext ((mem_sqZeroIdeal_iff (R := R) Mod _).1 x.2).symm rfl)
     right_inv := fun m => rfl }
-
-theorem squareZeroIdealEquiv_symm_apply (m : Mod) : letI := sqZeroExtAlgebraAlong ι Mod; letI := Module.compHom Mod ι;
-    (((eZ ι Mod).symm m : IZ R Mod) : TrivSqZeroExt R Mod) = inr m := rfl
 
 def restrictSqZeroAlgHom {Mod' : Type} [AddCommGroup Mod'] [Module R Mod'] (u : TrivSqZeroExt R Mod →ₐ[R] TrivSqZeroExt R Mod') :
     letI := sqZeroExtAlgebraAlong ι Mod; letI := sqZeroExtAlgebraAlong ι Mod'; TrivSqZeroExt R Mod →ₐ[S] TrivSqZeroExt R Mod' :=
@@ -405,8 +340,6 @@ def MonoPts.map {Mod' : Type} [AddCommGroup Mod'] [Module R Mod'] (h : Mod →�
 def monoEquiv (h0 : f.eval 0 = 0) : MonoPts f Mod ≃ Tors (f.derivative.eval 0) Mod :=
   Equiv.subtypeEquivRight (monoPts_iff f Mod h0)
 
-theorem monoEquiv_nat (h0 : f.eval 0 = 0) {Mod' : Type} [AddCommGroup Mod'] [Module R Mod'] (h : Mod →ₗ[R] Mod')
-    (m : MonoPts f Mod) : monoEquiv f Mod' h0 (MonoPts.map f Mod h m) = Tors.map _ h (monoEquiv f Mod h0 m) := rfl
 end
 
 section
@@ -661,13 +594,6 @@ def rootEquiv [Nontrivial R] [Module.Free R A] [Module.Finite R A] (f : Polynomi
     AdjoinRoot f ≃ₐ[R] A :=
   AlgEquiv.ofBijective _ (lift_bij f hf x hx hadj hrk)
 
-def specPtsOf (f : Polynomial R) (e : AdjoinRoot f ≃ₐ[R] A) (Mod : Type) [AddCommGroup Mod] [Module R Mod] :
-    {u : A →ₐ[R] TrivSqZeroExt R Mod // (u (e (AdjoinRoot.root f))).fst = 0} ≃ SpecPts f Mod where
-  toFun u := ⟨u.1.comp e.toAlgHom, u.2⟩
-  invFun v := ⟨v.1.comp e.symm.toAlgHom, by simpa using v.2⟩
-  left_inv u := Subtype.ext (AlgHom.ext fun a => by simp)
-  right_inv v := Subtype.ext (AlgHom.ext fun a => by simp)
-
 theorem aeval_charpoly_lmul [Module.Free R A] [Module.Finite R A] (x : A) :
     Polynomial.aeval x (LinearMap.charpoly (Algebra.lmul R A x)) = 0 := by
   have h := LinearMap.aeval_self_charpoly (Algebra.lmul R A x)
@@ -694,21 +620,6 @@ theorem connEquiv_root [IsLocalRing R] [Module.Free R A] [Module.Finite R A] (M 
   exact AdjoinRoot.liftAlgHom_root _ _ _ _
 end
 
-theorem eq_polyWithZeroRoot {R : Type} [CommRing R] [IsDomain R] (f : Polynomial R) (hf : f.Monic) (s : Multiset R)
-    (hnd : s.Nodup) (h0s : (0 : R) ∉ s) (hdeg : f.natDegree = Multiset.card s + 1) (h0 : f.eval 0 = 0)
-    (hs : ∀ a ∈ s, f.eval a = 0) : f = polyWithZeroRoot s := by
-  have hnd' : ((0 : R) ::ₘ s).Nodup := Multiset.nodup_cons.2 ⟨h0s, hnd⟩
-  have hle : (0 : R) ::ₘ s ≤ f.roots := by
-    refine (Multiset.le_iff_subset hnd').2 fun a ha => ?_
-    rw [Polynomial.mem_roots hf.ne_zero, Polynomial.IsRoot.def]
-    rcases Multiset.mem_cons.1 ha with rfl | ha
-    · exact h0
-    · exact hs a ha
-  have hr : f.roots = (0 : R) ::ₘ s := (Multiset.eq_of_le_of_card_le hle (by
-    rw [Multiset.card_cons, ← hdeg]; exact Polynomial.card_roots' f)).symm
-  have hc : Multiset.card f.roots = f.natDegree := by rw [hr, Multiset.card_cons, hdeg]
-  rw [polyWithZeroRoot, ← hr]
-  exact (Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq hf hc).symm
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end

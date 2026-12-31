@@ -290,62 +290,6 @@ theorem mem_preimageLattice_reduction_iff {U : Submodule (Ew E w) (Fin n → Ew 
     refine ⟨integralVector_add ia i2, a, haU, ia, ?_⟩
     rw [reduceVector_add₂ ia i2, reduceVector_smul_eq_zero_of_val_lt_one hc ib, add_zero]
 
-theorem smul_mem_preimageLattice {P : Submodule (kw w) (Fin n → kw w)} {c : Ew E w} {x : Fin n → Ew E w}
-    (hc : Valued.v c ≤ 1) (hx : x ∈ Lam P) : c • x ∈ Lam P := by
-  refine ⟨integralVector_smul hc hx.1, ?_⟩
-  have := reduceVector_smul (⟨c, mem_adicCompletionIntegers_iff_valuation_le_one.2 hc⟩ : LocalIntegerRing w) hx.1
-  rw [show co w ⟨c, mem_adicCompletionIntegers_iff_valuation_le_one.2 hc⟩ = c from rfl] at this
-  rw [this]
-  exact P.smul_mem _ hx.2
-
-theorem key {U : Submodule (Ew E w) (Fin (2 * Rank.r) → Ew E w)} {P : Submodule (kw w) (Fin (2 * Rank.r) → kw w)}
-    {M : Set (Fin (2 * Rank.r) → Ew E w)} (hM : ∀ y, y ∈ M ↔ (pw w).val • y ∈ Lam P)
-    (hR : Module.finrank (kw w) (ReducedSubspace₂ U) = Rank.r) (hP : Module.finrank (kw w) P = Rank.r) :
-    (∀ y, IsIntegralLocalVector₂ y ↔ ∃ a ∈ M ∩ (U : Set (Fin (2 * Rank.r) → Ew E w)), ∃ b ∈ M, ∃ c : Ew E w,
-      Valued.v c < 1 ∧ y = a + c • b) ↔ IsCompl (ReducedSubspace₂ U) P := by
-  have hp0 := (pw w).ne_zero
-  have hcb : ∀ {b : Fin (2 * Rank.r) → Ew E w} {c : Ew E w}, b ∈ M → Valued.v c < 1 → c • b ∈ Lam P := fun {b c} hb hc => by
-    have h1 : Valued.v ((pw w).val⁻¹ * c) ≤ 1 := by
-      rw [map_mul, map_inv₀, valuation_uniformizer₃, inv_mul_le_iff₀ (zero_lt_iff.2 WithZero.exp_ne_zero), mul_one]
-      exact le_exp_neg_one hc
-    have := smul_mem_preimageLattice h1 ((hM b).1 hb)
-    rwa [smul_smul, mul_assoc, mul_comm c, ← mul_assoc, inv_mul_cancel₀ hp0, one_mul] at this
-  have hint : ∀ {y : Fin (2 * Rank.r) → Ew E w}, IsIntegralLocalVector₂ y → y ∈ M := fun {y} hy => (hM y).2
-    ⟨integralVector_smul valuation_uniformizer_lt_one₄.le hy, by rw [reduceVector_smul_eq_zero_of_val_lt_one valuation_uniformizer_lt_one₄ hy]; exact P.zero_mem⟩
-  constructor
-  · intro H
-    have hsup : ReducedSubspace₂ U ⊔ P = ⊤ := by
-      refine eq_top_iff.2 fun z _ => ?_
-      obtain ⟨y, iy, rfl⟩ := exists_integral_residueVector_eq z
-      obtain ⟨a, ⟨ha, haU⟩, b, hb, c, hc, rfl⟩ := (H y).1 iy
-      have ia : IsIntegralLocalVector₂ a := (H a).2 ⟨a, ⟨ha, haU⟩, 0, hint integralVector_zero₂, 0, by simp, by simp⟩
-      have h2 := hcb hb hc
-      rw [reduceVector_add₂ ia h2.1]
-      exact Submodule.add_mem_sup ⟨a, haU, ia, rfl⟩ h2.2
-    have hd := Submodule.finrank_sup_add_finrank_inf_eq (ReducedSubspace₂ U) P
-    rw [hsup, finrank_top, hR, hP, Module.finrank_fin_fun] at hd
-    have hinf : ReducedSubspace₂ U ⊓ P = ⊥ := Submodule.finrank_eq_zero.1 (by omega)
-    exact ⟨disjoint_iff.2 hinf, codisjoint_iff.2 hsup⟩
-  · intro hC y
-    constructor
-    · intro iy
-      have : residueVector₂ y ∈ ReducedSubspace₂ U ⊔ P := by
-        rw [hC.sup_eq_top]
-        trivial
-      obtain ⟨r, ⟨x, hxU, ix, rfl⟩, p, hp, e⟩ := Submodule.mem_sup.1 this
-      have h3 : y - x ∈ Lam P := ⟨integralVector_sub₂ iy ix, by
-        rw [reduceVector_sub₂ iy ix, ← e, add_sub_cancel_left]; exact hp⟩
-      refine ⟨x, ⟨hint ix, hxU⟩, (pw w).val⁻¹ • (y - x), (hM _).2 ?_, _, valuation_uniformizer_lt_one₄, ?_⟩
-      · rwa [smul_smul, mul_inv_cancel₀ hp0, one_smul]
-      · rw [smul_smul, mul_inv_cancel₀ hp0, one_smul, add_sub_cancel]
-    · rintro ⟨a, ⟨ha, haU⟩, b, hb, c, hc, rfl⟩
-      have h1 := (hM a).1 ha
-      have h2 : residueVector₂ ((pw w).val • a) = 0 :=
-        (Submodule.disjoint_def.1 hC.disjoint) _ ⟨_, U.smul_mem _ haU, h1.1, rfl⟩ h1.2
-      obtain ⟨a', ia', e⟩ := exists_eq_uniformizer_smul_of_reduce_eq_zero h1.1 h2
-      rw [smul_right_injective _ hp0 e]
-      exact integralVector_add ia' (hcb hb hc).1
-
 end LatticeReductionBounds
 end IwahoriModel.AdelicLattices
 end
@@ -362,8 +306,6 @@ def SignatureMatrix : Matrix (UnitaryLift.EvenUnitaryIndex Rank.r) (UnitaryLift.
 theorem signatureMatrix_mul_self : SignatureMatrix * SignatureMatrix = 1 := by
   rw [SignatureMatrix, diagonal_mul_diagonal, ← diagonal_one]
   congr 1; funext k; rcases k with k | k <;> simp [signatureSigns]
-theorem signatureMatrix_conjTranspose : SignatureMatrixᴴ = SignatureMatrix := by
-  rw [SignatureMatrix, diagonal_conjTranspose]; congr 1; funext k; rcases k with k | k <;> simp [signatureSigns]
 variable {n : Type} [Fintype n] [DecidableEq n]
 theorem le_card (M : Matrix n n ℂ) (p : n → Prop) [DecidablePred p] (P : Submodule ℂ (n → ℂ))
     (hP : ∀ v ∈ P, v ≠ 0 → ∃ k, p k ∧ (M *ᵥ v) k ≠ 0) : Module.finrank ℂ P ≤ Fintype.card {k // p k} := by

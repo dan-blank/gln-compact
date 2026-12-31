@@ -2543,29 +2543,5 @@ theorem powSt (p : ℕ) [Fact p.Prime] (x : PadicHodge.Qp p) (n : ℕ) (hn : 0 <
     exact (gal_near g).trans hx
   exact (mul_inv_eq_one₀ hx0).1 (eq_one_of_pow hn hyn hy)
 
-theorem eig_near (p : ℕ) [Fact p.Prime] {N : ℕ} (M : Matrix (Fin N) (Fin N) (PadicHodge.Qp p)) {r : ℝ}
-    (_hr : r < 1) (hM : ∀ i j, ‖(M - 1) i j‖ ≤ r) (μ : PadicHodge.Qp p) (hμ : M.charpoly.IsRoot μ) :
-    ‖μ - 1‖ ≤ r := by
-  rw [Polynomial.IsRoot, Matrix.eval_charpoly, ← Matrix.exists_mulVec_eq_zero_iff] at hμ
-  obtain ⟨v, hv0, hv⟩ := hμ
-  obtain ⟨j0, hj0⟩ := Function.ne_iff.1 hv0
-  obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ (fun j => ‖v j‖) ⟨j0, Finset.mem_univ _⟩
-  have hvi : 0 < ‖v i‖ := by
-    refine lt_of_lt_of_le ?_ (hi j0 (Finset.mem_univ _))
-    exact norm_pos_iff.2 hj0
-  have hr0 : 0 ≤ r := (norm_nonneg _).trans (hM i i)
-  have e : Matrix.mulVec (M - 1) v = (μ - 1) • v := by
-    rw [Matrix.sub_mulVec, sub_eq_zero] at hv
-    rw [Matrix.sub_mulVec, Matrix.one_mulVec, sub_smul, one_smul, ← hv]
-    ext k
-    simp [Matrix.scalar_apply]
-  have key : ‖μ - 1‖ * ‖v i‖ ≤ r * ‖v i‖ := by
-    have := congrFun e i
-    rw [Pi.smul_apply, smul_eq_mul] at this
-    rw [← norm_mul, ← this, Matrix.mulVec, dotProduct]
-    refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun j _ => ?_
-    rw [norm_mul]
-    exact mul_le_mul (hM i j) (hi j (Finset.mem_univ _)) (norm_nonneg _) hr0
-  exact le_of_mul_le_mul_right key hvi
 end SemistableCompatibility
 end

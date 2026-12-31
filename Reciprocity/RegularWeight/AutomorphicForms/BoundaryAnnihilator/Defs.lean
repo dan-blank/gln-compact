@@ -201,14 +201,6 @@ structure FintzenShinSetting (S₀ : Finset (Pl E)) (J : LocalLevelFamily E) (v 
   cj : ∀ x ∈ J w₀, ∀ j, IsLocalUnitaryEmbedding w₀ j → unitaryLocalComponent (cP w₀) (j x) ∈ J (cP w₀)
   op : ∀ y, OpC W (plS ℓ pl y) (auxiliaryPlacePolynomial ℓ z y) (Z y)
   hk : HkF (Level.triv (Ql p) (unitaryProductLevel₂ J)) (plS ℓ pl) (auxiliaryPlacePolynomial ℓ z)
-def Out (S₀ S : Finset (Pl E)) (J : LocalLevelFamily E) (v : Pl E) (l : UnitaryWeight E) {X Λ : Type} [CommRing Λ] (f : Λ →+* ℂ) (pl : X → Pl E)
-    (z : ∀ x, MonoidAlgebra (Ql p) (GLv (Fin (2 * Rank.r)) (pl x))) (P : MvPolynomial X Λ → Prop) : Prop :=
-  ∃ (m : ℕ) (Pi : Fin m → Cusp E (Fin (2 * Rank.r))),
-    (∀ j, UnitaryTraceFormula.Coh l.a (Pi j) ∧ UnitaryTraceFormula.SphIn (Pi j) ∧ (∀ w ∉ S, ((Pi j).loc w).Sph) ∧
-      ∀ w e, (w = v ∨ w ∉ S₀) → cP w ≠ w → IsLocalUnitaryEmbedding w e → ∃ y, y ≠ 0 ∧ IsoAt (Level.triv ℂ (unitaryProductLevel₂ J)) e ((Pi j).loc w) y) ∧
-    ∀ (c : Fin m → X → ℂ) (Q : MvPolynomial X Λ),
-      (∀ j x e y, IsLocalUnitaryEmbedding (pl x) e → IsoAt (Level.triv ℂ (unitaryProductLevel₂ J)) e ((Pi j).loc (pl x)) y →
-        ((Pi j).loc (pl x)).π.asAlgebraHom (complexGroupAlgebraImage ι (z x)) y = c j x • y) → (∀ j, MvPolynomial.eval₂ f (c j) Q = 0) → P Q
 end defs
 def ForAllCMFieldsPrimes (P : ∀ (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime], Prop) : Prop :=
   ∀ (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime], P E p
@@ -334,28 +326,16 @@ def ForAllFintzenShinSettings (P : ∀ (N₁ : ℕ) (E : Fld) [NumberField E] [I
     (Z : X ⊕ IxL E ℓ → UUa E →₀ Matrix (Fin d) (Fin d) (Ol p)), Prop) : Prop :=
   ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S J ℓ => ∀ ι v w₀ l d k W W₀ lam X pl z Z, FintzenShinSetting ι S₀ J v w₀ l k W W₀ lam ℓ pl z Z →
     P N₁ E p S₀ S J ℓ ι v w₀ l d k W₀ lam X pl z Z
-def ModTorsionCoefficientProperty : Prop := ForAllFintzenShinSettings fun N₁ E _ _ p _ S₀ S J ℓ ι v w₀ l d k W₀ lam X pl z Z => ∀ (lam' : unitaryProductLevel₂ J →* Multiplicative (ZMod (p ^ k)))
-  (κ : Representation (Ol p) (unitaryProductLevel₂ J) (ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k))) 𝓜 ev, (∀ u h, lam' u = lam ⟨unitaryLocalComponent w₀ u.1, h⟩) → WeightedShifting.IsARep p k lam' κ →
-  PolynomialRingModel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) W₀ κ Z 𝓜 ev → Out ι S₀ S J v l (toC ι) pl z fun Q => ∀ y : groupCohomology 𝓜 (middleDegree E),
-    (polynomialGenericElement E (Ol p) X ℓ * MvPolynomial.rename Sum.inl Q) • y ∈
-      powerTorsionSubmodule (algebraMap (Ol p) (MvPolynomial (X ⊕ IxL E ℓ) (Ol p)) p) (groupCohomology 𝓜 (middleDegree E))
-def ModTorsionPropertyOfInputs : Prop := CoefficientCharacterDecomposition → TwK → BrK → GenericClassesCuspidal → HeckeLevelAndRingChange → PaV → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → ModTorsionCoefficientProperty
 def ExU : Prop := ForAllCMFieldsPrimes fun E _ _ p _ => ∀ (S₀ : Finset (Pl E)) (J : LocalLevelFamily E) (ℓ : ℕ) ι v w₀ l (d k : ℕ) W W₀ lam (X : Type) (pl : X → Pl E) z Z
   (N : Type) [AddCommGroup N] [Module (Ol p) N] (κ₀ : Representation (Ol p) (unitaryProductLevel₂ J) N), (∀ w, cP w ∈ S₀ ↔ w ∈ S₀) →
   FintzenShinSetting (d := d) ι S₀ J v w₀ l k W W₀ lam ℓ pl z Z → (∀ u, unitaryLocalComponent w₀ u.1 = 1 → κ₀ u = 1) → ∃ 𝓜 ev, PolynomialRingModel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) W₀ κ₀ Z 𝓜 ev
 def UnitaryModelExistenceImplication : Prop := ExA → IntegralDuality.UnitarySPartExists → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → ExU
-def TorsionCoefficientProperty : Prop := ForAllFintzenShinSettings fun N₁ E _ _ p _ S₀ S J ℓ ι v w₀ l d k W₀ lam X pl z Z => ∀ (r : ℕ) 𝓜 ev,
-  PolynomialRingModel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) W₀ (1 : Representation (Ol p) (unitaryProductLevel₂ J) (Fin r → WeightedShifting.Ok p k)) Z 𝓜 ev →
-  Out ι S₀ S J v l (toC ι) pl z fun Q => ∀ y ∈ InteriorCohomology (unitaryIsotropicSubspaces E (MonoidHom.id _)).spanDownwardFamily 𝓜 (middleDegree E),
-    (polynomialGenericElement E (Ol p) X ℓ ^ N₁ * MvPolynomial.rename Sum.inl Q) • y = 0
-def TorsionPropertyOfInputs : Prop := ModTorsionCoefficientProperty → VanishingInModel → ExU → ModelFunctoriality₂ → ModelExactness → ClassZeroOfComponentsZero → IndMap → InteriorClassLifting → CoefficientShortExactSequence → CoefficientCharacterDecomposition → PaV → OpZ → IntegralDuality.InteriorMapNaturality → TorsionCoefficientProperty
 def FintzenShinLevelExists : Prop := ForAllCMFieldsPrimes fun E _ _ p _ => ∀ (S₀ S : Finset (Pl E)) (J : LocalLevelFamily E) (v w₀ : Pl E) (k m : ℕ), LevelShape p S₀ S J →
   (S₀ : Set (Pl E)) = UnitaryTraceFormula.ovP E p → w₀ ∈ S₀ → w₀ ≠ v → w₀ ≠ cP v → ∃ (J' : LocalLevelFamily E) (lam : J' w₀ →* Multiplicative (ZMod (p ^ k))),
   LevelShape p S₀ S J' ∧ (∀ w, J' w ≤ J w) ∧ (∀ w, w ∉ S₀ ∨ w = v ∨ w = cP v → J' w = J w) ∧
   (∀ w ∈ S₀, w ≠ v → w ≠ cP v → J' w ≤ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w (2 * Rank.r) m) ∧ (∃ r₀ X₀, IsCuspidalType p k r₀ (J' w₀) lam X₀) ∧
   ∀ x ∈ J' w₀, ∀ j, IsLocalUnitaryEmbedding w₀ j → unitaryLocalComponent (cP w₀) (j x) ∈ J' (cP w₀)
 def LevFSOf : Prop := FSEx → FintzenShinLevelExists
-def TopOf : Prop := TorsionCoefficientProperty → TorsionCoefficientKernel false → ExU → FintzenShinLevelExists → HkExt → HeckeLevelAndRingChange → OpZ → PaV → GenericElementCompatibility → IntegralDuality.InteriorMapNaturality → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → MaximalLevelStatement
 end VectorRepresentationStatements
 end AutomorphicCohomology
 end
@@ -859,8 +839,6 @@ instance instModuleModel (h : Hyp f K e W W₀ κ₀ o Z) : Module (MvPolynomial
   Module.compHom (EquivariantVectorFunctions W₀ κ₀) (phi h).toRingHom
 def toV (h : Hyp f K e W W₀ κ₀ o Z) (x : EquivariantFunctionModel h) : EquivariantVectorFunctions W₀ κ₀ := x
 def ofV (h : Hyp f K e W W₀ κ₀ o Z) (x : EquivariantVectorFunctions W₀ κ₀) : EquivariantFunctionModel h := x
-theorem equivariantFunctionModel_smul (h : Hyp f K e W W₀ κ₀ o Z) (p : MvPolynomial Y Λ) (x : EquivariantFunctionModel h) :
-    toV h (p • x) = phi h p (toV h x) := rfl
 def leftTranslationModelRep (h : Hyp f K e W W₀ κ₀ o Z) (ι : Γ →* 𝒢) : Representation (MvPolynomial Y Λ) Γ (EquivariantFunctionModel h) where
   toFun γ :=
     { toFun := fun F => ofV h (tr ι γ (toV h F))
@@ -1393,9 +1371,6 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
-namespace ModelShortExact
-open AutomorphicCohomology.VectorRepresentationStatements
-end ModelShortExact
 theorem ModelShortExact.modelExactness_holds : VectorRepresentationStatements.ModelExactness := by
   intro Λ Γ 𝒢 Y _ _ _ d ι K W₀ Z N N' N'' _ _ _ _ _ _ κ κ' κ'' 𝓜 𝓜' 𝓜'' ev ev' ev'' φ ψ u u' hM hM' hM'' hφ hψ
     hu hu' hi hx hs
@@ -1924,7 +1899,6 @@ theorem memTriv (K : Subgroup 𝒢) (f : 𝒢 → N) : f ∈ (Level.triv S K).su
     rw [Units.val_one, one_smul]; exact h k.1 k.2 g
 def mkF (K : Subgroup 𝒢) (f : 𝒢 → N) (hf : ∀ k ∈ K, ∀ g, f (g * k) = f g) : ArithmeticGroupCohomology.Fn (Level.triv S K).scalarHeckeAction N :=
   ⟨f, (memTriv K f).2 hf⟩
-theorem mkInvariantFunction_val (K : Subgroup 𝒢) (f : 𝒢 → N) (hf) : (mkF (S := S) K f hf).val = f := rfl
 def valHom {L : Level S 𝒢} {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) : ArithmeticGroupCohomology.Fn a N →+ (𝒢 → N) where
   toFun := ArithmeticGroupCohomology.Fn.val
   map_zero' := rfl
@@ -1934,8 +1908,6 @@ def postcompTrivialLevel (K : Subgroup 𝒢) {S' N' : Type} [CommRing S'] [AddCo
   toFun f := mkF K (fun g => u (f.val g)) fun k hk g => by rw [(memTriv K f.val).1 f.2 k hk g]
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => map_zero u
   map_add' f f' := ArithmeticGroupCohomology.Fn.ext fun g => map_add u (f.val g) (f'.val g)
-theorem postcompTrivialLevel_val (K : Subgroup 𝒢) {S' N' : Type} [CommRing S'] [AddCommGroup N'] [Module S' N'] (u : N →+ N') (f : ArithmeticGroupCohomology.Fn (Level.triv S K).scalarHeckeAction N) (g : 𝒢) :
-    (postcompTrivialLevel (S' := S') K u f).val g = u (f.val g) := rfl
 end gen
 section rep
 variable {S G I : Type} [CommRing S] [Group G] {V : I → Type} [∀ i, AddCommGroup (V i)] [∀ i, Module S (V i)]
@@ -1943,15 +1915,12 @@ def piRep (ρs : ∀ i, Representation S G (V i)) : Representation S G (∀ i, V
   toFun γ := LinearMap.pi fun i => (ρs i γ).comp (LinearMap.proj i)
   map_one' := LinearMap.ext fun v => funext fun i => by simp
   map_mul' x y := LinearMap.ext fun v => funext fun i => by simp
-theorem piRep_ap (ρs : ∀ i, Representation S G (V i)) (γ : G) (v : ∀ i, V i) (i : I) : piRep ρs γ v i = ρs i γ (v i) := rfl
 def tw {H W : Type} [Group H] [AddCommGroup W] [Module S W] (σ : Representation S G W) (j : H →* G) (χ : H →* Sˣ) :
     Representation S H W where
   toFun γ := ((χ γ)⁻¹ : Sˣ).val • σ (j γ)
   map_one' := LinearMap.ext fun v => by simp
   map_mul' x y := LinearMap.ext fun v => by
     simp only [map_mul, mul_inv, Units.val_mul, LinearMap.smul_apply, Module.End.mul_apply, map_smul, smul_smul, mul_comm]
-theorem tw_ap {H W : Type} [Group H] [AddCommGroup W] [Module S W] (σ : Representation S G W) (j : H →* G) (χ : H →* Sˣ)
-    (γ : H) (v : W) : tw σ j χ γ v = ((χ γ)⁻¹ : Sˣ).val • σ (j γ) v := rfl
 end rep
 end TrivialLevelCharacterTwist
 end AutomorphicCohomology
@@ -2004,8 +1973,6 @@ def restrictAwayFromIdempotent (hS : IntegralDuality.SPartProjection ι K Kp Γ'
     rw [h2, hχ ⟨_, hq⟩ (e_w hS k), Units.val_one, one_smul]
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => rfl
   map_add' F F' := ArithmeticGroupCohomology.Fn.ext fun g => rfl
-theorem restrictAwayFromIdempotent_val (hS : IntegralDuality.SPartProjection ι K Kp Γ' e) (L : Level S 𝒢) {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) (hK : L.K = K)
-    (hχ : ∀ x : L.K, e x.1 = 1 → L.χ x = 1) (F : ArithmeticGroupCohomology.Fn a V) (g : 𝒢) : (restrictAwayFromIdempotent hS L a hK hχ F).val g = F.val ((e g)⁻¹ * g) := rfl
 def pulledBackLevelCharacter (hS : IntegralDuality.SPartProjection ι K Kp Γ' e) (L : Level S 𝒢) (hK : L.K = K) : Γ' →* Sˣ :=
   L.χ.comp ((Subgroup.inclusion hK.ge).comp (eK hS))
 theorem restrictAwayFromIdempotent_equivariant (hS : IntegralDuality.SPartProjection ι K Kp Γ' e) (L : Level S 𝒢) {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) (hK : L.K = K)
@@ -2048,8 +2015,6 @@ def postcompLinear {N N' : Type} [AddCommGroup N] [Module S N] [AddCommGroup N']
     show w ((c • f).val g) = (c • postcompTrivialLevel K w.toAddMonoidHom f).val g
     rw [trivialLevel_smul_val, trivialLevel_smul_val]
     exact w.map_smul c (f.val g)
-theorem postcompLinear_val {N N' : Type} [AddCommGroup N] [Module S N] [AddCommGroup N'] [Module S N'] (w : N →ₗ[S] N') (f) (g : 𝒢) :
-    (postcompLinear K w f).val g = w (f.val g) := rfl
 def piCoefficientProj₂ (i : I) : coefficientModule (Level.triv S K).scalarHeckeAction (piRep ρs) j ⟶ coefficientModule (Level.triv S K).scalarHeckeAction (ρs i) j :=
   Rep.ofHom ⟨postcompLinear K (LinearMap.proj i), fun γ => LinearMap.ext fun f => ArithmeticGroupCohomology.Fn.ext fun g => rfl⟩
 def incR (i : I) : coefficientModule (Level.triv S K).scalarHeckeAction (ρs i) j ⟶ coefficientModule (Level.triv S K).scalarHeckeAction (piRep ρs) j :=
@@ -2680,7 +2645,6 @@ namespace TwistedBasisCondition
 namespace TwistedBasisFunction
 variable [Rank] {E : Fld} [NumberField E] [IsCMField E] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {v : Pl E} {d : ℕ}
   {D : Type} [Fintype D] [DecidableEq D] {N : Type} [AddCommGroup N] [Module (Ol p) N]
-theorem toComplex_eq (c : Ol p) : toC ι c = ι (toQ (p := p) c) := rfl
 def uU (u₀ : N →ₛₗ[toC ι] ℂ) : (Fin d → N) →ₛₗ[toC ι] (Fin d → ℂ) where
   toFun y c := u₀ (y c)
   map_add' y y' := by funext c; simp

@@ -81,9 +81,6 @@ theorem law_eq_law_iff (y : RealFiltration L') : x.law = y.law ↔ ∀ a, val (x
 theorem law_const (c : ℝ) : (const c : RealFiltration L).law = ENNReal.ofReal (mass L) • Measure.dirac c :=
   law_eq _ fun a => by by_cases h : a ≤ c <;> simp [step_const, h, val_top, val_bot]
 
-theorem law_translate (c : ℝ) : (x.translate c).law = x.law.map (· + c) := law_eq _ fun a => by
-  rw [Measure.map_apply (by fun_prop) measurableSet_Ici, preimage_add_const_Ici, law_Ici, step_translate]
-
 theorem law_smul (c : ℝ≥0) : (c • x).law = x.law.map (fun a : ℝ => c * a) := by
   obtain rfl | ne := eq_or_ne c 0
   · simp [RealFiltration.zero_smul, ← const_zero, law_const, law_univ]
@@ -98,23 +95,6 @@ theorem continuousAt_step {a : ℝ} (h : x.law {a} = 0) : ContinuousAt x.step a 
   refine continuousAt_iff_continuous_left'_right'.2 ⟨x.tendsto_step_nhdsLT a, ?_⟩
   rw [ContinuousWithinAt, ← e]
   exact x.tendsto_step_nhdsGT a
-
-theorem continuousAt_step_left {a : ℝ} (h : x.law {a} = 0) :
-    ContinuousAt (fun y : RealFiltration L => y.step a) x := by
-  refine Metric.tendsto_nhds.2 fun ε pos => ?_
-  obtain ⟨r, hr, near⟩ := Metric.nhds_basis_closedBall.eventually_iff.1
-    (Metric.tendsto_nhds.1 (x.continuousAt_step h) (ε / 4) (by positivity))
-  have small : ∀ᶠ y in 𝓝 x, dist y x ^ 2 < ε / 4 * r ^ 2 :=
-    ContinuousAt.eventually_lt (by fun_prop) continuousAt_const (by simp; positivity)
-  filter_upwards [small] with y hy
-  have h₁ := lt_of_mul_lt_mul_right ((relVal_mul_sq_le y x (a - r) hr.le).trans_lt hy) (sq_nonneg r)
-  have h₂ := lt_of_mul_lt_mul_right ((relVal_mul_sq_le x y a hr.le).trans_lt (dist_comm x y ▸ hy)) (sq_nonneg r)
-  have h₃ := @near (a - r) (by simp [abs_of_pos hr])
-  have h₄ := @near (a + r) (by simp [abs_of_pos hr])
-  rw [sub_add_cancel] at h₁
-  rw [dist_eq_relVal_add_relVal] at h₃ h₄ ⊢
-  linarith [relVal_triangle (y.step a) (x.step (a - r)) (x.step a), relVal_nonneg (x.step a) (x.step (a - r)),
-    relVal_triangle (x.step a) (x.step (a + r)) (y.step a), relVal_nonneg (x.step (a + r)) (x.step a)]
 
 theorem integral_primitive_law {w : ℝ → ℝ} (hw : Continuous w)
     (h : Integrable fun a => w a * layerCakeIntegrand val x.step a) :
@@ -163,19 +143,5 @@ theorem integral_sq_law : ∫ a, a ^ 2 ∂x.law = ‖x‖ ^ 2 := by
     ← integral_const_mul]
   congr 1 with a
   rw [integral_id]; ring
-
-theorem lintegral_exp_eq_lintegral_measure_Ici (μ : Measure ℝ) [SFinite μ] :
-    ∫⁻ a, .ofReal (Real.exp a) ∂μ = ∫⁻ a, .ofReal (Real.exp a) * μ (Ici a) := by
-  have e (b : ℝ) : ENNReal.ofReal (Real.exp b) = ∫⁻ a, (Iic b).indicator (fun a => .ofReal (Real.exp a)) a := by
-    rw [lintegral_indicator measurableSet_Iic,
-      ← ofReal_integral_eq_lintegral_ofReal (integrableOn_exp_Iic b) (.of_forall Real.exp_nonneg), integral_exp_Iic]
-  rw [lintegral_congr e, lintegral_lintegral_swap]
-  · exact lintegral_congr fun a => lintegral_indicator_const (measurableSet_Ici (a := a)) _
-  · exact (Measurable.indicator (f := fun p : ℝ × ℝ => ENNReal.ofReal (Real.exp p.2)) (by fun_prop)
-      (measurableSet_le measurable_snd measurable_fst)).aemeasurable
-
-theorem lintegral_exp_law :
-    ∫⁻ a, .ofReal (Real.exp a) ∂x.law = ∫⁻ a, .ofReal (Real.exp a * val (x.step a)) := by
-  simp only [lintegral_exp_eq_lintegral_measure_Ici, law_Ici, ENNReal.ofReal_mul (Real.exp_nonneg _)]
 
 end RealFiltration

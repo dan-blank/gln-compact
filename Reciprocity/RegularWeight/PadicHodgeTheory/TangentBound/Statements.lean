@@ -104,18 +104,6 @@ def partialWeightSum {m : ℕ} (w : Fin m → ℤ) (i : ℕ) : ℤ := ∑ l : Fi
 def inverseCharacter₄ {A : Type} [CommRing A] (η : Γ p → Aˣ) (g : Γ p) : Aˣ := (η g)⁻¹
 
 variable (p)
-def RefinedCrystallinePoint : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (m g f : ℕ)
-  (ρ : Γ p → GL (Fin m) (OE E)) (η : ℕ → Γ p → (OE E)ˣ) (A₀ : Matrix (Fin m) (Fin m) (Qp p))
-  (wt : Γ p → Fin m → ℤ) (ew : ℕ → Γ p → ℤ) (k : ℕ → Sg E → ℕ),
-  Big H E → Rp H (fun h => (ρ h).val) → Crys H (toL ρ) → RDx H f → EichlerShimuraIwahori.HasFrobeniusMatrix H (toL ρ) f A₀ →
-  A₀.BlockTriangular id →
-  (∀ i, Crys H (chL (η i)) ∧
-    EichlerShimuraIwahori.HasFrobeniusMatrix H (chL (η i)) f (Matrix.scalar (Fin 1) (∏ l : Fin m, if l.val < i then A₀ l l else 1))) →
-  (∀ δ, Monotone (wt δ) ∧ PhiModuleTheory.T.DBs (toL ρ) δ (wt δ)) → (∀ i δ, PhiModuleTheory.T.DBs (chL (η i)) δ ![ew i δ]) →
-  (∀ i δ, 1 ≤ i → i ≤ m → ew i δ ≤ g + partialWeightSum (wt δ) i) →
-  (∀ i δ σ, 1 ≤ i → i ≤ m → Cmp δ σ → (k i σ : ℤ) ≤ g + partialWeightSum (wt δ) i - ew i δ) →
-  ∀ i, 1 ≤ i → i ≤ m → HasPer H (twistedExteriorPower₂ i (fun h => (ρ h).val) (η i)) (AlgHom.id ℤ_[p] (OE E)) g (k i)
-
 def DiagonalPointGenericity : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (m g f : ℕ)
   (χ : Fin m → Γ p → (OE E)ˣ) (α : Fin m → Qp p) (η : ℕ → Γ p → (OE E)ˣ) (wt : Γ p → Fin m → ℤ)
   (ew : ℕ → Γ p → ℤ) (k : ℕ → Sg E → ℕ),
@@ -276,9 +264,6 @@ theorem iter_one (f : ℕ) : (coeffTensorMap (Qp p) (φB (p := p)))^[f] (1 : Qp 
 
 theorem scalar_fin_one_apply {R : Type} [CommRing R] (c : R) : (Matrix.scalar (Fin 1) c : Matrix (Fin 1) (Fin 1) R) 0 0 = c := by
   simp [Matrix.scalar_apply]
-
-theorem scal_00 (c : Qp p) : ((Matrix.scalar (Fin 1) c).map (algebraMap (Qp p) (EichlerShimuraIwahori.BQ p))) 0 0 =
-    algebraMap (Qp p) (EichlerShimuraIwahori.BQ p) c := by simp
 
 theorem frobeniusMatrix_char_mul₂ (H : Subgroup (Γ p)) (f : ℕ) (ψ₁ ψ₂ : Γ p → (OE E)ˣ) (c₁ c₂ : Qp p)
     (h₁ : EichlerShimuraIwahori.HasFrobeniusMatrix H (chL ψ₁) f (Matrix.scalar (Fin 1) c₁)) (h₂ : EichlerShimuraIwahori.HasFrobeniusMatrix H (chL ψ₂) f (Matrix.scalar (Fin 1) c₂)) :
@@ -576,22 +561,7 @@ namespace PeriodModule
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-def HasPerQ {ι : Type} [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p)) (V : Γ p → Matrix ι ι (Qp p)) (g : ℕ)
-    (k : Γ p → ℕ) : Prop :=
-  ∃ (E' : PadicCoeffField p) (_ : FiniteDimensional ℚ_[p] E') (V' : Γ p → Matrix ι ι (PadicHodge.OE E')),
-    Big H E' ∧ Rp H V' ∧ (∀ h ∈ H, (V' h).map (PadicHodge.OE E').val = V h) ∧
-    HasPer H V' (AlgHom.id ℤ_[p] (PadicHodge.OE E')) g fun σ => k (Classical.epsilon fun δ => Cmp δ σ)
-
 variable (p)
-def PerLim : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p)) (E : PadicCoeffField p)
-  [FiniteDimensional ℚ_[p] E] (V : Γ p → Matrix ι ι (PadicHodge.OE E)) (r : ℕ → Γ p → Matrix ι ι (Qp p)) (ε : ℕ → ℝ) (g : ℕ)
-  (k : Γ p → ℕ), Big H E → Rp H V →
-  (∀ δ δ', (∀ a, (∀ h ∈ H, h a = a) → δ⁻¹ a = δ'⁻¹ a) → k δ = k δ') →
-  Filter.Tendsto ε Filter.atTop (nhds 0) →
-  (∀ n, ∀ h ∈ H, ∀ a b, ‖r n h a b - ((V h a b : PadicHodge.OE E) : Qp p)‖ ≤ ε n) →
-  (∀ n, HasPerQ H (r n) g k) →
-  HasPer H V (AlgHom.id ℤ_[p] (PadicHodge.OE E)) g fun σ => k (Classical.epsilon fun δ => Cmp δ σ)
-
 def PerLimE : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p)) (E : PadicCoeffField p)
   [FiniteDimensional ℚ_[p] E] (V : Γ p → Matrix ι ι (PadicHodge.OE E)) (F : ℕ → PadicCoeffField p) [∀ n, FiniteDimensional ℚ_[p] (F n)] (hF : ∀ n, E ≤ F n)
   (r : ∀ n, Γ p → Matrix ι ι (PadicHodge.OE (F n))) (ε : ℕ → ℝ) (g : ℕ) (k : Sg E → ℕ),
@@ -625,18 +595,6 @@ def CrystallineCharOneEmbedding : Prop := ∀ (E : PadicCoeffField p) [FiniteDim
     (∀ h ∈ H, (p : PadicHodge.OE E') ^ 2 ∣ ((ψ h : (PadicHodge.OE E')ˣ) : PadicHodge.OE E') - 1) ∧
     ∀ δ, PhiModuleTheory.T.DBs (chL ψ) δ ![if (∀ a : Qp p, (∀ h ∈ H, h a = a) → δ a = δ₀ a) then (M : ℤ) else 0]
 
-def WCrisK : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (m g f : ℕ)
-  (ρ : Γ p → GL (Fin m) (PadicHodge.OE E)) (η : ℕ → Γ p → (PadicHodge.OE E)ˣ) (A₀ : Matrix (Fin m) (Fin m) (Qp p)) (a : Fin m → Qp p)
-  (wt : Γ p → Fin m → ℤ) (ew : ℕ → Γ p → ℤ) (k : ℕ → Sg E → ℕ),
-  Big H E → Rp H (fun h => (ρ h).val) → Crys H (toL ρ) → RDx H f → EichlerShimuraIwahori.HasFrobeniusMatrix H (toL ρ) f A₀ →
-  A₀.charpoly = ∏ l, (Polynomial.X - Polynomial.C (a l)) → Function.Injective a →
-  (∀ i, Crys H (chL (η i)) ∧
-    EichlerShimuraIwahori.HasFrobeniusMatrix H (chL (η i)) f (Matrix.scalar (Fin 1) (∏ l : Fin m, if l.val < i then a l else 1))) →
-  (∀ δ, Monotone (wt δ) ∧ PhiModuleTheory.T.DBs (toL ρ) δ (wt δ)) → (∀ i δ, PhiModuleTheory.T.DBs (chL (η i)) δ ![ew i δ]) →
-  (∀ i δ, 1 ≤ i → i ≤ m → ew i δ ≤ g + partialWeightSum (wt δ) i) →
-  (∀ i δ σ, 1 ≤ i → i ≤ m → Cmp δ σ → (k i σ : ℤ) ≤ g + partialWeightSum (wt δ) i - ew i δ) →
-  ∀ i, 1 ≤ i → i ≤ m → HasPer H (twistedExteriorPower₂ i (fun h => (ρ h).val) (η i)) (AlgHom.id ℤ_[p] (PadicHodge.OE E)) g (k i)
-
 def WCrisK1 : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (m g f i : ℕ)
   (ρ : Γ p → GL (Fin m) (PadicHodge.OE E)) (η : Γ p → (PadicHodge.OE E)ˣ) (A₀ : Matrix (Fin m) (Fin m) (Qp p)) (a : Fin m → Qp p)
   (wt : Γ p → Fin m → ℤ) (ew : Γ p → ℤ) (k : Sg E → ℕ),
@@ -646,29 +604,6 @@ def WCrisK1 : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] 
   (∀ δ, Monotone (wt δ) ∧ PhiModuleTheory.T.DBs (toL ρ) δ (wt δ)) → (∀ δ, PhiModuleTheory.T.DBs (chL η) δ ![ew δ]) →
   (∀ δ, ew δ ≤ g + partialWeightSum (wt δ) i) → (∀ δ σ, Cmp δ σ → (k σ : ℤ) ≤ g + partialWeightSum (wt δ) i - ew δ) →
   HasPer H (twistedExteriorPower₂ i (fun h => (ρ h).val) η) (AlgHom.id ℤ_[p] (PadicHodge.OE E)) g k
-
-def PeriodOrderBoundNearDiagonal : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (m g c : ℕ) (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (k : Fld) (P : Ideal Zb)
-  (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) A.R) (η : ℕ → G → A.Rˣ) (ϖ : LocalLiftingRing.OE E)
-  (IsB : Sg E → Prop) (kB : ℕ → Sg E → ℕ) (x₀ : A.R →+* PadicHodge.OE E),
-  PadicHodge.Ind j P → FiniteDimensional ℚ k → Big (localGaloisComap j k P) E → 1 ≤ c →
-  (‖((ϖ : LocalLiftingRing.OE E) : Qp p)‖ < 1 ∧ ∀ o : LocalLiftingRing.OE E, ‖((o : LocalLiftingRing.OE E) : Qp p)‖ < 1 → ϖ ∣ o) →
-  (∀ o : LocalLiftingRing.OE E, ((x₀ (algebraMap (LocalLiftingRing.OE E) A.R o) : PadicHodge.OE E) : Qp p) = o) →
-  (∀ a ∈ loc k P, ∀ b ∈ loc k P, ρ (a * b) = ρ a * ρ b) → ρ 1 = 1 →
-  (∀ K : ℕ, ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ h ∈ loc k P, h ∈ Gal N → ∀ a b,
-    (ρ h - 1) a b ∈ IsLocalRing.maximalIdeal A.R ^ K) →
-  (∀ h ∈ loc k P, ∀ a b, (ρ h - 1) a b ∈ Ideal.span {algebraMap (LocalLiftingRing.OE E) A.R ϖ ^ c}) →
-  (∀ i, ∀ a ∈ loc k P, ∀ b ∈ loc k P, η i (a * b) = η i a * η i b) →
-  (∀ i, ∀ K : ℕ, ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ h ∈ loc k P, h ∈ Gal N →
-    ((η i h : A.Rˣ) : A.R) - 1 ∈ IsLocalRing.maximalIdeal A.R ^ K) →
-  (∀ i h, h ∈ loc k P → ((η i h : A.Rˣ) : A.R) - 1 ∈ Ideal.span {algebraMap (LocalLiftingRing.OE E) A.R ϖ ^ c}) →
-  (∀ i σ, 1 ≤ i → i ≤ m → IsB σ → ¬ HasPer (localGaloisComap j k P)
-    (twistedExteriorPower₂ i (fun γ => (ρ (res j γ)).map x₀) (fun γ => Units.map x₀.toMonoidHom (η i (res j γ))))
-    (AlgHom.id ℤ_[p] (PadicHodge.OE E)) g (Function.update (kB i) σ (kB i σ + 1))) →
-  ∃ s : A.R, x₀ s ≠ 0 ∧ ∀ (E' : PadicCoeffField p) (h : E ≤ E') (x : A.R →+* PadicHodge.OE E'), FiniteDimensional ℚ_[p] E' →
-    (∀ o : LocalLiftingRing.OE E, ((x (algebraMap (LocalLiftingRing.OE E) A.R o) : PadicHodge.OE E') : Qp p) = o) → x s ≠ 0 →
-    ∀ i σ, 1 ≤ i → i ≤ m → IsB σ → ¬ HasPer (localGaloisComap j k P)
-      (twistedExteriorPower₂ i (fun γ => (ρ (res j γ)).map x) (fun γ => Units.map x.toMonoidHom (η i (res j γ))))
-      (inc h) g (Function.update (kB i) σ (kB i σ + 1))
 
 def IsTwistedInvariantPeriod {E : PadicCoeffField p} (H : Subgroup (Γ p)) (ψ : Γ p → (PadicHodge.OE E)ˣ) (g : ℕ) (z : BmaxPlusWithCoefficients p (PadicHodge.OE E)) : Prop :=
   ∀ h ∈ H, BreuilKisin.aB _ ((ψ h : (PadicHodge.OE E)ˣ) : PadicHodge.OE E) * BreuilKisin.gB _ h z = PadicHodge.W.zB p _ (chi h) ^ g * z
@@ -734,18 +669,6 @@ def DiagonalPointIsBasePoint : Prop := ∀ (E : PadicCoeffField p) [FiniteDimens
   (∀ i δ σ, 1 ≤ i → i ≤ m → Cmp δ σ → IsB σ → (kB i σ : ℤ) = g + partialWeightSum (wt δ) i - ew i δ) →
   (∀ i δ, 1 ≤ i → i ≤ m → ew i δ ≤ g + partialWeightSum (wt δ) i) →
   BasePointHypotheses H m g IsB kB IsA lo hi (dgG χ) η wt ew
-
-def EtaFam : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (Gp : Type) [Group Gp] (D : Subgroup Gp)
-  (θ : Gp → (LocalLiftingRing.OE E)ˣ) (X : A.R), (∀ a ∈ D, ∀ b ∈ D, θ (a * b) = θ a * θ b) →
-  (∀ h ∈ D, (p : LocalLiftingRing.OE E) ^ 2 ∣ ((θ h : (LocalLiftingRing.OE E)ˣ) : LocalLiftingRing.OE E) - 1) →
-  ∃ θX : Gp → A.Rˣ, (∀ a ∈ D, ∀ b ∈ D, θX (a * b) = θX a * θX b) ∧
-    (∀ h ∈ D, (p : A.R) ^ 2 ∣ ((θX h : A.Rˣ) : A.R) - 1) ∧
-    (∀ (K : ℕ) (h : Gp), h ∈ D → (p : LocalLiftingRing.OE E) ^ K ∣ ((θ h : (LocalLiftingRing.OE E)ˣ) : LocalLiftingRing.OE E) - 1 →
-      (p : A.R) ^ K ∣ ((θX h : A.Rˣ) : A.R) - 1) ∧
-    (∀ (E' : PadicCoeffField p) (x : A.R →+* PadicHodge.OE E') (n : ℕ), (∀ o : LocalLiftingRing.OE E, ((x (algebraMap (LocalLiftingRing.OE E) A.R o) : PadicHodge.OE E') : Qp p) = o) →
-      x X = n → ∀ h ∈ D, ((x ((θX h : A.Rˣ) : A.R) : PadicHodge.OE E') : Qp p) = (((θ h : (LocalLiftingRing.OE E)ˣ) : LocalLiftingRing.OE E) : Qp p) ^ n) ∧
-    ∀ (Dv : A.R →ₗ[LocalLiftingRing.OE E] Qp p) (x : A.R →ₐ[LocalLiftingRing.OE E] Qp p), (∀ a b, Dv (a * b) = x a * Dv b + x b * Dv a) →
-      (∃ C : ℝ, ∀ a, ‖x a‖ ≤ C ∧ ‖Dv a‖ ≤ C) → Dv X = 0 → ∀ h ∈ D, Dv ((θX h : A.Rˣ) : A.R) = 0
 
 def StepLoc : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (m g c : ℕ) (ι₀ : Type) [Fintype ι₀] (Rs : LocalLiftingRing.CompleteNoetherianLocalAlgebra E)
   (k : Fld) (P : ι₀ → Ideal Zb) (j : ι₀ → Qb →+* Qp p) (ρ : ι₀ → G → Matrix (Fin m) (Fin m) Rs.R)

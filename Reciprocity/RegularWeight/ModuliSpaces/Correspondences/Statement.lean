@@ -172,7 +172,6 @@ abbrev ia : c.A.Xs ⟶ c.S.X := c.A.i ≫ c.a
 def AtK (x : c.A.Pts) (u : NaiveModuliObject c.i c.κ) : Prop := c.toCx.IsObjectAtPoint c.sκ (x.1 ≫ c.ia) u
 def Has (Q : AbelianSchemeWithAction c.D.O c.κ c.D.g → Prop) : Set (RationalPointOver c.A.fs) := {x | ∃ u, c.AtK x u ∧ Q (toAbelianSchemeWithAction u)}
 def NonOrdinaryStratum (w : c.D.I) : Set (RationalPointOver c.A.fs) := c.Has fun X => ¬ c.L.IsOrdinaryAtPlace₂ w X
-def BasicStratum (w : c.D.I) : Set (RationalPointOver c.A.fs) := c.Has fun X => c.L.Bas w X
 def PS (w : c.D.I) : Set (RationalPointOver c.A.fs) := c.Has fun X => c.L.SSp w X
 def clo (P : Set (RationalPointOver c.A.fs)) : Set c.A.Xs := closure (RationalPointOver.pt '' P)
 end Cy
@@ -183,30 +182,6 @@ def PtClosed {κ : Type} [Field κ] {X : SmallScheme₄} {f : X ⟶ Sp κ} (P : 
 def StrEq : Prop := ∀ (c : Cy) (w : c.D.I), PtClosed (c.NonOrdinaryStratum w) ∧ True ∧ True ∧ True
 abbrev FTy (c : Cx) (w : c.D.I) {T : Type} [CommRing T] (u u' : NaiveModuliObject c.i T) (φ : Hom u.X u'.X) : Prop :=
   c.L.IsFrobeniusType w (X := toAbelianSchemeWithAction u) (Y := toAbelianSchemeWithAction u') (pcl u) (pcl u') φ
-structure FrobeniusSectionData₂ (c : Cy) (w : c.D.I) (J : HeckeCorrespondenceScheme c.toCx w Rank.r) where
-  F : c.A.Xs ⟶ c.A.Xs
-  ov : F ≫ c.A.fs = c.A.fs
-  isProperFrobenius : IsProper F
-  sF : c.A.Xs ⟶ J.C
-  s₂ : sF ≫ J.c₂ = c.ia
-  s₁ : sF ≫ J.c₁ = F ≫ c.ia
-  ft : ∀ (T : Type) [CommRing T] [IsNoetherianRing T] [IsLocalRing T] [Algebra c.κ T] (x : Sp T ⟶ c.A.Xs) u u' φ,
-    J.Rep (c.sT T) (x ≫ sF) u u' φ → FTy c.toCx w u u' φ
-  uniq : ∀ (T : Type) [CommRing T] [IsNoetherianRing T] [IsLocalRing T] [Algebra c.κ T] (x : Sp T ⟶ c.A.Xs)
-    (z : Sp T ⟶ J.C) u u' φ, J.Rep (c.sT T) z u u' φ → FTy c.toCx w u u' φ → z ≫ J.c₂ = x ≫ c.ia → z = x ≫ sF
-def FEx : Prop := ∀ (c : Cy) (w : c.D.I) (J : HeckeCorrespondenceScheme c.toCx w Rank.r),
-  Dense (RationalPointOver.pt '' {x : RationalPointOver c.A.fs | ∃ z u u' φ, J.Rep c.sκ z u u' φ ∧ FTy c.toCx w u u' φ ∧ z ≫ J.c₂ = x.1 ≫ c.ia}) →
-  Nonempty (FrobeniusSectionData₂ c w J)
-def FrobeniusRadicial : Prop := ∀ (c : Cy) (w : c.D.I) (J : HeckeCorrespondenceScheme c.toCx w Rank.r) (Φ : FrobeniusSectionData₂ c w J) (T : Type) [CommRing T] [IsNoetherianRing T]
-  [IsLocalRing T] [Algebra c.κ T] (σ : T →+* T) (x₁ x₂ : Sp T ⟶ c.A.Xs), (∀ a, σ a = a ^ c.L.l) →
-  x₁ ≫ c.A.fs = spm (algebraMap c.κ T) → x₂ ≫ c.A.fs = spm (algebraMap c.κ T) → x₁ ≫ Φ.F = x₂ ≫ Φ.F →
-  spm σ ≫ x₁ = spm σ ≫ x₂
-def OrdinaryKernelConditionOpen : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type)
-  [Fintype W] (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (T : Type) [CommRing T] [IsLocalRing T] [Algebra κ T]
-  [Module.Finite κ T] (π : T →ₐ[κ] κ) (w : W) (X Y : AbelianSchemeWithAction O T g) (X₀ Y₀ : AbelianSchemeWithAction O κ g) (a : X₀.X.A ⟶ X.X.A) (b : Y₀.X.A ⟶ Y.X.A)
-  (c : _root_.UnitaryShimuraModels.Cl.Pic X.X.A) (c' : _root_.UnitaryShimuraModels.Cl.Pic Y.X.A) (φ : Hom X.X Y.X) (φ₀ : Hom X₀.X Y₀.X), (L.l : κ) = 0 →
-  IsActionBaseChange π.toRingHom X X₀ a → IsActionBaseChange π.toRingHom Y Y₀ b → Hom.m φ₀ ≫ b = a ≫ Hom.m φ → L.HasHeightAndDimension X₀ → L.IsOrdinaryAtPlace₂ w X₀ → L.IsIsogenyOfHeckeType w Rank.r c c' φ →
-  L.IsFrobeniusType w (_root_.UnitaryShimuraModels.Cl.pbc a c) (_root_.UnitaryShimuraModels.Cl.pbc b c') φ₀ → L.IsFrobeniusType w c c' φ
 def IsBaseChangeHeckeCorr {c : Cy} {w : c.D.I} {j : ℕ} (J : HeckeCorrespondenceScheme c.toCx w j) (T : GenericallyEtaleCorrespondence c.A) : Prop :=
   ∃ b : T.C ⟶ J.C, IsPullback b T.c₂ J.c₂ c.a ∧ T.c₁ ≫ c.a = b ≫ J.c₁
 def HeckeCorrIntegralPoints : Prop := ∀ (c : Cy) (w : c.D.I) (j : ℕ) (J : HeckeCorrespondenceScheme c.toCx w j) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E)
@@ -233,14 +208,6 @@ def HeckeCorrGeometricPoints : Prop := ∀ (c : Cx) (w : c.D.I) (j : ℕ) (J : H
   (∀ (z : Sp Ω ⟶ J.C) p, c.IsPointOfTowerPoint s p (z ≫ J.c₂) → ∃ δ' ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ v (2 * Rank.r) j, ∃ p', IsPt J s (lw.inc δ') z p p') ∧
   ∀ δ' ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ v (2 * Rank.r) j, ∀ z z' p p' q q', IsPt J s (lw.inc δ) z p p' → IsPt J s (lw.inc δ') z' q q' →
     (z = z' ↔ ∃ a ∈ c.i.K, Rel a p q ∧ (lw.inc δ)⁻¹ * a * lw.inc δ' ∈ c.i.K)
-def CorLoc : Prop := ∀ (c : Cy) (ι : Type) [Fintype ι] (w : ι → c.D.I) (E : Type) [Field E] [NumberField E]
-  (v : ι → AutomorphyLiftingStatement.Pl E) (_ : ∀ a, PELLocalDataAtPlace c.D c.L (w a) (v a)), 0 < c.dm → (∀ u, ∃ a, u = w a ∨ u = c.L.c (w a)) →
-  (∀ U : Set c.A.Xs, IsClopen U → U.Nonempty → ∃ (x : c.A.Pts) (u : NaiveModuliObject c.i c.κ), x.pt ∈ U ∧ c.AtK x u ∧
-    Nat.card {y : u.X.P c.κ // c.L.l • y = 0} = c.L.l ^ c.D.g) →
-  ∃ G : ∀ a, Geo c.A (v a), Stab G ∧
-    (∀ (x : c.A.Pts) (u : NaiveModuliObject c.i c.κ), c.AtK x u →
-      (x.pt ∈ ⋃ a, (G a).Y ↔ Nat.card {y : u.X.P c.κ // c.L.l • y = 0} ≠ c.L.l ^ c.D.g)) ∧
-    ∀ a j, 1 ≤ j → j ≤ 2 * Rank.r → ∃ J : HeckeCorrespondenceScheme c.toCx (w a) j, IsBaseChangeHeckeCorr J ((G a).T j)
 end IwahoriModel.IsogenyCorrespondence
 end
 end
@@ -303,45 +270,11 @@ structure GD₀ (c : Cy) (w : c.D.I) (v : AutomorphyLiftingStatement.Pl E) where
   T : ℕ → GenericallyEtaleCorrespondence c.A
   hT : ∀ j h₁ h₂, IsBaseChangeHeckeCorr (J j h₁ h₂) (T j)
   R : GoodReductionTowerPoints c w lw
-structure PlaceGeometricData (c : Cy) (w : c.D.I) (v : AutomorphyLiftingStatement.Pl E) extends GD₀ c w v where
-  Φ : FrobeniusSectionData₂ c w (J Rank.r Rank.pos (by omega))
-  S : c.A.Xs ≅ c.A.Xs
-  S_over₂ : S.hom ≫ c.A.fs = c.A.fs
-  S_rel : ∀ x' x : c.A.Pts, (T (2 * Rank.r)).Rel x' x ↔ x' = x.map S.hom S_over₂
-def OrdDense (c : Cy) (w : c.D.I) : Prop := Dense (RationalPointOver.pt '' (c.NonOrdinaryStratum w)ᶜ)
 def StrMem : Prop := ∀ (c : Cy) (w : c.D.I),
   (∀ x : c.A.Pts, ∃ u, c.AtK x u) ∧ True ∧ True ∧
   ∀ (x : c.A.Pts) u, c.AtK x u → IsPol (toAbelianSchemeWithAction u) (pcl u) c.i.t ∧ c.L.HasHeightAndDimension (toAbelianSchemeWithAction u) ∧
     (x.pt ∈ c.clo (c.NonOrdinaryStratum w) ↔ ¬ c.L.IsOrdinaryAtPlace₂ w (toAbelianSchemeWithAction u)) ∧ True ∧
     True ∧ (c.L.IsOrdinaryAtPlace₂ w (toAbelianSchemeWithAction u) ↔ c.L.IsOrdinaryAtPlace₂ (c.L.c w) (toAbelianSchemeWithAction u))
-def HeckeLiftsAndCounts : Prop := ∀ (c : Cy) (w : c.D.I) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E) (G : GD₀ c w v),
-  (∀ p, ∀ a ∈ KLf v, G.R.pt (G.R.act p a) = G.R.pt p) ∧ (∀ y : c.A.Lifts, ∃ p, G.R.pt p = y) ∧
-  (∀ x : c.A.Pts, ∃ p, (G.R.pt p).red = x) ∧ ∀ j (h₁ : 1 ≤ j) (h₂ : j ≤ 2 * Rank.r),
-  (∀ p, ∃ e : {y : Sp c.𝒪 ⟶ (G.T j).C // y ≫ (G.T j).c₂ = (G.R.pt p).1} ≃
-    {δ : LocalGL₃ v ⧸ KLf v // δ.out ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ v (2 * Rank.r) j}, ∀ y, y.1 ≫ (G.T j).c₁ = (G.R.pt (G.R.act p (e y).1.out)).1) ∧
-  (∀ p, ∀ δ ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ v (2 * Rank.r) j, ∃ z : Sp c.𝒪 ⟶ (G.J j h₁ h₂).C, z ≫ (G.J j h₁ h₂).c₂ = (G.R.pt p).1 ≫ c.a ∧
-    z ≫ (G.J j h₁ h₂).c₁ = (G.R.pt (G.R.act p δ)).1 ≫ c.a ∧
-    IsPt (G.J j h₁ h₂) c.sΩ (G.lw.inc δ) (spm c.𝒪.subtype ≫ z) (G.R.tpt p) (G.R.tpt (G.R.act p δ))) ∧
-  (∀ x' x : c.A.Pts, (G.T j).Rel x' x ↔
-    ∃ p, ∃ δ ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ v (2 * Rank.r) j, (G.R.pt p).red = x ∧ (G.R.pt (G.R.act p δ)).red = x') ∧
-  ∀ (x' x : c.A.Pts) u u', c.AtK x u → c.AtK x' u' → ((G.T j).Rel x' x ↔
-    ∃ z φ, (G.J j h₁ h₂).Rep c.sκ z u u' φ ∧ TyL c.L w j u u' φ)
-def OrdinaryReductionAndStrata : Prop := ∀ (c : Cy) (w : c.D.I) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E) (G : GD₀ c w v),
-  (∀ p δ δ', (G.R.pt p).red.pt ∉ c.clo (c.NonOrdinaryStratum w) → SameInv (G.R.sys.W₁ p) (G.R.sys.W₂ p) δ δ' →
-    (G.R.pt (G.R.act p δ)).red = (G.R.pt (G.R.act p δ')).red) ∧
-  (∀ j, 1 ≤ j → j ≤ 2 * Rank.r → ∀ x : c.A.Pts, x.pt ∉ c.clo (c.NonOrdinaryStratum w) → {x' | (G.T j).Rel x' x}.Finite) ∧
-  (∀ w' j, 1 ≤ j → j ≤ 2 * Rank.r → ∀ x' x : c.A.Pts, (G.T j).Rel x' x →
-    (x'.pt ∈ c.clo (c.NonOrdinaryStratum w') ↔ x.pt ∈ c.clo (c.NonOrdinaryStratum w')) ∧ True) ∧ True ∧ True
-def FrobeniusCentralElementExist : Prop := ∀ (c : Cy) (w : c.D.I) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E) (G : GD₀ c w v),
-  OrdDense c w → ∃ G' : PlaceGeometricData c w v, G'.toGD₀ = G
-def FrobeniusOnClosedPoints : Prop := ∀ (c : Cy) (w : c.D.I) (E : Type) [Field E] [NumberField E] (v : AutomorphyLiftingStatement.Pl E) (G : PlaceGeometricData c w v),
-  (∀ x : c.A.Pts, (G.T Rank.r).Rel (x.map G.Φ.F G.Φ.ov) x) ∧
-  (∀ p δ, (G.R.pt p).red.pt ∉ c.clo (c.NonOrdinaryStratum w) → IsFLat (G.R.sys.W₁ p) 1 δ →
-    (G.R.pt (G.R.act p δ)).red = (G.R.pt p).red.map G.Φ.F G.Φ.ov) ∧
-  True ∧
-  (∀ (y y' : c.A.Pts) u u', y'.1 = y.1 ≫ G.Φ.F ≫ G.Φ.F ≫ G.S.inv → c.AtK y u → c.AtK y' u' →
-    ∃ h, c.L.IsPhi w (X := toAbelianSchemeWithAction u) (Y := toAbelianSchemeWithAction u') (pcl u) (pcl u') h ∧ Lvl c.L.l u u' h) ∧
-  True ∧ G.Φ.F ≫ G.S.hom = G.S.hom ≫ G.Φ.F
 end IwahoriModel.IsogenyCorrespondence
 end
 end
@@ -354,9 +287,6 @@ noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom)
 open _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel.SG
-def MultiplierQuasiInverse : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (Ω : Type) [Field Ω] [IsAlgClosed Ω]
-  [CharZero Ω] (s : 𝓞 k →+* Ω) (u u' : NaiveModuliObject i Ω) (φ : Hom u.X u'.X) (m : ℕ), IsUnit (s D.dis) → u.Adm s → u'.Adm s → 0 < m →
-  Mult (pcl u) (pcl u') φ m → ∃ ψ : Hom u'.X u.X, Hom.comp ψ φ = m • Hom.id u.X
 def IsogenyAtPlaceIffClosedConditions : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type)
   [Fintype W] (L : SplitPlaceIdempotents O W) (g : ℕ) (T : Type) [CommRing T] [IsNoetherianRing T] (w : W) (t : ℕ) (X Y : AbelianSchemeWithAction O T g)
   (c : _root_.UnitaryShimuraModels.Cl.Pic X.X.A) (c' : _root_.UnitaryShimuraModels.Cl.Pic Y.X.A) (φ : Hom X.X Y.X), ¬ L.l ∣ t → IsPol X c t → IsPol Y c' t →
@@ -364,45 +294,11 @@ def IsogenyAtPlaceIffClosedConditions : Prop := ∀ (O : Type) [CommRing O] [Sta
     Kills (L.l • Hom.id X.X) (Hom.comp φ (End.h (X.i (1 - L.e w)))) →
     L.AtW w 1 c c' φ ∧ L.DividesAtPlace (L.c w) (Y₁ := X) (Y₂ := Y) (L.mul X 1) φ ∧ L.DividesAtPlace w (Y₁ := Y) (Y₂ := X) φ (L.mul X 1)) ∧
   ∀ j, L.IsIsogenyOfHeckeType w j c c' φ → Kills (L.l • Hom.id X.X) (Hom.comp φ (End.h (X.i (1 - L.e w))))
-def DegreeAtPlaceLocallyConstant : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type)
-  [Fintype W] (L : SplitPlaceIdempotents O W) (g : ℕ) (T : Type) [CommRing T] [IsNoetherianRing T] (w : W) (X Y : AbelianSchemeWithAction O T g)
-  (φ : Hom X.X Y.X), IsLinearQuasiInvertible φ → ∃ deg : PrimeSpectrum T → ℕ, IsLocallyConstant deg ∧
-    ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] (σ : T →+* A) (X' Y' : AbelianSchemeWithAction O A g) (a : X'.X.A ⟶ X.X.A)
-      (b : Y'.X.A ⟶ Y.X.A) (φ' : Hom X'.X Y'.X), IsActionBaseChange σ X X' a → IsActionBaseChange σ Y Y' b → Hom.m φ' ≫ b = a ≫ Hom.m φ →
-      L.HasKernelDegreeAtPlace w φ' (deg (PrimeSpectrum.comap σ (closedPoint A)))
 def QuasiInverseIsLocal : Prop := ∀ (T : Type) [CommRing T] [IsNoetherianRing T] (g : ℕ) (X Y : AbS T g) (φ : Hom X Y) (ψ₀ : Hom Y X)
   (n m : ℕ), 0 < n → Hom.comp ψ₀ φ = n • Hom.id X →
   (∀ x : T, x ≠ 0 → ∃ (A : Type) (_ : CommRing A) (σ : T →+* A) (X' Y' : AbS A g) (a : X'.A ⟶ X.A) (b : Y'.A ⟶ Y.A)
     (φ' : Hom X' Y') (ψ' : Hom Y' X'), σ x ≠ 0 ∧ IsBC σ X X' a ∧ IsBC σ Y Y' b ∧ Hom.m φ' ≫ b = a ≫ Hom.m φ ∧
     Hom.comp ψ' φ' = m • Hom.id X') → ∃ ψ : Hom Y X, Hom.comp ψ φ = m • Hom.id X
-end IwahoriModel.IsogenyCorrespondence
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-noncomputable section
-namespace IwahoriModel.IsogenyCorrespondence
-namespace SpecialFibrePullbackSquares
-open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS)
-open _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel.SG
-variable (c : Cy)
-
-theorem l_zero : (c.L.l : c.κ) = 0 := by
-  have h : (c.L.l : c.O₀) ∈ maximalIdeal c.O₀ := c.ov.1
-  have h2 : ¬ IsUnit (c.r (c.L.l : c.O₀)) := fun hu => h (isUnit_of_map_unit c.r _ hu)
-  have h3 := (residue_eq_zero_iff (c.r (c.L.l : c.O₀))).2 h2
-  simpa using h3
-
-theorem isPullback_specialFibre₃ : IsPullback c.ia c.A.fs c.S.f (spm c.sκ) := by
-  have h := c.A.sqs.paste_horiz c.sq
-  have e : EtaleCohomologyTheory.specMapOfRingHom₂ (residue c.𝒪) ≫ spm c.r = spm c.sκ := by
-    simp [EtaleCohomologyTheory.specMapOfRingHom₂, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  rw [e] at h
-  exact h
-end SpecialFibrePullbackSquares
 end IwahoriModel.IsogenyCorrespondence
 end
 end

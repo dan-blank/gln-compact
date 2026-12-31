@@ -1408,8 +1408,6 @@ section
 namespace FramedDeformation
 namespace OfSt
 
-theorem fam_holds : OfSt.Fam := OfFamC.fam_holds
-
 theorem blk_holds : OfSt.Blk := OfFamH.blk_holds
 
 end OfSt

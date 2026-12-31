@@ -21,10 +21,6 @@ theorem deg_le (h : IsFree G V A B D) : deg D ≤ A :=
 
 theorem degree_nonneg (h : IsFree G V A B D) : 0 ≤ A := h.isDivisor.deg_nonneg.trans h.deg_le
 
-theorem weight_nonneg (h : IsFree G V A B D) : 0 ≤ B :=
-  let ⟨_, hc, _, _, hB⟩ := h.exists_null
-  (Weil.wt_nonneg hc.nonneg).trans hB
-
 theorem mono (h : IsFree G V A B D) (hA : A ≤ A') (hB : B ≤ B') : IsFree G V A' B' D :=
   ⟨h.isDivisor, h.exists_null.imp fun _ ⟨hc, le, a, b⟩ => ⟨hc, le, a.trans hA, b.trans hB⟩,
     fun hS lt => (h.slopesGE hS (by linarith)).mono (neg_le_neg hB)⟩

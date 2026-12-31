@@ -236,9 +236,6 @@ def fixedVectorsRep (K' : Subgroup K) [K'.Normal] (κ : Representation Λ K N) :
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
   map_mul' a b := LinearMap.ext fun v => Subtype.ext (by simp)
 
-theorem fixedVectorsRep_apply (K' : Subgroup K) [K'.Normal] (κ : Representation Λ K N) (g : K) (v : subgroupFixedSubmodule K' κ) :
-    (fixedVectorsRep K' κ g v : N) = κ g v := rfl
-
 theorem kill_mono {T H : Type} [CommRing T] [AddCommGroup H] [Module T H] (w : T) {a a' : ℕ} (h : a ≤ a') (x : H)
     (hx : w ^ a • x = 0) : w ^ a' • x = 0 := by
   rw [← Nat.sub_add_cancel h, pow_add, mul_smul, hx, smul_zero]

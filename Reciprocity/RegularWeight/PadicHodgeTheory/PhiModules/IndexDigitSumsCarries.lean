@@ -520,11 +520,6 @@ theorem mul_norm (G : Gen A a r) (f g : R) : ‖f * g‖ = ‖f‖ * ‖g‖ := 
   obtain ⟨y, hy⟩ := ap_exists G hg
   exact (mul_ap G hx hy).1
 
-theorem mul_ne (G : Gen A a r) {f g : R} (hf : f ≠ 0) (hg : g ≠ 0) : f * g ≠ 0 := by
-  obtain ⟨x, hx⟩ := ap_exists G hf
-  obtain ⟨y, hy⟩ := ap_exists G hg
-  exact (mul_ap G hx hy).2.ne
-
 theorem lo_mul (G : Gen A a r) {f g : R} (hf : f ≠ 0) (hg : g ≠ 0) :
     A.lo a r (f * g) = A.lo a r f + A.lo a r g := by
   obtain ⟨x, hx⟩ := ap_exists G hf

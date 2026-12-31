@@ -34,7 +34,6 @@ section
 
 noncomputable section
 namespace Classicality
-theorem locHalf_holds (hB : T.TensorEqProdCompletions) : T.LocHalf := LocalHalfDegree.locHalf_of hB
 theorem locExAOf_holds : T.LocExAOf := LocalDatumAllPlaces.locExA_of
 end Classicality
 
@@ -44,6 +43,5 @@ section
 
 namespace Classicality
 theorem locExA_thm : T.LocExA := locExAOf_holds locEx_holds
-theorem locHalf_thm : T.LocHalf := locHalf_holds halfPlaces_product_decomposition
 end Classicality
 end

@@ -516,21 +516,6 @@ theorem stable_P0 {T T' : Set S.X.Pt} (hT : Up T) (hT' : Up T') : (P0 S d i T T'
   piece_stable_of_upwardClosed up_Fp hT hT' not_mem_Np_of_deg_le
 theorem Pc_stable (c : ℚ) {T T' : Set S.X.Pt} (hT : Up T) (hT' : Up T') : (CollarCutPiece S d i c T T').IsStablePiece S.U :=
   piece_stable_of_upwardClosed up_Fp (up_inter (upwardClosed_collar c) hT) (up_inter (upwardClosed_collar c) hT') fun _ _ _ _ h => h
-theorem stable_V0 (t : ℚ) {T T' : Set S.X.Pt} (hT : Up T) (hT' : Up T') : (V0 S d i t T T').IsStablePiece S.U := by
-  refine piece_stable_of_upwardClosed up_Fp hT hT' ?_
-  intro y' y h h1 h2 h3
-  simp only [V0, Set.mem_union, not_or] at h1 h3
-  rcases h3 with h3 | h3
-  · exact not_mem_Np_of_deg_le y' y h h1.1 h2 h3
-  · exact h1.2 (lt_of_le_of_lt (h i) h3)
-theorem degreeRestrictedPiece_stable (c t : ℚ) {T T' : Set S.X.Pt} (hT : Up T) (hT' : Up T') : (DegreeRestrictedPiece S d i c t T T').IsStablePiece S.U := by
-  refine piece_stable_of_upwardClosed up_Fp (up_inter (upwardClosed_collar c) hT) (up_inter (upwardClosed_collar c) hT') ?_
-  intro y' y h h1 h2 h3
-  simp only [DegreeRestrictedPiece, Set.mem_union, not_or] at h1 h3
-  rcases h3 with h3 | h3
-  · exact h2 h3
-  · exact h1.2 (lt_of_le_of_lt (h i) h3)
-
 theorem to_of {a a' : AbstractPiece S.X.Pt} (h1 : a'.F ⊆ a.F)
     (h2 : ∀ y, y ∉ a'.N → y ∉ a.F → y ∉ a.N ∧ (y ∈ a'.T → y ∈ a.T) ∧ (y ∈ a'.T' → y ∈ a.T')) : a.HasPieceMap a' := by
   rintro y' y rfl
@@ -587,11 +572,6 @@ theorem over_pullback_comp_apply (hM : M2 Λ A Δ) {μ₁ μ₂ μ₃ : ModelMod
   obtain ⟨o'', hr, hp⟩ := (hM μ₂ μ₁ o₁).2.2.2.2.1 μ₃ o₂
   rw [over_ext o₃ o'' (h.trans hr.symm), hp s₁ s₂ s₃ h₁ h₂ b]
   rfl
-
-theorem dgo_eq (hI : IdentityModificationExists Λ A) {μ : ModelModification Λ A} (o : μ.Over μ) (h : o.r = 𝟙 _) (s s' : TruncationPiece μ.B.M) (b : ℤ) :
-    dgo Λ μ.B s s' b = o.pul s s' b := by
-  obtain ⟨o', hr, hp⟩ := hI μ
-  rw [over_ext o o' (h.trans hr.symm), hp]
 
 def idOver (hI : IdentityModificationExists Λ A) (μ : ModelModification Λ A) : μ.Over μ := (hI μ).choose
 theorem idOver_r (hI : IdentityModificationExists Λ A) (μ : ModelModification Λ A) : (idOver hI μ).r = 𝟙 _ := (hI μ).choose_spec.1

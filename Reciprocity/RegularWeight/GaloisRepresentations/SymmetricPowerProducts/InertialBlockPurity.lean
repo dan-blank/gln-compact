@@ -531,8 +531,6 @@ noncomputable section
 namespace DeRhamReciprocity.F
 namespace InertiaGeneratorConjugation
 
-theorem smul_val (σ : G) (z : Zb) : ((σ • z : Zb) : Qb) = σ (z : Qb) := rfl
-
 theorem stab {K : Fld} (hK : LocalFrobeniusWeights.IsGaloisOverRat K) (σ : G) {x : Qb} (hx : x ∈ K) : σ x ∈ K := by
   rw [← InfiniteGalois.fixedField_fixingSubgroup K]
   refine (IntermediateField.mem_fixedField_iff _ _).2 fun h hh => ?_
@@ -722,10 +720,6 @@ namespace DeRhamReciprocity.F
 namespace GradeCommutingOperators
 open AutomorphyLiftingStatement PureMonodromyGeneric GradedGeneralizedEigenspace
 variable {p : ℕ} [Fact p.Prime] {d : ℕ}
-
-theorem comm_mulVec {A B : Matrix (Fin d) (Fin d) (Ql p)} (h : A * B = B * A) (v : Fin d → Ql p) :
-    A *ᵥ (B *ᵥ v) = B *ᵥ (A *ᵥ v) := by
-  rw [Matrix.mulVec_mulVec, h, ← Matrix.mulVec_mulVec]
 
 theorem norm_q (ι : Ql p ≃+* ℂ) (q : ℕ) : ‖ι (q : Ql p)‖ = q := by
   rw [map_natCast]; simp

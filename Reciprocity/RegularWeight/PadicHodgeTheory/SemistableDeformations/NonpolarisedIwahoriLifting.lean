@@ -40,8 +40,6 @@ def IwahoriSemistableGaloisRep : Prop := ∀ m A : ℕ, ∃ lo hi : ℤ, lo ≤ 
   Submodule.span (Ql l) ((fun g => (gen R' g).val) '' CyclotomicTowerGroup l L) = ⊤ →
   IsPrincipalCongruenceLevel l J → (∀ w, ∃ y : (π'.loc w).Y, y ≠ 0 ∧ ∀ z ∈ J w, (π'.loc w).π z y = y) →
   (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι L P R' (UnitaryTraceFormula.NormalizedHeckePolynomial m w (AutomorphicTensorProduct.sat (π'.loc w)))) → DegreeShiftingLocalGlobal₂ ι wt J S E₀ (torBoxS l m lo hi) R'
-def LiftOf1 : Prop := DeRhamReciprocity.SharedTransferHypotheses → SemistableLocalLaws → AutomorphyLifting.T.PotentiallyIwahoriLevel → AutomorphyLifting.T.BfF → NormFunctor.C.POneC → IwahoriSemistableGaloisRep → IntegralDuality.CongruenceTorsionFree → SemistableCompatibility.CrystallineLimits.AlgBox → AutS → SemistableLinksAtP →
-  UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms → DeRhamReciprocity.AutomorphyLiftingStatement₂ locSt False False
 end T
 end SemistableCompatibility
 end

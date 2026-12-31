@@ -100,10 +100,6 @@ theorem upTr (T : ComplexTower₂ R) (j : ℕ) {a b c : ℕ} (h : a ≤ b) (h' :
     rw [cohomologyMap_comp₅]
     exact cohomologyMap_congr₃ _ _ j (fun w => T.tr_tr n h h' j w) _
 
-theorem reindex_transition_eq (T : ComplexTower₂ R) (σ : ℕ → ℕ) (hσ : Monotone σ) (j : ℕ) {a b : ℕ} (h : a ≤ b)
-    (z : (rx T σ hσ).UltraproductCohomology₂ U j b) :
-    upH U (fun n => (rx T σ hσ).tr n h) j z = upH (T := T) (T' := T) U (fun n => T.tr n (hσ h)) j z := rfl
-
 theorem indep (T : ComplexTower₂ R) (σ : ℕ → ℕ) (hσ : Monotone σ) (j : ℕ) (y : (rx T σ hσ).L U j) {a b b' : ℕ}
     (h : a ≤ σ b) (h' : a ≤ σ b') :
     upH U (fun n => T.tr n h) j (y.1 b) = upH U (fun n => T.tr n h') j (y.1 b') := by

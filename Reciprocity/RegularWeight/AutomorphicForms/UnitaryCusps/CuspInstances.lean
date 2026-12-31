@@ -537,13 +537,6 @@ end ring
 
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
-omit [IsCMField F] in
-theorem isOpen_neg : IsOpen {z : InfinitePlace F → ℂ | ∀ w, (z w).re < 0} := by
-  have e : {z : InfinitePlace F → ℂ | ∀ w, (z w).re < 0} = ⋂ w, {z | (z w).re < 0} := by
-    ext z; simp
-  rw [e]
-  exact isOpen_iInter_of_finite fun w => isOpen_lt (Complex.continuous_re.comp (continuous_apply w)) continuous_const
-
 variable {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
 
 theorem fib_fin (hS : SectionsOfCocyclePowers) [IsQuasiCompactSeparated Y] [IsLocallyNoetherian Y] [IsAffineHom a] (u : Unif F f ω a) {k M : ℕ}
@@ -1016,10 +1009,6 @@ theorem top_le_preimage_inf_of_correspondence {P Y Yc X Z : SmallScheme₂} (p :
 
 theorem pre_comp {P Y Z X : SmallScheme₂} (p : P ⟶ Y) (q : Y ⟶ Z) (a : Z ⟶ X) (a' : Y ⟶ X) (e : q ≫ a = a') {U : X.Opens}
     (h : ⊤ ≤ (p ≫ q) ⁻¹ᵁ (a ⁻¹ᵁ U)) : ⊤ ≤ p ⁻¹ᵁ (a' ⁻¹ᵁ U) := by
-  subst e; simpa only [Scheme.Hom.comp_preimage] using h
-
-theorem pre_comp' {P Y Z X : SmallScheme₂} (p : P ⟶ Y) (q : Y ⟶ Z) (a : Z ⟶ X) (a' : Y ⟶ X) (e : q ≫ a = a') {U : X.Opens}
-    (h : ⊤ ≤ p ⁻¹ᵁ (a' ⁻¹ᵁ U)) : ⊤ ≤ (p ≫ q) ⁻¹ᵁ (a ⁻¹ᵁ U) := by
   subst e; simpa only [Scheme.Hom.comp_preimage] using h
 
 theorem alg_val {κ zv φ τ Θ B A T S tt : ℂ} {k e : ℕ} (hA : A ≠ 0) (e1 : tt = zv * S ^ e) (e2 : tt = Θ ^ (k * e) * T)

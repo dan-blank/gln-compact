@@ -55,11 +55,6 @@ theorem isNull_partialFormOperationMatrix_mul {I : Ideal B} [Finite C] [Finite �
   · exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ hx)
   · simp
 
-theorem isNull_partialDeRhamMatrix_mul {I : Ideal B} {n : ℕ} (j : PartialFormIndex C ι β P n) (μ : PartialFormIndex C ι β P (n + 1) → B) :
-    IsNull I (fun l => partialDeRhamMatrix₃ j l * μ l) := by
-  obtain ⟨S, hS⟩ := partialDeRhamMatrix_finite_support (B := B) j
-  exact IsNull.of_support S fun l hl => by rw [hS l hl, zero_mul]
-
 theorem dR_basC_of_mem {L : Finset ι} {i : ι} (hi : i ∈ L) (j : ι →₀ ℕ) :
     deRhamDifferential₂ (basisCoeffForm (B := B) (L.erase i) (j + Finsupp.single i 1)) L j = insertionSign₂ i L * ((j i : B) + 1) := by
   classical

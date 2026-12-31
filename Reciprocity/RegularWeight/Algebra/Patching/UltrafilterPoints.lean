@@ -470,14 +470,6 @@ theorem kill (zt : (∀ n, FixedPoints.subring (R n) W) →+* Ql l) (hA : 𝔄 �
 end NormFunctor.ProductPointAnnihilation
 
 
-theorem NormFunctor.C.pts_holds₃ : NormFunctor.C.Pts := by
-  intro l _ E h _ U W _ _ R _ _ s 𝔄 𝔍 G γ P _ σ α g z fd hα hfin hI hγ hg hz hker hzg
-  obtain ⟨zt, hzt, hA⟩ := NormFunctor.PointNormBounds.ext1 σ α z hα hfin hker
-  have hzg' : zt (α g) ≠ 0 := by rwa [← RingHom.comp_apply zt α, hzt]
-  refine NormFunctor.ProductPointAnnihilation.final σ α z fd hα hfin hI 𝔍 γ hγ hz zt hzt hA fun b hb => ?_
-  obtain ⟨c, hc, hm⟩ := hg b hb
-  exact NormFunctor.ProductPointAnnihilation.kill zt hA (α g) b hzg' c hc hm
-
 theorem NormFunctor.C.pts2_holds : NormFunctor.C.PointsWithFiniteIdealFamilies := by
   intro l _ E h _ U W _ _ R _ _ s 𝔄 κ _ _ 𝔍 G γ P _ σ α g z fd hα hfin hI hγ hg hz hker hzg
   obtain ⟨zt, hzt, hA⟩ := NormFunctor.PointNormBounds.ext1 σ α z hα hfin hker

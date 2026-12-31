@@ -50,24 +50,6 @@ namespace Decays
 
 variable {E F : ℝ → ℝ}
 
-theorem add (hE : Decays E) (hF : Decays F) : Decays (E + F) := by
-  obtain ⟨K, hK, h⟩ := hE.bound
-  obtain ⟨K', hK', h'⟩ := hF.bound
-  refine ⟨add_nonneg hE.nonneg hF.nonneg, hE.continuous.add hF.continuous, K + K', by positivity,
-    fun u => ?_⟩
-  simp only [Pi.add_apply]
-  constructor <;> linarith [h u, h' u]
-
-theorem smul (hE : Decays E) {t : ℝ} (ht : 0 ≤ t) : Decays (t • E) := by
-  obtain ⟨K, hK, h⟩ := hE.bound
-  refine ⟨smul_nonneg ht hE.nonneg, hE.continuous.const_smul t, t * K, by positivity, fun u => ?_⟩
-  simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
-  exact ⟨mul_le_mul_of_nonneg_left (h u).1 ht, mul_le_mul_of_nonneg_left (h u).2 ht⟩
-
-theorem mono (hE : Decays E) (nonneg : 0 ≤ F) (continuous : Continuous F) (le : F ≤ E) : Decays F :=
-  have ⟨K, hK, h⟩ := hE.bound
-  ⟨nonneg, continuous, K, hK, fun u => ⟨(le u).trans (h u).1, (le u).trans (h u).2⟩⟩
-
 theorem exists_le_exp (hE : Decays E) :
     ∃ K ≥ (0 : ℝ), ∀ u, E u ≤ K * exp (-|u| / 2) ∧ exp u * E u ≤ K * exp (-|u| / 2) := by
   obtain ⟨K, hK, h⟩ := hE.bound
@@ -82,34 +64,11 @@ theorem exists_le_exp (hE : Decays E) :
   · exact key (h u).2 (by linarith) (by linarith)
   · exact key (h u).1 (by linarith) (by linarith)
 
-theorem exists_le (hE : Decays E) : ∃ K ≥ (0 : ℝ), ∀ u, E u ≤ K :=
-  have ⟨K, hK, h⟩ := hE.exists_le_exp
-  ⟨K, hK, fun u => (h u).1.trans (mul_le_of_le_one_right hK
-    (exp_le_one_iff.2 (by linarith [abs_nonneg u])))⟩
-
-theorem integrable (hE : Decays E) : Integrable E :=
-  have ⟨K, _, h⟩ := hE.exists_le_exp
-  ((integrable_exp_neg_abs_div two_pos).const_mul K).mono' hE.continuous.aestronglyMeasurable <|
-    .of_forall fun u => (norm_of_nonneg (hE.nonneg u)).trans_le (h u).1
-
 theorem integrable_exp_mul (hE : Decays E) : Integrable fun u => exp u * E u :=
   have ⟨K, _, h⟩ := hE.exists_le_exp
   ((integrable_exp_neg_abs_div two_pos).const_mul K).mono'
     (continuous_exp.mul hE.continuous).aestronglyMeasurable <|
     .of_forall fun u => (norm_of_nonneg (mul_nonneg (exp_pos u).le (hE.nonneg u))).trans_le (h u).2
-
-theorem exists_sum_le (hE : Decays E) : ∃ M ≥ (0 : ℝ), ∀ p : ℕ, p.Prime → ∀ (u : ℝ) (s : Finset ℤ),
-    ∑ i ∈ s, E (u + i * log p) ≤ M := by
-  obtain ⟨K, hK, h⟩ := hE.exists_le_exp
-  obtain ⟨M, hM, sum⟩ := exists_sum_exp_neg_abs_le
-  refine ⟨K * M, by positivity, fun p hp u s => ?_⟩
-  have half : 1 / 2 ≤ log p := le_trans (by linarith [log_two_gt_d9])
-    (log_le_log two_pos (by exact_mod_cast hp.two_le))
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (sum s u _ half) hK)
-  rw [Finset.mul_sum]
-  refine Finset.sum_le_sum fun i _ => (h _).1.trans ?_
-  gcongr K * exp ?_
-  linarith [abs_nonneg (u + i * log p)]
 
 theorem eventually_le_integral (hE : Decays E) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ n : ℕ in atTop,
     (∫ u, exp u * E u) - ε * unit n ≤ ∫ u in Set.Icc (-(n / 8) : ℝ) (n / 8), exp u * E u := by

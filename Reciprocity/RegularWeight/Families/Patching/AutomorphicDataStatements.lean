@@ -154,8 +154,6 @@ def TorsionPointAllOperators : Prop := T.BigTw → T.TorHs → NormFunctor.TopFi
     (∀ n (v : Fin q × Fin Rank.r) x, 𝒬.IsElementarySymmetricInvariant _ n v.1 (v.2.val + 1) x → (X (Sum.inr v), x) ∈ Rel n) ∧
     (zz (fun n => (Y n).up (g n)) ≠ 0 →
       (∀ f, (∀ᶠ n in (U : Filter ℕ), f n = 0) → zz f = 0) ∧ ∃ i, TorPt Y U (fun n => 𝔍 n i) zz)
-def Asm : Prop := FrInf → IntegersUltrafilterCompact → PowerSeriesGenerated → SupportPointLimit → DlpEx → WtLat → KillingIwahoriToHyperspecial → KillingIwahoriToIwahori → TorsionPointAllOperators →
-  T.IwahoriHyperspecialComparison → T.BigTw → T.TorHs → NormFunctor.C.GalStepE → T.StdExt → T.StdLat → NormFunctor.TopFin → T.AutDatEx
 end CharpolyCoefficientIndex
 end ChangeOfWeight
 end
@@ -289,13 +287,6 @@ theorem not_dvd_absNorm_of_not_mem {L : Fld} [NumberField L] {l : ℕ} [Fact l.P
   have h2 : (l : 𝓞 L ⧸ w.asIdeal) = 0 := (mul_eq_zero.1 h1).resolve_right hx0
   rw [← map_natCast (Ideal.Quotient.mk w.asIdeal)] at h2
   exact Ideal.Quotient.eq_zero_iff_mem.1 h2
-
-theorem unit_norm {L F : Fld} [NumberField L] [NumberField F] {l q : ℕ} [Fact l.Prime] {U : Ultrafilter ℕ}
-    {Λ : AuxiliaryLocalData F l q U} {m : ℕ} {ℋ : Type} [Group ℋ] (𝒬 : GlobalLevelData Λ m ℋ) {E : Cf l} {hA : ℕ} (J : Ideal (PS E hA)) (n : ℕ)
-    (w : AdelicSymplecticBasics.Pl L) (hw : w ∉ UnitaryTraceFormula.ovP L l) : IsUnit ((Ideal.absNorm w.asIdeal : ℕ) : 𝒬.WeylInvariantLevelRing J n) := by
-  have h := (TameTaylorWilesSystems.UnitaryFormTowers.card_unit E (not_dvd_absNorm_of_not_mem w hw)).map
-    ((𝒬.tW J n).comp (MvPolynomial.C.comp ((Ideal.Quotient.mk _).comp (algebraMap (OE E) (PS E hA)))))
-  simpa using h
 
 end ActionThroughSubring
 end ChangeOfWeight

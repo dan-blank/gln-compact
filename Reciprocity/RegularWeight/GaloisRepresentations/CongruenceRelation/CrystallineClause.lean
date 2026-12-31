@@ -301,8 +301,6 @@ end
 section
 namespace EichlerShimuraIwahori
 
-theorem moduleTorsionLimitRelation_of_eigenvalues (h : ∀ (p : ℕ) [Fact p.Prime], TorsionLimitEigenvalues p) (hr : RDw) : EichlerShimuraIwahori.EichlerShimuraModuleTorsionLimit := ModuleTorsionLimit.moduleTorsionLimitRelation_of_torsionLimitEigenvalues h hr
-
 theorem semisimpleLimitRelation_of_eigenvalues (h : ∀ (p : ℕ) [Fact p.Prime], TorsionLimitEigenvalues p) (hr : RDw) : EichlerShimuraIwahori.EichlerShimuraSemisimpleLimit :=
   EichlerShimuraLimit.semisimpleLimitRelation_of_algebraicLemma (AlgebraTorsionLimit.eichlerShimuraAlgebraicLemma_of_torsionLimit h hr)
 

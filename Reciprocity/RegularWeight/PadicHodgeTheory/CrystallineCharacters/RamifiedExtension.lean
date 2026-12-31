@@ -326,40 +326,6 @@ theorem cyclotomicTwist_map_val {E : PadicCoeffField p} {ι : Type} (c : ℤ) (V
   simp only [cyclotomicTwist₂, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, LimitUntwisting.eps_alg]
   congr 1
 
-theorem lim_congrA {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π : Γ p → Qp p} {m M N : ℕ}
-    {X : Γ p → Matrix (Fin N) (Fin N) (Qp p)} {w s : Γ p → Fin N → ℤ} {A A' : ℕ → Qp p}
-    (h : Classicality.LimPts H f T π m M X w s A) (e : ∀ i ≤ m, A i = A' i) : Classicality.LimPts H f T π m M X w s A' := by
-  obtain ⟨r, k, α, hk, hR, hc, hA⟩ := h
-  exact ⟨r, k, α, hk, hR, hc, fun i hi => e i hi ▸ hA i hi⟩
-
-theorem crystallineChar_initial_prod {E : PadicCoeffField p} {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {f m : ℕ}
-    {χ : Fin m → Γ p → (OE E)ˣ} {α : Fin m → Qp p} {wt : Γ p → Fin m → ℤ}
-    (hχ : ∀ l, Classicality.IsCrystallineCharacter H f (χ l) (α l) fun δ => wt δ l) (i : ℕ) :
-    Classicality.IsCrystallineCharacter H f (∏ l ∈ Finset.univ.filter (fun l : Fin m => l.val < i), χ l)
-      (∏ l : Fin m, if l.val < i then α l else 1) (fun δ => partialWeightSum (wt δ) i) := by
-  refine ⟨?_, ?_⟩
-  · have := UnitValueMap.isContinuousRep_char_prod hH (Finset.univ.filter (fun l : Fin m => l.val < i)) (ψ := χ) (fun _ => 1)
-      (fun l => (hχ l).1)
-    simpa only [zpow_one] using this
-  · have := CharacterGroupOperations.isCrystallineCharacter_prod H f hH χ α (fun l δ => wt δ l) (fun l => (hχ l).2)
-      (Finset.univ.filter (fun l : Fin m => l.val < i))
-    have e1 : (∏ l ∈ Finset.univ.filter (fun l : Fin m => l.val < i), α l) =
-        ∏ l : Fin m, if l.val < i then α l else 1 := Finset.prod_filter _ _
-    have e2 : (∑ l ∈ Finset.univ.filter (fun l : Fin m => l.val < i), fun δ => wt δ l) =
-        fun δ => partialWeightSum (wt δ) i := by
-      funext δ; rw [Finset.sum_apply, Finset.sum_filter]; rfl
-    rw [e1, e2] at this
-    exact this
-
-theorem g_ex {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) {m : ℕ} (a b : Γ p → Fin m → ℤ)
-    (ha : ∀ δ δ', Classicality.SameFixedFieldEmbedding H δ δ' → a δ = a δ') (hb : ∀ δ δ', Classicality.SameFixedFieldEmbedding H δ δ' → b δ = b δ') :
-    ∃ g : ℕ, ∀ δ i, i ≤ m → partialWeightSum (a δ) i - partialWeightSum (b δ) i ≤ g := by
-  obtain ⟨g, hg⟩ := EmbeddingClassBound.bound hH (fun δ => ∑ i ∈ Finset.range (m + 1), |partialWeightSum (a δ) i - partialWeightSum (b δ) i|)
-    (fun δ δ' h => by simp only [ha δ δ' h, hb δ δ' h])
-  refine ⟨g, fun δ i hi => ?_⟩
-  refine (le_abs_self _).trans ((Finset.single_le_sum (f := fun i => |partialWeightSum (a δ) i - partialWeightSum (b δ) i|)
-    (fun j _ => abs_nonneg _) (Finset.mem_range.2 (Nat.lt_succ_of_le hi))).trans (hg δ))
-
 end
 end CrystallinePartialProducts
 end PeriodModule

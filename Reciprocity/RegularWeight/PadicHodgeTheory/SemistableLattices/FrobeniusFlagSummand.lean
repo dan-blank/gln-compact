@@ -8,14 +8,6 @@ open PadicHodge Polynomial
 namespace SemistableCompatibility
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-namespace T
-variable (p)
-def IdentL : Prop := ∀ (m m' f : ℕ) (H : Subgroup (Γ p)) (ρ : LRep p m) (ρ' : LRep p m') (R : LRep p (m + m'))
-  (a : Fin (m + m' + 1) → Qp p), IsSum H ρ ρ' R → IsSemistableWithWeilDeligneFlag H f R a → (∀ i, a i ≠ 0) →
-  (∀ r' N', IsWeilDeligneRepOf H ρ' r' N' → ∀ g ∈ H, Deg g 0 f → ∀ i : Fin m,
-    ¬ (r' g).charpoly.IsRoot (a (Fin.castLE (by omega) i.succ) / a (Fin.castLE (by omega) i.castSucc))) →
-  IsSemistableWithWeilDeligneFlag H f ρ fun i : Fin (m + 1) => a (Fin.castLE (by omega) i)
-end T
 def HasWeilDeligneFlag (H : Subgroup (Γ p)) (f : ℕ) {n : ℕ} (ρ : LRep p n) (m : ℕ) (a : ℕ → Qp p) : Prop :=
   ∀ r N, IsWeilDeligneRepOf H ρ r N → ∃ Y : GL (Fin n) (Qp p),
     (∀ g ∈ H, Deg g 0 0 → ∀ (i j : Fin n), (j : ℕ) < m → (Y⁻¹.val * r g * Y.val) i j = if i = j then 1 else 0) ∧

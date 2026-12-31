@@ -13,14 +13,6 @@ end Classicality
 end
 section
 
-namespace Classicality
-theorem torsPOf_holds (h1 : UnitTorsionStatements.ConeLimitFiniteOfInputs) (h3 : UnitTorsionStatements.KillingUnitOfInputs) (h4 : UnitTorsionStatements.GeneratorsSmallOfInputs) : T.TorsPOf :=
-  TorsionAtPointAssembly.torsOf_of h1 integralPointOverWeightSpace_holds h3 h4
-end Classicality
-
-end
-section
-
 open ChangeOfWeight Filter NumberField CategoryTheory
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)

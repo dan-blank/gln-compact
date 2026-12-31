@@ -83,13 +83,6 @@ theorem abs_dist_le : |d * dist U U' - dist Y Y'| ≤ η + η' := by
     h.jets.curve.farLength_inf_le t U U' h.lat_le h'.lat_le, h.jets.curve.farLength_sup_le t U U' h.lat_le h'.lat_le,
     h.jets.le_farLength (h.sup h').ge (h.sup h').lat_ge, h.jets.le_farLength (h.inf h').ge (h.inf h').lat_ge]
 
-theorem abs_relVal_le : |d * relVal U U' - relVal Y Y'| ≤ η + η' := by
-  have h₁ := abs_le.1 (h.abs_dist_le h')
-  have h₂ := abs_le.1 h.abs_val_le
-  have h₃ := abs_le.1 h'.abs_val_le
-  simp only [dist_eq_val_add_sub, relVal] at h₁ ⊢
-  refine abs_le.2 ⟨?_, ?_⟩ <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, h₃.1, h₃.2]
-
 end
 
 theorem restrict (jets : HasJets V d S c') (le : c' ≤ c) :
@@ -130,12 +123,6 @@ theorem abs_val_le : |d * (1 - val U) + val Y| ≤ η := by
   refine abs_le.2 ⟨?_, ?_⟩ <;> linarith [h₁.1, h₁.2, mul_le_mul_of_nonneg_left h₂.1 pos, mul_le_mul_of_nonneg_left h₂.2 pos]
 
 theorem nonneg : 0 ≤ η := (abs_nonneg _).trans h.abs_val_le
-
-theorem of_dist_lat (ge : -X.farDepth V (base c) +ᵥ (X.farBundle W).o ≤ Y') (le : Y' ≤ (X.farBundle W).o) :
-    X.HasLattice V d S t c U Y' (η + dist Y Y') := h.imp fun _ h => (h.of_dist_lat ge le).mono (by linarith)
-
-theorem of_jets_le (jets : HasJets V d S c') (le : c ≤ c') : X.HasLattice V d S t c' U Y η :=
-  h.imp fun _ h => h.of_jets_le jets le
 
 theorem restrict (jets : HasJets V d S c') (le : c' ≤ c) :
     X.HasLattice V d S t c' (U ⊔ t.left (S (base c'))) (Y ⊔ (-X.farDepth V (base c') +ᵥ (X.farBundle W).o)) η :=
@@ -185,42 +172,12 @@ theorem Scales.HasDefect.finsetSup (h : ∀ i ∈ s, X.HasDefect V d S t c (U i)
     rw [Finset.sup_cons, Finset.sup'_cons ne, Finset.sum_cons]
     exact h.1.sup (ih h.2)
 
-theorem Scales.HasDefect.finsetInf (h : ∀ i ∈ s, X.HasDefect V d S t c (U i) (Y i) (η i)) :
-    X.HasDefect V d S t c (s.inf U) (s.inf' ne Y) (∑ i ∈ s, η i) := by
-  induction ne using Finset.Nonempty.cons_induction with
-  | singleton i => simpa using h
-  | cons i s _ ne ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.inf_cons, Finset.inf'_cons ne, Finset.sum_cons]
-    exact h.1.inf (ih h.2)
-
-theorem Scales.HasLattice.finsetSup (h : ∀ i ∈ s, X.HasLattice V d S t c (U i) (Y i) (η i)) :
-    X.HasLattice V d S t c (s.sup U) (s.sup' ne Y) (∑ i ∈ s, η i) := by
-  induction ne using Finset.Nonempty.cons_induction with
-  | singleton i => simpa using h
-  | cons i s _ ne ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.sup_cons, Finset.sup'_cons ne, Finset.sum_cons]
-    exact h.1.sup (ih h.2)
-
-theorem Scales.HasLattice.finsetInf (h : ∀ i ∈ s, X.HasLattice V d S t c (U i) (Y i) (η i)) :
-    X.HasLattice V d S t c (s.inf U) (s.inf' ne Y) (∑ i ∈ s, η i) := by
-  induction ne using Finset.Nonempty.cons_induction with
-  | singleton i => simpa using h
-  | cons i s _ ne ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.inf_cons, Finset.inf'_cons ne, Finset.sum_cons]
-    exact h.1.inf (ih h.2)
-
 end
 
 namespace Cover.HasJets
 
 variable (h : HasJets V d S c) (X t)
 include h
-
-theorem hasDefect_top : X.HasDefect V d S t c ⊤ (X.farBundle W).o 0 := by
-  simpa [h.curve.map_zero] using h.hasDefect_sections X t .zero h.isDivisor.1
 
 theorem hasDefect_of_farRank (U : T.Sub) (Z : (X.farBundle W).Sub) :
     X.HasDefect V d S t c (U ⊔ t.left (S (base c))) (Z.red (X.farDepth V (base c)))

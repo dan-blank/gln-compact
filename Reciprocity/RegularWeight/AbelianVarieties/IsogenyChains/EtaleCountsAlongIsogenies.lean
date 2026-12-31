@@ -128,10 +128,6 @@ theorem dualNumberEpsIdeal_mul_self : DualNumberEpsIdeal₂ κ * DualNumberEpsId
   rw [Ideal.span_singleton_mul_span_singleton, DualNumber.eps_mul_eps, Ideal.span_singleton_eq_bot]
 def epsInIdeal (κ : Type) [Field κ] : DualNumberEpsIdeal₂ κ := ⟨DualNumber.eps, Ideal.mem_span_singleton_self _⟩
 def tv {X : AbS κ g} (d : X.Lie) (v : d.V) : X.P (DualNumber κ) := d.τ _ (DualNumberEpsIdeal₂ κ) dualNumberEpsIdeal_mul_self (epsInIdeal κ ⊗ₜ v)
-theorem tangentPoint_add {X : AbS κ g} (d : X.Lie) (v v' : d.V) : tv d (v + v') = tv d v + tv d v' := by
-  rw [tv, TensorProduct.tmul_add, map_add]; rfl
-theorem tangentPoint_zero {X : AbS κ g} (d : X.Lie) : tv d 0 = 0 := by
-  rw [tv, TensorProduct.tmul_zero, map_zero]
 def scale₃ (c : κ) : DualNumber κ →ₐ[κ] DualNumber κ := TrivSqZeroExt.map (c • LinearMap.id)
 theorem scale_eps (c : κ) : scale₃ c DualNumber.eps = c • DualNumber.eps :=
   TrivSqZeroExt.ext

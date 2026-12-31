@@ -215,61 +215,6 @@ variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B
   [StarModule k B] {N : ℕ} [NeZero N] {C : AdConj k} {I : Inf k B N} {T : Tower C I} {K : Subgroup (UnitarySimilitudeGroupType B C)}
   {w : Pl k} {ψ : Spl B N w} {M : Model T E₀ K ψ}
 
-def FrobeniusReducedCount.diagInvUniformizerFirst (N : ℕ) [NeZero N] (ϖ : Ew k w) : Matrix (Fin N) (Fin N) (Ew k w) :=
-  Matrix.diagonal fun i => if i = 0 then ϖ⁻¹ else 1
-
-theorem FrobeniusReducedCount.frob_e0 {c : UnitarySimilitudeGroupType B C} (hc : IsOppositeCentral E₀ w ((qw w : ℚ)⁻¹) c) (v : Over k w) (p : T.Pt)
-    (hW : M.W v p = Submodule.span (Ew k w) {Pi.single 0 1}) (ϖ : Ew k w) (hϖ : Valued.v ϖ = WithZero.exp (-1))
-    (δ : UnitarySimilitudeGroupType B C) (hδ : AtW w δ) (hδc : cw ψ δ = FrobeniusReducedCount.diagInvUniformizerFirst N ϖ) :
-    v.Fr 1 (M.red v p) (M.red v (T.act p (δ * c))) := by
-  have hϖ0 : ϖ ≠ 0 := by
-    intro h; rw [h, map_zero] at hϖ; exact WithZero.zero_ne_coe hϖ
-  set D' : Matrix (Fin N) (Fin N) (Ew k w) := Matrix.diagonal fun i => if i = 0 then ϖ else 1 with hD'
-  have h1 : cw ψ δ * D' = 1 := by
-    rw [hδc, FrobeniusReducedCount.diagInvUniformizerFirst, hD', Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1; funext i; split_ifs <;> simp [hϖ0]
-  have hinv : cw ψ δ⁻¹ = D' := by
-    have h2 : D' * cw ψ δ = 1 := mul_eq_one_comm.mp h1
-    calc cw ψ δ⁻¹ = (D' * cw ψ δ) * cw ψ δ⁻¹ := by rw [h2, Matrix.one_mul]
-      _ = D' := by rw [Matrix.mul_assoc, IntegralTowerCharts.cw_mul_cw_inv, Matrix.mul_one]
-  refine M.frob v p δ c 1 hδ ?_ ?_ ?_ (by simpa using hc)
-  · intro i j
-    rw [hinv, hD']
-    by_cases hij : i = j
-    · subst hij; rw [Matrix.diagonal_apply_eq]; split_ifs
-      · rw [hϖ]; rw [← WithZero.exp_zero]; exact WithZero.exp_le_exp.mpr (by norm_num)
-      · rw [map_one]
-    · rw [Matrix.diagonal_apply_ne _ hij, map_zero]; exact zero_le
-  · intro y hy
-    refine ⟨fun i => if i = 0 then 0 else y i, fun i => ?_, ?_⟩
-    · dsimp only
-      split_ifs
-      · rw [map_zero]; exact zero_le
-      · exact hy i
-    · rw [hW, hδc, FrobeniusReducedCount.diagInvUniformizerFirst]
-      refine Submodule.mem_span_singleton.mpr ⟨ϖ⁻¹ * y 0, ?_⟩
-      funext i
-      simp only [Matrix.mulVec_diagonal, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-      by_cases hi : i = 0
-      · subst hi; simp
-      · simp [hi]
-  · rw [hδc, FrobeniusReducedCount.diagInvUniformizerFirst, Matrix.det_diagonal, Finset.prod_ite_eq' Finset.univ (0 : Fin N), if_pos (Finset.mem_univ _),
-      map_inv₀, hϖ, Nat.cast_one, ← WithZero.exp_neg, neg_neg]
-
-end IwahoriModel.IwahoriLevelModel₂
-end
-end
-section
-set_option linter.unusedSectionVars false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
-open scoped Classical
-noncomputable section
-namespace IwahoriModel.IwahoriLevelModel₂
-open UnitarySimilitudeShimura
-variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
-  [StarModule k B] {N : ℕ} [NeZero N] {C : AdConj k} {I : Inf k B N} {T : Tower C I} {K : Subgroup (UnitarySimilitudeGroupType B C)}
-  {w : Pl k} {ψ : Spl B N w} {M : Model T E₀ K ψ}
-
 def FrobeniusReducedCount.colLine (i : Fin N) (ϖ : Ew k w) (u : Fin N → Ew k w) : Matrix (Fin N) (Fin N) (Ew k w) :=
   (1 : Matrix (Fin N) (Fin N) (Ew k w)).updateCol i (ϖ⁻¹ • u)
 

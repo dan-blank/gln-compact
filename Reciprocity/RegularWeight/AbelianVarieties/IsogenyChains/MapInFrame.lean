@@ -18,11 +18,6 @@ def IsFrameBaseChange {T T' : Type} [CommRing T] [CommRing T'] (σ : T →+* T')
     {X' : AbelianSchemeWithAction O T' g} (F : Frm E X) (F' : Frm E' X') (a : X'.X.A ⟶ X.X.A) : Prop := IsTangentBaseChange σ F.d F'.d a F.β F'.β
 variable {κ : Type} [Field κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
   [Module.Finite κ M] {E : PlaceEmbeddings L (TrivSqZeroExt κ M)} {Y : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g}
-open Classical in
-def xiC (D : SquareZeroDeformation L Y) (F : Frm E Y) (p : W × Fin Rank.r) (j : Fin (Module.finrank κ M)) (x : D.X₀'.X.P (DualNumber κ)) :
-    DualNumber κ := TangentMapAdditive.co D (Module.finBasis κ M).equivFun.toLinearMap F.d F.β p j (DualNumber κ) x
-def xiM (D : SquareZeroDeformation L Y) (F : Frm E Y) (w : W) (x : D.X₀'.X.P (DualNumber κ)) : Fin Rank.r → M := fun i =>
-  ∑ j, ((xiC D F (w, i) j x).fst + (xiC D F (w, i) j x).snd) • Module.finBasis κ M j
 end
 def FrB : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
   (L : SplitPlaceIdempotents O W) (g : ℕ) (T T' : Type) [CommRing T] [CommRing T'] (σ : T →+* T') (E : PlaceEmbeddings L T) (E' : PlaceEmbeddings L T'),
@@ -31,37 +26,6 @@ def FrB : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.
     (∃ F' : Frm E' X', IsFrameBaseChange σ F F' a) ∧ ∀ (F' : Frm E' X') (Y : AbelianSchemeWithAction O T g) (Y' : AbelianSchemeWithAction O T' g) (b : Y'.X.A ⟶ Y.X.A)
       (G : Frm E Y) (G' : Frm E' Y') (φ : Hom X.X Y.X) (φ' : Hom X'.X Y'.X) (u : W), IsActionBaseChange σ Y Y' b → IsFrameBaseChange σ F F' a →
       IsFrameBaseChange σ G G' b → Hom.m φ' ≫ b = a ≫ Hom.m φ → F'.mat G' u φ' = (F.mat G u φ).map σ)
-def VerschiebungKernelGenerators : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 →
-  ∀ (E : PlaceEmbeddings L κ) (w : W) (X X' : AbelianSchemeWithAction O κ g) (τ : L.FrobeniusTwistData₃ 1 X X') (F : Frm E X) (G : Frm E X'), L.HasHeightAndDimension X →
-  (∀ z : Fin Rank.r → κ, (L.KernelAtPlace w τ.V _ (tv G.d (∑ i, z i • G.β (w, i))) ↔ G.mat F w τ.V *ᵥ z = 0) ∧
-    (tv G.d (∑ i, z i • G.β (w, i)) = 0 → z = 0)) ∧
-  ∃ (e : ℕ) (a : Fin e → X'.X.P κ), e + Module.finrank κ (LinearMap.ker (G.mat F w τ.V).mulVecLin) ≤ Rank.r ∧
-    (∀ i, L.KernelAtPlace w τ.V _ (P.map X'.X (iota κ) (a i))) ∧ ∀ x : X'.X.P (DualNumber κ), L.KernelAtPlace w τ.V _ x →
-      ∃ (n : Fin e → ℕ) (z : Fin Rank.r → κ), G.mat F w τ.V *ᵥ z = 0 ∧
-        x = ∑ i, n i • P.map X'.X (iota κ) (a i) + tv G.d (∑ i, z i • G.β (w, i))
-def XiAdditiveDetectsAnnihilation : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (M : Type) [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-  [Module.Finite κ M], (L.l : κ) = 0 →
-  ∀ (E : PlaceEmbeddings L (TrivSqZeroExt κ M)) (w : W) (Y : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g) (D : SquareZeroDeformation L Y) (F : Frm E Y),
-  (∀ x y, L.KernelAtPlace w D.τ₀.V _ x → L.KernelAtPlace w D.τ₀.V _ y → xiM D F w (x + y) = xiM D F w x + xiM D F w y) ∧
-  ∀ l : M →ₗ[κ] κ, (∀ x, L.KernelAtPlace w D.τ₀.V _ x → ∀ i, l (xiM D F w x i) = 0) → D.KillsTangentKernel w (linearFormKerIdeal l)
-def XiSt : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (M : Type) [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-  [Module.Finite κ M], (L.l : κ) = 0 →
-  ∀ (E : PlaceEmbeddings L (TrivSqZeroExt κ M)) (w : W) (Y Y' : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g) (D : SquareZeroDeformation L Y) (D' : SquareZeroDeformation L Y') (F : Frm E Y)
-    (F' : Frm E Y') (ρ : Hom Y.X Y'.X) (ρ₀ : Hom D.X₀.X D'.X₀.X) (ρ₀' : Hom D.X₀'.X D'.X₀'.X) (ρ' : Hom D.X'.X D'.X'.X),
-  IsOrderLinearHom Y.i Y'.i ρ → Hom.m ρ₀ ≫ D'.e₀ = D.e₀ ≫ Hom.m ρ → D.τ₀.Map D'.τ₀ ρ₀ ρ₀' → D.τ.Map D'.τ ρ ρ' →
-  Hom.m ρ' ≫ D'.k = D.k ≫ Hom.m ρ₀' → ∀ x, L.KernelAtPlace w D.τ₀.V _ x → L.KernelAtPlace w D'.τ₀.V _ (Hom.app ρ₀' _ x) ∧
-    xiM D' F' w (Hom.app ρ₀' _ x) = mvN ((F.mat F' w ρ).map (fsT κ M)) (xiM D F w x)
-def XiTangentFirstOrder : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (M : Type) [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-  [Module.Finite κ M], (L.l : κ) = 0 →
-  ∀ (E : PlaceEmbeddings L (TrivSqZeroExt κ M)) (E₀ : PlaceEmbeddings L κ) (w : W) (Y : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g) (D : SquareZeroDeformation L Y) (F : Frm E Y)
-    (F₀ : Frm E₀ D.X₀) (G₀ : Frm E₀ D.X₀') (G : Frm E D.X'), IsFrameBaseChange (fsT κ M) F F₀ D.e₀ → IsFrameBaseChange (inT κ M) G₀ G D.k →
-  (G.mat F w D.τ.V).map TrivSqZeroExt.fst = G₀.mat F₀ w D.τ₀.V ∧
-  ∀ z : Fin Rank.r → κ, G₀.mat F₀ w D.τ₀.V *ᵥ z = 0 →
-    xiM D F w (tv G₀.d (∑ i, z i • G₀.β (w, i))) = fun k => ∑ i, z i • (G.mat F w D.τ.V k i).snd
 end UnitaryVanishing
 end
 end

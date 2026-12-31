@@ -197,8 +197,6 @@ theorem evalMulVecMap_apply {R A Ti V : Type} [CommRing R] [CommRing A] [Algebra
 def phi {Z I0 Ti : Type} [Fintype Ti] {V : I0 → Type} (q : ∀ j, Matrix (V j) Ti ℂ) :
     (Z → Ti → ℂ) →ₗ[ℂ] (∀ i : Z × I0, V i.2 → ℂ) :=
   LinearMap.pi fun i => (Matrix.mulVecLin (q i.2)).comp (LinearMap.proj i.1)
-theorem phi_apply {Z I0 Ti : Type} [Fintype Ti] {V : I0 → Type} (q : ∀ j, Matrix (V j) Ti ℂ) (f : Z → Ti → ℂ)
-    (i : Z × I0) : phi q f i = q i.2 *ᵥ f i.1 := rfl
 theorem phi_bij {Z I0 Ti : Type} [Fintype Ti] {V : I0 → Type} (q : ∀ j, Matrix (V j) Ti ℂ)
     (h : Function.Bijective (fun (v : Ti → ℂ) j => q j *ᵥ v)) : Function.Bijective (phi (Z := Z) q) := by
   constructor
@@ -522,9 +520,6 @@ def restrictToStableSubmodule (P : Submodule S N) (hP : ∀ γ, ∀ v ∈ P, ρ 
   toFun γ := (ρ γ).restrict (hP γ)
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
   map_mul' x y := LinearMap.ext fun v => Subtype.ext (by simp)
-
-theorem restrictToStableSubmodule_val (P : Submodule S N) (hP : ∀ γ, ∀ v ∈ P, ρ γ v ∈ P) (γ : Γ) (v : P) :
-    ((restrictToStableSubmodule ρ P hP γ v : P) : N) = ρ γ v := rfl
 
 variable (P R : Submodule S N) (hP : ∀ γ, ∀ v ∈ P, ρ γ v ∈ P) (hR : ∀ γ, ∀ v ∈ R, ρ γ v ∈ R)
 

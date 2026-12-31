@@ -1294,7 +1294,6 @@ def res (LA : LocalDataAtPrime l O E) (S : Set LA.V) : LocalDataAtPrime l O E wh
       have hm : LA.pl e ∈ S := by simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he; rw [he]; exact v.2
       simp only [dif_pos hm]
 
-theorem res_V (LA : LocalDataAtPrime l O E) (S : Set LA.V) : (res LA S).V = S := rfl
 end LocalDatumRestriction
 end Classicality
 end

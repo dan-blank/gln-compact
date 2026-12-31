@@ -11,8 +11,6 @@ namespace WeilAux
 section Galois
 variable (k L : Type) [Field k] [Field L] [Algebra k L]
 
-theorem coe_smul (σ : Gal(L/k)) (x : 𝓞 L) : ((σ • x : 𝓞 L) : L) = σ (x : L) := rfl
-
 theorem smulComm : SMulCommClass Gal(L/k) (𝓞 k) (𝓞 L) := ⟨fun σ a x => by
   apply RingOfIntegers.ext
   rw [Algebra.smul_def, Algebra.smul_def]

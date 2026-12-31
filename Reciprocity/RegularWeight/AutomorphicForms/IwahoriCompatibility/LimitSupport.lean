@@ -347,7 +347,6 @@ theorem mulVec_complexCoords (nn : b.W.P.Δ → Ql l) (hact : ∀ (δ : b.W.P.Δ
   simp only [Pi.smul_apply, smul_eq_mul, RingHom.coe_coe, map_mul] at h1
   rw [h1]; rfl
 theorem kDel (k : prodGL J) : b.W.j k.1 ∈ b.W.P.Δ := b.W.P.le _ ((b.W.generalLinearAtP₂.lev _).1 k.2).2
-theorem levelGroupRep_eq (k : prodGL J) : levelGroupRep b V.act k = V.act (b.W.e ⟨b.W.j k.1, kDel b k⟩) := rfl
 theorem complexValueAt_k (nn : b.W.P.Δ → Ql l) (hact : ∀ (δ : b.W.P.Δ) v, (ρp δ).mulVec (fun i => (eV v i : Ql l)) =
     nn δ • fun i => (eV (V.act (b.W.e δ) v) i : Ql l)) (hone : ∀ δ : b.W.P.Δ, (δ : b.W.LA.G b.LB.m) ∈ b.W.P.K → nn δ = 1)
     (g : GLa L Rank.r) (k : prodGL J) (v : V.X) :
@@ -445,8 +444,6 @@ def bMap : (inducedModel b V.act).V →+ ArithmeticGroupCohomology.Fn aU (Fin d 
   toFun x := ⟨fun g => complexValueAt b ι V eV ρp g (x.1 g), complexValueAt_mem_of_mem_induced b ι V eV ρp nn hact hone x.2⟩
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => map_zero (complexValueAt b ι V eV ρp g)
   map_add' x y := ArithmeticGroupCohomology.Fn.ext fun g => map_add (complexValueAt b ι V eV ρp g) (x.1 g) (y.1 g)
-theorem bMap_val (x : (inducedModel b V.act).V) (g : GLa L Rank.r) :
-    (bMap b ι V eV ρp nn hact hone aU x).val g = complexValueAt b ι V eV ρp g (x.1 g) := rfl
 theorem bMap_eqv (ρC : Representation ℂ (GLq L Rank.r) (Fin d → ℂ))
     (hglo : ∀ γ v, ρC γ v = ((ρp (b.W.j (rationalToAdelicGL₅ L Rank.r γ))).map ι).mulVec v) (γ : GLq L Rank.r) (x : (inducedModel b V.act).V) :
     bMap b ι V eV ρp nn hact hone aU ((inducedModel b V.act).ρ γ x) = (AutomorphicCohomology.coefficientModule aU ρC (rationalToAdelicGL₅ L Rank.r)).ρ γ (bMap b ι V eV ρp nn hact hone aU x) :=

@@ -37,10 +37,6 @@ theorem scalarGL_mul₂ {K : Type*} [CommRing K] (m : ℕ) (c d : Kˣ) : scG m (
 theorem scalarGL_comm {K : Type*} [CommRing K] {m : ℕ} (c : Kˣ) (A : GL (Fin m) K) : scG m c * A = A * scG m c := by
   ext1; rw [Units.val_mul, Units.val_mul, scalarGL_val]; exact (Matrix.scalar_commute _ (Commute.all _) _)
 
-theorem charpoly_eq_prod_roots₃ {K : Type*} [Field K] [IsAlgClosed K] {m : ℕ} (A : Matrix (Fin m) (Fin m) K) :
-    A.charpoly = (A.charpoly.roots.map fun x => X - C x).prod :=
-  (IsAlgClosed.splits _).eq_prod_roots_of_monic A.charpoly_monic
-
 theorem card_roots_charpoly₂ {K : Type*} [Field K] [IsAlgClosed K] {m : ℕ} (A : Matrix (Fin m) (Fin m) K) :
     Multiset.card A.charpoly.roots = m := by
   rw [← (IsAlgClosed.splits A.charpoly).natDegree_eq_card_roots, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
@@ -867,10 +863,6 @@ theorem a2Emb_holds : LimitRepresentationStatements.A2EmbOf := by
   intro hD _ l _ E L _ _ q U _ _ F Z hF hZ hB 𝒢 h𝒢
   obtain ⟨hj, hq, hM⟩ := h𝒢.loc
   exact NonPolarizableAndCovers.DecompositionEmbedding.embeddingData_of_embeddingMatch hF.loc 𝒢.V₀ hj hM hD hq
-
-theorem embEx_holds : T.EmbEx := NonPolarizableAndCovers.CompletionEmbeddingExistence.embEx_holds
-
-theorem dirEx_holds : T.DirEx := NonPolarizableAndCovers.DigitIndicator.dir_holds
 
 end Classicality
 

@@ -96,21 +96,6 @@ theorem isFrobenius_complexConj_conj (hc : AutomorphicRepresentationsGL.IsCx c) 
     simp only [smul_sub, smul_pow', smul_smul, mul_assoc, isComplexConj_mul_self hc, one_smul]
   rwa [e] at h1
 
-omit [IsCMField ↥L] in
-theorem frob_rel {m : ℕ} {A : Type} [CommRing A] {r : Rep m A} (hom : IsHom (Gal L) r) {w : TameTaylorWilesSystems.Pl L}
-    {P P' : Ideal Zb} {φ φ' : G} (o : TameTaylorWilesSystems.Ov w P) (o' : TameTaylorWilesSystems.Ov w P') (hu : Unram L P' r) (f : IsFrob L P φ)
-    (f' : IsFrob L P' φ') : ∃ s ∈ Gal L, r φ' = r s * r φ * r s⁻¹ := by
-  obtain ⟨s, hs, rfl⟩ := (TameTaylorWilesSystems.TaylorWilesLevels.galConj L).1 w P P' o o'
-  have f₂ : IsFrob L (s • P) (s * φ * s⁻¹) := by simpa using ClassFieldsTheory.A.frob_conj f (inv_mem hs)
-  have hx := ((TameTaylorWilesSystems.TaylorWilesLevels.galConj L).2 _ _ _ o'.1 f₂ f').2
-  set x := (s * φ * s⁻¹)⁻¹ * φ' with hxd
-  have hF : x ∈ Gal L := mul_mem (inv_mem f₂.1) f'.1
-  have e : φ' = s * φ * s⁻¹ * x := by rw [hxd]; group
-  have hi : r x = 1 := hu _ (Subgroup.mem_inf.2 ⟨hx, hF⟩)
-  refine ⟨s, hs, ?_⟩
-  rw [e, hom _ (mul_mem (mul_mem hs f.1) (inv_mem hs)) _ hF, hi, mul_one,
-    hom _ (mul_mem hs f.1) _ (inv_mem hs), hom _ hs _ f.1]
-
 end WeightedShifting.FrobeniusConjugation
 end
 end

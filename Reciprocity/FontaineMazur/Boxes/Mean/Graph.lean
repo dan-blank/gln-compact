@@ -41,8 +41,6 @@ end
 
 def heft : ℝ≥0 := 4 * R.exists_weight_le.choose + 1
 
-theorem windowWeightBound_pos : (0 : ℝ) < heft R := by unfold heft; positivity
-
 theorem integral_window_le_heft_mul (S : W.Stage) (x : ℝ) {f : ∀ p, S.Place p → ℝ} {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ p v, f p v ≤ R.weight (S.frob v) * c) : S.integral (window 1 (exp x)) f ≤ heft R * c := by
   refine (S.integral_le (c := R.exists_weight_le.choose * c) fun p _ v => (h p v).trans ?_).trans ?_

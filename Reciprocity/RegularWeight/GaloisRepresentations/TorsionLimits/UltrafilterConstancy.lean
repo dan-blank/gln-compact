@@ -182,10 +182,6 @@ theorem aeval_var {L : Fld} {g : G} (h : g ∈ Gal L) (f : Gal L → Ql l) (b : 
     MvPolynomial.aeval (Sum.elim f b) (var (l := l) (L := L) g) = f ⟨g, h⟩ := by
   simp [var, dif_pos h]
 
-theorem aeval_sum {α V : Type} (c : α →₀ Ql l) (F : α → Ql l → MvPolynomial V (Ol l)) (f : V → Ql l) :
-    MvPolynomial.aeval f (c.sum F) = c.sum fun z y => MvPolynomial.aeval f (F z y) := by
-  simp only [Finsupp.sum, map_sum]
-
 theorem rel_tr {L : Fld} {J : Type} [Fintype J] (σ : J → Rep N (Ol l)) (hσ : ∀ i, IsHom (Gal L) (σ i))
     (bb : J → ℕ → Ql l) (x0 : G → Ql l) (a : ℕ → Ql l) {ε : ℝ}
     (hQ : ∀ Q : MvPolynomial (Gal L ⊕ ℕ) (Ol l),

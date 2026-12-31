@@ -22,11 +22,6 @@ theorem det_smul_inv_transpose (M : Matrix (Fin 2) (Fin 2) (Ql p)) (h : M.det �
   rw [Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
   ext i j; fin_cases i <;> fin_cases j <;> simp [jm, quarterTurnMatrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] <;> field_simp
 
-theorem transpose_mul_symplectic_mul_eq_det_smul (M : Matrix (Fin 2) (Fin 2) (Ql p)) : Mᵀ * jm * M = M.det • jm := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;> ring
-theorem mul_jm_mul_transpose (M : Matrix (Fin 2) (Fin 2) (Ql p)) : M * jm * Mᵀ = M.det • jm := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;> ring
-
 def av : Matrix (Fin 1) (Fin (2 * 2)) (Ql p) := fun _ k => jm (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2
 def bv : Matrix (Fin (2 * 2)) (Fin 1) (Ql p) := fun k _ => 2⁻¹ * jm (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2
 

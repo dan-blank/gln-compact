@@ -49,9 +49,6 @@ def quoEq (X : ModuleCat.{0} A) [Finite X] :
     ((quotientFiniteModule θ X).X ⧸ ((⊥ : Ideal A0) • ⊤ : Submodule A0 (quotientFiniteModule θ X).X)) ≃+ CoefficientReduction Λ J n X :=
   (Submodule.quotEquivOfEqBot _ (Submodule.bot_smul _)).toAddEquiv
 
-theorem quoEq_symm (X : ModuleCat.{0} A) [Finite X] (v : CoefficientReduction Λ J n X) :
-    (quoEq θ X).symm v = Submodule.Quotient.mk (show (quotientFiniteModule θ X).X from v) := rfl
-
 variable (hC : IsC 𝒬 J Γ Z 𝒞 e)
 
 def iwahoriPowerLevelFunction (X : ModuleCat.{0} A) [Finite X] (x : ((𝒞.F n).obj X).V) : NormFunctor.HSetFunctionStatements.fnLev (𝒬.D n) Z (IwahoriPowerSubgroupPi (Λ.w n) m (l ^ n))
@@ -89,9 +86,6 @@ theorem psiX_surjective (X : ModuleCat.{0} A) [Finite X] : Function.Surjective (
 
 def degreeZeroComparisonEquiv (X : ModuleCat.{0} A) [Finite X] : ((𝒞.F n).obj X).V ≃+ (L₀.C₁ (quotientFiniteModule θ X)).X 0 :=
   AddEquiv.ofBijective (degreeZeroComparison θ hC L₀ e₀ X) ⟨degreeZeroComparison_injective θ hC L₀ e₀ X, psiX_surjective θ hC L₀ e₀ X⟩
-
-theorem degreeZeroComparisonEquiv_apply (X : ModuleCat.{0} A) [Finite X] (x : ((𝒞.F n).obj X).V) :
-    degreeZeroComparisonEquiv θ hC L₀ e₀ X x = degreeZeroComparison θ hC L₀ e₀ X x := rfl
 
 end NormFunctor.FiniteQuotientModuleComparison
 

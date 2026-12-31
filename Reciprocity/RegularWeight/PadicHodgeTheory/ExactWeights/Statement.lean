@@ -55,20 +55,14 @@ def UpW : Prop := AllG fun k _ _ p _ ι n l D S T Y lam α r => ∃ (J : Type) (
   (ρ : ∀ i, DworkFamily.St.Rep p (d i)), IsSum (Gal k) (gen r) ρ ∧
     (∀ i, W0.rk (σ i) = d i ∧ Alg (W := W0) {σ i} (wt i) ∧ Reg (W := W0) {σ i} ∧ IsPolarisedIf (W := W0) True {σ i} ∧ IsSemisimpleOver k (ρ i) ∧ FrobeniusSatakeMatch (W := W0) ι {σ i} (wt i) (ρ i)) ∧
     ∀ (μ : J → HTw p), (∀ i, WtI (W := W0) ι {σ i} (wt i) (μ i)) → ∀ j, ∑ i, μ i j = Finset.univ.val.map (exW (l.a (emb ι k j)))
-def PolarisedSymmetricMonodromy : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (n : ℕ) (F : Fld) (ι : Ql p ≃+* ℂ) (w : ℤ) η (ρ : DworkFamily.St.Rep p n), IsCMNumberField₂ F → DworkFamily.St.IsRep F ρ → IsSemisimpleOver F ρ →
-  IsConstantSignCharacter F η → PolTr F ι w η ρ → SymMon F ρ
 def CrystallineSeparatedWeights (W : World) (R : ℕ → Prop) : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (n : ℕ) (F : Fld) (ι : Ql p ≃+* ℂ) (π : W.C F) (w : ℤ) (μ : HTw p)
   (ρ : DworkFamily.St.Rep p n), R n → IsCMNumberField₂ F → W.rk π = n → Alg {π} w → Reg {π} → IsPolarisedIf (W := W) True {π} → IsSemisimpleOver F ρ → FrobeniusSatakeMatch ι {π} w ρ → Geo .pcr F μ ρ →
   (∀ c, IsComplexConjugationElement c → ∀ j, IsSeparatedMultiset (μ j) ∨ IsSeparatedMultiset (μ (j.comp (c : Qb →+* Qb)))) → WtI ι {π} w μ
 def WorldLaws (W : World) : Prop := Basic ∧ Hodge ∧ GeometricSummands .pcr ∧ W.Laws ∧ W.Calc
-def EndWeightsOfSymmetricCase : Prop := ∀ W : World, WorldLaws W → PolarisedSymmetricMonodromy →
-  (W.FontaineMazur₂ .pcr IsCMNumberField₂ fun p n _ ι μ F ρ => IrrInf F ρ ∧ clsSym p n ι μ F ρ) → CrystallineSeparatedWeights W fun _ => True
-def EndWeightsRankTwo : Prop := ∀ W : World, WorldLaws W → (W.FontaineMazur₂ .pcr IsCMNumberField₂ fun p n _ ι μ F ρ => n = 2 ∧ St.Irr F ρ ∧ Pol F ρ) → CrystallineSeparatedWeights W (· ≤ 2)
 def WeightAscentImplication : Prop := SpectralInputs → Up → Mem → WorldLaws W0 → UpW
 def EndGaloisOfEndWeights : Prop := ∀ R : ℕ → Prop, (∀ m n, m ≤ n → R n → R m) → PlaceSplittingProperties → ConjugatePlaceComponent → WorldLaws W0 → Glue → SphericalPointProperty → UpW → CrystallineSeparatedWeights W0 R → ExactWeightsOfSphericalSeparated fun n => R (n + 1)
 end world
 def LocalCrystallineInputs : Prop := EichlerShimuraIwahori.RDw ∧ ∀ (l : ℕ) [Fact l.Prime], EichlerShimuraIwahori.Laws l ∧ EichlerShimuraIwahori.CharpolyOfKillingProduct₂ l ∧ SemistableCompatibility.T.OpenSubgroupInvariantsStructure l ∧ SemistableCompatibility.T.Eig l ∧ SemistableCompatibility.T.InvariantMinorsFiltrationBound l
-def DeterminantWeightsImplication : Prop := SpectralInputs → Up → WeakGaloisRepresentationsOfCuspForms → ExistsHeckeCharacter → GaloisAlgebraicCharacter → PlaceSplittingProperties → LocalCrystallineInputs → EichlerShimuraIwahori.R1 → EichlerShimuraIwahori.CrystallineFrobeniusDeterminant → LocalDeRhamSenInputs → Glue → DeterminantWeightsAndFrobenius
 def SphericalPointImplication : Prop := SpectralInputs → PlaceSplittingProperties → LocalCrystallineInputs → CrystallineConstituents → EichlerShimuraIwahori.EsD → Glue → DeterminantWeightsAndFrobenius → SphericalPointProperty
 def NewtonHodgeImplication : Prop := LocalDeRhamSenInputs → LocalCrystallineInputs → Glue → Slp → NewtonAboveHodge₂
 def SenWeightsImplication : Prop := ∀ R : ℕ → Prop, SpectralInputs → PlaceSplittingProperties → LocalCrystallineInputs → IwahoriRefinements → Slp → GaloisWeightInterpolation → Glue → LimitsOfPoints → SphericalPointProperty → NewtonAboveHodge₂ → Sep → ExactWeightsOfSphericalSeparated R → ExpectedSenPolynomials R
@@ -485,7 +479,6 @@ namespace NonPolarizableAndCovers
 def PolarisedFormDeRham (ex : Prop) : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (F : Fld) (ι : Ql p ≃+* ℂ) (π : W0.C F) (w : ℤ) (n : ℕ) (ρ : DworkFamily.St.Rep p n), Nice F →
   W0.rk π = n → Alg (W := W0) {π} w → Reg (W := W0) {π} → IsPolarisedIf (W := W0) True {π} → DworkFamily.St.IsRep F ρ → IsSemisimpleOver F ρ → IsUnramifiedAlmostEverywhere F ρ →
   FrobeniusSatakeMatch (W := W0) ι {π} w ρ → ∃ μ, Geo .dR F μ ρ ∧ (ex → WtI (W := W0) ι {π} w μ)
-def PolarisedDeRhamOfBox : Prop := WorldLaws W0 → Glue → One → GeoBox → PolarisedFormDeRham False
 def PolarisedDeRhamExact : Prop := WorldLaws W0 → Glue → GeoPol → PolarisedFormDeRham True
 end NonPolarizableAndCovers
 end

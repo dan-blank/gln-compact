@@ -420,7 +420,6 @@ theorem leviLim_of (hLT : LimTr) : LeviLimOf := by
   have hφ : φ⁻¹ ∈ InverseFrobeniusSequences p c E₀ S := ⟨w, P, φ, fun n => ⟨(h n).1, (h n).2.1, (h n).2.2.1⟩, rfl⟩
   rw [hΦ₁ _ hφ, hΦ₂ _ hφ]
   exact hsum w P φ o h
-theorem leviLimOf_holds (hLT : LimTr) : LeviLimOf := leviLim_of hLT
 end WeightedShifting
 end
 end
@@ -587,8 +586,6 @@ open PadicScalarCancellation
 variable {p : ℕ} [Fact p.Prime]
 
 def th (E' : Cf p) (K : ℕ) : ℤ_[p] →+* FramedDeformation.Trc E' K := (NormFunctor.mkT E' K).comp (padicIntToIntegers₂ E')
-
-lemma sQ_eq (χ : G →* ℤ_[p]ˣ) (g : G) : sQ χ g = ((χ g : ℤ_[p]) : Ql p) := rfl
 
 lemma kap_eq {E' : Cf p} {K : ℕ} (χ : G →* ℤ_[p]ˣ) (κ : G → (FramedDeformation.Trc E' K)ˣ)
     (hk : ∀ g, ∃ o : OE E', (κ g : FramedDeformation.Trc E' K) = NormFunctor.mkT E' K o ∧ (o : Ql p) = sQ χ g) (g : G) :
@@ -1251,8 +1248,6 @@ theorem pairRes_holds : PairRes := by
 
 end WeightedShifting
 end
-end
-section
 end
 section
 open AutomorphyLiftingStatement hiding Pl

@@ -13,9 +13,6 @@ def weilGroupConjEquiv (x : WeilDeligneTheory.Pt) (s : CharactersWithLocalCondit
   right_inv g := by ext1; simp [mul_assoc]
   map_mul' a b := by ext1; simp [mul_assoc]
 
-theorem weilGroupConjEquiv_apply (x : WeilDeligneTheory.Pt) (s : CharactersWithLocalConditions.G) (hs : s ∈ x.D) (g : x.W) :
-    ((weilGroupConjEquiv x s hs g : x.W) : CharactersWithLocalConditions.G) = s⁻¹ * g * s := rfl
-
 theorem weilGroupConjEquiv_symm_apply (x : WeilDeligneTheory.Pt) (s : CharactersWithLocalConditions.G) (hs : s ∈ x.D) (g : x.W) :
     (((weilGroupConjEquiv x s hs).symm g : x.W) : CharactersWithLocalConditions.G) = s * g * s⁻¹ := rfl
 
@@ -79,10 +76,6 @@ def conjugateModel (M : LocalCorrespondence.LocalFieldModel x) (s : CharactersWi
     exact M.deg w
   q := M.q
   sm n ρ := (M.sm n ρ).trans (smooth_iff_smooth_conj M s hs n ρ)
-
-theorem conjugateModel_θ (M : LocalCorrespondence.LocalFieldModel x) (s : CharactersWithLocalConditions.G) (hs : s ∈ M.pt.D) (i : CharactersWithLocalConditions.Qb →+* x.Kb) (hi : ∀ z, i z = M.ι (s z))
-    (hind : ∀ z : CharactersWithLocalConditions.Zb, z ∈ M.pt.P ↔ spectralNorm x.K x.Kb (i z) < 1) (w : x.W) :
-    (((conjugateModel M s hs i hi hind).θ w : M.pt.W) : CharactersWithLocalConditions.G) = s⁻¹ * (M.θ w : CharactersWithLocalConditions.G) * s := rfl
 
 end SemistableCompatibility.ConjugatedLocalModel
 

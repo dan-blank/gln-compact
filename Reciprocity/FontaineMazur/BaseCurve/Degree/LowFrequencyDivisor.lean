@@ -106,9 +106,6 @@ theorem mem_primeRange {n p : ℕ} :
 
 variable {ν : ℝ → ℝ} {K : ℝ}
 
-theorem spread_nonneg (h : 0 ≤ ν) (n : ℕ) : 0 ≤ spread ν n := fun _ =>
-  sum_nonneg fun k _ => mul_nonneg (spreadWeight_nonneg n k) (h _)
-
 theorem spread_eq_zero (vanish : ∀ u, 0 < u → ν u = 0) {n : ℕ} {u : ℝ} (h : -n < u) :
     spread ν n u = 0 := sum_eq_zero fun k hk => by
   have : (n : ℝ) ≤ k := by exact_mod_cast (mem_Ico.1 hk).1

@@ -68,11 +68,6 @@ def dh {R : Type} [CommRing R] (x : R →+* Λ) (σ : R → Dm) (ha : ∀ a b, �
 @[simp] theorem squareZero_snd_derivationHom {R : Type} [CommRing R] (x : R →+* Λ) (σ : R → Dm) ha hm (a : R) :
     sn (dh x σ ha hm a) = σ a := rfl
 
-theorem sn_one_matrix_apply (i j : Fin m ⊕ Fin m) : sn ((1 : BlockMatrix₃ m (SquareZeroModuleExt Λ Dm)) i j) = 0 := by
-  rw [Matrix.one_apply]; split_ifs <;> simp
-theorem squareZero_fst_one_apply (i j : Fin m ⊕ Fin m) : fs ((1 : BlockMatrix₃ m (SquareZeroModuleExt Λ Dm)) i j) = (1 : BlockMatrix₃ m Λ) i j := by
-  rw [Matrix.one_apply, Matrix.one_apply]; split_ifs <;> simp
-
 theorem snd_mem_lieAlgebra_of_identityComponent (pol : Prop) (Z : BlockMatrix₃ m (SquareZeroModuleExt Λ Dm)) (h1 : ∀ i j, fs (Z i j) = (1 : BlockMatrix₃ m Λ) i j)
     (h : IsIdentityComponentMultiplierOne pol Z) : InAdjointTensorModule pol (Matrix.of fun i j => sn (Z i j)) := by
   obtain ⟨h12, h21, h3⟩ := h

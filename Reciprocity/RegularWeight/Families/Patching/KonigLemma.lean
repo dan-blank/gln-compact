@@ -583,8 +583,6 @@ theorem actPow {a b : T} (h : Acts M a b) (k : ℕ) : Acts M (a ^ k) (b ^ k) := 
   | succ k ih => rw [pow_succ, pow_succ]; exact actMul M ih h
 theorem actAdd {a b c d : T} (h1 : Acts M a b) (h2 : Acts M c d) : Acts M (a + c) (b + d) := fun j w => by
   rw [add_smul, add_smul, h1, h2]
-theorem actSub {a b c d : T} (h1 : Acts M a b) (h2 : Acts M c d) : Acts M (a - c) (b - d) := fun j w => by
-  rw [sub_smul, sub_smul, h1, h2]
 theorem actEq {a b : T} (h : a = b) : Acts M a b := by subst h; exact actRefl M a
 
 variable (S : Subring T) (τ : ∀ j, M j →+ M j) (x π y1 y2 : T)
@@ -1427,8 +1425,6 @@ def commutingSubring (τ : ∀ j, M j →+ M j) : Subring T where
   zero_mem' j v := by simp
   neg_mem' {a} ha j v := by rw [neg_smul, map_neg, ha, neg_smul]
 
-theorem mem_comS_iff_map_smul {τ : ∀ j, M j →+ M j} {s : T} : s ∈ commutingSubring τ ↔ ∀ j v, τ j (s • v) = s • τ j v := Iff.rfl
-
 theorem mem_comS_of_mul_eq_one {τ : ∀ j, M j →+ M j} {s s' : T} (hs : s ∈ commutingSubring τ) (h : s * s' = 1) : s' ∈ commutingSubring τ := by
   intro j v
   have e1 : s • τ j (s' • v) = τ j v := by rw [← hs, smul_smul, h, one_smul]
@@ -1450,9 +1446,6 @@ def polynomialActingSubring (S : Subring T) (x : T) : Subring T where
   neg_mem' {a} ha := by
     obtain ⟨g, hg⟩ := ha
     exact ⟨-g, fun j v => by rw [map_neg, neg_smul, neg_smul, hg]⟩
-
-theorem mem_polynomialActingSubring {S : Subring T} {x : T} {f : T} :
-    f ∈ polynomialActingSubring (M := M) S x ↔ ∃ g : Polynomial S, ∀ j (v : M j), f • v = Polynomial.aeval x g • v := Iff.rfl
 
 theorem le_polynomialActingSubring (S : Subring T) (x : T) : S ≤ polynomialActingSubring (M := M) S x := fun s hs =>
   ⟨Polynomial.C ⟨s, hs⟩, fun j v => by rw [Polynomial.aeval_C]; rfl⟩
@@ -1752,10 +1745,6 @@ theorem IsPolynomialFunction.mul {f g : (ι → F) → F} (hf : IsPolynomialFunc
   obtain ⟨P, hP⟩ := hf; obtain ⟨Q, hQ⟩ := hg
   exact ⟨P * Q, fun x => by simp only [hP, hQ, map_mul]⟩
 
-theorem IsPolynomialFunction.neg {f : (ι → F) → F} (hf : IsPolynomialFunction f) : IsPolynomialFunction (fun x => - f x) := by
-  obtain ⟨P, hP⟩ := hf
-  exact ⟨-P, fun x => by simp only [hP, map_neg]⟩
-
 theorem isPolynomialFunction_sum {κ : Type*} (s : Finset κ) (f : κ → (ι → F) → F) (h : ∀ k ∈ s, IsPolynomialFunction (f k)) :
     IsPolynomialFunction (fun x => ∑ k ∈ s, f k x) := by
   classical
@@ -1774,19 +1763,10 @@ theorem isPolynomialFunction_prod {κ : Type*} (s : Finset κ) (f : κ → (ι �
     simp only [Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self _ _)).mul (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
 
-theorem IsPolynomialFunction.pow {f : (ι → F) → F} (hf : IsPolynomialFunction f) (N : ℕ) : IsPolynomialFunction (fun x => f x ^ N) := by
-  simpa using isPolynomialFunction_prod (Finset.range N) (fun _ => f) (fun _ _ => hf)
-
 theorem isPolynomialFunction_det {k : ℕ} (A : (ι → F) → Matrix (Fin k) (Fin k) F) (h : ∀ a b, IsPolynomialFunction (fun x => A x a b)) :
     IsPolynomialFunction (fun x => (A x).det) := by
   simp only [Matrix.det_apply']
   exact isPolynomialFunction_sum _ _ fun σ _ => (isPolynomialFunction_const _).mul (isPolynomialFunction_prod _ _ fun i _ => h _ _)
-
-theorem isPolynomialFunction_ite (p : Prop) [Decidable p] {f g : (ι → F) → F} (hf : IsPolynomialFunction f) (hg : IsPolynomialFunction g) :
-    IsPolynomialFunction (fun x => if p then f x else g x) := by
-  by_cases h : p
-  · simpa [h] using hf
-  · simpa [h] using hg
 
 theorem IsPolynomialFunction.comp {κ : Type*} {f : (ι → F) → F} (hf : IsPolynomialFunction f) (g : ι → (κ → F) → F)
     (hg : ∀ i, IsPolynomialFunction (g i)) : IsPolynomialFunction (fun y => f (fun i => g i y)) := by
@@ -2074,24 +2054,6 @@ noncomputable def ccAlg (σ : Type) (E : Cf l) : MvPowerSeries σ (OE E) →ₐ[
   { (constantCoeff : MvPowerSeries σ (OE E) →+* OE E) with
     commutes' := fun r => by simp [MvPowerSeries.algebraMap_apply] }
 
-omit [Fintype σ] [DecidableEq σ] in
-theorem ccAlg_apply (f : MvPowerSeries σ (OE E)) : ccAlg σ E f = constantCoeff f := rfl
-
-theorem goodPt (fd : FiniteDimensional ℚ_[l] E) (S : σ → Set (OE E)) (hS : ∀ i, (S i).Infinite)
-    (hs : ∀ i, ∀ t ∈ S i, ‖(t : Ql l)‖ < 1) {f : MvPowerSeries σ (OE E)} (hf : f ≠ 0) :
-    ∃ p : MvPowerSeries σ (OE E) →ₐ[OE E] Ql l, (∀ j, ∃ t ∈ S j, p (X j) = t) ∧ p f ≠ 0 := by
-  obtain ⟨b, hbS, hb⟩ := exists_evalSet_ne_zero fd S hS hs hf Finset.univ
-  have hb' : ∀ j, ‖(b j : Ql l)‖ < 1 := fun j => hs j _ (hbS j)
-  set g := evSet fd Finset.univ b
-  have e : g = (Algebra.ofId (OE E) (MvPowerSeries σ (OE E))).comp ((ccAlg σ E).comp g) :=
-    endoUniq fd _ _ fun j => by
-      simp only [AlgHom.comp_apply, g, evSet_X fd hb', if_pos (Finset.mem_univ j), AlgHom.commutes]
-  refine ⟨(Algebra.ofId (OE E) (Ql l)).comp ((ccAlg σ E).comp g), fun j => ⟨b j, hbS j, ?_⟩, fun h0 => hb ?_⟩
-  · simp only [AlgHom.comp_apply, g, evSet_X fd hb', if_pos (Finset.mem_univ j), AlgHom.commutes]
-    rfl
-  · have h1 : (ccAlg σ E) (g f) = 0 := Subtype.val_injective (by simpa [Algebra.ofId_apply] using h0)
-    rw [e, AlgHom.comp_apply, AlgHom.comp_apply, h1, map_zero]
-
 end ChangeOfWeight.PowerSeriesActions
 end
 section
@@ -2295,41 +2257,6 @@ end ChangeOfWeight.PowerSeriesActions
 end
 section
 
-namespace ChangeOfWeight
-namespace DimensionCancellation
-
-theorem cancelFr (a : WithBot ℕ∞) (d f : ℕ)
-    (h : a + (f : WithBot ℕ∞) ≤ ((d + f : ℕ) : WithBot ℕ∞)) : a ≤ (d : WithBot ℕ∞) := by
-  induction a using WithBot.recBotCoe with
-  | bot => exact bot_le
-  | coe b =>
-    induction b using ENat.recTopCoe with
-    | top =>
-      exfalso
-      have h1 : ((⊤ : ℕ∞) : WithBot ℕ∞) + (f : WithBot ℕ∞) = ((⊤ : ℕ∞) : WithBot ℕ∞) := by
-        rw [← WithBot.coe_natCast, ← WithBot.coe_add, top_add]
-      rw [h1, ← WithBot.coe_natCast, WithBot.coe_le_coe] at h
-      exact (ENat.natCast_ne_top _) (top_le_iff.mp h)
-    | coe n =>
-      have h2 : (((n : ℕ∞) : WithBot ℕ∞) + (f : WithBot ℕ∞)) = ((n + f : ℕ) : WithBot ℕ∞) := by
-        push_cast; rfl
-      rw [h2] at h
-      have h3 : n + f ≤ d + f := by exact_mod_cast h
-      have h4 : n ≤ d := by omega
-      exact_mod_cast h4
-
-theorem dimUp (a b : WithBot ℕ∞) (d f : ℕ) (h1 : ((d + 1 : ℕ) : WithBot ℕ∞) ≤ a)
-    (h2 : a + (f : WithBot ℕ∞) ≤ b) : ((d + f + 1 : ℕ) : WithBot ℕ∞) ≤ b := by
-  have h3 : ((d + f + 1 : ℕ) : WithBot ℕ∞) = ((d + 1 : ℕ) : WithBot ℕ∞) + (f : WithBot ℕ∞) := by
-    rw [← Nat.cast_add]; congr 1; omega
-  rw [h3]
-  exact le_trans (add_le_add h1 le_rfl) h2
-
-end DimensionCancellation
-end ChangeOfWeight
-end
-section
-
 noncomputable section
 namespace ChangeOfWeight
 namespace GaloisRingLocalization
@@ -2396,20 +2323,6 @@ theorem dimQuot {R : Type} [CommRing R] (x : R) (P : Ideal (Localization.Away x)
 theorem notMem {R : Type} [CommRing R] (x : R) (P : Ideal (Localization.Away x)) (hP : P.IsPrime) :
     x ∉ P.comap (algebraMap R (Localization.Away x)) := fun h =>
   hP.ne_top (Ideal.eq_top_of_isUnit_mem _ h (IsLocalization.Away.algebraMap_isUnit x))
-
-theorem withBot_le_of_add_one_le (a : ℕ) (x : WithBot ℕ∞) (h : x + 1 ≤ ((a + 1 : ℕ) : WithBot ℕ∞)) : x ≤ (a : WithBot ℕ∞) := by
-  induction x using WithBot.recBotCoe with
-  | bot => exact bot_le
-  | coe k =>
-    induction k using ENat.recTopCoe with
-    | top =>
-      exfalso
-      have h' : ((⊤ + 1 : ℕ∞) : WithBot ℕ∞) ≤ (((a + 1 : ℕ) : ℕ∞) : WithBot ℕ∞) := by exact_mod_cast h
-      rw [WithBot.coe_le_coe] at h'
-      simp at h'
-    | coe k =>
-      have : k + 1 ≤ a + 1 := by exact_mod_cast h
-      exact_mod_cast (show k ≤ a by omega)
 
 theorem withBot_add_one_le_of_le (a : ℕ) (x : WithBot ℕ∞) (h : (a : WithBot ℕ∞) ≤ x) : ((a + 1 : ℕ) : WithBot ℕ∞) ≤ x + 1 := by
   rw [Nat.cast_add, Nat.cast_one]
@@ -2637,100 +2550,6 @@ theorem dResLenHolds : ChangeOfWeight.T.DResLen := by
 
 end ChangeOfWeight
 
-end
-section
-
-namespace ChangeOfWeight.StableImageGeneration
-open CompatibleFamilyCombination
-variable {A : Type} [CommRing A] {B : Type} [CommRing B] (σ : A →+* B)
-  {V : ℕ → Type} [∀ l, AddCommGroup (V l)] [∀ l, Module B (V l)] (t : ∀ l, V (l + 1) →ₗ[B] V l)
-
-def imS : ℕ → ∀ l, Set (V l)
-  | 0, _ => Set.univ
-  | d + 1, l => t l '' imS d (l + 1)
-
-theorem iteratedImage_succ_subset : ∀ d l, imS t (d + 1) l ⊆ imS t d l
-  | 0, _ => Set.subset_univ _
-  | d + 1, l => Set.image_mono (iteratedImage_succ_subset d (l + 1))
-
-theorem iteratedImage_antitone (l : ℕ) : Antitone fun d => imS t d l :=
-  antitone_nat_of_succ_le fun d => iteratedImage_succ_subset t d l
-
-def GenBy (r : ℕ) {W : Type} [AddCommGroup W] [Module B W] (S : Set W) (g : Fin r → W) : Prop :=
-  (∀ i, g i ∈ S) ∧ ∀ x ∈ S, ∃ c : Fin r → A, x = ∑ i, σ (c i) • g i
-
-theorem exists_generators_iteratedImage (r : ℕ) (hgen : ∀ l, ∃ g : Fin r → V l, ∀ v, ∃ c : Fin r → A, v = ∑ i, σ (c i) • g i) :
-    ∀ d l, ∃ g : Fin r → V l, GenBy σ r (imS t d l) g
-  | 0, l => by
-    obtain ⟨g, hg⟩ := hgen l
-    exact ⟨g, fun _ => Set.mem_univ _, fun x _ => hg x⟩
-  | d + 1, l => by
-    obtain ⟨g, hg1, hg2⟩ := exists_generators_iteratedImage r hgen d (l + 1)
-    refine ⟨fun i => t l (g i), fun i => ⟨g i, hg1 i, rfl⟩, ?_⟩
-    rintro _ ⟨z, hz, rfl⟩
-    obtain ⟨c, rfl⟩ := hg2 z hz
-    exact ⟨c, by rw [map_sum]; exact Finset.sum_congr rfl fun i _ => LinearMap.map_smul _ _ _⟩
-
-theorem iteratedImage_eventually_const (hfin : ∀ l, Finite (V l)) (l : ℕ) : ∃ D, ∀ d, D ≤ d → imS t d l = imS t D l := by
-  classical
-  have := hfin l
-  let f : ℕ → ℕ := fun d => Set.ncard (imS t d l)
-  obtain ⟨D, hD⟩ : ∃ D, ∀ d, f D ≤ f d := ⟨Function.argmin f, fun d => Function.argmin_le f d⟩
-  refine ⟨D, fun d hd => Set.eq_of_subset_of_ncard_le (iteratedImage_antitone t l hd) (hD d) (Set.toFinite _)⟩
-
-def stI (l : ℕ) : Set (V l) := ⋂ d, imS t d l
-
-theorem stableImage_eq_iteratedImage (hfin : ∀ l, Finite (V l)) (l : ℕ) : ∃ D, ∀ d, D ≤ d → stI t l = imS t d l := by
-  obtain ⟨D, hD⟩ := iteratedImage_eventually_const t hfin l
-  refine ⟨D, fun d hd => ?_⟩
-  rw [hD d hd]
-  refine le_antisymm (Set.iInter_subset _ D) (Set.subset_iInter fun e => ?_)
-  rcases le_total D e with h | h
-  · rw [hD e h]
-  · exact iteratedImage_antitone t l h
-
-theorem stableImage_subset_image (hfin : ∀ l, Finite (V l)) (l : ℕ) : stI t l ⊆ t l '' stI t (l + 1) := by
-  obtain ⟨D1, h1⟩ := stableImage_eq_iteratedImage t hfin l
-  obtain ⟨D2, h2⟩ := stableImage_eq_iteratedImage t hfin (l + 1)
-  rw [h1 (max D1 D2 + 1) (by omega), h2 (max D1 D2) (le_max_right _ _)]
-  exact le_rfl
-
-theorem image_stableImage_subset (l : ℕ) : t l '' stI t (l + 1) ⊆ stI t l :=
-  Set.subset_iInter fun d => (Set.image_mono (Set.iInter_subset _ d)).trans (iteratedImage_succ_subset t d l)
-
-theorem cmp_mem (y : ∀ l, V l) (hy : Cmp t y) : ∀ d l, y l ∈ imS t d l
-  | 0, _ => Set.mem_univ _
-  | d + 1, l => ⟨y (l + 1), cmp_mem y hy d (l + 1), hy l⟩
-
-theorem genLim (m : Ideal A) [IsAdicComplete m A] (hfinA : ∀ l, Finite (A ⧸ m ^ l))
-    (hkill : ∀ l, ∀ a ∈ m ^ l, ∀ v : V l, σ a • v = 0) (hfin : ∀ l, Finite (V l)) (r : ℕ)
-    (hgen : ∀ l, ∃ g : Fin r → V l, ∀ v, ∃ c : Fin r → A, v = ∑ i, σ (c i) • g i) :
-    ∃ g : Fin r → ∀ l, V l, (∀ i, Cmp t (g i)) ∧
-      ∀ y, Cmp t y → ∃ c : Fin r → A, ∀ l, comb σ g c l = y l := by
-  classical
-  let S : ℕ → Type := fun l => {g : Fin r → V l // GenBy σ r (stI t l) g}
-  have h1 : ∀ l, Finite (S l) := fun l => by have := hfin l; exact Subtype.finite
-  have h2 : ∀ l, Nonempty (S l) := fun l => by
-    obtain ⟨D, hD⟩ := stableImage_eq_iteratedImage t hfin l
-    obtain ⟨g, hg⟩ := exists_generators_iteratedImage σ t r hgen D l
-    rw [← hD D le_rfl] at hg
-    exact ⟨⟨g, hg⟩⟩
-  let f : ∀ l, S (l + 1) → S l := fun l g => ⟨fun i => t l (g.1 i),
-    fun i => image_stableImage_subset t l ⟨g.1 i, g.2.1 i, rfl⟩, fun x hx => by
-      obtain ⟨z, hz, rfl⟩ := stableImage_subset_image t hfin l hx
-      obtain ⟨c, rfl⟩ := g.2.2 z hz
-      exact ⟨c, by rw [map_sum]; exact Finset.sum_congr rfl fun i _ => LinearMap.map_smul _ _ _⟩⟩
-  obtain ⟨G, hG⟩ := KonigSequenceLemma.konigSeq S f
-  have hGc : ∀ i, Cmp t (fun l => (G l).1 i) := fun i l => congrArg (fun s => s.1 i) (hG l)
-  refine ⟨fun i l => (G l).1 i, hGc, fun y hy => ?_⟩
-  obtain ⟨c, -, hc⟩ := closeC σ m hfinA t hkill (fun i l => (G l).1 i) hGc y hy Set.univ 0
-    (fun _ _ _ _ => trivial) fun l => by
-      have hyl : y l ∈ stI t l := Set.mem_iInter.2 fun d => cmp_mem t y hy d l
-      obtain ⟨c, hc⟩ := (G l).2.2 _ hyl
-      exact ⟨c, trivial, hc.symm⟩
-  exact ⟨c, hc⟩
-
-end ChangeOfWeight.StableImageGeneration
 end
 section
 

@@ -568,10 +568,6 @@ theorem one_div_prime_nnreal_lt_one : (1 / (p : NNReal)) < 1 := by
   have h1 : (1 : NNReal) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   rw [div_lt_one (by positivity)]; exact h1
 
-theorem one_div_prime_pos : 0 < (1 / (p : NNReal)) := by
-  have : (0 : NNReal) < p := by exact_mod_cast (Fact.out : p.Prime).pos
-  positivity
-
 theorem p_ne : (p : Ol p) ≠ 0 := by
   intro h
   have := vp p

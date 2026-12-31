@@ -492,11 +492,6 @@ theorem baseChange_comp₂ {X₁ X₂ X₃ Y₁ Y₂ Y₃ : SmallScheme₂} {f�
   have e2 := ca φ₁' ψ₂ φ₂ H₁.sq.w.symm rfl (show (g₁ ≫ f₁) ≫ f₂ = g₁ ≫ f₁ ≫ f₂ from Category.assoc _ _ _)
   have e3 := ca ψ₁ φ₁ φ₂ rfl rfl (show (g₁ ≫ f₁) ≫ f₂ = g₁ ≫ f₁ ≫ f₂ from Category.assoc _ _ _)
   rw [e1, H₂.w, ← e2, H₁.w, e3]
-theorem isBC_congr_base {X X' S' S : SmallScheme₂} {p : X ⟶ S} {p' : X' ⟶ S'} {g' : X' ⟶ X} {g₁ g₂ : S' ⟶ S} {K : D Λ X}
-    {L : D Λ S} {K' : D Λ X'} {L' : D Λ S'} {φ' : DerivedArrowOver p' 0 K' L'} {φ : DerivedArrowOver p 0 K L} {ψ : DerivedArrowOver g' 0 K' K}
-    {χ : DerivedArrowOver g₁ 0 L' L} (H : IsBC φ' φ ψ χ) (hg : g₁ = g₂) :
-    IsBC φ' φ ψ (χ.comp (DerivedArrowOver.id L) g₂ 0 (by rw [Category.comp_id, hg]) (add_zero 0)) := by
-  subst hg; simpa only [DerivedArrowOver.comp_id] using H
 section
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {A' A : IntegralModel₂ O K} {s' : TruncationPiece A'.M} {s : TruncationPiece A.M}
 theorem frC_comp_cart (κ : CutCohomologicalCorrespondence Λ A' A s' s) {Ω : Type} [Field Ω] (a : Sp Ω ⟶ κ.C) :
@@ -843,15 +838,6 @@ variable {A'' A' A : IntegralModel₂ O K} {s'' : TruncationPiece A''.M} {s' : T
 theorem target_pt_mem_L : b.tg.pt ∈ s'.L := by
   show (b.1 ≫ κ.c₁) (closedPoint _) ∈ s'.L
   exact (congrArg (· ∈ s'.L) (ap (rfl : b.1 ≫ κ.c₁ = _) _)).mp (Classical.choose_spec b.2).1
-theorem eqv_apply (b' : κ'.LiftableFibrePoints b.tg (gB hbc b) (pB κ' κ hbc b)) : eqv hbc b b' = toF hbc b b' := rfl
-theorem act_eq_finsum_liftedFibreFrame {ρ' : A'.SpecialFibrePoints₂ → A''.SpecialFibrePoints₂ →₀ ℤ} (hW' : κ'.IsWt ρ') (w : EtaleHypercohomology Q' 0) :
-    (κ.frB (DerivedArrowOver.cartesianArrow (gC κ x) ((derivedEtalePullback Λ κ.c₁).obj (s'.ob (A'.Ψ Λ)))) b).act
-        ((pullbackArrow₃ (gC κ x) (pullbackArrow₃ κ.c₁ κ'.u)).act ((pushArrowBaseChange κ' κ hbc).act w 0) 0) 0 =
-      ∑ᶠ v : FbB b g' p', ((ρ' b.tg v.1.tgO : ℤ) : Λ) • (liftedFibreFrame ψ v.1).act (φ'.act w 0) 0 := by
-  rw [← tB_eq_pullback_act κ' κ b, hW'.2 b.tg (target_pt_mem_L b) (phB κ' κ hbc b) (psB κ' κ hbc b) (chB κ' κ b) (phB_isBC_phi κ' κ hbc b)
-    (tB κ' κ b) (tB_comp_chB κ' κ b), ← finsum_comp_equiv (eqv hbc b)]
-  refine finsum_congr fun b' => ?_
-  rw [eqv_apply, toF_tgO_eq, val_eq]
 end PerPointWeight
 end NearbyCycles
 end
@@ -1173,8 +1159,6 @@ theorem compWt (hP : PieceCalculus Λ) (hM : ModelProperties Λ l) (hW : CompWtF
     (alpha_spec κ' κ (CorrespondenceActionVanishing.bdd_ob_nearbyCycles hP s'' ((hM O K hl hLf).1 A'').2.2.1)) pbc hφ
 end CompositeWeightProof
 variable {Λ : Type} [CommRing Λ] {l : ℕ}
-theorem rlComp_of_compWtF {k : ℕ} [Coef Λ l k] (hP : PieceCalculus Λ) (hM : ModelProperties Λ l) (hW : FibreProductWeightStatements.CompWtF Λ l) : RealisationComposition Λ l :=
-  rlComp_of_compWt (k := k) hP hM (CompositeWeightProof.compWt hP hM hW)
 end NearbyCycles
 end
 end

@@ -39,9 +39,6 @@ def SemilinearCochainMap₂.hmap (F : SemilinearCochainMap₂ ρ C C') (j : ℕ)
       obtain ⟨y, hy⟩ := hx
       exact ⟨F.f j y, by simp [SemilinearCochainMap₂.cocycleMap₄, ← hy, F.comm]⟩)
 
-theorem SemilinearCochainMap₂.cohomologyMap_mk₅ (F : SemilinearCochainMap₂ ρ C C') (j : ℕ) (v : LinearMap.ker (C.d j)) :
-    F.hmap j (Submodule.Quotient.mk v) = Submodule.Quotient.mk (F.cocycleMap₄ j v) := rfl
-
 theorem SemilinearCochainMap₂.cohomologyMap_bijective (F : SemilinearCochainMap₂ ρ C C') (hF : ∀ j, Function.Bijective (F.f j)) (j : ℕ) :
     Function.Bijective (F.hmap j) := by
   constructor
@@ -176,8 +173,6 @@ def SemilinearTowerIso₂.lS (E : SemilinearTowerIso₂ ρ T T') (j : ℕ) : T.L
       (fun n j v => E.tr n i i' h j v) j (x.1 i')).symm⟩
   map_add' x y := Subtype.ext (funext fun i => map_add _ _ _)
   map_smul' c x := Subtype.ext (funext fun i => map_smulₛₗ (E.hU U j i) c (x.1 i))
-
-theorem SemilinearTowerIso₂.lS_val_eq_hU (E : SemilinearTowerIso₂ ρ T T') (j : ℕ) (x : T.L U j) (i : ℕ) : (E.lS U j x).1 i = E.hU U j i (x.1 i) := rfl
 
 theorem SemilinearTowerIso₂.hU_bij (E : SemilinearTowerIso₂ ρ T T') (j i : ℕ) : Function.Bijective (E.hU U j i) :=
   ultraproductSemilinear_bijective ρ U _ fun n => (E.F n i).cohomologyMap_bijective (E.bij n i) j
@@ -341,9 +336,6 @@ def cochainScalarMap (hr : ∀ γ x, e (M'.ρ γ x) = M.ρ γ (e x)) (hc : ∀ r
     · simp only [IntegralDuality.alternatingFaceSum, map_sum, map_zsmul]
       rfl
     · exact map_zero _)
-
-theorem cochainScalarMap_val (hr : ∀ γ x, e (M'.ρ γ x) = M.ρ γ (e x)) (hc : ∀ r x, e (ρ r • x) = r • e x) (j : ℕ)
-    (f : (cyC 𝒜 ℬ M).X j) (y) : ((cochainScalarMap e 𝒜 ℬ hr hc).f j f).1 y = e.symm (f.1 y) := rfl
 
 theorem cochainScalarMap_bijective (hr : ∀ γ x, e (M'.ρ γ x) = M.ρ γ (e x)) (hc : ∀ r x, e (ρ r • x) = r • e x) (j : ℕ) :
     Function.Bijective ((cochainScalarMap e 𝒜 ℬ hr hc).f j) := by

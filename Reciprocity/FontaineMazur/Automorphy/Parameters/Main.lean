@@ -16,8 +16,4 @@ theorem pairs : ∀ P ∈ cuspidal, ∀ Q ∈ cuspidal, ∃ N, (P.tensor Q).HasE
 theorem isLocalLanglands [Modularity] : IsLocalLanglands cuspidal :=
   ⟨⟨fun _ => isBounded_of_mem, pairs, standard, artin, curves⟩, exists_isOf⟩
 
-theorem exists_isLocalLanglands [Modularity] :
-    ∃ (𝔔 : ∀ p, PrimeAbove (AlgebraicClosure ℚ) p) (𝒮 : Set (Parameter 𝔔)), IsLocalLanglands 𝒮 :=
-  ⟨chosen, cuspidal, isLocalLanglands⟩
-
 end FontaineMazurTheory.Automorphy.Parameters

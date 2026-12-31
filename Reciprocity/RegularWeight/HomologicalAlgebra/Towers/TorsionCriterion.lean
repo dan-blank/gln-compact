@@ -7,10 +7,6 @@ namespace Classicality
 namespace DichotomyTorsionCriterion
 open NonTorsionGenerization
 
-theorem notTorsAux : Classicality.T.NotTors := by
-  intro T _ I z _ s N _ _ hI hIz hN hk h
-  exact notTorsGen z s N h
-
 theorem dichotomy_holds : Classicality.T.DichotomySecondBranch := by
   intro T _ I z _ s Nc N' N Pc P Nc' _ _ _ _ _ _ _ _ _ _ _ _ i j π δ ρ κ P₀ hI hIz hs hN hk hiπ hπδ hρ hNc hreg
     htor hne
@@ -63,49 +59,6 @@ theorem prodEq {T : Type} [CommRing T] {M : Type} [AddCommGroup M] [Module T M] 
     simp only [Finset.prod_range_succ, mul_smul]
     rw [e, smul_comm (∏ l ∈ Finset.range n, (s - p ^ l)), ih, smul_comm]
 
-theorem unitProd {T : Type} [CommRing T] (p : T) (hp : IsUnit p) (hp1 : ∀ k > 0, IsUnit (p ^ k - 1)) (k : ℕ) :
-    ∀ n ≤ k, IsUnit (∏ l ∈ Finset.range n, (p ^ k - p ^ l)) := by
-  intro n
-  induction n with
-  | zero => intro _; simp
-  | succ n ih =>
-    intro hn
-    rw [Finset.prod_range_succ]
-    refine (ih (by omega)).mul ?_
-    have e : p ^ k - p ^ n = p ^ n * (p ^ (k - n) - 1) := by
-      rw [mul_sub, ← pow_add, Nat.add_sub_cancel' (by omega), mul_one]
-    rw [e]
-    exact (hp.pow n).mul (hp1 (k - n) (by omega))
-
-theorem regEv {T : Type} [CommRing T] (s p : T) (N : Type) [AddCommGroup N] [Module T N] [IsNoetherian T N]
-    (H : Submodule T N) (hp : IsUnit p) (hp1 : ∀ k > 0, IsUnit (p ^ k - 1)) :
-    ∃ n₀ : ℕ, ∀ k, n₀ ≤ k → ∀ v : N, (s - p ^ k) • v ∈ H → v ∈ H := by
-  have hK : Monotone (fun n => LinearMap.ker
-      ((∏ l ∈ Finset.range n, (s - p ^ l)) • (LinearMap.id : (N ⧸ H) →ₗ[T] (N ⧸ H)))) := by
-    intro a b hab x hx
-    simp only [LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_apply] at hx ⊢
-    rw [← Finset.prod_range_mul_prod_Ico _ hab, mul_comm, mul_smul, hx, smul_zero]
-  obtain ⟨n₀, hn₀⟩ := (monotone_stabilizes_iff_noetherian.mpr inferInstance) ⟨_, hK⟩
-  refine ⟨n₀, fun k hk v hv => ?_⟩
-  have hx : (s - p ^ k) • H.mkQ v = 0 := by
-    rw [← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    exact hv
-  have e1 : s • H.mkQ v = p ^ k • H.mkQ v := by
-    rw [sub_smul, sub_eq_zero] at hx
-    exact hx
-  have hm : H.mkQ v ∈ LinearMap.ker
-      ((∏ l ∈ Finset.range (k + 1), (s - p ^ l)) • (LinearMap.id : (N ⧸ H) →ₗ[T] (N ⧸ H))) := by
-    simp only [LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_apply]
-    rw [Finset.prod_range_succ, mul_smul, hx, smul_zero]
-  have h3 : LinearMap.ker ((∏ l ∈ Finset.range k, (s - p ^ l)) • (LinearMap.id : (N ⧸ H) →ₗ[T] (N ⧸ H))) =
-      LinearMap.ker ((∏ l ∈ Finset.range (k + 1), (s - p ^ l)) • (LinearMap.id : (N ⧸ H) →ₗ[T] (N ⧸ H))) :=
-    (hn₀ k hk).symm.trans (hn₀ (k + 1) (by omega))
-  rw [← h3] at hm
-  simp only [LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_apply] at hm
-  rw [prodEq s (p ^ k) p _ e1 k] at hm
-  have h4 := ((unitProd p hp hp1 k k le_rfl).smul_eq_zero).mp hm
-  rwa [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h4
-
 end UnitProductRegularity
 end Classicality
 end
@@ -157,13 +110,6 @@ theorem not_zeroAt_map_mkQ {T : Type} [CommRing T] (t : T) (N : Type) [AddCommGr
   intro hz
   exact (Module.notMem_support_iff' (M := ↥(H.map L)) (p := P)).mpr hz h5
 
-theorem fibre_statement_holds : Classicality.T.FibreNonvanishing := by
-  intro T _ I s p N _ _ H hI hN hk hp hp1
-  have : IsNoetherian T N := isNoeth I N hI hN hk
-  obtain ⟨n₀, hn₀⟩ := regEv s p N H hp hp1
-  rw [Filter.eventually_atTop]
-  exact ⟨n₀, fun k hk0 y hy ht hH => not_zeroAt_map_mkQ (s - p ^ k) N H (hn₀ k hk0) y hy ht hH⟩
-
 end FibreNakayama
 end Classicality
 end
@@ -173,10 +119,6 @@ section
 namespace Classicality
 
 theorem dichotomy_holds₂ : Classicality.T.DichotomySecondBranch := DichotomyTorsionCriterion.dichotomy_holds
-
-theorem notTors_holds : Classicality.T.NotTors := DichotomyTorsionCriterion.notTorsAux
-
-theorem fibr_statement_holds : Classicality.T.FibreNonvanishing := FibreNakayama.fibre_statement_holds
 
 end Classicality
 
@@ -204,9 +146,6 @@ def pSat {T : Type} [CommRing T] {M : Type} [AddCommGroup M] [Module T M] (P : T
     refine ⟨m, ?_⟩
     rw [smul_comm]
     exact H.smul_mem c hm
-
-theorem mem_sat {T : Type} [CommRing T] {M : Type} [AddCommGroup M] [Module T M] (P : T) (H : Submodule T M)
-    (v : M) : v ∈ pSat P H ↔ ∃ m : ℕ, P ^ m • v ∈ H := Iff.rfl
 
 theorem le_sat {T : Type} [CommRing T] {M : Type} [AddCommGroup M] [Module T M] (P : T) (H : Submodule T M) :
     H ≤ pSat P H := fun v hv => ⟨0, by rw [pow_zero, one_smul]; exact hv⟩
@@ -347,13 +286,4 @@ theorem fibreSupportUniform_holds : T.FibreSupportUniform := by
 end FibreSupportNonvanishing
 end Classicality
 end
-end
-section
-
-namespace Classicality
-
-theorem fibreImpliesUniformForm_holds : Classicality.FiniteUpToPFormImplications.FibreImpliesUniformForm := fun _ => FibreSupportNonvanishing.fibreSupportUniform_holds
-
-end Classicality
-
 end

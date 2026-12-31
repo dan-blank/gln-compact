@@ -359,9 +359,6 @@ def quotientUniformizerPowEquiv {ϖ : OE E} (hmax : maximalIdeal (OE E) = Ideal.
     (k : ℕ) : ((Fin d → OE E) ⧸ PrimePowerCoefficientShortExact.pk ϖ k (Fin d → OE E)) ≃ₗ[OE E] (Fin d → NormFunctor.IntegersModMaximalPow E k) :=
   (Submodule.quotEquivOfEq _ _ (ker_vectorReductionModPow hmax hlam k).symm).trans
     (LinearMap.quotKerEquivOfSurjective _ (vectorReductionModPow_surjective k))
-theorem quotientUniformizerPowEquiv_mk {ϖ : OE E} (hmax : maximalIdeal (OE E) = Ideal.span {ϖ})
-    (hlam : DerivedPatching.maximalIdealExtension₂ E (OE E) = maximalIdeal (OE E)) (k : ℕ) (v : Fin d → OE E) :
-    quotientUniformizerPowEquiv hmax hlam k (Submodule.Quotient.mk v) = vectorReductionModPow E d k v := rfl
 theorem quotientUniformizerPowEquiv_equivariant {ϖ : OE E} (hmax : maximalIdeal (OE E) = Ideal.span {ϖ})
     (hlam : DerivedPatching.maximalIdealExtension₂ E (OE E) = maximalIdeal (OE E)) (k : ℕ) (W : Γ →* Matrix (Fin d) (Fin d) (OE E)) (γ : Γ) x :
     quotientUniformizerPowEquiv hmax hlam k (PrimePowerCoefficientShortExact.powQuotientRepresentation (NormFunctor.latticeRepBaseChange W (OE E)) ϖ k γ x) = NormFunctor.latticeRepBaseChange W (NormFunctor.IntegersModMaximalPow E k) γ (quotientUniformizerPowEquiv hmax hlam k x) := by

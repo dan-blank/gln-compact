@@ -208,14 +208,6 @@ def DegreePreservingMapStrict : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) 
   ∀ (hk : IsStableSubmodule₅ M (LinearMap.ker g.1)) (hr : IsStableSubmodule₅ M' (LinearMap.range g.1)),
     ProfiniteCoefficientModule.ShortExactExists (stableSubmoduleFiltered M _ hk) M (stableSubmoduleFiltered M' _ hr)
 
-def TriangularKernels : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (ϖ : A) (𝔪 : Ideal A) (B : Type)
-  [CommRing B] [Algebra A B] (J : Type) (deg : J → ℕ) (K : Δ → J → J → B) (M : ProfiniteCoefficientModule A Δ)
-  (ε : M.X ≃ₗ[A] (J → B)) (P : J → Prop),
-  Ker A Δ ϖ 𝔪 B J deg K → IsDistributionModule ϖ 𝔪 deg K M ε → (∀ δ j l, P j → ¬ P l → K δ j l = 0) →
-  ∃ (M₁ M₂ : ProfiniteCoefficientModule A Δ) (ε₁ : M₁.X ≃ₗ[A] ({j // P j} → B)) (ε₂ : M₂.X ≃ₗ[A] ({j // ¬ P j} → B)),
-    IsDistributionModule ϖ 𝔪 (fun j => deg j.1) (fun δ j l => K δ j.1 l.1) M₁ ε₁ ∧
-    IsDistributionModule ϖ 𝔪 (fun j => deg j.1) (fun δ j l => K δ j.1 l.1) M₂ ε₂ ∧ ProfiniteCoefficientModule.ShortExactExists M₂ M M₁
-
 def ClAsm : Prop := ∀ (A Δ : Type) [CommRing A] [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
   (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (p c : ℕ) (𝔪 : Ideal A) (S : ProfiniteCoefficientModule A Δ → Prop)
   (Dl D0 Q W V : ProfiniteCoefficientModule A Δ) (ι : ProfiniteCoefficientModule.Hom Dl D0) (q : ProfiniteCoefficientModule.Hom D0 Q) (φ : ProfiniteCoefficientModule.Hom D0 W)
@@ -250,12 +242,6 @@ def ClAsmC : Prop := ∀ (A Δ : Type) [CommRing A] [Monoid Δ] (Tp : Type) [One
   (∀ j < n, N (j + 1) ≤ N j) → N n = LinearMap.ker (φ.1.comp ι.1) →
   (∀ j < n, ∀ δ, 𝔇.cls δ = t → ∀ x ∈ N j, Dl.act δ x ∈ N (j + 1)) →
   Gen S (stableSubmoduleFiltered Dl (N 0) (hN 0))
-
-def TriKer : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (ϖ : A) (𝔪 : Ideal A) (B : Type)
-  [CommRing B] [Algebra A B] (J : Type) (deg : J → ℕ) (K : Δ → J → J → B) (P : J → Prop),
-  Ker A Δ ϖ 𝔪 B J deg K → (∀ δ j l, P j → ¬ P l → K δ j l = 0) →
-  Ker A Δ ϖ 𝔪 B {j // P j} (fun j => deg j.1) (fun δ j l => K δ j.1 l.1) ∧
-  Ker A Δ ϖ 𝔪 B {j // ¬ P j} (fun j => deg j.1) (fun δ j l => K δ j.1 l.1)
 
 def DistributionModuleReindexing : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (ϖ : A) (𝔪 : Ideal A) (B : Type)
   [CommRing B] [Algebra A B] (J J' : Type) (deg : J → ℕ) (deg' : J' → ℕ) (K : Δ → J → J → B)

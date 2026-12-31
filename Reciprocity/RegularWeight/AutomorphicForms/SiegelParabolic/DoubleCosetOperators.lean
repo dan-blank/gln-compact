@@ -750,11 +750,3 @@ theorem kEend_of (hc : FrameSplitStatements.HeckeCharacterCongruence) (ha : Fram
 end SiegelCochainTowers
 end Classicality
 end
-section
-
-namespace Classicality
-namespace SiegelCochainTowers
-theorem kEend : T.ExistsFrame := kEend_of heckeCharacterCongruence_holds FrameSplitStatements.frameFirstHalfOf_holds
-end SiegelCochainTowers
-end Classicality
-end

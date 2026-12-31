@@ -23,7 +23,6 @@ variable {K : Type} [Field K] {N : ℕ}
 def eg (g : GL (Fin N) K) : (Fin N → K) ≃ₗ[K] (Fin N → K) :=
   LinearEquiv.ofLinearMap (toLin' g.val) (toLin' (g⁻¹).val) (by rw [← toLin'_mul]; simp) (by rw [← toLin'_mul]; simp)
 theorem linearEquivOfGL_toLinearMap₂ (g : GL (Fin N) K) : (eg g).toLinearMap = toLin' g.val := rfl
-theorem linearEquivOfGL_symm_toLinearMap₂ (g : GL (Fin N) K) : (eg g).symm.toLinearMap = toLin' (g⁻¹).val := rfl
 theorem grayson_map {V : Type} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (D : Submodule K V → ℝ) (e : V ≃ₗ[K] V) (W : Submodule K V) :
     gray (fun U => D (U.map e.toLinearMap)) W = gray D (W.map e.toLinearMap) := by
@@ -792,8 +791,6 @@ def lq (η : GL (Fin N) E) : (Fin N → E) ≃ₗ[E] (Fin N → E) :=
   LinearEquiv.ofLinearMap (Matrix.toLin' (η⁻¹).val) (Matrix.toLin' η.val)
     (by rw [← Matrix.toLin'_mul, Units.inv_mul, Matrix.toLin'_one])
     (by rw [← Matrix.toLin'_mul, Units.mul_inv, Matrix.toLin'_one])
-theorem lq_apply (η : GL (Fin N) E) (v : Fin N → E) : lq η v = (η⁻¹).val *ᵥ v := rfl
-theorem lq_symm (η : GL (Fin N) E) (v : Fin N → E) : (lq η).symm v = η.val *ᵥ v := rfl
 theorem rk_lq (η : GL (Fin N) E) (W : Submodule E (Fin N → E)) : finrank E (W.map (lq η).toLinearMap) = finrank E W :=
   LinearEquiv.finrank_map_eq (lq η) W
 theorem deg_rat (d1 : DegreeInvariance) (η : GL (Fin N) E) (y : AutomorphicRepresentationsGL.GA E (Fin N)) (W : Submodule E (Fin N → E)) :
@@ -1108,7 +1105,6 @@ def pS (I : Type) [Fintype I] (N : ℕ) (σ : Finset ℕ) : Subgroup (GG I N) wh
     simpa using blk_mul (ha i) (hb i)
   one_mem' := fun i => by simpa using blk_one
   inv_mem' := fun {x} hx i => by simpa using blk_inv _ (hx i)
-theorem mem_pS {x : GG I N} : x ∈ pS I N σ ↔ ∀ i, Blk σ (x i).val := Iff.rfl
 def cut (σ : Finset ℕ) (a : Fin N) : ℕ := (σ.filter (a.val < ·)).card
 theorem cut_le {a b : Fin N} (h : ∀ m ∈ σ, ¬(a.val < m ∧ m ≤ b.val)) : cut σ a ≤ cut σ b := by
   refine Finset.card_le_card fun m hm => ?_
@@ -1523,7 +1519,6 @@ variable {K : Type} [Field K] {N : ℕ}
 def eg (g : GL (Fin N) K) : (Fin N → K) ≃ₗ[K] (Fin N → K) :=
   LinearEquiv.ofLinearMap (toLin' g.val) (toLin' (g⁻¹).val) (by rw [← toLin'_mul]; simp) (by rw [← toLin'_mul]; simp)
 theorem linearEquivOfGL_toLinearMap_eq (g : GL (Fin N) K) : (eg g).toLinearMap = toLin' g.val := rfl
-theorem linearEquivOfGL_symm_toLinearMap_eq (g : GL (Fin N) K) : (eg g).symm.toLinearMap = toLin' (g⁻¹).val := rfl
 theorem grayson_comp_map {V : Type} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (D : Submodule K V → ℝ) (e : V ≃ₗ[K] V) (W : Submodule K V) :
     gray (fun U => D (U.map e.toLinearMap)) W = gray D (W.map e.toLinearMap) := by
@@ -1552,22 +1547,6 @@ theorem grayson_comp_map {V : Type} [AddCommGroup V] [Module K V] [FiniteDimensi
     · rintro ⟨U, hU, rfl⟩
       obtain ⟨U', rfl⟩ := o.surjective U
       exact ⟨U', o.lt_iff_lt.1 hU, sl W U'⟩
-theorem stab_of {g : GL (Fin N) K} {k : ℕ} (hk : k ≤ N)
-    (hz : ∀ i j : Fin N, k ≤ (i : ℕ) → (j : ℕ) < k → g.val i j = 0) :
-    (standardFlagSubspace K N k).map (eg g).symm.toLinearMap = standardFlagSubspace K N k := by
-  have le : (standardFlagSubspace K N k).map (eg g).toLinearMap ≤ standardFlagSubspace K N k := by
-    rintro _ ⟨v, hv, rfl⟩
-    refine WeightedUnfolding.mem_std'.2 fun a ha => ?_
-    show (toLin' g.val v) a = 0
-    rw [toLin'_apply, mulVec, dotProduct]
-    refine Finset.sum_eq_zero fun j _ => ?_
-    rcases Nat.lt_or_ge (j : ℕ) k with c | c
-    · rw [hz a j ha c, zero_mul]
-    · rw [WeightedUnfolding.mem_std'.1 hv j c, mul_zero]
-  have e := Submodule.eq_of_le_of_finrank_le le (by rw [LinearEquiv.finrank_map_eq])
-  conv_lhs => rw [← e]
-  rw [← Submodule.map_comp]
-  simp
 theorem std_ne [NumberField K] {k : ℕ} (h0 : 1 ≤ k) (h1 : k < N) : standardFlagSubspace K N k ≠ ⊥ ∧ standardFlagSubspace K N k ≠ ⊤ := by
   have r := Ch.rk_std (K := K) (N := N) h1.le
   constructor

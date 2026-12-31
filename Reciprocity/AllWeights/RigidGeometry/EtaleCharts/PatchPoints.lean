@@ -40,9 +40,6 @@ def toPt (base : v ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R₀ R))) : p
     ext y
     exact Subtype.ext (map_comp v y.1 a.g)
 
-theorem toPt_val (base : v ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R₀ R))) (c : PerfectTestObject p) (y : (ptR ι R).obj c) :
-    ((toPt ι base).app c y).1 = Spec.map (CommRingCat.ofHom y.1) ≫ v := rfl
-
 theorem toPt_surjective (base : v ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R₀ R))) (c : PerfectTestObject p)
     (h : ∀ x : Spec (.of c.A) ⟶ X, ∃ y : R →+* c.A, Spec.map (CommRingCat.ofHom y) ≫ v = x) :
     Function.Surjective ((toPt ι base).app c) := fun x => by

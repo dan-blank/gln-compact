@@ -512,35 +512,6 @@ namespace IntegralDuality
 namespace ProjectionMatrixOfIdempotent
 open WeightedShifting WeightedShifting.SiegelBlockStatements WeightedShifting.CoordinateBasisCancellation WeightedShifting.IntegralCoordinates
 variable {Mx : Type} [AddCommGroup Mx] {N : ℕ} (L : AddSubgroup Mx) (b : Module.Basis (Fin N) ℤ L)
-theorem proj_of (p k : ℕ) [hp : Fact p.Prime] (hk : 0 < k) (f : Mx →+ Mx) (hS : ∀ Y ∈ L, f Y ∈ L)
-    (hI : ∀ Y ∈ L, CoprimeMultipleMemPrimePowLattice L p k (f (f Y) - f Y)) (t : ℕ)
-    (hC : Nat.card (Set.range fun Y : L => LatticeCoordinates.integralCoordinatesModPow L b p k (f (Y : Mx))) = (p ^ k) ^ t) :
-    ∃ P P' : Matrix (Fin N) (Fin N) (ZMod (p ^ k)), P * P' = 1 ∧ P' * P = 1 ∧
-      ∀ Y ∈ L, P *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k (f Y) =
-        fun i => if N - t ≤ i.val then (P *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k Y) i else 0 := by
-  have hf : ∀ Y ∈ L, PI L p (f Y) := fun Y hY => pi_mem (hS Y hY)
-  set E := mat b k f with hEdef
-  have hl : ∀ Y ∈ L, LatticeCoordinates.integralCoordinatesModPow L b p k (f Y) = E *ᵥ LatticeCoordinates.integralCoordinatesModPow L b p k Y := fun Y hY => crd_map_eq_mat_mulVec b k f hf hY
-  have hE : E * E = E := by
-    apply Matrix.toLin'.injective
-    refine LinearMap.ext fun u => ?_
-    obtain ⟨Y, hY, rfl⟩ := crd_surjective (L := L) b k u
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, ← Matrix.mulVec_mulVec, ← hl Y hY, ← hl _ (hS Y hY)]
-    have h0 := crd_eq_zero_of_Pk b k (pi_sub (hf _ (hS Y hY)) (hf Y hY)) (hI Y hY)
-    rw [latticeCoord_sub b k (hf _ (hS Y hY)) (hf Y hY)] at h0
-    exact sub_eq_zero.mp h0
-  have hR : Nat.card (LinearMap.range (Matrix.toLin' E)) = (p ^ k) ^ t := by
-    rw [← hC]
-    refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
-    constructor
-    · rintro ⟨u, rfl⟩
-      obtain ⟨Y, hY, rfl⟩ := crd_surjective (L := L) b k u
-      exact ⟨⟨Y, hY⟩, by rw [Matrix.toLin'_apply, ← hl Y hY]⟩
-    · rintro ⟨Y, rfl⟩
-      exact ⟨LatticeCoordinates.integralCoordinatesModPow L b p k Y, by rw [Matrix.toLin'_apply, ← hl Y Y.2]⟩
-  obtain ⟨P, P', h1, h2, h3⟩ := LocalZModIdempotent.idem_proj p k hk E hE hR
-  refine ⟨P, P', h1, h2, fun Y hY => ?_⟩
-  rw [hl Y hY, h3]
 theorem proj_mat (p k : ℕ) [hp : Fact p.Prime] (hk : 0 < k) (f : Mx →+ Mx) (hS : ∀ Y ∈ L, f Y ∈ L)
     (hI : ∀ Y ∈ L, CoprimeMultipleMemPrimePowLattice L p k (f (f Y) - f Y)) (t : ℕ)
     (hR : Nat.card (LinearMap.range (Matrix.toLin' (mat (p := p) b k f))) = (p ^ k) ^ t) :

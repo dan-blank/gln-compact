@@ -90,8 +90,6 @@ def IwahoriLevelStatementBody (N₁ : ℕ) (E : Fld) [NumberField E] [IsCMField 
     ∀ Q : MvPolynomial (UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ) (Ol p), (∀ j, MvPolynomial.aeval (scaledHeckeEigenvalues ι S v c (P j)) Q = 0) →
       ‖x g * x ξ * MvPolynomial.aeval (fun y => x (s y)) (WeightedShifting.gen p (2 * Rank.r) S ℓ) ^ N₁ *
         MvPolynomial.aeval (Sum.elim (fun y => x (s y)) fun i => x (z i)) Q‖ ≤ ‖(p : Ql p)‖ ^ K
-theorem galoisDeterminantStatement_eq : MaximalLevelStatement = ForAllAdmissibleData MaximalLevelStatementBody := rfl
-theorem iwahoriGaloisDeterminant_eq : Classicality.T.IwahoriGaloisDeterminant = ForAllAdmissibleData IwahoriLevelStatementBody := rfl
 def HyperspecialLevelIsAdmissible : Prop := ∀ (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime] (S₀ S : Finset (Pl E)) (J : LocalLevelFamily E) (v : Pl E),
   LevelShape p S₀ S J → v ∈ S₀ → IsTorsionFreeLevel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ (lvK J v)) → LevelShape p S₀ S (lvK J v)
 def Core : Prop := ∀ (N₁ : ℕ) (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime] (S₀ S : Finset (Pl E)) (J : LocalLevelFamily E) (ℓ : ℕ), ℓ.Prime → ℓ ≠ p → MiddleDegreeVanishing.SplitsCompletelyIn E ℓ → LevelShape p S₀ S J →
@@ -293,59 +291,6 @@ def BdK : Prop := ∀ (N₁ : ℕ) (E : Fld) [NumberField E] [IsCMField E] (p : 
         (∀ (o : LocalLiftingRing.OE E') y, σ (algebraMap (LocalLiftingRing.OE E') (Ol p) o • y) = o • σ y) ∧
         (∀ (b : Ol p) (o : LocalLiftingRing.OE E') y, Ideal.Quotient.mk (Ideal.span {(p : LocalLiftingRing.OE E') ^ k}) o = ρ b → σ (b • τ y) = o • y) ∧
         ∀ (u : unitaryProductLevel₂ (lvK J v)) (u' : unitaryProductLevel₂ J), (∀ w, w ≠ v → unitaryLocalComponent w u.1 = unitaryLocalComponent w u'.1) → ∀ y, σ (κ'K u y) = κ' u' (σ y))
-def IwahoriIntertwinerIdentity : Prop := ∀ (N₁ : ℕ) (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime] (S₀ S : Finset (Pl E)) (J : LocalLevelFamily E) (ℓ : ℕ),
-  ℓ.Prime → ℓ ≠ p → MiddleDegreeVanishing.SplitsCompletelyIn E ℓ → LevelShape p S₀ S J → (S₀ : Set (Pl E)) = UnitaryTraceFormula.ovP E p → ∀ (ι : Ql p ≃+* ℂ) (v w₀ : Pl E) (l : AutomorphicCohomology.UnitaryWeight E) (d k : ℕ)
-  (W : GLv (Fin (2 * Rank.r)) v →* Matrix (Fin d) (Fin d) (Ql p)) (E' : LocalLiftingRing.Cf p) (M' T : Type) [AddCommGroup M'] [Module (LocalLiftingRing.OE E') M']
-  [Algebra (LocalLiftingRing.OE E') (Ol p)] [CommRing T] [Algebra (LocalLiftingRing.OE E') T] (W₀ : unitaryProductLevel₂ J →* Matrix (Fin d) (Fin d) (LocalLiftingRing.OE E'))
-  (κ' : Representation (LocalLiftingRing.OE E') (unitaryProductLevel₂ J) M') (κ : Representation (LocalLiftingRing.OE E') (unitaryProductLevel₂ J) (Fin d → M')) (𝓜 : _root_.Rep.{0} T (UUq E)) ev
-  (s : UnitaryTraceFormula.Ix (2 * Rank.r) S → T) (z : ℕ → T) (ξ : T) a eK (r : ℕ) (h h' : Fin r → _) (e : ℕ) (c c' : Ql p),
-  FiniteDimensional ℚ_[p] E' → (∀ o : LocalLiftingRing.OE E', AutomorphicCohomology.toQ (p := p) o = o) → Finite M' → (∀ y : M', (p : LocalLiftingRing.OE E') ^ k • y = 0) →
-  v ∈ S₀ → w₀ ∈ S₀ → w₀ ≠ v → w₀ ≠ cP v → J v = AutomorphicRepresentationsGL.Iw v (2 * Rank.r) → J (cP v) = SymplecticTransfer.IntegralGLSubgroup (cP v) (Fin (2 * Rank.r)) →
-  ArithmeticGroupCohomology.IsTorsionFreeLevel (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ (Function.update J v (SymplecticTransfer.IntegralGLSubgroup v (Fin (2 * Rank.r))))) → (∀ w, (ℓ : 𝓞 E) ∈ w.asIdeal → w ∉ S) →
-  AutomorphicCohomology.WeightComponentContinuity ι l v W → (∀ u ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin (2 * Rank.r)), ∀ i j, W u i j ∈ LocalLiftingRing.OE E') →
-  (∀ u : unitaryProductLevel₂ J, (W₀ u).map (AutomorphicCohomology.toQ (p := p)) = W (unitaryLocalComponent v u.1)) →
-  (∀ u : unitaryProductLevel₂ J, (∀ w ∈ S₀, w ≠ v → w ≠ cP v → unitaryLocalComponent w u.1 = 1) → κ' u = 1) →
-  (∃ m, ∀ u : unitaryProductLevel₂ J, (∀ w ∈ S₀, w ≠ v → w ≠ cP v → unitaryLocalComponent w u.1 ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w (2 * Rank.r) m) → κ' u = 1) →
-  (∀ u y, κ u y = AutomorphicCohomology.matrixActionEnd (W₀ u) fun i => κ' u (y i)) → AutomorphicCohomology.IsInducedFunctionModule (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) κ 𝓜 ev →
-  IwahoriHeckeIdentityData v (2 * Rank.r) a eK h h' e →
-  (∀ i, ∀ u ∈ (h i).coeff.support ∪ (h' i).coeff.support, ∀ a b, c' * ((h i).coeff u : Ql p) * W u a b ∈ LocalLiftingRing.OE E' ∧
-    c' * ((h' i).coeff u : Ql p) * W u a b ∈ LocalLiftingRing.OE E') →
-  (∀ y, AutomorphicCohomology.OpV (Λ := LocalLiftingRing.OE E') W 𝓜 ev y.1.1 (ArithmeticGroupCohomology.dbl (Ql p) (MonoidHom.id _) (SymplecticTransfer.IntegralGLSubgroup y.1.1 (Fin (2 * Rank.r))) (UnitaryTraceFormula.tk y.1.1 (2 * Rank.r) y.2)) (s y)) →
-  (∀ i, AutomorphicCohomology.OpV (Λ := LocalLiftingRing.OE E') W 𝓜 ev v (scQ c (a.op (cfT (2 * Rank.r) i))) (z i)) →
-  AutomorphicCohomology.OpV (Λ := LocalLiftingRing.OE E') W 𝓜 ev v (scQ (c' ^ 2) (a.op (offDiagonalThetaProduct (2 * Rank.r) (Ideal.absNorm v.asIdeal) ^ e))) ξ →
-  ∀ (M'K : Type) (_ : AddCommGroup M'K) (_ : Module (Ol p) M'K) (W₀K : unitaryProductLevel₂ (lvK J v) →* Matrix (Fin d) (Fin d) (Ol p))
-    (κ'K : Representation (Ol p) (unitaryProductLevel₂ (lvK J v)) M'K) (κK : Representation (Ol p) (unitaryProductLevel₂ (lvK J v)) (Fin d → M'K))
-    (𝓜K : _root_.Rep.{0} (MvPolynomial (UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ) (Ol p)) (UUq E)) (evK : 𝓜K.V →+ (UUa E → Fin d → M'K)),
-    (∀ u : unitaryProductLevel₂ (lvK J v), (W₀K u).map (toQ (p := p)) = W (unitaryLocalComponent v u.1)) →
-    (∀ u y, κK u y = matrixActionEnd (W₀K u) fun i => κ'K u (y i)) →
-    IsInducedFunctionModule (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ (lvK J v)) κK 𝓜K evK →
-    (∀ w : Pl E, (ℓ : 𝓞 E) ∈ w.asIdeal → ∀ i, 1 ≤ i → i ≤ 2 * Rank.r → OpV (Λ := Ol p) W 𝓜K evK w
-      (ArithmeticGroupCohomology.dbl (Ql p) (MonoidHom.id _) (SymplecticTransfer.IntegralGLSubgroup w (Fin (2 * Rank.r))) (UnitaryTraceFormula.tk w (2 * Rank.r) i)) (MvPolynomial.rename Sum.inl (WeightedShifting.tu p (2 * Rank.r) S w i))) →
-    (∀ x : UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ, OpV (Λ := Ol p) W 𝓜K evK (plK v x) (heckeOperatorFamily₂ v c a x) (MvPolynomial.X x)) →
-    (∀ x : UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ, (ℓ : 𝓞 E) ∈ (plK v x).asIdeal → ∃ i ≤ 2 * Rank.r,
-      heckeOperatorFamily₂ v c a x = ArithmeticGroupCohomology.dbl (Ql p) (MonoidHom.id _) (SymplecticTransfer.IntegralGLSubgroup (plK v x) (Fin (2 * Rank.r))) (UnitaryTraceFormula.tk (plK v x) (2 * Rank.r) i)) →
-    (∀ (x : UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ) j, IsLocalUnitaryEmbedding (plK v x) j → MonoidAlgebra.mapDomain j (heckeOperatorFamily₂ v c a x) ∈ (Level.triv (Ql p) (unitaryProductLevel₂ (lvK J v))).hecke ∧
-      ∀ (x' : UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ) j', IsLocalUnitaryEmbedding (plK v x') j' → MonoidAlgebra.mapDomain j (heckeOperatorFamily₂ v c a x) * MonoidAlgebra.mapDomain j' (heckeOperatorFamily₂ v c a x') -
-        MonoidAlgebra.mapDomain j' (heckeOperatorFamily₂ v c a x') * MonoidAlgebra.mapDomain j (heckeOperatorFamily₂ v c a x) ∈ (Level.triv (Ql p) (unitaryProductLevel₂ (lvK J v))).ideal) →
-    (∃ τ : M' →+ M'K, (∀ (o : LocalLiftingRing.OE E') y, τ (o • y) = algebraMap (LocalLiftingRing.OE E') (Ol p) o • τ y) ∧
-      (∀ (u : unitaryProductLevel₂ (lvK J v)) (u' : unitaryProductLevel₂ J), (∀ w, w ≠ v → unitaryLocalComponent w u.1 = unitaryLocalComponent w u'.1) → ∀ y, κ'K u (τ y) = τ (κ' u' y)) ∧
-      ∀ ρ : Ol p →ₗ[LocalLiftingRing.OE E'] (LocalLiftingRing.OE E' ⧸ Ideal.span {(p : LocalLiftingRing.OE E') ^ k}), ∃ σ : M'K →+ M',
-        (∀ (o : LocalLiftingRing.OE E') y, σ (algebraMap (LocalLiftingRing.OE E') (Ol p) o • y) = o • σ y) ∧
-        (∀ (b : Ol p) (o : LocalLiftingRing.OE E') y, Ideal.Quotient.mk (Ideal.span {(p : LocalLiftingRing.OE E') ^ k}) o = ρ b → σ (b • τ y) = o • y) ∧
-        ∀ (u : unitaryProductLevel₂ (lvK J v)) (u' : unitaryProductLevel₂ J), (∀ w, w ≠ v → unitaryLocalComponent w u.1 = unitaryLocalComponent w u'.1) → ∀ y, σ (κ'K u y) = κ' u' (σ y)) →
-    ∃ (n₀ : ℕ) (Φ : Fin n₀ → 𝓜.V →+ 𝓜K.V), (∀ q γ y, Φ q (𝓜.ρ γ y) = 𝓜K.ρ γ (Φ q y)) ∧
-      ∀ ρ : Ol p →ₗ[LocalLiftingRing.OE E'] (LocalLiftingRing.OE E' ⧸ Ideal.span {(p : LocalLiftingRing.OE E') ^ k}), ∃ Ψ : Fin n₀ → 𝓜K.V →+ 𝓜.V,
-        (∀ q γ y, Ψ q (𝓜K.ρ γ y) = 𝓜.ρ γ (Ψ q y)) ∧
-        ∀ (n : ℕ) (β : Fin n → Ol p) (Qo : Fin n → MvPolynomial (UnitaryTraceFormula.Ix (2 * Rank.r) S ⊕ ℕ) (LocalLiftingRing.OE E')) (i : Fin n),
-          (∀ j, ρ (β j) = if j = i then 1 else 0) → ∀ y : 𝓜.V,
-          (ξ * gT S ℓ s ^ N₁ * MvPolynomial.aeval (Sum.elim s z) (Qo i)) • y =
-            ∑ q, Ψ q ((genericElementAtPrime p S ℓ ^ N₁ * ∑ j, MvPolynomial.C (β j) * MvPolynomial.map (algebraMap (LocalLiftingRing.OE E') (Ol p)) (Qo j)) • Φ q y)
-theorem mkK_of (h1 : HkZ) (h2 : BdK) (h3 : IwahoriIntertwinerIdentity) : MkK := by
-  intro N₁ E _ _ p _ S₀ S J ℓ x1 x2 x3 x4 x5 ι v w₀ l d k W E' M' T _ _ _ _ _ W₀ κ' κ 𝓜 ev s z ξ a eK r h h' e c c' y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15 y16 y17 y18 y19 y20 y21 y22 y23 y24
-  obtain ⟨h8, h9⟩ := h1 N₁ E p S₀ S J ℓ x1 x2 x3 x4 x5 ι v w₀ l d k W E' M' T W₀ κ' κ 𝓜 ev s z ξ a eK r h h' e c c' y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15 y16 y17 y18 y19 y20 y21 y22 y23 y24
-  obtain ⟨M'K, i1, i2, W₀K, κ'K, κK, 𝓜K, evK, k1, k2, k3, k4, k5, k6, k7, lk⟩ := h2 N₁ E p S₀ S J ℓ x1 x2 x3 x4 x5 ι v w₀ l d k W E' M' T W₀ κ' κ 𝓜 ev s z ξ a eK r h h' e c c' y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15 y16 y17 y18 y19 y20 y21 y22 y23 y24
-  exact ⟨M'K, i1, i2, W₀K, κ'K, κK, 𝓜K, evK, k1, k2, k3, k4, k5, k6, k7, h8, h9,
-    h3 N₁ E p S₀ S J ℓ x1 x2 x3 x4 x5 ι v w₀ l d k W E' M' T W₀ κ' κ 𝓜 ev s z ξ a eK r h h' e c c' y1 y2 y3 y4 y5 y6 y7 y8 y9 y10 y11 y12 y13 y14 y15 y16 y17 y18 y19 y20 y21 y22 y23 y24 M'K i1 i2 W₀K κ'K κK 𝓜K evK k1 k3 k5 k6 k7 h8 h9 lk⟩
 end HyperspecialHeckeStatements
 end AutomorphicCohomology
 end
@@ -366,9 +311,6 @@ namespace AutomorphicCohomology
 namespace ScaledHeckeGenerators
 section abs
 variable {S 𝒢 : Type} [CommRing S] [Group 𝒢]
-theorem gen_eq (K : Subgroup 𝒢) (k : K) :
-    MonoidAlgebra.single k.1 (1 : S) - MonoidAlgebra.single 1 ((Level.triv S K).χ k).val =
-      MonoidAlgebra.single k.1 1 - MonoidAlgebra.single 1 1 := rfl
 theorem gen_mem (K : Subgroup 𝒢) {k : 𝒢} (hk : k ∈ K) :
     MonoidAlgebra.single k (1 : S) - MonoidAlgebra.single 1 (1 : S) ∈ (Level.triv S K).ideal :=
   Ideal.subset_span ⟨⟨k, hk⟩, rfl⟩
@@ -532,8 +474,6 @@ theorem commutator_conjugate_places_mem_ideal (J' : LocalLevelFamily E) (w : Pl 
   have := SplitHeckePlaceCommutation.cross (Ql p) (Level.triv (Ql p) (unitaryProductLevel₂ J')) rfl hj hj' h1 h2 (fun _ _ => rfl)
     (HeckeDiagonalElement.heckeDiagonal_offDiagonal_eq_zero w _ i) (HeckeDiagonalElement.heckeDiagonal_offDiagonal_eq_zero (cP w) _ i')
   rwa [SplitHeckeIdealCommutation.dbl_map j _ _ (SplitPlaceConjugateComponent.orb_fin _ _), SplitHeckeIdealCommutation.dbl_map j' _ _ (SplitPlaceConjugateComponent.orb_fin _ _)] at this
-theorem swap_mem {R : Type} [Ring R] {I : Ideal R} {x y : R} (h : x * y - y * x ∈ I) : y * x - x * y ∈ I := by
-  rw [← neg_sub]; exact I.neg_mem h
 end HyperspecialHeckeCommutation
 open HyperspecialHeckeCommutation in
 theorem HyperspecialHeckeCommutation.hkZ_holds [Rank] : HyperspecialHeckeStatements.HkZ := by
@@ -578,7 +518,6 @@ namespace AutomorphicCohomology
 namespace HyperspecialHeckeModule
 variable [Rank]
 theorem hkZ_holds : HyperspecialHeckeStatements.HkZ := HyperspecialHeckeCommutation.hkZ_holds
-theorem mkK_of (hB : HyperspecialHeckeStatements.BdK) (hI : HyperspecialHeckeStatements.IwahoriIntertwinerIdentity) : IwahoriHyperspecialStatements.MkK := HyperspecialHeckeStatements.mkK_of HyperspecialHeckeCommutation.hkZ_holds hB hI
 end HyperspecialHeckeModule
 end AutomorphicCohomology
 end

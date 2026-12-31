@@ -56,27 +56,9 @@ theorem isometry_constLimit : Isometry A.old := .of_dist_eq fun S T => A.dist_co
 
 @[simp] theorem constLimit_inj {S T : E.Sub} : A.old S = A.old T ↔ S = T := A.isometry_constLimit.injective.eq_iff
 
-theorem subLim_constLimit_of_tendsto {S : ι → E.Sub} {T : E.Sub} (h : Tendsto S c.filter (𝓝 T)) :
-    A.SubLim S (A.old T) :=
-  (A.subLim_constLimit T).of_near (by simpa only [dist_comm] using tendsto_iff_dist_tendsto_zero.1 h)
-
 instance : IsDimensionScalingReading A.old 1 := by constructor <;> simp
 
-theorem constLimit_iSup {κ : Sort*} (S : κ → E.Sub) : A.old (⨆ k, S k) = ⨆ k, A.old (S k) := IsDimensionScalingReading.map_iSup A.old S
-
 theorem constLimit_iInf {κ : Sort*} (S : κ → E.Sub) : A.old (⨅ k, S k) = ⨅ k, A.old (S k) := IsDimensionScalingReading.map_iInf A.old S
-
-theorem best_constLimit {S : E.Sub} (h : S.FinDeg) : A.Best (fun _ => S) (A.old S) := by
-  obtain ⟨m, m_pos, hm⟩ := IsBddBelow.exists_le (c := c)
-  refine (A.subLim_constLimit S).best_of_forall_le (.of_forall fun _ => h) fun ε pos => ?_
-  obtain ⟨t, nonneg, bound⟩ := exists_deg_le_add_dist S (mul_pos pos m_pos)
-  refine ⟨t / m, hm.mono fun i le X hX => (bound X hX).trans ?_⟩
-  calc _ = S.deg + (t / m * dist X S + ε) * m := by field_simp; ring
-    _ ≤ _ := by gcongr
-
-theorem degGE_constantLimit_of_one_le {S : E.Sub} (h : S.DegGE a) (le : a ≤ 0) (one : ∀ i, 1 ≤ c.factor i) :
-    (A.old S).DegGE a :=
-  (A.subLim_constLimit S).degGE (.of_forall fun i => ⟨h.1, by nlinarith [h.2, one i]⟩)
 
 end
 
@@ -98,12 +80,6 @@ theorem degGE_zero_copy : (A.old S).DegGE 0 :=
 
 @[simp] theorem deg_constLimit : (A.old S).deg = 0 :=
   (A.isNeutral_of_isFar.deg_nonpos (A.finDeg_constLimit S)).antisymm (A.degGE_zero_copy S).le
-
-theorem slopesLE_constLimit {S T : E.Sub} (le : T ≤ S) : SlopesLE Sub.deg (A.old T) (A.old S) 0 :=
-  ⟨by simpa, by simp, by simp, fun h _ _ => by simpa using A.isNeutral_of_isFar.deg_nonpos h⟩
-
-theorem slopesGE_constLimit {S T : E.Sub} (le : T ≤ S) : SlopesGE Sub.deg (A.old T) (A.old S) 0 :=
-  ⟨by simpa, by simp, by simp, fun h _ _ => by simpa using A.isNeutral_of_isFar.deg_nonpos h⟩
 
 theorem contact_constLimit (h : 0 ≤ δ) : contact δ (A.old S) (A.old T) = 0 :=
   have := A.isNeutral_of_isFar; contact_eq_zero_of_degGE h (A.degGE_zero_copy S) (A.degGE_zero_copy T)

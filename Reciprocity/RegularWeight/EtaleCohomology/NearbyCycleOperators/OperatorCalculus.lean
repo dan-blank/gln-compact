@@ -468,41 +468,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing CartesianFactorCancel PieceOpenPreimage OpenLocalisationUniqueness LocalisedArrowCharacterisation
-theorem eq_lo_of_one {Λ : Type} [CommRing Λ] (A : PieceBoundedness Λ) {X Y V : SmallScheme₂} {s' : TruncationPiece Y} {g : Y ⟶ X} {s : TruncationPiece X}
-    {m : ℤ} {K' : D Λ Y} {K : D Λ X} (φ : DerivedArrowOver g m K' K) (ψ : DerivedArrowOver g m (s'.ob K') (s.ob K)) (hle : s'.TruncationPieceLeOver g s)
-    (hK' : Bdd K') (v' : V ⟶ s'.Y) (v : V ⟶ s.Y) [IsOpenImmersion v'] (hv : v ≫ s.Y.ι = (v' ≫ s'.Y.ι) ≫ g)
-    (h : (s'.t.pre (v' ≫ s'.Y.ι)).ClosedPairMapsTo (v ≫ s.Y.ι) s.t)
-    (hfull : ∀ y : s'.Y.toScheme, (s'.Y.ι ≫ g) y ∈ s.Y → y ∈ Set.range v')
-    (a' : DerivedArrowOver v' 0 (LocalisedObject (s'.t.pre (v' ≫ s'.Y.ι)) ((derivedEtalePullback Λ (v' ≫ s'.Y.ι)).obj K')) (s'.inn K'))
-    (a : DerivedArrowOver v m (LocalisedObject (s'.t.pre (v' ≫ s'.Y.ι)) ((derivedEtalePullback Λ (v' ≫ s'.Y.ι)).obj K')) (s.inn K))
-    (E' : a'.comp (DerivedArrowOver.cartesianArrow s'.Y.ι (LocalisedObject s'.t K')) (v' ≫ s'.Y.ι) 0 =
-      lo (s' := s'.t.pre (v' ≫ s'.Y.ι)) (s := s'.t) ⟨subset_rfl, subset_rfl⟩ (DerivedArrowOver.cartesianArrow (v' ≫ s'.Y.ι) K'))
-    (E : a.comp (DerivedArrowOver.cartesianArrow s.Y.ι (LocalisedObject s.t K)) (v ≫ s.Y.ι) m =
-      lo h ((DerivedArrowOver.cartesianArrow (v' ≫ s'.Y.ι) K').comp φ (v ≫ s.Y.ι) m hv.symm))
-    (heq : (a'.comp (s'.res K') (v' ≫ s'.Y.ι) 0).comp ψ (v ≫ s.Y.ι) m hv.symm = a.comp (s.res K) (v ≫ s.Y.ι) m) :
-    ψ = TruncationPiece.lo s' s φ := by
-  have hlo := lo_isLo A hle hK' φ v' v hv h a' a E' E
-  have ha'c : a'.IsCartesianOfDegree := by
-    have hc := (localisedArrowFunctoriality_full Λ).2.2.2.1 (g := v' ≫ s'.Y.ι) s'.t (DerivedArrowOver.cartesianArrow _ K') (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    rw [← E'] at hc
-    exact DerivedArrowOver.IsCartesianOfDegree.of_comp _ _ hc (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-  obtain ⟨w, hw⟩ : ∃ w, w ≫ v' = (Vopen s' g s).ι := ⟨_, IsOpenImmersion.lift_fac _ _ (by
-    rintro _ ⟨x, rfl⟩; exact hfull _ x.2)⟩
-  have e : a'.comp ((s'.res K').comp ψ (s'.Y.ι ≫ g) m) (v ≫ s.Y.ι) m hv.symm (zero_add m) =
-      a'.comp ((s'.res K').comp (TruncationPiece.lo s' s φ) (s'.Y.ι ≫ g) m) (v ≫ s.Y.ι) m hv.symm (zero_add m) := by
-    rw [← DerivedArrowOver.comp_assoc a' (s'.res K') ψ rfl rfl hv.symm (add_zero 0) (zero_add m) (zero_add m), heq, ← hlo,
-      DerivedArrowOver.comp_assoc a' (s'.res K') _ rfl rfl hv.symm (add_zero 0) (zero_add m) (zero_add m)]
-  have hpq : v' ≫ s'.Y.ι ≫ g = v ≫ s.Y.ι := by rw [hv, Category.assoc]
-  have hp1q : (Vopen s' g s).ι ≫ s'.Y.ι ≫ g = vmap s' g s ≫ s.Y.ι := by rw [vmap_comp_inclusion, Category.assoc]
-  have e' := res_eq ha'c hw (localisationOnOpenIso s' g s K') hpq hp1q e
-  apply eq_lo A hle hK'
-  unfold IsCompatibleOnOpen
-  rw [DerivedArrowOver.comp_assoc (localisationOnOpenIso s' g s K') (s'.res K') ψ rfl rfl vmap_comp_inclusion.symm (add_zero 0) (zero_add m) (zero_add m), e',
-    ← DerivedArrowOver.comp_assoc (localisationOnOpenIso s' g s K') (s'.res K') _ rfl rfl vmap_comp_inclusion.symm (add_zero 0) (zero_add m) (zero_add m)]
-  exact cond_lo A hle hK' φ
-theorem isInducedArrow_iff_eq {Λ : Type} [CommRing Λ] (A : PieceBoundedness Λ) {X Y : SmallScheme₂} {s' : TruncationPiece Y} {g : Y ⟶ X} {s : TruncationPiece X}
-    {m : ℤ} {K' : D Λ Y} {K : D Λ X} (φ : DerivedArrowOver g m K' K) (hle : s'.TruncationPieceLeOver g s) (hK' : Bdd K')
-    (ψ : DerivedArrowOver g m (s'.ob K') (s.ob K)) : TruncationPiece.IsLo φ ψ ↔ ψ = TruncationPiece.lo s' s φ := isLo_iff A hle hK' φ ψ
 theorem pcB {Λ : Type} [CommRing Λ] (a : PieceBoundedness Λ) : PieceMapLinearity Λ where
   isLo := fun φ hle hK' _ ψ => isLo_iff a hle hK' φ ψ
   comp := by
@@ -824,7 +789,6 @@ theorem opCompM : OpComp Λ l := operator_comp_of_pieceCalculus (pcApi Λ)
 theorem opZeroM : OpZero Λ l := operator_zero_of_pieceCalculus (pcApi Λ)
 theorem operatorDiagonal_holds : OperatorDiagonal Λ l := operatorDiagonal_holds₂ (pcApi Λ)
 theorem opGenM : OpGen Λ l := operator_generic_of_pieceCalculus (pcApi Λ)
-theorem operatorZigzag_holds : OperatorZigzag Λ l := opZig (pcApi Λ) mdA trApi
 end NearbyCycles
 end
 section

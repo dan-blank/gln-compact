@@ -89,13 +89,4 @@ theorem isArithmetic {E : Type} [Field E] [NumberField E] {j : E →+* PadicAlgC
 
 end Covers
 
-theorem ind_one [IsGalois ℚ Ω] {k : Type} [Field k] (τ : Gal(Ω/ℚ) → k) : ind (inclusion Ω F).range τ 1 = Module.finrank ℚ F * τ 1 := by
-  have := Subgroup.quotient_finite_of_isOpen (inclusion Ω F).range (isOpenEmbedding_inclusion Ω F).isOpen_range
-  have := Fintype.ofFinite (Gal(Ω/ℚ) ⧸ (inclusion Ω F).range)
-  have index : Module.finrank ℚ F = (inclusion Ω F).range.index := by
-    rw [show (inclusion Ω F).range = (algebraMap F Ω).toRatAlgHom.fieldRange.fixingSubgroup from Subgroup.ext fun φ => by
-      rw [mem_range_inclusion_iff, IntermediateField.mem_fixingSubgroup_iff]; simp, ← IntermediateField.finrank_eq_fixingSubgroup_index]
-    exact (AlgEquiv.ofInjectiveField (algebraMap F Ω).toRatAlgHom).toLinearEquiv.finrank_eq
-  simp [ind, finsum_eq_sum_of_fintype, index, Subgroup.index_eq_card]
-
 end FontaineMazurTheory.Automorphy.HasseWeil

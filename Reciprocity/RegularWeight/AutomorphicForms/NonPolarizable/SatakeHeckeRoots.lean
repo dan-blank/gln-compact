@@ -453,8 +453,6 @@ theorem par_of_cong {n : ℕ} (o : Fin n → ℕ) {g : GL (Fin n) (Fv F w)} (h :
 
 abbrev phi (w : Pl F) : F →+* Fv F w := (AutomorphicRepresentationsGL.ev w).comp (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F))
 
-theorem cmp_val {n : ℕ} (g : GLq F n) : (localComponentGL w (rationalToAdelicGL₅ F n g)).val = g.val.map (phi w) := rfl
-
 theorem blkD_mem_par {b c : ℕ} (o : Fin (b + c) → ℕ) (X : GL (Fin b) (Fv F w)) (Z : GL (Fin c) (Fv F w))
     (hX : X ∈ TameTaylorWilesSystems.Par w (fun i => o (Fin.castAdd c i))) (hZ : Z ∈ TameTaylorWilesSystems.Par w (fun i => o (Fin.natAdd b i))) :
     AutomorphicCohomology.blockDiagonalGL b c (X, Z) ∈ TameTaylorWilesSystems.Par w o := by

@@ -56,12 +56,6 @@ theorem step_filt (a : ℝ) : (d.filt x).step a = d.sub (⨆ b ∈ Ioi (-a), x.s
 theorem sub_step_le (a : ℝ) : d.sub (x.step (-a)) ≤ (d.filt x).step a :=
   d.sub_le_sub.2 (iSup₂_le fun _ h => x.antitone_step (le_of_lt h))
 
-theorem step_filt_le {a b : ℝ} (h : -a < b) : (d.filt x).step a ≤ d.sub (x.step b) :=
-  d.sub_le_sub.2 (le_iSup₂_of_le b h le_rfl)
-
-theorem step_filt_of_continuousAt {a : ℝ} (h : ContinuousAt x.step (-a)) :
-    (d.filt x).step a = d.sub (x.step (-a)) := congrArg d.sub (iSup_step_eq x h)
-
 theorem ae_step_filt : ∀ᵐ a, (d.filt x).step a = d.sub (x.step (-a)) :=
   (ae_iSup_step x).mono fun _ => congrArg d.sub
 
@@ -194,10 +188,5 @@ protected theorem DualTensor.sum {P P' : Bundle Λ} {a : Dual E E'} {b : Dual F 
     simp [ha, hb, h.left]
   · filter_upwards [b.ae_step_filt y, c.ae_step_filt (t.inr y)] with u ha hb
     simp [ha, hb, h.right]
-
-theorem GroundDual.filt_copySum {G H : Ground Λ} (d : GroundDual G H) {ι : Type*} [Countable ι] (s : Finset ι)
-    (x : ι → RealFiltration G.Sub) : d.filt (G.copySum s x) = H.copySum s fun i => d.filt (x i) :=
-  (EuclideanCone.map_coneSum d.filt_zero d.filt_coneAdd _ _).trans
-    (EuclideanCone.coneSum_congr fun _ _ => ((d.rename _).filt _).symm)
 
 end FontaineMazurTheory

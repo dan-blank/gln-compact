@@ -9,10 +9,6 @@ section
 namespace PhiModuleTheory.MonomialModuleExistenceStatements
 open Classicality
 
-def DecUniq : Prop := ∀ (p : ℕ) [Fact p.Prime] (O E : Type) [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E]
-  (L : LocalDataAtPrime p O E) (N : ℕ) (δ : L.G N) (y ya yb : L.Var N → O) (ua ub : L.Emb → Fin N → Oˣ),
-  Function.Injective (algebraMap O E) → LocalDataAtPrime.Dec δ y ya ua → LocalDataAtPrime.Dec δ y yb ub → ya = yb ∧ ua = ub
-
 def Red : Prop := T.PtsId → T.ModEx
 
 end PhiModuleTheory.MonomialModuleExistenceStatements
@@ -33,10 +29,6 @@ def levHom (P : Classicality.HeckeMonoidDatum Γ 𝒢 σ) (Q : Classicality.Heck
   toFun δ := ⟨w⁻¹ * j δ * w, (h δ).1 δ.2⟩
   map_one' := by ext; simp
   map_mul' a b := by ext; simp [mul_assoc]
-
-theorem levHom_val (P : Classicality.HeckeMonoidDatum Γ 𝒢 σ) (Q : Classicality.HeckeMonoidDatum Γ 𝔓 σ') (j : 𝔓 →* 𝒢) (w : 𝒢)
-    (h : ∀ x, x ∈ Q.K ↔ w⁻¹ * j x * w ∈ P.K) (δ : Q.bare.Δ) :
-    (levHom P Q j w h δ : 𝒢) = w⁻¹ * j δ * w := rfl
 
 theorem cells_bare {P : Classicality.HeckeMonoidDatum Γ 𝒢 σ} {j : 𝔓 →* 𝒢} {r : ℕ} {ℓ : 𝒢 → Fin r} {w : Fin r → 𝒢}
     {Q : Fin r → Classicality.HeckeMonoidDatum Γ 𝔓 σ} {φ : ∀ c, (Q c).Δ →* P.Δ} (H : Classicality.Cells P j ℓ w Q φ) :
@@ -223,9 +215,6 @@ def subquotientModule (h : CoordinateModuleHypotheses 𝔞 f M E) {L L' : Set Mo
   anti := degreeFiltration_antitone _
   stab i δ μ hμ := subquotientAction_stab h L L' i δ μ hμ
   fin i := finite_quotient_degreeFiltration h _ i
-
-theorem subquotientModule_act (h : CoordinateModuleHypotheses 𝔞 f M E) {L L' : Set Mo} (hL : lowS 𝔞 L) (hL' : lowS 𝔞 L') (δ : Δ) (μ : ↥(L' \ L) → B) :
-    (subquotientModule h hL hL').act δ μ = resT (L' \ L) (aMat M E δ (extendByZeroOffSet (L' \ L) μ)) := rfl
 
 end
 end PhiModuleTheory.LowerSetSubquotientModule
@@ -907,12 +896,9 @@ end
 
 section intg
 variable {p : ℕ} [Fact p.Prime] {ρ : ℕ}
-theorem integral_iff_mem_padicInt_subring (x : Fin ρ → ℚ_[p]) : HasIntegralCoordinates x ↔ ∀ i, x i ∈ PadicInt.subring p := Iff.rfl
 theorem integral_vector_add {x x' : Fin ρ → ℚ_[p]} (h : HasIntegralCoordinates x) (h' : HasIntegralCoordinates x') : HasIntegralCoordinates (x + x') := fun i =>
   (PadicInt.subring p).add_mem (h i) (h' i)
 theorem integral_vector_neg {x : Fin ρ → ℚ_[p]} (h : HasIntegralCoordinates x) : HasIntegralCoordinates (-x) := fun i => (PadicInt.subring p).neg_mem (h i)
-theorem integral_vec_sub {x x' : Fin ρ → ℚ_[p]} (h : HasIntegralCoordinates x) (h' : HasIntegralCoordinates x') : HasIntegralCoordinates (x - x') := fun i =>
-  (PadicInt.subring p).sub_mem (h i) (h' i)
 theorem integral_vector_zero : HasIntegralCoordinates (0 : Fin ρ → ℚ_[p]) := fun i => (PadicInt.subring p).zero_mem
 theorem integral_vector_mulVec {M : Matrix (Fin ρ) (Fin ρ) ℚ_[p]} {x : Fin ρ → ℚ_[p]} (hM : ∀ i j, ‖M i j‖ ≤ 1) (h : HasIntegralCoordinates x) :
     HasIntegralCoordinates (M *ᵥ x) := fun i => show (M *ᵥ x) i ∈ PadicInt.subring p by
@@ -947,10 +933,7 @@ variable {p : ℕ} [Fact p.Prime] {Γ Γ' 𝔓 𝒢 σ : Type} [Group Γ] [Group
 def yPt (x : Fin ρ → ℚ_[p]) : 𝔓 := d.y (Multiplicative.ofAdd x)
 theorem yPt_add (x x' : Fin ρ → ℚ_[p]) : yPt d (x + x') = yPt d x * yPt d x' := by
   unfold yPt; rw [← map_mul]; rfl
-theorem yPt_zero : yPt d 0 = 1 := by unfold yPt; rw [ofAdd_zero, map_one]
 theorem yPt_neg (x : Fin ρ → ℚ_[p]) : yPt d (-x) = (yPt d x)⁻¹ := by unfold yPt; rw [← map_inv]; rfl
-theorem yPt_sub (x x' : Fin ρ → ℚ_[p]) : yPt d (x - x') = yPt d x * (yPt d x')⁻¹ := by
-  rw [sub_eq_add_neg, yPt_add, yPt_neg]
 theorem pr_yPt_eq_one (x : Fin ρ → ℚ_[p]) : d.pr (yPt d x) = 1 := by
   have : yPt d x ∈ d.y.range := ⟨_, rfl⟩
   rw [d.un.ker] at this; exact this
@@ -1004,11 +987,6 @@ theorem pr_mem_K_of_mem {k : 𝔓} (hk : k ∈ d.Q.K) : d.pr k ∈ d.P.K := by
   obtain ⟨x, hx⟩ := decomp d k
   rw [hx] at hk
   exact ((yPt_mul_section_mem_iff d).1 hk).2
-theorem integral_Ad_mulVec {g : 𝒢} (hg : g ∈ d.P.K) {x : Fin ρ → ℚ_[p]} (hx : HasIntegralCoordinates x) : HasIntegralCoordinates (d.Ad g *ᵥ x) := by
-  have h1 : d.sc g * yPt d x * (d.sc g)⁻¹ ∈ d.Q.K :=
-    mul_mem (mul_mem (d.scK hg) ((yPt_mem_K d).2 hx)) (inv_mem (d.scK hg))
-  rw [section_mul_yPt, mul_inv_cancel_right] at h1
-  exact (yPt_mem_K d).1 h1
 theorem approx (h : 𝒢) (M : Matrix (Fin ρ) (Fin ρ) ℚ_[p]) (z : Fin ρ → ℚ_[p]) :
     ∃ u : d.π.ker, HasIntegralCoordinates (d.AdjointCoordinates₂ h u - z) ∧ HasIntegralCoordinates (M *ᵥ (d.AdjointCoordinates₂ h u - z)) := by
   obtain ⟨K₁, hK₁⟩ := scale (d.Ad h⁻¹)
@@ -1575,14 +1553,6 @@ theorem rationalLattice_map_mul {Y : G → Fin ρ → ℚ_[p]} (h : IsRationalLa
   rw [← mulVec_add]
   congr 1
 
-theorem rationalLattice_mul_comm {Y : G → Fin ρ → ℚ_[p]} (h : IsRationalLattice Y) (x y : G) : x * y = y * x := by
-  obtain ⟨e, B, -, -⟩ := h
-  have hx : x = e (Multiplicative.ofAdd (Multiplicative.toAdd (e.symm x))) := by simp
-  have hy : y = e (Multiplicative.ofAdd (Multiplicative.toAdd (e.symm y))) := by simp
-  have := mul_comm (e.symm x) (e.symm y)
-  rw [← map_mul, ← map_mul] at this
-  exact e.symm.injective this
-
 theorem add_one {Y : G → Fin ρ → ℚ_[p]} (h : ∀ x y, Y (x * y) = Y x + Y y) : Y 1 = 0 := by
   have := h 1 1
   simp only [mul_one] at this
@@ -1713,9 +1683,6 @@ theorem dsum_map_nsmul (a : ℤ_[p] →+* T) (n : ℕ) (f : Subs ρ b → X) (z 
     alternatingFormOfCoeffs a (n • f) z = n • alternatingFormOfCoeffs a f z := by
   simp only [alternatingFormOfCoeffs, Pi.smul_apply, Finset.smul_sum]
   exact Finset.sum_congr rfl fun τ _ => smul_comm _ _ _
-
-theorem minorSum_zero (a : ℤ_[p] →+* T) (z : Fin b → Fin ρ → ℤ_[p]) : alternatingFormOfCoeffs a (0 : Subs ρ b → X) z = 0 := by
-  simp [alternatingFormOfCoeffs]
 
 theorem minorSum_map {T2 X2 : Type} [CommRing T2] [AddCommGroup X2] [Module T2 X2] (a : ℤ_[p] →+* T)
     (a2 : ℤ_[p] →+* T2) (φ : X →+ X2) (hφ : ∀ r x, φ (a r • x) = a2 r • φ x) (f : Subs ρ b → X)
@@ -2861,9 +2828,6 @@ theorem phi_psi (w : S → 𝓕.V X) : functorPiComponent 𝓕 (functorPiOfCompo
 theorem phi_rho (g : Γ') (v : 𝓕.V (S → X)) (I : S) :
     functorPiComponent 𝓕 ((𝓕.F.obj (ModuleCat.of A (S → X))).ρ g v) I = (𝓕.F.obj (ModuleCat.of A X)).ρ g (functorPiComponent 𝓕 v I) :=
   functorMap_rho _ _ _ _
-
-theorem phi_add (v v' : 𝓕.V (S → X)) : functorPiComponent 𝓕 (v + v') = functorPiComponent 𝓕 v + functorPiComponent 𝓕 v' := by
-  funext I; simp [functorPiComponent]
 
 def mapL (c : S → S → A) (u : X →ₗ[A] X) : (S → X) →ₗ[A] (S → X) where
   toFun φ J := ∑ I, c I J • u (φ I)

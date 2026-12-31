@@ -24,14 +24,6 @@ theorem dist_le (h : ∀ k < N, dist (A k) (B k) ≤ d) : dist (gridFilt s c N A
   rw [dist_indicator_indicator]
   exact sqrt_le_sqrt (h k (Finset.mem_range.1 hk))
 
-theorem isBounded (pos : 0 < s) : (gridFilt s (-R) N A).IsBounded (|R| + N * s) := by
-  have hs : (0 : ℝ) < s := pos
-  have : (0 : ℝ) ≤ N * s := by positivity
-  refine ⟨const_le_iff.2 fun a ha => ?_, le_const_iff.2 fun a ha => ?_⟩ <;> rw [step_eq pos.ne']
-  · rw [Nat.ceil_eq_zero.2 (div_nonpos_of_nonpos_of_nonneg (by linarith [le_abs_self R]) hs.le)]
-    simp
-  · exact atLeast_of_lt _ (Nat.lt_ceil.2 ((lt_div_iff₀ hs).2 (by linarith [neg_abs_le R])))
-
 def steps (s R : ℝ) (x : RealFiltration L) (k : ℕ) : L := x.step (-R + (k + 1) * s)
 
 theorem atLeast_steps (h : x.IsBounded R) (n j : ℕ) :

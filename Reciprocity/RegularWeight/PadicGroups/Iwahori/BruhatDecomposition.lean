@@ -29,10 +29,6 @@ theorem memUniformizerIdeal_mul_right {a x : K} (hx : MemUniformizerIdeal O ϖ x
   rw [mul_comm]; exact memUniformizerIdeal_mul_left ha hx
 theorem memUniformizerIdeal_sum {ι : Type} (s : Finset ι) (f : ι → K) (h : ∀ i ∈ s, MemUniformizerIdeal O ϖ (f i)) : MemUniformizerIdeal O ϖ (∑ i ∈ s, f i) := by
   unfold MemUniformizerIdeal at *; rw [Finset.sum_mul]; exact sum_mem h
-theorem mem_of_memUniformizerIdeal (hϖ : (ϖ : K) ∈ O) {x : K} (hx : MemUniformizerIdeal O ϖ x) : x ∈ O := by
-  have : x = x * ((ϖ⁻¹ : Kˣ) : K) * ϖ := by rw [mul_assoc, Units.inv_mul, mul_one]
-  rw [this]; exact mul_mem hx hϖ
-
 theorem of_nonunit (hϖ : (ϖ : K) ∈ O)
     (hf : ∀ x : Kˣ, ∃ (k : ℤ) (u : Kˣ), u.val ∈ O ∧ (u⁻¹).val ∈ O ∧ x = ϖ ^ k * u)
     {x : K} (hx : x ∈ O) (hu : x = 0 ∨ x⁻¹ ∉ O) : MemUniformizerIdeal O ϖ x := by
@@ -512,11 +508,6 @@ theorem permMatrix_mul_row (r j : Fin n) : ((pm τ : GL (Fin n) K).val * A) r j 
 theorem mul_permMatrix_inv_apply (i s : Fin n) : (A * ((pm τ)⁻¹ : GL (Fin n) K).val) i s = A i (τ.symm s) := by
   simp [pm, PEquiv.mul_toMatrix_apply, ← Equiv.toPEquiv_symm]
 
-theorem pm_inv_mul_apply (r j : Fin n) : (((pm τ)⁻¹ : GL (Fin n) K).val * A) r j = A (τ r) j := by
-  simp [pm, PEquiv.toMatrix_mul_apply]
-
-theorem mul_permMatrix_apply₃ (i s : Fin n) : (A * (pm τ : GL (Fin n) K).val) i s = A i (τ s) := by
-  simp [pm, PEquiv.mul_toMatrix_apply, ← Equiv.toPEquiv_symm]
 end pmat
 
 section grp
@@ -574,16 +565,6 @@ theorem mul_weylElement_inv_apply (c : Cx L m) (g : L.G (2 * m)) (v : L.V) (i s 
     ((g * (wm L m c)⁻¹) v).val i s = (g v).val i (perm m (c v) s) := by
   show ((g v) * (wm L m c v)⁻¹).val i s = _
   rw [Units.val_mul]; unfold wm; rw [mul_permMatrix_inv_apply, Equiv.symm_symm]
-
-theorem wm_inv_mul_apply (c : Cx L m) (g : L.G (2 * m)) (v : L.V) (r j : Fin (2 * m)) :
-    (((wm L m c)⁻¹ * g) v).val r j = (g v).val ((perm m (c v)).symm r) j := by
-  show ((wm L m c v)⁻¹ * g v).val r j = _
-  rw [Units.val_mul]; unfold wm; rw [pm_inv_mul_apply]
-
-theorem mul_weylElement_apply (c : Cx L m) (g : L.G (2 * m)) (v : L.V) (i s : Fin (2 * m)) :
-    ((g * wm L m c) v).val i s = (g v).val i ((perm m (c v)).symm s) := by
-  show ((g v) * (wm L m c v)).val i s = _
-  rw [Units.val_mul]; unfold wm; rw [mul_permMatrix_apply₃]
 
 theorem weylElement_conj_apply (c : Cx L m) (g : L.G (2 * m)) (v : L.V) (r s : Fin (2 * m)) :
     ((wm L m c * g * (wm L m c)⁻¹) v).val r s = (g v).val (perm m (c v) r) (perm m (c v) s) := by
@@ -1269,8 +1250,6 @@ namespace TwistedWeylPermutation
 variable {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L : LocalDataAtPrime p O E) (m : ℕ)
 
 def twPerm (c : Cx L m) (v : L.V) : Fin (2 * m) ≃ Fin (2 * m) := (perm m (c v)).symm
-
-theorem weylElement_eq_permMatrix (c : Cx L m) (v : L.V) : wm L m c v = pm (twPerm L m c v) := rfl
 
 def conjParabolicPattern (c : Cx L m) (v : L.V) (a : Fin (2 * m)) : Bool := isSecondBlock₂ m (twPerm L m c v a)
 

@@ -109,13 +109,6 @@ theorem mu_bdd {K : Fld} [FiniteDimensional ℚ K] {μ : HodgeTateWeightFamily p
   obtain ⟨C, hC⟩ := (fin2.image fun x => |x|).bddAbove
   exact ⟨C.toNat, fun j x hx => (hC ⟨x, Set.mem_biUnion ⟨j, rfl⟩ hx, rfl⟩).trans (Int.self_le_toNat C)⟩
 
-theorem nuInv {K : Fld} [FiniteDimensional ℚ K] {μ : HodgeTateWeightFamily p} {R : Rep n (Ol p)} (rep : IsRep (Gal K) R)
-    (h : DrW K μ R) (j j' : Qb →+* Ql p) (e : ∀ x ∈ K, j x = j' x) : μ j = μ j' := by
-  obtain ⟨g, hg⟩ := WeilDeligneTheory.S.emb_rel' j j'
-  have ej : j' = j.comp (g : Qb →+* Qb) := RingHom.ext fun x => (hg x).symm
-  have hs : g ∈ Gal K := NormFunctor.ConjugateBoxCondition.mem_gal.2 fun x hx => j.injective ((hg x).trans (e x hx).symm)
-  rw [ej, dep rep h j hs]
-
 end DeRhamWeightBounds
 end SemistableCompatibility
 end
@@ -175,76 +168,7 @@ def principalLevelOnSet {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) : Norm
 open Classical in
 def principalLevelOnSetUpdate {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) (w₀ : Pl L) (K₀ : Subgroup (GL (Fin m) (Fv L w₀))) : NormFunctor.LvJ L m := fun w => if h : w = w₀ then h ▸ K₀ else principalLevelOnSet l S K w
 
-theorem levJ'_self {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) (w₀ : Pl L) (K₀ : Subgroup (GL (Fin m) (Fv L w₀))) : principalLevelOnSetUpdate l S K w₀ K₀ w₀ = K₀ := by simp [principalLevelOnSetUpdate]
-theorem levJ'_ne {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) {w₀ : Pl L} (K₀ : Subgroup (GL (Fin m) (Fv L w₀))) {w : Pl L} (h : w ≠ w₀) : principalLevelOnSetUpdate l S K w₀ K₀ w = principalLevelOnSet l S K w := by simp [principalLevelOnSetUpdate, h]
 end lev
-
-theorem levG_holds : NormFunctor.C.ExistsLevelWithGivenLocalSubgroup := by
-  intro L _ _ m l _ ι hm π B S w₀ K₀ hlB ⟨b, hbB, hb, hbl, hbw₀⟩ hsph hS hw₀S hw₀l hK₀o hK₀le ⟨y₀, hy₀, hfix₀⟩
-  have hl : l.Prime := Fact.out
-  classical
-  obtain ⟨k₁, hk₁⟩ := SymplecticTransfer.exists_principalCongruenceSubgroupGL (hK₀o.mem_nhds K₀.one_mem)
-  set K := max (S.sup fun w => kk b π hb w) k₁ with hK
-  have hKw : ∀ w ∈ S, UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w m K ≤ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w m (kk b π hb w) := fun w hw =>
-    congruenceSubgroup_antitone ((Finset.le_sup (f := fun w => kk b π hb w) hw).trans (le_max_left _ _))
-  have hK₁ : UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w₀ m K ≤ K₀ := fun g hg => hk₁ g (by
-    rw [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL] at hg; exact SymplecticTransfer.principalCongruenceSubgroupGL_anti (le_max_right _ _) hg)
-  have hmS := mem_iff_mem_SB hS
-  have hlS : ∀ w ∈ UnitaryTraceFormula.ovP L l, w ∈ S := fun w hw => (hmS w).2 ⟨l, hlB, hl, hw⟩
-  have hlev : ∀ w, IsOpen (principalLevelOnSet (m := m) l S K w : Set (GL (Fin m) (Fv L w))) ∧ principalLevelOnSet l S K w ≤ SymplecticTransfer.IntegralGLSubgroup w (Fin m) := by
-    intro w; unfold principalLevelOnSet; split_ifs
-    · exact ⟨SymplecticTransfer.integralGLSubgroup_open, le_rfl⟩
-    · rw [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL]; exact ⟨SymplecticTransfer.principalCongruenceSubgroupGL_open _, SymplecticTransfer.principalCongruenceSubgroupGL_le₄ _⟩
-    · exact ⟨SymplecticTransfer.integralGLSubgroup_open, le_rfl⟩
-  have hfinJ : {w | principalLevelOnSet (m := m) l S K w ≠ SymplecticTransfer.IntegralGLSubgroup w (Fin m)} ⊆ S := fun w hw => by
-    by_contra h; rw [Finset.mem_coe] at h; exact hw (by simp [principalLevelOnSet, h])
-  obtain ⟨wb, hwb⟩ := ex_over_p (L := L) hb
-  have hwbS : wb ∈ S := (hmS wb).2 ⟨b, hbB, hb, hwb⟩
-  have hwbl : wb ∉ UnitaryTraceFormula.ovP L l := not_both hb hl hbl hwb
-  have hwb0 : wb ≠ w₀ := fun h => hbw₀ (h ▸ hwb)
-  have hJwb : principalLevelOnSet (m := m) l S K wb = UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ wb m K := by simp [principalLevelOnSet, hwbl, hwbS]
-  have hfJ : NormFunctor.HasLocalFixedVectors π (principalLevelOnSet l S K) := by
-    intro w
-    obtain ⟨P, hov⟩ := exists_prime_over_place w
-    by_cases h1 : w ∈ UnitaryTraceFormula.ovP L l
-    · obtain ⟨y, hy, hk⟩ := sph_at hov (hsph P hov.1 (Or.inr ((natCast_mem_iff_of_liesOver₂ hov l).2 h1)))
-      exact ⟨y, hy, fun z hz => hk z (by simpa [principalLevelOnSet, h1] using hz)⟩
-    by_cases h2 : w ∈ S
-    · obtain ⟨y, hy, hk⟩ := (congruenceDepth_spec b π hb w).1
-      exact ⟨y, hy, fun z hz => hk z (hKw w h2 (by simpa [principalLevelOnSet, h1, h2] using hz))⟩
-    · obtain ⟨y, hy, hk⟩ := sph_at hov (hsph P hov.1 (Or.inl ((hS w P hov).2 h2)))
-      exact ⟨y, hy, fun z hz => hk z (by simpa [principalLevelOnSet, h1, h2] using hz)⟩
-  have hoff : ∀ w ∉ S, principalLevelOnSet (m := m) l S K w = SymplecticTransfer.IntegralGLSubgroup w (Fin m) := fun w hw => by
-    simp [principalLevelOnSet, hw, show w ∉ UnitaryTraceFormula.ovP L l from fun h => hw (hlS w h)]
-  have hne : ∀ w ∉ S, w ≠ w₀ := fun w hw h => hw (h ▸ hw₀S)
-  refine ⟨principalLevelOnSet l S K, principalLevelOnSetUpdate l S K w₀ K₀,
-    ⟨⟨hlev, S.finite_toSet.subset hfinJ⟩, neat_of_le_small_level π hb _ wb hwb (by rw [hJwb]; exact hKw wb hwbS), hoff, hlS⟩,
-    ⟨⟨fun w => ?_, S.finite_toSet.subset fun w hw => ?_⟩,
-      neat_of_le_small_level π hb _ wb hwb (by rw [levJ'_ne _ _ _ _ hwb0, hJwb]; exact hKw wb hwbS),
-      fun w hw => by rw [levJ'_ne _ _ _ _ (hne w hw)]; exact hoff w hw, hlS⟩,
-    hfJ, fun w => ?_, ⟨fun w => if w ∈ S then K else 0, fun w => by simp only [hmS, cP_mem_SB_iff], fun w hw => ?_⟩,
-    levJ'_self .., fun w => ?_, fun w hw => ?_⟩
-  · by_cases h : w = w₀
-    · rw [h, levJ'_self]; exact ⟨hK₀o, hK₀le⟩
-    · rw [levJ'_ne _ _ _ _ h]; exact hlev w
-  · by_cases h : w = w₀
-    · exact h ▸ hw₀S
-    · rw [Set.mem_ofPred_eq, levJ'_ne _ _ _ _ h] at hw; exact hfinJ hw
-  · by_cases h : w = w₀
-    · rw [h]; exact ⟨y₀, hy₀, by rw [levJ'_self]; exact hfix₀⟩
-    · rw [levJ'_ne _ _ _ _ h]; exact hfJ w
-  · by_cases h : w ∈ S
-    · simp [principalLevelOnSet, hw, h]
-    · simp [principalLevelOnSet, hw, h, Km_zero_eq_integralGL]
-  · by_cases h : w = w₀
-    · have hJ0 : principalLevelOnSet (m := m) l S K w₀ = UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w₀ m K := by simp [principalLevelOnSet, hw₀l, hw₀S]
-      rw [h, levJ'_self, hJ0]
-      refine ⟨hK₁, fun g hg k hk => ?_⟩
-      rw [UnitaryTraceFormula.UltrametricIntegralMatrices.Km_eq_principalCongruenceSubgroupGL] at hk ⊢
-      exact SymplecticTransfer.principalCongruenceSubgroupGL_conj (hK₀le hg) hk
-    · rw [levJ'_ne _ _ _ _ h]; exact ⟨le_rfl, fun g hg k hk => mul_mem (mul_mem hg hk) (inv_mem hg)⟩
-  · have : w ≠ w₀ := fun h => hw₀l (h ▸ hw)
-    rw [levJ'_ne _ _ _ _ this]; simp [principalLevelOnSet, hw]
 
 end NormFunctor.ModifiedLevelStructure
 end

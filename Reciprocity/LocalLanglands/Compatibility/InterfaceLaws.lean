@@ -15,9 +15,4 @@ theorem cusps : GeneralLinearForms.AdelicTransferComparison.Cusps :=
 
 theorem langlandsGroup_of_lFunctionComparison (h : GeneralLinearForms.CompletedLFunctionComparison.Claim) : LocalLanglandsTheory.LanglandsGroup := GeneralLinearForms.CompletedLFunctionComparison.ofClaim cusps h
 
-open GeneralLinearForms.RamanujanBridge GeneralLinearForms.QuarticTwistFamilies GeneralLinearForms.CompletedLFunctionComparison in
-theorem of_claim_at {C Ω Z : Type} [CommRing C] [CommRing Ω] [TopologicalSpace C] [Fn C] [Sp C] [Group Z] [TopologicalSpace Z] {y : Fin 2 → C}
-    (hC : IsComplexWithPiAndGamma y) (hΩ : IsQbar Ω) (N : GeneralLinearForms.CompletedLFunctionComparison.Datum C Ω Z) : ∃ (Ψ : C ≃+* ℂ) (Θ : Ω ≃+* LocalLanglandsTheory.Qb) (k : Dic' Ψ),
-      Match Θ k.toDic (ofWords Θ k.toDic N) N ∧ (N.IsLanglands ↔ (ofWords Θ k.toDic N).IsLanglands) := ofWords_iff cusps hC hΩ N
-
 end LocalLanglandsTheory.LanglandsGroupFromClaim

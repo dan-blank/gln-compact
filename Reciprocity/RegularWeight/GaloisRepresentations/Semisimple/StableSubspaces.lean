@@ -12,8 +12,6 @@ def IsStableUnder₂ (S : Set AbsGaloisRat) (ρ : Rep p n) (V : Submodule (Ql p)
 def IsIrreducibleOn₂ (S : Set AbsGaloisRat) (ρ : Rep p n) : Prop := ∀ V, IsStableUnder₂ S ρ V → V = ⊥ ∨ V = ⊤
 def IsSemisimpleOn (S : Set AbsGaloisRat) (ρ : Rep p n) : Prop := ∀ V, IsStableUnder₂ S ρ V → ∃ W, IsStableUnder₂ S ρ W ∧ IsCompl V W
 
-theorem irr_iff {F : Fld} {ρ : Rep p n} : Irr F ρ ↔ IsIrreducibleOn₂ (Gal F : Set AbsGaloisRat) ρ := Iff.rfl
-theorem semisimple_iff₂ {F : Fld} {ρ : Rep p n} : IsSemisimpleOver F ρ ↔ IsSemisimpleOn (Gal F : Set AbsGaloisRat) ρ := Iff.rfl
 theorem irrInf_iff {F : Fld} {ρ : Rep p n} : IrrInf F ρ ↔ IsIrreducibleOn₂ {g | g ∈ Gal F ∧ eps p g = 1} ρ := by
   constructor
   · intro h V hV; exact h V fun g hg he v hv => hV g ⟨hg, he⟩ v hv

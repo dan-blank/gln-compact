@@ -42,11 +42,6 @@ theorem iff_fil_zero : HasNonnegativeWeights ρ ↔ IsDeRham ρ ∧ ∀ e : Alge
     (localField e).fixingSubgroup_isOpen (x := b) fun g hg => hb ⟨g, hg⟩
   exact ⟨_, rfl⟩
 
-theorem iff_jumps {t : Plus ℓ} (ht : Irreducible t) : HasNonnegativeWeights ρ ↔ IsDeRham ρ ∧
-    ∀ (e : AlgebraicClosure F →+* PadicAlgCl ℓ) k, IsJump (B := DeRhamPeriods ℓ) t
-      (fun g : (localField e).fixingSubgroup => action g.1) (localRep e ρ) k → 0 ≤ k :=
-  (iff_fil_zero ρ).trans (and_congr_right' (forall_congr' fun _ => subset_plus_iff (B := DeRhamPeriods ℓ) ht))
-
 theorem exists_reduction : ∃ t, Reduction (B := DeRhamPeriods ℓ)
     (fun g : (localField e).fixingSubgroup => action g.1) (fun g => completedAction g.1) (localChi e) (theta ℓ) t := by
   obtain ⟨t, ht, hg⟩ := exists_cyclotomic_period e

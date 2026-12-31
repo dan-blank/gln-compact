@@ -360,15 +360,6 @@ theorem noise_inner_info_infoSubWhole_of_factorsThrough (hW : IsUniform W) (le :
     ⟪P.info Z, P.noise W⟫ = 0 := by
   rw [noise_inner_infoSubWhole_right, P.inner_info_eq_norm_sq hW le, mass_info_eq_norm_sq, sub_self]
 
-theorem noise_inner_info_infoSubWhole_nonpos (hZ : IsUniform Z) (W : Ω → β) : ⟪P.info Z, P.noise W⟫ ≤ 0 := by
-  rw [noise_inner_infoSubWhole_right, P.mass_info hZ]
-  exact sub_nonpos.2 (P.inner_info_le Z W)
-
-theorem noise_neg_le_inner_info_infoSubWhole (hZ : IsUniform Z) (W : Ω → β) :
-    -logRange Z ≤ ⟪P.info Z, P.noise W⟫ := by
-  rw [noise_inner_infoSubWhole_right, P.mass_info hZ]
-  linarith [P.inner_info_nonneg Z W]
-
 theorem noise_info_pair_coneAdd_infoSubWhole (h : IsFrame W U) (hZ : IsUniform Z) (le : Z.FactorsThrough W) :
     (P.info fun x => (Z x, U x)) ∔ P.noise W = P.info Z := by
   have inj : Injective fun x => ((Z x, U x), W x) :=

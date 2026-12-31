@@ -55,14 +55,6 @@ theorem IsResF.deRhamDifferential_restricted {ω : FormCoefficients ι A} (h : I
   exact isNull_sum K fun i _ => isNull_of_shift (h (K.erase i)) i fun _ _ hj =>
     Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ hj)
 
-theorem IsResF.iE [Fintype ι] {ω : FormCoefficients ι A} (h : IsResF I ω) : IsResF I (iE ω) := by
-  intro K
-  unfold ChangeOfWeight.NullFamilyForms.iE
-  refine isNull_sum _ fun l _ => isNull_of_unshift (h (insert l K)) l fun k j hj => ?_
-  split_ifs at hj with h1
-  · exact ⟨h1, fun h2 => hj (Ideal.mul_mem_left _ _ h2)⟩
-  · exact absurd (Submodule.zero_mem _) hj
-
 end ChangeOfWeight.NullFamilyForms
 end
 section
@@ -79,8 +71,6 @@ def coeffs (ω : Finset ι → RestrictedSeriesSubalgebra I ι) : FormCoefficien
 theorem isResF_coeffs (ω : Finset ι → RestrictedSeriesSubalgebra I ι) : IsResF I (coeffs ω) := fun K => (ω K).2
 
 def ofCoeffs (ω : FormCoefficients ι A) (h : IsResF I ω) : Finset ι → RestrictedSeriesSubalgebra I ι := fun K => ⟨ω K, h K⟩
-
-theorem coeffs_ofCoeffs (ω : FormCoefficients ι A) (h : IsResF I ω) : coeffs (ofCoeffs ω h) = ω := rfl
 
 theorem coeffs_injective : Function.Injective (coeffs (I := I) (ι := ι)) := by
   intro ω ω' h
@@ -114,41 +104,6 @@ theorem dRes_dRes (ω : Finset ι → RestrictedSeriesSubalgebra I ι) : dRes (d
   apply coeffs_injective
   rw [coeffs_zero]
   exact deRhamDifferential_deRhamDifferential (coeffs ω)
-
-theorem dRes_rhoRes (ϖ : A) (ω : Finset ι → RestrictedSeriesSubalgebra I ι) :
-    dRes (rhoRes ϖ ω) = rhoRes ϖ (dRes ω) :=
-  coeffs_injective (dR_rho_comm ϖ (coeffs ω))
-
-theorem poincare_loss {ϖ : A} {p c : ℕ}
-    (hP : ∀ m : ℕ, ∃ a : A, ((m : A) + 1) * a = ϖ ^ (m + 1) * (p : A) ^ c)
-    {k : ℕ} (hk : 1 ≤ k) {ω : Finset ι → RestrictedSeriesSubalgebra I ι} (hω : IsDegRes k ω) (hd : dRes ω = 0) :
-    ∃ η : Finset ι → RestrictedSeriesSubalgebra I ι, IsDegRes (k - 1) η ∧
-      dRes η = fun K => (p : A) ^ c • rhoRes ϖ ω K := by
-  choose Q hQ using hP
-  have hdeg := isDeg_coeffs hω
-  have hdc : deRhamDifferential₂ (coeffs ω) = 0 := by
-    have := congrArg coeffs hd
-    rwa [coeffs_zero] at this
-  refine ⟨ofCoeffs (hmt Q (coeffs ω)) (((isResF_coeffs ω).scale₃ _).iE), ?_, ?_⟩
-  · intro K hK
-    have hk' : IsDeg (k - 1 + 1) (coeffs ω) := by rwa [Nat.sub_add_cancel hk]
-    apply Subtype.ext
-    exact (hk'.hmt Q) K hK
-  · apply coeffs_injective
-    show deRhamDifferential₂ (hmt Q (coeffs ω)) = _
-    rw [dR_hmt_eq_mul_rho_of_closed hQ hdc (hdeg.empty_eq_zero hk)]
-    funext K j
-    show _ = MvPowerSeries.coeff j (((p : A) ^ c • rhoRes ϖ ω K : RestrictedSeriesSubalgebra I ι) : MvPowerSeries ι A)
-    simp only [Subalgebra.coe_smul, MvPowerSeries.coeff_smul]
-    rfl
-
-theorem closed_zero_form_const (htf : ∀ (n : ℕ) (a : A), ((n : A) + 1) * a = 0 → a = 0)
-    {ω : Finset ι → RestrictedSeriesSubalgebra I ι} (hd : dRes ω = 0) {j : ι →₀ ℕ} (hj : j ≠ 0) :
-    MvPowerSeries.coeff j (ω ∅ : MvPowerSeries ι A) = 0 := by
-  have hdc : deRhamDifferential₂ (coeffs ω) = 0 := by
-    have := congrArg coeffs hd
-    rwa [coeffs_zero] at this
-  exact coeff_empty_eq_zero_of_dR_eq_zero htf hdc hj
 
 end ChangeOfWeight.NullFamilyForms
 

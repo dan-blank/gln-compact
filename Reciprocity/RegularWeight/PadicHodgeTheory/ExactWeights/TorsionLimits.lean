@@ -48,21 +48,7 @@ open UnitaryBaseChange UnitaryTraceFormula
 def RegAt (s : Prop) {p N : ℕ} [Fact p.Prime] (lo hi : ℤ) (k : Fld) (P : Ideal Zb) (r : Rep N (Ol p)) : Prop :=
   (s → PadicHodge.D.cris N p k P r) ∧ PadicHodge.sst N p k P r ∧ ∃ M : LocalLiftingRing.HodgeTateWeightFamily p, PadicHodge.D.dR N p k P r M ∧
     ∀ j, LocalLiftingRing.Induces j P → (M j).Nodup ∧ ∀ x ∈ M j, lo ≤ x ∧ x ≤ hi
-def BlkAt (s : Prop) {p N : ℕ} [Fact p.Prime] (lo hi : ℤ) (k : Fld) (P : Ideal Zb) (ρ : Rep N (Ol p)) : Prop :=
-  IsRep (Gal k) ρ ∧ ∃ (I : Type) (_ : Fintype I) (n : I → ℕ) (σ : ∀ i, Rep (n i) (Ol p)),
-    (∀ i, IsRep (Gal k) (σ i) ∧ RegAt s lo hi k P (σ i)) ∧ ∀ g ∈ Gal k, (ρ g).val.trace = ∑ i, (σ i g).val.trace
-def IsTraceLimit {p N : ℕ} [Fact p.Prime] (k : Fld) (r : Rep N (Ol p)) (Q : Rep N (Ol p) → Prop) : Prop :=
-  ∀ m : ℕ, ∃ (J : Type) (_ : Fintype J) (ρ : J → Rep N (Ol p)) (D : Set G), D ⊆ Gal k ∧ (Gal k : Set G) ⊆ closure D ∧
-    (∀ j, Q (ρ j)) ∧ ∀ R : MvPolynomial D (Ol p),
-      (∀ j, MvPolynomial.eval (fun g : D => (ρ j g).val.trace) R = 0) →
-      (p : Ol p) ^ m ∣ MvPolynomial.eval (fun g : D => (r g).val.trace) R
-def ConstituentsOfSemisimpleLimit (s : Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (N d : ℕ) (lo hi : ℤ) (k : Fld) [NumberField k] (P : Ideal Zb) (r : Rep N (Ol p))
-  (ρ : Rep d (Ol p)) (X : Matrix (Fin d) (Fin N) (Ql p)) (Y : Matrix (Fin N) (Fin d) (Ql p)),
-  lo ≤ hi → P.IsMaximal → (p : Zb) ∈ P → IsRep (Gal k) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) → IsTraceLimit k r (BlkAt s lo hi k P) →
-  IsRep (Gal k) ρ → Irr (Gal k) (gen ρ) → X * Y = 1 → (∀ g ∈ Gal k, X * (gen r g).val = (gen ρ g).val * X) → RegAt s lo hi k P ρ
 def SenSemistableImplication : Prop := ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.PeriodInvariants₂ p → SemistableCompatibility.T.PeriodFormalOperations p → SemistableCompatibility.T.SemistableIntegralPeriods p → SemistableCompatibility.T.SemistableUniformBound p → SemistableCompatibility.CrystallineLimits.SubLat p → SemistableCompatibility.CrystallineLimits.AdmissibleLatticeFiniteSum p → SenSt p
-def TorsionLimitImplication : Prop := FramedDeformation.CrystallineBox.AlgBox → SemistableCompatibility.CrystallineLimits.AlgBox → FramedDeformation.CrystallineBox.TQs → (∀ (p : ℕ) [Fact p.Prime], DistL p ∧ SenSt p) → ∀ s, ConstituentsOfSemisimpleLimit s
-def CrystallineTorsionLimitImplication : Prop := FramedDeformation.CrystallineBox.AlgBox → FramedDeformation.CrystallineBox.TQs → (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p ∧ DistL p ∧ SenCrystallineLattices p) → ConstituentsOfSemisimpleLimit True
 end glob
 end NonPolarizableAndCovers
 end
@@ -1274,11 +1260,6 @@ variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ]
 
 def twistRep (γ : Γ p) {n : ℕ} (T : Δ →* GL (Fin n) (Qp p)) : Δ →* Matrix (Fin n) (Fin n) ℂ_[p] :=
   (RingHom.mapMatrix (W.cI γ)).toMonoidHom.comp ((Units.coeHom _).comp T)
-
-theorem twistRep_apply (γ : Γ p) {n : ℕ} (T : Δ →* GL (Fin n) (Qp p)) (g : Δ) :
-    twistRep γ T g = (T g).val.map (W.cI γ) := rfl
-
-theorem twistedEmbedding_eq_algebraMap_inv (γ : Γ p) (x : Qp p) : W.cI γ x = algebraMap (Qp p) ℂ_[p] ((γ⁻¹ : Γ p) x) := rfl
 
 theorem actAlg_twist (γ : Γ p) {n : ℕ} (T : Δ →* GL (Fin n) (Qp p)) (z : MonoidAlgebra (PadicComplexIntegers₃ p) Δ) :
     actAlg (twistRep γ T) z = (z.coeff.mapRange complexIntegersInclusion (map_zero _)).sum

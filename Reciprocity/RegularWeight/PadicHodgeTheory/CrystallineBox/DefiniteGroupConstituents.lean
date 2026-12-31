@@ -173,10 +173,8 @@ variable (s : TwistedSpectralExpansion) (ga : _root_.Crystallinity.CrystallineOf
 include s ga
 theorem crystallineAnyWeight_holds : CrystallineAnyWeight := crystallineAnyWeight_of_semisimpleLimit (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) (UnitaryTraceFormula.SpectralExpansionConsequences.up s) (UnitaryTraceFormula.SpectralExpansionConsequences.down s) locc' (UnitaryTraceFormula.SpectralExpansionConsequences.galC s) galoisAlgebraicCharacter_holds _root_.Crystallinity.existsCharactersOfWeight_holds
   (_root_.Crystallinity.CrystallinityAssembly.evG s) _root_.Crystallinity.fsK _root_.Crystallinity.fsE ga mU2 eXC qF pLC conjugateSelfDualPolarisation_holds₃ _root_.Crystallinity.placeOfEmbeddingExists_holds crLimS
-theorem crystallineDefiniteGroup_holds : CrystallineDefiniteGroup := crystallineDefiniteGroupOf_holds (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) locc' (UnitaryTraceFormula.SpectralExpansionConsequences.up s) _root_.Crystallinity.fsE (UnitaryTraceFormula.SpectralExpansionConsequences.galW s) (crystallineAnyWeight_holds s ga) crLimS
 end DefiniteGroupConstituents
 theorem crystallineAnyWeight₂ : CrystallineAnyWeight := DefiniteGroupConstituents.crystallineAnyWeight_holds _root_.Crystallinity.spec _root_.Crystallinity.crystalline_of_supercuspidal_place
-theorem crystallineDefiniteGroup₂ : CrystallineDefiniteGroup := DefiniteGroupConstituents.crystallineDefiniteGroup_holds _root_.Crystallinity.spec _root_.Crystallinity.crystalline_of_supercuspidal_place
 end FramedDeformation.CrystallineBox
 end
 section

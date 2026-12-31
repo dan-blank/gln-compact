@@ -42,23 +42,6 @@ theorem pt_eq {y : Pt} {F : Fld} (hF : F = y.k) (fd : FiniteDimensional ℚ F) {
 theorem irr_of_inf {l n : ℕ} [Fact l.Prime] {F : Fld} {ρ : DworkFamily.St.Rep l n} (h : St.IrrInf F ρ) : St.Irr F ρ :=
   fun V hV => h V fun g hg _ v hv => hV g hg v hv
 
-theorem piecesAutomorphic_of_L4 (hDn : W0.LDown) (hRA : RegularAlgebraicPatching.TwistRegularAlgebraic) (hAt : SphericalLocalCompatibility.AttachedLatticeTwist) (k : RegularReciprocity.St.Kind) (h4 : St.FontaineMazurIrreducible k) :
-    PiecesAutomorphic k := by
-  intro l n _ ι y P hP σ μ hyP hn hN hNC hrep hss hreg hirr hpure
-  obtain ⟨_, hcm⟩ := hN
-  obtain ⟨φ, e, hc, hwt, hatt⟩ := h4 l n y.k ι μ (gen σ) hcm hn hreg (irr_of_inf hirr)
-  obtain ⟨π, hrk, hs, hi⟩ := hDn y.k n φ hcm hn hc
-  obtain ⟨fd, ⟨⟨N, Pi⟩, hN0, hUn⟩⟩ := π
-  change N = n at hrk
-  subst hrk
-  have hra := SphericalLocalCompatibility.regularAlgebraic_twAbs_half hN0 ι μ φ e Pi hRA (fun j => (hreg.reg j).1) hwt (fun j l h => hi j l h)
-  have hs' : ∀ (P : Ideal Zb) (hP : P.IsMaximal) (v : RamanujanSelberg.Pl y.k) a, v.asIdeal = P.under (𝓞 y.k) → RamanujanSelberg.Sat v φ a →
-      (Pi.loc (RegularAlgebraicPatching.placeUnderMaximalIdeal y.k P hP)).Sph ∧ AutomorphicTensorProduct.sat (Pi.loc (RegularAlgebraicPatching.placeUnderMaximalIdeal y.k P hP)) = a :=
-    fun P hP v a hv ha => RegularAlgebraicPatching.down_at hDn fd Pi hN0 hUn hs hP hv ha
-  have hiso : St.Iso y.k (gen σ) (gen σ) := ⟨1, fun g _ => by simp⟩
-  exact ⟨SphericalLocalCompatibility.normTwistedCuspForm Pi e, pt_eq rfl _ hP hyP, hra,
-    ⟨hAt l ι y.k N Pi e φ (gen σ) σ hN0 hs' hreg.unr hatt hrep hiso, hss⟩⟩
-
 def CentreU : Prop := ∀ (m : ℕ) (F : Fld) [NumberField F] (Pi : AutomorphicRepresentationsGL.Cusp F (Fin m)) (e : ℤ) (P : Ideal Zb) (hP : P.IsMaximal),
   0 < m → Pi.Unitary → ∀ a ∈ (SphericalLocalCompatibility.normTwistedCuspForm Pi e).normalizedTwistParameter P hP, |a.2 - ((e : ℝ) / 2 + (1 - (m : ℝ)) / 2)| < 1 / 2
 
@@ -239,17 +222,6 @@ theorem rkOne : RkOne := by
         rw [mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, mul_one]
     _ = 0 := by rw [h2, zero_mul]
 
-theorem fullOf_of_finite_extension_decomposition (hS : SumExp) (hD : CoreD) : RegularReciprocity.LocalGlobal₂.FullOf :=
-  fullOf_of_split PhiModuleTheory.N.l10 lawsLoc supTr RegularReciprocity.SphericalLocalCompatibility.regularAlgebraicParameterBound_holds genericImpliesUnlinked_holds resExp (coreS_of hS rkOne hD)
-
-theorem fullOf_of_globalCompatibilityInputs (hS : SumExp) (h : GlobalCompatibilityInputs) : RegularReciprocity.LocalGlobal₂.FullOf := fullOf_of_finite_extension_decomposition hS (decomposition_of_globalCompatibilityInputs h)
-
-theorem fullOf_of_coreS (hs : GlobalSplittingOfReciprocity) : RegularReciprocity.LocalGlobal₂.FullOf :=
-  fullOf_of_split PhiModuleTheory.N.l10 lawsLoc supTr RegularReciprocity.SphericalLocalCompatibility.regularAlgebraicParameterBound_holds genericImpliesUnlinked_holds resExp hs
-
-theorem fullOfK_of_core (hS : SumExp) (h : FullCompatibilityGlobalInputs) : RegularReciprocity.LocalGlobal₂.FullOfK :=
-  fullOfK_of PhiModuleTheory.N.l10 lawsLoc supTr RegularReciprocity.SphericalLocalCompatibility.regularAlgebraicParameterBound_holds genericImpliesUnlinked_holds resExp hS rkOne h
-
 theorem centreU : CentreU := by
   intro m F _ Pi e P hP hm hu a ha
   have hs := LocalHarmonicAnalysis.cuspidal_exponents_small LocalCoefficients.wlf (LocalCoefficients.Det.locP LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal) LocalHarmonicAnalysis.locAll.1 ((SphericalLocalCompatibility.normTwistedCuspForm Pi e).pt P hP) m Pi hm hu
@@ -299,14 +271,6 @@ end RegularReciprocity.FullCompatibilityAwayFromP
 end
 
 theorem RegularReciprocity.LocalGlobal₂.fullUp : RegularReciprocity.LocalGlobal₂.FullUp := RegularReciprocity.FullCompatibilityAwayFromP.fullUp_of RegularReciprocity.FullCompatibilityAwayFromP.attachedSemisimpleRegularGeometric_holds
-
-theorem RegularReciprocity.FullCompatibilityAwayFromP.fullOf_of_cliffordDecomposition (hS : RegularReciprocity.FullCompatibilityAwayFromP.SumExp)
-    (hD : ∀ k, St.GaloisRepExistsAlmostEverywhere → St.FontaineMazurIrreducible k → RegularReciprocity.LocalGlobal₂.LocalGlobalSemisimple₂ → RegularReciprocity.LocalGlobal₂.GnC k → RegularReciprocity.FullCompatibilityAwayFromP.CliffordDecompositionOverCM k) : RegularReciprocity.LocalGlobal₂.FullOf :=
-  RegularReciprocity.FullCompatibilityAwayFromP.fullOf_of_K (RegularReciprocity.FullCompatibilityAwayFromP.fullOfK_of_cliffordDecomposition hS hD) RegularReciprocity.LocalGlobal₂.fullUp
-
-theorem RegularReciprocity.FullCompatibilityAwayFromP.fullOf_of_prim (hP : RegularReciprocity.FullCompatibilityAwayFromP.PrimSum)
-    (hD : ∀ k, St.GaloisRepExistsAlmostEverywhere → St.FontaineMazurIrreducible k → RegularReciprocity.LocalGlobal₂.LocalGlobalSemisimple₂ → RegularReciprocity.LocalGlobal₂.GnC k → RegularReciprocity.FullCompatibilityAwayFromP.CliffordDecompositionOverCM k) : RegularReciprocity.LocalGlobal₂.FullOf :=
-  RegularReciprocity.FullCompatibilityAwayFromP.fullOf_of_cliffordDecomposition (RegularReciprocity.FullCompatibilityAwayFromP.sumExp_of hP) hD
 
 theorem RegularReciprocity.LocalGlobal₂.levOfK : RegularReciprocity.LocalGlobal₂.LevOfK := RegularReciprocity.FullCompatibilityAwayFromP.levOfK_of RegularReciprocity.hodge.iso RegularReciprocity.SphericalLocalCompatibility.sphUnr RegularReciprocity.SphericalLocalCompatibility.unrFr
   RegularReciprocity.SphericalLocalCompatibility.satPar RegularReciprocity.SphericalLocalCompatibility.parTShift RegularReciprocity.RegularAlgebraicPatching.twAbsL RegularReciprocity.RegularAlgebraicPatching.twistRegularAlgebraic_holds RegularReciprocity.w0_down RegularReciprocity.w0_up RegularReciprocity.SphericalLocalCompatibility.latSt

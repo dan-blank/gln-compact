@@ -21,8 +21,6 @@ theorem cell_of_notMem (h : x.u ∉ I) : cell I κ x = 0 := indicator_of_notMem 
 
 theorem cell_of_ne (h : x.sheet ≠ κ) : cell I κ x = 0 := indicator_of_notMem (fun h' => h h'.2) _
 
-theorem cell_nonneg (I : Set ℝ) (κ : K) : 0 ≤ cell I κ := indicator_nonneg fun _ _ => zero_le_one
-
 theorem cell_eq_sheetIndicator₂ (I : Set ℝ) (κ : K) : cell I κ = Fibres.sheetIndicator₂ κ (I.indicator 1) := by
   ext x
   by_cases h : x.u ∈ I <;> by_cases h' : x.sheet = κ <;> simp [cell, Fibres.sheetIndicator₂, h, h']
@@ -68,11 +66,6 @@ variable {y y' : RealFiltration W.Sub}
 theorem condition_mono (le : y ≤ y') : condition t S D y ≤ condition t S D y' :=
   obeying_mono t (fun _ _ => le_rfl) le
 
-@[simp] theorem condition_inf_zero : condition t S D (y ⊓ const 0) = condition t S D y := obeying_inf_zero ..
-
-theorem condition_smul {c : ℝ≥0} (hc : c ≠ 0) : condition t S D (c • y) = condition t S ((c : ℝ) • D) y := by
-  simp only [condition, obeying_smul t hc, mul_smul]
-
 theorem left_le_condition (ha : 0 ≤ a) (ge : const (-a) ≤ y) : t.left (S (a • D)) ≤ condition t S D y :=
   left_le_obeying t (fun s => S (s • D)) ha ge
 
@@ -84,12 +77,6 @@ theorem sections_le (κ : K) : sections t S I y ≤ condition t S (cell I κ) (y
 
 theorem sections_mono (le : ∀ κ, y κ ≤ y' κ) : sections t S I y ≤ sections t S I y' :=
   Finset.inf_mono_fun fun κ _ => condition_mono t (le κ)
-
-@[simp] theorem sections_inf_zero : (sections t S I fun κ => y κ ⊓ const 0) = sections t S I y := by
-  simp only [sections, condition_inf_zero]
-
-theorem sections_comap {W' : Bundle Λ} (f : Embedding W' W) (y : K → RealFiltration W'.Sub) :
-    sections (t.comap (.refl E) f) S I y = sections t S I fun κ => f.filt (y κ) := rfl
 
 theorem map_sections {W' B' : Bundle Λ} {t' : Tensor E W' B'} {e : Embedding B B'} {f : Embedding W W'}
     (left : ∀ X, e.sub (t.left X) = t'.left X) (right : ∀ Y, e.sub (t.right Y) = t'.right (f.sub Y)) :
@@ -160,62 +147,24 @@ include hD
 theorem condition_le (hs : 0 ≤ s) : condition t S D y ≤ t.left (S (s • D)) ⊔ t.right (y.step (-s)) :=
   obeying_le t (antitoneOn_orders h hD) hs y
 
-theorem condition_le_left (ha : 0 ≤ a) (le : y ≤ const (-a)) : condition t S D y ≤ t.left (S (a • D)) :=
-  obeying_le_left t (antitoneOn_orders h hD) ha le
-
 theorem condition_const (ha : 0 ≤ a) : condition t S D (const (-a)) = t.left (S (a • D)) :=
   obeying_const t (antitoneOn_orders h hD) ha
-
-theorem condition_anti (hD' : IsDivisor D') (le : D ≤ D') : condition t S D' y ≤ condition t S D y :=
-  obeying_mono t (fun _ hs => h.anti (hD.smul hs) (hD'.smul hs) (smul_le_smul_of_nonneg_left le hs)) le_rfl
 
 theorem left_inf_condition (hL : IsDivisor L) (apart : ∀ x, L x = 0 ∨ D x = 0) :
     t.left (S L) ⊓ condition t S D y = obeying t (fun s => S (L + s • D)) y :=
   (left_inf_obeying t (antitoneOn_orders h hD) ..).trans <| obeying_congr t (fun s hs =>
     (h.map_add hL (hD.smul hs) fun x => (apart x).imp_right fun e => by simp [e]).symm) y
 
-theorem condition_divisor_sup (hD' : IsDivisor D') :
-    condition t S (D ⊔ D') y = condition t S D y ⊓ condition t S D' y := by
-  refine (obeying_congr t (fun s hs => ?_) y).trans
-    (obeying_inf_obeying t (antitoneOn_orders h hD) (antitoneOn_orders h hD') y).symm
-  rw [← h.map_sup (hD.smul hs) (hD'.smul hs)]
-  exact congrArg S (funext fun x => mul_max_of_nonneg _ _ hs)
-
 variable (ha : 0 ≤ a) (adm : Admissible d (a • D)) (hy : y ∈ Icc (const (-a)) (const 0))
   (hy' : y' ∈ Icc (const (-a)) (const 0))
 include ha
 
-theorem relVal_condition_le [IsSpace W] (hD' : IsDivisor D') (ge : const (-a) ≤ y) :
-    d * relVal (condition t S D y) (condition t S D' y) ≤ a * ∫ x, max (D' x - D x) 0 := by
-  rw [← le_div_iff₀' h.pos]
-  refine (relVal_obeying_le t (c := (a * ∫ x, max (D' x - D x) 0) / d) (antitoneOn_orders h hD)
-    (antitoneOn_orders h hD') ha ge fun s hs => ?_).trans_eq (by rw [IsSpace.dim_eq, one_mul])
-  rw [le_div_iff₀' h.pos]
-  refine (h.relVal_le (hD.smul hs.1) (hD'.smul hs.1)).trans (le_trans (le_of_eq ?_)
-    (mul_le_mul_of_nonneg_right hs.2 (integral_nonneg fun _ => le_max_right ..)))
-  simp [← integral_const_mul, mul_max_of_nonneg _ _ hs.1, mul_sub]
-
 include adm hy
-
-theorem le_condition_iff :
-    X ≤ condition t S D y ↔ ∀ s ∈ Ioc 0 a, X ≤ t.left (S (s • D)) ⊔ t.right (y.step (-s)) :=
-  ⟨fun le _ hs => le.trans (condition_le t h hD hs.1.le),
-    (isRuler_orders h hD ha adm).le_obeying_of_forall t hy (by simp [h.map_zero])⟩
-
-theorem val_condition [IsSpace W] : d * val (condition t S D y) = d + deg D * y.mean := by
-  have hd := h.pos
-  rw [condition, (isRuler_orders h hD ha adm).val_obeying t hy, zero_smul, h.map_zero,
-    show val (⊤ : E.Sub) = 1 from h.dim_eq, IsSpace.dim_eq]
-  field_simp
 
 include hy'
 
 theorem condition_inf : condition t S D (y ⊓ y') = condition t S D y ⊓ condition t S D y' :=
   (isRuler_orders h hD ha adm).obeying_inf t hy hy'
-
-theorem relVal_condition : d * relVal (condition t S D y) (condition t S D y') = deg D * relVal y y' := by
-  rw [condition, condition, (isRuler_orders h hD ha adm).relVal_obeying t hy hy', ← mul_assoc,
-    mul_div_cancel₀ _ h.pos.ne']
 
 theorem lengthMod_condition (hδ : 0 ≤ δ) : d * lengthMod δ (condition t S D y) (condition t S D y') =
     deg D * ∫ b, lengthMod δ (y.step b) (y'.step b) := by
@@ -254,16 +203,6 @@ theorem base_Ico_eq (ha : 0 ≤ a) (u v : ℝ) :
 
 variable [Fintype K] {y y' : K → RealFiltration W.Sub}
 
-theorem sections_split (uv : u ≤ v) (vw : v ≤ w) :
-    sections t S (Ico u w) y = sections t S (Ico u v) y ⊓ sections t S (Ico v w) y := by
-  have (κ : K) : cell (Ico u w) κ = cell (Ico u v) κ ⊔ cell (Ico v w) κ := by
-    classical
-    ext x
-    simp only [cell, Pi.sup_apply, indicator_apply, mem_setOf_eq, mem_Ico, Pi.one_apply]
-    grind
-  simp only [sections, this, condition_divisor_sup t h (cell_isDivisor ..) (cell_isDivisor ..)]
-  exact Finset.inf_inf
-
 variable (ha : 0 ≤ a)
 include ha
 
@@ -277,10 +216,6 @@ theorem sections_scalar (u v : ℝ) :
 theorem left_le_sections (ge : ∀ κ, const (-a) ≤ y κ) :
     t.left (S (base (a • Weil.block u v))) ≤ sections t S (Ico u v) y :=
   (sections_scalar t h ha u v).ge.trans (sections_mono t ge)
-
-theorem sections_le_left (le : ∀ κ, y κ ≤ const (-a)) :
-    sections t S (Ico u v) y ≤ t.left (S (base (a • Weil.block u v))) :=
-  (sections_mono t le).trans (sections_scalar t h ha u v).le
 
 variable (uv : u ≤ v) (hy : ∀ κ, y κ ∈ Icc (const (-a)) (const 0)) (hy' : ∀ κ, y' κ ∈ Icc (const (-a)) (const 0))
 include uv hy
@@ -317,18 +252,5 @@ theorem val_sections [IsSpace W] : d * val (sections t S (Ico u v) y) = d + (v -
     val_left_inf_sections t h ha uv hy .zero (admissible_zero (sub_pos.2 room)) fun _ _ => rfl
 
 include hy'
-
-theorem sections_inf :
-    (sections t S (Ico u v) fun κ => y κ ⊓ y' κ) = sections t S (Ico u v) y ⊓ sections t S (Ico u v) y' :=
-  (Finset.inf_congr rfl fun κ _ =>
-    condition_inf t h (cell_isDivisor u v κ) ha (admissible_cell ha uv room κ) (hy κ) (hy' κ)).trans Finset.inf_inf
-
-theorem relVal_sections [IsSpace W] :
-    d * relVal (sections t S (Ico u v) y) (sections t S (Ico u v) y') = (v - u) * 𝔼 κ, relVal (y κ) (y' κ) := by
-  simp only [relVal, val_eq_mean, Finset.expect_sub_distrib]
-  rw [← sections_inf t h ha uv hy hy' room, mul_sub, val_sections t h ha uv hy room,
-    val_sections t h ha uv (y := fun κ => y κ ⊓ y' κ)
-      (fun κ => ⟨le_inf (hy κ).1 (hy' κ).1, inf_le_of_left_le (hy κ).2⟩) room]
-  ring
 
 end FontaineMazurTheory.DeRham

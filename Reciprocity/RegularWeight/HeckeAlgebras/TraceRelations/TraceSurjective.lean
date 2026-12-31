@@ -405,8 +405,6 @@ theorem trDn_holds (hIn : TrIn) (hK : TrKer) (hW : TraceRelations.WeylOperatorsC
   intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y hY x₂ x hv hx
   exact TraceRelationDescent.dn (fun x₂ => hIn L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y hY x₂) (hK L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y hY)
     (hW L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y hY) x₂ x hv hx
-theorem trDn_of (hIn : TrIn) (hQ : TraceRelations.TrGenQ) (hC : TraceRelations.TrGenC) (hW : TraceRelations.WeylOperatorsCommuteTrace) : TrDn :=
-  trDn_holds hIn (trKer_holds hIn hQ hC) hW
 end TraceRepresentativeProperties
 end Classicality
 end
@@ -477,13 +475,6 @@ def IwahoriTraceKernelSpan : Prop := ForallGLData fun L _ _ m l q h _ U Λ 𝒬 
   ∀ n X Y, IsRepI Λ₂ m n Y → ∀ x₂, TracePreservingOperators.Rel hD Pk Pk₂ n X Y 0 x₂ →
     x₂ ∈ (Ideal.span (Set.range fun z : PlaceRankIndex q m => ((𝒬₂.δ J n (Fin.natAdd q z.1, z.2) : (𝒬₂.R J n)ˣ) : 𝒬₂.R J n) - 1) • ⊤ :
       Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V)
-def RelationsCommuteWithIwahoriTrace : Prop := ForallGLData fun L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp => ∀ (Λ₂ : AuxiliaryLocalData L l (q + q) U)
-  (𝒬₂ : GlobalLevelData Λ₂ m (GLa L m)) ix₂ (c₂ : ℕ → PlaceRankIndex (q + q) m → Fin h → LaurentRingAtQ O (q + q) m) (Pk₂ : CochainPackage 𝒬₂ J (GLq L m) (AdelicGLBiSet L m) η c₂) (hD : IsDbl Λ Λ₂),
-  GeneralLinearGlobalData 𝒬₂ Jl ix₂ → (∀ n, Λ.κ n = 0 ∨ (l : A) ^ n ∈ J ^ Λ.κ n) → (∀ n j, ∃ i, ix n i = ix₂ n j) →
-  (∀ n i, (∀ k ≤ m, 0 < k → ∃ j, ix n j = (cP (Λ.w n i), k, true)) ∧ ∃ j, ix n j = (cP (Λ.w n i), m, false)) →
-  (∀ n i b a, c₂ n (Fin.castAdd q i, b) a = extendLaurent (c n (i, b) a) ∧ c₂ n (Fin.natAdd q i, b) a = 0) →
-  ∀ n (z : PlaceRankIndex q m), PreservesIwahoriTraceRelation hD Pk Pk₂ n ((𝒬.δ J n z : 𝒬.R J n) - 1 - 𝒬.P J η c n z)
-    ((𝒬₂.δ J n (Fin.castAdd q z.1, z.2) : 𝒬₂.R J n) - 1 - 𝒬₂.P J η c₂ n (Fin.castAdd q z.1, z.2))
 end IwahoriTrace
 end Classicality
 end

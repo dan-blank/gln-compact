@@ -166,9 +166,7 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 def BigAutomorphicHodgeTateRegular : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (R : Rep n (Ol p))
   (π : Cusp K (Fin n)), 1 < n → Fd K → Aut K ι (AutomorphyLifting.E.hf n) μ R π → IsSphericalOverP p π → IsSymmetricallyPolarised K (AutomorphyLifting.E.hf n) R → RegularElementsSpan₂ K R R →
   (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → IsPotentiallyGenericAt K P R) → ∃ ν, IsPotCrystallineWithWeights K ν R ∧ DworkFamily.IsRegularHodgeTate n ν
-def CrystallineLiftingImplication : Prop := SharedTransferHypotheses → FramedDeformation.T.PolarisedLiftingPotCrystalline → AutomorphyLiftingStatement₂ potCrystallineLocalTheory True False
 def RegAd : Prop := SharedTransferHypotheses → LatticesWithEqualReductions True → CrystallineOverP₂ → FramedDeformation.T.PolarisedLiftingPotCrystalline → BigAutomorphicHodgeTateRegular
-def CrystallineOverPOfAnyWeight : Prop := FramedDeformation.CrystallineBox.CrystallineAnyWeight → CrystallineOverP₂
 end DeRhamReciprocity
 end
 end
@@ -210,8 +208,6 @@ noncomputable section
 namespace DeRhamReciprocity.F.FormConversionRank
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 variable {n : ℕ} {K : Fld} [NumberField K]
-
-theorem rk_ofUnitaryCuspForm (π : Cusp K (Fin n)) (hn : 0 < n) (u : π.Unitary) : RegularReciprocity.W0.rk (RegularReciprocity.ofUnitaryCuspForm π hn u) = n := rfl
 
 theorem ofUnitaryCuspForm_surj (s : RegularReciprocity.W0.C K) (h : RegularReciprocity.W0.rk s = n) :
     ∃ (π : Cusp K (Fin n)) (hn : 0 < n) (u : π.Unitary), s = RegularReciprocity.ofUnitaryCuspForm π hn u := by

@@ -518,7 +518,6 @@ theorem hasDerivAt_contractionPairing (hc : IsSmoothForm S c) (hc' : IsSmoothFor
   have h4 := hasDerivAt_fibrePairing (hc_of hc (S.Y i) x) h3
   simp only [S.toLG.ex_zero, mul_one, Prod.mk.eta] at h4
   exact h4
-theorem formInnerProduct_eq_integral (c c' : Frm G Gf ι δ) : formInnerProduct g c c' = ∫ x in g.D, pr (c (g.e x)) (c' (g.e x)) ∂g.μ := rfl
 variable (g)
 theorem ibp (ho : OpenLev L) (hc : Form w (latticeImage g) L c) (hc' : Form w (latticeImage g) L c')
     (hs : HasCompactSupportModLattice (latticeImage g) c ∨ HasCompactSupportModLattice (latticeImage g) c') : formInnerProduct g (dExt w c) c' = formInnerProduct g c (dCod w c') := by

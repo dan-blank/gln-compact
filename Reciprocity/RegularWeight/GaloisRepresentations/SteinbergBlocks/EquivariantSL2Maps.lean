@@ -368,11 +368,6 @@ def adjointLocalRep (ρ : LRep p 2) : LRep p (2 * 2) := fun γ => Matrix.nonsing
 
 theorem adjointLocalRep_val (ρ : LRep p 2) (γ : Γ p) : (adjointLocalRep ρ γ).val = AdjointKroneckerConj.kroneckerAdjoint (ρ γ) := rfl
 
-theorem adjointLocalRep_val_eq_reindex_kronecker (ρ : LRep p 2) (γ : Γ p) :
-    (adjointLocalRep ρ γ).val = Matrix.reindex finProdFinEquiv finProdFinEquiv ((ρ γ).val ⊗ₖ (rankTwoDualRep ρ γ).val) := rfl
-
-theorem adjointLocalRep_val_eq_kronecker_dualL (ρ : LRep p 2) (γ : Γ p) : (adjointLocalRep ρ γ).val = reindexedKronecker₂ (ρ γ).val (rankTwoDualRep ρ γ).val := rfl
-
 theorem ht_ad (hLL : PadicHodge.T.HodgeTateDeRhamProperties p) {H : Subgroup (Γ p)} {ρ : LRep p 2} (hd : DeR H ρ) {a b : ℤ}
     (hh : HasHT H ρ 1 {a, b}) : IsHodgeTateLocal H (adjointLocalRep ρ) ∧
       HasHT H (adjointLocalRep ρ) 1 (({a, b} : Multiset ℤ).bind fun x => (({a, b} : Multiset ℤ).map fun y => -y).map (x + ·)) := by

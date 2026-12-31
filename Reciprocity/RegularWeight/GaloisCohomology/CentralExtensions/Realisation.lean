@@ -369,9 +369,6 @@ noncomputable section
 namespace FramedDeformation.WeakSolutionStatements
 open FramedDeformation.LinearPaths
 
-theorem embConjP_holds : EmbConjP := fun K φ φ' c c' hc hc' hK =>
-  FramedDeformation.EmbeddingConjugacy.embConj K φ φ' c c' hc hc' hK
-
 theorem signFixP_holds : SignFixP := by
   intro hS K Γ' _ z ψ 𝓘' hK hz hzc hψ hI hc
   exact FramedDeformation.SignFixing.signFix hS K Γ' z ψ 𝓘' hK hz hzc hψ hI hc

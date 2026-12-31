@@ -308,18 +308,6 @@ variable [Rank] {l : ℕ} [Fact l.Prime] {E E' : Cf l} {L : Fld} [NumberField L]
   {X : GLmLevelInput l E L Λ 𝒬} {X' : GLmLevelInput l E' L Λ 𝒬'} {ix ix' eV eE}
 theorem place_eq_base_iff (hR : IsLevelInputExtension X X' ix ix' eV eE) (e : X'.Lc.Emb) : X.Lc.pl (eE e) = X.v₀ ↔ X'.Lc.pl e = X'.v₀ := by
   rw [hR.pl, ← hR.v0, eV.injective.eq_iff]
-theorem embeddingMatch_transport (hR : IsLevelInputExtension X X' ix ix' eV eE) {j em T} (hM : PlaceEmbeddingRepresentatives X'.κ X'.v₀ j em T) :
-    PlaceEmbeddingRepresentatives X.κ X.v₀ j (fun δ => eE (em δ)) T where
-  pl δ := (place_eq_base_iff hR _).2 (hM.pl δ)
-  val δ x := by
-    rw [← hR.emb]
-    exact hM.val δ x
-  bij := by
-    refine ⟨fun δ hδ => (place_eq_base_iff hR _).2 (hM.bij.mapsTo hδ), fun a ha b hb hab => hM.bij.injOn ha hb (eE.injective hab), ?_⟩
-    intro e he
-    obtain ⟨δ, hδ, hδe⟩ := hM.bij.surjOn (show eE.symm e ∈ {e | X'.Lc.pl e = X'.v₀} from
-      (place_eq_base_iff hR _).1 (by rw [Equiv.apply_symm_apply]; exact he))
-    exact ⟨δ, hδ, by simp only [hδe, Equiv.apply_symm_apply]⟩
 theorem embeddingMatch_transport_symm (hR : IsLevelInputExtension X X' ix ix' eV eE) {j em T} (hM : PlaceEmbeddingRepresentatives X.κ X.v₀ j em T) :
     PlaceEmbeddingRepresentatives X'.κ X'.v₀ j (fun δ => eE.symm (em δ)) T where
   pl δ := (place_eq_base_iff hR _).1 (by rw [Equiv.apply_symm_apply]; exact hM.pl δ)

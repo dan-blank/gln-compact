@@ -292,7 +292,6 @@ theorem kills_inj {I : Ideal T} (f : A →ₗ[T] B) (hf : Function.Injective f) 
 theorem kills_surj {I : Ideal T} (f : A →ₗ[T] B) (hf : Function.Surjective f) (hA : Kills I A) : Kills I B :=
   fun t ht y => by obtain ⟨x, rfl⟩ := hf y; rw [← map_smul, hA t ht, map_zero]
 theorem kills_mono {I J : Ideal T} (h : I ≤ J) (hB : Kills J B) : Kills I B := fun t ht => hB t (h ht)
-theorem kills_sub [Subsingleton B] (I : Ideal T) : Kills I B := fun _ _ _ => Subsingleton.elim _ _
 end kil
 section rest
 variable {E Γ V : Type} [Field E] [Group Γ] [AddCommGroup V] [Module E V]
@@ -304,8 +303,6 @@ def stabiliserSubrepresentation (σ : Representation E Γ V) (W : Submodule E V)
   toFun γ := (σ γ.1).restrict fun v hv => (stab_mem γ.2 rfl v).2 hv
   map_one' := by ext; simp
   map_mul' a b := by ext; simp
-theorem stabiliserSubrepresentation_apply (σ : Representation E Γ V) (W : Submodule E V) (γ : subspaceFamilyStabilizer σ {W}) (v : W) :
-    ((stabiliserSubrepresentation σ W γ v : W) : V) = σ γ.1 v := rfl
 def submoduleLinesInclusion (σ : Representation E Γ V) (W : Submodule E V) : RepresentationLines (stabiliserSubrepresentation σ W) → RepresentationLines σ :=
   Projectivization.map W.subtype W.injective_subtype
 theorem submoduleLinesInclusion_injective (σ : Representation E Γ V) (W : Submodule E V) : Function.Injective (submoduleLinesInclusion σ W) :=
@@ -643,8 +640,6 @@ def powQuotientRepresentation (ρ : Representation Λ Γ N) (p : Λ) (k : ℕ) :
   toFun γ := (pk p k N).mapQ (pk p k N) (ρ γ) (pk_le_comap p k _)
   map_one' := by ext v; simp
   map_mul' x y := by ext v; simp
-theorem powQuotientRepresentation_mk (ρ : Representation Λ Γ N) (p : Λ) (k : ℕ) (γ : Γ) (v : N) :
-    powQuotientRepresentation ρ p k γ (Submodule.Quotient.mk v) = Submodule.Quotient.mk (ρ γ v) := rfl
 theorem pow_inj {p : Λ} (hp : ∀ v : N, p • v = 0 → v = 0) (k : ℕ) (v : N) (h : p ^ k • v = 0) : v = 0 := by
   induction k generalizing v with
   | zero => simpa using h
@@ -659,7 +654,6 @@ theorem triv_val {a : (Level.triv Λ K).Act T} (F : ArithmeticGroupCohomology.Fn
     F.val (g * k') = F.val g := by
   have := F.2 k' g
   rwa [chi_one, one_smul] at this
-theorem sc_apply (M : Rep T Γ) (r : T) (v : M.V) : (r • 𝟙 M).hom v = r • v := rfl
 def primePowerCoefficientShortComplex (a : (Level.triv Λ K).Act T) (ρ : Representation Λ Γ N) (ι : Γ →* 𝒢) (p : Λ) (k : ℕ) : ShortComplex (Rep T Γ) :=
   ShortComplex.mk (algebraMap Λ T (p ^ k) • 𝟙 (coefficientModule a ρ ι)) (fnHom a ι ρ (powQuotientRepresentation ρ p k) (pk p k N).mkQ fun γ v => rfl) (by
     apply Rep.hom_ext
@@ -668,8 +662,6 @@ def primePowerCoefficientShortComplex (a : (Level.triv Λ K).Act T) (ρ : Repres
     show (pk p k N).mkQ ((algebraMap Λ T (p ^ k) • F).val x) = 0
     rw [smul_val, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact mem_powSmul_iff.2 ⟨_, rfl⟩)
-theorem ses_f_eq_pow_smul_id (a : (Level.triv Λ K).Act T) (ρ : Representation Λ Γ N) (ι : Γ →* 𝒢) (p : Λ) (k : ℕ) :
-    (primePowerCoefficientShortComplex a ρ ι p k).f = algebraMap Λ T (p ^ k) • 𝟙 (coefficientModule a ρ ι) := rfl
 theorem primePowerCoefficientShortComplex_shortExact (a : (Level.triv Λ K).Act T) (ρ : Representation Λ Γ N) (ι : Γ →* 𝒢) (p : Λ) (k : ℕ)
     (hp : ∀ v : N, p • v = 0 → v = 0) : (primePowerCoefficientShortComplex a ρ ι p k).ShortExact := by
   refine shortExact_of _ (fun (F F' : ArithmeticGroupCohomology.Fn a N) h => ArithmeticGroupCohomology.Fn.ext (a := a) (N := N) fun x => ?_)

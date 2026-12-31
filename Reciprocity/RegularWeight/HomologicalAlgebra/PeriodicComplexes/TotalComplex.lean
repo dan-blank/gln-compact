@@ -182,7 +182,6 @@ theorem mem_ids_insert (l : ι) (A : Set ι) (y : F) :
     rw [Set.image_insert_eq, Ideal.span_insert, Submodule.sup_smul]
     rw [add_comm]
     exact Submodule.add_mem_sup (Submodule.smul_mem_smul (Ideal.mem_span_singleton_self _) Submodule.mem_top) hz
-theorem smul_ids (c : S) {A : Set ι} {y : F} (h : y ∈ Ids w F A) : c • y ∈ Ids w F A := Submodule.smul_mem _ c h
 theorem per {l : ι} (h : Tate w M F ∅ l) (r : ℕ) (v : F) (hv : opS (w l) M (r + 1) • v = 0) :
     ∃ u, v = opS (w l) M r • u := by
   rw [Tate, ids_empty] at h
@@ -799,8 +798,6 @@ def Nbar (hy : ∀ l (v : N), (y l * (1 + Pp l)) • v = v) (hord : ∀ l (v : N
   Submodule.liftQ _ (LinearMap.lsmul R N (NormProductOfList (twistedVariable δ y) Mo (TT ι))) (fun v hv => by
     rw [elimI_eq_elimS_univ, ← ids_eq δ Pp y hy] at hv
     exact totalNorm_smul_eq_zero_of_mem δ y Mo hord v hv)
-theorem Nbar_mk (hy : ∀ l (v : N), (y l * (1 + Pp l)) • v = v) (hord : ∀ l (v : N), twistedVariable δ y l ^ Mo • v = v) (v : N) :
-    Nbar δ Pp y Mo hy hord (Submodule.Quotient.mk v) = NormProductOfList (twistedVariable δ y) Mo (TT ι) • v := rfl
 end PeriodicNormQuotient
 end AutomorphicCohomology
 end
@@ -1214,13 +1211,9 @@ def fnLin (a : L.Act T) (φ : N →ₗ[S] N') : ArithmeticGroupCohomology.Fn a N
   map_smul' t F := ArithmeticGroupCohomology.Fn.ext fun g => by
     show φ (ArithmeticGroupCohomology.transl N (a.op t) F.val g) = ArithmeticGroupCohomology.transl N' (a.op t) (fun y => φ (F.val y)) g
     exact (transl_comp φ (a.op t) F.val g).symm
-theorem fnLin_val (a : L.Act T) (φ : N →ₗ[S] N') (F : ArithmeticGroupCohomology.Fn a N) (x : 𝒢) : (fnLin a φ F).val x = φ (F.val x) := rfl
 def fnHom (a : L.Act T) (ι : Γ →* 𝒢) (ρ : Representation S Γ N) (ρ' : Representation S Γ N') (φ : N →ₗ[S] N')
     (hφ : ∀ γ x, φ (ρ γ x) = ρ' γ (φ x)) : coefficientModule a ρ ι ⟶ coefficientModule a ρ' ι :=
   Rep.ofHom { toLinearMap := fnLin a φ, isIntertwining' := fun γ => LinearMap.ext fun F => ArithmeticGroupCohomology.Fn.ext fun g => hφ γ _ }
-theorem fnHom_val (a : L.Act T) (ι : Γ →* 𝒢) (ρ : Representation S Γ N) (ρ' : Representation S Γ N') (φ : N →ₗ[S] N')
-    (hφ : ∀ γ x, φ (ρ γ x) = ρ' γ (φ x)) (F : (coefficientModule a ρ ι).V) (x : 𝒢) :
-    ArithmeticGroupCohomology.Fn.val (a := a) (N := N') ((fnHom a ι ρ ρ' φ hφ).hom F) x = φ (ArithmeticGroupCohomology.Fn.val (a := a) (N := N) F x) := rfl
 end fn
 section sq
 variable {T T₂ T' T₄ Γ Γ' : Type} [CommRing T] [CommRing T₂] [CommRing T'] [CommRing T₄] [Group Γ] [Group Γ']

@@ -295,18 +295,11 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem clPerM : ClPer p := PhiModuleTheory.Y.clPerMain p
 theorem perClM : PerCl p := perCl p (clPerM p)
-theorem perOpM : PerOp p := perOp p (clPerM p)
 theorem cntP_holds : AdicFamilyPadicContinuity p := cntP p (PhiModuleTheory.X.tateS p) (PhiModuleTheory.X.untAll p)
 theorem periodIdealVanishing_holds : PeriodIdealVanishing p := xK1 p
-theorem periodOrderBoundNearDiagonal_holds : PeriodOrderBoundNearDiagonal p := xK3 p (perOpM p) (cntP_holds p)
 theorem periodLimit_holds : PerLimE p := perLimE p (perClM p)
 theorem w2m_holds : W2m p := w2m p
-theorem wCrisM : RefinedCrystallinePoint p := wCris_of p (perTr p) (phiF p) (ordP p) compound_laws
-theorem wCrisK_holds : WCrisK p := wCrisK_of p (wCrisM p)
 theorem wCrisK1_holds : WCrisK1 p := wCrisK1_of p (perTr p) (phiF p) (ordP p)
-theorem completeLocalExpLog_holds : CompleteLocalExpLog p := adic_exponential p
-theorem etaFamM : EtaFam p := etaFam p (completeLocalExpLog_holds p)
-theorem etaCM : CrystallineCharOneEmbedding p := crystallineCharOneEmbedding_of_deRhamLaws p (PhiModuleTheory.T.deRhamBasis_laws p)
 theorem cycF_holds₂ : CyclotomicCrystallineFrobenius₂ p := cyclotomicCrystallineFrobenius_holds p
 theorem h1g_holds : H1g p := PhiModuleTheory.X.deRham_classes_adjoint_bound p
 theorem h1t_holds : H1t p := PhiModuleTheory.Y.h1t p
@@ -320,8 +313,6 @@ theorem tangentV_holds : TangentVaryingEmbedding p := tanV p (h1t_holds p)
 theorem tangentK_holds : LocalTangentBound p := tanK p (tangentV_holds p) (tangentU_holds p) (tangentF_holds p) (h1g_holds p)
 theorem diagonalTangentBound_holds : DiagonalTangentBound p := xK2 p (perClM p) (tangentK_holds p) (cntP_holds p) (clAeM p)
 theorem stepLocM : StepLoc p := stepLoc p (diagonalTangentBound_holds p) (periodIdealVanishing_holds p)
-theorem perLimM : PerLim p := perLim p (perClM p)
-
 end PeriodModule
 end
 section

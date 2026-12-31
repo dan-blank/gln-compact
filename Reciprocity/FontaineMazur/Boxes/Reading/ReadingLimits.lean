@@ -36,13 +36,6 @@ variable (B) in
 theorem Base.exists_digits (n : ℕ) : ∃ g : B.Torus → B.Digits n, ∀ x, B.read n .id (g x) = B.round n x :=
   Classical.axiomOfChoice fun x => B.exists_read_eq surjective_id (B.smul_round n x)
 
-theorem FillsGiven.isIndependent_shift (h : FillsGiven t ξ Z) (hZ : IsUniform Z) (δ : D → B.Torus) :
-    IsIndependent (fun x : Ω × D => (B.round t (ξ x.1 + δ x.2), x.2)) fun x => Z x.1 := by
-  have given : FillsGiven t (fun x : Ω × D => ξ x.1 + δ x.2) fun x => (Z x.1, x.2) := fun a ha =>
-    (h a ha).elim fun σ hσ => ⟨σ.prodCongr (.refl D), fun x => by simp [hσ, add_right_comm]⟩
-  have indep := given.isIndependent (hZ.prodMap isUniform_id)
-  exact ⟨fun x y => (indep.exists_pair x (y.1, x.2)).imp (by grind), indep.pair.congr (by grind)⟩
-
 end Boxes
 
 namespace Traces.Points
@@ -167,42 +160,6 @@ theorem dist_relabel_sum_proj_le (h : Fills t ξ) {V : Ω' × D → α} (hV : Is
     simp only [hσ, map_add, hg]; abel
   · simp only [Equiv.symm_symm, Prod.mk.injEq, h, snd]
     exact and_congr_left fun eq => and_congr_right' (by simp only [hσ, eq, add_left_inj])
-
-theorem dist_reading_add_coneAdd_le_sqrt (h : FillsGiven t ξ Z) (hZ : IsUniform Z) (k : α → B.Torus) :
-    dist ((P.reading t fun x => ξ x + k (Z x)) ∔ P.info Z) (P.reading t ξ ∔ P.info Z) ≤
-      √(2 * ⟪P.info Z, P.reading t fun x => ξ x + k (Z x)⟫) + √(2 * ⟪P.info Z, P.reading t ξ⟫) := by
-  have cont : Continuous fun x : P.Point Ω × P.Point Ω =>
-      dist (x.1 ∔ P.info Z) (x.2 ∔ P.info Z) - (√(2 * ⟪P.info Z, x.1⟫) + √(2 * ⟪P.info Z, x.2⟫)) := by fun_prop
-  rw [← sub_nonpos, ← B.modulus_zero]
-  refine le_of_tendsto_of_tendsto ((cont.tendsto _).comp ((P.tendsto_shiftedReading (h.add k).fills).prodMk_nhds
-    (P.tendsto_shiftedReading h.fills))) (B.tendsto_modulus₂ t 0) ((eventually_ge_atTop t).mono fun n le => ?_)
-  let side (ζ : Ω → B.Torus) : P.Point Ω :=
-    P.proj (P.info fun x : Ω × B.Digits n => ((B.round t (ζ x.1 + B.read n .id x.2), x.2), Z x.1))
-  have close {ζ} (h : FillsGiven t ζ Z) :
-      dist (side ζ) (P.shiftedReading t n ζ ∔ P.info Z) ≤ √(2 * ⟪P.info Z, P.shiftedReading t n ζ⟫) := by
-    dsimp only [side]
-    rw [P.info_pair (h.isIndependent_shift hZ _), P.info_comp_fst Z]
-    exact P.dist_proj_coneAdd_le (P.info_comp_fst (Ω' := B.Digits n) Z ▸ P.inner_info_nonneg ..)
-  have same : dist (side fun x => ξ x + k (Z x)) (side ξ) ≤
-      B.modulus (0 + B.radius / 2 ^ (n - t) + B.radius / 2 ^ (n - t)) := by
-    obtain ⟨g, hg⟩ := B.exists_digits n
-    rw [dist_comm]
-    dsimp only [side]
-    rw [← P.proj_info_comp_perm fun x => Equiv.addRight (g (k (Z x))), dist_comm]
-    refine (P.dist_proj_le ..).trans (P.dist_info_le_modulus ((h.add k).isIndependent_shift hZ _).pair ?_
-      ((B.fills_digits n).fst_add fun x => ξ x + k (Z x)) le (fun x => ξ x.1 + B.read n .id (x.2 + g (k (Z x.1))))
-      (fun x => ?_) fun x y h => ?_)
-    · exact (h.isIndependent_shift hZ (B.read n .id)).pair.comp_equiv
-        (.prodCongrRight fun x => Equiv.addRight (g (k (Z x))))
-    · rw [zero_add, map_add, hg]
-      exact le_trans (le_of_eq (congrArg _ (by abel))) (B.len_sub_round_le_div le (k (Z x.1)))
-    · simp only [Equiv.coe_addRight, Prod.mk.injEq, h]
-      exact and_congr_left fun eq => and_congr_right' (by simp only [eq, add_left_inj])
-  have first := close (h.add k)
-  rw [dist_comm] at first
-  dsimp only [comp_apply]
-  linarith [close h, dist_triangle4 ((P.shiftedReading t n fun x => ξ x + k (Z x)) ∔ P.info Z)
-    (side fun x => ξ x + k (Z x)) (side ξ) (P.shiftedReading t n ξ ∔ P.info Z)]
 
 end Traces.Points
 

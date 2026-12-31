@@ -32,12 +32,6 @@ theorem pullbackMap_eq (f : X ⟶ Y) {K K' : D Λ Y} (a : DerivedArrowOver (𝟙
     (h : r.comp (DerivedArrowOver.cartesianArrow f K') f 0 = (DerivedArrowOver.cartesianArrow f K).comp a f 0) : pullbackArrow₃ f a = r :=
   ((DerivedArrowOver.cart_isCartesianOfDegree f K').bij (𝟙 X) f (Category.id_comp f) 0 0 rfl ((derivedEtalePullback Λ f).obj K)).1 ((pullbackMap_comp_cart f a).trans h.symm)
 
-theorem chosenDerivedPushMap_zero (f : X ⟶ Y) {K K' : D Λ X} (hK : Bdd K) : chosenDerivedPushMap f (0 : DerivedArrowOver (𝟙 X) 0 K K') = 0 :=
-  chosenDerivedPushMap_eq f 0 hK (by rw [DerivedArrowOver.comp_zero, DerivedArrowOver.zero_comp])
-
-theorem pullbackMap_zero (f : X ⟶ Y) {K K' : D Λ Y} : pullbackArrow₃ f (0 : DerivedArrowOver (𝟙 Y) 0 K K') = 0 :=
-  pullbackMap_eq f 0 (by rw [DerivedArrowOver.comp_zero, DerivedArrowOver.zero_comp])
-
 theorem chosenDerivedPushMap_comp (f : X ⟶ Y) {K K' K'' : D Λ X} (a : DerivedArrowOver (𝟙 X) 0 K K') (b : DerivedArrowOver (𝟙 X) 0 K' K'') (hK : Bdd K) (hK' : Bdd K') :
     chosenDerivedPushMap f (a.comp b (𝟙 X) 0) = (chosenDerivedPushMap f a).comp (chosenDerivedPushMap f b) (𝟙 Y) 0 := by
   apply chosenDerivedPushMap_eq f _ hK
@@ -63,9 +57,6 @@ theorem pullbackMap_comp₂ (f : X ⟶ Y) {K K' K'' : D Λ Y} (a : DerivedArrowO
 theorem chosenDerivedPushMap_add (f : X ⟶ Y) {K K' : D Λ X} (a b : DerivedArrowOver (𝟙 X) 0 K K') (hK : Bdd K) :
     chosenDerivedPushMap f (a + b) = chosenDerivedPushMap f a + chosenDerivedPushMap f b :=
   chosenDerivedPushMap_eq f _ hK (by rw [DerivedArrowOver.comp_add, DerivedArrowOver.add_comp, pushforwardMap_spec f a hK, pushforwardMap_spec f b hK])
-
-theorem pullbackMap_add (f : X ⟶ Y) {K K' : D Λ Y} (a b : DerivedArrowOver (𝟙 Y) 0 K K') : pullbackArrow₃ f (a + b) = pullbackArrow₃ f a + pullbackArrow₃ f b :=
-  pullbackMap_eq f _ (by rw [DerivedArrowOver.comp_add, DerivedArrowOver.add_comp, pullbackMap_comp_cart f a, pullbackMap_comp_cart f b])
 
 end PushPullArrowCalculus
 end NearbyCycles
@@ -126,11 +117,6 @@ theorem exists_sh {G F : D Λ Y} [G.IsGE 0] [G.IsLE 0] [F.IsGE 0] [F.IsLE 0] (a 
     rw [Category.comp_id] at h3
     have h4 := congrArg (fun k => (pbComp Λ x (𝟙 Y) x (Category.comp_id x)).hom.app G₀ ≫ k) h3
     simpa using h4
-
-theorem eq_zero_of_small {G F : D Λ Y} [G.IsGE 0] [G.IsLE 0] [F.IsGE 0] [F.IsLE 0] (a : DerivedArrowOver (𝟙 Y) 0 F G)
-    (h : ∀ x : GPt Y, x.Small → (DerivedArrowOver.cartesianArrow x.x F).comp a x.x 0 = 0) : a = 0 := by
-  obtain ⟨G₀, F₀, s, h1, h2⟩ := exists_sh a
-  exact h1 (sh_ext_small s 0 fun x hx => by rw [h2 x.x (h x hx), Functor.map_zero])
 
 theorem eq_zero_of_closed {k : Type} [Field k] [IsAlgClosed k] (g : Y ⟶ Sp k) [LocallyOfFiniteType g]
     {G F : D Λ Y} [G.IsGE 0] [G.IsLE 0] [F.IsGE 0] [F.IsLE 0] (a : DerivedArrowOver (𝟙 Y) 0 F G)
@@ -354,10 +340,6 @@ theorem pointwiseVanishingCriterion_of (hP : PieceCalculus Λ) (hF : LimitPieceF
         (add_zero 0) (add_zero 0) (add_zero 0), hz', DerivedArrowOver.comp_zero]
     · exact DegreeBoundOfVanishing.zero_of_isZero (hoff x hqL) _
 
-variable {Λ : Type} [CommRing Λ] {l : ℕ} in
-theorem zeroWeightRestrictionVanishing_of_ptMod (hP : PieceCalculus Λ) (hF : LimitPieceFrameCartesian Λ l) (hS : PushforwardFibreFunctions Λ l) (hMod : PtMod Λ) : ZeroWeightRestrictionVanishing Λ l :=
-  zeroWeightRestrictionVanishing_of_pointwise hS hMod (pointwiseVanishingCriterion_of Λ l hP hF hS)
-
 end NearbyCycles
 end
 end
@@ -368,7 +350,6 @@ namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 namespace NearbyCyclesPullbackDegreeBound
 variable {Λ : Type} [CommRing Λ]
-theorem done_le {Ω : Type} [Field Ω] : (done Λ (Sp Ω)).IsLE 0 := inferInstance
 theorem le_of_zero {X : SmallScheme₂} {K : D Λ X} (h : IsZero K) : K.IsLE 0 :=
   (DerivedCategory.TStructure.t).isLE_of_isZero h 0
 theorem pullback_isLE_zero_of_cartesian {W X : SmallScheme₂} {x : W ⟶ X} {J : D Λ X} (φ : DerivedArrowOver x 0 (done Λ W) J) (h : φ.IsCartesianOfDegree) :

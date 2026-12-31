@@ -12,14 +12,6 @@ namespace Classicality
 namespace WindowCellCounting
 open T FamilyNonvanishingStatements FamilyDegreeWindow
 
-theorem one_le_card_complexPlaces (K : Fld) [NumberField K] [IsCMField K] : 1 ≤ Fintype.card (AutomorphicRepresentationsGL.CP K) := by
-  have h := NumberField.InfinitePlace.card_add_two_mul_card_eq_rank K
-  rw [NumberField.IsTotallyComplex.nrRealPlaces_eq_zero, zero_add] at h
-  have e : Fintype.card (AutomorphicRepresentationsGL.CP K) = NumberField.InfinitePlace.nrComplexPlaces K := by
-    simp only [NumberField.InfinitePlace.nrComplexPlaces, Fintype.card_eq_nat_card]
-  have hp : 0 < Module.finrank ℚ K := Module.finrank_pos
-  omega
-
 theorem greedy {V : Type} [Fintype V] (w : V → ℕ) (B a : ℕ) (v₀ : V) (hB : ∀ v, w v ≤ B) (ha : a ≤ ∑ v, w v) (h1 : 1 ≤ a) :
     ∃ u : Finset V, v₀ ∈ u ∧ a ≤ ∑ v ∈ u, w v ∧ ∑ v ∈ u, w v ≤ a + B := by
   have hex : ∃ n, ∃ u : Finset V, u.card = n ∧ v₀ ∈ u ∧ a ≤ ∑ v ∈ u, w v := ⟨_, Finset.univ, rfl, Finset.mem_univ _, ha⟩

@@ -79,20 +79,6 @@ theorem card_residueField : Nat.card (ResidueField (𝔭.valuation K).integer) =
   let ⟨e, _⟩ := exists_localEquiv 𝔭
   Nat.card_congr e.symm.toEquiv
 
-theorem card_residueField_completion : Nat.card (ResidueField (𝔭.adicCompletionIntegers K)) = Ideal.absNorm 𝔭.asIdeal := by
-  have value (z : K) : Valued.v (algebraMap K (𝔭.adicCompletion K) z) = 𝔭.valuation K z := 𝔭.valuedAdicCompletion_eq_valuation' z
-  have mem (x : 𝔭.adicCompletionIntegers K) : x ∈ maximalIdeal _ ↔ Valued.v x.1 < 1 := Valuation.mem_maximalIdeal_iff _ _
-  refine (exists_residueEquiv 𝔭 (algebraMap _ (𝔭.adicCompletionIntegers K)) (fun a h => (mem _).2 ?_) fun x => ?_).elim
-    fun e _ => Nat.card_congr e.symm.toEquiv
-  · exact (value a).trans_lt ((𝔭.valuation_lt_one_iff_mem a).2 h)
-  obtain ⟨z, near⟩ := (𝔭.denseRange_algebraMap K).exists_dist_lt x.1 one_pos
-  rw [dist_eq_norm', Valued.toNormedField.norm_lt_one_iff] at near
-  have le := Valued.v.map_add_le near.le x.2
-  rw [sub_add_cancel, value] at le
-  obtain ⟨a, close⟩ := 𝔭.exists_valuation_sub_lt_of_integer le 1
-  rw [← value, _root_.map_sub] at close
-  exact ⟨a, (mem _).2 ((congrArg _ (sub_add_sub_cancel ..)).symm.trans_lt (Valued.v.map_add_lt close near))⟩
-
 theorem natCast_residue_eq_zero (n : ℕ) : (n : ResidueField (𝔭.valuation K).integer) = 0 ↔ (n : 𝓞 K) ∈ 𝔭.asIdeal := by
   rw [← residue_toLocal_eq_zero, _root_.map_natCast, _root_.map_natCast]
 

@@ -418,8 +418,6 @@ def res (g : G) : N →ₐ[ℚ] Qb := (g : Qb →ₐ[ℚ] Qb).comp N.val
 lemma res_mul (g x : G) : res N (g * x) = (g : Qb →ₐ[ℚ] Qb).comp (res N x) := by
   ext z; rfl
 
-lemma res_apply (g : G) (z : N) : res N g z = g z := rfl
-
 lemma mem_gal_of_res {x y : G} (h : res N x = res N y) : x⁻¹ * y ∈ Gal N := by
   show x⁻¹ * y ∈ N.fixingSubgroup
   rw [IntermediateField.mem_fixingSubgroup_iff]
@@ -1099,8 +1097,6 @@ def LiftsLocallyAfterTower : Prop := Tower → LocLift → ∀ (p : ℕ) (L M : 
   Function.Surjective π' → IsSmoothHomOn (Gal K₁) ψ →
   ∃ L₂, Adm L M L₂ ∧ FieldTower₃ L₁ L₂ ∧ ∀ K₂, IsFieldOfSubgroup σ P L₂ K₂ → ∀ Q : Ideal Zb, Q.IsMaximal →
     ∃ ψ' : G → Γ', IsSmoothHomOn (AutomorphyLiftingStatement.loc K₂ Q) ψ' ∧ ∀ g ∈ AutomorphyLiftingStatement.loc K₂ Q, π' (ψ' g) = ψ g
-def EmbConjP : Prop := ∀ (K : Fld) (φ φ' : Qb →+* ℂ) (c c' : G), ConjBy φ c → ConjBy φ' c' →
-  (∀ x ∈ K, φ' x = φ x) → ∃ t ∈ Gal K, c' = t⁻¹ * c * t
 def SignFixP : Prop := Sign → ∀ (K : Fld) (Γ' : Type) [Group Γ'] (z : Γ') (ψ : G → Γ') (𝓘' : Set Γ'),
   FiniteDimensional ℚ K → z * z = 1 → z ∈ Subgroup.center Γ' → IsSmoothHomOn (Gal K) ψ →
   (∀ γ ∈ 𝓘', ∀ δ, δ * γ * δ⁻¹ ∈ 𝓘') → (∀ c, GreenbergWilesCohomology.Conj c → c ∈ Gal K → ψ c ∈ 𝓘' ∨ ψ c * z ∈ 𝓘') →

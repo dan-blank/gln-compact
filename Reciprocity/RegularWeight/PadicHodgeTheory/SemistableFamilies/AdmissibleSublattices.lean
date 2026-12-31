@@ -610,11 +610,6 @@ theorem dvd_of_norm {E : PadicCoeffField p} (y : OE E) (k : ℕ) (hy : ‖(y : Q
 theorem norm_algebraMap_padicInt₂ (a : ℤ_[p]) : ‖algebraMap ℤ_[p] (Qp p) a‖ = ‖a‖ := by
   rw [IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (Qp p)]; exact (PadicAlgCl.norm_extends p _).trans (by simp)
 
-theorem norm_p_lt : ‖(p : Qp p)‖ < 1 := by
-  have := norm_algebraMap_padicInt₂ (p := p) p
-  rw [map_natCast] at this
-  rw [this, PadicInt.norm_p]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
-
 theorem restrictScalarsMatrix_mulVec {A : Type} [CommRing A] [Algebra ℤ_[p] A] {n d : ℕ} (e : Module.Basis (Fin d) ℤ_[p] A)
     (a : Matrix (Fin n) (Fin n) A) (y : Fin (n * d) → ℤ_[p]) :
     rM e a *ᵥ y = (bb n e).equivFun (a *ᵥ (bb n e).equivFun.symm y) := by
@@ -669,35 +664,6 @@ theorem hom0 {A : Type} [CommRing A] [Algebra ℤ_[p] A] {n d : ℕ} (e : Module
     {H : Subgroup (Γ p)} {ρ' : Γ p → GL (Fin n) A} {ρ₀ : Γ p → GL (Fin (n * d)) ℤ_[p]}
     (h0 : ∀ g, (ρ₀ g).val = rM e (ρ' g).val) (h : BreuilKisin.Hom H ρ') : BreuilKisin.Hom H ρ₀ := fun a ha b hb =>
   Units.ext (by rw [Units.val_mul, h0, h0, h0, h a ha b hb, Units.val_mul, restrictScalarsMatrix_mul₂])
-
-def latticeBasisMatrix₂ {E : PadicCoeffField p} {d : ℕ} (N : ℕ) (e : Module.Basis (Fin d) ℤ_[p] (OE E)) : Matrix (Fin N) (Fin (N * d)) (Qp p) :=
-  Matrix.of fun i c => ((bb N e c i : OE E) : Qp p)
-
-theorem coe_sum_smul {E : PadicCoeffField p} {ι : Type} [Fintype ι] (a : ι → ℤ_[p]) (v : ι → OE E) :
-    ((∑ c, a c • v c : OE E) : Qp p) = ∑ c, algebraMap ℤ_[p] (Qp p) (a c) * (v c : Qp p) := by
-  simp [Algebra.smul_def]
-
-theorem qM_mul_restrictScalarsMatrix {E : PadicCoeffField p} {N d : ℕ} (e : Module.Basis (Fin d) ℤ_[p] (OE E)) (a : Matrix (Fin N) (Fin N) (OE E)) :
-    latticeBasisMatrix₂ N e * (rM e a).map (algebraMap ℤ_[p] (Qp p)) = a.map (fun y => (y : Qp p)) * latticeBasisMatrix₂ N e := by
-  ext i c
-  have h1 := congrArg (fun v : Fin N → OE E => ((v i : OE E) : Qp p)) ((bb N e).sum_repr (a *ᵥ bb N e c))
-  simp only [Finset.sum_apply, Pi.smul_apply] at h1
-  rw [coe_sum_smul] at h1
-  simp only [Matrix.mul_apply, Matrix.map_apply, latticeBasisMatrix₂, Matrix.of_apply, rM, LinearMap.toMatrix_apply,
-    LinearMap.restrictScalars_apply, Matrix.toLin'_apply]
-  rw [Finset.sum_congr rfl fun c' _ => mul_comm _ _, h1, Matrix.mulVec, dotProduct]
-  simp
-
-theorem qM_mul_uM_eq_one {E : PadicCoeffField p} {N d : ℕ} (e : Module.Basis (Fin d) ℤ_[p] (OE E)) :
-    latticeBasisMatrix₂ N e * (uM e N).map (algebraMap ℤ_[p] (Qp p)) = 1 := by
-  ext i j
-  have h1 := congrArg (fun v : Fin N → OE E => ((v i : OE E) : Qp p))
-    ((bb N e).sum_repr (((Algebra.linearMap ℤ_[p] (OE E)).compLeft (Fin N)) (Pi.basisFun ℤ_[p] (Fin N) j)))
-  simp only [Finset.sum_apply, Pi.smul_apply] at h1
-  rw [coe_sum_smul] at h1
-  simp only [Matrix.mul_apply, Matrix.map_apply, latticeBasisMatrix₂, Matrix.of_apply, uM, LinearMap.toMatrix_apply]
-  rw [Finset.sum_congr rfl fun c' _ => mul_comm _ _, h1]
-  by_cases hij : i = j <;> simp [hij, Matrix.one_apply]
 
 end SemistableCompatibility.CrystallineLimits.LatticeQuotientNormDivisibility
 end
@@ -985,79 +951,7 @@ end SemistableCompatibility.CrystallineLimits.PointBoxOfAlgebraic
 end
 end
 section
-open scoped Matrix Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLifting.X
-noncomputable section
-namespace SemistableCompatibility.CrystallineLimits.CrystallineLimitOfAlgebraic
-open FramedDeformation.CrystallineBox.TraceLatticeStep HilbertGaloisRepresentation.A.PolynomialEvaluation
-variable {l : ℕ} [Fact l.Prime] {N : ℕ}
-
-theorem lt_one : ‖(l : Ql l)‖ < 1 := by
-  have h : ‖(algebraMap ℚ_[l] (Ql l)) (l : ℚ_[l])‖ = ‖(l : ℚ_[l])‖ := norm_algebraMap' _ _
-  rw [map_natCast] at h
-  rw [h, Padic.norm_p]
-  exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : l.Prime).one_lt)
-
-def oz (a : ℤ_[l]) : Ol l :=
-  ⟨algebraMap ℤ_[l] (Ql l) a, UnitarySimilitudeShimura.Cl.mem_Ol.2 (by
-    simpa [Algebra.smul_def] using smul_le a (1 : Ql l))⟩
-
-def var (H : Set G) (g : G) : MvPolynomial H (Ol l) :=
-  if h : g ∈ H then MvPolynomial.X ⟨g, h⟩ else 0
-
-def lin (H : Set G) (c : G →₀ ℤ_[l]) (x : G) : MvPolynomial H (Ol l) :=
-  c.sum fun g a => MvPolynomial.C (oz a) * var H (x * g)
-
-theorem ev_lin {H : Subgroup G} (ρ : Rep N (Ol l)) (hρ : IsHom H ρ) (c : G →₀ ℤ_[l])
-    (hc : ∀ g ∈ c.support, g ∈ H) {x : G} (hx : x ∈ H) :
-    ev H ρ (lin H c x) = ((gen ρ x).val * c.sum fun g a => a • (gen ρ g).val).trace := by
-  rw [tr_sum, lin, Finsupp.sum, map_sum, Finsupp.sum]
-  refine Finset.sum_congr rfl fun g hg => ?_
-  have hxg : x * g ∈ (H : Set G) := H.mul_mem hx (hc g hg)
-  have e : (gen ρ x).val * (gen ρ g).val = (gen ρ (x * g)).val := by
-    rw [hρ.gen x hx g (hc g hg)]; rfl
-  rw [map_mul, ev_C, var, dif_pos hxg, ev_X, e, TameTaylorWilesSystems.ParahoricCharacters.HeckeActingAlgebra.gen_tr, Algebra.smul_def]
-  rfl
-
-theorem crystallineSemisimpleLimit_of_algebraicBox (A : AlgBox) (T : FramedDeformation.CrystallineBox.TQs) : CrystallineSemisimpleLimit := by
-  intro l _ N lo hi k _ P r hlo hP hl hrep hss hlim
-  obtain ⟨s, C, hs, hC, hB⟩ := T l N (Gal k) (gen r) hrep.1.gen hss
-  obtain ⟨a, ha⟩ := exists_pow_lt_of_lt_one (inv_pos.2 hC) (lt_one (l := l))
-  have hsub : loc k P ≤ Gal k := inf_le_right
-  refine A l N lo hi k P r ((l : Ql l) ^ a) hlo ⟨inferInstance, hP, hl⟩ (hrep.mono hsub)
-    (pow_ne_zero _ (by exact_mod_cast (Fact.out : l.Prime).ne_zero)) fun m => ?_
-  obtain ⟨J, _, ρ, D, hD, hcl, hρ, h⟩ := hlim m
-  obtain ⟨ε, ε0, hε⟩ := rel_of hD hcl (fun j => (hρ j).1) hrep h
-  refine ⟨J, inferInstance, fun _ => N, ρ, (loc k P : Set G), subset_rfl, subset_closure,
-    fun j => (hρ j).2, fun c hc hj => ?_⟩
-  have hc' : ∀ g ∈ c.support, g ∈ Gal k := fun g hg => hsub (hc g hg)
-  have hX : (c.sum fun g a => a • (gen r g).val) ∈
-      Submodule.span (Ql l) ((fun g => (gen r g).val) '' (Gal k : Set G)) :=
-    Submodule.sum_mem _ fun g hg => Submodule.smul_of_tower_mem _ _
-      (Submodule.subset_span ⟨g, hc' g hg, rfl⟩)
-  intro i j
-  have hb := hB _ hX (‖(l : Ql l)‖ ^ m) (by positivity) (fun x hx => by
-    rw [← ev_lin r hrep.1 c hc' (hs x hx)]
-    refine hε _ fun j => ?_
-    have e0 : (c.sum fun g a => a • (gen (ρ j) g).val) = 0 := hj j
-    rw [ev_lin (ρ j) (hρ j).1.1 c hc' (hs x hx), e0]
-    simpa using ε0) i j
-  rw [Matrix.smul_apply, smul_eq_mul, norm_mul, norm_pow]
-  have B0 : (0 : ℝ) ≤ ‖(l : Ql l)‖ ^ m := by positivity
-  have h1 : ‖(l : Ql l)‖ ^ a * C ≤ 1 := by
-    have := mul_lt_mul_of_pos_right ha hC
-    rw [inv_mul_cancel₀ hC.ne'] at this
-    exact this.le
-  calc _ ≤ ‖(l : Ql l)‖ ^ a * (C * ‖(l : Ql l)‖ ^ m) := by gcongr
-    _ = (‖(l : Ql l)‖ ^ a * C) * ‖(l : Ql l)‖ ^ m := by ring
-    _ ≤ _ := mul_le_of_le_one_left B0 h1
-
-end SemistableCompatibility.CrystallineLimits.CrystallineLimitOfAlgebraic
-end
-end
-section
 namespace SemistableCompatibility.CrystallineLimits
 theorem pointBoxImplication_holds : PointBoxImplication := PointBoxOfAlgebraic.pointBox_of_algebraicBox
-theorem crystallineLimitImplication_holds : CrystallineLimitImplication₂ := CrystallineLimitOfAlgebraic.crystallineSemisimpleLimit_of_algebraicBox
 end SemistableCompatibility.CrystallineLimits
 end

@@ -309,35 +309,6 @@ theorem null_sec {I : Ideal B} {X Y : Type} {g : X × Y → B} (hg : IsNull I g)
     IsNull I (fun a => g (a, b)) :=
   fun k => (hg k).preimage (fun a _ a' _ e => (Prod.ext_iff.1 e).1)
 
-theorem rows_add {f g : P → β → B} {T T' : J × β → B} (h : Rows ϖ ev f T) (h' : Rows ϖ ev g T') :
-    Rows ϖ ev (f + g) (T + T') :=
-  ⟨h.1.add h'.1, fun p b => lim_congr ((h.2 p b).add (h'.2 p b))
-    (fun l => by simp only [Pi.add_apply]; ring) rfl⟩
-
-theorem rows_smul (r : B) {f : P → β → B} {T : J × β → B} (h : Rows ϖ ev f T) :
-    Rows ϖ ev (r • f) (r • T) :=
-  ⟨null_congr (h.1.mul_left r) (fun j => by simp), fun p b => lim_congr ((h.2 p b).mul_left r)
-    (fun l => by simp only [Pi.smul_apply, smul_eq_mul]; ring) (by simp)⟩
-
-theorem rows_zero : Rows ϖ ev (0 : P → β → B) (0 : J × β → B) :=
-  ⟨IsNull.of_support ∅ (fun _ _ => rfl), fun p b => lim_congr
-    (isLimSum_of_support (I := Ideal.span {algebraMap A B ϖ}) (g := fun l : J => (0 : B)) ∅ (fun _ _ => rfl))
-    (fun l => by simp) (by simp)⟩
-
-theorem rows_span {𝒱 : Set (P → β → B)} (h : ∀ f ∈ 𝒱, ∃ T, Rows ϖ ev f T) :
-    ∀ f ∈ Submodule.span B 𝒱, ∃ T, Rows ϖ ev f T := by
-  intro f hf
-  induction hf using Submodule.span_induction with
-  | mem x hx => exact h x hx
-  | zero => exact ⟨0, rows_zero ϖ ev⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨T, hT⟩ := hx
-    obtain ⟨T', hT'⟩ := hy
-    exact ⟨T + T', rows_add ϖ ev hT hT'⟩
-  | smul r x _ hx =>
-    obtain ⟨T, hT⟩ := hx
-    exact ⟨r • T, rows_smul ϖ ev r hT⟩
-
 theorem rows_unique (hid : ∀ cf : J → B, IsNull (Ideal.span {algebraMap A B ϖ}) cf →
       (∀ p, IsLimSum (Ideal.span {algebraMap A B ϖ}) (fun l => cf l * ev l p) 0) → cf = 0)
     {f : P → β → B} {T T' : J × β → B} (h : Rows ϖ ev f T) (h' : Rows ϖ ev f T') : T = T' := by

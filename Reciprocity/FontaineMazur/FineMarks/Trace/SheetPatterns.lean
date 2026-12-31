@@ -116,8 +116,6 @@ variable {x x' : K → Point G Ω} (h : IsSteady S)
 theorem mono (hx : NearSteady S ε x) (le : ε ≤ ε') : NearSteady S ε' x :=
   hx.imp fun _ hy => ⟨hy.1, fun k => (hy.2 k).trans le⟩
 
-theorem nonneg (hx : NearSteady S ε x) : 0 ≤ ε := dist_nonneg.trans (hx.choose_spec.2 1)
-
 include h
 
 theorem relabel (hx : NearSteady S ε x) (e : Ω ≃ A) : NearSteady S ε fun k => Point.relabel e (x k) := by

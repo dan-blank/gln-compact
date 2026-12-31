@@ -121,11 +121,6 @@ noncomputable section
 namespace FramedDeformation.CrystallineBox.TraceLatticeStep
 variable {p : ℕ} [Fact p.Prime]
 
-theorem p_le : ‖(p : Ql p)‖ ≤ 1 := by
-  have h : ‖(algebraMap ℚ_[p] (Ql p)) (p : ℚ_[p])‖ = ‖(p : ℚ_[p])‖ := norm_algebraMap' _ _
-  rw [map_natCast] at h
-  rw [h]; simpa using PadicInt.norm_le_one (p : ℤ_[p])
-
 theorem smul_le (a : ℤ_[p]) (x : Ql p) : ‖a • x‖ ≤ ‖x‖ := by
   have h : a • x = (a : ℚ_[p]) • x := rfl
   rw [h, norm_smul]

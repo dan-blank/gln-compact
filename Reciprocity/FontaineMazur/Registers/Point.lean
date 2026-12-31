@@ -157,12 +157,6 @@ theorem read_eq (u : Placement Ω → RealFiltration G.Sub) (h : x.filt = u (std
     (equivariant : ∀ (g : LocalPerm) P, g • u P = u (g • P)) : x.read P = u P := by
   rw [read, h, equivariant, Placement.mover_smul]
 
-theorem _root_.FontaineMazurTheory.Registers.IsPoint.exists_read_eq {P : Placement Ω} {u : RealFiltration G.Sub}
-    (h : IsPoint P u) : ∃ x : Point G Ω, x.read P = u := by
-  refine ⟨mk (mover P (std Ω 0) • u) (by simpa using h.perm (mover P (std Ω 0))), ?_⟩
-  rw [read, filt_mk, ← mul_smul]
-  exact h.fixed _ (by simp [mul_smul])
-
 theorem rename_read (f : ℕ ↪ ℕ) (l : ℕ) : (G.rename f).filt (x.read (std Ω l)) = x.read (std Ω (f l)) :=
   (x.isPoint_read _).onSites.rename_eq <| (Placement.eventually_smul_std Ω f l).mono fun k hk => by
     rw [smul_read, hk]
@@ -277,11 +271,6 @@ theorem sum_info {β : Type} (Z : A → α) (Z' : B → β) :
 theorem norm_info_sq [Fintype Ω] (Z : Ω → α) : ‖Point.info G Z‖ ^ 2 = Finset.univ.entropy Z :=
   (ModP.norm_info_sq (X := RealFiltration G.Sub) ((std Ω 0).uniform.isLocal.comp Z)).trans
     ((std Ω 0).uniform.entropy_comp Z)
-
-theorem norm_sq_le_inner_info {β : Type} {Z : Ω → α} {Z' : Ω → β} (h : Z'.FactorsThrough Z) :
-    ‖Point.info G Z'‖ ^ 2 ≤ ⟪Point.info G Z, Point.info G Z'⟫ :=
-  ModP.norm_sq_le_inner_info (X := RealFiltration G.Sub) (Z' := Z' ∘ (std Ω 0).get)
-    ((std Ω 0).uniform.isLocal.comp Z) fun _ _ e => h e
 
 theorem dist_info_le [Fintype Ω] {β γ : Type} {Z : Ω → α} {Z' : Ω → β} (c : Ω → γ)
     (h : ∀ a b, c a = c b → (Z a = Z b ↔ Z' a = Z' b)) :

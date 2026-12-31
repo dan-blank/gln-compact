@@ -103,8 +103,6 @@ theorem diamondsPreserveTrace_holds : DiamondsPreserveTrace := DiamondPreservesT
 
 theorem genOp_holds : GenOp := GlobalOperatorPreservesTrace.genOp
 
-theorem torusOperatorsPreserveTrace_holds (hr : TrRng) : TorusOperatorsPreserveTrace := SingleHeckePreservesTrace.torusOperatorsPreserveTrace_of hr HeckeProductTraceSums.uPres
-
 end TracePreservingOperators
 namespace HeckeProductPreservesTrace
 

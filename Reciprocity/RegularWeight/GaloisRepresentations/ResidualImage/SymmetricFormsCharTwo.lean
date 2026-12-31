@@ -321,29 +321,6 @@ open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
 noncomputable section
-namespace DeRhamReciprocity.MonodromyResidualImage.HeckeCharacterEvaluation
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DworkFamily DworkFamily.F DworkFamily.R DworkFamily.M
-
-def HeckeCharacterUnitValue : Prop := ∀ (p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (N s e : ℕ),
-  0 < N → ¬ p ∣ N → 2 ≤ s → e.Prime → e ∣ N → e ≠ 2 →
-  ∃ (P : Ideal Zb) (φ : G) (z : kl p), P.IsMaximal ∧ (p : Zb) ∉ P ∧ (N : Zb) ∉ P ∧
-    IsFrob (AutomorphyLiftingStatement.cyc N) P φ ∧ z ^ e = 1 ∧ z ≠ 1 ∧
-    ∀ a : Fin s → ZMod N, DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.Adm a →
-      (DworkFamily.M.rs p (j (fermatJacobiTwistedCount N s a P (GaloisComparison.qq (AutomorphyLiftingStatement.cyc N) P))) = z ^ (DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.phi N e s a).val ∨
-       DworkFamily.M.rs p (j (fermatJacobiTwistedCount N s a P (GaloisComparison.qq (AutomorphyLiftingStatement.cyc N) P))) = - z ^ (DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.phi N e s a).val)
-
-def TwistingHeckeOfUnitValue : Prop := HeckeCharacterUnitValue → DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.HeckeCharacterCongruentPhi
-
-end DeRhamReciprocity.MonodromyResidualImage.HeckeCharacterEvaluation
-end
-end
-section
-
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-
-noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.F DworkFamily.R DworkFamily.M

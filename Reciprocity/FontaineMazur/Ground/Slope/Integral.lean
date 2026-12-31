@@ -103,10 +103,6 @@ theorem deg_add_integral_le (h : FinLE S' S) (hX : X.FinDeg) (h₁ : S' ≤ X) (
   linear_combination p + (integral_relVal_harderNarasimhanStep_right f h hX h₂ t).2 + t * val_sup_add_val_inf X (harderNarasimhanStep f S' S t) +
     IsDegree.supermodular f hX (T := harderNarasimhanStep f S' S t) finDeg_harderNarasimhanStep
 
-theorem integral_relVal_harderNarasimhanStep_le_height [E.IsNeutral] (h : FinLE S' X) :
-    ∫ s in Ioi 0, relVal (harderNarasimhanStep Sub.deg S' ⊤ s) X ≤ -X.deg := by
-  simpa [(SlopesGE.of_neutral h.2).harderNarasimhanStep_eq le_rfl] using (integral_relVal_harderNarasimhanStep_left Sub.deg (.top h.2) h.3 h.1 0).2
-
 theorem integrableOn_val_harderNarasimhanStep_sub (h : FinLE S' S) (t : ℝ) :
     IntegrableOn (fun s => val (harderNarasimhanStep f S' S s) - val S') (Ioi t) := by
   simpa only [relVal_of_ge (le_harderNarasimhanStep h)] using (integral_relVal_harderNarasimhanStep_left f h h.2 le_rfl t).1
@@ -154,10 +150,5 @@ theorem abs_slopeExcess_sub_le (h : FinLE S' S) (s t : ℝ) :
 
 theorem continuous_slopeExcess (h : FinLE S' S) : Continuous (slopeExcess f S' S) :=
   (LipschitzWith.of_dist_le' (abs_slopeExcess_sub_le f h)).continuous
-
-theorem continuous_slopeDeficit (h : FinLE S' S) : Continuous (slopeDeficit f S' S) := by
-  have := continuous_slopeExcess f h
-  rw [funext (slopeDeficit_eq f h)]
-  fun_prop
 
 end FontaineMazurTheory

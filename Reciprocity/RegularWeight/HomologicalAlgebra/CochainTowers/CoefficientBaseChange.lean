@@ -119,9 +119,6 @@ def coA {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (φ : Nonneg
     (C.cone φ).X j →+ (C'.cone φ').X j :=
   AddMonoidHom.prodMap (F j) (shA F j)
 
-theorem coneAddMap_apply {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (φ : NonnegCochainMap C C) (φ' : NonnegCochainMap C' C') (F : ∀ j, C.X j →+ C'.X j) (j : ℕ)
-    (a : C.X j) (b : C.shX j) : coA φ φ' F j (a, b) = (F j a, shA F j b) := rfl
-
 theorem coneAddMap_comm_d {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (φ : NonnegCochainMap C C) (φ' : NonnegCochainMap C' C') (F : ∀ j, C.X j →+ C'.X j)
     (hd : ∀ j v, F (j + 1) (C.d j v) = C'.d j (F j v)) (hφ : ∀ j v, F j (φ.f j v) = φ'.f j (F j v)) (j : ℕ) (v) :
     coA φ φ' F (j + 1) ((C.cone φ).d j v) = (C'.cone φ').d j (coA φ φ' F j v) := by
@@ -255,15 +252,6 @@ theorem hA_smul {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (F :
     rw [cohomologyAddMap_mk]
     exact congrArg Submodule.Quotient.mk (Subtype.ext (hs j c v.1))
 
-theorem hA_map_smul {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (G : ∀ j, C'.X j →+ C.X j) (hd : ∀ j v, G (j + 1) (C'.d j v) = C.d j (G j v))
-    (ρ : S →+* S') (hs : ∀ j (c : S) v, G j (ρ c • v) = c • G j v) (j : ℕ) (c : S) (x : ComplexCohomology C' j) :
-    hA G hd j (ρ c • x) = c • hA G hd j x := by
-  induction x using Submodule.Quotient.induction_on with
-  | H v =>
-    change hA G hd j (Submodule.Quotient.mk (ρ c • v) : ComplexCohomology C' j) = (Submodule.Quotient.mk (c • zA G hd j v) : ComplexCohomology C j)
-    rw [cohomologyAddMap_mk]
-    exact congrArg Submodule.Quotient.mk (Subtype.ext (hs j c v.1))
-
 theorem hA_hA_of_leftInverse {C : NonnegCochainComplex S} {C' : NonnegCochainComplex S'} (F : ∀ j, C.X j →+ C'.X j) (hd : ∀ j v, F (j + 1) (C.d j v) = C'.d j (F j v))
     (G : ∀ j, C'.X j →+ C.X j) (hd' : ∀ j v, G (j + 1) (C'.d j v) = C.d j (G j v)) (j : ℕ)
     (h : ∀ v, G j (F j v) = v) (x : ComplexCohomology C j) : hA G hd' j (hA F hd j x) = x := by
@@ -316,14 +304,6 @@ theorem ultraproductAddMap_smul (ρ : ∀ n, R n →+* R' n) (g : ∀ n, X n →
   | H x =>
     change (Submodule.Quotient.mk (fun n => g n (b n • x n)) : UPr U R' Y) =
       Submodule.Quotient.mk (piR ρ b • fun n => g n (x n))
-    exact congrArg Submodule.Quotient.mk (funext fun n => hs n (b n) (x n))
-
-theorem ultraproductAddMap_map_smul (ρ : ∀ n, R n →+* R' n) (g : ∀ n, Y n →+ X n) (hs : ∀ n (c : R n) v, g n (ρ n c • v) = c • g n v)
-    (b : ∀ n, R n) (y : UPr U R' Y) : upA (R := R') (R' := R) U g (piR ρ b • y) = b • upA (R := R') (R' := R) U g y := by
-  induction y using Submodule.Quotient.induction_on with
-  | H x =>
-    change (Submodule.Quotient.mk (fun n => g n (ρ n (b n) • x n)) : UPr U R X) =
-      Submodule.Quotient.mk (b • fun n => g n (x n))
     exact congrArg Submodule.Quotient.mk (funext fun n => hs n (b n) (x n))
 
 theorem ultraproductAddMap_leftInverse (g : ∀ n, X n →+ Y n) (g' : ∀ n, Y n →+ X n) (h : ∀ᶠ n in (U : Filter ℕ), ∀ v, g' n (g n v) = v)

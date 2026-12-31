@@ -14,8 +14,6 @@ def character (a : ℂ × ℂ) (s : ℂ) : ℂ := Complex.exp (a.1 * s + a.2 * c
 theorem character_add (a s t) : character a (s + t) = character a s * character a t := by
   simp only [character, ← Complex.exp_add, map_add]; ring_nf
 
-@[fun_prop] theorem continuous_character (a) : Continuous (character a) := by unfold character; fun_prop
-
 theorem character_injective : Function.Injective character := fun a b h => by
   have d (a : ℂ × ℂ) (s : ℂ) : HasDerivAt (fun t : ℝ => character a (t * s)) (a.1 * s + a.2 * conj s) 0 := by
     convert (((hasDerivAt_id ((0 : ℝ) : ℂ)).mul_const (a.1 * s + a.2 * conj s)).cexp).comp_ofReal using 1

@@ -134,8 +134,4 @@ theorem unit_almost (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (ψ : R �
   exact Subtype.ext (mul_inv_cancel₀ hr)
 end AlgebraicClosureValuationRings
 theorem traitQ : AlgebraicValuationRingsAbovePrime := ⟨AlgebraicClosureValuationRings.trait_exists, fun R _ _ ψ r hr => AlgebraicClosureValuationRings.unit_almost R ψ r hr⟩
-theorem injOfOf : InjOfOf := by
-  intro p _ hV κ _ _ n Z h _ U₀ hl hC Y₀ i _ hi b hb
-  have := _root_.MiddleDegreeVanishing.IdealConjugateAction.coefZMod p
-  exact _root_.DerivedPatching.weakLefschetz_holds (ZMod p) p n hV κ hl Z h U₀ hC i hi b hb
 end IwahoriModel

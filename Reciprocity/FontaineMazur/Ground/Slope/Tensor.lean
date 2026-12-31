@@ -95,22 +95,6 @@ theorem degree_sub (hS : FinLE S' S) (hT : FinLE T' T) :
     t.degree_inf f g hS.finDeg_left hT.finDeg_right]
   ring
 
-theorem degree_stairs {A : ℕ → E.Sub} {B : ℕ → F.Sub} (hA : Monotone A) (hB : Antitone B) (zero : A 0 = ⊥)
-    (finA : ∀ i, (A i).FinDeg) (finB : ∀ i, (B i).FinDeg) (n : ℕ) :
-    h ((Finset.range n).sup fun i => t.left (A (i + 1)) ⊓ t.right (B i)) =
-      ∑ i ∈ .range n, (val (B i) * (f (A (i + 1)) - f (A i)) + (val (A (i + 1)) - val (A i)) * g (B i)) := by
-  induction n with
-  | zero => simpa using t.degree_inf f g .bot .bot
-  | succ n ih =>
-    rw [Finset.sum_range_succ, ← ih, Finset.range_add_one, Finset.sup_insert, sup_comm]
-    refine t.degree_sup_inf f g ?_ ⟨hA n.le_succ, finA _, finA _⟩ (finB n) ?_ ?_
-    · exact Finset.sup_induction .bot (fun _ x _ y => x.sup y) fun i _ => by fin_deg
-    · cases n with
-      | zero => simp [zero]
-      | succ n =>
-        exact Finset.le_sup_of_le (Finset.self_mem_range_succ n) (inf_le_inf_left _ (t.right_mono (hB n.le_succ)))
-    · exact Finset.sup_le fun i hi => inf_le_left.trans (t.left_mono (hA (Finset.mem_range.1 hi)))
-
 include f g in
 theorem slopeExcess_le_add_left {X : E.Sub} (h₁ : FinLE S' X) (h₂ : FinLE X S) (hT : FinLE T' T) (a : ℝ) :
     slopeExcess h (t.left S' ⊓ t.right T ⊔ t.left S ⊓ t.right T') (t.left S ⊓ t.right T) a ≤
@@ -228,9 +212,6 @@ theorem slopesGE_bot (hS : SlopesGE f ⊥ S a) (hT : SlopesGE g ⊥ T b) :
 theorem slopesLE_top (hS : SlopesLE f S ⊤ a) (hT : SlopesLE g T ⊤ b) :
     SlopesLE h (t.left S ⊔ t.right T) ⊤ (a + b) := by simpa using t.slopesLE hS hT
 
-theorem slopesGE_top (hS : SlopesGE f S ⊤ a) (hT : SlopesGE g T ⊤ b) :
-    SlopesGE h (t.left S ⊔ t.right T) ⊤ (a + b) := by simpa using t.slopesGE hS hT
-
 end
 
 section
@@ -245,59 +226,15 @@ theorem slopesGE_left (hS : SlopesGE f S' S a) : SlopesGE h (t.left S') (t.left 
 
 variable (f)
 
-theorem degree_left (hS : S.FinDeg) : h (t.left S) = F.dim * f S := by
-  simpa using t.degree_inf f Sub.deg hS .top
-
-theorem harderNarasimhanStep_left (hS : FinLE S' S) (a : ℝ) : harderNarasimhanStep h (t.left S') (t.left S) a = t.left (harderNarasimhanStep f S' S a) := by
-  obtain ⟨_, -, _⟩ := t.isDegree f Sub.deg
-  exact harderNarasimhanStep_map_of_slopes f hS t.continuous_left (fun _ _ _ => t.slopesLE_left) (fun _ _ _ => t.slopesGE_left) a
-
-theorem slopeExcess_left (hS : FinLE S' S) (a : ℝ) :
-    slopeExcess h (t.left S') (t.left S) a = F.dim * slopeExcess f S' S a := by
-  obtain ⟨_, -, _⟩ := t.isDegree f Sub.deg
-  rw [slopeExcess_eq_harderNarasimhanStep f hS, slopeExcess_eq_harderNarasimhanStep h ⟨t.left_mono hS.le, by fin_deg, by fin_deg⟩,
-    t.harderNarasimhanStep_left f hS, t.degree_left f finDeg_harderNarasimhanStep, t.degree_left f hS.finDeg_left, t.val_left, t.val_left]
-  ring
-
-theorem slopeDeficit_left (hS : FinLE S' S) (a : ℝ) :
-    slopeDeficit h (t.left S') (t.left S) a = F.dim * slopeDeficit f S' S a := by
-  obtain ⟨_, -, _⟩ := t.isDegree f Sub.deg
-  rw [slopeDeficit_eq f hS, slopeDeficit_eq h ⟨t.left_mono hS.le, by fin_deg, by fin_deg⟩,
-    t.slopeExcess_left f hS, t.degree_left f hS.finDeg_right, t.degree_left f hS.finDeg_left, t.val_left, t.val_left]
-  ring
-
 end
 
 variable [E.IsNeutral] [t.Degrees Sub.deg g h]
-
-theorem slopesLE_right (hT : SlopesLE g T' T a) : SlopesLE h (t.right T') (t.right T) a :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.slopesLE_left hT
 
 theorem slopesGE_right (hT : SlopesGE g T' T a) : SlopesGE h (t.right T') (t.right T) a :=
   have := t.degrees_swap Sub.deg g
   t.swap.slopesGE_left hT
 
 variable (g)
-
-theorem degree_right (hT : T.FinDeg) : h (t.right T) = E.dim * g T :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.degree_left g hT
-
-theorem harderNarasimhanStep_right (hT : FinLE T' T) (a : ℝ) :
-    harderNarasimhanStep h (t.right T') (t.right T) a = t.right (harderNarasimhanStep g T' T a) :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.harderNarasimhanStep_left g hT a
-
-theorem slopeExcess_right (hT : FinLE T' T) (a : ℝ) :
-    slopeExcess h (t.right T') (t.right T) a = E.dim * slopeExcess g T' T a :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.slopeExcess_left g hT a
-
-theorem slopeDeficit_right (hT : FinLE T' T) (a : ℝ) :
-    slopeDeficit h (t.right T') (t.right T) a = E.dim * slopeDeficit g T' T a :=
-  have := t.degrees_swap Sub.deg g
-  t.swap.slopeDeficit_left g hT a
 
 end Tensor
 

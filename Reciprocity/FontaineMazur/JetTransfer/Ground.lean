@@ -22,9 +22,6 @@ theorem exists_perm_right (G : Ground Λ) [p : G.Perms] (g : Discrete.LocalPerm)
     simp only [Embedding.trans_sub, G.left_eq, G.rename_rename_sub, Move.even_trans_exchange, fixed, Move.odd_trans_exchange]
   · simp only [Embedding.trans_sub, G.right_eq, G.rename_rename_sub, Move.odd_trans_exchange, ← moves, Move.even_trans_exchange]
 
-theorem IsTypical.hasCurve {Q : Form Gal(F/ℚ)} (h : ∀ d > 0, ∃ S : _ → G.Sub, IsTypical V.galois.toPlaces Q d S G.tensor) :
-    G.HasCurve V.galois.toPlaces Q := (h 1 one_pos).imp fun _ h => h.1
-
 theorem IsTypical.isLoss_of_formats [Registers G] {W : ReceivesPaths X G V₁} {Φ : Formats G V₁} {Q d} {E B : Bundle Λ} {S}
     {t : Tensor E G.toBundle B} (h : IsTypical V.galois.toPlaces Q d S t) (refines : Refines V V₁) (lines : HasLines W Φ) {ℓ : ℕ}
     (prime : ℓ.Prime) {z : 𝓞 F} (inj : Function.Injective fun γ : Gal(F/ℚ) => γ • z)

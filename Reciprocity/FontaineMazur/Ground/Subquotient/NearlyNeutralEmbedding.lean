@@ -65,47 +65,4 @@ theorem NearlyNeutral.nonempty_embedding (h : c.NearlyNeutral e) (M : c.BundleLi
 
 end Scales
 
-structure Spread {E : Bundle Λ} (R : E.Sub) (F : Bundle Λ') (φ : DepthHom Λ Λ') where
-  sub : E.Sub → F.Sub
-  sub_bot : sub ⊥ = ⊥
-  sub_self : sub R = ⊤
-  sub_inf : ∀ S T, sub (S ⊓ T) = sub S ⊓ sub T
-  sub_sup : ∀ {S T}, S ≤ R → T ≤ R → sub (S ⊔ T) = sub S ⊔ sub T
-  val_sub : ∀ {S}, S ≤ R → val (sub S) = val S / val R
-  lengthMod_sub : ∀ {δ S T}, 0 ≤ δ → S ≤ R → T ≤ R → lengthMod (φ δ) (sub S) (sub T) = lengthMod δ S T / val R
-  finDeg_sub : ∀ {S : E.Sub}, S.FinDeg → (sub S).FinDeg
-  deg_sub : ∀ {S : E.Sub}, S ≤ R → S.FinDeg → (sub S).deg = S.deg / val R
-  slopesLE : ∀ {S' S a}, S ≤ R → SlopesLE Bundle.Sub.deg S' S a → SlopesLE Bundle.Sub.deg (sub S') (sub S) a
-  slopesGE : ∀ {S' S a}, S ≤ R → SlopesGE Bundle.Sub.deg S' S a → SlopesGE Bundle.Sub.deg (sub S') (sub S) a
-
-theorem Ground.exists_ground_nonempty_spread (G : Ground Λ) {R : G.Sub} (h : R.DegGE 0) (pos : 0 < val R) :
-    ∃ (Λ' : DepthSpace) (G' : Ground Λ') (φ : DepthHom Λ Λ'), G.IsIteratedLimit G' φ ∧ Nonempty (Spread R G'.toBundle φ) := by
-  obtain ⟨A, e, bot, top, ratio, shift⟩ := exists_subquotient bot_le .bot h.1 pos 0
-  have := e.isNeutral_of_degGE shift (bot ▸ ⟨.bot, by simp⟩) (top ▸ h)
-  obtain ⟨Λ', D, G', ⟨L⟩⟩ := Scales.ultrapower.exists_limit fun _ => G
-  obtain ⟨A', ⟨M⟩⟩ := Scales.ultrapower.exists_bundleLimit D fun _ => A
-  have near : Scales.ultrapower.NearlyNeutral (G := fun _ => G) fun _ => e :=
-    ⟨.inl fun _ => bot, fun _ => shift, fun _ => by simp [e.dim_eq, bot, top, ratio, pos.ne'], by simp⟩
-  obtain ⟨m⟩ := near.nonempty_embedding M L
-  have back {S} (le : S ≤ R) : e.sub (e.res S) = S := e.sub_res_of_mem (bot.le.trans bot_le) (le.trans top.ge)
-  have best {S : G.Sub} (fin : S.FinDeg) := M.best_constLimit (e.finDeg_res fin)
-  refine ⟨Λ', G', D.hom, L.isIteratedLimit_of_one_le_factor fun _ => le_rfl, ⟨fun S => m.sub (M.old (e.res S)), by simp, by simp [← top],
-    fun S T => by simp [e.res_inf (bot.le.trans bot_le)], fun hS _ => by simp [e.res_sup (hS.trans top.ge)],
-    fun {S} le => ?_, fun {δ S T} hδ hS hT => ?_, fun fin => m.finDeg_sub (best fin).finDeg, fun {S} le fin => ?_,
-    fun {S' S a} le k => m.slopesLE (f := Bundle.Sub.deg) ?_, fun {S' S a} le k => m.slopesGE (f := Bundle.Sub.deg) ?_⟩⟩
-  · rw [eq_div_iff pos.ne', mul_comm]
-    simpa [back le, bot, ratio] using (e.val_sub (e.res S)).symm
-  · rw [m.lengthMod_sub]
-    refine Scales.eq_of_tendsto_div ((M.subLim_constLimit _).tendsto_lengthMod (M.subLim_constLimit _) (D.lim_const (fun _ => rfl) δ))
-      (.of_forall fun _ => ?_)
-    rw [Scales.ultrapower_factor, mul_one, eq_div_iff pos.ne', mul_comm, ← ratio, ← e.lengthMod_sub hδ, back hS, back hT]
-  · rw [m.deg_sub (best fin).finDeg]
-    refine (best fin).deg_eq (.of_forall fun _ => ?_)
-    rw [Scales.ultrapower_factor, mul_one, eq_div_iff pos.ne', mul_comm]
-    simpa [back le, bot, ratio, shift] using (e.deg_sub (e.finDeg_res fin)).symm
-  · exact (best k.finDeg_right).slopesLE (M.subLim_constLimit _) (.of_forall fun _ =>
-      e.slopesLE_iff.2 (by simpa [back le, back (k.le.trans le), shift] using k))
-  · exact (best k.finDeg_left).slopesGE (M.subLim_constLimit _) (.of_forall fun _ =>
-      e.slopesGE_iff.2 (by simpa [back le, back (k.le.trans le), shift] using k))
-
 end FontaineMazurTheory

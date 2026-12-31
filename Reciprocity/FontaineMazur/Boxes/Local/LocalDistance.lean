@@ -100,10 +100,6 @@ theorem gap_sum_left_le (x x' : P.Point A) (y : P.Point B) : β.gap (P.sum x y) 
 theorem gap_sum_right_le (x : P.Point A) (y y' : P.Point B) : β.gap (P.sum x y) (P.sum x y') ≤ β.gap y y' :=
   β.gap_map_le_gap β (P.sum x) (by simp) _ _
 
-theorem gap_sum_le (x x' : P.Point A) (y y' : P.Point B) :
-    β.gap (P.sum x y) (P.sum x' y') ≤ β.gap x x' + β.gap y y' :=
-  (β.gap_triangle _ _ _).trans (add_le_add (β.gap_sum_left_le _ _ _) (β.gap_sum_right_le _ _ _))
-
 theorem abs_four_points_gap :
     |β.pair y x - β.pair y' x - (β.pair y x' - β.pair y' x')| ≤ dist y y' * β.gap x x' := by
   refine β.abs_sub_le_mul_gap (f := fun a => β.pair y a - β.pair y' a) dist_nonneg (fun a b => ?_) x x'
@@ -116,15 +112,6 @@ theorem abs_pair_sub_le_gap : |β.pair y x - β.pair y x'| ≤ ‖y‖ * β.gap 
 
 theorem pair_le_pair_add_gap : β.pair y x ≤ β.pair y x' + ‖y‖ * β.gap x x' := by
   linarith [le_of_abs_le (β.abs_pair_sub_le_gap y x x')]
-
-theorem abs_norm_sub_le_gap : |‖x‖ - ‖x'‖| ≤ β.gap x x' := β.abs_sub_le_gap β.abs_norm_sub_le_pairingDist _ _
-
-theorem gap_sq_le : β.gap x x' ^ 2 ≤ (‖x‖ ^ 2 - β.pair x x') + (‖x'‖ ^ 2 - β.pair x' x) := by
-  have h := pow_le_pow_left₀ (β.gap_nonneg _ _) (β.gap_le_localDistance x x') 2
-  have h' := pow_le_pow_left₀ (β.gap_nonneg _ _) (β.gap_le_localDistance x' x) 2
-  rw [dis_sq_eq_norm_sq_add_sub_pair] at h h'
-  rw [gap_comm] at h'
-  linarith
 
 theorem localDistance_sq_add_sq_le : β.dis x x' ^ 2 + β.dis x' x ^ 2 ≤ 2 * dist x x' * β.gap x x' := by
   have := le_of_abs_le (β.abs_four_points_gap x x' x x')
@@ -140,10 +127,6 @@ end Traces.Points.Pairing
 namespace Traces.Model
 
 variable (M : Model) {q : ℕ} {δ δ' c c' : ℝ} {x y : M.Point Ω}
-
-theorem gap_mono (v : M.Place q) (pos : 0 < δ) (le : δ ≤ δ') (x x' : M.Point Ω) :
-    (M.atDepth v δ).gap x x' ≤ (M.atDepth v δ').gap x x' :=
-  (M.atDepth v δ').gap_map_le_gap _ id (M.atDepth_dis_mono v pos le) x x'
 
 theorem expect_pair_le_inner_add (hq : q.Prime) (pos : 0 < δ) (hy : M.HeightLE y (δ * c))
     (hx : M.HeightLE x (δ * c')) :

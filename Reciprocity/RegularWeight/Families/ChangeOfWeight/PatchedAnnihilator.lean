@@ -360,29 +360,3 @@ end ChangeOfWeight
 
 end
 end
-section
-
-open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing Filter
-open IwahoriModel (Rank)
-open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
-
-noncomputable section
-namespace ChangeOfWeight
-
-set_option maxHeartbeats 1600000 in
-theorem endOfB_of2 (h : ChangeOfWeight.T.EndAtB) : ChangeOfWeight.T.EndOfB := by
-  intro L _ _ n₀ mC l _ ι E I Y s hY hS
-  letI := I.rk
-  have hb : I.PatchingBaseLaws Y.b := hY.std.ok
-  have h1 := h I Y.b hb ((s (Fin.last _)).R.lam 1) ((s (Fin.last _)).R.av 1) (hS.rings.w₁)
-  obtain ⟨ge, hge, hE⟩ := h1
-  refine ⟨ge, ?_, hE⟩
-  intro z hz hu
-  have hg := ((hS.rings.ok (Fin.last _)).gen 1)
-  have hf : (fun t => z (Y.b.𝒜.𝔇.utT l t)) = (s (Fin.last _)).R.uE 1 := funext hu
-  exact hge z hz (hf ▸ hg)
-
-end ChangeOfWeight
-end
-end

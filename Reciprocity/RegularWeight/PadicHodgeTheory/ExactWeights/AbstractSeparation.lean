@@ -230,8 +230,6 @@ theorem exists_good (c : I → V →ₗ[K] K) (hc : ∀ x, (∀ i, c i x = 0) �
 namespace BoundedDualBasis
 variable {c : I → V →ₗ[K] K} {w : ℕ} (G : BoundedDualBasis v c w)
 
-theorem coord_b (a k : Fin w) : c (G.e a) (G.b k) = if a = k then 1 else 0 := G.dual a k
-
 theorem eq_zero (x : V) (h : ∀ a, c (G.e a) x = 0) : x = 0 := by
   rw [G.span x]; simp [h]
 
@@ -941,9 +939,6 @@ theorem multisetPolynomial_eq_map (M : Multiset ℤ) : polM p M = (polZ M).map (
 
 theorem weightPolynomial_eq_multisetPolynomial {N : ℕ} (w : Fin N → ℤ) : weightPolynomial p w = polM p (Finset.univ.val.map w) := by
   rw [weightPolynomial, polM, Finset.prod_eq_multiset_prod, Multiset.map_map]; rfl
-
-theorem multisetPolynomial_add (A B : Multiset ℤ) : polM p (A + B) = polM p A * polM p B := by
-  simp [polM]
 
 theorem multisetPolynomial_injective {A B : Multiset ℤ} (h : polM p A = polM p B) : A = B := by
   have e : ∀ M, polM p M = ((M.map (Int.cast : ℤ → PadicAlgCl p)).map (fun a => X - C a)).prod := by

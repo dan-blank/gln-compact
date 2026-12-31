@@ -8,10 +8,6 @@ namespace FontaineMazurTheory.PreBundle
 
 variable {Λ : DepthSpace} {C : PreBundle Λ} {S T : C.Sub} {P Q : C.Loc} {δ δ' : Λ}
 
-theorem val_nonneg (T : C.Sub) : 0 ≤ val T := C.val_bot ▸ val_mono bot_le
-
-theorem val_le_one (T : C.Sub) : val T ≤ 1 := C.val_top ▸ val_mono le_top
-
 theorem span_mono (h : P ≤ Q) : C.span P ≤ C.span Q := OrderHomClass.mono C.span h
 
 theorem deg_le (h : P ≤ Q) (eq : C.span P = C.span Q) : C.deg P ≤ C.deg Q :=
@@ -33,10 +29,6 @@ instance : IsModularLattice C.Loc where
 theorem deg_sup_sub_le (h : P ≤ Q) (eq : C.span P = C.span Q) (R : C.Loc) :
     C.deg (Q ⊔ R) - C.deg (P ⊔ R) ≤ C.deg Q - C.deg P := by
   linarith [C.deg_modular P R, C.deg_modular Q R, deg_le (inf_le_inf_right R h) (by simp [eq])]
-
-theorem deg_inf_sub_le (h : P ≤ Q) (eq : C.span P = C.span Q) (R : C.Loc) :
-    C.deg (Q ⊓ R) - C.deg (P ⊓ R) ≤ C.deg Q - C.deg P := by
-  linarith [C.deg_modular P R, C.deg_modular Q R, deg_le (sup_le_sup_right h R) (by simp [eq])]
 
 theorem restrict_le (T : C.Sub) (P : C.Loc) : C.restrict T P ≤ P := (C.le_restrict_iff.1 le_rfl).1
 
@@ -62,18 +54,6 @@ theorem restrict_inf_restrict (S T : C.Sub) (P Q : C.Loc) :
 
 theorem restrict_inf (T : C.Sub) (P Q : C.Loc) : C.restrict T P ⊓ Q = C.restrict T (P ⊓ Q) := by
   simpa using restrict_inf_restrict T ⊤ P Q
-
-theorem deg_restrict_mono (h : P ≤ Q) (eq : C.span P = C.span Q) (T : C.Sub) :
-    C.deg (C.restrict T P) ≤ C.deg (C.restrict T Q) := deg_le (restrict_mono le_rfl h) (by simp [eq])
-
-theorem deg_restrict_sub_mono (h : P ≤ Q) (eq : C.span P = C.span Q) (le : S ≤ T) :
-    C.deg (C.restrict S Q) - C.deg (C.restrict S P) ≤ C.deg (C.restrict T Q) - C.deg (C.restrict T P) := by
-  simpa [restrict_inf_restrict, h, le] using
-    deg_inf_sub_le (restrict_mono (le_refl T) h) (by simp [eq]) (C.restrict S Q)
-
-theorem deg_restrict_sub_le (h : P ≤ Q) (eq : C.span P = C.span Q) (T : C.Sub) :
-    C.deg (C.restrict T Q) - C.deg (C.restrict T P) ≤ C.deg Q - C.deg P := by
-  simpa using deg_restrict_sub_mono h eq (le_top (a := T))
 
 @[simp] theorem vadd_le_vadd_iff : δ +ᵥ P ≤ δ +ᵥ Q ↔ P ≤ Q :=
   ⟨fun h => by simpa using C.vadd_mono (-δ) h, (C.vadd_mono δ ·)⟩

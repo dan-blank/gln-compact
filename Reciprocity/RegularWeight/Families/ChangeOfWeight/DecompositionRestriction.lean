@@ -420,8 +420,6 @@ theorem gE_eta (i : Fin q) : gE q r c hc (X (iη q r i)) = X i := by
   congr 1
   exact (eη q r).symm_apply_apply i
 
-theorem gE_C (o : O) : gE q r c hc (C o) = C o := rho_C _ _ _ _ o
-
 theorem gE_surj : Function.Surjective (gE q r c hc) := rho_surj _ _ _ _
 
 theorem ker_gE : RingHom.ker (gE q r c hc) =
@@ -515,9 +513,6 @@ theorem isWeaklyRegular_pi_quotient_X {l : ℕ} [Fact l.Prime] {E : Cf l} (q r :
       (List.ofFn fun i : Fin q => (X (iη q r i) : PS E (q + r + 1))) := (e.isWeaklyRegular_congr _).2 h1
   have h3 := h2.isWeaklyRegular_rTensor (M₂ := Fin d → PS E (q + r + 1))
   exact ((TensorProduct.piScalarRight _ (PS E (q + r + 1)) _ (Fin d)).isWeaklyRegular_congr _).1 h3
-
-theorem fin_pi {l : ℕ} [Fact l.Prime] {E : Cf l} (h : ℕ) (I : Ideal (PS E h)) (d : ℕ) :
-    Module.Finite (PS E h) (Fin d → PS E h ⧸ I) := inferInstance
 
 end BallPointValues
 end ChangeOfWeight

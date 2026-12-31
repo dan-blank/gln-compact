@@ -97,9 +97,4 @@ theorem exists_pullback : ∃ E, IsTest E ∧ (∀ x, E (project π₁ x) = D (p
     (Eq.trans ?_ (c₁.chart_eq g₁ ((integrable_const 1).indicator (cont.measurable hA))).symm)
   simp only [← e]; rfl
 
-theorem form_eq {E : Pt K₁ → ℝ} (e : ∀ x, E (project π₁ x) = D (project π₂ x)) (x : Pt K) :
-    Q₁ E (project π₁ x) = Q₂ D (project π₂ x) := by
-  obtain ⟨E', -, e', form⟩ := c₁.exists_pullback c₂ le hD
-  rw [← form, show E = E' from funext (c₁.surjective_project.forall.2 fun x => (e x).trans (e' x).symm)]
-
 end FontaineMazurTheory.Local.Sites.IsCover

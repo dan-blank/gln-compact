@@ -79,13 +79,6 @@ theorem exists_lift_add (x y : B.Torus) :
   grw [hb, norm_sub_le, norm_add_le]
   linarith [B.norm_lift_le x, B.norm_lift_le y, B.norm_lift_le (x + y)]
 
-theorem exists_lift_smul (a : 𝓞 B.E) (x : B.Torus) :
-    ∃ b, ‖B.emb b‖ ≤ (‖B.emb a‖ + 1) * B.radius ∧ B.lift (a • x) = B.emb a * B.lift x + B.emb b := by
-  obtain ⟨b, hb⟩ := (B.toTorus_eq_zero (z := B.lift (a • x) - B.emb a * B.lift x)).1 (by simp [← smul_toTorus])
-  refine ⟨b, ?_, by rw [hb]; ring⟩
-  grw [hb, norm_sub_le, norm_mul_le, B.norm_lift_le x, B.norm_lift_le (a • x)]
-  linarith
-
 theorem finite_ball (r : ℝ) : {a | ‖B.emb a‖ ≤ r}.Finite := ((ZSpan.setFinite_inter B.basis (Metric.isBounded_closedBall (x := 0) (r := r))).preimage
     B.emb_injective.injOn).subset fun a ha => ⟨mem_closedBall_zero_iff.2 ha, B.mem_span_basis.2 ⟨a, rfl⟩⟩
 
@@ -155,21 +148,11 @@ theorem len_add_le (t : ℕ) (x y : B.Torus) : B.len t (x + y) ≤ B.len t x + B
 
 theorem len_sub_le (t : ℕ) (x y : B.Torus) : B.len t (x - y) ≤ B.len t x + B.len t y := by simpa [sub_eq_add_neg] using B.len_add_le t x (-y)
 
-theorem len_sum_le (t : ℕ) {ι : Type*} (s : Finset ι) (x : ι → B.Torus) :
-    B.len t (∑ i ∈ s, x i) ≤ ∑ i ∈ s, B.len t (x i) := Finset.le_sum_of_subadditive _ (B.len_zero t).le (B.len_add_le t) _ _
-
 theorem len_smul_le' (t k : ℕ) (a : 𝓞 B.E) (x : B.Torus) :
     B.len t (a • x) ≤ ‖B.emb a * B.radix ^ t / B.radix ^ k‖ * B.len k x := by
   obtain ⟨z, rfl, h⟩ := B.exists_len_eq k x
   grw [← h, smul_toTorus, len_toTorus_le, ← norm_mul_le (B.emb a * _ / _)]
   rw [← mul_assoc _ (B.radix ^ k), mul_comm _ (B.radix ^ k), radix_pow_mul_div, mul_left_comm, mul_assoc]
-
-theorem len_smul_le (t : ℕ) (a : 𝓞 B.E) (x : B.Torus) : B.len t (a • x) ≤ ‖B.emb a‖ * B.len t x := by simpa [mul_comm (B.emb a)] using B.len_smul_le' t t a x
-
-theorem len_pow_smul_le (t k : ℕ) (x : B.Torus) : B.len t (B.ϖ ^ k • x) ≤ B.len (t + k) x := by
-  obtain ⟨z, rfl, h⟩ := B.exists_len_eq (t + k) x
-  grw [← h, smul_toTorus, len_toTorus_le]
-  simp [pow_add, mul_assoc]
 
 theorem len_le_div (le : t ≤ k) (x : B.Torus) : B.len t x ≤ B.len k x / 2 ^ (k - t) := by
   have := (B.len_smul_le' t k 1 x).trans
@@ -190,9 +173,6 @@ theorem round_add (x : B.Torus) {a : B.Torus} (h : B.ϖ ^ t • a = 0) : B.round
   abel
 
 theorem round_eq_self {a : B.Torus} (h : B.ϖ ^ t • a = 0) : B.round t a = a := by simp [round, h, div_eq_mul_inv]
-
-theorem eq_of_round_eq {x y : B.Torus} (h : B.round t x = B.round t y) (h' : B.ϖ ^ t • x = B.ϖ ^ t • y) :
-    x = y := by simpa [round, h'] using h
 
 theorem len_sub_round_le (t : ℕ) (x : B.Torus) : B.len t (x - B.round t x) ≤ B.radius := by grw [round, sub_sub_cancel, len_toTorus_le, radix_pow_mul_div, norm_lift_le]
 

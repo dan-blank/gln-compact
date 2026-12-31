@@ -34,34 +34,4 @@ end Above
 
 variable {ρ} [Borrowed] [Transfers] [Inputs.EllipticCurves] [Correspondence] [Modularity]
 
-open Above in
-set_option synthInstance.maxHeartbeats 200000 in
-theorem IsAttached.matchesAbove (h : IsAttached σ.toRingHom w (extendedTrace ρ) π) (hF : IsTotallyReal F ∨ IsCMField F) (cont : Continuous ρ)
-    (deRham : DeRham.Kummer.CoefficientsIn (ℓ := ℓ) ⊤ ρ) (eq : v.residueChar = ℓ) : MatchesAbove σ.toRingHom ρ w ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) := by
-  rw [extendedTrace_eq_trace] at h
-  obtain ⟨bad, ar⟩ := h.choose_spec.1.1
-  have := ar.finiteIndex
-  have := Fintype.ofFinite (CharactersWithLocalConditions.G ⧸ galois F)
-  have := Classical.decEq (CharactersWithLocalConditions.G ⧸ galois F)
-  have hM := isExtended_matrixOf ρ
-  have le := (galois_eq F).ge
-  have a : AtEll.IsAdmissible hM.induced := fun y z => entry_mem (f := (matrixOf ρ · y.2 z.2)) cont deRham
-    (fun g => congrFun₂ (matrixOf_inclusion ρ g) _ _) (fun g no => congrFun₂ (hM.zero g no) _ _) y.1.out⁻¹ z.1.out
-  refine ⟨exists_isFontaine _ ?_ a (hM.onto_mul_into 1) (fun g m => hM.onto_mul_induced (le m)) fun g m => ?_, fun V hV => ?_⟩
-  · exact map_natCast (algebraMap (𝓞 F) CharactersWithLocalConditions.Zb) ℓ ▸ (WeilDeligneTheory.ptV F v).ov.ge ((Completion.natCast_mem_iff v ℓ).2 eq.dvd)
-  · have := hM.induced_mul_into (x := 1) (g := g)
-    rw [inv_one, one_mul, mul_one] at this
-    exact this (le m)
-  obtain ⟨x, carries⟩ := exists_carries_place v
-  obtain ⟨E, frame, block⟩ := hM.exists_block (v := WeilDeligneTheory.ptV F v) ar.isOpen le a (hM.trace_induced ▸ ar.induce) hV carries eq
-  refine isParameterOf_of_bound σ V ((h.tempered hF).1 v) w (fun g neg => ?_) ((exists_deg_neg _).imp fun g neg => ⟨neg, ?_⟩)
-  all_goals obtain ⟨j, φ, pos, deg, same, size, norm⟩ := carries.exists_degree g.2 neg
-  · have key := h.parameterTrace_eq_of_twists_cm hF (t := fun y φ => partialTrace frame (projector _ (Fin r) y) j (E.lift φ))
-      (fun y => ((continuous_partialTrace frame _ j).comp E.continuous_lift).continuousOn)
-      (fun χ hχ ⟨_, twisted⟩ P belongs φ deg => hM.trace_twist ar.isOpen (isComplete _) E a frame hχ twisted belongs pos deg)
-      carries deg (same ▸ mem_galois_of_mem_weil g.2)
-    rwa [(block g j φ pos deg same).1, same, div_eq_mul_inv, ← norm] at key
-  · have key := (block g j φ pos deg same).2 σ.toRingHom
-    rwa [← size] at key
-
 end FontaineMazurTheory.Automorphy.CMFields

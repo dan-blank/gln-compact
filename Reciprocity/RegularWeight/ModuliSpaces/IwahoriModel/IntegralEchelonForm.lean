@@ -497,7 +497,6 @@ def SimpleEigenData.kerEquiv : LinearMap.ker ((f.restrict hmap).lTensor W) ≃�
         exact (Submodule.mem_inf.1 t.2).1⟩,
         Subtype.ext (E.ker_tensor W t.1 (Submodule.mem_inf.1 t.2).2)⟩⟩
 
-theorem SimpleEigenData.kerEquiv_apply (s) : (E.kerEquiv W E' f hmap s).1 = E.P.subtype.lTensor W s.1 := rfl
 end
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
@@ -726,120 +725,14 @@ namespace IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 section
 variable {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
 
-theorem prod_sub_pow_mem (J : Ideal R) (z : A) (s : Multiset R) (hs : ∀ r ∈ s, r ∈ J) :
-    (s.map fun r => z - algebraMap R A r).prod - z ^ Multiset.card s ∈ J.map (algebraMap R A) := by
-  induction s using Multiset.induction_on with
-  | empty => simp
-  | cons a s ih =>
-    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.card_cons, pow_succ]
-    have ih' := ih fun r hr => hs r (Multiset.mem_cons_of_mem hr)
-    have ha : algebraMap R A a ∈ J.map (algebraMap R A) := Ideal.mem_map_of_mem _ (hs a (Multiset.mem_cons_self a s))
-    have : (z - algebraMap R A a) * (s.map fun r => z - algebraMap R A r).prod - z ^ Multiset.card s * z =
-        z * ((s.map fun r => z - algebraMap R A r).prod - z ^ Multiset.card s) -
-          algebraMap R A a * (s.map fun r => z - algebraMap R A r).prod := by ring
-    rw [this]
-    exact Ideal.sub_mem _ (Ideal.mul_mem_left _ _ ih') (Ideal.mul_mem_right _ _ ha)
-
 theorem aeval_prod_X_sub_C (z : A) (s : Multiset R) :
     aeval z (s.map fun a => X - C a).prod = (s.map fun r => z - algebraMap R A r).prod := by
   rw [map_multiset_prod, Multiset.map_map]
   congr 1
   exact Multiset.map_congr rfl fun a _ => by simp
 
-theorem ker_fg [Module.Finite R A] (ε : A →ₐ[R] R) : (RingHom.ker ε).FG := by
-  obtain ⟨s, hs⟩ := (Module.Finite.fg_top : (⊤ : Submodule R A).FG)
-  refine ⟨s.image fun a => a - algebraMap R A (ε a), le_antisymm ?_ ?_⟩
-  · rw [Ideal.span_le]
-    intro x hx
-    simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe] at hx
-    obtain ⟨a, _, rfl⟩ := hx
-    simp [RingHom.mem_ker]
-  · intro z hz
-    have hz0 : ε z = 0 := hz
-    have key : ∀ y ∈ Submodule.span R (s : Set A), y - algebraMap R A (ε y) ∈
-        Ideal.span ((s.image fun a => a - algebraMap R A (ε a) : Finset A) : Set A) := by
-      intro y hy
-      induction hy using Submodule.span_induction with
-      | mem a ha => exact Ideal.subset_span (by simp only [Finset.coe_image]; exact ⟨a, ha, rfl⟩)
-      | zero => simp
-      | add a b _ _ ha hb =>
-        have := Ideal.add_mem _ ha hb
-        convert this using 1; simp only [map_add]; ring
-      | smul r a _ ha =>
-        have := Ideal.mul_mem_left _ (algebraMap R A r) ha
-        convert this using 1
-        rw [map_smul, Algebra.smul_def, smul_eq_mul, map_mul]; ring
-    have := key z (by rw [hs]; trivial)
-    simpa [hz0] using this
 end
 
-section
-variable {Ω : Type} [Field Ω] [IsAlgClosed Ω] (𝒪 : ValuationSubring Ω)
-
-theorem conn_of_idem {A : Type} [CommRing A] [Algebra 𝒪 A] [Module.Free 𝒪 A] [Module.Finite 𝒪 A]
-    (ε : A →ₐ[𝒪] 𝒪) (hI : ∀ e : A, IsIdempotentElem e → e = 0 ∨ e = 1) :
-    ∃ k : ℕ, RingHom.ker ε ^ k ≤ (maximalIdeal 𝒪).map (algebraMap 𝒪 A) := by
-  refine Ideal.exists_pow_le_of_le_radical_of_fg ?_ (ker_fg ε)
-  intro z hz
-  have hz0 : ε z = 0 := hz
-  obtain ⟨s, hs⟩ := monic_splits 𝒪 _ (LinearMap.charpoly_monic (Algebra.lmul 𝒪 A z))
-  set s₁ := s.filter (· ∈ maximalIdeal 𝒪)
-  set s₂ := s.filter (· ∉ maximalIdeal 𝒪)
-  set g := (s₁.map fun a => X - C a).prod
-  set h := (s₂.map fun a => X - C a).prod
-  have hχ : (Algebra.lmul 𝒪 A z).charpoly = g * h := by
-    rw [hs, ← Multiset.prod_add, ← Multiset.map_add, Multiset.filter_add_not]
-  have hcop : IsCoprime g h := isCoprime_prod_X_sub_C fun a ha b hb => by
-    have ha' := (Multiset.mem_filter.1 ha).2
-    have hb' := notMem_maximalIdeal.1 (Multiset.mem_filter.1 hb).2
-    refine notMem_maximalIdeal.1 fun hab => (maximalIdeal.isMaximal 𝒪).ne_top ?_
-    rw [Ideal.eq_top_iff_one]
-    obtain ⟨w, hw⟩ := hb'.exists_left_inv
-    have hbm : b ∈ maximalIdeal 𝒪 := by
-      have : b = a - (a - b) := by ring
-      rw [this]; exact Ideal.sub_mem _ ha' hab
-    rw [← hw]; exact Ideal.mul_mem_left _ _ hbm
-  obtain ⟨u, v, huv⟩ := hcop
-  have hz' : aeval z (g * h) = 0 := by rw [← hχ]; exact aeval_charpoly_lmul' z
-  have hg0 : g.eval 0 = 0 := by
-    have h1 : ε (aeval z (g * h)) = (g * h).eval 0 := by
-      rw [← Polynomial.aeval_algHom_apply, hz0, Polynomial.coe_aeval_eq_eval]
-    rw [hz', map_zero, eval_mul] at h1
-    rcases mul_eq_zero.1 h1.symm with h2 | h2
-    · exact h2
-    · exfalso
-      rw [eval_prod_X_sub_C] at h2
-      have hx := Multiset.prod_eq_zero_iff.1 h2
-      obtain ⟨a, ha, hx0⟩ := Multiset.mem_map.1 hx
-      have ha0 : a = 0 := by simpa using hx0
-      exact (Multiset.mem_filter.1 ha).2 (ha0 ▸ (maximalIdeal 𝒪).zero_mem)
-  have hid : IsIdempotentElem (aeval z (u * g)) := by
-    have h1 : aeval z (u * g) + aeval z (v * h) = 1 := by rw [← map_add, huv, map_one]
-    have h0 : aeval z (u * g) * aeval z (v * h) = 0 := by
-      rw [← map_mul, show u * g * (v * h) = u * v * (g * h) by ring, map_mul, hz', mul_zero]
-    show aeval z (u * g) * aeval z (u * g) = aeval z (u * g)
-    have : aeval z (u * g) = 1 - aeval z (v * h) := by rw [← h1]; ring
-    calc aeval z (u * g) * aeval z (u * g) = aeval z (u * g) * (1 - aeval z (v * h)) := by rw [← this]
-      _ = aeval z (u * g) := by rw [mul_sub, h0, mul_one, sub_zero]
-  have hε : ε (aeval z (u * g)) = 0 := by
-    rw [← Polynomial.aeval_algHom_apply, hz0, Polynomial.coe_aeval_eq_eval, eval_mul, hg0, mul_zero]
-  have he0 : aeval z (u * g) = 0 := by
-    rcases hI _ hid with h2 | h2
-    · exact h2
-    · rw [h2, map_one] at hε; exact absurd hε one_ne_zero
-  have hgz : aeval z g = 0 := by
-    have h1 : aeval z (u * g) + aeval z (v * h) = 1 := by rw [← map_add, huv, map_one]
-    rw [he0, zero_add] at h1
-    calc aeval z g = aeval z g * aeval z (v * h) := by rw [h1, mul_one]
-      _ = aeval z v * aeval z (g * h) := by simp only [map_mul]; ring
-      _ = 0 := by rw [hz', mul_zero]
-  refine ⟨Multiset.card s₁, ?_⟩
-  have := prod_sub_pow_mem (maximalIdeal 𝒪) z s₁ fun r hr => (Multiset.mem_filter.1 hr).2
-  rw [← aeval_prod_X_sub_C] at this
-  change aeval z g - _ ∈ _ at this
-  rw [hgz, zero_sub, neg_mem_iff] at this
-  exact this
-end
 end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end

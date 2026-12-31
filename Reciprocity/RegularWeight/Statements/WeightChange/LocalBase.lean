@@ -32,17 +32,6 @@ def DoubleCosetHypotheses : Prop := ∀ (A Γ 𝒢 Δ Tp Y : Type) [CommRing A] 
   DcH 𝔇 t (e (P.t t)) ∧ (∀ δ : P.Δ, 𝔇.cls (e δ) = 1 ↔ (δ : 𝒢) ∈ P.K) ∧
   (∀ k δ k', 𝔇.cls k = 1 → 𝔇.cls k' = 1 → 𝔇.cls (k * δ * k') = 𝔇.cls δ) ∧
   {x : 𝔇.Gp ⧸ 𝔇.IwG | ∃ δ, 𝔇.cls δ = t ∧ ((𝔇.emb δ : 𝔇.Gp) : 𝔇.Gp ⧸ 𝔇.IwG) = x}.Finite
-def PowerSeriesVariablesRegular : Prop := ∀ (O O' : Type) [CommRing O] [IsDomain O] [IsLocalRing O] [CommRing O'] (oe : O ≃+* O') (N r c₁ : ℕ)
-  (ϖ : O') (j : Fin r → Fin N) [Algebra O' (MvPowerSeries (Fin N) O)], IsNoetherianRing O →
-  IsAdicComplete (maximalIdeal O) O → oe.symm ϖ ∈ maximalIdeal O → 1 ≤ c₁ → Function.Injective j →
-  (∀ x : O', algebraMap O' (MvPowerSeries (Fin N) O) x = MvPowerSeries.C (oe.symm x)) →
-  RegPar (MvPowerSeries (Fin N) O) ϖ c₁ fun i => MvPowerSeries.X (j i)
-def PowerSeriesQuotient : Prop := ∀ (O O' : Type) [CommRing O] [IsDomain O] [IsLocalRing O] [CommRing O'] (oe : O ≃+* O') (N r c₁ : ℕ)
-  (ϖ : O') (j : Fin r → Fin N) (n : Fin r → ℕ) [Algebra O' (MvPowerSeries (Fin N) O)], IsNoetherianRing O →
-  IsAdicComplete (maximalIdeal O) O → oe.symm ϖ ∈ maximalIdeal O → 1 ≤ c₁ → Function.Injective j →
-  (∀ x : O', algebraMap O' (MvPowerSeries (Fin N) O) x = MvPowerSeries.C (oe.symm x)) →
-  Nonempty ((MvPowerSeries (Fin N) O ⧸ parI (fun i => MvPowerSeries.X (j i)) r (parameterValues (MvPowerSeries (Fin N) O) ϖ c₁ n))
-    ≃ₐ[O] MvPowerSeries (Fin (N - r)) O)
 def ShiftedPowerSeriesVariables : Prop := ∀ (O O' : Type) [CommRing O] [IsDomain O] [IsLocalRing O] [CommRing O'] (oe : O ≃+* O')
   (N r c₁ : ℕ) (ϖ : O') (j : Fin r → Fin N) (a : Fin r → O) [Algebra O' (MvPowerSeries (Fin N) O)],
   IsNoetherianRing O → IsAdicComplete (maximalIdeal O) O → oe.symm ϖ ∈ maximalIdeal O → 1 ≤ c₁ →
@@ -51,9 +40,5 @@ def ShiftedPowerSeriesVariables : Prop := ∀ (O O' : Type) [CommRing O] [IsDoma
   RegPar (MvPowerSeries (Fin N) O) ϖ c₁ (fun i => MvPowerSeries.X (j i) - MvPowerSeries.C (a i)) ∧
   ∀ n : Fin r → ℕ, Nonempty ((MvPowerSeries (Fin N) O ⧸ parI (fun i => MvPowerSeries.X (j i) - MvPowerSeries.C (a i)) r
     (parameterValues (MvPowerSeries (Fin N) O) ϖ c₁ n)) ≃ₐ[O] MvPowerSeries (Fin (N - r)) O)
-def BadIso : Prop := ∀ (F : Type) [Field F] (O : Subring F) (L : LocalDataAtP O) (s : ℕ) (A : Type) [CommRing A] (ϖ : A)
-  (𝔪 : Ideal A) (B B' : Type) [CommRing B] [Algebra A B] [Algebra O B] [CommRing B'] [Algebra A B'] [Algebra O B']
-  (φ : B ≃ₐ[A] B') (lam w : L.Emb → Fin L.m → ℤ) (M : ProfiniteCoefficientModule A L.IwahoriTorusMonoid),
-  (∀ x : O, φ (algebraMap O B x) = algebraMap O B' x) → PhiModuleTheory.O.IsBad L s A ϖ 𝔪 B lam w M → PhiModuleTheory.O.IsBad L s A ϖ 𝔪 B' lam w M
 end T
 end ChangeOfWeight

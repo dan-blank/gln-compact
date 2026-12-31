@@ -453,9 +453,6 @@ theorem isPolynomialAfterDetPow_inv_entry [DecidableEq T] (c : T) (i j : Fin n) 
     rw [e1, Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
     have := det_ne (x c)
     field_simp⟩
-theorem isPolynomialAfterDetPow_succ {k : ℕ} {f : (T → GL (Fin n) ℂ) → ℂ} (h : IsPolynomialAfterDetPow k f) : IsPolynomialAfterDetPow (k + 1) f := by
-  obtain ⟨P, hP⟩ := h
-  exact ⟨P * ∏ t, dP t, fun x => by rw [map_mul, map_prod, ← hP, pow_succ, ProductOfDeterminants]; simp only [eval_detPolynomial_eq_det]; ring⟩
 end DeterminantPowerPolynomial
 end WeightedShifting
 end
@@ -680,9 +677,6 @@ theorem abs_weight_le_of_forall_abs_le (X : AutomorphicRepresentationsGL.CP F �
     rw [eT_inl, wt_co]; exact h c t
   · show |wt X _ t| ≤ _
     rw [eT_inr, weight_conjugate_embedding, abs_neg]; exact h c t.rev
-theorem productModel_rho_eq (X : AutomorphicRepresentationsGL.CP F → AutomorphicCohomology.HighestWeightReduction.HighestWeightModel (2 * Rank.r)) (γ : UUq F) :
-    (mkW X).ρ γ = Matrix.of (fun u v => ∏ c, (X c).ξ (Matrix.GeneralLinearGroup.map (AutomorphicRepresentationsGL.coE c) (reindexGL₃ γ.1)) (u c) (v c)) :=
-  rfl
 end wts
 theorem decAlg_of (hP : RationalRepresentationStatements.PolDec) (hU : RationalRepresentationStatements.UnitaryTensorPowerRational) : TensorDecompositionStatements.DecAlg := by
   intro _ B

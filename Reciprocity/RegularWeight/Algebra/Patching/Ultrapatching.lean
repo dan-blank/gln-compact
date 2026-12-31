@@ -675,8 +675,6 @@ theorem mk_up (h : Tor C I) {j : ℕ} (r : T) (v : C.X j) :
     Ideal.Quotient.mk I r • up h v = up h (r • v) :=
   (tor_set h j).mk_smul r v
 
-theorem up_d (h : Tor C I) {j : ℕ} (v : C.X j) : (qc h).d j (up h v) = up h (C.d j v) := rfl
-
 theorem up_mem_map_smul_top_iff (h : Tor C I) (J : Ideal T) {j : ℕ} (v : C.X j) :
     up h v ∈ ((J.map (Ideal.Quotient.mk I)) • ⊤ : Submodule (T ⧸ I) ((qc h).X j)) ↔
       v ∈ (J • ⊤ : Submodule T (C.X j)) := by
@@ -1187,8 +1185,6 @@ def coeffDivisibleIdeal {e : ℕ → σ →₀ ℕ} {r k : ℕ} (he : IsMonomial
 section
 variable {e : ℕ → σ →₀ ℕ} {r k : ℕ} (he : IsMonomialEnumeration e r k) (a : R)
 include he
-
-theorem mem_J {i : ℕ} {f : MvPowerSeries σ R} : f ∈ coeffDivisibleIdeal he a i ↔ ∀ j < i, j < r → a ∣ coeff (e j) f := Iff.rfl
 
 theorem I_le_J (i : ℕ) : truncationIdeal a σ k ≤ coeffDivisibleIdeal he a i := fun _ hf j _ h2 => mem_truncationIdeal.1 hf _ (he.deg j h2)
 

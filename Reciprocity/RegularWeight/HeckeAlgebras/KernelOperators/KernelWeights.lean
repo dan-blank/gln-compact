@@ -445,12 +445,6 @@ section
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U} (D : ClassicalWeightData F)
 
-theorem filtration_le_comap_matrixMap (i : ℕ) (B : Matrix (Fin D.d) (Fin D.d) (OE E)) (r : F.Pt.Δ) :
-    D.V.F i ≤ (D.V.F i).comap (matL D B r) := fun (x : Fin D.d → D.M'.X) hx a _ => by
-  show matL D B r x a ∈ D.M'.F i
-  rw [matL_apply_eq_sum]
-  exact Submodule.sum_mem _ fun b _ => Submodule.smul_mem _ _ (D.M'.stab i r _ (hx b trivial))
-
 theorem matrixMap_congr_act (B : Matrix (Fin D.d) (Fin D.d) (OE E)) {r r' : F.Pt.Δ} (h : D.M'.act r = D.M'.act r') :
     matL D B r = matL D B r' :=
   LinearMap.ext fun x => funext fun a => by rw [matL_apply_eq_sum, matL_apply_eq_sum, h]

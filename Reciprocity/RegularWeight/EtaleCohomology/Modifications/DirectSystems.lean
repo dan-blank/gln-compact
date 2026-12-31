@@ -131,10 +131,6 @@ def DerivedSystemHom.mo (M : DerivedSystemHom S S' d) (n k : ℤ) (h : d + n = k
   fb m (y : EtaleHypercohomology (S'.W m) n) := by
     change M.φ₀.comp ((S'.β m).comp y (𝟙 Y) n) (𝟙 Y) k = (S.β m).comp ((M.φ m).comp y (𝟙 Y) k) (𝟙 Y) k
     rw [← ca _ _ _ (add_zero d) (zero_add n) h, ← ca _ _ _ (zero_add d) h h, M.hb]
-theorem DerivedSystemHom.mo_f_apply (M : DerivedSystemHom S S' d) (n k : ℤ) (h : d + n = k) (m : ℕ) (c : EtaleHypercohomology (S'.W m) n) :
-    (M.mo n k h).f m c = (M.φ m).comp c (𝟙 Y) k := rfl
-theorem DerivedSystemHom.mo_f_zero_apply (M : DerivedSystemHom S S' d) (n k : ℤ) (h : d + n = k) (c : EtaleHypercohomology S'.W₀ n) :
-    (M.mo n k h).f₀ c = M.φ₀.comp c (𝟙 Y) k := rfl
 theorem DerivedSystemHom.ci_iff (M : DerivedSystemHom S S' d) (hc : ∀ m, (M.φ m).IsCartesianOfDegree) (h₀ : M.φ₀.IsCartesianOfDegree) (n k : ℤ) (h : d + n = k) :
     S'.IsColimitInDegree n ↔ S.IsColimitInDegree k :=
   ⟨AbelianDirectSystem.ci_fwd (M.mo n k h) (fun m => cL_bijective_of_isCartesian _ (hc m) n k h) (cL_bijective_of_isCartesian _ h₀ n k h),
@@ -199,8 +195,6 @@ open AbelianDirectSystem
 variable {Λ : Type} [CommRing Λ] {Y : SmallScheme₂}
 theorem ge_mono {K : D Λ Y} {p q : ℤ} (h : p ≤ q) (hK : K.IsGE q) : K.IsGE p := by
   have := hK; exact DerivedCategory.TStructure.t.isGE_of_ge K p q h
-theorem le_mono {K : D Λ Y} {p q : ℤ} (h : p ≤ q) (hK : K.IsLE p) : K.IsLE q := by
-  have := hK; exact DerivedCategory.TStructure.t.isLE_of_le K p q h
 theorem ca0 {K L M N : D Λ Y} (α : DerivedArrowOver (𝟙 Y) 0 K L) (φ : DerivedArrowOver (𝟙 Y) 0 L M) (ψ : DerivedArrowOver (𝟙 Y) 0 M N) :
     (α.comp φ (𝟙 Y) 0).comp ψ (𝟙 Y) 0 = α.comp (φ.comp ψ (𝟙 Y) 0) (𝟙 Y) 0 :=
   ca α φ ψ (add_zero 0) (add_zero 0) (add_zero 0)
@@ -419,7 +413,6 @@ theorem pullbackHomOfDegree_eq {K L : D Λ X} {d : ℤ} (α : DerivedArrowOver (
     (β : DerivedArrowOver (𝟙 T) d ((derivedEtalePullback Λ a).obj K) ((derivedEtalePullback Λ a).obj L))
     (h : β.comp (DerivedArrowOver.cartesianArrow a L) a d = (DerivedArrowOver.cartesianArrow a K).comp α a d) : β = pullbackHomOfDegree α a :=
   ((DerivedArrowOver.cart_isCartesianOfDegree a L).bij (𝟙 T) a (by simp) d d (add_zero d) _).1 (h.trans (pullbackHomOfDegree_spec α a).symm)
-theorem pullbackHomOfDegree_zero {K L : D Λ X} (α : DerivedArrowOver (𝟙 X) 0 K L) (a : T ⟶ X) : pullbackHomOfDegree α a = auxTermNine Λ α a := rfl
 theorem pullbackHomOfDegree_comp {K L M : D Λ X} {p q r : ℤ} (α : DerivedArrowOver (𝟙 X) p K L) (α' : DerivedArrowOver (𝟙 X) q L M) (h : p + q = r)
     (a : T ⟶ X) : pullbackHomOfDegree (α.comp α' (𝟙 X) r) a = (pullbackHomOfDegree α a).comp (pullbackHomOfDegree α' a) (𝟙 T) r := by
   refine (pullbackHomOfDegree_eq _ _ _ ?_).symm

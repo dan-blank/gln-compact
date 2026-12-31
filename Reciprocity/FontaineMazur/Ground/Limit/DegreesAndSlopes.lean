@@ -23,19 +23,6 @@ theorem SlopesVanish.isTame (h : c.SlopesVanish E) (dim : ∀ᶠ i in c.filter, 
   have := mul_pos pos (c.factor_pos i)
   constructor <;> linarith [h.1, h.2 S hS]⟩⟩
 
-theorem isTame_of_slopes {C : ℝ} (dim : ∀ᶠ i in c.filter, (E i).dim ≤ C)
-    (ge : ∀ᶠ i in c.filter, SlopesGE Sub.deg (⊥ : (E i).Sub) ⊤ (a * c.factor i))
-    (le : ∀ᶠ i in c.filter, SlopesLE Sub.deg (⊥ : (E i).Sub) ⊤ (b * c.factor i)) : c.IsTame E := by
-  refine ⟨⟨C, dim⟩, fun ε pos => ⟨max b (-a), ?_⟩⟩
-  filter_upwards [ge, le] with i ge le S hS
-  have h₁ := le.bound hS bot_le le_top
-  have h₂ := ge.bound hS bot_le le_top
-  simp only [Sub.deg_bot, Bundle.val_bot, Bundle.val_top] at h₁ h₂
-  have p := c.factor_pos i
-  have v₁ := mul_nonneg p.le (CompleteMetricLattice.val_nonneg S)
-  have v₂ : 0 ≤ c.factor i * ((E i).dim - val S) := mul_nonneg p.le (sub_nonneg.2 (val_mono le_top))
-  constructor <;> nlinarith [le_max_left b (-a), le_max_right b (-a)]
-
 theorem isTame_const [c.IsBddBelow] {Λ : DepthSpace} (E : Bundle Λ) : c.IsTame fun _ => E := by
   obtain ⟨m, m_pos, hm⟩ := IsBddBelow.exists_le (c := c)
   refine ⟨⟨_, .of_forall fun _ => le_rfl⟩, fun ε pos => ?_⟩
@@ -354,16 +341,6 @@ theorem tendsto_slopeExcess : Tendsto (fun i => slopeExcess (f i) (T i) (S i) (a
         linarith [slopeExcess_eq_harderNarasimhanStep (f i) h.1 (a * c.factor i),
           (le_div_iff₀ (c.factor_pos i)).1 (not_lt.1 h.2), div_mul_cancel₀ (f i (T i)) (c.factor_ne i)]⟩
     linarith [le_slopeExcess f' a ge.1 h₁.le h₂.le, ge.2]
-
-theorem tendsto_slopeDeficit : Tendsto (fun i => slopeDeficit (f i) (T i) (S i) (a * c.factor i) / c.factor i)
-    c.filter (𝓝 (slopeDeficit f' T' S' a)) := by
-  have := d.isDegree
-  have := d.isDegree_lim
-  rw [slopeDeficit_eq f' ⟨hT.subLim.le hS.subLim le, hT.finDeg, hS.finDeg⟩]
-  refine (((d.tendsto_slopeExcess hT hS le a).add ((hS.subLim.tendsto_val.sub
-    hT.subLim.tendsto_val).const_mul a)).sub ((d.tendsto hS).sub (d.tendsto hT))).congr' ?_
-  filter_upwards [hT.eventually_finLE hS le] with i h
-  rw [slopeDeficit_eq _ h]; field_simp [c.factor_ne i]
 
 end DegLim
 

@@ -58,10 +58,6 @@ def FibNz : Prop := TwOf → TwLaw → NakayamaUniform → Classicality.ForallPa
   (p : ∀ n, MvPolynomial σ (R n)) ∉ z → IsTopologicallyNilpotentOn 𝒳.I M → (∀ x ∈ l, 𝒳.al σ x ∈ z) →
   (∀ (l₁ : List A) x l₂, l = l₁ ++ x :: l₂ → IsContinuouslyRegular (l₁.foldl filteredQuotientSMul M) x ∧ ∀ j, IsFiniteUpToPower (𝒳.al σ) p (((𝒳.cy P 𝒜 ℬ (l₁.foldl filteredQuotientSMul M)).cone θ).L U j)) →
   ((∀ j, ZeroAt z (((𝒳.cy P 𝒜 ℬ (l.foldl filteredQuotientSMul M)).cone θ).L U j)) ↔ ∀ j, ZeroAt z (((𝒳.cy P 𝒜 ℬ M).cone θ).L U j))
-def PowerSeriesTowerSupport : Prop := TwLaw → TwDep → NakayamaUniform → ForallRingSeqUltrafilter fun R _ U => ∀ (A : Type) [CommRing A] [IsNoetherianRing A] (α : A →+* ∀ n, R n)
-  (R₀ : ∀ n, Subring (R n)) (T T₀ : ComplexTower₂ R) (Y : ∀ n, R n) (w : ComplexTower₂.Pow U R₀ T T₀ Y) (p q : ℕ), T.Bdd U → T₀.Bdd U → Classicality.Spl R₀ Y →
-  Function.Surjective (w.e0.lm U q) ∧ ∀ (z : Ideal (∀ n, R n)) [z.IsPrime], (p : ∀ n, R n) ∉ z → Y ∈ z → IsFiniteUpToPower α p (T.L U q) →
-    (ZeroAt z (T.L U q) ↔ ZeroAt z (T₀.L U q))
 end T
 end Classicality
 end

@@ -479,9 +479,6 @@ theorem isEigenvalueOn_eq_zero (he : e ≠ 0) {x : T} {q : K} (h : IsEigenvalueO
 
 theorem isEigenvalueOn_algebraMap (q : K) : IsEigenvalueOn e (algebraMap K T q) q := mul_comm _ _
 
-theorem isEigenvalueOn_add {x x' : T} {q q' : K} (h : IsEigenvalueOn e x q) (h' : IsEigenvalueOn e x' q') : IsEigenvalueOn e (x + x') (q + q') := by
-  rw [IsEigenvalueOn, mul_add, h, h', map_add, add_mul]
-
 theorem isEigenvalueOn_mul {x x' : T} {q q' : K} (h : IsEigenvalueOn e x q) (h' : IsEigenvalueOn e x' q') : IsEigenvalueOn e (x * x') (q * q') := by
   rw [IsEigenvalueOn, ← mul_assoc, h, mul_assoc, h', map_mul]; ring
 

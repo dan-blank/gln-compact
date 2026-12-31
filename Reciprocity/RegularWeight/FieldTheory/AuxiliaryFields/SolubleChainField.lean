@@ -78,27 +78,6 @@ theorem nat_mem_smul {P : Ideal Zb} (g : G) (n : ℕ) : (n : Zb) ∈ g • P ↔
   have : g⁻¹ • (n : Zb) = n := map_natCast (MulSemiringAction.toRingHom G Zb g⁻¹) n
   rw [this]
 
-theorem pt_v_eq {K : Fld} [NumberField K] {P Q : Ideal Zb} (hP : P.IsMaximal) (hQ : Q.IsMaximal)
-    (h : Q.under (𝓞 K) = P.under (𝓞 K)) : (PolarisedDeformation.pt K Q hQ).v = (PolarisedDeformation.pt K P hP).v :=
-  IsDedekindDomain.HeightOneSpectrum.ext h
-
-theorem iwa_smul_of_mem_gal {K : Fld} [NumberField K] {m : ℕ} {π : AutomorphicRepresentationsGL.Cusp K (Fin m)} {P : Ideal Zb} {g : G}
-    (hg : g ∈ Gal K) (h : PolarisedDeformation.HasIwahoriFixedVector π P) : PolarisedDeformation.HasIwahoriFixedVector π (g • P) := by
-  obtain ⟨hP, hf⟩ := h
-  refine ⟨LocalLiftingRing.smul_max g hP, ?_⟩
-  rw [pt_v_eq hP (LocalLiftingRing.smul_max g hP) (EllipticTateModule.TeichmullerQuadraticTwisting.under_smul (P := P) hg)]
-  exact hf
-
-theorem iwa_smul_of_mem_gal_kp {K : Fld} [NumberField K] (hK : PolarisedDeformation.CM (PolarisedDeformation.kp K) K) (hIC : EichlerShimuraIwahori.SolubleBaseChangeStatements.IwahoriAtConjugatePlace) {m : ℕ}
-    {π : AutomorphicRepresentationsGL.Cusp K (Fin m)} (hcsd : PolarisedDeformation.IsUnitaryConjSelfDual π) {c : G} (hc : PolarisedDeformation.GreenbergWilesCohomology.Conj c) {P₀ : Ideal Zb} (h0 : PolarisedDeformation.HasIwahoriFixedVector π P₀)
-    {g : G} (hg : g ∈ Gal (PolarisedDeformation.kp K)) : PolarisedDeformation.HasIwahoriFixedVector π (g • P₀) := by
-  by_cases hgK : g ∈ Gal K
-  · exact iwa_smul_of_mem_gal hgK h0
-  · have hc' : c⁻¹ ∉ Gal K := fun h => hK.cx c hc (by simpa using inv_mem h)
-    have hh : c⁻¹ * g ∈ Gal K := hK.two _ (inv_mem (conj_mem_gal_totallyReal₂ hc)) _ hg hc' hgK
-    have := hIC K m π _ c hcsd hc (iwa_smul_of_mem_gal hh h0)
-    rwa [smul_smul, mul_inv_cancel_left] at this
-
 theorem iwa_of_hasIwahoriEigenvector {K : Fld} [NumberField K] {m : ℕ} {π : AutomorphicRepresentationsGL.Cusp K (Fin m)} {P : Ideal Zb} (hP : P.IsMaximal)
     {α : Fin m → ℂ} (h : NonPolarizableAndCovers.HasIwahoriEigenvector (π.loc (PolarisedDeformation.pt K P hP).v) α) : PolarisedDeformation.HasIwahoriFixedVector π P := by
   obtain ⟨-, y, y0, hy, -⟩ := h

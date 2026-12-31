@@ -449,20 +449,6 @@ namespace EichlerShimuraIwahori
 namespace PullbackIsoTwist
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
 
-theorem pull_iso (hT : T.Trans p) (hL : T.HodgeTateDeRhamProperties p) {j : Qb →+* Ql p} {k : Fld} {P : Ideal Zb}
-    (hj : Ind j P) (fd : FiniteDimensional ℚ k) {σ σ' : Rep n (Ol p)} (X : GL (Fin n) (Ql p))
-    (hX : ∀ h ∈ loc k P, gen σ' h = X * gen σ h * X⁻¹) :
-    (Crys (localGaloisComap j k P) (localPullbackRep j σ) → Crys (localGaloisComap j k P) (localPullbackRep j σ')) ∧
-    (SSt (localGaloisComap j k P) (localPullbackRep j σ) → SSt (localGaloisComap j k P) (localPullbackRep j σ')) ∧
-    (DeR (localGaloisComap j k P) (localPullbackRep j σ) → DeR (localGaloisComap j k P) (localPullbackRep j σ') ∧
-      ∀ M, HasHT (localGaloisComap j k P) (localPullbackRep j σ) 1 M → HasHT (localGaloisComap j k P) (localPullbackRep j σ') 1 M) := by
-  have h := hL.res n (localGaloisComap j k P) (localGaloisComap j k P) (localPullbackRep j σ) (localPullbackRep j σ') X 1 (hT.op P j k hj fd).1
-    (fun g hg => by simpa using hg) (fun g hg => by simpa [localPullbackRep] using hX _ hg)
-  refine ⟨h.1, h.2.1, fun hd => ⟨h.2.2.1 hd, fun M hM => ?_⟩⟩
-  have e := (h.2.2.2.1 (hL.hodgeTateOfDeRham _ _ _ hd)).2 1 M
-  rw [one_mul] at e
-  exact e.1 hM
-
 theorem pull_tw (hT : T.Trans p) (hL : T.HodgeTateDeRhamProperties p) {j : Qb →+* Ql p} {k : Fld} {P : Ideal Zb}
     {σ σ' : Rep n (Ol p)} (c : ℤ)
     (hc : ∀ g ∈ loc k P, (gen σ' g).val = eps p g ^ c • (gen σ g).val) :

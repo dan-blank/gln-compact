@@ -671,12 +671,6 @@ theorem smoothOfRelativeDimension_preimage {X Y S S' : SmallScheme₂} {e : X �
 
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
-theorem exists_smooth_open_red_mem (A : IntegralModel₂ O K) (n : ℕ) (P : A.Pt → Prop)
-    (h : ∀ y : A.Pt, P y → ∃ W : A.M.Opens, SmoothOfRelativeDimension n (W.ι ≫ A.f) ∧ y.red.pt ∈ W) :
-    ∃ V : A.M.Opens, SmoothOfRelativeDimension n (V.ι ≫ A.f) ∧ ∀ y : A.Pt, P y → y.red.pt ∈ V := by
-  choose W hW hy using h
-  refine ⟨⨆ y : {y : A.Pt // P y}, W y.1 y.2, smoothOfRelativeDimension_iSup A.f n _ fun y => hW y.1 y.2, fun y hP => ?_⟩
-  exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨y, hP⟩, hy y hP⟩
 end IwahoriModel.DegreeCellExistence
 end
 end

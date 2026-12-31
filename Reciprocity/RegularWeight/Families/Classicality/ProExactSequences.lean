@@ -34,55 +34,6 @@ theorem proExact_of_strictShortExact (h : StrictShortExact U f g) : ComplexTower
   inj i := ⟨i, le_refl i, (h i).mono fun n hn j v hv => by
     rw [(hn j).1 (hv.trans (map_zero _).symm)]; exact map_zero _⟩
 
-theorem bddMid (h : StrictShortExact U f g) (h1 : T₁.Bdd U) (h3 : T₃.Bdd U) : T₂.Bdd U := by
-  intro i j
-  obtain ⟨c1, e1⟩ := h1 i j
-  obtain ⟨c3, e3⟩ := h3 i j
-  refine ⟨c1 * c3, ?_⟩
-  filter_upwards [h i, e1, e3] with n hn b1 b3
-  haveI : Finite ((T₁.X n i).H j) := b1.1
-  haveI : Finite ((T₃.X n i).H j) := b3.1
-  have := TowerConeFiniteExactness.finMid (f.f n i) (g.f n i) hn j
-  exact ⟨this.1, this.2.trans (Nat.mul_le_mul b1.2 b3.2)⟩
-
-theorem bddRight (h : StrictShortExact U f g) (h1 : T₁.Bdd U) (h2 : T₂.Bdd U) : T₃.Bdd U := by
-  intro i j
-  obtain ⟨c1, e1⟩ := h1 i (j + 1)
-  obtain ⟨c2, e2⟩ := h2 i j
-  refine ⟨c2 * c1, ?_⟩
-  filter_upwards [h i, e1, e2] with n hn b1 b2
-  haveI : Finite ((T₁.X n i).H (j + 1)) := b1.1
-  haveI : Finite ((T₂.X n i).H j) := b2.1
-  have := TowerConeFiniteExactness.finRight (f.f n i) (g.f n i) hn j
-  exact ⟨this.1, this.2.trans (Nat.mul_le_mul b2.2 b1.2)⟩
-
-theorem bddLeft (h : StrictShortExact U f g) (h2 : T₂.Bdd U) (h3 : T₃.Bdd U) : T₁.Bdd U := by
-  intro i j
-  cases j with
-  | zero =>
-    obtain ⟨c2, e2⟩ := h2 i 0
-    refine ⟨c2, ?_⟩
-    filter_upwards [h i, e2] with n hn b2
-    haveI : Finite ((T₂.X n i).H 0) := b2.1
-    have := TowerConeFiniteExactness.finLeft0 (f.f n i) (g.f n i) hn
-    exact ⟨this.1, this.2.trans b2.2⟩
-  | succ k =>
-    obtain ⟨c2, e2⟩ := h2 i (k + 1)
-    obtain ⟨c3, e3⟩ := h3 i k
-    refine ⟨c3 * c2, ?_⟩
-    filter_upwards [h i, e2, e3] with n hn b2 b3
-    haveI : Finite ((T₂.X n i).H (k + 1)) := b2.1
-    haveI : Finite ((T₃.X n i).H k) := b3.1
-    have := TowerConeFiniteExactness.finLeft (f.f n i) (g.f n i) hn k
-    exact ⟨this.1, this.2.trans (Nat.mul_le_mul b3.2 b2.2)⟩
-
-theorem topMid (h : StrictShortExact U f g) (D : ℕ) (h1 : T₁.Top U D) (h3 : T₃.Top U D) : T₂.Top U D := by
-  intro i j hj
-  filter_upwards [h i, h1 i j hj, h3 i j hj] with n hn s1 s3
-  haveI : Subsingleton ((T₁.X n i).H j) := s1
-  haveI : Subsingleton ((T₃.X n i).H j) := s3
-  exact TowerConeFiniteExactness.subMid (f.f n i) (g.f n i) hn j
-
 theorem cone_long_exact (hW : T.TwLaw) (h : StrictShortExact U f g) (h1 : T₁.Bdd U) (h2 : T₂.Bdd U) (h3 : T₃.Bdd U) (θ : ∀ n, R n) :
     ∃ δ : ∀ j, (T₃.cone θ).L U j →ₗ[∀ n, R n] (T₁.cone θ).L U (j + 1), Function.Injective ((f.hom.cone θ).lm U 0) ∧
       ∀ j, LinearMap.range ((f.hom.cone θ).lm U j) = LinearMap.ker ((g.hom.cone θ).lm U j) ∧

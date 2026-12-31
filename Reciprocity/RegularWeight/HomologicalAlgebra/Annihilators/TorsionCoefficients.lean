@@ -53,9 +53,6 @@ theorem exists_cls (x : Hy 𝒜 ℬ M n) : ∃ f, IsCls f x := by
 theorem cls_add {f f' : coch 𝒜 ℬ M n} {x x'} (h : IsCls f x) (h' : IsCls f' x') : IsCls (f + f') (x + x') := by
   obtain ⟨z, rfl, rfl⟩ := h; obtain ⟨z', rfl, rfl⟩ := h'
   exact ⟨z + z', map_add _ _ _, map_add _ _ _⟩
-theorem cls_sub {f f' : coch 𝒜 ℬ M n} {x x'} (h : IsCls f x) (h' : IsCls f' x') : IsCls (f - f') (x - x') := by
-  obtain ⟨z, rfl, rfl⟩ := h; obtain ⟨z', rfl, rfl⟩ := h'
-  exact ⟨z - z', map_sub _ _ _, map_sub _ _ _⟩
 theorem cls_smul (t : T) {f : coch 𝒜 ℬ M n} {x} (h : IsCls f x) : IsCls (t • f) (t • x) := by
   obtain ⟨z, rfl, rfl⟩ := h
   exact ⟨t • z, map_smul _ _ _, map_smul _ _ _⟩
@@ -512,9 +509,6 @@ noncomputable section
 namespace IntegralDuality.RelativeLongExactSequenceProof
 open IntegralDuality.ConnectingMapExactness
 variable {Γ Y T : Type} [Group Γ] [MulAction Γ Y] [CommRing T] {M : Rep.{0} T Γ}
-theorem pull_ofLe {𝒜 ℬ 𝒜' ℬ' : InvariantDownwardFamily Γ Y} (hA : ∀ A, 𝒜'.mem A → 𝒜.mem A) (hB : ∀ A, 𝒜'.mem A → ℬ'.mem A → ℬ.mem A)
-    (n : ℕ) (f : coch 𝒜 ℬ M n) (y) :
-    ((Mor.ofLe hA hB).pull (𝟙 M) n f).1 y = if 𝒜'.mem (Set.range y) then f.1 y else 0 := rfl
 theorem shortExact_of_triple (𝒜 ℬ 𝒞 : InvariantDownwardFamily Γ Y) (h : ℬ.FamilyLe 𝒜) (h' : 𝒞.FamilyLe ℬ) :
     IsCochainShortExact (M₁ := M) (Mor.ofLe (𝒜 := 𝒜) (ℬ := ℬ) (𝒜' := 𝒜) (ℬ' := 𝒞) (fun _ a => a) fun A _ a => h' A a) (𝟙 M)
       (Mor.ofLe (𝒜 := 𝒜) (ℬ := 𝒞) (𝒜' := ℬ) (ℬ' := 𝒞) h fun _ _ a => a) (𝟙 M) := by
@@ -641,8 +635,6 @@ variable (𝒜 ℬ : InvariantDownwardFamily Γ Y)
 abbrev mco : Mor 𝒜.fr ℬ.fr 𝒜.fr ℬ.fr :=
   (Mor.ofLe (𝒜 := 𝒜) (ℬ := ℬ) (𝒜' := 𝒜) (ℬ' := ℬ) (fun _ h => h) fun _ _ h => h).fr
 variable {𝒜 ℬ}
-theorem pull_co {M M' : Rep.{0} T Γ} (u : M ⟶ M') (n : ℕ) (f : coch 𝒜.fr ℬ.fr M n) (y) :
-    ((mco 𝒜 ℬ).pull u n f).1 y = if 𝒜.fr.mem (Set.range y) then u.hom (f.1 y) else 0 := rfl
 end co
 section ses
 variable {𝒜 ℬ : InvariantDownwardFamily Γ Y} {X : ShortComplex (Rep.{0} T Γ)}
@@ -879,7 +871,6 @@ def cochainCohomologyAnnihilator (ρ : Representation R Γ V) (n : ℕ) : Ideal 
       intro z hz
       obtain ⟨w, hw⟩ := ha z hz
       exact ⟨fun g => c • w g, by rw [inhomogeneousDifferential_smul₂, hw]; funext g; simp [mul_smul]⟩
-theorem mem_cochainCohomologyAnnihilator {ρ : Representation R Γ V} {n : ℕ} {s : R} : s ∈ cochainCohomologyAnnihilator ρ n ↔ KillsCochainCohomology (repAdditiveMaps ρ) (fun v => s • v) n := Iff.rfl
 theorem linearMap_inhomogeneousDifferential (ρV : Representation R Γ V) (ρW : Representation R Γ W) (φ : V →ₗ[R] W)
     (h : ∀ γ v, φ (ρV γ v) = ρW γ (φ v)) (n : ℕ) (f : (Fin n → Γ) → V) :
     (fun g => φ (inhomogeneousDifferential (repAdditiveMaps ρV) n f g)) = inhomogeneousDifferential (repAdditiveMaps ρW) n (fun g => φ (f g)) := by
@@ -993,7 +984,6 @@ def trFn (f : Fn a N) : Fn a' N := ⟨f.val, fun k g => by
   show f.val (g * k) = ((Level.triv Z K).χ k).val • f.val g
   rw [show ((Level.triv Z K).χ k).val = 1 from rfl, one_smul]
   exact fn_inv f g k k.2⟩
-theorem trFn_val (f : Fn a N) : (trFn a a' f).val = f.val := rfl
 def trAdd : Fn a N →+ Fn a' N where
   toFun := trFn a a'
   map_zero' := rfl
@@ -1017,7 +1007,6 @@ def zmodRepresentation (n : ℕ) [Module (ZMod n) N] (ρ : Representation Λ Γ 
   toFun γ := (ρ γ).toAddMonoidHom.toZModLinearMap n
   map_one' := LinearMap.ext fun v => by simp
   map_mul' x y := LinearMap.ext fun v => by simp
-theorem zmodRepresentation_apply (n : ℕ) [Module (ZMod n) N] (ρ : Representation Λ Γ N) (γ : Γ) (v : N) : zmodRepresentation n ρ γ v = ρ γ v := rfl
 end repz
 end CosetRepresentativeChangeOfRing
 end IntegralDuality
@@ -1051,7 +1040,6 @@ def fnMap (u : X →ₗ[S] Y) : Fn a X →ₗ[T] Fn a Y where
   map_smul' t f := ArithmeticGroupCohomology.Fn.ext fun g => by
     show u (transl X (a.op t) f.val g) = transl Y (a.op t) (fun y => u (f.val y)) g
     rw [transl_map2]
-theorem fnMap_val (u : X →ₗ[S] Y) (f : Fn a X) (g : 𝒢) : (fnMap a u f).val g = u (f.val g) := rfl
 theorem fnMap_rho (ι : Γ →* 𝒢) (ρX : Representation S Γ X) (ρY : Representation S Γ Y) (u : X →ₗ[S] Y)
     (h : ∀ γ v, u (ρX γ v) = ρY γ (u v)) (γ : Γ) (f : Fn a X) :
     fnMap a u (AutomorphicCohomology.coefficientRepresentation a ρX ι γ f) = AutomorphicCohomology.coefficientRepresentation a ρY ι γ (fnMap a u f) := ArithmeticGroupCohomology.Fn.ext fun g => h γ _

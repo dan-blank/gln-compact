@@ -66,13 +66,6 @@ def AlgBox : Prop := ∀ (p : ℕ) [Fact p.Prime] (N : ℕ) (lo hi : ℤ) (k : F
     D ⊆ loc k P ∧ (loc k P : Set G) ⊆ closure D ∧ (∀ j, IsSemistableWeightsInRange (n j) lo hi k P (σ j)) ∧
     ∀ c : G →₀ ℤ_[p], (∀ g ∈ c.support, g ∈ D) → (∀ j, (c.sum fun g a => a • (gen (σ j) g).val) = 0) →
       Small m (d • c.sum fun g a => a • (gen r g).val)) → IsSemistableWeightsInRange N lo hi k P r
-def TracesToMatrices₂ : Prop := ∀ (p : ℕ) [Fact p.Prime] (N m : ℕ) (Δ : Type) [Monoid Δ] (J : Type) (n : J → ℕ)
-  (R : ∀ j, Δ →* Matrix (Fin (n j)) (Fin (n j)) (Ql p)) (ρ : Δ → Matrix (Fin N) (Fin N) (Ql p)) (d : Ql p),
-  ‖d‖ ≤ 1 → (∀ x, Small 0 (ρ x)) → (∀ x y, Small m (ρ (x * y) - ρ x * ρ y)) →
-  (∀ X, Small 0 X → ∃ c : Δ →₀ Ql p, (∀ x, ‖c x‖ ≤ 1) ∧ Small m (d • X - c.sum fun x a => a • ρ x)) →
-  (∀ c : Δ →₀ ℤ_[p], (∀ j, (c.sum fun x a => a • (R j x).trace) = 0) →
-    ‖d * c.sum fun x a => a • (ρ x).trace‖ ≤ ‖(p : Ql p)‖ ^ m) →
-  ∀ c : Δ →₀ ℤ_[p], (∀ j, (c.sum fun x a => a • R j x) = 0) → Small m (d ^ 2 • c.sum fun x a => a • ρ x)
 def PtBox : Prop := ∀ (p : ℕ) [Fact p.Prime] (N : ℕ) (lo hi : ℤ) (k : Fld) (P : Ideal Zb) (r : Rep N (Ol p)) (d : Ql p),
   lo ≤ hi → LocalLiftingRing.At p k P → IsRep (loc k P) r → d ≠ 0 → ‖d‖ ≤ 1 →
   (∀ m : ℕ, ∃ (Δ : Type) (_ : Monoid Δ) (J : Type) (_ : Fintype J) (n : J → ℕ)
@@ -84,18 +77,8 @@ def PtBox : Prop := ∀ (p : ℕ) [Fact p.Prime] (N : ℕ) (lo hi : ℤ) (k : Fl
     (∀ X, Small 0 X → ∃ c : Δ →₀ Ql p, (∀ x, ‖c x‖ ≤ 1) ∧ Small m (d • X - c.sum fun x a => a • ρ x)) ∧
     ∀ c : Δ →₀ ℤ_[p], (∀ j, (c.sum fun x a => a • (R j x).trace) = 0) →
       ‖d * c.sum fun x a => a • (ρ x).trace‖ ≤ ‖(p : Ql p)‖ ^ m) → IsSemistableWeightsInRange N lo hi k P r
-def TQs : Prop := ∀ (p : ℕ) [Fact p.Prime] (N : ℕ) (H : Subgroup G) (r : Rep N (Ql p)), IsHom H r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ H r →
-  ∃ (s : Finset G) (C : ℝ), (∀ g ∈ s, g ∈ H) ∧ 0 < C ∧ ∀ X ∈ Submodule.span (Ql p) ((fun g => (r g).val) '' H), ∀ ε : ℝ, 0 ≤ ε →
-    (∀ g ∈ s, ‖((r g).val * X).trace‖ ≤ ε) → ∀ i j, ‖X i j‖ ≤ C * ε
-def CrystallineSemisimpleLimit : Prop := ∀ (l : ℕ) [Fact l.Prime] (N : ℕ) (lo hi : ℤ) (k : Fld) [NumberField k] (P : Ideal Zb) (r : Rep N (Ol l)),
-  lo ≤ hi → P.IsMaximal → (l : Zb) ∈ P → IsRep (Gal k) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) →
-  (∀ m : ℕ, ∃ (J : Type) (_ : Fintype J) (ρ : J → Rep N (Ol l)) (D : Set G), D ⊆ Gal k ∧ (Gal k : Set G) ⊆ closure D ∧
-    (∀ j, IsRep (Gal k) (ρ j) ∧ IsSemistableWeightsInRange N lo hi k P (ρ j)) ∧ ∀ Q : MvPolynomial D (Ol l),
-      (∀ j, MvPolynomial.eval (fun g : D => (ρ j g).val.trace) Q = 0) →
-      (l : Ol l) ^ m ∣ MvPolynomial.eval (fun g : D => (r g).val.trace) Q) → IsSemistableWeightsInRange N lo hi k P r
 def ModularBoxImplication : Prop := (∀ (p : ℕ) [Fact p.Prime], TorsionLiu p) → (∀ (p : ℕ) [Fact p.Prime], T.SemistableRepLaws p) → PlaceLocalWeightRangeComparison → ModBox ∧ AlgBox
 def PointBoxImplication : Prop := AlgBox → FramedDeformation.CrystallineBox.TracesToMatrices → PtBox
-def CrystallineLimitImplication₂ : Prop := AlgBox → FramedDeformation.CrystallineBox.TQs → CrystallineSemisimpleLimit
 end glob
 
 end SemistableCompatibility.CrystallineLimits

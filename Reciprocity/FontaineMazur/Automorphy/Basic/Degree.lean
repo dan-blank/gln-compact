@@ -223,11 +223,6 @@ protected theorem HasLevel.levi (ha : HasLevel N a) (hb : HasLevel N b) : HasLev
     exact forall_blocks (‖at_ v ·‖ ≤ ‖(N : v.adicCompletion K)‖) (by simp) (ha.le v) (hb.le v) _ _,
    fun v i j => forall_blocks (‖at_ v ·‖ ≤ 1) (by simp) (ha.inv v) (hb.inv v) _ _⟩
 
-theorem levi_mem_ball (ha : a ∈ ball K k N) (hb : b ∈ ball K l N) : levi (a, b) ∈ ball K (k + l) N :=
-  have key {a : G K k} {b : G K l} (ha : SizeLE N a.val) (hb : SizeLE N b.val) : SizeLE N (levi (a, b)).val :=
-    ⟨fun v _ _ => forall_blocks (fun x => ‖at_ v (N • x)‖ ≤ 1) (by simp) (ha.1 v) (hb.1 v) _ _, archNorm_blocks ha.2 hb.2⟩
-  ⟨key ha.1 hb.1, key ha.2 hb.2⟩
-
 end
 
 theorem HasOscillation.levi_left {M : ℝ} {F : G K (k + l) → ℂ} (hF : HasOscillation N m M F) (b : G K l) : HasOscillation N m M fun a => F (levi (a, b)) :=

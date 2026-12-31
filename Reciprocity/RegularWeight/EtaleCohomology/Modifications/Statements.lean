@@ -52,10 +52,6 @@ def AffineBlowupFlatPart : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (ν : T
   ∃ (O' : β.B.M.Opens) (m : (O' : SmallScheme₂) ⟶ Sp (NCh Γ(U.M, ⊤) σ t)), β.B.spᶜ ⊆ O' ∧ IsClosedImmersion m ∧
     m ≫ specMapOfRingHom₂ (algebraMap Γ(U.M, ⊤) _) = O'.ι ≫ β.a ≫ U.M.isoSpec.hom ∧
     ∀ y : β.B.Pt, y.red.pt ∈ O' ↔ ν.v ((y.map β.a β.ov).ev (W := ⊤) (by simp) σ) ≤ ν.v t
-def BlowupModificationExists : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (ν : TraitValuation O) (A : IntegralModel₂ O K) (J : Type) (Δ : DegreeFunctions ν A J) (μ : ModelModification Λ A) (j : J) (r : ℚ),
-  0 ≤ r → ∃ (μ' : ModelModification Λ A) (o : μ'.Over μ), μ'.Cut Δ j r ∧ ∀ Y : μ.B.M.Opens, Flat (Y.ι ≫ μ.B.f) →
-    (∀ x ∈ Y, ∃ (V : μ.B.M.Opens) (a : Δ.I) (h : V ≤ μ.a ⁻¹ᵁ Δ.U a) (t : O), x ∈ V ∧ t ≠ 0 ∧ ν.v t = r ∧
-      (μ.B.cst V t ∣ μ.a.appLE (Δ.U a) V h (Δ.δ a j) ∨ μ.a.appLE (Δ.U a) V h (Δ.δ a j) ∣ μ.B.cst V t)) → IsIso (o.r ∣_ Y)
 def ModificationOverProperties : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (ν : TraitValuation O) (A : IntegralModel₂ O K) (J : Type) (Δ : DegreeFunctions ν A J),
   (∀ (μ' μ : ModelModification Λ A) (o : μ'.Over μ), IsProper o.r ∧ IsIso o.d ∧ (∀ j r, μ.Cut Δ j r → μ'.Cut Δ j r) ∧
     (∀ T S, μ.Rep T S → μ'.Rep (o.r ⁻¹' T) S) ∧ (∀ (μ'' : ModelModification Λ A) (o' : μ''.Over μ'), ∃ o'' : μ''.Over μ, o''.r = o'.r ≫ o.r ∧
@@ -67,30 +63,6 @@ def ModificationOverProperties : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (
   (∀ (μ : ModelModification Λ A) j r, μ.Cut Δ j r → (∃ T, μ.Rep T {y | (r : ℝ) < Δ.deg j y}) ∧ ∃ T, μ.Rep T {y | Δ.deg j y < r}) ∧
   (∀ (μ : ModelModification Λ A), ∃ o : μ.Over μ, o.r = 𝟙 _ ∧ ∀ s s' b, o.pul s s' b = dgo Λ μ.B s s' b) ∧
   (ModelModification.refl Λ A).Fine Δ ∧ (∀ j y, 0 ≤ Δ.deg j y) ∧ ∀ (μ : ModelModification Λ A) (T T' : Set μ.B.M) (S : Set A.Pt), μ.Rep T S → μ.Rep T' S → T = T'
-def FibCl : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (A A₀ : IntegralModel₂ O K) (p : Cov A A₀) (μ₀ : ModelModification Λ A₀) (μ : ModelModification Λ A),
-  ∃ (μ' : ModelModification Λ A) (_ : μ'.Over μ) (p' : Cov μ'.B μ₀.B), p'.π ≫ μ₀.a = μ'.a ≫ p.π ∧ UniversalPushforwardBaseChange Λ p'.π ∧
-    ∀ (Y : A.M.Opens) (Y₀ : A₀.M.Opens), Y ≤ p.π ⁻¹ᵁ Y₀ → IsIso (μ₀.a ∣_ Y₀) → IsIso (μ.a ∣_ Y) → IsIso (μ'.a ∣_ Y)
-def ModelModification.ovR {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {A : IntegralModel₂ O K} (μ : ModelModification Λ A) :
-    μ.Over (ModelModification.refl Λ A) where
-  r := μ.a
-  w := Category.comp_id _
-  pbc := μ.pbc
-  d := μ.d
-  wd := μ.w
-def pcU {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] (U : IntegralModel₂ O K) {k : ℕ} (s : Fin k → Γ(U.M, ⊤)) :
-    TruncationPiece U.M := ⟨∅, isClosed_empty, U.M.basicOpen (∏ j, s j), Set.empty_disjoint _, spP U⟩
-def AffineModelLimitProperty : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (ν : TraitValuation O) (U : IntegralModel₂ O K) [IsAffine U.M] (k : ℕ) (s : Fin k → Γ(U.M, ⊤))
-  (t₀ : O), t₀ ≠ 0 → (∀ j, s j ∣ globalConstant U.f t₀) → ∀ b : ℤ,
-  (∀ z : HS Λ U (pcU U s) b, ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ (μ' : ModelModification Λ U) (c : ℝ) (T : Set μ'.B.M)
-    (hT : μ'.Rep T {y | ∀ j, ν.v (y.ev (W := ⊤) (by simp) (s j)) < c}), 0 < c → c ≤ c₀ →
-    μ'.ovR.pul (pcU U s) ((pcU U s).pre μ'.a) b z ∈
-      Set.range (dgo Λ μ'.B (TruncationPiece.cut (ClosedPair.cl T hT.1)) ((pcU U s).pre μ'.a) b)) ∧
-  ∀ (c₁ : ℝ) (μ₁ : ModelModification Λ U) (T₁ : Set μ₁.B.M) (hT₁ : μ₁.Rep T₁ {y | ∀ j, ν.v (y.ev (W := ⊤) (by simp) (s j)) < c₁}),
-    0 < c₁ → ∀ x : HS Λ μ₁.B (TruncationPiece.cut (ClosedPair.cl T₁ hT₁.1)) b,
-    dgo Λ μ₁.B (TruncationPiece.cut (ClosedPair.cl T₁ hT₁.1)) ((pcU U s).pre μ₁.a) b x = 0 → ∃ c₀ : ℝ, 0 < c₀ ∧
-    ∀ (μ' : ModelModification Λ U) (o : μ'.Over μ₁) (c : ℝ) (T : Set μ'.B.M)
-    (hT : μ'.Rep T {y | ∀ j, ν.v (y.ev (W := ⊤) (by simp) (s j)) < c}), 0 < c → c ≤ c₀ →
-    o.pul (TruncationPiece.cut (ClosedPair.cl T₁ hT₁.1)) (TruncationPiece.cut (ClosedPair.cl T hT.1)) b x = 0
 section
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 abbrev NaiveChartFamily (A : Type) [CommRing A] [Algebra O A] {k : ℕ} (s : Fin k → A) (t : O) : Type :=

@@ -102,8 +102,6 @@ theorem nonempty_hull : Nonempty T.Hull := by
     · exact mul_le_mul hK.2 ((pow_le_pow_left₀ (sqrt_nonneg _) (sqrt_le_iff.2 ⟨p.cast_nonneg, by nlinarith⟩) _).trans
         (pow_le_pow_right₀ one (mod_cast hK.1.2))) (by positivity) (by positivity)
 
-def hull : T.Hull := T.nonempty_hull.some
-
 variable {T}
 
 theorem Hull.level_le (H : T.Hull) {S : W.Stage} {X : ℝ} (sees : T.Sees S X) {n : ℕ}

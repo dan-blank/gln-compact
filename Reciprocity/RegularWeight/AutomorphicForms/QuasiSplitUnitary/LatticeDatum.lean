@@ -160,18 +160,6 @@ def NoLow (S : Finset (Pl E)) (θ : T →ₐ[ℂ] ℂ) (v : Pl E) : Prop :=
       ∀ k < Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E), ∀ x : coefficientCohomology a' ρ (rationalToAdelicUnitary₂ E) k,
         (∀ p, t' p • x = algebraMap ℂ T' (θ (t p)) • x) → x = 0
 end chr
-def Chr : Prop := UnitaryTraceFormula.AllK fun E _ _ => UnitaryTraceFormula.IsLargeCMField E (2 * Rank.r) → ∀ (wt : (E →+* ℂ) → Fin (2 * Rank.r) → ℤ) (V : Type) [AddCommGroup V]
-  [Module ℂ V] (ρ : Representation ℂ (UUq E) V) (L : Level ℂ (UUa E)) (S : Finset (Pl E)) (T : Type) [CommRing T]
-  [Algebra ℂ T] (a : L.Act T), IsUnitaryGroupWeightRep wt ρ → UnitaryProductLevel L S → (∃ w ∈ S, TypeAt L w) → ∀ k,
-  (∃ s : Finset (coefficientCohomology a ρ (rationalToAdelicUnitary₂ E) k), (∀ x ∈ s, ∀ t w n, w ∉ S → SphOp a w n t → ∃ z : ℂ, t • x = algebraMap ℂ T z • x) ∧
-    ∀ x, ∃ z : coefficientCohomology a ρ (rationalToAdelicUnitary₂ E) k → ℂ, x = ∑ y ∈ s, algebraMap ℂ T (z y) • y) ∧
-  ∀ (x : coefficientCohomology a ρ (rationalToAdelicUnitary₂ E) k) (θ : T →ₐ[ℂ] ℂ) (v v' : Pl E), x ≠ 0 → (∀ t, t • x = algebraMap ℂ T (θ t) • x) → Aux S v v' →
-    NoLow a ρ S θ v → NoLow a ρ S θ v' →
-    k = Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E) ∧ ∃ Pi : Cusp E (Fin (2 * Rank.r)), UnitaryTraceFormula.Coh wt Pi ∧ UnitaryTraceFormula.SphIn Pi ∧ ∀ w j, cP w ≠ w → IsLocalUnitaryEmbedding w j →
-      ∃ y : (Pi.loc w).Y, y ≠ 0 ∧ (∀ z (h : j z ∈ L.K), (Pi.loc w).π z y = (L.χ ⟨j z, h⟩ : ℂ) • y) ∧
-        ∀ t z, a.op t - MonoidAlgebra.mapDomain j z ∈ L.ideal → (Pi.loc w).π.asAlgebraHom z y = θ t • y
-def ChrOf : Prop := DeRhamInputs → DeRhamIsomorphism → HarmonicCuspFormsInject → CuspidalLevelClassesHarmonic → CohIso → HarmonicModuleStatement → UnitaryDatumExists → HtU → UnitaryGroupCusps → UnitaryCohomologyComparison → UnitarySupertraceFormula → UpU → UnitaryTraceFormula.SpectralInputs → UnitaryTraceFormula.Up →
-  UnitaryTraceFormula.Geo → EulerPoincareLefschetz → UnitaryWhittaker.IwasawaDecompositionAll → UnitaryWhittaker.UnitarySiegelSetAll → UnitaryWhittaker.THt → UnitaryWhittaker.UnitaryMeasureAll → UnitaryWhittaker.TDec → TwistedTraceFormula.C.DegreeInvariance → TwistedTraceFormula.C.DegreeSupermodularNorthcott → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → Chr
 end AutomorphicCohomology
 end
 end
@@ -213,11 +201,7 @@ structure IsCuspidalType (p k r₀ : ℕ) (J : Subgroup (GLv (Fin (2 * n)) w)) (
 end fs
 def FSEx : Prop := ∀ (F : Type) [Field F] [NumberField F] (w : Pl F) (n p k r₀ : ℕ), p.Prime → (p : 𝓞 F) ∈ w.asIdeal → 0 < n →
   ∃ J lam X, IsCuspidalType (w := w) (n := n) p k r₀ J lam X
-def WeakApproximationGL : Prop := ∀ (F : Type) [Field F] [NumberField F] (N m : ℕ) (S : Finset (Pl F)) (g : ArithmeticGroupCohomology.GLa F N),
-  ∃ γ : ArithmeticGroupCohomology.GLq F N, ∀ w ∈ S, ArithmeticGroupCohomology.localComponentGL w ((ArithmeticGroupCohomology.rationalToAdelicGL₅ F N γ)⁻¹ * g) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w N m
 variable [Rank]
-def WeakApproximationUnitary : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (m : ℕ) (S : Finset (Pl E)) (g : UUa E),
-  ∃ γ : UUq E, ∀ w ∈ S, unitaryLocalComponent w ((rationalToAdelicUnitary₂ E γ)⁻¹ * g) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w (2 * Rank.r) m
 section chr
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {L : Level ℂ (UUa E)} {T : Type} [CommRing T] [Algebra ℂ T] (a : L.Act T)
   {V : Type} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (UUq E) V)

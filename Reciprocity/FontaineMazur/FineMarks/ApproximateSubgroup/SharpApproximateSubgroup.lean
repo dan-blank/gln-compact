@@ -95,15 +95,6 @@ theorem Arrow.pair_mono_left [S.IsCrudeSubgroup₂ x] [S.IsCrudeSubgroup₂ x'] 
 theorem Arrow.pair_mono_right [S.IsCrudeSubgroup₂ z] [S.IsCrudeSubgroup₂ z'] (k : S.Arrow (fun _ a => a) z z') (x) [h : S.IsCrudeSubgroup₂ x] :
     S.Small fun i => (β i).pair (x i) (z i) - (β i).pair (x i) (z' i) := by simpa using h.zero.exchange β k
 
-theorem IsCrudeSubgroup₂.pair_le_left (h : S.IsCrudeSubgroup₂ x) (k : S.IsCrudeSubgroup₂ z) : S.Small fun i => (β i).pair (x i) (z i) + (P i).mass (x i) := by
-  simpa using k.neg.pair_mono_right β x
-
-theorem IsCrudeSubgroup₂.pair_le_right (h : S.IsCrudeSubgroup₂ x) (k : S.IsCrudeSubgroup₂ z) : S.Small fun i => (β i).pair (x i) (z i) + (P i).mass (z i) := by
-  simpa using h.neg.pair_mono_left β z
-
-theorem IsCrudeSubgroup₂.norm_sq_le_dim (h : S.IsCrudeSubgroup₂ x) : S.Small fun i => ‖x i‖ ^ 2 + (P i).mass (x i) := by
-  simpa only [Points.Pairing.pair_self] using h.pair_le_left (fun i => (P i).innerPairing) h
-
 variable (S) in
 structure IsSharp (y : ∀ i, (P i).Point (A i)) : Prop where
   isCrudeSubgroup : S.IsCrudeSubgroup₂ y

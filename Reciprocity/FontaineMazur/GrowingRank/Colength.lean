@@ -116,11 +116,6 @@ theorem Above.length_eq (h : Above 𝔭 n L) : Module.length (𝓞 F) ((ι → �
   obtain ⟨t, e, unit, -, rfl⟩ := h.exists_conditions
   rw [length_conditions unit, colength_conditions unit]
 
-theorem Above.colength_le (h : Above 𝔭 n L) : colength L ≤ n * card ι := by
-  classical
-  obtain ⟨t, e, unit, le, rfl⟩ := h.exists_conditions
-  simpa [colength_conditions unit, mul_comm] using Finset.sum_le_sum (s := .univ) fun i _ => le i
-
 theorem Above.colength_lt (h : Above 𝔭 n L) (lt : L < L') : colength L' < colength L := by
   have := Order.coheight_add_one_le lt
   rw [← Module.length_quotient, ← Module.length_quotient, h.length_eq, Above.length_eq (h.trans lt.le)] at this

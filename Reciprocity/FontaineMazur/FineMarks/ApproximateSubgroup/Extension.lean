@@ -44,11 +44,6 @@ structure IsExtension (ι : ∀ i, A' i →+ A i) (q : ∀ i, A i →+ A'' i) (K
 variable {S} {ι : ∀ i, A' i →+ A i} {q : ∀ i, A i →+ A'' i} {K' : ∀ i, Set (A' i)} {K : ∀ i, Set (A i)}
   {K'' : ∀ i, Set (A'' i)} {e : ∀ i, A'' i × A' i ≃ A i}
 
-variable (ι q) in
-theorem IsApprox.isExtension (h : S.IsApprox K) :
-    S.IsExtension ι q (fun i => almostPreimage (ι i) (K i)) K fun i => q i '' K i :=
-  ⟨fun _ _ => (isAlmostHom ι).within_preimage h, fun _ _ => (isAlmostHom q).within_image⟩
-
 theorem IsAlmostHom.within_equiv_image {e : ∀ i, A i ≃ A' i} (h : S.IsAlmostHom fun i => e i) {Ω : I → Type}
     {f : ∀ i, Ω i → A' i} : (S.Within f fun i => e i '' K i) ↔ S.Within (fun i x => (e i).symm (f i x)) K :=
   ⟨Maps.within (maps_of_mem (by simp)) h.symm, fun w => by simpa using maps_image.within h w⟩

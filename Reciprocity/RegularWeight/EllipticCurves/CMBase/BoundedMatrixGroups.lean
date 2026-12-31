@@ -833,9 +833,6 @@ theorem eq_scalar_of_tracelessPart_eq_zero {X : Matrix (Fin m) (Fin m) F} (h : t
 theorem eq_tracelessPart_add_scalar [CharZero F] (X : Matrix (Fin m) (Fin m) F) : X = tlL m X + (X.trace / (m : F)) • 1 := by
   rw [tracelessPart_apply, sub_add_cancel]
 
-theorem tracelessPart_of_trace_eq_zero {X : Matrix (Fin m) (Fin m) F} (h : X.trace = 0) : tlL m X = X := by
-  rw [tracelessPart_apply, h, zero_div, zero_smul, sub_zero]
-
 theorem decomp {X : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) F} (h12 : p12 X = 0) (h21 : p21 X = 0) :
     X = fromBlocks (p11 X) 0 0 (p22 X) := by
   conv_lhs => rw [← fromBlocks_toBlocks X]

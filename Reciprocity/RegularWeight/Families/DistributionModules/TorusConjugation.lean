@@ -9,45 +9,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 section
 
 noncomputable section
-namespace PhiModuleTheory.TorusConjugation
-open ChangeOfWeight
-
-theorem claimT : ChangeOfWeight.T.ClaimT := by
-  intro O _ m ϖ s e he n₀ hn hn1
-  refine Matrix.ext fun i j => ?_
-  rw [Matrix.mul_diagonal, Matrix.mul_assoc, Matrix.diagonal_mul]
-  simp only [Matrix.mul_apply, Matrix.map_apply, Matrix.of_apply]
-  rw [Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  by_cases hik : i ≤ k
-  · by_cases hkj : k ≤ j
-    · rw [if_pos hik]
-      have hek : e k ≤ e i := he hik
-      have hej : e j ≤ e k := he hkj
-      rcases eq_or_lt_of_le hkj with h | h
-      · subst h
-        simp only [uS, if_true]
-        have h1 : ϖ ^ e i = ϖ ^ (e i - e k) * ϖ ^ e k := by rw [pow_sub_mul_pow _ hek]
-        rw [h1]; simp only [map_mul]; ring
-      · have hne : k ≠ j := ne_of_lt h
-        simp only [uS, if_neg hne, dif_pos h]
-        have h1 : ϖ ^ e i = ϖ ^ (e i - e k) * ϖ ^ (e k - e j) * ϖ ^ e j := by
-          rw [mul_assoc, pow_sub_mul_pow _ hej, pow_sub_mul_pow _ hek]
-        rw [h1]; simp only [map_mul, ← MvPowerSeries.c_eq_algebraMap]; ring
-    · have h0 : ∀ (y : PositiveRoot m → MvPowerSeries (PositiveRoot m) O), uS ϖ s y k j = 0 := fun y => by
-        have hne : k ≠ j := fun h => hkj (le_of_eq h)
-        have hlt : ¬ k < j := fun h => hkj (le_of_lt h)
-        simp only [uS, if_neg hne, dif_neg hlt]
-      rw [h0, h0]; simp
-  · have h0 : n₀ i k = 0 := hn (lt_of_not_ge hik)
-    rw [if_neg hik, h0]; simp
-
-end PhiModuleTheory.TorusConjugation
-end
-end
-section
-
-noncomputable section
 namespace PhiModuleTheory.WeightedDegreeMembership
 open ChangeOfWeight
 
@@ -126,35 +87,6 @@ theorem termBoundL {ϖ : A} {w : ι → ℕ} {d : ℕ} {f : MvPowerSeries ι A} 
   rw [MvPowerSeries.coeff_C_mul]
   exact memMono (by omega) (memMul (hf j) (prodBound ϖ w a y hy j l))
 
-theorem termBoundJ {ϖ : A} {w : ι → ℕ} {d : ℕ} {f : MvPowerSeries ι A} (a : ι → A)
-    (y : ι → MvPowerSeries ι A) (hf : HasWeightedBound ϖ w d f) (j l : ι →₀ ℕ) :
-    MvPowerSeries.coeff l (MvPowerSeries.C (MvPowerSeries.coeff j f) *
-      j.prod fun i k => (MvPowerSeries.C (a i) + y i) ^ k) ∈ Ideal.span {ϖ ^ (weightedDegree w j - d)} := by
-  rw [MvPowerSeries.coeff_C_mul]
-  exact Ideal.mul_mem_right _ _ (hf j)
-
-theorem psubBound {ϖ : A} {w : ι → ℕ} {d : ℕ} {f : MvPowerSeries ι A} (a : ι → A)
-    {y : ι → MvPowerSeries ι A} (hf : HasWeightedBound ϖ w d f) (hy : ∀ i, HasWeightedBound ϖ w (w i) (y i))
-    (S : Finset (ι →₀ ℕ)) (l : ι →₀ ℕ) :
-    MvPowerSeries.coeff l (psub f a y S) ∈ Ideal.span {ϖ ^ (weightedDegree w l - d)} := by
-  unfold psub; rw [map_sum]
-  exact Ideal.sum_mem _ fun j _ => termBoundL a hf hy j l
-
-theorem psubDiff {ϖ : A} {w : ι → ℕ} {d : ℕ} {f : MvPowerSeries ι A} (a : ι → A)
-    (y : ι → MvPowerSeries ι A) (hf : HasWeightedBound ϖ w d f) (M : ℕ) (S T : Finset (ι →₀ ℕ))
-    (hS : ∀ j, weightedDegree w j ≤ M → j ∈ S) (hT : ∀ j, weightedDegree w j ≤ M → j ∈ T) (l : ι →₀ ℕ) :
-    MvPowerSeries.coeff l (psub f a y S) - MvPowerSeries.coeff l (psub f a y T) ∈
-      Ideal.span {ϖ ^ (M + 1 - d)} := by
-  classical
-  unfold psub; rw [map_sum, map_sum, ← Finset.sum_sdiff_sub_sum_sdiff]
-  refine Ideal.sub_mem _ (Ideal.sum_mem _ fun j hj => ?_) (Ideal.sum_mem _ fun j hj => ?_)
-  · rw [Finset.mem_sdiff] at hj
-    have : ¬ weightedDegree w j ≤ M := fun h => hj.2 (hT j h)
-    exact memMono (by omega) (termBoundJ a y hf j l)
-  · rw [Finset.mem_sdiff] at hj
-    have : ¬ weightedDegree w j ≤ M := fun h => hj.2 (hS j h)
-    exact memMono (by omega) (termBoundJ a y hf j l)
-
 end PhiModuleTheory.WeightedDegreeMembership
 end
 end
@@ -194,27 +126,9 @@ theorem weightBound_X (ϖ : A) (w : ι → ℕ) (a : ι) : HasWeightedBound ϖ w
     rw [this, Nat.sub_self, pow_zero, Ideal.span_singleton_one]; exact Submodule.mem_top
   · exact Ideal.zero_mem _
 
-theorem weightBound_C_pow_mul_C_mul_X {ϖ : A} {w : ι → ℕ} {d k : ℕ} (c : A) (a : ι) (h : w a ≤ d + k) :
-    HasWeightedBound ϖ w d (MvPowerSeries.C (ϖ ^ k) * (MvPowerSeries.C c * MvPowerSeries.X a)) :=
-  keyEst (weightBound_C ϖ w 0 c) (weightBound_X ϖ w a) (by omega)
-
-theorem coefMulR {I : Ideal A} {f g : MvPowerSeries ι A} (hg : ∀ j, MvPowerSeries.coeff j g ∈ I) :
-    ∀ j, MvPowerSeries.coeff j (f * g) ∈ I := fun j => by
-  classical
-  rw [MvPowerSeries.coeff_mul]
-  exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_left _ _ (hg p.2)
-
-theorem coefMulL {I : Ideal A} {f g : MvPowerSeries ι A} (hf : ∀ j, MvPowerSeries.coeff j f ∈ I) :
-    ∀ j, MvPowerSeries.coeff j (f * g) ∈ I := fun j => by
-  rw [mul_comm]; exact coefMulR hf j
-
 theorem coeff_C_mul_mem₂ {I : Ideal A} {x : A} (hx : x ∈ I) (f : MvPowerSeries ι A) :
     ∀ j, MvPowerSeries.coeff j (MvPowerSeries.C x * f) ∈ I := fun j => by
   rw [MvPowerSeries.coeff_C_mul]; exact Ideal.mul_mem_right _ _ hx
-
-theorem coefAdd {I : Ideal A} {f g : MvPowerSeries ι A} (hf : ∀ j, MvPowerSeries.coeff j f ∈ I)
-    (hg : ∀ j, MvPowerSeries.coeff j g ∈ I) : ∀ j, MvPowerSeries.coeff j (f + g) ∈ I := fun j => by
-  rw [map_add]; exact Ideal.add_mem _ (hf j) (hg j)
 
 theorem coefSub {I : Ideal A} {f g : MvPowerSeries ι A} (hf : ∀ j, MvPowerSeries.coeff j f ∈ I)
     (hg : ∀ j, MvPowerSeries.coeff j g ∈ I) : ∀ j, MvPowerSeries.coeff j (f - g) ∈ I := fun j => by
@@ -419,53 +333,9 @@ theorem memBox {ι : Type} [Fintype ι] [DecidableEq ι] (w : ι → ℕ) (hw : 
   refine ⟨zero_le, Finsupp.le_def.2 fun i => ?_⟩
   simpa using le_trans (entryLe w hw j i) hj
 
-theorem memSmod {A : Type} [CommRing A] (ϖ x : A) (n : ℕ) :
-    x ∈ ((Ideal.span {ϖ}) ^ n • ⊤ : Submodule A A) ↔ x ∈ Ideal.span {ϖ ^ n} := by
-  rw [smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow]
-
-theorem substMain : ChangeOfWeight.T.WtSubst := by
-  intro A _ ι _ ϖ w d f a y hA hw hf hy
-  classical
-  have hyB : ∀ i, HasWeightedBound ϖ w (w i) (y i) := fun i => (hy i).1
-  have hcauchy : ∀ l : ι →₀ ℕ, ∀ {m n : ℕ}, m ≤ n →
-      MvPowerSeries.coeff l (psub f a y (expBox ι (m + d))) ≡
-        MvPowerSeries.coeff l (psub f a y (expBox ι (n + d)))
-        [SMOD ((Ideal.span {ϖ}) ^ m • ⊤ : Submodule A A)] := by
-    intro l m n hmn
-    rw [SModEq.sub_mem, memSmod]
-    exact memMono (by omega) (psubDiff a y hf (m + d) _ _ (memBox w hw _)
-      (fun j hj => memBox w hw _ j (by omega)) l)
-  choose L hL using fun l => hA.toIsPrecomplete.prec (hcauchy l)
-  have hL' : ∀ l n, MvPowerSeries.coeff l (psub f a y (expBox ι (n + d))) - L l ∈
-      Ideal.span {ϖ ^ n} := fun l n => by
-    have := hL l n
-    rwa [SModEq.sub_mem, memSmod] at this
-  let g : MvPowerSeries ι A := fun l => L l
-  have hcg : ∀ l, MvPowerSeries.coeff l g = L l := fun l => rfl
-  refine ⟨g, fun l => ?_, fun N => ⟨N + d, fun S hS l => ?_⟩⟩
-  · rw [hcg]
-    have h1 := psubBound a hf hyB (expBox ι (weightedDegree w l - d + d)) l
-    have h2 := hL' l (weightedDegree w l - d)
-    have : L l = MvPowerSeries.coeff l (psub f a y (expBox ι (weightedDegree w l - d + d))) -
-        (MvPowerSeries.coeff l (psub f a y (expBox ι (weightedDegree w l - d + d))) - L l) := by ring
-    rw [this]
-    exact Ideal.sub_mem _ h1 h2
-  · rw [hcg]
-    have h1 := hL' l N
-    have h2 := memMono (m := N) (by omega)
-      (psubDiff a y hf (N + d) _ S (memBox w hw _) hS l)
-    have : L l - MvPowerSeries.coeff l (psub f a y S) =
-        -(MvPowerSeries.coeff l (psub f a y (expBox ι (N + d))) - L l) +
-        (MvPowerSeries.coeff l (psub f a y (expBox ι (N + d))) -
-          MvPowerSeries.coeff l (psub f a y S)) := by ring
-    rw [this]
-    exact Ideal.add_mem _ (neg_mem h1) h2
-
 end PhiModuleTheory.WMain
 
 namespace ChangeOfWeight
-
-theorem wtSubstHolds : ChangeOfWeight.T.WtSubst := PhiModuleTheory.WMain.substMain
 
 theorem wtInvHolds : ChangeOfWeight.T.WtInv := PhiModuleTheory.FixedPointBounds.invMain
 
@@ -606,9 +476,6 @@ def distributionAction (hK : Ker A Δ ϖ 𝔪 B J deg K) (δ : Δ) : Module.End 
     funext l
     rw [Pi.smul_apply, Algebra.smul_def]
     ring
-
-theorem distributionAction_apply (hK : Ker A Δ ϖ 𝔪 B J deg K) (δ : Δ) (μ : J → B) (j : J) :
-    distributionAction hK δ μ j = pair ϖ (K δ j) μ := rfl
 
 theorem pair_kernel_one (hK : Ker A Δ ϖ 𝔪 B J deg K) (μ : J → B) (j : J) : pair ϖ (K 1 j) μ = μ j := by
   have := hK.cpl

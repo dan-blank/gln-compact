@@ -282,9 +282,6 @@ variable {T 𝒢 N : Type} [CommRing T] [Group 𝒢] [AddCommGroup N] [Module T 
 theorem mem_fixedVectors_iff₂ {J : Subgroup 𝒢} {x : N} : x ∈ fixedVectors₂ ρ J ↔ ∀ u ∈ J, ρ u x = x := by
   simp [fixedVectors₂, Submodule.mem_iInf, sub_eq_zero]
 
-theorem fixedVectors_anti₂ {J J' : Subgroup 𝒢} (h : J ≤ J') : fixedVectors₂ ρ J' ≤ fixedVectors₂ ρ J := fun _ hx =>
-  (mem_fixedVectors_iff₂ ρ).2 fun u hu => (mem_fixedVectors_iff₂ ρ).1 hx u (h hu)
-
 def IsHeckeCosetRepresentatives₂ (U V : Subgroup 𝒢) (g : 𝒢) (X : Finset 𝒢) : Prop :=
   (∀ x ∈ X, x ∈ U) ∧ ∀ u ∈ U, ∃! x, x ∈ X ∧ g⁻¹ * (x⁻¹ * u) * g ∈ V
 

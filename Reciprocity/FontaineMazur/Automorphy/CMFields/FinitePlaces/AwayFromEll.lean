@@ -92,28 +92,4 @@ end
 
 variable [Borrowed] [Inputs.EllipticCurves] [Correspondence] [Modularity] {v : Place F}
 
-theorem IsAttached.parameterTrace_eq_away_from_ell_of_cm (h : IsAttached σ.toRingHom w τ π) (hF : IsTotallyReal F ∨ IsCMField F) (ne : v.residueChar ≠ ℓ) {g : CharactersWithLocalConditions.G}
-    (mem : g ∈ (WeilDeligneTheory.ptV F v).W) (neg : WeilDeligneTheory.deg F (WeilDeligneTheory.ptV F v).P g < 0) :
-    WeilDeligneTheory.chP _ ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) g = σ (τ g) * WeilDeligneTheory.nrm F (WeilDeligneTheory.ptV F v).P (w / 2) g := by
-  obtain ⟨bad, ar⟩ := h.choose_spec.1.1
-  obtain ⟨x, carries⟩ := exists_carries_place v
-  obtain ⟨j, φ, pos, deg, rfl, -, norm⟩ := carries.exists_degree mem neg
-  obtain ⟨k, out⟩ := QuotientGroup.mk_out_eq_mul (galois F) x
-  rw [norm, h.parameterTrace_eq_of_twists_cm hF (t := fun y φ => τ (y.out⁻¹ * φ.val * y.out)) (fun y => (ar.continuous.comp (by fun_prop)).continuousOn)
-    (fun χ _ ⟨_, ar⟩ P belongs φ deg => trace_eq_of_belongs (isComplete _) ar.induce belongs ne pos deg) carries deg
-    ((galois_eq F).ge ((WeilDeligneTheory.weil.le _).2 mem).2), out, ← ar.isTrace.conj _ k.2 (x⁻¹ * φ * x)]
-  simp only [mul_inv_rev, mul_assoc, div_eq_mul_inv]
-
-theorem IsAttached.matchesAway [Transfers] {ρ : Gal(CharactersWithLocalConditions.Qb/F) →* GL (Fin r) (PadicAlgCl ℓ)} (h : IsAttached σ.toRingHom w (extendedTrace ρ) π)
-    (hF : IsTotallyReal F ∨ IsCMField F) (cont : Continuous ρ) (ne : v.residueChar ≠ ℓ) : MatchesAway σ.toRingHom ρ w ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v) := by
-  obtain ⟨bad, ar⟩ := h.choose_spec.1.1
-  refine ⟨exists_isWeilDeligne_of_ne_residueChar cont ne, fun V hV => isParameterOf_of_bound σ V ((h.tempered hF).1 v) w (fun g neg => ?_) (exists_weight_le ar ne hV)⟩
-  obtain ⟨c, eq⟩ := hV.awd.w g
-  obtain ⟨a, ha⟩ := (galois_eq F).ge ((WeilDeligneTheory.weil.le _).2 g.2).2
-  have trace : extendedTrace ρ g.val = (matrixOf ρ g.val).trace := by rw [← ha, matrixOf_apply, extendedTrace_inclusion]
-  rw [h.parameterTrace_eq_away_from_ell_of_cm hF ne g.2 neg, trace, eq, WeilDeligneTheory.trace_exp (V.rel g) (fun e => ?_) V.nil]
-  · rfl
-  exact (zpow_lt_one_of_neg₀ (a := ((WeilDeligneTheory.ptV F v).q : ℚ)) (mod_cast (WeilDeligneTheory.weil.phi _).2.2.1) neg).ne
-    (Rat.cast_injective (α := PadicAlgCl ℓ) (by simpa using e))
-
 end FontaineMazurTheory.Automorphy.CMFields

@@ -968,8 +968,6 @@ def toF (E' : Cf p) : OE E' →+* E' where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem coe_integersToField {E' : Cf p} (o : OE E') : ((toF E' o : E') : Ql p) = o := rfl
-
 theorem norm_integersToField_le_one {E' : Cf p} (o : OE E') : ‖toF E' o‖ ≤ 1 := (LocalLiftingRing.mem_coefficientRing_iff.1 o.2).2
 
 theorem norm_coe {E' : Cf p} (x : E') : ‖x‖ = ‖(x : Ql p)‖ := rfl

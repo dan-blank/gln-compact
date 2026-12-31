@@ -11,13 +11,6 @@ open Completion Completion.Descent Character Character.Euler
 
 variable {F : Type} [Field F] [NumberField F] {bad bad' : Finset ℕ} {Z Z' : Completion.System F} {Y : Completion.System ℚ}
 
-omit [NumberField F] in
-theorem traces_product (Z Z' : Completion.System F) : traces (product Z Z') = traces Z * traces Z' := by
-  ext v
-  have left (a : ℂ) : ((Z' v).map (a * ·)).sum = a * (Z' v).sum := (map_multiset_sum (AddMonoidHom.mulLeft a) _).symm
-  simp only [traces, product, Multiset.sum_bind, left, Pi.mul_apply]
-  exact (map_multiset_sum (AddMonoidHom.mulRight (Z' v).sum) _).symm
-
 private theorem almost_all_good (bad : Finset ℕ) : ∀ᶠ v : Place F in cofinite, v.residueChar ∉ bad :=
   tendsto_residueChar.eventually bad.eventually_cofinite_notMem
 

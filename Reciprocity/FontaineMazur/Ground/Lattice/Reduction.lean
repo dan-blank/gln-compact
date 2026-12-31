@@ -17,8 +17,6 @@ namespace Red
 
 variable {h : 0 < δ}
 
-theorem lat_injective : Function.Injective (lat : E.Red h → E.Lat) := fun _ _ => Red.ext
-
 @[reducible] def lattice : Lattice (E.Red h) where
   le A B := A.lat ≤ B.lat
   le_refl _ := le_rfl
@@ -101,8 +99,6 @@ theorem le_def {A B : E.Red h} : A ≤ B ↔ A.lat ≤ B.lat := .rfl
 
 @[simp] theorem lat_bot : (⊥ : E.Red h).lat = -δ +ᵥ E.o := rfl
 
-theorem boundedBy : A.lat.BoundedBy δ := ⟨h.le, A.ge, A.le.trans (Lat.le_vadd h.le _)⟩
-
 theorem val_eq : val A = E.dim + val A.lat / size δ := rfl
 
 theorem val_lat : val A.lat = size δ * (val A - E.dim) := by
@@ -112,8 +108,6 @@ theorem val_lat : val A.lat = size δ * (val A - E.dim) := by
 theorem dist_eq : dist A B = dist A.lat B.lat / size δ := rfl
 
 theorem relVal_eq : relVal A B = relVal A.lat B.lat / size δ := by simp only [relVal, val_eq, lat_inf]; ring
-
-theorem dist_lat : dist A.lat B.lat = size δ * dist A B := by rw [dist_eq, mul_div_cancel₀ _ (size_pos h).ne']
 
 theorem relVal_lat : relVal A.lat B.lat = size δ * relVal A B := by
   rw [relVal_eq, mul_div_cancel₀ _ (size_pos h).ne']
@@ -135,18 +129,6 @@ theorem continuous_iff {α : Type*} [TopologicalSpace α] {f : α → E.Red h} :
 theorem tendsto_iff {α : Type*} {l : Filter α} {f : α → E.Red h} {A : E.Red h} :
     Tendsto f l (𝓝 A) ↔ Tendsto (fun a => (f a).lat) l (𝓝 A.lat) :=
   isUniformEmbedding_lat.isEmbedding.tendsto_nhds_iff
-
-theorem lat_iSup_le_iff {ι : Sort*} {f : ι → E.Red h} {Y : E.Lat} (ge : -δ +ᵥ E.o ≤ Y) :
-    (⨆ i, f i).lat ≤ Y ↔ ∀ i, (f i).lat ≤ Y :=
-  ⟨fun le i => (lat_mono (le_iSup f i)).trans le, fun le =>
-    (lat_mono (iSup_le (a := ⟨Y ⊓ E.o, le_inf ge (Lat.neg_vadd_le h.le _), inf_le_right⟩) fun i =>
-      le_def.2 (le_inf (le i) (f i).le))).trans inf_le_left⟩
-
-theorem le_lat_iInf_iff {ι : Sort*} {f : ι → E.Red h} {Y : E.Lat} (le : Y ≤ E.o) :
-    Y ≤ (⨅ i, f i).lat ↔ ∀ i, Y ≤ (f i).lat :=
-  ⟨fun le i => le.trans (lat_mono (iInf_le f i)), fun ge => le_sup_left.trans
-    (lat_mono (le_iInf (a := ⟨Y ⊔ (-δ +ᵥ E.o), le_sup_right, sup_le le (Lat.neg_vadd_le h.le _)⟩) fun i =>
-      le_def.2 (sup_le (ge i) (f i).ge)))⟩
 
 variable (h) in
 @[simps] def ofLat (Y : E.Lat) : E.Red h :=
@@ -201,10 +183,6 @@ theorem relVal_reduce : relVal (E.reduce h S) (E.reduce h T) = lengthMod δ S T 
 
 theorem relVal_reduce_le : relVal (E.reduce h S) (E.reduce h T) ≤ relVal S T :=
   relVal_map_le (E.reduce h).monotone' (E.reduce h).val_map S T
-
-theorem dist_reduce_le : dist (E.reduce h S) (E.reduce h T) ≤ dist S T := by
-  rw [dist_eq_relVal_add_relVal, dist_eq_relVal_add_relVal]
-  exact add_le_add (relVal_reduce_le ..) (relVal_reduce_le ..)
 
 theorem val_reduce_inf_reduce : val (E.reduce h S ⊓ E.reduce h T) = val (S ⊓ T) + contact δ S T / size δ := by
   rw [← val_reduce h (S ⊓ T), contact_eq_inf h.le]

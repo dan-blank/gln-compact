@@ -40,9 +40,6 @@ theorem dist_truncate_truncate (x y : RealFiltration L) (R : ℝ≥0) : dist (x.
   refine (IsSortingLattice.dist_sup_le ..).trans ?_
   simpa using IsSortingLattice.dist_inf_le x y (const R) (const R)
 
-theorem continuous_truncate (R : ℝ≥0) : Continuous fun x : RealFiltration L => x.truncate R := by
-  unfold truncate; fun_prop
-
 theorem gap_add (x : RealFiltration L) (h : y.IsBounded R) : gap x (x.truncate R) + gap (x.truncate R) y = gap x y := by
   simp only [gap_eq]
   rw [← integral_add (integrable_gap _ _) (integrable_gap _ _)]

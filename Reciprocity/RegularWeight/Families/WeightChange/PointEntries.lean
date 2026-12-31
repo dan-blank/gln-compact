@@ -611,27 +611,6 @@ noncomputable section
 namespace DominantWeightExistsUnique
 open MonotoneWeightCombinatorics
 
-theorem dom_ex {m : ℕ} {a : Fin m → ℤ} (ha : Function.Injective a) : ∃ ν : Fin m → ℤ, Antitone ν ∧
-    Finset.univ.val.map (fun l : Fin m => ν l.rev + (l.val : ℤ)) = Finset.univ.val.map a := by
-  have hs : StrictMono (a ∘ Tuple.sort a) := (Tuple.monotone_sort a).strictMono_of_injective (ha.comp (Tuple.sort a).injective)
-  have gap : ∀ (k : ℕ) (x y : Fin m), y.val = x.val + k → a (Tuple.sort a x) + k ≤ a (Tuple.sort a y) := by
-    intro k
-    induction k with
-    | zero => intro x y h; rw [Fin.ext (show y.val = x.val by omega)]; simp
-    | succ k ih =>
-      intro x y h
-      have h1 := ih x ⟨x.val + k, by omega⟩ rfl
-      have h2 : a (Tuple.sort a ⟨x.val + k, by omega⟩) < a (Tuple.sort a y) := hs (by rw [Fin.lt_def]; simp only; omega)
-      push_cast; omega
-  refine ⟨fun b => a (Tuple.sort a b.rev) - (b.rev.val : ℤ), fun x y hxy => ?_, ?_⟩
-  · have h3 : y.rev ≤ x.rev := Fin.rev_le_rev.2 hxy
-    have h4 := gap (x.rev.val - y.rev.val) y.rev x.rev (by rw [Fin.le_def] at h3; omega)
-    rw [Fin.le_def] at h3
-    show a _ - _ ≤ a _ - _
-    omega
-  · simp only [Fin.rev_rev, sub_add_cancel]
-    rw [show (fun l => a (Tuple.sort a l)) = a ∘ Tuple.sort a from rfl, ← Multiset.map_map, Multiset.map_univ_val_equiv]
-
 theorem dom_uniq {m : ℕ} {ν ν' : Fin m → ℤ} (h : Antitone ν) (h' : Antitone ν')
     (e : Finset.univ.val.map (fun l : Fin m => ν l.rev + (l.val : ℤ)) =
       Finset.univ.val.map fun l : Fin m => ν' l.rev + (l.val : ℤ)) : ν = ν' := by
@@ -654,67 +633,6 @@ theorem hasHodgeTateWeightsOfStep_off (p : ℕ) [Fact p.Prime] {n₀ mC : ℕ} {
   obtain ⟨Hv, c, -, hO⟩ := (hS v).1
   refine hasHodgeTateWeightsOfStep_uniq p Pd h h' v δ (congrArg (Finset.univ.val.map ·) (funext fun l => ?_))
   simp [SemistableCompatibility.WeightChangeStepData.wt, (hO.th _).2 δ hδ]
-
-theorem exists_dominant_weight_of_steps (p : ℕ) [Fact p.Prime] (hA : IntegralFormsExist p) {n₀ mC : ℕ} {R Em Tp : Type} [CommRing R]
-    (Pd : ChangeOfWeight.PlacesOverPData p (n₀ * mC) R Em Tp) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {d : ℕ} {S : Pd.V → SemistableCompatibility.WeightChangeStepData p n₀ mC}
-    {C : Pd.V → Fin n₀ → LRep p mC} (hOk : Pd.Ok E) (hd : 1 ≤ d) (hS : IsStepFamilyAtPlaces Pd E d S C)
-    (hem : ∀ v v' δ δ', Pd.em v δ = Pd.em v' δ' → v = v' ∧ Classicality.SameFixedFieldEmbedding (Pd.H v) δ δ') {k : ℕ} (hk : k ≤ 1) :
-    ∃ ν : Em → Fin (n₀ * mC) → ℤ, (∀ e, Antitone (ν e)) ∧ HasHodgeTateWeightsOfStep Pd S k ν := by
-  have inj : ∀ v δ, Function.Injective ((S v).wt k δ) := fun v δ => by
-    obtain ⟨Hv, c, hle, hO⟩ := (hS v).1
-    obtain ⟨θ, ρe, ηe, hI⟩ := hA E n₀ mC (S v) (C v) Hv (Pd.H v) c (Pd.f v) d hO hle (hS v).2.1 hd (hOk.big v) (hOk.emb v).rd
-    have hb := (hI.base ⟨k, by omega⟩).2.2.2.2.2.1 δ _ (compatible_inducedEmbedding E δ)
-    by_cases hB : (S v).IsB (SemistableCompatibility.dOf (sgI E δ))
-    · exact (hb.1 hB).injective
-    · exact hb.2 hB
-  have inv : ∀ v δ δ', Classicality.SameFixedFieldEmbedding (Pd.H v) δ δ' → (S v).wt k δ' = (S v).wt k δ := fun v δ δ' h => by
-    obtain ⟨Hv, c, hle, hO⟩ := (hS v).1
-    obtain ⟨-, a2, a3, -⟩ := hO.inv δ _ (hle (ResidueDegreeRestriction.inv_mul_mem_of_sameEmbedding₂ (hOk.emb v).op h))
-    rw [mul_inv_cancel_left] at a2 a3
-    funext l
-    simp only [SemistableCompatibility.WeightChangeStepData.wt, a2, a3]
-  have ex : ∀ e : Em, ∃ ν : Fin (n₀ * mC) → ℤ, Antitone ν ∧ ∀ v δ, Pd.em v δ = e →
-      Finset.univ.val.map (fun l : Fin (n₀ * mC) => ν l.rev + (l.val : ℤ)) = Finset.univ.val.map ((S v).wt k δ) := fun e => by
-    by_cases he : ∃ v δ, Pd.em v δ = e
-    · obtain ⟨v, δ, rfl⟩ := he
-      obtain ⟨ν, h1, h2⟩ := dom_ex (inj v δ)
-      refine ⟨ν, h1, fun v' δ' h => ?_⟩
-      obtain ⟨rfl, hs⟩ := hem v' v δ' δ h
-      rw [h2, inv _ _ _ hs]
-    · exact ⟨0, antitone_const, fun v δ h => (he ⟨v, δ, h⟩).elim⟩
-  choose ν h1 h2 using ex
-  exact ⟨ν, h1, fun v δ => ⟨h1 _, h2 _ v δ rfl⟩⟩
-
-theorem scDvd (p : ℕ) [Fact p.Prime] {E : PadicCoeffField p} {ϖ : LocalLiftingRing.OE E} (hU : FramedDeformation.Unif ϖ) {c c' c₂ : ℕ} (h2 : c₂ ≤ c)
-    (h : ‖(4 : Qp p) * (p : Qp p) ^ c'‖ ≤ ‖((ϖ : LocalLiftingRing.OE E) : Qp p)‖ ^ c) : ϖ ^ (c₂ + 2) ∣ (p : LocalLiftingRing.OE E) ^ (c' + 4) := by
-  have hp : ‖(p : Qp p)‖ < 1 := LocalLiftingRing.norm_l
-  have hpϖ : ϖ ∣ (p : LocalLiftingRing.OE E) := hU.2 _ (by simpa using hp)
-  have h0 : ((ϖ : LocalLiftingRing.OE E) : Qp p) ≠ 0 := fun h0 => by
-    obtain ⟨x, hx⟩ := hpϖ
-    have : (p : Qp p) = ((ϖ : LocalLiftingRing.OE E) : Qp p) * x := by exact_mod_cast congrArg (fun o : LocalLiftingRing.OE E => (o : Qp p)) hx
-    rw [h0, zero_mul] at this
-    exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast this)
-  have h4 : ‖(p : Qp p)‖ ^ 2 ≤ ‖(4 : Qp p)‖ := by
-    by_cases h2 : p = 2
-    · subst h2; rw [← norm_pow]; norm_num
-    · have : ‖(2 : Qp p)‖ = 1 := by
-        have e : (2 : Qp p) = algebraMap ℚ_[p] (Qp p) ((2 : ℕ) : ℚ_[p]) := by rw [map_natCast]; norm_num
-        rw [e, PadicAlgCl.norm_extends, Padic.norm_natCast_eq_one_iff]
-        exact (Nat.coprime_primes Fact.out Nat.prime_two).2 h2
-      rw [show (4 : Qp p) = 2 * 2 by norm_num, norm_mul, this, mul_one]
-      exact pow_le_one₀ (norm_nonneg _) hp.le
-  have h5 : ‖(p : Qp p) ^ (c' + 2)‖ ≤ ‖((ϖ : LocalLiftingRing.OE E) : Qp p) ^ c‖ := by
-    rw [norm_pow, norm_pow, pow_add, mul_comm]
-    refine le_trans ?_ h
-    rw [norm_mul, norm_pow]
-    exact mul_le_mul_of_nonneg_right h4 (by positivity)
-  have h6 : ϖ ^ c ∣ (p : LocalLiftingRing.OE E) ^ (c' + 2) := by
-    refine ⟨⟨(p : Qp p) ^ (c' + 2) / ((ϖ : LocalLiftingRing.OE E) : Qp p) ^ c, LocalLiftingRing.mem_coefficientRing_iff.2 ⟨div_mem (pow_mem (natCast_mem E p) _)
-      (pow_mem (LocalLiftingRing.mem_coefficientRing_iff.1 ϖ.2).1 _), ?_⟩⟩, Subtype.ext ?_⟩
-    · rw [norm_div]; exact div_le_one_of_le₀ h5 (norm_nonneg _)
-    · push_cast; field_simp
-  rw [pow_add, show c' + 4 = c' + 2 + 2 from rfl, pow_add (p : LocalLiftingRing.OE E) (c' + 2)]
-  exact mul_dvd_mul ((pow_dvd_pow _ h2).trans h6) (pow_dvd_pow_of_dvd hpϖ 2)
 
 end
 end PeriodModule

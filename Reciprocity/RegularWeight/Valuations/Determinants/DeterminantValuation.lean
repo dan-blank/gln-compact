@@ -195,7 +195,6 @@ def powTorsionWithin (P : AddSubgroup G) (p n : ℕ) : AddSubgroup G where
   zero_mem' := ⟨P.zero_mem, smul_zero _⟩
   add_mem' := fun ha hb => ⟨P.add_mem ha.1 hb.1, by rw [smul_add, ha.2, hb.2, add_zero]⟩
   neg_mem' := fun ha => ⟨P.neg_mem ha.1, by rw [smul_neg, ha.2, neg_zero]⟩
-theorem mem_powTorsionWithin {P : AddSubgroup G} {p n : ℕ} {x : G} : x ∈ powTorsionWithin P p n ↔ x ∈ P ∧ p ^ n • x = 0 := Iff.rfl
 def mulStep (P : AddSubgroup G) (p n : ℕ) : powTorsionWithin P p (n + 1) →+ powTorsionWithin P p n where
   toFun x := ⟨p • x.1, P.nsmul_mem x.2.1 p, by rw [smul_smul, ← pow_succ]; exact x.2.2⟩
   map_zero' := Subtype.ext (smul_zero _)
@@ -309,9 +308,6 @@ def toS {A B : Type} [CommRing A] [Algebra κ A] [CommRing B] [Algebra κ B] [Al
     [IsScalarTower κ (TrivSqZeroExt κ M) B] (f : SquareZeroFreeExtension Φ A →ₐ[κ] B)
     (hf : f.comp (sig Φ A) = IsScalarTower.toAlgHom κ (TrivSqZeroExt κ M) B) : SquareZeroFreeExtension Φ A →ₐ[TrivSqZeroExt κ M] B :=
   { f with commutes' := fun s => congrArg (fun u : TrivSqZeroExt κ M →ₐ[κ] B => u s) hf }
-theorem toS_apply {A B : Type} [CommRing A] [Algebra κ A] [CommRing B] [Algebra κ B] [Algebra (TrivSqZeroExt κ M) B]
-    [IsScalarTower κ (TrivSqZeroExt κ M) B] (f : SquareZeroFreeExtension Φ A →ₐ[κ] B)
-    (hf : f.comp (sig Φ A) = IsScalarTower.toAlgHom κ (TrivSqZeroExt κ M) B) (u : SquareZeroFreeExtension Φ A) : toS Φ f hf u = f u := rfl
 variable {A B : Type} [CommRing A] [Algebra κ A] [CommRing B] [Algebra κ B]
 def gH (h : A →ₐ[κ] B) : (Fin m → A) →ₗ[κ] SquareZeroFreeExtension Φ B where
   toFun v := (inr (fun j => h (v j)) : TrivSqZeroExt B (Fin m → B))
@@ -508,10 +504,6 @@ theorem pow_rank {κ B : Type} [Field κ] [CommRing B] [Algebra κ B] [IsLocalRi
   have h2 := ker_pow_le_ker_pow_finrank (LinearMap.mulLeft κ t) n h1
   rw [LinearMap.mem_ker, LinearMap.pow_mulLeft, LinearMap.mulLeft_apply, mul_one] at h2
   exact h2
-theorem der_zero_rank {κ B : Type} [Field κ] [CommRing B] [Algebra κ B] [IsLocalRing B] [FiniteDimensional κ B]
-    (l : ℕ) [CharP κ l] (hB : Module.finrank κ B = l) (t : B) (ht : maximalIdeal B = Ideal.span {t})
-    (D : Derivation κ B B) (hD : IsUnit (D t)) (f : B) (hf : f ∈ maximalIdeal B) (hDf : D f = 0) : f = 0 :=
-  der_zero l t ht (by rw [← hB]; exact pow_rank t (by rw [ht]; exact Ideal.mem_span_singleton_self t)) D hD f hf hDf
 end UnitaryVanishing.DerivationVanishingRank
 end
 end

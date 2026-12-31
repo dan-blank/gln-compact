@@ -16,17 +16,12 @@ variable {Λ : DepthSpace} {W : Bundle Λ} {ι : Type*} (h h' : RealFiltration W
 
 theorem meanAbove_eq (c : ℝ) : meanAbove h c = h.mean - (h ⊓ const c).mean := rfl
 
-theorem meanAbove_nonneg (c : ℝ) : 0 ≤ meanAbove h c := relVal_nonneg _ _
-
 theorem meanAbove_eq_integral (c : ℝ) : meanAbove h c = ∫ a in Ioi c, val (h.step a) := by
   rw [meanAbove_eq, mean_sub_mean_eq_integral, ← integral_indicator measurableSet_Ioi]
   congr 1; ext a
   by_cases le : a ≤ c
   · simp [step_inf, step_const, le]
   · simp [step_inf, step_const, le, not_le.1 le, CompleteMetricLattice.val_bot]
-
-theorem meanAbove_sub_meanAbove (le : c ≤ c') : meanAbove h c - meanAbove h c' = ∫ a in c..c', val (h.step a) := by
-  rw [← Fibres.mean_inf_const_sub h le, meanAbove_eq, meanAbove_eq]; ring
 
 theorem meanAbove_smul (t : ℝ≥0) (c : ℝ) : meanAbove (t • h) (t * c) = t * meanAbove h c := by
   rw [meanAbove_eq, meanAbove_eq, ← smul_const, ← RealFiltration.smul_inf, mean_smul, mean_smul, mul_sub]

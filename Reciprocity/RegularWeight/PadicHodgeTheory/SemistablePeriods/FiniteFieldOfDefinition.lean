@@ -1097,10 +1097,6 @@ theorem smulFrobeniusIterate_invariant (hε : IsInvariantIdempotentCycle U m ε)
 theorem VkP_zero_val (V : GL (Fin n) (TT p)[X]) : (VkP V 0).val = V.val := by
   rw [VkP_val, pow_zero]; ext i j : 2; rfl
 
-theorem matrix_map_smul_algHom_polynomial (f : (TT p)[X] →ₐ[Qp p] (TT p)[X]) (a : Qp p) (M : Matrix (Fin n) (Fin n) (TT p)[X]) :
-    (a • M).map f = a • M.map f := by
-  ext i j : 2; simp
-
 theorem alg_mul (c d : Matrix (Fin n) (Fin n) (Qp p)) :
     (c * d).map (algebraMap (Qp p) (TT p)[X]) = c.map (algebraMap _ _) * d.map (algebraMap _ _) :=
   Matrix.map_mul

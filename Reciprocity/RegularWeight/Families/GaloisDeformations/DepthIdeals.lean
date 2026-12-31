@@ -134,12 +134,6 @@ def DensePointHeckeCompatibility (B : CompleteNoetherianLocalAlgebra E) (cB : W.
     Ref (W.μc e) y (fun t => z (W.𝒜.𝔇.utT l t)) ∧
     ∀ γ (_ : ∀ n, γ n ∈ Dn n) (i : Fin m), ψw ((W.Z.r γ).toBlocks₁₁.charpoly.coeff i) = z (W.𝒜.Th γ i)
 
-theorem map_charpolyCoeff {S : Type} [CommRing S] (φ : W.𝓔.R →+* S) (M : BlockMatrix₃ m W.𝓔.R) (i : Fin m) :
-    φ (W.cf M i) = ((M.map φ).toBlocks₁₁.charpoly.coeff i) := by
-  unfold OneParameterSetting.cf
-  have : (M.map φ).toBlocks₁₁ = M.toBlocks₁₁.map φ := rfl
-  rw [this, Matrix.charpoly_map, Polynomial.coeff_map]
-
 theorem traceFromCharpolyCoeff_eq_neg_X (B : CompleteNoetherianLocalAlgebra E) (cB : W.PP →+* B.R) (hm : 0 < m) (γ : ℕ → G) (h : ∀ n, γ n ∈ Dn n) :
     traceFromCharpolyCoeff W B cB γ = - cB (MvPolynomial.X (Sum.inl (⟨γ, h⟩, ⟨m - 1, by omega⟩))) := by
   unfold traceFromCharpolyCoeff

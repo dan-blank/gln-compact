@@ -151,9 +151,6 @@ def SchurP : Prop := ∀ (E H : Type) [Field E] [IsAlgClosed E] [Group H] (n : �
 lemma rep_mul {k : Fld} {ρ : Rep p n} (h : IsRep k ρ) {a b : AbsGaloisRat} (ha : a ∈ Gal k) (hb : b ∈ Gal k) :
     ρ (a * b) = ρ a * ρ b := h.1 a ha b hb
 
-lemma rep_inv {k : Fld} {ρ : Rep p n} (h : IsRep k ρ) {a : AbsGaloisRat} (ha : a ∈ Gal k) : ρ a⁻¹ = (ρ a)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, ← rep_mul h (inv_mem ha) ha, inv_mul_cancel, rep_one h]
-
 lemma rep_res {k L : Fld} {ρ : Rep p n} (h : IsRep k ρ) (le : Gal L ≤ Gal k) : IsRep L ρ :=
   ⟨fun a ha b hb => h.1 a (le ha) b (le hb), h.2.mono le⟩
 

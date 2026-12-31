@@ -14,17 +14,6 @@ theorem eig_mem {l n : ℕ} [Fact l.Prime] (M : Matrix (Fin n) (Fin n) (Ol l)) (
     rw [eval₂_eq_eval_map, ← Matrix.charpoly_map]; exact hx⟩
   exact (Valuation.integer.integers (Valued.v : Valuation (Ql l) NNReal)).mem_of_integral hi
 
-theorem aeval_transpose {K : Type} [Field K] {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (q : K[X]) :
-    (aeval M q)ᵀ = aeval Mᵀ q := by
-  rw [aeval_eq_sum_range, aeval_eq_sum_range, Matrix.transpose_sum]
-  refine Finset.sum_congr rfl fun n _ => ?_
-  rw [Matrix.transpose_smul, Matrix.transpose_pow]
-
-theorem aeval_comm {K : Type} [Field K] {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (q : K[X]) :
-    aeval M q * M = M * aeval M q := by
-  have e := congrArg (aeval M) (mul_comm q X)
-  rwa [map_mul, map_mul, aeval_X] at e
-
 theorem conj_pow {K : Type} [Field K] {N : ℕ} (U : (Matrix (Fin N) (Fin N) K)ˣ) (T : Matrix (Fin N) (Fin N) K) :
     ∀ n : ℕ, (U⁻¹.val * T * U.val) ^ n = U⁻¹.val * T ^ n * U.val
   | 0 => by simp
@@ -46,14 +35,6 @@ theorem prod_lt {M : Type} [CommMonoid M] {N m : ℕ} (f : Fin N → M) (h : ∀
   refine Finset.prod_bij' (fun i hi => ⟨i.val, (Finset.mem_filter.1 hi).2⟩) (fun s _ => ⟨s.val, h s⟩)
     (fun _ _ => Finset.mem_univ _) (fun s _ => Finset.mem_filter.2 ⟨Finset.mem_univ _, s.2⟩)
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
-
-theorem prod_ge {M : Type} [CommMonoid M] {N m : ℕ} (f : Fin N → M) (h : m ≤ N) :
-    ∏ i ∈ Finset.univ.filter (fun i : Fin N => m ≤ i.val), f i = ∏ j : Fin (N - m), f ⟨m + j, by omega⟩ := by
-  refine Finset.prod_bij' (fun i hi => ⟨i.val - m, by have := (Finset.mem_filter.1 hi).2; omega⟩)
-    (fun j _ => ⟨m + j, by omega⟩)
-    (fun _ _ => Finset.mem_univ _) (fun j _ => Finset.mem_filter.2 ⟨Finset.mem_univ _, by simp⟩)
-    (fun i hi => by have := (Finset.mem_filter.1 hi).2; ext; simp; omega) (fun j _ => by ext; simp)
-    (fun i hi => by have := (Finset.mem_filter.1 hi).2; congr; ext; simp; omega)
 
 end IntegralEigenvalues
 end WeightedShifting

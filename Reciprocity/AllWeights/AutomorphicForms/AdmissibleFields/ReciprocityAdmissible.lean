@@ -1,5 +1,0 @@
-import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.ConditionalTheorems
-import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.ExactInduction
-
-theorem ReciprocityAllWeights.AdmissibleFields₃.theoremTwo (claim : ReciprocityAllWeights.AdmissibleFields₃.Claim) : ReciprocityAllWeights.AdmissibleFields₃.LanglandsReciprocityAdmissibleFields :=
-  ReciprocityAllWeights.AdmissibleFields₃.theoremTwo_of ReciprocityAllWeights.AdmissibleFields₃.fields ReciprocityAllWeights.AdmissibleFields₃.transfers ReciprocityAllWeights.AdmissibleFields₃.exact claim

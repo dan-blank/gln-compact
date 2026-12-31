@@ -63,9 +63,6 @@ theorem filt_coneAdd : filt f (c := c) (x ∔ y) = filt f x ∔ filt f y :=
 theorem isBounded_filt {x : RealFiltration L} {R : ℝ} (h : x.IsBounded R) : (filt f (c := c) x).IsBounded R :=
   ⟨(filt_const f _).ge.trans (filt_mono f h.1), (filt_mono f h.2).trans (filt_const f _).le⟩
 
-theorem isFinite_filt {x : RealFiltration L} (h : x.IsFinite) : (filt f (c := c) x).IsFinite :=
-  (Set.Finite.image f h).subset (range_comp f x.step).le
-
 end IsDimensionScalingReading
 
 variable {Λ : DepthSpace} {A B E F P Q : Bundle Λ}
@@ -74,14 +71,9 @@ namespace Embedding
 
 variable (e : Embedding E F) (x y : RealFiltration E.Sub)
 
-theorem filt_eq : e.filt x = IsDimensionScalingReading.filt e.sub x := rfl
-
 @[simp] theorem refl_filt : (refl E).filt x = x := rfl
 
 @[simp] theorem trans_filt (f : Embedding F P) : (e.trans f).filt x = f.filt (e.filt x) := rfl
-
-theorem lovasz_filt (χ : F.Sub → ℝ) : lovasz χ (e.filt x) = lovasz (fun S => χ (e.sub S)) x :=
-  IsDimensionScalingReading.lovasz_filt e.sub x χ
 
 @[simp] theorem mean_filt : (e.filt x).mean = x.mean := x.mean_map _
 
@@ -110,8 +102,6 @@ theorem filt_translate (a : ℝ) : e.filt (x.translate a) = (e.filt x).translate
 
 theorem filt_truncate (R : ℝ≥0) : e.filt (x.truncate R) = (e.filt x).truncate R := IsDimensionScalingReading.filt_truncate e.sub x R
 
-theorem filt_sup : e.filt (x ⊔ y) = e.filt x ⊔ e.filt y := IsDimensionScalingReading.filt_sup e.sub x y
-
 theorem filt_inf : e.filt (x ⊓ y) = e.filt x ⊓ e.filt y := IsDimensionScalingReading.filt_inf e.sub x y
 
 @[simp] theorem filt_le_filt {x y : RealFiltration E.Sub} : e.filt x ≤ e.filt y ↔ x ≤ y := by
@@ -121,8 +111,6 @@ theorem filt_inf : e.filt (x ⊓ y) = e.filt x ⊓ e.filt y := IsDimensionScalin
   simp only [relVal, ← filt_inf, RealFiltration.val_eq_mean, mean_filt]
 
 theorem isBounded_filt {x : RealFiltration E.Sub} {R : ℝ} (h : x.IsBounded R) : (e.filt x).IsBounded R := h.map _
-
-theorem isFinite_filt {x : RealFiltration E.Sub} (h : x.IsFinite) : (e.filt x).IsFinite := h.map _
 
 end Embedding
 
@@ -160,10 +148,6 @@ theorem lovasz_inr (χ : P.Sub → ℝ) : lovasz χ (t.inr y) = lovasz (fun T =>
 
 @[simp] theorem inr_const (a : ℝ) : t.inr (const a) = const a := t.swap.inl_const a
 
-theorem inl_indicator : t.inl (.indicator S) = .indicator (t.left S) := IsDimensionScalingReading.filt_indicator t.left S
-
-theorem inr_indicator : t.inr (.indicator T) = .indicator (t.right T) := t.swap.inl_indicator T
-
 theorem inl_smul (a : ℝ≥0) : t.inl (a • x) = a • t.inl x := IsDimensionScalingReading.filt_smul t.left x a
 
 theorem inr_smul (a : ℝ≥0) : t.inr (a • y) = a • t.inr y := t.swap.inl_smul y a
@@ -171,10 +155,6 @@ theorem inr_smul (a : ℝ≥0) : t.inr (a • y) = a • t.inr y := t.swap.inl_s
 theorem inl_coneAdd : t.inl (x ∔ x') = t.inl x ∔ t.inl x' := IsDimensionScalingReading.filt_coneAdd t.left x x'
 
 theorem inr_coneAdd : t.inr (y ∔ y') = t.inr y ∔ t.inr y' := t.swap.inl_coneAdd y y'
-
-theorem inl_translate (a : ℝ) : t.inl (x.translate a) = (t.inl x).translate a := rfl
-
-theorem inr_translate (a : ℝ) : t.inr (y.translate a) = (t.inr y).translate a := rfl
 
 theorem inl_mono : Monotone t.inl := IsDimensionScalingReading.filt_mono t.left
 
@@ -252,35 +232,8 @@ theorem inner_sum_sum : ⟪t.sum x y, t.sum x' y'⟫ =
 theorem norm_sum_sq : ‖t.sum x y‖ ^ 2 = F.dim * ‖x‖ ^ 2 + E.dim * ‖y‖ ^ 2 + 2 * (x.mean * y.mean) := by
   simp only [← EuclideanCone.inner_self]; rw [inner_sum_sum]; ring
 
-theorem dist_sum_sq : dist (t.sum x y) (t.sum x' y') ^ 2 =
-    F.dim * dist x x' ^ 2 + E.dim * dist y y' ^ 2 + 2 * ((x.mean - x'.mean) * (y.mean - y'.mean)) := by
-  simp only [RealFiltration.dist_sq_eq_inner, inner_sum_sum]; ring
-
 theorem dist_sum_le : dist (t.sum x y) (t.sum x' y') ≤ √F.dim * dist x x' + √E.dim * dist y y' :=
   (dist_coneAdd_coneAdd_le ..).trans_eq (congrArg₂ _ (t.dist_inl ..) (t.dist_inr ..))
-
-theorem inner_step_sum (a : ℝ) : ⟪.indicator ((t.sum x y).step a), t.sum x' y'⟫ =
-    ⟪.indicator ((t.sum x y).step a), t.inl x'⟫ + ⟪.indicator ((t.sum x y).step a), t.inr y'⟫ :=
-  (RealFiltration.inner_coneAdd_iff_forall_step ..).1 (t.inner_sum_eq_add ..) a
-
-theorem inner_inf_inr : ⟪.indicator (t.left S ⊓ t.right T), t.inr y⟫ = val S * ⟪.indicator T, y⟫ := by
-  simp only [RealFiltration.inner_indicator_eq_lovasz_val_inf, lovasz_inr, inf_assoc, ← map_inf t.right, val_inf,
-    RealFiltration.lovasz_const_mul]
-
-theorem inner_inf_inl : ⟪.indicator (t.left S ⊓ t.right T), t.inl x⟫ = val T * ⟪.indicator S, x⟫ := by
-  rw [inf_comm]; exact t.swap.inner_inf_inr x T S
-
-theorem inner_inf_sum : ⟪.indicator (t.left S ⊓ t.right T), t.sum x y⟫ =
-    val T * ⟪.indicator S, x⟫ + val S * ⟪.indicator T, y⟫ := by
-  have e : (t.sum (.indicator S) (.indicator T)).step 2 = t.left S ⊓ t.right T := by
-    rw [sum, inl_indicator, inr_indicator, RealFiltration.indicator_coneAdd_indicator, RealFiltration.step_sup,
-      RealFiltration.step_indicator, RealFiltration.step_smul_indicator]
-    norm_num
-  rw [← t.inner_inf_inl, ← t.inner_inf_inr, ← e, inner_step_sum]
-
-variable {x x' y y'} in
-theorem isOpposite_sum (hx : IsOpposite x x') (hy : IsOpposite y y') : IsOpposite (t.sum x y) (t.sum x' y') :=
-  (t.sum_coneAdd_sum ..).trans ((congrArg₂ t.sum hx hy).trans (by simp))
 
 @[simp] theorem map_inl (e : Embedding P Q) : (t.map e).inl x = e.filt (t.inl x) := rfl
 

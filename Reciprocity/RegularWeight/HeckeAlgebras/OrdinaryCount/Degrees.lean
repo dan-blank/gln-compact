@@ -135,13 +135,6 @@ def StepTypeBaseChange : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDom
   (w : W) (t : ℕ) (J : Finset ℕ) (X : AbelianSchemeWithAction O T g) (c : Cl.Pic X.X.A) (C : IsogenyChainAtPlace L w t X c J) (X' : AbelianSchemeWithAction O T' g) (c' : Cl.Pic X'.X.A)
   (C' : IsogenyChainAtPlace L w t X' c' J) e ea, (algebraMap T' A).comp σ = algebraMap T A → C.IsChainBaseChange σ C' e ea →
   (∀ u, primaryTorsionPointCard L u X A = primaryTorsionPointCard L u X' A) ∧ ∀ a ∈ J, ∀ b ∈ J, (C.StE A a b ↔ C'.StE A a b) ∧ (C.StM A a b ↔ C'.StM A a b)
-def FactQ : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 →
-  ∀ (w : W) (r t : ℕ) (X Y₁ Y₂ : AbelianSchemeWithAction O κ g) (c : Cl.Pic X.X.A) (c₁ : Cl.Pic Y₁.X.A)
-  (c₂ : Cl.Pic Y₂.X.A) (f₁ : Hom X.X Y₁.X) (f₂ : Hom X.X Y₂.X) (d : ℕ), ¬ L.l ∣ t → L.HasHeightAndDimension X → IsPol X c t → IsPol Y₁ c₁ t →
-  IsPol Y₂ c₂ t → L.AtW w r c c₁ f₁ → L.AtW w r c c₂ f₂ → L.l ^ (Rank.r - 1) ≤ primaryTorsionPointCard L w X κ →
-  L.l ^ (Rank.r - 1) ≤ primaryTorsionPointCard L (L.c w) X κ → L.HasKernelDegreeAtPlace w f₁ d → L.HasKernelDegreeAtPlace w f₂ d →
-  (∀ x : X.X.P κ, L.IsPrimaryPoint X w x ∨ L.IsPrimaryPoint X (L.c w) x → (Hom.app f₁ _ x = 0 ↔ Hom.app f₂ _ x = 0)) → IsoBy c₁ c₂ f₁ f₂
 def OrdinaryBlockMiddleRigidity : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
   (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 →
   ∀ (w : W) (t i : ℕ) (X : AbelianSchemeWithAction O κ g) (c : Cl.Pic X.X.A) (C C' : IsogenyChainAtPlace L w t X c jA), ¬ L.l ∣ t → L.HasHeightAndDimension X → L.IsOrdinaryAtPlace₂ w X →

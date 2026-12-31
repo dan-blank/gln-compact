@@ -23,6 +23,4 @@ def LocalIwasawaDecomposition₂ : Prop := ∀ (F : Type) [Field F] [NumberField
   (p : AutomorphicCohomology.parJ (Fv F w) (a + b) a →* GL (Fin a) (Fv F w) × GL (Fin b) (Fv F w)), AutomorphicCohomology.ParabolicLevelStatements.IsLeviProjection a b p →
   (∀ g, ∃ h : AutomorphicCohomology.parJ (Fv F w) (a + b) a, h.1⁻¹ * g ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin (a + b))) ∧
   ((SymplecticTransfer.IntegralGLSubgroup w (Fin (a + b))).comap (AutomorphicCohomology.parJ (Fv F w) (a + b) a).subtype).map p = (SymplecticTransfer.IntegralGLSubgroup w (Fin a)).prod (SymplecticTransfer.IntegralGLSubgroup w (Fin b))
-def LevMem : Prop := ∀ (S 𝒢 : Type) [CommRing S] [Group 𝒢] (K : Subgroup 𝒢) (x : MonoidAlgebra S 𝒢),
-  x ∈ (Level.triv S K).ideal ↔ ∀ g : 𝒢, ∑ h ∈ x.coeff.support.filter (fun h => g⁻¹ * h ∈ K), x.coeff h = 0
 end WeightedShifting

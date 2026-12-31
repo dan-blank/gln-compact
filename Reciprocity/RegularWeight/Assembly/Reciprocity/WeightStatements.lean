@@ -373,15 +373,9 @@ theorem allEnd : Classicality.T.A2Core ∧ Classicality.T.SiegelStratumConclusio
   have h_RZ_T_LowTr : Classicality.T.LowTr := by (apply @Classicality.lowTr_holds <;> with_reducible assumption)
   have h_WQ_T_PlainA2 : ChangeOfWeight.T.PlainA2 := by apply @h_RZ_T_GaloisLimitPointImplication <;> with_reducible assumption
   exact ⟨@hclassicalityCore, @hclassicalityPer, @h_RZ_T_InputDatumOfNonvanishing, @h_RZ_T_LinkB, @hclassicalityEnd, @h_WQ_T_PlainA2, @h_QI_A_ConcretePatchedFunctorExists, @h_QI_A_CmpEx, @h_QI_A_ConcretePointBaseChange⟩
-theorem a2Core : Classicality.T.A2Core := allEnd.1
-theorem a2Per : Classicality.T.SiegelStratumConclusion := allEnd.2.1
-theorem linkQ : Classicality.T.InputDatumOfNonvanishing := allEnd.2.2.1
-theorem linkB : Classicality.T.LinkB := allEnd.2.2.2.1
 theorem a2End : Classicality.T.LimitPointConclusion := allEnd.2.2.2.2.1
 theorem plainA2 : ChangeOfWeight.T.PlainA2 := allEnd.2.2.2.2.2.1
 theorem concEx : ReciprocityAssembly.A.ConcretePatchedFunctorExists := allEnd.2.2.2.2.2.2.1
-theorem cmpEx : ReciprocityAssembly.A.CmpEx := allEnd.2.2.2.2.2.2.2.1
-theorem concBc : ReciprocityAssembly.A.ConcretePointBaseChange := allEnd.2.2.2.2.2.2.2.2
 theorem resEx : Classicality.T.ResEx := Classicality.resEx_of @Classicality.SiegelCochainTowers.resFld
 end Classicality.End
 end
@@ -1269,7 +1263,6 @@ section
 
 namespace ChangeOfWeight
 theorem localExistence_holds : T.LocEx := locExOf PhiModuleTheory.O.clEnd
-theorem standardFull_holds : T.StdFull := stdFullOf PhiModuleTheory.O.clEnd
 end ChangeOfWeight
 end
 section

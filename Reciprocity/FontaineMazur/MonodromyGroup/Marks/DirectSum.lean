@@ -24,9 +24,6 @@ theorem overlap_nonneg : 0 ≤ overlap s Z := sub_nonneg.2 (Overlap.val_le s Z)
 theorem mul_overlap_le (hδ : 0 ≤ δ) : size δ * overlap s Z ≤ overlapMod δ s Z := by
   unfold overlap overlapMod; linarith [spanMod_le hδ s Z]
 
-theorem overlapMod_nonneg (hδ : 0 ≤ δ) : 0 ≤ overlapMod δ s Z :=
-  (mul_nonneg (size_nonneg hδ) overlap_nonneg).trans (mul_overlap_le hδ)
-
 theorem overlap_map (e : Embedding E E') : overlap s (fun k => e.sub (Z k)) = overlap s Z := by
   simp only [overlap, ← e.val_sub (s.sup Z), map_finset_sup, e.val_sub, Function.comp_def]
 
@@ -76,9 +73,6 @@ variable {G : Ground Λ} (s) (Z Z' y y' : κ → G.Sub)
 
 def dirSum : G.Sub := s.sup fun k => G.tensor.left (Z k) ⊓ G.tensor.right (y k)
 
-theorem directIntegral_eq {X : Type} [MeasurableSpace X] (Z : Set X → ℝ → G.Sub) (r : SimpleFunc X X) (y : X → ℝ → G.Sub) (u : ℝ) :
-    directIntegral Z r y u = dirSum r.range (fun x => Z (r ⁻¹' {x}) u) (y · u) := rfl
-
 theorem val_le_one' (S : G.Sub) : val S ≤ 1 := by simpa using val_mono (le_top : S ≤ ⊤)
 
 theorem le_dirSum {s : Finset κ} {k : κ} (h : k ∈ s) (Z y : κ → G.Sub) :
@@ -107,10 +101,6 @@ theorem relVal_dirSum_le :
 
 theorem relVal_dirSum_le_sum : relVal (dirSum s Z y) (dirSum s Z y') ≤ ∑ k ∈ s, val (Z k) * relVal (y k) (y' k) := by
   simpa [relVal_eq_zero_iff.2 le_rfl] using relVal_dirSum_le s Z Z y y'
-
-theorem le_relVal_dirSum : ∑ k ∈ s, val (Z k) * relVal (y k) (y' k) - overlap s Z ≤ relVal (dirSum s Z y) (dirSum s Z y') := by
-  simp only [relVal_eq_val_sup_sub, mul_sub, Finset.sum_sub_distrib, ← dirSum_sup]
-  linarith [le_val_dirSum s Z fun k => y k ⊔ y' k, val_dirSum_le s Z y']
 
 theorem lengthMod_dirSum_le (hδ : 0 ≤ δ) : lengthMod δ (dirSum s Z y) (dirSum s Z' y') ≤
     ∑ k ∈ s, (val (y k) * lengthMod δ (Z k) (Z' k) + val (Z k) * lengthMod δ (y k) (y' k)) + overlapMod δ s Z := by

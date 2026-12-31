@@ -100,22 +100,6 @@ theorem val_of_levels (hAK : ChangeOfWeight.T.AnchoredAnnihilation) (hK : IsAnch
     fun n j v => hf n _ j v
   exact PatchedUnitActsTrivially.mem_of_good 𝒦 V _ δ hG _ h
 
-theorem val_mul (hAK : ChangeOfWeight.T.AnchoredAnnihilation) (hK : IsAnchoredToPlainComplexes 𝔇 l 𝒦) (hG : Good 𝒦 V (RingHom.ker z) δ) (t t' t'' : Tp)
-    (h : ∀ n (a : FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), 𝔇.ut n t'' • v = (𝔇.ut n t * 𝔇.ut n t') • v) :
-    z (𝔇.utT l t'') = z (𝔇.utT l t) * z (𝔇.utT l t') := by
-  have := val_of_levels 𝔇 l 𝒦 V z δ hAK hK hG (fun n => 𝔇.ut n t'' - 𝔇.ut n t * 𝔇.ut n t')
-    fun n a j v => by rw [sub_smul, h, sub_self]
-  rw [← sub_eq_zero, ← map_mul, ← map_sub]
-  convert this using 2
-  simp only [PatchedFunctor.utT, ← map_mul, ← map_sub]; rfl
-
-theorem val_one (hAK : ChangeOfWeight.T.AnchoredAnnihilation) (hK : IsAnchoredToPlainComplexes 𝔇 l 𝒦) (hG : Good 𝒦 V (RingHom.ker z) δ)
-    (h : ∀ n (a : FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), 𝔇.ut n 1 • v = v) : z (𝔇.utT l 1) = 1 := by
-  have := val_of_levels 𝔇 l 𝒦 V z δ hAK hK hG (fun n => 𝔇.ut n 1 - 1)
-    fun n a j v => by rw [sub_smul, h, one_smul, sub_self]
-  rw [← sub_eq_zero, ← map_one z, ← map_sub]
-  convert this using 2
-  simp only [PatchedFunctor.utT, ← map_one (algebraMap (∀ n, 𝔇.H n) (𝔇.Tr l)), ← map_sub]; rfl
 theorem utT_one_smul (hAK : ChangeOfWeight.T.AnchoredAnnihilation) (hK : IsAnchoredToPlainComplexes 𝔇 l 𝒦) (M : ProfiniteCoefficientModule A Δ)
     (h : ∀ n (a : FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), 𝔇.ut n 1 • v = v) (j : ℕ) (v : 𝒦.K j M) :
     𝔇.utT l 1 • v = v := by
@@ -306,8 +290,6 @@ def inducedPointwiseMap₂ : IndS P F M →+ IndS P' F M' where
     rw [functorMap_comp₂, ← hθ k hk, ← functorMap_comp₂, f.2 k (hK k hk) g]⟩
   map_zero' := Subtype.ext (funext fun g => map_zero (fm F θ))
   map_add' f f' := Subtype.ext (funext fun g => map_add (fm F θ) _ _)
-
-theorem inducedPointwiseMap_apply (f : IndS P F M) (g : 𝒢) : (inducedPointwiseMap₂ P P' F hK M M' θ hθ f).1 g = fm F θ (f.1 g) := rfl
 
 theorem inducedPointwiseMap_indG₂ (hι : P.ι = P'.ι) (γ : Γ) (f : IndS P F M) :
     inducedPointwiseMap₂ P P' F hK M M' θ hθ (inducedLeftTranslation P F M γ f) = inducedLeftTranslation P' F M' γ (inducedPointwiseMap₂ P P' F hK M M' θ hθ f) :=

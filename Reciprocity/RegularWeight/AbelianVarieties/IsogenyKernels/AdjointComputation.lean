@@ -111,22 +111,6 @@ end
 section
 set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-noncomputable section
-namespace UnitaryVanishing
-open IwahoriModel (Rank)
-variable [Rank]
-open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS IwahoriModel
-def VerschiebungTangentKernelBound : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 →
-  ∀ (u : W) (M : ℕ) (X₀ X X' : AbelianSchemeWithAction O κ g) (c : Cl.Pic X₀.X.A) (t : ℕ) (π : Hom X₀.X X.X) (τ : L.FrobeniusTwistData₃ M X X') (d : X'.X.Lie),
-  1 ≤ M → ¬ L.l ∣ t → IsPol X₀ c t → IsLinearQuasiInvertible π → L.HasHeightAndDimension X₀ → L.l ^ (Rank.r - 1) ≤ primaryTorsionPointCard L (L.c u) X₀ κ →
-  Module.finrank κ (L.TangentKernelAt u X' d τ.V) ≤ 1
-end UnitaryVanishing
-end
-end
-section
-set_option linter.unusedSectionVars false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
 namespace UnitaryCusps.DifferentialBaseChangeFrame

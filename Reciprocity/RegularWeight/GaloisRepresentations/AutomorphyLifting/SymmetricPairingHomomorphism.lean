@@ -208,12 +208,6 @@ lemma gradedHom_map₂ (f : A →+* A') (K : Subgroup G) (c : G) (ρ : G → Mat
   · rw [gradedHom_of_mem _ hg, gradedHom_of_mem _ hg, blockDiagonal_map₂]
   · rw [gradedHom_of_notMem _ hg, gradedHom_of_notMem _ hg, Matrix.map_mul, blockDiagonal_map₂, cm_map]
 
-lemma map_aa (f : A →+* A') (K : Subgroup G) (c : G) (b : G → A) (g : G) :
-    f (aa K c b g) = aa K c (fun g => f (b g)) g := by
-  by_cases hg : g ∈ K
-  · rw [aa_of_mem _ hg, aa_of_mem _ hg]
-  · rw [aa_of_not_mem _ hg, aa_of_not_mem _ hg]
-
 end FramedDeformation.GradedHomBaseChange
 end
 end
@@ -1279,8 +1273,6 @@ end
 
 end
 section
-
-theorem FramedDeformation.DefiniteSystemInputs.locCh_holds : FramedDeformation.DefiniteSystemInputs.AuxiliaryLevelChoice := FramedDeformation.AtBLc2.locCh
 
 theorem FramedDeformation.AtBSt.fixCj_holds : FramedDeformation.AtBSt.FixedVectorsAtConjugatePlace := FramedDeformation.ConjugateFixedVectors.fixCj
 

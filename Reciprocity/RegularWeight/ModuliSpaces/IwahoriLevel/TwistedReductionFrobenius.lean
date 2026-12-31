@@ -154,8 +154,6 @@ theorem CellFrobeniusCount.cellFrobeniusMatching₂_of (hF : IwahoriLevelFrobeni
       rw [e3]; exact (key x s hs0 hx).1
     rw [e, h3]; push_cast; rfl
 
-theorem CellFrobeniusCount.frCnt_of (hF : IwahoriLevelFrobenius Z KI v c) (hG : UnitaryCosetCount E₀ T K ψ KI c) : FrCnt Z KI v c D :=
-  frobeniusCount_of_cellFrobeniusMatching Z KI v c D (CellFrobeniusCount.cellFrobeniusMatching₂_of Z KI v c D hF hG)
 end
 end IwahoriModel.IwahoriLevelModel₂
 end

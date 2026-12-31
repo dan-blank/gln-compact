@@ -54,16 +54,5 @@ def EtaLim : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (
     ∃ (E' : PadicCoeffField p) (_ : FiniteDimensional ℚ_[p] E') (η' : Γ p → (OE E')ˣ), E ≤ E' ∧
       IsCrystallineCharacter H f η' (A * c * ∏ δ ∈ T, π δ ^ ((M * p ^ k : ℕ) * s δ)) (fun δ => e δ + M * p ^ k * s δ) ∧
       ∀ h ∈ H, ‖(((η' h : (OE E')ˣ) : OE E') : Qp p) - (((η h : (OE E)ˣ) : OE E) : Qp p)‖ ≤ ‖(p : Qp p)‖ ^ N
-def PerFin : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f m m' : ℕ) (T : Finset (Γ p)) (π : Γ p → Qp p),
-  PeriodModule.Big H E → EmbeddingRepresentatives H f T π → ∃ M₀ > 0, ∀ (ρ : Γ p → Matrix (Fin m) (Fin m) (OE E)) (ρ' : Γ p → Matrix (Fin m') (Fin m') (OE E))
-  (η : ℕ → Γ p → (OE E)ˣ) (A : ℕ → Qp p) (e : ℕ → Γ p → ℤ) (g : ℕ), PeriodModule.Rp H ρ → PeriodModule.Rp H ρ' → (∀ i ≤ m, IsCrystallineCharacter H f (η i) (A i) (e i)) →
-  (∀ i δ δ', SameFixedFieldEmbedding H δ δ' → e i δ = e i δ') →
-  ∃ Z : Finset ℤ, ∀ j ∉ Z, ∀ (M : ℕ) (w s : Γ p → Fin (m + m') → ℤ) (k : ℕ → Sg E → ℕ), M₀ ∣ M →
-    (∀ δ δ', SameFixedFieldEmbedding H δ δ' → w δ = w δ' ∧ s δ = s δ') →
-    LimPts H f T π m M (fun h => (Matrix.reindex finSumFinEquiv finSumFinEquiv
-      (Matrix.fromBlocks (ρ h) 0 0 (PeriodModule.cyclotomicTwist₂ j ρ' h))).map (OE E).val) w s A →
-    (∀ i δ, 1 ≤ i → i ≤ m → e i δ ≤ g + PeriodModule.partialWeightSum (w δ) i) →
-    (∀ i δ σ, 1 ≤ i → i ≤ m → PeriodModule.Cmp δ σ → (k i σ : ℤ) ≤ g + PeriodModule.partialWeightSum (w δ) i - e i δ) →
-    ∀ i, 1 ≤ i → i ≤ m → PeriodModule.HasPer H (PeriodModule.twistedExteriorPower₂ i ρ (η i)) (AlgHom.id ℤ_[p] (OE E)) g (k i)
 end T
 end Classicality

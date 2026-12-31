@@ -785,10 +785,6 @@ theorem main_heckeR (hExt : HeckeExtensionOverDedekind) : HeckeR := heckeMaps_of
 theorem main_heckeCompR : HeckeCompR :=
   heckeMap_comp_dedekindDomain clos_holds Done.levelStructureCalculus_holds Done.entry Done.relCalc
 
-theorem main_corEx (hExt : HeckeExtensionOverDedekind) (hTG : ThetaGlob) : CorEx :=
-  correspondence_existence_holds (main_heckeR hExt) (galoisAction_of_heckeMaps (main_heckeR hExt) main_heckeCompR)
-    Done.object_baseChange_holds hTG heckeMapSurjective_holds main_heckeCompR levFin_holds
-
 theorem main_hasse :
     HasseIsog ∧ HasseVal ∧ HasseOrd ∧ HodgeLineBundleExists ∧ SmoothSpreadsGenericFibre ∧ SmoothDescendsField ∧ GoodIso :=
   ⟨hasse_isogeny_holds, hasseVal_of_hasseIsog hasse_isogeny_holds Done.object_baseChange_holds, hasseOrd_loc,
@@ -903,23 +899,6 @@ def ThetaHasseCompatible {k : Type} [Field k] [NumberField k] {D : Dat k} {i : L
       (bs : Module.Basis (Fin D.g) T e.V) (M : Matrix (Fin D.g) (Fin D.g) T), z ≫ b = spm φ ≫ (ω.aff a).fromSpec →
       (o.u a).IsNaiveObjectBaseChange φ v gv → IsTangentBaseChange φ (o.d a) e gv (o.f a) bs → IsHasseMatrix ℓ v.X e bs M → evalAt _ _ ha (s a) = M.det) →
     cor.Compat h b (ℓ - 1) s
-def FamEx : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : IwahoriModel.UnitaryPELSetting F) (p q n : ℕ) (hq : 5 ≤ q)
-  (hn : 4 * Rank.r + 10 ≤ n) (R : Type) [CommRing R] [IsDedekindDomain R] [CharZero R] [Algebra R ℂ] (s₀ : 𝓞 c.k →+* R)
-  (S : Sh (principalLevel₃ c.D n q (by omega) (by omega)) s₀) (ω : Coc S.X) (o : HodgeBundleLieFrames S ω) (XC : SmallScheme₄) (fC : XC ⟶ Sp ℂ)
-  (b : XC ⟶ S.X) (u : UnitaryCusps.Unif F fC ω b) (xj : u.J → IwahoriModel.GUa F) (ε : Fin c.D.g ≃ InfinitePlace F × UnitaryLift.EvenUnitaryIndex Rank.r),
-  UnitaryLift.Unr F → p.Prime → q.Prime → q ≠ p → q ∣ n → Function.Injective s₀ → Function.Injective (algebraMap R ℂ) →
-  (algebraMap R ℂ).comp s₀ = c.sC → (principalLevel₃ c.D n q (by omega) (by omega)).Ok s₀ → IsUnit (n : R) → Smooth S.f →
-  IsPullback b fC S.f (spm (algebraMap R ℂ)) → IwahoriModel.IsReps c (principalLevel₃ c.D n q (by omega) (by omega)) xj →
-  (∀ j Z, UnitaryCusps.IsNeg Z → IwahoriModel.IsUniformisedPoint c S (algebraMap R ℂ) Z (xj j) (u.π j Z ≫ b)) →
-  (∀ j (γ : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F), γ ∈ u.Γ j ↔ γ ∈ IwahoriModel.GUq F ∧
-    ∃ k ∈ IwahoriModel.Kof c (principalLevel₃ c.D n q (by omega) (by omega)), IwahoriModel.rationalToAdelicGL₂ γ * (xj j).1 = (xj j).1 * k.1) →
-  (∀ a j Z, UnitaryCusps.IsNeg Z → IwahoriModel.PhiAt c ε o a (u.π j Z ≫ b) Z (xj j) (u.φ a j Z)) →
-  (∀ a j Z, UnitaryCusps.IsNeg Z → ¬ (⊤ ≤ (u.π j Z ≫ b) ⁻¹ᵁ ω.U a) → u.φ a j Z = 0) →
-  LatAt c p q n hq hn →
-  ∃ (𝒞 : Type) (cf : 𝒞 → UniformisedCompactification.Cor p S.f ω),
-    (∀ (j : u.J) (g : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) (one : Fin Rank.r) (T₀ : ℕ), UnitaryCusps.IsUni g → ∃ (g' : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) (T : ℕ) (x : 𝒞),
-      UnitaryCusps.IsUni g' ∧ UnitaryCusps.cuspSubspace g' one = UnitaryCusps.cuspSubspace g one ∧ T₀ ≤ T ∧ (cf x).AdaptedR u j g' one T) ∧
-    ∀ x, ThetaHasseCompatible o (cf x)
 end IwahoriModel.SG
 end
 end
@@ -1027,66 +1006,6 @@ theorem smooth_src {X Y Z : SmallScheme₄} (f : X ⟶ Y) (g : Y ⟶ Z) [Etale f
   have : Smooth f := inferInstance
   infer_instance
 end SmoothSourceUnits
-open SmoothSourceUnits in
-theorem famEx_of (hC : CorEx) (hA : IwahoriModel.AdaptU) (hE : EtForR) : FamEx := by
-  intro F _ _ _ c p q n hq hn R _ _ _ _ s₀ S ω o XC fC b u xj ε hU hp hqp hqne hqn hs₀ hψ hsC hok hnu hsm hpb hR hpt hΓ
-    hφ hφ0 hLat
-  have hm1 : IsUnit (((principalLevel₃ c.D n q (by omega) (by omega)).m : ℕ) : R) := by
-    show IsUnit ((1 : ℕ) : R)
-    simp
-  have key : ∀ x : {x : u.J × GL (UnitaryLift.EvenUnitaryIndex Rank.r) F × Fin Rank.r × ℕ // UnitaryCusps.IsUni x.2.1}, ∃ cor : UniformisedCompactification.Cor p S.f ω,
-      (∃ (g' : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) (T : ℕ), UnitaryCusps.IsUni g' ∧ UnitaryCusps.cuspSubspace g' x.1.2.2.1 = UnitaryCusps.cuspSubspace x.1.2.1 x.1.2.2.1 ∧
-        x.1.2.2.2 ≤ T ∧ cor.AdaptedR u x.1.1 g' x.1.2.2.1 T) ∧ ThetaHasseCompatible o cor := by
-    rintro ⟨⟨j, g, one, T₀⟩, hg⟩
-    obtain ⟨Λ, hΛ, hfg, hsp, huni, hb⟩ := hLat (xj j)
-    obtain ⟨g', a, r, hg', ha, hcw, hT, hal, hmv, hct⟩ :=
-      UnitaryCusps.adaptBasis F Λ q g one T₀ hfg hsp hqp (by omega) huni hg
-    obtain ⟨δ, M, M₁, M₂, e, h₁, h₂, hδ, hM, hdv, hmvδ, hK1, hK2, hn1, hn2, hc1, hc2, hcard⟩ := hb a r ha hmv
-    have hu0 : IsUnit (M : R) := unit_of_dvd hnu ((Dvd.intro _ rfl).trans ((Dvd.intro _ rfl).trans hdv))
-    have hu1 : IsUnit (M₁ : R) := unit_of_dvd hnu ((Dvd.intro_left _ rfl).trans ((Dvd.intro _ rfl).trans hdv))
-    have hu2 : IsUnit (M₂ : R) := unit_of_dvd hnu ((Dvd.intro_left _ rfl).trans hdv)
-    have hm1' : IsUnit ((((principalLevel₃ c.D n q (by omega) (by omega)).full M₁ h₁).m : ℕ) : R) := by
-      show IsUnit (((1 * M₁ : ℕ)) : R)
-      simpa using hu1
-    have hm2' : IsUnit ((((principalLevel₃ c.D n q (by omega) (by omega)).full M₂ h₂).m : ℕ) : R) := by
-      show IsUnit (((1 * M₂ : ℕ)) : R)
-      simpa using hu2
-    have hok' : ((principalLevel₃ c.D n q (by omega) (by omega)).full M₁ h₁).Ok s₀ := hok
-    have hfullLevelValid : ((principalLevel₃ c.D n q (by omega) (by omega)).full M₂ h₂).Ok s₀ := hok
-    obtain ⟨S'⟩ := (IwahoriModel.SG.Done.shEx c.k c.D _ R s₀ hs₀ hok').1
-    obtain ⟨S''⟩ := (IwahoriModel.SG.Done.shEx c.k c.D _ R s₀ hs₀ hfullLevelValid).1
-    have hsm' : Smooth S'.f := by
-      obtain ⟨f, -, _, -, hf⟩ := hE c.k c.D _ M₁ h₁ R s₀ S S' hs₀ hok hm1 hu1 hsm
-      rw [← hf.1]
-      exact smooth_src f S.f
-    have hsm'' : Smooth S''.f := by
-      obtain ⟨f, -, _, -, hf⟩ := hE c.k c.D _ M₂ h₂ R s₀ S S'' hs₀ hok hm1 hu2 hsm
-      rw [← hf.1]
-      exact smooth_src f S.f
-    obtain ⟨cor, e', π, hk1, hk2, hπ, hker, hσ, hΔ', hθ, hθr, hcomp⟩ := hC c.k c.D _ _ _ δ R s₀ S S' S'' ω o p hs₀ hok hok'
-      hfullLevelValid hm1 hm1' hm2' hK1 hK2 hn1 hn2 hc1 hc2 ⟨M, hM, hu0, hmvδ⟩ hsm hsm' hsm'' hcard
-    refine ⟨cor, ⟨g', q ^ r, hg', hcw, hT, ?_⟩, fun ℓ κ _ _ ρ Z h b' s => hcomp ℓ κ ρ Z h b' s⟩
-    refine hA F c _ _ R s₀ S S' ω o p cor e' π δ XC fC b u xj j g' a one (q ^ r) ε hU hs₀ hψ hsC hok hok' hn hn rfl hpb hR
-      hpt hΓ hφ hφ0 hK1 hc1 hk1 hk2 hπ hker hσ hΔ' hθ hθr ha hal hδ ?_
-    intro γ hγ hst
-    obtain ⟨hγq, k, hk, ek⟩ := (hΓ j γ).1 hγ
-    have hγu : UnitaryCusps.IsUni γ := AdelicLatticeRationalPoints.uni_core hγq hk ek
-    have hcong : ∀ v ∈ Λ, ∃ v' ∈ Λ, γ.val *ᵥ v - v = n • v' := fun v hv => by
-      obtain ⟨y', hy', e⟩ := AdelicLatticeRationalPoints.lev_core (i := principalLevel₃ c.D n q (by omega) (by omega)) rfl (by show 0 < n; omega) hk ek
-        (show v ∈ IwahoriModel.rationalLatticeSet c (xj j) by rw [← hΛ]; exact hv)
-      exact ⟨y', by rw [← SetLike.mem_coe, hΛ]; exact hy', e⟩
-    have hst' : ∀ v, γ.val *ᵥ v ∈ UnitaryCusps.cuspSubspace g one ↔ v ∈ UnitaryCusps.cuspSubspace g one := by rwa [← hcw]
-    have hc := hct n γ hγu hst' hcong
-    have hau : UnitaryCusps.IsUni (a * γ * a⁻¹) := UnitaryCusps.LocalisedAdaptedBasis.uni_mul (UnitaryCusps.LocalisedAdaptedBasis.uni_mul ha hγu) (UnitaryCusps.LocalisedAdaptedBasis.uni_inv ha)
-    obtain ⟨-, k', hk', e'⟩ := AdelicLatticeRationalPoints.cong_core (x := xj j) (i := principalLevel₃ c.D n q (by omega) (by omega)) rfl
-      (by show 0 < n; omega) hau (fun y hy => by
-        obtain ⟨v', hv', e⟩ := hc y (by rw [← SetLike.mem_coe, hΛ]; exact hy)
-        exact ⟨v', by rw [← hΛ]; exact hv', e⟩)
-    exact ⟨k', hk', e'⟩
-  choose cf hcf using key
-  refine ⟨_, cf, fun j g one T₀ hg => ?_, fun x => (hcf x).2⟩
-  obtain ⟨g', T, h1, h2, h3, h4⟩ := (hcf ⟨⟨j, g, one, T₀⟩, hg⟩).1
-  exact ⟨g', T, ⟨⟨j, g, one, T₀⟩, hg⟩, h1, h2, h3, h4⟩
 end SG
 end IwahoriModel
 end
@@ -1111,55 +1030,6 @@ def UniformisationWithRepresentatives : Prop := ∀ (F : Type) [Field F] [Number
     (∀ j (γ : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F), γ ∈ u.Γ j ↔ γ ∈ IwahoriModel.GUq F ∧ ∃ k ∈ IwahoriModel.Kof c i, IwahoriModel.rationalToAdelicGL₂ γ * (xj j).1 = (xj j).1 * k.1) ∧
     (∀ a j Z, UnitaryCusps.IsNeg Z → IwahoriModel.PhiAt c ε o a (u.π j Z ≫ b) Z (xj j) (u.φ a j Z)) ∧
     ∀ a j Z, UnitaryCusps.IsNeg Z → ¬ (⊤ ≤ (u.π j Z ≫ b) ⁻¹ᵁ ω.U a) → u.φ a j Z = 0
-namespace SmoothModelAtLevel
-open LocalizationAwayDedekind ComplexFibreSmooth TorsionCardOrdinaryPoint SmoothStageTransfer
-theorem smoothModelData_at (hMA : UnitaryCusps.MainAbs)
-    (hSA : ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], UnitaryLift.Unr F → UnitaryCusps.SiegAll F) (hSmU : IwahoriModel.SmU)
-    (hVT : UniformisationWithRepresentatives) (hFam : FamEx) (hOm : HodgeLineBundleExists) (hHV : HasseVal) (hHO : HasseOrd) (hF : ShField)
-    {F : Type} [Field F] [NumberField F] [IsCMField F] (hU : UnitaryLift.Unr F) (hCd : UnitaryCusps.Codim F) (c : IwahoriModel.UnitaryPELSetting F)
-    (sQ : 𝓞 c.k →+* AlgebraicClosure ℚ) (σ : AlgebraicClosure ℚ →+* ℂ) (hσ : σ.comp sQ = c.sC) {p q n : ℕ}
-    (hp : p.Prime) (hq : 5 ≤ q) (hn : 4 * Rank.r + 10 ≤ n) (hqP : q.Prime) (hqp : q ≠ p) (hqn : q ∣ n)
-    (hLat : LatAt c p q n hq hn) :
-    SmoothModelData (Rank.r ^ 2 * Fintype.card (InfinitePlace F)) p c.D (principalLevel₃ c.D n q (by omega) (by omega)) sQ σ := by
-  obtain ⟨R, iR, iD, iZ, ψ, s₀, S, hψ, hψs, hft, hok, hs₀, hun, hsm, SC, jM, j, pj, cj, ptj⟩ :=
-    stage hSmU hF hU c sQ σ hσ (principalLevel₃ c.D n q (by omega) (by omega)) hqn
-  obtain ⟨ω, ⟨o⟩⟩ := hOm c.k c.D _ R s₀ S hs₀ hok
-  letI : Algebra R ℂ := (σ.comp ψ).toAlgebra
-  have hinj : Function.Injective (algebraMap R ℂ) := σ.injective.comp hψ
-  have hcomp : (algebraMap R ℂ).comp s₀ = c.sC := by
-    show (σ.comp ψ).comp s₀ = _
-    rw [RingHom.comp_assoc, hψs, hσ]
-  haveI : FaithfulSMul R ℂ := (faithfulSMul_iff_algebraMap_injective R ℂ).2 hinj
-  have pj' : IsPullback j SC.f S.f (spm (algebraMap R ℂ)) := pj
-  obtain ⟨ε, u, xj, hr, hpt, hΓ, hφ, hφ0⟩ := hVT F c _ R s₀ S ω o SC.X SC.f j hU hs₀ hinj hcomp hok hn rfl pj'
-  haveI := hsm
-  obtain ⟨𝒞, cf, hAd, hCH⟩ := hFam F c p q n hq hn R s₀ S ω o SC.X SC.f j u xj ε hU hp hqP hqp hqn hs₀ hinj hcomp
-    hok hun (SmoothOfRelativeDimension.smooth (UnitaryCusps.unitaryDomainDim F) S.f) pj' hr hpt hΓ hφ hφ0 hLat
-  obtain ⟨-, hqc, hse⟩ := sh_fin S
-  haveI : EtaleCohomologyTheory.IsQuasiCompactSeparated S.X := ⟨QuasiCompact.compactSpace_of_compactSpace S.f, sep_of S.f⟩
-  obtain ⟨r₂, hr₂, hmain⟩ := hMA F p R S.X SC.X S.f ω SC.f j u 𝒞 cf hCd pj' (hSA F hU) hAd
-  unfold SmoothModelData
-  refine ⟨R, iR, iD, ψ, s₀, S, hψ, hψs, hft, hok, by rw [dim_eq]; exact hsm, ⟨SC, jM, j, pj, cj, ptj⟩,
-    r₂ * (p : R), mul_ne_zero hr₂ (Nat.cast_ne_zero.2 hp.ne_zero), ?_⟩
-  intro ℓ κ _ _ ρ hℓ hκ hρ Z h a ha
-  rw [map_mul, map_natCast] at hρ
-  have hρ₂ := left_ne_zero_of_mul hρ
-  have hρp := right_ne_zero_of_mul hρ
-  have hnd : ¬ ℓ ∣ p := fun hd => hρp (by rw [← (Nat.prime_dvd_prime_iff_eq hℓ hp).1 hd]; exact hκ)
-  obtain ⟨s, hsec, hsv⟩ := hHV c.k c.D _ R s₀ S ω o ℓ κ ρ Z h a hs₀ hok hℓ hκ ha
-  refine ⟨ω.nz a s, fun z v _ hv => ord_pt Done.object_baseChange_holds hHO hok.2.2 o hℓ hκ ρ a s hsec hsv z v hv, ?_⟩
-  rw [dim_eq]
-  exact hmain κ ρ hρ₂ Z h a ha (ℓ - 1) s (by have := hℓ.two_le; omega) hsec
-    (fun x => hCH x ℓ κ ρ Z h a s hℓ hκ hnd ha hsec hsv)
-end SmoothModelAtLevel
-theorem v4All_of (hMA : UnitaryCusps.MainAbs)
-    (hSA : ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], UnitaryLift.Unr F → UnitaryCusps.SiegAll F) (hSmU : IwahoriModel.SmU)
-    (hVT : UniformisationWithRepresentatives) (hC : CorEx) (hA : IwahoriModel.AdaptU) (hE : EtForR) (hLL : LatLev) (hOm : HodgeLineBundleExists) (hHV : HasseVal)
-    (hHO : HasseOrd) (hF : ShField) : V4All := by
-  intro F _ _ _ hU hCd c sQ σ hσ p hp
-  obtain ⟨q, hq, hqP, hqp, hLat⟩ := hLL F c p hU hp
-  exact ⟨q, by omega, q, hqP.pos, fun n hn hqn =>
-    SmoothModelAtLevel.smoothModelData_at hMA hSA hSmU hVT (famEx_of hC hA hE) hOm hHV hHO hF hU hCd c sQ σ hσ hp hq hn hqP hqp hqn (hLat n hn hqn)⟩
 end IwahoriModel.SG
 end
 end
@@ -1184,9 +1054,6 @@ theorem main_thetaGlob (hHS : HomSpread) : ThetaGlob :=
     Done.act Done.relCalc
 
 theorem main_heckeR_open (hHS : HomSpread) : HeckeR := main_heckeR (main_heckeExtensionOverDedekind hHS)
-
-theorem main_corEx_open (hHS : HomSpread) : CorEx :=
-  main_corEx (main_heckeExtensionOverDedekind hHS) (main_thetaGlob hHS)
 
 end IwahoriModel.SG
 
@@ -1223,7 +1090,6 @@ theorem rat_mul (a b : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) : rationalToA
   map_mul (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F))) a b
 theorem rat_inv (a : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) : rationalToAdelicGL₂ a⁻¹ = (rationalToAdelicGL₂ a)⁻¹ :=
   map_inv (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F))) a
-theorem rat_one : rationalToAdelicGL₂ (1 : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F) = 1 := map_one (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)))
 def dc (c : UnitaryPELSetting F) (i : IwahoriModel.SG.Lev c.D) : Setoid (GUa F) where
   r g g' := ∃ γ ∈ GUq F, ∃ k ∈ Kof c i, g.1 = rationalToAdelicGL₂ γ * g'.1 * k.1
   iseqv := ⟨fun g => ⟨1, one_mem _, 1, one_mem _, by simp⟩,
@@ -1284,8 +1150,6 @@ theorem lat_neg {c : UnitaryPELSetting F} {y : UnitaryLift.EvenUnitaryIndex Rank
   exact ⟨-z, c.D.Λ.neg_mem hz, map_neg _ _⟩
 theorem inv_vec (g : GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) (t : UnitaryLift.EvenUnitaryIndex Rank.r → AutomorphicRepresentationsGL.FiniteAdeles₄ F) : (g⁻¹).val *ᵥ (g.val *ᵥ t) = t := by
   rw [mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mulVec]
-theorem vec_inv (g : GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) (t : UnitaryLift.EvenUnitaryIndex Rank.r → AutomorphicRepresentationsGL.FiniteAdeles₄ F) : g.val *ᵥ ((g⁻¹).val *ᵥ t) = t := by
-  rw [mulVec_mulVec, ← Units.val_mul, mul_inv_cancel, Units.val_one, one_mulVec]
 def lvW (c : UnitaryPELSetting F) (T : Set (UnitaryLift.EvenUnitaryIndex Rank.r → AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : Subgroup (GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) where
   carrier := {g | (∀ y ∈ lat c, g.val *ᵥ y ∈ lat c) ∧ (∀ y ∈ lat c, (g⁻¹).val *ᵥ y ∈ lat c) ∧
     ∀ t ∈ T, g.val *ᵥ t - t ∈ lat c}

@@ -259,9 +259,6 @@ def kernelPointGroup (u : W) {X : AbelianSchemeWithAction O κ g} {Y : AbS κ g}
   AddSubgroup.ofSub {x | L.KernelAtPlace u f κ x} ⟨0, ((ModuliPoints.OrdinaryEtalePointCount.isGrp_kernelAt L u f) κ).1⟩ (fun x hx y hy => by
     rw [← sub_eq_add_neg]; exact ((ModuliPoints.OrdinaryEtalePointCount.isGrp_kernelAt L u f) κ).2 x y hx hy)
 
-theorem mem_kernelPointGroup {u : W} {X : AbelianSchemeWithAction O κ g} {Y : AbS κ g} {f : Hom X.X Y} {x : X.X.P κ} :
-    x ∈ kernelPointGroup L u f ↔ L.KernelAtPlace u f κ x := Iff.rfl
-
 theorem kernelPointGroup_le_of_divides {u : W} {X Y₁ Y₂ : AbelianSchemeWithAction O κ g} {f₁ : Hom X.X Y₁.X} {f₂ : Hom X.X Y₂.X} (hl : IsOrderLinearHom X.i Y₂.i f₂)
     (h : L.DividesAtPlace u f₁ f₂) : kernelPointGroup L u f₁ ≤ kernelPointGroup L u f₂ := fun x hx => OrderActionQuasiInverse.kernelAt_le_of_dividesAt L hl h κ x hx
 
@@ -272,9 +269,6 @@ theorem tor_pt (u : W) (y : X.X.P κ) (hy : L.KernelAtPlace u (L.mul X 1) κ y) 
   have := hy.1
   rw [show L.mul X 1 = L.l • Hom.id X.X by unfold SplitPlaceIdempotents.mul; rw [pow_one], ← pow_one L.l, PointsAtPlaceDichotomy.nsmul_id_apply_point] at this
   simpa using this
-
-theorem tor_mul (u : W) (x : kernelPointGroup L u (L.mul X 1)) : L.l • x = 0 := Subtype.ext (by
-  simpa using tor_pt u x.1 x.2)
 
 theorem card_lt {G : Type} [AddCommGroup G] {l : ℕ} (hp : l.Prime) {M H H' : AddSubgroup G} [Finite M]
     (tor : ∀ x ∈ M, ∃ k, l ^ k • x = 0) (h : H < H') (h' : H' ≤ M) : l * Nat.card H ≤ Nat.card H' := by

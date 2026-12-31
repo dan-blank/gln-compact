@@ -50,10 +50,6 @@ theorem norm_eq (hξ : HasHeight ξ) : ‖R.point ξ‖ = ‖ξ‖ := by
   rw [← sq_eq_sq₀ (EuclideanCone.norm_nonneg _) (EuclideanCone.norm_nonneg _), ← EuclideanCone.inner_self,
     R.inner_eq hξ hξ, EuclideanCone.inner_self]
 
-theorem dist_eq (hξ : HasHeight ξ) (hη : HasHeight η) : dist (R.point ξ) (R.point η) = dist ξ η := by
-  rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, EuclideanCone.dist_sq_eq, EuclideanCone.dist_sq_eq,
-    R.inner_eq hξ hη, R.norm_eq hξ, R.norm_eq hη]
-
 @[simp] theorem map_zero : R.point 0 = 0 :=
   EuclideanCone.norm_eq_zero.1 ((R.norm_eq .zero).trans EuclideanCone.norm_zero)
 
@@ -84,20 +80,6 @@ theorem isSubcone : IsSubcone R.cone where
 
 theorem isGaussian_of_mem : ∀ x ∈ R.cone, x.IsGaussian := by
   rintro _ ⟨ξ, hξ, rfl⟩; exact R.isGaussian hξ
-
-theorem isFlat {K : Set (Cone X)} (flat : IsFlat K) : IsFlat (R.point '' {ξ ∈ K | HasHeight ξ}) where
-  zero_mem := ⟨0, ⟨flat.zero_mem, .zero⟩, R.map_zero⟩
-  coneAdd_mem := by
-    rintro _ _ ⟨ξ, hξ, rfl⟩ ⟨η, hη, rfl⟩
-    exact ⟨_, ⟨flat.coneAdd_mem hξ.1 hη.1, hξ.2.coneAdd hη.2⟩, R.map_coneAdd hξ.2 hη.2⟩
-  subset_commutant := by
-    rintro _ ⟨ζ, hζ, rfl⟩ _ ⟨ξ, hξ, rfl⟩ _ ⟨η, hη, rfl⟩
-    rw [← R.map_coneAdd hξ.2 hη.2, R.inner_eq hζ.2 (hξ.2.coneAdd hη.2), R.inner_eq hζ.2 hξ.2,
-      R.inner_eq hζ.2 hη.2, flat.subset_commutant hζ.1 hξ.1 hη.1]
-
-theorem degGE [E.IsNeutral] (hξ : HeightAtMost ξ h) (a : ℝ) :
-    ((R.point ξ).step a).DegGE (-(h * gaussianPDFReal 0 (‖R.point ξ‖ ^ 2).toNNReal a)) :=
-  (stepHtLE_iff_of_isGaussian (R.isGaussian ⟨h, hξ⟩) hξ.nonneg).1 (R.stepHtLE hξ) a
 
 variable (hξ : HasHeight ξ) (hη : HasHeight η) (hp : p.Prime)
 include hξ hη hp

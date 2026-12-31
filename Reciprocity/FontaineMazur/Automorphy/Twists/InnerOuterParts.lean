@@ -138,9 +138,6 @@ variable {g} in
 theorem IsOuter.inner_eq (h : IsOuter M g) : innerPart M g = 1 :=
   ext_places (by simp [h.1]) fun v => by simpa using h.2 v
 
-variable {g} in
-theorem IsInner.outer_eq (h : IsInner M g) : outerPart M g = 1 := ext_places (by simp) fun v => by simpa using h v
-
 theorem outerPart_entry (v : Place E) (i j : ι) :
     at_ v ((outerPart M g).val i j) = if Divides v M then (1 : Matrix ι ι _) i j else at_ v (g.val i j) := by
   refine (congrArg (·.val i j) (at_outerPart g v)).trans ?_

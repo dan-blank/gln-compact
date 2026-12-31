@@ -98,9 +98,6 @@ theorem prod_zpow_sum {ι : Type} (s : Finset ι) {a : ℝ} (ha : a ≠ 0) (f : 
 end NormalisedFrobeniusValue
 
 open NormalisedFrobeniusValue in
-theorem deepNormsInOpenSubgroup_holds_slope (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.DeepNormsInOpenSubgroup p := SemistableCompatibility.LocalNormProduct.deepNormsInOpenSubgroup_holds p
-
-open NormalisedFrobeniusValue in
 theorem frobeniusValueCongruenceDeepField_holds (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.FrobeniusValueCongruenceDeepField p := by
   intro H ψ b e c hH hC he
   obtain ⟨hCr, -, b0, hDB, hFm⟩ := hC

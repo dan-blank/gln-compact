@@ -238,8 +238,6 @@ theorem twR_single_zero (φ : T →+* T) (κ : Multiplicative E →* Tˣ) (c : T
 theorem twR_single_one (φ : T →+* T) (κ : Multiplicative E →* Tˣ) (p : E) :
     twR φ κ (AddMonoidAlgebra.single p 1) = AddMonoidAlgebra.single 0 (κ (Multiplicative.ofAdd p) : T) * AddMonoidAlgebra.single p 1 := by
   rw [twR_single, AddMonoidAlgebra.single_mul_single, zero_add, map_one, one_mul, mul_one]
-theorem twR_constant (φ : T →+* T) (κ : Multiplicative E →* Tˣ) (c : T) :
-    twR φ κ (AddMonoidAlgebra.single 0 c) = AddMonoidAlgebra.single 0 (φ c) := twR_single_zero φ κ c
 end tw
 
 section spec
@@ -260,9 +258,6 @@ theorem kap_val (x : Fin q → Oˣ) (p) : (kap 𝒬 J n x p : 𝒬.T J n) = C (o
 def twistCoefficientMap (d : 𝒬.I n → Oˣ) : 𝒬.T J n →ₐ[A ⧸ J ^ Λ.κ n] 𝒬.T J n := scale₃ fun i => Units.map (oS (O := O) (Λ := Λ) J n).toMonoidHom (d i)
 def rhoH (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) : 𝒬.R J n →+* 𝒬.R J n :=
   twR (twistCoefficientMap 𝒬 J n d).toRingHom (kap 𝒬 J n x)
-theorem rhoH_single (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) (p) (c : 𝒬.T J n) :
-    rhoH 𝒬 J n d x (AddMonoidAlgebra.single p c) = AddMonoidAlgebra.single p (twistCoefficientMap 𝒬 J n d c * C (oS (O := O) (Λ := Λ) J n (exponentWeight n x (Multiplicative.ofAdd p) : O))) :=
-  twR_single _ _ p c
 theorem rhoH_rhoH_inv (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) (r : 𝒬.R J n) :
     rhoH 𝒬 J n d x (rhoH 𝒬 J n (fun i => (d i)⁻¹) (fun i => (x i)⁻¹) r) = r := by
   refine twR_twR_eq_self _ _ _ _ (fun c => ?_) (fun p => ?_) r
@@ -283,7 +278,6 @@ def twistRingEquiv₃ (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) : 𝒬.R J n �
     right_inv := fun r => rhoH_rhoH_inv 𝒬 J n d x r
     map_mul' := map_mul _
     map_add' := map_add _ }
-theorem twistRingEquiv_apply (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) (r) : twistRingEquiv₃ 𝒬 J n d x r = rhoH 𝒬 J n d x r := rfl
 end spec
 end VariableScaling
 end IntegralDuality
@@ -334,12 +328,6 @@ theorem rho_op (i : 𝒬.I n) : rhoH 𝒬 J n d x (𝒬.op J n i) = 𝒬.o J n (
 theorem unitsMap_rhoH_t (z : PlaceRankIndex q m) : Units.map (rhoH 𝒬 J n d x).toMonoidHom (𝒬.t J n z) =
     Units.map ((𝒬.o J n).comp (algebraMap O A)).toMonoidHom (x z.1)⁻¹ * 𝒬.t J n z :=
   Units.ext (rho_t 𝒬 J n d x z)
-theorem rhoH_t_inv (z : PlaceRankIndex q m) : rhoH 𝒬 J n d x ((𝒬.t J n z)⁻¹ : (𝒬.R J n)ˣ).val =
-    𝒬.o J n (algebraMap O A (x z.1 : O)) * ((𝒬.t J n z)⁻¹ : (𝒬.R J n)ˣ).val := by
-  have h := congrArg (fun u : (𝒬.R J n)ˣ => ((u⁻¹ : (𝒬.R J n)ˣ) : 𝒬.R J n)) (unitsMap_rhoH_t 𝒬 J n d x z)
-  simp only [← map_inv, mul_inv_rev, inv_inv, Units.val_mul, Units.coe_map, MonoidHom.coe_coe, RingHom.coe_comp,
-    Function.comp_apply] at h
-  rw [mul_comm]; exact h
 theorem laurent_single_eq_mul_prod (e : PlaceRankIndex q m → ℤ) (o : O) :
     𝒬.laurentToHecke J n (AddMonoidAlgebra.single e o) = 𝒬.o J n (algebraMap O A o) * ((∏ z, 𝒬.t J n z ^ e z : (𝒬.R J n)ˣ) : 𝒬.R J n) :=
   AddMonoidAlgebra.liftNC_single _ _ _ _
@@ -365,13 +353,6 @@ theorem rho_fam {h : ℕ} (η : Fin h → A) (c c' : ℕ → PlaceRankIndex q m 
   unfold GlobalLevelData.P
   rw [map_sum]
   exact Finset.sum_congr rfl fun a _ => by rw [map_mul, rho_o, rhoH_laurent, hc]
-theorem elim_map {R : Type} [CommRing R] {ι : Type} (f : R →+* R) (δ : ι → Rˣ) (P P' : ι → R)
-    (h : ∀ l, f ((δ l : R) - 1 - P l) = (δ l : R) - 1 - P' l) : (diamondEliminationIdeal δ P).map f = diamondEliminationIdeal δ P' := by
-  rw [diamondEliminationIdeal, diamondEliminationIdeal, Ideal.map_span, ← Set.range_comp]
-  congr 1; ext y; simp [h]
-theorem rho_elim {h : ℕ} (η : Fin h → A) (c c' : ℕ → PlaceRankIndex q m → Fin h → LaurentRingAtQ O q m)
-    (hc : ∀ z a, c' n z a = twL x (c n z a)) : (diamondEliminationIdeal (𝒬.δ J n) (𝒬.P J η c n)).map (rhoH 𝒬 J n d x) = diamondEliminationIdeal (𝒬.δ J n) (𝒬.P J η c' n) :=
-  elim_map _ _ _ _ fun z => by rw [map_sub, map_sub, map_one, rho_del, rho_fam 𝒬 J n d x η c c' hc]
 theorem exponentWeight_weyl_invariant (w : NormFunctor.WQ q m) (p : NormFunctor.DiamondLaurentRing.DiamondLaurentExponent (PlaceRankIndex q m) (l ^ n)) :
     exponentWeight n x (Multiplicative.ofAdd (NormFunctor.DiamondLaurentRing.exponentPermEquiv (NormFunctor.WQ q m) w p)) = exponentWeight n x (Multiplicative.ofAdd p) := by
   show ∏ z : PlaceRankIndex q m, x z.1 ^ (-(p.2 (w⁻¹ • z))) = ∏ z : PlaceRankIndex q m, x z.1 ^ (-(p.2 z))
@@ -396,7 +377,6 @@ def twistInvariantsEquiv (d : 𝒬.I n → Oˣ) (x : Fin q → Oˣ) : 𝒬.WeylI
   right_inv r := Subtype.ext ((twistRingEquiv₃ 𝒬 J n d x).apply_symm_apply r.1)
   map_mul' r r' := Subtype.ext (map_mul (twistRingEquiv₃ 𝒬 J n d x) r.1 r'.1)
   map_add' r r' := Subtype.ext (map_add (twistRingEquiv₃ 𝒬 J n d x) r.1 r'.1)
-theorem twistInvariantsEquiv_val (r : 𝒬.WeylInvariantLevelRing J n) : InvariantRing.val _ _ (twistInvariantsEquiv 𝒬 J n d x r) = twistRingEquiv₃ 𝒬 J n d x (InvariantRing.val _ _ r) := rfl
 end TwistOnInvariants
 end IntegralDuality
 end

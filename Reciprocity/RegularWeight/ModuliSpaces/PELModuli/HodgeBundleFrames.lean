@@ -48,9 +48,6 @@ theorem baseChange_upToIso_cancel {φ : T →+* T'} {ψ : T' →+* T''} {χ : T 
     · rw [Category.assoc, hb, h'.Q, Category.assoc, h.Q, Cl.specMap_comp_eq₁₃, Category.assoc]
     · have w := hB.bc.pb.w
       rw [Category.assoc, w, ← Category.assoc, (u''.Q j).2, Category.assoc, (u'.Q j).2]; simp
-section
-variable {g : ℕ} {X : AbS T g} {X₁ : AbS T' g} {X₂ : AbS T'' g}
-end
 theorem frame_of_tangent_baseChange {ψ : T →+* T'} {X : AbS T D.g} {X₁ : AbS T' D.g} {gA : X₁.A ⟶ X.A} (hb : IsBC ψ X X₁ gA)
     {d : X.Lie} {d₁ : X₁.Lie} {N : ℕ} {f : Fin N → d.V} {f₁ : Fin N → d₁.V} (hf : Fr f (0 : Module.End T d.V) 0)
     (ht : IsTangentBaseChange ψ d d₁ gA f f₁) : Fr f₁ (0 : Module.End T' d₁.V) 0 := by
@@ -591,14 +588,6 @@ theorem twist_calculus_of_divisibility_adjoint (dv : DivisibilityAtPlaceCalculus
     exact ⟨isLinearQuasiInvertible_baseChange o o' (twistMap_comp_inv L h), orderLinear_baseChange o o' (twistMap_comp_inv L h)⟩
 end IwahoriModel
 end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-namespace IwahoriModel.BaseChangeTwist
-theorem exists_actionBaseChange_frobeniusTwist : type_of% (@IwahoriModel.FrobeniusTwistComposition.exists_actionBaseChange_twist _) := @IwahoriModel.FrobeniusTwistComposition.exists_actionBaseChange_twist _
-end IwahoriModel.BaseChangeTwist
 end
 section
 set_option linter.unusedSectionVars false

@@ -203,10 +203,6 @@ theorem norm_integral_law_sub_le {V : Type*} [NormedAddCommGroup V] [NormedSpace
     ← integral_sub (hx.sup hy).integrable (hx.inf hy).integrable] at this
   simpa [max_sub_min_eq_abs'] using this
 
-theorem law_of_isOpposite (h : IsOpposite x y) : y.law = x.law.map (fun a : ℝ => -a) := by
-  obtain ⟨Ω, _, μ, J, X, Y, hx, hy⟩ := FontaineMazurTheory.exists_jointLaw x y
-  rw [(hx.of_isOpposite hy h).law_eq, hx.law_eq, Measure.map_map measurable_neg hx.measurable]; rfl
-
 theorem isCompl_step_of_isOpposite (h : IsOpposite x y) {a : ℝ} (ha : x.law {a} = 0) :
     IsCompl (x.step a) (y.step (-a)) := by
   obtain ⟨Ω, _, μ, J, X, Y, hx, hy⟩ := FontaineMazurTheory.exists_jointLaw x y

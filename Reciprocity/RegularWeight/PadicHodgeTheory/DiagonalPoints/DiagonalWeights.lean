@@ -195,8 +195,6 @@ theorem anti_B {W : Fin n → ℤ} (h : StrictMono W) : StrictAnti fun l : Fin (
   intro a b hab; apply h; simp only [oB_fst_eq_rev_cast]; rw [Fin.rev_lt_rev]; simp only [Fin.lt_def, Fin.coe_cast]; exact hab
 
 def fstE (o : Fin (n * 1) ≃ Fin n × Fin 1) : Fin (n * 1) ≃ Fin n := o.trans (Equiv.prodUnique (Fin n) (Fin 1))
-theorem fstE_apply (o : Fin (n * 1) ≃ Fin n × Fin 1) (l : Fin (n * 1)) : fstE o l = (o l).1 := rfl
-
 theorem univ_val_map_fst_equiv (o : Fin (n * 1) ≃ Fin n × Fin 1) (W : Fin n → ℤ) :
     Finset.univ.val.map (fun l => W (o l).1) = Finset.univ.val.map W :=
   GenericValuesReindexing.univ_val_map_comp_equiv (fstE o) W

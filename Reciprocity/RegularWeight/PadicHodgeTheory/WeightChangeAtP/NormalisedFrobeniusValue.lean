@@ -24,10 +24,6 @@ def UnifOf (H : Subgroup (Γ p)) (ϖ : Qp p) : Prop := (∀ h ∈ H, h ϖ = ϖ) 
   ∀ x : Qp p, (∀ h ∈ H, h x = x) → ‖x‖ < 1 → ‖x‖ ≤ ‖ϖ‖
 namespace T
 variable (p)
-def DeepNormsInOpenSubgroup : Prop := ∀ (H : Subgroup (Γ p)) (n r : ℕ), IsOpen (H : Set (Γ p)) → 0 < n →
-  ∃ H₁ ≤ H, IsOpen (H₁ : Set (Γ p)) ∧ ∀ H' ≤ H₁, IsOpen (H' : Set (Γ p)) → ∀ (T : Finset (Γ p)) (x : Qp p),
-    (∀ t ∈ T, t ∈ H) → (∀ g ∈ H, ∃! t, t ∈ T ∧ t⁻¹ * g ∈ H') → (∀ h ∈ H', h x = x) → x ≠ 0 →
-    ∃ y z : Qp p, (∀ h ∈ H, h y = y ∧ h z = z) ∧ ‖z - 1‖ ≤ ‖(p : Qp p)‖ ^ r ∧ ∏ t ∈ T, t x = y ^ n * z
 def FrobeniusValueCongruenceDeepField : Prop := ∀ (H : Subgroup (Γ p)) (ψ : Γ p → (Qp p)ˣ) (b : Qp p) (e : Γ p → ℤ) (c : ℕ),
   IsOpen (H : Set (Γ p)) → IsIntegralCrystallineCharacter H ψ b e → (∀ δ, ∀ s ∈ H, e (δ * s) = e δ) →
   ∃ H₁ ≤ H, IsOpen (H₁ : Set (Γ p)) ∧ ∀ H' ≤ H₁, IsOpen (H' : Set (Γ p)) → ∀ (f : ℕ) (T : Finset (Γ p)) (ϖ : Qp p),
@@ -350,12 +346,6 @@ theorem nrm_pow (H : Subgroup (Γ l)) (n : ℕ) (hH : IsOpen (H : Set (Γ l))) (
   rw [← key, ← map_pow, ← Units.val_pow_eq_pow_val, ← hc]
   rfl
 
-theorem deepNormsInOpenSubgroup_holds (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.DeepNormsInOpenSubgroup p := fun H n r hH hn => by
-  obtain ⟨H₁, le, o, h⟩ := nrm_pow H n hH hn
-  refine ⟨H₁, le, o, fun H' le' o' T z hT rep fx z0 => ?_⟩
-  obtain ⟨c, hc, e⟩ := h H' le' o' T z hT rep fx z0
-  exact ⟨c, 1, fun g hg => ⟨hc g hg, map_one g⟩, by simp, by rw [e, mul_one]⟩
-
 end SemistableCompatibility.LocalNormProduct
 end
 end
@@ -460,30 +450,6 @@ def HasGoodDatumOnOpenSubgroups (H : Subgroup (Γ p)) (C : LRep p m) (J : Matrix
       (∀ σ, Finset.univ.val.map (lam σ) = Finset.univ.val.map fun i : Fin m => i.val * G) ∧
       (∀ σ i hi, ∀ l ∈ (cs σ i hi).1, ∀ l' ∉ (cs σ i hi).1, lam σ l < lam σ l') ∧
       ∀ l, ((∏ j, α j l : OE E) : Qp p) = γ l ^ f
-namespace T
-variable (p)
-def TupleTensorBasePoint : Prop := ∀ (H : Subgroup (Γ p)) (C : Fin n₀ → LRep p m) (J : Matrix (Fin m) (Fin m) ℤ) (G : ℕ)
-  (γ : Fin n₀ → Fin m → Qp p) (χ : Fin n₀ → Γ p → (Qp p)ˣ) (b : Fin n₀ → Qp p) (a : Fin n₀ → Γ p → ℤ) (o : Fin (n₀ * m) ≃ Fin n₀ × Fin m)
-  (IsB : Γ p → Prop) (η : ℕ → Γ p → (Qp p)ˣ) (ew : ℕ → Γ p → ℤ) (g : ℕ) (kB : ℕ → Γ p → ℕ) (lo hi : Γ p → ℤ),
-  (∀ a', IsRealisedByMonodromyDatum H (C a') J G ∧ HasGoodDatumOnOpenSubgroups H (C a') J G (γ a')) → (∀ a', IsIntegralCrystallineCharacter H (χ a') (b a') (a a')) → OrdMono o → (∀ δ, IsB δ → OrdSort o (fun a' => a a' δ) G) →
-  (∀ δ, ¬ IsB δ → Function.Injective fun l : Fin (n₀ * m) => a (o l).1 δ + (o l).2.val * G) →
-  (∀ a', ∀ H' ≤ H, IsOpen (H' : Set (Γ p)) → ∀ f, PeriodModule.RDx H' f → IsStableFlagFrobeniusEigenvalues H' f (C a') fun j => γ a' j ^ f) →
-  (∃ (β : ℕ → Qp p) (blk lev : Fin m → ℕ), IsGenericFrobeniusValues b β ∧ (∀ a' j, γ a' j = β (blk j) * (p : Qp p) ^ lev j) ∧ Monotone blk ∧
-    ∀ j j', blk j = blk j' → j < j' → lev j < lev j') →
-  (∀ i ≤ n₀ * m, IsIntegralCrystallineCharacter H (η i) (∏ l : Fin (n₀ * m), if l.val < i then b (o l).1 * γ (o l).1 (o l).2 else 1) (ew i)) →
-  (∀ i δ, n₀ * m < i → ew i δ = 0) →
-  (∀ δ, ∀ s ∈ H, (IsB (δ * s) ↔ IsB δ) ∧ (∀ a', a a' (δ * s) = a a' δ) ∧ ∀ i, ew i (δ * s) = ew i δ ∧ kB i (δ * s) = kB i δ) →
-  (∀ i δ, 1 ≤ i → i ≤ n₀ * m → IsB δ → (kB i δ : ℤ) = g + PeriodModule.partialWeightSum (fun l => a (o l).1 δ + (o l).2.val * G) i - ew i δ) →
-  (∀ i δ (S : Finset (Fin (n₀ * m))), 1 ≤ i → S.card = i → ew i δ ≤ g + ∑ l ∈ S, (a (o l).1 δ + (o l).2.val * G)) →
-  (∀ i δ, ¬ IsB δ → kB i δ = 0) → (∀ δ, ¬ IsB δ → ∀ l, lo δ ≤ a (o l).1 δ + (o l).2.val * G ∧ a (o l).1 δ + (o l).2.val * G ≤ hi δ) →
-  ∃ E₀ : PadicCoeffField p, FiniteDimensional ℚ_[p] E₀ ∧
-  ∀ H' ≤ H, IsOpen (H' : Set (Γ p)) → ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E]
-    (ρ : Γ p → GL (Fin (n₀ * m)) (OE E)) (η' : ℕ → Γ p → (OE E)ˣ), E₀ ≤ E → PeriodModule.Big H' E → (∀ h ∈ H', toL ρ h = sumCharTensorOrdered o χ C h) →
-    (∀ i ≤ n₀ * m, ∀ h ∈ H', (((η' i h : (OE E)ˣ) : OE E) : Qp p) = η i h) → (∀ i, n₀ * m < i → η' i = 1) →
-    (∀ h ∈ H', ∀ x y, (p : OE E) ∣ ((ρ h).val - 1) x y) → (∀ h ∈ H', (p : ℤ_[p]) ∣ PadicHodge.chi h - 1) →
-    PeriodModule.BasePointHypotheses H' (n₀ * m) g (fun σ => IsB (dOf σ)) (fun i σ => kB i (dOf σ)) (fun δ => ¬ IsB δ) lo hi ρ η'
-      (fun δ l => a (o l).1 δ + (o l).2.val * G) ew
-end T
 end SemistableCompatibility
 end
 end
@@ -543,18 +509,6 @@ def TuplePeriodsTwistInvariant : Prop := ∀ (H : Subgroup (Γ p)) (C : Fin n₀
     ∀ i, 1 ≤ i → i ≤ n₀ * m → PeriodModule.HasPer H' (PeriodModule.twistedExteriorPower₂ i (fun h => (ρ h).val) (η₀ i)) (AlgHom.id ℤ_[p] (OE E)) g
       (fun σ => kB i (dOf σ)) →
     PeriodModule.HasPer H' (PeriodModule.twistedExteriorPower₂ i (fun h => (ρ' h).val) (η' i)) (AlgHom.id ℤ_[p] (OE E)) g (fun σ => kB i (dOf σ))
-def LocalDataAtPlace : Prop := ∀ (H : Subgroup (Γ p)) (C : LRep p m) (J : Matrix (Fin m) (Fin m) ℤ) (G : ℕ)
-  (χ' χ : Fin n₀ → Γ p → (Qp p)ˣ) (c Ks : ℕ) (cls : Γ p → Fin Ks), 0 < Ks → IsRealisedByMonodromyDatum H C J G → IsClusteredCrystallineTuple H m G χ' → IsClusteredCrystallineTuple H m G χ →
-  (∀ δ, ∀ s ∈ H, cls (δ * s) = cls δ) → (∀ δ δ', cls δ = cls δ' → Classicality.SameFixedFieldEmbedding H δ δ') →
-  ∃ (H' : Subgroup (Γ p)) (C' : Fin n₀ → LRep p m) (S : Fin Ks → WeightChangeStepData p n₀ m), C' = (fun _ => C) ∧ H' ≤ H ∧
-    IsOpen (H' : Set (Γ p)) ∧ LocalWeightChangeData H' C' c Ks S ∧ (∀ k δ, (S k).IsB δ ↔ cls δ = k) ∧
-    (∀ k : Fin Ks, ∀ δ, HasHT H' ((S k).pt C' 0) δ (Finset.univ.val.map ((S k).wt 0 δ)) ∧
-      HasHT H' ((S k).pt C' 1) δ (Finset.univ.val.map ((S k).wt 1 δ))) ∧
-    (∀ k : Fin Ks, k.val = 0 → OrbitConnected (reindexedKronecker₂ 1 J) (sumCharTensor χ' fun _ => C) ((S k).pt C' 0)) ∧
-    (∀ k : Fin Ks, k.val + 1 = Ks → OrbitConnected (reindexedKronecker₂ 1 J) ((S k).pt C' 1) (sumCharTensor χ fun _ => C)) ∧
-    (∀ k : Fin Ks, GenData H' C ((S k).chi 0) ∧ GenData H' C ((S k).chi 1)) ∧
-    ∀ k : Fin Ks, ∀ P ∈ ({(S k).pt C' 0, (S k).pt C' 1} : Set (LRep p (n₀ * m))), SSt H' P ∧ IsIntegralRepOn H' P ∧
-      TyL (reindexedKronecker₂ 1 J) H' P ∧ ∀ H'' ≤ H', IsOpen (H'' : Set (Γ p)) → IsWeilDeligneGeneric H'' P
 end T
 end SemistableCompatibility
 end
@@ -583,10 +537,6 @@ def BasePointConjInvariant : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensio
 def TanAtS : Prop := ∀ (l : ℕ) [Fact l.Prime] (N : ℕ) (lo hi : ℤ) (k : CharactersWithLocalConditions.Fld) (P : Ideal CharactersWithLocalConditions.Zb) (σ : AutomorphyLiftingStatement.Rep N (AutomorphyLiftingStatement.Ol l)),
   lo ≤ hi → LocalLiftingRing.At l k P → AutomorphyLiftingStatement.IsRep (AutomorphyLiftingStatement.loc k P) σ → IsSemistableWeightsInRange N lo hi k P σ → GenAt k P σ →
   (semistableBox l N lo hi).TanAt k P σ (PerfectRingCohomology.deg l k P * (N * (N - 1) / 2))
-def LocalDataAtPlaceOfInputs : Prop := ∀ n₀ m : ℕ, SemistableLocalLaws → TupleTensorBasePoint p (n₀ := n₀) (m := m) → TupleSortedAdmissible p (n₀ := n₀) (m := m) →
-  TupleSortedAdmissible p (n₀ := 1) (m := m) →
-  TupleSwapConnected p (n₀ := n₀) (m := m) → TuplePeriodsTwistInvariant p (n₀ := n₀) (m := m) → GoodChain p → BasePointConjInvariant p → LinExt p → Theta p → PhiModuleTheory.P.Same p → PhiModuleTheory.P.PDp p →
-  LocalDataAtPlace p (n₀ := n₀) (m := m)
 def SemistableLocalConditionsAtP : Prop :=
   ∀ (l n₀ m : ℕ) [Fact l.Prime] (ι : AutomorphyLiftingStatement.Ql l ≃+* ℂ) (K : CharactersWithLocalConditions.Fld) (μ μ' : LocalLiftingRing.HodgeTateWeightFamily l) (R R' : AutomorphyLiftingStatement.Rep (n₀ * m) (AutomorphyLiftingStatement.Ol l)) (lo hi : ℤ),
   1 < n₀ * m → FiniteDimensional ℚ K → AutomorphyLiftingStatement.IsRep (CharactersWithLocalConditions.Gal K) R → AutomorphyLiftingStatement.IsRep (CharactersWithLocalConditions.Gal K) R' → DrW K μ R → DrW K μ' R' →

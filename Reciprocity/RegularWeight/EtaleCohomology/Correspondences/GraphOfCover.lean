@@ -121,8 +121,6 @@ instance {X : SmallScheme₂} [IsQuasiCompactSeparated X] (s : TruncationPiece X
 
 variable {B A : IntegralModel₂ O K} (p : Cov B A) (s : TruncationPiece A.M) (s' : TruncationPiece B.M)
 
-theorem point_map_pt {X Y : IntegralModel₂ O K} (x : X.SpecialFibrePoints₂) (a : X.M ⟶ Y.M) (h : a ≫ Y.f = X.f) : (x.map a h).pt = a x.pt := rfl
-
 theorem adF (hF : s'.F = p.π.base ⁻¹' s.F) (z : ReducedClosure s') : (ιs s' ≫ p.π) z ∈ s.F → ιs s' z ∈ s'.F := by
   intro h; rw [hF]; exact h
 
@@ -484,55 +482,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
-namespace PushforwardOfFibres
-variable {Λ : Type} [CommRing Λ] {X S : SmallScheme₂}
-
-theorem push_of_fibres [IsQuasiCompactSeparated S] {p : X ⟶ S} (hp : UniversalPushforwardBaseChange Λ p) {K' : D Λ X} {K : D Λ S} (ψ : DerivedArrowOver p 0 K' K)
-    (hK' : Bdd K')
-    (h : ∀ x : GPt S, x.Small → ∀ ψx : DerivedArrowOver (pullback.snd p x.x) 0 ((derivedEtalePullback Λ (pullback.fst p x.x)).obj K')
-      ((derivedEtalePullback Λ x.x).obj K), IsBC ψx ψ (DerivedArrowOver.cartesianArrow _ K') (DerivedArrowOver.cartesianArrow x.x K) → ψx.IsPush) : ψ.IsPush := by
-  obtain ⟨a, ha⟩ := hK'
-  have := ha
-  obtain ⟨L₀, φ₀, -, hφ₀⟩ := DerivedArrowOver.exists_push p K' a
-  obtain ⟨c, hc⟩ := (hφ₀.bij (𝟙 S) p (Category.comp_id p) 0 0 (add_zero 0) K).2 ψ
-  have hcc : c.IsCartesianOfDegree := by
-    apply DerivedArrowOver.isCartesianOfDegree_of_small c
-    intro x hx
-    have sq := IsPullback.of_hasPullback p x.x
-    have hid : IsPullback (𝟙 X) p p (𝟙 S) := IsPullback.of_id_fst
-    obtain ⟨φx, hbx⟩ := exists_isBC sq φ₀ (DerivedArrowOver.cartesianArrow (pullback.fst p x.x) K') (DerivedArrowOver.cartesianArrow x.x L₀)
-      (DerivedArrowOver.cart_isCartesianOfDegree _ _) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    have hφx : φx.IsPush := hp p (𝟙 X) (𝟙 S) hid x.x φx φ₀ _ _ hbx ⟨a, ha⟩ hφ₀
-    obtain ⟨ψx, hbψ⟩ := exists_isBC sq ψ (DerivedArrowOver.cartesianArrow (pullback.fst p x.x) K') (DerivedArrowOver.cartesianArrow x.x K)
-      (DerivedArrowOver.cart_isCartesianOfDegree _ _) (DerivedArrowOver.cart_isCartesianOfDegree _ _)
-    have hψx := h x hx ψx hbψ
-    obtain ⟨d, hd⟩ := ((DerivedArrowOver.cart_isCartesianOfDegree x.x K).bij (𝟙 _) (x.x ≫ 𝟙 S) (by simp) 0 0 (zero_add 0)
-      ((derivedEtalePullback Λ x.x).obj L₀)).2 ((DerivedArrowOver.cartesianArrow x.x L₀).comp c (x.x ≫ 𝟙 S) 0)
-    simp only at hd hc
-    have hinj := ((DerivedArrowOver.cart_isCartesianOfDegree x.x K).bij (pullback.snd p x.x) (pullback.fst p x.x ≫ p) sq.w.symm 0 0
-      (zero_add 0) ((derivedEtalePullback Λ (pullback.fst p x.x)).obj K')).1
-    have heq : φx.comp d (pullback.snd p x.x) 0 = ψx := by
-      apply hinj
-      simp only
-      rw [DerivedArrowOver.comp_assoc φx d (DerivedArrowOver.cartesianArrow x.x K) (Category.comp_id _) (by simp : 𝟙 (Sp x.Ω) ≫ x.x = x.x ≫ 𝟙 S) sq.w.symm (add_zero 0) (add_zero 0)
-        (add_zero 0), hd, ← DerivedArrowOver.comp_assoc φx (DerivedArrowOver.cartesianArrow x.x L₀) c sq.w.symm (rfl : x.x ≫ 𝟙 S = x.x ≫ 𝟙 S) (Category.comp_id _)
-        (add_zero 0) (add_zero 0) (add_zero 0), hbx.w,
-        DerivedArrowOver.comp_assoc (DerivedArrowOver.cartesianArrow (pullback.fst p x.x) K') φ₀ c rfl (Category.comp_id p) (Category.comp_id _)
-        (add_zero 0) (add_zero 0) (add_zero 0), hc, ← hbψ.w]
-    have hdp : d.IsPush := DerivedArrowOver.IsPush.of_comp (Category.comp_id _) (add_zero 0) (heq ▸ hψx) hφx
-    rw [← hd]
-    exact DerivedArrowOver.IsCartesianOfDegree.comp ((DerivedArrowOver.isPush_iff_isCartesianOfDegree d).1 hdp) (DerivedArrowOver.cart_isCartesianOfDegree _ _) (by simp) (add_zero 0)
-  rw [← hc]
-  exact DerivedArrowOver.IsPush.comp hφ₀ ((DerivedArrowOver.isPush_iff_isCartesianOfDegree c).2 hcc) (Category.comp_id p) (add_zero 0)
-
-end PushforwardOfFibres
-end NearbyCycles
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-noncomputable section
-namespace NearbyCycles
 namespace PieceVanishingLocus
 open IntegralModel₂ MiddleDegreeVanishing
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
@@ -597,94 +546,6 @@ theorem map_L {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {B A
   exact (hβ y.red hy.1).2.2 hy.2
 
 end PieceVanishingLocus
-end NearbyCycles
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-noncomputable section
-namespace NearbyCycles
-open IntegralModel₂ MiddleDegreeVanishing
-variable (Λ : Type) [CommRing Λ] (l : ℕ)
-
-def InversePushforwardOfFibres.FibInv : Prop := PieceCalculus Λ → ModelProperties Λ l → ForallTraits l fun O K _ _ _ _ =>
-  ∀ (B A : IntegralModel₂ O K) (p : Cov B A) (s : TruncationPiece A.M) (s' : TruncationPiece B.M) (β : A.SpecialFibrePoints₂ → B.SpecialFibrePoints₂), A.HasProperBaseChange Λ → B.HasProperBaseChange Λ →
-    IsSmoothLocusPiece A s → IsSmoothLocusPiece B s' → s'.TruncationPieceLeOver p.π s → s'.F = p.π ⁻¹' s.F →
-    s'.Y ≤ p.π ⁻¹ᵁ s.Y → (s'.Y = p.π ⁻¹ᵁ s.Y ∨ p.π ⁻¹' s.Y ∩ closure s'.L ⊆ s'.L) →
-    (∀ x' : B.SpecialFibrePoints₂, x'.pt ∈ s'.L → (x'.map p.π p.ov).pt ∈ s.L ∧ β (x'.map p.π p.ov) = x') →
-    (∀ x : A.SpecialFibrePoints₂, x.pt ∈ s.L → (β x).pt ∈ s'.L ∧ (β x).map p.π p.ov = x) →
-    ∀ x : GPt A.M, x.Small → x.pt ∈ s.L ∪ (closure s.L \ ((s.Y : Set A.M) ∪ s.F)) →
-    ∀ ψx : DerivedArrowOver (pullback.snd p.π x.x) 0 ((derivedEtalePullback Λ (pullback.fst p.π x.x)).obj (s'.ob (B.Ψ Λ)))
-      ((derivedEtalePullback Λ x.x).obj (s.ob (A.Ψ Λ))),
-    IsBC ψx (InverseCoverWeights.ψp Λ p s s') (DerivedArrowOver.cartesianArrow _ _) (DerivedArrowOver.cartesianArrow x.x _) → ψx.IsPush
-
-theorem InversePushforwardOfFibres.push_at (hP : PieceCalculus Λ) {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
-    {B A : IntegralModel₂ O K} (p : Cov B A) (s : TruncationPiece A.M) (s' : TruncationPiece B.M)
-    (hpt : ∀ T : Set B.M, IsLocallyClosed T → T ⊆ B.sp → T.Nonempty → ∃ y : B.Pt, y.red.pt ∈ T)
-    (hB : B.HasProperBaseChange Λ) (hLB : IsSmoothLocusPiece B s') (hLe : s'.TruncationPieceLeOver p.π s) (hF : s'.F = p.π ⁻¹' s.F)
-    (hY : s'.Y = p.π ⁻¹ᵁ s.Y ∨ p.π ⁻¹' s.Y ∩ closure s'.L ⊆ s'.L)
-    (hβ : ∀ x' : B.SpecialFibrePoints₂, x'.pt ∈ s'.L → (x'.map p.π p.ov).pt ∈ s.L)
-    (exists_place_above₆ : ∀ x : GPt A.M, x.Small → x.pt ∈ s.L ∪ (closure s.L \ ((s.Y : Set A.M) ∪ s.F)) →
-      ∀ ψx : DerivedArrowOver (pullback.snd p.π x.x) 0 ((derivedEtalePullback Λ (pullback.fst p.π x.x)).obj (s'.ob (B.Ψ Λ)))
-        ((derivedEtalePullback Λ x.x).obj (s.ob (A.Ψ Λ))),
-      IsBC ψx (InverseCoverWeights.ψp Λ p s s') (DerivedArrowOver.cartesianArrow _ _) (DerivedArrowOver.cartesianArrow x.x _) → ψx.IsPush) :
-    (InverseCoverWeights.ψp Λ p s s').IsPush := by
-  have hbA : Bdd (A.Ψ Λ) := (derivedPushArrow_push A.g (bounded_single₂ _)).bdd (bounded_single₂ _)
-  have hbB : Bdd (B.Ψ Λ) := (derivedPushArrow_push B.g (bounded_single₂ _)).bdd (bounded_single₂ _)
-  have hbB' : Bdd (s'.ob (B.Ψ Λ)) := by
-    obtain ⟨a, ha⟩ := hbB
-    exact ⟨a, (hP.bdd s' a ha).1⟩
-  have hmL : ∀ z ∈ s'.L, p.π.base z ∈ s.L := fun z hz =>
-    PieceVanishingLocus.map_L p s s' hpt hLB.2.2.1 hLe hF hβ hz
-  apply PushforwardOfFibres.push_of_fibres (PieceVanishingLocus.properBaseChange_cover p hB) _ hbB'
-  intro x hx ψx hbc
-  by_cases hxL : x.pt ∈ s.L ∪ (closure s.L \ ((s.Y : Set A.M) ∪ s.F))
-  · exact exists_place_above₆ x hx hxL ψx hbc
-  have h0A : IsZero ((derivedEtalePullback Λ x.x).obj (s.ob (A.Ψ Λ))) := PieceVanishingLocus.piece_vanOn_compl_union_boundary hP s hbA x hxL
-  have h0B : IsZero ((derivedEtalePullback Λ (pullback.fst p.π x.x)).obj (s'.ob (B.Ψ Λ))) := by
-    apply VanOn.res_isZero (PieceVanishingLocus.piece_vanOn_compl_union_boundary hP s' hbB)
-    intro w hw
-    have hpw : p.π.base ((pullback.fst p.π x.x).base w) = x.pt := by
-      show (pullback.fst p.π x.x ≫ p.π).base w = _
-      rw [pullback.condition]
-      show x.x.base ((pullback.snd p.π x.x).base w) = x.x.base (closedPoint _)
-      rw [PieceSupportVanishing.pt_uniq ((pullback.snd p.π x.x).base w)]
-    apply hxL
-    rcases hw with hw | ⟨hcl, hnot⟩
-    · left
-      rw [← hpw]
-      exact hmL _ hw
-    · right
-      refine ⟨?_, ?_⟩
-      · rw [← hpw]
-        have hi : p.π.base '' closure s'.L ⊆ closure (p.π.base '' s'.L) :=
-          image_closure_subset_closure_image p.π.base.hom.continuous
-        exact closure_mono (Set.image_subset_iff.2 hmL) (hi ⟨_, hcl, rfl⟩)
-      · rintro (hYx | hFx)
-        · apply hnot
-          left
-          rcases hY with hY | hY
-          · rw [hY]
-            show p.π.base _ ∈ (s.Y : Set A.M)
-            rw [hpw]
-            exact hYx
-          · refine (hY ⟨?_, hcl⟩).1
-            show p.π.base _ ∈ (s.Y : Set A.M)
-            rw [hpw]
-            exact hYx
-        · apply hnot
-          right
-          rw [hF]
-          show p.π.base _ ∈ s.F
-          rw [hpw]
-          exact hFx
-  exact PushOfZeroObjects.push_of_zero ψx ((DerivedArrowOver.cart_isCartesianOfDegree _ _).bdd hbB') h0B h0A
-
-theorem InversePushforwardOfFibres.invPush_of_fib (h : InversePushforwardOfFibres.FibInv Λ l) : InverseCoverWeights.InvPush Λ l := by
-  intro hP hM O K _ _ _ _ _ hl hL B A p s s' β hA hB hLA hLB hLe hF hYle hY hβ hβ'
-  exact InversePushforwardOfFibres.push_at Λ hP p s s' (((hM O K hl hL).1 B).2.2.2.2.2.2.2.2) hB hLB hLe hF hY
-    (fun x' hx' => (hβ x' hx').1) (h hP hM O K hl hL B A p s s' β hA hB hLA hLB hLe hF hYle hY hβ hβ')
-
 end NearbyCycles
 end
 end
@@ -764,40 +625,6 @@ theorem reduce (hP : PieceCalculus Λ) (hLe : s'.TruncationPieceLeOver p.π s) (
 
 end InversePushforwardPointwise
 variable (Λ : Type) [CommRing Λ] (l : ℕ)
-
-def InversePushforwardPointwise.FibInv1 : Prop := PieceCalculus Λ → ModelProperties Λ l → ForallTraits l fun O K _ _ _ _ =>
-  ∀ (B A : IntegralModel₂ O K) (p : Cov B A) (s : TruncationPiece A.M) (s' : TruncationPiece B.M) (β : A.SpecialFibrePoints₂ → B.SpecialFibrePoints₂), A.HasProperBaseChange Λ → B.HasProperBaseChange Λ →
-    IsSmoothLocusPiece A s → IsSmoothLocusPiece B s' → s'.TruncationPieceLeOver p.π s → s'.F = p.π ⁻¹' s.F → s'.Y = p.π ⁻¹ᵁ s.Y →
-    (∀ x' : B.SpecialFibrePoints₂, x'.pt ∈ s'.L → (x'.map p.π p.ov).pt ∈ s.L ∧ β (x'.map p.π p.ov) = x') →
-    (∀ x : A.SpecialFibrePoints₂, x.pt ∈ s.L → (β x).pt ∈ s'.L ∧ (β x).map p.π p.ov = x) →
-    ∀ x : GPt A.M, x.Small → x.pt ∈ s.L ∪ (closure s.L \ ((s.Y : Set A.M) ∪ s.F)) →
-    ∀ ψx : DerivedArrowOver (pullback.snd p.π x.x) 0 ((derivedEtalePullback Λ (pullback.fst p.π x.x)).obj (s'.ob (B.Ψ Λ)))
-      ((derivedEtalePullback Λ x.x).obj (s.ob (A.Ψ Λ))),
-    IsBC ψx (InverseCoverWeights.ψp Λ p s s') (DerivedArrowOver.cartesianArrow _ _) (DerivedArrowOver.cartesianArrow x.x _) → ψx.IsPush
-
-theorem InversePushforwardPointwise.inversePush_of_fibreInverse (h : InversePushforwardPointwise.FibInv1 Λ l) : InverseCoverWeights.InvPush Λ l := by
-  intro hP hM O K _ _ _ _ _ hl hL B A p s s' β hA hB hLA hLB hLe hF hYle hY hβ hβ'
-  have hpt := ((hM O K hl hL).1 B).2.2.2.2.2.2.2.2
-  rcases hY with hY | hY2
-  · exact InversePushforwardOfFibres.push_at Λ hP p s s' hpt hB hLB hLe hF (Or.inl hY) (fun x' hx' => (hβ x' hx').1)
-      (h hP hM O K hl hL B A p s s' β hA hB hLA hLB hLe hF hY hβ hβ')
-  · have hsp : p.π.base ⁻¹' A.sp = B.sp := (((hM O K hl hL).2.2.2.1 B A p.π p.d p.w).2 p.ov).2
-    have eL := InversePushforwardPointwise.big_L p s s' hF hYle hY2
-    have hLb : IsSmoothLocusPiece B (InversePushforwardPointwise.big p s s' hF) := by
-      refine ⟨hLB.1, fun z hz => ?_, fun z hz => hLB.2.2.1 ((closure_minimal (fun y hy => hy.2.1) s'.t.cT) hz), ?_⟩
-      · have hz' : p.π.base z ∉ A.sp := by
-          intro h'
-          apply hz
-          rw [← hsp]
-          exact h'
-        exact hLA.2.1 hz'
-      · obtain ⟨Y₀, hs, hY₀⟩ := hLB.2.2.2
-        exact ⟨Y₀, hs, by rw [eL]; exact hY₀⟩
-    apply InversePushforwardPointwise.reduce p s s' hP hLe hF hYle hY2
-    refine InversePushforwardOfFibres.push_at Λ hP p s _ hpt hB hLb (InversePushforwardPointwise.big_le p s s' hLe hF) hF (Or.inl rfl)
-      (fun x' hx' => (hβ x' (by rw [← eL]; exact hx')).1) ?_
-    refine h hP hM O K hl hL B A p s _ β hA hB hLA hLb (InversePushforwardPointwise.big_le p s s' hLe hF) hF rfl
-      (fun x' hx' => hβ x' (by rw [eL] at hx'; exact hx')) (fun x hx => by rw [eL]; exact hβ' x hx)
 
 end NearbyCycles
 end

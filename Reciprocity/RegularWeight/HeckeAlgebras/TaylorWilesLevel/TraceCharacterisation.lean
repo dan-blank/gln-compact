@@ -324,14 +324,6 @@ variable {F O A Γ ℋ Z : Type} [Field F] [NumberField F] [CommRing A] [Group �
   [MulAction ℋ Z] [MulAction Γ Z] {l q m : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData F l q U} {𝒬 : GlobalLevelData Λ m ℋ} {J : Ideal A}
   {𝒞 ℰ : PrimeToPFunctor A Γ U (𝒬.R J)} {M : ℕ → ℕ} {P : ∀ n, PlaceRankIndex q m → 𝒬.R J n}
 
-theorem eliminationClass_add (h : IsElim 𝒞 ℰ M (𝒬.δ J) P) (n : ℕ) (X : ModuleCat.{0} A) (x y : ((𝒞.F n).obj X).V) :
-    eliminationClass h n X (x + y) = eliminationClass h n X x + eliminationClass h n X y := by
-  have key : ∀ (G : ModuleCat.{0} A ⥤ Rep.{0} (𝒬.R J n) Γ) (hG : G = 𝒞.F n ⋙ idealQuotientRepFunctor (NormFunctor.diamondEliminationIdeal (𝒬.δ J n) (P n)))
-      (hT : (((𝒞.F n).obj X).V ⧸ (NormFunctor.diamondEliminationIdeal (𝒬.δ J n) (P n) • ⊤ : Submodule (𝒬.R J n) ((𝒞.F n).obj X).V)) = (G.obj X).V),
-      cast hT (Submodule.Quotient.mk (x + y)) = cast hT (Submodule.Quotient.mk x) + cast hT (Submodule.Quotient.mk y) := by
-    rintro G rfl hT; rfl
-  exact key _ (h.F n) _
-
 theorem eliminationClass_smul (h : IsElim 𝒞 ℰ M (𝒬.δ J) P) (n : ℕ) (X : ModuleCat.{0} A) (r : 𝒬.R J n) (x : ((𝒞.F n).obj X).V) :
     eliminationClass h n X (r • x) = r • eliminationClass h n X x := by
   have key : ∀ (G : ModuleCat.{0} A ⥤ Rep.{0} (𝒬.R J n) Γ) (hG : G = 𝒞.F n ⋙ idealQuotientRepFunctor (NormFunctor.diamondEliminationIdeal (𝒬.δ J n) (P n)))
@@ -606,20 +598,6 @@ theorem scalarsPreserveTrace₂ : ScalarsPreserveTrace := by
   rw [e_o Pk.hC n X a x z, hx z]
   simp only [TraceMapCharacterisation.trZ, e_o Pk₂.hC, ← Finset.smul_sum]
   exact (cast_smul (J := J) (X := X) _ _ (congrFun hD.κ n) a _).symm
-theorem trCorQ_of (hO : ScalarsPreserveTrace) (hDl : DiamondsPreserveTrace) (hTt : TorusOperatorsPreserveTrace) (hOp : GenOp) : TraceMapCharacterisation.TrCorQ := by
-  intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc τ τ' hT
-  have hO' := hO L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-  have hD' := hDl L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-  have hT' := hTt L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-  have hP' := hOp L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-  refine ⟨fun n x => ?_, fun n i j hij => ?_, fun n x r r' h1 h2 => ?_, fun n p r r' h1 h2 => ?_⟩
-  · apply TraceIntertwiningNorm.corOf hT
-    have e1 : InvariantRing.val _ _ (Pk.𝒟.s n x) = 𝒬.o J n x := by rw [Pk.hD.hs, Pk.hE.s, Pk.hC.s]
-    have e2 : InvariantRing.val _ _ (Pk₂.𝒟.s n x) = 𝒬₂.o J n x := by rw [Pk₂.hD.hs, Pk₂.hE.s, Pk₂.hC.s]
-    rw [e1, e2]; exact hO' n x
-  · exact TraceIntertwiningNorm.corOf hT _ _ (hP' n i j hij)
-  · exact TraceIntertwiningNorm.corOf hT r r' (by rw [h1, h2]; exact TracePreservingUnits.preserves_trace_laurent hT (hO' n) (fun z => hT' n z) x)
-  · exact TraceIntertwiningNorm.corOf hT r r' (by rw [h1, h2]; exact TracePreservingUnits.presEv hT (hO' n) (fun z => hD' n z) (fun z => hT' n z) p)
 end TracePreservingScalars
 end Classicality
 end

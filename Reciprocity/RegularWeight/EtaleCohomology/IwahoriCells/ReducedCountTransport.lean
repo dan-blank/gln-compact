@@ -124,14 +124,6 @@ theorem mapDomain_red_kh_ne_zero_of_rel {y₀ : A'.Pt} (hf : {z : γ.C.Pt | z.ma
   obtain ⟨z, h1, h2⟩ := hr
   refine (Finset.sum_pos' (fun _ _ => by split_ifs <;> norm_num) ⟨⟨z, h1⟩, Finset.mem_univ _, ?_⟩).ne'
   simp [h2]
-theorem exists_rel_of_mapDomain_red_kh_ne_zero {y₀ : A'.Pt} (hf : {z : γ.C.Pt | z.map γ.c₁ γ.o₁ = y₀}.Finite) {x : A.SpecialFibrePoints₂}
-    (h : ((γ.kh (Finsupp.single y₀ 1)).mapDomain Pt.red) x ≠ 0) : ∃ y : A.Pt, γ.Rel y₀ y ∧ y.red = x := by
-  have : Fintype {z : γ.C.Pt // z.map γ.c₁ γ.o₁ = y₀} := hf.fintype
-  rw [transposeHecke_red_apply] at h
-  obtain ⟨z, -, hz⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-  by_cases e : (z.1.map γ.c₂ γ.o₂).red = x
-  · exact ⟨_, ⟨z.1, z.2, rfl⟩, e⟩
-  · simp [e] at hz
 theorem mapDomain_at {α β : Type} (f : α → β) (v : α →₀ ℤ) (a₀ : α) (h : ∀ a, f a = f a₀ → a = a₀) :
     v.mapDomain f (f a₀) = v a₀ := by
   rw [Finsupp.mapDomain_apply_eq_sum]

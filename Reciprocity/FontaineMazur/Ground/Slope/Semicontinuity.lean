@@ -125,15 +125,6 @@ theorem degGE_of_embedding (h : ∀ ε > (0 : ℝ), ∃ (F : Bundle Λ) (e : Emb
   obtain ⟨F, e, V, near, hV⟩ := h ε pos
   linarith [bound e hV.finDeg, hV.le, mul_le_mul_of_nonneg_left near hM]
 
-theorem slopesGE_of_embedding (h : ∀ ε > (0 : ℝ), ∃ (F : Bundle Λ) (e : Embedding E F) (V : F.Sub),
-    dist V (e.sub Y) ≤ ε ∧ SlopesGE Sub.deg ⊥ V (c - ε)) : SlopesGE Sub.deg ⊥ Y c := by
-  refine slopesGE_of_forall_degGE fun X hXY hX => degGE_of_embedding fun ε pos => ?_
-  obtain ⟨η, pos', small, small'⟩ := exists_small_for_slopes c (val Y - val X) pos
-  obtain ⟨F, e, V, near, hV⟩ := h η pos'
-  obtain ⟨d, fin, ge⟩ := hV.degGE_sup_of_dist_le (e.finDeg_sub hX) (e.sub_le_sub.2 hXY) near
-  rw [e.deg_sub hX, e.val_sub, e.val_sub] at ge
-  exact ⟨F, e, _, d.trans small, fin, by linarith⟩
-
 namespace Embedding
 
 variable {F : Bundle Λ} (e : Embedding E F) {S' S : E.Sub} {f : E.Sub → ℝ} {g : F.Sub → ℝ}
@@ -155,12 +146,6 @@ theorem slopesLE_iff : SlopesLE g (e.sub S') (e.sub S) c ↔ SlopesLE f S' S c :
   have := (e.isDegree f).1
   have fin := e.finLE_iff.1 h.finLE
   exact slopesLE_of_slopeExcess_nonpos fin (by rw [← e.slopeExcess_sub f fin, h.slopeExcess_eq])
-
-theorem slopesGE_iff : SlopesGE g (e.sub S') (e.sub S) c ↔ SlopesGE f S' S c := by
-  refine ⟨fun h => ?_, e.slopesGE⟩
-  have := (e.isDegree f).1
-  have fin := e.finLE_iff.1 h.finLE
-  exact slopesGE_of_slopeDeficit_nonpos fin (by rw [← e.slopeDeficit_sub f fin, h.slopeDeficit_eq])
 
 end Embedding
 

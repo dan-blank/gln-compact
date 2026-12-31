@@ -317,9 +317,6 @@ def cochainPointwiseHom (K : N.V →+ N'.V) (hK : ∀ γ v, K (N.ρ γ v) = N'.�
 def complexPointwiseHom (K : N.V →+ N'.V) (hK : ∀ γ v, K (N.ρ γ v) = N'.ρ γ (K v)) (j : ℕ) : (cyC 𝒜 ℬ N).X j →+ (cyC 𝒜 ℬ N').X j :=
   cochainPointwiseHom 𝒜 ℬ K hK j
 
-theorem complexPointwiseHom_apply_val (K : N.V →+ N'.V) (hK : ∀ γ v, K (N.ρ γ v) = N'.ρ γ (K v)) (j : ℕ) (v : (cyC 𝒜 ℬ N).X j) (y) :
-    (complexPointwiseHom 𝒜 ℬ K hK j v).1 y = K (v.1 y) := rfl
-
 theorem complexPointwiseHom_d (K : N.V →+ N'.V) (hK : ∀ γ v, K (N.ρ γ v) = N'.ρ γ (K v)) (j : ℕ) (v : (cyC 𝒜 ℬ N).X j) :
     complexPointwiseHom 𝒜 ℬ K hK (j + 1) ((cyC 𝒜 ℬ N).d j v) = (cyC 𝒜 ℬ N').d j (complexPointwiseHom 𝒜 ℬ K hK j v) :=
   Subtype.ext (funext fun y => by

@@ -47,9 +47,6 @@ theorem comp_add (h : IsKernel K κ) {v : ℝ} (le : |v| ≤ A) : IsKernel (K + 
     linarith
   · simpa using h'.norm_sub_le (u + v) (u' + v)
 
-theorem continuous (h : IsKernel K κ) : Continuous κ :=
-  (LipschitzWith.of_dist_le' (K := K) fun u u' => by simpa [dist_eq_norm] using h.norm_sub_le u u').continuous
-
 theorem hasSum (h : IsKernel K κ) (a : ℕ → ℂ) {u v : ℝ} (hu : u ≤ x - K) (hv : x + K ≤ v) :
     HasSum (fun p : ℕ => if p.Prime then (log p / p) • (κ (x - log p) * a p) else 0)
       (∑ p ∈ Primes.between (exp u) (exp v), (log p / p) • (κ (x - log p) * a p)) := by
@@ -93,11 +90,6 @@ theorem smoothMean_const_mul (c : ℂ) (κ : ℝ → ℂ) (a : ℕ → ℂ) (x :
     smoothMean (fun u => c * κ u) a x = c * smoothMean κ a x := by
   rw [smoothMean, smoothMean, ← tsum_mul_left]
   exact tsum_congr fun p => by split_ifs <;> simp only [mul_assoc, mul_smul_comm, mul_zero]
-
-theorem smoothMean_const_mul_right (c : ℂ) (κ : ℝ → ℂ) (a : ℕ → ℂ) (x : ℝ) :
-    smoothMean κ (fun p => c * a p) x = c * smoothMean κ a x := by
-  rw [← smoothMean_const_mul]
-  simp only [smoothMean, mul_assoc, mul_left_comm c]
 
 theorem smoothMean_comp_add (v : ℝ) (κ : ℝ → ℂ) (a : ℕ → ℂ) (x : ℝ) :
     smoothMean (fun u => κ (u + v)) a x = smoothMean κ a (x + v) := by

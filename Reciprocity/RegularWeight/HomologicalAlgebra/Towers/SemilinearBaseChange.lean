@@ -18,7 +18,6 @@ def inducedSemilinearMap : IndS P F M →+ IndS P F' M' where
     rw [← hact, f.2 k hk g]⟩
   map_zero' := Subtype.ext (funext fun g => map_zero u)
   map_add' f f' := Subtype.ext (funext fun g => map_add u _ _)
-theorem inducedSemilinearMap_apply_val (f : IndS P F M) (g : 𝒢) : (inducedSemilinearMap u hact f).1 g = u (f.1 g) := rfl
 theorem inducedSemilinearMap_inducedHecke (a : σ) (f : IndS P F M) : inducedSemilinearMap u hact (indU P F M a f) = indU P F' M' a (inducedSemilinearMap u hact f) :=
   Subtype.ext (funext fun g => by
     show u (∑ x ∈ P.rep a, fm F (M.act x) (f.1 (g * x))) = ∑ x ∈ P.rep a, fm F' (M'.act x) (u (f.1 (g * x)))
@@ -63,7 +62,6 @@ def cyS : NonnegCochainMap (complexRestrictScalars ρ₁ (cyC 𝒜 ℬ N)) (comp
            map_add' := fun v w => Subtype.ext (funext fun y => map_add u (v.1 y) (w.1 y))
            map_smul' := fun c v => Subtype.ext (funext fun y => hs c (v.1 y)) }
   comm j v := Subtype.ext (funext fun y => dS 𝒜 ℬ u v _ (fun _ => rfl) y)
-theorem semilinearCochainMap_apply_val (j : ℕ) (v : (cyC 𝒜 ℬ N).X j) (y) : ((cyS 𝒜 ℬ ρ₁ ρ₂ u hs hg).f j v).1 y = u (v.1 y) := rfl
 end
 section
 variable {R₁ R₂ S : ℕ → Type} [∀ n, CommRing (R₁ n)] [∀ n, CommRing (R₂ n)] [∀ n, CommRing (S n)] {Γ Y : Type} [Group Γ]
@@ -82,7 +80,6 @@ def twS : ComplexTower₂.Hom ((𝒩.cy 𝒜 ℬ).res ρ₁) ((𝒩'.cy 𝒜 ℬ
     split_ifs
     · exact hc n i i' h _
     · exact map_zero _)
-theorem semilinearTowerMap_apply_val (n i j : ℕ) (v) (y) : (((twS 𝒜 ℬ ρ₁ ρ₂ τ hτ u hs hg hc).f n i).f j v).1 y = u n i (v.1 y) := rfl
 end
 end SemilinearInducedMaps
 end Classicality
@@ -128,8 +125,6 @@ def towerLimitEquiv (hL : T.TwLaw) {T₁ T₂ : ComplexTower₂ R} (f : T₁.Hom
     invFun := g.lm U j
     left_inv := lm_inv U hL f g H j
     right_inv := lm_inv U hL g f H' j }
-theorem towerLimitEquiv_apply (hL : T.TwLaw) {T₁ T₂ : ComplexTower₂ R} (f : T₁.Hom T₂) (g : T₂.Hom T₁) (H : CompIsEventuallyTransition U f g) (H' : CompIsEventuallyTransition U g f) (j : ℕ)
-    (x : T₁.L U j) : towerLimitEquiv U hL f g H H' j x = f.lm U j x := rfl
 theorem quasiIso_of_levelwise_inverse (T₁ T₂ : ComplexTower₂ R) (f : T₁.Hom T₂) (hσ : f.σ = id)
     (H : ∀ n i, ∃ g : NonnegCochainMap (T₂.X n i) (T₁.X n (f.σ i)), (∀ j w, g.f j ((f.f n i).f j w) = w) ∧ ∀ j w, (f.f n i).f j (g.f j w) = w) :
     f.IsEventualQuasiIso U := by
@@ -201,8 +196,6 @@ def eInv (n : ℕ) (X : ModuleCat.{0} A) : ((underlyingModuleFunctor O ⋙ 𝒳�
   (AddEquiv.ofBijective (e n X) (hb n X)).symm.toAddMonoidHom
 theorem e_eInv (n : ℕ) (X : ModuleCat.{0} A) (w) : e n X (eInv 𝒳 e hb n X w) = w :=
   (AddEquiv.ofBijective (e n X) (hb n X)).apply_symm_apply w
-theorem eInv_e (n : ℕ) (X : ModuleCat.{0} A) (v) : eInv 𝒳 e hb n X (e n X v) = v :=
-  (AddEquiv.ofBijective (e n X) (hb n X)).symm_apply_apply v
 def mapUpFromBase (n : ℕ) (X : ModuleCat.{0} A) {Y : ModuleCat.{0} O} (t : Y ⟶ (underlyingModuleFunctor O).obj X) :
     ((𝒳₀.F n).obj Y).V →+ ((𝒳.F n).obj X).V := (eInv 𝒳 e hb n X).comp (BaseFunctorMap 𝒳₀ n t).toAddMonoidHom
 theorem e_inj (hb' : ∀ n X, Function.Bijective (e n X)) (n : ℕ) (X : ModuleCat.{0} A) {v v'} (h : e n X v = e n X v') : v = v' :=
@@ -276,8 +269,6 @@ def filtrationQuotientMap (k i : ℕ) (hk : ∀ v ∈ M.F k, e₀ v ∈ M'.F i) 
                     map_add' := fun v w => by rw [map_add]; rfl
                     map_smul' := fun a v => by rw [he]; rfl } : M.X →ₗ[A] M'.X ⧸ M'.F i)
     fun v hv => (Submodule.Quotient.mk_eq_zero _).2 (hk v hv)).toAddMonoidHom
-theorem filtrationQuotientMap_mk (k i : ℕ) (hk : ∀ v ∈ M.F k, e₀ v ∈ M'.F i) (v : M.X) :
-    filtrationQuotientMap M M' ε e₀ he k i hk (Submodule.Quotient.mk v) = Submodule.Quotient.mk (e₀ v) := rfl
 end
 end TowerFibreMaps
 end Classicality
@@ -292,8 +283,6 @@ def qZ (k i : ℕ) (hk : ∀ v ∈ M.F k, f v ∈ M'.F i) : (M.q k).X →+ (M'.q
     ((((M.F k).restrictScalars ℤ).liftQ (((M'.F i).restrictScalars ℤ).mkQ ∘ₗ f.toIntLinearMap) fun v hv =>
         (Submodule.Quotient.mk_eq_zero _).2 (hk v hv)).toAddMonoidHom.comp
       (Submodule.Quotient.restrictScalarsEquiv ℤ (M.F k)).symm.toLinearMap.toAddMonoidHom)
-theorem qZ_quotient_mk (k i : ℕ) (hk : ∀ v ∈ M.F k, f v ∈ M'.F i) (v : M.X) :
-    qZ M M' f k i hk (Submodule.Quotient.mk v) = Submodule.Quotient.mk (f v) := rfl
 end
 section
 variable {O A C Δ : Type} [CommRing O] [CommRing A] [CommRing C] [Algebra O A] [Algebra O C] [Monoid Δ] (M : ProfiniteCoefficientModule A Δ)
@@ -373,8 +362,6 @@ def sO (k i : ℕ) (hk : ∀ v ∈ M.F k, e₀ v ∈ M'.F i) : (underlyingModule
         | H v =>
           show Submodule.Quotient.mk (e₀ (algebraMap O A o • v)) = (Submodule.Quotient.mk (o • e₀ v) : M'.X ⧸ M'.F i)
           rw [he, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply] }
-theorem filtrationQuotientHom_mk (k i : ℕ) (hk : ∀ v ∈ M.F k, e₀ v ∈ M'.F i) (v : M.X) :
-    (sO M M' ε e₀ he k i hk).hom (Submodule.Quotient.mk v) = Submodule.Quotient.mk (e₀ v) := rfl
 def tO (k i : ℕ) (hk : ∀ w ∈ M'.F k, e₀.symm w ∈ M.F i) : ModuleCat.of O (M'.q k).X ⟶ (underlyingModuleFunctor O).obj (ModuleCat.of A (M.q i).X) :=
   ModuleCat.ofHom (Y := (underlyingModuleFunctor O).obj (ModuleCat.of A (M.q i).X))
     { toFun := TowerFibreMaps.filtrationQuotientMap M' M (algebraMap O A) e₀.symm.toAddMonoidHom (heS M M' ε e₀ he) k i hk
@@ -384,8 +371,6 @@ def tO (k i : ℕ) (hk : ∀ w ∈ M'.F k, e₀.symm w ∈ M.F i) : ModuleCat.of
         | H w =>
           show Submodule.Quotient.mk (e₀.symm (o • w)) = (Submodule.Quotient.mk (algebraMap O A o • e₀.symm w) : M.X ⧸ M.F i)
           rw [heS M M' ε e₀ he] }
-theorem filtrationQuotientInvHom_mk (k i : ℕ) (hk : ∀ w ∈ M'.F k, e₀.symm w ∈ M.F i) (w : M'.X) :
-    (tO M M' ε e₀ he k i hk).hom (Submodule.Quotient.mk w) = Submodule.Quotient.mk (e₀.symm w) := rfl
 variable {M M' ε e₀ he}
 section
 variable {k i : ℕ} (hk : ∀ v ∈ M.F k, e₀ v ∈ M'.F i)

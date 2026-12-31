@@ -14,8 +14,6 @@ def of (s : Set ι) : Set ℕ := {n | ∃ i ∈ s, ∃ m, factor i m = n}
 
 @[simp] theorem factor_mem_of {m : ℕ} : factor i m ∈ of s ↔ i ∈ s := by simp [of]
 
-theorem of_mono (h : s ⊆ s') : of s ⊆ of s' := fun _ ⟨i, hi, e⟩ => ⟨i, h hi, e⟩
-
 variable (ι) in
 def spare (b : Bool) : ℕ ↪ ℕ := ⟨fun n => code ι (.inr b, n), fun _ _ h => by simpa using h⟩
 
@@ -107,16 +105,9 @@ theorem IsSupportedOnFactors.finsetSup {u : Finset κ} {S : κ → G.Sub} (h : �
 theorem IsSupportedOnFactors.finsetInf {u : Finset κ} {S : κ → G.Sub} (h : ∀ k ∈ u, G.IsSupportedOnFactors s (S k)) : G.IsSupportedOnFactors s (u.inf S) :=
   Finset.inf_induction on_top (fun _ h _ => h.inf) h
 
-variable (G s) in
-theorem isClosed_on : IsClosed {S | G.IsSupportedOnFactors s S} := by
-  simp only [IsSupportedOnFactors, setOf_forall]
-  exact isClosed_iInter fun f => isClosed_iInter fun _ => isClosed_eq (by fun_prop) continuous_id
-
 @[simp] theorem latOn_o : G.LatOn s G.o := fun _ _ => Embedding.lat_o _
 
 theorem LatOn.mono (h : G.LatOn s Y) (le : s ⊆ s') : G.LatOn s' Y := fun f hf => h f (hf.mono le)
-
-theorem LatOn.compl (h : G.LatOn s' Y) (d : Disjoint s s') : G.LatOn sᶜ Y := h.mono d.subset_compl_left
 
 theorem LatOn.sup (hY : G.LatOn s Y) (hZ : G.LatOn s Z) : G.LatOn s (Y ⊔ Z) := fun f hf => by
   rw [map_sup, hY f hf, hZ f hf]
@@ -131,11 +122,6 @@ theorem IsSupportedOnFactors.cut (hS : G.IsSupportedOnFactors s S) (hY : G.LatOn
   rw [Embedding.lat_cut, hS f hf, hY f hf, hZ f hf]
 
 theorem IsSupportedOnFactors.red (h : G.IsSupportedOnFactors s S) (δ : Λ) : G.LatOn s (S.red δ) := h.cut latOn_o (latOn_o.vadd _)
-
-variable (G s) in
-theorem isClosed_latOn : IsClosed {Y | G.LatOn s Y} := by
-  simp only [LatOn, setOf_forall]
-  exact isClosed_iInter fun f => isClosed_iInter fun _ => isClosed_eq (by fun_prop) continuous_id
 
 theorem IsSupportedOnFactors.rename_congr (h : G.IsSupportedOnFactors s S) {f g : ℕ ↪ ℕ} (agree : EqOn f g (IndexRelabelling.of s)) :
     (G.rename f).sub S = (G.rename g).sub S := by
@@ -183,22 +169,8 @@ theorem copy₂_trans_relabel (σ : ι ↪ ι') (h : i ≠ j) :
 protected theorem IsSupportedOnFactors.relabel (h : G.IsSupportedOnFactors s S) (σ : ι ↪ ι') : G.IsSupportedOnFactors (σ '' s) ((G.relabel σ).sub S) :=
   h.rename (IndexRelabelling.mapsTo_relabel σ)
 
-protected theorem LatOn.relabel (h : G.LatOn s Y) (σ : ι ↪ ι') : G.LatOn (σ '' s) ((G.relabel σ).lat Y) :=
-  h.rename (IndexRelabelling.mapsTo_relabel σ)
-
 theorem IsSupportedOnFactors.relabel_eq (h : G.IsSupportedOnFactors s S) {σ : ι ↪ ι} (fix : ∀ i ∈ s, σ i = i) : (G.relabel σ).sub S = S :=
   h _ (IndexRelabelling.fixes_relabel fix)
-
-theorem LatOn.relabel_eq (h : G.LatOn s Y) {σ : ι ↪ ι} (fix : ∀ i ∈ s, σ i = i) : (G.relabel σ).lat Y = Y :=
-  h _ (IndexRelabelling.fixes_relabel fix)
-
-theorem IsSupportedOnFactors.relabel_congr (h : G.IsSupportedOnFactors s S) {σ τ : ι ↪ ι'} (agree : EqOn σ τ s) :
-    (G.relabel σ).sub S = (G.relabel τ).sub S :=
-  h.rename_congr (IndexRelabelling.agree_iff.1 fun i hi => by simp [agree hi])
-
-theorem IsSupportedOnFactors.relabel_relabel [Countable κ] (h : G.IsSupportedOnFactors s S) (σ : ι ↪ ι') (τ : ι' ↪ κ) :
-    (G.relabel τ).sub ((G.relabel σ).sub S) = (G.relabel (σ.trans τ)).sub S :=
-  (rename_rename_sub ..).trans (h.rename_congr (by rintro _ ⟨i, -, m, rfl⟩; simp))
 
 variable (G) in
 structure EmbOn (s : Set ι) (e : Embedding A G.toBundle) : Prop where
@@ -251,14 +223,6 @@ theorem IsSupportedOnFactors.relVal_inf_sup (hS : G.IsSupportedOnFactors s S) (h
     relVal (S ⊓ T) (S' ⊔ T') = relVal S S' * relVal T T' := by
   simpa only [hS.left, hS'.left, hT.right, hT'.right] using (G.split s).relVal_inf_sup S S' T T'
 
-theorem IsSupportedOnFactors.inf_iSup {κ : Sort*} {T : κ → G.Sub} (hS : G.IsSupportedOnFactors s S) (hT : ∀ k, G.IsSupportedOnFactors sᶜ (T k)) :
-    S ⊓ ⨆ k, T k = ⨆ k, S ⊓ T k := by
-  simpa only [hS.left, (IsSupportedOnFactors.iSup hT).right, (hT _).right] using (G.split s).left_inf_right_iSup S T
-
-theorem IsSupportedOnFactors.sup_iInf {κ : Sort*} {T : κ → G.Sub} (hS : G.IsSupportedOnFactors s S) (hT : ∀ k, G.IsSupportedOnFactors sᶜ (T k)) :
-    S ⊔ ⨅ k, T k = ⨅ k, S ⊔ T k := by
-  simpa only [hS.left, (IsSupportedOnFactors.iInf hT).right, (hT _).right] using (G.split s).left_sup_right_iInf S T
-
 section Family
 
 variable {s : κ → Set ι} {u : Finset κ} {S T : κ → G.Sub} (d : (u : Set κ).PairwiseDisjoint s)
@@ -275,12 +239,6 @@ theorem relVal_finsetInf_finsetSup (hS : ∀ k ∈ u, G.IsSupportedOnFactors (s 
   rw [Finset.inf_insert, Finset.sup_insert, Finset.prod_insert out, ← ih]
   exact (hS a ha).relVal_inf_sup (hT a ha) (.finsetInf (IsSupportedOnFactors.compl_of_pairwiseDisjoint d hS ha le out))
     (.finsetSup (IsSupportedOnFactors.compl_of_pairwiseDisjoint d hT ha le out))
-
-theorem val_finsetInf (hS : ∀ k ∈ u, G.IsSupportedOnFactors (s k) (S k)) : val (u.inf S) = ∏ k ∈ u, val (S k) := by
-  simpa [relVal] using relVal_finsetInf_finsetSup d hS (T := fun _ => ⊥) (by simp)
-
-theorem one_sub_val_finsetSup (hS : ∀ k ∈ u, G.IsSupportedOnFactors (s k) (S k)) : 1 - val (u.sup S) = ∏ k ∈ u, (1 - val (S k)) := by
-  simpa [relVal] using relVal_finsetInf_finsetSup d (S := fun _ => ⊤) (by simp) hS
 
 end Family
 

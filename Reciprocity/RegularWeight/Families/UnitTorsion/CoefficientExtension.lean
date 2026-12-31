@@ -15,9 +15,6 @@ variable {l : ℕ} [Fact l.Prime]
 @[reducible] def integersInclusionAlgebra {E E' : Cf l} (h : E ≤ E') : Algebra (OE E) (OE E') :=
   (Subring.inclusion (S := OE E) (T := OE E') fun _ ho => ⟨h ho.1, ho.2⟩).toAlgebra
 
-theorem integersAlgebraMap_apply {E E' : Cf l} (h : E ≤ E') (c : OE E) :
-    (((letI := integersInclusionAlgebra h; algebraMap (OE E) (OE E') c) : OE E') : Ql l) = c := rfl
-
 theorem finite_integers_extension {E E' : Cf l} (h : E ≤ E') (fd : FiniteDimensional ℚ_[l] E) (fd' : FiniteDimensional ℚ_[l] E') :
     letI := integersInclusionAlgebra h; Module.Finite (OE E) (OE E') := by
   let := integersInclusionAlgebra h

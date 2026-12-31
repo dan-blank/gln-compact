@@ -77,8 +77,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory EtaleDuality IsLocalRing
 noncomputable section
 namespace NearbyCycles
-theorem nearbyCycles_cons_dual_mod (Λ : Type) [Field Λ] (l : ℕ) [Coef Λ l 1] : NearbyCyclesConstructible Λ l ∧ NearbyCyclesCommuteDuality Λ l ∧ NearbyCyclesSelfDualOnModel Λ l :=
-  ncMod_of Λ l (constructibleLimitFiniteLevel_of_stalk Λ l (twStk Λ l))
 theorem pzV_main (Λ : Type) [CommRing Λ] (l k : ℕ) [hΛ : Coef Λ l k] (hP : PieceCalculus Λ) (hA : ModelProperties Λ l) (hM : ModEx Λ l) : PzV Λ l :=
   have : Fact l.Prime := ⟨hΛ.pr⟩
   have := coef_zmod l

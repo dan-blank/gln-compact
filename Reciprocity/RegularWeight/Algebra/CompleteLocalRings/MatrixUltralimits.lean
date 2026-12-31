@@ -70,8 +70,6 @@ def lh : (ℕ → R) →+* R where
       rw [this]
       exact add_mem h.1 h.2
 
-theorem lh_apply_eq_lf (a : ℕ → R) : lh I U hfin a = lf I U hfin a := rfl
-
 theorem lh_const_eq_self (c : R) :
     lh I U hfin (fun _ => c) = c :=
   ultralimit_eq_of_eventually_sub_mem I U hfin fun k => Filter.Eventually.of_forall fun N => by simp

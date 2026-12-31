@@ -103,10 +103,6 @@ namespace FrameUniqueness
 open IntegralModel₂ MiddleDegreeVanishing
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K]
 
-theorem eta_spec (A : IntegralModel₂ O K) (hP : (A.φΨ Λ).IsPush) : (A.φΨ Λ).comp (A.eta Λ) A.g 0 = DerivedArrowOver.u A.g := by
-  have h := hP.bij (𝟙 A.M) A.g (Category.comp_id _) 0 0 (add_zero 0) (done Λ A.M)
-  exact Classical.epsilon_spec (p := fun η => (A.φΨ Λ).comp η A.g 0 = DerivedArrowOver.u A.g) (h.2 _)
-
 theorem frm_uniq (A : IntegralModel₂ O K) {V : SmallScheme₂} (v : V ⟶ A.M) (hv : ((DerivedArrowOver.cartesianArrow v (A.Ψ Λ)).comp (A.eta Λ) v 0).IsCartesianOfDegree)
     {Ω : Type} [Field Ω] (xM : Sp Ω ⟶ A.M) (xV : Sp Ω ⟶ V) (hx : xV ≫ v = xM) (e₁ e₂ : DerivedArrowOver xM 0 (done Λ (Sp Ω)) (A.Ψ Λ))
     (h : e₁.comp (A.eta Λ) xM 0 = e₂.comp (A.eta Λ) xM 0) : e₁ = e₂ := by
@@ -121,17 +117,6 @@ theorem frm_uniq (A : IntegralModel₂ O K) {V : SmallScheme₂} (v : V ⟶ A.M)
     PushforwardActionBijective.comp_assoc_degree_zero r _ _ hx (Category.comp_id v) (Category.comp_id xM) hx
   rw [key, key] at h
   rw [(hv.bij xV xM hx 0 0 (add_zero 0) (done Λ (Sp Ω))).1 h]
-
-theorem frm_eq (A : IntegralModel₂ O K) (hP : (A.φΨ Λ).IsPush) {V : SmallScheme₂} (v : V ⟶ A.M)
-    (hv : ((DerivedArrowOver.cartesianArrow v (A.Ψ Λ)).comp (A.eta Λ) v 0).IsCartesianOfDegree) {Ω : Type} [Field Ω] (x : Sp Ω ⟶ A.G) (xV : Sp Ω ⟶ V)
-    (hx : xV ≫ v = x ≫ A.g) : A.frm Λ (x ≫ A.g) = (DerivedArrowOver.u x).comp (A.φΨ Λ) (x ≫ A.g) 0 rfl := by
-  have h0 : ((DerivedArrowOver.u x).comp (A.φΨ Λ) (x ≫ A.g) 0 rfl).comp (A.eta Λ) (x ≫ A.g) 0 = DerivedArrowOver.u (x ≫ A.g) := by
-    rw [PushforwardActionBijective.comp_assoc_degree_zero (DerivedArrowOver.u x) (A.φΨ Λ) (A.eta Λ) rfl (Category.comp_id _) (Category.comp_id _) rfl, eta_spec A hP,
-      u_comp_u₂]
-  have hs : (A.frm Λ (x ≫ A.g)).comp (A.eta Λ) (x ≫ A.g) 0 = DerivedArrowOver.u (x ≫ A.g) :=
-    Classical.epsilon_spec (p := fun e : DerivedArrowOver (x ≫ A.g) 0 (done Λ (Sp Ω)) (A.Ψ Λ) =>
-      e.comp (A.eta Λ) (x ≫ A.g) 0 = DerivedArrowOver.u (x ≫ A.g)) ⟨_, h0⟩
-  exact frm_uniq A v hv (x ≫ A.g) xV hx _ _ (hs.trans h0.symm)
 
 end FrameUniqueness
 end NearbyCycles

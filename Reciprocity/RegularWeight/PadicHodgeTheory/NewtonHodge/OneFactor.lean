@@ -67,9 +67,6 @@ theorem revConj_val (g : GL (Fin n) ℂ) (i j : Fin n) : (cjW g).val i j = g.val
 theorem revConj_mul_longestElement (g : GL (Fin n) ℂ) : cjW g * wG n = wG n * g := by
   rw [cjW, mul_assoc, ww, mul_one]
 
-theorem longestElement_mul_revConj (g : GL (Fin n) ℂ) : wG n * cjW g = g * wG n := by
-  rw [cjW, ← mul_assoc, ← mul_assoc, ww, one_mul]
-
 theorem lowerUnipotentGL_val (x : Low n → ℂ) : (nbG x).val = lowerUnipotentMatrix x := rfl
 
 theorem lowerUnipotentGL_apply_of_lt (x : Low n → ℂ) {i j : Fin n} (h : i < j) : (nbG x).val i j = 0 := by

@@ -152,14 +152,6 @@ namespace EichlerShimuraIwahori.InducedCharpolyCompatibility
 open MonomialRepresentationLines IwahoriCharpolyStatements
 def NotScalarOnOpenSubgroup : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
   PrimeRankApproximant k p ι n P r → Irr (CharactersWithLocalConditions.Gal k) (gen r) → ¬ IsPotentiallyScalar k r
-def InducedFrobeniusCharpoly : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
-  PrimeRankApproximant k p ι n P r → Irr (CharactersWithLocalConditions.Gal k) (gen r) → IsMonomialRep k r → ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) α, w ∉ ovP k p → cP w ≠ w →
-    HasIwahoriEigenvector (P.loc w) α → HasCharpolyAtPrime ι k v.P r (NormalizedHeckePolynomial (n + 1) w (ms α))
-theorem polInd_of (hH : NotScalarOnOpenSubgroup) (hL : InducedFrobeniusCharpoly) : PolInd := by
-  intro k _ _ p _ ι n P r hx hI hS w v α hw hc hα
-  rcases CliffordScalarOrMonomial.scal_or_mono k r hx.1 hx.2.2.2.2.2.1 hI hS with h | h
-  · exact absurd h (hH k p ι n P r hx hI)
-  · exact hL k p ι n P r hx hI h w v α hw hc hα
 end EichlerShimuraIwahori.InducedCharpolyCompatibility
 end
 end

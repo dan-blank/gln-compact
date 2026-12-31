@@ -380,9 +380,6 @@ theorem redCr (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) (R :
 theorem redBijCr (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) (R : W.Red) (S : W.Skel)
     (Q : W.QuadBC) : W.PotCrystallineBijectionReduction := RegularReciprocity.CliffordConjugateSum.redBijCr B H L K R S
 
-theorem redCris (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) (R : W.Red) (S : W.Skel)
-    (Q : W.QuadBC) : W.RedCris := RegularReciprocity.CliffordConjugateSum.redCris B L K S Q
-
 theorem redPure (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) (R : W.Red) (S : W.Skel)
     (Q : W.QuadBC) : World.RedPure := RegularReciprocity.CliffordConjugateSum.redPure L
 

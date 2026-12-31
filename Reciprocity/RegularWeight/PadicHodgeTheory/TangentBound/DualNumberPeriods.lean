@@ -51,12 +51,6 @@ theorem gB_iE_comm (g : Γ p) (u : BmaxPlusWithCoefficients p (OE E)) : BreuilKi
 theorem fB_iE_comm (u : BmaxPlusWithCoefficients p (OE E)) : BreuilKisin.fB _ (iE E u) = iE E (BreuilKisin.fB _ u) :=
   (Mor.sq (mx (inE E)) (mφ p _) (mφ p _) (mx (inE E)) (fun _ => rfl) (fun _ => rfl)).2.2.1 u
 
-theorem gB_pE_comm (g : Γ p) (u : BmaxPlusWithCoefficients p (IntegralDualNumber E)) : BreuilKisin.gB _ g (pE E u) = pE E (BreuilKisin.gB _ g u) :=
-  (Mor.sq (mx (prE E)) (mσ _ g) (mσ _ g) (mx (prE E)) (fun _ => rfl) (fun _ => rfl)).2.2.1 u
-
-theorem fB_pE_comm (u : BmaxPlusWithCoefficients p (IntegralDualNumber E)) : BreuilKisin.fB _ (pE E u) = pE E (BreuilKisin.fB _ u) :=
-  (Mor.sq (mx (prE E)) (mφ p _) (mφ p _) (mx (prE E)) (fun _ => rfl) (fun _ => rfl)).2.2.1 u
-
 theorem mx_zB_eq_zB {A A' : Type} [CommRing A] [Algebra ℤ_[p] A] [CommRing A'] [Algebra ℤ_[p] A']
     (x : A →ₐ[ℤ_[p]] A') (z : ℤ_[p]) : (mx x).B (PadicHodge.W.zB p A z) = PadicHodge.W.zB p A' z := by
   simp only [PadicHodge.W.zB, RingHom.comp_apply, Mor.morphism_map_toBmax, Mor.morphism_map_ainf]; rfl
@@ -761,11 +755,6 @@ theorem compoundDerivative_add (X Y : Matrix (Fin m) (Fin m) K) : CompoundDeriva
   simp [Matrix.one_apply]
   split_ifs <;> simp
 
-theorem compoundDerivative_zero : CompoundDerivative i (0 : Matrix (Fin m) (Fin m) K) = 0 := by
-  have h := compoundDerivative_add (i := i) (0 : Matrix (Fin m) (Fin m) K) 0
-  rw [add_zero] at h
-  exact add_eq_left.mp h.symm
-
 def DvH (i : ℕ) : Matrix (Fin m) (Fin m) K →+ Matrix (Sub m i) (Sub m i) K := AddMonoidHom.mk' (CompoundDerivative i) compoundDerivative_add
 
 theorem Dv_smul_single_of_ne (a b : Fin m) (hab : a ≠ b) (c : K) (s u : Sub m i) :
@@ -1094,9 +1083,6 @@ namespace DeRhamOfCoboundary
 noncomputable section
 variable {G K : Type} [CommRing K] {m i : ℕ}
 
-theorem cmp_inv (d : Matrix (Fin m) (Fin m) K) (hd : IsUnit d.det) : (cmp i d)⁻¹ = cmp i d⁻¹ :=
-  Matrix.inv_eq_right_inv (by rw [← CauchyBinetCompoundMatrix.cmp_mul, Matrix.mul_nonsing_inv _ hd, CompoundMinorVanishing.cmp_one])
-
 theorem cmp_unit (d : Matrix (Fin m) (Fin m) K) (hd : IsUnit d.det) : IsUnit (cmp i d).det := by
   have : cmp i d * cmp i d⁻¹ = 1 := by rw [← CauchyBinetCompoundMatrix.cmp_mul, Matrix.mul_nonsing_inv _ hd, CompoundMinorVanishing.cmp_one]
   exact Matrix.isUnit_det_of_right_inverse this
@@ -1123,10 +1109,6 @@ theorem split3 {ι : Type} [Fintype ι] [DecidableEq ι] (A B C : Matrix ι ι K
 
 theorem map_snd_inl_add_eps_smul {ι : Type} [Fintype ι] [DecidableEq ι] (A B : Matrix ι ι K) :
     (A.map (dualNumberInlHom K) + (DualNumber.eps : DualNumber K) • B.map (dualNumberInlHom K)).map snd = B := by
-  ext a b; simp
-
-theorem map_fst_inl_add_eps_smul {ι : Type} [Fintype ι] [DecidableEq ι] (A B : Matrix ι ι K) :
-    (A.map (dualNumberInlHom K) + (DualNumber.eps : DualNumber K) • B.map (dualNumberInlHom K)).map fst = A := by
   ext a b; simp
 
 theorem compound_mul_one_add_eps_mul_inv (d c q : Matrix (Fin m) (Fin m) K) :

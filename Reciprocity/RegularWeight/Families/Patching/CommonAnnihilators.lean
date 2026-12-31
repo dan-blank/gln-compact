@@ -7,140 +7,12 @@ namespace PlainFunctorLocalLength
 
 variable {T : Type} [CommRing T]
 
-def commonAnnihilator {ι : Type} (X : ι → Type) [∀ i, AddCommGroup (X i)] [∀ i, Module T (X i)] : Ideal T :=
-  ⨅ i, Module.annihilator T (X i)
-
-theorem mem_commonAnnihilator {ι : Type} (X : ι → Type) [∀ i, AddCommGroup (X i)] [∀ i, Module T (X i)] (x : T) :
-    x ∈ commonAnnihilator X ↔ ∀ i (v : X i), x • v = 0 := by
-  simp [commonAnnihilator, Submodule.mem_iInf, Module.mem_annihilator]
-
-theorem lift_pt {R : Type} [CommRing R] (S : Subring T) (I : Ideal T)
-    (hI : ∀ x : T, ∃ s ∈ S, x - s ∈ I) (z : T →+* R) (ξ : Ideal T) [ξ.IsPrime]
-    (hξz : ξ ≤ RingHom.ker z) (hSI : ∀ s ∈ S, s ∈ I → s ∈ ξ) :
-    ∃ (z' : T →+* R) (ξ' : Ideal T) (_ : ξ'.IsPrime), I ≤ ξ' ∧ ξ' ≤ RingHom.ker z' ∧
-      (∀ s ∈ S, z' s = z s) ∧ (∀ s ∈ S, s ∈ ξ' ↔ s ∈ ξ) := by
-  let φ : S →+* T ⧸ I := (Ideal.Quotient.mk I).comp S.subtype
-  have hφ : Function.Surjective φ := by
-    intro q
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
-    obtain ⟨s, hs, hx⟩ := hI x
-    refine ⟨⟨s, hs⟩, ?_⟩
-    simp only [φ, RingHom.comp_apply, Subring.subtype_apply]
-    rw [Ideal.Quotient.eq, ← neg_sub]
-    exact I.neg_mem hx
-  let e := RingHom.quotientKerEquivOfSurjective hφ
-  let θ : T →+* S ⧸ RingHom.ker φ := e.symm.toRingHom.comp (Ideal.Quotient.mk I)
-  have hθs : ∀ s : S, θ s = Ideal.Quotient.mk (RingHom.ker φ) s := by
-    intro s
-    show e.symm (Ideal.Quotient.mk I s) = _
-    rw [RingEquiv.symm_apply_eq]
-    rfl
-  have hk : RingHom.ker φ ≤ ξ.comap S.subtype := by
-    intro s hs
-    rw [RingHom.mem_ker] at hs
-    simp only [φ, RingHom.comp_apply, Subring.subtype_apply, Ideal.Quotient.eq_zero_iff_mem] at hs
-    exact hSI s s.2 hs
-  let zh : S ⧸ RingHom.ker φ →+* R := Ideal.Quotient.lift (RingHom.ker φ) (z.comp S.subtype)
-    (fun s hs => by
-      have := hξz (hk hs)
-      simpa [RingHom.mem_ker] using this)
-  let J : Ideal (S ⧸ RingHom.ker φ) := (ξ.comap S.subtype).map (Ideal.Quotient.mk _)
-  have hJp : J.IsPrime := Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
-    (by rw [Ideal.mk_ker]; exact hk)
-  have hJ : ∀ s : S, Ideal.Quotient.mk (RingHom.ker φ) s ∈ J ↔ (s : T) ∈ ξ := by
-    intro s
-    rw [← Ideal.mem_comap, Ideal.comap_map_mk hk, Ideal.mem_comap, Subring.subtype_apply]
-  refine ⟨zh.comp θ, J.comap θ, Ideal.comap_isPrime θ J, ?_, ?_, ?_, ?_⟩
-  · intro x hx
-    rw [Ideal.mem_comap]
-    have : θ x = 0 := by
-      show e.symm (Ideal.Quotient.mk I x) = 0
-      rw [Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
-    rw [this]
-    exact J.zero_mem
-  · intro x hx
-    rw [Ideal.mem_comap] at hx
-    obtain ⟨s', hs'⟩ := Ideal.Quotient.mk_surjective (θ x)
-    rw [← hs', hJ] at hx
-    rw [RingHom.mem_ker, RingHom.comp_apply, ← hs']
-    simp only [zh, Ideal.Quotient.lift_mk, RingHom.comp_apply, Subring.subtype_apply]
-    exact hξz hx
-  · intro s hs
-    rw [RingHom.comp_apply, show s = ((⟨s, hs⟩ : S) : T) from rfl, hθs]
-    simp [zh, Ideal.Quotient.lift_mk]
-  · intro s hs
-    rw [Ideal.mem_comap, show s = ((⟨s, hs⟩ : S) : T) from rfl, hθs, hJ]
-
-end PlainFunctorLocalLength
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-namespace PlainFunctorLocalLength
-
-variable {T : Type} [CommRing T]
-
-theorem iff_of_sub_mem (ξ : Ideal T) {x s : T} (h : x - s ∈ ξ) : x ∈ ξ ↔ s ∈ ξ := by
-  constructor
-  · intro hx
-    have := ξ.sub_mem hx h
-    simpa using this
-  · intro hs
-    have := ξ.add_mem h hs
-    simpa using this
-
 theorem lengthAtPrime_of_subsingleton (ξ : Ideal T) [hξ : ξ.IsPrime] (X : Type) [AddCommGroup X] [Module T X]
     [Subsingleton X] : lgP ξ X = 0 := by
   rw [lengthAtPrime_eq_zero_iff]
   intro m
   refine ⟨1, fun h => hξ.ne_top ((Ideal.eq_top_iff_one _).2 h), ?_⟩
   rw [Subsingleton.elim m 0, smul_zero]
-
-theorem thru {Ob : Type 1} (S : Subring T) (𝒦 : DeltaFunctor T Ob) (V : Ob) (ξ : Ideal T)
-    (hK : ∀ x : T, ∃ s ∈ S, ∀ j (v : 𝒦.K j V), x • v = s • v)
-    (hI : commonAnnihilator (fun j => 𝒦.K j V) ≤ ξ) :
-    ∀ x : T, ∃ s ∈ S, (∀ j (v : 𝒦.K j V), x • v = s • v) ∧ x - s ∈ ξ ∧ (x ∈ ξ ↔ s ∈ ξ) := by
-  intro x
-  obtain ⟨s, hs, hxs⟩ := hK x
-  have h1 : x - s ∈ ξ := by
-    apply hI
-    rw [mem_commonAnnihilator]
-    intro j v
-    rw [sub_smul, hxs j v, sub_self]
-  exact ⟨s, hs, hxs, h1, iff_of_sub_mem ξ h1⟩
-
-theorem core {Ob : Type 1} (S : Subring T) (𝒦₀ 𝒦 : DeltaFunctor T Ob) (V₀ Vy : Ob)
-    (hM : ∀ x : T, ∃ s ∈ S, ∀ j (v : 𝒦₀.K j V₀), x • v = s • v)
-    (hK : ∀ x : T, ∃ s ∈ S, ∀ j (v : 𝒦.K j Vy), x • v = s • v)
-    (hK0 : Subsingleton (𝒦.K 0 Vy))
-    (N C : ∀ j, Submodule T (𝒦₀.K j V₀)) (Ψ : ∀ j, 𝒦.K (j + 1) Vy ≃+ N j)
-    (hNC : ∀ j, IsCompl (N j) (C j))
-    (hΨ : ∀ j, ∀ s ∈ S, ∀ v, ((Ψ j (s • v) : N j) : 𝒦₀.K j V₀) = s • (Ψ j v : 𝒦₀.K j V₀))
-    (ξ ξ' : Ideal T) [ξ.IsPrime] [ξ'.IsPrime]
-    (hIM : commonAnnihilator (fun j => 𝒦₀.K j V₀) ≤ ξ) (hIK : commonAnnihilator (fun j => 𝒦.K j Vy) ≤ ξ')
-    (hS : ∀ s ∈ S, s ∈ ξ ↔ s ∈ ξ') (hC : ∀ j, lgP ξ (C j) = 0) :
-    (∀ j, lgP ξ' (𝒦.K (j + 1) Vy) = lgP ξ (𝒦₀.K j V₀)) ∧ lgP ξ' (𝒦.K 0 Vy) = 0 ∧
-      ringKrullDim (T ⧸ ξ) = ringKrullDim (T ⧸ ξ') := by
-  have tM := thru S 𝒦₀ V₀ ξ hM hIM
-  have tK := thru S 𝒦 Vy ξ' hK hIK
-  refine ⟨fun j => ?_, lengthAtPrime_of_subsingleton ξ' _, ?_⟩
-  · rw [lengthAtPrime_eq_of_isCompl ξ _ (N j) (C j) (hNC j) (hC j)]
-    refine lengthAtPrime_eq_of_addEquiv S ξ' ξ _ _ ?_ ?_ (fun s hs => (hS s hs).symm) (Ψ j) ?_
-    · intro x
-      obtain ⟨s, hs, h1, -, h3⟩ := tK x
-      exact ⟨s, hs, h1 (j + 1), h3⟩
-    · intro x
-      obtain ⟨s, hs, h1, -, h3⟩ := tM x
-      refine ⟨s, hs, fun v => Subtype.ext ?_, h3⟩
-      rw [Submodule.coe_smul, Submodule.coe_smul, h1 j]
-    · intro s hs v
-      apply Subtype.ext
-      rw [hΨ j s hs v, Submodule.coe_smul]
-  · exact dim_eq S ξ ξ' (fun x => (tM x).imp fun s h => ⟨h.1, h.2.2.1⟩)
-      (fun x => (tK x).imp fun s h => ⟨h.1, h.2.2.1⟩) hS
 
 theorem sum_range_eq (f : ℕ → ℤ) (a b : ℕ) (ha : ∀ j, a ≤ j → f j = 0) (hb : ∀ j, b ≤ j → f j = 0) :
     ∑ j ∈ Finset.range a, f j = ∑ j ∈ Finset.range b, f j := by
@@ -152,24 +24,6 @@ theorem sum_range_eq (f : ℕ → ℤ) (a b : ℕ) (ha : ∀ j, a ≤ j → f j 
     apply Finset.sum_subset (Finset.range_subset_range.2 hab)
     intro j _ hj
     exact hb j (by simpa using hj)
-
-theorem chi_neg {Ob : Type 1} (𝒦₀ 𝒦 : DeltaFunctor T Ob) (V₀ Vy : Ob) (ξ ξ' : Ideal T) [ξ.IsPrime] [ξ'.IsPrime]
-    (hl : ∀ j, lgP ξ' (𝒦.K (j + 1) Vy) = lgP ξ (𝒦₀.K j V₀)) (h0 : lgP ξ' (𝒦.K 0 Vy) = 0) :
-    𝒦.chi ξ' Vy = - 𝒦₀.chi ξ V₀ := by
-  unfold DeltaFunctor.chi alternatingLength
-  rw [Finset.sum_range_succ', h0]
-  simp only [hl, pow_succ, ENat.toNat_zero, Nat.cast_zero, mul_zero, add_zero]
-  rw [← neg_eq_iff_eq_neg, ← Finset.sum_neg_distrib]
-  simp only [mul_neg, mul_one, neg_mul, neg_neg]
-  apply sum_range_eq
-  · intro j hj
-    have := 𝒦.top (j + 1) Vy (by omega)
-    rw [← hl j, lengthAtPrime_of_subsingleton]
-    simp
-  · intro j hj
-    have := 𝒦₀.top j V₀ (by omega)
-    rw [lengthAtPrime_of_subsingleton]
-    simp
 
 end PlainFunctorLocalLength
 end ChangeOfWeight
@@ -189,102 +43,7 @@ theorem chi_ex {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) 
   unfold DeltaFunctor.chi alternatingLength
   simp [hn]
 
-theorem z_w {T : Type} [CommRing T] (p : ℕ) [Fact p.Prime] (z : T →+* AutomorphyLiftingStatement.Ql p) (uT u0 : T) (hu : IsUnit u0) :
-    z (↑(hu.unit⁻¹) * uT - 1) = z uT / z u0 - 1 := by
-  have h1 : z (↑(hu.unit⁻¹) : T) * z u0 = 1 := by
-    rw [← map_mul, IsUnit.val_inv_mul, map_one]
-  rw [map_sub, map_mul, map_one, eq_inv_of_mul_eq_one_left h1, div_eq_inv_mul]
-
 end PlainFunctorLocalLength
-
-open PlainFunctorLocalLength in
-theorem plainConeAlgebraComparison_holds : T.PlainConeAlgebraComparison := by
-  intro T A _ _ Ob 𝒦₀ 𝒦 V₀ Vy α p _ A₀ yA S uT u0 δ hu _ _ _ huT hinv _ _ hy hM hK hK0 hdisc hΨall
-  choose N C Ψ hNC hΨS hΨy hC using hΨall
-  have hwS : (↑(hu.unit⁻¹) * uT - 1 : T) ∈ S := S.sub_mem (S.mul_mem hinv huT) S.one_mem
-  have hyw : α yA - (↑(hu.unit⁻¹) * uT - 1) ∈ commonAnnihilator (fun j => 𝒦.K j Vy) := by
-    rw [mem_commonAnnihilator]
-    intro j v
-    cases j with
-    | zero => exact Subsingleton.elim _ _
-    | succ j =>
-      apply (Ψ j).injective
-      apply Subtype.ext
-      rw [map_zero, Submodule.coe_zero, sub_smul, map_sub, Submodule.coe_sub, hΨy j v,
-        hΨS j _ hwS v, sub_self]
-  have hIKs : ∀ x : T, ∃ s ∈ S, x - s ∈ commonAnnihilator (fun j => 𝒦.K j Vy) := by
-    intro x
-    obtain ⟨s, hs, hxs⟩ := hK x
-    exact ⟨s, hs, (mem_commonAnnihilator _ _).2 fun j v => by rw [sub_smul, hxs j v, sub_self]⟩
-  have hIMs : ∀ x : T, ∃ s ∈ S, x - s ∈ commonAnnihilator (fun j => 𝒦₀.K j V₀) := by
-    intro x
-    obtain ⟨s, hs, hxs⟩ := hM x
-    exact ⟨s, hs, (mem_commonAnnihilator _ _).2 fun j v => by rw [sub_smul, hxs j v, sub_self]⟩
-  have hyz : ∀ (z : T →+* AutomorphyLiftingStatement.Ql p) (ξ : Ideal T), commonAnnihilator (fun j => 𝒦.K j Vy) ≤ ξ → ξ ≤ RingHom.ker z →
-      z (α yA) = z (↑(hu.unit⁻¹) * uT - 1) := by
-    intro z ξ h1 h2
-    have := h2 (h1 hyw)
-    rw [RingHom.mem_ker, map_sub, sub_eq_zero] at this
-    exact this
-  refine ⟨?_, ?_⟩
-  · intro z _ hzd hG
-    obtain ⟨ξ, hξp, hξz, hδ, hfin, hchi⟩ := hG
-    have hCv : ∀ j, lgP ξ (C j) = 0 := fun j => hC j z ξ hξp hξz hzd
-    obtain ⟨j0, hj0⟩ := chi_ex 𝒦₀ V₀ ξ hchi
-    have hN0 : lgP ξ (N j0) ≠ 0 := by
-      rwa [← lengthAtPrime_eq_of_isCompl ξ _ (N j0) (C j0) (hNC j0) (hCv j0)]
-    have hIM : commonAnnihilator (fun j => 𝒦₀.K j V₀) ≤ ξ := fun x hx =>
-      mem_of_lengthAtPrime_ne_zero ξ _ hj0 x ((mem_commonAnnihilator _ x).1 hx j0)
-    have hSI : ∀ s ∈ S, s ∈ commonAnnihilator (fun j => 𝒦.K j Vy) → s ∈ ξ := by
-      intro s hs hsa
-      refine mem_of_lengthAtPrime_ne_zero ξ _ hN0 s fun n => ?_
-      have e : n = Ψ j0 ((Ψ j0).symm n) := ((Ψ j0).apply_symm_apply n).symm
-      rw [e]
-      apply Subtype.ext
-      rw [Submodule.coe_smul, ← hΨS j0 s hs, (mem_commonAnnihilator _ s).1 hsa (j0 + 1), map_zero]
-    obtain ⟨z', ξ', hξ'p, hIK, hξ'z, hzz, hSξ⟩ := lift_pt S _ hIKs z ξ hξz hSI
-    obtain ⟨hl, h0, hd⟩ := core S 𝒦₀ 𝒦 V₀ Vy hM hK hK0 N C Ψ hNC hΨS ξ ξ' hIM hIK
-      (fun s hs => (hSξ s hs).symm) hCv
-    refine ⟨z', hzz, ?_, ξ', hξ'p, hξ'z, ?_, ?_, ?_⟩
-    · rw [hyz z' ξ' hIK hξ'z, map_sub, map_mul, map_one, hzz _ hinv, hzz _ huT, ← z_w p z uT u0 hu,
-        map_sub, map_mul, map_one]
-    · rw [← hd]; exact hδ
-    · intro j
-      cases j with
-      | zero => rw [h0]; simp
-      | succ j => rw [hl j]; exact hfin j
-    · rw [chi_neg 𝒦₀ 𝒦 V₀ Vy ξ ξ' hl h0]
-      exact neg_ne_zero.2 hchi
-  · intro z' hG
-    obtain ⟨ξ', hξ'p, hξ'z, hδ, hfin, hchi⟩ := hG
-    obtain ⟨k, hk⟩ := chi_ex 𝒦 Vy ξ' hchi
-    have hIK : commonAnnihilator (fun j => 𝒦.K j Vy) ≤ ξ' := fun x hx =>
-      mem_of_lengthAtPrime_ne_zero ξ' _ hk x ((mem_commonAnnihilator _ x).1 hx k)
-    have hd' := hdisc z' ξ' hξ'p hξ'z ⟨k, hk⟩
-    cases k with
-    | zero => exact absurd (lengthAtPrime_of_subsingleton ξ' _) hk
-    | succ j0 =>
-    have hSI : ∀ s ∈ S, s ∈ commonAnnihilator (fun j => 𝒦₀.K j V₀) → s ∈ ξ' := by
-      intro s hs hsa
-      refine mem_of_lengthAtPrime_ne_zero ξ' _ hk s fun v => ?_
-      apply (Ψ j0).injective
-      apply Subtype.ext
-      rw [hΨS j0 s hs, (mem_commonAnnihilator _ s).1 hsa j0, map_zero, Submodule.coe_zero]
-    obtain ⟨z, ξ, hξp, hIM, hξz, hzz, hSξ⟩ := lift_pt S _ hIMs z' ξ' hξ'z hSI
-    have hzy : z (α yA) = 0 := hξz (hIM ((mem_commonAnnihilator _ _).2 fun j v => hy j v))
-    have hzw : z uT / z u0 - 1 = z' (α yA) := by
-      rw [hyz z' ξ' hIK hξ'z, ← z_w p z uT u0 hu, map_sub, map_mul, map_one, map_sub, map_mul, map_one,
-        hzz _ hinv, hzz _ huT]
-    have hzd : ‖z uT / z u0 - 1‖ < 1 := by rw [hzw]; exact hd'
-    have hCv : ∀ j, lgP ξ (C j) = 0 := fun j => hC j z ξ hξp hξz hzd
-    obtain ⟨hl, h0, hd⟩ := core S 𝒦₀ 𝒦 V₀ Vy hM hK hK0 N C Ψ hNC hΨS ξ ξ' hIM hIK hSξ hCv
-    refine ⟨z, hzz, hzy, ξ, hξp, hξz, ?_, ?_, ?_⟩
-    · rw [hd]; exact hδ
-    · intro j
-      rw [← hl j]; exact hfin (j + 1)
-    · intro h
-      apply hchi
-      rw [chi_neg 𝒦₀ 𝒦 V₀ Vy ξ ξ' hl h0, h, neg_zero]
 
 end ChangeOfWeight
 

@@ -29,8 +29,6 @@ def smS (σ : Γ p → T →+* T) : Subring T where
   neg_mem' := by
     rintro a ⟨H, hH, ha⟩
     exact ⟨H, hH, fun g hg => by simp [ha g hg]⟩
-theorem sum_mem_smoothElements (σ : Γ p → T →+* T) {ι : Type} (s : Finset ι) (f : ι → T) (h : ∀ i ∈ s, f i ∈ smS σ) :
-    ∑ i ∈ s, f i ∈ smS σ := Subring.sum_mem _ h
 end smooth
 
 section field
@@ -392,8 +390,6 @@ def smG (k : K) (hk : k ≠ 0) (a : GL (Fin m) K) : GL (Fin m) K :=
   ⟨k • a.val, k⁻¹ • (a⁻¹).val, by simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, hk],
     by simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, hk]⟩
 
-theorem smulGL_inv_val (k : K) (hk : k ≠ 0) (a : GL (Fin m) K) : ((smG k hk a)⁻¹).val = k⁻¹ • (a⁻¹).val := rfl
-
 theorem itr_scalar_cancel {F : ℕ} (c k : K) (hk : k ≠ 0) (a : ZMod F → GL (Fin m) K) (X0 : Matrix (Fin m) (Fin m) K) (t : ℕ) :
     cyclicRecursion (fun ψ => c • (smG k hk (a ψ)).val) (fun ψ => ((smG k hk (a ψ))⁻¹).val) X0 t =
       cyclicRecursion (fun ψ => c • (a ψ).val) (fun ψ => ((a ψ)⁻¹).val) X0 t := by
@@ -599,8 +595,6 @@ def glOf (f : R →+* T) (a b : Matrix (Fin m) (Fin m) R) (k : R) (u : Tˣ) (hu 
     rw [Matrix.mul_smul, ← Matrix.map_mul, h, Matrix.map_smul' _ _ _ (map_mul f), Matrix.map_one _ (map_zero f) (map_one f),
       smul_smul, hu, Units.inv_mul, one_smul])⟩
 
-theorem glOf_val (f : R →+* T) (a b : Matrix (Fin m) (Fin m) R) (k : R) (u : Tˣ) (hu : f k = u) (h : a * b = k • 1) :
-    (glOf f a b k u hu h).val = a.map f := rfl
 theorem glOf_inv (f : R →+* T) (a b : Matrix (Fin m) (Fin m) R) (k : R) (u : Tˣ) (hu : f k = u) (h : a * b = k • 1) :
     ((glOf f a b k u hu h)⁻¹).val = (u⁻¹ : Tˣ).val • b.map f := rfl
 

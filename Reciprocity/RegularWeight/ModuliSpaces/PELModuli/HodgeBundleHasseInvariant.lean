@@ -29,13 +29,6 @@ structure HodgeBundleLieFrames {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 
 def HodgeLineBundleExists : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (R : Type) [CommRing R]
   [IsDedekindDomain R] (s₀ : 𝓞 k →+* R) (S : Sh i s₀), Function.Injective s₀ → i.Ok s₀ →
   ∃ ω : Coc S.X, Nonempty (HodgeBundleLieFrames S ω)
-def HasseL : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (R : Type) [CommRing R]
-  [IsDedekindDomain R] (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (ω : Coc S.X) (_ : HodgeBundleLieFrames S ω) (ℓ : ℕ) (κ : Type) [Field κ]
-  [IsAlgClosed κ] (ρ : R →+* κ) (Z : SmallScheme₄) (h : Z ⟶ Sp κ) (b : Z ⟶ S.X),
-  Function.Injective s₀ → i.Ok s₀ → ℓ.Prime → (ℓ : κ) = 0 → IsPullback b h S.f (spm ρ) →
-  ∃ s : ∀ a, Γ(Z, b ⁻¹ᵁ ω.U a), ω.Sec b (ℓ - 1) s ∧
-    ∀ (z : Sp κ ⟶ Z) (v : NaiveModuliObject i κ), z ≫ h = 𝟙 _ → z ≫ b ≫ S.c = S.pt ρ v →
-      (⊤ ≤ z ⁻¹ᵁ ω.nz b s ↔ Nat.card {x : v.X.P κ // ℓ • x = 0} = ℓ ^ D.g)
 def SmoothDescendsField : Prop := ∀ (K L : Type) [Field K] [Field L] [Algebra K L] (n : ℕ) (X XL : SmallScheme₄) (f : X ⟶ Sp K)
   (fL : XL ⟶ Sp L) (j : XL ⟶ X), IsPullback j fL f (spm (algebraMap K L)) → LocallyOfFiniteType f →
   SmoothOfRelativeDimension n fL → SmoothOfRelativeDimension n f
@@ -44,16 +37,6 @@ def SmoothSpreadsGenericFibre : Prop := ∀ (R K : Type) [CommRing R] [IsDomain 
   (j : XK ⟶ X), IsPullback j fK f (spm (algebraMap R K)) → SmoothOfRelativeDimension n fK →
   ∃ r : R, r ≠ 0 ∧ ∀ (R' : Type) [CommRing R'] [Algebra R R'] (X' : SmallScheme₄) (f' : X' ⟶ Sp R') (j' : X' ⟶ X),
     IsUnit (algebraMap R R' r) → IsPullback j' f' f (spm (algebraMap R R')) → SmoothOfRelativeDimension n f'
-def SmoothModelData (dimX p : ℕ) (D : Dat k) (i : Lev D) (sQ : 𝓞 k →+* (AlgebraicClosure ℚ)) (σ : AlgebraicClosure ℚ →+* ℂ) : Prop :=
-  ∃ (R : Type) (_ : CommRing R) (_ : IsDedekindDomain R) (ψ : R →+* (AlgebraicClosure ℚ)) (s₀ : 𝓞 k →+* R) (S : Sh i s₀),
-    Function.Injective ψ ∧ ψ.comp s₀ = sQ ∧ Algebra.FiniteType ℤ R ∧ i.Ok s₀ ∧ SmoothOfRelativeDimension dimX S.f ∧
-    (∃ (SC : Sh i ((σ.comp ψ).comp s₀)) (jM : SC.M ⟶ S.M) (j : SC.X ⟶ S.X), IsPullback j SC.f S.f (spm (σ.comp ψ)) ∧
-      j ≫ S.c = SC.c ≫ jM ∧ ∀ (T : Type) [CommRing T] (s : ℂ →+* T) (u : NaiveModuliObject i T),
-        SC.pt s u ≫ jM = S.pt (s.comp (σ.comp ψ)) u) ∧
-    ∃ r : R, r ≠ 0 ∧ ∀ (ℓ : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (ρ : R →+* κ),
-      ℓ.Prime → (ℓ : κ) = 0 → ρ r ≠ 0 → ∀ (Z : SmallScheme₄) (h : Z ⟶ Sp κ) (a : Z ⟶ S.X), IsPullback a h S.f (spm ρ) →
-        ∃ U₀ : Z.Opens, (∀ (z : Sp κ ⟶ Z) (v : NaiveModuliObject i κ), z ≫ h = 𝟙 _ → z ≫ a ≫ S.c = S.pt ρ v →
-          (⊤ ≤ z ⁻¹ᵁ U₀ ↔ Nat.card {x : v.X.P κ // ℓ • x = 0} = ℓ ^ D.g)) ∧ UniformisedCompactification.IsFibreCompactification p dimX h U₀
 def GoodIso : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (O : Type) [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] [CharZero O] [HenselianLocalRing O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
   (u : NaiveModuliObject i O) (uK : NaiveModuliObject i K) (gu : uK.X.A ⟶ u.X.A) (v : NaiveModuliObject j K) (φ : Hom uK.X v.X) (ψ : Hom v.X uK.X) (m : ℕ),
@@ -75,10 +58,6 @@ def HeckeR : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' 
     ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S'.X) (s : R →+* T) (u : NaiveModuliObject i' T) (u' : NaiveModuliObject i T)
       (U : S'.X.Opens), IsAffineOpen U → ⊤ ≤ x ⁻¹ᵁ U → x ≫ S'.c = S'.pt s u → x ≫ a ≫ S.c = S.pt s u' →
       ∃ (m : ℕ) (φ : Hom u.X u'.X) (ψ : Hom u'.X u.X), 0 < m ∧ IsOrderLinearHom u.ι u'.ι φ ∧ Hom.comp ψ φ = m • Hom.id _
-def HeckeComp : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (R : Type) [Field R] [CharZero R]
-  (s₀ : 𝓞 k →+* R) (i₁ i₂ i₃ : Lev D) (S₁ : Sh i₁ s₀) (S₂ : Sh i₂ s₀) (S₃ : Sh i₃ s₀) (δ δ' : D.G)
-  (a : S₁.X ⟶ S₂.X) (b : S₂.X ⟶ S₃.X) (c : S₁.X ⟶ S₃.X), Function.Injective s₀ → IsReduced S₁.X →
-  IsHeckeMap S₁ S₂ δ a → IsHeckeMap S₂ S₃ δ' b → IsHeckeMap S₁ S₃ (δ * δ') c → a ≫ b = c
 def IsHasseMatrix {T : Type} [CommRing T] {g : ℕ} (ℓ : ℕ) (X : AbS T g) (e : X.Lie) (b : Module.Basis (Fin g) T e.V)
     (M : Matrix (Fin g) (Fin g) T) : Prop :=
   ∃ (σ : T →+* T) (X' : AbS T g) (gA : X'.A ⟶ X.A) (F : Hom X X') (V : Hom X' X) (e' : X'.Lie) (b' : Fin g → e'.V)
@@ -145,26 +124,6 @@ def ThetaRel {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} {S :
     ∃ (φ : Hom v₁.X v₂.X) (Dφ : e₁.V →ₗ[Ω] e₂.V) (N : Matrix (Fin D.g) (Fin D.g) Ω),
       (∀ x, Hom.app φ _ (Hom.app t₁ _ (p.μ.η (δ • x))) = Hom.app t₂ _ (p'.μ.η (m • x))) ∧
       Lie.IsDifferentialOf e₁ e₂ φ Dφ ∧ (∀ j, Dφ (b₁ j) = ∑ l, N l j • b₂ l) ∧ evalAt _ _ h (θ a a' : Γ(Y, _)) = N.det
-def CorEx : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' i'' : Lev D) (δ : D.G) (R : Type)
-  [CommRing R] [IsDedekindDomain R] [CharZero R] (s₀ : 𝓞 k →+* R) (S : Sh i s₀) (S' : Sh i' s₀) (S'' : Sh i'' s₀)
-  (ω : Coc S.X) (o : HodgeBundleLieFrames S ω) (l : ℕ), Function.Injective s₀ → i.Ok s₀ → i'.Ok s₀ → i''.Ok s₀ →
-  IsUnit (i.m : R) → IsUnit (i'.m : R) → IsUnit (i''.m : R) →
-  i'.K ≤ i.K → i''.K ≤ i'.K → (∀ a ∈ i.K, ∀ b ∈ i'.K, a * b * a⁻¹ ∈ i'.K) → (∀ a ∈ i.K, ∀ b ∈ i''.K, a * b * a⁻¹ ∈ i''.K) →
-  (∀ a ∈ i'.K, δ⁻¹ * a * δ ∈ i.K) → (∀ a ∈ i''.K, δ * a * δ⁻¹ ∈ i'.K) →
-  (∃ M : ℕ, 0 < M ∧ IsUnit (M : R) ∧ ∀ y ∈ D.Λ, M • δ • y ∈ D.Λ ∧ M • δ⁻¹ • y ∈ D.Λ) →
-  Smooth S.f → Smooth S'.f → Smooth S''.f →
-  (∀ (Δ : Type) [Group Δ] [Finite Δ] (π : i.K →* Δ), Function.Surjective π → (∀ a, π a = 1 ↔ a.1 ∈ i''.K) →
-    ¬ l ∣ Nat.card Δ) →
-  ∃ (c : UniformisedCompactification.Cor l S.f ω) (e : c.Y ≅ S'.X) (π : i.K →* c.Δ), HeckePointDescription S S' 1 (e.inv ≫ c.p₁) ∧ HeckePointDescription S S' δ (e.inv ≫ c.p₂) ∧
-    Function.Surjective π ∧ (∀ a, π a = 1 ↔ a.1 ∈ i'.K) ∧ (∀ a : i.K, HeckePointDescription S' S' (a.1⁻¹) (e.inv ≫ c.σ (π a) ≫ e.hom)) ∧
-    (∀ a : i.K, δ⁻¹ * a.1 * δ ∈ i.K → π a ∈ c.Δ') ∧ ThetaDet o c.p₁ c.p₂ c.θ ∧ ThetaRel S' o e c.p₁ c.p₂ c.θ δ ∧
-    ∀ (ℓ : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (ρ : R →+* κ) (Z : SmallScheme₄) (h : Z ⟶ Sp κ) (b : Z ⟶ S.X)
-      (s : ∀ a, Γ(Z, b ⁻¹ᵁ ω.U a)), ℓ.Prime → (ℓ : κ) = 0 → ¬ ℓ ∣ l → IsPullback b h S.f (spm ρ) →
-      ω.Sec b (ℓ - 1) s → (∀ (T : Type) [CommRing T] (z : Sp T ⟶ Z) (a : ω.I) (ha : ⊤ ≤ z ⁻¹ᵁ (b ⁻¹ᵁ ω.U a))
-        (φ : Γ(S.X, ω.U a) →+* T) (v : NaiveModuliObject i T) (e : v.X.Lie) (gv : v.X.A ⟶ (o.u a).X.A)
-        (bs : Module.Basis (Fin D.g) T e.V) (M : Matrix (Fin D.g) (Fin D.g) T), z ≫ b = spm φ ≫ (ω.aff a).fromSpec →
-        (o.u a).IsNaiveObjectBaseChange φ v gv → IsTangentBaseChange φ (o.d a) e gv (o.f a) bs → IsHasseMatrix ℓ v.X e bs M → evalAt _ _ ha (s a) = M.det) →
-      c.Compat h b (ℓ - 1) s
 end IwahoriModel.SG
 end
 end
@@ -258,15 +217,6 @@ variable {k : Type} [Field k] [NumberField k] {D : Dat k}
 def HeckeFullWithoutProperTarget : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (δ : D.G),
   ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ∀ (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K)
     (S : Sh (i.full M hM) s₀) (S' : Sh j s₀), Function.Injective s₀ → ∃ a, IsHeckeMap S S' δ a
-def GoodIsoAny : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (O : Type) [CommRing O]
-  [IsDomain O] [IsDiscreteValuationRing O] [CharZero O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-  (u : NaiveModuliObject i O) (uK : NaiveModuliObject i K) (gu : uK.X.A ⟶ u.X.A) (v : NaiveModuliObject j K) (φ : Hom uK.X v.X) (ψ : Hom v.X uK.X) (m : ℕ),
-  u.IsNaiveObjectBaseChange (algebraMap O K) uK gu → 0 < m → Hom.comp ψ φ = m • Hom.id _ → IsUnit (j.n : O) → IsUnit (j.t : O) →
-  KEq v.X v.u.pol j.t →
-  ∃ (O' K' : Type) (_ : CommRing O') (_ : IsDomain O') (_ : IsDiscreteValuationRing O') (_ : Field K')
-    (_ : Algebra O' K') (_ : IsFractionRing O' K') (φO : O →+* O') (_ : IsLocalHom φO) (χ : K →+* K')
-    (v' : NaiveModuliObject j O') (vK : NaiveModuliObject j K') (g₁ : vK.X.A ⟶ v.X.A) (g₂ : vK.X.A ⟶ v'.X.A),
-    χ.comp (algebraMap O K) = (algebraMap O' K').comp φO ∧ v.IsNaiveObjectBaseChange χ vK g₁ ∧ v'.IsNaiveObjectBaseChange (algebraMap O' K') vK g₂
 def IsogCl {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (S' : Sh i' s₀) (δ : D.G)
     (a : S'.X ⟶ S.X) : Prop :=
   ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ m ∣ n ∧ IsUnit (n : R) ∧ ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S'.X) (s : R →+* T) (u : NaiveModuliObject i' T) (u' : NaiveModuliObject i T)

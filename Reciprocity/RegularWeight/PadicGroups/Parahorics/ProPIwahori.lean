@@ -147,10 +147,6 @@ def ShapeAt (p : ℕ) [Fact p.Prime] {N m : ℕ} (w : Pl F) (φ τ : G) (r : Rep
     ∀ P : Ideal Zb, TameTaylorWilesSystems.Ov w P → IsFrob F P φ → ∀ c : G, AutomorphicRepresentationsGL.IsCx c → ∀ h ∈ Ine P ⊓ Gal F,
       ((AutomorphyLiftingStatement.gen r (c * h * c)).val - 1) * Polynomial.aeval (AutomorphyLiftingStatement.gen r (c * φ⁻¹ * c)).val
         (∏ s, (Polynomial.C ((t s : Ol p) : Ql p) * Polynomial.X - Polynomial.C ((Ideal.absNorm w.asIdeal : Ql p) ^ (N - 1)))) = 0
-theorem TaylorWilesGaloisPoint.shapeAt {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {E₀ : Fld} {N q m E : ℕ} {S : Finset (Pl F)} {w : Fin q → Pl F}
-    {φ τ : Fin q → G} (x : TaylorWilesGaloisPoint p ι E₀ N q m E S w φ τ) (i : Fin q)
-    (h : xiQ (fun i => ((Ideal.absNorm (w i).asIdeal : ℕ) : Ol p)) x.t i ≠ 0) (h' : crossQ E (fun i => qu p (w i)) x.t x.b2 i ≠ 0) :
-    ShapeAt p (w i) (φ i) (τ i) x.r (fun s => x.t (i, s)) (fun s => x.δ (i, s)) (fun k => x.b2 (i, k)) := x.shape i h h'
 def uOperatorEigenvalue {m : ℕ} (cU : Fin m → ℂ) (k : ℕ) : ℂ := if k = 0 then 1 else if h : k - 1 < m then cU ⟨k - 1, h⟩ else 0
 def localFactorComplex (q : ℂ) (m E : ℕ) (cU : Fin m → ℂ) (cB : Fin (m + 1) → ℂ) : ℂ :=
   (∏ s : Fin m, uOperatorEigenvalue cU (s + 1)) *
@@ -212,8 +208,6 @@ def GenericElementAndOperatorSupport₂ : Prop := ∀ [IwahoriModel.Rank] (E : F
     (ϖ u : ∀ i, (Fv E (w i))ˣ) (J : AutomorphicCohomology.LocalLevelFamily E) (a : (AutomorphicCohomology.unitaryLevelAwayFrom (Ol p) S₀ J).Act (HeckeRingUnitaryTaylorWiles p (2 * IwahoriModel.Rank.r) q IwahoriModel.Rank.r (addTaylorWilesPlaces S₀ w))),
     MiddleDegreeVanishing.HasImagQuadraticSplitAtTwo E → S = addTaylorWilesPlaces S₀ w → (∀ i, w i ∉ S₀) → (∀ v, cP v ∈ S₀ ↔ v ∈ S₀) → IsHeckeActionUnitaryTaylorWiles p w ϖ u a →
     AutomorphicCohomology.IsGen a ℓ (genericElementTaylorWiles p (addTaylorWilesPlaces S₀ w) q ℓ) ∧ AutomorphicCohomology.IsSupportedAwayFrom a S₀
-def ParahoricLiftOfInputs : Prop := ParahoricFixedDimensionBound → ParahoricEigenvectorLocalData → QPt → GenericElementAndOperatorSupport₂ → (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.DecompositionForSubsetOfPlaces) → (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.IsotypicVectorsLevelFixed) →
-  (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.SphericalVectorsAtMostLine) → UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms → IntegralDuality.UnitarySPartExists → ∀ [IwahoriModel.Rank], IwahoriModel.VH.LocalUnitaryEmbeddingUnique → AutomorphicCohomology.CommutingOperatorsNilpotent.EigensystemLiftSplitPlaces → ParahoricGaloisLift
 end WeightedShifting
 end
 end
@@ -1202,9 +1196,6 @@ def ExpCoreQ : Prop := SiegelJacquetEigenvector → LocSatQ → LocSatQ2 → Dia
       ∀ d v, l (ρ.π (TameTaylorWilesSystems.ParahoricBlocks.dgU d) v) = torC (JacquetExponentCharacter.xiOf ξ' z) d * l v
 def BorelRadicalGeneration : Prop := ∀ [IwahoriModel.Rank] (x : Pt) (g : GLv (Fin (2 * IwahoriModel.Rank.r)) x.v), g ∈ TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v (2 * IwahoriModel.Rank.r) →
   ∃ a b c, InRad IwahoriModel.Rank.r a ∧ b ∈ TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v IwahoriModel.Rank.r ∧ c ∈ TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v IwahoriModel.Rank.r ∧ g = a * firstDiagonalBlock b * secondDiagonalBlock c
-def GExJacEx : Prop := ∀ (x : Pt) (a : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V] (σ : Representation ℂ (TameTaylorWilesSystems.Gv x.v a) V)
-  (W : Submodule ℂ V), SymplecticTransfer.Smooth σ → (∀ g ∈ TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v a, ∀ w ∈ W, σ g w ∈ W) → ∀ w ∈ W, w ∈ cv σ (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v a) →
-    w ∈ Submodule.span ℂ {v | ∃ g ∈ TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v a, ∃ w' ∈ W, v = σ g w' - w'}
 def DiamondEigenvaluesRootsOfUnity : Prop := ∀ [IwahoriModel.Rank] (x : Pt) (M : ℕ) (ϖ u : (Fv x.k x.v)ˣ) (K : Subgroup (GLv (Fin (2 * IwahoriModel.Rank.r)) x.v))
   (ρ : Rp (GLv (Fin (2 * IwahoriModel.Rank.r)) x.v)) (y : ρ.Y) (cδ cU : Fin IwahoriModel.Rank.r → ℂ) (cB : Fin (IwahoriModel.Rank.r + 1) → ℂ),
   0 < M → NormFunctor.TaylorWilesLocalData₂ (v := x.v) M ϖ u → (∀ g, g ∈ K ↔ InParQ x.v IwahoriModel.Rank.r M (reFin g)) →
@@ -1285,10 +1276,6 @@ theorem core {G V : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] 
   simpa using h3
 theorem unipotent_exhausted (x : Pt) (a : ℕ) : LocalHarmonicAnalysis.Jac.IsExhaustedByCompactSubgroups (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ x.v a) := LocalCoefficients.SteinbergJacquetFiltration.exh _
 end UnipotentExhaustion
-theorem gExJacEx_holds : GExJacEx := by
-  intro x a V _ _ σ W hs hW w hw hc
-  have := (LocalHarmonicAnalysis.Jac.glD x.v (Fin a)).tg
-  exact UnipotentExhaustion.core hs (UnipotentExhaustion.unipotent_exhausted x a) W hW hw hc
 end WeightedShifting
 end
 end

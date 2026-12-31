@@ -336,11 +336,6 @@ theorem mem_annihilator_of_smul_eq_zero_le_topDegree (M : ProfiniteCoefficientMo
   · exact h ⟨j, by omega⟩ x hx l
   · rw [eq_zero_of_topDegree_lt 𝔇 M hM j l (by omega) (x l), smul_zero]
 
-theorem smul_eq_zero_of_mem_patched_annihilator (M : ProfiniteCoefficientModule A Δ) (f : ∀ n, 𝔇.H n) (hf : f ∈ 𝔇.PatchedCohomologyAnnihilator₂ M) (j : ℕ)
-    (y : ∀ l, CohomologyUltraproduct 𝔇 (M.q l) j) (hy : IsCompatibleLevelFamily 𝔇 M j y) (l : ℕ) : f • y l = 0 := by
-  have := Submodule.mem_annihilator.1 ((Submodule.mem_iInf _).1 hf j) y hy
-  exact congrFun this l
-
 theorem zero_of_inf [IsLocalRing A] (hI : 𝔇.I = IsLocalRing.maximalIdeal A) (hinf : ¬ Finite (A ⧸ 𝔇.I))
     (n : ℕ) {X : Type} [AddCommGroup X] [Module (𝔇.H n) X] [Finite X] (v : X) : v = 0 := by
   classical

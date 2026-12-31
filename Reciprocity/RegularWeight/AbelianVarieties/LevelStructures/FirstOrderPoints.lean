@@ -26,7 +26,6 @@ def squareZeroFst : SquareZeroExtension₃ J →ₐ[T] T := TrivSqZeroExt.fstHom
 def squareZeroInr (q : T ⧸ J) : SquareZeroExtension₃ J := TrivSqZeroExt.inr q
 def squareZeroSnd (c : SquareZeroExtension₃ J) : T ⧸ J := TrivSqZeroExt.snd (R := T) (M := T ⧸ J) c
 theorem squareZeroFst_inr (q : T ⧸ J) : squareZeroFst J (squareZeroInr J q) = 0 := rfl
-theorem squareZeroSnd_inr (q : T ⧸ J) : squareZeroSnd J (squareZeroInr J q) = q := rfl
 theorem ext_A {a b : SquareZeroExtension₃ J} (h1 : squareZeroFst J a = squareZeroFst J b) (h2 : squareZeroSnd J a = squareZeroSnd J b) : a = b :=
   TrivSqZeroExt.ext h1 h2
 theorem smul_squareZeroInr (t : T) (q : T ⧸ J) : t • squareZeroInr J q = squareZeroInr J (t • q) := by

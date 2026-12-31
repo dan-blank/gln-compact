@@ -129,51 +129,10 @@ end WeightedShifting
 end
 end
 section
-open NumberField MvPolynomial
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphyLiftingStatement hiding Pl
-open LocalLiftingRing (Cf OE)
-open FramedDeformation (Trc)
-set_option linter.unusedVariables false
-open scoped Classical
-noncomputable section
-namespace WeightedShifting
-namespace ChainRingSplitAnnihilation
-
-theorem splitVariableAnnihilation_proof : SplitVariableAnnihilation := by
-  intro L _ _ l m q _ E₀ S' E E' K x I I'
-  constructor
-  · constructor
-    · intro hS t hv ht
-      apply hS t ht
-      intro z hz
-      exact hv _ hz
-    · intro hP t ht hs
-      apply hP t _ ht
-      rintro (z | z) hz
-      · exact hs z hz
-      · trivial
-  · intro hS t hv ht
-    show x (rename Sum.inl t) = 0
-    apply hS
-    · rw [MvPolynomial.map_rename]
-      exact Ideal.mem_map_of_mem _ ht
-    · intro z hz
-      obtain ⟨w, hw, e⟩ := Finset.mem_image.1 (MvPolynomial.vars_rename _ t hz)
-      rw [Sum.inl_injective e] at hw
-      exact hv z hw
-
-end ChainRingSplitAnnihilation
-end WeightedShifting
-end
-end
-section
 namespace WeightedShifting
 
 theorem killDiv_holds : KillDiv := ChainRingAnnihilation.killDiv
 theorem killPr_holds : ProductIdealAnnihilationHalfPrecision := ChainRingAnnihilation.killPr
-theorem splitVariableAnnihilation_holds : SplitVariableAnnihilation := ChainRingSplitAnnihilation.splitVariableAnnihilation_proof
-
 end WeightedShifting
 
 end

@@ -34,10 +34,6 @@ theorem slopeExcess_shift (e : ∀ X, g X = f X + c * val X) :
     slopeExcess g S' S t = slopeExcess f S' S (t - c) := by
   unfold slopeExcess; congr 3; funext X; rw [e, e]; ring
 
-theorem slopeDeficit_shift (e : ∀ X, g X = f X + c * val X) :
-    slopeDeficit g S' S t = slopeDeficit f S' S (t - c) := by
-  unfold slopeDeficit; congr 3; funext X; rw [e, e]; ring
-
 theorem slopeExcess_nonneg : 0 ≤ slopeExcess f S' S t := Real.sSup_nonneg' ⟨0, mem_insert .., le_rfl⟩
 
 theorem slopeDeficit_nonneg : 0 ≤ slopeDeficit f S' S t := Real.sSup_nonneg' ⟨0, mem_insert .., le_rfl⟩
@@ -256,14 +252,5 @@ theorem Bundle.Sub.DegGE.exists_slopesLE [E.IsNeutral] (h : S.DegGE (-c)) (ht : 
   have p := slopesGE_harderNarasimhanStep Sub.deg (.top h.1) t
   exact ⟨_, p.1, slopesLE_harderNarasimhanStep _ (.top h.1) _, ⟨p.3, by nlinarith [p.le_deg, h.2, val_mono p.1]⟩,
     by linarith [p.le_deg, h.2, IsNeutral.deg_nonpos p.3]⟩
-
-theorem Bundle.Sub.DegGE.exists_slopes [E.IsNeutral] (h : S.DegGE (-c)) (ht : 0 ≤ t) :
-    ∃ X, SlopesGE Sub.deg ⊥ X (-t) ∧ SlopesLE Sub.deg X ⊤ t ∧ X.DegGE (-c) ∧ t * dist X S ≤ c := by
-  have p := slopesLE_harderNarasimhanStep Sub.deg (.bot h.1) (-t)
-  have q := slopesGE_harderNarasimhanStep Sub.deg (.top p.2) t
-  refine ⟨_, (slopesGE_harderNarasimhanStep _ (.bot h.1) _).trans (q.mono (by linarith)), slopesLE_harderNarasimhanStep _ (.top p.2) _,
-    ⟨q.3, by nlinarith [p.deg_le, q.le_deg, h.2, val_mono p.1, val_mono q.1]⟩, ?_⟩
-  grw [dist_triangle_left _ _ (harderNarasimhanStep Sub.deg ⊥ S (-t)), dist_of_le p.1, dist_of_le q.1]
-  linarith [p.deg_le, q.le_deg, h.2, IsNeutral.deg_nonpos q.3]
 
 end FontaineMazurTheory

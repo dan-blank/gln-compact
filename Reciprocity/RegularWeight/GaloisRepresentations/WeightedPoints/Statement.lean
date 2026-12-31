@@ -48,14 +48,6 @@ def XiBd : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (δ₀ : ℝ), 0 < m �
   (∀ k : Fin (m + 1), ‖((-1) ^ (k : ℕ) * ((b2 k : OE E') : Ql l)) - ζ ^ (k : ℕ) * B.coeff (m - k)‖ ≤ r) →
   ‖(l : Ql l)‖ ^ δ ≤ ‖((xiQ (q := 1) (fun _ => (1 : OE E')) (fun z => t z.2) 0 *
       crossQ (q := 1) Ew (fun _ => (1 : (OE E')ˣ)) (fun z => t z.2) (fun z => b2 z.2) 0 : OE E') : Ql l)‖
-def ConjugateDualExists : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (l m a₀ : ℕ) [Fact l.Prime] (E : Cf l) (R' : Rep m (Ol l))
-  (S : Finset (Pl L)) (g₁ : Fin m × Fin m → G), 0 < m → OkS l S → IsRep (Gal L) R' → (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → Unram L P R') →
-  (∀ g ∈ Gal L, ∀ i j, (AutomorphyLiftingStatement.gen R' g).val i j ∈ OE E) → RepGramDetValuationLe L R' a₀ g₁ →
-  ∃ (R₂ : Rep m (Ol l)) (g₂ : Fin m × Fin m → G), IsRep (Gal L) R₂ ∧ (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → Unram L P R₂) ∧
-    (∀ g ∈ Gal L, ∀ i j, (AutomorphyLiftingStatement.gen R₂ g).val i j ∈ OE E) ∧ RepGramDetValuationLe L R₂ a₀ g₂ ∧
-    ∀ (w : Pl L) (P P' : Ideal Zb) (φ φ' : G), w ∉ S → cP w ≠ w → TameTaylorWilesSystems.Ov w P → IsFrob L P φ → TameTaylorWilesSystems.Ov (cP w) P' →
-      IsFrob L P' φ' → ∀ k : ℕ, ((AutomorphyLiftingStatement.gen R₂ φ⁻¹).val ^ k).trace =
-        (Ideal.absNorm w.asIdeal : Ql l) ^ ((m - 1) * k) * ((AutomorphyLiftingStatement.gen R' φ').val ^ k).trace
 def UnrTr : Prop := ∀ (m : ℕ) (F : Fld) (p : ℕ) [Fact p.Prime] (a₀ K : ℕ) (E' : Cf p) (R' : Rep m (Ol p)) (g₁ : Fin m × Fin m → G)
   (ρ : G → Matrix (Fin m) (Fin m) (Trc E' K)) (h : G), IsHom (Gal F) ρ → RepGramDetValuationLe F R' a₀ g₁ → RepCongruentModPrimePow F (a₀ + 1) ρ R' → h ∈ Gal F →
   (∀ y ∈ Gal F, (ρ (h * y)).trace = (ρ y).trace) → (ρ h).map (truncationReduction₂ E' (Nat.sub_le K a₀)) = 1
@@ -96,8 +88,6 @@ def RootNear : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (E' : Cf p) (A : P
   A.natDegree = m → (∀ i, ‖A.coeff i‖ ≤ 1) →
   (∀ k : Fin m, ‖((NormFunctor.elementarySymmetricValue (fun s => (t s : OE E')) ((k : ℕ) + 1) : OE E') : Ql p) - (-1) ^ ((k : ℕ) + 1) * A.coeff (m - ((k : ℕ) + 1))‖ < 1) →
   ∀ s, ∃ α : Ql p, A.IsRoot α ∧ ‖((t s : OE E') : Ql p) - α‖ < 1
-def WeightedPointsKillIdealReduction : Prop := LGp → LGq → LGb → FaceAnnihilatorSplitPolynomial → PairRes → ResultantBezoutPrimePower → TrEq → TwistedTraceTransfer → CycEx → NewtonPowerSumsCharpolyWithLoss → KillDiv → ProductIdealAnnihilationHalfPrecision → SplitVariableAnnihilation →
-  UBd → XiBd → ConjugateDualExists → UnrTr → TwistedTorsionConditionTransfer → DisjointRootsBezoutOne → RootNear → HeckePullbackFormalProperties → WeightedPointsKillIdeal
 end WeightedShifting
 end
 end
@@ -161,46 +151,6 @@ def TwistedAnnihilation : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (l
   (∃ u' : MvPolynomial (TaylorWilesVariableIndexGL m q S') (OE E), u'.map (integersInclusion E) = u ∧ (∀ v ∈ u'.vars, SpQ (F := L) (S := S') E₀ v) ∧
     HasLiftValuationLe (x.comp (twE m q S' w c)) e₃ u') →
   KillP (SpQ E₀) ((truncationReduction₂ E' h).comp (x.comp (twE m q S' w c))) V
-def HeckeResultantValuationBound {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] (m : ℕ) {S : Finset (Pl F)} {E E' : Cf p} {K : ℕ}
-    (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K) (w : Pl F) (u : (FramedDeformation.Trc E' K)ˣ) (j : ℤ) (a₂ : ℕ) : Prop :=
-  ∃ r : OE E', NormFunctor.mkT E' K r = Polynomial.resultant (UnitarySimilitudeShimura.hpoly m (Ideal.absNorm w.asIdeal) (xv x w true))
-    ((UnitarySimilitudeShimura.hpoly m (Ideal.absNorm w.asIdeal) (xv x (cP w) false)).comp
-      (Polynomial.C ((u ^ ((m : ℤ) + 2 * j) : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K) * Polynomial.X)) m m ∧
-    ‖(p : Ql p)‖ ^ a₂ ≤ ‖(r : Ql p)‖
-def GaloisPointResultantBound : Prop := ∀ (p : ℕ) [Fact p.Prime] (m a₀ : ℕ), 0 < m → ∃ e : ℕ, ∀ (F : Fld) [NumberField F] [IsCMField F]
-  (ι : Ql p ≃+* ℂ) (E₀ : Fld) (E : Cf p) (R' R₂ : Rep m (Ol p)) (g₁ g₂ : Fin m × Fin m → G) (χ : G →* ℤ_[p]ˣ) (c : ℕ) (j₀ : ℤ),
-  UnitarySimilitudeShimura.Base F E₀ → IsLargePrimeExponent F p c 2 → FiniteDimensional ℚ_[p] E → IsCyc F χ → IsRep (Gal F) R' → IsRep (Gal F) R₂ →
-  (∀ g ∈ Gal F, ∀ i i', (AutomorphyLiftingStatement.gen R' g).val i i' ∈ OE E ∧ (AutomorphyLiftingStatement.gen R₂ g).val i i' ∈ OE E) → RepGramDetValuationLe F R' a₀ g₁ → RepGramDetValuationLe F R₂ a₀ g₂ →
-  ∀ M K' a₂ : ℕ, e + a₀ + 1 ≤ M → ∃ K₀ : ℕ, ∀ (K : ℕ) (hK : K' ≤ K), K₀ ≤ K → ∀ (S : Finset (Pl F)) (E' : Cf p) (hE : E ≤ E')
-    (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K) (J : ℤ → Type) (_ : ∀ j, Fintype (J j))
-    (Xf : ∀ j, J j → GPt p ι E₀ (2 * m) S), OkS p S → IsIntegersAlgebraMap hE x → (∀ j i, UnrOff S (Xf j i).r) →
-    (∀ j, j₀ ≤ j → j ≤ j₀ + 2 * m + 1 → KillP (SpV E₀) x ((galoisPointVanishingIdeal p ι (Xf j)).map (siegelSatake p m S j))) →
-    HeckeValuesNearTrace E₀ c M x true R' → HeckeValuesNearTrace E₀ c M x false R₂ →
-    (∀ j, j₀ ≤ j → j ≤ j₀ + 2 * m + 1 → ∃ (w : Pl F) (u : (FramedDeformation.Trc E' K)ˣ), w ∈ ComparisonPlaces₃ p c E₀ S ∧
-      (∀ k : ℕ, 0 < k → k ≤ m → ¬ p ^ (c + m + 1) ∣ Ideal.absNorm w.asIdeal ^ (2 * k) - 1) ∧
-      (u : FramedDeformation.Trc E' K) = (Ideal.absNorm w.asIdeal : ℕ) ∧ HeckeResultantValuationBound m x w u j a₂) →
-    ∃ (ρ ρ₂ : G → Matrix (Fin m) (Fin m) (FramedDeformation.Trc E' K')) (κ : G → (FramedDeformation.Trc E' K')ˣ), Trip F χ ρ ρ₂ κ ∧
-      (∀ j, TrId E₀ S (fun w => truncationReduction₂ E' hK (xv x w true 1)) (fun w => truncationReduction₂ E' hK (xv x (cP w) false 1)) ρ ρ₂ κ j) ∧
-      (∀ (w : Pl F) (P : Ideal Zb), w ∉ S → TameTaylorWilesSystems.Ov w P → ∀ g ∈ Ine P ⊓ Gal F, ρ g = 1 ∧ ρ₂ g = 1) ∧
-      RepCongruentModPrimePow F (M - e) ρ R' ∧ RepCongruentModPrimePow F (M - e) ρ₂ R₂ ∧
-      (∀ w ∈ ComparisonPlaces₃ p c E₀ S, ∀ (P : Ideal Zb) (φ : G), TameTaylorWilesSystems.Ov w P → IsFrob F P φ →
-        ((ρ φ⁻¹).trace = truncationReduction₂ E' hK (xv x w true 1) ∧ (ρ₂ φ⁻¹).trace = truncationReduction₂ E' hK (xv x (cP w) false 1)) ∧
-        ((∀ k : ℕ, 0 < k → k ≤ m → ¬ p ^ (c + m + 1) ∣ Ideal.absNorm w.asIdeal ^ (2 * k) - 1) →
-          (ρ φ⁻¹).charpoly = (UnitarySimilitudeShimura.hpoly m (Ideal.absNorm w.asIdeal) (xv x w true)).map (truncationReduction₂ E' hK) ∧
-          (ρ₂ φ⁻¹).charpoly = (UnitarySimilitudeShimura.hpoly m (Ideal.absNorm w.asIdeal) (xv x (cP w) false)).map (truncationReduction₂ E' hK))) ∧
-      ∀ j, j₀ ≤ j → j ≤ j₀ + 2 * m + 1 → TwistedPairSpanContainsPrimePow F (a₀ + a₂) ρ ρ₂ κ j
-def TorsionBoxOfKilledFamily : Prop := ∀ (m : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (C : FramedDeformation.LocalRepCondition p (2 * m)) (Bx : ∀ n, Fld → Ideal Zb → Rep n (Ol p) → Prop) (χ : G →* ℤ_[p]ˣ) (χ' : G → (Ol p)ˣ) (a : ℕ)
-  (S : Finset (Pl F)) (K : ℕ) (E E' : Cf p) (hE : E ≤ E') (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K) (J : Type) [Fintype J]
-  (Y : J → GPt p ι E₀ (2 * m) S) (j : ℤ) (ρ ρ₂ : G → Matrix (Fin m) (Fin m) (FramedDeformation.Trc E' K)) (κ : G → (FramedDeformation.Trc E' K)ˣ) (P : Ideal Zb),
-  0 < m → UnitarySimilitudeShimura.Base F E₀ → FiniteDimensional ℚ_[p] E → IsCyc F χ → (∀ g, ((χ' g : Ol p) : Ql p) = sQ χ g) → OkS p S → IsIntegersAlgebraMap hE x →
-  (∀ i, C F P (Y i).r) → KillP (SpV E₀) x ((galoisPointVanishingIdeal p ι Y).map (siegelSatake p m S j)) → Trip F χ ρ ρ₂ κ →
-  TrId E₀ S (fun w => xv x w true 1) (fun w => xv x (cP w) false 1) ρ ρ₂ κ j → TwistedPairSpanContainsPrimePow F a ρ ρ₂ κ j →
-  (∀ r : Rep (2 * m) (Ol p), C F P r → IsRep (AutomorphyLiftingStatement.loc F P) r) →
-  (∀ r : Rep (2 * m) (Ol p), C F P r → ∀ σ : Rep (2 * m) (Ol p), IsRep (AutomorphyLiftingStatement.loc F P) σ →
-    (∀ g ∈ AutomorphyLiftingStatement.loc F P, (AutomorphyLiftingStatement.gen σ g).val = (((χ' g ^ (-((m : ℤ) + j)) : (Ol p)ˣ) : Ol p) : Ql p) • (AutomorphyLiftingStatement.gen r g).val) →
-    Bx (2 * m) F P σ) →
-  torsionBoxOf m Bx F P E' (K - a) (fun g => (ρ g).map (truncationReduction₂ E' (Nat.sub_le K a)))
 end WeightedShifting
 end
 end
@@ -830,9 +780,6 @@ variable {l : ℕ} [Fact l.Prime] (E' : Cf l)
 
 theorem truncationReduction_apply_mk₃ {K K' : ℕ} (h : K' ≤ K) (o : OE E') : truncationReduction₂ E' h (mkT E' K o) = mkT E' K' o := rfl
 
-theorem truncationReduction_comp_mk {K K' : ℕ} (h : K' ≤ K) : (truncationReduction₂ E' h).comp (mkT E' K) = mkT E' K' :=
-  RingHom.ext fun o => truncationReduction_apply_mk₃ E' h o
-
 theorem truncationReduction_truncationReduction₅ {K K' K'' : ℕ} (h₁ : K' ≤ K) (h₂ : K'' ≤ K') (z : Trc E' K) :
     truncationReduction₂ E' h₂ (truncationReduction₂ E' h₁ z) = truncationReduction₂ E' (h₂.trans h₁) z := by
   obtain ⟨o, rfl⟩ := Ideal.Quotient.mk_surjective z
@@ -842,34 +789,7 @@ theorem truncationReduction_comp_truncationReduction {K K' K'' : ℕ} (h₁ : K'
     (truncationReduction₂ E' h₂).comp (truncationReduction₂ E' h₁) = truncationReduction₂ E' (h₂.trans h₁) :=
   RingHom.ext fun z => truncationReduction_truncationReduction₅ E' h₁ h₂ z
 
-theorem truncationReduction_self {K : ℕ} (z : Trc E' K) : truncationReduction₂ E' (le_refl K) z = z := by
-  obtain ⟨o, rfl⟩ := Ideal.Quotient.mk_surjective z
-  rfl
-
 end red
-section xvk
-variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] {m K K' : ℕ} {S : Finset (Pl F)} {E E' : Cf p}
-
-theorem xv_rdK_comp_apply (h : K' ≤ K) (y : MvPolynomial (IxG m S) (OE E) →+* Trc E' K) (w : Pl F) (b : Bool) (i : ℕ) :
-    xv ((truncationReduction₂ E' h).comp y) w b i = truncationReduction₂ E' h (xv y w b i) := by
-  unfold xv
-  split_ifs <;> simp
-
-theorem killsIdeal_truncationReduction_comp {ι : Type} (P : ι → Prop) (h : K' ≤ K) (y : MvPolynomial ι (OE E) →+* Trc E' K)
-    (I : Ideal (MvPolynomial ι (Ol p))) (hk : KillP P y I) : KillP P ((truncationReduction₂ E' h).comp y) I := by
-  intro t hv hI
-  simp [hk t hv hI]
-
-theorem integersInclusion_injective₂ (E : Cf p) : Function.Injective (integersInclusion E) := by
-  intro a b hab
-  have : ((integersInclusion E a : Ol p) : Ql p) = ((integersInclusion E b : Ol p) : Ql p) := by rw [hab]
-  exact Subtype.ext this
-
-theorem map_integersInclusion_injective {ι : Type} (E : Cf p) :
-    Function.Injective (MvPolynomial.map (σ := ι) (integersInclusion E)) :=
-  MvPolynomial.map_injective _ (integersInclusion_injective₂ E)
-
-end xvk
 section spl
 variable {L : Fld} [NumberField L] [IsCMField L]
 

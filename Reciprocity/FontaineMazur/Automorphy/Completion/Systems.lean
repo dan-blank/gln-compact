@@ -76,9 +76,6 @@ theorem away_eventuallyEq {N : ℕ} (hN : N ≠ 0) (Z : System F) : away N Z =�
 theorem fieldSums_congr (h : ∀ v, v.residueChar = p → Z v = Z' v) : fieldSums Z p = fieldSums Z' p :=
   funext fun _ => Finset.sum_congr rfl fun v hv => by rw [h v (mem_primesAbove_singleton.1 hv)]
 
-theorem fieldSums_eq_zero (h : ∀ v, v.residueChar = p → Z v = 0) (j : ℕ) : fieldSums Z p j = 0 :=
-  Finset.sum_eq_zero fun v hv => by simp [h v (mem_primesAbove_singleton.1 hv), powerSum]
-
 omit [NumberField F] in
 theorem powerSum_product (f : ℕ) (v) (j : ℕ) : powerSum f (product Z Z' v) j = powerSum f (Z v) j * powerSum f (Z' v) j := by
   unfold powerSum; split_ifs

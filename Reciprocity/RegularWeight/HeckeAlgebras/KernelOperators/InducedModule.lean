@@ -79,8 +79,6 @@ def endRestrictScalarsRingHom : Module.End B a.X →+* Module.End O (restrictSca
   map_mul' _ _ := LinearMap.ext fun _ => rfl
   map_zero' := LinearMap.ext fun _ => rfl
   map_add' _ _ := LinearMap.ext fun _ => rfl
-theorem endRestrictScalarsRingHom_inj {φ ψ : Module.End B a.X} (h : endRestrictScalarsRingHom P f a φ = endRestrictScalarsRingHom P f a ψ) : φ = ψ :=
-  LinearMap.ext fun v => LinearMap.congr_fun h v
 def kernelRestrictScalars (K : 𝒢 →₀ Module.End B a.X) : 𝒢 →₀ Module.End O (restrictScalarsModule₃ f a).X := K.mapRange (endRestrictScalarsRingHom P f a) (map_zero _)
 theorem cosetSum_kernelRestrictScalars (K : 𝒢 →₀ Module.End B a.X) (c : 𝒢 ⧸ P.K) : cosetKernelSum P (restrictScalarsModule₃ f a) (kernelRestrictScalars P f a K) c = endRestrictScalarsRingHom P f a (cosetKernelSum P a K c) := by
   unfold cosetKernelSum kernelRestrictScalars

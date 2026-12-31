@@ -23,8 +23,6 @@ variable {R : ℕ → Type} [∀ n, CommRing (R n)] {U : Ultrafilter ℕ}
 theorem neg_mid (hC : T.Calc) {θ b : ∀ n, R n} {T₁ T₂ T₃ : ComplexTower₂ R} (h : HasStrictShortExact U T₁ T₂ T₃) (b₁ : T₁.Bdd U)
     (b₃ : T₃.Bdd U) (n₁ : ConeCohomologyPowerTorsion U θ b T₁) (n₃ : ConeCohomologyPowerTorsion U θ b T₃) : ConeCohomologyPowerTorsion U θ b T₂ :=
   (((hC R U θ b).1 T₁ T₂ T₃ h).2.2.2.2 b₁ b₃).2.2.1 n₁ n₃
-theorem bdd_mid (hC : T.Calc) {T₁ T₂ T₃ : ComplexTower₂ R} (h : HasStrictShortExact U T₁ T₂ T₃) (b₁ : T₁.Bdd U) (b₃ : T₃.Bdd U) : T₂.Bdd U :=
-  ((hC R U 0 0).1 T₁ T₂ T₃ h).1 b₁ b₃
 theorem rel_of_neg₁ (hC : T.Calc) {θ b : ∀ n, R n} {T₁ T₂ T₃ : ComplexTower₂ R} (h : HasStrictShortExact U T₁ T₂ T₃) (b₁ : T₁.Bdd U)
     (b₃ : T₃.Bdd U) (n₁ : ConeCohomologyPowerTorsion U θ b T₁) : ConeIsogenousShift U θ b T₂ T₃ 0 :=
   (((hC R U θ b).1 T₁ T₂ T₃ h).2.2.2.2 b₁ b₃).1 n₁
@@ -2212,8 +2210,6 @@ def Grp : Prop := ForallLocalData fun p _ O E _ _ _ _ _ _ _ ϖ L => Classicality
 def Sub : Prop := ForallLocalData fun p _ O E _ _ _ _ _ _ _ ϖ L => ∀ (N : ℕ) (T : Set L.V), ∃ s : L.MonomialExponent N → L.MonomialExponent N →₀ O,
   (∀ j l, s j l ≠ 0 → LocalDataAtPrime.deg l = LocalDataAtPrime.deg j) ∧ (∀ j m, ((s j).sum fun l c => c * s l m) = if j = m then 1 else 0) ∧
   ∀ j (y : L.Var N → O), ((s j).sum fun l c => c * l.prod fun x k => y x ^ k) = j.prod fun x k => dualUnitriangularPoint T y x ^ k
-def DecompositionDuality : Prop := ForallLocalData fun p _ O E _ _ _ _ _ _ _ ϖ L => ∀ (N : ℕ) (T : Set L.V) (θ : L.G N ≃* L.G N) δ y y' u, IsOut T θ →
-  LocalDataAtPrime.Dec δ y y' u → LocalDataAtPrime.Dec (θ δ) (dualUnitriangularPoint T y) (dualUnitriangularPoint T y') (dualUnits T u)
 def DecompositionUniqueness₃ : Prop := ForallLocalData fun p _ O E _ _ _ _ _ _ _ ϖ L => ∀ (N : ℕ) (δ : L.G N) y y₁ y₂ u₁ u₂, LocalDataAtPrime.Dec δ y y₁ u₁ → LocalDataAtPrime.Dec δ y y₂ u₂ →
   y₁ = y₂ ∧ u₁ = u₂
 def Conj : Prop := ForallLocalData fun p _ O E _ _ _ _ _ _ _ ϖ L => Classicality.T.PtsId → ∀ (N : ℕ) (T : Set L.V) (θ : L.G N ≃* L.G N)

@@ -74,29 +74,6 @@ theorem sqPts (P : T[X]) (h0 : P.coeff 0 = 0) (a : M) :
   · intro h
     exact ⟨AdjoinRoot.liftAlgHom P (Algebra.ofId T (TrivSqZeroExt T M)) (TrivSqZeroExt.inr a) (by rwa [aeval_def] at h),
       AdjoinRoot.liftAlgHom_root _ _ _ _⟩
-theorem dvd_of_ker (x y : T)
-    (e : LinearMap.ker (x • LinearMap.id : (T ⧸ Ideal.span {x}) →ₗ[T] (T ⧸ Ideal.span {x})) ≃ₗ[T]
-      LinearMap.ker (y • LinearMap.id : (T ⧸ Ideal.span {x}) →ₗ[T] (T ⧸ Ideal.span {x}))) : x ∣ y := by
-  have h1 : (Ideal.Quotient.mk (Ideal.span {x}) 1) ∈
-      LinearMap.ker (x • LinearMap.id : (T ⧸ Ideal.span {x}) →ₗ[T] (T ⧸ Ideal.span {x})) := by
-    rw [LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_apply, Algebra.smul_def, map_one, mul_one]
-    exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self x)
-  set u : LinearMap.ker (x • LinearMap.id : (T ⧸ Ideal.span {x}) →ₗ[T] (T ⧸ Ideal.span {x})) := ⟨_, h1⟩
-  have hy : y • e u = 0 := Subtype.ext (by
-    have := (e u).2
-    rw [LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_apply] at this
-    exact this)
-  rw [← map_smul, map_eq_zero_iff _ e.injective] at hy
-  have := congrArg Subtype.val hy
-  simp only [SetLike.val_smul, Submodule.coe_zero, u, Algebra.smul_def, map_one, mul_one] at this
-  exact Ideal.mem_span_singleton.1 (Ideal.Quotient.eq_zero_iff_mem.1 this)
-
-theorem assoc_of_ker [IsDomain T] (x y : T)
-    (h : ∀ J : Ideal T, (J = Ideal.span {x} ∨ J = Ideal.span {y}) →
-      Nonempty (LinearMap.ker (x • LinearMap.id : (T ⧸ J) →ₗ[T] (T ⧸ J)) ≃ₗ[T]
-        LinearMap.ker (y • LinearMap.id : (T ⧸ J) →ₗ[T] (T ⧸ J)))) : Associated x y :=
-  associated_of_dvd_dvd (dvd_of_ker x y (h _ (Or.inl rfl)).some)
-    (dvd_of_ker y x (h _ (Or.inr rfl)).some.symm)
 end AssociatedOfTorsionEquiv
 end UnitaryVanishing
 end
@@ -608,9 +585,6 @@ theorem inj_N (d : Matrix (Fin r) (Fin r) κ) (ρ : Fin r → κ) (hd : ∀ z, d
   refine (Module.forall_dual_apply_eq_zero_iff κ (x i)).1 fun φ => ?_
   have := hd (fun i => φ (x i)) (by rw [← dual_mulVecModule, h1]; funext k; simp) (by rw [← dual_covectorApply, h2]; simp)
   exact congrFun this i
-theorem inj_N' (d : Matrix (Fin r) (Fin r) κ) (hd : ∀ z, d *ᵥ z = 0 → z = 0) (x : Fin r → N) (h1 : mvN d x = 0) :
-    x = 0 :=
-  inj_N d 0 (fun z h _ => hd z h) x h1 (by simp [covectorApply])
 theorem exists_cov (d : Matrix (Fin r) (Fin r) κ) (hk : Module.finrank κ (LinearMap.ker d.mulVecLin) ≤ 1) :
     ∃ ρ : Fin r → κ, ∀ z, d *ᵥ z = 0 → ρ ⬝ᵥ z = 0 → z = 0 := by
   obtain ⟨v, hv⟩ := finrank_le_one_iff.1 hk
@@ -649,25 +623,6 @@ theorem chain_eq_mulVecModule_partialProduct (d : ℕ → Matrix (Fin r) (Fin r)
   induction a with
   | zero => simp [pd, mulVecModule_one]
   | succ a ih => rw [hs a (by omega), ih (by omega), mulVecModule_mul]; rfl
-theorem cycle (d : ℕ → Matrix (Fin r) (Fin r) κ) (ρ : ℕ → Fin r → κ) (μ : Matrix (Fin r) (Fin r) κ)
-    (x : ℕ → Fin r → N) (h : ℕ) (hs : ∀ a < h, x (a + 1) = mvN (d a) (x a))
-    (hρ : ∀ a < h, ∀ z, d a *ᵥ z = 0 → ρ a ⬝ᵥ z = 0 → z = 0) (hv : ∀ a < h, covectorApply (ρ a) (x a) = 0)
-    (hμ : ∀ z, μ *ᵥ z = 0 → z = 0) (hc : x 0 = mvN μ (x h)) (hz : μ * pd d h = 0) : ∀ a ≤ h, x a = 0 := by
-  have h0 : x 0 = 0 := by
-    rw [hc, chain_eq_mulVecModule_partialProduct d x h hs h le_rfl, mulVecModule_mul, hz, mulVecModule_zero]
-  have push : ∀ a ≤ h, ∀ b, a + b ≤ h → x (a + b) = 0 → x a = 0 := by
-    intro a ha b
-    induction b with
-    | zero => simp
-    | succ b ih =>
-      intro hb hx
-      refine ih (by omega) ?_
-      refine inj_N (d (a + b)) (ρ (a + b)) (hρ _ (by omega)) _ ?_ (hv _ (by omega))
-      rw [← hs _ (by omega)]; simpa [Nat.add_assoc] using hx
-  intro a ha
-  refine push a ha (h - a) (by omega) ?_
-  rw [show a + (h - a) = h by omega]
-  exact inj_N' μ hμ _ (by rw [← hc, h0])
 end CyclicChainProduct
 end UnitaryVanishing
 end
@@ -741,50 +696,6 @@ theorem covectorApply_eq_dotProduct (ρ : Fin r → κ) (z : Fin r → κ) : cov
 def cvL (ρ : Fin r → κ) : (Fin r → N) →ₗ[κ] N := ∑ i, ρ i • LinearMap.proj i
 theorem cvL_eq_covectorApply (ρ : Fin r → κ) (x : Fin r → N) : cvL ρ x = covectorApply ρ x := by
   simp [cvL, covectorApply]
-theorem par_alg (h : ℕ) (G : ℕ → Type) [∀ b, AddCommGroup (G b)] (φ : ∀ b, G b →+ G ((b + 1) % h))
-    (ξ : ∀ b, G b →+ (Fin r → N)) (d : ℕ → Matrix (Fin r) (Fin r) κ)
-    (hs : ∀ b < h, ∀ y, ξ ((b + 1) % h) (φ b y) = mvN (d b) (ξ b y)) (hz : ∀ b < h, cyclicMatrixProduct d h b h = 0)
-    (hk : ∀ b < h, Module.finrank κ (LinearMap.ker (d b).mulVecLin) ≤ 1) (K : Finset ℕ)
-    (hK : ∀ b < h, b ∉ K → ∀ z, d b *ᵥ z = 0 → z = 0) (hKc : K.card ≤ r) (gen : ∀ b, Finset (G b))
-    (hg : ∀ b ∈ K, (gen b).card ≤ r) (hsp : ∀ b ∈ K, b < h → ∀ y, ξ b y ∈ Submodule.span κ (ξ b '' (gen b : Set (G b)))) :
-    ∃ s : Finset N, s.card ≤ r * r ∧ ∀ l : N →ₗ[κ] κ, (∀ m ∈ s, l m = 0) → ∀ b < h, ∀ y i, l (ξ b y i) = 0 := by
-  classical
-  have hc : ∀ b, ∃ ρ : Fin r → κ, b ∈ K → b < h → ∀ z, d b *ᵥ z = 0 → ρ ⬝ᵥ z = 0 → z = 0 := by
-    intro b
-    by_cases hb : b < h
-    · obtain ⟨ρ, hρ⟩ := exists_cov (d b) (hk b hb)
-      exact ⟨ρ, fun _ _ => hρ⟩
-    · exact ⟨0, fun _ hb' => absurd hb' hb⟩
-  choose ρ₀ hρ₀ using hc
-  let ρ : ℕ → Fin r → κ := fun b => if b ∈ K then ρ₀ b else 0
-  let s : Finset N := K.biUnion fun b => (gen b).image fun y => covectorApply (ρ b) (ξ b y)
-  refine ⟨s, ?_, fun l hl b hb y i => ?_⟩
-  · calc s.card ≤ ∑ b ∈ K, ((gen b).image fun y => covectorApply (ρ b) (ξ b y)).card := Finset.card_biUnion_le
-      _ ≤ ∑ _b ∈ K, r := Finset.sum_le_sum fun b hb => Finset.card_image_le.trans (hg b hb)
-      _ = K.card * r := by rw [Finset.sum_const, smul_eq_mul]
-      _ ≤ r * r := Nat.mul_le_mul_right r hKc
-  let ξ' : ∀ b, G b →+ (Fin r → κ) := fun b => (l.toAddMonoidHom.compLeft (Fin r)).comp (ξ b)
-  have hξ' : ∀ b y, ξ' b y = fun i => l (ξ b y i) := fun b y => rfl
-  have key := cyc_zero h G φ ξ' d ρ
-    (fun b hb y => by rw [hξ', hξ', hs b hb, mulVecModule_eq_mulVec]; exact dual_mulVecModule l (d b) _)
-    (fun b hb z hz1 hz2 => by
-      by_cases hK' : b ∈ K
-      · exact hρ₀ b hK' hb z hz1 (by simpa [ρ, hK'] using hz2)
-      · exact hK b hb hK' z hz1)
-    (fun b hb y => by
-      rw [covectorApply_eq_dotProduct, hξ', ← dual_covectorApply]
-      by_cases hK' : b ∈ K
-      · have hmem := hsp b hK' hb y
-        have h2 : cvL (N := N) (ρ b) (ξ b y) ∈ Submodule.span κ (cvL (ρ b) '' (ξ b '' (gen b : Set (G b)))) := by
-          rw [← Submodule.map_span]; exact Submodule.mem_map_of_mem hmem
-        rw [← cvL_eq_covectorApply]
-        refine (Submodule.span_le (p := LinearMap.ker l)).2 ?_ h2
-        rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-        rw [SetLike.mem_coe, LinearMap.mem_ker, cvL_eq_covectorApply]
-        exact hl _ (Finset.mem_biUnion.2 ⟨b, hK', Finset.mem_image.2 ⟨z, hz, rfl⟩⟩)
-      · simp [ρ, hK', covectorApply])
-    hz b hb y
-  exact congrFun key i
 end CyclicProductLinearAlgebra
 end UnitaryVanishing
 end

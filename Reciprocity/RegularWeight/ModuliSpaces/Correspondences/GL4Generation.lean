@@ -19,8 +19,6 @@ def diagonalUnitsHom₂ (v : AutomorphyLiftingStatement.Pl E) : (Fin (2 * Rank.r
   map_mul' a b := Units.ext (by simp [diagonal_mul_diagonal])
 
 theorem diagonalUnit_val₃ (t : Fin (2 * Rank.r) → (DefiniteUnitaryGroup.Ew E v)ˣ) : (diagonalUnitsHom₂ v t).val = diagonal fun i => (t i).val := rfl
-theorem diagonalUnit_inv_val (t : Fin (2 * Rank.r) → (DefiniteUnitaryGroup.Ew E v)ˣ) : ((diagonalUnitsHom₂ v t)⁻¹).val = diagonal fun i => ((t i)⁻¹).val := rfl
-
 theorem integralMatrix_diagonal₂ (d : Fin (2 * Rank.r) → DefiniteUnitaryGroup.Ew E v) (h : ∀ i, Valued.v (d i) ≤ 1) : UnitarySimilitudeShimura.IsIntegralLocalMatrix₂ (diagonal d) := fun i j => by
   by_cases e : i = j
   · subst e; simpa using h i
@@ -272,63 +270,11 @@ theorem v_det_inv {j : ℕ} (hj : j ≤ 2 * Rank.r) {δ : GLw w (2 * Rank.r)} (h
   rw [v_det_T hj h] at h1
   rw [eq_inv_of_mul_eq_one_right h1, WithZero.exp_neg, inv_inv]
 
-theorem mem_lattice_iff_smul_mem {η : GLw w (2 * Rank.r)} (y : Fin (2 * Rank.r) → Ew E w) :
-    y ∈ lat w (2 * Rank.r) η ↔ (pw w).val • y ∈ lat w (2 * Rank.r) (zs w (2 * Rank.r) * η) := by
-  have hf : ((zs w (2 * Rank.r)).val *ᵥ ·) = ((pw w).val • · : (Fin (2 * Rank.r) → Ew E w) → _) := by
-    funext z
-    rw [scalarUniformizer_val₂, Matrix.smul_mulVec, Matrix.one_mulVec]
-  rw [UnitarySimilitudeShimura.CC.lat_mul, hf]
-  exact (Function.Injective.mem_set_image (smul_right_injective _ (pw w).ne_zero)).symm
-
 theorem flat_one {U : Submodule (Ew E w) (Fin (2 * Rank.r) → Ew E w)} {δ : GLw w (2 * Rank.r)} :
     IwahoriModel.IsFLat U 1 δ ↔ lat w (2 * Rank.r) δ = Lam (ReducedSubspace₂ U) := by
   unfold IwahoriModel.IsFLat
   rw [lat_K (one_mem _), Set.ext_iff]
   simp only [mem_preimageLattice_reduction_iff]
-
-theorem flat_inv {U : Submodule (Ew E w) (Fin (2 * Rank.r) → Ew E w)} {η : GLw w (2 * Rank.r)}
-    {P : Submodule (kw w) (Fin (2 * Rank.r) → kw w)} (hl : lat w (2 * Rank.r) (zs w (2 * Rank.r) * η) = Lam P)
-    (hR : Module.finrank (kw w) (ReducedSubspace₂ U) = Rank.r) (hP : Module.finrank (kw w) P = Rank.r) :
-    IwahoriModel.IsFLat U η 1 ↔ IsCompl (ReducedSubspace₂ U) P := by
-  unfold IwahoriModel.IsFLat
-  rw [lat_K (one_mem _)]
-  exact key (M := lat w (2 * Rank.r) η) (fun y => by rw [mem_lattice_iff_smul_mem, hl]) hR hP
-
-theorem count {U : Submodule (Ew E w) (Fin (2 * Rank.r) → Ew E w)} (hR : Module.finrank (kw w) (ReducedSubspace₂ U) = Rank.r) :
-    Nat.card {η : GLw w (2 * Rank.r) ⧸ KOs w (2 * Rank.r) // η.out⁻¹ ∈ HeckeDoubleCoset₂ w (2 * Rank.r) Rank.r ∧ IwahoriModel.IsFLat U η.out 1} =
-      Nat.card {P : Submodule (kw w) (Fin (2 * Rank.r) → kw w) // IsCompl (ReducedSubspace₂ U) P} := by
-  have hrr : 2 * Rank.r - Rank.r = Rank.r := by omega
-  have hS : ∀ η : {η : GLw w (2 * Rank.r) ⧸ KOs w (2 * Rank.r) // η.out⁻¹ ∈ HeckeDoubleCoset₂ w (2 * Rank.r) Rank.r ∧ IwahoriModel.IsFLat U η.out 1},
-      ∃ P : {P : Submodule (kw w) (Fin (2 * Rank.r) → kw w) // IsCompl (ReducedSubspace₂ U) P},
-        lat w (2 * Rank.r) (zs w (2 * Rank.r) * η.1.out) = Lam P.1 := fun η => by
-    have h : zs w (2 * Rank.r) * η.1.out ∈ HeckeDoubleCoset₂ w (2 * Rank.r) Rank.r := by
-      have h' := (inv_T (j := Rank.r) (show Rank.r ≤ 2 * Rank.r by omega) _).1 η.2.1
-      rwa [hrr] at h'
-    obtain ⟨S, hSf, hSl⟩ := exists_subspace_lat_eq_of_mem_Tset (j := Rank.r) (n := 2 * Rank.r) (by omega) h
-    exact ⟨⟨S, (flat_inv hSl hR (hSf.trans hrr)).1 η.2.2⟩, hSl⟩
-  choose f hf using hS
-  refine Nat.card_congr (Equiv.ofBijective f ⟨fun η η' e => ?_, fun P => ?_⟩)
-  · have h0 := lat_inj (((hf η).trans (by rw [e])).trans (hf η').symm)
-    have h1 : (η'.1.out)⁻¹ * η.1.out ∈ KOs w (2 * Rank.r) := by
-      have : (zs w (2 * Rank.r) * η'.1.out)⁻¹ * (zs w (2 * Rank.r) * η.1.out) = (η'.1.out)⁻¹ * η.1.out := by group
-      rwa [this] at h0
-    apply Subtype.ext
-    rw [← QuotientGroup.out_eq' η.1, ← QuotientGroup.out_eq' η'.1]
-    exact (QuotientGroup.eq.2 h1).symm
-  · obtain ⟨P, hP⟩ := P
-    have hPf : Module.finrank (kw w) P = Rank.r := by
-      have := Submodule.finrank_add_eq_of_isCompl hP
-      rw [Module.finrank_fin_fun, hR] at this
-      omega
-    obtain ⟨δ, hδ, hl⟩ := exists_mem_Tset_lat_eq_Lam (j := Rank.r) (n := 2 * Rank.r) (by omega) P (hPf.trans hrr.symm)
-    obtain ⟨k, hk⟩ := QuotientGroup.mk_out_eq_mul (KOs w (2 * Rank.r)) ((zs w (2 * Rank.r))⁻¹ * δ)
-    have h1 : zs w (2 * Rank.r) * ((((zs w (2 * Rank.r))⁻¹ * δ : GLw w (2 * Rank.r)) : GLw w (2 * Rank.r) ⧸ KOs w (2 * Rank.r))).out = δ * k := by
-      rw [hk]; group
-    have hlat : lat w (2 * Rank.r) (zs w (2 * Rank.r) * ((((zs w (2 * Rank.r))⁻¹ * δ : GLw w (2 * Rank.r)) : GLw w (2 * Rank.r) ⧸ KOs w (2 * Rank.r))).out) = Lam P := by
-      rw [h1, lat_mul_K _ k.2, hl]
-    have hT := (inv_T (j := Rank.r) (show Rank.r ≤ 2 * Rank.r by omega) _).2 (by rw [hrr]; exact h1 ▸ LocalHeckeLift.mul_mem_Tset_right k.2 hδ)
-    refine ⟨⟨_, hT, (flat_inv hlat hR hPf).2 hP⟩, Subtype.ext (Lam_inj ?_)⟩
-    exact (hf _).symm.trans hlat
 
 end LatticeReductionBounds
 end IwahoriModel.AdelicLattices
@@ -423,13 +369,6 @@ theorem valuation_dotProduct_le_one {x y : Fin n → Ew E w} (hx : ∀ i, Valued
   Valuation.map_sum_le _ fun i _ => by
     rw [map_mul]; exact mul_le_one' (hx i) (hy i)
 
-theorem lt_one_le {x : WithZero (Multiplicative ℤ)} (h : x < 1) : x ≤ WithZero.exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | h0
-  · exact zero_le
-  · rw [← WithZero.exp_log h0] at h ⊢
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at h
-    rw [WithZero.exp_le_exp]; omega
-
 variable {u : Pl E}
 open _root_.IwahoriModel (VLf LocalGL₃ perp)
 
@@ -513,163 +452,6 @@ section
 set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-open scoped Classical
-open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup
-noncomputable section
-namespace IwahoriModel.AdelicLattices
-namespace AdaptedLatticeKernels
-open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC
-variable {E : Type} [Field E] [NumberField E] {w : Pl E} {n : ℕ}
-
-theorem integralMatrix_adjugate {M : Matrix (Fin n) (Fin n) (Ew E w)} (hM : IsIntegralLocalMatrix₂ M) : IsIntegralLocalMatrix₂ M.adjugate := by
-  have e : M.adjugate = (integralLiftMatrix M).adjugate.map (co w) := by
-    conv_lhs => rw [← co_integralLiftMatrix hM]
-    exact (RingHom.map_adjugate (co w) (integralLiftMatrix M)).symm
-  rw [e]; exact fun i j => int_co _
-
-theorem K_of_sub {γ δ : GLw w n} (h : lat w n δ ⊆ lat w n γ) (hd : Valued.v δ.val.det = Valued.v γ.val.det) :
-    γ⁻¹ * δ ∈ KOs w n := by
-  have hI : IsIntegralLocalMatrix₂ (γ⁻¹ * δ).val := fun i j => by
-    have h1 : δ.val *ᵥ Pi.single j 1 ∈ lat w n δ := ⟨Pi.single j 1, fun k => by
-      by_cases hk : k = j
-      · subst hk; simp
-      · simp [hk], rfl⟩
-    obtain ⟨y, hy, hy'⟩ := h h1
-    have h2 : (γ⁻¹ * δ).val *ᵥ Pi.single j 1 = y := by
-      rw [Units.val_mul, ← Matrix.mulVec_mulVec, hy', Matrix.mulVec_mulVec, Units.inv_mul, Matrix.one_mulVec]
-    have h3 := congrFun h2 i
-    rw [Matrix.mulVec_single_one] at h3
-    have h4 : (γ⁻¹ * δ).val i j = y i := by rw [← h3]; rfl
-    rw [h4]; exact hy i
-  have hγ0 : Valued.v γ.val.det ≠ 0 := by
-    rw [Valuation.ne_zero_iff]; exact (γ.isUnit.map Matrix.detMonoidHom).ne_zero
-  have hdet : Valued.v (γ⁻¹ * δ).val.det = 1 := by
-    have e : γ.val.det * (γ⁻¹ * δ).val.det = δ.val.det := by
-      rw [← Matrix.det_mul, ← Units.val_mul, mul_inv_cancel_left]
-    have e2 := congrArg Valued.v e
-    rw [map_mul, hd] at e2
-    exact mul_left_cancel₀ hγ0 (e2.trans (mul_one _).symm)
-  refine mem_integralGL_iff.2 ⟨hI, fun i j => ?_⟩
-  rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul, map_mul,
-    map_inv₀, hdet, inv_one, one_mul]
-  exact integralMatrix_adjugate hI i j
-
-variable {u : Pl E}
-open _root_.IwahoriModel (VLf LocalGL₃ IsFLat)
-
-theorem lat_one (y : VLf u) : y ∈ UnitarySimilitudeShimura.lat u (2 * Rank.r) (1 : LocalGL₃ u) ↔ IwahoriModel.IsIntegralLocalVector y := by
-  constructor
-  · rintro ⟨z, hz, e⟩
-    have : y = z := by simpa using e
-    rw [this]; exact hz
-  · intro h; exact ⟨y, h, by simp⟩
-
-theorem prod_step {M : Type} [CommMonoid M] (c : M) (a b N : ℕ) (h : N = a + b) :
-    ∏ i : Fin N, (if i.val < a then (1 : M) else c) = c ^ b := by
-  subst h
-  rw [Fin.prod_univ_add]
-  have h1 : ∀ i : Fin a, (if (Fin.castAdd b i).val < a then (1 : M) else c) = 1 := fun i => if_pos i.isLt
-  have h2 : ∀ i : Fin b, (if (Fin.natAdd a i).val < a then (1 : M) else c) = c := fun i => if_neg (by simp)
-  simp only [h1, h2]
-  simp
-
-theorem flat_iff {δ : LocalGL₃ u} {W : Submodule (Ew E u) (VLf u)} (hW : Module.finrank (Ew E u) W = Rank.r) {ϖ : Ew E u}
-    (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (hI : IsIntegralLocalMatrix₂ δ.val) (hd : Valued.v δ.val.det = WithZero.exp (-(Rank.r : ℤ))) :
-    (∀ m ∈ UnitarySimilitudeShimura.lat u (2 * Rank.r) δ, ∃ a ∈ W, ∃ b, IwahoriModel.IsIntegralLocalVector b ∧ m = ϖ • b + a) ↔ IsFLat W 1 δ := by
-  have h0 : ϖ ≠ 0 := unif_ne hϖ
-  constructor
-  · intro H
-    obtain ⟨k, hk, Hk⟩ := adapted W
-    rw [hW] at Hk
-    obtain ⟨k1, k2⟩ := mem_integralGL_iff.1 hk
-    let D : LocalGL₃ u := Matrix.GeneralLinearGroup.mkOfDetNeZero
-      (diagonal fun i : Fin (2 * Rank.r) => if i.val < Rank.r then 1 else ϖ) (by
-        rw [det_diagonal]
-        refine Finset.prod_ne_zero_iff.2 fun i _ => ?_
-        split_ifs
-        exacts [one_ne_zero, h0])
-    have hDdet : Valued.v D.val.det = WithZero.exp (-(Rank.r : ℤ)) := by
-      show Valued.v (diagonal fun i : Fin (2 * Rank.r) => if i.val < Rank.r then 1 else ϖ).det = _
-      have hv1 : ∀ i : Fin (2 * Rank.r), Valued.v (if i.val < Rank.r then (1 : Ew E u) else ϖ) =
-          if i.val < Rank.r then 1 else WithZero.exp (-1 : ℤ) := fun i => by
-        split_ifs
-        exacts [map_one _, hϖ]
-      rw [det_diagonal, map_prod]
-      simp only [hv1]
-      rw [prod_step _ Rank.r Rank.r _ (two_mul _), ← WithZero.exp_nsmul]
-      congr 1
-      simp
-    have hM : ∀ a ∈ W, IwahoriModel.IsIntegralLocalVector a → ∀ b, IwahoriModel.IsIntegralLocalVector b → ∀ c : Ew E u, Valued.v c < 1 →
-        a + c • b ∈ UnitarySimilitudeShimura.lat u (2 * Rank.r) (k * D) := fun a haW ha b hb c hc => by
-      have hA := (isIntegralLocalVector_mulVec_and_integralLift k2 ha).1
-      have hB := (isIntegralLocalVector_mulVec_and_integralLift k2 hb).1
-      have hz := mem_Wd.1 ((Hk a).1 haW)
-      set A := (k⁻¹).val *ᵥ a
-      set B := (k⁻¹).val *ᵥ b
-      have ht : (k⁻¹).val *ᵥ (a + c • b) = A + c • B := by rw [Matrix.mulVec_add, Matrix.mulVec_smul]
-      let x : VLf u := fun i => if i.val < Rank.r then (A + c • B) i else ϖ⁻¹ * (A + c • B) i
-      have hvc : Valued.v (ϖ⁻¹ * c) ≤ 1 := by
-        rw [map_mul, map_inv₀, hϖ]
-        exact inv_mul_le_one_of_le₀ (lt_one_le hc) zero_le
-      refine ⟨x, fun i => ?_, ?_⟩
-      · by_cases hi : i.val < Rank.r
-        · simp only [x, if_pos hi, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-          refine (Valuation.map_add_le _ (hA i) ?_)
-          rw [map_mul]; exact mul_le_one' hc.le (hB i)
-        · simp only [x, if_neg hi, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hz i hi, zero_add]
-          rw [← mul_assoc, map_mul]; exact mul_le_one' hvc (hB i)
-      · have hD : D.val *ᵥ x = A + c • B := by
-          funext i
-          show ((diagonal fun i : Fin (2 * Rank.r) => if i.val < Rank.r then 1 else ϖ) *ᵥ x) i = _
-          rw [Matrix.mulVec_diagonal]
-          by_cases hi : i.val < Rank.r
-          · simp only [x, if_pos hi, one_mul]
-          · simp only [x, if_neg hi]; rw [mul_inv_cancel_left₀ h0]
-        rw [Units.val_mul, ← Matrix.mulVec_mulVec, hD, ← ht]
-        simp [Matrix.mulVec_mulVec]
-    have hϖ1 : Valued.v ϖ < 1 := by
-      rw [hϖ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-    have hdec : ∀ m ∈ UnitarySimilitudeShimura.lat u (2 * Rank.r) δ, ∃ a ∈ W, IwahoriModel.IsIntegralLocalVector a ∧ ∃ b, IwahoriModel.IsIntegralLocalVector b ∧ m = a + ϖ • b := fun m hm => by
-      obtain ⟨a, ha, b, hb, e⟩ := H m hm
-      refine ⟨a, ha, ?_, b, hb, by rw [e, add_comm]⟩
-      obtain ⟨z, hz, ez⟩ := hm
-      have hmi := (isIntegralLocalVector_mulVec_and_integralLift hI hz).1
-      rw [← ez] at hmi
-      have : a = m - ϖ • b := by rw [e]; abel
-      intro i
-      rw [this, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-      refine (Valuation.map_sub_le _ (hmi i) ?_)
-      rw [map_mul]; exact mul_le_one' hϖ1.le (hb i)
-    have hsub : UnitarySimilitudeShimura.lat u (2 * Rank.r) δ ⊆ UnitarySimilitudeShimura.lat u (2 * Rank.r) (k * D) := fun m hm => by
-      obtain ⟨a, ha, hai, b, hb, e⟩ := hdec m hm
-      rw [e]; exact hM a ha hai b hb ϖ hϖ1
-    have hdet : Valued.v δ.val.det = Valued.v (k * D).val.det := by
-      rw [hd, Units.val_mul, Matrix.det_mul, map_mul, v_det_K hk, one_mul, hDdet]
-    have hlat : UnitarySimilitudeShimura.lat u (2 * Rank.r) δ = UnitarySimilitudeShimura.lat u (2 * Rank.r) (k * D) := by
-      have := lat_mul_K (k * D) (K_of_sub hsub hdet)
-      rwa [mul_inv_cancel_left] at this
-    intro y
-    constructor
-    · intro hy
-      obtain ⟨a, ha, hai, b, hb, e⟩ := hdec y hy
-      exact ⟨a, ⟨(lat_one a).2 hai, ha⟩, b, (lat_one b).2 hb, ϖ, hϖ1, e⟩
-    · rintro ⟨a, ⟨ha, haW⟩, b, hb, c, hc, rfl⟩
-      rw [hlat]; exact hM a haW ((lat_one a).1 ha) b ((lat_one b).1 hb) c hc
-  · intro H m hm
-    obtain ⟨a, ⟨_, haW⟩, b, hb, c, hc, e⟩ := (H m).1 hm
-    refine ⟨a, haW, (ϖ⁻¹ * c) • b, fun i => ?_, ?_⟩
-    · rw [Pi.smul_apply, smul_eq_mul, map_mul, map_mul, map_inv₀, hϖ]
-      exact mul_le_one' (inv_mul_le_one_of_le₀ (lt_one_le hc) zero_le) ((lat_one b).1 hb i)
-    · rw [e, smul_smul, mul_inv_cancel_left₀ h0, add_comm]
-
-end AdaptedLatticeKernels
-end IwahoriModel.AdelicLattices
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -732,69 +514,6 @@ theorem ker₂ {S : ReductionSystem κ g L w u t} {p : S.P} {δ : LocalGL₃ u} 
   rw [e, hz, e2]
 end AdaptedLatticeKernels
 end IwahoriModel.AdelicLattices
-namespace IwahoriModel
-open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS Inv tp IsOrderLinearHom orderActionOnPoints IsFrob Ord KEq)
-open _root_.UnitaryShimuraModels.AbS
-
-theorem rSysEq_of_frobeniusAtPlaceRecognition (hR : ReductionSystemSubspaces) (hP : OrdinaryIsogenyDeterminedByPoints) (hF : FrobeniusAtPlaceRecognition) (hL : LatticesOfHeckeType) : RSysEq := by
-  intro O _ _ _ _ _ W _ L g κ _ _ E _ _ u w t S hl hdeg hnt p δ δ' r φ φ' hB hB' hφ hφ'
-  have hw := hR O W L g κ E u w t S hl hdeg hnt
-  have hl0 : (L.l : DefiniteUnitaryGroup.Ew E u) ≠ 0 := UnitarySimilitudeShimura.CC.unif_ne hdeg.2
-  constructor
-  · intro hb hs
-    obtain ⟨a, ha⟩ := IwahoriModel.AdelicLattices.AdaptedLatticeKernels.exists_val hdeg.2 hB
-    have ha' : Valued.v ((L.l : DefiniteUnitaryGroup.Ew E u) ^ (2 * Rank.r * r) * (δ'⁻¹).val.det) = WithZero.exp (-(a : ℤ)) := by
-      rw [← ha, map_mul, map_mul, IwahoriModel.AdelicLattices.AdaptedLatticeKernels.v_inv_det, IwahoriModel.AdelicLattices.AdaptedLatticeKernels.v_inv_det, hs.2.2]
-    refine hP O W L g κ hl w r t (S.ob p) (S.ob (S.act p δ)) (S.ob (S.act p δ')) (S.c p) (S.c _) (S.c _) φ φ' a hnt
-      (S.rk p) (S.pol p) (S.pol _) (S.pol _) hφ.atPlace₃ hφ'.atPlace₃ hb (((hw p).2.2.2.1).1 hb) (hφ.dg a ha).1 (hφ'.dg a ha').1 ?_
-    rintro x (hx | hx)
-    · obtain ⟨n, hn, -⟩ := id hx
-      obtain ⟨y, -, rfl⟩ := (S.sp₁ p).surj n x hx hn
-      rw [IwahoriModel.AdelicLattices.AdaptedLatticeKernels.ker₁ hφ (hw (S.act p δ)).2.1 ((hw p).1 δ).2,
-        IwahoriModel.AdelicLattices.AdaptedLatticeKernels.ker₁ hφ' (hw (S.act p δ')).2.1 ((hw p).1 δ').2, hs.2.1]
-    · obtain ⟨n, hn, -⟩ := id hx
-      obtain ⟨y, -, rfl⟩ := (S.sp₂ p).surj n x hx hn
-      rw [IwahoriModel.AdelicLattices.AdaptedLatticeKernels.ker₂ hφ (hw (S.act p δ)).2.2.1, IwahoriModel.AdelicLattices.AdaptedLatticeKernels.ker₂ hφ' (hw (S.act p δ')).2.2.1]
-      exact IwahoriModel.AdelicLattices.AdaptedLatticeKernels.dual_same ((hw p).1 δ).1 ((hw p).1 δ').1 hs.1 _
-  · intro hO hT hr
-    subst hr
-    obtain ⟨-, hT2, -⟩ := hL E u L.l hdeg
-    obtain ⟨-, hint, hv⟩ := hT2 Rank.r (by omega) δ hT
-    have hTyp : L.IsIsogenyOfHeckeType w Rank.r (S.c p) (S.c (S.act p δ)) φ :=
-      { toAtW := hφ.atPlace₃, dv := hφ.dv hint, dg := (hφ.dg _ hv).1,
-        dgc := by
-          have h2 := (hφ.dg _ hv).2
-          rwa [show 4 * Rank.r * 1 - (2 * Rank.r - Rank.r) = 2 * Rank.r + Rank.r by omega] at h2 }
-    obtain ⟨hW12, hfin⟩ := (hw p).2.2.2.2.1 hO
-    have hdet : Valued.v δ.val.det = WithZero.exp (-(Rank.r : ℤ)) := by
-      simpa using UnitarySimilitudeShimura.CC.v_det_T (j := Rank.r) (by omega) hT
-    rw [(hF O W L g κ hl w t (S.ob p) (S.ob (S.act p δ)) (S.c p) (S.c _) hnt (S.rk p) (S.pol p) (S.pol _)).2.1 φ hTyp hO,
-      ← IwahoriModel.AdelicLattices.AdaptedLatticeKernels.flat_iff hfin hdeg.2 hint hdet, hW12]
-    have h1 : ∀ y : VLf u, L.l ^ 1 • y = (L.l : DefiniteUnitaryGroup.Ew E u) • y := fun y => by
-      rw [pow_one, Nat.cast_smul_eq_nsmul]
-    have hz := (hw p).2.1
-    have hk := fun y => IwahoriModel.AdelicLattices.AdaptedLatticeKernels.ker₁ hφ (hw (S.act p δ)).2.1 ((hw p).1 δ).2 y
-    constructor
-    · intro H m hm
-      have hy : (L.l : DefiniteUnitaryGroup.Ew E u) • ((L.l : DefiniteUnitaryGroup.Ew E u)⁻¹ • m) = m := smul_inv_smul₀ hl0 m
-      have hk0 := (hk ((L.l : DefiniteUnitaryGroup.Ew E u)⁻¹ • m)).2 ⟨m, hm, by rw [h1, hy]⟩
-      obtain ⟨a, ha, hi⟩ := (hz _).1 (H _ (And.intro hk0 ((S.sp₁ p).pr _)))
-      refine ⟨(L.l : DefiniteUnitaryGroup.Ew E u) • a, (S.W₂ p).smul_mem _ ha, _, hi, ?_⟩
-      rw [smul_sub, hy]; abel
-    · rintro H x ⟨hx, hpr⟩
-      obtain ⟨n, hn, -⟩ := id hpr
-      obtain ⟨y, -, rfl⟩ := (S.sp₁ p).surj n x hpr hn
-      obtain ⟨m, hm, e⟩ := (hk y).1 hx
-      obtain ⟨a, ha, b, hb, rfl⟩ := H m hm
-      rw [h1, Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at e
-      have e3 : a - ((L.l : DefiniteUnitaryGroup.Ew E u) • b + a - (L.l : DefiniteUnitaryGroup.Ew E u) • y) = (L.l : DefiniteUnitaryGroup.Ew E u) • (y - b) := by
-        rw [smul_sub]; abel
-      have e2 : y - b ∈ S.W₂ p := by
-        have := (S.W₂ p).smul_mem ((L.l : DefiniteUnitaryGroup.Ew E u)⁻¹) ((S.W₂ p).sub_mem ha e)
-        rwa [e3, inv_smul_smul₀ hl0] at this
-      exact (hz y).2 ⟨y - b, e2, by rw [sub_sub_cancel]; exact hb⟩
-
-end IwahoriModel
 end
 end
 section

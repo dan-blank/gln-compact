@@ -306,9 +306,6 @@ def heckeMonoidEquiv : LB.IwahoriTorusMonoid ≃* (TransportedLocalBase LB ϖp' 
   right_inv δ := Subtype.ext (by ext i j; simp)
   map_mul' δ δ' := Subtype.ext (map_mul _ _ _)
 
-theorem heckeMonoidEquiv_apply_entry (δ : LB.IwahoriTorusMonoid) (i j : Fin LB.m) :
-    ((heckeMonoidEquiv LB ϖp' τ' ψ hψ δ : (TransportedLocalBase LB ϖp' τ').IwahoriTorusMonoid) : (TransportedLocalBase LB ϖp' τ').IntegralMatrix₂) i j = ψ ((δ : LB.IntegralMatrix₂) i j) := rfl
-
 theorem doubleCosetRel_heckeMonoidEquiv (δ δ' : LB.IwahoriTorusMonoid) (h : LB.DcR δ δ') :
     (TransportedLocalBase LB ϖp' τ').DcR (heckeMonoidEquiv LB ϖp' τ' ψ hψ δ) (heckeMonoidEquiv LB ϖp' τ' ψ hψ δ') := by
   obtain ⟨k, hk, k', hk', e⟩ := h
@@ -334,8 +331,6 @@ def doubleCosetEquiv : LB.IwahoriDoubleCoset₃ ≃ (TransportedLocalBase LB ϖp
   right_inv := by
     rintro ⟨δ⟩
     exact congrArg (Quot.mk _) ((heckeMonoidEquiv LB ϖp' τ' ψ hψ).apply_symm_apply δ)
-
-theorem doubleCosetEquiv_cls (δ : LB.IwahoriTorusMonoid) : doubleCosetEquiv LB ϖp' τ' ψ hψ (LB.cls δ) = (TransportedLocalBase LB ϖp' τ').cls (heckeMonoidEquiv LB ϖp' τ' ψ hψ δ) := rfl
 
 theorem doubleCosetEquiv_t0c : (TransportedLocalBase LB ϖp' τ').t0c = doubleCosetEquiv LB ϖp' τ' ψ hψ LB.t0c := by
   show Quot.mk _ _ = Quot.mk _ _

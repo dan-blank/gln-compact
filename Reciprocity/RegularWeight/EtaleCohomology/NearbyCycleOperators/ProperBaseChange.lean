@@ -670,7 +670,6 @@ namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 variable {Λ : Type} [CommRing Λ]
 namespace ZigzagComposition₂
-theorem pre_comp {X Y Z : SmallScheme₂} (q : Z ⟶ Y) (a : Y ⟶ X) (s : TruncationPiece X) : s.pre (q ≫ a) = (s.pre a).pre q := rfl
 theorem le_pre {X Y : SmallScheme₂} (g : Y ⟶ X) (s : TruncationPiece X) : (s.pre g).TruncationPieceLeOver g s := fun _ =>
   ⟨id, fun hy _ => ⟨hy, id, id⟩⟩
 theorem le_refl {X : SmallScheme₂} (s : TruncationPiece X) : s.TruncationPieceLeOver (𝟙 X) s := fun _ =>
@@ -1439,8 +1438,6 @@ theorem opLin (p : PieceCalculus Λ) (md : ModelBasicProperties Λ l) (i : ImgEx
   obtain ⟨τ₁, τ₂, h₁, h₂, htr⟩ := TraceOfDisjointSum.tr_sum md t d hl hL γ γ' δ a a' ε he₁ he₂ hw hpγ hpγ' hpδ hC
   exact OperatorLinearity.lin_op p d o hl hL γ γ' δ hpγ hpγ' hpδ hC (OperatorChangeOfPieces.bounded_nearbyCycles md hl hL A) (OperatorChangeOfPieces.bdd_pushforward_nearbyCycles δ hC) τ₁ τ₂ h₁ h₂
     a a' htr s' s had hg hg' b
-theorem operatorDiagonal_of_properBaseChange (p : PieceCalculus Λ) (md : ModelBasicProperties Λ l) (t : TraceProperties Λ) (d : OpDefP Λ l) (o : ZigzagOperatorOfProperBaseChange Λ l) : OperatorDiagonal Λ l :=
-  operatorDiagonal_of_zigzagOperator p md t d o
 end NearbyCycles
 end
 end

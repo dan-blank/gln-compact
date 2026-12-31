@@ -293,9 +293,6 @@ theorem reductionModPrimePow_root (p k : ℕ) : reductionModPrimePow₂ S p k (r
 
 theorem red_of (p k : ℕ) (s : S) : reductionModPrimePow₂ S p k (AdjoinRoot.of _ s) = Ideal.Quotient.mk _ s := by simp [reductionModPrimePow₂, ArithmeticGroupCohomology.GeometricSumRing.red]
 
-theorem red_pow_mul (p k m : ℕ) (x : ArithmeticGroupCohomology.GeometricSumRing S (p ^ k)) : reductionModPrimePow₂ S p k (rt S (p ^ k) ^ m * x) = reductionModPrimePow₂ S p k x := by
-  rw [map_mul, map_pow, reductionModPrimePow_root, one_pow, one_mul]
-
 theorem red_sub_one (p k : ℕ) : reductionModPrimePow₂ S p k (rt S (p ^ k) - 1) = 0 := by
   rw [map_sub, reductionModPrimePow_root, map_one, sub_self]
 
@@ -401,8 +398,6 @@ def fnMk (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (f : 𝒢 → N)
     show f (g * k) = ((ArithmeticGroupCohomology.Level.triv S K).χ k).val • f g
     rw [show (ArithmeticGroupCohomology.Level.triv S K).χ k = 1 from rfl, Units.val_one, one_smul]; exact this⟩
 
-theorem fnMk_val (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (f : 𝒢 → N) (hf) : (fnMk a f hf).val = f := rfl
-
 def fnC (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (u : N → N') (F : ArithmeticGroupCohomology.Fn a N) : ArithmeticGroupCohomology.Fn a N' :=
   fnMk a (fun g => u (F.val g)) fun k g => by rw [fn_inv]
 
@@ -419,9 +414,6 @@ def fnLin (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (φ : N →ₗ[
   map_smul' t F := ArithmeticGroupCohomology.Fn.ext fun g => by
     show φ (ArithmeticGroupCohomology.transl N _ F.val g) = ArithmeticGroupCohomology.transl N' _ (fun y => φ (F.val y)) g
     exact (transl_comp φ _ F.val g).symm
-
-theorem fnLin_val (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (φ : N →ₗ[S] N') (F : ArithmeticGroupCohomology.Fn a N) (g : 𝒢) :
-    (fnLin a φ F).val g = φ (F.val g) := rfl
 
 variable {Γ : Type} [Group Γ]
 
@@ -456,9 +448,6 @@ def psiEnd (h : Via φ V) : Λ →+* Module.End T V where
   map_add' a b := LinearMap.ext fun x => (h.2 a b x).1
 
 def moduleViaScalars (h : Via φ V) : Module Λ V := Module.compHom V (psiEnd φ h)
-
-theorem moduleViaScalars_smul (h : Via φ V) (c : Λ) (x : V) :
-    @HSMul.hSMul Λ V V (@instHSMul Λ V (moduleViaScalars φ h).toSMul) c x = φ c • x := rfl
 
 variable {Q : Type} [Group Q]
 
@@ -525,10 +514,6 @@ abbrev wRep (Λ Q : Type) [CommRing Λ] [Group Q] (R b : ℕ) : Rep.{0} Λ Q := 
 
 def omegaM (y : Γ → Fin R → Λ) (b : ℕ) (γ : Fin b → Γ) : StrictMonoIndex R b → Λ := fun e => mono y e.1 γ
 
-def strictMonoIndexBasisVector {b : ℕ} (s : StrictMonoIndex R b) : StrictMonoIndex R b → Λ := fun j => if s = j then 1 else 0
-
-theorem proj_W (b : ℕ) : Module.Projective Λ (StrictMonoIndex R b → Λ) := inferInstance
-
 def monoMul (Λ : Type) [CommRing Λ] (R b : ℕ) : MultilinearMap Λ (fun _ : Fin b => Fin R → Λ) (StrictMonoIndex R b → Λ) :=
   MultilinearMap.pi fun e : StrictMonoIndex R b =>
     (MultilinearMap.mkPiAlgebra Λ (Fin b) Λ).compLinearMap fun j => LinearMap.proj (e.1 j)
@@ -546,66 +531,7 @@ theorem isCocycle_monomialCochain₂ (π : Γ →* Q) (y : Γ → Fin R → Λ) 
     simp [monoMul_apply, omegaM, mono]
   rwa [e] at h
 
-theorem expand {b : ℕ} {M : Type} [AddCommGroup M] [Module Λ M] (f : (StrictMonoIndex R b → Λ) →ₗ[Λ] M) (x : StrictMonoIndex R b → Λ) :
-    f x = ∑ s, x s • f (strictMonoIndexBasisVector s) := by
-  rw [LinearMap.pi_apply_eq_sum_univ f x]; rfl
-
-theorem sum_sub {b : ℕ} {M : Type} [AddCommGroup M] (g : (Fin b → Fin R) → M) :
-    ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), g e = ∑ s : StrictMonoIndex R b, g s.1 :=
-  Finset.sum_subtype _ (fun e => by simp) g
-
 end MonomialExpansionRep
-end WeightedShifting
-end
-end
-section
-open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace WeightedShifting
-namespace LerayHypothesis
-open MonomialExpansionRep
-variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q] {R : ℕ}
-
-def linearMapOfMonomialValues₂ {b : ℕ} {M : Type} [AddCommGroup M] [Module Λ M] (F : (Fin b → Fin R) → M) : (StrictMonoIndex R b → Λ) →ₗ[Λ] M where
-  toFun v := ∑ s, v s • F s.1
-  map_add' v w := by simp [add_smul, Finset.sum_add_distrib]
-  map_smul' c v := by simp [Finset.smul_sum, mul_smul]
-
-theorem leray_hyp (π : Γ →* Q) (y : Γ → Fin R → Λ) (hm : HasMonomialCohomologyBasis Λ π.ker y) (M : Type) [AddCommGroup M] [Module Λ M]
-    (b : ℕ) :
-    (∀ f : (wRep Λ Q R b).V →ₗ[Λ] M,
-      IsCob (Rep.trivial Λ π.ker M) b (fun γ => f (omegaM y b fun i => (γ i).1)) → f = 0) ∧
-    ∀ z, IsCoc (Rep.trivial Λ π.ker M) b z → ∃ f : (wRep Λ Q R b).V →ₗ[Λ] M,
-      IsCob (Rep.trivial Λ π.ker M) b (z - fun γ => f (omegaM y b fun i => (γ i).1)) := by
-  refine ⟨fun f hf => ?_, fun z hz => ?_⟩
-  · let F : (Fin b → Fin R) → M := fun e => if h : StrictMono e then f (strictMonoIndexBasisVector ⟨e, h⟩) else 0
-    have key : (fun γ : Fin b → π.ker => f (omegaM y b fun i => (γ i).1)) = fun γ =>
-        ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), mono y e (fun i => (γ i).1) • F e := by
-      funext γ
-      rw [sum_sub, expand f]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      simp [F, s.2, omegaM]
-    rw [key] at hf
-    have h0 := (hm M b).1 F hf
-    have hb : ∀ s : StrictMonoIndex R b, f (strictMonoIndexBasisVector s) = 0 := fun s => by
-      have := h0 s.1 s.2
-      simpa [F, s.2] using this
-    apply LinearMap.ext
-    intro x
-    rw [expand f x]
-    simp [hb]
-  · obtain ⟨F, hF⟩ := (hm M b).2 z hz
-    refine ⟨linearMapOfMonomialValues₂ F, ?_⟩
-    have key : (fun γ : Fin b → π.ker => linearMapOfMonomialValues₂ F (omegaM y b fun i => (γ i).1)) = fun γ =>
-        ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), mono y e (fun i => (γ i).1) • F e := by
-      funext γ
-      rw [sum_sub]
-      rfl
-    rw [key]
-    exact hF
-
-end LerayHypothesis
 end WeightedShifting
 end
 end
@@ -621,9 +547,6 @@ variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q] {R b : ℕ} (M : Re
 
 def uCoch {q : ℕ} (z : (Fin q → Q) → M.V) : (Fin q → Q) → ((wRep Λ Q R b).V →ₗ[Λ] M.V) :=
   fun δ => LinearMap.toSpanSingleton Λ M.V (z δ) ∘ₗ LinearMap.proj s
-
-theorem uCoch_apply {q : ℕ} (z : (Fin q → Q) → M.V) (δ : Fin q → Q) (w : StrictMonoIndex R b → Λ) :
-    uCoch M s z δ w = w s • z δ := rfl
 
 theorem uCoch_zero {q : ℕ} : uCoch M s (0 : (Fin q → Q) → M.V) = 0 := by
   funext δ; apply LinearMap.ext; intro w
@@ -643,10 +566,6 @@ theorem d_uCoch {q : ℕ} (z : (Fin q → Q) → M.V) :
   congr 1
   exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
 
-theorem homCochain_basisVector_self {q : ℕ} (z : (Fin q → Q) → M.V) (δ : Fin q → Q) : uCoch M s z δ (strictMonoIndexBasisVector s) = z δ := by
-  show (strictMonoIndexBasisVector (Λ := Λ) s s) • z δ = z δ
-  simp [strictMonoIndexBasisVector]
-
 def cupWithMonomial₂ (π : Γ →* Q) (y : Γ → Fin R → Λ) {q : ℕ} (z : (Fin q → Q) → M.V) (γ : Fin (b + q) → Γ) : M.V :=
   mono y s.1 (fun j => γ (Fin.castAdd q j)) • M.ρ (π (headProd γ b)) (z fun i => π (γ (Fin.natAdd b i)))
 
@@ -654,13 +573,6 @@ theorem cup_eq_cupWithMonomial (π : Γ →* Q) (y : Γ → Fin R → Λ) {q : �
     cupHomCochain π (wRep Λ Q R b).ρ M.ρ (omegaM y b) (uCoch M s z) = cupWithMonomial₂ M s π y z := by
   funext γ
   simp only [cupHomCochain, cupWithMonomial₂]
-  exact map_smul (M.ρ _) _ _
-
-theorem leray_eq (π : Γ →* Q) (y : Γ → Fin R → Λ) {q : ℕ} (z : (Fin q → Q) → M.V) :
-    (fun γ : Fin (b + q) → Γ => Representation.linHom (wRep Λ Q R b).ρ M.ρ (π (headProd γ b))
-      (uCoch M s z fun i => π (γ (Fin.natAdd b i))) (omegaM y b fun j => γ (Fin.castAdd q j))) = cupWithMonomial₂ M s π y z := by
-  funext γ
-  simp only [Representation.linHom_apply, cupWithMonomial₂]
   exact map_smul (M.ρ _) _ _
 
 end LerayCupMonomialCochain
@@ -718,31 +630,6 @@ theorem cup_cob {q : ℕ} (z : (Fin q → Q) → M.V) (hz : IsCob M q z) :
     show ((-1 : Λ) ^ b) • dG (M.ρ.comp π) (b + q) (cupHomCochain π (wRep Λ Q R b).ρ M.ρ (omegaM y b) (uCoch M s v)) γ = _
     rw [ArithmeticGroupCohomology.LerayHirschCup.cup_d π _ _ _ (coboundary_monomialCochain_eq_zero π y hy) _ γ, d_uCoch, hv', cup_eq_cupWithMonomial, smul_smul, ← mul_pow, neg_one_mul,
       neg_neg, one_pow, one_smul]
-
-include hy in
-theorem cup_inj (hπ : Function.Surjective π) (hm : HasMonomialCohomologyBasis Λ π.ker y) {q : ℕ} (z : (Fin q → Q) → M.V)
-    (hz : IsCoc M q z) (hc : IsCob (Rep.res π M) (b + q) (cupWithMonomial₂ M s π y z)) : IsCob M q z := by
-  have hzU : IsCoc (Rep.of (Representation.linHom (wRep Λ Q R b).ρ M.ρ)) q (uCoch M s z) := by
-    show dG (Representation.linHom (wRep Λ Q R b).ρ M.ρ) q (uCoch M s z) = 0
-    have h0 : dG M.ρ q z = 0 := hz
-    rw [d_uCoch, h0, uCoch_zero]
-  have h := ArithmeticGroupCohomology.lerayH Λ Γ Q π (fun b => wRep Λ Q R b) (fun b => omegaM y b) hπ (fun b => proj_W b)
-    (fun b => isCocycle_monomialCochain₂ π y hy b) (fun M _ _ b => LerayHypothesis.leray_hyp π y hm M b) M b q (uCoch M s z) hzU
-    (by rw [leray_eq]; exact hc)
-  cases q with
-  | zero =>
-    have h' : uCoch M s z = 0 := h
-    show z = 0
-    funext δ
-    rw [← homCochain_basisVector_self M s z δ, h']
-    rfl
-  | succ q =>
-    obtain ⟨v, hv⟩ := h
-    have hv' : dG (Representation.linHom (wRep Λ Q R b).ρ M.ρ) q v = uCoch M s z := hv
-    refine ⟨fun x => v x (strictMonoIndexBasisVector s), ?_⟩
-    funext δ
-    show dG M.ρ q (fun x => v x (strictMonoIndexBasisVector s)) δ = z δ
-    rw [← eval_d, hv', homCochain_basisVector_self]
 
 end CupProductInjectivity
 end WeightedShifting

@@ -16,12 +16,6 @@ open WeightedShifting
 variable {p : ℕ} [Fact p.Prime]
 theorem cg_mono {K K' : ℕ} {x y : Ql p} (h : Cg p K x y) (hK : K' ≤ K) : Cg p K' x y :=
   h.trans (pow_le_pow_of_le_one (norm_nonneg _) LocalLiftingRing.norm_l.le hK)
-theorem cg_trans {K : ℕ} {x y z : Ql p} (h1 : Cg p K x y) (h2 : Cg p K y z) : Cg p K x z := by
-  unfold Cg at *
-  have : x - z = (x - y) + (y - z) := by ring
-  rw [this]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le h1 h2)
-theorem cg_symm {K : ℕ} {x y : Ql p} (h : Cg p K x y) : Cg p K y x := by
-  unfold Cg at *; rwa [norm_sub_rev]
 theorem cg_refl (K : ℕ) (x : Ql p) : Cg p K x x := by
   unfold Cg; rw [sub_self, norm_zero]; positivity
 theorem cg_mul_left {K : ℕ} {x y u : Ql p} (h : Cg p K x y) (hu : ‖u‖ ≤ 1) : Cg p K (u * x) (u * y) := by
@@ -44,8 +38,6 @@ theorem truncationReduction_comp {E' : Cf p} {K K' K'' : ℕ} (h : K' ≤ K) (h'
   RingHom.ext fun z => truncationReduction_truncationReduction h h' z
 theorem sQ_norm {H : Type} [Group H] (s : H →* ℤ_[p]ˣ) (g : H) : ‖sQ s g‖ ≤ 1 := by
   unfold sQ; rw [PadicAlgCl.norm_extends]; exact PadicInt.norm_le_one _
-theorem sQ_mul {H : Type} [Group H] (s : H →* ℤ_[p]ˣ) (g h : H) : sQ s (g * h) = sQ s g * sQ s h := by
-  unfold sQ; rw [map_mul, Units.val_mul, PadicInt.coe_mul, map_mul]
 theorem sQ_one {H : Type} [Group H] (s : H →* ℤ_[p]ˣ) : sQ s (1 : H) = 1 := by
   unfold sQ; simp
 def padicIntRingHom (E' : Cf p) : ℤ_[p] →+* OE E' where

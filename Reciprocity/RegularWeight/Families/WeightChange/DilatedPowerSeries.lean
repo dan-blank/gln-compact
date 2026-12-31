@@ -657,9 +657,6 @@ theorem locCg {ϖ : OE E} (hϖ : ϖ ∈ maximalIdeal (OE E)) {e : ℕ} (he : 1 �
 def congruenceFst (ϖ : OE E) (e : ℕ) : cgSub ϖ e →ₐ[OE E] OE E := (AlgHom.fst (OE E) (OE E) (OE E)).comp (cgSub ϖ e).val
 def congruenceSnd (ϖ : OE E) (e : ℕ) : cgSub ϖ e →ₐ[OE E] OE E := (AlgHom.snd (OE E) (OE E) (OE E)).comp (cgSub ϖ e).val
 
-theorem congruenceFst_apply (ϖ : OE E) (e : ℕ) (b : cgSub ϖ e) : congruenceFst ϖ e b = (b : OE E × OE E).1 := rfl
-theorem congruenceSnd_apply (ϖ : OE E) (e : ℕ) (b : cgSub ϖ e) : congruenceSnd ϖ e b = (b : OE E × OE E).2 := rfl
-
 theorem mem_max {ϖ : OE E} (hϖ : ϖ ∈ maximalIdeal (OE E)) {e : ℕ} (he : 1 ≤ e) [IsLocalRing (cgSub ϖ e)]
     (b : cgSub ϖ e) : b ∈ maximalIdeal (cgSub ϖ e) ↔ (b : OE E × OE E).1 ∈ maximalIdeal (OE E) := by
   refine ⟨fun h => (mem_maximalIdeal _).2 fun h1 => (mem_maximalIdeal _).1 h (unit_of hϖ he b h1),
@@ -717,9 +714,6 @@ def congruentPairCNL (fd : FiniteDimensional ℚ_[p] E) {ϖ : OE E} (hϖ : ϖ �
     complete := isAdicComplete_congruentPairs fd hϖ hu he
     lam := fun o ho => (mem_max hϖ he _).2 (by simpa using mem_lam.2 ho)
     res := fun r => ⟨(r : OE E × OE E).1, (mem_max hϖ he _).2 (by simp)⟩ }
-
-theorem congruentPairCNL_R (fd : FiniteDimensional ℚ_[p] E) {ϖ : OE E} (hϖ : ϖ ∈ maximalIdeal (OE E))
-    (hu : ∀ o ∈ maximalIdeal (OE E), ϖ ∣ o) {e : ℕ} (he : 1 ≤ e) : (congruentPairCNL fd hϖ hu he).R = cgSub ϖ e := rfl
 
 theorem p_ne : (p : OE E) ≠ 0 := fun h => l_ne (l := p) (by simpa using congrArg (fun o : OE E => (o : Ql p)) h)
 
@@ -871,12 +865,6 @@ theorem mem_max_of {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (y : 
   have := hu.map y
   rw [h] at this
   exact not_isUnit_zero this
-
-theorem map_mem_uniformizerMulMaximal {A B : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {ϖ : LocalLiftingRing.OE E} (f : A.R →ₐ[LocalLiftingRing.OE E] B.R) {x : A.R} (h : x ∈ pwM ϖ A) :
-    f x ∈ pwM ϖ B := by
-  obtain ⟨z, hz, rfl⟩ := Ideal.mem_span_singleton_mul.1 h
-  refine Ideal.mem_span_singleton_mul.2 ⟨f z, LocalLiftingRing.A.map_max f hz, ?_⟩
-  simp
 
 theorem map_pow {A B : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} (f : A.R →ₐ[LocalLiftingRing.OE E] B.R) (K : ℕ) {x : A.R} (h : x ∈ maximalIdeal A.R ^ K) :
     f x ∈ maximalIdeal B.R ^ K := by

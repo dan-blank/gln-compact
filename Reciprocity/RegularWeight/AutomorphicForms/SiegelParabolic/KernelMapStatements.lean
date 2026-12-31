@@ -253,9 +253,6 @@ theorem kernelSum_map (θ : V →+ W) (f : Z → V) (z' : Z') : kernelSum k (fun
 theorem kernelSum_sum {ι : Type} (s : Finset ι) (f : ι → Z → V) (z' : Z') :
     kernelSum k (fun z => ∑ i ∈ s, f i z) z' = ∑ i ∈ s, kernelSum k (f i) z' := by
   simp only [kernelSum, Finset.sum_eq_multiset_sum]; exact Multiset.sum_map_sum_map _ _
-theorem kerZ_multiset_sum (s : Multiset (Z → V)) (z' : Z') :
-    kernelSum k (fun z => (s.map fun f => f z).sum) z' = (s.map fun f => kernelSum k f z').sum := by
-  simp only [kernelSum]; rw [Multiset.sum_map_sum_map]
 end ker
 section lev
 variable {F : Type} [Field F] [NumberField F] {l q m : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData F l q U} {ℋ ℋ' Γ Z Z' : Type} [Group ℋ]

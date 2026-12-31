@@ -24,12 +24,6 @@ def KillsCohomologyOnCochains (r : Γ → V →+ V) (E : V → V) : ℕ → Prop
 theorem comp_inhomogeneousDifferential (r : Γ → V →+ V) (r' : Γ → W →+ W) (φ : V →+ W) (h : ∀ γ v, φ (r γ v) = r' γ (φ v)) (n : ℕ)
     (f : (Fin n → Γ) → V) : (fun g => φ (inhomogeneousDifferential r n f g)) = inhomogeneousDifferential r' n (fun g => φ (f g)) := by
   funext g; simp [inhomogeneousDifferential, map_add, map_sum, map_zsmul, h]
-theorem inhomogeneousDifferential_add (r : Γ → V →+ V) (n : ℕ) (f f' : (Fin n → Γ) → V) :
-    inhomogeneousDifferential r n (fun g => f g + f' g) = fun g => inhomogeneousDifferential r n f g + inhomogeneousDifferential r n f' g := by
-  funext g; simp only [inhomogeneousDifferential, map_add, smul_add, Finset.sum_add_distrib]; abel
-theorem inhomogeneousDifferential_sub (r : Γ → V →+ V) (n : ℕ) (f f' : (Fin n → Γ) → V) :
-    inhomogeneousDifferential r n (fun g => f g - f' g) = fun g => inhomogeneousDifferential r n f g - inhomogeneousDifferential r n f' g := by
-  funext g; simp only [inhomogeneousDifferential, map_sub, smul_sub, Finset.sum_sub_distrib]; abel
 theorem killsCohomologyOnCochains_of_bijective (r : Γ → V →+ V) (r' : Γ → W →+ W) (E : V → V) (E' : W → W) (φ : V →+ W)
     (hφ : Function.Bijective φ) (h : ∀ γ v, φ (r γ v) = r' γ (φ v)) (hE : ∀ v, φ (E v) = E' (φ v)) :
     ∀ n, KillsCohomologyOnCochains r' E' n → KillsCohomologyOnCochains r E n := by
@@ -51,23 +45,6 @@ theorem killsCohomologyOnCochains_of_bijective (r : Γ → V →+ V) (r' : Γ �
     have e1 := congrFun (comp_inhomogeneousDifferential r r' φ h n fun g => Function.surjInv hφ.2 (w g)) g
     simp only [Function.surjInv_eq hφ.2] at e1
     rw [e1, hw, hE]
-theorem killsCohomologyOnCochains_pi {J : Type} (Vj : J → Type) [∀ j, AddCommGroup (Vj j)] (r : ∀ j, Γ → Vj j →+ Vj j)
-    (E : ∀ j, Vj j → Vj j) (rP : Γ → (∀ j, Vj j) →+ (∀ j, Vj j)) (EP : (∀ j, Vj j) → ∀ j, Vj j)
-    (hr : ∀ γ w j, rP γ w j = r j γ (w j)) (hE : ∀ w j, EP w j = E j (w j)) :
-    ∀ n, (∀ j, KillsCohomologyOnCochains (r j) (E j) n) → KillsCohomologyOnCochains rP EP n := by
-  have key : ∀ n (z : (Fin n → Γ) → ∀ j, Vj j) g j, inhomogeneousDifferential rP n z g j = inhomogeneousDifferential (r j) n (fun g => z g j) g := by
-    intro n z g j; simp [inhomogeneousDifferential, Finset.sum_apply, hr]
-  intro n H
-  cases n with
-  | zero =>
-    intro z hz g; funext j
-    rw [hE]
-    exact H j (fun g => z g j) (funext fun g => by rw [← key, hz]; rfl) g
-  | succ n =>
-    intro z hz
-    have := fun j => H j (fun g => z g j) (funext fun g => by rw [← key, hz]; rfl)
-    choose w hw using this
-    exact ⟨fun g j => w j g, funext fun g => funext fun j => by rw [key, hw, hE]⟩
 end gen
 section cosRep
 variable {R Γ V : Type} [CommRing R] [Group Γ] [AddCommGroup V] [Module R V]
@@ -82,14 +59,6 @@ theorem inhomogeneousCochains_d_eq_inhomogeneousDifferential (M : Rep.{0} R Γ) 
   rw [← Int.cast_smul_eq_zsmul R]
   push_cast
   rfl
-theorem inhomogeneousDifferential_comp_self (ρ : Representation R Γ V) (n : ℕ) (f : (Fin n → Γ) → V) :
-    inhomogeneousDifferential (repAddMonoidHom ρ) (n + 1) (inhomogeneousDifferential (repAddMonoidHom ρ) n f) = 0 := by
-  have h := congr(($(groupCohomology.inhomogeneousCochains.d_comp_d n (Rep.of ρ))).hom f)
-  rw [ModuleCat.hom_comp, LinearMap.comp_apply, inhomogeneousCochains_d_eq_inhomogeneousDifferential, inhomogeneousCochains_d_eq_inhomogeneousDifferential] at h
-  exact h
-theorem inhomogeneousDifferential_smul (ρ : Representation R Γ V) (n : ℕ) (t : R) (f : (Fin n → Γ) → V) :
-    inhomogeneousDifferential (repAddMonoidHom ρ) n (fun g => t • f g) = fun g => t • inhomogeneousDifferential (repAddMonoidHom ρ) n f g := by
-  funext g; simp [inhomogeneousDifferential, Finset.smul_sum, smul_comm t]
 end cosRep
 end CochainKillingCriterion
 end IntegralDuality
@@ -522,7 +491,6 @@ def characterContragredientRep : Representation (ZMod m) Γ (CharacterModule N) 
   map_one' := by ext ψ v; show ψ (ρ 1⁻¹ v) = ψ v; rw [inv_one, map_one]; rfl
   map_mul' γ δ := by
     ext ψ v; show ψ (ρ (γ * δ)⁻¹ v) = ψ (ρ δ⁻¹ (ρ γ⁻¹ v)); rw [mul_inv_rev, map_mul]; rfl
-theorem characterContragredientRep_apply (γ : Γ) (ψ : CharacterModule N) (v : N) : characterContragredientRep (m := m) ρ γ ψ v = ψ (ρ γ⁻¹ v) := rfl
 theorem finRho_single (γ : Γ) (σ : Cos ι K) (v : N) :
     Top.finRho (Cos ι K) ρ γ (Finsupp.single σ v) = Finsupp.single (γ • σ) (ρ γ v) := by
   simp [Top.finRho]
@@ -805,102 +773,10 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace EvaluationBidualCardinality
-theorem card_hom_le (A : Type) [AddCommGroup A] [Finite A] (m : ℕ) [NeZero m] :
-    Nat.card (A →+ ZMod m) ≤ Nat.card A := by
-  have := Fintype.ofFinite A
-  have hf : Function.Injective fun φ : A →+ ZMod m => (ZMod.stdAddChar (N := m)).compAddMonoidHom φ := by
-    intro φ ψ h; ext a
-    exact ZMod.injective_stdAddChar (DFunLike.congr_fun h a)
-  calc Nat.card (A →+ ZMod m) ≤ Nat.card (AddChar A ℂ) := Nat.card_le_card_of_injective _ hf
-    _ = Nat.card A := by rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, AddChar.card_eq]
-section dd
-variable {N N' : Type} [AddCommGroup N] [AddCommGroup N'] {m : ℕ} [NeZero m] (B : N →+ N' →+ ZMod m)
-theorem ev_inj (hN : ∀ v : N, m • v = 0) (hB : Function.Surjective fun w : N' => B.flip w) :
-    Function.Injective B := by
-  let _ : Module (ZMod m) N := AddCommGroup.zmodModule hN
-  refine (injective_iff_map_eq_zero _).2 fun v hv => by_contra fun h => ?_
-  obtain ⟨χ, hχ⟩ := DualEmbeddingDimensionShift.exists_dual_zmod_apply_ne_zero m v h
-  obtain ⟨w, hw⟩ := hB χ.toAddMonoidHom
-  apply hχ
-  have := DFunLike.congr_fun hw v
-  rw [← LinearMap.toAddMonoidHom_coe, ← this]
-  show B v w = 0
-  rw [hv]; rfl
-theorem ev_bij [Finite N] (hN : ∀ v : N, m • v = 0) (hB : Function.Bijective fun w : N' => B.flip w) :
-    Function.Bijective B := by
-  have : Finite (N →+ ZMod m) := Finite.of_injective _ DFunLike.coe_injective
-  have : Finite N' := Finite.of_injective _ hB.1
-  have : Finite (N' →+ ZMod m) := Finite.of_injective _ DFunLike.coe_injective
-  have h1 := ev_inj B hN hB.2
-  have c1 : Nat.card N' = Nat.card (N →+ ZMod m) := Nat.card_eq_of_bijective _ hB
-  have c2 := card_hom_le N m
-  have c3 := card_hom_le N' m
-  have c4 : Nat.card N ≤ Nat.card (N' →+ ZMod m) := Nat.card_le_card_of_injective _ h1
-  exact h1.bijective_of_nat_card_le (by omega)
-end dd
-section eq
-variable {Λ Γ N N' S : Type} [CommRing Λ] [Group Γ] [MulAction Γ S] [AddCommGroup N] [Module Λ N] [AddCommGroup N']
-  {m : ℕ} [NeZero m] [Module (ZMod m) N'] (B : N →+ N' →+ ZMod m) (ρ : Representation Λ Γ N)
-  (ρ' : Representation (ZMod m) Γ N')
-def pairingToZModDual : N →+ Module.Dual (ZMod m) N' where
-  toFun v := (B v).toZModLinearMap m
-  map_zero' := by ext w; simp
-  map_add' v v' := by ext w; simp
-theorem pairingToZModDual_apply (v : N) (w : N') : pairingToZModDual B v w = B v w := rfl
-theorem pairingToZModDual_bijective [Finite N] (hN : ∀ v : N, m • v = 0) (hB : Function.Bijective fun w : N' => B.flip w) :
-    Function.Bijective (pairingToZModDual B) := by
-  have h := ev_bij B hN hB
-  constructor
-  · intro v v' e; apply h.1; ext w; exact LinearMap.congr_fun e w
-  · intro φ
-    obtain ⟨v, hv⟩ := h.2 φ.toAddMonoidHom
-    exact ⟨v, by ext w; exact DFunLike.congr_fun hv w⟩
-theorem pairingToZModDual_equivariant (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) (γ : Γ) (v : N) :
-    pairingToZModDual B (ρ γ v) = (dualRep (Rep.of ρ')).ρ γ (pairingToZModDual B v) := by
-  ext w
-  show B (ρ γ v) w = (Representation.dual ρ' γ (pairingToZModDual B v)) w
-  rw [Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply, pairingToZModDual_apply,
-    ← hB γ v (ρ' γ⁻¹ w), ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
-def funRepDualEquiv [Finite N] (hN : ∀ v : N, m • v = 0) (hbij : Function.Bijective fun w : N' => B.flip w)
-    (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) :
-    CoefficientEquivalenceCochains.CoefEqv (funRep S (Rep.of ρ)) (funRep S (dualRep (Rep.of ρ'))) where
-  toEq := AddEquiv.piCongrRight fun _ => AddEquiv.ofBijective (pairingToZModDual B) (pairingToZModDual_bijective B hN hbij)
-  comm γ f := funext fun σ => pairingToZModDual_equivariant B ρ ρ' hB γ _
-theorem funRepDualEquiv_apply [Finite N] (hN : ∀ v : N, m • v = 0) (hbij : Function.Bijective fun w : N' => B.flip w)
-    (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) (f : S → N) (σ : S) (w : N') :
-    (funRepDualEquiv (S := S) B ρ ρ' hN hbij hB).toEq f σ w = B (f σ) w := rfl
-end eq
-def cTrans {Γ T Λ Λ' : Type} [Group Γ] [CommRing T] [CommRing Λ] [CommRing Λ'] {M : Rep.{0} T Γ} {M' : Rep.{0} Λ Γ}
-    {M'' : Rep.{0} Λ' Γ} (E : CoefficientEquivalenceCochains.CoefEqv M M') (E' : CoefficientEquivalenceCochains.CoefEqv M' M'') : CoefficientEquivalenceCochains.CoefEqv M M'' :=
-  ⟨E.toEq.trans E'.toEq, fun γ v => by simp only [AddEquiv.trans_apply]; rw [E.comm, E'.comm]⟩
-end EvaluationBidualCardinality
-end IntegralDuality
-namespace IntegralDuality
-namespace EvaluationBidualCardinality
 section gen
 variable {Γ Y T : Type} [Group Γ] [MulAction Γ Y] [CommRing T] {𝒜 ℬ : InvariantDownwardFamily Γ Y} {M : Rep.{0} T Γ}
-def cochainCastDegree {a b : ℕ} (e : a = b) (f : coch 𝒜 ℬ M a) : coch 𝒜 ℬ M b := by subst e; exact f
-theorem cochainCastDegree_val {a b : ℕ} (e : a = b) (f : coch 𝒜 ℬ M a) (y : Fin (b + 1) → Y) :
-    (cochainCastDegree e f).1 y = f.1 (fun i => y (Fin.cast (by omega) i)) := by subst e; rfl
-theorem d_cls {a : ℕ} (K : coch 𝒜 ℬ M a) : IsCls (dCo 𝒜 ℬ M a K) 0 := by
-  obtain ⟨x, hx⟩ := (CocycleClassesInCohomology.cyc_cls _).1 (dCo_dCo 𝒜 ℬ M a K)
-  have := (CocycleClassesInCohomology.cls_eq_iff hx CocycleClassesInCohomology.cls_zero).2 (by rw [sub_zero]; exact ⟨K, rfl⟩)
-  rwa [this] at hx
-theorem isCls_cochainCastDegree_dCo_zero {a b : ℕ} (e : a + 1 = b) (K : coch 𝒜 ℬ M a) : IsCls (cochainCastDegree e (dCo 𝒜 ℬ M a K)) 0 := by
-  subst e; exact d_cls K
-theorem eq_zero_or_exists_dCo_of_mem_bdy {d : ℕ} {f : coch 𝒜 ℬ M d} (h : f ∈ boundary₂ 𝒜 ℬ M d) :
-    f = 0 ∨ ∃ (b : ℕ) (e : b + 1 = d) (w : coch 𝒜 ℬ M b),
-      ∀ y, f.1 y = (dCo 𝒜 ℬ M b w).1 (fun i => y (Fin.cast (by omega) i)) := by
-  cases d with
-  | zero => exact Or.inl ((Submodule.mem_bot T).1 h)
-  | succ b =>
-    obtain ⟨w, hw⟩ := h
-    exact Or.inr ⟨b, rfl, w, fun y => by rw [← hw]; rfl⟩
 theorem cocyc {n : ℕ} {f : coch 𝒜 ℬ M n} {x : Hy 𝒜 ℬ M n} (h : IsCls f x) : dCo 𝒜 ℬ M n f = 0 :=
   (CocycleClassesInCohomology.cyc_cls f).2 ⟨x, h⟩
-theorem altS_cast {Z V : Type} [AddCommGroup V] {a b : ℕ} (e : a = b) (Φ : (Fin a → Z) → V) (u : Fin (b + 1) → Z) :
-    alternatingFaceSum b (fun y => Φ (fun i => y (Fin.cast e i))) u = alternatingFaceSum a Φ (fun i => u (Fin.cast (by omega) i)) := by
-  subst e; rfl
 end gen
 section wide
 variable {Γ Y T Λ : Type} [Group Γ] [MulAction Γ Y] [CommRing T] [CommRing Λ] {ℬ : InvariantDownwardFamily Γ Y} {M : Rep.{0} T Γ}
@@ -916,181 +792,7 @@ theorem cochT_mem_bdy {𝒜 ℬ : InvariantDownwardFamily Γ Y} {M' : Rep.{0} Λ
     (h : f ∈ boundary₂ 𝒜 ℬ M n) : CoefficientEquivalenceCochains.cochainTransport 𝒜 ℬ E n f ∈ boundary₂ 𝒜 ℬ M' n :=
   CoefficientEquivalenceCochains.mem_bdy_of_cochT_mem_bdy E.symm n _ (by rw [CoefficientEquivalenceCochains.cochainTransport_symm_apply]; exact h)
 end wide
-section lift
-variable {Γ Y S T : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S] [CommRing T] {𝒜 ℬ : InvariantDownwardFamily Γ Y} {A : Rep.{0} T Γ}
-def cochainLiftSnd {n : ℕ} (f : coch 𝒜 ℬ (funRep S A) n) : coch 𝒜 ℬ (funRep (S × S) A) n :=
-  ⟨fun y p => f.1 y p.2, fun γ y => funext fun p => by
-      show f.1 (γ • y) p.2 = A.ρ γ (f.1 y (γ⁻¹ • p).2)
-      rw [f.2.1]; rfl,
-   fun y h => funext fun p => by show f.1 y p.2 = 0; rw [f.2.2 y h]; rfl⟩
-def cochainLiftFst {n : ℕ} (f : coch 𝒜 ℬ (funRep S A) n) : coch 𝒜 ℬ (funRep (S × S) A) n :=
-  ⟨fun y p => f.1 y p.1, fun γ y => funext fun p => by
-      show f.1 (γ • y) p.1 = A.ρ γ (f.1 y (γ⁻¹ • p).1)
-      rw [f.2.1]; rfl,
-   fun y h => funext fun p => by show f.1 y p.1 = 0; rw [f.2.2 y h]; rfl⟩
-theorem dCo_cochainLiftSnd_eq_zero {n : ℕ} (f : coch 𝒜 ℬ (funRep S A) n) (h : dCo 𝒜 ℬ _ n f = 0) : dCo 𝒜 ℬ _ n (cochainLiftSnd f) = 0 :=
-  Subtype.ext (funext fun y => funext fun p => by
-    have := congrFun (congrArg Subtype.val h) y
-    rw [dCo_val] at this ⊢
-    split_ifs with hy
-    · rw [if_pos hy] at this
-      have h2 := congrFun this p.2
-      simp only [alternatingFaceSum, Finset.sum_apply, Pi.smul_apply] at h2 ⊢
-      exact h2
-    · rfl)
-theorem dCo_cochainLiftFst_eq_zero {n : ℕ} (f : coch 𝒜 ℬ (funRep S A) n) (h : dCo 𝒜 ℬ _ n f = 0) : dCo 𝒜 ℬ _ n (cochainLiftFst f) = 0 :=
-  Subtype.ext (funext fun y => funext fun p => by
-    have := congrFun (congrArg Subtype.val h) y
-    rw [dCo_val] at this ⊢
-    split_ifs with hy
-    · rw [if_pos hy] at this
-      have h2 := congrFun this p.1
-      simp only [alternatingFaceSum, Finset.sum_apply, Pi.smul_apply] at h2 ⊢
-      exact h2
-    · rfl)
-end lift
-section ev
-variable {Γ : Type} [Group Γ] {p k : ℕ} (A : Rep.{0} (ZMod (p ^ k)) Γ)
-def dualEvaluationPairing : (dualRep A).V →ₗ[ZMod (p ^ k)] A.V →ₗ[ZMod (p ^ k)] (trivialZModPowRep Γ p k).V := LinearMap.id
-theorem dualEvaluationPairing_apply (φ : (dualRep A).V) (v : A.V) : dualEvaluationPairing A φ v = φ v := rfl
-theorem dualEvaluationPairing_invariant (γ : Γ) (φ : (dualRep A).V) (v : A.V) :
-    dualEvaluationPairing A ((dualRep A).ρ γ φ) (A.ρ γ v) = (trivialZModPowRep Γ p k).ρ γ (dualEvaluationPairing A φ v) := by
-  show (Representation.dual A.ρ γ φ) (A.ρ γ v) = φ v
-  rw [Representation.dual_apply, Module.Dual.transpose_apply, LinearMap.comp_apply, ← Module.End.mul_apply, ← map_mul,
-    inv_mul_cancel, map_one, Module.End.one_apply]
-end ev
 end EvaluationBidualCardinality
-end IntegralDuality
-end
-end
-section
-open CategoryTheory
-open ArithmeticGroupCohomology (funRep funRho)
-open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-namespace CupProductPairingVanishing
-open EvaluationBidualCardinality
-section leib
-variable {Γ Y S : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S] {p k : ℕ} (A : Rep.{0} (ZMod (p ^ k)) Γ)
-theorem cupF_leibniz_of_right_cocycle (hC : CupLaw) {a b : ℕ} {ℬ ℬ' : InvariantDownwardFamily Γ Y} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a)
-    (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) (hg : dCo _ _ _ b g = 0) (y : Fin (a + b + 2) → Γ × Y) (σ : S) :
-    tupleCupProduct (S := S) (fun u v => dualEvaluationPairing A u v) (a := a + 1) (dCo _ _ _ a f).1 g.1 (fun i => y (Fin.cast (by omega) i)) σ =
-      alternatingFaceSum (a + b + 1) (tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1) y σ := by
-  rw [((hC Γ Y S (ZMod (p ^ k)) (dualRep A) A (trivialZModPowRep Γ p k) (dualEvaluationPairing A) ℬ ℬ' ℬ a b (dualEvaluationPairing_invariant A) (Or.inl fun _ h => h)) f g).2 y σ, hg]
-  simp [tupleCupProduct]
-theorem cupF_leibniz_of_left_cocycle (hC : CupLaw) {a b : ℕ} {ℬ ℬ' : InvariantDownwardFamily Γ Y} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a)
-    (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) (hf : dCo _ _ _ a f = 0) (y : Fin (a + b + 2) → Γ × Y) (σ : S) :
-    tupleCupProduct (S := S) (fun u v => dualEvaluationPairing A u v) (b := b + 1) f.1 (dCo _ _ _ b g).1 (fun i => y (Fin.cast (by omega) i)) σ =
-      (-1 : ZMod (p ^ k)) ^ a • alternatingFaceSum (a + b + 1) (tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1) y σ := by
-  rw [((hC Γ Y S (ZMod (p ^ k)) (dualRep A) A (trivialZModPowRep Γ p k) (dualEvaluationPairing A) ℬ ℬ' ℬ a b (dualEvaluationPairing_invariant A) (Or.inl fun _ h => h)) f g).2 y σ, hf]
-  simp only [tupleCupProduct, Submodule.coe_zero, Pi.zero_apply, map_zero, LinearMap.zero_apply, zero_add, smul_smul, ← pow_add,
-    ← two_mul, pow_mul, neg_one_sq, one_pow, one_smul]
-theorem leibniz_altS_cupF_eq_zero_of_cocycles (hC : CupLaw) {a b : ℕ} {ℬ ℬ' : InvariantDownwardFamily Γ Y} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a)
-    (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) (hf : dCo _ _ _ a f = 0) (hg : dCo _ _ _ b g = 0)
-    (y : Fin (a + b + 2) → Γ × Y) (σ : S) : alternatingFaceSum (a + b + 1) (tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1) y σ = 0 := by
-  rw [((hC Γ Y S (ZMod (p ^ k)) (dualRep A) A (trivialZModPowRep Γ p k) (dualEvaluationPairing A) ℬ ℬ' ℬ a b (dualEvaluationPairing_invariant A) (Or.inl fun _ h => h)) f g).2 y σ, hf, hg]
-  simp [tupleCupProduct]
-theorem cup_mem (hC : CupLaw) {a b : ℕ} {ℬ ℬ' ℬ'' : InvariantDownwardFamily Γ Y} (hB : (∀ B, ℬ''.mem B → ℬ.mem B) ∨ (∀ B, ℬ''.mem B → ℬ'.mem B))
-    (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a) (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) :
-    tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1 ∈ coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ''.fr (funRep S (trivialZModPowRep Γ p k)) (a + b) :=
-  ((hC Γ Y S (ZMod (p ^ k)) (dualRep A) A (trivialZModPowRep Γ p k) (dualEvaluationPairing A) ℬ ℬ' ℬ'' a b (dualEvaluationPairing_invariant A) hB) f g).1
-end leib
-section chase
-variable {Γ Y S : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S] {p k : ℕ} (A : Rep.{0} (ZMod (p ^ k)) Γ)
-theorem dCo_all {T : Type} [CommRing T] {ℬ : InvariantDownwardFamily Γ Y} {M : Rep.{0} T Γ} {a : ℕ} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr M a) (y) :
-    (dCo _ _ M a f).1 y = alternatingFaceSum (a + 1) f.1 y := if_pos trivial
-theorem cup_inv {a b : ℕ} {ℬ ℬ' : InvariantDownwardFamily Γ Y} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a)
-    (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) (γ : Γ) (y : Fin (a + b + 1) → Γ × Y) (s : S) :
-    tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1 (γ • y) (γ • s) = tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1 y s := by
-  show dualEvaluationPairing A (f.1 (γ • fun (i : Fin (a + 1)) => y ⟨i, by omega⟩) (γ • s))
-      (g.1 (γ • fun (i : Fin (b + 1)) => y ⟨a + i, by omega⟩) (γ • s)) =
-    dualEvaluationPairing A (f.1 (fun (i : Fin (a + 1)) => y ⟨i, by omega⟩) s) (g.1 (fun (i : Fin (b + 1)) => y ⟨a + i, by omega⟩) s)
-  rw [f.2.1, g.2.1]
-  show dualEvaluationPairing A ((dualRep A).ρ γ (f.1 _ (γ⁻¹ • γ • s))) (A.ρ γ (g.1 _ (γ⁻¹ • γ • s))) = _
-  rw [inv_smul_smul, dualEvaluationPairing_invariant]; rfl
-theorem cup_van {a b : ℕ} {ℬ ℬ' : InvariantDownwardFamily Γ Y} (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ.fr (funRep S (dualRep A)) a)
-    (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr ℬ'.fr (funRep S A) b) (y : Fin (a + b + 1) → Γ × Y) (h : ℬ.fr.mem (Set.range y)) (s : S) :
-    tupleCupProduct (fun u v => dualEvaluationPairing A u v) f.1 g.1 y s = 0 := by
-  show dualEvaluationPairing A (f.1 (fun (i : Fin (a + 1)) => y ⟨i, by omega⟩) s) _ = 0
-  rw [f.2.2 _ (Or.inr (ℬ.fr.face y (fun i : Fin (a + 1) => (⟨i, by omega⟩ : Fin (a + b + 1))) h))]
-  show dualEvaluationPairing A 0 _ = 0
-  rw [map_zero, LinearMap.zero_apply]
-variable {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ}
-theorem aux_f (hC : CupLaw) {q : ℕ} (e1 : q + (n - q) = n) (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y).fr (funRep S (dualRep A)) q)
-    (tF : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (dualRep A)) q) (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S A) (n - q))
-    (hg0 : dCo _ _ _ _ g = 0) (hb : f - widen tF ∈ boundary₂ _ _ _ q) (h : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) n)
-    {x : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n} (hh : IsCls h x)
-    (cupProductCompat : ∀ u σ, h.1 u σ = tupleCupProduct (S := S) (fun (φ : Module.Dual (ZMod (p ^ k)) A.V) v => φ v) f.1 g.1
-      (fun i => u (Fin.cast (by omega) i)) σ) :
-    IsCls (cochainCastDegree e1 ⟨_, cup_mem A hC (Or.inr fun _ h => h) tF g⟩) x := by
-  rcases eq_zero_or_exists_dCo_of_mem_bdy hb with h0 | ⟨q', eq', E, hE⟩
-  · have hf : f = widen tF := sub_eq_zero.1 h0
-    refine CocycleClassesInCohomology.cls_congr hh (Subtype.ext (funext fun u => funext fun σ => ?_))
-    rw [cupProductCompat, cochainCastDegree_val, hf]; rfl
-  · subst eq'
-    have key : ∀ y, f.1 y = tF.1 y + (dCo _ _ _ q' E).1 (fun i => y (Fin.cast (by omega) i)) := fun y => by
-      rw [← hE y, Submodule.coe_sub, Pi.sub_apply, widen_val, add_sub_cancel]
-    have e2 : q' + (n - (q' + 1)) + 1 = n := by omega
-    let K : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) (q' + (n - (q' + 1))) :=
-      ⟨_, cup_mem A hC (Or.inr fun _ h => h) E g⟩
-    refine CocycleClassesInCohomology.cls_congr (x := x) (by simpa using CocycleClassesInCohomology.cls_sub hh (isCls_cochainCastDegree_dCo_zero e2 K))
-      (Subtype.ext (funext fun u => funext fun σ => ?_))
-    rw [Submodule.coe_sub, Pi.sub_apply, Pi.sub_apply, cupProductCompat, cochainCastDegree_val, cochainCastDegree_val, dCo_all]
-    rw [← cupF_leibniz_of_right_cocycle A hC E g hg0, sub_eq_iff_eq_add]
-    simp only [tupleCupProduct]
-    rw [key, Pi.add_apply, LinearMap.add_apply]
-    rfl
-theorem pair_zero (hC : CupLaw) (X : HoroballGeometricDatum S 𝒮 n) (tr : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n →ₗ[ZMod (p ^ k)] ZMod (p ^ k))
-    (c : S → S → ℤ) (hT : TrTwo X p k tr c) {q : ℕ} (hq : q ≤ n)
-    (F₀ tF₀ : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (dualRep A)) q) (hF₀ : dCo _ _ _ q F₀ = 0)
-    (htF : ∀ u σ w, tF₀.1 u σ w = ∑ᶠ τ, c σ τ • F₀.1 u τ w)
-    (ht' : ∀ g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S A) (n - q), dCo _ _ _ _ g = 0 →
-      ∃ g' : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S A) (n - q), widen g' ∈ boundary₂ _ _ _ (n - q) ∧
-        ∀ u u' σ, F₀.1 u' σ (g'.1 u σ) = ∑ᶠ τ, c τ σ • F₀.1 u' σ (g.1 u τ))
-    (w : Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y) (funRep S (dualRep A)) q) (hw : IsCls (widen tF₀) w) :
-    ∀ y x, Pairs hq A w y x → tr x = 0 := by
-  rintro y x ⟨f, g, h, hf, hg, hh, cupProductCompat⟩
-  have hg0 : dCo _ _ _ _ g = 0 := cocyc hg
-  obtain ⟨g', hg'b, hg'⟩ := ht' g hg0
-  have e1 : q + (n - q) = n := by omega
-  have hvx := aux_f A hC e1 f tF₀ g hg0 ((CocycleClassesInCohomology.cls_eq_iff hf hw).1 rfl) h hh cupProductCompat
-  have hv' : ∃ v' : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) n, IsCls v' 0 ∧
-      ∀ u σ, v'.1 u σ = tupleCupProduct (fun u v => dualEvaluationPairing A u v) F₀.1 g'.1 (fun i => u (Fin.cast (by omega) i)) σ := by
-    rcases eq_zero_or_exists_dCo_of_mem_bdy hg'b with h0 | ⟨b, eb, W, hW⟩
-    · refine ⟨0, CocycleClassesInCohomology.cls_zero, fun u σ => ?_⟩
-      have e0 : g'.1 = 0 := congrArg Subtype.val h0
-      show (0 : ZMod (p ^ k)) = dualEvaluationPairing A _ (g'.1 _ σ)
-      rw [e0]; show (0 : ZMod (p ^ k)) = dualEvaluationPairing A _ 0; rw [map_zero]
-    · have e3 : q + b + 1 = n := by omega
-      have hW' : ∀ y, g'.1 y = (dCo _ _ _ b W).1 (fun i => y (Fin.cast (by omega) i)) := fun y => hW y
-      let K : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) (q + b) := ⟨_, cup_mem A hC (Or.inl fun _ h => h) F₀ W⟩
-      refine ⟨(-1 : ZMod (p ^ k)) ^ q • cochainCastDegree e3 (dCo _ _ _ _ K), by
-        simpa using CocycleClassesInCohomology.cls_smul ((-1 : ZMod (p ^ k)) ^ q) (isCls_cochainCastDegree_dCo_zero e3 K), fun u σ => ?_⟩
-      have k3 : tupleCupProduct (fun u v => dualEvaluationPairing A u v) F₀.1 g'.1 (fun i => u (Fin.cast (by omega) i)) σ =
-          (-1 : ZMod (p ^ k)) ^ q • alternatingFaceSum (q + b + 1) (tupleCupProduct (fun u v => dualEvaluationPairing A u v) F₀.1 W.1)
-            (fun i => u (Fin.cast (by omega) i)) σ := by
-        rw [← cupF_leibniz_of_left_cocycle A hC F₀ W hF₀]
-        simp only [tupleCupProduct]
-        rw [hW']
-        rfl
-      rw [Submodule.coe_smul, Pi.smul_apply, Pi.smul_apply, cochainCastDegree_val, dCo_all, k3]
-  obtain ⟨v', hv'c, hv'v⟩ := hv'
-  refine (hT (fun u σ τ => tupleCupProduct (S := S × S) (fun u v => dualEvaluationPairing A u v) (cochainLiftSnd F₀).1 (cochainLiftFst g).1
-    (fun i => u (Fin.cast (by omega) i)) (σ, τ)) ?_ ?_ ?_ _ v' x 0 ?_ ?_ hvx hv'c).trans (map_zero tr)
-  · intro γ u σ τ; exact cup_inv A (cochainLiftSnd F₀) (cochainLiftFst g) γ _ (σ, τ)
-  · intro u hu; funext σ τ; exact cup_van A (cochainLiftSnd F₀) (cochainLiftFst g) _ (𝒮.fr.face u _ hu) (σ, τ)
-  · intro u' σ τ
-    refine (altS_cast (by omega) (fun z => tupleCupProduct (S := S × S) (fun u v => dualEvaluationPairing A u v) (cochainLiftSnd F₀).1 (cochainLiftFst g).1 z (σ, τ)) u').trans ?_
-    refine Eq.trans ?_ (leibniz_altS_cupF_eq_zero_of_cocycles (S := S × S) A hC (cochainLiftSnd F₀) (cochainLiftFst g) (dCo_cochainLiftSnd_eq_zero F₀ hF₀) (dCo_cochainLiftFst_eq_zero g hg0)
-      (fun i => u' (Fin.cast (by omega) i)) (σ, τ))
-    simp only [alternatingFaceSum, Finset.sum_apply, Pi.smul_apply]
-  · intro u σ; rw [cochainCastDegree_val]; exact htF (fun i => u ⟨i, by omega⟩) σ (g.1 (fun i => u ⟨q + i, by omega⟩) σ)
-  · intro u σ; rw [hv'v]; exact hg' (fun i => u ⟨q + i, by omega⟩) (fun i => u ⟨i, by omega⟩) σ
-end chase
-end CupProductPairingVanishing
 end IntegralDuality
 end
 end
@@ -1110,269 +812,16 @@ def IntAnnihilates (z : ℤ) : Prop := ∀ v : N, z • v = 0
 def cosetRepresentativeQuotient (σ τ : Cos ι K) : 𝒢 := (cosOut ι σ)⁻¹ * cosOut ι τ
 def integralCosetKernel (σ τ : Cos ι K) : ℤ := if IntAnnihilates N (c (cosetRepresentativeQuotient ι σ τ)) then 0 else ((c (cosetRepresentativeQuotient ι σ τ) : ZMod m).val : ℤ)
 variable {N ι m c}
-theorem intAnnihilates_congr (hN : ∀ v : N, m • v = 0) {z z' : ℤ} (h : (z : ZMod m) = z') : IntAnnihilates N z ↔ IntAnnihilates N z' := by
-  unfold IntAnnihilates
-  constructor
-  · intro hz v; rw [← BoundedKernelZsmul.zsmulCongr hN h]; exact hz v
-  · intro hz v; rw [BoundedKernelZsmul.zsmulCongr hN h]; exact hz v
 theorem cast_val (z : ℤ) : (((z : ZMod m).val : ℤ) : ZMod m) = z := by
   rw [Int.cast_natCast, ZMod.natCast_zmod_val]
-theorem integralCosetKernel_smul (hN : ∀ v : N, m • v = 0) (σ τ : Cos ι K) (v : N) : integralCosetKernel N ι m c σ τ • v = c (cosetRepresentativeQuotient ι σ τ) • v := by
-  unfold integralCosetKernel
-  split_ifs with h
-  · rw [zero_smul, h v]
-  · exact BoundedKernelZsmul.zsmulCongr hN (cast_val _) v
 theorem integralCosetKernel_eq_zero_or_cast_eq (σ τ : Cos ι K) :
     (integralCosetKernel N ι m c σ τ = 0 ∧ IntAnnihilates N (c (cosetRepresentativeQuotient ι σ τ))) ∨ ((integralCosetKernel N ι m c σ τ : ZMod m) = c (cosetRepresentativeQuotient ι σ τ)) := by
   unfold integralCosetKernel
   split_ifs with h
   · exact Or.inl ⟨rfl, h⟩
   · exact Or.inr (cast_val _)
-theorem not_intAnnihilates_of_integralCosetKernel_ne_zero {σ τ : Cos ι K} (h : integralCosetKernel N ι m c σ τ ≠ 0) : ¬ IntAnnihilates N (c (cosetRepresentativeQuotient ι σ τ)) := by
-  intro h'; apply h; unfold integralCosetKernel; rw [if_pos h']
-theorem cast_cosetRepresentativeQuotient_smul (hc : ∀ x k, k ∈ K → (c (k * x) : ZMod m) = c x ∧ (c (x * k) : ZMod m) = c x) (γ : Γ) (σ τ : Cos ι K) :
-    (c (cosetRepresentativeQuotient ι (γ • σ) (γ • τ)) : ZMod m) = c (cosetRepresentativeQuotient ι σ τ) := by
-  obtain ⟨k1, hk1, e1⟩ := BoundedKernelZsmul.exists_cosOut_smul_eq ι γ σ
-  obtain ⟨k2, hk2, e2⟩ := BoundedKernelZsmul.exists_cosOut_smul_eq ι γ τ
-  unfold cosetRepresentativeQuotient
-  rw [e1, e2, show (ι γ * cosOut ι σ * k1)⁻¹ * (ι γ * cosOut ι τ * k2) = k1⁻¹ * ((cosOut ι σ)⁻¹ * cosOut ι τ) * k2 by group,
-    (hc _ k2 hk2).2, (hc _ k1⁻¹ (K.inv_mem hk1)).1]
-theorem ct_inv (hN : ∀ v : N, m • v = 0) (hc : ∀ x k, k ∈ K → (c (k * x) : ZMod m) = c x ∧ (c (x * k) : ZMod m) = c x)
-    (γ : Γ) (σ τ : Cos ι K) : integralCosetKernel N ι m c (γ • σ) (γ • τ) = integralCosetKernel N ι m c σ τ := by
-  have h := cast_cosetRepresentativeQuotient_smul hc γ σ τ
-  unfold integralCosetKernel
-  rw [h, if_congr (intAnnihilates_congr hN h) rfl rfl]
 variable {Λ : Type} [CommRing Λ] [Module Λ N]
-theorem cosetZsmulKernel_ne_of_integralCosetKernel_ne_zero (σ τ : Cos ι K) (h : integralCosetKernel N ι m c σ τ ≠ 0) : BoundedKernelZsmul.cosetZsmulKernel (Λ := Λ) (N := N) K ι c σ τ ≠ 0 := by
-  intro e; apply not_intAnnihilates_of_integralCosetKernel_ne_zero h; intro v
-  have := LinearMap.congr_fun e v
-  rw [BoundedKernelZsmul.cosetZsmulKernel_apply] at this
-  exact this
-theorem integralCosetKernel_row_finite (ρ : Representation Λ Γ N) (hk : Top.IsKer ρ (BoundedKernelZsmul.cosetZsmulKernel K ι c)) (σ : Cos ι K) :
-    {τ | integralCosetKernel N ι m c σ τ ≠ 0}.Finite := (hk.row σ).subset fun τ h => cosetZsmulKernel_ne_of_integralCosetKernel_ne_zero σ τ h
-theorem integralCosetKernel_col_finite (ρ : Representation Λ Γ N) (hk : Top.IsKer ρ (BoundedKernelZsmul.cosetZsmulKernel K ι c)) (τ : Cos ι K) :
-    {σ | integralCosetKernel N ι m c σ τ ≠ 0}.Finite := (hk.col τ).subset fun σ h => cosetZsmulKernel_ne_of_integralCosetKernel_ne_zero σ τ h
-theorem bd_mono {S Y : Type} [MulAction Γ S] [MulAction Γ Y] {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum S 𝒮 n) {A B : Type}
-    [Zero A] [Zero B] {φ : S → S → A} {ψ : S → S → B} (h : X.Bd φ) (hψ : ∀ σ τ, ψ σ τ ≠ 0 → φ σ τ ≠ 0) : X.Bd ψ := by
-  obtain ⟨C, hC1, hC⟩ := h
-  exact ⟨C, hC1, fun σ τ h' => hC σ τ (hψ σ τ h')⟩
-theorem bd_of_fin {Y : Type} [MulAction Γ Y] {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum (Cos ι K) 𝒮 n)
-    (hX : ∀ h : 𝒢, ∃ c : ℝ, 0 < c ∧ ∀ ℓ g x, X.ht ℓ (cosMk ι K (g * h)) x ≤ c * X.ht ℓ (cosMk ι K g) x)
-    {A : Type} [Zero A] (φ : Cos ι K → Cos ι K → A) (F : Finset 𝒢)
-    (hF : ∀ σ τ, φ σ τ ≠ 0 → ∃ g ∈ F, cosMk ι K (cosOut ι σ * g) = τ) : X.Bd φ := by
-  choose C hC0 hC using hX
-  refine ⟨1 + ∑ g ∈ F, C g, ?_, fun σ τ h ℓ x => ?_⟩
-  · have := Finset.sum_nonneg fun g (_ : g ∈ F) => (hC0 g).le
-    linarith
-  · obtain ⟨g, hg, e⟩ := hF σ τ h
-    have h1 := hC g ℓ (cosOut ι σ) x
-    rw [e, cosMk_cosOut] at h1
-    have h2 : C g ≤ 1 + ∑ g ∈ F, C g := by
-      have := Finset.single_le_sum (fun g (_ : g ∈ F) => (hC0 g).le) hg
-      linarith
-    have h3 := X.pos ℓ σ x
-    nlinarith
-theorem aux_boundedness {Y : Type} [MulAction Γ Y] {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum (Cos ι K) 𝒮 n)
-    (hX : ∀ h : 𝒢, ∃ c : ℝ, 0 < c ∧ ∀ ℓ g x, X.ht ℓ (cosMk ι K (g * h)) x ≤ c * X.ht ℓ (cosMk ι K g) x)
-    (xa : MonoidAlgebra Λ 𝒢) (hA : ∀ x, ArithmeticGroupCohomology.cosetCoef K xa x = (c x : Λ)) : X.Bd (integralCosetKernel N ι m c) :=
-  bd_mono X (BoundedKernelZsmul.bdKer (Λ := Λ) (N := N) ι c X hX xa hA) fun σ τ h => cosetZsmulKernel_ne_of_integralCosetKernel_ne_zero σ τ h
-theorem bounded_integralCosetKernel_transpose (hN : ∀ v : N, m • v = 0) {Y : Type} [MulAction Γ Y] {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum (Cos ι K) 𝒮 n)
-    (hX : ∀ h : 𝒢, ∃ c : ℝ, 0 < c ∧ ∀ ℓ g x, X.ht ℓ (cosMk ι K (g * h)) x ≤ c * X.ht ℓ (cosMk ι K g) x)
-    (xa' : MonoidAlgebra (ZMod m) 𝒢) (hA' : ∀ x, ArithmeticGroupCohomology.cosetCoef K xa' x = (c x⁻¹ : ZMod m)) :
-    X.Bd (fun σ τ => integralCosetKernel N ι m c τ σ) := by
-  refine bd_of_fin X hX _ xa'.coeff.support fun σ τ h => ?_
-  have h1 := not_intAnnihilates_of_integralCosetKernel_ne_zero h
-  have h2 : ArithmeticGroupCohomology.cosetCoef K xa' ((cosOut ι σ)⁻¹ * cosOut ι τ) ≠ 0 := by
-    rw [hA', show ((cosOut ι σ)⁻¹ * cosOut ι τ)⁻¹ = cosetRepresentativeQuotient ι τ σ by unfold cosetRepresentativeQuotient; group]
-    intro e; apply h1; intro v
-    rw [BoundedKernelZsmul.zsmulCongr hN (w := 0) (by rw [e]; simp), zero_smul]
-  obtain ⟨g, hg, e⟩ := BoundedKernelZsmul.cc_ne ι xa' _ _ h2
-  exact ⟨g, hg, e.trans (cosMk_cosOut ι τ)⟩
 end BoundedIntegralKernels
-end IntegralDuality
-end
-end
-section
-open CategoryTheory
-open ArithmeticGroupCohomology (funRep)
-open ArithmeticGroupCohomology.Top (Cos)
-open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-namespace RowColumnSumKilling
-open CosetRepresentativeEquiv (cosOut cosMk_cosOut)
-open BoundedIntegralKernels (IntAnnihilates cosetRepresentativeQuotient integralCosetKernel integralCosetKernel_eq_zero_or_cast_eq)
-variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] {K : Subgroup 𝒢} {N N' : Type} [AddCommGroup N] [AddCommGroup N'] (ι : Γ →* 𝒢)
-  {m : ℕ} [NeZero m] [Module (ZMod m) N'] (B : N →+ N' →+ ZMod m) (c : 𝒢 → ℤ)
-theorem sum_row (σ : Cos ι K) (hfin : {τ | ¬ IntAnnihilates N (c (cosetRepresentativeQuotient ι σ τ))}.Finite) (F : Cos ι K → N) (w : N') :
-    B (∑ᶠ τ, c (cosetRepresentativeQuotient ι σ τ) • F τ) w = ∑ᶠ τ, integralCosetKernel N ι m c σ τ • B (F τ) w := by
-  have hs : (Function.support fun τ => c (cosetRepresentativeQuotient ι σ τ) • F τ).Finite :=
-    hfin.subset fun τ h hk => h (hk (F τ))
-  show B.flip w (∑ᶠ τ, c (cosetRepresentativeQuotient ι σ τ) • F τ) = _
-  rw [AddMonoidHom.map_finsum _ hs]
-  refine finsum_congr fun τ => ?_
-  rw [AddMonoidHom.flip_apply]
-  rcases integralCosetKernel_eq_zero_or_cast_eq (N := N) (m := m) (c := c) σ τ with ⟨h0, hk⟩ | hcast
-  · rw [hk (F τ), map_zero, AddMonoidHom.zero_apply, h0, zero_smul]
-  · rw [map_zsmul, AddMonoidHom.smul_apply, zsmul_eq_mul, zsmul_eq_mul, hcast]
-theorem sum_col (σ : Cos ι K) (hfin : {τ | (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) ≠ 0}.Finite) (v : N) (g : Cos ι K → N') :
-    B v (∑ᶠ τ, (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) • g τ) = ∑ᶠ τ, integralCosetKernel N ι m c τ σ • B v (g τ) := by
-  have hs : (Function.support fun τ => (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) • g τ).Finite :=
-    hfin.subset fun τ h hk => h (by show (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) • g τ = 0; rw [hk, zero_smul])
-  rw [AddMonoidHom.map_finsum _ hs]
-  refine finsum_congr fun τ => ?_
-  have e1 : B v ((c (cosetRepresentativeQuotient ι τ σ) : ZMod m) • g τ) = (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) • B v (g τ) :=
-    ((B v).toZModLinearMap m).map_smul _ _
-  rw [e1]
-  rcases integralCosetKernel_eq_zero_or_cast_eq (N := N) (m := m) (c := c) τ σ with ⟨h0, hk⟩ | hcast
-  · rw [h0, zero_smul, Int.cast_smul_eq_zsmul, ← AddMonoidHom.smul_apply, ← map_zsmul, hk v, map_zero,
-      AddMonoidHom.zero_apply]
-  · rw [← hcast, Int.cast_smul_eq_zsmul]
-theorem col_fin (xa' : MonoidAlgebra (ZMod m) 𝒢) (hA' : ∀ x, ArithmeticGroupCohomology.cosetCoef K xa' x = (c x⁻¹ : ZMod m)) (σ : Cos ι K) :
-    {τ | (c (cosetRepresentativeQuotient ι τ σ) : ZMod m) ≠ 0}.Finite := by
-  refine ((xa'.coeff.support.image fun g => cosMk ι K (cosOut ι σ * g)).finite_toSet).subset fun τ h => ?_
-  have h1 : ArithmeticGroupCohomology.cosetCoef K xa' ((cosOut ι σ)⁻¹ * cosOut ι τ) ≠ 0 := by
-    rw [hA', show ((cosOut ι σ)⁻¹ * cosOut ι τ)⁻¹ = cosetRepresentativeQuotient ι τ σ by unfold cosetRepresentativeQuotient; group]; exact h
-  obtain ⟨g, hg, e⟩ := BoundedKernelZsmul.cc_ne ι xa' _ _ h1
-  exact Finset.mem_coe.2 (Finset.mem_image.2 ⟨g, hg, e.trans (cosMk_cosOut ι τ)⟩)
-end RowColumnSumKilling
-end IntegralDuality
-namespace IntegralDuality
-namespace RowColumnSumKilling
-open CosetRepresentativeEquiv (cosOut)
-open BoundedIntegralKernels (integralCosetKernel cosetRepresentativeQuotient IntAnnihilates)
-open EvaluationBidualCardinality (widen widen_val widen_cls cochT_mem_bdy cocyc)
-variable {Λ T Γ 𝒢 N N' Y : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [Group Γ] [Group 𝒢] [AddCommGroup N]
-  [Module Λ N] [AddCommGroup N'] [MulAction Γ Y] {K : Subgroup 𝒢} (a : (ArithmeticGroupCohomology.Level.triv Λ K).Act T)
-  (ρ : Representation Λ Γ N) (ι : Γ →* 𝒢) (𝒮 : InvariantDownwardFamily Γ Y) {n p k : ℕ} [NeZero (p ^ k)] [Module (ZMod (p ^ k)) N']
-  (ρ' : Representation (ZMod (p ^ k)) Γ N') {T' : Type} [CommRing T'] [Algebra (ZMod (p ^ k)) T']
-  (a' : (ArithmeticGroupCohomology.Level.triv (ZMod (p ^ k)) K).Act T') (B : N →+ N' →+ ZMod (p ^ k))
-theorem gen_kill (hC : CupLaw) (hTr : TrEx) (hP : PsiBij) (hp : 0 < p) [Finite N]
-    (hN : ∀ v : N, (p ^ k : ℕ) • v = 0) (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w)
-    (hbij : Function.Bijective fun w : N' => B.flip w) (X : HoroballGeometricDatum (Cos ι K) 𝒮 n)
-    (hX : ∀ h : 𝒢, ∃ c : ℝ, 0 < c ∧ ∀ ℓ g x, X.ht ℓ (cosMk ι K (g * h)) x ≤ c * X.ht ℓ (cosMk ι K g) x)
-    (t : T) (t' : T') (c : 𝒢 → ℤ) (hA : ∀ g, ArithmeticGroupCohomology.cosetCoef K (a.op t) g = (c g : Λ))
-    (hA' : ∀ g, ArithmeticGroupCohomology.cosetCoef K (a'.op t') g = (c g⁻¹ : ZMod (p ^ k))) {q : ℕ} (hq : q ≤ n)
-    (i' : Hcs 𝒮 (AutomorphicCohomology.coefficientModule a' ρ' ι) (n - q) →ₗ[T'] groupCohomology (AutomorphicCohomology.coefficientModule a' ρ' ι) (n - q))
-    (hi'1 : ∀ x, toBd 𝒮 _ (n - q) (i' x) = 0)
-    (hi'2 : ∀ x, toBd InvariantDownwardFamily.all (AutomorphicCohomology.coefficientModule a' ρ' ι) (n - q) (i' x) = relMap (𝒜 := InvariantDownwardFamily.all) (ℬ := 𝒮) (𝒜' := InvariantDownwardFamily.all)
-      (ℬ' := InvariantDownwardFamily.emp) (fun _ a => a) (fun _ _ a => False.elim a) _ (n - q) x)
-    (hkill : ∀ z ∈ InteriorCohomology 𝒮 (AutomorphicCohomology.coefficientModule a' ρ' ι) (n - q), t' • z = 0) (x : Hcs 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) q) :
-    relMap (𝒜 := InvariantDownwardFamily.all) (ℬ := 𝒮) (𝒜' := InvariantDownwardFamily.all) (ℬ' := InvariantDownwardFamily.emp) (fun _ a => a) (fun _ _ a => False.elim a) _ q
-      (t • x) = 0 := by
-  have hc : ∀ x κ, κ ∈ K → (c (κ * x) : ZMod (p ^ k)) = c x ∧ (c (x * κ) : ZMod (p ^ k)) = c x := by
-    intro x κ hκ
-    constructor
-    · have h1 := hA' (κ * x)⁻¹
-      rw [inv_inv] at h1
-      rw [← h1, mul_inv_rev, CochainKillingCriterion.cosetCoef_mul_right K _ _ _ (K.inv_mem hκ), hA', inv_inv]
-    · have h1 := hA' (x * κ)⁻¹
-      rw [inv_inv] at h1
-      rw [← h1, mul_inv_rev, CochainKillingCriterion.cosetCoef_mul_left K _ (a'.mem t') _ _ (K.inv_mem hκ), hA', inv_inv]
-  have hk := BoundedKernelZsmul.isKer ρ ι c hN hc (a.op t) hA (a'.op t') hA'
-  obtain ⟨tr, hT1, hT2⟩ := hTr Γ Y (Cos ι K) 𝒮 n X p k hp (integralCosetKernel N ι (p ^ k) c) (BoundedIntegralKernels.ct_inv hN hc)
-    (BoundedIntegralKernels.integralCosetKernel_row_finite ρ hk) (BoundedIntegralKernels.integralCosetKernel_col_finite ρ hk) (BoundedIntegralKernels.aux_boundedness X hX (a.op t) hA) (BoundedIntegralKernels.bounded_integralCosetKernel_transpose hN X hX (a'.op t') hA')
-  let E := EvaluationBidualCardinality.cTrans (CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι) (EvaluationBidualCardinality.funRepDualEquiv (S := Cos ι K) B ρ ρ' hN hbij hB)
-  obtain ⟨F₀', hF₀'⟩ := CocycleClassesInCohomology.exists_cls x
-  let F₀ := CoefficientEquivalenceCochains.cochainTransport _ _ E q F₀'
-  let tF₀ := CoefficientEquivalenceCochains.cochainTransport _ _ E q (t • F₀')
-  have hF₀ : dCo _ _ _ q F₀ = 0 := by rw [← CoefficientEquivalenceCochains.cochainTransport_dCo, cocyc hF₀', map_zero]
-  have hw0 : dCo _ _ _ q (widen tF₀) = 0 := by
-    have e : widen tF₀ = CoefficientEquivalenceCochains.cochainTransport _ _ E q (widen (t • F₀')) := rfl
-    rw [e, ← CoefficientEquivalenceCochains.cochainTransport_dCo, cocyc (widen_cls (CocycleClassesInCohomology.cls_smul t hF₀')), map_zero]
-  obtain ⟨w, hw⟩ := (CocycleClassesInCohomology.cyc_cls _).1 hw0
-  have rowfin : ∀ σ, {τ | ¬ IntAnnihilates N (c (cosetRepresentativeQuotient ι σ τ))}.Finite := fun σ =>
-    (hk.row σ).subset fun τ h e => h (fun v => by
-      have := LinearMap.congr_fun e v
-      rwa [BoundedKernelZsmul.cosetZsmulKernel_apply] at this)
-  have htF : ∀ u σ w', tF₀.1 u σ w' = ∑ᶠ τ, integralCosetKernel N ι (p ^ k) c σ τ • F₀.1 u τ w' := by
-    intro u σ w'
-    show B ((CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq ((t • F₀').1 u) σ) w' =
-      ∑ᶠ τ, integralCosetKernel N ι (p ^ k) c σ τ • B ((CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq (F₀'.1 u) τ) w'
-    rw [Submodule.coe_smul, Pi.smul_apply, CosetRepresentativeEquiv.coefEquivCosetFunctions_smul]
-    have e : ∀ τ, ArithmeticGroupCohomology.cosetCoef K (a.op t) ((cosOut ι σ)⁻¹ * cosOut ι τ) • (CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq (F₀'.1 u) τ =
-        c (cosetRepresentativeQuotient ι σ τ) • (CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq (F₀'.1 u) τ := fun τ => by
-      rw [hA, Int.cast_smul_eq_zsmul]; rfl
-    rw [finsum_congr e]
-    exact sum_row ι B c σ (rowfin σ) _ w'
-  have ht' : ∀ g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep (Cos ι K) (Rep.of ρ')) (n - q), dCo _ _ _ _ g = 0 →
-      ∃ g' : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep (Cos ι K) (Rep.of ρ')) (n - q), widen g' ∈ boundary₂ _ _ _ (n - q) ∧
-        ∀ u u' σ, F₀.1 u' σ (g'.1 u σ) = ∑ᶠ τ, integralCosetKernel N ι (p ^ k) c τ σ • F₀.1 u' σ (g.1 u τ) := by
-    intro g hg0
-    let E' := CosetRepresentativeEquiv.coefEquivCosetFunctions a' ρ' ι
-    let G := CoefficientEquivalenceCochains.cochainTransport _ _ E'.symm (n - q) g
-    have hG : dCo _ _ _ _ G = 0 := by rw [← CoefficientEquivalenceCochains.cochainTransport_dCo, hg0, map_zero]
-    obtain ⟨y, hy⟩ := (CocycleClassesInCohomology.cyc_cls _).1 hG
-    refine ⟨CoefficientEquivalenceCochains.cochainTransport _ _ E' (n - q) (t' • G), ?_, fun u u' σ => ?_⟩
-    · have h1 : t' • i' y = 0 := hkill _ (LinearMap.mem_ker.2 (hi'1 y))
-      have h2 : relMap (𝒜 := InvariantDownwardFamily.all) (ℬ := 𝒮) (𝒜' := InvariantDownwardFamily.all) (ℬ' := InvariantDownwardFamily.emp) (fun _ a => a)
-          (fun _ _ a => False.elim a) _ (n - q) (t' • y) = 0 := by
-        rw [← hi'2, map_smul, h1, map_zero]
-      have h3 := widen_cls (CocycleClassesInCohomology.cls_smul t' hy)
-      rw [h2] at h3
-      have h4 : widen (t' • G) ∈ boundary₂ _ _ _ (n - q) := by
-        have := (CocycleClassesInCohomology.cls_eq_iff h3 CocycleClassesInCohomology.cls_zero).1 rfl
-        rwa [sub_zero] at this
-      exact cochT_mem_bdy E' _ _ h4
-    · show B ((CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq (F₀'.1 u') σ) (E'.toEq ((t' • G).1 u) σ) =
-        ∑ᶠ τ, integralCosetKernel N ι (p ^ k) c τ σ • B ((CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι).toEq (F₀'.1 u') σ) (g.1 u τ)
-      rw [Submodule.coe_smul, Pi.smul_apply, CosetRepresentativeEquiv.coefEquivCosetFunctions_smul]
-      have e : ∀ τ, ArithmeticGroupCohomology.cosetCoef K (a'.op t') ((cosOut ι σ)⁻¹ * cosOut ι τ) • E'.toEq (G.1 u) τ =
-          (c (cosetRepresentativeQuotient ι τ σ) : ZMod (p ^ k)) • g.1 u τ := fun τ => by
-        rw [hA', show ((cosOut ι σ)⁻¹ * cosOut ι τ)⁻¹ = cosetRepresentativeQuotient ι τ σ by unfold BoundedIntegralKernels.cosetRepresentativeQuotient; group]
-        congr 1
-        exact congrFun (E'.toEq.apply_symm_apply (g.1 u)) τ
-      rw [finsum_congr e]
-      exact sum_col ι B c σ (col_fin ι c (a'.op t') hA' σ) _ _
-  have hpz := CupProductPairingVanishing.pair_zero (Rep.of ρ') hC X tr (integralCosetKernel N ι (p ^ k) c) hT2 hq F₀ tF₀ hF₀ htF ht' w hw
-  have hw00 : w = 0 := hP Γ Y (Cos ι K) 𝒮 n X p k tr hp hT1 (Rep.of ρ') q hq w hpz
-  have hb : widen tF₀ ∈ boundary₂ _ _ _ q := by
-    have := (CocycleClassesInCohomology.cls_eq_iff hw CocycleClassesInCohomology.cls_zero).1 hw00
-    convert this using 1
-    exact (sub_zero (widen tF₀)).symm
-  have hb2 : widen (t • F₀') ∈ boundary₂ _ _ _ q := by
-    have := cochT_mem_bdy E.symm q _ hb
-    convert this using 1
-    exact Subtype.ext (funext fun y => (E.toEq.symm_apply_apply _).symm)
-  exact (CocycleClassesInCohomology.cls_eq_iff (widen_cls (CocycleClassesInCohomology.cls_smul t hF₀')) CocycleClassesInCohomology.cls_zero).2 (by rwa [sub_zero])
-end RowColumnSumKilling
-end IntegralDuality
-end
-end
-section
-open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-theorem intDual_of (hC : CupLaw) (hT : TrEx) (hP : PsiBij) : IntDual := by
-  intro Λ T Γ 𝒢 N N' Y _ _ _ _ _ _ _ _ _ K a ρ ι 𝒮 n p k _ ρ' T' _ _ a' B G I' hgeo hp hfin hN hB hbij hsame q hq hkill
-  have : NeZero (p ^ k) := ⟨pow_ne_zero k hp.ne'⟩
-  obtain ⟨X, hX⟩ := hgeo
-  have hY : Nonempty Y := X.ne
-  obtain ⟨i, δ, hi⟩ := (relativeLongExactSequence_holds Γ Y T 𝒮 InvariantDownwardFamily.emp (AutomorphicCohomology.coefficientModule a ρ ι)).2 hY
-  obtain ⟨i', δ', hi'⟩ := (relativeLongExactSequence_holds Γ Y T' 𝒮 InvariantDownwardFamily.emp (AutomorphicCohomology.coefficientModule a' ρ' ι)).2 hY
-  have hcmp := cmp Γ Y T 𝒮 InvariantDownwardFamily.emp (AutomorphicCohomology.coefficientModule a ρ ι) hY q
-  have hgen : ∀ t ∈ G, ∀ z ∈ InteriorCohomology 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) q, t • z = 0 := by
-    intro t ht z hz
-    obtain ⟨t', ht', c, hcc⟩ := hsame t ht
-    obtain ⟨x, rfl⟩ := ((hi q).1 z).1 (LinearMap.mem_ker.1 hz)
-    have h1 := RowColumnSumKilling.gen_kill a ρ ι 𝒮 ρ' a' B hC hT hP hp hN hB hbij X hX t t' c (fun g => (hcc g).1)
-      (fun g => by simpa using (hcc g).2) hq (i' (n - q)) (fun x => (hi' (n - q)).1.apply_apply_eq_zero x)
-      (fun x => (hi' (n - q)).2.2.2 x) (fun z hz => congrArg Subtype.val (hkill t' ht' ⟨z, hz⟩)) x
-    rw [← map_smul]
-    apply hcmp.1
-    rw [(hi q).2.2.2 (t • x), h1, map_zero]
-  rintro t ht ⟨z, hz⟩
-  apply Subtype.ext
-  show t • z = 0
-  induction ht using Submodule.span_induction with
-  | mem s hs => exact hgen s hs z hz
-  | zero => exact zero_smul _ _
-  | add u w _ _ hu hw => rw [add_smul, hu, hw, add_zero]
-  | smul r u _ hu => rw [smul_eq_mul, mul_smul, hu, smul_zero]
 end IntegralDuality
 end
 end

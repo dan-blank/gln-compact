@@ -16,9 +16,6 @@ variable {p : ℕ} [Fact p.Prime]
 def pull {Y : Type} (𝒜 : Subalgebra (PadicHodge.Qp p) (Y → ℂ_[p])) : Subalgebra (PadicHodge.Qp p) (Y → PadicHodge.Qp p) :=
   𝒜.comap (AlgHom.compLeft (Algebra.ofId (PadicHodge.Qp p) ℂ_[p]) Y)
 
-theorem mem_pull {Y : Type} (𝒜 : Subalgebra (PadicHodge.Qp p) (Y → ℂ_[p])) (f : Y → PadicHodge.Qp p) :
-    f ∈ pull 𝒜 ↔ (fun x => ((f x : PadicHodge.Qp p) : ℂ_[p])) ∈ 𝒜 := Iff.rfl
-
 theorem poly_mem {Y : Type} (𝒜 : Subalgebra (PadicHodge.Qp p) (Y → ℂ_[p])) {c : Y → PadicHodge.Qp p}
     (hc : c ∈ pull 𝒜) (q : (PadicHodge.Qp p)[X]) : (fun x => q.eval (c x)) ∈ pull 𝒜 := by
   induction q using Polynomial.induction_on with
@@ -582,10 +579,6 @@ theorem sym2_smul (c : A) (x : Matrix (Fin 2) (Fin 2) A) : DeRhamReciprocity.F.s
   rw [sym2_eq, sym2_eq]; ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring
 
 def eDiag : Matrix (Fin 3) (Fin 3) A := Matrix.diagonal ![1, 2, 1]
-
-theorem sym2_transpose (x : Matrix (Fin 2) (Fin 2) A) :
-    DeRhamReciprocity.F.symMat 2 xᵀ * eDiag = eDiag * (DeRhamReciprocity.F.symMat 2 x)ᵀ := by
-  rw [sym2_eq, sym2_eq, eDiag]; ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring
 
 def sqVec (v : Fin 2 → A) : Fin 3 → A := ![v 0 ^ 2, 2 * v 0 * v 1, v 1 ^ 2]
 

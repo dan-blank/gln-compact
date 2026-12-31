@@ -48,9 +48,6 @@ def pre {Δ : Type} [Group Δ] (H : Subgroup G) (f : G → Δ) (hf : IsHom H f) 
   one_mem' := ⟨one_mem _, by rw [hom_one hf]; exact one_mem _⟩
   inv_mem' := fun {a} ha => ⟨inv_mem ha.1, by rw [hom_inv hf ha.1]; exact inv_mem ha.2⟩
 
-theorem mem_pre {Δ : Type} [Group Δ] {H : Subgroup G} {f : G → Δ} {hf : IsHom H f} {M : Subgroup Δ} {g : G} :
-    g ∈ pre H f hf M ↔ g ∈ H ∧ f g ∈ M := Iff.rfl
-
 noncomputable def codRestrictOrOne₂ {Δ : Type} [Group Δ] (f : G → Δ) (M : Subgroup Δ) (g : G) : M :=
   if h : f g ∈ M then ⟨f g, h⟩ else 1
 

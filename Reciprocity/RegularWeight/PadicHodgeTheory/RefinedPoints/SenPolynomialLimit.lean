@@ -176,10 +176,6 @@ theorem multiset_map_fin_append {m m' : ℕ} (a : Fin m → ℤ) (b : Fin m' →
   rfl
 
 variable (p)
-theorem senLimG_of (hD : PhiModuleTheory.T.DeRhamBasisLaws p) (hS : PhiModuleTheory.T.SenPolynomialLaws p) (hC : PhiModuleTheory.T.LimitsOfPointsProperty p) : SenLimG p := by
-  intro E _ H f N m M T π V w s A δ W hV hdb hL
-  exact SenPolynomialLimit.core hD hS hC hV (σ := toL V) (fun g _ => rfl) hdb hL
-
 end
 end SenLimitAppendedWeights
 end PeriodModule
@@ -237,9 +233,6 @@ end
 section
 
 namespace PeriodModule
-
-theorem senLimG (p : ℕ) [Fact p.Prime] : SenLimG p :=
-  SenLimitAppendedWeights.senLimG_of p (PhiModuleTheory.T.deRhamBasis_laws p) (PhiModuleTheory.T.lawSMain p) (PhiModuleTheory.T.clPMain p)
 
 theorem senLim (p : ℕ) [Fact p.Prime] : SenLim p :=
   BlockSenLimit.senLim_of p (PhiModuleTheory.T.deRhamBasis_laws p) (PhiModuleTheory.T.lawSMain p) (PhiModuleTheory.T.clPMain p)

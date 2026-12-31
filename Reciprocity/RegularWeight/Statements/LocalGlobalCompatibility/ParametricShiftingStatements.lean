@@ -872,12 +872,6 @@ def IsCoefficientComposition {S₂ : Finset (Pl L)} (a' : (Level.triv (Ol l) (KO
   ∃ τ : IntegersModPrimePow E b →+* quotientByPow (Ol l) l b, (∀ o : OE E, τ (Ideal.Quotient.mk _ o) = Ideal.Quotient.mk _ (integersInclusion E o)) ∧
     ∀ f g i, (e f).val g i = τ (f.val g i)
 end defs
-def McK : Prop := ForAllTaylorWilesLevelData fun L _ _ m l _ E J S E₀ q n Q Y => ∀ (S₂ : Finset (Pl L)) (d b j : ℕ)
-  (W : levelArithmeticSubgroup l J →* Matrix (Fin d) (Fin d) (OE E)) (h : arithmeticGroupOfLevel m S₂ J ≤ levelArithmeticSubgroup l J)
-  (a : (levelTaylorWiles l m q (l ^ n) S₂ Y.w).Act (HeckeRingGLTaylorWiles l m q (addTaylorWilesPlaces S₂ Y.w))) (I : Ideal (HeckeRingGLTaylorWiles l m q (addTaylorWilesPlaces S₂ Y.w))), S ⊆ S₂ →
-  (∀ v ∈ S₂, cP v ∈ S₂) → IsTaylorWilesData S₂ (l ^ n) Y.w Y.ϖ Y.u Q.P Q.φ Q.τ → IsHeckeActionGLTaylorWiles Y.ϖ Y.u a → Kills I (TaylorWilesCongruenceCohomology a W h b j) →
-  ∃ a' : (Level.triv (Ol l) (KOne Y)).Act (HeckeRingGLTaylorWiles l m q (addTaylorWilesPlaces S₂ Y.w)), (∀ i, a'.op (X i) = opJ Y S₂ i) ∧
-    Kills I (AutomorphicCohomology.coefficientCohomology a' (wRep l b d (latticeRepOverIntegers W)) (arithmeticSubgroupEmbedding l J) j)
 def EquivariantRetractAnnihilation : Prop := ∀ (Γ O R T ι : Type) [Group Γ] [CommRing O] [CommRing R] [CommRing T] (M : Submonoid R) (A : Rep R Γ)
   (B : Rep T Γ) (e : A.V →+ B.V) (r : B.V →+ A.V) (φ : MvPolynomial ι O →+* Localization M) (μ : MvPolynomial ι O →+* T)
   (P : ι → Prop) (I : Ideal T) (j : ℕ), (∀ v, r (e v) = v) → (∀ γ v, e (A.ρ γ v) = B.ρ γ (e v)) →
@@ -907,7 +901,6 @@ def HeckeVariablesCompatible : Prop := ForAllTaylorWilesLevelData fun L _ _ m l 
   (∀ z v, (X (Sum.inr (Sum.inr (Sum.inl z))) : HeckeRingGLTaylorWiles l m q (addTaylorWilesPlaces S₂ Y.w)) • e v = e ((X (Sum.inr (Sum.inr z)) : Y.T₁) • v)) ∧
   ∀ (z : Fin q × Fin (m + 1)) v,
     (X (Sum.inr (Sum.inr (Sum.inr z))) : HeckeRingGLTaylorWiles l m q (addTaylorWilesPlaces S₂ Y.w)) • e v = e (tY Y (cP (Y.w z.1)) z.2 • v)
-def McOf : Prop := McK → EquivariantRetractAnnihilation → CoefficientChangeMaps → CentralOperatorsBijective → HeckeVariablesCompatible → ModCore
 end HeckeOperatorCoefficientChange
 end WeightedShifting
 end
@@ -1124,8 +1117,6 @@ def mapFn (φ : N₁ →+ N₂) : ArithmeticGroupCohomology.Fn a₁ N₁ →+ Ar
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => map_zero φ
   map_add' f f' := ArithmeticGroupCohomology.Fn.ext fun g => map_add φ _ _
 
-theorem mapFn_val (φ : N₁ →+ N₂) (f : ArithmeticGroupCohomology.Fn a₁ N₁) (g : 𝒢) : (mapFn a₁ a₂ φ f).val g = φ (f.val g) := rfl
-
 theorem C_smul_val (s : R₁) (f : ArithmeticGroupCohomology.Fn a₁ N₁) : ((C s : MvPolynomial ι₁ R₁) • f).val = s • f.val := by
   rw [ArithmeticGroupCohomology.Fn.smul_val, ← MvPolynomial.algebraMap_eq]
   refine (ArithmeticGroupCohomology.Level.Act.congr N₁ (a₁.alg s) f.2).trans ?_
@@ -1209,9 +1200,6 @@ theorem wRep_apply {R Γ : Type} [CommRing R] [Group Γ] (p k d : ℕ) (W : Γ �
     (γ : Γ) (x : Fin d → quotientByPow R p k) (i : Fin d) :
     wRep p k d W γ x i = ∑ j, Ideal.Quotient.mk _ (W γ i j) * x j := by
   simp [wRep, Matrix.mulVec, dotProduct, Ideal.Quotient.algebraMap_eq]
-
-theorem wOl_apply {l : ℕ} [Fact l.Prime] {E : Cf l} {Γ : Type} [Group Γ] {d : ℕ} (W : Γ →* Matrix (Fin d) (Fin d) (OE E))
-    (γ : Γ) (i j : Fin d) : latticeRepOverIntegers W γ i j = integersInclusion E (W γ i j) := rfl
 
 end CoefficientExtension
 

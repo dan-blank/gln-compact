@@ -1199,13 +1199,6 @@ def Perf : Prop := ∀ (F : Type) [Field F] [CharZero F] (L : Type) [LieRing L] 
 def RadAut : Prop := ∀ (F : Type) [Field F] (L : Type) [LieRing L] [LieAlgebra F L]
   [FiniteDimensional F L] (φ : L ≃ₗ⁅F⁆ L), ∀ x ∈ LieAlgebra.radical F L, φ x ∈ LieAlgebra.radical F L
 
-def Fix : Prop := ∀ (l : ℕ) [Fact l.Prime] (K : Type) [Group K] (ι : Type) [Fintype ι] (n : ι → ℕ)
-  (ρ : ∀ i, K →* Matrix (Fin (n i)) (Fin (n i)) (Ql l))
-  (r : LieSubalgebra ℚ_[l] (∀ i, Matrix (Fin (n i)) (Fin (n i)) (Ql l))),
-  FiniteDimensional ℚ_[l] r → LieAlgebra.IsSolvable r →
-  (∀ i, Submodule.span (Ql l) (Set.range (ρ i)) = ⊤) → (∀ k, ∀ x ∈ r, ComponentwiseAdjoint ρ k x ∈ r) →
-  ∃ U : Subgroup K, U.FiniteIndex ∧ ∀ u ∈ U, ∀ x ∈ r, ComponentwiseAdjoint ρ u x = x
-
 def Avg : Prop := ∀ (l : ℕ) [Fact l.Prime] (K : Type) [Group K] (ι : Type) [Fintype ι] (n : ι → ℕ)
   (ρ : ∀ i, K →* Matrix (Fin (n i)) (Fin (n i)) (Ql l)) (i₀ : ι)
   (gg : Submodule ℚ_[l] (∀ i, Matrix (Fin (n i)) (Fin (n i)) (Ql l)))
@@ -1323,8 +1316,6 @@ theorem conjBy_conj {φ : Qb →+* ℂ} {c : G} (h : ConjBy φ c) (t : G) : Conj
   simp only [cmp_apply, AlgEquiv.mul_apply]
   rw [show t (t⁻¹ (c (t x))) = c (t x) from t.apply_symm_apply _]
   exact h (t x)
-
-theorem conj_of {φ : Qb →+* ℂ} {c : G} (h : ConjBy φ c) : GreenbergWilesCohomology.Conj c := ⟨φ, h⟩
 
 theorem cyc_le (m n : ℕ) (h : m ∣ n) : AutomorphyLiftingStatement.cyc m ≤ AutomorphyLiftingStatement.cyc n := by
   unfold AutomorphyLiftingStatement.cyc

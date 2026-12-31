@@ -40,8 +40,6 @@ theorem ihRelF : IwahoriHeckeStatements.IwahoriHeckeKernelRelations := IwahoriHe
 
 theorem ihTau : IwahoriHeckeStatements.IwahoriHeckeIntertwinerRelations := IwahoriHeckeIntertwiners.ihTau_of ihRelF
 
-theorem ihSph : IwahoriHeckeStatements.IwahoriHeckeSphericalGeneration := ihSph_of ihRelF
-
 end EichlerShimuraIwahori
 
 end

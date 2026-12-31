@@ -175,8 +175,6 @@ namespace ChangeOfWeight
 
 theorem claimMatHolds : ChangeOfWeight.T.ClaimMat := PhiModuleTheory.IwahoriCoordinateMatrix.claimMat
 
-theorem claimTHolds : ChangeOfWeight.T.ClaimT := PhiModuleTheory.TorusConjugation.claimT
-
 end ChangeOfWeight
 end
 end

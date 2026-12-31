@@ -125,10 +125,6 @@ def qHom (hP : Stab ρ P) (hQ : Stab ρ Q) (hP' : Stab ρ P') (hQ' : Stab ρ Q')
         apply Submodule.linearMap_qext; ext c
         exact congrArg (Submodule.Quotient.mk (p := Q'.comap P'.subtype)) (Subtype.ext (hf γ c.1)) }
 
-theorem quotientRepHom_quotientRepMk (f : AlexanderSpanierCochain₂ S D N q →ₗ[Λ] AlexanderSpanierCochain₂ S D N q') (hfP : ∀ c ∈ P, f c ∈ P') (hfQ : ∀ c ∈ P, c ∈ Q → f c ∈ Q')
-    (hf : ∀ γ c, f (trans ρ q γ c) = trans ρ q' γ (f c)) {c : AlexanderSpanierCochain₂ S D N q} (hc : c ∈ P) :
-    (qHom hP hQ hP' hQ' f hfP hfQ hf).hom (qq hP hQ c hc) = qq hP' hQ' (f c) (hfP c hc) := rfl
-
 end hom
 end IntegralDuality.CompactSupportCoinvariants
 end
@@ -286,14 +282,6 @@ theorem mem_cpt {O : Set (S × D)} {q : ℕ} {f : AlexanderSpanierCochain₂ S D
 variable {φ : S → S → Module.End Λ N} (hφ : IsKer ρ φ)
 include hφ
 
-theorem ker_move (γ : Γ) (σ τ : S) (h : φ σ τ ≠ 0) : φ (γ • σ) (γ • τ) ≠ 0 := by
-  intro h0
-  have e := hφ.inv γ σ τ
-  rw [h0, zero_mul] at e
-  apply h
-  calc φ σ τ = (ρ γ⁻¹ * ρ γ) * φ σ τ := by rw [← map_mul, inv_mul_cancel, map_one, one_mul]
-    _ = 0 := by rw [mul_assoc, ← e, mul_zero]
-
 theorem ker_apply (γ : Γ) (σ τ : S) (v : N) : φ (γ • σ) (γ • τ) (ρ γ v) = ρ γ (φ σ τ v) :=
   congrArg (fun g : Module.End Λ N => g v) (hφ.inv γ σ τ)
 
@@ -320,21 +308,6 @@ theorem kernelOp_mem_invariants {q : ℕ} {f : AlexanderSpanierCochain₂ S D N 
 theorem kernelOp_mem_negligible {q : ℕ} {f : AlexanderSpanierCochain₂ S D N q} (hf : f ∈ neg ρ (Set.univ : Set (S × D)) q) :
     kernelOp φ f ∈ neg ρ (Set.univ : Set (S × D)) q :=
   ⟨kernelOp_mem_invariants hφ hf.1, kernelOp_mem_vanishing φ hφ.row hf.2⟩
-
-theorem kernelOp_mem_compactModGroup {q : ℕ} {f : AlexanderSpanierCochain₂ S D N q} (hf : f ∈ cpt ρ (Set.univ : Set (S × D)) q) :
-    kernelOp φ f ∈ cpt ρ (Set.univ : Set (S × D)) q := by
-  obtain ⟨C, hC, -, hf⟩ := mem_cpt.1 hf
-  refine mem_cpt.2 ⟨{p | ∃ τ, φ p.1 τ ≠ 0 ∧ (τ, p.2) ∈ C}, ⟨?_, fun σ => ?_⟩, Set.subset_univ _,
-    kernelOp_mem_invariants hφ hf.1, fun p hp => ?_⟩
-  · refine (hC.1.biUnion fun τ _ => hφ.col τ).subset ?_
-    rintro _ ⟨p, ⟨τ, hτ, hp⟩, rfl⟩
-    exact Set.mem_biUnion ⟨(τ, p.2), hp, rfl⟩ hτ
-  · have : {x | (σ, x) ∈ {p : S × D | ∃ τ, φ p.1 τ ≠ 0 ∧ (τ, p.2) ∈ C}} =
-        ⋃ τ ∈ {τ | φ σ τ ≠ 0}, {x | (τ, x) ∈ C} := by ext x; simp
-    rw [this]
-    exact (hφ.row σ).isCompact_biUnion fun τ _ => hC.2 τ
-  · refine kernelOp_eventually_eq_zero φ hφ.row fun τ hτ => hf.2 (τ, p.2) fun ⟨γ, hγ⟩ => hp ⟨γ, ?_⟩
-    exact ⟨γ • τ, ker_move hφ γ p.1 τ hτ, hγ⟩
 
 end grp
 end IntegralDuality.CompactSupportCoinvariants
@@ -519,11 +492,6 @@ theorem mem_coboundariesModGerms {q : ℕ} {c : AlexanderSpanierCochain₂ S D N
 
 theorem differential_mem_coboundariesModGerms {q : ℕ} {x : AlexanderSpanierCochain₂ S D N q} (hx : x ∈ compactSupportCochains₃ S D Λ N q) : dif Λ q x ∈ coboundariesModGerms S D Λ N (q + 1) :=
   mem_coboundariesModGerms.2 ⟨x, hx, 0, Submodule.zero_mem _, add_zero _⟩
-
-theorem germs_le_coboundariesModGerms (q : ℕ) : vu S D Λ N q ≤ coboundariesModGerms S D Λ N q := by
-  cases q with
-  | zero => exact le_rfl
-  | succ q => exact le_sup_right
 
 theorem mem_cocyclesModGerms {q : ℕ} {c : AlexanderSpanierCochain₂ S D N q} :
     c ∈ compactSupportCocycles S D Λ N q ↔ c ∈ compactSupportCochains₃ S D Λ N q ∧ dif Λ q c ∈ vu S D Λ N (q + 1) := Iff.rfl
@@ -750,13 +718,6 @@ def kB (q : ℕ) : CoboundaryQuotientRep d q ⟶ CoboundaryQuotientRep d q :=
 
 def kernelOnCoboundarySeq (q : ℕ) : seB d q ⟶ seB d q where
   τ₁ := kB d hφ q
-  τ₂ := kC d hφ q
-  τ₃ := kB d hφ (q + 1)
-  comm₁₂ := q_ext (hQ := d.stQ q) fun _ _ => rfl
-  comm₂₃ := q_ext (hQ := d.stQ q) fun c hc => (quotientRepMk_congr (hQ := d.stQ (q + 1)) (kernelOp_differential φ hφ.row d.al c) _ _).symm
-
-def kernelOnCocycleSeq (q : ℕ) : seZ d q ⟶ seZ d q where
-  τ₁ := cocycleKernelHom d hφ q
   τ₂ := kC d hφ q
   τ₃ := kB d hφ (q + 1)
   comm₁₂ := q_ext (hQ := d.stQ q) fun _ _ => rfl
@@ -1116,11 +1077,6 @@ theorem neg_dif {q : ℕ} {f : AlexanderSpanierCochain₂ S D N q} (hf : f ∈ n
 
 theorem neg_le_cpt (q : ℕ) : neg ρ (Set.univ : Set (S × D)) q ≤ cpt ρ (Set.univ : Set (S × D)) q := fun f hf =>
   mem_cpt.2 ⟨∅, ArithmeticGroupCohomology.DiagonalVanishingSplitting.compactSupportSet_empty₂, Set.empty_subset _, neg_anti (Set.subset_univ _) q hf⟩
-
-theorem cpt_dif {q : ℕ} {f : AlexanderSpanierCochain₂ S D N q} (hf : f ∈ cpt ρ (Set.univ : Set (S × D)) q) :
-    dif Λ q f ∈ cpt ρ (Set.univ : Set (S × D)) (q + 1) := by
-  obtain ⟨C, hC, hO, hf⟩ := mem_cpt.1 hf
-  exact mem_cpt.2 ⟨C, hC, hO, invt_dif hf.1, dif_van hf.2⟩
 
 variable {n : ℕ} (d : Dat S D ρ n)
 
@@ -1621,11 +1577,6 @@ def filt (Φ : S → Set Y → Prop) (W : S → Set Y → Set D) (j : ℕ) : Fam
       fun σ y h1 h2 => by show c • f σ y = 0; rw [hf.2 σ y h1 h2, smul_zero]⟩ }
 
 variable {ρ}
-theorem mem_filt {Φ : S → Set Y → Prop} {W : S → Set Y → Set D} {j q : ℕ} {f : AlexanderSpanierCochain₂ S (D × Y) N q} :
-    f ∈ filt ρ Φ W j q ↔ f ∈ invt ρ q ∧ (∀ σ (l : Fin (q + 1) → Y) x, Φ σ (Set.range l) → x ∈ W σ (Set.range l) →
-        ∀ᶠ z in 𝓝 (fun _ : Fin (q + 1) => x), f σ (fun i => (z i, l i)) = 0) ∧
-      ∀ σ y, Φ σ (tupleLines y) → (tupleLines y).ncard < j → f σ y = 0 := Iff.rfl
-
 theorem filt_anti {Φ : S → Set Y → Prop} {W : S → Set Y → Set D} {j j' : ℕ} (h : j ≤ j') (q : ℕ) :
     filt ρ Φ W j' q ≤ filt ρ Φ W j q := fun _ hf =>
   ⟨hf.1, hf.2.1, fun σ y h1 h2 => hf.2.2 σ y h1 (lt_of_lt_of_le h2 h)⟩

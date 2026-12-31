@@ -109,10 +109,6 @@ def InteriorCupNaturality : Prop := ∀ (Γ Γ' Y Y' T T' R : Type) [Group Γ] [
   (∀ γ, (groupCohomology.iCocycles M' (b + q) z' : (Fin (b + q) → Γ') → M'.V) γ = B (ω fun j => γ (Fin.castAdd q j))
     (M.ρ (m.φ (headProd γ b)) ((groupCohomology.iCocycles M q z : (Fin q → Γ) → M.V) fun i => m.φ (γ (Fin.natAdd b i))))) →
   groupCohomology.π M q z ∈ InteriorCohomology 𝒜 M q → groupCohomology.π M' (b + q) z' ∈ InteriorCohomology 𝒜' M' (b + q)
-def InteriorCorestrictionNaturality : Prop := ForallFamilyPairs fun Γ Y T _ _ _ 𝒜 _ M => ∀ (H : Subgroup Γ) (n : ℕ), H.FiniteIndex →
-  ∃ c : groupCohomology (Rep.res H.subtype M) n →ₗ[T] groupCohomology M n,
-    (∀ x, c (groupCohomology.map H.subtype (𝟙 _) n x) = H.index • x) ∧
-    ∀ x ∈ InteriorCohomology (𝒜.comap H.subtype id fun _ _ => rfl) (Rep.res H.subtype M) n, c x ∈ InteriorCohomology 𝒜 M n
 end IntegralDuality
 end
 end
@@ -237,13 +233,6 @@ def CohomologySeparatedness : Prop := ∀ (Λ T Γ 𝒢 N Y : Type) [CommRing Λ
   (∀ k : ℕ, ∀ (ρk : Representation Λ Γ (N ⧸ ((Ideal.span {p ^ k} : Ideal Λ) • ⊤ : Submodule Λ N))),
     (∀ γ v, ρk γ (Submodule.Quotient.mk v) = Submodule.Quotient.mk (ρ γ v)) → Kills I (AutomorphicCohomology.coefficientCohomology a ρk ι e)) →
   Kills I (AutomorphicCohomology.coefficientCohomology a ρ ι e)
-def FixedLevelDuality : Prop := ∀ (Λ T Γ 𝒢 N N' Y : Type) [CommRing Λ] [CommRing T] [Algebra Λ T] [Group Γ] [Group 𝒢] [AddCommGroup N]
-  [Module Λ N] [AddCommGroup N'] [MulAction Γ Y] (K : Subgroup 𝒢) (a : (ArithmeticGroupCohomology.Level.triv Λ K).Act T) (ρ : Representation Λ Γ N)
-  (ι : Γ →* 𝒢) (𝒮 : InvariantDownwardFamily Γ Y) (n p k : ℕ) [Module (ZMod (p ^ k)) N'] (ρ' : Representation (ZMod (p ^ k)) Γ N') (T' : Type) [CommRing T']
-  [Algebra (ZMod (p ^ k)) T'] (a' : (ArithmeticGroupCohomology.Level.triv (ZMod (p ^ k)) K).Act T') (B : N →+ N' →+ ZMod (p ^ k)) (G : Set T)
-  (I' : Ideal T'), HasGeo ι K 𝒮 n → 0 < p → (∀ v : N, (p ^ k : ℕ) • v = 0) →
-  (∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) → Function.Bijective (fun w : N' => B.flip w) → SameOp a a' G I' true →
-  ∀ j ≤ n, Kills I' (AutomorphicCohomology.coefficientCohomology a' ρ' ι (n - j)) → Kills (Ideal.span G) (Hcs 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) j)
 end IntegralDuality
 end
 end
@@ -284,21 +273,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-def IntDual : Prop := ∀ (Λ T Γ 𝒢 N N' Y : Type) [CommRing Λ] [CommRing T] [Algebra Λ T] [Group Γ] [Group 𝒢] [AddCommGroup N]
-  [Module Λ N] [AddCommGroup N'] [MulAction Γ Y] (K : Subgroup 𝒢) (a : (ArithmeticGroupCohomology.Level.triv Λ K).Act T) (ρ : Representation Λ Γ N)
-  (ι : Γ →* 𝒢) (𝒮 : InvariantDownwardFamily Γ Y) (n p k : ℕ) [Module (ZMod (p ^ k)) N'] (ρ' : Representation (ZMod (p ^ k)) Γ N') (T' : Type) [CommRing T']
-  [Algebra (ZMod (p ^ k)) T'] (a' : (ArithmeticGroupCohomology.Level.triv (ZMod (p ^ k)) K).Act T') (B : N →+ N' →+ ZMod (p ^ k)) (G : Set T)
-  (I' : Ideal T'), HasGeo ι K 𝒮 n → 0 < p → Finite N → (∀ v : N, (p ^ k : ℕ) • v = 0) →
-  (∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) → Function.Bijective (fun w : N' => B.flip w) → SameOp a a' G I' true →
-  ∀ q ≤ n, Kills I' (InteriorCohomology 𝒮 (AutomorphicCohomology.coefficientModule a' ρ' ι) (n - q)) → Kills (Ideal.span G) (InteriorCohomology 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) q)
-end IntegralDuality
-end
-end
-section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRep)
 open scoped Classical
@@ -308,7 +282,6 @@ noncomputable section
 namespace IntegralDuality
 section cup
 variable {Γ Y S Λ : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S] [CommRing Λ]
-abbrev dualRep (A : Rep.{0} Λ Γ) : Rep.{0} Λ Γ := Rep.of A.ρ.dual
 def tupleCupProduct {A A' C : Type} (β : A → A' → C) {a b : ℕ} (f : (Fin (a + 1) → Γ × Y) → S → A)
     (g : (Fin (b + 1) → Γ × Y) → S → A') : (Fin (a + b + 1) → Γ × Y) → S → C :=
   fun y σ => β (f (fun i => y ⟨i, by omega⟩) σ) (g (fun i => y ⟨a + i, by omega⟩) σ)
@@ -323,34 +296,6 @@ def CupLaw : Prop := ∀ (Γ Y S Λ : Type) [Group Γ] [MulAction Γ Y] [MulActi
         (-1 : Λ) ^ a • tupleCupProduct (S := S) (fun v w => β v w) (b := b + 1) f.1 (dCo _ _ _ b g).1 (fun i => y (Fin.cast (by omega) i)) σ
 variable {Γ Y S : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S]
 abbrev trivialZModPowRep (Γ : Type) [Group Γ] (p k : ℕ) : Rep.{0} (ZMod (p ^ k)) Γ := Rep.trivial (ZMod (p ^ k)) Γ (ZMod (p ^ k))
-def Pairs {𝒮 : InvariantDownwardFamily Γ Y} {n q p k : ℕ} (hq : q ≤ n) (A : Rep.{0} (ZMod (p ^ k)) Γ)
-    (z : Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y) (funRep S (dualRep A)) q) (y : Hcs 𝒮 (funRep S A) (n - q)) (x : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n) :
-    Prop :=
-  ∃ (f : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y).fr (funRep S (dualRep A)) q) (g : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S A) (n - q))
-    (h : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) n), IsCls f z ∧ IsCls g y ∧ IsCls h x ∧
-    ∀ u σ, h.1 u σ = tupleCupProduct (S := S) (fun (φ : Module.Dual (ZMod (p ^ k)) A.V) v => φ v) f.1 g.1 (fun i => u (Fin.cast (by omega) i)) σ
-def TrOne {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum S 𝒮 n) (p k : ℕ)
-    (tr : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n →ₗ[ZMod (p ^ k)] ZMod (p ^ k)) : Prop :=
-  ∀ A : Rep.{0} (ZMod (p ^ k)) Γ,
-    (∀ z : Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y) (funRep S (dualRep A)) 0,
-      (∀ y x, Pairs (Nat.zero_le n) A z y x → tr x = 0) → z = 0) ∧
-    ∀ ψ : Module.Dual (ZMod (p ^ k)) (Hcs 𝒮 (funRep S A) (n - 0)),
-      ∃ z : Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y) (funRep S (dualRep A)) 0, ∀ y x, Pairs (Nat.zero_le n) A z y x → tr x = ψ y
-def TrTwo {𝒮 : InvariantDownwardFamily Γ Y} {n : ℕ} (X : HoroballGeometricDatum S 𝒮 n) (p k : ℕ)
-    (tr : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n →ₗ[ZMod (p ^ k)] ZMod (p ^ k)) (c : S → S → ℤ) : Prop :=
-  ∀ (h : (Fin (n + 1) → Γ × Y) → S → S → ZMod (p ^ k)),
-    (∀ (γ : Γ) u σ τ, h (γ • u) (γ • σ) (γ • τ) = h u σ τ) → (∀ u, 𝒮.fr.mem (Set.range u) → h u = 0) →
-    (∀ u' : Fin (n + 2) → Γ × Y, ∀ σ τ, alternatingFaceSum (n + 1) (fun u => h u σ τ) u' = 0) →
-    ∀ (v v' : coch (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y).fr 𝒮.fr (funRep S (trivialZModPowRep Γ p k)) n) (x x' : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n),
-      (∀ u σ, v.1 u σ = ∑ᶠ τ, c σ τ • h u σ τ) → (∀ u σ, v'.1 u σ = ∑ᶠ τ, c τ σ • h u τ σ) → IsCls v x → IsCls v' x' →
-      tr x = tr x'
-def TrEx : Prop := ∀ (Γ Y S : Type) [Group Γ] [MulAction Γ Y] [MulAction Γ S] (𝒮 : InvariantDownwardFamily Γ Y) (n : ℕ) (X : HoroballGeometricDatum S 𝒮 n) (p k : ℕ),
-  0 < p → ∀ (c : S → S → ℤ), (∀ (γ : Γ) σ τ, c (γ • σ) (γ • τ) = c σ τ) → (∀ σ, {τ | c σ τ ≠ 0}.Finite) →
-    (∀ τ, {σ | c σ τ ≠ 0}.Finite) → X.Bd c → X.Bd (fun σ τ => c τ σ) → ∃ tr, TrOne X p k tr ∧ TrTwo X p k tr c
-def PsiBij : Prop := ∀ (Γ Y S : Type) [Group Γ] [MulAction Γ Y] [MulAction Γ S] (𝒮 : InvariantDownwardFamily Γ Y) (n : ℕ) (X : HoroballGeometricDatum S 𝒮 n) (p k : ℕ)
-  (tr : Hcs 𝒮 (funRep S (trivialZModPowRep Γ p k)) n →ₗ[ZMod (p ^ k)] ZMod (p ^ k)), 0 < p → TrOne X p k tr →
-  ∀ (A : Rep.{0} (ZMod (p ^ k)) Γ) (q : ℕ) (hq : q ≤ n),
-    ∀ z : Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) (InvariantDownwardFamily.emp : InvariantDownwardFamily Γ Y) (funRep S (dualRep A)) q, (∀ y x, Pairs hq A z y x → tr x = 0) → z = 0
 end IntegralDuality
 end
 end

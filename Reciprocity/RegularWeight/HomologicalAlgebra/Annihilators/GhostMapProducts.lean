@@ -176,19 +176,11 @@ def mapValues₂ {M M' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M'] [
   map_zero' := Fn.ext fun g => map_zero φ
   map_add' f f' := Fn.ext fun g => map_add φ _ _
 
-theorem mapValues_val {M M' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M'] (φ : M →ₗ[S] M')
-    (f : Fn a M) (g : 𝒢) : (mapValues₂ a φ f).val g = φ (f.val g) := rfl
-
 theorem mapValues_smul {M M' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M'] (φ : M →ₗ[S] M')
     (t : T₀) (f : Fn a M) : mapValues₂ a φ (t • f) = t • mapValues₂ a φ f :=
   Fn.ext fun g => by
     show φ (transl M (a.op t) f.val g) = transl M' (a.op t) (φ ∘ f.val) g
     rw [transl_comp]; rfl
-
-theorem mapValues_rho {Γ : Type} [Group Γ] (ι : Γ →* 𝒢) {M M' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M']
-    [Module S M'] (ρ : Representation S Γ M) (ρ' : Representation S Γ M') (φ : M →ₗ[S] M')
-    (hφ : ∀ γ v, φ (ρ γ v) = ρ' γ (φ v)) (γ : Γ) (f : Fn a M) :
-    mapValues₂ a φ (AutomorphicCohomology.coefficientRepresentation a ρ ι γ f) = AutomorphicCohomology.coefficientRepresentation a ρ' ι γ (mapValues₂ a φ f) := Fn.ext fun g => hφ γ _
 
 theorem mapF_surjective {M M' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M'] (φ : M →ₗ[S] M')
     (hφ : Function.Surjective φ) : Function.Surjective (mapValues₂ a φ) := fun f' => by
@@ -243,14 +235,11 @@ def quotientScalarsRep (ρ : Representation T₀ Γ N) : (letI := modQ 𝔦 h�
     map_one' := LinearMap.ext fun v => by simp [quotientScalarsMap]
     map_mul' := fun x y => LinearMap.ext fun v => by simp [quotientScalarsMap] }
 
-theorem quotientScalarsRep_apply (ρ : Representation T₀ Γ N) (γ : Γ) (v : N) : quotientScalarsRep 𝔦 h𝔦 ρ γ v = ρ γ v := rfl
 end quot
 
 section red
 variable {A Q : Type} [CommRing A] [Algebra S A] [CommRing Q] [Algebra S Q] {d : ℕ}
 def reduceValues (q : A →ₐ[S] Q) : Fn a (Fin d → A) →+ Fn a (Fin d → Q) := mapValues₂ a (q.toLinearMap.compLeft (Fin d))
-
-theorem reduceValues_val (q : A →ₐ[S] Q) (f : Fn a (Fin d → A)) (g : 𝒢) (i : Fin d) : (reduceValues a q f).val g i = q (f.val g i) := rfl
 
 theorem reduceValues_eq_zero_iff {T : Type} [CommRing T] [Module T (Fn a (Fin d → A))] (s : A →+* T)
     (hs : ∀ x (v : Fn a (Fin d → A)), (s x • v).val = x • v.val) (q : A →ₐ[S] Q) (c : A)

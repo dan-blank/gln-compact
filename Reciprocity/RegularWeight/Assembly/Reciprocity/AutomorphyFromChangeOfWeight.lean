@@ -33,5 +33,4 @@ theorem potentialAutomorphy_deRham_of_weightChange (t : ChangeOfWeight.T.Lifting
 theorem top (t : ChangeOfWeight.T.LiftingWithWeightChange) :
     ReciprocityBijection .pst ∧ ReciprocityBijection .dR ∧ RegularGlobalReciprocity .pst ∧ RegularGlobalReciprocity .dR ∧ GaloisRepresentationIrreducible ∧ GaloisRepresentationGeometric .pst ∧ GaloisRepresentationGeometric .dR ∧ PureHodgeTateWeights .dR := topR (potentialAutomorphy_deRham_of_weightChange t)
 theorem l4d (t : ChangeOfWeight.T.LiftingWithWeightChange) : FontaineMazurIrreducible .dR ∧ FontaineMazurIrreducible .pst := ⟨ReciprocityAssembly₂.l4 galoisRepExistsAlmostEverywhere_holds (potentialAutomorphy_deRham_of_weightChange t), ReciprocityAssembly₂.l4 galoisRepExistsAlmostEverywhere_holds (World.potentialAutomorphyAvoiding_pst (potentialAutomorphy_deRham_of_weightChange t))⟩
-theorem odd (t : ChangeOfWeight.T.LiftingWithWeightChange) : OddSign .dR ∧ OddTwo .dR := ⟨(ReciprocityAssembly₂.odd (top t).2.2.2.2.1 (l4d t).1).1, (ReciprocityAssembly₂.odd (top t).2.2.2.2.1 (l4d t).1).2.1⟩
 end ReciprocityAssembly

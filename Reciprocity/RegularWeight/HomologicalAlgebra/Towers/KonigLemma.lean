@@ -141,12 +141,6 @@ open TowerKonigLemma TowerStableImages
 
 variable {R : ℕ → Type} [∀ n, CommRing (R n)] {U : Ultrafilter ℕ}
 
-theorem sub_at (T : ComplexTower₂ R) (j : ℕ) (x y : T.L U j) (k : ℕ) : (x - y).1 k = x.1 k - y.1 k := rfl
-
-theorem neg_at (T : ComplexTower₂ R) (j : ℕ) (x : T.L U j) (k : ℕ) : (-x).1 k = -x.1 k := rfl
-
-theorem zero_at (T : ComplexTower₂ R) (j : ℕ) (k : ℕ) : (0 : T.L U j).1 k = 0 := rfl
-
 theorem opn (T : ComplexTower₂ R) (j : ℕ) (S : AddSubgroup (T.L U j)) (hS : T.IsClosedInLimit U j S) (hfi : S.FiniteIndex) :
     ∃ i, ∀ x : T.L U j, x.1 i = 0 → x ∈ S := by
   by_contra hne
@@ -216,8 +210,6 @@ open TowerKonigLemma TowerStableImages
 variable {R : ℕ → Type} [∀ n, CommRing (R n)] {U : Ultrafilter ℕ}
 
 theorem smul_at (T : ComplexTower₂ R) (j : ℕ) (b : ∀ n, R n) (x : T.L U j) (k : ℕ) : (b • x).1 k = b • x.1 k := rfl
-
-theorem add_at (T : ComplexTower₂ R) (j : ℕ) (x y : T.L U j) (k : ℕ) : (x + y).1 k = x.1 k + y.1 k := rfl
 
 theorem clo_preimage_smul (T : ComplexTower₂ R) (j : ℕ) (b : ∀ n, R n) (S : AddSubgroup (T.L U j)) (hS : T.IsClosedInLimit U j S) :
     T.IsClosedInLimit U j ((b • ·) ⁻¹' S) := by
@@ -554,10 +546,7 @@ section
 set_option linter.unusedVariables false
 namespace Classicality
 namespace FiniteUpToPFormImplications
-def IntervalImpliesUniformForm : Prop := T.ConsecutiveDegreesOfWangSequences → T.IntervalPropertyUniform
 def DichotomyImpliesUniformForm : Prop := T.DichotomySecondBranch → T.DichotomyUniform
-def NotTorsP : Prop := T.NotTors → T.NotTorsU
-def FibreImpliesUniformForm : Prop := T.FibreNonvanishing → T.FibreSupportUniform
 end FiniteUpToPFormImplications
 end Classicality
 end
@@ -844,30 +833,6 @@ theorem reduce_fin {N : Type} [AddCommGroup N] [Module T N] (hN : IsFiniteUpToPo
     rw [← hx']
     exact h x'
 
-theorem notTorsP : FiniteUpToPFormImplications.NotTorsP := by
-  intro hNT A T _ _ _ α p z _ hp s N _ _ hN hnt
-  obtain ⟨c, I, hI, hfin, hIk⟩ := reduce_fin α p hN
-  have hpc : (p : T) ^ c ∉ z := fun h => hp (Ideal.IsPrime.mem_of_pow_mem ‹_› c h)
-  have hkill : ∀ t ∈ I, ∀ x : LinearMap.range (LinearMap.lsmul T N ((p : T) ^ c)), t • x = 0 := by
-    intro t ht x
-    obtain ⟨x', hx'⟩ := x.2
-    apply Subtype.ext
-    show t • (x : N) = 0
-    rw [← hx']
-    exact (hIk t).1 ht x'
-  have hnS : ¬ TorsAt z s (LinearMap.range (LinearMap.lsmul T N ((p : T) ^ c))) := fun hS => hnt fun x => by
-    obtain ⟨b, hb, e, he⟩ := hS ⟨(p : T) ^ c • x, x, rfl⟩
-    refine ⟨b * (p : T) ^ c, Ideal.IsPrime.mul_notMem ‹_› hb hpc, e, ?_⟩
-    have := congrArg Subtype.val he
-    rw [show b * (p : T) ^ c * s ^ e = (b * s ^ e) * (p : T) ^ c by ring, mul_smul]
-    exact this
-  have hIz : I ≤ z := fun t ht => by
-    by_contra htz
-    exact hnS fun x => ⟨t, htz, 0, by rw [pow_zero, mul_one]; exact hkill t ht x⟩
-  obtain ⟨q, hq, hqz, hsq, hq0⟩ := hNT T I z s _ hI hIz hfin hkill hnS
-  refine ⟨q, hq, hqz, hsq, fun h => hq0 fun x => ?_⟩
-  obtain ⟨b, hb, hbx⟩ := h x
-  exact ⟨b, hb, Subtype.ext hbx⟩
 end NotTorsionReduction
 end Classicality
 end
@@ -954,8 +919,6 @@ theorem nakayamaUniform_holds : T.NakayamaUniform := by
     fun s hs h h0 hsl => SequenceAnnihilationFiniteness.seq_kill α p z hp hN s h h0 hsl⟩
 end UniformNakayamaProof
 
-theorem locU_holds (hI : FiniteUpToPFormImplications.IntervalImpliesUniformForm) (hF : FiniteUpToPFormImplications.FibreImpliesUniformForm) : T.UniformLocalisationProperties := fun a b c d =>
-  ⟨hI a, DichotomyUpToPProof.dichotomyImpliesUltrafilterForm_holds b, NotTorsionReduction.notTorsP c, hF d, UniformNakayamaProof.nakayamaUniform_holds⟩
 end Classicality
 
 end
@@ -1045,8 +1008,6 @@ theorem indLift {M M' : FiniteCoefficientModule A P.Δ} (φ : FiniteCoefficientM
     have := f.2 _ (rep_mem P g) g
     rwa [mul_inv_cancel_left] at this
 
-theorem indMap_val {M M' : FiniteCoefficientModule A P.Δ} (φ : FiniteCoefficientModule.Hom M M') (f : Ind P F M) (g : 𝒢) :
-    ((indMap P F φ).hom f).1 g = fm F φ.1 (f.1 g) := rfl
 end ind
 end InducedMapSectionLift
 end Classicality

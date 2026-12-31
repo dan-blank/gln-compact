@@ -78,9 +78,6 @@ theorem farRank_nonneg (U Y) : 0 ≤ X.farRank d S t U Y := le_of_forall_pos_le_
   let ⟨_, le, posψ⟩ := ((h.eventually_relVal_far_le t U Y pos).and thin_deg_pos).exists
   nonneg_of_mul_nonneg_left ((relVal_nonneg ..).trans le) (div_pos posψ h.pos)
 
-theorem farRank_le_codim (U Y) : X.farRank d S t U Y ≤ W.dim - val Y :=
-  h.farRank_le_of_eventually t (thin_isBump.mono fun _ hψ => h.relVal_far_le_codim t hψ.isDivisor _ Y)
-
 theorem farRank_mono (hU : U ≤ U') (hY : Y' ≤ Y) : X.farRank d S t U Y ≤ X.farRank d S t U' Y' :=
   (h.farRank_le_iff t).2 fun _ pos => (h.eventually_relVal_far_le t U' Y' pos).mono fun _ =>
     (relVal_mono (OrderHomClass.mono _ hU) (sup_le_sup_left (OrderHomClass.mono _ hY) _)).trans

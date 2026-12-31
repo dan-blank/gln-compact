@@ -10,45 +10,7 @@ import Reciprocity.RegularWeight.Statements.WeightChange.TorsionPoints
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.LongExactSequences
 section
 
-open ChangeOfWeight Filter
-
-noncomputable section
 namespace Classicality
-namespace ConstantTermLimitSupport
-
-theorem finiteUpTo_of_surjective {S A M N : Type} [CommRing S] [CommRing A] [AddCommGroup M] [Module S M] [AddCommGroup N] [Module S N]
-    (α : A →+* S) (p : ℕ) (f : M →ₗ[S] N) (hf : Function.Surjective f) (h : IsFiniteUpToPower α p M) : IsFiniteUpToPower α p N := by
-  obtain ⟨c, r, y, hy⟩ := h
-  refine ⟨c, r, fun k => f (y k), fun x => ?_⟩
-  obtain ⟨x, rfl⟩ := hf x
-  obtain ⟨a, ha⟩ := hy x
-  refine ⟨a, ?_⟩
-  rw [← map_smul, ha, map_sum]
-  simp only [map_smul]
-
-theorem powerSeriesSupport_of_limit (hLim : PowerSeriesTowerLimit.Lim) : Classicality.T.PowerSeriesTowerSupport := by
-  intro hLaw _hDep hNak R _ U A _ _ α R₀ T T₀ Y w p q _hTB _hT0B hSpl
-  obtain ⟨E, hlin, _hsh, hinj, hE0, hs⟩ := hLim R U R₀ T T₀ Y w q
-  have hsurj : Function.Surjective (w.e0.lm U q) := hs
-  refine ⟨hsurj, fun z hz hpz hYz hFin => ⟨fun h0 y => ?_, fun h0 => ?_⟩⟩
-  · obtain ⟨x, rfl⟩ := hsurj y
-    obtain ⟨b, hb, hbx⟩ := h0 x
-    exact ⟨b, hb, by rw [← map_smul, hbx, map_zero]⟩
-  · have hY0 : ∀ y : T₀.L U q, Y • y = 0 := fun y => (hLaw R U).2.2.2.1 T₀ q Y (VariableChangeKernelCokernel.kil_of_pow w q) y
-    have hN := hNak A _ α p z hpz (T₀.L U q) (finiteUpTo_of_surjective α p _ hsurj hFin)
-    obtain ⟨b, hb, hbk⟩ := hN.1 h0
-    obtain ⟨b₀, hb₀, hk0⟩ := VariableChangeKernelCokernel.killPart z Y {c | ∀ n, c n ∈ R₀ n} E hlin hinj hY0 hYz hSpl b hb hbk
-    exact fun x => ⟨b₀, hb₀, hk0 x⟩
-
-end ConstantTermLimitSupport
-
-end Classicality
-end
-end
-section
-
-namespace Classicality
-theorem powerSeriesSupport_holds : Classicality.T.PowerSeriesTowerSupport := ConstantTermLimitSupport.powerSeriesSupport_of_limit PowerSeriesLimitStructure.lim
 theorem fibNz_holds : Classicality.T.FibNz := FibreNonvanishingInduction.fibNz
 theorem patchedFunctorToTowerLimit_holds : Classicality.T.PatchedFunctorToTowerLimit := LocalVanishingOccurrence.patchedFunctorToTowerLimit_of ConeLimitIsoProof.klIso
 end Classicality

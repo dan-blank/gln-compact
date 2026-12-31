@@ -31,10 +31,6 @@ theorem eig_sub {a : ℕ} {x y : B} (hx : R.Eig a x) (hy : R.Eig a y) : R.Eig a 
   unfold SemistablePeriodData.Eig at *
   rw [map_sub, hx, hy, smul_sub]
 
-theorem eig_zero (a : ℕ) : R.Eig a (0 : B) := by
-  unfold SemistablePeriodData.Eig
-  rw [map_zero, smul_zero]
-
 theorem eig_sum {κ : Type} (s : Finset κ) {a : ℕ} (x : κ → B) (hx : ∀ i ∈ s, R.Eig a (x i)) :
     R.Eig a (∑ i ∈ s, x i) := by
   unfold SemistablePeriodData.Eig at *
@@ -50,8 +46,6 @@ theorem dvd_pi {u v : DDr E} (h : ∀ σ, u σ ∣ v σ) : u ∣ v := by
   exact ⟨c, funext hc⟩
 
 theorem mul_ev (u v : DDr E) (σ : Sg E) : (u * v) σ = u σ * v σ := rfl
-theorem add_ev (u v : DDr E) (σ : Sg E) : (u + v) σ = u σ + v σ := rfl
-theorem sub_ev (u v : DDr E) (σ : Sg E) : (u - v) σ = u σ - v σ := rfl
 theorem pow_ev (u : DDr E) (n : ℕ) (σ : Sg E) : (u ^ n) σ = u σ ^ n := rfl
 theorem alg_ev (a : E) (σ : Sg E) : (algebraMap E (DDr E) a) σ = G.fD p (σ a) := rfl
 theorem sum_ev {κ : Type} (s : Finset κ) (u : κ → DDr E) (σ : Sg E) : (∑ i ∈ s, u i) σ = ∑ i ∈ s, u i σ :=
@@ -770,9 +764,6 @@ variable (U) in
 noncomputable def residueMatrixHom₂ (t : ℕ → Gm →* Matrix (Fin n) (Fin n) F) (ht : ∀ j g a b, ‖t j g a b‖ ≤ 1) :
     (ℕ → Gm) →* Matrix (Fin n) (Fin n) (BoundedQuotientResidueField F U) :=
   (rM (F := F) (U := U) (n := n) : _ →* _).comp (bM t ht)
-
-theorem residueMatrixRep_apply (t : ℕ → Gm →* Matrix (Fin n) (Fin n) F) (ht : ∀ j g a b, ‖t j g a b‖ ≤ 1)
-    (g : ℕ → Gm) : residueMatrixHom₂ U t ht g = rM (bM t ht g) := rfl
 
 theorem lim_U [CharZero F] (ϖ : F) (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 1)
     (sq : ℕ → Gm →* Matrix (Fin n) (Fin n) F) (rq : Gm →* Matrix (Fin n) (Fin n) F)

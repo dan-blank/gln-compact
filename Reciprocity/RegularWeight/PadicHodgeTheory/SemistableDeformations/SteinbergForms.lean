@@ -126,31 +126,6 @@ structure CrystallineCharacterClusters {I : Type} [Fintype I] (H : Subgroup (Γ 
   cl : ∃ (S : Finset I) (γ₁ γ₂ : Γ p), S.Nonempty ∧ Sᶜ.Nonempty ∧ (∀ x ∈ S, ∀ y ∉ S, a x γ₁ < a y γ₁) ∧
     ∀ x ∈ S, ∀ y ∉ S, a y γ₂ < a x γ₂
 def grid (m G : ℕ) (δ₁ δ₂ : ℤ) : Multiset ℤ := multisetSumset ((Multiset.range m).map fun i => ((i * G : ℕ) : ℤ)) {δ₁, δ₂}
-namespace T
-variable (p)
-def LocRel : Prop := ∀ (n D a c : ℕ) (I : Type) [Fintype I] (H : Subgroup (Γ p)) (r : LRep p n) (X : I → LRep p D)
-  (J : Matrix (Fin n) (Fin n) ℤ) (JX : I → Matrix (Fin D) (Fin D) ℤ) (μ : Γ p → Multiset ℤ) (ν : I → Γ p → Multiset ℤ)
-  (u : I → ℤ), SSt H r → IsIntegralRepOn H r → TyL J H r → (∀ γ, HasHT H r γ (μ γ)) →
-  (∀ i, SSt H (X i) ∧ IsIntegralRepOn H (X i) ∧ TyL (JX i) H (X i) ∧ ∀ γ, HasHT H (X i) γ (ν i γ)) → 0 < a * n →
-  (∀ k, a * rkJ J k = ∑ i, rkJ (JX i) k) →
-  ∃ G₀ : ℕ, ∀ G ≥ G₀, Even G → ∀ (I₂ I₃ : Type) [Fintype I₂] [Fintype I₃] (H' : Subgroup (Γ p))
-    (θ : I → I₂ → Γ p → (Qp p)ˣ) (aθ : I → I₂ → Γ p → ℤ) (η : I₃ → Γ p → (Qp p)ˣ) (aη : I₃ → Γ p → ℤ)
-    (δ₁ δ₂ : Γ p → ℤ) (e : Fin (n * c) ≃ (I × I₂) × Fin D) (e₃ : Fin c ≃ I₃) (B : LRep p (n * c)) (R : LRep p (n * c)),
-    H' ≤ H → IsOpen (H' : Set (Γ p)) → (∀ i, CrystallineCharacterClusters H' (θ i) (aθ i)) → CrystallineCharacterClusters H' η aη →
-    (∀ γ, ∀ s ∈ H', δ₁ (γ * s) = δ₁ γ ∧ δ₂ (γ * s) = δ₂ γ) →
-    (∀ i γ, Finset.univ.val.map (fun y => aθ i y γ) =
-      (multisetSumset (μ γ) (grid (a * n) G (δ₁ γ) (δ₂ γ))).map (· + u i)) →
-    (∀ γ, Finset.univ.val.map (fun z => aη z γ) =
-      multisetSumset (∑ i, (ν i γ).map (· + u i)) (grid (a * n) G (δ₁ γ) (δ₂ γ))) →
-    (∀ γ, (multisetSumset (μ γ) (Finset.univ.val.map fun z => aη z γ)).Nodup) →
-    (∃ γ₁ γ₂, (∀ x ∈ multisetSumset (multisetSumset (μ γ₁) (∑ i, (ν i γ₁).map (· + u i))) (grid (a * n) G 0 0),
-        ∀ y ∈ multisetSumset (multisetSumset (μ γ₁) (∑ i, (ν i γ₁).map (· + u i))) (grid (a * n) G 0 0), x + δ₁ γ₁ < y + δ₂ γ₁) ∧
-      ∀ x ∈ multisetSumset (multisetSumset (μ γ₂) (∑ i, (ν i γ₂).map (· + u i))) (grid (a * n) G 0 0),
-        ∀ y ∈ multisetSumset (multisetSumset (μ γ₂) (∑ i, (ν i γ₂).map (· + u i))) (grid (a * n) G 0 0), y + δ₂ γ₂ < x + δ₁ γ₂) →
-    (∀ g ∈ H', ∀ s t, (B g).val s t = if (e s).1 = (e t).1 then
-      (θ (e s).1.1 (e s).1.2 g : Qp p) * (X (e s).1.1 g).val (e s).2 (e t).2 else 0) →
-    IsTensorOn H' r (dgL fun z => η (e₃ z)) R → OrbitConnected (reindexedKronecker₂ J 1) B R
-end T
 end loc
 end SemistableCompatibility
 end

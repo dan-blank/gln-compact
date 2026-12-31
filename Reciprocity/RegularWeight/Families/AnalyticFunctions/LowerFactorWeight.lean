@@ -15,10 +15,6 @@ theorem upForm_mul {ϖ : O} {x y : F} (hx : UpForm ϖ x) (hy : UpForm ϖ y) : Up
 
 theorem upForm_one (ϖ : O) : UpForm ϖ (1 : F) := ⟨1, 0, by simp⟩
 
-theorem upForm_pow (ϖ : O) (k : ℕ) : UpForm ϖ ((ϖ : F) ^ k) := ⟨1, k, by simp⟩
-
-theorem upForm_unit (ϖ : O) (u : Oˣ) : UpForm ϖ ((u : O) : F) := ⟨u, 0, by simp⟩
-
 theorem upForm_aux {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) {u u' : Oˣ} {k k' : ℕ}
     (hk : k ≤ k') (h : ((u : O) : F) * (ϖ : F) ^ k = ((u' : O) : F) * (ϖ : F) ^ k') : u = u' ∧ k = k' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hk
@@ -45,35 +41,6 @@ theorem upForm_uniq {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) {u u' : 
     exact ⟨h1.symm, h2.symm⟩
 
 variable {A : Type} [CommRing A]
-
-open scoped Classical in
-def kapExt (ϖ : O) (κ : Oˣ →* Aˣ) (x : F) : Aˣ :=
-  if h : UpForm ϖ x then κ h.choose else 1
-
-theorem kapExt_eq {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) (κ : Oˣ →* Aˣ) (u : Oˣ) (k : ℕ) :
-    kapExt ϖ κ (((u : O) : F) * (ϖ : F) ^ k) = κ u := by
-  have h : UpForm ϖ (((u : O) : F) * (ϖ : F) ^ k) := ⟨u, k, rfl⟩
-  rw [kapExt, dif_pos h]
-  obtain ⟨k', hk'⟩ := h.choose_spec
-  rw [(upForm_uniq hϖ hu hk').1.symm]
-
-theorem kapExt_mul {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) (κ : Oˣ →* Aˣ) {x y : F}
-    (hx : UpForm ϖ x) (hy : UpForm ϖ y) : kapExt ϖ κ (x * y) = kapExt ϖ κ x * kapExt ϖ κ y := by
-  obtain ⟨u, k, rfl⟩ := hx
-  obtain ⟨u', k', rfl⟩ := hy
-  have : ((u : O) : F) * (ϖ : F) ^ k * (((u' : O) : F) * (ϖ : F) ^ k') =
-      (((u * u' : Oˣ) : O) : F) * (ϖ : F) ^ (k + k') := by push_cast; ring
-  rw [this, kapExt_eq hϖ hu, kapExt_eq hϖ hu, kapExt_eq hϖ hu, map_mul]
-
-theorem kapExt_pow {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) (κ : Oˣ →* Aˣ) (k : ℕ) :
-    kapExt ϖ κ ((ϖ : F) ^ k) = 1 := by
-  have := kapExt_eq hϖ hu κ 1 k
-  simpa using this
-
-theorem kapExt_unit {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) (κ : Oˣ →* Aˣ) (u : Oˣ) :
-    kapExt ϖ κ ((u : O) : F) = κ u := by
-  have := kapExt_eq hϖ hu κ u 0
-  simpa using this
 
 open scoped Classical in
 def upart (ϖ : O) (x : F) : Oˣ := if h : UpForm ϖ x then h.choose else 1

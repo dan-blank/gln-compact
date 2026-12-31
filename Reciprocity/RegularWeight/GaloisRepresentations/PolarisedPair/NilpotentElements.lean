@@ -53,12 +53,6 @@ theorem orthogonal_mono {X : Matrix (Fin n) (Fin n) k} {A B A' B' : Submodule k 
 theorem orthogonal_orthogonalComplement (X : Matrix (Fin n) (Fin n) k) (A : Submodule k (Fin n → k)) : Ort X A (StableOrthogonalComplement.orth X A) :=
   fun x hx y hy => (StableOrthogonalComplement.mem_orth X A y).1 hy x hx
 
-theorem eq_bot_of_orthogonal_of_nondegenerate (X : Matrix (Fin n) (Fin n) k) (S : Submodule k (Fin n → k)) (h : NonDeg X S)
-    (A : Submodule k (Fin n → k)) (hA : A ≤ S) (hs : Ort X A S) : A = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  exact (Submodule.mem_bot k).2 (h x (hA hx) (hs x hx))
-
 theorem finrank_inf_orth (X : Matrix (Fin n) (Fin n) k) (A B : Submodule k (Fin n → k)) :
     Module.finrank k B ≤ Module.finrank k ((B ⊓ StableOrthogonalComplement.orth X A : Submodule k (Fin n → k))) + Module.finrank k A := by
   have e := Submodule.finrank_sup_add_finrank_inf_eq B (StableOrthogonalComplement.orth X A)

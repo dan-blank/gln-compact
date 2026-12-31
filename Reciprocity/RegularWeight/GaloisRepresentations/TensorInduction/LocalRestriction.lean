@@ -791,12 +791,6 @@ theorem bd_one [Fintype I] (e : Fin N ≃ I × Fin D) : bdiag e (fun _ => (1 : M
   rw [bd_eq, show (fun _ : I => (1 : Matrix (Fin D) (Fin D) R)) = 1 from rfl, Matrix.blockDiagonal_one,
     Matrix.submatrix_one_equiv]
 
-theorem bd_map {R' : Type} [CommRing R'] (φ : R →+* R') (e : Fin N ≃ I × Fin D)
-    (f : I → Matrix (Fin D) (Fin D) R) : (bdiag e f).map φ = bdiag e (fun x => (f x).map φ) := by
-  ext s t
-  simp only [bdiag, Matrix.map_apply]
-  split_ifs <;> simp
-
 def blockDiagUnit [Fintype I] (e : Fin N ≃ I × Fin D) (f : I → GL (Fin D) R) : GL (Fin N) R :=
   ⟨bdiag e fun x => (f x).val, bdiag e fun x => (f x)⁻¹.val, by rw [bd_mul]; simp only [Units.mul_inv]; exact bd_one e,
     by rw [bd_mul]; simp only [Units.inv_mul]; exact bd_one e⟩

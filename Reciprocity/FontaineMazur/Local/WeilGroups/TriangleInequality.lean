@@ -19,8 +19,6 @@ theorem IsAway.measurableSet (h : IsAway C) : MeasurableSet C := h.isCompact.mea
 theorem IsAway.inter (h : IsAway C) (closed : IsClosed B) : IsAway (C ∩ B) :=
   ⟨h.isCompact.inter_right closed, fun m => h.one_notMem m.1⟩
 
-theorem isAway_empty : IsAway (∅ : Set (Pt K)) := ⟨isCompact_empty, notMem_empty _⟩
-
 theorem isAway_preimage {s : Set ℝ} (h : IsCompact s) (zero : 0 ∉ s) : IsAway (Pt.u ⁻¹' s : Set (Pt K)) := by
   refine ⟨?_, zero⟩
   convert (TowerGroup.isometryProd (K := K)).toHomeomorph.isCompact_preimage.2 (h.prod isCompact_univ)
@@ -240,8 +238,6 @@ def group : Subgroup (Pt K) where
 @[simp] theorem mem_group : φ ∈ h.group ↔ φ ∈ localSet κ := .rfl
 
 theorem pow_mem (hφ : φ ∈ localSet κ) (n : ℕ) : φ ^ n ∈ localSet κ := h.group.pow_mem hφ n
-
-theorem zpow_mem (hφ : φ ∈ localSet κ) (n : ℤ) : φ ^ n ∈ localSet κ := h.group.zpow_mem hφ n
 
 end IsLocalKernel
 

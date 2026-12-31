@@ -38,10 +38,6 @@ variable {K : Type} [Fintype K] {P : PrimeDepths Λ} {bad : Finset ℕ} {law : �
   (V : PlaceDepths P bad law) (p : ℕ) {δ δ' ε R : ℝ} (h : RealFiltration W.Sub)
   (y : K → RealFiltration W.Sub)
 
-theorem mismatch_nonneg (hδ : 0 ≤ δ) : 0 ≤ mismatch V p δ h y :=
-  sum_nonneg fun g _ => add_nonneg (defect_nonneg (smul_nonneg hδ (V.nonneg p g)) _ _)
-    (defect_nonneg (smul_nonneg hδ (V.nonneg p g)) _ _)
-
 theorem mismatch_translate (hδ : 0 ≤ δ) (c : ℝ) :
     mismatch V p δ (h.translate c) (fun g => (y g).translate c) = mismatch V p δ h y :=
   sum_congr rfl fun g _ => by

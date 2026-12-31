@@ -470,11 +470,6 @@ open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShi
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] [CharZero K]
   {ν : TraitValuation O} {l : ℕ}
 
-theorem closedPoint_map_refl {A : IntegralModel₂ O K} (x : A.SpecialFibrePoints₂) : x.map (ModelModification.refl Λ A).a (ModelModification.refl Λ A).ov = x :=
-  Subtype.ext (Category.comp_id x.1)
-
-theorem refl_apply {A : IntegralModel₂ O K} (x : A.M) : (ModelModification.refl Λ A).a x = x := rfl
-
 section
 variable {n B : ℕ} (S : ExtremeCellSystem (K := K) ν n B)
 

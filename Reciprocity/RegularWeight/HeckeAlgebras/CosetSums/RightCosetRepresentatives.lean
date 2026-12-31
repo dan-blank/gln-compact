@@ -91,9 +91,6 @@ theorem card_pos (hR : IsRep H H' S) : 0 < S.card := by
   obtain ⟨s, ⟨hs, -⟩, -⟩ := hR.2 1 H.one_mem
   exact Finset.card_pos.2 ⟨s, hs⟩
 
-theorem sum_const (hR : IsRep H H' S) (f : Z → V) (hf : ∀ k ∈ H, ∀ y, f (k • y) = f y) (z : Z) :
-    ∑ s ∈ S, f (s • z) = S.card • f z := by
-  rw [Finset.sum_congr rfl fun s hs => hf s (hR.1 s hs) z, Finset.sum_const]
 end
 end RightCosetRepresentatives
 end IntegralDuality
@@ -599,9 +596,6 @@ def coindRho (e : H →* G) (a : Rep.{0} Λ H) : Representation Λ G (coindF e a
 
 abbrev coindR (e : H →* G) (a : Rep.{0} Λ H) : Rep.{0} Λ G := Rep.of (coindRho e a)
 
-theorem coindR_apply (e : H →* G) (a : Rep.{0} Λ H) (γ : G) (φ : coindF e a) (g : G) :
-    ((coindR e a).ρ γ φ).1 g = φ.1 (γ⁻¹ * g) := rfl
-
 def evOne (e : H →* G) (a : Rep.{0} Λ H) : Rep.res e (coindR e a) ⟶ a :=
   Rep.ofHom ⟨(LinearMap.proj (1 : G)).comp (Submodule.subtype _), fun c => LinearMap.ext fun φ => by
     show φ.1 ((e c)⁻¹ * 1) = a.ρ c (φ.1 1)
@@ -665,8 +659,6 @@ def incl : coindR e a ⟶ coindR (e.comp i) (Rep.res i a) :=
     show φ.1 (g * e (i c)) = a.ρ (i c⁻¹) (φ.1 g)
     rw [map_inv]
     exact φ.2 (i c) g⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩, fun _ => rfl⟩
-
-theorem incl_val (φ : coindF e a) : ((incl e a i).hom φ).1 = φ.1 := rfl
 
 theorem square (n : ℕ) : map (A := coindR e a) (B := coindR (e.comp i) (Rep.res i a)) (MonoidHom.id G) (incl e a i) n ≫
     map (e.comp i) (evOne _ _) n = map e (evOne e a) n ≫ map i (𝟙 (Rep.res i a)) n := by

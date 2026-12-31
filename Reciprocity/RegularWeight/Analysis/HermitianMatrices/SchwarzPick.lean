@@ -682,13 +682,11 @@ theorem one_sub_prE_mul_self : (1 - prE K c) * (1 - prE K c) = 1 - prE K c := by
 theorem sum_projectors_eq_one : prU K c + prP K c + prV K c = 1 := by
   simp [prU, prP, prV, fromBlocks_add, fromBlocks_one]
 theorem prU_mul_self : prU K c * prU K c = prU K c := by simp [prU, fromBlocks_multiply, prE_mul_self]
-theorem prV_mul_self : prV K c * prV K c = prV K c := by simp [prV, fromBlocks_multiply, prE_mul_self]
 theorem prP_mul_self : prP K c * prP K c = prP K c := by simp [prP, fromBlocks_multiply, one_sub_prE_mul_self]
 theorem prU_mul_prP : prU K c * prP K c = 0 := by simp [prU, prP, fromBlocks_multiply, prE_mul_one_sub]
 theorem prP_mul_prU : prP K c * prU K c = 0 := by simp [prU, prP, fromBlocks_multiply, one_sub_prE_mul_prE]
 theorem prV_mul_prP : prV K c * prP K c = 0 := by simp [prV, prP, fromBlocks_multiply, prE_mul_one_sub]
 theorem prP_mul_prV : prP K c * prV K c = 0 := by simp [prV, prP, fromBlocks_multiply, one_sub_prE_mul_prE]
-theorem prU_mul_prV : prU K c * prV K c = 0 := by simp [prU, prV, fromBlocks_multiply]
 theorem prV_mul_prU : prV K c * prU K c = 0 := by simp [prU, prV, fromBlocks_multiply]
 theorem splitForm_mul_prP_comm : Sfm K * prP K c = prP K c * Sfm K := by simp [Sfm, prP, fromBlocks_multiply]
 theorem splitForm_mul_prU : Sfm K * prU K c = prV K c * Sfm K := by simp [Sfm, prU, prV, fromBlocks_multiply]

@@ -144,9 +144,6 @@ namespace DeRhamReciprocity.N
 
 theorem fldUp_holds : FldUp := FieldConditionAscent.fldUp_main
 
-theorem nonpolarisedFieldsAndLabels_of_fields (h : AuxiliaryFieldsPrimesLabels.ExistsSplitAuxiliaryFields) : NonpolarisedFieldsAndLabels :=
-  AuxiliaryFieldsPrimesLabels.nonpolarisedFieldsAndLabels_of AuxiliaryFieldsPrimesLabels.existsDistinctPairPrimes_holds h AuxiliaryFieldsPrimesLabels.existsOrbitPlaceLabels_holds
-
 theorem frattini_preN_of_avoidFieldKeepsJointImage (hx : FrattiniAvoidFieldKeepsJointImage) : NonpolarisedFieldsAndLabels :=
   AuxiliaryFieldsPrimesLabels.nonpolarisedFieldsAndLabels_of_primes_labels AuxiliaryFieldsPrimesLabels.existsDistinctPairPrimes_holds AuxiliaryFieldsPrimesLabels.existsOrbitPlaceLabels_holds hx
 

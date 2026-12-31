@@ -44,10 +44,6 @@ theorem depth_pos : 0 < T.depth A :=
   (T.chart.nonneg h.integrable (indicator_nonneg fun _ _ => zero_le_one)).lt_of_ne' fun e =>
     h.real_pos.ne' (by rw [← h.size_depth, Sites.depth, e, size_zero])
 
-theorem depth_le : T.depth A ≤ T.primes q :=
-  T.chart_prime h.prime ▸ T.chart.mono h.integrable (T.isBand_over h.prime).integrable
-    (indicator_le_indicator_of_subset h.subset zero_le_one)
-
 end Sites.IsBand
 
 variable (T q) in
@@ -91,14 +87,8 @@ theorem comparable : s.scale.Small fun k => s.u k - log (s.δ k) :=
 
 def depth : Λ := s.δ k • T.depth (s.band k)
 
-theorem depth_pos : 0 < s.depth k := 
-  (smul_nonneg (s.δ_pos k).le (s.isBand k).depth_pos.le).lt_of_ne' (smul_ne_zero (s.δ_pos k).ne' (s.isBand k).depth_pos.ne')
-
 theorem size_depth : size (s.depth k) = s.δ k * volume.real (s.band k) := by
   rw [depth, size_smul, (s.isBand k).size_depth]
-
-theorem depth_le : s.depth k ≤ (exp (s.u k) / 2) • T.primes q :=
-  smul_le_smul (s.δ_le_half k) (s.isBand k).depth_le (s.δ_pos k).le (T.primes.nonneg q)
 
 abbrev pairing : G.points.Pairing := G.pairingAt (s.depth k)
 
@@ -153,8 +143,6 @@ def Sites.generic : Filter (Situation T q) where
     · gcongr; exact le_add_of_nonneg_right (e.nonneg _ _ _ (s.isBand k))
     · simp [← hn k v hv, TransportConstraints.both]
     · gcongr; exact le_add_of_nonneg_left (d.nonneg _ _ _ (s.isBand k))⟩
-
-theorem TransportConstraints.eventually (d : TransportConstraints T q) : ∀ᶠ s in T.generic q, s.Meets d := ⟨d, fun _ => id⟩
 
 variable (T q)
 

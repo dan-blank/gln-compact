@@ -178,109 +178,10 @@ end
 end
 section
 open DworkFamily.St
-namespace RegularReciprocity.PrincipalUnitRoots₂
-
-theorem repsExist_of (hF : St.FormsExist) (hι : ∀ (p : ℕ) [Fact p.Prime], Nonempty (Ql p ≃+* ℂ))
-    (h : St.ReciprocityBijection .dR) : St.RepsExist := by
-  intro p n _ F _ hF' hn
-  obtain ⟨f, e, hfn, hra, hsat⟩ := hF F n hF' hn
-  obtain ⟨ι⟩ := hι p
-  obtain ⟨ρ, μ, hg, hirr, -, -⟩ := h.2.1 p F ι f e hF' hra hsat
-  subst hfn
-  exact ⟨ρ, μ, hg, hirr⟩
-
-end RegularReciprocity.PrincipalUnitRoots₂
-end
-section
-open scoped NumberField Classical
-open NumberField DworkFamily.St
-set_option linter.unusedVariables false
-noncomputable section
-namespace RegularReciprocity.PrincipalUnitRoots₂
-open St World
-
-def FormsOne : Prop := ∀ (F : Fld) [NumberField F], IsTotallyRealOrCM F →
-  ∃ (f : RamanujanSelberg.Form F) (e : ℤ), f.n = 1 ∧ UnitaryTraceFormula.RegAlgTw f e ∧ HasSatakeAlmostEverywhere f.φ
-
-theorem formsOne_of (W : World) (L : W.Laws) : FormsOne := by
-  intro F _ hF
-  have hk : Nice F := ⟨inferInstance, hF⟩
-  obtain ⟨χ, hrk, hinf, -⟩ := L.fin F hk (fun _ => 1) F inferInstance le_rfl (fun _ _ _ _ => by simp) (fun _ _ => rfl)
-  obtain ⟨φ, hc, hs, hi⟩ := L.up F 1 χ hF hrk
-  refine ⟨⟨1, one_pos, φ, hc⟩, 0, rfl, ?_, GaloisAlmostEverywhereTransfer.satake_almostEverywhere_of_spherical (L.bas F hk χ).2.1 hs⟩
-  intro τ
-  obtain ⟨j, rfl⟩ := GaloisAlmostEverywhereTransfer.ext_emb F τ
-  refine ⟨W.inf χ j, hi j, ?_, fun z hz => ⟨0, ?_⟩⟩
-  · rw [hinf j]; exact Multiset.nodup_singleton _
-  · rw [hinf j, Multiset.mem_singleton] at hz
-    subst hz; simp
-
-end RegularReciprocity.PrincipalUnitRoots₂
-end
-end
-section
-open DworkFamily.St
-namespace RegularReciprocity.PrincipalUnitRoots₂
-
-def RepsOne : Prop := ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F], St.IsTotallyRealOrCM F →
-  ∃ (ρ : Rep p 1) (μ : _), St.RegGeom .dR F μ ρ ∧ St.Irr F ρ
-
-theorem repsOne_of (hF : FormsOne) (hι : ∀ (p : ℕ) [Fact p.Prime], Nonempty (Ql p ≃+* ℂ))
-    (h : St.ReciprocityBijection .dR) : RepsOne := by
-  intro p _ F _ hF'
-  obtain ⟨⟨m, hm, φ, hc⟩, e, hfn, hra, hsat⟩ := hF F hF'
-  subst hfn
-  obtain ⟨ι⟩ := hι p
-  obtain ⟨ρ, μ, hg, hirr, -, -⟩ := h.2.1 p F ι _ e hF' hra hsat
-  exact ⟨ρ, μ, hg, hirr⟩
-
-end RegularReciprocity.PrincipalUnitRoots₂
-end
-section
-open scoped NumberField Classical
-open NumberField DworkFamily.St
-set_option linter.unusedVariables false
-noncomputable section
-namespace RegularReciprocity.PrincipalUnitRoots₂
-open St World
-
-def ExistsRegularAlgebraicForms (W : World) : Prop := ∀ (F : Fld) [NumberField F] (n : ℕ), IsTotallyRealOrCM F → 0 < n →
-  ∃ (π : W.C F) (w : ℤ), W.rk π = n ∧ Alg {π} w ∧ Reg {π}
-
-theorem formsExist_of_existsRegularAlgebraicForms (W : World) (L : W.Laws) (h : ExistsRegularAlgebraicForms W) : St.FormsExist := by
-  intro F _ n hF hn
-  have hk : Nice F := ⟨inferInstance, hF⟩
-  obtain ⟨π, w, hrk, ha, hreg⟩ := h F n hF hn
-  obtain ⟨φ, hc, hs, hi⟩ := L.up F n π hF hrk
-  refine ⟨⟨n, hn, φ, hc⟩, (n : ℤ) - 1 - w, rfl, ?_, GaloisAlmostEverywhereTransfer.satake_almostEverywhere_of_spherical (L.bas F hk π).2.1 hs⟩
-  intro τ
-  obtain ⟨j, rfl⟩ := GaloisAlmostEverywhereTransfer.ext_emb F τ
-  refine ⟨W.inf π j, hi j, ?_, fun z hz => ?_⟩
-  · have := hreg j
-    rwa [GaloisAlmostEverywhereTransfer.infinityType_singleton_eq] at this
-  · obtain ⟨m, hm⟩ := ha j z (by rwa [GaloisAlmostEverywhereTransfer.infinityType_singleton_eq])
-    exact ⟨-m, by rw [hm]; push_cast; ring⟩
-
-end RegularReciprocity.PrincipalUnitRoots₂
-end
-end
-section
-open DworkFamily.St
 namespace RegularReciprocity.ReciprocityAssembly₂
 
 theorem notAllDeR : St.ExistsNonDeRhamCharacter := fun p _ =>
   ⟨PrincipalUnitRoots₂.rho, PrincipalUnitRoots₂.rho_rep, PrincipalUnitRoots₂.not_deRham_rho (PadicHodge.local_admissibility_laws p)⟩
-
-theorem formsOne : PrincipalUnitRoots₂.FormsOne := PrincipalUnitRoots₂.formsOne_of W0 w0Laws
-
-theorem repsExist_of_forms (hF : St.FormsExist) (h : St.ReciprocityBijection .dR) : St.RepsExist :=
-  PrincipalUnitRoots₂.repsExist_of hF (fun p _ => CellEstimates.HeckeCongruences.exists_iota p) h
-
-theorem repsOne (h : St.ReciprocityBijection .dR) : PrincipalUnitRoots₂.RepsOne :=
-  PrincipalUnitRoots₂.repsOne_of formsOne (fun p _ => CellEstimates.HeckeCongruences.exists_iota p) h
-
-theorem formsExist_of_w0 (h : PrincipalUnitRoots₂.ExistsRegularAlgebraicForms W0) : St.FormsExist :=
-  PrincipalUnitRoots₂.formsExist_of_existsRegularAlgebraicForms W0 w0Laws h
 
 end RegularReciprocity.ReciprocityAssembly₂
 

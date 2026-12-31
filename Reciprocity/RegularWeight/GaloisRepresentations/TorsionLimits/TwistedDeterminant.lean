@@ -352,8 +352,6 @@ section
 namespace Classicality
 namespace UnitTorsionInputs
 theorem galEx : T.GalEx := galExOf_holds twLaw_holds (monoEx_holds monoA_holds) auxiliary_primes_ell_exist opRel_holds
-theorem a2Per_of_existsFrame (h1 : T.ZInBig) (h2 : T.ExistsFrame) (h3 : T.A2Core) : T.SiegelStratumConclusion :=
-  a2PerOf_holds h1 h2 h3 twEx_holds dirEx_holds embEx_holds gTr_holds galEx
 end UnitTorsionInputs
 end Classicality
 end

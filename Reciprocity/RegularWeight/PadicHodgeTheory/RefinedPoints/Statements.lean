@@ -72,18 +72,6 @@ def ChrDir : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (
 def FinPtEx : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (y : PolarisedDeformation.Pt A),
   ∃ (E' : PadicCoeffField p) (x : A.R →+* PadicHodge.OE E'), E ≤ E' ∧ FinPt A y E' x ∧ IsIdentityOnIntegers x
 
-def RefinedPointIsPeriodDeRhamPoint : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (m g f : ℕ) (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (k : Fld) (P : Ideal Zb)
-  (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) A.R) (η : ℕ → G → A.Rˣ) (kB : ℕ → Sg E → ℕ) (IsA : Γ p → Prop)
-  (lo hi : Γ p → ℤ) (y : PolarisedDeformation.Pt A) (E' : PadicCoeffField p) (x : A.R →+* PadicHodge.OE E') (W : Γ p → Fin m → ℤ) (α : Fin m → Qp p)
-  (ew : ℕ → Γ p → ℤ), PadicHodge.Ind j P → FiniteDimensional ℚ k → Big (localGaloisComap j k P) E → RDx (localGaloisComap j k P) f →
-  E ≤ E' → FinPt A y E' x → (∀ a ∈ loc k P, ∀ b ∈ loc k P, ρ (a * b) = ρ a * ρ b) → ρ 1 = 1 →
-  Classicality.IsRefinedCrystallinePoint (localGaloisComap j k P) f W α (mL fun γ => (ρ (res j γ)).map x) →
-  (∀ i, 1 ≤ i → i ≤ m → Classicality.IsCrystallineCharacter (localGaloisComap j k P) f (fun γ => Units.map x.toMonoidHom (η i (res j γ)))
-    (∏ l : Fin m, if l.val < i then α l else 1) (ew i)) →
-  (∀ i δ, 1 ≤ i → i ≤ m → ew i δ ≤ g + partialWeightSum (W δ) i) →
-  (∀ i δ σ, 1 ≤ i → i ≤ m → Cmp δ σ → (kB i σ : ℤ) ≤ g + partialWeightSum (W δ) i - ew i δ) →
-  (∀ δ, IsA δ → ∀ l, lo δ ≤ W δ l ∧ W δ l ≤ hi δ) → IsPeriodDeRhamPoint A k P j ρ η g kB IsA lo hi y
-
 def CurveFam : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (k : Fld) (P : Ideal Zb) (j : Qb →+* Qp p)
   (m n₀ a c : ℕ) (ϖ : LocalLiftingRing.OE E) (ρ₀ : Γ p → Matrix (Fin m) (Fin m) (PadicHodge.OE E)) (blk : Fin m → Fin n₀)
   (Θ : Fin n₀ → Γ p → (PadicHodge.OE E)ˣ) (σ : A.R), PadicHodge.Ind j P → FiniteDimensional ℚ k → IsIntegerUniformiser ϖ →
@@ -128,12 +116,6 @@ def twistedBlockSum {E : PadicCoeffField p} {m m' : ℕ} (n j : ℤ) (ρ : Γ p 
     (PadicHodge.OE E).val
 
 variable (p)
-def SenLimG : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f N m M : ℕ) (T : Finset (Γ p))
-  (π : Γ p → Qp p) (V : Γ p → GL (Fin N) (PadicHodge.OE E)) (w s : Γ p → Fin N → ℤ) (A : ℕ → Qp p) (δ : Γ p) (W : Fin N → ℤ),
-  Rp H (fun h => (V h).val) → PhiModuleTheory.T.DBs (toL V) δ W →
-  Classicality.LimPts H f T π m M (fun h => (V h).val.map (PadicHodge.OE E).val) w s A →
-  Finset.univ.val.map (w δ) = Finset.univ.val.map W
-
 def SenLim : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f m m' m₀ M : ℕ) (T : Finset (Γ p))
   (π : Γ p → Qp p) (ρ : Γ p → GL (Fin m) (PadicHodge.OE E)) (ρ' : Γ p → GL (Fin m') (PadicHodge.OE E)) (n j : ℤ)
   (w s : Γ p → Fin (m + m') → ℤ) (A : ℕ → Qp p) (δ : Γ p) (wt : Fin m → ℤ) (wt' : Fin m' → ℤ),
@@ -179,18 +161,6 @@ def RamChr : Prop := ∀ (H : Subgroup (Γ p)) (f : ℕ) (A : Qp p) (E : PadicCo
   FiniteDimensional ℚ_[p] E → ∃ (H' : Subgroup (Γ p)) (E' : PadicCoeffField p) (η : Γ p → (PadicHodge.OE E')ˣ) (e : Γ p → ℤ),
     H' ≤ H ∧ IsOpen (H' : Set (Γ p)) ∧ RDx H' f ∧ E ≤ E' ∧ FiniteDimensional ℚ_[p] E' ∧ Big H' E' ∧
     Classicality.IsCrystallineCharacter H' f η A e ∧ ∀ δ δ', Classicality.SameFixedFieldEmbedding H' δ δ' → e δ = e δ'
-
-def IdentL : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f : ℕ) (T : Finset (Γ p))
-  (π : Γ p → Qp p), Big H E → Classicality.EmbeddingRepresentatives H f T π → (∀ δ ∈ T, π δ ∈ E) → ∃ M₀ : ℕ, 0 < M₀ ∧
-  ∀ (m m' : ℕ) (χ : Fin m → Γ p → (PadicHodge.OE E)ˣ) (α : Fin m → Qp p) (wt w₁ : Γ p → Fin m → ℤ)
-    (ρ' : Γ p → Matrix (Fin m') (Fin m') (PadicHodge.OE E)) (a : ℕ → Qp p),
-    (∀ l, Classicality.IsCrystallineCharacter H f (χ l) (α l) fun δ => wt δ l) → Rp H ρ' → (∀ δ δ', Classicality.SameFixedFieldEmbedding H δ δ' → w₁ δ = w₁ δ') →
-    (∀ i, 1 ≤ i → i ≤ m → a i ≠ 0) →
-    ∃ Z : Finset ℤ, ∀ j ∉ Z, ∀ (n : ℤ) (M : ℕ) (w s : Γ p → Fin (m + m') → ℤ) (A' : ℕ → Qp p), M₀ ∣ M →
-      (∀ δ δ', Classicality.SameFixedFieldEmbedding H δ δ' → s δ = s δ') → (∀ δ l, w δ (Fin.castAdd m' l) = w₁ δ l + n) →
-      Classicality.LimPts H f T π m M (twistedBlockSum n j (fun h => (dgG χ h).val) ρ') w s A' →
-      (∀ i, 1 ≤ i → i ≤ m → A' i = (((p : Qp p) ^ f) ^ n) ^ i * a i) →
-      ∀ i, 1 ≤ i → i ≤ m → ∃ I : Finset (Fin m), I.card = i ∧ a i = ∏ l ∈ I, α l
 
 end
 end PeriodModule
@@ -419,8 +389,6 @@ def tI (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) : Ideal A.R where
   smul_mem' := by
     rintro c a ⟨n, hn⟩
     exact ⟨n, by rw [smul_eq_mul, mul_left_comm, hn, mul_zero]⟩
-
-theorem mem_primePowerTorsion_iff {A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {a : A.R} : a ∈ tI A ↔ ∃ n : ℕ, (p : A.R) ^ n * a = 0 := Iff.rfl
 
 abbrev Q (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) : Type := A.R ⧸ tI A
 

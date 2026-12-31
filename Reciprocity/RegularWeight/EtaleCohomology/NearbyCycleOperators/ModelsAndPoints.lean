@@ -193,13 +193,6 @@ def SpecialFibreRestrictionInjective (Λ : Type) [CommRing Λ] (A : IntegralMode
 def LiftP (O K : Type) [CommRing O] [Field K] [Algebra O K] [Trait O K] : Prop :=
   ∀ (A : IntegralModel₂ O K) (x : A.SpecialFibrePoints₂) (U : A.M.Opens), Dense (U : Set A.M) →
     ∃ y : A.Pt, y.red = x ∧ (specMapOfRingHom₂ (algebraMap O K) ≫ y.1) (closedPoint K) ∈ U
-def AbstractVanishing (Λ : Type) [CommRing Λ] (l : ℕ) : Prop := ∀ (O K : Type) [CommRing O] [Field K] [CharZero K] [Algebra O K]
-  [Trait O K] (ν : TraitValuation O) (n q B r : ℕ) (S : Sys (K := K) ν n q B r) (A : IntegralModel₂ O K) (p : Cov S.X A),
-  IsUnit (l : O) → ¬ l ∣ q → LiftP O K → A.QP → SmoothOfRelativeDimension n A.f → SpecialFibreRestrictionInjective Λ A → ExtensionByZeroVanishingBelow Λ n S.X (S.Y S.d₀) →
-  ∀ b : ℤ, b < n → ∀ (R : Type 1) [CommRing R] (ρ : R →+* Module.End Λ (EtaleHypercohomology (done Λ S.X.G) b)) (t : S.Gn → R),
-  (∀ g, MiddleDegreeVanishing.IsHecke Λ (S.U g).d₁ (S.U g).d₂ b (ρ (t g))) →
-  ∀ ⦃P : D Λ A.G⦄ (φ : DerivedArrowOver p.d 0 (done Λ S.X.G) P) (hφ : φ.IsPush) (τ : DerivedArrowOver (𝟙 A.G) 0 (done Λ A.G) P), IsTr φ τ →
-  ∀ z, ∃ m : ℕ, trL hφ τ b (ρ ((∏ g, t g) ^ m * MvPolynomial.aeval t S.Q ^ (2 * r * B)) z) = 0
 end NearbyCycles
 end
 end
@@ -744,25 +737,6 @@ def DivLoc (A : IntegralModel₂ O K) (Y : A.M.Opens) (Z : Set A.M) : Prop :=
       ξ ≫ A.f = specMapOfRingHom₂ ((algebraMap _ _).comp (residue O)) ∧
       specMapOfRingHom₂ (TrivSqZeroExt.fstHom (ResidueField O) _ _).toRingHom ≫ ξ = x.1 ∧ ξ.appLE W ⊤ hξ h ≠ 0
 end
-def LimitOperatorReducedCount : Prop := ForallTraits l fun O K _ _ _ _ =>
-  ∃ Rl : ∀ (A' A : IntegralModel₂ O K) (s' : TruncationPiece A'.M) (s : TruncationPiece A.M), (∀ b, HS Λ A' s' b →ₗ[Λ] HS Λ A s b) → (A.SpecialFibrePoints₂ → A'.SpecialFibrePoints₂ →₀ ℤ) → Prop,
-  (∀ A' A (γ : WeightedCorrespondence A' A) s' s ρ, A'.HasProperBaseChange Λ → IsSmoothLocusPiece A' s' → IsSmoothLocusPiece A s → γ.Adm s' s → γ.HasFiniteTargets s'.L s.Y →
-    (∀ y : A.Pt, y.red.pt ∈ s.L → ∀ x' : A'.SpecialFibrePoints₂, x'.pt ∈ s'.L → ρ y.red x' = (γ.hk (Finsupp.single y 1)).mapDomain Pt.red x') →
-    Rl A' A s' s (γ.op Λ s' s) ρ) ∧
-  (∀ A'' A' A s'' s' s T' T ρ' ρ, A''.HasProperBaseChange Λ → A'.HasProperBaseChange Λ → Rl A'' A' s'' s' T' ρ' → Rl A' A s' s T ρ →
-    (∀ x : A.SpecialFibrePoints₂, x.pt ∈ s.L → ∀ x' : A'.SpecialFibrePoints₂, x'.pt ∉ s'.L → ρ x x' = 0) →
-    Rl A'' A s'' s (fun b => T b ∘ₗ T' b) fun x => lin ρ' (ρ x)) ∧
-  (∀ A' A s' s T₁ T₂ ρ₁ ρ₂ (a₁ a₂ : ℤ), A'.HasProperBaseChange Λ → Rl A' A s' s T₁ ρ₁ → Rl A' A s' s T₂ ρ₂ →
-    Rl A' A s' s (fun b => a₁ • T₁ b + a₂ • T₂ b) fun x => a₁ • ρ₁ x + a₂ • ρ₂ x) ∧
-  (∀ A' A s' s T ρ, Rl A' A s' s T ρ → (∀ x : A.SpecialFibrePoints₂, x.pt ∈ s.L → ∀ x' : A'.SpecialFibrePoints₂, x'.pt ∈ s'.L → ρ x x' = 0) → ∀ b, T b = 0) ∧
-  ∀ (B A : IntegralModel₂ O K) (p : Cov B A) (γ : WeightedCorrespondence A B) (s : TruncationPiece A.M) (s' : TruncationPiece B.M) (β : A.SpecialFibrePoints₂ → B.SpecialFibrePoints₂), A.HasProperBaseChange Λ → B.HasProperBaseChange Λ →
-    IsSmoothLocusPiece A s → IsSmoothLocusPiece B s' → (∀ y y', γ.Rel y y' ↔ y'.map p.π p.ov = y) →
-    (∀ y', γ.hk (Finsupp.single y' 1) = Finsupp.single (y'.map p.π p.ov) 1) → s'.TruncationPieceLeOver p.π s → s'.F = p.π ⁻¹' s.F →
-    s'.Y ≤ p.π ⁻¹ᵁ s.Y → (s'.Y = p.π ⁻¹ᵁ s.Y ∨ p.π ⁻¹' s.Y ∩ closure s'.L ⊆ s'.L) →
-    (∀ x' : B.SpecialFibrePoints₂, x'.pt ∈ s'.L → (x'.map p.π p.ov).pt ∈ s.L ∧ β (x'.map p.π p.ov) = x') →
-    (∀ x : A.SpecialFibrePoints₂, x.pt ∈ s.L → (β x).pt ∈ s'.L ∧ (β x).map p.π p.ov = x) →
-    ∃ T : ∀ b, HS Λ B s' b →ₗ[Λ] HS Λ A s b, (∀ b, T b ∘ₗ γ.op Λ s s' b = LinearMap.id ∧ γ.op Λ s s' b ∘ₗ T b = LinearMap.id) ∧
-      Rl B A s' s T fun x => Finsupp.single (β x) 1
 def ShK : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (A : IntegralModel₂ O K) (γ : WeightedCorrespondence A A) (n : ℕ) (s s' : TruncationPiece A.M) (Z : Set A.M)
   [SmoothOfRelativeDimension n (s.Y.ι ≫ A.f)], A.HasProperBaseChange Λ → IsClosed Z → Z ⊆ A.sp → DivLoc A s.Y Z → s.F ⊆ A.sp → A.spᶜ ⊆ s.Y →
   s.t = spP A → s'.t = spP A → s'.F = s.F → (s'.Y : Set A.M) = (s.Y : Set A.M) \ Z → γ.Adm s s → γ.Adm s' s' →

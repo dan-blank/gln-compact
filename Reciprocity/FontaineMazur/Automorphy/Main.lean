@@ -45,8 +45,4 @@ end Automorphy.Completion
 theorem pureRepresentationsAreAutomorphic [Automorphy.Borrowed] : PureRepresentationsAreAutomorphic ℚ RamanujanSelberg.Form.IsTemperedAtAlmostAllPlaces :=
   @Automorphy.Completion.automorphic_rat _ (AlgebraicClosure ℚ) _ _ (@IsAlgClosure.isGalois ℚ _ _ _ _ (AlgebraicClosure.instIsAlgClosure ℚ) _) _
 
-theorem pureRepresentationsAreTempered [Automorphy.Borrowed] (onePlace : RamanujanSelberg.TemperednessOfUnitarySupport ℚ) : PureRepresentationsAreAutomorphic ℚ RamanujanSelberg.Form.Tempered :=
-  fun E _ _ ℓ _ j ι w r ρ S P h₁ h₂ h₃ h₄ => (pureRepresentationsAreAutomorphic E ℓ j ι w r ρ S P h₁ h₂ h₃ h₄).imp fun _ h =>
-    ⟨h.1, fun i => onePlace _ (.inl (Eventually.exists (h.2.1 i))), h.2.2⟩
-
 end FontaineMazurTheory

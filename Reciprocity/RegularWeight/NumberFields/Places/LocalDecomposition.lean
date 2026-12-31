@@ -229,11 +229,6 @@ def doubledDatumEmbedding (p : (HalfPlacesDatum E hc hE w₀).Emb × Bool) : L �
       (algebraMap L (AdelicSymplecticBasics.Fv L ((HalfPlacesDatum E hc hE w₀).pl p.1).1.1))))).comp
     (if p.2 then starRingEnd L else RingHom.id L)
 
-lemma doubledDatumEmbedding_false (e : (HalfPlacesDatum E hc hE w₀).Emb) (x : L) : doubledDatumEmbedding E hc hE w₀ (e, false) x =
-    ((HalfPlacesDatum E hc hE w₀).τ e ((RingEquiv.refl _ : (HalfPlacesDatum E hc hE w₀).K ((HalfPlacesDatum E hc hE w₀).pl e) ≃+*
-      AdelicSymplecticBasics.Fv L ((HalfPlacesDatum E hc hE w₀).pl e).1.1).symm (algebraMap L (AdelicSymplecticBasics.Fv L ((HalfPlacesDatum E hc hE w₀).pl e).1.1) x)) : Ql l) :=
-  rfl
-
 lemma doubledDatumEmbedding_true (e : (HalfPlacesDatum E hc hE w₀).Emb) (x : L) : doubledDatumEmbedding E hc hE w₀ (e, true) x = doubledDatumEmbedding E hc hE w₀ (e, false) (star x) :=
   rfl
 

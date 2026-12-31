@@ -237,8 +237,6 @@ def ca (v : LA.V) : LA.K (sg hA v) ≃ₐ[ℚ_[l]] LA.K v :=
   AlgEquiv.ofRingEquiv (f := cc hA v) fun q => AlgebraMembership.map_alg (LA.Ov (sg hA v)) (LA.Ov v) (LA.bs _) (LA.bs v)
     (LA.int _) (LA.int v) (cc hA v).toRingHom (cc_mem hA v) q
 
-theorem placeComparisonMap_apply (v : LA.V) (x) : ca hA v x = cc hA v x := rfl
-
 def IsHalf (S : Set LA.V) : Prop := ∀ v, v ∈ S ↔ sg hA v ∉ S
 
 theorem half_ex (u₀ : LA.V) : ∃ S, IsHalf hA S ∧ u₀ ∈ S := by
@@ -325,9 +323,6 @@ theorem pl_mE_eq_sg_pl (e : {e // LA.pl e ∈ S}) : LA.pl (mE hA hS μ e).1 = sg
 def halfProdBoolEquivEmbeddings : {e // LA.pl e ∈ S} × Bool ≃ LA.Emb :=
   (Equiv.prodComm _ _).trans ((Equiv.boolProdEquivSum _).trans ((Equiv.sumCongr (Equiv.refl _) (mE hA hS μ)).trans
     (Equiv.sumCompl fun e => LA.pl e ∈ S)))
-
-theorem halfProdBoolEquivEmbeddings_false (e) : halfProdBoolEquivEmbeddings hA hS μ (e, false) = e.1 := rfl
-theorem halfProdBoolEquivEmbeddings_true (e) : halfProdBoolEquivEmbeddings hA hS μ (e, true) = (mE hA hS μ e).1 := rfl
 
 def doubleHalfIso (hμ : ∀ u e (y : ∀ w, LA.K w), y u.1 = ca hA u.1 (y (sg hA u.1)) →
     LA.τ (μ u e).1 (y (LA.pl (μ u e).1)) = LA.τ e.1 (y (LA.pl e.1))) : LocalDataIso LA (res LA S).dbl where

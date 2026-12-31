@@ -51,25 +51,6 @@ theorem pow_eq_zero_of_nil {F : Type} [Field F] {n : ℕ} (M : Matrix (Fin n) (F
   have h3 := Matrix.aeval_self_charpoly M
   rw [h2] at h3
   simpa using h3
-theorem inertia_sub_one_pow_eq_zero_of_iwahori (h : EichlerShimuraIwahori.EichlerShimuraIwahoriAnyRank) {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (n : ℕ) (hn : 0 < n)
-    (π : Cusp K (Fin n)) (r : Rep n (Ol p)) (P : Ideal Zb) (_hF : PolarisedDeformation.Fd K) (hc : PolarisedDeformation.IsUnitaryConjSelfDual π) (hra : π.IsRegularAlgebraic)
-    (ha : AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf n) r) (hs : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r)) (hP : P.IsMaximal) (hsp : PolarisedDeformation.Spl K P)
-    (hp : (p : Zb) ∉ P) (hI : PolarisedDeformation.HasIwahoriFixedVector π P) : ∀ g ∈ Ine P ⊓ Gal K, ((gen r g).val - 1) ^ n = 0 := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨-, hcm, hcj⟩ := hc
-  let _ := hcm
-  let w : AdelicSymplecticBasics.Pl K := (PolarisedDeformation.pt K P hP).v
-  obtain ⟨rep, B, hB⟩ := ha
-  have fr := AutomorphyLifting.E.CrystallinityTowerBaseChange.ae_frob ι B hB
-  let v : UnitarySimilitudeShimura.Over K w := ⟨P, hP, rfl⟩
-  have hw : w ∉ UnitaryTraceFormula.ovP K p := fun h' => hp ((UnitarySimilitudeShimura.Cg.nat_over v p).1 h')
-  have hcw : UnitaryLift.cP w ≠ w := (QuaternionJacquetLanglands.UnitaryDatumLevels.spl_iff ((TameTaylorWilesSystems.UnitaryDatumConstruction₂.liesOver_iff_exists w P).2 ⟨hP, rfl⟩)).1 hsp
-  obtain ⟨hP', hfix⟩ := hI
-  have hfix' : AutomorphicRepresentationsGL.Fixes (π.loc w) (AutomorphicRepresentationsGL.Iw w (m + 1)) := hfix
-  obtain ⟨α, hα⟩ := EichlerShimuraIwahori.RefinementOfIwahoriFixedVector.hasIwahoriEigenvector_of_fix K w (m + 1) (π.loc w) (BaseChangeAndInduction.CuspFormLocalComponents₂.loc_good π _) hfix'
-  have E := h K p ι m π r ⟨hra, hcj⟩ rep hs fr w v α hw hcw hα
-  intro g hg
-  exact pow_eq_zero_of_nil _ (E.2 g hg)
 end EichlerShimuraIwahori.IwahoriInertiaUnipotent₂
 end
 end

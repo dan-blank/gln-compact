@@ -68,13 +68,7 @@ theorem block_nonneg (q m : ℕ) : 0 ≤ w.block q m := Weil.block_nonneg _ _
 
 theorem block_le_one (q m : ℕ) (v : ℝ) : w.block q m v ≤ 1 := by rw [block_apply]; split_ifs <;> simp
 
-theorem isStep_block (q m : ℕ) : Weil.IsStep (w.block q m) := .block _ _
-
 theorem regular_block (q m : ℕ) : Weil.Regular (w.block q m) := .block _ _
-
-@[fun_prop] theorem measurable_block (q m : ℕ) : Measurable (w.block q m) := measurable_const.indicator measurableSet_Ioc
-
-@[fun_prop] theorem measurable_cap : Measurable w.cap := (measurable_const.indicator measurableSet_Ioc).const_smul w.order
 
 theorem isDivisor_block (q m : ℕ) : BaseCurve.IsDivisor (w.block q m) :=
   .of_regular (w.regular_block q m) (w.block_nonneg q m)
@@ -124,11 +118,6 @@ theorem smul_block_le_cap (lt : m < q) (le : s ≤ w.order) : s • w.block q m 
   · simpa [h] using w.cap_nonneg v
   · simpa [w.block_eq_one h, w.cap_of_block_ne_zero lt h]
 
-theorem notch_of_block_eq_zero (h : w.block q m v = 0) : w.notch q m s v = w.cap v := by simp [notch, h]
-
-theorem notch_of_block_ne_zero (lt : m < q) (h : w.block q m v ≠ 0) : w.notch q m s v = s := by
-  simp [notch, w.block_eq_one h, w.cap_of_block_ne_zero lt h]
-
 @[simp] theorem notch_order (q m : ℕ) : w.notch q m w.order = w.cap := by simp [notch]
 
 theorem notch_mono (q m : ℕ) (le : s ≤ s') : w.notch q m s ≤ w.notch q m s' :=
@@ -143,9 +132,6 @@ theorem regular_notch (q m : ℕ) (s : ℝ) : Weil.Regular (w.notch q m s) :=
 
 theorem isDivisor_notch (lt : m < q) (h : 0 ≤ s) : BaseCurve.IsDivisor (w.notch q m s) :=
   .of_regular (w.regular_notch q m s) (w.notch_nonneg lt h)
-
-theorem deg_notch (q m : ℕ) (s : ℝ) : Weil.deg (w.notch q m s) = w.order * w.width - (w.order - s) * (w.width / q) := by
-  rw [notch, Weil.deg_sub w.regular_cap ((w.regular_block q m).smul _), Weil.deg_smul, deg_cap, deg_block]
 
 theorem notch_move (u : ℝ) (q m : ℕ) (s : ℝ) : (w.move u).notch q m s = translate u (w.notch q m s) := by
   simp only [notch, cap_move, block_move]; rfl

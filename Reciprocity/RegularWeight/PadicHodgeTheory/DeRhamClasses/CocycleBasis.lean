@@ -683,11 +683,6 @@ theorem ac_add (x y : κ → B) : R.ac M g (x + y) = R.ac M g x + R.ac M g y := 
   simp only [Pi.add_apply, map_add]
   exact Matrix.mulVec_add _ _ _
 
-theorem ac_sub (x y : κ → B) : R.ac M g (x - y) = R.ac M g x - R.ac M g y := by
-  unfold SemistablePeriodData.ac
-  simp only [Pi.sub_apply, map_sub]
-  exact Matrix.mulVec_sub _ _ _
-
 theorem ac_smul (d : E) (x : κ → B) : R.ac M g (d • x) = d • R.ac M g x := by
   unfold SemistablePeriodData.ac
   have : (fun i => R.s g ((d • x) i)) = d • fun i => R.s g (x i) := by

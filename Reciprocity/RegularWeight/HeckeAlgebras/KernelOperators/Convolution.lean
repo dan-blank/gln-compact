@@ -401,9 +401,6 @@ theorem hm_quotient_mk {S : Type} [CommRing S] {C C' : NonnegCochainComplex S} (
     hm f j (Submodule.Quotient.mk z : ComplexCohomology C j) = (Submodule.Quotient.mk (f.cocycleMap₃ j z) : ComplexCohomology C' j) := rfl
 theorem mk_zero {S : Type} [CommRing S] {C : NonnegCochainComplex S} {j : ℕ} (z : LinearMap.ker (C.d j)) :
     (Submodule.Quotient.mk z : ComplexCohomology C j) = 0 ↔ (z : C.X j) ∈ C.B j := Submodule.Quotient.mk_eq_zero _
-theorem coe_zmap_apply {S : Type} [CommRing S] {C C' : NonnegCochainComplex S} (f : NonnegCochainMap C C') (j : ℕ) (z : LinearMap.ker (C.d j)) :
-    ((f.cocycleMap₃ j z : LinearMap.ker (C'.d j)) : C'.X j) = f.f j z := rfl
-
 theorem kilC_of_coefEqv {Λ : Type} [CommRing Λ] {𝒮 : InvariantDownwardFamily Γ Y} {N : Rep.{0} T Γ} {N' : Rep.{0} Λ Γ} (E : CoefficientEquivalenceCochains.CoefEqv N N') {j : ℕ}
     {φ : N.V → N.V} {φ' : N'.V → N'.V} (hc : ∀ v, E.toEq (φ v) = φ' (E.toEq v)) (h : KillsRelativeCocycles 𝒮 N j φ) : KillsRelativeCocycles 𝒮 N' j φ' := by
   intro f hf
@@ -545,8 +542,6 @@ def inducedModuleEquiv (h : IntertwiningHypotheses P F₁ F₂ M₁ M₂ μ p) :
   right_inv f := Subtype.ext (funext fun g => p.apply_symm_apply _)
   map_add' f f' := Subtype.ext (funext fun g => map_add p _ _)
 
-theorem inducedModuleEquiv_val (h : IntertwiningHypotheses P F₁ F₂ M₁ M₂ μ p) (f : IndS P F₁ M₁) (g : 𝒢) : (inducedModuleEquiv h f).1 g = p (f.1 g) := rfl
-
 def inducedCoefEquiv (h : IntertwiningHypotheses P F₁ F₂ M₁ M₂ μ p) : IntegralDuality.CoefficientEquivalenceCochains.CoefEqv (indRep P F₁ M₁) (indRep P F₂ M₂) where
   toEq := inducedModuleEquiv h
   comm γ v := Subtype.ext (funext fun g => h.rho γ _)
@@ -622,19 +617,6 @@ noncomputable section
 namespace NearbyCycles
 namespace KernelMapDecomposition
 open Classicality Classicality.InteriorCohomologyKernel KernelConvolutionAlgebra KernelFunctoriality KernelPolynomialAction PointwiseInducedEquivalence KernelScalarExtension
-
-theorem map_decomp {ι S S' : Type} [CommRing S] [CommRing S'] (f : S →+* S') (d : S) (ls : List (S × List ι)) :
-    MvPolynomial.map f (MvPolynomial.C d * (ls.map fun cl => MvPolynomial.C cl.1 * (cl.2.map MvPolynomial.X).prod).sum) =
-      ((ls.map fun cl => (d * cl.1, cl.2)).map fun cl => MvPolynomial.C (f cl.1) * (cl.2.map MvPolynomial.X).prod).sum := by
-  induction ls with
-  | nil => simp
-  | cons cl ls ih =>
-    rw [List.map_cons, List.sum_cons, mul_add, map_add, ih, List.map_cons, List.map_cons, List.sum_cons, ← mul_assoc,
-      map_mul, map_mul, MvPolynomial.map_C, MvPolynomial.map_C, map_list_prod, List.map_map]
-    congr 1
-    simp only [map_mul]
-    congr 1
-    exact congrArg List.prod (List.map_congr_left fun k _ => MvPolynomial.map_X f k)
 
 theorem smul_bot {O B M : Type} [CommRing O] [CommRing B] [Algebra O B] [AddCommGroup M] [Module B M]
     (I : Ideal O) (J : Ideal B) (k : ℕ) (hIJ : I.map (algebraMap O B) ≤ J) (h : (J ^ k • ⊤ : Submodule B M) = ⊥) :

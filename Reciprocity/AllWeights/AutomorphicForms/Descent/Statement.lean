@@ -7,8 +7,4 @@ def InductionOverEveryField : Prop := ∀ (F K : Type) [Field F] [NumberField F]
 def EveryField : Prop :=
   AutomorphicRepresentationsGL.IsRecs AutomorphicRepresentationsGL.rec' ∧ ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F], FontaineMazurTheory.GeometricRepresentationsHaveTheirFormsOver F
 
-def PureOverEveryField : Prop := ∀ (F : Type) [Field F] [NumberField F], FontaineMazurTheory.PureRepresentationsAreAutomorphic F RamanujanSelberg.Form.IsTemperedAtAlmostAllPlaces
-
-def FromTransfers : Prop := FontaineMazurTheory.TransfersOverEveryField → InductionOverEveryField → EveryField ∧ PureOverEveryField
-
 end ReciprocityAllWeights

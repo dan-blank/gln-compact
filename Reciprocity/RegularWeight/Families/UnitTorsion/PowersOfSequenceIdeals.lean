@@ -128,7 +128,6 @@ namespace Classicality
 namespace UnitTorsionInputs
 theorem pointFactorsThroughUltrafilter₂ : BoundaryPointStatements.PointFactorsThroughUltrafilter := CentralScalarLimit.pointFactorsThroughUltrafilter_of twLaw_holds (monoEx_holds monoA_holds)
 theorem genVal : GenericElementValue.GenVal := GenericElementValue.genVal_holds pointFactorsThroughUltrafilter₂ (CentralScalarLimit.zetaLim pointFactorsThroughUltrafilter₂)
-theorem genV (h : T.UnitaryCohomologyVanishing) : T.GenericElementExists := genVOf_holds genVal h
 end UnitTorsionInputs
 end Classicality
 end

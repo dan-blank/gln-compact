@@ -126,21 +126,4 @@ theorem sum_meanGain_le {I E : Type*} [Fintype I] {f : I → E → ℕ → ℝ �
   refine le_trans (sum_le_sum fun p _ => ?_) this
   simp only [integral_finset_sum _ fun i _ => int i (ξ p i) p, eq, le_rfl]
 
-theorem HasMeanGain.of_near {f g : ℕ → ℝ → ℝ} {G ε' : ℝ} (int : ∀ p, IntegrableOn (g p) (Set.Ico 0 1))
-    (near : ∀ y, X ≤ exp y → ∑ p ∈ window 1 (exp y), log p / p * |f p y - g p (log p - y)| ≤ ε)
-    (mean : ∀ y, X ≤ exp y → ∑ p ∈ window 1 (exp y), log p / p * |(∫ u in Set.Ico 0 1, g p u) - G| ≤ ε') :
-    HasMeanGain f X (ε + ε') G := by
-  have const (k : ℝ) : IntegrableOn (fun _ => k) (Set.Ico (0 : ℝ) 1) := integrableOn_const (by simp)
-  refine ⟨fun p u => g p u - ((∫ u in Set.Ico 0 1, g p u) - G), fun p => (int p).sub (const _),
-    fun p => by rw [integral_sub (int p) (const _)]; simp, fun y hy => ?_⟩
-  refine le_trans ?_ (add_le_add (near y hy) (mean y hy))
-  simp only [← sum_add_distrib, ← mul_add]
-  refine sum_le_sum fun p _ => mul_le_mul_of_nonneg_left ?_ (Primes.weight_nonneg p)
-  rw [← sub_add]
-  exact abs_add_le ..
-
-theorem HasMeanGain.mono {f : ℕ → ℝ → ℝ} {G X' ε' : ℝ} (h : HasMeanGain f X ε G) (hX : X ≤ X') (hε : ε ≤ ε') :
-    HasMeanGain f X' ε' G :=
-  h.imp fun _ h => ⟨h.1, h.2.1, fun y hy => (h.2.2 y (hX.trans hy)).trans hε⟩
-
 end FontaineMazurTheory.Boxes

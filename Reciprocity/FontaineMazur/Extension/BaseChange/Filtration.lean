@@ -17,10 +17,6 @@ variable (b : BundleMap φ E F) (x y : RealFiltration E.Sub) (S T : E.Sub)
 
 instance : IsDimensionScalingReading b.sub 1 := ⟨zero_le_one, by simp⟩
 
-theorem sub_iSup {ι : Sort*} (S : ι → E.Sub) : b.sub (⨆ i, S i) = ⨆ i, b.sub (S i) := IsDimensionScalingReading.map_iSup b.sub S
-
-theorem sub_iInf {ι : Sort*} (S : ι → E.Sub) : b.sub (⨅ i, S i) = ⨅ i, b.sub (S i) := IsDimensionScalingReading.map_iInf b.sub S
-
 theorem red_smul_sub (s : ℝ) (δ : Λ) : (b.sub S).red (s • φ δ) = b.lat (S.red (s • δ)) := by
   rw [← _root_.map_smul, red_sub]
 
@@ -73,8 +69,6 @@ theorem filt_translate (a : ℝ) : b.filt (x.translate a) = (b.filt x).translate
 
 theorem filt_truncate (R : ℝ≥0) : b.filt (x.truncate R) = (b.filt x).truncate R := IsDimensionScalingReading.filt_truncate ..
 
-theorem filt_sup : b.filt (x ⊔ y) = b.filt x ⊔ b.filt y := IsDimensionScalingReading.filt_sup ..
-
 theorem filt_inf : b.filt (x ⊓ y) = b.filt x ⊓ b.filt y := IsDimensionScalingReading.filt_inf ..
 
 @[simp] theorem relVal_filt : relVal (b.filt x) (b.filt y) = relVal x y := by
@@ -104,12 +98,6 @@ theorem pairing_filt (hδ : 0 ≤ δ) (y x : RealFiltration E.Sub) :
     b.filtLat_filt hδ hx, lovasz_filt]
   simp only [vol_sub]
 
-theorem defect_filt (hδ : 0 ≤ δ) (x y : RealFiltration E.Sub) :
-    defect (φ δ) (b.filt x) (b.filt y) = defect δ x y := by simp [defect, b.pairing_filt hδ]
-
-theorem congruentMod_filt (hδ : 0 ≤ δ) : CongruentMod (φ δ) (b.filt x) (b.filt y) ↔ CongruentMod δ x y := by
-  rw [congruentMod_iff_defect hδ, congruentMod_iff_defect (φ.nonneg hδ), b.defect_filt hδ]
-
 theorem Carries.filt {b : BundleMap φ E F} {e f} (h : b.Carries e f) (x) : b.filt (e.filt x) = f.filt (b.filt x) := by
   ext a; exact h.sub _
 
@@ -128,21 +116,6 @@ variable (b : BaseChange φ E F) {x : RealFiltration E.Sub}
 
 variable [E.IsNeutral] [F.IsNeutral]
 
-theorem harderNarasimhan_lat_eq_filt (Y : E.Lat) : (b.lat Y).hn = b.filt Y.hn := by
-  ext a; simpa [Bundle.Lat.step_harderNarasimhan] using b.lat_harderNarasimhanStep Y .bot_top a
-
-theorem barycentre_filt {ι : Type*} {s : Finset ι} {δ : ι → Λ} (apart : Depth.Apart s δ)
-    (x : ι → RealFiltration E.Sub) :
-    barycentre s (fun i => φ (δ i)) (fun i => b.filt (x i)) = b.filt (barycentre s δ x) := by
-  have h := isBarycentre_barycentre apart fun i => b.toEmbedding.filt (x i)
-  have eq (y : RealFiltration F.Sub) : ∑ i ∈ s, pairing (φ (δ i)) y (b.filt (x i)) =
-      ∑ i ∈ s, pairing (E := F.restrictDepths φ) (δ i) y (b.toEmbedding.filt (x i)) :=
-    Finset.sum_congr rfl fun i hi => (F.ofRestrictDepths φ).pairing_filt (apart.nonneg i hi) y (b.filt (x i))
-  rw [FontaineMazurTheory.barycentre_filt apart] at h
-  refine IsBarycentre.barycentre_eq ⟨fun k => ?_, ?_⟩ <;> rw [eq]
-  · exact h.1 ⟨k.1, k.2⟩
-  · exact ⟨h.2.1, h.2.2⟩
-
 end BaseChange
 
 namespace Ground.Extension
@@ -160,11 +133,6 @@ variable {G : Ground Λ} {G' : Ground Λ'} (e : G.Extension G' φ) (x y : RealFi
 
 @[simp] theorem filt_sum : e.filt (G.tensor.sum x y) = G'.tensor.sum (e.filt x) (e.filt y) := by
   simp only [Tensor.sum, e.filt_coneAdd, filt_inl, filt_inr]
-
-theorem filtOn_filt {x : RealFiltration G.Sub} (h : G.FiltOn s x) : G'.FiltOn s (e.filt x) := fun a => e.on_sub (h a)
-
-theorem latOn_lat {Y : G.Lat} (h : G.LatOn s Y) : G'.LatOn s (e.lat Y) := fun f hf => by
-  rw [← (e.rename f).lat, h f hf]
 
 end Ground.Extension
 

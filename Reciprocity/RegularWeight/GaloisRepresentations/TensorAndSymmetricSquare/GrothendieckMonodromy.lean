@@ -8,50 +8,6 @@ noncomputable section
 namespace NonPolarizableAndCovers
 namespace GrothendieckMonodromy₂
 
-section expo
-variable {K : Type} [Field K] [CharZero K] {n : ℕ}
-
-theorem pow_intertw (M M' Y : Matrix (Fin n) (Fin n) K) (h : M * Y = Y * M') (i : ℕ) :
-    M ^ i * Y = Y * M' ^ i := by
-  induction i with
-  | zero => simp
-  | succ i ih => rw [pow_succ, mul_assoc, h, ← mul_assoc, ih, mul_assoc, ← pow_succ]
-
-theorem exp_intertw {M M' Y : Matrix (Fin n) (Fin n) K} (hM : IsNilpotent M) (hM' : IsNilpotent M')
-    (h : M * Y = Y * M') : IsNilpotent.exp M * Y = Y * IsNilpotent.exp M' := by
-  obtain ⟨a, ha⟩ := hM
-  obtain ⟨b, hb⟩ := hM'
-  rw [IsNilpotent.exp_eq_sum (pow_eq_zero_of_le (le_max_left a b) ha), IsNilpotent.exp_eq_sum (pow_eq_zero_of_le (le_max_right a b) hb),
-    Finset.sum_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [smul_mul_assoc, mul_smul_comm, pow_intertw M M' Y h]
-
-theorem exp_transpose {M : Matrix (Fin n) (Fin n) K} (hM : IsNilpotent M) : (IsNilpotent.exp M)ᵀ = IsNilpotent.exp Mᵀ := by
-  obtain ⟨a, ha⟩ := hM
-  have hT : Mᵀ ^ a = 0 := by rw [← Matrix.transpose_pow, ha, Matrix.transpose_zero]
-  rw [IsNilpotent.exp_eq_sum ha, IsNilpotent.exp_eq_sum hT, Matrix.transpose_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.transpose_smul, Matrix.transpose_pow]
-
-theorem dual_exp (u Y : GL (Fin n) K) (N : Matrix (Fin n) (Fin n) K) (t : K) (hN : IsNilpotent N)
-    (hu : u.val = IsNilpotent.exp (t • N)) (hY : -Nᵀ * Y.val = Y.val * N) : (u⁻¹).valᵀ = Y.val * u.val * (Y⁻¹).val := by
-  have hn : IsNilpotent (t • N) := by
-    obtain ⟨a, ha⟩ := hN; exact ⟨a, by rw [smul_pow, ha, smul_zero]⟩
-  have hinv : (u⁻¹).val = IsNilpotent.exp (-(t • N)) := by
-    have h1 : u.val * IsNilpotent.exp (-(t • N)) = 1 := by rw [hu, IsNilpotent.exp_mul_exp_neg_self hn]
-    calc (u⁻¹).val = (u⁻¹).val * (u.val * IsNilpotent.exp (-(t • N))) := by rw [h1, mul_one]
-      _ = IsNilpotent.exp (-(t • N)) := by rw [← mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, one_mul]
-  have hT : (-(t • N))ᵀ = t • (-Nᵀ) := by rw [Matrix.transpose_neg, Matrix.transpose_smul, smul_neg]
-  have hnT : IsNilpotent (t • (-Nᵀ)) := by
-    obtain ⟨a, ha⟩ := hn.neg; exact ⟨a, by rw [← hT, ← Matrix.transpose_pow, ha, Matrix.transpose_zero]⟩
-  rw [hinv, exp_transpose hn.neg, hT]
-  have := exp_intertw hnT hn (show t • (-Nᵀ) * Y.val = Y.val * (t • N) by rw [smul_mul_assoc, hY, mul_smul_comm])
-  rw [← hu] at this
-  calc IsNilpotent.exp (t • -Nᵀ) = IsNilpotent.exp (t • -Nᵀ) * Y.val * (Y⁻¹).val := by
-        rw [mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, mul_one]
-    _ = Y.val * u.val * (Y⁻¹).val := by rw [this]
-end expo
-
 section groth
 variable {l n : ℕ} [Fact l.Prime]
 
@@ -60,26 +16,6 @@ theorem rep_one {F : DworkFamily.St.Fld} {ρ : DworkFamily.St.Rep l n} (hρ : Dw
   rw [mul_one] at this
   exact (mul_eq_left.1 this.symm)
 
-theorem grothendieck_monodromy_exp (F : DworkFamily.St.Fld) [hF : FiniteDimensional ℚ F] (P : Ideal DworkFamily.St.Zb) (hP : P.IsMaximal)
-    (hl : (l : DworkFamily.St.Zb) ∉ P) (ρ : DworkFamily.St.Rep l n) (hρ : DworkFamily.St.IsRep F ρ) :
-    ∃ (L : DworkFamily.St.Fld) (N0 : Matrix (Fin n) (Fin n) (DworkFamily.St.Ql l)) (t : DworkFamily.St.AbsGaloisRat → DworkFamily.St.Ql l), FiniteDimensional ℚ L ∧
-      IsNilpotent N0 ∧ ∀ g ∈ DworkFamily.St.Ine P ⊓ DworkFamily.St.Gal F, g ∈ DworkFamily.St.Gal L → (ρ g).val = IsNilpotent.exp (t g • N0) := by
-  have hGal : ∀ g, g ∈ CharactersWithLocalConditions.Gal F → g ∈ DworkFamily.St.Gal F := fun g h => h
-  obtain ⟨⟨V, hV⟩, -⟩ := WeilDeligneTheory.groth l n (WeilDeligneTheory.ptP F hF P hP) (fun g => (ρ g).val) hl
-    (fun a ha b hb => by
-      show (ρ (a * b)).val = (ρ a).val * (ρ b).val
-      rw [hρ.1 a (hGal a ha.2) b (hGal b hb.2), Units.val_mul])
-    (by show (ρ 1).val = 1; rw [rep_one hρ, Units.val_one])
-    (hρ.2.mono fun g hg => hGal g hg.2)
-  obtain ⟨Fr, t, -, -, hw⟩ := hV
-  obtain ⟨L, hL, hs⟩ := V.smooth
-  refine ⟨L, V.N, t, hL, V.nil, fun g hg hgL => ?_⟩
-  haveI := hP
-  have hII : g ∈ WeilDeligneTheory.LocalInertiaGroup F P := hg
-  have hWW := WeilDeligneTheory.localInertiaGroup_le_weilGroup hII
-  have := hw 0 g hII ⟨g, hWW⟩ (by simp)
-  rw [hs ⟨g, hWW⟩ hII hgL, one_mul] at this
-  exact this
 end groth
 
 end GrothendieckMonodromy₂

@@ -429,8 +429,6 @@ theorem esymm_mem_fixedPoints (n : ℕ) (i : Fin q) (k : ℕ) :
   exact esymm_comp_perm (fun a => (𝒬.t J n (i, a) : 𝒬.R J n)) (σ i) k
 def ek (n : ℕ) (i : Fin q) (k : ℕ) : 𝒬.WeylInvariantLevelRing J n := ⟨_, esymm_mem_fixedPoints 𝒬 J n i k⟩
 theorem isE_ek (n : ℕ) (i : Fin q) (k : ℕ) : 𝒬.IsElementarySymmetricInvariant J n i k (ek 𝒬 J n i k) := rfl
-theorem eq_of_isEsymm (n : ℕ) (i : Fin q) (k : ℕ) (y : 𝒬.WeylInvariantLevelRing J n) (h : 𝒬.IsElementarySymmetricInvariant J n i k y) : y = ek 𝒬 J n i k :=
-  DiagonalFamilyEquivariance.inv_inj _ _ h
 end
 section
 variable {F : Type} [Field F] [NumberField F] {l q m : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData F l q U} {ℋ : Type} [Group ℋ]

@@ -416,19 +416,6 @@ theorem red_lift {Λ : Type} [CommRing Λ] {A' A : IntegralModel₂ O K} (γ : M
   rw [e, Finsupp.mapDomain_comp]
   refine mapDomain_apply_of _ _ _ fun z hz => (closedPoint_map_inj_of_mem_isoLocus μ'.a μ'.ov Y' hinj (by rw [closedPoint_map_pt]; exact hx') hz.symm).symm
 
-theorem der_lift {Λ : Type} [CommRing Λ] {A' A : IntegralModel₂ O K} (γ : ModelCorrespondence A' A) (μ' : ModelModification Λ A') (μ : ModelModification Λ A)
-    (G : WeightedCorrespondence μ'.B μ.B) (hG : IsLift γ μ' μ G) (Y' : A'.M.Opens) (Y : A.M.Opens) [IsIso (μ.a ∣_ Y)]
-    (hinj : Function.Injective (SpecialFibrePoints₂.pt : μ.B.SpecialFibrePoints₂ → μ.B.M)) (ρ : A'.SpecialFibrePoints₂ → A.SpecialFibrePoints₂ →₀ ℤ) (hρ : γ.Der Y' Y ρ)
-    (y : μ'.B.Pt) (hy : μ'.a y.red.pt ∈ Y') (x : μ.B.SpecialFibrePoints₂) (hx : μ.a x.pt ∈ Y) :
-    ρ (y.red.map μ'.a μ'.ov) (x.map μ.a μ.ov) = (G.kh (Finsupp.single y 1)).mapDomain Pt.red x := by
-  have h1 := (hρ (y.map μ'.a μ'.ov) (by rw [red_map_pt]; exact hy)).1 (x.map μ.a μ.ov) (by rw [closedPoint_map_pt]; exact hx)
-  rw [red_map] at h1
-  rw [h1, ← hG.2.2 y, ← Finsupp.mapDomain_comp]
-  have e : (Pt.red ∘ fun y : μ.B.Pt => y.map μ.a μ.ov) = (fun x : μ.B.SpecialFibrePoints₂ => x.map μ.a μ.ov) ∘ Pt.red :=
-    funext fun y => red_map y μ.a μ.ov
-  rw [e, Finsupp.mapDomain_comp]
-  refine mapDomain_apply_of _ _ _ fun z hz => (closedPoint_map_inj_of_mem_isoLocus μ.a μ.ov Y hinj (by rw [closedPoint_map_pt]; exact hx) hz.symm).symm
-
 theorem hk_pos {A' A : IntegralModel₂ O K} (γ : ModelCorrespondence A' A) (y : A.Pt) (hfin : {z : γ.C.Pt | z.map γ.c₂ γ.o₂ = y}.Finite)
     (y' : A'.Pt) (h : γ.Rel y' y) : 0 < (γ.hk (Finsupp.single y 1)).mapDomain Pt.red y'.red := by
   classical
@@ -615,29 +602,9 @@ namespace CuttableUnionRepresentatives
 open IntegralModel₂
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
-theorem isCuttable_iUnion {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J} {ι : Type} [Fintype ι] {S : ι → Set A.Pt}
-    (h : ∀ j, IsCuttable Δ (S j)) : IsCuttable Δ (⋃ j, S j) := by
-  classical
-  have : ∀ s : Finset ι, IsCuttable Δ (⋃ j ∈ s, S j) := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty => simpa using IsCuttable.emp
-    | insert a s _ ih => rw [Finset.set_biUnion_insert]; exact IsCuttable.sup (h a) ih
-  simpa using this Finset.univ
-
 theorem isCuttable_up {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} (Δ : DegreeFunctions ν A J) (j : J) (m : ℕ) :
     IsCuttable Δ {y | (m : ℝ) < Δ.deg j y} := by
   have := IsCuttable.up (Δ := Δ) j (m : ℚ); simpa using this
-
-theorem isCuttable_dn {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} (Δ : DegreeFunctions ν A J) (j : J) (m : ℕ) :
-    IsCuttable Δ {y | Δ.deg j y < m} := by
-  have := IsCuttable.dn (Δ := Δ) j (m : ℚ); simpa using this
-
-theorem isCuttable_ne {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} (Δ : DegreeFunctions ν A J) (j : J) (m : ℕ) :
-    IsCuttable Δ {y | Δ.deg j y ≠ m} := by
-  have e : {y | Δ.deg j y ≠ m} = {y | (m : ℝ) < Δ.deg j y} ∪ {y | Δ.deg j y < m} := by
-    ext y; simp only [Set.mem_ofPred_eq, Set.mem_union]; exact ⟨fun h => (lt_or_gt_of_ne h).symm, fun h => h.elim (fun h => h.ne') (fun h => h.ne)⟩
-  rw [e]; exact (isCuttable_up Δ j m).sup (isCuttable_dn Δ j m)
 
 theorem sub_of_pts {A : IntegralModel₂ O K} (hd : ∀ T : Set A.M, IsLocallyClosed T → T ⊆ A.sp → T.Nonempty → ∃ y : A.Pt, y.red.pt ∈ T)
     {T U : Set A.M} (hT : IsLocallyClosed T) (hsp : T ⊆ A.sp) (hU : IsOpen U)

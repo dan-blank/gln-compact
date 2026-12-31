@@ -1,4 +1,3 @@
-import Reciprocity.RegularWeight.PadicGroups.ParahoricVectors.LevelChoice
 import Reciprocity.RegularWeight.HeckeAlgebras.ParahoricLevel.UnitaryBaseChange
 import Reciprocity.RegularWeight.AutomorphicForms.Transfer.GenericityOfLifts
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.ChangeOfParahoricLevel
@@ -110,55 +109,6 @@ theorem inner_weight_iwahori (h3 : NormFunctor.C.DegreeShiftingAllWeightsFromSub
     exact jordanTypePowerRank_le_of_parahoricFixed π P₀ hP hn _ hs ⟨hP₀, β, hβr, hβsz, y, y0, hy⟩ k
 
 end SemistableCompatibility.IwahoriInnerWeight
-
-end
-end
-section
-
-open scoped Matrix Classical NumberField Pointwise
-open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
-open AutomorphyLiftingStatement hiding Pl
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicRepresentationsGL (Cusp)
-open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
-
-noncomputable section
-namespace NormFunctor.C
-
-theorem generic_lifting_of_degree_shifting (h1 : NormFunctor.C.LiftPhiY) (h2 : ChangeOfWeight.T.DegreeShiftingLocalGlobalWeight) (h3 : NormFunctor.C.DegreeShiftingAllWeightsFromSublevel) (h4 : NormFunctor.C.ExistsLevelWithGivenLocalSubgroup) (h5 : RegularReciprocity.LocalGlobal₂.LocalGlobalSemisimple₂)
-    (hF : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) : DeRhamReciprocity.GenericityAwayFromP.LiftGenericPure := by
-  intro p n _ ι K _ μ μ' R R' π' P₀ n1 fK mu rep unr aut sph cg span mon pcr reg potCrystallineCharacter nb nb' pure hP₀ hp
-  obtain ⟨l₀, hl₀, hl₀P⟩ := NormFunctor.MonodromyRankSemisimple.prime_under hP₀
-  obtain ⟨Z₀, fZ, hZ⟩ := NormFunctor.UnipotentInertiaParameter.z0_ex K P₀ hP₀ hp R' aut.att.1
-  obtain ⟨Y', av', -, hY'⟩ := hF p K Unit (fun _ => n) (fun _ => R) K fK (fun _ => rep) inferInstance
-  obtain ⟨lo, hi, hlh, hD⟩ := h2 n n1
-  obtain ⟨rad, hrad, hD'⟩ := hD p
-  obtain ⟨L, hL, π, wt, ext, att, wtπ, -, phi⟩ := h1 p n ι K Y' μ μ' R R' π' {l₀} Z₀ lo hi rad
-    (NormFunctor.WeilDeligneMonodromyRank.MonodromyRankBoundedBy ι R' P₀) n1 fK mu av' rep unr aut sph cg span mon pcr reg potCrystallineCharacter nb nb' pure fZ hlh hrad
-    (NormFunctor.WeightlessDegreeShifting.innerW h3 h4 h5 ι K μ' R' P₀ hP₀ hp l₀ hl₀ hl₀P Z₀ hZ n1 mu aut.att.1 (mon P₀ hP₀ hp).2 lo hi rad
-      (fun L _ _ ι' J S E₀ R₁ a δ₀ => hD' L ι' J S E₀ R₁ a δ₀))
-  have hn : 0 < n := by omega
-  have cm : IsCMField L := NormFunctor.MonodromyRankSemisimple.cm_of_fd ext.fd
-  have hKL : K ≤ L := NormFunctor.MonodromyRankSemisimple.le_of_chain ext.chain
-  have ss : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L) (gen R) := NormFunctor.MonodromyRankSemisimple.semiS_of_spanR span (hY' L hKL inferInstance ext.disj)
-  have ra : π.IsRegularAlgebraic := ⟨wt, wtπ⟩
-  have hsup := NormFunctor.MonodromyRankSemisimple.sup_eq h5 ι π R hn ra att ss P₀ hP₀ hp
-  have hE := NormFunctor.MonodromyRankSemisimple.expC_rec π hn ra P₀ hP₀
-  have tightHullExists₂ := PhiModuleTheory.N.l10 (WeilDeligneTheory.locOf (PolarisedDeformation.pt L P₀ hP₀)) (AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L P₀ hP₀ ι R) (AutomorphyLifting.MonodromyCompatibility.recT π P₀ hP₀)
-    (NormFunctor.MonodromyRankSemisimple.lawsLoc _) (RegularReciprocity.FullCompatibilityAwayFromP.segInj _) (RegularReciprocity.FullCompatibilityAwayFromP.dimPos (NormFunctor.MonodromyRankSemisimple.lawsLoc _)) hsup (RegularReciprocity.FullCompatibilityAwayFromP.of_exponentsWithinHalf hE)
-  have hmon : ∀ k, PhiModuleTheory.N.rkP (WeilDeligneTheory.locOf (PolarisedDeformation.pt L P₀ hP₀)) k (AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L P₀ hP₀ ι R') =
-      PhiModuleTheory.N.rkP (WeilDeligneTheory.locOf (PolarisedDeformation.pt L P₀ hP₀)) k (AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L P₀ hP₀ ι R) :=
-    NormFunctor.MonodromyRankSemisimple.rk_mon ι hKL P₀ hP₀ hp R R' att.1 (aut.att.1.mono (Gal_anti hKL)) (mon P₀ hP₀ hp).1
-  have heq : AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L P₀ hP₀ ι R = AutomorphyLifting.MonodromyCompatibility.recT π P₀ hP₀ := tightHullExists₂.2 fun k => le_antisymm (tightHullExists₂.1 k) (by
-    have h := phi hP₀ k
-    rw [← NormFunctor.GaleRyserInequalities.monodromyRank_eq_jordanTypePowerRank, ← NormFunctor.GaleRyserInequalities.monodromyRank_eq_jordanTypePowerRank, hmon k] at h
-    exact h)
-  exact NormFunctor.UnipotentInertiaParameter.isGenericAt_of hKL P₀ hP₀ hp R att.1 (heq ▸ hE)
-
-end NormFunctor.C
 
 end
 end
@@ -313,19 +263,7 @@ end
 section
 
 namespace SemistableCompatibility.BlockY
-theorem lifting_of_iwahoriDegreeShifting_basePoint (hP : ChangeOfWeight.T.LiftingWithWeightChange) (hD : T.IwahoriDegreeShifting)
-    (hTB : ∀ (p : ℕ) [Fact p.Prime] (n₀ m : ℕ), T.TupleTensorBasePointSingle p (n₀ := n₀) (m := m)) (l3 : RegularReciprocity.St.GaloisRepExistsConjUnramified)
-    (iwP : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : ChangeOfWeight.T.BcY) (b2 : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (b3 : DeRhamReciprocity.AvoidFieldsAndWitnesses) : T.LiftingWithMonodromyAtP :=
-  liftingWithMonodromyAtP_of_hypotheses hP hD (atPWS_of_tupleTensorBasePointSingle hTB) l3 iwP hB b2 b3
-end SemistableCompatibility.BlockY
-end
-section
-
-namespace SemistableCompatibility.BlockY
 theorem semistableConnectionAtP_holds : T.SemistableLocalConditionsAtP := atPWS_of_tupleTensorBasePointSingle fun p _ _ _ => PeriodModule.tuple_base_point_holds p
-theorem liftingWithMonodromyAtP_of_degreeShifting (hP : ChangeOfWeight.T.LiftingWithWeightChange) (hD : T.IwahoriDegreeShifting) (l3 : RegularReciprocity.St.GaloisRepExistsConjUnramified) (iwP : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : ChangeOfWeight.T.BcY) (b2 : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage)
-    (b3 : DeRhamReciprocity.AvoidFieldsAndWitnesses) : T.LiftingWithMonodromyAtP :=
-  liftingWithMonodromyAtP_of_hypotheses hP hD semistableConnectionAtP_holds l3 iwP hB b2 b3
 end SemistableCompatibility.BlockY
 end
 section
@@ -1038,8 +976,6 @@ section
 namespace ReciprocityAssembly
 open RegularReciprocity RegularReciprocity.St
 theorem localGlobalSemisimple_of_charpolyFrobenius (h : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : LocalGlobal₂.LocalGlobalSemisimple₂ := ReciprocityAssembly₂.localGlobalSemisimple_of galoisRepExistsAlmostEverywhere_holds (WeightedShifting.iwahoriCuspGaloisRepresentation_main h)
-theorem headAll (t : ChangeOfWeight.T.LiftingWithWeightChange) (h : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : ReciprocityAtAllUnramified .dR ∧ ReciprocityAtAllUnramified .pst :=
-  ⟨ReciprocityAssembly₂.reciprocityAtAllUnramified_of_l4_l3_l3irr (l4d t).1 (localGlobalSemisimple_of_charpolyFrobeniusIwahori h).2 (top t).2.2.2.2.1, ReciprocityAssembly₂.reciprocityAtAllUnramified_of_l4_l3_l3irr (l4d t).2 (localGlobalSemisimple_of_charpolyFrobeniusIwahori h).2 (top t).2.2.2.2.1⟩
 theorem lgFull (t : ChangeOfWeight.T.LiftingWithWeightChange) (h : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : LocalGlobalFull ∧ FontaineMazurExactUnramified .dR :=
   ⟨SemistableCompatibility.SemistableDegreeShifting.localGlobalFull_holds t (localGlobalSemisimple_of_charpolyFrobenius h), (ReciprocityAssembly₂.full_local_global_and_level_of_generic galoisRepExistsAlmostEverywhere_holds (l4d t).1 (localGlobalSemisimple_of_charpolyFrobenius h) (SemistableCompatibility.SemistableDegreeShifting.gnC t (localGlobalSemisimple_of_charpolyFrobenius h))).2⟩
 end ReciprocityAssembly

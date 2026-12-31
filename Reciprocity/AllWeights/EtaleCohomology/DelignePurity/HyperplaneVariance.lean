@@ -174,18 +174,4 @@ theorem frequently_re_pow (s : Finset ℂ) {m : ℕ} (pos : 0 < m) : ∃ᶠ n in
   rw [norm_pow, e, Complex.re_ofReal_mul]
   nlinarith [pow_nonneg (norm_nonneg α) (m * k)]
 
-theorem eq_of_eventually_sum_pow {s t : Multiset ℂ} (hs : 0 ∉ s) (ht : 0 ∉ t)
-    (eq : ∀ᶠ n in atTop, (s.map (· ^ n)).sum = (t.map (· ^ n)).sum) : s = t := by
-  classical
-  refine Multiset.ext.2 fun z => ?_
-  by_cases hz : z = 0
-  · rw [hz, Multiset.count_eq_zero_of_notMem hs, Multiset.count_eq_zero_of_notMem ht]
-  have := HyperplaneVariance.coeff_eq_zero (T := insert z (s + t).toFinset) (c := fun z => (s.count z : ℂ) - t.count z)
-    (eq.mono fun n hn => ?_) (Finset.mem_insert_self _ _) hz
-  · exact_mod_cast sub_eq_zero.1 this
-  · rw [HyperplaneVariance.sum_pow_eq (T := insert z (s + t).toFinset) (fun y hy => by simp [hy]),
-      HyperplaneVariance.sum_pow_eq (T := insert z (s + t).toFinset) (fun y hy => by simp [hy])] at hn
-    simp only [sub_mul, Finset.sum_sub_distrib]
-    exact sub_eq_zero.2 (by convert hn)
-
 end ReciprocityAllWeights.EtaleCohomologyOfVarieties

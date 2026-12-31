@@ -89,13 +89,6 @@ theorem IsLatticeMap.exists_chart {φ : (X → ℝ) → Λ} (h : IsLatticeMap φ
     (fun f hf g hg => ⟨⟨hf.1.inf hg.1, hf.2.inf hg.2⟩, h.inf hf.1 hf.2 hg.1 hg.2⟩) fun f hf => size_eq f hf.1 hf.2
   exact ⟨c, fun f h h' => eq f ⟨h, h'⟩⟩
 
-theorem eq_of_continuous {c c' : Chart Λ μ} (h : ∀ f, Continuous f → HasCompactSupport f → c f = c' f)
-    (hf : Integrable f μ) : c f = c' f := by
-  refine eq_of_forall_dist_le fun ε pos => ?_
-  obtain ⟨g, supp, le, cont, hg⟩ := hf.exists_hasCompactSupport_integral_sub_le (half_pos pos)
-  have near (c : Chart Λ μ) : dist (c f) (c g) ≤ ε / 2 := by rwa [dist_eq_norm, c.norm_sub_eq hf hg]
-  linarith [dist_triangle_right (c f) (c' f) (c' g), h g cont supp ▸ near c, near c']
-
 theorem _root_.FontaineMazurTheory.Scales.DepthLimit.exists_chart {ι : Type} {c : Scales ι} {Λs : ι → DepthSpace} (D : c.DepthLimit Λs Λ)
     {φ : ∀ i, (X → ℝ) → Λs i} (h : ∀ i, IsLatticeMap (φ i))
     (lim : ∀ f, Continuous f → HasCompactSupport f →

@@ -28,15 +28,6 @@ def GoodN (s : Prop) (N : ℕ) : Prop := (∃ E₀, UnitarySimilitudeShimura.Bas
     2 * (Finset.univ.filter fun τ => OvT (k := F) ι τ w).card ≤ Fintype.card (AutomorphicRepresentationsGL.CP F)) ∧
   (¬ s → (∀ n ≤ N, IsGoodField F p ι n) ∧ ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∈ Q → N ≤ PerfectRingCohomology.deg p F Q)
 end defs
-def DsA (s : Prop) : Prop := AllL fun F _ _ p _ ι => ∀ (E₀ : Fld) (N : ℕ) (P : Cusp F (Fin N)) (wt : (F →+* ℂ) → Fin N → ℤ)
-  (S : Finset (Pl F)) (a : Pl F), 0 < N → UnitarySimilitudeShimura.Base F E₀ → IsLargeCMField F (2 * N) → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → ovP F p ⊆ S →
-  P.Wt wt → (∀ w ∉ S, (P.loc w).Sph) → a ∈ ovP F p →
-  2 * (Finset.univ.filter fun τ => OvT ι τ a).card ≤ Fintype.card (AutomorphicRepresentationsGL.CP F) → LevAt s P a →
-  ∃ (B : ℕ) (j : ℤ), ∀ m : ℕ, ∃ (J : Type) (_ : Fintype J) (x : J → WeightedShifting.GPt p ι E₀ (2 * N) S),
-    (∀ i, IsSumOfPolarisedTwists ι s B a (x i).lam (2 * N)) ∧ ∀ t ∈ WeightedShifting.galoisPointVanishingIdeal p ι x, ‖WeightedShifting.thP p ι N S P (WeightedShifting.siegelSatake p N S j t)‖ ≤ ‖(p : Ql p)‖ ^ m
-def PolarisedTwistsRegularSum (s : Prop) : Prop := AllL fun F _ _ p _ ι => ∀ (E₀ : Fld) (N B : ℕ) (S : Finset (Pl F)) (a : Pl F) (v : UnitarySimilitudeShimura.Over F a),
-  UnitarySimilitudeShimura.Base F E₀ → a ∈ ovP F p → GoodN (F := F) ι s N → ∃ lo hi : ℤ, lo ≤ hi ∧
-    ∀ x : WeightedShifting.GPt p ι E₀ N S, IsSumOfPolarisedTwists ι s B a x.lam N → BlkAt s lo hi F v.P x.r
 def AtN {F : Fld} [NumberField F] [IsCMField F] {p N : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (P : Cusp F (Fin N)) (r : Rep N (Ol p)) : Prop :=
   AtL ι (fun w => AutomorphicTensorProduct.sat (P.loc w)) r
 def ConstituentsRegularOverGoodField (s : Prop) : Prop := AllL fun F _ _ p _ ι => ∀ (N d : ℕ) (P : Cusp F (Fin N)) (wt : (F →+* ℂ) → Fin N → ℤ)
@@ -52,9 +43,6 @@ def RegularAlgebraicBaseChange (s : Prop) : Prop := RegularReciprocity.ForAllPri
   ∃ (K : Fld) (_ : NumberField K) (_ : IsCMField K) (π' : W0.C K) (P : Cusp K (Fin n)) (wt : (K →+* ℂ) → Fin n → ℤ) (r : Rep n (Ol p)),
     F ≤ K ∧ IsBC (W := W0) {π} {π'} ∧ GoodN (F := K) ι s (2 * n) ∧ P.Wt wt ∧ SphIn P ∧ AtN ι P r ∧ Iso K (gen r) ρ ∧
     (s → ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∈ Q → loc F Q ≤ Gal K) ∧ ∀ a ∈ ovP K p, LevAt s P a
-def CrystallineBlockImplication : Prop := SpectralInputs → PlaceSplittingProperties → WeakGaloisRepresentationsOfCuspForms → (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) → Glue → LocalDeRhamSenInputs → EichlerShimuraIwahori.EsW → GeoPol → PolarisedTwistsRegularSum True
-def SemistableBlockImplication : Prop := SpectralInputs → PlaceSplittingProperties → WeakGaloisRepresentationsOfCuspForms → (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) → Glue → LocalDeRhamSenInputs → EichlerShimuraIwahori.EsW → CuspFormPointExists → SemistableCompatibility.T.LocalGlobalIwahoriDefinite → GeoPol → PolarisedTwistsRegularSum False
-def RegularAlgebraicGeometricImplication : Prop := ∀ s, PlaceSplittingProperties → GaloisAlgebraicCharacter → Glue → LocalDeRhamSenInputs → (∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p) → DsA s → PolarisedTwistsRegularSum s → ConstituentsOfSemisimpleLimit s → ConstituentsRegularOverGoodField s
 def GeometricInRank (k : Kind) (s : Prop) (n : ℕ) : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (F : Fld) (ι : Ql p ≃+* ℂ) (π : W0.C F) (w : ℤ) (ρ : DworkFamily.St.Rep p n),
   IsCMNumberField₂ F → W0.rk π = n → Alg (W := W0) {π} w → Reg (W := W0) {π} → (s → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → W0.sph π P) →
   DworkFamily.St.IsRep F ρ → IsSemisimpleOver F ρ → IsUnramifiedAlmostEverywhere F ρ → FrobeniusSatakeMatch (W := W0) ι {π} w ρ → ∃ μ, RegGeom k F μ ρ ∧

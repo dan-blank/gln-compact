@@ -122,11 +122,6 @@ def frmEq (qU : Cos L s → κ → κ' → MvPolynomial (PositiveRootVariables L
     (LinearMap.ext fun μ => frm_left I qU qV hVU μ)
 
 open Classical in
-theorem frm_apply (qU : Cos L s → κ → κ' → MvPolynomial (PositiveRootVariables L S) B)
-    (qV : Cos L s → κ' → κ → MvPolynomial (PositiveRootVariables L S) B) hUV hVU (μ : CosetMonomialIndex L s S × κ → B) (J : CosetMonomialIndex L s S × κ') :
-    frmEq (A := A) I qU qV hUV hVU μ J = adicSum₂ I (fun Lk => polynomialMulMatrix qU J Lk * μ Lk) := rfl
-
-open Classical in
 theorem frm_symm_apply (qU : Cos L s → κ → κ' → MvPolynomial (PositiveRootVariables L S) B)
     (qV : Cos L s → κ' → κ → MvPolynomial (PositiveRootVariables L S) B) hUV hVU (ν : CosetMonomialIndex L s S × κ' → B) (Lk : CosetMonomialIndex L s S × κ) :
     (frmEq (A := A) I qU qV hUV hVU).symm ν Lk = adicSum₂ I (fun J => polynomialMulMatrix qV Lk J * ν J) := rfl

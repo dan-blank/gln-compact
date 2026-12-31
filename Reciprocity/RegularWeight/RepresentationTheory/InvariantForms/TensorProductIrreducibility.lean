@@ -423,8 +423,6 @@ def glE {K : Type} [Field K] (X : GL (Fin n) K) : (Fin n → K) ≃ₗ[K] (Fin n
     (LinearMap.ext fun v => by simp [Matrix.mulVec_mulVec])
     (LinearMap.ext fun v => by simp [Matrix.mulVec_mulVec])
 
-theorem glLinearEquiv_apply {K : Type} [Field K] (X : GL (Fin n) K) (v : Fin n → K) : glE X v = X.val *ᵥ v := rfl
-
 theorem gen_ent {p m : ℕ} [Fact p.Prime] (X : AutomorphyLiftingStatement.Rep m (Ol p)) (g : G) (s t : Fin m) :
     (gen X g).val s t = algebraMap (Ol p) (Ql p) ((X g).val s t) := rfl
 

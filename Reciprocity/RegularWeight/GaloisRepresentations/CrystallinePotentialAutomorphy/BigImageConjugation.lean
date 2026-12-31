@@ -211,8 +211,6 @@ open RegularReciprocity (W0)
 open InducedPairSetup
 
 theorem ioRho_holds : CrystallineInducedRep := InducedRepMonodromyAssembly.crystallineInducedRep_of twistedRepOverCompositum_holds inducedTensorRep_holds
-theorem ioMon_holds : CrystallineInducedMonodromy := InducedRepMonodromyAssembly.crystallineInducedMonodromy_of inducedRepLocalCharacter_holds blockLocalCharacter_holds
-
 end DeRhamReciprocity.N
 end
 end

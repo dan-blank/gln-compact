@@ -217,12 +217,6 @@ theorem eventually_stable_mem_ball : ∀ᶠ N : ℕ in divisible, ∀ (c : ℕ) 
   · rw [eq, ← mul_assoc, ← lines_add, add_sub_cancel]
 
 variable (K n) in
-theorem eventually_rat_mul_mem_ball : ∀ᶠ N : ℕ in divisible, ∀ (c : ℕ) (g : G K n), SlopesLE (c * log N) g →
-    SlopesGE (-(c * log N)) g → ∃ γ, rat K γ * g ∈ ball K n (N ^ (c + 2)) := by
-  filter_upwards [eventually_stable_mem_ball K n] with N h c g le ge
-  simpa [← Pi.zero_def] using h c 0 g (by simpa) (by simpa)
-
-variable (K n) in
 theorem eventually_unipotent_mem_ball : ∀ᶠ N : ℕ in divisible, ∀ u ∈ unipotent n (Adele K),
     ∃ γ ∈ unipotent n K, rat K γ * u ∈ ball K n N := by
   obtain ⟨χ, -⟩ := LocalHarmonicAnalysis.FlathNumberField.exists_chi (K := K) (ι := Fin n)
@@ -255,17 +249,6 @@ theorem isRotation_of_mem (hκ : κ ∈ LocalHarmonicAnalysis.FlathNumberField.A
   by_contra ne
   obtain ⟨m, hm⟩ := exists_lt_nsmul (abs_pos.2 ne) b
   exact hm.not_ge (by simpa [pow] using hb _ (pow_mem hκ m))
-
-theorem exists_upper_mul_diagonal_mul (g : G K n) :
-    ∃ (x : _) (d : Fin n → (Adele K)ˣ) (κ : _), IsRotation κ ∧ g = upper x * LocalHarmonicAnalysis.Red.dU d * κ := by
-  obtain ⟨b, κ, hκ, tri, rfl⟩ := LocalHarmonicAnalysis.FlathNumberField.iwasawa_adelicGL g
-  choose d hd using LocalHarmonicAnalysis.Red.up_unit tri
-  obtain ⟨x, hx⟩ := mem_unipotent_iff_exists.1 <| (mem_unipotent (g := b * (LocalHarmonicAnalysis.Red.dU d)⁻¹)).2 fun i j le => by
-    refine (mul_diagonal ..).trans ?_
-    rcases le.eq_or_lt with rfl | lt
-    · simp [← hd]
-    · simp [tri lt, lt.ne']
-  exact ⟨x, d, κ, isRotation_of_mem hκ, by rw [hx]; group⟩
 
 theorem Geometry.exists_radical_mul_levi {R : Type} [CommRing R] {p : GL (Fin (k + l)) R} (h : p ∈ parabolic R (k + l) k) :
     ∃ x m, p = radical k x * levi m := by

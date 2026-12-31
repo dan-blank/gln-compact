@@ -443,22 +443,6 @@ def SSr {k : Type} [Field k] {n : ℕ} {Γ : Type} [Group Γ] (r : Γ →* GL (F
   ∀ V : Submodule k (Fin n → k), (∀ g, ∀ v ∈ V, (r g).val *ᵥ v ∈ V) →
     ∃ V' : Submodule k (Fin n → k), (∀ g, ∀ v ∈ V', (r g).val *ᵥ v ∈ V') ∧ IsCompl V V'
 
-def IsSemisimpleAlgHom {k A : Type} [Field k] [Ring A] [Algebra k A] {n : ℕ} (f : A →ₐ[k] Matrix (Fin n) (Fin n) k) : Prop :=
-  ∀ V : Submodule k (Fin n → k), (∀ a, ∀ v ∈ V, f a *ᵥ v ∈ V) →
-    ∃ V' : Submodule k (Fin n → k), (∀ a, ∀ v ∈ V', f a *ᵥ v ∈ V') ∧ IsCompl V V'
-
-def lf {k : Type} [Field k] {n : ℕ} {Γ : Type} [Group Γ] (r : Γ →* GL (Fin n) k) :
-    MonoidAlgebra k Γ →ₐ[k] Matrix (Fin n) (Fin n) k :=
-  MonoidAlgebra.lift k (Matrix (Fin n) (Fin n) k) Γ ((Units.coeHom _).comp r)
-
-def BrauerNesbittCharpolyEqGroupAlgebra : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (Γ : Type) [Group Γ] (r r' : Γ →* GL (Fin n) k),
-  SSr r → SSr r' → (∀ g, (r g).val.charpoly = (r' g).val.charpoly) →
-  ∀ a : MonoidAlgebra k Γ, (lf r a).charpoly = (lf r' a).charpoly
-
-def BrauerNesbittAlgebra : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (A : Type) [Ring A] [Algebra k A]
-  (f f' : A →ₐ[k] Matrix (Fin n) (Fin n) k), IsSemisimpleAlgHom f → IsSemisimpleAlgHom f' → (∀ a, (f a).charpoly = (f' a).charpoly) →
-  ∃ X : GL (Fin n) k, ∀ a, f' a = X.val * f a * X⁻¹.val
-
 def NFa : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (Γ : Type) [Group Γ] (θ : Γ →* Γ) (χ : Γ → k)
   (r : Γ →* GL (Fin n) k) (X : GL (Fin n) k), (∀ g, θ (θ g) = g) → X.valᵀ = X.val →
   (∀ g, χ g • ((r g).valᵀ * X.val * (r (θ g)).val) = X.val) → PairingNormalForm r X.val → SSr r
@@ -470,38 +454,6 @@ def NFb : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (Γ : Type)
   (r : Γ →* GL (Fin n) k) (X X' : GL (Fin n) k), (∀ g, θ (θ g) = g) → X.valᵀ = X.val → X'.valᵀ = X'.val →
   (∀ g, χ g • ((r g).valᵀ * X.val * (r (θ g)).val) = X.val) → (∀ g, χ g • ((r g).valᵀ * X'.val * (r (θ g)).val) = X'.val) →
   PairingNormalForm r X.val → PairingNormalForm r X'.val → ∃ Y : GL (Fin n) k, (∀ g, r g = Y * r g * Y⁻¹) ∧ Y.valᵀ * X'.val * Y.val = X.val
-
-theorem monoidAlgebraLift_single₂ {k : Type} [Field k] {n : ℕ} {Γ : Type} [Group Γ] (r : Γ →* GL (Fin n) k) (g : Γ) :
-    lf r (MonoidAlgebra.single g 1) = (r g).val := by
-  simp [lf, MonoidAlgebra.lift_single]
-
-theorem inv_all {k : Type} [Field k] {n : ℕ} {Γ : Type} [Group Γ] (r : Γ →* GL (Fin n) k)
-    (V : Submodule k (Fin n → k)) (h : ∀ g, ∀ v ∈ V, (r g).val *ᵥ v ∈ V) :
-    ∀ a, ∀ v ∈ V, lf r a *ᵥ v ∈ V := by
-  intro a
-  induction a using MonoidAlgebra.induction_linear with
-  | zero => intro v _; simp
-  | add a b ha hb => intro v hv; rw [map_add, Matrix.add_mulVec]; exact V.add_mem (ha v hv) (hb v hv)
-  | single g c =>
-    intro v hv
-    have e : MonoidAlgebra.single g c = c • MonoidAlgebra.single g (1 : k) := by simp
-    rw [e, map_smul, monoidAlgebraLift_single₂, Matrix.smul_mulVec]
-    exact V.smul_mem c (h g v hv)
-
-theorem isSemisimpleAlgHom_lift {k : Type} [Field k] {n : ℕ} {Γ : Type} [Group Γ] (r : Γ →* GL (Fin n) k) (hr : SSr r) :
-    IsSemisimpleAlgHom (lf r) := by
-  intro V hV
-  obtain ⟨V', h1, h2⟩ := hr V fun g v hv => by simpa [monoidAlgebraLift_single₂] using hV (MonoidAlgebra.single g 1) v hv
-  exact ⟨V', inv_all r V' h1, h2⟩
-
-theorem brauerNesbitt_of_parts (hA : BrauerNesbittCharpolyEqGroupAlgebra) (hB : BrauerNesbittAlgebra) : BNc := by
-  intro k _ _ n Γ _ r r' hr hr' hc
-  obtain ⟨X, hX⟩ := hB k n (MonoidAlgebra k Γ) (lf r) (lf r') (isSemisimpleAlgHom_lift r hr) (isSemisimpleAlgHom_lift r' hr')
-    (hA k n Γ r r' hr hr' hc)
-  refine ⟨X, fun g => Units.ext ?_⟩
-  have := hX (MonoidAlgebra.single g 1)
-  rw [monoidAlgebraLift_single₂, monoidAlgebraLift_single₂] at this
-  simpa using this
 
 theorem normalForm_unique_of_parts (ha : NFa) (ht : NFt) (hb : NFb) : NFu := by
   intro hbn k _ _ n Γ _ θ χ r r' X X' hθ hX hX' hi hi' hn hn' hc
@@ -1146,10 +1098,6 @@ def pairingDualEquiv (X : Matrix (Fin n) (Fin n) k) (hX : Xᵀ = X) (W W₁ : Su
     W₁ ≃ₗ[k] Module.Dual k W :=
   LinearMap.linearEquivOfInjective (pairing X W W₁) (pairing_inj X hX W W₁ h.2.1 h.2.2.2)
     (by rw [Subspace.dual_finrank_eq]; exact pair_dim X hX W W₁ h)
-
-theorem pairingDualEquiv_apply (X : Matrix (Fin n) (Fin n) k) (hX : Xᵀ = X) (W W₁ : Submodule k (Fin n → k))
-    (h : Pair X W W₁) (b : W₁) (a : W) :
-    pairingDualEquiv X hX W W₁ h b a = (a : Fin n → k) ⬝ᵥ X *ᵥ (b : Fin n → k) := rfl
 
 theorem dotProduct_transpose_mul_mul_mulVec₂ (A B C : Matrix (Fin n) (Fin n) k) (x y : Fin n → k) :
     x ⬝ᵥ (Aᵀ * B * C) *ᵥ y = (A *ᵥ x) ⬝ᵥ B *ᵥ (C *ᵥ y) := by

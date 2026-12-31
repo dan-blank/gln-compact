@@ -47,9 +47,6 @@ theorem mem_inside : x ∈ inside p k J ↔ ∀ i < k, x.coeff i ∈ J := by
 theorem sub_mem_inside : x - y ∈ inside p k J ↔ ∀ i < k, x.coeff i - y.coeff i ∈ J := by
   simp [inside, sub_eq_zero, TruncatedWittVector.ext_iff, Ideal.Quotient.eq, Fin.forall_iff]
 
-theorem inside_mono (le : J ≤ J') : inside p k J ≤ inside p k J' := fun _ h =>
-  mem_inside.2 fun i hi => le (mem_inside.1 h i hi)
-
 theorem vanishes_of_mem (h : x ∈ inside p k J) : Vanishes k J x := fun i hi =>
   J.pow_mem_of_mem (mem_inside.1 h i hi) _ (NeZero.pos _)
 

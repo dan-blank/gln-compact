@@ -57,12 +57,6 @@ theorem bd_p_mul {X : Matrix (Fin n) (Fin n) ℂ_[p]} {r : ℝ} (h : EntBd X r) 
   rw [← nsmul_eq_mul, Matrix.smul_apply, nsmul_eq_mul, norm_mul, norm_p_C]
   exact mul_le_mul_of_nonneg_left (h i j) (by positivity)
 
-theorem bd_pow {X : Matrix (Fin n) (Fin n) ℂ_[p]} {r : ℝ} (h : EntBd X r) (h0 : 0 ≤ r) (h1 : r ≤ 1) (k : ℕ) :
-    EntBd (X ^ (k + 1)) r := by
-  induction k with
-  | zero => simpa using h
-  | succ k ih => rw [pow_succ]; exact (bd_mul ih h h0).mono (mul_le_of_le_one_right h0 h1)
-
 end
 end EichlerShimuraIwahori.MatrixEntryBounds
 
@@ -183,14 +177,6 @@ theorem matrix_map_galois_mul (g : Γ p) (M N : Matrix (Fin n) (Fin n) (Qp p)) :
 
 theorem matrix_map_galois_add (g : Γ p) (M N : Matrix (Fin n) (Fin n) (Qp p)) : (M + N).map g = M.map g + N.map g := by
   ext i j; simp
-
-theorem matrix_map_galois_one (g : Γ p) : (1 : Matrix (Fin n) (Fin n) (Qp p)).map g = 1 := by
-  ext i j; simp [one_apply]
-
-theorem matrix_map_galois_pow (g : Γ p) (M : Matrix (Fin n) (Fin n) (Qp p)) (k : ℕ) : (M ^ k).map g = M.map g ^ k := by
-  induction k with
-  | zero => simp [matrix_map_galois_one g]
-  | succ k ih => rw [pow_succ, matrix_map_galois_mul, ih, pow_succ]
 
 theorem matrix_map_galois_comp (g h : Γ p) (M : Matrix (Fin n) (Fin n) (Qp p)) : M.map (g * h) = (M.map h).map g := by
   ext i j; simp
@@ -627,12 +613,6 @@ theorem epsL_eq_one_of_cyclotomic_eq_one {g : Γ p} (h : cyclotomicUnitCharacter
   apply Units.ext
   rw [cyclotomicCharacter_val_eq_algebraMap, ← cyc_val, h]; simp
 
-theorem cyclotomic_eq_one_of_epsL_eq_one {g : Γ p} (h : epsL g = 1) : cyclotomicUnitCharacter g = 1 := by
-  apply Units.ext
-  have := congrArg Units.val h
-  rw [cyclotomicCharacter_val_eq_algebraMap, Units.val_one, ← map_one (algebraMap ℤ_[p] (Qp p))] at this
-  exact (FaithfulSMul.algebraMap_injective ℤ_[p] (Qp p)) this
-
 def cyclotomicRepDimOne : LRep p 1 := fun g =>
   ⟨(epsL g : Qp p) • 1, ((epsL g)⁻¹ : (Qp p)ˣ).val • 1, by simp [smul_smul], by simp [smul_smul]⟩
 
@@ -795,16 +775,8 @@ theorem galoisAction_cyclotomic_zpow (s g : Γ p) (k : ℤ) : σC s (eC g ^ k) =
   change σC s ((epsL g : Qp p) : ℂ_[p]) = ((epsL g : Qp p) : ℂ_[p])
   rw [σC_coe, cyclotomicCharacter_val_eq_algebraMap, galois_apply_algebraMap_padicInt]
 
-theorem cyclotomicDiagonal_map_galois (s g : Γ p) : (cyclotomicDiagonal a g).map (σC s) = cyclotomicDiagonal a g := by
-  rw [cyclotomicDiagonal, diagonal_map (map_zero _)]; congr 1; funext l; exact galoisAction_cyclotomic_zpow s g _
-
 theorem cyclotomicDiagonalInv_map_galois (s g : Γ p) : (cyclotomicDiagonalInv a g).map (σC s) = cyclotomicDiagonalInv a g := by
   rw [cyclotomicDiagonalInv, diagonal_map (map_zero _)]; congr 1; funext l; exact galoisAction_cyclotomic_zpow s g _
-
-theorem σC_one (x : ℂ_[p]) : σC 1 x = x := by
-  induction x using UniformSpace.Completion.induction_on with
-  | hp => exact isClosed_eq UniformSpace.Completion.continuous_map continuous_id
-  | ih a => rw [σC_coe]; rfl
 
 end
 end EichlerShimuraIwahori.GaloisMatrixCocycle

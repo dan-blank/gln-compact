@@ -313,16 +313,6 @@ theorem coeff_gt {R : Type} [CommRing R] {m i : ℕ} (hi : m < i) (M : Matrix (F
 
 variable {E : Cf l} {m : ℕ}
 
-theorem galPtY_mono (D : FramedDeformation.GlobalLiftingData l E m) (U : Ultrafilter ℕ) {q k : ℕ} (ex : Fin k → ℕ) (Q : ℕ → FramedDeformation.TaylorWilesPrimes q)
-    (Dn : ℕ → Set G) {ε ε₂ : ℝ} (h : ε ≤ ε₂) (η : Fin q → Fin k → Ql l) (x : (ℕ → G) → Ql l)
-    (th : (ℕ → G) → ℕ → Ql l) (y : PolarisedDeformation.Pt D.R₀) (hg : ChangeOfWeight.GalPtY D U ex Q Dn ε η x th y) :
-    ChangeOfWeight.GalPtY D U ex Q Dn ε₂ η x th y := by
-  obtain ⟨E', hE, hfd, hy, hK⟩ := hg
-  refine ⟨E', hE, hfd, hy, fun K => ?_⟩
-  obtain ⟨r, η', h1, h2, h3⟩ := hK K
-  exact ⟨r, η', h1, h2.mono fun n hn => ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1,
-    fun g hg i j => UltrafilterUniformChoice.approx_mono₂ h (hn.2.2.2.2.1 g hg i j), hn.2.2.2.2.2⟩, h3⟩
-
 end NormFunctor.GaloisPointCoefficients
 
 end

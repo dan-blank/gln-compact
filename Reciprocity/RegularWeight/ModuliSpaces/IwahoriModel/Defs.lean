@@ -532,8 +532,6 @@ theorem torsionFlagSubgroup_eq (i : ℕ) : TorsionFlagSubgroup k w N i = basisTo
   ext x
   simp only [TorsionFlagSubgroup, basisTorsionSpan, Set.mem_setOf_eq, not_lt]
 
-theorem mem_standardLattice (y : Fin N → Ew k w) : y ∈ standardLattice k w N ↔ IsIntegralVector₆ y := Iff.rfl
-
 theorem mk_eq (a b : Fin N → Ew k w) (h : IsIntegralVector₆ (-a + b)) : (a : TorsionPointQuotient k w N) = (b : TorsionPointQuotient k w N) :=
   (QuotientAddGroup.eq).2 h
 

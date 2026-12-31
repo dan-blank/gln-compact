@@ -171,9 +171,6 @@ def limitCohomologyAnnihilator (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A
   zero_mem' := fun M _ j x => zero_smul _ x
   smul_mem' := fun c h hh M hM j x => by rw [smul_eq_mul, mul_smul, hh M hM j x, smul_zero]
 
-theorem mem_limitCohomologyAnnihilator (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (P : ProfiniteCoefficientModule A Δ → Prop) (h : ∀ n, 𝔇.H n) :
-    h ∈ limitCohomologyAnnihilator 𝔇 t u P ↔ ∀ M, P M → ∀ j (x : Pk.FiniteSlopeCohomologyLimit 𝔇 t u M j), h • x = 0 := Iff.rfl
-
 theorem ultrafilterNullIdeal_le_limitCohomologyAnnihilator (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (P : ProfiniteCoefficientModule A Δ → Prop) :
     ultrafilterNullIdeal₂ U 𝔇.H ≤ limitCohomologyAnnihilator 𝔇 t u P := fun h hh M _ j x => null_smul_kl 𝔇 t u M j h hh x
 
@@ -183,9 +180,6 @@ def deltaFunctorAnnihilator (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) (𝒦 : 
   add_mem' := fun {a b} ha hb M hM j x => by rw [add_smul, ha M hM j x, hb M hM j x, add_zero]
   zero_mem' := fun M _ j x => zero_smul (𝔇.Tr p) x
   smul_mem' := fun c h hh M hM j x => by rw [smul_eq_mul, mul_smul, hh M hM j x, smul_zero]
-
-theorem mem_deltaFunctorAnnihilator (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (P : ProfiniteCoefficientModule A Δ → Prop)
-    (h : 𝔇.Tr p) : h ∈ deltaFunctorAnnihilator 𝔇 p 𝒦 P ↔ ∀ M, P M → ∀ j (v : 𝒦.K j M), h • v = 0 := Iff.rfl
 
 theorem algebraMap_mem_annT_of_mem_annB (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (p : ℕ) (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ))
     (hA : IsAnchoredToCones 𝔇 t u p 𝒦) (P : ProfiniteCoefficientModule A Δ → Prop) (h : ∀ n, 𝔇.H n) (hh : h ∈ limitCohomologyAnnihilator 𝔇 t u P) :
@@ -396,11 +390,6 @@ theorem wl_succ_le (M : ProfiniteCoefficientModule A Δ) (l : ℕ) : AdicOpenSub
   show M.F (l + 1) ⊔ _ ≤ M.F l ⊔ _
   refine sup_le_sup (M.anti (Nat.le_succ l)) (Submodule.smul_mono_left (Ideal.pow_le_pow_right (Nat.le_succ l)))
 
-theorem wl_antitone (M : ProfiniteCoefficientModule A Δ) {l l' : ℕ} (h : l ≤ l') : AdicOpenSubmodule M l' ≤ AdicOpenSubmodule M l := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact (wl_succ_le M _).trans ih
-
 theorem exists_wl_le (M : ProfiniteCoefficientModule A Δ) (W : Pk.OpenStableSubmodule M) : ∃ l, AdicOpenSubmodule M l ≤ W := by
   obtain ⟨i, hi⟩ := W.2.1
   have := (Pk.finiteQuotientModule M W).fin
@@ -449,20 +438,11 @@ instance restrictScalarsModule (M : Type) [AddCommGroup M] [Module T M] : Module
 def toOrig (M : Type) (v : Rsc f M) : M := v
 def ofOrig (M : Type) (v : M) : Rsc f M := v
 
-theorem smulEq (M : Type) [AddCommGroup M] [Module T M] (t : T') (v : Rsc f M) :
-    toOrig f M (t • v) = f t • toOrig f M v := rfl
-
-theorem addEq (M : Type) [AddCommGroup M] (v w : Rsc f M) :
-    toOrig f M (v + w) = toOrig f M v + toOrig f M w := rfl
-
 def restrictScalarsLinearMap {M N : Type} [AddCommGroup M] [Module T M] [AddCommGroup N] [Module T N] (g : M →ₗ[T] N) :
     Rsc f M →ₗ[T'] Rsc f N where
   toFun v := ofOrig f N (g (toOrig f M v))
   map_add' _ _ := g.map_add _ _
   map_smul' t _ := g.map_smul (f t) _
-
-theorem linRApp {M N : Type} [AddCommGroup M] [Module T M] [AddCommGroup N] [Module T N]
-    (g : M →ₗ[T] N) (v : Rsc f M) : toOrig f N (restrictScalarsLinearMap f g v) = g (toOrig f M v) := rfl
 
 def restrictScalarsLinearEquiv {M N : Type} [AddCommGroup M] [Module T M] [AddCommGroup N] [Module T N] (g : M ≃ₗ[T] N) :
     Rsc f M ≃ₗ[T'] Rsc f N where
@@ -472,9 +452,6 @@ def restrictScalarsLinearEquiv {M N : Type} [AddCommGroup M] [Module T M] [AddCo
   right_inv v := g.apply_symm_apply (toOrig f N v)
   map_add' _ _ := g.map_add _ _
   map_smul' t _ := g.map_smul (f t) _
-
-theorem eqvRApp {M N : Type} [AddCommGroup M] [Module T M] [AddCommGroup N] [Module T N]
-    (g : M ≃ₗ[T] N) (v : Rsc f M) : toOrig f N (restrictScalarsLinearEquiv f g v) = g (toOrig f M v) := rfl
 
 def longExactRestrictScalars (L : LongExactSequence₂ T) : LongExactSequence₂ T' where
   X k := Rsc f (L.X k)

@@ -542,12 +542,6 @@ def OpT : Prop := LevelLemmaSplit.OperatorActsAsMultiset → ∀ [Rank] (l : ℕ
     ∀ (v : ((X.Pk.𝒟.F n).obj M).V) (z : Classicality.AdelicGLBiSet L Rank.r),
       X.Pk.g n M (𝒬.tW X.I n (MvPolynomial.X j) • v) z = ∑ h ∈ s, X.Pk.g n M v (h⁻¹ • z)
 
-def principalCongruenceArithmeticSubgroup (L : Fld) [NumberField L] (m l : ℕ) (J : LvJ L m) : Subgroup (NormFunctor.levelArithmeticSubgroup l J) :=
-  ⨅ w ∈ UnitaryTraceFormula.ovP L l, (UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w m 1).comap ((localComponentGL w).comp ((ArithmeticGroupCohomology.rationalToAdelicGL₅ L m).comp (NormFunctor.levelArithmeticSubgroup l J).subtype))
-
-def GeoSub : Prop := ∀ (Γ 𝒢 Y : Type) [Group Γ] [Group 𝒢] [MulAction Γ Y] (ι : Γ →* 𝒢) (K : Subgroup 𝒢) (𝒮 : InvariantDownwardFamily Γ Y)
-  (n : ℕ) (Γ₂ : Subgroup Γ), HasGeo ι K 𝒮 n → Γ₂.FiniteIndex → HasGeo (ι.comp Γ₂.subtype) K (𝒮.comap Γ₂.subtype id fun _ _ => rfl) n
-
 def GroupDatumNonempty : Prop := Nonempty HeckeFinitenessDatum.NormalLevelGroupDatum
 
 end NormalFiniteIndexLevel

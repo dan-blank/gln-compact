@@ -164,10 +164,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 noncomputable section
 namespace FramedDeformation.IwahoriEigenvalueIntegrality
 
-theorem not_mem_smul {l : ℕ} [Fact l.Prime] {P : Ideal Zb} (h : (l : Zb) ∉ P) (g : G) : (l : Zb) ∉ g • P := by
-  have h1 : Off {l} P := fun p hp _ => by rw [Finset.mem_singleton] at hp; subst hp; exact h
-  exact PlacesAwayLemmas.off_smul h1 g l (Finset.mem_singleton_self l) (Fact.out)
-
 theorem intU_of (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hL : FramedDeformation.IwahoriPlaceInputs.T.LocalChoiceIwahoriPlace) (hS : FramedDeformation.IwahoriPlaceInputs.T.IwahoriJointEigenformExists) (hF : PolarisedDeformation.K.Fl) :
     FramedDeformation.IwahoriPlaceInputs.T.IwahoriEigenvaluesIntegral := by
   intro l m _ K _ ι wt π r B₀ U₀ w P₀ ϖ u hR hP₀ hOv hϖ hE

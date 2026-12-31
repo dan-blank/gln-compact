@@ -166,33 +166,11 @@ theorem vol_add_const (η : T.Λ) : T.vol (δ · + η) S = T.vol δ S + size η 
 @[simp] theorem vol_const (η : T.Λ) : T.vol (fun _ => η) S = size η * dim S := by
   simpa using T.vol_add_const 0 S η
 
-theorem abs_vol_sub_le : |T.vol δ S - T.vol δ' S| ≤ ∑ i, ‖δ i - δ' i‖ := by
-  choose a ha using T.exists_rep
-  obtain ⟨A, rfl⟩ := T.lim_surjective S
-  exact ((sums_vol (fun i => ha (δ i)) A).sub (sums_vol (fun i => ha (δ' i)) A)).abs_le
-    (.sum fun i => sums_norm (isRep_sub (ha (δ i)) (ha (δ' i)))) fun _ _ _ => abs_volume_sub_le ..
-
-theorem abs_vol_sub_le_dist : |T.vol δ S - T.vol δ S'| ≤ (∑ i, ‖δ i‖) * dist S S' := by
-  choose a ha using fun i => T.exists_rep (δ i)
-  obtain ⟨A, rfl⟩ := T.lim_surjective S
-  obtain ⟨B, rfl⟩ := T.lim_surjective S'
-  exact ((sums_vol ha A).sub (sums_vol ha B)).abs_le
-    ((Sums.sum fun i => sums_norm (ha i)).mul (T.tendsto_dist A B))
-    fun _ _ _ => abs_volume_sub_le_sum_mul_dist ..
-
 variable {S S'} in
 theorem exists_nested (le : S' ≤ S) : ∃ A' A : T.Family ι, A' ≤ A ∧ T.lim A' = S' ∧ T.lim A = S := by
   obtain ⟨A, rfl⟩ := T.lim_surjective S
   obtain ⟨B, rfl⟩ := T.lim_surjective S'
   exact ⟨B, fun k => A k ⊔ B k, fun _ => le_sup_right, rfl, by rwa [lim_sup, sup_eq_left]⟩
-
-variable {δ δ'} in
-theorem vol_sub_mono (le : δ ≤ δ') : Monotone fun S => T.vol δ' S - T.vol δ S := fun S' S h => by
-  choose a ha using fun i => T.exists_rep (δ i)
-  choose b hb ge using fun i => exists_rep_ge ha (δ' i)
-  obtain ⟨A', A, nested, rfl, rfl⟩ := T.exists_nested h
-  exact ((sums_vol hb A').sub (sums_vol ha A')).le ((sums_vol hb A).sub (sums_vol ha A))
-    fun k 𝔭 => volume_sub_mono _ (fun i => ge i i (le i) k 𝔭) (nested k)
 
 @[simp] theorem vol_move (g) : T.vol δ ((T.move g).app S) = T.vol δ S := by
   choose a ha using fun i => T.exists_rep (δ i)
@@ -206,14 +184,6 @@ theorem vol_sub_mono (le : δ ≤ δ') : Monotone fun S => T.vol δ' S - T.vol �
 @[simp] theorem vol_rename (f) : T.vol δ ((T.rename f).app S) = T.vol δ S := by
   obtain ⟨g, h⟩ := T.exists_rename_eq_move f S
   rw [h, vol_move]
-
-theorem vol_pi {μ : κ → Type} [∀ j, Fintype (μ j)] (e : (Σ j, μ j) ≃ ι) (S : ∀ j, T.W.Sub (μ j)) :
-    T.vol δ (Sub.pi e S) = ∑ j, T.vol (fun i => δ (e ⟨j, i⟩)) (S j) := by
-  choose a ha using fun i => T.exists_rep (δ i)
-  choose A hA using fun j => T.lim_surjective (S j)
-  obtain rfl := funext hA
-  rw [← lim_pi]
-  exact (sums_vol ha _).eq (.sum fun j => sums_vol (fun i => ha (e ⟨j, i⟩)) (A j)) fun _ _ => volume_pi ..
 
 theorem vol_diagonal [Nonempty ι] (S : T.W.Sub Unit) :
     T.vol δ (S.map (.of fun _ _ => 1)) = size (Finset.univ.inf' Finset.univ_nonempty δ) * dim S := by

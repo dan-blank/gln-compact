@@ -24,8 +24,6 @@ variable (E) in
 abbrev bas := Module.finBasis ℤ_[p] (DualNumber (OE E))
 
 theorem dualNumber_finiteBasis : BreuilKisin.T.FiniteFlatCoefficientCoordinates p (DualNumber (OE E)) (bas E) := ((BreuilKisin.fn p) (DualNumber (OE E)) ffC).2 _ _
-theorem dualNumber_isCoefficientRing : Coef p (DualNumber (OE E)) := ((BreuilKisin.fn p) (DualNumber (OE E)) ffC).1
-
 def phi (δ : Γ p) : OE E →+* BdRPlus p :=
   (fD p).comp (((δ⁻¹ : Γ p) : Qp p ≃+* Qp p).toRingHom.comp (OE E).val.toRingHom)
 omit [FiniteDimensional ℚ_[p] E] in

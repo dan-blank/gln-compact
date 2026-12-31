@@ -153,9 +153,6 @@ def subEquiv {G : Type} [Group G] {A B : Subgroup G} (C : Subgroup A) (hB : ∀ 
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
-theorem subEquiv_val {G : Type} [Group G] {A B : Subgroup G} (C : Subgroup A) (hB : ∀ y ∈ B, y ∈ A)
-    (hC : ∀ y (hy : y ∈ B), (⟨y, hB y hy⟩ : A) ∈ C) (x : (B.subgroupOf A).subgroupOf C) :
-    ((subEquiv C hB hC x : B) : G) = ((x : C) : A) := rfl
 theorem basePointStabiliser_holds : BasePointStabiliser := by
   intro L _ _ m l _ E J iw d b q M j W W₀ S w m₀ e A' h h' I he hov hJov hJS hm₀ hW hk
   have hJS' : ∀ v ∈ S, (if v ∈ UnitaryTraceFormula.ovP L l then iwahoriOrHyperspecialLevel₂ iw m v else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ v m (m₀ v)) = J v := by

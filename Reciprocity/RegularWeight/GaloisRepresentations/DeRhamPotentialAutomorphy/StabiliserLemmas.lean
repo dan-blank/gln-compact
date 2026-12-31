@@ -23,9 +23,6 @@ open DeRhamReciprocity.N.InducedRepProperties.SymTensorMatrix
 namespace DeRhamPairWeights
 variable {p : ℕ} [Fact p.Prime]
 
-theorem isRep_le {m : ℕ} {H H' : Subgroup G} {r : Rep m (Ol p)} (h : IsRep H r) (hle : H' ≤ H) : IsRep H' r :=
-  ⟨fun a ha b hb => h.1 a (hle ha) b (hle hb), h.2.mono hle⟩
-
 theorem sumset_map_add_const (s t : Multiset ℤ) (c : ℤ) : multisetSumset s (t.map (· + c)) = (multisetSumset s t).map (· + c) := by
   simp only [multisetSumset, Multiset.map_bind, Multiset.map_map]
   congr 1

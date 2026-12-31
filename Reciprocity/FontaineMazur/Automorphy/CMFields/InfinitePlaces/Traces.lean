@@ -12,23 +12,6 @@ open Local.Periods (deRhamAlgClosure)
 
 attribute [local instance] nonarchimedean_gal
 
-theorem hasTraceWeights_mul {G C : Type} [Group G] [TopologicalSpace G] [Field C] [MulSemiringAction G C] {χ : G →* C} {τ τ' : G → C} {h} {m : ℤ}
-    (a : HasTraceWeights χ τ h) (a' : HasTraceWeights χ τ' {m}) : HasTraceWeights χ (fun g => τ g * τ' g) (h.map (· + m)) := by
-  obtain ⟨ι, _, n, b, c, near, total⟩ := a
-  obtain ⟨κ, _, n', b', c', near', total'⟩ := a'
-  refine ⟨ι × κ, inferInstance, fun i => n i.1 + n' i.2, fun i => b i.1 * b' i.2, fun i => c i.1 * c' i.2, ?_, fun f => ?_⟩
-  · filter_upwards [near, near'] with g e e'
-    rw [← e, ← e', Finset.sum_mul_sum, Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [zpow_add₀ ((Group.isUnit g).map χ).ne_zero, smul_mul']
-    ring
-  · rw [Multiset.map_map, ← total, Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have := total' fun k => f (n i + k)
-    rw [Multiset.map_singleton, Multiset.sum_singleton] at this
-    rw [Function.comp_apply, ← this, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-
 theorem span_of_entries {k L B G : Type} [Field k] [Field L] [Algebra k L] [Field B] [Algebra k B] [Group G] {α : G →* B ≃ₐ[k] B} {r : ℕ} {H : Subgroup G}
     (ρ : H →* Matrix (Fin r) (Fin r) L) (E : IntermediateField k L) [FiniteDimensional k E] (mem : ∀ g i j, ρ g i j ∈ E)
     (h : ∀ (φ : Module.Dual k (Fin r → L)) v, ∃ F ∈ admissible α ⊤, ∀ g, algebraMap k B (φ (ρ g *ᵥ v)) = F g) :
@@ -47,9 +30,6 @@ variable {F Ω : Type} [Field F] [NumberField F] [Field Ω] [CharZero Ω] [IsGal
   {ρ : Gal(Ω/F) →* GL (Fin r) (PadicAlgCl ℓ)} {τ τ' : Gal(Ω/ℚ) → PadicAlgCl ℓ}
 
 local notation "𝕜" => PadicAlgCl ℓ
-
-theorem hasWeightsAt_mul {e h} {m : ℤ} (a : HasWeightsAt τ e h) (a' : HasWeightsAt τ' e {m}) : HasWeightsAt (τ * τ') e (h.map (· + m)) :=
-  (hasTraceWeights_mul a a').congr (.of_forall fun _ => (map_mul ..).symm)
 
 variable (τ) in
 def HasDeRhamTranslates : Prop := ∀ a b, (fun g => τ (a * g * b)) ∈ deRhamAlgClosure ℓ Ω

@@ -103,9 +103,6 @@ theorem degGE_deg (h : S ∈ T.finite ι) : T.DegGE S (T.deg S) := degGE_of_appr
   let ⟨_, mem, lt⟩ := exists_lt_of_lt_csSup h (sub_lt_self (T.deg S) pos)
   ⟨S, by simpa, DegGE.mono mem lt.le⟩
 
-theorem degGE_iff : T.DegGE S a ↔ S ∈ T.finite ι ∧ a ≤ T.deg S :=
-  ⟨fun h => ⟨⟨a, h⟩, h.le_deg⟩, fun h => (degGE_deg h.1).mono h.2⟩
-
 theorem deg_nonpos (S : T.W.Sub ι) : T.deg S ≤ 0 := Real.sSup_nonpos fun _ => DegGE.nonpos
 
 theorem isClosed_degGE (a : ℝ) : IsClosed {S : T.W.Sub ι | T.DegGE S a} :=

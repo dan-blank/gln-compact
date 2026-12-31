@@ -38,35 +38,6 @@ def ShVarI : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type)
     IsOpen (K₁ : Set (UnitarySimilitudeShimura.UnitarySimilitudeGroupType B C)) → IsCompact (K₁ : Set (UnitarySimilitudeShimura.UnitarySimilitudeGroupType B C)) → V.IsIwahoriLevelAt E₀ K₁ ψ → IsOppositeCentral E₀ w ((qw w : ℚ)⁻¹) c →
     ∃ K ≤ K₁, IsOpen (K : Set (UnitarySimilitudeShimura.UnitarySimilitudeGroupType B C)) ∧ IsCompact (K : Set (UnitarySimilitudeShimura.UnitarySimilitudeGroupType B C)) ∧ V.IsIwahoriLevelAt E₀ K ψ ∧
       Nonempty (V.IwahoriLevelModel T E₀ K ψ v c)
-def ConstituentRepIwahoriLevel : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
-  [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) [NeZero N] (C : AdConj k) (S : Finset (Pl k))
-  (I : Inf k B N) (T : Tower C I) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (K : Subgroup (UnitarySimilitudeGroupType B C))
-  (P : Submodule ℂ (UnitarySimilitudeGroupType B C → ℂ)), Hyp k E₀ B N C S → T.Full E₀ → (∃ X : Pack T E₀ l, V.PIw X) → IsOpen (K : Set (UnitarySimilitudeGroupType B C)) → IsCompact (K : Set (UnitarySimilitudeGroupType B C)) →
-  (∃ K', T.sm K' ∧ K' ≤ K) →
-  ConstU P → P ⊓ subgroupFixedVectors K (rt _) ≠ ⊥ → HasMultiplicityOneRegular P → HasGenericSplitParameters N P →
-  ∃ r : Rep N (Ol l), IsRep (Gal k) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) ∧
-    (∀ (w : Pl k) (ψ : Spl B N w) (K' : Subgroup (UnitarySimilitudeGroupType B C)) (_ : Model T E₀ K' ψ) (v : Over k w), T.sm K' → K' ≤ K →
-      SplitE E₀ w → GoodAt E₀ K' ψ → (l : Zb) ∉ v.P →
-      ∀ a y α c (z : ℂ), IsInc ψ a → y ∈ P → y ≠ 0 → EigV w N ((rt _).comp a) y α → IsOppositeCentral E₀ w ((qw w : ℚ)⁻¹) c →
-        rt _ c y = z • y → HasFrobeniusCharpoly ι k v.P r (∏ i, (X - Polynomial.C (z * (qw w : ℂ) ^ (N - 1) / α i)))) ∧
-    ∀ (w : Pl k) (ψ : Spl B N w) (v : Over k w) (c : UnitarySimilitudeGroupType B C) (y : UnitarySimilitudeGroupType B C → ℂ) (u : ℕ → Bool → ℂ), SplitE E₀ w →
-      V.IsIwahoriLevelAt E₀ K ψ → IsOppositeCentral E₀ w ((qw w : ℚ)⁻¹) c → Nonempty (V.IwahoriLevelModel T E₀ K ψ v c) → (l : Zb) ∉ v.P →
-      y ∈ P ⊓ subgroupFixedVectors K (rt _) → y ≠ 0 → (∀ j ≤ N, ∀ b, hk K (rt _) (V.IwahoriHeckeFunction K ψ c j b) y = u j b • y) →
-      (∀ j ≤ N, ∀ b, u j b ≠ 0) →
-      IwN ι k v.P r (∏ i ∈ Finset.range N, (X * Polynomial.C (u (i + 1) false) - Polynomial.C ((qw w : ℂ) ^ (N - 1 - i) * u i true)))
-def ConstituentRepIwahoriLevelOfInputs : Prop := V.IwahoriEichlerShimuraPackage → RDw → (∀ (l : ℕ) [Fact l.Prime], SemisimplificationKilling l ∧ Laws l) → ConstituentRepIwahoriLevel
-def UnitaryGaloisRepIwahoriRelation : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
-  [StarRing B] [StarModule k B] [FiniteDimensional k B] (N : ℕ) (C : AdConj k) (S : Finset (Pl k))
-  (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → Fin 1 → ℂ)) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ),
-  UnitarySimilitudeShimura.Base k E₀ → UnitarySimilitudeShimura.Unr k → Odd N → 1 < N → Datum B N C S → Const (RationalPoints B C) (UnitarySimilitudeShimura.tr1 _) π → UnitarySimilitudeShimura.MultOne C (UnitarySimilitudeShimura.tr1 _) π →
-  UnitarySimilitudeShimura.Gen C N (UnitarySimilitudeShimura.tr1 _) π →
-  ∃ r : Rep N (Ol l), IsRep (Gal k) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) ∧
-    (∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) (ψ : Spl B N w) (H : Polynomial ℂ), UnitarySimilitudeShimura.SplitE E₀ w → UnitarySimilitudeShimura.HasHeckePolynomialAt C (UnitarySimilitudeShimura.tr1 _) π ψ H →
-      (l : Zb) ∉ v.P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r H) ∧
-    ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) (ψ : Spl B N w) (α : Fin N → ℂ), UnitarySimilitudeShimura.SplitE E₀ w → (l : Zb) ∉ v.P →
-      HasIwahoriRefinement C (UnitarySimilitudeShimura.tr1 _) π ψ α → IwN ι k v.P r (UnitaryTraceFormula.NormalizedHeckePolynomial N w (ms α))
-def UnitaryIwahoriRelationOfInputs : Prop := V.IwahoriEichlerShimuraPackage → ConstituentRepIwahoriLevel → UnitarySimilitudeShimura.HasCoh → ShVarI → RDw → (∀ (l : ℕ) [Fact l.Prime], Laws l) → UnitaryGaloisRepIwahoriRelation
-def OddRankIwahoriOfUnitary : Prop := UnitaryGaloisRepIwahoriRelation → NonPolarizableAndCovers.IwahoriRefinements → RefinementsAsMultisets → IwahoriRelationWeightZeroOddRank
 end EichlerShimuraIwahori.J
 end
 end

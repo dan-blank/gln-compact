@@ -57,7 +57,6 @@ def prL (m n : ℕ) : (Fin (m + n) → K) →ₗ[K] (Fin m → K) where
   map_smul' a x := rfl
 theorem projRight_inclLeft (y : Fin m → K) : prR m n (inL m n y) = 0 := funext fun j => by simp [prR, inL]
 theorem projRight_inclRight (y : Fin n → K) : prR m n (inR m n y) = y := funext fun j => by simp [prR, inR]
-theorem projLeft_inclLeft (y : Fin m → K) : prL m n (inL m n y) = y := funext fun j => by simp [prL, inL]
 theorem decomp (x : Fin (m + n) → K) : x = inL m n (prL m n x) + inR m n (prR m n x) := funext fun i => by
   refine Fin.addCases (fun j => ?_) (fun j => ?_) i <;> simp [prL, prR, inL, inR]
 theorem finBlockDiag_mulVec_inclLeft (M : Matrix (Fin m) (Fin m) K) (U : Matrix (Fin n) (Fin n) K) (y : Fin m → K) :
@@ -613,9 +612,6 @@ variable {T Γ Q : Type} [CommRing T] [Group Γ] [Group Q]
 
 abbrev stableSubmoduleRep₃ (V : Rep T Γ) (S : Submodule T V.V) (hS : ∀ γ, ∀ v ∈ S, V.ρ γ v ∈ S) : Rep T Γ :=
   Rep.of (Subrepresentation.toRepresentation (⟨S, fun γ v hv => hS γ v hv⟩ : Subrepresentation V.ρ))
-
-theorem stableSubmoduleRep_rho_val (V : Rep T Γ) (S : Submodule T V.V) (hS : ∀ γ, ∀ v ∈ S, V.ρ γ v ∈ S) (γ : Γ)
-    (x : S) : @Subtype.val V.V (· ∈ S) ((stableSubmoduleRep₃ V S hS).ρ γ x) = V.ρ γ x := rfl
 
 def incl (V : Rep T Γ) {S S' : Submodule T V.V} (hS : ∀ γ, ∀ v ∈ S, V.ρ γ v ∈ S)
     (hS' : ∀ γ, ∀ v ∈ S', V.ρ γ v ∈ S') (h : S ≤ S') : stableSubmoduleRep₃ V S hS ⟶ stableSubmoduleRep₃ V S' hS' :=

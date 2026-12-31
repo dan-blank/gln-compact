@@ -49,20 +49,6 @@ theorem comm (h : ActsOn I f) (h' : ActsOn J f') (disjoint : Disjoint I J) (ω) 
   · exact h'.congr (fun n hn => (h.apply_of_notMem _ (right hn)).symm) hJ
   · rw [h'.apply_of_notMem _ hJ, h'.apply_of_notMem _ hJ, h.apply_of_notMem _ hI]
 
-theorem relabel {e : ℕ ↪ ℕ} (h : ActsOn I f) (hg : RelabelsOn e I g) :
-    ActsOn (I.map (relabelSite e)) fun ω => g.1 (f (g.1.symm ω)) := by
-  obtain ⟨σ, moved, agree⟩ := hg
-  have mem (n : Site) : (n.1, σ n.1 n.2) ∈ I.map (relabelSite e) ↔ n ∈ I := by
-    refine ⟨fun h => ?_, fun h => Finset.mem_map.2 ⟨n, h, Prod.ext rfl (agree n h).symm⟩⟩
-    obtain ⟨⟨q, l⟩, hm, eq⟩ := Finset.mem_map.1 h
-    obtain ⟨rfl : q = n.1, snd : e l = _⟩ := Prod.mk.inj eq
-    rwa [← show (n.1, l) = n from Prod.ext rfl ((σ _).injective ((agree _ hm).trans snd))]
-  have key (ω ω' : SampleSpace) : g.1.symm ((I.map (relabelSite e)).piecewise ω ω') =
-      I.piecewise (g.1.symm ω) (g.1.symm ω') := funext fun n => by
-    simp only [moved, Finset.piecewise, mem]
-  intro ω ω'
-  rw [← Equiv.eq_symm_apply, key, key, h, Equiv.symm_apply_apply]
-
 end ActsOn
 
 theorem isLocalPermOn_iff {g : Equiv.Perm SampleSpace} : IsLocalPermOn g I ↔ ActsOn I g :=
@@ -80,8 +66,6 @@ def localPermsOff (I : Finset Site) : Subgroup LocalPerm where
   mul_mem' := fun ⟨J, hJ, hg⟩ ⟨J', hJ', hg'⟩ => ⟨J ∪ J', by simp [hJ, hJ'],
     mul_mem (localPermsOn_mono (by simp) hg) (localPermsOn_mono (by simp) hg')⟩
   inv_mem' := fun ⟨J, hJ, hg⟩ => ⟨J, hJ, inv_mem hg⟩
-
-theorem mem_localPermsOff : g ∈ localPermsOff I ↔ ∃ J, Disjoint I J ∧ g ∈ localPermsOn J := .rfl
 
 theorem localPermsOff_anti (le : I ⊆ J) : localPermsOff J ≤ localPermsOff I :=
   fun _ ⟨D, hD, hg⟩ => ⟨D, hD.mono_left le, hg⟩
@@ -127,12 +111,6 @@ theorem smul_profile_of_off {ξ : Site →₀ ℝ} (hk : k ∈ localPermsOn I) (
   rw [smul_ofCoeffs_iff hk inside, smul_ofCoeffs_iff hk inside, off, off, ← write, ← write,
     g.1.symm.injective.eq_iff, show (k • pattern I) (g.1.symm ω) = _ from congrFun read ω,
     show (k • pattern I) (g.1.symm ω') = _ from congrFun read ω']
-
-theorem eventually_smul_profile (x : PartitionProfile) :
-    ∀ᶠ I in Filter.atTop, ∀ g ∈ localPermsOff I, g • x = x := by
-  filter_upwards [x.eventually_exists_eq]
-  rintro I ⟨k, hk, ξ, inside, rfl⟩ g hg
-  exact smul_profile_of_off hk inside hg
 
 def IsOn {α : Type*} [SMul (ℕ → LocalPerm) α] (I : Finset Site) (x : α) : Prop :=
   ∀ g : ℕ → LocalPerm, (∀ k, g k ∈ localPermsOff I) → g • x = x

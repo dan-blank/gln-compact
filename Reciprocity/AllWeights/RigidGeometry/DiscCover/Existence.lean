@@ -98,8 +98,6 @@ variable (S : Shift p)
 def emb (n : ℕ) : Tate p →ₐ[ℂ_[p]] TateIntegralClosure₂ p :=
   (S.Ψ ^ n).symm.toAlgHom.comp (IsScalarTower.toAlgHom ℂ_[p] (Tate p) (TateIntegralClosure₂ p))
 
-theorem emb_apply (n : ℕ) (r : Tate p) : emb S n r = (S.Ψ ^ n).symm (algebraMap _ _ r) := rfl
-
 theorem pow_emb (n : ℕ) (r : Tate p) : (S.Ψ ^ n) (emb S n r) = algebraMap _ _ r := (S.Ψ ^ n).apply_symm_apply _
 
 theorem emb_zero (r : Tate p) : emb S 0 r = algebraMap _ _ r := pow_emb S 0 r

@@ -56,36 +56,6 @@ namespace IwahoriModel
 namespace IwahoriLevelModel₂
 open UnitarySimilitudeShimura UnitaryShimuraModels UnitaryShimuraModels.AbS UnitaryShimuraModels.PointsWithModels Crystallinity Crystallinity.ShimuraVarietyDatum
 
-def IgusaReductionCongruence : Prop := AllFam fun c T L w l ψ i hi S hp X H hN M =>
-  ∀ (Z : ITower M) (m : ℕ) (J : Subgroup (UnitarySimilitudeGroupType c.B c.C)) (v : Over c.k w) (q q' : T.Pt) (a : UnitarySimilitudeGroupType c.B c.C),
-    (J : Set (UnitarySimilitudeGroupType c.B c.C)) = PrincipalLevelAt (c.b.K i) ψ m → M.Ig v q q → M.Ig v q' q' → Z.rd J v q = Z.rd J v q' →
-    a ∈ c.b.K i → InP ψ a → M.Ig v (T.act q a) q' → IsOneModOnQuotient ψ m a
-
-theorem igusaReductionAtPrincipalLevel_of_congruence (lw : IgusaReductionCongruence) : IgusaReductionAtPrincipalLevel := by
-  intro c T L w l ψ i hi S hp X H hN M hloc hspl hpj hff Z m J v q q' hJ hq hq' hrd
-  have hT : T.sm (c.b.K i) := UnitaryShimuraModels.PointsWithModels.smK L i
-  have hLv : IsOpenCompactConjugateInto (c.b.K i) J := IwahoriLevelReduction.lv_of_eq_principalLevel hT hJ
-  have hJK : ∀ a ∈ J, a ∈ c.b.K i := fun a ha => by
-    rw [← SetLike.mem_coe, hJ] at ha; exact ha.1
-  have hred := IwahoriLevelReduction.red_eq_of_reduction_eq_at_level hT hLv hJK Z v q q' hrd
-  obtain ⟨a, haK, haP, hIg⟩ := (M.ig_red v q q' hq hq').1 hred
-  exact ⟨a, haK, haP, lw c T L w l ψ i hi S hp X H hN M hloc hspl hpj hff Z m J v q q' a hJ hq hq' hrd haK haP hIg, hIg⟩
-end IwahoriLevelModel₂
-end IwahoriModel
-end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-open IwahoriModel (Rank)
-variable [Rank]
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
-open scoped Classical
-noncomputable section
-namespace IwahoriModel
-namespace IwahoriLevelModel₂
-open UnitarySimilitudeShimura UnitaryShimuraModels UnitaryShimuraModels.AbS UnitaryShimuraModels.PointsWithModels Crystallinity Crystallinity.ShimuraVarietyDatum
-
 def TorSec : Prop := AllFam fun c T L w l ψ i hi S hp X H hN M =>
   ∀ (Z : ITower M) (m : ℕ) (J : Subgroup (UnitarySimilitudeGroupType c.B c.C)) (v : Over c.k w) (q q' : T.Pt),
     (J : Set (UnitarySimilitudeGroupType c.B c.C)) = PrincipalLevelAt (c.b.K i) ψ m → Z.rd J v q = Z.rd J v q' →
@@ -192,11 +162,6 @@ theorem principal_level_is_moduli_level {c : UnitaryAlgebraSetting} {w : Pl c.k}
   exact forall_congr' fun r => forall_congr' fun s => by
     rw [Matrix.smul_apply, smul_eq_mul]; exact (vle_iff hϖ _).symm
 
-theorem small_level_of_eq_principalLevel {c : UnitaryAlgebraSetting} {T : UnitarySimilitudeShimura.Tower c.C c.I} (L : ShimuraTowerIdentification₂ c T) {w : Pl c.k} {l : Loc c.D w} {ψ : Spl c.B c.D.N w}
-    (hloc : c.b.IsLoc l ψ) (i : Lev c.D) (m : ℕ) {J : Subgroup (UnitarySimilitudeGroupType c.B c.C)}
-    (hJ : (J : Set (UnitarySimilitudeGroupType c.B c.C)) = PrincipalLevelAt (c.b.K i) ψ m) : T.sm J := by
-  obtain ⟨i', rfl⟩ := principal_level_is_moduli_level hloc i m hJ
-  exact UnitaryShimuraModels.PointsWithModels.smK L i'
 end FrobeniusCosetAdjustment
 end IwahoriModel
 end

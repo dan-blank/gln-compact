@@ -286,14 +286,6 @@ theorem kerS_eq_Hf {B : Type} [DivisionRing B] [Algebra k B] [StarRing B] [StarM
       split_ifs with h
       · rw [← mul_assoc, inv_mul_cancel₀ hϖ0, one_mul]
       · rw [one_mul, (hy l).1 (Nat.not_lt.1 h)]
-section
-variable {E₀ : Fld} {B : Type} [DivisionRing B] [Algebra k B] [StarRing B] [StarModule k B] [NeZero N]
-  {C : AdConj k} {I : Inf k B N} {T : Tower C I} {K KI : Subgroup (UnitarySimilitudeGroupType B C)} {ψ : Spl B N w}
-  {M : Model T E₀ K ψ} [∀ v : Over k w, EtaleCohomologyTheory.Trait (ClosureValuationRing v.P) Qb] {Z : ITower M} {v : Over k w}
-theorem iwahoriBase_smallLevel_isLevel (hs : IsStandardIwahoriSetup E₀ T K KI ψ) (b : IwahoriBase Z KI v) : IsOpenCompactConjugateInto K b.K' := by
-  have hKI : KI ≤ K := fun a ha => ((hs.2.2.1 a).1 ha).1
-  exact ⟨(T.small_isOpen_isCompact _ b.smK').1, (T.small_isOpen_isCompact _ b.smK').2, 1, fun a ha => by simpa using hKI (b.le ha)⟩
-end
 end IwahoriModel.IntegralBaseValuation
 end
 end

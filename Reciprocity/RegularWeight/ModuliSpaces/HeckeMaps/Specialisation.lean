@@ -726,47 +726,7 @@ theorem quasiProjective_structureMap {i : Lev D} {R : Type} [CommRing R] {s₀ :
   obtain ⟨m, M, h, j, hh, hj, hq, e⟩ := S.qp
   have := S.cl
   exact ⟨m, M, S.c ≫ h, j, inferInstance, hj, hq, by rw [Category.assoc, e]⟩
-theorem fin_f {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) :
-    LocallyOfFiniteType S.f ∧ QuasiCompact S.f ∧ IsSeparated S.f :=
-  ⟨(HeckeMaps.locallyOfFiniteType_and_isSeparated_of_qProj (quasiProjective_structureMap S)).1, ShimuraModelExistence.of_qproj _ (quasiProjective_structureMap S), (HeckeMaps.locallyOfFiniteType_and_isSeparated_of_qProj (quasiProjective_structureMap S)).2⟩
 end ModelQuasiProjectiveFiniteType
-
-theorem heckeMapExtends_of (cp : FlatCorrValuativeProper) (hc : HeckeGraphClosureMono) : HeckeMapExtends := by
-  intro k _ _ D i i' δ R _ _ _ K _ _ _ s₀ S S' SK S'K jM j jM' j' aK hd _ _ _
-  obtain ⟨-, -, -, -, -, -, ⟨hpb, -, -⟩, ⟨hpb', -, -⟩, ⟨ha1, -⟩, -⟩ := id hd
-  obtain ⟨hl, hq, hs⟩ := ModelQuasiProjectiveFiniteType.fin_f S
-  obtain ⟨hl', hq', hs'⟩ := ModelQuasiProjectiveFiniteType.fin_f S'
-  obtain ⟨-, -, hsK'⟩ := ModelQuasiProjectiveFiniteType.fin_f SK
-  have h₁ : j' ≫ S'.f = (aK ≫ j) ≫ S.f := by
-    rw [hpb'.w, Category.assoc aK j S.f, hpb.w, ← Category.assoc aK, ha1]
-  have h₂ : pullback.lift j' (aK ≫ j) h₁ ≫ pullback.fst S'.f S.f ≫ S'.f = S'K.f ≫ spm (algebraMap R K) := by
-    rw [pullback.lift_fst_assoc, hpb'.w]
-  have hg := graphClosed_holds R K S'.X S.X S'K.X SK.X S'.f S.f S'K.f SK.f j' j aK hpb' hpb hsK' ha1 h₁ h₂
-  obtain ⟨Z, c, jZ, hcl, hjc, hZpb, hfl⟩ := (clos_holds R K).1 (pullback S'.f S.f) S'K.X
-    (pullback.fst S'.f S.f ≫ S'.f) S'K.f (pullback.lift j' (aK ≫ j) h₁) h₂ hg
-  have e1 : jZ ≫ c ≫ pullback.fst S'.f S.f = j' := by rw [← Category.assoc, hjc, pullback.lift_fst]
-  have e2 : jZ ≫ c ≫ pullback.snd S'.f S.f = aK ≫ j := by rw [← Category.assoc, hjc, pullback.lift_snd]
-  obtain ⟨hmo, hdvr⟩ := hc k D i i' δ R K s₀ S S' SK S'K jM j jM' j' aK Z c jZ hd hcl e1 e2 hZpb hfl
-  have hw : (c ≫ pullback.snd S'.f S.f) ≫ S.f = (c ≫ pullback.fst S'.f S.f) ≫ S'.f := by
-    simp only [Category.assoc, pullback.condition]
-  have hsym : pullback.lift _ _ hw = c ≫ (pullbackSymmetry S'.f S.f).hom := by
-    apply pullback.hom_ext <;> simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd,
-      pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd]
-  have hpr : IsProper (c ≫ pullback.fst S'.f S.f) := cp R S'.X S.X Z S'.f S.f _ _ hw (ModelQuasiProjectiveFiniteType.quasiProjective_structureMap S) hl
-    (by rw [hsym]; infer_instance) (by simpa only [Category.assoc] using hfl)
-    (fun T L _ _ _ _ _ _ _ x z s hx hs hz => by
-      simpa only [Category.assoc] using hdvr T L x z s hx hs (by simpa only [Category.assoc] using hz))
-  have hI : IsIso (c ≫ pullback.fst S'.f S.f) :=
-    properMonoIso_holds R K S'.X S'K.X Z S'.f S'K.f j' _ jZ hpb' S'.flat hpr hmo e1
-  have e3 : j' ≫ inv (c ≫ pullback.fst S'.f S.f) = jZ := by
-    rw [← e1, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
-  refine ⟨inv (c ≫ pullback.fst S'.f S.f) ≫ c ≫ pullback.snd S'.f S.f, ?_, ?_⟩
-  · simp only [Category.assoc, ← pullback.condition]
-    rw [← Category.assoc c, IsIso.inv_hom_id_assoc]
-  · rw [← Category.assoc, e3, e2]
-
-theorem heckeMapExtends_of_graphClosure (hc : HeckeGraphClosureMono) (hC : UniformisedCompactification.Cmp) : HeckeMapExtends :=
-  heckeMapExtends_of (flatCorrValuativeProper_of_compactification MiddleDegreeVanishing.HeckeCorrespondence.propCrit hC) hc
 
 end IwahoriModel.SG
 end

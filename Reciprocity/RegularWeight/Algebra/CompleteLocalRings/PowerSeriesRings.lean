@@ -36,10 +36,6 @@ def PowerSeriesMapExistsUnique : Prop := ∀ {l : ℕ} [Fact l.Prime] {E : Cf l}
   ∀ B : CompleteNoetherianLocalAlgebra E, (∀ x : Fin q → maximalIdeal B.R, ∃ φ : PS E q →ₐ[OE E] B.R, ∀ i, φ (X i) = x i) ∧
     ∀ f f' : PS E q →ₐ[OE E] B.R, (∀ i, f (X i) = f' (X i)) → f = f'
 
-def PowerSeriesCohenMacaulay : Prop := ∀ {l : ℕ} [Fact l.Prime] {E : Cf l} (q : ℕ), FiniteDimensional ℚ_[l] E →
-  ∀ 𝔭 : Ideal (PS E q), 𝔭.IsPrime → ∃ s : List (PS E q), (∀ x ∈ s, x ∈ 𝔭) ∧
-    (s.length : ℕ∞) = 𝔭.height ∧ RingTheory.Sequence.IsWeaklyRegular (PS E q) s
-
 def VariablesIdealWeaklyRegular : Prop := ∀ {l : ℕ} [Fact l.Prime] {E : Cf l} (q : ℕ),
   ∃ s : List (PS E q), Ideal.ofList s = Ideal.span (Set.range (X : Fin q → PS E q)) ∧
     RingTheory.Sequence.IsWeaklyRegular (PS E q) s

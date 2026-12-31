@@ -74,8 +74,6 @@ theorem conj_mem_proPRadical₃ {m g : GLv ι v} (hm : m ∈ AutomorphicTensorPr
   refine ⟨mul_mem (mul_mem hm.1 hg.1) (inv_mem hm.1), fun a b e => ?_⟩
   have := ((PS.sm hg).lmul hm |>.rmul (inv_mem hm)).2 a b e
   rwa [Matrix.mul_sub, Matrix.sub_mul, mul_one, Units.mul_inv, ← Units.val_mul, ← Units.val_mul] at this
-theorem inv_mul_mul_mem_proPRadical {m g : GLv ι v} (hm : m ∈ AutomorphicTensorProduct.ParahoricSubgroups.ParahoricSubgroup₂ v μ) (hg : g ∈ PP v μ) : m⁻¹ * g * m ∈ PP v μ := by
-  simpa using conj_mem_proPRadical₃ (inv_mem hm) hg
 end FramedDeformation.ParahoricProPRadical
 end
 end

@@ -26,7 +26,6 @@ def archEmbeddingAddHom : (UnitaryLift.EvenUnitaryIndex Rank.r → F) →+ (Infi
   toFun := archimedeanEmbeddingVector
   map_zero' := by funext w i; simp [archimedeanEmbeddingVector]
   map_add' a b := by funext w i; simp [archimedeanEmbeddingVector]
-theorem archEmbeddingAddHom_apply (y : UnitaryLift.EvenUnitaryIndex Rank.r → F) : archEmbeddingAddHom y = archimedeanEmbeddingVector y := rfl
 structure Torus (c : UnitaryPELSetting F) (Z : UnitaryCusps.InfiniteFrame F) (x : GUa F) where
   jR : (InfinitePlace F → UnitaryLift.EvenUnitaryIndex Rank.r → ℂ) ≃ₗ[ℝ] (Fin c.D.g → ℂ)
   hJ : ∀ v, jR (fun w => FrameComplexStructure₂ Z w *ᵥ v w) = -(I • jR v)

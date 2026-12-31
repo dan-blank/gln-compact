@@ -178,18 +178,6 @@ protected theorem le (h : A.StepLim x x') (k : A.StepLim y y') (le : ∀ᶠ i in
 theorem isBounded (h : A.StepLim x x') (bd : ∀ᶠ i in c.filter, (x i).IsBounded R) : x'.IsBounded R :=
   ⟨(StepLim.const _).le h (bd.mono fun _ h => h.1), h.le (.const _) (bd.mono fun _ h => h.2)⟩
 
-theorem subLim_of_tendsto_val (h : A.StepLim x x')
-    (lim : Tendsto (fun i => val ((x i).step a)) c.filter (𝓝 (val (x'.step a)))) :
-    A.SubLim (fun i => (x i).step a) (x'.step a) := .of_approx fun ε pos => by
-  obtain ⟨p, hp, near⟩ :=
-    mem_nhdsLT_iff_exists_Ioo_subset.1 (Metric.tendsto_nhds.1 (x'.tendsto_step_nhdsLT a) ε pos)
-  obtain ⟨t, mem, k⟩ := h.exists_step (show p < a from hp)
-  have near : dist (x'.step a) (x'.step t) < ε := by rw [dist_comm]; exact near mem
-  refine ⟨_, _, k, near.le, ?_⟩
-  rw [dist_of_le (x'.antitone_step mem.2.le)] at near
-  filter_upwards [(k.tendsto_val.sub lim).eventually_le_const near] with i le
-  rwa [dist_of_le ((x i).antitone_step mem.2.le)]
-
 theorem val_step_eq (h : A.StepLim x x') {F : ℝ → ℝ}
     (lim : ∀ᵐ t, Tendsto (fun i => val ((x i).step t)) c.filter (𝓝 (F t)))
     (cont : ContinuousWithinAt F (Iio a) a) : val (x'.step a) = F a := by

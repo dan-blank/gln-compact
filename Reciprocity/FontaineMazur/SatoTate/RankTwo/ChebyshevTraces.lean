@@ -57,10 +57,6 @@ structure HasTraces : Prop where
   eq : ∀ᶠ 𝔭 in cofinite, ι (μ (frob Ω 𝔭)).trace = t 𝔭 * scale w 𝔭 ∧ ι (μ (frob Ω 𝔭)).det = scale w 𝔭 ^ 2
   rational : ∃ E : IntermediateField ℚ ℂ, FiniteDimensional ℚ E ∧ ∀ᶠ 𝔭 in cofinite, t 𝔭 * scale w 𝔭 ∈ E
 
-theorem HasTraces.congr (h : HasTraces w ι μ t) (trace : ∀ g, (μ' g).trace = (μ g).trace) (det : ∀ g, (μ' g).det = (μ g).det) :
-    HasTraces w ι μ' t :=
-  ⟨by simpa only [trace] using h.arithmetic, by simpa only [trace, det] using h.eq, h.rational⟩
-
 theorem _root_.FontaineMazurTheory.SatoTate.HasNormalisedTraces.exists_hasTraces {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin 2) (PadicAlgCl ℓ)}
     (h : HasNormalisedTraces w ρ t) : ∃ ι, HasTraces w ι ((Units.coeHom _).comp ρ) t := by
   obtain ⟨E, _, _, j, e, S, P, hρ, polynomials, integral, pure, eq⟩ := h
@@ -130,14 +126,6 @@ theorem IsRecurrent.isArithmetic (hs : IsRecurrent μ s) (h : HasTraces w ι μ 
     convert (isTrace_det μ).mul (hs.isTrace n) using 1
     ext g
     simp [hs.add_two, mul_comm]
-
-theorem IsRecurrent.isArithmetic_zero (hs : IsRecurrent μ s) (h : HasTraces w ι μ t) :
-    IsArithmeticTrace (2 * w) fun g => (μ g).det * s 0 g := by
-  rw [two_mul]
-  refine (h.arithmetic.mul h.arithmetic).of_isSummand ⟨(isTrace_det μ).mul (hs.isTrace 0), ?_⟩
-  convert hs.isTrace 2 using 1
-  ext g
-  simp [hs.add_two, hs.one]
 
 namespace HasTraces
 

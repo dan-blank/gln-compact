@@ -74,16 +74,6 @@ theorem intMon' {S T σ : Type} [CommRing S] [CommRing T] (ιS : S →+* T) (var
     exact hP
   exact (hmem _).1 h2 i v
 
-theorem genMonA {O S A T σ : Type} [CommRing O] [CommRing S] [CommRing A] [CommRing T] [Algebra O S] [Algebra O A]
-    (sA : S →ₐ[O] A) (alg : A →+* T) (vars : σ → T) {K : ℕ → Type} [∀ i, AddCommGroup (K i)] [∀ i, Module T (K i)]
-    (h : ∃ s : Finset (MvPolynomial σ S), ∀ g, ∃ c : MvPolynomial σ S → S,
-      ∀ i (v : K i), MvPolynomial.eval₂Hom (alg.comp (sA : S →+* A)) vars (g - ∑ x ∈ s, MvPolynomial.C (c x) * x) • v = 0)
-    (u : σ) : ∃ P : Polynomial A, P.Monic ∧ ∀ i (v : K i), P.eval₂ alg (vars u) • v = 0 := by
-  obtain ⟨P, hPm, hPk⟩ := intMon' (alg.comp (sA : S →+* A)) vars h u
-  refine ⟨P.map (sA : S →+* A), hPm.map _, fun i v => ?_⟩
-  rw [Polynomial.eval₂_map]
-  exact hPk i v
-
 theorem genNorm {l : ℕ} [Fact l.Prime] {E : Cf l} {O S A Z T σ : Type} [CommRing O] [CommRing S] [CommRing A]
     [CommRing Z] [CommRing T] [Algebra O S] [Algebra O A] [Algebra O Z] [Algebra O (OE E)]
     (sA : S →ₐ[O] A) (sZ : S →ₐ[O] Z) (ξs : Z →ₐ[O] OE E) (alg : A →+* T) (vars : σ → T) {K : ℕ → Type}
@@ -108,15 +98,6 @@ theorem finiteAway_of_comp {S A T : Type} [CommRing S] [CommRing A] [CommRing T]
     obtain ⟨N, c, hc⟩ := hs y
     exact ⟨N, fun y' => sA (c y'), hc⟩⟩
 
-theorem apply_powerSeries_C_eq {l : ℕ} [Fact l.Prime] {E : Cf l} {hA : ℕ} {S Z T : Type} [CommRing S] [CommRing Z] [CommRing T]
-    [Algebra (OE E) S] [Algebra (OE E) Z] (sA : S →ₐ[OE E] PS E hA) (sZ : S →ₐ[OE E] Z) (ξs : Z →ₐ[OE E] OE E)
-    (alg : PS E hA →+* T) (z : T →+* Ql l) (hξ : ∀ s, z (alg (sA s)) = ((ξs (sZ s) : OE E) : Ql l)) (o : OE E) :
-    z (alg (MvPowerSeries.C o)) = (o : Ql l) := by
-  have h1 := hξ (algebraMap (OE E) S o)
-  rw [AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply] at h1
-  rw [← h1]
-  rfl
-
 theorem apply_algebraMap_eq_coe {l : ℕ} [Fact l.Prime] {E : Cf l} {S Z A T : Type} [CommRing S] [CommRing Z] [CommRing A] [CommRing T]
     [Algebra (OE E) S] [Algebra (OE E) Z] [Algebra (OE E) A] (sA : S →ₐ[OE E] A) (sZ : S →ₐ[OE E] Z)
     (ξs : Z →ₐ[OE E] OE E) (alg : A →+* T) (z : T →+* Ql l) (hξ : ∀ s, z (alg (sA s)) = ((ξs (sZ s) : OE E) : Ql l))
@@ -124,62 +105,6 @@ theorem apply_algebraMap_eq_coe {l : ℕ} [Fact l.Prime] {E : Cf l} {S Z A T : T
   have h1 := hξ (algebraMap (OE E) S o)
   rw [AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply] at h1
   exact h1
-
-theorem psRes {l : ℕ} [Fact l.Prime] {E : Cf l} (hA : ℕ) (inst : IsLocalRing (PS E hA))
-    (hfd : FiniteDimensional ℚ_[l] E) : Finite (PS E hA ⧸ @IsLocalRing.maximalIdeal (PS E hA) _ inst) := by
-  have h := PolarisedDeformation.ca2.fin_pow hfd (LocalLiftingRing.A.mvPowerSeriesCompleteLocal hfd (Fin hA)) 1
-  rw [pow_one] at h
-  exact h
-
-section
-variable {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : GlobalLiftingData l E m} {U : Ultrafilter ℕ} {A Δ Tp : Type}
-  [CommRing A] [Algebra (OE E) A] [Monoid Δ] [One Tp]
-
-theorem intMon (F : FixedWeightSetting E m q k D U A Δ Tp) (Dn : ℕ → Set G)
-    (h : ∃ s : Finset (MvPolynomial (HeckePolynomialVariable Dn m Tp) F.S.R), ∀ g, ∃ c : MvPolynomial (HeckePolynomialVariable Dn m Tp) F.S.R → F.S.R,
-      ∀ i (v : F.𝒜.𝒦.K i F.V), F.α Dn (g - ∑ x ∈ s, MvPolynomial.C (c x) * x) • v = 0) (t : Tp) :
-    ∃ P : Polynomial F.S.R, P.Monic ∧
-      ∀ i (v : F.𝒜.𝒦.K i F.V), P.eval₂ F.ιS (F.𝒜.𝔇.utT l t) • v = 0 := by
-  obtain ⟨s, hs⟩ := h
-  let 𝔞 : Ideal (F.𝒜.𝔇.Tr l) := ⨅ i, Module.annihilator (F.𝒜.𝔇.Tr l) (F.𝒜.𝒦.K i F.V)
-  have hmem : ∀ f, f ∈ 𝔞 ↔ ∀ i (v : F.𝒜.𝒦.K i F.V), f • v = 0 := by
-    intro f
-    simp only [𝔞, Submodule.mem_iInf, Module.mem_annihilator]
-  letI : CommRing (F.𝒜.𝔇.Tr l ⧸ 𝔞) := Ideal.Quotient.commRing 𝔞
-  letI : Algebra F.S.R (F.𝒜.𝔇.Tr l ⧸ 𝔞) := ((Ideal.Quotient.mk 𝔞).comp F.ιS).toAlgebra
-  let φ : MvPolynomial (HeckePolynomialVariable Dn m Tp) F.S.R →ₐ[F.S.R] F.𝒜.𝔇.Tr l ⧸ 𝔞 :=
-    { (Ideal.Quotient.mk 𝔞).comp (F.α Dn) with
-      commutes' := fun r => by
-        simp [FixedWeightSetting.α, FixedWeightSetting.ιS, RingHom.algebraMap_toAlgebra] }
-  have hφ : ∀ g, φ g = Ideal.Quotient.mk 𝔞 (F.α Dn g) := fun g => rfl
-  have hspan : Subalgebra.toSubmodule φ.range = Submodule.span F.S.R (φ '' (s : Set _)) := by
-    refine le_antisymm ?_ (Submodule.span_le.2 ?_)
-    · rintro _ ⟨g, rfl⟩
-      obtain ⟨c, hc⟩ := hs g
-      have e : φ g = ∑ x ∈ s, c x • φ x := by
-        have h1 : F.α Dn (g - ∑ x ∈ s, MvPolynomial.C (c x) * x) ∈ 𝔞 := (hmem _).2 hc
-        rw [← Ideal.Quotient.eq_zero_iff_mem, ← hφ, map_sub, sub_eq_zero] at h1
-        rw [h1, map_sum]
-        refine Finset.sum_congr rfl fun x _ => ?_
-        rw [map_mul, ← MvPolynomial.algebraMap_eq, AlgHom.commutes, Algebra.smul_def]
-      show φ g ∈ _
-      rw [e]
-      exact Submodule.sum_mem _ fun x hx => Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, hx, rfl⟩)
-    · rintro _ ⟨x, -, rfl⟩
-      exact ⟨x, rfl⟩
-  have hfg : (Subalgebra.toSubmodule φ.range).FG := by
-    rw [hspan]
-    exact Submodule.fg_span ((Finset.finite_toSet s).image _)
-  have hint : IsIntegral F.S.R (Ideal.Quotient.mk 𝔞 (F.𝒜.𝔇.utT l t)) :=
-    IsIntegral.of_mem_of_fg φ.range hfg _ ⟨MvPolynomial.X (Sum.inr t), show φ _ = _ by
-      rw [hφ]; simp [FixedWeightSetting.α]⟩
-  obtain ⟨P, hPm, hP⟩ := hint
-  refine ⟨P, hPm, fun i v => ?_⟩
-  have h2 : P.eval₂ F.ιS (F.𝒜.𝔇.utT l t) ∈ 𝔞 := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, Polynomial.hom_eval₂]
-    exact hP
-  exact (hmem _).1 h2 i v
-end
 
 end ChangeOfWeight.SupportIntegralKilling
 end

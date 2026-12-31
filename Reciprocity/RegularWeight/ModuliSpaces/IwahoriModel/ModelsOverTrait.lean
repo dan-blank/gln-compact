@@ -413,8 +413,6 @@ def mpZ (hs : IsStandardIwahoriSetup E₀ T K KI ψ) (Z : ITower M) (g : Unitary
 def frZ (D : TorsionValuationDeterminantData M) (hs : IsStandardIwahoriSetup E₀ T K KI ψ) (Z : ITower M) (δ : UnitarySimilitudeGroupType B C) (hK : ∀ a ∈ KI, δ⁻¹ * a * δ ∈ K)
     (a a' : D.A) : (Z.Z KI).Opens :=
   mpZ hs Z 1 (conj_one_mem_of_mem_iwahori hs) ⁻¹ᵁ D.U a ⊓ mpZ hs Z δ hK ⁻¹ᵁ D.U a'
-theorem frameOpen_eq_preimage (D : TorsionValuationDeterminantData M) (hs : IsStandardIwahoriSetup E₀ T K KI ψ) (b : IwahoriBase Z KI v) (δ : UnitarySimilitudeGroupType B C)
-    (hK : ∀ a ∈ KI, δ⁻¹ * a * δ ∈ K) (a a' : D.A) : frW D hs b δ hK a a' = b.e ⁻¹ᵁ frZ D hs Z δ hK a a' := rfl
 theorem toValuationRing_injective (v : Over k w) : Function.Injective v.toO := by
   have hf : Function.Injective (algebraMap (𝓞 k) Zb) := FaithfulSMul.algebraMap_injective (𝓞 k) Zb
   rw [injective_iff_map_eq_zero]

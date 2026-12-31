@@ -36,9 +36,6 @@ def sqSub : letI := trivSqZeroExtCommRing Λ D; Subring (TrivSqZeroExt Λ D) :=
       rintro a ⟨p, hp⟩
       exact ⟨-p, by rw [map_neg, hp]; rfl⟩ }
 
-theorem mem_sqS (t : TrivSqZeroExt Λ D) : (letI := trivSqZeroExtCommRing Λ D; t ∈ sqSub x D) ↔ t.fst ∈ Set.range x :=
-  Iff.rfl
-
 end
 
 section

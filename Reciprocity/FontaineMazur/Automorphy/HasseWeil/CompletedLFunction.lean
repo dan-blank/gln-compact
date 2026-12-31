@@ -33,9 +33,6 @@ theorem invGamma_cons (a : ℂ) (μ : Multiset ℂ) (s : ℂ) : invGamma (a ::�
   | empty => exact differentiable_const 1
   | cons a μ ih => exact funext (invGamma_cons a μ) ▸ (differentiable_Gammaℝ_inv.comp (differentiable_id.add_const a)).mul ih
 
-theorem invGamma_eq_zero : invGamma μ s = 0 ↔ ∃ a ∈ μ, ∃ k : ℕ, s + a = -(2 * k) := by
-  simp only [invGamma, Multiset.prod_eq_zero_iff, Multiset.mem_map, inv_eq_zero, Gammaℝ_eq_zero_iff]
-
 theorem invGamma_ne_zero (h : ∀ a ∈ μ, 0 ≤ a.re) (hs : 0 < s.re) : invGamma μ s ≠ 0 :=
   Multiset.prod_ne_zero fun mem =>
     let ⟨a, ha, e⟩ := Multiset.mem_map.1 mem
@@ -104,17 +101,6 @@ theorem IsHalf.exists_isCompleted (h : IsHalf L m Λ) (pos : 0 < N) (shifts : �
     · have : 1 - s.re = 1 / 2 := zeros (s := 1 - conj s) (by simpa) (by simpa [e₂ s k, mirror, left_ne_zero_of_mul_eq_one unit] using zero)
       linarith
 
-theorem order_unique {g : ℂ → ℂ} (cf : ContinuousAt f 1) (cg : ContinuousAt g 1) (f0 : f 1 ≠ 0) (g0 : g 1 ≠ 0)
-    (eq : ∀ s, 1 < s.re → (s - 1) ^ m * f s = (s - 1) ^ m' * g s) : m = m' := by
-  wlog le : m ≤ m' generalizing f g m m'
-  · exact (this cg cf g0 f0 (fun s hs => (eq s hs).symm) (by omega)).symm
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le le
-  have : f 1 = (1 - 1) ^ k * g 1 := tendsto_nhds_unique_of_frequently_eq cf (((continuousAt_id.sub continuousAt_const).pow k).mul cg) <|
-    (mem_closure_iff_frequently.1 (show (1 : ℂ) ∈ closure {s | 1 < s.re} by simp)).mono fun s (hs : 1 < s.re) =>
-      mul_left_cancel₀ (pow_ne_zero m (sub_ne_zero.2 (ne_of_apply_ne re (y := 1) hs.ne'))) (by rw [eq s hs, pow_add, mul_assoc]; rfl)
-  by_contra ne
-  exact f0 (by rw [this, sub_self, zero_pow (by omega), zero_mul])
-
 namespace IsCompleted
 
 theorem congr (h : IsCompleted L N μ m ξ) (eq : ∀ s, 1 < s.re → L s = L' s) : IsCompleted L' N μ m ξ :=
@@ -131,22 +117,6 @@ theorem mul (h : IsCompleted L N μ m ξ) (h' : IsCompleted L' N' μ' m' ξ') : 
       Multiset.prod_add]
     ring
   · simp only [Pi.mul_apply, fe s, fe' s, map_mul]; ring
-
-theorem prod {ι : Type*} (S : Finset ι) {L ξ : ι → ℂ → ℂ} {N : ι → ℝ} {μ : ι → Multiset ℂ} {m : ι → ℕ}
-    (h : ∀ i, IsCompleted (L i) (N i) (μ i) (m i) (ξ i)) :
-    IsCompleted (∏ i ∈ S, L i) (∏ i ∈ S, N i) (∑ i ∈ S, μ i) (∑ i ∈ S, m i) (∏ i ∈ S, ξ i) := by
-  induction S using Finset.cons_induction with
-  | empty => exact one
-  | cons i S _ ih => simpa only [Finset.prod_cons, Finset.sum_cons] using (h i).mul ih
-
-theorem order_eq (h : IsCompleted (fun s => f s * L s) N μ m ξ) (half : IsHalf L m' Λ) (cf : ContinuousAt f 1) (f0 : f 1 ≠ 0) : m = m' := by
-  have N0 := ofReal_ne_zero.2 h.pos.ne'
-  have ne := invGamma_ne_zero (s := 1) h.shifts one_pos
-  refine order_unique (f := fun s => s ^ m * (N : ℂ) ^ (s / 2) * (invGamma μ s)⁻¹ * f s * Λ s)
-    (((((continuousAt_id.pow m).mul ((continuousAt_id.div_const 2).const_cpow (.inl N0))).mul
-      ((differentiable_invGamma μ 1).continuousAt.inv₀ ne)).mul cf).mul (half.differentiableAt (s := 1) one_pos).continuousAt)
-    (h.entire 1).continuousAt (mul_ne_zero (by simp [N0, ne, f0]) (mt (half.zeros 1 one_pos) (by simp))) (mt (h.zeros 1) (by simp)) fun s hs => ?_
-  rw [h.eq s hs, half.eq s hs, gammaFactor_eq, mul_pow]; ring
 
 end IsCompleted
 

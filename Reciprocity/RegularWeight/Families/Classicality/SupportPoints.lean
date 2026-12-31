@@ -125,7 +125,6 @@ open DegreewiseTowerProperties
 section isog
 variable {S : Type} [CommRing S] (b : S) {M M' M'' : Type} [AddCommGroup M] [Module S M] [AddCommGroup M'] [Module S M']
   [AddCommGroup M''] [Module S M'']
-theorem isog_refl : Isog b M M := ⟨0, LinearMap.id, LinearMap.id, fun x => by simp, fun x => by simp⟩
 variable {b}
 theorem isog_symm (h : Isog b M M') : Isog b M' M := by
   obtain ⟨e, φ, ψ, h1, h2⟩ := h
@@ -300,33 +299,6 @@ theorem isogOf (g : M →ₗ[T] N) (a c : ℕ) (ha : ∀ x, g x = 0 → b ^ a �
   · show g (b ^ a • (hc y).choose) = _
     rw [map_smul, (hc y).choose_spec, smul_smul, pow_add]
 
-theorem isogSymm (h : Isog b M N) : Isog b N M := by
-  obtain ⟨e, φ, ψ, h1, h2⟩ := h
-  exact ⟨e, ψ, φ, h2, h1⟩
-
-theorem isogRefl : Isog b M M := ⟨0, LinearMap.id, LinearMap.id, fun x => by simp, fun y => by simp⟩
-
-theorem isogTrans (h : Isog b M N) (h' : Isog b N P) : Isog b M P := by
-  obtain ⟨e, φ, ψ, h1, h2⟩ := h
-  obtain ⟨e', φ', ψ', h1', h2'⟩ := h'
-  refine ⟨e + e', φ' ∘ₗ φ, ψ ∘ₗ ψ', fun x => ?_, fun y => ?_⟩
-  · simp only [LinearMap.comp_apply, h1', map_smul, h1, smul_smul, pow_add, mul_comm]
-  · simp only [LinearMap.comp_apply, h2, map_smul, h2', smul_smul, pow_add]
-
-theorem isogMul (h : Isog b M N) (b' : T) : Isog (b * b') M N := by
-  obtain ⟨e, φ, ψ, h1, h2⟩ := h
-  refine ⟨e, φ, b' ^ e • ψ, fun x => ?_, fun y => ?_⟩
-  · simp only [LinearMap.smul_apply, h1, smul_smul, mul_pow, mul_comm]
-  · simp only [LinearMap.smul_apply, map_smul, h2, smul_smul, mul_pow, mul_comm]
-
-theorem isogOfLin (e : M ≃ₗ[T] N) : Isog b M N :=
-  ⟨0, e.toLinearMap, e.symm.toLinearMap, fun x => by simp, fun y => by simp⟩
-
-theorem pow_smul_eq_zero_of_isogenous (h : Isog b M N) (e : ℕ) (hN : ∀ y : N, b ^ e • y = 0) : ∃ e' : ℕ, ∀ x : M, b ^ e' • x = 0 := by
-  obtain ⟨k, φ, ψ, h1, -⟩ := h
-  refine ⟨k + e, fun x => ?_⟩
-  rw [pow_add, mul_comm, ← smul_smul, ← h1, ← map_smul, hN, map_zero]
-
 theorem pow_smul_ker_eq_zero_of_exact (u : P →ₗ[T] M) (v : M →ₗ[T] N) (h : LinearMap.range u = LinearMap.ker v) (a : ℕ)
     (hP : ∀ z : P, b ^ a • z = 0) : ∀ x, v x = 0 → b ^ a • x = 0 := fun x hx => by
   have : x ∈ LinearMap.ker v := hx
@@ -344,9 +316,6 @@ theorem pow_add_smul_eq_zero_of_exact (v : M →ₗ[T] N) (w : N →ₗ[T] P) (h
     (hM : ∀ z : M, b ^ a • z = 0) (hP : ∀ z : P, b ^ c • z = 0) : ∀ y : N, b ^ (a + c) • y = 0 := fun y => by
   obtain ⟨x, hx⟩ := exists_eq_pow_smul_of_exact b v w h c hP y
   rw [pow_add, ← smul_smul, ← hx, ← map_smul, hM, map_zero]
-
-theorem pow_smul_eq_zero_of_injective (v : M →ₗ[T] N) (hv : Function.Injective v) (c : ℕ) (hN : ∀ z : N, b ^ c • z = 0) :
-    ∀ x : M, b ^ c • x = 0 := fun x => hv (by rw [map_smul, hN, map_zero])
 
 theorem injKer (v : M →ₗ[T] N) (hv : Function.Injective v) : ∀ x, v x = 0 → b ^ 0 • x = 0 := fun x hx => by
   rw [pow_zero, one_smul]; exact hv (by rw [hx, map_zero])
@@ -480,7 +449,6 @@ def cellRestriction : IndS P F (M.q i) →ₗ[R] IndS (Q c) F ((resP (φ c) M).q
     rw [e]; exact f.2 _ (phi_K hc c _ hk) _⟩
   map_add' f f' := rfl
   map_smul' a f := rfl
-theorem cellRestriction_val (f : IndS P F (M.q i)) (x : 𝔓) : (cellRestriction hc F M i c f).1 x = f.1 (j x * w c) := rfl
 end
 section
 variable {A R Γ 𝒢 σ 𝔓 : Type} [CommRing A] [CommRing R] [Group Γ] [Group 𝒢] [Group 𝔓] {P : HeckeMonoidDatum Γ 𝒢 σ} {j : 𝔓 →* 𝒢}

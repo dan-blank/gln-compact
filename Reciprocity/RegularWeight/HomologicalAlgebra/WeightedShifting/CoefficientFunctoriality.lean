@@ -39,8 +39,6 @@ def postcompFn (ψ : N₁ →ₗ[S] N₂) (f : Fn a N₁) : Fn a N₂ :=
     show ψ (f.val (g * k)) = ψ (f.val g)
     exact congrArg ψ ((mem_triv.1 f.2) k hk g)⟩
 
-theorem postcompFn_val (ψ : N₁ →ₗ[S] N₂) (f : Fn a N₁) (g : 𝒢) : (postcompFn a ψ f).val g = ψ (f.val g) := rfl
-
 def mapL (ψ : N₁ →ₗ[S] N₂) : Fn a N₁ →ₗ[T] Fn a N₂ where
   toFun := postcompFn a ψ
   map_add' f f' := ArithmeticGroupCohomology.Fn.ext fun g => map_add ψ (f.val g) (f'.val g)
@@ -53,9 +51,6 @@ def coefficientMapHom {ρ₁ : Representation S Γ N₁} {ρ₂ : Representation
   Rep.ofHom (show (coefficientRepresentation a ρ₁ ι).IntertwiningMap (coefficientRepresentation a ρ₂ ι) from
     ⟨mapL a ψ, fun γ => LinearMap.ext fun _ => ArithmeticGroupCohomology.Fn.ext fun _ => hψ γ _⟩)
 
-theorem coefficientMapHom_val {ρ₁ : Representation S Γ N₁} {ρ₂ : Representation S Γ N₂} (ψ : N₁ →ₗ[S] N₂)
-    (hψ : ∀ γ x, ψ (ρ₁ γ x) = ρ₂ γ (ψ x)) (f : Fn a N₁) (g : 𝒢) :
-    Fn.val (a := a) (N := N₂) ((coefficientMapHom a ι ψ hψ).hom f) g = ψ (f.val g) := rfl
 end gen
 end CoefficientModuleMaps
 end WeightedShifting
@@ -104,10 +99,6 @@ def coefficientPullbackHom (ρ : Representation S Γ N) (ιP : Γ →* 𝒢) (ι
     ⟨pullbackFnLinear pr aP aM hI, fun γ => LinearMap.ext fun f => ArithmeticGroupCohomology.Fn.ext fun g => by
       show ρ γ (f.val ((ιM γ)⁻¹ * pr g)) = ρ γ (f.val (pr ((ιP γ)⁻¹ * g)))
       rw [map_mul, map_inv, hc]⟩)
-
-theorem coefficientPullbackHom_val (ρ : Representation S Γ N) (ιP : Γ →* 𝒢) (ιM : Γ →* 𝔐) (hc : ∀ γ, pr (ιP γ) = ιM γ)
-    (hI : ∀ t, aM.op t - MonoidAlgebra.mapDomain pr (aP.op t) ∈ (Level.triv S (K.map pr)).ideal)
-    (f : Fn aM N) (g : 𝒢) : Fn.val (a := aP) (N := N) ((coefficientPullbackHom pr aP aM ρ ιP ιM hc hI).hom f) g = f.val (pr g) := rfl
 
 theorem coefficientPullbackHom_naturality {N₂ : Type} [AddCommGroup N₂] [Module S N₂] (ρ : Representation S Γ N)
     (ρ₂ : Representation S Γ N₂) (ψ : N →ₗ[S] N₂) (hψ : ∀ γ x, ψ (ρ γ x) = ρ₂ γ (ψ x)) (ιP : Γ →* 𝒢)
@@ -165,9 +156,6 @@ def coefficientModuleIso (e : N₁ ≃ₗ[S] N₂) (he : ∀ γ x, e (ρ₁ γ x
     ArithmeticGroupCohomology.Fn.ext (a := a) (N := N₁) fun g => e.symm_apply_apply (f.val g)))
   inv_hom_id := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun f =>
     ArithmeticGroupCohomology.Fn.ext (a := a) (N := N₂) fun g => e.apply_symm_apply (f.val g)))
-
-theorem coefficientModuleIso_hom (e : N₁ ≃ₗ[S] N₂) (he : ∀ γ x, e (ρ₁ γ x) = ρ₂ γ (e x)) :
-    (coefficientModuleIso a ι e he).hom = coefficientMapHom a ι e.toLinearMap he := rfl
 
 theorem bij_iso {A B : Rep T Γ} (I : A ≅ B) (n : ℕ) :
     Function.Bijective (groupCohomology.map (MonoidHom.id Γ) I.hom n).hom :=

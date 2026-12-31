@@ -176,9 +176,6 @@ theorem rep_congr {d : ℕ} {H : Subgroup G} {Z Z' : Rep d (Ol p)} (hR : IsRep H
     exact hR.1 a ha b hb
   · simp only [gen, hZ x hx]
 
-theorem rep_mono {d : ℕ} {H H' : Subgroup G} {Z : Rep d (Ol p)} (h : H' ≤ H) (hR : IsRep H Z) : IsRep H' Z :=
-  ⟨fun a ha b hb => hR.1 a (h ha) b (h hb), hR.2.mono fun _ hx => h hx⟩
-
 theorem isSymProduct_twist {s D : ℕ} {H : Subgroup G} {θ : G → (Ol p)ˣ} {Y : Fin s → Rep 2 (Ol p)} {k : Fin s → ℕ}
     {e : Fin D ≃ ∀ t, Fin (k t + 1)} {Z : Rep D (Ol p)} (h : IsPrd H (fun _ => 1) Y k e Z) :
     IsPrd H θ Y k e (TensorProductLifting.tw Z θ) := by

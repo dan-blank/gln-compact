@@ -765,24 +765,6 @@ noncomputable section
 namespace UnitaryCusps
 namespace IntegralClosureFiniteCriterion
 
-theorem fin_of_traces {A D : Type} [CommRing A] [CommRing D] (φ : A →+* D) (hN : IsNoetherianRing A) (n : ℕ)
-    (τ : Fin n → icl φ → A) (hadd : ∀ j x y, τ j (x + y) = τ j x + τ j y)
-    (hmul : ∀ j a x, τ j (toIntegralClosure₂ φ a * x) = a * τ j x) (hsep : ∀ x, (∀ j, τ j x = 0) → x = 0) :
-    (toIntegralClosure₂ φ).Finite := by
-  algebraize [toIntegralClosure₂ φ]
-  let ψ : Fin n → icl φ →ₗ[A] A := fun j =>
-    { toFun := τ j
-      map_add' := hadd j
-      map_smul' := fun a x => by
-        simp only [RingHom.id_apply, smul_eq_mul, Algebra.smul_def]
-        exact hmul j a x }
-  have hΨ : Function.Injective (LinearMap.pi ψ) := by
-    rw [injective_iff_map_eq_zero]
-    intro b hb
-    exact hsep b fun j => congrFun hb j
-  exact Module.Finite.of_injective (LinearMap.pi ψ) hΨ
-
-
 theorem core {A D : Type} [CommRing A] [CommRing D] (φ : A →+* D) (hN : IsNoetherianRing A) (n : ℕ)
     (R : Fin n → Type) [∀ j, CommRing (R j)] [∀ j, IsDomain (R j)] [∀ j, IsIntegrallyClosed (R j)]
     [∀ j, IsNoetherianRing (R j)] (L : Fin n → Type) [∀ j, Field (L j)] [∀ j, Algebra (R j) (L j)]

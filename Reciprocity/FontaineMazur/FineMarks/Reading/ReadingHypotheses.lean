@@ -108,15 +108,6 @@ theorem eventually_iff : (∀ᶠ c in filter T, Q c) ↔ ∀ q : ℕ, q.Prime �
 theorem eventually_of_atTop {Q : ℝ → Prop} (h : ∀ᶠ X in atTop, Q X) : ∀ᶠ c in filter T, Q c.X :=
   eventually_iff.2 fun _ _ _ _ _ => h.mono fun _ k _ _ e _ => e ▸ k
 
-theorem eventually_pow_le (a : ℝ) (m : ℕ) :
-    ∀ᶠ c in filter T, (a * c.q * log c.X) ^ m ≤ c.X ∧ (a * c.q * log c.X) ^ m ≤ c.δ := by
-  refine eventually_iff.2 fun q _ _ θ pos => ?_
-  have h := (isLittleO_pow_log_id_atTop (n := m)).const_mul_left ((a * q) ^ m)
-  filter_upwards [h.bound one_pos, h.bound pos]
-  rintro _ h₁ h₂ c rfl rfl le
-  simp only [id, ← mul_pow, Real.norm_eq_abs, abs_of_pos c.pos, one_mul] at h₁ h₂
-  exact ⟨(le_abs_self _).trans h₁, (le_abs_self _).trans (h₂.trans le)⟩
-
 theorem small_of_eventually {g : Case T → ℝ} (h : (scale T).Small g) (le : ∀ᶠ c in filter T, f c ≤ g c) :
     (scale T).Small f :=
   let ⟨_, _, _, a1, _, k⟩ := h

@@ -47,13 +47,6 @@ theorem eventually_exists_isShort_of_le [Nonempty κ] (indep : LinearIndependent
   have e : S.logCardTops = t * log ℓ := by simp [logCardTops, hk, le]
   exact ⟨S, by omega, hB, indep, hk ▸ gen', sub, e ▸ lower, e ▸ upper⟩
 
-theorem eventually_exists_isShort [Nonempty κ] (indep : LinearIndependent ℤ μ) (hB : 1 ≤ B) :
-    ∀ᶠ ξ in generic ℓ, ∀ n : ℕ, Fintype.card κ * ξ.m * (log B + 3) ≤ n * log ℓ →
-      ∃ S : Digits ℓ n, S.IsShort ξ μ B := by
-  filter_upwards [eventually_exists_isShort_of_le indep hB] with ξ ⟨t, le, h⟩ n hn
-  have : (t : ℝ) ≤ n := le_of_mul_le_mul_right (le.trans hn) (log_pos (mod_cast hℓ.out.one_lt))
-  exact (h n (mod_cast this)).imp fun _ h => h.2
-
 namespace IsShort
 
 variable (h : S.IsShort ξ μ B)
@@ -90,11 +83,6 @@ theorem carry_le (hx : 0 ≤ x) (hK : ∀ u ∈ K, ξ.length μ u ≤ x / B) :
     S.carry K ≤ Fintype.card κ * ξ.m * (5 + log (x + 5)) := by
   rw [show x + 5 = x + 4 + 1 by ring]
   exact h.log_ncard_le (by linarith) fun z hz => ⟨hz.1, h.length_carries_le hK hz⟩
-
-theorem carry_diff_le : S.carry S.diff ≤ Fintype.card κ * ξ.m * 7 := by
-  refine (h.carry_le zero_le_two fun _ => h.length_diff_le).trans ?_
-  gcongr
-  linarith [log_le_two (x := 2 + 5) (by norm_num) (by norm_num)]
 
 theorem carry_smul_le [Nonempty κ] {ν : κ' → ℤ_[ℓ]} (indep : LinearIndependent ℤ ν)
     (card : Fintype.card κ' ≤ Fintype.card κ) (hL : 1 ≤ L) (mem : ∀ j, ν j ∈ boundedSpan μ L)

@@ -32,8 +32,6 @@ theorem vadd_le_lat (h : N +ᵥ E.o ≤ Y) : N +ᵥ P.o ≤ t.lat Y F.o := by si
 
 def lat (N : Λ) (Y : E.Lat) : P.Lat := (t.right T).cut (t.lat Y F.o) (N +ᵥ P.o)
 
-theorem le_lat (N : Λ) (Y : E.Lat) : N +ᵥ P.o ≤ lat t T N Y := Sub.le_cut ..
-
 theorem lat_mono (h : Y ≤ Z) (N : Λ) : lat t T N Y ≤ lat t T N Z := Sub.cut_mono le_rfl (lat_le_lat t h _) le_rfl
 
 theorem lat_le (h : N +ᵥ E.o ≤ Y) (h' : Y ≤ δ +ᵥ E.o) : lat t T N Y ≤ δ +ᵥ P.o :=

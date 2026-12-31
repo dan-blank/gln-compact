@@ -54,22 +54,10 @@ variable {E₂ : PadicCoeffField p} [FiniteDimensional ℚ_[p] E₂] {F : ℕ} {
 
 def xn (j : ℕ) : Qp p := if h : j < m then d.x ⟨j, h⟩ / d.u else 1
 
-theorem xn_sig : sig (xn d) m = 1 := by
-  unfold sig xn
-  rw [← Fin.prod_univ_eq_prod_range (fun j => if h : j < m then d.x ⟨j, h⟩ / d.u else 1)]
-  simp only [Fin.is_lt, dite_true, Fin.eta, Finset.prod_div_distrib, d.hu, Finset.prod_const, Finset.card_univ,
-    Fintype.card_fin]
-  exact div_self (pow_ne_zero _ d.u0)
-
 theorem xn_ne (j : ℕ) : xn d j ≠ 0 := by
   unfold xn; split_ifs
   · exact div_ne_zero (d.x0 _) d.u0
   · exact one_ne_zero
-
-theorem xn_mem (j : ℕ) : xn d j ∈ E₂ := by
-  unfold xn; split_ifs
-  · exact div_mem (d.ix _) d.iu
-  · exact one_mem _
 
 variable (g : ℕ) (hg : m * (auxNatConstant d S₂ Nc q + kQ' d S₂ Nc q) < g) (x : S₂.X) (hs : S₂.pt x S₂.s = 0)
 include hg hs

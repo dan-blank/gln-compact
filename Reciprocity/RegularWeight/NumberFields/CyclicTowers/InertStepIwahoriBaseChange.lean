@@ -161,26 +161,6 @@ theorem regularAlgebraic_of_inf_eq {K K' : Fld} [NumberField K] [NumberField K']
 
 end CyclicBaseChangeStep
 
-theorem iwahoriBaseChangeStronglyIrr_of (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up) : IwahoriBaseChangeStronglyIrr := by
-  intro p _ ι K _ π r P m Y hK hC hRA hAtt _ hSI hY hP hSpl hpP hIw
-  haveI := hP
-  have f0 : 0 < Nat.totient (p ^ m) := Nat.totient_pos.2 (pow_pos (Fact.out : p.Prime).pos m)
-  obtain ⟨L, t, fL, dj, ine, qL⟩ := DisjointCyclicTower.tp _ f0 K Y P hK hY hP hSpl
-  have hle : K ≤ L := (PolarisedDeformation.ke.fieldTower_isUnramifiedCMField_and_le t hK).2
-  haveI := fL.1.fd
-  haveI : NumberField L := CharactersWithLocalConditions.nf L
-  have hIrr := hSI L hle inferInstance
-  have H := (hAt p 2 K ι π (AutomorphyLifting.E.hf 2) r).2 two_pos hC.1 hAtt
-  obtain ⟨πL, uL, bc⟩ := H.2.2.2.2.2.2 L t hIrr
-  have U := hUp 2 K L π πL hK t hC.1 uL bc
-  have UP := U.2.2.2.2.2.2 P
-  have cop : Nat.Coprime (GaloisComparison.qq K P) (p ^ m) :=
-    Nat.Coprime.pow_right m (DworkFamily.InitialDataFieldChoice.coprime_residueCard (Fact.out : p.Prime) hpP).symm
-  refine ⟨L, inferInstance, πL, hle, t, fL, U.2.1 hC, CyclicBaseChangeStep.regularAlgebraic_of_inf_eq hle U.2.2.1 hRA, (H.1 L πL hle).1 bc,
-    AutomorphicRepresentationsGL.semisimple_of_irreducible₈ hIrr, PolarisedDeformation.ke.spl_of_tower t fL hSpl, UP.2.2.1 hIw, ine, ?_, dj⟩
-  rw [qL]
-  exact Nat.ModEq.pow_totient cop
-
 end DeRhamReciprocity.F.IwahoriBaseChangeGram
 end
 end
@@ -335,17 +315,9 @@ section
 
 namespace DeRhamReciprocity.F.IwahoriBaseChangeGram
 
-theorem iwahoriBaseChangeStronglyIrr_holds (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up) : IwahoriBaseChangeStronglyIrr := iwahoriBaseChangeStronglyIrr_of hAt hUp
-
-theorem iwahoriUnramifiedTower_holds (hFl : PolarisedDeformation.K.Fl) : IwahoriUnramifiedTower := iwahoriUnramifiedTower_of hFl
-
 theorem iwahoriUnipotentBigImage_holds (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up) (hFl : PolarisedDeformation.K.Fl) (hFr : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (hG : IwahoriDiamondInterpolation.TraceGramDetVanishes)
     (hW : ExistsTraceGramWitness) (hPS : IwahoriDiamondInterpolation.IwahoriPrincipalSeriesGram) : IwahoriUnipotentBigImage :=
   iwahoriUnipotentBigImage_of hPS (iwahoriBaseChangeBoundedGram_of hAt hUp hFr hG hW (iwahoriUnramifiedTower_of hFl))
-
-theorem iwahori_level_of_gram_principalSeries (hAt : AutomorphyLifting.E.At) (hUp : PolarisedDeformation.K.Up) (hFl : PolarisedDeformation.K.Fl) (hFr : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (hG : IwahoriDiamondInterpolation.TraceGramDetVanishes)
-    (hW : ExistsTraceGramWitness) (hPS : IwahoriDiamondInterpolation.IwahoriPrincipalSeriesGram) : CurveTowerCMGalois.IwahoriUnipotentBigImage :=
-  iwahoriUnipotentBigImage_holds hAt hUp hFl hFr hG hW hPS
 
 end DeRhamReciprocity.F.IwahoriBaseChangeGram
 
@@ -689,24 +661,6 @@ end
 end
 section
 
-open scoped Classical
-
-noncomputable section
-namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
-open _root_.TameTaylorWilesSystems hiding Aut
-
-theorem iwahoriPrincipalSeriesGram_of_inputs (hU1 : DeRhamReciprocity.W.UnitaryDatumOneExists) (hAN : DeRhamReciprocity.W.AbsNear) (hSD : TameTaylorWilesSystems.TaylorWilesLevels.SplitDense) (hFm : TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange)
-    (hLT : DeRhamReciprocity.W.RegularTameCharacterCombination) (hLP : DeRhamReciprocity.W.LocalCharacterCombination) (hO : AutomorphyLifting.E.T.Out0) (hFl : PolarisedDeformation.K.Fl) (hLo : PolarisedDeformation.K.Lo) (hAt : AutomorphyLifting.E.At)
-    (hW1 : SphericalHeckeEigenvalues₂.PrincipalSeriesOfType) (hKc : SphericalHeckeEigenvalues₂.CongruenceSubgroupTorsionFree) (hG : BaseChangeAndInduction.Glob) (hLD : InertiaDiamondAtConjugatePrime) (hGAL : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) : IwahoriPrincipalSeriesGram :=
-  iwahoriPrincipalSeriesGram_of (iwahoriDiamondOfRankTwo_holds (rankTwoDiamondInterpolation_of hU1 (DiamondVariableCongruence.diamondCongruencePairs_holds hAN hSD hFm) denseExtensionWithVariables_holds₂ hLT hLP hO hFl hLo hAt
-    hW1 hKc hG hLD hGAL nearTr_holds) decompositionFixesRootsOfUnity_holds (iwahoriLevelConjugatePlaces_of hG)) traceGramDetVanishes_holds
-
-end DeRhamReciprocity.F.IwahoriDiamondInterpolation
-
-end
-end
-section
-
 open scoped Matrix NumberField Classical
 open IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -848,8 +802,6 @@ section
 namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
 
 theorem inertiaDiamondOfGlobalisation_holds : InertiaDiamondOfGlobalisation := fun hS hG => SplitPlaceInertiaDiamond.core hS hG
-
-theorem inertiaDiamondAtConjugatePrime_of : InertiaDiamondAtSplitPlace → InertiaDiamondAtConjugatePrime := InertiaDiamondElements.core
 
 theorem inertiaDiamondAtConjugatePrime_holds : AutomorphicTensorProduct.UnitaryCuspSmallCentres → BaseChangeAndInduction.Glob → InertiaDiamondAtConjugatePrime := fun hS hG => InertiaDiamondElements.core (inertiaDiamondOfGlobalisation_holds hS hG)
 

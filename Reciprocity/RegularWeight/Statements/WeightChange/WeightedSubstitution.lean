@@ -15,12 +15,6 @@ def psub (f : MvPowerSeries ι A) (a : ι → A) (y : ι → MvPowerSeries ι A)
 end
 
 namespace T
-def WtSubst : Prop := ∀ (A : Type) [CommRing A] (ι : Type) [Fintype ι] (ϖ : A) (w : ι → ℕ) (d : ℕ)
-  (f : MvPowerSeries ι A) (a : ι → A) (y : ι → MvPowerSeries ι A), IsAdicComplete (Ideal.span {ϖ}) A →
-  (∀ i, 0 < w i) → HasWeightedBound ϖ w d f → (∀ i, HasWeightedBound ϖ w (w i) (y i) ∧ MvPowerSeries.constantCoeff (y i) = 0) →
-  ∃ g : MvPowerSeries ι A, HasWeightedBound ϖ w d g ∧ ∀ N : ℕ, ∃ M : ℕ, ∀ S : Finset (ι →₀ ℕ),
-    (∀ j, weightedDegree w j ≤ M → j ∈ S) → ∀ l, MvPowerSeries.coeff l g - MvPowerSeries.coeff l (psub f a y S) ∈
-      Ideal.span {ϖ ^ N}
 def WtInv : Prop := ∀ (A : Type) [CommRing A] (ι : Type) [Fintype ι] (ϖ : A) (w : ι → ℕ) (u₀ : Aˣ)
   (v : MvPowerSeries ι A), IsAdicComplete (Ideal.span {ϖ}) A → HasWeightedBound ϖ w 0 v →
   (∀ j, MvPowerSeries.coeff j v ∈ Ideal.span {ϖ}) →
@@ -50,13 +44,6 @@ def ClaimMat : Prop := ∀ (O : Type) [CommRing O] [IsLocalRing O] (m : ℕ) (ϖ
       ∀ j, MvPowerSeries.coeff j (v i) ∈ Ideal.span {ϖ ^ (s * weightedDegree PositiveRoot.ht j)}) ∧
     (γ.map MvPowerSeries.C) * (n₀.map MvPowerSeries.C) * uS ϖ s (fun α => MvPowerSeries.X α) =
       (n₁.map MvPowerSeries.C) * uS ϖ s (fun α => MvPowerSeries.C (a α) + z α) * b
-def ClaimT : Prop := ∀ (O : Type) [CommRing O] (m : ℕ) (ϖ : O) (s : ℕ) (e : Fin m → ℕ), Antitone e →
-  ∀ n₀ : Matrix (Fin m) (Fin m) O, n₀.IsUpperTriangular → (∀ i, n₀ i i = 1) →
-  (Matrix.diagonal fun i => MvPowerSeries.C (ϖ ^ e i) : Matrix (Fin m) (Fin m) (MvPowerSeries (PositiveRoot m) O)) *
-      (n₀.map MvPowerSeries.C) * uS ϖ s (fun α => MvPowerSeries.X α) =
-    (Matrix.of (fun i j => if i ≤ j then ϖ ^ (e i - e j) * n₀ i j else 0 : Fin m → Fin m → O)).map MvPowerSeries.C *
-      uS ϖ s (fun α => MvPowerSeries.C (ϖ ^ (e α.1.1 - e α.1.2)) * MvPowerSeries.X α) *
-      (Matrix.diagonal fun i => MvPowerSeries.C (ϖ ^ e i))
 end T
 
 namespace T

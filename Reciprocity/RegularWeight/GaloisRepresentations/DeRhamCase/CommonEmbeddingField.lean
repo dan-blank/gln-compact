@@ -357,9 +357,6 @@ theorem univ_fin (k : ℕ) (g : ℕ → ℤ) :
   rw [← List.map_map, List.map_coe_finRange_eq_range]
   rfl
 
-theorem univ_two (g : Fin 2 → ℤ) : Finset.univ.val.map g = {g 0, g 1} := by
-  rw [Fin.univ_val_map]; rfl
-
 variable {p : ℕ} [Fact p.Prime] (d : LabellingData p)
 
 def tgt : Multiset (ℤ × ℤ) := ((Multiset.range d.m).map fun l : ℕ => 2 * (l : ℤ) - (d.m - 1)) ×ˢ ({-1, 1} : Multiset ℤ)

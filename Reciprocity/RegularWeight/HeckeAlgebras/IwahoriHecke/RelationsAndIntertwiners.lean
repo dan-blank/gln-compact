@@ -22,7 +22,6 @@ variable {K : Type} [Field K] (L : DiscretelyValuedFieldData K) (m : ℕ)
 def diagonalUnitGL (d : Fin m → Kˣ) : GL (Fin m) K :=
   Units.map (Matrix.diagonalRingHom (Fin m) K).toMonoidHom (MulEquiv.piUnits.symm d)
 def uniformizerCocharacter (j : ℕ) : GL (Fin m) K := diagonalUnitGL m fun i => if (i : ℕ) < j then L.ϖ else 1
-def uniformizerTailDiagonal (b : ℕ) : GL (Fin m) K := diagonalUnitGL m fun i => if (i : ℕ) < b then 1 else L.ϖ
 def permutationElementGL (σ : Equiv.Perm (Fin m)) : GL (Fin m) K :=
   ⟨σ⁻¹.permMatrix _, σ.permMatrix _, by rw [← Matrix.permMatrix_mul]; simp,
     by rw [← Matrix.permMatrix_mul]; simp⟩
@@ -703,10 +702,6 @@ theorem memJ (x : L.O) : x ∈ Ideal.span {ϖO L} ↔ (x : K) * ((L.ϖ⁻¹ : K�
     simp only [Subring.coe_mul, ϖO]
     rw [mul_assoc, Units.inv_mul, mul_one]
 
-theorem mem_iwahoriSubgroup₂ (g : GL (Fin m) K) : g ∈ iwahoriSubgroup L m ↔
-    (hasIntegralEntries₂ L m (g : Matrix (Fin m) (Fin m) K) ∧ hasIntegralEntries₂ L m ((g⁻¹ : GL (Fin m) K) : Matrix (Fin m) (Fin m) K)) ∧
-    hasLowerEntriesInMaximalIdeal L m (g : Matrix (Fin m) (Fin m) K) ∧ hasLowerEntriesInMaximalIdeal L m ((g⁻¹ : GL (Fin m) K) : Matrix (Fin m) (Fin m) K) := Iff.rfl
-
 theorem det_ne (g : GL (Fin m) K) : (g : Matrix (Fin m) (Fin m) K).det ≠ 0 := by
   intro h
   have := congrArg Matrix.det g.val_inv
@@ -831,9 +826,6 @@ theorem upperRightBlock_mul₂ (j : ℕ) (X Y : Fin m → Fin m → K) : upperRi
 
 theorem upperRightBlock_add₃ (j : ℕ) (X Y : Fin m → Fin m → K) : upperRightBlock₄ j (X + Y) = upperRightBlock₄ j X + upperRightBlock₄ j Y := by
   ext a b; simp only [upperRightBlock₄, Matrix.of_apply, Matrix.add_apply, Pi.add_apply]; split_ifs <;> simp
-
-theorem upperRightBlock_neg₂ (j : ℕ) (X : Fin m → Fin m → K) : upperRightBlock₄ j (-X) = -upperRightBlock₄ j X := by
-  ext a b; simp only [upperRightBlock₄, Matrix.of_apply, Matrix.neg_apply, Pi.neg_apply]; split_ifs <;> simp
 
 def upG (j : ℕ) (X : Fin m → Fin m → K) : GL (Fin m) K :=
   ⟨1 + upperRightBlock₄ j X, 1 - upperRightBlock₄ j X, by rw [mul_sub, add_mul, add_mul, upperRightBlock_mul₂]; simp,
@@ -1001,8 +993,6 @@ theorem simpleReflectionGL_eq : simpleReflectionGL (K := K) m i = permutationEle
 include hi in
 theorem s_inv : (simpleReflectionGL (K := K) m i)⁻¹ = simpleReflectionGL m i := by
   rw [simpleReflectionGL_eq hi, permMatrixGL_inv]; congr 1
-
-theorem sig_sig (a : Fin m) : sig hi (sig hi a) = a := Equiv.swap_apply_self _ _ _
 
 include hi in
 theorem s_int : hasIntegralEntries₂ L m ((simpleReflectionGL (K := K) m i : GL (Fin m) K) : Matrix (Fin m) (Fin m) K) := fun a b => by
@@ -2158,7 +2148,6 @@ def UnitriangularRootVanishing : Subgroup (GL (Fin m) K) where
     rw [mid_mul hi hg.1.1 h1.1, hg.2, zero_add] at e
     exact e
 
-theorem UZ_le_NO : UnitriangularRootVanishing L hi ≤ IntegralUnitriangular L m := fun _ h => h.1
 theorem UZ_le_iwahoriSubgroup : UnitriangularRootVanishing L hi ≤ iwahoriSubgroup L m := fun _ h => integralUnitriangular_le_iwahoriSubgroup h.1
 
 theorem stab_integralUnitriangular (j : ℕ) : Stab (IntegralUnitriangular L m) (uniformizerCocharacter L m j) := by
@@ -2746,9 +2735,6 @@ theorem lam_split2 (hi2 : i + 2 ≤ m) : uniformizerCocharacter L m (i + 2) = un
       · have hb : ¬ (b : ℕ) = i + 1 := fun e => hab (Fin.ext (by omega))
         simp only [ha, ha', hb, if_true, if_false]; split_ifs <;> first | (exfalso; omega) | simp
       · simp [ha, ha', hab]
-
-theorem blockGL_congr {M N M' N' : Matrix (Fin 2) (Fin 2) K} (h : M * M' = 1) (h' : N * N' = 1) (e : M = N) :
-    mkB m hi M M' h = mkB m hi N N' h' := Units.ext (by rw [blockGL_val₂, blockGL_val₂, e])
 
 theorem uniformizerCocharacter_comm_blockGL (M M' : Matrix (Fin 2) (Fin 2) K) (h : M * M' = 1) :
     uniformizerCocharacter L m i * mkB m hi M M' h = mkB m hi M M' h * uniformizerCocharacter L m i := lam_comm_blk hi i (by omega) M M' h
@@ -3726,14 +3712,6 @@ theorem psiN_add (n : ℕ) (X Y : R) : psiN θ k n (X + Y) = psiN θ k n X + psi
   | succ n ih =>
     simp only [psiN]
     rw [← ih]; congr 1; noncomm_ring
-
-theorem psiN_mul_right (n : ℕ) (X Z : R) (hZ : Commute Z (θ k)) : psiN θ k n (X * Z) = psiN θ k n X * Z := by
-  induction n generalizing X with
-  | zero => rfl
-  | succ n ih =>
-    simp only [psiN]
-    rw [← ih]; congr 1
-    rw [sub_mul, mul_assoc, mul_assoc, mul_assoc, hZ.eq]
 
 theorem psiN_mul_left (n : ℕ) (X S : R) (hk : Commute S (θ k)) (hj : ∀ j, j < n → Commute S (θ j)) :
     psiN θ k n (S * X) = S * psiN θ k n X := by

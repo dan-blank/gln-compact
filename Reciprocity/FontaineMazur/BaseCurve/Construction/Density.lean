@@ -81,9 +81,6 @@ theorem add (h : MeanLimit F D) (h' : MeanLimit F' D') : MeanLimit (fun n => F n
 theorem sup (h : MeanLimit F D) (h' : MeanLimit F' D') : MeanLimit (fun n => F n ⊔ F' n) (D ⊔ D') :=
   h.of_le h' (fun n => (h.1 n).sup (h'.1 n)) (h.2.sup h'.2) fun n u => by simp only [Pi.sup_apply]; grind
 
-theorem inf (h : MeanLimit F D) (h' : MeanLimit F' D') : MeanLimit (fun n => F n ⊓ F' n) (D ⊓ D') :=
-  h.of_le h' (fun n => (h.1 n).inf (h'.1 n)) (h.2.inf h'.2) fun n u => by simp only [Pi.inf_apply]; grind
-
 theorem of_ae (term : ∀ n, IsDivisor (F n)) (limit : IsDivisor D) (hM : Integrable M) (le : ∀ n, F n ≤ M)
     (lim : ∀ᵐ u, Tendsto (F · u) atTop (𝓝 (D u))) : MeanLimit F D := by
   refine ⟨term, limit, ?_⟩

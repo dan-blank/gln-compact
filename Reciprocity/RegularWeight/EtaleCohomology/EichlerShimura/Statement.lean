@@ -175,8 +175,6 @@ def iwahoriSubgroupGL : Subgroup (GLw w N) where
 
 theorem mem_iwahoriSubgroupGL (g : GLw w N) : g ∈ iwahoriSubgroupGL w N ↔ g ∈ V.IwahoriSet w N := Iff.rfl
 
-theorem iwahoriSubgroupGL_le_kos : iwahoriSubgroupGL w N ≤ KOs w N := fun g hg => (LocalHeckeLift.mem_kos _).2 hg.1
-
 theorem ent_cont (i j : Fin N) : Continuous fun g : GLw w N => (g : Matrix (Fin N) (Fin N) (Ew E w)) i j :=
   Units.continuous_val.matrix_elem i j
 

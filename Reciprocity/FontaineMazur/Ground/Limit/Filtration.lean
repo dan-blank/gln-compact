@@ -143,11 +143,6 @@ structure FiltLim (x : ∀ i, RealFiltration (E i).Sub) (x' : RealFiltration E'.
 variable (A) in
 def HasFiltLim (x : ∀ i, RealFiltration (E i).Sub) : Prop := ∃ x', A.FiltLim x x'
 
-variable (A) in
-def limFilt (x : ∀ i, RealFiltration (E i).Sub) : RealFiltration E'.Sub := Classical.epsilon (A.FiltLim x)
-
-theorem HasFiltLim.filtLim (h : A.HasFiltLim x) : A.FiltLim x (A.limFilt x) := Classical.epsilon_spec h
-
 namespace FiltLim
 
 theorem hasFiltLim (h : A.FiltLim x x') : A.HasFiltLim x := ⟨x', h⟩
@@ -189,8 +184,6 @@ protected theorem eq (h : A.FiltLim x x') (k : A.FiltLim y y') (eq : ∀ᶠ i in
     x' = y' := (h.le k (eq.mono fun _ => Eq.le)).antisymm (k.le h (eq.mono fun _ => Eq.ge))
 
 theorem unique (h : A.FiltLim x x') (k : A.FiltLim x y') : x' = y' := h.eq k (.of_forall fun _ => rfl)
-
-theorem limFilt_eq (h : A.FiltLim x x') : A.limFilt x = x' := h.hasFiltLim.filtLim.unique h
 
 theorem isBounded (h : A.FiltLim x x') (bd : ∀ᶠ i in c.filter, (x i).IsBounded R) : x'.IsBounded R :=
   h.1.isBounded bd
@@ -239,10 +232,6 @@ theorem norm_eq (h : A.FiltLim x x') (eq : ∀ᶠ i in c.filter, ‖x i‖ = a) 
 theorem mean_eq (h : A.FiltLim x x') (eq : ∀ᶠ i in c.filter, (x i).mean = a) : x'.mean = a :=
   tendsto_nhds_unique h.tendsto_mean (tendsto_nhds_of_eventually_eq eq)
 
-theorem eq_iff (h : A.FiltLim x x') (k : A.FiltLim y y') :
-    x' = y' ↔ Tendsto (fun i => dist (x i) (y i)) c.filter (𝓝 0) :=
-  dist_eq_zero.symm.trans ⟨fun eq => eq ▸ h.tendsto_dist k, tendsto_nhds_unique (h.tendsto_dist k)⟩
-
 theorem of_approx (h : ∀ ε > (0 : ℝ), ∃ y y', A.FiltLim y y' ∧ dist x' y' ≤ ε ∧
     ∀ᶠ i in c.filter, dist (x i) (y i) ≤ ε) : A.FiltLim x x' :=
   ⟨.of_approx fun ε pos => have ⟨y, y', h, k⟩ := h ε pos; ⟨y, y', h.1, k⟩,
@@ -259,25 +248,6 @@ private theorem of_sq_le (h : A.FiltLim x x') {f : ι → ℝ} (lim : Tendsto f 
     (le : ∀ i, dist (x i) (y i) ^ 2 ≤ f i) : A.FiltLim y x' :=
   h.of_near (squeeze_zero (fun _ => dist_nonneg) (fun i => Real.le_sqrt_of_sq_le (le i))
     (by simpa [eq] using lim.sqrt))
-
-theorem smul_of_tendsto (h : A.FiltLim x x') {t : ι → ℝ≥0} {t' : ℝ≥0} (ht : Tendsto t c.filter (𝓝 t')) :
-    A.FiltLim (fun i => t i • x i) (t' • x') :=
-  of_sq_le (h.smul t') ((((NNReal.tendsto_coe.2 ht).sub_const (t' : ℝ)).mul h.tendsto_norm).pow 2) (by simp)
-    fun i => by
-      simp only [EuclideanCone.dist_sq_eq, EuclideanCone.norm_smul, EuclideanCone.inner_smul_smul,
-        EuclideanCone.inner_self]
-      linarith
-
-theorem translate_of_tendsto (h : A.FiltLim x x') {t : ι → ℝ} (ht : Tendsto t c.filter (𝓝 a)) :
-    A.FiltLim (fun i => (x i).translate (t i)) (x'.translate a) :=
-  of_sq_le (h.translate a) (((ht.const_sub a).pow 2).mul A.tendsto_dim) (by simp) fun i => by
-    simp [dist_translate_sq, mass]
-
-theorem step_of_tendsto (h : A.FiltLim x x') {t : ι → ℝ} (ht : Tendsto t c.filter (𝓝 a))
-    (cont : ContinuousAt x'.step a) : A.SubLim (fun i => (x i).step (t i)) (x'.step a) := by
-  have k := h.translate_of_tendsto (ht.const_sub a)
-  rw [sub_self, RealFiltration.translate_zero] at k
-  simpa [step_translate] using k.step cont
 
 end FiltLim
 
@@ -360,15 +330,6 @@ theorem exists_filtLim (x' : RealFiltration E'.Sub) : ∃ x, A.FiltLim x x' := b
   exact ⟨_, _, hy m, by linarith [near m],
     (h.and (hN.eventually_ge_atTop m)).mono fun i h => (h.1 m h.2).trans (by linarith)⟩
 
-variable (A) in
-theorem exists_filtLim_isBounded (bd : x'.IsBounded R) (nonneg : 0 ≤ R) :
-    ∃ x, A.FiltLim x x' ∧ ∀ i, (x i).IsBounded R := by
-  obtain ⟨x, h⟩ := A.exists_filtLim x'
-  lift R to ℝ≥0 using nonneg
-  have eq : x' = x'.truncate R := by simpa using dist_truncate_le_two_mul x' bd
-  rw [eq]
-  exact ⟨_, h.truncate R, fun _ => isBounded_truncate ..⟩
-
 namespace FiltLim
 
 protected theorem coneAdd (h : A.FiltLim x x') (k : A.FiltLim y y') :
@@ -379,23 +340,6 @@ protected theorem coneAdd (h : A.FiltLim x x') (k : A.FiltLim y y') :
   · linarith [EuclideanCone.norm_coneAdd_sq x' y', EuclideanCone.norm_coneAdd_sq_eq_inner_add_inner x' y']
   · rw [EuclideanCone.dist_sq_eq, EuclideanCone.norm_coneAdd_sq]
     linarith [EuclideanCone.inner_add_inner_le (z i) (x i) (y i)]
-
-protected theorem coneSum {κ : Type*} (s : Finset κ) {x : κ → ∀ i, RealFiltration (E i).Sub}
-    {x' : κ → RealFiltration E'.Sub} (h : ∀ k ∈ s, A.FiltLim (x k) (x' k)) :
-    A.FiltLim (fun i => EuclideanCone.coneSum s fun k => x k i) (EuclideanCone.coneSum s x') := by
-  simp only [EuclideanCone.coneSum, ← Finset.mem_toList] at h ⊢
-  generalize s.toList = l at h
-  induction l with
-  | nil => exact .zero
-  | cons k l ih => rw [List.forall_mem_cons] at h; exact h.1.coneAdd (ih h.2)
-
-protected theorem runningMean {x : ℕ → ∀ i, RealFiltration (E i).Sub} {x' : ℕ → RealFiltration E'.Sub}
-    (h : ∀ k, A.FiltLim (x k) (x' k)) (n : ℕ) :
-    A.FiltLim (fun i => runningMean (fun k => x k i) n) (runningMean x' n) := by
-  refine FiltLim.smul ?_ _
-  induction n with
-  | zero => exact .zero
-  | succ n ih => exact ih.coneAdd (h n)
 
 variable {B : c.BundleLimit D F F'}
 
@@ -430,20 +374,5 @@ theorem TensorLimit.inr (k : c.TensorLimit A B C t t') (h : B.FiltLim z z') :
 
 theorem TensorLimit.sum (k : c.TensorLimit A B C t t') (hx : A.FiltLim x x') (hz : B.FiltLim z z') :
     C.FiltLim (fun i => (t i).sum (x i) (z i)) (t'.sum x' z') := (k.inl hx).coneAdd (k.inr hz)
-
-namespace GroundLimit
-
-variable {G : ∀ i, Ground (Λ i)} {G' : Ground Λ'} (L : c.GroundLimit D G G') {κ : Type*} [Countable κ]
-
-theorem filtLim_copySum (s : Finset κ) {x : κ → ∀ i, RealFiltration (G i).Sub}
-    {x' : κ → RealFiltration G'.Sub} (h : ∀ k ∈ s, L.FiltLim (x k) (x' k)) :
-    L.FiltLim (fun i => (G i).copySum s fun k => x k i) (G'.copySum s x') :=
-  .coneSum s fun k hk => (L.rename _).filt (h k hk)
-
-theorem filtOn {s : Set κ} {x : ∀ i, RealFiltration (G i).Sub} {x' : RealFiltration G'.Sub}
-    (h : L.FiltLim x x') (hs : ∀ᶠ i in c.filter, (G i).FiltOn s (x i)) : G'.FiltOn s x' := fun a f hf =>
-  congrArg (·.step a) (((L.rename f).filt h).eq h (hs.mono fun _ h => RealFiltration.ext fun a => h a f hf))
-
-end GroundLimit
 
 end FontaineMazurTheory.Scales

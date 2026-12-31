@@ -33,24 +33,6 @@ theorem pow_dvd_residueCard_sub_one_of_decomp_le {F : Fld} [FiniteDimensional �
     rw [← pow_succ, Nat.sub_add_cancel hq, ← h2, h1, one_mul]
   exact (hζ.pow_eq_one_iff_dvd _).1 (mul_right_cancel₀ hz e)
 
-theorem ev_off {F L : Fld} [NumberField L] (hCM : PolarisedDeformation.CM F L) {l : ℕ} (hl : l.Prime) (w : TameTaylorWilesSystems.Pl L)
-    (hw : ∀ P, TameTaylorWilesSystems.Ov w P → (l : Zb) ∉ P) {q : ℕ} (P : ℕ → Fin q → Ideal Zb)
-    (hc : ∀ n i, loc F (P n i) ≤ Gal (cyc (l ^ (n + 2)))) :
-    ∀ᶠ n in atTop, ∀ i, ¬ TameTaylorWilesSystems.Ov w (P n i) := by
-  have fdF : FiniteDimensional ℚ F := hCM.tr.1
-  obtain ⟨P₀, h0, e0⟩ := exists_over L w
-  have h1 : 1 < GaloisComparison.qq F P₀ := one_lt_residueCard₁₃ F P₀
-  filter_upwards [eventually_ge_atTop (GaloisComparison.qq F P₀)] with n hn i hov
-  have : (P n i).IsMaximal := hov.1
-  obtain ⟨s, hs, e⟩ := trans_primes L P₀ (P n i) (by rw [e0, hov.2])
-  have hq : GaloisComparison.qq F (P n i) = GaloisComparison.qq F P₀ := by
-    unfold GaloisComparison.qq; rw [← Same.under (k := F) ⟨s, Gal_anti hCM.le hs, e⟩]
-  have d := pow_dvd_residueCard_sub_one_of_decomp_le hl (hw _ hov) n (hc n i)
-  rw [hq] at d
-  have h2 := Nat.le_of_dvd (by omega) d
-  have h3 : n + 2 < l ^ (n + 2) := Nat.lt_pow_self hl.one_lt
-  omega
-
 end
 end FramedDeformation.CyclotomicSplitFinite
 end

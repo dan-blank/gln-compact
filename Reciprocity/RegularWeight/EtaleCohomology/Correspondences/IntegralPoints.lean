@@ -24,9 +24,6 @@ def openSectionsAlgebra (C : IntegralModel₂ O K) (V : C.M.Opens) : Algebra O �
 def integralPointRingHom {C : IntegralModel₂ O K} {V : C.M.Opens} (z : C.Pt) (h : ⊤ ≤ z.1 ⁻¹ᵁ V) : Γ(C.M, V) →+* O :=
   (Scheme.ΓSpecIso (.of O)).hom.hom.comp (z.1.appLE V ⊤ h).hom
 
-theorem integralPointRingHom_apply {C : IntegralModel₂ O K} {V : C.M.Opens} (z : C.Pt) (h : ⊤ ≤ z.1 ⁻¹ᵁ V) (s : Γ(C.M, V)) :
-    integralPointRingHom z h s = z.ev h s := rfl
-
 theorem appLE_eq_of {X Y : Scheme} {f g : X ⟶ Y} (hfg : f = g) (U : Y.Opens) (V : X.Opens) (e : V ≤ f ⁻¹ᵁ U) :
     f.appLE U V e = g.appLE U V (hfg ▸ e) := by
   subst hfg; rfl
@@ -681,9 +678,6 @@ theorem tgt_L {V : A.M.Opens} (hA : γ.Adm s' s) (z : γ.C.M) (hz : z ∈ gO γ 
   have hF : γ.c₁ z ∉ s'.F := fun h ↦ Set.disjoint_left.1 s'.dj h hY'
   obtain ⟨-, h2, -⟩ := (hA z).2 hx.1 hF
   exact ⟨hY', h2 hx.2.1, hT''⟩
-omit [Trait O K] in
-theorem mem_cut (z : γ.C.M) (hx : γ.c₂ z ∈ s.L) : z ∈ Set.range (cι γ s).base := by
-  rw [range_cι]; exact Or.inl hx.2.1
 theorem finite_closedPoints_gO (hL : LiftP O K) (hA : γ.Adm s' s) (hQ : γ.HasFiniteTargets s'.L s.Y) (V : A.M.Opens) (x : A.SpecialFibrePoints₂)
     (hx : x.pt ∈ s.L) : {z : γ.C.SpecialFibrePoints₂ | z.pt ∈ gO γ s' V ∧ z.map γ.c₂ γ.o₂ = x}.Finite := by
   have hS := (hQ x hx.1).to_subtype
@@ -789,12 +783,6 @@ end RationalPointReduction
 namespace RationalPointReduction
 open IntegralModel₂ MiddleDegreeVanishing
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
-theorem exists_pt {A : IntegralModel₂ O K} (x : A.SpecialFibrePoints₂) (hsp : x.pt ∈ A.sp) (hcl : IsClosed ({x.pt} : Set A.M))
-    (hinj : Function.Injective (SpecialFibrePoints₂.pt : A.SpecialFibrePoints₂ → A.M))
-    (hex : ∀ T : Set A.M, IsLocallyClosed T → T ⊆ A.sp → T.Nonempty → ∃ y : A.Pt, y.red.pt ∈ T) :
-    ∃ y : A.Pt, y.red = x := by
-  obtain ⟨y, hy⟩ := hex {x.pt} hcl.isLocallyClosed (Set.singleton_subset_iff.2 hsp) (Set.singleton_nonempty _)
-  exact ⟨y, hinj hy⟩
 variable {A' A : IntegralModel₂ O K} (γ : WeightedCorrespondence A' A)
 theorem rho_eq {s' : TruncationPiece A'.M} {s : TruncationPiece A.M} (ρ : A.SpecialFibrePoints₂ → A'.SpecialFibrePoints₂ →₀ ℤ)
     (hρ : ∀ y : A.Pt, y.red.pt ∈ s.L → ∀ x' : A'.SpecialFibrePoints₂, x'.pt ∈ s'.L →

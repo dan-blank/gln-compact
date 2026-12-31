@@ -119,8 +119,6 @@ theorem off_kill (i : ℕ) (g : ∀ n, 𝔇.H n) (hg : ∀ n, i ≤ 𝔇.κ n �
   intro x
   rw [hg n hn, zero_smul]
 
-theorem pii_y (yA : A) (hy : ∀ v : V₀.X, yA • v = 0) : pii 𝔇 V₀ l c (fun n => 𝔇.s n yA) = 0 :=
-  pii_zero 𝔇 V₀ l c _ (y_kill 𝔇 V₀ yA hy)
 end
 
 end ScaledCohomologyLattices
@@ -161,13 +159,6 @@ theorem b_adj {A Δ Tp : Type} [CommRing A] [Monoid Δ] [One Tp] {U : Ultrafilte
     x ∈ Algebra.adjoin (B n) (Set.range (𝔇.ut n)) :=
   Subalgebra.algebraMap_mem _ (⟨x, hx⟩ : B n)
 
-theorem phi_split {A Δ Tp : Type} [CommRing A] [Monoid Δ] [One Tp] {U : Ultrafilter ℕ} (𝔇 : PatchedFunctor A Δ Tp U)
-    (t : Tp) (u₀ yA : A) : (fun n => 𝔇.ut n t - 𝔇.s n (u₀ * (1 + yA))) =
-      (fun n => 𝔇.ut n t - 𝔇.s n u₀) - (fun n => 𝔇.s n u₀) * (fun n => 𝔇.s n yA) := by
-  funext n
-  simp only [Pi.sub_apply, Pi.mul_apply, map_mul, map_add, map_one]
-  ring
-
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
@@ -197,29 +188,6 @@ theorem theta_smul_eq_sum_convolution (Vy : ProfiniteCoefficientModule A Δ) (yA
   th_conv Θ (fun n => 𝔇.s n yA) (fun g => ∀ n, g n ∈ Algebra.adjoin (B n) (Set.range (𝔇.ut n))) (fun g hg v => funext (hΘ.1 g hg v))
     (fun w m => by rw [hΘ.2]; rfl) g cc (fun i n => hc i n) hg w m
 
-theorem huniq (Vy : ProfiniteCoefficientModule A Δ) (yA : A) (B : ∀ n, Subring (𝔇.H n))
-    (hΘ : ∀ j, ∃ Θ : LocalizedLimitAnnihilation.DegreeLimitModule 𝔇 Vy j ≃+ (ℕ → LocalizedLimitAnnihilation.DegreeLimitModule 𝔇 V₀ j), IsCoefficientwiseShiftEquiv 𝔇 V₀ Vy yA B j Θ)
-    (cc : ℕ → ∀ n, 𝔇.H n) (hc : ∀ i n, cc i n ∈ Algebra.adjoin (B n) (Set.range (𝔇.ut n)))
-    (hz : ∀ k, ∃ r, (0 : ∀ n, 𝔇.H n) = ∑ i ∈ Finset.range k, cc i * (fun n => 𝔇.s n yA) ^ i +
-      (fun n => 𝔇.s n yA) ^ k * r) (i : ℕ) : pii 𝔇 V₀ l c (cc i) = 0 := by
-  rw [pii, Ideal.Quotient.eq_zero_iff_mem, Module.mem_annihilator]
-  intro m
-  funext j
-  apply Subtype.ext
-  obtain ⟨Θ, hΘj⟩ := hΘ j
-  have key := theta_smul_eq_sum_convolution 𝔇 V₀ Vy yA B j Θ hΘj 0 cc hc hz (Θ.symm (Pi.single 0 ((m j : ScaledCohomologyLatticeType 𝔇 V₀ l c j) : LocalizedLimitAnnihilation.DegreeLimitModule 𝔇 V₀ j))) i
-  rw [zero_smul, map_zero, AddEquiv.apply_symm_apply, Pi.zero_apply,
-    Finset.sum_eq_single i] at key
-  · rw [Nat.sub_self, Pi.single_eq_same] at key
-    rw [Pi.smul_apply, Pi.zero_apply, Submodule.coe_smul, ZeroMemClass.coe_zero]
-    exact key.symm
-  · intro k hk hki
-    have : i - k ≠ 0 := by
-      have := Finset.mem_range.mp hk
-      omega
-    rw [Pi.single_eq_of_ne this, smul_zero]
-  · intro hi
-    exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self i)) hi
 end
 
 end ScaledCohomologyLattices
@@ -381,8 +349,6 @@ def psOver (B : CompleteNoetherianLocalAlgebra E) : CompleteNoetherianLocalAlgeb
       obtain ⟨o, ho⟩ := B.res (MvPowerSeries.constantCoeff r)
       exact ⟨o, mem_max.2 (by simpa [MvPowerSeries.algebraMap_apply] using ho)⟩ }
 
-theorem psOver_R (B : CompleteNoetherianLocalAlgebra E) : (psOver B).R = PowerSeries B.R := rfl
-
 theorem locDim {S C : Type} [CommRing S] [CommRing C] (f : S →+* C) (hf : f.IsIntegral)
     (hi : Function.Injective f) (r : S) :
     ringKrullDim (Localization.Away (f r)) = ringKrullDim (Localization.Away r) := by
@@ -396,13 +362,6 @@ theorem locDim {S C : Type} [CommRing S] [CommRing C] (f : S →+* C) (hf : f.Is
   rw [Localization.awayMap_injective_iff]
   intro a ha
   exact ⟨0, by simpa using hi (ha.trans (map_zero f).symm)⟩
-
-theorem locSurj {S C : Type} [CommRing S] [CommRing C] (f : S →+* C) (hf : Function.Surjective f) (r : S) :
-    Function.Surjective (Localization.awayMap f r) := by
-  rw [Localization.awayMap_surjective_iff]
-  intro a
-  obtain ⟨b, rfl⟩ := hf a
-  exact ⟨b, 0, by simp⟩
 
 theorem addOneLe {a b : WithBot ℕ∞} (hb : b ≠ ⊤) (h : a + 1 ≤ b + 1) : a ≤ b := by
   induction a using WithBot.recBotCoe with

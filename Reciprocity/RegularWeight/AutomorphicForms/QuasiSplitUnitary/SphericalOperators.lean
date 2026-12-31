@@ -225,12 +225,6 @@ theorem cancel2 (hn : 0 < n) {a b : ℤ} (h : 2 * (n : ℤ) * a < 2 * n * b) : a
 
 theorem pos_lt (a : Fin (2 * n)) : pos n a < 2 * n := by
   have := a.isLt; unfold pos; split <;> omega
-theorem pos_inj {a b : Fin (2 * n)} (h : pos n a = pos n b) : a = b := by
-  unfold pos at h; apply Fin.ext; split_ifs at h <;> omega
-
-theorem exp_le_one_of {m : ℤ} (h : 0 ≤ m) : WithZero.exp (-m) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
-
 theorem InP.mul (hn : 0 < n) {r s : ℤ} {x y : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x)
     (hy : InP w n s y) : InP w n (r + s) (x * y) := by
   intro a b m hm
@@ -259,10 +253,6 @@ theorem InP.smul {r : ℤ} {c : Fv F w} (hc : Valued.v c ≤ 1) {x : Matrix (Fin
     (hx : InP w n r x) : InP w n r (c • x) := fun a b m hm => by
   rw [Matrix.smul_apply, smul_eq_mul, map_mul]
   exact (mul_le_of_le_one_left' hc).trans (hx a b m hm)
-theorem InP.le_one {r : ℤ} (hr : 0 ≤ r) {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x)
-    (a b : Fin (2 * n)) : Valued.v (x a b) ≤ 1 := by
-  have := pos_lt a; have := pos_lt b
-  simpa using hx a b 0 (by push_cast; linarith)
 theorem InP.lt_one {r : ℤ} (hr : 2 * (n : ℤ) ≤ r) {x : Matrix (Fin (2 * n)) (Fin (2 * n)) (Fv F w)} (hx : InP w n r x)
     (a b : Fin (2 * n)) : Valued.v (x a b) < 1 := by
   have := pos_lt a; have := pos_lt b

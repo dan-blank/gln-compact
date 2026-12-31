@@ -8,8 +8,6 @@ variable {Z G : Type} [Group Z] [Group G] {gal : Z →* G} {Γ Δ : Subgroup G} 
 
 def cosetRepresentativeCocycle (y : Γ ⧸ Δ.subgroupOf Γ → Z) (h : Γ.comap gal) (t : Γ ⧸ Δ.subgroupOf Γ) : Z := (y t)⁻¹ * h * y ((gal.subgroupComap Γ h)⁻¹ • t)
 
-theorem cosetCocycle_one₄ (t : Γ ⧸ Δ.subgroupOf Γ) : cosetRepresentativeCocycle y (1 : Γ.comap gal) t = 1 := by simp [cosetRepresentativeCocycle]
-
 theorem cosetCocycle_mul₃ (h h' : Γ.comap gal) (t : Γ ⧸ Δ.subgroupOf Γ) : cosetRepresentativeCocycle y (h * h') t = cosetRepresentativeCocycle y h t * cosetRepresentativeCocycle y h' ((gal.subgroupComap Γ h)⁻¹ • t) := by
   simp only [cosetRepresentativeCocycle, map_mul, _root_.mul_inv_rev, mul_smul, Subgroup.coe_mul]
   group

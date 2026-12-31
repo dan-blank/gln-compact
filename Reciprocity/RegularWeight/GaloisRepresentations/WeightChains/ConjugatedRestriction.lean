@@ -18,8 +18,6 @@ theorem res_comp {l : ℕ} [Fact l.Prime] (j : Qb →+* Ql l) (σ : G) (γ : Pad
   simp only [RingHom.comp_apply, AlgEquiv.mul_apply, RingHom.coe_coe]
   rw [AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply, PadicHodge.res_spec]
 
-theorem coe_smul' (g : G) (x : Zb) : ((g • x : Zb) : Qb) = g (x : Qb) := rfl
-
 theorem ind_conj {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {Q P : Ideal Zb} (σ : G) (hI : PadicHodge.Ind j Q)
     (hP : P = σ • Q) : PadicHodge.Ind (j.comp ((σ⁻¹ : G) : Qb →+* Qb)) P := by
   intro x

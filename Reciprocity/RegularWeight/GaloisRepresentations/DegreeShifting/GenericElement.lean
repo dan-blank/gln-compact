@@ -21,9 +21,6 @@ def InE (c : Ol l) : Prop := (c : Ql l) ∈ E
 
 variable {E}
 
-lemma memCoefficientField_mul {a b : Ol l} (ha : InE E a) (hb : InE E b) : InE E (a * b) := by
-  unfold InE at *; push_cast; exact E.mul_mem ha hb
-
 lemma memCoefficientField_pow {a : Ol l} (ha : InE E a) (n : ℕ) : InE E (a ^ n) := by
   unfold InE at *; push_cast; exact pow_mem ha n
 

@@ -1,7 +1,6 @@
 import Reciprocity.FontaineMazur.Local.Periods.HodgeTateRange.SemistableNoPoles
 import Reciprocity.FontaineMazur.Local.Periods.HodgeTateRange.Semistable
 import Reciprocity.FontaineMazur.Local.Periods.HodgeTateRange.Tensor
-import Reciprocity.FontaineMazur.Local.Periods.HodgeTateRange.Statement
 import Reciprocity.FontaineMazur.DeRham.Kummer.DeRhamLattice
 
 noncomputable section
@@ -64,13 +63,6 @@ variable {Ω K : Type} [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed �
 
 def IsLocalCoefficient (f : Gal(Ω/K) → ℚ_[ℓ]) : Prop := ∃ F ∈ deRhamFunctions ℓ,
   (∀ g σ, inclusion Ω K σ = restrict e g → F g = f σ) ∧ ∀ g, restrict e g ∉ (inclusion Ω K).range → F g = 0
-
-variable {e} in
-theorem IsLocalCoefficient.inv {f : Gal(Ω/K) → ℚ_[ℓ]} (h : IsLocalCoefficient e f) :
-    IsLocalCoefficient e fun σ => f σ⁻¹ := by
-  obtain ⟨F, mem, inside, outside⟩ := h
-  exact ⟨_, inv_mem_deRhamFunctions F mem, fun g σ h => inside _ _ (by rw [map_inv, map_inv, h]),
-    fun g h => outside _ (by rwa [map_inv, inv_mem_iff])⟩
 
 theorem isLocalCoefficient {ρ : Gal(Ω/K) →* GL (Fin r) 𝕜} (hρ : Continuous ρ) (co : CoefficientsIn (ℓ := ℓ) ⊤ ρ)
     (φ : Module.Dual ℚ_[ℓ] (Fin r → 𝕜)) (v) : IsLocalCoefficient e fun σ => φ ((ρ σ).val *ᵥ v) := by
@@ -171,56 +163,8 @@ theorem exists_eq_sum_toB {d} (inv : IsInvariant e ρ d) :
   choose a ha using mem
   exact ⟨n, a, v, by simpa only [ha] using sum⟩
 
-set_option maxHeartbeats 800000 in
-theorem sum_toB_eq_zero {S} (span : Submodule.span (DeRhamPeriods ℓ) S = ⊤) (inv : ∀ d ∈ S, IsInvariant e ρ d) {n : ℕ}
-    {a : Fin n → DeRhamPeriodRingPlus₂ ℓ (PadicAlgClosureIntegers₄ ℓ)} {v : Fin n → Fin r → 𝕜} (ha : ∀ i, a i ∈ fil ℓ _ (w + 1))
-    (mem : ∑ i, toB ℓ _ (a i) ⊗ₜ v i ∈ S) : ∑ i, toB ℓ _ (a i) ⊗ₜ[ℚ_[ℓ]] v i = 0 := by
-  by_contra ne
-  obtain ⟨D, one, equivariant⟩ := exists_coordinate span mem ne
-  obtain ⟨P, _, fix, comm⟩ := exists_projection hρ v
-  have hD g σ (h : inclusion Ω K σ = restrict e g) x : action ℓ g ((D ∘ₗ P) x) = (D ∘ₗ P) ((ρ σ).val *ᵥ x) := by
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, comm]
-    exact equivariant (action ℓ g).toAlgHom _ (fun d hd => inv d hd g σ h) (P x)
-  have key := pow_mul_mem_positive e 0 w ss (by rwa [zero_add]) (D ∘ₗ P) (by rw [LinearMap.range_comp]; infer_instance)
-    (fun g σ h x => by rw [pow_zero, one_smul, hD g σ h]; rfl) fun x φ =>
-    ⟨_, (isLocalCoefficient e hρ co (φ ∘ₗ D ∘ₗ P) x).inv, fun g σ h => by
-      rw [hD g⁻¹ σ⁻¹ (by rw [map_inv, map_inv, h])]; rfl⟩
-  refine (irreducible_twoPiI (ℓ := ℓ)).not_isUnit <| isUnit_of_sum_eq_one (toB_injective (ℓ := ℓ)) (w := w)
-    (fun i => ?_) (fun i => ?_) one
-  · have := ha i
-    rwa [fil_eq_pow (PadicComplexCompletion ℓ), Periods.fil_eq_span, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at this
-  · have := key (v i)
-    rwa [LinearMap.comp_apply, fix, deRhamFontainePeriod] at this
-
 end
 
 variable [Inputs.EllipticCurves]
-
-attribute [local instance high] DivisionRing.toRatAlgebra in
-set_option maxHeartbeats 800000 in
-theorem weights_of_isArithmeticRep {F : Type} [Field F] [NumberField F] {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) 𝕜}
-    (hρ : Continuous ρ) (ss : (ofMatrix ((Units.coeHom _).comp ρ)).IsSemisimpleRepresentation)
-    (ar : Monodromy.IsArithmeticRep (inclusion (AlgebraicClosure F) F) w ((Units.coeHom _).comp ρ)) (h : IsDeRham ρ) :
-    HasNonnegativeWeights ρ ∧ HasWeightsAtMost ρ w := by
-  have := Monodromy.isGalois_rat F (AlgebraicClosure F)
-  have comm {e : AlgebraicClosure F →+* 𝕜} {g σ} (h : inclusion (AlgebraicClosure F) F σ = restrict e g) x :
-      e (σ x) = g (e x) := by rw [← restrict_apply, ← h]; rfl
-  refine ⟨fun e => top_unique ((h e).ge.trans (Submodule.span_mono fun d hd => ⟨?_, hd⟩)), ?_⟩
-  · exact exists_eq_sum_toB e hρ h.coefficientsIn ss ar fun g σ h =>
-      hd g σ (action ℓ g).toAlgHom (comm h) (DeRham.Kummer.isLift_action g)
-  · rintro e _ ⟨n, a, v, ha, rfl⟩ inv
-    exact sum_toB_eq_zero e hρ h.coefficientsIn ss ar (h e) (fun d hd g σ h =>
-      hd g σ (action ℓ g).toAlgHom (comm h) (DeRham.Kummer.isLift_action g)) ha inv
-
-open Euler Traces.Galois in
-theorem _root_.FontaineMazurTheory.hodgeTateRange : HodgeTateRangeForPureRepresentations := by
-  intro F E _ _ _ _ ℓ hℓ j w r ρ S P hρ polynomials integral pure ss
-  let _ : Algebra ℚ (AlgebraicClosure F) := DivisionRing.toRatAlgebra
-  have := Monodromy.isGalois_rat F (AlgebraicClosure F)
-  exact weights_of_isArithmeticRep hρ (semisimple_iff.2 ss)
-    ⟨_, _, HasPolynomials.isArithmetic polynomials hρ integral fun 𝔭 out e α root => by
-      rw [pure 𝔭 out e α root, ← pow_residueDegree, Real.sqrt_eq_rpow, Nat.cast_pow,
-        ← Real.rpow_natCast_mul (by positivity), ← Real.rpow_mul_natCast (by positivity)]
-      congr 1; push_cast; ring, extendedTrace_inclusion ρ⟩
 
 end FontaineMazurTheory.Local.Periods.Range

@@ -417,11 +417,6 @@ end
 def PtInt : Prop := Classicality.T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ e : ∀ n, WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n) → F.𝒬₂.I n, IsIndexCompatible F e →
   ∀ K : ℕ, ∃ x : ∀ n, MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) → Ql l, (∀ᶠ n in (U : Filter ℕ), IsRingHomModPow F K n (x n)) ∧
     ∀ b, ∀ᶠ n in (U : Filter ℕ), ‖x n (b n) - yP Z e b‖ ≤ ‖(l : Ql l)‖ ^ K
-def PtEll : Prop := Classicality.T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ e : ∀ n, WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n) → F.𝒬₂.I n, IsIndexCompatible F e →
-  ∃ (j₀ : ℤ) (cg : ℕ), (∀ (K : ℕ) (x : ∀ n, MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) →+* FramedDeformation.Trc E K),
-      FramedDeformation.BoundaryPointStatements₂.ApproximatesPoint (U := U) (fun _ => K) x (yP Z e) → ∀ᶠ n in (U : Filter ℕ), EllAt F j₀ cg K n (x n)) ∧
-    ∀ n K, ∃ x : MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) →+* FramedDeformation.Trc E K,
-      (∀ o, x (MvPolynomial.C o) = NormFunctor.mkT E K (NormFunctor.incO le_rfl o)) ∧ EllAt F j₀ cg K n x
 end PointApproximationStatements
 end FramedDeformation
 end

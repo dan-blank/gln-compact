@@ -47,8 +47,4 @@ def siegel (A : Type) [CommRing A] [StarRing A] : Subgroup (UnitaryLift.EvenUnit
     show UnitaryLift.mat a⁻¹ (.inr i) (.inl j) = 0
     rw [e]
     simp [UnitaryLift.EvenFormMatrix, mul_apply, Fintype.sum_sum_type, one_apply, ha']
-abbrev resSiegel {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {L : Level S (UUa E)} (a : L.Act T)
-    (N : Type) [AddCommGroup N] [Module S N] (n : ℕ) :
-    coh a N (rationalToAdelicUnitary₂ E) n ⟶ coh a N ((rationalToAdelicUnitary₂ E).comp (siegel E).subtype) n :=
-  groupCohomology.map (siegel E).subtype (CategoryTheory.CategoryStruct.id _) n
 end IwahoriModel.VH

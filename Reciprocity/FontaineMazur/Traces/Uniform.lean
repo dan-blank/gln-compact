@@ -68,16 +68,6 @@ theorem isUniform_comp_fst [Finite Ω'] [Nonempty Ω'] :
   simp only [this] at e
   exact Nat.eq_of_mul_eq_mul_right Nat.card_pos e
 
-theorem IsUniform.piMap {ι : Type} [Finite ι] {Ω α : ι → Type} {Z : ∀ i, Ω i → α i}
-    (h : ∀ i, IsUniform (Z i)) : IsUniform fun (x : ∀ i, Ω i) i => Z i (x i) := by
-  have := Fintype.ofFinite ι
-  have key (x : ∀ i, Ω i) : Nat.card {z : ∀ i, Ω i // ∀ i, Z i (z i) = Z i (x i)} =
-      ∏ i, Nat.card {z // Z i z = Z i (x i)} :=
-    (Nat.card_congr (Equiv.subtypePiEquivPi (p := fun i z => Z i z = Z i (x i)))).trans Nat.card_pi
-  intro x y
-  simp only [funext_iff, key]
-  exact Finset.prod_congr rfl fun i _ => h i _ _
-
 theorem isUniform_of_equiv (e : A × B ≃ Ω) (h : ∀ x y, Z (e x) = Z (e y) ↔ x.1 = y.1) :
     IsUniform Z := (isUniform_comp_equiv e).1 ((isUniform_congr h).2 isUniform_fst)
 
@@ -137,10 +127,6 @@ theorem IsIndependent.congr (h : IsIndependent Z W) (hZ : ∀ x y, Z x = Z y ↔
 theorem IsIndependent.comp_equiv (h : IsIndependent Z W) (e : Ω' ≃ Ω) :
     IsIndependent (fun x => Z (e x)) fun x => W (e x) :=
   ⟨fun x y => e.surjective.exists.1 (h.exists_pair (e x) (e y)), h.pair.comp_equiv e⟩
-
-theorem IsIndependent.comp_fst (h : IsIndependent Z W) :
-    IsIndependent (fun x : Ω × Ω' => Z x.1) fun x => W x.1 :=
-  ⟨fun x y => let ⟨z, hz⟩ := h.exists_pair x.1 y.1; ⟨(z, x.2), hz⟩, h.pair.comp_fst⟩
 
 theorem IsUniform.isIndependent {W : Ω' → β} (hZ : IsUniform Z) (hW : IsUniform W) :
     IsIndependent (fun x : Ω × Ω' => Z x.1) fun x => W x.2 :=
@@ -233,18 +219,6 @@ omit [Finite Ω] in
 theorem exists_eq_comp (h : W.FactorsThrough Z) : ∃ g : α → β, W = fun x => g (Z x) :=
   have : Nonempty β := .map W ‹_›
   (factorsThrough_iff W).1 h
-
-theorem IsIndependent.mono_left (h : IsIndependent Z W) (hZ : IsUniform Z')
-    (le : Z'.FactorsThrough Z) : IsIndependent Z' W := by
-  refine ⟨fun x y => (h.exists_pair x y).imp fun _ e => ⟨le e.1, e.2⟩, ?_⟩
-  obtain ⟨g, rfl⟩ := exists_eq_comp le
-  obtain ⟨n, e, he, he'⟩ := h.exists_equiv
-  refine (isUniform_comp_equiv e).1
-    ((((h.left.comp_iff g).1 hZ).prodMap isUniform_id).comp_fst.congr fun x y => ?_)
-  simp only [he, he', Prod.mk.injEq, Subtype.val_inj]
-
-theorem IsIndependent.mono_right (h : IsIndependent Z W) (hW : IsUniform W')
-    (le : W'.FactorsThrough W) : IsIndependent Z W' := (h.symm.mono_left hW le).symm
 
 theorem IsUniform.exists_complement (hZ : IsUniform Z) (hW : IsUniform W) (le : W.FactorsThrough Z) :
     ∃ D : Ω → ℕ, IsIndependent W D ∧ ∀ x y, Z x = Z y ↔ W x = W y ∧ D x = D y := by

@@ -182,9 +182,4 @@ theorem Arrow.neg_of_leftInverse (h : S.Arrow θ x y) (k : S.IsCrudeSubgroup₂ 
     (inv : ∀ i a, f i (θ i a) = a) : S.Arrow (fun _ a => a) x fun i => (P i).neg _ :=
   (h.trans (k.to_neg f)).congr inv
 
-theorem Arrow.zero_of_surjective {f : ∀ i, A i →+ B i} (h : S.Arrow (fun i a => f i a) x y) (k : S.IsCrudeSubgroup₂ x)
-    (onto : ∀ i, Function.Surjective (f i)) : S.Arrow (fun _ a => a) (fun _ => 0) y := by
-  choose g hg using onto
-  exact ((k.from_zero g).trans h).congr hg
-
 end FontaineMazurTheory.Fine.Scale

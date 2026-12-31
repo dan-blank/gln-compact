@@ -150,9 +150,6 @@ theorem red_tw (y : X.Pt) : (twPt X e y).red.pt = y.red.pt := by
   show (specMapOfRingHom₂ (residue O) ≫ specMapOfRingHom₂ e.symm.toRingHom ≫ y.1) (closedPoint _) = (specMapOfRingHom₂ (residue O) ≫ y.1) (closedPoint _)
   rw [← Category.assoc, res_comm (K := K), Category.assoc, pt_pre (K := K)]
 
-theorem untwistPoint_reduction_pt (y : (twistedModel X e).Pt) : (untwistPoint X e y).red.pt = y.red.pt := by
-  rw [← red_tw X e (untwistPoint X e y), twistPoint_untwistPoint]
-
 theorem gen_tw (y : X.Pt) : (twPt X e y).gen = specMapOfRingHom₂ (fractionFieldAut₂ K e.symm).toRingHom ≫ y.gen := by
   have := PullbackConnectingCompatibility.g_mono X
   rw [← cancel_mono X.g]
@@ -178,9 +175,6 @@ theorem isIso_twist_genericFibre (hmd : ModelProperties Λ l) (hl : IsUnit (l : 
 
 theorem inv_twist_comp_structureMap : inv θ.τ ≫ A.f = A.f ≫ specMapOfRingHom₂ θ.σ.symm.toRingHom := by
   rw [IsIso.inv_comp_eq, ← Category.assoc, θ.ov, Category.assoc, specMap_comp_symm_self, Category.comp_id]
-
-theorem preimage_twist_specialFibre (hmd : ModelProperties Λ l) (hl : IsUnit (l : O)) (hL : LiftP O K) : θ.τ.base ⁻¹' A.sp = A.sp :=
-  ((hmd O K hl hL).2.2.2.1 (twistedModel A θ.σ) A θ.τ θ.τG θ.w).2 θ.ov |>.2
 
 variable (hG : IsIso θ.τG)
 

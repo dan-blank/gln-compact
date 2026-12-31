@@ -7,11 +7,6 @@ variable {R : Type} [CommRing R] {C C' C'' : NonnegCochainComplex R}
 theorem cohomologyMap_mk₂ (f : NonnegCochainMap C C') (j : ℕ) (z : LinearMap.ker (C.d j)) :
     f.hmap j (Submodule.Quotient.mk z) = Submodule.Quotient.mk (f.cocycleMap₃ j z) := rfl
 
-theorem cohomologyMap_congr₂ (f f' : NonnegCochainMap C C') (j : ℕ) (h : ∀ v, f.f j v = f'.f j v) (x : C.H j) :
-    f.hmap j x = f'.hmap j x := by
-  induction x using Submodule.Quotient.induction_on with
-  | H z => rw [cohomologyMap_mk₂, cohomologyMap_mk₂]; congr 1; exact Subtype.ext (h z.1)
-
 theorem cohomologyMap_comp₃ (f : NonnegCochainMap C C') (g : NonnegCochainMap C' C'') (gf : NonnegCochainMap C C'') (j : ℕ)
     (h : ∀ v, gf.f j v = g.f j (f.f j v)) (x : C.H j) : gf.hmap j x = g.hmap j (f.hmap j x) := by
   induction x using Submodule.Quotient.induction_on with
@@ -354,13 +349,10 @@ include hA
 
 theorem ax_nat (ℓ L : ℕ) (h : ℓ ≤ L) (z : SY.X (toDual L)) :
     C0 ℓ (SY.m (toDual L) (toDual ℓ) h z) = S0.m (toDual L) (toDual ℓ) h (C0 L z) := hA.1 ℓ L h z
-theorem ax_smul (ℓ : ℕ) (g : R) (hg : g ∈ R0) (z : SY.X (toDual ℓ)) (i : ℕ) : cf ℓ (g • z) i = g • cf ℓ z i :=
-  hA.2.1 ℓ g hg z i
 theorem ax_y (ℓ : ℕ) (z : SY.X (toDual ℓ)) (i : ℕ) (hi : i ≤ ℓ) :
     cf ℓ (yv • z) i = if i = 0 then 0 else cf ℓ z (i - 1) := hA.2.2.1 ℓ z i hi
 theorem ax_zero (ℓ : ℕ) (z : SY.X (toDual ℓ)) : cf ℓ z 0 = C0 ℓ z := hA.2.2.2.1 ℓ z
 theorem ax_ext (ℓ : ℕ) (z : SY.X (toDual ℓ)) (h : ∀ i ≤ ℓ, cf ℓ z i = 0) : z = 0 := hA.2.2.2.2.1 ℓ z h
-theorem ax_top (ℓ : ℕ) (z : SY.X (toDual ℓ)) (i : ℕ) (h : ℓ < i) : cf ℓ z i = 0 := hA.2.2.2.2.2.1 ℓ z i h
 theorem ax_surj (ℓ : ℕ) (f : ℕ → S0.X (toDual ℓ)) : ∃ z, ∀ i ≤ ℓ, cf ℓ z i = f i := hA.2.2.2.2.2.2.1 ℓ f
 theorem ax_sec (ℓ : ℕ) : ∃ s : S0.X (toDual ℓ) →+ SY.X (toDual ℓ), (∀ g ∈ R0, ∀ x, s (g • x) = g • s x) ∧
     ∀ x, C0 ℓ (s x) = x := hA.2.2.2.2.2.2.2.1 ℓ
@@ -526,8 +518,6 @@ theorem transition_levelwiseSum (x : ℕ → S0.lim) (ℓ L : ℕ) (h : ℓ ≤ 
 
 def limitSeriesSum (x : ℕ → S0.lim) : SY.lim :=
   ⟨fun k => levelwiseSum yv σ x (ofDual k), fun i j h => transition_levelwiseSum hA σ hσc x (ofDual j) (ofDual i) h⟩
-
-theorem limitSeriesSum_apply (x : ℕ → S0.lim) (ℓ : ℕ) : (limitSeriesSum hA σ hσc x).1 (toDual ℓ) = levelwiseSum yv σ x ℓ := rfl
 
 include hσg in
 theorem limitSeriesSum_add (x x' : ℕ → S0.lim) : limitSeriesSum hA σ hσc (x + x') = limitSeriesSum hA σ hσc x + limitSeriesSum hA σ hσc x' := by

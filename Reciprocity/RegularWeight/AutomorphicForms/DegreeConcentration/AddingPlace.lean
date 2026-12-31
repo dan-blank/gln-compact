@@ -139,40 +139,10 @@ theorem sph_same (lu : IwahoriModel.VH.LocalUnitaryEmbeddingUnique) {L' : Level 
   rw [lift_sub, map_sub, LinearMap.sub_apply, sub_eq_zero] at k1 k2
   rw [k1, k2]
 end hecke
-section low
-variable {u : UnitaryGroupDatum l} {L : Level ℂ (UUa E)} {M : Rp (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅)} {h : M.Y →ₗ[ℂ] Frm u.A.ArchimedeanUnitaryProduct (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅) u.ι u.δ}
-theorem low_absurd (hO : UnitaryTraceFormula.LocalOrbitalIntegralBasics) (lu : IwahoriModel.VH.LocalUnitaryEmbeddingUnique) (md : IsDeRhamModel u h) {S : Finset (Pl E)} {T : Type} [CommRing T] [Algebra ℂ T]
-    {a : L.Act T} (hl : UnitaryProductLevel L S) (ty : ∃ w ∈ S, TypeAt L w) {k : ℕ} {θ : T →ₐ[ℂ] ℂ} {y : M.Y} (e : Eig u a h k θ y)
-    {v : Pl E} (hv : v ∉ S) (hs : cP v ≠ v) (nl : NoLow a (matRep l.ρ) S θ v)
-    (hk : k < Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)) : False := by
-  obtain ⟨L', T', _, _, a', hL, h1, h2, h3, I, pl, n, t, t', hp, hz⟩ := nl
-  have hl' := lev_ext hO hl hv hs hL h1 h2 h3
-  obtain ⟨w, hw, tw⟩ := ty
-  have ty' := type_ext hl hw hv hL h1 h3 tw
-  obtain ⟨ψ, hψ⟩ := md L' _ T' a' hl' ⟨w, by simp [hw], ty'⟩ k
-  have iy := iso_res e.1.1 hL h3
-  have vy : InV u L' h k y := ⟨iy, e.1.2⟩
-  refine e.2.1 (hψ.inj y vy (hz k hk (ψ y) fun p => ?_))
-  rw [← hψ.hk _ y vy, sph_same lu e.1.1 iy (hp p).2.2.2.1 (hp p).2.2.2.2, e.2.2, hψ.smul _ y vy]
-end low
 theorem mid_lt (hc : 0 < Fintype.card (AutomorphicRepresentationsGL.CP E)) {m k : ℕ} (hm : m = 2 * Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E))
     (hk : Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E) < k) : m - k < Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E) := by
   have hp : 0 < Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E) := Nat.mul_pos (pow_pos Rank.pos 2) hc
   rw [hm, mul_assoc]
   omega
-theorem eigensystemMiddleDegree_holds : EigensystemMiddleDegree := by
-  intro H E _ _ hB l u M i I h hm hM md L S T _ _ a hl ty k θ y v e hv hs nl
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, in1, -, -, -, -, -, -, -, -, -, -, lu⟩ := H
-  have hO : UnitaryTraceFormula.LocalOrbitalIntegralBasics := in1.1.2.2.1
-  by_contra ne
-  rcases lt_or_gt_of_ne ne with lt | gt
-  · exact low_absurd hO lu md hl ty e hv hs nl lt
-  obtain ⟨st, s, hst⟩ := LocallySymmetricDeRham.ConjugateHodgeStar.star_of LocallySymmetricDeRham.star_holds u.ι
-  have hH := Harm.of u.w u.g hm.harm
-  obtain ⟨P, pe, pi, pp⟩ := TensorStarDegree.star_end hst hH
-  refine low_absurd hO lu md hl ty (k := Fintype.card u.ι - k) (y := P y)
-    ⟨⟨LocallySymmetricDeRham.HarmonicModuleDecomposition.iso_eqv pe e.1.1, TensorStarDegree.star_phiModuleDegree hst hH hm.rep pp e.1.2⟩, fun z => e.2.1 (pi (by rw [z, map_zero])), fun t => ?_⟩
-    hv hs nl (mid_lt (Nat.lt_of_lt_of_le Nat.zero_lt_two hB.2.2) u.dim gt)
-  exact (LocallySymmetricDeRham.InertSplitComponents.alg_eq (ρ := M) (ρ' := M) P pe _ y).symm.trans (by rw [e.2.2 t, map_smul])
 end LevelExtensionByPlace
 end AutomorphicCohomology

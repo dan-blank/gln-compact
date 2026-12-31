@@ -357,12 +357,6 @@ theorem isIntegralVector_smul (a : 𝓞 F) {v : BlockIndex₅ → F} (hv : IsInt
   obtain ⟨b, hb⟩ := hv i
   exact ⟨a * b, by rw [Pi.smul_apply, smul_eq_mul, ← hb]; push_cast; rfl⟩
 
-theorem isIntegralVector_smul_of_dvd {d c : 𝓞 F} (h : d ∣ c) {v : BlockIndex₅ → F} (hv : IsIntegralVector₂ ((d : F) • v)) : IsIntegralVector₂ ((c : F) • v) := by
-  obtain ⟨e, rfl⟩ := h
-  have := isIntegralVector_smul e hv
-  rw [smul_smul, mul_comm] at this
-  convert this using 2; push_cast; ring
-
 theorem exists_ringOfIntegers_denominator (x : F) : ∃ d : 𝓞 F, d ≠ 0 ∧ ∃ a : 𝓞 F, (a : F) = d * x := by
   obtain ⟨a, d, hd, e⟩ := IsFractionRing.div_surjective (A := 𝓞 F) x
   have hd0 : d ≠ 0 := nonZeroDivisors.ne_zero hd

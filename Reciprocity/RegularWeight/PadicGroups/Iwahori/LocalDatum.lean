@@ -1034,37 +1034,6 @@ theorem prod_surj {t t' : 𝒢} {R R' : Finset 𝒢} (hR : IsDoubleCosetTransver
   refine ⟨x, hx, y, hy, ?_⟩
   rwa [show (x * y)⁻¹ * (k * (t * t')) = y⁻¹ * (x⁻¹ * (k * t) * t') by group]
 
-def pr2 (R R' : Finset 𝒢) : Finset 𝒢 := (R ×ˢ R').image fun z => z.1 * z.2
-
-theorem prod_val (h : IwahoriCosetHypotheses K Kp Km Tp) {t t' : 𝒢} (ht : t ∈ Tp) (ht' : t' ∈ Tp) {R R' : Finset 𝒢} (hR : IsDoubleCosetTransversal₂ K t R)
-    (hR' : IsDoubleCosetTransversal₂ K t' R') : IsDoubleCosetTransversal₂ K (t * t') (pr2 R R') := by
-  refine ⟨fun z hz => ?_, fun k hk => ?_⟩
-  · obtain ⟨⟨x, y⟩, hxy, rfl⟩ := Finset.mem_image.1 hz
-    obtain ⟨hx, hy⟩ := Finset.mem_product.1 hxy
-    obtain ⟨w, hw, e⟩ := prod_cov h ht ht' hR hR' hx hy
-    exact ⟨w, h.lp hw, _, inv_mem e, by group⟩
-  · obtain ⟨x, hx, y, hy, e⟩ := prod_surj hR hR' hk
-    refine ⟨x * y, ⟨Finset.mem_image.2 ⟨(x, y), Finset.mem_product.2 ⟨hx, hy⟩, rfl⟩, e⟩, ?_⟩
-    rintro z ⟨hz, e'⟩
-    obtain ⟨⟨x', y'⟩, hxy', rfl⟩ := Finset.mem_image.1 hz
-    obtain ⟨hx', hy'⟩ := Finset.mem_product.1 hxy'
-    have : (x' * y')⁻¹ * (x * y) ∈ K := by
-      rw [show (x' * y')⁻¹ * (x * y) = ((x' * y')⁻¹ * (k * (t * t'))) * ((x * y)⁻¹ * (k * (t * t')))⁻¹ by group]
-      exact mul_mem e' (inv_mem e)
-    obtain ⟨rfl, rfl⟩ := prod_inj h ht ht' hR hR' hx' hx hy' hy this
-    rfl
-
-theorem doubleCosetTransversal_mul_injOn (h : IwahoriCosetHypotheses K Kp Km Tp) {t t' : 𝒢} (ht : t ∈ Tp) (ht' : t' ∈ Tp) {R R' : Finset 𝒢} (hR : IsDoubleCosetTransversal₂ K t R)
-    (hR' : IsDoubleCosetTransversal₂ K t' R') : Set.InjOn (fun z : 𝒢 × 𝒢 => z.1 * z.2) ↑(R ×ˢ R') := by
-  rintro ⟨x₁, y₁⟩ h₁ ⟨x₂, y₂⟩ h₂ e
-  obtain ⟨hx₁, hy₁⟩ := Finset.mem_product.1 h₁
-  obtain ⟨hx₂, hy₂⟩ := Finset.mem_product.1 h₂
-  have e' : (x₁ * y₁)⁻¹ * (x₂ * y₂) ∈ K := by
-    simp only at e
-    rw [e, inv_mul_cancel]; exact one_mem K
-  obtain ⟨rfl, rfl⟩ := prod_inj h ht ht' hR hR' hx₁ hx₂ hy₁ hy₂ e'
-  rfl
-
 end PhiModuleTheory.CosetRepresentativeProduct
 end
 end
@@ -1448,12 +1417,6 @@ theorem sum_sub_ball (𝔞 : Classicality.MonoidActionMatrices B₀ Δ Mo ϖ deg
   obtain ⟨c, hc⟩ := dvd_far 𝔞 δ this
   exact ⟨f c * μ l, by rw [hc, map_mul, map_pow]; ring⟩
 
-theorem sum_sub_sum (𝔞 : Classicality.MonoidActionMatrices B₀ Δ Mo ϖ deg C) (f : B₀ →+* B) (δ : Δ) {S : Set Mo} (j : S) (r : ℕ)
-    (μ : S → B) (T T' : Finset S) (hT : ∀ l : S, deg l ≤ deg j + C * r → l ∈ T)
-    (hT' : ∀ l : S, deg l ≤ deg j + C * r → l ∈ T') :
-    f ϖ ^ r ∣ ∑ l ∈ T, f (𝔞.a δ j l) * μ l - ∑ l ∈ T', f (𝔞.a δ j l) * μ l := by
-  have := dvd_sub (sum_sub_ball 𝔞 f δ j r μ T hT) (sum_sub_ball 𝔞 f δ j r μ T' hT')
-  rwa [sub_sub_sub_cancel_right] at this
 end ball
 
 section mono
@@ -2284,8 +2247,6 @@ def semilinearComplexHom : NonnegCochainMap (cyC 𝒜 ℬ N') (complexRestrictSc
     split_ifs
     · simp only [IntegralDuality.alternatingFaceSum, map_sum, map_zsmul]
     · exact map_zero u)
-
-theorem semilinearComplexHom_val (j : ℕ) (v : IntegralDuality.coch 𝒜.fr ℬ.fr N' j) (y) : ((semilinearComplexHom 𝒜 ℬ ρ u hρ hs).f j v).1 y = u (v.1 y) := rfl
 
 theorem semilinearComplexHom_bij (hu : Function.Bijective u) (j : ℕ) : Function.Bijective ((semilinearComplexHom 𝒜 ℬ ρ u hρ hs).f j) := by
   refine ⟨fun v w e => Subtype.ext (funext fun y => hu.1 ?_), fun w => ?_⟩

@@ -129,12 +129,6 @@ theorem power_mem_aux {l : ℕ} [Fact l.Prime] {E : Cf l} {ϖ o : OE E} {N : ℕ
     o ∈ spanAlgebraMapPow ϖ N (OE E) := by
   unfold spanAlgebraMapPow; rw [Ideal.mem_span_singleton]; simpa using h
 
-theorem norm_le_pow_of_mem_spanAlgebraMapPow {l : ℕ} [Fact l.Prime] {E : Cf l} {ϖ o : OE E} {N : ℕ} (h : o ∈ spanAlgebraMapPow ϖ N (OE E)) :
-    ‖(o : Ql l)‖ ≤ ‖(ϖ : Ql l)‖ ^ N := by
-  unfold spanAlgebraMapPow at h; rw [Ideal.mem_span_singleton] at h
-  have := LinearPaths.EvaluationMap.nrm_of_dvd (l := l) (E := E) (a := ϖ ^ N) (b := o) (by simpa using h)
-  simpa using this
-
 theorem ev_lt {x c : ℝ} (h0 : 0 ≤ x) (h1 : x < 1) (hc : 0 < c) : ∀ᶠ a : ℕ in atTop, x ^ a < c :=
   (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1).eventually (gt_mem_nhds hc)
 

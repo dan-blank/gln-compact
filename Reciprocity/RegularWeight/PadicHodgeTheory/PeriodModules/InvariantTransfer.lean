@@ -269,9 +269,6 @@ theorem embeddingComponent_padicInt (σ : Sg E) (c : ℤ_[p]) : Φ σ (PadicHodg
   rw [Φ, RingHom.comp_apply, PadicHodge.W.zB, RingHom.comp_apply, (isIota_bmaxToDeRham (PeriodCoefficientDivisibility.isCoefficientRing_integers E)).1, RingHom.comp_apply,
     ← jD_aD_eq_rD_iR, PeriodCoefficientDivisibility.pr_jD_eq_self, algClosureToBdRPlus_padicInt]
 
-theorem Φ_chi (σ : Sg E) (g : Γ p) : Φ σ (PadicHodge.W.zB p _ (chi g)) = fD p (epsL g) := by
-  rw [embeddingComponent_padicInt, cyclotomicCharacter_val_eq_algebraMap]
-
 end
 end PeriodEmbeddingComponent
 end PeriodModule

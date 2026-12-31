@@ -108,11 +108,6 @@ def push {H : Type} [Group H] [CompactGroup H] {f : K → H} (hf : Measurable f)
 @[simp] theorem push_above {H : Type} [Group H] [CompactGroup H] {f : K → H} (hf : Measurable f) (p : ℕ) (C : Set H) :
     (V.push hf).above p C = V.above p (f ⁻¹' C) := rfl
 
-theorem isClosed_support : IsClosed V.support :=
-  isClosed_iff_nhds.2 fun _ h U hU =>
-    have ⟨_, mem, supp⟩ := h _ (eventually_mem_nhds_iff.2 hU)
-    supp U mem
-
 theorem tendsto_law_of_disjoint (closed : IsClosed C) (disj : Disjoint C V.support) :
     Tendsto (fun p => (V.law p).real C) atTop (𝓝 0) := by
   refine closed.isCompact.induction_on (p := fun C => Tendsto (fun p => (V.law p).real C) atTop (𝓝 0)) (by simp)

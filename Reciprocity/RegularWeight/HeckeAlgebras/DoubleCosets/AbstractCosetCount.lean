@@ -696,12 +696,6 @@ theorem DiagonalSwapCosets.swapDiagInvSqUniformizer_mul_zM {ϖ : Ew k w} (h : ϖ
     funext l; split_ifs <;> simp [h]
   rw [this, diagonal_one, Matrix.submatrix_id_id]
 
-theorem DiagonalSwapCosets.zM_mulVec_apply (ϖ : Ew k w) (i : Fin N) (x : Fin N → Ew k w) (m : Fin N) :
-    (DiagonalSwapCosets.zM ϖ i *ᵥ x) m = (if Equiv.swap 0 i m = i then 1 else ϖ ^ 2) * x (Equiv.swap 0 i m) := by
-  simp only [DiagonalSwapCosets.zM, Matrix.mulVec, dotProduct, Matrix.submatrix_apply, id, Matrix.diagonal_apply]
-  rw [Finset.sum_eq_single (Equiv.swap 0 i m) (fun b _ hb => by simp [Ne.symm hb]) (by simp)]
-  simp
-
 theorem DiagonalSwapCosets.zM_conj_apply (ϖ : Ew k w) (i : Fin N) (Y : Matrix (Fin N) (Fin N) (Ew k w)) (r s : Fin N) :
     (DiagonalSwapCosets.swapDiagInvSqUniformizer ϖ i * Y * DiagonalSwapCosets.zM ϖ i) r s = (if r = i then 1 else (ϖ ^ 2)⁻¹) *
       Y (Equiv.swap 0 i r) (Equiv.swap 0 i s) * (if s = i then 1 else ϖ ^ 2) := by

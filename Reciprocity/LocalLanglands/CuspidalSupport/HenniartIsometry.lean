@@ -69,7 +69,6 @@ theorem nn_eq (c : St_chars) (K : CompatibilityPrerequisites) {A B Z : Isob k} (
 variable (P : Ideal (𝓞 Qb)) (hP : P.IsMaximal)
 theorem nu_eq (z : ℂ) : nu (PolarisedDeformation.pt k P hP) z = nu (ptV k (PolarisedDeformation.pt k P hP).v) z :=
   MonoidHom.ext fun a => Units.ext ((AutomorphicRepresentationsGL.Lc.om_eq_norm_cpow (x := PolarisedDeformation.pt k P hP) z a).trans (AutomorphicRepresentationsGL.Lc.om_eq_norm_cpow (x := ptV k (PolarisedDeformation.pt k P hP).v) z a).symm)
-theorem sP_eq_cuspidalSupport (A : Isob k) : sP A P hP = (isobaricSupport A (PolarisedDeformation.pt k P hP).v : Multiset (Cl (ptV k (PolarisedDeformation.pt k P hP).v))) := rfl
 theorem ip_eq_at_pt (S T : Multiset (Cl (PolarisedDeformation.pt k P hP))) : ip (x := PolarisedDeformation.pt k P hP) S T = ip (x := ptV k (PolarisedDeformation.pt k P hP).v) S T := rfl
 theorem tw_eq' (μ : Chr (PolarisedDeformation.pt k P hP)) : tw (x := PolarisedDeformation.pt k P hP) μ = tw (x := ptV k (PolarisedDeformation.pt k P hP).v) μ := rfl
 theorem nn_pt (c : St_chars) (K : CompatibilityPrerequisites) {A B Z : Isob k} (uA : AutomorphicTensorProduct.Unit A) (uB : AutomorphicTensorProduct.Unit B) (uZ : AutomorphicTensorProduct.Unit Z) (h : AutomorphicTensorProduct.IsWeakTensorProduct₂ A (dualI B) Z)

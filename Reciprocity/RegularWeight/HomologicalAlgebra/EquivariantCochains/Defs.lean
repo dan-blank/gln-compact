@@ -287,36 +287,6 @@ def subspaceFamilyStabilizer (σ : Representation E Γ V) (F : Set (Submodule E 
   mul_mem' {a b} ha hb W hW v := by rw [map_mul, Module.End.mul_apply, ha W hW, hb W hW]
   inv_mem' {a} ha W hW v := by rw [← ha W hW, ← Module.End.mul_apply, ← map_mul]; simp
 end lines
-section levK
-open ArithmeticGroupCohomology (Level Fn transl)
-variable {S T 𝒢 Γ N : Type} [CommRing S] [CommRing T] [Algebra S T] [Group 𝒢] [Group Γ] [AddCommGroup N] [Module S N]
-theorem transl_map (u : N →ₗ[S] N) (t : MonoidAlgebra S 𝒢) (f : 𝒢 → N) (g : 𝒢) :
-    transl N t (fun y => u (f y)) g = u (transl N t f g) := by
-  induction t using MonoidAlgebra.induction_linear with
-  | zero => simp
-  | add s t hs ht => simp [hs, ht]
-  | single h c => simp [ArithmeticGroupCohomology.transl_single]
-def CommutesWithSubgroup {L : Level S 𝒢} (a : L.Act T) (K : Subgroup 𝒢) : Prop :=
-  ∀ t, ∀ k ∈ K, MonoidAlgebra.single k 1 * a.op t - a.op t * MonoidAlgebra.single k 1 ∈ L.ideal
-variable {L : Level S 𝒢} {a : L.Act T} {K : Subgroup 𝒢}
-def FnK (h : CommutesWithSubgroup a K) (κ : Representation S K N) : Submodule T (Fn a N) where
-  carrier := {f | ∀ (k : K) g, f.val (g * k) = κ k⁻¹ (f.val g)}
-  add_mem' {f f'} hf hf' k g := by
-    show f.val _ + f'.val _ = κ k⁻¹ (f.val g + f'.val g)
-    rw [hf, hf', map_add]
-  zero_mem' k g := (map_zero _).symm
-  smul_mem' t f hf k g := by
-    have h1 := congrFun (Level.Act.congr N (h t k k.2) f.2) g
-    have h2 : transl N (MonoidAlgebra.single (k : 𝒢) (1 : S)) f.val = fun y => κ k⁻¹ (f.val y) :=
-      funext fun y => by rw [ArithmeticGroupCohomology.transl_single, one_smul, hf]
-    rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, ArithmeticGroupCohomology.transl_single, one_smul] at h1
-    exact h1.trans ((congrArg (fun z => transl N (a.op t) z g) h2).trans (transl_map _ _ _ _))
-abbrev levelCoefficientRep (h : CommutesWithSubgroup a K) (κ : Representation S K N) (ι : Γ →* 𝒢) : Rep T Γ :=
-  Rep.of ((Fn.rho a N ι).subrepresentation (FnK h κ) fun γ f hf k g => by
-    show f.val _ = κ k⁻¹ (f.val _)
-    rw [← mul_assoc]; exact hf k _)
-abbrev levelCohomology (h : CommutesWithSubgroup a K) (κ : Representation S K N) (ι : Γ →* 𝒢) (n : ℕ) : ModuleCat T := groupCohomology (levelCoefficientRep h κ ι) n
-end levK
 end IntegralDuality
 end
 end
@@ -691,9 +661,6 @@ theorem isCompactCoboundary_mono {V W : Set D} (hVW : V ⊆ W) {q : ℕ} {f : Al
   cases q with
   | zero => exact h
   | succ q => obtain ⟨b, hb, rfl⟩ := h; exact ⟨b, hasCompactSupportIn_mono hVW hb, rfl⟩
-
-theorem cm_cm {C : Type} [AddCommGroup C] (φ : A →+ B) (ψ : B →+ C) {q : ℕ} (f : AlexanderSpanierCochain₂ Unit D A q) :
-    cochainCoefficientMap ψ (cochainCoefficientMap φ f) = cochainCoefficientMap (ψ.comp φ) f := rfl
 
 end CompactSupportChains
 end IntegralDuality

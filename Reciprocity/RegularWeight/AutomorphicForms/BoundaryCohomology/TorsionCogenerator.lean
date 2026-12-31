@@ -406,9 +406,6 @@ theorem fix_val {L : Subgroup G} {a : (Level.triv S L).Act T} (f : ArithmeticGro
     f.val (g * k) = f.val g :=
   (f.2 ⟨k, hk⟩ g).trans (one_smul S _)
 
-theorem rho_val {P : Type} [Group P] {L : Subgroup G} {a : (Level.triv S L).Act T} (jP : P →* G) (p : P)
-    (f : ArithmeticGroupCohomology.Fn a N) (g : G) : ArithmeticGroupCohomology.Fn.val (a := a) ((coefficientModule a (1 : Representation S P N) jP).ρ p f) g = f.val ((jP p)⁻¹ * g) := rfl
-
 variable {e : G →* G} (he : Idem e) {K K' : Subgroup G}
 include he
 
@@ -418,9 +415,6 @@ def twistedRestriction₂ (a' : (Level.triv S K).Act T) (a : (Level.triv S K').A
     show f.val (e (g * k.1) * κ) = ((Level.triv S K').χ k).val • f.val (e g * κ)
     rw [triv_chi, one_smul, map_mul, mul_assoc, he.comm k.1 κ hκ, ← mul_assoc]
     exact fix_val f (hK _ k.2) _⟩
-
-theorem twistedRestriction_val (a' : (Level.triv S K).Act T) (a : (Level.triv S K').Act T) (hK : ∀ k ∈ K', e k ∈ K) (κ : G)
-    (hκ : e κ = 1) (f : ArithmeticGroupCohomology.Fn a' N) (g : G) : (twistedRestriction₂ he a' a hK κ hκ f).val g = f.val (e g * κ) := rfl
 
 omit he in
 variable (e N) in
@@ -480,11 +474,6 @@ def twistedRestrictionLinear {σ P Γ : Type} [Group P] [Group Γ] (jP : P →* 
   toFun := twistedRestriction₂ he a' a hK κ hκ
   map_add' _ _ := rfl
   map_smul' t f := twistedRestriction_smul he a' a hK κ hκ hX t f
-
-theorem twistedRestrictionLinear_val {σ P Γ : Type} [Group P] [Group Γ] (jP : P →* G) (jΓ : Γ →* G) (a' : (Level.triv S K).Act (MvPolynomial σ S))
-    (a : (Level.triv S K').Act (MvPolynomial σ S)) (hK : ∀ k ∈ K', e k ∈ K) (κ : G) (hκ : e κ = 1) (hX : HeckeGeneratorCompatibility (N := N) (e := e) a' a)
-    (f : (coefficientModule a' (1 : Representation S P N) jP).V) (g : G) :
-    ArithmeticGroupCohomology.Fn.val (a := a) (twistedRestrictionLinear he jP jΓ a' a hK κ hκ hX f) g = ArithmeticGroupCohomology.Fn.val (a := a') f (e g * κ) := rfl
 
 theorem twistedRestrictionLinear_equivariant {σ P Γ : Type} [Group P] [Group Γ] (jP : P →* G) (jΓ : Γ →* G) (ι : Γ →* P) (hj : ∀ γ, jΓ γ = jP (ι γ))
     (a' : (Level.triv S K).Act (MvPolynomial σ S)) (a : (Level.triv S K').Act (MvPolynomial σ S)) (hK : ∀ k ∈ K', e k ∈ K)
@@ -868,19 +857,10 @@ end AutomorphicCohomology
 end
 end
 section
-
-namespace AutomorphicCohomology
-namespace InducedModuleCommutation
-theorem indM_holds : IndM := AutomorphicCohomology.ModuleCommutationModuloLevel.inducedCommutation_of_indG IntegralDuality.generalLinearInducedModule_holds
-end InducedModuleCommutation
-end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem bdAnn_of_indM (h : InducedModuleCommutation.IndM) : Classicality.T.BdAnn :=
   BoundaryAnnihilator.bdAnn_of_flagK (FlagKillingConjugation.flagK_of_standardParabolicAnnihilation (ParabolicKillingOfEmbedding.standardParabolicAnnihilation_of_embedding (EmbeddingExistence.parabolicInducedEmbedding_of_annihilation_of_vanishing
     (CohomologyAnnihilation.killC_of_iwasawa_of_shapiro adelicIwasawaApproximation_holds (orbSh_of_con OrbitDecomposition.orbCon_holds) (InducedClassVanishing.clsV_of_indM h))
     (CohomologicalDimensionGL.topC_of_cohomologicalDimension_of_inducedVanishing neatLevelCohomologicalDimension_holds inducedCohomologyVanishing_holds))))
-theorem bdAnn_holds : Classicality.T.BdAnn := bdAnn_of_indM InducedModuleCommutation.indM_holds
 end AutomorphicCohomology
 end

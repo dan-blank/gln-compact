@@ -701,38 +701,7 @@ theorem trace_groupRingRep (r : DworkFamily.St.AbsGaloisRat → Matrix (Fin m) (
   rw [show rA r w = ∑ g ∈ w.support, w g • r g from rfl, Matrix.trace_sum]
   simp [Matrix.trace_smul]
 
-theorem tend_tr {F : Fld} {rs : ℕ → DworkFamily.St.AbsGaloisRat → Matrix (Fin m) (Fin m) (Ql p)}
-    {r : DworkFamily.St.AbsGaloisRat → Matrix (Fin m) (Fin m) (Ql p)} (h : TrLim F rs r) {w : DworkFamily.St.AbsGaloisRat →₀ Ql p}
-    (hw : (↑w.support : Set DworkFamily.St.AbsGaloisRat) ⊆ DworkFamily.St.Gal F) :
-    Tendsto (fun j => (rA (rs j) w).trace) atTop (nhds (rA r w).trace) := by
-  simp only [trace_groupRingRep]
-  exact tendsto_finsetSum _ fun g hg => (h g (hw hg)).const_mul _
 end
-
-theorem skLimQ (hT : TrPowQ) : SkLim := by
-  intro p _ F m rs r c χ hc hrs hr hl hv y z hy hz ty tz hsep
-  have h0 : ∀ j, (hk m fun k => (rA (rs j) (wp y z k)).trace).det = 0 := by
-    intro j
-    have := hv j y z hy hz ty tz
-    rw [sep_iff hT, not_not] at this
-    rw [← this]
-    congr 2
-    funext k
-    rw [(wp_spec (hrs j) hy hz k).2]
-  have hlim : Tendsto (fun j => hk m fun k => (rA (rs j) (wp y z k)).trace) atTop
-      (nhds (hk m fun k => (rA r (wp y z k)).trace)) := by
-    refine tendsto_pi_nhds.2 fun a => tendsto_pi_nhds.2 fun b => ?_
-    simp only [hk, Matrix.of_apply]
-    exact tend_tr hl (wp_spec hr hy hz _).1
-  have hd := (((continuous_id (X := Matrix (Fin m) (Fin m) (Ql p))).matrix_det).tendsto _).comp hlim
-  have e0 : (hk m fun k => (rA r (wp y z k)).trace).det = 0 :=
-    tendsto_nhds_unique hd (tendsto_const_nhds.congr fun j => (h0 j).symm)
-  rw [sep_iff hT] at hsep
-  apply hsep
-  rw [← e0]
-  congr 2
-  funext k
-  rw [(wp_spec hr hy hz k).2]
 
 end RegularReciprocity.SkewFormLimit
 end
@@ -826,8 +795,6 @@ theorem trPowQ : TrPowQ := fun _ _ _ A k => DworkFamily.G.JacobiEigenspaceCharac
 
 theorem skLimF : SignApproximation.SkLimF := skewLimit_of_trace_power trPowQ
 
-theorem skLim : SignApproximation.SkLim := skLimQ trPowQ
-
 theorem exX (B : Basic) : SignApproximation.ExX := exX0 B
 
 end RegularReciprocity.SkewFormLimit
@@ -843,14 +810,6 @@ namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
 
 theorem latP : ExistsStableLattice₂ := fun l n _ k R h => UnitarySimilitudeShimura.IdempotentLifting₂.lat h
-
-theorem limP : LimP := fun l _ H Λ a J _ t b D P hD hc ht h hP E' _ hE => UnitarySimilitudeShimura.IdempotentLifting₂.limit a t b P hD hc ht h hP E' hE
-
-theorem trInt {p n : ℕ} [Fact p.Prime] {F : DworkFamily.St.Fld} {ρ : DworkFamily.St.Rep p n} (hr : DworkFamily.St.IsRep F ρ) :
-    ∀ g ∈ DworkFamily.St.Gal F, ‖(ρ g).val.trace‖ ≤ 1 := tr_int latP hr
-
-theorem trFamConst {p n : ℕ} [Fact p.Prime] {F : DworkFamily.St.Fld} {ρ : DworkFamily.St.Rep p n} (hr : DworkFamily.St.IsRep F ρ) :
-    TrFam F (fun _ => Unit) (fun _ _ g => (ρ g).val) (fun g => (ρ g).val) := trFam_const latP hr
 
 theorem iLs (hSD : SplitDense) : ILs := iLs_of RegularReciprocity.basic latP hSD
 
@@ -914,7 +873,6 @@ theorem unifC : ConjugateUniformiserUnit := by
   exact mul_inv_cancel₀ (SymplecticTransfer.residueCard_pos₃ w).ne'
 
 theorem locPol : LocPol := locPol_of lCh unifC sphAll sphIff satC
-theorem ihEvN : IhEvN := ihEvN_loc locPol
 theorem congIn : CongIn := congIn_loc locPol
 
 end RegularReciprocity.LatticeLimitTrace

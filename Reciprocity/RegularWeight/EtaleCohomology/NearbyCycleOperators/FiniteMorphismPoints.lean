@@ -810,9 +810,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 variable {Λ : Type} [CommRing Λ] {l : ℕ}
-theorem zigApi (p : PieceCalculus Λ) : ZigzagOperatorLaws Λ := fun _ _ _ _ _ hK' hK =>
-  ⟨fun ζ s' s _ b => ZigzagOperatorMap.exists_linearMap_zigzag_isOp_iff p ζ s' s b,
-    fun ζ ζ' h h₁ h₂ β χ e1 e2 e3 s' s ha => ZigzagOperatorMap.zigzag_admissible_and_isOp_of_map p hK' hK ζ ζ' h h₁ h₂ β χ e1 e2 e3 s' s ha⟩
 theorem opZigP (p : PieceCalculus Λ) (a : ModelBasicProperties Λ l) (t : TraceProperties Λ) : ZigzagOperatorOfProperBaseChange Λ l := by
   intro O K _ _ _ _ _ hl hL A' A γ ζ hp hP s' s hγ hζ b y z
   have h1 := (a O K hl hL).1
@@ -827,7 +824,6 @@ theorem opDefP (p : PieceCalculus Λ) (a : ModelBasicProperties Λ l) (g : GcPt 
   have : IsFinite γ.e := hg.2.2.1
   exact ⟨ZigzagOfCorrespondence.isTrace_genericTrace γ, ZigzagOfCorrespondence.tr_spec γ (h1 γ.C).2.2.1 (h1 γ.C).2.2.2.1 (h1 A).2.2.2.1,
     fun x _ => WeightedFibreOperator.opDef_wt γ x, fun s' s _ b y z => ZigzagOfCorrespondence.op_spec p γ hp (h1 γ.C).2.2.1 s' s b y z⟩
-theorem opDef (p : PieceCalculus Λ) (a : ModelBasicProperties Λ l) (g : GcPt l) (t : TraceProperties Λ) : OpDef Λ l := operator_defined_of_properBaseChange (opDefP p a g t)
 end NearbyCycles
 end
 end

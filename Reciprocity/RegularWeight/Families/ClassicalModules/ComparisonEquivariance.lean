@@ -1311,6 +1311,5 @@ section
 namespace ChangeOfWeight
 theorem locExOf (h7 : PhiModuleTheory.O.ClEnd) : T.LocEx :=
   locExHolds famExHolds clCmpHolds accNHolds badFinHolds stdExHolds PhiModuleTheory.D.classicalQuotientSmallSlope_holds h7 PhiModuleTheory.O.badEx
-theorem stdFullOf (h7 : PhiModuleTheory.O.ClEnd) : T.StdFull := stdFullHolds h7 clCmpHolds stdExHolds
 end ChangeOfWeight
 end

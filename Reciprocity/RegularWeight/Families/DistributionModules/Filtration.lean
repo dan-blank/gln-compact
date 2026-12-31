@@ -23,8 +23,6 @@ def filt (i : ℕ) : Submodule A (J → B) where
     rw [Pi.smul_apply, Algebra.smul_def]
     exact Ideal.mul_mem_left _ _ (h j)
 
-theorem mem_fil (i : ℕ) (μ : J → B) : μ ∈ filt ϖ 𝔪 deg i ↔ ∀ j, μ j ∈ filtrationIdeal ϖ 𝔪 deg i j := Iff.rfl
-
 variable {ϖ 𝔪 deg}
 
 theorem qId_anti {i i' : ℕ} (h : i ≤ i') (j : J) : filtrationIdeal ϖ 𝔪 deg i' j ≤ filtrationIdeal (B := B) ϖ 𝔪 deg i j :=

@@ -1402,55 +1402,6 @@ theorem fin_lev (hLF : LevFin) {k : Type} [Field k] [NumberField k] {D : Dat k} 
 end LevelQuotientFiniteness
 open LevelQuotientFiniteness
 
-theorem correspondence_existence_holds (hHR : HeckeR) (hGA : GalAct) (ob : ObjectBaseChange₂) (hTG : ThetaGlob) (hSu : HeckeMapSurjective) (hCR : HeckeCompR)
-    (hLF : LevFin) : CorEx := by
-  intro k _ _ D i i' i'' δ R _ _ _ s₀ S S' S'' ω o l hinj hok hok' hfullLevelValid hm hm' hm'' h1 h2 hn1 hn2 hd1 hd2 hMδ hsm hsm' hsm'' hord
-  have c1 : ∀ a ∈ i'.K, (1 : D.G)⁻¹ * a * 1 ∈ i.K := fun a ha => by simpa using h1 ha
-  have c3 : ∀ a ∈ i''.K, δ⁻¹⁻¹ * a * δ⁻¹ ∈ i'.K := fun a ha => by simpa using hd2 a ha
-  have c4 : ∀ a ∈ i''.K, (1 : D.G)⁻¹ * a * 1 ∈ i.K := fun a ha => by simpa using h1 (h2 ha)
-  have a1 : ∃ M : ℕ, 0 < M ∧ IsUnit (M : R) ∧ ∀ y ∈ D.Λ, M • (1 : D.G) • y ∈ D.Λ ∧ M • (1 : D.G)⁻¹ • y ∈ D.Λ :=
-    ⟨1, Nat.one_pos, by simp, fun y hy => by simp [hy]⟩
-  have ainv : ∃ M : ℕ, 0 < M ∧ IsUnit (M : R) ∧ ∀ y ∈ D.Λ, M • δ⁻¹ • y ∈ D.Λ ∧ M • δ⁻¹⁻¹ • y ∈ D.Λ := by
-    obtain ⟨M, hM0, hMu, hMl⟩ := hMδ
-    exact ⟨M, hM0, hMu, fun y hy => ⟨(hMl y hy).2, by simpa using (hMl y hy).1⟩⟩
-  obtain ⟨p₁, f₁, fin₁, et₁, pt₁, -⟩ := hHR k D i i' 1 R s₀ S S' hinj hok hok' c1 (Or.inl inferInstance) hm hm' hsm hsm' a1
-  obtain ⟨p₂, f₂, fin₂, et₂, pt₂, -⟩ := hHR k D i i' δ R s₀ S S' hinj hok hok' hd1 (Or.inl inferInstance) hm hm' hsm hsm' hMδ
-  obtain ⟨q, fq, isFinite_q, etale_q₂, ptq, -⟩ := hHR k D i' i'' δ⁻¹ R s₀ S' S'' hinj hok' hfullLevelValid c3 (Or.inl inferInstance) hm' hm'' hsm' hsm'' ainv
-  obtain ⟨c, fc, -, -, ptc, -⟩ := hHR k D i i'' 1 R s₀ S S'' hinj hok hfullLevelValid c4 (Or.inl inferInstance) hm hm'' hsm hsm'' a1
-  have hp₁ : HeckePointDescription S S' 1 p₁ := ⟨f₁, pt₁⟩
-  have hp₂ : HeckePointDescription S S' δ p₂ := ⟨f₂, pt₂⟩
-  have hq : HeckePointDescription S' S'' δ⁻¹ q := ⟨fq, ptq⟩
-  have hqc : q ≫ p₂ = c := hCR k D R s₀ i'' i' i S'' S' S δ⁻¹ δ 1 q p₂ c hinj hfullLevelValid hok' hok hq hp₂ ⟨fc, ptc⟩
-    (by simp [one_mem])
-  have surjective_fst₂ := hSu k D i i' 1 R s₀ S S' p₁ hinj hok hok' hm hm' c1 fin₁ et₁ hp₁
-  have surjective_snd := hSu k D i i' δ R s₀ S S' p₂ hinj hok hok' hm hm' hd1 fin₂ et₂ hp₂
-  have surjective_q₂ := hSu k D i' i'' δ⁻¹ R s₀ S' S'' q hinj hok' hfullLevelValid hm' hm'' c3 isFinite_q etale_q₂ hq
-  obtain ⟨Δ, _, π, σ, πs, πk, gal, hσ⟩ := hGA k D i i' R s₀ S S' p₁ hinj hok hok' hm hm' hsm hsm' h1 hn1 hp₁
-  obtain ⟨Γ', _, π', σ', πs', πk', gal', -⟩ := hGA k D i i'' R s₀ S S'' (q ≫ p₂) hinj hok hfullLevelValid hm hm'' hsm hsm''
-    (h2.trans h1) hn2 (hqc ▸ ⟨fc, ptc⟩)
-  have finΔ := fin_lev hLF h1 π πs πk
-  have finΓ := fin_lev hLF (h2.trans h1) π' πs' πk'
-  obtain ⟨θ, cL, cR, dU, rel⟩ := hTG k D i i' δ R s₀ S S' ω o p₁ p₂ hinj hok hok' hm hm' hsm hsm' h1 hd1 hp₁ hp₂ hMδ
-  let Δ' : Subgroup Δ := (i.K.comap ((MulAut.conj δ⁻¹).toMonoidHom.comp i.K.subtype)).map π
-  have inv₂ : ∀ d ∈ Δ', σ d ≫ p₂ = p₂ := by
-    rintro _ ⟨a, ha, rfl⟩
-    have ha' : δ⁻¹ * a.1 * δ ∈ i.K := by simpa using ha
-    refine hCR k D R s₀ i' i' i S' S' S a.1⁻¹ δ δ (σ (π a)) p₂ p₂ hinj hok' hok' hok (hσ a) hp₂ hp₂ ?_
-    simpa [mul_assoc] using i.K.inv_mem ha'
-  let C : UniformisedCompactification.Cor l S.f ω :=
-    { Y := S'.X, p₁ := p₁, p₂ := p₂, ov := by rw [f₂, f₁], fin₁ := fin₁, et₁ := et₁, fin₂ := fin₂, et₂ := et₂,
-      surjective_fst₂ := surjective_fst₂, surjective_snd := surjective_snd, Δ := Δ, finΔ := finΔ, σ := σ, gal := gal, Δ' := Δ', inv₂ := inv₂,
-      Y' := S''.X, q := q, isFinite_q := isFinite_q, etale_q₂ := etale_q₂, surjective_q₂ := surjective_q₂, Γ := Γ', finΓ := finΓ, σ' := σ', gal' := gal',
-      ord := hord Γ' π' πs' πk', θ := θ, θ₁ := cL, θ₂ := cR }
-  refine ⟨C, Iso.refl _, π, ?_, ?_, πs, πk, fun a => ?_, fun a ha => ⟨a, by simpa using ha, rfl⟩, ?_, rel, ?_⟩
-  · show HeckePointDescription S S' 1 (𝟙 S'.X ≫ p₁); rw [Category.id_comp]; exact hp₁
-  · show HeckePointDescription S S' δ (𝟙 S'.X ≫ p₂); rw [Category.id_comp]; exact hp₂
-  · show HeckePointDescription S' S' (a.1⁻¹) (𝟙 S'.X ≫ σ (π a) ≫ 𝟙 S'.X); rw [Category.id_comp, Category.comp_id]; exact hσ a
-  · intro T _ y a a' h φ₁ φ₂ v₁ v₂ e₁ e₂ g₁ g₂ b₁ b₂ x₁ x₂ u₁ u₂ t₁ t₂
-    obtain ⟨φ, -, -, Dφ, N, k₁, -, -, k₄, k₅, k₆⟩ := dU T y a a' h φ₁ φ₂ v₁ v₂ e₁ e₂ g₁ g₂ b₁ b₂ x₁ x₂ u₁ u₂ t₁ t₂
-    exact ⟨φ, Dφ, N, k₁, k₄, k₅, k₆⟩
-  · intro ℓ κ _ _ ρ Z h b s hp hκ _ _ _ hsv T _ y z₁ z₂ q₁ q₂ _ a a' h₁ h₂ h₃
-    exact HasseInvariantCharts.compat ob hok.2.2 o dU hp hκ h b s hsv T y z₁ z₂ q₁ q₂ a a' h₁ h₂ h₃
 end IwahoriModel.SG
 end
 end

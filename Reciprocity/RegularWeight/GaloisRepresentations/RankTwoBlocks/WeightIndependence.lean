@@ -177,8 +177,6 @@ namespace DeRhamReciprocity.F
 namespace WeightChoice
 namespace RepresentativeChangeAssembly
 
-theorem weightsIndependentOfRepresentatives_holds' : LastTowerStatements.WeightsIndependentOfRepresentatives := InducedWeightsIndependence.weightsIndependentOfRepresentatives_holds
-
 theorem towerBaseChangeClustered_of' (hT : LastTowerStatements.LastTowerExists) (hK : LastTowerStatements.CharactersOverTower) (hR : LastTowerStatements.RestrictionJordanTypesOverTower) (hY : LastTowerStatements.BlocksCrystallineOverTower) :
     ClusteredWeightChoice.TowerBaseChangeClustered := ClusterConditionOverTower.towerBaseChangeClustered_of hT hK hR hY
 
@@ -366,47 +364,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace DeRhamReciprocity.F
-namespace TensorPotCrystallineParts
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open InducedTensorData InducedTensorStatements₂ InducedCharacterWeights
-
-def TensorPotCrystallineFromParts : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), Cl d →
-  IsPotCrystallineWithWeights d.M (fun j => {d.aθ j}) (c1 d.θ) → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B → TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W →
-  IsRep (Gal d.L) (tn r W) ∧ AutomorphyLifting.UnrAe d.L (tn r W) ∧
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) (tn r W) ∧ IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B ∧ IsConnectedOverP B (tn r W)
-
-theorem tensorPotCrystallineFromParts_of (hp : XWp) (hz : ProductCrystallineReduction.SymProductPotCrystalline) (hi : ProductCrystallineReduction.InductionPotCrystalline) (hr : PotentiallyCrystallineClusters.BlockWeightProductLaw) : TensorPotCrystallineFromParts := by
-  intro hH p n _ ι K Y e μ r b d Z B W hcl hθ hn hreg hprd hZ hind hB hI hW
-  have := d.nM
-  have fdL : Fd d.L := d.extL.fd
-  have hZp : IsPotCrystallineWithWeights d.M (symPowerProductWeights₂ d.aθ d.an d.bn fun t => t.val + 1) Z :=
-    hz p (n - 1) (Nat.factorial n) d.M d.θ d.Yb (fun t => t.val + 1) d.eZ Z d.aθ d.an d.bn inferInstance hprd hZ
-      d.repθ (fun t => (d.blk t).aut.att.1) hθ (fun t => ProductCrystallineReduction.potCrystalline_blocks_holds hH p n ι K Y e μ r b d t)
-  have hpb := ProductCrystallineReduction.inducedSymProduct_of_product_of_induction hz hi hH p n ι K Y e μ r b d Z B hθ hn hreg hprd hZ hind hB
-  have hWu := InducedUnramifiedConjugation.unr_W d W hI
-  have hWp := hp hH p n ι K Y e μ r b d W hn hI hW
-  have ht := hH.auxiliaryHypothesis₃ p n (2 * Nat.factorial n) d.L r r W fdL d.rep d.rep hW
-  have hrr : IsConnectedOverP r r := fun _ _ _ _ _ => Relation.ReflTransGen.refl
-  have hpc := ((hH.potentiallyCrystallineAwayFromP p n d.L r r μ fdL d.rep d.rep d.pcr d.pcr hrr).2.1 _ W d.ν hW hWp).1
-  exact ⟨ht.1, ht.2.2.2.1 d.unr hWu, hpc, hpb,
-    hr hH.loc p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hZp hind hB hI hW hpc hpb⟩
-
-end TensorPotCrystallineParts
-end DeRhamReciprocity.F
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F
 namespace InducedWeightsTower
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open InducedTensorData InducedTensorStatements₂ InducedCharacterWeights FillerHypotheses
@@ -462,11 +419,6 @@ section
 namespace DeRhamReciprocity.F
 namespace TensorCrystallineAssembly
 open InducedCharacterWeights
-
-theorem tensorPotCrystallineClustered_of_parts (hp : XWp) (hb : InducedRepPotCrystalline) (hr : ClusterRelationForBlocks) : TensorPotCrystallineClustered := tensorPotCrystallineClustered_of (InducedUnramifiedConjugation.xw_of hp) hb hr
-
-theorem tensorPotCrystallineFromParts_of_parts (hp : XWp) (hz : ProductCrystallineReduction.SymProductPotCrystalline) (hi : ProductCrystallineReduction.InductionPotCrystalline) (hr : PotentiallyCrystallineClusters.BlockWeightProductLaw) : TensorPotCrystallineParts.TensorPotCrystallineFromParts :=
-  TensorPotCrystallineParts.tensorPotCrystallineFromParts_of hp hz hi hr
 
 theorem inducedPotentiallyCrystalline_holds : FillerHypotheses.InducedPotentiallyCrystalline := InducedWeightsTower.inducedPotentiallyCrystalline_of (InducedWeightsTower.inducedPotCrystallineTower_of ProductCrystallineReduction.inductionPotCrystalline_holds)
 

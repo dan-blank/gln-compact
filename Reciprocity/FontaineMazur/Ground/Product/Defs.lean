@@ -127,9 +127,6 @@ def sum : RealFiltration P.Sub := t.inl x ∔ t.inr y
 theorem inf_le_step_sum (a b : ℝ) : t.left (x.step a) ⊓ t.right (y.step b) ≤ (t.sum x y).step (a + b) :=
   RealFiltration.step_inf_step_le_step_coneAdd (t.inl x) (t.inr y) a b
 
-theorem step_sum_le_sup (a b : ℝ) : (t.sum x y).step (a + b) ≤ t.left (x.step a) ⊔ t.right (y.step b) :=
-  RealFiltration.step_coneAdd_le_sup (t.inl x) (t.inr y) a b
-
 end Tensor
 
 namespace Ground

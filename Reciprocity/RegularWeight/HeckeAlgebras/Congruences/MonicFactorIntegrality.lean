@@ -297,12 +297,6 @@ theorem bd_charpoly (X Y : Matrix (Fin m) (Fin m) A) : (bd X Y).charpoly = X.cha
   unfold bd
   rw [Matrix.charpoly_reindex, Matrix.charpoly_fromBlocks_zero₁₂]
 
-theorem bd_map (f : A →+* B) (X Y : Matrix (Fin m) (Fin m) A) : (bd X Y).map f = bd (X.map f) (Y.map f) := by
-  unfold bd
-  ext i j
-  simp only [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply]
-  rcases (finSumFinEquiv.symm i) with a | a <;> rcases (finSumFinEquiv.symm j) with b | b <;> simp
-
 end TwoBlockDiagonalCharpoly
 end AutomorphicCohomology
 end

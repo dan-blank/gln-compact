@@ -17,10 +17,6 @@ theorem truncationReduction_comp₂ (E' : Cf p) {K'' K' K : ℕ} (h1 : K' ≤ K)
   ext z
   rfl
 
-theorem truncationReduction_trans (E' : Cf p) {K'' K' K : ℕ} (h1 : K' ≤ K) (h2 : K'' ≤ K') (y : FramedDeformation.Trc E' K) :
-    truncationReduction₂ E' h2 (truncationReduction₂ E' h1 y) = truncationReduction₂ E' (h2.trans h1) y := by
-  rw [← truncationReduction_comp₂ E' h1 h2]; rfl
-
 theorem prime_pow_eq_zero_truncation (E' : Cf p) (K : ℕ) : (p : FramedDeformation.Trc E' K) ^ K = 0 := by
   rw [show (p : FramedDeformation.Trc E' K) ^ K = NormFunctor.mkT E' K ((p : OE E') ^ K) by rw [map_pow, map_natCast]]
   exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)

@@ -151,9 +151,6 @@ def sP : Matrix (UnitaryLift.EvenUnitaryIndex Rank.r) (UnitaryLift.EvenUnitaryIn
 theorem cayleyMatrix_conjTranspose : c0ᴴ = blk 1 1 (-1) 1 := by rw [c0, blockMatrix_conjTranspose]; simp
 theorem two_blk : (2 : ℂ) • blk 1 0 0 1 = blk ((2 : ℂ) • 1) 0 0 ((2 : ℂ) • 1) := by
   rw [fromBlocks_smul]; simp
-theorem cayleyMatrix_conjTranspose_mul_self : c0ᴴ * c0 = (2 : ℂ) • 1 := by
-  rw [cayleyMatrix_conjTranspose, c0, blk_mul, ← blk_one, two_blk]
-  congr 1 <;> simp [two_smul]
 theorem cayleyMatrix_mul_conjTranspose : c0 * c0ᴴ = (2 : ℂ) • 1 := by
   rw [cayleyMatrix_conjTranspose, c0, blk_mul, ← blk_one, two_blk]
   congr 1 <;> simp [two_smul]

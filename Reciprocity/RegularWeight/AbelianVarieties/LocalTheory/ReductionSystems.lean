@@ -132,11 +132,6 @@ def ReductionSystemSubspaces : Prop := ∀ (O : Type) [CommRing O] [StarRing O] 
   (L.IsOrdinaryAtPlace₂ w (S.ob p) → S.W₁ p = S.W₂ p ∧ Module.finrank (DefiniteUnitaryGroup.Ew E u) (S.W₁ p) = Rank.r) ∧
   (¬ L.IsOrdinaryAtPlace₂ w (S.ob p) → S.W₁ p ≤ S.W₂ p ∧ Module.finrank (DefiniteUnitaryGroup.Ew E u) (S.W₁ p) + 1 ≤ Rank.r ∧
     Rank.r + 1 ≤ Module.finrank (DefiniteUnitaryGroup.Ew E u) (S.W₂ p))
-def RSysEq : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ] (E : Type) [Field E] [NumberField E] (u : AutomorphyLiftingStatement.Pl E) (w : W) (t : ℕ)
-  (S : ReductionSystem κ g L w u t), (L.l : κ) = 0 → DegOne u L.l → ¬ L.l ∣ t → ∀ (p : S.P) δ δ' r φ φ', HasBoundedDenominators L.l r δ → HasBoundedDenominators L.l r δ' → S.Red p δ r φ → S.Red p δ' r φ' →
-  (L.IsOrdinaryAtPlace₂ w (S.ob p) → SameInv (S.W₁ p) (S.W₂ p) δ δ' → IsoBy (S.c _) (S.c _) φ φ') ∧
-  (L.IsOrdinaryAtPlace₂ w (S.ob p) → δ ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ u (2 * Rank.r) Rank.r → r = 1 → (L.IsFrobeniusType w (S.c _) (S.c _) φ ↔ IsFLat (S.W₁ p) 1 δ))
 def LatticesOfHeckeType : Prop := ∀ (E : Type) [Field E] [NumberField E] (u : AutomorphyLiftingStatement.Pl E) (l : ℕ), DegOne u l →
   (∀ δ : LocalGL₃ u, ∃ r, ∀ r' ≥ r, HasBoundedDenominators l r' δ) ∧
   (∀ j ≤ 2 * Rank.r, ∀ δ ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ u (2 * Rank.r) j, HasBoundedDenominators l 1 δ ∧ (∀ a b, Valued.v (δ.val a b) ≤ 1) ∧
@@ -371,12 +366,6 @@ theorem approx (hd : DegOne u l) (hp : l.Prime) (c : u.adicCompletionIntegers E)
 theorem isIntegralLocalVector_nsmul {y : VLf u} (hy : IsIntegralLocalVector y) (n : ℕ) : IsIntegralLocalVector (n • y) := fun i => by
   rw [Pi.smul_apply, nsmul_eq_mul, map_mul]
   exact mul_le_one' (v_le_one_nat n) (hy i)
-
-theorem isIntegralLocalVector_add {y z : VLf u} (hy : IsIntegralLocalVector y) (hz : IsIntegralLocalVector z) : IsIntegralLocalVector (y + z) := fun i =>
-  (Valuation.map_add _ _ _).trans (max_le (hy i) (hz i))
-
-theorem isIntegralLocalVector_sub {y z : VLf u} (hy : IsIntegralLocalVector y) (hz : IsIntegralLocalVector z) : IsIntegralLocalVector (y - z) := fun i =>
-  (Valuation.map_sub _ _ _).trans (max_le (hy i) (hz i))
 
 theorem clear_one (hd : DegOne u l) (c : DefiniteUnitaryGroup.Ew E u) : ∃ N : ℕ, Valued.v ((l ^ N : ℕ) • c) ≤ 1 := by
   by_cases hc : c = 0

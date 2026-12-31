@@ -370,9 +370,6 @@ theorem norm_secondRestriction_le (f : A.B) : ‖A.a2 f‖ ≤ ‖f‖ := by rw 
 
 theorem continuous_firstRestriction : Continuous A.a1 :=
   AddMonoidHomClass.continuous_of_bound A.a1 1 (fun x => by simpa using norm_firstRestriction_le A x)
-theorem continuous_secondRestriction : Continuous A.a2 :=
-  AddMonoidHomClass.continuous_of_bound A.a2 1 (fun x => by simpa using norm_secondRestriction_le A x)
-
 theorem norm_frobenius_annulus (f : A.B) : ‖A.fa f‖ = ‖A.a2 f‖ ^ p := A.nφ _
 
 theorem continuous_annulus_frob (hp : 0 < p) : Continuous A.fa := by

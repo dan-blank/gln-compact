@@ -216,8 +216,6 @@ theorem altS_add (n : ℕ) (w w' : (Fin n → G) → X) : IntegralDuality.altern
 
 theorem inhomogeneousRestriction_sub (H : Subgroup G) {b : ℕ} (w w' : (Fin (b + 1) → G) → X) : LatticeCoordinateStatements.inhomogeneousRestriction H (w - w') = LatticeCoordinateStatements.inhomogeneousRestriction H w - LatticeCoordinateStatements.inhomogeneousRestriction H w' := rfl
 
-theorem inhomogeneousRestriction_zero (H : Subgroup G) {b : ℕ} : LatticeCoordinateStatements.inhomogeneousRestriction H (0 : (Fin (b + 1) → G) → X) = 0 := rfl
-
 end gen
 section loc
 variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G] {ρ : ℕ} (Y : G → Fin ρ → ℚ_[p]) (H : Subgroup G)

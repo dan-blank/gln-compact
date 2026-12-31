@@ -772,13 +772,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BlockGroupAlgebraMap
-theorem mapAlg {H G V : Type} [Group H] [Group G] [AddCommGroup V] [Module ℂ V] (π : Representation ℂ G V)
-    (f : H →* G) (z : MonoidAlgebra ℂ H) :
-    π.asAlgebraHom (MonoidAlgebra.mapDomain f z) = Representation.asAlgebraHom (π.comp f : Representation ℂ H V) z := by
-  induction z using MonoidAlgebra.induction_linear with
-  | zero => simp
-  | add a b ha hb => rw [MonoidAlgebra.mapDomain_add, map_add, map_add, ha, hb]
-  | single g c => simp [MonoidAlgebra.mapDomain_single, Representation.asAlgebraHom_single]
 theorem blockDiag_mem_parahoric {F : Type} [Field F] [NumberField F] {w : Pl F} {m M : ℕ} {K : Subgroup (GL (Fin (m + m)) (Fv F w))}
     (hK : ∀ g, g ∈ K ↔ InParQ w m M g) {x y : GL (Fin m) (Fv F w)} (hx : x ∈ NormFunctor.IwahoriPowerSubgroup (v := w) m M)
     (hy : y ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin m)) : AutomorphicCohomology.blockDiagonalGL m m (x, y) ∈ K := by

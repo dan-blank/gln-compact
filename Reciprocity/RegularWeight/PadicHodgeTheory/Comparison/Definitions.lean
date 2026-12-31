@@ -21,16 +21,11 @@ open DworkFamily.St
 namespace RegularReciprocity.PadicHodgeComparison
 variable {p n : ℕ} [Fact p.Prime]
 
-theorem crys_iff (H : Subgroup (Γ p)) (ρ : LocalGaloisMatrixFunction p n) : DworkFamily.St.IsCrystallineRep H ρ ↔ PadicHodge.Crys H ρ := Iff.rfl
 theorem deRham_iff₂ (H : Subgroup (Γ p)) (ρ : LocalGaloisMatrixFunction p n) : DworkFamily.St.IsDeRhamLocalRep H ρ ↔ PadicHodge.DeR H ρ := Iff.rfl
 theorem hasHodgeTateWeights_iff (H : Subgroup (Γ p)) (ρ : LocalGaloisMatrixFunction p n) (γ : Γ p) (M : Multiset ℤ) :
     DworkFamily.St.HasHodgeTateWeightMultiset H ρ γ M ↔ PadicHodge.HasHT H ρ γ M := Iff.rfl
-theorem isRepL_iff (H : Subgroup (Γ p)) (ρ : LocalGaloisMatrixFunction p n) : DworkFamily.St.IsContinuousRepOnOpenSubgroup H ρ ↔ PadicHodge.IsRepL H ρ := Iff.rfl
 theorem semistable_iff₂ (H : Subgroup (Γ p)) (ρ : LocalGaloisMatrixFunction p n) : RegularReciprocity.St.IsSemistableRep H ρ ↔ PadicHodge.SSt H ρ := Iff.rfl
 theorem res_eq (j : Qb →+* Ql p) : DworkFamily.St.res j = PadicHodge.res j := rfl
-theorem ind_iff (j : Qb →+* Ql p) (P : Ideal Zb) : DworkFamily.St.Ind j P ↔ PadicHodge.Ind j P := Iff.rfl
-theorem locR_eq_locH (j : Qb →+* Ql p) (k : Fld) (P : Ideal Zb) : DworkFamily.St.localGaloisSubgroup j k P = PadicHodge.localGaloisComap j k P := rfl
-
 end RegularReciprocity.PadicHodgeComparison
 end
 section

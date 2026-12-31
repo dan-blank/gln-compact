@@ -274,17 +274,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
-namespace DeRhamPairBlocks
-
-theorem ioBlk_final : DeRhamInducedPairSetup.DeRhamInducedBlock := DeRhamInducedPairSetup.ioBlk_holds
-
-end DeRhamPairBlocks
-end DeRhamReciprocity.DeRhamPotentialAutomorphy
-
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp)

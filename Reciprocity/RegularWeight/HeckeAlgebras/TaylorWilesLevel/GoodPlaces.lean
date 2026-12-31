@@ -320,8 +320,6 @@ include hw
 theorem p_rest {u : Γ} : Fc.p w ((Fc.i w (Fc.p w u))⁻¹ * u) = 1 := by
   rw [map_mul, map_inv, Fc.pi w hw, inv_mul_cancel]
 
-theorem i_mem {k : TameTaylorWilesSystems.Gv w a} (hk : k ∈ TameTaylorWilesSystems.Kx w a) : Fc.i w k ∈ U := Fc.iU w hw k hk
-
 theorem i_cap (d k : TameTaylorWilesSystems.Gv w a) : (Fc.i w d)⁻¹ * Fc.i w k * Fc.i w d ∈ U ↔ d⁻¹ * k * d ∈ TameTaylorWilesSystems.Kx w a := by
   rw [← map_inv, ← map_mul, ← map_mul]
   refine ⟨fun h => ?_, fun h => Fc.iU w hw _ h⟩

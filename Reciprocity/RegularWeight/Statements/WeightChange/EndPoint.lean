@@ -65,13 +65,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 noncomputable section
 namespace ChangeOfWeight
 namespace T
-def PartialDilation : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (A : CompleteNoetherianLocalAlgebra E) (ι₀ : Type) [Finite ι₀] (a : ι₀ → A.R) (ϖ : OE E)
-  (c : ℕ), FiniteDimensional ℚ_[l] E → Unif ϖ → (∃ z : OPt A, ∀ i, z (a i) ∈ spanAlgebraMapPow ϖ (c + 1) (OE E)) →
-  ∃ (A' : CompleteNoetherianLocalAlgebra E) (ι : A.R →ₐ[OE E] A'.R),
-    (∀ i, ι (a i) ∈ spanAlgebraMapPow ϖ c A'.R * maximalIdeal A'.R) ∧ (∀ r : A'.R, (l : A'.R) * r = 0 → r = 0) ∧
-    (∀ (B : CompleteNoetherianLocalAlgebra E) (φ : A.R →ₐ[OE E] B.R), (∀ r : B.R, (l : B.R) * r = 0 → r = 0) →
-      (∀ i, φ (a i) ∈ spanAlgebraMapPow ϖ c B.R * maximalIdeal B.R) → ∃! φ' : A'.R →ₐ[OE E] B.R, φ'.comp ι = φ) ∧
-    ∀ y : Pt A, (∀ i, ‖y (a i)‖ < ‖((ϖ : OE E) : Ql l)‖ ^ c) → ∃! y' : Pt A', y'.comp ι = y
 def PushEx : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (R₀ R R₁ : CompleteNoetherianLocalAlgebra E) (f : R₀.R →ₐ[OE E] R.R)
   (g : R₀.R →ₐ[OE E] R₁.R), FiniteDimensional ℚ_[l] E →
   ∃ (P : CompleteNoetherianLocalAlgebra E) (f' : R₁.R →ₐ[OE E] P.R) (g' : R.R →ₐ[OE E] P.R), g'.comp f = f'.comp g ∧
@@ -97,26 +90,6 @@ def OneGood : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFun
 def EndN : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (h : ℕ)
   (V : ℕ → Ob) (η : ℕ → T) (m : Ideal T) [m.IsPrime], (∀ i, IsFiniteKilledBy 𝒦 I (V i)) →
   (∀ i < h, 𝒦.SesX (η i) (V i) (V (i + 1))) → (∀ i < h, η i ∈ m) → 𝒦.Sup m (V 0) → 𝒦.Sup m (V h)
-end T
-
-namespace T
-def SeedOne : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (l : ℕ) [Fact l.Prime]
-  (E : LocalLiftingRing.Cf l) (h l₀ a : ℕ) (s : PolarisedDeformation.PS E h →+* T) (W : Ideal (PolarisedDeformation.PS E h) → Ob) (m : Ideal T) [m.IsPrime],
-  FiniteDimensional ℚ_[l] E → l₀ ≤ h → (∀ J, IsFiniteKilledBy 𝒦 I (W J)) →
-  (∀ (J : Ideal (PolarisedDeformation.PS E h)) (x : PolarisedDeformation.PS E h), (∀ y, x * y ∈ J → y ∈ J) → 𝒦.SesX (s x) (W J) (W (J ⊔ Ideal.span {x}))) →
-  (∀ J, ∀ x ∈ J, Kills 𝒦 (s x) (W J)) → (∀ i, s (MvPowerSeries.X i) ∈ m) →
-  (∀ (J : Ideal (PolarisedDeformation.PS E h)) (P : Ideal T) (_ : P.IsPrime) j, P ≤ m → (j < a ∨ a + l₀ < j) → lgP P (𝒦.K j (W J)) = 0) →
-  (∃ (x : Ideal T) (_ : x.IsPrime), x ≤ m ∧ 𝒦.Sup x (W ⊥) ∧ ((h - l₀ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ x)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), P ≤ m → 𝒦.Sup P (W ⊥) → ringKrullDim (T ⧸ P) ≤ ((h - l₀ + 1 : ℕ) : WithBot ℕ∞)) →
-  ((Ideal.Quotient.mk I).comp s).IsIntegral →
-  OneDegAt 𝒦 (W ⊥) m (h - l₀ + 1)
-end T
-
-namespace T
-def PowerSeriesPrimeGrade : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : LocalLiftingRing.Cf l) (h k : ℕ) (𝔭 : Ideal (PolarisedDeformation.PS E h)), FiniteDimensional ℚ_[l] E →
-  𝔭.IsPrime → ringKrullDim (PolarisedDeformation.PS E h ⧸ 𝔭) + k ≤ (h + 1 : ℕ) →
-  ∃ x : Fin k → PolarisedDeformation.PS E h, (∀ i, x i ∈ 𝔭) ∧
-    ∀ i y, x i * y ∈ Ideal.span (x '' {j | j < i}) → y ∈ Ideal.span (x '' {j | j < i})
 end T
 
 namespace T

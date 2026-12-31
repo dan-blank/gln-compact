@@ -86,9 +86,6 @@ def pw (φ : N.V →+ N.V) (hφ : ∀ γ v, φ (N.ρ γ v) = N.ρ γ (φ v)) (j 
   map_zero' := Subtype.ext (funext fun y => map_zero φ)
   map_add' c c' := Subtype.ext (funext fun y => map_add φ _ _)
 
-theorem pointwiseCochainMap_val (φ : N.V →+ N.V) (hφ : ∀ γ v, φ (N.ρ γ v) = N.ρ γ (φ v)) (j : ℕ) (c : coch 𝒜.fr ℬ.fr N j) (y) :
-    (pw 𝒜 ℬ φ hφ j c).1 y = φ (c.1 y) := rfl
-
 theorem pointwise_comm_differential (φ : N.V →+ N.V) (hφ : ∀ γ v, φ (N.ρ γ v) = N.ρ γ (φ v)) (j : ℕ) (c : coch 𝒜.fr ℬ.fr N j) :
     pw 𝒜 ℬ φ hφ (j + 1) ((cyC 𝒜 ℬ N).d j c) = (cyC 𝒜 ℬ N).d j (pw 𝒜 ℬ φ hφ j c) := Subtype.ext (funext fun y => by
   show φ (if 𝒜.fr.mem (Set.range y) then alternatingFaceSum (j + 1) c.1 y else 0) =
@@ -96,10 +93,6 @@ theorem pointwise_comm_differential (φ : N.V →+ N.V) (hφ : ∀ γ v, φ (N.�
   split_ifs
   · simp only [alternatingFaceSum, map_sum, map_zsmul]
   · exact map_zero φ)
-
-theorem pointwiseCochainMap_smul (φ : N.V →+ N.V) (hφ : ∀ γ v, φ (N.ρ γ v) = N.ρ γ (φ v)) (t : T) (ht : ∀ v, φ (t • v) = t • φ v)
-    (j : ℕ) (c : coch 𝒜.fr ℬ.fr N j) : pw 𝒜 ℬ φ hφ j (t • c) = t • pw 𝒜 ℬ φ hφ j c :=
-  Subtype.ext (funext fun y => ht (c.1 y))
 
 def pointwiseCochainEquiv₂ (e : N.V ≃+ N.V) (he : ∀ γ v, e (N.ρ γ v) = N.ρ γ (e v)) (j : ℕ) : coch 𝒜.fr ℬ.fr N j ≃+ coch 𝒜.fr ℬ.fr N j :=
   have he' : ∀ γ v, e.symm (N.ρ γ v) = N.ρ γ (e.symm v) := fun γ v => e.injective (by
@@ -110,8 +103,6 @@ def pointwiseCochainEquiv₂ (e : N.V ≃+ N.V) (he : ∀ γ v, e (N.ρ γ v) = 
     right_inv := fun c => Subtype.ext (funext fun y => e.apply_symm_apply (c.1 y))
     map_add' := map_add _ }
 
-theorem pointwiseCochainEquiv_val (e : N.V ≃+ N.V) (he : ∀ γ v, e (N.ρ γ v) = N.ρ γ (e v)) (j : ℕ) (c : coch 𝒜.fr ℬ.fr N j) (y) :
-    (pointwiseCochainEquiv₂ 𝒜 ℬ e he j c).1 y = e (c.1 y) := rfl
 end PointwiseCochainEquiv
 end Classicality
 end
@@ -240,9 +231,6 @@ def psiL : IndS P F N →ₗ[R] IndS P F N where
     show ∑ x : P.rep a, fm F (doubleCosetOperator₂ P N a ψ x) ((c • f).1 _) = c • ∑ x : P.rep a, _
     rw [Finset.smul_sum]
     exact Finset.sum_congr rfl fun x _ => map_smul _ _ _)
-
-theorem doubleCosetSumMap_val (f : IndS P F N) (g : 𝒢) :
-    (psiL P F N a ψ hψ f).1 g = ∑ x : P.rep a, fm F (doubleCosetOperator₂ P N a ψ x) (f.1 (g * ((x.1 : P.Δ) : 𝒢))) := rfl
 
 theorem doubleCosetSumMap_comm_action (γ : Γ) (f : IndS P F N) : psiL P F N a ψ hψ (inducedLeftTranslation P F N γ f) = inducedLeftTranslation P F N γ (psiL P F N a ψ hψ f) :=
   Subtype.ext (funext fun g => by

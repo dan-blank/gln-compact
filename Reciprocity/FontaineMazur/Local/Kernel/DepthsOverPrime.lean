@@ -58,41 +58,6 @@ theorem fermat (hf : Off f) {p j : ℕ} (hp : p.Prime) (hj : 0 < j) {a : ℝ} (l
   refine indicator_apply_le' (fun mem => ?_) fun _ => hf.nonneg x
   simpa using ((@H (x.u - j * log p) (by simpa [Real.dist_eq] using mem)).1 x.sheet trivial).le
 
-theorem inf_prime_eq_zero (hf : Off f) {p : ℕ} (hp : p.Prime)
-    (miss : ∀ x ∈ tsupport f, ∀ j : ℤ, x.u ≠ j * log p) : κ f ⊓ P p = 0 := by
-  have := neBot h.hasCurve
-  obtain ⟨c, ψ, hc, hψ, apart, le, ge⟩ : ∃ c ψ, BaseCurve.IsDivisor c ∧ BaseCurve.IsDivisor ψ ∧ BaseCurve.Apart p c ψ ∧
-      f ≤ base c ∧ ∀ᶠ ξ in germs Q, ξ ≤ base ψ := by
-    obtain ⟨M, M0, le⟩ := hf.exists_le
-    have cpt := hf.hasCompactSupport.isCompact.image Pt.continuous_u
-    have cont : Continuous fun u : ℝ => (u : AddCircle (log p)) := AddCircle.continuous_mk' _
-    have o := (Metric.isOpen_ball (x := (0 : ℝ)) (ε := 1)).sdiff ((cpt.image cont).isClosed.preimage cont)
-    refine ⟨_, _, isDivisor_block cpt.measurableSet cpt.isBounded M0.le,
-      isDivisor_block o.measurableSet (Metric.isBounded_ball.subset fun _ h => h.1) zero_le_one, fun u j => ?_, fun x => ?_,
-      below_block (o.mem_nhds ⟨by simp, ?_⟩) one_pos⟩
-    · refine or_iff_not_imp_left.2 fun ne => indicator_of_notMem (fun mem => mem.2 ⟨u, mem_of_indicator_ne_zero ne, ?_⟩) _
-      exact QuotientAddGroup.eq.2 ⟨j, by simp⟩
-    · exact le_indicator_apply (fun _ => le x) fun no => (image_eq_zero_of_notMem_tsupport fun mem => no ⟨x, mem, rfl⟩).le
-    · rintro ⟨_, ⟨x, mem, rfl⟩, e⟩
-      obtain ⟨j, e⟩ := (AddCircle.coe_eq_zero_iff _).1 e
-      exact miss x mem j (by simpa using e.symm)
-  refine (Depth.eq_of_le_of_size_le (le_inf (h.nonneg hf) (P.nonneg p)) (le_of_forall_pos_le_add fun ε pos => ?_)).symm
-  obtain ⟨d, d0, big, e, near⟩ := ((eventually_gt_atTop 0).and ((eventually_gt_atTop (Weil.deg (c + ψ))).and
-    ((relVal_eq G V Q hf).and (lengthMod_near h hf pos)))).exists
-  obtain ⟨S, hS⟩ := h.hasCurve.exists_curve d0
-  obtain ⟨ξ, t, ξ0, ge, e, near⟩ := (tame.and (positive.and (ge.and ((e hS).and (near hS))))).exists
-  have zero := hS.unramified_base (L := 0) hp ⟨le_rfl, integrable_zero ..⟩ hc hψ one_pos apart
-  have top := pair_sup hS .zero hc.base hψ.base (fun y => by simpa using apart y.u 0)
-    (by rw [zero_add]; exact admissible_base (hc.integrable.add hψ.integrable) big)
-  simp only [zero_add, one_smul, hS.map_zero] at zero top
-  have key := contact_le_of_ge (P.nonneg p) (hS.anti hf.isDivisor hc.base le) (hS.anti t.isDivisor hψ.base ge)
-  rw [zero, top, zero_add] at key
-  have none := (key.trans (mul_nonpos_of_nonneg_of_nonpos (size_nonneg (P.nonneg p)) (sub_nonpos.2 (val_mono le_top)))).antisymm
-    (contact_nonneg (P.nonneg p) ..)
-  have near := (abs_le.1 (near _ (P.nonneg p))).2
-  rw [lengthMod_eq, none, sub_zero, mul_left_comm, e, inf_comm] at near
-  exact le_of_mul_le_mul_left (by rw [size_zero]; linarith) ξ0
-
 end IsKernel
 
 end FontaineMazurTheory.Local.Kernel

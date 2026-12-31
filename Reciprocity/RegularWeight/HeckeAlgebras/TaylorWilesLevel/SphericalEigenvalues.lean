@@ -155,9 +155,6 @@ variable {l : ℕ} [Fact l.Prime] {m : ℕ} {E : Cf l} {D : GlobalLiftingData l 
 
 def cfF (f : 𝒜.Γ → 𝒜.ι₀ → OE E) : 𝒜.Γ → 𝒜.ι₀ → Ql l := fun x j => algebraMap (OE E) (Ql l) (f x j)
 
-theorem tr_apply {w : TameTaylorWilesSystems.Pl D.L} (A : Type) [CommRing A] (g : TameTaylorWilesSystems.Gv w m) (f : 𝒜.Γ → 𝒜.ι₀ → A) (x : 𝒜.Γ) :
-    𝒜.Fc.tr w A 𝒜.ι₀ g f x = f (x * 𝒜.Fc.i w g) := rfl
-
 theorem baseChangeMap_baseChange_eq (T : Module.End (OE E) (TaylorWilesIntegralForms 𝒜 Q n)) (Φ : Module.End (Ql l) (𝒜.Γ → 𝒜.ι₀ → Ql l))
     (h : ∀ v : TaylorWilesIntegralForms 𝒜 Q n, cfF 𝒜 (T v : 𝒜.Γ → 𝒜.ι₀ → OE E) = Φ (cfF 𝒜 v)) (w : Ql l ⊗[OE E] TaylorWilesIntegralForms 𝒜 Q n) :
     kap 𝒜 Q n (T.baseChange (Ql l) w) = Φ (kap 𝒜 Q n w) := by

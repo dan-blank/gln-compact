@@ -52,8 +52,6 @@ theorem opposed_whole [β.IsLocal] : β.Opposed (P.whole Ω) (P.neg Ω) := ⟨P.
 
 def degenerationError (m x x₀ : P.Point Ω) : ℝ := dist (x ∔ m) (x₀ ∔ m) + 2 * √(β.pair m x - ⟪m, x⟫)
 
-theorem degenerationError_nonneg (m x x₀ : P.Point Ω) : 0 ≤ β.degenerationError m x x₀ := by unfold degenerationError; positivity
-
 @[simp] theorem degenerationError_relabel {A : Type} [Finite A] [Nonempty A] (e : Ω ≃ A) (m x x₀) :
     β.degenerationError (P.relabel e m) (P.relabel e x) (P.relabel e x₀) = β.degenerationError m x x₀ := by
   simp [degenerationError, ← relabel_coneAdd]
@@ -132,33 +130,6 @@ theorem abs_pair_sub_far_le (hy : Splits m m' y) (hx : Splits m m' x₀) (x) {R 
   have := mul_le_mul_of_nonneg_left low R.coe_nonneg
   rw [abs_le]
   constructor <;> linarith [norm_coneAdd_smul_mul_norm_le y m pos.ne']
-
-theorem pair_le_add_gap (hy : Splits m m' y) (hx : Splits m m' x₀) (hx' : Splits m m' x₀') (x x') :
-    β.pair y x₀ ≤ β.pair y x₀' + ‖y‖ * (β.gap x x' + β.degenerationError m x x₀ + β.degenerationError m x' x₀') := by
-  have e := sq_sqrt (sub_nonneg.2 (β.inner_le_pair m x))
-  have e' := sq_sqrt (sub_nonneg.2 (β.inner_le_pair m x'))
-  suffices (β.pair y x₀ - β.pair y x₀' -
-      ‖y‖ * (β.gap x x' + dist (x ∔ m) (x₀ ∔ m) + dist (x' ∔ m) (x₀' ∔ m))) / 2 ≤
-      (√(β.pair m x - ⟪m, x⟫) + √(β.pair m x' - ⟪m, x'⟫)) * ‖y‖ by unfold degenerationError; linarith
-  refine le_mul_of_forall_two_mul_le_sq_add_sq (by positivity) (EuclideanCone.norm_nonneg _) fun R => ?_
-  obtain rfl | pos := eq_zero_or_pos R
-  · simp [sq_nonneg]
-  have a := le_of_abs_le (h.abs_pair_sub_far_le hy hx x pos)
-  have b := neg_le_of_abs_le (h.abs_pair_sub_far_le hy hx' x' pos)
-  have c := le_of_abs_le (β.abs_four_points_gap (y ∔ R • m) (R • m) x x')
-  simp only [smul_pair, dist_coneAdd_self] at c
-  have cancel : R * (‖y‖ ^ 2 / (2 * R)) = ‖y‖ ^ 2 / 2 := by field_simp
-  have := mul_le_mul_of_nonneg_left (add_le_add (add_le_add a b) c) R.coe_nonneg
-  rw [mul_pow, add_sq, e, e']
-  linarith [show 0 ≤ (R : ℝ) ^ 2 * √(β.pair m x - ⟪m, x⟫) * √(β.pair m x' - ⟪m, x'⟫) by positivity]
-
-theorem gap_sq_le (hx : Splits m m' x₀) (hx' : Splits m m' x₀') (x x') :
-    β.gap x₀ x₀' ^ 2 ≤ (‖x₀‖ + ‖x₀'‖) * (β.gap x x' + β.degenerationError m x x₀ + β.degenerationError m x' x₀') := by
-  have a := h.pair_le_add_gap hx hx hx' x x'
-  have b := h.pair_le_add_gap hx' hx' hx x' x
-  rw [pair_self] at a b
-  rw [gap_comm] at b
-  linarith [β.gap_sq_le x₀ x₀']
 
 end Opposed
 

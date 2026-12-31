@@ -68,12 +68,6 @@ theorem deg_eq (hD : IsDivisor D) (fin : (S' D).FinDeg) :
 theorem slopesGE_bot_iff (hD : IsDivisor D) :
     SlopesGE Bundle.Sub.deg ⊥ (S' D) s ↔ SlopesGE Bundle.Sub.deg ⊥ (S (base a + D)) (s - Weil.wt a) := by rw [e.slopesGE_iff, h.sub_bot, h.sub_eq hD, h.shift, sub_eq_add_neg]
 
-theorem slopesLE_top_iff (hD : IsDivisor D) :
-    SlopesLE Bundle.Sub.deg (S' D) ⊤ s ↔ SlopesLE Bundle.Sub.deg (S (base a + D)) (S (base a)) (s - Weil.wt a) := by rw [e.slopesLE_iff, h.sub_top, h.sub_eq hD, h.shift, sub_eq_add_neg]
-
-theorem slopesGE_iff (hD : IsDivisor D) (hD' : IsDivisor D') : SlopesGE Bundle.Sub.deg (S' D') (S' D) s ↔
-    SlopesGE Bundle.Sub.deg (S (base a + D')) (S (base a + D)) (s - Weil.wt a) := by rw [e.slopesGE_iff, h.sub_eq hD', h.sub_eq hD, h.shift, sub_eq_add_neg]
-
 theorem slopesLE_iff (hD : IsDivisor D) (hD' : IsDivisor D') : SlopesLE Bundle.Sub.deg (S' D') (S' D) s ↔
     SlopesLE Bundle.Sub.deg (S (base a + D')) (S (base a + D)) (s - Weil.wt a) := by rw [e.slopesLE_iff, h.sub_eq hD', h.sub_eq hD, h.shift, sub_eq_add_neg]
 

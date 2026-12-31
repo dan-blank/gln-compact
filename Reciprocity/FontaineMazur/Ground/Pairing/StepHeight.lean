@@ -84,12 +84,6 @@ theorem lintegral_le (hx : StepHtLE x h) {g : ℝ → ℝ≥0∞} (hg : Measurab
   rw [heightMeasure, lintegral_withDensity_eq_lintegral_mul _ (measurable_height_step x) hg, mul_comm] at this
   simpa using this
 
-protected theorem translate (hx : StepHtLE x h) (c : ℝ) : StepHtLE (x.translate c) h := by
-  refine ⟨hx.1, Measure.le_iff.2 fun s hs => ?_⟩
-  rw [heightMeasure_apply, law_translate, Measure.smul_apply, Measure.map_apply (by fun_prop) hs,
-    ← (measurePreserving_add_right volume c).setLIntegral_comp_preimage hs (measurable_height_step _)]
-  simpa [step_translate, heightMeasure_apply] using hx.2 ((· + c) ⁻¹' s)
-
 protected theorem smul [E.IsNeutral] (hx : StepHtLE x h) (c : ℝ≥0) : StepHtLE (c • x) (c * h) := by
   rcases eq_or_ne c 0 with rfl | ne
   · simpa [RealFiltration.zero_smul] using stepHtLE_zero_iff.2 (htLE_zero (E := E))
@@ -148,10 +142,6 @@ end Tensor
 namespace Ground
 
 variable {ι : Type*} [Countable ι] {G : Ground Λ}
-
-theorem FiltOn.stepHtLE_coneAdd {s : Set ι} {x y : RealFiltration G.Sub} (on : G.FiltOn s x)
-    (off : G.FiltOn sᶜ y) (hx : StepHtLE x h) (hy : StepHtLE y k) : StepHtLE (x ∔ y) (h + k) :=
-  Pairing.Sum.split_sum_eq on off ▸ Tensor.stepHtLE_sum _ hx hy
 
 variable (G)
 

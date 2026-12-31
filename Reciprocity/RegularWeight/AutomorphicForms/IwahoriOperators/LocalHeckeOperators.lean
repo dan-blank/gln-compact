@@ -408,12 +408,6 @@ theorem iwEig_of_fix {K : CharactersWithLocalConditions.Fld} [NumberField K] {l 
     ⟨y, y0, fun k hk => hy k (by rw [EichlerShimuraIwahori.IwahoriOperatorsJacquetModule.iwahori_local_eq_iwahori]; exact hk)⟩
   exact ⟨_, EichlerShimuraIwahori.IwahoriEigenvalueComparison.iwEig_of_hasIwahoriEigenvector ι π w ϖ hϖ α hα⟩
 
-theorem iwEig_of_ne {K : CharactersWithLocalConditions.Fld} [NumberField K] {l m : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ)
-    (π : Cusp K (Fin m)) (w : TameTaylorWilesSystems.Pl K) (ϖ : (TameTaylorWilesSystems.Fv w)ˣ) (hϖ : TameTaylorWilesSystems.Unif ϖ) (hg : (π.loc w).Good)
-    (h : TameTaylorWilesSystems.Iso (π.loc w).π (TameTaylorWilesSystems.IwahoriSubgroup₃ w m) 1 ≠ ⊥) : ∃ u : ℕ → Ql l, FramedDeformation.IwahoriSelfPatching.HasIwahoriEigenvector₂ ι π w ϖ u := by
-  obtain ⟨y, hy, y0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-  exact iwEig_of_fix ι π w ϖ hϖ hg y y0 ((EichlerShimuraIwahori.IwahoriOperatorsJacquetModule.mem_iso _ _ y).1 hy)
-
 end FramedDeformation.IwahoriEigenvectorOfFixed
 
 end

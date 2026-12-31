@@ -62,9 +62,6 @@ theorem map (hF : HasOscillation N m M F) (φ : ℂ →+ ℂ) {c : ℝ} (hφ : �
 
 theorem const_mul (hF : HasOscillation N m M F) (c : ℂ) : HasOscillation N m (‖c‖ * M) fun g => c * F g := hF.map (.mulLeft c) (norm_mul c)
 
-theorem conj (hF : HasOscillation N m M F) : HasOscillation N m M fun g => starRingEnd ℂ (F g) := by
-  simpa using hF.map (starRingEnd ℂ) (c := 1) (by simp)
-
 theorem neg (hF : HasOscillation N m M F) : HasOscillation N m M fun g => -F g := by simpa using hF.const_mul (-1)
 
 theorem sub (hF : HasOscillation N m M F) (hF' : HasOscillation N m M' F') : HasOscillation N m (M + M') fun g => F g - F' g := hF.add hF'.neg
@@ -79,19 +76,6 @@ theorem sum {ι : Type*} (s : Finset ι) {M : ι → ℝ} {F : ι → G K n → 
   | cons i s hi ih =>
     rw [Finset.forall_mem_cons] at h
     simpa only [Finset.sum_cons] using h.1.add (ih h.2)
-
-theorem of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → G K n → ℂ} (h : ∀ᶠ i in l, HasOscillation N m M (f i))
-    (lim : ∀ g, Tendsto (f · g) l (𝓝 (F g))) : HasOscillation N m M F := by
-  induction m generalizing M F f with
-  | zero => exact fun g => le_of_tendsto (lim g).norm (h.mono fun _ h => h g)
-  | succ m ih =>
-    exact ⟨fun g => le_of_tendsto (lim g).norm (h.mono fun _ h => h.1 g),
-      fun u hu => ih (h.mono fun _ h => h.2 u hu) fun g => (lim _).sub (lim g)⟩
-
-protected theorem tsum {ι : Type*} {M : ι → ℝ} {F : ι → G K n → ℂ} (h : ∀ i, HasOscillation N m (M i) (F i)) (hM : Summable M) :
-    HasOscillation N m (∑' i, M i) fun g => ∑' i, F i g :=
-  of_tendsto (l := atTop) (.of_forall fun s => (sum s fun i _ => h i).mono (hM.sum_le_tsum s fun i _ => (h i).nonneg))
-    fun g => (hM.of_norm_bounded fun i => (h i).norm_le g).hasSum
 
 protected theorem integral {X : Type*} [MeasurableSpace X] {μ : Measure X} {M : X → ℝ} {F : X → G K n → ℂ}
     (h : ∀ᵐ x ∂μ, HasOscillation N m (M x) (F x)) (hM : Integrable M μ) (meas : ∀ g, AEStronglyMeasurable (F · g) μ) :

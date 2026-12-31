@@ -40,8 +40,6 @@ def KillingUnitExists : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U _ _ 
 def GeneratorsSmallOnSupport : Prop := ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ M s, (∀ o, o F.v₀ = true → IsSidonDirection (Z := Z) (o := o) M s) →
   ∀ o (Φ : PowerSeriesCellFamily Z o), Φ.Ok → ∀ j, ∀ z' : ConePolynomialRing F →+* Ql l, (∀ b, z' (Φ.ρ₀ b) = Φ.pointOnThirdRing b) →
     (∀ b, (∀ x : ModP Φ j, b • x = 0) → z' b = 0) → ∀ y ∈ Gen Φ 𝒢, ‖z' y‖ < 1
-def ConeLimitFiniteOfInputs : Prop := FinitenessAndCompactness → MonomialModuleCompactness → IwahoriLevelBounds → SiegelStratumInflation → ConeLimitFiniteOverWeightSpace
-def KillingUnitOfInputs : Prop := AbstractClassicality → ConcreteClassicalityData → CentralElementsAction → UnitEx → PrincipalSplitPrimeExists → RayClassFieldExists → KillingUnitExists
 def GeneratorsSmallOfInputs : Prop := IntPt → ResidualCentralCharacter → ResSep → CentralElementsAction → PrincipalSplitPrimeExists → RayClassFieldExists → GeneratorsSmallOnSupport
 end UnitTorsionStatements
 end Classicality
@@ -96,11 +94,6 @@ def BdKill : Prop := T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 
   ∀ t, DeepAnn F t → ∀ j, KillsAllFiniteCohomology Z.Pk₂.𝒟 F.PG (bdG L Rank.r) IntegralDuality.InvariantDownwardFamily.emp j (cB F N e t)
 def BdPt : Prop := T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ (N : ℕ) (e : ∀ n, WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n) → F.𝒬₂.I n), IsIndexCompatible F e →
   ∃ t, DeepAnn F t ∧ Z.ζ (cR _ (cB F N e t)) ≠ 0
-theorem bdZ_of (hK : T.BdAnn → BdKill) (hP : WeightedShifting.ProperFaceAnnihilatorPoints → T.IntPt → T.FinitenessAndCompactness → T.MonomialModuleCompactness → T.MonomialModuleProperties → BdPt) : T.BdZOf := by
-  intro hA hH hI hF hM hMA Rk l _ E L _ _ q U _ _ F Z hFo hZ hB 𝒢 h𝒢
-  obtain ⟨N, e, he, hk⟩ := hK hA l E L q U F Z hFo hZ hB 𝒢 h𝒢
-  obtain ⟨t, ht, hz⟩ := hP hH hI hF hM hMA l E L q U F Z hFo hZ hB 𝒢 h𝒢 N e he
-  exact ⟨_, hz, hk t ht⟩
 end BoundaryPointStatements
 end Classicality
 end

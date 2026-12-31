@@ -17,15 +17,6 @@ theorem mono {lo hi lo' hi' : ℤ} {k : Fld} {P : Ideal Zb} {σ : Rep n (Ol p)} 
   ⟨h.1, h.2.imp fun _ hM => ⟨hM.1, fun j hj x hx =>
     ⟨h1.trans (hM.2 j hj x hx).1, (hM.2 j hj x hx).2.trans h2⟩⟩⟩
 
-theorem iso {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} (hr : IsRep (loc k P) σ')
-    (hI : Iso (loc k P) (gen σ) (gen σ')) (h : AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ) : AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ' := by
-  obtain ⟨X, hX⟩ := hI
-  obtain ⟨⟨hl, hs⟩, M, ⟨-, hd⟩, hb⟩ := h
-  have hl' : Loc p k P σ' := ⟨hl.1, hl.2.1, hl.2.2.1, hr⟩
-  have t := fun j (hj : LocalLiftingRing.Induces j P) => PullbackIsoTwist.pull_iso (PadicHodge.trans p) (local_admissibility_laws p) hj hl.1 X hX
-  exact ⟨⟨hl', fun j hj => (t j hj).1 (hs j hj)⟩, M, ⟨hl', fun j hj =>
-    ⟨((t j hj).2.2 (hd j hj).1).1, ((t j hj).2.2 (hd j hj).1).2 _ (hd j hj).2⟩⟩, hb⟩
-
 theorem tw {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} (c : ℤ) (hr : IsRep (loc k P) σ')
     (hc : ∀ g ∈ loc k P, (gen σ' g).val = eps p g ^ c • (gen σ g).val) (h : AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ) :
     AutomorphyLifting.X.IsCrystallineWeightsIn n (lo - c) (hi - c) k P σ' := by
@@ -55,15 +46,6 @@ theorem mono {lo hi lo' hi' : ℤ} {k : Fld} {P : Ideal Zb} {σ : Rep n (Ol p)} 
     (h2 : hi ≤ hi') (h : SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ) : SemistableCompatibility.IsSemistableWeightsInRange n lo' hi' k P σ :=
   ⟨h.1, h.2.imp fun _ hM => ⟨hM.1, fun j hj x hx =>
     ⟨h1.trans (hM.2 j hj x hx).1, (hM.2 j hj x hx).2.trans h2⟩⟩⟩
-
-theorem iso {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} (hr : IsRep (loc k P) σ')
-    (hI : Iso (loc k P) (gen σ) (gen σ')) (h : SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ) : SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ' := by
-  obtain ⟨X, hX⟩ := hI
-  obtain ⟨⟨hl, hs⟩, M, ⟨-, hd⟩, hb⟩ := h
-  have hl' : Loc p k P σ' := ⟨hl.1, hl.2.1, hl.2.2.1, hr⟩
-  have t := fun j (hj : Ind j P) => PullbackIsoTwist.pull_iso (PadicHodge.trans p) (local_admissibility_laws p) hj hl.1 X hX
-  exact ⟨⟨hl', fun j hj => (t j hj).2.1 (hs j hj)⟩, M, ⟨hl', fun j hj =>
-    ⟨((t j hj).2.2 (hd j hj).1).1, ((t j hj).2.2 (hd j hj).1).2 _ (hd j hj).2⟩⟩, hb⟩
 
 theorem tw {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} (c : ℤ) (hr : IsRep (loc k P) σ')
     (hc : ∀ g ∈ loc k P, (gen σ' g).val = eps p g ^ c • (gen σ g).val) (h : SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ) :
@@ -95,15 +77,6 @@ theorem semistableBox_mono {lo hi lo' hi' : ℤ} {k : Fld} {P : Ideal Zb} {σ : 
 theorem crystallineBox_mono {lo hi lo' hi' : ℤ} {k : Fld} {P : Ideal Zb} {σ : Rep n (Ol p)} :
     lo' ≤ lo → hi ≤ hi' → AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ → AutomorphyLifting.X.IsCrystallineWeightsIn n lo' hi' k P σ :=
   CrystallineBoxMonotone.mono
-
-theorem semistableBox_of_iso {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} :
-    IsRep (loc k P) σ' → Iso (loc k P) (gen σ) (gen σ') → SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ → SemistableCompatibility.IsSemistableWeightsInRange n lo hi k P σ' :=
-  WeightBoxMonotone.iso
-
-theorem crystallineBox_of_iso {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} :
-    IsRep (loc k P) σ' → Iso (loc k P) (gen σ) (gen σ') → AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ →
-      AutomorphyLifting.X.IsCrystallineWeightsIn n lo hi k P σ' :=
-  CrystallineBoxMonotone.iso
 
 theorem semistableBox_cyclotomicTwist {lo hi : ℤ} {k : Fld} {P : Ideal Zb} {σ σ' : Rep n (Ol p)} (c : ℤ) :
     IsRep (loc k P) σ' → (∀ g ∈ loc k P, (gen σ' g).val = eps p g ^ c • (gen σ g).val) →

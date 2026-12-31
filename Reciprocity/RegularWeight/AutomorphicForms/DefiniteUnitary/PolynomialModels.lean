@@ -848,10 +848,6 @@ variable {K : Type} [Field K] {v : AbsoluteValue K ℝ}
 theorem add_le' (hv : IsNonarchimedean v) {x y : K} {t : ℝ} (hx : v x ≤ t) (hy : v y ≤ t) : v (x + y) ≤ t :=
   (hv _ _).trans (max_le hx hy)
 
-theorem sub_le' (hv : IsNonarchimedean v) {x y : K} {t : ℝ} (hx : v x ≤ t) (hy : v y ≤ t) : v (x - y) ≤ t := by
-  rw [sub_eq_add_neg]
-  exact add_le' hv hx (by rwa [AbsoluteValue.map_neg])
-
 theorem sum_le' (hv : IsNonarchimedean v) {T : Type} (s : Finset T) (f : T → K) (t : ℝ) (ht : 0 ≤ t)
     (h : ∀ i ∈ s, v (f i) ≤ t) : v (∑ i ∈ s, f i) ≤ t := by
   induction s using Finset.induction_on with
@@ -1263,8 +1259,6 @@ theorem modelCoeff_smul (m : PolynomialModel a σ) (π : K) (e) (c : K) (y : κ 
 theorem modelCoeff_sum (m : PolynomialModel a σ) (π : K) (e) {X : Type} (s : Finset X) (f : X → κ → K) :
     m.cf π e (∑ x ∈ s, f x) = ∑ x ∈ s, m.cf π e (f x) := by
   simp only [cf_eq_scaledCoefficientLinearMap, map_sum]
-theorem modelCoeff_zero (m : PolynomialModel a σ) (π : K) (e) : m.cf π e 0 = 0 := by
-  simp only [cf_eq_scaledCoefficientLinearMap, map_zero]
 theorem Bd_add (hv : IsNonarchimedean v) (m : PolynomialModel a σ) {π : K} {y z : κ → K} {r : ℝ} (hy : m.Bd v π y r)
     (hz : m.Bd v π z r) : m.Bd v π (y + z) r := fun e => by rw [modelCoeff_add]; exact nonarchimedean_add_le₂ hv (hy e) (hz e)
 theorem Bd_sub (hv : IsNonarchimedean v) (m : PolynomialModel a σ) {π : K} {y z : κ → K} {r : ℝ} (hy : m.Bd v π y r)
@@ -1277,8 +1271,6 @@ theorem Bd_smul (m : PolynomialModel a σ) {π : K} {y : κ → K} {r : ℝ} (c 
   rw [modelCoeff_smul, map_mul]; exact mul_le_mul_of_nonneg_left (hy e) (v.nonneg c)
 theorem Bd_mono (m : PolynomialModel a σ) {π : K} {y : κ → K} {r r' : ℝ} (h : r ≤ r') (hy : m.Bd v π y r) : m.Bd v π y r' :=
   fun e => (hy e).trans h
-theorem Bd_zero (m : PolynomialModel a σ) {π : K} {r : ℝ} (h0 : 0 ≤ r) : m.Bd v π 0 r := fun e => by
-  rw [modelCoeff_zero, map_zero]; exact h0
 theorem cf_eq_zero_of_not_mem_support (m : PolynomialModel a σ) (π : K) {e} {y : κ → K} (h : e ∉ (m.Φ y).support) : m.cf π e y = 0 := by
   rw [PolynomialModel.cf, CompatibilityTheory.MvPolynomial.notMem_support_iff.1 h, zero_mul]
 def Exps (m : PolynomialModel a σ) : Finset (Var I N →₀ ℕ) :=

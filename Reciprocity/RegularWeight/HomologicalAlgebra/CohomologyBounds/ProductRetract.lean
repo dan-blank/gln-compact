@@ -566,7 +566,6 @@ def twistedInducedMap : IndS P F₁ M →+ IndS P F₂ M' where
   map_add' f f' := Subtype.ext (funext fun g => by
     show fm F₂ _ (u _ (f.1 g + f'.1 g)) = fm F₂ _ (u _ (f.1 g)) + fm F₂ _ (u _ (f'.1 g))
     rw [map_add, map_add])
-theorem twistedInducedMap_val (f : IndS P F₁ M) (g : 𝒢) : (twistedInducedMap P u hn κ L hL f).1 g = fm F₂ ((κ g : A) • L) (u _ (f.1 g)) := rfl
 theorem twistedInducedMap_indU (a : σ) (f : IndS P F₁ M) : twistedInducedMap P u hn κ L hL (indU P F₁ M a f) = indU P F₂ M' a (twistedInducedMap P u hn κ L hL f) :=
   Subtype.ext (funext fun g => by
     show fm F₂ _ (u _ (∑ x ∈ P.rep a, fm F₁ (M.act x) (f.1 (g * x)))) =

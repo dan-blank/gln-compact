@@ -185,11 +185,6 @@ namespace LiftPushforwardPoints
 section
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {m : ℕ}
 
-theorem map_blk {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (M : BlockMatrix₃ m A) :
-    (M.map f).toBlocks₁₂ = M.toBlocks₁₂.map f ∧ (M.map f).toBlocks₂₁ = M.toBlocks₂₁.map f ∧
-    (M.map f).toBlocks₁₁ = M.toBlocks₁₁.map f ∧ (M.map f).toBlocks₂₂ = M.toBlocks₂₂.map f :=
-  ⟨rfl, rfl, rfl, rfl⟩
-
 theorem splitSymmetricForm_map₂ {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) :
     (SplitSymmetricForm m A).map f = SplitSymmetricForm m B := by
   unfold SplitSymmetricForm; rw [Matrix.fromBlocks_map]; simp
@@ -908,9 +903,6 @@ theorem conj_mem {R : Type} [CommRing R] (I : Ideal R) (A : GL (Fin m) R)
   refine Ideal.sum_mem _ fun k _ => Ideal.mul_mem_right _ _ ?_
   rw [Matrix.mul_apply]
   exact Ideal.sum_mem _ fun k' _ => Ideal.mul_mem_left _ _ (h _ _)
-
-theorem gen_val (ρ : Rep m (Ol l)) (g : G) (i j : Fin m) :
-    (gen ρ g).val i j = (((ρ g).val i j : Ol l) : Ql l) := rfl
 
 theorem gen_le (ρ : Rep m (Ol l)) (g : G) (i j : Fin m) : ‖(gen ρ g).val i j‖ ≤ 1 :=
   mem_padicClosureIntegers_iff_norm_le_one₂.1 ((ρ g).val i j).2

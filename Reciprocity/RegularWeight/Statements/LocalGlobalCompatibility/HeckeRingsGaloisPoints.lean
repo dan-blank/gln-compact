@@ -55,8 +55,6 @@ structure GPt (E₀ : Fld) (N : ℕ) (S : Finset (Pl F)) where
   at' : UnitaryTraceFormula.AtS ι E₀ (S : Set (Pl F)) lam r
 def galoisPointVanishingIdeal {E₀ : Fld} {N : ℕ} {S : Finset (Pl F)} {J : Type} (x : J → GPt p ι E₀ N S) : Ideal (HeckeRingUnitaryAwayS p N S) :=
   ⨅ j, RingHom.ker (MvPolynomial.eval (x j).b)
-def IsUnramifiedFamilyOutside {E₀ : Fld} {N : ℕ} {S : Finset (Pl F)} {J : Type} (x : J → GPt p ι E₀ N S) : Prop :=
-  ∀ j (w : Pl F) (v : UnitarySimilitudeShimura.Over F w), w ∉ S → Unram F v.P (x j).r
 def gI {N : ℕ} {S : Finset (Pl F)} (ℓ : ℕ) (I : Ideal (HeckeRingUnitaryAwayS p N S)) : Ideal (HeckeRingUnitaryAwayS p N S) :=
   Ideal.span {(p : HeckeRingUnitaryAwayS p N S) * gen p N S ℓ} * I
 def hyperspecialAwayLevel (n : ℕ) (S : Finset (Pl F)) : Level (Ol p) (GLa F n) :=
@@ -91,14 +89,6 @@ def FamProd : Prop := ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fac
   (S : Finset (Pl F)), 0 < a → 0 < b → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → ∃ j₁ j₂ : ℤ, ∀ (ℓ : ℕ) (J₁ J₂ : Type)
   [Fintype J₁] [Fintype J₂] (x₁ : J₁ → GPt p ι E₀ (2 * a) S) (x₂ : J₂ → GPt p ι E₀ (2 * b) S), ℓ.Prime → MiddleDegreeVanishing.SplitsCompletelyIn F ℓ →
   ∃ (J : Type) (_ : Fintype J) (x : J → GPt p ι E₀ (2 * (a + b)) S),
-    ((gI p ℓ (galoisPointVanishingIdeal p ι x)).map (siegelSatake p (a + b) S 0)).map (parabolicSatake p a b S) ≤
-      ((gI p ℓ (galoisPointVanishingIdeal p ι x₁)).map (siegelSatake p a S j₁)).map (rename Sum.inl) ⊔
-        ((gI p ℓ (galoisPointVanishingIdeal p ι x₂)).map (siegelSatake p b S j₂)).map (rename Sum.inr)
-def FamProdU : Prop := ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld) (a b : ℕ)
-  (S : Finset (Pl F)), 0 < a → 0 < b → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → ∃ j₁ j₂ : ℤ, ∀ (ℓ : ℕ) (J₁ J₂ : Type)
-  [Fintype J₁] [Fintype J₂] (x₁ : J₁ → GPt p ι E₀ (2 * a) S) (x₂ : J₂ → GPt p ι E₀ (2 * b) S), ℓ.Prime → MiddleDegreeVanishing.SplitsCompletelyIn F ℓ →
-  ∃ (J : Type) (_ : Fintype J) (x : J → GPt p ι E₀ (2 * (a + b)) S),
-    (IsUnramifiedFamilyOutside p ι x₁ → IsUnramifiedFamilyOutside p ι x₂ → IsUnramifiedFamilyOutside p ι x) ∧
     ((gI p ℓ (galoisPointVanishingIdeal p ι x)).map (siegelSatake p (a + b) S 0)).map (parabolicSatake p a b S) ≤
       ((gI p ℓ (galoisPointVanishingIdeal p ι x₁)).map (siegelSatake p a S j₁)).map (rename Sum.inl) ⊔
         ((gI p ℓ (galoisPointVanishingIdeal p ι x₂)).map (siegelSatake p b S j₂)).map (rename Sum.inr)
@@ -868,10 +858,6 @@ variable {R : Type} [CommRing R]
 theorem ite_sum (P : Prop) [Decidable P] (s : Finset ℕ) (f : ℕ → R) :
     (if P then ∑ x ∈ s, f x else 0) = ∑ x ∈ s, if P then f x else 0 := by
   split_ifs <;> simp
-
-theorem sum_range_ite_eq_of_le (N x : ℕ) (hx : x ≤ N) (φ : ℕ → R) :
-    ∑ y ∈ Finset.range (N + 1), (if x = y then φ y else 0) = φ x := by
-  rw [Finset.sum_ite_eq, if_pos (Finset.mem_range.2 (by omega))]
 
 theorem sum_sum_ite_mul_sum_sum_ite (A B C' D x y : ℕ) (f g : ℕ → ℕ → R) (c : R) :
     c * (∑ i ∈ Finset.range (A + 1), ∑ j ∈ Finset.range (B + 1), if i + j = x then f i j else 0) *

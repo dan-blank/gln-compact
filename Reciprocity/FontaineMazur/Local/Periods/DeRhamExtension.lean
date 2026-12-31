@@ -127,37 +127,6 @@ theorem IsDeRhamRep.finiteIndex (h : IsDeRhamRep H ρ) : H.FiniteIndex :=
   have := H.quotient_finite_of_isOpen h.isOpen
   H.finiteIndex_of_finite_quotient
 
-theorem IsGeometric.square (h : IsGeometric H w ρ) : IsGeometric H (w + w) fun g => ρ g ⊗ₖ ρ g where
-  one := by simp [h.one]
-  mul ha hb := by rw [h.mul ha hb, mul_kronecker_mul]
-  zero ha := by simp [h.zero ha]
-  isOpen := h.isOpen
-  continuous := continuous_matrix fun _ _ => (h.continuous.matrix_elem ..).mul (h.continuous.matrix_elem ..)
-  mem a b i j := mul_mem (h.mem a b i.1 j.1) (h.mem a b i.2 j.2)
-  isArithmetic := h.isArithmetic.imp fun _ ar => by simp only [trace_kronecker, map_mul]; exact ar.mul ar
-
-theorem IsGeometric.indicator (h : IsGeometric H w ρ) (U : Level Ω) (le : U.toSubgroup ≤ H) :
-    IsGeometric U.toSubgroup w ((U.toSubgroup : Set Gal(Ω/ℚ)).indicator ρ) where
-  one := (Set.indicator_of_mem (one_mem _) _).trans h.one
-  mul ha hb := by
-    rw [Set.indicator_of_mem ha, Set.indicator_of_mem hb, Set.indicator_of_mem (mul_mem ha hb), h.mul (le ha) (le hb)]
-  zero ha := Set.indicator_of_notMem ha _
-  isOpen := U.isOpen
-  continuous := U.isClopen.continuous_indicator h.continuous
-  mem a b i j := by
-    classical
-    convert mul_mem (h.mem a b i j) (mem_deRham_of_level (f := fun g => if U.res (a * g * b) = 1 then 1 else 0) U fun u hu g => by
-      simp only [map_mul, U.res_eq_one.2 hu, one_mul]) with g
-    have e : U.res (a * g * b) = 1 ↔ a * g * b ∈ (U.toSubgroup : Set _) := U.res_eq_one
-    simp only [Pi.mul_apply, e, Set.indicator_apply]
-    split_ifs <;> simp
-  isArithmetic := by
-    obtain ⟨bad, ar⟩ := h.isArithmetic
-    obtain ⟨bad', inertia, sub⟩ := ((eventually_inertiaOutside_le U.isOpen).and (eventually_ge_atTop bad)).exists
-    refine ⟨bad', ?_⟩
-    convert (ar.mono sub).restrict le U.isOpen inertia with g
-    exact (congrFun (Set.indicator_comp_of_zero (g := fun X : Matrix n n ℚ_[ℓ] => algebraMap _ (PadicAlgCl ℓ) X.trace) (by simp)) g).symm
-
 variable [IsAlgClosed Ω]
 
 theorem tate_mem_deRham : ⇑(tate ℓ Ω) ∈ deRham (ℓ := ℓ) Ω ⊤ := mem_deRham.2 fun e =>
@@ -177,10 +146,5 @@ theorem IsDeRhamRep.dual (h : IsDeRhamRep H ρ) (w : ℕ) : IsDeRhamRep H (twist
   mem a b i j := by
     convert mul_mem (pow_mem (Subalgebra.smul_mem _ tate_mem_deRham (tate ℓ Ω (a * b))) w) (inv_mem_deRham (h.mem b⁻¹ a⁻¹ j i)) with g
     simp [twistedDual, mul_assoc, mul_comm (tate ℓ Ω g)]
-
-theorem IsGeometric.dual (h : IsGeometric H w ρ) : IsGeometric H w (twistedDual w ρ) :=
-  ⟨h.toIsDeRhamRep.dual w, h.isArithmetic.imp fun _ ar => by
-    simpa only [twistedDual, trace_smul, trace_transpose, smul_eq_mul, map_mul, map_pow, algebraMap_tate] using
-      ar.dual (isTate_inverseCyclotomic Ω ℓ)⟩
 
 end FontaineMazurTheory.Local.Periods

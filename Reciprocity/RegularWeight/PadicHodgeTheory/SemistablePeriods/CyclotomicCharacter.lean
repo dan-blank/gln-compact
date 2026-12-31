@@ -15,20 +15,8 @@ variable {p : ℕ} [Fact p.Prime]
 
 abbrev ch (g : Γ p) : ℂ_[p] := G.eC g
 
-theorem cyclotomicCp_eq_algebraMap (g : Γ p) : ch g = ((algebraMap ℤ_[p] (Qp p) (chi g) : Qp p) : ℂ_[p]) := rfl
 theorem norm_padicInt_algebraMap_cp (a : ℤ_[p]) : ‖((algebraMap ℤ_[p] (Qp p) a : Qp p) : ℂ_[p])‖ = ‖a‖ := by
   rw [PadicComplex.norm_extends, norm_algebraMap_padicInt₆]
-theorem galoisAction_cyclotomicCp (g h : Γ p) : σC g (ch h) = ch h := by
-  rw [cyclotomicCp_eq_algebraMap, σC_coe, galois_apply_algebraMap_padicInt]
-theorem galoisAction_cyclotomicCp_pow (g h : Γ p) (j : ℕ) : σC g (ch h ^ j) = ch h ^ j := by
-  rw [map_pow, galoisAction_cyclotomicCp]
-theorem norm_cyclotomicCp (g : Γ p) : ‖ch g‖ = 1 := by
-  rw [cyclotomicCp_eq_algebraMap, norm_padicInt_algebraMap_cp]
-  exact (PadicInt.isUnit_iff.1 (cyclotomicCharacter (Qp p) p g.toRingEquiv).isUnit)
-theorem ch_pow_sub_one (g : Γ p) (j : ℕ) :
-    ch g ^ j - 1 = ((algebraMap ℤ_[p] (Qp p) (chi g ^ j - 1) : Qp p) : ℂ_[p]) := by
-  rw [cyclotomicCp_eq_algebraMap, PadicComplex.coe_eq, PadicComplex.coe_eq]; simp
-
 theorem norm_sub_le_max_cp (a b : ℂ_[p]) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (by rw [norm_neg])
 theorem nm_add (a b : ℂ_[p]) : ‖a + b‖ ≤ max ‖a‖ ‖b‖ := IsUltrametricDist.norm_add_le_max _ _
@@ -88,10 +76,6 @@ theorem smallModXi_mono {j : ℕ} (h : MemPowAinfAddFiltration κ m x) (hj : j �
   obtain ⟨r, d, rfl⟩ := h
   obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hj
   exact ⟨p ^ e * r, d, by simp only [map_mul, map_pow, map_natCast]; ring⟩
-theorem smallModXi_mono_filtration {κ' : ℕ} (h : MemPowAinfAddFiltration κ m x) (hk : κ' ≤ κ) : MemPowAinfAddFiltration κ' m x := by
-  obtain ⟨r, d, rfl⟩ := h
-  obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hk
-  exact ⟨r, xiBdRPlus p ^ e * d, by ring⟩
 theorem smallModXi_ainf (r : Ainf p) : MemPowAinfAddFiltration (p := p) κ 0 (aD p r) := ⟨r, 0, by simp⟩
 theorem smallModXi_mul (h : MemPowAinfAddFiltration κ 0 x) (h' : MemPowAinfAddFiltration κ m y) : MemPowAinfAddFiltration κ m (x * y) := by
   obtain ⟨r, d, rfl⟩ := h
@@ -166,8 +150,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 def tw (j : ℕ) (g : Γ p) (y : BdRPlus p) : BdRPlus p := fD p (epsL g : Qp p) ^ j * σDp g y
-def TA (U : Subgroup (Γ p)) (κ j n : ℕ) (y : BdRPlus p) : Prop := ∀ g ∈ U, MemPowAinfAddFiltration κ n (tw j g y - y)
-
 theorem deRham_cyclotomic_eq_ainf (g : Γ p) : fD p (epsL g : Qp p) = aD p (algebraMap ℤ_[p] (Ainf p) (chi g)) := by
   rw [cyclotomicCharacter_val_eq_algebraMap, algClosureToBdRPlus_padicInt]
 theorem theta_deRham_cyclotomic (g : Γ p) : thD p (fD p (epsL g : Qp p)) = ch g := by rw [thetaBdR_algClosureToBdRPlus]; rfl
@@ -182,13 +164,6 @@ theorem tw_sub (j : ℕ) (g : Γ p) (x y : BdRPlus p) : tw j g (x - y) = tw j g 
 theorem tw_pmul (j : ℕ) (g : Γ p) (c : ℕ) (x : BdRPlus p) :
     tw j g ((p : BdRPlus p) ^ c * x) = (p : BdRPlus p) ^ c * tw j g x := by
   simp only [tw, map_mul, map_pow, map_natCast]; ring
-theorem twistedAlmostInvariant_sub {U : Subgroup (Γ p)} {κ j n : ℕ} {x y : BdRPlus p} (hx : TA U κ j n x) (hy : TA U κ j n y) :
-    TA U κ j n (x - y) := fun g hg => by
-  rw [tw_sub, show tw j g x - tw j g y - (x - y) = (tw j g x - x) - (tw j g y - y) by ring]
-  exact smallModXi_sub (hx g hg) (hy g hg)
-theorem twistedAlmostInvariant_mono {U : Subgroup (Γ p)} {κ j n n' : ℕ} {y : BdRPlus p} (h : TA U κ j n y) (hn : n' ≤ n) :
-    TA U κ j n' y := fun g hg => smallModXi_mono (h g hg) hn
-
 theorem ex_t : ∃ (t : BdRPlus p) (u : (BdRPlus p)ˣ), t * u = xiBdRPlus p ∧ ∀ g, σDp g t = fD p (epsL g : Qp p) * t := by
   obtain ⟨t, ht, hσ, -⟩ := (PadicHodge.bdRPlusProperties_of_max_deRham (p := p) PadicHodge.max PadicHodge.drs).t
   obtain ⟨u, hu⟩ := ht
@@ -638,10 +613,6 @@ theorem smallDeRham_mono₂ {κ m j : ℕ} {y : BdRPlusWithCoefficients p A} (h 
 theorem smallDeRham_integral_mul {κ m : ℕ} {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m y) (s : AinfWithCoefficients p A) : IsSmallInDeRham p A κ m (coeffAinfToBdRPlus p A s * y) := by
   obtain ⟨r, d, rfl⟩ := h
   exact ⟨s * r, coeffAinfToBdRPlus p A s * d, by rw [map_mul]; ring⟩
-theorem smallDeRham_prime_pow_mul {κ m : ℕ} (j : ℕ) {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m y) :
-    IsSmallInDeRham p A κ (m + j) ((p : BdRPlusWithCoefficients p A) ^ j * y) := by
-  obtain ⟨r, d, rfl⟩ := h
-  exact ⟨r, p ^ j * d, by ring⟩
 theorem smallDeRham_of_prime_pow_mul (hD : T.DeRhamRingEmbedding p A) {κ m j : ℕ} {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ (m + j) ((p : BdRPlusWithCoefficients p A) ^ j * y)) :
     IsSmallInDeRham p A κ m y := by
   obtain ⟨r, d, e⟩ := h
@@ -822,25 +793,6 @@ theorem primePowDivisible_galoisAction {k : ℕ} (g : Γ p) {v : BmaxPlusWithCoe
   exact ⟨(mσ A g).M z, by rw [map_mul, map_pow, map_natCast, Mor.B_alg]⟩
 theorem galoisAction_apply_coeff (g : Γ p) (a : A) : BreuilKisin.gB (p := p) A g (BreuilKisin.aB A a) = BreuilKisin.aB A a := by
   simp [Mor.morphism_map_toBmax, Mor.morphism_map_coeff, mσ]
-
-theorem smB_gB_sub_self {H : Subgroup (Γ p)} {ρ : Γ p → Matrix σ σ A} {a : A} {m k' : ℕ} {y : σ → BmaxPlusWithCoefficients p A}
-    (hy : IsApproximateSolution H ρ a m y) (h1 : (1 : Γ p) ∈ H) {g : Γ p} (hg : g ∈ H)
-    (hρ : ∀ s t, (p : A) ^ k' ∣ ρ g s t - ρ 1 s t) (s : σ) :
-    IsPowMultipleOfAmax p A (min m k') (BreuilKisin.gB A g (y s) - y s) := by
-  have hv := hy.2.1 g hg s
-  have hw := hy.2.1 1 h1 s
-  have e1 : (fun t => BreuilKisin.gB A (1 : Γ p) (y t)) = y := funext fun t => σB_one (y t)
-  rw [e1] at hw
-  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply] at hv hw
-  have e : BreuilKisin.gB A g (y s) - y s = -BreuilKisin.gB A g (∑ t, BreuilKisin.aB A (ρ 1 s t) * y t - y s) +
-      ∑ t, BreuilKisin.aB A (ρ 1 s t - ρ g s t) * BreuilKisin.gB A g (y t) +
-      (∑ t, BreuilKisin.aB A (ρ g s t) * BreuilKisin.gB A g (y t) - y s) := by
-    simp only [map_sub, map_sum, map_mul, galoisAction_apply_coeff, sub_mul, Finset.sum_sub_distrib]; ring
-  rw [e]
-  refine primePowDivisible_add (primePowDivisible_add (primePowDivisible_neg (primePowDivisible_mono (primePowDivisible_galoisAction g hw) (min_le_left _ _)))
-    (primePowDivisible_mono (primePowDivisible_sum _ _ fun t _ => primePowDivisible_coeff_mul_of_dvd ?_ (primePowDivisible_galoisAction g (hy.1 t))) (min_le_right _ _)))
-    (primePowDivisible_mono hv (min_le_left _ _))
-  exact (dvd_sub_comm).1 (hρ s t)
 
 theorem io_gB_eq_gD_io (hA : Coef p A) (g : Γ p) (y : BmaxPlusWithCoefficients p A) : io hA (BreuilKisin.gB A g y) = gD A g (io hA y) := by
   have := (drs A hA).iota_σ g y
@@ -1048,7 +1000,6 @@ theorem integers_isDiscreteValuationRing₂ (E : PadicCoeffField p) [FiniteDimen
 variable {A : Type} [CommRing A] [Algebra ℤ_[p] A]
 abbrev modA (A : Type) [CommRing A] [Algebra ℤ_[p] A] : Module A (BmaxPlusWithCoefficients p A) := (BreuilKisin.aB A).toModule
 
-theorem zero_primePowDivisible (k : ℕ) : IsPowMultipleOfAmax p A k 0 := primePowDivisible_zero k
 theorem integral_zero {v : BmaxPlusWithCoefficients p A} (h0 : IsPowMultipleOfAmax p A 0 v) (h : ∀ n, IsPowMultipleOfAmax p A n v) : v = 0 := by
   obtain ⟨z, hz⟩ := h0
   rw [pow_zero, one_mul] at hz

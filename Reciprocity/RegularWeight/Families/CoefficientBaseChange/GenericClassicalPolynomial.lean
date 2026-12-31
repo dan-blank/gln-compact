@@ -862,9 +862,6 @@ theorem transportInv_transport (f) : trG F g N hK hθ (trF F g N hK hθ f) = f :
   show f.1 (g.symm (g x)) = f.1 x; rw [MulEquiv.symm_apply_apply])
 theorem transport_transportInv (f) : trF F g N hK hθ (trG F g N hK hθ f) = f := Subtype.ext (funext fun x => by
   show f.1 (g (g.symm x)) = f.1 x; rw [MulEquiv.apply_symm_apply])
-theorem transport_smul (r : R) (f) : trF F g N hK hθ (r • f) = r • trF F g N hK hθ f := rfl
-theorem transportInv_smul (r : R) (f) : trG F g N hK hθ (r • f) = r • trG F g N hK hθ f := rfl
-
 theorem cosetRep_unique₂ {𝒢₀ σ₀ : Type} [Group 𝒢₀] (Q : HeckeMonoidDatum Γ 𝒢₀ σ₀) (b : σ₀) (w k : 𝒢₀) (hk : k ∈ Q.K)
     (hw : w⁻¹ * (k * Q.t b) ∈ Q.K) {z₁ z₂ : Q.Δ} (h₁ : z₁ ∈ Q.rep b) (h₂ : z₂ ∈ Q.rep b) (e₁ : (z₁ : 𝒢₀)⁻¹ * w ∈ Q.K)
     (e₂ : (z₂ : 𝒢₀)⁻¹ * w ∈ Q.K) : z₁ = z₂ :=
@@ -2036,8 +2033,6 @@ namespace CoefficientExtensionTower
 open LimitCohomologyAdditive FiniteUpToPowersNakayama MatrixPresentationFibre SeriesActionBaseChange FinitenessCoefficientExtension OperatorRenamingFiniteness
 section
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l}
-theorem c0_inj {O : Type} [CommRing O] {h : ℕ} : Function.Injective (MvPowerSeries.C : O →+* MvPowerSeries (Fin h) O) :=
-  fun a b h => by simpa using congrArg MvPowerSeries.constantCoeff h
 def kap (E' : Cf l) : PS E' 0 →+* Ql l := (OE E').subtype.comp MvPowerSeries.constantCoeff
 theorem kap_C (o : OE E') : kap E' (MvPowerSeries.C o) = o := by simp [kap]
 theorem map_max {A B : Type} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B] (g : A →+* B) (hg : Function.Surjective g) :

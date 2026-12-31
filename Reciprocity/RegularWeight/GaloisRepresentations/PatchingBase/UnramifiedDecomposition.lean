@@ -277,8 +277,6 @@ def ExEll : Prop := ForallPatchingInputs fun {L} _ _ {n₀ mC l} _ {ι E} I => l
     Function.Injective w ∧ (∀ v : AdelicSymplecticBasics.Pl L, (ℓ : 𝓞 L) ∈ v.asIdeal ↔ v ∈ Set.range w) ∧ (∀ k, w (cc k) = UnitaryLift.cP (w k)) ∧
     ∀ k, Ideal.absNorm (w k).asIdeal = ℓ ∧ (∃ a, (b.ix n a).1 = w k) ∧
       {γ | FrI (w k) γ ∧ γ ∈ {γ | ∃ h ∈ Gal (Fn' n), γ = σk k * (g₀ i * h) * (σk k)⁻¹}}.Infinite
-def Asm : Prop := ExLev → ExCon → ExMod → ExBox → ExGal → ExistsPlaces → ExistsDegreeShift → ExEll → T.AutDatEx → T.AnchoredFiniteSlopeDeltaFunctor → T.AnchoredPlainDeltaFunctor →
-  GaloisSetting.WDenOf → T.BaseEx
 end PatchingBaseLevels
 end ChangeOfWeight
 end

@@ -183,8 +183,6 @@ theorem paramMatrix_apply_pair {j : ℕ} (N : PairAcrossCut j → Fin l) (x : Pa
 
 theorem mk_val (k : ℕ) : (mk hl k).val = k % l := rfl
 
-theorem mk_of_lt {k : ℕ} (h : k < l) : mk hl k = ⟨k, h⟩ := Fin.ext (Nat.mod_eq_of_lt h)
-
 theorem adjacentTransposition_val_pred {i : ℕ} (hi1 : 1 ≤ i) (hi : i < 2 * Rank.r) (c : Ixh) :
     (adjacentTransposition i c).val = if c.val = i - 1 then i else if c.val = i then i - 1 else c.val := by
   rw [adjacentTransposition, dif_pos ⟨hi1, hi⟩]

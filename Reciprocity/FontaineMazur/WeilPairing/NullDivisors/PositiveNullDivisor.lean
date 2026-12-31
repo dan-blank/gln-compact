@@ -85,8 +85,6 @@ theorem exists_envelope_le_bell : ∃ C > 0, ∀ u, envelope u ≤ C * bell u :=
 
 @[simp] theorem wt_bell : wt bell = 1 := by rw [← deg_reflect, reflect_bell, deg_bell]
 
-@[fun_prop] theorem continuous_bell : Continuous bell := isNullDivisor_bell.continuous
-
 theorem bell_pos (u : ℝ) : 0 < bell u :=
   have ⟨_, pos, h⟩ := exists_envelope_le_bell
   pos_of_mul_pos_right ((envelope_pos u).trans_le (h u)) pos.le

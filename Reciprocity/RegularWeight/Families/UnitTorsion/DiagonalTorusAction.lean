@@ -291,18 +291,6 @@ end
 section
 
 namespace Classicality
-namespace PlaceIndexingAssembly
-
-theorem placeIndexing_all : PlaceIndexingDefs.SxX ∧ PlaceIndexingDefs.SxM ∧ PlaceIndexingDefs.PlacesOverPrimeMemSn ∧ PlaceIndexingDefs.PlacesHaveRankIndex :=
-  ⟨sxX_holds, sxM_holds, placesOverPrimeMemSn_holds, placesHaveRankIndex_holds⟩
-
-end PlaceIndexingAssembly
-end Classicality
-
-end
-section
-
-namespace Classicality
 namespace UnitTorsionInputs
 theorem pointsOverIntegral_of (hI : T.IwahoriLevelBounds) (hS : T.SiegelStratumInflation) (hC : T.ConcreteClassicalityData) : SatakeSubmultiset.PointsOverIntegral :=
   SatakeSubmultiset.intO_of_monomialFiltrationData finM_holds (twOf_holds towerLongExactSequence_holds twLaw_holds) towerLongExactSequence_holds twLaw_holds
@@ -319,8 +307,6 @@ theorem torsP' (hA : T.AbstractClassicality) (hC : T.ConcreteClassicalityData) (
   have hG' : SatakeSubmultiset.CentralValueResiduallyDet := @PigeonholeSequenceAssembly.centralValueResiduallyDet_of @hT @frobeniusEigenvaluesNormOne_of_pigeonhole (ResidualPigeonholeDerivation.residualPigeonhole_of pigeonholeProduct_holds)
   have hD : SmallDeterminantSupportPoint.BlockProductCloseToFrobeniusDet := @sdFinOf_holds @h4 prinEx_holds rayF @hO @hP @hG'
   exact @torsP_of hA hC hQ @hS hI blockScalarFormula_holds₂ @hD
-theorem torsP (hA : T.AbstractClassicality) (hC : T.ConcreteClassicalityData) (hQ : T.CentralElementsAction) (hS : T.SiegelStratumInflation) (hI : T.IwahoriLevelBounds) (hK : T.CentralActsByCoefficients) (hM : T.MonomialModuleContinuity) (hG : T.GlobEx) :
-    T.SiegelStratumTorsion := @torsP' hA hC hQ @hS hI hK hM @hG CentralCharacterTrivialProof.cenKillOf_holds deepOf_holds @centralChoice_holds
 end UnitTorsionInputs
 end Classicality
 end

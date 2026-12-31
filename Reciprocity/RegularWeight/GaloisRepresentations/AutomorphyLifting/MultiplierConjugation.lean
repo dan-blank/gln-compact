@@ -216,8 +216,6 @@ variable {l : ℕ} [Fact l.Prime] {m : ℕ}
 abbrev THk (E : Cf l) (I : Type) (q m : ℕ) : Type := MvPolynomial (I ⊕ (Fin q × Fin m) ⊕ (Fin q × Fin m)) (OE E)
 abbrev dI {E : Cf l} {I : Type} {q m : ℕ} (s : Fin q × Fin m) : THk E I q m := X (Sum.inr (Sum.inl s))
 abbrev uI {E : Cf l} {I : Type} {q m : ℕ} (s : Fin q × Fin m) : THk E I q m := X (Sum.inr (Sum.inr s))
-def deltaDifferenceProduct {E : Cf l} {I : Type} {q m : ℕ} (i : Fin q) : THk E I q m :=
-  ∏ s : Fin m, ∏ s' ∈ Finset.univ.erase s, (dI (i, s) - dI (i, s'))
 def uPrev {E : Cf l} {I : Type} {q m : ℕ} (i : Fin q) (s : Fin m) : THk E I q m :=
   if h : s.val = 0 then 1 else uI (i, ⟨s.val - 1, by omega⟩)
 def xiI {E : Cf l} {I : Type} {q m : ℕ} (q₀ : ℕ) (i : Fin q) : THk E I q m :=

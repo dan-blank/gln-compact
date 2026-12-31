@@ -22,59 +22,6 @@ theorem uni_map (f : O →+* F) {U : Matrix (Fin m) (Fin m) O} (hU : IsUni U) :
 
 end ChangeOfWeight.LowerUpperIntegrality
 
-namespace ChangeOfWeight.IwahoriLUDecomposition
-variable {F : Type*} [Field F] {m : ℕ}
-
-theorem iwahori_up_low (O : Subring F) [IsLocalRing O] {ϖ : O} (hϖ : ¬ IsUnit ϖ)
-    {n k : Matrix (Fin m) (Fin m) O} (hn : IsUni n) (hk : IsUnit k.det) (hkb : BelowIn k ϖ) :
-    LeadingMinorsNeZero ((n * k).map O.subtype) ∧
-    (∀ (j : ℕ) (hj : j ≤ m), IsUnit (leadingPrincipalMinor (n * k) j hj) ∧
-      leadingPrincipalMinor ((n * k).map O.subtype) j hj = leadingPrincipalMinor (n * k) j hj) ∧
-    (∃ U : Matrix (Fin m) (Fin m) O, IsUni U ∧ up ((n * k).map O.subtype) = U.map O.subtype) ∧
-    (∃ L : Matrix (Fin m) (Fin m) O, L.IsLowerTriangular ∧ (∀ i, IsUnit (L i i)) ∧
-      BelowIn L ϖ ∧ low ((n * k).map O.subtype) = L.map O.subtype) := by
-  obtain ⟨L, U, hL, hL0, hLb, hU, he⟩ := iwahori_LU hϖ hn hk hkb
-  have hg : (n * k).map O.subtype = L.map O.subtype * U.map O.subtype := by
-    rw [he, Matrix.map_mul]
-  have h0 : ∀ i, L.map O.subtype i i ≠ 0 := fun i => by
-    simp only [map_apply, Subring.coe_subtype]
-    exact_mod_cast (hL0 i).ne_zero
-  refine ⟨leadingMinorsNeZero_of_eq_lower_mul_upper (low_map _ hL) h0 (uni_map _ hU) hg, fun j hj =>
-    ⟨iwahori_leadingPrincipalMinor hϖ hn hk hkb j hj, leadingPrincipalMinor_map _ _ j hj⟩,
-    ⟨U, hU, up_eq (low_map _ hL) h0 (uni_map _ hU) hg⟩,
-    ⟨L, hL, hL0, hLb, low_eq (low_map _ hL) h0 (uni_map _ hU) hg⟩⟩
-
-theorem torus_up_low (O : Subring F) {ϖ : O} (hϖ : ϖ ≠ 0) {n : Matrix (Fin m) (Fin m) O}
-    (hn : IsUni n) (a : Fin m → ℕ) :
-    LeadingMinorsNeZero ((n * diagonal fun i => ϖ ^ a i).map O.subtype) ∧
-    up ((n * diagonal fun i => ϖ ^ a i).map O.subtype) =
-      diagonal (fun i => ((ϖ : F) ^ a i)⁻¹) * n.map O.subtype *
-        diagonal (fun i => (ϖ : F) ^ a i) ∧
-    low ((n * diagonal fun i => ϖ ^ a i).map O.subtype) =
-      (diagonal fun i => ϖ ^ a i).map O.subtype := by
-  have hϖ' : (ϖ : F) ≠ 0 := by exact_mod_cast hϖ
-  have ht : (diagonal fun i => ϖ ^ a i).map O.subtype = diagonal fun i => (ϖ : F) ^ a i := by
-    rw [diagonal_map (map_zero _)]; simp
-  rw [Matrix.map_mul, ht]
-  exact up_low_torus (uni_map _ hn) hϖ' a
-
-theorem torus_up_mem (O : Subring F) {ϖ : O} (hϖ : ϖ ≠ 0) {n : Matrix (Fin m) (Fin m) O}
-    (hn : IsUni n) {a : Fin m → ℕ} (ha : Monotone a) (i j : Fin m) :
-    up ((n * diagonal fun i => ϖ ^ a i).map O.subtype) i j ∈ O := by
-  have hϖ' : (ϖ : F) ≠ 0 := by exact_mod_cast hϖ
-  rw [(torus_up_low O hϖ hn a).2.1]
-  simp only [mul_diagonal, diagonal_mul, map_apply, Subring.coe_subtype]
-  rcases lt_or_ge j i with hij | hij
-  · rw [hn.1 (show id j < id i from hij)]; simp
-  · obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (ha hij)
-    have : ((ϖ : F) ^ a i)⁻¹ * (n i j : F) * (ϖ : F) ^ a j = ((n i j * ϖ ^ d : O) : F) := by
-      rw [hd, pow_add]
-      push_cast
-      field_simp
-    rw [this]
-    exact (n i j * ϖ ^ d).2
-
-end ChangeOfWeight.IwahoriLUDecomposition
 end
 end
 section
@@ -287,41 +234,8 @@ end ring
 section field
 variable {F : Type*} [Field F]
 
-def detTwistedMonomial (a : Fin m → ℕ) (d : ℤ) (c : Mono a) (g : Matrix (Fin m) (Fin m) F) : F :=
-  g.det ^ d * minorMonomial a c g
-
 def lowerBorelChar (a : Fin m → ℕ) (d : ℤ) (b : Matrix (Fin m) (Fin m) F) : F :=
   minorMonomialLowerChar a b * (∏ i, b i i) ^ d
-
-theorem detTwistedMonomial_mul_lowerTriangular (a : Fin m → ℕ) (d : ℤ) (c : Mono a) (g : Matrix (Fin m) (Fin m) F)
-    {b : Matrix (Fin m) (Fin m) F} (hb : b.IsLowerTriangular) :
-    detTwistedMonomial a d c (g * b) = lowerBorelChar a d b * detTwistedMonomial a d c g := by
-  rw [detTwistedMonomial, detTwistedMonomial, lowerBorelChar, det_mul, det_of_isLowerTriangular _ hb, mul_zpow, minorMonomial_mul_lowerTriangular a c g hb]
-  ring
-
-theorem detTwistedMonomial_of_unitriangular (a : Fin m → ℕ) (d : ℤ) (c : Mono a) {n : Matrix (Fin m) (Fin m) F}
-    (hn : ChangeOfWeight.IwahoriLUDecomposition.IsUni n) : detTwistedMonomial a d c n = minorMonomial a c n := by
-  rw [detTwistedMonomial, ChangeOfWeight.LowerUpperIntegrality.det_uni hn, _root_.one_zpow, one_mul]
-
-theorem detTwistedMonomial_mul_of_factorization (a : Fin m → ℕ) (d : ℤ) (c : Mono a) {γ n n' b : Matrix (Fin m) (Fin m) F}
-    (hn' : ChangeOfWeight.IwahoriLUDecomposition.IsUni n') (hb : b.IsLowerTriangular) (he : γ * n = n' * b) :
-    detTwistedMonomial a d c (γ * n) = lowerBorelChar a d b * minorMonomial a c n' := by
-  rw [he, detTwistedMonomial_mul_lowerTriangular a d c n' hb, detTwistedMonomial_of_unitriangular a d c hn']
-
-def monomialTorusCharacter (a : Fin m → ℕ) (c : Mono a) (t : Fin m → F) : F := torC a c (fun i => (t i)⁻¹) t
-
-theorem minorMonomial_torus_conj (a : Fin m → ℕ) (c : Mono a) (g : Matrix (Fin m) (Fin m) F)
-    (t : Fin m → F) :
-    minorMonomial a c (diagonal (fun i => (t i)⁻¹) * g * diagonal t) = monomialTorusCharacter a c t * minorMonomial a c g :=
-  minorMonomial_diagonal_mul_diagonal a c g _ t
-
-theorem monomialTorusCharacter_mul (a : Fin m → ℕ) (c : Mono a) (s t : Fin m → F) :
-    monomialTorusCharacter a c (s * t) = monomialTorusCharacter a c s * monomialTorusCharacter a c t := by
-  simp only [monomialTorusCharacter, torC, Pi.mul_apply, mul_inv, prod_mul_distrib]
-  ring
-
-theorem monomialTorusCharacter_one (a : Fin m → ℕ) (c : Mono a) : monomialTorusCharacter a c (1 : Fin m → F) = 1 := by
-  simp [monomialTorusCharacter, torC]
 
 end field
 
@@ -344,73 +258,6 @@ def MinorMonomialSpan (a : Fin m → ℕ) : Submodule O (UpperUnitriangularMatri
   Submodule.span O (Set.range (genV (F := F) a))
 
 variable {O}
-
-theorem sortedMinor_map_algebraMap (t u : CardSubset m k) (g : Matrix (Fin m) (Fin m) O) :
-    sortedMinor₂ t u (g.map (algebraMap O F)) = algebraMap O F (sortedMinor₂ t u g) := by
-  rw [sortedMinor₂, sortedMinor₂, RingHom.map_det]; rfl
-
-theorem detTwistedMonomial_translate_cauchyBinet (a : Fin m → ℕ) (d : ℤ) (c : Mono a) (γ : Matrix (Fin m) (Fin m) O)
-    (e : O) (he : algebraMap O F e = (γ.map (algebraMap O F)).det ^ d) :
-    (fun n : UpperUnitriangularMatrix m F => detTwistedMonomial a d c (γ.map (algebraMap O F) * n.1)) =
-      ∑ c' : Mono a, (e * ∏ k : Fin m, ∏ r : Fin (a k), sortedMinor₂ (c k r) (c' k r) γ) • genV a c' := by
-  funext n
-  rw [Finset.sum_apply, detTwistedMonomial, det_mul, ChangeOfWeight.LowerUpperIntegrality.det_uni n.2, mul_one, minorMonomial_mul_cauchyBinet, ← he,
-    Finset.mul_sum]
-  refine sum_congr rfl fun c' _ => ?_
-  simp only [Pi.smul_apply, Algebra.smul_def, genV, map_mul, map_prod, sortedMinor_map_algebraMap]
-  ring
-
-theorem detTwistedMonomial_translate_mem_span (a : Fin m → ℕ) (d : ℤ) (c : Mono a) (γ : Matrix (Fin m) (Fin m) O)
-    (e : O) (he : algebraMap O F e = (γ.map (algebraMap O F)).det ^ d) :
-    (fun n : UpperUnitriangularMatrix m F => detTwistedMonomial a d c (γ.map (algebraMap O F) * n.1)) ∈ MinorMonomialSpan O a := by
-  rw [detTwistedMonomial_translate_cauchyBinet a d c γ e he]
-  exact Submodule.sum_mem _ fun c' _ =>
-    Submodule.smul_mem _ _ (Submodule.subset_span ⟨c', rfl⟩)
-
-theorem minorMonomialSpan_exists_translate (a : Fin m → ℕ) (d : ℤ) (γ : Matrix (Fin m) (Fin m) O) (e : O)
-    (he : algebraMap O F e = (γ.map (algebraMap O F)).det ^ d) :
-    ∀ f ∈ MinorMonomialSpan O a, ∃ f' ∈ MinorMonomialSpan O a, ∀ (n n' : UpperUnitriangularMatrix m F) (b : Matrix (Fin m) (Fin m) F),
-      b.IsLowerTriangular → γ.map (algebraMap O F) * n.1 = n'.1 * b →
-        f' n = lowerBorelChar a d b * f n' := by
-  intro f hf
-  induction hf using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨c, rfl⟩ := hx
-    exact ⟨_, detTwistedMonomial_translate_mem_span a d c γ e he, fun n n' b hb h => detTwistedMonomial_mul_of_factorization a d c n'.2 hb h⟩
-  | zero => exact ⟨0, Submodule.zero_mem _, fun _ _ _ _ _ => by simp⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨fx, hfx, hx⟩ := hx
-    obtain ⟨fy, hfy, hy⟩ := hy
-    refine ⟨fx + fy, Submodule.add_mem _ hfx hfy, fun n n' b hb h => ?_⟩
-    simp only [Pi.add_apply, hx n n' b hb h, hy n n' b hb h]
-    ring
-  | smul r x _ hx =>
-    obtain ⟨fx, hfx, hx⟩ := hx
-    refine ⟨r • fx, Submodule.smul_mem _ r hfx, fun n n' b hb h => ?_⟩
-    simp only [Pi.smul_apply, Algebra.smul_def, hx n n' b hb h]
-    ring
-
-theorem exists_det_zpow (γ : Matrix (Fin m) (Fin m) O) (hγ : IsUnit γ.det) (d : ℤ) :
-    ∃ e : O, algebraMap O F e = (γ.map (algebraMap O F)).det ^ d := by
-  have hm : (γ.map (algebraMap O F)).det = algebraMap O F γ.det := by
-    rw [RingHom.map_det]; rfl
-  rw [hm]
-  obtain ⟨u, hu⟩ := hγ
-  rcases d with n | n
-  · exact ⟨γ.det ^ n, by simp [map_pow]⟩
-  · refine ⟨((u⁻¹ : Oˣ) : O) ^ (n + 1), ?_⟩
-    rw [zpow_negSucc, map_pow, ← hu, ← inv_pow]
-    congr 1
-    refine eq_inv_of_mul_eq_one_right ?_
-    rw [← map_mul, Units.mul_inv, map_one]
-
-theorem minorMonomialSpan_fg (a : Fin m → ℕ) : (MinorMonomialSpan (F := F) O a).FG :=
-  Submodule.fg_span (Set.finite_range _)
-
-theorem minorMonomialSpan_free [IsDomain O] [IsPrincipalIdealRing O] [Module.IsTorsionFree O F]
-    (a : Fin m → ℕ) : Module.Free O (MinorMonomialSpan (F := F) O a) := by
-  have : Module.Finite O (MinorMonomialSpan (F := F) O a) := Module.Finite.iff_fg.2 (minorMonomialSpan_fg a)
-  exact Module.free_of_finite_type_torsion_free'
 
 end ChangeOfWeight.MinorMonomialLattice
 end
@@ -528,32 +375,6 @@ theorem eq_inv_up_inv_mul_inv_low_inv {g : Matrix (Fin m) (Fin m) F} (hg : IsUni
   obtain ⟨hl, h0⟩ := inv_lower (ChangeOfWeight.IwahoriLUDecomposition.low_lower hD) (ChangeOfWeight.IwahoriLUDecomposition.low_diag_ne hD)
   refine ⟨ChangeOfWeight.LowerUpperIntegrality.uni_inv (ChangeOfWeight.IwahoriLUDecomposition.up_uni hD), hl, h0, ?_⟩
   rw [← Matrix.mul_inv_rev, ChangeOfWeight.IwahoriLUDecomposition.low_mul_up hD, nonsing_inv_nonsing_inv g hg]
-
-theorem act_weight (lam : Fin m → ℤ) (hlam : Antitone lam) (γ : Matrix (Fin m) (Fin m) O)
-    (hγ : IsUnit γ.det) :
-    ∀ f ∈ MinorMonomialSpan O (wMult lam), ∃ f' ∈ MinorMonomialSpan O (wMult lam), ∀ (n n' : UpperUnitriangularMatrix m F)
-      (b : Matrix (Fin m) (Fin m) F), b.IsLowerTriangular → (∀ i, b i i ≠ 0) →
-        γ.map (algebraMap O F) * n.1 = n'.1 * b → f' n = (∏ i, b i i ^ lam i.rev) * f n' := by
-  obtain ⟨e, he⟩ := exists_det_zpow (F := F) γ hγ (wDet lam)
-  intro f hf
-  obtain ⟨f', hf', h⟩ := minorMonomialSpan_exists_translate (wMult lam) (wDet lam) γ e he f hf
-  exact ⟨f', hf', fun n n' b hb h0 hh => by rw [h n n' b hb hh, lowerBorelChar_weight lam hlam b h0]⟩
-
-theorem action_lu_of_leading_minors_ne_zero (lam : Fin m → ℤ) (hlam : Antitone lam) (γ : Matrix (Fin m) (Fin m) O)
-    (hγ : IsUnit γ.det) :
-    ∀ f ∈ MinorMonomialSpan O (wMult lam), ∃ f' ∈ MinorMonomialSpan O (wMult lam), ∀ (n : UpperUnitriangularMatrix m F)
-      (hD : ChangeOfWeight.IwahoriLUDecomposition.LeadingMinorsNeZero (γ.map (algebraMap O F) * n.1)⁻¹),
-        f' n = (∏ i, (ChangeOfWeight.IwahoriLUDecomposition.low (γ.map (algebraMap O F) * n.1)⁻¹)⁻¹ i i ^ lam i.rev) *
-          f ⟨(ChangeOfWeight.IwahoriLUDecomposition.up (γ.map (algebraMap O F) * n.1)⁻¹)⁻¹, ChangeOfWeight.LowerUpperIntegrality.uni_inv (ChangeOfWeight.IwahoriLUDecomposition.up_uni hD)⟩ := by
-  intro f hf
-  obtain ⟨f', hf', h⟩ := act_weight lam hlam γ hγ f hf
-  refine ⟨f', hf', fun n hD => ?_⟩
-  have hm : (γ.map (algebraMap O F)).det = algebraMap O F γ.det := by
-    rw [RingHom.map_det]; rfl
-  have hg : IsUnit (γ.map (algebraMap O F) * n.1).det := by
-    rw [det_mul, ChangeOfWeight.LowerUpperIntegrality.det_uni n.2, mul_one, hm]; exact hγ.map _
-  obtain ⟨hu, hl, h0, he⟩ := eq_inv_up_inv_mul_inv_low_inv hg hD
-  exact h n ⟨_, hu⟩ _ hl h0 he
 
 end ChangeOfWeight.MinorMonomialLattice
 end

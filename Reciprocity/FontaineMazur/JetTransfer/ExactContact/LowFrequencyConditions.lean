@@ -16,18 +16,9 @@ variable {α : Type*} {l : Filter α} {C C' : α → E.Sub}
 def IsAsymptoticallyHeightZero (l : Filter α) (C : α → E.Sub) : Prop :=
   ∀ η > (0 : ℝ), ∀ᶠ a in l, ∃ Y : E.Sub, dist Y (C a) ≤ η ∧ Y.DegGE (-η)
 
-theorem isAsymptoticallyHeightZero_of_degGE {h : α → ℝ} (lim : Tendsto h l (𝓝 0)) (le : ∀ᶠ a in l, (C a).DegGE (-h a)) :
-    IsAsymptoticallyHeightZero l C := fun η pos => by
-  filter_upwards [lim.eventually_le_const pos, le] with a small le
-  exact ⟨C a, by simpa using pos.le, le.mono (neg_le_neg small)⟩
-
 theorem IsAsymptoticallyHeightZero.sup [E.IsNeutral] (h : IsAsymptoticallyHeightZero l C) (h' : IsAsymptoticallyHeightZero l C') : IsAsymptoticallyHeightZero l fun a => C a ⊔ C' a := fun η pos => by
   filter_upwards [h _ (half_pos pos), h' _ (half_pos pos)] with a ⟨Y, near, deg⟩ ⟨Y', near', deg'⟩
   exact ⟨Y ⊔ Y', (dist_sup_sup_le_add ..).trans (by linarith), (deg.sup deg').mono (by linarith)⟩
-
-theorem IsAsymptoticallyHeightZero.inf [E.IsNeutral] (h : IsAsymptoticallyHeightZero l C) (h' : IsAsymptoticallyHeightZero l C') : IsAsymptoticallyHeightZero l fun a => C a ⊓ C' a := fun η pos => by
-  filter_upwards [h _ (half_pos pos), h' _ (half_pos pos)] with a ⟨Y, near, deg⟩ ⟨Y', near', deg'⟩
-  exact ⟨Y ⊓ Y', (dist_inf_inf_le_add ..).trans (by linarith), (deg.inf deg').mono (by linarith)⟩
 
 theorem IsAsymptoticallyHeightZero.map (h : IsAsymptoticallyHeightZero l C) (e : Embedding E W) : IsAsymptoticallyHeightZero l fun a => e.sub (C a) := fun η pos =>
   (h η pos).mono fun _ ⟨Y, near, deg⟩ => ⟨e.sub Y, by simpa using near, e.degGE_sub deg⟩

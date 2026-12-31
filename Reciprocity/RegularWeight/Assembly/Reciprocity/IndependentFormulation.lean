@@ -34,15 +34,6 @@ theorem wt_to {F : Fld} [NumberField F] (ι : Ql p ≃+* ℂ) (φ : RamanujanSel
   convert this using 2
   exact map_shift_intCast _ _
 
-theorem wt_of {F : Fld} [NumberField F] (ι : Ql p ≃+* ℂ) (φ : RamanujanSelberg.G F n → ℂ) (h : RamanujanSelberg.IsCuspForm φ) (e : ℤ)
-    (μ : RegularReciprocityRestated.Emb F p → Multiset ℤ) (hw : RegularReciprocityRestated.HasWt ι (toAut φ h e) μ) : St.Wt ι φ e (resμ μ) := by
-  intro j
-  have := hw (j.comp (algebraMap F Qb))
-  simp only [toAut] at this
-  unfold resμ
-  convert this using 2
-  exact (map_shift_intCast _ _).symm
-
 theorem regGeom_of {k : RegularReciprocityRestated.Kind} {k' : St.Kind} {F : Fld} {r : Rep p n} {μ : RegularReciprocityRestated.Emb F p → Multiset ℤ}
     (hloc : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → St.LocAt k' F P r)
     (hr : IsRep F r) (h : RegularReciprocityRestated.RegGeo k F r μ) : St.RegGeom k' F (resμ μ) r where
@@ -90,33 +81,6 @@ noncomputable section
 namespace RegularReciprocity.ReciprocityStatementComparison
 variable {p n : ℕ} [Fact p.Prime]
 
-theorem eps_fix (g : AbsGaloisRat) (h : eps p g = 1) (t : Qb) (m : ℕ) (ht : t ^ p ^ m = 1) : g t = t := by
-  have h1 : ((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = 1 := by
-    unfold eps at h
-    have h2 : (((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) = 1 := by
-      apply (algebraMap ℚ_[p] (Ql p)).injective; rw [h, map_one]
-    exact PadicInt.ext (h2.trans PadicInt.coe_one.symm)
-  have h3 := cyclotomicCharacter.spec p g.toRingEquiv t ht
-  rw [h1, map_one] at h3
-  rcases m with _ | m
-  · simp at ht; subst ht; simp
-  · have : (1 : ZMod (p ^ (m + 1))).val = 1 := by
-      haveI : Fact (1 < p ^ (m + 1)) := ⟨Nat.one_lt_pow (by omega) (Fact.out : p.Prime).one_lt⟩
-      exact ZMod.val_one _
-    rw [this, pow_one] at h3; exact h3
-
-theorem mem_gal_cycP_of_eps_eq_one (g : AbsGaloisRat) (h : eps p g = 1) : g ∈ DworkFamily.St.Gal (RegularReciprocityRestated.primePowerCyclotomicField p) := by
-  have hle : RegularReciprocityRestated.primePowerCyclotomicField p ≤ IntermediateField.fixedField (Subgroup.zpowers g) := by
-    unfold RegularReciprocityRestated.primePowerCyclotomicField
-    rw [IntermediateField.adjoin_le_iff]
-    rintro t ⟨m, hm⟩
-    rw [SetLike.mem_coe, IntermediateField.mem_fixedField_iff]
-    intro f hf
-    obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.1 hf
-    have : g ∈ MulAction.stabilizer AbsGaloisRat t := eps_fix g h t m hm
-    exact (MulAction.stabilizer AbsGaloisRat t).zpow_mem this k
-  exact (IntermediateField.le_iff_le _ _).1 hle (Subgroup.mem_zpowers g)
-
 theorem eps_one_of_fix (g : AbsGaloisRat) (h : ∀ t : Qb, ∀ m : ℕ, t ^ p ^ m = 1 → g t = t) : eps p g = 1 := by
   have hc : ((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = 1 := by
     apply PadicInt.ext_of_toZModPow.mp
@@ -147,100 +111,6 @@ theorem irrInf_of (B : Basic) {F : Fld} {r : Rep p n} (h : RegularReciprocityRes
   rw [(B.gal.1 F (RegularReciprocityRestated.primePowerCyclotomicField p)).2.1] at hg
   exact hV g hg.1 (eps_one_of_fix g fun t m ht => fix_of_cyc hg.2 t m ht)
 
-theorem pure_of {F : Fld} (ι : Ql p ≃+* ℂ) (μ : RegularReciprocityRestated.Emb F p → Multiset ℤ) (h : RegularReciprocityRestated.Pure ι μ) :
-    St.IsPureWeight ι (resμ μ) := by
-  obtain ⟨w, hw⟩ := h
-  refine ⟨w, fun j j' hj => ?_⟩
-  unfold resμ
-  rw [← hw (j.comp (algebraMap F Qb))]
-  congr 1
-  ext x
-  apply ι.injective
-  simp [hj]
-
-end RegularReciprocity.ReciprocityStatementComparison
-end
-end
-section
-open scoped NumberField Polynomial Matrix
-open Polynomial NumberField IsDedekindDomain DworkFamily.St
-noncomputable section
-namespace RegularReciprocity.ReciprocityStatementComparison
-variable {p n : ℕ} [Fact p.Prime]
-
-theorem finiteDimensional_cyc (N : ℕ) (hN : 0 < N) : IsFiniteOverRat (cyc N) := by
-  classical
-  unfold cyc
-  have hS : {z : Qb | z ^ N = 1} = {z : Qb | z ∈ Polynomial.nthRoots N (1 : Qb)} := by
-    ext z; simp [Polynomial.mem_nthRoots hN]
-  haveI : Finite {z : Qb | z ^ N = 1} := by
-    rw [hS]; exact (Polynomial.nthRoots N (1 : Qb)).toFinset.finite_toSet.subset (fun z hz => by simpa using hz)
-  exact IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-
-theorem cyc_stable (N : ℕ) (s : AbsGaloisRat) (x : Qb) (hx : x ∈ cyc N) : s x ∈ cyc N := by
-  have hle : (cyc N).map s.toAlgHom ≤ cyc N := by
-    unfold cyc
-    rw [IntermediateField.adjoin_map]
-    apply IntermediateField.adjoin.mono
-    rintro _ ⟨z, hz, rfl⟩
-    show (s z) ^ N = 1
-    rw [← map_pow, show z ^ N = 1 from hz, map_one]
-  exact hle ⟨x, hx, rfl⟩
-
-theorem cyc_pow_le_cycP (m : ℕ) : cyc (p ^ m) ≤ RegularReciprocityRestated.primePowerCyclotomicField p := by
-  unfold cyc RegularReciprocityRestated.primePowerCyclotomicField
-  apply IntermediateField.adjoin.mono
-  intro z hz; exact ⟨m, hz⟩
-
-theorem cyc_mono {m m' : ℕ} (h : m ≤ m') : cyc (p ^ m) ≤ cyc (p ^ m') := by
-  unfold cyc
-  apply IntermediateField.adjoin.mono
-  intro z (hz : z ^ p ^ m = 1)
-  show z ^ p ^ m' = 1
-  obtain ⟨d, hd⟩ := pow_dvd_pow p h
-  rw [hd, pow_mul, hz, one_pow]
-
-theorem realCyc_of (B : Basic) {F : Fld} [NumberField F] (h : RegularReciprocityRestated.CyclotomicIntersectionTotallyReal F p) : St.RealCyc p F := by
-  intro c hc
-  obtain ⟨e, he⟩ := hc
-  have hcF : ∀ x ∈ F, x ∈ RegularReciprocityRestated.primePowerCyclotomicField p → c x = x := fun x hx hx' =>
-    e.injective (by rw [he, h e x hx hx'])
-  let S : ℕ → Set AbsGaloisRat := fun m => (DworkFamily.St.Gal (cyc (p ^ m)) : Set AbsGaloisRat) ∩ {g | c⁻¹ * g ∈ DworkFamily.St.Gal F}
-  have hfin : ∀ m, IsFiniteOverRat (cyc (p ^ m)) := fun m => finiteDimensional_cyc _ (pow_pos (Fact.out : p.Prime).pos m)
-  have hFF : IsFiniteOverRat F := inferInstance
-  have hcl : ∀ m, IsClosed (S m) := fun m => by
-    apply IsClosed.inter
-    · exact Subgroup.isClosed_of_isOpen _ ((B.gal.2.1 _ (hfin m)).1)
-    · exact (Subgroup.isClosed_of_isOpen _ ((B.gal.2.1 F hFF).1)).preimage (continuous_mul_left c⁻¹)
-  have hne : ∀ m, (S m).Nonempty := fun m => by
-    have key := (B.gal.2.2.2 (F ⊓ cyc (p ^ m)) (cyc (p ^ m)) F (hfin m) hFF inf_le_right inf_le_left
-      (fun s _ x hx => cyc_stable _ s x hx)).1 rfl
-    have hc' : c⁻¹ ∈ DworkFamily.St.Gal (F ⊓ cyc (p ^ m)) := by
-      apply Subgroup.inv_mem
-      rw [DworkFamily.St.Gal, IntermediateField.mem_fixingSubgroup_iff]
-      intro x hx
-      exact hcF x (IntermediateField.mem_inf.1 hx).1 (cyc_pow_le_cycP m (IntermediateField.mem_inf.1 hx).2)
-    obtain ⟨g, hg, hg'⟩ := key _ hc'
-    refine ⟨c * g, ?_, ?_⟩
-    · have := Subgroup.inv_mem _ hg'; simpa [mul_inv_rev] using this
-    · show c⁻¹ * (c * g) ∈ DworkFamily.St.Gal F; simpa using hg
-  have hdir : Directed (· ⊇ ·) S := by
-    intro i j
-    refine ⟨max i j, ?_, ?_⟩
-    · intro g hg
-      exact ⟨(B.gal.1 (cyc (p ^ i)) (cyc (p ^ max i j))).1.2 (cyc_mono (le_max_left _ _)) hg.1, hg.2⟩
-    · intro g hg
-      exact ⟨(B.gal.1 (cyc (p ^ j)) (cyc (p ^ max i j))).1.2 (cyc_mono (le_max_right _ _)) hg.1, hg.2⟩
-  obtain ⟨g, hg⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed S hdir hne
-    (fun m => (hcl m).isCompact) hcl
-  rw [Set.mem_iInter] at hg
-  refine ⟨g, eps_one_of_fix g fun t m ht => ?_, fun x hx => ?_⟩
-  · exact (IntermediateField.mem_fixingSubgroup_iff _ _).1 (hg m).1 t (IntermediateField.subset_adjoin _ _ ht)
-  · have h1 := (IntermediateField.mem_fixingSubgroup_iff _ _).1 (hg 0).2 x hx
-    have h2 := congrArg c h1
-    rw [AlgEquiv.mul_apply] at h2
-    simpa [AlgEquiv.aut_inv] using h2
-
 end RegularReciprocity.ReciprocityStatementComparison
 end
 end
@@ -262,12 +132,6 @@ def PolarSym {p : ℕ} [Fact p.Prime] {n : ℕ} (F : Fld) (r : Rep p n) : Prop :
       ∀ g ∈ DworkFamily.St.Gal F, (r g).val.transpose * A * (r (c * g * c)).val = χ g • A
 
 variable {p n : ℕ} [Fact p.Prime]
-
-theorem polarSym_polar {F : Fld} {r : Rep p n} (h : PolarSym F r) : RegularReciprocityRestated.Polar false F r := by
-  obtain ⟨χ, h1, h2, h3⟩ := h
-  exact ⟨χ, h1, h2, fun c hc => by
-    obtain ⟨_, A, hA, he⟩ := h3 c hc
-    exact ⟨A, hA, fun h => absurd h (by decide), he⟩⟩
 
 theorem pol_of {F : Fld} {r : Rep p n} (h : RegularReciprocityRestated.Polar true F r) : St.Pol F r := by
   obtain ⟨χ, _, _, h3⟩ := h
@@ -301,13 +165,6 @@ theorem conv {k : RegularReciprocityRestated.Kind} {k' : St.Kind} (hk : KindImpl
 theorem l4_gen {k : RegularReciprocityRestated.Kind} {k' : St.Kind} (hk : KindImpliesLocalCondition k k') (h : St.FontaineMazurIrreducible k') : RegularReciprocityRestated.L4 k := by
   intro p _ n F _ ι r μ hn hF hrep hirr hgeo
   exact conv hk h p n F ι r μ hn hF hrep hirr hgeo
-
-theorem l4pure_gen (B : Basic) {k : RegularReciprocityRestated.Kind} {k' : St.Kind} (hk : KindImpliesLocalCondition k k') (h : St.FontaineMazurPureWeights k') :
-    RegularReciprocityRestated.L4pure k := by
-  intro p _ n F _ ι r μ hn hF hrep hirr hpure hcap hgeo
-  exact aut_to ι hn r μ (h p n F ι (resμ μ) r hF (by omega)
-    (regGeom_of (fun P hP hp => hk p n F r μ P hrep hgeo hP hp) hrep hgeo)
-    (irrInf_of B hirr) (pure_of ι μ hpure) (realCyc_of B hcap))
 
 end RegularReciprocity.ReciprocityStatementComparison
 end
@@ -526,10 +383,6 @@ theorem automorphy_odd_rank_of {k : RegularReciprocityRestated.Kind} {k' : St.Ki
 
 theorem restated_l4_of_l4 (B : Basic) (H : Hodge) : (St.FontaineMazurIrreducible .dR → ∀ k, RegularReciprocityRestated.L4 k) ∧ (St.FontaineMazurIrreducible .pcr → RegularReciprocityRestated.L4 .pcris) :=
   ⟨fun h k => l4_gen (kindImpliesLocalCondition_deRham k) h, fun h => l4_gen kindImpliesLocalCondition_potentiallyCrystalline h⟩
-
-theorem restated_l4pure_of_l4pure (B : Basic) (H : Hodge) :
-    (St.FontaineMazurPureWeights .dR → ∀ k, RegularReciprocityRestated.L4pure k) ∧ (St.FontaineMazurPureWeights .pcr → RegularReciprocityRestated.L4pure .pcris) :=
-  ⟨fun h k => l4pure_gen B (kindImpliesLocalCondition_deRham k) h, fun h => l4pure_gen B kindImpliesLocalCondition_potentiallyCrystalline h⟩
 
 theorem restated_automorphy_of_fontaineMazur (B : Basic) (H : Hodge) :
     (∀ k, (St.FontaineMazurCyclotomicIrred .dR → AutomorphyCyclotomicIrreducible k) ∧ (St.FontaineMazurRankTwo .dR → AutomorphyRankTwo k) ∧ (St.FontaineMazurOddRank .dR → AutomorphyOddRank k)) ∧

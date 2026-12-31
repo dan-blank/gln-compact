@@ -104,9 +104,6 @@ def inducedLinearMap₂ {a : F₁.obj (ModuleCat.of A M.X) ⟶ F₂.obj (ModuleC
   map_add' f f' := Subtype.ext (funext fun g => map_add a.hom _ _)
   map_smul' c f := Subtype.ext (funext fun g => a.hom.toLinearMap.map_smul c _)
 
-theorem inducedLinearMap_apply {a : F₁.obj (ModuleCat.of A M.X) ⟶ F₂.obj (ModuleCat.of A M.X)} (ha : NatAt a) (f : IndS P F₁ M) (g : 𝒢) :
-    (inducedLinearMap₂ ha f).1 g = a.hom (f.1 g) := rfl
-
 def indLin2 (φ : IndS P F₁ M →ₗ[R] IndS P F₂ M) (h : ∀ a f, φ (indU P F₁ M a f) = indU P F₂ M a (φ f)) :
     Ind P F₁ M →ₗ[MvPolynomial σ R] Ind P F₂ M where
   toFun := φ
@@ -321,13 +318,8 @@ def cohomologyAnnihilator (T : ComplexTower₂ R) : Ideal (∀ n, R n) where
   smul_mem' := fun a x hx j i => (hx j i).mono fun n h v => by
     rw [smul_eq_mul, Pi.mul_apply, mul_smul, h, smul_zero]
 
-theorem mem_cohomologyAnnihilator₂ {T : ComplexTower₂ R} {b : ∀ n, R n} : b ∈ cohomologyAnnihilator (U := U) T ↔ ∀ j, T.KillsCohomology₂ U j b := Iff.rfl
-
 def rhoP {R₀ : ℕ → Type} [∀ n, CommRing (R₀ n)] (ρ : ∀ n, R₀ n →+* R n) : (∀ n, R₀ n) →+* ∀ n, R n :=
   RingHom.pi fun n => (ρ n).comp (Pi.evalRingHom _ n)
-
-theorem coordwiseRingHom_apply {R₀ : ℕ → Type} [∀ n, CommRing (R₀ n)] (ρ : ∀ n, R₀ n →+* R n) (b : ∀ n, R₀ n) :
-    rhoP ρ b = fun n => ρ n (b n) := rfl
 
 theorem part3 {O : Type} [CommRing O] (α : O →+* ∀ n, R n) (T : ComplexTower₂ R) (s : O)
     (hK : ∀ b : ∀ n, R n, ∃ Ψ : Polynomial O, Ψ.Monic ∧ ∀ j, T.KillsCohomology₂ U j (α s * Ψ.eval₂ α b))

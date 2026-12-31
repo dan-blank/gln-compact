@@ -84,8 +84,6 @@ def padicIntToIntegers₅ (E' : Cf l) : ℤ_[l] →+* OE E' :=
     simp only [RingHom.comp_apply, norm_algebraMap']
     exact z.2
 
-theorem padicIntToIntegers_val (E' : Cf l) (z : ℤ_[l]) : ((padicIntToIntegers₅ E' z : OE E') : Ql l) = algebraMap ℚ_[l] (Ql l) (z : ℚ_[l]) := rfl
-
 theorem exists_norm_linearFunctional_bound (E' : Cf l) (fd : FiniteDimensional ℚ_[l] E') (φ : E'.toSubalgebra.toSubmodule →ₗ[ℚ_[l]] ℚ_[l]) :
     ∃ N : ℕ, ∀ x : E'.toSubalgebra.toSubmodule, ‖(x : Ql l)‖ ≤ 1 → ‖(l : ℚ_[l]) ^ N * φ x‖ ≤ 1 := by
   have : FiniteDimensional ℚ_[l] E'.toSubalgebra.toSubmodule := fd

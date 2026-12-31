@@ -131,11 +131,6 @@ theorem acyc_of_sub {X Y : SmallScheme₂} {f : X ⟶ Y} {K : D Λ X} {L : D Λ 
   have := hL m
   exact ⟨fun a b _ => Subsingleton.elim a b, fun c => ⟨0, Subsingleton.elim _ _⟩⟩
 
-theorem sub_of_iso {X Y : SmallScheme₂} {f : X ⟶ Y} [IsIso f] {K : D Λ X} {L : D Λ Y} {φ : DerivedArrowOver f 0 K L} (h : φ.IsCartesianOfDegree)
-    (hK : ∀ m, Subsingleton (EtaleHypercohomology K m)) (m : ℤ) : Subsingleton (EtaleHypercohomology L m) := by
-  have := hK m
-  exact (((DerivedArrowOver.isPush_iff_isCartesianOfDegree φ).2 h).acyc m m (zero_add m)).1.subsingleton
-
 variable {O A : Type} [CommRing O] [IsLocalRing O] [CommRing A] [Algebra O A] (σ : A)
 
 theorem push_lim {N : ℕ} [Tor Λ N] {R : Type} [CommRing R] (b : A →+* R) (δ : R →+* Localization.Away σ)

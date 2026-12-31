@@ -1510,8 +1510,6 @@ theorem hom_of : LaurentSeriesProperties p → ThetaFunctionProperties p → Div
     · intro h
       exact TatePointInverse.tatePoint_eq_zero_of_theta_eq_zero ((TatePointInverse.theta_eq_zero_iff₂ hT hq u).2 h)
 
-theorem hom_holds (hL : LaurentSeriesProperties p) (hT : ThetaFunctionProperties p) (hD : Div p) (hO : Ode p) : Hom p := hom_of p hL hT hD hO
-
 end DeRhamReciprocity.TateCurveTheta
 
 end
@@ -1528,8 +1526,6 @@ def Gd (r0 : ℝ) (F : ℂ_[p] → ℂ_[p]) (F1 : ℂ_[p]) (B : ℝ) : Prop :=
 def GdE (r0 : ℝ) (F : ℂ_[p] → ℂ_[p]) (F1 : ℂ_[p]) : Prop := ∃ B : ℝ, 0 ≤ B ∧ Gd r0 F F1 B
 
 variable (p)
-def FirstOrderExpansionMul : Prop := ∀ (r0 : ℝ) (F G : ℂ_[p] → ℂ_[p]) (F1 G1 : ℂ_[p]), r0 ≤ 1 → GdE r0 F F1 → GdE r0 G G1 →
-  GdE r0 (fun x => F x * G x) (F 0 * G1 + F1 * G 0)
 def ThetaSeriesFirstOrder : Prop := ∀ k : ℕ, GdE (1 / 2) (ssk k : ℂ_[p] → ℂ_[p]) ((3 / 2) ^ k - (-3 / 2) ^ k) ∧
   ssk k (0 : ℂ_[p]) = (-1 / 2) ^ k - (1 / 2) ^ k
 
@@ -1696,11 +1692,6 @@ theorem norm_sub_le_of_quadraticApprox {r0 B : ℝ} {F : ℂ_[p] → ℂ_[p]} {F
     nlinarith [norm_nonneg (x - y)]
   nlinarith
 
-theorem norm_sub_linear_le_of_quadraticApprox {r0 B : ℝ} {F : ℂ_[p] → ℂ_[p]} {F1 : ℂ_[p]} (h : Gd r0 F F1 B) (hr : 0 ≤ r0)
-    {x : ℂ_[p]} (hx : ‖x‖ ≤ r0) : ‖F x - F 0 - F1 * x‖ ≤ B * ‖x‖ * ‖x‖ := by
-  have := h x 0 hx (by simpa using hr)
-  simpa [max_eq_left (norm_nonneg x)] using this
-
 theorem solve {r0 BD BE r1 : ℝ} (hr01 : r0 ≤ 1) (D E : ℂ_[p] → ℂ_[p]) (D1 E1 ε : ℂ_[p])
     (hBD : 0 ≤ BD) (hBE : 0 ≤ BE) (hD : Gd r0 D D1 BD) (hE : Gd r0 E E1 BE) (hD0 : D 0 = 0)
     (hD1 : D1 ≠ 0) (hr1 : 0 ≤ r1) (hr1r0 : r1 ≤ r0) (hr1D : BD * r1 ≤ ‖D1‖ / 4)
@@ -1768,12 +1759,6 @@ noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.FirstOrderExpansionAlgebra
 open DeRhamReciprocity.TateCurveTheta.ThetaMomentBound DeRhamReciprocity.TateCurveTheta.PadicLipschitzInversion
 variable {p : ℕ} [Fact p.Prime]
-
-theorem hasQuadraticApprox_const (r0 : ℝ) (c : ℂ_[p]) : GdE r0 (fun _ => c) 0 :=
-  ⟨0, le_rfl, fun x y _ _ => by simp⟩
-
-theorem hasQuadraticApprox_id (r0 : ℝ) : GdE r0 (fun x : ℂ_[p] => x) 1 :=
-  ⟨0, le_rfl, fun x y _ _ => by simp⟩
 
 theorem hasQuadraticApprox_congr {r0 : ℝ} {F G : ℂ_[p] → ℂ_[p]} {F1 G1 : ℂ_[p]} (h : GdE r0 F F1) (hG : ∀ x, G x = F x)
     (h1 : G1 = F1) : GdE r0 G G1 := by
@@ -1857,14 +1842,6 @@ theorem hasQuadraticApprox_mul {r0 : ℝ} (hr : r0 ≤ 1) (hr0 : 0 ≤ r0) {F G 
 
 end DeRhamReciprocity.TateCurveTheta.FirstOrderExpansionAlgebra
 
-namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
-theorem firstOrderExpansionMul_holds (p : ℕ) [Fact p.Prime] : FirstOrderExpansionMul p := by
-  intro r0 F G F1 G1 hr hF hG
-  by_cases hr0 : 0 ≤ r0
-  · exact FirstOrderExpansionAlgebra.hasQuadraticApprox_mul hr hr0 hF hG
-  · refine ⟨0, le_rfl, fun x y hx _ => ?_⟩
-    exact absurd ((norm_nonneg x).trans hx) hr0
-end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
 end
 end
 section
@@ -1908,11 +1885,6 @@ def thetaJInvariantNumerator (x : ℂ_[p]) : ℂ_[p] := 1728 * (thetaG2Numerator
 theorem jt_ssk_of_thetaSeriesFirstOrder (h : ThetaSeriesFirstOrder p) (k : ℕ) :
     HasFirstOrderJet (ssk k : ℂ_[p] → ℂ_[p]) ((-1 / 2) ^ k - (1 / 2) ^ k) ((3 / 2) ^ k - (-3 / 2) ^ k) :=
   ⟨(h k).2, (h k).1⟩
-
-theorem exists_jt_thetaG2Numerator (h : ThetaSeriesFirstOrder p) : ∃ a1 : ℂ_[p], HasFirstOrderJet (thetaG2Numerator : ℂ_[p] → ℂ_[p]) (1 / 12) a1 := by
-  have := hasFirstOrderJet_add (hasFirstOrderJet_const_mul (-2) (hasFirstOrderJet_mul (jt_ssk_of_thetaSeriesFirstOrder h 5) (jt_ssk_of_thetaSeriesFirstOrder h 1)))
-    (hasFirstOrderJet_const_mul (10 / 3) (hasFirstOrderJet_mul (jt_ssk_of_thetaSeriesFirstOrder h 3) (jt_ssk_of_thetaSeriesFirstOrder h 3)))
-  exact ⟨_, jt_of_eq_of_eq this (by norm_num) rfl⟩
 
 theorem jt_dpol_and_exists_jt_epol (h : ThetaSeriesFirstOrder p) : HasFirstOrderJet (thetaDiscriminantNumerator : ℂ_[p] → ℂ_[p]) 0 1 ∧ ∃ e1 : ℂ_[p], HasFirstOrderJet (thetaJInvariantNumerator : ℂ_[p] → ℂ_[p]) 1 e1 := by
   have h2 := hasFirstOrderJet_add (hasFirstOrderJet_const_mul (-2) (hasFirstOrderJet_mul (jt_ssk_of_thetaSeriesFirstOrder h 5) (jt_ssk_of_thetaSeriesFirstOrder h 1)))

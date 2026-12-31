@@ -177,11 +177,6 @@ variable (Λ : Type) [CommRing Λ] [Module.Injective Λ Λ] (G : Type) [Group G]
 def dualIso (n : ℕ) : groupCohomology (funRep Λ G S) n ≃ₗ[Λ] Module.Dual Λ (groupHomology (Rep.ofMulAction Λ G S) n) :=
   dualHomology (chainsOf Λ G S) (cochainsOf Λ G S) (pairCo Λ G S) pairCo_adj n
 
-theorem dualIso_pi (n : ℕ) (z : (cochainsOf Λ G S).cycles n) (w : (chainsOf Λ G S).cycles n) :
-    dualIso Λ G S n ((cochainsOf Λ G S).homologyπ n z) ((chainsOf Λ G S).homologyπ n w) =
-      pairCo Λ G S n ((cochainsOf Λ G S).iCycles n z) ((chainsOf Λ G S).iCycles n w) :=
-  dualHomology_pi _ _ _ _ n z w
-
 variable {Λ G} {T U : Type} [MulAction G T] [MulAction G U]
 
 set_option backward.isDefEq.respectTransparency false in

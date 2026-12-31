@@ -262,16 +262,6 @@ theorem contact_sum (h : Depth.Apart s d) (S T : E.Sub) :
     contact (∑ i ∈ s, d i) S T = ∑ i ∈ s, contact (d i) S T :=
   h.map_sum (F := (contact · S T)) fun _ _ h => contact_add h S T
 
-theorem contact_add_le (hδ : 0 ≤ δ) (hη : 0 ≤ η) (S T : E.Sub) :
-    contact (δ + η) S T ≤ contact δ S T + contact η S T := by
-  simp only [contact, size_add]; linarith [add_le_lengthMod_add hδ hη S T]
-
-theorem concaveOn_contact (S T : E.Sub) : ConcaveOn ℝ (Ici 0) fun δ : Λ => contact δ S T := by
-  refine ⟨convex_Ici 0, fun δ hδ η hη a b ha hb hab => ?_⟩
-  have := (convexOn_lengthMod S T).2 hδ hη ha hb hab
-  simp only [contact, size_add, size_smul, smul_eq_mul] at this ⊢
-  linarith
-
 theorem contact_smul_le (h : 0 ≤ δ) (le : 1 ≤ a) (S T : E.Sub) : contact (a • δ) S T ≤ a * contact δ S T := by
   have := mul_lengthMod_smul_le h zero_le_one le S T
   simp only [contact, size_smul, one_smul] at this ⊢

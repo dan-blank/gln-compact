@@ -80,8 +80,6 @@ theorem eventually_pow_le (k : ℕ) : ∀ᶠ i in atTop, s.Λ i ^ k ≤ s.Λ i ^
     have := s.Λ_pos i
     grw [sqrt_le_left (by positivity), h, pow_mul, div_pow, ← mul_div_assoc, ← sq]
 
-theorem small_iff : s.scale.Small f ↔ ∀ k : ℕ, ∀ᶠ i in atTop, f i ≤ s.n i / s.Λ i ^ k := .rfl
-
 theorem small_slack : s.scale.Small fun i => s.n i / s.Λ i ^ s.C i := fun k =>
   (s.eventually_pow_le k).mono fun i h => div_le_div_of_nonneg_left (by positivity) (pow_pos (s.Λ_pos i) _) h
 

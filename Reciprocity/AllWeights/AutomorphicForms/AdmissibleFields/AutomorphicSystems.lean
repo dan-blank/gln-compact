@@ -50,7 +50,4 @@ structure Within : Prop where
     ramifiedPrimes F ⊆ bad → S.Inner (traces Z) (traces Z) 1 → S.char u ∉ bad → residueDegree u = 1 →
     (∀ v : Place F, S.char v = S.char u → (1 ∈ Z v ↔ v = u)) → S.Inner (traces (induced Z)) (traces (induced Z)) 1
 
-def HasChangesWithin {F : Type} [Field F] [NumberField F] (bad : Finset ℕ) (Z : System F) : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K] [Algebra F K], 𝒜 K → S.Automorphic (bad ∪ ramifiedPrimes K) (induced (baseChange K Z))
-
 end ReciprocityAllWeights.Setting

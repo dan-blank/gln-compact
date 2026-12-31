@@ -1196,26 +1196,6 @@ section
 
 namespace PeriodModule.ExponentialContinuity
 
-theorem pow_p_step {R : Type} [CommRing R] (p : ℕ) {m : ℕ} (hm : 1 ≤ m) {z : R} (hz : (p : R) ^ m ∣ z - 1) :
-    (p : R) ^ (m + 1) ∣ z ^ p - 1 := by
-  have hg : (p : R) ∣ ∑ i ∈ Finset.range p, z ^ i := by
-    have e : ∑ i ∈ Finset.range p, z ^ i = ∑ i ∈ Finset.range p, (z ^ i - 1) + p := by
-      rw [Finset.sum_sub_distrib]; simp
-    rw [e]
-    refine dvd_add (Finset.dvd_sum fun i _ => ?_) dvd_rfl
-    have h1 : z - 1 ∣ z ^ i - 1 := by simpa using sub_dvd_pow_sub_pow z 1 i
-    exact (dvd_pow_self _ (by omega : m ≠ 0)).trans (hz.trans h1)
-  rw [← geom_sum_mul, pow_succ']
-  exact mul_dvd_mul hg hz
-
-theorem pow_add_dvd_pow_p_pow_sub_one {R : Type} [CommRing R] (p : ℕ) {z : R} (hz : (p : R) ^ 2 ∣ z - 1) (j : ℕ) :
-    (p : R) ^ (2 + j) ∣ z ^ (p ^ j) - 1 := by
-  induction j with
-  | zero => simpa using hz
-  | succ j ih =>
-    rw [pow_succ, pow_mul, ← add_assoc]
-    exact pow_p_step p (by omega) ih
-
 section
 variable {R : Type} [CommRing R] (p : ℕ) (ex : R → R)
   (hadd : ∀ a b, (p : R) ^ 2 ∣ a → (p : R) ^ 2 ∣ b → ex (a + b) = ex a * ex b) (h0 : ex 0 = 1)
@@ -1227,86 +1207,9 @@ theorem ex_nsmul {a : R} (ha : (p : R) ^ 2 ∣ a) (n : ℕ) : ex (n * a) = ex a 
   | succ n ih =>
     rw [Nat.cast_succ, add_mul, one_mul, hadd _ _ (dvd_mul_of_dvd_right ha _) ha, ih, pow_succ]
 
-include hadd h0 in
-theorem ex_cont (h1 : ∀ a, (p : R) ^ 2 ∣ a → (p : R) ^ 2 ∣ ex a - 1) {K : ℕ} {b : R} (hb : (p : R) ^ 2 ∣ b)
-    (hK : (p : R) ^ K ∣ b) : (p : R) ^ K ∣ ex b - 1 := by
-  rcases Nat.lt_or_ge K 2 with hk | hk
-  · exact (pow_dvd_pow _ hk.le).trans (h1 b hb)
-  obtain ⟨c, rfl⟩ := hK
-  obtain ⟨j, rfl⟩ : ∃ j, K = 2 + j := ⟨K - 2, by omega⟩
-  have e : (p : R) ^ (2 + j) * c = ((p ^ j : ℕ) : R) * ((p : R) ^ 2 * c) := by push_cast; ring
-  rw [e, ex_nsmul p ex hadd h0 (dvd_mul_right _ _)]
-  exact pow_add_dvd_pow_p_pow_sub_one p (h1 _ (dvd_mul_right _ _)) j
 end
 
 end PeriodModule.ExponentialContinuity
-end
-section
-
-open Nat Filter Topology IsLocalRing PadicHodge
-
-namespace PeriodModule
-
-theorem etaFam (p : ℕ) [Fact p.Prime] (h : CompleteLocalExpLog p) : EtaFam p := by
-  intro E fd A Gp _ D θ X hθ hθ2
-  obtain ⟨ex, hadd, h0, h1, -, hpt, hder, -⟩ := h E A
-  have hpA : ∀ o : LocalLiftingRing.OE E, (p : LocalLiftingRing.OE E) ^ 2 ∣ o → (p : A.R) ^ 2 ∣ algebraMap (LocalLiftingRing.OE E) A.R o := by
-    intro o ho
-    have := map_dvd (algebraMap (LocalLiftingRing.OE E) A.R) ho
-    simpa using this
-  have hpK : ∀ (K : ℕ) (o : LocalLiftingRing.OE E), (p : LocalLiftingRing.OE E) ^ K ∣ o → (p : A.R) ^ K ∣ algebraMap (LocalLiftingRing.OE E) A.R o := by
-    intro K o ho
-    have := map_dvd (algebraMap (LocalLiftingRing.OE E) A.R) ho
-    simpa using this
-  set L : Gp → A.R := fun g => X * algebraMap (LocalLiftingRing.OE E) A.R (PadicLogarithmUnits.principalUnitLog h E (θ g : LocalLiftingRing.OE E)) with hLdef
-  have hL : ∀ g, (p : A.R) ^ 2 ∣ L g := fun g => dvd_mul_of_dvd_right (hpA _ (PadicLogarithmUnits.p_sq_dvd_principalUnitLog h E _)) _
-  let θX : Gp → A.Rˣ := fun g => ⟨ex (L g), ex (-(L g)),
-    by rw [← hadd _ _ (hL g) ((dvd_neg).2 (hL g)), add_neg_cancel, h0],
-    by rw [← hadd _ _ ((dvd_neg).2 (hL g)) (hL g), neg_add_cancel, h0]⟩
-  refine ⟨θX, ?_, ?_, ?_, ?_, ?_⟩
-  · intro a ha b hb
-    apply Units.ext
-    show ex (L (a * b)) = ex (L a) * ex (L b)
-    have e : L (a * b) = L a + L b := by
-      simp only [hLdef]
-      rw [hθ a ha b hb, Units.val_mul, PadicLogarithmUnits.principalUnitLog_mul₂ h E (hθ2 a ha) (hθ2 b hb), map_add, mul_add]
-    rw [e, hadd _ _ (hL a) (hL b)]
-  · intro g _
-    exact h1 _ (hL g)
-  · intro K g hg hK
-    show (p : A.R) ^ K ∣ ex (L g) - 1
-    exact ExponentialContinuity.ex_cont p ex hadd h0 h1 (hL g)
-      (dvd_mul_of_dvd_right (hpK K _ (PadicLogarithmUnits.p_pow_dvd_principalUnitLog h E (hθ2 g hg) hK)) _)
-  · intro E' x n hx hxX g hg
-    show (((x (ex (L g))) : PadicHodge.OE E') : Qp p) = _
-    set ℓ := PadicLogarithmUnits.principalUnitLog h E (θ g : LocalLiftingRing.OE E)
-    have hℓ : (p : LocalLiftingRing.OE E) ^ 2 ∣ ℓ := PadicLogarithmUnits.p_sq_dvd_principalUnitLog h E _
-    have ha₁ := hpA ℓ hℓ
-    have hna : (p : A.R) ^ 2 ∣ (n : A.R) * algebraMap (LocalLiftingRing.OE E) A.R ℓ := dvd_mul_of_dvd_right ha₁ _
-    have s1 : (((x (ex (L g))) : PadicHodge.OE E') : Qp p) =
-        (((x (ex ((n : A.R) * algebraMap (LocalLiftingRing.OE E) A.R ℓ))) : PadicHodge.OE E') : Qp p) := by
-      refine PointwiseSeriesValue.pt_eq hpt hpt x x (hL g) hna ?_
-      show (((x (X * algebraMap (LocalLiftingRing.OE E) A.R ℓ)) : PadicHodge.OE E') : Qp p) = _
-      rw [map_mul, map_mul, hxX, map_natCast]
-    have s2 : (((x (ex (algebraMap (LocalLiftingRing.OE E) A.R ℓ))) : PadicHodge.OE E') : Qp p) = ((θ g : LocalLiftingRing.OE E) : Qp p) := by
-      have := PointwiseSeriesValue.pt_eq hpt (PadicLogarithmUnits.integersExp_pointwiseSeriesValue h E) x (PadicLogarithmUnits.integerRingComparison E) ha₁ hℓ (by rw [hx ℓ]; rfl)
-      rw [this, PadicLogarithmUnits.coe_toPH_eq, PadicLogarithmUnits.expO_principalUnitLog h E (hθ2 g hg)]
-    rw [s1, ExponentialContinuity.ex_nsmul p ex hadd h0 ha₁ n, map_pow]
-    push_cast
-    rw [s2]
-  · intro Dv x hD hC hX g _
-    show Dv (ex (L g)) = 0
-    rw [hder Dv x hD hC _ (hL g)]
-    have d1 : Dv 1 = 0 := by
-      have := hD 1 1
-      simpa using this
-    have d2 : Dv (algebraMap (LocalLiftingRing.OE E) A.R (PadicLogarithmUnits.principalUnitLog h E (θ g : LocalLiftingRing.OE E))) = 0 := by
-      rw [Algebra.algebraMap_eq_smul_one, LinearMap.map_smul, d1, smul_zero]
-    show x (ex (L g)) * Dv (X * _) = 0
-    rw [hD, d2, hX]
-    simp
-
-end PeriodModule
 end
 section
 
@@ -1368,46 +1271,11 @@ end idem
 section wt
 variable {H : Subgroup (Γ p)} (kf : Γ p → ℕ)
 
-def kS (F : PadicCoeffField p) (σ : Sg F) : ℕ := kf (Classical.epsilon fun δ => Cmp δ σ)
-
 theorem ex_cmp {F : PadicCoeffField p} (σ : Sg F) : ∃ δ : Γ p, Cmp δ σ := by
   obtain ⟨δ, hδ⟩ := PadicHodge.G.ex_ext σ
   exact ⟨δ⁻¹, fun a => by rw [inv_inv, hδ]⟩
 
-theorem kS_eq_kS_rs {F F' : PadicCoeffField p} [FiniteDimensional ℚ_[p] F] [FiniteDimensional ℚ_[p] F'] (h : F ≤ F')
-    (hB : Big H F) (hk : ∀ δ δ', (∀ a, (∀ h ∈ H, h a = a) → δ⁻¹ a = δ'⁻¹ a) → kf δ = kf δ') (σ : Sg F') :
-    kS kf F' σ = kS kf F (rs h σ) := by
-  obtain ⟨δ, hδ⟩ := ex_cmp σ
-  have ha : Cmp (Classical.epsilon fun δ => Cmp δ σ) σ := Classical.epsilon_spec (p := fun δ : Γ p => Cmp δ σ) ⟨δ, hδ⟩
-  have hb : Cmp (Classical.epsilon fun δ => Cmp δ (rs h σ)) (rs h σ) :=
-    Classical.epsilon_spec (p := fun δ : Γ p => Cmp δ (rs h σ)) ⟨δ, fun a => hδ (IntermediateField.inclusion h a)⟩
-  refine hk _ _ fun a hfix => ?_
-  have haF : a ∈ F := by simpa using hB a hfix 1
-  exact (ha ⟨a, h haF⟩).symm.trans (hb ⟨a, haF⟩)
-
 end wt
-
-section sub
-variable (E : PadicCoeffField p) (F : ℕ → PadicCoeffField p)
-
-def E0 : PadicCoeffField p := E ⊓ ⨅ n, F n
-
-theorem commonSubfield_le_left : E0 E F ≤ E := inf_le_left
-
-theorem commonSubfield_le_seq (n : ℕ) : E0 E F ≤ F n := inf_le_right.trans (iInf_le _ n)
-
-theorem mem_commonSubfield {a : Qp p} (h1 : a ∈ E) (h2 : ∀ n, a ∈ F n) : a ∈ E0 E F :=
-  IntermediateField.mem_inf.2 ⟨h1, by
-    rw [← SetLike.mem_coe, IntermediateField.coe_iInf]; exact Set.mem_iInter.2 h2⟩
-
-theorem big_commonSubfield {H : Subgroup (Γ p)} (hE : Big H E) (hF : ∀ n, Big H (F n)) : Big H (E0 E F) :=
-  fun a ha γ => mem_commonSubfield E F (hE a ha γ) fun n => hF n a ha γ
-
-theorem finiteDimensional_commonSubfield [FiniteDimensional ℚ_[p] E] : FiniteDimensional ℚ_[p] (E0 E F) :=
-  Submodule.finiteDimensional_of_le
-    (show (E0 E F).toSubalgebra.toSubmodule ≤ E.toSubalgebra.toSubmodule from commonSubfield_le_left E F)
-
-end sub
 
 end
 end BaseCoefficientField

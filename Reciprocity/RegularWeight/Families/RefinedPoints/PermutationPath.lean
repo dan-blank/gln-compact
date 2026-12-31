@@ -83,30 +83,6 @@ theorem real (lam : Em → Fin m → ℤ) (hπ : ∀ v, ∀ δ ∈ Pd.T v, Pd.π
   · rw [familyOfTorusValues_tU hex _ v i h hi]
     field_simp [cst_ne Pd lam hπ v i]
 
-def intIndicator₂ (I : Finset (Fin m)) (l : Fin m) : ℤ := if l ∈ I then 1 else 0
-
-theorem prod_ind (α : Fin m → Qp p) (I : Finset (Fin m)) : ∏ l ∈ I, α l = ∏ l, α l ^ intIndicator₂ I l := by
-  have : ∀ l, α l ^ intIndicator₂ I l = if l ∈ I then α l else 1 := fun l => by unfold intIndicator₂; split_ifs <;> simp
-  simp_rw [this]
-  rw [Finset.prod_ite_mem, Finset.univ_inter]
-
-theorem ind_eq {q : Qp p} {α : Fin m → Qp p} (hα : ∀ l, α l ≠ 0)
-    (hind : ∀ (c : Fin m → ℤ) (e : ℤ), ∏ l, α l ^ c l = q ^ e → c = 0) {c d : Fin m → ℤ} {e : ℤ}
-    (h : ∏ l, α l ^ c l = q ^ e * ∏ l, α l ^ d l) : c = d := by
-  have hD : ∏ l, α l ^ d l ≠ 0 := Finset.prod_ne_zero_iff.2 fun l _ => zpow_ne_zero _ (hα l)
-  refine sub_eq_zero.1 (hind (c - d) e ?_)
-  have : ∏ l, α l ^ (c - d) l = (∏ l, α l ^ c l) / ∏ l, α l ^ d l := by
-    rw [← Finset.prod_div_distrib]
-    exact Finset.prod_congr rfl fun l _ => zpow_sub₀ (hα l) _ _
-  rw [this, h]
-  field_simp
-
-theorem ind_inj {I J : Finset (Fin m)} (h : intIndicator₂ I = intIndicator₂ J) : I = J := by
-  ext l
-  have := congrFun h l
-  unfold intIndicator₂ at this
-  split_ifs at this <;> simp_all
-
 end EigenvalueSwapOrdering
 end ChangeOfWeight
 end
@@ -158,15 +134,6 @@ theorem pre_adj (θ : Fin m → Qp p) (j : ℕ) (hj : j + 1 < m) (k : ℕ) (hk :
 theorem adj_j (j : ℕ) (hj : j + 1 < m) : adjacentSwap j hj ⟨j, by omega⟩ = ⟨j + 1, hj⟩ := by
   simp [adjacentSwap]
 
-theorem genAdj (σ : Equiv.Perm (Fin m)) :
-    σ ∈ Submonoid.closure {τ | ∃ j, ∃ h : j + 1 < m, τ = adjacentSwap j h} := by
-  cases m with
-  | zero => rw [Subsingleton.elim σ 1]; exact Submonoid.one_mem _
-  | succ n =>
-    refine Submonoid.closure_mono ?_ (by rw [Equiv.Perm.mclosure_swap_castSucc_succ n]; trivial)
-    rintro _ ⟨i, rfl⟩
-    exact ⟨i.val, by omega, rfl⟩
-
 end EigenvalueSwapOrdering
 end ChangeOfWeight
 end
@@ -187,64 +154,11 @@ variable (hπ : ∀ v, ∀ δ ∈ Pd.T v, Pd.π v δ ≠ 0)
   (hex : ∀ v (i : Fin (m + 1)) v' i', 0 < i.val → Pd.ex (Pd.tU v i) v' i' = if v' = v ∧ i' = i then 1 else 0)
   (eq_zero_of_refineMap_eq_zero_of_cocycle : ∀ v v' i', Pd.ex (Pd.tU v 0) v' i' = 0)
 
-include hπ in
-theorem ord_unique {o : Pd.V → Equiv.Perm (Fin m)} {u u' : Tp → Qp p} (h : Pd.Ord lam α o u)
-    (h' : Pd.Ord lam α o u') : u = u' :=
-  mulU_ext h.1 h'.1 fun v i _ hi => by
-    have := (h.2 v i hi).trans (h'.2 v i hi).symm
-    rw [aU_eq_eigenvalueNormalizingConstant_mul, aU_eq_eigenvalueNormalizingConstant_mul] at this
-    exact mul_left_cancel₀ (cst_ne Pd lam hπ v i) this
-
 include hπ hex eq_zero_of_refineMap_eq_zero_of_cocycle in
 theorem ord_exists (o : Pd.V → Equiv.Perm (Fin m)) : ∃ u, Pd.Ord lam α o u := by
   obtain ⟨u, hu, hA⟩ := real (Pd := Pd) lam hπ hex eq_zero_of_refineMap_eq_zero_of_cocycle (fun v i => initialProduct₂ (fun l => α v (o v l)) i)
     (fun v => pre_zero _)
   exact ⟨u, hu, fun v i hi => hA v i hi⟩
-
-include hπ hex eq_zero_of_refineMap_eq_zero_of_cocycle in
-theorem step (hα : Pd.Ind α) {o : Pd.V → Equiv.Perm (Fin m)} {u : Tp → Qp p} (hu : Pd.Ord lam α o u)
-    (v : Pd.V) (j : ℕ) (hj : j + 1 < m) :
-    ∃ u', Pd.Ord lam α (Function.update o v (o v * adjacentSwap j hj)) u' ∧ Pd.IsAdjacentSwap lam u u' := by
-  obtain ⟨u', hu'⟩ := ord_exists hπ hex eq_zero_of_refineMap_eq_zero_of_cocycle (lam := lam) (α := α) (Function.update o v (o v * adjacentSwap j hj))
-  set θ : Fin m → Qp p := fun l => α v (o v l) with hθ
-  have hA : ∀ k ≤ m, Pd.aU lam u v k = initialProduct₂ θ k := fun k hk => hu.2 v k hk
-  have hA' : ∀ k ≤ m, Pd.aU lam u' v k = initialProduct₂ (fun l => θ (adjacentSwap j hj l)) k := by
-    intro k hk
-    rw [hu'.2 v k hk]
-    simp only [initialProduct₂, hθ, Function.update_self, Equiv.Perm.mul_apply]
-  have hθ0 : ∀ l, θ l ≠ 0 := fun l => (hα v).1 _
-  refine ⟨u', hu', hu.1, hu'.1, ?_, v, j + 1, by omega, hj, ?_, ?_, ?_⟩
-  · intro v₁ k hk h
-    have := hu.2 v₁ k hk
-    rw [aU_eq_eigenvalueNormalizingConstant_mul, h, mul_zero] at this
-    exact pre_ne (fun l => α v₁ (o v₁ l)) (fun l => (hα v₁).1 _) k this.symm
-  · intro e _ _ h
-    simp only [Nat.add_sub_cancel] at h
-    rw [hA _ (by omega), hA _ (by omega), hA _ (by omega), pre_succ θ (j + 1) hj, pre_succ θ j (by omega)] at h
-    set a := initialProduct₂ θ j
-    set x := θ ⟨j, by omega⟩
-    set y := θ ⟨j + 1, hj⟩
-    have ha : a ≠ 0 := pre_ne θ hθ0 j
-    have hx : x = ((p : Qp p) ^ Pd.f v) ^ e * y := by
-      have h3 : a * a * x ≠ 0 := mul_ne_zero (mul_ne_zero ha ha) (hθ0 _)
-      refine mul_left_cancel₀ h3 ?_
-      linear_combination h
-    have hc := ind_eq (hα v).1 (hα v).2 (c := intIndicator₂ {o v ⟨j, by omega⟩}) (d := intIndicator₂ {o v ⟨j + 1, hj⟩}) (e := e)
-      (by rw [← prod_ind, ← prod_ind, Finset.prod_singleton, Finset.prod_singleton]; exact hx)
-    have h4 := (o v).injective (Finset.singleton_inj.1 (ind_inj hc))
-    simp [Fin.ext_iff] at h4
-  · simp only [Nat.add_sub_cancel]
-    rw [hA' _ (by omega), hA _ (by omega), hA _ (by omega), hA _ (by omega), pre_succ _ j (by omega),
-      pre_adj θ j hj j (by omega), pre_succ θ (j + 1) hj, pre_succ θ j (by omega), adj_j]
-    ring
-  · intro v₁ k hk hne
-    have e : Pd.aU lam u' v₁ k = Pd.aU lam u v₁ k := by
-      rcases eq_or_ne v₁ v with rfl | hv
-      · have hk1 : k ≠ j + 1 := fun h => hne (by rw [h])
-        rw [hA' k hk, hA k hk, pre_adj θ j hj k hk1]
-      · rw [hu'.2 v₁ k hk, hu.2 v₁ k hk, Function.update_of_ne hv]
-    rw [aU_eq_eigenvalueNormalizingConstant_mul, aU_eq_eigenvalueNormalizingConstant_mul] at e
-    exact mul_left_cancel₀ (cst_ne Pd lam hπ v₁ k) e
 
 end
 

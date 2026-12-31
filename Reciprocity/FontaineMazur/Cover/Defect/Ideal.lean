@@ -65,11 +65,4 @@ theorem HasLattice.exists_divisor_tensorOn {i j : ℕ ↪ ℕ} {ne : ∀ m n, i 
   rw [← (G.rename i).dist_sub]
   linarith [mul_le_mul_of_nonneg_left (dist_triangle ((G.rename i).sub R) U ((G.rename i).sub (S f))) curve.pos.le]
 
-theorem HasLattice.exists_divisor (h : X.HasLattice V d S G.tensor c (G.tensor.left R) Y η) (pos : 0 < κ) (le : κ ≤ 1) :
-    ∃ f, IsDivisor f ∧ f ≤ base c ∧ d * dist R (S f) ≤ κ * Weil.deg c + 3 * η / κ := by
-  have ne : ∀ m n, IndexRelabelling.even m ≠ IndexRelabelling.odd n := fun m n => by simp; omega
-  have := h.map (t' := G.tensorOn _ _ ne) h.jets.curve (.refl _) (.refl _) (by simp [G.left_eq]) (by simp [G.unit_lat])
-  rw [Embedding.refl_sub, G.left_eq, ← G.tensorOn_left _ _ ne] at this
-  exact this.exists_divisor_tensorOn pos le
-
 end FontaineMazurTheory.Scales

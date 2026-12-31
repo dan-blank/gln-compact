@@ -20,9 +20,6 @@ def slow : Submodule ℝ (ℝ → ℝ) where
 
 theorem const_mem_slow (c : ℝ) : (fun _ => c) ∈ slow := fun _ => by simp
 
-theorem periodic_mono {S S' : Set ℕ} (h : S ⊆ S') : periodic S ≤ periodic S' :=
-  Submodule.span_mono fun _ ⟨p, hp, k⟩ => ⟨p, h hp, k⟩
-
 variable {B B' C : ℝ → ℂ} {θ θ' : ℝ → ℝ} {σ : ℝ} {S : Set ℕ}
 
 private def turn (t u : ℝ) : ℂ := exp ((-(t * u) : ℝ) * I)

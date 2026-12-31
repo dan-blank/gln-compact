@@ -35,26 +35,10 @@ theorem norm_one_box_sq : ‖(1 : CenteredFamily X (Box n))‖ ^ 2 = (∑ k, (n 
   rw [norm_one_sq, Fintype.card_pi]
   simp [prod_pow_eq_pow_sum]
 
-theorem boxPoint_stacks {g : κ → ℝ → ℕ} (stack : ∀ k, IsIndicatorSum 2 (n k) (g k)) :
-    boxPoint X (fun k => digits (g k)) n = 1 := by
-  have full := full_box (X := X) fun k => fits_digits (stack k)
-  refine (full_and_eq_of_le_inner full.isCompactlySupported ?_ ?_).2
-  · simp only [norm_one_box_sq, profileInner, logInner_digits_self, logMass_stack (stack _), sum_mul]
-  · simp only [full.inner_one, profileInner, profileMass, logInner_digits_self, le_rfl]
-
 theorem boxPoint_comap (e : ι ↪ κ) (zero : ∀ k ∉ Set.range e, α k = 0) :
     (boxPoint X (α ∘ e) (n ∘ e)).comap (fun (x : Box n) i => x (e i))
       (isBalanced_restrict (α := fun k => ZMod (2 ^ n k)) e.injective) = boxPoint X α n :=
   (zeta_comap _ _ _).trans (zeta_embedding (φ := Box.val) e zero)
-
-theorem boxPoint_single_stack [DecidableEq κ] {k : κ} {g : ℝ → ℕ} (stack : IsIndicatorSum 2 (n k) g) :
-    boxPoint X (Pi.single k (digits g)) n = infoComp X fun x : Box n => x k := by
-  let e : Unit ↪ κ := ⟨fun _ => k, Function.injective_of_subsingleton _⟩
-  have : Pi.single k (digits g) ∘ e = fun _ => digits g := funext fun _ => Pi.single_eq_same (M := fun _ => DigitProfile) k _
-  rw [← boxPoint_comap e fun j h => Pi.single_eq_of_ne (fun eq => h ⟨(), eq.symm⟩) _, this,
-    boxPoint_stacks (n := n ∘ e) fun _ => stack]
-  exact (infoComp_comap _).trans
-    (HeightUpperBound.infoComp_congr fun _ _ => ⟨(congrFun · ()), fun h => funext fun _ => h⟩)
 
 theorem cost_penalisedHeight_box_embedding (h : 0 ≤ Λ) (e : ι ↪ κ) (zero : ∀ k ∉ Set.range e, α k = 0) :
     cost Λ (boxPoint X (α ∘ e) (n ∘ e)) = cost Λ (boxPoint X α n) :=

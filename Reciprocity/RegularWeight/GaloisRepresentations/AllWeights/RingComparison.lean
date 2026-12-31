@@ -217,7 +217,6 @@ theorem twist_satakeUnitary (j : ℤ) (t : HeckeRingUnitaryAwayS p (2 * n) S) : 
   simp only [siegelSatake, AlgHom.comp_apply]
   rw [tw_zero]
 def forgetAux : HeckeRingGLTaylorWiles p n 0 S →ₐ[Ol p] HeckeRingGLAwayS p n S := aeval (Sum.elim X fun _ => 0)
-def heckeRingUnitaryInclusion (N m : ℕ) : HeckeRingUnitaryAwayS p N S →ₐ[Ol p] HeckeRingUnitaryTaylorWiles p N 0 m S := rename Sum.inl
 theorem forget_rename_inl (t : HeckeRingGLAwayS p n S) : forgetAux p n S (rename Sum.inl t) = t := by
   have : (forgetAux p n S).comp (rename Sum.inl) = AlgHom.id _ _ := by
     ext1 x

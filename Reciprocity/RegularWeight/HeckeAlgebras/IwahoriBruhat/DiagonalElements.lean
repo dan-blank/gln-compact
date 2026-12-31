@@ -23,10 +23,6 @@ variable {F : Type} [Field F] {m : ℕ}
 def sc (π : Fˣ) : GL (Fin m) F := du fun _ => π
 theorem sc_comm (π : Fˣ) (x : GL (Fin m) F) : sc π * x = x * sc π := by
   ext1; ext i j; simp [sc, du, Units.val_mul, diagonal_mul, mul_diagonal, mul_comm]
-theorem sc_mul (π π' : Fˣ) : (sc π : GL (Fin m) F) * sc π' = sc (π * π') := by
-  ext1; simp [sc, du, diagonal_mul_diagonal]
-theorem sc_one : (sc 1 : GL (Fin m) F) = 1 := by ext1; simp [sc, du]
-
 theorem dgp_eq_blk (π : Fˣ) (k : ℕ) :
     (dgp π k : GL (Fin (2 * m)) F) = blk (dgp π (min k m), dgp π (k - min k m)) := by
   ext1

@@ -105,8 +105,6 @@ def UnitaryLevelProduct : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCM
     ProdAt j (UnitarySimilitudeShimura.KOs w (2 * Rank.r)) (unitaryProductLevel₂ J)) ∧
   ∀ (w w' : Pl F) (j : GL (Fin (2 * Rank.r)) (Fv F w) →* UUa F) (j' : GL (Fin (2 * Rank.r)) (Fv F w') →* UUa F), IsLocalUnitaryEmbedding w j → IsLocalUnitaryEmbedding w' j' →
     w' ≠ w → w' ≠ UnitaryLift.cP w → ∀ a b, Commute (j a) (j' b)
-def OrbFin : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : Pl E) (i : ℕ) (δ : GL (Fin (2 * Rank.r)) (Fv E w)), IsUniformiserDiagonal w i δ →
-  (MulAction.orbit (UnitarySimilitudeShimura.KOs w (2 * Rank.r)) (δ : GL (Fin (2 * Rank.r)) (Fv E w) ⧸ UnitarySimilitudeShimura.KOs w (2 * Rank.r))).Finite
 end IwahoriModel
 end
 end
@@ -235,8 +233,6 @@ end IwahoriModel.AdelicLattices.LocalComponentsOrbitFinite
 theorem IwahoriModel.unitaryLevelProduct_holds : IwahoriModel.UnitaryLevelProduct := fun _ _ _ _ => ⟨fun _ => UnitarySimilitudeShimura.LocalHeckeLift.kos_eq,
   fun J w j h1 h2 _ hj => IwahoriModel.AdelicLattices.LocalComponentsOrbitFinite.prod_at J w j h1 h2 hj,
   fun w w' j j' hj hj' h1 h2 a b => IwahoriModel.AdelicLattices.LocalComponentsOrbitFinite.comm_loc w w' j j' hj hj' h1 h2 a b⟩
-
-theorem IwahoriModel.orbFin : IwahoriModel.OrbFin := fun _ _ _ w _ δ _ => IwahoriModel.AdelicLattices.LocalComponentsOrbitFinite.orb_fin w δ
 
 end
 end

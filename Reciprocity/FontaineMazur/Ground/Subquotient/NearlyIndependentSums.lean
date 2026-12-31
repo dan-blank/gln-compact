@@ -27,9 +27,6 @@ theorem base_le_supOver : N ≤ supOver N s Y := (supOver_le_iff.1 le_rfl).1
 
 theorem le_supOver (h : i ∈ s) : Y i ≤ supOver N s Y := (supOver_le_iff.1 le_rfl).2 i h
 
-theorem supOver_mono (h : N ≤ N') (le : ∀ i ∈ s, Y i ≤ Z i) : supOver N s Y ≤ supOver N' s Z :=
-  supOver_le_iff.2 ⟨h.trans base_le_supOver, fun i hi => (le i hi).trans (le_supOver hi)⟩
-
 theorem supOver_sup : supOver (N ⊔ N') s (fun i => Y i ⊔ Z i) = supOver N s Y ⊔ supOver N' s Z :=
   Finset.fold_op_distrib
 

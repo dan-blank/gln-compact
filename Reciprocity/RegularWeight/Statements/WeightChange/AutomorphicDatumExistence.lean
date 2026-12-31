@@ -290,13 +290,6 @@ def PlaceDataExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) [FiniteDim
     (∀ v (i : Fin (LB.m + 1)) v' i', 0 < i.val → Pd.ex (Pd.tU v i) v' i' = if v' = v ∧ i' = i then 1 else 0) ∧
     ∀ v v' i', Pd.ex (Pd.tU v 0) v' i' = 0
 variable (p)
-def RefinedLimitWeightsAtDiagonal : Prop := ∀ (E : Cf p) [FiniteDimensional ℚ_[p] E] (m : ℕ) (R Em Tp : Type) [CommRing R]
-  (Pd : PlacesOverPData p m R Em Tp) (y : R →+* PadicHodge.Qp p) (S : Finset Em) (χ : Pd.V → Fin m → PadicHodge.Γ p → (PadicHodge.OE E)ˣ)
-  (α : Pd.V → Fin m → PadicHodge.Qp p) (wt : Pd.V → PadicHodge.Γ p → Fin m → ℤ) (w : Em → Fin m → ℤ) (v : Pd.V) (a : ℕ → PadicHodge.Qp p),
-  Pd.Ok E → (∀ δ δ', Pd.em v δ = Pd.em v δ' → Classicality.SameFixedFieldEmbedding (Pd.H v) δ δ') → Pd.Diag y S χ α wt →
-  (∀ i ≤ m, a i = ∏ l : Fin m, if l.val < i then α v l else 1) →
-  LimAt (Pd.H v) (Pd.f v) (Pd.T v) (Pd.π v) (fun γ => (Pd.ρ v (PadicHodge.res (Pd.j v) γ)).map y) (Pd.hw w v) a →
-  ∀ δ, Pd.em v δ ∈ S → Pd.hw w v δ = wt v δ
 end T
 end ChangeOfWeight
 end
@@ -311,26 +304,6 @@ open IwahoriModel (Rank)
 noncomputable section
 namespace ChangeOfWeight
 namespace T
-
-def NormalisedHeckeSlopeBound : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) (L : Fld) [NumberField L] [IsCMField L] (q : ℕ)
-  (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData L l q U) (𝒬 : GlobalLevelData Λ Rank.r (GLa L Rank.r)) (J : NormFunctor.LvJ L Rank.r) (hA : ℕ)
-  [IsLocalRing (PS E hA)] {O' : Subring E} (LB : LocalDataAtP O') (𝔇 : PatchedFunctor (PS E hA) LB.IwahoriTorusMonoid LB.IwahoriDoubleCoset₃ U)
-  (W : ConcretePatchedFunctor l E L Λ 𝒬 J hA LB 𝔇) (lam : LB.Emb → Fin LB.m → ℤ) (val : LB.IwahoriDoubleCoset₃ → Ql l) (κ : ℝ) (gap : ℕ), 0 < κ →
-  (∀ e, Antitone (lam e)) →
-  (∀ v : W.LA.V, ∃ e, W.LA.pl (W.D.em e) = v ∧ (∀ a b : Fin LB.m, a < b → lam e b + gap ≤ lam e a) ∧
-    ‖(((LB.τ e LB.ϖp : O') : E) : Ql l)‖ ^ gap < κ ^ 2) →
-  (∀ (v : W.LA.V) (δ : LB.IwahoriTorusMonoid) (k : ℕ), k ≤ LB.m →
-    (W.D.φ δ : W.LA.G LB.m) = W.LA.tor (fun v' a => if v' = v ∧ a.val < k then 1 else 0) →
-    κ ≤ ‖val (LB.cls δ)‖ ∧ ‖val (LB.cls δ)‖ ≤ 1) →
-  IsGenericOperatorValues W lam val
-
-def SlopeFac : Prop := ∀ (p : ℕ) [Fact p.Prime] (A Δ Tp : Type) [CommRing A] [Monoid Δ] [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : ChangeOfWeight.PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (𝒦 : DeltaFunctor (𝔇.Tr p) (ChangeOfWeight.ProfiniteCoefficientModule A Δ)) (M : ChangeOfWeight.ProfiniteCoefficientModule A Δ) (z : 𝔇.Tr p →+* Ql p)
-  (ι : Type) [Fintype ι] (t' : ι → Tp),
-  T.AnchoredAnnihilation → IsAnchoredToCones 𝔇 t u p 𝒦 → (∀ f : 𝔇.Tr p, (∀ j (v : 𝒦.K j M), f • v = 0) → z f = 0) →
-  (∀ n (a : ChangeOfWeight.FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), 𝔇.ut n t • v = (∏ i, 𝔇.ut n (t' i)) • v) →
-  (∀ s, ‖z (𝔇.utT p s)‖ ≤ 1) →
-  ∀ i, ‖z (𝔇.alg p u)‖ ≤ ‖z (𝔇.utT p (t' i))‖
 
 def ConcreteHeckeGeneration : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) (L : Fld) [NumberField L] [IsCMField L] (q : ℕ)
   (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData L l q U) (𝒬 : GlobalLevelData Λ Rank.r (GLa L Rank.r)) (ix : ∀ n, 𝒬.I n → Pl L × ℕ × Bool)
@@ -396,16 +369,6 @@ noncomputable section
 namespace ChangeOfWeight
 namespace T
 
-def CenUnit : Prop := ∀ (p : ℕ) [Fact p.Prime] (A Δ Tp : Type) [CommRing A] [IsNoetherianRing A] [Monoid Δ] [One Tp]
-  (U : Ultrafilter ℕ) (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (M : ProfiniteCoefficientModule A Δ) (δ : Δ) (c : Aˣ)
-  (z : 𝔇.Tr p →+* Ql p), IsAnchoredToCones 𝔇 t₀ u p 𝒦 → Function.Injective 𝔇.emb → (∀ g, Commute (𝔇.emb δ) g) →
-  (∀ δ', 𝔇.cls δ' = 𝔇.cls δ ↔ ∃ k, 𝔇.cls k = 1 ∧ δ' = δ * k) → (∀ k k', 𝔇.cls k = 1 → 𝔇.cls k' = 1 → 𝔇.cls (k * k') = 1) →
-  (∀ n (a : FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), 𝔇.ut n 1 • v = v) → (∀ x, M.act δ x = (c : A) • x) →
-  (∀ j, ∃ (s : Finset (Pk.FiniteSlopeCohomologyLimit 𝔇 t₀ u M j)) (e : ℕ), ∀ x, ∃ coef : Pk.FiniteSlopeCohomologyLimit 𝔇 t₀ u M j → A,
-    (((p : ℕ) : ∀ n, 𝔇.H n) ^ e) • x = ∑ y ∈ s, (RingHom.pi 𝔇.s) (coef y) • y) →
-  (∀ f : 𝔇.Tr p, (∀ j (v : 𝒦.K j M), f • v = 0) → z f = 0) → (∀ a, ‖z (𝔇.alg p a)‖ ≤ 1) →
-  ‖z (𝔇.utT p (𝔇.cls δ))‖ = 1
-
 def FixNear : Prop := ∀ {l : ℕ} [Fact l.Prime] (E : Cf l) (m q k : ℕ) (D : FramedDeformation.GlobalLiftingData l E m) (U : Ultrafilter ℕ)
   (ex : Fin k → ℕ) (Q : ℕ → FramedDeformation.TaylorWilesPrimes q) (Dn : ℕ → Set G) (A Δ Tp : Type) [CommRing A] [IsLocalRing A]
   [Algebra (OE E) A] [Monoid Δ] [One Tp] (Wt : Type) (V : Wt → ProfiniteCoefficientModule A Δ) (J : Wt → Ideal D.R₀.R)
@@ -427,45 +390,6 @@ def FixNear : Prop := ∀ {l : ℕ} [Fact l.Prime] (E : Cf l) (m q k : ℕ) (D :
     (∃ i, z (𝒜'.gW i μ₀) ≠ 0) ∧
       MvPolynomial.eval₂ (algebraMap (OE E) (Ql l)) (fun s => z (𝒜'.𝔇.utT l s)) (𝒜'.dlP μ₀) ≠ 0
 
-def GenCone : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) (L : Fld) [NumberField L] [IsCMField L] (q : ℕ)
-  (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData L l q U) (𝒬 : GlobalLevelData Λ Rank.r (GLa L Rank.r)) (J : NormFunctor.LvJ L Rank.r) (hA : ℕ)
-  [IsLocalRing (PS E hA)] {O' : Subring E} (LB : LocalDataAtP O') (𝔇 : PatchedFunctor (PS E hA) LB.IwahoriTorusMonoid LB.IwahoriDoubleCoset₃ U)
-  (W : ConcretePatchedFunctor l E L Λ 𝒬 J hA LB 𝔇) (lam : LB.Emb → Fin LB.m → ℤ) (u : PS E hA) (gap : ℕ)
-  (𝒦 : DeltaFunctor (𝔇.Tr l) (ProfiniteCoefficientModule (PS E hA) LB.IwahoriTorusMonoid)) (M : ProfiniteCoefficientModule (PS E hA) LB.IwahoriTorusMonoid) (z : 𝔇.Tr l →+* Ql l),
-  FiniteDimensional ℚ_[l] E → IsAnchoredToCones 𝔇 LB.t0c u l 𝒦 → Module.Finite (PS E hA) M.X →
-  (∀ (δ : LB.IwahoriTorusMonoid) (x : LB.Op), δ.1 = Matrix.diagonal (fun _ => x) → ∃ c : (PS E hA)ˣ, ∀ y, M.act δ y = (c : PS E hA) • y) →
-  (∀ f : 𝔇.Tr l, (∀ j (v : 𝒦.K j M), f • v = 0) → z f = 0) →
-  (∀ a, ‖z (𝔇.alg l a)‖ ≤ 1) → (∀ s, ‖z (𝔇.utT l s)‖ ≤ 1) → z (𝔇.alg l u) ≠ 0 → (∀ e, Antitone (lam e)) →
-  (∀ v : W.LA.V, ∃ e, W.LA.pl (W.D.em e) = v ∧ (∀ a b : Fin LB.m, a < b → lam e b + gap ≤ lam e a) ∧
-    ‖(((LB.τ e LB.ϖp : O') : E) : Ql l)‖ ^ gap < ‖z (𝔇.alg l u)‖ ^ 2) →
-  IsGenericOperatorValues W lam fun s => z (𝔇.utT l s)
-
-def HeckeSlopeNearPoint : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) (L : Fld) [NumberField L] [IsCMField L] (q k : ℕ)
-  (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData L l q U) (𝒬 : GlobalLevelData Λ Rank.r (GLa L Rank.r)) (J₀ : NormFunctor.LvJ L Rank.r) (hA : ℕ)
-  [IsLocalRing (PS E hA)] {O' : Subring E} (LB : LocalDataAtP O') (m : ℕ) (D : FramedDeformation.GlobalLiftingData l E m) (ex : Fin k → ℕ) (Q : ℕ → FramedDeformation.TaylorWilesPrimes q)
-  (Dn : ℕ → Set G) (Wt : Type) (V : Wt → ProfiniteCoefficientModule (PS E hA) LB.IwahoriTorusMonoid) (J : Wt → Ideal D.R₀.R)
-  (Ref : Wt → Pt D.R₀ → (LB.IwahoriDoubleCoset₃ → Ql l) → Prop) (x₀ : (ℕ → G) → Ql l) (r : ℕ)
-  (W : OneParameterSetting E m q k D U ex Q Dn (PS E hA) LB.IwahoriTorusMonoid LB.IwahoriDoubleCoset₃ Wt V J Ref x₀ r)
-  (𝒜' : AutDat E m q k D U ex Q Dn (PS E hA) LB.IwahoriTorusMonoid LB.IwahoriDoubleCoset₃ Wt V J Ref x₀) (C : ConcretePatchedFunctor l E L Λ 𝒬 J₀ hA LB 𝒜'.𝔇)
-  (lam : Wt → LB.Emb → Fin LB.m → ℤ) (κ : ℝ) (gap : ℕ),
-  let α' : MvPolynomial (HeckePolynomialVariable Dn m LB.IwahoriDoubleCoset₃) (PS E hA) →+* 𝒜'.𝔇.Tr l := MvPolynomial.eval₂Hom (𝒜'.𝔇.alg l)
-    (Sum.elim (fun x : {γ : ℕ → G // ∀ n, γ n ∈ Dn n} × Fin m => 𝒜'.Th x.1.1 x.2) (𝒜'.𝔇.utT l))
-  T.GenCone → T.LatIso → FiniteDimensional ℚ_[l] E → 𝒜'.t = LB.t0c → 0 < κ →
-  (∀ a b c, 𝒜'.𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) →
-  (∀ (x : PS E hA) (N : ProfiniteCoefficientModule (PS E hA) LB.IwahoriTorusMonoid), (∀ v : N.X, x • v = 0) → ∀ j (v : 𝒜'.𝒦.K j N), 𝒜'.𝔇.alg l x • v = 0) →
-  (∀ μ (val : LB.IwahoriDoubleCoset₃ → Ql l), IsGenericOperatorValues C (lam μ) val → MvPolynomial.eval₂ (algebraMap (OE E) (Ql l)) val (𝒜'.dlP μ) ≠ 0) →
-  (∀ e ∈ W.L.Cls, LatIn l (W.L.Vc e) (V (W.μc e)) ∧ Module.Finite (PS E hA) (V (W.μc e)).X ∧
-    (∀ (δ : LB.IwahoriTorusMonoid) (x : LB.Op), δ.1 = Matrix.diagonal (fun _ => x) →
-      ∃ c : (PS E hA)ˣ, ∀ y, (V (W.μc e)).act δ y = (c : PS E hA) • y) ∧
-    (∀ e', Antitone (lam (W.μc e) e')) ∧
-    ∀ v : C.LA.V, ∃ e', C.LA.pl (C.D.em e') = v ∧ (∀ a b : Fin LB.m, a < b → lam (W.μc e) e' b + gap ≤ lam (W.μc e) e' a) ∧
-      ‖(((LB.τ e' LB.ϖp : O') : E) : Ql l)‖ ^ gap < κ ^ 2) →
-  (∀ (s : Fin 2) (c' : ℕ) (ξ : FramedDeformation.OPt W.𝓔), W.c - W.b ≤ c' → ξ ∈ W.DiagonalGaloisPoints s c' → κ ≤ ‖((ξ (W.aE 𝒜'.u) : OE E) : Ql l)‖) →
-  ∀ (s : Fin 2) (c' : ℕ) (ξ : FramedDeformation.OPt W.𝓔), W.c - W.b ≤ c' → ξ ∈ W.DiagonalGaloisPoints s c' → ∃ ε₃ > (0 : ℝ),
-    ∀ e ∈ W.L.Cls, ∀ z : 𝒜'.𝔇.Tr l →+* Ql l, 𝒜'.𝒦.Sup (RingHom.ker z) (W.L.Vc e) →
-      (∀ o : OE E, z (𝒜'.𝔇.alg l (algebraMap (OE E) (PS E hA) o)) = (o : Ql l)) →
-      (∀ p : W.PP, ‖z (α' p) - ((ξ (W.β p) : OE E) : Ql l)‖ ≤ ε₃) →
-      MvPolynomial.eval₂ (algebraMap (OE E) (Ql l)) (fun s => z (𝒜'.𝔇.utT l s)) (𝒜'.dlP (W.μc e)) ≠ 0
 end T
 end ChangeOfWeight
 end

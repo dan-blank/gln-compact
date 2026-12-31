@@ -28,11 +28,6 @@ theorem uni_one : Uni (1 : Mx K n) := fun _ _ _ => rfl
 theorem Uni.mul (h : Uni u) (h' : Uni v) : Uni (u * v) :=
   uni_of (h.up.mul h'.up) fun i => by rw [upperTriangular_mul_diag₃ h.up h'.up, h.dg, h'.dg, one_mul]
 theorem Uni.det (h : Uni u) : IsUnit u.det := by rw [det_of_isUpperTriangular h.up]; simp [h.dg]
-theorem up_inv (h : Up u) (e : IsUnit u.det) : Up u⁻¹ := by
-  have := invertibleOfIsUnitDet u e; exact blockTriangular_inv_of_blockTriangular h
-theorem Uni.inv (h : Uni u) : Uni u⁻¹ := uni_of (up_inv h.up h.det) fun i => by
-  have := upperTriangular_mul_diag₃ (up_inv h.up h.det) h.up i
-  rwa [nonsing_inv_mul _ h.det, h.dg, mul_one, one_apply_eq, eq_comm] at this
 theorem row_ne (h : IsUnit M.det) (a) : ∃ c, M a c ≠ 0 := by
   by_contra! H; exact h.ne_zero (det_eq_zero_of_row_eq_zero a H)
 def Mon (s : Mx K n) (σ : Equiv.Perm (Fin n)) : Prop := (∀ a b, b ≠ σ a → s a b = 0) ∧ ∀ a, s a (σ a) ≠ 0

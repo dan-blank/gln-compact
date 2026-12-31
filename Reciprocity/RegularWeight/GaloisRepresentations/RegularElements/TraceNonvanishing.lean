@@ -449,9 +449,6 @@ noncomputable def tracelessCommutant : Submodule (Ql p) (Matrix (Fin n) (Fin n) 
   smul_mem' := fun c a ha => ⟨fun h hh => by rw [smul_mul_assoc, mul_smul_comm, ha.1 h hh],
     by rw [Matrix.trace_smul, ha.2, smul_zero]⟩
 
-theorem mem_tracelessCommutant {Z : Matrix (Fin n) (Fin n) (Ql p)} :
-    Z ∈ tracelessCommutant p r K ↔ (∀ h ∈ hsub p K, Z * (gen r h).val = (gen r h).val * Z) ∧ Z.trace = 0 := Iff.rfl
-
 theorem rmul (hr : IsHom (Gal K) r) {x y : G} (hx : x ∈ Gal K) (hy : y ∈ Gal K) :
     (gen r (x * y)).val = (gen r x).val * (gen r y).val := by
   rw [gen_hom hr x hx y hy, Units.val_mul]
@@ -609,9 +606,6 @@ noncomputable def trSub (g : G') (V : Submodule (adjAlg H r) (Fin m → A)) : Su
     refine ⟨(⟨_, hc⟩ : adjAlg H r) • v, V.smul_mem _ hv, ?_⟩
     change repLinearMap r g ((repLinearMap r (g : G)⁻¹ * s * repLinearMap r g) v) = (s : Module.End A (Fin m → A)) (repLinearMap r g v)
     rw [← Module.End.mul_apply, ← mul_assoc, ← mul_assoc, repLinearMap_mul_inv hr g.2, one_mul]; rfl
-
-theorem mem_tr {g : G'} {V : Submodule (adjAlg H r) (Fin m → A)} {x : Fin m → A} :
-    x ∈ trSub hr hH hn g V ↔ ∃ v ∈ V, repLinearMap r g v = x := Iff.rfl
 
 theorem tr_mono {g : G'} {U V : Submodule (adjAlg H r) (Fin m → A)} (h : U ≤ V) : trSub hr hH hn g U ≤ trSub hr hH hn g V := by
   rintro _ ⟨v, hv, rfl⟩; exact ⟨v, h hv, rfl⟩

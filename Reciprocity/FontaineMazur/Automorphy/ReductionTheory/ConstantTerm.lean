@@ -46,9 +46,6 @@ theorem HasOscillation.norm_sub_le_of_periodic {U : A → G K n} {S : Set A} (hF
 
 def HasGap (δ : ℝ) (k : ℕ) (t : Fin n → ℝ) : Prop := ∀ i j : Fin n, i.val < k → k ≤ j.val → t i + δ ≤ t j
 
-theorem HasGap.mono {δ' : ℝ} (h : HasGap δ k t) (le : δ' ≤ δ) : HasGap δ' k t :=
-  fun i j hi hj => by linarith [h i j hi hj]
-
 theorem exists_hasGap (mono : Monotone t) (hδ : 0 ≤ δ) {i j : Fin n} {e : ℕ} (le : j.val ≤ i + e)
     (h : t i + e * δ < t j) : ∃ k, i.val < k ∧ k ≤ j.val ∧ HasGap δ k t := by
   induction e generalizing i with

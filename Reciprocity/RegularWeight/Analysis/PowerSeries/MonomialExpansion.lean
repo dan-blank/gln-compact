@@ -64,16 +64,6 @@ theorem evProd {κ : Type} (s : Finset κ) (f : κ → MvPowerSeries ι O)
     have h' : ∀ k ∈ s, IsRes (Ideal.span {ϖ}) (f k) := fun k hk => h k (Finset.mem_insert_of_mem hk)
     rw [Finset.prod_insert ha, Finset.prod_insert ha, restricted_eval_mul (h a (Finset.mem_insert_self a s)) (resProd s f h'), ih h']
 
-theorem evSub {f g : MvPowerSeries ι O} (hf : IsRes (Ideal.span {ϖ}) f) (hg : IsRes (Ideal.span {ϖ}) g) (y : ι → O) :
-    evF (Ideal.span {ϖ}) (f - g) y = evF (Ideal.span {ϖ}) f y - evF (Ideal.span {ϖ}) g y := by
-  have hng : IsRes (Ideal.span {ϖ}) (-g) := by
-    have := (isRes_C (I := Ideal.span {ϖ}) (ι := ι) (-1 : O)).mul hg
-    simpa using this
-  have e1 := restricted_eval_add hg hng y
-  rw [add_neg_cancel, evZero] at e1
-  rw [sub_eq_add_neg, restricted_eval_add hf hng, sub_eq_add_neg]
-  linear_combination -e1
-
 theorem restrictedEval_C_mul (a : O) {f : MvPowerSeries ι O} (hf : IsRes (Ideal.span {ϖ}) f) (y : ι → O) :
     evF (Ideal.span {ϖ}) (MvPowerSeries.C a * f) y = a * evF (Ideal.span {ϖ}) f y := by
   rw [restricted_eval_mul (isRes_C a) hf, restricted_eval_C]
@@ -83,10 +73,6 @@ theorem evPow {f : MvPowerSeries ι O} (hf : IsRes (Ideal.span {ϖ}) f) (k : ℕ
   have := evProd (Finset.range k) (fun _ => f) (fun _ _ => hf) y
   simpa using this
 
-
-theorem evInv {f g : MvPowerSeries ι O} (hf : IsRes (Ideal.span {ϖ}) f) (hg : IsRes (Ideal.span {ϖ}) g)
-    (h : f * g = 1) (y : ι → O) : evF (Ideal.span {ϖ}) f y * evF (Ideal.span {ϖ}) g y = 1 := by
-  rw [← restricted_eval_mul hf hg, h, evOne]
 
 theorem evMat {n : ℕ} (M M' : Matrix (Fin n) (Fin n) (MvPowerSeries ι O))
     (hM : ∀ i j, IsRes (Ideal.span {ϖ}) (M i j)) (hM' : ∀ i j, IsRes (Ideal.span {ϖ}) (M' i j)) (y : ι → O) :

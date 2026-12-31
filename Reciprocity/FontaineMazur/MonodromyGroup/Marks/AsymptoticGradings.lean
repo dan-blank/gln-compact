@@ -60,14 +60,8 @@ theorem inf (h : AsympLE F a b) (h' : AsympLE F a' b') : AsympLE F (fun i => a i
 theorem finsetSup_le (h : ∀ k ∈ s, AsympLE F (f k) b) : AsympLE F (fun i => s.sup (f · i)) b :=
   squeeze_zero (fun _ => relVal_nonneg ..) (fun _ => relVal_finset_sup_le_sum ..) (by simpa using tendsto_finset_sum s h)
 
-theorem le_finsetInf (h : ∀ k ∈ s, AsympLE F a (f k)) : AsympLE F a fun i => s.inf (f · i) :=
-  squeeze_zero (fun _ => relVal_nonneg ..) (fun _ => relVal_finset_inf_le_sum ..) (by simpa using tendsto_finset_sum s h)
-
 theorem finsetSup (h : ∀ k ∈ s, AsympLE F (f k) (g k)) : AsympLE F (fun i => s.sup (f · i)) fun i => s.sup (g · i) :=
   finsetSup_le fun k hk => (h k hk).trans (of_le fun i => Finset.le_sup (f := (g · i)) hk)
-
-theorem finsetInf (h : ∀ k ∈ s, AsympLE F (f k) (g k)) : AsympLE F (fun i => s.inf (f · i)) fun i => s.inf (g · i) :=
-  le_finsetInf fun k hk => (of_le fun i => Finset.inf_le (f := (f · i)) hk).trans (h k hk)
 
 theorem antisymm (h : AsympLE F a b) (h' : AsympLE F b a) : AsympEq F a b :=
   tendsto_zero_of_le_add h h' (fun _ => dist_nonneg) fun _ => (dist_eq_relVal_add_relVal ..).le
@@ -109,17 +103,11 @@ theorem inf (h : AsympEq F a b) (h' : AsympEq F a' b') : AsympEq F (fun i => a i
 theorem finsetSup (h : ∀ k ∈ s, AsympEq F (f k) (g k)) : AsympEq F (fun i => s.sup (f · i)) fun i => s.sup (g · i) :=
   (AsympLE.finsetSup fun k hk => (h k hk).le).antisymm (.finsetSup fun k hk => (h k hk).ge)
 
-theorem finsetInf (h : ∀ k ∈ s, AsympEq F (f k) (g k)) : AsympEq F (fun i => s.inf (f · i)) fun i => s.inf (g · i) :=
-  (AsympLE.finsetInf fun k hk => (h k hk).le).antisymm (.finsetInf fun k hk => (h k hk).ge)
-
 theorem map {M : Type*} [CompleteMetricLattice M] (h : AsympEq F a b) (e : BoundedLatticeHom L M) [IsDimensionScalingReading e x] :
     AsympEq F (fun i => e (a i)) fun i => e (b i) := (h.le.map e).antisymm (h.ge.map e)
 
 theorem tendsto_val (h : AsympEq F a b) (ha : Tendsto (fun i => val (a i)) F (𝓝 x)) : Tendsto (fun i => val (b i)) F (𝓝 x) :=
   ha.congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun _ => abs_val_sub_val_le ..) h)
-
-theorem eventually_le (h : AsympEq F a b) (pos : 0 < x) : ∀ᶠ i in F, dist (a i) (b i) ≤ x :=
-  Tendsto.eventually_le_const pos h
 
 end AsympEq
 
@@ -188,15 +176,6 @@ theorem biUnion (m : ∀ k ∈ s, MeasurableSet (A k)) : AsympEq F (Z · (⋃ k 
     simp only [Finset.set_biUnion_insert, Finset.sup_insert]
     exact (h.union m.1 (s.measurableSet_biUnion m.2)).trans (AsympEq.rfl.sup (ih m.2))
 
-theorem biInter (m : ∀ k ∈ s, MeasurableSet (A k)) : AsympEq F (Z · (⋂ k ∈ s, A k)) fun i => s.inf fun k => Z i (A k) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using h.univ
-  | insert k s _ ih =>
-    rw [Finset.forall_mem_insert] at m
-    simp only [Finset.set_biInter_insert, Finset.inf_insert]
-    exact (h.inter m.1 (s.measurableSet_biInter m.2)).trans (AsympEq.rfl.inf (ih m.2))
-
 theorem le_finsetSup (m : MeasurableSet Ω) (mA : ∀ k ∈ s, MeasurableSet (A k)) (sub : Ω ⊆ ⋃ k ∈ s, A k) :
     AsympLE F (Z · Ω) fun i => s.sup fun k => Z i (A k) :=
   (h.mono m (s.measurableSet_biUnion mA) sub).trans (h.biUnion mA).le
@@ -225,17 +204,6 @@ theorem grading : AsympGrading (𝓜 ×ˢ (⊤ : Filter ℝ)) 𝔪 fun i Ω => i
 
 theorem eventually_abs_val_sub_le (m : MeasurableSet Ω) (pos : 0 < ε) : ∀ᶠ Z in 𝓜, ∀ u, |val (Z Ω u) - 𝔪.real Ω| ≤ ε :=
   eventually_uniformly.1 ((h.tendsto_val m).eventually (Metric.closedBall_mem_nhds _ pos))
-
-theorem eventually_relVal_le_of_subset (m : MeasurableSet Ω) (m' : MeasurableSet Ω') (sub : Ω ⊆ Ω') (pos : 0 < ε) :
-    ∀ᶠ Z in 𝓜, ∀ u, relVal (Z Ω u) (Z Ω' u) ≤ ε := eventually_uniformly.1 ((h.grading.mono m m' sub).eventually_le pos)
-
-theorem eventually_abs_relVal_sub_le [IsProbabilityMeasure 𝔪] (m : MeasurableSet Ω) (m' : MeasurableSet Ω') (pos : 0 < ε) :
-    ∀ᶠ Z in 𝓜, ∀ u, |relVal (Z Ω u) (Z Ω' u) - 𝔪.real (Ω \ Ω')| ≤ ε :=
-  eventually_uniformly.1 ((h.grading.tendsto_relVal m m').eventually (Metric.closedBall_mem_nhds _ pos))
-
-theorem of_le {𝓝' : Filter (Set X → ℝ → G.Sub)} [ne : 𝓝'.NeBot] (le : 𝓝' ≤ 𝓜) : IsMoving P 𝓝' 𝔪 :=
-  have g := h.along (tendsto_fst.mono_right le : Tendsto _ (𝓝' ×ˢ (⊤ : Filter ℝ)) _) Prod.snd
-  ⟨ne, fun _ m ε pos => (h.tame m ε pos).imp fun _ h => ⟨h.1, le h.2⟩, g.1, g.2⟩
 
 omit h in
 theorem of_indexed [F.NeBot] {Z : ι → Set X → ℝ → G.Sub} (tame : ∀ ⦃Ω⦄, MeasurableSet Ω → Fine P ⊤ ⊥ F (Z · Ω))

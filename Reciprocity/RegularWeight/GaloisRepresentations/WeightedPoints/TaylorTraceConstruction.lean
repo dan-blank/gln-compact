@@ -320,9 +320,6 @@ theorem norm_prime_eq_inv₃ : ‖(p : Ql p)‖ = (p : ℝ)⁻¹ := by
   have h : algebraMap ℚ_[p] (PadicAlgCl p) (p : ℚ_[p]) = (p : Ql p) := map_natCast _ _
   rw [← h, PadicAlgCl.norm_extends, Padic.norm_p]
 
-theorem norm_prime_pos₅ : 0 < ‖(p : Ql p)‖ := by
-  rw [norm_prime_eq_inv₃]; exact inv_pos.2 (by exact_mod_cast (Fact.out : p.Prime).pos)
-
 theorem norm_prime_lt_one₆ : ‖(p : Ql p)‖ < 1 := by
   rw [norm_prime_eq_inv₃]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
 
@@ -458,23 +455,6 @@ theorem isUnit_natCast_truncation_of_coprime {l : ℕ} [Fact l.Prime] (E' : Cf l
   rw [hz, zero_mul, add_zero] at this
   exact this.symm
 
-theorem hp_coeff {R : Type} [CommRing R] (N q : ℕ) (t : ℕ → R) : (UnitarySimilitudeShimura.hpoly N q t).coeff N = t 0 := by
-  rw [UnitarySimilitudeShimura.hpoly, finsetSum_coeff, Finset.sum_eq_single 0]
-  · simp
-  · intro j hj hj0
-    rw [coeff_monomial, if_neg]
-    have := Finset.mem_range.1 hj
-    omega
-  · intro h; exact absurd (Finset.mem_range.2 (by omega)) h
-
-theorem hp_deg {R : Type} [CommRing R] (N q : ℕ) (t : ℕ → R) : (UnitarySimilitudeShimura.hpoly N q t).natDegree ≤ N :=
-  natDegree_sum_le_of_forall_le _ _ fun j _ => (natDegree_monomial_le _).trans (Nat.sub_le _ _)
-
-theorem hp_monic {R : Type} [CommRing R] [Nontrivial R] (N q : ℕ) (t : ℕ → R) (h0 : t 0 = 1) :
-    (UnitarySimilitudeShimura.hpoly N q t).Monic ∧ (UnitarySimilitudeShimura.hpoly N q t).natDegree = N :=
-  ⟨monic_of_natDegree_le_of_coeff_eq_one N (hp_deg N q t) (by rw [hp_coeff, h0]),
-    natDegree_eq_of_le_of_coeff_ne_zero (hp_deg N q t) (by rw [hp_coeff, h0]; exact one_ne_zero)⟩
-
 theorem hp_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (N q : ℕ) (t : ℕ → R) :
     (UnitarySimilitudeShimura.hpoly N q t).map f = UnitarySimilitudeShimura.hpoly N q (f ∘ t) := by
   simp [UnitarySimilitudeShimura.hpoly, Polynomial.map_sum, Polynomial.map_monomial]
@@ -487,8 +467,6 @@ theorem heckeValue_comp₂ {m K K' : ℕ} {S : Finset (Pl F)} {E E' : Cf p} (f :
   unfold xv
   split_ifs <;> simp
 
-theorem heckePointValue_zero_eq_one {m K : ℕ} {S : Finset (Pl F)} {E E' : Cf p} (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K)
-    (w : Pl F) (b : Bool) : xv x w b 0 = 1 := if_pos rfl
 end
 
 end HeckeVariableEvaluation

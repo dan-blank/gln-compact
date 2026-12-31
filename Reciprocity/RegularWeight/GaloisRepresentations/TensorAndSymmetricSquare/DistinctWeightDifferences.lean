@@ -238,17 +238,6 @@ theorem eq_zero_of_alternatingMatrixOfCoords_eq_zero (e : ILt n ≃ Fin m) {v : 
   rw [h, map_zero, Equiv.apply_symm_apply] at this
   exact this.symm
 
-theorem symmetricMatrixOfCoords_upperEntry (e : ILe n ≃ Fin m) {Z : Matrix (Fin n) (Fin n) K} (h : Z ∈ symmetricMatrixSubmodule) :
-    symmetricMatrixOfCoords e (fun x => upperEntryLinearMap (e.symm x) Z) = Z := by
-  have h1 := symmetricMatrixOfCoords_mem e (fun x => upperEntryLinearMap (e.symm x) Z)
-  refine sub_eq_zero.1 (eq_zero_of_symmetric_of_upperEntry_eq_zero _ (Submodule.sub_mem _ h1 h) fun c => ?_)
-  rw [map_sub, upperEntry_symmetricMatrixOfCoords, Equiv.symm_apply_apply, sub_self]
-theorem alternatingMatrixOfCoords_strictUpperEntry [CharZero K] (e : ILt n ≃ Fin m) {Z : Matrix (Fin n) (Fin n) K} (h : Z ∈ alternatingMatrixSubmodule) :
-    alternatingMatrixOfCoords e (fun x => strictUpperEntryLinearMap (e.symm x) Z) = Z := by
-  have h1 := alternatingMatrixOfCoords_mem e (fun x => strictUpperEntryLinearMap (e.symm x) Z)
-  refine sub_eq_zero.1 (eq_zero_of_alternating_of_strictUpperEntry_eq_zero _ (Submodule.sub_mem _ h1 h) fun c => ?_)
-  rw [map_sub, strictUpperEntry_alternatingMatrixOfCoords, Equiv.symm_apply_apply, sub_self]
-
 end phi
 
 end NonPolarizableAndCovers.SymAltSurjection

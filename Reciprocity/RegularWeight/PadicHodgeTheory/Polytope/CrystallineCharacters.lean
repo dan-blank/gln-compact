@@ -100,8 +100,6 @@ theorem exp_mem (hc : Cl 𝒜) {y w : X → ℂ_[p]} (hy : y ∈ 𝒜) {δ : ℝ
 def ee (y : ℂ_[p]) : ℂ_[p] := if h : ‖y‖ < ‖(p : ℂ_[p])‖ then (exists_padicLog_eq₂ h).choose else 1
 theorem near_one_exp_and_log_exp {y : ℂ_[p]} (h : ‖y‖ < ‖(p : ℂ_[p])‖) : Nr (ee y) ∧ lg (ee y) = y := by
   rw [ee, dif_pos h]; exact (exists_padicLog_eq₂ h).choose_spec
-theorem near_one_galois_conj {a : Qp p} (h : Nr (io a)) (g : Γ p) : Nr (io (g a)) := by
-  simpa [galois_action_embedding_comm] using h.σ g
 def lq (a : Qp p) : Qp p := if h : ∃ b, io b = lg (io a) then h.choose else 0
 theorem io_lq_eq_lg_io {a : Qp p} (h : Nr (io a)) : io (lq a) = lg (io a) := by
   have : ∃ b, io b = lg (io a) := alg_of ((ev_fix a).mono fun g e => by rw [sigmaC_lg_eq_lg_sigmaC h, galois_action_embedding_comm, e])

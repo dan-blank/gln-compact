@@ -63,15 +63,7 @@ variable (x y : Point G Ω)
 
 @[simp] theorem dist_point : dist (e.point x) (e.point y) = dist x y := e.dist_filt x.filt y.filt
 
-theorem isConeEmbedding_point : IsConeEmbedding (e.point (Ω := Ω)) := ⟨e.inner_point⟩
-
 @[simp] theorem point_block (c : ℝ) : e.point (.block G Ω c) = .block G' Ω c := Point.ext (keeps.filt_point _)
-
-theorem point_relabel (σ : A ≃ B) (x : Point G A) : e.point (.relabel σ x) = .relabel σ (e.point x) :=
-  Point.ext_read fun _ => by simp only [point_read, Point.relabel_read]
-
-theorem point_sum (x : Point G A) (y : Point G B) : e.point (.sum x y) = .sum (e.point x) (e.point y) :=
-  Point.ext_read fun _ => by simp only [point_read, Point.sum_read, e.filt_coneAdd]
 
 theorem filt_info {α : Type} (Z : SampleSpace → α) : e.filt (ModP.info _ Z) = ModP.info _ Z :=
   (ModP.map_condProj e.isConeEmbedding_filt e.filt_perm Z _).trans (congrArg _ (keeps.filt_point _))

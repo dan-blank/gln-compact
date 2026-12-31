@@ -73,17 +73,8 @@ theorem pairing_sum : pairing δ (t.sum x y) (t.sum x' y') =
     t.filtLat_sum hδ hx hy, lovasz_vol_sum, val_filtLat hδ hx, val_filtLat hδ hy]
   ring
 
-theorem pairing_inl_inl : pairing δ (t.inl x) (t.inl x') = F.dim * pairing δ x x' := by
-  simpa [pairing_zero_left hδ] using t.pairing_sum hδ x x' 0 0
-
-theorem pairing_inr_inr : pairing δ (t.inr y) (t.inr y') = E.dim * pairing δ y y' :=
-  t.swap.pairing_inl_inl hδ y y'
-
 theorem pairing_inl_inr : pairing δ (t.inl x) (t.inr y) = size δ * (x.mean * y.mean) := by
   simpa [pairing_zero_left hδ, pairing_zero_right hδ] using t.pairing_sum hδ x 0 0 y
-
-theorem pairing_inr_inl : pairing δ (t.inr y) (t.inl x) = size δ * (y.mean * x.mean) :=
-  t.swap.pairing_inl_inr hδ y x
 
 theorem defect_sum : defect δ (t.sum x y) (t.sum x' y') = F.dim * defect δ x x' + E.dim * defect δ y y' +
     size δ * ((x.mean - x'.mean) * (y.mean - y'.mean)) := by
@@ -123,21 +114,10 @@ section
 
 variable {s : Set ι} {x x' y y' : RealFiltration G.Sub}
 
-theorem FiltOn.pairing_coneAdd (hx : G.FiltOn s x) (hx' : G.FiltOn s x') (hy : G.FiltOn sᶜ y)
-    (hy' : G.FiltOn sᶜ y') (hδ : 0 ≤ δ) : pairing δ (x ∔ y) (x' ∔ y') =
-      pairing δ x x' + pairing δ y y' + size δ * (x.mean * y'.mean + y.mean * x'.mean) := by
-  simp [← Pairing.Sum.split_sum_eq hx hy, ← Pairing.Sum.split_sum_eq hx' hy', Tensor.pairing_sum _ hδ]
-
 theorem FiltOn.pairing_eq (hx : G.FiltOn s x) (hy : G.FiltOn sᶜ y) (hδ : 0 ≤ δ) :
     pairing δ x y = size δ * (x.mean * y.mean) := by
   rw [← (G.split s).pairing_inl_inr hδ]
   exact congrArg₂ _ (RealFiltration.ext fun a => (hx a).left.symm) (RealFiltration.ext fun a => (hy a).right.symm)
-
-theorem FiltOn.congruentMod_coneAdd (hx : G.FiltOn s x) (hx' : G.FiltOn s x') (hy : G.FiltOn sᶜ y)
-    (hy' : G.FiltOn sᶜ y') (hδ : 0 ≤ δ) (h : CongruentMod δ x x') (h' : CongruentMod δ y y') :
-    CongruentMod δ (x ∔ y) (x' ∔ y') := by
-  rw [← Pairing.Sum.split_sum_eq hx hy, ← Pairing.Sum.split_sum_eq hx' hy']
-  exact Tensor.congruentMod_sum _ hδ h h'
 
 end
 
@@ -148,12 +128,6 @@ theorem pairing_copySum (hδ : 0 ≤ δ) (centred : ∀ i ∈ s, (x i).mean = 0)
   refine (Pairing.Sum.copySum_rec G s x y (fun u X Y => X.mean = 0 ∧ pairing δ Y X = ∑ i ∈ u, pairing δ (y i) (x i))
     (by simp [pairing_zero_left hδ]) fun i mem u hi X Y t h => ?_).2
   simp [t.pairing_sum hδ, h.1, h.2, centred i mem]
-
-theorem defect_copySum (hδ : 0 ≤ δ) (means : ∀ i ∈ s, (x i).mean = (y i).mean) :
-    defect δ (G.copySum s x) (G.copySum s y) = ∑ i ∈ s, defect δ (x i) (y i) := by
-  refine Pairing.Sum.copySum_rec G s x y (fun u X Y => defect δ X Y = ∑ i ∈ u, defect δ (x i) (y i))
-    (by simp [defect, pairing_zero_left hδ]) fun i mem u hi X Y t h => ?_
-  simp [t.defect_sum hδ, h, means i mem]
 
 theorem congruentMod_copySum (hδ : 0 ≤ δ) (h : ∀ i ∈ s, CongruentMod δ (x i) (y i)) :
     CongruentMod δ (G.copySum s x) (G.copySum s y) :=

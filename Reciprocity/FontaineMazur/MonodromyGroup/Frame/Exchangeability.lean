@@ -44,13 +44,6 @@ theorem exists_abs_val_eval_sub_le (pos : 0 < ε) : ∃ m₀, ∀ (c : κ → �
     simp [branchLetter, W, this.le]
   exact this ▸ (key _).trans (by push_cast; field_simp; rfl)
 
-theorem exists_exchangeable_tail_update (pos : 0 < ε) : ∃ m₀, ∀ (c : κ → ℝ) (V : ℕ → ℝ → G.Sub) (o : ℕ), (∀ s, IsFrameOrHighLevelSample F S m₀ (V s)) →
-    |val (Φ.eval (branchLetter (update V o fun v => G.tensor.right (A v)) c)) -
-      val (Φ.eval (branchLetter (fun _ => F) c))| ≤ ε := by
-  refine (h.exists_abs_val_eval_sub_le Φ pos).imp fun m₀ hm c V o late => ?_
-  have highIterateCombination_smul s : IsFrameOrHighLevelSample F S m₀ (update V o F s) := by rw [update_apply]; split_ifs; exacts [.inl rfl, late s]
-  simpa only [h.val_eq Φ c (fun s => (highIterateCombination_smul s).mono (Nat.zero_le _)) (update_self o F V), update_idem] using hm c _ highIterateCombination_smul
-
 theorem val_frame (u : ℝ) : val (F u) = val (A u) := by
   simpa [branchLetter] using h.val_eq (.var (0, 0, u)) id (V := fun _ => F) (o := 0) (fun _ => .inl rfl) rfl
 

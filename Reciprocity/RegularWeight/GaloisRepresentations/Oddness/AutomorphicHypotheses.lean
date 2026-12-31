@@ -110,52 +110,6 @@ noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
 
-theorem trFam_const (hL : ExistsStableLattice₂) {p n : ℕ} [Fact p.Prime] {F : DworkFamily.St.Fld} {ρ : DworkFamily.St.Rep p n} (hr : DworkFamily.St.IsRep F ρ) :
-    TrFam F (fun _ => Unit) (fun _ _ g => (ρ g).val) (fun g => (ρ g).val) := by
-  refine ⟨fun _ _ => tr_int hL hr, tr_int hL hr, fun m k g Q hg hc hQ => ?_⟩
-  rw [hQ ()]
-  simp only [norm_zero]
-  positivity
-
-theorem trFam_of_bound {p d : ℕ} [Fact p.Prime] {F : DworkFamily.St.Fld} {J : ℕ → Type}
-    {rs : ∀ m, J m → DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)} {r : DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)}
-    {Λ : Type} (a : Λ → AutomorphyLiftingStatement.Ol p) (b : ∀ m, J m → Λ → AutomorphyLiftingStatement.Ol p) (t : ∀ m, J m → CharactersWithLocalConditions.G → AutomorphyLiftingStatement.Ol p)
-    (T : CharactersWithLocalConditions.Gal F → AutomorphyLiftingStatement.Ol p) (ht : ∀ m j, ∀ g ∈ DworkFamily.St.Gal F, (rs m j g).trace = (t m j g : AutomorphyLiftingStatement.Ql p))
-    (hT : ∀ g (hg : g ∈ DworkFamily.St.Gal F), (r g).trace = (T ⟨g, hg⟩ : AutomorphyLiftingStatement.Ql p))
-    (hb : ∀ m, ∃ ε > 0, ∀ Q : MvPolynomial (Λ ⊕ CharactersWithLocalConditions.Gal F) (AutomorphyLiftingStatement.Ol p),
-      (∀ j, ‖((MvPolynomial.eval (Sum.elim (b m j) fun g : CharactersWithLocalConditions.Gal F => t m j g) Q : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)‖ < ε) →
-        ‖((MvPolynomial.eval (Sum.elim a T) Q : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)‖ ≤ ‖(p : AutomorphyLiftingStatement.Ql p)‖ ^ m) :
-    TrFam F J rs r := by
-  refine ⟨fun m j g hg => by rw [ht m j g hg]; exact norm_coe_integers_le_one₄ _, fun g hg => by rw [hT g hg]; exact norm_coe_integers_le_one₄ _,
-    fun m k g Q hg hc hQ => ?_⟩
-  obtain ⟨Q0, rfl⟩ := lift_poly Q hc
-  obtain ⟨ε, e0, he⟩ := hb m
-  let f : Fin k → Λ ⊕ CharactersWithLocalConditions.Gal F := fun i => Sum.inr ⟨g i, hg i⟩
-  have h := he (MvPolynomial.rename f Q0) fun j => by
-    have e := hQ j
-    rw [show (fun a => (rs m j (g a)).trace) = fun a => ((t m j (g a) : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p) from
-      funext fun a => ht m j (g a) (hg a), eval_lift] at e
-    rw [MvPolynomial.eval_rename]
-    show ‖((MvPolynomial.eval (fun a => t m j (g a)) Q0 : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)‖ < ε
-    exact (congrArg norm e).trans_lt (by simpa using e0)
-  rw [MvPolynomial.eval_rename, norm_p_eq] at h
-  have e3 : (fun a => (r (g a)).trace) = fun a => ((T ⟨g a, hg a⟩ : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p) :=
-    funext fun a => hT (g a) (hg a)
-  rw [e3, eval_lift]
-  exact h
-
-end RegularReciprocity.LatticeLimitTrace
-end
-end
-section
-open scoped Matrix Classical
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-noncomputable section
-namespace RegularReciprocity.LatticeLimitTrace
-open RegularReciprocity.SignApproximation
-
 theorem eval_twist {p k : ℕ} [Fact p.Prime] (Q0 : MvPolynomial (Fin k) (AutomorphyLiftingStatement.Ol p)) (u : Fin k → AutomorphyLiftingStatement.Ol p)
     (x : Fin k → AutomorphyLiftingStatement.Ql p) :
     MvPolynomial.eval x (MvPolynomial.map (algebraMap (AutomorphyLiftingStatement.Ol p) (AutomorphyLiftingStatement.Ql p))
@@ -228,15 +182,6 @@ theorem pairing_matrixRep_twist {r : DworkFamily.St.AbsGaloisRat → Matrix (Fin
   intro g hg
   simp only [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, hX g hg, smul_smul]
   ring_nf
-
-theorem smul_directSum_char (r : DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)) (ψ θ : DworkFamily.St.AbsGaloisRat → AutomorphyLiftingStatement.Ql p) :
-    (fun g => θ g • directSumCharacter r ψ g) = directSumCharacter (fun g => θ g • r g) (fun g => θ g * ψ g) := by
-  funext g
-  ext i j
-  simp only [directSumCharacter, Matrix.smul_apply, Matrix.reindex_apply, Matrix.submatrix_apply]
-  generalize finSumFinEquiv.symm i = a
-  generalize finSumFinEquiv.symm j = b
-  rcases a with a | a <;> rcases b with b | b <;> simp
 
 theorem trace_directSum_char (r : DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)) (ψ : DworkFamily.St.AbsGaloisRat → AutomorphyLiftingStatement.Ql p) (g : DworkFamily.St.AbsGaloisRat) :
     (directSumCharacter r ψ g).trace = (r g).trace + ψ g := by
@@ -321,105 +266,6 @@ def LimP : Prop := ∀ (l : ℕ) [Fact l.Prime] (H : Subgroup CharactersWithLoca
   ∃ T : H → AutomorphyLiftingStatement.Ol l, ∀ m, ∃ ε > 0, ∀ Q : MvPolynomial (Λ ⊕ H) (AutomorphyLiftingStatement.Ol l),
     (∀ j, ‖((MvPolynomial.eval (Sum.elim (b m j) fun g : H => t m j g) Q : AutomorphyLiftingStatement.Ol l) : AutomorphyLiftingStatement.Ql l)‖ < ε) →
       ‖((MvPolynomial.eval (Sum.elim a T) Q : AutomorphyLiftingStatement.Ol l) : AutomorphyLiftingStatement.Ql l)‖ ≤ ‖(l : AutomorphyLiftingStatement.Ql l)‖ ^ m
-
-theorem norm_p_lt {p : ℕ} [Fact p.Prime] : ‖(p : AutomorphyLiftingStatement.Ql p)‖ < 1 := by
-  rw [norm_p_eq]
-  exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
-
-theorem eq_of_small {p : ℕ} [Fact p.Prime] {x : AutomorphyLiftingStatement.Ql p} (h : ∀ m : ℕ, ‖x‖ ≤ ‖(p : AutomorphyLiftingStatement.Ql p)‖ ^ m) : x = 0 :=
-  norm_le_zero_iff.1 (ge_of_tendsto' (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) norm_p_lt) h)
-
-theorem lim_props {p : ℕ} [Fact p.Prime] {H : Subgroup CharactersWithLocalConditions.G} {Λ : Type} {a : Λ → AutomorphyLiftingStatement.Ol p} {J : ℕ → Type}
-    [∀ m, Fintype (J m)] {t : ∀ m, J m → CharactersWithLocalConditions.G → AutomorphyLiftingStatement.Ol p} {b : ∀ m, J m → Λ → AutomorphyLiftingStatement.Ol p} {D : Set CharactersWithLocalConditions.G}
-    {P : CharactersWithLocalConditions.G → MvPolynomial Λ (AutomorphyLiftingStatement.Ol p)} (hD : D ⊆ H) (ht : ∀ m j, ContinuousOn (fun g => (t m j g : AutomorphyLiftingStatement.Ql p)) H)
-    (hP : ∀ d ∈ D, ∀ m j, t m j d = MvPolynomial.eval (b m j) (P d)) (T : H → AutomorphyLiftingStatement.Ol p)
-    (hT : ∀ m, ∃ ε > 0, ∀ Q : MvPolynomial (Λ ⊕ H) (AutomorphyLiftingStatement.Ol p),
-      (∀ j, ‖((MvPolynomial.eval (Sum.elim (b m j) fun g : H => t m j g) Q : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)‖ < ε) →
-        ‖((MvPolynomial.eval (Sum.elim a T) Q : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)‖ ≤ ‖(p : AutomorphyLiftingStatement.Ql p)‖ ^ m) :
-    (∀ d (hd : d ∈ D), T ⟨d, hD hd⟩ = MvPolynomial.eval a (P d)) ∧ Continuous fun g => (T g : AutomorphyLiftingStatement.Ql p) := by
-  constructor
-  · intro d hd
-    have key : ∀ m, ‖((T ⟨d, hD hd⟩ : AutomorphyLiftingStatement.Ql p) - (MvPolynomial.eval a (P d) : AutomorphyLiftingStatement.Ql p))‖ ≤ ‖(p : AutomorphyLiftingStatement.Ql p)‖ ^ m := by
-      intro m
-      obtain ⟨ε, e0, he⟩ := hT m
-      have := he (MvPolynomial.X (Sum.inr ⟨d, hD hd⟩) - MvPolynomial.rename Sum.inl (P d)) fun j => by
-        simp only [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_rename, Sum.elim_inr, Function.comp_def,
-          Sum.elim_inl]
-        rw [← hP d hd m j, sub_self]
-        simpa using e0
-      simpa [MvPolynomial.eval_rename, Function.comp_def] using this
-    exact Subtype.val_injective (sub_eq_zero.1 (eq_of_small key))
-  · refine continuous_iff_continuousAt.2 fun g => Metric.tendsto_nhds.2 fun ε' e' => ?_
-    obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one e' (norm_p_lt (p := p))
-    obtain ⟨δ, d0, hδ⟩ := hT m
-    have hc : ∀ j, Continuous fun x : H => (t m j x : AutomorphyLiftingStatement.Ql p) := fun j =>
-      (ht m j).domRestrict
-    filter_upwards [eventually_all.2 fun j => Metric.tendsto_nhds.1 ((hc j).tendsto g) δ d0] with x hx
-    have := hδ (MvPolynomial.X (Sum.inr x) - MvPolynomial.X (Sum.inr g)) fun j => by
-      simpa [dist_eq_norm] using hx j
-    rw [dist_eq_norm]
-    exact lt_of_le_of_lt (by simpa using this) hm
-
-theorem trFam_of_limit (hLim : LimP) {p d : ℕ} [Fact p.Prime] {F : DworkFamily.St.Fld} {Λ : Type} {a : Λ → AutomorphyLiftingStatement.Ol p}
-    {J : ℕ → Type} [∀ m, Fintype (J m)] {rs : ∀ m, J m → DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)}
-    {r : DworkFamily.St.AbsGaloisRat → Matrix (Fin d) (Fin d) (AutomorphyLiftingStatement.Ql p)} (t : ∀ m, J m → CharactersWithLocalConditions.G → AutomorphyLiftingStatement.Ol p) (b : ∀ m, J m → Λ → AutomorphyLiftingStatement.Ol p)
-    (D : Set CharactersWithLocalConditions.G) (P : CharactersWithLocalConditions.G → MvPolynomial Λ (AutomorphyLiftingStatement.Ol p)) (hD : D ⊆ CharactersWithLocalConditions.Gal F)
-    (hcl : (CharactersWithLocalConditions.Gal F : Set CharactersWithLocalConditions.G) ⊆ closure D) (ht : ∀ m j, ∀ g ∈ DworkFamily.St.Gal F, (rs m j g).trace = (t m j g : AutomorphyLiftingStatement.Ql p))
-    (htc : ∀ m j, ContinuousOn (fun g => (t m j g : AutomorphyLiftingStatement.Ql p)) (CharactersWithLocalConditions.Gal F))
-    (hdiv : ∀ m Q, (∀ j, MvPolynomial.eval (b m j) Q = 0) → ((p : AutomorphyLiftingStatement.Ol p) ^ m) ∣ MvPolynomial.eval a Q)
-    (hP : ∀ d ∈ D, ∀ m j, t m j d = MvPolynomial.eval (b m j) (P d)) (E' : IntermediateField ℚ_[p] (AutomorphyLiftingStatement.Ql p))
-    [FiniteDimensional ℚ_[p] E'] (hE : ∀ d ∈ D, ((MvPolynomial.eval a (P d) : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p) ∈ E')
-    (hr : ContinuousOn (fun g => (r g).trace) (CharactersWithLocalConditions.Gal F))
-    (hrD : ∀ g ∈ D, (r g).trace = ((MvPolynomial.eval a (P g) : AutomorphyLiftingStatement.Ol p) : AutomorphyLiftingStatement.Ql p)) : TrFam F J rs r := by
-  obtain ⟨T, hT⟩ := hLim p (CharactersWithLocalConditions.Gal F) Λ a J t b D P hD hcl htc hdiv hP E' hE
-  obtain ⟨h1, h2⟩ := lim_props hD htc hP T hT
-  have img : Subtype.val '' {x : CharactersWithLocalConditions.Gal F | (x : CharactersWithLocalConditions.G) ∈ D} = D := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      exact hx
-    · intro hy
-      exact ⟨⟨y, hD hy⟩, hy, rfl⟩
-  have dn : Dense {x : CharactersWithLocalConditions.Gal F | (x : CharactersWithLocalConditions.G) ∈ D} := Subtype.dense_iff.2 (by convert hcl using 2)
-  have eq := Continuous.ext_on dn hr.domRestrict h2 fun x hx => by
-    simp only [Set.domRestrict_apply]
-    rw [hrD _ hx]
-    exact congrArg Subtype.val (h1 _ hx).symm
-  exact trFam_of_bound a b t T ht (fun g hg => congrFun eq ⟨g, hg⟩) hT
-
-end RegularReciprocity.LatticeLimitTrace
-end
-end
-section
-open scoped Matrix Classical Polynomial
-open Polynomial
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-noncomputable section
-namespace RegularReciprocity.LatticeLimitTrace
-
-theorem trace_of_charpoly {p n : ℕ} [Fact p.Prime] (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) {M : Matrix (Fin n) (Fin n) (AutomorphyLiftingStatement.Ql p)}
-    (s : Multiset ℂ) (h : M.charpoly = ((s.map fun z => X - C z).prod).map ι.symm.toRingHom) :
-    M.trace = ι.symm s.sum := by
-  have e : ((s.map fun z => X - C z).prod).map ι.symm.toRingHom =
-      ((s.map ι.symm).map fun z => X - C z).prod := by
-    rw [Polynomial.map_multiset_prod, Multiset.map_map, Multiset.map_map]
-    congr 1
-    apply Multiset.map_congr rfl
-    intro z _
-    simp
-  rw [Matrix.trace_eq_neg_charpoly_nextCoeff, h, e, Polynomial.multiset_prod_X_sub_C_nextCoeff, neg_neg]
-  rw [← RingEquiv.coe_toRingHom, map_multiset_sum]
-
-theorem trace_inv_frobenius_of_matches {p n : ℕ} [Fact p.Prime] {k : DworkFamily.St.Fld} (ι : AutomorphyLiftingStatement.Ql p ≃+* ℂ) {A : W0.I k} {w : ℤ}
-    {ρ : DworkFamily.St.Rep p n} (h : World.FrobeniusSatakeMatch (W := W0) ι A w ρ) :
-    AEv fun P => ∀ f, IsFrob k P f → (ρ f⁻¹).val.trace =
-      ι.symm (((World.satI (W := W0) A P).map fun z => (Real.sqrt (DworkFamily.St.qN k P) : ℂ) ^ w * z).sum) := by
-  obtain ⟨B, hB⟩ := h
-  refine ⟨B, fun P hP hO f hf => trace_of_charpoly ι _ ?_⟩
-  rw [hB P hP hO f hf, Multiset.map_map]
-  rfl
 
 end RegularReciprocity.LatticeLimitTrace
 end
@@ -762,9 +608,6 @@ theorem innerG_of (hA : IAs) (hG : AttachedIrreducibleRep) (hX : ExX) (hL : ILs)
       ((Matrix.isUnit_iff_isUnit_det _).mp X.isUnit).ne_zero, fun g hg => ?_⟩
     have := hXp g hg
     simpa using this
-
-theorem congIn_of_IAs (hA : IAs) (hG : AttachedIrreducibleRep) (hX : ExX) (hL : ILs) (hLat : ExistsStableLattice₂) : CongIn :=
-  congIn_of (innerG_of hA hG hX hL hLat)
 
 end RegularReciprocity.LatticeLimitTrace
 end

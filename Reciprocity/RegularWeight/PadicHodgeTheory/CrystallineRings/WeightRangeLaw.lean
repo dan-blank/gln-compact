@@ -872,20 +872,9 @@ theorem blk_mul {m : ℕ} {A : Type} [CommRing A] (M N : Matrix (Fin (m + m)) (F
     blk (M * N) = blk M * blk N :=
   (Matrix.submatrix_mul_equiv M N _ finSumFinEquiv _).symm
 
-theorem blk_map {m : ℕ} {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
-    (M : Matrix (Fin (m + m)) (Fin (m + m)) A) : blk (M.map f) = (blk M).map f := rfl
-
-theorem blk_one {m : ℕ} {A : Type} [CommRing A] : blk (1 : Matrix (Fin (m + m)) (Fin (m + m)) A) = 1 :=
-  Matrix.submatrix_one_equiv _
-
 theorem mul₁₁ {m : ℕ} {A : Type} [CommRing A] (X Y : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) A) :
     (X * Y).toBlocks₁₁ = X.toBlocks₁₁ * Y.toBlocks₁₁ + X.toBlocks₁₂ * Y.toBlocks₂₁ := by
   ext i j; simp [Matrix.toBlocks₁₁, Matrix.toBlocks₁₂, Matrix.toBlocks₂₁, Matrix.mul_apply,
-    Fintype.sum_sum_type]
-
-theorem mul₁₂ {m : ℕ} {A : Type} [CommRing A] (X Y : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) A) :
-    (X * Y).toBlocks₁₂ = X.toBlocks₁₁ * Y.toBlocks₁₂ + X.toBlocks₁₂ * Y.toBlocks₂₂ := by
-  ext i j; simp [Matrix.toBlocks₁₁, Matrix.toBlocks₁₂, Matrix.toBlocks₂₂, Matrix.mul_apply,
     Fintype.sum_sum_type]
 
 theorem over_one (k : Fld) (hk : FiniteDimensional ℚ k) (H : Subgroup G) (n : ℕ) :

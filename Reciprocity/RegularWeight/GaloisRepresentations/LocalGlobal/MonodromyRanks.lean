@@ -27,9 +27,6 @@ def HasNoCyclotomicTwistIntertwiner (x : Pt) (r : G → Mat n (Ql l)) : Prop :=
   ∀ T : Mat n (Ql l), (∀ g ∈ x.D, T * r g = eps l g • (r g * T)) → T = 0
 
 variable (l n) in
-def MonodromyRankFromParameter : Prop := ∀ (x : Pt) (ι : Ql l ≃+* ℂ) (r : G → Mat n (Ql l)) (k : ℕ), (∃ V, IsAttachedWeilDeligne x.k x.P r V) →
-  Module.finrank (Ql l) (LinearMap.range ((wd x.k x.P r).N ^ k).mulVecLin) = rkP (locOf x) k (wdPar x ι r)
-variable (l n) in
 def MonEq : Prop := ∀ (x : Pt) (ι : Ql l ≃+* ℂ) (r r' : G → Mat n (Ql l)) (U : Subgroup G) (X : GL (Fin n) (Ql l)),
   (∃ V, IsAttachedWeilDeligne x.k x.P r V) → (∃ V, IsAttachedWeilDeligne x.k x.P r' V) → IsOpen (U : Set G) →
   (∀ g ∈ U, g ∈ LocalInertiaGroup x.k x.P → r' g = X.val * r g * X⁻¹.val) →

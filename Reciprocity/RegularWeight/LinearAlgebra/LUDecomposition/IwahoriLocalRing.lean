@@ -70,13 +70,6 @@ theorem iwahori_LU [IsLocalRing O] {n k : Matrix (Fin m) (Fin m) O} {ϖ : O} (h�
     below_mul_uni hb hV.1, uni_inv hV, ?_⟩
   rw [Matrix.mul_assoc (n * k), uni_mul_inv hV, Matrix.mul_one]
 
-theorem iwahori_leadingPrincipalMinor [IsLocalRing O] {n k : Matrix (Fin m) (Fin m) O} {ϖ : O}
-    (hϖ : ¬ IsUnit ϖ) (hn : IsUni n) (hk : IsUnit k.det) (hkb : BelowIn k ϖ) (j : ℕ)
-    (hj : j ≤ m) : IsUnit (leadingPrincipalMinor (n * k) j hj) := by
-  obtain ⟨L, U, hL, h0, _, hU, he⟩ := iwahori_LU hϖ hn hk hkb
-  rw [he, leadingPrincipalMinor_low_mul _ hL, leadingPrincipalMinor_uni _ hU, mul_one, leadingPrincipalMinor_low _ hL]
-  exact Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one fun _ _ => h0 _
-
 end ChangeOfWeight.IwahoriLUDecomposition
 end
 end
@@ -260,21 +253,6 @@ theorem hasUpperLowerFactorization_of_iwahori {ϖ : R} (hJ : ∀ y, IsUnit (ϖ *
         rw [← diagonalPow_mul_lowerPowerConj (scaledReverseExponent_antitone s) hB]; simp only [Matrix.mul_assoc]
     _ = N * DiagonalPow ϖ (scaledReverseExponent m s) * w' * B' := by rw [he']; simp only [Matrix.mul_assoc]
 
-theorem diagonalPow_comm (ϖ : R) (a e : Fin m → ℕ) : DiagonalPow ϖ a * DiagonalPow ϖ e = DiagonalPow ϖ e * DiagonalPow ϖ a := by
-  rw [DiagonalPow, DiagonalPow, diagonal_mul_diagonal, diagonal_mul_diagonal]
-  congr 1; funext i; ring
-
-theorem hasUpperLowerFactorization_diagonalPow (ϖ : R) (s : ℕ) {a : Fin m → ℕ}
-    (ha : Antitone a) : HasUpperLowerFactorization ϖ s (DiagonalPow ϖ a) := fun n hn =>
-  ⟨upperPowerConj ϖ a n, DiagonalPow ϖ a, upperPowerConj_uni hn, isGoodLowerTriangular_diagonalPow ϖ a, (tconj_mul_diagonalPow ha hn).symm, fun w hw =>
-    ⟨upperPowerConj ϖ a w, DiagonalPow ϖ a, upperPowerConj_uni hw, isGoodLowerTriangular_diagonalPow ϖ a, by
-      calc DiagonalPow ϖ a * n * DiagonalPow ϖ (scaledReverseExponent m s) * w = upperPowerConj ϖ a n * (DiagonalPow ϖ a * DiagonalPow ϖ (scaledReverseExponent m s)) * w := by
-            rw [← tconj_mul_diagonalPow ha hn]; simp only [Matrix.mul_assoc]
-        _ = upperPowerConj ϖ a n * DiagonalPow ϖ (scaledReverseExponent m s) * (DiagonalPow ϖ a * w) := by
-            rw [diagonalPow_comm]; simp only [Matrix.mul_assoc]
-        _ = upperPowerConj ϖ a n * DiagonalPow ϖ (scaledReverseExponent m s) * upperPowerConj ϖ a w * DiagonalPow ϖ a := by
-            rw [← tconj_mul_diagonalPow ha hw]; simp only [Matrix.mul_assoc]⟩⟩
-
 def diagonalQuotient (d : Fin m → R) (hd : ∀ i j : Fin m, i ≤ j → d j ∣ d i) (i j : Fin m) : R :=
   if h : i < j then (hd i j (le_of_lt h)).choose else 1
 
@@ -393,11 +371,6 @@ def PositiveRoot.ht {m : ℕ} (p : PositiveRoot m) : ℕ := (p.1.2 : ℕ) - p.1.
 
 section
 variable {O : Type} [CommRing O] (L : LocalDataAtP O)
-
-def N0 : Set L.IntegralMatrix₂ := {n | IsUni n}
-
-def ContractedUnipotent (s : ℕ) : Set L.IntegralMatrix₂ :=
-  {v | IsUni v ∧ ∀ i j : Fin L.m, i < j → v i j ∈ Ideal.span {L.ϖp ^ (s * ((j : ℕ) - i))}}
 
 def cosSetoid (s : ℕ) : Setoid {n : L.IntegralMatrix₂ // IsUni n} where
   r n n' := InContractedUnipotent L.ϖp s (n.1⁻¹ * n'.1)
@@ -579,12 +552,6 @@ theorem upper_lower_factors_of_mul_diagonal {F : Type*} [Field F] {g N C : Matri
       funext i; simp [hd i]
     rw [this, diagonal_one, Matrix.mul_one]
   exact ⟨hg, he, upper_lower_factors_eq_of_eq_mul hN hg he⟩
-
-theorem eq_upperFactor_mul_lowerTriangularFactor {g : Matrix (Fin m) (Fin m) R}
-    (h : ∃ N B : Matrix (Fin m) (Fin m) R, IsUni N ∧ IsRegularLowerTriangular B ∧ g = N * B) :
-    g = upperUnitriangularFactor g * lowerTriangularFactor g ∧ IsRegularLowerTriangular (lowerTriangularFactor g) := by
-  obtain ⟨N, B, hN, hB, he⟩ := h
-  rw [(upper_lower_factors_eq_of_eq_mul hN hB he).1, (upper_lower_factors_eq_of_eq_mul hN hB he).2]; exact ⟨he, hB⟩
 
 end ChangeOfWeight.GoodLowerTriangular
 
@@ -895,16 +862,6 @@ theorem inContractedUnipotent_iff {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) (s :
       · subst h; rw [hv.2, (ChangeOfWeight.UnipotentCoordinates.isUni_umat _ _ _).2]
       · rw [hv.1 (show id j < id i from h), (ChangeOfWeight.UnipotentCoordinates.isUni_umat _ _ _).1 (show id j < id i from h)]
     rw [hvt]; exact inContractedUnipotent_upperPowerConj s (ChangeOfWeight.UnipotentCoordinates.isUni_unitriangularOfCoords _)
-
-theorem tconj_umat_eq_umat_scale (ϖ : R) (s : ℕ) (a : Fin m → ℕ) (y : ChangeOfWeight.UnipotentCoordinates.PositiveRoot m → R) :
-    upperPowerConj ϖ a (ChangeOfWeight.UnipotentCoordinates.ScaledUnipotentMatrix ϖ s y) =
-      ChangeOfWeight.UnipotentCoordinates.ScaledUnipotentMatrix ϖ s (fun q => y q * ϖ ^ (a q.1.1 - a q.1.2)) := by
-  ext i j
-  simp only [ChangeOfWeight.UnipotentCoordinates.ScaledUnipotentMatrix, upperPowerConj, ChangeOfWeight.UnipotentCoordinates.UnitriangularOfCoords, of_apply]
-  split_ifs with h h'
-  · ring
-  · subst h'; simp
-  · simp
 
 def entrywiseScale (q : Fin m → Fin m → R) (n : Matrix (Fin m) (Fin m) R) : Matrix (Fin m) (Fin m) R :=
   Matrix.of fun i j => n i j * q i j

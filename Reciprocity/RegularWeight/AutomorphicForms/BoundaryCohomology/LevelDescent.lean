@@ -659,11 +659,6 @@ theorem charpoly_block_conj (Z : PatchedRingCoordinates D q k) (U : Ultrafilter 
     exact (BlockConjugationCharpoly.charpoly_toBlocks22_conj_eq_toBlocks11 _ _ _ (hA.od _ (fun _ => hτ) (fun _ => hτL)).2
       (hA.od _ (fun _ => hτi) (fun _ => hτiL)).2 hone).symm
 
-theorem charpoly_toBlocks_coeff_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S)
-    (M : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) R) (e : ℕ) :
-    ((M.map f).toBlocks₁₁.charpoly).coeff e = f ((M.toBlocks₁₁.charpoly).coeff e) := by
-  rw [show (M.map f).toBlocks₁₁ = M.toBlocks₁₁.map f from rfl, Matrix.charpoly_map, Polynomial.coeff_map]
-
 theorem charpoly_ite_toBlocks_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (p : Prop) [Decidable p]
     (M : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) R) :
     (if p then (M.map f).toBlocks₁₁ else (M.map f).toBlocks₂₂).charpoly =

@@ -22,13 +22,6 @@ theorem nexp_smul_map (hE : T.NilpotentExpLaws p) {R R' : Type} [CommRing R] [Co
     (hf : ∀ i : ℕ, IsUnit ((i ! : ℕ) : R)) {N : Matrix (Fin n) (Fin n) R} (h : IsNilpotent N) (c : R) :
     (nilpotentExp (c • N)).map f = nilpotentExp (f c • N.map f) := by
   rw [hE.map R R' f n _ hf (h.smul c), matrix_map_smul_ringHom₃]
-theorem nexp_mul_nexp_neg (hE : T.NilpotentExpLaws p) {R : Type} [CommRing R] (hf : ∀ i : ℕ, IsUnit ((i ! : ℕ) : R))
-    {M : Matrix (Fin n) (Fin n) R} (h : IsNilpotent M) : nilpotentExp M * nilpotentExp (-M) = 1 := by
-  rw [← hE.add R n M (-M) hf h h.neg (Commute.neg_right (Commute.refl M)), add_neg_cancel, hE.zero]
-theorem nexp_neg_mul_nexp (hE : T.NilpotentExpLaws p) {R : Type} [CommRing R] (hf : ∀ i : ℕ, IsUnit ((i ! : ℕ) : R))
-    {M : Matrix (Fin n) (Fin n) R} (h : IsNilpotent M) : nilpotentExp (-M) * nilpotentExp M = 1 := by
-  simpa using nexp_mul_nexp_neg hE hf h.neg
-
 section
 variable {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {lam : Sg E → Fin n → ℕ} {o : OE E →ₐ[ℤ_[p]] A}
 theorem rexp_A0 (hE : T.NilpotentExpLaws p) (hL : T.LogCocycleLaws p) {δ : Dat lam o} {N : Matrix (Fin n) (Fin n) (BmaxPlusWithCoefficients p A)}

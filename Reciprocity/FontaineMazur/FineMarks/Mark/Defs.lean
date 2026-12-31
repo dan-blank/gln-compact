@@ -28,11 +28,6 @@ def markAct (t n : ℕ) : Γ →* Equiv.Perm (L.Reg n × B.Digits t) where
 
 @[simp] theorem markAct_symm_apply (t n : ℕ) (g : Γ) (x) : (markAct L t n g).symm x = (L.rep n g⁻¹ x.1, x.2) := rfl
 
-variable (W) in
-structure HasValues (R : L.Reader) (w : ℕ) (e : L.M) (a : Γ → 𝓞 B.E) : Prop where
-  form_eq : ∀ {p φ}, W.IsFrob p φ → ∀ γ, R.form (γ * φ) (L.ρ γ e) = algebraMap _ _ (a φ)
-  norm_le : ∃ C > 0, ∀ {p φ}, W.IsFrob p φ → ‖B.emb (a φ)‖ ≤ C * √p ^ w
-
 theorem isBarycentre_fineMark (R : L.Reader) (ι : InfinitePlace B.E) (w : ℕ) (a : Γ → 𝓞 B.E) (S : W.Stage)
     (t n : ℕ) {X : ℝ} (hX : 0 < X) (γ : Γ) : S.IsBarycentre (window 1 X) X
       (fun _ v => fineDatum R S.toPoints t n (γ⁻¹ * S.frob v) (slope ι w X (a (S.frob v))))

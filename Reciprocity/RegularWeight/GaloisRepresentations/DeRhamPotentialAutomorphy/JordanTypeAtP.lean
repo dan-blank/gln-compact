@@ -154,15 +154,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
-namespace DeRhamJordanType
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity.F DeRhamReciprocity.N
-open SemistableCompatibility.I (HasWp HasMonodromyCharacter NZp IsStableFinitePlaceSet RankTwoBlockWithMonodromy)
-
-theorem stF_of (h2 : SemistableCompatibility.T.SteinbergBlockTwoEmbeddings) (hMD : SemistableCompatibility.T.MuDeg) : SemistableCompatibility.T.StF :=
-  fun p _ ι M _ P₀ hBf hMu hP hp => h2 p ι M P₀ hBf hMu (hMD p M hBf.fd.1.fd hMu) hP hp
-
-end DeRhamJordanType
 
 namespace DeRhamBlockExistence
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials

@@ -119,7 +119,4 @@ theorem eq_zero_of_forms {p : ℕ} [Fact p.Prime] {M E : Type} [AddCommGroup M] 
     exact funext fun z => (key y z).trans (h _)
   rw [this, map_zero]
 
-theorem flat_padicInt_of_torsionFree {p : ℕ} [Fact p.Prime] {M : Type} [AddCommGroup M] [Module ℤ_[p] M] (tf : ∀ x : M, (p : ℤ_[p]) • x = 0 → x = 0) :
-    Module.Flat ℤ_[p] M := Separate.flat tf
-
 end ReciprocityAllWeights.EtaleCohomologyOfVarieties.DeRhamComparison

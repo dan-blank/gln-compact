@@ -79,7 +79,6 @@ def restrictScalarsInt (κ : Representation Λ G M) : Representation ℤ G M whe
   toFun k := (κ k).toAddMonoidHom.toIntLinearMap
   map_one' := LinearMap.ext fun y => by simp
   map_mul' x y := LinearMap.ext fun z => by simp [Module.End.mul_apply]
-theorem restrictScalarsInt_apply (κ : Representation Λ G M) (k : G) (y : M) : restrictScalarsInt κ k y = κ k y := rfl
 end gen
 section ind
 variable {Λ T Γ 𝒢 M : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [Group Γ] [Group 𝒢] [AddCommGroup M] [Module Λ M]

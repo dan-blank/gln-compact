@@ -571,7 +571,6 @@ variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A]
 
 theorem fB_apply_of_ainf (a : Ainf p) : BreuilKisin.fB (p := p) A (BreuilKisin.iB (p := p) A a) = BreuilKisin.iB (p := p) A (φA a) := BreuilKisin.GaloisInvariantsOfPeriods.B_i (mφ p A) a
 theorem gB_iB_apply_ainf (g : Γ p) (a : Ainf p) : BreuilKisin.gB A g (BreuilKisin.iB (p := p) A a) = BreuilKisin.iB (p := p) A (σA g a) := BreuilKisin.GaloisInvariantsOfPeriods.B_i (mσ A g) a
-theorem galoisAction_coefficient (g : Γ p) (a : A) : BreuilKisin.gB A g (BreuilKisin.aB (p := p) A a) = BreuilKisin.aB (p := p) A a := BreuilKisin.GaloisInvariantsOfPeriods.B_a (mσ A g) a
 theorem frobenius_padicInt (z : ℤ_[p]) : BreuilKisin.fB (p := p) A (W.zB p A z) = W.zB p A z :=
   (fB_apply_of_ainf (algebraMap ℤ_[p] (Ainf p) z)).trans (congrArg (BreuilKisin.iB (p := p) A) (φA.commutes z))
 theorem fB_apply_gB (g : Γ p) (y : BmaxPlusWithCoefficients p A) : BreuilKisin.fB (p := p) A (BreuilKisin.gB A g y) = BreuilKisin.gB A g (BreuilKisin.fB (p := p) A y) := (σB_φB g y).symm

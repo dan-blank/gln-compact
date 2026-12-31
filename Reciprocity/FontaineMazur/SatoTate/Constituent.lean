@@ -6,16 +6,8 @@ namespace FontaineMazurTheory.SatoTate
 
 variable {k k' G I : Type} [Field k] [Field k'] [Group G] {τ τ' θ : G → k}
 
-structure IsConstituent (τ θ : G → k) : Prop where
-  irreducible : IsIrreducibleTrace ⊤ θ
-  isSummand : ∃ a b : ℕ, IsSummand ⊤ θ fun g => τ g ^ a * τ g⁻¹ ^ b
-
 theorem isTrace_trace {n : Type} [Fintype n] [DecidableEq n] (ρ : G →* GL n k) : IsTrace ⊤ fun g => (ρ g).val.trace :=
   Linear.isTrace (((Units.coeHom _).comp ρ).comp (⊤ : Subgroup G).subtype) (by simp) fun _ => rfl
-
-theorem isTrace_tensor (h : IsTrace ⊤ τ) (a b : ℕ) : IsTrace ⊤ fun g => τ g ^ a * τ g⁻¹ ^ b :=
-  let traces : Submonoid (G → k) := ⟨⟨{τ | IsTrace ⊤ τ}, IsTrace.mul⟩, isTrace_monoidHom 1⟩
-  traces.mul_mem (traces.pow_mem h a) (traces.pow_mem h.dual b)
 
 theorem isIrreducibleTrace_twist (h : IsIrreducibleTrace ⊤ θ) (χ : G →* k) : IsIrreducibleTrace ⊤ (⇑χ * θ) := by
   obtain ⟨n, pos, ρ, span, eq⟩ := h.exists_rep
@@ -71,14 +63,5 @@ theorem isSummand_or_isSummand (irr : IsIrreducibleTrace ⊤ θ) (h : IsTrace �
 
 theorem eigenvalues_comp (h : IsTrace ⊤ τ) (ι : k →+* k') (g : G) : eigenvalues (ι ∘ τ) g = (eigenvalues τ g).map ι :=
   eigenvalues_eq fun i => by simp [h.apply_pow (Subgroup.mem_top g), map_multiset_sum]
-
-theorem IsConstituent.exists_eq_comp {ι : k →+* k'} {θ' : G → k'} (h : IsConstituent (ι ∘ τ) θ') (tr : IsTrace ⊤ τ) :
-    ∃ θ, IsConstituent τ θ ∧ θ' = ι ∘ θ := by
-  obtain ⟨a, b, sum⟩ := h.isSummand
-  obtain ⟨n, χ, hχ, eq⟩ := (isTrace_tensor tr a b).exists_eq_sum
-  have : (fun g => (ι ∘ τ) g ^ a * (ι ∘ τ) g⁻¹ ^ b) = ∑ i, ι ∘ χ i :=
-    funext fun g => by simpa using congrArg ι (congrFun eq g)
-  obtain ⟨i, hi⟩ := exists_eq_of_isSummand (fun i => isIrreducibleTrace_ringHom_comp (hχ i).1 ι) h.irreducible (this ▸ sum)
-  exact ⟨χ i, ⟨(hχ i).1, a, b, (hχ i).2⟩, hi⟩
 
 end FontaineMazurTheory.SatoTate

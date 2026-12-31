@@ -105,19 +105,6 @@ theorem FrobeniusReducedCount.reducedCount_integralPoint_eq {Z : ITower M} {KI :
       (∑ᶠ δ : UnitarySimilitudeGroupType B C ⧸ KI, EichlerShimuraIwahori.V.IwahoriHeckeFunction KI ψ c g.1 g.2 δ.out • Finsupp.single (b.ptI (T.act p δ.out)).red (1 : ℤ)) := by
   rw [FrobeniusReducedCount.redCnt, hU.1 g p, FrobeniusReducedCount.mapDomain_finsum]
 
-theorem FrobeniusReducedCount.wd_of {Z : ITower M} {KI : Subgroup (UnitarySimilitudeGroupType B C)} {v : Over k w} (b : IwahoriBase Z KI v) (c : UnitarySimilitudeGroupType B C)
-    (U : Fin (N + 1) × Bool → NearbyCycles.ModelCorrespondence b.X b.X) (hU : ActsByHeckeFunctions b c U) (g : Fin (N + 1) × Bool) (L : Set b.X.M)
-    (h : ∀ p p₂ : T.Pt, (b.ptI p).red = (b.ptI p₂).red → (b.ptI p).red.pt ∈ L →
-      Finsupp.filter (fun x' => x'.pt ∈ L)
-        (∑ᶠ δ : UnitarySimilitudeGroupType B C ⧸ KI, EichlerShimuraIwahori.V.IwahoriHeckeFunction KI ψ c g.1 g.2 δ.out • Finsupp.single (b.ptI (T.act p δ.out)).red (1 : ℤ)) =
-      Finsupp.filter (fun x' => x'.pt ∈ L)
-        (∑ᶠ δ : UnitarySimilitudeGroupType B C ⧸ KI, EichlerShimuraIwahori.V.IwahoriHeckeFunction KI ψ c g.1 g.2 δ.out • Finsupp.single (b.ptI (T.act p₂ δ.out)).red (1 : ℤ))) :
-    ∀ y y₂ : b.X.Pt, y.red = y₂.red → y.red.pt ∈ L → FrobeniusReducedCount.redCnt (U g) L y = FrobeniusReducedCount.redCnt (U g) L y₂ := by
-  intro y y₂ he hy
-  obtain ⟨p, rfl⟩ := b.ptI_surj y
-  obtain ⟨p₂, rfl⟩ := b.ptI_surj y₂
-  rw [FrobeniusReducedCount.reducedCount_integralPoint_eq b c U hU, FrobeniusReducedCount.reducedCount_integralPoint_eq b c U hU]
-  exact h p p₂ he hy
 end IwahoriModel.IwahoriLevelModel₂
 end
 end

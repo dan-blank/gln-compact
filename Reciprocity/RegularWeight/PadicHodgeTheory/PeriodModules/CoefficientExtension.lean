@@ -280,18 +280,6 @@ namespace PeriodVanishingAscent
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem aB_unit {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (a : OE E) (ha : a ≠ 0) : IsUnit (BreuilKisin.aB (p := p) (OE E) a) := by
-  have ha' : (a : Qp p) ≠ 0 := fun e => ha (Subtype.ext e)
-  obtain ⟨n, hn⟩ := CoefficientRingSplitting.exists_norm_p_pow_mul_le_one ((a : Qp p)⁻¹)
-  let b : OE E := ⟨(p : Qp p) ^ n * (a : Qp p)⁻¹, mul_mem (pow_mem (natCast_mem E p) n) (inv_mem a.2.1), hn⟩
-  have e : a * b = (p : OE E) ^ n := Subtype.ext (by
-    change (a : Qp p) * ((p : Qp p) ^ n * (a : Qp p)⁻¹) = ((p : OE E) : Qp p) ^ n
-    rw [mul_left_comm, mul_inv_cancel₀ ha', mul_one]; rfl)
-  have hu : IsUnit (BreuilKisin.aB (p := p) (OE E) a * BreuilKisin.aB (p := p) (OE E) b) := by
-    rw [← map_mul, e, map_pow, map_natCast]
-    exact (isUnit_p_bmaxPlus (p := p) (A := OE E)).pow n
-  exact isUnit_of_mul_isUnit_left hu
-
 section tr
 variable {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E'] (hE : E ≤ E')
   (l : OE E' →ₗ[ℤ_[p]] OE E) (hl : ∀ a w, l (inc hE a * w) = a * l w)
@@ -326,24 +314,6 @@ theorem phi_tr {ι : Type} {g : ℕ} {z : ι → BmaxPlusWithCoefficients p (OE 
     ∀ i, BreuilKisin.fB (OE E) (cLam l (z i)) = (p : BmaxPlusWithCoefficients p (OE E)) ^ g * cLam l (z i) := fun i => by
   rw [← PeriodRingLinearExtension.coordinatewiseExtension_frobenius, hz i, cLam_p]
 
-include hl in
-theorem per_tr {ι : Type} [Fintype ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ} {z : ι → BmaxPlusWithCoefficients p (OE E')}
-    [FiniteDimensional ℚ_[p] E] (hz : Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z) :
-    Per H V (AlgHom.id ℤ_[p] (OE E)) g 0 (fun i => cLam l (z i)) :=
-  ⟨phi_tr l hz.1, gal_tr hE l hl hV hz.2.1, fun σ i => by simp⟩
-
-include hl in
-theorem isFrobeniusJordanBlock_descend {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ} {x y : ι → BmaxPlusWithCoefficients p (OE E')}
-    (hx : ∀ i, BreuilKisin.fB (OE E') (x i) = (p : BmaxPlusWithCoefficients p (OE E')) ^ g * x i)
-    (hy : ∀ i, BreuilKisin.fB (OE E') (y i) = (p : BmaxPlusWithCoefficients p (OE E')) ^ g * (y i + x i))
-    (hgx : ∀ h ∈ H, (V' h).map (BreuilKisin.aB (OE E')) *ᵥ (fun i => BreuilKisin.gB (OE E') h (x i)) = (W.zB p (OE E') (chi h) ^ g) • x)
-    (hgy : ∀ h ∈ H, (V' h).map (BreuilKisin.aB (OE E')) *ᵥ (fun i => BreuilKisin.gB (OE E') h (y i)) = (W.zB p (OE E') (chi h) ^ g) • y)
-    (h0 : (fun i => cLam l (x i)) ≠ 0) : IsFrobeniusJordanBlock H V g :=
-  ⟨_, _, h0, phi_tr l hx, fun i => by rw [← PeriodRingLinearExtension.coordinatewiseExtension_frobenius, hy i, cLam_p, map_add], gal_tr hE l hl hV hgx,
-    gal_tr hE l hl hV hgy⟩
-
 end tr
 
 section ex
@@ -357,104 +327,10 @@ theorem ex_nz {ι : Type} (z : ι → BmaxPlusWithCoefficients p (OE E')) (hz : 
   refine hz (funext fun i => PeriodRingLinearExtension.eq_zero_of_coordinatewiseExtension_eq_zero DualNumberPeriodSplitting.ff_ringOfIntegers (DualNumberPeriodSplitting.bO E') (inc hE) l F hr (z i) fun j => ?_)
   exact congrFun (hc (l j) (hl j)) i
 
-theorem not_hasPeriod_extend_coefficients {ι : Type} [Fintype ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ}
-    (hno : ¬ HasPer H V (AlgHom.id ℤ_[p] (OE E)) g 0) : ¬ HasPer H V' (AlgHom.id ℤ_[p] (OE E')) g 0 := by
-  rintro ⟨z, hz, hz0⟩
-  obtain ⟨l, hl, h0⟩ := ex_nz hE z hz0
-  exact hno ⟨_, per_tr hE l hl hV hz, h0⟩
-
-theorem not_isFrobeniusJordanBlock_extend_coefficients {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ}
-    (hno : ¬ IsFrobeniusJordanBlock H V g) : ¬ IsFrobeniusJordanBlock H V' g := by
-  rintro ⟨x, y, hx0, hx, hy, hgx, hgy⟩
-  obtain ⟨l, hl, h0⟩ := ex_nz hE x hx0
-  exact hno (isFrobeniusJordanBlock_descend hE l hl hV hx hy hgx hgy h0)
-
 end ex
 
 end
 end PeriodVanishingAscent
-end PeriodModule
-end
-section
-
-open scoped Matrix
-open PadicHodge
-
-attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
-namespace PeriodModule
-namespace PeriodLineAscent
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-
-section line
-variable {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (hE : E ≤ E')
-  {ι : Type} [Fintype ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)} {V' : Γ p → Matrix ι ι (OE E')}
-  (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ} {x : ι → BmaxPlusWithCoefficients p (OE E)}
-  (hx : Per H V (AlgHom.id ℤ_[p] (OE E)) g 0 x) (hx0 : x ≠ 0)
-  (hline : ∀ y y', Per H V (AlgHom.id ℤ_[p] (OE E)) g 0 y → Per H V (AlgHom.id ℤ_[p] (OE E)) g 0 y' →
-    ∃ a b : OE E, (a ≠ 0 ∨ b ≠ 0) ∧ (fun l => BreuilKisin.aB _ a * y l) = fun l => BreuilKisin.aB _ b * y' l)
-
-theorem p_ne (F : PadicCoeffField p) : (p : OE F) ≠ 0 := fun e => by
-  have := congrArg Subtype.val e
-  simp only [ZeroMemClass.coe_zero] at this
-  exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast this)
-
-include hV hx hx0 hline in
-theorem rep (z : ι → BmaxPlusWithCoefficients p (OE E')) (hz : Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z) :
-    ∃ A C : OE E', A ≠ 0 ∧ ∀ i, BreuilKisin.aB _ A * z i = BreuilKisin.aB _ C * baseChangePeriodVector (inc hE) x i := by
-  obtain ⟨D, K, l, F, hl, hr⟩ := CoefficientRingSplitting.split_ex hE
-  have hj : ∀ j, ∃ a b : OE E, a ≠ 0 ∧ ∀ i, BreuilKisin.aB _ a * PeriodVanishingAscent.cLam (l j) (z i) = BreuilKisin.aB _ b * x i := by
-    intro j
-    obtain ⟨a, b, hab, he⟩ := hline _ x (PeriodVanishingAscent.per_tr hE (l j) (hl j) hV hz) hx
-    refine ⟨a, b, fun ha => ?_, fun i => congrFun he i⟩
-    subst ha
-    have hb : b ≠ 0 := hab.resolve_left (not_not.2 rfl)
-    apply hx0
-    funext i
-    have := congrFun he i
-    simp only [map_zero, zero_mul] at this
-    exact (PeriodVanishingAscent.aB_unit b hb).mul_right_eq_zero.1 this.symm
-  choose a c ha hac using hj
-  refine ⟨inc hE (∏ j, a j) * (p : OE E') ^ K,
-    ∑ j, F j * inc hE (c j * ∏ k ∈ Finset.univ.erase j, a k), ?_, fun i => ?_⟩
-  · exact mul_ne_zero ((map_ne_zero_iff _ (CoefficientInclusion.inc_inj hE)).2 (Finset.prod_ne_zero_iff.2 fun j _ => ha j))
-      (pow_ne_zero _ (p_ne E'))
-  · have hrec := PeriodRingLinearExtension.p_pow_mul_eq_sum_coordinatewiseExtension DualNumberPeriodSplitting.ff_ringOfIntegers (DualNumberPeriodSplitting.bO E') (inc hE) l F hr (z i)
-    rw [map_mul, map_pow, map_natCast, mul_assoc, hrec, Finset.mul_sum, map_sum, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    have e1 : ∏ k, a k = a j * ∏ k ∈ Finset.univ.erase j, a k :=
-      (Finset.mul_prod_erase _ _ (Finset.mem_univ j)).symm
-    have e2 := hac j i
-    have e3 : BreuilKisin.aB (p := p) (OE E) (∏ k, a k) * PeriodVanishingAscent.cLam (l j) (z i) =
-        BreuilKisin.aB (OE E) (c j * ∏ k ∈ Finset.univ.erase j, a k) * x i := by
-      rw [e1, map_mul, mul_comm (BreuilKisin.aB (OE E) (a j)), mul_assoc, e2, map_mul]; ring
-    have e4 := congrArg (mx (inc hE)).B e3
-    simp only [map_mul, DualNumberPeriodSplitting.periodRingMap_coeff] at e4
-    simp only [baseChangePeriodVector, map_mul]
-    linear_combination (BreuilKisin.aB (p := p) (OE E') (F j)) * e4
-include hV hx hx0 hline in
-theorem line_asc (z z' : ι → BmaxPlusWithCoefficients p (OE E')) (hz : Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z)
-    (hz' : Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z') :
-    ∃ a b : OE E', (a ≠ 0 ∨ b ≠ 0) ∧ (fun i => BreuilKisin.aB _ a * z i) = fun i => BreuilKisin.aB _ b * z' i := by
-  obtain ⟨A, C, hA, hAC⟩ := rep hE hV hx hx0 hline z hz
-  obtain ⟨A', C', hA', hAC'⟩ := rep hE hV hx hx0 hline z' hz'
-  by_cases h0 : C' * A ≠ 0 ∨ C * A' ≠ 0
-  · refine ⟨C' * A, C * A', h0, funext fun i => ?_⟩
-    rw [map_mul, map_mul, mul_assoc, mul_assoc, hAC i, hAC' i]
-    ring
-  · simp only [ne_eq, not_or, not_not] at h0
-    have hC : C = 0 := (mul_eq_zero.1 h0.2).resolve_right hA'
-    have hz0 : z = 0 := funext fun i => by
-      have := hAC i
-      rw [hC, map_zero, zero_mul] at this
-      exact (PeriodVanishingAscent.aB_unit A hA).mul_right_eq_zero.1 this
-    exact ⟨1, 0, Or.inl one_ne_zero, funext fun i => by simp [hz0]⟩
-end line
-
-end
-end PeriodLineAscent
 end PeriodModule
 end
 section
@@ -475,138 +351,8 @@ theorem iota_mul {A : Type} [CommRing A] [Algebra ℤ_[p] A] (a b : BmaxPlusWith
   · simp [map_mul]
   · simp
 
-theorem exists_mul_eq_p_pow_of_ne_zero {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (a : OE E) (ha : a ≠ 0) :
-    ∃ (c : OE E) (n : ℕ), a * c = (p : OE E) ^ n := by
-  have ha' : (a : Qp p) ≠ 0 := fun e => ha (Subtype.ext e)
-  obtain ⟨n, hn⟩ := CoefficientRingSplitting.exists_norm_p_pow_mul_le_one ((a : Qp p)⁻¹)
-  refine ⟨⟨(p : Qp p) ^ n * (a : Qp p)⁻¹, mul_mem (pow_mem (natCast_mem E p) n) (inv_mem a.2.1), hn⟩, n,
-    Subtype.ext ?_⟩
-  change (a : Qp p) * ((p : Qp p) ^ n * (a : Qp p)⁻¹) = ((p : OE E) : Qp p) ^ n
-  rw [mul_left_comm, mul_inv_cancel₀ ha', mul_one]; rfl
-
-theorem coef_integerRing (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] : Coef p (OE E) := (BreuilKisin.fn p _ DualNumberPeriodSplitting.ff_ringOfIntegers).1
-
-theorem ord_desc {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (hE : E ≤ E')
-    (σ' : Sg E') (K : ℕ) (y : BmaxPlusWithCoefficients p (OE E))
-    (h : xiD p (OE E') ^ K ∣ eS E' σ' * iota p (OE E') ((mx (inc hE)).B y)) :
-    xiD p (OE E) ^ K ∣ eS E (BaseCoefficientField.rs hE σ') * iota p (OE E) y := by
-  have e : iota p (OE E') ((mx (inc hE)).B y) = xD (inc hE) (iota p (OE E) y) :=
-    (PadicHodge.nat (p := p)).iota_x _ _ (inc hE) (coef_integerRing E) (coef_integerRing E') y
-  rw [e] at h
-  have h2 := PeriodDivisibilityCriterion.pow_dvd_projection_of_dvd_idempotent_mul σ' K _ h
-  rw [G.deRhamProj_coeffInclusion] at h2
-  exact EmbeddingwiseDivisibility.xiD_pow_dvd_eS_mul_of_dvd _ K _ h2
-
-section ex
-variable {E E' : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (hE : E ≤ E')
-
-theorem period_order_zero {ι : Type} [Fintype ι] {F : PadicCoeffField p} [FiniteDimensional ℚ_[p] F] {H : Subgroup (Γ p)}
-    {V : Γ p → Matrix ι ι (OE F)} {g : ℕ} {k : Sg F → ℕ} {w : ι → BmaxPlusWithCoefficients p (OE F)}
-    (hw : Per H V (AlgHom.id ℤ_[p] (OE F)) g k w) : Per H V (AlgHom.id ℤ_[p] (OE F)) g 0 w :=
-  ⟨hw.1, hw.2.1, fun σ i => by simp⟩
-
-theorem per_up {ι : Type} [Fintype ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ} {k : Sg E → ℕ}
-    {x : ι → BmaxPlusWithCoefficients p (OE E)} (hx : Per H V (AlgHom.id ℤ_[p] (OE E)) g k x) :
-    Per H V' (AlgHom.id ℤ_[p] (OE E')) g (fun τ => k (BaseCoefficientField.rs hE τ)) (baseChangePeriodVector (inc hE) x) := by
-  have h1 := WedgePeriodBaseChange.per_map (coef_integerRing E) (coef_integerRing E') (inc hE) (fun h hh => (hV h hh).symm) hx
-  rw [AlgHom.comp_id] at h1
-  exact BaseCoefficientField.per_fine hE k _ (fun _ => rfl) h1
-
-theorem exact_asc {ι : Type} [Fintype ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι (OE E)}
-    {V' : Γ p → Matrix ι ι (OE E')} (hV : ∀ h ∈ H, V' h = (V h).map (inc hE)) {g : ℕ} {k : Sg E → ℕ}
-    {x : ι → BmaxPlusWithCoefficients p (OE E)} (hx : Per H V (AlgHom.id ℤ_[p] (OE E)) g k x) (hx0 : x ≠ 0)
-    (hline : ∀ z z', Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z → Per H V' (AlgHom.id ℤ_[p] (OE E')) g 0 z' →
-      ∃ a b : OE E', (a ≠ 0 ∨ b ≠ 0) ∧ (fun i => BreuilKisin.aB _ a * z i) = fun i => BreuilKisin.aB _ b * z' i)
-    (σ' : Sg E') (hno : ¬ HasPer H V (AlgHom.id ℤ_[p] (OE E)) g
-      (Function.update k (BaseCoefficientField.rs hE σ') (k (BaseCoefficientField.rs hE σ') + 1))) :
-    ¬ HasPer H V' (AlgHom.id ℤ_[p] (OE E')) g
-      (Function.update (fun τ => k (BaseCoefficientField.rs hE τ)) σ' (k (BaseCoefficientField.rs hE σ') + 1)) := by
-  rintro ⟨z, hz, hz0⟩
-  obtain ⟨a, b, hab, he⟩ := hline z _ (period_order_zero hz) (period_order_zero (per_up hE hV hx))
-  have hb : b ≠ 0 := by
-    rintro rfl
-    have ha := hab.resolve_right (not_not.2 rfl)
-    apply hz0
-    funext i
-    have := congrFun he i
-    simp only [map_zero, zero_mul] at this
-    exact (PeriodVanishingAscent.aB_unit a ha).mul_right_eq_zero.1 this
-  obtain ⟨c, n, hc⟩ := exists_mul_eq_p_pow_of_ne_zero b hb
-  apply hno
-  refine ⟨x, ⟨hx.1, hx.2.1, fun τ i => ?_⟩, hx0⟩
-  by_cases hτ : τ = BaseCoefficientField.rs hE σ'
-  · subst hτ
-    rw [Function.update_self, xD_id_apply]
-    have h1 := hz.2.2 σ' i
-    rw [Function.update_self, xD_id_apply] at h1
-    have e1 : BreuilKisin.aB _ (c * a) * z i = (p : BmaxPlusWithCoefficients p (OE E')) ^ n * baseChangePeriodVector (inc hE) x i := by
-      have : BreuilKisin.aB _ a * z i = BreuilKisin.aB _ b * baseChangePeriodVector (inc hE) x i := congrFun he i
-      rw [map_mul, mul_assoc, this, ← mul_assoc, ← map_mul, mul_comm c b, hc, map_pow, map_natCast]
-    have h2 : xiD p (OE E') ^ (k (BaseCoefficientField.rs hE σ') + 1) ∣
-        eS E' σ' * iota p (OE E') ((p : BmaxPlusWithCoefficients p (OE E')) ^ n * baseChangePeriodVector (inc hE) x i) := by
-      rw [← e1, iota_mul, mul_left_comm]
-      exact Dvd.dvd.mul_left h1 _
-    rw [PeriodModuleCoordinates.iota_pow, mul_left_comm, ((PadicHodge.isUnit_p_bdRPlusWithCoefficients (p := p) (A := OE E')).pow n).dvd_mul_left] at h2
-    exact ord_desc hE σ' _ (x i) h2
-  · rw [Function.update_of_ne hτ]
-    exact hx.2.2 τ i
-end ex
-
 end
 end ExactOrderAscent
-end PeriodModule
-end
-section
-
-open scoped Matrix Classical
-open PadicHodge
-
-attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
-namespace PeriodModule
-noncomputable section
-
-theorem baseAsc_of (p : ℕ) [Fact p.Prime] (h1 : ClPer p) : BaseAsc p := by
-  intro E E' _ _ hE H m g IsB kB IsA lo hi ρ ρ' η η' wt ew hB hR hη hρ' hη' hOK
-  obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15⟩ := hOK
-  have hop := hR.op
-  have hL := CoefficientInclusion.toQpBarRep_eq_of_map_inclusion hE ρ ρ' hρ'
-  have hC : ∀ i, ∀ γ ∈ H, chL (η i) γ = chL (η' i) γ := fun i => CoefficientInclusion.qpBarCharacter_eq_of_inclusion hE (η i) (η' i) (hη' i)
-  have hW : ∀ i, ∀ γ ∈ H, twistedExteriorPower₂ i (fun h => (ρ' h).val) (η' i) γ =
-      (twistedExteriorPower₂ i (fun h => (ρ h).val) (η i) γ).map (inc hE) := fun i γ hγ =>
-    (WedgePeriodBaseChange.wdg_map_inc_eq hE i ρ ρ' (η i) (η' i) hρ' (hη' i) γ hγ).symm
-  have hT : ∀ γ ∈ H, cyclotomicTwist₂ 1 (adR ρ') γ = (cyclotomicTwist₂ 1 (adR ρ) γ).map (inc hE) := fun γ hγ =>
-    (WedgePeriodBaseChange.cyclotomicTwist_adjoint_map_inclusion hE ρ ρ' hρ' γ hγ).symm
-  have hcmp : ∀ δ (σ' : Sg E'), Cmp δ σ' → Cmp δ (BaseCoefficientField.rs hE σ') := fun δ σ' hc a =>
-    hc (IntermediateField.inclusion hE a)
-  have hline : ∀ i, 1 ≤ i → i ≤ m → ∀ z z', Per H (twistedExteriorPower₂ i (fun h => (ρ' h).val) (η' i)) (AlgHom.id ℤ_[p] (OE E')) g 0 z →
-      Per H (twistedExteriorPower₂ i (fun h => (ρ' h).val) (η' i)) (AlgHom.id ℤ_[p] (OE E')) g 0 z' →
-      ∃ a b : OE E', (a ≠ 0 ∨ b ≠ 0) ∧ (fun l => BreuilKisin.aB _ a * z l) = fun l => BreuilKisin.aB _ b * z' l := by
-    intro i i1 i2 z z' hz hz'
-    obtain ⟨x, hx, hx0⟩ := c11 i i1 i2
-    exact PeriodLineAscent.line_asc hE (hW i) (ExactOrderAscent.period_order_zero hx) hx0 (c14 i i1 i2) z z' hz hz'
-  refine ⟨CoefficientInclusion.deRham_congr₃ hL c1, fun γ hγ a b => ?_, c3, fun δ => CoefficientInclusion.deRhamBasis_congr_of_isOpen hop hL (c4 δ),
-    fun i δ => CoefficientInclusion.deRhamBasis_congr_of_isOpen hop (hC i) (c5 i δ), fun δ σ' hc => c6 δ _ (hcmp δ σ' hc),
-    fun δ σ' hc => c7 δ _ (hcmp δ σ' hc), fun δ hA => ?_, fun i σ' hb => c9 i _ hb,
-    fun i δ σ' i1 i2 hc hb => c10 i δ _ i1 i2 (hcmp δ σ' hc) hb, fun i i1 i2 => ?_,
-    fun i σ' i1 i2 hb => ?_, fun i i1 i2 => PeriodVanishingAscent.not_isFrobeniusJordanBlock_extend_coefficients hE (hW i) (c13 i i1 i2), hline,
-    fun g' => PeriodVanishingAscent.not_hasPeriod_extend_coefficients hE hT (c15 g')⟩
-  · have e : ((ρ' γ).val - 1) a b = inc hE (((ρ γ).val - 1) a b) := by
-      rw [hρ' γ hγ]
-      simp only [Matrix.sub_apply, Matrix.map_apply, Matrix.one_apply, map_sub]
-      split_ifs <;> simp
-    rw [e]
-    have := map_dvd (inc hE) (c2 γ hγ a b)
-    rwa [map_natCast] at this
-  · obtain ⟨hR', w, hw, hd⟩ := c8 δ hA
-    exact ⟨DeRhamBoxCongruence.isRepL_congr H hL hR', w, hw, CoefficientInclusion.deRhamBasis_congr_of_isOpen hop hL hd⟩
-  · obtain ⟨x, hx, hx0⟩ := c11 i i1 i2
-    refine ⟨baseChangePeriodVector (inc hE) x, ExactOrderAscent.per_up hE (hW i) hx, fun h0 => hx0 (funext fun l => ?_)⟩
-    exact SemistableCompatibility.PeriodRingInclusion.periodRing_inclusion_injective hE ((congrFun h0 l).trans (map_zero _).symm)
-  · obtain ⟨x, hx, hx0⟩ := c11 i i1 i2
-    exact ExactOrderAscent.exact_asc hE (hW i) hx hx0 (hline i i1 i2) σ' (c12 i _ i1 i2 hb)
-
-end
 end PeriodModule
 end
 section

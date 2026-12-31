@@ -741,6 +741,5 @@ namespace PhiModuleTheory.T
 variable (p : ℕ) [Fact p.Prime]
 theorem clAMain : ClA p := classicality_of_specialization p (familyRingsAndPointsExist_holds p)
 theorem clPMain : LimitsOfPointsProperty p := clP p (clAMain p) (deRhamBasis_laws p) (lawSMain p)
-theorem finAMain : ApproxInvariantsFiniteModPow p := approximate_invariants_finite_mod_prime_pow p (normalisedTracesExist_holds p) (dec0Main p)
 end PhiModuleTheory.T
 end

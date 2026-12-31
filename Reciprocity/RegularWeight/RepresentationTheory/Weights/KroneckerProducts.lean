@@ -141,8 +141,6 @@ def reindexFactorsEquiv (hm : IsUniquePlaceMatching g Φ) : (∀ i, Fin (factorD
     show (coordAtFactor (g (Φ e)) b).val = (b e).val
     rw [coordAtFactor_some hb]
 
-theorem reindexFactorsEquiv_val (a : ∀ i, Fin (factorDim dd (g i))) (e : Ix) : (reindexFactorsEquiv hm a e).val = (a (Φ e)).val := rfl
-
 theorem prod_eqv (X : ∀ e, Mat (dd e) ℂ) (Y : ∀ i, Mat (factorDim dd (g i)) ℂ)
     (h1 : ∀ i, g i = none → ∀ x y, Y i x y = 1)
     (h2 : ∀ e x y (x' y' : Fin (dd e)), x.val = x'.val → y.val = y'.val → Y (Φ e) x y = X e x' y')

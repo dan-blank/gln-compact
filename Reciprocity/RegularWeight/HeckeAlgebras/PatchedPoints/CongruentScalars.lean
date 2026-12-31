@@ -31,7 +31,6 @@ theorem al_eq_C_algebraMap (a : A) : Pk.𝒟.al σ a = fun n => MvPolynomial.C (
   funext n
   show MvPolynomial.C (Pk.𝒟.s n a) = _
   rw [TwistedFamilyEquivariance.s_eq]
-theorem al_eq_cR (a : A) : Pk.𝒟.al σ a = cR σ fun n => Pk.𝒟.s n a := rfl
 theorem split (ζ : (∀ n, MvPolynomial σ (𝒬.WeylInvariantLevelRing J n)) →+* K) (d : ℕ → A) (θ : A) (hd : ∀ n, d n - θ ∈ J ^ Λ.κ n) (y : ∀ n, 𝒬.WeylInvariantLevelRing J n) :
     ζ (fun n => MvPolynomial.C (algebraMap A (𝒬.WeylInvariantLevelRing J n) (d n) * y n)) = ζ (Pk.𝒟.al σ θ) * ζ (fun n => MvPolynomial.C (y n)) := by
   rw [← map_mul, al_eq_C_algebraMap]

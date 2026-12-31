@@ -6,8 +6,6 @@ variable {M : Type} [AddCommMonoid M]
 
 def sums (A B : Multiset M) : Multiset M := A.bind fun a => B.map (a + ·)
 
-@[simp] theorem sums_singleton (A : Multiset M) (b : M) : sums A {b} = A.map (· + b) := Multiset.bind_singleton ..
-
 theorem map_sums {N : Type} [AddCommMonoid N] {f g h : M → N} (eq : ∀ a b, h (a + b) = f a + g b) (A B : Multiset M) :
     (sums A B).map h = sums (A.map f) (B.map g) := by
   simp [sums, Multiset.map_bind, Multiset.bind_map, eq]

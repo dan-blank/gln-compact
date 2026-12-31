@@ -1237,14 +1237,6 @@ theorem frobenius_scalar (a : A) : BreuilKisin.fB (p := p) A (BreuilKisin.aB A a
 theorem galoisAction_scalar (h : Γ p) (a : A) : BreuilKisin.gB (p := p) A h (BreuilKisin.aB A a) = BreuilKisin.aB A a := by
   simp [BreuilKisin.aB, BreuilKisin.gB, Mor.morphism_map_toBmax, Mor.morphism_map_coeff, mσ]
 
-theorem iota_aB (a : A) (b : BmaxPlusWithCoefficients p A) : iota p A (BreuilKisin.aB A a * b) = coeffAinfToBdRPlus p A (aR p A a) * iota p A b := by
-  unfold iota
-  split_ifs with h
-  · rw [map_mul]
-    congr 1
-    exact h.choose_spec.1 _
-  · simp
-
 theorem iota_lin {ι : Type} [Fintype ι] (a : ι → A) (b : ι → BmaxPlusWithCoefficients p A) :
     iota p A (∑ j, BreuilKisin.aB A (a j) * b j) = ∑ j, coeffAinfToBdRPlus p A (aR p A (a j)) * iota p A (b j) := by
   unfold iota

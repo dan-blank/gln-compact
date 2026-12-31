@@ -367,13 +367,6 @@ theorem beta_rho (H : TwHyp Λ A) (hle0 : ∀ m, (s₀.pre (tw.os m).r).Truncati
     H.pc.comp (tw.st m m' h).r (by simp) (by simp) _ (DerivedArrowOver.id _) hpp (hle0 m)
       (bddPsi H _) (bddPsi H _) (bddPsi H _),
     DerivedArrowOver.comp_id]
-theorem divD_of_modification_cut {μ' : ModelModification Λ A} {j : J} {r : ℚ} (h : μ'.Cut Δ j r) : DegreeFunctionLocallyComparable ν Δ μ'.a j r := by
-  intro x
-  obtain ⟨V, a, hV, t, hx, ht, hv, hd⟩ := h x
-  refine ⟨V, a, hV, t, hx, ht, hv, ?_⟩
-  have e : μ'.B.cst V t = μ'.B.M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (globalConstant (μ'.a ≫ A.f) t) := by
-    rw [μ'.ov]; rfl
-  rw [← e]; exact hd
 theorem d_step {m m' m'' : ℕ} (h : m ≤ m') (h' : m' ≤ m'') :
     (tw.st m' m'' h').d ≫ (tw.st m m' h).d = (tw.st m m'' (h.trans h')).d := by
   have := g_mono (tw.μs m).B

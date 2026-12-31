@@ -360,9 +360,6 @@ theorem act_comm {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) (s t : T) :
 theorem act_one {T : Type} [CommRing T] [Algebra S T] (a : L.Act T) : a.op 1 - 1 ∈ L.ideal := by
   have := a.alg 1
   rwa [map_one, map_one] at this
-theorem neg_comm {u v : MonoidAlgebra S 𝒢} (h : u * v - v * u ∈ L.ideal) : v * u - u * v ∈ L.ideal := by
-  have := L.ideal.neg_mem h
-  rwa [neg_sub] at this
 theorem map_comm {H H' : Type} [Group H] [Group H'] (j : H →* 𝒢) (j' : H' →* 𝒢) (hc : ∀ g h, Commute (j g) (j' h))
     (z : MonoidAlgebra S H) (z' : MonoidAlgebra S H') :
     MonoidAlgebra.mapDomain j z * MonoidAlgebra.mapDomain j' z' = MonoidAlgebra.mapDomain j' z' * MonoidAlgebra.mapDomain j z := by
@@ -376,13 +373,6 @@ theorem map_comm {H H' : Type} [Group H] [Group H'] (j : H →* 𝒢) (j' : H' �
     | single h d =>
       rw [MonoidAlgebra.mapDomain_single, MonoidAlgebra.mapDomain_single, MonoidAlgebra.single_mul_single,
         MonoidAlgebra.single_mul_single, (hc g h).eq, mul_comm c d]
-theorem map_ring {S' H : Type} [CommRing S'] [Group H] (f : S →+* S') (j : H →* 𝒢) (z : MonoidAlgebra S H) :
-    MonoidAlgebra.mapDomain j (MonoidAlgebra.mapRingHom H f z) = MonoidAlgebra.mapRingHom 𝒢 f (MonoidAlgebra.mapDomain j z) := by
-  induction z using MonoidAlgebra.induction_linear with
-  | zero => simp [MonoidAlgebra.mapDomain_zero]
-  | add x y hx hy => rw [map_add, MonoidAlgebra.mapDomain_add, MonoidAlgebra.mapDomain_add, hx, hy, map_add]
-  | single g c => rw [MonoidAlgebra.mapRingHom_single, MonoidAlgebra.mapDomain_single, MonoidAlgebra.mapDomain_single,
-      MonoidAlgebra.mapRingHom_single]
 end HeckeRingTransport
 end AutomorphicCohomology
 end
@@ -570,8 +560,6 @@ theorem pure (C : Finset (Ol p)) {k : ℕ} {y : Ol p} (hy : ((p : OE E) ^ k) •
 
 theorem mem_sat (C : Finset (Ol p)) {c : Ol p} (hc : c ∈ C) : c ∈ Sat E C :=
   ⟨0, by rw [pow_zero, one_smul]; exact Submodule.subset_span hc⟩
-
-theorem sat_le (C : Finset (Ol p)) : M0 E C ≤ Sat E C := fun x hx => ⟨0, by simpa using hx⟩
 
 theorem lin {C : Finset (Ol p)} (h : Cpt E) {d : ℕ} (w : Module.Basis (Fin d) (OE E) (M0 E C)) (t : Fin d → OE E)
     (h0 : ∑ i, (t i : Ql p) * (((w i : M0 E C) : Ol p) : Ql p) = 0) : t = 0 := by
@@ -917,8 +905,6 @@ def postcompFunction (ψ : N →+ N') : ArithmeticGroupCohomology.Fn a N →+ Ar
     rw [chi_one, show f.val (g * k) = _ from f.2 k g, chi_one]; rfl⟩
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => map_zero ψ
   map_add' f f' := ArithmeticGroupCohomology.Fn.ext fun g => map_add ψ _ _
-
-theorem postcompFunction_val (ψ : N →+ N') (f : ArithmeticGroupCohomology.Fn a N) (g : 𝒢) : (postcompFunction a ψ f).val g = ψ (f.val g) := rfl
 
 theorem postcompFunction_smul (ψ : N →+ N') (t : T) (f : ArithmeticGroupCohomology.Fn a N) : postcompFunction a ψ (t • f) = t • postcompFunction a ψ f :=
   ArithmeticGroupCohomology.Fn.ext fun g => by

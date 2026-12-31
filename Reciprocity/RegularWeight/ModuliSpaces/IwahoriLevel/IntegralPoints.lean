@@ -1145,9 +1145,6 @@ theorem isogRest_of (hK : IsogK) (hV : IsogVal) (hP : NonPolarizableAndCovers.Is
     hP c T L w l ψ i hi S hp X H hN M hl hs hpr hf ob en e h1 hLv h3 ω om a0 ha0 ν hν hv,
     hR c T L w l ψ i hi S hp X H hN M hl hs hpr hf ob en e h1 hLv h3 ω om a0 ha0 ν hν hv⟩
 
-theorem familyFrameDeterminants_of_parts (om : HodgeBundleExists₂) (ob : ModuliObjectBaseChange) (en : Entry) (rc : RelCalc) (ci : ChartInt) (rx : RepsEx) (vr : ValRel)
-    (hP : NonPolarizableAndCovers.IsogPi) (hR : NonPolarizableAndCovers.IsogReg) : FamilyFrameDeterminants :=
-  familyFrameDeterminants_of_rest om ob en (isogRest_of (isogK_of_relCalc rc) (isogVal_of ci rx vr) hP hR)
 end IwahoriModel.IwahoriLevelModel₂.TorsionSectionDeterminant
 end
 end

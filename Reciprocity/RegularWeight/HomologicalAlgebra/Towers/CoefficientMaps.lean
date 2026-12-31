@@ -340,10 +340,6 @@ def cohMap (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) : Comp
   AdditiveComplexMapCohomology.hA (C := T.X n (g.h.σ i)) (C' := T'.X n i) (fun j => ((g.h.f n i).f j).toAddMonoidHom)
     (fun j v => (g.h.f n i).comm j v) j
 
-theorem cohMap_mk (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) (w : LinearMap.ker ((T.X n (g.h.σ i)).d j)) :
-    ∃ h, cohMap g n i j (Submodule.Quotient.mk w : (T.X n (g.h.σ i)).H j) =
-      (Submodule.Quotient.mk ⟨((g.h.f n i).f j) w.1, h⟩ : (T'.X n i).H j) := ⟨_, rfl⟩
-
 variable (U) in
 def upMapA (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (i j : ℕ) : T.UltraproductCohomology₂ U j (g.h.σ i) →+ T'.UltraproductCohomology₂ U j i := AdditiveTowerMapLimit.upA U fun n => cohMap g n i j
 
@@ -361,8 +357,6 @@ def limMap (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (j : ℕ) (x : T.L U
     | H v =>
       exact (upEq (U := U) (H := R) (fun n => hm (T'.tr n h) j (cohMap g n i' j (v n)))
         (fun n => cohMap g n i j (hm (T.tr n (g.h.mono h)) j (v n)))).2 (Eventually.of_forall fun n => cohMap_tr g n h j (v n))⟩
-
-theorem limMap_apply (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (j : ℕ) (x : T.L U j) (i : ℕ) : (limMap U g j x).1 i = upMapA U g i j (x.1 (g.h.σ i)) := rfl
 
 theorem cohMap_smul (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) (c : R n) (hc : c ∈ R₀ n) (v : ComplexCohomology (T.X n (g.h.σ i)) j) :
     cohMap g n i j (c • v) = c • cohMap g n i j v := by
@@ -430,20 +424,6 @@ theorem first (P : ComplexTower₂.Pow U R₀ T T₀ Y) (j : ℕ) (x : T.L U j) 
   exact (heqLem (P.e 0) i (congrFun P.he0.1 i) (fun n => P.e0.f n i) (fun n j v v' h => P.he0.2 n i j v v' h) j _ _
     (congr_arg_heq x.1 (congrFun P.he0.1 i))).symm
 
-theorem onto (P : ComplexTower₂.Pow U R₀ T T₀ Y) (j : ℕ) (y : T₀.L U j) : P.e0.lm U j (limMap U P.ι j y) = y := by
-  rw [← first]
-  refine Subtype.ext (funext fun i => ?_)
-  obtain ⟨i', h₁, h₂, hev⟩ := P.con 0 i
-  show upMapA U (P.e 0) i j (upMapA U P.ι ((P.e 0).h.σ i) j (y.1 (P.ι.h.σ ((P.e 0).h.σ i)))) = y.1 i
-  rw [← y.2 _ _ h₁, ← y.2 _ _ h₂]
-  induction y.1 i' using Submodule.Quotient.induction_on with
-  | H v =>
-    refine (upEq (U := U) (H := R)
-      (fun n => cohMap (P.e 0) n i j (cohMap P.ι n ((P.e 0).h.σ i) j (hm (T₀.tr n h₁) j (v n))))
-      (fun n => hm (T₀.tr n h₂) j (v n))).2 ?_
-    filter_upwards [hev] with n hn
-    induction v n using Submodule.Quotient.induction_on with
-    | H w => exact congrArg Submodule.Quotient.mk (Subtype.ext ((hn j w.1).trans (if_pos rfl)))
 end LimitCoefficientSurjective
 end Classicality
 end

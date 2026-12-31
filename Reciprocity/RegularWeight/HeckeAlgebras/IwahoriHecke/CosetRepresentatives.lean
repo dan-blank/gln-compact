@@ -15,12 +15,6 @@ variable {T 𝒢 N : Type} [CommRing T] [Group 𝒢] [AddCommGroup N] [Module T 
 theorem mem_fixedVectors_iff_forall {J : Subgroup 𝒢} {x : N} : x ∈ fixedVectors₂ ρ J ↔ ∀ u ∈ J, ρ u x = x := by
   simp [fixedVectors₂, Submodule.mem_iInf, sub_eq_zero]
 
-theorem fixedVectors_le_of_le {J J' : Subgroup 𝒢} (h : J ≤ J') : fixedVectors₂ ρ J' ≤ fixedVectors₂ ρ J := fun _ hx =>
-  (mem_fixedVectors_iff_forall ρ).2 fun u hu => (mem_fixedVectors_iff_forall ρ).1 hx u (h hu)
-
-def IsDoubleCosetTransversal₄ (U V : Subgroup 𝒢) (g : 𝒢) (X : Finset 𝒢) : Prop :=
-  (∀ x ∈ X, x ∈ U) ∧ ∀ u ∈ U, ∃! x, x ∈ X ∧ g⁻¹ * (x⁻¹ * u) * g ∈ V
-
 variable {U V : Subgroup 𝒢} {g : 𝒢} {X : Finset 𝒢}
 
 theorem term_eq {x : N} (hx : x ∈ fixedVectors₂ ρ V) (y z : U) (h : y⁻¹ * z ∈ TameTaylorWilesSystems.cap U V g) :
@@ -30,38 +24,9 @@ theorem term_eq {x : N} (hx : x ∈ fixedVectors₂ ρ V) (y z : U) (h : y⁻¹ 
     simp [mul_assoc]
   rw [e, map_mul, Module.End.mul_apply, (mem_fixedVectors_iff_forall ρ).1 hx _ hk]
 
-theorem fin_of_reps (hX : IsDoubleCosetTransversal₄ U V g X) : Finite (U ⧸ TameTaylorWilesSystems.cap U V g) := by
-  refine Finite.of_surjective (fun x : X => (QuotientGroup.mk (⟨x, hX.1 x x.2⟩ : U) : U ⧸ TameTaylorWilesSystems.cap U V g)) ?_
-  intro c
-  induction c using QuotientGroup.induction_on with | H u => ?_
-  obtain ⟨x, ⟨hxX, hx⟩, -⟩ := hX.2 u u.2
-  exact ⟨⟨x, hxX⟩, QuotientGroup.eq.2 (TameTaylorWilesSystems.ParahoricHeckeTheory.mem_cap.2 (by simpa using hx))⟩
-
 theorem heckeOperator_eq_sum_out [Fintype (U ⧸ TameTaylorWilesSystems.cap U V g)] (x : N) :
     hkG ρ U V g x = ∑ c : U ⧸ TameTaylorWilesSystems.cap U V g, ρ ((c.out : 𝒢) * g) x := by
   rw [hkG, finsum_eq_sum_of_fintype, LinearMap.sum_apply]
-
-theorem heckeOperator_eq_sum_of_isDoubleCosetTransversal (hX : IsDoubleCosetTransversal₄ U V g X) {x : N} (hx : x ∈ fixedVectors₂ ρ V) :
-    hkG ρ U V g x = ∑ y ∈ X, ρ (y * g) x := by
-  have := fin_of_reps hX
-  haveI := Fintype.ofFinite (U ⧸ TameTaylorWilesSystems.cap U V g)
-  rw [heckeOperator_eq_sum_out]
-  symm
-  refine Finset.sum_bij (fun y hy => (QuotientGroup.mk (⟨y, hX.1 y hy⟩ : U) : U ⧸ TameTaylorWilesSystems.cap U V g))
-    (fun _ _ => Finset.mem_univ _) ?_ ?_ ?_
-  · intro x1 h1 x2 h2 e
-    have e' := TameTaylorWilesSystems.ParahoricHeckeTheory.mem_cap.1 (QuotientGroup.eq.1 e)
-    obtain ⟨y, -, hy⟩ := hX.2 x2 (hX.1 x2 h2)
-    have a1 := hy x1 ⟨h1, by simpa [mul_assoc] using e'⟩
-    have a2 := hy x2 ⟨h2, by simpa using V.one_mem⟩
-    rw [a1, a2]
-  · intro c _
-    induction c using QuotientGroup.induction_on with | H u => ?_
-    obtain ⟨y, ⟨hyX, hy⟩, -⟩ := hX.2 u u.2
-    exact ⟨y, hyX, QuotientGroup.eq.2 (TameTaylorWilesSystems.ParahoricHeckeTheory.mem_cap.2 (by simpa using hy))⟩
-  · intro y hy
-    exact (term_eq ρ hx ⟨y, hX.1 y hy⟩ (Quotient.out (QuotientGroup.mk (⟨y, hX.1 y hy⟩ : U) : U ⧸ TameTaylorWilesSystems.cap U V g))
-      (QuotientGroup.eq.1 (QuotientGroup.out_eq' _).symm)).symm
 
 theorem heckeOperator_apply_mem_fixed [Finite (U ⧸ TameTaylorWilesSystems.cap U V g)] {x : N} (hx : x ∈ fixedVectors₂ ρ V) : hkG ρ U V g x ∈ fixedVectors₂ ρ U := by
   haveI := Fintype.ofFinite (U ⧸ TameTaylorWilesSystems.cap U V g)
@@ -80,136 +45,11 @@ theorem heckeOperator_apply_mem_fixed [Finite (U ⧸ TameTaylorWilesSystems.cap 
     simp only [F, Subgroup.coe_mul, mul_assoc, map_mul (f := ρ) u, Module.End.mul_apply]
   rw [e3, ← e1]
 
-theorem reps_in {L : Subgroup 𝒢} (hLU : L ≤ U) (hfin : Finite (U ⧸ TameTaylorWilesSystems.cap U V g))
-    (hfac : ∀ u ∈ U, ∃ x ∈ L, g⁻¹ * (x⁻¹ * u) * g ∈ V) :
-    ∃ X : Finset 𝒢, IsDoubleCosetTransversal₄ U V g X ∧ ∀ x ∈ X, x ∈ L := by
-  haveI := Fintype.ofFinite (U ⧸ TameTaylorWilesSystems.cap U V g)
-  choose nf hnN hnI using fun c : U ⧸ TameTaylorWilesSystems.cap U V g => hfac _ c.out.2
-  have hout : ∀ (c : U ⧸ TameTaylorWilesSystems.cap U V g) (u : 𝒢) (hu : u ∈ U), c = QuotientGroup.mk ⟨u, hu⟩ →
-      g⁻¹ * ((c.out : 𝒢)⁻¹ * u) * g ∈ V := by
-    intro c u hu hc
-    have h := QuotientGroup.eq.1 ((QuotientGroup.out_eq' c).trans hc)
-    have := TameTaylorWilesSystems.ParahoricHeckeTheory.mem_cap.1 h
-    simpa [mul_assoc] using this
-  refine ⟨Finset.univ.image nf, ⟨fun x hx => ?_, fun u hu => ?_⟩, fun x hx => ?_⟩
-  · obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hx; exact hLU (hnN c)
-  · obtain ⟨c, hc⟩ : ∃ c : U ⧸ TameTaylorWilesSystems.cap U V g, c = QuotientGroup.mk ⟨u, hu⟩ := ⟨_, rfl⟩
-    refine ⟨nf c, ⟨Finset.mem_image_of_mem _ (Finset.mem_univ _), ?_⟩, ?_⟩
-    · have e : g⁻¹ * ((nf c)⁻¹ * u) * g =
-          (g⁻¹ * ((nf c)⁻¹ * c.out) * g) * (g⁻¹ * ((c.out : 𝒢)⁻¹ * u) * g) := by group
-      rw [e]; exact V.mul_mem (hnI c) (hout c u hu hc)
-    · rintro x ⟨hx, hxu⟩
-      obtain ⟨c', -, rfl⟩ := Finset.mem_image.1 hx
-      have : c' = c := by
-        rw [hc, ← QuotientGroup.out_eq' c']
-        refine QuotientGroup.eq.2 (TameTaylorWilesSystems.ParahoricHeckeTheory.mem_cap.2 ?_)
-        have e : g⁻¹ * ((c'.out : 𝒢)⁻¹ * u) * g =
-            (g⁻¹ * ((nf c')⁻¹ * c'.out) * g)⁻¹ * (g⁻¹ * ((nf c')⁻¹ * u) * g) := by group
-        have h := V.mul_mem (V.inv_mem (hnI c')) hxu
-        rw [← e] at h
-        simpa [mul_assoc] using h
-      rw [this]
-  · obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hx; exact hnN c
-
-theorem reps_ex (hfin : Finite (U ⧸ TameTaylorWilesSystems.cap U V g)) : ∃ X : Finset 𝒢, IsDoubleCosetTransversal₄ U V g X := by
-  obtain ⟨X, hX, -⟩ := reps_in (L := U) (V := V) (g := g) le_rfl hfin
-    fun u hu => ⟨u, hu, by simpa using V.one_mem⟩
-  exact ⟨X, hX⟩
-
 theorem fin_iff {U V : Subgroup 𝒢} {g : 𝒢} : Finite (U ⧸ TameTaylorWilesSystems.cap U V g) ↔
     (V.map (MulAut.conj g).toMonoidHom).relIndex U ≠ 0 := by
   rw [Subgroup.relIndex, Subgroup.index_ne_zero_iff_finite]; rfl
 
 end gen
-
-section prod
-variable {T ι : Type} [CommRing T] [Fintype ι] {G : ι → Type} [∀ i, Group (G i)] {N : Type} [AddCommGroup N]
-  [Module T N] (ρ : Representation T (∀ i, G i) N)
-
-def locR (i : ι) : Representation T (G i) N := MonoidHom.comp ρ (MonoidHom.mulSingle G i)
-
-theorem reps_pi {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} {X : ∀ i, Finset (G i)}
-    (hX : ∀ i, IsDoubleCosetTransversal₄ (J i) (J' i) (g i) (X i)) :
-    IsDoubleCosetTransversal₄ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g (Fintype.piFinset X) := by
-  refine ⟨fun x hx i _ => (hX i).1 _ (Fintype.mem_piFinset.1 hx i), fun u hu => ?_⟩
-  choose y hy hy' using fun i => (hX i).2 (u i) (hu i (Set.mem_univ i))
-  refine ⟨y, ⟨Fintype.mem_piFinset.2 fun i => (hy i).1, fun i _ => (hy i).2⟩, ?_⟩
-  rintro z ⟨hz, hzu⟩
-  funext i
-  exact hy' i _ ⟨Fintype.mem_piFinset.1 hz i, hzu i (Set.mem_univ i)⟩
-
-theorem fin_pi {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} (h : ∀ i, Finite (J i ⧸ TameTaylorWilesSystems.cap (J i) (J' i) (g i))) :
-    Finite (Subgroup.pi Set.univ J ⧸ TameTaylorWilesSystems.cap (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g) := by
-  choose X hX using fun i => reps_ex (h i)
-  exact fin_of_reps (reps_pi hX)
-
-theorem heckeOperator_pi_eq_sum_transversals {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} {X : ∀ i, Finset (G i)}
-    (hX : ∀ i, IsDoubleCosetTransversal₄ (J i) (J' i) (g i) (X i)) {x : N} (hx : x ∈ fixedVectors₂ ρ (Subgroup.pi Set.univ J')) :
-    hkG ρ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g x = ∑ f ∈ Fintype.piFinset X, ρ (f * g) x :=
-  heckeOperator_eq_sum_of_isDoubleCosetTransversal ρ (reps_pi hX) hx
-
-theorem reps_self {G₀ : Type} [Group G₀] (U : Subgroup G₀) : IsDoubleCosetTransversal₄ U U 1 ({1} : Finset G₀) := by
-  refine ⟨fun x hx => by rw [Finset.mem_singleton.1 hx]; exact U.one_mem, fun u hu => ⟨1, ⟨by simp, by simpa using hu⟩, ?_⟩⟩
-  rintro y ⟨hy, -⟩
-  exact Finset.mem_singleton.1 hy
-
-theorem heckeOperator_pi_product_formula {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i}
-    (hf : ∀ i, Finite (J i ⧸ TameTaylorWilesSystems.cap (J i) (J' i) (g i))) (i₀ : ι) {x : N}
-    (hx : x ∈ fixedVectors₂ ρ (Subgroup.pi Set.univ J')) :
-    hkG ρ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g x =
-      hkG (locR ρ i₀) (J i₀) (J' i₀) (g i₀)
-        (hkG ρ (Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (Subgroup.pi Set.univ J')
-          (Function.update g i₀ 1) x) := by
-  choose X hX using fun i => reps_ex (hf i)
-  have hX' : ∀ i, IsDoubleCosetTransversal₄ (Function.update J i₀ (J' i₀) i) (J' i) (Function.update g i₀ 1 i)
-      (Function.update X i₀ {1} i) := by
-    intro i
-    by_cases h : i = i₀
-    · subst h; simpa using reps_self (J' i)
-    · simpa [Function.update_of_ne h] using hX i
-  have hfin := fin_of_reps (reps_pi hX')
-  have hy := heckeOperator_apply_mem_fixed ρ hx (U := Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (g := Function.update g i₀ 1)
-  have hy' : hkG ρ (Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (Subgroup.pi Set.univ J')
-      (Function.update g i₀ 1) x ∈ fixedVectors₂ (locR ρ i₀) (J' i₀) := by
-    refine (mem_fixedVectors_iff_forall _).2 fun u hu => (mem_fixedVectors_iff_forall ρ).1 hy _ fun i _ => ?_
-    by_cases h : i = i₀
-    · subst h; simpa using hu
-    · simpa [Pi.mulSingle_eq_of_ne h] using Subgroup.one_mem _
-  rw [heckeOperator_eq_sum_of_isDoubleCosetTransversal _ (hX i₀) hy', heckeOperator_pi_eq_sum_transversals ρ hX hx, heckeOperator_pi_eq_sum_transversals ρ hX' hx]
-  simp only [map_sum]
-  rw [← Finset.sum_product']
-  refine Finset.sum_bij' (fun f _ => (f i₀, Function.update f i₀ 1)) (fun p _ => Function.update p.2 i₀ p.1)
-    ?_ ?_ ?_ ?_ ?_
-  · intro f hf'
-    refine Finset.mem_product.2 ⟨Fintype.mem_piFinset.1 hf' i₀, Fintype.mem_piFinset.2 fun i => ?_⟩
-    by_cases h : i = i₀
-    · subst h; simp
-    · simpa [Function.update_of_ne h] using Fintype.mem_piFinset.1 hf' i
-  · rintro ⟨a, f⟩ hp
-    obtain ⟨h1, h2⟩ := Finset.mem_product.1 hp
-    refine Fintype.mem_piFinset.2 fun i => ?_
-    by_cases h : i = i₀
-    · subst h; simpa using h1
-    · simpa [Function.update_of_ne h] using Fintype.mem_piFinset.1 h2 i
-  · intro f _; simp
-  · rintro ⟨a, f⟩ hp
-    obtain ⟨h1, h2⟩ := Finset.mem_product.1 hp
-    have h3 : f i₀ = 1 := by simpa using Fintype.mem_piFinset.1 h2 i₀
-    refine Prod.ext (by simp) ?_
-    funext i
-    by_cases h : i = i₀
-    · subst h; simp [h3]
-    · simp [Function.update_of_ne h]
-  · intro f _
-    simp only [locR, MonoidHom.comp_apply, MonoidHom.mulSingle_apply]
-    rw [← Module.End.mul_apply, ← map_mul]
-    congr 2
-    funext i
-    by_cases h : i = i₀
-    · subst h; simp
-    · simp [Function.update_of_ne h, Pi.mulSingle_eq_of_ne h]
-
-end prod
 
 section kone
 variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)} {m M : ℕ}
@@ -307,13 +147,6 @@ theorem iwahori_conj_mem_iwahoriPowerSubgroup {u g : Gv v m} (hu : u ∈ Iwahori
   rw [e]
   exact valued_add_lt_one₂ (diag_mul hug hui i) (valued_add_lt_one₂ (valued_mul_lt_one_of_lt_one_of_le_one (diag_mul hu hI i) ((mem_iwahori_iff_valuation.1 hui).1 i i).1)
     (valued_mul_lt_one_of_le_one_of_lt_one (diag_one hI i).le (diag_inv hu i)))
-
-theorem mem_iwahoriPowerSubgroup_of_sub_one_lt {g : Gv v m} (h : ∀ i j, Valued.v ((g.val - 1) i j) < 1) : g ∈ IwahoriPowerSubgroup v m M := by
-  have hI : g ∈ IwahoriSubgroup₃ v m := by
-    show g ∈ TameTaylorWilesSystems.Par v _
-    rw [TameTaylorWilesSystems.ParahoricHeckeTheory.par_eq]; exact TameTaylorWilesSystems.ParahoricHeckeTheory.near_one h
-  refine mem_iwahoriPowerSubgroup_iff_isDiagonalPower.2 ⟨hI, fun i => ⟨1, by simp, ?_⟩⟩
-  simpa using h i i
 
 theorem iwahori_le_integralGL₄ : IwahoriSubgroup₃ v m ≤ Kx v m := fun x hx => by
   rw [(TameTaylorWilesSystems.finIdx F v m (fun _ => 0) (fun _ => 0) 1).2.1 x]

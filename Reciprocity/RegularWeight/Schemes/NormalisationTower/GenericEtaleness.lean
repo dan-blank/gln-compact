@@ -761,9 +761,6 @@ variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B
   {N : ℕ} [NeZero N] {C : AdConj k} {I : Inf k B N} {T : Tower C I} {K : Subgroup (UnitarySimilitudeGroupType B C)} {w : Pl k} {ψ : Spl B N w}
   {M : Model T E₀ K ψ}
 
-theorem appLE_apply_congr_hom {X Y : SmallScheme₃} {x y : X ⟶ Y} (e : x = y) (U : Y.Opens) (V : X.Opens) (h₁ : V ≤ x ⁻¹ᵁ U)
-    (h₂ : V ≤ y ⁻¹ᵁ U) (s : Γ(Y, U)) : x.appLE U V h₁ s = y.appLE U V h₂ s := by subst e; rfl
-
 theorem appLE_appLE_eq_comp {X Y Z : SmallScheme₃} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (V : Y.Opens) (W : X.Opens) (e₁ : V ≤ g ⁻¹ᵁ U)
     (e₂ : W ≤ f ⁻¹ᵁ V) (s : Γ(Z, U)) :
     f.appLE V W e₂ (g.appLE U V e₁ s) =

@@ -382,10 +382,6 @@ variable {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {Tp : Type} [One Tp] {U
 
 def opF (k : ℕ) : OpenStableSubmodule M := ⟨M.F k, ⟨k, le_rfl⟩, fun δ v hv => M.stab k δ v hv⟩
 
-theorem qW_opF_eq_q (k : ℕ) : finiteQuotientModule M (opF M k) = M.q k := rfl
-
-theorem tr_eq (k : ℕ) (h : opF M (k + 1) ≤ opF M k) : qHom M h = M.tr k := rfl
-
 def restrictToLimit (j : ℕ) : klSub0 𝔇 M j →ₗ[∀ n, 𝔇.H n] 𝔇.PatchedCohomologyLimit M j where
   toFun x := ⟨fun k => x.1 (opF M k), fun k => by
     have := x.2 (opF M (k + 1)) (opF M k) (M.anti (Nat.le_succ k))

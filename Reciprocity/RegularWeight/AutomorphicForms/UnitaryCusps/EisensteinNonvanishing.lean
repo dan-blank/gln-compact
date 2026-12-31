@@ -793,10 +793,6 @@ lemma act_mul (A B : Matrix BlockIndex₅ BlockIndex₅ F) (Z : InfiniteFrame F)
   funext w
   simp [actF, Matrix.map_mul, Matrix.mul_assoc]
 
-lemma act_one (Z : InfiniteFrame F) : actF (1 : Matrix BlockIndex₅ BlockIndex₅ F) Z = Z := by
-  funext w
-  simp [actF, Matrix.map_one]
-
 lemma frame_aff {β : F} {b : InfinitePlace F → ℝ} (hb : ∀ w : InfinitePlace F, w.embedding β = Complex.I * b w)
     (g : Matrix BlockIndex₅ BlockIndex₅ F) (δ : CuspBoundaryDatum F) (u : ℂ) :
     actF g (standardFrame (lineTowardsBoundary b δ u)) = actF g (standardFrame (lineTowardsBoundary b δ 0)) +

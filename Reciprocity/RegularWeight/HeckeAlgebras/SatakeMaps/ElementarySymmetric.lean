@@ -67,7 +67,6 @@ namespace NormCharacterExistence
 theorem nuEx_holds (h2 : NormCharacterStatements.NormCg) : TwistCharacterExistence.NuEx :=
   NormCharacterRational.nuEx_of LocalDeterminantCongruence.detLoc (UnitNormTrivial.normTr_of OrderProductFormula.productFormulaAwayFromS_holds h2)
 end NormCharacterExistence
-theorem twK_closed (h2 : NormCharacterStatements.NormCg) : TwK := twK_holds (NormCharacterExistence.nuEx_holds h2)
 end WeightedShifting
 end
 end

@@ -47,8 +47,6 @@ theorem tendsto_dist : Tendsto (fun u => dist (x u) (y u)) W.filter (𝓝 (dist 
 
 theorem dist_le (h : ∀ u, dist (x u) (y u) ≤ c) : dist (W.point x) (W.point y) ≤ c := le_of_tendsto' (W.tendsto_dist hx hy) h
 
-theorem inner_le (h : ∀ u, ⟪x u, y u⟫ ≤ c) : ⟪W.point x, W.point y⟫ ≤ c := le_of_tendsto' (W.tendsto_inner hx hy) h
-
 theorem le_inner (h : ∀ u, c ≤ ⟪x u, y u⟫) : c ≤ ⟪W.point x, W.point y⟫ := ge_of_tendsto' (W.tendsto_inner hx hy) h
 
 theorem inner_eq (h : ∀ u, ⟪x u, y u⟫ = c) : ⟪W.point x, W.point y⟫ = c :=
@@ -65,14 +63,6 @@ theorem point_coneAdd : W.point (fun u => x u ∔ y u) = W.point x ∔ W.point y
 
 variable {𝔭 : HeightOneSpectrum (𝓞 F)} (hs : 0 ≤ s)
 include hs
-
-theorem pairing_le (h : ∀ u, conePairing 𝔭 (s * exp u) (x u) (y u) ≤ c * exp u) :
-    pairing (s • V 𝔭) (W.point x) (W.point y) ≤ c :=
-  le_of_tendsto' (W.tendsto_pairing hx hy 𝔭 hs) fun u => (div_le_iff₀ (Real.exp_pos u)).2 (h u)
-
-theorem le_pairing (h : ∀ u, c * exp u ≤ conePairing 𝔭 (s * exp u) (x u) (y u)) :
-    c ≤ pairing (s • V 𝔭) (W.point x) (W.point y) :=
-  ge_of_tendsto' (W.tendsto_pairing hx hy 𝔭 hs) fun u => (le_div_iff₀ (Real.exp_pos u)).2 (h u)
 
 theorem tendsto_pairing_prime {p : ℕ} (hp : p.Prime) :
     Tendsto (fun u => ∑ 𝔭 ∈ primeSupport (p : 𝓞 F), conePairing 𝔭 (s * 𝔭.ord (p : F) * exp u) (x u) (y u) / exp u)
@@ -96,14 +86,6 @@ theorem congruentMod (h : ∀ u z, conePairing 𝔭 (s * exp u) z (x u) = conePa
 end
 
 theorem point_zero : W.point (fun _ => 0) = 0 := EuclideanCone.norm_eq_zero.1 (W.norm_eq isTame_zero (by simp))
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem point_coneSum {x : ι → ℝ → X} (h : ∀ i, IsTame (x i)) (s : Finset ι) :
-    W.point (fun u => coneSum s (x · u)) = coneSum s fun i => W.point (x i) := by
-  simp only [coneSum]
-  induction s.toList with
-  | nil => exact W.point_zero
-  | cons i l ih => exact (W.point_coneAdd (h i) (.foldr h l)).trans (congrArg _ ih)
 
 theorem point_info (hZ : IsLocal Z) : W.point (fun _ => info X Z) = info _ Z := by
   obtain ⟨I, hI⟩ := id hZ

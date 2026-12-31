@@ -738,13 +738,3 @@ theorem decompletion_of_almostEtaleDescent (p : ℕ) [Fact p.Prime] : AlmostEtal
 end
 end PhiModuleTheory.T
 end
-section
-
-namespace PhiModuleTheory.T
-
-theorem twistPerturbation_and_H1add_H1mul_Dec0_of_TS1 (p : ℕ) [Fact p.Prime] :
-    TwistPerturbation p ∧ (AlmostEtaleDescent p → AdditiveH1Vanishing p) ∧ (AlmostEtaleDescent p → GeneralLinearH1NearOne p) ∧ (AlmostEtaleDescent p → DecompletionOverLambda p) :=
-  ⟨twistPerturbation_holds p, additive_H1_of_almostEtaleDescent p, multiplicative_H1_of_almostEtaleDescent p, decompletion_of_almostEtaleDescent p⟩
-
-end PhiModuleTheory.T
-end

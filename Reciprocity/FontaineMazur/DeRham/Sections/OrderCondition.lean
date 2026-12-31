@@ -18,9 +18,6 @@ theorem le_obeying (A : ℝ → E.Sub) (y : RealFiltration W.Sub) (hs : 0 ≤ s)
     t.left (A s) ⊓ t.right (y.step (-s)) ≤ obeying t A y :=
   le_iSup₂ (f := fun s (_ : 0 ≤ s) => t.left (A s) ⊓ t.right (y.step (-s))) s hs
 
-theorem obeying_le_iff : obeying t A y ≤ X ↔ ∀ s, 0 ≤ s → t.left (A s) ⊓ t.right (y.step (-s)) ≤ X :=
-  iSup₂_le_iff
-
 theorem obeying_mono (hA : ∀ s, 0 ≤ s → A s ≤ A' s) (hy : y ≤ y') : obeying t A y ≤ obeying t A' y' :=
   iSup₂_mono fun s hs => inf_le_inf (t.left_mono (hA s hs)) (t.right_mono (le_def.1 hy _))
 
@@ -48,30 +45,6 @@ theorem obeying_le_left (anti : AntitoneOn A (Ici 0)) (ha : 0 ≤ a) (le : y ≤
 theorem obeying_const (anti : AntitoneOn A (Ici 0)) (ha : 0 ≤ a) : obeying t A (const (-a)) = t.left (A a) :=
   (obeying_le_left t anti ha le_rfl).antisymm (left_le_obeying t A ha le_rfl)
 
-@[simp] theorem obeying_inf_zero (A : ℝ → E.Sub) (y : RealFiltration W.Sub) :
-    obeying t A (y ⊓ const 0) = obeying t A y :=
-  iSup_congr fun s => iSup_congr fun hs => by rw [step_inf, step_const, if_pos (neg_nonpos.2 hs), inf_top_eq]
-
-theorem obeying_sup (A : ℝ → E.Sub) (y y' : RealFiltration W.Sub) :
-    obeying t A (y ⊔ y') = obeying t A y ⊔ obeying t A y' := by
-  simp only [obeying, step_sup, t.left_inf_right_sup, iSup_sup_eq]
-
-theorem obeying_smul {c : ℝ≥0} (hc : c ≠ 0) (A : ℝ → E.Sub) (y : RealFiltration W.Sub) :
-    obeying t A (c • y) = obeying t (fun s => A (s * c)) y := by
-  have pos : (0 : ℝ) < c := by positivity
-  rw [obeying, ← (mul_right_surjective₀ pos.ne').iSup_comp]
-  simp only [obeying, step_smul hc, neg_div, mul_div_cancel_right₀ _ pos.ne', mul_nonneg_iff_of_pos_right pos]
-
-theorem obeying_translate (A : ℝ → E.Sub) (hc : 0 ≤ c) (le : y ≤ const 0) :
-    obeying t A (y.translate (-c)) = obeying t (fun s => A (c + s)) y := by
-  refine le_antisymm (iSup₂_le fun s _ => ?_) (iSup₂_le fun s hs => ?_)
-  · rw [step_translate, show -s - -c = -(s - c) by ring]
-    obtain h | h := le_or_gt c s
-    · simpa only [add_sub_cancel] using le_obeying t (fun s => A (c + s)) y (sub_nonneg.2 h)
-    · rw [le_const_iff.1 le _ (by linarith)]; simp
-  · have := le_obeying t A (y.translate (-c)) (add_nonneg hc hs)
-    rwa [step_translate, show -(c + s) - -c = -s by ring] at this
-
 theorem obeying_indicator (anti : AntitoneOn A (Ici 0)) (s : ℝ≥0) (Y : W.Sub) :
     obeying t A ((s • indicator Y).translate (-s)) = t.left (A s) ⊔ t.left (A 0) ⊓ t.right Y := by
   have step (b : ℝ) (hb : 0 ≤ b) : ((s • indicator Y).translate (-s)).step (-b) = if s ≤ b then ⊤ else Y := by
@@ -91,26 +64,6 @@ theorem map_obeying {W' B' : Bundle Λ} {t' : Tensor E W' B'} {e : Embedding B B
     (A : ℝ → E.Sub) (y : RealFiltration W.Sub) : e.sub (obeying t A y) = obeying t' A (f.filt y) := by
   simp only [obeying, e.sub_iSup, map_inf, left, right, f.step_filt]
 
-theorem le_obeying_of_grid (hθ : 0 ≤ θ) {n : ℕ} (ge : const (-(n * θ)) ≤ y) (top : X ≤ t.left (A 0))
-    (le : ∀ k < n, X ≤ t.left (A ((k + 1) * θ)) ⊔ t.right (y.step (-((k + 1) * θ)))) :
-    X ≤ obeying t A (y.translate θ) := by
-  have term (k : ℕ) : t.left (A (k * θ)) ⊓ t.right (y.step (-((k + 1) * θ))) ≤ obeying t A (y.translate θ) := by
-    have := le_obeying t A (y.translate θ) (s := k * θ) (by positivity)
-    rwa [step_translate, show -(k * θ) - θ = -((k + 1) * θ) by ring] at this
-  have key : ∀ k ≤ n, X ≤ obeying t A (y.translate θ) ⊓ t.right (y.step (-(k * θ))) ⊔ t.left (A (k * θ)) := by
-    intro k hk
-    induction k with
-    | zero => exact le_sup_of_le_right (by simpa using top)
-    | succ k ih =>
-      have up := t.right_mono (y.antitone_step (show -((k + 1) * θ) ≤ -(k * θ) by linarith))
-      refine (le_inf (ih (by omega)) (le k hk)).trans ?_
-      rw [sup_inf_assoc_of_le _ (le_sup_of_le_right (inf_le_of_right_le up)), t.left_inf_sup]
-      push_cast
-      exact sup_le (le_sup_of_le_left (inf_le_inf_left _ up))
-        (sup_le (le_sup_of_le_right (t.left_mono inf_le_right)) (le_sup_of_le_left (le_inf (term k) inf_le_right)))
-  refine (key n le_rfl).trans (sup_le inf_le_left (le_trans ?_ (term n)))
-  rw [const_le_iff.1 ge _ (by linarith)]; simp
-
 theorem obeying_eq_along (A : ℝ → E.Sub) (y : RealFiltration W.Sub) :
     obeying t A y = t.along y fun b => A (max (-b) 0) := by
   refine le_antisymm (iSup₂_le fun s hs => le_trans (by simp [hs]) (t.le_along _ _ (-s)))
@@ -129,10 +82,6 @@ theorem left_inf_obeying (anti : AntitoneOn A (Ici 0)) (Z : E.Sub) (y : RealFilt
     t.left Z ⊓ obeying t A y = obeying t (fun s => Z ⊓ A s) y := by
   rw [← obeying_inf_obeying t antitoneOn_const anti, obeying_eq_along t fun _ => Z, t.along_const]
 
-theorem left_sup_obeying (A : ℝ → E.Sub) (Z : E.Sub) (y : RealFiltration W.Sub) :
-    t.left Z ⊔ obeying t A y = obeying t (fun s => Z ⊔ A s) y := by
-  rw [obeying_eq_along, obeying_eq_along, t.along_sup, t.along_const]
-
 theorem ae_le_of_const_le (ge : const c ≤ y) : ∀ᵐ b ∂y.law, c ≤ b := by
   have : y.law.real (Iio c) = 0 := by rw [law_real_Iio, const_le_iff.1 ge _ le_rfl]; exact sub_self _
   simpa using measure_eq_zero_iff_ae_notMem.1 ((measureReal_eq_zero_iff (measure_ne_top _ _)).1 this)
@@ -149,13 +98,6 @@ theorem integral_orders_le {f : ℝ → ℝ} (nonneg : ∀ s, 0 ≤ f s) (ha : 0
     ((ae_le_of_const_le ge).mono fun b hb => le _ ⟨le_max_right .., max_le (neg_le.1 hb) ha⟩)).trans_eq ?_
   rw [integral_const, law_real_univ]; rfl
 
-theorem relVal_obeying_le (anti : AntitoneOn A (Ici 0)) (anti' : AntitoneOn A' (Ici 0)) (ha : 0 ≤ a)
-    (ge : const (-a) ≤ y) (le : ∀ s ∈ Icc 0 a, relVal (A s) (A' s) ≤ c) :
-    relVal (obeying t A y) (obeying t A' y) ≤ W.dim * c := by
-  rw [obeying_eq_along, obeying_eq_along,
-    t.relVal_along y (monotone_of_antitoneOn anti) (monotone_of_antitoneOn anti')]
-  exact integral_orders_le (f := fun s => relVal (A s) (A' s)) (fun _ => relVal_nonneg ..) ha ge le
-
 theorem lengthMod_obeying_le (hδ : 0 ≤ δ) (anti : AntitoneOn A (Ici 0)) (anti' : AntitoneOn A' (Ici 0))
     (ha : 0 ≤ a) (ge : const (-a) ≤ y) (le : ∀ s ∈ Icc 0 a, lengthMod δ (A s) (A' s) ≤ c) :
     lengthMod δ (obeying t A y) (obeying t A' y) ≤ W.dim * c := by
@@ -168,9 +110,6 @@ structure IsRuler (A : ℝ → E.Sub) (m a : ℝ) : Prop where
   rate_nonneg : 0 ≤ m
   nonneg : 0 ≤ a
   val_eq : ∀ s ∈ Icc 0 a, val (A s) = val (A 0) - m * s
-
-theorem const_le_const' (le : a ≤ c) : (const a : RealFiltration W.Sub) ≤ const c :=
-  const_le_iff.2 fun _ h => by rw [step_const, if_pos (h.trans le)]
 
 theorem mean_const' (c : ℝ) : (const c : RealFiltration W.Sub).mean = c * W.dim := by
   rw [const, mean_translate, mean_zero, zero_add]; rfl
@@ -298,27 +237,6 @@ theorem val_obeying : val (obeying t A y) = val (A 0) * W.dim + m * y.mean := by
   rw [relVal_of_ge (obeying_mono t (fun _ _ => le_rfl) hy.2), relVal_of_ge hy.2, top, t.val_left,
     val_eq_mean, val_eq_mean, mean_const'] at this
   linarith
-
-theorem relVal_translate_le (hθ : 0 ≤ θ) :
-    relVal (obeying t A (y.translate θ)) (obeying t A y) ≤ m * (θ * W.dim) := by
-  have le : y ≤ y.translate θ := le_def.2 fun _ => y.antitone_step (by linarith)
-  rw [← obeying_inf_zero, h.relVal_obeying t ⟨hy.1.trans (le_inf le hy.2), inf_le_right⟩ hy]
-  refine mul_le_mul_of_nonneg_left ((relVal_mono inf_le_left le_rfl).trans_eq ?_) h.rate_nonneg
-  rw [relVal_of_ge le, val_eq_mean, val_eq_mean, mean_translate, add_sub_cancel_left]; rfl
-
-theorem le_obeying_of_forall (top : X ≤ t.left (A 0))
-    (le : ∀ s ∈ Ioc 0 a, X ≤ t.left (A s) ⊔ t.right (y.step (-s))) : X ≤ obeying t A y := by
-  obtain rfl | pos := h.nonneg.eq_or_lt
-  · exact top.trans (left_le_obeying t A le_rfl hy.1)
-  have lim : Tendsto (fun n : ℕ => m * (a / n * W.dim)) atTop (𝓝 0) := by
-    simpa using ((tendsto_const_div_atTop_nhds_zero_nat a).mul_const W.dim).const_mul m
-  refine relVal_nonpos_iff.1 (ge_of_tendsto lim ((eventually_gt_atTop 0).mono fun n hn => ?_))
-  have eq : n * (a / n) = a := by field_simp
-  refine (relVal_mono ?_ le_rfl).trans (h.relVal_translate_le t hy (by positivity))
-  refine le_obeying_of_grid t (n := n) (by positivity) (by rw [eq]; exact hy.1) top
-    fun k hk => le _ ⟨by positivity, le_trans ?_ eq.le⟩
-  gcongr
-  exact_mod_cast hk
 
 theorem degGE_obeying [E.IsNeutral] [Cover.IsSpace W] {H c₀ c₁ c₂ : ℝ} (ht : HtLE y H) (hc : 0 ≤ c₂)
     (hA : ∀ s ∈ Icc 0 a, (A s).DegGE (-(c₀ + c₁ * s + c₂ * s ^ 2))) :

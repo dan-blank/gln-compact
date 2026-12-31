@@ -150,9 +150,6 @@ variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ']
 def RestrictScalarsCommutesWithPush (σ : Λ →+* Λ') : Prop := ∀ ⦃X Y : SmallScheme₂⦄ (f : X ⟶ Y) (K : D Λ' X) (L : D Λ' Y) (φ : DerivedArrowOver f 0 K L),
   Bdd K → φ.IsPush → (homRestrictScalars (σ := σ) φ).IsPush
 
-def RestrictScalarsPreservesVanishing (σ : Λ →+* Λ') : Prop := ∀ ⦃X : SmallScheme₂⦄ (K : D Λ' X), Bdd K → ∀ b : ℤ, Subsingleton (EtaleHypercohomology K b) →
-  Subsingleton (EtaleHypercohomology ((derivedRestrictScalars₂ σ X).obj K) b)
-
 theorem exists_cartesian_of_isExt0 {Z U : SmallScheme₂} {u : U ⟶ Z} [IsOpenImmersion u] {A : D Λ U} {J₁ J₂ : D Λ Z}
     {e₁ : DerivedArrowOver u 0 A J₁} {e₂ : DerivedArrowOver u 0 A J₂} (h₁ : e₁.IsExt0) (h₂ : e₂.IsExt0) :
     ∃ a : DerivedArrowOver (𝟙 Z) 0 J₁ J₂, a.IsCartesianOfDegree := by
@@ -178,28 +175,6 @@ theorem exists_cartesian_of_isExt0 {Z U : SmallScheme₂} {u : U ⟶ Z} [IsOpenI
 
 end PushforwardRestrictScalars
 
-open ZModPrimePowerCoefficients DerivedRestrictScalars PushforwardRestrictScalars in
-theorem derivedCoefficientChange_of (hP : ∀ (p k : ℕ) (hk : 0 < k), RestrictScalarsCommutesWithPush (zmodPrimePowReduction p k hk))
-    (hH : ∀ (p k : ℕ) (hk : 0 < k), RestrictScalarsPreservesVanishing (zmodPrimePowReduction p k hk)) : DerivedCoefficientChange := by
-  intro p k N hp hk hN Z U Y u _ π _ b H P φ hφ J e he
-  obtain ⟨r⟩ := exists_restrictScalars_zmod_of_card_eq_prime hp hk N hN
-  obtain ⟨P', φ', -, hφ'⟩ := DerivedArrowOver.exists_push (Λ := ZMod p) π (done (ZMod p) Y) 0
-  obtain ⟨J', e', he', -, -⟩ := exists_isExt0 u P'
-  have h0 := H P' φ' hφ' J' e' he'
-  have hbY : Bdd (done (ZMod p) Y) := ⟨0, inferInstance⟩
-  have hbJ : Bdd J' := he'.bdd_c3 (hφ'.bdd hbY)
-  have h1 : Subsingleton (EtaleHypercohomology ((derivedRestrictScalars₂ (zmodPrimePowReduction p k hk) Z).obj J') b) := hH p k hk J' hbJ b h0
-  let ι : (derivedRestrictScalars₂ (zmodPrimePowReduction p k hk) Y).obj (done (ZMod p) Y) ≅ (singleTerm₂ _ Y).obj ((cst (ZMod (p ^ k)) Y).obj N) :=
-    ((restrictScalarsSheaf (zmodPrimePowReduction p k hk) Y).mapDerivedCategorySingleFunctor 0).app _ ≪≫ (singleTerm₂ _ Y).mapIso (r.sh Y)
-  let c : DerivedArrowOver (𝟙 Y) 0 ((singleTerm₂ _ Y).obj ((cst (ZMod (p ^ k)) Y).obj N)) ((derivedRestrictScalars₂ (zmodPrimePowReduction p k hk) Y).obj (done (ZMod p) Y)) :=
-    DerivedArrowOver.ofD₀ ι.hom
-  have hc : c.IsCartesianOfDegree := (DerivedArrowOver.ofD₀_isCartesianOfDegree _).2 inferInstance
-  have hφ2 : (c.comp (homRestrictScalars (σ := zmodPrimePowReduction p k hk) φ') π 0).IsPush :=
-    hc.isPush.comp (hP p k hk π _ _ φ' hbY hφ') _ _
-  obtain ⟨ε, hε, -⟩ := push_unique hφ2 hφ
-  have hE1 : (ε.comp e u 0).IsExt0 := ⟨hε.comp he.1 _ _, he.2⟩
-  obtain ⟨a, ha⟩ := exists_cartesian_of_isExt0 hE1 (isExt0_rsHm (σ := zmodPrimePowReduction p k hk) he')
-  exact (acyc_of_isCartesianOfDegree ha b b (zero_add b)).2.subsingleton
 end NearbyCycles
 end
 end

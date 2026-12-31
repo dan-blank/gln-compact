@@ -235,10 +235,6 @@ theorem norm_loc {U : Scheme.{u}} {R0 : Type u} [CommRing R0] [IsDomain R0] [IsI
   let e' := locStalkEquiv W hW x hx
   exact ⟨e'.toMulEquiv.isDomain, IsIntegrallyClosed.of_equiv e'.symm⟩
 
-theorem fin_loc {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S] (p : Ideal R) [p.IsPrime] :
-    Module.Finite (Localization.AtPrime p) (Localization (Algebra.algebraMapSubmonoid S p.primeCompl)) := by
-  infer_instance
-
 theorem isDiscreteValuationRing_ow {k : CharactersWithLocalConditions.Fld} [NumberField k] (w : AutomorphyLiftingStatement.Pl k) : IsDiscreteValuationRing (UnitarySimilitudeShimura.LocalizedIntegers w) :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 k) w.ne_bot _
 
@@ -423,34 +419,6 @@ theorem range_toK (ϖ : LocalizedIntegers w) (hϖ : Irreducible ϖ) :
   exact PrimeSpectrum.localization_away_comap_range k ϖ
 
 end
-
-theorem geo_uniq {X Y : Scheme.{u}} (f : X ⟶ Y) (K : Type u) [Field K] (vb : Spec (.of K) ⟶ X)
-    (hpt : ∀ x : X, f x = f (vb (IsLocalRing.closedPoint K)) → x = vb (IsLocalRing.closedPoint K))
-    (hpi : (f.residueFieldMap (vb (IsLocalRing.closedPoint K))).hom.IsPurelyInseparable) :
-    ∀ b : Spec (.of K) ⟶ X, b ≫ f = vb ≫ f → b = vb := by
-  intro b hg
-  symm
-  obtain ⟨e, h⟩ := Scheme.SpecToEquivOfField_eq_iff.mp congr((Y.SpecToEquivOfField K) $(hg.symm))
-  apply (X.SpecToEquivOfField K).injective
-  simp only [Scheme.SpecToEquivOfField_apply_fst, Scheme.SpecToEquivOfField_apply_snd] at e h
-  have e' : f (vb (IsLocalRing.closedPoint K)) = f (b (IsLocalRing.closedPoint K)) := e
-  have h' : f.residueFieldMap (vb (IsLocalRing.closedPoint K)) ≫
-      Scheme.descResidueField (Scheme.stalkClosedPointTo vb) =
-      (Y.residueFieldCongr e').hom ≫ f.residueFieldMap (b (IsLocalRing.closedPoint K)) ≫
-      Scheme.descResidueField (Scheme.stalkClosedPointTo b) := by
-    rw [← Scheme.descResidueField_stalkClosedPointTo_comp, ← Scheme.descResidueField_stalkClosedPointTo_comp]
-    exact h
-  clear h
-  have hx : vb (IsLocalRing.closedPoint K) = b (IsLocalRing.closedPoint K) :=
-    (hpt _ e'.symm).symm
-  rw [← f.residueFieldMap_congr'_assoc hx, CommRingCat.hom_ext_iff] at h'
-  rw [Scheme.SpecToEquivOfField_eq_iff]
-  let x := vb (IsLocalRing.closedPoint K)
-  have hfx := hpi
-  algebraize [(f.residueFieldMap (vb (IsLocalRing.closedPoint K))).hom]
-  refine ⟨hx, CommRingCat.hom_ext ?_⟩
-  exact IsPurelyInseparable.injective_comp_algebraMap
-    (Y.residueField (f x)) (X.residueField x) _ h'
 
 end RankOneFiniteExtension
 end IwahoriModel

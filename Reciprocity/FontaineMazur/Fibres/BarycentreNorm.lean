@@ -100,19 +100,4 @@ theorem HasFibres.exists_norm_translate_sq (fib : HasFibres V W C γ) (dim : W.d
   exact (abs_norm_sq_sub_le_dist (norm _ κ) (norm _ κ) ((dist_translate_translate _ _ c).trans_le
     (h.dist_eta_le V dim hb M1 spread r1 le_rfl h₁ (abs_le.2 ⟨by linarith, by linarith⟩) κ))).trans (by linarith)
 
-theorem HasFibres.exists_norm_sq (fib : HasFibres V W C γ) (dim : W.dim = 1) (hγ : 2 ≤ γ) (hb : 0 < b)
-    (hM : γ ≤ M) (h : HasSize b M z) : ∃ v, Tendsto (fun x => 𝔼 κ, ‖eta V b z x κ‖ ^ 2) atTop (𝓝 v) ∧
-      ∀ x, M ^ (12 * C) ≤ exp x → |𝔼 κ, ‖eta V b z x κ‖ ^ 2 - v| ≤ 1 / M := by
-  obtain ⟨v, hv⟩ := fib.exists_norm_translate_sq dim (by linarith) hb hM h 0
-  simp only [RealFiltration.translate_zero, abs_zero, add_zero] at hv
-  have M2 := hγ.trans hM
-  refine ⟨v, Metric.tendsto_nhds.2 fun ε hε => ?_, fun x hx => ?_⟩
-  · obtain ⟨N, hN, lt⟩ := ((eventually_ge_atTop M).and
-      (((tendsto_const_nhds (x := 2 * (4 * M ^ 2))).div_atTop tendsto_id).eventually_lt_const hε)).exists
-    exact (tendsto_exp_atTop.eventually_ge_atTop _).mono fun x hx => (hv N hN x hx).trans_lt lt
-  · refine (hv (M ^ 6) (le_self_pow₀ (by linarith) (by norm_num)) x (le_of_eq_of_le (by ring) hx)).trans ?_
-    calc _ = 2 ^ 3 / M ^ 4 := by field_simp; ring
-      _ ≤ M ^ 3 / M ^ 4 := by gcongr
-      _ = _ := by field_simp
-
 end FontaineMazurTheory.Fibres

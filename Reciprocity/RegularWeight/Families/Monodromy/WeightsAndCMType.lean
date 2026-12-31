@@ -664,12 +664,6 @@ variable {p n : ℕ} [Fact p.Prime]
 def IsBreakFreeDiagonalisable (r : Rep n (Ol p)) : Prop := ∀ (P : Ideal Zb) (j : Qb →+* Ql p), P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P →
   ∃ (H : Subgroup (PadicHodge.Γ p)) (χ : Fin n → PadicHodge.Γ p → (PadicHodge.Qp p)ˣ) (a : PadicHodge.Γ p → Fin n → ℤ), PhiModuleTheory.P.Chr H χ a ∧
     (∀ γ, Function.Injective (a γ)) ∧ (∀ k, 0 < k → k < n → ¬ PhiModuleTheory.P.Brk a k) ∧ PadicHodge.Rel (PadicHodge.localPullbackRep j r) (PadicHodge.dgL χ)
-def AutomorphyLiftingUnitaryForm : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) [NumberField K] (μ μ' : HodgeTateWeightFamily p)
-  (R R' : Rep n (Ol p)) (π' : Cusp K (Fin n)), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) R → AutomorphyLifting.UnrAe K R →
-  IsAttachedToUnitaryCuspForm False K ι (AutomorphyLifting.E.hf n) μ' R' π' → IsSphericalOverP p π' → (∀ g ∈ Gal K, red R g = red R' g) → RegularElementsSpan₂ K R R' →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → MonEq K P R R' ∧ IsPotentiallyGenericAt K P R') →
-  IsPotCrystallineWithWeights K μ R → DworkFamily.IsRegularHodgeTate n μ → IsPotCrystallineWithWeights K μ' R' → IsBreakFreeDiagonalisable R → IsBreakFreeDiagonalisable R' →
-  ∃ (L : Fld) (_ : NumberField L) (e : ℤ) (π : Cusp L (Fin n)), Ext K L Y ∧ IsAttachedToUnitaryCuspForm False L ι e μ R π ∧ IsSphericalOverP p π
 end DeRhamReciprocity
 end
 end

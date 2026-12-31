@@ -23,9 +23,6 @@ theorem loss_nonneg (h : S.FinDeg) (Y : I.Lat) : 0 ≤ I.loss Y S := by simpa us
 theorem add_sup (h : S.FinDeg) (Y Z : I.Lat) : I.add S (Y ⊔ Z) = I.add S Y ⊔ Z :=
   eq_of_forall_ge_iff fun X => by simp only [sup_le_iff, I.add_le_iff h]; tauto
 
-theorem add_comm (hS : S.FinDeg) (hT : T.FinDeg) (Y : I.Lat) : I.add S (I.add T Y) = I.add T (I.add S Y) :=
-  eq_of_forall_ge_iff fun X => by simp only [I.add_le_iff hS, I.add_le_iff hT]; tauto
-
 theorem add_mono (hS : S.FinDeg) (hT : T.FinDeg) (le : S ≤ T) (h : Y ≤ Z) : I.add S Y ≤ I.add T Z :=
   (I.add_le_iff hS).2 ⟨h.trans (le_add hT _), ((I.loss_mono hS hT le _).trans (loss_add_self hT _).le).antisymm (loss_nonneg hS _)⟩
 

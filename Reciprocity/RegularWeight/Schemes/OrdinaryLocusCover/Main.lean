@@ -938,15 +938,9 @@ theorem ratioPolynomialMap_X (x : BaseVarietyData F) (l : Fin x.M) : ratioPolyno
 def chartEvalCharacter (x : BaseVarietyData F) (p : Sp ℂ ⟶ x.XC) (hp : p ≫ x.fC = 𝟙 _) (h : ⊤ ≤ p ⁻¹ᵁ x.U) : x.B →ₐ[ℂ] ℂ :=
   UnitarySimilitudeShimura.AutomorphicAmpleness.evA (f := x.fC) ⟨p, hp⟩ x.U h
 
-theorem chartEvalCharacter_apply (x : BaseVarietyData F) (p : Sp ℂ ⟶ x.XC) (hp : p ≫ x.fC = 𝟙 _) (h : ⊤ ≤ p ⁻¹ᵁ x.U) (b : x.B) :
-    chartEvalCharacter x p hp h b = evalAt p x.U h b := rfl
-
 def coverChartEvalCharacter {x : BaseVarietyData F} {l : ℕ} {c : Cor l x.f x.ω} (y : AdaptedSituation x c) (p : Sp ℂ ⟶ y.y.Y) (hp : p ≫ y.y.g = 𝟙 _)
     (h : ⊤ ≤ p ⁻¹ᵁ y.U₁) : y.B →ₐ[ℂ] ℂ :=
   UnitarySimilitudeShimura.AutomorphicAmpleness.evA (f := y.y.g) ⟨p, hp⟩ y.U₁ h
-
-theorem coverChartEvalCharacter_apply {x : BaseVarietyData F} {l : ℕ} {c : Cor l x.f x.ω} (y : AdaptedSituation x c) (p : Sp ℂ ⟶ y.y.Y) (hp : p ≫ y.y.g = 𝟙 _)
-    (h : ⊤ ≤ p ⁻¹ᵁ y.U₁) (b : y.B) : coverChartEvalCharacter y p hp h b = evalAt p y.U₁ h b := rfl
 
 section X
 variable (x : BaseVarietyData F) [IsQuasiCompactSeparated x.XC] [IsLocallyNoetherian x.XC] [IsAffineHom x.b]
@@ -1461,13 +1455,7 @@ set_option linter.unusedSectionVars false
 open NumberField
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
-theorem mainAbs : MainAbs := by
-  intro F _ _ _ l R _ _ _ _ _ X XC _ f _ ω fC b u 𝒞 c hd hb hS hA
-  obtain ⟨r, hr, H⟩ := UniformisedCompactification.spreadAll l (unitaryDomainDim F) R X f ω 𝒞 c XC fC b hb (coreC F l R X XC f ω fC b u 𝒞 c hd hb hS hA)
-  exact ⟨r, hr, fun κ _ _ ρ hρ Z h a ha m s hm hs hc =>
-    UniformisedCompactification.assembleAll l (unitaryDomainDim F) R X f ω 𝒞 c κ ρ Z h a ha (H κ ρ hρ Z h a ha) m s hm hs hc⟩
 theorem siegAll (F : Type) [Field F] [NumberField F] [IsCMField F] (hU : UnitaryLift.Unr F) : SiegAll F := sgA F hU
-theorem piLocAll : PiLoc := piLoc fun F _ _ _ => free_and_properly_discontinuous F
 end UnitaryCusps
 end
 section

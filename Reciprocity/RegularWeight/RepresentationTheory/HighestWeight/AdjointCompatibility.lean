@@ -808,12 +808,6 @@ def conjugateRepresentation₂ {H : Type} [Group H] (R : H →* WeilDeligneTheor
     rw [map_mul]
     calc C * (R x * R y) * C' = C * R x * 1 * R y * C' := by simp only [Matrix.mul_one, Matrix.mul_assoc]
       _ = _ := by rw [← h2]; simp only [Matrix.mul_assoc]
-theorem st_sg' (τ : T) (g : GL (Fin n) ℂ) : st (sg τ g) = sg τ (UnitaryTraceComparison.dgI g) := by
-  funext t
-  by_cases h : t = τ
-  · subst h
-    simp [st, singleFactor_same]
-  · simp [st, factorEmbedding_apply_of_ne h, conjTransposeInv_one]
 theorem st_all {R : (T → GL (Fin n) ℂ) →* WeilDeligneTheory.Mat d ℂ} (h : ∀ τ g, R (sg τ (UnitaryTraceComparison.dgI g)) = (R (sg τ g))ᴴ) (x) : R (st x) = (R x)ᴴ := by
   classical
   have key : ∀ S : Finset T, ∀ x : T → GL (Fin n) ℂ, (∀ τ ∉ S, x τ = 1) → R (st x) = (R x)ᴴ := fun S => by
@@ -989,8 +983,6 @@ theorem star_tens (m : ℕ) (g : GL (Fin N) ℂ) : tens m (UnitaryTraceCompariso
 
 end TensorStarCompatibility
 open TensorStarCompatibility
-
-theorem highestWeightUniqueness_holds : HighestWeightUniqueness := fun _ _ _ _ _ _ h h' => UnitaryBaseChange.UClH.iso_of_same_highestWeight h h'
 
 theorem highestWeightTensorSummand_holds : HighestWeightTensorSummand := by
   intro N d m a ξ h ha h0 hm

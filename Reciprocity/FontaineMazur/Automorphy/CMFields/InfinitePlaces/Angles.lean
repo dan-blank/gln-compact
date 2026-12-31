@@ -28,13 +28,6 @@ theorem atEmbedding_complex (φ : TotallyRealAndCMFunctoriality.Fam F) {e : F �
   subst h
   exact dif_neg (not_isReal_iff_isComplex.2 complex)
 
-theorem restrictRealToComplex_symm (φ) : (restrictRealParameterToComplex φ).map (fun a => (-a.1, a.2)) = restrictRealParameterToComplex φ := by
-  rw [restrictRealParameterToComplex, Multiset.map_bind]
-  refine Multiset.bind_congr ?_
-  rintro ⟨c | c, x⟩ -
-  · simp
-  · exact .trans (by simp) (Multiset.pair_comm ..)
-
 theorem resRC_weilInductionComplexReal (φ) : restrictRealParameterToComplex (weilInductionComplexReal φ) = φ + φ.map fun a => (-a.1, a.2) := by
   rw [restrictRealParameterToComplex, weilInductionComplexReal, Multiset.bind_assoc]
   refine (Multiset.bind_congr (g := fun a : ℤ × ℂ => {a, (-a.1, a.2)}) ?_).trans (by simp [Multiset.bind_singleton])
@@ -70,19 +63,5 @@ theorem angles_of_writes {P : Parameter chosen} {φ} (h : Writes P φ) : P.angle
   rw [Parameter.angles, h.real, restrictRealParameterToComplex, Multiset.map_bind, Multiset.bind_map]
   refine Multiset.bind_congr ?_
   rintro ⟨c | c, x⟩ - <;> rfl
-
-theorem atEmbedding_isobaricParameter {S : TotallyRealAndCMFunctoriality.FormalIsobaricSum F} (unitary : TotallyRealAndCMFunctoriality.Unitary S) (e) : atEmbedding (TotallyRealAndCMFunctoriality.isobaricLocalParameters S) e = S.bind fun p => p.1.1.2.parameterAtEmbedding e := by
-  have re (v) : (TotallyRealAndCMFunctoriality.isobaricLocalParameters S).re v = S.bind fun p => p.1.1.2.parR v := Multiset.bind_congr fun p hp => by simp [unitary p hp, TotallyRealAndCMFunctoriality.cuspidalLocalParameters]
-  have co (v) : (TotallyRealAndCMFunctoriality.isobaricLocalParameters S).co v = S.bind fun p => p.1.1.2.parC v := Multiset.bind_congr fun p hp => by simp [unitary p hp, TotallyRealAndCMFunctoriality.cuspidalLocalParameters]
-  unfold atEmbedding AutomorphicRepresentationsGL.Cusp.parameterAtEmbedding
-  split_ifs <;> simp only [re, co, restrictRealParameterToComplex, Multiset.bind_assoc, Multiset.map_bind]
-
-theorem atEmbedding_of_isRes [IsTotallyReal F] {le : F ≤ E} {φ : TotallyRealAndCMFunctoriality.Fam F} {φ'} (h : TotallyRealAndCMFunctoriality.IsRes le φ φ') (e : E →+* ℂ) :
-    atEmbedding φ' e = atEmbedding φ (e.comp (AutomorphicRepresentationsGL.incl le)) := by
-  let v : AutomorphicRepresentationsGL.RP F := ⟨.mk (e.comp (AutomorphicRepresentationsGL.incl le)), IsTotallyReal.isReal _⟩
-  rw [atEmbedding_real φ (v := v) rfl]
-  rcases (InfinitePlace.mk e).isReal_or_isComplex with k | k
-  · rw [atEmbedding_real φ' (v := ⟨_, k⟩) rfl, h.2.1 v _ rfl]
-  · rw [atEmbedding_complex φ' (v := ⟨_, k⟩) rfl, h.2.2 v _ rfl, restrictRealToComplex_symm, ite_self]
 
 end FontaineMazurTheory.Automorphy.CMFields

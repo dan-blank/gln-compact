@@ -108,19 +108,6 @@ theorem csUniqHolds : ChangeOfWeight.T.CsUniq := by
     (PrimeTransferLocalization.map_fixedParameterIdeal_le_comap W 1 t P hJ) (PrimeTransferLocalization.map_fixedParameterIdeal_le_comap W 1 t P' hJ') (PrimeTransferLocalization.kerComap W ξ P hk) (PrimeTransferLocalization.kerComap W ξ P' hk') hkd hkd'
   rw [← PrimeTransferLocalization.mapUnder W P, ← PrimeTransferLocalization.mapUnder W P', heq]
 
-theorem csDimFHolds : ChangeOfWeight.T.CsDimF := by
-  intro l _ E m q k D U ex Q Dn A' Δ Tp _ _ Wt V J Ref x₀ r W hD hDL hok ξ t hξ ht P hP hJ hk
-  have hP0 : (P.comap (algebraMap W.𝓔.R W.𝓔l)).IsPrime := Ideal.comap_isPrime _ P
-  have htan : TanLe (PrimeTransferLocalization.FixedParameterIdeal W 1 (t + 1)) (W.dT + (r - (t + 1))) (ξ.comp W.f') := by
-    rw [hξ.1]; exact hok.tanK 1 (t + 1) ht
-  have hc1 : 3 * W.b + 3 ≤ W.c - W.b := by have := hok.cN.1; omega
-  have hc2 : W.c - W.b ≤ W.N := by have := hok.cN.2.1; omega
-  have hle := hD l E W.ϖ W.b (W.c - W.b) W.N (W.dT + (r - (t + 1))) W.G₀ W.Rt W.𝓔 W.A₀ W.u₀ (PrimeTransferLocalization.FixedParameterIdeal W 1 (t + 1))
-    W.f' W.Λ W.xΛ W.jΛ ξ W.a₀ _ hok.fd hok.unif hc1 hc2 hok.cN.2.2 hok.disc hok.quasiProjective hξ.2 htan hP0
-    (PrimeTransferLocalization.map_fixedParameterIdeal_le_comap W 1 (t + 1) P hJ) (PrimeTransferLocalization.kerComap W ξ P hk)
-  rw [← PrimeTransferLocalization.dimEq W hDL hok.fd P hP] at hle
-  exact PrimeTransferLocalization.withBot_le_of_add_one_le _ _ hle
-
 end ChangeOfWeight
 end
 end
@@ -317,20 +304,6 @@ end ChangeOfWeight
 
 namespace ChangeOfWeight
 namespace SupportOfEulerCharacteristic
-
-theorem botFin (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
-    ringKrullDim (R ⧸ (⊥ : Ideal R)) ≠ ⊤ := by
-  rw [ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)]
-  exact ringKrullDim_ne_top
-
-theorem dimNat (a : ℕ) (d kB : WithBot ℕ∞) (hd : (a : WithBot ℕ∞) ≤ d) (h1 : d + 1 ≤ kB) (hfin : kB ≠ ⊤) :
-    ∃ D₀ : ℕ, d = D₀ ∧ ((D₀ + 1 : ℕ) : WithBot ℕ∞) ≤ kB := by
-  induction d using WithBot.recBotCoe with
-  | bot => exact absurd hd (by simp)
-  | coe d =>
-    induction d using ENat.recTopCoe with
-    | top => exact absurd (top_le_iff.mp (le_trans (le_of_eq (by rw [← WithBot.coe_one, ← WithBot.coe_add, top_add]; rfl)) h1)) hfin
-    | coe n => exact ⟨n, rfl, by exact_mod_cast h1⟩
 
 theorem dimAdd (D₀ fr : ℕ) (e kE : WithBot ℕ∞) (h : ((D₀ + fr + 1 : ℕ) : WithBot ℕ∞) ≤ kE) (he : e + 1 = kE) :
     (D₀ : WithBot ℕ∞) + fr ≤ e := by

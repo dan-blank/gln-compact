@@ -42,8 +42,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 def toQ {E : PadicCoeffField p} (ψ : Γ p → (OE E)ˣ) : Γ p → (Qp p)ˣ := fun g => Units.map (OE E).val.toMonoidHom (ψ g)
 
-theorem ch1_toQ {E : PadicCoeffField p} (ψ : Γ p → (OE E)ˣ) : SemistableCompatibility.ch1 (toQ ψ) = chL ψ := rfl
-
 theorem exists_crystallineCharacter_pow_eq {H : Subgroup (Γ p)} {f : ℕ} (hf : RDx H f)
     {θ : Γ p → (Qp p)ˣ} (hc : Crys H (SemistableCompatibility.ch1 θ)) {x : Qp p} (hx : EichlerShimuraIwahori.HasFrobeniusMatrix H (SemistableCompatibility.ch1 θ) f (Matrix.scalar (Fin 1) x))
     (x0 : x ≠ 0) {w : Γ p → ℤ} (hw : ∀ δ, PhiModuleTheory.T.DBs (SemistableCompatibility.ch1 θ) δ ![w δ]) :

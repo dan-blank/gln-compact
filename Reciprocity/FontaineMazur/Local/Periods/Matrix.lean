@@ -22,12 +22,6 @@ theorem exists_det_submatrix_ne_zero {L : Type} [Field L] (V : Matrix n m L) (h 
   have e := (Pi.basisFun L n).indexEquiv (.mk ind (span.trans (Submodule.eq_top_of_finrank_eq (by simpa using rank))).ge)
   exact ⟨f ∘ e, ((isUnit_iff_isUnit_det _).1 (linearIndependent_cols_iff_isUnit.1 (ind.comp e e.injective))).ne_zero⟩
 
-theorem mul_left_cancel_of_det {R : Type} [CommRing R] [IsDomain R] {A : Matrix n n R} (det : A.det ≠ 0) {X Y : Matrix n m R}
-    (h : A * X = A * Y) : X = Y := by
-  have := congrArg (A.adjugate * ·) h
-  simp only [← Matrix.mul_assoc, adjugate_mul, smul_mul, Matrix.one_mul] at this
-  exact Matrix.ext fun i j => mul_left_cancel₀ det (congrFun₂ this i j)
-
 section
 
 variable {k R : Type} [Field k] [CommRing R] [Algebra k R] (σ : R →ₐ[k] R)

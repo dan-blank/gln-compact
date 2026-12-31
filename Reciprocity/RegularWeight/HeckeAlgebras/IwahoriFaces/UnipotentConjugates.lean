@@ -369,7 +369,6 @@ def shufflePerm₂ (A : Finset (Fin (a + b))) (hA : A.card = a) : Equiv.Perm (Fi
   Equiv.ofBijective (fun x => ⟨shufflePos A x, shufflePos_lt hA x⟩)
     (Finite.injective_iff_bijective.1 fun x y e => shufflePos_inj hA (congrArg Fin.val e))
 
-theorem shufflePerm_val₃ (hA : A.card = a) (x : Fin (a + b)) : (shufflePerm₂ A hA x : ℕ) = shufflePos A x := rfl
 theorem mem_iff_shufflePerm_lt (hA : A.card = a) (x : Fin (a + b)) : x ∈ A ↔ (shufflePerm₂ A hA x : ℕ) < a := shufflePos_mem hA x
 theorem shuf_lt_shuf_of_mem_iff (hA : A.card = a) {x y : Fin (a + b)} (h : x < y) (e : x ∈ A ↔ y ∈ A) :
     shufflePerm₂ A hA x < shufflePerm₂ A hA y := shufflePos_mono h e
@@ -700,9 +699,6 @@ theorem cR_cX_eq_self (i : Fin (cellCount a b)) {y : Fin (a + b)} (hy : y ∉ cA
   have e : Fin.natAdd a (cX a b i y hy) = cS a b i y := Fin.ext (by simp only [Fin.coe_natAdd, cX]; omega)
   simp only [cR]; rw [e, Equiv.symm_apply_apply]
 
-theorem cX_cR_eq_self (i : Fin (cellCount a b)) (j : Fin b) : cX a b i (cR a b i j) (cR_not_mem_cA a b i j) = j :=
-  cell_columns_injective a b i (cR_cX_eq_self a b i (cR_not_mem_cA a b i j))
-
 def cW {R : Type} [CommRing R] (i : Fin (cellCount a b)) : GL (Fin (a + b)) R := pm (cS a b i)
 
 def bot {R : Type} [CommRing R] (g : GL (Fin (a + b)) R) : Matrix (Fin b) (Fin (a + b)) R :=
@@ -723,9 +719,6 @@ theorem bot_par {R : Type} [CommRing R] {h g : GL (Fin (a + b)) R}
   simp only [bot, Units.val_mul, mul_apply, Fin.sum_univ_add, of_apply]
   rw [Finset.sum_eq_zero fun j _ => by rw [par_zero a b hh x j, zero_mul], zero_add]
 
-theorem gl_det {n : ℕ} {R : Type} [Field R] (u : GL (Fin n) R) : u.val.det ≠ 0 := fun e => by
-  have := congrArg det u.mul_inv
-  rw [det_mul, e, zero_mul, det_one] at this; exact zero_ne_one this
 end cells
 
 section good
@@ -1378,8 +1371,6 @@ noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriLeviSubgroup
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
-theorem iwahori_le_integralGL₁₀ (w : Pl F) (n : ℕ) : AutomorphicRepresentationsGL.Iw w n ≤ SymplecticTransfer.IntegralGLSubgroup w (Fin n) :=
-  (Subgroup.closure_le _).2 fun _ hg => hg.1
 theorem mem_iwahori_level_iff {n : ℕ} {S : Finset (Pl F)} {v : Pl F} {g : GLa F n} :
     g ∈ (iwahoriPairLevel p n S v).K ↔ ∀ w, w ∉ S → localComponentGL w g ∈ iwahoriAtConjugatePair v n w := by
   show g ∈ prodGL _ ↔ _

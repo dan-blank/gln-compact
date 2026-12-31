@@ -45,9 +45,6 @@ theorem mapsInto_iff (hZ : Z' ≤ Z) (hY : Y ≤ Y') (le : Z ≤ Y') : MapsInto 
 theorem mapLength_o (h : 0 ≤ δ) (S T : E.Sub) : mapLength S E.o T (-δ +ᵥ E.o) = lengthMod δ S T :=
   mapLength_eq le_rfl le_rfl (Lat.neg_vadd_le h _) S T
 
-theorem mapsInto_o (h : 0 ≤ δ) : MapsInto S E.o T (-δ +ᵥ E.o) ↔ S.red δ ≤ T.red δ :=
-  mapsInto_iff le_rfl le_rfl (Lat.neg_vadd_le h _)
-
 @[simp] theorem mapLength_vadd (δ : Λ) (S : E.Sub) (Y T Z) : mapLength S (δ +ᵥ Y) T (δ +ᵥ Z) = mapLength S Y T Z := by
   simp only [mapLength, ← Lat.vadd_sup, ← Sub.vadd_cut, Lat.relVal_vadd]
 
@@ -77,9 +74,6 @@ theorem mapLength_le_add (S T : E.Sub) (Y Z Y' Z' : E.Lat) :
   linarith [relVal_triangle (S.cut Y A) (S.cut Y' A) (T.cut B Z), relVal_triangle (S.cut Y' A) (T.cut B Z') (T.cut B Z),
     S.relVal_cut_cut_le Y A Y' A, T.relVal_cut_cut_le B Z' B Z, relVal_eq_zero_iff.2 (le_refl A),
     relVal_eq_zero_iff.2 (le_refl B)]
-
-theorem mapLength_le (hδ : 0 ≤ δ) (h : Y ≤ δ +ᵥ Z) (S T : E.Sub) : mapLength S Y T Z ≤ size δ * relVal S T :=
-  (relVal_mono le_rfl (Sub.cut_mono le_rfl le_sup_left le_rfl)).trans (Sub.relVal_cut_le hδ h S T)
 
 @[fun_prop] theorem _root_.Continuous.mapLength {α : Type*} [TopologicalSpace α] {S T : α → E.Sub} {Y Z : α → E.Lat}
     (hS : Continuous S) (hY : Continuous Y) (hT : Continuous T) (hZ : Continuous Z) :
@@ -148,12 +142,6 @@ theorem deg_supermodular (Y : E.Lat) (hS : S.FinDeg) (hT : T.FinDeg) :
     Y.deg S + Y.deg T ≤ Y.deg (S ⊔ T) + Y.deg (S ⊓ T) :=
   ((mapsInto_of_lat_le le_rfl S T).deg_add_deg_le hS hT).trans (add_comm ..).le
 
-theorem deg_add_deg_le (Y Z : E.Lat) (hS : S.FinDeg) (hT : T.FinDeg) :
-    Y.deg S + Z.deg T ≤ (Y ⊔ Z).deg (S ⊔ T) + (Y ⊓ Z).deg (S ⊓ T) := by
-  have := (mapsInto_of_lat_le (le_sup_left : Y ≤ Y ⊔ Z) S T).deg_add_deg_le hS hT
-  simp only [deg] at this ⊢
-  linarith [vol_sub_vol_mono (le_sup_right : Z ≤ Y ⊔ Z) (inf_le_right : S ⊓ T ≤ T), vol_add_vol_le Y Z (S ⊓ T)]
-
 theorem isClosed_le_deg (Y : E.Lat) (a : ℝ) : IsClosed {S : E.Sub | S.FinDeg ∧ a ≤ Y.deg S} := by
   refine IsSeqClosed.isClosed fun u S hu lim => ?_
   have k (b : ℝ) (lt : b < a - Y.vol S) : S.DegGE b :=
@@ -176,31 +164,6 @@ theorem exists_contact_le (S T : E.Sub) (pos : 0 < ε) :
   refine ⟨2 * C - S'.deg - T'.deg, by linarith [h _ hS, h _ hT], fun δ hδ => ?_⟩
   linarith [liouville hS hT hδ, h _ (Sub.FinDeg.sup hS hT), h _ (Sub.FinDeg.inf hS hT),
     le_of_abs_le (abs_contact_sub_le hδ S T S' T'), mul_le_mul_of_nonneg_left (add_lt_add dS dT).le (size_nonneg hδ)]
-
-theorem tendsto_contact_div {l : Filter ι} {d : ι → Λ} (nonneg : ∀ᶠ i in l, 0 ≤ d i)
-    (h : Tendsto (fun i => size (d i)) l atTop) (S T : E.Sub) :
-    Tendsto (fun i => contact (d i) S T / size (d i)) l (𝓝 0) := by
-  refine tendsto_order.2 ⟨fun a lt => nonneg.mono fun i hi =>
-    lt.trans_le (div_nonneg (contact_nonneg hi S T) (size_nonneg hi)), fun ε pos => ?_⟩
-  obtain ⟨C, -, hC⟩ := exists_contact_le S T (half_pos pos)
-  filter_upwards [nonneg, h.eventually_gt_atTop 0, (h.const_mul_atTop (half_pos pos)).eventually_gt_atTop C]
-    with i hi p lt
-  rw [div_lt_iff₀ p]; linarith [hC _ hi]
-
-theorem tendsto_lengthMod_div {l : Filter ι} {d : ι → Λ} (nonneg : ∀ᶠ i in l, 0 ≤ d i)
-    (h : Tendsto (fun i => size (d i)) l atTop) (S T : E.Sub) :
-    Tendsto (fun i => lengthMod (d i) S T / size (d i)) l (𝓝 (relVal S T)) := by
-  have := (tendsto_contact_div nonneg h S T).const_sub (relVal S T)
-  rw [sub_zero] at this
-  refine this.congr' ((h.eventually_gt_atTop 0).mono fun i p => ?_)
-  simp only [lengthMod_eq]; field_simp
-
-theorem le_of_forall_red_le (h : ∀ δ : Λ, 0 ≤ δ → S.red δ ≤ T.red δ) : S ≤ T := by
-  choose d nonneg eq using fun n : ℕ => exists_size_eq Λ n.cast_nonneg
-  have := tendsto_lengthMod_div (l := atTop) (.of_forall nonneg)
-    (by simpa only [eq] using tendsto_natCast_atTop_atTop) S T
-  simp only [lengthMod_eq_zero_iff.2 (h _ (nonneg _)), zero_div, tendsto_const_nhds_iff] at this
-  exact relVal_eq_zero_iff.1 this.symm
 
 variable [E.IsNeutral]
 
@@ -227,18 +190,5 @@ theorem relVal_red_finsetSup_le {V : ι → E.Sub} {h : ι → ℝ} (hδ : 0 ≤
     rw [Finset.sup_cons, Finset.sum_cons]
     refine ⟨f'.sup f, ?_⟩
     linarith [liouville f' f hδ, IsNeutral.deg_nonpos (f'.inf f), relVal_red_sup_le hδ (V i) (s.sup V) Y]
-
-theorem relVal_red_finsetInf_le {V : ι → E.Sub} {h : ι → ℝ} (hδ : 0 ≤ δ) (hV : ∀ i ∈ s, (V i).DegGE (-h i))
-    (hY : Y ≤ E.o) : relVal Y ((s.inf V).red δ) ≤ ∑ i ∈ s, (relVal Y ((V i).red δ) + h i) := by
-  suffices k : (s.inf V).DegGE (relVal Y ((s.inf V).red δ) - ∑ i ∈ s, (relVal Y ((V i).red δ) + h i)) by
-    linarith [k.2, IsNeutral.deg_nonpos k.1]
-  induction s using Finset.cons_induction with
-  | empty => exact ⟨.top, by simpa [relVal_nonpos_iff, Sub.red_top hδ]⟩
-  | cons i s hi ih =>
-    obtain ⟨f, le⟩ := ih fun j hj => hV j (by simp [hj])
-    obtain ⟨f', le'⟩ := hV i (by simp)
-    rw [Finset.inf_cons, Finset.sum_cons]
-    refine ⟨f'.inf f, ?_⟩
-    linarith [liouville f' f hδ, IsNeutral.deg_nonpos (f'.sup f), relVal_red_inf_le hδ Y (V i) (s.inf V)]
 
 end FontaineMazurTheory

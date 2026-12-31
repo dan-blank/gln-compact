@@ -171,12 +171,6 @@ theorem eq_of_expSum {g g' : Multiset ℂ} (h : ∀ u > 0, expSum g u = expSum g
   obtain ⟨u, e⟩ := (isBigO_zero_right_iff.1 (isBigO_count (g := g) (g' := g') (c := 0) (fun u pos => by simp [h u pos]) μ)).exists
   simpa [sub_eq_zero] using e
 
-theorem re_nonneg_of_expSum {g : Multiset ℂ} {c : ℝ} (h : ∀ u > 0, ‖expSum g u‖ ≤ c) {μ : ℂ} (m : μ ∈ g) : 0 ≤ μ.re := by
-  have := (isBigO_const_mul_left_iff (by simpa using m)).1 (isBigO_count (g := g) (g' := 0) (c := c) (by simpa [expSum] using h) μ)
-  by_contra! lt
-  refine not_isBoundedUnder_of_tendsto_atTop ?_ this.isBoundedUnder_le
-  simpa [Function.comp_def, norm_exp] using Real.tendsto_exp_atTop.comp (tendsto_id.const_mul_atTop (neg_pos.2 lt))
-
 def curvePower : ℕ → Rep
   | 0 => {(.character false, 0)}
   | k + 1 => tensorOf (curvePower k) {(.induced 1, 0)}

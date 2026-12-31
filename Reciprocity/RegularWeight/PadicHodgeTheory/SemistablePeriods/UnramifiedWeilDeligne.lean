@@ -164,12 +164,6 @@ theorem blockSum_mul₅ (X X' : Matrix (Fin n) (Fin n) T) (Y Y' : Matrix (Fin n'
 theorem blockSum_one₅ : reindexedBlockSum (1 : Matrix (Fin n) (Fin n) T) (1 : Matrix (Fin n') (Fin n') T) = 1 := by
   simp [reindexedBlockSum]
 
-theorem bsum_add_bsum (X X' : Matrix (Fin n) (Fin n) T) (Y Y' : Matrix (Fin n') (Fin n') T) :
-    reindexedBlockSum X Y + reindexedBlockSum X' Y' = reindexedBlockSum (X + X') (Y + Y') := by
-  ext i j
-  simp only [reindexedBlockSum, Matrix.add_apply, reindex_apply, submatrix_apply]
-  rcases finSumFinEquiv.symm i with a | a <;> rcases finSumFinEquiv.symm j with b | b <;> simp
-
 theorem inv_map_fld {K : Type} [Field K] (f : K →+* T) (M : Matrix (Fin n) (Fin n) K) :
     (M.map f)⁻¹ = M⁻¹.map f := by
   by_cases h : IsUnit M.det
@@ -818,8 +812,6 @@ namespace SemistableCompatibility
 namespace ValuationEstimateZero
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-
-theorem val_inc {E E' : PadicCoeffField p} (h : E ≤ E') (c : OE E) : ((inc h c : OE E') : Qp p) = (c : Qp p) := rfl
 
 set_option maxHeartbeats 2000000 in
 theorem est (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] {V W : Type} [Fintype W] (Y : V → W → AmaxWithCoefficients p (OE E))

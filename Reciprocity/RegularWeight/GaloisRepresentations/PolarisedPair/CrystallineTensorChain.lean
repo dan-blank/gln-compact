@@ -848,8 +848,6 @@ namespace DeRhamReciprocity
 namespace LatticeRescalingAssembly
 open FlagRescalingStatements
 
-theorem latticeRescalingAlongFlag_holds (hU : UniformBoundBelowOne) : LatticeRescalingAlongFlag := LatticeRescalingReduction.latticeRescalingAlongFlag_of hU
-
 theorem nFe_of_stableSelfDualFlag_sdL_unifB (hF : ExistsStableSelfDualFlag) (hS : SdL) (hU : UniformBoundBelowOne) : NFe :=
   IntegralPairingConjugation.exists_normalForm_lattice_of_flag hF (LatticeRescalingReduction.latticeRescalingAlongFlag_of hU) hS
 
@@ -926,9 +924,6 @@ namespace DeRhamReciprocity
 namespace BlockTriangularFiltration
 open FlagRescalingStatements
 namespace LevelFiltration
-
-theorem mem_levelSubspace {k : Type} [Field k] {n : ℕ} (l : Fin n → ℤ) (P : ℤ → Prop) (v : Fin n → k) :
-    v ∈ LevelSpan₂ l P ↔ ∀ i, ¬ P (l i) → v i = 0 := Iff.rfl
 
 theorem Lv_le_Lv_of_imp {k : Type} [Field k] {n : ℕ} (l : Fin n → ℤ) {P R : ℤ → Prop} (h : ∀ a, P a → R a) :
     (LevelSpan₂ l P : Submodule k (Fin n → k)) ≤ LevelSpan₂ l R := by

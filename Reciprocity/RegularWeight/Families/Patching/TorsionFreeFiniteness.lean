@@ -299,8 +299,6 @@ end LocalLengthVanishing
 
 theorem oneGoodHolds (_h : T.LongExactEulerVanishing) : T.OneGood := LocalLengthVanishing.oneGood0
 
-theorem endNHolds (_h1 : T.LongExactEulerVanishing) (_h2 : T.LongExactTwoOutOfThree) : T.EndN := LocalLengthVanishing.endN0
-
 end ChangeOfWeight
 end
 end

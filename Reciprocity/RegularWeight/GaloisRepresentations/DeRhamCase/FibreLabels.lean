@@ -66,8 +66,6 @@ end gen
 
 variable {p : ℕ} [Fact p.Prime] (d : LabellingData p)
 
-theorem cosetReps_eq_prod : sg d = SemistableCompatibility.productCosetRepresentatives d.σa d.σb := rfl
-
 theorem base_fib (r0 : Qb →+* Ql p) (i : Fin d.c) :
     Finset.univ.val.map (fun y => base d r0 (i, y)) = tgt d := by
   unfold base
@@ -741,8 +739,6 @@ noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 theorem FieldEnlargementLabel.fieldEnlargementLabel_holds : FieldEnlargementLabel.EmbeddingLabelsGiveWeights := FieldEnlargementLabel.embeddingLabelsGiveWeights_of LabelLocalitySeparation.labelWeightLocality_holds LabelLocalitySeparation.labelSeparation_holds
-
-theorem DeRhamFieldsAndCharacters.existsFieldsAndWeights_of_manyEmbeddings (hE : FieldEnlargementLabel.ExistsFieldsWithManyEmbeddings) : DeRhamFieldsAndCharacters.ExistsFieldsAndWeights₂ := DeRhamFieldsAndCharacters.existsFieldsAndWeights_of_labels hE FieldEnlargementLabel.fieldEnlargementLabel_holds
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 

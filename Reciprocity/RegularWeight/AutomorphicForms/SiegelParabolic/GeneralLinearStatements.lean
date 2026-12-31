@@ -198,14 +198,10 @@ def LevExN : Prop := ∀ [Rank] (L : Fld) [NumberField L] [IsCMField L] (l : ℕ
     (∀ g, g ∈ unitaryProductLevel₂ Jt ↔ g ∈ levelFullAtPrime l Jt ∧ 𝒢.jU g ∈ Lc.SemilocalIwahoriSubgroup (2 * Rank.r)) ∧
     ∀ v, (Jt (pv v) = AutomorphicRepresentationsGL.Iw (pv v) (2 * Rank.r) ∧ Jt (cP (pv v)) = SymplecticTransfer.IntegralGLSubgroup _ (Fin (2 * Rank.r))) ∧
       ArithmeticGroupCohomology.IsTorsionFreeLevel (rationalToAdelicUnitary₂ L) (unitaryProductLevel₂ (Function.update Jt (pv v) (SymplecticTransfer.IntegralGLSubgroup _ (Fin (2 * Rank.r)))))
-def FibreTowerFiniteOfParts : Prop := Lev → FinitenessAndCompactness → MonomialModuleCompactness → MonomialModuleProperties → BrF → TwOf → TwLaw → FibreTowerFinite
-def ZInBigOf : Prop := PackageOfSlowGrowth → CEx → PackageExists → AuxiliaryLevelDataExists → LevelChange → KerMap → GeneralLinearCohomologyBounds → FibreTowerFinite → ExtPt → PtOf → BaseCh → GlobEx → ModEx → MonomialModuleProperties → LocalIwahoriFactorisation → PtsId →
-  MkP → LimitIndependentOfConstant → ZInBig
 def ExistsFrameOfParts : Prop := PackageOfSlowGrowth → CEx → PackageExists → InvariantFamilyChange → OccurrenceOfSwap → KoszulNakayama → AuxiliaryLevelDataExists → LevExN → GlobEx → RhoEx → RhoFam → FamilyAtQExists → LevelChange → KerMap → Twist →
   ModTw → LimitIndependentOfConstant → ConjugatePlacesExtension → PackagesWithSameRelations → OccurrenceForPoints → OccurrenceTransferCorrespondence → SemilinearNatMapKilling → ExtPt → FibreTowerFinite → GeneralLinearCohomologyBounds → ModEx → MonomialModuleProperties → LocalIwahoriFactorisation → PtsId → MkP → ExistsFrame
 def UpperBoundOfSiegelInputs : Prop := GeneralLinearCohomologyBounds → KernelCharacterBounds → NuEx → UnitaryCohomologyBounds → SiegelZigzag → GlobEx → LocalIwahoriFactorisation → UpB
 def CenExOf : Prop := CentralElementsAction → PrincipalSplitPrimeExists → RayClassFieldExists → GlobEx → CenEx
-def ResFldOf : Prop := GeneralLinearCohomologyBounds → FibreTowerFinite → ExtPt → LocalIwahoriFactorisation → TwDep → ResFld
 end T
 end Classicality
 end
@@ -267,21 +263,6 @@ namespace Classicality
 namespace ScalarPointStatements
 open UnitPolynomialStatements
 def IntegersIsDVR : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l), FiniteDimensional ℚ_[l] E → IsDiscreteValuationRing (OE E)
-def ScalPt : Prop := ∀ (l q : ℕ) [Fact l.Prime], T.ForallGLmLevelData l q fun {_} E L _ _ U _ Λ 𝒬 X J S ix =>
-  ∀ (E0 E' : Cf l) (hle : E ≤ E') [IsDiscreteValuationRing (OE E')], FiniteDimensional ℚ_[l] E' → E0 ≤ E' → (∀ b, X.ζ b ∈ OE E0) →
-  ∃ (X' : GLmLevelInput l E' L Λ 𝒬) (eV : _) (eE : _), X'.Ok J ∧ (∀ b, X'.ζ b ∈ OE E') ∧ IsLevelInputExtension X X' ix ix eV eE
-theorem zScal_of (hD : IntegersIsDVR) (hP : ScalPt) : ExtendScalarsOfLevelInput := by
-  intro l q _
-  obtain ⟨n₀, h⟩ := hP l q
-  refine ⟨n₀, ?_⟩
-  intro _ E L _ _ U _ Λ 𝒬 X J S ix hsl hr hok hgl hgood hS1 hS2 hS3 E0 E₁ hE0 hE₁ hint
-  have := hE0
-  have := hE₁
-  have := hok.fd
-  have hd := hD l (E₁ ⊔ E0 ⊔ E) inferInstance
-  obtain ⟨X', eV, eE, h1, h2, h3⟩ := h E L U Λ 𝒬 X J S ix hsl hr hok hgl hgood hS1 hS2 hS3 E0 (E₁ ⊔ E0 ⊔ E) le_sup_right
-    inferInstance (le_trans le_sup_right le_sup_left) hint
-  exact ⟨_, hd, X', eV, eE, le_trans le_sup_left le_sup_left, le_trans le_sup_right le_sup_left, h1, h2, h3⟩
 end ScalarPointStatements
 end Classicality
 end

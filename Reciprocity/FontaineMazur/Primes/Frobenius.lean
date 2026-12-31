@@ -96,10 +96,6 @@ theorem law_conj (τ : Gal(F/ℚ)) : law F p (τ * g * τ⁻¹) = law F p g := b
       (mul_left_cancel₀ (mod_cast finrank_pos.ne') this)
   · simp [law_of_not_prime hp]
 
-variable (F p g g') in
-theorem law_mul_comm : law F p (g * g') = law F p (g' * g) := by
-  simpa [mul_assoc] using law_conj F p (g' * g) g
-
 theorem eq_of_actsAsPow {n : ℕ} (good : 𝔭.residueChar ∉ ramified F) (h : ActsAsPow g n 𝔭)
     (h' : ActsAsPow g' n 𝔭) : g = g' :=
   AlgEquiv.ext fun x =>
@@ -324,25 +320,6 @@ theorem logRootDiscr_eq_sum : logRootDiscr F =
     by_contra ne
     exact not_dvd_discr (F := F) 𝔭.residueChar_prime (by simpa using h)
       ((dvd_discr_iff_exists_ramificationIdx_ne_one F 𝔭.residueChar_prime).2 ⟨𝔭, rfl, ne⟩)
-
-variable (F) in
-theorem sum_log_ramified_le : ∑ p ∈ ramified F, log p ≤ 2 * logRootDiscr F := by
-  rw [logRootDiscr_eq_sum, Finset.mul_sum]
-  refine Finset.sum_le_sum fun p hp => ?_
-  obtain ⟨prime, dvd⟩ := mem_ramified.1 hp
-  obtain ⟨𝔮, rfl, ne⟩ := (dvd_discr_iff_exists_ramificationIdx_ne_one F prime).1 dvd
-  rw [← sum_ramificationIdx_mul F prime, Finset.mul_sum]
-  refine Finset.sum_le_sum fun 𝔭 h => ?_
-  have same : 𝔭.residueChar = 𝔮.residueChar := by simpa using h
-  have : 𝔭.asIdeal.LiesOver (.span {(𝔮.residueChar : ℤ)}) := same ▸ inferInstance
-  have eq := Ideal.ramificationIdx_eq_of_isGaloisGroup (.span {(𝔮.residueChar : ℤ)})
-    𝔭.asIdeal 𝔮.asIdeal Gal(F/ℚ)
-  have le := 𝔭.ramificationIdx_le_differentExponent_add_one (K := ℚ)
-  rw [𝔭.ramificationIdx_ringOfIntegers_rat] at le
-  rw [← mul_assoc]
-  refine mul_le_mul_of_nonneg_right ?_ 𝔭.normalizedLogNorm_pos.le
-  norm_cast
-  omega
 
 omit [IsGalois ℚ F] in
 variable (F) in

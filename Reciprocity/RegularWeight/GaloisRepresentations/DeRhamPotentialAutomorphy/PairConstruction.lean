@@ -114,17 +114,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.N
-namespace PairWithSeedAssembly
-
-theorem all_of (hL : SemistableCompatibility.T.SemistableLocalLaws) (hX : SemistableCompatibility.T.SphericalCrystallinePure) : PairWithSeed₂ ∧ PotCrystallineAutomorphyImplication ∧ RankTwoBlockInclusionAndAscent := ⟨exists_pair_with_initial_datum hL hX, potCrystallineAutomorphyImplication_holds, polarisedBlocks_holds⟩
-
-end PairWithSeedAssembly
-end DeRhamReciprocity.N
-
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp)

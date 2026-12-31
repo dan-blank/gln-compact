@@ -87,56 +87,12 @@ theorem exists_keepsRegisters : ∃ _ : Registers G', L.KeepsRegisters := by
 
 variable [Registers G'] [keeps : L.KeepsRegisters]
 
-theorem filtLim_info {Z : SampleSpace → α} (hZ : IsLocal Z) :
-    L.FiltLim (fun i => info (RealFiltration (H i).Sub) Z) (info _ Z) := by
-  let K := {x' | ∃ x, L.FiltLim x x' ∧ ∀ i, entropy Z ≤ ⟪info (RealFiltration (H i).Sub) Z, x i⟫}
-  have mem : info _ Z ∈ closure K := by
-    refine condProj_mem (fun x hx y hy a b one => ?_) isClosed_closure (fun g hg x hx => ?_)
-      (subset_closure ⟨_, keeps.point _, fun i => ?_⟩)
-    · refine map_mem_closure₂ (f := fun x y => a • x ∔ b • y)
-        ((continuous_fst.const_smul a).coneAdd (continuous_snd.const_smul b)) hx hy
-        fun _ ⟨x, hx, le⟩ _ ⟨y, hy, le'⟩ => ⟨_, (hx.smul a).coneAdd (hy.smul b), fun i => ?_⟩
-      grw [← inner_add_inner_le, EuclideanCone.inner_smul_right, EuclideanCone.inner_smul_right, ← le, ← le',
-        ← add_mul, ← NNReal.coe_add, one, NNReal.coe_one, one_mul]
-    · refine map_mem_closure (isometry_smul _ g).continuous hx fun _ ⟨x, hx, le⟩ => ⟨_, L.filtLim_perm hx g, fun i => ?_⟩
-      rw [← dependsOnVar_info hZ g hg, inner_group_smul]
-      exact le i
-    · rw [← norm_info_sq (X := RealFiltration (H i).Sub) hZ, inner_comm]
-      exact (inner_condProj_self ..).ge
-  refine .of_approx fun ε pos => ?_
-  obtain ⟨x', ⟨near, norm⟩, x, hx, le⟩ := mem_closure_iff.1 mem
-    ({x | dist (info _ Z) x < ε} ∩ {x | dist x 0 ^ 2 < entropy Z + ε ^ 2})
-    ((isOpen_lt (by fun_prop) (by fun_prop)).inter (isOpen_lt (by fun_prop) (by fun_prop)))
-    ⟨by simpa using pos, (norm_info_sq hZ).trans_lt (lt_add_of_pos_right _ (by positivity))⟩
-  refine ⟨x, x', hx, le_of_lt near, ((hx.tendsto_norm.pow 2).eventually_lt_const norm).mono fun i h => ?_⟩
-  refine le_of_sq_le_sq ?_ pos.le
-  rw [dist_sq_eq, norm_info_sq hZ]
-  linarith [le i]
-
 abbrev PointLim (x : ∀ i, Point (H i) Ω) (x' : Point G' Ω) : Prop := L.FiltLim (fun i => (x i).filt) x'.filt
-
-theorem exists_pointLim {x : ∀ i, Point (H i) Ω} (h : L.HasFiltLim fun i => (x i).filt) : ∃ x', L.PointLim x x' := by
-  obtain ⟨x', h⟩ := h
-  refine ⟨.mk x' ⟨Ground.onSites_of_eventually fun f => ?_, fun g hg => ?_, h.mean_eq (by simp), ?_⟩, h⟩
-  · refine (Placement.eventually_smul_std Ω f 0).mono fun k hk =>
-      (L.filtLim_perm h k).eq ((L.rename f).filt h) (.of_forall fun i => ?_)
-    rw [Point.rename_filt, ← hk, ← Point.smul_read, Point.read_std]
-  · exact (L.filtLim_perm h g).eq h (.of_forall fun i => (x i).isPoint.fixed g hg)
-  · exact tendsto_nhds_unique ((h.tendsto_inner (keeps.point _)).add (h.tendsto_inner (keeps.point _)))
-      (tendsto_nhds_of_eventually_eq (.of_forall fun i => (x i).isPoint.splits))
-
-theorem pointLim_block (a : ℝ) : L.PointLim (fun i => .block (H i) Ω a) (.block G' Ω a) := keeps.point _
-
-theorem pointLim_info (Z : Ω → α) : L.PointLim (fun i => .info (H i) Z) (.info G' Z) :=
-  L.filtLim_info ((Placement.std Ω 0).uniform.isLocal.comp Z)
 
 variable {L} {x : ∀ i, Point (H i) A} {x' : Point G' A} {y : ∀ i, Point (H i) B} {y' : Point G' B}
 
 theorem PointLim.read (h : L.PointLim x x') (P : Placement A) : L.FiltLim (fun i => (x i).read P) (x'.read P) :=
   L.filtLim_perm h _
-
-theorem PointLim.relabel (h : L.PointLim x x') (e : A ≃ B) : L.PointLim (fun i => (x i).relabel e) (x'.relabel e) :=
-  h.read _
 
 theorem PointLim.sum (h : L.PointLim x x') (k : L.PointLim y y') : L.PointLim (fun i => (x i).sum (y i)) (x'.sum y') :=
   (h.read _).coneAdd (k.read _)

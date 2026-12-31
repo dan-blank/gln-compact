@@ -94,8 +94,6 @@ def trC : ArithmeticGroupCohomology.Fn a N →ₗ[T] ArithmeticGroupCohomology.F
     have : (fun y => f.val (y * c)) = fun y => f.val (c * y) := funext fun y => by rw [hc]
     rw [this, ArithmeticGroupCohomology.transl_left, hc]
 
-theorem rightTranslation_val (f : ArithmeticGroupCohomology.Fn a N) (x : 𝒢) : (trC a c hc f).val x = f.val (x * c) := rfl
-
 def trHom (ρ : Representation S Γ N) (ι : Γ →* 𝒢) : coefficientModule a ρ ι ⟶ coefficientModule a ρ ι :=
   Rep.ofHom ⟨trC a c hc, fun γ => LinearMap.ext fun F => ArithmeticGroupCohomology.Fn.ext fun g => congrArg (fun x => ρ γ (F.val x)) (mul_assoc _ _ _).symm⟩
 

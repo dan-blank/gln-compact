@@ -69,10 +69,6 @@ theorem mem_diff_of_mem (h : u ∈ S.set) : u ∈ S.diff := by simpa using S.sub
 
 theorem zero_mem_diff : 0 ∈ S.diff := S.mem_diff_of_mem S.zero_mem
 
-theorem neg_mem_diff (h : u ∈ S.diff) : -u ∈ S.diff := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := h
-  simpa using S.sub_mem_diff hb ha
-
 theorem top_add_add_sub_mem {K} (u u') (h : z ∈ K) :
     S.top (u + u' + z) - S.top u - S.top u' ∈ S.carries K := by
   refine ⟨sub_mem (sub_mem (S.top_mem _) (S.top_mem _)) (S.top_mem _), ?_⟩

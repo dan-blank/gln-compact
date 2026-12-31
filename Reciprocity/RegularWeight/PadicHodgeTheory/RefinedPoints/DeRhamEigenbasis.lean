@@ -529,29 +529,6 @@ theorem bdRPlusEigenbasis_wedge_twist (hC : CompoundMatrixLaws) (i : ℕ) (ρ : 
 end
 end WedgeTwistInvariantVector
 
-theorem wCris_of (p : ℕ) [Fact p.Prime] (h1 : PerTr p) (h2 : FrobeniusPowerDescent p) (h3 : InvariantGivesPeriod p) (h4 : CompoundMatrixLaws) : RefinedCrystallinePoint p := by
-  intro E _ H m g f ρ η A₀ wt ew k hB hρ hc hRD hF hT hη hwt hew hle hk i hi1 him
-  obtain ⟨v, hv0, hvH, hvφ⟩ := WedgeTwistInvariantVector.exists_frobenius_fixed_invariant_vector i ρ (η i) A₀ hT him hF (hη i).2
-  have hRp := WedgeTwistCrystalline.isContinuousRep_wedgeTwist_of_crystalline i ρ (η i) hρ (hη i).1
-  obtain ⟨N, y, hy0, hyI, hyφ⟩ := h1 E H (WedgeTwistCrystalline.nSub m i) f (WedgeTwistCrystalline.wedgeTwistRep i ρ (η i)) hB
-    (WedgeTwistCrystalline.isContinuousRep_reindex (WedgeTwistCrystalline.eqSub m i) hRp)
-    (WedgeTwistCrystalline.crystalline_wedgeTwistRep i ρ (η i) _ hρ hc (hη i).1 A₀ hF (hη i).2) hRD ⟨v, hv0, hvH, hvφ⟩
-  have hyI' := WedgeTwistInvariantVector.isTwistedInvariant_of_reindex (V := twistedExteriorPower₂ i (fun h => (ρ h).val) (η i)) (WedgeTwistCrystalline.eqSub m i) hyI
-  have hy0' : y ∘ WedgeTwistCrystalline.eqSub m i ≠ 0 := fun h =>
-    hy0 (funext fun l => by simpa using congrFun h ((WedgeTwistCrystalline.eqSub m i).symm l))
-  obtain ⟨x, hx0, hxI, hxφ⟩ := h2 E (Sub m i) H _ f N (y ∘ WedgeTwistCrystalline.eqSub m i) hB hRp hRD hy0' hyI'
-    (fun s => hyφ (WedgeTwistCrystalline.eqSub m i s))
-  obtain ⟨hx0', hxI', hxφ'⟩ := WedgeTwistInvariantVector.raiseN g hx0 hxI hxφ
-  refine h3 E (Sub m i) H _ g (N + g) (k i) (fun δ s => ∑ l ∈ s.1, wt δ l - ew i δ) _ hB hRp
-    (fun δ => WedgeTwistInvariantVector.bdRPlusEigenbasis_wedge_twist h4 i ρ (η i) δ (wt δ) (ew i δ) (hwt δ).2 (hew i δ)) (fun δ s => ?_)
-    (fun δ σ s hσ => ?_) (by omega) hx0' hxI' hxφ'
-  · have a1 := WedgeTwistInvariantVector.initialSum_le_sum_of_card_eq (wt δ) (hwt δ).1 i s.1 s.2
-    have a2 := hle i δ hi1 him
-    omega
-  · have a1 := WedgeTwistInvariantVector.initialSum_le_sum_of_card_eq (wt δ) (hwt δ).1 i s.1 s.2
-    have a2 := hk i δ σ hi1 him hσ
-    omega
-
 end PeriodModule
 end
 section
@@ -611,12 +588,6 @@ theorem frobeniusMatrix_change_basis {H : Subgroup (Γ p)} {f n : ℕ} {ρ : LRe
 end
 end FrobeniusDiagonalization
 
-theorem wCrisK_of (p : ℕ) [Fact p.Prime] (h : RefinedCrystallinePoint p) : WCrisK p := by
-  intro E _ H m g f ρ η A₀ a wt ew k hB hρ hc hRD hF hcp ha hη hwt hew hle hk
-  obtain ⟨X, hX⟩ := FrobeniusDiagonalization.diagonalisable_of_distinct_roots A₀ a hcp ha
-  refine h E H m g f ρ η (Matrix.diagonal a) wt ew k hB hρ hc hRD (FrobeniusDiagonalization.frobeniusMatrix_change_basis X hX hF)
-    (Matrix.blockTriangular_diagonal a) (fun i => ?_) hwt hew hle hk
-  simpa only [Matrix.diagonal_apply_eq] using hη i
 end PeriodModule
 end
 section
@@ -673,8 +644,6 @@ abbrev inCris : EichlerShimuraIwahori.BQ p →ₐ[Qp p] Qp p ⊗[ℤ_[p]] Bst p 
 abbrev bstToBcris : Qp p ⊗[ℤ_[p]] Bst p →ₐ[Qp p] EichlerShimuraIwahori.BQ p := coeffTensorMap (Qp p) evZero
 
 theorem cC_eq (b : Bcris p) : cIncl b = C b := rfl
-
-theorem evZero_cIncl (b : Bcris p) : evZero (cIncl b) = b := by simp [cC_eq]
 
 theorem bstToBcris_inCris (x : EichlerShimuraIwahori.BQ p) : bstToBcris (inCris x) = x := by
   induction x using TensorProduct.induction_on with

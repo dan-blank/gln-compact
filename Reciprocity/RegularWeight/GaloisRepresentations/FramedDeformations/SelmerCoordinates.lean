@@ -1233,10 +1233,6 @@ theorem hasRepNearIntegers_mul {s t : Trc E' (K + 1)} (hs : Gd E s) (ht : Gd E t
       · nlinarith [norm_nonneg ((o : Ql l) - o₀), norm_nonneg (o' : Ql l)]
       · nlinarith [norm_nonneg ((o' : Ql l) - o₀'), norm_nonneg (o₀ : Ql l)]
 
-theorem hasRepNearIntegers_algebraMap (a : OE E) (ha : (a : Ql l) ∈ OE E') :
-    Gd E (Ideal.Quotient.mk (Ideal.span {(l : OE E') ^ (K + 1)}) (⟨a, ha⟩ : OE E')) :=
-  ⟨_, rfl, a, by simp⟩
-
 theorem hasRepNearIntegers_zero : Gd E (0 : Trc E' (K + 1)) := ⟨0, map_zero _, 0, by simp⟩
 theorem hasRepNearIntegers_one : Gd E (1 : Trc E' (K + 1)) := ⟨1, map_one _, 1, by simp⟩
 
@@ -1264,12 +1260,6 @@ theorem th_zero (H : IntegralPointHypotheses B j E') : th j K (0 : Trc E' (K + 1
   rw [th_eq H (o := 0) (b := 0) (map_zero _) (by simp), map_zero]
 theorem th_one (H : IntegralPointHypotheses B j E') : th j K (1 : Trc E' (K + 1)) = 1 := by
   rw [th_eq H (o := 1) (b := 1) (map_one _) (by simp), map_one]
-
-theorem th_alg (H : IntegralPointHypotheses B j E') (a : OE E) (ha : (a : Ql l) ∈ OE E') :
-    th j K (Ideal.Quotient.mk (Ideal.span {(l : OE E') ^ (K + 1)}) (⟨a, ha⟩ : OE E')) =
-      algebraMap (OE E) (B.R ⧸ maximalIdeal B.R ^ K) a := by
-  rw [th_eq H (o := ⟨a, ha⟩) (b := algebraMap (OE E) B.R a) rfl (by rw [AlgHom.commutes]; rfl)]
-  rfl
 
 theorem th_alg' (H : IntegralPointHypotheses B j E') (a : OE E) (o : OE E') (h : (o : Ql l) = a) :
     th j K (Ideal.Quotient.mk (Ideal.span {(l : OE E') ^ (K + 1)}) o) =
@@ -1308,11 +1298,6 @@ theorem condition_neg {t : Trc E' (K + 1)} (ht : Gd E t) : Gd E (-t) := by
   push_cast
   rw [show -(o : Ql l) - -(o₀ : Ql l) = -((o : Ql l) - o₀) by ring, norm_neg]
   exact h
-
-theorem th_neg (H : IntegralPointHypotheses B j E') {t : Trc E' (K + 1)} (ht : Gd E t) : th j K (-t) = -th j K t := by
-  have e := th_add H ht (condition_neg ht)
-  rw [add_neg_cancel, th_zero H] at e
-  exact (neg_eq_of_add_eq_zero_right e.symm).symm
 
 def GdM (E : Cf l) {ι : Type} (M : Matrix ι ι (Trc E' (K + 1))) : Prop := ∀ a b, Gd E (M a b)
 

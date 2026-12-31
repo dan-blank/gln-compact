@@ -370,23 +370,11 @@ namespace FrameDeterminantsIsogenyFactors
 
 variable {c : UnitaryAlgebraSetting} {T : UnitarySimilitudeShimura.Tower c.C c.I}
 
-theorem lift_rel (L : ShimuraTowerIdentification₂ c T) (q : InfiniteLevelPoint₂ c.D (sQ c.k)) (δ : UnitarySimilitudeShimura.UnitarySimilitudeGroupType c.B c.C) :
-    ∃ q' : InfiniteLevelPoint₂ c.D (sQ c.k), L.cls q' = T.act (L.cls q) δ ∧ Rel (c.b.eG.symm δ) q q' := by
-  obtain ⟨q', h⟩ := L.surj (T.act (L.cls q) δ)
-  exact ⟨q', h, (L.rel q q' _).1 (by rw [h, MulEquiv.apply_symm_apply])⟩
-
 theorem rel_inv (L : ShimuraTowerIdentification₂ c T) {q q' : InfiniteLevelPoint₂ c.D (sQ c.k)} {δ : c.D.G} (h : Rel δ q q') : Rel δ⁻¹ q' q := by
   have h1 := (L.rel q q' δ).2 h
   refine (L.rel q' q δ⁻¹).1 ?_
   rw [h1, ← T.act_mul, map_inv, mul_inv_cancel, T.act_one]
 
-theorem rel_mul (L : ShimuraTowerIdentification₂ c T) {q q' q'' : InfiniteLevelPoint₂ c.D (sQ c.k)} {δ δ' : c.D.G} (h : Rel δ q q') (h' : Rel δ' q' q'') :
-    Rel (δ * δ') q q'' := by
-  refine (L.rel q q'' _).1 ?_
-  rw [(L.rel q' q'' δ').2 h', (L.rel q q' δ).2 h, ← T.act_mul, map_mul]
-
-theorem rel_cls (L : ShimuraTowerIdentification₂ c T) {q q' : InfiniteLevelPoint₂ c.D (sQ c.k)} {δ : c.D.G} (h : Rel δ q q') :
-    L.cls q' = T.act (L.cls q) (c.b.eG δ) := (L.rel q q' δ).2 h
 end FrameDeterminantsIsogenyFactors
 end IwahoriModel.IwahoriLevelModel₂
 end

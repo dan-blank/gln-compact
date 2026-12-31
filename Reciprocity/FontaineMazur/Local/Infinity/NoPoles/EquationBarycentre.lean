@@ -52,10 +52,6 @@ theorem upper_fst (κ : W → Y → α) : (upper G h s fun w (z : Y × Z) => κ 
   rw [upper, upper, ← bary_zero h, sum_bary]
   exact congrArg _ (funext fun w => by rw [G.points.info_comp_fst (κ w), G.points.smul_sum, EuclideanCone.smul_zero])
 
-theorem upper_snd (κ : W → Y → α) : (upper G h s fun w (z : Z × Y) => κ w z.2) = G.points.sum 0 (upper G h s κ) := by
-  rw [upper, upper, ← bary_zero h, sum_bary]
-  exact congrArg _ (funext fun w => by rw [G.points.info_comp_snd (κ w), G.points.smul_sum, EuclideanCone.smul_zero])
-
 theorem logRange_le [Finite α] (f : Y → α) : logRange f ≤ log (Nat.card α) :=
   log_natCast_mono (Finite.card_subtype_le _)
 

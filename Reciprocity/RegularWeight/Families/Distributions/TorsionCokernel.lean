@@ -237,65 +237,6 @@ theorem shortExactExists_of_stable {A : Type} [CommRing A] {Δ : Type} [Monoid �
 
 end RestrictionSubExactSequence
 
-open RestrictionSubExactSequence in
-theorem triK : TriangularKernels := by
-  intro A _ Δ _ ϖ 𝔪 B _ _ J deg K M ε P hK hM hP
-  classical
-  have := hK.cpl
-  have hS := stable_vanishingSubmodule ϖ 𝔪 deg K M ε P hK hM hP
-  refine ⟨stableQuotientFiltered M _ hS, stableSubmoduleFiltered M _ hS, quotientVanishingEquiv M ε P, vanishingDistributionsEquiv M ε P, ⟨?_, ?_⟩, ⟨?_, ?_⟩, shortExactExists_of_stable M _ hS⟩
-  · intro δ x j
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    show quotientVanishingEquiv M ε P (Submodule.Quotient.mk (M.act δ x)) j = _
-    rw [quotientVanishingEquiv_mk, hM.act]
-    unfold pair
-    rw [nsum_eq_nsum_subtype_of_support _ P fun l hl => by rw [hP δ j.1 l j.2 hl, zero_mul]]
-    rfl
-  · intro i x
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    constructor
-    · rintro ⟨y, hy, hyx⟩ j
-      have hd : y - x ∈ vanishingDistributions M ε P := (Submodule.Quotient.eq _).1 hyx
-      rw [mem_vanishingDistributions, map_sub] at hd
-      have e : ε y j.1 = ε x j.1 := by
-        have := hd j.1 j.2
-        rwa [Pi.sub_apply, sub_eq_zero] at this
-      show ε x j.1 ∈ _
-      rw [← e]
-      exact (hM.fil i y).1 hy j.1
-    · intro h
-      refine ⟨ε.symm (extendByZeroOffSubtype fun j : {j // P j} => ε x j.1), (hM.fil i _).2 fun j => ?_, ?_⟩
-      · rw [LinearEquiv.apply_symm_apply]
-        by_cases hj : P j
-        · rw [extendByZeroOffSubtype_of_pos _ j hj]
-          exact h ⟨j, hj⟩
-        · rw [extendByZeroOffSubtype_of_neg _ j hj]
-          exact zero_mem _
-      · show Submodule.Quotient.mk _ = Submodule.Quotient.mk _
-        rw [Submodule.Quotient.eq, mem_vanishingDistributions]
-        intro j hj
-        rw [map_sub, LinearEquiv.apply_symm_apply]
-        show extendByZeroOffSubtype (fun j : {j // P j} => ε x j.1) j - ε x j = 0
-        rw [extendByZeroOffSubtype_of_pos _ j hj, sub_self]
-  · intro δ x j
-    show ε (M.act δ x.1) j.1 = _
-    rw [hM.act]
-    unfold pair
-    rw [nsum_eq_nsum_subtype_of_support _ (fun l => ¬ P l) fun l hl => by
-      rw [(mem_vanishingDistributions M ε P x.1).1 x.2 l (not_not.1 hl), mul_zero]]
-    rfl
-  · intro i x
-    show x.1 ∈ M.F i ↔ _
-    rw [hM.fil]
-    constructor
-    · intro h j
-      exact h j.1
-    · intro h j
-      by_cases hj : P j
-      · rw [(mem_vanishingDistributions M ε P x.1).1 x.2 j hj]
-        exact zero_mem _
-      · exact h ⟨j, hj⟩
-
 end PhiModuleTheory.O
 end
 end

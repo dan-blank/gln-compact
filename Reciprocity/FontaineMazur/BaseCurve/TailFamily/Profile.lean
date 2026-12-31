@@ -132,9 +132,6 @@ theorem le_val_tail_profileSum (hL : 2 ≤ L) (h : F.card ≤ 4 ^ L + 1) (u : �
   gcongr
   linarith [S.norm_profileSum_sq_le hL h u]
 
-theorem val_tails_le (L : ℕ) (F : Finset ℕ) (u : ℝ) : val (S.tails L F u) ≤ exp (-cutoff L) :=
-  val_tail_le (S.isGaussian_profileSum ..) _
-
 theorem le_val_tails (hL : 2 ≤ L) (h : IsLong L F) (u : ℝ) :
     exp (-cutoff L) * (1 - exp (-(L : ℝ) ^ 2)) ≤ val (S.tails L F u) :=
   S.le_val_tail_profileSum hL ((Finset.card_insert_le ..).trans (Nat.succ_le_succ h.card_le)) u

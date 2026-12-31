@@ -44,13 +44,4 @@ def SemicircleLawInRankTwo : Prop :=
     ∀ a b : ℝ, -2 ≤ a → a ≤ b → b ≤ 2 →
       HasNaturalDensity {𝔭 | t 𝔭 ∈ Set.Icc a b} (∫ x in a..b, √(4 - x ^ 2) / (2 * π))
 
-def ArcsineLawsInRankTwo : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F] (ℓ : ℕ) [Fact ℓ.Prime] (w : ℕ)
-    (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin 2) (PadicAlgCl ℓ)) (t : HeightOneSpectrum (𝓞 F) → ℝ),
-    HasNormalisedTraces w ρ t → (∃ H, H.FiniteIndex ∧ KeepsLine ρ H) → Odd w ∨ (Set.range t).Infinite →
-    ∀ a b : ℝ, -2 ≤ a → a ≤ b → b ≤ 2 →
-      (KeepsLine ρ ⊤ → HasNaturalDensity {𝔭 | t 𝔭 ∈ Set.Icc a b} ((arcsin (b / 2) - arcsin (a / 2)) / π)) ∧
-      (¬KeepsLine ρ ⊤ → HasNaturalDensity {𝔭 | t 𝔭 ∈ Set.Icc a b}
-        ((arcsin (b / 2) - arcsin (a / 2)) / (2 * π) + if a ≤ 0 ∧ 0 ≤ b then 1 / 2 else 0))
-
 end FontaineMazurTheory

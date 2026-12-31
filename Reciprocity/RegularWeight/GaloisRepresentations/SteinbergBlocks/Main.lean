@@ -954,9 +954,6 @@ def matrixRepInvariants (σ : H →* Matrix n n ℂ) : Submodule ℂ (n → ℂ)
     simp only [Set.mem_ofPred_eq] at *
     rw [Matrix.mulVec_smul, hv h]
 
-omit [Fintype H] in
-lemma mem_matrixRepInvariants (σ : H →* Matrix n n ℂ) (v : n → ℂ) : v ∈ matrixRepInvariants σ ↔ ∀ h, σ h *ᵥ v = v := Iff.rfl
-
 def avg (σ : H →* Matrix n n ℂ) : Matrix n n ℂ := (Fintype.card H : ℂ)⁻¹ • ∑ h, σ h
 
 lemma mul_avg (σ : H →* Matrix n n ℂ) (g : H) : σ g * avg σ = avg σ := by
@@ -1220,9 +1217,6 @@ def fX (F : G → V) (hF : ∀ u ∈ I, ∀ g, F (g * u) = F g) (g : G) : Subgro
     rw [Subgroup.mem_subgroupOf] at h'
     have e : (b : G) = a * ((a⁻¹ * b : K) : G) := by simp
     rw [e, ← mul_assoc, hF _ h'])
-
-lemma fX_apply_xc_eq_apply_mul (F : G → V) (hF : ∀ u ∈ I, ∀ g, F (g * u) = F g) (g : G) (k : K) :
-    fX F hF g (xc K I k) = F (g * k) := rfl
 
 lemma fX_mul_eq_fX_smul (F : G → V) (hF : ∀ u ∈ I, ∀ g, F (g * u) = F g) (g : G) (k : K) (z : SubgroupCosetSpace K I) :
     fX F hF (g * k) z = fX F hF g (k • z) := by
@@ -1679,8 +1673,6 @@ theorem thetaX : T.ThetaX := thetaX_of DeRhamReciprocity.algebraicCharactersSpli
 theorem locSub2 : T.LocSub2 := locSub2_of Main0.locS (fun p _ => PadicHodge.local_admissibility_laws p) fun p _ => PadicHodge.weilDeligne_laws (p := p)
 theorem stIrr : T.StIrr := stIrr_of characterStatementSplitPlacesSign_of stSat thetaX locSub2 Main0.locS fun l _ => EichlerShimuraIwahori.laws_holds (p := l)
 theorem sepL0 : T.SeparationByMonodromyOrWeightGap := sepL DeRhamReciprocity.jd0 DeRhamReciprocity.sharedTransferHypotheses_holds.jd1 Main0.locS fun p _ => ⟨PadicHodge.local_admissibility_laws p, PadicHodge.weilDeligne_laws (p := p), PadicHodge.trans p⟩
-theorem conjugation_statement_holds : T.CjX := cjX_of DeRhamReciprocity.sharedTransferHypotheses_holds
-theorem steinberg_conjugation_holds : T.SteinbergConjugateBaseChange := steinbergConjugateBaseChange_of_hypotheses DeRhamReciprocity.sharedTransferHypotheses_holds
 theorem stF_of_localGlobalIwahoriDefinite (hL : T.LocalGlobalIwahoriDefinite) (pa : W0.PotentialAutomorphyPolarised .pcr) : T.StF := Main2.stF stIrr hL pa
 end SemistableCompatibility.FMain2
 end

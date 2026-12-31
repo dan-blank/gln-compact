@@ -200,13 +200,6 @@ theorem tendsto_defect :
 theorem pairing_eq (eq : ∀ᶠ i in c.filter, pairing (δ i) (y i) (x i) = a * c.factor i) :
     pairing δ' y' x' = a := eq_of_tendsto_div (hy.tendsto_pairing hx k nonneg) eq
 
-theorem defect_le (le : ∀ᶠ i in c.filter, defect (δ i) (y i) (x i) ≤ a * c.factor i) :
-    defect δ' y' x' ≤ a := le_of_tendsto_div (hy.tendsto_defect hx k nonneg) le
-
-protected theorem congruentMod (h : ∀ᶠ i in c.filter, CongruentMod (δ i) (y i) (x i)) :
-    CongruentMod δ' y' x' := (congruentMod_iff_defect (k.nonneg nonneg)).2 <| hy.defect_le hx k nonneg <|
-  (nonneg.and h).mono fun i h => by rw [zero_mul]; exact (congruentMod_iff_defect h.1).1 h.2
-
 end FiltLim
 
 end FontaineMazurTheory.Scales.BundleLimit

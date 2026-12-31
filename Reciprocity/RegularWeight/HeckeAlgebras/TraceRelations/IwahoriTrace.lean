@@ -83,71 +83,6 @@ theorem rel_sub {n : ℕ} {X : ModuleCat.{0} A} {Y} {x x' x₂ x₂'} (h₁ : Tr
   rw [map_sub, Pi.sub_apply]
 end
 
-theorem trIwKer (hO : IwahoriTrace.IwahoriTraceSurjective) (hK : IwahoriTrace.IwahoriTraceKernelSpan) (hN : IwahoriTrace.RelationsCommuteWithIwahoriTrace) : IwahoriTrace.IwahoriTraceClassInjective := by
-  intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-    n X Y' hY' y₂ x' hR h0
-  have onto := hO L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y' hY'
-  have ker := hK L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n X Y' hY'
-  have gen := fun z => hN L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n z X Y' hY'
-  have hP0 : ∀ z : PlaceRankIndex q m, 𝒬₂.P J η c₂ n (Fin.natAdd q z.1, z.2) = 0 := by
-    intro z
-    unfold GlobalLevelData.P
-    refine Finset.sum_eq_zero fun a _ => ?_
-    rw [(hc n z.1 z.2 a).2, map_zero, mul_zero]
-  have K0 : ∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' 0 y →
-      y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V) := by
-    intro y hy
-    refine Submodule.smul_mono_left ?_ (ker y hy)
-    refine Ideal.span_le.2 ?_
-    rintro _ ⟨z, rfl⟩
-    refine Ideal.subset_span ⟨(Fin.natAdd q z.1, z.2), ?_⟩
-    simp only [hP0 z, sub_zero]
-  have padd : ∀ u v, (∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' u y →
-        y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V)) →
-      (∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' v y →
-        y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V)) →
-      ∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' (u + v) y →
-        y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V) := by
-    intro u v hu hv y hy
-    obtain ⟨b, hb⟩ := onto u
-    have h1 := rel_sub hD Pk Pk₂ hy hb
-    have e1 : u + v - u = v := by abel
-    rw [e1] at h1
-    have e2 : y = b + (y - b) := by abel
-    rw [e2]
-    exact Submodule.add_mem _ (hu b hb) (hv _ h1)
-  have pgen : ∀ (z : PlaceRankIndex q m) a y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' (((𝒬.δ J n z : 𝒬.R J n) - 1 - 𝒬.P J η c n z) • a) y →
-      y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V) := by
-    intro z a y hy
-    obtain ⟨b, hb⟩ := onto a
-    have hg := gen z a b hb
-    have h1 := rel_sub hD Pk Pk₂ hy hg
-    rw [sub_self] at h1
-    have hm : ((𝒬₂.δ J n (Fin.castAdd q z.1, z.2) : 𝒬₂.R J n) - 1 - 𝒬₂.P J η c₂ n (Fin.castAdd q z.1, z.2)) • b ∈
-        (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V) :=
-      Submodule.smul_mem_smul (Ideal.subset_span ⟨(Fin.castAdd q z.1, z.2), rfl⟩) Submodule.mem_top
-    have e2 : y = ((𝒬₂.δ J n (Fin.castAdd q z.1, z.2) : 𝒬₂.R J n) - 1 - 𝒬₂.P J η c₂ n (Fin.castAdd q z.1, z.2)) • b +
-        (y - ((𝒬₂.δ J n (Fin.castAdd q z.1, z.2) : 𝒬₂.R J n) - 1 - 𝒬₂.P J η c₂ n (Fin.castAdd q z.1, z.2)) • b) := by abel
-    rw [e2]
-    exact Submodule.add_mem _ hm (K0 _ h1)
-  have hx' := (cls_zero Pk.hE n X x').1 h0
-  refine (cls_zero Pk₂.hE n X y₂).2 ?_
-  refine Submodule.smul_induction_on (p := fun x => ∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' x y →
-      y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V)) hx' ?_ padd y₂ hR
-  intro r hr a _
-  refine Submodule.span_induction (p := fun r _ => ∀ a, ∀ y, TracePreservingOperators.Rel hD Pk Pk₂ n X Y' (r • a) y →
-      y ∈ (NormFunctor.diamondEliminationIdeal (𝒬₂.δ J n) (𝒬₂.P J η c₂ n) • ⊤ : Submodule (𝒬₂.R J n) ((Pk₂.𝒞.F n).obj X).V)) ?_ ?_ ?_ ?_ hr a
-  · rintro _ ⟨z, rfl⟩ a
-    exact pgen z a
-  · intro a y hy
-    rw [zero_smul] at hy
-    exact K0 y hy
-  · intro r s _ _ hr hs a y hy
-    rw [add_smul] at hy
-    exact padd _ _ (hr a) (hs a) y hy
-  · intro c r _ hr a y hy
-    rw [smul_eq_mul, mul_comm, mul_smul] at hy
-    exact hr (c • a) y hy
 theorem iwahoriTraceClassInjective_of_relationsExist (hO : IwahoriTrace.IwahoriTraceSurjective) (hK : IwahoriTrace.IwahoriTraceKernelSpan) (hN : IwahoriTrace.IwahoriTraceRelationsExist) : IwahoriTrace.IwahoriTraceClassInjective := by
   intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
     n X Y' hY' y₂ x' hR h0
@@ -490,14 +425,6 @@ end Classicality
 end
 section
 
-namespace Classicality
-namespace WeylTraceFromKernel
-def WeylCommuteOfTraceKernel : Prop := TraceRepresentativeProperties.TrKer → TraceRelations.WeylOperatorsCommuteTrace
-end WeylTraceFromKernel
-end Classicality
-end
-section
-
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
@@ -581,7 +508,6 @@ section
 
 namespace Classicality
 namespace WeylTraceFromKernel
-theorem weylCommuteOfTraceKernel_holds : WeylCommuteOfTraceKernel := WeylTraceCommutation.weylOperatorsCommuteTrace_of_ker
 theorem weylOperatorsCommuteTrace_of_ker (hK : TraceRepresentativeProperties.TrKer) : TraceRelations.WeylOperatorsCommuteTrace := WeylTraceCommutation.weylOperatorsCommuteTrace_of_ker hK
 end WeylTraceFromKernel
 end Classicality

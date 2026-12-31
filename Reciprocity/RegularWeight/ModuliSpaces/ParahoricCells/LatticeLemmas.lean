@@ -24,9 +24,6 @@ theorem mem_moveSubspace (g : LocalGL₃ u) (W : Subs u) (x : VLf u) : x ∈ mvW
 theorem moveSubspace_inv_self (g : LocalGL₃ u) (W : Subs u) : mvW g⁻¹ (mvW g W) = W := by
   rw [← moveSubspace_mul, mul_inv_cancel, moveSubspace_one]
 
-theorem moveSubspace_self_inv (g : LocalGL₃ u) (W : Subs u) : mvW g (mvW g⁻¹ W) = W := by
-  rw [← moveSubspace_mul, inv_mul_cancel, moveSubspace_one]
-
 theorem inv_mulVec (k : LocalGL₃ u) (y : VLf u) : (k⁻¹).val *ᵥ (k.val *ᵥ y) = y := by
   rw [Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mulVec]
 
@@ -362,8 +359,6 @@ theorem subsetType_map_adjacentTransposition (i : ℕ) (S : Finset Ixh) : tyW (S
 
 theorem map_map_adjacentTransposition (i : ℕ) (S : Finset Ixh) : (S.map (adjacentTransposition i).toEmbedding).map (adjacentTransposition i).toEmbedding = S := by
   ext b; rw [mem_map_adjacentTransposition, mem_map_adjacentTransposition, adjacentTransposition_involutive]
-
-theorem card_map_adjacentTransposition (i : ℕ) (S : Finset Ixh) : (S.map (adjacentTransposition i).toEmbedding).card = S.card := Finset.card_map _
 
 section sys
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -880,11 +875,6 @@ theorem w_blk_iff (hw : WordsAndTubes) (T : Tow v l) (p : T.P) (I : ι → Finse
       (∀ a, a ≠ i.1 → HasJumpPatternOn (fun _ => True) (tyW (I a)) (T.W₁ p a) (T.W₂ p a)) ∧
       HasJumpPatternOn (IsOffBlock (i.2.val + 1)) (tyW (I i.1)) (T.W₁ p i.1) (T.W₂ p i.1) :=
   (((hw E ι v l T).2.2.2.2.2.2.2.2.2.2 p I hI).2.2 i hA).1
-
-theorem w_eq (hw : WordsAndTubes) (T : Tow v l) (p : T.P) (I : ι → Finset Ixh) (hI : ∀ a, (I a).card = Rank.r) (i : InnerVertexIndex ι)
-    (hA : AtB (tyW (I i.1)) (i.2.val + 1) 2 0) (h : ∀ j : InnerVertexIndex ι, j ≠ i → T.dg p j.1 (j.2.val + 1) = cellDegreeVector I j) :
-    T.W₁ p i.1 = T.W₂ p i.1 ↔ T.dg p i.1 (i.2.val + 1) = cellDegreeVector I i ∨ T.dg p i.1 (i.2.val + 1) = cellDegreeVector I i + 1 :=
-  ((((hw E ι v l T).2.2.2.2.2.2.2.2.2.2 p I hI).2.2 i hA).2 h).2.1
 
 theorem exists_type_of_swappable (hw : WordsAndTubes) (T : Tow v l) {d : InnerVertexIndex ι → ℕ} {i : InnerVertexIndex ι} (hs : Swb d i) :
     ∃ I : ι → Finset Ixh, (∀ a, (I a).card = Rank.r) ∧ d = cellDegreeVector I ∧ AtB (tyW (I i.1)) (i.2.val + 1) 2 0 ∧

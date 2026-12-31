@@ -114,9 +114,6 @@ theorem coord_smul : coord l (a • x) = coord (l ∘ₗ .mulLeft _ a) x := by
 theorem coord_algebraMap_smul : coord l (algebraMap _ 𝕜 c • x) = c • coord l x := by
   induction x using induction <;> simp [smul_smul, ← Algebra.smul_def c (A := 𝕜), *]
 
-theorem coord_ofSt_mul : coord l (ofSt y * x) = y * coord l x := by
-  induction x using induction <;> simp [← map_mul, mul_add, *]
-
 theorem coord_act : coord l (act g x) = actSt ℓ g (coord l x) := by induction x using induction <;> simp [*]
 theorem coord_frob : coord l (frob ℓ x) = frobSt ℓ (coord l x) := by induction x using induction <;> simp [*]
 theorem coord_der : coord l (der ℓ x) = derSt ℓ (coord l x) := by induction x using induction <;> simp [*]

@@ -359,29 +359,6 @@ noncomputable section
 namespace PhiModuleTheory.O
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D
 
-theorem triKer : TriKer := by
-  intro A _ Δ _ ϖ 𝔪 B _ _ J deg K P hK hP
-  have hone : ∀ (Q : J → Prop) (j l : {j // Q j}), (j = l → K 1 j.1 l.1 = 1) ∧ (j ≠ l → K 1 j.1 l.1 = 0) :=
-    fun Q j l => ⟨fun h => (hK.one j.1 l.1).1 (congrArg Subtype.val h),
-      fun h => (hK.one j.1 l.1).2 fun h' => h (Subtype.ext h')⟩
-  refine ⟨⟨fun n => (hK.lev n).preimage Subtype.val_injective.injOn, hK.cpl, hK.mem, hK.fin,
-    fun δ j l => hK.wt δ j.1 l.1, hone P, fun δ δ' j l => ?_⟩,
-    ⟨fun n => (hK.lev n).preimage Subtype.val_injective.injOn, hK.cpl, hK.mem, hK.fin,
-    fun δ j l => hK.wt δ j.1 l.1, hone (fun j => ¬ P j), fun δ δ' j l => ?_⟩⟩
-  · exact RestrictionSubExactSequence.limSum_sub_of_supp _ P (fun k hk => by rw [hP δ j.1 k j.2 hk, zero_mul])
-      (hK.mul δ δ' j.1 l.1)
-  · exact RestrictionSubExactSequence.limSum_sub_of_supp _ (fun j => ¬ P j)
-      (fun k hk => by rw [hP δ' k l.1 (not_not.1 hk) l.2, mul_zero]) (hK.mul δ δ' j.1 l.1)
-
-end PhiModuleTheory.O
-end
-end
-section
-
-noncomputable section
-namespace PhiModuleTheory.O
-open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D
-
 namespace CoordinateReindexEquiv
 section
 variable {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {B : Type} [CommRing B] [Algebra A B]
@@ -558,7 +535,6 @@ variable {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {B : Type} [CommRing B]
   (M : ProfiniteCoefficientModule A Δ) (ε : M.X ≃ₗ[A] (J → B)) (P : J → Prop)
 
 def resP : M.X →ₗ[A] ({j // P j} → B) := (LinearMap.funLeft A B Subtype.val).comp ε.toLinearMap
-def restrictToComplement : M.X →ₗ[A] ({j // ¬ P j} → B) := (LinearMap.funLeft A B Subtype.val).comp ε.toLinearMap
 def vanishingDistributions : Submodule A M.X := LinearMap.ker (resP M ε P)
 
 theorem mem_vanishingDistributions (x : M.X) : x ∈ vanishingDistributions M ε P ↔ ∀ j, P j → ε x j = 0 := by
@@ -586,31 +562,6 @@ def quotientVanishingEquiv : (M.X ⧸ vanishingDistributions M ε P) ≃ₗ[A] (
 theorem quotientVanishingEquiv_mk (x : M.X) (j : {j // P j}) :
     quotientVanishingEquiv M ε P (Submodule.Quotient.mk x) j = ε x j.1 := by
   rfl
-
-theorem restrictToComplement_comp_injective : Function.Injective ((restrictToComplement M ε P).comp (vanishingDistributions M ε P).subtype) := by
-  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
-  intro x hx
-  rw [LinearMap.mem_ker, funext_iff] at hx
-  have hv := (mem_vanishingDistributions M ε P x.1).1 x.2
-  apply Subtype.ext
-  apply ε.injective
-  simp only [ZeroMemClass.coe_zero, map_zero]
-  funext j
-  by_cases h : P j
-  · exact hv j h
-  · exact hx ⟨j, h⟩
-
-theorem restrictToComplement_comp_surjective : Function.Surjective ((restrictToComplement M ε P).comp (vanishingDistributions M ε P).subtype) := fun y =>
-  ⟨⟨ε.symm (extendByZeroOffSubtype y), (mem_vanishingDistributions M ε P _).2 fun j h => by
-      rw [LinearEquiv.apply_symm_apply, extendByZeroOffSubtype_of_neg y j (not_not.2 h)]⟩,
-    funext fun j => by
-      show ε (ε.symm (extendByZeroOffSubtype y)) j.1 = y j
-      rw [LinearEquiv.apply_symm_apply, extendByZeroOffSubtype_of_pos y j.1 j.2]⟩
-
-def vanishingDistributionsEquiv : vanishingDistributions M ε P ≃ₗ[A] ({j // ¬ P j} → B) :=
-  LinearEquiv.ofBijective _ ⟨restrictToComplement_comp_injective M ε P, restrictToComplement_comp_surjective M ε P⟩
-
-theorem vanishingDistributionsEquiv_apply (x : vanishingDistributions M ε P) (j : {j // ¬ P j}) : vanishingDistributionsEquiv M ε P x j = ε x.1 j.1 := rfl
 
 end
 end PhiModuleTheory.O.RestrictionSubExactSequence

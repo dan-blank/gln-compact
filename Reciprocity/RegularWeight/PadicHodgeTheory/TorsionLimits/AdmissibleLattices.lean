@@ -245,9 +245,6 @@ theorem mB_frobeniusIterate (n : ℕ) (m : M0' p) : mB p ℤ_[p] (amaxFrobeniusI
 theorem frobeniusIterate_zM (n : ℕ) (a : ℤ_[p]) : amaxFrobeniusIterate n (zM a) = zM a := amax_to_bmaxPlus_injective (by
   rw [mB_frobeniusIterate, periodMap_padicInt_eq, fBi_aB])
 
-theorem frobeniusIterate_prime_pow_mul (n k : ℕ) (x : M0' p) : amaxFrobeniusIterate n ((p : M0' p) ^ k * x) = (p : M0' p) ^ k * amaxFrobeniusIterate n x := by
-  rw [map_mul, map_pow, map_natCast]
-
 variable {N : ℕ}
 
 def frobeniusSumVec (A : ℕ → Matrix (Fin N) (Fin N) ℤ_[p]) (f E : ℕ) (x : Fin N → M0' p) : Fin N → M0' p :=

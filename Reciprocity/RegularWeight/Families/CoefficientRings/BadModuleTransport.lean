@@ -93,8 +93,6 @@ section
 
 namespace Classicality
 
-theorem linkBOf_holds : Classicality.T.LinkBOf := CoefficientRingComparison.linkBOf
-
 theorem quotient_powerSeries_holds : Classicality.T.PowerSeriesQuotientByLinear := PowerSeriesPresentationQuotient.quotient_powerSeries
 
 end Classicality

@@ -159,10 +159,6 @@ theorem tF_mul_left_of_mem (hfin : ∀ x, (tS Δ U x (rep Δ U x)).Finite) (x δ
     tF Δ U hfin (δ * x) = tF Δ U hfin x := by
   ext w; rw [mem_finset_iff_mem_set_rep, mem_finset_iff_mem_set_rep, rep_left Δ U x δ hδ, tS_mul_left_of_mem Δ U x _ δ hδ]
 
-theorem term_eq (a b : K) (M N : Matrix I' I' K) (P : I' → K) :
-    (a • M) *ᵥ (b • (N *ᵥ P)) = (a * b) • ((M * N) *ᵥ P) := by
-  rw [Matrix.smul_mulVec, Matrix.mulVec_smul, Matrix.mulVec_mulVec, smul_smul]
-
 theorem fS_mem (hfin : ∀ x, (tS Δ U x (rep Δ U x)).Finite) (η : Γ → K) (τ' : Γ → Matrix I' I' K)
     (f : Γ → I → K) (i0 : I) (e0 : I') (hη : ∀ x ∈ U, ∀ y ∈ U, η (x * y) = η x * η y)
     (hτ : TameTaylorWilesSystems.RepOn U τ') : fS Δ U hfin η τ' f i0 e0 ∈ TameTaylorWilesSystems.AlgebraicForms₃ Δ U (fun g => η g • τ' g) := by

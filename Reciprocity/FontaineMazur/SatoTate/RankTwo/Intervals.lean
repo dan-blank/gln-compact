@@ -50,10 +50,6 @@ theorem squeeze {low high : ℕ → HeightOneSpectrum (𝓞 F) → ℝ} {l h : �
 
 end HasRealMean
 
-theorem HasNaturalDensity.congr (h : HasNaturalDensity S c) (same : ∀ᶠ 𝔭 in cofinite, 𝔭 ∈ S ↔ 𝔭 ∈ T) :
-    HasNaturalDensity T c :=
-  hasNaturalDensity_iff.2 ((hasNaturalDensity_iff.1 h).congr (same.mono fun _ h => indicator_eq_indicator h rfl) rfl)
-
 namespace RankTwo
 
 def HasAngularMean (e y : HeightOneSpectrum (𝓞 F) → ℝ) (p g : ℝ → ℝ) : Prop :=
@@ -180,23 +176,6 @@ theorem semicircle_of_means (ht : ∀ᶠ 𝔭 in cofinite, |t 𝔭| ≤ 2)
   by_cases zero : n = 0
   · simpa [zero] using HasRealMean.const (F := F) 1
   · simpa [zero] using h n zero
-
-theorem arcsineMeasure_of_means (ht : ∀ᶠ 𝔭 in cofinite, |t 𝔭| ≤ 2) (he : ∀ 𝔭, e 𝔭 ∈ Icc 0 1) (share : HasRealMean e c) (hc : |c| ≤ 1)
-    (zero : ∀ᶠ 𝔭 in cofinite, e 𝔭 = 1 ∨ t 𝔭 = 0)
-    (h : ∀ n : ℕ, n ≠ 0 → HasRealMean (fun 𝔭 => e 𝔭 * (Chebyshev.T ℝ n).eval (t 𝔭 / 2)) 0) (ha : -2 ≤ a) (le : a ≤ b) (hb : b ≤ 2) :
-    HasNaturalDensity {𝔭 | t 𝔭 ∈ Icc a b} (c * (arcsin (b / 2) - arcsin (a / 2)) / π + if a ≤ 0 ∧ 0 ≤ b then 1 - c else 0) := by
-  refine hasNaturalDensity_iff.2 (((hasRealMean_interval (p := fun _ => c / π) continuous_const (fun _ => ?_) he
-    ⟨fun n => Chebyshev.T ℝ n, by simp⟩ ht (fun n => ?_) ha le hb).add
-    (((HasRealMean.const 1).add (share.const_mul (-1))).const_mul (if a ≤ 0 ∧ 0 ≤ b then 1 else 0))).congr (zero.mono ?_) ?_)
-  · rw [abs_div, abs_of_pos pi_pos, div_le_one pi_pos]
-    linarith [two_le_pi]
-  · simp only [HasAngularMean, Polynomial.Chebyshev.T_real_cos, Int.cast_natCast, integral_mul_const, integral_cos_nat_mul]
-    split_ifs with zero
-    · exact share.congr (by simp [zero]) (by field)
-    · simpa using h n zero
-  · rintro 𝔭 (eq | eq) <;> simp only [indicator_apply, mem_setOf_eq, mem_Icc, eq, Pi.one_apply] <;> ring
-  · simp only [integral_const, arccos, smul_eq_mul]
-    split_ifs <;> ring
 
 end RankTwo
 

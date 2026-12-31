@@ -142,7 +142,6 @@ theorem localEmbedding_mem_unitaryGroupAway {w : Pl L} (hs : cP w ≠ w) (hw : w
 def jH {w : Pl L} (hs : cP w ≠ w) (hw : w ∉ S) (hc : cP w ∉ S) : GL (Fin (2 * Rank.r)) (Fv L w) →* Classicality.hU l S Jt :=
   (jl w).codRestrict _ (localEmbedding_mem_unitaryGroupAway l S Jt hs hw hc)
 
-theorem jH_val_eq_jl {w : Pl L} (hs : cP w ≠ w) (hw : w ∉ S) (hc : cP w ∉ S) (g) : (jH l S Jt hs hw hc g).1 = jl w g := rfl
 end loc
 
 section lev

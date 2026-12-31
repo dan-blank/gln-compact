@@ -369,10 +369,6 @@ theorem exists_red {S : Finset (Pl F)} {a : Pl F} (ha : a ∈ S) (hc : cP a ∈ 
   · rw [hgv, entrywiseReduction_map_coe, hGc]
   · rw [hgv, Matrix.map_apply, hGZ i j h]; rfl
 
-theorem permMatrix_map_quotient_mk {w : Pl F} (π : Equiv.Perm (Fin n)) :
-    (PermutationMatrixOf π : Mx (𝓞 F) n).map (Ideal.Quotient.mk w.asIdeal) = PermutationMatrixOf π := by
-  ext i j; simp only [PermutationMatrixOf, Matrix.map_apply, Matrix.of_apply]; split_ifs <;> simp
-
 theorem isUnit_det_permMatrix {R : Type} [CommRing R] (π : Equiv.Perm (Fin n)) : IsUnit (PermutationMatrixOf π : Mx R n).det := by
   refine IsUnit.of_mul_eq_one (PermutationMatrixOf π⁻¹ : Mx R n).det ?_
   rw [← Matrix.det_mul, permutationMatrixOf_mul_permutationMatrixOf, mul_inv_cancel, pm_one, Matrix.det_one]

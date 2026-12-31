@@ -20,8 +20,6 @@ namespace DeRhamFieldsAndCharacters
 namespace TowerKillingFiniteField
 open BaseFrameConstruction
 
-def FieldAscentImplication : Prop := FrattiniAvoidFieldKeepsJointImage → FUp
-
 theorem nf_of_fd {M : Fld} (h : Fd M) : NumberField M := by
   have : FiniteDimensional ℚ M := h.1.fd
   exact NumberField.mk
@@ -151,8 +149,6 @@ namespace DeRhamFieldsAndCharacters
 
 theorem fUp_of (hX : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) : FUp := FieldsAscendTower.fUp_main hX
 
-theorem fieldAscentImplication_holds : TowerKillingFiniteField.FieldAscentImplication := fUp_of
-
 end DeRhamFieldsAndCharacters
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
@@ -173,10 +169,6 @@ namespace DeRhamFieldsAndCharacters
 
 theorem existsFieldWeightsCharacters_of (H : CharacterPowerConstruction.Hyp) (hX : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (hW : ExistsFieldsAndWeights₂) : ExistsFieldWeightsCharacters :=
   CharacterSystemAssembly.existsFieldWeightsCharacters_of_ascent H hW (fUp_of hX) WeightDataFieldExtension.wtUp_holds AlgebraicCharacterExistence.charactersOverTowersExist_holds
-
-theorem existsFieldWeightsCharacters_of_inputs (h0 : AlgebraicCharactersSplitOverP) (hcp : AlgebraicCharacterPure) (hbc : BcX) (htw : TwX) (hrt : PotentiallyCrystallineLaws) (hyp438 : AvoidFieldsAndWitnesses) (hFl : PolarisedDeformation.K.Fl)
-    (hwin : AutomorphicTransferInputs₂) (hbg : BrG) (hba : AutomorphicNotionsComparison) (hX : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (hW : ExistsFieldsAndWeights₂) : ExistsFieldWeightsCharacters :=
-  existsFieldWeightsCharacters_of ⟨h0, hcp, hbc, htw, hrt, hyp438, hFl, hwin, hbg, hba⟩ hX hW
 
 end DeRhamFieldsAndCharacters
 end DeRhamReciprocity.DeRhamPotentialAutomorphy

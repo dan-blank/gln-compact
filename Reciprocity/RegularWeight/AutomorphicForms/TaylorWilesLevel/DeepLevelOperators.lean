@@ -764,9 +764,6 @@ def SatakeSiegelParahoric : Prop := ∀ [IwahoriModel.Rank] (F : Fld) [NumberFie
   ∃ o : HeckeRingUnitaryTaylorWiles p (2 * IwahoriModel.Rank.r) q IwahoriModel.Rank.r (addTaylorWilesPlaces S₀ w) → MonoidAlgebra (Ol p) (IwahoriModel.VH.siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)),
     (∀ t, A.op t - MonoidAlgebra.mapDomain (IwahoriModel.VH.siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)).subtype (o t) ∈ (AutomorphicCohomology.unitaryLevelAwayFrom (Ol p) S₀ J).ideal) ∧
     ∀ t, B.op (satakeTaylorWiles p IwahoriModel.Rank.r q (addTaylorWilesPlaces S₀ w) w 0 t) - MonoidAlgebra.mapDomain pr (o t) ∈ (levelTaylorWiles p IwahoriModel.Rank.r q M S₀ w).ideal
-def ParahoricFixedDimensionBound : Prop := ∀ (E : Type) [Field E] [NumberField E] (w : Pl E) (m M : ℕ) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin (m + m)) w)),
-  0 < m → ρ.Good → ∀ (n : ℕ) (y : Fin n → ρ.Y), (∀ i g, InParQ w m M g → ρ.π g (y i) = y i) → LinearIndependent ℂ y →
-  n ≤ (m + m).factorial
 def ParahoricGaloisLift [IwahoriModel.Rank] : Prop := AutomorphicCohomology.ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S J ℓ => ∀ (q M Eg : ℕ) (w : Fin q → Pl E) (ϖ u : ∀ i, (Fv E (w i))ˣ)
   (Pq : Fin q → Ideal Zb) (φ τ : Fin q → G), S = addTaylorWilesPlaces S₀ w → IsTaylorWilesData S₀ M w ϖ u Pq φ τ → IsParahoricTaylorWilesLevel S₀ M w J → 2 * IwahoriModel.Rank.r + 1 ≤ Eg →
   ∀ (ι : Ql p ≃+* ℂ) (E₀ : Fld) (k r₀ : ℕ) (w₀ : Pl E) (lam : J w₀ →* Multiplicative (ZMod (p ^ k))) X

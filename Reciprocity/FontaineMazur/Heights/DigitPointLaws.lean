@@ -99,9 +99,6 @@ theorem of_le_smul (h : Full X α φ) (le : β ≤ c • α) : Full X β φ := b
 omit [Finite Δ] [Nonempty Δ] in
 theorem of_le (h : Full X α φ) (le : β ≤ α) : Full X β φ := h.of_le_smul (c := 1) (by simpa using le)
 
-omit [Finite Δ] [Nonempty Δ] in
-theorem smul (h : Full X α φ) (c : ℝ≥0) : Full X (c • α) φ := h.of_le_smul le_rfl
-
 omit [Finite Δ] [Nonempty Δ] [Finite Γ] [Nonempty Γ] in
 theorem comap (h : Full X α φ) {f : Γ → Δ} (hf : IsBalanced f) : Full X α (φ ∘ f) :=
   fun _ hD => h _ (hD.comp hf)
@@ -128,11 +125,6 @@ theorem inner_one (h : Full X α φ) : ⟪zeta X α φ, 1⟫ = profileMass α :=
   have hD := uniform_uniformVariable Δ
   rw [← CenteredFamily.inner_apply _ _ (uniformVariable Δ), zeta_apply _ _ hD, CenteredFamily.one_apply hD]
   exact (h _ hD).inner_digitPoint_info hD fun o o' e => by simp only [e]
-
-theorem inner_nonneg (h : Full X α φ) (y : CenteredFamily X Δ) : 0 ≤ ⟪y, zeta X α φ⟫ := by
-  have hD := uniform_uniformVariable Δ
-  rw [← CenteredFamily.inner_apply _ _ (uniformVariable Δ), zeta_apply _ _ hD]
-  exact (h _ hD).inner_digitPoint_nonneg (y.isFinitelySupported hD)
 
 theorem zeta_add (h : Full X (α + β) φ) : zeta X (α + β) φ = zeta X α φ ∔ zeta X β φ :=
   CenteredFamily.ext fun D hD => by

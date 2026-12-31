@@ -99,7 +99,6 @@ def FontaineMazurLanglandsOn (k : Kind) (B : ∀ (F : Fld) [NumberField F], Prop
 def FontaineMazurCyclotomicIrred (k : Kind) : Prop := FontaineMazurLanglandsOn k (fun F _ => IsTotallyRealOrCM F) fun _ _ _ F ρ => IrrInf F ρ ∧ Pol F ρ
 def FontaineMazurOddRank (k : Kind) : Prop := FontaineMazurLanglandsOn k (fun F _ => IsTotallyRealOrCM F) fun _ n _ F ρ => Odd n ∧ Irr F ρ ∧ PolAny F ρ
 def FontaineMazurRankTwo (k : Kind) : Prop := FontaineMazurLanglandsOn k (fun F _ => IsTotallyRealOrCM F) fun _ n _ F ρ => n = 2 ∧ Irr F ρ ∧ Pol F ρ
-def FontaineMazurPolarised (k : Kind) : Prop := FontaineMazurLanglandsOn k (fun F _ => IsTotallyRealOrCM F) fun _ _ _ F ρ => Irr F ρ ∧ Pol F ρ
 def FontaineMazurCyclotomicPotCrystalline : Prop := FontaineMazurCyclotomicIrred .pcr
 def FontaineMazurOddRankPotCrystalline : Prop := FontaineMazurOddRank .pcr
 def FontaineMazurRankTwoPotCrystalline : Prop := FontaineMazurRankTwo .pcr
@@ -155,7 +154,4 @@ def PotCrystallineBijection : Prop := AutomorphyPotCrystalline ∧ (ForAllRegula
 def PureHodgeTateWeights (k : Kind) : Prop := ∀ (p n : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ)
   (μ : (Qb →+* Ql p) → Multiset ℤ) (ρ : Rep p n), IsTotallyRealOrCM F → 0 < n → RegGeom k F μ ρ → Irr F ρ →
   ∃ w : ℤ, ∀ j j' : Qb →+* Ql p, (∀ x : F, ι (j' (x : Qb)) = star (ι (j (x : Qb)))) → μ j' = (μ j).map (w - ·)
-def OddAuto (k : Kind) : Prop := ∀ (p n : ℕ) [Fact p.Prime] (F : Fld) [NumberField F]
-  (μ : (Qb →+* Ql p) → Multiset ℤ) (ρ : Rep p n), IsTotallyRealOrCM F → RegGeom k F μ ρ → Irr F ρ → PolAny F ρ → Pol F ρ
-
 end RegularReciprocity.St

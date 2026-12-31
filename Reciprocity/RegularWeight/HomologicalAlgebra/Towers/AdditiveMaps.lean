@@ -40,10 +40,6 @@ def hA (f : ∀ j, C.X j →+ C'.X j) (hf : ∀ j v, f (j + 1) (C.d j v) = C'.d 
       induction y using Submodule.Quotient.induction_on with
       | H b => exact congrArg Submodule.Quotient.mk (Subtype.ext (map_add (f j) a.1 b.1))
 
-theorem cohomologyAddHom_mk (f : ∀ j, C.X j →+ C'.X j) (hf : ∀ j v, f (j + 1) (C.d j v) = C'.d j (f j v)) (j : ℕ)
-    (v : LinearMap.ker (C.d j)) :
-    hA f hf j (Submodule.Quotient.mk v : C.H j) = (Submodule.Quotient.mk ⟨f j v.1, zmem f hf j v⟩ : C'.H j) := rfl
-
 def hE (e : ∀ j, C.X j ≃+ C'.X j) (he : ∀ j v, e (j + 1) (C.d j v) = C'.d j (e j v)) (j : ℕ) : ComplexCohomology C j ≃+ ComplexCohomology C' j :=
   have he' : ∀ j v, (e (j + 1)).symm (C'.d j v) = C.d j ((e j).symm v) := fun j v => by
     apply (e (j + 1)).injective
@@ -56,11 +52,6 @@ def hE (e : ∀ j, C.X j ≃+ C'.X j) (he : ∀ j v, e (j + 1) (C.d j v) = C'.d 
     right_inv := fun x => by
       induction x using Submodule.Quotient.induction_on with
       | H a => exact congrArg Submodule.Quotient.mk (Subtype.ext ((e j).apply_symm_apply a.1)) }
-
-theorem hE_quotient_mk (e : ∀ j, C.X j ≃+ C'.X j) (he : ∀ j v, e (j + 1) (C.d j v) = C'.d j (e j v)) (j : ℕ)
-    (v : LinearMap.ker (C.d j)) :
-    hE e he j (Submodule.Quotient.mk v : C.H j) =
-      (Submodule.Quotient.mk ⟨e j v.1, zmem (fun j => (e j).toAddMonoidHom) he j v⟩ : C'.H j) := rfl
 
 theorem hE_map_smul (ρ : S' →+* S) (e : ∀ j, C.X j ≃+ C'.X j) (he : ∀ j v, e (j + 1) (C.d j v) = C'.d j (e j v))
     (hs : ∀ j (c : S') v, e j (c • v) = ρ c • e j v) (j : ℕ) (c : S') (x : ComplexCohomology C j) :
@@ -100,9 +91,6 @@ def upA (f : ∀ n, X n →+ Y n) : UPr U R' X →+ UPr U R Y where
       induction y using Submodule.Quotient.induction_on with
       | H b => exact congrArg Submodule.Quotient.mk (funext fun n => map_add (f n) (a n) (b n))
 
-theorem ultraproductAddHom_mk₂ (f : ∀ n, X n →+ Y n) (x : ∀ n, X n) :
-    (upA U f (Submodule.Quotient.mk x : UPr U R' X) : UPr U R Y) = Submodule.Quotient.mk (fun n => f n (x n)) := rfl
-
 def upE (e : ∀ n, X n ≃+ Y n) : UPr U R' X ≃+ UPr U R Y :=
   { upA U fun n => (e n).toAddMonoidHom with
     invFun := upA U fun n => (e n).symm.toAddMonoidHom
@@ -112,9 +100,6 @@ def upE (e : ∀ n, X n ≃+ Y n) : UPr U R' X ≃+ UPr U R Y :=
     right_inv := fun x => by
       induction x using Submodule.Quotient.induction_on with
       | H a => exact congrArg Submodule.Quotient.mk (funext fun n => (e n).apply_symm_apply (a n)) }
-
-theorem ultraproductAddEquiv_mk (e : ∀ n, X n ≃+ Y n) (x : ∀ n, X n) :
-    (upE U e (Submodule.Quotient.mk x : UPr U R' X) : UPr U R Y) = Submodule.Quotient.mk (fun n => e n (x n)) := rfl
 
 theorem ultraproductAddEquiv_smul (e : ∀ n, X n ≃+ Y n) (hs : ∀ n (c : R' n) v, e n (c • v) = ρ n c • e n v) (b : ∀ n, R' n)
     (x : UPr U R' X) : (upE U e (b • x) : UPr U R Y) = (fun n => ρ n (b n) : ∀ n, R n) • (upE U e x : UPr U R Y) := by
@@ -419,10 +404,6 @@ def cA (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) : ComplexC
   AdditiveComplexMapCohomology.hA (C := T.X n (g.h.σ i)) (C' := T'.X n i) (fun j => ((g.h.f n i).f j).toAddMonoidHom)
     (fun j v => (g.h.f n i).comm j v) j
 
-theorem cA_quotient_mk (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) (w : LinearMap.ker ((T.X n (g.h.σ i)).d j)) :
-    ∃ h, cA g n i j (Submodule.Quotient.mk w : (T.X n (g.h.σ i)).H j) =
-      (Submodule.Quotient.mk ⟨((g.h.f n i).f j) w.1, h⟩ : (T'.X n i).H j) := ⟨_, rfl⟩
-
 variable (U) in
 def uA (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (i j : ℕ) : T.UltraproductCohomology₂ U j (g.h.σ i) →+ T'.UltraproductCohomology₂ U j i := AdditiveTowerMapLimit.upA U fun n => cA g n i j
 
@@ -440,8 +421,6 @@ def lA (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (j : ℕ) (x : T.L U j) 
     | H v =>
       exact (upEq (U := U) (H := R) (fun n => hm (T'.tr n h) j (cA g n i' j (v n)))
         (fun n => cA g n i j (hm (T.tr n (g.h.mono h)) j (v n)))).2 (Eventually.of_forall fun n => hm_tr_cA g n h j (v n))⟩
-
-theorem lA_coe_apply (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (j : ℕ) (x : T.L U j) (i : ℕ) : (lA U g j x).1 i = uA U g i j (x.1 (g.h.σ i)) := rfl
 
 theorem cohomologyAddHom_smul_of_mem_subring (g : ComplexTower₂.AdditiveTowerHom R₀ T T') (n i j : ℕ) (c : R n) (hc : c ∈ R₀ n) (v : ComplexCohomology (T.X n (g.h.σ i)) j) :
     cA g n i j (c • v) = c • cA g n i j v := by

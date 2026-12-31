@@ -47,9 +47,6 @@ theorem con_of [IsDiscreteValuationRing (OE E)] (hZ : Z.Ok) (Φ : PowerSeriesCel
   exact hZ.con x
 end
 
-theorem notKer {A K : Type} [CommRing A] [CommRing K] {f g : A →+* K} (h : f = g) {b : A} (hb : g b ≠ 0) :
-    b ∉ RingHom.ker f := fun hm => hb (h ▸ hm)
-
 set_option maxHeartbeats 1000000 in
 theorem siegelToInteriorPrime_of_hypotheses (ma : MonomialModuleProperties) (liw : LocalIwahoriFactorisation) (pid : PtsId) : SiegelToInteriorPrime := by
   intro us ceb cf sa ze st ee eeb bce brf tm tof tles tl Rk l _ E L _ _ q U _ _ F Z hF hZ hB hgex hT o Φ hΦ hP

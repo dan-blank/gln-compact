@@ -202,7 +202,6 @@ theorem rat_inj : Function.Injective (rationalToAdelicGL₅ E (n + 1)) := fun a 
 theorem nonempty_complexPlaces : Nonempty (AutomorphicRepresentationsGL.CP E) := by
   obtain ⟨w⟩ : Nonempty (InfinitePlace E) := inferInstance
   exact ⟨⟨w, IsTotallyComplex.isComplex w⟩⟩
-theorem map_inj (i : AutomorphicRepresentationsGL.CP E) : Function.Injective (AutomorphicRepresentationsGL.coE i) := (AutomorphicRepresentationsGL.coE i).injective
 theorem eH_xA_mem_parS_iff (i : AutomorphicRepresentationsGL.CP E) (σ : Finset ℕ) (γ : GLq E (n + 1)) (k : ℤ) :
     (UnitaryTraceFormula.eH E n (xA γ k)).1 i ∈ standardParabolic ℂ (n + 1) σ ↔ γ ∈ standardParabolic E (n + 1) σ := by
   rw [archimedean_component_eq_map_mul_scalar, Subgroup.mul_mem_cancel_right _ (sc_par σ _)]

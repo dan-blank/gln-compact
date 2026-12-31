@@ -25,19 +25,6 @@ theorem cf_C_smul (c : R) (f : PowerSeriesModuleOperator.PowerSeriesBaseChange R
   | tmul g x => rw [TensorProduct.smul_tmul', smul_eq_mul, cf_tmul_eq_coeff_smul, cf_tmul_eq_coeff_smul, coeff_C_mul, mul_smul]
   | add f g hf hg => rw [smul_add, map_add, map_add, Pi.add_apply, Pi.add_apply, hf, hg, smul_add]
 
-theorem moduleCoeff_X_smul (f : PowerSeriesModuleOperator.PowerSeriesBaseChange R M) (m : ℕ) :
-    cf M ((X : R⟦X⟧) • f) m = if m = 0 then 0 else cf M f (m - 1) := by
-  induction f using TensorProduct.induction_on with
-  | zero => simp
-  | tmul g x =>
-    rw [TensorProduct.smul_tmul', smul_eq_mul, cf_tmul_eq_coeff_smul, cf_tmul_eq_coeff_smul]
-    rcases m with _ | m
-    · simp
-    · simp [coeff_succ_X_mul]
-  | add f g hf hg =>
-    rw [smul_add, map_add, map_add, Pi.add_apply, Pi.add_apply, hf, hg]
-    split_ifs <;> simp
-
 theorem moduleCoeff_phi_smul (a u : R) (f : PowerSeriesModuleOperator.PowerSeriesBaseChange R M) (m : ℕ) :
     cf M (PowerSeriesModuleOperator.phi a u • f) m = a • cf M f m - u • (if m = 0 then 0 else cf M f (m - 1)) := by
   induction f using TensorProduct.induction_on with

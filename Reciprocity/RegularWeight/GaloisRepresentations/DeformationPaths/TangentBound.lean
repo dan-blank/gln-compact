@@ -526,14 +526,6 @@ variable {l : ℕ} [Fact l.Prime] {ι : Type} [Fintype ι] [DecidableEq ι]
 
 def EntriesNormLe₄ (s : ℝ) (M : Matrix ι ι (Ql l)) : Prop := ∀ i j, ‖M i j‖ ≤ s
 
-theorem entriesNormLe_add₄ {s : ℝ} {A B : Matrix ι ι (Ql l)} (hA : EntriesNormLe₄ s A) (hB : EntriesNormLe₄ s B) : EntriesNormLe₄ s (A + B) :=
-  fun i j => (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hA i j) (hB i j))
-
-theorem entriesNormLe_sub₄ {s : ℝ} {A B : Matrix ι ι (Ql l)} (hA : EntriesNormLe₄ s A) (hB : EntriesNormLe₄ s B) : EntriesNormLe₄ s (A - B) :=
-  by
-    rw [sub_eq_add_neg]
-    exact entriesNormLe_add₄ hA fun i j => by rw [Matrix.neg_apply, norm_neg]; exact hB i j
-
 theorem entriesNormLe_mono₄ {s t : ℝ} {A : Matrix ι ι (Ql l)} (h : s ≤ t) (hA : EntriesNormLe₄ s A) : EntriesNormLe₄ t A :=
   fun i j => (hA i j).trans h
 
@@ -553,11 +545,6 @@ theorem entriesNormLe_pow_succ {s : ℝ} {A : Matrix ι ι (Ql l)} (hs : 0 ≤ s
   | n + 1 => by
     rw [pow_succ A, pow_succ s]
     exact entriesNormLe_mul₄ (pow_nonneg hs _) hs (entriesNormLe_pow_succ hs hA n) hA
-
-theorem entriesNormLe_one_pow {A : Matrix ι ι (Ql l)} (hA : EntriesNormLe₄ 1 A) (n : ℕ) : EntriesNormLe₄ 1 (A ^ n) := by
-  rcases n with _ | n
-  · simpa using entriesNormLe_one₄
-  · simpa using entriesNormLe_pow_succ zero_le_one hA n
 
 theorem entriesNormLe_nsmul {s a : ℝ} {A : Matrix ι ι (Ql l)} (n : ℕ) (ha : ‖(n : Ql l)‖ ≤ a) (hs : 0 ≤ s)
     (hA : EntriesNormLe₄ s A) : EntriesNormLe₄ (a * s) (n • A) := fun i j => by

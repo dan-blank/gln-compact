@@ -27,9 +27,6 @@ def modifiedLattice (ι : R →+* D) (G : Matrix (Fin n) (Fin n) D) : Submodule 
     rw [Matrix.mulVec_smul, ← hy]
     funext i; simp
 
-theorem mem_modifiedLattice {ι : R →+* D} {G : Matrix (Fin n) (Fin n) D} {x : Fin n → R} :
-    x ∈ modifiedLattice ι G ↔ ∃ y : Fin n → D, (fun i => ι (x i)) = G *ᵥ y := Iff.rfl
-
 theorem pow_smul_mem_modifiedLattice {ι : R →+* D} {G G' : Matrix (Fin n) (Fin n) D} {ξ v : D} {τ : R} {h : ℕ}
     (hτ : ι τ = v * ξ) (hG : G * G' = ξ ^ h • (1 : Matrix (Fin n) (Fin n) D)) (x : Fin n → R) :
     τ ^ h • x ∈ modifiedLattice ι G := by
@@ -261,8 +258,6 @@ instance instSyn (ν : RingNorm R) : NormedCommRing (Syn ν) :=
   { (ν.toNormedRing : NormedRing R) with mul_comm := mul_comm (G := R) }
 
 def toS (ν : RingNorm R) : R →+* Syn ν := RingHom.id R
-
-theorem norm_toS (ν : RingNorm R) (a : R) : ‖toS ν a‖ = ν a := rfl
 
 def ringNormCompletionHom (ν : RingNorm R) : R →+* Completion (Syn ν) := Completion.coeRingHom.comp (toS ν)
 
@@ -630,9 +625,6 @@ def toAnnulusRings : AnnulusRings p F where
   dense2 := dense2B P
   carry := carryB P
 
-theorem toAnnulusRings_e : (toAnnulusRings P).e = 1 := rfl
-theorem toAnnulusRings_ρ : (toAnnulusRings P).ρ = P.ρ := rfl
-
 def toAnnulusRingHom : R →+* (toAnnulusRings P).B := ringNormCompletionHom P.nmax
 
 theorem norm_jB_eq_max (r : R) : ‖toAnnulusRingHom P r‖ = max (P.n1 r) (P.n2 r) := norm_cpl_eq_ringNorm P.nmax r
@@ -805,10 +797,6 @@ abbrev jA : Ainf p →+* Rg p := algebraMap (Ainf p) (Rg p)
 theorem teichmuller_mul_tilt (x y : Fl p) : PadicHodge.tm (x * y) = PadicHodge.tm x * PadicHodge.tm y :=
   map_mul (WittVector.teichmuller p) x y
 theorem teichmuller_one_eq_one : PadicHodge.tm (1 : Fl p) = 1 := map_one (WittVector.teichmuller p)
-theorem teichmuller_zero_eq_zero : PadicHodge.tm (0 : Fl p) = 0 := by simp
-theorem teichmuller_pow_tilt (x : Fl p) (n : ℕ) : PadicHodge.tm (x ^ n) = PadicHodge.tm x ^ n :=
-  map_pow (WittVector.teichmuller p) x n
-
 theorem teichmuller_mem_submonoid {x : Fl p} (hx : x ≠ 0) : PadicHodge.tm x ∈ TeichmullerPrimePowSubmonoid p := ⟨x, 0, hx, by simp⟩
 theorem p_mem : (p : Ainf p) ∈ TeichmullerPrimePowSubmonoid p := ⟨1, 1, one_ne_zero, by simp [teichmuller_one_eq_one]⟩
 

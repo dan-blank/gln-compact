@@ -493,8 +493,6 @@ namespace LiftChainLocalSteps
 theorem taylorWilesPrimesInjective_holds : T.TaylorWilesPrimesInjective :=
   TwP2.taylorWilesPrimesInjective_of GreenbergWiles₄.TaylorWilesSubstatementProofs.epsChar GreenbergWiles₄.ltEx_holds GreenbergWiles₄.kill_holds GreenbergWiles₄.TaylorWilesSubstatementProofs.sel FramedDeformation.tameEx_holds
 
-theorem taylorWilesDataForChain_holds : T.TaylorWilesDataForChain := taylorWilesDataForChain_of_injective taylorWilesPrimesInjective_holds
-
 end LiftChainLocalSteps
 end FramedDeformation
 

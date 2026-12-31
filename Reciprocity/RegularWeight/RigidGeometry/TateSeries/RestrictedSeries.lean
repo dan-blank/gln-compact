@@ -53,20 +53,4 @@ theorem mem_restrictedSeriesSubalgebra {f : MvPowerSeries ι A} : f ∈ Restrict
 def Res (R : Type*) [CommRing R] [IsLocalRing R] (σ : Type*) : Subalgebra R (MvPowerSeries σ R) :=
   RestrictedSeriesSubalgebra (IsLocalRing.maximalIdeal R) σ
 
-theorem coeff_mul_mem_of_left {J : Ideal A} {f g : MvPowerSeries ι A}
-    (hf : ∀ j, MvPowerSeries.coeff j f ∈ J) (n : ι →₀ ℕ) : MvPowerSeries.coeff n (f * g) ∈ J := by
-  classical
-  rw [MvPowerSeries.coeff_mul]
-  exact Submodule.sum_mem _ fun p _ => Ideal.mul_mem_right _ _ (hf p.1)
-
-theorem coeff_pow_mem {g : MvPowerSeries ι A} (hg : ∀ j, MvPowerSeries.coeff j g ∈ I) (k : ℕ)
-    (n : ι →₀ ℕ) : MvPowerSeries.coeff n (g ^ k) ∈ I ^ k := by
-  classical
-  induction k generalizing n with
-  | zero =>
-    simp only [pow_zero, Ideal.one_eq_top, Submodule.mem_top]
-  | succ k ih =>
-    rw [pow_succ (I) k, pow_succ g k, MvPowerSeries.coeff_mul]
-    exact Submodule.sum_mem _ fun p _ => Ideal.mul_mem_mul (ih p.1) (hg p.2)
-
 end ChangeOfWeight.TateRestrictedSeries

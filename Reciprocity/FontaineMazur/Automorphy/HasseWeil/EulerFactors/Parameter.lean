@@ -1,7 +1,8 @@
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Places
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Induction
 import Reciprocity.FontaineMazur.Automorphy.Poles.Induced
-import Reciprocity.FontaineMazur.Local.Parameters.Main
+import Reciprocity.FontaineMazur.Local.Parameters.Archimedean.Main
+import Reciprocity.FontaineMazur.Local.Parameters.WeilDeligne.GaloisAwayFromEll
 
 noncomputable section
 

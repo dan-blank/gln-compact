@@ -334,14 +334,8 @@ theorem cm_comm {B B' : Type} [CommRing B] [Algebra ℤ_[p] B] [CommRing B'] [Al
   | tmul a b => simp [coeffTensorMap, h]
   | add a b h1 h2 => simp only [map_add, h1, h2]
 
-theorem tensor_map_aux_identity {B : Type} [CommRing B] [Algebra ℤ_[p] B] (f : B →ₐ[ℤ_[p]] B) :
-    algClosureTensorMap (R := ℤ_[p]) f = coeffTensorMap (Qp p) f := rfl
-
 theorem frobeniusTensorBcris_pow_apply (k : ℕ) (x : EichlerShimuraIwahori.BQ p) : (frobeniusTensorBcris ^ k) x = (frobeniusTensorBcris (p := p))^[k] x := by
   rw [AlgHom.coe_pow]
-
-theorem frobeniusTensorBcris_pow_algebraMap (k : ℕ) (c : Qp p) : (frobeniusTensorBcris ^ k) (algebraMap (Qp p) (EichlerShimuraIwahori.BQ p) c) = algebraMap _ _ c :=
-  AlgHom.commutes _ c
 
 theorem galois_frobeniusTensorBcris_pow (g : Γ p) (k : ℕ) (x : EichlerShimuraIwahori.BQ p) :
     algClosureTensorMap (σB g) ((frobeniusTensorBcris ^ k) x) = (frobeniusTensorBcris ^ k) (algClosureTensorMap (σB g) x) := by
@@ -735,10 +729,6 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} {k : Fld} {P : Ideal Zb} {j : Qb →
 theorem sst_of_forall_SSt_locH (a : LocalLiftingRing.At p k P) {ρ : Rep n (Ol p)}
     (h : ∀ j, Ind j P → SSt (localGaloisComap j k P) (localPullbackRep j ρ)) : sst n p k P ρ :=
   ⟨loc_of a fun j hj => (h j hj).1, h⟩
-
-theorem semistable_of_one_embedding (hL : T.HodgeTateDeRhamProperties p) (h : Ind j P) (fd : FiniteDimensional ℚ k) {ρ : Rep n (Ol p)}
-    (c : SSt (localGaloisComap j k P) (localPullbackRep j ρ)) : sst n p k P ρ :=
-  sst_of_forall_SSt_locH ⟨fd, h.max, Ind.mem h⟩ fun _ h' => (local_properties_change_embedding hL h h' ρ).2.1 c
 
 theorem monodromyBound_independent_of_embedding (hL : T.HodgeTateDeRhamProperties p) (h : Ind j P) {j' : Qb →+* Ql p} (h' : Ind j' P) [FiniteDimensional ℚ k]
     (J : Matrix (Fin n) (Fin n) ℤ) (ρ : Rep n (Ol p)) :

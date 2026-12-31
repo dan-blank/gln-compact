@@ -176,9 +176,6 @@ def corner (u : Fin k → Fin l → R) : R := superSum (shear u).val
 theorem corner_add (u u' : Fin k → Fin l → R) : corner (u + u') = corner u + corner u' := by
   rw [corner, shear_add, superSum_mul (shear_mem u) (shear_mem u')]; rfl
 
-theorem map_corner (φ : R →+* S) (u : Fin k → Fin l → R) : φ (corner u) = corner fun i j => φ (u i j) := by
-  rw [corner, corner, ← map_shear]; exact map_superSum φ _
-
 theorem corner_conjBy (u₁ : m.1 ∈ unipotent k R) (u₂ : m.2 ∈ unipotent l R) : corner (conjBy m u) = corner u := by
   have h := superSum_mul (levi_mem u₁ u₂) (shear_mem u)
   rw [levi_mul_shear, superSum_mul (shear_mem _) (levi_mem u₁ u₂)] at h

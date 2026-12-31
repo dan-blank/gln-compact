@@ -505,8 +505,6 @@ def permHom {M : Type} [Group M] (ψ : M →* (V ≃ₗ[K] V)) (S : Finset (Subm
       simp only; rw [← map_mul', mul_inv_cancel, map_one']) }
   map_one' := Equiv.ext fun l => Subtype.ext (map_one' ψ l)
   map_mul' a b := Equiv.ext fun l => Subtype.ext (map_mul' ψ a b l)
-theorem permHom_apply {M : Type} [Group M] (ψ : M →* (V ≃ₗ[K] V)) (S : Finset (Submodule K V)) hS m l :
-    ((permHom ψ S hS m l : S) : Submodule K V) = (l : Submodule K V).map (ψ m : V →ₗ[K] V) := rfl
 end
 end EichlerShimuraIwahori.MonomialAnnihilation
 

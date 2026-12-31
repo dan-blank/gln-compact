@@ -1,2 +1,2 @@
-import Reciprocity.AllWeights.Assembly.MainTheorems.TransferTheorems
-import Reciprocity.AllWeights.AutomorphicForms.Transfers.StrongArtin
+import Reciprocity.AllWeights.AutomorphicForms.Transfers.Main
+import Reciprocity.AllWeights.AutomorphicForms.Transfers.EveryField

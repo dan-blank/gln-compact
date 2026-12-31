@@ -100,14 +100,6 @@ theorem mem_std (c : Fin IwahoriModel.Rank.r) (v : BlockIndex₅ → F) :
       · simp [h1 i hi]
     · simp [h2 j]
 
-theorem mem_one (c : Fin IwahoriModel.Rank.r) (v : BlockIndex₅ → F) :
-    v ∈ standardIsotropicSubspace F c ↔ (∀ i, ¬ i ≤ c → v (Sum.inl i) = 0) ∧ ∀ j, v (Sum.inr j) = 0 := mem_std c v
-
-theorem mem_two (c : Fin IwahoriModel.Rank.r) (hc : ∀ i, i ≤ c) (v : BlockIndex₅ → F) :
-    v ∈ standardIsotropicSubspace F c ↔ ∀ j, v (Sum.inr j) = 0 := by
-  rw [mem_std]
-  exact ⟨fun h => h.2, fun h => ⟨fun i hi => (hi (hc i)).elim, h⟩⟩
-
 theorem place_split (x : BlockIndex₅ → ℂ) : x = Sum.elim (fun i => x (Sum.inl i)) (fun i => x (Sum.inr i)) := by
   ext i; rcases i with i | i <;> rfl
 

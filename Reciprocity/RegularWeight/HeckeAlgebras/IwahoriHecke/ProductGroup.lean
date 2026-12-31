@@ -438,11 +438,6 @@ theorem piecewiseOne_insert {S : Finset ι} {i : ι} (hi : i ∉ S) (g : ∀ i, 
 omit D in
 theorem piecewiseOne_apply_of_notMem {S : Finset ι} {i : ι} (hi : i ∉ S) (g : ∀ i, G i) : piecewiseOne S g i = 1 := by simp [piecewiseOne, hi]
 
-theorem mo_piecewiseOne {g : ∀ i, G i} (hg : ∀ i, Mo i (g i)) (S : Finset ι) (i : ι) : Mo i (piecewiseOne S g i) := by
-  by_cases h : i ∈ S
-  · simpa [piecewiseOne, h] using hg i
-  · simpa [piecewiseOne, h] using D.monoidOneMem i
-
 theorem mo_mulSingle_apply {i : ι} {h : G i} (hh : Mo i h) (j : ι) : Mo j (Pi.mulSingle i h j) := by
   by_cases e : j = i
   · subst e; simpa using hh

@@ -314,8 +314,6 @@ variable {A R Γ : Type} [CommRing A] [CommRing R] [Group Γ]
 def prj (𝔞 : Ideal R) (N : Rep.{0} R Γ) : N ⟶ (idealQuotientRepFunctor 𝔞).obj N :=
   Rep.ofHom ⟨(Submodule.mkQ _ : N.V →ₗ[R] N.V ⧸ (𝔞 • ⊤ : Submodule R N.V)), fun _ => LinearMap.ext fun _ => rfl⟩
 
-theorem prj_apply (𝔞 : Ideal R) (N : Rep.{0} R Γ) (v : N.V) : (prj 𝔞 N).hom v = Submodule.Quotient.mk v := rfl
-
 def zeroRepHom (N N' : Rep.{0} R Γ) : N ⟶ N' :=
   Rep.ofHom ⟨(0 : N.V →ₗ[R] N'.V), fun γ => LinearMap.ext fun v => by simp⟩
 
@@ -460,23 +458,14 @@ def nq (𝔞 𝔟 : Ideal R) (c : R) (N : Rep.{0} R Γ)
       show _ = Submodule.Quotient.mk (N.ρ γ (c • v))
       rw [map_smul])⟩
 
-theorem nq_hom_quotient_mk (𝔞 𝔟 : Ideal R) (c : R) (N : Rep.{0} R Γ) (h) (v : N.V) :
-    (nq 𝔞 𝔟 c N h).hom (Submodule.Quotient.mk v) = c • Submodule.Quotient.mk v := rfl
-
 def sq (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (c : R) (X : ModuleCat.{0} A) : F.obj X ⟶ (SmulRangeFunctor F c).obj X :=
   Rep.ofHom ⟨LinearMap.codRestrict (smulRange₂ c (F.obj X).V) (c • LinearMap.id) (fun v => LinearMap.mem_range_self _ v),
     fun γ => LinearMap.ext fun v => Subtype.ext (by
       show c • (F.obj X).ρ γ v = (F.obj X).ρ γ (c • v)
       rw [map_smul])⟩
 
-theorem sq_val (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (c : R) (X : ModuleCat.{0} A) (v : (F.obj X).V) :
-    ((sq F c X).hom v).1 = c • v := rfl
-
 def iq (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (c : R) (X : ModuleCat.{0} A) : (SmulRangeFunctor F c).obj X ⟶ F.obj X :=
   Rep.ofHom ⟨Submodule.subtype _, fun _ => LinearMap.ext fun _ => rfl⟩
-
-theorem iq_hom_apply_eq_coe (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (c : R) (X : ModuleCat.{0} A) (v : (SmulRangeFunctor F c).obj X) :
-    (iq F c X).hom v = v.1 := rfl
 
 end ScalarImageSubmodule
 end Classicality

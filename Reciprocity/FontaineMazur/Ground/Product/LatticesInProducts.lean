@@ -40,11 +40,6 @@ theorem relVal_lat_le : relVal (t.lat Y Z) (t.lat Y' Z') ≤ F.dim * relVal Y Y'
 theorem dist_lat_le : dist (t.lat Y Z) (t.lat Y' Z') ≤ F.dim * dist Y Y' + E.dim * dist Z Z' :=
   (dist_triangle _ (t.lat Y' Z) _).trans_eq (by simp)
 
-@[fun_prop] theorem continuous_lat {α : Type*} [TopologicalSpace α] {Y : α → E.Lat} {Z : α → F.Lat}
-    (hY : Continuous Y) (hZ : Continuous Z) : Continuous fun a => t.lat (Y a) (Z a) :=
-  continuous_iff_continuousAt.2 fun a => tendsto_iff_dist_tendsto_zero.2 <|
-    squeeze_zero (fun _ => dist_nonneg) (fun _ => t.dist_lat_le ..) (Continuous.tendsto' (by fun_prop) _ _ (by simp))
-
 variable {Y Z δ} in
 theorem boundedBy_lat {η : Λ} (hY : Y.BoundedBy δ) (hZ : Z.BoundedBy η) : (t.lat Y Z).BoundedBy (δ + η) :=
   ⟨add_nonneg hY.1 hZ.1, by simpa [vadd_vadd, add_comm] using t.lat_mono hY.2 hZ.2,
@@ -53,10 +48,6 @@ theorem boundedBy_lat {η : Λ} (hY : Y.BoundedBy δ) (hZ : Z.BoundedBy η) : (t
 theorem red_left : (t.left S).red δ = t.lat (S.red δ) F.o := by simp [Sub.red, ← cut_left]
 
 theorem red_right : (t.right T).red δ = t.lat E.o (T.red δ) := t.swap.red_left T δ
-
-theorem window_left : (t.left S).window δ = t.lat (S.window δ) F.o := by simp [Sub.window, ← cut_left]
-
-theorem window_right : (t.right T).window δ = t.lat E.o (T.window δ) := t.swap.window_left T δ
 
 @[simp] theorem lengthMod_left : lengthMod δ (t.left S) (t.left S') = F.dim * lengthMod δ S S' := by
   simp [lengthMod, red_left]
@@ -79,10 +70,6 @@ theorem red_right_le (h : T.red δ ≤ T'.red δ) : (t.right T).red δ ≤ (t.ri
 
 theorem mapLength_left : mapLength (t.left S) (t.lat Y Z) (t.left S') (t.lat Y' Z) = F.dim * mapLength S Y S' Y' := by
   rw [mapLength, ← sup_lat, cut_left, cut_left, relVal_lat_left, mapLength]
-
-theorem mapLength_right :
-    mapLength (t.right T) (t.lat Y Z) (t.right T') (t.lat Y Z') = E.dim * mapLength T Z T' Z' :=
-  t.swap.mapLength_left T T' Z Z' Y
 
 theorem eq_of_finDeg {f g : E.Sub → F.Sub → ℝ} (hf : Continuous fun p : E.Sub × F.Sub => f p.1 p.2)
     (hg : Continuous fun p : E.Sub × F.Sub => g p.1 p.2) (h : ∀ S T, S.FinDeg → T.FinDeg → f S T = g S T) :
@@ -114,9 +101,6 @@ theorem vol_sup : (t.lat Y Z).vol (t.left S ⊔ t.right T) =
     (F.dim - val T) * Y.vol S + (E.dim - val S) * Z.vol T + val S * val Z + val T * val Y := by
   have := t.vol_sup_add_vol_inf S T Y Z
   rw [vol_inf, vol_left, vol_right] at this; linarith
-
-theorem val_cut_left : val ((t.left S).cut (t.lat Y Z) (t.lat Y Z')) = val (t.lat Y Z') + val S * relVal Z Z' := by
-  rw [Sub.val_cut, ← lat_inf, vol_left, vol_left, relVal]; ring
 
 end
 
@@ -243,10 +227,6 @@ theorem lengthMod_inf_sup_le :
   (lengthMod_mono le_rfl le_rfl (sup_le_sup_right (t.left_mono inf_le_right) _)).trans_eq
     (t.lengthMod_inf_sup_of_le hδ inf_le_left T T')
 
-theorem lengthMod_inf_sup_le' :
-    lengthMod δ (t.left S ⊓ t.right T) (t.left S' ⊔ t.right T') ≤ lengthMod δ S S' * relVal T T' := by
-  rw [inf_comm, sup_comm, mul_comm]; exact t.swap.lengthMod_inf_sup_le hδ T T' S S'
-
 variable {S S'} in
 theorem distributes_red_red (zero : contact δ S S' = 0) {Z : F.Lat} (hZ : Z ∈ Icc (-δ +ᵥ F.o) F.o) :
     Distributes (t.lat E.o Z) ((t.left S).red δ) ((t.left S').red δ) := by
@@ -362,12 +342,6 @@ theorem cut_sup (X : P.Lat) :
   obtain ⟨Δ, h, h'⟩ := ((t.lat Y Z).eventually_boundedBy.and X.eventually_boundedBy).exists
   simp only [Sub.cut_eq_window _ h h', t.window_sup h.1, inf_comm _ (t.lat Y Z)]
   rw [(t.distributes_window_window S T h).inf_sup, ← sup_sup_distrib_right]
-
-theorem cut_inf {X : P.Lat} (le : t.lat Y Z ≤ X) :
-    (t.left S ⊓ t.right T).cut X (t.lat Y Z) = (t.left S).cut X (t.lat Y Z) ⊓ (t.right T).cut X (t.lat Y Z) := by
-  obtain ⟨Δ, h, h'⟩ := ((t.lat Y Z).eventually_boundedBy.and X.eventually_boundedBy).exists
-  simp only [Sub.cut_eq_window _ h' h, sup_comm _ (t.lat Y Z), ← sup_inf_assoc_of_le _ le]
-  rw [t.window_inf h.1, (t.distributes_window_window S T h).sup_inf, ← inf_inf_distrib_right]
 
 end
 

@@ -87,13 +87,4 @@ theorem IsNull.exists_abs_zeroTerm_cutoff_le (hN : IsNull N) (hs : IsSmooth N) :
     linarith
   · rw [integral_const_mul]; linarith [exp_pos (u / 2 - n)]
 
-theorem IsNull.eventually_abs_pairing_cutoff_le (hN : IsNull N) (hs : IsSmooth N) {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ u, |pairing (cutoff n N) u - (exp u * deg (cutoff n N) + wt (cutoff n N))| ≤
-      ε * exp (u / 2) := by
-  obtain ⟨C, -, hC⟩ := hN.exists_abs_zeroTerm_cutoff_le hs
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually
-    ((tendsto_exp_neg_atTop_nhds_zero.const_mul C).eventually_le_const (u := ε) (by simpa))] with n hn u
-  grw [(hs.isTest_cutoff n).isSmooth.pairing_eq, sub_sub_cancel_left, abs_neg, hC, ← hn, sub_eq_add_neg, exp_add]
-  linarith
-
 end FontaineMazurTheory.Weil

@@ -492,48 +492,9 @@ theorem basicE : Basic :=
   ⟨fCm, fGal, fAb, fQuad, fFrob, fDense, frattiniAvoidField_of fGal fAb, aBn, aJh, aTw, o, i, aCliff fGal fAb aBn,
     aPol fCm fGal fAb aBn o i aJh, aMs⟩
 
-theorem symP : PolarisedSymmetricMonodromy := by
-  intro p _ n F ι w η ρ hF hρ hs hη polarization_condition c hc P hP hpP
-  have B := basicE
-  obtain ⟨hnf, hcm⟩ := hF
-  have hN : Nice F := ⟨hnf, Or.inr hcm⟩
-  have hfin := AlmostEverywhereUntwisting.nice_fin hN
-  obtain ⟨τ, hd⟩ := (B.ops p n F ρ hfin hρ).2.1.1
-  obtain ⟨X, hX⟩ := PolarisationCharacter.polIso B hN hρ hs hη polarization_condition hd hc
-  haveI : FiniteDimensional ℚ F := hfin
-  obtain ⟨L0, N0, t, hL0, hN0, hexp⟩ := GrothendieckMonodromy₂.grothendieck_monodromy_exp F P hP hpP ρ hρ
-  obtain ⟨Y, hY⟩ := NilpotentSkewForm.nilpotent_conj_neg_transpose N0 hN0
-  obtain ⟨Nη, hNη, -, hη1⟩ := hη.2.1
-  have hG := B.gal.1
-  have hfin2 : IsFiniteOverRat (F ⊔ L0) := (hG F L0).2.2.1 hfin hL0
-  refine ⟨F ⊔ L0 ⊔ Nη, le_sup_left.trans le_sup_left, (hG _ Nη).2.2.1 hfin2 hNη, X * Y, fun g hg => ?_⟩
-  obtain ⟨hgI, hgL⟩ := Subgroup.mem_inf.1 hg
-  rw [(hG _ Nη).2.1, (hG F L0).2.1] at hgL
-  obtain ⟨⟨hgF, hgL0⟩, hgN⟩ := hgL
-  have heps : eps p g = 1 := (((B.frob F hfin).1 P hP).2.2.2.2.2.2 p hpP).2 g hgI
-  have hχ : PolarisationCharacter.polarisationChar ι w η g = 1 := by
-    apply Units.ext
-    rw [PolarisationCharacter.polarisationChar_val B, heps, hη1 g hgN]
-    simp
-  have hτ : τ g = Y * ρ g * Y⁻¹ := by
-    apply Units.ext
-    rw [hd g hgF, Units.val_mul, Units.val_mul]
-    exact GrothendieckMonodromy₂.dual_exp (ρ g) Y N0 (t g) hN0 (hexp g ⟨hgI, hgF⟩ hgL0) hY
-  rw [hX g hgF, twRep, hχ, map_one, one_mul, hτ]
-  group
-
 end BasicLawsAssembly
 end NonPolarizableAndCovers
 end
-end
-section
-namespace NonPolarizableAndCovers
-
-theorem endWeightsOfSymmetricCase_holds : NonPolarizableAndCovers.EndWeightsOfSymmetricCase := EndomorphismWeights.endWeightsOfSymmetricCase_proof
-
-theorem polarisedSymmetricMonodromy_holds : NonPolarizableAndCovers.PolarisedSymmetricMonodromy := BasicLawsAssembly.symP
-
-end NonPolarizableAndCovers
 end
 section
 open scoped Matrix

@@ -83,9 +83,6 @@ def polynomialHeckeAlgHom : MvPolynomial (Fin N ⊕ Fin N) ℚ →ₐ[ℚ] Modul
     rw [Algebra.algebraMap_eq_smul_one]
     exact rel_uniq (rel_polynomialHeckeOperator a _) h
 
-set_option synthInstance.maxHeartbeats 200000 in
-theorem polynomialHeckeAlgHom_apply (P : MvPolynomial (Fin N ⊕ Fin N) ℚ) : polynomialHeckeAlgHom a P = idealizerLeftMul ⟨a.op P, a.mem P⟩ := rfl
-
 end IwahoriHeckeBernstein
 end IntegralDuality
 

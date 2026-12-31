@@ -83,13 +83,6 @@ theorem mono (h : MatchesOutside σ bad w τ Z) (le : ∀ q ∈ bad, q.Prime →
   exact ⟨⟨⟨le _ h.ell_mem Fact.out, h.isOpen, inertia.trans h.inertia_le, h.isTrace, h.continuous, fun g k => h.unramified g (inertia k),
     fun k => h.pure (frob k)⟩, h.rational.imp fun _ e => ⟨e.1, fun k => e.2 (frob k)⟩⟩, fun v k => eq v (good v.residueChar_prime k)⟩
 
-theorem congr (h : MatchesOutside σ bad w τ Z) (eq : ∀ v : Place F, v.residueChar ∉ bad → Z v = Z' v) : MatchesOutside σ bad w τ Z' :=
-  ⟨h.1, fun v good => eq v good ▸ h.2 v good⟩
-
-protected theorem product (h : MatchesOutside σ bad w τ Z) (h' : MatchesOutside σ bad w' τ' Z') :
-    MatchesOutside σ bad (w + w') (τ * τ') (product Z Z') :=
-  ⟨h.1.mul h'.1, fun v good ψ hψ i => by rw [powerSum_product, ← h.2 v good ψ hψ, ← h'.2 v good ψ hψ, Pi.mul_apply, map_mul]; ring⟩
-
 protected theorem baseChangeTo (h : MatchesOutside σ bad w τ Z) (E : Type) [Field E] [NumberField E] [Algebra F E] [Algebra E Ω]
     [IsScalarTower F E Ω] (ramified : ∀ q : ℕ, q.Prime → (q : ℤ) ∣ discr E → q ∈ bad) :
     MatchesOutside σ bad w (res (inclusion Ω E).range τ) (baseChangeTo E Z) := by

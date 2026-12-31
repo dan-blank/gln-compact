@@ -27,7 +27,6 @@ def hL (t : MonoidAlgebra ℂ Gf) : Frm G Gf ι δ →ₗ[ℂ] Frm G Gf ι δ wh
   map_smul' s c := by
     funext x
     exact congrFun (map_smul (ArithmeticGroupCohomology.transl (Finset ι × δ → ℂ) t) s (fun y => c (x.1, y))) x.2
-theorem hL_apply_eq_heck (t : MonoidAlgebra ℂ Gf) (c : Frm G Gf ι δ) : hL t c = heckeActionForm t c := rfl
 theorem heckeActionForm_add (t : MonoidAlgebra ℂ Gf) (c c' : Frm G Gf ι δ) : heckeActionForm t (c + c') = heckeActionForm t c + heckeActionForm t c' := map_add (hL t) c c'
 theorem heckeActionForm_sub (t : MonoidAlgebra ℂ Gf) (c c' : Frm G Gf ι δ) : heckeActionForm t (c - c') = heckeActionForm t c - heckeActionForm t c' := map_sub (hL t) c c'
 theorem heckeActionForm_smul (t : MonoidAlgebra ℂ Gf) (s : ℂ) (c : Frm G Gf ι δ) : heckeActionForm t (s • c) = s • heckeActionForm t c := map_smul (hL t) s c

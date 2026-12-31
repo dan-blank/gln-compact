@@ -321,9 +321,6 @@ def TrAt {X Z : SmallScheme₂} (s : TruncationPiece X) (x : Z ⟶ X) {K : D Λ 
   ∃ (v : Z ⟶ s.Y) (hv : v ≫ s.Y.ι = x) (a : DerivedArrowOver v 0 N (s.inn K)) (c : DerivedArrowOver x 0 N (lc s.t K).P),
     a.comp (s.res K) x 0 hv = e ∧ c.comp (lc s.t K).ρ x 0 = β ∧
       a.comp (DerivedArrowOver.cartesianArrow s.Y.ι (LocalisedObject s.t K)) x 0 hv = c.comp (lc s.t K).ι x 0
-theorem isFr_iff {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {A : IntegralModel₂ O K} (s : TruncationPiece A.M)
-    {Ω : Type} [Field Ω] (x : Sp Ω ⟶ A.M) (e : DerivedArrowOver x 0 (done Λ (Sp Ω)) (s.ob (A.Ψ Λ))) :
-    s.IsFr Λ x e ↔ TrAt Λ s x (A.frm Λ x) e := Iff.rfl
 def TrEx : Prop := PieceCalculus Λ → ∀ ⦃X Z : SmallScheme₂⦄ (s : TruncationPiece X) (x : Z ⟶ X), Set.range x.base ⊆ s.L → ∀ ⦃K : D Λ X⦄, Bdd K →
   ∀ ⦃N : D Λ Z⦄ (β : DerivedArrowOver x 0 N K), ∃! e, TrAt Λ s x β e
 def TrNat : Prop := PieceCalculus Λ → ∀ ⦃X Y Z : SmallScheme₂⦄ ⦃s' : TruncationPiece Y⦄ ⦃g : Y ⟶ X⦄ ⦃s : TruncationPiece X⦄, s'.TruncationPieceLeOver g s →
@@ -684,17 +681,6 @@ theorem trAt_comp {X Z : SmallScheme₂} {s : TruncationPiece X} {x : Z ⟶ X} {
   · rw [asc α c (lc s.t K).ρ (Category.id_comp x) (Category.comp_id x) (Category.comp_id x), h2]
   · rw [asc α a (DerivedArrowOver.cartesianArrow s.Y.ι (LocalisedObject s.t K)) (Category.id_comp v) hv hv, h3,
       asc α c (lc s.t K).ι (Category.id_comp x) (Category.comp_id x) (Category.comp_id x)]
-    rfl
-theorem trAt_comp' {X Z Z' : SmallScheme₂} {s : TruncationPiece X} {x : Z ⟶ X} {K : D Λ X} {N : D Λ Z} {N' : D Λ Z'}
-    {β : DerivedArrowOver x 0 N K} {e : DerivedArrowOver x 0 N (s.ob K)} (h : FibreTransportAtPoint.TrAt Λ s x β e) {p : Z' ⟶ Z} (α : DerivedArrowOver p 0 N' N)
-    (px : Z' ⟶ X) (hpx : p ≫ x = px) : FibreTransportAtPoint.TrAt Λ s px (α.comp β px 0 hpx) (α.comp e px 0 hpx) := by
-  obtain ⟨v, hv, a, c, h1, h2, h3⟩ := h
-  have hv' : (p ≫ v) ≫ s.Y.ι = px := by rw [Category.assoc, hv, hpx]
-  refine ⟨p ≫ v, hv', α.comp a (p ≫ v) 0, α.comp c px 0 hpx, ?_, ?_, ?_⟩
-  · rw [asc α a (s.res K) rfl hv hv', h1]
-  · rw [asc α c (lc s.t K).ρ hpx (Category.comp_id x) (Category.comp_id px), h2]
-  · rw [asc α a (DerivedArrowOver.cartesianArrow s.Y.ι (LocalisedObject s.t K)) rfl hv hv', h3,
-      asc α c (lc s.t K).ι hpx (Category.comp_id x) (Category.comp_id px)]
     rfl
 theorem le_id {X : SmallScheme₂} (s : TruncationPiece X) : s.TruncationPieceLeOver (𝟙 X) s := fun _ ↦ ⟨fun h ↦ h, fun h _ ↦ ⟨h, fun h ↦ h, fun h ↦ h⟩⟩
 end TransportAtComposition

@@ -24,9 +24,6 @@ def baseChange (R : Type) [CommRing R] [Algebra O R] (δ : Derivation O B B) : D
       | add a b ha hb => simp only [mul_add, map_add, ha, hb, smul_eq_mul]; ring
       | tmul s b => simp [tmul_add, mul_comm r s]
 
-theorem baseChange_tmul (R : Type) [CommRing R] [Algebra O R] (δ : Derivation O B B) (r : R) (b : B) :
-    baseChange R δ (r ⊗ₜ b) = r ⊗ₜ δ b := rfl
-
 theorem exists_primitive [IsDomain O] [IsDiscreteValuationRing O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
     {f : MvPolynomial (Fin (N + 1)) K} (hf : f ≠ 0) :
     ∃ (g : MvPolynomial (Fin (N + 1)) O) (c : K), g.map (IsLocalRing.residue O) ≠ 0 ∧ g.map (algebraMap O K) = C c * f := by

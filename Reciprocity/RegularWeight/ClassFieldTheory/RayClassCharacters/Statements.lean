@@ -113,10 +113,6 @@ namespace Classicality
 abbrev PrimeToPFunctor.int {A Γ 𝒢 σ Y : Type} [CommRing A] [Group Γ] [Group 𝒢] [MulAction Γ Y] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)]
     (𝒳 : PrimeToPFunctor A Γ U R) (P : HeckeMonoidDatum Γ 𝒢 σ) (𝒮 : IntegralDuality.InvariantDownwardFamily Γ Y) (M : ProfiniteCoefficientModule A P.Δ) :=
   (𝒳.tw P M).rel (𝒜 := IntegralDuality.InvariantDownwardFamily.all) (ℬ := 𝒮) (𝒜' := IntegralDuality.InvariantDownwardFamily.all) (ℬ' := IntegralDuality.InvariantDownwardFamily.emp) (fun _ x => x) fun _ _ x => False.elim x
-def evL {O S : Type} [CommRing O] [CommRing S] [Algebra O S] {q m : ℕ} (t : PlaceRankIndex q m → Sˣ) : LaurentRingAtQ O q m →ₐ[O] S :=
-  AddMonoidAlgebra.lift O S _ ((Units.coeHom S).comp
-    { toFun := fun e => ∏ z, t z ^ Multiplicative.toAdd e z, map_one' := by simp
-      map_mul' := fun x y => by simp [zpow_add, Finset.prod_mul_distrib] })
 def laurentVar (O : Type) [CommRing O] {q m : ℕ} (z : PlaceRankIndex q m) : LaurentRingAtQ O q m := AddMonoidAlgebra.single (Pi.single z 1) 1
 def BlkInv {O : Type} [CommRing O] {q N : ℕ} (B : Finset (Fin N)) (x : LaurentRingAtQ O q N) : Prop :=
   ∀ w : NormFunctor.WQ q N, (∀ i l, (w • ((i, l) : PlaceRankIndex q N)).2 ∈ B ↔ l ∈ B) → AddMonoidAlgebra.mapDomain (fun e y => e (w⁻¹ • y)) x = x

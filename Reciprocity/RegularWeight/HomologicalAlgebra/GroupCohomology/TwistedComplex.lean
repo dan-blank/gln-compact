@@ -35,8 +35,6 @@ def twMap {M N : Rep.{0} ℂ Γ} (e : M ⟶ N) (U : Γ →* Matrix δ δ ℂ) : 
   Rep.ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap (twR M U) (twR N U) (mapL e) fun γ F => by
     funext a
     simp only [mapL_apply, twistRep_apply₄, map_sum, map_smul, Rep.hom_comm_apply])
-theorem twMap_apply {M N : Rep.{0} ℂ Γ} (e : M ⟶ N) (U : Γ →* Matrix δ δ ℂ) (F : δ → M) (a : δ) :
-    (twMap e U).hom F a = e.hom (F a) := rfl
 def tw (R : RepComplex ℂ Γ) (U : Γ →* Matrix δ δ ℂ) : RepComplex ℂ Γ where
   X k := twX (R.X k) U
   d k := twMap (R.d k) U
@@ -186,7 +184,6 @@ def eQ : UnitarySubgroupOfUnits (MatrixWithHermitianInvolution E) ≃* UnitaryLi
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
-theorem eQ_val (b : UnitarySubgroupOfUnits (MatrixWithHermitianInvolution E)) : (eQ b).1.val = b.1.val := rfl
 theorem finiteAdelicUnitaryEquiv_rational (b : UnitarySubgroupOfUnits (MatrixWithHermitianInvolution E)) : eGF (rationalUnitaryInclusion b) = IwahoriModel.VH.rationalToAdelicUnitary₂ E (eQ b) := by
   refine Subtype.ext (Units.ext ?_)
   rw [finiteAdelicUnitaryEquiv_val]
@@ -304,11 +301,6 @@ theorem kills_grp {Γ₁ Γ₂ N : Type} [Group Γ₁] [Group Γ₂] [AddCommGro
       rw [hι]
   let I := groupCohomology.mapIso (A := coef a N ι₂) (B := coef a N ι₁) φ e' he b
   exact kills_equiv I.toLinearEquiv.symm c h x
-
-theorem kills_sub {Γ N : Type} [Group Γ] [AddCommGroup N] [Module Λ N] (a : L.Act T) (ι : Γ →* 𝒢)
-    {H K : Subgroup Γ} (hHK : H ≤ K) (b : ℕ) (c : T) (h : ∀ x : coh a N (ι.comp H.subtype) b, c • x = 0) :
-    ∀ x : coh a N ((ι.comp K.subtype).comp (H.subgroupOf K).subtype) b, c • x = 0 :=
-  kills_grp a (Subgroup.subgroupOfEquivOfLe hHK) _ _ (fun g => rfl) b c h
 
 end AnnihilationTransport
 end AutomorphicCohomology

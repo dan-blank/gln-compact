@@ -79,9 +79,6 @@ theorem exists_lift_eq_add : ∃ e, B.lift (B.toTorus r) = r + B.emb e :=
 
 @[simp] theorem mul_radix_pow_div_self : r * B.radix ^ n / B.radix ^ n = r := by ext w; simp
 
-theorem toReal_div (z : B.Digits n) : B.toReal z / B.radix ^ n = B.seed z := by
-  rw [toReal, mul_comm, mul_radix_pow_div_self]
-
 theorem exists_toReal_ofInt (n : ℕ) : ∃ e, B.toReal (B.ofInt n a) = B.emb a + B.radix ^ n * B.emb e :=
   (B.exists_lift_eq_add (B.emb a / B.radix ^ n)).imp fun _ h => by
     rw [toReal, seed, read_ofInt, h, mul_add, radix_pow_mul_div_self]
@@ -107,9 +104,6 @@ theorem mul_emb_self (z : B.Digits n) : B.mul (B.emb a) n n z = algebraMap _ B.A
 @[simp] theorem one_mul_digits (z : B.Digits n) : B.mul 1 n n z = z := by simp [mul_eq]
 
 @[simp] theorem zero_mul_digits (z : B.Digits m) : B.mul 0 m n z = 0 := by simp [mul_eq]
-
-theorem shift_eq_mul (z : B.Digits m) : B.shift m n z = B.mul (B.radix ^ (n - m)) m n z := by
-  rw [radix, ← map_pow, mul_emb, ← shift_ofInt, ofInt_toInt]
 
 theorem shift_ofReal (le : n ≤ m) : B.shift m n (B.ofReal m r) = B.ofReal n r := by
   simp [ofReal, shift_ofInt, Nat.sub_eq_zero_of_le le]
@@ -144,11 +138,6 @@ theorem leading_read {M : Type} [AddCommGroup M] [Module B.Adic M] (t : ℕ) (l 
     (f : B.Level M n) : B.leading n (B.read n l f) = B.atLevel n l f := by
   rw [← read_atLevel]
   exact B.ofReal_toReal _
-
-theorem leading_add_read (x : B.Torus) (z : B.Digits n) : B.leading n (x + B.read n .id z) = B.leading n x + z := by
-  obtain ⟨a, rfl⟩ := B.ofInt_surjective n z
-  obtain ⟨r, rfl⟩ := B.toTorus_surjective x
-  rw [read_ofInt, ← map_add, leading_toTorus, leading_toTorus, mul_add, radix_pow_mul_div_self, ofReal_add_emb]
 
 theorem read_leading (t : ℕ) (x : B.Torus) : B.read t .id (B.leading t x) = B.round t x := by
   obtain ⟨r, rfl⟩ := B.toTorus_surjective x

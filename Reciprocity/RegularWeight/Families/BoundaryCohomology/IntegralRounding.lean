@@ -98,9 +98,6 @@ def ValEll : Prop := Classicality.T.ForallBoundedGaloisData fun l _ E L _ _ q U 
   ∃ j₀ : ℤ, ∀ bad : ℕ → Finset ℕ, ∃ ℓ : ℕ → ℕ, (∀ n, (ℓ n).Prime ∧ ℓ n ∉ bad n ∧ MiddleDegreeVanishing.SplitsCompletelyIn L (ℓ n)) ∧
     ∀ j : ℤ, j₀ - Rank.r ≤ j → j ≤ j₀ + 2 * Rank.r + 1 → ∃ g : ∀ n, MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E),
       (∀ n, (g n).map (WeightedShifting.integersInclusion E) = WeightedShifting.siegelSatake l Rank.r (F.PlacesWithAuxiliary n) j (WeightedShifting.gen l (2 * Rank.r) (F.PlacesWithAuxiliary n) (ℓ n))) ∧ yP Z e g ≠ 0
-def PtLev : Prop := Classicality.T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ e : ∀ n, WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n) → F.𝒬₂.I n, IsIndexCompatible F e →
-  ∀ j₀ : ℤ, ∃ cg : ℕ, ∀ n K, ∃ x : MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) →+* FramedDeformation.Trc E K,
-      (∀ o, x (MvPolynomial.C o) = NormFunctor.mkT E K (NormFunctor.incO le_rfl o)) ∧ EllAt F j₀ cg K n x
 def PtEll1 : Prop := Classicality.T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ e : ∀ n, WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n) → F.𝒬₂.I n, IsIndexCompatible F e →
   ∃ (j₀ : ℤ) (cg : ℕ), ∀ (K : ℕ) (x : ∀ n, MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) →+* FramedDeformation.Trc E K),
       FramedDeformation.BoundaryPointStatements₂.ApproximatesPoint (U := U) (fun _ => K) x (yP Z e) → ∀ᶠ n in (U : Filter ℕ), EllAt F j₀ cg K n (x n)
@@ -257,14 +254,6 @@ theorem bound_ex (a b : ℤ) (v : ℤ → Ql l) (hv : ∀ j, a ≤ j → j ≤ b
       fun _ h => h.le
   obtain ⟨c, hc⟩ := ((Filter.eventually_all_finset _).2 H).exists
   exact ⟨c, fun j h1 h2 => hc j (Finset.mem_Icc.2 ⟨h1, h2⟩)⟩
-theorem ellAt_mono {F : UnitaryHeckeFrame l E L q U} {j₀ : ℤ} {c c' K n : ℕ}
-    {y : MvPolynomial (WeightedShifting.IxG Rank.r (F.PlacesWithAuxiliary n)) (OE E) →+* FramedDeformation.Trc E K} (h : EllAt F j₀ c K n y) (hc : c ≤ c') :
-    EllAt F j₀ c' K n y := by
-  intro bad
-  obtain ⟨ℓ, h1, h2, h3, h4⟩ := h bad
-  refine ⟨ℓ, h1, h2, h3, fun j a b => ?_⟩
-  obtain ⟨g, hg, o, ho, hn⟩ := h4 j a b
-  exact ⟨g, hg, o, ho, (pow_le_pow_of_le_one (norm_nonneg _) LocalLiftingRing.norm_l.le hc).trans hn⟩
 end
 end AuxiliaryPrimeBoundMono
 end FramedDeformation
@@ -319,13 +308,6 @@ theorem PointApproximationStatements.ptEll1_holds (hV : ValEll) : PtEll1 := by
   obtain ⟨o, ho1, ho2⟩ := hn3 j (Finset.mem_Icc.2 ⟨h1, h2⟩)
   obtain ⟨o', ho'1, ho'2⟩ := exists_lift_norm_ge (hc j h1 h2) ho1
   exact ⟨o', ho'1.trans ho2.symm, ho'2⟩
-theorem PointApproximationStatements.ptEll_holds (hV : ValEll) (hL : PtLev) : PtEll := by
-  intro Rk l _ E L _ _ q U _ _ F Z hF hZ hB 𝒢 h𝒢 e he
-  obtain ⟨j₀, cg, h1⟩ := PointApproximationStatements.ptEll1_holds hV l E L q U F Z hF hZ hB 𝒢 h𝒢 e he
-  obtain ⟨cg', h2⟩ := hL l E L q U F Z hF hZ hB 𝒢 h𝒢 e he j₀
-  refine ⟨j₀, max cg cg', fun K x hx => (h1 K x hx).mono fun n h => ellAt_mono h (le_max_left _ _), fun n K => ?_⟩
-  obtain ⟨x, hx1, hx2⟩ := h2 n K
-  exact ⟨x, hx1, ellAt_mono hx2 (le_max_right _ _)⟩
 end FramedDeformation
 end
 end

@@ -68,10 +68,6 @@ theorem disagreement_eq_of_joint_law (e : Ω ≃ A × B) (h : ∀ x, η x = ξ (
     β.dis (Y.pt η) (Y'.pt η') = β.dis (Y.pt ξ) (Y'.pt ξ') := by
   rw [← β.dis_relabel_relabel e, Y.relabel_eq_sum e h, Y'.relabel_eq_sum e h', β.dis_sum_sum_left]
 
-theorem disagreement_pt_congr_equiv (e : Ω ≃ A) (h : ∀ x, η x = ξ (e x)) (h' : ∀ x, η' x = ξ' (e x)) :
-    β.dis (Y.pt η) (Y'.pt η') = β.dis (Y.pt ξ) (Y'.pt ξ') := by
-  rw [← β.dis_relabel_relabel e, Y.relabel_eq e h, Y'.relabel_eq e h']
-
 @[simps] def comap (f : Θ' → Θ) : Box P Θ' where
   pt ξ := Y.pt fun x => f (ξ x)
   relabel_pt e _ := Y.relabel_pt e _

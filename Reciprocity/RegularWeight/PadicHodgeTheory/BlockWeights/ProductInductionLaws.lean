@@ -38,16 +38,6 @@ def SymProductPotCrystalline : Prop := ∀ (p s D : ℕ) [Fact p.Prime] (M : Fld
 def InductionPotCrystalline : Prop := ∀ (p N d : ℕ) [Fact p.Prime] (L M : Fld) (I : Type) [Fintype I] (σ : I → G) (e : Fin N ≃ I × Fin d)
   (ν : HodgeTateWeightFamily p) (Z : Rep d (Ol p)) (B : Rep N (Ol p)), FiniteDimensional ℚ L → FiniteDimensional ℚ M → GalOver L M →
   IsCosetRepresentativeSystem L M σ → IsInducedInBasis L M σ e Z B → IsRep (Gal M) Z → IsRep (Gal L) B → IsPotCrystallineWithWeights M ν Z → IsPotCrystallineWithWeights L (inducedWeights σ ν) B
-def InducedSymProductPotCrystalline : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)), IsPotCrystallineWithWeights d.M (fun j => {d.aθ j}) (c1 d.θ) → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B →
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B
-def BlocksPotCrystalline : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (t : Fin (n - 1)),
-  IsPotCrystallineWithWeights d.M (fun j => {d.an t j, d.bn t j}) (d.Yb t)
-
 end ProductCrystallineReduction
 end DeRhamReciprocity.F
 end
@@ -64,17 +54,6 @@ namespace PotentiallyCrystallineClusters
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open InducedTensorData InducedTensorStatements₂ InducedCharacterWeights
 
-def InducedHasTwoClusters : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), Cl d → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B → TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W →
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) (tn r W) → IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B →
-  ∀ (P : Ideal Zb) (j : Qb →+* Ql p), P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P →
-  ∃ H₀ : Subgroup (PadicHodge.Γ p), IsOpen (H₀ : Set (PadicHodge.Γ p)) ∧ H₀ ≤ PadicHodge.localGaloisComap j d.L P ∧
-    ∀ H : Subgroup (PadicHodge.Γ p), IsOpen (H : Set (PadicHodge.Γ p)) → H ≤ H₀ →
-      ∃ (n₁ n₂ : ℕ) (h : n * (2 * Nat.factorial n) = n₁ + n₂) (ρ₁ : PadicHodge.LRep p n₁) (ρ₂ : PadicHodge.LRep p n₂),
-        HasTwoWeightClusters H (h ▸ PadicHodge.localPullbackRep j B) ρ₁ ρ₂
 def TensorHasTwoClusters : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
   (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
   (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), Cl d → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
@@ -95,18 +74,6 @@ def HtX : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fl
   ∀ (P : Ideal Zb) (j : Qb →+* Ql p), P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P →
   ∃ M : PadicHodge.Γ p → Multiset ℤ, ∀ H : Subgroup (PadicHodge.Γ p), IsOpen (H : Set (PadicHodge.Γ p)) → H ≤ PadicHodge.localGaloisComap j d.L P →
     ∀ γ, (M γ).Nodup ∧ PadicHodge.HasHT H (PadicHodge.localPullbackRep j B) γ (M γ) ∧ PadicHodge.HasHT H (PadicHodge.localPullbackRep j (tn r W)) γ (M γ)
-
-theorem blockWeight_law_of_twoClusters (hb : InducedHasTwoClusters) (hw : TensorHasTwoClusters) (hh : HtX) : ClusterRelationForBlocks := by
-  intro hH p n _ ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb P j hP hp hj
-  obtain ⟨H₁, o₁, l₁, c₁⟩ := hb p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb P j hP hp hj
-  obtain ⟨H₂, o₂, l₂, c₂⟩ := hw p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb P j hP hp hj
-  obtain ⟨M, hM⟩ := hh p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb P j hP hp hj
-  have o : IsOpen ((H₁ ⊓ H₂ : Subgroup (PadicHodge.Γ p)) : Set (PadicHodge.Γ p)) := o₁.inter o₂
-  obtain ⟨n₁, n₂, h, ρ₁, ρ₂, x⟩ := c₁ (H₁ ⊓ H₂) o inf_le_left
-  obtain ⟨n₁', n₂', h', ρ₁', ρ₂', x'⟩ := c₂ (H₁ ⊓ H₂) o inf_le_right
-  obtain ⟨pd, localPotDiagonalizable₂, rc⟩ := hH.loc p
-  exact rc pd localPotDiagonalizable₂ _ n₁ n₂ n₁' n₂' (H₁ ⊓ H₂) _ _ ρ₁ ρ₂ ρ₁' ρ₂' M h h' o
-    (fun γ => hM (H₁ ⊓ H₂) o (inf_le_left.trans l₁) γ) x x'
 
 def InducedHasTwoClustersBlockWeights : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
   (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
@@ -141,45 +108,6 @@ theorem relation_of_twoClusters_hodgeTate (hb : InducedHasTwoClustersBlockWeight
     (fun γ => hM (H₁ ⊓ H₂) o (inf_le_left.trans l₁) γ) x x'
 
 end PotentiallyCrystallineClusters
-end DeRhamReciprocity.F
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F
-namespace ProductCrystallineReduction
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open InducedTensorData InducedTensorStatements₂ InducedCharacterWeights
-
-theorem potCrystalline_blocks_holds : BlocksPotCrystalline := by
-  intro hH p n _ ι K Y e μ r b d t P hP hpP
-  have := d.nL
-  have := d.nM
-  have hb := d.blk t
-  have haut : Aut d.M ι (AutomorphyLifting.E.hf 2) (fun j => {d.an t j, d.bn t j}) (d.Yb t) (d.πY t) := hb.aut
-  have hsph : IsSphericalOverP p (d.πY t) := fun Q hQ hpQ => by
-    simpa using (d.inertiaConditionAtP Q hQ hpQ 1 (one_mem _)).2.2 t
-  obtain ⟨hc, hd⟩ := hH.crystallineExactWeights₂ p 2 ι d.M (fun j => {d.an t j, d.bn t j}) (d.Yb t) (d.πY t) rfl d.core.fdM haut
-    hb.big hsph P hP hpP
-  exact ⟨⟨d.M, le_rfl, inferInstance, hc⟩, hd⟩
-
-theorem inducedSymProduct_of_product_of_induction (hz : SymProductPotCrystalline) (hi : InductionPotCrystalline) : InducedSymProductPotCrystalline := by
-  intro hH p n _ ι K Y e μ r b d Z B hθ hn hreg hprd hZ hind hB
-  have := d.nL
-  have := d.nM
-  have hw : (fun j => multisetSumset (μ j) (d.ν j)) = inducedWeights d.σ (symPowerProductWeights₂ d.aθ d.an d.bn fun t => t.val + 1) :=
-    funext fun j => (d.wt j).1
-  rw [hw]
-  exact hi p _ _ d.L d.M _ d.σ d.eB _ Z B inferInstance inferInstance d.core.gal d.core.cosetRepresentatives hind hZ hB
-    (hz p _ _ d.M d.θ d.Yb _ d.eZ Z d.aθ d.an d.bn inferInstance hprd hZ d.repθ (fun t => (d.blk t).aut.att.1) hθ
-      (potCrystalline_blocks_holds hH p n ι K Y e μ r b d))
-
-end ProductCrystallineReduction
 end DeRhamReciprocity.F
 end
 end
@@ -467,26 +395,6 @@ theorem htX_holds : HtX := by
 
 end LocalHodgeTateWeightsAtEmbedding
 end DeRhamReciprocity.F
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F.IwahoriBaseChangeGram
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-
-def IwahoriBaseChangeStronglyIrr : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (π : Cusp K (Fin 2))
-  (r : Rep 2 (Ol p)) (P : Ideal Zb) (m : ℕ) (Y : Fld), Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf 2) r →
-  AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r) → DeRhamReciprocity.StrIrr K r → DeRhamReciprocity.IsAvoidField K Y → P.IsMaximal → Spl K P → (p : Zb) ∉ P → HasIwahoriFixedVector π P →
-  ∃ (L : Fld) (_ : NumberField L) (πL : Cusp L (Fin 2)), K ≤ L ∧ FieldTower₃ K L ∧ Fd L ∧ IsUnitaryConjSelfDual πL ∧ πL.IsRegularAlgebraic ∧
-    AutomorphyLifting.E.IsAttachedHalfExponent πL ι (AutomorphyLifting.E.hf 2) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L) (gen r) ∧ Spl L P ∧ HasIwahoriFixedVector πL P ∧
-    Ine P ⊓ Gal K ≤ Gal L ∧ GaloisComparison.qq L P ≡ 1 [MOD p ^ m] ∧ LinearlyDisjointFromGalois K L Y
-
-end DeRhamReciprocity.F.IwahoriBaseChangeGram
 end
 end
 section

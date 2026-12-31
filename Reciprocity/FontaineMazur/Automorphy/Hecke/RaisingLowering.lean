@@ -35,8 +35,6 @@ theorem omits_one (a : Place K → Fin k → ℂ) : Omits 1 a := fun v h => (v.i
 
 theorem Omits.of_dvd {M : ℕ} (h : Omits M a) (d : N ∣ M) : Omits N a := fun v hv => h v (divides_of_dvd hv d)
 
-theorem Omits.pow (h : Omits N a) (c : ℕ) : Omits (N ^ c) a := fun v hv => h v (divides_of_pow hv)
-
 theorem Omits.update (h : Omits N a) (v : Place K) : Omits N (Function.update a v 0) := fun w hw => by
   simp [Function.update_apply, h w hw]
 
@@ -121,9 +119,6 @@ theorem lower_left (a : Place K → Fin k → ℂ) (F : G K n → ℂ) (x g : G 
 
 theorem lower_const_mul (a : Place K → Fin k → ℂ) (c : ℂ) (F : G K n → ℂ) (g : G K n) :
     lower a (fun y => c * F y) g = c * lower a F g := by simp only [lower_eq, raise_const_mul]
-
-theorem isAutomorphic_raise (a : Place K → Fin k → ℂ) (hF : IsAutomorphic F) : IsAutomorphic (raise a F) := fun γ g => by
-  simp only [raise_left, hF γ]
 
 theorem isAutomorphic_lower (a : Place K → Fin k → ℂ) (hF : IsAutomorphic F) : IsAutomorphic (lower a F) := fun γ g => by
   simp only [lower_left, hF γ]
@@ -249,10 +244,6 @@ theorem raise_weight (hf : ∀ y, f y ≠ 0 → y ≤ x) (a : Place K → Fin k 
     raise a (fun y => f (degree y - degree g) * F y) g = act (weighted n a f x) F g := by
   rw [raise_eq_sum (D := degree g + x) (fun y h => by linarith [hf _ (left_ne_zero_of_mul h)]) a le_rfl]
   simp [act_graded_weight a _ fun d => f (d - degree g), weighted]
-
-theorem lower_weight (hf : ∀ y, f y ≠ 0 → y ≤ x) (a : Place K → Fin k → ℂ) (F : G K n → ℂ) (g : G K n) :
-    lower a (fun y => f (degree g - degree y) * F y) g = act (push dual (weighted n a f x)) F g := by
-  simp only [lower_eq, act_dual, ← raise_weight hf, degree_dual, sub_neg_eq_add, add_comm]
 
 theorem raise_right (ha : Omits N a) (hD : DegreeLE D F) (hF : IsSpherical N F) (hu : u ∈ unitsOff K n N) (g : G K n) :
     raise a F (g * u) = raise a (fun y => F (y * u)) g :=

@@ -45,9 +45,6 @@ def ev (n : ℕ) : ConvergentSequenceRing₃ F E →ₐ[ℤ_[p]] OE (F n) :=
 def evI : ConvergentSequenceRing₃ F E →ₐ[ℤ_[p]] OE E :=
   AlgHom.codRestrict ((AlgHom.snd ℤ_[p] _ _).comp (ConvergentSequenceRing₃ F E).val) (OE E) fun a => a.2.2.1
 
-theorem ev_val (n : ℕ) (a : ConvergentSequenceRing₃ F E) : ((ev F E n a : OE (F n)) : Qp p) = (a : (ℕ → Qp p) × Qp p).1 n := rfl
-theorem coe_evalLimit (a : ConvergentSequenceRing₃ F E) : ((evI F E a : OE E) : Qp p) = (a : (ℕ → Qp p) × Qp p).2 := rfl
-
 theorem lim (a : ConvergentSequenceRing₃ F E) : Tendsto (fun n => ((ev F E n a : OE (F n)) : Qp p)) atTop
     (𝓝 ((evI F E a : OE E) : Qp p)) := a.2.2.2
 
@@ -315,51 +312,6 @@ end
 end ConvergentSequenceRep
 
 open PadicHodge
-
-theorem perLim (p : ℕ) [Fact p.Prime] (h : PerCl p) : PerLim p := by
-  intro ι _ _ H E _ V r ε g k hB hV hk hε hr hQ
-  choose F hFd V' hc using hQ
-  have hBF : ∀ n, Big H (F n) := fun n => (hc n).1
-  have hRF : ∀ n, Rp H (V' n) := fun n => (hc n).2.1
-  have hrv : ∀ n, ∀ γ ∈ H, ∀ i j, ((V' n γ i j : OE (F n)) : Qp p) = r n γ i j :=
-    fun n γ hγ i j => congrFun (congrFun ((hc n).2.2.1 γ hγ) i) j
-  have hP : ∀ n, HasPer H (V' n) (AlgHom.id ℤ_[p] (OE (F n))) g (BaseCoefficientField.kS k (F n)) :=
-    fun n => (hc n).2.2.2
-  have hcv : ∀ γ ∈ H, ∀ i j, Tendsto (fun n => ((V' n γ i j : OE (F n)) : Qp p)) atTop
-      (𝓝 ((V γ i j : OE E) : Qp p)) := by
-    intro γ hγ i j
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hε)
-    rw [hrv n γ hγ i j]; exact hr n γ hγ i j
-  have hu : ∀ K : ℕ, ∃ N, ∀ n ≥ N, ∀ γ ∈ H, ∀ i j,
-      ‖((V' n γ i j : OE (F n)) : Qp p) - ((V γ i j : OE E) : Qp p)‖ ≤ ‖(p : Qp p)‖ ^ K := by
-    intro K
-    obtain ⟨N, hN⟩ := eventually_atTop.1
-      (hε.eventually (gt_mem_nhds (pow_pos (ConvergentSequenceRing₂.norm_prime_qpBar_pos (p := p)) K)))
-    exact ⟨N, fun n hn γ hγ i j => by rw [hrv n γ hγ i j]; exact (hr n γ hγ i j).trans (hN n hn).le⟩
-  have hE0 := BaseCoefficientField.finiteDimensional_commonSubfield E F
-  have hB0 : Big H (BaseCoefficientField.E0 E F) := BaseCoefficientField.big_commonSubfield E F hB hBF
-  have hRm := ConvergentSequenceRep.rp_Rm_of_convergent F E H V V' hcv hRF hV hu
-  obtain ⟨S, hS, -⟩ := h (ConvergentSequenceRing₂.ConvergentSequenceRing₃ F E) (BaseCoefficientField.E0 E F)
-    (ConvergentSequenceRing₂.diagonalSequenceMap F E _ (BaseCoefficientField.commonSubfield_le_seq E F) (BaseCoefficientField.commonSubfield_le_left E F)) ι H
-    (ConvergentSequenceRep.ConvergentSequenceFamily F E H V V' hcv) g (BaseCoefficientField.kS k (BaseCoefficientField.E0 E F)) (ConvergentSequenceRing₂.coef F E hFd inferInstance) hB0 hRm
-  have hn : ∀ n, ∀ s ∈ S, ConvergentSequenceRing₂.ev F E n s = 0 := by
-    intro n
-    refine (hS (F n) (BaseCoefficientField.commonSubfield_le_seq E F n) (ConvergentSequenceRing₂.ev F E n) (hFd n) (ConvergentSequenceRing₂.eval_comp_const F E _ _ _ n)).1 ?_
-    obtain ⟨x, hx, hx0⟩ := hP n
-    refine ⟨x, ConvergentSequenceRep.per_congrV (fun γ hγ => (ConvergentSequenceRep.sequenceRep_map_eval F E H V V' hcv n γ hγ).symm) ?_, hx0⟩
-    exact BaseCoefficientField.per_coarse (BaseCoefficientField.commonSubfield_le_seq E F n) _ _ (BaseCoefficientField.kS_eq_kS_rs k (BaseCoefficientField.commonSubfield_le_seq E F n) hB0 hk) hx
-  have hI : ∀ s ∈ S, ConvergentSequenceRing₂.evI F E s = 0 := by
-    intro s hs
-    refine Subtype.ext ?_
-    have h0 : (fun n => ((ConvergentSequenceRing₂.ev F E n s : OE (F n)) : Qp p)) = fun _ => 0 :=
-      funext fun n => by rw [hn n s hs]; rfl
-    have := ConvergentSequenceRing₂.lim F E s
-    rw [h0] at this
-    exact tendsto_nhds_unique this tendsto_const_nhds
-  obtain ⟨x, hx, hx0⟩ := (hS E (BaseCoefficientField.commonSubfield_le_left E F) (ConvergentSequenceRing₂.evI F E) inferInstance (ConvergentSequenceRing₂.evalLimit_comp_const F E _ _ _)).2 hI
-  refine ⟨x, ?_, hx0⟩
-  exact BaseCoefficientField.per_fine (BaseCoefficientField.commonSubfield_le_left E F) _ _ (BaseCoefficientField.kS_eq_kS_rs k (BaseCoefficientField.commonSubfield_le_left E F) hB0 hk)
-    (ConvergentSequenceRep.per_congrV (fun γ hγ => ConvergentSequenceRep.sequenceRep_map_evalLimit F E H V V' hcv γ hγ) hx)
 
 end PeriodModule
 end
@@ -707,11 +659,6 @@ theorem snd_mul_mat {R : Type} [CommRing R] (A B : Matrix (Fin m) (Fin m) (DualN
   ext i j
   simp only [Matrix.map_apply, Matrix.mul_apply, Matrix.add_apply, snd_sum, snd_mul, smul_eq_mul,
     MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, ← Finset.sum_add_distrib]
-
-theorem fst_mul_mat {R : Type} [CommRing R] (A B : Matrix (Fin m) (Fin m) (DualNumber R)) :
-    (A * B).map fst = A.map fst * B.map fst := by
-  ext i j
-  simp [Matrix.mul_apply, fst_sum]
 
 abbrev R0 (σ : Sg E) (ρ₀ : Γ p → GL (Fin m) (OE E)) (h : Γ p) : Matrix (Fin m) (Fin m) (BdR p) :=
   (ρ₀ h).val.map (DualNumberInvariantKernel.ψ σ)

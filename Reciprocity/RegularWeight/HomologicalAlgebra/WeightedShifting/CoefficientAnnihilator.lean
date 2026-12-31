@@ -10,16 +10,6 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.IdealAnnihilatesCohomology
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-theorem smul_coh {T G : Type} [CommRing T] [Group G] (A : Rep T G) (t : T) (ht : ∀ v : A.V, t • v = 0) (n : ℕ)
-    (x : groupCohomology A n) : t • x = 0 := by
-  induction x using groupCohomology_induction_on with
-  | h z =>
-    have hz : t • z = 0 := by
-      apply (ModuleCat.mono_iff_injective (iCocycles A n)).1 inferInstance
-      rw [map_smul, map_zero]
-      funext γ
-      exact ht _
-    rw [← map_smul, hz, map_zero]
 variable {T Γ : Type} [CommRing T] [Group Γ] (N : Subgroup Γ) [N.Normal]
 theorem step (I : Ideal T) (n : ℕ) : ∀ M : Rep T Γ,
     (∀ b c, b + 1 + c = n → ∀ t ∈ I, ∀ z : groupCohomology (cohomologyQuotientRep N M (b + 1)) c, t • z = 0) →

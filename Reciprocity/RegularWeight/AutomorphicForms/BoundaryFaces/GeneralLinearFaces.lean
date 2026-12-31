@@ -389,13 +389,7 @@ def inclusionLeft (E : Type) [Field E] : (Fin IwahoriModel.Rank.r → E) →ₗ[
   map_add' v w := by funext x; cases x <;> simp
   map_smul' c v := by funext x; cases x <;> simp
 
-theorem jL_apply_inl (E : Type) [Field E] (v : Fin IwahoriModel.Rank.r → E) (i) : inclusionLeft E v (.inl i) = v i := rfl
-theorem jL_apply_inr (E : Type) [Field E] (v : Fin IwahoriModel.Rank.r → E) (i) : inclusionLeft E v (.inr i) = 0 := rfl
-
 theorem firstBlockInclusion_injective (E : Type) [Field E] : Function.Injective (inclusionLeft E) := fun v w e => funext fun i => congrFun e (.inl i)
-
-theorem stdRep_apply (E ι : Type) [Field E] [Fintype ι] [DecidableEq ι] (g : GL ι E) (v : ι → E) :
-    IntegralDuality.stdRep E ι g v = g.val *ᵥ v := rfl
 
 theorem firstBlockInclusion_apply (E : Type) [Field E] (v : Fin IwahoriModel.Rank.r → E) : inclusionLeft E v = Sum.elim v 0 := rfl
 
@@ -547,13 +541,6 @@ open AutomorphicCohomology (coefficientCohomology coefficientModule)
 set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
-def CupInjC : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group Γ] [Group Q] (π : Γ →* Q) (R b q : ℕ)
-  (y : Γ → Fin R → Λ) (A : Q →* Matrix (Fin R) (Fin R) Λ) (e : Fin b → Fin R) (φ : Λ → T) (M : Rep T Q),
-  Function.Surjective π → StrictMono e → (∀ g h, y (g * h) = y g + (A (π g)).mulVec (y h)) →
-  (∀ x i j, (i ∈ Set.range e ∨ j ∈ Set.range e) → A x i j = if i = j then 1 else 0) →
-  HasMonomialCohomologyBasis Λ π.ker y → Via φ M.V →
-  ∃ α : groupCohomology M q →ₗ[T] groupCohomology (Rep.res π M) (b + q), Function.Injective α ∧
-    IsCupProductAlong π M (Rep.res π M) b q (fun γ => scalarMulAddHom φ M.V (mono y e γ)) α.toAddMonoidHom
 def CupInjL : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group Γ] [Group Q] (π : Γ →* Q) (R b q : ℕ)
   (y : Γ → Fin R → Λ) (A : Q →* Matrix (Fin R) (Fin R) Λ) (e : Fin b → Fin R) (φ : Λ → T) (M : Rep T Q),
   Function.Surjective π → StrictMono e → (∀ g h, y (g * h) = y g + (A (π g)).mulVec (y h)) →
@@ -665,36 +652,6 @@ def WeightedTensorCoefficients : Prop := ∀ [Rank] (d B : ℕ), ∃ (c C : ℕ)
     (∀ (dW : ℕ) (W : ΓM →* Matrix (Fin dW) (Fin dW) (Ol p)), IsLatticeOfWeight ι w (fun τ i => lam τ i + j) ΓM W →
       ∃ (P : Matrix (Fin dW) (Fin δM) (Ol p)) (I : Matrix (Fin δM) (Fin dW) (Ol p)),
         P * I = (p : Matrix (Fin dW) (Fin dW) (Ol p)) ^ c ∧ ∀ γ, WM γ * I = I * W γ ∧ P * WM γ = W γ * P)
-def DecTens : Prop := ∀ [Rank] (B : ℕ), ∃ B' : ℕ, ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime]
-  (ι : Ql p ≃+* ℂ) (k r₀ : ℕ) (S₀ S : Finset (Pl F)) (J : AutomorphicCohomology.LocalLevelFamily F) (w w₀ : Pl F) (r : ℕ) (τ : Fin r → (F →+* ℂ))
-  (e : Fin r → (Fv F w →+* Ql p)) (a b : Fin r → ℕ) (lamc : J w₀ →* Multiplicative (ZMod (p ^ k)))
-  (X : AddSubgroup (Matrix (Fin (2 * Rank.r)) (Fin (2 * Rank.r)) (Fv F w₀)))
-  (Wu : AutomorphicCohomology.unitaryCongruenceSubgroup₂ S₀ J →* Matrix (TensorPowerIndex r a b) (TensorPowerIndex r a b) (Ol p))
-  (ρA : Representation (Ol p) (AutomorphicCohomology.unitaryCongruenceSubgroup₂ S₀ J) (TensorPowerIndex r a b → ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k))),
-  AutomorphicCohomology.LevelShape p S₀ S J → Function.Injective τ → (∀ σ, OvA ι σ w ↔ σ ∈ Set.range τ) → (∀ i, IsContinuousExtensionToCompletion ι (τ i) w (e i)) →
-  (∀ i, a i ≤ B ∧ b i ≤ B) → w ∈ S₀ → cP w ∈ S₀ → w₀ ∈ S₀ → w₀ ≠ w → w₀ ≠ cP w →
-  AutomorphicCohomology.IsCuspidalType (w := w₀) (n := Rank.r) p k r₀ (J w₀) lamc X → J (cP w₀) = SymplecticTransfer.IntegralGLSubgroup (cP w₀) (Fin (2 * Rank.r)) →
-  (∀ γ, (Wu γ).map (algebraMap (Ol p) (Ql p)) = tensorPowerRep w e a b (unitaryLocalComponent w (rationalToAdelicUnitary₂ F γ.1))) →
-  (∀ γ (h : unitaryLocalComponent w₀ (rationalToAdelicUnitary₂ F γ.1) ∈ J w₀) x, ρA γ x = fun i => (AdjoinRoot.root _ : ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k)) ^
-    (Multiplicative.toAdd (lamc ⟨_, h⟩)).val * ∑ i', algebraMap (Ol p) (ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k)) (Wu γ i i') * x i') →
-  ∃ (I : Type) (_ : Fintype I) (l : I → AutomorphicCohomology.UnitaryWeight F) (L : I → ArithmeticGroupCohomology.Level ℂ (UUa F))
-    (u : ∀ i, (TensorPowerIndex r a b → ArithmeticGroupCohomology.GeometricSumRing (Ol p) (p ^ k)) →ₛₗ[AutomorphicCohomology.toC ι] ((∀ c, Fin ((l i).d c)) → ℂ)),
-    AutomorphicCohomology.SupercuspidalTypeDecomposition ι S ρA I l L u ∧ ∀ i σ t, |(l i).a σ t| ≤ B'
-def WeightedInteriorShiftingOfInputs : Prop := SiegDatW → WeightedTensorCoefficients → DecTens → InteriorDegreeShiftWeighted → AlphaInj → CupInjL → UnipotentCoefficientComparison → BocksteinFreeCoefficients → (∀ [Rank], AutomorphicCohomology.LiftCW) → IntegralDuality.SiegelStratumInteriorClassExtends →
-  IntegralDuality.UnitarySiegelStratum₂ → ResSec → Cmp → GlobalSatakeSiegel → ActExU → SiegelProjectionExists → IntegralDuality.InteriorMapNaturality → IntegralDuality.InteriorCupNaturality → IntegralDuality.FinTop → IntegralDuality.Elem → ConjugationCohomologyEquiv →
-  (∀ [Rank], AutomorphicCohomology.FSEx) → AutomorphicCohomology.TwChar → UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms → ∀ n, 0 < n → InteriorTorsionGaloisWeighted n
-def trT (p : ℕ) [Fact p.Prime] (n : ℕ) {F : Fld} [NumberField F] [IsCMField F] (S : Finset (Pl F)) : HeckeRingGLAwayS p n S →ₐ[Ol p] HeckeRingGLAwayS p n S :=
-  rename fun x => (x.1, x.2.1, !x.2.2)
-def cStar (p : ℕ) [Fact p.Prime] (N : ℕ) {F : Fld} [NumberField F] [IsCMField F] (S : Finset (Pl F)) : HeckeRingUnitaryAwayS p N S →ₐ[Ol p] HeckeRingUnitaryAwayS p N S :=
-  rename fun x => if h : cP x.1.1 ∉ S ∧ cP (cP x.1.1) ≠ cP x.1.1 then (⟨cP x.1.1, h⟩, x.2) else x
-def TrSat : Prop := ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (n : ℕ) (S : Finset (Pl F)) (j : ℤ),
-  (∀ w, cP w ∈ S ↔ w ∈ S) → ∀ Q, trT p n S (siegelSatake p n S j Q) = siegelSatake p n S (-(n : ℤ) - j) (cStar p (2 * n) S Q)
-def ConjFam : Prop := ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld) (N : ℕ)
-  (S : Finset (Pl F)) (J : Type) [Fintype J] (x : J → GPt p ι E₀ N S), UnitarySimilitudeShimura.Base F E₀ → (∀ w, cP w ∈ S ↔ w ∈ S) →
-  ∃ x' : J → GPt p ι E₀ N S, (∀ Q ∈ galoisPointVanishingIdeal p ι x, cStar p N S Q ∈ galoisPointVanishingIdeal p ι x') ∧
-    ∀ (iw : Prop) (B : ℕ) (a : Pl F) i, IsSumOfRACSDCTwists ι iw B a (x i).lam N → IsSumOfRACSDCTwists ι iw B a (x' i).lam N
-def WeightedAllDegreesOfInputs : Prop := (∀ n, 0 < n → InteriorTorsionGaloisWeighted n) → TrSat → ConjFam → IntegralDuality.FixedLevelDuality → IntegralDuality.BdK → (∀ n, 0 < n → TGn n) → HochschildSerreIdealPower →
-  IntegralDuality.FinTop → IntegralDuality.RelativeLongExactSequence → IntegralDuality.Elem → FlagStd → ConjugationCohomologyEquiv → SphericalOperatorsAct → TwK → AutomorphicCohomology.TwChar → ∀ n, 0 < n → HGw n
 end arith
 end WeightedShifting
 end
@@ -819,33 +776,6 @@ theorem lev_loc (hw₀S : w₀ ∈ S) (hJ₀o : IsOpen (J₀ : Set (AutomorphicC
       split_ifs with h''
       · exact ⟨UnitaryTraceFormula.LocalRepresentationTraces.isOpen_principalCongruenceSubgroup₃ UnitaryTraceFormula.os0 _, UnitaryTraceFormula.LocalRepresentationTraces.principalCongruenceSubgroup_le_maximalCompact₂ UnitaryTraceFormula.os0 _⟩
       · exact ⟨SymplecticTransfer.integralGLSubgroup_open, le_rfl⟩
-theorem shp {p : ℕ} [Fact p.Prime] (k : ℕ) (hk : 0 < k) (hN : NeatInteriorStatements.DeepAtPLevelNeat) (hsp : ∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S)
-    (hov : UnitaryTraceFormula.ovP F p ⊆ S) (hw₀ : w₀ ∈ UnitaryTraceFormula.ovP F p) (hdeep : ∀ w ∈ UnitaryTraceFormula.ovP F p, k * Module.finrank ℚ F ≤ m w)
-    (hJ₀o : IsOpen (J₀ : Set (AutomorphicComparison.GLv (Fin (2 * Rank.r)) w₀))) (hJ₀ : J₀ ≤ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w₀ (2 * Rank.r) (m w₀)) :
-    AutomorphicCohomology.LevelShape p S S (lev S m w₀ J₀) := by
-  have hw₀S : w₀ ∈ S := hov hw₀
-  refine ⟨⟨lev_loc hw₀S hJ₀o hJ₀, S.finite_toSet.subset fun w hw => ?_⟩, fun w hw => lev_off hw₀S hw, hsp,
-    subset_rfl, fun w => ⟨fun h => ?_, fun h => (hsp w h).2⟩, hov, ?_⟩
-  · by_contra hS
-    exact hw (lev_off hw₀S hS)
-  · have := (hsp _ h).2
-    rwa [cc] at this
-  · refine hN F p k _ m hk (fun w hw => (hsp w (hov hw)).1) hdeep fun w hw => ?_
-    have hc : cP w₀ ≠ w₀ := (hsp w₀ hw₀S).1
-    by_cases h : w = w₀
-    · subst h
-      left
-      rw [lev_w0]
-      exact hJ₀
-    · by_cases h' : w = cP w₀
-      · subst h'
-        right
-        rw [cc, lev_w0]
-        exact hJ₀
-      · left
-        rw [lev_other h h']
-        unfold principalCongruenceLevel₂
-        rw [if_pos (show w ∈ S from hov hw)]
 end WeightedShifting.WeightedLevelShape
 end
 end
@@ -886,12 +816,6 @@ theorem hasImagQuadraticSplitAtTwo_of_base₂ {E₀ : Fld} (h : UnitarySimilitud
   apply Subtype.ext
   simpa using e
 theorem conjugatePlace_mem_placesAbove {p : ℕ} {w : Pl F} (h : w ∈ UnitaryTraceFormula.ovP F p) : cP w ∈ UnitaryTraceFormula.ovP F p := (UnitarySimilitudeShimura.E.nat_mem_cPl w p).2 h
-theorem exists_w0 {p : ℕ} (hp : p.Prime) {S : Finset (Pl F)} (hov : UnitaryTraceFormula.ovP F p ⊆ S) (m : Pl F → ℕ) :
-    ∃ w₀ ∈ UnitaryTraceFormula.ovP F p, ∀ w ∈ UnitaryTraceFormula.ovP F p, m w ≤ m w₀ := by
-  obtain ⟨v, hv⟩ := DedekindConjecture.deg1.exists_place (F := F) hp
-  have hne : (S.filter (· ∈ UnitaryTraceFormula.ovP F p)).Nonempty := ⟨v, Finset.mem_filter.2 ⟨hov hv, hv⟩⟩
-  obtain ⟨w₀, hw₀, hmax⟩ := Finset.exists_max_image _ m hne
-  exact ⟨w₀, (Finset.mem_filter.1 hw₀).2, fun w hw => hmax w (Finset.mem_filter.2 ⟨hov hw, hw⟩)⟩
 def satakePullbackAction {p : ℕ} [Fact p.Prime] {S : Finset (Pl F)} (a : (hyperspecialAwayLevel p Rank.r S).Act (HeckeRingGLAwayS p Rank.r S)) :
     (hyperspecialAwayLevel p Rank.r S).Act (HeckeRingUnitaryAwayS p (2 * Rank.r) S) where
   op t := a.op (siegelSatake p Rank.r S 0 t)

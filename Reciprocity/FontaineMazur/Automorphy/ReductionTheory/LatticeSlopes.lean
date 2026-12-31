@@ -91,17 +91,6 @@ theorem SlopesLE.of_mul_integral (h : SlopesLE μ (g * r)) (int : IsIntegral r.v
   simpa using h.of_mul one_ne_zero one_pos (fun v i j => by simpa using int v i j) fun j => by
     simp [entry_of_displacement one, apply_ite]
 
-theorem SlopesLE.mul_dual_integral (h : SlopesLE μ g) (int : IsIntegral r.val) (one : displacement r = 0) :
-    SlopesLE μ (g * dual r) := by
-  have eq (i j) : ((dual r)⁻¹).val i j = r.val j i := rfl
-  simpa using SlopesLE.of_mul (μ := μ) (g := g * dual r) (κ := (dual r)⁻¹) (by simpa) one_ne_zero one_pos
-    (fun v i j => by rw [eq, one_smul]; exact int v j i) fun j => by
-      simp only [eq, entry_of_displacement one]; simp [apply_ite]
-
-theorem SlopesGE.mul_integral (h : SlopesGE μ g) (int : IsIntegral r.val) (one : displacement r = 0) :
-    SlopesGE μ (g * r) := by
-  rw [SlopesGE, map_mul]; exact SlopesLE.mul_dual_integral h int one
-
 theorem SlopesGE.of_mul_dual_integral (h : SlopesGE μ (g * dual r)) (int : IsIntegral r.val)
     (one : displacement r = 0) : SlopesGE μ g := by
   rw [SlopesGE, map_mul, dual_twice] at h; exact h.of_mul_integral int one
@@ -143,16 +132,6 @@ theorem Geometry.upper_entry {R : Type} [CommRing R] (x : Fin n → Fin n → R)
 
 theorem Geometry.triangular_upper {R : Type} [CommRing R] (x : Fin n → Fin n → R) : (upper x).val.BlockTriangular id :=
   fun i j (h : j < i) => by simp [upper_entry, h.not_gt, h.ne']
-
-theorem slopesLE_upper_mul (x : Fin n → Fin n → Adele K) (tri : g.val.BlockTriangular id)
-    (h : ∀ i, -LogIdeleNorm (g.val i i) ≤ μ) : SlopesLE μ (upper x * g) :=
-  slopesLE_of_triangular ((triangular_upper x).mul tri) fun i => by
-    simpa [diag_of_mul (triangular_upper x) tri, upper_entry] using h i
-
-theorem slopesGE_upper_mul (x : Fin n → Fin n → Adele K) (tri : g.val.BlockTriangular id)
-    (h : ∀ i, μ ≤ -LogIdeleNorm (g.val i i)) : SlopesGE μ (upper x * g) :=
-  slopesGE_of_triangular ((triangular_upper x).mul tri) fun i => by
-    simpa [diag_of_mul (triangular_upper x) tri, upper_entry] using h i
 
 theorem slopes_of_upper_mul_mem_ball {x : Fin n → Fin n → Adele K} (h : upper x * g ∈ ball K n N) (hN : n ≤ N) :
     SlopesLE (3 * dK K * log N) g ∧ SlopesGE (-(3 * dK K * log N)) g := by
@@ -201,8 +180,6 @@ theorem slopesLE (h : IsExtension g q s) (hq : SlopesLE μ q) (hs : SlopesLE μ 
       .inr ⟨σ (.inr j), by rw [row h]; simp [zero, ← Pi.zero_def]⟩)
   · exact (hq _ top).trans (height_le_of_entries ((IsPrimitive.of_rat top).vecMul q) fun j =>
       .inr ⟨σ (.inl j), by rw [row h]; rfl⟩)
-
-theorem slopesGE (h : IsExtension g q s) (hq : SlopesGE μ q) (hs : SlopesGE μ s) : SlopesGE μ g := h.dual.slopesLE hs hq
 
 theorem slopesLE_sub (h : IsExtension g q s) (hg : SlopesLE μ g) : SlopesLE μ s := fun ξ ne => by
   obtain ⟨σ, x, h⟩ := h
@@ -297,12 +274,5 @@ theorem slopesLE_scalar_mul (z : (Adele K)ˣ) :
     SlopesLE μ (GeneralLinearGroup.scalar (Fin n) z * g) ↔ SlopesLE (μ + LogIdeleNorm z.val) g := forall₂_congr fun ξ ne => by
   rw [show (GeneralLinearGroup.scalar (Fin n) z * g).val = z.val • g.val from (smul_eq_diagonal_mul ..).symm,
     vecMul_smul, height_smul ((IsPrimitive.of_rat ne).vecMul g) z.isUnit, neg_add', exp_sub, div_le_iff₀' (exp_pos _)]
-
-theorem slopesLE_lines_const_mul : SlopesLE μ (lines K (fun _ => ν) * g) ↔ SlopesLE (μ - ν) g := by
-  rw [lines_const, slopesLE_scalar_mul, sub_eq_add_neg]
-  exact iff_of_eq (congrArg (fun t => SlopesLE (μ + t) g) (logIdelicNorm_eA ν))
-
-theorem slopesGE_lines_const_mul : SlopesGE μ (lines K (fun _ => ν) * g) ↔ SlopesGE (μ - ν) g := by
-  rw [SlopesGE, map_mul, dual_lines, Pi.neg_def, slopesLE_lines_const_mul, SlopesGE, neg_sub']
 
 end FontaineMazurTheory.Automorphy

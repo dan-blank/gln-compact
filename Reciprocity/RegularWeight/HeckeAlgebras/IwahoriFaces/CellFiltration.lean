@@ -578,8 +578,6 @@ def cellAction₂ (hc : Cells j K w) (hok : ∀ t i, ∃ o, IsGoodWitness a aM j
     rw [extendByZeroFromCell_apply_cell hφ] at hz
     exact hz
 
-theorem cellAction_op (hc : Cells j K w) (hok : ∀ t i, ∃ o, IsGoodWitness a aM j w pr i t o) (i : Fin m) :
-    (cellAction₂ hc hok i).op = opCell hok i := rfl
 end C
 end IwahoriCellFiltration
 end UnitaryCusps.Face

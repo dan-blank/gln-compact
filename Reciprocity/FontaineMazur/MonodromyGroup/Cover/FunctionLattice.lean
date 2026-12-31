@@ -28,8 +28,6 @@ theorem isCoverFun_of_rational {R : ℝ → G.Sub} (h : Rational P ⊤ R) : V.Is
   isCoverFun_of_modSame (Metric.uniformEquicontinuous_iff.2 fun ε pos => ⟨1, one_pos, by simpa using fun _ _ _ => pos⟩)
     (fun _ => Algebraic.tame h) fun _ _ => modSame_of_fine (A := fun _ => R) (Algebraic.fine h)
 
-theorem isCoverFun_const {S : G.Sub} (h : S.DegGE 0) : V.IsCoverFun fun (_ : K) _ => S := isCoverFun_of_rational (.const h)
-
 theorem isCoverFun_bot : V.IsCoverFun fun (_ : K) _ => (⊥ : G.Sub) := isCoverFun_of_rational .bot
 
 theorem isCoverFun_top : V.IsCoverFun fun (_ : K) _ => (⊤ : G.Sub) := isCoverFun_of_rational .top
@@ -173,16 +171,6 @@ theorem Generates.isClosed_values (h : V.Generates 𝓠) (κ : K) (u : ℝ) :
   exact ⟨z n, hz n, fun κ' u' => (tendsto_nhds_unique ((tendsto_const_nhds.dist (hy κ' u')).congr (same κ' u' n))
     (tendsto_const_nhds.dist lim)).trans_le near.le⟩
 
-theorem Generates.exists_isCoverFun_of_approx (h : V.Generates 𝓠) {A : ℝ → G.Sub}
-    (near : ∀ ε > (0 : ℝ), ∃ z : K → ℝ → G.Sub, V.IsCoverFun z ∧ ∀ u, dist (z 1 u) (A u) ≤ ε) :
-    ∃ y : K → ℝ → G.Sub, V.IsCoverFun y ∧ y 1 = A := by
-  obtain ⟨y, hy, eq⟩ := (h.isClosed_values 1 0).closure_subset (a := A 0) (Metric.mem_closure_iff.2 fun ε pos =>
-    have ⟨z, hz, near⟩ := near _ (half_pos pos)
-    ⟨z 1 0, ⟨z, hz, rfl⟩, by rw [dist_comm]; linarith [near 0]⟩)
-  refine ⟨y, hy, funext fun u => eq_of_forall_dist_le fun ε pos => ?_⟩
-  obtain ⟨z, hz, near⟩ := near _ (half_pos pos)
-  linarith [dist_triangle_left (y 1 u) (A u) (z 1 u), eq ▸ hz.dist_eq h hy 1 u, near 0, near u]
-
 theorem isCoverFun_iSup {ι : Sort*} {y : ι → K → ℝ → G.Sub} (h : V.Generates 𝓠) (hy : ∀ i, V.IsCoverFun (y i)) :
     V.IsCoverFun fun κ u => ⨆ i, y i κ u := by
   have mem (κ u) : ∃ z : K → ℝ → G.Sub, V.IsCoverFun z ∧ z κ u = ⨆ i, y i κ u :=
@@ -204,10 +192,6 @@ theorem isCoverFun_iInf {ι : Sort*} {y : ι → K → ℝ → G.Sub} (h : V.Gen
     (hz κ' u').le_of_le h (hy i) ((eq κ' u').trans_le (iInf_le _ i)) κ u))
   convert hz 1 0 using 3 with κ u
   rw [← eq, (le 1 0 κ u).antisymm (le κ u 1 0)]
-
-theorem isCoverFun_finsetSup {ι : Type*} {s : Finset ι} {y : ι → K → ℝ → G.Sub} (h : V.Generates 𝓠)
-    (hy : ∀ i ∈ s, V.IsCoverFun (y i)) : V.IsCoverFun fun κ u => s.sup (y · κ u) := by
-  simpa only [Finset.sup_eq_iSup] using isCoverFun_iSup h fun i => isCoverFun_iSup h (hy i)
 
 theorem isCoverFun_finsetInf {ι : Type*} {s : Finset ι} {y : ι → K → ℝ → G.Sub} (h : V.Generates 𝓠)
     (hy : ∀ i ∈ s, V.IsCoverFun (y i)) : V.IsCoverFun fun κ u => s.inf (y · κ u) := by

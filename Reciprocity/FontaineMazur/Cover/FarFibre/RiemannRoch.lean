@@ -207,21 +207,6 @@ theorem eventually_le_lengthMod (hD : IsDivisor D) (lt : deg D < d) (pos : 0 < �
   rw [relVal_eq_val_sup_sub, mul_sub, h.val_eq hD, max_eq_left (sub_pos.2 lt).le]
   linarith [lengthMod_sup_le hδ (X.old U) (X.old (S D)) (X.farSections S ψ), (X.farLimit E).contact_constLimit U (S D) hδ]
 
-theorem eventually_dist_generated_le (hD : IsDivisor D) (lt : deg D < d) {δ : X.farDepths Λ} (le : X.farDepth V D ≤ δ)
-    (pos : 0 < ε) : ∀ᶠ ψ in thin K,
-    dist ((X.old (S D)).red δ ⊔ (X.farSections S ψ).red δ) ((X.farSections S ψ).red (X.farDepth V D)) ≤
-      ε * (deg ψ / d) := by
-  have hδ := X.farDepth_nonneg V hD
-  have third : 0 < ε / 3 := by positivity
-  filter_upwards [h.eventually_colength_le X hD lt (hδ.trans le) third, h.eventually_lengthMod_le X hD third,
-    h.eventually_val_farSections X] with ψ main len codim
-  have a := main _ le_rfl
-  rw [mul_sub, h.val_eq hD, max_eq_left (sub_pos.2 lt).le] at a
-  have b := (relVal_mono (Bundle.Sub.red_anti le (X.old (S D))) le_rfl).trans len
-  rw [← relVal_sup_eq_of_le (Bundle.Sub.red_anti le (X.farSections S ψ)), relVal] at b
-  rw [dist_eq_val_add_sub, Bundle.Sub.val_red hδ, codim, X.dim_farBundle, h.dim_eq, X.size_farDepth V hD.2]
-  linarith
-
 end IsWeakCurve
 
 end FontaineMazurTheory.Cover

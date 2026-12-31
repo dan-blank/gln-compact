@@ -204,9 +204,6 @@ theorem hvY_mix (x z : TraceWordIndex m → K) : hvY (mix x z) = hvY x := by
 theorem wordCoordValues_mix_false (x z : TraceWordIndex m → K) : wordCoordValues (mix x z) false = wordCoordValues x false := by
   funext a b n; simp only [wordCoordValues]; split_ifs <;> simp [mix]
 
-theorem wordCoordValues_mix_true (x z : TraceWordIndex m → K) : wordCoordValues (mix x z) true = wordCoordValues z true := by
-  funext a b n; simp only [wordCoordValues]; split_ifs <;> simp [mix]
-
 theorem chY_mix (x z : TraceWordIndex m → K) : chY (mix x z) = chY x := by rw [chY, chY, hvY_mix]
 
 theorem g1Y_mix (x z : TraceWordIndex m → K) (t : K) : g1Y (mix x z) t = g1Y x t := by

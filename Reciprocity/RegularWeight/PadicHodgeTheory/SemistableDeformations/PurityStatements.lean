@@ -84,21 +84,7 @@ def SemistableBoxLimit : Prop := ∀ (l m : ℕ) [Fact l.Prime] (lo hi : ℤ), l
 def AutS : Prop := ∀ (l m : ℕ) [Fact l.Prime] (L : Fld) [NumberField L] (ι : Ql l ≃+* ℂ) (wt : (L →+* ℂ) → Fin m → ℤ)
   (lo hi : ℤ), 1 < m → AutomorphyLifting.IsDefiniteUnitaryBaseField l m L → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → m ≤ PerfectRingCohomology.deg l L P) →
   (∀ φ i, lo ≤ wt φ i ∧ wt φ i + m ≤ hi) → (semistableBox l m lo hi).Aut True L ι wt
-def SemistableLinksAtP : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (pol : Prop) (L : Fld) (a : G → Ql l) (ι : Ql l ≃+* ℂ)
-  (r r' : G → FramedDeformation.BlockMatrix₃ m (Ql l)) (R R' S S' : Rep m (Ol l)) (lo hi : ℤ), Fd L → 0 < m → lo ≤ hi →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl L P) →
-  FramedDeformation.IsBlockInducedHom pol L (Gal (kp L)) a r → FramedDeformation.IsBlockInducedHom pol L (Gal (kp L)) a r' → FramedDeformation.Ext L r R → FramedDeformation.Ext L r' R' →
-  (∀ g ∈ Gal L, (r g).toBlocks₂₂ = (gen S g).val ∧ (r' g).toBlocks₂₂ = (gen S' g).val) →
-  IsRep (Gal L) R → IsRep (Gal L) R' → IsRep (Gal L) S → IsRep (Gal L) S' →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → RelAtS ι P R' R ∧ IsSemistableWeightsInRange m lo hi L P R' ∧
-    (¬ pol → RelAtS ι P S' S ∧ IsSemistableWeightsInRange m lo hi L P S')) →
-  ∃ tp : Fld → ℕ, FramedDeformation.LocalConditionAtPrime pol L a r r' (if pol then (semistableBox l m lo hi).up else (semistableBox l m lo hi).up2) tp ∧
-    ∀ L', FieldTower₃ L L' → Fd L' →
-      tp L' ≤ Module.finrank ℚ (kp L') * (if pol then m * (m - 1) / 2 else m * (m - 1)) ∧
-      (Module.finrank ℚ (kp L') * (if pol then m * (m - 1) / 2 else m * (m - 1)) ≤ tp L' → FramedDeformation.RegAt L' R')
 def LawsOf : Prop := SemistableLocalLaws → SphericalCrystallinePure → locSt.Laws
-def LiftOf : Prop := DeRhamReciprocity.SharedTransferHypotheses → SemistableLocalLaws → AutomorphyLifting.T.PotentiallyIwahoriLevel → AutomorphyLifting.T.BfF → FramedDeformation.T.PZeroC → SemistableBoxLimit → AutS → SemistableLinksAtP →
-  DeRhamReciprocity.AutomorphyLiftingStatement₂ locSt True False
 end T
 end glob
 end

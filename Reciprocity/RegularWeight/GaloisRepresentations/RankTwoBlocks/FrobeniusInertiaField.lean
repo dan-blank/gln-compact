@@ -164,14 +164,3 @@ theorem upA_holds : UpA := by
 end DeRhamReciprocity.F.LocalFrobeniusWeights
 end
 end
-section
-
-namespace DeRhamReciprocity.F.LocalFrobeniusWeights
-namespace FrobeniusInertiaField
-
-theorem all_three : ExistsFrobeniusInertiaGenerator ∧ CharacterUnramifiedPure ∧ UpA := ⟨exists_frobenius_inertia_field, characterUnramifiedPure_holds, upA_holds⟩
-
-end FrobeniusInertiaField
-end DeRhamReciprocity.F.LocalFrobeniusWeights
-
-end

@@ -143,14 +143,4 @@ example {K : Type} [Field K] [NumberField K] (e : K →+* ℂ) (α : ℂ) :
   have unit : IsUnit (algebraMap ℤ (𝓞 K) 11) := .of_mul_eq_one (-3 * x - 1117) (by rw [map_ofNat]; linear_combination -3 * eq)
   exact absurd (Int.isUnit_iff.1 unit.of_map) (by decide)
 
-theorem hasComplexMultiplier_I {W : WeierstrassCurve ℂ} [W.IsElliptic] (zero : W.c₆ = 0) : HasComplexMultiplier W .I := by
-  obtain ⟨τ, eq⟩ := jInvariant_surjective W.j
-  obtain ⟨u, ne, four, six⟩ := exists_E₄_E₆_eq eq
-  obtain ⟨L, periods, -⟩ := W.exists_isPeriodPair τ ne four six
-  obtain ⟨L', mem⟩ := L.exists_mul_mem_iff Complex.I_ne_zero
-  have scale := PeriodPair.G_eq_div_of_mul_mem_iff Complex.I_ne_zero mem
-  refine ⟨fun n e => by simpa using congrArg Complex.im e, L, periods.1, periods.2, fun ω h => (periods.lattice_eq ⟨?_, ?_⟩).ge ((mem ω).2 h)⟩
-  · rw [PeriodPair.g₂, scale, Complex.I_pow_four, div_one]; exact periods.1
-  · rw [PeriodPair.g₃, scale, ← mul_div_assoc, ← PeriodPair.g₃, periods.2, zero]; simp
-
 end FontaineMazurTheory.Elliptic

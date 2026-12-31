@@ -54,10 +54,6 @@ theorem groupAlgebraTranslationAction_conv {ι : Type} (b c : Γ →₀ Ol l) (f
   push_cast
   rfl
 
-theorem groupAlgebraTranslationAction_one {ι : Type} (f : Γ → ι → Ql l) : groupAlgebraTranslationAction (Finsupp.single (1 : Γ) (1 : Ol l)) f = f := by
-  rw [groupAlgebraTranslationAction_single]; funext x; simp
-
-
 theorem lift {V : Type} (av : V → Γ →₀ Ol l) (Q : MvPolynomial V (Ol l)) :
     ∃ b : Γ →₀ Ol l, ∀ (lam : V → Ol l) (ι : Type) (f : Γ → ι → Ql l),
       (∀ v, groupAlgebraTranslationAction (av v) f = ((lam v : Ol l) : Ql l) • f) →

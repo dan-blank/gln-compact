@@ -50,8 +50,6 @@ theorem hom_ext {T : Type} [CommRing T] {t : O} {f g : NaiveChartFamily A s t �
     (h₂ : ∀ j, f (gen s t j) = g (gen s t j)) : f = g :=
   Ideal.Quotient.ringHom_ext (MvPolynomial.ringHom_ext (fun a => RingHom.congr_fun h₁ a) h₂)
 
-theorem inc_eq (t : O) : inc s t = algebraMap A (NaiveChartFamily A s t) := rfl
-
 variable (s) {t u : ℕ → O} (ht : ∀ m, t m = u m * t (m + 1))
 include ht
 def tr (m : ℕ) : NaiveChartFamily A s (t m) →+* NaiveChartFamily A s (t (m + 1)) :=
@@ -60,10 +58,6 @@ def tr (m : ℕ) : NaiveChartFamily A s (t m) →+* NaiveChartFamily A s (t (m +
     ring)
 
 theorem tr_inc (m : ℕ) : (tr s ht m).comp (inc s (t m)) = inc s (t (m + 1)) := lift_inc _ _ _ _
-
-theorem tr_gen (m : ℕ) (j : Fin k) :
-    tr s ht m (gen s (t m) j) = inc s (t (m + 1)) (algebraMap O A (u m)) * gen s (t (m + 1)) j :=
-  lift_gen _ _ _ _ j
 
 def seq : ℕ ⥤ CommRingCat := Functor.ofSequence (X := fun m => CommRingCat.of (NaiveChartFamily A s (t m)))
   fun m => CommRingCat.ofHom (tr s ht m)
@@ -145,7 +139,6 @@ theorem ringHom_comp_isoSpec_hom {X Y : SmallScheme₂} [IsAffine X] (a : Y ⟶ 
   have e : X.isoSpec.hom.appTop = (Scheme.ΓSpecIso Γ(X, ⊤)).hom := Scheme.toSpecΓ_appTop X
   simp only [rh, Scheme.Hom.comp_appTop, e]
   simp
-theorem toSp_rh_eq {N : Type} [CommRing N] {Y : SmallScheme₂} (a : Y ⟶ Sp N) : toSpecOfRingHom Y (rh a) = a := hom_ext_toSpec_of_ringHom_eq (rh_toSp_eq Y (rh a))
 variable {O : Type} [CommRing O] {X : SmallScheme₂} [IsAffine X] [Algebra O Γ(X, ⊤)] (σ : Γ(X, ⊤)) {t u : ℕ → O} (ht : ∀ m, t m = u m * t (m + 1))
 abbrev ChartScheme (m : ℕ) : SmallScheme₂ := Sp (NaiveChartFamily Γ(X, ⊤) (fun _ : Fin 1 => σ) (t m))
 abbrev πm (m : ℕ) : ChartScheme σ (t := t) m ⟶ Sp Γ(X, ⊤) := specMapOfRingHom₂ (NaiveChartRingTower.inc (fun _ : Fin 1 => σ) (t m))
@@ -205,7 +198,6 @@ def naiveChartTower : SchemeTowerUnder g where
           Iso.hom_inv_id, Category.comp_id]
       rw [e]
       exact hu
-theorem chs_rho_eq (m : ℕ) : (naiveChartTower σ ht g hu).ρ m = πm σ m ≫ X.isoSpec.inv := rfl
 theorem lift {U : SmallScheme₂} (a : U ⟶ X) (gU : G ⟶ U) (hg : gU ≫ a = g) (m : ℕ) (τ : Γ(U, ⊤))
     (hτ : τ * a.appTop σ = a.appTop (algebraMap O Γ(X, ⊤) (t m))) :
     ∃ q : U ⟶ (naiveChartTower σ ht g hu).Xm m, q ≫ (naiveChartTower σ ht g hu).ρ m = a ∧ gU ≫ q = (naiveChartTower σ ht g hu).gm m := by
@@ -246,11 +238,6 @@ theorem isUnit_genericFibre_of_dvd_globalConstant (σ : Γ(X, ⊤)) (t₀ : O) (
     exact (hK.map _).map _
   rw [h1] at h2
   exact isUnit_of_mul_isUnit_left h2
-theorem range_g (σ : Γ(X, ⊤)) (hu : IsUnit (Φ.g.appTop σ)) : Set.range Φ.g ⊆ (X.basicOpen σ : Set X) := by
-  rintro _ ⟨z, rfl⟩
-  have : z ∈ Φ.G.basicOpen (Φ.g.appTop σ) := by rw [Scheme.basicOpen_of_isUnit _ hu]; trivial
-  rw [← Scheme.preimage_basicOpen_top] at this
-  exact this
 theorem pre_sub : f ⁻¹' {closedPoint O} ⊆ Set.range Φ.i := by
   intro x hx
   have h : f x = specMapOfRingHom₂ (residue O) (closedPoint (ResidueField O)) := by
@@ -287,8 +274,6 @@ theorem app_p {Y : SmallScheme₂} (m : ℕ) (q : Y ⟶ ChartScheme σ (t := t) 
     (q ≫ πm σ m ≫ X.isoSpec.inv).appTop r = rh q (NaiveChartRingTower.inc _ (t m) r) := by
   have e : (q ≫ πm σ m ≫ X.isoSpec.inv) ≫ X.isoSpec.hom = q ≫ πm σ m := by simp
   rw [← RingHom.comp_apply, ← rh_comp_spm, ← e, ringHom_comp_isoSpec_hom]
-theorem rh_id_apply {N : Type} [CommRing N] (r : N) : rh (𝟙 (Sp N)) r = (Scheme.ΓSpecIso (CommRingCat.of N)).inv r := by
-  simp [rh]
 theorem isUniversalDivisionChart_naiveChart (hA : ∀ a, algebraMap O Γ(X, ⊤) a = globalConstant f a) (m : ℕ) :
     IsUniversalDivisionChart (πm σ (t := t) m ≫ X.isoSpec.inv) (τm σ m) σ (globalConstant f (t m)) := by
   refine ⟨?_, fun Z a τ' hτ' => ?_⟩
@@ -429,10 +414,6 @@ theorem lift_inc {T : Type} [CommRing T] (b : A →+* T) (w : Fin k → T) (t : 
   ext x
   simp [lift, inc]
 
-theorem lift_gen {T : Type} [CommRing T] (b : A →+* T) (w : Fin k → T) (t : O) (h) (j : Fin k) :
-    lift (s := s) b w t h (gen s t j) = w j := by
-  simp [lift, gen]
-
 theorem hom_ext {T : Type} [CommRing T] {t : O} {f g : NaiveChartFamily A s t →+* T} (h₁ : f.comp (inc s t) = g.comp (inc s t))
     (h₂ : ∀ j, f (gen s t j) = g (gen s t j)) : f = g :=
   Ideal.Quotient.ringHom_ext (MvPolynomial.ringHom_ext (fun a => RingHom.congr_fun h₁ a) h₂)
@@ -447,10 +428,6 @@ def tr (m : ℕ) : NaiveChartFamily A s (t m) →+* NaiveChartFamily A s (t (m +
     ring)
 
 theorem tr_inc (m : ℕ) : (tr s ht m).comp (inc s (t m)) = inc s (t (m + 1)) := lift_inc _ _ _ _
-
-theorem tr_gen (m : ℕ) (j : Fin k) :
-    tr s ht m (gen s (t m) j) = inc s (t (m + 1)) (algebraMap O A (u m)) * gen s (t (m + 1)) j :=
-  lift_gen _ _ _ _ j
 
 def seq : ℕ ⥤ CommRingCat := Functor.ofSequence (X := fun m => CommRingCat.of (NaiveChartFamily A s (t m)))
   fun m => CommRingCat.ofHom (tr s ht m)
@@ -523,15 +500,6 @@ theorem qcqs_tower_obj (i : ℕᵒᵖ) : IsQuasiCompactSeparated ((tw s ht).obj 
 theorem tw_aff {i j : ℕᵒᵖ} (a : i ⟶ j) : IsAffineHom ((tw s ht).map a).left := by
   change IsAffineHom (Spec.map _)
   infer_instance
-
-theorem tw_hom (m : ℕ) : ((tw s ht).obj (op m)).hom = specMapOfRingHom₂ (algebraMap A (NaiveChartFamily A s (t m))) := rfl
-
-theorem cn_pi_app_left (m : ℕ) : ((cn s ht).π.app (op m)).left = specMapOfRingHom₂ (ci s ht m) := rfl
-
-theorem tw_map_succ (m : ℕ) : ((tw s ht).map (homOfLE (Nat.le_add_right m 1)).op).left = specMapOfRingHom₂ (tr s ht m) := by
-  change Spec.map ((seq s ht).map (homOfLE (Nat.le_add_right m 1))) = _
-  rw [seq_succ]
-  rfl
 
 end ChartSequenceCone
 end NearbyCycles

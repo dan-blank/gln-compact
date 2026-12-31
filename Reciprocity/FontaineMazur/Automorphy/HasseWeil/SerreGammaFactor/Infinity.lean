@@ -1,6 +1,7 @@
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.Defs
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.CompletedLFunction
-import Reciprocity.FontaineMazur.Local.Parameters.Main
+import Reciprocity.FontaineMazur.Local.Parameters.Archimedean.Main
+import Reciprocity.FontaineMazur.Local.Parameters.WeilDeligne.GaloisAwayFromEll
 import Reciprocity.FontaineMazur.Character.Main
 
 open NumberField Matrix Filter
@@ -104,33 +105,7 @@ theorem ind_conjugation [Algebra F Ω] (central : IsTrace (inclusion Ω F).range
     rw [eq, ← central.conj h h.2, eq_inv_mul_of_mul_eq moved]
     exact congrArg τ (by group)
 
-private theorem exists_series {α : Type} [PartialOrder α] [OrderTop α] [WellFoundedLT α] [WellFoundedGT α] {good : α → Prop} (top : good ⊤) (A : α) :
-    ∃ (n : ℕ) (W : ℕ → α), W 0 = A ∧ W n = ⊤ ∧ ∀ i < n, Minimal (fun U => W i < U ∧ good U) (W (i + 1)) := by
-  induction A using WellFoundedGT.induction with | _ A ih =>
-  rcases eq_top_or_lt_top A with rfl | lt
-  · exact ⟨0, ⊤, rfl, rfl, nofun⟩
-  obtain ⟨B, min⟩ := exists_minimal_of_wellFoundedLT (fun U => A < U ∧ good U) ⟨⊤, lt, top⟩
-  obtain ⟨n, W, rfl, last, step⟩ := ih B min.1.1
-  exact ⟨n + 1, (Nat.casesOn · A W), rfl, last, Nat.forall_lt_succ_left.2 ⟨min, step⟩⟩
-
 variable [IsAlgClosed Ω]
-
-theorem hasAverage_of_multiplicity [Algebra F Ω] {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)} (e : Ω ≃ₐ[F] AlgebraicClosure F)
-    (arithmetic : IsArithmetic bad (inclusion Ω F).range w (extendedTrace (ρ.comp e.autCongr.toMonoidHom))) (h : HasTateMultiplicity ρ w m)
-    {k : ℕ} (even : w = 2 * k) :
-    HasAverage (fun g => ind (inclusion Ω F).range (extendedTrace (ρ.comp e.autCongr.toMonoidHom)) g * (inverseCyclotomic Ω ℓ ^ k) g⁻¹) m := by
-  obtain ⟨n, W, bot, top, step⟩ := exists_series (good := fun U : Submodule (PadicAlgCl ℓ) (Fin r → PadicAlgCl ℓ) =>
-    ∀ σ, ∀ v ∈ U, (ρ σ).val *ᵥ v ∈ U) (fun _ _ _ => trivial) ⊥
-  have := arithmetic.finiteIndex
-  have count := hasAverage_of_series (ρ := Linear.onColumns ((Units.coeHom _).comp (ρ.comp e.autCongr.toMonoidHom)))
-    ((inverseCyclotomic Ω ℓ ^ k).comp (inclusion Ω F)) bot top (by simp only [e.autCongr.surjective.forall] at step; exact step)
-  have tate (g : Gal(Ω/F)) := inverseCyclotomic_pow_eq (ℓ := ℓ) e.toRingHom (g := inclusion Ω F g)
-    (g' := (e.autCongr g).toRingEquiv) (fun x => congrArg (e <| g ·) (e.symm_apply_apply x)) k
-  rw [h.2 k n W even bot top step]
-  simp only [e.autCongr.surjective.forall, ← tate]
-  refine arithmetic.isTrace.hasAverage_ind_mul _ ?_
-  simp only [extendedTrace_inclusion, Linear.character_onColumns] at count ⊢
-  exact count
 
 theorem exists_belongs_isHodge [Inputs.EllipticCurves] (h : IsComplete σ 𝒮) (ar : IsArithmetic bad ⊤ w τ) (hc : ComplexEmbedding.IsConj e c) :
     ∃ P hodge plus minus, Belongs σ 𝒮 w τ P ∧ IsHodge w P.real hodge plus minus ∧ σ (τ c) = Complex.I ^ w * (plus - minus) ∧

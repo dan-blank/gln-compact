@@ -736,9 +736,6 @@ theorem prim_step {V : Type} [AddCommGroup V] (f : ℤ → V) (x : ℤ) : prim f
 def dif (V : Type) [AddCommGroup V] [Module T V] : (TranslationIntegers → V) →ₗ[T] (TranslationIntegers → V) :=
   LinearMap.funLeft T V nx - LinearMap.id
 
-theorem dif_apply {V : Type} [AddCommGroup V] [Module T V] (f : TranslationIntegers → V) (x : TranslationIntegers) :
-    dif (T := T) V f x = f (nx x) - f x := rfl
-
 abbrev iR (M : Rep T Γ) : EquivariantRepMap (MonoidHom.id _) (rA M) (rF M) := AutomorphicCohomology.ProductCohomologyBijection.toR (constHom TranslationIntegers (rA M))
 
 def pR (M : Rep T Γ) : EquivariantRepMap (MonoidHom.id _) (rF M) (rF M) :=
@@ -928,9 +925,6 @@ def cut (hK : ∀ k ∈ K, j k ∈ KP) (qq : 𝒬) (hq : ∀ h, j h * qq = qq * 
   AddMonoidHom.mk' (fun f => ⟨fun g => f.val (j g * qq), triv_mem.2 fun k hk g => by
     rw [map_mul, mul_assoc, hq, ← mul_assoc]
     exact triv_mem.1 f.2 _ (hK k hk) _⟩) (fun f f' => rfl)
-
-theorem cut_val (hK : ∀ k ∈ K, j k ∈ KP) (qq : 𝒬) (hq : ∀ h, j h * qq = qq * j h) (f : Fn b N) (g : 𝒢) :
-    (cut (a := a) hK qq hq f).val g = f.val (j g * qq) := rfl
 
 theorem kill_abs (K : Subgroup 𝒢) (KP : Subgroup 𝒬) (j : 𝒢 →* 𝒬) (ι : Γ →* 𝒢) (ιP : Qg →* 𝒬) (e : Γ →* Qg)
     (ρ : Representation ℂ Qg N) (b : (Level.triv ℂ KP).Act T') (a : (Level.triv ℂ K).Act T) (q : J → 𝒬)
@@ -1280,8 +1274,6 @@ theorem twistVec_sum {J : Type} (s : Finset J) (m : Matrix δ δ ℂ) (v : J →
   funext P
   simp only [twistVec, Finset.sum_apply, Finset.mul_sum]
   exact Finset.sum_comm
-theorem twistVec_matrix_add (m m' : Matrix δ δ ℂ) (v : Finset ι × δ → ℂ) (a : δ) : twistVec (m + m') v a = twistVec m v a + twistVec m' v a := by
-  funext P; simp [twistVec, add_mul, Finset.sum_add_distrib]
 theorem twistVec_matrix_neg (m : Matrix δ δ ℂ) (v : Finset ι × δ → ℂ) (a : δ) : twistVec (-m) v a = -twistVec m v a := by
   funext P; simp [twistVec]
 theorem twv_kronecker_mulVec (m : Matrix δ δ ℂ) (B : Matrix (Finset ι) (Finset ι) ℂ) (C : Matrix δ δ ℂ) (v : Finset ι × δ → ℂ) (a : δ) :

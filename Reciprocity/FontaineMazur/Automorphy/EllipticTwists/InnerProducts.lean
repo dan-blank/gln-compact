@@ -22,10 +22,6 @@ private theorem hasInner_rat_iff {x y : Place ℚ → ℂ} {f : ℕ → ℝ} (eq
   obtain ⟨u, rfl⟩ := exists_residueChar_eq ℚ p
   rw [Finset.sum_filter, primesAbove_rat, Finset.sum_singleton, if_pos (residueDegree_rat u), eq]
 
-theorem hasInner_inducedAt_iff : HasInner (traces (inducedAt Z)) (traces (inducedAt Z')) m ↔
-    PrimeMean (fun p => (inducedTrace (traces Z) p * conj (inducedTrace (traces Z') p)).re) m :=
-  hasInner_rat_iff fun u => by rw [induced_traces, induced_traces]
-
 theorem hasInner_restriction_iff : HasInner (traces Z) (traces (restriction F Y)) m ↔ HasInner (traces (inducedAt Z)) (traces Y) m := by
   refine (hasInner_rat_iff fun u => ?_).symm
   rw [induced_traces, inducedTrace, Finset.sum_mul]

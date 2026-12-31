@@ -14,15 +14,6 @@ def evH (op : σ → R) (hc : ∀ a b, Commute (op a) (op b)) : MvPolynomial σ 
 theorem evH_apply_X (op : σ → R) (hc : ∀ a b, Commute (op a) (op b)) (a : σ) : evH op hc (MvPolynomial.X a) = op a := by
   simp [evH]
 
-theorem intertwine {S : Type} [Ring S] {M M' : Type} [AddCommGroup M] [AddCommGroup M'] [Module S M']
-    {Rg : Type} [Ring Rg] [Module Rg M]
-    (op : σ → Module.End Rg M) (hc : ∀ a b, Commute (op a) (op b)) (ρ : MvPolynomial σ ℤ →+* Module.End S M')
-    (q : M →+ M') (h : ∀ a x, q (op a x) = ρ (MvPolynomial.X a) (q x)) (P : MvPolynomial σ ℤ) (x : M) :
-    q (evH op hc P x) = ρ P (q x) := by
-  induction P using MvPolynomial.induction_on generalizing x with
-  | C z => rw [eq_intCast MvPolynomial.C z, map_intCast, map_intCast, Module.End.intCast_apply, Module.End.intCast_apply, map_zsmul]
-  | add P Q hP hQ => rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, map_add, hP, hQ]
-  | mul_X P a hP => rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, evH_apply_X, hP, h]
 end EichlerShimuraIwahori.EvaluationIntertwining
 end
 end

@@ -219,10 +219,6 @@ theorem baseCaseAssembly_of_twist_properties (hIA : AdjointIrreducibleTower.IrrA
     BaseCaseAssemblyAllPrimes := fun hFA hCHE hPM hTo hT2 hGRP hSQ hCU hS0 hAU p _ ι K M Y m₀ =>
   seed_core hIA hAT hST hAb hPT hFA hCHE hPM hTo hGRP hSQ hCU hS0 hAU p ι K M Y m₀ fun _ => hT2
 
-theorem baseCaseAssemblyOdd_of_twist_properties (hIA : AdjointIrreducibleTower.IrrAd) (hAT : AdjointIrreducibleTower.AdTw) (hST : AdjointIrreducibleTower.ScalTw) (hAb : AdjointIrreducibleTower.AbsTw) (hPT : AdjointIrreducibleTower.PolTw) :
-    BaseCaseAssemblyOdd := fun hFA hCHE hPM hTo hGRP hSQ hCU hS0 hAU p _ ι K M Y m₀ hp =>
-  seed_core hIA hAT hST hAb hPT hFA hCHE hPM hTo hGRP hSQ hCU hS0 hAU p ι K M Y m₀ fun h => absurd h hp
-
 end DeRhamReciprocity.MonodromyResidualImage.BaseCaseAssembly
 end
 end
@@ -473,9 +469,6 @@ namespace DeRhamReciprocity.MonodromyResidualImage
 
 theorem baseCaseAssembly_holds : BaseCaseAssemblyAllPrimes :=
   BaseCaseAssembly.baseCaseAssembly_of_twist_properties AdjointIrreducibleTower.irrAd_holds AdjointIrreducibleTower.adTw_holds AdjointIrreducibleTower.scalTw_holds AdjointIrreducibleTower.absTw_holds AdjointIrreducibleTower.polTw_holds
-
-theorem baseCaseAssemblyOdd_holds : BaseCaseAssemblyOdd :=
-  BaseCaseAssembly.baseCaseAssemblyOdd_of_twist_properties AdjointIrreducibleTower.irrAd_holds AdjointIrreducibleTower.adTw_holds AdjointIrreducibleTower.scalTw_holds AdjointIrreducibleTower.absTw_holds AdjointIrreducibleTower.polTw_holds
 
 end DeRhamReciprocity.MonodromyResidualImage
 

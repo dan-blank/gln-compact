@@ -37,15 +37,10 @@ protected theorem map_sum {s : Finset ι} (h : ∀ i ∈ s, Integrable (F i) μ)
 
 theorem fun_add (hf : Integrable f μ) (hg : Integrable g μ) : (c fun x => f x + g x) = c f + c g := c.map_add hf hg
 
-theorem fun_sub (hf : Integrable f μ) (hg : Integrable g μ) : (c fun x => f x - g x) = c f - c g := c.map_sub hf hg
-
 theorem fun_const_mul (a : ℝ) (hf : Integrable f μ) : (c fun x => a * f x) = a • c f := c.map_smul a hf
 
 theorem fun_min (hf : Integrable f μ) (hg : Integrable g μ) : (c fun x => min (f x) (g x)) = c f ⊓ c g :=
   c.map_inf hf hg
-
-theorem fun_max (hf : Integrable f μ) (hg : Integrable g μ) : (c fun x => max (f x) (g x)) = c f ⊔ c g :=
-  c.map_sup hf hg
 
 theorem fun_sum {s : Finset ι} (h : ∀ i ∈ s, Integrable (F i) μ) : (c fun x => ∑ i ∈ s, F i x) = ∑ i ∈ s, c (F i) := by
   rw [← c.map_sum h, Finset.sum_fn]
@@ -169,21 +164,6 @@ theorem _root_.FontaineMazurTheory.Bundle.Sub.isClosedIdeal_red_le {E : Bundle �
     Depth.IsClosedIdeal {δ | S.red δ ≤ T.red δ} :=
   ⟨isClosed_le (by fun_prop) (by fun_prop), by simp, fun _ h _ h' => Bundle.Sub.red_le_depth_sup h h',
     fun _ _ le h => Bundle.Sub.red_le_of_depth_le h le⟩
-
-theorem _root_.FontaineMazurTheory.Bundle.Lat.isClosedIdeal_le_sup {E : Bundle Λ} {Y Z₀ : E.Lat} (h : Y ≤ Z₀) (Z : E.Lat) :
-    Depth.IsClosedIdeal {δ : Λ | Y ≤ Z ⊔ (-δ +ᵥ Z₀)} :=
-  ⟨isClosed_le (by fun_prop) (by fun_prop), by simpa using le_sup_of_le_right h,
-    fun _ h _ h' => by rw [mem_setOf, neg_sup, Bundle.Lat.sup_inf_vadd]; exact le_inf h h',
-    fun _ _ le h => le_trans h (sup_le_sup_left (Bundle.Lat.vadd_le_vadd (neg_le_neg le) le_rfl) _)⟩
-
-theorem _root_.FontaineMazurTheory.isClosedIdeal_contact {E : Bundle Λ} (S T : E.Sub) :
-    Depth.IsClosedIdeal {δ | contact (δ ⊔ 0) S T ≤ 0} := by
-  refine ⟨isClosed_le (by fun_prop) (by fun_prop), by simp, fun δ h η h' => ?_,
-    fun _ _ le h => le_trans (contact_mono le_sup_right (sup_le_sup_right le _) S T) h⟩
-  refine le_trans (contact_mono le_sup_right ?_ S T)
-    ((contact_add_le le_sup_right le_sup_right S T).trans (add_nonpos h h'))
-  rw [sup_sup_distrib_right]
-  exact sup_le (le_add_of_nonneg_right le_sup_right) (le_add_of_nonneg_left le_sup_right)
 
 variable {I : Set Λ}
 

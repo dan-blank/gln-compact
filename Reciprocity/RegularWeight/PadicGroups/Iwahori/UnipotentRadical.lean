@@ -720,14 +720,8 @@ theorem sc_val {sc : L.dbl.G m →* L.Par m} (hsc : IsSc sc) (g : L.dbl.G m) (v 
     | inl j => rw [e2_inr, e2_inl, hsc]; simp
     | inr j => rw [e2_inr, e2_inr, hsc]; simp
 
-theorem blockUnipotent_val_eq_fromBlocks (X : UpperRightBlocks L m) (v : L.V) : (uGrp L m X v).val =
-    (fromBlocks 1 (X v) 0 1).submatrix (eTwo m).symm (eTwo m).symm := rfl
-
 theorem unip_val (X : UpperRightBlocks L m) (v : L.V) : ((unip L m (Multiplicative.ofAdd X)).1 v).val =
     (fromBlocks 1 (X v) 0 1).submatrix (eTwo m).symm (eTwo m).symm := rfl
-
-theorem uGrp_upperRight_apply (X : UpperRightBlocks L m) (v : L.V) (i j : Fin m) : (uGrp L m X v).val (posB m false i) (posB m true j) = X v i j := by
-  rw [blockUnipotent_val_eq_fromBlocks, ← e2_inl, ← e2_inr, sub_e2]; rfl
 
 theorem ker_unip {pr : L.Par m →* L.dbl.G m} (hpr : IsPr pr) (x : L.Par m) (hx : pr x = 1) :
     x = unip L m (Multiplicative.ofAdd fun v i j => ((x : L.G (2 * m)) v).val (posB m false i) (posB m true j)) := by

@@ -309,10 +309,6 @@ theorem powSup {R : Type} [CommRing R] {A Z : Ideal R} {x : R} (hx : x ∈ A ⊔
   | zero => simp
   | succ N ih => rw [pow_succ, pow_succ]; exact mulSup ih hx
 
-theorem mul_mem_cohomologyAnnihilator {T : Type} [CommRing T] (C : Cx T) (𝔟 : Ideal T) (j : ℕ) {f : T} (g : T) (hf : f ∈ C.QuotientCohomologyAnnihilator 𝔟 j) :
-    g * f ∈ C.QuotientCohomologyAnnihilator 𝔟 j := fun v hv => by
-  rw [mul_smul]; exact Submodule.smul_mem _ g (hf v hv)
-
 theorem cohomologyAnnihilator_zero {T : Type} [CommRing T] (C : Cx T) (𝔟 : Ideal T) (j : ℕ) : (0 : T) ∈ C.QuotientCohomologyAnnihilator 𝔟 j := fun v _ => by
   rw [zero_smul]; exact Submodule.zero_mem _
 
@@ -820,25 +816,6 @@ theorem levelQuotientReduction_surjective {ϖ : OE E} {b k r : ℕ} (hle : unifo
     Function.Surjective (levelQuotientReduction E h ϖ b k r hle) := fun x => by
   obtain ⟨y, rfl⟩ := powerSeriesReduction_surjective (E := E) (h := h) r x
   exact ⟨Ideal.Quotient.mk _ y, rfl⟩
-
-theorem levelQuotientReduction_mk_C {ϖ : OE E} {b k r : ℕ} (hle : uniformizerVariablesPowIdeal ϖ h b k ≤ augmentationSupMaximalPow E h r) (o : OE E) :
-    levelQuotientReduction E h ϖ b k r hle (Ideal.Quotient.mk _ (MvPowerSeries.C o : PS E h)) = Ideal.Quotient.mk _ o := by
-  simp [levelQuotientReduction, powerSeriesReduction, cc]
-
-theorem maxA {ϖ : OE E} {b k : ℕ} (hle : uniformizerVariablesPowIdeal ϖ h b k ≤ augmentationSupMaximalPow E h 1) [IsLocalRing (PS E h ⧸ uniformizerVariablesPowIdeal ϖ h b k)] :
-    maximalIdeal (PS E h ⧸ uniformizerVariablesPowIdeal ϖ h b k) = (augmentationSupMaximalPow E h 1).map (Ideal.Quotient.mk _) := by
-  rw [← ker_levelQuotientReduction hle]
-  have : (maximalIdealExtension₂ E (OE E) ^ 1).IsMaximal := by rw [pow_one, lam_eq]; infer_instance
-  let _ : Field (IntegersModMaximalPow E 1) := Ideal.Quotient.field _
-  exact (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ (levelQuotientReduction_surjective hle))).symm
-
-def doubleQuotEquivOfLe {R : Type} [CommRing R] (I J : Ideal R) (hIJ : I ≤ J) : (R ⧸ I) ⧸ J.map (Ideal.Quotient.mk I) ≃+* R ⧸ J :=
-  (DoubleQuot.quotQuotEquivQuotSup I J).trans (Ideal.quotEquivOfEq (sup_eq_right.2 hIJ))
-
-theorem doubleQuotEquivOfLe_mk_mk {R : Type} [CommRing R] (I J : Ideal R) (hIJ : I ≤ J) (x : R) :
-    doubleQuotEquivOfLe I J hIJ (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ x)) = Ideal.Quotient.mk _ x := by
-  show Ideal.quotEquivOfEq (sup_eq_right.2 hIJ) (DoubleQuot.quotQuotEquivQuotSup I J (DoubleQuot.quotQuotMk I J x)) = _
-  rw [DoubleQuot.quotQuotEquivQuotSup_quotQuotMk, Ideal.quotEquivOfEq_mk]
 
 end NormFunctor.UniformizerQuotient
 

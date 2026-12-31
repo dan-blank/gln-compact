@@ -319,9 +319,6 @@ def padicIntMatrixCoe {n : Type} [Fintype n] [DecidableEq n] : Matrix n n ℤ_[p
 
 theorem psi_def (x : K) : (mu K x).map (fun q : ℚ => (q : ℚ_[p])) = psi K p x := rfl
 
-theorem map_coe_eq_qz {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℤ_[p]) :
-    A.map (fun x : ℤ_[p] => (x : ℚ_[p])) = padicIntMatrixCoe p A := rfl
-
 theorem psi_int (y : 𝓞 K) : psi K p (y : K) = padicIntMatrixCoe p (phi K p y) := by
   rw [← psi_def, mu_eq]
   ext i j

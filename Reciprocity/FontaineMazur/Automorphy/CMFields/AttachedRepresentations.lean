@@ -3,7 +3,8 @@ import Reciprocity.FontaineMazur.Automorphy.CMFields.Defs
 import Reciprocity.FontaineMazur.Automorphy.Parameters.Main
 import Reciprocity.FontaineMazur.Automorphy.LocalGlobalCompatibility.AlmostAllPrimes
 import Reciprocity.FontaineMazur.Automorphy.Main
-import Reciprocity.FontaineMazur.Local.Parameters.Main
+import Reciprocity.FontaineMazur.Local.Parameters.Archimedean.Main
+import Reciprocity.FontaineMazur.Local.Parameters.WeilDeligne.GaloisAwayFromEll
 
 open NumberField Filter Topology
 open scoped Pointwise

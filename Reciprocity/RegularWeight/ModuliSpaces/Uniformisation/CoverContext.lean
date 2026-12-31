@@ -365,7 +365,6 @@ variable {F : Type} [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetti
 def rationalPointsSubgroup : Subgroup (GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) :=
   (GUq F).map (Matrix.GeneralLinearGroup.map (algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)))
 def levelToAdelicMatrix : i.K →* GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F) := (GUa F).subtype.comp (c.eG.toMonoidHom.comp i.K.subtype)
-theorem eKh_apply (k : i.K) : levelToAdelicMatrix c i k = (c.eG k.1).1 := rfl
 theorem eKh_mem (k : i.K) : ∃ k' ∈ Kof c i, k'.1 = levelToAdelicMatrix c i k := ⟨c.eG k.1, ⟨k.1, k.2, rfl⟩, rfl⟩
 def levelConjugation₃ (x : GUa F) : i.K →* GL (UnitaryLift.EvenUnitaryIndex Rank.r) (AutomorphicRepresentationsGL.FiniteAdeles₄ F) := (MulAut.conj x.1).toMonoidHom.comp (levelToAdelicMatrix c i)
 theorem levelConjugation_apply (x : GUa F) (k : i.K) : levelConjugation₃ c i x k = x.1 * levelToAdelicMatrix c i k * x.1⁻¹ := rfl
@@ -713,53 +712,6 @@ def AlgebraicValuationRingsAbovePrime : Prop := (∀ ℓ : ℕ, ℓ.Prime → �
   ∀ (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] (ψ : R →+* AlgebraicClosure ℚ) (r : R), ψ r ≠ 0 →
     ∃ bad : Finset ℕ, ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ bad → ∀ 𝒪 : ValuationSubring (AlgebraicClosure ℚ), (ℓ : 𝒪) ∈ maximalIdeal 𝒪 →
       ∃ ρ : R →+* 𝒪, 𝒪.subtype.comp ρ = ψ ∧ IsUnit (ρ r)
-def InjOf (p : ℕ) [Fact p.Prime] : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (n : ℕ) (Z : SmallScheme₂) (h : Z ⟶ Sp κ)
-  [SmoothOfRelativeDimension n h] (U₀ : Z.Opens), (p : κ) ≠ 0 → UniformisedCompactification.IsFibreCompactification p n h U₀ →
-  ∀ ⦃Y₀ : SmallScheme₂⦄ (i : Y₀ ⟶ Z) [IsClosedImmersion i], Set.range i = (U₀ : Set Z)ᶜ →
-    ∀ b : ℤ, b < n → Function.Injective (EtaleCohomologyTheory.puL (ZMod p) i b)
-def InjOfOf : Prop := ∀ (p : ℕ) [Fact p.Prime], EtaleDuality.ProjectiveCorrespondenceStatement (ZMod p) p → InjOf p
-end IwahoriModel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
-open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-noncomputable section
-namespace IwahoriModel
-variable [Rank]
-def IsHeckeCorrespondenceComplex : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) (g : UnitarySimilitudeGroupData₂ F) (e𝒢 : g.𝒢 ≃* GUa F)
-  (eΓ : g.Γ ≃* GUq F) (n t : ℕ) (hn : 4 * Rank.r + 10 ≤ n) (h3 : 3 ≤ n) (ht : 4 ≤ t) (V : UniformisedComplexVariety g n)
-  (SX : IwahoriModel.SG.Sh (principalLevelOfType c.D n t h3 ht) c.sC) (e : V.X ≅ SX.X) (eD : V.D ≃ₜ HermitianDomain F)
-  (L : SplitPlaceIdempotents c.D.O c.D.I) (O₀ : Type) [CommRing O₀] [IsDomain O₀] [IsDiscreteValuationRing O₀] [CharZero O₀]
-  (s₀ : 𝓞 c.k →+* O₀) (inj : Function.Injective s₀) (ok : (principalLevelOfType c.D n t h3 ht).Ok s₀) (ov : IwahoriModel.SG.OvL L s₀)
-  (hn' : ¬ L.l ∣ n) (ht' : ¬ L.l ∣ t) (hm' : ¬ L.l ∣ 1) (S : IwahoriModel.SG.Sh (principalLevelOfType c.D n t h3 ht) s₀)
-  (dm : ℕ) [SmoothOfRelativeDimension dm S.f] (Xb : EtaleCohomologyTheory.SmallScheme₂) (fb : Xb ⟶ Sp O₀) (proj : EtaleCohomologyTheory.IsProj fb) (jX : S.X ⟶ Xb)
-  [IsOpenImmersion jX] (jf : jX ≫ fb = S.f) (s : O₀ →+* ℂ) (a : SX.X ⟶ S.X) (w : c.D.I) (u : AdelicSymplecticBasics.Pl F)
-  (lw : IwahoriModel.SG.PELLocalDataAtPlace c.D L w u) (j : ℕ)
-  (J : IwahoriModel.IsogenyCorrespondence.HeckeCorrespondenceScheme ⟨c.k, c.D, principalLevelOfType c.D n t h3 ht, L, O₀, s₀, inj, ok, ov, hn', ht', hm', S, dm, Xb, fb, proj, jX, jf⟩ w j)
-  (δ : GL (Fin (2 * Rank.r)) (AdelicSymplecticBasics.Fv F u)) (C' : EtaleCohomologyTheory.SmallScheme₂) (bC : C' ⟶ J.C) (c₁ c₂ : C' ⟶ V.X),
-  UnitaryLift.Unr F → (g.K n).map e𝒢.toMonoidHom = Kof c (principalLevelOfType c.D n t h3 ht) → e.hom ≫ SX.f = V.j ≫ V.f →
-  (∀ x : IwahoriModel.VH.UUa F, (e𝒢 (g.ε x)).1 = x.1) → Function.Injective s → s.comp s₀ = c.sC → IsPullback a SX.f S.f (specMapOfRingHom₂ s) →
-  (∀ (o : IwahoriModel.SG.NaiveModuliObject (principalLevelOfType c.D n t h3 ht) ℂ) (y : Sp ℂ ⟶ SX.X), y ≫ SX.c = SX.pt (RingHom.id ℂ) o →
-    y ≫ a ≫ S.c = S.pt s o) →
-  (∀ ζ (x : g.𝒢), PtOf c (principalLevelOfType c.D n t h3 ht) SX (UnitaryCusps.standardFrame (eD ζ).1) (e𝒢 x) ((V.u ζ x).1 ≫ e.hom)) →
-  (∀ (γ : g.Γ) ζ, (eD (γ • ζ)).1 = moebiusAction (eΓ γ).1.val (eD ζ).1) →
-  (∀ γ, ∃ h, e𝒢 (g.ι γ) = ⟨rationalToAdelicGL₂ (eΓ γ).1, h⟩) →
-  (∀ (jl : GL (Fin (2 * Rank.r)) (AdelicSymplecticBasics.Fv F u) →* IwahoriModel.VH.UUa F), IwahoriModel.VH.IsLocalUnitaryEmbedding u jl → ∀ δ, (c.eG (lw.inc δ)).1 = (jl δ).1) →
-  1 ≤ j → j ≤ 2 * Rank.r → δ ∈ UnitarySimilitudeShimura.HeckeDoubleCoset₂ u (2 * Rank.r) j → c₂ ≫ V.j ≫ V.f = c₁ ≫ V.j ≫ V.f → IsPullback bC c₂ J.c₂ (e.hom ≫ a) → c₁ ≫ e.hom ≫ a = bC ≫ J.c₁ →
-  IwahoriModel.IsogenyCorrespondence.HeckeCorrGeometricPoints → IwahoriModel.IsogenyCorrespondence.HeckeCorrLegsFiniteEtale → V.IsHeckeCorrespondence (e𝒢.symm (c.eG (lw.inc δ))) c₁ c₂
-end IwahoriModel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-noncomputable section
-namespace IwahoriModel
-def PackOf : Prop := UniEnd → LocEnd → IsHeckeCorrespondenceComplex → IwahoriModel.SG.V4All → IwahoriModel.SG.ShEx → IsogenyCorrespondence.CorLoc → IsogenyCorrespondence.HeckeCorrGeometricPoints → IsogenyCorrespondence.HeckeCorrLegsFiniteEtale → IsogenyCorrespondence.ObjAt →
-  MiddleDegreeVanishing.HeckeCorrespondence.ClosedPointsClosure → OrdAll → AlgebraicValuationRingsAbovePrime → UniformisedCompactification.Cmp → (∀ (p : ℕ) [Fact p.Prime], EtaleDuality.StS (ZMod p) p ∧ InjOf p) → Pack
 end IwahoriModel
 end
 end

@@ -331,14 +331,6 @@ theorem wdg_congr_on_subgroup {R : Type} [CommRing R] {m : ℕ} (H : Subgroup (�
     (hρ : ∀ h ∈ H, ρ' h = ρ'' h) (hη : ∀ h ∈ H, η' h = η'' h) : ∀ h ∈ H, twistedExteriorPower₂ i ρ' η' h = twistedExteriorPower₂ i ρ'' η'' h :=
   fun h hh => by simp only [twistedExteriorPower₂, hρ h hh, hη h hh]
 
-theorem dual_congrH {R : Type} [CommRing R] {m : ℕ} (H : Subgroup (Γ p)) {ρ' ρ'' : Γ p → Matrix (Fin m) (Fin m) R}
-    (hρ : ∀ h ∈ H, ρ' h = ρ'' h) : ∀ h ∈ H, dualMatrixRep₄ ρ' h = dualMatrixRep₄ ρ'' h :=
-  fun h hh => by simp only [dualMatrixRep₄, hρ _ (inv_mem hh)]
-
-theorem inverseCharacter_congr {R : Type} [CommRing R] (H : Subgroup (Γ p)) {η' η'' : Γ p → Rˣ}
-    (hη : ∀ h ∈ H, η' h = η'' h) : ∀ h ∈ H, inverseCharacter₄ η' h = inverseCharacter₄ η'' h :=
-  fun h hh => by simp only [inverseCharacter₄, hη h hh]
-
 theorem isContinuousRep_congr₂ {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p))
     {V V' : Γ p → Matrix ι ι R} (h : Rp H V) (hV : ∀ g ∈ H, V g = V' g) : Rp H V' where
   op := h.op
@@ -358,11 +350,6 @@ include hρ₀ hη₀
 theorem fB_x0R_eq_wdg (i : ℕ) : ∀ h ∈ localGaloisComap j k P, fB j ρ η (x0R x₀) i h = twistedExteriorPower₂ i (fun h => (ρ₀ h).val) (η₀ i) h :=
   wdg_congr_on_subgroup _ i (fun h hh => Matrix.ext fun a b => Subtype.ext (hρ₀ h hh a b).symm)
     (fun h hh => Units.ext (Subtype.ext (hη₀ i h hh).symm))
-
-theorem dualWedgeFamily_basePoint (i : ℕ) : ∀ h ∈ localGaloisComap j k P,
-    fD j ρ η (x0R x₀) i h = twistedExteriorPower₂ i (dualMatrixRep₄ fun h => (ρ₀ h).val) (inverseCharacter₄ (η₀ i)) h :=
-  wdg_congr_on_subgroup _ i (dual_congrH _ fun h hh => Matrix.ext fun a b => Subtype.ext (hρ₀ h hh a b).symm)
-    (inverseCharacter_congr _ fun h hh => Units.ext (Subtype.ext (hη₀ i h hh).symm))
 
 theorem base_point_isPeriodDeRhamPoint [FiniteDimensional ℚ_[p] E] (g : ℕ) (kB : ℕ → Sg E → ℕ) (IsA : Γ p → Prop) (lo hi : Γ p → ℤ)
     (hB : ∀ i, 1 ≤ i → i ≤ m → HasPer (localGaloisComap j k P) (twistedExteriorPower₂ i (fun h => (ρ₀ h).val) (η₀ i)) (AlgHom.id ℤ_[p] (OE E)) g (kB i))

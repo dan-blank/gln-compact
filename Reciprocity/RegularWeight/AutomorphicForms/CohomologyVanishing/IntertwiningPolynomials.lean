@@ -45,9 +45,6 @@ theorem cmp_mul {s t : T} {s' t' : T'} (h : Cmp b s s') (h' : Cmp b t t') : Cmp 
 theorem cmp_int (z : ℤ) : Cmp b (z : T) (z : T') := fun x => by
   rw [Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul, map_zsmul]
 
-theorem cmp_nat (z : ℕ) : Cmp b (z : T) (z : T') := fun x => by
-  rw [Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]
-
 theorem cmp_one : Cmp b (1 : T) (1 : T') := fun x => by rw [one_smul, one_smul]
 
 theorem cmp_pow {s : T} {s' : T'} (h : Cmp b s s') (n : ℕ) : Cmp b (s ^ n) (s' ^ n) := by

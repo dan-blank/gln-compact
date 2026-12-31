@@ -193,11 +193,6 @@ theorem tiltAction_one (a : 𝒞.Tilt) : 𝒞.tiltAction 1 a = a := tilt_ext fun
 theorem tiltAction_mul (h h' : G) (a : 𝒞.Tilt) : 𝒞.tiltAction (h * h') a = 𝒞.tiltAction h (𝒞.tiltAction h' a) := tilt_ext fun n => by
   obtain ⟨f, hf⟩ := exists_coeff a n
   rw [coeff_tiltAction _ hf, coeff_tiltAction h (coeff_tiltAction h' hf), mul_smul]
-theorem tiltAction_tiltConst (h : G) (a : Flat p) : 𝒞.tiltAction h (𝒞.cT a) = 𝒞.cT (𝒞.gal h • a) := tilt_ext fun n => by
-  obtain ⟨c, hc⟩ := exists_coeff a n
-  rw [coeff_tiltAction h (coeff_tiltConst hc), coeff_tiltConst (coeff_smul _ hc)]
-  refine congrArg _ (val_injective ?_)
-  rw [val_smul, val_const, val_const, 𝒞.smul_const, galoisPadicComplex_toPadicComplex]
 theorem tiltAction_coordFlat (h : G) : 𝒞.tiltAction h 𝒞.TiltCoordinate = 𝒞.cT (epsPow (𝒞.kummerCocycle₅ h)) * 𝒞.TiltCoordinate := tilt_ext fun n => by
   obtain ⟨f, hf, e⟩ := exists_coeff_coordFlat 𝒞 n
   rw [coeff_tiltAction h e, map_mul, coeff_tiltConst (coeff_epsPow _ n), e, ← map_mul]

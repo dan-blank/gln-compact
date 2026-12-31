@@ -10,26 +10,6 @@ open PadicHodge
 namespace PeriodModule
 noncomputable section
 
-theorem perOp (p : ℕ) [Fact p.Prime] (h : ClPer p) : PerOp p := by
-  intro A _ _ E _ o ι _ _ H V g k E₀ h₀ x₀ hA hB hR hE₀ hx₀ hno
-  obtain ⟨r, x, J, a, hc⟩ := h A E o ι H V g k hA hB hR
-  have := hE₀
-  obtain ⟨h1, h2, h3⟩ := hc (OE E₀) x₀ (⟨inferInstance, inferInstance⟩ : BreuilKisin.FF p (OE E₀))
-  rw [← hx₀] at hno
-  have hk : ∀ v : Fin r → OE E₀, (∀ j, ∑ l, v l * x₀ (a j l) = 0) → v = 0 := fun v hv => by
-    by_contra hv0
-    exact hno ((PeriodModuleCoordinates.has_iff h1 h2 h3).2 ⟨v, hv0, hv⟩)
-  obtain ⟨f, hf⟩ := KernelMaximalMinors.dom_det (fun j l => x₀ (a j l)) hk
-  refine ⟨(KernelMaximalMinors.rowSubmatrix a f).det, ?_, ?_⟩
-  · rw [AlgHom.map_det]
-    exact hf
-  · intro E' he xx hE' hxx hs hp
-    have := hE'
-    rw [← hxx] at hp
-    obtain ⟨h1', h2', h3'⟩ := hc (OE E') xx (⟨inferInstance, inferInstance⟩ : BreuilKisin.FF p (OE E'))
-    obtain ⟨v, hv, hkv⟩ := (PeriodModuleCoordinates.has_iff h1' h2' h3').1 hp
-    exact hs (by rw [AlgHom.map_det]; exact KernelMaximalMinors.ker_det (fun j l => xx (a j l)) v hv hkv f)
-
 theorem perCl (p : ℕ) [Fact p.Prime] (h : ClPer p) : PerCl p := by
   intro A _ _ E _ o ι _ _ H V g k hA hB hR
   obtain ⟨r, x, J, a, hc⟩ := h A E o ι H V g k hA hB hR
@@ -206,14 +186,6 @@ theorem wedgeTwist_map_ringHom (f : R →+* S) (i : ℕ) (ρ : Γ p → Matrix (
   rw [CompoundMinorVanishing.cmp_map, Matrix.map_smul' _ _ _ (map_mul f)]
   congr 1
 
-theorem dual_map (f : R →+* S) (ρ : Γ p → Matrix (Fin m) (Fin m) R) :
-    (fun g => (dualMatrixRep₄ ρ g).map f) = dualMatrixRep₄ fun g => (ρ g).map f := by
-  funext g; simp [dualMatrixRep₄, Matrix.transpose_map]
-
-theorem inverseCharacter_map (f : R →+* S) (η : Γ p → Rˣ) :
-    (fun g => Units.map f.toMonoidHom (inverseCharacter₄ η g)) = inverseCharacter₄ fun g => Units.map f.toMonoidHom (η g) := by
-  funext g; simp [inverseCharacter₄]
-
 theorem wedgeTwist_one (i : ℕ) (ρ : Γ p → Matrix (Fin m) (Fin m) R) (η : Γ p → Rˣ) (h1 : ρ 1 = 1) (h2 : η 1 = 1) :
     twistedExteriorPower₂ i ρ η 1 = 1 := by
   simp [twistedExteriorPower₂, h1, h2, CompoundMinorVanishing.cmp_one]
@@ -386,10 +358,6 @@ variable {p : ℕ} [Fact p.Prime] {R B C : Type} [CommRing R] [CommRing B] [Comm
 def fB (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) R) (η : ℕ → G → Rˣ) (f : R →+* B) (i : ℕ) :
     Γ p → Matrix (Sub m i) (Sub m i) B :=
   twistedExteriorPower₂ i (fun γ => (ρ (res j γ)).map f) (fun γ => Units.map f.toMonoidHom (η i (res j γ)))
-def fD (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) R) (η : ℕ → G → Rˣ) (f : R →+* B) (i : ℕ) :
-    Γ p → Matrix (Sub m i) (Sub m i) B :=
-  twistedExteriorPower₂ i (dualMatrixRep₄ fun γ => (ρ (res j γ)).map f) (inverseCharacter₄ fun γ => Units.map f.toMonoidHom (η i (res j γ)))
-
 variable (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) R) (η : ℕ → G → Rˣ)
 
 theorem baseChange_wedgeFamily (f : R →+* B) (g : B →+* C) (i : ℕ) : bcR g (fB j ρ η f i) = fB j ρ η (g.comp f) i := by
@@ -398,19 +366,8 @@ theorem baseChange_wedgeFamily (f : R →+* B) (g : B →+* C) (i : ℕ) : bcR g
   rw [wedgeTwist_map_ringHom]
   congr 2
 
-theorem baseChange_dualWedgeFamily (f : R →+* B) (g : B →+* C) (i : ℕ) : bcR g (fD j ρ η f i) = fD j ρ η (g.comp f) i := by
-  funext γ
-  simp only [bcR, fD]
-  rw [wedgeTwist_map_ringHom, ← dual_map, ← inverseCharacter_map]
-  congr 2
-
 theorem fB_ringHom_id_eq_wdg (i : ℕ) : fB j ρ η (RingHom.id R) i = twistedExteriorPower₂ i (fun γ => ρ (res j γ)) (fun γ => η i (res j γ)) := by
   simp only [fB]
-  congr 2
-
-theorem dualWedgeFamily_id (i : ℕ) :
-    fD j ρ η (RingHom.id R) i = twistedExteriorPower₂ i (dualMatrixRep₄ fun γ => ρ (res j γ)) (inverseCharacter₄ fun γ => η i (res j γ)) := by
-  simp only [fD]
   congr 2
 
 end
@@ -552,90 +509,5 @@ theorem exists_period_baseChange_ne_zero (hRp : Rp (localGaloisComap j k P) (fB 
 
 end
 end PeriodLocusIdeal
-end PeriodModule
-end
-section
-
-open scoped Matrix Classical PeriodModule.TorsionFreeQuotientRing
-open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
-
-namespace PeriodModule
-namespace PeriodPointBaseChange
-open TorsionFreeQuotientRing LocalSubgroupPeriodRank PeriodFamilyCongruence TorsionFreeQuotientLift PeriodLocusIdeal
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-
-theorem inc_refl (E : PadicCoeffField p) : inc (le_refl E) = AlgHom.id ℤ_[p] (OE E) :=
-  AlgHom.ext fun _ => rfl
-
-theorem baseChange_wedgeFamily_point {E E' : PadicCoeffField p} {m : ℕ} (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) A.R)
-    (η : ℕ → G → A.Rˣ) (x : A.R →+* OE E')
-    (hO : ∀ o : LocalLiftingRing.OE E, ((x (algebraMap (LocalLiftingRing.OE E) A.R o) : OE E') : Qp p) = o) (i : ℕ) :
-    bcR (liftQ A x (ringOfIntegers_prime_torsionFree E') (hc_pt A x hO) : Q A →+* OE E') (fB j ρ η (Ideal.Quotient.mk (tI A)) i) =
-      fB j ρ η x i := by
-  rw [baseChange_wedgeFamily, liftQ_comp]
-
-theorem rp_fB_of_continuous (h2 : AdicFamilyPadicContinuity p) {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {m c : ℕ} (A : LocalLiftingRing.CompleteNoetherianLocalAlgebra E) (k : Fld)
-    (P : Ideal Zb) (j : Qb →+* Qp p) (ρ : G → Matrix (Fin m) (Fin m) A.R) (η : ℕ → G → A.Rˣ) (ϖ : LocalLiftingRing.OE E)
-    (hI : PadicHodge.Ind j P) (hk : FiniteDimensional ℚ k)
-    (hϖ : ‖((ϖ : LocalLiftingRing.OE E) : Qp p)‖ < 1 ∧ ∀ o : LocalLiftingRing.OE E, ‖((o : LocalLiftingRing.OE E) : Qp p)‖ < 1 → ϖ ∣ o) (hc : 1 ≤ c)
-    (hρm : ∀ a ∈ loc k P, ∀ b ∈ loc k P, ρ (a * b) = ρ a * ρ b) (hρ1 : ρ 1 = 1)
-    (hρc : ∀ K : ℕ, ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ h ∈ loc k P, h ∈ Gal N → ∀ a b,
-      (ρ h - 1) a b ∈ IsLocalRing.maximalIdeal A.R ^ K)
-    (hρv : ∀ h ∈ loc k P, ∀ a b, (ρ h - 1) a b ∈ Ideal.span {algebraMap (LocalLiftingRing.OE E) A.R ϖ ^ c})
-    (hηm : ∀ i, ∀ a ∈ loc k P, ∀ b ∈ loc k P, η i (a * b) = η i a * η i b)
-    (hηc : ∀ i, ∀ K : ℕ, ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ h ∈ loc k P, h ∈ Gal N →
-      ((η i h : A.Rˣ) : A.R) - 1 ∈ IsLocalRing.maximalIdeal A.R ^ K)
-    (hηv : ∀ i h, h ∈ loc k P → ((η i h : A.Rˣ) : A.R) - 1 ∈ Ideal.span {algebraMap (LocalLiftingRing.OE E) A.R ϖ ^ c})
-    (i : ℕ) : Rp (localGaloisComap j k P) (fB j ρ η (Ideal.Quotient.mk (tI A)) i) := by
-  have e : fB j ρ η (Ideal.Quotient.mk (tI A)) i =
-      bcR (Ideal.Quotient.mk (tI A)) (fB j ρ η (RingHom.id A.R) i) := by
-    rw [baseChange_wedgeFamily]; rfl
-  rw [e, fB_ringHom_id_eq_wdg]
-  exact isContinuousRep_map₂ _ _ _ (periodRank_both h2 E A k P j ρ η ϖ hI hk hϖ hc hρm hρ1 hρc hρv hηm hηc hηv i).1
-
-end
-end PeriodPointBaseChange
-
-theorem xK3 (p : ℕ) [Fact p.Prime] (h1 : PerOp p) (h2 : AdicFamilyPadicContinuity p) : PeriodOrderBoundNearDiagonal p := by
-  intro E _ m g c A k P j ρ η ϖ IsB kB x₀ hI hk hBig hc hϖ hx0 hρm hρ1 hρc hρv hηm hηc hηv hno
-  let mk := Ideal.Quotient.mk (TorsionFreeQuotientRing.tI A)
-  let y₀ := TorsionFreeQuotientLift.liftQ A x₀ (TorsionFreeQuotientLift.ringOfIntegers_prime_torsionFree E) (PeriodLocusIdeal.hc_pt A x₀ hx0)
-  have hs : ∀ (i : ℕ) (σ : Sg E), ∃ s : TorsionFreeQuotientRing.Q A, y₀ s ≠ 0 ∧ (1 ≤ i → i ≤ m → IsB σ →
-      ∀ (E' : PadicCoeffField p) (h : E ≤ E') (y : TorsionFreeQuotientRing.Q A →ₐ[ℤ_[p]] OE E'), FiniteDimensional ℚ_[p] E' →
-        y.comp (TorsionFreeQuotientLift.integersToQuotient A) = inc h → y s ≠ 0 →
-        ¬ HasPer (localGaloisComap j k P) (bcR y (PeriodFamilyCongruence.fB j ρ η mk i)) (inc h) g
-          (Function.update (kB i) σ (kB i σ + 1))) := by
-    intro i σ
-    by_cases hr : 1 ≤ i ∧ i ≤ m ∧ IsB σ
-    · obtain ⟨s, hs0, hsall⟩ := h1 (TorsionFreeQuotientRing.Q A) E (TorsionFreeQuotientLift.integersToQuotient A) (Sub m i) (localGaloisComap j k P)
-        (PeriodFamilyCongruence.fB j ρ η mk i) g (Function.update (kB i) σ (kB i σ + 1)) E (le_refl E) y₀
-        (TorsionFreeQuotientComplete.coef A) hBig
-        (PeriodPointBaseChange.rp_fB_of_continuous h2 A k P j ρ η ϖ hI hk hϖ hc hρm hρ1 hρc hρv hηm hηc hηv i) inferInstance
-        (PeriodLocusIdeal.comp_pt A (le_refl E) x₀ hx0) (by
-          rw [PeriodPointBaseChange.baseChange_wedgeFamily_point A j ρ η x₀ hx0, PeriodPointBaseChange.inc_refl]
-          exact hno i σ hr.1 hr.2.1 hr.2.2)
-      exact ⟨s, hs0, fun _ _ _ => hsall⟩
-    · exact ⟨1, by simp, fun a b d => absurd ⟨a, b, d⟩ hr⟩
-  choose f hf0 hf using hs
-  obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective
-    (I := TorsionFreeQuotientRing.tI A) (∏ i ∈ Finset.range (m + 1), ∏ σ : Sg E, f i σ)
-  refine ⟨s, ?_, ?_⟩
-  · have e : x₀ s = y₀ (mk s) := (TorsionFreeQuotientLift.liftQ_mk A x₀ _ _ s).symm
-    rw [e, hs, map_prod]
-    refine Finset.prod_ne_zero_iff.2 fun i _ => ?_
-    rw [map_prod]
-    exact Finset.prod_ne_zero_iff.2 fun σ _ => hf0 i σ
-  · intro E' h x fd hO hxs i σ hi1 hi2 hB
-    have hx' : TorsionFreeQuotientLift.liftQ A x (TorsionFreeQuotientLift.ringOfIntegers_prime_torsionFree E') (PeriodLocusIdeal.hc_pt A x hO)
-        (∏ i ∈ Finset.range (m + 1), ∏ σ : Sg E, f i σ) ≠ 0 := by
-      rw [← hs, TorsionFreeQuotientLift.liftQ_mk]; exact hxs
-    rw [map_prod] at hx'
-    have h3 := Finset.prod_ne_zero_iff.1 hx' i (Finset.mem_range.2 (Nat.lt_succ_of_le hi2))
-    rw [map_prod] at h3
-    have h4 := Finset.prod_ne_zero_iff.1 h3 σ (Finset.mem_univ σ)
-    have := hf i σ hi1 hi2 hB E' h _ fd (PeriodLocusIdeal.comp_pt A h x hO) h4
-    rwa [PeriodPointBaseChange.baseChange_wedgeFamily_point A j ρ η x hO] at this
-
 end PeriodModule
 end

@@ -556,9 +556,6 @@ def psiEnd (h : Via φ V) : Λ →+* Module.End T V where
 
 def moduleAlongScalarMap (h : Via φ V) : Module Λ V := Module.compHom V (psiEnd φ h)
 
-theorem moduleAlongScalarMap_smul (h : Via φ V) (c : Λ) (x : V) :
-    @HSMul.hSMul Λ V V (@instHSMul Λ V (moduleAlongScalarMap φ h).toSMul) c x = φ c • x := rfl
-
 variable {Q : Type} [Group Q]
 
 def repAlongScalarMap (M : Rep.{0} T Q) [Module Λ M.V] (hs : ∀ (c : Λ) (x : M.V), c • x = φ c • x) : Representation Λ Q M.V where
@@ -622,9 +619,6 @@ variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q] {R b : ℕ} (M : Re
 
 def uCoch {q : ℕ} (z : (Fin q → Q) → M.V) : (Fin q → Q) → ((wRep Λ Q R b).V →ₗ[Λ] M.V) :=
   fun δ => LinearMap.toSpanSingleton Λ M.V (z δ) ∘ₗ LinearMap.proj s
-
-theorem uCoch_apply {q : ℕ} (z : (Fin q → Q) → M.V) (δ : Fin q → Q) (w : StrictMonoSeq R b → Λ) :
-    uCoch M s z δ w = w s • z δ := rfl
 
 theorem uCoch_zero {q : ℕ} : uCoch M s (0 : (Fin q → Q) → M.V) = 0 := by
   funext δ; apply LinearMap.ext; intro w

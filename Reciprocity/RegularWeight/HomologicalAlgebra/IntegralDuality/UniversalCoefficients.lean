@@ -21,8 +21,6 @@ def chRho (A : Rep.{0} Λ Γ) : Representation Λ Γ (CharacterModule A) where
     show φ (A.ρ (γ * δ)⁻¹ a) = φ (A.ρ δ⁻¹ (A.ρ γ⁻¹ a))
     rw [mul_inv_rev, map_mul]; rfl
 abbrev chRep (A : Rep.{0} Λ Γ) : Rep.{0} Λ Γ := Rep.of (chRho A)
-theorem chRho_apply (A : Rep.{0} Λ Γ) (γ : Γ) (φ : CharacterModule A) (a : A) :
-    chRho A γ φ a = φ (A.ρ γ⁻¹ a) := rfl
 def chMap {A B : Rep.{0} Λ Γ} (f : A ⟶ B) : chRep B ⟶ chRep A :=
   Rep.ofHom
     { toLinearMap := CharacterModule.dual f.hom.toLinearMap
@@ -30,8 +28,6 @@ def chMap {A B : Rep.{0} Λ Γ} (f : A ⟶ B) : chRep B ⟶ chRep A :=
         ext φ a
         show φ (B.ρ γ⁻¹ (f.hom a)) = φ (f.hom (A.ρ γ⁻¹ a))
         rw [Rep.hom_comm_apply] }
-theorem chMap_apply {A B : Rep.{0} Λ Γ} (f : A ⟶ B) (φ : CharacterModule B) (a : A) :
-    (chMap f).hom φ a = φ (f.hom a) := rfl
 end ContragredientCharacterModule
 open ContragredientCharacterModule
 def UniversalCoefficientDuality : Prop := ∀ (Λ Γ : Type) [CommRing Λ] [Group Γ] (r : ℕ),
@@ -55,8 +51,6 @@ section quot
 variable {M : Type} [AddCommGroup M] [Module k M]
 def characterQuotientDescent (N : Submodule k M) (χ : CharacterModule M) (h : ∀ n ∈ N, χ n = 0) : CharacterModule (M ⧸ N) :=
   QuotientAddGroup.lift N.toAddSubgroup χ h
-theorem characterQuotientDescent_mk (N : Submodule k M) (χ : CharacterModule M) (h : ∀ n ∈ N, χ n = 0) (m : M) :
-    characterQuotientDescent N χ h (Submodule.Quotient.mk m) = χ m := rfl
 theorem characterModule_quotient_ext (N : Submodule k M) {χ χ' : CharacterModule (M ⧸ N)}
     (h : ∀ m, χ (Submodule.Quotient.mk m) = χ' (Submodule.Quotient.mk m)) : χ = χ' := by
   ext q

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.FunctionSpaces
 import ForMathlib.Compatibility.MemLp
 import Reciprocity.RegularWeight.Families.PatchedFunctor.Defs
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
-import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.VariableExtensionStatement
 section
 
 open ChangeOfWeight Classicality CategoryTheory
@@ -20,7 +19,6 @@ def inducedPointwiseMap₃ (ψ : FX P F M →+ FX P F M') (h : ∀ δ v, ψ (fm 
     rw [← h, f.2 k hk g]⟩
   map_zero' := Subtype.ext (funext fun g => map_zero ψ)
   map_add' f f' := Subtype.ext (funext fun g => map_add ψ _ _)
-theorem inducedPointwiseMap_val (ψ : FX P F M →+ FX P F M') h (f : IndS P F M) g : (inducedPointwiseMap₃ P F ψ h f).1 g = ψ (f.1 g) := rfl
 theorem inducedPointwiseMap_indU (ψ : FX P F M →+ FX P F M') h (a : σ) (f : IndS P F M) :
     inducedPointwiseMap₃ P F ψ h (indU P F M a f) = indU P F M' a (inducedPointwiseMap₃ P F ψ h f) := Subtype.ext (funext fun g => by
   show ψ (∑ x ∈ P.rep a, fm F (M.act x) (f.1 (g * x))) = ∑ x ∈ P.rep a, fm F (M'.act x) (ψ (f.1 (g * x)))
@@ -32,8 +30,6 @@ theorem inducedPointwiseMap_smul (ψ : FX P F M →+ FX P F M') h (r : R) (hr : 
     inducedPointwiseMap₃ P F ψ h (r • f) = r • inducedPointwiseMap₃ P F ψ h f := Subtype.ext (funext fun g => hr _)
 theorem indA_C (r : R) (f : IndS P F M) : indA P F M (MvPolynomial.C r) f = r • f := by
   rw [← MvPolynomial.algebraMap_eq, AlgHom.commutes]; rfl
-theorem ind_smul (c : MvPolynomial σ R) (f : Ind P F M) : c • f = indA P F M c f := rfl
-theorem indRep_rho (γ : Γ) (f : Ind P F M) : (indRep P F M).ρ γ f = inducedLeftTranslation P F M γ f := rfl
 end ind
 section coch
 variable {T Γ Y : Type} [CommRing T] [Group Γ] [MulAction Γ Y] (𝒜 ℬ : IntegralDuality.InvariantDownwardFamily Γ Y) {N N' : Rep.{0} T Γ}
@@ -155,8 +151,6 @@ def summandProjection₂ (i : Fin k) : ModuleCat.of A b.X →ₗ[A₀] ModuleCat
   map_smul' c v := by
     show e ((c : A) • v) i = (c : A) • e v i
     rw [hA₀ _ c.2]
-theorem ιL_apply (i : Fin k) v : summandInclusion a b e hA₀ i v = e.symm (Pi.single i v) := rfl
-theorem πL_apply (i : Fin k) v : summandProjection₂ a b e hA₀ i v = e v i := rfl
 theorem prj_inc (i j : Fin k) : summandProjection₂ a b e hA₀ j ∘ₗ summandInclusion a b e hA₀ i =
     if i = j then (LinearMap.id : a.X →ₗ[A] a.X).restrictScalars A₀ else 0 := by
   ext v
@@ -324,85 +318,6 @@ theorem cochainProjection_smul_eq_shift (y : A) (hy : ∀ v i, e (y • v) i = i
   rw [indRep_C_smul_val, valueProjection_smul_eq_shift φ hP n P ee a b e hA₀ ha hb y hy]
   split_ifs <;> rfl))
 end coch
-theorem variable_extension_patched {A Γ 𝒢 Δ Tp Yt : Type} [CommRing A] [Group Γ] [Group 𝒢] [Monoid Δ] [One Tp] [MulAction Γ Yt] {U : Ultrafilter ℕ}
-    {R : ℕ → Type} [∀ n, CommRing (R n)] (𝒳 : PrimeToPFunctor A Γ U R) (P : HeckeMonoidDatum Γ 𝒢 Tp) (𝒜 ℬ : IntegralDuality.InvariantDownwardFamily Γ Yt) (ee : P.Δ ≃* Δ)
-    (𝔇 : PatchedFunctor A Δ Tp U) (φH : ∀ n, MvPolynomial Tp (R n) ≃+* 𝔇.H n)
-    (ε : ∀ n (a : FiniteCoefficientModule A Δ) j, (cyC 𝒜 ℬ (indRep P (𝒳.F n) (restrictFiniteModule₂ ee.toMonoidHom a))).X j ≃+ (𝔇.D n a).X j)
-    (hp : IsPatchedFunctor 𝒳 P 𝒜 ℬ ee 𝔇 φH ε) (A₀ : Subring A) (R₀ : ∀ n, Subring (R n))
-    (φ : ∀ n (X Y : ModuleCat.{0} A), (X →ₗ[A₀] Y) → (((𝒳.F n).obj X).V →+ ((𝒳.F n).obj Y).V)) (hP : PNat 𝒳 A₀ R₀ φ) (y : A)
-    (hg : ∀ n, Algebra.adjoin ((R₀ n).map ((φH n).toRingHom.comp MvPolynomial.C))
-      (insert (φH n (MvPolynomial.C (𝒳.s n y))) (Set.range fun t => φH n (MvPolynomial.X t))) = ⊤) : TruncatedPolynomialCoefficientExtension 𝔇 y A₀ := by
-  refine ⟨fun n => (R₀ n).map ((φH n).toRingHom.comp MvPolynomial.C), fun n c hc => ?_, fun n => ?_, fun n => ?_, ?_⟩
-  · rw [hp.s]; exact ⟨_, hP.mem n c hc, rfl⟩
-  · rintro _ ⟨r, _, rfl⟩; exact (hp.h0 n _).2 ⟨r, rfl⟩
-  · have hu : 𝔇.ut n = fun t => φH n (MvPolynomial.X t) := funext (hp.ut n)
-    rw [hu, hp.s n y]; exact hg n
-  intro n a b k e hya he hA₀ hsh hIb hIa
-  have ha : IsKilledByLevel (𝒳 := 𝒳) n a.X := by show (𝒳.I ^ 𝒳.κ n • ⊤ : Submodule A a.X) = ⊥; rw [← hp.I, ← hp.κ]; exact hIa
-  have hb : IsKilledByLevel (𝒳 := 𝒳) n b.X := by show (𝒳.I ^ 𝒳.κ n • ⊤ : Submodule A b.X) = ⊥; rw [← hp.I, ← hp.κ]; exact hIb
-  let CPn := fun i j => cochainProjection φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ i j
-  let CIn := fun i j => ciMap φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ i j
-  have hsymm : ∀ (c : MvPolynomial Tp (R n)) j v, (ε n b j).symm (φH n c • v) = c • (ε n b j).symm v := fun c j v => by
-    apply (ε n b j).injective
-    rw [AddEquiv.apply_symm_apply, hp.lin, AddEquiv.apply_symm_apply]
-  let E : ∀ j, (𝔇.D n b).X j ≃+ (Fin k → (𝔇.D n a).X j) := fun j =>
-    { toFun := fun v i => ε n a j (CPn i j ((ε n b j).symm v))
-      invFun := fun w => ε n b j (∑ i, CIn i j ((ε n a j).symm (w i)))
-      left_inv := fun v => by
-        simp only [CPn, CIn, AddEquiv.symm_apply_apply, sum_ciMap_cochainProjection, AddEquiv.apply_symm_apply]
-      right_inv := fun w => funext fun i => by
-        simp only [CPn, CIn, AddEquiv.symm_apply_apply, map_sum, cochainProjection_ciMap]
-        simp only [apply_ite (ε n a j), map_zero, AddEquiv.apply_symm_apply, Finset.sum_ite_eq',
-          Finset.mem_univ, if_true]
-      map_add' := fun v w => funext fun i => by
-        show ε n a j (CPn i j ((ε n b j).symm (v + w))) = ε n a j (CPn i j ((ε n b j).symm v)) + ε n a j (CPn i j ((ε n b j).symm w))
-        rw [map_add, map_add, map_add] }
-  have hEsm : ∀ (c : MvPolynomial Tp (R n)), (∀ i v, inPMap φ hP n P ee.toMonoidHom a b e hA₀ he ha hb i (c • v) =
-      c • inPMap φ hP n P ee.toMonoidHom a b e hA₀ he ha hb i v) → ∀ j v, E j (φH n c • v) = fun i => φH n c • E j v i := by
-    intro c hc j v; funext i
-    show ε n a j (CPn i j ((ε n b j).symm (φH n c • v))) = φH n c • ε n a j (CPn i j ((ε n b j).symm v))
-    rw [hsymm, ← hp.lin]
-    exact congrArg (ε n a j) (cochainProjection_smul φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ i j c (hc i) _)
-  refine ⟨E, fun j v => funext fun i => ?_, ?_, fun j v i => ?_⟩
-  · show ε n a (j + 1) (CPn i (j + 1) ((ε n b (j + 1)).symm ((𝔇.D n b).d j v))) = (𝔇.D n a).d j (ε n a j (CPn i j ((ε n b j).symm v)))
-    have h1 : (ε n b (j + 1)).symm ((𝔇.D n b).d j v) = (cyC 𝒜 ℬ _).d j ((ε n b j).symm v) := by
-      apply (ε n b (j + 1)).injective
-      rw [AddEquiv.apply_symm_apply, hp.dif, AddEquiv.apply_symm_apply]
-    rw [h1, ← hp.dif]
-    exact congrArg (ε n a (j + 1)) (cochainProjection_d φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ i j _)
-  · rintro j h (⟨r, hr, rfl⟩ | ⟨t, rfl⟩) v
-    · exact hEsm (MvPolynomial.C r) (fun i w => inPMap_C_smul φ hP n P ee.toMonoidHom a b e hA₀ he ha hb i r hr w) j v
-    · rw [hp.ut]
-      exact hEsm (MvPolynomial.X t) (fun i w => inPMap_X_smul φ hP n P ee.toMonoidHom a b e hA₀ he ha hb i t w) j v
-  · show ε n a j (CPn i j ((ε n b j).symm (𝔇.s n y • v))) = _
-    rw [hp.s, hsymm]
-    show ε n a j (cochainProjection φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ i j (MvPolynomial.C (𝒳.s n y) • _)) = _
-    rw [cochainProjection_smul_eq_shift φ hP n P ee.toMonoidHom a b e hA₀ he ha hb 𝒜 ℬ y hsh]
-    split_ifs
-    · exact map_zero _
-    · rfl
 end IntegralDuality.PatchedVariableExtension
-end
-end
-section
-
-open ChangeOfWeight Classicality Classicality.T
-
-noncomputable section
-namespace IntegralDuality
-theorem yExtOf : YExtOf := by
-  intro hN O A Γ F ℋ Z _ _ _ _ _ _ _ _ _ l q m h U Λ 𝒬 J η c Pk 𝒢 Δ Tp Y _ _ _ _ P 𝒜 ℬ e 𝔇 φH ε A₀ y hp hη hO hs hyJ
-  obtain ⟨⟨φ, hP⟩, hspl⟩ := hN O A Γ F ℋ Z l q m h U Λ 𝒬 J η c Pk A₀ hη hO
-  have hS : Spl (subringCoeffPolynomials Tp (𝒬.sub J A₀)) (fun n => MvPolynomial.C (Pk.𝒟.s n y)) := hspl Tp y hs
-  have hnil : ∀ n, Pk.𝒟.s n y ^ Λ.κ n = 0 := fun n => by
-    apply Subtype.val_injective
-    show InvariantRing.val (𝒬.R J n) (NormFunctor.WQ q m) (Pk.𝒟.s n y ^ Λ.κ n) = InvariantRing.val (𝒬.R J n) (NormFunctor.WQ q m) 0
-    rw [map_pow, map_zero, Pk.hD.hs, Pk.hE.s, Pk.hC.s, ← map_pow, GlobalLevelData.o, RingHom.comp_apply, RingHom.comp_apply,
-      (Ideal.Quotient.eq_zero_iff_mem).2 (Ideal.pow_mem_pow hyJ _)]
-    simp
-  exact IntegralDuality.PatchedVariableExtension.variable_extension_patched Pk.𝒟 P 𝒜 ℬ e 𝔇 φH ε hp A₀ (𝒬.sub J A₀) φ hP y
-    (fun n => IntegralDuality.InducedCoefficientMaps.adjoin_variables_eq_top (𝒬.sub J A₀) (fun n => Pk.𝒟.s n y) hS n (Λ.κ n) (hnil n) (φH n))
-end IntegralDuality
-
 end
 end

@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.SphericalUnramified
 import Reciprocity.RegularWeight.GaloisRepresentations.RegularElements.KroneckerLeftMultiplication
 import Reciprocity.RegularWeight.GaloisRepresentations.RegularElements.MatrixEntryBounds
 import Reciprocity.RegularWeight.GaloisRepresentations.RegularElements.GelfandFormula
-import Reciprocity.RegularWeight.GaloisRepresentations.IwahoriCongruence.UnipotentInertia
 import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.Main
 section
 open scoped NumberField Matrix Classical

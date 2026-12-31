@@ -499,8 +499,6 @@ namespace NonPolarizableAndCovers.RationalPointApproximation
 open NonPolarizableAndCovers.LocalComponentValuation
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L] {m : ℕ}
 
-theorem cmp_rat (w : Pl L) (γ : GL (Fin m) L) (i j : Fin m) : (localComponentGL w (rationalToAdelicGL₅ L m γ)).val i j = toV w (γ.val i j) := rfl
-
 theorem cmp_inv (w : Pl L) (g : GLa L m) : (localComponentGL w g)⁻¹ = localComponentGL w g⁻¹ := (map_inv _ _).symm
 
 theorem bad_fin (g : GLa L m) : Set.Finite {w : Pl L | localComponentGL w g ∉ SymplecticTransfer.IntegralGLSubgroup w (Fin m)} := by

@@ -53,9 +53,6 @@ theorem eq_of_event (h : γ.jointLaw.Event S A) : γ A = S := (γ.event h.1).uni
 theorem relVal_eq (hA : MeasurableSet A) (hB : MeasurableSet B) : relVal (γ A) (γ B) = μ.real (A \ B) :=
   (γ.event hA).relVal_eq (γ.event hB)
 
-theorem dist_eq (hA : MeasurableSet A) (hB : MeasurableSet B) : dist (γ A) (γ B) = μ.real (A ∆ B) :=
-  (γ.event hA).dist_eq (γ.event hB)
-
 theorem le_iff (hA : MeasurableSet A) (hB : MeasurableSet B) : γ A ≤ γ B ↔ A ≤ᵐ[μ] B :=
   (γ.event hA).le_iff (γ.event hB)
 
@@ -131,9 +128,6 @@ namespace Splits
 theorem val_add (h : γ.Splits S) (hA : MeasurableSet A) : val (S ⊓ γ A) + val (S ⊓ γ Aᶜ) = val S :=
   (γ.val_inf_add_val_inf_le hA S).antisymm (γ.splits_iff_val.1 h hA)
 
-theorem inf_sup_inf (h : γ.Splits S) (hA : MeasurableSet A) : S ⊓ γ A ⊔ S ⊓ γ Aᶜ = S :=
-  (sup_le inf_le_left inf_le_left).antisymm (h hA)
-
 private theorem sup_inf_distributes (hS : γ.Splits S) (hT : γ.Splits T) :
     γ.Splits (S ⊔ T) ∧ γ.Splits (S ⊓ T) ∧ ∀ ⦃A⦄, MeasurableSet A → Distributes (γ A) S T := by
   simp only [splits_iff_val, distributes_iff_val, ← forall_and]
@@ -151,12 +145,6 @@ theorem inf (hS : γ.Splits S) (hT : γ.Splits T) : γ.Splits (S ⊓ T) := (hS.s
 theorem distributes (hS : γ.Splits S) (hT : γ.Splits T) (hA : MeasurableSet A) : Distributes (γ A) S T :=
   (hS.sup_inf_distributes hT).2.2 hA
 
-protected theorem iSup {ι : Sort*} {S : ι → L} (h : ∀ i, γ.Splits (S i)) : γ.Splits (⨆ i, S i) :=
-  SupClosed.iSup_mem_of_isClosed (K := {S | γ.Splits S}) (fun _ h _ => sup h) γ.isClosed_splits γ.splits_bot h
-
-protected theorem iInf {ι : Sort*} {S : ι → L} (h : ∀ i, γ.Splits (S i)) : γ.Splits (⨅ i, S i) :=
-  InfClosed.iInf_mem_of_isClosed (K := {S | γ.Splits S}) (fun _ h _ => inf h) γ.isClosed_splits γ.splits_top h
-
 theorem sup_inf (hS : γ.Splits S) (hT : γ.Splits T) (hA : MeasurableSet A) :
     (S ⊔ T) ⊓ γ A = S ⊓ γ A ⊔ T ⊓ γ A := by simpa only [inf_comm] using (hS.distributes hT hA).inf_sup
 
@@ -167,40 +155,6 @@ theorem inf_union (h : γ.Splits S) (hA : MeasurableSet A) (hB : MeasurableSet B
 theorem val_inf_union (h : γ.Splits S) (hA : MeasurableSet A) (hB : MeasurableSet B) (d : Disjoint A B) :
     val (S ⊓ γ (A ∪ B)) = val (S ⊓ γ A) + val (S ⊓ γ B) := by
   rw [h.inf_union hA hB, γ.val_inf_sup_inf hA hB d]
-
-theorem val_inf_biUnion (h : γ.Splits S) {ι : Type*} {s : Finset ι} {A : ι → Set Ω}
-    (hA : ∀ i, MeasurableSet (A i)) (d : Pairwise fun i j => Disjoint (A i) (A j)) :
-    val (S ⊓ γ (⋃ i ∈ s, A i)) = ∑ i ∈ s, val (S ⊓ γ (A i)) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp [val_bot]
-  | insert i s hi ih =>
-    rw [Finset.set_biUnion_insert, Finset.sum_insert hi, ← ih, h.val_inf_union (hA i)
-      (s.measurableSet_biUnion fun i _ => hA i) (disjoint_iUnion₂_right.2 fun j hj => d (by grind))]
-
-theorem hasSum_val_inf (h : γ.Splits S) {ι : Type*} [Countable ι] {A : ι → Set Ω}
-    (hA : ∀ i, MeasurableSet (A i)) (d : Pairwise fun i j => Disjoint (A i) (A j)) :
-    HasSum (fun i => val (S ⊓ γ (A i))) (val (S ⊓ γ (⋃ i, A i))) := by
-  rw [γ.map_iUnion hA, iSup_eq_iSup_finset]
-  refine (((lipschitzWith_val_inf S).continuous.tendsto _).comp
-    (tendsto_atTop_iSup fun _ _ h => biSup_mono h)).congr fun s => ?_
-  rw [← h.val_inf_biUnion hA d, γ.map_biUnion fun i _ => hA i, Finset.sup_eq_iSup]; rfl
-
-theorem exists_density (h : γ.Splits S) : ∃ f : Ω → ℝ, Measurable f ∧ (∀ ω, f ω ∈ Icc 0 1) ∧
-    ∀ ⦃A⦄, MeasurableSet A → val (S ⊓ γ A) = ∫ ω in A, f ω ∂μ := by
-  have := γ.isFiniteMeasure
-  let ν : Measure Ω := .ofMeasurable (fun A _ => .ofReal (val (S ⊓ γ A))) (by simp [val_bot]) fun A hA d => by
-    rw [← (h.hasSum_val_inf hA d).tsum_eq,
-      ENNReal.ofReal_tsum_of_nonneg (fun _ => val_nonneg _) (h.hasSum_val_inf hA d).summable]
-  have e {A} (hA : MeasurableSet A) : ν A = .ofReal (val (S ⊓ γ A)) := Measure.ofMeasurable_apply A hA
-  have le : ν ≤ μ := Measure.le_iff.2 fun A hA => by
-    rw [e hA, γ.measure_eq hA]; exact ENNReal.ofReal_le_ofReal (val_mono inf_le_right)
-  have := isFiniteMeasure_of_le μ le
-  refine ⟨fun ω => min (ν.rnDeriv μ ω).toReal 1, by fun_prop, by simp, fun A hA => ?_⟩
-  rw [← ENNReal.toReal_ofReal (val_nonneg _), ← e hA, ← Measure.real,
-    ← Measure.setIntegral_toReal_rnDeriv le.absolutelyContinuous]
-  exact setIntegral_congr_ae hA ((Measure.rnDeriv_le_one_of_le le).mono fun ω h _ =>
-    (min_eq_left (ENNReal.toReal_mono ENNReal.one_ne_top h)).symm)
 
 theorem push (h : γ.Splits S) {f : Ω → Ω'} (hf : MeasurePreserving f μ μ') : (γ.push hf).Splits S :=
   fun _ hB => h (hf.1 hB)

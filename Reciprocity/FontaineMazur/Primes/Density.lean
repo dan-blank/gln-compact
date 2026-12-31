@@ -49,11 +49,6 @@ theorem log_le_two_mul_sqrt (hX : 0 ≤ X) : log X ≤ 2 * √X := by
   rw [← sqrt_eq_rpow] at this
   linarith
 
-theorem weight_le (hX : 0 < X) (le : X ≤ p) : log p / p ≤ 2 / √X :=
-  calc log p / p ≤ 2 * √p / p := by grw [log_le_two_mul_sqrt p.cast_nonneg]
-    _ = 2 / √p := by rw [mul_div_assoc, sqrt_div_self', mul_one_div]
-    _ ≤ _ := by gcongr
-
 theorem sum_le_add_of_subset_union {f : ℕ → ℝ} (hf : ∀ p, 0 ≤ f p) {t t' : Finset ℕ}
     (h : ∀ p ∈ s, p ∈ t ∨ p ∈ t') : ∑ p ∈ s, f p ≤ ∑ p ∈ t, f p + ∑ p ∈ t', f p := by
   rw [← sum_union_inter]
@@ -77,10 +72,6 @@ theorem sum_weight_le_sum_log_div (hX : 0 < X) (h : ∀ p ∈ s, X ≤ p) :
   rw [sum_div]
   gcongr with p hp
   exact h p hp
-
-theorem sum_weight_le_card (hX : 0 < X) (h : ∀ p ∈ s, X ≤ p) :
-    ∑ p ∈ s, log p / p ≤ #s * (2 / √X) := by
-  simpa using sum_le_sum fun p hp => weight_le hX (h p hp)
 
 theorem card_le_sum_log (h : ∀ p ∈ s, p.Prime) : #s ≤ 2 * ∑ p ∈ s, log p := by
   rw [card_eq_sum_ones, mul_sum, Nat.cast_sum]
@@ -116,13 +107,6 @@ theorem sum_weight_le {u w : ℝ} (hw : 0 ≤ w) (h : ∀ p ∈ s, p.Prime ∧ u
         simp only [sum_const, card_range, nsmul_eq_mul]
         push_cast
         linarith [Nat.floor_le hw]
-
-theorem sum_weight_le_log (hX : 0 < X) (le : X ≤ Y) (h : s ⊆ between X Y) :
-    ∑ p ∈ s, log p / p ≤ 4 * (log (Y / X) + 1) := by
-  have hY := hX.trans_le le
-  refine sum_weight_le (u := log X) (log_nonneg ((one_le_div hX).2 le)) fun p hp => ?_
-  rw [← mem_between_exp, log_div hY.ne' hX.ne', add_sub_cancel, exp_log hX, exp_log hY]
-  exact h hp
 
 namespace HasDensity
 

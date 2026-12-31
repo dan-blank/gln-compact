@@ -251,8 +251,6 @@ def cc (p : WeilDeligneTheory.Pt) (χ : p.Kˣ →* ℂˣ) : p.W →* ℂ := (Uni
 
 lemma cc_apply (p : WeilDeligneTheory.Pt) (χ : p.Kˣ →* ℂˣ) (w : p.W) : cc p χ w = (χ (WeilDeligneTheory.weilReciprocityMap p w) : ℂ) := rfl
 
-lemma cc_ne (p : WeilDeligneTheory.Pt) (χ : p.Kˣ →* ℂˣ) (w : p.W) : cc p χ w ≠ 0 := Units.ne_zero _
-
 lemma isB (p : WeilDeligneTheory.Pt) {χ : p.Kˣ →* ℂˣ} (h : Continuous χ) : WeilDeligneTheory.IsSmoothCharacterBounded False p.k p.P 1 (WeilDeligneTheory.chQ p χ) :=
   WeilDeligneTheory.isWeilCharacter_iff.1 ((LocalCoefficients.wlf.rc.ch1 p _).2 ⟨χ, h, rfl⟩)
 

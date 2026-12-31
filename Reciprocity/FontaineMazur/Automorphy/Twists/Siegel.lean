@@ -153,9 +153,6 @@ def IsWhittakerU (𝒲 : UnitaryLift.AdelicOddUnitary E r → ℂ) : Prop := ∀
 
 namespace IsWhittakerU
 
-theorem norm_eq (h : IsWhittakerU 𝒲) {u} (hu : u ∈ OddUnitaryBorelRadical r (Adele E)) (g) : ‖𝒲 (u * g)‖ = ‖𝒲 g‖ := by
-  rw [h u hu, norm_mul, LocalHarmonicAnalysis.StrongMultiplicityOne₂.psK.nrm, one_mul]
-
 theorem rational (h : IsWhittakerU 𝒲) {δ} (hδ : δ ∈ OddUnitaryBorelRadical r E) (γ g) : 𝒲 (rationalPointsToAdelic₂ (δ * γ) * g) = 𝒲 (rationalPointsToAdelic₂ γ * g) := by
   rw [map_mul, mul_assoc, h _ (rationalPoint_mem_unipotentRadical_iff.2 hδ), show whittakerArgument (rationalPointsToAdelic₂ δ) = φK E (whittakerArgument δ) from UnitaryLift.whittakerArg_mapOddUnitary ..,
     LocalHarmonicAnalysis.StrongMultiplicityOne₂.psK.rat, one_mul]

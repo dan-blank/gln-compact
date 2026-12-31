@@ -64,8 +64,6 @@ theorem norm_natCast_eq (m : ℕ) : ‖(m : PadicAlgCl ℓ)‖ = ‖(m : ℚ_[�
 
 theorem norm_ell_lt_one : ‖(ℓ : PadicAlgCl ℓ)‖ < 1 := (norm_natCast_eq ℓ).trans_lt Padic.norm_p_lt_one
 
-theorem norm_ell_pos : 0 < ‖(ℓ : PadicAlgCl ℓ)‖ := by simpa using hℓ.out.ne_zero
-
 theorem isNilpotent_sub_one {g : Matrix n n (PadicAlgCl ℓ)} (near : ‖g - 1‖ < ‖(ℓ : PadicAlgCl ℓ)‖) (hQ : 2 ≤ Q)
     (eq : spectrum (PadicAlgCl ℓ) (g ^ Q) = spectrum _ g) : IsNilpotent (g - 1) := by
   have one : ∀ α ∈ g.charpoly.roots, α = 1 := fun α hα => by

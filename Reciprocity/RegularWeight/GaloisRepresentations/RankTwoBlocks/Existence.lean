@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.ResidualImage.SymmetricFo
 import Functoriality.SmallRank.GaloisRepresentations.ResidualMatchingAllRanks.SymmetricForms
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.CompatibleSystems
 import Reciprocity.RegularWeight.Families.Monodromy.Statement
-import Functoriality.SmallRank.GaloisRepresentations.ResidualMatchingAllRanks.ReferencePointClass
 import Reciprocity.RegularWeight.Families.Monodromy.InertiaNontrivial
 import Reciprocity.RegularWeight.Families.Monodromy.PicardLefschetzUnipotence
 import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.CharacterExistence
@@ -89,28 +88,6 @@ theorem longWeylElementProperties_holds : LongWeylElementProperties := by
   · intro g _
     rw [TwistEntries.tw_entry, TwistEntries.tw_entry, TwistEntries.c1_entry, RankOneIrreducibleCyclotomic.coe_cyclotomicUnitZPow]
     ring
-
-theorem finiteExponentInertiaCharacter_holds : FiniteExponentInertiaCharacter := by
-  intro p _ K θ P m hR _ _ hm hθ
-  set f : G → Ql p := fun g => (gen (c1 θ) g).val 0 0 with hf
-  have hc : ContinuousOn f (Gal K) := (continuous_id.matrix_elem 0 0).comp_continuousOn hR.2
-  have h1 : f 1 = 1 := by
-    simp only [hf, CharacterFiniteBadPlaces.entry_eq, CharacterFiniteBadPlaces.val_one K θ hR]; simp
-  have hU : {z : Ql p | z ^ m = 1 ∧ z ≠ 1}ᶜ ∈ 𝓝 (f 1) :=
-    (CharacterFiniteBadPlaces.finite_bad m hm).isOpen_compl.mem_nhds (by simp [h1])
-  have hW := hc 1 (one_mem _) hU
-  obtain ⟨u, hu, h1u, hsub⟩ := mem_nhdsWithin.1 hW
-  obtain ⟨E, hE, hEu⟩ := (krullTopology_mem_nhds_one_iff ℚ Qb u).1 (hu.mem_nhds h1u)
-  refine ⟨E, hE, fun g hg => ?_⟩
-  obtain ⟨hg1, hg2⟩ := Subgroup.mem_inf.1 hg
-  have hgu : g ∈ u := hEu hg2
-  have hgK : g ∈ Gal K := (Subgroup.mem_inf.1 hg1).2
-  have hpow := hθ g hg1
-  have hfg : g ∈ f ⁻¹' {z : Ql p | z ^ m = 1 ∧ z ≠ 1}ᶜ := hsub ⟨hgu, hgK⟩
-  simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_ofPred_eq, hf, CharacterFiniteBadPlaces.entry_eq,
-    not_and, not_not] at hfg
-  have := hfg hpow
-  exact Units.ext (Subtype.ext (by simpa using this))
 
 end WeightZeroPurityStatements
 end AlgebraicCharacterPurity
@@ -295,7 +272,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.SymmetricFormComparison
-open DworkFamily DworkFamily.Q DworkFamily.Q.R DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs DworkFamily.ResidualMatchingAllRanks.FiniteFieldMonodromyPolarisation
+open DworkFamily DworkFamily.Q DworkFamily.Q.R DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.R.P DworkFamily.M.MonodromyDecompositionGroup
 open DworkFamily.M.DworkMonodromyPermutation (tt_ne root_const)
 open DworkFamily.R.I
@@ -395,7 +372,7 @@ noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.PolarisedFamilyCurve
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.Q DworkFamily.Q.R DworkFamily.ResidualMatchingAllRanks.DworkCurveGroupTransport DworkFamily.ResidualMatchingAllRanks.DworkCurveGroupTransport.F DworkFamily.ResidualMatchingAllRanks.DworkPolarisedFibre DworkFamily.ResidualMatchingAllRanks.DworkSpecialisation DworkFamily.ResidualMatchingAllRanks.DworkSpecialisation.G DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs
-open DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation.P DworkFamily.ResidualMatchingAllRanks.FiniteFieldMonodromyPolarisation DworkFamily.ResidualMatchingAllRanks.ReferencePointClass
+open DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation.P
 open DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.F.RationalPolarisationFq
 open DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
 
@@ -735,11 +712,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
-end DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
-end
-section
-
 namespace DeRhamReciprocity.MonodromyResidualImage
 
 theorem curveof_holds : CurveStepImplication :=
@@ -753,8 +725,6 @@ section
 namespace DeRhamReciprocity.MonodromyResidualImage
 
 theorem adjointIrreducibleFiniteWitness_holds : AdjointIrreducibleFiniteWitness := FiniteAdjointWitness.adjointIrreducibleFiniteWitness_of adjointSLAbsolutelyIrreducible_holds adjointIrreducibleLifts_holds adjointIrreducibleOfUnipotent_holds adjointBurnside_holds spanningOpenCondition_holds
-
-theorem seed0o_holds : Seed0o := BaseCaseOddPrime.seed0o_of symmetricFormDiscriminantPower_holds adjointIrreducibleFiniteWitness_holds curveof_holds
 
 theorem seed0_of_unitEval (u : PowerCosetSums.UnitEval) : Seed0 :=
   baseCaseAssembly_holds integralFamilyExists_holds auxiliaryParameterChoice_holds picardLefschetzUnipotence_pm_holds monodromyNontrivialOdd_holds (monodromyNontrivialSquarefree_of_unitEval u) grp_holds sq_holds

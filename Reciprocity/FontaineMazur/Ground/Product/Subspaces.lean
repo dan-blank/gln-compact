@@ -140,12 +140,6 @@ theorem right_mono : Monotone t.right := OrderHomClass.mono t.right
 
 theorem left_iSup (S : ι → E.Sub) : t.left (⨆ i, S i) = ⨆ i, t.left (S i) := IsDimensionScalingReading.map_iSup t.left S
 
-theorem left_iInf (S : ι → E.Sub) : t.left (⨅ i, S i) = ⨅ i, t.left (S i) := IsDimensionScalingReading.map_iInf t.left S
-
-theorem right_iSup (T : ι → F.Sub) : t.right (⨆ i, T i) = ⨆ i, t.right (T i) := t.swap.left_iSup T
-
-theorem right_iInf (T : ι → F.Sub) : t.right (⨅ i, T i) = ⨅ i, t.right (T i) := t.swap.left_iInf T
-
 @[simp] theorem val_right_inf_left : val (t.right T ⊓ t.left S) = val S * val T := by rw [inf_comm, val_inf]
 
 theorem val_sup : val (t.left S ⊔ t.right T) = val S * F.dim + E.dim * val T - val S * val T := by
@@ -208,13 +202,8 @@ theorem relVal_inf_sup : relVal (t.left S ⊓ t.right T) (t.left S' ⊔ t.right 
     relVal, relVal]
   ring
 
-theorem inf_le_sup_iff : t.left S ⊓ t.right T ≤ t.left S' ⊔ t.right T' ↔ S ≤ S' ∨ T ≤ T' := by
-  rw [← relVal_eq_zero_iff, relVal_inf_sup, mul_eq_zero, relVal_eq_zero_iff, relVal_eq_zero_iff]
-
 theorem left_le_left (h : 0 < F.dim) : t.left S ≤ t.left S' ↔ S ≤ S' := by
   rw [← relVal_eq_zero_iff, relVal_left, mul_eq_zero, or_iff_left h.ne', relVal_eq_zero_iff]
-
-theorem right_le_right (h : 0 < E.dim) : t.right T ≤ t.right T' ↔ T ≤ T' := t.swap.left_le_left T T' h
 
 theorem relVal_inf_left : relVal (t.left S ⊓ t.right T) (t.left S') = relVal S S' * val T := by
   simpa [relVal] using t.relVal_inf_sup S S' T ⊥
@@ -231,12 +220,6 @@ theorem relVal_right_sup : relVal (t.right T) (t.left S ⊔ t.right T') = (E.dim
 theorem relVal_inf_inf_le : relVal (t.left S ⊓ t.right T) (t.left S' ⊓ t.right T') ≤
     relVal S S' * val T + val S * relVal T T' :=
   (relVal_inf_le ..).trans_eq (by rw [relVal_inf_left, relVal_inf_right])
-
-theorem relVal_sup_sup_le : relVal (t.left S ⊔ t.right T) (t.left S' ⊔ t.right T') ≤
-    relVal S S' * (F.dim - val T') + (E.dim - val S') * relVal T T' := by
-  have := relVal_inf_add_relVal_sup_le (t.left S) (t.left S' ⊔ t.right T') (t.right T) (t.left S' ⊔ t.right T')
-  rw [relVal_left_sup, relVal_right_sup, sup_idem] at this
-  linarith [relVal_nonneg (t.left S ⊓ t.right T) ((t.left S' ⊔ t.right T') ⊓ (t.left S' ⊔ t.right T'))]
 
 theorem val_subquotientTensor : val (t.left S' ⊔ t.left S ⊓ t.right T) = val S' * F.dim + relVal S S' * val T := by
   rw [← t.relVal_inf_left, relVal_eq_val_sup_sub, sup_comm]; simp
@@ -283,17 +266,8 @@ theorem left_inf_right_iSup (T : ι → F.Sub) : t.left S ⊓ t.right (⨆ i, T 
     (fun _ h _ h' => (t.left_inf_right_sup ..).trans_le (sup_le h h'))
     (isClosed_le (by fun_prop) continuous_const) (by simp) (le_iSup fun i => t.left S ⊓ t.right (T i))
 
-theorem left_sup_right_iInf (T : ι → F.Sub) : t.left S ⊔ t.right (⨅ i, T i) = ⨅ i, t.left S ⊔ t.right (T i) := by
-  refine le_antisymm (le_iInf fun i => sup_le_sup_left (t.right_mono (iInf_le T i)) _) ?_
-  exact InfClosed.iInf_mem_of_isClosed (K := {X | ⨅ i, t.left S ⊔ t.right (T i) ≤ t.left S ⊔ t.right X})
-    (fun _ h _ h' => (le_inf h h').trans (t.left_sup_right_inf ..).ge)
-    (isClosed_le continuous_const (by fun_prop)) (by simp) (iInf_le fun i => t.left S ⊔ t.right (T i))
-
 theorem left_iSup_inf_right (S : ι → E.Sub) : t.left (⨆ i, S i) ⊓ t.right T = ⨆ i, t.left (S i) ⊓ t.right T := by
   simpa only [swap_left, swap_right, inf_comm] using t.swap.left_inf_right_iSup T S
-
-theorem left_iInf_sup_right (S : ι → E.Sub) : t.left (⨅ i, S i) ⊔ t.right T = ⨅ i, t.left (S i) ⊔ t.right T := by
-  simpa only [swap_left, swap_right, sup_comm] using t.swap.left_sup_right_iInf T S
 
 theorem left_inf_right_finsetSup {κ : Type*} (s : Finset κ) (T : κ → F.Sub) :
     t.left S ⊓ t.right (s.sup T) = s.sup fun i => t.left S ⊓ t.right (T i) := by
@@ -303,21 +277,7 @@ theorem left_finsetSup_inf_right {κ : Type*} (s : Finset κ) (S : κ → E.Sub)
     t.left (s.sup S) ⊓ t.right T = s.sup fun i => t.left (S i) ⊓ t.right T := by
   simp only [Finset.sup_eq_iSup, left_iSup_inf_right]
 
-theorem left_sup_right_finsetInf {κ : Type*} (s : Finset κ) (T : κ → F.Sub) :
-    t.left S ⊔ t.right (s.inf T) = s.inf fun i => t.left S ⊔ t.right (T i) := by
-  simp only [Finset.inf_eq_iInf, left_sup_right_iInf]
-
-theorem left_finsetInf_sup_right {κ : Type*} (s : Finset κ) (S : κ → E.Sub) :
-    t.left (s.inf S) ⊔ t.right T = s.inf fun i => t.left (S i) ⊔ t.right T := by
-  simp only [Finset.inf_eq_iInf, left_iInf_sup_right]
-
 def coeff (V : P.Sub) : F.Sub := ⨅ (T) (_ : V ≤ t.left S ⊔ t.right T), T
-
-theorem le_sup_coeff (V : P.Sub) : V ≤ t.left S ⊔ t.right (t.coeff S V) := by
-  simp only [coeff, left_sup_right_iInf]; exact le_iInf₂ fun _ h => h
-
-theorem coeff_le_iff {S : E.Sub} {V : P.Sub} {T : F.Sub} : t.coeff S V ≤ T ↔ V ≤ t.left S ⊔ t.right T :=
-  ⟨fun h => (t.le_sup_coeff S V).trans (sup_le_sup_left (t.right_mono h) _), fun h => iInf₂_le T h⟩
 
 theorem relVal_le_of_le_sup {S S' : E.Sub} {T : F.Sub} {V : P.Sub} (h : V ≤ t.left S)
     (h' : V ≤ t.left S' ⊔ t.right T) : relVal V (t.left S') ≤ relVal S S' * val T := by

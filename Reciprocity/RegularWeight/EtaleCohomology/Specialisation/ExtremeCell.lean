@@ -254,58 +254,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory EtaleDuality IsLocalRing
 noncomputable section
 namespace NearbyCycles
-open IntegralModel₂ MiddleDegreeVanishing
-namespace DegreeZeroVanishing
-variable {Λ : Type} [Field Λ]
-theorem unit_comp_eq_zero_of_restrict_eq_zero {S V : SmallScheme₂} (k : V ⟶ S) {Ψ E W₀ : D Λ S} (φk : DerivedArrowOver k 0 ((derivedEtalePullback Λ k).obj Ψ) W₀) (hφ : φk.IsPush)
-    (η : DerivedArrowOver (𝟙 S) 0 W₀ Ψ) (hη : φk.comp η k 0 = DerivedArrowOver.cartesianArrow k Ψ) (a : DerivedArrowOver (𝟙 S) 0 Ψ E)
-    (ha : (DerivedArrowOver.cartesianArrow k Ψ).comp a k 0 = 0) : η.comp a (𝟙 S) 0 = 0 := by
-  apply (hφ.bij (𝟙 S) k (by simp) 0 0 (by simp) E).1
-  show φk.comp (η.comp a (𝟙 S) 0) k 0 = φk.comp 0 k 0
-  rw [← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ φk η a k (𝟙 S) k (by simp) (by simp) (by simp), hη, ha, DerivedArrowOver.comp_zero]
-end DegreeZeroVanishing
-variable (Λ : Type) [Field Λ] (l : ℕ)
-def SpecialFibreIsNoetherian : Prop := ForallTraits l fun O K _ _ _ _ => ∀ ⦃X : SmallScheme₂⦄ [IsAffine X] (f : X ⟶ Sp O) [LocallyOfFiniteType f] (Φ : Fib O K f),
-  IsQuasiCompactSeparated Φ.S ∧ IsNoetherian Φ.S
-def NearbyCyclesDirectSystem : Prop := ForallTraits l fun O K _ _ _ _ => PreValuationRing O → ¬ IsField O →
-  ∀ ⦃X : SmallScheme₂⦄ [IsAffine X] (f : X ⟶ Sp O) [LocallyOfFiniteType f] (Φ : Fib O K f) (σ : Γ(X, ⊤)) (t₀ : O), t₀ ≠ 0 →
-  σ ∣ globalConstant f t₀ → ∀ (x : NearbyCyclesData Φ.g Φ.i (done Λ Φ.G)), ∃ (t : ℕ → O) (W : ℕ → D Λ Φ.S) (W₀ : D Λ Φ.S)
-    (ρ : ∀ m m', m ≤ m' → DerivedArrowOver (𝟙 Φ.S) 0 (W m') (W m)) (β : ∀ m, DerivedArrowOver (𝟙 Φ.S) 0 W₀ (W m))
-    (α : ∀ m, DerivedArrowOver (𝟙 Φ.S) 0 (W m) x.B₀) (η : DerivedArrowOver (𝟙 Φ.S) 0 W₀ x.B₀) (a₀ : ℤ),
-    (∀ m, (W m).IsGE a₀) ∧ W₀.IsGE a₀ ∧
-    (∀ m m' (h : m ≤ m'), (β m').comp (ρ m m' h) (𝟙 Φ.S) 0 = β m) ∧
-    (∀ m m' m'' (h : m ≤ m') (h' : m' ≤ m''), (ρ m' m'' h').comp (ρ m m' h) (𝟙 Φ.S) 0 = ρ m m'' (h.trans h')) ∧
-    (∀ y : GPt Φ.S, IsCohomologyColimitAt Λ W W₀ ρ β y.x) ∧
-    (∀ m m' (h : m ≤ m'), (ρ m m' h).comp (α m) (𝟙 Φ.S) 0 = α m') ∧
-    (∀ m, (β m).comp (α m) (𝟙 Φ.S) 0 = η) ∧
-    (∀ ⦃E : D Λ Φ.S⦄ (b : DerivedArrowOver (𝟙 Φ.S) 0 x.B₀ E),
-      (DerivedArrowOver.cartesianArrow (Φ.S.basicOpen (fn Φ.i σ)).ι x.B₀).comp b (Φ.S.basicOpen (fn Φ.i σ)).ι 0 = 0 → η.comp b (𝟙 Φ.S) 0 = 0) ∧
-    ∀ m, t m ≠ 0 ∧ t m ∈ maximalIdeal O ∧ ∀ ⦃E : D Λ Φ.S⦄ (b : DerivedArrowOver (𝟙 Φ.S) 0 x.B₀ E), (α m).comp b (𝟙 Φ.S) 0 = 0 →
-      ∀ ⦃U Us : SmallScheme₂⦄ (u : U ⟶ X) (τ : Γ(U, ⊤)) (gU : Φ.G ⟶ U) (hg : gU ≫ u = Φ.g)
-      (iU : Us ⟶ U) (us : Us ⟶ Φ.S) (hs : us ≫ Φ.i = iU ≫ u), τ * fn u σ = globalConstant (u ≫ f) (t m) →
-      ∀ (y : NearbyCyclesData gU iU (done Λ Φ.G)) (κ₁ : DerivedArrowOver u 0 y.B₁ x.B₁) (κ : DerivedArrowOver us 0 y.B₀ x.B₀), y.φ.comp κ₁ Φ.g 0 hg = x.φ →
-      κ.comp x.χ (iU ≫ u) 0 hs = y.χ.comp κ₁ (iU ≫ u) 0 → κ.comp b us 0 = 0
-theorem locV_of_sys (hH : HomConstructibleDirectSystem Λ) (hN : SpecialFibreIsNoetherian l) (hS : NearbyCyclesDirectSystem Λ l) : ArrowToNearbyCyclesLocalVanishing l Λ := by
-  intro O K _ _ _ _ _ hl hL hpv hnf X _ f _ Φ σ t₀ ht₀ hσ x E a hE ha
-  obtain ⟨hQ, hNo⟩ := hN O K hl hL f Φ
-  obtain ⟨t, W, W₀, ρ, β, α, η, a₀, hW, hW₀, hβ, hρ, hci, hα, hαβ, hη, ht⟩ := hS O K hl hL hpv hnf f Φ σ t₀ ht₀ hσ x
-  have h0 : (β 0).comp ((α 0).comp a (𝟙 Φ.S) 0) (𝟙 Φ.S) 0 = 0 := by
-    rw [← NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ (β 0) (α 0) a (𝟙 _) (𝟙 _) (𝟙 _) (by simp) (by simp) (by simp), hαβ 0]
-    exact hη a ha
-  obtain ⟨m', hm', hz⟩ := hH W W₀ ρ β a₀ hW hW₀ hβ hρ hci E hE 0 0 ((α 0).comp a (𝟙 Φ.S) 0) h0
-  obtain ⟨htm, htmm, hf⟩ := ht m'
-  refine ⟨t m', htm, htmm, ?_⟩
-  intro U Us u τ gU hg iU us hs hτ y κ₁ κ h₁ h₂
-  refine hf a ?_ u τ gU hg iU us hs hτ y κ₁ κ h₁ h₂
-  rw [← hα 0 m' hm', NearbyPushforwardPairingOver.comp_assoc_degree_zero₂ (ρ 0 m' hm') (α 0) a (𝟙 _) (𝟙 _) (𝟙 _) (by simp) (by simp) (by simp)]
-  exact hz
-end NearbyCycles
-end
-end
-section
-open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory EtaleDuality IsLocalRing
-noncomputable section
-namespace NearbyCycles
 namespace SpecialFibreNoetherian
 theorem spN {O K : Type} [CommRing O] [Field K] [Algebra O K] [IsLocalRing O] {X : SmallScheme₂} [IsAffine X] (f : X ⟶ Sp O)
     [LocallyOfFiniteType f] (Φ : Fib O K f) : IsQuasiCompactSeparated Φ.S ∧ IsNoetherian Φ.S := by
@@ -315,9 +263,6 @@ theorem spN {O K : Type} [CommRing O] [Field K] [Algebra O K] [IsLocalRing O] {X
   have : IsLocallyNoetherian Φ.S := LocallyOfFiniteType.isLocallyNoetherian Φ.fS
   exact ⟨⟨inferInstance, inferInstance⟩, {}⟩
 end SpecialFibreNoetherian
-theorem specialFibreIsNoetherian₂ (l : ℕ) : SpecialFibreIsNoetherian l := by
-  intro O K _ _ _ _ _ _ _ X _ f _ Φ
-  exact SpecialFibreNoetherian.spN f Φ
 end NearbyCycles
 end
 end
@@ -936,35 +881,6 @@ def PrV (n : ℕ) {Y Z : SmallScheme₂} (U : Z.Opens) (π : Y ⟶ U.toScheme) (
   Bdd K ∧ ∀ (P : D Λ U.toScheme) (φ : DerivedArrowOver π 0 K P), φ.IsPush → ∀ (J : D Λ Z) (e : DerivedArrowOver U.ι 0 P J), e.IsExt0 →
     ∀ b : ℤ, b < n → Subsingleton (EtaleHypercohomology J b)
 
-theorem subsingleton_cohomology_iff_of_cartesian {Z : SmallScheme₂} {J J' : D Λ Z} {a : DerivedArrowOver (𝟙 Z) 0 J' J} (ha : a.IsCartesianOfDegree) (b : ℤ) :
-    Subsingleton (EtaleHypercohomology J b) ↔ Subsingleton (EtaleHypercohomology J' b) :=
-  (Equiv.ofBijective _ (((DerivedArrowOver.isPush_iff_isCartesianOfDegree a).2 ha).acyc b b (zero_add b))).subsingleton_congr
-
-theorem push_cmp {X Y : SmallScheme₂} {f : X ⟶ Y} {K : D Λ X} {P P' : D Λ Y} {φ : DerivedArrowOver f 0 K P} {φ' : DerivedArrowOver f 0 K P'}
-    (h : φ.IsPush) (h' : φ'.IsPush) : ∃ ι : DerivedArrowOver (𝟙 Y) 0 P P', ι.IsCartesianOfDegree ∧ φ.comp ι f 0 = φ' := by
-  obtain ⟨ι, hι⟩ := (h 0 0 (add_zero 0) P').2 φ'
-  have hι : φ.comp ι f 0 = φ' := hι
-  refine ⟨ι, (DerivedArrowOver.isPush_iff_isCartesianOfDegree ι).1 (DerivedArrowOver.IsPush.of_comp (fg := f) (k := 0) (by simp) (by simp) ?_ h), hι⟩
-  rw [hι]; exact h'
-
-theorem exists_cartesian_extensionByZero_of_iso {Z : SmallScheme₂} {U : Z.Opens} {P P' : D Λ U.toScheme} {J J' : D Λ Z} {e : DerivedArrowOver U.ι 0 P J}
-    {e' : DerivedArrowOver U.ι 0 P' J'} (he : e.IsExt0) (he' : e'.IsExt0) {ι : DerivedArrowOver (𝟙 _) 0 P P'} (hι : ι.IsCartesianOfDegree) :
-    ∃ a : DerivedArrowOver (𝟙 Z) 0 J' J, a.IsCartesianOfDegree := by
-  have sq : IsPullback U.ι (𝟙 _) (𝟙 Z) U.ι := IsPullback.id_vert U.ι
-  have hχ : (ι.comp e' U.ι 0).IsCartesianOfDegree := hι.comp he'.1 (by simp) (by simp)
-  obtain ⟨a, ha, -⟩ := he.bij sq (ι.comp e' U.ι 0) hχ 0 (DerivedArrowOver.id P)
-  refine ⟨a, isCartesianOfDegree_of_open_of_vanOn a U.ι (ι.comp e' U.ι 0) hχ ?_ he'.2 he.2 ?_⟩
-  · rw [ha]; exact (DerivedArrowOver.id_isCartesianOfDegree P).comp he.1 _ _
-  · intro x hx; exact hx
-
-theorem pushVanishing_of_subsingleton (n : ℕ) {Y Z : SmallScheme₂} (U : Z.Opens) (π : Y ⟶ U.toScheme) {K : D Λ Y} (hK : Bdd K)
-    {P : D Λ U.toScheme} {φ : DerivedArrowOver π 0 K P} (hφ : φ.IsPush) {J : D Λ Z} {e : DerivedArrowOver U.ι 0 P J} (he : e.IsExt0)
-    (h : ∀ b : ℤ, b < n → Subsingleton (EtaleHypercohomology J b)) : PrV n U π K := by
-  refine ⟨hK, fun P' φ' hφ' J' e' he' b hb => ?_⟩
-  obtain ⟨ι, hι, -⟩ := push_cmp hφ hφ'
-  obtain ⟨a, ha⟩ := exists_cartesian_extensionByZero_of_iso he he' hι
-  exact (subsingleton_cohomology_iff_of_cartesian ha b).1 (h b hb)
-
 theorem pushVanishing_of_cartesian (n : ℕ) {Y Z : SmallScheme₂} (U : Z.Opens) (π : Y ⟶ U.toScheme) {K L : D Λ Y} {a : DerivedArrowOver (𝟙 Y) 0 K L}
     (ha : a.IsCartesianOfDegree) (hL : PrV n U π L) : PrV n U π K := by
   refine ⟨ha.bdd hL.1, fun P φ hφ J e he b hb => ?_⟩
@@ -1137,11 +1053,6 @@ theorem isIso_of_bij {F G : Sh Λ Y} (f : F ⟶ G)
     (h : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] (x : Sp Ω ⟶ Y), Function.Bijective ((stalk Λ x).map f)) :
     IsIso f :=
   isIso_of_stalks_3a Λ ptAlg pt_cover f fun y => (ConcreteCategory.isIso_iff_bijective _).2 (h _ (ptAlg y))
-theorem isZero_of_sub (G : Sh Λ Y)
-    (h : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] (x : Sp Ω ⟶ Y), Subsingleton ((stalk Λ x).obj G)) : IsZero G :=
-  isZero_of_family_3a Λ ptAlg pt_cover G fun y => by
-    have := h _ (ptAlg y)
-    exact ModuleCat.isZero_of_subsingleton _
 theorem exact_of_stalk_exact (S : ShortComplex (Sh Λ Y))
     (h : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] (x : Sp Ω ⟶ Y), (S.map (stalk Λ x)).Exact) : S.Exact := by
   rw [ShortComplex.exact_iff_isZero_homology]

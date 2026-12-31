@@ -149,8 +149,6 @@ def AdditiveChainMap.smulTarget (F : AdditiveChainMap C C') (c' : S') : Additive
   comm j v := by
     show c' • F.f (j + 1) (C.d j v) = C'.d j (c' • F.f j v)
     rw [F.comm, LinearMap.map_smul]
-theorem AdditiveChainMap.smulSource_apply (F : AdditiveChainMap C C') (c : S) (j v) : (F.smulSource c).f j v = F.f j (c • v) := rfl
-theorem AdditiveChainMap.smulTarget_apply (F : AdditiveChainMap C C') (c' : S') (j v) : (F.smulTarget c').f j v = c' • F.f j v := rfl
 end
 end TowerKillingTransfer
 end Classicality
@@ -177,8 +175,6 @@ def indP : IndS P F₁ M →+ IndS P F₂ M where
     rw [← hn]; exact congrArg (u _) (f.2 k hk g)⟩
   map_zero' := Subtype.ext (funext fun g => map_zero (u _))
   map_add' f f' := Subtype.ext (funext fun g => map_add (u _) _ _)
-
-theorem inducedAddMap_apply (f : IndS P F₁ M) (g : 𝒢) : (indP P u hn M f).1 g = u _ (f.1 g) := rfl
 
 theorem inducedAddMap_comm_operator (a : σ) (f : IndS P F₁ M) : indP P u hn M (indU P F₁ M a f) = indU P F₂ M a (indP P u hn M f) :=
   Subtype.ext (funext fun g => by
@@ -560,8 +556,6 @@ def constFiltration {Δ : Type} [Monoid Δ] (M : ProfiniteCoefficientModule A Δ
   anti _ _ _ := le_rfl
   stab _ := M.stab i
   fin _ := M.fin i
-
-theorem constFiltration_quotient {Δ : Type} [Monoid Δ] (M : ProfiniteCoefficientModule A Δ) (i k : ℕ) : (constFiltration M i).q k = M.q i := rfl
 
 theorem powStab {Δ : Type} [Monoid Δ] (M : ProfiniteCoefficientModule A Δ) (J : Ideal A) (δ : Δ) :
     ∀ v ∈ (J • ⊤ : Submodule A M.X), M.act δ v ∈ (J • ⊤ : Submodule A M.X) := by

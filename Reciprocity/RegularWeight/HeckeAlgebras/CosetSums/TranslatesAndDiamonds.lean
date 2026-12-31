@@ -989,13 +989,6 @@ theorem wt_mono {u : MonoidAlgebra F H} {r s : ℝ} (hu : CoeffNormBounded u r) 
 theorem wt_single (x : H) (c : F) : CoeffNormBounded (MonoidAlgebra.single x c) ‖c‖ := by
   intro y; rw [MonoidAlgebra.coeff_single_apply]; split_ifs <;> simp
 
-theorem wt_zero {r : ℝ} (hr : 0 ≤ r) : CoeffNormBounded (0 : MonoidAlgebra F H) r := by
-  intro y; simpa using hr
-
-theorem wt_add {u w : MonoidAlgebra F H} {r : ℝ} (hu : CoeffNormBounded u r) (hw : CoeffNormBounded w r) : CoeffNormBounded (u + w) r := by
-  intro y; rw [MonoidAlgebra.coeff_add, Finsupp.add_apply]
-  exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hu y) (hw y))
-
 theorem wt_sum {κ : Type} (s : Finset κ) (u : κ → MonoidAlgebra F H) {r : ℝ} (hr : 0 ≤ r)
     (h : ∀ i ∈ s, CoeffNormBounded (u i) r) : CoeffNormBounded (∑ i ∈ s, u i) r := by
   intro y; rw [MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]

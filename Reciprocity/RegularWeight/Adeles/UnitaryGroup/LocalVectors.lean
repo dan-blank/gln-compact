@@ -57,7 +57,6 @@ def VectorAtPlace₂ (w : Pl E) : (Fin (2 * Rank.r) → Fv E w) →+ FiniteAdeli
   toFun a i := ez w (a (IwahoriModel.VH.ix4 i))
   map_zero' := by funext i; simp
   map_add' a b := by funext i; simp
-theorem vectorAtPlace_apply (w : Pl E) (a : Fin (2 * Rank.r) → Fv E w) (i : UnitaryLift.EvenUnitaryIndex Rank.r) : VectorAtPlace₂ w a i = ez w (a (IwahoriModel.VH.ix4 i)) := rfl
 theorem eval_vectorAtPlace_self (w : Pl E) (a) (i) : AutomorphicRepresentationsGL.ev w (VectorAtPlace₂ w a i) = a (IwahoriModel.VH.ix4 i) := eval_singleAdele_self₂ _ _
 theorem eval_vectorAtPlace_of_ne {w p : Pl E} (h : p ≠ w) (a) (i) : AutomorphicRepresentationsGL.ev p (VectorAtPlace₂ w a i) = 0 := eval_singleAdele_of_ne h _
 theorem eval_conjSwap_vectorAtPlace_of_ne {w p : Pl E} (h : UnitaryLift.cP p ≠ w) (a) (i) : AutomorphicRepresentationsGL.ev p (T (VectorAtPlace₂ w a) i) = 0 := by
@@ -422,7 +421,6 @@ theorem rat_zero {V K : Type} [AddCommGroup V] [Module ℚ V] [Field K] [CharZer
 theorem char0 (w : Pl F) : CharZero (Fv F w) := charZero_of_injective_algebraMap (algebraMap F (Fv F w)).injective
 def localCoordinate₂ (w : Pl F) (i : UnitaryLift.EvenUnitaryIndex Rank.r) : c.D.V →+ Fv F w :=
   (AutomorphicRepresentationsGL.ev w).toAddMonoidHom.comp ((Pi.evalAddMonoidHom (fun _ => AutomorphicRepresentationsGL.FiniteAdeles₄ F) i).comp c.eV.toAddMonoidHom)
-theorem localCoordinate_apply (w : Pl F) (i) (y) : localCoordinate₂ c w i y = AutomorphicRepresentationsGL.ev w (c.eV y i) := rfl
 def VoS (w : Pl F) : Submodule ℚ c.D.V where
   carrier := {y | ∀ i, AutomorphicRepresentationsGL.ev w (c.eV y i) = 0 ∧ AutomorphicRepresentationsGL.ev (UnitaryLift.cP w) (c.eV y i) = 0}
   add_mem' {a b} ha hb i :=
@@ -435,8 +433,6 @@ def VoS (w : Pl F) : Submodule ℚ c.D.V where
     have := char0 w
     have := char0 (UnitaryLift.cP w)
     exact ⟨rat_zero (localCoordinate₂ c w i) q y (h i).1, rat_zero (localCoordinate₂ c (UnitaryLift.cP w) i) q y (h i).2⟩
-theorem mem_vanishingAtPlacePair_iff {w : Pl F} {y : c.D.V} :
-    y ∈ VoS c w ↔ ∀ i, AutomorphicRepresentationsGL.ev w (c.eV y i) = 0 ∧ AutomorphicRepresentationsGL.ev (UnitaryLift.cP w) (c.eV y i) = 0 := Iff.rfl
 def i1 (w : Pl F) : (Fin (2 * Rank.r) → Fv F w) →+ c.D.V := c.eV.symm.toAddMonoidHom.comp (VectorAtPlace₂ w)
 def i2 (w : Pl F) : (Fin (2 * Rank.r) → Fv F w) →+ c.D.V := c.eV.symm.toAddMonoidHom.comp (T.comp (VectorAtPlace₂ w))
 theorem eV_i1 (w : Pl F) (a) : c.eV (i1 c w a) = VectorAtPlace₂ w a := c.eV.apply_symm_apply _

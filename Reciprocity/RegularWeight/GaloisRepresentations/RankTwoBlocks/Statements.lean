@@ -27,8 +27,6 @@ def IsPureOfWeightAt (ι : Ql p ≃+* ℂ) (K : Fld) (P : Ideal Zb) (Y : Rep n (
 
 def JT {m : ℕ} (u : Matrix (Fin m) (Fin m) (Ql p)) (β : Multiset ℕ) : Prop :=
   IsNilpotent (u - 1) ∧ 0 ∉ β ∧ β.sum = m ∧ ∀ i : ℕ, ((u - 1) ^ i).rank = (β.map fun b => b - i).sum
-def Wild (P : Ideal Zb) (g : G) : Prop := ∃ (z : Qb) (a : ℕ), (z : Qb) ^ 2 ^ 0 = z ∧ g ∈ Ine P ∧ g z ≠ z ∧
-  ∃ π : Zb, (π : Qb) ≠ 0 ∧ π ∈ P ∧ z ^ (Nat.card (Zb ⧸ P)) ^ a = π
 def HasJordanType {m : ℕ} (K : Fld) (P : Ideal Zb) (r : Rep m (Ol p)) (β : Multiset ℕ) : Prop :=
   (InertiaImageInfinite K P r → ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ Ine P ⊓ Gal K ⊓ Gal N, r g = 1 ∨ JT (gen r g).val β) ∧
     (¬ InertiaImageInfinite K P r → β = Multiset.replicate m 1)
@@ -237,22 +235,6 @@ def BlkUp : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Yv
   (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
   ∃ Z : Fld, IsAvoidField L Z ∧ Yv ≤ Z ∧ ∀ (L' : Fld) (_ : NumberField (M ⊔ L' : Fld)), FieldTower₃ L L' → Fd L' → Fd (M ⊔ L') →
     LinearlyDisjointFromGalois L L' Z → ∃ πY' : Fin s → Cusp (M ⊔ L' : Fld) (Fin 2), ∀ t, Blk ι (M ⊔ L') B₀ (U t) (w t) (a t) (b t) (Y t) (πY' t)
-def ExistsAdditionalRankTwoBlock : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L' : Fld) (_ : NumberField L') (_ : NumberField (M ⊔ L' : Fld)) (σ' : I → G) (Yn : Rep 2 (Ol p))
-    (πn : Cusp (M ⊔ L' : Fld) (Fin 2)),
-    FieldTower₃ L L' ∧ Fd L' ∧ Fd (M ⊔ L') ∧ LinearlyDisjointFromGalois L L' Z ∧ IsCosetRepresentativeSystem L' (M ⊔ L') σ' ∧ (∀ i, (σ i)⁻¹ * σ' i ∈ Gal M) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L' P ∧ loc L' P ≤ Gal (M ⊔ L')) ∧
-    Blk ι (M ⊔ L') B₀ Un 1 an bn Yn πn ∧
-    (∀ i i', i ≠ i' → Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') Yn)) ∧
-    ∀ i i' t, Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') (Y t)) ∧ Sep (M ⊔ L') (cjR (σ' i') (Y t)) (cjR (σ' i) Yn)
 def ConjugateSeparationPersists : Prop := ∀ (p : ℕ) [Fact p.Prime] (L M L' : Fld) (s s' m m' : G) (A A' : Rep 2 (Ol p)),
   GalOver L M → s ∈ Gal L → s' ∈ Gal L → m ∈ Gal M → m' ∈ Gal M → IsRep (Gal M) A → IsRep (Gal M) A' →
   FiniteDimensional ℚ L' → Sep M (cjR s A) (cjR s' A') → Sep (M ⊔ L') (cjR (s * m) A) (cjR (s' * m') A')
@@ -264,30 +246,6 @@ theorem disj_mono {k N Y Y' : Fld} (h : Y ≤ Y') (hD : LinearlyDisjointFromGalo
   unfold CharactersWithLocalConditions.Gal at hm ⊢
   rw [IntermediateField.mem_fixingSubgroup_iff] at hm ⊢
   exact fun y hy => hm y (h hy)
-
-theorem yStep_of (h1 : BlkUp) (h2 : ExistsAdditionalRankTwoBlock) (h3 : ConjugateSeparationPersists) : RankTwoBlockExtension := by
-  intro p s _ ι L M Yv _ _ I _ σ B₀ U w a b Y πY Un an bn hL hMu hM hLM hkM hTw hσ hp hspl hB hS hDv hUn hUd hab hsum hW hYv hMY
-  obtain ⟨Z, hZ, hYZ, hup⟩ := h1 p s ι L M Yv B₀ U w a b Y πY hL hM hLM hYv hMY hB
-  obtain ⟨L', iL', iML', σ', Yn, πn, hT, hF', hFM, hD, hR, hσσ, htow, hBn, hSn, hSo⟩ :=
-    h2 p s ι L M Z I σ B₀ U w a b Y πY Un an bn hL hMu hM hLM hkM hTw hσ hp hspl hB hS hDv hUn hUd hab hsum hW hZ
-      (hMY.trans hYZ)
-  obtain ⟨πY', hB'⟩ := hup L' iML' hT hF' hFM hD
-  refine ⟨L', iL', iML', σ', Yn, πn, πY', hT, hF', hFM, disj_mono hYZ hD, hR, hσσ, htow, hB', hBn, ?_⟩
-  intro i i' t t' hne
-  cases t with
-  | none =>
-    cases t' with
-    | none => exact hSn i i' (fun h => hne (by subst h; rfl))
-    | some t' => exact (hSo i i' t').1
-  | some t =>
-    cases t' with
-    | none => exact (hSo i' i t).2
-    | some t' =>
-      have key := h3 p L M L' (σ i) (σ i') ((σ i)⁻¹ * σ' i) ((σ i')⁻¹ * σ' i') (Y t) (Y t') hLM (hσ.1 i) (hσ.1 i')
-        (hσσ i) (hσσ i') (hB t).aut.att.1 (hB t').aut.att.1 inferInstance
-        (hS i i' t t' (fun h => hne (by cases h; rfl)))
-      simp only [mul_inv_cancel_left] at key
-      exact key
 
 end DeRhamReciprocity.F.BlockFamilyStatements
 end
@@ -302,30 +260,6 @@ noncomputable section
 namespace DeRhamReciprocity.F.BlockFamilyStatements
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DeRhamReciprocity.F
-
-def Phi {p s : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M : Fld) (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p))
-    (F : Fld) (r : Rep 2 (Ol p)) : Prop :=
-  Irr (Gal F) (gen r) ∧ HasBigAdjointImage F r ∧ (IsPolarisedOnTraces F 1 r → IsSymmetricallyPolarised F 1 r) ∧ (∀ P ∈ Un, InertiaImageInfinite F P r) ∧
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → IsPureOfWeightAt ι F P r 1) ∧
-  (∀ x ∈ Gal L, ∀ x' ∈ Gal L, x⁻¹ * x' ∉ Gal M → Sep F (cjR x r) (cjR x' r)) ∧
-  ∀ x ∈ Gal L, ∀ x' ∈ Gal L, ∀ t, Sep F (cjR x r) (cjR x' (Y t)) ∧ Sep F (cjR x' (Y t)) (cjR x r)
-
-def ModularTateModuleTower : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ),
-  Fd L → Fd M → GalOver L M → GalOver (kp L) M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ Fd (M ⊔ L₁) ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    Aut (M ⊔ L₁) ι (AutomorphyLifting.E.hf 2) μ E πE ∧ StrIrr (M ⊔ L₁) E ∧ (∀ P ∈ Un, HasIwahoriFixedVector πE P) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → P ∉ Un → Sph πE P) ∧
-    HasBoundedValuationWitnesses (M ⊔ L₁) E (Phi ι L M Un Y)
 
 def CosetRepresentativesAscend : Prop := ∀ (L M L₀ Z : Fld) (I : Type) (σ : I → G), IsCosetRepresentativeSystem L M σ → L ≤ L₀ → M ≤ Z → LinearlyDisjointFromGalois L L₀ Z →
   ∃ σ' : I → G, IsCosetRepresentativeSystem L₀ (M ⊔ L₀) σ' ∧ ∀ i, (σ i)⁻¹ * σ' i ∈ Gal M
@@ -360,62 +294,12 @@ structure ModularTateModuleData {p s : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
     (∀ x ∈ Gal L, x ∉ Gal M → Unram K P₀ (cjR x E)) ∧ ∀ x ∈ Gal L, ∀ t, Unram K P₀ (cjR x (Y t))
   old : ∀ t, IsRep (Gal M) (Y t) ∧ HasBigAdjointImage M (Y t)
 
-def CurveAndTower : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ),
-  Fd L → Fd M → GalOver L M → GalOver (kp L) M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE
-
 def IrreducibleBigWitness : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
   (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
   ModularTateModuleData ι L M K B₀ Un Y μ E πE → HasBoundedValuationWitnesses K E fun F r => Irr (Gal F) (gen r) ∧ HasBigAdjointImage F r
 def WPl : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
   (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
   ModularTateModuleData ι L M K B₀ Un Y μ E πE → HasBoundedValuationWitnesses K E fun F r => IsPolarisedOnTraces F 1 r → IsSymmetricallyPolarised F 1 r
-def WNz : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
-  (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
-  ModularTateModuleData ι L M K B₀ Un Y μ E πE → HasBoundedValuationWitnesses K E fun F r => ∀ P ∈ Un, InertiaImageInfinite F P r
-def WPu : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
-  (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
-  ModularTateModuleData ι L M K B₀ Un Y μ E πE → HasBoundedValuationWitnesses K E fun F r => ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → IsPureOfWeightAt ι F P r 1
-def SeparationFromConjugates : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
-  (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
-  ModularTateModuleData ι L M K B₀ Un Y μ E πE → HasBoundedValuationWitnesses K E fun F r =>
-    (∀ x ∈ Gal L, ∀ x' ∈ Gal L, x⁻¹ * x' ∉ Gal M → Sep F (cjR x r) (cjR x' r)) ∧
-    ∀ x ∈ Gal L, ∀ x' ∈ Gal L, ∀ t, Sep F (cjR x r) (cjR x' (Y t)) ∧ Sep F (cjR x' (Y t)) (cjR x r)
-
-namespace WitnessMonotonicity
-
-theorem universalWitness_mono {p n : ℕ} [Fact p.Prime] {K : Fld} {r : Rep n (Ol p)} {Φ Φ' : Fld → Rep n (Ol p) → Prop}
-    (h : HasBoundedValuationWitnesses K r Φ) (hm : ∀ F x, Φ F x → Φ' F x) : HasBoundedValuationWitnesses K r Φ' := by
-  obtain ⟨k, Y, hY, hw⟩ := h
-  refine ⟨k, Y, hY, fun F hF hFd hD => ?_⟩
-  obtain ⟨Q, hQ, hQ'⟩ := hw F hF hFd hD
-  exact ⟨Q, hQ, fun r' h1 h2 h3 => hm F r' (hQ' r' h1 h2 h3)⟩
-
-end WitnessMonotonicity
-
-open WitnessMonotonicity in
-theorem modularTateModuleTower_of (hK : AvoidFieldsAndWitnesses) (hT : CurveAndTower) (h1 : IrreducibleBigWitness) (h2 : WPl) (h3 : WNz) (h4 : WPu) (h5 : SeparationFromConjugates) : ModularTateModuleTower := by
-  have k7 := hK.2.2.2.2.2.2.1
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn hL hM hLM hkM hσ hp hspl hB hS hDv hUn hUd hab hsum hW hZ hMZ
-  obtain ⟨L₁, iK, μ, E, πE, hT1, hF1, hD1, hGO, hTw, hloc, hDv1, hWO, hC⟩ :=
-    hT p s ι L M Z I σ B₀ U w a b Y πY Un an bn hL hM hLM hkM hσ hp hspl hB hS hDv hUn hUd hab hsum hW hZ hMZ
-  have u := k7 p 2 _ E _ _ hC.fd (h1 p s ι L M _ B₀ Un Y μ E πE hC)
-    (k7 p 2 _ E _ _ hC.fd (h2 p s ι L M _ B₀ Un Y μ E πE hC)
-      (k7 p 2 _ E _ _ hC.fd (h3 p s ι L M _ B₀ Un Y μ E πE hC)
-        (k7 p 2 _ E _ _ hC.fd (h4 p s ι L M _ B₀ Un Y μ E πE hC) (h5 p s ι L M _ B₀ Un Y μ E πE hC))))
-  exact ⟨L₁, iK, μ, E, πE, hT1, hF1, hC.fd, hD1, hGO, hTw, hloc, hDv1, hWO, hC.aut, hC.stronglyIrreducible, hC.iwahoriAtPrimes, hC.sph,
-    universalWitness_mono u fun F x ⟨⟨c1, c2⟩, c3, c4, c5, c6, c7⟩ => ⟨c1, c2, c3, c4, c5, c6, c7⟩⟩
 
 end DeRhamReciprocity.F.BlockFamilyStatements
 end
@@ -436,127 +320,7 @@ def IsAuxiliaryPlace {p s : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : F
   P₀.IsMaximal ∧ (p : Zb) ∉ P₀ ∧ Off B₀ P₀ ∧ InertiaImageInfinite K P₀ E ∧
     (∀ x ∈ Gal L, x ∉ Gal M → Unram K P₀ (cjR x E)) ∧ ∀ x ∈ Gal L, ∀ t, Unram K P₀ (cjR x (Y t))
 
-def CurveTowerWithRepresentatives : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE
-def CurveTowerAvoidingPrimes : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (B₁ : Finset ℕ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE ∧
-    ∃ P₀ : Ideal Zb, IsAuxiliaryPlace ι L M (M ⊔ L₁) B₀ Y E P₀ ∧ Off B₁ P₀
-def CurveTowerUnipotentInertia : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE ∧
-    ∃ P₀ : Ideal Zb, IsAuxiliaryPlace ι L M (M ⊔ L₁) B₀ Y E P₀ ∧
-      ∀ g ∈ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0
-def CurveTowerUnipotentAvoidingPrimes : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (B₁ : Finset ℕ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE ∧
-    ∃ P₀ : Ideal Zb, IsAuxiliaryPlace ι L M (M ⊔ L₁) B₀ Y E P₀ ∧ Off B₁ P₀ ∧
-      ∀ g ∈ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0
-
-namespace CurveTowerImplications
-
-theorem curveTowerAvoidingPrimes_of (h : CurveTowerUnipotentAvoidingPrimes) : CurveTowerAvoidingPrimes := by
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn B₁ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  obtain ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, P₀, d1, d2, -⟩ :=
-    h p s ι L M Z I σ B₀ U w a b Y πY Un an bn B₁ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  exact ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, P₀, d1, d2⟩
-
-theorem curveTowerUnipotentInertia_of (h : CurveTowerUnipotentAvoidingPrimes) : CurveTowerUnipotentInertia := by
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  obtain ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, P₀, d1, -, d3⟩ :=
-    h p s ι L M Z I σ B₀ U w a b Y πY Un an bn ∅ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  exact ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, P₀, d1, d3⟩
-
-theorem curveTowerWithRepresentatives_of_curveTowerAvoidingPrimes (h : CurveTowerAvoidingPrimes) : CurveTowerWithRepresentatives := by
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  obtain ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, -⟩ :=
-    h p s ι L M Z I σ B₀ U w a b Y πY Un an bn ∅ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  exact ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9⟩
-
-theorem exists_isAuxiliaryPlace_of_modularTateModuleData {p s : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {L M K : Fld} [NumberField K] {B₀ : Finset ℕ}
-    {Un : Set (Ideal Zb)} {Y : Fin s → Rep 2 (Ol p)} {μ : HodgeTateWeightFamily p} {E : Rep 2 (Ol p)} {πE : Cusp K (Fin 2)}
-    (h : ModularTateModuleData ι L M K B₀ Un Y μ E πE) : ∃ P₀, IsAuxiliaryPlace ι L M K B₀ Y E P₀ := h.priv
-
-end CurveTowerImplications
-
 end DeRhamReciprocity.F.BlockFamilyStatements
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F.ResidualRamificationStatements
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity.F DeRhamReciprocity.F.BlockFamilyStatements
-
-def IsResiduallyRamifiedOn {p : ℕ} [Fact p.Prime] (K : Fld) (Un : Set (Ideal Zb)) (E : Rep 2 (Ol p)) : Prop :=
-  ∀ P ∈ Un, ∃ t ∈ Ine P ⊓ Gal K, ∃ h ∈ Gal K, (red E (t * h)).val.trace ≠ (red E h).val.trace
-
-def WNzR : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M K : Fld) [NumberField K] (B₀ : Finset ℕ)
-  (Un : Set (Ideal Zb)) (Y : Fin s → Rep 2 (Ol p)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)),
-  ModularTateModuleData ι L M K B₀ Un Y μ E πE → IsResiduallyRamifiedOn K Un E → HasBoundedValuationWitnesses K E fun F r =>
-    (∀ P ∈ Un, Ine P ⊓ Gal K ≤ Gal F) → (∀ P ∈ Un, ∀ g ∈ Ine P ⊓ Gal F, ((gen r g).val - 1) ^ 2 = 0) →
-      ∀ P ∈ Un, InertiaImageInfinite F P r
-
-def IwahoriInertiaUnipotent : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (π : Cusp K (Fin 2))
-  (r : Rep 2 (Ol p)) (P : Ideal Zb), Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf 2) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r) →
-  P.IsMaximal → Spl K P → (p : Zb) ∉ P → HasIwahoriFixedVector π P → ∀ g ∈ Ine P ⊓ Gal K, ((gen r g).val - 1) ^ 2 = 0
-
-def PurityFromAutomorphy : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (Un : Set (Ideal Zb))
-  (r : Rep 2 (Ol p)) (π : Cusp K (Fin 2)), Fd K → Aut K ι 1 μ r π → Irr (Gal K) (gen r) → IsSymmetricallyPolarised K 1 r →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ Un → Sph π P) → (∀ P ∈ Un, InertiaImageInfinite K P r) →
-  ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → IsPureOfWeightAt ι K P r 1
-
-end DeRhamReciprocity.F.ResidualRamificationStatements
 end
 end
 section
@@ -625,23 +389,6 @@ namespace DeRhamReciprocity.F.CurveTowerCMGalois
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DeRhamReciprocity.F DeRhamReciprocity.F.BlockFamilyStatements DeRhamReciprocity.F.ResidualRamificationStatements DeRhamReciprocity.F.UnipotentSeparation
 
-def CurveTowerResiduallyRamified : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (B₁ : Finset ℕ),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    IsResiduallyRamifiedOn (M ⊔ L₁) Un E ∧ ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE ∧
-    ∃ P₀ : Ideal Zb, IsAuxiliaryPlace ι L M (M ⊔ L₁) B₀ Y E P₀ ∧ Off B₁ P₀ ∧
-      ∀ g ∈ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0
-
 def GalCM : Prop := ∀ K K' : Fld, Fd K → Fd K' → K ≤ K' → Gal (kp K') ⊓ Gal K ≤ Gal K'
 
 def AutomorphicRegularAlgebraic : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Fld) [NumberField K] (ι : Ql p ≃+* ℂ) (μ : HodgeTateWeightFamily p) (r : Rep 2 (Ol p))
@@ -650,48 +397,6 @@ def AutomorphicRegularAlgebraic : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Fld)
 def IwahoriUnipotentBigImage : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (π : Cusp K (Fin 2))
   (r : Rep 2 (Ol p)) (P : Ideal Zb), Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf 2) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r) → HasBigAdjointImage K r →
   P.IsMaximal → Spl K P → (p : Zb) ∉ P → HasIwahoriFixedVector π P → ∀ g ∈ Ine P ⊓ Gal K, ((gen r g).val - 1) ^ 2 = 0
-
-def UniformWitnessesUnipotentCurves {p s : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M : Fld) (B₀ B₁ : Finset ℕ) (Un : Set (Ideal Zb))
-    (Y : Fin s → Rep 2 (Ol p)) (Φ' : Fld → Rep 2 (Ol p) → Prop) : Prop :=
-  ∀ (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp K (Fin 2)), ModularTateModuleData ι L M K B₀ Un Y μ E πE →
-    IsResiduallyRamifiedOn K Un E → (∃ P₀ : Ideal Zb, IsAuxiliaryPlace ι L M K B₀ Y E P₀ ∧ Off B₁ P₀ ∧
-      ∀ g ∈ Ine P₀ ⊓ Gal K, ((gen E g).val - 1) ^ 2 = 0) → HasBoundedValuationWitnesses K E Φ'
-
-def ExistsAdditionalBlockWithWitness : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (B₁ : Finset ℕ)
-  (Φ' : Fld → Rep 2 (Ol p) → Prop),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z → UniformWitnessesUnipotentCurves ι L M B₀ B₁ Un Y Φ' →
-  ∃ (L' : Fld) (_ : NumberField L') (_ : NumberField (M ⊔ L' : Fld)) (σ' : I → G) (Yn : Rep 2 (Ol p))
-    (πn : Cusp (M ⊔ L' : Fld) (Fin 2)),
-    FieldTower₃ L L' ∧ Fd L' ∧ Fd (M ⊔ L') ∧ LinearlyDisjointFromGalois L L' Z ∧ IsCosetRepresentativeSystem L' (M ⊔ L') σ' ∧ (∀ i, (σ i)⁻¹ * σ' i ∈ Gal M) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L' P ∧ loc L' P ≤ Gal (M ⊔ L')) ∧
-    Blk ι (M ⊔ L') B₀ Un 1 an bn Yn πn ∧ Φ' (M ⊔ L') Yn ∧
-    (∀ i i', i ≠ i' → Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') Yn)) ∧
-    ∀ i i' t, Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') (Y t)) ∧ Sep (M ⊔ L') (cjR (σ' i') (Y t)) (cjR (σ' i) Yn)
-
-def YStepW : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Yv : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (B₁ : Finset ℕ)
-  (Φ' : Fld → Rep 2 (Ol p) → Prop),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Yv → M ≤ Yv → UniformWitnessesUnipotentCurves ι L M B₀ B₁ Un Y Φ' →
-  ∃ (L' : Fld) (_ : NumberField L') (_ : NumberField (M ⊔ L' : Fld)) (σ' : I → G) (Yn : Rep 2 (Ol p))
-    (πn : Cusp (M ⊔ L' : Fld) (Fin 2)) (πY' : Fin s → Cusp (M ⊔ L' : Fld) (Fin 2)),
-    FieldTower₃ L L' ∧ Fd L' ∧ Fd (M ⊔ L') ∧ LinearlyDisjointFromGalois L L' Yv ∧ IsCosetRepresentativeSystem L' (M ⊔ L') σ' ∧ (∀ i, (σ i)⁻¹ * σ' i ∈ Gal M) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L' P ∧ loc L' P ≤ Gal (M ⊔ L')) ∧
-    (∀ t, Blk ι (M ⊔ L') B₀ (U t) (w t) (a t) (b t) (Y t) (πY' t)) ∧ Blk ι (M ⊔ L') B₀ Un 1 an bn Yn πn ∧ Φ' (M ⊔ L') Yn ∧
-    ∀ i i' (t t' : Option (Fin s)), (i, t) ≠ (i', t') →
-      Sep (M ⊔ L') (cjR (σ' i) (t.elim Yn Y)) (cjR (σ' i') (t'.elim Yn Y))
 
 end DeRhamReciprocity.F.CurveTowerCMGalois
 end
@@ -934,43 +639,6 @@ def OutputTowerProperties (p : ℕ) (L M Z : Fld) (B₀ : Finset ℕ) (L' : Fld)
   FieldTower₃ L L' ∧ Fd L' ∧ Fd (M ⊔ L') ∧ FiniteDimensional ℚ (M ⊔ L' : Fld) ∧ LinearlyDisjointFromGalois L L' Z ∧
     ∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L' P ∧ loc L' P ≤ CharactersWithLocalConditions.Gal (M ⊔ L')
 
-theorem conjugates_separated_over_tower {p s : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {L M Z L'' : Fld} {I : Type} {σ : I → G} {B₀ : Finset ℕ}
-    {Y : Fin s → Rep 2 (Ol p)} {Un : Set (Ideal Zb)} {an bn : (Qb →+* Ql p) → ℤ} {Φ' : Fld → Rep 2 (Ol p) → Prop}
-    (F : Fld) [iF : NumberField F] (σ'' : I → G) (Yn : Rep 2 (Ol p)) (πn : Cusp F (Fin 2))
-    (hFe : F = M ⊔ L'') (hQ : OutputTowerProperties p L M Z B₀ L'') (hLL : L ≤ L'') (hm : ∀ i, σ'' i ∈ CharactersWithLocalConditions.Gal L'')
-    (hc : ∀ i, (σ i)⁻¹ * σ'' i ∈ CharactersWithLocalConditions.Gal M) (hσ : IsCosetRepresentativeSystem L M σ) (hLM : GalOver L M)
-    (hA : Aut F ι (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) Yn πn) (hSph : ∀ P : Ideal Zb, P.IsMaximal → P ∉ Un → Sph πn P)
-    (hIrr : Irr (CharactersWithLocalConditions.Gal F) (gen Yn)) (hBig : HasBigAdjointImage F Yn) (hPl : IsPolarisedOnTraces F 1 Yn → IsSymmetricallyPolarised F 1 Yn) (hNZ : ∀ P ∈ Un, InertiaImageInfinite F P Yn)
-    (hPS : (∀ i, ∀ g ∈ CharactersWithLocalConditions.Gal F, (σ'' i)⁻¹ * g * σ'' i ∈ CharactersWithLocalConditions.Gal F) →
-      (∀ i i', (σ'' i)⁻¹ * σ'' i' ∉ CharactersWithLocalConditions.Gal M → Sep F (cjR (σ'' i) Yn) (cjR (σ'' i') Yn)) ∧
-      ∀ i, ∀ x' ∈ CharactersWithLocalConditions.Gal L, ∀ t, Sep F (cjR (σ'' i) Yn) (cjR x' (Y t)) ∧ Sep F (cjR x' (Y t)) (cjR (σ'' i) Yn))
-    (hΦ' : Φ' F Yn) (hAP : AutPol) (hPu : PurityFromAutomorphy) :
-    ∃ (L' : Fld) (_ : NumberField L') (_ : NumberField (M ⊔ L' : Fld)) (σ' : I → G) (Yn : Rep 2 (Ol p))
-      (πn : Cusp (M ⊔ L' : Fld) (Fin 2)),
-      FieldTower₃ L L' ∧ Fd L' ∧ Fd (M ⊔ L') ∧ LinearlyDisjointFromGalois L L' Z ∧ IsCosetRepresentativeSystem L' (M ⊔ L') σ' ∧ (∀ i, (σ i)⁻¹ * σ' i ∈ Gal M) ∧
-      (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L' P ∧ loc L' P ≤ Gal (M ⊔ L')) ∧
-      Blk ι (M ⊔ L') B₀ Un 1 an bn Yn πn ∧ Φ' (M ⊔ L') Yn ∧
-      (∀ i i', i ≠ i' → Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') Yn)) ∧
-      ∀ i i' t, Sep (M ⊔ L') (cjR (σ' i) Yn) (cjR (σ' i') (Y t)) ∧ Sep (M ⊔ L') (cjR (σ' i') (Y t)) (cjR (σ' i) Yn) := by
-  subst hFe
-  obtain ⟨hT, hF', hFM, hfin, hD, htow⟩ := hQ
-  have : FiniteDimensional ℚ L'' := finLe (le_sup_right : L'' ≤ M ⊔ L'')
-  have i0 : NumberField L'' := NumberField.mk
-  have hR : IsCosetRepresentativeSystem L'' (M ⊔ L'') σ'' := representatives_sup_of_mem_gal hσ hLL hm hc
-  have hPT := (hAP p 2 ι (M ⊔ L'') 1 _ Yn πn (by norm_num) hFM (hfTwo ▸ hA)).1
-  have hpur := hPu p ι (M ⊔ L'') _ Un Yn πn hFM (hfTwo ▸ hA) hIrr (hPl hPT) hSph hNZ
-  obtain ⟨hSn, hSo⟩ := hPS (fun i g hg => normSup hLM hLL (hm i) hg)
-  have hGL : ∀ i, σ'' i ∈ CharactersWithLocalConditions.Gal L := fun i => galMono hLL (hm i)
-  refine ⟨L'', i0, iF, σ'', Yn, πn, hT, hF', hFM, hD, hR, hc, htow,
-    ⟨hfTwo ▸ hA, hBig, hPl hPT, hNZ, hSph, hpur⟩, hΦ', fun i i' hne => ?_, fun i i' t => hSo i _ (hGL i') t⟩
-  refine hSn i i' fun hmem => hne ?_
-  have h1 : (σ'' i)⁻¹ * σ'' i' ∈ CharactersWithLocalConditions.Gal (M ⊔ L'') :=
-    galSup.2 ⟨hmem, (CharactersWithLocalConditions.Gal L'').mul_mem ((CharactersWithLocalConditions.Gal L'').inv_mem (hR.1 i)) (hR.1 i')⟩
-  obtain ⟨k, -, hk⟩ := hR.2 (σ'' i') (hR.1 i')
-  have hk1 := hk i h1
-  have hk2 := hk i' (by beta_reduce; rw [inv_mul_cancel]; exact (CharactersWithLocalConditions.Gal (M ⊔ L'')).one_mem)
-  exact hk1.trans hk2.symm
-
 end DeRhamReciprocity.F.CurveTowerCMGalois.FiniteWitness
 end
 end
@@ -1002,32 +670,6 @@ def HasPrescribedReduction (p : ℕ) (M : Fld) (B₀ : Finset ℕ) (Un : Set (Id
 def PrescribedCurveExists : Prop := ∀ (p : ℕ) [Fact p.Prime] (M : Fld) [NumberField M] (B₀ : Finset ℕ) (Un : Set (Ideal Zb))
   (P₀ : Ideal Zb), Fd M → IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → p ∉ B₀ → P₀.IsMaximal → (p : Zb) ∉ P₀ → Off B₀ P₀ →
   ∃ W : WeierstrassCurve Qb, HasPrescribedReduction p M B₀ Un P₀ W
-
-def TowerForCurve : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ) (P₀ : Ideal Zb) (W : WeierstrassCurve Qb),
-  Fd L → ContainsTwoPRootsOfUnity p L → Fd M → GalOver L M → GalOver (kp L) M → FieldTower₃ L M → IsCosetRepresentativeSystem L M σ → p ∉ B₀ →
-  (∀ P : Ideal Zb, P.IsMaximal → (¬ Off B₀ P ∨ (p : Zb) ∈ P) → Spl L P ∧ loc L P ≤ Gal M) →
-  (∀ t, Blk ι M B₀ (U t) (w t) (a t) (b t) (Y t) (πY t)) →
-  (∀ i i' t t', (i, t) ≠ (i', t') → Sep M (cjR (σ i) (Y t)) (cjR (σ i') (Y t'))) →
-  IsSplitPlaceSetAwayFromEll p M Un → (∀ P ∈ Un, ¬ Off B₀ P) → (∀ t, Disjoint Un (U t)) →
-  an ≠ bn → (∀ j, an j + bn j = 1) → AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an j, bn j}) → IsAvoidField L Z → M ≤ Z →
-  P₀.IsMaximal → (p : Zb) ∉ P₀ → Off B₀ P₀ → Dec P₀ ≤ Gal M → (∀ x ∈ Gal L, ∀ t, Unram M P₀ (cjR x (Y t))) →
-  HasPrescribedReduction p M B₀ Un P₀ W →
-  ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)) (μ : HodgeTateWeightFamily p) (E : Rep 2 (Ol p)) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)),
-    FieldTower₃ L L₁ ∧ Fd L₁ ∧ LinearlyDisjointFromGalois L L₁ Z ∧ GalOver (kp L₁) (M ⊔ L₁) ∧ FieldTower₃ L₁ (M ⊔ L₁) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L P ≤ Gal L₁ ∧ Spl L₁ P) ∧
-    IsSplitPlaceSetAwayFromEll p (M ⊔ L₁) Un ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights (M ⊔ L₁) (AutomorphyLifting.E.hf 2) (fun j => {an j, bn j}) ∧
-    ModularTateModuleData ι L M (M ⊔ L₁) B₀ Un Y μ E πE ∧ IsAuxiliaryPlace ι L M (M ⊔ L₁) B₀ Y E P₀ ∧
-      ∀ g ∈ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0
-
-theorem curveTowerUnipotentAvoidingPrimes_of (h₁ : AuxiliaryPlaceExists) (h₂ : PrescribedCurveExists) (h₃ : TowerForCurve) : CurveTowerUnipotentAvoidingPrimes := by
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn B₁ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19
-  obtain ⟨P₀, q1, q2, q3, q4, q5, q6⟩ := h₁ p s ι L M B₀ B₁ U w a b Y πY h1 h3 h4 h10
-  obtain ⟨W, hW⟩ := h₂ p M B₀ Un P₀ h3 h12 h13 h8 q1 q2 q3
-  obtain ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11⟩ :=
-    h₃ p s ι L M Z I σ B₀ U w a b Y πY Un an bn P₀ W h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 q1 q2 q3 q5 q6 hW
-  exact ⟨L₁, iK, μ, E, πE, c1, c2, c3, c4, c5, c6, c7, c8, c9, P₀, c10, q4, c11⟩
 
 end DeRhamReciprocity.F.BlockFamilyStatements
 end

@@ -87,12 +87,6 @@ def MatchingOfSplitPlaces : Prop := AllL fun k _ _ p _ ι => ∀ (N : ℕ) (P : 
   0 < N → UnitaryTraceFormula.Coh a P → UnitaryTraceFormula.SphIn P → IsRep (Gal k) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) →
   (∀ᶠ u in cofinite, cP u ≠ u → (P.loc u).Sph ∧ ∀ v : UnitarySimilitudeShimura.Over k u, UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r (NormalizedHeckePolynomial N u (AutomorphicTensorProduct.sat (P.loc u)))) →
   AutomorphyLifting.E.IsAttachedHalfExponent P ι (AutomorphyLifting.E.hf N) r
-def LocSub : Prop := ∀ (p : ℕ) [Fact p.Prime] (H H' : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p 2) (r : PadicHodge.Γ p → Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p))
-  (N : Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p)) (Y : GL (Fin 2) (PadicHodge.Qp p)) (χ : Fin 2 → PadicHodge.Γ p → (PadicHodge.Qp p)ˣ) (g₀ : PadicHodge.Γ p) (f : ℕ) (α β : PadicHodge.Qp p),
-  IsOpen (H' : Set (PadicHodge.Γ p)) → H' ≤ H → PadicHodge.SSt H ρ → PadicHodge.IsWeilDeligneRepOf H ρ r N → g₀ ∈ H → 0 < f → PadicHodge.Deg g₀ 0 f →
-  (r g₀).charpoly = (Polynomial.X - Polynomial.C α) * (Polynomial.X - Polynomial.C β) → ‖α‖ ≠ ‖β‖ →
-  (∀ g ∈ H', Y * ρ g * Y⁻¹ = PadicHodge.dgL χ g) →
-  ∀ i, ∃ χ' : PadicHodge.Γ p → (PadicHodge.Qp p)ˣ, PadicHodge.IsRepL H (PadicHodge.dgL fun _ : Fin 1 => χ') ∧ ∀ g ∈ H', χ' g = χ i g
 def LocSub2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (H H' : Subgroup (PadicHodge.Γ p)) (ρ : PadicHodge.LRep p 2) (r : PadicHodge.Γ p → Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p))
   (N : Matrix (Fin 2) (Fin 2) (PadicHodge.Qp p)) (Y : GL (Fin 2) (PadicHodge.Qp p)) (χ : Fin 2 → PadicHodge.Γ p → (PadicHodge.Qp p)ˣ) (g₀ : PadicHodge.Γ p) (f : ℕ)
   (α β : PadicHodge.Qp p), IsOpen (H' : Set (PadicHodge.Γ p)) → H' ≤ H → PadicHodge.SSt H ρ → PadicHodge.IsWeilDeligneRepOf H ρ r N → g₀ ∈ H → 0 < f →

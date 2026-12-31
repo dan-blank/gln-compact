@@ -86,7 +86,6 @@ namespace FramedDeformation.CrystallineBox
 theorem tLz (p : ℕ) [Fact p.Prime] : TLz p := integralTorsionLiuOfLattices_holds p (subLat_holds p) (admissibleLatticeSum_holds p)
 theorem tLq (p : ℕ) [Fact p.Prime] : TLq p := rationalTorsionLiuOfLattices_holds p (subLat_holds p) (admissibleLatticeSum_holds p)
 theorem torsionCrystallineLiu_holds (p : ℕ) [Fact p.Prime] : TorsionCrystallineLiu p := torsionLiuOfIntegralRational_holds p (tLz p) (tLq p)
-theorem modBox : ModBox := (moduleBoxOfTorsionLiu_holds (fun p _ => torsionCrystallineLiu_holds p) placeBoxAndLocalBox_holds).1
 theorem algBox : AlgBox := (moduleBoxOfTorsionLiu_holds (fun p _ => torsionCrystallineLiu_holds p) placeBoxAndLocalBox_holds).2
 theorem ptBox : PtBox := pointBoxOfAlgebraBox_holds algBox tracesToMatrices_holds
 theorem crLimS : CrystallineSemisimpleLimit := semisimpleLimitOfAlgebraBox_holds algBox tQs_holds

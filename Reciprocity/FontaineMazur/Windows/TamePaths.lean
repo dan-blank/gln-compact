@@ -91,14 +91,4 @@ theorem isTame_opposite {Z : SampleSpace → α} {o : X} (h : IsOppositeInfo Z o
   obtain ⟨g, I, -, rfl⟩ := h
   exact (isTame_point _).perm g
 
-omit [Fintype ι] [DecidableEq ι] in
-theorem IsTame.foldr {x : ι → ℝ → X} (h : ∀ i, IsTame (x i)) (l : List ι) :
-    IsTame fun u => (l.map (x · u)).foldr (· ∔ ·) 0 := by
-  induction l with
-  | nil => exact isTame_zero
-  | cons i l ih => exact (h i).coneAdd ih
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem IsTame.coneSum {x : ι → ℝ → X} (h : ∀ i, IsTame (x i)) (s : Finset ι) : IsTame fun u => coneSum s (x · u) := .foldr h _
-
 end FontaineMazurTheory.Window

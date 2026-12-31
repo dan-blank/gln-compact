@@ -115,8 +115,6 @@ noncomputable section
 namespace DeRhamReciprocity.N
 namespace CrystallineLineCharacter
 
-theorem lineCharacterCrystalline₃ : LineCharacterStatements.LineCharacterCrystalline₄ := CrystallineLineProof.lineCharacterCrystalline_holds
-
 theorem crysCh_of (hI : IntegralCharacterStatement.ConditionalIntegralLineCharacter) (hG : LineCharacterStatements.CrystallineLineCharacterDeRham) (hE : LineCharacterStatements.TrivialAndDetCharacterDeRham₂) (hH : RegularReciprocity.Hodge) (h : LineCharacterStatements.EllipticCrystallineHypotheses) :
     LineCharacterIsDeRham :=
   LineCharacterStatements.crysCh_of (hI h.existenceProperty) CrystallineLineProof.lineCharacterCrystalline_holds hG hE hH h

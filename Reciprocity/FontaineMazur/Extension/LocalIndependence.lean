@@ -16,12 +16,6 @@ theorem LatOn.val_inf_eq_tensor (hY : G.LatOn s Y) (hZ : G.LatOn sᶜ Z) :
 
 variable [G.SplitPlaces]
 
-theorem LatOn.exists_position (hZ : G.LatOn sᶜ Z) (ge : α +ᵥ G.o ≤ Z) (le : Z ≤ β +ᵥ G.o) :
-    ∃ q : ℝ → Λ, Antitone q ∧ (∀ θ, α ≤ q θ ∧ q θ ≤ β) ∧
-      ∀ Y, G.LatOn s Y → val (Y ⊓ Z) = ∫ θ in (0 : ℝ)..1, val (Y ⊓ (q θ +ᵥ G.o)) :=
-  (Ground.exists_position ge le).imp fun _ h => ⟨h.1, h.2.1, fun Y hY => by
-    rw [hY.val_inf_eq_tensor hZ, h.2.2]; simp only [inf_comm]⟩
-
 theorem LatOn.sum_le_of_forall_vadd {κ : Type*} {u : Finset κ} {c : κ → ℝ} {Y : κ → G.Lat}
     (hY : ∀ k ∈ u, G.LatOn s (Y k)) (hZ : G.LatOn sᶜ Z) (ge : α +ᵥ G.o ≤ Z) (le : Z ≤ β +ᵥ G.o)
     (h : ∀ q, α ≤ q → q ≤ β → ∑ k ∈ u, c k * val (Y k ⊓ (q +ᵥ G.o)) ≤ a * size q + η) :
@@ -53,16 +47,6 @@ theorem LatOn.relVal_inf_le
     (h : ∀ δ', 0 ≤ δ' → δ' ≤ δ → relVal (Y ⊓ ((δ' - δ) +ᵥ G.o)) (-δ +ᵥ G.o) ≤ a * size δ' + η) :
     relVal (Y ⊓ Z) (-δ +ᵥ G.o) ≤ a * relVal Z (-δ +ᵥ G.o) + η := by
   simpa only [one_mul] using hY.mul_relVal_inf_le hZ Yge Zge Zle 1 (by simpa only [one_mul] using h)
-
-include hY Yge in
-theorem LatOn.le_relVal_inf (Yle : Y ≤ G.o) (h : ∀ δ', 0 ≤ δ' → δ' ≤ δ → a * size δ' - η ≤ relVal Y (-δ' +ᵥ G.o)) :
-    a * relVal Z (-δ +ᵥ G.o) - η ≤ relVal (Y ⊓ Z) (-δ +ᵥ G.o) := by
-  have := hY.mul_relVal_inf_le hZ Yge Zge Zle (a := -a) (η := η) (-1) fun δ' h₁ h₂ => by
-    have : relVal Y (-δ' +ᵥ G.o) ≤ relVal (Y ⊓ ((δ' - δ) +ᵥ G.o)) (-δ +ᵥ G.o) := by
-      rw [← Lat.relVal_vadd (δ' - δ), vadd_vadd, show δ' - δ + -δ' = -δ by abel]
-      exact relVal_mono (le_inf (by simpa using Y.neg_vadd_le (sub_nonneg.2 h₂)) (Lat.vadd_le_vadd le_rfl Yle)) le_rfl
-    linarith [h δ' h₁ h₂]
-  linarith
 
 theorem IsSupportedOnFactors.relVal_red_inf_red_inf_le {S T : G.Sub} (hS : G.IsSupportedOnFactors s S) (hT : G.IsSupportedOnFactors s T)
     (h : ∀ δ', 0 ≤ δ' → δ' ≤ δ → size δ' * val S - lengthMod δ' S T ≤ a * size δ' + η) :

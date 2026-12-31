@@ -301,18 +301,13 @@ theorem galoisRepExistsConjUnramified_of (g : WeightedShifting.GaloisOfCuspForm)
 theorem galoisRepExistsAlmostEverywhere_of (g : WeightedShifting.GaloisOfCuspForm) : GaloisRepExistsAlmostEverywhere := (ccAe basic).2.1 (galoisRepExistsConjUnramified_of g)
 theorem galoisRepOfForms_false (l3 : GaloisRepExistsAlmostEverywhere) : W0.GaloisRepOfForms False := w0Skel.galoisRepOfForms_false_of_exists l3
 theorem l4pure {k : Kind} (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PAe k) : FontaineMazurPureWeights k := w0Skel.l4pure l3 pa
-theorem automorphy_pure_deRham (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PAe .pst) : FontaineMazurPureWeights .dR := l4pure l3 (potentialAutomorphy_deRham_of_pst pa)
 theorem l4sym (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PAs) : FontaineMazurSymmetricMonodromy := w0Skel.l4sym l3 pa
 theorem fontaine_mazur_irrInf_pol_of_potential_automorphy {k : Kind} (pa : W0.PotentialAutomorphyPolarised k) : W0.FontaineMazur₂ k Nice fun _ _ _ _ _ F ρ => IrrInf F ρ ∧ Pol F ρ := w0Skel.inf k pa
-theorem fontaine_mazur_class_of_potential_automorphy {k : Kind} {𝒞 : Cls} (l3 : GaloisRepExistsAlmostEverywhere) (u : 𝒞.Up) (pa : W0.PotentialAutomorphyAvoiding k 𝒞) :
-    W0.FontaineMazur₂ k Nice fun p n _ ι μ F ρ => IrrInf F ρ ∧ 𝒞 p n ι μ F ρ := w0Skel.cls k 𝒞 (galoisRepOfForms_false l3) u pa
 theorem fontaineMazur_of_potentialAutomorphy {k : Kind} (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll k) : W0.FontaineMazur₂ k Nice fun _ _ _ _ _ F ρ => Irr F ρ := w0Skel.fontaineMazur_irreducible_of_potentialAutomorphy (hPart k) l3 pa
 theorem l4 {k : Kind} (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll k) : FontaineMazurIrreducible k := w0Skel.l4 (hPart k) l3 pa
 theorem automorphy_deRham (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll .pst) : FontaineMazurIrreducible .dR := l4 l3 (potentialAutomorphy_deRham_of_pst pa)
 theorem purity {k : Kind} (h : FontaineMazurIrreducible k) : PureHodgeTateWeights k := World.redPure W0 basic hodge w0Laws w0Calc w0Red w0Skel
   (World.quadBC W0 basic hodge w0Laws w0Calc) k h
-theorem l3cris (l3 : GaloisRepExistsAlmostEverywhere) (g : W0.GeoC .pcr True) : GaloisRepresentationCrystalline := World.redCris W0 basic hodge w0Laws w0Calc w0Red w0Skel
-  (World.quadBC W0 basic hodge w0Laws w0Calc) l3 g
 theorem automorphyPotCrystalline_of (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll .pcr) : AutomorphyPotCrystalline := World.redCr W0 basic hodge w0Laws w0Calc w0Red w0Skel
   (World.quadBC W0 basic hodge w0Laws w0Calc) (charBecomesSpherical basic) hPartC l3 pa
 theorem bijCr (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyAll .pcr) (g : W0.GeoC .pcr True) : PotCrystallineBijection :=

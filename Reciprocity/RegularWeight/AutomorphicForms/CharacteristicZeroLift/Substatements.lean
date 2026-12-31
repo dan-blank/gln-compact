@@ -424,8 +424,6 @@ def MaximalLevelStatement : Prop := ForAllAdmissibleData fun N₁ E _ _ p _ S₀
         ((Pi j).loc (pl x)).π.asAlgebraHom (complexGroupAlgebraImage ι (z x)) y = c j x • y) →
       (∀ j, MvPolynomial.eval₂ ((toC ι).comp (algebraMap Λ (Ol p))) (c j) Q = 0) →
       ∀ y ∈ InteriorCohomology (unitaryIsotropicSubspaces E (MonoidHom.id _)).spanDownwardFamily 𝓜 (middleDegree E), (g ^ N₁ * MvPolynomial.aeval s Q) • y = 0
-def GaloisDeterminantOfInputs : Prop := TorsionCoefficientVanishingStatement → LatticeCoefficientVanishingStatement → UnitaryCohomologyFiniteSpanning → FSEx → ShK → IntegralDuality.BaseCh → IntegralDuality.ShP → IntegralDuality.UnitarySPartExists → IntegralDuality.UnitaryGeometricData → IntegralDuality.GeometricDatumSLevel → IntegralDuality.RelativeLongExactSequence → IntegralDuality.CoefficientLongExactSequence →
-  IntegralDuality.MapLaw → IntegralDuality.InteriorMapNaturality → IntegralDuality.Semi → IntegralDuality.Elem → IntegralDuality.Cmp → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → CohIso → MaximalLevelStatement
 def ShapiroImplication : Prop := IntegralDuality.Elem → IntegralDuality.MapLaw → IntegralDuality.ContiguousMapsAgree → IntegralDuality.Semi → IntegralDuality.Cmp → ShK
 end AutomorphicCohomology
 end
@@ -462,20 +460,6 @@ def LiftAnnihilatorForm : Prop := ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S
     ∀ Q : T, (∀ j, ∃ n : ℕ, (p : T) ^ n * Q ∈ Ideal.span {t : T | ∃ w z, w ∉ S₀ ∧ LocOp a w z t ∧ ∀ e y, IsLocalUnitaryEmbedding w e →
         IsoAt (L (i j)) e ((Pi j).loc w) y → ((Pi j).loc w).π.asAlgebraHom (zC ι z) y = 0}) →
       ∀ y : coefficientCohomology a ρ (ιU S₀ J) (middleDegree E), (g * Q) • y ∈ powerTorsionSubmodule (algebraMap (Ol p) T p) (coefficientCohomology a ρ (ιU S₀ J) (middleDegree E))
-def LiftJointEigenvalues : Prop := ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S J ℓ => ∀ (ι : Ql p ≃+* ℂ) (T N : Type) [CommRing T] [Algebra (Ol p) T] [AddCommGroup N]
-  [Module (Ol p) N] (a : (unitaryLevelAwayFrom (Ol p) S₀ J).Act T) (ρ : Representation (Ol p) (unitaryCongruenceSubgroup₂ S₀ J) N) (g : T) (I : Type) [Fintype I]
-  (l : I → UnitaryWeight E) L u, IsGen a ℓ g → IsSupportedAwayFrom a S₀ → IsPadicallyContinuous p ρ → Module.Free (Ol p) N → Module.Finite (Ol p) N → SupercuspidalTypeDecomposition ι S ρ I l L u →
-  ∃ (m : ℕ) (i : Fin m → I) (Pi : Fin m → Cusp E (Fin (2 * Rank.r))),
-    (∀ j, UnitaryTraceFormula.Coh (l (i j)).a (Pi j) ∧ UnitaryTraceFormula.SphIn (Pi j) ∧ (∀ w ∉ S, ((Pi j).loc w).Sph) ∧
-      ∀ w e, cP w ≠ w → IsLocalUnitaryEmbedding w e → ∃ y, y ≠ 0 ∧ IsoAt (L (i j)) e ((Pi j).loc w) y) ∧
-    ∀ (P : Type) (X : P → Type) (pl : P → Pl E) (s : (Σ b, X b) → T) (z : ∀ b, X b → MonoidAlgebra (Ol p) (GLv (Fin (2 * Rank.r)) (pl b)))
-      (D : P → ℕ) (F : Finset P) (Q : MvPolynomial (Σ b, X b) (Ol p)), (∀ b x, pl b ∉ S₀ ∧ LocOp a (pl b) (z b x) (s ⟨b, x⟩)) →
-      (∀ b ∉ F, D b ≤ 1) → (∀ j b e (n : ℕ) (y : Fin n → ((Pi j).loc (pl b)).Y), IsLocalUnitaryEmbedding (pl b) e →
-        (∀ k, IsoAt (L (i j)) e ((Pi j).loc (pl b)) (y k)) → LinearIndependent ℂ y → n ≤ D b) →
-      (∀ j (c : (Σ b, X b) → ℂ), (∀ b, ∃ e y, IsLocalUnitaryEmbedding (pl b) e ∧ y ≠ 0 ∧ IsoAt (L (i j)) e ((Pi j).loc (pl b)) y ∧
-        ∀ x, ((Pi j).loc (pl b)).π.asAlgebraHom (zC ι (z b x)) y = c ⟨b, x⟩ • y) → MvPolynomial.eval₂ (toC ι) c Q = 0) →
-      ∀ y : coefficientCohomology a ρ (ιU S₀ J) (middleDegree E), (g * MvPolynomial.aeval s Q ^ (1 + ∑ b ∈ F, (D b - 1))) • y ∈
-        powerTorsionSubmodule (algebraMap (Ol p) T p) (coefficientCohomology a ρ (ιU S₀ J) (middleDegree E))
 def MaximalLevelAnnihilatorForm : Prop := ForAllAdmissibleData fun N₁ E _ _ p _ S₀ S J ℓ => (S₀ : Set (Pl E)) = UnitaryTraceFormula.ovP E p → ∀ (ι : Ql p ≃+* ℂ) (v w₀ : Pl E) (l : UnitaryWeight E) (d k : ℕ)
   (W : GLv (Fin (2 * Rank.r)) v →* Matrix (Fin d) (Fin d) (Ql p)) (Λ M' T : Type) [CommRing Λ] [Algebra Λ (Ol p)] [AddCommGroup M']
   [Module Λ M'] [CommRing T] [Algebra Λ T] (W₀ : unitaryProductLevel₂ J →* Matrix (Fin d) (Fin d) Λ) (κ' : Representation Λ (unitaryProductLevel₂ J) M')
@@ -506,7 +490,6 @@ def MaximalLevelAnnihilatorForm : Prop := ForAllAdmissibleData fun N₁ E _ _ p 
           ∀ y, IsoAt (Level.triv ℂ (unitaryProductLevel₂ J)) e ((Pi j).loc w) y → ((Pi j).loc w).π.asAlgebraHom (complexGroupAlgebraImage ι z') y = 0}) →
       ∀ y ∈ InteriorCohomology (unitaryIsotropicSubspaces E (MonoidHom.id _)).spanDownwardFamily 𝓜 (middleDegree E), (g ^ N₁ * MvPolynomial.aeval s Q) • y = 0
 def LiftAOf : Prop := LatticeCoefficientVanishingStatement → UnitaryCohomologyFiniteSpanning → IntegralDuality.BaseCh → IntegralDuality.ShP → IntegralDuality.UnitarySPartExists → IntegralDuality.UnitaryGeometricData → IntegralDuality.GeometricDatumSLevel → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → CohIso → LiftAnnihilatorForm
-def LiftNOf : Prop := JointEigenvalueNilpotence → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → LiftAnnihilatorForm → LiftJointEigenvalues
 def AnnihilatorFormOfInputs : Prop := TorsionCoefficientVanishingStatement → LatticeCoefficientVanishingStatement → UnitaryCohomologyFiniteSpanning → FSEx → ShK → IntegralDuality.BaseCh → IntegralDuality.ShP → IntegralDuality.UnitarySPartExists → IntegralDuality.UnitaryGeometricData → IntegralDuality.GeometricDatumSLevel → IntegralDuality.RelativeLongExactSequence → IntegralDuality.CoefficientLongExactSequence →
   IntegralDuality.MapLaw → IntegralDuality.InteriorMapNaturality → IntegralDuality.Semi → IntegralDuality.Elem → IntegralDuality.Cmp → IwahoriModel.VH.LocalUnitaryEmbeddingUnique → CohIso → MaximalLevelAnnihilatorForm
 end AutomorphicCohomology

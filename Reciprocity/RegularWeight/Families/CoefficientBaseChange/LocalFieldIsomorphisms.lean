@@ -39,10 +39,6 @@ theorem mem_ψg {v : W.LA.V} {v' : W'.LA.V} (h : W'.pa v' = W.pa v) (y : W.LA.K 
     ψg h y ∈ W'.LA.Ov v' ↔ y ∈ W.LA.Ov v := by
   rw [W'.loc.int, W.loc.int, κ_ψg, valued_transport]
 
-theorem ψg_heq {v : W.LA.V} {v₁ v₂ : W'.LA.V} (h₁ : W'.pa v₁ = W.pa v) (h₂ : W'.pa v₂ = W.pa v) (hv : v₁ = v₂)
-    (y : W.LA.K v) : HEq (ψg h₁ y) (ψg h₂ y) := by
-  subst hv; rfl
-
 variable (c : ReciprocityAssembly.A.PatchedFunctorComparisonData W W') {f : PS E hA →+* PS E' 0} (hc : ReciprocityAssembly.A.IsCoefficientChangeComparison c f)
 
 def ψ (v : W.LA.V) : W.LA.K v ≃+* W'.LA.K (c.eV v) := ψg (hc.pa v)

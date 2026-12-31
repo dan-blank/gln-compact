@@ -19,20 +19,6 @@ namespace Classicality
 namespace MonomialModuleNilpotent
 open T UnitTorsionStatements BlockScalarStatements
 
-section
-variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
-  {F : UnitaryHeckeFrame l E L q U} {Z : TwistedFamilyData F} [IsLocalRing (PS E 2)] {o : F.Lc.V → Bool}
-theorem weightSpaceMap_eq (Φ : PowerSeriesCellFamily Z o) (h1 : IsExt Z.Pkt.𝒟 Φ.𝒳t Φ.et) (h2 : IsExt Z.Pk₂.𝒟 Φ.𝒳₂ Φ.e₂) :
-    weightSpaceMap Φ = Φ.𝒳₂.al (IxU Rank.r) := by
-  refine RingHom.ext fun x => funext fun n => ?_
-  show MvPolynomial.map _ (MvPolynomial.C (Φ.𝒳t.s n x)) = MvPolynomial.C (Φ.𝒳₂.s n x)
-  refine (MvPolynomial.map_C _ _).trans (congrArg MvPolynomial.C ?_)
-  rw [h1.s₁, h2.s₁]
-  show Algebra.TensorProduct.map (Z.ρW n) (AlgHom.id (OE E) (PS E 2)) ((1 : F.𝒬t.WeylInvariantLevelRing F.I n) ⊗ₜ[OE E] x) =
-    (1 : F.𝒬₂.WeylInvariantLevelRing F.I n) ⊗ₜ[OE E] x
-  rw [Algebra.TensorProduct.map_tmul, map_one, AlgHom.id_apply]
-end
-
 theorem nilpotent_maximalIdeal_of_isMono {B₀ B Δ Mo : Type} [CommRing B₀] [CommRing B] [IsLocalRing B] [Monoid Δ] {ϖ : B₀} {deg : Mo → ℕ}
     {C : ℕ} {𝔞 : MonoidActionMatrices B₀ Δ Mo ϖ deg C} {f : B₀ →+* B} {M : ProfiniteCoefficientModule B Δ} (h : IsMono 𝔞 f Set.univ M) :
     IsTopologicallyNilpotentOn (maximalIdeal B) M := by
@@ -52,66 +38,6 @@ def ultrafilterNullIdeal₄ (U : Ultrafilter ℕ) (R : ℕ → Type) [∀ n, Com
     filter_upwards [hx] with n h
     simp only [smul_eq_mul, Pi.mul_apply, h, mul_zero]
 
-theorem mem_ultrafilterNullIdeal₂ {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)] (x : ∀ n, R n) :
-    x ∈ ultrafilterNullIdeal₄ U R ↔ ∀ᶠ n in (U : Filter ℕ), x n = 0 := Iff.rfl
-
-theorem psi_eq_eval_scaleRoots {A Γ : Type} [CommRing A] [Group Γ] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)] {p : ℕ}
-    [Fact p.Prime] [Algebra ℤ_[p] A] (𝒳 : PrimeToPFunctor A Γ U R) (σ : Type) (c : ∀ n, R n) (Ψ : Polynomial ℤ_[p]) (e : A) :
-    homogenizedCentralPolynomial 𝒳 σ c Ψ e = ((Ψ.map (algebraMap ℤ_[p] A)).scaleRoots e).eval₂ (𝒳.al σ) (cR σ c) := by
-  funext n
-  show MvPolynomial.C _ = (Pi.evalRingHom (fun n => MvPolynomial σ (R n)) n) (Polynomial.eval₂ (𝒳.al σ) (cR σ c) _)
-  rw [Polynomial.hom_eval₂, Polynomial.hom_eval₂]
-  rfl
-
-theorem fac_map {p : ℕ} [Fact p.Prime] {O B : Type} [CommRing O] [CommRing B] [Nontrivial B] [Algebra ℤ_[p] O]
-    [Algebra ℤ_[p] B] (f : PowerSeries O →ₐ[ℤ_[p]] B) (Ψ : Polynomial ℤ_[p]) (hΨ : Ψ.Monic) (ζ : O) (κ : PowerSeries O) :
-    f (fac Ψ ζ κ) = ((Ψ.map (algebraMap ℤ_[p] B)).scaleRoots (f κ)).eval (f (PowerSeries.C ζ)) := by
-  have h1 : (f : PowerSeries O →+* B).comp (algebraMap ℤ_[p] (PowerSeries O)) = algebraMap ℤ_[p] B :=
-    f.comp_algebraMap
-  have hl : (f : PowerSeries O →+* B) (Ψ.map (algebraMap ℤ_[p] (PowerSeries O))).leadingCoeff ≠ 0 := by
-    rw [(hΨ.map _).leadingCoeff, map_one]; exact one_ne_zero
-  show (f : PowerSeries O →+* B) (Polynomial.eval _ _) = _
-  rw [Polynomial.eval, Polynomial.hom_eval₂, RingHom.comp_id, ← Polynomial.eval_map, Polynomial.map_scaleRoots _ _ _ hl,
-    Polynomial.map_map, h1]
-  rfl
-
-theorem key {A S ι κ : Type} [CommRing A] [CommRing S] (φ : A →+* S) (K : Ideal S) {x y : S} (hxy : x - y ∈ K)
-    (s : Finset ι) (t : Finset κ) (P : ι → κ → Polynomial A) (a : S) :
-    a * ∏ i ∈ s, ∏ e ∈ t, (P i e).eval₂ φ x - a * ∏ i ∈ s, ∏ e ∈ t, (P i e).eval₂ φ y ∈ K := by
-  rw [← Ideal.Quotient.eq]
-  have h := Ideal.Quotient.eq.2 hxy
-  simp only [map_mul, map_prod, Polynomial.hom_eval₂, h]
-
-theorem z_tor {O Emb V : Type} [CommRing O] [Fintype Emb] {N : ℕ} (pl : Emb → V) (v₀ : V) (u : Emb × Bool → Oˣ)
-    (hinv : ∀ e, u (e, true) = (u (e, false))⁻¹) (η : Emb → Fin N → ℤ) (M : ℤ) (s : Fin N → ℤ)
-    (hoff : ∀ τ, pl τ ≠ v₀ → η τ = 0) (hon : ∀ τ, pl τ = v₀ → η τ = fun i => M * s i) (I : V → Finset (Fin N))
-    (hD : M * (∑ x ∈ I v₀, s x - ∑ x ∈ (I v₀)ᶜ, s x) ≠ 0)
-    (htor : ∀ k > 0, (∏ e ∈ Finset.univ.filter (pl · = v₀), u (e, false)) ^ k ≠ 1) :
-    ∀ n : ℕ, 0 < n → (∏ τ, u (τ, false) ^ (∑ x ∈ I (pl τ), η τ x) * u (τ, true) ^ (∑ x ∈ (I (pl τ))ᶜ, η τ x)) ^ n ≠ 1 := by
-  intro n hn hz
-  set D := M * (∑ x ∈ I v₀, s x - ∑ x ∈ (I v₀)ᶜ, s x) with hDdef
-  have hfac : ∀ τ, u (τ, false) ^ (∑ x ∈ I (pl τ), η τ x) * u (τ, true) ^ (∑ x ∈ (I (pl τ))ᶜ, η τ x) =
-      if pl τ = v₀ then u (τ, false) ^ D else 1 := by
-    intro τ
-    split_ifs with h
-    · rw [hon τ h, hinv, h, inv_zpow', ← zpow_add, hDdef]
-      congr 1
-      simp only [← Finset.mul_sum]
-      ring
-    · rw [hoff τ h]; simp
-  rw [Finset.prod_congr rfl (fun τ _ => hfac τ), ← Finset.prod_filter, Finset.prod_zpow, ← zpow_natCast, ← zpow_mul] at hz
-  have hk : D * n ≠ 0 := mul_ne_zero hD (by exact_mod_cast hn.ne')
-  rcases Int.natAbs_eq (D * n) with h | h
-  · rw [h, zpow_natCast] at hz; exact htor _ (Int.natAbs_pos.2 hk) hz
-  · rw [h, zpow_neg, zpow_natCast, inv_eq_one] at hz; exact htor _ (Int.natAbs_pos.2 hk) hz
-theorem fin_step (hTw : TwLaw) {R : ℕ → Type} [∀ n, CommRing (R n)] (U : Ultrafilter ℕ) (T₀ : ComplexTower₂ R) (j : ℕ)
-    (J : Ideal (∀ n, R n)) (b t : ∀ n, R n) (h : b - t ∈ J ⊔ ultrafilterNullIdeal₄ U R) :
-    ∃ y ∈ J, ∀ w : T₀.L U j, (b - t - y) • w = 0 := by
-  obtain ⟨y, hy, δ, hδ, hs⟩ := Submodule.mem_sup.1 h
-  refine ⟨y, hy, fun w => ?_⟩
-  have h1 : b - t - y = δ := by rw [← hs]; ring
-  rw [h1]
-  exact (hTw R U).2.2.2.1 T₀ j δ (fun i => hδ.mono fun n hn x => by rw [hn, zero_smul]) w
 end MonomialModuleNilpotent
 end Classicality
 end
@@ -463,9 +389,6 @@ def ultrafilterNullIdeal₅ (U : Ultrafilter ℕ) (R : ℕ → Type) [∀ n, Com
   smul_mem' c x hx := by
     filter_upwards [hx] with n h
     simp only [smul_eq_mul, Pi.mul_apply, h, mul_zero]
-
-theorem mem_ultrafilterNullIdeal₃ {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)] (x : ∀ n, R n) :
-    x ∈ ultrafilterNullIdeal₅ U R ↔ ∀ᶠ n in (U : Filter ℕ), x n = 0 := Iff.rfl
 
 theorem psi_eq_eval_scaleRoots₂ {A Γ : Type} [CommRing A] [Group Γ] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)] {p : ℕ}
     [Fact p.Prime] [Algebra ℤ_[p] A] (𝒳 : PrimeToPFunctor A Γ U R) (σ : Type) (c : ∀ n, R n) (Ψ : Polynomial ℤ_[p]) (e : A) :

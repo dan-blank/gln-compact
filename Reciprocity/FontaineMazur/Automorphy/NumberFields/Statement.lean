@@ -36,8 +36,4 @@ structure TransfersOverEveryField : Prop where
   baseChange : ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K], RamanujanSelberg.BaseChangeExists F K
   tensor : ∀ (F : Type) [Field F] [NumberField F], SolubleTowers.TensorProductWithTemperedFactor F
 
-def EveryPlaceFromTransfers : Prop :=
-  AutomorphicRepresentationsGL.IsRecs AutomorphicRepresentationsGL.rec' ∧
-  (TransfersOverEveryField → ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F], EllipticCurvesAreModular F → GeometricRepresentationsHaveTheirFormsOver F)
-
 end FontaineMazurTheory

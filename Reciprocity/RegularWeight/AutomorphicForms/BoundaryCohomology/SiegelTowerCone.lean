@@ -62,11 +62,6 @@ noncomputable section
 namespace Classicality
 namespace CentralCharacterTrivial
 open T UnitTorsionStatements SatakeSubmultiset CentralCharacterCone
-theorem kill_of {T M M' : Type} [CommRing T] [AddCommGroup M] [Module T M] [AddCommGroup M'] [Module T M'] (b u : T) (N : ℕ)
-    (h : Isog b M M') (hk : ∀ y : M', u ^ N • y = 0) : ∃ e : ℕ, ∀ x : M, (b ^ e * u ^ N) • x = 0 := by
-  obtain ⟨e, φ, ψ, h1, -⟩ := h
-  refine ⟨e, fun x => ?_⟩
-  rw [mul_comm, mul_smul, ← h1, ← map_smul, hk, map_zero]
 set_option maxHeartbeats 1000000 in
 theorem cenOne_of (h1 : RelOne) (h2 : CenKill) : CenOne := by
   intro Rk l _ E L _ _ q U _ _ F Z hF hZ hB 𝒢 h𝒢 o Φ hΦ j z' hz γ c hcz hsc
@@ -295,7 +290,6 @@ namespace CentralCharacterTrivialProof
 theorem cenOneOf_of_split (h1 : CentralCharacterCone.RelOneOf) (h2 : CentralCharacterCone.CenKillOf) : SatakeSubmultiset.CenOneOf :=
   CentralCharacterTrivial.cenOneOf_of h1 h2
 theorem cenKillOf_holds : CentralCharacterCone.CenKillOf := fun hK hM => CentralConeAnnihilation.cenKill_of hK hM
-theorem cenOneOf_holds : SatakeSubmultiset.CenOneOf := cenOneOf_of_split ConeRelationAtOne.relOneOf_holds cenKillOf_holds
 end CentralCharacterTrivialProof
 end Classicality
 end

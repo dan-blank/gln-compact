@@ -272,11 +272,7 @@ open scoped Classical Matrix
 
 noncomputable section
 namespace ChangeOfWeight
-def LocalConditionImpliesDeRham {l : ℕ} [Fact l.Prime] {m : ℕ} (C : LocalRepCondition l m) : Prop := ∀ (k : Fld) (P : Ideal Zb) (σ : Rep m (Ol l))
-  (j : Qb →+* Ql l), FiniteDimensional ℚ k → PadicHodge.Ind j P → C k P σ → PadicHodge.DeR (PadicHodge.localGaloisComap j k P) (PadicHodge.localPullbackRep j σ)
-
 namespace T
-def BoxConditionDeRham : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (lo hi : ℤ), LocalConditionImpliesDeRham (crystallineBoxCondition l m lo hi)
 variable (p : ℕ) [Fact p.Prime]
 def BaseOf : Prop := ∀ (n₀ mC c k : ℕ) (R Em Tp : Type) [CommRing R] (Pd : PlacesOverPData p (n₀ * mC) R Em Tp) (E : Cf p)
   [FiniteDimensional ℚ_[p] E] (Hv : Pd.V → Subgroup (PadicHodge.Γ p)) (Cv : Pd.V → Fin n₀ → PadicHodge.LRep p mC)

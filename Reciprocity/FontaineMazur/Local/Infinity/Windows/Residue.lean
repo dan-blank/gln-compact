@@ -25,13 +25,6 @@ theorem shifts_value (n p : ℕ) : Shifts (p / 2 ^ n + 2) p (value n) := by
     have := Nat.mod_add_div (x.val + y) (2 ^ n)
     omega
 
-theorem shifts_spaced (n N R p : ℕ) : Shifts (p / 2 ^ n + 2) p (spaced n N R) := by
-  obtain ⟨σ, s, card, mem⟩ := shifts_value n p
-  refine ⟨fun y => (σ y).prodCongr (.refl _), s, card, fun y lt x => ?_⟩
-  convert mem y lt x.1 using 1
-  simp only [spaced, Equiv.prodCongr_apply, Prod.map_fst, Prod.map_snd, Equiv.refl_apply]
-  ring
-
 theorem shifts_digits {N : ℕ} (lt : p < 2 ^ (n + N)) : Shifts 2 p (spaced n N (2 ^ n)) := by
   obtain ⟨e, eq⟩ := exists_digits (n := n) (N := N) rfl
   obtain ⟨σ, s, card, mem⟩ := shifts_value (n + N) p
@@ -142,21 +135,5 @@ theorem Wide.noise_neg_le_pair_legs (h : Wide X l f) (prime : p.Prime) (shifts :
     Real.le_sqrt_of_sq_le ((h'.dist_sq_le W h _ _).trans (by simp [abs_of_nonneg e0]))
   linarith [le_of_abs_le (((G.pairingAt d).abs_pair_sub_le_right (G.points.noise Z) ..).trans (mul_le_mul_of_nonneg_left h2 n0)),
     mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (sub_le_self l e0)) (Real.sqrt_nonneg e)]
-
-theorem noise_small_pair_infoSubWhole_legs {I : Type} {S : Scale I} {A α : I → Type} [∀ i, Finite (A i)] [∀ i, Nonempty (A i)] {a l : I → ℝ}
-    {c p : I → ℕ} {d : I → Λ} {f : ∀ i, A i → ℤ} (h : ∀ i, Wide X (l i) (f i)) (bounded : S.Bounded l) (prime : ∀ i, (p i).Prime)
-    (shifts : ∀ i, Shifts (c i) (p i) (f i)) (hc : S.Small fun i => log (c i)) (pos : ∀ i, 0 < d i)
-    (depth : ∃ e, S.Small e ∧ ∀ i, d i ≤ exp (a i + e i) • P (p i)) (period : S.Small fun i => l i - log (p i))
-    {Z : ∀ i, A i → α i} (hZ : ∀ i, IsUniform (Z i)) (norm : S.Bounded fun i => ‖G.points.noise (Z i)‖ ^ 2)
-    {s : ∀ i, Finset (ZMod (p i))} (hs : S.Small fun i => log (s i).card)
-    (few : ∀ i x x', Z i x = Z i x' → (f i x - f i x' : ZMod (p i)) ∈ s i) :
-    S.Small fun i => -(G.pairingAt (d i)).pair (G.points.noise (Z i)) (legs W (a i) (l i) (f i)) := by
-  obtain ⟨e₀, small, depth⟩ := depth
-  obtain ⟨e, he, -, le⟩ := ((small.max period).max (hc.max hs)).exists_nonneg
-  refine (((he.short_sqrt.mul norm).const_mul 5).add ((he.short_sqrt.mul_sqrt bounded).const_mul 3)).mono fun i => ?_
-  simp only [max_le_iff] at le
-  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := le i
-  linarith [(h i).noise_neg_le_pair_legs W (a := a i) (prime i) (shifts i) (pos i)
-    ((depth i).trans (smul_le_smul_of_nonneg_right (by gcongr) (P.nonneg _))) (sub_le_iff_le_add'.1 h2) h3 (hZ i) h4 (few i)]
 
 end FontaineMazurTheory.Local.Infinity.Legs

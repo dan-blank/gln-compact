@@ -86,28 +86,6 @@ def LimitRefinedPointTransfer : Prop := ∀ (E : PadicCoeffField p) [FiniteDimen
     (∀ i δ σ, 1 ≤ i → i ≤ m → PeriodModule.Cmp δ σ → (kB v i σ : ℤ) ≤ g + PeriodModule.partialWeightSum (Pd.hw w v δ) i - ew v i δ) ∧
     ∀ δ, IsA v δ → ∀ l, lo v δ ≤ Pd.hw w v δ l ∧ Pd.hw w v δ l ≤ hi v δ) →
   ∀ v, PeriodModule.IsPeriodDeRhamPoint Rt Pd.k (Pd.P v) (Pd.j v) (fun h => (Pd.ρ v h).map ιR) (η v) g (kB v) (IsA v) (lo v) (hi v) x
-def IdentLoc : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (m : ℕ) (R Em Tp : Type) [CommRing R]
-  (Pd : PlacesOverPData p m R Em Tp) (Φ : (Em → Fin m → ℤ) → Prop) (lam : Em → Fin m → ℤ) (y : R →+* Qp p) (u : Tp → Qp p)
-  (χ : Pd.V → Fin m → Γ p → (PadicHodge.OE E)ˣ) (α : Pd.V → Fin m → Qp p) (wt : Pd.V → Γ p → Fin m → ℤ),
-  Pd.Ok E → Pd.IsLimitOfRefinedPoints Φ lam y u → (∀ v, ∀ i ≤ m, u (Pd.tU v i) ≠ 0) →
-  (∀ v l, Classicality.IsCrystallineCharacter (Pd.H v) (Pd.f v) (χ v l) (α v l) fun δ => wt v δ l) →
-  (∀ v, ∃ β : GL (Fin m) (Qp p), ∀ γ ∈ Pd.H v, (Pd.ρ v (res (Pd.j v) γ)).map y * β.val =
-    β.val * Matrix.diagonal fun l => (((χ v l γ : (PadicHodge.OE E)ˣ) : PadicHodge.OE E) : Qp p)) →
-  ∀ v i, 1 ≤ i → i ≤ m → ∃ I : Finset (Fin m), I.card = i ∧ Pd.aU lam u v i = ∏ l ∈ I, α v l
-def SwapsConnectOrderings : Prop := ∀ (m : ℕ) (R Em Tp : Type) [CommRing R] (Pd : PlacesOverPData p m R Em Tp) (lam : Em → Fin m → ℤ)
-  (α : Pd.V → Fin m → Qp p) (o o' : Pd.V → Equiv.Perm (Fin m)) (u u' : Tp → Qp p),
-  (∀ v, ∀ δ ∈ Pd.T v, Pd.π v δ ≠ 0) → (∀ v v' (i i' : Fin (m + 1)), 0 < i.val → Pd.tU v i = Pd.tU v' i' → v = v' ∧ i = i') →
-  (∀ v (i : Fin (m + 1)) v' i', 0 < i.val → Pd.ex (Pd.tU v i) v' i' = if v' = v ∧ i' = i then 1 else 0) →
-  (∀ v v' i', Pd.ex (Pd.tU v 0) v' i' = 0) →
-  Pd.Ind α → Pd.Ord lam α o u → Pd.Ord lam α o' u' → Relation.ReflTransGen (Pd.IsAdjacentSwap lam) u u'
-def IdentC : Prop := ∀ (m : ℕ) (R Em Tp : Type) [CommRing R] (Pd : PlacesOverPData p m R Em Tp) (lam : Em → Fin m → ℤ)
-  (α : Pd.V → Fin m → Qp p) (𝒮 : Set (Tp → Qp p)),
-  (∀ v, ∀ δ ∈ Pd.T v, Pd.π v δ ≠ 0) → (∀ v v' (i i' : Fin (m + 1)), 0 < i.val → Pd.tU v i = Pd.tU v' i' → v = v' ∧ i = i') →
-  (∀ v (i : Fin (m + 1)) v' i', 0 < i.val → Pd.ex (Pd.tU v i) v' i' = if v' = v ∧ i' = i then 1 else 0) →
-  (∀ v v' i', Pd.ex (Pd.tU v 0) v' i' = 0) → Pd.Ind α →
-  (∀ u ∈ 𝒮, ∀ u', Pd.IsAdjacentSwap lam u u' → u' ∈ 𝒮) →
-  (∀ u ∈ 𝒮, Pd.IsMultiplicativelyDetermined u ∧ ∀ v i, 1 ≤ i → i ≤ m → ∃ I : Finset (Fin m), I.card = i ∧ Pd.aU lam u v i = ∏ l ∈ I, α v l) →
-  ∀ u ∈ 𝒮, ∃ o, Pd.Ord lam α o u
 end T
 end ChangeOfWeight
 end

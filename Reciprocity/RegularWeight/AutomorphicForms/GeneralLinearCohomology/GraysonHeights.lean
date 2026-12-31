@@ -749,10 +749,6 @@ def act (hK' : ∀ k ∈ K', P.complementaryProjection k ∈ K) (hK : ∀ k ∈ 
   mul s t := by rw [← map_mul, ← map_sub]; exact map_ideal P hK' (a.mul s t)
   alg s := by have := map_ideal P hK' (a.alg s); rwa [map_sub, AlgHom.commutes] at this
 
-theorem act_op (hK' : ∀ k ∈ K', P.complementaryProjection k ∈ K) (hK : ∀ k ∈ K, P.complementaryProjection k ∈ K') (heK : ∀ k ∈ K, P.ep k ∈ K)
-    {T : Type} [CommRing T] [Algebra Λ T] (a : (Level.triv Λ K').Act T) (t : T) :
-    (act P hK' hK heK a).op t = P.piA Λ (a.op t) := rfl
-
 end ProjectionHeckeAction
 end AutomorphicCohomology
 end

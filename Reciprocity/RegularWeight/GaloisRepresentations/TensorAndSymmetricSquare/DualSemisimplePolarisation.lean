@@ -388,156 +388,12 @@ theorem rootNorm {ι : Ql p ≃+* ℂ} {A : W.I k} {w : ℤ} {ρ : Rep p n} (h :
   obtain ⟨z, hz, hxz⟩ := hx
   rw [hxz, norm_mul, h2 z hz, mul_one, norm_zpow, norm_sq]
 
-theorem rootNormSum (B : Basic) (hk : IsFiniteOverRat k) {ι : Ql p ≃+* ℂ} {A : W.I k} {w : ℤ} {ρ : Rep p n} (hρ : IsRep k ρ)
-    {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ) (h : FrobeniusSatakeMatch ι A w ρ) (ht : IsTemperedAlmostEverywhere₂ A) :
-    AEv fun P => ∀ f, IsFrob k P f → ∀ i, ∀ x : Ql p, (σ i f⁻¹).val.charpoly.eval x = 0 →
-      ‖ι x‖ = Real.sqrt (qN k P) ^ w := by
-  refine AlmostEverywhereUntwisting.ae_mono (rootNorm h ht) fun P _ h0 f hf i x hx => h0 f hf x ?_
-  have hprod := ((B.bn p n k ρ hk hρ).2.2.2.2 I d σ hsum).2.2.1 f⁻¹ (inv_mem hf.1)
-  have hdvd : (σ i f⁻¹).val.charpoly ∣ (ρ f⁻¹).val.charpoly := by
-    rw [hprod.2]; exact Finset.dvd_prod_of_mem _ (Finset.mem_univ i)
-  exact Polynomial.eval_eq_zero_of_dvd_of_eval_eq_zero hdvd hx
-
 theorem sqrt_gt (B : Basic) (hk : IsFiniteOverRat k) {P : Ideal Zb} (hP : P.IsMaximal) : 1 < Real.sqrt (qN k P) := by
   have hfr := (B.frob k hk).1 P hP
   have : 1 < qN k P := by rw [hfr.2.1]; exact Nat.one_lt_pow (Nat.pos_iff_ne_zero.1 hfr.2.2.1) hfr.1
   rw [Real.lt_sqrt (by norm_num)]; exact_mod_cast this
 
-theorem wtSummand (B : Basic) (Kc : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {A : W.I k} {w : ℤ} {ρ : Rep p n}
-    (hρ : IsRep k ρ) {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ)
-    (h : FrobeniusSatakeMatch ι A w ρ) (ht : IsTemperedAlmostEverywhere₂ A) (i : I) (hd : 0 < d i) {π' : W.C k} {w' : ℤ} (hm : FrobeniusSatakeMatch ι {π'} w' (σ i))
-    (ha : Alg ({π'} : W.I k) w') : w' = w := by
-  have hfd := AlmostEverywhereUntwisting.nice_fin hk
-  obtain ⟨P, hP, h1, h2⟩ := AlmostEverywhereDual.exists_maximal_of_almostEvery B hfd
-    (AlmostEverywhereUntwisting.ae_and (rootNormSum B hfd hρ hsum h ht) (rootNorm hm (AlmostEverywhereUntwisting.tempered_of_algebraic Kc hk ha)))
-  obtain ⟨f, hf⟩ := ((B.frob k hfd).1 P hP).2.2.2.1
-  obtain ⟨x, hx⟩ := IsAlgClosed.exists_root (σ i f⁻¹).val.charpoly (by
-    rw [Matrix.charpoly_degree_eq_dim]; simp; omega)
-  have e := (h1 f hf i x hx).symm.trans (h2 f hf x hx)
-  have hs := sqrt_gt B hfd hP
-  exact (zpow_right_injective₀ (by linarith) (ne_of_gt hs) e).symm
-
-theorem charpoly_one_eval (M : Matrix (Fin 1) (Fin 1) (Ql p)) : M.charpoly.eval (M 0 0) = 0 := by
-  rw [Matrix.charpoly, Matrix.det_unique, Matrix.charmatrix_apply_eq]
-  simp
-
-theorem wtDet (B : Basic) (Kc : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {A : W.I k} {w : ℤ} {ρ : Rep p n}
-    (hρ : IsRep k ρ) {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ)
-    (h : FrobeniusSatakeMatch ι A w ρ) (ht : IsTemperedAlmostEverywhere₂ A) (i : I) {χ : W.C k} {w' : ℤ}
-    (hm : FrobeniusSatakeMatch ι {χ} w' (chRep (DeterminantHodgeTateWeights.detCharacter (σ i)))) (ha : Alg ({χ} : W.I k) w') : w' = d i * w := by
-  have hfd := AlmostEverywhereUntwisting.nice_fin hk
-  obtain ⟨P, hP, h1, h2⟩ := AlmostEverywhereDual.exists_maximal_of_almostEvery B hfd
-    (AlmostEverywhereUntwisting.ae_and (rootNormSum B hfd hρ hsum h ht) (rootNorm hm (AlmostEverywhereUntwisting.tempered_of_algebraic Kc hk ha)))
-  obtain ⟨f, hf⟩ := ((B.frob k hfd).1 P hP).2.2.2.1
-  set M := (σ i f⁻¹).val
-  have e2 := h2 f hf _ (charpoly_one_eval _)
-  have hx0 : (chRep (DeterminantHodgeTateWeights.detCharacter (σ i)) f⁻¹).val 0 0 = M.det := CyclotomicCharIntegral.chRep_val _ _ _ _
-  rw [hx0] at e2
-  have hsp : M.charpoly.Splits := IsAlgClosed.splits _
-  rw [Matrix.det_eq_prod_roots_charpoly_of_splits hsp, map_multiset_prod] at e2
-  have hcard : M.charpoly.roots.card = d i := by
-    rw [(Polynomial.splits_iff_card_roots).1 hsp, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
-  have e3 : ‖(M.charpoly.roots.map ι).prod‖ = (Real.sqrt (qN k P) ^ w) ^ (d i) := by
-    rw [show ‖(M.charpoly.roots.map ι).prod‖ = normHom (M.charpoly.roots.map ι).prod from rfl, map_multiset_prod,
-      Multiset.map_map]
-    have hall : ∀ x ∈ M.charpoly.roots, (normHom ∘ ι) x = Real.sqrt (qN k P) ^ w :=
-      fun x hx => h1 f hf i x (Polynomial.isRoot_of_mem_roots hx)
-    rw [Multiset.map_congr rfl hall, Multiset.map_const', Multiset.prod_replicate, hcard]
-  rw [e3, ← zpow_natCast, ← zpow_mul] at e2
-  have hs := sqrt_gt B hfd hP
-  have := zpow_right_injective₀ (by linarith) (ne_of_gt hs) e2
-  rw [← this]; ring
-
 end DeterminantFrobeniusWeight
-end NonPolarizableAndCovers
-end
-end
-section
-open scoped Matrix Classical
-noncomputable section
-namespace NonPolarizableAndCovers
-namespace SummandWeightPurity
-open RegularReciprocity RegularReciprocity.St DworkFamily.St RegularReciprocity.World
-
-variable {W : World} {p n : ℕ} [Fact p.Prime] {k : Fld}
-
-theorem gal_fix {g : AbsGaloisRat} (h : g ∈ Gal k) (x : Qb) (hx : x ∈ k) : g x = x :=
-  (IntermediateField.mem_fixingSubgroup_iff k g).1 h x hx
-
-theorem wt_cc (B : Basic) (H : Hodge) (hk : Nice k) {m : ℕ} {ν : HTw p} {σ : Rep p m} (hg : Geo .pcr k ν σ)
-    {c c' : AbsGaloisRat} (hc : IsComplexConjugationElement c) (hc' : IsComplexConjugationElement c') (j : Qb →+* Ql p) :
-    ν (j.comp (c : Qb →+* Qb)) = ν (j.comp (c' : Qb →+* Qb)) := by
-  have hfd := AlmostEverywhereUntwisting.nice_fin hk
-  refine (H.uniq p m .pcr .pcr k ν ν σ hfd hg hg).2 _ _ fun x hx => ?_
-  have h1 := gal_fix ((B.cm.2.2.2.2 k hfd).1.1 hk c c' hc hc') x hx
-  have h2 : ∀ y, c (c y) = y := fun y => by
-    have := (B.cm.2.1 c hc).1
-    rw [← AlgEquiv.mul_apply, this]; rfl
-  show j (c x) = j (c' x)
-  congr 1
-  calc c x = c ((c * c') x) := by rw [h1]
-    _ = c' x := by rw [AlgEquiv.mul_apply, h2]
-
-theorem inf_single {π : W.C k} (J : Qb →+* ℂ) : isobaricInfinityType ({π} : W.I k) J = W.inf π J := by
-  simp [isobaricInfinityType]
-
-theorem sumPure (B : Basic) (L : W.Laws) (Kc : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {w : ℤ} {ρ : Rep p n}
-    (hρ : IsRep k ρ) {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ)
-    {ν : I → HTw p} (hgeo : ∀ i, Geo .pcr k (ν i) (σ i)) {A : W.I k} (hA : FrobeniusSatakeMatch ι A w ρ) (ht : IsTemperedAlmostEverywhere₂ A) (i : I)
-    (j : Qb →+* Ql p) {c : AbsGaloisRat} (hcj : ∀ x, ι (j (c x)) = star (ι (j x))) :
-    (ν i j).sum + (ν i (j.comp (c : Qb →+* Qb))).sum = d i * w := by
-  obtain ⟨χ, w', hm, hwt⟩ := L.char k hk p ι _ _ (DeterminantHodgeTateWeights.detGeo (hgeo i))
-  have halg : Alg ({χ} : W.I k) w' := by
-    intro J z hz
-    have := hwt (ι.symm.toRingHom.comp J)
-    have e : ι.toRingHom.comp (ι.symm.toRingHom.comp J) = J := by ext; simp
-    rw [e] at this
-    rw [this] at hz
-    simp only [Multiset.map_singleton, Multiset.mem_singleton] at hz
-    exact ⟨_, hz⟩
-  have hw' := DeterminantFrobeniusWeight.wtDet B Kc hk hρ hsum hA ht i hm halg
-  have hr := (L.ram k hk χ w' halg).2 (ι.toRingHom.comp j)
-  have hbar : conjugateEmbedding₂ (ι.toRingHom.comp j) = ι.toRingHom.comp (j.comp (c : Qb →+* Qb)) := by
-    ext x; simp [conjugateEmbedding₂, hcj]
-  rw [hbar, ← inf_single, ← inf_single, hwt, hwt] at hr
-  simp only [Multiset.map_singleton, Multiset.singleton_inj] at hr
-  have h2 : (((ν i j).sum + (ν i (j.comp (c : Qb →+* Qb))).sum : ℤ) : ℂ) = ((d i * w : ℤ) : ℂ) := by
-    rw [← hw', Int.cast_add]; linear_combination -hr
-  exact_mod_cast h2
-
-theorem pureAll (B : Basic) (H : Hodge) (L : W.Laws) (Kc : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {w : ℤ}
-    {ρ : Rep p n} (hρ : IsRep k ρ) {μ : HTw p}
-    (hμ : ∀ c, IsComplexConjugationElement c → ∀ j, μ (j.comp (c : Qb →+* Qb)) = (μ j).map (w - ·)) (hsep : ∀ j, IsSeparatedMultiset (μ j))
-    {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ)
-    {ν : I → HTw p} (hgeo : ∀ i, Geo .pcr k (ν i) (σ i)) (hν : ∀ j, ∑ i, ν i j = μ j)
-    {A : W.I k} (hA : FrobeniusSatakeMatch ι A w ρ) (ht : IsTemperedAlmostEverywhere₂ A) (i : I) {c : AbsGaloisRat} (hc : IsComplexConjugationElement c) (j : Qb →+* Ql p) :
-    ν i (j.comp (c : Qb →+* Qb)) = (ν i j).map (w - ·) := by
-  obtain ⟨c0, hc0, hc0j⟩ := B.cm.2.2.1 (ι.toRingHom.comp j)
-  rw [wt_cc B H hk (hgeo i) hc hc0 j]
-  have hS := sumPure B L Kc hk hρ hsum hgeo hA ht i j (c := c0) fun x => hc0j x
-  set M := (ν i (j.comp (c0 : Qb →+* Qb))).map (w - ·)
-  have hle1 : ν i (j.comp (c0 : Qb →+* Qb)) ≤ μ (j.comp (c0 : Qb →+* Qb)) := by
-    rw [← hν]; exact PolarisedWeightSummands.part_le (fun i => ν i _) i
-  have hM : M ≤ μ j := by
-    have := Multiset.map_le_map (f := (w - ·)) hle1
-    rwa [hμ c0 hc0 j, PolarisedWeightSummands.map_sub_invol] at this
-  have hle2 : ν i j ≤ μ j := by rw [← hν]; exact PolarisedWeightSummands.part_le (fun i => ν i j) i
-  have hcard : M.card = (ν i j).card := by simp [M, (hgeo i).card]
-  have hsumM : M.sum = (ν i j).sum := by
-    rw [PolarisedWeightSummands.sum_map_sub, (hgeo i).card]; linarith
-  have := (hsep j).2 M (ν i j) hM hle2 hcard hsumM
-  calc ν i (j.comp (c0 : Qb →+* Qb)) = M.map (w - ·) := (PolarisedWeightSummands.map_sub_invol _ _).symm
-    _ = (ν i j).map (w - ·) := by rw [this]
-
-theorem pure_of (B : Basic) {ι : Ql p ≃+* ℂ} {w : ℤ} {ν : HTw p}
-    (h : ∀ c, IsComplexConjugationElement c → ∀ j, ν (j.comp (c : Qb →+* Qb)) = (ν j).map (w - ·)) : IsPureWeight ι ν := by
-  refine ⟨w, fun j j' hjj' => ?_⟩
-  obtain ⟨c0, hc0, hc0j⟩ := B.cm.2.2.1 (ι.toRingHom.comp j)
-  have : j' = j.comp (c0 : Qb →+* Qb) := by
-    ext x; apply ι.injective; rw [hjj']; exact (hc0j x).symm
-  rw [this, h c0 hc0 j]
-
-end SummandWeightPurity
 end NonPolarizableAndCovers
 end
 end
@@ -549,16 +405,6 @@ namespace PolarisedSummands
 open RegularReciprocity RegularReciprocity.St DworkFamily.St RegularReciprocity.World
 
 variable {p n : ℕ} [Fact p.Prime] {k : Fld}
-
-theorem geometric_of_trace_eq (B : Basic) (H : Hodge) (hk : IsFiniteOverRat k) : ∀ {m m' : ℕ} (_ : m = m') {σ : Rep p m} {τ : Rep p m'}
-    {ν : HTw p}, IsRep k σ → Irr k σ → IsRep k τ → Geo .pcr k ν τ → (∀ g ∈ Gal k, trc σ g = trc τ g) →
-    Geo .pcr k ν σ := by
-  intro m m' h
-  subst h
-  intro σ τ ν hσ hirr hτ hg htr
-  have iso := (B.bn p m k σ hk hσ).2.1 τ hτ hirr htr
-  have iso' := ((B.ops p m k σ hk hσ).2.2.2.2.1 τ iso).2.1
-  exact H.iso p m .pcr k ν τ σ hk iso' hg
 
 theorem polarisationChar_geo (B : Basic) (H : Hodge) (hk : IsFiniteOverRat k) (ι : Ql p ≃+* ℂ) (w : ℤ) {η : AbsGaloisRat → ℂˣ} (hη : IsConstantSignCharacter k η) :
     Geo .pcr k (fun _ => {w}) (chRep (PolarisationCharacter.polarisationChar ι w η)) := by
@@ -580,76 +426,6 @@ theorem polarisationChar_cc (B : Basic) (ι : Ql p ≃+* ℂ) (w : ℤ) {η : Ab
   have hη' : η (c * g * c) = η g := by
     rw [hη.1 _ ((GalP k).mul_mem hcP hgP) c hcP, hη.1 c hcP g hgP, mul_comm (η c) (η g), mul_assoc, h1, mul_one]
   rw [he, hη']
-
-theorem polSum (B : Basic) (H : Hodge) (hk : Nice k) {ι : Ql p ≃+* ℂ} {w : ℤ} {η : AbsGaloisRat → ℂˣ} (hη : IsConstantSignCharacter k η)
-    {ρ : Rep p n} (hρ : IsRep k ρ) (polarization_condition : PolTr k ι w η ρ) {μ : HTw p} (hnd : ∀ j, (μ j).Nodup)
-    {I : Type} [Fintype I] {d : I → ℕ} {σ : ∀ i, Rep p (d i)} (hsum : IsSum (Gal k) ρ σ)
-    (hσ : ∀ i, 0 < d i ∧ IsRep k (σ i) ∧ Irr k (σ i)) {ν : I → HTw p} (hgeo : ∀ i, Geo .pcr k (ν i) (σ i))
-    (hν : ∀ j, ∑ i, ν i j = μ j) (hp : ∀ i c, IsComplexConjugationElement c → ∀ j, ν i (j.comp (c : Qb →+* Qb)) = (ν i j).map (w - ·))
-    (x : I) : PolTr k ι w η (σ x) := by
-  intro c hc
-  have hfd := AlmostEverywhereUntwisting.nice_fin hk
-  set χ := PolarisationCharacter.polarisationChar ι w η
-  have hχr := PolarisationCharacter.polarisationChar_rep B ι w hη (F := k)
-  have hmv := AlmostEverywhereUntwisting.cc_moves B hk hc
-  have hcc : c * c = 1 := (B.cm.2.1 c hc).1
-  have hcj : ∀ i, IsRep k (conjugateRep c (σ i)) ∧ Irr k (conjugateRep c (σ i)) := fun i => by
-    have h := (B.ops p (d i) k (σ i) hfd (hσ i).2.1).2.2.2.1 c k hmv
-    exact ⟨h.1, h.2.1 (hσ i).2.2⟩
-  have hdex : ∀ i, ∃ τ, IsDual (Gal k) (conjugateRep c (σ i)) τ := fun i => (B.ops p (d i) k _ hfd (hcj i).1).2.1.1
-  choose τ hτ using hdex
-  have hτp : ∀ i, IsRep k (τ i) ∧ (∀ g ∈ Gal k, trc (τ i) g = trc (conjugateRep c (σ i)) g⁻¹) ∧ Irr k (τ i) := fun i => by
-    have h := (B.ops p (d i) k _ hfd (hcj i).1).2.1.2 (τ i) (hτ i)
-    exact ⟨h.1, h.2.1, h.2.2.1 (hcj i).2⟩
-  have htw : ∀ i, IsRep k (twRep χ (τ i)) ∧ (∀ g, trc (twRep χ (τ i)) g = χ g * trc (τ i) g) ∧
-      Irr k (twRep χ (τ i)) := fun i => by
-    have h := (B.ops p (d i) k (τ i) hfd (hτp i).1).2.2.1 χ hχr
-    exact ⟨h.1, h.2.2.1, h.2.2.2.1 (hτp i).2.2⟩
-  have htr'' : ∀ i, ∀ g ∈ Gal k, trc (twRep χ (τ i)) g = χ g * trc (σ i) (c * g⁻¹ * c) := by
-    intro i g hg
-    rw [(htw i).2.1, (hτp i).2.1 g hg]
-    simp [trc, conjugateRep, AlmostEverywhereUntwisting.cc_inv B hc]
-  have hsumtr := fun g hg => (((B.bn p n k ρ hfd hρ).2.2.2.2 I d σ hsum).2.2.1 g hg).1
-  have hall : ∀ g ∈ Gal k, ∑ i, trc (σ i) g = ∑ i, trc (twRep χ (τ i)) g := by
-    intro g hg
-    have hg' : c * g⁻¹ * c ∈ Gal k := AlmostEverywhereUntwisting.cc_mem B hk hc (inv_mem hg)
-    rw [Finset.sum_congr rfl fun i _ => htr'' i g hg, ← Finset.mul_sum, ← hsumtr _ hg', ← hsumtr g hg,
-      polarization_condition c hc g⁻¹ (inv_mem hg), inv_inv, PolarisationCharacter.polarisationChar_val B, AlmostEverywhereUntwisting.eps_inv B,
-      AlmostEverywhereUntwisting.sgn_inv hη (AlmostEverywhereUntwisting.gal_le k hg)]
-    have h1 : eps p g ≠ 0 := AlmostEverywhereUntwisting.eps_ne B g
-    have h2 : ι.symm (η g : ℂ) ≠ 0 := (map_ne_zero ι.symm).2 (η g).ne_zero
-    simp only [Units.val_inv_eq_inv_val, map_inv₀, inv_zpow', neg_neg]
-    field_simp
-    rw [mul_assoc, ← zpow_add₀ h1]; simp
-  obtain ⟨i, hdi, htri⟩ := (B.jh p k I I d d σ (fun i => twRep χ (τ i)) hfd (fun i => ⟨(hσ i).1, (hσ i).2.1⟩)
-    (fun i => ⟨(hσ i).1, (htw i).1, (htw i).2.2⟩) hall).2 le_rfl x
-  have hg'' : Geo .pcr k (ν x) (twRep χ (τ x)) := by
-    have hc1 := H.conj p (d x) .pcr k k c (ν x) (σ x) hfd hfd hmv (hgeo x)
-    have hd1 := H.dual p (d x) .pcr k _ (conjugateRep c (σ x)) (τ x) hfd (hτ x) hc1
-    have ht1 := (H.twist p).1 (d x) .pcr k _ (fun _ => w) χ (τ x) hfd (polarisationChar_geo B H hfd ι w hη) hd1
-    have e : (fun j => ((ν x (j.comp (c : Qb →+* Qb))).map (-·)).map (· + w)) = ν x := by
-      funext j
-      rw [hp x c hc j, Multiset.map_map, Multiset.map_map]
-      conv_rhs => rw [← Multiset.map_id (ν x j)]
-      congr 1; funext m; simp
-    rw [e] at ht1
-    exact ht1
-  have hgi : Geo .pcr k (ν x) (σ i) := geometric_of_trace_eq B H hfd hdi (hσ i).2.1 (hσ i).2.2 (htw x).1 hg'' htri
-  have e := (H.uniq p (d i) .pcr .pcr k (ν i) (ν x) (σ i) hfd (hgeo i) hgi).1
-  let j0 : Qb →+* Ql p := (IsAlgClosed.lift : Qb →ₐ[ℚ] Ql p).toRingHom
-  have hne : ν i j0 ≠ 0 := by
-    intro h0; have := (hgeo i).card j0; rw [h0] at this; simp at this; have := (hσ i).1; omega
-  have hix : i = x := PolarisedWeightSummands.idx_eq (fun i => ν i j0) (by rw [hν]; exact hnd j0) hne (congrFun e j0)
-  subst hix
-  intro g hg
-  have hcg := AlmostEverywhereUntwisting.cc_mem B hk hc hg
-  have hinv : c * (c * g * c)⁻¹ * c = g⁻¹ := by
-    have hci : c⁻¹ = c := AlmostEverywhereUntwisting.cc_inv B hc
-    have e1 : (c * g * c)⁻¹ = c * g⁻¹ * c := by rw [mul_inv_rev, mul_inv_rev, hci, mul_assoc]
-    rw [e1]
-    calc c * (c * g⁻¹ * c) * c = (c * c) * g⁻¹ * (c * c) := by simp only [mul_assoc]
-      _ = g⁻¹ := by rw [hcc, one_mul, mul_one]
-  rw [htri _ hcg, htr'' i _ hcg, hinv, polarisationChar_cc B ι w hη hc hg, PolarisationCharacter.polarisationChar_val B]
 
 end PolarisedSummands
 end NonPolarizableAndCovers

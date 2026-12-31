@@ -333,8 +333,6 @@ theorem cl {N : ℕ} (X : Matrix (Fin N) (Fin N) (BdR p)) : ∃ (d : ℕ) (P : M
     ← mul_assoc, ← pow_add]
   rw [Nat.sub_add_cancel (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _))]
 
-theorem alg_d (c : ℤ_[p]) : dD p (aD p (algebraMap ℤ_[p] (Ainf p) c)) = algebraMap ℤ_[p] (BdR p) c := rfl
-
 theorem flat_of {N : ℕ} {H : Subgroup (Γ p)} (ρ0 : Γ p → GL (Fin N) ℤ_[p]) (P : GL (Fin N) (BdR p))
     (hP : ∀ g ∈ H, (ρ0 g).val.map (algebraMap ℤ_[p] (BdR p)) * P.val.map (σD g) = P.val) : PhiModuleTheory.I.Flat p H ρ0 := by
   obtain ⟨d, P', hP'⟩ := cl P.val

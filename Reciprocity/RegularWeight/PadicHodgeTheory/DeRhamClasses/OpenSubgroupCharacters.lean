@@ -58,9 +58,6 @@ theorem kOf_spec {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) : localGal
 
 def pt (H : Subgroup (Γ p)) : WeilDeligneTheory.Pt := WeilDeligneTheory.ptP (kOf H) (kOf_fd H) (jp p).P (jp p).max
 
-theorem pt_k (H : Subgroup (Γ p)) : (pt H).k = kOf H := rfl
-theorem pt_P (H : Subgroup (Γ p)) : (pt H).P = (jp p).P := rfl
-
 def pre (g : CharactersWithLocalConditions.G) : Γ p := if h : ∃ γ, res (jp p).j γ = g then h.choose else 1
 
 theorem res_pre {g : CharactersWithLocalConditions.G} (h : g ∈ Dec (jp p).P) : res (jp p).j (pre (p := p) g) = g := by

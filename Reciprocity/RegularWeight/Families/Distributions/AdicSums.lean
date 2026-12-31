@@ -470,9 +470,6 @@ theorem pow_smul_divByPowLinearMap (S : Submodule A X) (f : X →ₗ[A] X) (hsat
     (hf : ∀ x ∈ S, f x ∈ S) (x : S) : ϖ ^ a • (divByPowLinearMap ϖ a S f hsat htf hdiv hf x : X) = f x :=
   pow_smul_divByPow ϖ a (hdiv x x.2)
 
-theorem coe_divByPowLinearMap (S : Submodule A X) (f : X →ₗ[A] X) (hsat : ∀ x, ϖ • x ∈ S → x ∈ S)
-    (htf : ∀ z : X, ϖ • z = 0 → z = 0) (hdiv : ∀ x ∈ S, ∃ z, ϖ ^ a • z = f x)
-    (hf : ∀ x ∈ S, f x ∈ S) (x : S) : (divByPowLinearMap ϖ a S f hsat htf hdiv hf x : X) = divByPow ϖ a (f x) := rfl
 end
 
 section
@@ -486,11 +483,6 @@ theorem class_mul_eq_one (hinj : Function.Injective 𝔇.emb) {k k' : Δ} (hk : 
   rw [← hinj he]
   exact h2
 
-theorem class_one_eq_one (hinj : Function.Injective 𝔇.emb) : 𝔇.cls 1 = 1 := by
-  obtain ⟨k₂, h2, he⟩ := 𝔇.iwahori_surjective 1 (one_mem _)
-  rw [← hinj (he.trans (map_one _).symm)]
-  exact h2
-
 theorem exists_class_eq_one_emb_eq_inv₂ {k : Δ} (hk : 𝔇.cls k = 1) : ∃ k₁, 𝔇.cls k₁ = 1 ∧ 𝔇.emb k₁ = (𝔇.emb k)⁻¹ :=
   𝔇.iwahori_surjective _ (inv_mem (𝔇.iwahori_emb_mem k hk))
 
@@ -501,9 +493,6 @@ theorem class_mul_mul_eq (hD : DcH 𝔇 t t₀) {k δ k' : Δ} (hk : 𝔇.cls k 
   obtain ⟨k₁, k₁', h1, h1', rfl⟩ := (hD.2.1 δ).1 hδ
   exact (hD.2.1 _).2 ⟨k * k₁, k₁' * k', class_mul_eq_one 𝔇 hD.1 hk h1, class_mul_eq_one 𝔇 hD.1 h1' hk', by
     simp only [mul_assoc]⟩
-
-theorem t0_cls (hD : DcH 𝔇 t t₀) : 𝔇.cls t₀ = t :=
-  (hD.2.1 t₀).2 ⟨1, 1, class_one_eq_one 𝔇 hD.1, class_one_eq_one 𝔇 hD.1, by simp⟩
 
 theorem exists_class_eq_of_mul_mul (hD : DcH 𝔇 t t₀) {k k' : Δ} (hk : 𝔇.cls k = 1) (hk' : 𝔇.cls k' = 1) (g : 𝔇.Gp)
     (h : ∃ δ, 𝔇.cls δ = t ∧ 𝔇.emb δ = 𝔇.emb k * g * 𝔇.emb k') : ∃ δ, 𝔇.cls δ = t ∧ 𝔇.emb δ = g := by

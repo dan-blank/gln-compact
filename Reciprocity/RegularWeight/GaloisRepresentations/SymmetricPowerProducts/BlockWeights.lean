@@ -181,13 +181,6 @@ theorem blockWeights_of_hypothesis (h : BlockWeightProductLaw) : BlockWeightStat
   intro hH p n _ ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hZp hind hB hI hW hpc hpb
   exact h hH.loc p n ι K Y e μ r b d.toSt4 Z B W hcl hn hreg hprd hZ hZp hind hB hI hW hpc hpb
 
-theorem weightCluster_of_potCrystalline (h : BlockWeightStatement) (hz : ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-    (r : Rep n (Ol p)) (b : Prop) (d : St4T ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p)), HypT → 1 < n →
-    IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z →
-    IsPotCrystallineWithWeights d.M (symPowerProductWeights₂ d.aθ d.an d.bn fun t => t.val + 1) Z) : WeightClusterArgument := by
-  intro hH p n _ ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb
-  exact h hH p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ (hz p n ι K Y e μ r b d Z hH hn hprd hZ) hind hB hI hW hpc hpb
-
 end CrystallineProductTransfer
 end DeRhamReciprocity.F
 end
@@ -284,75 +277,6 @@ theorem auxiliary_eq (n B : ℕ) (a0 : ℤ) :
 
 end DeRhamReciprocity.F.ProductWeightSums
 
-namespace DeRhamReciprocity.F.ProductWeightSums
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity.F.FreeRightAction DeRhamReciprocity.F.CosetEnumeration DeRhamReciprocity.F.DigitSumMultiset DeRhamReciprocity.F.ProductWeightShape DeRhamReciprocity.F.GaloisActionOnEmbeddings DeRhamReciprocity.F.BoundedWeights
-open InducedTensorData InducedTensorStatements₂ WeightChoice
-
-theorem weightChoice_holds : ExistsBlockAndCharacterWeights := by
-  intro p n _ K Y e μ hn hK hMu hAv hreg hwok
-  let Bt : (Qb →+* Ql p) → ℕ := fun τ => Bd e (μ τ)
-  have hB1 : ∀ τ, ∀ g ∈ Gal K, Bt (τ.comp (g : Qb →+* Qb)) = Bt τ := fun τ g hg => by
-    simp only [Bt]; rw [(hwok τ).1 g hg]
-  have hB2 : ∀ τ, ∀ s ∈ Gal (kp K), s ∉ Gal K → Bt (τ.comp (s : Qb →+* Qb)) = Bt τ := fun τ s hs hn => by
-    simp only [Bt]; rw [(hwok τ).2 s hs hn, Bd_neg]
-  refine ⟨fun t τ => aT n (Bt τ) t, fun t τ => 1 - aT n (Bt τ) t, fun t => ⟨fun h => ?_, fun j => by ring, ?_⟩, ?_⟩
-  · let τ0 : Qb →+* Ql p := (IsAlgClosed.lift : Qb →ₐ[ℚ] Ql p).toRingHom
-    have := congrFun h τ0
-    simp only at this; omega
-  · intro τ
-    refine ⟨fun g hg => by simp only; rw [hB1 τ g hg], fun s hs hn => ?_⟩
-    simp only; rw [hB2 τ s hs hn]
-    simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, sub_sub_cancel]
-    exact Multiset.pair_comm _ _
-  intro L M M' σ σ' hKL hKM hLM hkLM hRps hPM hM' hTw hkLM' hσ' huq hKM' hPM'
-  obtain ⟨c, hc⟩ := DworkFamily.ResidualMatchingAllRanks.exists_conj
-  have hKL' : K ≤ L := chain_le hKL.chain
-  have dM : Dat (Gal (kp L)) (Gal L) (Gal M) c σ := dat hc hKL.fd hLM.1 hkLM.2 hRps.1 hRps.2
-  have dM' : Dat (Gal (kp L)) (Gal L) (Gal M') c σ' := dat hc hKL.fd (le_of_twr₂ hTw) hkLM'.2 (fun i => (hσ' i).1) huq
-  have : NeZero (2 * n) := ⟨by omega⟩
-  have : NeZero (2 * Nat.factorial n) := ⟨by have := Nat.factorial_pos n; omega⟩
-  set wθ : ℤ := AutomorphyLifting.E.hf (n * (2 * Nat.factorial n)) - ∑ t : Fin (n - 1), ((t.val + 1 : ℕ) : ℤ) * 1 with hwθ
-  have h1 : ∀ (τ : Qb →+* Ql p), ∀ w ∈ Gal L, μ (τ.comp (w : Qb →+* Qb)) = μ τ :=
-    fun τ w hw => (hwok τ).1 w (gal_anti hKL' hw)
-  have h2 : ∀ (τ : Qb →+* Ql p), ∀ w ∈ Gal (kp L), w ∉ Gal L → μ (τ.comp (w : Qb →+* Qb)) = (μ τ).map (e - ·) := by
-    intro τ w hw hn
-    refine (hwok τ).2 w (gal_anti (plusSubfield_mono hKL') hw) fun hwK => hK.1.cx c hc ?_
-    have h3 := gal_anti hKL' (dM.two w hw hn)
-    have := (Gal K).mul_mem h3 ((Gal K).inv_mem hwK); simpa using this
-  obtain ⟨aθ, a', aH, ac, bH, bc, hmain⟩ := weight_multiset_eq rightAction_comp_embedding dM dM' rfl rfl (by omega) μ e wθ
-    (AutomorphyLifting.E.hf (n * (2 * Nat.factorial n)) - e) (by rw [hwθ]; simp only [mul_one]; ring) h1 h2 hreg
-  beta_reduce at aH ac bH bc hmain
-  refine ⟨wθ, aθ, a', fun j => Finset.univ.val.map fun i => a' (j.comp (σ' i : Qb →+* Qb)), ?_, fun j => ?_,
-    fun j => rfl, fun τ => ⟨fun g hg => congrArg _ (aH τ g hg), fun s hs hn => ?_⟩,
-    fun τ => ⟨fun g hg => congrArg _ (bH τ g hg), fun s hs hn => ?_⟩⟩
-  · rw [hwθ]; ring
-  · refine ⟨?_, (hmain j).2⟩
-    rw [sumM_eq_sm, (hmain j).1, sumset_univ_map_eq_sum]
-    unfold inducedWeights
-    apply Finset.sum_congr rfl; intro i _
-    unfold symPowerProductWeights₂
-    have hb : Bt (j.comp (σ i : Qb →+* Qb)) = Bt j := hB1 j (σ i) (gal_anti hKL' (hRps.1 i))
-    simp only [Bt] at hb
-    beta_reduce
-    simp only [Bt]
-    rw [hb, auxiliary_eq]
-  · have hcs : c * s ∈ Gal M := hKM.fd.1.two c (mem_gal_kp_of_conj hc M) s hs (hKM.fd.1.cx c hc) hn
-    have e1 : τ.comp (s : Qb →+* Qb) = (τ.comp (c : Qb →+* Qb)).comp ((c * s : G) : Qb →+* Qb) := by
-      have := (rightAction_comp_embedding (p := p)).mul τ c (c * s)
-      rw [← mul_assoc, conj_sq hc, one_mul] at this
-      exact this
-    beta_reduce
-    rw [e1, aH _ _ hcs, ac, Multiset.map_singleton]
-  · have hcs : c * s ∈ Gal M' := hM'.1.two c (mem_gal_kp_of_conj hc M') s hs (hM'.1.cx c hc) hn
-    have e1 : τ.comp (s : Qb →+* Qb) = (τ.comp (c : Qb →+* Qb)).comp ((c * s : G) : Qb →+* Qb) := by
-      have := (rightAction_comp_embedding (p := p)).mul τ c (c * s)
-      rw [← mul_assoc, conj_sq hc, one_mul] at this
-      exact this
-    beta_reduce
-    rw [e1, bH _ _ hcs, bc, Multiset.map_singleton]
-
-end DeRhamReciprocity.F.ProductWeightSums
 end
 end
 section
@@ -914,12 +838,6 @@ end DeRhamReciprocity.F.WeightBoundCore
 end
 end
 section
-
-namespace DeRhamReciprocity.F.WeightChoice
-
-theorem existsBlockAndCharacterWeights_holds : ExistsBlockAndCharacterWeights := DeRhamReciprocity.F.ProductWeightSums.weightChoice_holds
-
-end DeRhamReciprocity.F.WeightChoice
 
 namespace DeRhamReciprocity.F.EmbeddingClusters
 

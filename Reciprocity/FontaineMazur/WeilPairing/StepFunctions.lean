@@ -84,8 +84,6 @@ theorem comp (hD : IsStep D) (F : ℝ → ℝ) (h : F 0 = 0) : IsStep fun u => F
 
 theorem add (hD : IsStep D) (hE : IsStep E) : IsStep (D + E) := hD.comp₂ hE (· + ·) (by simp)
 
-theorem neg (hD : IsStep D) : IsStep (-D) := hD.comp (-·) (by simp)
-
 theorem sub (hD : IsStep D) (hE : IsStep E) : IsStep (D - E) := hD.comp₂ hE (· - ·) (by simp)
 
 theorem mul (hD : IsStep D) (hE : IsStep E) : IsStep (D * E) := hD.comp₂ hE (· * ·) (by simp)
@@ -118,11 +116,6 @@ theorem induction_cells {P : (ℝ → ℝ) → Prop} (hD : IsStep D) (zero : P 0
 @[elab_as_elim] protected theorem induction {P : (ℝ → ℝ) → Prop} (hD : IsStep D) (zero : P 0)
     (add : ∀ E a b (c : ℝ), IsStep E → a < b → P E → P (E + c • block a b)) : P D :=
   hD.induction_cells zero fun E a b hE h _ => add E a b _ hE h
-
-protected theorem translate (hD : IsStep D) (a : ℝ) : IsStep (translate a D) := by
-  refine hD.induction zero fun E x y c _ _ ih => ?_
-  rw [translate_add_right, translate_smul_right, translate_block]
-  exact ih.add ((IsStep.block ..).smul c)
 
 theorem regular (hD : IsStep D) : Regular D :=
   hD.induction .zero fun _ a b c _ _ ih => ih.add ((Regular.block a b).smul c)

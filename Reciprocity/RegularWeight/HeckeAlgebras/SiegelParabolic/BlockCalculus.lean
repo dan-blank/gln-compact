@@ -88,7 +88,6 @@ def prL : Lc.Par m →* Lc.dbl.G m where
     by rw [← blk_diag _ _ _ (par_low g⁻¹ v.1) (par_low g v.1)]; show blk _ _ ((g⁻¹ * g).1 v.1).val = 1; rw [inv_mul_cancel, show ((1 : Lc.Par m).1 v.1).val = 1 from rfl, blk_one]; simp⟩
   map_one' := funext fun v => Units.ext (by show blk _ _ (1 : Matrix (Fin (2 * m)) (Fin (2 * m)) (Lc.K v.1)) = 1; rw [blk_one]; simp)
   map_mul' g h := funext fun v => Units.ext (blk_diag _ _ _ (par_low g v.1) (par_low h v.1))
-theorem isPr_prL : Classicality.IsPr (prL Lc m) := fun g v i j => rfl
 end par
 section glob
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l : ℕ} [Fact l.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E]

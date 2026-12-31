@@ -87,14 +87,6 @@ structure CompoundMatrixLaws : Prop where
   smul : ∀ (R : Type) [CommRing R] (m i : ℕ) (c : R) (M : Matrix (Fin m) (Fin m) R), cmp i (c • M) = c ^ i • cmp i M
   top : ∀ (R : Type) [CommRing R] (m : ℕ) (M : Matrix (Fin m) (Fin m) R) (s u : Sub m m), cmp m M s u = M.det
 
-def PerOp : Prop := ∀ (A : Type) [CommRing A] [Algebra ℤ_[p] A] (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E]
-  (o : OE E →ₐ[ℤ_[p]] A) (ι : Type) [Fintype ι] [DecidableEq ι] (H : Subgroup (Γ p))
-  (V : Γ p → Matrix ι ι A) (g : ℕ) (k : Sg E → ℕ) (E₀ : PadicCoeffField p) (h₀ : E ≤ E₀) (x₀ : A →ₐ[ℤ_[p]] OE E₀),
-  Coef p A → Big H E → Rp H V → FiniteDimensional ℚ_[p] E₀ → x₀.comp o = inc h₀ →
-  ¬ HasPer H (bcR x₀ V) (inc h₀) g k → ∃ s : A, x₀ s ≠ 0 ∧
-    ∀ (E' : PadicCoeffField p) (h : E ≤ E') (x : A →ₐ[ℤ_[p]] OE E'), FiniteDimensional ℚ_[p] E' → x.comp o = inc h →
-      x s ≠ 0 → ¬ HasPer H (bcR x V) (inc h) g k
-
 end
 end PeriodModule
 end

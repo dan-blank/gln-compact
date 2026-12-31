@@ -911,9 +911,6 @@ theorem approx_mul_mul_apply {E E' : Cf l} (hE : E ≤ E') {K : ℕ} {ε : ℝ} 
     exact norm_mul_mul_apply_le₅ hε _ _ _ (fun a b => norm_coe_integers_le_one₅ _) (fun a b => norm_coe_integers_le_one₅ _) (fun a b => by
         simpa [O, map_sub_apply] using ho2 a b) i j
 
-theorem approx_zero₂ {E' : Cf l} {K : ℕ} {ε : ℝ} (hε : 0 ≤ ε) : HasRepresentativeNear ε (0 : Trc E' K) ((0 : OE E') : Ql l) :=
-  ⟨0, map_zero _, by simpa using hε⟩
-
 theorem exists_finiteDimensional_conj_mem_gal (N : Fld) [FiniteDimensional ℚ N] (c : G) :
     ∃ N' : Fld, FiniteDimensional ℚ N' ∧ ∀ g ∈ Gal N', c * g * c⁻¹ ∈ Gal N := by
   refine ⟨N.map (c⁻¹ : G).toAlgHom, ?_, ?_⟩
@@ -1026,14 +1023,6 @@ theorem ind_hom {F : Fld} (hC : CM F L) (hcF : c ∈ Gal F) (hcL : c ∉ Gal L) 
 
 theorem ind_one (hcc : c * c = 1) (hCB : C * B = 1) (h1 : ρ 1 = 1) : indBlk L c B C ρ 1 = 1 := by
   rw [ind_in (one_mem _), mul_one, hcc, h1, Matrix.mul_one, hCB, Matrix.fromBlocks_one]
-
-theorem blk_pow (X Y : Matrix (Fin m) (Fin m) A) (j : ℕ) :
-    (Matrix.fromBlocks X 0 0 Y) ^ j = Matrix.fromBlocks (X ^ j) 0 0 (Y ^ j) := by
-  induction j with
-  | zero => simp [Matrix.fromBlocks_one]
-  | succ j ih =>
-    rw [pow_succ, ih, Matrix.fromBlocks_multiply, pow_succ, pow_succ]
-    simp
 
 theorem smooth_inducedBlock {F : Fld} (hC : CM F L) (hcF : c ∈ Gal F) (hcL : c ∉ Gal L) (hcc : c * c = 1) (hCB : C * B = 1)
     (hs : Sm (Gal L) ρ) : Sm (Gal F) (indBlk L c B C ρ) := by

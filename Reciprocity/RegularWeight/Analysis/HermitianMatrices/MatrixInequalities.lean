@@ -218,17 +218,6 @@ theorem entry_le_trace {P : Matrix ι ι ℂ} (h : P.PosSemidef) (i j : ι) : �
   have := diag_le_trace h j
   linarith
 
-theorem entry_le_of_le {P : Matrix ι ι ℂ} {C : ℝ} (h : P.PosSemidef) (h' : ((C : ℂ) • (1 : Matrix ι ι ℂ) - P).PosSemidef)
-    (i j : ι) : ‖P i j‖ ≤ C := by
-  have key : ∀ i, (P i i).re ≤ C := fun i => by
-    have := diag_re_nonneg h' i
-    simp only [Matrix.sub_apply, Matrix.smul_apply, one_apply_eq, smul_eq_mul, mul_one, Complex.sub_re, Complex.ofReal_re] at this
-    linarith
-  have := entry_two h i j
-  have := key i
-  have := key j
-  linarith
-
 theorem quad_self (x : ι → ℂ) : star x ⬝ᵥ x = ((∑ i, ‖x i‖ ^ 2 : ℝ) : ℂ) := by
   simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul']
   push_cast; rfl
@@ -323,51 +312,6 @@ theorem eventually_low {α : Type} {l : Filter α} {A : α → Matrix ι ι ℂ}
     module
   rw [e]
   exact (hB0.add_posSemidef p1).add_posSemidef p2
-
-theorem inv_entry_le {A : Matrix ι ι ℂ} {c : ℝ} (hc : 0 < c) (h : (A + Aᴴ - (c : ℂ) • (1 : Matrix ι ι ℂ)).PosSemidef)
-    (i j : ι) : ‖A⁻¹ i j‖ ≤ 2 / c := by
-  by_cases hu : IsUnit A.det
-  swap
-  · rw [nonsing_inv_apply_not_isUnit _ hu]
-    simpa using by positivity
-  obtain ⟨G, hG⟩ : ∃ G, G = A⁻¹ := ⟨_, rfl⟩
-  rw [← hG]
-  have aG : A * G = 1 := hG ▸ mul_nonsing_inv _ hu
-  have W := h.conjTranspose_mul_mul_same G
-  have e : Gᴴ * (A + Aᴴ - (c : ℂ) • (1 : Matrix ι ι ℂ)) * G = Gᴴ + G - (c : ℂ) • (Gᴴ * G) := by
-    have a1 : Gᴴ * A * G = Gᴴ := by rw [Matrix.mul_assoc, aG, Matrix.mul_one]
-    have a2 : Gᴴ * Aᴴ * G = G := by rw [← conjTranspose_mul, aG, conjTranspose_one, Matrix.one_mul]
-    simp only [Matrix.mul_sub, Matrix.mul_add, Matrix.sub_mul, Matrix.add_mul, a1, a2, Matrix.mul_smul,
-      Matrix.smul_mul, Matrix.mul_one]
-  rw [e] at W
-  have d := diag_re_nonneg W j
-  have gd := gram_diag G j
-  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Complex.sub_re, Complex.add_re,
-    Complex.re_ofReal_mul, conjTranspose_apply, Complex.star_def, Complex.conj_re, gd] at d
-  obtain ⟨s, hs⟩ : ∃ s, s = ∑ k, ‖G k j‖ ^ 2 := ⟨_, rfl⟩
-  rw [← hs] at d
-  have st : ‖G i j‖ ^ 2 ≤ s := hs ▸ Finset.single_le_sum (f := fun k => ‖G k j‖ ^ 2)
-    (fun k _ => by positivity) (Finset.mem_univ i)
-  have su : ‖G j j‖ ^ 2 ≤ s := hs ▸ Finset.single_le_sum (f := fun k => ‖G k j‖ ^ 2)
-    (fun k _ => by positivity) (Finset.mem_univ j)
-  have hre := Complex.re_le_norm (G j j)
-  have hu0 := norm_nonneg (G j j)
-  have ht0 := norm_nonneg (G i j)
-  have cu : c * ‖G j j‖ ≤ 2 := by
-    by_contra hcon
-    push Not at hcon
-    have up : 0 < ‖G j j‖ := by
-      by_contra h0
-      have : ‖G j j‖ = 0 := le_antisymm (not_lt.mp h0) hu0
-      rw [this] at hcon
-      linarith
-    nlinarith [mul_le_mul_of_nonneg_left su hc.le]
-  rw [le_div_iff₀ hc]
-  have cs : c * s ≤ 2 * ‖G j j‖ := by linarith
-  have : (‖G i j‖ * c) ^ 2 ≤ 2 ^ 2 := by
-    have : c * (c * s) ≤ c * (2 * ‖G j j‖) := mul_le_mul_of_nonneg_left cs hc.le
-    nlinarith [mul_le_mul_of_nonneg_left st (mul_pos hc hc).le]
-  exact (sq_le_sq₀ (by positivity) (by norm_num)).mp this
 
 theorem minor_le_gram {κ : Type} [Fintype κ] [DecidableEq κ] (l : Matrix κ ι ℂ) (s : ι → κ) :
     ‖(l.submatrix s id).det‖ ^ 2 ≤ (lᴴ * l).det.re := by
@@ -514,26 +458,12 @@ def TSiegA (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
 def EisensteinModerateGrowth (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   TSiegA F → ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∀ L, IsSemi L → ∀ k, IsWt k →
     IsUnitaryModularForm Γ k (poincareEisensteinSeries Γ L k) ∧ HasLatticeModerateGrowth Λ k (poincareEisensteinSeries Γ L k)
-def StandardSequenceLimits (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∀ L, IsSemi L → ∀ k, IsWt k → ∀ g : GL BlockIndex₅ F, IsUni g →
-    ∃ ℓ : CuspBoundaryDatum F → ℂ, (∀ ζ δ, IsStandardBoundarySequence ζ δ → Tendsto (fun m => poincareEisensteinSeries Γ L k (actF g.val (standardFrame (ζ m)))) atTop (𝓝 (ℓ δ))) ∧
-      ∀ δ, ℓ δ ≠ 0 → ∃ γ ∈ Γ, cuspSubspace g δ.1 ≤ planeRadical (γ.val * L)
-def BoundaryNonvanishing (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∀ g : GL BlockIndex₅ F, IsUni g → ∀ δ : CuspBoundaryDatum F,
-    InBoundaryDomain δ.2 →
-    ∃ L, IsSemi L ∧ planeRadical L = cuspSubspace g δ.1 ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k → ∀ ζ, IsStandardBoundarySequence ζ δ →
-      ¬ Tendsto (fun m => poincareEisensteinSeries Γ L k (actF g.val (standardFrame (ζ m)))) atTop (𝓝 0)
 def InteriorNonvanishingSeparation (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∀ Z, IsNeg Z →
     (∃ L, IsSemi L ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k → poincareEisensteinSeries Γ L k Z ≠ 0) ∧
     ∀ Z', IsNeg Z' → (¬ ∃ γ ∈ Γ, ∃ h, placeDetProduct h ≠ 0 ∧ Z' = changeFrame₂ (actF γ.val Z) h) →
       ∃ L L', IsSemi L ∧ IsSemi L' ∧ ∃ k₀, ∀ k, k₀ ≤ k → IsWt k →
         poincareEisensteinSeries Γ L k Z * poincareEisensteinSeries Γ L' k Z' ≠ poincareEisensteinSeries Γ L k Z' * poincareEisensteinSeries Γ L' k Z
-def BasePointFreeBound (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  TSiegA F → ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n →
-    ∃ (N K : ℕ) (L : Fin N → Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) F) (k : Fin N → ℕ) (c : ℝ), 0 < c ∧ (∀ j, IsSemi (L j)) ∧
-      (∀ j, IsWt (k j) ∧ k j ∣ K) ∧ ∀ Z, IsNeg Z →
-        c ≤ ∑ j, ‖poincareEisensteinSeries Γ (L j) (k j) Z‖ ^ (2 * (K / k j)) * petF Z ^ K
 def FreeProperlyDiscontinuousAction (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
   ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n →
     (∀ γ ∈ Γ, ∀ Z, IsNeg Z → ∀ h, actF γ.val Z = changeFrame₂ Z h → γ = 1) ∧
@@ -571,14 +501,6 @@ def TDecay : Prop := ∀ (ψ : ℂ → ℂ) (Y M : ℝ), 0 < Y → (∀ w, ψ (w
   DifferentiableOn ℂ ψ {w | -Y < w.im} → ContinuousOn ψ {w | -Y ≤ w.im} → (∀ w, w.im = -Y → ‖ψ w‖ ≤ M) →
   Tendsto ψ (Filter.comap Complex.im atTop) (𝓝 0) →
   ∀ w, -Y ≤ w.im → ‖ψ w‖ ≤ M * Real.exp (-2 * Real.pi * (w.im + Y))
-def TDecArc (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop :=
-  ∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∃ c₁ > 0, ∀ k f, IsUnitaryModularForm Γ k f → HasLatticeModerateGrowth Λ k f → VanishesAlongUnipotents Γ k f →
-    ∀ (Zf : ℂ → InfiniteFrame F) (c : ℝ) (γ : Γ), IsArc Zf c γ.1.val → γ ≠ 1 →
-    ∀ (g : GL BlockIndex₅ F) (one : Fin IwahoriModel.Rank.r) (T : ℕ), IsUni g → 1 ≤ T →
-      (∀ v, (γ.1.val - 1) *ᵥ v ∈ cuspSubspace g one) →
-      ∃ C c' y₀ : ℝ, ∀ u : ℂ, y₀ ≤ u.im → |u.re| ≤ 1 →
-        ‖f (actF (cuspLeviMatrix g one T) (Zf u))‖ ^ 2 * petF (Zf u) ^ k ≤
-          C * u.im ^ c' * Real.exp (-c₁ * (T : ℝ) ^ 2 * u.im)
 end UnitaryCusps
 end
 end
@@ -1271,48 +1193,6 @@ theorem seriesTermInvariance_of_unit (hU : PUnit F) : SeriesTermInvariance F := 
     fun γ hγ M Z => ?_⟩
   rw [planeFramePairing_act, hD γ hγ]
   simp only [embeddingProduct, map_one, Finset.prod_const_one, one_mul]
-
-theorem poincareEisensteinSeries_invariant_of_terms {Γ : Subgroup (GL BlockIndex₅ F)} {L : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) F} {k : ℕ}
-    (hP : ∀ γ ∈ Γ, ∀ (M : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) F) Z, planeFramePairing (γ.val * M) (actF γ.val Z) = planeFramePairing M Z)
-    (hT : ∀ γ : Γ, ∀ s ∈ subspaceStabiliser Γ (spanL L), ∀ Z, planeFramePairing ((γ * s).1.val * L) Z ^ k = planeFramePairing (γ.1.val * L) Z ^ k)
-    (g : Γ) (Z : InfiniteFrame F) : poincareEisensteinSeries Γ L k (actF g.1.val Z) = poincareEisensteinSeries Γ L k Z := by
-  have h1 : ∀ q : Γ ⧸ subspaceStabiliser Γ (spanL L),
-      planeFramePairing (q.out.1.val * L) (actF g.1.val Z) ^ k =
-        planeFramePairing ((Quotient.out (g⁻¹ • q : Γ ⧸ subspaceStabiliser Γ (spanL L))).1.val * L) Z ^ k := by
-    intro q
-    obtain ⟨s, hs⟩ := QuotientGroup.mk_out_eq_mul (subspaceStabiliser Γ (spanL L)) (g⁻¹ * q.out)
-    have e1 : g⁻¹ • q = (QuotientGroup.mk (g⁻¹ * q.out) : Γ ⧸ subspaceStabiliser Γ (spanL L)) := by
-      rw [← smul_eq_mul, ← MulAction.Quotient.smul_mk, QuotientGroup.out_eq']
-    rw [e1, hs, hT _ _ s.2]
-    have e2 : g.1.val * ((g⁻¹ * q.out).1.val * L) = q.out.1.val * L := by
-      rw [← Matrix.mul_assoc, ← Units.val_mul, Subgroup.coe_mul, Subgroup.coe_inv, ← mul_assoc,
-        mul_inv_cancel, one_mul]
-    rw [← e2, hP g.1 g.2]
-  have key := Equiv.tsum_eq (MulAction.toPerm (α := Γ) (β := Γ ⧸ subspaceStabiliser Γ (spanL L)) g⁻¹)
-    (fun q => ((planeFramePairing ((Quotient.out q).1.val * L) Z) ^ k)⁻¹)
-  simp only [MulAction.toPerm_apply] at key
-  unfold poincareEisensteinSeries
-  rw [← key]
-  exact tsum_congr fun q => by rw [h1 q]
-
-theorem eisensteinModerateGrowth_of_termInvariance (hE : SeriesTermInvariance F) (hC : SeriesLocalSummableBound F) (hG : PGrowth F) : EisensteinModerateGrowth F := by
-  intro hS Γ Λ n hA L hL k hk
-  obtain ⟨hT, hP⟩ := hE Γ Λ n hA L hL k hk
-  have hC' := hC Γ Λ n hA L hL k hk
-  refine ⟨⟨eis_hol hC', fun Z h _ hh => poincareEisensteinSeries_homogeneous Γ L k Z h hh,
-    fun γ hγ Z _ => poincareEisensteinSeries_invariant_of_terms hP hT ⟨γ, hγ⟩ Z⟩, ?_⟩
-  obtain ⟨C, c, hCc⟩ := hG hS Γ Λ n hA L hL k hk
-  refine ⟨C, c, fun Z hZ H hH hv => ?_⟩
-  obtain ⟨U, hU', u, hu, hb⟩ := hC' Z hZ
-  have hsum : Summable fun q : Γ ⧸ subspaceStabiliser Γ (spanL L) => ‖((planeFramePairing (q.out.1.val * L) Z) ^ k)⁻¹‖ :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun q => (hb q Z (mem_of_mem_nhds hU')).2) hu
-  have h1 : ‖poincareEisensteinSeries Γ L k Z‖ ≤ ∑' q : Γ ⧸ subspaceStabiliser Γ (spanL L), ‖((planeFramePairing (q.out.1.val * L) Z) ^ k)⁻¹‖ :=
-    norm_tsum_le_tsum_norm hsum
-  have hp : 0 ≤ petF Z ^ k := hk.1.pow_nonneg _
-  calc ‖poincareEisensteinSeries Γ L k Z‖ ^ 2 * petF Z ^ k
-      ≤ (∑' q : Γ ⧸ subspaceStabiliser Γ (spanL L), ‖((planeFramePairing (q.out.1.val * L) Z) ^ k)⁻¹‖) ^ 2 * petF Z ^ k := by
-        gcongr
-    _ ≤ C * H ^ c := hCc Z hZ H hH hv
 
 end UnitaryCusps.StabiliserUnitReal
 end

@@ -18,10 +18,6 @@ theorem cols {a b c : Type} [Fintype b] (T : Matrix a b R) (F : c → a → R)
   refine ⟨Matrix.of fun i j => v j i, fun i j => ?_⟩
   rw [hv j]; rfl
 
-theorem col_eq {a b : Type} [Fintype b] [DecidableEq b] (T : Matrix a b R) (j : b) (i : a) :
-    (T *ᵥ Pi.single j 1) i = T i j := by
-  simp
-
 section dom
 variable [IsDomain R] {n : ℕ} {X Y : Matrix (Fin n) (Fin n) R}
 

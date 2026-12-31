@@ -360,11 +360,6 @@ theorem ac_add (x y : κ → B) : R.ac M g (x + y) = R.ac M g x + R.ac M g y := 
   simp only [Pi.add_apply, map_add]
   exact Matrix.mulVec_add _ _ _
 
-theorem ac_sub (x y : κ → B) : R.ac M g (x - y) = R.ac M g x - R.ac M g y := by
-  unfold GeneralPeriodData.ac
-  simp only [Pi.sub_apply, map_sub]
-  exact Matrix.mulVec_sub _ _ _
-
 theorem ac_smul (d : E) (x : κ → B) : R.ac M g (d • x) = d • R.ac M g x := by
   unfold GeneralPeriodData.ac
   have : (fun i => R.s g ((d • x) i)) = d • fun i => R.s g (x i) := by
@@ -377,9 +372,6 @@ theorem ac_sum {α : Type} (s : Finset α) (f : α → κ → B) :
   induction s using Finset.induction_on with
   | empty => simpa using ac_zero R M g
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ac_add, ih]
-
-theorem s_t_pow_eq_chiE_pow_smul (hR : R.Ok) (h : ℕ) : R.s g (R.t ^ h) = cyclotomicCharacterCoeffField E g ^ h • R.t ^ h := by
-  rw [map_pow, hR.t_s, smul_pow]
 
 theorem action_smul_t_pow (hR : R.Ok) (h : ℕ) (v : κ → E) :
     R.ac M g (fun i => v i • R.t ^ h) = fun j => (cyclotomicCharacterCoeffField E g ^ h * (M g *ᵥ v) j) • R.t ^ h := by

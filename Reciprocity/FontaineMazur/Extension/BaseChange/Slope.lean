@@ -86,17 +86,8 @@ def restrictDepths : Bundle Λ where
 
 instance [h : F.IsNeutral] : (F.restrictDepths φ).IsNeutral := ⟨h.1, h.2⟩
 
-variable (F φ) in
-def ofRestrictDepths : BundleMap φ (F.restrictDepths φ) F :=
-  ⟨.id _, (F.boundedOver φ).subtype, fun _ => rfl, fun _ => rfl, rfl, fun _ _ => rfl, fun _ _ _ => rfl, id,
-    fun _ => rfl⟩
-
 theorem slopesLE_restrictDepths {f : F.Sub → ℝ} {S' S : F.Sub} {a : ℝ} :
     SlopesLE (E := F.restrictDepths φ) f S' S a ↔ SlopesLE f S' S a :=
-  ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
-
-theorem slopesGE_restrictDepths {f : F.Sub → ℝ} {S' S : F.Sub} {a : ℝ} :
-    SlopesGE (E := F.restrictDepths φ) f S' S a ↔ SlopesGE f S' S a :=
   ⟨fun h => ⟨h.1, h.2, h.3, h.4⟩, fun h => ⟨h.1, h.2, h.3, h.4⟩⟩
 
 end Bundle
@@ -128,31 +119,8 @@ def toEmbedding : Embedding E (F.restrictDepths φ) where
 theorem lat_slopesLE_iff : SlopesLE (b.lat Y).deg (b.sub S') (b.sub S) a ↔ SlopesLE Y.deg S' S a :=
   slopesLE_restrictDepths.symm.trans (b.toEmbedding.slopesLE_iff Y.deg (g := (b.toEmbedding.lat Y).deg))
 
-theorem lat_slopesGE_iff : SlopesGE (b.lat Y).deg (b.sub S') (b.sub S) a ↔ SlopesGE Y.deg S' S a :=
-  slopesGE_restrictDepths.symm.trans (b.toEmbedding.slopesGE_iff Y.deg (g := (b.toEmbedding.lat Y).deg))
-
 theorem slopesLE_iff : SlopesLE Sub.deg (b.sub S') (b.sub S) a ↔ SlopesLE Sub.deg S' S a := by
   rw [Sub.deg_eq_o_deg, Sub.deg_eq_o_deg, ← b.lat_o, lat_slopesLE_iff]
-
-theorem slopesGE_iff : SlopesGE Sub.deg (b.sub S') (b.sub S) a ↔ SlopesGE Sub.deg S' S a := by
-  rw [Sub.deg_eq_o_deg, Sub.deg_eq_o_deg, ← b.lat_o, lat_slopesGE_iff]
-
-theorem lat_harderNarasimhanStep (Y : E.Lat) (h : FinLE S' S) (a : ℝ) :
-    harderNarasimhanStep (b.lat Y).deg (b.sub S') (b.sub S) a = b.sub (harderNarasimhanStep Y.deg S' S a) :=
-  .trans (congrArg sSup (Set.ext fun _ => and_congr_right' slopesGE_restrictDepths.symm))
-    (b.toEmbedding.harderNarasimhanStep_sub Y.deg (g := (b.toEmbedding.lat Y).deg) h a)
-
-theorem harderNarasimhanStep_sub (h : FinLE S' S) (a : ℝ) :
-    harderNarasimhanStep Sub.deg (b.sub S') (b.sub S) a = b.sub (harderNarasimhanStep Sub.deg S' S a) := by
-  rw [Sub.deg_eq_o_deg, Sub.deg_eq_o_deg, ← b.lat_o, b.lat_harderNarasimhanStep _ h]
-
-theorem lat_slopeExcess (Y : E.Lat) (h : FinLE S' S) (a : ℝ) :
-    slopeExcess (b.lat Y).deg (b.sub S') (b.sub S) a = slopeExcess Y.deg S' S a :=
-  b.toEmbedding.slopeExcess_sub Y.deg (g := (b.toEmbedding.lat Y).deg) h a
-
-theorem lat_slopeDeficit (Y : E.Lat) (h : FinLE S' S) (a : ℝ) :
-    slopeDeficit (b.lat Y).deg (b.sub S') (b.sub S) a = slopeDeficit Y.deg S' S a :=
-  b.toEmbedding.slopeDeficit_sub Y.deg (g := (b.toEmbedding.lat Y).deg) h a
 
 include b in
 theorem isNeutral [E.IsNeutral] : F.IsNeutral where

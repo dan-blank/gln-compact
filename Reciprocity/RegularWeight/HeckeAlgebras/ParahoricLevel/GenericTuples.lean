@@ -1050,9 +1050,6 @@ def cOE (E : PadicCoeffField p) (κ : Γ p → (Qp p)ˣ) (hm : ∀ h, ((κ h : (
     by rw [Units.val_inv_eq_inv_val, norm_inv, hn h, inv_one]⟩,
     Subtype.ext (Units.mul_inv (κ h)), Subtype.ext (Units.inv_mul (κ h))⟩
 
-theorem coe_cOE (κ : Γ p → (Qp p)ˣ) (hm : ∀ h, ((κ h : (Qp p)ˣ) : Qp p) ∈ E)
-    (hn : ∀ h, ‖((κ h : (Qp p)ˣ) : Qp p)‖ = 1) (h : Γ p) : ((cOE E κ hm hn h : OE E) : Qp p) = κ h := rfl
-
 theorem coe_cOE_inv (κ : Γ p → (Qp p)ˣ) (hm : ∀ h, ((κ h : (Qp p)ˣ) : Qp p) ∈ E)
     (hn : ∀ h, ‖((κ h : (Qp p)ˣ) : Qp p)‖ = 1) (h : Γ p) :
     ((((cOE E κ hm hn h)⁻¹ : (OE E)ˣ) : OE E) : Qp p) = ((κ h)⁻¹ : (Qp p)ˣ) := rfl

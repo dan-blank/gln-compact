@@ -378,8 +378,6 @@ def intertwinedSubring {S : Type} [CommRing S] (φ : S →+* R n) (ψ : S →+* 
     exact fun X v => by rw [zero_smul, map_zero, zero_smul]
   neg_mem' h := by simp only [Set.mem_ofPred_eq, map_neg]; exact intertwines_neg τ n h
 
-theorem mem_intertwinedSubring₂ {S : Type} [CommRing S] (φ : S →+* R n) (ψ : S →+* R' n) (s : S) : s ∈ intertwinedSubring τ n φ ψ ↔ IsIntertwined τ n (φ s) (ψ s) :=
-  Iff.rfl
 end
 
 section

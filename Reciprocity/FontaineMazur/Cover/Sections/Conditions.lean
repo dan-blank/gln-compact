@@ -137,32 +137,6 @@ theorem Vanishes.farRank_le (v : Vanishes V X d S t Y Γ D e) (hD : IsDivisor D)
   linarith [mul_le_mul_of_nonneg_left (relVal_triangle (X.old Γ) N (kernel X S t Y ψ)) pos.le,
     mul_le_mul_of_nonneg_left near b, mul_nonneg hS.pos.le (relVal_nonneg N (kernel X S t Y ψ))]
 
-theorem vanishes_of_conditions {ι : Type*} {s : Finset ι} {D : ι → Pt K → ℝ} {Z : ι → W.Sub}
-    (hD : ∀ i ∈ s, IsDivisor (D i)) (disjoint : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ x, D i x = 0 ∨ D j x = 0)
-    (le : ∀ i ∈ s, Γ ≤ t.left (S (D i)) ⊔ t.right (Z i)) :
-    Vanishes V X d S t Y Γ (∑ i ∈ s, D i) (∑ i ∈ s, lengthMod (X.farDepth V (D i)) (X.old (Z i)) Y) := by
-  classical
-  induction s using Finset.induction with
-  | empty => exact vanishes_zero hS
-  | insert i s hi ih =>
-    simp only [Finset.forall_mem_insert] at hD disjoint le
-    rw [Finset.sum_insert hi, Finset.sum_insert hi, add_comm (D i), add_comm (lengthMod ..)]
-    refine (ih hD.2 (fun j hj => (disjoint.2 j hj).2) le.2).add hS (.sum hD.2) hD.1
-      (fun x => or_iff_not_imp_right.2 fun ne => ?_) le_rfl le.1
-    rw [Finset.sum_apply]
-    exact Finset.sum_eq_zero fun j hj => (disjoint.1.2 j hj (fun e => hi (e ▸ hj)) x).resolve_left ne
-
 end Sections
-
-theorem IsWeakCurve.farRank_le_of_conditions (hS : IsWeakCurve V d S) [IsSpace W] (t : Tensor E W T) {ι : Type*}
-    {s : Finset ι} {D : ι → Pt K → ℝ} {Z : ι → W.Sub} {Γ : T.Sub} {Y : (X.farBundle W).Sub} {h : ℝ}
-    (hD : ∀ i ∈ s, IsDivisor (D i)) (disjoint : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → ∀ x, D i x = 0 ∨ D j x = 0)
-    (le : ∀ i ∈ s, Γ ≤ t.left (S (D i)) ⊔ t.right (Z i)) (hY : Y.DegGE (-h)) :
-    (∑ i ∈ s, deg (D i) - d) * X.farRank d S t Γ Y ≤ h + ∑ i ∈ s, lengthMod (X.farDepth V (D i)) (X.old (Z i)) Y := by
-  rw [← deg_sum fun i hi => (hD i hi).integrable]
-  rcases lt_or_ge d (deg (∑ i ∈ s, D i)) with lt | ge
-  · simpa using (Sections.vanishes_of_conditions (Y := Y) hS hD disjoint le).farRank_le hS (.sum hD) hY lt
-  · exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 ge) (hS.farRank_nonneg t Γ Y)).trans
-      (add_nonneg (by linarith [hY.nonpos]) (Finset.sum_nonneg fun _ _ => lengthMod_nonneg ..))
 
 end FontaineMazurTheory.Cover

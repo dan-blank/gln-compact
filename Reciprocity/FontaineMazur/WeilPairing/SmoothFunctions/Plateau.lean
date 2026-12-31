@@ -16,16 +16,6 @@ def plateau (w a b u : ℝ) : ℝ := smoothTransition ((u - a) / w) - smoothTran
 theorem plateau_add_plateau (w a b c : ℝ) : plateau w a b + plateau w b c = plateau w a c := by
   ext; simp [plateau]
 
-theorem sum_plateau (w : ℝ) (t : ℕ → ℝ) (n : ℕ) :
-    ∑ i ∈ Finset.range n, plateau w (t i) (t (i + 1)) = plateau w (t 0) (t n) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, ih, plateau_add_plateau]
-
-theorem translate_plateau (c w a b : ℝ) :
-    translate c (plateau w a b) = plateau w (a + c) (b + c) := by
-  ext; simp [plateau, sub_sub, add_comm]
-
 theorem plateau_mono (hw : 0 < w) {a' b' : ℝ} (ha : a' ≤ a) (hb : b ≤ b') :
     plateau w a b ≤ plateau w a' b' := fun _ =>
   sub_le_sub (smoothTransition.monotone (by gcongr)) (smoothTransition.monotone (by gcongr))
@@ -178,9 +168,6 @@ theorem cutoff_of_le_abs (h : n + 1 ≤ |u|) : cutoff n D u = 0 := by
 theorem cutoff_of_eq_zero (h : D u = 0) : cutoff n D u = 0 := by simp [cutoff, h]
 
 theorem cutoff_add (n : ℕ) (D E : ℝ → ℝ) : cutoff n (D + E) = cutoff n D + cutoff n E := mul_add ..
-
-theorem cutoff_smul (n : ℕ) (c : ℝ) (D : ℝ → ℝ) : cutoff n (c • D) = c • cutoff n D :=
-  mul_smul_comm ..
 
 theorem cutoff_mono {E : ℝ → ℝ} (h : D ≤ E) (n : ℕ) : cutoff n D ≤ cutoff n E :=
   mul_le_mul_of_nonneg_left h (plateau_nonneg one_pos (ends_le n))

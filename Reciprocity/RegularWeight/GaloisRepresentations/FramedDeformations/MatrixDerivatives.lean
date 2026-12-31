@@ -41,9 +41,6 @@ theorem lmul_zero (P : BlockMatrix₃ m Λ) : lmul P (0 : BlockMatrix₃ m Dm) =
 theorem rmul_zero (P : BlockMatrix₃ m Λ) : rmul (0 : BlockMatrix₃ m Dm) P = 0 := by
   ext a b
   simp [rmul]
-theorem lmul_add (P : BlockMatrix₃ m Λ) (Y Y' : BlockMatrix₃ m Dm) : lmul P (Y + Y') = lmul P Y + lmul P Y' := by
-  ext a b
-  simp [lmul, smul_add, Finset.sum_add_distrib]
 theorem rmul_add (Y Y' : BlockMatrix₃ m Dm) (P : BlockMatrix₃ m Λ) : rmul (Y + Y') P = rmul Y P + rmul Y' P := by
   ext a b
   simp [rmul, smul_add, Finset.sum_add_distrib]
@@ -129,9 +126,6 @@ theorem der_one (h : IsDer x σ) : σ 1 = 0 := by simpa using h.mul 1 1
 theorem der_sum (h : IsDer x σ) {ι : Type} (s : Finset ι) (g : ι → R) :
     σ (∑ i ∈ s, g i) = ∑ i ∈ s, σ (g i) :=
   map_sum (AddMonoidHom.mk' σ h.add) g s
-theorem der_sub (h : IsDer x σ) (a b : R) : σ (a - b) = σ a - σ b :=
-  (AddMonoidHom.mk' σ h.add).map_sub a b
-
 theorem der_mat_mul (h : IsDer x σ) (A B : BlockMatrix₃ m R) :
     (A * B).map σ = lmul (A.map x) (B.map σ) + rmul (A.map σ) (B.map x) := by
   ext a b

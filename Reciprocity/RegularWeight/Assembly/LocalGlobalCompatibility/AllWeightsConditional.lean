@@ -12,9 +12,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.WeightedPoints.Statement
 import Reciprocity.RegularWeight.HeckeAlgebras.Congruences.ChainRingValuation
 import Reciprocity.RegularWeight.GaloisRepresentations.AllWeights.RingComparison
 namespace WeightedShifting.AllWeightsAssembly
-theorem kD : DeepLevelAnnihilation₂ := deepLevelAnnihilation_of_killDiv killDiv_holds
-theorem kA : ProductFamilyAnnihilation := killsProductIdeal_of killDiv_holds killPr_holds
-theorem twistedAnnihilation_holds : TwistedAnnihilation := twistedAnnihilation_of_killDiv_of_twistMap killDiv_holds twEMap_holds
 theorem gamEx : GamEx := gamEx_of_nz nz_holds
 theorem parametricDegreeShiftLocalGlobal_of (hK : IdealPowersAnnihilateCohomology) (hP : WeightedPointsKillIdeal) : ParametricDegreeShiftLocalGlobal :=
   parametricDegreeShiftOfInputs_holds hK hP pulll_holds central_action_unitary_holds gamEx sepTh_holds thetaH_holds taylorWilesData_transfer_holds liftingTheExponentPlaces_holds goodOf_holds

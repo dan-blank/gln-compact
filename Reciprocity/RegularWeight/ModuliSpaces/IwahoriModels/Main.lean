@@ -347,9 +347,6 @@ theorem chainTwist_wdP (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) 
 theorem chainTwist_multiplicative_step (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) = 0) (T : ChainTwist C τ) {a b : ℕ} (h : C.StM κ a b) : T.C'.StM κ a b := by
   obtain ⟨x, hP, hx1, hx2⟩ := h
   exact chainTwist_exists_kernel_point K hl T ⟨x, hP, hx1, hx2⟩
-theorem chainTwist_etale_step (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) = 0) (T : ChainTwist C τ) {a b : ℕ} (h : C.StE κ a b) : T.C'.StE κ a b := by
-  obtain ⟨x, hP, hx1, hx2⟩ := h
-  exact chainTwist_exists_kernel_point K hl T (a := b) (b := a) ⟨x, hP, hx1, hx2⟩
 theorem chainTwist_step_relation (K : IwahoriModel.LocalIsogenyCalculus) (hl : (L.l : κ) = 0) (T : ChainTwist C τ) {a a' : ℕ} {b : O}
     {ρ : Hom (C.y a).Y.X (C.y a').Y.X} (hc : Hom.comp (C.y a').f (End.h (X.i b)) = Hom.comp ρ (C.y a).f)
     {ρ' : Hom (T.C'.y a).Y.X (T.C'.y a').Y.X} (hm : (T.τa a).Map (T.τa a') ρ ρ') :
@@ -1752,12 +1749,6 @@ theorem heckeCorrMapExists_holds : HeckeCorrMapExists := heckeCorr_map_exists hk
 theorem heckeCorrCompatPrimeToL_holds : HeckeCorrCompatPrimeToL := heckeCorrCompatPrimeToL_of_mapExists heckeCorrMapExists_holds
 theorem stepType_preserved_by_primeTo_hecke (hD : UnitaryVanishing.DK) (hM : UnitaryVanishing.ModelSchemeHypotheses) : StepTypesPreserved :=
   step_types_preserved UnitaryVanishing.rkAll hD hM.kerPt hM.grpM hM.chainExists hM.dvrPoint hM.levelModelExists hM.levelModelPoints heckeCorrCompatPrimeToL_holds hkIsogU
-theorem van (hZ : UnitaryVanishing.MainZ) (hD : UnitaryVanishing.DK) (hM : UnitaryVanishing.ModelSchemeHypotheses) (hGW : UnitaryVanishing.ModelSystemExists) (hKT : UnitaryVanishing.GenericFibrePointsExist) (hRot : UnitaryVanishing.RotationChainOfWords)
-    (hE : UnitaryVanishing.EndAbs) (hR : UnitaryVanishing.RestAll) (hC : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.UniformAbstractVanishing (ZMod (p ^ k)) p)
-    (hG : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.GenEq (ZMod (p ^ k)))
-    (hMd : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.ModelProperties (ZMod (p ^ k)) p) (hL : NearbyCycles.PointLiftingOverAlgebraicNumbers) (hSP : NearbyCycles.SpreadPhi) (hSD : NearbyCycles.SpecialisationAtGaloisLevel)
-    (hSM : NearbyCycles.SpecialisationForSmoothModel) (hER : ∀ p : ℕ, p.Prime → NearbyCycles.ExtRot p) (hEF : NearbyCycles.ExtFin) : UnitaryVanishing.Van :=
-  van_ofA heckeCorrMapExists_holds (stepType_preserved_by_primeTo_hecke hD hM) hZ hD hM hGW hKT hRot hE hR hC hG hMd hL hSP hSD hSM hER hEF
 end IwahoriModel
 end
 section
@@ -1766,7 +1757,6 @@ namespace UnitaryVanishing
 open IwahoriModel (Rank)
 variable [Rank]
 theorem locD : LocalIsogenyTheory := locD_of rkAll.basicHypotheses rkAll.rkCalc rkAll.nilCalc rkAll.factP rkAll.rsysW rkAll.latT
-theorem geometricSystem_exists : ModelSystemExists := modelSystemExists_of_dk_pk (statement_of_hypotheses locD) (pointData_all locD)
 theorem van_ofD (hC : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.UniformAbstractVanishing (ZMod (p ^ k)) p) : Van :=
   van_ofC locD HDone.endAbs IwahoriModel.heckeCorrMapExists_holds (IwahoriModel.stepType_preserved_by_primeTo_hecke (statement_of_hypotheses locD) (mk_all (statement_of_hypotheses locD))) hC
 end UnitaryVanishing

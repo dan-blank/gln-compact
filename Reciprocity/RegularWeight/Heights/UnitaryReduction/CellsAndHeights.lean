@@ -1240,8 +1240,6 @@ theorem mem_prodGL_integral_of_mem_prodUU {k : UUa E} (hk : k ∈ unitaryProduct
       simp [unitaryLocalComponent, reindexGL₃, ArithmeticGroupCohomology.localComponentGL]
     rwa [e] at h
 
-theorem rat_val (γ : UUq E) : (rationalToAdelicUnitary₂ E γ).1 = rationalToFiniteAdelic γ.1 := rfl
-
 theorem out_mul (K : Subgroup (UUa E)) (g : UUa E) :
     ∃ k ∈ K, Quotient.out (s := QuotientGroup.leftRel K) (IntegralDuality.cosMk (rationalToAdelicUnitary₂ E) K g : ArithmeticGroupCohomology.Top.Cos (rationalToAdelicUnitary₂ E) K) = g * k := by
   refine ⟨g⁻¹ * Quotient.out (s := QuotientGroup.leftRel K) (IntegralDuality.cosMk (rationalToAdelicUnitary₂ E) K g : ArithmeticGroupCohomology.Top.Cos (rationalToAdelicUnitary₂ E) K), ?_,

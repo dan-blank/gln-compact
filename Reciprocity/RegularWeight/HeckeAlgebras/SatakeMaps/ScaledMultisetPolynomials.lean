@@ -427,9 +427,6 @@ theorem core_holds : CyclotomicTwistStatements.Core := by
 
 end WeightedShifting.CyclotomicTwistCore
 
-namespace WeightedShifting
-theorem divGal_closed : DivGal := divGal_holds CyclotomicTwistCore.core_holds
-end WeightedShifting
 end
 end
 section

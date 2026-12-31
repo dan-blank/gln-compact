@@ -41,9 +41,6 @@ theorem congr {A' A : IntegralModel₂ O K} {s' : TruncationPiece A'.M} {s : Tru
   obtain ⟨ρ₀, h0, he⟩ := h
   exact ⟨ρ₀, h0, fun x hx x' hx' => (he x hx x' hx').trans (e x hx x' hx')⟩
 
-theorem congr_map {A' A : IntegralModel₂ O K} {s' : TruncationPiece A'.M} {s : TruncationPiece A.M} {T T₂ : ∀ b, HS Λ A' s' b →ₗ[Λ] HS Λ A s b}
-    {ρ : A.SpecialFibrePoints₂ → A'.SpecialFibrePoints₂ →₀ ℤ} (h : IsRealisedByKernelLocallyClosed Rl s' s T ρ) (e : T = T₂) : IsRealisedByKernelLocallyClosed Rl s' s T₂ ρ := e ▸ h
-
 theorem lin_eq_on {A' A : Type} {L' : Set A'} (ρ₀ ρ' : A' → A →₀ ℤ) (v : A' →₀ ℤ) (x'' : A)
     (hv : ∀ x', v x' ≠ 0 → x' ∈ L') (he : ∀ x' ∈ L', ρ₀ x' x'' = ρ' x' x'') : lin ρ₀ v x'' = lin ρ' v x'' := by
   simp only [lin, Finsupp.linearCombination_apply, Finsupp.sum_apply]
@@ -154,13 +151,6 @@ theorem injOn_preimage_parahoricOpen (c : IwahoriCoverData.SwapTransportData Λ 
   intro x₁ h₁ x₂ _ he
   have : IsIso (c.μP.a ∣_ w.YP) := c.fineP _ _ _ w.lim
   exact PointMapFunctoriality.closedPoint_map_inj_of_mem_isoLocus c.μP.a c.μP.ov w.YP ((h.md O K hl hL).1 c.μP.B).2.2.2.2.2.1 h₁ he
-
-include h hl hL in
-theorem injOn_preimage_cellOpen (c : IwahoriCoverData.SwapTransportData Λ w b) : Set.InjOn (fun x : c.μ.B.SpecialFibrePoints₂ => x.map c.μ.a c.μ.ov)
-    ((fun x : c.μ.B.SpecialFibrePoints₂ => x.map c.μ.a c.μ.ov) ⁻¹' {x₀ : S.X.SpecialFibrePoints₂ | x₀.pt ∈ S.Y d}) := by
-  intro x₁ h₁ x₂ _ he
-  have := c.isoX
-  exact PointMapFunctoriality.closedPoint_map_inj_of_mem_isoLocus c.μ.a c.μ.ov (S.Y d) ((h.md O K hl hL).1 c.μ.B).2.2.2.2.2.1 h₁ he
 
 include h hl hL in
 theorem injOn_parahoric_locallyClosed (c : IwahoriCoverData.SwapTransportData Λ w b) : Set.InjOn (fun x : c.μP.B.SpecialFibrePoints₂ => x.map c.μP.a c.μP.ov) {x | x.pt ∈ c.sP.L} :=

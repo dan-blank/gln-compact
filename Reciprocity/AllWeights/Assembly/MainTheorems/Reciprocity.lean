@@ -1,9 +1,8 @@
 import Reciprocity.AllWeights.Assembly.MainTheorems.ConditionalReciprocity
 import Reciprocity.AllWeights.Assembly.MainTheorems.BaseHypothesesProof
-import Reciprocity.AllWeights.Assembly.MainTheorems.TransferTheorems
+import Reciprocity.AllWeights.AutomorphicForms.Transfers.Main
+import Reciprocity.AllWeights.AutomorphicForms.Transfers.EveryField
 
 theorem ReciprocityAllWeights.MainTheorems₅.reciprocity : GeneralLinearForms.AdelicTransferComparison.Transfers ∧ (GeneralLinearForms.InfinitesimalCharacterComparison.Claim → ReciprocityAllWeights.GaloisAwayFromEll.Reciprocity ∧ ReciprocityAllWeights.CorrespondenceIsUnique ∧ ReciprocityAllWeights.GaloisAwayFromEll.AwayFromEll ∧
     ReciprocityAllWeights.GaloisConjugates.AlgebraicFormsAreArithmetic ∧ ReciprocityAllWeights.LocalGlobalCompatibility.Untwisted ∧ ReciprocityAllWeights.LocalGlobalCompatibility.GoodPlaces) :=
   ⟨ReciprocityAllWeights.transfers, ReciprocityAllWeights.ClosingBase.reciprocity ReciprocityAllWeights.base ReciprocityAllWeights.exactInductionAndTransfers_holds⟩
-
-theorem ReciprocityAllWeights.MainTheorems₅.everyField : ReciprocityAllWeights.EveryField ∧ ReciprocityAllWeights.PureOverEveryField := ReciprocityAllWeights.ClosingBase.everyField ReciprocityAllWeights.base ReciprocityAllWeights.exactInductionAndTransfers_holds

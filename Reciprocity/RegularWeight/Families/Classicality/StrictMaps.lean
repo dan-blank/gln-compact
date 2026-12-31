@@ -317,10 +317,5 @@ namespace PhiModuleTheory.O
 
 theorem resolution_splicing_holds : ResolutionSplicing := poRes genIso genChain PhiModuleTheory.D.subQ
 
-theorem clAsmP : ClAsm := clAsm genIso PhiModuleTheory.D.subQ
-
-theorem classicality_ingredients_hold : GenIso ∧ GenChain ∧ ResolutionSplicing ∧ DegreePreservingMapStrict ∧ TriangularKernels ∧ ClAsm :=
-  ⟨genIso, genChain, resolution_splicing_holds, degreePreservingMapStrict₂, triK, clAsmP⟩
-
 end PhiModuleTheory.O
 end

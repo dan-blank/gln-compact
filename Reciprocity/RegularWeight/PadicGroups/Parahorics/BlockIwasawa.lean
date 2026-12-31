@@ -142,8 +142,6 @@ namespace WeightedShifting
 theorem locIw_holds : LocalIwasawaDecomposition₂ := fun _ _ _ _ a b p hp =>
   ⟨ParabolicIwasawa.exists_blockParabolic_iwasawa (a + b) a, IntegralBlockDiagonal.map_eq a b p hp⟩
 
-theorem levMem_holds : LevMem := fun _ _ _ _ K x => LeftCosetSum.mem_iff K x
-
 end WeightedShifting
 end
 end

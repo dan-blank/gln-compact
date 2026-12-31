@@ -118,8 +118,6 @@ theorem _root_.FontaineMazurTheory.Pt.central_add (u v : ℝ) : (.central (u + v
 theorem _root_.FontaineMazurTheory.Pt.central_neg (u : ℝ) : (.central (-u) : Pt K) = (.central u)⁻¹ := by ext <;> simp
 theorem _root_.FontaineMazurTheory.Pt.central_mul_sheet (x : Pt K) : .central x.u * ⟨0, x.sheet⟩ = x := by ext <;> simp
 
-theorem base_le_base : (base c : Pt K → ℝ) ≤ base c' ↔ c ≤ c' := ⟨fun h u => h ⟨u, 1⟩, base_mono⟩
-
 @[simp] theorem left_apply (x : Pt K) (D : Pt K → ℝ) (y : Pt K) : left x D y = D (x⁻¹ * y) := rfl
 @[simp] theorem right_apply (k : Pt K) (D : Pt K → ℝ) (y : Pt K) : right k D y = k.freq * D (y * k) := rfl
 @[simp] theorem reflect_apply (D : Pt K → ℝ) (y : Pt K) : reflect D y = y.freq⁻¹ * D y⁻¹ := rfl
@@ -132,11 +130,9 @@ variable (x y k : Pt K) (D D' : Pt K → ℝ) (a u : ℝ) (c : ℝ → ℝ) (s :
 @[simp] theorem left_zero : left x 0 = 0 := rfl
 theorem left_add : left x (D + D') = left x D + left x D' := rfl
 theorem left_sub : left x (D - D') = left x D - left x D' := rfl
-theorem left_neg : left x (-D) = -left x D := rfl
 theorem left_smul : left x (a • D) = a • left x D := rfl
 theorem left_sup : left x (D ⊔ D') = left x D ⊔ left x D' := rfl
 theorem left_inf : left x (D ⊓ D') = left x D ⊓ left x D' := rfl
-theorem left_abs : left x |D| = |left x D| := rfl
 theorem left_sum : left x (∑ i ∈ s, F i) = ∑ i ∈ s, left x (F i) := by ext; simp
 theorem left_base : left x (base c) = base (translate x.u c) := by ext; simp [neg_add_eq_sub]
 
@@ -145,12 +141,9 @@ theorem left_base : left x (base c) = base (translate x.u c) := by ext; simp [ne
 @[simp] theorem right_zero : right k 0 = 0 := by ext; simp
 theorem right_add : right k (D + D') = right k D + right k D' := by ext; simp [mul_add]
 theorem right_sub : right k (D - D') = right k D - right k D' := by ext; simp [mul_sub]
-theorem right_neg : right k (-D) = -right k D := by ext; simp
 theorem right_smul : right k (a • D) = a • right k D := by ext; simp [mul_left_comm]
 theorem right_sup : right k (D ⊔ D') = right k D ⊔ right k D' := by ext; exact mul_max_of_nonneg _ _ k.frequency_pos₂.le
 theorem right_inf : right k (D ⊓ D') = right k D ⊓ right k D' := by ext; exact mul_min_of_nonneg _ _ k.frequency_pos₂.le
-theorem right_abs : right k |D| = |right k D| := by ext; simp [abs_of_pos k.frequency_pos₂]
-theorem right_sum : right k (∑ i ∈ s, F i) = ∑ i ∈ s, right k (F i) := by ext; simp [Finset.mul_sum]
 theorem right_base : right k (base c) = base (k.freq • translate (-k.u) c) := by ext; simp
 theorem right_left : right k (left x D) = left x (right k D) := by ext; simp [mul_assoc]
 theorem right_central : right (.central u) D = exp u • left (.central (-u)) D := by
@@ -159,7 +152,6 @@ theorem right_central : right (.central u) D = exp u • left (.central (-u)) D 
 @[simp] theorem reflect_reflect : reflect (reflect D) = D := by ext y; simp [y.frequency_pos₂.ne']
 @[simp] theorem reflect_zero : reflect (0 : Pt K → ℝ) = 0 := by ext; simp
 theorem reflect_add : reflect (D + D') = reflect D + reflect D' := by ext; simp [mul_add]
-theorem reflect_sub : reflect (D - D') = reflect D - reflect D' := by ext; simp [mul_sub]
 theorem reflect_smul : reflect (a • D) = a • reflect D := by ext; simp [mul_left_comm]
 theorem reflect_base : reflect (base c : Pt K → ℝ) = base (Weil.reflect c) := by ext; simp [Weil.reflect, Pt.freq, exp_neg]
 theorem reflect_left : reflect (left x D) = right x (reflect D) := by ext y; simp; field_simp
@@ -302,9 +294,6 @@ theorem wt_add (h : Integrable fun x => x.freq * D x) (h' : Integrable fun x => 
 theorem wt_sub (h : Integrable fun x => x.freq * D x) (h' : Integrable fun x => x.freq * D' x) :
     wt (D - D') = wt D - wt D' := by simpa [wt, mul_sub] using integral_sub h h'
 
-theorem wt_sum (h : ∀ i ∈ s, Integrable fun x => x.freq * F i x) : wt (∑ i ∈ s, F i) = ∑ i ∈ s, wt (F i) := by
-  simpa [wt, Finset.mul_sum] using integral_finset_sum s h
-
 theorem integrable_continuous_mul {f : Pt K → ℝ} (hf : Continuous f) (h : Integrable D) (cpt : HasCompactSupport D) :
     Integrable fun x => f x * D x :=
   (h.integrableOn.continuousOn_mul hf.continuousOn cpt).integrable_of_forall_notMem_eq_zero fun x hx => by
@@ -329,7 +318,6 @@ include h
 
 theorem apply_nonneg (x : Pt K) : 0 ≤ D x := h.nonneg x
 protected theorem deg_nonneg : 0 ≤ deg D := deg_nonneg h.1
-protected theorem wt_nonneg : 0 ≤ wt D := wt_nonneg h.1
 protected theorem smul (ha : 0 ≤ a) : IsDivisor (a • D) := ⟨smul_nonneg ha h.1, h.2.smul a⟩
 protected theorem left (x : Pt K) : IsDivisor (left x D) := ⟨left_nonneg x h.1, integrable_left x h.2⟩
 protected theorem right (k : Pt K) : IsDivisor (right k D) := ⟨right_nonneg k h.1, integrable_right k h.2⟩

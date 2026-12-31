@@ -51,14 +51,6 @@ def EquivariantFunctions.val (f : EquivariantFunctions a Z X) : Z → X := Subty
 end
 
 section
-variable {S T Γ 𝒬 ℋ : Type} [CommRing S] [CommRing T] [Algebra S T] [Group Γ] [Group 𝒬] [Group ℋ] {K : Subgroup ℋ}
-structure IsFn (a : (Level.triv S K).Act T) (Z : Type) [MulAction ℋ Z] [MulAction Γ Z] (j : 𝒬 →* ℋ)
-    (𝒩 : ModuleCat.{0} S ⥤ Rep.{0} T (Γ × 𝒬)) (e : ∀ X, (𝒩.obj X).V ≃ₗ[T] EquivariantFunctions a Z X) : Prop where
-  act : ∀ X γ h f z, (e X ((𝒩.obj X).ρ (γ, h) f)).val z = (e X f).val (γ⁻¹ • (j h)⁻¹ • z)
-  nat : ∀ {X Y} (φ : X ⟶ Y) f z, (e Y ((𝒩.map φ).hom f)).val z = φ.hom ((e X f).val z)
-end
-
-section
 variable {F : Type} [Field F] [NumberField F] {q : ℕ} (w : Fin q → HeightOneSpectrum (𝓞 F)) (m : ℕ)
 abbrev PlaceRankIndex (q m : ℕ) : Type := Fin q × Fin m
 instance (q m : ℕ) : MulAction (NormFunctor.WQ q m) (PlaceRankIndex q m) := weylProductAction q m
@@ -69,20 +61,6 @@ instance (T : Type) [CommRing T] (q m M : ℕ) : MulSemiringAction (NormFunctor.
 def laurentDeltaUnit (T : Type) [CommRing T] (q m M : ℕ) (z : PlaceRankIndex q m) : (LevelLaurentRing T q m M)ˣ := diamondLaurentDeltaUnit z
 def levelLaurentUnit (T : Type) [CommRing T] (q m M : ℕ) (z : PlaceRankIndex q m) : (LevelLaurentRing T q m M)ˣ := tUnit z
 variable {w m} {S T Γ : Type} [CommRing S] [CommRing T] [Algebra S T] [Group Γ] {M : ℕ} (ϖ u : ∀ i, (TameTaylorWilesSystems.Fv (w i))ˣ)
-abbrev auxiliaryPlacesRep (N : Rep.{0} T (Γ × GQ w m)) : Representation T (GQ w m) N.V := N.ρ.comp (MonoidHom.inr _ _)
-abbrev LvT (S T Γ : Type) [CommRing S] [CommRing T] [Algebra S T] [Group Γ] (q m M : ℕ) : Type 1 :=
-  IwahoriLevelFunctor S (LevelLaurentRing T q m M) Γ (PlaceRankIndex q m) (NormFunctor.WQ q m) ((algebraMap T (LevelLaurentRing T q m M)).comp (algebraMap S T)) M (laurentDeltaUnit T q m M)
-structure IsAuxiliaryLevel (𝒩 : ModuleCat.{0} S ⥤ Rep.{0} T (Γ × GQ w m)) (L : LvT S T Γ q m M)
-    (e : ∀ X, (L.C.obj X).V →+ (𝒩.obj X).V) : Prop where
-  inj : ∀ X, Function.Injective (e X)
-  rng : ∀ X y, y ∈ Set.range (e X) ↔ y ∈ fixedVectors₂ (auxiliaryPlacesRep (𝒩.obj X)) (IwahoriPowerSubgroupPi w m M)
-  nat : ∀ {X Y} (φ : X ⟶ Y) x, e Y ((L.C.map φ).hom x) = (𝒩.map φ).hom (e X x)
-  act : ∀ X γ x, e X ((L.C.obj X).ρ γ x) = (𝒩.obj X).ρ (γ, 1) (e X x)
-  sca : ∀ X (c : T) x, e X (algebraMap T (LevelLaurentRing T q m M) c • x) = c • e X x
-  dia : ∀ X z x, e X ((laurentDeltaUnit T q m M z : LevelLaurentRing T q m M) • x) = auxiliaryPlacesRep (𝒩.obj X) (diamondElementPi u z) (e X x)
-  upOperator : ∀ X (z : PlaceRankIndex q m) x, e X ((∏ i ∈ TameTaylorWilesSystems.firstS m (z.2.val + 1), (levelLaurentUnit T q m M (z.1, i) : LevelLaurentRing T q m M)) • x) =
-    hkG (auxiliaryPlacesRep (𝒩.obj X)) (IwahoriPowerSubgroupPi w m M) (IwahoriPowerSubgroupPi w m M) (piQ ϖ z.1 (TameTaylorWilesSystems.firstS m (z.2.val + 1))) (e X x)
-  weylOperator₃ : ∀ σ X x, e X (L.s σ X x) = hkG (auxiliaryPlacesRep (𝒩.obj X)) (IwahoriPowerSubgroupPi w m M) (IwahoriPowerSubgroupPi w m M) (permElementPi σ) (e X x)
 end
 
 end Classicality
@@ -157,11 +135,6 @@ def TwMaps : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒳 P 
 def ExtEx : Prop := ∀ (O A Γ : Type) [CommRing O] [CommRing A] [Algebra O A] [Group Γ] (U : Ultrafilter ℕ) (R₀ : ℕ → Type)
   [∀ n, CommRing (R₀ n)] [∀ n, Algebra O (R₀ n)] (𝒳₀ : PrimeToPFunctor O Γ U R₀) (I : Ideal A), (∀ n, 𝒳₀.s n = algebraMap O (R₀ n)) →
   𝒳₀.I.map (algebraMap O A) ≤ I → ∃ (𝒳 : PrimeToPFunctor A Γ U fun n => TensorExtensionRing O A (R₀ n)) (e : _), 𝒳.I = I ∧ IsExt 𝒳₀ 𝒳 e
-def VShift : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒞 P 𝒜 ℬ => ∀ (ι : Type) [Fintype ι] (ℰ : PrimeToPFunctor A Γ U R) (M : ℕ → ℕ) δ Pl
-  (g : ∀ n, R n) (q D : ℕ), IsElim (ι := ι) 𝒞 ℰ M δ Pl →
-  ((∀ j < q, KillsAllFiniteCohomology 𝒞 P 𝒜 ℬ j g) → ∀ j < q, KillsAllFiniteCohomology ℰ P 𝒜 ℬ j (g ^ (q + 1) ^ Fintype.card ι)) ∧
-  ((∀ j > D, KillsAllFiniteCohomology ℰ P 𝒜 ℬ j 1) → (∀ j > D, KillsAllFiniteCohomology 𝒞 P 𝒜 ℬ j 1) → (∀ j > q, KillsAllFiniteCohomology 𝒞 P 𝒜 ℬ j g) →
-    ∀ j > q, KillsAllFiniteCohomology ℰ P 𝒜 ℬ j (g ^ (D + 1) ^ Fintype.card ι))
 def NormsTransferKilling : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ ℰ P 𝒜 ℬ => ∀ (W : Type) [Group W] [Fintype W] [∀ n, MulSemiringAction W (R n)]
   (𝒟 : PrimeToPFunctor A Γ U fun n => InvariantRing (R n) W) s i (M : ProfiniteCoefficientModule A P.Δ) (θ : List (∀ n, MvPolynomial σ (InvariantRing (R n) W))) (j : ℕ), IsNorm ℰ 𝒟 s i →
   (∀ b, (((ℰ.tw P M).cy 𝒜 ℬ).kos (θ.map (upW W σ R))).KillsCohomology₂ U j (upW W σ R b) →
@@ -170,12 +143,6 @@ def NormsTransferKilling : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _
     (((𝒟.tw P M).cy 𝒜 ℬ).kos θ).KillsCohomology₂ U j b → (((ℰ.tw P M).cy 𝒜 ℬ).kos (θ.map (upW W σ R))).KillsCohomology₂ U j (cR σ f * upW W σ R b)) ∧
   ∀ (b : ∀ n, MvPolynomial σ (R n)) (w : W), (((ℰ.tw P M).cy 𝒜 ℬ).kos (θ.map (upW W σ R))).KillsCohomology₂ U j b →
     (((ℰ.tw P M).cy 𝒜 ℬ).kos (θ.map (upW W σ R))).KillsCohomology₂ U j fun n => MvPolynomial.map (MulSemiringAction.toRingHom W (R n) w) (b n)
-def KoszulFamilyChange : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒞 P 𝒜 ℬ => ∀ (ι : Type) [Fintype ι] (ℰ ℰ' : PrimeToPFunctor A Γ U R) (M : ℕ → ℕ) δ
-  (Pl Pl' : ∀ n, ι → R n) (N : ProfiniteCoefficientModule A P.Δ) (φ : List (∀ n, R n)) (θ : List (∀ n, MvPolynomial σ (R n))) (D : ℕ), 𝒞.Sees N →
-  IsElim 𝒞 ℰ M δ Pl → IsElim 𝒞 ℰ' M δ Pl' → (∀ (S : Set ι) n, CTv (𝒞.F n) (M n) (δ n) fun l => if l ∈ S then Pl n l else Pl' n l) →
-  (∀ n l, Pl n l - Pl' n l ∈ Ideal.span {x | ∃ y ∈ φ, y n = x}) → (∀ j > D, KillsAllFiniteCohomology 𝒞 P 𝒜 ℬ j 1) → (∀ j > D, KillsAllFiniteCohomology ℰ P 𝒜 ℬ j 1) →
-  ∃ e : ℕ, ∀ b, (∀ j, (((ℰ'.tw P N).cy 𝒜 ℬ).kos (φ.map (cR σ) ++ θ)).KillsCohomology₂ U j b) →
-    ∀ j, (((ℰ.tw P N).cy 𝒜 ℬ).kos (φ.map (cR σ) ++ θ)).KillsCohomology₂ U j (b ^ e)
 def KoszulNakayama : Prop := ForallRingSeqUltrafilter fun R _ U => ∀ (T : ComplexTower₂ R) (φ : List (∀ n, R n)) (z : Ideal (∀ n, R n)), z.IsPrime →
   (∀ x ∈ φ, ∃ b ∉ z, ∃ e : ℕ, ∀ j, T.KillsCohomology₂ U j (b * x ^ e)) → (T.OccursInCohomology U z ↔ (T.kos φ).OccursInCohomology U z)
 def Lev : Prop := TowerLongExactSequence → TwLaw → TwMaps → Coef → ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒳 P 𝒜 ℬ => ∀ (M : ProfiniteCoefficientModule A P.Δ) (a : σ) (ϖ u : A) (D : ℕ)
@@ -185,14 +152,6 @@ def Lev : Prop := TowerLongExactSequence → TwLaw → TwMaps → Coef → Foral
 def Five : Prop := ∀ (A R Γ : Type) [CommRing A] [CommRing R] [Group Γ] (F F' : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (τ : F ⟶ F') (ϖ : A)
   (k : ℕ), ϖ ^ k = 0 → ExF F → ExF F' → (∀ X : ModuleCat.{0} A, Finite X → (∀ v : X, ϖ • v = 0) → Function.Bijective (τ.app X).hom) →
   ∀ X : ModuleCat.{0} A, Finite X → Function.Bijective (τ.app X).hom
-def Devis : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒳 P 𝒜 ℬ =>
-  (∀ D, (∀ M : FiniteCoefficientModule A P.bare.Δ, (𝒳.I • ⊤ : Submodule A M.X) = ⊥ → ∀ j, (∃ c : ℕ, ∀ᶠ n in (U : Filter ℕ),
-      Finite (ComplexCohomology (cyC 𝒜 ℬ (indRep P.bare (𝒳.F n) M)) j) ∧ Nat.card (ComplexCohomology (cyC 𝒜 ℬ (indRep P.bare (𝒳.F n) M)) j) ≤ c) ∧
-      (D < j → ∀ᶠ n in (U : Filter ℕ), Subsingleton (ComplexCohomology (cyC 𝒜 ℬ (indRep P.bare (𝒳.F n) M)) j))) → FinAll 𝒳 P 𝒜 ℬ D) ∧
-  ∀ (𝒴 : PrimeToPFunctor A Γ U R) (τ : 𝒳.Nat 𝒴) (M : ProfiniteCoefficientModule A P.Δ) φ, 𝒴.I = 𝒳.I → 𝒳.Sees M → IsTowerHomOfNatMap P M τ φ →
-    (∀ (N : ProfiniteCoefficientModule A P.bare.Δ) ψ, (𝒳.I • ⊤ : Submodule A N.X) = ⊥ → IsTowerHomOfNatMap P.bare N τ ψ →
-      (ψ.cy (𝒜 := 𝒜) (ℬ := ℬ) (fun _ a => a) fun _ _ a => a).IsEventualQuasiIso U) →
-    (φ.cy (𝒜 := 𝒜) (ℬ := ℬ) (fun _ a => a) fun _ _ a => a).IsEventualQuasiIso U
 end T
 end Classicality
 end
@@ -417,9 +376,6 @@ def OccurrenceOfSwap : Prop := KoszulNakayama → ForallRingSeqUltrafilter fun R
   (∀ i, ∃ Φ : Polynomial O, Φ ≠ 0 ∧ ∀ j, (T.cone θ).KillsCohomology₂ U j (Φ.eval₂ α (x i))) →
   (∃ (e : ℕ) (c₀ : O), c₀ ≠ 0 ∧ ∀ b, (∀ j, (T'.kos (List.ofFn (fun i => x i - α (a i)) ++ [θ])).KillsCohomology₂ U j b) →
     ∀ j, (T.kos (List.ofFn (fun i => x i - α (a i)) ++ [θ])).KillsCohomology₂ U j ((α c₀ * b) ^ e)) → (T.cone θ).OccursInCohomology U z → (T'.cone θ).OccursInCohomology U z
-def PowOf : Prop := ForallTowerSetting fun A Γ 𝒢 σ Y _ _ _ _ U R _ 𝒳 P 𝒜 ℬ => ∀ (A₀ : Subring A) (R₀ : ∀ n, Subring (R n)) φ (M : ProfiniteCoefficientModule A P.Δ) (y : A),
-  PNat 𝒳 A₀ R₀ φ → IsTopologicallyNilpotentOn 𝒳.I M → IsPowerSeriesModuleOver A₀ M y →
-  Nonempty (ComplexTower₂.Pow U (subringCoeffPolynomials σ R₀) (𝒳.cy P 𝒜 ℬ M) (𝒳.cy P 𝒜 ℬ (filteredQuotientSMul M y)) (𝒳.al σ y))
 def ForallPackage (Φ : ∀ (O A Γ F ℋ Z : Type) [CommRing O] [CommRing A] [Algebra O A] [Group Γ] [Field F] [NumberField F] [Group ℋ] [MulAction ℋ Z]
     [MulAction Γ Z] (l q m h : ℕ) (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData F l q U) (𝒬 : GlobalLevelData Λ m ℋ) (J : Ideal A) (η : Fin h → A)
     (c : ℕ → PlaceRankIndex q m → Fin h → LaurentRingAtQ O q m), CochainPackage 𝒬 J Γ Z η c → Prop) : Prop :=

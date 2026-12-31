@@ -75,12 +75,6 @@ def LiftingWithWeightChange : Prop := ∀ (l : ℕ) [Fact l.Prime] (n₀ m : ℕ
     FieldTower₃ L L' ∧ Fd L' ∧ LinearlyDisjointFromGalois (kp L) (kp L') Y ∧ IsAttachedHalfExponent π ι (hf (n₀ * m)) R ∧ π.Wt wt ∧ WeightMatchesHodgeTate ι L' (hf (n₀ * m)) ν wt ∧
     Φ L' π
 
-def CrystallineLocalData : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K : Fld) [NumberField K] (μ μ' : HodgeTateWeightFamily p) (R R' : Rep (n * 1) (Ol p)),
-  1 < n → Fd K → DeRhamReciprocity.IsPotCrystallineWithWeights K μ R → DworkFamily.IsRegularHodgeTate (n * 1) μ → DeRhamReciprocity.IsPotCrystallineWithWeights K μ' R' → DeRhamReciprocity.IsBreakFreeDiagonalisable R → DeRhamReciprocity.IsBreakFreeDiagonalisable R' →
-  (∀ g ∈ Gal K, red R g = red R' g) →
-  ∃ (L : Fld) (𝒞 : FramedDeformation.LocalRepCondition p (n * 1)), DeRhamReciprocity.Ext K L K ∧ 𝒞.Inv ∧ SemistableCompatibility.WeightChangeHypothesisAtL L R' R μ' μ 𝒞
-
-
 end T
 
 structure WeightChangeGaloisSetting {l : ℕ} [Fact l.Prime] {n₀ mC : ℕ} (L' M : Fld) (R' : G → BlockMatrix₃ (n₀ * mC) (Ql l)) {u : ℕ} (h : Fin u → G) (δ : ℝ) {E : Cf l}

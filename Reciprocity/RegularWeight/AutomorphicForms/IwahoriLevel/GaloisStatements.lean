@@ -137,8 +137,6 @@ def integersInclusion {p : ℕ} [Fact p.Prime] (E : Cf p) : OE E →+* Ol p wher
   map_add' _ _ := rfl
 def ComparisonPlaces₃ (l c : ℕ) (E₀ : Fld) (S : Finset (Pl F)) : Set (Pl F) :=
   {w | w ∉ S ∧ cP w ≠ w ∧ UnitarySimilitudeShimura.SplitE E₀ w ∧ ¬ l ^ (c + 1) ∣ Ideal.absNorm w.asIdeal ^ 2 - 1}
-def OnW {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Finset (Pl F)} (W : Set (Pl F)) (t : HeckeRingGLAwayS p n S) : Prop :=
-  ∀ x ∈ t.vars, x.1.1 ∈ W
 def UnrOff (S : Finset (Pl F)) {m p : ℕ} [Fact p.Prime] (R : Rep m (Ol p)) : Prop :=
   ∀ (w : Pl F) (P : Ideal Zb), w ∉ S → TameTaylorWilesSystems.Ov w P → Unram F P R
 def KillsContractedIdeal {p : ℕ} [Fact p.Prime] {m : ℕ} {S : Finset (Pl F)} {E E' : Cf p} {K : ℕ} {ι : Type}
@@ -151,55 +149,11 @@ def bdI {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {E₀ : Fld} {a b : ℕ} 
   ((⨆ j ∈ Finset.Icc j₀ (j₀ + 2 * ((a + b : ℕ) : ℤ) + 1), (galoisPointVanishingIdeal p ι (X₁ j)).map (siegelSatake p a S j)).map (rename Sum.inl) ⊔
     (⨆ j ∈ Finset.Icc j₀ (j₀ + 2 * ((a + b : ℕ) : ℤ) + 1), (galoisPointVanishingIdeal p ι (X₂ j)).map (siegelSatake p b S j)).map (rename Sum.inr) ⊔
     Ideal.span {(p : LeviHeckeRing p a b S) ^ k}).comap (parabolicSatake p a b S)
-def LocalGlobalPoint : Prop := ∀ (m : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (S₀ : Finset (Pl F)) (qx : ℕ) (E : Cf p) (R' R₂ : Rep m (Ol p)) (c : ℕ) (j₀ : ℤ), 0 < m → UnitarySimilitudeShimura.Base F E₀ → IsLargePrimeExponent F p c 2 →
-  FiniteDimensional ℚ_[p] E → (∀ g ∈ Gal F, ∀ i i', ((AutomorphyLiftingStatement.gen R' g).val i i' : Ql p) ∈ OE E) → IsRep (Gal F) R' →
-  UnrOff S₀ R' → Submodule.span (Ql p) ((fun g => (AutomorphyLiftingStatement.gen R' g).val) '' FramedDeformation.CyclotomicTowerGroup p F) = ⊤ →
-  (∀ g ∈ Gal F, ∀ i i', ((AutomorphyLiftingStatement.gen R₂ g).val i i' : Ql p) ∈ OE E) → IsRep (Gal F) R₂ → UnrOff S₀ R₂ →
-  Submodule.span (Ql p) ((fun g => (AutomorphyLiftingStatement.gen R₂ g).val) '' FramedDeformation.CyclotomicTowerGroup p F) = ⊤ →
-  ∃ (ε' : ℝ → ℝ) (Kf : ℝ → ℕ → ℕ), (∀ ε > 0, 0 < ε' ε) ∧ ∀ (S : Finset (Pl F)), S₀ ⊆ S → (S \ S₀).card ≤ 2 * qx →
-  (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → ∀ (ε : ℝ) (K' K : ℕ), 0 < ε → Kf ε K' ≤ K → K' ≤ K →
-  ∀ (E' : Cf p) (hE : E ≤ E') (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K) (J : ℤ → Type) (_ : ∀ j, Fintype (J j))
-    (Xf : ∀ j, J j → GPt p ι E₀ (2 * m) S), FiniteDimensional ℚ_[p] E' → (∀ o, x (MvPolynomial.C o) = NormFunctor.mkT E' K (NormFunctor.incO hE o)) →
-    (∀ j i, UnrOff S (Xf j i).r) →
-    (∀ j, j₀ ≤ j → j ≤ j₀ + 2 * m + 1 → KillsContractedIdeal (m := m) (S := S) x ((galoisPointVanishingIdeal p ι (Xf j)).map (siegelSatake p m S j))) →
-    (∀ (w : Pl F) (hw : w ∈ ComparisonPlaces₃ p c E₀ S) (P : Ideal Zb) (φ : G), TameTaylorWilesSystems.Ov w P → IsFrob F P φ →
-      ∃ o : OE E', Ideal.Quotient.mk _ o = x (MvPolynomial.X (⟨w, hw.1, hw.2.1⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, true)) ∧
-        ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R' φ⁻¹).val.trace : Ql p)‖ ≤ ε' ε) →
-    (∀ (w : Pl F) (hw : w ∈ ComparisonPlaces₃ p c E₀ S) (hw' : cP w ∉ S ∧ cP (cP w) ≠ cP w) (P : Ideal Zb) (φ : G), TameTaylorWilesSystems.Ov w P → IsFrob F P φ →
-      ∃ o : OE E', Ideal.Quotient.mk _ o = x (MvPolynomial.X (⟨cP w, hw'.1, hw'.2⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, false)) ∧
-        ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R₂ φ⁻¹).val.trace : Ql p)‖ ≤ ε' ε) →
-    ∃ (ρ ρ₂ : G → Matrix (Fin m) (Fin m) (FramedDeformation.Trc E' K')) (κ : G → (FramedDeformation.Trc E' K')ˣ), IsHom (Gal F) ρ ∧ ρ 1 = 1 ∧ LocalLiftingRing.Sm (Gal F) ρ ∧
-      IsHom (Gal F) ρ₂ ∧ ρ₂ 1 = 1 ∧ LocalLiftingRing.Sm (Gal F) ρ₂ ∧ IsHom (Gal F) κ ∧ LocalLiftingRing.Sm (Gal F) κ ∧
-      (∀ (w : Pl F) (P : Ideal Zb) (φ : G), w ∉ S → TameTaylorWilesSystems.Ov w P → IsFrob F P φ →
-        ((κ φ⁻¹ : (FramedDeformation.Trc E' K')ˣ) : FramedDeformation.Trc E' K') = (Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K')) ∧
-      (∀ (w : Pl F) (P : Ideal Zb) (φ : G) (hw : w ∉ S ∧ cP w ≠ w) (hw' : cP w ∉ S ∧ cP (cP w) ≠ cP w) (j : ℤ),
-        UnitarySimilitudeShimura.SplitE E₀ w → TameTaylorWilesSystems.Ov w P → IsFrob F P φ → ∃ o₁ o₂ : OE E',
-          Ideal.Quotient.mk _ o₁ = x (MvPolynomial.X (⟨w, hw.1, hw.2⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, true)) ∧
-          Ideal.Quotient.mk _ o₂ = x (MvPolynomial.X (⟨cP w, hw'.1, hw'.2⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, false)) ∧
-          NormFunctor.mkT E' K' o₁ * (Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K') ^ m * ((κ φ⁻¹ ^ j : (FramedDeformation.Trc E' K')ˣ) : FramedDeformation.Trc E' K') +
-            NormFunctor.mkT E' K' o₂ * ((κ φ⁻¹ ^ (-j) : (FramedDeformation.Trc E' K')ˣ) : FramedDeformation.Trc E' K') =
-          (ρ φ⁻¹).trace * (Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K') ^ m * ((κ φ⁻¹ ^ j : (FramedDeformation.Trc E' K')ˣ) : FramedDeformation.Trc E' K') +
-            (ρ₂ φ⁻¹).trace * ((κ φ⁻¹ ^ (-j) : (FramedDeformation.Trc E' K')ˣ) : FramedDeformation.Trc E' K')) ∧
-      (∀ (w : Pl F) (P : Ideal Zb), w ∉ S → TameTaylorWilesSystems.Ov w P → ∀ g ∈ Ine P ⊓ Gal F, ρ g = 1 ∧ ρ₂ g = 1) ∧
-      (∀ g ∈ Gal F, ∀ i i', ∃ o : OE E', Ideal.Quotient.mk _ o = ρ g i i' ∧ ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R' g).val i i' : Ql p)‖ ≤ ε) ∧
-      (∀ g ∈ Gal F, ∀ i i', ∃ o : OE E', Ideal.Quotient.mk _ o = ρ₂ g i i' ∧ ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R₂ g).val i i' : Ql p)‖ ≤ ε) ∧
-      ∀ (w : Pl F) (hw : w ∈ ComparisonPlaces₃ p c E₀ S) (P : Ideal Zb) (φ : G) (i : Fin (m + 1)), 0 < (i : ℕ) → TameTaylorWilesSystems.Ov w P → IsFrob F P φ →
-        ∃ o : OE E', Ideal.Quotient.mk _ o = x (MvPolynomial.X (⟨w, hw.1, hw.2.1⟩, i, true)) ∧
-          ((Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K') ^ ((i : ℕ) * ((i : ℕ) - 1) / 2)) * Ideal.Quotient.mk _ o =
-            (-1) ^ (i : ℕ) * (ρ φ⁻¹).charpoly.coeff (m - i)
 def TaylorZ : Prop := ∀ (K Γ : Type) [Field K] [IsAlgClosed K] [CharZero K] [Group Γ] (N : ℕ) (T : Γ → K),
   (∀ Q : MvPolynomial Γ ℤ, (∀ (L : Type) [Field L] [CharZero L] (ρ : Γ →* Matrix (Fin N) (Fin N) L),
     MvPolynomial.eval (fun g => (ρ g).trace) (Q.map (Int.castRingHom L)) = 0) →
     MvPolynomial.eval T (Q.map (Int.castRingHom K)) = 0) →
   ∃ ρ : Γ →* Matrix (Fin N) (Fin N) K, (∀ g, (ρ g).trace = T g) ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep ρ
-def DivW : Prop := ∀ (K Γ : Type) [Field K] [IsAlgClosed K] [CharZero K] [Group Γ] (N : ℕ) (s ψ : Γ →* Kˣ)
-  (R : ℕ → Γ →* Matrix (Fin N) (Fin N) K), (∀ e : ℕ, 0 < e → s ^ e ≠ 1) →
-  (∀ e : ℕ, 0 < e → e ≤ (6 * N) ^ 2 → ψ ^ e ≠ 1) → (∀ i ≤ N + 1, AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep (R i)) →
-  (∀ i ≤ N + 1, ∀ g, ψ g ≠ 1 → (1 - (s g : K)) * ((R 0 g).trace - (R i g).trace) =
-    (1 - (s g : K) ^ i) * ((R 0 g).trace - (R 1 g).trace)) →
-  ∃ (a b : ℕ) (A : Γ →* Matrix (Fin a) (Fin a) K) (B : Γ →* Matrix (Fin b) (Fin b) K), a + b = N ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep A ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep B ∧
-    ∀ i ≤ N + 1, ∀ g, (R i g).trace = (A g).trace + (s g : K) ^ i * (B g).trace
 def ultrafilterNullSequences (p : ℕ) [Fact p.Prime] (U : Ultrafilter ℕ) : Set (ℕ → Ol p) :=
   {f | ∀ k : ℕ, ∀ᶠ n in (U : Filter ℕ), ‖((f n : Ol p) : Ql p)‖ ≤ ‖(p : Ql p)‖ ^ k}
 def ultrafilterNullIdeal (p : ℕ) [Fact p.Prime] (U : Ultrafilter ℕ) : Ideal (ℕ → Ol p) := Ideal.span (ultrafilterNullSequences p U)
@@ -232,96 +186,6 @@ def SeqRepH : Prop := ∀ (p : ℕ) [Fact p.Prime] (U : Ultrafilter ℕ) (H : Ty
   ∃ ρ : (ℕ → H) →* Matrix (Fin N) (Fin N) (AlgebraicClosure (FractionRing ((ℕ → Ol p) ⧸ ultrafilterNullIdeal p U))),
     AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep ρ ∧ ∀ γ, (ρ γ).trace = algebraMap (FractionRing ((ℕ → Ol p) ⧸ ultrafilterNullIdeal p U)) _
       (algebraMap ((ℕ → Ol p) ⧸ ultrafilterNullIdeal p U) (FractionRing ((ℕ → Ol p) ⧸ ultrafilterNullIdeal p U)) (Ideal.Quotient.mk (ultrafilterNullIdeal p U) fun n => t n (γ n)))
-def LocalGlobalLocalCondition : Prop := ∀ (m : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (E : Cf p) (R' R₂ : Rep m (Ol p)) (C : FramedDeformation.LocalRepCondition p (2 * m)) (χ : G → (Ol p)ˣ), 0 < m → UnitarySimilitudeShimura.Base F E₀ →
-  IsHom (Gal F) χ → ContinuousOn (fun g => (((χ g : (Ol p)ˣ) : Ol p) : Ql p)) (Gal F) →
-  IsRep (Gal F) R' → IsRep (Gal F) R₂ → ∀ a : ℕ, ∃ (Lb : ℕ) (ε₀ : ℝ), 0 < ε₀ ∧
-  ∀ (S : Finset (Pl F)) (K : ℕ) (E' : Cf p) (hE : E ≤ E') (x : MvPolynomial (IxG m S) (OE E) →+* FramedDeformation.Trc E' K) (J : Type)
-    (_ : Fintype J) (Y : J → GPt p ι E₀ (2 * m) S) (j' : ℤ) (ρ ρ₂ : G → Matrix (Fin m) (Fin m) (FramedDeformation.Trc E' K))
-    (κ : G → (FramedDeformation.Trc E' K)ˣ) (P : Ideal Zb), Lb ≤ K → P.IsMaximal → (p : Zb) ∈ P →
-    (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → (∀ o, x (MvPolynomial.C o) = NormFunctor.mkT E' K (NormFunctor.incO hE o)) →
-    (∀ (w : Pl F) (P' : Ideal Zb) (φ : G), w ∉ S → TameTaylorWilesSystems.Ov w P' → IsFrob F P' φ → ((χ φ⁻¹ : (Ol p)ˣ) : Ol p) = Ideal.absNorm w.asIdeal) →
-    (∀ X : Matrix (Fin m) (Fin m) (Ol p), ∃ y : G →₀ Ol p, (∀ h ∈ y.support, h ∈ Gal F) ∧
-      (y.sum fun h b => ((b : Ql p) * (((χ h ^ ((m : ℤ) + j') : (Ol p)ˣ) : Ol p) : Ql p)) • (AutomorphyLiftingStatement.gen R' h).val) =
-        ((p : Ql p) ^ a) • X.map ((↑) : Ol p → Ql p) ∧
-      (y.sum fun h b => ((b : Ql p) * (((χ h ^ (-j') : (Ol p)ˣ) : Ol p) : Ql p)) • (AutomorphyLiftingStatement.gen R₂ h).val) = 0) →
-    (∀ X : Matrix (Fin m) (Fin m) (Ol p), ∃ y : G →₀ Ol p, (∀ h ∈ y.support, h ∈ Gal F) ∧
-      (y.sum fun h b => ((b : Ql p) * (((χ h ^ ((m : ℤ) + j') : (Ol p)ˣ) : Ol p) : Ql p)) • (AutomorphyLiftingStatement.gen R' h).val) = 0 ∧
-      (y.sum fun h b => ((b : Ql p) * (((χ h ^ (-j') : (Ol p)ˣ) : Ol p) : Ql p)) • (AutomorphyLiftingStatement.gen R₂ h).val) =
-        ((p : Ql p) ^ a) • X.map ((↑) : Ol p → Ql p)) →
-    (∀ i, C F P (Y i).r) → (∀ i, UnrOff S (Y i).r) →
-    KillsContractedIdeal (m := m) (S := S) x ((galoisPointVanishingIdeal p ι Y).map (siegelSatake p m S j')) →
-    IsHom (Gal F) ρ → IsHom (Gal F) ρ₂ → IsHom (Gal F) κ → LocalLiftingRing.Sm (Gal F) ρ → LocalLiftingRing.Sm (Gal F) ρ₂ → LocalLiftingRing.Sm (Gal F) κ →
-    (∀ g ∈ Gal F, ∃ o : OE E', ((κ g : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K) = Ideal.Quotient.mk _ o ∧ (o : Ql p) = (((χ g : (Ol p)ˣ) : Ol p) : Ql p)) →
-    (∀ g ∈ Gal F, ∀ i i', ∃ o : OE E', Ideal.Quotient.mk _ o = ρ g i i' ∧ ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R' g).val i i' : Ql p)‖ ≤ ε₀) →
-    (∀ g ∈ Gal F, ∀ i i', ∃ o : OE E', Ideal.Quotient.mk _ o = ρ₂ g i i' ∧ ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R₂ g).val i i' : Ql p)‖ ≤ ε₀) →
-    (∀ (w : Pl F) (P' : Ideal Zb) (φ : G) (hw : w ∉ S ∧ cP w ≠ w) (hw' : cP w ∉ S ∧ cP (cP w) ≠ cP w),
-      UnitarySimilitudeShimura.SplitE E₀ w → TameTaylorWilesSystems.Ov w P' → IsFrob F P' φ →
-      x (MvPolynomial.X (⟨w, hw.1, hw.2⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, true)) *
-          (Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K) ^ m * ((κ φ⁻¹ ^ j' : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K) +
-        x (MvPolynomial.X (⟨cP w, hw'.1, hw'.2⟩, ⟨1 % (m + 1), Nat.mod_lt _ (Nat.succ_pos m)⟩, false)) *
-          ((κ φ⁻¹ ^ (-j') : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K) =
-      (ρ φ⁻¹).trace * (Ideal.absNorm w.asIdeal : FramedDeformation.Trc E' K) ^ m * ((κ φ⁻¹ ^ j' : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K) +
-        (ρ₂ φ⁻¹).trace * ((κ φ⁻¹ ^ (-j') : (FramedDeformation.Trc E' K)ˣ) : FramedDeformation.Trc E' K)) →
-    twistedTorsionCondition C χ (-((m : ℤ) + j')) F P E' (K - Lb)
-      (fun g => (ρ g).map (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.2 (pow_dvd_pow _ (Nat.sub_le K Lb)))))
-def BdPt : Prop := ∀ (a b : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (c : ℕ) (j₀ : ℤ) (S : ℕ → Finset (Pl F)) (U : Ultrafilter ℕ) (E E' : Cf p) (hE : E ≤ E') (Kn k : ℕ → ℕ)
-  (x : ∀ n, MvPolynomial (IxG (a + b) (S n)) (OE E) →+* FramedDeformation.Trc E' (Kn n)) (J₁ J₂ : ℕ → ℤ → Type) (_ : ∀ n j, Fintype (J₁ n j))
-  (_ : ∀ n j, Fintype (J₂ n j)) (X₁ : ∀ n j, J₁ n j → GPt p ι E₀ (2 * a) (S n)) (X₂ : ∀ n j, J₂ n j → GPt p ι E₀ (2 * b) (S n))
-  (ρ : (ℕ → G) → Matrix (Fin (a + b)) (Fin (a + b)) (Ql p)),
-  0 < a → 0 < b → UnitarySimilitudeShimura.Base F E₀ → IsLargePrimeExponent F p c ((2 * (a + b)) ^ 2) → FiniteDimensional ℚ_[p] E → (∀ n, ∀ w ∈ S n, cP w ≠ w ∧ cP w ∈ S n) → (∀ n, UnitaryTraceFormula.ovP F p ⊆ S n) →
-  (U : Filter ℕ) ≤ Filter.cofinite → Filter.Tendsto Kn (U : Filter ℕ) Filter.atTop →
-  (∀ n o, x n (MvPolynomial.C o) = NormFunctor.mkT E' (Kn n) (NormFunctor.incO hE o)) →
-  (∀ γ γ' : ℕ → G, (∀ n, γ n ∈ Gal F) → (∀ n, γ' n ∈ Gal F) → ρ (γ * γ') = ρ γ * ρ γ') →
-  Submodule.span (Ql p) (ρ '' {γ | ∀ n, γ n ∈ Gal F}) = ⊤ →
-  (∀ K : ℕ, ∃ (ρn : ℕ → G → Matrix (Fin (a + b)) (Fin (a + b)) (Ol p)) (M : ℕ → Fld), (∀ n, FiniteDimensional ℚ (M n)) ∧
-    (∀ᶠ n in (U : Filter ℕ), ∀ g ∈ Gal F, ∀ g' ∈ Gal F, g⁻¹ * g' ∈ Gal (M n) →
-      ∀ i i', ‖(((ρn n g i i' : Ol p) : Ql p) - ((ρn n g' i i' : Ol p) : Ql p))‖ ≤ ‖(p : Ql p)‖ ^ K) ∧
-    ∀ γ : ℕ → G, (∀ n, γ n ∈ Gal F) → ∀ᶠ n in (U : Filter ℕ), ∀ i i',
-      ‖((ρn n (γ n) i i' : Ol p) : Ql p) - ρ γ i i'‖ ≤ ‖(p : Ql p)‖ ^ K) →
-  (∀ᶠ n in (U : Filter ℕ), KillsContractedIdeal (m := a + b) (S := S n) (x n) (bdI j₀ (k n) (X₁ n) (X₂ n))) →
-  (∀ (w : ℕ → Pl F) (hw : ∀ n, w n ∈ ComparisonPlaces₃ p c E₀ (S n)) (P : ℕ → Ideal Zb) (φ : ℕ → G), (∀ n, TameTaylorWilesSystems.Ov (w n) (P n) ∧ IsFrob F (P n) (φ n)) →
-    ∀ k : ℕ, ∀ᶠ n in (U : Filter ℕ), ∃ o : OE E',
-      Ideal.Quotient.mk _ o = x n (MvPolynomial.X (⟨w n, (hw n).1, (hw n).2.1⟩, ⟨1 % (a + b + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩, true)) ∧
-      ‖(o : Ql p) - (ρ fun n => (φ n)⁻¹).trace‖ ≤ ‖(p : Ql p)‖ ^ k) → False
-def ProperFaceAnnihilatorPoints : Prop := ∀ (m B : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (c cg : ℕ) (j₀ : ℤ) (S : ℕ → Finset (Pl F)) (U : Ultrafilter ℕ) (E E' : Cf p) (hE : E ≤ E') (Kn k : ℕ → ℕ) (mm : ℕ → Pl F → ℕ)
-  (A : ∀ n, (hyperspecialAwayLevel p m (S n)).Act (HeckeRingGLAwayS p m (S n))) (x : ∀ n, MvPolynomial (IxG m (S n)) (OE E) →+* FramedDeformation.Trc E' (Kn n))
-  (ρ : (ℕ → G) → Matrix (Fin m) (Fin m) (Ql p)),
-  1 < m → UnitarySimilitudeShimura.Base F E₀ → IsLargePrimeExponent F p c ((2 * m) ^ 2) → FiniteDimensional ℚ_[p] E → UnitaryTraceFormula.IsLargeCMField F (2 * m) → (∀ n, ∀ w ∈ S n, cP w ≠ w ∧ cP w ∈ S n) → (∀ n, UnitaryTraceFormula.ovP F p ⊆ S n) →
-  (∀ n, ∀ w ∈ UnitaryTraceFormula.ovP F p, k n * Module.finrank ℚ F ≤ mm n w) → (∀ n, IsSphG p (A n)) →
-  (U : Filter ℕ) ≤ Filter.cofinite → Filter.Tendsto Kn (U : Filter ℕ) Filter.atTop → Filter.Tendsto k (U : Filter ℕ) Filter.atTop →
-  (∀ n o, x n (MvPolynomial.C o) = NormFunctor.mkT E' (Kn n) (NormFunctor.incO hE o)) →
-  (∀ᶠ n in (U : Filter ℕ), ∃ σ : Finset ℕ, σ.Nonempty ∧ (∀ j ∈ σ, 0 < j ∧ j < m) ∧ ∃ q ≤ B,
-    KillsContractedIdeal (m := m) (S := S n) (x n) (Module.annihilator (HeckeRingGLAwayS p m (S n)) (HeckeCohomologyGL p (A n) (cong m (S n) (mm n) ⊓ AutomorphicCohomology.standardParabolic F m σ) (k n) q))) →
-  (∀ n (bad : Finset ℕ), ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ∉ bad ∧ MiddleDegreeVanishing.SplitsCompletelyIn F ℓ ∧ ∀ j : ℤ, j₀ - m ≤ j → j ≤ j₀ + 2 * m + 1 →
-    ∃ g : MvPolynomial (IxG m (S n)) (OE E), g.map (integersInclusion E) = siegelSatake p m (S n) j (gen p (2 * m) (S n) ℓ) ∧
-      ∃ o : OE E', Ideal.Quotient.mk _ o = x n g ∧ ‖(p : Ql p)‖ ^ cg ≤ ‖(o : Ql p)‖) →
-  (∀ γ γ' : ℕ → G, (∀ n, γ n ∈ Gal F) → (∀ n, γ' n ∈ Gal F) → ρ (γ * γ') = ρ γ * ρ γ') →
-  Submodule.span (Ql p) (ρ '' {γ | ∀ n, γ n ∈ Gal F}) = ⊤ →
-  (∀ K : ℕ, ∃ (ρn : ℕ → G → Matrix (Fin (m)) (Fin (m)) (Ol p)) (M : ℕ → Fld), (∀ n, FiniteDimensional ℚ (M n)) ∧
-    (∀ᶠ n in (U : Filter ℕ), ∀ g ∈ Gal F, ∀ g' ∈ Gal F, g⁻¹ * g' ∈ Gal (M n) →
-      ∀ i i', ‖(((ρn n g i i' : Ol p) : Ql p) - ((ρn n g' i i' : Ol p) : Ql p))‖ ≤ ‖(p : Ql p)‖ ^ K) ∧
-    ∀ γ : ℕ → G, (∀ n, γ n ∈ Gal F) → ∀ᶠ n in (U : Filter ℕ), ∀ i i',
-      ‖((ρn n (γ n) i i' : Ol p) : Ql p) - ρ γ i i'‖ ≤ ‖(p : Ql p)‖ ^ K) →
-  (∀ (w : ℕ → Pl F) (hw : ∀ n, w n ∈ ComparisonPlaces₃ p c E₀ (S n)) (P : ℕ → Ideal Zb) (φ : ℕ → G), (∀ n, TameTaylorWilesSystems.Ov (w n) (P n) ∧ IsFrob F (P n) (φ n)) →
-    ∀ (i : Fin (m + 1)), 0 < (i : ℕ) → ∀ K : ℕ, ∀ᶠ n in (U : Filter ℕ), ∃ o : OE E',
-      Ideal.Quotient.mk _ o = x n (MvPolynomial.X (⟨w n, (hw n).1, (hw n).2.1⟩, i, true)) ∧
-      ‖((Ideal.absNorm (w n).asIdeal : ℕ) : Ql p) ^ ((i : ℕ) * ((i : ℕ) - 1) / 2) * (o : Ql p) -
-        (-1) ^ (i : ℕ) * (ρ fun n => (φ n)⁻¹).charpoly.coeff (m - i)‖ ≤ ‖(p : Ql p)‖ ^ K) → False
-def BdFin : Prop := ∀ (a b : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (E : Cf p) (R' : Rep (a + b) (Ol p)) (c : ℕ) (j₀ : ℤ), 0 < a → 0 < b → UnitarySimilitudeShimura.Base F E₀ → IsLargePrimeExponent F p c 2 →
-  FiniteDimensional ℚ_[p] E → IsRep (Gal F) R' →
-  Submodule.span (Ql p) ((fun g => (AutomorphyLiftingStatement.gen R' g).val) '' FramedDeformation.CyclotomicTowerGroup p F) = ⊤ →
-  ∃ (ε₀ : ℝ) (K₀ : ℕ), 0 < ε₀ ∧ ∀ (S : Finset (Pl F)) (K k : ℕ) (E' : Cf p) (hE : E ≤ E')
-    (x : MvPolynomial (IxG (a + b) S) (OE E) →+* FramedDeformation.Trc E' K) (J₁ J₂ : ℤ → Type) (_ : ∀ j, Fintype (J₁ j)) (_ : ∀ j, Fintype (J₂ j))
-    (X₁ : ∀ j, J₁ j → GPt p ι E₀ (2 * a) S) (X₂ : ∀ j, J₂ j → GPt p ι E₀ (2 * b) S), K₀ ≤ K →
-    (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S → (∀ o, x (MvPolynomial.C o) = NormFunctor.mkT E' K (NormFunctor.incO hE o)) →
-    KillsContractedIdeal (m := a + b) (S := S) x (bdI j₀ k X₁ X₂) →
-    (∀ (w : Pl F) (hw : w ∈ ComparisonPlaces₃ p c E₀ S) (P : Ideal Zb) (φ : G), TameTaylorWilesSystems.Ov w P → IsFrob F P φ → ∃ o : OE E',
-      Ideal.Quotient.mk _ o = x (MvPolynomial.X (⟨w, hw.1, hw.2.1⟩, ⟨1 % (a + b + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩, true)) ∧
-        ‖(o : Ql p) - ((AutomorphyLiftingStatement.gen R' φ⁻¹).val.trace : Ql p)‖ ≤ ε₀) → False
 end WeightedShifting
 end
 end

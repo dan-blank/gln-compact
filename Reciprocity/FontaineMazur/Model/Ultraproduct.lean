@@ -140,10 +140,6 @@ theorem mem_hom_ultralimit (h : ∀ k, t.map (Rat.castHom _) ∈ (A k).hom (B k)
   rw [← ultralimit_mapSup]
   exact congrArg _ (funext fun k => le_antisymm (Sub.right_le_mapSup ..) (Sub.mapSup_le_iff.2 ⟨h k, le_rfl⟩))
 
-theorem ultralimit_mono₃ (h : ∀ k, A k ≤ A' k) : ulim M A ≤ ulim M A' := by
-  simp only [← inf_eq_left, ← ultralimit_inf] at h ⊢
-  simp only [h]
-
 theorem ultralimit_pi {J : Type} [Fintype J] {μ : J → Type} [∀ j, Fintype (μ j)] (e : (Σ j, μ j) ≃ ι)
     (A : ∀ j k, (M k).Sub (μ j)) :
     ulim M (fun k => Sub.pi e (A · k)) = Sub.pi e fun j => ulim M (A j) := by
@@ -152,9 +148,6 @@ theorem ultralimit_pi {J : Type} [Fintype J] {μ : J → Type} [∀ j, Fintype (
   · simpa [← Matrix.submatrix_map] using ((Sub.eq_pi_iff (e := e) (S := (A · k))).1 rfl j).1
   · rw [Matrix.selectionMatrix_map]
     exact ((Sub.eq_pi_iff (e := e) (S := (A · k))).1 rfl j).2
-
-theorem ultralimit_box (A : ι → ∀ k, (M k).Sub Unit) :
-    ulim M (fun k => Sub.box (A · k)) = Sub.box fun j => ulim M (A j) := ultralimit_pi ..
 
 theorem ultralimit_surjective₂ : Function.Surjective (ulim M (ι := ι)) := fun S => by
   choose A near using fun n : ℕ =>

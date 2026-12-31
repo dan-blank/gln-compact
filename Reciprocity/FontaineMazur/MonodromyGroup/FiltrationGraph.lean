@@ -81,11 +81,6 @@ theorem graph_mono (le : x ≤ y) : graph x ≤ graph y := G.tensor.along_mono _
 theorem val_graph (x : RealFiltration G.Sub) : val (graph x) = ∫ t in (0 : ℝ)..1, val (x.step t) :=
   (G.tensor.val_along _ (monotone_step_neg x)).trans (integral_negUniform fun t => val (x.step t))
 
-theorem relVal_graph (x y : RealFiltration G.Sub) :
-    relVal (graph x) (graph y) = ∫ t in (0 : ℝ)..1, relVal (x.step t) (y.step t) :=
-  (G.tensor.relVal_along _ (monotone_step_neg x) (monotone_step_neg y)).trans
-    (integral_negUniform fun t => relVal (x.step t) (y.step t))
-
 theorem dist_graph (x y : RealFiltration G.Sub) :
     dist (graph x) (graph y) = ∫ t in (0 : ℝ)..1, dist (x.step t) (y.step t) :=
   (G.tensor.dist_along _ (monotone_step_neg x) (monotone_step_neg y)).trans

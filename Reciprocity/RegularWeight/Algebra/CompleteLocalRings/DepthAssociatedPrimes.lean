@@ -858,10 +858,6 @@ theorem powerSeries_universal_enumerated {l : ℕ} [Fact l.Prime] {E : Cf l} {q 
   have := auxiliary_property (PowerSeriesEnumeration.eY q r) a fd ha B φ σv yv hσ hy
   simpa only [PowerSeriesEnumeration.eY_inr_inl, PowerSeriesEnumeration.eY_inr_inr] using this
 
-theorem sAm_X {l : ℕ} [Fact l.Prime] {E : LocalLiftingRing.Cf l} {q r : ℕ} (i : Fin q) :
-    powerSeriesVariableInclusion (E := E) (PowerSeriesEnumeration.eY q r) (MvPowerSeries.X i) = MvPowerSeries.X (ChangeOfWeight.PatchingLocalRings.iη q r i) := by
-  rw [← PowerSeriesEnumeration.eY_inl]; exact MvPowerSeries.rename_X _ i
-
 theorem powerSeriesCompleteLocal_holds {l : ℕ} [Fact l.Prime] (E : LocalLiftingRing.Cf l) (h : ℕ) (fd : FiniteDimensional ℚ_[l] E) : ChangeOfWeight.PatchingLocalRings.PowerSeriesCompleteLocal E h :=
   PowerSeriesEnumeration.powerSeriesCompleteLocal_of_finiteDimensional fd h
 

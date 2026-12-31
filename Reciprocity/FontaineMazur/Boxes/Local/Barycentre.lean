@@ -27,14 +27,6 @@ theorem norm_sq_sub_le (h' : M.IsBarycentre s B z' η') : ‖η'‖ ^ 2 - ‖η�
   rw [dist_comm] at this
   linarith [sq_nonneg (dist η η' - M.integral s fun p v => dist (z p v) (z' p v))]
 
-theorem splits_of_data (hm : M.HeightLE m 0) (hm' : M.HeightLE m' 0) (opposite : IsOpposite m m')
-    (split : ∀ p ∈ s, ∀ v, Splits m m' (z p v)) : Splits m m' η := by
-  rw [Splits, EuclideanCone.inner_comm η, EuclideanCone.inner_comm η, h.inner_eq hm hm' opposite split,
-    h.inner_eq hm' hm opposite.symm fun p hp v => (split p hp v).symm, ← integral_add,
-    M.integral_congr (g := fun _ _ => 0) fun p hp v => by
-      simpa only [Splits, EuclideanCone.inner_comm (z p v)] using split p hp v]
-  simp
-
 theorem expect_pair_sub_inner_le (hm : M.HeightLE m 0) {q : ℕ} (hq : q.Prime) (new : q ∉ s) {δ : ℝ}
     (pos : 0 < δ) : δ * log q * (𝔼 v : M.Place q, (M.atDepth v δ).pair m η - ⟪m, η⟫) ≤
       B * (⟪m, η⟫ - M.integral s fun p v => ⟪m, z p v⟫) := by

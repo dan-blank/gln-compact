@@ -439,9 +439,6 @@ theorem isSatakeDual_symm {A B : W.I k} (h : IsSatakeDual A B) : IsSatakeDual B 
 theorem isTensor_symm {A B T : W.I k} (h : IsSatakeTensor₂ A B T) : IsSatakeTensor₂ B A T :=
   ae_mono h fun P _ hP => by rw [hP, mulM_comm]
 
-theorem isTensor_unique (L : W.Laws) (hk : Nice k) {A B T T' : W.I k} (h : IsSatakeTensor₂ A B T) (h' : IsSatakeTensor₂ A B T') : T = T' :=
-  L.smo k hk T T' (ae_mono (ae_and h h') fun P _ hP => by rw [hP.1, hP.2])
-
 theorem ip_isTen_eq_of_isSatakeDual (L : W.Laws) (hk : Nice k) {A B T A' B' T' D D' U U' : W.I k} (h : IsSatakeTensor₂ A B T) (h' : IsSatakeTensor₂ A' B' T')
     (d : IsSatakeDual B D) (d' : IsSatakeDual B' D') (u : IsSatakeTensor₂ A D' U) (u' : IsSatakeTensor₂ A' D U') : ip T T' = ip U U' := by
   refine L.px1 k hk T T' U U' (ae_mono (ae_and (ae_and (ae_and h h') (ae_and d d')) (ae_and u u')) ?_)
@@ -782,10 +779,6 @@ theorem matches_iff_trace_eq (K : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {A
 
 theorem isobaric_rank_eq_of_matches (K : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {A : W.I k} {w : ℤ} {ρ : Rep p n}
     (hr : IsRep k ρ) (hu : IsUnramifiedAlmostEverywhere k ρ) (h : FrobeniusSatakeMatch ι A w ρ) : rank A = n := ((K.m k hk p ι n A w ρ hr hu).2 h).1
-
-theorem eq_of_matches₂ (K : W.Calc) (hk : Nice k) {ι : Ql p ≃+* ℂ} {A A' : W.I k} {w : ℤ} {ρ : Rep p n}
-    (hr : IsRep k ρ) (hu : IsUnramifiedAlmostEverywhere k ρ) (h : FrobeniusSatakeMatch ι A w ρ) (h' : FrobeniusSatakeMatch ι A' w ρ) : A = A' :=
-  (((K.m k hk p ι n A w ρ hr hu).2 h).2.2.1 A' w h').1 rfl
 
 theorem rank_of_isTensor (K : W.Calc) (hk : Nice k) {A A' T : W.I k} (h : IsSatakeTensor₂ A A' T) : rank T = rank A * rank A' :=
   ((K.a k hk).2.1 A A' T A h).1

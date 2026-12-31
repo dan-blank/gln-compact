@@ -86,22 +86,6 @@ theorem pushPerm_pushPerm (g) : pushPerm f' (pushPerm f g) = pushPerm (f.trans f
 
 variable {f f'}
 
-theorem relabel_pushPerm_of_ne (h : ∀ m n, f m ≠ f' n) (g ω) :
-    relabel f' ((pushPerm f g).1 ω) = relabel f' ω :=
-  funext fun n => pushPerm_of_notMem f g ω fun ⟨m, hm⟩ => h m n.2 hm
-
-theorem commute_pushPerm (h : ∀ m n, f m ≠ f' n) (g k) : Commute (pushPerm f g) (pushPerm f' k) := by
-  refine Subtype.ext <| Equiv.ext fun ω => ?_
-  change (pushPerm f g).1 ((pushPerm f' k).1 ω) = (pushPerm f' k).1 ((pushPerm f g).1 ω)
-  refine eq_of_relabel_eq f ?_ fun ⟨q, l⟩ hn => ?_
-  · simp only [relabel_pushPerm, relabel_pushPerm_of_ne fun m n => (h n m).symm]
-  · rw [pushPerm_of_notMem f _ _ hn]
-    by_cases hl : l ∈ Set.range f'
-    · obtain ⟨m, rfl⟩ := hl
-      change relabel f' _ (q, m) = relabel f' _ (q, m)
-      rw [relabel_pushPerm, relabel_pushPerm, relabel_pushPerm_of_ne h]
-    · rw [pushPerm_of_notMem f' _ _ hl, pushPerm_of_notMem f' _ _ hl, pushPerm_of_notMem f _ _ hn]
-
 theorem pushPerm_eq_conj (hg : g ∈ localPermsOn D) (hk : RelabelsOn f D k) :
     pushPerm f g = k * g * k⁻¹ := by
   obtain ⟨σ, hσ, eq⟩ := hk
@@ -124,11 +108,5 @@ theorem pushPerm_eq_conj (hg : g ∈ localPermsOn D) (hk : RelabelsOn f D k) :
 theorem eventually_pushPerm_eq_conj (f g) : ∀ᶠ k in relabelFilter f, pushPerm f g = k * g * k⁻¹ :=
   let ⟨_, h⟩ := LocalPerm.exists_mem_localPermsOn g
   (eventually_relabelsOn f _).mono fun _ => pushPerm_eq_conj h
-
-theorem pushPerm_congr (hg : g ∈ localPermsOn D) (h : ∀ n ∈ D, f n.2 = f' n.2) :
-    pushPerm f g = pushPerm f' g := by
-  obtain ⟨k, σ, hσ, eq⟩ := exists_relabelsOn f D
-  rw [pushPerm_eq_conj hg ⟨σ, hσ, eq⟩,
-    pushPerm_eq_conj hg ⟨σ, hσ, fun n hn => (eq n hn).trans (h n hn)⟩]
 
 end FontaineMazurTheory

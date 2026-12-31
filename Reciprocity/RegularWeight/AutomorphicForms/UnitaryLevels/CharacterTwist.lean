@@ -596,8 +596,6 @@ variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {H : Subgroup (UUa L)} (
   (sA : GLa L Rank.r →* siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ L)) (hsA : ∀ g, prA (sA g) = g) (Kt : Subgroup H) (K₂ : Subgroup (GLa L Rank.r))
   {Z₁ : Type} [MulAction H Z₁] [MulAction (siegel L) Z₁] (b : OpenSiegelOrbit H → Z₁) (hb : IsUnipotentQuotient H prA Z₁ b)
 
-theorem zpt_fst_eq (g : GLa L Rank.r) : (siegelSectionPoint sA H g).1 = (sA g).1 := rfl
-
 include hsA hb in
 theorem dec (hIw : ∀ h ∈ H, ∃ p : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ L), p.1 ∈ H ∧ ∃ k ∈ Kt, (k : UUa L) = p.1⁻¹ * h) (z₁ : Z₁) :
     ∃ g, ∃ k ∈ Kt, z₁ = k • b (siegelSectionPoint sA H g) := by

@@ -491,11 +491,6 @@ variable {E₂ : PadicCoeffField p} [FiniteDimensional ℚ_[p] E₂] {m F : ℕ}
 def eQ : E₂ := ⟨d.c * ((d.v - 1) / (p : Qp p) ^ q.Mv) ^ m,
   mul_mem d.ic (pow_mem (div_mem (sub_mem d.iv (one_mem _)) (pow_mem (p_mem E₂) _)) _)⟩
 
-theorem eQ_ne : eQ d S₂ Nc q ≠ 0 := fun h0 => by
-  have := congrArg (fun z : E₂ => (z : Qp p)) h0
-  simp only [eQ, ZeroMemClass.coe_zero] at this
-  exact mul_ne_zero d.c0 (pow_ne_zero _ (div_ne_zero (sub_ne_zero.2 d.v1) (pow_ne_zero _ p_ne))) this
-
 def monodromyComponentZero : Matrix (Fin m) (Fin m) (BmaxPlusWithCoefficients p A) := monodromyScalar S₂ (m := m) q.Mv q.zv (eQ d S₂ Nc q) • N₀.map (Int.castRingHom _)
 
 theorem frobeniusFixed_monodromyComponentZero : InC (monodromyComponentZero d S₂ Nc q) := fun i j => by

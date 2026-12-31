@@ -68,9 +68,6 @@ theorem pos_cases (m : ℕ) (i : Fin (2 * m)) : ∃ a, i = posB m false a ∨ i 
 
 theorem rev_t (m : ℕ) (a : Fin m) : (posB m true a).rev = posB m false a.rev := by
   refine Fin.ext ?_; simp [posB, Fin.val_rev]; omega
-theorem rev_f (m : ℕ) (a : Fin m) : (posB m false a).rev = posB m true a.rev := by
-  refine Fin.ext ?_; simp [posB, Fin.val_rev]; omega
-
 section
 variable {F : Type} [Field F] {m : ℕ}
 theorem blk_e (x y : GL (Fin m) F) (s t : Fin m ⊕ Fin m) :

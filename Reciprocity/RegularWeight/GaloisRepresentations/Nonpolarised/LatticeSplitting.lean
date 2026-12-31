@@ -597,9 +597,6 @@ theorem genericityFromPurityAnyMonodromy_of (hLA : PureMonodromyGeneric.PureLowe
   · rw [e1, e2]; exact hL p _ q _ _ hn hrel
   · rw [e1, e2]; exact hpure
 
-theorem genericMonodromyAllBlocks_of_tmN_algGl (hLA : PureMonodromyGeneric.PureLoweringOperatorVanishes) (hL : GaloisPurity.FrobeniusScalesUnipotentLog) (hW : GaloisWeightMonodromyBlocks) (hT : TmN) (hG : AlgGl) : GenericityFromPurityAnyMonodromy :=
-  genericityFromPurityAnyMonodromy_of hLA hL hW (hG hT)
-
 end GenericityFromMonodromy
 end DeRhamReciprocity.N
 end

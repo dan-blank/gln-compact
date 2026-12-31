@@ -290,14 +290,6 @@ end SemistableCompatibility.I
 end
 section
 
-namespace SemistableCompatibility.I
-theorem adSubQ (p : ℕ) [Fact p.Prime] : SemistableCompatibility.AdjointSubquotientSpread.AdSubQ p := adSubQ_holds (PadicHodge.local_admissibility_laws p)
-theorem stDens (h : SemistableCompatibility.T.StF) : T.StDens :=
-  stDens_of h DeRhamReciprocity.jd0 (fun p _ => PadicHodge.local_admissibility_laws p) (fun p _ => PadicHodge.trans p) fun p _ => adSubQ p
-end SemistableCompatibility.I
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 
@@ -531,11 +523,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.N.IteratedPthRoots
-end DeRhamReciprocity.N.IteratedPthRoots
-end
-section
-
 namespace DeRhamReciprocity.N
 
 theorem tateUOf_holds : TateUOf :=
@@ -720,10 +707,6 @@ theorem eqv_holds (p : ℕ) [Fact p.Prime] : Eqv p := by
   intro s q u hs hq hsq
   exact ⟨fun k => PadicThetaEquivariance.map_thk_of_continuous_of_fixed s hs q hq hsq u k, PadicThetaEquivariance.map_tateXCoordinate s hs q hq hsq u,
     PadicThetaEquivariance.map_tateYCoordinate s hs q hq hsq u⟩
-
-theorem jInvariantExpansion_of_thetaSeriesFirstOrder (p : ℕ) [Fact p.Prime] (h : ThetaMomentBound.ThetaSeriesFirstOrder p) : Jsl p := TateParameterOfJ.jsl_of_thetaSeriesFirstOrder h
-
-theorem jInvariantExpansion_holds (p : ℕ) [Fact p.Prime] : Jsl p := jInvariantExpansion_of_thetaSeriesFirstOrder p (ThetaMomentBound.thetaSeriesFirstOrder_holds p)
 
 end DeRhamReciprocity.TateCurveTheta
 
@@ -1015,7 +998,6 @@ section
 
 namespace SemistableCompatibility.I
 theorem kummerExtensionSemistable_holds : T.KummerExtensionSemistable := kummerExtensionSemistable_of_kummerPeriodExists kummerPeriodExists_holds fun p _ => A.weilDeligneOfPeriodMatrix_holds p
-theorem mulZpC : T.TateCurveMonodromyLargeJ := tateCurveMonodromyLargeJ_of_kummerExtensionSemistable kummerExtensionSemistable_holds
 theorem ellipticBlockGeneral_of_galM (gal : RegularReciprocity.W0.GaloisRepOfForms False) : T.EllipticBlockGeneral := ellipticBlockGeneral_of_kummerExtensionSemistable gal kummerExtensionSemistable_holds
 end SemistableCompatibility.I
 end

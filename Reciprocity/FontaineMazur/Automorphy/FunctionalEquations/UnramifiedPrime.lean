@@ -59,13 +59,6 @@ theorem Equations.terms_eq {π : AutomorphicRepresentationsGL.Cusp E (Fin n)} (h
       phase_mem_periodic (T := {p}ᶜ) (v := v) (fun k => (hS v).1 hv (above v k)) (factor v π (trivialForm E)).1)) hp (by simp) j
   simp only [ht, Pi.add_apply, Pi.sub_apply, Finset.sum_apply]; ring
 
-theorem terms_eq_of_heckeM {π : AutomorphicRepresentationsGL.Cusp E (Fin n)} {t : Place E → Fin n → ℂ} (hn : 0 < n) (unitary : π.Unitary)
-    (almost : ∀ᶠ v in cofinite, AutomorphicRepresentationsGL.HeckeM (π.loc v) (t v)) (above : ∀ v : Place E, v.residueChar = p → AutomorphicRepresentationsGL.HeckeM (π.loc v) (t v))
-    (rh : ObeysRiemann (ofFn t)) (h : HasCompletion (fieldSums (ofFn t))) (hp : p.Prime) (j : ℕ) :
-    terms (fieldSums (ofFn t)) (point p j) = fieldSums (ofFn t) p (j + 1) := by
-  have sat : ∀ᶠ v in cofinite, HasSatake v π (ofFn t v) := almost.mono fun _ k => ⟨_, k, rfl⟩
-  exact terms_eq hn unitary sat (fun v hv => ⟨_, above v hv, rfl⟩) (fun _ k => norm_le_one hn unitary sat rh (k.standard hn)) h hp j
-
 theorem terms_eq_of_sat (f : RamanujanSelberg.Form E) (almost : ∀ᶠ v in cofinite, RamanujanSelberg.Sat v f.φ (Z v))
     (above : ∀ v : Place E, v.residueChar = p → RamanujanSelberg.Sat v f.φ (Z v)) (rh : ObeysRiemann Z) (h : HasCompletion (fieldSums Z))
     (hp : p.Prime) (j : ℕ) : terms (fieldSums Z) (point p j) = fieldSums Z p (j + 1) := by

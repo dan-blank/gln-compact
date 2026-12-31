@@ -34,16 +34,8 @@ def PrimeRankApproximant (k : Fld) [NumberField k] [IsCMField k] (p : ℕ) [Fact
   (n + 1).Prime ∧ Odd (n + 1) ∧ n + 1 ≠ p ∧ (∃ w₀ ∈ ovP k p, AutomorphicRepresentationsGL.SC (P.loc w₀)) ∧
   P.IsRegularAlgebraicConjSelfDual ∧ IsRep (Gal k) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) ∧
   ∀ᶠ w in cofinite, ∀ v : UnitarySimilitudeShimura.Over k w, UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r (NormalizedHeckePolynomial (n + 1) w (AutomorphicTensorProduct.sat (P.loc w)))
-def ApproximantIwahoriCharpoly : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
-  PrimeRankApproximant k p ι n P r → ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) α, w ∉ ovP k p → cP w ≠ w → HasIwahoriEigenvector (P.loc w) α →
-    HasCharpolyAtPrime ι k v.P r (NormalizedHeckePolynomial (n + 1) w (ms α))
-def PolRed : Prop := ApproximantIwahoriCharpoly → CharpolyFrobeniusIwahori
-def IwahoriCharpolyReductionImplication : Prop := SpectralInputs → QuadraticStepExistence → PlaceSplittingProperties → ConjugateSelfDualPolarisation → WeakGaloisRepresentationsOfCuspForms → RefinementsAsMultisets → NonPolarizableAndCovers.IwahoriRefinements → Up → Down → TracePolynomialIdentityLimit → FsI → EvI → EichlerShimuraIwahoriAnyRank → PolRed
 def ApproximantIrreducible : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
   PrimeRankApproximant k p ι n P r → Irr (Gal k) (gen r)
-def PolInd : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
-  PrimeRankApproximant k p ι n P r → Irr (Gal k) (gen r) → ¬ IsStronglyIrreducible k r → ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) α, w ∉ ovP k p → cP w ≠ w →
-    HasIwahoriEigenvector (P.loc w) α → HasCharpolyAtPrime ι k v.P r (NormalizedHeckePolynomial (n + 1) w (ms α))
 def EichlerShimuraAllFields : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (K : Fld) [NumberField K] (ι : Ql l ≃+* ℂ), FramedDeformation.IwahoriSelfPatching.EichlerShimuraAllForms l m K ι
 def EichlerShimuraAllFieldsOfIwahori : Prop := EichlerShimuraIwahoriAnyRank → EichlerShimuraAllFields
 def SplitBaseChangeEigenvalue : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
@@ -56,7 +48,6 @@ def SplitBaseChangeEigenvalue : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (
       (ms α).map (fun a => (SymplecticTransfer.qv w : ℂ) ^ ((((n + 1 : ℕ) : ℂ) - 1) / 2) * a) ∧
     ∀ φ, IsFrob k v.P φ → ∃ φ' ∈ loc K v.P, TameTaylorWilesSystems.rc w' v.P φ'⁻¹ = ϖ ∧
       (gen r φ⁻¹).val.charpoly = (gen r' φ'⁻¹).val.charpoly
-def SplitBaseChangeOfEichlerShimura : Prop := EichlerShimuraIwahoriAnyRank → SplitBaseChangeEigenvalue
 section
 open Crystallinity
 def EvGI : Prop := ∀ n, 0 < n → ∃ k₀, 1 ≤ k₀ ∧ AllK fun E _ _ => IsLargeCMField E (n + 1 + 1) → 3 ≤ Fintype.card (AutomorphicRepresentationsGL.CP E) →
@@ -74,38 +65,6 @@ def EvGI : Prop := ∀ n, 0 < n → ∃ k₀, 1 ≤ k₀ ∧ AllK fun E _ _ => I
 def IwahoriEigenvalueImplication : Prop := SpectralInputs → Key → Up → Down → ConjugatePlaceComponent → NonPolarizableAndCovers.IwahoriOperatorsMultiply → NonPolarizableAndCovers.IwahoriRefinements → EvGI
 end
 end EichlerShimuraIwahori.IwahoriCharpolyStatements
-end
-end
-section
-open scoped NumberField Matrix Classical Pointwise
-open NumberField Polynomial Filter
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open AutomorphicComparison (Rp GLv)
-open AutomorphicRepresentationsGL (Cusp)
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-open UnitaryBaseChange UnitaryTraceFormula
-open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace EichlerShimuraIwahori.SolubleBaseChangeStatements₂
-
-def SolubleBaseChangeExists : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
-  IwahoriCharpolyStatements.PrimeRankApproximant k p ι n P r → IwahoriCharpolyStatements.IsStronglyIrreducible k r → ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) α, w ∉ ovP k p → cP w ≠ w →
-  HasIwahoriEigenvector (P.loc w) α →
-  ∃ (K : Fld) (_ : NumberField K) (wt : (K →+* ℂ) → Fin (n + 1) → ℤ) (π : Cusp K (Fin (n + 1)))
-    (r' : Rep (n + 1) (Ol p)) (B : Finset ℕ) (U : Set (Ideal Zb)) (w' : TameTaylorWilesSystems.Pl K) (ϖ : (TameTaylorWilesSystems.Fv w')ˣ) (u : ℕ → Ql p),
-    (∃ X : GL (Fin (n + 1)) (Ql p), ∀ g ∈ Gal K, gen r' g = X * gen r g * X⁻¹) ∧ FramedDeformation.IwahoriSelfPatching.Ready K ι wt π r' B U ∧
-    v.P ∈ U ∧ (∀ P' ∈ U, ∃ g ∈ Gal (PolarisedDeformation.kp K), g • v.P = P') ∧ TameTaylorWilesSystems.Ov w' v.P ∧ TameTaylorWilesSystems.Unif ϖ ∧
-    FramedDeformation.IwahoriSelfPatching.HasIwahoriEigenvector₂ ι π w' ϖ u ∧ (∀ j ≤ n + 1, ι (u j) = refinementEigenvalue w α (fundamentalCoweight (n + 1) j)) ∧
-    Ideal.absNorm w'.asIdeal = Ideal.absNorm w.asIdeal ∧ Dec v.P ⊓ Gal k ≤ Gal K ∧
-    ∀ φ, IsFrob k v.P φ → ∃ t ∈ Ine v.P ⊓ Gal k, TameTaylorWilesSystems.rc w' v.P (t * φ⁻¹) = ϖ
-
-def SplitBaseChangeOfExistence : Prop := EichlerShimuraIwahoriAnyRank → SolubleBaseChangeExists → IwahoriCharpolyStatements.SplitBaseChangeEigenvalue
-
-end EichlerShimuraIwahori.SolubleBaseChangeStatements₂
 end
 end
 section

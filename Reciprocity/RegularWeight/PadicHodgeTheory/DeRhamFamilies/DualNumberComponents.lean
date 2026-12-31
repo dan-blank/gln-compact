@@ -31,9 +31,6 @@ theorem dualComponent_inl_mul (b : Bool) (r : R) (z : DualNumber R) :
   · simp [dualComponent_false]
   · simp [dualComponent_true, TrivSqZeroExt.snd_mul]
 
-theorem dualComponent_inl (b : Bool) (r : R) : dualComponent b (TrivSqZeroExt.inl r : DualNumber R) = cond b 0 r := by
-  cases b <;> rfl
-
 theorem dual_ext {z w : DualNumber R} (h : ∀ b, dualComponent b z = dualComponent b w) : z = w :=
   TrivSqZeroExt.ext (h false) (h true)
 

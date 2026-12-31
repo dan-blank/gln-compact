@@ -80,9 +80,6 @@ namespace PointReducibility
 theorem limitRepFrobeniusTraces_holds (hU : BoundaryPointStatements.PointFactorsThroughUltrafilter) : LimitRepFrobeniusTraces :=
   PointTraceAssembly.limitRepFrobeniusTraces_of hU PointAtConstants.zCh_holds ComparisonPlaceInclusion.plF_holds FrobeniusConjugacy.frC_holds BlockTraceEigenvalues.eigenvalueSumsEqTrace_holds
 end PointReducibility
-namespace PointCharacterEigenvalues
-theorem frobeniusTracesOfZeta_holds : FrobeniusTracesOfZeta := PointReducibility.limitRepFrobeniusTraces_holds
-end PointCharacterEigenvalues
 end Classicality
 
 end

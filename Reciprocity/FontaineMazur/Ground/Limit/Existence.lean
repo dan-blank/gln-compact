@@ -38,11 +38,6 @@ theorem TensorLimit.map {f f'} (h : c.TensorLimit A B C t t') (k : c.EmbeddingLi
     c.TensorLimit A B K (fun i => (t i).map (f i)) (t'.map f') :=
   ⟨fun l => k.sub (h.left l), fun l => k.sub (h.right l), fun l m => k.lat (h.lat l m)⟩
 
-theorem TensorLimit.comap {f f' g g'} (h : c.TensorLimit A B C t t') (k : c.EmbeddingLimit K A f f')
-    (k' : c.EmbeddingLimit M B g g') :
-    c.TensorLimit K M C (fun i => (t i).comap (f i) (g i)) (t'.comap f' g') :=
-  ⟨fun l => h.left (k.sub l), fun l => h.right (k'.sub l), fun l m => h.lat (k.lat l) (k'.lat m)⟩
-
 end
 
 namespace BundleLimit
@@ -146,15 +141,8 @@ instance [∀ i, (E i).IsNeutral] : (D.bundle E).IsNeutral := (D.bundleLimit E).
 abbrev embedding (e : ∀ i, Embedding (E i) (F i)) : Embedding (D.bundle E) (D.bundle F) :=
   (D.bundleLimit E).embedding (D.bundleLimit F) e
 
-theorem embeddingLimit (e : ∀ i, Embedding (E i) (F i)) :
-    c.EmbeddingLimit (D.bundleLimit E) (D.bundleLimit F) e (D.embedding e) := BundleLimit.embeddingLimit ..
-
 abbrev tensor (t : ∀ i, Tensor (E i) (F i) (P i)) : Tensor (D.bundle E) (D.bundle F) (D.bundle P) :=
   (D.bundleLimit E).product (D.bundleLimit F) (D.bundleLimit P) t
-
-theorem tensorLimit (t : ∀ i, Tensor (E i) (F i) (P i)) :
-    c.TensorLimit (D.bundleLimit E) (D.bundleLimit F) (D.bundleLimit P) t (D.tensor t) :=
-  BundleLimit.tensorLimit ..
 
 def ground (G : ∀ i, Ground (Λ i)) : Ground Λ' := (D.bundleLimit fun i => (G i).toBundle).ground
 

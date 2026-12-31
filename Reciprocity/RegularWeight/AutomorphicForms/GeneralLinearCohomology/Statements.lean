@@ -987,8 +987,6 @@ theorem cong (L : Level ℂ G) {x x' y y' : MonoidAlgebra ℂ G} (hx : x - x' �
     (h : y ∈ L.hecke) : x * y - x' * y' ∈ L.ideal := by
   have e : x * y - x' * y' = (x - x') * y + x' * (y - y') := by noncomm_ring
   rw [e]; exact add_mem (mem_hecke.1 h _ hx) (L.ideal.mul_mem_left _ hy)
-theorem smul_mem (L : Level ℂ G) (c : ℂ) {x : MonoidAlgebra ℂ G} (hx : x ∈ L.ideal) : c • x ∈ L.ideal := by
-  rw [Algebra.smul_def]; exact L.ideal.mul_mem_left _ hx
 theorem suppMul (P : G → Prop) (hm : ∀ a b, P a → P b → P (a * b)) (x y : MonoidAlgebra ℂ G)
     (hx : ∀ g, x.coeff g ≠ 0 → P g) (hy : ∀ g, y.coeff g ≠ 0 → P g) : ∀ g, (x * y).coeff g ≠ 0 → P g := by
   intro g hg

@@ -1,4 +1,5 @@
-import Reciprocity.FontaineMazur.Local.Parameters.TateTwist
+import Reciprocity.FontaineMazur.Local.Parameters.PolynomialHypotheses
+import Reciprocity.FontaineMazur.Comparison.DeRham.Examples
 import Reciprocity.FontaineMazur.DeRham.Main
 import Reciprocity.FontaineMazur.Character.Reduction
 

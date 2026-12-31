@@ -12,9 +12,6 @@ theorem envelope_pos (u : ℝ) : 0 < envelope u :=
 @[fun_prop] theorem continuous_envelope : Continuous envelope := by
   unfold envelope; fun_prop
 
-theorem envelope_eq_min (u : ℝ) : envelope u = min (exp (u / 2)) (exp (-(3 / 2) * u)) := by
-  rw [envelope, ← exp_monotone.map_min]; congr 1; grind
-
 theorem envelope_le_exp {σ : ℝ} (hσ : σ ∈ Icc (-(3 / 2)) (1 / 2)) (u : ℝ) : envelope u ≤ exp (σ * u) := by
   rw [envelope, exp_le_exp]
   rcases abs_cases u with h | h <;> nlinarith [hσ.1, hσ.2, h.1, h.2]
@@ -336,11 +333,6 @@ theorem wt_sub (hD : Regular D) (hE : Regular E) : wt (D - E) = wt D - wt E := b
 @[simp] theorem wt_smul (c : ℝ) (D : ℝ → ℝ) : wt (c • D) = c * wt D := by
   rw [← deg_reflect, reflect_smul, deg_smul, deg_reflect]
 
-theorem wt_sum {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, Regular (D i)) :
-    wt (∑ i ∈ s, D i) = ∑ i ∈ s, wt (D i) := by
-  simp only [wt, Finset.sum_apply, Finset.mul_sum]
-  exact integral_finsetSum s fun i hi => (h i hi).integrable_exp_mul
-
 @[simp] theorem wt_translate (a : ℝ) (D : ℝ → ℝ) : wt (translate a D) = exp a * wt D := by
   rw [wt, wt, ← integral_const_mul, ← integral_add_left_eq_self _ a]
   simp [exp_add, mul_assoc]
@@ -363,13 +355,6 @@ theorem wt_le_exp_mul_deg (hD : Regular D) (h0 : 0 ≤ D) (h : ∀ u, b < u → 
   rw [deg, ← integral_const_mul]
   refine integral_mono hD.integrable_exp_mul (hD.integrable.const_mul _) fun u => ?_
   rcases le_or_gt u b with hu | hu
-  · exact mul_le_mul_of_nonneg_right (exp_le_exp.2 hu) (h0 u)
-  · simp [h u hu]
-
-theorem exp_mul_deg_le_wt (hD : Regular D) (h0 : 0 ≤ D) (h : ∀ u, u < a → D u = 0) : exp a * deg D ≤ wt D := by
-  rw [deg, ← integral_const_mul]
-  refine integral_mono (hD.integrable.const_mul _) hD.integrable_exp_mul fun u => ?_
-  rcases le_or_gt a u with hu | hu
   · exact mul_le_mul_of_nonneg_right (exp_le_exp.2 hu) (h0 u)
   · simp [h u hu]
 

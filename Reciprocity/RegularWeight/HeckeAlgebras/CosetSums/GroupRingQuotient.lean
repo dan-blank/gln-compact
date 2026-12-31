@@ -345,24 +345,6 @@ theorem parOpen (M : ℕ) : IsOpen (ParahoricSubgroupBlocks.taylorWilesParahoric
 theorem parCompact (M : ℕ) : IsCompact (ParahoricSubgroupBlocks.taylorWilesParahoric w m M : Set (GL (Fin (m + m)) (Fv F w))) :=
   (SymplecticTransfer.integralGLSubgroup_compact (v := w) (ι := Fin (m + m))).of_isClosed_subset (Subgroup.isClosed_of_isOpen _ (parOpen M))
     fun g hg => hg.1
-theorem capFin (M : ℕ) (g : GL (Fin (m + m)) (Fv F w)) :
-    Finite (ParahoricSubgroupBlocks.taylorWilesParahoric w m M ⧸ TameTaylorWilesSystems.cap (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) g) := by
-  have : CompactSpace (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) := isCompact_iff_compactSpace.1 (parCompact M)
-  have hcont : Continuous fun x : GL (Fin (m + m)) (Fv F w) => g⁻¹ * x * g :=
-    (continuous_const.mul continuous_id).mul continuous_const
-  have e : (TameTaylorWilesSystems.cap (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) g : Set (ParahoricSubgroupBlocks.taylorWilesParahoric w m M)) =
-      Subtype.val ⁻¹' ((fun x => g⁻¹ * x * g) ⁻¹' (ParahoricSubgroupBlocks.taylorWilesParahoric w m M : Set _)) := by
-    ext k
-    simp only [TameTaylorWilesSystems.cap, SetLike.mem_coe, Subgroup.mem_subgroupOf, Subgroup.mem_map, Set.mem_preimage]
-    constructor
-    · rintro ⟨x, hx, e⟩
-      have : g⁻¹ * k.1 * g = x := by rw [← e]; simp [mul_assoc]
-      rw [this]; exact hx
-    · intro h
-      exact ⟨_, h, by simp [mul_assoc]⟩
-  have hLo : IsOpen (TameTaylorWilesSystems.cap (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) g : Set (ParahoricSubgroupBlocks.taylorWilesParahoric w m M)) := by
-    rw [e]; exact ((parOpen M).preimage hcont).preimage continuous_subtype_val
-  exact Subgroup.quotient_finite_of_isOpen _ hLo
 theorem orbFin (M : ℕ) (y : GL (Fin (m + m)) (Fv F w)) :
     (MulAction.orbit (ParahoricSubgroupBlocks.taylorWilesParahoric w m M) (y : GL (Fin (m + m)) (Fv F w) ⧸ ParahoricSubgroupBlocks.taylorWilesParahoric w m M)).Finite :=
   (UnitarySimilitudeShimura.B1.finite_doubleCoset_of_isOpen_isCompact _ (parOpen M) (parCompact M) y).subset (by rintro _ ⟨a, rfl⟩; exact ⟨a.1, a.2, rfl⟩)
@@ -391,12 +373,6 @@ theorem lowerRight_inv_mul (a : GL (Fin (m + m)) (Fv F w)) :
     b22 (a⁻¹).val * b22 a.val = 1 - b21 (a⁻¹).val * b12 a.val := by
   have h := lowerRight_mul (a⁻¹).val a.val
   rw [Units.inv_mul, sub_one_nat] at h
-  rw [h]; abel
-
-theorem lowerRight_mul_inv (a : GL (Fin (m + m)) (Fv F w)) :
-    b22 a.val * b22 (a⁻¹).val = 1 - b21 a.val * b12 (a⁻¹).val := by
-  have h := lowerRight_mul a.val (a⁻¹).val
-  rw [Units.mul_inv, sub_one_nat] at h
   rw [h]; abel
 
 theorem integral_diagonalPowerOnSet (ϖ : (Fv F w)ˣ) (hϖ : TameTaylorWilesSystems.Unif ϖ) (S : Finset (Fin m)) : HasIntegralEntries₅ (TameTaylorWilesSystems.diagonalPowerOnSet ϖ S).val := fun i j => by

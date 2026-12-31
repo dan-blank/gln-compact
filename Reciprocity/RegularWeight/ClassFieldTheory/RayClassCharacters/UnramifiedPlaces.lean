@@ -92,22 +92,6 @@ theorem not_same (L : Fld) [NumberField L] [IsCMField L] (c : G) (hc : Automorph
   have h1 : TameTaylorWilesSystems.Ov w (c • Q) := e ▸ DerivedPatching.AdjointTraceZeroCM.liesOver_galois_smul hQ hg
   have h2 : TameTaylorWilesSystems.Ov (cP w) (c • Q) := LocalGlobalTorsion.T.HeckeDataPlaces.liesOver_conjugatePlace hQ (complexConj_induces_cmConj L c hc)
   exact hw (DerivedPatching.AdjointTraceZeroCM.liesOver_place_unique h2 h1)
-theorem thA_of_thB (hB : ThB) : AuxiliaryCharacterStatement.ThetaCharacterWithInertiaFacts := by
-  intro L _ _ l _ M S N₀ c hM hc
-  obtain ⟨l₂, q₂, Q₂, θ, hl, hN, hne, hS, hcS, hcq, hov, hmul, hord, hK, hun, hτ, hI1, hI2, hs1, hs2⟩ :=
-    hB L l M S N₀ c hM hc
-  refine ⟨l₂, q₂, Q₂, θ, hl, hN, hne, hS, hcS, hcq, hov, hmul, hord, hK, hun, hτ, ?_⟩
-  intro g hg
-  have h1 : c * g * c⁻¹ ∈ Ine (c • Q₂) := conj_mem_inertia_smul₅ Q₂ c g hg.1
-  have h2 : c⁻¹ * g * c ∈ Ine (c⁻¹ • Q₂) := by
-    have := conj_mem_inertia_smul₅ Q₂ c⁻¹ g hg.1; rwa [inv_inv] at this
-  have hL1 := (complexConj_conj_mem_galoisGroup L c hc g hg.2).1
-  have hL2 := (complexConj_conj_mem_galoisGroup L c hc g hg.2).2
-  have hg1 := hI1 hg
-  have hg2 := hI2 ⟨h2, hL2⟩
-  refine ⟨⟨hg1.1, hg.2, hg1.2⟩, ⟨hg2.1, hL2, hg2.2⟩, hL1, ?_, ?_⟩
-  · exact hun _ (max_smul Q₂ hov.1 c) hs1 _ ⟨h1, hL1⟩
-  · exact hun _ (max_smul Q₂ hov.1 c⁻¹) hs2 _ ⟨h2, hL2⟩
 end CyclotomicUnramifiedStatement
 end WeightedShifting
 end
@@ -149,24 +133,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-theorem thetaEx_ofA (hA : AuxiliaryCharacterStatement.ThetaCharacterWithInertiaFacts) : WeightedShifting.ThetaEx := by
-  intro L _ _ l _ M S N₀ c hM hc
-  obtain ⟨l₂, q₂, Q₂, θ, hl, hN, hne, hS, hcS, hcq, hov, hmul, hord, hK, hun, ⟨τ, hτ, hτ1⟩, hin⟩ :=
-    hA L l M S N₀ c hM hc
-  refine ⟨l₂, q₂, Q₂, θ, hl, hN, hne, hS, hcS, hcq, hov, hmul, hord, hK, hun, ⟨τ, hτ, hτ1⟩, ?_⟩
-  intro z₁ z₂ h₁ h₂
-  have hτL : τ ∈ Gal L := hτ.2
-  obtain ⟨a, ha⟩ := AuxiliaryCharacterPower.pow_gen hl (θ τ) z₁ (hord τ hτL) hτ1 h₁
-  obtain ⟨b, hb⟩ := AuxiliaryCharacterPower.pow_gen hl (θ τ) z₂ (hord τ hτL) hτ1 h₂
-  have hta : τ ^ a ∈ Ine Q₂ ⊓ Gal L := Subgroup.pow_mem _ hτ a
-  have htb : τ ^ b ∈ Ine Q₂ ⊓ Gal L := Subgroup.pow_mem _ hτ b
-  obtain ⟨ha1, -, ha3, ha4, -⟩ := hin _ hta
-  obtain ⟨-, hb2, -, -, hb5⟩ := hin _ htb
-  refine ⟨τ ^ a * (c⁻¹ * τ ^ b * c), Subgroup.mul_mem _ ha1 hb2, ?_, ?_⟩
-  · rw [hmul _ hta.2 _ hb2.2.1, hb5, mul_one, AuxiliaryCharacterPower.thPow L θ hmul τ hτL, ha]
-  · have e : c * (τ ^ a * (c⁻¹ * τ ^ b * c)) * c⁻¹ = (c * τ ^ a * c⁻¹) * τ ^ b := by group
-    rw [e, hmul _ ha3 _ htb.2, ha4, one_mul, AuxiliaryCharacterPower.thPow L θ hmul τ hτL, hb]
-theorem thetaEx_of (hB : CyclotomicUnramifiedStatement.ThB) : WeightedShifting.ThetaEx := thetaEx_ofA (CyclotomicUnramifiedStatement.thA_of_thB hB)
 end WeightedShifting
 end
 end
@@ -216,50 +182,6 @@ open AutomorphyLiftingStatement hiding Pl
 theorem ovW (L : Fld) [NumberField L] (P : Ideal Zb) (hP : P.IsMaximal) : ∃ w : Pl L, TameTaylorWilesSystems.Ov w P := by
   obtain ⟨w, hw⟩ := SimpleTraceFormula.Aux.under_place L P hP
   exact ⟨w, hP, hw⟩
-theorem thB (hC : LocalGlobalTorsion.T.RayClassGaloisCharacters) (hR : RayClassExistenceStatements.RayEx) : CyclotomicUnramifiedStatement.ThB := by
-  intro L _ _ l _ M S N₀ c hM hc
-  obtain ⟨l₂, q₂, A, _, η, ψ, hA, hl, hN, hne, hS, hcS, hcq, hψ, hun, ⟨y, hy1, hy⟩, hI⟩ := hR L l M S N₀ hM
-  obtain ⟨Θ, hH, ⟨N, hNf, hNc⟩, hloc⟩ := hC L A η hA
-  obtain ⟨Q₂, hQ⟩ := TameTaylorWilesSystems.A2.exists_prime_over_place₂ (K := L) q₂
-  have hrc := TameTaylorWilesSystems.T.rc L q₂ Q₂ hQ
-  have h1 : Θ 1 = 1 := by
-    have e := hH 1 (one_mem _) 1 (one_mem _)
-    rw [mul_one] at e
-    have e2 := congrArg (fun z => (Θ 1)⁻¹ * z) e
-    simpa using e2.symm
-  refine ⟨l₂, q₂, Q₂, fun g => ψ (Θ g), hl, hN, hne, hS, hcS, hcq, hQ, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro g hg h hh
-    simp only [hH g hg h hh, map_mul]
-  · intro g _
-    exact hψ _
-  · refine ⟨N, hNf, fun g hg => ?_⟩
-    have e := hNc 1 (one_mem _) g hg.1 hg.2
-    simp only [one_mul] at e
-    simp only [e, h1, map_one]
-  · intro P hP hs g hg
-    obtain ⟨w, hw⟩ := ovW L P hP
-    have hwq : w ≠ q₂ := by
-      rintro rfl
-      exact hs (TameTaylorWilesSystems.UnitaryFormTowers.same_place_of_liesOver hQ hw)
-    have hv := (TameTaylorWilesSystems.T.rc L w P hw).1 g hg
-    have hne0 : TameTaylorWilesSystems.rc w P g ≠ 0 := fun e => by rw [e] at hv; simp at hv
-    have hgl : g ∈ AutomorphyLiftingStatement.loc L P := ⟨Ideal.inertia_le_stabilizer P hg.1, hg.2⟩
-    show ψ (Θ g) = 1
-    rw [hloc w P g hw hgl hne0]
-    exact hun w hwq _ hv
-  · have hy0 : y ≠ 0 := fun e => by rw [e] at hy1; simp at hy1
-    obtain ⟨g, hgl, hgr, hgi, -⟩ := hrc.2.1 (Units.mk0 y hy0)
-    rw [Units.val_mk0] at hgr
-    refine ⟨g, ⟨hgi hy1, hgl.2⟩, ?_⟩
-    show ψ (Θ g) ≠ 1
-    rw [hloc q₂ Q₂ g hQ hgl (by rw [hgr]; exact hy0), hgr]
-    exact hy
-  · exact inf_le_left.trans (hI Q₂ (Or.inl hQ))
-  · rw [CyclotomicUnramifiedStatement.complexConj_inv_eq_self c hc]
-    exact inf_le_left.trans (hI _ (Or.inr (LocalGlobalTorsion.T.HeckeDataPlaces.liesOver_conjugatePlace hQ (CyclotomicUnramifiedStatement.complexConj_induces_cmConj L c hc))))
-  · exact CyclotomicUnramifiedStatement.not_same L c hc q₂ Q₂ hcq hQ
-  · rw [CyclotomicUnramifiedStatement.complexConj_inv_eq_self c hc]
-    exact CyclotomicUnramifiedStatement.not_same L c hc q₂ Q₂ hcq hQ
 end CyclotomicUnramifiedProof
 end WeightedShifting
 end

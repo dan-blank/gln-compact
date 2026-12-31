@@ -356,15 +356,6 @@ lemma satakeOverIntegers_C (o : OE E) : _root_.AutomorphicCohomology.SatakeCoeff
 
 lemma satE_X (v : _root_.AutomorphicCohomology.SatakeCoefficientField.SpI m S E₀) : _root_.AutomorphicCohomology.SatakeCoefficientField.satakeOverIntegers E m S j E₀ (_root_.MvPolynomial.X v) = _root_.AutomorphicCohomology.SatakeCoefficientField.sE E m S j v.1 := by simp [_root_.AutomorphicCohomology.SatakeCoefficientField.satakeOverIntegers]
 
-lemma map_satakeOverIntegers (Q : MvPolynomial (_root_.AutomorphicCohomology.SatakeCoefficientField.SpI m S E₀) (OE E)) :
-    (_root_.AutomorphicCohomology.SatakeCoefficientField.satakeOverIntegers E m S j E₀ Q).map (integersInclusion E) = siegelSatake p m S j ((rename _root_.Subtype.val Q).map (integersInclusion E)) := by
-  induction Q using MvPolynomial.induction_on with
-  | C o =>
-    rw [_root_.AutomorphicCohomology.SatakeCoefficientField.satakeOverIntegers_C, map_C, rename_C, map_C]
-    exact (aeval_C _ _).symm.trans (by rw [siegelSatake, AlgHom.comp_apply, aeval_C]; exact (aeval_C _ _).symm)
-  | add P Q hP hQ => simp only [map_add, hP, hQ]
-  | mul_X P v hP => rw [map_mul, map_mul, hP, _root_.AutomorphicCohomology.SatakeCoefficientField.satE_X, _root_.AutomorphicCohomology.SatakeCoefficientField.map_sE, map_mul, rename_X, map_mul, map_X, map_mul]
-
 lemma heckeVariableOverIntegers_mem_supported {w : _root_.AdelicSymplecticBasics.Pl F} (hw : UnitarySimilitudeShimura.SplitE E₀ w) (i : ℕ) (b : Bool) :
     _root_.AutomorphicCohomology.SatakeCoefficientField.tvE E m S j w i b ∈ supported (OE E) {s : IxG m S | UnitarySimilitudeShimura.SplitE E₀ s.1.1} := by
   unfold _root_.AutomorphicCohomology.SatakeCoefficientField.tvE
@@ -388,18 +379,6 @@ lemma satE_supp (Q : MvPolynomial (_root_.AutomorphicCohomology.SatakeCoefficien
     · exact mul_mem (mul_mem (by simpa using (supported (OE E) _).algebraMap_mem _) (_root_.AutomorphicCohomology.SatakeCoefficientField.heckeVariableOverIntegers_mem_supported E m S j E₀ v.2.1 _ _))
         (_root_.AutomorphicCohomology.SatakeCoefficientField.heckeVariableOverIntegers_mem_supported E m S j E₀ v.2.2 _ _)
     · exact zero_mem _
-
-lemma kill {ι : _root_.AutomorphyLiftingStatement.Ql p ≃+* ℂ} {J : Type} (Y : J → GPt p ι E₀ (2 * m) S) {E' : Cf p} {K : ℕ}
-    (x : MvPolynomial (IxG m S) (OE E) →+* _root_.FramedDeformation.Trc E' K) (hk : _root_.WeightedShifting.KillP (SpV E₀) x ((_root_.WeightedShifting.galoisPointVanishingIdeal p ι Y).map (siegelSatake p m S j)))
-    (Q : MvPolynomial (_root_.AutomorphicCohomology.SatakeCoefficientField.SpI m S E₀) (OE E)) (hQ : ∀ i, eval₂ (integersInclusion E) (fun v => (Y i).b v.1) Q = 0) :
-    x (_root_.AutomorphicCohomology.SatakeCoefficientField.satakeOverIntegers E m S j E₀ Q) = 0 := by
-  refine hk _ (fun s hs => (mem_supported.1 (_root_.AutomorphicCohomology.SatakeCoefficientField.satE_supp E m S j E₀ Q)) hs) ?_
-  rw [_root_.AutomorphicCohomology.SatakeCoefficientField.map_satakeOverIntegers]
-  refine Ideal.mem_map_of_mem _ ?_
-  simp only [_root_.WeightedShifting.galoisPointVanishingIdeal, Ideal.mem_iInf, _root_.RingHom.mem_ker]
-  intro i
-  rw [eval_map, eval₂_rename]
-  exact hQ i
 
 end SatakeCoefficientField
 end AutomorphicCohomology
@@ -458,7 +437,6 @@ theorem clsU_eq_cH (U : Ultrafilter ℕ) [(ultrafilterNullIdeal p U).IsPrime] (f
 theorem ultraClass_eq_zero_of_null (U : Ultrafilter ℕ) [(ultrafilterNullIdeal p U).IsPrime] (f : ℕ → Ol p) (h : f ∈ ultrafilterNullSequences p U) : ultraproductClass U f = 0 := by
   have h' : Ideal.Quotient.mk (ultrafilterNullIdeal p U) f = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span h)
   rw [clsU_eq_cH, cH, RingHom.comp_apply, RingHom.comp_apply, h', map_zero, map_zero]
-theorem integersInclusion_incO {E E' : Cf p} (h : E ≤ E') (o : OE E) : integersInclusion E' (NormFunctor.incO h o) = integersInclusion E o := rfl
 section core
 variable (a b : ℕ) (E₀ : Fld) (S : ℕ → Finset (Pl F)) (U : Ultrafilter ℕ) [(ultrafilterNullIdeal p U).IsPrime] (E : Cf p)
   (E' : ℕ → Cf p) (Kn : ℕ → ℕ) (x : ∀ n, MvPolynomial (IxG (a + b) (S n)) (OE E) →+* FramedDeformation.Trc (E' n) (Kn n))
@@ -526,7 +504,6 @@ def uE (E : Cf p) (υ : (Ol p)ˣ) (h : ((υ : Ol p) : Ql p) ∈ E) : (OE E)ˣ wh
   inv_val := Subtype.ext (by
     have := congrArg Subtype.val υ.inv_mul
     exact this)
-theorem integersInclusion_uE (E : Cf p) (υ : (Ol p)ˣ) (h : ((υ : Ol p) : Ql p) ∈ E) : integersInclusion E (uE E υ h : OE E) = υ := rfl
 theorem residueCardUnit_mem (E : Cf p) (w : Pl F) : ((qu p w : Ol p) : Ql p) ∈ E := by
   unfold qu
   split_ifs with h

@@ -103,9 +103,6 @@ theorem digitTerm_mul (a b : F) (i k : ℤ) : A.trm a i * A.trm b k = A.trm (a *
 theorem digitTerm_zero (i : ℤ) : A.trm 0 i = 0 := by
   unfold AnnulusRings.trm; rw [map_zero, zero_mul]
 
-theorem term_one_zero_eq_one : A.trm 1 0 = 1 := by
-  unfold AnnulusRings.trm; simp
-
 theorem digitSum_eq_sum_digitTerm (x : ℤ →₀ F) : A.ds x = ∑ i ∈ x.support, A.trm (x i) i := rfl
 
 theorem norm_term_eq_max₂ (c : F) (k : ℤ) :
@@ -140,9 +137,6 @@ theorem A0_closed : IsClosed (A0 A : Set A.B) := AddSubgroup.isClosed_topologica
 
 theorem term_mem_A0_of_nonneg (c : F) (k : ℤ) (hk : 0 ≤ k) : A.trm c k ∈ A0 A :=
   AddSubgroup.le_topologicalClosure _ (AddSubgroup.subset_closure ⟨c, k, hk, rfl⟩)
-
-theorem digitSum_mem_of_support_nonneg (x : ℤ →₀ F) (hx : ∀ i ∈ x.support, 0 ≤ i) : A.ds x ∈ A0 A := by
-  rw [digitSum_eq_sum_digitTerm]; exact AddSubgroup.sum_mem _ fun i hi => term_mem_A0_of_nonneg A _ _ (hx i hi)
 
 theorem term_mul_mem_A0 (c : F) (k : ℤ) (hk : 0 ≤ k) {a : A.B} (ha : a ∈ A0 A) :
     A.trm c k * a ∈ A0 A := by
@@ -225,10 +219,6 @@ theorem cut_supp {S : Finset ℤ} {g : ℤ → F} {P : ℤ → Prop} [DecidableP
   rw [Finsupp.mem_support_iff] at h
   unfold cut at h; rw [Finsupp.onFinset_apply] at h
   by_contra h'; exact h (if_neg (fun h2 => h' h2.2))
-
-theorem cut_apply {S : Finset ℤ} {g : ℤ → F} {P : ℤ → Prop} [DecidablePred P] {i : ℤ}
-    (hS : i ∈ S) (hP : P i) : cut S g P i = g i := by
-  unfold cut; rw [Finsupp.onFinset_apply, if_pos ⟨hS, hP⟩]
 
 variable (A) in
 theorem digitSum_cut (S : Finset ℤ) (g : ℤ → F) (P : ℤ → Prop) [DecidablePred P] :

@@ -30,8 +30,6 @@ theorem rX_apply_of_mem [One B] [Zero B] (x : FramedLiftCoordinateIndex D q k �
 theorem rX_map_ringHom {B' : Type} [CommRing B] [CommRing B'] (f : B →+* B') (x : FramedLiftCoordinateIndex D q k → B) (g : G) :
     (rX x g).map f = rX (fun i => f (x i)) g := by
   unfold rX; split_ifs <;> ext i j <;> simp [Matrix.one_apply, apply_ite f]
-theorem framingMatrix_map {B' : Type} (f : B → B') (x : FramedLiftCoordinateIndex D q k → B) (v) :
-    (aX x v).map f = aX (fun i => f (x i)) v := by ext i j; rfl
 end
 
 def ent {ι κ B : Type} (M : Matrix ι κ B) : Set B := Set.range fun p : ι × κ => M p.1 p.2

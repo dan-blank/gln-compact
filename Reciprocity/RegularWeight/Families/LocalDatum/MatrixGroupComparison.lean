@@ -296,7 +296,6 @@ def localBaseDictionary (hi : Function.Injective (algebraMap O E)) (m : ℕ) : P
   φ := entrywiseMonoidHom LC
   φ_eq _ _ _ _ := rfl
 
-theorem localBaseDictionary_oe (hi : Function.Injective (algebraMap O E)) (m : ℕ) : (localBaseDictionary LC hi m).oe = equivRangeRing hi := rfl
 end
 
 end ChangeOfWeight.LoLb

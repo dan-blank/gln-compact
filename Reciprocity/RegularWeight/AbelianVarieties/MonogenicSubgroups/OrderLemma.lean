@@ -962,15 +962,6 @@ theorem pow_le_order_ker_verschiebung_inf_ker_frobenius (K : LocalIsogenyCalculu
     intro hs'
     exact ⟨h1 hs', (h2 hs').1⟩
   exact DerivedPatching.tangent_lowerBound_holds κ L.l g n s A'.X d _ b L.prime hl hG hO hb hT
-theorem tw_F (K : LocalIsogenyCalculus) (hl : (L.l : κ) = 0) {j k : ℕ} {X X' Y Y' Y'' : AbelianSchemeWithAction O κ g} (φ : L.FrobeniusTwistData₃ k X X') (τX : L.FrobeniusTwistData₃ j X Y)
-    (τX' : L.FrobeniusTwistData₃ j X' Y') {f' : Hom Y.X Y'.X} (m : τX.Map τX' φ.F f') (φ' : L.FrobeniusTwistData₃ k Y Y'') :
-    ∃ θ : Hom Y'.X Y''.X, Hom.comp θ f' = φ'.F := by
-  obtain ⟨τ1, -, hF1, -⟩ := ((K.tw O W L g κ hl).2.2 k X X' φ).2.2.2.2.2.1 j Y' τX'
-  obtain ⟨τ2, -, hF2, -⟩ := ((K.tw O W L g κ hl).2.2 j X Y τX).2.2.2.2.2.1 k Y'' φ'
-  obtain ⟨τ2', hF2', -⟩ := tw_cast (Nat.add_comm j k) τ2
-  obtain ⟨θ, -, -, -, hθF, -⟩ := ((K.tw O W L g κ hl).2.2 (k + j) X Y' τ1).2.2.2.2.1 Y'' τ2'
-  refine ⟨θ, IwahoriModel.OrderActionQuasiInverse.cancel (tq L K hl τX).2 ?_⟩
-  rw [Hom.comp_assoc, ← (map_comm_frobenius_verschiebung L K hl m).1, ← hF1, hθF, hF2', hF2]
 end OrderMonotoneFrobeniusTwist
 end UnitaryVanishing
 end

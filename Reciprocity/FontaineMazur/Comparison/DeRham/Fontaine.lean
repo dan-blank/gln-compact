@@ -13,9 +13,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 scoped instance instFiniteResidueFieldPadicInt : Finite (IsLocalRing.ResidueField ℤ_[ℓ]) :=
   Finite.of_equiv _ PadicInt.residueField.symm.toEquiv
 
-theorem coe_toRingHom (g : Gal(PadicAlgCl ℓ/ℚ_[ℓ])) (x : PeriodRingTheory.AlgClosureIntegers ℤ_[ℓ] ℚ_[ℓ]) :
-    ((MulSemiringAction.toRingHom _ _ g x : PeriodRingTheory.AlgClosureIntegers ℤ_[ℓ] ℚ_[ℓ]) : PadicAlgCl ℓ) = g x := rfl
-
 def action (g : Gal(PadicAlgCl ℓ/ℚ_[ℓ])) : DeRhamPeriods ℓ →ₐ[ℚ_[ℓ]] DeRhamPeriods ℓ where
   toRingHom := PeriodRingTheory.act ℓ (PeriodRingTheory.AlgClosureIntegers ℤ_[ℓ] ℚ_[ℓ]) g
   commutes' x := (PeriodRingTheory.act_toB g _).trans (congrArg _ (PeriodRingTheory.deRhamPlusAction_padic g x))
@@ -83,19 +80,6 @@ instance [NumberField F] : FiniteDimensional ℚ_[ℓ] (localField e) := by
     exact mul_mem (SubfieldClass.ratCast_mem L _) (IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩)
   exact .of_injective (IntermediateField.inclusion h).toLinearMap (IntermediateField.inclusion_injective h)
 
-theorem coe_localField [NumberField F] :
-    (localField e : Set (PadicAlgCl ℓ)) = closure (Set.range (e.comp (algebraMap F _))) := by
-  apply subset_antisymm
-  · refine IntermediateField.adjoin_le_subfield (K := (e.comp (algebraMap F _)).fieldRange.topologicalClosure)
-      _ _ (Set.range_subset_iff.2 fun x => ?_) subset_closure
-    refine map_mem_closure (continuous_algebraMap _ _) (Padic.denseRange_ratCast ℓ x) ?_
-    rintro _ ⟨q, rfl⟩
-    exact ⟨q, by simp⟩
-  · have : FiniteDimensional ℚ_[ℓ] (localField e).toSubalgebra.toSubmodule :=
-      inferInstanceAs (FiniteDimensional ℚ_[ℓ] (localField e))
-    exact closure_minimal (IntermediateField.subset_adjoin _ _)
-      (localField e).toSubalgebra.toSubmodule.closed_of_finiteDimensional
-
 theorem exists_restriction {K L : Type} [Field K] [Field L] [Algebra F K] [Normal F K] (e : K →+* L)
     (g : L ≃+* L) (hg : ∀ x : F, g (e (algebraMap F K x)) = e (algebraMap F K x)) :
     ∃ σ : Gal(K/F), ∀ x, e (σ x) = g (e x) := by
@@ -155,21 +139,6 @@ theorem isDeRham_iff_fontaine [NumberField F] {E : Type} [Field E] [Algebra ℚ_
     IsDeRham ((GeneralLinearGroup.map j.toRingHom).comp ρ) ↔
       ∀ e : AlgebraicClosure F →+* PadicAlgCl ℓ, Fontaine (localField e) (localRep e ρ) :=
   (isDeRham_iff _).trans (forall_congr' fun e => deRhamAt_iff_fontaine e j ρ)
-
-theorem DeRhamAt.conj {e e' : AlgebraicClosure F →+* PadicAlgCl ℓ}
-    {ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)} (h : DeRhamAt e ρ)
-    (γ : Gal(PadicAlgCl ℓ/ℚ_[ℓ])) (s : Gal(AlgebraicClosure F/F)) (he : ∀ x, e' (s x) = γ (e x)) :
-    DeRhamAt e' ρ := by
-  refine spanned_iff.2 fun v => ?_
-  have := Spanned.mem (a' := fun g : (localField e').fixingSubgroup => action g.1)
-    (τ' := localRep e' ρ) h (action γ) ((ρ s).val.mulVecLin.restrictScalars ℚ_[ℓ]) (fun g => by
-      obtain ⟨hg, hres⟩ := exists_eq_restrict e (g := γ⁻¹ * (g.1 * γ)) (σ := s⁻¹ * (restrict e' g * s))
-        fun x => γ.injective (by rw [← he]; simp [restrict_spec, he])
-      refine ⟨⟨_, hg⟩, fun b => ?_, fun v => ?_⟩
-      · simp only [← action_mul, mul_inv_cancel_left]
-      · simp only [localRep, hres, LinearMap.restrictScalars_apply, mulVecLin_apply, mulVec_mulVec,
-          ← Units.val_mul, ← map_mul, mul_inv_cancel_left]) ((ρ s)⁻¹.val *ᵥ v)
-  rwa [LinearMap.restrictScalars_apply, mulVecLin_apply, mulVec_mulVec, Units.mul_inv, one_mulVec] at this
 
 theorem nonempty_embedding (K L : Type) [Field K] [Field L] [CharZero K] [CharZero L] [IsAlgClosed L]
     [NumberField F] [Algebra F K] [Algebra.IsAlgebraic F K] : Nonempty (K →+* L) :=

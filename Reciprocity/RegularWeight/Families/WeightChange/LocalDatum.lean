@@ -205,9 +205,6 @@ theorem utMon (hUM : ChangeOfWeight.T.HeckeOperatorMul) (hLP : ChangeOfWeight.T.
 
 end EichlerShimuraIwahori
 
-theorem ChangeOfWeight.heckeOperatorMonomial_of_mul (hUM : ChangeOfWeight.T.HeckeOperatorMul) (hLP : ChangeOfWeight.T.LocPEx) (hDc : ChangeOfWeight.T.DoubleCosetHypotheses) : ChangeOfWeight.T.HeckeOperatorMonomial₂ :=
-  EichlerShimuraIwahori.utMon hUM hLP hDc
-
 end
 section
 
@@ -679,16 +676,6 @@ theorem opM_smul (a : A) (κ : GL (Fin m) K → A) (hg : GoodK (iwahoriSubgroup 
     unfold opM
     rw [IwahoriHeckeAction.awayLocalizedAddHom_mk, IwahoriHeckeAction.awayLocalizedAddHom_mk, limitKernelOperator_smul 𝔇 L m IwG' ι V Mo ρ hac nv j hI hD hρ hnv a κ hg k x, alg_eq,
       smul_mk']
-
-theorem opM_add_exponent (hzM : centralUniformizerElement 𝔇 L m ι ∈ Mo) (c : A) (hzc : ∀ v, ρ ⟨_, hzM⟩ v = c • v) (κ : GL (Fin m) K → A)
-    (hg : GoodK (iwahoriSubgroup L m) κ) (k r : ℕ) (hv : ∀ g, extendedKernel 𝔇 m IwG' ι κ g ≠ 0 → centralUniformizerElement 𝔇 L m ι ^ k * g ∈ Mo)
-    (y : IwahoriHeckeAction.LocalizedLimitCohomology p 𝔇 V j) :
-    opM 𝔇 L m IwG' ι V Mo ρ hac p j κ (k + r) y = 𝔇.alg p (c ^ r) • opM 𝔇 L m IwG' ι V Mo ρ hac p j κ k y := by
-  induction y using LocalizedModule.induction_on with
-  | h x t =>
-    unfold opM
-    rw [IwahoriHeckeAction.awayLocalizedAddHom_mk, IwahoriHeckeAction.awayLocalizedAddHom_mk,
-      limitKernelOperator_shift 𝔇 L m IwG' ι V Mo ρ hac nv j hI hD hρ hnv hzM c hzc κ hg k r hv x, alg_eq, smul_mk']
 
 theorem opM_indicator_class (hinj : Function.Injective 𝔇.emb)
     (hCls : ∀ k δ' k', 𝔇.cls k = 1 → 𝔇.cls k' = 1 → 𝔇.cls (k * δ' * k') = 𝔇.cls δ') (t : Tp)

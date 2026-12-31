@@ -803,15 +803,6 @@ theorem desc (hPc : PieceCalculus Λ) {X Y : SmallScheme₂} (g : Y ⟶ X) {K' :
   refine ⟨w, hb₀ ?_⟩
   rw [← hu]
   exact NaturalityComposition.nat_lo hPc g ψ hK' hK (RepresentativeMonotonicity.le_pre g p) (RepresentativeMonotonicity.le_pre g p₀) hle hle' b w
-theorem kill (hPc : PieceCalculus Λ) {X Y : SmallScheme₂} (g : Y ⟶ X) {K' : D Λ Y} {K : D Λ X} (ψ : DerivedArrowOver g 0 K' K) (hK' : Bdd K')
-    (hK : Bdd K) {p p₁ : TruncationPiece X} {p' p₁' : TruncationPiece Y} (h₁ : p'.TruncationPieceLeOver g p) (h₂ : p₁'.TruncationPieceLeOver g p₁) (hle : p₁.TruncationPieceLeOver (𝟙 X) p)
-    (hle' : p₁'.TruncationPieceLeOver (𝟙 Y) p') (b : ℤ) (v : EtaleHypercohomology (p.ob K) b) (hv : ((TruncationPiece.lo p₁ p (DerivedArrowOver.id K)).actLinearMap b b) v = 0) :
-    ((TruncationPiece.lo p₁' p' (DerivedArrowOver.id K')).actLinearMap b b) (((TruncationPiece.lo p' p ψ).actLinearMap b b) v) = 0 := by
-  have := NaturalityComposition.nat_lo hPc g ψ hK' hK h₁ h₂ hle hle' b v
-  change (TruncationPiece.lo p₁' p' (DerivedArrowOver.id K')).act ((TruncationPiece.lo p' p ψ).act v b) b = 0
-  rw [← this]
-  change (TruncationPiece.lo p₁' p₁ ψ).act (((TruncationPiece.lo p₁ p (DerivedArrowOver.id K)).actLinearMap b b) v) b = 0
-  rw [hv]; exact DerivedArrowOver.act_zero _ _
 end AnnihilationDescent
 end NearbyCycles
 end
@@ -826,26 +817,6 @@ variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 theorem g_open (A : IntegralModel₂ O K) : IsOpenImmersion A.g := by
   have := (inferInstance : Trait O K).op
   exact MorphismProperty.of_isPullback (P := @IsOpenImmersion) A.sq.flip inferInstance
-
-theorem isPullback_genericFibre_baseChange (A : IntegralModel₂ O K) {U : SmallScheme₂} (u : U ⟶ A.M) :
-    IsPullback (pullback.snd A.g u) (pullback.fst A.g u ≫ A.fG) (u ≫ A.f) (specMapOfRingHom₂ (algebraMap O K)) :=
-  (IsPullback.of_hasPullback A.g u).flip.paste_vert A.sq
-
-theorem dense_range_genericFibre_of_etale (A : IntegralModel₂ O K) {U : SmallScheme₂} (u : U ⟶ A.M) [Etale u] :
-    Dense (Set.range (pullback.snd A.g u)) := by
-  have := g_open A
-  have ho : IsOpenMap u.base := u.isOpenMap
-  rw [IsOpenImmersion.range_pullbackSnd]
-  exact A.dense.preimage ho
-
-def ebc (A : IntegralModel₂ O K) {U : SmallScheme₂} [IsQuasiCompactSeparated U] (u : U ⟶ A.M) [Etale u] : IntegralModel₂ O K where
-  M := U
-  f := u ≫ A.f
-  G := pullback A.g u
-  g := pullback.snd A.g u
-  fG := pullback.fst A.g u ≫ A.fG
-  sq := isPullback_genericFibre_baseChange A u
-  dense := dense_range_genericFibre_of_etale A u
 
 end EtaleBaseChangeModel
 end NearbyCycles

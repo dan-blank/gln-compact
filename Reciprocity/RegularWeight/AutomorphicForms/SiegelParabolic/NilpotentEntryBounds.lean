@@ -587,8 +587,6 @@ theorem bd_mul {ι κ μ : Type} [Fintype κ] {w : Pl F} {P : Matrix ι κ F} {Q
   refine SymplecticTransfer.norm_sum_le_of_le_local _ _ (mul_nonneg he hf) fun l _ => ?_
   rw [map_mul, norm_mul]
   exact mul_le_mul (hP i l) (hQ l j) (norm_nonneg _) he
-theorem bd_sub {ι κ : Type} {w : Pl F} {P Q : Matrix ι κ F} {e : ℝ} (hP : entBd w P e) (hQ : entBd w Q e) :
-    entBd w (P - Q) e := fun i j => by rw [Matrix.sub_apply, map_sub]; exact SymplecticTransfer.norm_sub_le_of_le_local (hP i j) (hQ i j)
 theorem bd_add {ι κ : Type} {w : Pl F} {P Q : Matrix ι κ F} {e : ℝ} (hP : entBd w P e) (hQ : entBd w Q e) :
     entBd w (P + Q) e := fun i j => by rw [Matrix.add_apply, map_add]; exact SymplecticTransfer.norm_add_le_of_le_local (hP i j) (hQ i j)
 theorem bd_mono {ι κ : Type} {w : Pl F} {P : Matrix ι κ F} {e f : ℝ} (hP : entBd w P e) (h : e ≤ f) : entBd w P f :=

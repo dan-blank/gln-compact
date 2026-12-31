@@ -207,9 +207,6 @@ theorem isGE_pull {X Y : SmallScheme₂} (f : X ⟶ Y) {L : D Λ Y} (n : ℤ) (h
 theorem isLE_pull {X Y : SmallScheme₂} (f : X ⟶ Y) {L : D Λ Y} (n : ℤ) (h : L.IsLE n) : ((derivedEtalePullback Λ f).obj L).IsLE n :=
   IsCartesianOfDegree.isLE (DerivedArrowOver.cart_isCartesianOfDegree f L) n n (add_zero n)
 
-theorem comp_pt {X Y : SmallScheme₂} {Ω : Type} [Field Ω] (x : Sp Ω ⟶ X) (f : X ⟶ Y) :
-    (x ≫ f) (closedPoint Ω) = f (x (closedPoint Ω)) := rfl
-
 end PullbackDegreeBounds
 end NearbyCycles
 end
@@ -267,22 +264,6 @@ theorem stalk {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] (hS 
 end CorrespondencePushStalk
 
 variable (Λ : Type) [CommRing Λ] (l : ℕ)
-
-theorem sheafG_of {k : ℕ} [Coef Λ l k] (hP : ConcentratedInDegreeTwo Λ l) (hF : FibFin Λ l) (hS : FinSupp Λ) : SheafG Λ l := by
-  intro O K _ _ _ _ _ hl hLP A γ n s Z _ hY N ι hU
-  have h2 := hP k O K hl hLP A γ n s Z hY ι hU
-  have key : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] (x : Sp Ω ⟶ s.Y.toScheme),
-      ((derivedEtalePullback Λ (x ≫ s.Y.ι)).obj (chosenDerivedPush γ.c₂ ((derivedEtalePullback Λ γ.c₁).obj N))).IsGE 2 ∧
-      ((derivedEtalePullback Λ (x ≫ s.Y.ι)).obj (chosenDerivedPush γ.c₂ ((derivedEtalePullback Λ γ.c₁).obj N))).IsLE 2 ∧
-      (s.Y.ι (x (closedPoint Ω)) ∉ Z → IsZero ((derivedEtalePullback Λ (x ≫ s.Y.ι)).obj (chosenDerivedPush γ.c₂ ((derivedEtalePullback Λ γ.c₁).obj N)))) := by
-    intro Ω _ _ x
-    obtain ⟨S, hmem, hcov, hemp⟩ := hF O K hl hLP A γ s Z hY Ω x
-    obtain ⟨a, b, c⟩ := CorrespondencePushStalk.stalk hS A γ s Z hY hU.1 hU.2.1 h2 Ω x S hmem hcov
-    exact ⟨a, b, fun hx => c (hemp hx)⟩
-  refine ⟨isGE_of_small _ 2 fun x _ => ?_, isLE_of_small _ 2 fun x _ => ?_, fun x hx => ?_⟩
-  · exact PullbackDegreeBounds.isGE_iso (PullbackDegreeBounds.pbIso x.x s.Y.ι _ rfl _).symm 2 (key x.Ω x.x).1
-  · exact PullbackDegreeBounds.isLE_iso (PullbackDegreeBounds.pbIso x.x s.Y.ι _ rfl _).symm 2 (key x.Ω x.x).2.1
-  · exact ((key x.Ω x.x).2.2 hx).of_iso (PullbackDegreeBounds.pbIso x.x s.Y.ι _ rfl _)
 
 end NearbyCycles
 end
@@ -369,9 +350,6 @@ theorem finSupp (Λ : Type) [CommRing Λ] : FinSupp Λ := by
   exact ⟨(isGE_iff_hypercohomology L a).2 fun n hn => tr n (hsub n (Or.inl hn)),
     (isLE_iff_hypercohomology L b).2 fun n hn => tr n (hsub n (Or.inr (Or.inl hn))),
     fun h0 => (isZero_iff_hypercohomology L).2 fun n => tr n (hsub n (Or.inr (Or.inr h0)))⟩
-
-theorem sheafG_of_fib (Λ : Type) [CommRing Λ] (l : ℕ) {k : ℕ} [Coef Λ l k] (hP : ConcentratedInDegreeTwo Λ l) (hF : FibFin Λ l) : SheafG Λ l :=
-  sheafG_of (k := k) Λ l hP hF (finSupp Λ)
 
 end NearbyCycles
 end

@@ -422,32 +422,9 @@ variable (B : Finset (Fin N)) (τ : PlaceRankIndex q N → Oˣ) (g2 : Fin q → 
 theorem act_eps (w : NormFunctor.WQ q N) (z : PlaceRankIndex q N) : act O w (idempotentApprox B τ g2 l n z) = idempotentApprox B τ g2 l n (w • z) := by
   rw [idempotentApprox, idempotentApprox, map_pow, act_aeval, fst_smul]
 
-theorem act_u (w : NormFunctor.WQ q N) (z : PlaceRankIndex q N) : act O w (uV B τ g2 l n z) = uV B τ g2 l n (w • z) := by
-  rw [uV, uV, map_mul, act_tInv, act_eps]
-
-theorem map_act_generatingProduct (w : NormFunctor.WQ q N) (i : Fin q) :
-    (generatingProduct B τ g2 l n i).map (act O w).toRingHom = generatingProduct B τ g2 l n i := by
-  simp only [generatingProduct, Polynomial.map_prod, Polynomial.map_add, Polynomial.map_one, Polynomial.map_mul,
-    Polynomial.map_X, Polynomial.map_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, act_u]
-  exact Equiv.prod_comp (w i) (fun a => 1 + Polynomial.X * Polynomial.C (uV B τ g2 l n (i, a)))
-
 theorem divX_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (p : Polynomial R) :
     p.divX.map f = (p.map f).divX := by
   ext k; simp [Polynomial.coeff_divX, Polynomial.coeff_map]
-
-theorem act_eval (w : NormFunctor.WQ q N) (P : Polynomial (LaurentRingAtQ O q N)) (x : LaurentRingAtQ O q N) :
-    act O w (P.eval x) = (P.map (act O w).toRingHom).eval (act O w x) := by
-  rw [Polynomial.eval_map]; exact Polynomial.hom_eval₂ P (RingHom.id _) (act O w).toRingHom x
-
-theorem act_piD (w : NormFunctor.WQ q N) (η : O) (i : Fin q) : act O w (piD B τ g2 l n η i) = piD B τ g2 l n η i := by
-  rw [piD, act_eval, divX_map, map_act_generatingProduct, AlgHom.commutes]
-
-theorem act_wD (w : NormFunctor.WQ q N) (η : O) (K : ℕ) (i : Fin q) : act O w (wD B τ g2 l n η K i) = wD B τ g2 l n η K i := by
-  simp only [wD, map_add, map_mul, map_sum, map_pow, map_neg, map_one, AlgHom.commutes, act_piD]
-
-theorem act_invariantElement (w : NormFunctor.WQ q N) (η : O) (K : ℕ) (b' : ℕ → O) (i : Fin q) :
-    act O w (xD B τ g2 l n η K b' i) = xD B τ g2 l n η K b' i := by
-  simp only [xD, map_mul, map_sum, map_pow, AlgHom.commutes, act_wD]
 
 end
 
@@ -472,23 +449,8 @@ theorem eqv_add {f g : PlaceRankIndex q N → LaurentRingAtQ O q N} (hf : BlkEqv
 theorem eqv_mul {f g : PlaceRankIndex q N → LaurentRingAtQ O q N} (hf : BlkEqv B f) (hg : BlkEqv B g) : BlkEqv B (f * g) :=
   eqv_mk B fun w hw z => by simp only [Pi.mul_apply, map_mul, eqv_app B hf hw, eqv_app B hg hw]
 
-theorem eqv_neg {f : PlaceRankIndex q N → LaurentRingAtQ O q N} (hf : BlkEqv B f) : BlkEqv B (-f) :=
-  eqv_mk B fun w hw z => by simp only [Pi.neg_apply, map_neg, eqv_app B hf hw]
-
-theorem eqv_pow {f : PlaceRankIndex q N → LaurentRingAtQ O q N} (hf : BlkEqv B f) (k : ℕ) : BlkEqv B (f ^ k) :=
-  eqv_mk B fun w hw z => by simp only [Pi.pow_apply, map_pow, eqv_app B hf hw]
-
 theorem eqv_zero : BlkEqv B (0 : PlaceRankIndex q N → LaurentRingAtQ O q N) :=
   eqv_mk B fun w _ z => (map_zero (act O w)).symm
-
-theorem eqv_const (c : O) : BlkEqv B (fun _ : PlaceRankIndex q N => algebraMap O (LaurentRingAtQ O q N) c) :=
-  eqv_mk B fun w _ z => (AlgHom.commutes (act O w) c).symm
-
-theorem eqv_t : BlkEqv B (fun z : PlaceRankIndex q N => laurentVar O z) :=
-  eqv_mk B fun w _ z => (act_t w z).symm
-
-theorem eqv_tInv : BlkEqv B (fun z : PlaceRankIndex q N => tInv O z) :=
-  eqv_mk B fun w _ z => (act_tInv w z).symm
 
 theorem eqv_place (c : Fin q → LaurentRingAtQ O q N) (hc : ∀ w : NormFunctor.WQ q N, Pres B w → ∀ i, act O w (c i) = c i) :
     BlkEqv B (fun z : PlaceRankIndex q N => c z.1) :=

@@ -62,8 +62,6 @@ theorem integral_whole (x : S) : Integral Whole x ↔ IsIntegral ℤ x := whole_
 theorem Integral.mono {A B : S → Prop} {x : S} (h : Integral A x) (le : ∀ c, A c → B c) : Integral B x :=
   h.imp fun _ k => ⟨fun c m => le c (k.1 c m), k.2⟩
 
-theorem skip_eq {n : ℕ} (j : Fin (n + 1)) (i : Fin n) : skip j i = j.succAbove i := rfl
-
 theorem det_eq (n : ℕ) (g : Matrix (Fin n) (Fin n) R) : det n g = g.det := by
   induction n with
   | zero => exact det_fin_zero.symm

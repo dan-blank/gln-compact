@@ -33,7 +33,6 @@ def conjEntriesCLM : M n →L[ℝ] M n := LinearMap.toContinuousLinearMap
   { toFun := cM
     map_add' := fun X Y => by ext a b; simp [cM_ap]
     map_smul' := fun r X => by ext a b; simp [cM_ap] }
-theorem conjEntriesCLM_apply (Z : M n) : conjEntriesCLM Z = cM Z := rfl
 theorem cM_unit {X : M n} (h : IsUnit X) : IsUnit (cM X) := by
   obtain ⟨u, rfl⟩ := h
   rw [← cg_val]
@@ -303,9 +302,6 @@ def cfC (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (h' : DefiniteUnitary
     exact casimir_eq_casimirScalar_smul h h' s
   I := 0
   I_eq x := by simp
-theorem complexCoefficientSystem_W (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (h' : DefiniteUnitaryGroup.IsHighestWeightRep a' ξ') (hu hu') (s : ℝ) (g) :
-    (cfC h h' hu hu' s).W g = ((‖g.val.det‖ ^ s : ℝ) : ℂ) • (ξ g ⊗ₖ ξ' (Matrix.GeneralLinearGroup.map (starRingEnd ℂ) g)) := rfl
-theorem complexCoefficientSystem_I (h : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (h' : DefiniteUnitaryGroup.IsHighestWeightRep a' ξ') (hu hu') (s : ℝ) : (cfC h h' hu hu' s).I = 0 := rfl
 end AutomorphicCohomology.ComplexCoefficientSystem
 end
 end

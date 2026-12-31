@@ -26,11 +26,6 @@ theorem collision_eq (U : B → α) :
     collision U = 𝔼 b, (Nat.card {b' // U b' = U b} / Nat.card B : ℝ) := by
   simp only [collision, expect_ite]
 
-theorem collision_eq_card (U : B → α) :
-    collision U = Nat.card {b : B × B // U b.1 = U b.2} / Nat.card B ^ 2 := by
-  rw [collision, ← expect_product', univ_product_univ, expect_ite, Nat.card_prod, sq, Nat.cast_mul]
-  simp only [eq_comm]
-
 theorem expect_comp (U : B → K) (f : K → ℝ) :
     𝔼 b, f (U b) = ∑ a, Nat.card {b // U b = a} / Nat.card B * f a := by
   simp only [← expect_ite, expect_mul, ← expect_sum_comm]

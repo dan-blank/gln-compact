@@ -79,10 +79,6 @@ theorem mul_toBlocks11 (A B : BlockMatrix₃ m R) :
     (A * B).toBlocks₁₁ = A.toBlocks₁₁ * B.toBlocks₁₁ + A.toBlocks₁₂ * B.toBlocks₂₁ := by
   rw [mul_blocks, Matrix.toBlocks_fromBlocks₁₁]
 
-theorem mul_toBlocks12 (A B : BlockMatrix₃ m R) :
-    (A * B).toBlocks₁₂ = A.toBlocks₁₁ * B.toBlocks₁₂ + A.toBlocks₁₂ * B.toBlocks₂₂ := by
-  rw [mul_blocks, Matrix.toBlocks_fromBlocks₁₂]
-
 theorem mul_toBlocks21 (A B : BlockMatrix₃ m R) :
     (A * B).toBlocks₂₁ = A.toBlocks₂₁ * B.toBlocks₁₁ + A.toBlocks₂₂ * B.toBlocks₂₁ := by
   rw [mul_blocks, Matrix.toBlocks_fromBlocks₂₁]

@@ -54,8 +54,6 @@ theorem isTr_of_pt {c : C ⟶ X} [IsFinite c] [Etale c] {P : D Λ X} {φ : Deriv
     have := Fintype.ofFinite {x : Sp Ω ⟶ C // x ≫ c = y}
     rw [pt_fib hτ y, pt_fib h₂ y]
   rw [e]; exact h₁
-theorem isTr_iff_pt {c : C ⟶ X} [IsFinite c] [Etale c] {P : D Λ X} {φ : DerivedArrowOver c 0 (done Λ C) P} (hφ : φ.IsPush)
-    (τ : DerivedArrowOver (𝟙 X) 0 (done Λ X) P) : IsTr φ τ ↔ PtTr φ τ := ⟨pt_of_isTr hφ, isTr_of_pt hφ⟩
 theorem u_comp_congr {Y : SmallScheme₂} {Ω : Type} [Field Ω] {P : D Λ X} {f : Y ⟶ X} (φ : DerivedArrowOver f 0 (done Λ Y) P)
     {y : Sp Ω ⟶ X} {z z' : Sp Ω ⟶ Y} (e : z = z') (hz : z ≫ f = y) (hz' : z' ≫ f = y) :
     (DerivedArrowOver.u z).comp φ y 0 hz = (DerivedArrowOver.u z').comp φ y 0 hz' := by

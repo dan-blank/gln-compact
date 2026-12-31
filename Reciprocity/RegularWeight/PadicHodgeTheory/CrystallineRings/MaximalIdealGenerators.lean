@@ -445,9 +445,6 @@ def finiteAlgebraCompleteLocal (fd : FiniteDimensional ℚ_[l] E) [Module.Finite
       obtain ⟨o, ho⟩ := hπ r r.2
       exact ⟨o, (mem_maximalIdeal_iff_norm_lt_one hOB π hD B₀ hπ _).2 (by rw [pi_sub hOB π B₀ r o ho, norm_zero]; exact one_pos)⟩ }
 
-theorem finiteAlgebraCompleteLocal_R (fd : FiniteDimensional ℚ_[l] E) [Module.Finite (OE E) B₀] :
-    (finiteAlgebraCompleteLocal hOB π hD B₀ hπ fd).R = B₀ := rfl
-
 end cnl
 
 def oE (E : Cf l) : OE E →+* E where
@@ -563,9 +560,6 @@ end
 section
 
 theorem FramedDeformation.CrystallineJoinStatements.chainAt_holds : FramedDeformation.CrystallineJoinStatements.ChainAt := FramedDeformation.ChainOfDilation.chainAt_of_dil FramedDeformation.dil_holds
-
-theorem FramedDeformation.CrystallineJoinStatements.chainAt_of (_hL : FramedDeformation.T.BoxLaw) (_hE : FramedDeformation.T.ElemPath) : FramedDeformation.CrystallineJoinStatements.ChainAt :=
-  FramedDeformation.CrystallineJoinStatements.chainAt_holds
 
 end
 section

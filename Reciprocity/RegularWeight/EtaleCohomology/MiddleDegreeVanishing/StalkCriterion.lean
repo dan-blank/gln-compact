@@ -259,9 +259,6 @@ namespace NearbyCycles
 namespace PieceBoundedVanishing
 open SubRestrictionTriangle TriangleOfSubArrow TriangleComparisonArrows TriangleCommutativeSquare MiddleDegreeVanishing
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
-theorem bounded_object_of_pieceBoundedness (a : PieceBoundedness Λ) (s : TruncationPiece X) {K : D Λ X} (hK : Bdd K) : Bdd (s.ob K) := by
-  obtain ⟨n, hn⟩ := hK
-  exact ⟨n, (a.bdd s n hn).1⟩
 theorem van_mono {K : D Λ X} {S T : Set X} (h : VanOn K T) (hs : S ⊆ T) : VanOn K S := fun x hx => h x (hs hx)
 theorem localisation_vanishes_on_compl (t : ClosedPair X) (K : D Λ X) : VanOn (LocalisedObject t K) t.Tᶜ := fun x hx => by
   by_cases hx' : x.pt ∈ t.T'

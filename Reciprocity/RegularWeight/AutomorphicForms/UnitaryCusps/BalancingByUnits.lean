@@ -32,12 +32,6 @@ theorem normAt_unit (u : (𝓞 F)ˣ) (y : mixedSpace F) (w : InfinitePlace F) :
     normAtPlace w (u • y) = w ((u : 𝓞 F) : F) * normAtPlace w y := by
   rw [unitSMul_smul, map_mul, normAtPlace_apply]
 
-theorem unit_prod (u : (𝓞 F)ˣ) : ∏ w : InfinitePlace F, w ((u : 𝓞 F) : F) = 1 := by
-  have h := norm_unit (K := F) u
-  rw [mixedEmbedding.norm_apply] at h
-  simp only [normAtPlace_apply, mult_two, Finset.prod_pow] at h
-  exact (pow_eq_one_iff_of_nonneg (Finset.prod_nonneg fun w _ => apply_nonneg w _) two_ne_zero).mp h
-
 theorem normAt_le_norm (w : InfinitePlace F) (y : mixedSpace F) : normAtPlace w y ≤ ‖y‖ := by
   classical
   rw [norm_eq_sup'_normAtPlace]
@@ -551,9 +545,6 @@ theorem sup_unit (w : InfinitePlace F) (a : F) (P : J → F) :
   have : (fun j => w.embedding (a * P j)) = w.embedding a • fun j => w.embedding (P j) := by
     funext j; simp
   rw [this, _root_.norm_smul, norm_embedding_eq]
-
-theorem vectorPlaceNorm_unit_mul (u : (𝓞 F)ˣ) (P : J → F) : vectorPlaceNorm (fun j => ((u : 𝓞 F) : F) * P j) = vectorPlaceNorm P := by
-  simp only [vectorPlaceNorm, sup_unit, Finset.prod_mul_distrib, EpsteinSumBound.unit_prod, one_mul]
 
 theorem sup_pos (w : InfinitePlace F) {P : J → F} (hP : P ≠ 0) :
     0 < ‖fun j => w.embedding (P j)‖ := GramDeterminantEstimate.emb_pos w.embedding hP

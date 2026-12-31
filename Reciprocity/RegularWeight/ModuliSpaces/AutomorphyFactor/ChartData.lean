@@ -220,12 +220,6 @@ theorem top_le_pre {κ : Type} [Field κ] {Z : SmallScheme₂} (x : Sp κ ⟶ Z)
   · intro h y _
     have hy : y = closedPoint κ := Subsingleton.elim _ _
     rw [hy]; exact h
-theorem base_ex {𝒞 : Type*} [Category 𝒞] {E X Y Z W P : 𝒞} {g : E ⟶ X} {fe : E ⟶ Y} {f : X ⟶ Z} {m : Y ⟶ Z}
-    (h : IsPullback g fe f m) {s : W ⟶ Y} {j : P ⟶ X} {q : P ⟶ W} (o : IsPullback j q f (s ≫ m)) :
-    ∃ b : P ⟶ E, IsPullback b q fe s ∧ b ≫ g = j := by
-  have hw : j ≫ f = (q ≫ s) ≫ m := by rw [Category.assoc]; exact o.w
-  refine ⟨h.lift j (q ≫ s) hw, ?_, h.lift_fst _ _ _⟩
-  exact IsPullback.of_right (by rw [h.lift_fst]; exact o) (h.lift_snd _ _ _) h
 theorem isPullback_iso_comp {𝒞 : Type*} [Category 𝒞] {P P' X Y Z : 𝒞} {b : P ⟶ X} {f : P ⟶ Y} {g : X ⟶ Z} {k : Y ⟶ Z}
     (h : IsPullback b f g k) (e : P' ≅ P) {f' : P' ⟶ Y} (hf : e.hom ≫ f = f') : IsPullback (e.hom ≫ b) f' g k :=
   IsPullback.of_iso h e.symm (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp [← hf]) (by simp) (by simp)

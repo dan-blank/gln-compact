@@ -104,7 +104,6 @@ namespace LadderShapiroAcyclicity
 theorem shapiroAcyclicity_holds : LadderDataConstruction.ShapiroAcyclicity := fun R _ U Γ Γ' Y Y' _ _ _ _ π s 𝒜' ℬ' 𝒜 ℬ 𝒩 hI b i j =>
   Filter.Eventually.of_forall fun n v hv => CoboundaryPrismNaturality.rel_pt hI (𝒩.N n i) b j v hv
 end LadderShapiroAcyclicity
-theorem lDat_holds : LadderDataStatements.T.TowerLadderDataExists := LadderDataConstruction.lDat_of LadderShapiroAcyclicity.shapiroAcyclicity_holds
 end Classicality
 end
 end

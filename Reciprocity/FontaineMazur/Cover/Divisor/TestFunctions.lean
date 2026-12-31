@@ -49,9 +49,6 @@ theorem smooth_const (a : ℝ) : Smooth fun _ : Pt K => a := ⟨_, contDiff_cons
 theorem smooth_base (h : ContDiff ℝ ∞ c) : Smooth (base c : Pt K → ℝ) := ⟨_, h.comp contDiff_fst, fun _ => rfl⟩
 theorem smooth_frequency : Smooth (Pt.freq : Pt K → ℝ) := smooth_base contDiff_exp
 
-theorem smooth_rep (i j) : Smooth fun x : Pt K => SheetGroup.rep x.sheet i j :=
-  ⟨fun a => a.2 i j, by fun_prop, fun _ => rfl⟩
-
 namespace Smooth
 
 theorem continuous : Smooth D → Continuous D := fun ⟨_, h, e⟩ => (h.continuous.comp Pt.continuous_coord).congr fun x => (e x).symm
@@ -60,9 +57,6 @@ protected theorem add : Smooth D → Smooth D' → Smooth (D + D') := fun ⟨_, 
 protected theorem sub : Smooth D → Smooth D' → Smooth (D - D') := fun ⟨_, h, e⟩ ⟨_, h', e'⟩ => ⟨_, h.sub h', by simp [e, e']⟩
 protected theorem mul : Smooth D → Smooth D' → Smooth (D * D') := fun ⟨_, h, e⟩ ⟨_, h', e'⟩ => ⟨_, h.mul h', by simp [e, e']⟩
 protected theorem comp : Smooth D → ContDiff ℝ ∞ c → Smooth fun x => c (D x) := fun ⟨_, h, e⟩ h' => ⟨_, h'.comp h, by simp [e]⟩
-protected theorem neg (h : Smooth D) : Smooth (-D) := h.comp contDiff_neg
-protected theorem smul (h : Smooth D) (a : ℝ) : Smooth (a • D) := (smooth_const a).mul h
-
 protected theorem sum (h : ∀ i ∈ s, Smooth (F i)) : Smooth (∑ i ∈ s, F i) :=
   Finset.sum_induction _ _ (fun _ _ => .add) (smooth_const 0) h
 
@@ -97,7 +91,6 @@ theorem integrable : Integrable D := h.continuous.integrable_of_hasCompactSuppor
 theorem integrable_mul {f : Pt K → ℝ} (hf : Continuous f) : Integrable fun x => f x * D x := integrable_continuous_mul hf h.integrable h.2
 theorem integrable_wt : Integrable fun x => x.freq * D x := h.integrable_mul Pt.continuous_frequency
 theorem isBump_abs : IsBump |D| := ⟨fun _ => abs_nonneg _, h.continuous.abs, h.2.abs⟩
-theorem exists_abs_le : ∃ C > 0, ∀ x, |D x| ≤ C := h.isBump_abs.exists_le
 protected theorem exists_livesNear : ∃ R > 0, LivesNear 0 R D := exists_livesNear h.2
 protected theorem mul_left (hL : Smooth L) : IsTest (L * D) := ⟨hL.mul h.1, h.2.mul_left⟩
 protected theorem mul_right (hL : Smooth L) : IsTest (D * L) := mul_comm L D ▸ h.mul_left hL

@@ -51,9 +51,6 @@ def valuationSubringEquiv {K K' : Type} [Field K] [Field K'] (ψ : K ≃+* K') (
   map_mul' x y := Subtype.ext (map_mul ψ (x : K) y)
   map_add' x y := Subtype.ext (map_add ψ (x : K) y)
 
-theorem oEq_apply {K K' : Type} [Field K] [Field K'] (ψ : K ≃+* K') (O : ValuationSubring K) (O' : ValuationSubring K')
-    (h : ∀ x, ψ x ∈ O' ↔ x ∈ O) (x : O) : (valuationSubringEquiv ψ O O' h x : K') = ψ x := rfl
-
 end NonPolarizableAndCovers.PlaceEqualityTransport
 end
 end
@@ -168,8 +165,6 @@ def gRing : MvPowerSeries σ O' →+* T where
   map_zero' := by simp [coefficientExtension₃]
   map_add' x y := by simp only [coefficientExtension₃, map_add, mul_add, Finset.sum_add_distrib]
 
-theorem gRing_apply (x : MvPowerSeries σ O') : gRing hf hq hs x = ∑ k, c (e k) * f (coefficientwiseMap₂ (q k) x) := rfl
-
 end PowerSeriesRingHom
 end NonPolarizableAndCovers
 end
@@ -184,23 +179,6 @@ def IsLevelImageBy {Ω : Type} [Field Ω] {s : 𝓞 k →+* Ω} (i : Lev D) (p :
   IsIso (Hom.m θ) ∧ IsOrderLinearHom p.i u.ι θ ∧ LocallyIsomorphicOnBase p.X (pb (Hom.m θ) u.u.pol) (tp p.L i.t) ∧
     (∀ j, (p.μ.η ((i.n : ℚ)⁻¹ • D.e j)).1 ≫ Hom.m θ = spm (algebraMap Ω Ω) ≫ (u.u.P j).1) ∧
     ∀ r, (p.μ.η (i.x r)).1 ≫ Hom.m θ = spm (algebraMap Ω Ω) ≫ (u.Q r).1
-def IsogCl {i i' : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh i s₀) (S' : Sh i' s₀) (δ : D.G)
-    (a : S'.X ⟶ S.X) : Prop :=
-  ∃ m n : ℕ, 0 < m ∧ 0 < n ∧ m ∣ n ∧ IsUnit (n : R) ∧ ∀ (T : Type) [CommRing T] (x : Sp T ⟶ S'.X) (s : R →+* T) (u : NaiveModuliObject₂ i' T) (u' : NaiveModuliObject₂ i T)
-    (U : S'.X.Opens), IsAffineOpen U → ⊤ ≤ x ⁻¹ᵁ U → x ≫ S'.c = S'.pt s u → x ≫ a ≫ S.c = S.pt s u' →
-    ∃ (φ : Hom u.X u'.X) (ψ : Hom u'.X u.X), IsOrderLinearHom u.ι u'.ι φ ∧ IsOrderLinearHom u'.ι u.ι ψ ∧ Hom.comp ψ φ = n • Hom.id _ ∧
-      Hom.comp φ ψ = n • Hom.id _ ∧
-      ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] [CharZero Ω] (σ : T →+* Ω) (v : NaiveModuliObject₂ i' Ω) (v' : NaiveModuliObject₂ i Ω)
-        (g : v.X.A ⟶ u.X.A) (g' : v'.X.A ⟶ u'.X.A) (φΩ : Hom v.X v'.X) (p p' : InfiniteLevelPoint₂ D ((σ.comp s).comp s₀))
-        (θ : Hom p.X v.X) (θ' : Hom p'.X v'.X), Function.Injective (σ.comp s) → u.IsNaiveObjectBaseChange₂ σ v g → u'.IsNaiveObjectBaseChange₂ σ v' g' →
-        Hom.m φΩ ≫ g' = g ≫ Hom.m φ →
-        Rel δ p p' → IsLevelImageBy i' p v θ → IsLevelImageBy i p' v' θ' →
-        ∀ y, Hom.app φΩ _ (Hom.app θ _ (p.μ.η (δ • y))) = Hom.app θ' _ (p'.μ.η (m • y))
-def IsogPts : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i i' : Lev D) (δ : D.G) (K : Type)
-  [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh i s₀) (S' : Sh i' s₀) (a : S'.X ⟶ S.X),
-  Function.Injective s₀ → (∀ a ∈ i'.K, δ⁻¹ * a * δ ∈ i.K) →
-  (∃ M : ℕ, 0 < M ∧ IsUnit (M : K) ∧ ∀ y ∈ D.Λ, M • δ • y ∈ D.Λ ∧ M • δ⁻¹ • y ∈ D.Λ) → IsHeckeMap₂ S' S δ a →
-  IsogCl S S' δ a
 end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end

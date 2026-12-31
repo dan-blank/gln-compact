@@ -22,8 +22,6 @@ variable {G G' ι : Type} [AddCommGroup G] [AddCommGroup G'] [Fintype ι] {κ κ
 theorem doubling_mono (h : Doubling κ U) (le : κ ≤ κ') : Doubling κ' U :=
   ⟨h.1, h.2.imp fun _ h => ⟨h.1.trans le, h.2⟩⟩
 
-theorem doubling_nonneg (h : Doubling κ U) : 0 ≤ κ := (log_natCast_nonneg _).trans h.2.choose_spec.1
-
 theorem doubling_zero (h : 0 ≤ κ) : Doubling κ ({0} : Set G) := ⟨rfl, {0}, by simpa, by simp⟩
 
 theorem doubling_image (h : Doubling κ U) (f : G →+ G') : Doubling κ (f '' U) := by

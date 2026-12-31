@@ -1,4 +1,3 @@
-import Reciprocity.FontaineMazur.Traces.Purity.Statement
 import Reciprocity.FontaineMazur.Traces.Purity.RestrictionOfScalars
 import Reciprocity.FontaineMazur.Traces.Purity.Weights
 import Reciprocity.FontaineMazur.DeRham.Purity.FrobeniusPolynomials
@@ -126,30 +125,6 @@ theorem exists_isSummand (U : UPlus) {τ} (irreducible : IsIrreducibleTrace (inc
   obtain ⟨bad', inertia, sub⟩ := ((eventually_inertiaOutside_le isOpen).and (eventually_ge_atTop bad)).exists
   exact ⟨bad', w, _, (arithmetic.mono sub).restrict le_top isOpen inertia, inside.trans (part.restrict le_top)⟩
 
-theorem exists_hasWeight (U : UPlus) {s s' : ℕ} {π : Gal(Ω/K) →* GL (Fin s) (PadicAlgCl ℓ)}
-    {π' : Gal(Ω/K) →* GL (Fin s') (PadicAlgCl ℓ)} (pos : 0 < s) (irreducible : NoStableSubspace π)
-    (sum : ∀ σ, (ρ σ).val.trace = (π σ).val.trace + (π' σ).val.trace) : ∃ w, HasWeight π w := by
-  have rest : extendedTrace ρ - extendedTrace π = extendedTrace π' := by
-    funext g
-    by_cases mem : g ∈ (inclusion Ω K).range
-    · obtain ⟨σ, rfl⟩ := mem
-      simp only [Pi.sub_apply, extendedTrace_inclusion, sum, add_sub_cancel_left]
-    · simp only [Pi.sub_apply, extendedTrace_of_notMem _ g mem, sub_self]
-  obtain ⟨bad, w, T, arithmetic, summand⟩ := h.exists_isSummand U
-    (isIrreducibleTrace_extendedTrace pos irreducible) ⟨isTrace_extendedTrace π, rest ▸ isTrace_extendedTrace π'⟩
-  exact ⟨w, hasWeight_of_isPureTrace (arithmetic.toIsPureTrace.of_isSummand summand)⟩
-
 end HasSmallTraces
-
-theorem integralTracesImplyPurity (U : UPlus) : IntegralTracesImplyPurity := by
-  intro K E _ _ _ _ ℓ _ j r ρ exceptions _ continuous ramified few small s s' π π' pos irreducible sum
-  have galois (Ω : Type) [Field Ω] [CharZero Ω] [Algebra K Ω] [IsAlgClosure K Ω] : IsGalois ℚ Ω :=
-    have : IsAlgClosure ℚ Ω := .ofAlgebraic ℚ K Ω
-    inferInstance
-  have := galois (AlgebraicClosure K)
-  refine (HasSmallTraces.exists_hasWeight ⟨continuous, ramified, few, small⟩ U pos irreducible sum).imp
-    fun w h => h.mono fun 𝔭 h σ hσ α mem => ⟨(h σ hσ α mem).isIntegral, fun z root => ?_⟩
-  obtain ⟨e, rfl⟩ := exists_embedding (h σ hσ α mem).isIntegral (Polynomial.mem_aroots.1 root).2
-  exact_mod_cast (h σ hσ α mem).norm_sq e
 
 end FontaineMazurTheory.Traces.Purity

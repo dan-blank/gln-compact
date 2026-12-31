@@ -299,8 +299,6 @@ section
 variable {A Γ Γ' : Type} [CommRing A] [Group Γ] [Group Γ'] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)]
 theorem inf_map (𝒳 : PrimeToPFunctor A Γ' U R) (π : Γ →* Γ') (n : ℕ) {X Y : ModuleCat.{0} A} (f : X ⟶ Y) (v : ((𝒳.F n).obj X).V) :
     (((𝒳.inf π).F n).map f).hom v = ((𝒳.F n).map f).hom v := rfl
-theorem inf_rho (𝒳 : PrimeToPFunctor A Γ' U R) (π : Γ →* Γ') (n : ℕ) (X : ModuleCat.{0} A) (γ : Γ) (v : ((𝒳.F n).obj X).V) :
-    (((𝒳.inf π).F n).obj X).ρ γ v = ((𝒳.F n).obj X).ρ (π γ) v := rfl
 end
 
 section

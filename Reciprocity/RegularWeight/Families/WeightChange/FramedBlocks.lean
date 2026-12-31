@@ -265,12 +265,6 @@ namespace PeriodModule
 namespace UniformizerDivisibility
 variable {p : ℕ} [Fact p.Prime] {E : LocalLiftingRing.Cf p}
 
-theorem unif_ne {ϖ : LocalLiftingRing.OE E} (hϖ : FramedDeformation.Unif ϖ) : ϖ ≠ 0 := by
-  rintro rfl
-  obtain ⟨c, hc⟩ := hϖ.2 (p : LocalLiftingRing.OE E) LocalLiftingRing.norm_natCast_coefficientRing_lt_one
-  have : ((p : LocalLiftingRing.OE E) : Ql p) = 0 := by rw [hc, zero_mul]; rfl
-  exact LocalLiftingRing.l_ne (by simpa using this)
-
 theorem exists_dvd_pow {κ : Type} [Finite κ] {ϖ : LocalLiftingRing.OE E} (hϖ : FramedDeformation.Unif ϖ) {u : κ → LocalLiftingRing.OE E}
     (hu : ∀ j, u j ≠ 0) : ∃ N : ℕ, ∀ j, u j ∣ ϖ ^ N := by
   classical
@@ -395,8 +389,6 @@ noncomputable def integerRingComparisonHom (E : PadicCoeffField p) : LocalLiftin
   map_mul' _ _ := rfl
   map_zero' := rfl
   map_add' _ _ := rfl
-
-theorem coe_integerRingComparisonHom (E : PadicCoeffField p) (o : LocalLiftingRing.OE E) : ((integerRingComparisonHom E o : PadicHodge.OE E) : Qp p) = (o : Qp p) := rfl
 
 theorem loc_surj {j : Qb →+* Qp p} {P : Ideal Zb} (hj : PadicHodge.Ind j P) (k : Fld) :
     ∀ g ∈ loc k P, ∃ γ ∈ localGaloisComap j k P, res j γ = g := fun g hg => by

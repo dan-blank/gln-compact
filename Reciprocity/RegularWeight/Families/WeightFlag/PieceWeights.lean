@@ -196,14 +196,6 @@ theorem prod_res {M : Type} [CommMonoid M] (hD : D ⊆ S) (f : D → M) :
   · intro e
     rw [dif_pos e.2]
 
-theorem ptAct_res (hD : D ⊆ S) (γ : L.IntegralMatrix₂) (p : Pt L s S) :
-    ptAct γ (resP L s S hD p) = resP L s S hD (ptAct γ p) := rfl
-
-theorem lowerFactor_restrictPoint_of_subset (hD : D ⊆ S) (γ : L.IntegralMatrix₂) (p : Pt L s S) (e : D) :
-    lowB γ (resP L s S hD p) e = lowB γ p ⟨e.1, hD e.2⟩ := rfl
-
-theorem upt_resP_of_subset (hD : D ⊆ S) (γ : L.IntegralMatrix₂) (p : Pt L s S) (q : D × Fin L.m) :
-    upt γ (resP L s S hD p) q = upt γ p (⟨q.1.1, hD q.1.2⟩, q.2) := rfl
 end
 
 section
@@ -369,9 +361,6 @@ def formIndexEquiv (β : Type) (k : ℕ) : FxD L s S S β k ≃ FIx L s S β k w
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem partialFormDegree_eq_fdeg_reix {β : Type} (k : ℕ) (j : FxD L s S S β k) :
-    partialFormDegree L s S S k j = formMonomialDegree L s S k (formIndexEquiv L s S β k j) := rfl
-
 theorem partialFormKernel_scalar_one_eq_formKernel {A : Type} [CommRing A] {B : Type} [CommRing B] [Algebra A B] [Algebra O B] (ϖ : A)
     [LinearOrder (PositiveRootVariables L S)] [Fintype (PositiveRootVariables L S)] [IsAdicComplete (Ideal.span {algebraMap A B ϖ}) B] {β : Type}
     (R : L.IntegralMatrix₂ → Matrix β β B)
@@ -441,12 +430,6 @@ theorem restrictPoint_pointAction (γ : L.IntegralMatrix₂) (p : Pt L s Finset.
     resP L s Finset.univ (Finset.subset_univ S) (ptAct γ p) =
       ptAct γ (resP L s Finset.univ (Finset.subset_univ S) p) := rfl
 
-theorem lowerFactor_restrictPoint_univ (γ : L.IntegralMatrix₂) (p : Pt L s Finset.univ) (e : S) :
-    lowB γ (resP L s Finset.univ (Finset.subset_univ S) p) e = lowB γ p ⟨e.1, Finset.mem_univ _⟩ := rfl
-
-theorem upt_resP_univ (γ : L.IntegralMatrix₂) (p : Pt L s Finset.univ) (e : S) (k : Fin L.m) :
-    upt γ (resP L s Finset.univ (Finset.subset_univ S) p) (e, k) = upt γ p (⟨e.1, Finset.mem_univ _⟩, k) := rfl
-
 end
 end PointExtensionRestriction
 end PhiModuleTheory.O
@@ -470,11 +453,6 @@ theorem unitriangularOfCoords_upperEntries {M : Matrix (Fin m) (Fin m) R} (hM : 
   · rfl
   · subst h'; exact (hM.2 i).symm
   · exact (hM.1 (lt_of_le_of_ne (not_lt.1 h) (Ne.symm h'))).symm
-
-theorem upperEntries_unitriangularOfCoords (y : UnipotentCoordinates.PositiveRoot m → R) : upEnt (UnitriangularOfCoords y) = y := by
-  funext r
-  simp only [upEnt, UnitriangularOfCoords, of_apply, dif_pos r.2]
-  rfl
 
 theorem map_unitriangularOfCoords {S : Type} [CommRing S] (f : R →+* S) (y : UnipotentCoordinates.PositiveRoot m → R) :
     f.mapMatrix (UnitriangularOfCoords y) = UnitriangularOfCoords (fun r => f (y r)) := by
@@ -507,9 +485,6 @@ variable {F : Type} [Field F] {O : Subring F} (L : LocalDataAtP O) (s : ℕ) (S 
 
 theorem cosetPolynomial_cosetFunction (g : Cos L s → B) : IsPolynomialOnCosets L s S (fun p => g p.1) :=
   fun c => ⟨C (g c), fun p hp => by simp [hp]⟩
-
-theorem cosetPolynomial_algebraMap_coord (e : S) (r : UnipotentCoordinates.PositiveRoot L.m) : IsPolynomialOnCosets L s S (fun p => algebraMap O B (p.2 e r)) :=
-  fun _ => ⟨X (e, r), fun p _ => by simp⟩
 
 variable {L s S}
 
@@ -574,9 +549,6 @@ def scaledUnitriangular (π : ι → R) (s : ℕ) (x : ι × UnipotentCoordinate
 theorem map_scaledUnitriangular {R' : Type} [CommRing R'] (f : R →+* R') (π : ι → R) (s : ℕ) (x : ι × UnipotentCoordinates.PositiveRoot m → R)
     (e : ι) : f.mapMatrix (scaledUnitriangular π s x e) = scaledUnitriangular (fun e => f (π e)) s (fun v => f (x v)) e := by
   rw [scaledUnitriangular, map_unitriangularOfCoords]; simp [scaledUnitriangular]
-
-theorem scaledUnitriangular_isUnitriangular (π : ι → R) (s : ℕ) (x : ι × UnipotentCoordinates.PositiveRoot m → R) (e : ι) : ChangeOfWeight.IwahoriLUDecomposition.IsUni (scaledUnitriangular π s x e) :=
-  isUni_unitriangularOfCoords _
 
 theorem genericUnitriangular_apply (ι : Type) (e : ι) (r : UnipotentCoordinates.PositiveRoot m) : genericUnitriangular₂ ι R m e r.1.1 r.1.2 = X (e, r) := by
   simp only [genericUnitriangular₂, UnitriangularOfCoords, of_apply, dif_pos r.2]; rfl

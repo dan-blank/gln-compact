@@ -47,9 +47,6 @@ theorem le_square_iff : U ≤ square S S' F ↔ ∀ D D', IsBump D → IsBump D'
 theorem square_le (hD : IsBump D) (hD' : IsBump D') (h : Fits F D D') : square S S' F ≤ S D ⊔ S' D' :=
   le_square_iff.1 le_rfl D D' hD hD' h
 
-theorem square_anti (h : F ≤ F') : square S S' F' ≤ square S S' F :=
-  le_square_iff.2 fun _ _ a b c => square_le a b (c.mono h le_rfl le_rfl)
-
 variable (S S' F)
 
 theorem square_reflect : square S' S (reflect F) = square S S' F :=
@@ -58,14 +55,6 @@ theorem square_reflect : square S' S (reflect F) = square S S' F :=
 
 theorem _root_.FontaineMazurTheory.Tensor.square_swap (t : Tensor E E' T) (S S') : t.swap.square S' S (reflect F) = t.square S S' F :=
   square_reflect ..
-
-theorem _root_.FontaineMazurTheory.Embedding.sub_square (e : Embedding T E) :
-    e.sub (square S S' F) = square (fun D => e.sub (S D)) (fun D => e.sub (S' D)) F := by
-  simp only [square, e.sub_iInf, map_sup]
-
-theorem _root_.FontaineMazurTheory.Tensor.right_square (t : Tensor E T E') :
-    t.right (square S S' F) = square (fun D => t.right (S D)) (fun D => t.right (S' D)) F := by
-  simp only [square, t.right_iInf, map_sup]
 
 theorem square_right (k : Pt K) : square (fun D => S (right k D)) S' F = square S S' (left k F) := by
   have bump {D : Pt K → ℝ} (h : IsBump D) (k : Pt K) : IsBump (right k D) :=

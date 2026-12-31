@@ -269,9 +269,6 @@ theorem lastColumnsMinorWeight_apply_ne {k : ℕ} (hk : k ≤ m) {e' e : ι} (h 
   funext i
   simp [lastColumnsMinorWeight, Finset.sum_apply, basisWeight_apply₂, h]
 
-theorem sum_basisWeight_self [Fintype ι] (e : ι) (x : Fin m) : ∑ i, fBas e x e i = 1 := by
-  simp [basisWeight_apply₂]
-
 end ev
 
 variable {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O} {D : Finset L.Emb}
@@ -340,11 +337,6 @@ theorem cc_ne (R : Type) [CommRing R] (c : EmbeddingMonomialIndex L D lam) (h : 
 
 def muC (c : EmbeddingMonomialIndex L D lam) : L.Emb → Fin L.m → ℤ :=
   fun e j => if h : e ∈ D then lam e j - classicalMonomialWeight lam c ⟨e, h⟩ j.rev else lam e j
-
-theorem shiftedWeight_eq_of_monomialWeight_eq_zero {c : EmbeddingMonomialIndex L D lam} (h : classicalMonomialWeight lam c = 0) : muC lam c = lam := by
-  funext e j
-  simp only [muC]
-  split_ifs <;> simp [h]
 
 theorem exists_shiftedWeight_ne_of_monomialWeight_ne_zero {c : EmbeddingMonomialIndex L D lam} (h : classicalMonomialWeight lam c ≠ 0) : ∃ e ∈ D, muC lam c e ≠ lam e := by
   obtain ⟨e, he⟩ := Function.ne_iff.1 h
@@ -916,12 +908,6 @@ open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestr
 namespace FormReindexChain
 section
 variable {F : Type} [Field F] {O : Subring F} (L : LocalDataAtP O) (s : ℕ) (S : Finset L.Emb)
-
-theorem restrictPoint_self (p : Pt L s S) : resP L s S (Finset.Subset.refl S) p = p := rfl
-
-theorem reix_symm_apply_fst {β : Type} (k : ℕ) (j : FIx L s S β k) : ((formIndexEquiv L s S β k).symm j).1 = j.1 := rfl
-
-theorem reix_symm_apply_snd_fst {β : Type} (k : ℕ) (j : FIx L s S β k) : ((formIndexEquiv L s S β k).symm j).2.1 = j.2.1 := rfl
 
 theorem piece_of {lam w : L.Emb → Fin L.m → ℤ} (hoff : ∀ e, e ∉ S → w e = lam e)
     (hon : ∀ e ∈ S, DomLe (w e) (lam e) ∧ InBox (w e) (lam e)) : PieceW L S lam w := by

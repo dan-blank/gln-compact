@@ -155,48 +155,4 @@ theorem hasIntPart (roots : HasRoots p k σ) (hJ : Reaches σ p J 𝔓 e) (h : x
   rw [smul_smul]
   exact smul_le_smul_of_nonneg_right (by grw [le_abs_self s, min_le_left, mul_comm, small]) (V.nonneg 𝔓)
 
-theorem pairing_teichmuller_le {s : O} {r : ℕ} (root : s ^ r = p) (hk : 0 < k) {t : ℝ}
-    (deep : k ^ 8 * (exp u * (p ^ (k - 1) / r)) ≤ t) :
-    pairing (t • P p) (Point.filt (G.points.info fun v : Fin 2 → ZMod (p ^ k) => v 1))
-      (Point.filt ((stacksAt W inj p k u).point (graphRow (entries k (WittVector.teichmuller p s))))) ≤
-      t * log p * (4 * √(k * log p) + (224 * p ^ 6 + 1) * log p) := by
-  have ht : 0 ≤ t := deep.trans' (by positivity)
-  obtain ⟨tame, eq⟩ := filt_graph (p := p) W inj u (entries k (WittVector.teichmuller p s))
-  have hE := (Placement.std (Fin 2 → ZMod (p ^ k)) 0).uniform
-  have bound := le_of_tendsto' (W.tendsto_pairing_prime tame (isTame_info ((Placement.std (Fin 2 → ZMod (p ^ k)) 0).get · 1))
-    (s := (k : ℝ)⁻¹ * t) (by positivity) hp.out) (b := (k : ℝ)⁻¹ * (t * log p * (4 * √(k * log p) + 224 * p ^ 6 * log p))) fun v => by
-      simp only [← Finset.sum_div, mul_right_comm _ _ (exp v)]
-      grw [sum_conePairing_le hE root hk (by positivity), le_inv_mul_iff₀ (by positivity), Real.exp_add]
-      refine le_of_eq_of_le (b := t * log p * (4 * √(k * log p)) + 224 * p ^ 6 * log p ^ 2 * (k ^ 8 * (exp u * (p ^ (k - 1) / r))))
-        (by field_simp) (by linear_combination 224 * (p : ℝ) ^ 6 * log p ^ 2 * deep)
-  have one := hE.comp (isBalanced_eval 1)
-  rw [W.point_info (Z := ((Placement.std (Fin 2 → ZMod (p ^ k)) 0).get · 1)) one.isLocal, mul_smul] at bound
-  replace bound := (pairing_swap (smul_nonneg ht (P.nonneg p)) _ _ (by positivity)).trans bound
-  erw [one.norm_info_sq] at bound
-  rw [eq, filt_info (Z := fun v : Fin 2 → ZMod (p ^ k) => v 1) (Traces.isUniform_addMonoidHom (Pi.evalAddMonoidHom (fun _ : Fin 2 => ZMod (p ^ k)) 1))]
-  rw [size_smul, P.size_eq hp.out, ZMod.card, Nat.cast_pow, Real.log_pow, sub_le_iff_le_add,
-    inv_mul_le_iff₀ (by positivity)] at bound
-  refine bound.trans ?_
-  field_simp
-  nlinarith [show 0 ≤ t * log p ^ 2 by positivity]
-
-theorem sum_loss_le {s : O} {r : ℕ} (root : s ^ r = p) (hk : 0 < k) {t : ℝ} (deep : k ^ 8 * (exp u * (p ^ (k - 1) / r)) ≤ t)
-    {ι : Type*} {S : Finset ι} {d : ι → Λ} (apart : Depth.Apart S d) (total : ∑ i ∈ S, d i = t • P p) :
-    ∑ i ∈ S, size (d i) * (stacksAt W inj p k u).loss (G.pairingAt (d i)) 1 (entries k (WittVector.teichmuller p s)) ≤
-      t * log p * (4 * √(k * log p) + (224 * p ^ 6 + 1) * log p) := by
-  refine le_of_eq_of_le ?_ (pairing_teichmuller_le W inj root hk deep)
-  rw [← total, pairing_sum_depth apart.nonneg apart.disjoint]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  obtain zero | pos := (apart.nonneg i hi).eq_or_lt
-  · simp [← zero]
-  rw [Stacks.loss, Ground.pairingAt_pair pos, mul_div_cancel₀ _ (size_pos pos).ne']
-
-theorem loss_nonneg (j : Fin 2) (b : Fin k → O) : 0 ≤ (stacksAt W inj p k u).loss (G.pairingAt d) j b := by
-  have hE := (Placement.std (Fin 2 → ZMod (p ^ k)) 0).uniform
-  refine le_trans ?_ (Traces.Points.Pairing.inner_le_pair ..)
-  rw [← Point.inner_filt, filt_point W inj (freeRows_graphRow b),
-    filt_info (Z := fun v : Fin 2 → ZMod (p ^ k) => v j) (Traces.isUniform_addMonoidHom (Pi.evalAddMonoidHom (fun _ : Fin 2 => ZMod (p ^ k)) j))]
-  exact W.inner_window_nonneg ((freeRows_graphRow b).alwaysFull X u inj hE)
-    ((dependsOnVar_info (hE.isLocal.comp _)).isFinitelySupported (hE.isLocal.comp _))
-
 end FontaineMazurTheory.Witt

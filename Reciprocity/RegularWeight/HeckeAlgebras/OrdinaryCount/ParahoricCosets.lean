@@ -200,9 +200,6 @@ theorem unit_of_mul {x y : DefiniteUnitaryGroup.Ew E u} (hx : Valued.v x ≤ 1) 
     Valued.v y = 1 :=
   le_antisymm hy (not_lt.1 fun hlt => by have := ResidueFieldSmallEntries.valued_mul_lt_one_of_le_of_lt hx hlt; rw [h] at this; exact lt_irrefl _ this)
 
-theorem unit_of_mul' {x y : DefiniteUnitaryGroup.Ew E u} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ 1) (h : Valued.v (x * y) = 1) :
-    Valued.v x = 1 := unit_of_mul hy hx (by rw [mul_comm]; exact h)
-
 theorem permMatrix_val_apply₂ (σ : Equiv.Perm Ixh) (a b : Ixh) : (localPermutationMatrix₂ u σ).val a b = if σ⁻¹ a = b then 1 else 0 := by
   show (σ⁻¹.permMatrix (DefiniteUnitaryGroup.Ew E u)) a b = _
   simp [Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
@@ -1012,12 +1009,6 @@ theorem v_unit (hd : DegOne u l) {n : ℕ} (h0 : n ≠ 0) (hn : n < l) : Valued.
     rw [Valuation.map_add_eq_of_lt_left _ (by rw [map_one]; exact h2), map_one]
   rw [h3] at h1; exact lt_irrefl _ h1
 
-theorem v_fin (hd : DegOne u l) (N : Fin l) : Valued.v ((N.val : ℕ) : DefiniteUnitaryGroup.Ew E u) = 1 ∨ N.val = 0 := by
-  by_cases h : N.val = 0
-  · exact Or.inr h
-  · exact Or.inl (v_unit hd h N.2)
-
-
 section jumps
 variable (W : Subs u)
 
@@ -1802,12 +1793,6 @@ theorem fam_sum {A : Type} [AddCommMonoid A] {j : ℕ} (hj1 : i ≤ j + 1) (hj2 
     · have := h ⟨y.1, by have := y.2.1; omega, by have := y.2.2.1; omega⟩ y.2
       rw [dif_pos y.2] at this; exact this
   · congr 1; ext x; simp only [Finset.mem_filter]
-
-theorem card_cut (j : ℕ) (Q : Ixh × Ixh → Prop) :
-    (Finset.univ.filter (fun x : PairAcrossCut j => Q x.1)).card
-      = (Finset.univ.filter (fun p : Ixh × Ixh => (p.1.val < j ∧ j ≤ p.2.val) ∧ Q p)).card := by
-  rw [← Fintype.card_subtype, ← Fintype.card_subtype]
-  exact Fintype.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (fun p : Ixh × Ixh => p.1.val < j ∧ j ≤ p.2.val) Q)
 
 end CommonPairsSum
 end UnitaryVanishing

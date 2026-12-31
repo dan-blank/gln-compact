@@ -477,11 +477,6 @@ theorem zero_of {T H H' : Type} [CommRing T] [AddCommGroup H] [Module T H] [AddC
     (hφ : Function.Injective φ) (z : Ideal T) (h : ZeroAt z H') : ZeroAt z H := fun x => by
   obtain ⟨b, hb, e⟩ := h (φ x)
   exact ⟨b, hb, hφ (by rw [map_smul, e, map_zero])⟩
-theorem zero_to {T H H' : Type} [CommRing T] [AddCommGroup H] [Module T H] [AddCommGroup H'] [Module T H'] (φ : H →ₗ[T] H')
-    (hφ : Function.Surjective φ) (z : Ideal T) (h : ZeroAt z H) : ZeroAt z H' := fun y => by
-  obtain ⟨x, rfl⟩ := hφ y
-  obtain ⟨b, hb, e⟩ := h x
-  exact ⟨b, hb, by rw [← map_smul, e, map_zero]⟩
 section
 variable {R R₀ : ℕ → Type} [∀ n, CommRing (R n)] [∀ n, CommRing (R₀ n)] {U : Ultrafilter ℕ}
 theorem prime_tw (T₀ : ComplexTower₂ R₀) (T : ComplexTower₂ R) (ρ : ∀ n, R₀ n →+* R n) (f : (∀ n, R₀ n) →+* ∀ n, R n) (hf : ∀ b n, f b n = ρ n (b n))

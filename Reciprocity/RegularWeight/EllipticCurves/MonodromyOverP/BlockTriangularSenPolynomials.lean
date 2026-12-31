@@ -38,12 +38,6 @@ theorem lrBlk_mul {n₁ n₂ : ℕ} {A B : Matrix (Fin (n₁ + n₂)) (Fin (n₁
   ext i j
   simp only [lrBlk, submatrix_apply, mul_apply, Fin.sum_univ_add, hA, zero_mul, Finset.sum_const_zero, zero_add]
 
-theorem isBlockUpperTriangular_mul {n₁ n₂ : ℕ} {A B : Matrix (Fin (n₁ + n₂)) (Fin (n₁ + n₂)) (Qp p)} (hA : IsBlockUpperTriangular₃ A) (hB : IsBlockUpperTriangular₃ B) :
-    IsBlockUpperTriangular₃ (A * B) := by
-  unfold IsBlockUpperTriangular₃ at hA hB
-  intro i j
-  simp only [mul_apply, Fin.sum_univ_add, hA, hB, zero_mul, mul_zero, Finset.sum_const_zero, add_zero]
-
 theorem upperLeftBlock_one₉ {n₁ n₂ : ℕ} : upperLeftBlock (1 : Matrix (Fin (n₁ + n₂)) (Fin (n₁ + n₂)) (Qp p)) = 1 :=
   submatrix_one _ (Fin.castAdd_injective _ _)
 
@@ -360,10 +354,6 @@ open PadicHodge Matrix Polynomial SemistableCompatibility.BlockTriangularSen Sem
 namespace SemistableCompatibility.AdjointSubquotient
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-
-theorem conj_tr {m : ℕ} (A : GL (Fin m) (Qp p)) (Y : Matrix (Fin m) (Fin m) (Qp p)) :
-    (A.val * Y * A⁻¹.val).trace = Y.trace := by
-  rw [Matrix.trace_mul_cycle, Units.inv_mul, Matrix.one_mul]
 
 theorem card_zero {H : Subgroup (Γ p)} {σ : LRep p 0} {γ : Γ p} {M : Multiset ℤ} (h : HasHT H σ γ M) : M = 0 := by
   refine Multiset.eq_zero_of_forall_notMem fun a ha => ?_

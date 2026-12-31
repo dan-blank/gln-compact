@@ -59,11 +59,6 @@ theorem pth_near {u v : Qp p} (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1) (h : ‖
   rw [norm_pow, pow_lt_one_iff_of_nonneg (norm_nonneg _) hp.ne_zero] at k2
   rwa [show (U : ℂ_[p]) - V = f (u - v) by simp [U, V, f], nf] at k2
 
-theorem deg_up {g : Γ p} {a b : ℕ} (h : Deg g a b) : Deg g (a + 1) (b + 1) := fun x hx => by
-  have := pow_near (u := g x ^ p ^ b) (v := x ^ p ^ a) (by rw [norm_pow, norm_gal]; exact pow_le_one₀ (norm_nonneg _) hx)
-    (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx) (h x hx) p
-  rwa [← pow_mul, ← pow_mul, ← pow_succ, ← pow_succ] at this
-
 theorem deg_down {g : Γ p} {a b : ℕ} (h : Deg g (a + 1) (b + 1)) : Deg g a b := fun x hx => by
   refine pth_near (by rw [norm_pow, norm_gal]; exact pow_le_one₀ (norm_nonneg _) hx)
     (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hx) ?_
@@ -449,7 +444,6 @@ theorem g_f (hC : T.LogCocycleLaws p) (g : Γ p) (f : SemistablePeriodRing₂ p 
   have : (galoisActionPolynomial A g).comp (fSp p A) = (fSp p A).comp (galoisActionPolynomial A g) := Polynomial.ringHom_ext
     (fun b => by simp [gSp_C, fSp_C, σB_φB]) (by simp [gSp_X, fSp_X, fSp_C, hC.phi]; ring)
   exact RingHom.congr_fun this f
-theorem g_a (g : Γ p) (a : A) : galoisActionPolynomial A g (coeffToPolynomialPeriods p A a) = coeffToPolynomialPeriods p A a := (gSp_C g _).trans (congrArg C (W.σ_a g a))
 theorem f_a (a : A) : fSp p A (coeffToPolynomialPeriods p A a) = coeffToPolynomialPeriods p A a := (fSp_C _).trans (congrArg C (frobenius_coefficient a))
 theorem g_t (g : Γ p) (c : ℕ) : galoisActionPolynomial A g (tSp p A ^ c) = C (W.zB p A (chi g)) ^ c * tSp p A ^ c := by
   rw [map_pow, gSp_C, W.σ_t, map_mul, mul_pow]
@@ -671,8 +665,6 @@ def SemistableRingCoords : (Fin d → SemistablePeriodRing₂ p ℤ_[p]) →+ Se
   map_zero' := by simp
   map_add' a b := by simp [mul_add, Finset.sum_add_distrib]
 theorem FS_app (b) : SemistableRingCoords e b = ∑ k, coeffToPolynomialPeriods p A (e k) * oS A (b k) := rfl
-theorem FS_mul (x b) : SemistableRingCoords e (fun i => x * b i) = oS A x * SemistableRingCoords e b := by
-  simp only [FS_app, map_mul, Finset.mul_sum, mul_left_comm]
 theorem FS_coeff (b m) : (SemistableRingCoords e b).coeff m = PeriodRingCoordinateMap e fun k => (b k).coeff m := by
   simp [FS_app, FB_eq_sum, coeff_C_mul, coeff_map]
 theorem FS_bij : Function.Bijective (SemistableRingCoords (p := p) e) := by

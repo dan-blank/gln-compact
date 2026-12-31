@@ -33,23 +33,6 @@ def PerChrE : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] 
     ((∀ δ, 0 ≤ (g : ℤ) + w δ) → ∃ z, z ≠ 0 ∧ IsTwistedInvariantPeriod p H ψ g z ∧
       (∑ j, rB p _ (ε j) * BreuilKisin.aB _ (b j)) * BreuilKisin.fB _ z = (p : BmaxPlusWithCoefficients p (OE E)) ^ g * z))
 
-def SemistablePointGenericity : Prop := ∀ (m g f G : ℕ) (H : Subgroup (Γ p)) (J : Matrix (Fin m) (Fin m) ℤ) (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E]
-  (lam : Sg E → Fin m → ℕ) (δ : Dat lam (inc (le_refl E))) (N : Matrix (Fin m) (Fin m) (BmaxPlusWithCoefficients p (OE E))) (F : ℕ) [NeZero F]
-  (ε : ZMod F → AinfWithCoefficients p (OE E)) (α : ZMod F → Fin m → OE E) (ν : ZMod F → Matrix (Fin m) (Fin m) (OE E))
-  (cs : Sg E → ∀ i : ℕ, i ≤ m → SemistableCompatibility.FinSubsetsOfCard m i) (ρ₀ : Γ p → GL (Fin m) (OE E)) (η₀ : ℕ → Γ p → (OE E)ˣ)
-  (ew : ℕ → Γ p → ℤ) (kB : ℕ → Sg E → ℕ),
-  Big H E → IsOpen (H : Set (Γ p)) → RDx H f → F = f → (∀ h ∈ H, ∀ j, (mσ _ h).R (ε j) = ε j) →
-  SemistableCompatibility.GenericSemistableDatum lam δ N F ε α ν cs → SemistableCompatibility.TyN J N → SemistableCompatibility.GalN δ N H ρ₀ →
-  (∀ σ, Finset.univ.val.map (lam σ) = Finset.univ.val.map fun i : Fin m => i.val * G) →
-  (∀ σ i hi, ∀ l ∈ (cs σ i hi).1, ∀ l' ∉ (cs σ i hi).1, lam σ l < lam σ l') → 0 < G →
-  (∀ h ∈ H, ∀ a b, (p : OE E) ∣ ((ρ₀ h).val - 1) a b) → (∀ h ∈ H, (p : ℤ_[p]) ∣ chi h - 1) →
-  (∀ i, Crys H (chL (η₀ i)) ∧
-    EichlerShimuraIwahori.HasFrobeniusMatrix H (chL (η₀ i)) f (Matrix.scalar (Fin 1) (((∏ l : Fin m, if l.val < i then ∏ ψ, α ψ l else 1 : OE E)) : Qp p)) ∧
-    ∀ d, PhiModuleTheory.T.DBs (chL (η₀ i)) d ![ew i d]) →
-  (∀ i d σ, 1 ≤ i → i ≤ m → Cmp d σ → (kB i σ : ℤ) = g + (G * (i * (i - 1) / 2) : ℕ) - ew i d) →
-  (∀ i d, 1 ≤ i → i ≤ m → ew i d ≤ g + (G * (i * (i - 1) / 2) : ℕ)) →
-  BasePointHypotheses H m g (fun _ => True) kB (fun _ => False) (fun _ => 0) (fun _ => 0) ρ₀ η₀ (fun _ l => (l.val * G : ℕ)) ew
-
 end
 end PeriodModule
 end
@@ -62,44 +45,6 @@ namespace PeriodModule
 namespace LinearWeightUniqueness
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-
-theorem partialSum_linear_weights (m G i : ℕ) (hi : i ≤ m) :
-    partialWeightSum (fun l : Fin m => ((l.val * G : ℕ) : ℤ)) i = ((G * (i * (i - 1) / 2) : ℕ) : ℤ) := by
-  unfold partialWeightSum
-  rw [Fin.sum_univ_eq_sum_range (fun l => if l < i then ((l * G : ℕ) : ℤ) else 0) m]
-  rw [← Finset.sum_filter, show (Finset.range m).filter (· < i) = Finset.range i by
-    ext x; simp only [Finset.mem_filter, Finset.mem_range]; omega]
-  push_cast
-  rw [← Finset.sum_mul, mul_comm]
-  congr 1
-  have := Finset.sum_range_id_mul_two i
-  have h2 : ((∑ x ∈ Finset.range i, x : ℕ) : ℤ) = ((i * (i - 1) / 2 : ℕ) : ℤ) := by
-    congr 1; omega
-  push_cast at h2; exact h2
-
-theorem mono_lin (m G : ℕ) (hG : 0 < G) : StrictMono (fun l : Fin m => ((l.val * G : ℕ) : ℤ)) := by
-  intro a b h
-  have : a.val * G < b.val * G := Nat.mul_lt_mul_of_pos_right h hG
-  show ((a.val * G : ℕ) : ℤ) < ((b.val * G : ℕ) : ℤ)
-  exact_mod_cast this
-
-theorem sub_sum {m i : ℕ} (s : Sub m i) (G : ℕ) :
-    ((G * (i * (i - 1) / 2) : ℕ) : ℤ) ≤ ∑ l ∈ s.1, ((l.val * G : ℕ) : ℤ) := by
-  have hinj : Function.Injective (fun l : Fin m => (l.val : ℤ)) := fun a b h => Fin.ext (by simpa using h)
-  set t := s.1.image (fun l : Fin m => (l.val : ℤ))
-  have ht : t.card = i := by rw [Finset.card_image_of_injective _ hinj, s.2]
-  have h1 := Finset.sum_range_le_sum (s := t) (c := 0) (fun x hx => by
-    obtain ⟨l, _, rfl⟩ := Finset.mem_image.1 hx; positivity)
-  rw [ht, Finset.sum_image (fun a _ b _ h => hinj h)] at h1
-  have h2 : ∑ n ∈ Finset.range i, ((0 : ℤ) + n) = ((i * (i - 1) / 2 : ℕ) : ℤ) := by
-    have := Finset.sum_range_id_mul_two i
-    simp only [zero_add]
-    rw [← Nat.cast_sum]; congr 1; omega
-  rw [h2] at h1
-  have h3 : ∑ l ∈ s.1, ((l.val * G : ℕ) : ℤ) = (G : ℤ) * ∑ l ∈ s.1, (l.val : ℤ) := by
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun l _ => ?_; push_cast; ring
-  rw [h3]; push_cast
-  exact mul_le_mul_of_nonneg_left (by exact_mod_cast h1) (by positivity)
 
 theorem exists_perm_of_multiset_eq {n : ℕ} (f g : Fin n → ℤ) (h : Finset.univ.val.map f = Finset.univ.val.map g) :
     ∃ π : Equiv.Perm (Fin n), g = f ∘ π := by
@@ -133,8 +78,6 @@ theorem deRhamBasis_comp_perm {n : ℕ} (ρ : LRep p n) (δ : Γ p) (w : Fin n �
     mul_assoc, Matrix.submatrix_mul_equiv, mul_sub_id, ← mul_assoc, e1]
 
 def inverseEmbedding (E : PadicCoeffField p) (γ : Γ p) : Sg E := (γ⁻¹ : Γ p).toAlgHom.comp E.val
-
-theorem cmp_self_sgOf (E : PadicCoeffField p) (γ : Γ p) : Cmp γ (inverseEmbedding E γ) := fun _ => rfl
 
 theorem ht_uniq {n : ℕ} {H : Subgroup (Γ p)} {ρ : LRep p n} {γ : Γ p} {M M' : Multiset ℤ} (h : HasHT H ρ γ M)
     (h' : HasHT H ρ γ M') : M = M' := Multiset.ext.2 fun i => (h i).trans (h' i).symm
@@ -259,17 +202,6 @@ def BaseDesc : Prop := ∀ (E E' : PadicCoeffField p) [FiniteDimensional ℚ_[p]
   BasePointHypotheses H m g (fun σ' => IsB (σ'.comp (IntermediateField.inclusion hE)))
     (fun i σ' => kB i (σ'.comp (IntermediateField.inclusion hE))) IsA lo hi ρ' η' wt ew →
   BasePointHypotheses H m g IsB kB IsA lo hi ρ η wt ew
-
-def BaseAsc : Prop := ∀ (E E' : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] [FiniteDimensional ℚ_[p] E'] (hE : E ≤ E')
-  (H : Subgroup (Γ p)) (m g : ℕ) (IsB : Sg E → Prop) (kB : ℕ → Sg E → ℕ) (IsA : Γ p → Prop) (lo hi : Γ p → ℤ)
-  (ρ : Γ p → GL (Fin m) (OE E)) (ρ' : Γ p → GL (Fin m) (OE E')) (η : ℕ → Γ p → (OE E)ˣ) (η' : ℕ → Γ p → (OE E')ˣ)
-  (wt : Γ p → Fin m → ℤ) (ew : ℕ → Γ p → ℤ), Big H E → Rp H (fun h => (ρ h).val) →
-  (∀ i, 1 ≤ i → i ≤ m → Rp H fun h => Matrix.diagonal fun _ : Fin 1 => ((η i h : (OE E)ˣ) : OE E)) →
-  (∀ h ∈ H, (ρ' h).val = (ρ h).val.map (inc hE)) →
-  (∀ i, ∀ h ∈ H, ((η' i h : (OE E')ˣ) : OE E') = inc hE ((η i h : (OE E)ˣ) : OE E)) →
-  BasePointHypotheses H m g IsB kB IsA lo hi ρ η wt ew →
-  BasePointHypotheses H m g (fun σ' => IsB (σ'.comp (IntermediateField.inclusion hE)))
-    (fun i σ' => kB i (σ'.comp (IntermediateField.inclusion hE))) IsA lo hi ρ' η' wt ew
 
 end
 end PeriodModule

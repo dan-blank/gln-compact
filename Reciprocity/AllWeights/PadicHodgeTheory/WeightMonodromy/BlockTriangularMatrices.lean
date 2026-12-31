@@ -28,14 +28,8 @@ theorem IsTri.map {A : Matrix l m R} (h : IsTri lam μ A) {f : R → S} (zero : 
 
 theorem IsTri.zero : IsTri lam μ (0 : Matrix l m R) := fun _ _ _ => rfl
 
-theorem IsTri.add {A B : Matrix l m R} (h : IsTri lam μ A) (h' : IsTri lam μ B) : IsTri lam μ (A + B) := fun a b hab => by
-  rw [Matrix.add_apply, h a b hab, h' a b hab, add_zero]
-
 theorem IsTri.neg {A : Matrix l m R} (h : IsTri lam μ A) : IsTri lam μ (-A) := fun a b hab => by
   rw [Matrix.neg_apply, h a b hab, neg_zero]
-
-theorem IsTri.sub {A B : Matrix l m R} (h : IsTri lam μ A) (h' : IsTri lam μ B) : IsTri lam μ (A - B) := fun a b hab => by
-  rw [Matrix.sub_apply, h a b hab, h' a b hab, sub_zero]
 
 theorem IsTri.smul {A : Matrix l m R} (h : IsTri lam μ A) (c : R) : IsTri lam μ (c • A) := fun a b hab => by
   rw [Matrix.smul_apply, h a b hab, smul_zero]

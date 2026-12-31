@@ -553,8 +553,6 @@ theorem bounded_piece_inner (s : TruncationPiece X) {K : D Λ X} (hK : Bdd K) : 
   (DerivedArrowOver.cart_isCartesianOfDegree _ _).bdd (bounded_cutObject s.t hK)
 theorem bdd_mid (s : TruncationPiece X) {K : D Λ X} (hK : Bdd K) : Bdd (s.mid K) :=
   (derivedPushArrow_push s.Y.ι (bounded_piece_inner s hK)).bdd (bounded_piece_inner s hK)
-theorem bounded_piece_object (s : TruncationPiece X) {K : D Λ X} (hK : Bdd K) : Bdd (s.ob K) :=
-  bounded_cutObject _ (bdd_mid s hK)
 theorem lo_comp' {s'' : ClosedPair Z} {s' : ClosedPair Y} {s : ClosedPair X} {g : Z ⟶ Y} {g' : Y ⟶ X} (gg : Z ⟶ X) (hg : g ≫ g' = gg)
     (h : s''.ClosedPairMapsTo g s') (h' : s'.ClosedPairMapsTo g' s) (h'' : s''.ClosedPairMapsTo gg s) {m m' k : ℤ} (hk : m + m' = k) {K'' : D Λ Z}
     {K' : D Λ Y} {K : D Λ X} (φ : DerivedArrowOver g m K'' K') (ψ : DerivedArrowOver g' m' K' K) :

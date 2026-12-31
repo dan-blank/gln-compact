@@ -18,8 +18,6 @@ theorem inner_sum_proj (x : P.Point (A × D)) : ⟪P.sum (P.proj x) 0, x⟫ = �
 theorem dist_proj_le (x y : P.Point (A × D)) : dist (P.proj x) (P.proj y) ≤ dist x y :=
   (P.isConeEmbedding_inl A D).dist_nearest_le x y
 
-theorem norm_proj_le (x : P.Point (A × D)) : ‖P.proj x‖ ≤ ‖x‖ := (P.isConeEmbedding_inl A D).norm_nearest_le x
-
 @[simp] theorem proj_sum_eq_left (x : P.Point A) (y : P.Point D) : P.proj (P.sum x y) = x :=
   (((P.isConeEmbedding_inl A D).isGradientOn_nearest _).unique
     ⟨trivial, fun z _ => by simp, by simp [EuclideanCone.inner_self]⟩).symm
@@ -36,14 +34,6 @@ theorem relabel_proj_info (e : A ≃ A') (Z : A × D → α) :
 theorem proj_info_comp_equiv (e : D' ≃ D) (Z : A × D → α) :
     P.proj (P.info fun x => Z (x.1, e x.2)) = P.proj (P.info Z) := by
   rw [← P.relabel_refl (P.proj (P.info Z)), ← P.proj_relabel_prodCongr _ e.symm, relabel_info]; rfl
-
-theorem dist_proj_coneAdd_le {x : P.Point (A × D)} {y : P.Point A} (h : 0 ≤ ⟪P.sum y 0, x⟫) :
-    dist (P.proj (x ∔ P.sum y 0)) (P.proj x ∔ y) ≤ √(2 * ⟪y, P.proj x⟫) := by
-  refine Real.le_sqrt_of_sq_le ((dist_coneAdd_sq_le_of_dist_le ?_).trans ?_)
-  · grw [dist_proj_le, dist_comm, dist_self_coneAdd, norm_sum_zero]
-  · have := (inner_add_inner_le ..).trans (P.inner_le_inner_proj y (x ∔ P.sum y 0))
-    rw [EuclideanCone.inner_self, norm_sum_zero] at this
-    linarith
 
 variable [P.Descends]
 

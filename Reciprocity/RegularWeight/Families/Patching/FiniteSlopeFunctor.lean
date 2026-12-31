@@ -98,40 +98,6 @@ def DeltaFunctorRestrictScalars₂ : Prop := ∀ (T T' : Type) [CommRing T] [Com
   ∃ 𝒦' : DeltaFunctor T' Ob, 𝒦'.D = 𝒦.D ∧ (∀ a b c, 𝒦'.Ses a b c ↔ 𝒦.Ses a b c) ∧
     (∀ x a c, 𝒦.SesX (f x) a c → 𝒦'.SesX x a c) ∧
     ∀ j a, ∃ e : 𝒦'.K j a ≃+ 𝒦.K j a, ∀ (t : T') v, e (t • v) = f t • e v
-def DimCat : Prop := ∀ (R : Type) [CommRing R] [IsDomain R] (p : ℕ) (R' : Subring R) [IsNoetherianRing R']
-  [IsLocalRing R'], p.Prime →
-  IsAdicComplete (IsLocalRing.maximalIdeal R') R' → ((p : ℕ) : R') ∈ IsLocalRing.maximalIdeal R' →
-  ((p : ℕ) : R) ≠ 0 → IsLocalization.Away ((p : ℕ) : R') R →
-  ∀ (x : R) (Q : Ideal R), x ≠ 0 → Q.IsPrime → Ideal.span {x} ≤ Q →
-    (∀ Q' : Ideal R, Q'.IsPrime → Ideal.span {x} ≤ Q' → Q' ≤ Q → Q' = Q) →
-    ringKrullDim (R ⧸ Q) + 1 = ringKrullDim R
-end T
-
-namespace T
-def AbstractGaloisWeightStep : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D V₁ : Ob) (x₀ x₁ : T)
-  (𝓔 K : Type) [CommRing 𝓔] [Field K] (β : T →+* 𝓔) (J₁ Jc : Ideal 𝓔) (Diag₀ Diag₁ : Set (𝓔 →+* K))
-  (δ fr e : ℕ) (ζ₀ : 𝓔 →+* K), δ + fr = e → ζ₀ ∈ Diag₀ → ζ₀ (β x₁) ≠ 0 → (∀ ζ ∈ Diag₁, ζ (β x₁) = 0) →
-  (∀ (P : Ideal T) (_ : P.IsPrime) (ζ : 𝓔 →+* K), ζ ∈ Diag₀ ∪ Diag₁ → I ≤ P → P ≤ RingHom.ker (ζ.comp β) →
-    (x₀ ∉ P ∨ x₁ ∉ P) → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 → ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) →
-    ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime) (ζ : 𝓔 →+* K), ζ ∈ Diag₁ → I ≤ P → P ≤ RingHom.ker (ζ.comp β) → x₁ ∈ P →
-    𝒦.Sup P V₁ → ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₀ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ∃ ζ₁ ∈ Diag₁, 𝔮 ≤ RingHom.ker ζ₁) →
-  (∀ ζ₁ ∈ Diag₁, ∀ (𝔮 𝔮' : Ideal 𝓔) (_ : 𝔮.IsPrime) (_ : 𝔮'.IsPrime), J₁ ≤ 𝔮 → J₁ ≤ 𝔮' → 𝔮 ≤ RingHom.ker ζ₁ →
-    𝔮' ≤ RingHom.ker ζ₁ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮') → 𝔮 = 𝔮') →
-  (∀ ζ₁ ∈ Diag₁, ∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₁ →
-    ringKrullDim (𝓔 ⧸ 𝔮) ≤ (e : WithBot ℕ∞)) →
-  ∀ (Z : Ideal T) (_ : Z.IsPrime), I ≤ Z → Z ≤ RingHom.ker (ζ₀.comp β) → x₀ ∉ Z → 𝒦.Fin Z D → 𝒦.chi Z D ≠ 0 →
-    ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ Z) →
-    ∃ ζ₁ ∈ Diag₁, Z ≤ RingHom.ker (ζ₁.comp β) ∧ x₁ ∉ Z ∧
-      (∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ RingHom.ker (ζ₁.comp β) → x₁ ∉ P → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 →
-        ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) → P = Z) ∧
-      ∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ RingHom.ker (ζ₁.comp β) → x₁ ∈ P → 𝒦.Sup P V₁ →
-        ringKrullDim (T ⧸ P) ≤ (δ : WithBot ℕ∞)
 end T
 
 namespace T
@@ -151,28 +117,6 @@ def DimensionFormulaAlongPrimes {T : Type} [CommRing T] (I : Ideal T) (x : T) : 
   ∀ (Z Q : Ideal T) (_ : Z.IsPrime) (_ : Q.IsPrime), I ≤ Z → x ∉ Z → Z ⊔ Ideal.span {x} ≤ Q →
     (∀ Q' : Ideal T, Q'.IsPrime → Z ⊔ Ideal.span {x} ≤ Q' → Q' ≤ Q → Q' = Q) →
     ringKrullDim (T ⧸ Q) + 1 = ringKrullDim (T ⧸ Z)
-namespace T
-def AbstractWeightChangeStep : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D D₀ D₁ V₀ V₁ : Ob)
-  (x₀ x₁ : T) (𝓔 K : Type) [CommRing 𝓔] [Field K] (β : T →+* 𝓔) (J₁ Jc : Ideal 𝓔) (Diag₀ Diag₁ : Set (𝓔 →+* K))
-  (δ fr e : ℕ) (ζ₀ : 𝓔 →+* K), δ + fr = e → ζ₀ ∈ Diag₀ → ζ₀ (β x₁) ≠ 0 → (∀ ζ ∈ Diag₁, ζ (β x₁) = 0) →
-  IsFiniteKilledBy 𝒦 I D → IsFiniteKilledBy 𝒦 I D₁ → 𝒦.SesX x₀ D D₀ → 𝒦.SesX x₁ D D₁ → Kills 𝒦 x₀ D₀ → Kills 𝒦 x₁ D₁ →
-  ClAt 𝒦 D₀ V₀ (RingHom.ker (ζ₀.comp β)) → (∀ ζ ∈ Diag₁, ClAt 𝒦 D₁ V₁ (RingHom.ker (ζ.comp β))) → DimensionFormulaAlongPrimes I x₁ →
-  (∀ (P : Ideal T) (_ : P.IsPrime) (ζ : 𝓔 →+* K), ζ ∈ Diag₀ ∪ Diag₁ → I ≤ P → P ≤ RingHom.ker (ζ.comp β) →
-    (x₀ ∉ P ∨ x₁ ∉ P) → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 → ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) →
-    ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime) (ζ : 𝓔 →+* K), ζ ∈ Diag₁ → I ≤ P → P ≤ RingHom.ker (ζ.comp β) → x₁ ∈ P →
-    𝒦.Sup P V₁ → ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₀ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ∃ ζ₁ ∈ Diag₁, 𝔮 ≤ RingHom.ker ζ₁) →
-  (∀ ζ₁ ∈ Diag₁, ∀ (𝔮 𝔮' : Ideal 𝓔) (_ : 𝔮.IsPrime) (_ : 𝔮'.IsPrime), J₁ ≤ 𝔮 → J₁ ≤ 𝔮' → 𝔮 ≤ RingHom.ker ζ₁ →
-    𝔮' ≤ RingHom.ker ζ₁ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮') → 𝔮 = 𝔮') →
-  (∀ ζ₁ ∈ Diag₁, ∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₁ →
-    ringKrullDim (𝓔 ⧸ 𝔮) ≤ (e : WithBot ℕ∞)) →
-  Good 𝒦 V₀ (RingHom.ker (ζ₀.comp β)) δ → ∃ ζ₁ ∈ Diag₁, Good 𝒦 V₁ (RingHom.ker (ζ₁.comp β)) δ
-end T
 
 namespace T
 def HerbrandParameterLift : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D Dx : Ob) (x : T)
@@ -191,54 +135,6 @@ def ParameterDescent : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 :
     𝒦.Fin ξ₁ Dx ∧ 𝒦.chi ξ₁ Dx ≠ 0
 end T
 
-namespace T
-def GalTop : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D : Ob)
-  (𝓔 K : Type) [CommRing 𝓔] [Field K] (β : T →+* 𝓔) (J₁ : Ideal 𝓔) (Diag₁ : Set (𝓔 →+* K)) (δ fr e : ℕ)
-  (ζ₀ : 𝓔 →+* K) (Z : Ideal T) [Z.IsPrime], δ + fr = e → I ≤ Z → Z ≤ RingHom.ker (ζ₀.comp β) → 𝒦.Fin Z D →
-  𝒦.chi Z D ≠ 0 → ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ Z) →
-  (∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 ∧ 𝔮.comap β = Z ∧ 𝔮 ≤ RingHom.ker ζ₀ ∧
-      ringKrullDim (T ⧸ Z) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J₁ ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₀ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ∃ ζ₁ ∈ Diag₁, 𝔮 ≤ RingHom.ker ζ₁) →
-  ∃ ζ₁ ∈ Diag₁, Z ≤ RingHom.ker (ζ₁.comp β)
-def GalStage : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D Dx : Ob) (x : T)
-  (𝓔 K : Type) [CommRing 𝓔] [Field K] (β : T →+* 𝓔) (J Jc : Ideal 𝓔) (δ fr e : ℕ) (ζ₁ : 𝓔 →+* K)
-  (Z : Ideal T) [Z.IsPrime], δ + fr = e → ζ₁ (β x) = 0 → IsFiniteKilledBy 𝒦 I Dx →
-  (∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J ≤ 𝔮 ∧ 𝔮.comap β = Z ∧ 𝔮 ≤ RingHom.ker ζ₁ ∧
-      ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ RingHom.ker (ζ₁.comp β) → x ∉ P → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 →
-    ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) →
-    ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), J ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ₁ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ RingHom.ker (ζ₁.comp β) → x ∈ P → 𝒦.Sup P Dx →
-    ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 ∧ 𝔮.comap β = P ∧ 𝔮 ≤ RingHom.ker ζ₁ ∧
-      ringKrullDim (T ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (𝔮 𝔮' : Ideal 𝓔) (_ : 𝔮.IsPrime) (_ : 𝔮'.IsPrime), J ≤ 𝔮 → J ≤ 𝔮' → 𝔮 ≤ RingHom.ker ζ₁ →
-    𝔮' ≤ RingHom.ker ζ₁ → ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ((e + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮') → 𝔮 = 𝔮') →
-  (∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jc ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₁ → ringKrullDim (𝓔 ⧸ 𝔮) ≤ (e : WithBot ℕ∞)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ RingHom.ker (ζ₁.comp β) → x ∉ P → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 →
-    ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) → P = Z) ∧
-  ∀ (P : Ideal T) (_ : P.IsPrime), P ≤ RingHom.ker (ζ₁.comp β) → x ∈ P → 𝒦.Sup P Dx →
-    ringKrullDim (T ⧸ P) ≤ (δ : WithBot ℕ∞)
-end T
-
-namespace T
-def PlainTop : Prop := ∀ (T T₀ : Type) [CommRing T] [CommRing T₀] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T)
-  (ι : T₀ →+* T) (V : Ob) (𝓔 K : Type) [CommRing 𝓔] [Field K] (β₀ : T₀ →+* 𝓔) (Jb : Ideal 𝓔)
-  (End : Set (𝓔 →+* K)) (δ fr e : ℕ) (z₀ : T →+* K) (ζ₀ : 𝓔 →+* K), δ + fr = e → z₀.comp ι = ζ₀.comp β₀ →
-  IsFiniteKilledBy 𝒦 I V → ((Ideal.Quotient.mk I).comp ι).IsIntegral →
-  (∀ (P : Ideal T₀) (_ : P.IsPrime), P ≤ RingHom.ker (ζ₀.comp β₀) → ((δ : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T₀ ⧸ P) →
-    (∃ (Q : Ideal T) (_ : Q.IsPrime), I ≤ Q ∧ Q.comap ι = P ∧ 𝒦.Sup Q V) →
-    ∃ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jb ≤ 𝔮 ∧ 𝔮.comap β₀ = P ∧ 𝔮 ≤ RingHom.ker ζ₀ ∧
-      ringKrullDim (T₀ ⧸ P) + fr ≤ ringKrullDim (𝓔 ⧸ 𝔮)) →
-  (∀ (𝔮 : Ideal 𝓔) (_ : 𝔮.IsPrime), Jb ≤ 𝔮 → 𝔮 ≤ RingHom.ker ζ₀ → ((e : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) →
-    ∃ ζ₁ ∈ End, 𝔮 ≤ RingHom.ker ζ₁) →
-  (∀ ζ₁ ∈ End, ∀ (Q : Ideal T) (_ : Q.IsPrime), I ≤ Q → Q.comap ι ≤ RingHom.ker (ζ₁.comp β₀) →
-    ∃ z₁ : T →+* K, Q ≤ RingHom.ker z₁ ∧ z₁.comp ι = ζ₁.comp β₀) →
-  Good 𝒦 V (RingHom.ker z₀) δ →
-  ∃ (ζ₁ : 𝓔 →+* K) (z₁ : T →+* K), ζ₁ ∈ End ∧ z₁.comp ι = ζ₁.comp β₀ ∧ Good 𝒦 V (RingHom.ker z₁) δ
-end T
 end ChangeOfWeight
 end
 end
@@ -401,11 +297,6 @@ theorem Tri.f_three_mul : ∀ (T : Tri R) (j : ℕ) (v : T.X (3 * j)),
   | _, 0, _ => rfl
   | T, j + 1, v => Tri.f_three_mul T.sh j v
 
-theorem Tri.f_three_mul_add_one : ∀ (T : Tri R) (j : ℕ) (v : T.X (3 * j + 1)),
-    T.eE j (T.f (3 * j + 1) v) = T.be j (T.eB j v)
-  | _, 0, _ => rfl
-  | T, j + 1, v => Tri.f_three_mul_add_one T.sh j v
-
 theorem Tri.ex : ∀ (T : Tri R), (∀ j, LinearMap.range (T.al j) = LinearMap.ker (T.be j)) →
     (∀ j, LinearMap.range (T.be j) = LinearMap.ker (T.ga j)) →
     (∀ j, LinearMap.range (T.ga j) = LinearMap.ker (T.al (j + 1))) →
@@ -478,10 +369,6 @@ def hmq {C C' : NonnegCochainComplex R} {j j' : ℕ} (g : C.X j →ₗ[R] C'.X j
         LinearMap.coe_restrict_apply] at hx ⊢
       exact hb _ hx)
 
-theorem quotientMap_cocycleClass {C C' : NonnegCochainComplex R} {j j' : ℕ} (g : C.X j →ₗ[R] C'.X j')
-    (hk : ∀ v, C.d j v = 0 → C'.d j' (g v) = 0) (hb : ∀ v, v ∈ C.B j → g v ∈ C'.B j')
-    (v : C.X j) (hv : C.d j v = 0) : hmq g hk hb (cocycleClass C j v hv) = cocycleClass C' j' (g v) (hk v hv) := rfl
-
 theorem hmap_cocycleClass {C C' : NonnegCochainComplex R} (f : NonnegCochainMap C C') (j : ℕ) (v : C.X j) (hv : C.d j v = 0) :
     f.hmap j (cocycleClass C j v hv) = cocycleClass C' j (f.f j v) (by rw [← f.comm, hv, map_zero]) := rfl
 
@@ -522,14 +409,6 @@ def gam (C : NonnegCochainComplex R) (φ : NonnegCochainMap C C) (j : ℕ) : C.H
 theorem gam_cls (C : NonnegCochainComplex R) (φ : NonnegCochainMap C C) (j : ℕ) (v : C.X j) (hv : C.d j v = 0) :
     gam C φ j (cocycleClass C j v hv) = cocycleClass (C.cone φ) (j + 1) (coneInclusion C φ j v) (cone_d_gmap_eq_zero C φ j v hv) := rfl
 
-def coneTri (C : NonnegCochainComplex R) (φ : NonnegCochainMap C C) : Tri R where
-  A j := (C.cone φ).H j
-  B j := C.H j
-  E j := C.H j
-  al j := (proj C φ).hmap j
-  be j := φ.hmap j
-  ga j := gam C φ j
-
 end
 end CochainCone
 end ChangeOfWeight
@@ -549,9 +428,6 @@ def toX (k : ℕ) (b : C.shX (k + 1)) : C.X k := b
 def ofX (k : ℕ) (b : C.X k) : C.shX (k + 1) := b
 
 theorem shiftedDifferential_succ₂ (k : ℕ) (b : C.shX (k + 1)) : shiftedDifferential C (k + 1) b = -(C.d k (toX C k b)) := rfl
-
-theorem cone_snd (j : ℕ) (a : C.X j) (b : C.shX j) :
-    ((C.cone φ).d j (a, b)).2 = ofX C j (φ.f j a + shiftedDifferential C j b) := rfl
 
 theorem cone_a0 (j : ℕ) (a : C.X j) :
     (C.cone φ).d j (a, 0) = (C.d j a, ofX C j (φ.f j a)) := by
@@ -703,17 +579,6 @@ theorem hsub (j : ℕ) (h : Subsingleton (C.X j)) : Subsingleton (C.H j) := by
   obtain ⟨w, hw, rfl⟩ := exists_eq_hcls C j y
   rw [hcls_eq_hcls_iff, Subsingleton.elim (v - w) 0]
   exact Submodule.zero_mem _
-
-theorem tri_sub (D : ℕ) (hD : ∀ j, D ≤ j → Subsingleton (C.X j)) (j : ℕ) (hj : D + 1 ≤ j) :
-    Subsingleton ((coneTri C φ).A j) ∧ Subsingleton ((coneTri C φ).B j) ∧
-      Subsingleton ((coneTri C φ).E j) := by
-  obtain ⟨k, rfl⟩ : ∃ k, j = k + 1 := ⟨j - 1, by omega⟩
-  have h1 := hD (k + 1) (by omega)
-  have h2 := hD k (by omega)
-  have h3 : Subsingleton ((C.cone φ).X (k + 1)) := by
-    show Subsingleton (C.X (k + 1) × C.X k)
-    infer_instance
-  exact ⟨hsub _ _ h3, hsub C _ h1, hsub C _ h1⟩
 
 end
 end CochainCone
@@ -1392,9 +1257,6 @@ def coneMapAtLevel (n : ℕ) {a b : FiniteCoefficientModule A Δ} (f : FiniteCoe
     NonnegCochainMap ((𝔇.D n a).cone (𝔇.phi n t u a)) ((𝔇.D n b).cone (𝔇.phi n t u b)) :=
   NonnegCochainMap.coneMap (𝔇.map n f) (fun j v => by
     simp only [PatchedFunctor.phi, LinearMap.smul_apply, LinearMap.id_apply, LinearMap.map_smul])
-
-theorem finiteSlopeLevelMap_eq (n : ℕ) {a b : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (j : ℕ) :
-    finiteSlopeLevelMap 𝔇 n t u f j = (coneMapAtLevel 𝔇 t u n f).hmap j := rfl
 
 theorem cmap_shortExact (n : ℕ) {a b c : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c) (ha : killedAtLevel 𝔇 a n)
     (hb : killedAtLevel 𝔇 b n) (hc : killedAtLevel 𝔇 c n) (hfg : FiniteCoefficientModule.IsShortExact₂ f g) (j : ℕ) :
@@ -2317,8 +2179,6 @@ def plainCohomologySystem (M : ProfiniteCoefficientModule A Δ) (j : ℕ) : Modu
       induction v using Submodule.Quotient.induction_on; rfl)
     rw [← plainUltraproductMap_comp, this]
 
-theorem plainCohomologySystem_lim (M : ProfiniteCoefficientModule A Δ) (j : ℕ) : (plainCohomologySystem 𝔇 M j).lim = klSub0 𝔇 M j := rfl
-
 theorem finite_plainCohomologyUltraproduct (a : FiniteCoefficientModule A Δ) (j : ℕ) : Finite (PlainCohomologyUltraproduct 𝔇 a j) := by
   obtain ⟨c, hc⟩ := 𝔇.bnd a
   exact up_fin (c j) (by filter_upwards [hc] with n hn; exact hn j)
@@ -2599,27 +2459,6 @@ theorem anchoredPlainDeltaFunctor_of_snake (hS : Pk.T.Snake) (hE : Pk.T.LimEx) (
     fun M j => ⟨LinearEquiv.refl _ _⟩⟩
   obtain ⟨g, hfg⟩ := hx
   exact Pk.alg_smul_plain_cokernel_eq_zero 𝔇 p x g hfg j v
-
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-
-def TruncatedPolynomialCoefficientExtension {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {Tp : Type} [One Tp] {U : Ultrafilter ℕ}
-    (𝔇 : PatchedFunctor A Δ Tp U) (y : A) (A₀ : Subring A) : Prop :=
-  ∃ B : ∀ n, Subring (𝔇.H n), (∀ n, ∀ c ∈ A₀, 𝔇.s n c ∈ B n) ∧ (∀ n, B n ≤ 𝔇.H0 n) ∧
-    (∀ n, Algebra.adjoin (B n) (insert (𝔇.s n y) (Set.range (𝔇.ut n))) = ⊤) ∧
-    ∀ n (a b : FiniteCoefficientModule A Δ) (k : ℕ) (e : b.X ≃+ (Fin k → a.X)), (∀ v : a.X, y • v = 0) →
-      (∀ δ v, e (b.act δ v) = fun i => a.act δ (e v i)) → (∀ c ∈ A₀, ∀ v, e (c • v) = fun i => c • e v i) →
-      (∀ v i, e (y • v) i = if h : (i : ℕ) = 0 then 0 else e v ⟨i - 1, by omega⟩) →
-      (𝔇.I ^ 𝔇.κ n • ⊤ : Submodule A b.X) = ⊥ → (𝔇.I ^ 𝔇.κ n • ⊤ : Submodule A a.X) = ⊥ →
-      ∃ E : ∀ j, (𝔇.D n b).X j ≃+ (Fin k → (𝔇.D n a).X j),
-        (∀ j v, E (j + 1) ((𝔇.D n b).d j v) = fun i => (𝔇.D n a).d j (E j v i)) ∧
-        (∀ j (h : 𝔇.H n), h ∈ B n ∨ h ∈ Set.range (𝔇.ut n) → ∀ v, E j (h • v) = fun i => h • E j v i) ∧
-        ∀ j v i, E j (𝔇.s n y • v) i = if h : (i : ℕ) = 0 then 0 else E j v ⟨i - 1, by omega⟩
 
 end ChangeOfWeight
 end
@@ -3762,114 +3601,10 @@ variable (𝔇 : PatchedFunctor A Δ Tp U)
 
 abbrev FiniteCohomologyUltraproduct (a : FiniteCoefficientModule A Δ) (j : ℕ) : Type := UPr U 𝔇.H (fun n => (𝔇.D n a).H j)
 
-theorem hn0_smul (n : ℕ) (a : FiniteCoefficientModule A Δ) (y : A) (ha : killedAtLevel 𝔇 a n) (j : ℕ) (x : (𝔇.D n a).H j) :
-    (𝔇.map n (FiniteCoefficientModule.smulHom₂ a y)).hmap j x = 𝔇.s n y • x := by
-  obtain ⟨v, hv, rfl⟩ := CochainCone.exists_eq_hcls _ j x
-  rw [CochainCone.hmap_cocycleClass]
-  have : 𝔇.s n y • CochainCone.cocycleClass _ j v hv = CochainCone.cocycleClass _ j (𝔇.s n y • v) (by rw [map_smul, hv, smul_zero]) := rfl
-  rw [this]
-  exact cohomologyClass_congr₃ j _ _ (𝔇.map_smul n a y j v ha)
-
-theorem plainUltraproductMap_comp {a b c : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c) (j : ℕ) (x : FiniteCohomologyUltraproduct 𝔇 a j) :
-    plainUltraproductMap 𝔇 (g.comp f) j x = plainUltraproductMap 𝔇 g j (plainUltraproductMap 𝔇 f j x) := by
-  unfold plainUltraproductMap
-  rw [upMap_comp]
-  refine upMap_congr _ _ ?_ x
-  filter_upwards [eventually_kil 𝔇 a, eventually_kil 𝔇 b, eventually_kil 𝔇 c] with n ha hb hc
-  exact fun v => hmap_eq_comp_of_f_eq _ _ _ j (fun w => 𝔇.map_comp n f g j w ha hb hc) v
-
-theorem plainUltraproductMap_id {a : FiniteCoefficientModule A Δ} (e : FiniteCoefficientModule.Hom a a) (he : ∀ v, e.1 v = v) (j : ℕ) (x : FiniteCohomologyUltraproduct 𝔇 a j) :
-    plainUltraproductMap 𝔇 e j x = x := by
-  refine upMap_id _ ?_ x
-  filter_upwards [eventually_kil 𝔇 a] with n ha
-  have h1 : e = FiniteCoefficientModule.smulHom₂ a 1 := Subtype.ext (LinearMap.ext fun v => by
-    rw [he]; simp [FiniteCoefficientModule.smulHom₂])
-  refine fun v => hmap_eq_self_of_f_eq _ j (fun w => ?_) v
-  rw [h1, 𝔇.map_smul n a 1 j w ha, map_one, one_smul]
-
-theorem plainUltraproductMap_smul (a : FiniteCoefficientModule A Δ) (y : A) (j : ℕ) (x : FiniteCohomologyUltraproduct 𝔇 a j) :
-    plainUltraproductMap 𝔇 (FiniteCoefficientModule.smulHom₂ a y) j x = (fun n => 𝔇.s n y) • x := by
-  induction x using Submodule.Quotient.induction_on with
-  | H x =>
-    unfold plainUltraproductMap
-    rw [upMap_mk, ← Submodule.Quotient.mk_smul, up_mk_eq]
-    filter_upwards [eventually_kil 𝔇 a] with n ha
-    exact hn0_smul 𝔇 n a y ha j (x n)
-
-def finiteCohomologySystem (M : ProfiniteCoefficientModule A Δ) (j : ℕ) : ModuleInverseSystem (∀ n, 𝔇.H n) (OpenStableSubmodule M) where
-  X W := FiniteCohomologyUltraproduct 𝔇 (finiteQuotientModule M W) j
-  m W W' h := plainUltraproductMap 𝔇 (qHom M h) j
-  m_id W v := plainUltraproductMap_id 𝔇 _ (fun v => by
-    induction v using Submodule.Quotient.induction_on; rfl) j v
-  m_comp W W' W'' h1 h2 v := by
-    have : (qHom M h2).comp (qHom M h1) = qHom M (h1.trans h2) := Subtype.ext (LinearMap.ext fun v => by
-      induction v using Submodule.Quotient.induction_on; rfl)
-    rw [← plainUltraproductMap_comp, this]
-
 theorem finite_finiteCohomologyUltraproduct (a : FiniteCoefficientModule A Δ) (j : ℕ) : Finite (FiniteCohomologyUltraproduct 𝔇 a j) := by
   obtain ⟨c, hc⟩ := 𝔇.bnd a
   exact up_fin (c j) (by filter_upwards [hc] with n hn; exact hn j)
 
-theorem subsingleton_finiteCohomologySystem_lim (Q : ProfiniteCoefficientModule A Δ) (j : ℕ) (hj : 𝔇.TopDegree + 1 ≤ j) : Subsingleton (finiteCohomologySystem 𝔇 Q j).lim := by
-  have h : ∀ a : FiniteCoefficientModule A Δ, Subsingleton (FiniteCohomologyUltraproduct 𝔇 a j) := fun a => by
-    apply up_sub
-    filter_upwards [eventually_kil 𝔇 a] with n ha
-    exact 𝔇.top n a j ha (by omega)
-  refine ⟨fun x y => Subtype.ext (funext fun W => ?_)⟩
-  haveI := h (finiteQuotientModule Q W)
-  exact Subsingleton.elim (α := FiniteCohomologyUltraproduct 𝔇 (finiteQuotientModule Q W) j) _ _
-
-def kδ0 (hS : T.Snake) (n : ℕ) {a b c : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c) (j : ℕ) :
-    (𝔇.D n c).H j →ₗ[𝔇.H n] (𝔇.D n a).H (j + 1) :=
-  (Classical.choose (hS (𝔇.H n))) (𝔇.map n f) (𝔇.map n g) j
-
-theorem map_f_comm_of_killed (n : ℕ) {a b a' b' : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (f' : FiniteCoefficientModule.Hom a' b')
-    (h₁ : FiniteCoefficientModule.Hom a a') (h₂ : FiniteCoefficientModule.Hom b b') (H : ∀ v, h₂.1 (f.1 v) = f'.1 (h₁.1 v))
-    (ha : killedAtLevel 𝔇 a n) (hb : killedAtLevel 𝔇 b n) (ha' : killedAtLevel 𝔇 a' n) (hb' : killedAtLevel 𝔇 b' n) :
-    ∀ j x, (𝔇.map n h₂).f j ((𝔇.map n f).f j x) = (𝔇.map n f').f j ((𝔇.map n h₁).f j x) := by
-  have HH : h₂.comp f = f'.comp h₁ := Subtype.ext (LinearMap.ext H)
-  intro j x
-  rw [← 𝔇.map_comp n f h₂ j x ha hb hb', HH, 𝔇.map_comp n h₁ f' j x ha ha' hb']
-
-def ultraproductConnectingMap (hS : T.Snake) {a b c : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c) (j : ℕ) :
-    FiniteCohomologyUltraproduct 𝔇 c j →ₗ[∀ n, 𝔇.H n] FiniteCohomologyUltraproduct 𝔇 a (j + 1) :=
-  Pk.upMap U fun n => kδ0 𝔇 hS n f g j
-
-theorem finiteCohomologyUltraproduct_long_exact (hS : T.Snake) {a b c : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c) (hfg : FiniteCoefficientModule.IsShortExact₂ f g) :
-    Function.Injective (plainUltraproductMap 𝔇 f 0) ∧ ∀ j,
-      LinearMap.range (plainUltraproductMap 𝔇 f j) = LinearMap.ker (plainUltraproductMap 𝔇 g j) ∧
-      LinearMap.range (plainUltraproductMap 𝔇 g j) = LinearMap.ker (ultraproductConnectingMap 𝔇 hS f g j) ∧
-      LinearMap.range (ultraproductConnectingMap 𝔇 hS f g j) = LinearMap.ker (plainUltraproductMap 𝔇 f (j + 1)) := by
-  have E : ∀ᶠ n in (U : Filter ℕ), _ := (eventually_kil 𝔇 a).and ((eventually_kil 𝔇 b).and (eventually_kil 𝔇 c))
-  have L : ∀ᶠ n in (U : Filter ℕ), _ := E.mono fun n h =>
-    (Classical.choose_spec (hS (𝔇.H n))).1 _ _ _ (𝔇.map n f) (𝔇.map n g) (𝔇.exact n f g h.1 h.2.1 h.2.2 hfg)
-  refine ⟨up_inj _ (L.mono fun n h => h.1), fun j => ⟨?_, ?_, ?_⟩⟩
-  · exact up_exact _ _ (L.mono fun n h => (h.2 j).1)
-  · exact up_exact _ _ (L.mono fun n h => (h.2 j).2.1)
-  · exact up_exact _ _ (L.mono fun n h => (h.2 j).2.2)
-
-theorem finiteCohomologyUltraproduct_connecting_naturality (hS : T.Snake) {a b c a' b' c' : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (g : FiniteCoefficientModule.Hom b c)
-    (f' : FiniteCoefficientModule.Hom a' b') (g' : FiniteCoefficientModule.Hom b' c') (h₁ : FiniteCoefficientModule.Hom a a') (h₂ : FiniteCoefficientModule.Hom b b') (h₃ : FiniteCoefficientModule.Hom c c')
-    (hfg : FiniteCoefficientModule.IsShortExact₂ f g) (hfg' : FiniteCoefficientModule.IsShortExact₂ f' g')
-    (H₁ : ∀ v, h₂.1 (f.1 v) = f'.1 (h₁.1 v)) (H₂ : ∀ v, h₃.1 (g.1 v) = g'.1 (h₂.1 v)) (j : ℕ)
-    (v : FiniteCohomologyUltraproduct 𝔇 c j) :
-    ultraproductConnectingMap 𝔇 hS f' g' j (plainUltraproductMap 𝔇 h₃ j v) = plainUltraproductMap 𝔇 h₁ (j + 1) (ultraproductConnectingMap 𝔇 hS f g j v) := by
-  unfold ultraproductConnectingMap plainUltraproductMap
-  rw [upMap_comp, upMap_comp]
-  refine upMap_congr _ _ ?_ v
-  filter_upwards [eventually_kil 𝔇 a, eventually_kil 𝔇 b, eventually_kil 𝔇 c, eventually_kil 𝔇 a', eventually_kil 𝔇 b', eventually_kil 𝔇 c']
-    with n ha hb hc ha' hb' hc'
-  exact fun w => (Classical.choose_spec (hS (𝔇.H n))).2 _ _ _ _ _ _ (𝔇.map n f) (𝔇.map n g) (𝔇.map n f')
-    (𝔇.map n g') (𝔇.map n h₁) (𝔇.map n h₂) (𝔇.map n h₃)
-    (𝔇.exact n f g ha hb hc hfg) (𝔇.exact n f' g' ha' hb' hc' hfg')
-    (map_f_comm_of_killed 𝔇 n f f' h₁ h₂ H₁ ha hb ha' hb') (map_f_comm_of_killed 𝔇 n g g' h₂ h₃ H₂ hb hc hb' hc') j w
-
-theorem finiteCohomologyUltraproduct_map_comm {a b a' b' : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (f' : FiniteCoefficientModule.Hom a' b') (h₁ : FiniteCoefficientModule.Hom a a')
-    (h₂ : FiniteCoefficientModule.Hom b b') (H : ∀ v, h₂.1 (f.1 v) = f'.1 (h₁.1 v)) (j : ℕ) (v : FiniteCohomologyUltraproduct 𝔇 a j) :
-    plainUltraproductMap 𝔇 h₂ j (plainUltraproductMap 𝔇 f j v) = plainUltraproductMap 𝔇 f' j (plainUltraproductMap 𝔇 h₁ j v) := by
-  rw [← plainUltraproductMap_comp, ← plainUltraproductMap_comp]
-  have HH : h₂.comp f = f'.comp h₁ := Subtype.ext (LinearMap.ext H)
-  rw [HH]
 end
 
 end AdicFiniteQuotient
@@ -3906,21 +3641,6 @@ theorem smul_plainCohomologyLimit_eq_zero (M : ProfiniteCoefficientModule A Δ) 
   show (fun n => 𝔇.s n x) • z.1 W = 0
   exact smul_plainUltraproduct_quotient_eq_zero 𝔇 M W x hx j (z.1 W)
 
-theorem smul_localized_plainCohomologyLimit_eq_zero (p : ℕ) (M : ProfiniteCoefficientModule A Δ) (x : A) (hx : ∀ v : M.X, x • v = 0) (j : ℕ)
-    (z : LocalizedModule (Submonoid.powers ((p : ℕ) : ∀ n, 𝔇.H n)) (Pk.PlainCohomologyLimit 𝔇 M j)) :
-    𝔇.alg p x • z = 0 := by
-  have h1 : 𝔇.alg p x = algebraMap (∀ n, 𝔇.H n) (𝔇.Tr p) (fun n => 𝔇.s n x) := rfl
-  rw [h1, algebraMap_smul]
-  induction z using LocalizedModule.induction_on with
-  | h m s =>
-    rw [LocalizedModule.smul'_mk, smul_plainCohomologyLimit_eq_zero 𝔇 M x hx j m, LocalizedModule.zero_mk]
-
-theorem k0_kill (p : ℕ) (M : ProfiniteCoefficientModule A Δ) (x : A) (hx : ∀ v : M.X, x • v = 0) (j : ℕ) (K : Type)
-    [AddCommGroup K] [Module (𝔇.Tr p) K]
-    (e : K ≃ₗ[𝔇.Tr p] LocalizedModule (Submonoid.powers ((p : ℕ) : ∀ n, 𝔇.H n)) (Pk.PlainCohomologyLimit 𝔇 M j)) (v : K) :
-    𝔇.alg p x • v = 0 := by
-  apply e.injective
-  rw [map_smul, smul_localized_plainCohomologyLimit_eq_zero 𝔇 p M x hx j, map_zero]
 end
 
 end LocalizedLimitAnnihilation

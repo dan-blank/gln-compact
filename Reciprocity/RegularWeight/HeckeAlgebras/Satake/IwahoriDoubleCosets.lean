@@ -32,10 +32,6 @@ theorem dbl_fin (I : Subgroup G) (t : G) (h : (MulAction.orbit I (t : G ⧸ I)).
   unfold ArithmeticGroupCohomology.dbl
   exact finsum_mem_eq_finite_toFinset_sum _ _
 
-theorem sum_mem_ideal (K : Subgroup G) {ι : Type} (s : Finset ι) (f : ι → MonoidAlgebra S G)
-    (h : ∀ c ∈ s, f c ∈ (Level.triv S K).ideal) : ∑ c ∈ s, f c ∈ (Level.triv S K).ideal :=
-  Ideal.sum_mem _ h
-
 theorem mk_out_mul (K : Subgroup G) (c : G ⧸ K) : ∀ g : G, (g : G ⧸ K) = c → g⁻¹ * c.out ∈ K := by
   intro g hg
   rw [← QuotientGroup.eq, QuotientGroup.out_eq', hg]

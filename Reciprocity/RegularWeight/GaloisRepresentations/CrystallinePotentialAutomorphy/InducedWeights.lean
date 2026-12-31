@@ -56,13 +56,6 @@ theorem mem_sumTw {μ : HodgeTateWeightFamily p} {Q : CrystallineInductionData p
   obtain ⟨y, hy, rfl⟩ := mem_nuTw.1 hb
   exact ⟨a + y, mem_sumset_iff.2 ⟨a, ha, y, hy, rfl⟩, by ring⟩
 
-theorem sep {C : ℤ} {k : ℕ} {b : (Qb →+* Ql p) → ℤ} {j j' : Qb →+* Ql p} (hC : 0 ≤ C) (hk : 4 * C < (k * D.t : ℤ))
-    (hne : b j ≠ b j') : 4 * C < |(k * D.t : ℤ) * b j - (k * D.t : ℤ) * b j'| := by
-  have h1 : 1 ≤ |b j - b j'| := Int.one_le_abs (sub_ne_zero.2 hne)
-  have h2 : 0 ≤ (k * D.t : ℤ) := by positivity
-  rw [← mul_sub, abs_mul, abs_of_nonneg h2]
-  nlinarith
-
 theorem four_mul_lt_abs_mul_sub_mul {C T u v : ℤ} (hC : 0 ≤ C) (hT : 4 * C < T) (hne : u ≠ v) : 4 * C < |T * u - T * v| := by
   have h1 : 1 ≤ |u - v| := Int.one_le_abs (sub_ne_zero.2 hne)
   rw [← mul_sub, abs_mul, abs_of_nonneg (by linarith)]

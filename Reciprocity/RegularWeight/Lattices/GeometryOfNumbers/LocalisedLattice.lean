@@ -98,8 +98,6 @@ def localisedLattice (t : ℕ) [Fact t.Prime] (Λ : Submodule (𝓞 F) (BlockInd
       rw [h1, h2, ha]
     rw [this]
     exact Λ.smul_mem a h
-theorem mem_localisedLattice {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} {v : BlockIndex₅ → F} :
-    v ∈ localisedLattice t Λ ↔ ∃ s : ℕ, s.Coprime t ∧ s • v ∈ Λ := Iff.rfl
 theorem mem_localisedLattice_of_mem {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} {v : BlockIndex₅ → F} (h : v ∈ Λ) :
     v ∈ localisedLattice t Λ := ⟨1, Nat.coprime_one_left t, by simpa using h⟩
 theorem localisedLattice_finite {t : ℕ} [Fact t.Prime] {Λ : Submodule (𝓞 F) (BlockIndex₅ → F)} (hfg : Λ.FG) :
@@ -221,7 +219,6 @@ theorem hermitianProduct_sum_left {ι : Type} (S : Finset ι) (a : BlockIndex₅
     hermitianProduct (∑ i ∈ S, f i) a = ∑ i ∈ S, hermitianProduct (f i) a := by
   rw [← conj_hermitianProduct, hermitianProduct_sum_right, map_sum]
   exact Finset.sum_congr rfl fun i _ => conj_hermitianProduct _ _
-theorem hermitianProduct_neg_right (a b : BlockIndex₅ → F) : hermitianProduct a (-b) = -hermitianProduct a b := map_neg (hermitianProductLinear a) b
 theorem hermitianProduct_sub_right (a b d : BlockIndex₅ → F) : hermitianProduct a (b - d) = hermitianProduct a b - hermitianProduct a d := map_sub (hermitianProductLinear a) b d
 theorem hermitianProduct_sub_left (a b d : BlockIndex₅ → F) : hermitianProduct (a - b) d = hermitianProduct a d - hermitianProduct b d := by
   rw [← conj_hermitianProduct, hermitianProduct_sub_right, map_sub, conj_hermitianProduct, conj_hermitianProduct]

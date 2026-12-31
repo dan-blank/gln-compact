@@ -46,10 +46,6 @@ theorem shift {f' g' : E.Sub → ℝ} (m : Morphism f g S K c η) (hf : ∀ X, f
   simp only [hf, hg]
   linear_combination m hX hU p q + b * relVal_eq_val_sup_sub X U - a * relVal.eq_1 X U
 
-theorem of_mapLength_vadd_le {Z : E.Lat} (h : mapLength S E.o K (δ +ᵥ Z) ≤ η) :
-    Morphism Sub.deg Z.deg S K (-size δ) η := by
-  simpa using (of_mapLength_le h).shift (a := 0) (b := -size δ) (f' := Sub.deg) (g' := Z.deg) (by simp) (by simp)
-
 theorem le_deg_sup (m : Morphism f g S K c η) (h : SlopesGE f S' S a) (hK : K.FinDeg) (le : S' ≤ K) :
     (a + c) * relVal S K - η ≤ g (S ⊔ K) - g K := by
   linear_combination m h.3 hK le_rfl le_rfl + h.bound (h.3.inf hK) (le_inf h.1 le) inf_le_left + a * relVal.eq_1 S K
@@ -100,13 +96,6 @@ theorem slopeDeficit_le [IsDegree f] (m : Morphism f g S K c η) (h : FinLE S' S
     rw [show S ⊔ K = S ⊔ Y by order]
     linear_combination m h.3 hY le_rfl p + t * relVal.eq_1 S Y - (t + c) * relVal_eq_val_sup_sub S Y +
       le_slopeDeficit f t (h.3.inf hY) (le_inf h.1 (le.trans p)) inf_le_left
-
-theorem relVal_le_add [IsDegree f] [IsDegree g] (m : Morphism f g S K c η) (h : FinLE S' S) (h' : FinLE K T)
-    (h₁ : S' ≤ K) (h₂ : S ≤ T) (a b : ℝ) :
-    (a + c - b) * relVal S K ≤ slopeDeficit f S' S a + slopeExcess g K T b + η := by
-  linear_combination m h.3 h'.2 le_rfl le_rfl + a * relVal.eq_1 S K - b * relVal_eq_val_sup_sub S K +
-    le_slopeDeficit f a (h.3.inf h'.2) (le_inf h.1 h₁) inf_le_left +
-    le_slopeExcess g b (h.3.sup h'.2) le_sup_right (sup_le h₂ h'.1)
 
 end Morphism
 

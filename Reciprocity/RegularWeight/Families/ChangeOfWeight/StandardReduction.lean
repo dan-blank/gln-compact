@@ -227,12 +227,6 @@ def idealQuotientPMod (V : ProfiniteCoefficientModule A Δ) (J 𝔪 : Ideal A) (
     obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ y
     exact ⟨Submodule.Quotient.mk x, rfl⟩
 
-theorem idealQuotientPMod_X (V : ProfiniteCoefficientModule A Δ) (J 𝔪 : Ideal A) (hF : ∀ i, V.F i = 𝔪 ^ i • ⊤) :
-    (idealQuotientPMod V J 𝔪 hF).X = (V.X ⧸ J • (⊤ : Submodule A V.X)) := rfl
-
-theorem idealQuotientPMod_F (V : ProfiniteCoefficientModule A Δ) (J 𝔪 : Ideal A) (hF : ∀ i, V.F i = 𝔪 ^ i • ⊤) (i : ℕ) :
-    (idealQuotientPMod V J 𝔪 hF).F i = 𝔪 ^ i • ⊤ := rfl
-
 theorem redBy_idealQuotientPMod (V : ProfiniteCoefficientModule A Δ) (J 𝔪 : Ideal A) (hF : ∀ i, V.F i = 𝔪 ^ i • ⊤) : RedBy J V (idealQuotientPMod V J 𝔪 hF) :=
   ⟨Submodule.mkQ _, Submodule.mkQ_surjective _, Submodule.ker_mkQ _, fun _ _ => rfl⟩
 

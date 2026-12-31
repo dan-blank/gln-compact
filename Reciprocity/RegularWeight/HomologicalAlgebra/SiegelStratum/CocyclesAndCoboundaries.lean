@@ -18,9 +18,6 @@ theorem mk_eq {D : NonnegCochainComplex S} {j : ℕ} (v w : LinearMap.ker (D.d j
     (Submodule.Quotient.mk v : ComplexCohomology D j) = Submodule.Quotient.mk w ↔ v.1 - w.1 ∈ D.B j :=
   Submodule.Quotient.eq ((D.B j).submoduleOf (LinearMap.ker (D.d j)))
 
-theorem cohomologyMap_mk₄ (f : NonnegCochainMap C C') (j : ℕ) (v : LinearMap.ker (C.d j)) :
-    hm f j (Submodule.Quotient.mk v) = Submodule.Quotient.mk (f.cocycleMap₃ j v) := rfl
-
 theorem hm_surjective_of_cocycles (f : NonnegCochainMap C C') (j : ℕ)
     (h : ∀ z' : C'.X j, C'.d j z' = 0 → ∃ z : C.X j, C.d j z = 0 ∧ f.f j z - z' ∈ C'.B j) :
     Function.Surjective (hm f j) := by
@@ -163,10 +160,6 @@ theorem bdd_mid {T₁ T₂ T₃ : ComplexTower₂ R} (a : ∀ n i, NonnegCochain
   have := card_mid (hm (a n i) j).toAddMonoidHom (hm (b n i) j).toAddMonoidHom
     (fun y hy => hc_mid (a n i) (b n i) (ha n i) (hb n i) (hab n i) j y hy)
   exact ⟨this.1, this.2.trans (Nat.mul_le_mul hn₁.2 hn₃.2)⟩
-
-theorem hm_tr_refl_apply (T : ComplexTower₂ R) (n i j : ℕ) (v : ComplexCohomology (T.X n i) j) : hm (T.tr n (le_refl i)) j v = v := by
-  obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ v
-  exact congrArg Submodule.Quotient.mk (Subtype.ext (T.tr_id n i j a.1))
 
 theorem comp_lm (hL : T.TwLaw) {T₁ T₂ T₃ : ComplexTower₂ R} (f : T₁.Hom T₂) (g : T₂.Hom T₃) (h : T₁.Hom T₃)
     (H : ∀ i, ∃ (i' : ℕ) (h₁ : f.σ (g.σ i) ≤ i') (h₂ : h.σ i ≤ i'), ∀ n j v,

@@ -332,9 +332,6 @@ theorem sumCharTensor_val_eq_kronecker (χ : Fin n₀ → Γ p → (Qp p)ˣ) (C 
   · subst h; simp
   · simp [h]
 
-theorem isTen (χ : Fin n₀ → Γ p → (Qp p)ˣ) (C : LRep p m) :
-    SemistableCompatibility.IsTensorOn Set.univ (dgL χ) C (SemistableCompatibility.sumCharTensor χ fun _ => C) := fun g _ => sumCharTensor_val_eq_kronecker χ C g
-
 theorem sumCharTensor_val_eq_kr (χ : Fin n₀ → Γ p → (Qp p)ˣ) (C : LRep p m) (g : Γ p) :
     (SemistableCompatibility.sumCharTensor χ (fun _ => C) g).val = PadicHodge.W.kr (dgL χ g).val (C g).val := sumCharTensor_val_eq_kronecker χ C g
 

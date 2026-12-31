@@ -13,10 +13,6 @@ theorem IsDigitSet.pull {S' : Scale J} {N} (h : IsDigitSet S D N) {p : J → I} 
     IsDigitSet S' (fun j => D (p j)) fun k j => N k (p j) :=
   ⟨h.approx.pull hp, fun k => let ⟨low, a, b, c, d⟩ := h.complement k; ⟨fun j => low (p j), fun _ => a _, fun _ => b _, c.pull hp, d.pull hp⟩⟩
 
-theorem isApprox_figure (h : S.IsApprox D) (ha : MildMat S a) : ∀ kind, S.IsApprox fun i => figure kind (a i) (D i)
-  | true => h.image (isAlmostHom_line ha)
-  | false => h.preimage (isAlmostHom_form ha)
-
 theorem maps_scale_one : S.Maps (fun i => scale (1 : R i × ℂ)) D D := maps_of_mem (by simp)
 
 theorem mild_one : Mild S fun i => ‖(1 : R i × ℂ).2‖ := mild_const ‖(1 : ℂ)‖

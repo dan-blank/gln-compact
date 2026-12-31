@@ -22,11 +22,6 @@ def qMap {P P' Q Q' : Submodule Λ (AlexanderSpanierCochain₂ S D N q)} (hP : S
     ext f : 1
     rfl⟩
 
-theorem qMap_mk {P P' Q Q' : Submodule Λ (AlexanderSpanierCochain₂ S D N q)} (hP : Stab ρ P) (hQ : Stab ρ Q)
-    (hP' : Stab ρ P') (hQ' : Stab ρ Q') (hle : P ≤ P') (hQle : Q ≤ Q') (f : P) :
-    (qMap hP hQ hP' hQ' hle hQle).hom (Submodule.mkQ (Q.comap P.subtype) f) =
-      Submodule.mkQ (Q'.comap P'.subtype) ⟨f.1, hle f.2⟩ := rfl
-
 theorem qMap_inj {P P' Q : Submodule Λ (AlexanderSpanierCochain₂ S D N q)} (hP : Stab ρ P) (hQ : Stab ρ Q)
     (hP' : Stab ρ P') (hle : P ≤ P') :
     Function.Injective (qMap hP hQ hP' hQ hle le_rfl).hom := by
@@ -242,9 +237,6 @@ theorem cut_mem_cocyclesIn [ContinuousConstSMul Γ D] (hV : Small Γ σ₀ V) {U
   by_cases hp : p ∈ C
   · exact Or.inr (chi_lc hV (hUW (hCU hp)))
   · exact Or.inl (h p hp)
-
-theorem rho_inv (δ : Γ) (v : N) : ρ δ (ρ δ⁻¹ v) = v := by
-  rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
 
 theorem sum_chi (hV : Small Γ σ₀ V) (F : Finset Γ) (f : AlexanderSpanierCochain₂ S D N q) :
     ∑ δ ∈ F, trans ρ q δ (cut (chi σ₀ V) (trans ρ q δ⁻¹ f)) =

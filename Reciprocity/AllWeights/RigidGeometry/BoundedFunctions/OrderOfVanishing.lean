@@ -21,8 +21,6 @@ namespace Order
 
 abbrev lin (c : 𝕂) : Bounded p := ⟨X - C c, isBounded_X_sub c⟩
 
-theorem val_algebraMap (u : 𝕂) : (algebraMap 𝕂 (Bounded p) u).val = C u := rfl
-
 theorem val_prod (Z : Multiset 𝕂) : (Z.map lin).prod.val = (Z.map fun c => (X - C c : 𝕂⟦X⟧)).prod := by
   induction Z using Multiset.induction_on with
   | empty => simp

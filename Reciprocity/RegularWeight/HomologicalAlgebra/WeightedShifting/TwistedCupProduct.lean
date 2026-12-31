@@ -27,11 +27,6 @@ theorem cob_cast {T G : Type} [CommRing T] [Group G] (M : Rep.{0} T G) {n m : �
   subst h
   simpa using hf
 
-theorem isCoc_cast {T G : Type} [CommRing T] [Group G] (M : Rep.{0} T G) {n m : ℕ} (h : n = m)
-    (f : (Fin n → G) → M.V) (hf : IsCoc M n f) : IsCoc M m (fun γ => f fun i => γ (Fin.cast h i)) := by
-  subst h
-  simpa using hf
-
 section cup
 variable {T Λ G : Type} [CommRing T] [CommRing Λ] [Group G] (χ : G →* Λ) (φ : Λ → T) (M N : Rep.{0} T G)
   (j : M.V →ₗ[T] N.V)

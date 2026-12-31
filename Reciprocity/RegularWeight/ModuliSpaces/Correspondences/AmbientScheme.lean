@@ -245,9 +245,6 @@ theorem eta_two (a : VLf u) : p.μ.η (lw.ι₂ a) = 0 ↔ IsIntegralLocalVector
   exact ⟨fun h => h.2.1, fun h => ⟨int_zero, h, zero_mem _⟩⟩
 
 theorem act_add' (b : D.O) (x y : p.X.P Ω) : orderActionOnPoints p.i b (x + y) = orderActionOnPoints p.i b x + orderActionOnPoints p.i b y := map_add _ _ _
-theorem act_zero' (b : D.O) : orderActionOnPoints p.i b (0 : p.X.P Ω) = 0 := map_zero _
-theorem act_sub' (b : D.O) (x y : p.X.P Ω) : orderActionOnPoints p.i b (x - y) = orderActionOnPoints p.i b x - orderActionOnPoints p.i b y := map_sub _ _ _
-
 theorem sep_pts {w w' : D.I} (hne : w' ≠ w) {b : D.O} (hU : L.IsUnitAtPlace w b) (hU' : L.IsUnitAtPlace w' b) {t y z : p.X.P Ω}
     (ht : L.IsPrimaryPoint p.toPObj.ob w t) (hy : L.IsPrimaryPoint p.toPObj.ob w' y) (hz : orderActionOnPoints p.i b z = 0) (e : t = y + z) : t = 0 ∧ y = 0 := by
   have h1 : orderActionOnPoints p.i b t = orderActionOnPoints p.i b y := by rw [e, act_add', hz, add_zero]
@@ -375,10 +372,6 @@ def push {ρ : T →+* 𝒪} (M : PointModel₂ ρ t p) (ρ₁ : T₁ →+* 𝒪
 theorem push_genericMap_comp {ρ : T →+* 𝒪} (M : PointModel₂ ρ t p) (ρ₁ : T₁ →+* 𝒪) (σ : T →+* T₁) (e : ρ₁.comp σ = ρ) (x : PObj D t T₁)
     (g : x.X.A ⟶ M.u.X.A) (h : M.u.IsPolarisedBaseChange σ x g) : (push M ρ₁ σ e x g h).gA ≫ g = M.gA :=
   (lift_ex h p.i (𝒪.subtype.comp ρ₁) (by rw [← e]; rfl) M.bc M.lin).choose_spec.1
-
-theorem push_specialMap_comp {ρ : T →+* 𝒪} (M : PointModel₂ ρ t p) (ρ₁ : T₁ →+* 𝒪) (σ : T →+* T₁) (e : ρ₁.comp σ = ρ) (x : PObj D t T₁)
-    (g : x.X.A ⟶ M.u.X.A) (h : M.u.IsPolarisedBaseChange σ x g) : (push M ρ₁ σ e x g h).gv ≫ g = M.gv :=
-  (lift_ex h M.v.i ((residue 𝒪).comp ρ₁) (by rw [← e]; rfl) M.bcv.1 M.bcv.2.1).choose_spec.1
 
 end IwahoriModel.AdelicLattices.AlgebraicValuationSubring
 end

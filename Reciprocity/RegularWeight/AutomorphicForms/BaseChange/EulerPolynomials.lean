@@ -258,8 +258,6 @@ theorem reps_card {J : Type} [Fintype J] {x : J → AbsGaloisRat} (hx : Reps k K
       have := u (e.symm i') hi'
       rw [← this]; simp⟩⟩
   exact AlmostEverywhereDual.reps_index this
-theorem place_smul_eq₂ (u : AbsGaloisRat) (hu : u ∈ Gal K) (Q : Ideal Zb) (hQ : Q.IsMaximal) (hQ' : (u • Q).IsMaximal) :
-    pl K (u • Q) hQ' = pl K Q hQ := IsDedekindDomain.HeightOneSpectrum.ext (LocalLanglandsCorrespondence.ml.under_smul hu)
 theorem frob_dec (B : Basic) (P : Ideal Zb) (hP : P.IsMaximal) (φ : AbsGaloisRat) (hf : DworkFamily.St.IsFrob k P φ) : φ • P = P := by
   obtain ⟨q1, qk, r0, -, -, mv, -⟩ := (B.frob k inferInstance).1 P hP
   have mo : Moves φ k k := by simpa using moves_inv φ⁻¹ (inv_mem hf.1)
@@ -303,11 +301,6 @@ theorem frob_pow (B : Basic) (h : k ≤ K) (Q : Ideal Zb) (hQ : Q.IsMaximal)
     simpa using this
   rw [← pow_mul] at this
   exact (gK.2 f hf _).1 this
-theorem rk_conj (B : Basic) (P : Ideal Zb) (hP : P.IsMaximal) (g : AbsGaloisRat) (hg : g ∈ Gal k) :
-    resDeg k (g⁻¹ • P) = resDeg k P := by
-  obtain ⟨-, -, -, -, -, mv, -⟩ := (B.frob k inferInstance).1 P hP
-  obtain ⟨hQ, qk, q0, -⟩ := mv g⁻¹ k (moves_inv g hg)
-  unfold resDeg; rw [qk, q0]
 theorem lower (B : Basic) (h : k ≤ K) (J : Type) [Fintype J] (x : J → AbsGaloisRat) (hx : Reps k K x) :
     AEv fun P => ∀ (hP : P.IsMaximal) (hQ : ∀ i, ((x i)⁻¹ • P).IsMaximal), ∀ w ∈ BaseChangeAndInduction.ov h (pl k P hP),
       AutomorphicTensorProduct.fd h w ≤ (Finset.univ.filter fun i => pl K _ (hQ i) = w).card := by

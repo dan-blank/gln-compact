@@ -297,9 +297,6 @@ variable {l : ℕ} [Fact l.Prime] {E : Cf l} {Γ : Type} [Group Γ] {d : ℕ}
 variable {𝒢 T : Type} [CommRing T] [Algebra (OE E) T] [Group 𝒢] {K : Subgroup 𝒢}
   (a : (Level.triv (OE E) K).Act T) (ι : Γ →* 𝒢) (W : Γ →* Matrix (Fin d) (Fin d) (OE E))
 
-theorem reductionStep_reduction_succ (k : ℕ) (v : Fin d → OE E) :
-    TwistedLatticeFiltration.vectorReductionSucc E d k (CoefficientCohomologyEigenclass.vectorReductionModPow E d (k + 1) v) = CoefficientCohomologyEigenclass.vectorReductionModPow E d k v := rfl
-
 theorem fnHom_eq (r : ℕ) :
     PrimePowerCoefficientShortExact.fnHom a ι (latticeRepBaseChange W (OE E)) (latticeRepBaseChange W (IntegersModMaximalPow E r)) (CoefficientCohomologyEigenclass.vectorReductionModPow E d r) (TwistedLatticeFiltration.vectorReductionModPow_equivariant W r) =
       PrimePowerCoefficientShortExact.fnHom a ι (latticeRepBaseChange W (OE E)) (latticeRepBaseChange W (IntegersModMaximalPow E (r + 1))) (CoefficientCohomologyEigenclass.vectorReductionModPow E d (r + 1)) (TwistedLatticeFiltration.vectorReductionModPow_equivariant W (r + 1)) ≫

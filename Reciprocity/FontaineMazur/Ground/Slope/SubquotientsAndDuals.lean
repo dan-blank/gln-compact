@@ -35,32 +35,6 @@ theorem slopeExcess_sub :
     e.deg_sub finDeg_harderNarasimhanStep, e.deg_sub h.2, e.val_sub (harderNarasimhanStep ..), e.val_sub S']
   ring
 
-theorem slopeDeficit_sub :
-    slopeDeficit Sub.deg (e.sub S') (e.sub S) (t + e.shift) = e.ratio * slopeDeficit Sub.deg S' S t := by
-  rw [slopeDeficit_eq _ (e.finLE_sub h), e.slopeExcess_sub h, slopeDeficit_eq _ h,
-    e.deg_sub h.3, e.deg_sub h.2, e.val_sub S, e.val_sub S']
-  ring
-
 end Subquotient
-
-namespace Dual
-
-variable (d : Dual E F) (h : FinLE S' S) (t : ℝ)
-
-include h
-
-theorem finLE_sub : FinLE (d.sub S) (d.sub S') := ⟨d.sub_le_sub.2 h.1, d.finDeg_sub.2 h.3, d.finDeg_sub.2 h.2⟩
-
-theorem slopeExcess_sub : slopeExcess Sub.deg (d.sub S) (d.sub S') t = slopeDeficit Sub.deg S' S (-t) := by
-  rw [(d.slopesGE_iff.2 (slopesLE_harderNarasimhanStep _ h (-t))).slopeExcess_eq (d.slopesLE_iff.2 (slopesGE_harderNarasimhanStep _ h (-t))),
-    slopeDeficit_eq_harderNarasimhanStep _ h, d.deg_sub finDeg_harderNarasimhanStep, d.deg_sub h.3, d.val_sub, d.val_sub]
-  ring
-
-theorem slopeDeficit_sub : slopeDeficit Sub.deg (d.sub S) (d.sub S') t = slopeExcess Sub.deg S' S (-t) := by
-  rw [slopeDeficit_eq _ (d.finLE_sub h), d.slopeExcess_sub h, slopeDeficit_eq _ h,
-    d.deg_sub h.3, d.deg_sub h.2, d.val_sub, d.val_sub]
-  ring
-
-end Dual
 
 end FontaineMazurTheory

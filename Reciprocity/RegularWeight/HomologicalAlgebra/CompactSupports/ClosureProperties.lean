@@ -28,8 +28,6 @@ theorem isCompactCoboundary_add {f g : AlexanderSpanierCochain₂ Unit D A q} (h
 theorem isCompactCoboundary_zsmul (k : ℤ) {f : AlexanderSpanierCochain₂ Unit D A q} (hf : IsCompactCoboundary V q f) : IsCompactCoboundary V q (k • f) :=
   (module_mem_coboundary_iff ℤ).1 (Submodule.smul_mem _ k ((module_mem_coboundary_iff ℤ).2 hf))
 
-theorem isCompactCoboundary_zero : IsCompactCoboundary V q (0 : AlexanderSpanierCochain₂ Unit D A q) := (module_mem_coboundary_iff ℤ).1 (zero_mem _)
-
 theorem kCyc_sub {f g : AlexanderSpanierCochain₂ Unit D A q} (hf : IsCompactCocycle V q f) (hg : IsCompactCocycle V q g) : IsCompactCocycle V q (f - g) :=
   (module_mem_cocycle_iff ℤ).1 (sub_mem ((module_mem_cocycle_iff ℤ).2 hf) ((module_mem_cocycle_iff ℤ).2 hg))
 
@@ -1589,10 +1587,6 @@ open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
 variable {S D Λ N Γ : Type} [CommRing Λ] [AddCommGroup N] [Module Λ N] [TopologicalSpace D] [Group Γ]
   [MulAction Γ S] [MulAction Γ D] {ρ : Representation Λ Γ N}
 variable {q : ℕ}
-
-theorem qRep_mk (Pm Q : Submodule Λ (AlexanderSpanierCochain₂ S D N q)) (hP : Stab ρ Pm) (hQ : Stab ρ Q) (γ : Γ) (f : Pm) :
-    (qRep ρ Pm Q hP hQ).ρ γ (Submodule.mkQ (Q.comap Pm.subtype) f) =
-      Submodule.mkQ (Q.comap Pm.subtype) ⟨trans ρ q γ f.1, hP γ f.1 f.2⟩ := rfl
 
 def quotientOperator (Pm Q : Submodule Λ (AlexanderSpanierCochain₂ S D N q)) (K : AlexanderSpanierCochain₂ S D N q →ₗ[Λ] AlexanderSpanierCochain₂ S D N q) (hKP : ∀ f ∈ Pm, K f ∈ Pm)
     (hKQ : ∀ f ∈ Q, K f ∈ Q) : (Pm ⧸ Q.comap Pm.subtype) →ₗ[Λ] (Pm ⧸ Q.comap Pm.subtype) :=

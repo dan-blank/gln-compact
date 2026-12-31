@@ -760,8 +760,6 @@ open FramedDeformation.LinearPaths.EvaluationMap FramedDeformation.LinearPaths.P
 variable {l : ℕ} [Fact l.Prime] {E₁ : Cf l} {m N N₁ : ℕ} {x : OE E₁} {pol : Prop} {L L' L'' M : Fld}
   {a : G → OE E₁} {r r' : G → BlockMatrix₃ m (OE E₁)} {rt : G → BlockMatrix₃ m (Lam (OE E₁) x N)}
 
-theorem blk_map {A A' : Type} (f : A → A') (X : BlockMatrix₃ m A) : (X.map f).toBlocks₁₁ = X.toBlocks₁₁.map f := rfl
-
 theorem fin (o : Out pol L L' M N₁ a r r' rt) (hT : Tower) (hI : Interp) (hSL : SpanOfLifts) (hSW : FirstBlockSpansLieAlgebra)
     (hLam : TruncatedAndPowerSeriesRings₂) (hC : Cyclo) (h1 : L' ≤ L'') (h2 : Fd L'') (g1 : IsBlockInducedHom pol L (Gal (kp L)) a r)
     (g2 : IsBlockInducedHom pol L (Gal (kp L)) a r') (hx : ∀ g ∈ Gal (kp L), ∀ i j, x ^ 2 ∣ r g i j - r' g i j)

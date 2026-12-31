@@ -749,11 +749,7 @@ theorem good_mul {q q' : ℚ} (h : Good p q) (h' : Good p q') : Good p (q * q') 
   obtain ⟨t, ht, z, hz⟩ := h
   obtain ⟨t', ht', z', hz'⟩ := h'
   exact ⟨t * t', Nat.Coprime.mul_left ht ht', z * z', by push_cast; rw [← hz, ← hz']; ring⟩
-theorem good_neg {q : ℚ} (h : Good p q) : Good p (-q) := by
-  obtain ⟨t, ht, z, hz⟩ := h
-  exact ⟨t, ht, -z, by push_cast; rw [← hz]; ring⟩
 theorem good_zero : Good p 0 := ⟨1, Nat.coprime_one_left p, 0, by simp⟩
-theorem good_one : Good p 1 := ⟨1, Nat.coprime_one_left p, 1, by simp⟩
 theorem good_sum {ι : Type} (s : Finset ι) (f : ι → ℚ) (h : ∀ i ∈ s, Good p (f i)) : Good p (∑ i ∈ s, f i) := by
   induction s using Finset.induction_on with
   | empty => simpa using good_zero

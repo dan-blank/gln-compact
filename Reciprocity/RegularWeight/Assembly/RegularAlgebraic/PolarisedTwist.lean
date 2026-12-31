@@ -582,66 +582,11 @@ end NonPolarizableAndCovers.PolarisedDeRhamReduction
 end
 end
 section
-open scoped NumberField Classical Matrix
-open NumberField DworkFamily.St
-set_option linter.unusedVariables false
-noncomputable section
-namespace NonPolarizableAndCovers.ConjSelfDualRankOne
-open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
-
-theorem conjSelfDualCase_one (hRS : WorldLaws W0) (hG : Glue) (hOne : One) {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {K : Fld}
-    (hK : IsCMNumberField₂ K) : PolarisedGeometric.ConjSelfDualCase False K p ι 1 := by
-  intro t σ hrk hA hR polarization_condition hσ hss hu hm
-  obtain ⟨B, H, hPc, L, C⟩ := id hRS
-  have hfK : IsFiniteOverRat K := CyclotomicIrreducibleReduction.finiteDimensional_of_niceC hK
-  have hKn : Nice K := by obtain ⟨i, c⟩ := hK; exact ⟨i, Or.inr c⟩
-  obtain ⟨K₁, i1, i2, π', P, wt, r, hKK₁, hbc, hgood, -⟩ :=
-    NonPolarizableAndCovers.regularAlgebraicBaseChange_false_of_laws hRS p K ι t ((1 : ℕ) - 1 : ℤ) 1 σ hK hrk hA hR (fun h => h.elim) hσ hss hu hm
-  have hK₁n : Nice K₁ := ⟨i1, Or.inr i2⟩
-  have hfK₁ : IsFiniteOverRat K₁ := CyclotomicIrreducibleReduction.finiteDimensional_field_of_nice hK₁n
-  have unr : UnitaryLift.Unr K₁ := ((hgood.2.2.2 id).1 1 (by omega)).bs.1.1
-  have hmK : FrobeniusSatakeMatch ι {π'} ((1 : ℕ) - 1 : ℤ) σ := (((C.m K hKn p ι 1 {t} _ σ hσ hu).2 hm).2.2.2.1 K₁ {π'} hK₁n hKK₁).1 hbc
-  have hinf : ∀ j, isobaricInfinityType ({π'} : W0.I K₁) j = isobaricInfinityType ({t} : W0.I K) j := L.baseChangeInput K K₁ hKn hK₁n hKK₁ {t} {π'} hbc
-  have hres := (B.ops p 1 K σ hfK hσ).2.2.2.2.2 K₁ hfK₁ hKK₁
-  have hσ₁ : IsRep K₁ σ := hres.1
-  have hu₁ : IsUnramifiedAlmostEverywhere K₁ σ := hres.2.2.2.1 hu
-  have hss₁ : IsSemisimpleOver K₁ σ := (B.bn p 1 K σ hfK hσ).2.2.1 K₁ hfK₁ hKK₁ hss
-  have hA₁ : Alg ({π'} : W0.I K₁) ((1 : ℕ) - 1 : ℤ) := fun j z hz => hA j z (by rw [← hinf j]; exact hz)
-  have hR₁ : Reg ({π'} : W0.I K₁) := fun j => by rw [hinf j]; exact hR j
-  have hrk₁ : W0.rk π' = 1 := by
-    have := ((C.m K₁ hK₁n p ι 1 {π'} _ σ hσ₁ hu₁).2 hmK).1
-    rwa [QuadraticCuspidalBaseChange.rank_single] at this
-  have hpt : PolTr K₁ ι ((1 : ℕ) - 1 : ℤ) (fun _ => 1) σ :=
-    ExtensionStableClasses.polTrUp (RegularReciprocity.AlmostEverywhereUntwisting.polTr_of B C hKn hσ hm (TwistedCuspForm.sgn_one' hfK) polarization_condition) hKK₁
-  have hpol₁ : IsConjugateSelfDualTwist ({π'} : W0.I K₁) (fun _ => 1) := (((C.m K₁ hK₁n p ι 1 {π'} _ σ hσ₁ hu₁).2 hmK).2.2.2.2.2.2.2.2.2
-    _ (fun _ => 1) (TwistedCuspForm.sgn_one' hfK₁) one_pos (ExtensionStableClasses.tempered_of_algebraic₂ C hK₁n hA₁) hpt).2
-  have hD : ConjSelfDualGeometric.DeRhamInput False K₁ p ι 1 := by
-    intro m Q a r' hm1 hrac hwt huQ hat w v hw
-    obtain rfl : m = 0 := by omega
-    exact ⟨fun h => h.elim, ⟨_, hOne K₁ p ι Q a r' unr ⟨huQ, hrac.2, hwt⟩ hat w v hw⟩⟩
-  obtain ⟨μ, hg, -⟩ := ConjSelfDualGeometric.exists_geo_deRham_of_conjSelfDual False B H hG ι 1 hD π' σ hrk₁ hA₁ hR₁ hpol₁ hσ₁ hss₁ hu₁ hmK
-  exact ⟨μ, H.desc p 1 .dR K K₁ μ σ hfK₁ hKK₁ hσ hg, fun h => h.elim⟩
-
-end NonPolarizableAndCovers.ConjSelfDualRankOne
-end
-end
-section
 open scoped NumberField Classical
 set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
-
-theorem polarisedDeRhamOfBox_holds : NonPolarizableAndCovers.PolarisedDeRhamOfBox := by
-  intro hRS hG hOne hBox
-  refine PolarisedDeRhamReduction.polarisedFormDeRham_of_conjSelfDual False hRS fun p _ ι K E n hK hE hEK hn => ?_
-  rcases Nat.lt_or_ge n 2 with h | h
-  · obtain rfl : n = 1 := by omega
-    exact ConjSelfDualRankOne.conjSelfDualCase_one hRS hG hOne ι hK
-  · obtain ⟨i1, i2⟩ := hK
-    refine PolarisedGeometric.conjSelfDualCase_of False hRS.1 hRS.2.1 hG ι n fun m P a r hm hrac hwt hu hat w v hw => ?_
-    obtain ⟨M, hM, -⟩ := hBox K p ι m P a r (by omega) hrac hwt hat w v hw
-    exact ⟨fun h => h.elim, M, hM⟩
 
 theorem polarisedDeRhamExact_holds : NonPolarizableAndCovers.PolarisedDeRhamExact := by
   intro hRS hG hGP
@@ -660,9 +605,6 @@ namespace DeRhamReciprocity.Top
 open RegularReciprocity (W0)
 theorem fil : FIL := F.fil_of_pZero FramedDeformation.pZero
 theorem potentialAutomorphy_zero_potCrystalline : W0.PotentialAutomorphyPolarised .pcr := pa0 fil FramedDeformation.pZero
-theorem potentialAutomorphy_s_of_lift_potCrystalline (gal : W0.GaloisRepOfForms False) (lift : AutomorphyLiftingStatement₂ potCrystallineLocalTheory False False) : W0.PAs := potentialAutomorphy_symmetricType fil gal lift
-theorem potentialAutomorphy_e_potCrystalline (gal : W0.GaloisRepOfForms False) (lift : AutomorphyLiftingStatement₂ potCrystallineLocalTheory False False) : W0.PAe .pcr := potentialAutomorphy_extension fil gal lift
-theorem reciprocity_first_level : RegularReciprocity.St.L1 := RegularReciprocity.ReciprocityAssembly₂.l1 potentialAutomorphy_zero_potCrystalline
 end DeRhamReciprocity.Top
 end
 section
@@ -670,8 +612,6 @@ namespace NonPolarizableAndCovers.Top
 open RegularReciprocity RegularReciprocity.St
 theorem geoPol : GeoPol := NonPolarizableAndCovers.geoPol DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline
 theorem geoPol2 : GeoPol2 := NonPolarizableAndCovers.geoPol2 DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline
-theorem geoCr (d : J.DsB True) (n : ℕ) (f : FontaineMazurBelowRank .pcr n) : GeometricInRank .pcr True n := NonPolarizableAndCovers.geoCr DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline d n f
-theorem geometric_cm_potCrystalline_of_polarisedTwist (d : J.DsB True) (l3 : GaloisRepExistsAlmostEverywhere) (p1 : W0.PotentialAutomorphyAll .pcr) : W0.GeoC .pcr True := NonPolarizableAndCovers.geometric_of_potentialAutomorphy DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline d l3 p1
 end NonPolarizableAndCovers.Top
 end
 section

@@ -21,18 +21,6 @@ theorem AlwaysFull.of_uniform (h : AlwaysFull X a (f ∘ E)) (hE : Uniform E) (h
   obtain ⟨g, rfl⟩ := hE.exists_smul_eq hE'
   exact h.perm g
 
-theorem ReceivesPaths.window_add_of_obtuse (W : ReceivesPaths X G V) {U T : SampleSpace → κ → 𝓞 F} {Z : SampleSpace → α} {t : ℝ≥0}
-    (h : AlwaysFull X a U) (hZ : IsLocal Z) (factors : T.FactorsThrough Z) (le : a ≤ t • 1) (obtuse : ∀ u, ⟪path X a U u, info X Z⟫ ≤ 0) :
-    AlwaysFull X a (U + T) ∧ W.window a (U + T) ∔ t • info _ Z = W.window a U ∔ t • info _ Z := by
-  have hT := hZ.of_factorsThrough factors
-  have eq (u) := (h.full u).digitPoint_add_coneAdd_of_absorbsTranslation (X.absorbsTranslation_info hZ factors (dilate_le_smul le u)) hT
-    ((EuclideanCone.inner_smul_right ..).trans_le (mul_nonpos_of_nonneg_of_nonpos t.2 (obtuse u)))
-  have full : AlwaysFull X a (U + T) := ⟨h.oneDigit, fun u => (hasFullNorm_and_reduce_eq (h.full u).isCompactlySupported (h.isLocal.add hT)
-    (by rw [← dist_coneAdd_self _ (t • info X Z), eq, dist_coneAdd_self, (h.full u).norm_sq_eq])).1⟩
-  have tame := (isTame_info (X := X) Z).smul t
-  rw [← W.point_info hZ, ← W.point_smul (isTame_info Z), window, window, ← W.point_coneAdd h.isTame tame, ← W.point_coneAdd full.isTame tame]
-  exact ⟨full, congrArg W.point (funext eq)⟩
-
 namespace ReceivesPaths
 
 variable (W : ReceivesPaths X G V)

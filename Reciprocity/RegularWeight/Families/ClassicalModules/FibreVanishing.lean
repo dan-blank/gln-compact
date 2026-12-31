@@ -1,4 +1,3 @@
-import Reciprocity.RegularWeight.Families.ClassicalModules.CoefficientModule
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.MvPolynomial.Funext
@@ -668,9 +667,6 @@ theorem eq_zero_of_uni {a : Fin m → ℕ} {f : Matrix (Fin m) (Fin m) ℂ → �
 
 def restrictUnitriangular (a : Fin m → ℕ) : Wsp a →ₗ[ℂ] (UpperUnitriangularMatrix m ℂ → ℂ) :=
   LinearMap.funLeft ℂ ℂ (fun n : UpperUnitriangularMatrix m ℂ => n.1) ∘ₗ (Wsp a).subtype
-
-theorem restrictUnitriangular_apply (a : Fin m → ℕ) (f : Wsp a) (n : UpperUnitriangularMatrix m ℂ) :
-    restrictUnitriangular a f n = (f : Matrix (Fin m) (Fin m) ℂ → ℂ) n.1 := rfl
 
 theorem restrictUnitriangular_injective (a : Fin m → ℕ) : Function.Injective (restrictUnitriangular a) := by
   refine (injective_iff_map_eq_zero _).2 fun f hf => Subtype.ext (funext fun x => ?_)
@@ -1734,11 +1730,6 @@ theorem classicalTranslate_scalar (z : L.Op) (f : classicalSpace lam s S) :
   simp only [scalarMatrixEigenvalue, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem exists_charM_scalar_eq_pow (a : Fin L.m → ℕ) (t : O) : ∃ N : ℕ, minorMonomialLowerChar a (diagonal fun _ : Fin L.m => t) = t ^ N :=
-  ⟨∑ k : Fin L.m, ((k : ℕ) + 1) * a k, by
-    simp only [minorMonomialLowerChar, diagonal_apply_eq, prod_const, card_univ, Fintype.card_fin, ← pow_mul,
-      ← prod_pow_eq_pow_sum]⟩
-
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
 end
@@ -2303,18 +2294,6 @@ theorem chg_basis {Y P : Type} [Fintype P] [DecidableEq P] {d : ℕ} (θ : P →
   rw [transpose_apply]
   exact sub_eq_zero.1 this
 
-
-theorem card_eq_of_span {Y P : Type} [Fintype P] {d : ℕ} (θ : P → Y → ℂ) (φ : Fin d → Y → ℂ)
-    (hθ : LinearIndependent ℂ θ) (hφ : LinearIndependent ℂ φ)
-    (h1 : ∀ i, φ i ∈ Submodule.span ℂ (Set.range θ)) (h2 : ∀ p, θ p ∈ Submodule.span ℂ (Set.range φ)) :
-    Fintype.card P = d := by
-  have hs : Submodule.span ℂ (Set.range θ) = Submodule.span ℂ (Set.range φ) :=
-    le_antisymm (Submodule.span_le.2 (by rintro _ ⟨p, rfl⟩; exact h2 p))
-      (Submodule.span_le.2 (by rintro _ ⟨i, rfl⟩; exact h1 i))
-  have e1 := finrank_span_eq_card hθ
-  have e2 := finrank_span_eq_card hφ
-  rw [hs, e2, Fintype.card_fin] at e1
-  exact e1.symm
 
 end ChangeOfWeight.LoSl
 end

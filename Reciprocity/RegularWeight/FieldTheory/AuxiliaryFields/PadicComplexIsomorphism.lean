@@ -1276,9 +1276,6 @@ def V (q : ℂ_[p]ˣ) (d : ℕ) (c : ℂ_[p]) : Submodule ℂ_[p] (ℂ_[p]ˣ →
     exact ⟨⟨k • a, laurent_smul₂ k ha⟩, fun u => by
       simp only [Pi.smul_apply, smul_eq_mul]; rw [mul_assoc, hf]; ring⟩
 
-theorem mem_V {q : ℂ_[p]ˣ} {d : ℕ} {c : ℂ_[p]} {f : ℂ_[p]ˣ → ℂ_[p]} : f ∈ V q d c ↔ InV q d c f :=
-  Iff.rfl
-
 def coef (f : ℂ_[p]ˣ → ℂ_[p]) : ℤ → ℂ_[p] := if h : ∃ a, HasL a f then h.choose else 0
 
 theorem coef_eq (hL : LaurentSeriesProperties p) {q : ℂ_[p]ˣ} (hq : ‖(q : ℂ_[p])‖ < 1) {a : ℤ → ℂ_[p]}

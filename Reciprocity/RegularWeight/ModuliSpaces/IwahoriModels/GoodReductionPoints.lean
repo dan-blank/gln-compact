@@ -211,15 +211,6 @@ theorem pt_eq (R : GoodReductionInfiniteLevelPoints c) (X : FlagLevelScheme c (s
 theorem spm_ringHom_id_comp {T : Type} [CommRing T] {Y : SmallScheme₄} (x : Sp T ⟶ Y) : spm (RingHom.id T) ≫ x = x := by
   simp [spm]
 
-theorem isoAt (h : ModuliProblemHypotheses) (R : GoodReductionInfiniteLevelPoints c) (X : FlagLevelScheme c (sJ Jf)) (M : ModelBaseChange₃ c.toCy X.toXL₀.f) (pt : R.P → M.A.Pt)
-    (hM : R.IsPtM M pt) (p : R.P) (K : IsogenyChainsAtPoint X c.sκ (M.uq (pt p).red)) :
-    ∃ θ : Hom (R.u p).X K.u.X, IsIso (Hom.m θ) ∧ IsOrderLinearHom (R.u p).ι K.u.ι θ := by
-  have hu : c.cx.IsObjectAtPoint c.sκ (M.uq (pt p).red ≫ X.π) (R.u p) := by rw [pt_eq R X M pt hM p]; exact R.holds_at_field p
-  obtain ⟨g, hg⟩ := ((h.objAt c.cx).2.2.1 c.κ c.κ c.sκ (RingHom.id c.κ) _ K.u (R.u p) K.hu).1
-    (by rw [RingHom.id_comp, spm_ringHom_id_comp]; exact hu)
-  obtain ⟨θ, hθ, hi, hl, -⟩ := (h.objAt c.cx).2.2.2.2.2.1 c.κ K.u (R.u p) c.sκ g hg
-  exact ⟨θ, hθ ▸ hi, hl⟩
-
 end PointIsomorphismAt
 end UnitaryVanishing
 end

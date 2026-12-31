@@ -1,4 +1,3 @@
-import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.VariableExtensionStatement
 import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.VariableExtension
 import Reciprocity.RegularWeight.Statements.ChangeOfWeight.StandardBaseChoices
 import Reciprocity.RegularWeight.Families.WeightChange.StepData
@@ -123,10 +122,6 @@ def ForAllStandardBases (Φ : ∀ {L : Fld} [NumberField L] [IsCMField L] {n₀ 
     (I : PatchingInputRecord L n₀ mC l ι E) {r : ℕ}, I.Base r → Cx I.D I.Λ → Prop) : Prop :=
   ∀ {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
     (I : PatchingInputRecord L n₀ mC l ι E) (r : ℕ) (b : I.Base r) (e : ℕ) hc, I.Std b e → Small I → Φ I b (I.x b e hc)
-def ForallBaseWithEndpoint (Φ : ∀ {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
-    (I : PatchingInputRecord L n₀ mC l ι E) {r : ℕ}, I.Base r → ∀ x : Cx I.D I.Λ, OPt x.A₀ → Prop) : Prop :=
-  ∀ {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
-    (I : PatchingInputRecord L n₀ mC l ι E) (r : ℕ) (b : I.Base r) (e : ℕ) hc, I.Std b e → Small I → Φ I b (I.x b e hc) I.a₁
 def SmallEx : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (δ₁ δ₀ : ℝ), 0 < m → 0 < δ₁ → 0 < δ₀ → ∃ ε₁ > (0 : ℝ),
   ∀ ε, 0 < ε → ε ≤ ε₁ → SmallN l m δ₁ δ₀ ε
 def FinOf : Prop := ForAllStandardBases fun I _ b x => letI := I.rk; StandardModulesFinite b
@@ -154,7 +149,6 @@ def LimOf : Prop := ∀ (l q : ℕ) [Fact l.Prime], ∃ n₁ : ℕ → ℕ,
     Classicality.T.Slow b.Λ n₁ → RingAndLocalBaseConditions b (I.x b e hc) → StandardModulesFinite b → A2B b (I.x b e hc) ∧ PlainLimitOnBase b
 def NeedGGlue : Prop := SmallEx → FinOf → NearOf → BallOf → TestElementsNearPointHolds → GaloisInputAtGenericPointHolds → RootOf → TestElementsNearBaseOfGeneric → GaloisInputNearBaseOfGeneric → DeRhamOnBaseHolds → LimOf →
   ChangeOfWeight.T.NeedGOf
-def NeedEGlue : Prop := SmallEx → FinOf → NearOf → TestElementsNearPointHolds → GaloisInputAtGenericPointHolds → ChangeOfWeight.T.NeedEOf
 end T
 end ChangeOfWeight.WeightDescent₂
 end

@@ -257,9 +257,6 @@ theorem range_eq (hS1 : S ⊆ Φ.fieldRange) (hS2 : ∀ y, Φ y ∈ Intermediate
   rintro _ ⟨y, rfl⟩
   exact hS2 y
 
-theorem fd_range [FiniteDimensional ℚ_[l] K] : FiniteDimensional ℚ_[l] Φ.fieldRange :=
-  (AlgEquiv.ofInjectiveField Φ).toLinearEquiv.finiteDimensional
-
 theorem fix_eq (hS1 : S ⊆ Φ.fieldRange) (hS2 : ∀ y, Φ y ∈ IntermediateField.adjoin ℚ_[l] S)
     (H : Subgroup (PadicHodge.Γ l)) (hH : ∀ γ, γ ∈ H ↔ ∀ s ∈ S, γ s = s) : H = Φ.fieldRange.fixingSubgroup := by
   apply le_antisymm
@@ -279,13 +276,6 @@ theorem fixed_mem (hS1 : S ⊆ Φ.fieldRange) (hS2 : ∀ y, Φ y ∈ Intermediat
   rw [← InfiniteGalois.fixedField_fixingSubgroup Φ.fieldRange, ← fix_eq Φ S hS1 hS2 H hH,
     IntermediateField.mem_fixedField_iff]
   exact ha
-
-theorem open_H [FiniteDimensional ℚ_[l] K] (hS1 : S ⊆ Φ.fieldRange)
-    (hS2 : ∀ y, Φ y ∈ IntermediateField.adjoin ℚ_[l] S)
-    (H : Subgroup (PadicHodge.Γ l)) (hH : ∀ γ, γ ∈ H ↔ ∀ s ∈ S, γ s = s) : IsOpen (H : Set (PadicHodge.Γ l)) := by
-  have := fd_range Φ
-  rw [fix_eq Φ S hS1 hS2 H hH]
-  exact IntermediateField.fixingSubgroup_isOpen _
 
 theorem ext_gal (ψ : K →ₐ[ℚ_[l]] Ql l) : ∃ δ : PadicHodge.Γ l, ∀ y, δ (Φ y) = ψ y := by
   let φ : Φ.fieldRange →ₐ[ℚ_[l]] Ql l := ψ.comp (AlgEquiv.ofInjectiveField Φ).symm.toAlgHom

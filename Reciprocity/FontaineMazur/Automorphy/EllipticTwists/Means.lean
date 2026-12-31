@@ -17,8 +17,6 @@ def MeanLE (f : ℕ → ℝ) (b : ℝ) : Prop := ∃ g, ∃ m ≤ b, PrimeMean g
 
 namespace MeanLE
 
-theorem of_primeMean (h : PrimeMean f m) : MeanLE f m := ⟨f, m, le_rfl, h, fun _ => le_rfl⟩
-
 theorem mono (h : MeanLE f b) (le : ∀ᶠ p in cofinite, p.Prime → f' p ≤ f p) (hb : b ≤ b') : MeanLE f' b' := by
   obtain ⟨g, m, hm, mean, bound⟩ := h
   exact ⟨fun p => max (g p) (f' p), m, hm.trans hb, mean.congr (le.mono fun p k hp => (max_eq_left ((k hp).trans (bound p))).symm),
@@ -35,10 +33,6 @@ theorem sum {ι : Type} (s : Finset ι) {f : ι → ℕ → ℝ} {b : ι → ℝ
     MeanLE (fun p => ∑ i ∈ s, f i p) (∑ i ∈ s, b i) := by
   choose g m le mean bound using h
   exact ⟨_, _, Finset.sum_le_sum fun i _ => le i, .sum s fun i _ => mean i, fun p => Finset.sum_le_sum fun i _ => bound i p⟩
-
-theorem le (h : MeanLE f b) (hm : PrimeMean f m) : m ≤ b := by
-  obtain ⟨g, _, le, mean, bound⟩ := h
-  exact (hm.le mean (.of_forall fun p _ => bound p)).trans le
 
 end MeanLE
 
@@ -63,10 +57,6 @@ theorem primeMean_of_near (h : ∀ δ > 0, ∃ g, PrimeMean g m ∧ MeanLE (fun 
 variable (F : Type) [Field F] [NumberField F]
 
 def degreeOneAbove (p : ℕ) : Finset (Place F) := {v ∈ primesAbove F {p} | residueDegree v = 1}
-
-theorem card_degreeOneAbove_le {p : ℕ} (hp : p.Prime) : (degreeOneAbove F p).card ≤ Module.finrank ℚ F :=
-  (Finset.card_filter_le ..).trans <| (Finset.card_eq_sum_ones _).trans_le <|
-    (Finset.sum_le_sum fun v _ => residueDegree_pos v).trans (sum_residueDegree_le F hp)
 
 theorem exists_constant_form : ∃ f : RamanujanSelberg.Form F, ∀ v, RamanujanSelberg.Sat v f.φ {1} := by
   refine ⟨⟨1, one_pos, 1, continuous_const, fun _ _ => rfl, fun _ => ⟨1, by simp⟩, ⟨1, by simp⟩, fun i _ _ => by omega, one_ne_zero⟩,

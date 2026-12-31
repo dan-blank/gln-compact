@@ -76,10 +76,6 @@ theorem isGlue_glue (hY : ∀ i ∈ s, (Y i).BoundedBy (d i)) : IsGlue s d Y (gl
 theorem boundedBy_glue (hY : ∀ i ∈ s, (Y i).BoundedBy (d i)) : (glue s Y).BoundedBy (∑ i ∈ s, d i) :=
   (isGlue_glue apart hY).1
 
-theorem glue_eq_fold (hY : ∀ i ∈ s, (Y i).BoundedBy (d i)) :
-    glue s Y = s.fold (· ⊔ ·) (-(∑ j ∈ s, d j) +ᵥ E.o) fun i => (d i - ∑ j ∈ s, d j) +ᵥ Y i :=
-  (isGlue_glue apart hY).unique (isGlue_fold hY) apart
-
 variable (hY : ∀ i ∈ s, (Y i).SupportedOn (d i))
 include hY
 
@@ -94,21 +90,8 @@ theorem agreeOn_glue (hi : i ∈ s) : AgreeOn (d i) (glue s Y) (Y i) :=
   let ⟨_, pos, h⟩ := exists_isGlue apart hY
   (h.agreeOn (apart.smul fun _ _ => pos.le) hi).of_le_smul (apart.nonneg i hi) (inv_smul_smul₀ pos.ne' _).ge
 
-theorem agreeOn_glue_o (nonneg : 0 ≤ η) (disj : ∀ i ∈ s, η ⊓ d i = 0) : AgreeOn η (glue s Y) E.o :=
-  (supportedOn_glue apart hY).agreeOn_o (Depth.inf_sum_eq_zero nonneg disj)
-
 theorem eq_glue (hX : X.SupportedOn (∑ i ∈ s, d i)) (h : ∀ i ∈ s, AgreeOn (d i) X (Y i)) : X = glue s Y :=
   (AgreeOn.depth_sum fun i hi => (h i hi).trans (agreeOn_glue apart hY hi).symm).eq hX (supportedOn_glue apart hY)
-
-theorem le_glue {a : ℝ} (hX : X ≤ a • ∑ i ∈ s, d i +ᵥ E.o) (h : ∀ i ∈ s, LEOn (d i) X (Y i)) : X ≤ glue s Y :=
-  let ⟨b, bdd⟩ := (supportedOn_glue apart hY).2
-  (LEOn.depth_sum fun i hi => (h i hi).trans (agreeOn_glue apart hY hi).ge).le_of_le_vadd (a := a + b)
-    (by rw [add_smul]; exact le_vadd_trans hX bdd.within.ge)
-
-theorem glue_le {a : ℝ} (hX : E.o ≤ a • ∑ i ∈ s, d i +ᵥ X) (h : ∀ i ∈ s, LEOn (d i) (Y i) X) : glue s Y ≤ X :=
-  let ⟨b, bdd⟩ := (supportedOn_glue apart hY).2
-  (LEOn.depth_sum fun i hi => (agreeOn_glue apart hY hi).le.trans (h i hi)).le_of_le_vadd (a := b + a)
-    (by rw [add_smul]; exact le_vadd_trans bdd.le hX)
 
 theorem map_glue (e : Embedding E F) : e.lat (glue s Y) = glue s fun i => e.lat (Y i) :=
   eq_glue apart (fun i hi => (hY i hi).map e) ((supportedOn_glue apart hY).map e)
@@ -223,9 +206,6 @@ theorem sum_smul_vadd_glue (a : ι → ℝ) : (∑ i ∈ s, a i • d i) +ᵥ gl
 theorem glue_le_o (le : ∀ i ∈ s, Y i ≤ E.o) : glue s Y ≤ E.o := by
   simpa using glue_mono apart hY (fun i hi => supportedOn_o (apart.nonneg i hi)) le
 
-theorem o_le_glue (le : ∀ i ∈ s, E.o ≤ Y i) : E.o ≤ glue s Y := by
-  simpa using glue_mono apart (fun i hi => supportedOn_o (apart.nonneg i hi)) hY le
-
 theorem glue_eq_fold_inf (le : ∀ i ∈ s, Y i ≤ E.o) : glue s Y = s.fold (β := E.Lat) (· ⊓ ·) E.o Y := by
   classical
   induction s using Finset.induction with
@@ -236,44 +216,10 @@ theorem glue_eq_fold_inf (le : ∀ i ∈ s, Y i ≤ E.o) : glue s Y = s.fold (β
     rw [Finset.fold_insert not, ← this,
       ih (apart.subset (by simp)) (fun j hj => hY j (by simp [hj])) fun j hj => le j (by simp [hj])]
 
-theorem glue_eq_fold_sup (le : ∀ i ∈ s, E.o ≤ Y i) : glue s Y = s.fold (β := E.Lat) (· ⊔ ·) E.o Y := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert i s not ih =>
-    have := (glue_union (t := {i}) (u := s) apart hY (by simpa) (by simp)).1
-    rw [glue_singleton, sup_eq_left.2 (o_le_glue apart hY le)] at this
-    rw [Finset.fold_insert not, ← this,
-      ih (apart.subset (by simp)) (fun j hj => hY j (by simp [hj])) fun j hj => le j (by simp [hj])]
-
 theorem le_glue_iff (le : ∀ i ∈ s, Y i ≤ E.o) : X ≤ glue s Y ↔ X ≤ E.o ∧ ∀ i ∈ s, X ≤ Y i := by
   rw [glue_eq_fold_inf apart hY le]; exact Finset.fold_op_rel_iff_and le_inf_iff
 
-theorem glue_le_iff (le : ∀ i ∈ s, E.o ≤ Y i) : glue s Y ≤ X ↔ E.o ≤ X ∧ ∀ i ∈ s, Y i ≤ X := by
-  rw [glue_eq_fold_sup apart hY le]; exact Finset.fold_op_rel_iff_and (r := (· ≥ ·)) sup_le_iff
-
-theorem glue_induction_inf {p : E.Lat → Prop} (le : ∀ i ∈ s, Y i ≤ E.o) (o : p E.o) (term : ∀ i ∈ s, p (Y i))
-    (inf : ∀ A B, p A → p B → p (A ⊓ B)) : p (glue s Y) := by
-  rw [glue_eq_fold_inf apart hY le]
-  clear apart hY le
-  induction s using Finset.cons_induction with
-  | empty => exact o
-  | cons i s not ih =>
-    rw [Finset.fold_cons]; exact inf _ _ (term i (by simp)) (ih fun j hj => term j (by simp [hj]))
-
-theorem glue_map {t : Finset κ} (f : κ ↪ ι) (eq : t.map f = s) : glue s Y = glue t fun k => Y (f k) := by
-  subst eq
-  have mem {k} (hk : k ∈ t) := t.mem_map_of_mem f hk
-  exact eq_glue (d := fun k => d (f k))
-    ⟨fun k hk => apart.1 _ (mem hk), fun k hk l hl ne => apart.2 _ (mem hk) _ (mem hl) (f.injective.ne ne)⟩
-    (fun k hk => hY _ (mem hk)) (by simpa using supportedOn_glue apart hY) fun k hk => agreeOn_glue apart hY (mem hk)
-
 end
-
-theorem BoundedBy.eq_glue_clamp (h : X.BoundedBy (∑ i ∈ s, d i)) (apart : Depth.Apart s d) :
-    X = glue s fun i => X.clamp (d i) :=
-  eq_glue apart (fun i hi => (boundedBy_clamp (apart.nonneg i hi) X).supportedOn) h.supportedOn fun _ hi =>
-    BoundedBy.agreeOn_clamp (by simpa using h) (apart.inf_sum_sub hi)
 
 theorem glue_smul_vadd_o (apart : Depth.Apart s d) (a : ι → ℝ) :
     (glue s fun i => a i • d i +ᵥ E.o) = (∑ i ∈ s, a i • d i) +ᵥ E.o := by

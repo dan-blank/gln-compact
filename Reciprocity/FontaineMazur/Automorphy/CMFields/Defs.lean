@@ -25,15 +25,4 @@ variable (E : Type) [Field E] [NumberField E] [Algebra F E]
 
 def baseChangeTo (Z : System F) : System E := fun u => (Z (u.under (𝓞 F))).map (· ^ u.asIdeal.inertiaDeg (𝓞 F))
 
-theorem baseChangeTo_ofFn {n : ℕ} (a : Place F → Fin n → ℂ) :
-    baseChangeTo E (ofFn a) = ofFn fun (u : Place E) i => a (u.under (𝓞 F)) i ^ u.asIdeal.inertiaDeg (𝓞 F) :=
-  funext fun _ => Multiset.map_map ..
-
-variable (F) in
-structure Splits (N : ℕ) : Prop where
-  galois : IsGalois F E
-  tower : SolubleTowers.IsTower F E
-  degree : ∀ u : Place E, u.residueChar ∣ N → u.asIdeal.inertiaDeg (𝓞 F) = 1
-  unramified : ∀ q : ℕ, q.Prime → q ∣ N → (q : ℤ) ∣ discr E → (q : ℤ) ∣ discr F
-
 end FontaineMazurTheory.Automorphy.Completion

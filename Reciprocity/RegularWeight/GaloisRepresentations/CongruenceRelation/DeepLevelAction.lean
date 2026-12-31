@@ -144,7 +144,6 @@ def heckeSupportIndexTranslate (a : UnitarySimilitudeGroupType B C) (ha : a ∈ 
   left_inv x := by rcases x with ⟨e, δ, hδ⟩; simp
   right_inv x := by rcases x with ⟨e, δ, hδ⟩; simp
 
-theorem sig_fst (a : UnitarySimilitudeGroupType B C) (ha : a ∈ K) (x : HeckeSupportIndex E φ hφ) : (heckeSupportIndexTranslate a ha x).1 = x.1 := rfl
 theorem sig_out (a : UnitarySimilitudeGroupType B C) (ha : a ∈ K) (x : HeckeSupportIndex E φ hφ) : (heckeSupportIndexTranslate a ha x).2.1 = a⁻¹ • x.2.1 := rfl
 end
 

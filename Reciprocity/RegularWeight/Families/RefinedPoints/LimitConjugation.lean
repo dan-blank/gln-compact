@@ -99,13 +99,6 @@ theorem coe_sub_one_apply {ι : Type} [DecidableEq ι] {E : PadicCoeffField p} (
   rw [Matrix.sub_apply, Matrix.sub_apply, Matrix.map_apply, Matrix.one_apply, Matrix.one_apply]
   split_ifs <;> simp
 
-theorem rep_congr_on_subgroup {A : Type} [CommRing A] {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)}
-    {V V' : Γ p → Matrix ι ι A} (h : PeriodModule.Rp H V) (he : ∀ g ∈ H, V' g = V g) : PeriodModule.Rp H V' where
-  op := h.op
-  one := by rw [he 1 H.one_mem]; exact h.one
-  mul := fun a ha b hb => by rw [he _ (H.mul_mem ha hb), he a ha, he b hb]; exact h.mul a ha b hb
-  cts := fun k => (h.cts k).imp fun U hU => ⟨hU.1, fun g hg gH i j => by rw [he g gH]; exact hU.2 g hg gH i j⟩
-
 theorem rp_of_conj {ι : Type} [Fintype ι] [DecidableEq ι] {E₁ E₂ : PadicCoeffField p} {H : Subgroup (Γ p)}
     {V₁ : Γ p → Matrix ι ι (OE E₁)} {V₂ : Γ p → Matrix ι ι (OE E₂)} (X : GL ι (Qp p))
     (hc : ∀ g ∈ H, (V₂ g).map (OE E₂).val = X.val * (V₁ g).map (OE E₁).val * (X⁻¹).val) (h : PeriodModule.Rp H V₁) :
@@ -166,81 +159,6 @@ noncomputable section
 namespace ChangeOfWeight
 namespace UnitLiftTwistLimit
 variable {p : ℕ} [Fact p.Prime]
-
-def charExtendCoeff {E₁ E₂ : PadicCoeffField p} (hle : E₁ ≤ E₂) (η : Γ p → (OE E₁)ˣ) (g : Γ p) : (OE E₂)ˣ :=
-  Units.map (inc hle).toMonoidHom (η g)
-
-theorem charExtendCoeff_coe {E₁ E₂ : PadicCoeffField p} (hle : E₁ ≤ E₂) (η : Γ p → (OE E₁)ˣ) (g : Γ p) :
-    (((charExtendCoeff hle η g : (OE E₂)ˣ) : OE E₂) : Qp p) = (((η g : (OE E₁)ˣ) : OE E₁) : Qp p) := rfl
-
-theorem chL_charExtendCoeff {E₁ E₂ : PadicCoeffField p} (hle : E₁ ≤ E₂) (η : Γ p → (OE E₁)ˣ) : PeriodModule.chL (charExtendCoeff hle η) = PeriodModule.chL η := rfl
-
-theorem crysC_charExtendCoeff {E₁ E₂ : PadicCoeffField p} (hle : E₁ ≤ E₂) {H : Subgroup (Γ p)} {f : ℕ} {η : Γ p → (OE E₁)ˣ} {A : Qp p}
-    {e : Γ p → ℤ} (h : Classicality.IsCrystallineCharacter H f η A e) : Classicality.IsCrystallineCharacter H f (charExtendCoeff hle η) A e := by
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  refine ⟨ConjugateRefinedLimit.rp_of_conj 1 (fun g _ => ?_) h1, h2, h3, h4⟩
-  rw [Units.val_one, inv_one, Units.val_one, Matrix.one_mul, Matrix.mul_one]
-  ext a b
-  simp only [Matrix.map_apply, Matrix.diagonal_apply]
-  split_ifs <;> rfl
-
-def dG {E : PadicCoeffField p} {m : ℕ} (χ : Fin m → Γ p → (OE E)ˣ) (g : Γ p) : GL (Fin m) (OE E) where
-  val := Matrix.diagonal fun l => ((χ l g : (OE E)ˣ) : OE E)
-  inv := Matrix.diagonal fun l => (((χ l g)⁻¹ : (OE E)ˣ) : OE E)
-  val_inv := by rw [Matrix.diagonal_mul_diagonal]; simp
-  inv_val := by rw [Matrix.diagonal_mul_diagonal]; simp
-
-theorem dG_map_eq_diagonal {E : PadicCoeffField p} {m : ℕ} (χ : Fin m → Γ p → (OE E)ˣ) (g : Γ p) :
-    (dG χ g).val.map (OE E).val = Matrix.diagonal fun l => (((χ l g : (OE E)ˣ) : OE E) : Qp p) := by
-  ext a b
-  simp only [dG, Matrix.map_apply, Matrix.diagonal_apply]
-  split_ifs <;> rfl
-
-theorem prod_ind {m : ℕ} {α : Fin m → Qp p} (h0 : ∀ l, α l ≠ 0) (s t : Finset (Fin m)) :
-    ∏ l, α l ^ ((if l ∈ s then (1 : ℤ) else 0) - (if l ∈ t then 1 else 0)) = (∏ l ∈ s, α l) / ∏ l ∈ t, α l := by
-  have key : ∀ u : Finset (Fin m), ∏ l, α l ^ (if l ∈ u then (1 : ℤ) else 0) = ∏ l ∈ u, α l := by
-    intro u
-    rw [Finset.prod_congr rfl (g := fun l => if l ∈ u then α l else 1) (fun l _ => by split_ifs <;> simp),
-      Finset.prod_ite_mem, Finset.univ_inter]
-  rw [← key s, ← key t, ← Finset.prod_div_distrib]
-  exact Finset.prod_congr rfl fun l _ => zpow_sub₀ (h0 l) _ _
-
-theorem prod_inj {m : ℕ} {α : Fin m → Qp p} {q : Qp p} (h0 : ∀ l, α l ≠ 0)
-    (hI : ∀ (c : Fin m → ℤ) (e : ℤ), ∏ l, α l ^ c l = q ^ e → c = 0) (s t : Finset (Fin m))
-    (h : ∏ l ∈ s, α l = ∏ l ∈ t, α l) : s = t := by
-  have ht : ∏ l ∈ t, α l ≠ 0 := Finset.prod_ne_zero_iff.2 fun l _ => h0 l
-  have hc := hI _ 0 (by rw [prod_ind h0 s t, h, div_self ht, zpow_zero])
-  ext l
-  have := congrFun hc l
-  simp only [Pi.zero_apply] at this
-  by_cases hs : l ∈ s <;> by_cases ht' : l ∈ t <;> simp_all
-
-theorem ne_q_mul {m : ℕ} {α : Fin m → Qp p} {q : Qp p} (hq : q ≠ 1) (h0 : ∀ l, α l ≠ 0)
-    (hI : ∀ (c : Fin m → ℤ) (e : ℤ), ∏ l, α l ^ c l = q ^ e → c = 0) (a b : Fin m) : α a ≠ q * α b := by
-  intro h
-  by_cases hab : a = b
-  · subst hab
-    exact hq (mul_right_cancel₀ (h0 a) (by rw [one_mul]; exact h.symm))
-  · have hc := hI _ 1 (by rw [prod_ind h0 {a} {b}, Finset.prod_singleton, Finset.prod_singleton, h,
-      mul_div_assoc, div_self (h0 b), mul_one, zpow_one])
-    have := congrFun hc a
-    simp [hab] at this
-
-theorem q_ne_one {f : ℕ} (hf : 0 < f) : (p : Qp p) ^ f ≠ 1 := by
-  intro h
-  have h1 := congrArg norm h
-  rw [norm_pow, norm_one] at h1
-  exact absurd h1 (pow_lt_one₀ (norm_nonneg _) ConjugateRefinedLimit.norm_prime_lt_one₃ hf.ne').ne
-
-theorem card_lt {m i : ℕ} (hi : i ≤ m) : (Finset.univ.filter fun l : Fin m => l.val < i).card = i := by
-  have : (Finset.univ.filter fun l : Fin m => l.val < i) = (Finset.univ : Finset (Fin i)).map (Fin.castLEEmb hi) := by
-    ext l; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map, Fin.castLEEmb_apply]
-    exact ⟨fun h => ⟨⟨l.val, h⟩, rfl⟩, fun ⟨k, hk⟩ => hk ▸ k.2⟩
-  rw [this, Finset.card_map, Finset.card_univ, Fintype.card_fin]
-
-theorem prod_twist {m : ℕ} (c : Qp p) (α : Fin m → Qp p) {i : ℕ} (hi : i ≤ m) :
-    (∏ l : Fin m, if l.val < i then c * α l else 1) = c ^ i * ∏ l : Fin m, if l.val < i then α l else 1 := by
-  rw [← Finset.prod_filter, ← Finset.prod_filter, Finset.prod_mul_distrib, Finset.prod_const, card_lt hi]
 
 theorem limPts_A {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π : Γ p → Qp p} {m M N : ℕ}
     {ρ : Γ p → Matrix (Fin N) (Fin N) (Qp p)} {w s : Γ p → Fin N → ℤ} {A B : ℕ → Qp p}

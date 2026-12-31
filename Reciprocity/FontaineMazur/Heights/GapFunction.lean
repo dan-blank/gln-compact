@@ -7,7 +7,6 @@ namespace FontaineMazurTheory.Heights
 
 variable {r μ : ℝ}
 
-theorem continuous_tent : Continuous tent := Weil.continuous_truncatedTriangleWave
 theorem continuous_gap : Continuous fun p : ℝ × ℝ => gap p.1 p.2 := by
   have e (p : ℝ × ℝ) : gap p.1 p.2 = max p.2 0 * Weil.truncatedTriangleWave (p.1 / p.2) := by
     unfold gap

@@ -730,9 +730,6 @@ def postcomposeInvariantFn (φ : A → B) (f : 𝒢 → Fin d → A) (hf : ∀ k
     show (fun i => φ (f (g * k) i)) = _
     rw [hf k k.2]; exact (one_smul S _).symm⟩
 
-theorem postcomposeInvariantFn_val (φ : A → B) (f : 𝒢 → Fin d → A) (hf : ∀ k ∈ K', ∀ x, f (x * k) = f x) (g : 𝒢) (i : Fin d) :
-    (postcomposeInvariantFn a' φ f hf).val g i = φ (f g i) := rfl
-
 variable {L : Level A 𝒢} {T : Type} [CommRing T] [Algebra A T] {a : L.Act T}
   {G' : Type} [Group G'] {ρ : Representation T G' (Fn a (Fin d → A))} {J : Subgroup G'} {H : Subgroup 𝒢}
 

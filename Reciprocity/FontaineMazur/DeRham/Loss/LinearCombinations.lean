@@ -33,8 +33,6 @@ theorem OnSample.lift (h : OnSample α) (f : Z → V) : OnSample (lift f α) := 
 
 theorem OnSample.onSample_nnreal_smul (h : OnSample α) (t : ℝ≥0) : OnSample (t • α) := DependsOnVar.nnreal_smul h t
 
-theorem OnSample.add (h : OnSample α) (h' : OnSample α') : OnSample (α ∔ α') := DependsOnVar.coneAdd h h'
-
 theorem filt_zero_sum (α : Point G Z) : (Point.sum (0 : Point G Ω) α).filt = α.read (std (Ω × Z) 0).snd := by
   rw [← read_std, sum_read, zero_read, zero_coneAdd]
 

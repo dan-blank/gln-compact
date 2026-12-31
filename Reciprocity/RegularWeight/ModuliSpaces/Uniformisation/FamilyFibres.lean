@@ -527,19 +527,6 @@ section
 set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-noncomputable section
-namespace IwahoriModel.SG
-theorem mod_v4All_hol (hHol : IwahoriModel.PhiHol) : V4All :=
-  mod_v4All IwahoriModel.valueIndependentOfDatum_holds IwahoriModel.phi_nonvanishing_holds hHol IwahoriModel.UnitaryUniformisation.DiagonalUnitaryReduction.finRed
-theorem v4All : V4All :=
-  mod_v4All_hol (IwahoriModel.periodFramesHolomorphic_of_uniformisation IwahoriModel.uniformisationRelationIff_holds IwahoriModel.uniformisationSurjective_holds IwahoriModel.valueIndependentOfDatum_holds _root_.UnitaryShimuraModels.Done.per UnitarySimilitudeShimura.un0)
-end IwahoriModel.SG
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -813,11 +800,6 @@ namespace IwahoriModel
 open IwahoriModel.LocDone IwahoriModel.SG.Done IwahoriModel.IsogenyCorrespondence IwahoriModel.IsogenyCorrespondence.Done
 theorem ordAll_holds : OrdAll := ordAll' cmPoint_holds orbitStatement_holds₂ locEnd UniformisedCompactification.cmpAll traitQ
 theorem hkIsogU : SG.HomBaseChangeLift.HeckeMapAffineIsogeny := SG.heckeMapAffineIsogeny_of_dedekind (SG.main_heckeMapsOverDedekind (SG.main_heckeExtensionOverDedekind SG.homSpread_holds))
-theorem pack : Pack :=
-  packOf uniformisationTheorem_holds locEnd (isCorrU_of objAt') SG.v4All shEx corLoc cjPts' cjEt' objAt' MiddleDegreeVanishing.HeckeCorrespondence.cloPts ordAll_holds traitQ UniformisedCompactification.cmpAll
-    fun p _ => by
-      have := MiddleDegreeVanishing.IdealConjugateAction.coefZMod p
-      exact ⟨EtaleDuality.mainS _ _, injOfOf p (EtaleDuality.mainV4 _ _)⟩
 theorem packT_of (hY : UnitaryCusps.MainCov) : TowerGeometricDataExists :=
   packTOf unitaryLevelProduct_holds (uniformisation_groups_of_inputs grpEx uniformisationQuotientInputs_holds smoothUniformisation_of_majorant settEx UniformisedCompactification.cmpAll) cofEx fullK (twUp shEx UniformisedCompactification.cmpAll ambEx objAt' MiddleDegreeVanishing.HeckeCorrespondence.cloPts) (twC shEx SG.shimuraField_holds) repsCard
     (isCorrG (holomorphicIsogenySpreading_of_uniformised complexPointsUniformised_holds) uniformisationRelationIff_holds uniformisationSurjective_holds complexPointsUniformised_holds objAt') locEnd (SG.v4AllY hY) shEx

@@ -123,9 +123,6 @@ variable {J : ∀ u : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E u))} {G : Type
 def restrictedLevelHom : A →* G := φ.comp (MonoidHom.codRestrict (j.comp A.subtype) _ fun g => hA g.1 g.2)
 def restrictedLevelKernel : Subgroup (GL (Fin (2 * Rank.r)) (Fv E w)) := (restrictedLevelHom φ hA).ker.map A.subtype
 
-theorem restrictedLevelKernel_le : restrictedLevelKernel φ hA ≤ A := by
-  rintro _ ⟨a, -, rfl⟩; exact a.2
-
 theorem map_eq_one_of_mem_restrictedLevelKernel {g} (hg : g ∈ restrictedLevelKernel φ hA) : ∃ h : j g ∈ unitaryProductLevel₂ J, φ ⟨j g, h⟩ = 1 := by
   obtain ⟨a, ha, rfl⟩ := hg
   exact ⟨hA a.1 a.2, ha⟩

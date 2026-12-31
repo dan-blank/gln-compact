@@ -494,10 +494,6 @@ theorem aug_tmul (ε : A →ₐ[O] O) (x : R) (a : A) : TensorExtensionRing.aug 
 theorem tensorMapLeft_tmul₂ (ρ : R →ₐ[O] R') (x : R) (a : A) : TensorExtensionRing.tensorRightMap A ρ (x ⊗ₜ[O] a : R ⊗[O] A) = (ρ x ⊗ₜ[O] a : R' ⊗[O] A) :=
   Algebra.TensorProduct.map_tmul _ _ x a
 
-theorem aug_tensorMapLeft_inl (ε : A →ₐ[O] O) (ρ : R →ₐ[O] R') (x : R) : TensorExtensionRing.aug R' ε (TensorExtensionRing.tensorRightMap A ρ (TensorExtensionRing.inl O A R x)) = ρ x := by
-  have : TensorExtensionRing.inl O A R x = (x ⊗ₜ[O] (1 : A) : R ⊗[O] A) := rfl
-  rw [this, tensorMapLeft_tmul₂, aug_tmul, map_one, map_one, mul_one]
-
 theorem aug_tensorMapLeft (ε : A →ₐ[O] O) (ρ : R →ₐ[O] R') (r : TensorExtensionRing O A R) : TensorExtensionRing.aug R' ε (TensorExtensionRing.tensorRightMap A ρ r) = ρ (TensorExtensionRing.aug R ε r) := by
   refine TensorProduct.induction_on (motive := fun r : R ⊗[O] A => TensorExtensionRing.aug R' ε (TensorExtensionRing.tensorRightMap A ρ r) = ρ (TensorExtensionRing.aug R ε r)) r ?_ ?_ ?_
   · show TensorExtensionRing.aug R' ε (TensorExtensionRing.tensorRightMap A ρ (0 : TensorExtensionRing O A R)) = ρ (TensorExtensionRing.aug R ε (0 : TensorExtensionRing O A R))

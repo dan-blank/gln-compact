@@ -60,10 +60,6 @@ theorem mem_ideal_of {K : Subgroup 𝒢} {x : MonoidAlgebra A 𝒢} (h : transl 
   rw [transl_universalInvariantFunction, ← MonoidAlgebra.one_def, one_mul] at this
   exact (Submodule.Quotient.mk_eq_zero _).1 this
 
-theorem mem_ideal_iff {K : Subgroup 𝒢} {x : MonoidAlgebra A 𝒢} : x ∈ (Level.triv A K).ideal ↔
-    ∀ (N : Type) [AddCommGroup N] [Module A N] (f : 𝒢 → N), f ∈ (Level.triv A K).sub N → transl N x f = 0 :=
-  ⟨fun hx N _ _ f hf => (Level.triv A K).mem_sub.1 hf x hx, fun h => mem_ideal_of (h _ _ (universalInvariantFunction_mem K))⟩
-
 theorem hecke_of {K : Subgroup 𝒢} {t : MonoidAlgebra A 𝒢}
     (h : transl (LevelIdealQuotient₂ A K) t (universalInvariantFunction A K) ∈ (Level.triv A K).sub (LevelIdealQuotient₂ A K)) : t ∈ (Level.triv A K).hecke := by
   intro x hx
@@ -78,11 +74,6 @@ theorem hecke_of {K : Subgroup 𝒢} {t : MonoidAlgebra A 𝒢}
     show (MonoidAlgebra.single k.1 (1 : A) - MonoidAlgebra.single 1 ((Level.triv A K).χ k).val) * t ∈ _
     rw [triv_chi, ← MonoidAlgebra.one_def, sub_mul, one_mul]
     rwa [← MonoidAlgebra.one_def, one_mul] at h1
-
-theorem mem_hecke_iff {K : Subgroup 𝒢} {t : MonoidAlgebra A 𝒢} : t ∈ (Level.triv A K).hecke ↔
-    ∀ (N : Type) [AddCommGroup N] [Module A N] (f : 𝒢 → N), f ∈ (Level.triv A K).sub N →
-      transl N t f ∈ (Level.triv A K).sub N :=
-  ⟨fun ht N _ _ f hf => (Level.triv A K).transl_mem ht hf, fun h => hecke_of (h _ _ (universalInvariantFunction_mem K))⟩
 
 theorem sysOf_mem {K : Subgroup 𝒢} {I : Type} (X : I → Multiset 𝒢)
     (hm : ∀ i, opS A (X i) ∈ (Level.triv A K).hecke)
@@ -291,18 +282,6 @@ theorem sph_ne (A : Type) [CommRing A] {w w' : Pl L} (h : w ≠ w') (k k' : ℕ)
 theorem sph_comm_loc (A : Type) [CommRing A] {w u : Pl L} (h : u ≠ w) (k : ℕ) (t : MonoidAlgebra A (GL (Fin m) (Fv L u))) :
     opS A (sphX m w k) * MonoidAlgebra.mapDomain (localToAdelicGL u) t = MonoidAlgebra.mapDomain (localToAdelicGL u) t * opS A (sphX m w k) := by
   rw [opS_sphX_eq_dbl, dbl_map A _ _ _ (finite_orbit_integralGL_tk w k), mapDomain_mul_mapDomain_comm _ _ (fun a b => loc_comm h a b)]
-
-theorem sph_comm_fun (A : Type) [CommRing A] {J : ∀ w : Pl L, Subgroup (GL (Fin m) (Fv L w))} (w w' : Pl L)
-    (hJ : J w = SymplecticTransfer.IntegralGLSubgroup w (Fin m)) (k k' : ℕ) (N : Type) [AddCommGroup N] [Module A N] (f : GLa L m → N)
-    (hf : f ∈ (Level.triv A (prodGL J)).sub N) :
-    transl N (opS A (sphX m w k)) (transl N (opS A (sphX m w' k')) f) =
-      transl N (opS A (sphX m w' k')) (transl N (opS A (sphX m w k)) f) := by
-  rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul]
-  by_cases e : w = w'
-  · subst e
-    have := (Level.triv A (prodGL J)).mem_sub.1 hf _ (sph_place A w hJ k k').2
-    rwa [map_sub, LinearMap.sub_apply, sub_eq_zero] at this
-  · rw [sph_ne A e]
 
 theorem exists_isSys_prodGL (A : Type) [CommRing A] (J : ∀ w : Pl L, Subgroup (GL (Fin m) (Fv L w))) (S : Finset (Pl L))
     (hJ : ∀ w ∉ S, J w = SymplecticTransfer.IntegralGLSubgroup w (Fin m)) :
@@ -785,8 +764,6 @@ variable {L : Fld} [NumberField L] [IsCMField L] {m q n l : ℕ} [Fact l.Prime]
 
 def levelTopAbove (l : ℕ) (J : LvJ L m) : ∀ u : TameTaylorWilesSystems.Pl L, Subgroup (GL (Fin m) (Fv L u)) :=
   fun u => if u ∈ UnitaryTraceFormula.ovP L l then ⊤ else J u
-
-theorem levP_eq_prodGL_levelTopAbove (J : LvJ L m) : levelAwayFromPrime l J = prodGL (levelTopAbove l J) := rfl
 
 variable {J : LvJ L m} {S : Finset (TameTaylorWilesSystems.Pl L)} (hG : IsHyperspecialOutsideLevel l J S) {w : Fin q → TameTaylorWilesSystems.Pl L}
   (hw : Function.Injective w) (hwS : ∀ i, w i ∉ S)

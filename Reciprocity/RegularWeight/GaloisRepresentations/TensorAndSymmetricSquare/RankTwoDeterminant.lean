@@ -152,12 +152,6 @@ open RegularReciprocity RegularReciprocity.St DworkFamily.St RegularReciprocity.
 
 variable {W : World} {p n : ℕ} [Fact p.Prime] {k : Fld}
 
-theorem semisimple_of_irreducible_rep {ρ : Rep p n} (h : Irr k ρ) : IsSemisimpleOver k ρ := by
-  intro V hV
-  rcases h V hV with rfl | rfl
-  · exact ⟨⊤, fun g _ v _ => trivial, isCompl_bot_top⟩
-  · exact ⟨⊥, fun g _ v hv => by rw [(Submodule.mem_bot _).1 hv]; simp, isCompl_top_bot⟩
-
 theorem algebraic_of_weights_singleton {ι : Ql p ≃+* ℂ} {π : W.C k} {w : ℤ} {ν : HTw p} (h : WtI ι ({π} : W.I k) w ν) :
     Alg ({π} : W.I k) w := by
   intro J z hz
@@ -167,79 +161,6 @@ theorem algebraic_of_weights_singleton {ι : Ql p ≃+* ℂ} {π : W.C k} {w : �
   rw [this] at hz
   obtain ⟨m, -, rfl⟩ := Multiset.mem_map.1 hz
   exact ⟨m, rfl⟩
-
-theorem infinityType_sum {I : Type} [Fintype I] (A : I → W.I k) (J : Qb →+* ℂ) : isobaricInfinityType (∑ i, A i) J = ∑ i, isobaricInfinityType (A i) J := by
-  induction (Finset.univ : Finset I) using Finset.induction_on with
-  | empty => simp [isobaricInfinityType]
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ← ih]; simp [isobaricInfinityType, Multiset.add_bind]
-
-theorem map_sum' {I : Type} [Fintype I] (ν : I → Multiset ℤ) (f : ℤ → ℂ) :
-    (∑ i, ν i).map f = ∑ i, (ν i).map f := by
-  induction (Finset.univ : Finset I) using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, Multiset.map_add, ih]
-
-theorem endWeightsOfSymmetricCase_proof : EndWeightsOfSymmetricCase := by
-  intro W ⟨B, H, HPc, L, Kc⟩ hSym hFM p _ n F ι π w μ ρ _ hF hrk hAlg hReg hPolA hSS hMt hGeo hSep
-  obtain ⟨hnf, hcm⟩ := hF
-  have hN : Nice F := ⟨hnf, Or.inr hcm⟩
-  have hfd := AlmostEverywhereUntwisting.nice_fin hN
-  have hρ := hGeo.rep
-  obtain ⟨η, hη, hpf⟩ := hPolA trivial
-  have polarization_condition := AlmostEverywhereUntwisting.polTr_of B Kc hN hρ hMt hη hpf
-  have hμ : ∀ c, IsComplexConjugationElement c → ∀ j, μ (j.comp (c : Qb →+* Qb)) = (μ j).map (w - ·) :=
-    fun c hc j => PolarisedWeightSummands.wPol B H hN hGeo hSS hη polarization_condition hc j
-  have hsep : ∀ j, IsSeparatedMultiset (μ j) := by
-    intro j
-    obtain ⟨c, hc⟩ := B.cm.1
-    rcases hSep c hc j with h | h
-    · exact h
-    · rw [hμ c hc j] at h
-      have := PolarisedWeightSummands.separatedMultiset_map_sub h w
-      rwa [PolarisedWeightSummands.map_sub_invol] at this
-  have hnd : ∀ j, (μ j).Nodup := fun j => (hsep j).1
-  obtain ⟨K0, hK0f, hFK, hK0s, I, _, d, σ, hsum, hσ⟩ := CliffordDecomposition.cliffDec B hN hρ hSS
-  obtain ⟨hNK, hKF, -, -, -⟩ := CyclotomicIrreducibleReduction.intermediate_cyclotomic_field_props B p hN hK0f hFK hK0s
-  have hNCK : IsCMNumberField₂ K0 := ((B.cm.2.2.2.2 K0 hK0f).2.2.1).2
-    ⟨hNK, fun c hc hcK => (((B.cm.2.2.2.2 F hfd).2.2.1).1 ⟨hnf, hcm⟩).2 c hc (hKF hcK)⟩
-  have hGeoK := H.res p n .pcr F K0 μ ρ hK0f hFK hGeo
-  obtain ⟨ν, hν⟩ := HPc p n K0 I d μ ρ σ hK0f hsum hGeoK
-  have hsumGeo := H.sum p n .pcr K0 I d ν ρ σ hK0f hsum hν
-  have hνμ : ∀ j, ∑ i, ν i j = μ j := fun j => congrFun (H.uniq p n .pcr .pcr K0 _ _ ρ hK0f hsumGeo hGeoK).1 j
-  have hρK := hGeoK.rep
-  obtain ⟨A', hBC⟩ := L.bc F K0 hN hNK hFK {π}
-  have hmtK : FrobeniusSatakeMatch ι A' w ρ := (((Kc.m F hN p ι n {π} w ρ hρ hGeo.unr).2 hMt).2.2.2.1 K0 A' hNK hFK).1 hBC
-  have hinf : ∀ J, isobaricInfinityType A' J = isobaricInfinityType ({π} : W.I F) J := L.baseChangeInput F K0 hN hNK hFK {π} A' hBC
-  have halgA : Alg A' w := fun J z hz => hAlg J z (by rw [← hinf J]; exact hz)
-  have htA := AlmostEverywhereUntwisting.tempered_of_algebraic Kc hNK halgA
-  have hpure : ∀ i c, IsComplexConjugationElement c → ∀ j, ν i (j.comp (c : Qb →+* Qb)) = (ν i j).map (w - ·) :=
-    fun i c hc j => SummandWeightPurity.pureAll B H L Kc hNK hρK hμ hsep hsum hν hνμ hmtK htA i hc j
-  have hηK := ExtensionStableClasses.sgnUp B hη hFK hK0f
-  have hpolK := ExtensionStableClasses.polTrUp polarization_condition hFK
-  have hirr : ∀ i, Irr K0 (σ i) := fun i => CyclotomicIrreducibleReduction.irr_of_irrInf (hσ i).2.2
-  have hpolS : ∀ i, PolTr K0 ι w η (σ i) := fun i =>
-    PolarisedSummands.polSum B H hNK hηK hρK hpolK hnd hsum (fun i => ⟨(hσ i).1, (hσ i).2.1, hirr i⟩) hν hνμ hpure i
-  have hsym : ∀ i, SymMon K0 (σ i) := fun i =>
-    hSym p (d i) K0 ι w η (σ i) hNCK (hσ i).2.1 (semisimple_of_irreducible_rep (hirr i)) hηK (hpolS i)
-  have haut : ∀ i, W.Aut K0 ι (ν i) (σ i) := fun i => by
-    refine hFM p (d i) K0 ι (ν i) (σ i) hNCK (hσ i).1 (regGeom_iff.2 ⟨hν i, fun j => ?_⟩)
-      ⟨(hσ i).2.2, SummandWeightPurity.pure_of B (hpure i), hsym i⟩
-    have : ν i j ≤ μ j := by rw [← hνμ]; exact PolarisedWeightSummands.part_le (fun i => ν i j) i
-    exact Multiset.nodup_of_le this (hnd j)
-  choose πi wi hmti hwti using haut
-  have hwi : ∀ i, wi i = w := fun i =>
-    DeterminantFrobeniusWeight.wtSummand B Kc hNK hρK hsum hmtK htA i (hσ i).1 (hmti i) (algebraic_of_weights_singleton (hwti i))
-  have hS : FrobeniusSatakeMatch ι (∑ i, ({πi i} : W.I K0)) w ρ := by
-    refine (Kc.s K0 hNK p ι n w ρ I d σ (fun i => {πi i}) hρK hGeoK.unr fun i =>
-      ⟨(hσ i).2.1, (hν i).unr, hwi i ▸ hmti i⟩).2 fun g hg => ?_
-    exact (((B.bn p n K0 ρ hK0f hρK).2.2.2.2 I d σ hsum).2.2.1 g hg).1
-  have hA'eq : A' = ∑ i, ({πi i} : W.I K0) :=
-    ((((Kc.m K0 hNK p ι n A' w ρ hρK hGeoK.unr).2 hmtK).2.2.1 _ w hS).1 rfl)
-  intro j
-  rw [← hinf (ι.toRingHom.comp j), hA'eq, infinityType_sum]
-  rw [Finset.sum_congr rfl fun i _ => (show isobaricInfinityType ({πi i} : W.I K0) (ι.toRingHom.comp j) =
-    (ν i j).map fun m : ℤ => (w : ℂ) / 2 - m by rw [hwti i j, hwi i])]
-  rw [← map_sum', hνμ]
 
 end EndomorphismWeights
 end NonPolarizableAndCovers

@@ -378,7 +378,6 @@ theorem finTop_holds : FinTop := finTop Top.dual piH mapLaw
 theorem finPres_holds : FinPres := finPres Top.dual piH mapLaw
 theorem baseCh_holds : BaseCh := baseCh Top.dual piH mapLaw
 theorem locP_holds : CohomologyInvertingP := locP Top.dual piH mapLaw
-theorem vanP : TorsionFreeCoefficientVanishing := vanP_of finTop_holds finPres_holds coefficientLongExactSequence_holds
 theorem vanQ : CohomologySeparatedness := vanQ_of finTop_holds finPres_holds
 end IntegralDuality
 end

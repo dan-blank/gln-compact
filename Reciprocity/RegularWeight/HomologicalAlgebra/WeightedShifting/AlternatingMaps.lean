@@ -199,12 +199,6 @@ theorem dA_map_sub (act : G → A →+ A) (n : ℕ) (f f' : (Fin n → G) → A)
   simp only [dA, Pi.sub_apply, map_sub, smul_sub, Finset.sum_sub_distrib]
   abel
 
-theorem dA_map_add (act : G → A →+ A) (n : ℕ) (f f' : (Fin n → G) → A) :
-    dA act n (f + f') = dA act n f + dA act n f' := by
-  funext g
-  simp only [dA, Pi.add_apply, map_add, smul_add, Finset.sum_add_distrib]
-  abel
-
 theorem cob_sub (act : G → A →+ A) (n : ℕ) (f f' : (Fin n → G) → A) (h : IsAdditiveCoboundary act n f) (h' : IsAdditiveCoboundary act n f') :
     IsAdditiveCoboundary act n (f - f') := by
   cases n with
@@ -217,19 +211,6 @@ theorem cob_sub (act : G → A →+ A) (n : ℕ) (f f' : (Fin n → G) → A) (h
     obtain ⟨v, rfl⟩ := h
     obtain ⟨v', rfl⟩ := h'
     exact ⟨v - v', dA_map_sub act n v v'⟩
-
-theorem cob_add (act : G → A →+ A) (n : ℕ) (f f' : (Fin n → G) → A) (h : IsAdditiveCoboundary act n f) (h' : IsAdditiveCoboundary act n f') :
-    IsAdditiveCoboundary act n (f + f') := by
-  cases n with
-  | zero =>
-    have e : f = 0 := h
-    have e' : f' = 0 := h'
-    show f + f' = 0
-    rw [e, e', add_zero]
-  | succ n =>
-    obtain ⟨v, rfl⟩ := h
-    obtain ⟨v', rfl⟩ := h'
-    exact ⟨v + v', dA_map_add act n v v'⟩
 
 theorem cob_glue {I : Type} {Bi : I → Type} [∀ i, AddCommGroup (Bi i)] (act : G → A →+ A)
     (acti : ∀ i, G → Bi i →+ Bi i) (L : ∀ i, A →+ Bi i) (hL : ∀ i g x, L i (act g x) = acti i g (L i x))

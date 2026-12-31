@@ -153,10 +153,6 @@ theorem generalLinearCohomologyInputs_of (hc : GeneralLinearCusps) (hw : WignerL
   ⟨deRhamInputs_holds, deRhamIsomorphism_holds, mayerVietorisGermVanishing_holds, flowHomotopyLimit_holds, interiorCohomologyFinite_holds, harmonicCuspFormsInject_holds, harmonicProjection_holds, cohIso_holds, zSplit_holds, nilExt_holds,
     twChar_holds, resAct_holds, sphEx_holds, highestWeightDecomposition_holds, generalLinearDatumExists_holds, graysonHeightProperties_holds, hc, cohN_holds, hw, psiN_holds, purN_proof, temperedPrincipalSeriesCochains_holds,
     wtN_holds, archN_holds, vecN_holds, coreN_holds, TwistedTraceFormula.C.deg1, TwistedTraceFormula.C.deg2, eigToDat_holds, dataComp_holds⟩
-theorem ends_of (hc : GeneralLinearCusps) (hw : WignerLemmaHarmonicForms) (ht : TopOf) (hi : CohomologyStatementOfInputs) : A2i ∧ A2o ∧ FrN :=
-  ⟨hi (generalLinearCohomologyInputs_of hc hw), endOf_holds cohIso_holds highestWeightDecomposition_holds sphEx_holds
-    (parStep_holds cohIso_holds prodKill_holds moduleLyingOver_holds resAct_holds sphEx_holds satakeIntegralityIsobaric_holds levi_holds polRes_holds)
-    (ht (generalLinearCohomologyInputs_of hc hw))⟩
 end AutomorphicCohomology
 end
 section
@@ -170,13 +166,10 @@ end
 section
 namespace AutomorphicCohomology
 theorem a2o_holds : A2o := (a2o_frN TwistEigenspaceDegree.top_of).1
-theorem frN_holds : FrN := (a2o_frN TwistEigenspaceDegree.top_of).2
 end AutomorphicCohomology
 end
 section
 namespace AutomorphicCohomology
 theorem a2i_holds : A2i := InteriorCohomologyAssembly.parabolicStepImplication_holds generalLinearCohomologyInputs_holds
-theorem main : A2i ∧ A2o ∧ FrN ∧ FSEx ∧ ∀ [IwahoriModel.Rank], Chr ∧ UnitaryCohomologyFiniteSpanning :=
-  ⟨a2i_holds, a2o_holds, frN_holds, fSEx_holds, ⟨chr_holds, chrS_holds⟩⟩
 end AutomorphicCohomology
 end

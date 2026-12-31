@@ -385,75 +385,6 @@ def pP {T Λ : Type} [CommRing T] [CommRing Λ] (R : ℕ) (e : ℕ → T) (c : �
   ∏ I ∈ (Finset.univ : Finset (Finset (Fin R))).filter (fun I : Finset (Fin R) => I.card ≤ b),
     (Polynomial.X - Polynomial.C (e k * c (∏ j ∈ I, t j)))
 
-theorem alphaTopAux (h1 : SemilinearLongExactAnnihilation) (h2 : WtKill) : AlphaTop := by
-  intro T Λ Γ Q _ _ _ _ π R s n p C y A φ t c W V κ u uW F e d hπ hφ hy ht hM hcV hu huW hκs hκu hF0 hFs hmono
-    hst hue hN hd x hx
-  have hSt : ∀ i, ∀ γ, ∀ v ∈ F i, V.ρ γ v ∈ F i := fun i γ v hv => hst i γ v hv
-  have huF : ∀ i, ∀ v ∈ F i, u v ∈ F i := uMem u F e hmono (fun v hv => by
-    rw [hF0] at hv ⊢
-    rw [(Submodule.mem_bot T).1 hv, map_zero]
-    exact Submodule.zero_mem _) hue
-  have sF := fun k => restrict_semiequivariant φ u hu (F k) (hSt k) (huF k)
-  have claim : ∀ i, ∀ z : groupCohomology (stableSubmoduleRep₃ V (F i) (hSt i)) (n + 1),
-      Polynomial.aeval (EigenvectorPolynomialAction.op _ φ _ (sF i) (n + 1))
-        (∏ k ∈ Finset.Icc 1 i, pP R e c t k (n + 1)) z = 0 := by
-    intro i
-    induction i with
-    | zero =>
-      intro z
-      rw [cohBot V (hSt 0) hF0 (n + 1) z, map_zero]
-    | succ i ih =>
-      intro z
-      have hle : F i ≤ F (i + 1) := hmono (Nat.le_succ i)
-      have sE := smul_id_semiequivariant π φ hφ (pc π hπ V (hSt i) (hSt (i + 1)) (hN i)) (e (i + 1))
-      have hX := subquotient_shortExact π hπ V (hSt i) (hSt (i + 1)) (hN i) hle
-      have hg : ∀ v, (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)).hom ((u.restrict (huF (i + 1))) v) =
-          (e (i + 1) • LinearMap.id : (pc π hπ V (hSt i) (hSt (i + 1)) (hN i)).V →ₗ[T] _)
-            ((proj π hπ V (hSt i) (hSt (i + 1)) (hN i)).hom v) := fun v => by
-        show (low V (F i) (F (i + 1))).mkQ (u.restrict (huF (i + 1)) v) =
-          e (i + 1) • (low V (F i) (F (i + 1))).mkQ v
-        rw [← map_smul, Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
-        exact hue i v.1 v.2
-      have hnatg : ∀ q, map (MonoidHom.id Γ) (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)) (n + 1)
-          (EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1) q) = EigenvectorPolynomialAction.op _ φ _ sE (n + 1)
-          (map (MonoidHom.id Γ) (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)) (n + 1) q) := fun q => EigenvectorPolynomialAction.induced_operators_naturality (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)) φ
-        (u.restrict (huF (i + 1))) (e (i + 1) • LinearMap.id) hg (n + 1) _ _
-        (EigenvectorPolynomialAction.opInd _ φ _ (sF (i + 1)) (n + 1)) (EigenvectorPolynomialAction.opInd _ φ _ sE (n + 1)) q
-      have hw0 : map (MonoidHom.id Γ) (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)) (n + 1)
-          (Polynomial.aeval (EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1)) (pP R e c t (i + 1) (n + 1)) z) = 0 :=
-        (natPoly (map (MonoidHom.id Γ) (proj π hπ V (hSt i) (hSt (i + 1)) (hN i)) (n + 1)).hom
-          (EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1)) (EigenvectorPolynomialAction.op _ φ _ sE (n + 1)) hnatg _ z).trans
-          (pieceKill h2 π R (n + 1) (n + 1) le_rfl y A φ t c _ (e (i + 1)) hπ hφ hy ht hM
-            (via_subquotient c V (F i) (F (i + 1)) hcV) _)
-      obtain ⟨a, ha⟩ := exact2 hX (n + 1) _ hw0
-      have hnati : ∀ q, map (MonoidHom.id Γ) (incl V (hSt i) (hSt (i + 1)) hle) (n + 1)
-          (EigenvectorPolynomialAction.op _ φ _ (sF i) (n + 1) q) = EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1)
-          (map (MonoidHom.id Γ) (incl V (hSt i) (hSt (i + 1)) hle) (n + 1) q) := fun q => EigenvectorPolynomialAction.induced_operators_naturality (incl V (hSt i) (hSt (i + 1)) hle) φ (u.restrict (huF i))
-        (u.restrict (huF (i + 1))) (fun v => rfl) (n + 1) _ _
-        (EigenvectorPolynomialAction.opInd _ φ _ (sF i) (n + 1)) (EigenvectorPolynomialAction.opInd _ φ _ (sF (i + 1)) (n + 1)) q
-      have h3 := natPoly (map (MonoidHom.id Γ) (incl V (hSt i) (hSt (i + 1)) hle) (n + 1)).hom
-        (EigenvectorPolynomialAction.op _ φ _ (sF i) (n + 1)) (EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1)) hnati
-        (∏ k ∈ Finset.Icc 1 i, pP R e c t k (n + 1)) a
-      rw [ih a, map_zero] at h3
-      rw [Finset.prod_Icc_succ_top (Nat.le_add_left 1 i), map_mul, Module.End.mul_apply]
-      exact (congrArg (fun q => Polynomial.aeval (EigenvectorPolynomialAction.op _ φ _ (sF (i + 1)) (n + 1))
-        (∏ k ∈ Finset.Icc 1 i, pP R e c t k (n + 1)) q) ha.symm).trans h3.symm
-  have hxe : EigenvectorPolynomialAction.op W φ uW huW n x = e 0 • x := hx _ (EigenvectorPolynomialAction.opInd W φ uW huW n)
-  obtain ⟨y', hy'⟩ := (h1 T Γ (scT κ (hSt s) hFs) (kernel_shortExact_of_surjective κ (hSt s) hFs hκs) φ (u.restrict (huF s)) u uW
-    (fun j => EigenvectorPolynomialAction.op _ φ _ (sF s) j) (fun j => EigenvectorPolynomialAction.op W φ uW huW j)
-    (∏ k ∈ Finset.Icc 1 s, pP R e c t k (n + 1)) n (sF s) hu huW (fun v => rfl) hκu
-    (fun j => EigenvectorPolynomialAction.opInd _ φ _ (sF s) j) (fun j => EigenvectorPolynomialAction.opInd W φ uW huW j)).2 (claim s) x
-  have e3 : Polynomial.aeval (EigenvectorPolynomialAction.op W φ uW huW n) (∏ k ∈ Finset.Icc 1 s, pP R e c t k (n + 1)) x =
-      (∏ i ∈ Finset.Icc 1 s, ∏ I ∈ (Finset.univ : Finset (Finset (Fin R))).filter
-        (fun I : Finset (Fin R) => I.card ≤ n + 1), (e 0 - e i * c (∏ j ∈ I, t j))) • x := by
-    rw [EigenvectorPolynomialAction.aevalEig _ _ _ hxe]
-    congr 1
-    exact eval_prod_prod_X_sub_C _ _ _ _
-  have key : ∀ w : groupCohomology V n, map (MonoidHom.id Γ) κ n w =
-      Polynomial.aeval (EigenvectorPolynomialAction.op W φ uW huW n) (∏ k ∈ Finset.Icc 1 s, pP R e c t k (n + 1)) x →
-      ∃ z : groupCohomology V n, map (MonoidHom.id Γ) κ n z = ((p : T) ^ C) • x :=
-    fun w hw => ⟨d • w, by rw [map_smul, hw, e3, smul_smul, hd]⟩
-  exact key y' hy'
 end DoubleProductPolynomial
 end WeightedShifting
 end
@@ -461,7 +392,6 @@ end
 section
 namespace WeightedShifting
 theorem alphaInj_of (h1 : SemilinearLongExactAnnihilation) (h2 : WtKill) : AlphaInj := CupClassInjectivity.alphaInjAux h1 h2
-theorem alphaTop_of (h1 : SemilinearLongExactAnnihilation) (h2 : WtKill) : AlphaTop := DoubleProductPolynomial.alphaTopAux h1 h2
 end WeightedShifting
 end
 section

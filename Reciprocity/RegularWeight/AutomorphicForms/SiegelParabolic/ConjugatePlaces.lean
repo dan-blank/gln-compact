@@ -196,8 +196,6 @@ theorem isInvariant_kill (Bd Bt : Set (Fin (q + q))) {y : LevelLaurentRing T (q 
   intro w; rw [← kil_smul_comm, hy w]
 theorem inv_sub {y y' : LevelLaurentRing T (q + q) m M} (hy : IsInv y) (hy' : IsInv y') : IsInv (y - y') := by
   intro w; rw [smul_sub, hy w, hy' w]
-theorem inv_mul {y y' : LevelLaurentRing T (q + q) m M} (hy : IsInv y) (hy' : IsInv y') : IsInv (y * y') := by
-  intro w; rw [smul_mul', hy w, hy' w]
 end SingleMonomialInvariance
 end Classicality
 end
@@ -304,8 +302,6 @@ theorem theta_single₂ (p : NormFunctor.DiamondLaurentRing.DiamondLaurentExpone
     theta T q m M K (singleTerm₂ T q m M p c) = monomial (nk K p) (singleTerm₂ T q m M (killExponents {K} {K} p) c) := by
   show Finsupp.liftAddHom _ (Finsupp.single p c) = _
   rw [Finsupp.liftAddHom_apply_single]; rfl
-theorem single_eq_of (a : NormFunctor.DiamondLaurentRing.DiamondLaurentExponent (PlaceRankIndex (q + q) m) M) :
-    singleTerm₂ T q m M a 1 = AddMonoidAlgebra.of T (NormFunctor.DiamondLaurentRing.DiamondLaurentExponent (PlaceRankIndex (q + q) m) M) (Multiplicative.ofAdd a) := rfl
 theorem coe_laurentTUnit_eq_single (z : PlaceRankIndex (q + q) m) :
     ((levelLaurentUnit T (q + q) m M z : (LevelLaurentRing T (q + q) m M)ˣ) : LevelLaurentRing T (q + q) m M) = singleTerm₂ T q m M (0, fun z' => if z' = z then 1 else 0) 1 := by
   unfold levelLaurentUnit NormFunctor.DiamondLaurentRing.tUnit singleTerm₂

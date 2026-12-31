@@ -297,7 +297,6 @@ namespace WeightedShifting
 theorem interiorAllDegreesAnyWeight_of (hTT : TensorLatticeShiftingUntwisted) (hLE : NormDetTwistedWeightLattice) (hG : ∀ n, IwahoriLevelDatumStatements.GeometricDatumIntermediateLevel n) (hF : IntegralDuality.FinTop) (hN1 : IntegralDuality.InteriorMapNaturality)
     (hWM : WeightLatticeStatements.WeightLatticeExists) : ∀ n, 0 < n → InteriorAllDegreesAnyWeight n :=
   AllDegreesAnyWeight.interiorAllDegreesAnyWeight_of hTT hLE hG hF hWM (CongruenceSubgroupTranslation.transW_of hN1)
-theorem transW_holds (hN1 : IntegralDuality.InteriorMapNaturality) : WeightLatticeStatements.TransW := CongruenceSubgroupTranslation.transW_of hN1
 end WeightedShifting
 end
 section

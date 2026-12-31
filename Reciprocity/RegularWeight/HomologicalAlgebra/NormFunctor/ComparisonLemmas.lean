@@ -234,8 +234,6 @@ def intertwinedSubring₃ : Subring (LevelLaurentRing T q m M) where
 
 variable {β Ψ}
 
-theorem mem_intertwinedSubring {r : LevelLaurentRing T q m M} : r ∈ intertwinedSubring₃ β Ψ ↔ ∀ x, Ψ (β r • x) = r • Ψ x := Iff.rfl
-
 theorem inv_mem (u : (LevelLaurentRing T q m M)ˣ) (hu : (u : LevelLaurentRing T q m M) ∈ intertwinedSubring₃ β Ψ) : ((u⁻¹ : (LevelLaurentRing T q m M)ˣ) : LevelLaurentRing T q m M) ∈ intertwinedSubring₃ β Ψ := by
   intro x
   have h1 := hu (β ((u⁻¹ : (LevelLaurentRing T q m M)ˣ) : LevelLaurentRing T q m M) • x)

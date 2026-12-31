@@ -609,9 +609,6 @@ theorem adicNhd_add {κ m : ℕ} {y y' : BdRPlusWithCoefficients p A} (h : IsSma
 theorem adicNhd_neg {κ m : ℕ} {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m y) : IsSmallInDeRham p A κ m (-y) := by
   obtain ⟨r, d, rfl⟩ := h
   exact ⟨-r, -d, by rw [map_neg]; ring⟩
-theorem adicNhd_sub {κ m : ℕ} {y y' : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m y) (h' : IsSmallInDeRham p A κ m y') :
-    IsSmallInDeRham p A κ m (y - y') := by
-  rw [sub_eq_add_neg]; exact adicNhd_add h (adicNhd_neg h')
 theorem adicNhd_of_le {κ m κ' m' : ℕ} (hκ : κ ≤ κ') (hm : m ≤ m') {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ' m' y) :
     IsSmallInDeRham p A κ m y := by
   obtain ⟨r, d, rfl⟩ := h
@@ -619,7 +616,6 @@ theorem adicNhd_of_le {κ m κ' m' : ℕ} (hκ : κ ≤ κ') (hm : m ≤ m') {y 
   rw [map_mul, rD_p_pow, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hm, ← mul_assoc, ← pow_add,
     Nat.add_sub_cancel' hκ]
 theorem adicNhd_prime_pow_mul_integral (κ m : ℕ) (r : AinfWithCoefficients p A) : IsSmallInDeRham p A κ m ((p : BdRPlusWithCoefficients p A) ^ m * coeffAinfToBdRPlus p A r) := ⟨r, 0, by simp⟩
-theorem adicNhd_xi_pow_mul (κ m : ℕ) (d : BdRPlusWithCoefficients p A) : IsSmallInDeRham p A κ m (xiD p A ^ κ * d) := ⟨0, d, by simp⟩
 theorem adicNhd_mul_integral {κ m : ℕ} {y : BdRPlusWithCoefficients p A} (h : IsSmallInDeRham p A κ m y) (r : AinfWithCoefficients p A) :
     IsSmallInDeRham p A κ m (y * coeffAinfToBdRPlus p A r) := by
   obtain ⟨r', d, rfl⟩ := h
@@ -1016,8 +1012,6 @@ def cL : Lam hA →ₗ[ℂ_[p]] CoordinateIndexSet hA → ℂ_[p] where
   toFun x := crL x
   map_add' x y := funext fun i => quotientCoord_add x y i
   map_smul' z x := funext fun i => quotientCoord_smul z x i
-theorem cL_apply (x : Lam hA) (i : CoordinateIndexSet hA) : cL hA x i = crL x i := rfl
-
 def nm (x : Lam hA) : ℝ := ⨆ i, ‖crL x i‖
 theorem norm_quotientCoord_le_supNorm (x : Lam hA) (i : CoordinateIndexSet hA) : ‖crL x i‖ ≤ nm x := le_ciSup (bddAbove_range_norm_quotientCoord x) i
 theorem supNorm_le_of_norm_quotientCoord_le {x : Lam hA} {r : ℝ} (hr : 0 ≤ r) (h : ∀ i, ‖crL x i‖ ≤ r) : nm x ≤ r :=

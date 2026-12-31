@@ -56,15 +56,6 @@ theorem depth_inf (h : Within δ Y Z) (h' : Within η Y Z) : Within (δ ⊓ η) 
   constructor <;> rw [inf_vadd]
   exacts [le_inf h.1 h'.1, le_inf h.2 h'.2]
 
-theorem sup (h : Within δ Y Z) (h' : Within δ Y' Z') : Within δ (Y ⊔ Y') (Z ⊔ Z') :=
-  ⟨sup_le_vadd_sup h.1 h'.1, sup_le_vadd_sup h.2 h'.2⟩
-
-theorem inf (h : Within δ Y Z) (h' : Within δ Y' Z') : Within δ (Y ⊓ Y') (Z ⊓ Z') :=
-  ⟨inf_le_vadd_inf h.1 h'.1, inf_le_vadd_inf h.2 h'.2⟩
-
-theorem cut (h : Within δ Y Z) (h' : Within δ Y' Z') (S : E.Sub) : Within δ (S.cut Y Y') (S.cut Z Z') :=
-  ⟨cut_le_vadd_cut S h.1 h'.1, cut_le_vadd_cut S h.2 h'.2⟩
-
 theorem vadd (h : Within δ Y Z) (le : |α - β| ≤ η) : Within (η + δ) (α +ᵥ Y) (β +ᵥ Z) :=
   ⟨vadd_le_vadd_vadd (sub_le_iff_le_add.1 ((le_abs_self _).trans le)) h.1,
     vadd_le_vadd_vadd (sub_le_iff_le_add.1 ((le_abs_self _).trans (abs_sub_comm α β ▸ le))) h.2⟩
@@ -75,34 +66,11 @@ theorem map (h : Within δ Y Z) (e : Embedding E F) : Within δ (e.lat Y) (e.lat
 theorem tensor (h : Within δ Y Z) (h' : Within η V W) (t : Tensor E F P) :
     Within (δ + η) (t.lat Y V) (t.lat Z W) := ⟨tensor_le_vadd_tensor t h.1 h'.1, tensor_le_vadd_tensor t h.2 h'.2⟩
 
-theorem dist_le (h : Within δ Y Z) (nonneg : 0 ≤ δ) : dist Y Z ≤ size δ * E.dim := by
-  have := val_mono (sup_le (inf_le_vadd_inf (le_vadd nonneg Y) h.1) (inf_le_vadd_inf h.2 (le_vadd nonneg Z)))
-  rw [inf_idem, inf_idem, val_vadd] at this
-  rw [MetricLattice.dist_eq]; linarith
-
 theorem boundedBy (h : Within δ Y E.o) (nonneg : 0 ≤ δ) : Y.BoundedBy δ := ⟨nonneg, neg_vadd_le_iff.2 h.2, h.1⟩
 
 end Within
 
 theorem BoundedBy.within (h : Y.BoundedBy δ) : Within δ Y E.o := ⟨h.le, neg_vadd_le_iff.1 h.ge⟩
-
-theorem mem_uIcc_of_within (disj : δ ⊓ η = 0) (h : Within δ A B) (h' : Within η A C) : B ⊓ C ≤ A ∧ A ≤ B ⊔ C :=
-  ⟨le_of_disjoint disj (inf_le_left.trans h.2) (inf_le_right.trans h'.2),
-    le_of_disjoint disj (h.1.trans (vadd_le_vadd le_rfl le_sup_left)) (h'.1.trans (vadd_le_vadd le_rfl le_sup_right))⟩
-
-theorem rectangle (disj : δ ⊓ η = 0) (ab : Within δ A B) (cd : Within δ C D) (ac : Within η A C)
-    (bd : Within η B D) : A ⊔ D = B ⊔ C ∧ A ⊓ D = B ⊓ C := by
-  have a := mem_uIcc_of_within disj ab ac
-  have b := mem_uIcc_of_within disj ab.symm bd
-  have c := mem_uIcc_of_within disj cd ac.symm
-  have d := mem_uIcc_of_within disj cd.symm bd.symm
-  rw [inf_comm, sup_comm] at c d
-  exact ⟨le_antisymm (sup_le a.2 d.2) (sup_le b.2 c.2), le_antisymm (le_inf b.1 c.1) (le_inf a.1 d.1)⟩
-
-theorem val_rectangle (disj : δ ⊓ η = 0) (ab : Within δ A B) (cd : Within δ C D) (ac : Within η A C)
-    (bd : Within η B D) : val A + val D = val B + val C := by
-  obtain ⟨sup, inf⟩ := rectangle disj ab cd ac bd
-  rw [← val_sup_add_val_inf, sup, inf, val_sup_add_val_inf]
 
 def LEOn (δ : Λ) (Y Z : E.Lat) : Prop := ∃ η, δ ⊓ η = 0 ∧ Y ≤ η +ᵥ Z
 
@@ -203,9 +171,6 @@ theorem vadd_vadd (h : AgreeOn δ Y Z) (disj : δ ⊓ η = 0) (le : |α - β| �
 theorem of_le_smul (h : AgreeOn δ Y Z) (nonneg : 0 ≤ η) (le : η ≤ a • δ) : AgreeOn η Y Z :=
   ⟨h.1.of_le_smul nonneg le, h.2.of_le_smul nonneg le⟩
 
-theorem depth_add (h : AgreeOn δ Y Z) (h' : AgreeOn η Y Z) : AgreeOn (δ + η) Y Z :=
-  ⟨h.1.depth_add h'.1, h.2.depth_add h'.2⟩
-
 theorem depth_sum (h : ∀ i ∈ s, AgreeOn (d i) Y Z) : AgreeOn (∑ i ∈ s, d i) Y Z :=
   ⟨.depth_sum fun i hi => (h i hi).1, .depth_sum fun i hi => (h i hi).2⟩
 
@@ -216,8 +181,6 @@ structure SupportedOn (Y : E.Lat) (δ : Λ) : Prop where
   exists_boundedBy : ∃ a : ℝ, Y.BoundedBy (a • δ)
 
 theorem BoundedBy.supportedOn (h : Y.BoundedBy δ) : Y.SupportedOn δ := ⟨h.nonneg, 1, by simpa⟩
-
-theorem BoundedBy.supportedOn_of_smul (h : Y.BoundedBy (a • δ)) (nonneg : 0 ≤ δ) : Y.SupportedOn δ := ⟨nonneg, a, h⟩
 
 theorem supportedOn_o (h : 0 ≤ δ) : E.o.SupportedOn δ := (boundedBy_o h).supportedOn
 
@@ -271,23 +234,5 @@ theorem LEOn.le (h : LEOn δ Y Z) (hY : Y.SupportedOn δ) (hZ : Z.SupportedOn δ
 
 theorem AgreeOn.eq (h : AgreeOn δ Y Z) (hY : Y.SupportedOn δ) (hZ : Z.SupportedOn δ) : Y = Z :=
   le_antisymm (h.1.le hY hZ) (h.2.le hZ hY)
-
-def clamp (δ : Λ) (Y : E.Lat) : E.Lat := Y ⊓ (δ +ᵥ E.o) ⊔ (-δ +ᵥ E.o)
-
-theorem boundedBy_clamp (h : 0 ≤ δ) (Y : E.Lat) : (Y.clamp δ).BoundedBy δ :=
-  ⟨h, le_sup_right, sup_le inf_le_right ((neg_vadd_le h _).trans (le_vadd h _))⟩
-
-theorem BoundedBy.clamp_eq (h : Y.BoundedBy δ) : Y.clamp δ = Y := by
-  rw [clamp, inf_eq_left.2 h.le, sup_eq_left.2 h.ge]
-
-theorem within_clamp (le : |α - β| ≤ η) (Y : E.Lat) : Within η (Y.clamp α) (Y.clamp β) := by
-  have twist {α β : Λ} (le : |α - β| ≤ η) : Within η (α +ᵥ E.o) (β +ᵥ E.o) := by
-    simpa using (Within.refl le_rfl E.o).vadd le
-  exact ((Within.refl ((abs_nonneg _).trans le) Y).inf (twist le)).sup (twist (by rwa [neg_sub_neg, abs_sub_comm]))
-
-theorem BoundedBy.agreeOn_clamp (h : Y.BoundedBy (δ + η)) (disj : δ ⊓ η = 0) : AgreeOn δ Y (Y.clamp δ) := by
-  have := within_clamp (α := δ + η) (β := δ) (η := η) (by simp [abs_of_nonneg (Depth.nonneg_right disj)]) Y
-  rw [h.clamp_eq] at this
-  exact this.agreeOn disj
 
 end FontaineMazurTheory.Bundle.Lat

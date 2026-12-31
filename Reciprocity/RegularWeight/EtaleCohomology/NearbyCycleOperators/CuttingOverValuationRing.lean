@@ -187,8 +187,6 @@ def vsub : ValuationSubring K where
   toSubring := (algebraMap O K).range
   mem_or_inv_mem' y := (valOr O y).imp (fun ⟨a, h⟩ => ⟨a, h⟩) (fun ⟨a, h⟩ => ⟨a, h⟩)
 
-theorem mem_vsub {y : K} : y ∈ vsub O K ↔ ∃ a : O, algebraMap O K a = y := Iff.rfl
-
 end
 
 end ValuationSubringConstruction
@@ -512,9 +510,6 @@ variable (O K) in
 def imgEquiv : O ≃+* ValuationSubringConstruction.vsub O K := RingEquiv.ofBijective (imgHom O K)
   ⟨fun x y h => IsFractionRing.injective O K (congrArg Subtype.val h),
    fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
-
-omit [IsAlgClosed K] in
-theorem imgEquiv_val (a : O) : ((imgEquiv O K a : ValuationSubringConstruction.vsub O K) : K) = algebraMap O K a := rfl
 
 variable (K) in
 include K in

@@ -29,13 +29,6 @@ theorem _root_.FontaineMazurTheory.Scales.IsRational.specialises [law.Along X] {
   rw [zero_add]
   exact le_of_add_le_of_nonneg_left this (lengthMod_nonneg ..)
 
-theorem _root_.FontaineMazurTheory.Scales.Specialises.of_near {y : Pt K} {Z Z' : W.Sub} {Y'} {η' : ℝ} (h : X.Specialises V Y y Z η)
-    (le : η + relVal Y' Y + relVal Z Z' ≤ η') : X.Specialises V Y' y Z' η' := fun θ pos => by
-  obtain ⟨δ, hδ, ball, len⟩ := h θ pos
-  refine ⟨δ, hδ, ball, (lengthMod_le_add hδ.le _ _ Y (X.old Z)).trans ?_⟩
-  rw [Scales.BundleLimit.relVal_constLimit]
-  nlinarith [size_pos hδ]
-
 theorem _root_.FontaineMazurTheory.Scales.size_mul_relVal_le (X : Scales ℕ) [X.IsFar] {δ : X.farDepths Λ} (hδ : 0 ≤ δ) (U A B : E.Sub)
     (N : (X.farBundle E).Sub) :
     size δ * relVal (U ⊓ A) B ≤ size δ * relVal (X.old U) N + lengthMod δ (X.old A ⊓ N) (X.old B) := by

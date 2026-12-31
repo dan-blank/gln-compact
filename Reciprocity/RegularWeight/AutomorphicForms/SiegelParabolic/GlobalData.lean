@@ -257,14 +257,6 @@ def GlobEx : Prop := ∀ [Rank] (L : Fld) [NumberField L] [IsCMField L] (l : ℕ
   KernelSpansUnipotentBlocks 𝒢.π 𝒢.ιP (Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP L)) ∧
   (∀ g v i j, (𝒢.jG g (v, false)).val i j = (κ v).symm ((localComponentGL (pv v) g).val i j)) ∧
   ∀ g v i j, κ v ((𝒢.jG g (v, true)).val i j) = UnitaryLift.cL (UnitaryLift.conjPlace_conjPlace₆ (pv v)) ((localComponentGL (cP (pv v)) g⁻¹).val j.rev i.rev)
-def LevEx : Prop := ∀ [Rank] (L : Fld) [NumberField L] [IsCMField L] (l : ℕ) [Fact l.Prime] (O E : Type) [CommRing O] [Field E] [Algebra O E]
-  [Algebra ℚ_[l] E] (Lc : LocalDataAtPrime l O E) (pv : Lc.V → Pl L) κ (𝒢 : Glob Lc pv κ) (S : Finset (Pl L)) (J : LvJ L Rank.r), IsLoc Lc pv κ →
-  UnitaryLift.Unr L → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → IsHyperspecialOutsideLevel l J S → (∀ w ∈ UnitaryTraceFormula.ovP L l, J w = AutomorphicRepresentationsGL.Iw w Rank.r) →
-  (∃ w₀ ∈ S, w₀ ∉ UnitaryTraceFormula.ovP L l ∧ ∃ p₀ : ℕ, p₀.Prime ∧ (p₀ : 𝓞 L) ∈ w₀.asIdeal ∧ ∀ w ∈ ({w₀, cP w₀} : Set (Pl L)), ∀ g ∈ J w, ∀ i j,
-    Valued.v (g.val i j - (1 : Matrix _ _ (Fv L w)) i j) ≤ Valued.v ((p₀ : Fv L w) ^ 2)) →
-  (∀ g, g ∈ prodGL J ↔ g ∈ levelAwayFromPrime l J ∧ 𝒢.jG g ∈ Lc.dbl.SemilocalIwahoriSubgroup Rank.r) ∧ ∃ Jt, CompatibleLevels l S J Jt 𝒢.prA 𝒢.sA ∧
-    (∀ g, g ∈ unitaryProductLevel₂ Jt ↔ g ∈ levelFullAtPrime l Jt ∧ 𝒢.jU g ∈ Lc.SemilocalIwahoriSubgroup (2 * Rank.r)) ∧
-    ∀ v, Jt (pv v) = AutomorphicRepresentationsGL.Iw (pv v) (2 * Rank.r) ∧ Jt (cP (pv v)) = SymplecticTransfer.IntegralGLSubgroup _ (Fin (2 * Rank.r))
 def AuxiliaryLevelDataExists : Prop := (∀ (L : Fld) [NumberField L] [IsCMField L] (m l q : ℕ) [Fact l.Prime] (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData L l q U) (J : LvJ L m) S,
     IsHyperspecialOutsideLevel l J S → (∀ n, Function.Injective (Λ.w n) ∧ ∀ i, Λ.w n i ∉ S) →
     (∀ Sn : ℕ → Finset (Pl L), (∀ n, S ⊆ Sn n ∧ ∀ i, Λ.w n i ∈ Sn n) → ∃ (𝒬 : GlobalLevelData Λ m (GLa L m)) (e : ∀ n, 𝒬.I n ≃ WeightedShifting.IxG m (Sn n)),

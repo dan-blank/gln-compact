@@ -43,11 +43,6 @@ theorem IsTest.exists_tents_above (hg : IsTest g) : ∃ k, IsTest k ∧ 0 ≤ k 
   · grw [conv_smul_left, Pi.smul_apply, smul_eq_mul, ← ge u hu, ← le_of_abs_le (hC u)]
     simp [exp_neg]
 
-theorem IsTest.exists_balanced_ge_atTop (hg : IsTest g) :
-    ∃ ν, IsBalancedDivisor ν ∧ g ≤ ν ∧ ∀ᶠ u in atTop, ν u = 0 :=
-  have ⟨_, hk, h0, le⟩ := hg.exists_tents_above
-  ⟨_, hk.isBalancedDivisor_conv_tent h0, le, hk.eventually_conv_tent_eq_zero⟩
-
 theorem IsTest.exists_balanced_ge_atBot (hg : IsTest g) :
     ∃ ν, IsBalancedDivisor ν ∧ g ≤ ν ∧ ∀ᶠ u in atBot, ν u = 0 :=
   have ⟨_, hk, h0, le⟩ := hg.reflect.exists_tents_above

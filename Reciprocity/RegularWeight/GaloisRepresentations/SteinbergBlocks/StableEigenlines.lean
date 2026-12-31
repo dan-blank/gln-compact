@@ -160,46 +160,6 @@ theorem offdiag (hN : T.SemistableRepLaws p) (hWD : T.WeilDeligneLaws p) (hL : P
   have hp := PhiModuleTheory.G.DegreeDeterminantNorm.r_pow hmul hI hg₀ hd₀ m
   exact norm_ne_pow hm0 hA hn (hp ▸ hr1)
 
-theorem locSub_of (hS : T.SemistableLocalLaws) (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p)
-    (hW : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.WeilDeligneProperties p) : T.LocSub := by
-  intro p _ H H' ρ r N Y χ g₀ f α β ho hle hSS hR hg₀ hf hd₀ hA hn hY i
-  have off := fun {h : Γ p} (hh : h ∈ H) {a b : Fin 2} (hab : a ≠ b) =>
-    offdiag (hS p).1 (hS p).2.1 (hL p) (hW p) ho hle hSS hR hg₀ hd₀ hA hn hY hh hab
-  have hne : ∀ g ∈ H, (Y * ρ g * Y⁻¹).val i i ≠ 0 := fun g hg => by
-    have hu := Matrix.isUnits_det_units (Y * ρ g * Y⁻¹)
-    rw [Matrix.det_fin_two, off hg (a := 1) (b := 0) (by decide), off hg (a := 0) (b := 1) (by decide),
-      mul_zero, sub_zero] at hu
-    have := hu.ne_zero
-    fin_cases i
-    exacts [left_ne_zero_of_mul this, right_ne_zero_of_mul this]
-  let χ' : Γ p → (Qp p)ˣ := by
-    classical
-    exact fun g => if hz : (Y * ρ g * Y⁻¹).val i i = 0 then 1 else Units.mk0 _ hz
-  have hχ' : ∀ g ∈ H, (χ' g : Qp p) = (Y * ρ g * Y⁻¹).val i i := fun g hg => by
-    simp only [χ', dif_neg (hne g hg), Units.val_mk0]
-  have hmul : ∀ x ∈ H, ∀ y ∈ H,
-      (Y * ρ (x * y) * Y⁻¹).val i i = (Y * ρ x * Y⁻¹).val i i * (Y * ρ y * Y⁻¹).val i i := by
-    intro x hx y hy
-    have e : Y * ρ (x * y) * Y⁻¹ = (Y * ρ x * Y⁻¹) * (Y * ρ y * Y⁻¹) := by
-      rw [hSS.1.2.1 x hx y hy]; group
-    rw [e, Units.val_mul, Matrix.mul_apply,
-      Finset.sum_eq_single i (fun j _ hj => by rw [off hx hj, zero_mul]) (by simp)]
-  refine ⟨χ', ⟨Subgroup.isOpen_mono hle ho, fun x hx y hy => ?_, ?_⟩, fun g hg => ?_⟩
-  · apply Units.ext
-    show Matrix.diagonal (fun _ : Fin 1 => (χ' (x * y) : Qp p)) =
-      Matrix.diagonal (fun _ : Fin 1 => (χ' x : Qp p)) * Matrix.diagonal (fun _ : Fin 1 => (χ' y : Qp p))
-    rw [Matrix.diagonal_mul_diagonal, hχ' _ (H.mul_mem hx hy), hχ' x hx, hχ' y hy, hmul x hx y hy]
-  · have hc : ContinuousOn (fun g => Matrix.diagonal fun _ : Fin 1 => (Y.val * (ρ g).val * Y⁻¹.val) i i) H :=
-      (Continuous.matrix_diagonal (continuous_pi fun _ =>
-        ((continuous_const.matrix_mul continuous_id).matrix_mul continuous_const).matrix_elem i i)).comp_continuousOn
-        hSS.1.2.2
-    refine hc.congr fun g hg => ?_
-    show Matrix.diagonal (fun _ : Fin 1 => (χ' g : Qp p)) = _
-    rw [hχ' g hg, Units.val_mul, Units.val_mul]
-  · apply Units.ext
-    rw [hχ' g (hle hg), hY g hg]
-    simp [dgL]
-
 end
 end SemistableCompatibility.SemistableEigenlines
 end
@@ -251,10 +211,6 @@ theorem two_pts {B : AutomorphicTensorProduct.Isob k} (hc : 2 ≤ Multiset.card 
     Multiset.sum_singleton] at hr
   have hr' : a.rk + b.rk = 2 := hr
   exact ⟨a, b, rfl, by omega, by omega⟩
-
-theorem ms_fin_two_eq_pair (f : Fin 2 → ℂ) : AutomorphicRepresentationsGL.ms f = {f 0, f 1} := by
-  simp [AutomorphicRepresentationsGL.ms, Fin.univ_val_map]
-  rfl
 
 end SemistableCompatibility.RankTwoIsobaricPair
 end

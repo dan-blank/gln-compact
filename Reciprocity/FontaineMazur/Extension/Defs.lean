@@ -48,10 +48,6 @@ theorem dim_eq : F.dim = E.dim := by
 @[simp] theorem dist_lat : dist (b.lat Y) (b.lat Z) = dist Y Z := by
   simp only [dist_eq_relVal_add_relVal, relVal_lat]
 
-theorem isometry_sub : Isometry b.sub := .of_dist_eq b.dist_sub
-
-theorem isometry_lat : Isometry b.lat := .of_dist_eq b.dist_lat
-
 @[simp] theorem sub_le_sub {S T : E.Sub} : b.sub S ≤ b.sub T ↔ S ≤ T := by
   rw [← relVal_eq_zero_iff, relVal_sub, relVal_eq_zero_iff]
 
@@ -67,9 +63,6 @@ theorem red_sub : (b.sub S).red (φ δ) = b.lat (S.red δ) := by simp [Bundle.Su
 
 @[simp] theorem vol_sub : (b.lat Y).vol (b.sub S) = Y.vol S := by
   simp only [Bundle.Lat.vol, ← b.lat_o, ← lat_cut, val_lat]
-
-theorem lat_deg_sub {S : E.Sub} (h : S.FinDeg) : (b.lat Y).deg (b.sub S) = Y.deg S := by
-  simp [Bundle.Lat.deg, b.deg_sub h]
 
 theorem degGE_sub {S : E.Sub} {a : ℝ} (h : S.DegGE a) : (b.sub S).DegGE a :=
   ⟨b.finDeg_sub h.1, h.2.trans (b.deg_sub h.1).ge⟩
@@ -139,9 +132,6 @@ def trans : G.Extension G'' (ψ.comp φ) where
 
 @[simp] theorem sub_copy₂ {i j : ι} (h : i ≠ j) : e.sub ((G.copy₂ h).sub S) = (G'.copy₂ h).sub (e.sub S) :=
   e.sub_rename S _
-
-theorem on_sub {s : Set ι} {S : G.Sub} (h : G.IsSupportedOnFactors s S) : G'.IsSupportedOnFactors s (e.sub S) := fun f hf => by
-  rw [← sub_rename, h f hf]
 
 end Extension
 

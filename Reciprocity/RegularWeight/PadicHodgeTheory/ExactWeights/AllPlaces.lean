@@ -730,10 +730,6 @@ theorem largeGapsSidonSlopes_of_on_image {s : T → Fin (n + 1) → ℝ} {g : �
     (h : LargeGapsSidonSlopesOn F s g (Finset.univ.image F.pl) x) : LargeGapsSidonSlopes F s g x :=
   ⟨h.1, fun τ => h.2 τ (Finset.mem_image_of_mem _ (Finset.mem_univ τ))⟩
 
-theorem largeGapsSidonSlopesOn_image {s : T → Fin (n + 1) → ℝ} {g : ℕ} {x : X}
-    (h : LargeGapsSidonSlopes F s g x) : LargeGapsSidonSlopesOn F s g (Finset.univ.image F.pl) x :=
-  ⟨h.1, fun τ _ => h.2 τ⟩
-
 theorem sum_lowest_le_sum_val (hF : F.SeparatedFamilyCondition) (s : T → Fin (n + 1) → ℝ) (g : ℕ) (hgG : Classical.choose (hF.good s) ≤ g)
     (x : X) (hx : LargeGapsSidonSlopes F s g x) :
     ∃ Mo : E → Multiset ℤ, (∀ τ, F.sen x τ = polM p (Mo τ) ∧ (Mo τ).card = n + 1 ∧

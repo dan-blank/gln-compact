@@ -571,7 +571,6 @@ def shiftAtPlace (P : Ideal Zb) (i : Fin (2 * n)) : ℤ := weightShiftUnderPlace
 
 def shiftedWeightBound : ℤ := 2 * |weightMultisetBound d| + |thetaSecondWeight d - e| + shiftSpacing d * (2 * n)
 def gridLength : ℕ := 2 * d.D * n
-def gridParameter (N : ℕ) (G₀ : (Ideal Zb → Fin (2 * n) → ℤ) → ℕ) : ℕ := N * (2 * (G₀ (shiftAtPlace d) + (2 * shiftedWeightBound d).toNat + 1))
 def clusterDistance (G : ℕ) : ℤ := ((gridLength d + 1) * G : ℕ)
 
 def embeddingsAtPlace (R : Ideal Zb) : Finset (Qb →+* Ql p) :=

@@ -447,12 +447,6 @@ theorem fB_iterate_map_mul (n : ℕ) (x y : BmaxPlusWithCoefficients p (OE E)) :
       Function.iterate_succ_apply']
 
 omit [FiniteDimensional ℚ_[p] E] in
-theorem fB_iterate_prime_pow (n m : ℕ) : (fB (OE E))^[n] ((p : BmaxPlusWithCoefficients p (OE E)) ^ m) = (p : BmaxPlusWithCoefficients p (OE E)) ^ m := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Function.iterate_succ_apply', ih, map_pow, map_natCast]
-
-omit [FiniteDimensional ℚ_[p] E] in
 theorem coe_prod_integerRing {ι : Type} (s : Finset ι) (b : ι → OE E) : (((∏ j ∈ s, b j : OE E)) : Qp p) = ∏ j ∈ s, (b j : Qp p) := by
   classical
   refine Finset.induction_on s (by simp) fun a s ha ih => ?_

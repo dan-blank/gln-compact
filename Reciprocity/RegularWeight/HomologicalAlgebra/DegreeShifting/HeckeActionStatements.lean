@@ -632,10 +632,6 @@ abbrev wRep (Λ Q : Type) [CommRing Λ] [Group Q] (R b : ℕ) : Rep.{0} Λ Q := 
 
 def omegaM (y : Γ → Fin R → Λ) (b : ℕ) (γ : Fin b → Γ) : StrictMonoTuple R b → Λ := fun e => mono y e.1 γ
 
-def strictMonoTupleBasisVector {b : ℕ} (s : StrictMonoTuple R b) : StrictMonoTuple R b → Λ := fun j => if s = j then 1 else 0
-
-theorem proj_W (b : ℕ) : Module.Projective Λ (StrictMonoTuple R b → Λ) := inferInstance
-
 def monoMul (Λ : Type) [CommRing Λ] (R b : ℕ) : MultilinearMap Λ (fun _ : Fin b => Fin R → Λ) (StrictMonoTuple R b → Λ) :=
   MultilinearMap.pi fun e : StrictMonoTuple R b =>
     (MultilinearMap.mkPiAlgebra Λ (Fin b) Λ).compLinearMap fun j => LinearMap.proj (e.1 j)
@@ -652,14 +648,6 @@ theorem isCocycle_res_omegaM (π : Γ →* Q) (y : Γ → Fin R → Λ) (hy : �
     funext γ s
     simp [monoMul_apply, omegaM, mono]
   rwa [e] at h
-
-theorem expand {b : ℕ} {M : Type} [AddCommGroup M] [Module Λ M] (f : (StrictMonoTuple R b → Λ) →ₗ[Λ] M) (x : StrictMonoTuple R b → Λ) :
-    f x = ∑ s, x s • f (strictMonoTupleBasisVector s) := by
-  rw [LinearMap.pi_apply_eq_sum_univ f x]; rfl
-
-theorem sum_sub {b : ℕ} {M : Type} [AddCommGroup M] (g : (Fin b → Fin R) → M) :
-    ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), g e = ∑ s : StrictMonoTuple R b, g s.1 :=
-  Finset.sum_subtype _ (fun e => by simp) g
 
 end StrictMonoExpansion
 end WeightedShifting

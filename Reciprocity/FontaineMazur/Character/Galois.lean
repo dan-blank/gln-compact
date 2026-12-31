@@ -30,9 +30,6 @@ namespace IsPure
 
 variable {q q' : ℕ} {α β : PadicAlgCl ℓ}
 
-theorem norm_eq (h : IsPure q α) (σ : PadicAlgCl ℓ →+* ℂ) : ‖σ α‖ = √q := by
-  rw [← h.norm_sq σ, Real.sqrt_sq (norm_nonneg _)]
-
 theorem mul (h : IsPure q α) (h' : IsPure q' β) : IsPure (q * q') (α * β) :=
   ⟨h.1.mul h'.1, fun σ => by simp [mul_pow, h.2, h'.2]⟩
 

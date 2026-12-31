@@ -77,10 +77,4 @@ theorem evSer_C (a : O) : evSer I hσ (PowerSeries.C a) = algebraMap O A a := by
   rw [trVal, PowerSeries.trunc_C, Polynomial.eval₂_C] at h
   exact Ideal.pow_le_pow_right (by omega) h
 
-theorem evSer_X : evSer I hσ (PowerSeries.X : PowerSeries O) = σ := by
-  refine ChangeOfWeight.TateRestrictedSeries.eq_of_forall_sub_mem (I := I) (fun n => ?_)
-  have h := evSer_sub_mem I hσ (PowerSeries.X : PowerSeries O) (n + 2)
-  rw [trVal, PowerSeries.trunc_X_of (by omega), Polynomial.eval₂_X] at h
-  exact Ideal.pow_le_pow_right (by omega) h
-
 end ChangeOfWeight.BinomialWeightCongruence

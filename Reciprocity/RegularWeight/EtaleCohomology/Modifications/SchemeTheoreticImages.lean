@@ -54,9 +54,6 @@ theorem imIso (U : P.Opens) {V : P.Opens} (hV : V ≤ U) : IsIso (U.ι.imageι �
   have : IsSplitEpi (U.ι.imageι ∣_ U) := IsSplitEpi.mk' ⟨s, hs⟩
   exact isIso_of_mono_of_isSplitEpi _
 
-theorem imRange (U : P.Opens) [QuasiCompact U.ι] : Set.range U.ι.imageι = closure (U : Set P) := by
-  rw [Scheme.IdealSheafData.range_subschemeι, Scheme.Hom.support_ker, Scheme.Opens.range_ι]
-
 end IsoRestrictionSchemeImage
 end NearbyCycles
 end

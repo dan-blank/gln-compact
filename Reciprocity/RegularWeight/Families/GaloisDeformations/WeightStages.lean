@@ -116,12 +116,6 @@ def CsUniq : Prop := ∀ {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : 
     𝔮 ≤ RingHom.ker (GaloisRingLocalization.pe W ξ) → 𝔮' ≤ RingHom.ker (GaloisRingLocalization.pe W ξ) →
     ((W.dT + (r - t) + W.G₀ : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (W.𝓔l ⧸ 𝔮) →
     ((W.dT + (r - t) + W.G₀ : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (W.𝓔l ⧸ 𝔮') → 𝔮 = 𝔮'
-def CsDimF : Prop := ∀ {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : GlobalLiftingData l E m} {U : Ultrafilter ℕ} {ex : Fin k → ℕ}
-  {Q : ℕ → TaylorWilesPrimes q} {Dn : ℕ → Set G} {A' : CompleteNoetherianLocalAlgebra E} {Δ Tp : Type} [Monoid Δ] [One Tp] {Wt : Type}
-  {V : Wt → ProfiniteCoefficientModule A'.R Δ} {J : Wt → Ideal D.R₀.R} {Ref : Wt → Pt D.R₀ → (Tp → Ql l) → Prop}
-  {x₀ : (ℕ → G) → Ql l} {r : ℕ} (W : OneParameterSetting E m q k D U ex Q Dn A'.R Δ Tp Wt V J Ref x₀ r), PrimeDimensionBound₂ → DimLoc → W.Ok → ∀ (ξ : OPt W.𝓔) (t : ℕ), ξ ∈ W.DiagonalGaloisPoints 1 (W.c - W.b) → t < r →
-  ∀ (𝔮 : Ideal W.𝓔l) (_ : 𝔮.IsPrime), GaloisRingLocalization.StageGaloisIdeal W 1 (t + 1) ≤ 𝔮 → 𝔮 ≤ RingHom.ker (GaloisRingLocalization.pe W ξ) →
-    ringKrullDim (W.𝓔l ⧸ 𝔮) ≤ ((W.dT + (r - (t + 1)) + W.G₀ : ℕ) : WithBot ℕ∞)
 end T
 end ChangeOfWeight
 end

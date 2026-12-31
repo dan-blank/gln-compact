@@ -551,8 +551,6 @@ theorem tendstoZeroAtOne_of_pow_dvd {ι : Type} {H : Subgroup (Γ p)} {f : Γ p 
 theorem ex_delta (σ : Sg E) : ∃ δ : Γ p, ∀ a : E, σ a = δ⁻¹ (a : Qp p) :=
   ⟨(AlgEquiv.ofBijective (σ.liftNormal (Qp p)) (AlgHom.normal_bijective ℚ_[p] _ _ _))⁻¹, fun a => by
     rw [inv_inv]; exact (σ.liftNormal_commutes (Qp p) a).symm⟩
-theorem cyclotomicCharacter_eq_algebraMap (g : Γ p) : cyclotomicCharacterCoeffField E g = vE E (algebraMap ℤ_[p] (OE E) (chi g)) := rfl
-
 end PhiModuleTheory.X.AdjointMatrixRepresentation
 end
 section

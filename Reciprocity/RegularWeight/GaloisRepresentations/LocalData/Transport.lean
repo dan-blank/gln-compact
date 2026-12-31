@@ -432,11 +432,6 @@ theorem mem_img {φ : Γ → ℤ} (hφ : HFn L₁ φ) [Fintype (L₁ ⧸ L₂.su
 theorem hFn_of_le (hle : L₂ ≤ L₁) [Fintype (L₁ ⧸ L₂.subgroupOf L₁)] {φ : Γ → ℤ} (hφ : HFn L₁ φ) : HFn L₂ φ :=
   ⟨fun a ha g => hφ.1 a (hle ha) g, (Finset.finite_toSet _).subset fun δ h => mem_img hφ δ h⟩
 
-theorem out_fix [Fintype (L₁ ⧸ L₂.subgroupOf L₁)] {x : V} (hx : x ∈ subgroupFixedVectors L₂ ρ) (g : Γ) :
-    ρ ((g : Γ ⧸ L₂).out) x = ρ g x := by
-  obtain ⟨a, ha⟩ := QuotientGroup.mk_out_eq_mul L₂ g
-  rw [ha, fix_mul hx _ a.2]
-
 theorem tr_fix [Fintype (L₁ ⧸ L₂.subgroupOf L₁)] {x : V} (hx : x ∈ subgroupFixedVectors L₂ ρ) : levelTrace L₁ L₂ ρ x ∈ subgroupFixedVectors L₁ ρ := by
   refine mem_subgroupFixedVectors₂.2 fun b hb => ?_
   let b' : L₁ := ⟨b, hb⟩
@@ -521,12 +516,6 @@ theorem fixedVectorTraceBaseChange_comp_galois [Fintype (L₁ ⧸ L₂.subgroupO
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [← Module.End.mul_apply, ← Module.End.mul_apply, hf])
   rw [fixedVectorTraceBaseChange, galoisRestrictFixedVectorsBaseChange, galoisRestrictFixedVectorsBaseChange, ← LinearMap.baseChange_comp, ← LinearMap.baseChange_comp, this]
-
-theorem fixedVectorInclusionBaseChange_comp_galois (hle : L₂ ≤ L₁) {f : Module.End F V₀} (hf : CommutesWithGroup R₀ f) :
-    fixedVectorInclusionBaseChange L R₀ hle ∘ₗ galoisRestrictFixedVectorsBaseChange L L₁ hf = galoisRestrictFixedVectorsBaseChange L L₂ hf ∘ₗ fixedVectorInclusionBaseChange L R₀ hle := by
-  have : Submodule.inclusion (fix_le R₀ hle) ∘ₗ galoisRestrictFixedVectors L₁ hf = galoisRestrictFixedVectors L₂ hf ∘ₗ Submodule.inclusion (fix_le R₀ hle) :=
-    LinearMap.ext fun x => Subtype.ext rfl
-  rw [fixedVectorInclusionBaseChange, galoisRestrictFixedVectorsBaseChange, galoisRestrictFixedVectorsBaseChange, ← LinearMap.baseChange_comp, ← LinearMap.baseChange_comp, this]
 
 end FixedVectorTraceGalois
 end EichlerShimuraIwahori

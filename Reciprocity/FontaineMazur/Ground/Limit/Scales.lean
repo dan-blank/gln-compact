@@ -79,12 +79,7 @@ def far : Scales ℕ := ofSeq (fun n => n + 1) fun _ => by positivity
 
 @[simp] theorem far_factor (n : ℕ) : far.factor n = n + 1 := rfl
 
-theorem far_le : (far.filter : Filter ℕ) ≤ atTop := Nat.hyperfilter_le_atTop
-
 instance : far.IsFar := isFar_ofSeq _ (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
-
-variable {c} in
-theorem isBddBelow_of_one_le (h : ∀ i, 1 ≤ c.factor i) : c.IsBddBelow := ⟨1, one_pos, .of_forall h⟩
 
 theorem tendsto_const_div [h : c.IsFar] (a : ℝ) : Tendsto (fun i => a / c.factor i) c.filter (𝓝 0) :=
   h.tendsto.const_div_atTop a

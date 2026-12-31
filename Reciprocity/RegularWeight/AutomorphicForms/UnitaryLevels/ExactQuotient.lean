@@ -442,9 +442,6 @@ theorem kill_iff (I : Ideal A) (Y : Type) [AddCommGroup Y] [Module A Y] :
   rw [eq_bot_iff, Submodule.smul_le]
   simp [Submodule.mem_bot]
 
-theorem kill_mono {I I' : Ideal A} (h : I' ≤ I) {Y : Type} [AddCommGroup Y] [Module A Y] (hY : ∀ a ∈ I, ∀ v : Y, a • v = 0) :
-    ∀ a ∈ I', ∀ v : Y, a • v = 0 := fun a ha v => hY a (h ha) v
-
 theorem kill_sub (𝔞 : Ideal A) (j : ℕ) {Y : Type} [AddCommGroup Y] [Module A Y] (hY : ∀ a ∈ 𝔞 ^ (j + 1), ∀ v : Y, a • v = 0) :
     ∀ a ∈ 𝔞 ^ j, ∀ v : (𝔞 • ⊤ : Submodule A Y), a • v = 0 := by
   intro a ha ⟨v, hv⟩

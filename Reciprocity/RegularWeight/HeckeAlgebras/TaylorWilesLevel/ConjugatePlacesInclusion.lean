@@ -511,9 +511,6 @@ theorem permElementPi_one₂ (s : NormFunctor.WQ q m) (j : Fin q) :
 theorem mul_one_at {x y : GQ w m} (hx : ∀ j, x (Fin.castAdd q j) = 1) (hy : ∀ j, y (Fin.castAdd q j) = 1) (j : Fin q) :
     (x * y) (Fin.castAdd q j) = 1 := by
   rw [Pi.mul_apply, hx, hy, one_mul]
-theorem inv_one_at {x : GQ w m} (hx : ∀ j, x (Fin.castAdd q j) = 1) (j : Fin q) :
-    x⁻¹ (Fin.castAdd q j) = 1 := by
-  rw [Pi.inv_apply, hx, inv_one]
 end cut
 end CosetRepresentativeSum
 end Classicality
@@ -714,19 +711,6 @@ theorem tateModelExists_holds : TateModelExists p := by
   refine ⟨q0, E, V, hq0z, by rwa [← norm_map_eq_norm, hq0], hV, hEm, by rwa [hq0]⟩
 end DeRhamReciprocity.N.IteratedPthRoots
 end
-end
-section
-
-namespace DeRhamReciprocity.N.IteratedPthRoots
-namespace TateModelAssembly
-variable (p : ℕ) [Fact p.Prime]
-
-theorem four : TateModelExists p ∧ OpenStabiliserSubgroupExists p ∧ Rts p ∧ TatePointEquivariance₂ p :=
-  ⟨tateModelExists_holds p, openStabiliserSubgroupExists_holds p, roots_property_holds p, tatePointEquivariance_holds p⟩
-
-end TateModelAssembly
-end DeRhamReciprocity.N.IteratedPthRoots
-
 end
 section
 

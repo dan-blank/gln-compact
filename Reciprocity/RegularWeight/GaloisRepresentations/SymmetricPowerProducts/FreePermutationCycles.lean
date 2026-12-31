@@ -60,9 +60,6 @@ theorem rep_pow (π : Equiv.Perm I) (j : ℕ) (u : I) : rep π ((π ^ j) u) = re
 theorem rep_apply (π : Equiv.Perm I) (u : I) : rep π (π u) = rep π u := by
   simpa using rep_pow π 1 u
 
-theorem rep_rep (π : Equiv.Perm I) (u : I) : rep π (rep π u) = rep π u :=
-  rep_eq_of (rep_same π u)
-
 theorem pos_eq {π : Equiv.Perm I} (h : PowersFixedPointFree π) {u : I} {j : ℕ} (hj : j < orderOf π)
     (e : (π ^ j) (rep π u) = u) : pos π u = j :=
   pos_unique h (pos_lt π u) hj ((pow_pos_rep π u).trans e.symm)
@@ -975,7 +972,6 @@ theorem mem_maxGenEigenspace_toLin_iff₂ (Φ : Matrix n n (Ql p)) (μ : Ql p) (
 
 def rL (e : n ≃ n') : (n → Ql p) ≃ₗ[Ql p] (n' → Ql p) := LinearEquiv.funCongrLeft (Ql p) (Ql p) e.symm
 
-theorem reindexLinear_apply (e : n ≃ n') (v : n → Ql p) : rL e v = v ∘ e.symm := rfl
 theorem rL_symm_apply_eq_comp (e : n ≃ n') (w : n' → Ql p) : (rL e).symm w = w ∘ e := rfl
 
 theorem reindex_mulVec (e : n ≃ n') (M : Matrix n n (Ql p)) (w : n' → Ql p) :
@@ -1075,14 +1071,6 @@ theorem blockProj_blockIncl₂ (b b' : o) (w : κ → Ql p) : prj b' (ins b w) =
 
 theorem ext_prj {v v' : κ × o → Ql p} (h : ∀ b, prj b v = prj b v') : v = v' := by
   funext x; exact congrFun (h x.2) x.1
-
-theorem blockDiagonal_mulVec_blockIncl (N : o → Matrix κ κ (Ql p)) (b : o) (w : κ → Ql p) :
-    Matrix.blockDiagonal N *ᵥ ins b w = ins b (N b *ᵥ w) := by
-  refine ext_prj fun b' => ?_
-  rw [bd_mulVec, blockProj_blockIncl₂, blockProj_blockIncl₂]
-  split_ifs with h
-  · subst h; rfl
-  · simp
 
 theorem eq_sum_ins_prj (v : κ × o → Ql p) : v = ∑ b, ins b (prj b v) := by
   funext x

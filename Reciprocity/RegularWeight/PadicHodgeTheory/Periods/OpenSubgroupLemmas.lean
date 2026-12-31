@@ -328,11 +328,6 @@ theorem cyclotomicCharacter_eq_one_of_mem_kernel₂ {U : Subgroup (Γ p)} {h : �
   rw [chi_eq_one hh, sub_self, norm_zero, norm_eq_zero, sub_eq_zero] at e
   exact e
 
-theorem isTateTwistCocycle_apply_one {k : ℕ} {U : Subgroup (Γ p)} {w : Γ p → ℂ_[p]} (hw : IsTateTwistCocycle k U w) : w 1 = 0 := by
-  have e := hw 1 (one_mem _) 1 (one_mem _)
-  rw [mul_one, cyclotomicCharacter_eq_one_of_mem_kernel₂ (one_mem (CyclotomicKernelSubgroup₃ U)), σC_one, one_pow, one_mul] at e
-  linear_combination -e
-
 theorem fix_van {k : ℕ} {U : Subgroup (Γ p)} {w : Γ p → ℂ_[p]} (hw : IsTateTwistCocycle k U w)
     (h0 : ∀ h ∈ CyclotomicKernelSubgroup₃ U, w h = 0) : ∀ g ∈ U, ∀ h ∈ CyclotomicKernelSubgroup₃ U, σC h (w g) = w g := by
   intro g hg h hh

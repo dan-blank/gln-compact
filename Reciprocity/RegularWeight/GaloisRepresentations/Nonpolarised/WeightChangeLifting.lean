@@ -18,8 +18,6 @@ def LiftingChangeOfWeightPure : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql 
   (∀ (P : Ideal Zb) (j : Qb →+* Ql p), P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P →
     ∃ H w, SemistableCompatibility.IsWeilDelignePure ι w H (PadicHodge.localPullbackRep j R')) →
   ∃ (L : Fld) (_ : NumberField L) (e : ℤ) (π : Cusp L (Fin n)), Ext K L Y ∧ IsAttachedToUnitaryCuspForm False L ι e μ R π ∧ IsSphericalOverP p π
-theorem AutomorphyLiftingUnitaryForm.pure (h : AutomorphyLiftingUnitaryForm) : LiftingChangeOfWeightPure := fun p n _ ι K Y _ μ μ' R R' π' a b c d e f g i j k l m o q r s _ =>
-  h p n ι K Y μ μ' R R' π' a b c d e f g i j k l m o q r s
 end DeRhamReciprocity
 end
 end

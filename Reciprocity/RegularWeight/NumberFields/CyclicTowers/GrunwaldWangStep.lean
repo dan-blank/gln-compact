@@ -752,11 +752,6 @@ theorem strongWeightChange_holds (g0 : AutomorphyLifting.E.GaloisRepresentationE
       (loct_holds four_holds) (locp_holds four_holds) hO hFl hLo hAt hP hP' hT hGl)
     (auxiliaryTowerImplication_holds hFl) wtC_holds hFl hLo hUp hKill hIw (AutomorphyLifting.T.bfF hFl) hAt
 
-theorem towerWeightChange_holds (g0 : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (I : UnitaryTraceFormula.SpectralInputs) (hS : UnitaryTraceFormula.Seed) (hU : UnitaryTraceFormula.Up) (hD : UnitaryTraceFormula.Down) (hI : UnitaryTraceFormula.UpIrr)
-    (hG : UnitaryTraceFormula.GaloisDefiniteAllForms) (hSD : TameTaylorWilesSystems.TaylorWilesLevels.SplitDense) (hFm : TameTaylorWilesSystems.T.FormsFiniteFreeBaseChange) (hO : AutomorphyLifting.E.T.Out0) (hFl : PolarisedDeformation.K.Fl) (hLo : PolarisedDeformation.K.Lo)
-    (hUp : PolarisedDeformation.K.Up) (hKill : PolarisedDeformation.K.Kill) (hIw : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hAt : AutomorphyLifting.E.At) (hP : TameTaylorWilesSystems.SphericalHeckeEigenvalues₂.PrincipalSeriesOfIwahoriVector) (hP' : TameTaylorWilesSystems.SphericalHeckeEigenvalues₂.PrincipalSeriesOfType)
-    (hT : TameTaylorWilesSystems.SphericalHeckeEigenvalues₂.CongruenceSubgroupTorsionFree) (hGl : BaseChangeAndInduction.Glob) : DeRhamReciprocity.W2T :=
-  (strongWeightChange_holds g0 I hS hU hD hI hG hSD hFm hO hFl hLo hUp hKill hIw hAt hP hP' hT hGl).w2t
 end DeRhamReciprocity.W
 end
 section

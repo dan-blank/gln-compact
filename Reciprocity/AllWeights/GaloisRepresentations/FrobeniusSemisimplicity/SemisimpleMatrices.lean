@@ -115,20 +115,4 @@ theorem isSemisimple_mul_exp_iff {T N : Matrix n n k} {Q : k} (nil : IsNilpotent
   · rw [mul_assoc, back, mul_one]
   · rw [← mul_assoc, ← mul_assoc, back, one_mul]
 
-theorem not_isSemisimple_block : ¬IsSemisimple (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) k) := by
-  intro h
-  have ss := isSemisimple_aeval h (X - 1)
-  have e : aeval (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) k) (X - 1 : k[X]) = !![0, 1; 0, 0] := by
-    rw [_root_.map_sub, aeval_X, _root_.map_one]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  rw [e] at ss
-  have nil : IsNilpotent (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) k) := ⟨2, by
-    rw [pow_two]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩
-  have zero := Module.End.eq_zero_of_isNilpotent_isSemisimple (nil.map Matrix.toLinAlgEquiv') ss
-  have := congrFun (congrFun ((_root_.map_eq_zero_iff _ Matrix.toLinAlgEquiv'.injective).1 zero) 0) 1
-  simp at this
-
 end ReciprocityAllWeights.FrobeniusSemisimplicity₂

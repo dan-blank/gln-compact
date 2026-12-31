@@ -786,7 +786,6 @@ theorem jMax_iter (k : ℕ) (x : AmaxRing p) : jMax p ((frobeniusAmax p)^[k] x) 
   induction k with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', jMax_phi, ih]
-theorem frobeniusAmax_padicIntToAmax (z : ℤ_[p]) : frobeniusAmax p (padicIntToAmax p z) = padicIntToAmax p z := jMax_inj (by rw [jMax_phi, jMax_z, BreuilKisin.GaloisInvariantsOfPeriods.frobenius_coefficient])
 theorem frobeniusAmax_injective : Function.Injective (frobeniusAmax p) := fun a b h => jMax_inj ((BreuilKisin.rg p _ coef_padicInt₂).phi_inj (by
   rw [← jMax_phi, ← jMax_phi, h]))
 theorem Mo_eq_zero_of_forall_pow_dvd {z : AmaxRing p} (h : ∀ n, (p : AmaxRing p) ^ n ∣ z) : z = 0 := by

@@ -489,10 +489,6 @@ theorem kroneckerPower_map {S : Type} [CommRing S] (f : R →+* S) (d : ℕ) (X 
     (kroneckerPower d X).map f = kroneckerPower d (X.map f) := by
   ext u v; simp [kroneckerPower_apply]
 
-theorem kroneckerPower_inv (d : ℕ) (A : (Matrix ι ι R)ˣ) : kroneckerPower d A⁻¹.val = (kroneckerPower d A.val)⁻¹ := by
-  refine (Matrix.inv_eq_right_inv ?_).symm
-  rw [← kroneckerPower_mul, A.mul_inv, kroneckerPower_one]
-
 end
 end EichlerShimuraIwahori.ExtendedKroneckerPower
 

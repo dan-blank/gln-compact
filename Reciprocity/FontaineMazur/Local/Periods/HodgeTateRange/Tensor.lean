@@ -30,40 +30,6 @@ theorem exists_contraction (d : B ⊗[k] V) : ∃ κ : Dual k V →ₗ[k] B, Fin
     simp [hκ, hS, smul_tmul', sum_tmul]
   · simpa [hκ, hS] using congrArg (Dual.baseChange B φ) h
 
-theorem exists_coordinate {S : Set (B ⊗[k] V)} (span : Submodule.span B S = ⊤) {n : ℕ} {a : Fin n → B} {v : Fin n → V}
-    (mem : ∑ i, a i ⊗ₜ v i ∈ S) (ne : ∑ i, a i ⊗ₜ[k] v i ≠ 0) : ∃ D : V →ₗ[k] B, ∑ i, a i * D (v i) = 1 ∧
-    ∀ (α : B →ₐ[k] B) (r : V →ₗ[k] V), (∀ z ∈ S, TensorProduct.map α.toLinearMap r z = z) → ∀ x, α (D x) = D (r x) := by
-  classical
-  have li : LinearIndepOn B id {∑ i, a i ⊗ₜ[k] v i} := .singleton ne
-  have sub := Set.singleton_subset_iff.2 mem
-  let b := Basis.extendLe li sub span.ge
-  obtain ⟨j, hj⟩ := Basis.subset_extendLe li sub span.ge rfl
-  have hb i : b i ∈ S := Basis.extendLe_subset li sub span.ge ⟨i, rfl⟩
-  replace hj : b j = _ := hj
-  clear_value b
-  refine ⟨(b.coord j).restrictScalars k ∘ₗ TensorProduct.mk k B V 1, ?_, fun α r h x => ?_⟩
-  · have := congrArg (b.coord j) hj.symm
-    simp only [map_sum, tmul_eq_smul_one_tmul (a _), LinearMap.map_smul] at this
-    simpa using this
-  have semi (c : B) z : TensorProduct.map α.toLinearMap r (c • z) = α c • TensorProduct.map α.toLinearMap r z := by
-    induction z <;> simp [*, smul_tmul']
-  have key z : α (b.coord j z) = b.coord j (TensorProduct.map α.toLinearMap r z) := by
-    induction b.mem_span z using Submodule.span_induction with
-    | mem z hz => obtain ⟨i, rfl⟩ := hz; simp [h _ (hb i), Finsupp.single_apply]
-    | zero => simp
-    | add y z _ _ hy hz => simp only [map_add, hy, hz]
-    | smul c z _ hz => simp only [semi, LinearMap.map_smul, smul_eq_mul, map_mul, hz]
-  simpa using key (1 ⊗ₜ x)
-
-theorem isUnit_of_sum_eq_one {R : Type} [CommRing R] {f : R →+* B} (inj : Function.Injective f) {t : R} {w n : ℕ}
-    {a : Fin n → R} {b : Fin n → B} (ha : ∀ i, t ^ (w + 1) ∣ a i) (hb : ∀ i, ∃ y, f y = f t ^ w * b i)
-    (h : ∑ i, f (a i) * b i = 1) : IsUnit t := by
-  choose x hx using ha
-  choose y hy using hb
-  refine isUnit_of_dvd_one ⟨∑ i, x i * y i, inj ?_⟩
-  rw [map_one, ← h, Finset.mul_sum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by simp only [hx, map_mul, map_pow, hy]; ring
-
 end
 
 variable {ℓ r : ℕ} [Fact ℓ.Prime] {A : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [CompactSpace A]

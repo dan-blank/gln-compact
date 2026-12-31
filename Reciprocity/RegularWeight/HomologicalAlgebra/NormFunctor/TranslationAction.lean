@@ -67,8 +67,6 @@ def prePostComposition {Y : Type} [AddCommGroup Y] [Module S Y] (σ : X →ₗ[S
     show σ (trZ Z X (a.op t) f.val (τ z)) = trZ Z Y (a.op t) (fun z => σ (f.val (τ z))) z
     rw [trZ_comp_linear_equivariant σ τ hτ]
 
-theorem prePostComposition_val {Y : Type} [AddCommGroup Y] [Module S Y] (σ : X →ₗ[S] Y) (τ : Z → Z)
-    (hτ : ∀ (h : ℋ) z, τ (h • z) = h • τ z) (f : EquivariantFunctions a Z X) (z : Z) : (prePostComposition a σ τ hτ f).val z = σ (f.val (τ z)) := rfl
 end gen
 
 section lev
@@ -230,8 +228,6 @@ theorem fix_map (J : Subgroup (GQ w m)) {v : N} (hv : v ∈ fixedVectors₂ ρ J
 
 def iwahoriPowerFixedMap : IwahoriPowerFixed ρ M →ₗ[T] IwahoriPowerFixed ρ' M := φ.restrict fun v hv => fix_map φ hφ _ hv
 
-theorem coe_iwahoriPowerFixedMap (x : IwahoriPowerFixed ρ M) : (iwahoriPowerFixedMap φ hφ x : N') = φ x := rfl
-
 include hφ in
 theorem hecke_natural (U V : Subgroup (GQ w m)) (g : GQ w m) [Finite (U ⧸ TameTaylorWilesSystems.cap U V g)] (v : N) :
     φ (hkG ρ U V g v) = hkG ρ' U V g (φ v) := by
@@ -392,9 +388,6 @@ def invariantValuesRep (n : ℕ) (X : ModuleCat.{0} A) : Representation (𝒬.R 
 theorem evV_invariantValuesMap (n : ℕ) {X Y : ModuleCat.{0} A} (φ : X ⟶ Y) (v : IwahoriPowerInvariantValues 𝒬 J Z hg n X) (z : Z) :
     evV (invariantValuesMap 𝒬 J Z hg n φ v) z = ((moduleReductionFunctor (J ^ Λ.κ n)).map φ).hom (evV v z) := rfl
 
-theorem evV_invariantValuesRep (n : ℕ) (X : ModuleCat.{0} A) (γ : Γ) (v : IwahoriPowerInvariantValues 𝒬 J Z hg n X) (z : Z) :
-    evV (invariantValuesRep 𝒬 J Γ Z hg n X γ v) z = evV v (γ⁻¹ • z) := rfl
-
 def lvF (n : ℕ) : ModuleCat.{0} A ⥤ Rep.{0} (𝒬.R J n) Γ where
   obj X := Rep.of (invariantValuesRep 𝒬 J Γ Z hg n X)
   map φ := Rep.ofHom ⟨invariantValuesMap 𝒬 J Z hg n φ, fun γ => LinearMap.ext fun v => rfl⟩
@@ -425,9 +418,6 @@ theorem iwahoriPowerSubgroupPi_le_maximalCompactAtQ {F : Type} [Field F] [Number
 
 section red
 variable {A : Type} [CommRing A] (I : Ideal A)
-
-theorem red_mk {X Y : ModuleCat.{0} A} (φ : X ⟶ Y) (x : X) :
-    ((moduleReductionFunctor I).map φ).hom (Submodule.Quotient.mk x) = Submodule.Quotient.mk (φ.hom x) := rfl
 
 theorem red_add {X Y : ModuleCat.{0} A} (φ ψ : X ⟶ Y) (x : (moduleReductionFunctor I).obj X) :
     ((moduleReductionFunctor I).map (φ + ψ)).hom x = ((moduleReductionFunctor I).map φ).hom x + ((moduleReductionFunctor I).map ψ).hom x := by
@@ -464,12 +454,6 @@ def mkVal {n : ℕ} {X : ModuleCat.{0} A} (f : Z → CoefficientReduction Λ J n
     (mem_fixS_equivariantTranslationRep (𝒬.D n) (heckeActionAwayFromQ 𝒬 J n) (hsSys 𝒬 J n) (𝒬.away n) _ _).2 fun u hu z =>
       hf _ (Subgroup.mem_inf.2 ⟨(𝒬.D n).jK u (iwahoriPowerSubgroupPi_le_maximalCompactAtQ hu), Subgroup.mem_comap.2 (by rw [(𝒬.D n).pj]; exact hu)⟩) z⟩ :
     IwahoriPowerFixed (levelTranslationRep₂ 𝒬 J Z n X) (l ^ n))
-
-theorem evV_mkVal {n : ℕ} {X : ModuleCat.{0} A} (f : Z → CoefficientReduction Λ J n X) (hf) : evV (mkVal hg f hf) = f := rfl
-
-theorem evV_add {n : ℕ} {X : ModuleCat.{0} A} (v v' : IwahoriPowerInvariantValues 𝒬 J Z hg n X) (z : Z) : evV (v + v') z = evV v z + evV v' z := rfl
-
-theorem evV_zero {n : ℕ} {X : ModuleCat.{0} A} (z : Z) : evV (0 : IwahoriPowerInvariantValues 𝒬 J Z hg n X) z = 0 := rfl
 
 theorem evV_scalar_smul {n : ℕ} {X : ModuleCat.{0} A} (a : A) (v : IwahoriPowerInvariantValues 𝒬 J Z hg n X) (z : Z) :
     evV (𝒬.o J n a • v) z = Ideal.Quotient.mk (J ^ Λ.κ n) a • evV v z := by

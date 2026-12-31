@@ -66,8 +66,6 @@ theorem intoOfQuot {T M : Type} [CommRing T] [AddCommGroup M] [Module T M] (P : 
   intro t ht z
   have := h t ht (Submodule.Quotient.mk z)
   rwa [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero] at this
-theorem killsMono {T M : Type} [CommRing T] [AddCommGroup M] [Module T M] (I J : Ideal T) (h : J ≤ I)
-    (hk : ∀ t ∈ I, ∀ z : M, t • z = 0) : ∀ t ∈ J, ∀ z : M, t • z = 0 := fun t ht z => hk t (h ht) z
 theorem congEq {F : Fld} [NumberField F] [IsCMField F] (n : ℕ) (S : Finset (Pl F)) (m m' : Pl F → ℕ)
     (h : ∀ v ∈ S, m v = m' v) : cong n S m = cong n S m' := by
   unfold cong
@@ -1020,8 +1018,6 @@ namespace WeightedShifting
 namespace TranslatedFlagStabiliser
 open StabiliserLevelStatements
 variable {F : Fld} [NumberField F] {n : ℕ}
-theorem memStabF {Γ' V : Type} [Group Γ'] [AddCommGroup V] [Module F V] (σ : Representation F Γ' V)
-    (Fs : Set (Submodule F V)) (γ : Γ') : γ ∈ IntegralDuality.subspaceFamilyStabilizer σ Fs ↔ ∀ W ∈ Fs, ∀ v, σ γ v ∈ W ↔ v ∈ W := Iff.rfl
 theorem stdInv (g : ArithmeticGroupCohomology.GLq F n) (u : Fin n → F) : IntegralDuality.stdRep F (Fin n) g (IntegralDuality.stdRep F (Fin n) g⁻¹ u) = u := by
   rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
 theorem stdInv' (g : ArithmeticGroupCohomology.GLq F n) (u : Fin n → F) : IntegralDuality.stdRep F (Fin n) g⁻¹ (IntegralDuality.stdRep F (Fin n) g u) = u := by

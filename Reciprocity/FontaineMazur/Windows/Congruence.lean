@@ -80,22 +80,6 @@ theorem _root_.FontaineMazurTheory.Window.alwaysFull_period (hY : UniformMod ω 
 
 include h
 
-theorem pairing_window_eq (inside' : ∀ k, (b k).IsSupportedIn 1 lo (𝔭.point.p * lo)) (hY : UniformMod ω 𝔭.point.p Y) :
-    pairing (s • V 𝔭) (W.window a (C.hom ∘ Y)) (W.window b (C.hom ∘ Y)) =
-      size (s • V 𝔭) * ⟪W.window a (C.hom ∘ Y), W.window b (C.hom ∘ Y)⟫ := by
-  have ha := (alwaysFull_period (X := X) (C := C) pos inside hY).isTame
-  have hb := (alwaysFull_period (X := X) (C := C) pos inside' hY).isTame
-  refine tendsto_nhds_unique (W.tendsto_pairing ha hb 𝔭 hs) (((W.tendsto_inner ha hb).const_mul _).congr fun u => ?_)
-  have hu := mul_pos pos (Real.exp_pos u)
-  have kept : (Windows.frame X C ω 𝔭).PreservesInner (C.digitPoint X (φ.weightedDigits hu {0} ((1 : ℝ≥0) • fun k => dilate u (a k) 0)) Y)
-      (C.digitPoint X (φ.weightedDigits hu {0} ((s * exp u).toNNReal • fun k => dilate u (b k) 0)) Y) :=
-    (h.isCentral_weightedDigits _ {0} _).preservesInner (Z := fun _ => ()) (by simpa using hY) (φ.eqOneOnSupport_weightedDigits _ le_rfl _)
-  rw [weightedDigits_dilate φ pos inside, weightedDigits_dilate φ pos inside', one_smul, SplittingHoms.digitPoint_smul, twist_zero, twist_zero] at kept
-  rw [conePairing, ← localPairingAt_pair, show (X.localPairingAt 𝔭).pair (path X a _ u) (_ • path X b _ u) = ⟪path X a _ u, _ • path X b _ u⟫ from
-    ((LocalPairing.pair_le_inner_red ..).trans kept).antisymm (LocalPairing.inner_le_pairing ..),
-    EuclideanCone.inner_smul_right, Real.coe_toNNReal _ (by positivity), size_smul, V.size_eq]
-  field_simp
-
 include low
 
 theorem congruentMod_add_smul (hY : UniformMod ω 𝔭.point.p Y) (hT : IsLocal T) :

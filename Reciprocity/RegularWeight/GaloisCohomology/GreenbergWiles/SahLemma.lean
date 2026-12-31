@@ -1238,8 +1238,6 @@ theorem cle {M : Type} [AddCommGroup M] [Module A M] [Finite M] {P Q : Submodule
 
 def mu (n : Type) (a : A) : (n → A) →ₗ[A] (n → A) := a • LinearMap.id
 
-theorem mu_apply (n : Type) (a : A) (x : n → A) (i : n) : mu n a x i = a * x i := rfl
-
 theorem card_ker (n : Type) [Fintype n] [Finite A] (a : A) :
     Nat.card (LinearMap.ker (mu n a)) = Nat.card {x : A // a * x = 0} ^ Fintype.card n := by
   have e : Nat.card (LinearMap.ker (mu n a)) = Nat.card {x : n → A // ∀ i, a * x i = 0} := by

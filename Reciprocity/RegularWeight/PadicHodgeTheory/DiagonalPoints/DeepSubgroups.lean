@@ -413,24 +413,6 @@ end PeriodModule
 end
 section
 
-open scoped Matrix Classical
-open PadicHodge
-
-namespace PeriodModule
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def CrysGen : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f m : ℕ)
-  (ρ₀ : Γ p → GL (Fin m) (PadicHodge.OE E)) (ρ : LRep p m) (α : Fin m → Qp p), Big H E → RDx H f → Rp H (fun h => (ρ₀ h).val) →
-  (∀ h ∈ H, ρ h = toL ρ₀ h) → Crys H ρ → SemistableCompatibility.IsStableFlagFrobeniusEigenvalues H f ρ α →
-  (∀ g' : ℕ, ¬ HasPer H (cyclotomicTwist₂ 1 (adR ρ₀)) (AlgHom.id ℤ_[p] (PadicHodge.OE E)) g' 0) →
-  (∀ a, α a ≠ 0) ∧ ∀ a b, α a ≠ (p : Qp p) ^ f * α b
-
-end
-end PeriodModule
-end
-section
-
 open PadicHodge
 
 namespace PeriodModule

@@ -97,13 +97,6 @@ theorem line_map (k : ℤ) : (A.line k).map X.β1 = A'.line (m * k) := by
   · subst h; simp [extension_uniformizerPow X, mul_neg]
   · simp [h]
 
-theorem sect_map {n : ℕ} {𝒜 : Matrix (Fin n) (Fin n) A.B1} {c : ℤ} {x : Fin n → A.B}
-    (h : A.Sect 𝒜 c x) : A'.Sect (𝒜.map X.β1) (m * c) (fun i => X.β (x i)) := by
-  rw [sect_iff] at *
-  have := homo_map X h
-  rw [line_map X] at this
-  exact this
-
 theorem shortExact_baseChange {k n l : ℕ} {𝒦 : Matrix (Fin k) (Fin k) A.B1} {𝒜 : Matrix (Fin n) (Fin n) A.B1}
     {𝒬 : Matrix (Fin l) (Fin l) A.B1} {I : Matrix (Fin n) (Fin k) A.B}
     {Q : Matrix (Fin l) (Fin n) A.B} (h : A.IsShortExactPhiModules 𝒦 𝒜 𝒬 I Q) :
@@ -717,10 +710,6 @@ theorem frobAdd (m n : ℤ) (c : F) : frob p (m + n) c = frob p m (frob p n c) :
   rw [zpow_add]
   rfl
 
-theorem frobPos (n : ℤ) (c : F) : frob p n c = 0 ↔ c = 0 := by
-  unfold frob
-  simp
-
 theorem frobNorm (n : ℤ) (c : F) : ‖frob p n c‖ = ‖c‖ ^ ((p : ℝ) ^ n) := by
   have hp : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have key : ∀ (n : ℤ) (c : F), ‖c‖ ^ ((p : ℝ) ^ (n + 1)) = (‖c‖ ^ ((p : ℝ) ^ n)) ^ p := by
@@ -928,8 +917,6 @@ theorem bound_mono_index {d : ℕ} (hd : 0 < d) {b : ℝ} (hb : 0 ≤ b) {i j : 
   exact div_le_div_of_nonneg_right (by exact_mod_cast h) this.le
 
 theorem digitSum_eq_sum (x : ℤ →₀ F) : A.ds x = ∑ i ∈ x.support, A.trm (x i) i := rfl
-
-theorem annulus_term_zero (i : ℤ) : A.trm 0 i = 0 := by simp [AnnulusRings.trm]
 
 theorem trunc (T : Finset ℤ) (z : ℤ → F) : ∃ x : ℤ →₀ F,
     (∀ i, ‖x i‖ ≤ max ‖z i‖ 0) ∧ A.ds x = ∑ i ∈ T, A.trm (z i) i ∧ ∀ i, x i ≠ 0 → i ∈ T := by

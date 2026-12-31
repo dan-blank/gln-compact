@@ -147,9 +147,6 @@ def restrictedMatrixVal : Matrix (Fin m) (Fin m) (RestrictedSeriesSubalgebra J (
 theorem restrictedMatrixVal_toRestrictedMatrix (M : Matrix (Fin m) (Fin m) (MvPowerSeries (ChangeOfWeight.PositiveRoot m) O)) (h : ∀ i j, IsRes J (M i j)) :
     restrictedMatrixVal (toRestrictedMatrix M h) = M := by ext i j; rfl
 
-theorem restrictedMatrixVal_inj {M N : Matrix (Fin m) (Fin m) (RestrictedSeriesSubalgebra J (ChangeOfWeight.PositiveRoot m))} (h : restrictedMatrixVal M = restrictedMatrixVal N) : M = N :=
-  Matrix.map_injective Subtype.val_injective h
-
 theorem restrictedMatrixVal_map_algebraMap (M : Matrix (Fin m) (Fin m) O) :
     restrictedMatrixVal (M.map (algebraMap O (RestrictedSeriesSubalgebra J (ChangeOfWeight.PositiveRoot m)))) = M.map MvPowerSeries.C := by
   ext i j; rfl
@@ -430,50 +427,7 @@ variable {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O}
 def torusContraction {m : ℕ} (lam : ChangeOfWeight.PositiveRoot m → O) (y : ChangeOfWeight.PositiveRoot m → O) : ChangeOfWeight.PositiveRoot m → O :=
   fun q => y q * lam q
 
-theorem hasWeightedBound_X {R : Type} [CommRing R] {m : ℕ} (ϖ : R) (q : ChangeOfWeight.PositiveRoot m) :
-    HasWeightedBound ϖ ChangeOfWeight.PositiveRoot.ht (ChangeOfWeight.PositiveRoot.ht q) (MvPowerSeries.X q : MvPowerSeries (ChangeOfWeight.PositiveRoot m) R) := fun j => by
-  classical
-  rw [MvPowerSeries.coeff_X]
-  split_ifs with h
-  · subst h
-    have : weightedDegree ChangeOfWeight.PositiveRoot.ht (Finsupp.single q 1) = ChangeOfWeight.PositiveRoot.ht q := by simp [weightedDegree]
-    rw [this, Nat.sub_self, pow_zero, Ideal.span_singleton_one]; trivial
-  · exact Ideal.zero_mem _
-
 variable [IsLocalRing O] {ϖ₀ : O} [IsAdicComplete (Ideal.span {ϖ₀}) O]
-
-theorem tor_coord (hH : LocalBaseHypotheses L ϖ₀) {s : ℕ} {S : Finset L.Emb} {d : Fin L.m → L.Op} {k : ℕ}
-    (hd : ∀ i j : Fin L.m, i ≤ j → d j ∣ d i) (hk : ∀ i, d i ∣ L.ϖp ^ k) (c : Cos L s) (e : S) :
-    ∃ (a' : ChangeOfWeight.PositiveRoot L.m → O) (z' : ChangeOfWeight.PositiveRoot L.m → MvPowerSeries (ChangeOfWeight.PositiveRoot L.m) O),
-      (∀ α, HasWeightedBound (L.τ e L.ϖp) ChangeOfWeight.PositiveRoot.ht (ChangeOfWeight.PositiveRoot.ht α) (z' α) ∧
-        MvPowerSeries.constantCoeff (z' α) = 0) ∧
-      ∀ x : S → UnipotentCoordinates.PositiveRoot L.m → O,
-        (∀ q : ChangeOfWeight.PositiveRoot L.m, (ptAct (diagonal d) (mkPt c x)).2 e q =
-          a' q + evF (Ideal.span {ϖ₀}) (z' q)
-            (torusContraction (fun α : ChangeOfWeight.PositiveRoot L.m => L.τ e (diagonalQuotient d hd α.1.1 α.1.2)) (x e))) ∧
-        ∀ i, lowB (diagonal d) (mkPt c x) e i i = ((L.τ e (d i) : O) : F) := by
-  set f := L.τ e with hf
-  set lam : ChangeOfWeight.PositiveRoot L.m → O := fun α => f (diagonalQuotient d hd α.1.1 α.1.2) with hlam
-  have key := fun x : S → UnipotentCoordinates.PositiveRoot L.m → O =>
-    ptAct_tor hH.jacP hH.uniformizer_mem_nonZeroDivisors hH.tauNe hH.tauNu hd hk (mkPt c x) e
-  have hW0 := inv_rep_mul_umat_eq_umat_ptAct (mkPt c (fun _ _ => 0)) e (key fun _ _ => 0).2.2
-  obtain ⟨b', hb'⟩ := exists_eq_umat_of_mul_umat_eq (hH.emb_uniformizer_mem_nonZeroDivisors e) hW0
-  have hXR : ∀ q : ChangeOfWeight.PositiveRoot L.m, IsRes (Ideal.span {ϖ₀})
-      (MvPowerSeries.X q : MvPowerSeries (ChangeOfWeight.PositiveRoot L.m) O) := fun q => isRes_X q
-  refine ⟨trCst b' 0 (fun q => MvPowerSeries.X q), trSer b' 0 (fun q => MvPowerSeries.X q),
-    fun α => hasWeightedBound_trSer b' 0 (fun q => hasWeightedBound_X _ q) α, fun x => ⟨fun q => ?_, fun i => ?_⟩⟩
-  · have hx := inv_rep_mul_umat_eq_umat_ptAct (mkPt c x) e (key x).2.2
-    have hev : (fun α : ChangeOfWeight.PositiveRoot L.m => (0 : ChangeOfWeight.PositiveRoot L.m → O) α + evF (Ideal.span {ϖ₀})
-        (MvPowerSeries.X α : MvPowerSeries (ChangeOfWeight.PositiveRoot L.m) O) (torusContraction lam (x e))) =
-        torusContraction lam (x e) := funext fun α => by rw [restricted_eval_X, Pi.zero_apply, zero_add]
-    have hx' : ScaledUnipotentMatrix (f L.ϖp) s b' * ScaledUnipotentMatrix (f L.ϖp) s (fun α : ChangeOfWeight.PositiveRoot L.m => (0 : ChangeOfWeight.PositiveRoot L.m → O) α +
-        evF (Ideal.span {ϖ₀}) (MvPowerSeries.X α : MvPowerSeries (ChangeOfWeight.PositiveRoot L.m) O)
-          (torusContraction lam (x e))) = ScaledUnipotentMatrix (f L.ϖp) s ((ptAct (diagonal d) (mkPt c x)).2 e) := by
-      rw [hev, ← hb']; exact hx
-    rw [coord_of_mul (hH.emb_uniformizer_mem_nonZeroDivisors e) hx' q]
-    exact (evF_trSer b' 0 hXR (torusContraction lam (x e)) q).symm
-  · rw [(key x).2.1, embeddedMatrix]
-    simp [omap, hf]
 
 end ChangeOfWeight.LoFn
 end
@@ -491,46 +445,6 @@ def ptVal [Algebra O A] {S : Finset L.Emb} (x : S → UnipotentCoordinates.Posit
 
 def wtS {S : Finset L.Emb} : S × ChangeOfWeight.PositiveRoot L.m → ℕ := fun q => ChangeOfWeight.PositiveRoot.ht q.2
 
-def IsAnalyticWith [IsLocalRing A] [Algebra O A] {s : ℕ} {S : Finset L.Emb}
-    (P : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A → Prop) (f : PointFunctionSpace L s S A) : Prop :=
-  ∀ c : Cos L s, ∃ g : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A, IsRes (IsLocalRing.maximalIdeal A) g ∧ P g ∧
-    ∀ x : S → UnipotentCoordinates.PositiveRoot L.m → O, f (mkPt c x) = evF (IsLocalRing.maximalIdeal A) g (ptVal x)
-
-def IsAnalyticFunction [IsLocalRing A] [Algebra O A] {s : ℕ} {S : Finset L.Emb} (f : PointFunctionSpace L s S A) : Prop :=
-  IsAnalyticWith (fun _ => True) f
-
-def IsAnalyticWeightedBound [IsLocalRing A] [Algebra O A] {s : ℕ} {S : Finset L.Emb} (ϖ₀ : O) (d : ℕ)
-    (f : PointFunctionSpace L s S A) : Prop :=
-  IsAnalyticWith (fun g => HasWeightedBound (algebraMap O A ϖ₀) wtS d g) f
-
-section scale
-variable {ι : Type}
-
-def rescaleSeries (μ : ι → A) (g : MvPowerSeries ι A) : MvPowerSeries ι A :=
-  fun j => monomialValue₄ μ j * MvPowerSeries.coeff j g
-
-theorem coeff_rescaleSeries (μ : ι → A) (g : MvPowerSeries ι A) (j : ι →₀ ℕ) :
-    MvPowerSeries.coeff j (rescaleSeries μ g) = monomialValue₄ μ j * MvPowerSeries.coeff j g := rfl
-
-theorem isRes_rescaleSeries {I : Ideal A} (μ : ι → A) {g : MvPowerSeries ι A} (hg : IsRes I g) : IsRes I (rescaleSeries μ g) :=
-  IsNull.mono hg fun k j h => by rw [coeff_rescaleSeries]; exact Ideal.mul_mem_left _ _ h
-
-theorem mval_mul_eq_mul_mval (μ x : ι → A) (j : ι →₀ ℕ) : monomialValue₄ (fun i => μ i * x i) j = monomialValue₄ μ j * monomialValue₄ x j := by
-  unfold monomialValue₄
-  rw [← Finsupp.prod_mul]
-  congr 1
-  funext i k
-  exact mul_pow _ _ _
-
-theorem evF_rescaleSeries (I : Ideal A) (μ : ι → A) (g : MvPowerSeries ι A) (x : ι → A) :
-    evF I (rescaleSeries μ g) x = evF I g (fun i => μ i * x i) := by
-  unfold evF
-  congr 1
-  funext j
-  rw [coeff_rescaleSeries, mval_mul_eq_mul_mval]
-  ring
-
-end scale
 end ChangeOfWeight.LoFn
 end
 end

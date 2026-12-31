@@ -73,7 +73,6 @@ section grp
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 variable (E n) in
 def cH : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (0 + 1)) →* FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (n + 1)) := Units.map (scalarEmbeddingAdelic E n).toMonoidHom
-theorem cH_val_eq_scalarEmbeddingAdelic (x : FiniteAdelicUnits₃ E (StandardMatrixAlgebra E (0 + 1))) : (cH E n x).val = scalarEmbeddingAdelic E n x.val := rfl
 theorem cH_mem_unitary (g : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (0 + 1))) : cH E n g.1 ∈ UnitarySubgroupOfUnits (FiniteAdelicAlgebra E (StandardMatrixAlgebra E (n + 1))) := by
   have h : star g.1 * g.1 = 1 := g.2
   show star (cH E n g.1) * cH E n g.1 = 1
@@ -82,7 +81,6 @@ theorem cH_mem_unitary (g : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (Sta
   rw [star_scalarEmbeddingAdelic, ← map_mul, ← Units.coe_star, ← Units.val_mul, h, Units.val_one, map_one]
 variable (E n) in
 def cU : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (0 + 1)) →* UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (n + 1)) := ((cH E n).comp (UnitarySubgroupOfUnits _).subtype).codRestrict _ cH_mem_unitary
-theorem cU_coe_eq_cH (g : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (0 + 1))) : (cU E n g).1 = cH E n g.1 := rfl
 theorem cU_mul_comm (g : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (0 + 1))) (h : UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E (StandardMatrixAlgebra E (n + 1))) : cU E n g * h = h * cU E n g :=
   Subtype.ext (Units.ext (commute_scalarEmbeddingAdelic E n g.1.val h.1.val))
 theorem uP_mem (g : UnitarySubgroupOfUnits (StandardMatrixAlgebra E (0 + 1))) : Units.map (phE E n).toMonoidHom g.1 ∈ UnitarySubgroupOfUnits (StandardMatrixAlgebra E (n + 1)) := by
@@ -398,25 +396,6 @@ noncomputable section
 namespace NonPolarizableAndCovers.CentralCharacterHeckeAction
 section loc
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {m : ℕ} {w : Pl E}
-theorem hk_scG_apply_of_mem_fx (ρ : Rp (GLv (Fin (m + 1)) w)) (t1 : GLv (Fin 1) w) {v : ρ.Y} (hv : v ∈ fx ρ (Kw w (m + 1))) :
-    hk ρ (Kw w (m + 1)) (scG m _ t1) v = ρ.π (scG m _ t1) v := by
-  have cm : ∀ u : GLv (Fin (m + 1)) w, u * scG m _ t1 = scG m _ t1 * u := fun u => Units.ext (by
-    rw [Units.val_mul, Units.val_mul, scG_val_eq_scalar]
-    exact (Matrix.scalar_commute _ (fun _ => Commute.all _ _) _).symm)
-  have hd : UnitaryTraceComparison.dc (Kw w (m + 1)) (scG m _ t1) = {((scG m _ t1 : GLv (Fin (m + 1)) w) : GLv (Fin (m + 1)) w ⧸ Kw w (m + 1))} := by
-    ext c
-    constructor
-    · rintro ⟨u, hu, rfl⟩
-      rw [Set.mem_singleton_iff, cm, QuotientGroup.eq]
-      simpa [mul_assoc] using inv_mem hu
-    · intro h
-      rw [Set.mem_singleton_iff] at h
-      exact ⟨1, one_mem _, by rw [h, one_mul]⟩
-  rw [hk, hd, finsum_mem_singleton]
-  obtain ⟨k, e⟩ := QuotientGroup.mk_out_eq_mul (Kw w (m + 1)) (scG m _ t1)
-  rw [e, map_mul, Module.End.mul_apply]
-  congr 1
-  exact (Representation.mem_invariants _ _).1 hv k
 theorem hk_c {N : ℕ} (ρ : Rp (GLv (Fin N) w)) (t : GLv (Fin N) w) (ht : ∀ u, u * t = t * u) {v : ρ.Y}
     (hv : v ∈ fx ρ (Kw w N)) : hk ρ (Kw w N) t v = ρ.π t v := by
   have hd : UnitaryTraceComparison.dc (Kw w N) t = {((t : GLv (Fin N) w) : GLv (Fin N) w ⧸ Kw w N)} := by

@@ -138,16 +138,6 @@ theorem hasSum_raise_raise {f : G K k → G K l → ℂ} (hf : ∀ x y, f x y �
   exact DegreeLE.act_eq_zero (fun x ne => by linarith [(inner x).act_shell (exists_hasMass_graded l a e').choose_spec h ne])
     (exists_hasMass_graded k a e).choose_spec he
 
-theorem raise_swap {f : G K k → G K l → ℂ} (hf : ∀ x y, f x y ≠ 0 → degree x + degree y ≤ D) (a : Place K → Fin n → ℂ) (g h) :
-    raise a (fun x => raise a (f x) h) g = raise a (fun y => raise a (f · y) g) h :=
-  (hasSum_raise_raise hf a g h).unique <| (hasSum_raise_raise (fun y x ne => (add_comm ..).trans_le (hf x y ne)) a h g).congr_fun
-    fun _ => sum_equiv (.prodComm _ _) (by simp [add_comm]) fun _ _ => act_swap ..
-
-theorem lower_swap {f : G K k → G K l → ℂ} (hf : ∀ x y, f x y ≠ 0 → D ≤ degree x + degree y) (a : Place K → Fin n → ℂ) (g h) :
-    lower a (fun x => lower a (f x) h) g = lower a (fun y => lower a (f · y) g) h := by
-  simp only [lower_eq]
-  exact raise_swap (D := -D) (fun x y ne => by linarith [hf _ _ ne, degree_dual x, degree_dual y]) a _ _
-
 theorem descend_raise (h : FixedByRadical k s F) (ha : Omits N a) (hD : DegreeLE D F) (hF : IsSpherical N F) (m : G K k × G K l) :
     descend s (raise a F) m = raise a (fun x => raise a (fun y => descend s F (x, y)) m.2) m.1 := by
   refine ((hasSum_raise hD a (levi m)).mul_left _).unique <| (hasSum_raise_raise (D := D)

@@ -109,10 +109,6 @@ def eliminationWeylOperator (hE : IsElim 𝒞 ℰ (l ^ ·) (𝒬.δ J) (𝒬.P J
     (((EliminationQuotient hE).F n).obj X).V →+ (((EliminationQuotient hE).F n).obj X).V :=
   QuotientAddGroup.map _ _ ((levelWithWeylOperators hC hg n).s σ X) fun x hx => LevelReductionModuloInvariant.weyl_action_mem_elm (levelWithWeylOperators hC hg n) _ (hN n) (hW n) σ X x hx
 
-theorem eliminationWeylOperator_mk (hE : IsElim 𝒞 ℰ (l ^ ·) (𝒬.δ J) (𝒬.P J η c)) (n : ℕ) (σ : NormFunctor.WQ q m) (X : ModuleCat.{0} A)
-    (x : ((𝒞.F n).obj X).V) :
-    eliminationWeylOperator hC hg hN hW hE n σ X (Submodule.Quotient.mk x) = Submodule.Quotient.mk ((levelWithWeylOperators hC hg n).s σ X x) := rfl
-
 abbrev normFunctorAtLevel (n : ℕ) : ModuleCat.{0} A ⥤ Rep.{0} (𝒬.WeylInvariantLevelRing J n) Γ := (levelWithWeylOperators hC hg n).D (𝒬.P J η c n) (hN n)
 
 def NormEx (n : ℕ) : Prop := ∀ (M N L : Type) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [AddCommGroup L]

@@ -64,9 +64,6 @@ def inducedCoeffMap₂ {N N' : Type} [AddCommGroup N] [Module S N] [AddCommGroup
     show u (ArithmeticGroupCohomology.transl N _ f.val g) = ArithmeticGroupCohomology.transl N' _ (fun y => u (f.val y)) g
     rw [transl_lin]; rfl
 
-theorem inducedCoeffMap_val₂ {N N' : Type} [AddCommGroup N] [Module S N] [AddCommGroup N'] [Module S N'] (u : N →ₗ[S] N')
-    (f : ArithmeticGroupCohomology.Fn a N) (g : 𝒢) : (inducedCoeffMap₂ a u f).val g = u (f.val g) := rfl
-
 theorem inducedCoeffMap_equivariant {N N' : Type} [AddCommGroup N] [Module S N] [AddCommGroup N'] [Module S N'] (u : N →ₗ[S] N')
     (ι : Γ →* 𝒢) (γ : Γ) (f : ArithmeticGroupCohomology.Fn a N) :
     inducedCoeffMap₂ a u ((AutomorphicCohomology.coefficientModule a (1 : Representation S Γ N) ι).ρ γ f) =
@@ -210,10 +207,6 @@ theorem headProd_zero {Γ : Type} [Group Γ] {n : ℕ} (γ : Fin n → Γ) : Ari
 theorem mono_succ {Γ Λ : Type} [CommRing Λ] {R b : ℕ} (y : Γ → Fin R → Λ) (e : Fin (b + 1) → Fin R)
     (g : Fin (b + 1) → Γ) : mono y e g = y (g 0) (e 0) * mono y (fun j => e j.succ) (fun j => g j.succ) := by
   simp only [mono]; exact Fin.prod_univ_succ _
-
-theorem headProd_cast {Γ : Type} [Group Γ] {m n : ℕ} (h : m = n) (γ : Fin n → Γ) (j : ℕ) :
-    ArithmeticGroupCohomology.headProd (fun i : Fin m => γ (Fin.cast h i)) j = ArithmeticGroupCohomology.headProd γ j := by
-  subst h; rfl
 
 theorem cocycles_eq {T Γ : Type} [CommRing T] [Group Γ] (M : Rep.{0} T Γ) {n : ℕ} (w w' : cocycles M n)
     (h : ∀ γ, (iCocycles M n w : (Fin n → Γ) → M.V) γ = (iCocycles M n w' : (Fin n → Γ) → M.V) γ) : w = w' :=
@@ -480,9 +473,6 @@ def columnVectorRep₂ (π : Γ →* Q) (A : Q →* Matrix (Fin R) (Fin R) Λ) :
   toFun g := Matrix.mulVecLin (A (π g))
   map_one' := LinearMap.ext fun v => by simp
   map_mul' a b := LinearMap.ext fun v => by simp [Matrix.mulVec_mulVec]
-
-theorem columnVectorRep_apply (π : Γ →* Q) (A : Q →* Matrix (Fin R) (Fin R) Λ) (g : Γ) (v : Fin R → Λ) :
-    columnVectorRep₂ π A g v = (A (π g)).mulVec v := rfl
 
 theorem determinantCochainIsCocycle_holds : DeterminantCochainIsCocycle := by
   intro Γ Q Λ _ _ _ R c π y A f hf hy hA
@@ -1063,16 +1053,6 @@ theorem perm_sum (hMP : MonoPerm) {H Λ : Type} [Group H] [CommRing Λ] {R c : �
 section via
 variable {R c : ℕ} (f : Fin c → Fin R) (hf : Function.Injective f) (σ : Equiv.Perm (Fin c))
 
-theorem via_left {n : ℕ} (W : Fin n → Fin R) (hW : ∀ k, W k ∉ Set.range f) (k : Fin (c + n)) :
-    σ.viaFintypeEmbedding ⟨f, hf⟩ (Fin.append f W k) = Fin.append (f ∘ σ) W k := by
-  induction k using Fin.addCases with
-  | left i =>
-    rw [Fin.append_left, Fin.append_left]
-    exact Equiv.Perm.viaFintypeEmbedding_apply_image σ ⟨f, hf⟩ i
-  | right i =>
-    rw [Fin.append_right, Fin.append_right]
-    exact Equiv.Perm.viaFintypeEmbedding_apply_notMem_range σ ⟨f, hf⟩ (hW i)
-
 theorem via_right {m n : ℕ} (U : Fin m → Fin R) (hU : ∀ k, U k ∉ Set.range f) (X X' : Fin n → Fin R)
     (hX : ∀ k, σ.viaFintypeEmbedding ⟨f, hf⟩ (X k) = X' k) (k : Fin (m + n)) :
     σ.viaFintypeEmbedding ⟨f, hf⟩ (Fin.append U X k) = Fin.append U X' k := by
@@ -1117,10 +1097,6 @@ abbrev wRep (Λ Q : Type) [CommRing Λ] [Group Q] (R b : ℕ) : Rep.{0} Λ Q := 
 
 def omegaM (y : Γ → Fin R → Λ) (b : ℕ) (γ : Fin b → Γ) : IncreasingSeq R b → Λ := fun e => mono y e.1 γ
 
-def increasingSeqBasisVector {b : ℕ} (s : IncreasingSeq R b) : IncreasingSeq R b → Λ := fun j => if s = j then 1 else 0
-
-theorem proj_W (b : ℕ) : Module.Projective Λ (IncreasingSeq R b → Λ) := inferInstance
-
 def monoMul (Λ : Type) [CommRing Λ] (R b : ℕ) : MultilinearMap Λ (fun _ : Fin b => Fin R → Λ) (IncreasingSeq R b → Λ) :=
   MultilinearMap.pi fun e : IncreasingSeq R b =>
     (MultilinearMap.mkPiAlgebra Λ (Fin b) Λ).compLinearMap fun j => LinearMap.proj (e.1 j)
@@ -1138,66 +1114,7 @@ theorem isCoc_omegaM (π : Γ →* Q) (y : Γ → Fin R → Λ) (hy : ∀ g h, y
     simp [monoMul_apply, omegaM, mono]
   rwa [e] at h
 
-theorem expand {b : ℕ} {M : Type} [AddCommGroup M] [Module Λ M] (f : (IncreasingSeq R b → Λ) →ₗ[Λ] M) (x : IncreasingSeq R b → Λ) :
-    f x = ∑ s, x s • f (increasingSeqBasisVector s) := by
-  rw [LinearMap.pi_apply_eq_sum_univ f x]; rfl
-
-theorem sum_sub {b : ℕ} {M : Type} [AddCommGroup M] (g : (Fin b → Fin R) → M) :
-    ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), g e = ∑ s : IncreasingSeq R b, g s.1 :=
-  Finset.sum_subtype _ (fun e => by simp) g
-
 end IncreasingSequenceBasis
-end WeightedShifting
-end
-end
-section
-open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
-noncomputable section
-namespace WeightedShifting
-namespace LerayHirschHypothesis
-open IncreasingSequenceBasis
-variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q] {R : ℕ}
-
-def linearMapOfBasisValues₂ {b : ℕ} {M : Type} [AddCommGroup M] [Module Λ M] (F : (Fin b → Fin R) → M) : (IncreasingSeq R b → Λ) →ₗ[Λ] M where
-  toFun v := ∑ s, v s • F s.1
-  map_add' v w := by simp [add_smul, Finset.sum_add_distrib]
-  map_smul' c v := by simp [Finset.smul_sum, mul_smul]
-
-theorem leray_hyp (π : Γ →* Q) (y : Γ → Fin R → Λ) (hm : HasMonomialCohomologyBasis Λ π.ker y) (M : Type) [AddCommGroup M] [Module Λ M]
-    (b : ℕ) :
-    (∀ f : (wRep Λ Q R b).V →ₗ[Λ] M,
-      IsCob (Rep.trivial Λ π.ker M) b (fun γ => f (omegaM y b fun i => (γ i).1)) → f = 0) ∧
-    ∀ z, IsCoc (Rep.trivial Λ π.ker M) b z → ∃ f : (wRep Λ Q R b).V →ₗ[Λ] M,
-      IsCob (Rep.trivial Λ π.ker M) b (z - fun γ => f (omegaM y b fun i => (γ i).1)) := by
-  refine ⟨fun f hf => ?_, fun z hz => ?_⟩
-  · let F : (Fin b → Fin R) → M := fun e => if h : StrictMono e then f (increasingSeqBasisVector ⟨e, h⟩) else 0
-    have key : (fun γ : Fin b → π.ker => f (omegaM y b fun i => (γ i).1)) = fun γ =>
-        ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), mono y e (fun i => (γ i).1) • F e := by
-      funext γ
-      rw [sum_sub, expand f]
-      refine Finset.sum_congr rfl fun s _ => ?_
-      simp [F, s.2, omegaM]
-    rw [key] at hf
-    have h0 := (hm M b).1 F hf
-    have hb : ∀ s : IncreasingSeq R b, f (increasingSeqBasisVector s) = 0 := fun s => by
-      have := h0 s.1 s.2
-      simpa [F, s.2] using this
-    apply LinearMap.ext
-    intro x
-    rw [expand f x]
-    simp [hb]
-  · obtain ⟨F, hF⟩ := (hm M b).2 z hz
-    refine ⟨linearMapOfBasisValues₂ F, ?_⟩
-    have key : (fun γ : Fin b → π.ker => linearMapOfBasisValues₂ F (omegaM y b fun i => (γ i).1)) = fun γ =>
-        ∑ e ∈ Finset.univ.filter (fun e : Fin b → Fin R => StrictMono e), mono y e (fun i => (γ i).1) • F e := by
-      funext γ
-      rw [sum_sub]
-      rfl
-    rw [key]
-    exact hF
-
-end LerayHirschHypothesis
 end WeightedShifting
 end
 end
@@ -1213,9 +1130,6 @@ variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q] {R b : ℕ} (M : Re
 
 def uCoch {q : ℕ} (z : (Fin q → Q) → M.V) : (Fin q → Q) → ((wRep Λ Q R b).V →ₗ[Λ] M.V) :=
   fun δ => LinearMap.toSpanSingleton Λ M.V (z δ) ∘ₗ LinearMap.proj s
-
-theorem uCoch_apply {q : ℕ} (z : (Fin q → Q) → M.V) (δ : Fin q → Q) (w : IncreasingSeq R b → Λ) :
-    uCoch M s z δ w = w s • z δ := rfl
 
 theorem uCoch_zero {q : ℕ} : uCoch M s (0 : (Fin q → Q) → M.V) = 0 := by
   funext δ; apply LinearMap.ext; intro w
@@ -1235,10 +1149,6 @@ theorem d_uCoch {q : ℕ} (z : (Fin q → Q) → M.V) :
   congr 1
   exact Finset.sum_congr rfl fun j _ => smul_comm _ _ _
 
-theorem uCoch_bvec {q : ℕ} (z : (Fin q → Q) → M.V) (δ : Fin q → Q) : uCoch M s z δ (increasingSeqBasisVector s) = z δ := by
-  show (increasingSeqBasisVector (Λ := Λ) s s) • z δ = z δ
-  simp [increasingSeqBasisVector]
-
 def monomialCup (π : Γ →* Q) (y : Γ → Fin R → Λ) {q : ℕ} (z : (Fin q → Q) → M.V) (γ : Fin (b + q) → Γ) : M.V :=
   mono y s.1 (fun j => γ (Fin.castAdd q j)) • M.ρ (π (headProd γ b)) (z fun i => π (γ (Fin.natAdd b i)))
 
@@ -1246,13 +1156,6 @@ theorem cupF_omegaM_eq_monomialCup (π : Γ →* Q) (y : Γ → Fin R → Λ) {q
     cupHomCochain π (wRep Λ Q R b).ρ M.ρ (omegaM y b) (uCoch M s z) = monomialCup M s π y z := by
   funext γ
   simp only [cupHomCochain, monomialCup]
-  exact map_smul (M.ρ _) _ _
-
-theorem leray_eq (π : Γ →* Q) (y : Γ → Fin R → Λ) {q : ℕ} (z : (Fin q → Q) → M.V) :
-    (fun γ : Fin (b + q) → Γ => Representation.linHom (wRep Λ Q R b).ρ M.ρ (π (headProd γ b))
-      (uCoch M s z fun i => π (γ (Fin.natAdd b i))) (omegaM y b fun j => γ (Fin.castAdd q j))) = monomialCup M s π y z := by
-  funext γ
-  simp only [Representation.linHom_apply, monomialCup]
   exact map_smul (M.ρ _) _ _
 
 end LerayHirschCupCochain
@@ -1311,31 +1214,6 @@ theorem cup_cob {q : ℕ} (z : (Fin q → Q) → M.V) (hz : IsCob M q z) :
     rw [ArithmeticGroupCohomology.LerayHirschCup.cup_d π _ _ _ (dG_omegaM_eq_zero₂ π y hy) _ γ, d_uCoch, hv', cupF_omegaM_eq_monomialCup, smul_smul, ← mul_pow, neg_one_mul,
       neg_neg, one_pow, one_smul]
 
-include hy in
-theorem cup_inj (hπ : Function.Surjective π) (hm : HasMonomialCohomologyBasis Λ π.ker y) {q : ℕ} (z : (Fin q → Q) → M.V)
-    (hz : IsCoc M q z) (hc : IsCob (Rep.res π M) (b + q) (monomialCup M s π y z)) : IsCob M q z := by
-  have hzU : IsCoc (Rep.of (Representation.linHom (wRep Λ Q R b).ρ M.ρ)) q (uCoch M s z) := by
-    show dG (Representation.linHom (wRep Λ Q R b).ρ M.ρ) q (uCoch M s z) = 0
-    have h0 : dG M.ρ q z = 0 := hz
-    rw [d_uCoch, h0, uCoch_zero]
-  have h := ArithmeticGroupCohomology.lerayH Λ Γ Q π (fun b => wRep Λ Q R b) (fun b => omegaM y b) hπ (fun b => proj_W b)
-    (fun b => isCoc_omegaM π y hy b) (fun M _ _ b => LerayHirschHypothesis.leray_hyp π y hm M b) M b q (uCoch M s z) hzU
-    (by rw [leray_eq]; exact hc)
-  cases q with
-  | zero =>
-    have h' : uCoch M s z = 0 := h
-    show z = 0
-    funext δ
-    rw [← uCoch_bvec M s z δ, h']
-    rfl
-  | succ q =>
-    obtain ⟨v, hv⟩ := h
-    have hv' : dG (Representation.linHom (wRep Λ Q R b).ρ M.ρ) q v = uCoch M s z := hv
-    refine ⟨fun x => v x (increasingSeqBasisVector s), ?_⟩
-    funext δ
-    show dG M.ρ q (fun x => v x (increasingSeqBasisVector s)) δ = z δ
-    rw [← eval_d, hv', uCoch_bvec]
-
 end CupInjectivity
 end WeightedShifting
 end
@@ -1362,9 +1240,6 @@ def psiEnd (h : Via φ V) : Λ →+* Module.End T V where
   map_add' a b := LinearMap.ext fun x => (h.2 a b x).1
 
 def scalarModuleVia (h : Via φ V) : Module Λ V := Module.compHom V (psiEnd φ h)
-
-theorem scalarModuleVia_smul (h : Via φ V) (c : Λ) (x : V) :
-    @HSMul.hSMul Λ V V (@instHSMul Λ V (scalarModuleVia φ h).toSMul) c x = φ c • x := rfl
 
 variable {Q : Type} [Group Q]
 

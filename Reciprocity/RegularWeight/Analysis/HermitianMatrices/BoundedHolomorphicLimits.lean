@@ -811,24 +811,11 @@ open MonodromySchwarzBound
 
 def prS (y y' : BlockIndex₅ → ℂ) : ℂ := star y ⬝ᵥ (Sfm ℂ *ᵥ y')
 
-def splitFormRow (y : BlockIndex₅ → ℂ) (Z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : Fin IwahoriModel.Rank.r → ℂ := (star y ᵥ* Sfm ℂ) ᵥ* Z
-
 theorem splitPairing_swap (y y' : BlockIndex₅ → ℂ) : prS y' y = star (prS y y') := by
   rw [prS, prS, pair_mv, hermitian_conjTranspose_splitForm, Matrix.star_dotProduct]
 
-theorem splitPairing_add_left (y y' z : BlockIndex₅ → ℂ) : prS (y + y') z = prS y z + prS y' z := by
-  simp [prS, star_add, add_dotProduct]
-
 theorem splitPairing_add_right (y z z' : BlockIndex₅ → ℂ) : prS y (z + z') = prS y z + prS y z' := by
   simp [prS, mulVec_add, dotProduct_add]
-
-theorem splitPairing_smul_left (α : ℂ) (y z : BlockIndex₅ → ℂ) : prS (α • y) z = star α * prS y z := by
-  simp [prS, star_smul, smul_dotProduct, smul_eq_mul]
-
-theorem splitPairing_smul_right (α : ℂ) (y z : BlockIndex₅ → ℂ) : prS y (α • z) = α * prS y z := by
-  simp [prS, mulVec_smul, dotProduct_smul, smul_eq_mul]
-
-theorem splitPairing_zero_right (y : BlockIndex₅ → ℂ) : prS y 0 = 0 := by simp [prS]
 
 theorem splitPairing_zero_left (y : BlockIndex₅ → ℂ) : prS 0 y = 0 := by simp [prS]
 
@@ -853,25 +840,9 @@ theorem prS_E {E : Matrix BlockIndex₅ BlockIndex₅ ℂ} (h3 : Eᴴ * Sfm ℂ 
   rw [prS, ← this, Matrix.mulVec_mulVec, h3, Matrix.neg_mulVec, dotProduct_neg, prS,
     Matrix.mulVec_mulVec]
 
-theorem splitPairing_mulVec_eq_zero_of_sq_zero {E : Matrix BlockIndex₅ BlockIndex₅ ℂ} (h3 : Eᴴ * Sfm ℂ = -(Sfm ℂ * E)) (hsq : E * E = 0) (y z : BlockIndex₅ → ℂ) :
-    prS (E *ᵥ y) (E *ᵥ z) = 0 := by
-  rw [prS_E h3, Matrix.mulVec_mulVec, hsq, Matrix.zero_mulVec, splitPairing_zero_right, neg_zero]
-
 theorem splitPairing_mulVec_left {n : Type} [Fintype n] (A : Matrix BlockIndex₅ n ℂ) (v : n → ℂ) (z : BlockIndex₅ → ℂ) :
     prS (A *ᵥ v) z = star v ⬝ᵥ ((Aᴴ * Sfm ℂ) *ᵥ z) := by
   rw [prS, Matrix.star_mulVec, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec]
-
-theorem mulVec_eq_star_splitFormRow (y : BlockIndex₅ → ℂ) (Z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : (Zᴴ * Sfm ℂ) *ᵥ y = star (splitFormRow y Z) := by
-  rw [splitFormRow, Matrix.vecMul_vecMul, Matrix.star_vecMul, star_star, Matrix.conjTranspose_mul, hermitian_conjTranspose_splitForm]
-
-theorem splitFormRow_add (y y' : BlockIndex₅ → ℂ) (Z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : splitFormRow (y + y') Z = splitFormRow y Z + splitFormRow y' Z := by
-  simp [splitFormRow, star_add, Matrix.add_vecMul]
-
-theorem splitFormRow_sub (y y' : BlockIndex₅ → ℂ) (Z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : splitFormRow (y - y') Z = splitFormRow y Z - splitFormRow y' Z := by
-  simp [splitFormRow, star_sub, Matrix.sub_vecMul]
-
-theorem splitFormRow_smul (α : ℂ) (y : BlockIndex₅ → ℂ) (Z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) : splitFormRow (α • y) Z = star α • splitFormRow y Z := by
-  simp [splitFormRow, star_smul, Matrix.smul_vecMul]
 
 end MonodromyPairingSign
 end UnitaryCusps
@@ -1687,17 +1658,6 @@ theorem discMonodromyDichotomy_of_schwarz (hO : MonodromySchwarzBound.SchwarzOff
   disc_monodromy_of_schwarzOffDiagonal F hO (squareZeroLogMonodromy_of_sharp_disc hD) hS (trivial_monodromy_limit_frame F)
 end SeriesAnalysisAssembly
 open SeriesAnalysisAssembly
-structure Leaves (F : Type) [Field F] [NumberField F] [IsCMField F] : Prop where
-  gi : SeriesNonvanishing.InteriorGeometry F
-theorem series_analysis_of_hypotheses (h : ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], Leaves F) :
-    EisensteinSeriesBoundaryValues ∧ ExistsAdaptedSeries ∧ CuspFormArcDecay ∧ SeriesFamilyNoCommonZero := by
-  refine ⟨eisensteinSeriesBoundaryValues_of_forall (fun F _ _ _ => eisensteinModerateGrowth_of_growth stabiliserUnit_growth) (fun F _ _ _ => bvF klingen_boundaryValue_holomorphic),
-    existsAdaptedSeries_of_forall (fun F _ _ _ => nzF (SeriesNonvanishing.klingenUniqueLargestTerm_holds F)), cuspFormArcDecay_of_forall (fun F _ _ _ hS => ?_), seriesFamilyNoCommonZero_of_forall (fun F _ _ _ => ?_)⟩
-  · have hM := discMonodromyDichotomy_of_schwarz (schwarzOffDiagonal_holds F) (majorant_disc_sharp_bound F) (monodromy_sign_posSemidef F)
-    exact arc_of_monodromy_of_boundaryValues_of_eisenstein F (uniformArcDecay_of_bound_growth (majorant_polynomial_growth_along_disc F) hM wittIsotropicSubspaceIsCusp_holds (htInfA F) hS (exists_stripBound_of_monodromy hM) (growth_of_monodromy hM)) hM (stdShortA F)
-      (bvF klingen_boundaryValue_holomorphic) (eisensteinModerateGrowth_of_growth stabiliserUnit_growth) hS
-  · exact exists_family_products_of_series F (eisensteinModerateGrowth_of_growth stabiliserUnit_growth) (bvF klingen_boundaryValue_holomorphic) (nzF (SeriesNonvanishing.klingenUniqueLargestTerm_holds F)) (interior_nonvanishing_of_geometry (h F).gi) (stdA F (htInfA F) wittIsotropicSubspaceIsCusp_holds) wittIsotropicSubspaceIsCusp_holds
-      (free_and_properly_discontinuous F)
 end UnitaryCusps
 end
 section
@@ -1734,6 +1694,5 @@ theorem nzIAll (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F] : 
 theorem seriesFamilyNoCommonZero_holds : SeriesFamilyNoCommonZero := seriesFamilyNoCommonZero_of_forall fun F _ _ _ =>
   exists_family_products_of_series F (SeriesAnalysisAssembly.eisensteinModerateGrowth_of_growth stabiliserUnit_growth) (SeriesAnalysisAssembly.bvF klingen_boundaryValue_holomorphic) (SeriesAnalysisAssembly.nzF (SeriesNonvanishing.klingenUniqueLargestTerm_holds F)) (nzIAll F)
     (stdA F (htInfA F) wittIsotropicSubspaceIsCusp_holds) wittIsotropicSubspaceIsCusp_holds (free_and_properly_discontinuous F)
-theorem series_analysis_holds : EisensteinSeriesBoundaryValues ∧ ExistsAdaptedSeries ∧ StandardSequenceProperties ∧ CuspFormArcDecay ∧ SeriesFamilyNoCommonZero := ⟨eisensteinSeriesBoundaryValues_holds, existsAdaptedSeries_holds, standardSequenceProperties_holds, cuspFormArcDecay_holds, seriesFamilyNoCommonZero_holds⟩
 end UnitaryCusps
 end

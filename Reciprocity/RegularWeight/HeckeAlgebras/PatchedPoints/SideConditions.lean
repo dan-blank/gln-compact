@@ -44,15 +44,8 @@ theorem y_le {𝒢 : PointGaloisData Z} {Φ : PowerSeriesCellFamily Z o} {k : �
   obtain ⟨E', -, hE⟩ := hP.fin
   exact (LocalLiftingRing.mem_coefficientRing_iff.1 (hE t)).2
 
-theorem norm_point_apply_le_one {𝒢 : PointGaloisData Z} {Φ : PowerSeriesCellFamily Z o} {k : ℕ} {y : F.UnitaryPolynomialRing →+* Ql l} {bad : ℕ → Finset ℕ} {P : PatchedPointChosenData Φ}
-    (hP : P.Ok 𝒢 k y bad) (b : F.UnitaryPolynomialRing) : ‖y b‖ ≤ 1 := by
-  rw [← hP.ext b]; exact y_le hP _
-
 theorem card_ne : (Fintype.card (NormFunctor.WQ q (2 * Rank.r)) : Ql l) ≠ 0 :=
   Nat.cast_ne_zero.2 Fintype.card_pos.ne'
-
-theorem card_le : ‖(Fintype.card (NormFunctor.WQ q (2 * Rank.r)) : Ql l)‖ ≤ 1 :=
-  IsUltrametricDist.norm_natCast_le_one _ _
 
 end
 end WeylGroupOrderLemmas
@@ -220,7 +213,6 @@ section
 namespace Classicality
 namespace SatakeCuspidalLimit
 theorem sphericalSatakeMultisetCard_holds : SphericalSatakeMultisetCard := fun _ _ _ P v hN hs => PolarisedDeformation.ka.card_sat BaseChangeAndInduction.Main.glob P hN v hs
-theorem cuspLimitOfSatake_holds : CuspLimitOfSatake := CuspidalLimitFromSatake.cuspLimitOfSatake_holds
 end SatakeCuspidalLimit
 namespace CuspidalLimitParts
 theorem cuspLimitOfLevelBound_holds : CuspLimitOfLevelBound := CuspidalLimitFromSatake.cuspLimitOfSatake_holds SatakeCuspidalLimit.sphericalSatakeMultisetCard_holds

@@ -25,11 +25,6 @@ theorem pt_ext {O K : Type} [CommRing O] [Field K] [Algebra O K] [hO : EtaleCoho
     infer_instance
   exact Subtype.ext (ext_of_isDominant_of_isSeparated (terminal.from A.M) (terminal.hom_ext _ _) _ h)
 
-theorem pt_ext_gen {O K : Type} [CommRing O] [Field K] [Algebra O K] [EtaleCohomologyTheory.Trait O K] {A : NearbyCycles.IntegralModel₂ O K}
-    (hA : EtaleCohomologyTheory.IsProj A.f) {y₁ y₂ : A.Pt} (h : y₁.gen = y₂.gen) : y₁ = y₂ := by
-  apply pt_ext hA
-  have e : ∀ y : A.Pt, y.gen ≫ A.g = specMapOfRingHom₂ (algebraMap O K) ≫ y.1 := fun y => A.sq.lift_fst _ _ _
-  rw [← e, ← e, h]
 end IwahoriModel.FrobeniusReducedCount
 end
 end

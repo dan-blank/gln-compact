@@ -94,22 +94,11 @@ def UniformisationQuotientInputs : Prop := ∀ (F : Type) [Field F] [NumberField
     (∀ (γ : GUq F) (ζ : HermitianDomain F), (γ • ζ).1 = moebiusAction γ.1.val ζ.1) ∧
     (∀ (γ : GUq F) (x : GUa F), ∃ h : rationalToAdelicGL₂ γ.1 * x.1 ∈ GUa F, γ • (x : GUa F ⧸ Kof c i) = ((⟨_, h⟩ : GUa F) : GUa F ⧸ Kof c i)) ∧
     ∀ ζ (x : GUa F), PtOf c i S (UnitaryCusps.standardFrame ζ.1) x (u ζ x).1
-def HkU : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) (i i' : IwahoriModel.SG.Lev c.D)
-  (S : IwahoriModel.SG.Sh i c.sC) (S' : IwahoriModel.SG.Sh i' c.sC) (δ : c.D.G) (a : S'.X ⟶ S.X),
-  (∀ (p p' : IwahoriModel.SG.InfiniteLevelPoint c.D c.sC) (o : IwahoriModel.SG.NaiveModuliObject i' ℂ) (o' : IwahoriModel.SG.NaiveModuliObject i ℂ) (y : Sp ℂ ⟶ S'.X), IwahoriModel.SG.Rel δ p p' →
-    IwahoriModel.SG.IsImageAtLevel i' p o → IwahoriModel.SG.IsImageAtLevel i p' o' → y ≫ S'.c = S'.pt (RingHom.id ℂ) o → y ≫ a ≫ S.c = S.pt (RingHom.id ℂ) o') →
-  IwahoriModel.SG.Entry → ∀ Z (x : GUa F) y, UnitaryCusps.IsNeg Z → PtOf c i' S' Z x y → PtOf c i S Z (x * c.eG δ) (y ≫ a)
 def SmU : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) (i : IwahoriModel.SG.Lev c.D)
   (S : IwahoriModel.SG.Sh i c.sC), UnitaryLift.Unr F → SmoothOfRelativeDimension (Rank.r ^ 2 * Fintype.card (InfinitePlace F)) S.f
 def IsUniformisedPoint (c : UnitaryPELSetting F) {i : IwahoriModel.SG.Lev c.D} {R : Type} [CommRing R] {s₀ : 𝓞 c.k →+* R} (S : IwahoriModel.SG.Sh i s₀)
     (ψ : R →+* ℂ) (Z : UnitaryCusps.InfiniteFrame F) (x : GUa F) (y : Sp ℂ ⟶ S.X) : Prop := y ≫ S.f = specMapOfRingHom₂ ψ ∧
   ∃ (p : IwahoriModel.SG.InfiniteLevelPoint c.D c.sC) (o : IwahoriModel.SG.NaiveModuliObject i ℂ), IwahoriModel.SG.IsImageAtLevel i p o ∧ IsUniformisedBy c p Z x ∧ y ≫ S.c = S.pt ψ o
-def UniformisationAutomorphyFactor : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) (i : IwahoriModel.SG.Lev c.D) (R : Type)
-  [CommRing R] [IsDedekindDomain R] (s₀ : 𝓞 c.k →+* R) (ψ : R →+* ℂ) (S : IwahoriModel.SG.Sh i s₀) (ω : UnitaryShimuraModels.Coc S.X)
-  (_ : IwahoriModel.SG.HodgeBundleLieFrames S ω) (XC : EtaleCohomologyTheory.SmallScheme₂) (fC : XC ⟶ Sp ℂ) (b : XC ⟶ S.X), UnitaryLift.Unr F → Function.Injective s₀ →
-  Function.Injective ψ → ψ.comp s₀ = c.sC → i.Ok s₀ → 4 * Rank.r + 10 ≤ i.n → i.r = 0 → IsPullback b fC S.f (specMapOfRingHom₂ ψ) →
-  ∃ (u : UnitaryCusps.Unif F fC ω b) (xj : u.J → GUa F), (∀ j Z, UnitaryCusps.IsNeg Z → IsUniformisedPoint c S ψ Z (xj j) (u.π j Z ≫ b)) ∧
-    ∀ j (γ : GL (UnitaryLift.EvenUnitaryIndex Rank.r) F), γ ∈ u.Γ j ↔ γ ∈ GUq F ∧ ∃ k ∈ Kof c i, rationalToAdelicGL₂ γ * (xj j).1 = (xj j).1 * k.1
 def IsReps (c : UnitaryPELSetting F) (i : IwahoriModel.SG.Lev c.D) {J : Type} (x : J → GUa F) : Prop :=
   (∀ g : GUa F, ∃ j, ∃ γ ∈ GUq F, ∃ k ∈ Kof c i, g.1 = rationalToAdelicGL₂ γ * (x j).1 * k.1) ∧
   ∀ j j', ∀ γ ∈ GUq F, ∀ k ∈ Kof c i, (x j).1 = rationalToAdelicGL₂ γ * (x j').1 * k.1 → j = j'
@@ -503,11 +492,6 @@ open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 noncomputable section
 namespace IwahoriModel
-def HeckeUniformisationNegative : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitaryPELSetting F) (i i' : IwahoriModel.SG.Lev c.D)
-  (S : IwahoriModel.SG.Sh i c.sC) (S' : IwahoriModel.SG.Sh i' c.sC) (δ : c.D.G) (a : S'.X ⟶ S.X),
-  (∀ (p p' : IwahoriModel.SG.InfiniteLevelPoint c.D c.sC) (o : IwahoriModel.SG.NaiveModuliObject i' ℂ) (o' : IwahoriModel.SG.NaiveModuliObject i ℂ) (y : Sp ℂ ⟶ S'.X), IwahoriModel.SG.Rel δ p p' →
-    IwahoriModel.SG.IsImageAtLevel i' p o → IwahoriModel.SG.IsImageAtLevel i p' o' → y ≫ S'.c = S'.pt (RingHom.id ℂ) o → y ≫ a ≫ S.c = S.pt (RingHom.id ℂ) o') →
-  ∀ Z (x : GUa F) y, UnitaryCusps.IsNeg Z → PtOf c i' S' Z x y → PtOf c i S Z (x * c.eG δ) (y ≫ a)
 namespace RelOfUniformization
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 theorem rel_of_translate (ui : UnIff) (c : UnitaryPELSetting F) {p p' : IwahoriModel.SG.InfiniteLevelPoint c.D c.sC} {Z : UnitaryCusps.InfiniteFrame F} {x : GUa F} (δ : c.D.G)
@@ -518,15 +502,6 @@ theorem rel_of_translate (ui : UnIff) (c : UnitaryPELSetting F) {p p' : IwahoriM
     simp [UnitaryCusps.changeFrame₂, UnitaryCusps.actF]
   · simp [rationalToAdelicGL₂]
 end RelOfUniformization
-theorem hkU (ui : UnIff) (us : UniformisationSurjective) (en : IwahoriModel.SG.Entry) : HeckeUniformisationNegative := by
-  intro F _ _ _ c i i' S S' δ a ha Z x y hZ ⟨_, p, o, hl, hu, hy⟩
-  obtain ⟨p', hu'⟩ := us F c Z (x * c.eG δ) hZ
-  obtain ⟨o', hl'⟩ := en _ c.D ℂ c.sC i p'
-  have e := ha p p' o o' y (RelOfUniformization.rel_of_translate ui c δ hZ hu hu') hl hl' hy
-  refine ⟨?_, p', o', hl', hu', by rw [Category.assoc]; exact e⟩
-  show (y ≫ a) ≫ S.c ≫ S.π = _
-  rw [show (y ≫ a) ≫ S.c ≫ S.π = (y ≫ a ≫ S.c) ≫ S.π by simp only [Category.assoc], e, S.pt_over]
-  simp
 end IwahoriModel
 end
 end
@@ -546,10 +521,6 @@ def principalLevel₃ {k : Type} [Field k] [NumberField k] (D : Dat k) (n t : �
   ht := ht
   hm := Nat.one_pos
   hx := fun s => Fin.elim0 s
-def V4All : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], UnitaryLift.Unr F → UnitaryCusps.Codim F → ∀ (c : IwahoriModel.UnitaryPELSetting F)
-  (sQ : 𝓞 c.k →+* AlgebraicClosure ℚ) (σ : AlgebraicClosure ℚ →+* ℂ), σ.comp sQ = c.sC → ∀ p : ℕ, p.Prime →
-  ∃ t : ℕ, ∃ ht : 4 ≤ t, ∃ m : ℕ, 0 < m ∧ ∀ (n : ℕ) (hn : 4 * Rank.r + 10 ≤ n), m ∣ n →
-    SmoothModelData (Rank.r ^ 2 * Fintype.card (InfinitePlace F)) p c.D (principalLevel₃ c.D n t (by omega) ht) sQ σ
 end IwahoriModel.SG
 end
 end

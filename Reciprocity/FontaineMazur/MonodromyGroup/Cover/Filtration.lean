@@ -143,29 +143,6 @@ theorem exists_dist_le (h : V.Generates 𝓠) (hy : V.IsCoverFilt y) (pos : 0 < 
   linarith [dist_triangle4 (y κ u) ((y κ u).truncate R) ((y κ' v).truncate R) (y κ' v), near κ u, near κ' v,
     dist_comm (y κ u) ((y κ u).truncate R)]
 
-theorem exists_htLE (h : V.Generates 𝓠) (hy : V.IsCoverFilt y) (pos : 0 < ε) :
-    ∃ k R : ℝ, ∀ κ u, ∃ x, dist x (y κ u) ≤ ε ∧ x.IsBounded R ∧ HtLE x (k * exp u) := by
-  obtain ⟨s, hs, rfl⟩ : ∃ s : ℝ≥0, 0 < s ∧ 3 * (s : ℝ) = ε :=
-    ⟨(ε / 3).toNNReal, by simpa, by rw [coe_toNNReal _ (by positivity)]; ring⟩
-  obtain ⟨R, hR, near⟩ := hy.exists_truncate h (show (0 : ℝ) < s from hs)
-  obtain ⟨N, long⟩ := exists_nat_ge (2 * R / s : ℝ)
-  have hN : (0 : ℝ) < N := lt_of_lt_of_le (by positivity) long
-  rw [div_le_iff₀ (by positivity)] at long
-  obtain ⟨θ, tame⟩ := ((finite_Iio N).eventually_all.2 fun k _ => OnCover.uniform
-    (y := fun κ u => Grid.steps s R ((y κ u).truncate R) k) (hy.truncate h R _) (show 0 < (N : ℝ)⁻¹ ^ 2 by positivity)).exists
-  refine ⟨s * N / θ, |(R : ℝ)| + N * s, fun κ u => ?_⟩
-  choose! T close deg using fun k lt => (tame k lt κ u).height
-  refine ⟨gridFilt s (-R) N T, ?_, Grid.isBounded hs, ?_⟩
-  · have a := Grid.dist_le (s := s) (c := -R) close
-    rw [sqrt_sq (by positivity), mul_inv_cancel₀ hN.ne'] at a
-    exact (dist_triangle4 ..).trans ((add_le_add_three a
-      (Grid.dist_steps_le G.dim_eq (RealFiltration.isBounded_truncate ..) hs long) (near κ u)).trans_eq (by ring))
-  · have sum (n : ℕ) (le : n ≤ N) : HtLE (runningSum (fun k => RealFiltration.indicator (T k)) n) (n * (exp u / θ)) := by
-      induction n with
-      | zero => simpa using htLE_zero
-      | succ n ih => exact ((ih (by omega)).coneAdd (htLE_indicator.2 (deg n le))).mono (le_of_eq (by push_cast; ring))
-    exact (((sum N le_rfl).smul s).translate _).mono (le_of_eq (by ring))
-
 theorem congruent (h : V.Generates 𝓠) (hy : V.IsCoverFilt y) : V.FiltCongruent atTop y := hy.congruent_of h fun _ k => k.congruent
 
 theorem congruent_at (base : G.HasBaseCurve P) (h : V.IsExactCover G 𝓠) (hy : V.IsCoverFilt y) (hp : p.Prime)

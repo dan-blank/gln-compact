@@ -146,25 +146,4 @@ theorem spanned_of_finite {F K : Type*} [Field F] [Field K] [Algebra F K] [Finit
     simpa [mul_comm] using hker (Submodule.subset_span hx)) 1
   exact hp (by simpa [h1] using this)
 
-theorem Spanned.exists_period [Nontrivial V] (h : Spanned a τ) {c : I → Q}
-    (hc : ∀ i v, τ i v = c i • v) : ∃ x : B, x ≠ 0 ∧ ∀ i, algebraMap Q B (c i) * a i x = x := by
-  obtain ⟨v, hv⟩ := exists_ne (0 : V)
-  obtain ⟨p, hp⟩ := Module.Projective.exists_dual_eq_one Q hv
-  let q : B ⊗[Q] V →ₗ[B] B := (Algebra.linearMap Q B ∘ₗ p).liftBaseChange B
-  by_contra! hno
-  have : Submodule.span B (invariants a τ) ≤ LinearMap.ker q := Submodule.span_le.2 fun d hd => by
-    by_contra h0
-    obtain ⟨i, hi⟩ := hno (q d) h0
-    apply hi
-    conv_rhs => rw [← hd i]
-    clear hd hi h0
-    induction d using TensorProduct.induction_on with
-    | zero => simp
-    | tmul x v =>
-      rw [TensorProduct.map_tmul, hc]
-      simp only [q, LinearMap.liftBaseChange_tmul]
-      simp [Algebra.smul_def]; ring
-    | add x y hx hy => simp only [map_add, mul_add, hx, hy]
-  simpa [q, hp] using this (spanned_iff.1 h v)
-
 end FontaineMazurTheory.Checks.DeRhamExamples

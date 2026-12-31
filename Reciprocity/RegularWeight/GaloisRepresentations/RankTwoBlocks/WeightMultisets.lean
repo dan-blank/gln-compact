@@ -157,46 +157,9 @@ def ExistsAdmissibleTower : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p �
   (P₀ : Ideal Zb) (W : WeierstrassCurve Qb) (N : Fld), CurveTowerHypotheses ι L M Z σ B₀ U w a b Y πY Un an bn P₀ W → FiniteDimensional ℚ N → GalOver M N →
   ∃ (L₁ : Fld) (_ : NumberField (M ⊔ L₁ : Fld)), IsAdmissibleCurveTower p L M Z B₀ Un an bn L₁ ∧ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld) ≤ Gal N ∧ ∀ P ∈ Un, Ine P ⊓ Gal (M ⊔ L₁ : Fld) ≤ Gal N
 
-def TateModuleLocalFacts : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ)
-  (P₀ : Ideal Zb) (W : WeierstrassCurve Qb), CurveTowerHypotheses ι L M Z σ B₀ U w a b Y πY Un an bn P₀ W → ∃ (E : Rep 2 (Ol p)) (N : Fld), TmZ p M W E ∧ FiniteDimensional ℚ N ∧ GalOver M N ∧
-  ∀ (L₁ : Fld) [NumberField (M ⊔ L₁ : Fld)], IsAdmissibleCurveTower p L M Z B₀ Un an bn L₁ → Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld) ≤ Gal N → (∀ P ∈ Un, Ine P ⊓ Gal (M ⊔ L₁ : Fld) ≤ Gal N) →
-    (∀ P ∈ Un, InertiaImageInfinite (M ⊔ L₁ : Fld) P E) ∧ InertiaImageInfinite (M ⊔ L₁ : Fld) P₀ E ∧ (∀ x ∈ Gal L, x ∉ Gal M → Unram (M ⊔ L₁ : Fld) P₀ (cjR x E)) ∧
-    (∀ g ∈ Ine P₀ ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0) ∧ (∀ P ∈ Un, ∀ g ∈ Ine P ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0)
-
-def TateModuleBigPolarisedWeilPairing : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ)
-  (P₀ : Ideal Zb) (W : WeierstrassCurve Qb), CurveTowerHypotheses ι L M Z σ B₀ U w a b Y πY Un an bn P₀ W → ∀ E : Rep 2 (Ol p), TmZ p M W E → ∀ (L₁ : Fld) [NumberField (M ⊔ L₁ : Fld)], IsAdmissibleCurveTower p L M Z B₀ Un an bn L₁ →
-  StrIrr (M ⊔ L₁ : Fld) E ∧ HasBigAdjointImage (M ⊔ L₁ : Fld) E ∧ IsSymmetricallyPolarised (M ⊔ L₁ : Fld) 1 E
-
-def TateModuleAutomorphyOverTower : Prop := ∀ (p s : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M Z : Fld) [NumberField L] [NumberField M] (I : Type)
-  [Fintype I] (σ : I → G) (B₀ : Finset ℕ) (U : Fin s → Set (Ideal Zb)) (w : Fin s → ℤ) (a b : Fin s → (Qb →+* Ql p) → ℤ)
-  (Y : Fin s → Rep 2 (Ol p)) (πY : Fin s → Cusp M (Fin 2)) (Un : Set (Ideal Zb)) (an bn : (Qb →+* Ql p) → ℤ)
-  (P₀ : Ideal Zb) (W : WeierstrassCurve Qb), CurveTowerHypotheses ι L M Z σ B₀ U w a b Y πY Un an bn P₀ W → ∀ E : Rep 2 (Ol p), TmZ p M W E → ∀ (L₁ : Fld) [NumberField (M ⊔ L₁ : Fld)], IsAdmissibleCurveTower p L M Z B₀ Un an bn L₁ →
-  (∀ P ∈ Un, ∀ g ∈ Ine P ⊓ Gal (M ⊔ L₁ : Fld), ((gen E g).val - 1) ^ 2 = 0) → ∃ (μ : HodgeTateWeightFamily p) (πE : Cusp (M ⊔ L₁ : Fld) (Fin 2)), Aut (M ⊔ L₁ : Fld) ι (AutomorphyLifting.E.hf 2) μ E πE ∧ (∀ P ∈ Un, HasIwahoriFixedVector πE P) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → P ∉ Un → Sph πE P
-
 namespace CurveTowerAssembly
 
 theorem galLe {M K : Fld} (h : M ≤ K) : Gal K ≤ Gal M := IntermediateField.fixingSubgroup_antitone h
-
-theorem towerForCurveSplit_of (h₁ : ExistsAdmissibleTower) (h₂ : TateModuleLocalFacts) (h₃ : TateModuleBigPolarisedWeilPairing) (h₄ : TateModuleAutomorphyOverTower) : TowerForCurveSplit := by
-  intro p s _ ι L M Z _ _ I _ σ B₀ U w a b Y πY Un an bn P₀ W h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 hW
-  have hH : CurveTowerHypotheses ι L M Z σ B₀ U w a b Y πY Un an bn P₀ W := ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24, hW⟩
-  obtain ⟨E, N, hE, hN, hGN, hloc⟩ := h₂ p s ι L M Z I σ B₀ U w a b Y πY Un an bn P₀ W hH
-  obtain ⟨L₁, iK, hA, hI, hIU⟩ := h₁ p s ι L M Z I σ B₀ U w a b Y πY Un an bn P₀ W N hH hN hGN
-  obtain ⟨l1, l2, l3, l4, l5⟩ := hloc L₁ hA hI hIU
-  obtain ⟨g1, g2, g3⟩ := h₃ p s ι L M Z I σ B₀ U w a b Y πY Un an bn P₀ W hH E hE L₁ hA
-  obtain ⟨μ, πE, u1, u2, u3⟩ := h₄ p s ι L M Z I σ B₀ U w a b Y πY Un an bn P₀ W hH E hE L₁ hA l5
-  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := hA
-  have hMK : M ≤ (M ⊔ L₁ : Fld) := le_sup_left
-  have hY : ∀ x ∈ Gal L, ∀ t, Unram (M ⊔ L₁ : Fld) P₀ (cjR x (Y t)) :=
-    fun x hx t g hg => h24 x hx t g ⟨hg.1, galLe hMK hg.2⟩
-  refine ⟨L₁, iK, μ, E, πE, a1, a2, a3, a4, a5, a6, a7, a8, ?_, ⟨h20, h21, h22, l2, l3, hY⟩, l4⟩
-  exact { fd := a9, galoisOver := h4, mle := hMK, aut := u1, stronglyIrreducible := g1, big := g2, pol := g3, nz := l1, iwahoriAtPrimes := u2,
-          sph := u3, priv := ⟨P₀, h20, h21, h22, l2, l3, hY⟩, old := fun t => ⟨(h10 t).aut.att.1, (h10 t).big⟩ }
 
 end CurveTowerAssembly
 
@@ -610,31 +573,5 @@ end TowerSplitAtPrescribedPlaces
 
 end DeRhamReciprocity.F.TateModuleStatements
 
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F.IwahoriBaseChangeGram
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-
-def IwahoriSolubleBaseChange : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (π : Cusp K (Fin 2))
-  (r : Rep 2 (Ol p)) (P : Ideal Zb) (m : ℕ), Fd K → IsUnitaryConjSelfDual π → π.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent π ι (AutomorphyLifting.E.hf 2) r →
-  AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen r) → P.IsMaximal → Spl K P → (p : Zb) ∉ P → HasIwahoriFixedVector π P →
-  ∃ (L : Fld) (_ : NumberField L) (πL : Cusp L (Fin 2)), K ≤ L ∧ Fd L ∧ IsUnitaryConjSelfDual πL ∧ πL.IsRegularAlgebraic ∧
-    AutomorphyLifting.E.IsAttachedHalfExponent πL ι (AutomorphyLifting.E.hf 2) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L) (gen r) ∧ Spl L P ∧ HasIwahoriFixedVector πL P ∧
-    Ine P ⊓ Gal K ≤ Gal L ∧ GaloisComparison.qq L P ≡ 1 [MOD p ^ m]
-
-def IwahoriHeckeInterpolation : Prop := ∀ (p : ℕ) [Fact p.Prime], ∃ b : ℕ, ∀ (ι : Ql p ≃+* ℂ) (L : Fld) [NumberField L]
-  (πL : Cusp L (Fin 2)) (r : Rep 2 (Ol p)) (P : Ideal Zb) (k : ℕ), Fd L → IsUnitaryConjSelfDual πL → πL.IsRegularAlgebraic →
-  AutomorphyLifting.E.IsAttachedHalfExponent πL ι (AutomorphyLifting.E.hf 2) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L) (gen r) → P.IsMaximal → Spl L P → (p : Zb) ∉ P → HasIwahoriFixedVector πL P →
-  GaloisComparison.qq L P ≡ 1 [MOD p ^ (k + b)] → ∀ g ∈ Ine P ⊓ Gal L,
-    (r g).val.trace - 2 ∈ Ideal.span {((p : Ol p) ^ k)} ∧ (r g).val.det - 1 ∈ Ideal.span {((p : Ol p) ^ k)}
-
-end DeRhamReciprocity.F.IwahoriBaseChangeGram
 end
 end

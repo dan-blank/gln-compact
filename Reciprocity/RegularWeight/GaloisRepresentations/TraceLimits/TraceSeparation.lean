@@ -1073,79 +1073,12 @@ end WeightedShifting
 end
 end
 section
-open NumberField
-open AdelicSymplecticBasics (Pl)
-open UnitaryLift (cP)
-open CharactersWithLocalConditions
-set_option linter.unusedVariables false
-open scoped Classical
-noncomputable section
-namespace WeightedShifting
-namespace ChebotarevPlaceSelection
-
-def primesUnderPlaces₂ {F : Fld} [NumberField F] (S : Finset (Pl F)) : Finset ℕ :=
-  S.biUnion fun s => (Ideal.absNorm s.asIdeal).primeFactors
-
-lemma prime_of_mem_primesUnderPlaces {F : Fld} [NumberField F] (S : Finset (Pl F)) : ∀ q ∈ primesUnderPlaces₂ S, q.Prime := by
-  intro q hq
-  simp only [primesUnderPlaces₂, Finset.mem_biUnion] at hq
-  obtain ⟨s, -, hs⟩ := hq
-  exact Nat.prime_of_mem_primeFactors hs
-
-lemma not_mem_of {F : Fld} [NumberField F] {S : Finset (Pl F)} {P : Ideal Zb} [hP : P.IsMaximal]
-    (hB : ∀ q ∈ primesUnderPlaces₂ S, (q : Zb) ∉ P) {w : Pl F} (hw : ∀ n : ℕ, (n : 𝓞 F) ∈ w.asIdeal → (n : Zb) ∈ P) :
-    w ∉ S := by
-  intro hs
-  have h0 : Ideal.absNorm w.asIdeal ≠ 0 := by
-    rw [Ne, Ideal.absNorm_eq_zero_iff]; exact w.ne_bot
-  have hm := hw _ (Ideal.absNorm_mem w.asIdeal)
-  rw [← Nat.prod_factorization_pow_eq_self h0] at hm
-  rw [Nat.cast_finsuppProd] at hm
-  obtain ⟨q, hq, hq'⟩ := (hP.isPrime.prod_mem_iff).1 hm
-  have hqP : (q : Zb) ∈ P := hP.isPrime.mem_of_pow_mem _ (by simpa using hq')
-  refine hB q ?_ hqP
-  simp only [primesUnderPlaces₂, Finset.mem_biUnion]
-  exact ⟨w, hs, by simpa [Nat.support_factorization] using hq⟩
-
-
-theorem chebotarev_exists_inv_frobenius_mem_coset {F E₀ : Fld} [NumberField F] [IsCMField F] (hb : UnitarySimilitudeShimura.Base F E₀) (S : Finset (Pl F)) (M : Fld)
-    [FiniteDimensional ℚ M] (hFM : F ≤ M) (hM : ∀ x : G, ∀ h ∈ Gal M, x * h * x⁻¹ ∈ Gal M) {g : G} (hg : g ∈ Gal F) :
-    ∃ (w : Pl F) (P : Ideal Zb) (φ : G) (hw : w ∉ S ∧ cP w ≠ w) (hw' : cP w ∉ S ∧ cP (cP w) ≠ cP w),
-      UnitarySimilitudeShimura.SplitE E₀ w ∧ TameTaylorWilesSystems.Ov w P ∧ IsFrob F P φ ∧ φ⁻¹ * g ∈ Gal M := by
-  obtain ⟨P, hP, hB, hs, φ, hφ, hφg⟩ := UnitarySimilitudeShimura.E.chebotarev_degreeOne_split hb hg M hFM hM (primesUnderPlaces₂ S) (prime_of_mem_primesUnderPlaces S)
-  have hne : cP (placeUnderMaximalIdeal₃ F P) ≠ placeUnderMaximalIdeal₃ F P := by
-    intro e
-    obtain ⟨x, hx, -, hx'⟩ := hs
-    exact hx' (by rw [show AutomorphyLiftingStatement.conjPlace F (placeUnderMaximalIdeal₃ F P) = placeUnderMaximalIdeal₃ F P from e]; exact hx)
-  have m1 : placeUnderMaximalIdeal₃ F P ∉ S := not_mem_of hB fun n hn => (nat_mem_under F P n).1 hn
-  have m2 : cP (placeUnderMaximalIdeal₃ F P) ∉ S := not_mem_of hB fun n hn =>
-    (nat_mem_under F P n).1 ((UnitarySimilitudeShimura.E.nat_mem_cPl _ n).1 hn)
-  refine ⟨placeUnderMaximalIdeal₃ F P, P, φ, ⟨m1, hne⟩, ⟨m2, by rw [UnitaryLift.conjPlace_conjPlace₆]; exact hne.symm⟩, hs, ⟨hP, rfl⟩, hφ, hφg⟩
-
-theorem frobAp : FrobAp := by
-  intro F _ _ E₀ M S g hb hM hg
-  obtain ⟨M', hM'fd, hle, hn⟩ := CharactersWithLocalConditions.exists_normal (F ⊔ M)
-  obtain ⟨w, P, φ, hw, hw', hs, hOv, hφ, hφg⟩ :=
-    chebotarev_exists_inv_frobenius_mem_coset hb S M' (le_sup_left.trans hle) hn (inv_mem hg)
-  refine ⟨w, P, φ, hw.1, hw'.1, hw.2, hs, UnitarySimilitudeShimura.E.splitE_c hb.iq hs, hOv, hφ, ?_⟩
-  have h1 : g * φ ∈ Gal M' := by simpa [mul_inv_rev] using inv_mem hφg
-  have h2 : φ * g ∈ Gal M' := by simpa [mul_assoc] using hn g⁻¹ _ h1
-  exact CharactersWithLocalConditions.Gal_anti (le_sup_right.trans hle) h2
-
-end ChebotarevPlaceSelection
-end WeightedShifting
-end
-end
-section
 namespace WeightedShifting
 
 theorem galoisClosureOfFinitePoints_holds : ClosureOfFinitelyManyPoints := GaloisClosureCondition.galoisClosureOfFinitePoints_proof
 
 theorem finOne_of (hC : ClosureOfFinitelyManyPoints) (hF : FrobAp) (hP : HeckePowerPolynomialStatement.FrobeniusPowerNormPolynomial) : FinOne := PadicIntegerInclusion.finOne hC hF hP
 
-theorem frobAp_loc : FrobAp := ChebotarevPlaceSelection.frobAp
-
-theorem finOne_of_powN (hP : HeckePowerPolynomialStatement.FrobeniusPowerNormPolynomial) : FinOne := finOne_of galoisClosureOfFinitePoints_holds frobAp_loc hP
 end WeightedShifting
 end
 section
@@ -1298,36 +1231,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-def LimW : Prop := ∀ (a b : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
-  (c : ℕ) (j₀ : ℤ) (S : ℕ → Finset (Pl F)) (U : Ultrafilter ℕ) (E E' : Cf p) (hE : E ≤ E') (Kn : ℕ → ℕ)
-  (x : ∀ n, MvPolynomial (IxG (a + b) (S n)) (OE E) →+* FramedDeformation.Trc E' (Kn n)) (J₁ J₂ : ℕ → ℤ → Type) (_ : ∀ n j, Fintype (J₁ n j))
-  (_ : ∀ n j, Fintype (J₂ n j)) (X₁ : ∀ n j, J₁ n j → GPt p ι E₀ (2 * a) (S n)) (X₂ : ∀ n j, J₂ n j → GPt p ι E₀ (2 * b) (S n))
-  (ρ : (ℕ → G) → Matrix (Fin (a + b)) (Fin (a + b)) (Ql p)),
-  0 < a → 0 < b → UnitarySimilitudeShimura.Base F E₀ → (∀ n, ∀ w ∈ S n, cP w ≠ w ∧ cP w ∈ S n) → (∀ n, UnitaryTraceFormula.ovP F p ⊆ S n) →
-  (U : Filter ℕ) ≤ Filter.cofinite → Filter.Tendsto Kn (U : Filter ℕ) Filter.atTop →
-  (∀ n o, x n (MvPolynomial.C o) = NormFunctor.mkT E' (Kn n) (NormFunctor.incO hE o)) → (∀ n j i, UnrOff (S n) (X₁ n j i).r) →
-  (∀ n j i, UnrOff (S n) (X₂ n j i).r) →
-  (∀ γ γ' : ℕ → G, (∀ n, γ n ∈ Gal F) → (∀ n, γ' n ∈ Gal F) → ρ (γ * γ') = ρ γ * ρ γ') →
-  Submodule.span (Ql p) (ρ '' {γ | ∀ n, γ n ∈ Gal F}) = ⊤ →
-  (∀ K : ℕ, ∃ (ρn : ℕ → G → Matrix (Fin (a + b)) (Fin (a + b)) (Ol p)) (M : ℕ → Fld), (∀ n, FiniteDimensional ℚ (M n)) ∧
-    (∀ᶠ n in (U : Filter ℕ), ∀ g ∈ Gal F, ∀ g' ∈ Gal F, g⁻¹ * g' ∈ Gal (M n) →
-      ∀ i i', ‖(((ρn n g i i' : Ol p) : Ql p) - ((ρn n g' i i' : Ol p) : Ql p))‖ ≤ ‖(p : Ql p)‖ ^ K) ∧
-    ∀ γ : ℕ → G, (∀ n, γ n ∈ Gal F) → ∀ᶠ n in (U : Filter ℕ), ∀ i i',
-      ‖((ρn n (γ n) i i' : Ol p) : Ql p) - ρ γ i i'‖ ≤ ‖(p : Ql p)‖ ^ K) →
-  (∀ j, j₀ ≤ j → j ≤ j₀ + 2 * ((a + b : ℕ) : ℤ) + 1 → ∀ᶠ n in (U : Filter ℕ),
-    KillsContractedIdeal (m := a + b) (S := S n) (x n) ((((galoisPointVanishingIdeal p ι (X₁ n j)).map (siegelSatake p a (S n) j)).map (rename Sum.inl) ⊔
-      ((galoisPointVanishingIdeal p ι (X₂ n j)).map (siegelSatake p b (S n) j)).map (rename Sum.inr)).comap (parabolicSatake p a b (S n)))) →
-  (∀ (w : ℕ → Pl F) (hw : ∀ n, w n ∈ ComparisonPlaces₃ p c E₀ (S n)) (P : ℕ → Ideal Zb) (φ : ℕ → G), (∀ n, TameTaylorWilesSystems.Ov (w n) (P n) ∧ IsFrob F (P n) (φ n)) →
-    ∀ k : ℕ, ∀ᶠ n in (U : Filter ℕ), ∃ o : OE E',
-      Ideal.Quotient.mk _ o = x n (MvPolynomial.X (⟨w n, (hw n).1, (hw n).2.1⟩, ⟨1 % (a + b + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩, true)) ∧
-      ‖(o : Ql p) - (ρ fun n => (φ n)⁻¹).trace‖ ≤ ‖(p : Ql p)‖ ^ k) →
-  ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : CharZero L) (ι' : Ql p →+* L) (a₁ a₂ : ℕ)
-    (A₁ : ↥(Subgroup.pi Set.univ fun _ : ℕ => Gal F) →* Matrix (Fin a₁) (Fin a₁) L) (A₂ : ↥(Subgroup.pi Set.univ fun _ : ℕ => Gal F) →* Matrix (Fin a₂) (Fin a₂) L)
-    (D' : ↥(Subgroup.pi Set.univ fun _ : ℕ => Gal F) →* Matrix (Fin (a + b)) (Fin (a + b)) L) (ψ : ↥(Subgroup.pi Set.univ fun _ : ℕ => Gal F) →* Lˣ),
-    0 < a₁ ∧ 0 < a₂ ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep A₁ ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep A₂ ∧ AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep D' ∧
-    (∀ e : ℕ, 0 < e → e ≤ (a₁ + a₂ + (a + b)) ^ 2 → ψ ^ e ≠ 1) ∧
-    (∀ g, ψ g ≠ 1 → (A₁ g).trace + (A₂ g).trace = (D' g).trace) ∧
-    ∀ g, (D' g).trace = ι' (ρ (g : ℕ → G)).trace
 def DirectSumSemisimple₂ : Prop := ∀ (L H : Type) [Field L] [Group H] (a₁ a₂ n : ℕ) (A₁ : H →* Matrix (Fin a₁) (Fin a₁) L)
   (A₂ : H →* Matrix (Fin a₂) (Fin a₂) L), a₁ + a₂ = n → AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep A₁ → AutomorphicRepresentationsGL.GaloisRepresentationBasics.IsSemisimpleMatrixRep A₂ →
   ∃ (D : H →* Matrix (Fin n) (Fin n) L) (I : Matrix (Fin n) (Fin a₁) L) (Pm : Matrix (Fin a₁) (Fin n) L),

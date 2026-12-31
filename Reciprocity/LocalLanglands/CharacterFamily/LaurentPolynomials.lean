@@ -16,9 +16,6 @@ theorem ev_fs (L : Multiset (ℂ × ℤ)) : ∃ f : ℤ →₀ ℂ, ∀ g : ℤ 
     refine ⟨Finsupp.single a.2 a.1 + f, fun g => ?_⟩
     rw [Finsupp.sum_add_index' (fun _ => zero_mul _) (fun _ _ _ => add_mul _ _ _), Finsupp.sum_single_index (zero_mul _),
       Multiset.map_cons, Multiset.sum_cons, hf]
-theorem fs_ev (f : ℤ →₀ ℂ) : ∃ L : Multiset (ℂ × ℤ), ∀ g : ℤ → ℂ, (L.map fun a => a.1 * g a.2).sum = f.sum fun m a => a * g m :=
-  ⟨f.support.val.map fun m => (f m, m), fun g => by rw [Multiset.map_map]; rfl⟩
-
 theorem ev_add (L L' : Multiset (ℂ × ℤ)) (t : ℂ) : ev (L + L') t = ev L t + ev L' t := by simp [ev]
 theorem ev_mul (L L' : Multiset (ℂ × ℤ)) : ∃ N, ∀ t, t ≠ 0 → ev N t = ev L t * ev L' t := by
   induction L using Multiset.induction_on with

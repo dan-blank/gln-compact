@@ -464,8 +464,6 @@ namespace NonPolarizableAndCovers.X
 
 theorem idS_holds (p : ℕ) [Fact p.Prime] : IdS p := NonPolarizableAndCovers.DualSemistable.idS_of_prime p
 
-theorem idS_of_idFin (p : ℕ) [Fact p.Prime] (_h : SemistableCompatibility.T.IdFin p) : IdS p := idS_holds p
-
 theorem localGlobalCompatReduction_holds : LocalGlobalCompatReduction := by
   intro hA2 hId hLocM hFr hLat hCls hPtU hFin hGal hPl hLev L _ _ l _ ι E₀ m P wt S α r w v v' hD hw hs hs' j f
     hj hq

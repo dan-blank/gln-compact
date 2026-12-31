@@ -626,13 +626,6 @@ theorem bT_map_eq_bT_map {R S : Type} [Zero R] [Zero S] (M : Matrix (Fin m) (Fin
 theorem bT_smul_eq_smul {R : Type} [CommRing R] (c : R) (M : Matrix (Fin m) (Fin m) R) : bT o (c • M) = c • bT o M := by
   ext l l'; simp only [bT_apply_eq_ite, Matrix.smul_apply]; split_ifs <;> simp
 
-theorem bT_add_eq_add {R : Type} [CommRing R] (M M' : Matrix (Fin m) (Fin m) R) : bT o (M + M') = bT o M + bT o M' := by
-  ext l l'; simp only [bT_apply_eq_ite, Matrix.add_apply]; split_ifs <;> simp
-
-theorem bT_finset_sum {R ι : Type} [CommRing R] (s : Finset ι) (M : ι → Matrix (Fin m) (Fin m) R) :
-    bT o (∑ k ∈ s, M k) = ∑ k ∈ s, bT o (M k) := by
-  ext l l'; simp only [bT_apply_eq_ite, Matrix.sum_apply]; split_ifs <;> simp
-
 theorem bT_diagonal {R : Type} [CommRing R] (d : Fin m → R) :
     bT o (Matrix.diagonal d) = Matrix.diagonal fun l => d (o l).2 := by
   ext l l'

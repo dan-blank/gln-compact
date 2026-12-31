@@ -22,9 +22,6 @@ theorem contact_le_gap (hA : A.FinDeg) (hB : B.FinDeg) (h : 0 ≤ δ) : contact 
   have := liouville hA hB h
   unfold gap; linarith
 
-theorem gap_nonneg (hA : A.FinDeg) (hB : B.FinDeg) : 0 ≤ gap A B := by
-  simpa using contact_le_gap hA hB le_rfl
-
 theorem relVal_join_le {L : Type*} [Lattice L] [ValuedLattice L] (a b c : L) :
     relVal (a ⊔ b) c ≤ relVal a c + relVal b c := by
   have := relVal_inf_add_relVal_sup_le a c b c
@@ -128,8 +125,6 @@ variable (hA : A.FinDeg) (hB : B.FinDeg) (hA' : A'.FinDeg) (hB' : B'.FinDeg)
 include hA hB hA' hB'
 
 theorem finDeg_common : (common A B A' B').FinDeg := by unfold common; fin_deg
-
-theorem excess_nonneg : 0 ≤ excess A B A' B' := gap_nonneg (finDeg_common hA hB hA' hB') (by fin_deg)
 
 theorem excess_eq : excess A B A' B' = val A' * ((A ⊔ B).deg - B.deg) + (val (A ⊔ B) - val B) * A'.deg +
     ((1 - val (A ⊔ B)) * (A' ⊓ B').deg - val (A' ⊓ B') * (A ⊔ B).deg) +

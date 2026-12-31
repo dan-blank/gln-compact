@@ -31,12 +31,6 @@ theorem cs_one (he : CompleteOrthogonalIdempotents e) : cs e (fun _ => (1 : Matr
   unfold cs
   rw [← Finset.sum_smul, he.complete, one_smul]
 
-theorem cs_add (x y : ZMod F → Matrix (Fin m) (Fin m) B) : cs e x + cs e y = cs e (fun ψ => x ψ + y ψ) := by
-  simp [cs, smul_add, Finset.sum_add_distrib]
-
-theorem cs_sub (x y : ZMod F → Matrix (Fin m) (Fin m) B) : cs e x - cs e y = cs e (fun ψ => x ψ - y ψ) := by
-  simp [cs, smul_sub, Finset.sum_sub_distrib]
-
 theorem cs_smul (c : B) (x : ZMod F → Matrix (Fin m) (Fin m) B) : c • cs e x = cs e (fun ψ => c • x ψ) := by
   simp [cs, Finset.smul_sum, smul_comm c]
 
@@ -134,8 +128,6 @@ theorem cyclicProduct_smul {R : Type} [CommRing R] {m : ℕ} (a : ZMod F → Mat
 variable [NeZero F]
 
 def cyc (a b : ZMod F → M) (X0 : M) (ψ : ZMod F) : M := cyclicRecursion a b X0 ψ.val
-
-theorem cyc_zero (a b : ZMod F → M) (X0 : M) : cyc a b X0 0 = X0 := by simp [cyc, cyclicRecursion]
 
 theorem cyc_rel (a b : ZMod F → M) (X0 : M) (h : cyclicRecursion a b X0 F = X0) (ψ : ZMod F) :
     cyc a b X0 ψ = a ψ * cyc a b X0 (ψ - 1) * b ψ := by

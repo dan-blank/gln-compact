@@ -96,57 +96,6 @@ end WeightedShifting
 end
 end
 section
-open NumberField
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
-open IwahoriModel (Rank)
-open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-open scoped Classical
-noncomputable section
-namespace WeightedShifting
-namespace SiegelLatticeAssembly
-open SiegelDataStatements
-theorem assemble (hY : SgY) (hM : SgM) (hS : RationalSiegelMapsToAdelic) (hC : SiegelProjectionCompatible) (hU : SiegelProjectionSurjective) (hT : SiegelUnipotentPowerMem) (hD : SiegelRadicalStrongApproximation)
-    (hL : PLatSub) : SiegDat := by
-  intro _ F _ _ p _ k S w₀ m J lam X pr prq hk hunr hspl hov hw hfs htop hmc hkm hdeep hpr hprq
-  have H : Hy F p k S w₀ m J lam X pr prq := ⟨hk, hunr, hspl, hov, hw, hfs, htop, hmc, hkm, hdeep, hpr, hprq⟩
-  obtain ⟨R, hR, y, hRe, hy, hy0, hpl⟩ := hY F p k S w₀ m J lam X pr prq H
-  obtain ⟨ΓM, π, hπ, hπs, hle, hnorm, hdeepM⟩ := hM F p k S w₀ m J lam X pr prq H
-  let ιP : ↥(unitaryCongruenceSubgroup S J ⊓ siegel F) →* siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F) :=
-    ((rationalToAdelicUnitary₂ F).comp (unitaryCongruenceSubgroup S J ⊓ siegel F).subtype).codRestrict _ (fun γ => hS F γ.1 γ.2.2)
-  have hker : π.ker = siegelUnipotentKernel S J prq := by
-    ext γ
-    rw [MonoidHom.mem_ker, ← OneMemClass.coe_eq_one, hπ]
-    exact Iff.rfl
-  refine ⟨R, hR, ιP, ΓM, π, y, hRe, fun γ => rfl, hπ, hy, hy0, ?_, hle, hnorm, hdeepM⟩
-  refine ⟨fun γ => ?_, ⟨hπs, hU _ pr hpr⟩, hker ▸ hpl, fun g => ?_, fun g x hx => ?_⟩
-  · show pr ⟨rationalToAdelicUnitary₂ F γ.1, _⟩ = rationalToAdelicGL₅ F Rank.r (π γ).1
-    rw [hπ]
-    exact hC F pr prq hpr hprq γ.1 γ.2.2 _
-  · refine hL _ p k R π.ker _ y (Fact.out) (hker ▸ hpl) inf_le_left (fun a ha => ?_)
-    have ha' : a ∈ siegelUnipotentKernel S J prq := hker ▸ ha
-    obtain ⟨e, he, hm⟩ := hT F p k S w₀ m J lam X pr prq H g.1 g.2 a ha'
-    refine ⟨e, he, pow_mem ha e, ?_⟩
-    show ((g⁻¹ * ιP (a ^ e) * g⁻¹⁻¹ : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : UUa F) ∈ (hyperspecialUnitaryLevel p S).K
-    have ee : ((g⁻¹ * ιP (a ^ e) * g⁻¹⁻¹ : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : UUa F) = (g : UUa F)⁻¹ * rationalToAdelicUnitary₂ F (a ^ e).1 * g := by
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, inv_inv]; rfl
-    rw [ee]; exact hm
-  · obtain ⟨γ, hγ, h⟩ := hD F p k S w₀ m J lam X pr prq H g.1 g.2 x.1 x.2 hx
-    refine ⟨γ, hker ▸ hγ, ?_⟩
-    show ((g⁻¹ * ((ιP γ)⁻¹ * x) * g : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : UUa F) ∈ (hyperspecialUnitaryLevel p S).K
-    have ee : ((g⁻¹ * ((ιP γ)⁻¹ * x) * g : siegel (AutomorphicRepresentationsGL.FiniteAdeles₄ F)) : UUa F) =
-        (g : UUa F)⁻¹ * ((rationalToAdelicUnitary₂ F γ.1)⁻¹ * x.1) * g := by
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv]; rfl
-    rw [ee]; exact h
-end SiegelLatticeAssembly
-end WeightedShifting
-end
-end
-section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
@@ -249,12 +198,6 @@ end WeightedShifting
 end
 end
 section
-namespace WeightedShifting
-theorem siegDat_holds (hY : SiegelDataStatements.SgY) (hM : SiegelDataStatements.SgM) (hT : SiegelDataStatements.SiegelUnipotentPowerMem) (hD : SiegelDataStatements.SiegelRadicalStrongApproximation) : SiegDat :=
-  SiegelLatticeAssembly.assemble hY hM SiegelMapSurjectivity.rationalSiegelMapsToAdelic_holds SiegelMapSurjectivity.siegelProjectionCompatible_holds SiegelMapSurjectivity.siegelProjectionSurjective_holds hT hD ParabolicLatticeSubgroup.pLatSub_holds
-end WeightedShifting
-end
-section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
@@ -285,14 +228,6 @@ theorem unip_shape (h : UnitaryLift.EvenUnitaryGroup n A) (h21 : (UnitaryLift.ma
     conjTranspose_one, conjTranspose_zero] at e
   obtain ⟨e1, e2, e3, e4⟩ := Matrix.fromBlocks_inj.1 e
   exact ⟨e3, e1⟩
-theorem nil_sq (h : UnitaryLift.EvenUnitaryGroup n A) (h21 : (UnitaryLift.mat h).toBlocks₂₁ = 0) (h11 : (UnitaryLift.mat h).toBlocks₁₁ = 1) :
-    (UnitaryLift.mat h - 1) * (UnitaryLift.mat h - 1) = 0 := by
-  obtain ⟨h22, -⟩ := unip_shape h h21 h11
-  have hm : UnitaryLift.mat h - 1 = fromBlocks 0 (UnitaryLift.mat h).toBlocks₁₂ 0 0 := by
-    conv_lhs => rw [← fromBlocks_toBlocks (UnitaryLift.mat h)]
-    rw [h11, h21, h22]
-    ext (i | i) (j | j) <;> simp [Matrix.one_apply]
-  rw [hm, fromBlocks_multiply]; simp
 end blk
 section pw
 variable {A : Type} [Ring A] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -305,58 +240,6 @@ theorem pow_unip (u : Matrix ι ι A) (hu : u * u = 0) (e : ℕ) : (1 + u) ^ e =
     rw [Nat.cast_succ, add_smul, one_smul]; abel
 end pw
 
-section intg
-variable {F : Type} [Field F] [NumberField F]
-theorem int_in {p : ℕ} (hpp : p.Prime) (w : Pl F) (hp : (p : 𝓞 F) ∉ w.asIdeal) :
-    ∃ b : ℕ, b.Coprime p ∧ (b : 𝓞 F) ∈ w.asIdeal := by
-  have ha0 : Ideal.absNorm w.asIdeal ≠ 0 := by
-    rw [Ne, Ideal.absNorm_eq_zero_iff]; exact w.ne_bot
-  have ham : ((Ideal.absNorm w.asIdeal : ℕ) : 𝓞 F) ∈ w.asIdeal := Ideal.absNorm_mem _
-  obtain ⟨k, b, hb, hab⟩ := Nat.exists_eq_pow_mul_and_not_dvd ha0 p hpp.ne_one
-  refine ⟨b, ((Nat.Prime.coprime_iff_not_dvd hpp).2 hb).symm, ?_⟩
-  rw [hab, Nat.cast_mul, Nat.cast_pow] at ham
-  rcases w.isPrime.mem_or_mem ham with h | h
-  · exact absurd (w.isPrime.mem_of_pow_mem _ h) hp
-  · exact h
-theorem nat_norm_le (w : Pl F) (c : ℕ) : ‖(c : Fv F w)‖ ≤ 1 := by
-  have := SymplecticTransfer.norm_toCompletion_integer_le_one (v := w) (c : 𝓞 F)
-  simpa using this
-theorem nat_norm_half (w : Pl F) (c : ℕ) (h : (c : 𝓞 F) ∈ w.asIdeal) : ‖(c : Fv F w)‖ ≤ 1 / 2 := by
-  have h1 := (SymplecticTransfer.norm_toCompletion_lt_one_iff₂ (v := w) (c : 𝓞 F)).2 h
-  have h2 := (SymplecticTransfer.norm_lt_one_iff _).1 h1
-  have h3 : (SymplecticTransfer.qv w)⁻¹ ≤ 1 / 2 := by
-    rw [one_div]; exact inv_anti₀ (by norm_num) (SymplecticTransfer.two_le_residueCard₃ w)
-  simpa using h2.trans h3
-theorem small_mul (p : ℕ) (hpp : p.Prime) {ι : Type} [Fintype ι] (u : ι → AutomorphicRepresentationsGL.FiniteAdeles₄ F) :
-    ∃ e : ℕ, e.Coprime p ∧ ∀ w : Pl F, (p : 𝓞 F) ∉ w.asIdeal → ∀ i, ‖AutomorphicRepresentationsGL.ev w ((e : AutomorphicRepresentationsGL.FiniteAdeles₄ F) * u i)‖ ≤ 1 := by
-  have hev : ∀ᶠ w in Filter.cofinite, ∀ i, ‖AutomorphicRepresentationsGL.ev w (u i)‖ ≤ 1 :=
-    Filter.eventually_all.2 fun i => AutomorphicRepresentationsGL.ev_int (u i)
-  have hT : {w : Pl F | ¬ ∀ i, ‖AutomorphicRepresentationsGL.ev w (u i)‖ ≤ 1}.Finite := hev
-  choose! b hbc hbm using fun (w : Pl F) (hw : (p : 𝓞 F) ∉ w.asIdeal) => int_in hpp w hw
-  let T := hT.toFinset.filter (fun w => (p : 𝓞 F) ∉ w.asIdeal)
-  let c := ∏ w ∈ T, b w
-  let M : ℝ := ∑ w ∈ hT.toFinset, ∑ i, ‖AutomorphicRepresentationsGL.ev w (u i)‖
-  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt M (by norm_num : (1 : ℝ) < 2)
-  refine ⟨c ^ n, Nat.Coprime.pow_left n (Nat.Coprime.prod_left fun w hw => hbc w (Finset.mem_filter.1 hw).2),
-    fun w hw i => ?_⟩
-  rw [map_mul, map_natCast, norm_mul]
-  by_cases hg : ∀ j, ‖AutomorphicRepresentationsGL.ev w (u j)‖ ≤ 1
-  · exact mul_le_one₀ (nat_norm_le w _) (norm_nonneg _) (hg i)
-  have hwT : w ∈ hT.toFinset := hT.mem_toFinset.2 hg
-  have hcw : (c : 𝓞 F) ∈ w.asIdeal := by
-    obtain ⟨k, hk⟩ := Finset.dvd_prod_of_mem b (show w ∈ T from Finset.mem_filter.2 ⟨hwT, hw⟩)
-    rw [show c = b w * k from hk, Nat.cast_mul]
-    exact Ideal.mul_mem_right _ _ (hbm w hw)
-  have hc := nat_norm_half w c hcw
-  have hM : ‖AutomorphicRepresentationsGL.ev w (u i)‖ ≤ M :=
-    (Finset.single_le_sum (f := fun j => ‖AutomorphicRepresentationsGL.ev w (u j)‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ i)).trans
-      (Finset.single_le_sum (f := fun v => ∑ j, ‖AutomorphicRepresentationsGL.ev v (u j)‖)
-        (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) hwT)
-  rw [Nat.cast_pow, norm_pow]
-  calc ‖(c : Fv F w)‖ ^ n * ‖AutomorphicRepresentationsGL.ev w (u i)‖ ≤ (1 / 2) ^ n * 2 ^ n :=
-        mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hc n) (hM.trans hn.le) (norm_nonneg _) (by positivity)
-    _ = 1 := by rw [← mul_pow]; norm_num
-end intg
 end UnipotentShapeNormBounds
 end WeightedShifting
 end
@@ -412,52 +295,6 @@ theorem pow_mats (y : UUa F) (u : Matrix (UnitaryLift.EvenUnitaryIndex Rank.r) (
   refine ⟨by rw [mat_pow, hy, pow_unip u hu], ?_⟩
   rw [← inv_pow, mat_pow, hinv, pow_unip (-u) (by rw [neg_mul_neg, hu])]
 end main
-theorem siegelUnipotentPowerMem_holds : SiegelDataStatements.SiegelUnipotentPowerMem := by
-  intro _ F _ _ p _ k S w₀ m J lam X pr prq hy g hg γ hγ
-  have hq : prq ⟨γ.1, γ.2.2⟩ = 1 := hγ
-  have h21 : (UnitaryLift.mat γ.1).toBlocks₂₁ = 0 := γ.2.2
-  have h11 : (UnitaryLift.mat γ.1).toBlocks₁₁ = 1 := by
-    ext i j
-    simp only [toBlocks₁₁, of_apply]
-    rw [← hy.isSiegelProjection_rational ⟨γ.1, γ.2.2⟩ i j, hq]; rfl
-  set N := UnitaryLift.mat γ.1 - 1 with hNdef
-  have hN : N * N = 0 := nil_sq _ h21 h11
-  let f := algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F)
-  set y : UUa F := g⁻¹ * rationalToAdelicUnitary₂ F γ.1 * g with hydef
-  set u := UnitaryLift.mat g⁻¹ * N.map f * UnitaryLift.mat g with hudef
-  have hgg : UnitaryLift.mat g * UnitaryLift.mat g⁻¹ = 1 := by rw [← mat_mul, mul_inv_cancel]; rfl
-  have hgg' : UnitaryLift.mat g⁻¹ * UnitaryLift.mat g = 1 := by rw [← mat_mul, inv_mul_cancel]; rfl
-  have hrat : UnitaryLift.mat (rationalToAdelicUnitary₂ F γ.1) = 1 + N.map f := by
-    have : UnitaryLift.mat (rationalToAdelicUnitary₂ F γ.1) = (UnitaryLift.mat γ.1).map f := rfl
-    rw [this, show UnitaryLift.mat γ.1 = 1 + N by rw [hNdef]; abel, Matrix.map_add _ (map_add f), Matrix.map_one _ (map_zero f) (map_one f)]
-  have hy1 : UnitaryLift.mat y = 1 + u := by
-    rw [hydef, mat_mul, mat_mul, hrat, Matrix.mul_add, Matrix.mul_one, add_mul, hgg', hudef]
-  have hu : u * u = 0 := by
-    have hNf : N.map f * N.map f = 0 := by rw [← Matrix.map_mul, hN]; simp
-    rw [hudef]
-    calc _ = UnitaryLift.mat g⁻¹ * N.map f * (UnitaryLift.mat g * UnitaryLift.mat g⁻¹) * N.map f * UnitaryLift.mat g := by
-          simp only [Matrix.mul_assoc]
-      _ = 0 := by rw [hgg, Matrix.mul_one, Matrix.mul_assoc (UnitaryLift.mat g⁻¹), hNf]; simp
-  obtain ⟨e, he, hsm⟩ := small_mul p (Fact.out) (fun ij : UnitaryLift.EvenUnitaryIndex Rank.r × UnitaryLift.EvenUnitaryIndex Rank.r => u ij.1 ij.2)
-  refine ⟨e, he, ?_⟩
-  have hpow : g⁻¹ * rationalToAdelicUnitary₂ F (γ ^ e).1 * g = y ^ e := by
-    have := conj_pow (a := g⁻¹) (b := rationalToAdelicUnitary₂ F γ.1) (i := e)
-    rw [inv_inv] at this
-    rw [hydef, this, ← map_pow]; rfl
-  rw [hpow]
-  change y ^ e ∈ unitaryProductLevel₂ _
-  rw [unitaryProductLevel₂, Subgroup.mem_iInf]
-  intro w
-  rw [Subgroup.mem_comap]
-  split_ifs with hwS
-  · trivial
-  have hpw : (p : 𝓞 F) ∉ w.asIdeal := fun h => hwS (hy.ovp (show w ∈ UnitaryTraceFormula.ovP F p from h))
-  obtain ⟨m1, m2⟩ := pow_mats y u hy1 hu e
-  apply SiegelUnipotentPowers.mem_integralGL_of_norm_entries_le_one
-  · intro i j; rw [m1]; exact ent_le w e u (fun a b => hsm w hpw (a, b)) i j
-  · intro i j; rw [m2]
-    refine ent_le w e (-u) (fun a b => ?_) i j
-    rw [Matrix.neg_apply, mul_neg, map_neg, norm_neg]; exact hsm w hpw (a, b)
 end SiegelUnipotentPowers
 end WeightedShifting
 end

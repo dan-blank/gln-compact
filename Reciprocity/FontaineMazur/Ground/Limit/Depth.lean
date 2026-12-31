@@ -99,11 +99,6 @@ protected theorem le (h : D.Lim δ δ') (k : D.Lim η η')
 theorem nonneg (h : D.Lim δ δ') (le : ∀ᶠ i in c.filter, 0 ≤ δ i) : 0 ≤ δ' :=
   Lim.zero.le h le
 
-theorem smul_of_tendsto (h : D.Lim δ δ') {a : ι → ℝ} {a' : ℝ}
-    (ha : Tendsto a c.filter (𝓝 a')) : D.Lim (fun i => a i • δ i) (a' • δ') :=
-  (h.smul a').of_near <| by
-    simpa [← sub_smul, norm_smul, mul_div_assoc] using (ha.const_sub a').norm.mul h.tendsto_norm
-
 end Lim
 
 theorem exists_family_nonneg {δ' : Λ'} (h : 0 ≤ δ') :
@@ -143,10 +138,6 @@ theorem lim_homOf (δ : Λ₀) : D.Lim (fun i => c.factor i • φ i δ) (D.homO
 theorem lim_smul_homOf (s : ℝ) (δ : Λ₀) : D.Lim (fun i => (s * c.factor i) • φ i δ) (s • D.homOf φ δ) := by
   simpa only [smul_smul] using (D.lim_homOf φ δ).smul s
 
-theorem eq_homOf {φ : ∀ i, DepthHom Λ₀ (Λ i)} {ψ : DepthHom Λ₀ Λ'}
-    (h : ∀ δ, D.Lim (fun i => c.factor i • φ i δ) (ψ δ)) : ψ = D.homOf φ :=
-  DFunLike.ext _ _ fun δ => (h δ).unique (D.lim_homOf φ δ)
-
 end
 
 variable (D : c.DepthLimit (fun _ => Λ₀) Λ')
@@ -160,8 +151,5 @@ theorem lim_smul_hom (s : ℝ) (δ : Λ₀) : D.Lim (fun i => (s * c.factor i) �
 
 theorem lim_const (one : ∀ i, c.factor i = 1) (δ : Λ₀) : D.Lim (fun _ => δ) (D.hom δ) := by
   simpa [one] using D.lim_hom δ
-
-theorem lim_const_zero [c.IsFar] (δ : Λ₀) : D.Lim (fun _ => δ) 0 :=
-  Lim.zero.of_near (c.tendsto_const_div _)
 
 end FontaineMazurTheory.Scales.DepthLimit

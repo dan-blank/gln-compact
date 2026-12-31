@@ -575,13 +575,6 @@ theorem continuousEquivariantForm_of_form {Γ' : Subgroup (G × Gf)} {L : Arithm
 theorem exp_pow (a : ℝ) (n : ℕ) : Real.exp (-a * n) = Real.exp (-a) ^ n := by
   rw [← Real.exp_nat_mul]; congr 1; ring
 
-theorem half_dec {C : Cusps S Γ Kf m} {β : Frm G Gf ι δ} {B ε : ℝ} (hB : 0 ≤ B)
-    (h : ∀ x, ‖β x‖ ≤ B ∧ ∀ j, ‖β x‖ ≤ B * Real.exp (-ε * C.b j x)) (x : G × Gf) :
-    ‖β x‖ ≤ B ∧ ∀ j, ‖β x‖ ≤ B * Real.exp (-(ε / 2) * C.b j x) := by
-  refine ⟨(h x).1, fun j => ?_⟩
-  have := geo_mean (norm_nonneg _) hB ((h x).2 j) (s₂ := 0) (by simpa using (h x).1)
-  simpa using this
-
 theorem deep_pts {C : Cusps S Γ Kf m} {j₀ : Fin m} {L : ArithmeticGroupCohomology.Level ℂ Gf} {D : ℝ → Matrix ι ι ℝ} {β : Frm G Gf ι δ}
     {C₀ C₁ B ε T₁ : ℝ} (F : FlowFormConditions w C j₀ L D β C₀ C₁ B ε) (hT₁ : ∀ x, T₁ < C.b j₀ x → dExt w β x = 0)
     (hhom : ∀ n : ℕ, dExt w (htpy w (C.par j₀) D n β) + htpy w (C.par j₀) D n (dExt w β) = pull w (C.par j₀) D n β - β)

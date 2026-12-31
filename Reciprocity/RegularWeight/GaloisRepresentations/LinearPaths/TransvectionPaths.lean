@@ -231,9 +231,6 @@ def Near {A ι : Type} [CommRing A] [Fintype ι] [DecidableEq ι] (𝔞 : Ideal 
   ∀ i j, (X - 1) i j ∈ 𝔞
 
 namespace T
-def Pow : Prop := ∀ (A : Type) [CommRing A] (m l : ℕ) (𝔪 : Ideal A) (X : Matrix (Fin m) (Fin m) A),
-  l.Prime → (l : A) ∈ 𝔪 → Near 𝔪 X → ∀ K a b : ℕ, a ≡ b [MOD l ^ K] →
-    ∀ i j, (X ^ a - X ^ b) i j ∈ 𝔪 ^ (K + 1)
 def Ext : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (E : Cf l) (k : Fld) (P : Ideal Zb) (B : CompleteNoetherianLocalAlgebra E) (φ : G)
   (r : G → Matrix (Fin m) (Fin m) B.R) (Φ : Matrix (Fin m) (Fin m) B.R) (𝔞 : Ideal B.R),
   FiniteDimensional ℚ k → P.IsMaximal → IsFrob k P φ → 𝔞 ≤ maximalIdeal B.R →
@@ -498,12 +495,6 @@ lemma ent_natmul {J : Ideal A} {X : Matrix (Fin m) (Fin m) A} (hX : Ent J X) (c 
     Ent J (X * (c : Matrix (Fin m) (Fin m) A)) := fun i j => by
   rw [← nsmul_eq_mul', Matrix.smul_apply, nsmul_eq_mul]
   exact J.mul_mem_left _ (hX i j)
-
-lemma ent_natmul' {J : Ideal A} {X : Matrix (Fin m) (Fin m) A} {c : ℕ} (hc : (c : A) ∈ J) :
-    Ent J (X * (c : Matrix (Fin m) (Fin m) A)) := fun i j => by
-  rw [← nsmul_eq_mul', Matrix.smul_apply, nsmul_eq_mul]
-  exact J.mul_mem_right _ hc
-
 
 lemma ent_natmul'' {I J : Ideal A} {X : Matrix (Fin m) (Fin m) A} (hX : Ent I X) {c : ℕ}
     (hc : (c : A) ∈ J) : Ent (I * J) (X * (c : Matrix (Fin m) (Fin m) A)) := fun i j => by
@@ -852,10 +843,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-
-theorem FramedDeformation.LinearPathStatements.pow_holds : FramedDeformation.LinearPathStatements.T.Pow := by
-  intro A _ m l 𝔪 X hl hlm hX K a b hab i j
-  exact FramedDeformation.MatrixEntryPowers.pow_main hl hlm hX K a b hab i j
 
 theorem FramedDeformation.LinearPathStatements.ext_holds : FramedDeformation.LinearPathStatements.T.Ext := by
   intro l _ m E k P B φ r Φ 𝔞 hk hP hφ ha hr h1 hra hΦ hc hrel

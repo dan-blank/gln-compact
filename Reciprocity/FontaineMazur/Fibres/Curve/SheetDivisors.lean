@@ -15,8 +15,6 @@ variable {K : Type} {f g : ℝ → ℝ} {κ : K} {x : Pt K} {D D' : Pt K → ℝ
 
 theorem sheetIndicator₂_of_eq (h : x.sheet = κ) : sheetIndicator₂ κ f x = f x.u := if_pos h
 
-theorem sheetIndicator₂_of_ne (h : x.sheet ≠ κ) : sheetIndicator₂ κ f x = 0 := if_neg h
-
 @[simp] theorem sheetIndicator₂_zero (κ : K) : sheetIndicator₂ κ 0 = 0 := by ext; simp [sheetIndicator₂]
 
 theorem sheetIndicator₂_smul (κ : K) (s : ℝ) (f : ℝ → ℝ) : sheetIndicator₂ κ (s • f) = s • sheetIndicator₂ κ f := by
@@ -72,9 +70,6 @@ theorem test_base (h : Weil.IsTest f) : IsTest (base f : Pt K → ℝ) := isTest
 theorem test_sheetIndicator₂ (h : Weil.IsTest f) (κ : K) : IsTest (sheetIndicator₂ κ f) := isTest_iff_of_finite.2 fun k => by
   by_cases e : k = κ <;> simp only [sheetIndicator₂, e, if_true, if_false]
   exacts [h, .zero]
-
-theorem test_add (h : IsTest D) (h' : IsTest D') : IsTest (D + D') :=
-  isTest_iff_of_finite.2 fun k => (isTest_iff_of_finite.1 h k).add (isTest_iff_of_finite.1 h' k)
 
 theorem test_left (h : IsTest D) (y : Pt K) : IsTest (left y D) := isTest_iff_of_finite.2 fun k => by
   convert (isTest_iff_of_finite.1 h (y.sheet⁻¹ * k)).comp_add (-y.u) using 2 with u

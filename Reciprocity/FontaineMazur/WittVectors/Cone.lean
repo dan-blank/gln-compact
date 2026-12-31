@@ -143,43 +143,4 @@ theorem conePairing_graph_frobenius {e' : ℝ} (roots : HasRoots p k σ) (roots'
   exact conePairing_eq (mul_pos (Real.exp_pos u) hJ.pos)
     (fun δ le hδ => samePairing_graph_frobenius roots hJ le hδ hE roots' hJ' (mem_admissible.1 h).choose_spec) z
 
-theorem sum_conePairing_le {s : O} {m : ℕ} (root : s ^ m = p) (hk : 0 < k) {δ : ℝ} (hδ : 0 ≤ δ) :
-    ∑ 𝔭 ∈ primeSupport (p : 𝓞 F), conePairing 𝔭 (δ * 𝔭.ord (p : F))
-      (graphAt X σ p u (entries k (WittVector.teichmuller p s)) E) (info X (E · 1)) ≤
-      Real.log p * (4 * δ * √(k * Real.log p) + 224 * p ^ 6 * k ^ 7 * Real.log p * (Real.exp u * (p ^ (k - 1) / m))) := by
-  lift δ to ℝ≥0 using hδ
-  have p1 : (1 : ℝ) ≤ p := Nat.one_le_cast.2 hp.out.pos
-  have k1 : (1 : ℝ) ≤ k := Nat.one_le_cast.2 hk
-  replace root : (σ s : F) ^ m = p := by simpa using congrArg (fun a => (σ a : F)) root
-  have hm : m ≠ 0 := by rintro rfl; exact hp.out.ne_one (by simpa using root.symm)
-  have both : Uniform (pair (fun o (_ : Unit) => E o 1) fun o (_ : Unit) => E o 0) :=
-    hE.comp (f := fun v => (fun _ => v 1, fun _ => v 0)) (.of_bijective (bijective_iff_has_inverse.2
-      ⟨fun w => ![w.2 (), w.1 ()], fun v => by ext i; fin_cases i <;> rfl, fun _ => rfl⟩))
-  have bound := contact X (s := σ s) (H := expFrequency (Real.log p / m)) (K := 2 * p ^ 2 * k ^ 2) (ε := (k : ℝ)⁻¹) hp.out (expFrequency_pos u) both
-    (fun 𝔭 mem => (𝔭.ord_algebraMap_nonneg _).lt_of_ne' fun zero => mem_primeSupport.1 mem (by
-      rw [show ((p : 𝓞 F) : F) = p from rfl, ← root, 𝔭.ord_pow]; exact mul_eq_zero_of_right _ zero))
-    (by rw [← NNReal.coe_le_coe, coe_freq_eq_exp]; exact Real.one_le_exp (by positivity))
-    ((pi_norm_le_iff_of_nonneg (NNReal.coe_nonneg _)).2 fun φ => le_of_pow_le_pow_left₀ hm (NNReal.coe_nonneg _) (by
-      rw [canonicalEmbedding.apply_at, ← norm_pow, ← map_pow, root, coe_freq_eq_exp, ← Real.exp_nat_mul,
-        mul_div_cancel₀ _ (by positivity), Real.exp_log (by positivity)]
-      simp))
-    (by have := hp.out.pos; positivity) (by positivity)
-    (by push_cast; field_simp; exact Real.log_le_self p.cast_nonneg) δ
-  refine le_of_eq_of_le (Finset.sum_congr rfl fun 𝔭 _ => ?_) (bound.trans ?_)
-  · show _ = 𝔭.normalizedLogNorm * (limitLatticePairing 𝔭).pair _ (𝔭.nnord p • _)
-    rw [conePairing, smul_smul, graphAt_eq hE 0, graph, ← info_comp_of_injective (const_injective (α := Unit))]
-    congr 3
-    · funext o j
-      simp only [Pi.add_apply, comp_apply, slope, Pi.neg_apply, Pi.smul_apply]
-      simp [diag, lineValue, entries_teichmuller, teich, boxRep, mul_comm]
-    · rw [← Real.toNNReal_coe (r := _ * δ)]
-      simp [mul_comm, HeightOneSpectrum.coe_nnord]
-  have norm : ‖info X fun o (_ : Unit) => E o 1‖ = √(k * Real.log p) := by
-    rw [← Real.sqrt_sq (EuclideanCone.norm_nonneg _), both.fst.norm_info_sq]
-    simp
-  have cube (K : ℝ) (h : 1 ≤ K) : (K + 1) ^ 2 + 3 ≤ 7 * K ^ 2 := by nlinarith
-  rw [norm, coe_freq_eq_exp, coe_freq_eq_exp, Real.log_exp]
-  grw [cube _ (Nat.one_le_cast.2 (by have := hp.out.pos; exact Nat.pos_of_ne_zero (by positivity)))]
-  exact le_of_eq (by push_cast; field_simp; ring)
-
 end FontaineMazurTheory.Witt

@@ -637,10 +637,6 @@ lemma sum_ind_root (I : Finset (Fin n)) (x y : Fin n) :
     ∑ l ∈ I, rationalRoot x y l = ratIndicator I x - ratIndicator I y := by
   simp [rationalRoot, ratIndicator, Finset.sum_sub_distrib, Finset.sum_pi_single']
 
-lemma sum_univ_root (x y : Fin n) : ∑ l, rationalRoot x y l = 0 := by
-  rw [sum_ind_root]
-  simp [ratIndicator]
-
 lemma rationalColumnMove_apply (p : ℕ) (prev : J → J) (ψ' ψ : J) (v : Fin n → ℚ) :
     RationalColumnMove p prev ψ' v ψ = (if ψ = prev ψ' then v else 0) - (if ψ = ψ' then (p : ℚ) • v else 0) := by
   simp only [RationalColumnMove, Pi.sub_apply, Pi.single_apply]

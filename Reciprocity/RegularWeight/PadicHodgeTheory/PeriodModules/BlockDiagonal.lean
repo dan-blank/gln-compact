@@ -75,13 +75,6 @@ theorem orderedBlockDiagonal_map {S : Type} [CommRing S] (f : R → S) (hf : f 0
   simp only [map_apply, orderedBlockDiagonal_apply]
   split_ifs <;> simp [hf]
 
-theorem orderedBlockDiagonal_smul (c : Fin n₀ → R) (M : Fin n₀ → Matrix (Fin m) (Fin m) R) :
-    orderedBlockDiagonal₂ o (fun a => c a • M a) = orderedBlockDiagonal₂ o (fun a => diagonal fun _ => c a) * orderedBlockDiagonal₂ o M := by
-  rw [orderedBlockDiagonal_mul]
-  congr 1
-  funext a
-  rw [← smul_eq_diagonal_mul]
-
 theorem sumCharTensorOrdered_blk {p : ℕ} [Fact p.Prime] (χ : Fin n₀ → PadicHodge.Γ p → (PadicHodge.Qp p)ˣ) (C : Fin n₀ → PadicHodge.LRep p m)
     (g : PadicHodge.Γ p) : (SemistableCompatibility.sumCharTensorOrdered o χ C g).val = orderedBlockDiagonal₂ o fun a => ((χ a g : PadicHodge.Qp p)) • (C a g).val := by
   ext l l'

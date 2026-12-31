@@ -70,17 +70,6 @@ theorem isTrace_smul (h : IsBlock μ S r f) : IsTrace S (r • f) := by
     rw [← integral_finset_sum _ fun j _ => integrable (by fun_prop)]
     simp [kernel, integral_const_mul, integral_res_const μ h.isOpen]
 
-theorem integral_eq_zero (h : IsBlock μ S r f) (tr : IsTrace S f) (hr : r ≠ 1) : ∫ k, f k ∂μ = 0 := by
-  have cont := continuous_res h.isOpen (continuous_const (y := (1 : ℂ)))
-  have one {g : K → ℂ} (zero : ∀ k ∉ S, g k = 0) : dot μ g (res S fun _ => 1) = ∫ k, g k ∂μ :=
-    integral_congr_ae (.of_forall fun k => by by_cases hk : k ∈ S <;> simp [res_of_mem, zero, hk])
-  obtain ⟨m, hm⟩ := exists_dot_eq μ h.isOpen tr h.continuous ((isTrace_monoidHom 1).restrict le_top) cont
-  change _ * dot μ f (res S fun _ => 1) = _ at hm
-  obtain rfl | pos := m.eq_zero_or_pos
-  · simpa [one h.zero, (finiteIndex h.isOpen).index_ne_zero] using hm
-  have := h.eq_of_one_le cont (by rw [one fun _ => res_of_notMem, integral_res_const μ h.isOpen]) (hm ▸ Nat.one_le_cast.2 pos)
-  simpa [h.one, res_of_mem S.one_mem, hr] using congrFun this 1
-
 theorem isTrace_of_neat (h : IsBlock μ S r f)
     (dense : (S : Set K) ⊆ closure {k | k ∈ S ∧ ∃ Z : Multiset ℂ, IsNeat Z ∧ ∀ i : ℕ, f (k ^ i) = (Z.map (· ^ i)).sum}) :
     IsTrace S f := by

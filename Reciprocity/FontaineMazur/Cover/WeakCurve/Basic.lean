@@ -70,13 +70,6 @@ theorem tendsto {ι : Type*} {l : Filter ι} {F : ι → Pt K → ℝ} (hF : ∀
     (lim : Tendsto (fun i => ∫ x, |F i x - D x|) l (𝓝 0)) : Tendsto (fun i => S (F i)) l (𝓝 (S D)) := tendsto_iff_dist_tendsto_zero.2 <| squeeze_zero' (.of_forall fun _ => dist_nonneg)
     (hF.mono fun _ hF => (le_div_iff₀' h.pos).2 (h.dist_le hF hD)) (by simpa using lim.div_const d)
 
-theorem continuous_left (hL : IsDivisor L) (hD : IsDivisor D) : Continuous fun x => S (L + left x D) := by
-  refine continuous_iff_continuousAt.2 fun x => Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε pos => ?_
-  obtain ⟨r, hr, near⟩ := exists_integral_left_le hD.2 (mul_pos h.pos pos)
-  filter_upwards [Metric.closedBall_mem_nhds x hr] with y hy
-  exact le_of_mul_le_mul_left ((h.dist_le (hL.add (hD.left y)) (hL.add (hD.left x))).trans
-    (by simpa using near y x hy)) h.pos
-
 theorem le_val (hD : IsDivisor D) : d - deg D ≤ d * val (S D) := by
   have := h.val_sub_le .zero hD hD.nonneg
   rw [h.map_zero, Bundle.val_top, h.dim_eq, deg_zero] at this

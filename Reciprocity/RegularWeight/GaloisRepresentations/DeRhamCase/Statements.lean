@@ -543,11 +543,6 @@ theorem fieldCondition_mono {l N : ℕ} {K K' : Fld} (h : AutomorphyLifting.IsDe
       (IntermediateField.inclusion le).injective
     omega
 
-theorem nat_mem_smul {P : Ideal Zb} {s : G} {l : ℕ} (h : (l : Zb) ∈ P) : (l : Zb) ∈ s • P := by
-  rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem]
-  have e : s⁻¹ • (l : Zb) = (l : Zb) := map_natCast (MulSemiringAction.toRingHom G Zb s⁻¹) l
-  rwa [e]
-
 theorem same_same {F : Fld} {A B P : Ideal Zb} (ha : Same F A P) (hb : Same F B P) : Same F A B := by
   obtain ⟨g, hg, rfl⟩ := ha
   obtain ⟨h, hh, e⟩ := hb

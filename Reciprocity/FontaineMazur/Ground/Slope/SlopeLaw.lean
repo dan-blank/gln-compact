@@ -80,10 +80,6 @@ theorem slopeLaw_real_Ici (a : ℝ) : (slopeLaw f S' S).real (Ici a) = val (hard
 theorem slopeLaw_eq {μ : Measure ℝ} (e : ∀ a, μ (Ici a) = .ofReal (val (harderNarasimhanStep f S' S a) - val S')) :
     slopeLaw f S' S = μ := Measure.ext_of_Ici _ _ fun a => by rw [e, slopeLaw_Ici f h]
 
-theorem slopeLaw_shift [IsDegree g] (e : ∀ X, g X = f X + c * val X) :
-    slopeLaw g S' S = (slopeLaw f S' S).map (· + c) := slopeLaw_eq g h fun a => by
-  rw [Measure.map_apply (by fun_prop) measurableSet_Ici, preimage_add_const_Ici, slopeLaw_Ici f h, harderNarasimhanStep_shift e]
-
 theorem lintegral_sub_right_slopeLaw (t : ℝ) :
     ∫⁻ x, .ofReal (x - t) ∂slopeLaw f S' S = .ofReal (slopeExcess f S' S t) := by
   rw [Slope.lintegral_sub_right, slopeExcess_eq_integral f h, ofReal_integral_eq_lintegral_ofReal
@@ -105,11 +101,6 @@ theorem integrable_slopeLaw : Integrable (fun x => x) (slopeLaw f S' S) := by
 
 theorem slopeExcess_eq_integral_slopeLaw (t : ℝ) : slopeExcess f S' S t = ∫ x, max (x - t) 0 ∂slopeLaw f S' S := by
   rw [← ENNReal.toReal_ofReal slopeExcess_nonneg, ← lintegral_sub_right_slopeLaw f h,
-    ← integral_toReal (by fun_prop) (by simp)]
-  rfl
-
-theorem slopeDeficit_eq_integral_slopeLaw (t : ℝ) : slopeDeficit f S' S t = ∫ x, max (t - x) 0 ∂slopeLaw f S' S := by
-  rw [← ENNReal.toReal_ofReal slopeDeficit_nonneg, ← lintegral_sub_left_slopeLaw f h,
     ← integral_toReal (by fun_prop) (by simp)]
   rfl
 

@@ -793,15 +793,6 @@ namespace DualPairingTransport
 
 variable {Λ : Type} [Field Λ]
 
-theorem dn_up (T : DerivedTensorData Λ) {S SA : SmallScheme₂} (νs : S ⟶ SA) [IsClosedImmersion νs] {oA eA bA : D Λ SA}
-    (πA : DerivedArrowOver (𝟙 SA) 0 oA (T.ten eA bA)) {E B : D Λ S} (ρe : DerivedArrowOver νs 0 E eA) (ρb : DerivedArrowOver νs 0 B bA) (he : ρe.IsPush)
-    (hb : ρb.IsPush) {ω : D Λ S} {P : D Λ SA} {φ : DerivedArrowOver νs 0 ω P} {τ : DerivedArrowOver (𝟙 SA) 0 oA P} (hU : IsUp φ τ) (hω : Bdd ω) :
-    ∃ π : DerivedArrowOver (𝟙 S) 0 ω (T.ten E B), T.IsDirectImagePairing φ τ π πA ρe ρb ∧ (T.IsDual π ↔ T.IsDual πA) := by
-  have hp : (T.tn ρe ρb).IsPush := T.fin νs ρe ρb he.isCartesianOfDegree_closed hb
-  obtain ⟨v, ⟨u, hu1, hu2⟩, -⟩ := hU.2 (T.tn ρe ρb) hp 0 πA
-  have hD : T.IsDirectImagePairing φ τ v πA ρe ρb := ⟨u, hu1, hu2⟩
-  exact ⟨v, hD, (fm3 T (fm1 T)).dn_dual φ τ v πA ρe ρb hU hω he hb hD⟩
-
 theorem dn_tr (T : DerivedTensorData Λ) {S SA : SmallScheme₂} (νs : S ⟶ SA) [IsFinite νs] {oA eA bA : D Λ SA}
     {πA : DerivedArrowOver (𝟙 SA) 0 oA (T.ten eA bA)} {o E B : D Λ S} {π₀ : DerivedArrowOver (𝟙 S) 0 o (T.ten E B)} {Ro : D Λ SA}
     {ρo : DerivedArrowOver νs 0 o Ro} (hρo : ρo.IsPush) {τ₀ : DerivedArrowOver (𝟙 SA) 0 oA Ro} {ρe : DerivedArrowOver νs 0 E eA} {ρb : DerivedArrowOver νs 0 B bA}

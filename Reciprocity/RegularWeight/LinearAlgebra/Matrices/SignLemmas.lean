@@ -247,9 +247,4 @@ theorem alternatingSkewProductSeparable_holds : AlternatingSkewProductSeparable 
 
 end PhiModuleTheory.N
 
-namespace PhiModuleTheory.N.SkewProductSignLemmas
-
-theorem both : SymmetricSkewProductInseparable ∧ AlternatingSkewProductSeparable := ⟨symmetricSkewProductInseparable_holds, alternatingSkewProductSeparable_holds⟩
-
-end PhiModuleTheory.N.SkewProductSignLemmas
 end

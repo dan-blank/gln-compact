@@ -64,9 +64,6 @@ def evL (J : Subgroup (GQ w m)) (hJ : J ≤ MaximalCompactAtQ w m) : fixedVector
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-theorem evL_val (J : Subgroup (GQ w m)) (hJ : J ≤ MaximalCompactAtQ w m) (v : fixedVectors₂ (kernelInvariantFunctionsRep D Z T Y) J) (z : Z) :
-    (evL D Z J hJ v).1 z = (v : kernelInvariantFunctions D Z T Y).1 z := rfl
-
 theorem capOf {G : Type} [Group G] {J : Subgroup G} {g z : G} {o1 o2 : J} (h1 : z⁻¹ * ((o1 : G) * g) ∈ J)
     (h2 : z⁻¹ * ((o2 : G) * g) ∈ J) : o1⁻¹ * o2 ∈ TameTaylorWilesSystems.cap J J g := by
   rw [TameTaylorWilesSystems.cap, Subgroup.mem_subgroupOf, Subgroup.mem_map]
@@ -150,8 +147,6 @@ theorem fix_map (J : Subgroup (GQ w m)) {v : N} (hv : v ∈ fixedVectors₂ ρ J
   rw [← hφ, hv h hh]
 
 def iwahoriPowerFixedRestrict : IwahoriPowerFixed ρ M →ₗ[T] IwahoriPowerFixed ρ' M := φ.restrict fun v hv => fix_map φ hφ _ hv
-
-theorem coe_iwahoriPowerFixedRestrict (x : IwahoriPowerFixed ρ M) : (iwahoriPowerFixedRestrict φ hφ x : N') = φ x := rfl
 
 include hφ in
 theorem hecke_natural (U V : Subgroup (GQ w m)) (g : GQ w m) [Finite (U ⧸ TameTaylorWilesSystems.cap U V g)] (v : N) :
@@ -376,10 +371,6 @@ theorem orbitProductFunctionEquiv_apply {Y : Type} [AddCommGroup Y] (S : AddSubg
     (hS : ∀ f : Z → Y, f ∈ S ↔ ∀ k ∈ G, ∀ z, f (k • z) = f z) (f : S) (o : Quotient (MulAction.orbitRel B Z)) (e : E) :
     orbitProductFunctionEquiv h S hS f (o, e) = f.1 (g e • o.out) := rfl
 
-theorem orbitProductFunctionEquiv_symm_apply {Y : Type} [AddCommGroup Y] (S : AddSubgroup (Z → Y))
-    (hS : ∀ f : Z → Y, f ∈ S ↔ ∀ k ∈ G, ∀ z, f (k • z) = f z) (F : Quotient (MulAction.orbitRel B Z) × E → Y) (z : Z) :
-    ((orbitProductFunctionEquiv h S hS).symm F).1 z = F (Quotient.mk (MulAction.orbitRel B Z) z, pos Z B χ z) := rfl
-
 theorem orbitProductFunctionEquiv_translate {Y : Type} [AddCommGroup Y] (S : AddSubgroup (Z → Y))
     (hS : ∀ f : Z → Y, f ∈ S ↔ ∀ k ∈ G, ∀ z, f (k • z) = f z) {d : ℋ} (hd : d ∈ B) (f f' : S)
     (hf : ∀ z, f'.1 z = f.1 (d⁻¹ • z)) (o : Quotient (MulAction.orbitRel B Z)) (e : E) :
@@ -481,9 +472,6 @@ def quotientFunctionMap (f : X.X →ₗ[A] Y.X) : kernelInvariantFunctions D Z (
   toFun v := ⟨fun z => yq tr f (v.1 z), fun k hk hp z => by simp only [v.2 k hk hp z]⟩
   map_add' _ _ := Subtype.ext (funext fun _ => map_add _ _ _)
   map_smul' c v := Subtype.ext (funext fun z => yq_map_quotient_smul tr f c (v.1 z))
-
-theorem quotientFunctionMap_val (f : X.X →ₗ[A] Y.X) (v : kernelInvariantFunctions D Z (A ⧸ tr) (CoefficientQuotient tr X)) (z : Z) :
-    (quotientFunctionMap D Z tr f v).1 z = yq tr f (v.1 z) := rfl
 
 theorem quotientFunctionMap_rX (f : X.X →ₗ[A] Y.X) (h : GQ w m) (v : kernelInvariantFunctions D Z (A ⧸ tr) (CoefficientQuotient tr X)) :
     quotientFunctionMap D Z tr f (rX D Z tr X h v) = rX D Z tr Y h (quotientFunctionMap D Z tr f v) := rfl
@@ -739,8 +727,6 @@ variable {F : Type} [Field F] [NumberField F] {q m : ℕ}
 
 def eq1 (X : ChangeOfWeight.FiniteCoefficientModule A Unit) : M1 D Z tr hg X ≃+ fnLev D Z (IwahoriPowerSubgroupPi w m (l ^ n)) (CoefficientQuotient tr X) :=
   NormFunctor.InvariantFunctionsHeckeSums.evL D Z (IwahoriPowerSubgroupPi w m (l ^ n)) (iwahoriPowerSubgroupPi_pow_le_maximalCompactAtQ (l := l) (n := n))
-
-theorem eq1_val (v : M1 D Z tr hg X) (z : Z) : (eq1 D Z tr hg X v).1 z = val1 D Z tr hg v z := rfl
 
 theorem val1_algebraMap_smul (c : A) (v : M1 D Z tr hg X) (z : Z) :
     val1 D Z tr hg (algebraMap (A ⧸ tr) (Classicality.LevelLaurentRing (A ⧸ tr) q m (l ^ n)) (Ideal.Quotient.mk tr c) • v) z =
@@ -1044,9 +1030,6 @@ def Phi (X : ChangeOfWeight.FiniteCoefficientModule A Unit) : M1 D Z tr hg X ≃
   (eq1 D Z tr hg X).trans (NormFunctor.TameFreeAction.orbitProductFunctionEquiv (iwahori_isFreeActionModKernel D Z tr hg ht) (fnLev D Z (IwahoriPowerSubgroupPi w m (l ^ n)) (CoefficientQuotient tr X)) fun _ => Iff.rfl)
 
 variable {X : ChangeOfWeight.FiniteCoefficientModule A Unit}
-
-theorem Phi_apply (v : M1 D Z tr hg X) (o : Og D Z) (e : Fin q × Fin m → ZMod (l ^ n)) :
-    Phi D Z tr hg ht X v (o, e) = val1 D Z tr hg v (D.j (NormFunctor.TameFreeAction.dE u e) • o.out) := rfl
 
 theorem Phi_smul (c : A) (v : M1 D Z tr hg X) :
     Phi D Z tr hg ht X (algebraMap (A ⧸ tr) (Classicality.LevelLaurentRing (A ⧸ tr) q m (l ^ n)) (Ideal.Quotient.mk tr c) • v) =

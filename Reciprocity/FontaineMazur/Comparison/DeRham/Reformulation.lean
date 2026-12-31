@@ -51,11 +51,6 @@ def Conclusion : Prop :=
     ∀ 𝔭 ∉ S, ∀ e : E →+* ℂ, ∀ α ∈ ((P 𝔭).map e).roots,
       ‖α‖ = (Ideal.absNorm 𝔭.asIdeal : ℝ) ^ ((w : ℝ) / 2)
 
-theorem statement_iff : GeometricRepresentationsAreArithmetic ↔
-    ∀ (F : Type) [Field F] [NumberField F] (ℓ : ℕ) [Fact ℓ.Prime] (r : ℕ)
-      (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)), Continuous ρ →
-      NoSubspace (fun σ => (ρ σ).val) → (ramified ρ).Finite → IsDeRham ρ → Conclusion ρ := Iff.rfl
-
 theorem twist_val (k : ℤ) (σ) : (twist ρ k σ).val = ((chi F ℓ σ).val : ℚ_[ℓ]) ^ k • (ρ σ).val := rfl
 
 theorem finite_ramified_iff : (ramified ρ).Finite ↔ ∀ᶠ 𝔭 in cofinite, Unramified ρ 𝔭 := by
@@ -148,28 +143,5 @@ theorem conclusion_iff (hρ : Continuous ρ) (hram : (ramified ρ).Finite) : Con
       fun 𝔭 h => h2 𝔭 (hT 𝔭 h).1, fun 𝔭 h => h3 𝔭 (hT 𝔭 h).1⟩
     obtain ⟨hS, hl, -⟩ := hT 𝔭 h𝔭
     rw [← twist_frob hl ((frob_iff 𝔭 𝔓 σ).1 hσ), (h1 𝔭 hS 𝔓 a b).2 σ hσ]
-
-theorem arithmetic_of_hypotheses {E : Type} [Field E] [hE : NumberField E] {j : E →+* PadicAlgCl ℓ}
-    {w S P} (h : Hypotheses j w ρ S P) : Arithmetic ρ := by
-  obtain ⟨hρ, h1, h2, h3⟩ := h
-  refine ⟨hρ, E, _, hE, j, w, S.eventually_cofinite_notMem.mono fun 𝔭 h𝔭 =>
-    ⟨fun 𝔓 a b => (h1 𝔭 h𝔭 𝔓 a b).1, fun 𝔓 σ a b hσ => ?_⟩⟩
-  have hP := (h1 𝔭 h𝔭 𝔓 a b).2 σ ((frob_iff 𝔭 𝔓 σ).2 hσ)
-  refine ⟨fun n => ⟨⟨_, h2 𝔭 h𝔭 n⟩, by rw [hP, coeff_map]; rfl⟩, fun α hα ι => ?_⟩
-  rw [Int.cast_natCast]
-  refine h3 𝔭 h𝔭 (ι.comp j) _ ?_
-  rw [← Polynomial.map_map, ← hP, mem_roots ((charpoly_monic _).map ι).ne_zero]
-  exact (Matrix.mem_spectrum_iff_isRoot_charpoly.1 hα).map
-
-theorem words (h : GeometricRepresentationsAreArithmetic) (hρ : Geometric ρ)
-    (V : Representation (PadicAlgCl ℓ) Gal(AlgebraicClosure F/F) (Fin r → PadicAlgCl ℓ))
-    (hV : ∀ σ v, V σ v = (ρ σ).val *ᵥ v) (hirr : V.IsIrreducible) : ∃ k, Arithmetic (twist ρ k) := by
-  obtain ⟨h1, h2, h3⟩ := (geometric_iff ρ).1 hρ
-  have h4 : NoSubspace fun σ => (ρ σ).val := by
-    rcases r.eq_zero_or_pos with rfl | hr
-    · exact fun W _ => .inl (Subsingleton.elim _ _)
-    · exact (TateTwistExamples.noSubspace_iff hr ρ V hV).2 hirr
-  obtain ⟨E, _, _, j, m, w, S, P, h5⟩ := (conclusion_iff h1 h2).1 (h F ℓ r ρ h1 h4 h2 h3)
-  exact ⟨_, arithmetic_of_hypotheses h5⟩
 
 end FontaineMazurTheory.Checks.DeRhamExamples

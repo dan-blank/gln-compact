@@ -81,24 +81,6 @@ theorem iter_mul (f : ℕ) (x y : BQ p) : (coeffTensorMap (Qp p) (φB (p := p)))
   | succ n ih => rw [Function.iterate_succ_apply, map_mul, ih, Function.iterate_succ_apply,
       Function.iterate_succ_apply]
 
-theorem hasUnitPeriodEigenvalue_mul {H : Subgroup (Γ p)} {χ₁ χ₂ χ₃ : LRep p 1} {f : ℕ} {c₁ c₂ : Qp p} (h₁ : HasUnitPeriodEigenvalue H χ₁ f c₁)
-    (h₂ : HasUnitPeriodEigenvalue H χ₂ f c₂) (e : ∀ g ∈ H, (χ₃ g).val 0 0 = (χ₁ g).val 0 0 * (χ₂ g).val 0 0) :
-    HasUnitPeriodEigenvalue H χ₃ f (c₁ * c₂) := by
-  obtain ⟨w₁, a₁, b₁⟩ := h₁
-  obtain ⟨w₂, a₂, b₂⟩ := h₂
-  refine ⟨w₁ * w₂, fun g hg => ?_, ?_⟩
-  · rw [Units.val_mul, map_mul, e g hg, map_mul]
-    calc _ = (algebraMap (Qp p) (BQ p) ((χ₁ g).val 0 0) * algClosureTensorMap (σB g) w₁.val) *
-        (algebraMap (Qp p) (BQ p) ((χ₂ g).val 0 0) * algClosureTensorMap (σB g) w₂.val) := by ring
-      _ = _ := by rw [a₁ g hg, a₂ g hg]
-  · rw [Units.val_mul, iter_mul, b₁, b₂, map_mul]; ring
-
-theorem iter_units (f : ℕ) (u : (BQ p)ˣ) (k : ℤ) : (coeffTensorMap (Qp p) (φB (p := p)))^[f] ((u ^ k : (BQ p)ˣ) : BQ p) =
-    ((Units.map ((coeffTensorMap (Qp p) (φB (p := p))) ^ f).toMonoidHom u ^ k : (BQ p)ˣ) : BQ p) := by
-  rw [← map_zpow]
-  change _ = ((coeffTensorMap (Qp p) (φB (p := p))) ^ f) _
-  rw [AlgHom.coe_pow]
-
 theorem hasUnitPeriodEigenvalue_of_le {H H' : Subgroup (Γ p)} {χ : LRep p 1} {f : ℕ} {c : Qp p} (le : H' ≤ H) (h : HasUnitPeriodEigenvalue H χ f c) :
     HasUnitPeriodEigenvalue H' χ f c := let ⟨w, a, b⟩ := h; ⟨w, fun g hg => a g (le hg), b⟩
 

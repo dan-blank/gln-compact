@@ -15,10 +15,6 @@ namespace TrivialAuxiliaryDatum
 
 def bound (n₀ n₁ : ℕ → ℕ) (k : ℕ) : ℕ := k + ∑ i ∈ Finset.range (k + 1), (n₀ i + n₁ i)
 
-theorem bound_monotone (n₀ n₁ : ℕ → ℕ) : Monotone (bound n₀ n₁) := by
-  intro a b h
-  exact Nat.add_le_add h (Finset.sum_le_sum_of_subset (Finset.range_subset_range.2 (by omega)))
-
 theorem le_bound₂ (n₀ n₁ : ℕ → ℕ) (k : ℕ) : k ≤ bound n₀ n₁ k ∧ n₀ k ≤ bound n₀ n₁ k ∧ n₁ k ≤ bound n₀ n₁ k := by
   have h := Finset.single_le_sum (f := fun i => n₀ i + n₁ i) (fun i _ => Nat.zero_le _) (Finset.self_mem_range_succ k)
   simp only [bound] at h ⊢

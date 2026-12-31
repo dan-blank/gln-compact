@@ -98,8 +98,4 @@ theorem hasCurves (weights : Kummer.WeightsIn w ρ) : Rep.HasCurves 𝐑 := fun 
     obtain ⟨S, curve, -, apart⟩ := s.curves d hd
     exact ⟨_, _, _, S, curve.isWeakCurve, apart q prime good⟩
 
-theorem exists_sizesLE (weights : Kummer.WeightsIn w ρ) :
-    ∃ (O : Size.Order ℤ_[ℓ]) (C : ℕ), ∀ x, Rep.SizesLE 𝐑 O x ((x + 2) ^ C) :=
-  (hasCurves C₀ U hρ unramified rank weights).exists_sizesLE
-
 end FontaineMazurTheory.DeRham.Generation

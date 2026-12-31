@@ -94,9 +94,6 @@ theorem isDensity_dens : V.IsDensity t (lengthMod · S T) (V.dens t S T) := ⟨V
 theorem isDensity_contact : V.IsDensity t (contact · S T) fun x => relVal S T - V.dens t S T x :=
   (V.isDensity_const _).sub (V.isDensity_dens S T pos)
 
-theorem dens_nonneg : ∀ᵐ x ∂V.μ, 0 ≤ V.dens t S T x :=
-  (V.isDensity_const 0).ae_le (V.isDensity_dens S T pos) pos fun _ _ => by simpa using lengthMod_nonneg ..
-
 theorem dens_le : ∀ᵐ x ∂V.μ, V.dens t S T x ≤ relVal S T :=
   (V.isDensity_dens S T pos).ae_le (V.isDensity_const _) pos fun _ h => lengthMod_le h S T
 

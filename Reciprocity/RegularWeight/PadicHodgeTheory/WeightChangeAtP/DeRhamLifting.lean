@@ -24,16 +24,6 @@ theorem potentialAutomorphyAvoiding_pst {𝒞 : RegularReciprocity.Cls} (h : W0.
   obtain ⟨L, l1, l2, l3, π, w, m1, m2, -⟩ := h p n F ι μ ρ Fav a b c
     ⟨g.rep, g.unr, fun P hP hp => ⟨trivial, (g.loc P hP hp).2⟩, g.reg⟩ i k e1 e2 e3
   exact ⟨L, l1, l2, l3, π, w, m1, m2, fun hk => by cases hk⟩
-theorem pa0_deRham_and_potentiallySemistable (t : DeRhamReciprocity.SharedTransferHypotheses) (x : DeRhamReciprocity.Parts) (c : RegularReciprocity.World.ClsUp) (seed : DeRhamReciprocity.InitialAutomorphicRepExists False) (laws : locSt.Laws)
-    (lift : DeRhamReciprocity.AutomorphyLiftingStatement₂ locSt True False) (fil : DeRhamReciprocity.FilC .dR RegularReciprocity.clsPol locSt True) : W0.PotentialAutomorphyPolarised .dR ∧ W0.PotentialAutomorphyPolarised .pst :=
-  have h : W0.PotentialAutomorphyAvoiding .dR RegularReciprocity.clsPol := DeRhamReciprocity.core_of t x .dR RegularReciprocity.clsPol locSt True False laws t.win.laws.gal c.1
-    (fun hk => by cases hk) seed lift fil
-  ⟨h, potentialAutomorphyAvoiding_pst h⟩
-theorem potentialAutomorphy_deRham_and_potSemistable (t : DeRhamReciprocity.SharedTransferHypotheses) (x : DeRhamReciprocity.Parts) (c : RegularReciprocity.World.ClsUp) (gal : W0.GaloisRepOfForms False) (seed : DeRhamReciprocity.InitialAutomorphicRepExists False)
-    (laws : locSt.Laws) (lift : DeRhamReciprocity.AutomorphyLiftingStatement₂ locSt False False) (fil : DeRhamReciprocity.FilC .dR RegularReciprocity.clsExt locSt False) : W0.PAe .dR ∧ W0.PAe .pst :=
-  have h : W0.PotentialAutomorphyAvoiding .dR RegularReciprocity.clsExt := DeRhamReciprocity.core_of t x .dR RegularReciprocity.clsExt locSt False False laws gal c.2.2.2.1
-    (fun hk => by cases hk) seed lift fil
-  ⟨h, potentialAutomorphyAvoiding_pst h⟩
 end SemistableCompatibility
 end
 end

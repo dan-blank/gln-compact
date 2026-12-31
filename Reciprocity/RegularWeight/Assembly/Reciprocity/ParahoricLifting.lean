@@ -1131,10 +1131,6 @@ theorem swapsPreserveGood_of (h1 : ChangeOfWeight.T.AdjacentSwapsPreserveGood) (
   intro _ l _ E L _ _ q D Q J S r Λp b x hN lam a
   exact ChangeOfWeight.WeightStepBaseData.swOk_standardModule h1 h3 h4 b x hN lam a (ReciprocityAssembly.ClassicalWeightFiniteness.finite_at_classical_weight hN lam a)
 
-theorem parahoric_atU_of_fixGalOf (hF : ChangeOfWeight.T.FixGalOf) : SemistableCompatibility.ParahoricLifting.T.EndpointsAtIwahoriLevel := by
-  intro _ l _ E L _ _ q D Q J S r Λp b x hN hiw R k hk hR e c' ξ z hc hξ hn hl hE hs
-  exact SemistableCompatibility.IwahoriEndpointEigenvalues.atAnyO hF b x hN hiw R k hk hR e c' ξ z hc hξ hn hl hE hs
-
 theorem parahoricLiftingCore_of (hR : T.ReadyR) (h₀ : ChangeOfWeight.WeightChangeSteps.T.TauGal) (hW : ChangeOfWeight.WeightChangeSteps.T.WeightsAndDirectionsExist) (hRO : ChangeOfWeight.WeightChangeSteps.T.RingOf)
     (hRsO : ChangeOfWeight.WeightChangeSteps.T.RingsOf) (hSt : ChangeOfWeight.WeightChangeSteps.T.StepEx) (hGal : ChangeOfWeight.T.GalOfB) (hLoc : ChangeOfWeight.T.LocOfB)
     (hSeed : ChangeOfWeight.T.SeedOfB) (hRowOrderedGenericUValues : T.RowOrderedGenericUValues) (hSwE : T.SwapsPreserveGood) (hAtU : T.EndpointsAtIwahoriLevel) (hEnd : T.EndAtP) (hP2 : T.SwapPathChain)

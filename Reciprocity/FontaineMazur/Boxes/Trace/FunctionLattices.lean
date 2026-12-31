@@ -52,8 +52,6 @@ def hull : FunctionLattice Γ B where
   determined := F.determined.imp fun s h f ⟨n, hn⟩ zero => by
     simpa [Completion.gen_ne_zero] using h _ hn fun x hx => by simp [zero x hx]
 
-theorem mem_hull : f ∈ F.hull.space ↔ ∃ n : ℕ, B.gen ^ n • f ∈ F.space := Iff.rfl
-
 theorem le_hull : F.space ≤ F.hull.space := fun _ h => ⟨0, by simpa using h⟩
 
 theorem mem_hull_of_smul_mem {a : B.Adic} (ne : a ≠ 0) (h : a • f ∈ F.hull.space) : f ∈ F.hull.space := by
@@ -150,12 +148,6 @@ namespace IsBasis
 variable {F} (h : F.IsBasis g)
 include h
 
-theorem translate (γ : Γ) : F.IsBasis fun i => γ * g i := by
-  have := h.comp (F.hull.ρ.apply_bijective γ⁻¹)
-  unfold IsBasis
-  convert this using 1
-  ext; simp
-
 theorem exists_basis [Finite ι] : ∃ b : Basis ι B.Adic F.hull.space, ∀ f i, b.repr f i = f.1 (g i) :=
   ⟨.ofEquivFun (.ofBijective _ h), fun _ _ => rfl⟩
 
@@ -207,10 +199,5 @@ theorem markWeight_mul {ι : Type} {H : Subgroup Γ} [H.Normal] (g : ι → Γ) 
     markWeight H g (k * x) = markWeight H g x := by
   classical
   exact if_congr (by simp only [inv_mul_mul_mem_iff hk]) rfl rfl
-
-theorem markWeight_translate {ι : Type} (H : Subgroup Γ) (g : ι → Γ) (γ x : Γ) :
-    markWeight H (fun i => γ * g i) (γ * x) = markWeight H g x := by
-  classical
-  exact if_congr (by simp [mul_assoc]) rfl rfl
 
 end FontaineMazurTheory.Boxes

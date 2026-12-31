@@ -256,85 +256,11 @@ open IwahoriModel (Rank)
 variable [Rank]
 namespace TangentKernelTwoVectors
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel
-def TangentKernelAtPlace : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 →
-  ∀ (u : W) (M : ℕ) (X X' : AbelianSchemeWithAction O κ g) (τ : L.FrobeniusTwistData₃ M X X') (d : X'.X.Lie), 1 ≤ M → L.HasHeightAndDimension X →
-  ∀ (c : Cl.Pic X.X.A) (t : ℕ), ¬ L.l ∣ t → IsPol X c t →
-  L.l ^ (Rank.r - 1) ≤ primaryTorsionPointCard L (L.c u) X κ → Module.finrank κ (L.TangentKernelAt u X' d τ.V) ≤ 1
 variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] {W : Type} [Fintype W]
   {L : SplitPlaceIdempotents O W} {g : ℕ} {κ : Type} [Field κ] [IsAlgClosed κ]
 theorem grp_ker {g' : ℕ} {X : AbS κ g} {Y : AbS κ g'} {S : PointSubfunctor X} (hS : S.IsGrp) (h : Hom X Y) : (S.ker h).IsGrp :=
   fun T _ _ => ⟨⟨(hS T).1, map_zero _⟩, fun x y hx hy => ⟨(hS T).2 x y hx.1 hy.1, by rw [map_sub, hx.2, hy.2, sub_zero]⟩⟩
-theorem two_vec {V : Type} [AddCommGroup V] [Module κ V] {U : Submodule κ V} (h : 2 ≤ Module.finrank κ U) :
-    ∃ b : Fin 2 → V, LinearIndependent κ b ∧ ∀ i, b i ∈ U := by
-  haveI : Module.Finite κ U := Module.finite_of_finrank_pos (by omega)
-  let B := Module.finBasis κ U
-  refine ⟨fun i => (B (Fin.castLE h i) : V), ?_, fun i => (B _).2⟩
-  exact (B.linearIndependent.comp _ (Fin.castLE_injective h)).map' U.subtype (Submodule.ker_subtype U)
 end TangentKernelTwoVectors
-end UnitaryVanishing
-end
-end
-section
-set_option linter.unusedSectionVars false
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-noncomputable section
-namespace UnitaryVanishing
-open IwahoriModel (Rank)
-variable [Rank]
-namespace TangentKernelCodimension
-open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel
-variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] {W : Type} [Fintype W]
-  {L : SplitPlaceIdempotents O W} {g : ℕ} {κ : Type} [Field κ] [IsAlgClosed κ]
-theorem le_one_of_inf {V : Type} [AddCommGroup V] [Module κ V] {P T U : Submodule κ V} (hP : 0 < Module.finrank κ P)
-    (hT : T ≤ P) (hU : U ≤ P) (hr : Module.finrank κ P ≤ Module.finrank κ T + 1) (hi : T ⊓ U = ⊥) :
-    Module.finrank κ U ≤ 1 := by
-  have : Module.Finite κ P := Module.finite_of_finrank_pos hP
-  have : FiniteDimensional κ T := Submodule.finiteDimensional_of_le hT
-  have : FiniteDimensional κ U := Submodule.finiteDimensional_of_le hU
-  have h1 := Submodule.finrank_sup_add_finrank_inf_eq T U
-  have h2 : Module.finrank κ (T ⊔ U : Submodule κ V) ≤ Module.finrank κ P :=
-    Submodule.finrank_mono (sup_le hT hU)
-  rw [hi, finrank_bot] at h1
-  omega
-theorem finrank_tangentKernel_le_one (hl : (L.l : κ) = 0) {Z Y : AbelianSchemeWithAction O κ g} {w : W} (dZ : Z.X.Lie) (ρ : Hom Z.X Y.X)
-    (hdg : L.HasKernelDegreeAtPlace w ρ 1) : Module.finrank κ (L.TangentKernelAt w Z dZ ρ) ≤ 1 := by
-  by_contra hlt
-  obtain ⟨b, hb, hbU⟩ := UnitaryVanishing.TangentKernelTwoVectors.two_vec (U := L.TangentKernelAt w Z dZ ρ) (by omega)
-  have hT : ∀ i, TanIn dZ (L.KernelAtPlace w ρ) (b i) := fun i =>
-    (IwahoriModel.DifferentialTangentAction.mem_tangentKernelAt_iff L hl Z dZ ρ w (b i)).1 (hbU i)
-  have hlow := IwahoriModel.ModuliPoints.tangent_lower_bound_holds κ L.l g (L.l ^ 1) 2 Z.X dZ _ b L.prime hl (IwahoriModel.FrobeniusKernelOrder.kernelAt_isGrp (L := L) Z w ρ) hdg hb hT
-  have h2 := L.prime.two_le
-  rw [pow_one, pow_two] at hlow
-  nlinarith
-theorem finrank_lie_le_finrank_tangentKernel_add_one (hl : (L.l : κ) = 0) {X Z Y : AbelianSchemeWithAction O κ g} {w : W} (d : X.X.Lie) (φ : Hom X.X Z.X)
-    (hφ : IsOrderLinearHom X.i Z.i φ) (ρ : Hom Z.X Y.X) (hdg : L.HasKernelDegreeAtPlace w ρ 1)
-    (hT : L.TangentKernelAt w X d (Hom.comp ρ φ) = L.LieAlgebraPart w X d) :
-    Module.finrank κ (L.LieAlgebraPart w X d) ≤ Module.finrank κ (L.TangentKernelAt w X d φ) + 1 := by
-  obtain ⟨dZ⟩ := (lieEx_holds κ g Z.X).1
-  obtain ⟨dY⟩ := (lieEx_holds κ g Y.X).1
-  have := d.fin
-  have := dZ.fin
-  let f : L.LieAlgebraPart w X d →ₗ[κ] dZ.V := (IsogenyCorrespondence.HomDifferentials.dif d dZ φ).domRestrict (L.LieAlgebraPart w X d)
-  have hrange : LinearMap.range f ≤ L.TangentKernelAt w Z dZ ρ := by
-    rintro _ ⟨⟨v, hv⟩, rfl⟩
-    rw [IsogenyCorrespondence.HomDifferentials.tangentKernel_eq_inf_ker L w Z dZ dY ρ]
-    refine ⟨IwahoriModel.KernelTangentVectors.lie_map L hl hφ (IsogenyCorrespondence.HomDifferentials.dif_spec d dZ φ) hv, ?_⟩
-    have hv' : v ∈ L.TangentKernelAt w X d (Hom.comp ρ φ) := hT ▸ hv
-    rw [IsogenyCorrespondence.HomDifferentials.tangentKernel_eq_inf_ker L w X d dY (Hom.comp ρ φ), IsogenyCorrespondence.HomDifferentials.dif_comp d dZ dY φ ρ] at hv'
-    exact hv'.2
-  have hsub : (LinearMap.ker f).map (L.LieAlgebraPart w X d).subtype ≤ L.TangentKernelAt w X d φ := by
-    rintro _ ⟨⟨v, hv⟩, hk, rfl⟩
-    rw [IsogenyCorrespondence.HomDifferentials.tangentKernel_eq_inf_ker L w X d dZ φ]
-    exact ⟨hv, hk⟩
-  have hker : Module.finrank κ (LinearMap.ker f) ≤ Module.finrank κ (L.TangentKernelAt w X d φ) := by
-    rw [LinearEquiv.finrank_eq (Submodule.equivMapOfInjective _ (Submodule.injective_subtype _) (LinearMap.ker f))]
-    exact Submodule.finrank_mono hsub
-  have h1 := LinearMap.finrank_range_add_finrank_ker f
-  have h2 : Module.finrank κ (LinearMap.range f) ≤ 1 :=
-    (Submodule.finrank_mono hrange).trans (finrank_tangentKernel_le_one hl dZ ρ hdg)
-  omega
-end TangentKernelCodimension
 end UnitaryVanishing
 end
 end
@@ -351,21 +277,6 @@ variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [
   {L : SplitPlaceIdempotents O W} {g : ℕ} {κ : Type} [Field κ] [IsAlgClosed κ]
 def TanAt0 (L : SplitPlaceIdempotents O W) (u : W) (X₀ : AbelianSchemeWithAction O κ g) : Prop := ∀ (M : ℕ) (X₀' : AbelianSchemeWithAction O κ g) (τ : L.FrobeniusTwistData₃ M X₀ X₀')
   (d : X₀'.X.Lie), 1 ≤ M → Module.finrank κ (L.TangentKernelAt u X₀' d τ.V) ≤ 1
-def HasMultiplicativePartAt (L : SplitPlaceIdempotents O W) (u : W) {M : ℕ} {X₀ X₀' : AbelianSchemeWithAction O κ g} (τ : L.FrobeniusTwistData₃ M X₀ X₀') (d : X₀'.X.Lie) : Prop :=
-  ∃ (Z Y : AbelianSchemeWithAction O κ g) (φ : Hom X₀'.X Z.X) (ρ : Hom Z.X Y.X), IsOrderLinearHom X₀'.i Z.i φ ∧ L.HasKernelDegreeAtPlace u ρ 1 ∧
-    L.TangentKernelAt u X₀' d (Hom.comp ρ φ) = L.LieAlgebraPart u X₀' d ∧ L.TangentKernelAt u X₀' d φ ⊓ L.TangentKernelAt u X₀' d τ.V = ⊥
-theorem tan_of_mult (hl : (L.l : κ) = 0) {u : W} {M : ℕ} {X₀ X₀' : AbelianSchemeWithAction O κ g} (τ : L.FrobeniusTwistData₃ M X₀ X₀')
-    (d : X₀'.X.Lie) (h : HasMultiplicativePartAt L u τ d) : Module.finrank κ (L.TangentKernelAt u X₀' d τ.V) ≤ 1 := by
-  obtain ⟨Z, Y, φ, ρ, hφ, hdg, hT, hi⟩ := h
-  rcases Nat.eq_zero_or_pos (Module.finrank κ (L.LieAlgebraPart u X₀' d)) with h0 | h0
-  · have := d.fin
-    exact (Submodule.finrank_mono (inf_le_left : L.TangentKernelAt u X₀' d τ.V ≤ L.LieAlgebraPart u X₀' d)).trans (by omega)
-  · exact TangentKernelCodimension.le_one_of_inf h0 inf_le_left inf_le_left (TangentKernelCodimension.finrank_lie_le_finrank_tangentKernel_add_one hl d φ hφ ρ hdg hT) hi
-theorem hasMultiplicativePartAt_of_dvd (hl : (L.l : κ) = 0) {u : W} {M : ℕ} {X₀ X₀' X'' Z Y : AbelianSchemeWithAction O κ g} (τ : L.FrobeniusTwistData₃ M X₀ X₀')
-    (d : X₀'.X.Lie) (τ₁ : L.FrobeniusTwistData₃ 1 X₀' X'') (φ : Hom X₀'.X Z.X) (hφ : IsOrderLinearHom X₀'.i Z.i φ) (ρ : Hom Z.X Y.X)
-    (hdg : L.HasKernelDegreeAtPlace u ρ 1) (hdv : L.DividesAtPlace u τ₁.F (Hom.comp ρ φ)) (hi : L.TangentKernelAt u X₀' d φ ⊓ L.TangentKernelAt u X₀' d τ.V = ⊥) :
-    HasMultiplicativePartAt L u τ d :=
-  ⟨Z, Y, φ, ρ, hφ, hdg, IwahoriModel.FrobeniusKernelOrder.tangentKernel_eq_lie_of_frobenius_dvdAt L hl τ₁ d u (Hom.comp ρ φ) hdv, hi⟩
 end MultiplicativeTangentKernel
 end UnitaryVanishing
 end

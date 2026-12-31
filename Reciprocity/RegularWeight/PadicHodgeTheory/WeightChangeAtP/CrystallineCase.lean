@@ -39,9 +39,6 @@ def CrystallineWeightChangeAtP : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : Cha
   1 < n → FiniteDimensional ℚ K → AutomorphyLiftingStatement.IsRep (CharactersWithLocalConditions.Gal K) R → AutomorphyLiftingStatement.IsRep (CharactersWithLocalConditions.Gal K) R' → DeRhamReciprocity.IsPotCrystallineWithWeights K μ R → DeRhamReciprocity.IsPotCrystallineWithWeights K μ' R' →
   DworkFamily.IsRegularHodgeTate (n * 1) μ → DeRhamReciprocity.IsBreakFreeDiagonalisable R → DeRhamReciprocity.IsBreakFreeDiagonalisable R' → (∀ j, ∀ x ∈ μ j + μ' j, lo ≤ x ∧ x ≤ hi) →
   WeightChangeHypothesisAtL K R' R μ' μ (FramedDeformation.crystallineBoxCondition l (n * 1) lo hi)
-def CrystallineLocalConditionsAtPOfInputs : Prop := (∀ (p : ℕ) [Fact p.Prime] (n₀ : ℕ), LocalDataAtPlaceWithRelations p (n₀ := n₀) (m := 1)) →
-  (∀ (p : ℕ) [Fact p.Prime], BaseL2 p) → FramedDeformation.T.CrystallineFamilies → FramedDeformation.T.BoxLaw → (∀ (p : ℕ) [Fact p.Prime], GenericEigenvalueElement p) → SemistableLocalLaws →
-  (∀ (p : ℕ) [Fact p.Prime], PhiModuleTheory.P.Same p) → CrystallineWeightChangeAtP
 end T
 end SemistableCompatibility
 end

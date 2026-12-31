@@ -11,7 +11,6 @@ variable {K : Type} [Group K] [SheetGroup K] {D D' : Pt K → ℝ} {a d u R R' �
 
 namespace NormLE
 
-protected theorem abs_le (h : NormLE τ D) (x : Pt K) : |D x| ≤ τ := (h x).1
 theorem le (h : NormLE τ D) (x : Pt K) : D x ≤ τ := (le_abs_self _).trans (h x).1
 theorem nonneg (h : NormLE τ D) : 0 ≤ τ := (abs_nonneg _).trans (h 1).1
 theorem mono (h : NormLE τ D) (le : τ ≤ τ') : NormLE τ' D := fun x =>
@@ -152,14 +151,6 @@ theorem IsTest.eventually_normLE_smul (h : IsTest D) (pos : 0 < ε) : ∀ᶠ t :
   let ⟨τ, _, le⟩ := h.exists_normLE
   (eventually_pos_and_mul_lt τ pos).mono fun _ ht => (le.smul ht.1.le).mono ht.2.le
 
-theorem IsTest.eventually_normLE_right (h : IsTest D) (pos : 0 < ε) (k₀ : Pt K) :
-    ∀ᶠ k in 𝓝 k₀, NormLE ε (right k D - right k₀ D) := by
-  obtain ⟨f, hf, e⟩ := h.1
-  obtain ⟨R, -, near⟩ := h.exists_livesNear
-  exact eventually_normLE_sub_of_family (R := R) (f := fun a b => exp a.1 * f (Pt.ambientMul b a)) (by fun_prop)
-    (F := fun k => right k D) (fun k y => by rw [right_apply, e, Pt.coord_mul]; rfl)
-    (fun k => by simpa using (near.right k).recentre 0) pos k₀
-
 theorem IsTest.eventually_normLE_left (h : IsTest D) (pos : 0 < ε) (x₀ : Pt K) :
     ∀ᶠ x in 𝓝 x₀, NormLE ε (left x D - left x₀ D) := by
   obtain ⟨f, hf, e⟩ := h.1
@@ -182,7 +173,6 @@ protected theorem sub (h' : IsSmall u R τ' D') (le : D' ≤ D) : IsSmall u R (�
 protected theorem smul (ha : 0 ≤ a) : IsSmall u R (a * τ) (a • D) := ⟨h.1.smul ha, h.2.smul a, h.3.smul ha⟩
 theorem smul_of_le_one (ha : 0 ≤ a) (le : a ≤ 1) : IsSmall u R τ (a • D) := (h.smul ha).mono le_rfl (mul_le_of_le_one_left h.3.nonneg le)
 protected theorem left (x : Pt K) : IsSmall (x.u + u) R τ (left x D) := ⟨h.1.left x, h.2.left x, h.3.left x⟩
-protected theorem right_central (v : ℝ) : IsSmall (u - v) R (exp v * τ) (right (.central v) D) := ⟨h.1.right _, h.2.right _, h.3.right_central v⟩
 theorem admissible (hR : 0 ≤ R) (lt : 2 * R * τ < d) : Admissible d D := h.2.admissible hR h.3.le lt
 theorem deg_le (hR : 0 ≤ R) : deg D ≤ 2 * R * τ := le_of_forall_gt fun _ lt => (h.admissible hR lt).deg_lt h.integrable
 

@@ -234,8 +234,6 @@ def IsTruncatedExpansion (t : B) (ℓ : Λ → B) (κ : ℕ) (y : B) (f : Λ⟦X
 theorem sk_succ (κ : ℕ) (f : Λ⟦X⟧) : Sk t ℓ (κ + 1) f = Sk t ℓ κ f + ℓ (coeff κ f) * t ^ κ :=
   Finset.sum_range_succ _ _
 
-theorem exp_ex {y : B} {f : Λ⟦X⟧} : HasAdicExpansion t ℓ y f ↔ ∀ κ, IsTruncatedExpansion t ℓ κ y f := Iff.rfl
-
 theorem hasAdicExpansion_unique (L : IsSectionWithPrincipalKernel θ t ℓ F) {y : B} {f g : Λ⟦X⟧} (hf : Fco F f) (hg : Fco F g)
     (h1 : HasAdicExpansion t ℓ y f) (h2 : HasAdicExpansion t ℓ y g) : f = g := by
   ext k
@@ -1036,8 +1034,6 @@ def FixedSubring₂ (σ : Γ p → Λ →+* Λ) (K : Subgroup (Γ p)) : Subring 
   add_mem' := fixedBySubgroup_add
   zero_mem' := fixedBySubgroup_zero
   neg_mem' := fixedBySubgroup_neg
-
-theorem mem_Fs {K : Subgroup (Γ p)} {x : Λ} : x ∈ FixedSubring₂ σ K ↔ Fxd σ K x := Iff.rfl
 
 theorem tau_ell (hD : IsAdicThickening B σ τ θ t j ℓ) {K : Subgroup (Γ p)} (hK : IsOpen (K : Set (Γ p))) {a : Λ}
     (ha : a ∈ FixedSubring₂ σ K) {g : Γ p} (hg : g ∈ K) : τ g (ℓ a) = ℓ a := (hD.sec K hK a ha).2 g hg

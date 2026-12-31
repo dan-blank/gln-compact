@@ -39,9 +39,4 @@ theorem matchesWeights (deRham : ∀ e, Submodule.span (DeRhamPeriods ℓ) (inva
 
 end
 
-theorem matchOfWeights [Inputs.EllipticCurves] : MatchOfWeights := fun _ _ _ _ sys all _ _ _ _ hρ deRham _ mem same =>
-  have : @IsGalois ℚ _ (AlgebraicClosure ℚ) _ DivisionRing.toRatAlgebra :=
-    (fun (F : Type) [Field F] [CharZero F] => (inferInstance : IsGalois F (AlgebraicClosure F))) ℚ
-  matchesWeights (fun σ => sys.isComplete (all σ)) hρ mem same deRham
-
 end FontaineMazurTheory.Local.Hodge

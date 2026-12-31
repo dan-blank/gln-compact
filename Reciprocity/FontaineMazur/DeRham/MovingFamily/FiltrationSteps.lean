@@ -22,9 +22,6 @@ theorem integrable_val_inf (Y : L) (x : RealFiltration L) (a b : ℝ) :
 
 def jump (x : RealFiltration L) (s c : ℝ) : ℝ := val (x.step c) - val (x.step (c + s))
 
-theorem jump_nonneg (x : RealFiltration L) (hs : 0 ≤ s) (c : ℝ) : 0 ≤ jump x s c :=
-  sub_nonneg.2 (val_mono (x.antitone_step (by linarith)))
-
 theorem integrable_val_add (x : RealFiltration L) (s a b : ℝ) :
     IntervalIntegrable (fun c => val (x.step (c + s))) volume a b :=
   Antitone.intervalIntegrable fun _ _ h => val_mono (x.antitone_step (by linarith))

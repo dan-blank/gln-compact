@@ -186,15 +186,6 @@ theorem mkQ_inj {A X : Type} [CommRing A] [AddCommGroup X] [Module A X] {I : Ide
     Function.Injective (Submodule.mkQ (I • ⊤ : Submodule A X)) := by
   rw [← LinearMap.ker_eq_bot, Submodule.ker_mkQ, h]
 
-theorem kill_sub {A M N : Type} [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] {I : Ideal A}
-    (φ : M →ₗ[A] N) (hφ : Function.Injective φ) (h : (I • ⊤ : Submodule A N) = ⊥) : (I • ⊤ : Submodule A M) = ⊥ := by
-  refine eq_bot_iff.2 fun x hx => ?_
-  refine Submodule.smul_induction_on hx (fun a ha y _ => (Submodule.mem_bot A).2 (hφ ?_))
-    (fun a b ha hb => by rw [Submodule.mem_bot] at ha hb ⊢; rw [ha, hb, add_zero])
-  have h1 : a • φ y ∈ (I • ⊤ : Submodule A N) := Submodule.smul_mem_smul ha trivial
-  rw [h, Submodule.mem_bot] at h1
-  rw [map_smul, h1, map_zero]
-
 theorem kill_quo {A M N : Type} [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] {I : Ideal A}
     (ψ : M →ₗ[A] N) (hψ : Function.Surjective ψ) (h : (I • ⊤ : Submodule A M) = ⊥) : (I • ⊤ : Submodule A N) = ⊥ := by
   refine eq_bot_iff.2 fun x hx => ?_

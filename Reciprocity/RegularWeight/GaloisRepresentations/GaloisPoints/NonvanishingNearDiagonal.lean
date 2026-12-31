@@ -30,81 +30,6 @@ theorem norm_mul_sub {K : Type} [NormedField K] (a b a' b' : K) :
   rw [this, ← norm_mul, ← norm_mul]
   exact norm_add_le _ _
 
-theorem gneNear : ChangeOfWeight.T.TestSequenceGenericNear := by
-  intro l _ E m q k D U ex Q Dn A Δ Tp _ _ _ _ _ Wt V J Ref x₀ r W 𝒜' α' hm hth hG s c' ξ hc' hξ
-  obtain ⟨i, κ, hκ, hq0, hqe, hmarg⟩ := hG s c' ξ hc' hξ
-  set a : Fin 𝒜'.dL → Fin m → Ql l := fun c e =>
-    ((ξ (W.β (MvPolynomial.X (Sum.inl (⟨𝒜'.γg i c, 𝒜'.γg_mem i c⟩, e)))) : OE E) : Ql l) with ha
-  choose αξ hαξ using fun c => RootContinuity.split_fin m (a c)
-  obtain ⟨h1, h2, h3⟩ := hmarg αξ (fun c e => by rw [hαξ c, RootContinuity.monicOfLowerCoeffs_coeff])
-  choose R hR1 hRα hRc using fun c => RootContinuity.roots_cont m (αξ c)
-  set Rall := ∑ c, R c with hRall
-  have hRle : ∀ c, R c ≤ Rall := fun c =>
-    Finset.single_le_sum (f := R) (fun c _ => zero_le_one.trans (hR1 c)) (Finset.mem_univ c)
-  have hR0 : 0 ≤ Rall := Finset.sum_nonneg fun c _ => zero_le_one.trans (hR1 c)
-  set qn := ‖𝒜'.qL i‖ with hqn
-  have hqn0 : 0 ≤ qn := norm_nonneg _
-  set θ := κ / (2 * (1 + qn + 2 * Rall)) with hθdef
-  have hden : 0 < 2 * (1 + qn + 2 * Rall) := by positivity
-  have hθ : 0 < θ := div_pos hκ hden
-  have hθκ : θ * (1 + qn + 2 * Rall) < κ := by
-    rw [hθdef, div_mul_eq_mul_div, div_lt_iff₀ hden]
-    nlinarith
-  choose ε hε hεc using fun c => hRc c θ hθ
-  obtain ⟨ε₁, hε₁, hε₁le⟩ := fin_min 𝒜'.dL ε hε
-  refine ⟨ε₁, hε₁, ?_⟩
-  intro z hO hann hnear μ
-  refine ⟨i, ?_⟩
-  set b : Fin 𝒜'.dL → Fin m → Ql l := fun c e => z (𝒜'.Th (𝒜'.γg i c) e) with hb
-  choose αz hαz using fun c => RootContinuity.split_fin m (b c)
-  have hclose : ∀ c, ∀ e : Fin m,
-      ‖(∏ s, (X - C (αξ c s))).coeff e - (∏ s, (X - C (αz c s))).coeff e‖ ≤ ε c := by
-    intro c e
-    rw [hαξ, hαz, RootContinuity.monicOfLowerCoeffs_coeff, RootContinuity.monicOfLowerCoeffs_coeff, norm_sub_rev]
-    have h := hnear (MvPolynomial.X (Sum.inl (⟨𝒜'.γg i c, 𝒜'.γg_mem i c⟩, e)))
-    rw [show α' (MvPolynomial.X (Sum.inl (⟨𝒜'.γg i c, 𝒜'.γg_mem i c⟩, e))) = 𝒜'.Th (𝒜'.γg i c) e from by
-      simp [α']] at h
-    exact h.trans (hε₁le c)
-  have hz := fun c s => hεc c (αz c) (hclose c) s
-  apply 𝒜'.gnz i μ z αz hann hO _ hq0 hqe
-  · intro c s
-    obtain ⟨_, t, ht⟩ := hz c s
-    exact ne_of_near _ _ κ θ (h1 c t) ht.le (by nlinarith)
-  · intro c s s'
-    obtain ⟨_, t, ht⟩ := hz c s
-    obtain ⟨_, t', ht'⟩ := hz c s'
-    rw [Ne, ← sub_eq_zero]
-    refine ne_of_near _ _ κ (θ * (1 + qn)) (h2 c t t') ?_ (by nlinarith)
-    have : αz c s - 𝒜'.qL i * αz c s' - (αξ c t - 𝒜'.qL i * αξ c t') =
-        (αz c s - αξ c t) - 𝒜'.qL i * (αz c s' - αξ c t') := by ring
-    rw [this]
-    refine (norm_sub_le _ _).trans ?_
-    rw [norm_mul]
-    nlinarith
-  · intro c s s' e _
-    obtain ⟨hbs, t, ht⟩ := hz c s
-    obtain ⟨_, t', ht'⟩ := hz (𝒜'.cc c) s'
-    rw [Ne, ← sub_eq_zero]
-    refine ne_of_near _ _ κ (θ * (2 * Rall)) (h3 c t t' e) ?_ (by nlinarith)
-    rw [sub_sub_sub_cancel_right]
-    refine (norm_mul_sub _ _ _ _).trans ?_
-    have hα' := hRα (𝒜'.cc c) t'
-    have hRc' := hRle (𝒜'.cc c)
-    have hRc := hRle c
-    nlinarith [norm_nonneg (αz c s), norm_nonneg (αξ (𝒜'.cc c) t'), norm_nonneg (αz c s - αξ c t),
-      norm_nonneg (αz (𝒜'.cc c) s' - αξ (𝒜'.cc c) t')]
-  · intro c e he
-    rw [hαz c]
-    rcases Nat.lt_or_ge e m with h | h
-    · exact (RootContinuity.monicOfLowerCoeffs_coeff m (b c) ⟨e, h⟩).symm
-    · have hem : e = m := le_antisymm he h
-      subst hem
-      have := hth (𝒜'.γg i c) e le_rfl (𝒜'.γg_mem i c) z hO
-      rw [this, if_pos rfl]
-      have := RootContinuity.prod_coeff_top e (αz c)
-      rw [hαz c] at this
-      exact this.symm
-
 end NonvanishingNearDiagonalPoint
 end NormFunctor
 end
@@ -225,10 +150,6 @@ section
 noncomputable section
 namespace NormFunctor
 namespace C
-
-theorem galDOfM : ChangeOfWeight.T.GalDOf := GaloisDatumConstruction.galDOf
-
-theorem nonvanishing_near_diagonal_point : ChangeOfWeight.T.TestSequenceGenericNear := NonvanishingNearDiagonalPoint.gneNear
 
 theorem fixGalOfM : ChangeOfWeight.T.FixGalOf := FixedGaloisDatum.fixGalOf
 

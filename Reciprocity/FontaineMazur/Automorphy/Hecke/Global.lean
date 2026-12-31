@@ -187,9 +187,6 @@ theorem comp₂ (hF : IsSpherical N F) (hF' : IsSpherical N F') (f : ℂ → ℂ
 theorem fixed (hF : IsSpherical N F) (hv : ¬Divides v N) (g : G K n) : Fixed (RamanujanSelberg.KO v n) fun y => F (g * single v y) :=
   fun k hk y => by simp only [map_mul, ← mul_assoc, hF v hv k hk]
 
-theorem left (hF : IsSpherical N F) (x : G K n) : IsSpherical N fun g => F (x * g) := fun v hv k hk g => by
-  simp only [← mul_assoc, hF v hv k hk]
-
 theorem right (hF : IsSpherical N F) (hu : u ∈ unitsOff K n N) : IsSpherical N fun g => F (g * u) := fun v hv k hk g => by
   dsimp only
   rw [mul_assoc, single_mul, ← mul_assoc, hF v hv _ (mul_mem (mul_mem (inv_mem (hu v hv)) hk) (hu v hv))]

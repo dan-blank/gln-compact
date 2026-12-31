@@ -894,22 +894,6 @@ theorem twistedConvolutionOperator_map_coeff (j : H →* G) (φ : Λ →+* Λ') 
   refine Finset.sum_congr rfl fun h _ => ?_
   rw [hB, ← map_mE_semilinear φ τ hτ]
 
-theorem twistedConvolution_semilinear (j : H →* G) (φ : Λ →+* Λ') (σ : M' →+ M) (hσ : ∀ (o : Λ) m, σ (φ o • m) = o • σ m)
-    (B : MonoidAlgebra (Matrix (Fin d) (Fin d) Λ) H) (B' : MonoidAlgebra (Matrix (Fin d) (Fin d) Λ') H)
-    (hB : ∀ h, B'.coeff h = (B.coeff h).map φ) (F : G → Fin d → M') :
-    twistedConvolutionOperator j B (fun g i => σ (F g i)) = fun g i => σ (twistedConvolutionOperator j B' F g i) := by
-  funext g
-  rw [KernelOperatorIdeal.twistedConvolutionOperator_eq_sum, KernelOperatorIdeal.twistedConvolutionOperator_eq_sum]
-  have hsub : B'.coeff.support ⊆ B.coeff.support := fun h hh => by
-    rw [Finsupp.mem_support_iff] at hh ⊢
-    intro h0; apply hh; rw [hB, h0]; exact Matrix.map_zero _ (map_zero φ)
-  rw [Finset.sum_subset hsub (fun h _ hn => by rw [Finsupp.notMem_support_iff.1 hn, mE_zero_matrix])]
-  funext i
-  simp only [Finset.sum_apply, map_sum]
-  refine Finset.sum_congr rfl fun h _ => ?_
-  rw [hB]
-  simp [mE, map_sum, hσ]
-
 theorem twistedConvolutionOperator_left_translate (j : H →* G) (B : MonoidAlgebra (Matrix (Fin d) (Fin d) Λ) H) (f : G → Fin d → M) (a g : G) :
     twistedConvolutionOperator j B (fun x => f (a * x)) g = twistedConvolutionOperator j B f (a * g) := by
   simp only [twistedConvolutionOperator, mul_assoc]
@@ -1461,9 +1445,6 @@ end
 section
 noncomputable section
 namespace AutomorphicCohomology
-theorem fopIdl_holds : KernelOperatorStatements.IdealKernelKillsInvariants := KernelOperatorHecke.fopIdl
-theorem fopHk_holds : KernelOperatorStatements.HeckeKernelPreservesInvariants := KernelOperatorHecke.fopHk
-theorem kernel_cosetSumKernelInvariant_holds : KernelOperatorStatements.CosetSumKernelInvariant := KernelOperatorCosetSum.cosetSumKernelInvariant_holds
 variable [IwahoriModel.Rank]
 theorem integralWeightTrivialNear_holds : IntegralWeightRestricted.IntegralWeightTrivialNear := RationalInjectivity.integralWeightTrivialNear_holds
 theorem mkK_holds : IwahoriHyperspecialStatements.MkK := IntegralWeightRestricted.mkK_of_hkZ_of_bdK HyperspecialHeckeModule.hkZ_holds bdK_holds integralWeightTrivialNear_holds

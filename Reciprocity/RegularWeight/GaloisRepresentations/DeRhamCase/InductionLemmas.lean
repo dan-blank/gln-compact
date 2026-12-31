@@ -1391,7 +1391,6 @@ namespace DeRhamReciprocity.N
 namespace WeightCombinatoricsAssembly
 open DeRhamReciprocity.N.LabelledPlaceCharacter DeRhamReciprocity.N.SymPowerCharacterIdentities DeRhamReciprocity.N.BlockMultiplicityBound DeRhamReciprocity.N.PlaceListBlocks DeRhamReciprocity.N.CharacterSumIdentity
 
-theorem int_sumset_eq_sumset (s t : Multiset ℤ) : PolarisedDeformation.multisetSumset s t = smM s t := rfl
 theorem blockWeights_eq (β : Multiset ℕ) : blockWeights₃ β = blockWeightMultiset β := rfl
 theorem label_eq_labelledPlaceWeights (s : ℕ) (t : Option (Fin s)) : lab s t = labelledPlaceWeights s t := rfl
 
@@ -1650,11 +1649,6 @@ theorem spans_on {N N' : ℕ} (S : Set G) (ρ : Rep N (Ql p)) (ρ' : Rep N' (Ql 
   rw [e, show (⇑f) = ⇑(f : Matrix (Fin N') (Fin N') (Ql p) →ₗ[Ql p] Matrix (Fin N) (Fin N) (Ql p)) from rfl,
     Submodule.span_image, h, Submodule.map_top]
   exact LinearEquiv.range f
-
-theorem finProdFinEquiv_symm_mul_one {m : ℕ} (i : Fin (m * 1)) : finProdFinEquiv.symm i = (Fin.cast (mul_one m) i, 0) := by
-  refine Prod.ext ?_ (Subsingleton.elim _ _)
-  ext
-  simp [finProdFinEquiv_symm_apply, Fin.coe_divNat]
 
 theorem dn1 {m : ℕ} (i : Fin (m * 1)) : i.divNat = Fin.cast (mul_one m) i := by
   ext; simp [Fin.coe_divNat]
@@ -2200,10 +2194,6 @@ theorem gen_assoc {a b c : ℕ} (r : Rep a (Ol p)) (X : Rep b (Ol p)) (A : Rep c
 theorem irreducible_tensor_assoc {a b c : ℕ} (K : Fld) (r : Rep a (Ol p)) (X : Rep b (Ol p)) (A : Rep c (Ol p)) :
     IsIrreducibleOnCyclotomicTower K (tn (tn r X) A) → IsIrreducibleOnCyclotomicTower K (tn r (tn X A)) :=
   spans_reindex _ _ _ _ (gen_assoc r X A)
-
-theorem irreducible_tensor_assoc_symm {a b c : ℕ} (K : Fld) (r : Rep a (Ol p)) (X : Rep b (Ol p)) (A : Rep c (Ol p)) :
-    IsIrreducibleOnCyclotomicTower K (tn r (tn X A)) → IsIrreducibleOnCyclotomicTower K (tn (tn r X) A) :=
-  spans_reindex _ _ _ (asc a b c) fun g => by rw [gen_assoc r X A g]; simp
 
 end TensorAssocIrreducibility
 end DeRhamReciprocity.N
@@ -3158,57 +3148,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open DeRhamReciprocity.F
 open RegularReciprocity (W0)
 
-namespace SumClauseRegularity
-open InducedPairPreparation UninductionStatements
-
-theorem comp_inv_comp (k : Qb →+* ℂ) (g : G) :
-    (k.comp ((g⁻¹ : G) : Qb →+* Qb)).comp (g : Qb →+* Qb) = k := by
-  ext x; simp
-
-theorem ic {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (k : Qb →+* ℂ) : ι.toRingHom.comp (ι.symm.toRingHom.comp k) = k := by
-  ext x; simp
-
-theorem inf_le {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {M : Fld} {c : ℕ} (σ : Fin c → G) (β : W0.C M)
-    (S : (Qb →+* Ql p) → Multiset ℂ)
-    (h : ∀ j : Qb →+* Ql p, ∑ i, W0.inf β ((ι.toRingHom.comp j).comp (σ i : Qb →+* Qb)) = S j)
-    (i₀ : Fin c) (k : Qb →+* ℂ) :
-    W0.inf β k ≤ S (ι.symm.toRingHom.comp (k.comp (((σ i₀)⁻¹ : G) : Qb →+* Qb))) := by
-  rw [← h, ic]
-  have := Finset.single_le_sum (f := fun i => W0.inf β ((k.comp (((σ i₀)⁻¹ : G) : Qb →+* Qb)).comp (σ i : Qb →+* Qb)))
-    (fun _ _ => Multiset.zero_le _) (Finset.mem_univ i₀)
-  simpa only [comp_inv_comp] using this
-
-theorem f_inj (e' : ℤ) : Function.Injective fun a : ℤ => (e' : ℂ) / 2 - (a : ℂ) := by
-  intro a b h
-  simpa using h
-
-theorem uninducedIsAlgebraicRegular_of : UninductionStatements.UninducedIsAlgebraicRegular := by
-  intro p n _ ι K Y Y' μ r D L₂ M _ _ _ σ₂ κ J _ e τ P L₃ _ _ σ₃ e' Ψ α H β hsum
-  have i₀ : Fin D.c := ⟨0, by have := H.f₃.c1; omega⟩
-  have key := SumClauseRegularity.inf_le ι σ₃ β _ hsum i₀
-  refine ⟨fun k z hz => ?_, fun k => ?_⟩
-  · simp only [RegularReciprocity.World.isobaricInfinityType, Multiset.singleton_bind] at hz
-    obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 (Multiset.mem_of_le (key k) hz)
-    exact ⟨a, rfl⟩
-  · simp only [RegularReciprocity.World.isobaricInfinityType, Multiset.singleton_bind]
-    exact Multiset.nodup_of_le (key k) ((H.ps.nod _).1.map (SumClauseRegularity.f_inj e'))
-
-end SumClauseRegularity
-end DeRhamReciprocity.N
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.N
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open DeRhamReciprocity.F
-open RegularReciprocity (W0)
-
 namespace WeightSumConjugation
 
 theorem sumset_assoc_of_addCommMonoid {R : Type} [AddCommMonoid R] (r s t : Multiset R) :
@@ -3452,7 +3391,6 @@ section
 
 namespace DeRhamReciprocity.N.UninductionStatements
 
-theorem uninducedIsAlgebraicRegular_holds : UninducedIsAlgebraicRegular := SumClauseRegularity.uninducedIsAlgebraicRegular_of
 theorem uninducedWeightSum_holds : UninducedWeightSum := UninductionWeightSum.uninducedWeightSum_of
 
 end DeRhamReciprocity.N.UninductionStatements

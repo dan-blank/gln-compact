@@ -1,6 +1,6 @@
 import Reciprocity.FontaineMazur.Automorphy.Weights.Descent
 import Reciprocity.FontaineMazur.Automorphy.Weights.SignedWeights
-import Reciprocity.FontaineMazur.Local.Parameters.TateTwist
+import Reciprocity.FontaineMazur.Local.Parameters.PolynomialHypotheses
 
 set_option synthInstance.maxHeartbeats 200000
 

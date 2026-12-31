@@ -606,8 +606,6 @@ theorem cg_add {k : ℕ} {x y : Ql p} (hx : IsPrimePowMultiple k x) (hy : IsPrim
   obtain ⟨o, rfl⟩ := hx; obtain ⟨o', rfl⟩ := hy; exact ⟨o + o', by push_cast; ring⟩
 theorem cg_neg {k : ℕ} {x : Ql p} (hx : IsPrimePowMultiple k x) : IsPrimePowMultiple k (-x) := by
   obtain ⟨o, rfl⟩ := hx; exact ⟨-o, by push_cast; ring⟩
-theorem cg_sub {k : ℕ} {x y : Ql p} (hx : IsPrimePowMultiple k x) (hy : IsPrimePowMultiple k y) : IsPrimePowMultiple k (x - y) := by
-  rw [sub_eq_add_neg]; exact cg_add hx (cg_neg hy)
 theorem cg_mul {k : ℕ} {x y : Ql p} (hy : y ∈ Ol p) (hx : IsPrimePowMultiple k x) : IsPrimePowMultiple k (y * x) := by
   obtain ⟨o, rfl⟩ := hx; exact ⟨⟨y, hy⟩ * o, by push_cast; ring⟩
 theorem cg_sum {k : ℕ} {α : Type} (s : Finset α) (f : α → Ql p) (h : ∀ a ∈ s, IsPrimePowMultiple k (f a)) : IsPrimePowMultiple k (∑ a ∈ s, f a) := by

@@ -332,9 +332,6 @@ def UOperatorEqDoubleCoset : Prop := ∀ (F : Type) [Field F] [NumberField F] (q
   D.IsDoubleCosetList (NormFunctor.IwahoriPowerSubgroupPi w m M) (Pi.mulSingle i δ) X → (∀ x, ∀ k ∈ NormFunctor.IwahoriPowerSubgroupPi w m M, f (x * D.j k) = f x) →
   ArithmeticGroupCohomology.transl N (NormFunctor.opS S X) f =
     ArithmeticGroupCohomology.transl N (ArithmeticGroupCohomology.dbl S (D.j.comp (MonoidHom.mulSingle (fun i => TameTaylorWilesSystems.Gv (w i) m) i)) (NormFunctor.IwahoriPowerSubgroup (w i) m M) δ) f
-def LocEnd : Prop := ∀ (R Rl V : Type) [CommRing R] [CommRing Rl] [Algebra R Rl] (M : Submonoid R) [IsLocalization M Rl]
-  [AddCommGroup V] [Module R V], (∀ s ∈ M, Function.Bijective fun v : V => s • v) →
-  ∃ φ : Rl →+* Module.End R V, (∀ r v, φ (algebraMap R Rl r) v = r • v) ∧ ∀ y (u : Module.End R V), φ y * u = u * φ y
 end HeckeSplittingStatements
 end IntegralDuality
 end

@@ -40,8 +40,6 @@ def HasAllLines (V : Places Λ) (M : Models) : Prop := ∀ (F : Type) [Field F] 
 
 variable {V : Places Λ}
 
-theorem HasAllLines.hasWindows (h : HasAllLines G V M) : HasWindows G V M := fun F _ _ σ => (h F σ).nonempty
-
 theorem HasAllLines.limit {ι : Type} {c : Scales ι} {Λs : ι → DepthSpace} {D : c.DepthLimit Λs Λ'} {H : ∀ i, Ground (Λs i)}
     (L : c.GroundLimit D H G') [∀ i, Registers (H i)] [Registers G'] [L.KeepsRegisters] {φs : ∀ i, DepthHom Λ (Λs i)}
     (h : ∀ i, HasAllLines (H i) (V.map (φs i)) M) (lim : ∀ δ, D.Lim (fun i => c.factor i • φs i δ) (φ δ)) :

@@ -105,38 +105,8 @@ theorem isGaussian_window (h : AlwaysFull X a U) : (W.window a U).IsGaussian := 
     (squeeze_zero (fun _ => dist_nonneg) (fun n => Real.le_sqrt_of_sq_le ?_) (Real.sqrt_zero ▸ lim.sqrt))) (.of_forall hb)
   exact W.dist_window_sq_le ((full (inside n)).of_le fun _ _ _ => le_add_self) ((full (inside n)).of_le fun _ _ _ => le_self_add)
 
-def windowCone (a : κ → DigitProfile) (U : SampleSpace → κ → 𝓞 F) : Set (RealFiltration G.Sub) :=
-  {x | ∃ (b : κ → DigitProfile) (t : ℝ≥0), b ≤ t • a ∧ W.window b U = x}
-
 variable (h : AlwaysFull X a U)
 include h
-
-theorem isSubcone_windowCone : IsSubcone (W.windowCone a U) where
-  zero_mem := ⟨0, 0, by simp, W.window_zero⟩
-  smul_mem s := by
-    rintro _ ⟨b, t, le, rfl⟩
-    exact ⟨_, s * t, mul_smul s t a ▸ smul_le_smul_of_nonneg_left le zero_le, W.window_smul (h.of_le_smul le) s⟩
-  coneAdd_mem := by
-    rintro _ ⟨b, t, le, rfl⟩ _ ⟨b', t', le', rfl⟩
-    have := (add_le_add le le').trans (add_smul t t' a).ge
-    exact ⟨_, _, this, W.window_add (h.of_le_smul this)⟩
-
-theorem isFlat_windowCone : IsFlat (W.windowCone a U) := by
-  refine ⟨(W.isSubcone_windowCone h).zero_mem, fun x y hx hy => (W.isSubcone_windowCone h).coneAdd_mem x hx y hy, ?_⟩
-  have inner {b c} {s t : ℝ≥0} (hb : b ≤ s • a) (hc : c ≤ t • a) : ⟪W.window b U, W.window c U⟫ = profileInner b c :=
-    W.inner_window (h.of_le_smul ((add_le_add hb hc).trans (add_smul s t a).ge)) (fun _ _ _ => le_self_add) fun _ _ _ => le_add_self
-  rintro _ ⟨b, r, hb, rfl⟩ _ ⟨c, s, hc, rfl⟩ _ ⟨d, t, hd, rfl⟩
-  have sum := (add_le_add hc hd).trans (add_smul s t a).ge
-  rw [← W.window_add (h.of_le_smul sum), inner hb sum, inner hb hc, inner hb hd,
-    profileInner_add_right fun k => ((h.of_le_smul hb).oneDigit k).isCompactlySupported]
-
-theorem isGaussian_of_mem : ∀ x ∈ W.windowCone a U, x.IsGaussian := by
-  rintro _ ⟨b, t, le, rfl⟩
-  exact W.isGaussian_window (h.of_le_smul le)
-
-theorem jointlyGaussian_window {c : κ → DigitProfile} {s t : ℝ≥0} (hb : b ≤ s • a) (hc : c ≤ t • a) :
-    (W.window b U).JointlyGaussian (W.window c U) :=
-  RealFiltration.jointlyGaussian_of_mem (W.isSubcone_windowCone h) (W.isGaussian_of_mem h) ⟨b, s, hb, rfl⟩ ⟨c, t, hc, rfl⟩
 
 end ReceivesPaths
 

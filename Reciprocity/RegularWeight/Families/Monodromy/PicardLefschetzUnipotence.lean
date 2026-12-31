@@ -809,10 +809,6 @@ theorem integralSpecialisation_holds : IntegralSpecialisationAfterTransport := S
 
 theorem sign_of_sub : PolarisationMultiplierSign.PolarisationMatrixIntegral → PolarisationMultiplierSign.PolarisationMatrixSymmetric → FibreSymmetricPairings := SymmetricPairingSign.sign_of
 
-namespace RegularSemisimpleSymmetricForm
-theorem symmetricFormRegularSemisimple_holds : SymmetricFormRegularSemisimple := symmetricFormRegularSemisimple_aux
-end RegularSemisimpleSymmetricForm
-
 end DeRhamReciprocity.MonodromyResidualImage
 
 end
@@ -823,16 +819,6 @@ open CharactersWithLocalConditions PolarisedDeformation
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.KummerRatioConjugation
-
-lemma conj_conjugate {c : G} (hc : GreenbergWilesCohomology.Conj c) (t : G) : GreenbergWilesCohomology.Conj (t * c * t⁻¹) := by
-  obtain ⟨φ, hφ⟩ := hc
-  refine ⟨φ.comp (t⁻¹ : G).toRingEquiv.toRingHom, fun x => ?_⟩
-  show φ ((t⁻¹ : G) ((t * c * t⁻¹) x)) = (starRingEnd ℂ) (φ ((t⁻¹ : G) x))
-  rw [← hφ]
-  congr 1
-  show (t⁻¹ * (t * c * t⁻¹)) x = (c * t⁻¹) x
-  congr 1
-  group
 
 lemma conj_root {c : G} (hc : GreenbergWilesCohomology.Conj c) {ζ : Qb} {N : ℕ} (hN : 0 < N) (hz : ζ ^ N = 1) : c ζ = ζ⁻¹ := by
   obtain ⟨φ, hφ⟩ := hc
@@ -894,7 +880,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.KummerPreliminaries
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ConjugationInvariance DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
 set_option backward.isDefEq.respectTransparency false
 
 theorem preS (h0 : Z.ExistsSplitPrime) (hPsi : TwistingCharacterExists) (hCh : TotallyRealModularity.ChebotarevDegreeOne₂) {N e n u p : ℕ} [Fact p.Prime] {L₀ : Fld}
@@ -1077,7 +1063,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.PrimeSwitchTower
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ConjugationInvariance DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.X.RegularWeightBaseExtension DworkFamily.X.RegularWeightInitialReduction DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.X.RegularWeightInitialReduction DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
 set_option backward.isDefEq.respectTransparency false
 
 variable {N e n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
@@ -1206,7 +1192,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.KummerConsequences
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ConjugationInvariance DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.X.RegularWeightBaseExtension DworkFamily.X.RegularWeightInitialReduction DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.FontaineMazurAllRanks DworkFamily.InitialDataFieldChoice DworkFamily.GaloisDataAscent DworkFamily.ClearedFamilyPolarisation DworkFamily.F.ChoiceOfFields DworkFamily.Q DworkFamily.Q.InitialDataTwoPrimeModulus DworkFamily.X.RegularWeightInitialReduction DworkFamily.FontaineMazurAllRanks.SquarefreeLevelPrimeData
 set_option backward.isDefEq.respectTransparency false
 
 theorem afterS (h0 : Z.ExistsSplitPrime) (hPsi : TwistingCharacterExists) (hCh : TotallyRealModularity.ChebotarevDegreeOne₂) (hQU : T.GrothendieckQuasiUnipotence) (hFl : PolarisedDeformation.K.Fl) (hBigImageDisjointExtension : BigImageDisjointExtension)
@@ -1369,10 +1355,6 @@ section
 namespace DeRhamReciprocity.MonodromyResidualImage.BaseCaseOddPrime
 
 theorem sign_holds : FibreSymmetricPairings := sign_of_sub PolarisationMultiplierSign.polarisationMatrixIntegral_holds PolarisationMultiplierSign.polarisationMatrixSymmetric_holds
-
-theorem seed0o_of (symz : SymmetricFormDiscriminantPower) (img1 : AdjointIrreducibleFiniteWitness) (cur : CurveStepImplication) : Seed0o :=
-  baseCaseAssemblyOdd_holds integralFamilyExists_holds auxiliaryParameterChoice_holds picardLefschetzUnipotence_pm_holds monodromyNontrivialOdd_holds grp_holds sq_holds
-    (cur symz moretBaillyHilbertIrreducibility_holds img1 inertiaNontrivial_holds tgt_holds integralSpecialisation_holds sign_holds) s0k_holds fibreAutomorphic_holds
 
 end DeRhamReciprocity.MonodromyResidualImage.BaseCaseOddPrime
 end

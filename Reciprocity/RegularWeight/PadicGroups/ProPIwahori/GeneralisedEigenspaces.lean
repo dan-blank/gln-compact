@@ -180,38 +180,12 @@ section loc
 variable {K : Type} [Field K] [NumberField K] {w : HeightOneSpectrum (𝓞 K)} {m : ℕ}
   {V : Type} [AddCommGroup V] [Module ℂ V]
 
-abbrev UnipotentJacquetModule (π : Representation ℂ (TameTaylorWilesSystems.Gv w m) V) : Type := V ⧸ SymplecticTransfer.LB.cv π (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ w m)
-
-def tq (π : Representation ℂ (TameTaylorWilesSystems.Gv w m) V) (d : Fin m → (TameTaylorWilesSystems.Fv w)ˣ) : Module.End ℂ (UnipotentJacquetModule π) :=
-  (SymplecticTransfer.LB.cv π (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ w m)).mapQ _ (π (TameTaylorWilesSystems.ParahoricBlocks.dgU d)) (fun _ hz => TameTaylorWilesSystems.ParahoricBlocks.localDiagonal_apply_mem_coinvariantKernel d hz)
-
-def tk (π : Representation ℂ (TameTaylorWilesSystems.Gv w m) V) (ϖ : (TameTaylorWilesSystems.Fv w)ˣ) (k : Fin m) : Module.End ℂ (UnipotentJacquetModule π) :=
-  (SymplecticTransfer.LB.cv π (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ w m)).mapQ _ (π (TameTaylorWilesSystems.diagonalPowerOnSet ϖ (TameTaylorWilesSystems.firstS m (k.val + 1))))
-    (fun _ hz => TameTaylorWilesSystems.ParahoricBlocks.dia_apply_mem_cv ϖ _ hz)
-
-def JacquetWeightSpace (π : Representation ℂ (TameTaylorWilesSystems.Gv w m) V) (ϖ : (TameTaylorWilesSystems.Fv w)ˣ) (χ : Fin m → TameTaylorWilesSystems.Fv w → ℂ) (lam : Fin m → ℂ) :
-    Submodule ℂ (UnipotentJacquetModule π) :=
-  (⨅ (d : Fin m → (TameTaylorWilesSystems.Fv w)ˣ) (_ : ∀ i, Valued.v (d i : TameTaylorWilesSystems.Fv w) = 1),
-      LinearMap.ker (tq π d - (∏ i, χ i (d i)) • 1)) ⊓
-    ⨅ k : Fin m, (tk π ϖ k).maxGenEigenspace (lam k)
-
 def lam (w : HeightOneSpectrum (𝓞 K)) (φ : Fin m → ℂ) (k : Fin m) : ℂ :=
   φ k * ((Ideal.absNorm w.asIdeal : ℂ) ^ ((k.val + 1) * (m - (k.val + 1))))⁻¹
 
 def predValue (φ : Fin m → ℂ) (s : Fin m) : ℂ := if h : s.val = 0 then 1 else φ ⟨s.val - 1, by omega⟩
 end loc
 
-namespace T
-def UOperatorJacquetImage : Prop := ∀ (K : Fld) [NumberField K] (w : TameTaylorWilesSystems.Pl K) (m : ℕ) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin m) w))
-  (ϖ : (TameTaylorWilesSystems.Fv w)ˣ) (χ : Fin m → TameTaylorWilesSystems.Fv w → ℂ) (φ : Fin m → ℂ), TameTaylorWilesSystems.Unif ϖ → (∀ j, TameTaylorWilesSystems.IsTameChar w (χ j)) →
-  (FramedDeformation.GlLSt.IwahoriHeckeGenEigenspace ρ ϖ χ φ).map (SymplecticTransfer.LB.cv ρ.π (TameTaylorWilesSystems.ParahoricBlocks.UpperUnipotentGroup₃ w m)).mkQ ≤ JacquetWeightSpace ρ.π ϖ χ (lam w φ)
-def JacquetMultiplicityLeOne : Prop := ∀ (K : Fld) [NumberField K] (w : TameTaylorWilesSystems.Pl K) (m : ℕ) (ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin m) w))
-  (ϖ : (TameTaylorWilesSystems.Fv w)ˣ) (χ : Fin m → TameTaylorWilesSystems.Fv w → ℂ) (φ : Fin m → ℂ), ρ.Good → TameTaylorWilesSystems.Unif ϖ →
-  (∀ j, TameTaylorWilesSystems.IsTameChar w (χ j)) → (∀ k, φ k ≠ 0) →
-  (∀ s s' : Fin m, s ≠ s' → (Ideal.absNorm w.asIdeal : ℂ) ^ s.val * φ s * predValue φ s' -
-    (Ideal.absNorm w.asIdeal : ℂ) ^ s'.val * φ s' * predValue φ s ≠ 0) →
-  Module.rank ℂ (JacquetWeightSpace ρ.π ϖ χ (lam w φ)) ≤ 1
-end T
 end FramedDeformation.JacquetModuleStatements
 end
 end
@@ -383,16 +357,6 @@ theorem support_smul_block_inversion (s : Equiv.Perm (Fin a)) {j : ℕ} (c : Mat
   split_ifs at h with e
   · exact ⟨blk_supp c (right_ne_zero_of_mul h), e.1⟩
   · simp at h
-
-theorem support_smul_blockNonUnitEntriesDecreasing (s : Equiv.Perm (Fin a)) {j : ℕ} (c : Matrix (Fin a) (Fin a) (Fv v)) (x : Fv v) {i k : Fin a}
-    (h : (x • blockNonUnitEntriesDecreasing s j c) i k ≠ 0) : i.val < j ∧ j ≤ k.val := by
-  simp only [Matrix.smul_apply, smul_eq_mul, blockNonUnitEntriesDecreasing] at h
-  split_ifs at h with e
-  · exact blk_supp c (right_ne_zero_of_mul h)
-  · simp at h
-
-theorem mm_blkP_eq (j : ℕ) (c : Matrix (Fin a) (Fin a) (Fv v)) : mm j (upperRightBlock₅ j c) = mm j c :=
-  Units.ext (by rw [blockUnipotent_val₃, blockUnipotent_val₃, upperRightBlock_eq_self_of_support (fun i k h => blk_supp c h)])
 
 end FramedDeformation.CosetMatrixSupport
 end

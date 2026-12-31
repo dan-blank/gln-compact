@@ -29,7 +29,6 @@ theorem cc_dvd {O : Type} [CommRing O] {ϖ : O} {r : ℕ} {x : PowerSeries O} (h
   rwa [map_pow, PowerSeries.constantCoeff_C] at this
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} (hle : E ≤ E')
 theorem inc_inj : Function.Injective (coeffIntegersInclusion hle) := Subring.inclusion_injective _
-theorem inc_alg (x : OE E) : algebraMap (OE E') E' (coeffIntegersInclusion hle x) = IntermediateField.inclusion hle (algebraMap (OE E) E x) := rfl
 variable [IsDiscreteValuationRing (OE E)] [IsDiscreteValuationRing (OE E')] {ϖ : OE E} {ϖ' : OE E'}
 theorem dvd_inc (hN : NonunitsStayNonunits) (h : Irreducible ϖ) (h' : Irreducible ϖ') : ϖ' ∣ coeffIntegersInclusion hle ϖ := by
   rw [← Ideal.mem_span_singleton, ← h'.maximalIdeal_eq]

@@ -462,10 +462,6 @@ theorem coefficientPolynomial_map (φ : R →+* S) (f : Fin (m + 1) → R) : (hm
   unfold hm
   simp [Polynomial.map_sum]
 
-theorem sh_map (φ : R →+* S) (f : Fin (m + 1) → R) : (sh f).map φ = sh (fun k => φ (f k)) := by
-  unfold sh
-  simp [Polynomial.map_sum]
-
 theorem sh_natDegree_le (f : Fin (m + 1) → R) : (sh f).natDegree ≤ m := by
   unfold sh
   refine natDegree_sum_le_of_forall_le _ _ fun k _ => ?_

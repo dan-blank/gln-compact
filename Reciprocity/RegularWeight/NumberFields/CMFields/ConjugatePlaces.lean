@@ -133,23 +133,6 @@ theorem splitC_ne (E : Type) [Field E] [NumberField E] [IsCMField E] (ℓ : ℕ)
     (w : AdelicSymplecticBasics.Pl E) (hw : (ℓ : 𝓞 E) ∈ w.asIdeal) : UnitaryLift.cP w ≠ w :=
   SplitPlacesConjugationFree.conj_ne hℓ w hw (h w hw).1 (SplitPlacesConjugationFree.intValuation_prime_eq_exp_neg_one w (h w hw).2)
 
-theorem reps_ex (E : Type) [Field E] [NumberField E] [IsCMField E] (ℓ : ℕ) (hℓ : ℓ.Prime) (h : MiddleDegreeVanishing.SplitsCompletelyIn E ℓ) :
-    ∃ (ι : Type) (_ : Fintype ι) (w : ι → AdelicSymplecticBasics.Pl E), MiddleDegreeVanishing.Reps ℓ w := by
-  have hf := ConjugatePlacePairs.finite_over (E := E) hℓ
-  let s := ConjugatePlacePairs.pairSetoid (E := E) ℓ
-  have := Fintype.ofFinite (Quotient s)
-  refine ⟨Quotient s, inferInstance, fun v => (Quotient.out v).1,
-    fun v => ⟨(Quotient.out v).2, splitC_ne E ℓ hℓ h _ (Quotient.out v).2⟩, fun u hu => ?_⟩
-  have key : ∀ v : Quotient s, (u = (Quotient.out v).1 ∨ u = UnitaryLift.cP (Quotient.out v).1) ↔ Quotient.mk s ⟨u, hu⟩ = v :=
-    fun v => by
-      constructor
-      · intro h
-        rw [← Quotient.out_eq v]
-        exact Quotient.sound h
-      · rintro rfl
-        exact s.symm (Quotient.mk_out (s := s) (⟨u, hu⟩ : {w : AdelicSymplecticBasics.Pl E // (ℓ : 𝓞 E) ∈ w.asIdeal}))
-  exact ⟨Quotient.mk s ⟨u, hu⟩, (key _).2 rfl, fun v h => ((key v).1 h).symm⟩
-
 end AutomorphicCohomology
 end
 end
@@ -308,9 +291,6 @@ theorem same_c (w : Pl E) {x y : UUa E} (h : unitaryLocalComponent w x = unitary
 theorem mem_prod {J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w))} {g : UUa E} :
     g ∈ unitaryProductLevel₂ J ↔ ∀ u, unitaryLocalComponent u g ∈ J u := by
   simp [unitaryProductLevel₂, Subgroup.mem_iInf]
-
-theorem loc_cc {w : Pl E} {j : GL (Fin (2 * Rank.r)) (Fv E w) →* UUa E} (hj : IsLocalUnitaryEmbedding w j) :
-    ∀ g u, u ≠ w → u ≠ UnitaryLift.cP w → unitaryLocalComponent u (j g) = 1 := hj.other
 
 theorem comm_far (w w' : Pl E) (j : GL (Fin (2 * Rank.r)) (Fv E w) →* UUa E)
     (j' : GL (Fin (2 * Rank.r)) (Fv E w') →* UUa E)

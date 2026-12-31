@@ -172,7 +172,6 @@ def chainSpecialFibre : IsogenyChainAtPlace L w t X₀ (Cl.pbc e₀ c) J where
     have := SpecialFibreEtaleStep.noeth (κ := κ) (M := M)
     have hc := ((K.bc O W L g _ κ (fsT κ M)).2 _ _ _ _ _ _ _ _ _ bc₀ (V a).bc (V b).bc).2.2 _ _ (isogenySpecialFibre_spec C bc₀ V a)
     exact (hc.2.2.2.2.2 _ _ _ (isogenySpecialFibre_spec C bc₀ V b)).1 (C.dv a ha b hb hab)
-theorem chainSpecialFibre_y (a : ℕ) : (chainSpecialFibre K C bc₀ V).y a = targetSpecialFibre K C bc₀ V a := rfl
 theorem bc_chainSpecialFibre : C.IsChainBaseChange (fsT κ M) (chainSpecialFibre K C bc₀ V) e₀ (fun a => (V a).e) :=
   ⟨bc₀, SpecialFibreEtaleStep.mult_id _, fun a _ => ⟨(V a).bc, SpecialFibreEtaleStep.mult_id _, isogenySpecialFibre_spec C bc₀ V a⟩⟩
 theorem chainSpecialFibre_st (hB : StepTypeBaseChange) (a b : ℕ) (ha : a ∈ J) (hb : b ∈ J) :

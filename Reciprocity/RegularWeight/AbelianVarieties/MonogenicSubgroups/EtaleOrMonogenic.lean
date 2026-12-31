@@ -729,14 +729,6 @@ def twH {R A B : Type} [CommRing R] [CommRing A] [Algebra R A] [CommRing B] [Alg
     show σ (h (algebraMap R B c)) = σ (algebraMap R A c)
     rw [h.commutes]
 
-theorem twistedAlgHom_apply {R A B : Type} [CommRing R] [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (σ : A →+* A)
-    (h : B →ₐ[R] A) (y : B) : (twH σ h y : A) = σ (h y) := rfl
-
-theorem zero_iff_val {R : Type} [CommRing R] {g : ℕ} (X : AbS R g) {S : SmallScheme₄} {t₁ t₂ : S ⟶ Sp R} (e : t₁ = t₂)
-    (x₁ : X.Pt t₁) (x₂ : X.Pt t₂) (hv : x₁.1 = x₂.1) : x₁ = 0 ↔ x₂ = 0 := by
-  subst e
-  rw [Subtype.ext hv]
-
 theorem zero_val_eq {R : Type} [CommRing R] {g : ℕ} (X : AbS R g) {S : SmallScheme₄} {t₁ t₂ : S ⟶ Sp R} (e : t₁ = t₂) :
     (0 : X.Pt t₁).1 = (0 : X.Pt t₂).1 := by
   subst e; rfl

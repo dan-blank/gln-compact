@@ -577,27 +577,6 @@ def IsRealisedByMonodromyDatum {m : ℕ} (H : Subgroup (Γ p)) (C : LRep p m) (J
     (∀ a b, ν 0 a b ≠ 0 ↔ blk a = blk b ∧ lev a + 1 = lev b) ∧ (∀ j j', blk j = blk j' → j < j' → lev j < lev j') ∧
     Monotone blk
 
-namespace T
-variable (p)
-def ExistsMonodromyDatumBase : Prop := ∀ (n n' a b : ℕ) (H : Subgroup (Γ p)) (r : LRep p n) (B : LRep p n') J J',
-  SSt H r → SSt H B → IsIntegralRepOn H r → IsIntegralRepOn H B → TyL J H r → TyL J' H B → 0 < a * n →
-  (∀ i, a * rkJ J i = b * rkJ J' i) →
-  ∃ (H' : Subgroup (Γ p)) (χ : Fin n → Γ p → (Qp p)ˣ) (ψ : Fin n' → Γ p → (Qp p)ˣ) (G₀ : ℕ), H' ≤ H ∧
-    Crys H' (dgL χ) ∧ IsIntegralRepOn H' (dgL χ) ∧ Crys H' (dgL ψ) ∧ IsIntegralRepOn H' (dgL ψ) ∧
-    (∀ γ M, HasHT H' r γ M ↔ HasHT H' (dgL χ) γ M) ∧ (∀ γ M, HasHT H' B γ M ↔ HasHT H' (dgL ψ) γ M) ∧
-    ∀ G ≥ G₀, Even G → ∃ (H'' : Subgroup (Γ p)) (c : Fin (a * n) → Γ p → (Qp p)ˣ) (C : LRep p (a * n))
-      (Jm : Matrix (Fin (a * n)) (Fin (a * n)) ℤ), H'' ≤ H' ∧
-      Crys H'' (dgL c) ∧ IsIntegralRepOn H'' (dgL c) ∧
-      (∀ γ, HasHT H'' (dgL c) γ (Finset.univ.val.map fun i : Fin (a * n) => ((i.val * G : ℕ) : ℤ))) ∧
-      IsRealisedByMonodromyDatum H'' C Jm G ∧ (∀ i, rkJ Jm i = a * rkJ J i) ∧
-      (∀ (rc : LRep p (n * (a * n))) (xC : LRep p (n * (a * n))) (τ τ' : LRep p (n * (a * n) * n')),
-        IsTensorOn Set.univ r (dgL c) rc → IsTensorOn Set.univ rc (dgL ψ) τ →
-        IsTensorOn Set.univ (dgL χ) C xC → IsTensorOn Set.univ xC (dgL ψ) τ' → OrbitConnected (reindexedKronecker₂ (reindexedKronecker₂ J 1) 1) τ τ') ∧
-      ∀ (χ' : Fin n → Γ p → (Qp p)ˣ) (H₁ : Subgroup (Γ p)), Crys H₁ (dgL χ') → IsIntegralRepOn H₁ (dgL χ') →
-        ∀ (xc : LRep p (n * (a * n))) (xC : LRep p (n * (a * n))) (τ τ' : LRep p (n * (a * n) * n')),
-        IsTensorOn Set.univ (dgL χ') (dgL c) xc → IsTensorOn Set.univ xc B τ →
-        IsTensorOn Set.univ (dgL χ') C xC → IsTensorOn Set.univ xC (dgL ψ) τ' → OrbitConnected (reindexedKronecker₂ (reindexedKronecker₂ J 1) 1) τ τ'
-end T
 end
 end SemistableCompatibility
 end
@@ -681,16 +660,6 @@ def AttachedCloseLattices : Prop := ∀ (E E' : PadicCoeffField p) [FiniteDimens
 def TwoFactorSwap : Prop := ∀ (A : Type) [CommRing A] [Algebra ℤ_[p] A] (n : ℕ)
   (A₁ N₁ AC NC : Matrix (Fin n) (Fin n) (BmaxPlusWithCoefficients p A)) (k : BmaxPlusWithCoefficients p A), IsSmoothlyIsomorphicPhiN AC NC (k • A₁) N₁ →
   IsSmoothlyIsomorphicPhiN (reindexedKronecker₂ A₁ AC) (reindexedKronecker₂ 1 NC) (reindexedKronecker₂ A₁ AC) (reindexedKronecker₂ N₁ 1)
-def BaseL2 : Prop := ∀ (ι : Type) [Fintype ι] (n : ℕ) (H : Subgroup (Γ p)) (r : ι → LRep p n)
-  (J : Matrix (Fin n) (Fin n) ℤ), 0 < n → IsNilpotent J → (∀ k, SSt H (r k) ∧ IsIntegralRepOn H (r k) ∧ TyL J H (r k)) →
-  ∃ (H' : Subgroup (Γ p)) (χ : ι → Fin n → Γ p → (Qp p)ˣ) (G₀ : ℕ), H' ≤ H ∧
-    (∀ k, Crys H' (dgL (χ k)) ∧ IsIntegralRepOn H' (dgL (χ k)) ∧ ∀ γ M, HasHT H' (r k) γ M ↔ HasHT H' (dgL (χ k)) γ M) ∧
-    ∀ G ≥ G₀, Even G → ∃ (H'' : Subgroup (Γ p)) (c : Fin n → Γ p → (Qp p)ˣ) (C : LRep p n)
-      (J' : Matrix (Fin n) (Fin n) ℤ), H'' ≤ H' ∧ Crys H'' (dgL c) ∧ IsIntegralRepOn H'' (dgL c) ∧
-      (∀ γ, HasHT H'' (dgL c) γ (Finset.univ.val.map fun i : Fin n => ((i.val * G : ℕ) : ℤ))) ∧
-      IsRealisedByMonodromyDatum H'' C J' G ∧ (∀ i, rkJ J' i = rkJ J i) ∧
-      ∀ k (τ τ' : LRep p (n * n)), IsTensorOn Set.univ (r k) (dgL c) τ → IsTensorOn Set.univ (dgL (χ k)) C τ' →
-        OrbitConnected (reindexedKronecker₂ J 1) τ τ'
 end T
 end
 end SemistableCompatibility

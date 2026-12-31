@@ -26,7 +26,6 @@ abbrev FormEntryFunction (u : GeneralLinearDatum l) (ψ : Frm (GiN E n) (GfN E n
 end AutomorphicCohomology.FormFunctionStatements
 namespace AutomorphicCohomology
 open FormFunctionStatements
-def PullbackLevelOpen : Prop := ForAllGeneralLinearData fun E _ _ n _ _ l u => ∀ (L : Level ℂ (GLa E (n + 1))) S, IsProductLevelGL L S → OpenLev (pulledBackGeneralLinearLevel L)
 def SquareIntegrableModerateGrowth : Prop := ForAllGeneralLinearData fun E _ _ n _ _ l u => ∀ (L : Level ℂ (GLa E (n + 1))) S ψ Φ, IsProductLevelGL L S → OpenLev (pulledBackGeneralLinearLevel L) →
   Form u.w u.Γ (pulledBackGeneralLinearLevel L) ψ → SqI u.d.g ψ → EulerPoincareKernel (SymmetricSpaceGL E n) u.d.g.μG Φ → formSmoothing u.w u.d.g.μG Φ ψ = ψ →
   ∀ p, UnitaryConverseTheorem.HasLocallyUniformModerateGrowth (K := E) (n := n + 1) (FormEntryFunction u ψ p) ∧ TwistedTraceFormula.S.HUm (FormEntryFunction u ψ p)
@@ -202,8 +201,6 @@ theorem wignerLemmaHarmonicForms_of'' (h1 : ZSm) (h2 : KugaCasimirEigenfunction)
 end WignerLemma
 end AutomorphicCohomology
 end
-end
-section
 end
 section
 open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operator

@@ -168,19 +168,6 @@ def eisensteinChartFunction {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc 
   if h : ∃ Z, IsNeg Z ∧ u.π j Z = y.1 then
     poincareEisensteinSeries (u.Γ j) L (2 * m) h.choose * u.φ i j h.choose ^ m else 0
 
-def Grow : Prop := EisensteinSeriesBoundaryValues → (∀ (F : Type) [Field F] [NumberField F] [IsCMField F], DiscMajorantPolynomialGrowth F) → BranchLiftsWithMonodromy → PiHol →
-  ForallUniformisations fun F _ _ _ _ Y f ω a u => SiegAll F → ∀ j L m i, IsSemi L → IsWt (2 * m) →
-    ∀ (W : Y.Opens) (hW : IsAffineOpen W), W ≤ PullbackCoverOpen ω a i → ∀ [Algebra ℂ Γ(Y, W)]
-    (hA : algebraMap ℂ Γ(Y, W) = UnitarySimilitudeShimura.AutomorphicAmpleness.rho f W), IsDomain Γ(Y, W) → IsIntegrallyClosed Γ(Y, W) →
-    ∀ (n : ℕ) (P : MvPolynomial (Fin n) ℂ →ₐ[ℂ] Γ(Y, W)), Function.Injective P → P.toRingHom.Finite →
-    ∃ (η : MvPolynomial (Fin n) ℂ) (M : ℕ), η ≠ 0 ∧ ∀ (k : Fin n) (c : Fin n → ℂ), ∃ C : ℝ,
-      ∀ σ : Γ(Y, W) →ₐ[ℂ] ℂ, (∀ l, l ≠ k → pointCoordinates₂ P σ l = c l) → eval (pointCoordinates₂ P σ) η ≠ 0 →
-        ‖eisensteinChartFunction u j L m i (jpA hW hA σ)‖ * ‖eval (pointCoordinates₂ P σ) η‖ ^ M ≤ C * (1 + ‖pointCoordinates₂ P σ k‖) ^ M
-
-def EisensteinSectionFamily : Prop := EisensteinSeriesBoundaryValues → PiHol → ForallUniformisations fun F _ _ _ _ Y f ω a u => SiegAll F → ∀ j L m, IsSemi L → IsWt (2 * m) →
-  UnitarySimilitudeShimura.AutomorphicAmpleness.Fam ω a m (eisensteinChartFunction u j L m) ∧ ∀ i Z, IsNeg Z → ∀ (y : ComplexPointsOver f), u.π j Z = y.1 →
-    eisensteinChartFunction u j L m i y = poincareEisensteinSeries (u.Γ j) L (2 * m) Z * u.φ i j Z ^ m
-
 end SeriesExtension
 end UnitaryCusps
 end

@@ -148,9 +148,4 @@ theorem exists_scheme (T : Tower K Ω G) (Q : Classes K ι) {N : Level Ω} (coar
     exact (near kind κ (by linarith [le_of_max_le_left hx]) (by positivity) (min_le_left ..) (le_of_max_le_right hx)).trans
       ((le_div_iff₀ hY).1 (min_le_right ..))
 
-theorem Probe.Fits.coarser {T : Sites K Λ} {V : Type} [Fintype V] {C : Probe T V} {bad bad' g g' j top} (h : C.Fits bad g j top)
-    (sub : bad' ⊆ bad) (le : ∀ x, Gauge.len g' x ≤ g.len x) : C.Fits bad' g' j top := fun k v ne =>
-  let ⟨a, b, c, d⟩ := h k v ne
-  ⟨a, fun m => b (sub m), c, (le _).trans_lt d⟩
-
 end FontaineMazurTheory.Local.Lattice

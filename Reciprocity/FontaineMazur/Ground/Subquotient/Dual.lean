@@ -42,9 +42,6 @@ theorem sub_inf (S T : E.Sub) : d.sub (S ⊓ T) = d.sub S ⊔ d.sub T := d.subIs
 theorem sub_iSup {ι : Sort*} (S : ι → E.Sub) : d.sub (⨆ i, S i) = ⨅ i, d.sub (S i) :=
   d.subIso.map_iInf fun i => .toDual (S i)
 
-theorem sub_iInf {ι : Sort*} (S : ι → E.Sub) : d.sub (⨅ i, S i) = ⨆ i, d.sub (S i) :=
-  d.subIso.map_iSup fun i => .toDual (S i)
-
 theorem lat_sup (Y Z : E.Lat) : d.lat (Y ⊔ Z) = d.lat Y ⊓ d.lat Z := d.latIso.map_inf (.toDual Y) (.toDual Z)
 
 theorem lat_inf (Y Z : E.Lat) : d.lat (Y ⊓ Z) = d.lat Y ⊔ d.lat Z := d.latIso.map_sup (.toDual Y) (.toDual Z)
@@ -95,10 +92,6 @@ def symm : Dual F E where
 
 @[simp] theorem dist_lat (Y Z : E.Lat) : dist (d.lat Y) (d.lat Z) = dist Y Z := by
   simp only [dist_eq_relVal_add_relVal, relVal_lat, add_comm]
-
-theorem isometry_sub : Isometry d.sub := .of_dist_eq d.dist_sub
-
-theorem isometry_lat : Isometry d.lat := .of_dist_eq d.dist_lat
 
 theorem cut_sub (S : E.Sub) (Y Z : E.Lat) :
     (d.sub S).cut (d.lat Y) (d.lat Z) = d.lat (S.cut (Y ⊔ Z) Y ⊓ Z) := by
@@ -164,17 +157,6 @@ theorem lat_slopesLE_iff : SlopesLE (d.lat Y).deg (d.sub S) (d.sub S') a ↔ Slo
     rw [d.finDeg_sub] at hX
     rw [d.lat_deg_sub _ hX, d.lat_deg_sub _ h, d.val_sub, d.val_sub]
     linarith [bound hX (d.sub_le_sub.1 h₂) (d.sub_le_sub.1 h₁)]
-
-theorem lat_slopesGE_iff : SlopesGE (d.lat Y).deg (d.sub S) (d.sub S') a ↔ SlopesLE Y.deg S' S (-a) := by
-  simpa using (d.symm.lat_slopesLE_iff (Y := d.lat Y) (S := d.sub S') (S' := d.sub S) (a := -a)).symm
-
-theorem slopesLE_iff :
-    SlopesLE Bundle.Sub.deg (d.sub S) (d.sub S') a ↔ SlopesGE Bundle.Sub.deg S' S (-a) := by
-  simpa using d.lat_slopesLE_iff (Y := E.o)
-
-theorem slopesGE_iff :
-    SlopesGE Bundle.Sub.deg (d.sub S) (d.sub S') a ↔ SlopesLE Bundle.Sub.deg S' S (-a) := by
-  simpa using d.lat_slopesGE_iff (Y := E.o)
 
 theorem window_sub (h : 0 ≤ δ) (S : E.Sub) : (d.sub S).window δ = d.lat (S.window δ) := by
   simp [Bundle.Sub.window, d.lat_cut _ ((Bundle.Lat.neg_vadd_le h E.o).trans (Bundle.Lat.le_vadd h _))]

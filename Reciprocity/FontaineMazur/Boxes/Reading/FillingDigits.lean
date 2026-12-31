@@ -16,8 +16,6 @@ theorem FillsGiven.fills (h : FillsGiven t ξ Z) : Fills t ξ := fun a ha => (h 
 
 theorem FillsGiven.mono (h : FillsGiven n ξ Z) (le : t ≤ n) : FillsGiven t ξ Z := fun a ha => h a (B.pow_smul_eq_zero_mono ha le)
 
-theorem FillsGiven.add (h : FillsGiven t ξ Z) (k : α → B.Torus) : FillsGiven t (fun x => ξ x + k (Z x)) Z := fun a ha => (h a ha).imp fun _ h x => by simp [h x, add_right_comm]
-
 theorem FillsGiven.round (h : FillsGiven t ξ Z) (le : t ≤ n) : FillsGiven t (fun x => B.round n (ξ x)) Z := fun a ha => (h a ha).imp fun _ h x => by simp [h x, B.round_add _ (B.pow_smul_eq_zero_mono ha le)]
 
 theorem Fills.mono (h : Fills n ξ) (le : t ≤ n) : Fills t ξ := fun a ha => h a (B.pow_smul_eq_zero_mono ha le)

@@ -15,18 +15,9 @@ namespace DeterminantCharacterProperties
 
 def determinantCharacter₂ {p : ℕ} [Fact p.Prime] (r : Rep 2 (Ol p)) : G → (Ol p)ˣ := fun g => Matrix.GeneralLinearGroup.det (r g)
 
-def DetDeRhamPolarized : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (r : Rep 2 (Ol p))
-  (π : Cusp K (Fin 2)), Fd K → Aut K ι 1 μ r π → Irr (Gal K) (gen r) → IsSymmetricallyPolarised K 1 r →
-    ∃ a : (Qb →+* Ql p) → ℤ, IsRep (Gal K) (c1 (determinantCharacter₂ r)) ∧ AutomorphyLifting.UnrAe K (c1 (determinantCharacter₂ r)) ∧
-      IsPotCrystallineWithWeights K (fun j => {a j}) (c1 (determinantCharacter₂ r)) ∧ IsPolarisedOnTraces K 2 (c1 (determinantCharacter₂ r))
-
 def Tow : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) (θ : G → (Ol p)ˣ) (e : ℤ) (P : Ideal Zb),
   FiniteDimensional ℚ K → P.IsMaximal → (p : Zb) ∉ P → IsRep (Gal K) (c1 θ) → ChW ι K P θ e →
     EvF K P fun N φ => ‖ι ((θ φ : Ol p) : Ql p)‖ = (GaloisComparison.qq N P : ℝ) ^ (-(e : ℝ) / 2)
-
-def DetPotCrystalline : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (r : Rep 2 (Ol p))
-  (π : Cusp K (Fin 2)), Fd K → Aut K ι 1 μ r π → Irr (Gal K) (gen r) → IsSymmetricallyPolarised K 1 r →
-    ∃ a : (Qb →+* Ql p) → ℤ, IsPotCrystallineWithWeights K (fun j => {a j}) (c1 (determinantCharacter₂ r))
 
 def DetPolarizationIdentity : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Fld) (r : Rep 2 (Ol p)), Fd K → IsRep (Gal K) r → IsSymmetricallyPolarised K 1 r →
   IsPolarisedOnTraces K 2 (c1 (determinantCharacter₂ r))
@@ -45,20 +36,6 @@ theorem detCharacter_coe {p : ℕ} [Fact p.Prime] (r : Rep 2 (Ol p)) (g : G) :
   exact RingHom.map_det (algebraMap (Ol p) (Ql p)) (r g).val
 
 end DeterminantCharacterProperties
-open DeterminantCharacterProperties AlgebraicCharacterPurity in
-theorem detW_of (hH : AlgebraicCharacterPurity.Hyp) (hP : AlgebraicCharacterPurity.CharacterPurityAwayFromP) (hD : DetDeRhamPolarized) (hT : Tow) : DeterminantPureWeightTwo := by
-  intro p _ ι K _ μ r π P hPr
-  obtain ⟨hK, hA, hI, hS, hPm, hpP⟩ := hPr
-  obtain ⟨a, hR, hU, hC, hT2⟩ := hD p ι K μ r π hK hA hI hS
-  obtain ⟨χ, hχ⟩ := AlgebraicCharacterPurity.deRhamCharacterAutomorphic_holds hH p ι K 2 a (determinantCharacter₂ r) hK hR hU hC hT2
-  have hW := hP hH p ι K 2 a (determinantCharacter₂ r) hK χ hχ P hPm hpP
-  obtain ⟨N, hKN, hN, hE⟩ := hT p ι K (determinantCharacter₂ r) 2 P inferInstance hPm hpP hR hW
-  refine ⟨N, hKN, hN, fun N' h1 h2 φ hφ => ?_⟩
-  have := hE N' h1 h2 φ hφ
-  beta_reduce at this ⊢
-  rw [detCharacter_coe] at this
-  rw [this]
-  norm_num [Real.rpow_neg_one]
 end DeRhamReciprocity.F.DeterminantWeightTameSpherical
 end
 end
@@ -189,12 +166,6 @@ theorem unramified_detCharacter {p : ℕ} [Fact p.Prime] {K : Fld} {P : Ideal Zb
   simp [c1, TensorProductLifting.dg, determinantCharacter₂, h g hg]
 
 end DeterminantCharacterBasic
-open DeterminantCharacterBasic in
-theorem detDeRhamPolarized_of (h1 : DetPotCrystalline) (h2 : DetPolarizationIdentity) : DetDeRhamPolarized := by
-  intro p _ ι K _ μ r π hK hA hI hS
-  obtain ⟨a, ha⟩ := h1 p ι K μ r π hK hA hI hS
-  obtain ⟨B, hB⟩ := hA.att.2
-  exact ⟨a, isRep_detCharacter hA.att.1, ⟨B, fun P hP hO => unramified_detCharacter (hB P hP hO).2.1⟩, ha, h2 p K r hK hA.att.1 hS⟩
 end DeRhamReciprocity.F.DeterminantWeightTameSpherical.DeterminantCharacterProperties
 end
 end
@@ -336,11 +307,6 @@ theorem eqD (A : Matrix (Fin 2) (Fin 2) F) (v : Fin (2 * 2) → F) :
   simp [fD, Matrix.det_fin_two, Matrix.mulVec, dotProduct]
   ring
 
-theorem f30 (h : 0 < 3) : (⟨0, h⟩ : Fin 3) = 0 := rfl
-theorem f31 (h : 1 < 3) : (⟨1, h⟩ : Fin 3) = 1 := rfl
-theorem f32 (h : 2 < 3) : (⟨2, h⟩ : Fin 3) = 2 := rfl
-theorem f10 (h : 0 < 1) : (⟨0, h⟩ : Fin 1) = 0 := rfl
-
 def dd : Fin 2 → ℕ := ![3, 1]
 
 def gS (w : (i : Fin 2) → Fin (dd i) → F) : Fin (2 * 2) → F :=
@@ -352,9 +318,6 @@ def fE (v : Fin (2 * 2) → F) : (i : Fin 2) → Fin (dd i) → F := fun i =>
   match i with
   | 0 => fS v
   | 1 => fD v
-
-theorem auxFamily_zero (v : Fin (2 * 2) → F) (k : Fin 3) : fE v 0 k = fS v k := rfl
-theorem auxFamily_one (v : Fin (2 * 2) → F) (k : Fin 1) : fE v 1 k = fD v k := rfl
 
 variable [CharZero F] in
 def ee : (Fin (2 * 2) → F) ≃ₗ[F] (i : Fin 2) → Fin (dd i) → F where
@@ -486,8 +449,6 @@ theorem detWeightAutomorphic_of (hPur : AlgebraicCharacterPurity.CharacterPurity
 
 end DeterminantCharacterProperties
 
-theorem detW_of' (hH : AlgebraicCharacterPurity.Hyp) (hPur : AlgebraicCharacterPurity.CharacterPurityAwayFromP) (hD : DeterminantCharacterProperties.DetPotCrystalline) : DeterminantPureWeightTwo :=
-  detW_of hH hPur (DeterminantCharacterProperties.detDeRhamPolarized_of hD DeterminantCharacterProperties.detPolarizationIdentity_holds) DeterminantCharacterProperties.tow_holds
 end DeRhamReciprocity.F.DeterminantWeightTameSpherical
 
 end

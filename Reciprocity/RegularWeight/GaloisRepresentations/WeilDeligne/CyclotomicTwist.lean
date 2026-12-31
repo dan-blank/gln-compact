@@ -322,9 +322,6 @@ theorem pureZeroMonodromy_restrict {n : ℕ} {ι : Qp p ≃+* ℂ} {w : ℤ} {H 
 theorem decompositionSubgroup_anti {K L : Fld} (hKL : K ≤ L) (j : Qb →+* Ql p) (P : Ideal Zb) : localGaloisComap j L P ≤ localGaloisComap j K P :=
   fun _ hg => ⟨hg.1, IntermediateField.fixingSubgroup_le hKL hg.2⟩
 
-theorem one_eq {F : Type} [CommRing F] (M : Matrix (Fin 1) (Fin 1) F) : M = Matrix.scalar (Fin 1) (M 0 0) := by
-  ext i j; rw [Subsingleton.elim i 0, Subsingleton.elim j 0]; simp
-
 theorem pow_apply_fin_one₂ {F : Type} [CommRing F] (N : Matrix (Fin 1) (Fin 1) F) (k : ℕ) : (N ^ k) 0 0 = N 0 0 ^ k := by
   induction k with
   | zero => simp

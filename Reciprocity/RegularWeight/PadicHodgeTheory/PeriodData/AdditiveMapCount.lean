@@ -231,8 +231,6 @@ def dn (x : E) : OE E := if h : ‖(x : Qp p)‖ ≤ 1 then ⟨x.1, x.2, h⟩ el
 theorem up_dn {x : E} (h : ‖(x : Qp p)‖ ≤ 1) : up E (dn x) = x := by
   rw [dn, dif_pos h]; rfl
 
-theorem dn_up (x : OE E) : dn (up E x) = x := up_inj (up_dn x.2.2)
-
 theorem up_smul (a : ℤ_[p]) (x : OE E) : up E (a • x) = a • up E x := rfl
 
 theorem algClosure_norm_prime_lt_one : ‖(p : Qp p)‖ < 1 := npQ (p := p) ▸ norm_p_lt

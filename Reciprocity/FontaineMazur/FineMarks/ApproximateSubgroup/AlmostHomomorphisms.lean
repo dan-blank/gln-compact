@@ -87,8 +87,6 @@ theorem determines_of_factors (h : ∀ i x y, f i x = f i y → g i x = g i y) :
 
 theorem Determines.refl : S.Determines f f := determines_of_factors fun _ _ _ => id
 
-theorem HasSmallRange.determines (h : S.HasSmallRange g) : S.Determines f g := ⟨_, g, h, fun _ _ _ e _ => e⟩
-
 theorem Determines.trans : S.Determines f g → S.Determines g k → S.Determines f k
   | ⟨_, _, hc, h⟩, ⟨_, _, hd, h'⟩ => ⟨_, _, hc.prod hd, fun i x y e e' =>
     h' i x y (congrArg Prod.snd e) (h i x y (congrArg Prod.fst e) e')⟩

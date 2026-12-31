@@ -163,9 +163,6 @@ theorem mem_lev {S : Finset (Pl F)} {a : Pl F} (m : Pl F → ℕ) (o : Pl F → 
 theorem Km_le_integralGL₂ (w : Pl F) (k : ℕ) : UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n k ≤ SymplecticTransfer.IntegralGLSubgroup w (Fin n) :=
   (Subgroup.closure_le _).2 fun _ hg => hg.1
 
-theorem par_le (w : Pl F) (b : Fin n → ℕ) : TameTaylorWilesSystems.Par w b ≤ SymplecticTransfer.IntegralGLSubgroup w (Fin n) := by
-  exact (TameTaylorWilesSystems.UnitaryFormTowers.parahoric_le_integral (v := w) b).trans (ParahoricLevelNormality.par_zero w n).le
-
 theorem isLev (S : Finset (Pl F)) (m : Pl F → ℕ) (a : Pl F) (o : Pl F → Fin n → ℕ) : IsLev (localLevelSubgroup₃ S m a o) := by
   refine ⟨fun w => ?_, S.finite_toSet.subset fun w hw => by_contra fun h => hw (if_neg h)⟩
   unfold localLevelSubgroup₃
@@ -245,8 +242,6 @@ theorem ovB_conjugate {a : Pl F} {τ : F →+* ℂ} (h : OvB ι a τ) : OvB ι a
     exact Or.inl this
 
 def complexPointsHom : GLq F n →* ((F →+* ℂ) → GL (Fin n) ℂ) := MonoidHom.pi fun τ => Matrix.GeneralLinearGroup.map τ
-
-theorem complexPointsHom_apply (γ : GLq F n) : complexPointsHom γ = cpt γ := rfl
 
 def padicPartialFactor (l : AutomorphicCohomology.GeneralLinearWeight F n) (Q : AutomorphicRepresentationsGL.CP F → Prop) (Γ : Subgroup (GLq F n)) : Γ →* Matrix (idxQ l Q) (idxQ l Q) (Ql p) :=
   (ι.symm.toRingHom.mapMatrix (m := idxQ l Q)).toMonoidHom.comp ((weightPartialFactor l Q).comp (complexPointsHom.comp Γ.subtype))

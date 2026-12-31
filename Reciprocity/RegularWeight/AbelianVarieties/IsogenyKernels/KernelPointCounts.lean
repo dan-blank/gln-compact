@@ -295,7 +295,6 @@ def nuI (w : W) : Ideal O where
   smul_mem' := by
     rintro c b ⟨b', hb⟩
     exact ⟨c * b', by rw [smul_eq_mul, mul_assoc, hb]; ring⟩
-theorem mem_nuI {w : W} {b : O} : b ∈ nuI L w ↔ ∃ b', b * L.e w = (L.l : O) * b' := Iff.rfl
 theorem one_notMem_placeIdeal (w : W) : (1 : O) ∉ nuI L w := by
   rintro ⟨b', h⟩
   exact L.e_ne w b' (by rw [← h, one_mul])

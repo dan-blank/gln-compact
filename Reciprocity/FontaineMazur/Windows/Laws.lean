@@ -43,14 +43,6 @@ theorem _root_.FontaineMazurTheory.Window.OneDigit.tendsto_logInner_dilate {a : 
 omit [DecidableEq κ] in
 theorem window_zero : W.window 0 U = 0 := (congrArg W.point (funext fun _ => X.digitPoint_zero)).trans W.point_zero
 
-omit [DecidableEq ι] [DecidableEq κ] in
-theorem window_comp (e : ι ↪ κ) (hU : IsLocal U) (zero : ∀ k ∉ Set.range e, a k = 0) : W.window (a ∘ e) (U · ∘ e) = W.window a U :=
-  congrArg W.point (funext fun u => X.digitPoint_comp (a := fun k => dilate u (a k)) e hU fun k h => by simp [zero k h])
-
-theorem window_linearMap (hU : IsLocal U) {T : (κ → 𝓞 F) →ₗ[𝓞 F] κ → 𝓞 F} (det : T.det ≠ 0)
-    (graded : ∀ i j, T.toMatrix' i j ≠ 0 → a i ≤ a j) : W.window a (T ∘ U) = W.window a U :=
-  congrArg W.point (funext fun u => X.digitPoint_linearMap hU det fun i j ne => dilate_mono u (graded i j ne))
-
 omit [DecidableEq κ] in
 theorem window_smul_right (hU : IsLocal U) {r : 𝓞 F} (ne : r ≠ 0) : W.window a (r • U) = W.window a U :=
   congrArg W.point (funext fun _ => digitPoint_smul_right hU ne)
@@ -165,17 +157,6 @@ theorem inner_window_nonneg {y : RealFiltration G.Sub} [IsCentered y] (hy : IsFi
   have zero := indep.inner_eq_zero (W.dependsOnVar (tame.condProj S) fun _ => dependsOnVar_condProj _ _) hI
   simp only [EuclideanCone.inner_comm y, window] at absorbed ⊢
   linarith [inner_le_inner_add_of_dist_le near y]
-
-theorem inner_window_add (indep : Independent U Z) (factors : U'.FactorsThrough Z) {y : RealFiltration G.Sub} [IsCentered y]
-    (hy : DependsOnVar y Z) : ⟪y, W.window a (U + U')⟫ = 0 := by
-  refine le_antisymm ?_ (W.inner_window_nonneg (h.add_of_independent (indep.mono .rfl factors)) (hy.isFinitelySupported indep.right))
-  obtain ⟨t, le⟩ := exists_le_smul_one a
-  have := W.isCentered_window h
-  have super := inner_add_inner_le y (W.window a (U + U')) (t • info _ Z)
-  rw [W.window_add_coneAdd_info h indep factors le, EuclideanCone.inner_comm y (_ ∔ _),
-    indep.inner_coneAdd_left (W.dependsOnVar_window h) ((dependsOnVar_info indep.right).nnreal_smul t) hy,
-    EuclideanCone.inner_comm _ y] at super
-  linarith
 
 theorem exists_near_window {ε : ℝ} (pos : 0 < ε) :
     ∃ C : ℝ, ∀ u, ∃ y, dist (W.window (fun k => dilate u (a k)) U) y ≤ ε ∧ HtLE y (C * exp u) := by

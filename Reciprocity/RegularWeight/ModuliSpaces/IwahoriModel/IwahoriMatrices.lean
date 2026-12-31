@@ -343,9 +343,6 @@ theorem lastCoordsProj_mul_self (j : ℕ) : (lastCoordsProj j : Matrix (Fin N) (
   simp only [lastCoordsProj, diagonal_mul_diagonal]; congr 1; funext x; split_ifs <;> simp
 theorem projUpper_mul_projLower (j : ℕ) : (firstCoordsProj j : Matrix (Fin N) (Fin N) F) * lastCoordsProj j = 0 := by
   simp only [firstCoordsProj, lastCoordsProj, diagonal_mul_diagonal]; rw [← diagonal_zero]; congr 1; funext x; split_ifs <;> simp
-theorem projLower_mul_projUpper (j : ℕ) : (lastCoordsProj j : Matrix (Fin N) (Fin N) F) * firstCoordsProj j = 0 := by
-  simp only [firstCoordsProj, lastCoordsProj, diagonal_mul_diagonal]; rw [← diagonal_zero]; congr 1; funext x; split_ifs <;> simp
-
 theorem lowerLeftBlock_apply (j : ℕ) (M : Matrix (Fin N) (Fin N) F) (x y : Fin N) :
     (lastCoordsProj j * M * firstCoordsProj j : Matrix (Fin N) (Fin N) F) x y = if y.val < j ∧ ¬ x.val < j then M x y else 0 := by
   simp only [lastCoordsProj, firstCoordsProj, mul_diagonal, diagonal_mul]; split_ifs <;> simp_all
@@ -611,48 +608,6 @@ theorem mem_iwahoriDiagonalDoubleCoset_iff (H : Subgroup (GL (Fin N) F)) (hH : �
   · rintro ⟨h₁, h1m, h₂, h2m, rfl⟩
     exact ⟨h₁, (hH _).1 h1m, h₂, (hH _).1 h2m, ϖ₀, hv, rfl⟩
 
-theorem gl_comm (H : Subgroup (GL (Fin N) F)) (hH : ∀ g, g ∈ H ↔ IsIwahoriElementGL g) (j j' : ℕ)
-    (A B : Finset (GL (Fin N) F ⧸ H)) (hA : ∀ y, y ∈ A ↔ y.out ∈ IwahoriDiagonalDoubleCoset j) (hB : ∀ y, y ∈ B ↔ y.out ∈ IwahoriDiagonalDoubleCoset j')
-    (M : Type) [AddCommMonoid M] (f : GL (Fin N) F → M) (hf : ∀ x, ∀ h ∈ H, f (x * h) = f x) :
-    ∑ y ∈ A, ∑ z ∈ B, f (y.out * z.out) = ∑ y ∈ B, ∑ z ∈ A, f (y.out * z.out) := by
-  by_cases hex : ∃ ϖ : F, Valued.v ϖ = exp (-1 : ℤ)
-  swap
-  · have hA0 : A = ∅ := Finset.eq_empty_of_forall_notMem fun y hy => by
-      obtain ⟨-, -, -, -, ϖ, hϖ, -⟩ := (hA y).1 hy; exact hex ⟨ϖ, hϖ⟩
-    simp [hA0]
-  obtain ⟨ϖ, hv⟩ := hex
-  have hϖ : ϖ ≠ 0 := fun h => by rw [h, map_zero] at hv; exact exp_ne_zero hv.symm
-  have hm := mem_iwahoriDiagonalDoubleCoset_iff H hH ϖ hv hϖ
-  have hbi : ∀ i, BiInv H (IwahoriDiagonalDoubleCoset (N := N) (F := F) i) := by
-    intro i x h hh
-    simp only [hm]
-    constructor
-    · constructor
-      · rintro ⟨h₁, h1m, h₂, h2m, e⟩
-        exact ⟨h⁻¹ * h₁, mul_mem (inv_mem hh) h1m, h₂, h2m, by rw [show x = h⁻¹ * (h * x) by group, e]; group⟩
-      · rintro ⟨h₁, h1m, h₂, h2m, rfl⟩
-        exact ⟨h * h₁, mul_mem hh h1m, h₂, h2m, by group⟩
-    · constructor
-      · rintro ⟨h₁, h1m, h₂, h2m, e⟩
-        exact ⟨h₁, h1m, h₂ * h⁻¹, mul_mem h2m (inv_mem hh), by rw [show x = x * h * h⁻¹ by group, e]; group⟩
-      · rintro ⟨h₁, h1m, h₂, h2m, rfl⟩
-        exact ⟨h₁, h1m, h₂ * h, mul_mem h2m hh, by group⟩
-  have hprod : ∀ i i', ∀ a ∈ IwahoriDiagonalDoubleCoset (N := N) (F := F) i, ∀ b ∈ IwahoriDiagonalDoubleCoset i',
-      ∃ h₁ ∈ H, ∃ h₂ ∈ H, a * b = h₁ * (cocharacterGL ϖ hϖ i * cocharacterGL ϖ hϖ i') * h₂ := by
-    intro i i' a ha b hb
-    obtain ⟨h₁, h1m, h₂, h2m, rfl⟩ := (hm i a).1 ha
-    obtain ⟨h₃, h3m, h₄, h4m, rfl⟩ := (hm i' b).1 hb
-    obtain ⟨a', ha', b', hb', e⟩ := pos_mem H hH ϖ hv hϖ i i' (h₂ * h₃) (mul_mem h2m h3m)
-    refine ⟨h₁ * a', mul_mem h1m ha', b' * h₄, mul_mem hb' h4m, ?_⟩
-    calc h₁ * cocharacterGL ϖ hϖ i * h₂ * (h₃ * cocharacterGL ϖ hϖ i' * h₄) = h₁ * (cocharacterGL ϖ hϖ i * (h₂ * h₃) * cocharacterGL ϖ hϖ i') * h₄ := by group
-      _ = _ := by rw [e]; group
-  refine conv_comm H (hbi j) (hbi j') A B hA hB (cocharacterGL ϖ hϖ j) (cocharacterGL ϖ hϖ j')
-    ((hm j _).2 ⟨1, one_mem _, 1, one_mem _, by group⟩) ((hm j' _).2 ⟨1, one_mem _, 1, one_mem _, by group⟩)
-    (P := {x | ∃ h₁ ∈ H, ∃ h₂ ∈ H, x = h₁ * (cocharacterGL ϖ hϖ j * cocharacterGL ϖ hϖ j') * h₂})
-    (fun a ha b hb => hprod j j' a ha b hb) (fun a ha b hb => by
-      obtain ⟨h₁, h1m, h₂, h2m, e⟩ := hprod j' j a ha b hb
-      exact ⟨h₁, h1m, h₂, h2m, by rw [e, cocharacterGL_comm]⟩) (fun x hx => hx)
-    (fun x hx => by obtain ⟨h₁, h1m, h₂, h2m, e⟩ := hx; exact ⟨h₁, h1m, h₂, h2m, by rw [e, cocharacterGL_comm]⟩) M f hf
 end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
@@ -689,11 +644,6 @@ theorem detIn_smul {P : Submodule R V} (e : Module.Basis ι R P) (c : R) (h : �
     ext x; rfl
   rw [detIn, this, map_smul, LinearMap.toMatrix_id, det_smul, det_one, mul_one]
 
-theorem detIn_chg {P : Submodule R V} {P' : Submodule R V'} (e b : Module.Basis ι R P) (e' b' : Module.Basis ι R P')
-    (f : V →ₗ[R] V') (h : ∀ x ∈ P, f x ∈ P') :
-    detIn b b' f h * (b.toMatrix e).det = (b'.toMatrix e').det * detIn e e' f h := by
-  rw [detIn, detIn, ← det_mul, ← det_mul, linearMap_toMatrix_mul_basis_toMatrix,
-    basis_toMatrix_mul_linearMap_toMatrix]
 end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end

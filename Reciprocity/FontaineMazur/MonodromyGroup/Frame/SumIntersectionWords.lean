@@ -42,9 +42,6 @@ variable {α β L M : Type*} [Lattice L] [BoundedOrder L] [Lattice M] [BoundedOr
 theorem map_eval (f : BoundedLatticeHom L M) (x : α → L) : f (Φ.eval x) = Φ.eval fun a => f (x a) := by
   induction Φ <;> simp [*]
 
-theorem eval_apply {ι : Type*} (x : α → ι → L) (i : ι) : Φ.eval x i = Φ.eval fun a => x a i := by
-  induction Φ <;> simp [*]
-
 theorem eval_rel {r : L → M → Prop} {y : α → M} (bot : r ⊥ ⊥) (top : r ⊤ ⊤)
     (sup : ∀ {a b c d}, r a b → r c d → r (a ⊔ c) (b ⊔ d)) (inf : ∀ {a b c d}, r a b → r c d → r (a ⊓ c) (b ⊓ d))
     (h : ∀ a ∈ Φ.letters, r (x a) (y a)) : r (Φ.eval x) (Φ.eval y) := by

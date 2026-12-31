@@ -166,39 +166,4 @@ theorem exists_isFrobeniusEigenperiod {M : ℕ} (U : Subgroup (GalK ℚ_[ℓ])) 
   · refine (map_sum ((fr : Bmax ℓ →+* _) ^ f) ..).trans ?_
     simp only [RingHom.coe_pow, hstar, fr_iterate_smul_const, fr_iterate_smul, eigen, map_smul (ρ _)]
 
-theorem IsGeometric.isBounded {n : Type} [Fintype n] [DecidableEq n] {H : Subgroup Gal(Ω/ℚ)} {ρ : Gal(Ω/ℚ) → Matrix n n ℚ_[ℓ]}
-    (h : IsGeometric H w ρ) (D : (n → 𝕜) →ₗ[ℚ_[ℓ]] Bmax ℓ) (pos : 0 < f) {x} (ne : D x ≠ 0)
-    (galois : ∀ᶠ g : GalK ℚ_[ℓ] in 𝓝 1, ∀ x, g • D x = chi g ^ (N + w) • D ((ρ (restrict e g)).map (algebraMap _ 𝕜) *ᵥ x))
-    (eigen : ∀ x, fr^[f] (D x) = D (α • x)) : IsBounded ((ℓ ^ (w + 2 * N)) ^ f) α := by
-  rw [(Range.isInducing_restrict e).nhds_eq_comap, map_one, eventually_comap, eventually_nhds_iff] at galois
-  obtain ⟨s, hs, isOpen, one⟩ := galois
-  obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (isOpen.inter h.isOpen) ⟨one, H.one_mem⟩
-  have k := h.indicator U fun _ hg => (hU hg).2
-  have := k.finiteIndex
-  obtain ⟨m, R, π, σ, corner, comm, entry, trace⟩ := k.exists_induced
-  obtain ⟨bad, ar⟩ := k.isArithmetic
-  let R' := (algebraMap ℚ_[ℓ] 𝕜).mapMatrix.toMonoidHom.comp R
-  have hR (g) : R' g = (R g).map (algebraMap _ 𝕜) := rfl
-  have : (U.toSubgroup.comap (restrict e)).FiniteIndex := ⟨by rw [Subgroup.index_comap]; exact Subgroup.FiniteIndex.index_ne_zero⟩
-  obtain ⟨D₁, hD⟩ : ∃ D₁ : (Fin m → 𝕜) →ₗ[ℚ_[ℓ]] Bmax ℓ, ∀ x, D₁ x = D (π.map (algebraMap _ 𝕜) *ᵥ x) :=
-    ⟨D ∘ₗ (π.map (algebraMap _ 𝕜)).mulVecLin.restrictScalars ℚ_[ℓ], fun _ => rfl⟩
-  obtain ⟨D', h'⟩ := exists_isFrobeniusEigenperiod e (ρ := ofMatrix R') (M := N + w) (f := f) (α := α) (U.toSubgroup.comap (restrict e)) D₁
-    (fun g hg x => by
-      simp only [hD, hs _ (hU hg).1 g rfl, Range.ofMatrix_apply_eq, hR, mulVec_mulVec, ← Matrix.map_mul, comm _ hg,
-        Set.indicator_of_mem (show restrict e g ∈ (U.toSubgroup : Set _) from hg)])
-    (fun x => by rw [hD, hD, eigen, mulVec_smul]) (x := σ.map (algebraMap _ 𝕜) *ᵥ x)
-    (by
-      have := corner 1
-      rw [k.one, map_one, Matrix.mul_one] at this
-      rwa [hD, mulVec_mulVec, ← Matrix.map_mul, this, Matrix.map_one _ (map_zero _) (map_one _), one_mulVec])
-    fun g hg => by
-      simp only [hD, Range.ofMatrix_apply_eq, hR, mulVec_mulVec, ← Matrix.map_mul, ← Matrix.mul_assoc, corner, k.zero hg]; simp
-  refine h'.isBounded pos (bad := bad) ?_ fun φ x => form_mem_deRhamAlgClosure (ρ := R') (fun p q => ?_) (φ ∘ₗ (mulVecBilin 𝕜 𝕜).flip x)
-  · convert ar.induce
-    ext g
-    simp only [Range.character_ofMatrix, hR, ← AddMonoidHom.map_trace, trace, ind]
-    exact map_finsum _ (Set.toFinite _)
-  · obtain ⟨a, b, i, j, eq⟩ := entry p q
-    simpa only [hR, map_apply, eq, mul_one] using mul_mem_deRhamAlgClosure (k.mem a b i j) (const_mem_deRhamAlgClosure 1)
-
 end FontaineMazurTheory.Local.Periods

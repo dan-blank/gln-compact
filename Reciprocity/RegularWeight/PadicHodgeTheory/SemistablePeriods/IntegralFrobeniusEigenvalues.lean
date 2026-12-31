@@ -623,10 +623,6 @@ theorem fSp_C (b : BmaxPlusWithCoefficients p A) : fSp p A (C b) = C (fB A b) :=
   simp [fSp]
 theorem fSp_X : fSp p A (X : SemistablePeriodRing₂ p A) = (p : SemistablePeriodRing₂ p A) * X := by
   simp [fSp]
-theorem gSp_apply (g : Γ p) (f : SemistablePeriodRing₂ p A) :
-    galoisActionPolynomial A g f = f.eval₂ (C.comp (gB A g)) (X + C (logKummerCocycle A g)) := rfl
-theorem fSp_apply (f : SemistablePeriodRing₂ p A) :
-    fSp p A f = f.eval₂ (C.comp (fB A)) ((p : SemistablePeriodRing₂ p A) * X) := rfl
 theorem logKummerCocycle_mul (g h : Γ p) : logKummerCocycle (p := p) A (g * h) = logKummerCocycle A g + gB A g (logKummerCocycle A h) := by
   rw [logKummerCocycle, logKummerCocycle, logKummerCocycle, logTeichmuller_kummerCocycle_mul, map_add, map_add, Mor.B_alg, Mor.M_cM _ (good_σ g)]; rfl
 theorem frobenius_logKummerCocycle (g : Γ p) : fB A (logKummerCocycle (p := p) A g) = p * logKummerCocycle A g := by
@@ -639,14 +635,6 @@ theorem baseChange_logKummerCocycle {A' : Type} [CommRing A'] [Algebra ℤ_[p] A
   exact RingHom.congr_fun (IsLocalization.ringHom_ext (Submonoid.powers (p : Ainf p))
     (j := (mx x).P.comp (iP p A)) (k := iP p A') (RingHom.ext fun y => by
       simp [iP_algebraMap, Mor.P_alg, Mor.morphism_map_ainf, mx])) z.1
-theorem gSp_mul (g h : Γ p) (f : SemistablePeriodRing₂ p A) : galoisActionPolynomial A (g * h) f = galoisActionPolynomial A g (galoisActionPolynomial A h f) := by
-  have : galoisActionPolynomial A (g * h) = (galoisActionPolynomial A g).comp (galoisActionPolynomial A h) := Polynomial.ringHom_ext
-    (fun b => by simp [gSp_C, σB_mul]) (by simp [gSp_X, gSp_C, logKummerCocycle_mul, add_assoc])
-  rw [this]; rfl
-theorem fSp_gSp (g : Γ p) (f : SemistablePeriodRing₂ p A) : fSp p A (galoisActionPolynomial A g f) = galoisActionPolynomial A g (fSp p A f) := by
-  have : (fSp p A).comp (galoisActionPolynomial A g) = (galoisActionPolynomial A g).comp (fSp p A) := Polynomial.ringHom_ext
-    (fun b => by simp [gSp_C, fSp_C, σB_φB]) (by simp [gSp_X, fSp_X, fSp_C, frobenius_logKummerCocycle, mul_add])
-  exact RingHom.congr_fun this f
 section
 variable {A' : Type} [CommRing A'] [Algebra ℤ_[p] A'] (x : A →ₐ[ℤ_[p]] A')
 theorem mx_B_gB (g : Γ p) (b : BmaxPlusWithCoefficients p A) : (mx x).B (gB A g b) = gB A' g ((mx x).B b) :=
@@ -657,11 +645,6 @@ theorem xSp_gSp (g : Γ p) (f : SemistablePeriodRing₂ p A) : xSp x (galoisActi
   have : (xSp x).comp (galoisActionPolynomial A g) = (galoisActionPolynomial A' g).comp (xSp x) := Polynomial.ringHom_ext
     (fun b => by simp only [RingHom.comp_apply, gSp_C, xSp_C, mx_B_gB])
     (by simp only [RingHom.comp_apply, gSp_X, xSp_X, xSp_C, map_add, baseChange_logKummerCocycle])
-  exact RingHom.congr_fun this f
-theorem xSp_fSp (f : SemistablePeriodRing₂ p A) : xSp x (fSp p A f) = fSp p A' (xSp x f) := by
-  have : (xSp x).comp (fSp p A) = (fSp p A').comp (xSp x) := Polynomial.ringHom_ext
-    (fun b => by simp only [RingHom.comp_apply, fSp_C, xSp_C, coeffMap_frobenius_comm])
-    (by simp only [RingHom.comp_apply, fSp_X, xSp_X, map_mul, map_natCast])
   exact RingHom.congr_fun this f
 theorem derivative_xSp (f : SemistablePeriodRing₂ p A) : derivative (xSp x f) = xSp x (derivative f) :=
   (Polynomial.derivative_map f _)
@@ -864,8 +847,6 @@ theorem frobenius_iterate_ainf (m : ℕ) (a : Ainf p) : f0^[m] (i0 a) = i0 (Φ m
   | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, f_i]
 theorem φΨ (a : Ainf p) : φA (Ψ 1 a) = a := (Φ_eq 1 _).trans (ΦΨ 1 a)
 theorem Ψφ (a : Ainf p) : Ψ 1 (φA a) = a := (congrArg _ (Φ_eq 1 _)).trans (ΨΦ 1 a)
-theorem φΨs (m : ℕ) (a : Ainf p) : φA (Ψ (m + 1) a) = Ψ m a :=
-  WittVector.ext fun _ => tiltRoot_succ_pow m _
 theorem p_ne : (p : B0 p) ≠ 0 := isUnit_p_bmaxPlusWithCoefficients.ne_zero
 
 theorem pPowDivisible_zero (m : ℕ) : Sm m (0 : B0 p) := ⟨0, by simp⟩

@@ -209,7 +209,6 @@ omit [NormOneClass B] [IsUltrametricDist B] [CompleteSpace B]
 
 def toLam : E.Pre →+* E.Lam := Completion.coeRingHom (α := E.Pre)
 
-theorem norm_eq (f : E.Pre) : ‖f‖ = N E f := rfl
 theorem norm_toLam (f : E.Pre) : ‖toLam E f‖ = N E f := Completion.norm_coe f
 theorem dense : DenseRange (toLam E) := Completion.denseRange_coe (α := E.Pre)
 

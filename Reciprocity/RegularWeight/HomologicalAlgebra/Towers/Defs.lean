@@ -173,10 +173,6 @@ def TwLaw : Prop := ForallRingSeqUltrafilter fun R _ U =>
     (∀ j, ∃ e : (T.res ρ).L U j ≃+ T.L U j, ∀ (b : ∀ n, R' n) x, e (b • x) = (fun n => ρ n (b n) : ∀ n, R n) • e x) ∧
     ∀ θ j, ∃ e : ((T.res ρ).cone θ).L U j ≃+ (T.cone fun n => ρ n (θ n)).L U j,
       ∀ (b : ∀ n, R' n) x, e (b • x) = (fun n => ρ n (b n) : ∀ n, R n) • e x
-def TowerSmallSlope : Prop := ForallRingSeqUltrafilter fun R _ U => ∀ (T : ComplexTower₂ R) (t ϖ v v' : ∀ n, R n) (a h : ℕ) (ψ : T.Hom T), h < a → v * v' = 1 →
-  T.Nil U ϖ → T.Onto U → T.Bdd U → (∀ i, ∃ hi : i ≤ ψ.σ i, ∀ᶠ n in (U : Filter ℕ), ∀ j x,
-    t n • (T.tr n hi).f j x = ϖ n ^ a • (ψ.f n i).f j x) →
-  ∀ j (x : (T.cone (t - ϖ ^ h * v)).L U j), ϖ ^ h • x = 0
 def TwFin : Prop := ForallRingSeqUltrafilter fun R _ U => ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
   [IsAdicComplete (IsLocalRing.maximalIdeal A) A] (α : A →+* ∀ n, R n) (T₁ T T₀ : ComplexTower₂ R) (f : T₁.Hom T) (g : T.Hom T₀)
   (ψ : T₁.Hom T) (t : ∀ n, R n) (ϖ : A) (v : Aˣ) (a h e p : ℕ) (w : Aˣ), h < a → (p : A) = ϖ ^ e * w → 0 < e →
@@ -199,11 +195,6 @@ def TwDep : Prop := ForallRingSeqUltrafilter fun R _ U => ∀ (T : ComplexTower�
   ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
     (α : A →+* ∀ n, R n) (r : ℕ) (y : Fin r → T.L U j), (∀ x ∈ IsLocalRing.maximalIdeal A, T.Nil U (α x)) →
     T.IsClosedInLimit U j {x | ∃ a : Fin r → A, x = ∑ k, α (a k) • y k}
-def ConsecutiveDegreesOfWangSequences : Prop := ∀ (T : Type) [CommRing T] (I z : Ideal T) [z.IsPrime] (r d : ℕ) (N : ℕ → ℕ → Type)
-  [∀ j q, AddCommGroup (N j q)] [∀ j q, Module T (N j q)] (x : ℕ → T) (D : ℕ), IsNoetherianRing (T ⧸ I) → I ≤ z →
-  (∀ j q, Module.Finite T (N j q) ∧ ∀ a ∈ I, ∀ v : N j q, a • v = 0) → (∀ q, D < q → Subsingleton (N 0 q)) →
-  (z.map (Ideal.Quotient.mk I)).height ≤ d → (∀ j < r, x j ∈ z ∧ Wang (N j) (N (j + 1)) (x j)) →
-  (∃ q, ¬ ZeroAt z (N r q)) → ∃ c, ∀ q, c ≤ q → q + d ≤ c + r → ¬ ZeroAt z (N r q)
 def DichotomySecondBranch : Prop := ∀ (T : Type) [CommRing T] (I z : Ideal T) [z.IsPrime] (s : T) (Nc N' N Pc P Nc' : Type)
   [AddCommGroup Nc] [Module T Nc] [AddCommGroup N'] [Module T N'] [AddCommGroup N] [Module T N] [AddCommGroup Pc] [Module T Pc]
   [AddCommGroup P] [Module T P] [AddCommGroup Nc'] [Module T Nc'] (i : Nc →ₗ[T] N') (j : N' →ₗ[T] N) (π : N' →ₗ[T] Pc)
@@ -211,9 +202,6 @@ def DichotomySecondBranch : Prop := ∀ (T : Type) [CommRing T] (I z : Ideal T) 
   Module.Finite T N → (∀ a ∈ I, ∀ v : N, a • v = 0) → LinearMap.range i = LinearMap.ker π → LinearMap.range π = LinearMap.ker δ →
   (∀ v, ρ (j v) = κ (π v)) → ZeroAt z Nc' → RegAt z s N → TorsAt z s P₀ → ¬ ZeroAt z (P₀.map κ) →
   ∃ 𝔮 : Ideal T, 𝔮.IsPrime ∧ 𝔮 ≤ z ∧ s ∉ 𝔮 ∧ ¬ ZeroAt 𝔮 (LinearMap.range (j ∘ₗ i))
-def NotTors : Prop := ∀ (T : Type) [CommRing T] (I z : Ideal T) [z.IsPrime] (s : T) (N : Type) [AddCommGroup N] [Module T N],
-  IsNoetherianRing (T ⧸ I) → I ≤ z → Module.Finite T N → (∀ a ∈ I, ∀ v : N, a • v = 0) → ¬ TorsAt z s N →
-  ∃ 𝔮 : Ideal T, 𝔮.IsPrime ∧ 𝔮 ≤ z ∧ s ∉ 𝔮 ∧ ¬ ZeroAt 𝔮 N
 def FibreNonvanishing : Prop := ∀ (T : Type) [CommRing T] (I : Ideal T) (s p : T) (N : Type) [AddCommGroup N] [Module T N] (H : Submodule T N),
   IsNoetherianRing (T ⧸ I) → Module.Finite T N → (∀ a ∈ I, ∀ v : N, a • v = 0) → IsUnit p → (∀ k > 0, IsUnit (p ^ k - 1)) →
   ∀ᶠ k in atTop, ∀ y : Ideal T, y.IsPrime → s - p ^ k ∈ y → ¬ ZeroAt y H →
@@ -461,8 +449,6 @@ def DichotomyUniform : Prop := ForallNoetherianPrimeData fun A T _ _ α p z _ =>
   (δ : Pc →ₗ[T] Nc') (ρ : N →ₗ[T] P) (κ : Pc →ₗ[T] P), s ∈ z → IsFiniteUpToPower α p N → LinearMap.range i = LinearMap.ker π →
   LinearMap.range π = LinearMap.ker δ → (∀ v, ρ (j v) = κ (π v)) → ZeroAt z Nc' → RegAt z s N → TorsAt z s Pc →
   ¬ ZeroAt z (LinearMap.range κ) → ∃ 𝔮 : Ideal T, 𝔮.IsPrime ∧ 𝔮 ≤ z ∧ s ∉ 𝔮 ∧ ¬ ZeroAt 𝔮 (LinearMap.range (j ∘ₗ i))
-def NotTorsU : Prop := ForallNoetherianPrimeData fun A T _ _ α p z _ => ∀ (s : T) (N : Type) [AddCommGroup N] [Module T N], IsFiniteUpToPower α p N →
-  ¬ TorsAt z s N → ∃ 𝔮 : Ideal T, 𝔮.IsPrime ∧ 𝔮 ≤ z ∧ s ∉ 𝔮 ∧ ¬ ZeroAt 𝔮 N
 def FibreSupportUniform : Prop := ForallNoetherianPrimeData fun A T _ _ α p z _ => ∀ (s : T) (N : Type) [AddCommGroup N] [Module T N] (H : Submodule T N),
   IsFiniteUpToPower α p N → (∀ k > 0, IsUnit ((p : T) ^ k - 1)) → ∀ᶠ k in atTop, ∀ y : Ideal T, y.IsPrime → (p : T) ∉ y → s - (p : T) ^ k ∈ y →
     ¬ ZeroAt y H → ¬ ZeroAt y (H.map (Ideal.span {s - (p : T) ^ k} • ⊤ : Submodule T N).mkQ)
@@ -470,7 +456,6 @@ def NakayamaUniform : Prop := ForallNoetherianPrimeData fun A T _ _ α p z _ => 
   (ZeroAt z N → ∃ b ∉ z, ∀ x : N, b • x = 0) ∧ (∀ s ∈ z, ZeroAt z (N ⧸ (Ideal.span {s} • ⊤ : Submodule T N)) → ZeroAt z N) ∧
   (∀ S : Submodule T N, IsFiniteUpToPower α p S ∧ IsFiniteUpToPower α p (N ⧸ S)) ∧
   ∀ s ∈ z, ∀ h : ℕ → N, s • h 0 = 0 → (∀ l, s • h (l + 1) = h l) → ∃ b ∉ z, ∀ l, b • h l = 0
-def UniformLocalisationProperties : Prop := ConsecutiveDegreesOfWangSequences → DichotomySecondBranch → NotTors → FibreNonvanishing → IntervalPropertyUniform ∧ DichotomyUniform ∧ NotTorsU ∧ FibreSupportUniform ∧ NakayamaUniform
 def IntTw : Prop := TowerLongExactSequence → TwLaw → IntervalPropertyUniform → ForallRingSeqUltrafilter fun R _ U => ∀ (Γ Y A : Type) [Group Γ] [MulAction Γ Y] [Nonempty Y] [CommRing A]
   [IsNoetherianRing A] (r d D p : ℕ) (ν : Γ →* Multiplicative (Fin r → ℤ)) (𝒩 : RepTower R Γ) (θ : ∀ n, R n) (α : A →+* ∀ n, R n)
   (z : Ideal (∀ n, R n)) [z.IsPrime], Function.Surjective ν → (p : ∀ n, R n) ∉ z → (z.comap α).height ≤ d →
@@ -622,14 +607,6 @@ def RegularityInDegreeSucc : Prop := TwOf → TowerLongExactSequence → TwLaw �
     Nonempty (ComplexTower₂.Pow U R₀ (𝒳.cy P 𝒜 ℬ (filteredQuotientSMul M s)) (𝒳.cy P 𝒜 ℬ (filteredQuotientSMul (filteredQuotientSMul M s) Y)) (𝒳.al σ Y)) →
     (∀ n, MvPolynomial.X a ∈ R₀ n ∧ g n ∈ R₀ n ∧ ∀ o, 𝒳.al σ (algebraMap O A o) n ∈ R₀ n) → (∀ j < D₀, 𝒳.Van P 𝒜 ℬ j g) →
     ∀ x : ((𝒳.cy P 𝒜 ℬ M).cone (𝒳.th a (algebraMap O A (ϖ ^ h * v) * (1 + Y)))).L U (D₀ + 1), 𝒳.al σ s • x = 0 → g ^ 2 • x = 0
-def DichotomyThreeRings : Prop := DichotomyUniform → ForallNoetherianPrimeData fun A T _ _ α p z _ => ∀ (S : Type) [CommRing S] (ρ₀ : T →+* S) (z₂ : Ideal S) [z₂.IsPrime] (s : T)
-  (Nc N' N Pc P Nc' : Type) [AddCommGroup Nc] [Module T Nc] [AddCommGroup N'] [Module T N'] [AddCommGroup N] [Module T N]
-  [AddCommGroup Pc] [Module T Pc] [Module S Pc] [AddCommGroup P] [Module T P] [Module S P] [AddCommGroup Nc'] [Module T Nc']
-  (i : Nc →ₗ[T] N') (j : N' →ₗ[T] N) (π : N' →ₗ[T] Pc) (δ : Pc →ₗ[T] Nc') (ρ : N →ₗ[T] P) (κ : Pc →ₗ[S] P),
-  ρ₀.IsIntegral → z₂.comap ρ₀ = z → (∀ b (x : Pc), b • x = ρ₀ b • x) → (∀ b (x : P), b • x = ρ₀ b • x) → s ∈ z → IsFiniteUpToPower α p N →
-  LinearMap.range i = LinearMap.ker π → LinearMap.range π = LinearMap.ker δ → (∀ v, ρ (j v) = κ (π v)) → ZeroAt z Nc' → RegAt z s N →
-  (∀ z' : Ideal S, z'.IsPrime → z'.comap ρ₀ = z → ¬ ZeroAt z' Pc → z' = z₂) → TorsAt z₂ (ρ₀ s) Pc → ¬ ZeroAt z₂ P →
-  ZeroAt z₂ (P ⧸ LinearMap.range κ) → ∃ 𝔮 : Ideal T, 𝔮.IsPrime ∧ 𝔮 ≤ z ∧ s ∉ 𝔮 ∧ ¬ ZeroAt 𝔮 (LinearMap.range (j ∘ₗ i))
 end T
 end Classicality
 end

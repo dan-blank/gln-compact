@@ -73,11 +73,6 @@ theorem Bounded.const_mul (h : S.Bounded f) (c : ℝ) (nonneg : 0 ≤ c := by po
   let ⟨C, h⟩ := h
   ⟨c * C, (h.const_mul c).mono fun i => by linarith⟩
 
-theorem bounded_sum {s : Finset J} {f : J → I → ℝ} (h : ∀ j ∈ s, S.Bounded (f j)) :
-    S.Bounded fun i => ∑ j ∈ s, f j i := by
-  simpa only [Finset.sum_fn] using
-    Finset.sum_induction f S.Bounded (fun _ _ => Bounded.add) (S.small_const 0).bounded h
-
 theorem Short.small (h : S.Short f) : S.Small fun i => f i ^ 2 := h
 
 theorem Small.short_sqrt (h : S.Small f) : S.Short fun i => √(f i) :=
@@ -172,9 +167,6 @@ theorem small_power {l : Filter I} {t : I → ℝ} {h} {a C : ℝ} (lt : a < 1)
   sqrt' _ h ε pos := (h (ε ^ 2) (by positivity)).mono fun i h => by
     rw [sqrt_le_left (mul_nonneg pos.le (nonneg i))]
     nlinarith [nonneg i]
-
-theorem littleO_small {l : Filter I} {t : I → ℝ} {h k} :
-    (littleO l t h k).Small f ↔ ∀ ε > (0 : ℝ), ∀ᶠ i in l, f i ≤ ε * t i := .rfl
 
 variable (S) in
 @[simps size] def comap (p : J → I) : Scale J where

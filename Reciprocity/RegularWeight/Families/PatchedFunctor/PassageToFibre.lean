@@ -799,8 +799,6 @@ def inducedTransportedMap : IndS P (𝒳.F n) M →+ IndS P (𝒳.F n) N where
   map_zero' := Subtype.ext (funext fun x => map_zero (tq hb n g hg))
   map_add' f f' := Subtype.ext (funext fun x => map_add (tq hb n g hg) _ _)
 
-theorem inducedTransportedMap_apply_val (f : IndS P (𝒳.F n) M) (x : 𝒢) : (inducedTransportedMap hb hE n P g hg hd f).1 x = tq hb n g hg (f.1 x) := rfl
-
 theorem inducedTransportedMap_inducedHecke (a : σ) (f : IndS P (𝒳.F n) M) :
     inducedTransportedMap hb hE n P g hg hd (indU P (𝒳.F n) M a f) = indU P (𝒳.F n) N a (inducedTransportedMap hb hE n P g hg hd f) :=
   Subtype.ext (funext fun x => by
@@ -847,28 +845,6 @@ theorem inducedTransportedMap_comm_of_mem_generatedSubring (Λ : Set A) (hΛ : �
   | neg x _ hx => intro f; rw [map_neg, map_neg, LinearMap.neg_apply, LinearMap.neg_apply, map_neg, hx]
   | mul x y _ _ hx hy => intro f; rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hx, hy]
 
-theorem inducedTransportedMap_linear_apply (φ : FiniteCoefficientModule.Hom M N) (f : IndS P (𝒳.F n) M) (x : 𝒢) :
-    (inducedTransportedMap hb hE n P (aH φ.1) (aH_algebraMap_smul φ.1) φ.2 f).1 x = fm (𝒳.F n) φ.1 (f.1 x) :=
-  tq_aH_eq_fm hb n hE φ.1 _
-
-theorem inducedTransportedMap_add (g' : M.X →+ N.X) (hg' : ∀ o x, g' (algebraMap O A o • x) = algebraMap O A o • g' x)
-    (hd' : ∀ δ v, g' (M.act δ v) = N.act δ (g' v)) (f : IndS P (𝒳.F n) M) :
-    inducedTransportedMap hb hE n P (g + g') (fun o x => by simp only [AddMonoidHom.add_apply, hg, hg', smul_add])
-      (fun δ v => by simp only [AddMonoidHom.add_apply, hd, hd', map_add]) f =
-    inducedTransportedMap hb hE n P g hg hd f + inducedTransportedMap hb hE n P g' hg' hd' f :=
-  Subtype.ext (funext fun x => transportedMap_add hb n g g' hg hg' _)
-
-theorem inducedTransportedMap_comp {L : FiniteCoefficientModule A P.Δ} (g' : N.X →+ L.X) (hg' : ∀ o x, g' (algebraMap O A o • x) = algebraMap O A o • g' x)
-    (hd' : ∀ δ v, g' (N.act δ v) = L.act δ (g' v)) (f : IndS P (𝒳.F n) M) :
-    inducedTransportedMap hb hE n P g' hg' hd' (inducedTransportedMap hb hE n P g hg hd f) = inducedTransportedMap hb hE n P (g'.comp g)
-      (fun o x => by show g' (g _) = algebraMap O A o • g' (g x); rw [hg, hg'])
-      (fun δ v => by show g' (g _) = L.act δ (g' (g v)); rw [hd, hd']) f :=
-  Subtype.ext (funext fun x => tq_tq_eq_tq_comp hb n g hg g' hg' _)
-
-theorem inducedTransportedMap_congr (g' : M.X →+ N.X) (hg' : ∀ o x, g' (algebraMap O A o • x) = algebraMap O A o • g' x)
-    (hd' : ∀ δ v, g' (M.act δ v) = N.act δ (g' v)) (h : ∀ v, g v = g' v) (f : IndS P (𝒳.F n) M) :
-    inducedTransportedMap hb hE n P g hg hd f = inducedTransportedMap hb hE n P g' hg' hd' f :=
-  Subtype.ext (funext fun x => tq_congr_of_forall_eq hb n g g' hg hg' h _)
 end
 end InducedTransportedMaps
 end Classicality

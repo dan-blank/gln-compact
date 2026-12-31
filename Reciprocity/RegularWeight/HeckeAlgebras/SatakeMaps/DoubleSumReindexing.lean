@@ -332,7 +332,6 @@ theorem red_ppow {q : ℚ} (h : Good p q) : red p k ((p : ℚ) ^ k * q) = 0 := b
   rw [red_mul p k ht hs, zero_mul]
   have h0 : ((p ^ k : ℕ) : ZMod (p ^ k)) = 0 := ZMod.natCast_self _
   push_cast at h0 ⊢; rw [h0, zero_mul]
-theorem good_int (z : ℤ) : Good p z := ⟨1, Nat.coprime_one_left p, z, by simp⟩
 theorem good_add {q q' : ℚ} (h : Good p q) (h' : Good p q') : Good p (q + q') := by
   obtain ⟨t, ht, z, hz⟩ := h
   obtain ⟨t', ht', z', hz'⟩ := h'
@@ -395,10 +394,6 @@ theorem cs_add (k : ℕ) (hm : ∀ w : HeightOneSpectrum (𝓞 K), (p : 𝓞 K) 
           exact ⟨t, ht, p ^ k * w, by push_cast; rw [← hw]; ring⟩),
     red_ppow p k (coord_good p m _ hz' i), add_zero,
     red_add p k (coord_good p m x hx i) (coord_good p m x' hx' i)]
-theorem cs_lam (k : ℕ) (r : 𝓞 K) (hr : r ∈ Lam p m) (i : Fin (Module.finrank ℚ K)) :
-    ∃ z : ℤ, (bq p m).repr (r : K) i = z ∧ cs p m k r i = z := by
-  obtain ⟨z, hz⟩ := repr_int p m r hr i
-  exact ⟨z, hz, by rw [cs, hz, red_int]⟩
 end LatticeCoordinateIndex
 end WeightedShifting
 end

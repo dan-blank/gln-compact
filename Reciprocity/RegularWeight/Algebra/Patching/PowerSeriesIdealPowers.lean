@@ -23,9 +23,6 @@ def vanishingOrderIdeal (σ R : Type) [CommRing R] (k : ℕ) : Ideal (MvPowerSer
       omega
     rw [hf _ h2, mul_zero]
 
-theorem mem_vanishingOrderIdeal {k : ℕ} {f : MvPowerSeries σ R} :
-    f ∈ vanishingOrderIdeal σ R k ↔ ∀ m : σ →₀ ℕ, m.degree < k → coeff m f = 0 := Iff.rfl
-
 theorem van_mul {a c : ℕ} {f g : MvPowerSeries σ R} (hf : f ∈ vanishingOrderIdeal σ R a) (hg : g ∈ vanishingOrderIdeal σ R c) :
     f * g ∈ vanishingOrderIdeal σ R (a + c) := fun m hm => by
   classical

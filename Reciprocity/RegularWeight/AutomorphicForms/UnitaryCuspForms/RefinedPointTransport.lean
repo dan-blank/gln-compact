@@ -21,12 +21,6 @@ namespace Classicality
 namespace RankTransportTelescoping
 def trG {K : Type} [CommRing K] {a b : ℕ} (h : a = b) (x : GL (Fin b) K) : GL (Fin a) K := by subst h; exact x
 
-theorem trG_val_apply {K : Type} [CommRing K] {a b : ℕ} (h : a = b) (x : GL (Fin b) K) (i j : Fin a) :
-    (trG h x).val i j = x.val (i.cast h) (j.cast h) := by subst h; rfl
-
-theorem trG_trace {K : Type} [CommRing K] {a b : ℕ} (h : a = b) (x : GL (Fin b) K) :
-    (trG h x).val.trace = x.val.trace := by subst h; rfl
-
 theorem refPt_tr {p : ℕ} [Fact p.Prime] {H : Subgroup (PadicHodge.Γ p)} {f a b : ℕ} (h : a = b) {W : PadicHodge.Γ p → Fin b → ℤ}
     {α : Fin b → Ql p} {ρ : PadicHodge.LRep p b} (hR : IsRefinedCrystallinePoint H f W α ρ) :
     IsRefinedCrystallinePoint H f (fun δ i => W δ (i.cast h)) (fun i => α (i.cast h)) (fun g => trG h (ρ g)) := by
@@ -41,13 +35,6 @@ theorem trAt_tr {L : Fld} [NumberField L] [IsCMField L] {p : ℕ} [Fact p.Prime]
     (hr : TrAt S A y r) :
     TrAt S A (fun w => y fun n => ((w n).1, (w n).2.cast (by rw [h]))) (fun γ => trG h (r γ)) := by
   subst h; exact hr
-
-theorem sw_comp_cast {a b : ℕ} (h : a = b) (w : Fin b → ℤ) (i : ℕ) : PeriodModule.partialWeightSum (fun j : Fin a => w (j.cast h)) i = PeriodModule.partialWeightSum w i := by
-  subst h; rfl
-
-theorem prod_tr {K : Type} [CommMonoid K] {a b : ℕ} (h : a = b) (α : Fin b → K) (i : ℕ) :
-    (∏ j : Fin a, if j.val < i then α (j.cast h) else 1) = ∏ j : Fin b, if j.val < i then α j else 1 := by
-  subst h; rfl
 
 theorem prod_range_ite {K : Type} [CommMonoid K] (g : ℕ → K) {i N : ℕ} (hi : i ≤ N) :
     (∏ j ∈ Finset.range N, if j < i then g j else 1) = ∏ j ∈ Finset.range i, g j := by
@@ -779,9 +766,6 @@ def actOf : (ArithmeticGroupCohomology.Level.triv ℚ I).Act (MvPolynomial σ �
 
 theorem actOf_act (p : MvPolynomial σ ℚ) : idealizerAction ((actOf x hx).mem p) = psi x hx p := (psi_eq x hx p).symm
 
-theorem actOf_X (s : σ) : (actOf x hx).op (MvPolynomial.X s) - x s ∈ (ArithmeticGroupCohomology.Level.triv ℚ I).ideal :=
-  sub_mem_of _ (x s).2 (by rw [actOf_act, psi_X])
-
 end poly
 
 end RightMultiplicationAction
@@ -878,8 +862,6 @@ theorem iwahori_kernel_convolution_closed : ∀ f g : GLv (Fin N) v → ℚ, Goo
 omit hR in
 def rR (hR : IwahoriHeckeKernelRelations) : HeckeRingModule (iwahoriSubgroup (ld v) N) ℚ (IdealizerModIdeal (AutomorphicRepresentationsGL.Iw v N)) :=
   idealizerHeckeModule₂ (AutomorphicRepresentationsGL.Iw v N) (iwahori_doubleCoset_finite₃ v N) (iwahoriSubgroup (ld v) N) (iwahoriSubgroup_eq v N) (iwahori_kernel_convolution_closed v N hR)
-
-theorem rho_eq (f : GLv (Fin N) v → ℚ) : (rR v N hR).rho f = kernelAction (AutomorphicRepresentationsGL.Iw v N) (iwahori_doubleCoset_finite₃ v N) f := rfl
 
 theorem opUM_eq_idealizerAction (j : ℕ) : iwahoriOperatorU₂ (ld v) (rR v N hR) j = idealizerAction (dbl_mem v N j) := by
   show kernelAction (AutomorphicRepresentationsGL.Iw v N) (iwahori_doubleCoset_finite₃ v N) (doubleCosetIndicator₃ (iwahoriSubgroup (ld v) N) (uniformizerCocharacter (ld v) N j)) = _

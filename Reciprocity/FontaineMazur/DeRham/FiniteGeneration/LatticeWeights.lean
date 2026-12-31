@@ -60,9 +60,6 @@ theorem continuous_sampleLattice : Continuous (Rep.sampleLattice 𝐑) := contin
   exact ⟨_, (isOpen_ker_copy C U hρ unramified rank).preimage (continuous_const_mul g⁻¹), by simp,
     fun g' mem => congrArg f (Eq.symm (by simpa [inv_mul_eq_one] using mem))⟩
 
-theorem unramifiedFrom_sampleLattice : UnramifiedFrom first (Rep.sampleLattice 𝐑).ker :=
-  unramified.mono le_rfl (Rep.ker_le_ker_sampleLattice 𝐑)
-
 theorem isFieldOf_restrict {F : Type} [Field F] [NumberField F] [IsGalois ℚ F] [Algebra F Ω] {n : ℕ}
     (le : (restrict Ω F).ker ≤ (matrixMod ρ n).ker) (small : ∀ p ∈ Primes.ramified F, p ≤ first + ℓ) :
     Rep.IsFieldOf 𝐑 n (restrict Ω F) := by

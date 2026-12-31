@@ -61,11 +61,6 @@ theorem cntBelow_insert_self (l : ι) (K : Finset ι) :
   unfold cntBelow
   rw [Finset.filter_insert, if_neg (lt_irrefl l)]
 
-theorem cntBelow_erase_self (l : ι) (K : Finset ι) :
-    cntBelow l (K.erase l) = cntBelow l K := by
-  unfold cntBelow
-  rw [Finset.filter_erase, Finset.erase_eq_of_notMem (by simp)]
-
 theorem insertionSign₂_mul_self (i : ι) (K : Finset ι) : insertionSign₂ (A := A) i K * insertionSign₂ i K = 1 := by
   unfold insertionSign₂
   rw [← pow_add, ← two_mul, pow_mul]
@@ -145,9 +140,6 @@ theorem wedge1_smul_right (α : ι → R) (r : R) (β : Form ι R) : wedge1 α (
   funext K
   simp only [wedge1, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
-
-theorem wedge1_neg_right (α : ι → R) (β : Form ι R) : wedge1 α (-β) = -wedge1 α β := by
-  funext K; simp [wedge1]
 
 theorem wedge1_sum_right {κ : Type*} (s : Finset κ) (α : ι → R) (β : κ → Form ι R) :
     wedge1 α (∑ m ∈ s, β m) = ∑ m ∈ s, wedge1 α (β m) := by
@@ -300,14 +292,6 @@ def grad (D : ι → Derivation A R R) (g : R) : ι → R := fun i => D i g
 theorem D_psign (D : Derivation A R R) (l : ι) (K : Finset ι) : D (insertionSign₂ (A := R) l K) = 0 := by
   unfold insertionSign₂
   rw [Derivation.leibniz_pow, map_neg, Derivation.map_one_eq_zero, neg_zero, smul_zero, smul_zero]
-
-theorem D_psign_mul (D : Derivation A R R) (l : ι) (K : Finset ι) (x : R) :
-    D (insertionSign₂ l K * x) = insertionSign₂ l K * D x := by
-  rw [Derivation.leibniz, D_psign, smul_zero, add_zero, smul_eq_mul]
-
-theorem exteriorDeriv_form_add (D : ι → Derivation A R R) (β β' : Form ι R) : dF D (β + β') = dF D β + dF D β' := by
-  funext K
-  simp only [dF, Pi.add_apply, map_add, mul_add, Finset.sum_add_distrib]
 
 theorem exteriorDeriv_form_sum (D : ι → Derivation A R R) {κ : Type*} (s : Finset κ) (β : κ → Form ι R) :
     dF D (∑ m ∈ s, β m) = ∑ m ∈ s, dF D (β m) := by
@@ -488,10 +472,6 @@ theorem deRhamDifferential_deRhamDifferential (ω : FormCoefficients ι A) : deR
   · rintro ⟨i, l⟩ _
     rfl
 
-theorem deRhamDifferential_zero : deRhamDifferential₂ (0 : FormCoefficients ι A) = 0 := by
-  funext K j
-  simp [deRhamDifferential₂]
-
 variable [Fintype ι]
 
 def wt (K : Finset ι) (j : ι →₀ ℕ) : ℕ := (∑ i, j i) + K.card
@@ -515,12 +495,6 @@ theorem dR_scl_comm (g : ℕ → A) (ω : FormCoefficients ι A) : deRhamDiffere
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [wt_erase_add hi]
   ring
-
-omit [LinearOrder ι] in
-theorem scaleForm_zero (g : ℕ → A) : scale₃ g (0 : FormCoefficients ι A) = 0 := by
-  funext K j
-  simp [scale₃]
-
 
 end ChangeOfWeight.NullFamilyForms
 end
@@ -679,27 +653,6 @@ theorem cartan (ω : FormCoefficients ι A) :
     linear_combination hs
   linear_combination ω K j * hw + hc
 
-theorem wt_insert_sub {K : Finset ι} {l : ι} (hl : l ∉ K) {j : ι →₀ ℕ} (h : 0 < j l) :
-    wt (insert l K) (j - Finsupp.single l 1) = wt K j := by
-  unfold wt
-  have := sum_add_single (j - Finsupp.single l 1) l
-  rw [tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr h)] at this
-  rw [Finset.card_insert_of_notMem hl]
-  omega
-
-theorem iE_scl_comm (g : ℕ → A) (ω : FormCoefficients ι A) : iE (scale₃ g ω) = scale₃ g (iE ω) := by
-  funext K j
-  simp only [iE, scale₃, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun l hl => ?_
-  split_ifs with h
-  · rw [wt_insert_sub (Finset.mem_sdiff.mp hl).2 h]
-    ring
-  · simp
-
-theorem iE_map_zero : iE (0 : FormCoefficients ι A) = 0 := by
-  funext K j
-  simp [iE]
-
 end ChangeOfWeight.NullFamilyForms
 end
 section
@@ -714,34 +667,6 @@ def rho (ϖ : A) (ω : FormCoefficients ι A) : FormCoefficients ι A := scale�
 
 noncomputable def hmt (Q : ℕ → A) (ω : FormCoefficients ι A) : FormCoefficients ι A :=
   iE (scale₃ (fun w => Q (w - 1)) ω)
-
-theorem dR_rho_comm (ϖ : A) (ω : FormCoefficients ι A) : deRhamDifferential₂ (rho ϖ ω) = rho ϖ (deRhamDifferential₂ ω) := dR_scl_comm _ _
-
-omit [LinearOrder ι] in
-theorem eq_empty_of_wt {K : Finset ι} {j : ι →₀ ℕ} (h : wt K j = 0) : K = ∅ := by
-  unfold wt at h
-  exact Finset.card_eq_zero.mp (by omega)
-
-theorem dR_hmt_eq_mul_rho_of_closed {Q : ℕ → A} {ϖ b : A} (hQ : ∀ m : ℕ, ((m : A) + 1) * Q m = ϖ ^ (m + 1) * b)
-    {ω : FormCoefficients ι A} (hd : deRhamDifferential₂ ω = 0) (h0 : ω ∅ = 0) :
-    deRhamDifferential₂ (hmt Q ω) = fun K j => b * rho ϖ ω K j := by
-  have hc := cartan (scale₃ (fun w => Q (w - 1)) ω)
-  rw [dR_scl_comm, hd, scaleForm_zero, iE_map_zero, add_zero] at hc
-  unfold hmt
-  rw [hc]
-  funext K j
-  simp only [rho, scale₃]
-  rcases Nat.eq_zero_or_pos (wt K j) with h | h
-  · have hK := eq_empty_of_wt h
-    subst hK
-    have := congrFun h0 j
-    simp only [Pi.zero_apply] at this
-    rw [this]
-    ring
-  · obtain ⟨m, hm⟩ : ∃ m, wt K j = m + 1 := ⟨wt K j - 1, by omega⟩
-    rw [hm, Nat.add_sub_cancel]
-    push_cast
-    linear_combination ω K j * hQ m
 
 omit [LinearOrder ι] [Fintype ι] in
 def IsDeg (k : ℕ) (ω : FormCoefficients ι A) : Prop := ∀ K : Finset ι, K.card ≠ k → ω K = 0
@@ -777,25 +702,6 @@ theorem IsDeg.scale₃ {k : ℕ} {ω : FormCoefficients ι A} (h : IsDeg k ω) (
 theorem IsDeg.hmt {k : ℕ} {ω : FormCoefficients ι A} (h : IsDeg (k + 1) ω) (Q : ℕ → A) :
     IsDeg k (hmt Q ω) :=
   (h.scale₃ _).iE
-
-omit [LinearOrder ι] [Fintype ι] in
-theorem IsDeg.empty_eq_zero {k : ℕ} {ω : FormCoefficients ι A} (h : IsDeg k ω) (hk : 1 ≤ k) : ω ∅ = 0 :=
-  h ∅ (by rw [Finset.card_empty]; omega)
-
-theorem coeff_empty_eq_zero_of_dR_eq_zero (htf : ∀ (n : ℕ) (a : A), ((n : A) + 1) * a = 0 → a = 0)
-    {ω : FormCoefficients ι A} (hd : deRhamDifferential₂ ω = 0) {j : ι →₀ ℕ} (hj : j ≠ 0) : ω ∅ j = 0 := by
-  obtain ⟨i, hi⟩ : ∃ i, j i ≠ 0 := by
-    by_contra hc
-    exact hj (Finsupp.ext fun i => by_contra fun h => hc ⟨i, h⟩)
-  have e := congrFun (congrFun hd {i}) (j - Finsupp.single i 1)
-  simp only [ChangeOfWeight.NullFamilyForms.deRhamDifferential₂, Finset.sum_singleton, Finset.erase_singleton, Pi.zero_apply] at e
-  rw [tsub_add_cancel_of_le (Finsupp.single_le_iff.mpr (Nat.pos_of_ne_zero hi))] at e
-  have hs : insertionSign₂ (A := A) i {i} = 1 := by
-    unfold insertionSign₂ cntBelow
-    rw [Finset.filter_singleton, if_neg (lt_irrefl i)]
-    simp
-  rw [hs, one_mul] at e
-  exact htf _ _ e
 
 end ChangeOfWeight.NullFamilyForms
 end

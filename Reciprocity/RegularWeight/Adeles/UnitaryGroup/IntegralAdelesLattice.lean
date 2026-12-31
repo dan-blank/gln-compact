@@ -1025,16 +1025,6 @@ def unitarySimilitudeGroupData (c : UnitaryPELSetting F) : UnitarySimilitudeGrou
   rat := fun _ γ k hk h => RationalLevelSimilitude.rat_level c _ γ k hk h
   cof := fun J m hJ hm => cof_ex c J m hJ hm
   prd := fun n _ => LocalProductDecomposition.prodAt_principalLevel_almost_all_primes c n
-open AdelicSimilitudeCharacter PrincipalLevelCofinal LevelSubgroupConjugation in
-theorem exists_groups_map_eq_levelGroup (c : UnitaryPELSetting F) : ∃ (g : UnitarySimilitudeGroupData₂ F) (e𝒢 : g.𝒢 ≃* GUa F) (eΓ : g.Γ ≃* GUq F),
-    (∀ γ, ∃ h, e𝒢 (g.ι γ) = ⟨rationalToAdelicGL₂ (eΓ γ).1, h⟩) ∧
-    ∀ (n t : ℕ) (hn : 4 * Rank.r + 10 ≤ n) (ht : 4 ≤ t), (g.K n).map e𝒢.toMonoidHom = Kof c (principalLevelOfType c.D n t (by omega) ht) := by
-  refine ⟨unitarySimilitudeGroupData c, MulEquiv.refl _, MulEquiv.refl _, fun γ => ⟨rat_mem γ, rfl⟩, fun n t hn ht => ?_⟩
-  have e : (principalLevelMaxThree c.D n).K = (principalLevelOfType c.D n t (by omega) ht).K :=
-    LevelSubgroupEquality.levelGroup_eq_of_level_eq _ _ rfl rfl (lt_of_lt_of_le (by norm_num) (le_max_right n 3)) (max_eq_left (by omega))
-  show Subgroup.map _ (Subgroup.map c.eG.toMonoidHom (principalLevelMaxThree c.D n).K) = Subgroup.map c.eG.toMonoidHom _
-  rw [e]
-  exact Subgroup.map_id _
 end IwahoriModel
 end
 end
@@ -1206,16 +1196,6 @@ theorem same_iff {Z Z' : UnitaryCusps.InfiniteFrame F} {x x' : GUa F} {y y' : Et
   · rintro ⟨a, ha, hr⟩
     have hi := hc.2 ⟨a, ha, (H.ui F c p p' Z Z' x x' a hZ hZ' hu hu').2 hr⟩
     exact (cancel_mono S.c).1 (by rw [hy, hy', (S.pt_iff (RingHom.id ℂ) o o').2 hi])
-
-theorem sm {Z Z' : UnitaryCusps.InfiniteFrame F} {x x' : GUa F} {y y' : EtaleCohomologyTheory.Sp ℂ ⟶ S.X} (hZ : UnitaryCusps.IsNeg Z)
-    (hZ' : UnitaryCusps.IsNeg Z') (h : PtOf c i S Z x y) (h' : PtOf c i S Z' x' y') (δ : c.D.G) (γ : GUq F)
-    (g : UnitaryCusps.PlacewiseMatrix F) (hg : UnitaryCusps.placeDetProduct g ≠ 0) (e : Z' = UnitaryCusps.changeFrame₂ (UnitaryCusps.actF γ.1.val Z) g)
-    (ex : x'.1 = rationalToAdelicGL₂ γ.1 * x.1 * (c.eG δ).1) (d : ℕ) (hd : _root_.UnitaryShimuraModels.IsSmoothOfDimAt S.f d y) :
-    _root_.UnitaryShimuraModels.IsSmoothOfDimAt S.f d y' := by
-  obtain ⟨-, p, o, hL, hu, hy⟩ := h
-  obtain ⟨-, p', o', hL', hu', hy'⟩ := h'
-  have hr := (H.ui F c p p' Z Z' x x' δ hZ hZ' hu hu').2 ⟨γ.1, γ.2, ⟨g, hg, e⟩, ex⟩
-  exact HeckeMapsEtale.step H.se H.hm H.lc H.en H.rc c.sC_inj S hr hL hL' hy hy' d hd
 
 theorem smoothAt_iff_of_rational_translate {Z Z' : UnitaryCusps.InfiniteFrame F} {x x' : GUa F} {y y' : EtaleCohomologyTheory.Sp ℂ ⟶ S.X} (hZ : UnitaryCusps.IsNeg Z)
     (hZ' : UnitaryCusps.IsNeg Z') (h : PtOf c i S Z x y) (h' : PtOf c i S Z' x' y') (δ : c.D.G) (γ : GUq F)

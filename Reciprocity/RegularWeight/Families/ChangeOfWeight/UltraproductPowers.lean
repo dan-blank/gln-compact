@@ -72,9 +72,6 @@ theorem ultraproductPowerMap_surjective : Function.Surjective (upFmap U H k ψ) 
 def upEqv : UPr U H X ≃+ (Fin k → UPr U H Y) :=
   AddEquiv.ofBijective (upFmap U H k ψ) ⟨ultraproductPowerMap_injective U H k ψ hψ, ultraproductPowerMap_surjective U H k ψ hψ⟩
 
-theorem ultraproductPowerEquiv_mk (x : ∀ n, X n) (i : Fin k) :
-    upEqv U H k ψ hψ (Submodule.Quotient.mk x) i = Submodule.Quotient.mk (fun n => ψ n (x n) i) := rfl
-
 omit hψ in
 theorem ultraproductPowerMap_smul (g : ∀ n, H n) (hg : ∀ᶠ n in (U : Filter ℕ), ∀ v, ψ n (g n • v) = fun i => g n • ψ n v i)
     (z : UPr U H X) (i : Fin k) : upFmap U H k ψ (g • z) i = g • upFmap U H k ψ z i := by
@@ -231,8 +228,6 @@ def wSub (ℓ : ℕ) : Submodule A Vy.X where
   add_mem' := fun {v w} hv hw m hm => by rw [map_add]; exact (V₀.F ℓ).add_mem (hv m hm) (hw m hm)
   zero_mem' := fun m _ => by rw [map_zero]; exact (V₀.F ℓ).zero_mem
   smul_mem' := fun c v hv m hm => coef_mem hV (V₀.F ℓ) m c v fun m' h => hv m' (by omega)
-
-theorem mem_truncationSubmodule (ℓ : ℕ) (v : Vy.X) : v ∈ wSub hV ℓ ↔ ∀ m ≤ ℓ, eV v m ∈ V₀.F ℓ := Iff.rfl
 
 def truncationOpenSubmodule (h8 : ∀ i, ∃ k, ∀ v ∈ Vy.F k, ∀ m < i, eV v m ∈ V₀.F i) (ℓ : ℕ) : Pk.OpenStableSubmodule Vy :=
   ⟨wSub hV ℓ, ⟨(h8 (ℓ + 1)).choose, fun v hv m hm =>

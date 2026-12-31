@@ -63,9 +63,6 @@ protected theorem max (hf : VariationLE A f) (hg : VariationLE B g) : VariationL
 protected theorem min (hf : VariationLE A f) (hg : VariationLE B g) : VariationLE (A + B) fun u => min (f u) (g u) :=
   hf.of_le_add hg fun u v => by grind
 
-protected theorem abs (hf : VariationLE A f) : VariationLE A fun u => |f u| := by
-  simpa using hf.of_le (k := fun u => |f u|) zero_le_one fun u v _ => by grind
-
 theorem mul (hf : VariationLE A f) (hg : VariationLE B g) (ha : ∀ u, |f u| ≤ a) (hb : ∀ u, |g u| ≤ b) :
     VariationLE (b * A + a * B) fun u => f u * g u := by
   refine hf.of_le₂ hg ((abs_nonneg _).trans (hb 0)) ((abs_nonneg _).trans (ha 0)) fun u v _ => ?_
@@ -123,19 +120,6 @@ theorem of_lipschitzWith {K : NNReal} (hf : LipschitzWith K f) (hab : a ≤ b) (
     K.2 fun u v _ => ?_
   rw [← clamp u, ← clamp v]
   exact hf.dist_le_mul _ _
-
-theorem of_eVariationOn (hC : 0 ≤ C) (h : eVariationOn f univ ≤ .ofReal C) : VariationLE C f := by
-  have le (s) : eVariationOn f s ≤ .ofReal C := (eVariationOn.mono f (subset_univ s)).trans h
-  have fin (s) : eVariationOn f s ≠ ⊤ := ne_top_of_le_ne_top (by simp) (le s)
-  refine ⟨fun u => (eVariationOn f (Iic u)).toReal,
-    fun u => ⟨ENNReal.toReal_nonneg, ENNReal.toReal_le_of_le_ofReal hC (le _)⟩, fun u v huv => ?_⟩
-  have h1 := eVariationOn.add_le_union f (s := Iic u) (t := Icc u v) fun x hx y hy => hx.trans hy.1
-  rw [Iic_union_Icc_eq_Iic huv] at h1
-  have h2 := ENNReal.toReal_mono (fin _) h1
-  rw [ENNReal.toReal_add (fin _) (fin _)] at h2
-  have h3 : |f v - f u| ≤ _ :=
-    BoundedVariationOn.dist_le (fin (Icc u v)) (right_mem_Icc.2 huv) (left_mem_Icc.2 huv)
-  linarith
 
 theorem indicator_one {s : Set ℝ} (hs : s.OrdConnected) : VariationLE 2 (s.indicator 1) := by
   classical

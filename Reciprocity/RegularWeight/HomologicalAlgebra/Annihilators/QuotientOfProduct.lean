@@ -24,8 +24,6 @@ def quotPiE (eV : X ≃ₗ[A] (Fin d → B)) (𝔞 : Ideal A) :
     rw [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range])).trans
     ((Submodule.quotEquivOfEq _ _ (smul_pi 𝔞)).trans (Submodule.quotientPi _))
 
-theorem quotPiE_mk (eV : X ≃ₗ[A] (Fin d → B)) (𝔞 : Ideal A) (x : X) (k : Fin d) :
-    quotPiE eV 𝔞 (Submodule.Quotient.mk x) k = Submodule.Quotient.mk (eV x k) := rfl
 end IntegralDuality.PiQuotientSMulTop
 end
 end

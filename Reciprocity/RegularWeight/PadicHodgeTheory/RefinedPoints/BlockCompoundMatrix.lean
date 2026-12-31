@@ -21,9 +21,6 @@ def bdiag (P : Matrix (Fin m) (Fin m) R) (Q : Matrix (Fin m') (Fin m') R) :
     Matrix (Fin (m + m')) (Fin (m + m')) R :=
   Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks P 0 0 Q)
 
-theorem val_inl (a : Fin m) : (finSumFinEquiv (Sum.inl a : Fin m ⊕ Fin m')).val = a.val := by simp
-theorem val_inr (a : Fin m') : (finSumFinEquiv (Sum.inr a : Fin m ⊕ Fin m')).val = m + a.val := by simp
-
 theorem blockDiag_smul_right (c : R) (P : Matrix (Fin m) (Fin m) R) (Q : Matrix (Fin m') (Fin m') R) :
     bdiag P (c • Q) = blockTwistDiagonal c * bdiag P Q := by
   ext a b
@@ -674,22 +671,6 @@ namespace EmbeddingClassBound
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem isContinuousRep_of_le {A : Type} [CommRing A] {ι : Type} [Fintype ι] [DecidableEq ι] {H H' : Subgroup (Γ p)}
-    {V : Γ p → Matrix ι ι A} (hV : Rp H V) (hle : H' ≤ H) (hH' : IsOpen (H' : Set (Γ p))) : Rp H' V where
-  op := hH'
-  one := hV.one
-  mul a ha b hb := hV.mul a (hle ha) b (hle hb)
-  cts k := (hV.cts k).imp fun _ hU => ⟨hU.1, fun g hg gH => hU.2 g hg (hle gH)⟩
-
-theorem crystallineChar_of_le {E : PadicCoeffField p} {H H' : Subgroup (Γ p)} {f : ℕ} {η : Γ p → (OE E)ˣ} {A : Qp p} {e : Γ p → ℤ}
-    (h : Classicality.IsCrystallineCharacter H f η A e) (hle : H' ≤ H) (hH' : IsOpen (H' : Set (Γ p))) : Classicality.IsCrystallineCharacter H' f η A e := by
-  obtain ⟨h1, ⟨⟨_, hm, hc⟩, W, hW⟩, ⟨F, hF, hF2⟩, h4⟩ := h
-  exact ⟨isContinuousRep_of_le h1 hle hH', ⟨⟨hH', fun a ha b hb => hm a (hle ha) b (hle hb), hc.mono fun _ hx => hle hx⟩,
-    W, fun g hg => hW g (hle hg)⟩, ⟨F, fun g hg => hF g (hle hg), hF2⟩, h4⟩
-
-theorem isCrystallineCharacter_of_crystallineChar {E : PadicCoeffField p} {H : Subgroup (Γ p)} {f : ℕ} {η : Γ p → (OE E)ˣ} {A : Qp p} {e : Γ p → ℤ}
-    (h : Classicality.IsCrystallineCharacter H f η A e) : CharacterGroupOperations.IsCrystallineCharacter₂ H f η A e := h.2
-
 theorem isContinuousRep_diagonal {E : PadicCoeffField p} {H : Subgroup (Γ p)} {m : ℕ} (χ : Fin m → Γ p → (OE E)ˣ)
     (h : ∀ l, Rp H (fun g => Matrix.diagonal fun _ : Fin 1 => ((χ l g : (OE E)ˣ) : OE E))) (hH : IsOpen (H : Set (Γ p))) :
     Rp H (fun g => (dgG χ g).val) := by
@@ -712,38 +693,6 @@ theorem isContinuousRep_diagonal {E : PadicCoeffField p} {H : Subgroup (Γ p)} {
         have := hU a g (Subgroup.mem_iInf.1 hg a) gH 0 0
         simpa [Matrix.sub_apply] using this
       · simp [Matrix.sub_apply, Matrix.diagonal_apply_ne _ hab, Matrix.one_apply_ne hab]
-
-theorem partialSum_castAdd_shift {m m' : ℕ} (w : Fin (m + m') → ℤ) (w₁ : Fin m → ℤ) (n : ℤ) (hw : ∀ l, w (Fin.castAdd m' l) = w₁ l + n)
-    {i : ℕ} (hi : i ≤ m) : partialWeightSum w i = partialWeightSum w₁ i + n * i := by
-  unfold partialWeightSum
-  rw [Fin.sum_univ_add]
-  have h2 : ∑ l : Fin m', (if (Fin.natAdd m l).val < i then w (Fin.natAdd m l) else 0) = 0 :=
-    Finset.sum_eq_zero fun l _ => by simp only [Fin.val_natAdd]; rw [if_neg (by omega)]
-  rw [h2, add_zero]
-  simp only [Fin.val_castAdd, hw]
-  have h3 : ∀ l : Fin m, (if l.val < i then w₁ l + n else 0) = (if l.val < i then w₁ l else 0) + (if l.val < i then n else 0) :=
-    fun l => by split_ifs <;> simp
-  rw [Finset.sum_congr rfl fun l _ => h3 l, Finset.sum_add_distrib]
-  congr 1
-  rw [← Finset.sum_filter, Finset.sum_const, Fin.card_filter_val_lt, nsmul_eq_mul, min_eq_right hi, mul_comm]
-
-theorem sameEmbedding_mono₃ {H H' : Subgroup (Γ p)} (hle : H' ≤ H) {δ δ' : Γ p} (h : Classicality.SameFixedFieldEmbedding H' δ δ') : Classicality.SameFixedFieldEmbedding H δ δ' :=
-  fun a ha => h a fun g hg => ha g (hle hg)
-
-theorem sameEmbedding_mul {H : Subgroup (Γ p)} (δ : Γ p) {g : Γ p} (hg : g ∈ H) : Classicality.SameFixedFieldEmbedding H δ (δ * g) :=
-  fun a ha => by rw [AlgEquiv.mul_apply, ha g hg]
-
-theorem bound {H : Subgroup (Γ p)} (hH : IsOpen (H : Set (Γ p))) (c : Γ p → ℤ)
-    (hc : ∀ δ δ', Classicality.SameFixedFieldEmbedding H δ δ' → c δ = c δ') : ∃ g : ℕ, ∀ δ, c δ ≤ g := by
-  have : Finite (Γ p ⧸ H) := Subgroup.quotient_finite_of_isOpen _ hH
-  have := Fintype.ofFinite (Γ p ⧸ H)
-  refine ⟨∑ q : Γ p ⧸ H, (c q.out).toNat, fun δ => ?_⟩
-  obtain ⟨g, hg⟩ := QuotientGroup.mk_out_eq_mul H δ
-  have e : c δ = c (QuotientGroup.mk δ : Γ p ⧸ H).out := by rw [hg]; exact hc _ _ (sameEmbedding_mul δ g.2)
-  rw [e]
-  refine (Int.self_le_toNat _).trans ?_
-  exact_mod_cast Finset.single_le_sum (f := fun q : Γ p ⧸ H => (c q.out).toNat) (fun _ _ => Nat.zero_le _)
-    (Finset.mem_univ (QuotientGroup.mk δ : Γ p ⧸ H))
 
 end
 end EmbeddingClassBound

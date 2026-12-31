@@ -76,13 +76,6 @@ theorem total : totalSize C'.depth = totalSize C.depth := by simpa [totalSize] u
 theorem fits {bad g j top} (k : C.Fits bad g j top) : C'.Fits bad g j top := fun l v ne => by
   rw [h.fn_eq ne, h.rep_eq]; exact k _ v (h.ne_zero ne)
 
-theorem isBalanced {σ : Type} [Fintype σ] {cls : V → σ} {ε} (b : IsBalanced C.depth cls ε) : IsBalanced C'.depth (cls ∘ f) ε := by
-  classical
-  refine ⟨h.total ▸ b.1, fun j => (b.2 j).trans_eq' ?_⟩
-  simp only [share, h.total, ← Finset.sum_div]
-  congr 4
-  simpa [Finset.sum_filter] using (h.sum_mul fun k => if cls k = j then 1 else 0).symm
-
 end Refines
 
 theorem exists_isFine (N : Level Ω) {w : T.Place → ℝ} (nonneg : 0 ≤ w) (meas : Measurable w) (int : Integrable w) (s : Finset ℕ)
@@ -114,16 +107,5 @@ theorem exists_primes {C : Probe T.toSites V} {bad g top} (h : C.Fits bad g 1 to
 variable [Registers G] {I ι : Type} [Fintype ι] [DecidableEq ι] {Q : Classes K ι} {S : Scale I} {R V : I → Type}
   [∀ i, CommRing (R i)] [∀ i, Finite (R i)] [∀ i, Fintype (V i)] {M : I → ℕ} [∀ i, NeZero (M i)]
   {X : ∀ i, Setting T.toSites G Q (R i) (M i)} {C : ∀ i, Probe T.toSites (V i)} {x y : I → Pt K}
-
-theorem exists_fine_system (s : IsSystem S X C x y) (N : I → Level Ω) : ∃ (W : I → Type) (_ : ∀ i, Fintype (W i))
-    (C' : ∀ i, Probe T.toSites (W i)) (v : ∀ i, W i → T.Place), IsSystem S X C' x y ∧ ∀ i, IsFine T (N i) (C' i) (v i) := by
-  obtain ⟨top, fits, small, le⟩ := s.fits
-  choose W _ C' f v h fine using fun i => exists_refines (N i) (C i) _ (exists_primes (fits i)).choose_spec
-  refine ⟨W, ‹_›, C', v, ⟨?_, by simpa only [(h _).total] using s.total,
-    ⟨top, fun i => (h i).fits (fits i), small, by simpa only [(h _).total] using le⟩, fun i => ?_⟩, fine⟩
-  · exact (s.tame.pull (S' := S.comap Sigma.fst) (p := fun j : Σ i, W i => ⟨j.1, f j.1 j.2⟩) fun ⟨g, h, le⟩ => ⟨g, h, fun _ => le _⟩).of_eq
-      fun j => by rw [(h _).rep_eq]
-  · obtain ⟨a, ha, b, hb, cls, mem, bal⟩ := s.spans i
-    exact ⟨a, ha, b, hb, _, fun k => (h i).rep_eq k ▸ mem (f i k), (h i).isBalanced bal⟩
 
 end FontaineMazurTheory.Local.Infinity.Poles

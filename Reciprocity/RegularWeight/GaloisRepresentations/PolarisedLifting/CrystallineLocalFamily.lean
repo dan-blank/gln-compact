@@ -17,9 +17,6 @@ end
 section
 
 namespace FramedDeformation
-theorem crBox : DeRhamReciprocity.CrystallineOverP₂ := crBox_of CrystallineBox.crystallineAnyWeight₂
 theorem polarisedLiftingPotCrystalline_of_abstract (h : T.PZeroC) : T.PolarisedLiftingPotCrystalline := pZero_of h crystallineLinks_holds boxLaw_holds CrystallineBox.crystallineAnyWeight₂
-theorem liftX_crystalline_of_abstract_lifting (h : T.PZeroC) (hF : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) : DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory True False :=
-  crystalline_lifting_of (polarisedLiftingPotCrystalline_of_abstract h) hF AutomorphyLifting.E.at' AutomorphicTensorProduct.TensorProductFromCohomology.lifting_auxiliary_third_holds AutomorphicTensorProduct.TensorProductFromCohomology.fieldConstructions_unconditional
 end FramedDeformation
 end

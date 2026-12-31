@@ -58,11 +58,6 @@ theorem smul (h : IsPrimitive x) (hz : IsUnit z) : IsPrimitive (z • x) :=
   let ⟨y, hy⟩ := h
   ⟨(hz.unit⁻¹).val • y, by rw [smul_dotProduct, dotProduct_smul, hy]; simp⟩
 
-theorem norm_pos {F : Type} [NormedField F] (h : IsPrimitive x) (f : Adele K →+* F) : 0 < ‖fun i => f (x i)‖ := by
-  obtain ⟨y, hy⟩ := h
-  refine norm_pos_iff.2 fun h => one_ne_zero (α := F) ?_
-  rw [← f.map_one, ← hy, f.map_dotProduct, show f ∘ x = 0 from h, zero_dotProduct]
-
 end IsPrimitive
 
 theorem norm_at_dotProduct_le (v : Place K) (x : ι → Adele K) {y : ι → Adele K} (h : ∀ i, ‖at_ v (y i)‖ ≤ 1) :
@@ -77,11 +72,6 @@ theorem IsPrimitive.finite (h : IsPrimitive x) : (Function.mulSupport fun v => �
   have int (x : ι → Adele K) : ∀ᶠ v in cofinite, ∀ i, ‖at_ v (x i)‖ ≤ 1 := eventually_all.2 fun i => AutomorphicRepresentationsGL.ev_int (x i).2
   refine eventually_cofinite.1 (((int x).and (int y)).mono fun v h => ?_)
   exact le_antisymm ((pi_norm_le_iff_of_nonneg zero_le_one).2 h.1) (by simpa [hy] using norm_at_dotProduct_le v x h.2)
-
-theorem IsPrimitive.height_pos (h : IsPrimitive x) : 0 < height x :=
-  mul_pos (mul_pos (Finset.prod_pos fun w _ => h.norm_pos (LocalHarmonicAnalysis.FlathNumberField.eR w))
-    (Finset.prod_pos fun w _ => pow_pos (h.norm_pos (LocalHarmonicAnalysis.FlathNumberField.eC w)) 2))
-    (finprod_induction (0 < ·) one_pos (fun _ _ => mul_pos) fun v => h.norm_pos (at_ v))
 
 theorem height_const (h : IsUnit z) : height (fun _ : Unit => z) = exp (LogIdeleNorm z) := by
   simp only [height, pi_norm_const, exp_logIdeleNorm h]

@@ -489,7 +489,6 @@ noncomputable section
 namespace WeightedShifting
 theorem parahoricGaloisLift_implication_holds : ParahoricDimensionStatement.ParahoricDimension → ParahoricEigenvectorLocalData → QPt → GenericElementAndOperatorSupport₂ → (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.DecompositionForSubsetOfPlaces) → (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.IsotypicVectorsLevelFixed) →
     (∀ [IwahoriModel.Rank], IwahoriLiftingStatements.SphericalVectorsAtMostLine) → UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms → IntegralDuality.UnitarySPartExists → ∀ [IwahoriModel.Rank], IwahoriModel.VH.LocalUnitaryEmbeddingUnique → AutomorphicCohomology.CommutingOperatorsNilpotent.EigensystemLiftSplitPlaces → ParahoricGaloisLift := TaylorWilesGaloisPointLift.parahoricGaloisLift_of_hypotheses
-theorem parahoricLiftOfInputs_holds : ParahoricLiftOfInputs := fun hD => parahoricGaloisLift_implication_holds (fun E _ => hD E)
 end WeightedShifting
 end
 end

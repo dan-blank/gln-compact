@@ -548,11 +548,6 @@ theorem fwd_mul (ι : Ql p ≃+* ℂ) {α β γ : Type} [Fintype β] (M : Matrix
 theorem fwd_back (ι : Ql p ≃+* ℂ) {α β : Type} (M : Matrix α β ℂ) : (matrixMapIotaSymm ι M).map ι = M := by
   ext a b; simp [matrixMapIotaSymm]
 
-theorem Rl_eq_mul_mul_of_intertwining {δ : Type} [Fintype δ] {R0 : ((F →+* ℂ) → GL (Fin n) ℂ) →* Matrix δ δ ℂ} {l : AutomorphicCohomology.GeneralLinearWeight F n}
-    {ps : Matrix l.δ δ ℂ} {ss : Matrix δ l.δ ℂ} (h1 : ps * ss = 1) (hp : ∀ x, ps * R0 x = EmbeddingProductRep l x * ps) (x) :
-    EmbeddingProductRep l x = ps * R0 x * ss := by
-  rw [hp, Matrix.mul_assoc, h1, Matrix.mul_one]
-
 theorem lat_piece (ι : Ql p ≃+* ℂ) {Γ : Subgroup (GLq F n)} {δ : Type} [Fintype δ] [DecidableEq δ]
     (W : Γ →* Matrix δ δ (Ol p)) (R0 : ((F →+* ℂ) → GL (Fin n) ℂ) →* Matrix δ δ ℂ)
     (hW : ∀ γ : Γ, (W γ).map (fun o => ι (o : Ql p)) = R0 (cpt γ.1))

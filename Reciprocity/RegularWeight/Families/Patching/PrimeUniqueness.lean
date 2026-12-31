@@ -66,10 +66,6 @@ noncomputable section
 namespace ChangeOfWeight.DilatedRingPoints
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
 
-theorem sub_max (a b c : Ql l) : ‖a - c‖ ≤ max ‖a - b‖ ‖b - c‖ := by
-  have := IsUltrametricDist.norm_add_le_max (a - b) (b - c)
-  rwa [sub_add_sub_cancel] at this
-
 theorem ptMax (A : CompleteNoetherianLocalAlgebra E) (y : OPt A) (x : A.R) (hx : x ∈ maximalIdeal A.R) : ‖(y x : Ql l)‖ < 1 := by
   rw [← mem_lam]
   by_contra h
@@ -90,28 +86,6 @@ def DilatedPointsGivePatchedPoints : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : C
       (∀ γ, IsSequenceInSubgroup (Gal D.F) γ → Nr ε₀ ((Z.r γ).map ψ) ((Z.r γ).map ξ₀)) ∧
       ∀ γ, (∀ n, γ n ∈ Dn n) → ψ (Z.r γ).toBlocks₁₁.trace = w (ι (X γ))
 
-theorem dilatedPointsGivePatchedPoints_holds₂ : DilatedPointsGivePatchedPoints := by
-  intro l _ E m q k D₀ D U ex Q Z Dn B η X z₀ ξ₀ ε₀ ϖ hD hA hC hI h1 hr hϖ
-  obtain ⟨g, hg, ε', hε', H⟩ := hI.gal
-  obtain ⟨M₀, hM⟩ := small hD.fd hϖ (lt_min hε' (show (0 : ℝ) < 1 / 2 by norm_num))
-  refine ⟨g, hg, M₀, fun M hMM B' ι hι w hw => ?_⟩
-  have sm : ∀ s, z₀ s = 0 → ‖w (ι s)‖ ≤ min ε' (1 / 2) := fun s hs =>
-    hM M hMM B' w _ (Ideal.mem_span_singleton.1 (hι s hs))
-  have hη : ∀ i b, ‖w (ι (η i b))‖ < 1 := fun i b => by
-    have e0 : z₀ (η i b - algebraMap _ _ (z₀ (η i b))) = 0 := by simp
-    have e1 : w (ι (η i b)) = w (ι (η i b - algebraMap _ _ (z₀ (η i b)))) + (z₀ (η i b) : Ql l) := by
-      rw [map_sub, map_sub, AlgHom.commutes, AlgHom.commutes]; exact (sub_add_cancel _ _).symm
-    rw [e1]
-    refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
-    · exact lt_of_le_of_lt ((sm _ e0).trans (min_le_right _ _)) (by norm_num)
-    · rw [hI.eta]; exact ptMax Z.R ξ₀ _ (hA.eta i b)
-  obtain ⟨ψ, a1, a2, a3, a4, a5⟩ := hC.ptG Dn ε₀ _ _ h1 hη
-    (H (w.comp ι) (fun s hs => (sm s hs).trans (min_le_left _ _)) hw)
-  refine ⟨ψ, a1, a2, a3, fun γ hγ i j => ?_, fun γ hγ => a5 γ hγ fun n => (hI.den n).1 (hγ n)⟩
-  obtain ⟨s, hs⟩ := (uLm_holds l E U (fun n => D.R' (γ n) i j) hD.fd).1
-  refine (sub_max _ (s : Ql l) _).trans (max_le (a4 γ hγ i j s hs) ?_)
-  rw [← norm_neg, neg_sub]
-  exact hr γ hγ i j s hs
 end ChangeOfWeight.DilatedRingPoints
 
 end
@@ -855,65 +829,6 @@ end
 section
 
 noncomputable section
-namespace ChangeOfWeight.FiniteFamilyNoetherian
-
-theorem finFam {A T : Type} [CommRing A] [CommRing T] [IsNoetherianRing A] (α : A →+* T) (p : ℕ)
-    (hp : IsUnit (α (p : A))) (D : ℕ) (K : ℕ → Type) [∀ j, AddCommGroup (K j)] [∀ j, Module T (K j)]
-    (htop : ∀ j, D < j → Subsingleton (K j)) (hf : ∀ j, ChangeOfWeight.IsFiniteAfterInvertingP α p (K j)) :
-    ∃ I : Ideal T, IsNoetherianRing (T ⧸ I) ∧
-      ∀ j, Module.Finite T (K j) ∧ ∀ f ∈ I, ∀ v : K j, f • v = 0 := by
-  classical
-  choose s hs using hf
-  set β := IsLocalization.Away.lift (S := Localization.Away (p : A)) (p : A) hp
-  have hB : ∀ j (x : K j), ∃ c : K j → Localization.Away (p : A), x = ∑ y ∈ s j, β (c y) • y :=
-    fun j => span_away_of_pow_smul_mem_span α p hp (s j) (hs j)
-  let g : (Σ j : Fin (D + 1), (s j)) → (∀ j : Fin (D + 1), K j) := fun q => Pi.single q.1 q.2.1
-  have hg : ∀ x : (∀ j : Fin (D + 1), K j), ∃ c : (Σ j : Fin (D + 1), (s j)) → Localization.Away (p : A),
-      x = ∑ q, β (c q) • g q := by
-    intro x
-    choose c hc using fun j : Fin (D + 1) => hB j (x j)
-    refine ⟨fun q => c q.1 q.2.1, ?_⟩
-    funext k
-    rw [Fintype.sum_sigma, Finset.sum_apply, Finset.sum_eq_single k]
-    · rw [Finset.sum_apply]
-      simp only [Pi.smul_apply, g, Pi.single_eq_same]
-      exact (hc k).trans (Finset.sum_coe_sort (s k) _).symm
-    · intro b _ hb
-      rw [Finset.sum_apply]
-      exact Finset.sum_eq_zero fun y _ => by simp [g, Ne.symm hb]
-    · simp
-  obtain ⟨hN, hF⟩ := noethQuot β g hg
-  refine ⟨Module.annihilator T (∀ j : Fin (D + 1), K j), hN, fun j => ?_⟩
-  by_cases hj : j < D + 1
-  · let i : Fin (D + 1) := ⟨j, hj⟩
-    have hsurj : Function.Surjective (LinearMap.proj (R := T) (φ := fun k : Fin (D + 1) => K k) i) :=
-      fun v => ⟨Pi.single i v, by simp⟩
-    refine ⟨Module.Finite.of_surjective _ hsurj, fun f hf v => ?_⟩
-    have := congrFun ((Module.mem_annihilator.1 hf) (Pi.single i v)) i
-    simpa using this
-  · haveI := htop j (by omega)
-    exact ⟨inferInstance, fun f _ v => Subsingleton.elim _ _⟩
-
-end ChangeOfWeight.FiniteFamilyNoetherian
-
-namespace ChangeOfWeight
-
-theorem finLocHolds : ChangeOfWeight.T.FinLoc := by
-  intro A _ Δ _ Tp _ U 𝔇 t₀ u p L 𝒦 hA hS hF
-  have hp : IsUnit (𝔇.alg p (p : A)) := by
-    rw [map_natCast]
-    have := IsLocalization.Away.algebraMap_isUnit (S := 𝔇.Tr p) ((p : ℕ) : ∀ n, 𝔇.H n)
-    rwa [map_natCast] at this
-  obtain ⟨I, h1, h2⟩ := ChangeOfWeight.FiniteFamilyNoetherian.finFam (𝔇.alg p) p hp 𝒦.D (fun j => 𝒦.K j L.D)
-    (fun j hj => 𝒦.top j L.D hj) (hF L.D L.finD)
-  exact ⟨I, h1, h2⟩
-
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
 namespace ChangeOfWeight
 
 theorem clLocRHolds (h : T.DeltaFunctorVanishing) : T.ClLocR := by
@@ -944,16 +859,6 @@ theorem clLocRHolds (h : T.DeltaFunctorVanishing) : T.ClLocR := by
     refine CoefficientFunctorAuxiliary.clAt_of 𝒦 K _ _ ⊤ ((hS _ _ _).2 hses) fun ξ hξ _ j => ?_
     have := hξ
     exact genVanHolds h A Δ _ 𝒦 ξ _ hS (fun M hM => vsm M ξ hξ hM) K hK j
-
-theorem finLocRHolds : ChangeOfWeight.T.FinLocR := by
-  intro A _ Δ _ Tp _ U 𝔇 t₀ u p r L 𝒦 hA hS hF k a ha
-  have hp : IsUnit (𝔇.alg p (p : A)) := by
-    rw [map_natCast]
-    have := IsLocalization.Away.algebraMap_isUnit (S := 𝔇.Tr p) ((p : ℕ) : ∀ n, 𝔇.H n)
-    rwa [map_natCast] at this
-  obtain ⟨I, h1, h2⟩ := ChangeOfWeight.FiniteFamilyNoetherian.finFam (𝔇.alg p) p hp 𝒦.D (fun j => 𝒦.K j (L.Dp k a))
-    (fun j hj => 𝒦.top j (L.Dp k a) hj) (hF (L.Dp k a) (L.finD k a ha))
-  exact ⟨I, h1, h2⟩
 
 end ChangeOfWeight
 end
@@ -1038,8 +943,6 @@ def zetaBeta (hok : W.Ok) (ξ : OPt W.𝓔) : W.PP →ₐ[OE E] OE E :=
       show ξ (W.β (algebraMap (OE E) W.PP o)) = o
       rw [MvPolynomial.algebraMap_apply, beta_C_eq_aE, hok.aO, AlgHom.commutes, Algebra.algebraMap_self,
         RingHom.id_apply] }
-
-theorem zetaBeta_apply (hok : W.Ok) (ξ : OPt W.𝓔) (p : W.PP) : zetaBeta W hok ξ p = ξ (W.β p) := rfl
 
 theorem mem_prime_of_annihilates_of_support (P : Ideal (W.𝒜.𝔇.Tr l)) [P.IsPrime] (N : ProfiniteCoefficientModule A'.R Δ) (hsup : W.𝒜.𝒦.Sup P N)
     (f : W.𝒜.𝔇.Tr l) (hf : ∀ j (v : W.𝒜.𝒦.K j N), f • v = 0) : f ∈ P := by

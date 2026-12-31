@@ -50,13 +50,6 @@ theorem card_residueField_eq_residueCard {k : Fld} [NumberField k] {w : Pl k} (v
   have e : v.P.under (𝓞 k) = w.asIdeal := v.ov.symm
   rw [e, SymplecticTransfer.qv, Ideal.absNorm_apply, Submodule.cardQuot_apply]
 
-theorem card_eq {k K : Fld} [NumberField k] [NumberField K] {w : Pl k} {w' : Pl K} (v : UnitarySimilitudeShimura.Over k w) (v' : UnitarySimilitudeShimura.Over K w') (hv : v.P = v'.P)
-    (hq : SymplecticTransfer.qv w = SymplecticTransfer.qv w') : Nat.card (𝓞 k ⧸ v.P.under (𝓞 k)) = Nat.card (𝓞 K ⧸ v.P.under (𝓞 K)) := by
-  have a := card_residueField_eq_residueCard v
-  have b := card_residueField_eq_residueCard v'
-  rw [← hv] at b
-  exact_mod_cast a.trans (hq.trans b.symm)
-
 theorem charpoly_fin_one {R : Type} [CommRing R] (A : Matrix (Fin 1) (Fin 1) R) : A.charpoly = X - C (A 0 0) := by
   simp [Matrix.charpoly]
 

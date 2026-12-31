@@ -1,4 +1,0 @@
-import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.ExistenceStatementOfExistence
-import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.ExistenceOverOneField
-
-theorem ReciprocityAllWeights.AdmissibleFields₃.claim : ReciprocityAllWeights.AdmissibleFields₃.Claim := ReciprocityAllWeights.AdmissibleFields₃.claim_of_existence GeneralLinearForms.Reciprocity.existence_one

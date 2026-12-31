@@ -13,8 +13,6 @@ namespace SemistableCompatibility.IntegralUnitsOfCharacters
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem mem_OE_iff₂ {E : PadicCoeffField p} {x : Qp p} : x ∈ OE E ↔ x ∈ E ∧ ‖x‖ ≤ 1 := Iff.rfl
-
 def uE (E : PadicCoeffField p) (x : (Qp p)ˣ) : (OE E)ˣ :=
   if h : (x : Qp p) ∈ OE E ∧ ((x⁻¹ : (Qp p)ˣ) : Qp p) ∈ OE E then
     ⟨⟨x, h.1⟩, ⟨_, h.2⟩, Subtype.ext (by simp), Subtype.ext (by simp)⟩

@@ -167,10 +167,6 @@ theorem volume_pi {μ : κ → Type} [∀ j, Fintype (μ j)] (e : (Σ j, μ j) �
   simp only [gain_weights, box, (L.reduction n).isLax.map_pi, Sub.pi_inf_pi, dim_pi,
     Finset.sum_sub_distrib]
 
-theorem volume_box (k : ι → ℝ) (T : ι → M.Sub Unit) :
-    volume L k (Sub.box T) = ∑ i, k i * dim (T i) :=
-  (volume_pi ..).trans (Finset.sum_congr rfl fun i _ => volume_const L (k i) (T i))
-
 namespace Volume
 
 variable {N : RankModule R} (T B : ι → N.Sub Unit) (S : N.Sub Unit)

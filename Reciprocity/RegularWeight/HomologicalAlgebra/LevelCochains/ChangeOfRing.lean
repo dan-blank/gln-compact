@@ -442,9 +442,6 @@ def uF {T' : Type} [CommRing T'] [Algebra S T'] (a : L.Act T) (b : L.Act T') (φ
   map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => funext fun i => (map_zero φ : φ 0 = 0)
   map_add' _ _ := ArithmeticGroupCohomology.Fn.ext fun g => funext fun i => map_add φ _ _
 
-theorem uF_val_apply {T' : Type} [CommRing T'] [Algebra S T'] (a : L.Act T) (b : L.Act T') (φ : A →ₐ[S] A')
-    (f : ArithmeticGroupCohomology.Fn a (Fin d → A)) (g : 𝒢) (i : Fin d) : (uF a b φ f).val g i = φ (f.val g i) := rfl
-
 theorem uF_map_smul (a : L.Act T) (φ : A →ₐ[S] A') (t : T) (f : ArithmeticGroupCohomology.Fn a (Fin d → A)) :
     uF a a φ (t • f) = t • uF a a φ f := ArithmeticGroupCohomology.Fn.ext fun g => funext fun i => by
   show φ ((t • f).val g i) = (t • uF a a φ f).val g i
@@ -492,8 +489,6 @@ def mkF (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (v : 𝒢 → N) 
     rw [show (ArithmeticGroupCohomology.Level.triv S K).χ k = 1 from rfl, Units.val_one, one_smul]
     exact hv k.1 k.2 g⟩
 
-theorem mkF_val (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (v : 𝒢 → N) (hv) : (mkF a v hv).val = v := rfl
-
 def eF (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (N : Type) [AddCommGroup N] [Module S N] : ArithmeticGroupCohomology.Fn a N ≃+ (𝒢 ⧸ K → N) where
   toFun v q := v.val q.out
   invFun Φ := mkF a (fun g => Φ (QuotientGroup.mk g)) fun k hk g => by
@@ -506,8 +501,6 @@ def eF (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (N : Type) [AddCom
     show Φ (QuotientGroup.mk q.out) = Φ q
     rw [QuotientGroup.out_eq']
   map_add' _ _ := rfl
-
-theorem eF_apply_eq_val_out (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (v : ArithmeticGroupCohomology.Fn a N) (q : 𝒢 ⧸ K) : eF a N v q = v.val q.out := rfl
 
 theorem uF_eq_zero_iff_mem_smul_top {I : Type} (a : (ArithmeticGroupCohomology.Level.triv S K).Act (MvPolynomial I S)) (φ : A →ₐ[S] A') (π : S)
     (𝔟 : Ideal (MvPolynomial I S)) (hk : ∀ x : A, φ x = 0 ↔ ∃ y, x = algebraMap S A π * y)
@@ -574,9 +567,6 @@ def ccE (E : Cf l) : PS E 0 ≃+* OE E where
   right_inv o := by simp [cc]
   map_mul' := map_mul _
   map_add' := map_add _
-
-theorem ccE_apply_eq_cc (p : PS E 0) : ccE E p = cc E 0 p := rfl
-theorem ccE_symm_apply_eq_C (o : OE E) : (ccE E).symm o = MvPowerSeries.C o := rfl
 
 theorem map_maximalIdeal_pow_ringEquiv {R S : Type} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) (r : ℕ) :
     (maximalIdeal R ^ r).map e = maximalIdeal S ^ r := by
@@ -748,8 +738,6 @@ variable (E) in
 def eQ (n : ℕ) : PS E 0 ⧸ maximalIdeal (PS E 0) ^ n ≃+* IntegersModMaximalPow E n :=
   Ideal.quotientEquiv _ _ (ccE E) (lam_pow n).symm
 
-theorem eQ_mk (n : ℕ) (p : PS E 0) : eQ E n (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ (cc E 0 p) := rfl
-
 theorem fin_q (fd : FiniteDimensional ℚ_[l] E) (n : ℕ) : Finite (PS E 0 ⧸ maximalIdeal (PS E 0) ^ n) := by
   have := DerivedPatching.LiftingTheoremHelpers.fin_lam fd n
   exact Finite.of_equiv _ (eQ E n).symm.toEquiv
@@ -791,8 +779,6 @@ def tw (hC : NormFunctor.C.CoRed) (fd : FiniteDimensional ℚ_[l] E) (D : ℕ) (
     · have := (hF j).2 hj
       exact Nat.card_eq_one_iff_unique.2 ⟨inferInstance, ⟨0⟩⟩
 
-theorem tw_C (hC : NormFunctor.C.CoRed) (fd : FiniteDimensional ℚ_[l] E) (D : ℕ) (hF : FinAt E ι W K D) (n : ℕ) :
-    (tw a ι W hC fd D hF).C n = cxN a ι W n := rfl
 end NormFunctor.OccurrenceConstantTower
 end
 end

@@ -20,8 +20,6 @@ def above (y : RealFiltration W.Sub) (c : ℝ) : ℝ := relVal y (const c)
 
 theorem above_eq (y : RealFiltration W.Sub) (c : ℝ) : above y c = y.mean - (y ⊓ const c).mean := rfl
 
-theorem above_nonneg (y : RealFiltration W.Sub) (c : ℝ) : 0 ≤ above y c := relVal_nonneg _ _
-
 theorem above_le_add (dim : W.dim = 1) (y : RealFiltration W.Sub) (le : a ≤ c) : above y a ≤ above y c + (c - a) := by
   have := relVal_triangle y (const c) (const a)
   rwa [relVal_of_ge (const_mono le), val_eq_mean, val_eq_mean, mean_const_of dim, mean_const_of dim] at this

@@ -167,8 +167,6 @@ theorem mem_cmp {J : LocalLevelFamily E} {k : UUa E} (hk : k ∈ unitaryProductL
 def prj (J : LocalLevelFamily E) (w : Pl E) : unitaryProductLevel₂ J →* J w :=
   MonoidHom.codRestrict ((unitaryLocalComponent w).comp (unitaryProductLevel₂ J).subtype) (J w) fun k => mem_cmp k.2 w
 
-theorem prj_val (J : LocalLevelFamily E) (w : Pl E) (k : unitaryProductLevel₂ J) : ((prj J w k : J w) : GLv (Fin (2 * Rank.r)) w) = unitaryLocalComponent w k.1 := rfl
-
 def lev (J : LocalLevelFamily E) (w₀ : Pl E) {n : ℕ} (lam : J w₀ →* Multiplicative (ZMod n)) (ψ : Multiplicative (ZMod n) →* ℂˣ) :
     Level ℂ (UUa E) := ⟨unitaryProductLevel₂ J, ψ.comp (lam.comp (prj J w₀))⟩
 

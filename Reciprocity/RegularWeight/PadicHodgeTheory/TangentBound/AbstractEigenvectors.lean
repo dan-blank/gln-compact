@@ -38,9 +38,6 @@ theorem charPowDiagonal_mul_neg (g : G) {κ : Type} [Fintype κ] [DecidableEq κ
   rw [charPowDiagonal, charPowDiagonal, diagonal_mul_diagonal, ← diagonal_one]
   congr 1; funext l; rw [Pi.neg_apply, char_zpow_mul_zpow, add_neg_cancel, zpow_zero, _root_.Units.val_one]
 
-theorem charPowDiagonal_neg_mul (g : G) {κ : Type} [Fintype κ] [DecidableEq κ] (w : κ → ℤ) : charPowDiagonal χ g (-w) * charPowDiagonal χ g w = 1 := by
-  simpa using charPowDiagonal_mul_neg (S := S) (G := G) (χ := χ) g (-w)
-
 theorem vanish (hE : Eigs ι σ χ t V) {q : S} {s : ℤ} (hs : s < 0)
     (h : ∀ g ∈ V, σ g q = ((χ g ^ s : Sˣ) : S) * q) : q = 0 := by
   rcases hE.eig q s h with h | ⟨n, hn, -⟩

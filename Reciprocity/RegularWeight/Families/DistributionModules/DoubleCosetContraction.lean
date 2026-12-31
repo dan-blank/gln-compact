@@ -144,9 +144,6 @@ def fil (e : N ≃ₗ[A] (J → B)) (ϖ : A) (deg : J → ℕ) (a : ℕ) : Submo
   zero_mem' j := by rw [map_zero, Pi.zero_apply]; exact Ideal.zero_mem _
   smul_mem' r x hx j := by rw [e_smul]; exact Ideal.mul_mem_left _ _ (hx j)
 
-theorem mem_fil (e : N ≃ₗ[A] (J → B)) (ϖ : A) (deg : J → ℕ) (a : ℕ) (x : N) :
-    x ∈ fil e ϖ deg a ↔ ∀ j, e x j ∈ Ideal.span {algebraMap A B ϖ ^ (a - deg j)} := Iff.rfl
-
 theorem finite_quo [Module.Finite A B] (e : N ≃ₗ[A] (J → B)) (ϖ : A) (deg : J → ℕ) (a : ℕ)
     (hlev : {j | deg j ≤ a}.Finite) : Module.Finite A (N ⧸ fil e ϖ deg a) := by
   classical

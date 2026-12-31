@@ -53,10 +53,4 @@ def limit (lim : ∀ 𝔭, D.Lim (fun i => c.factor i • V i 𝔭) (V' 𝔭)) :
   sub_right p q _ hU := (subLim_rescaled L Φ _ (hU.copies _)).eq (L.tensor.right (subLim_rescaled L Φ q hU)) <|
     .of_forall fun i => (Φ i).sub_right (fun h => p (c.factor i * h)) _ (hU.rescale (c.factor_pos i))
 
-theorem nonempty_formats_of_iteratedLimit {Λ : DepthSpace} {G : Ground Λ} {P : PrimeDepths Λ} {V : FieldDepths P F} (Φ : Formats G V) {φ}
-    (h : G.IsIteratedLimit G' φ) : Nonempty (Formats G' (V.map φ)) := by
-  induction h with
-  | refl => exact ⟨Φ⟩
-  | limit L _ lim _ ih => exact ⟨limit L (fun i => (ih i).some) fun _ => lim _⟩
-
 end FontaineMazurTheory.Formats

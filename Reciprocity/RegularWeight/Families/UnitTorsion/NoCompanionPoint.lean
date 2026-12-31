@@ -3,34 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.TangentBound.Statements
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.Statements
 section
 
-open scoped Matrix Classical
-open PadicHodge Polynomial Filter
-
-set_option linter.unusedVariables false
-noncomputable section
-namespace Classicality
-namespace T
-variable (p : ℕ) [Fact p.Prime]
-def NoCompanionPointLimit : Prop := ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (H : Subgroup (Γ p)) (f m : ℕ) (T : Finset (Γ p)) (π : Γ p → Qp p),
-  PeriodModule.Big H E → EmbeddingRepresentatives H f T π → ∃ M₀ > 0, ∀ (IsB : Sg E → Prop) (χ : Fin m → Γ p → (OE E)ˣ) (α : Fin m → Qp p) (wt wt' w₁ : Γ p → Fin m → ℤ)
-  (ρ' : Γ p → GL (Fin m) (OE E)), (∀ l, IsCrystallineCharacter H f (χ l) (α l) fun δ => wt δ l) →
-  (∀ s t : Finset (Fin m), s.card = t.card → ∏ l ∈ s, α l = ∏ l ∈ t, α l → s = t) → (∀ a b, α a ≠ (p : Qp p) ^ f * α b) →
-  (∀ h ∈ H, ∀ l, (p : OE E) ∣ ((χ l h : (OE E)ˣ) : OE E) - 1) → (∀ h ∈ H, (p : ℤ_[p]) ∣ chi h - 1) →
-  (∀ δ σ, PeriodModule.Cmp δ σ → (IsB σ → StrictMono (wt δ)) ∧ (¬ IsB σ → StrictAnti (wt δ))) →
-  PeriodModule.Rp H (fun h => (ρ' h).val) → (∀ δ, PhiModuleTheory.T.DBs (toL ρ') δ (wt' δ)) → (∀ δ δ', SameFixedFieldEmbedding H δ δ' → w₁ δ = w₁ δ') →
-  ∃ Z : Finset ℤ, ∀ j ∉ Z, ∀ (n : ℤ) (M : ℕ) (w s : Γ p → Fin (m + m) → ℤ), M₀ ∣ M →
-    (∀ δ δ', SameFixedFieldEmbedding H δ δ' → w δ = w δ' ∧ s δ = s δ') → (∀ δ l, w δ (Fin.castAdd m l) = w₁ δ l + n) →
-    (∀ δ l l', w δ (Fin.castAdd m l) < w δ (Fin.natAdd m l') ∧ wt δ l < wt' δ l' - j) →
-    LimPts H f T π m M (fun h => (PeriodModule.cyclotomicTwist₂ (-n) (fun h => Matrix.reindex finSumFinEquiv finSumFinEquiv
-      (Matrix.fromBlocks (Matrix.diagonal fun l => ((χ l h : (OE E)ˣ) : OE E)) 0 0 (PeriodModule.cyclotomicTwist₂ j (fun h => (ρ' h).val) h))) h).map (OE E).val) w s
-      (fun i => ∏ l : Fin m, if l.val < i then (((p : Qp p) ^ f) ^ n * α l) else 1) →
-    ∀ δ σ, PeriodModule.Cmp δ σ → IsB σ → w₁ δ = wt δ
-end T
-end Classicality
-end
-end
-section
-
 open ChangeOfWeight CategoryTheory
 
 noncomputable section
@@ -260,8 +232,6 @@ def Fn : ModuleCat.{0} A ⥤ Rep.{0} (TensorExtensionRing O A R₀) Γ where
   map_comp f g := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun v => by
     show (F.map ((underlyingModuleFunctor O).map (f ≫ g))).hom v = (F.map ((underlyingModuleFunctor O).map g)).hom ((F.map ((underlyingModuleFunctor O).map f)).hom v)
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]; rfl))
-
-theorem Fn_map_apply {M N : ModuleCat.{0} A} (f : M ⟶ N) (v) : ((Fn F hs).map f).hom v = (F.map ((underlyingModuleFunctor O).map f)).hom v := rfl
 
 instance : (Fn F hs).Additive := ⟨fun {M N f g} => by
   ext v

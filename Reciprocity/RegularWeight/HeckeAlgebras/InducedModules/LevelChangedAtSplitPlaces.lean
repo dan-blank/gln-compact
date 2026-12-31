@@ -155,9 +155,6 @@ theorem decomp (hs : SecD P ι K' jp sp) (x : 𝒢) (z : G) : sp x * ((sp (jp z)
         rw [← mul_assoc (sp (jp z)) (sp ((jp z)⁻¹ * x)), ← map_mul, mul_inv_cancel_left]
     _ = z * sp ((jp z)⁻¹ * x) := by rw [hc, ← mul_assoc, mul_inv_cancel_left]
 
-theorem act_one (a : FiniteCoefficientModule A P.Δ) (h : (1 : 𝒢) ∈ P.Δ) (v : a.X) : a.act ⟨1, h⟩ v = v := by
-  rw [show (⟨1, h⟩ : P.Δ) = 1 from rfl, map_one]; rfl
-
 theorem act_eq (a : FiniteCoefficientModule A P.Δ) (x : P.Δ) (h : (x : 𝒢) = 1) (v : a.X) : a.act x v = v := by
   rw [show x = 1 from Subtype.ext h, map_one]; rfl
 
@@ -295,9 +292,6 @@ variable {A R Γ H G 𝒢 σ : Type} [CommRing A] [CommRing R] [Group Γ] [Group
 
 def qe {Δ : Type} [Monoid Δ] (a : FiniteCoefficientModule A Δ) (I : Ideal A) (hI : (I • ⊤ : Submodule A a.X) = ⊥) :
     ((moduleReductionFunctor I).obj (ModuleCat.of A a.X)) ≃+ a.X := (Submodule.quotEquivOfEqBot (I • ⊤ : Submodule A a.X) hI).toAddEquiv
-
-theorem quotientEquiv_mk₃ {Δ : Type} [Monoid Δ] (a : FiniteCoefficientModule A Δ) (I : Ideal A) (hI : (I • ⊤ : Submodule A a.X) = ⊥) (x : a.X) :
-    qe a I hI (Submodule.Quotient.mk x) = x := rfl
 
 def eQ (P : HeckeMonoidDatum Γ 𝒢 σ) (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) (a : FiniteCoefficientModule A P.Δ) (I : Ideal A) (hI : (I • ⊤ : Submodule A a.X) = ⊥)
     (e0 : FX P F a →+ (G → (moduleReductionFunctor I).obj (ModuleCat.of A a.X))) : FX P F a →+ (G → a.X) where
@@ -703,9 +697,6 @@ def nmQ (δ : ι → Rˣ) (Pl y : ι → R) (M : ℕ) (V : Type) [AddCommGroup V
     (k1 : QuotientFirstExactness δ Pl y M V) (k2 : QuotientSecondExactness δ Pl y M V) (S : Finset ι) : V ⧸ (relationIdealOn δ Pl ↑S • ⊤ : Submodule R V) →ₗ[R] V :=
   (relationIdealOn δ Pl ↑S • ⊤ : Submodule R V).liftQ (nmS δ y M S • LinearMap.id) fun x hx =>
     LinearMap.mem_ker.2 ((normIso hI k1 k2 S).1 x hx)
-
-theorem nmQ_mk (V : Type) [AddCommGroup V] [Module R V] (hI : Ids δ Pl y M V) (k1 : QuotientFirstExactness δ Pl y M V) (k2 : QuotientSecondExactness δ Pl y M V)
-    (S : Finset ι) (x : V) : nmQ δ Pl y M V hI k1 k2 S (Submodule.Quotient.mk x) = nmS δ y M S • x := rfl
 
 def eS (e : FX P F a →+ (G → a.X)) (hI : Ids δ Pl y M (FX P F a)) (k1 : QuotientFirstExactness δ Pl y M (FX P F a))
     (k2 : QuotientSecondExactness δ Pl y M (FX P F a)) (S : Finset ι) : FX P (F ⋙ idealQuotientRepFunctor (relationIdealOn δ Pl ↑S)) a →+ (G → a.X) :=

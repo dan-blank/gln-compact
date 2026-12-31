@@ -225,12 +225,7 @@ theorem rank_le_of_ker_le (w : E.El A →+ E.El C) [E.IsDefHom w] (h : ∀ x, w 
 theorem rank_add_le : E.rank (u + u') ≤ E.rank u + E.rank u' :=
   (E.dim_mono (by rintro _ ⟨x, rfl⟩; exact add_mem_sup ⟨x, rfl⟩ ⟨x, rfl⟩)).trans (E.dim_sup_le u.range u'.range)
 
-theorem rank_sub_le : E.rank (u - u') ≤ E.rank u + E.rank u' := by
-  simpa [sub_eq_add_neg] using E.rank_add_le u (-u')
-
 theorem rank_comp_le_left : E.rank (v.comp u) ≤ E.rank v := E.dim_mono fun _ ⟨x, h⟩ => ⟨u x, h⟩
-
-theorem rank_comp_le_right : E.rank (v.comp u) ≤ E.rank u := E.rank_le_of_ker_le _ _ (by simp +contextual)
 
 theorem dim_ker_map (f : ∀ i, A i →+ B i) : E.dim (E.map f).ker = E.value fun i => Real.log (Nat.card (f i).ker) := by
   have h := E.rank_add_dim_ker (E.map fun i => (f i).ker.subtype)

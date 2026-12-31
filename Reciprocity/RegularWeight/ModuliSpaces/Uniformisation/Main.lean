@@ -136,12 +136,6 @@ theorem var_of (hV : UniformisationQuotientInputs) (hS : SmU) (hC : UniformisedC
   rw [h4]
   exact hp (eD ζ) (e𝒢 x)
 end UniformisedVarietyConstruction
-theorem uniEnd (hG : GrpEx) (hV : UniformisationQuotientInputs) (hS : SmU) (hE : UnitarySettingExists) (hC : UniformisedCompactification.Cmp) : UniEnd := by
-  intro F _ _ _ hq hu
-  obtain ⟨c⟩ := hE F hu (NegativeRealPartHermitian.exists_add_star_eq_one_and_mul_star_int hq)
-  obtain ⟨g, e𝒢, eΓ, h1, h2, h3⟩ := hG F c hq hu
-  exact ⟨c, g, e𝒢, eΓ, h1, h2, fun n t hn ht => ⟨h3 n t hn ht,
-    fun S => UniformisedVarietyConstruction.var_of hV hS hC c hu e𝒢 eΓ h1 _ (h3 n t hn ht) S⟩⟩
 end IwahoriModel
 end
 end
@@ -252,9 +246,6 @@ def selfDualAdelicLattice : Submodule (𝓞 F) (UnitaryLift.EvenUnitaryIndex Ran
     exact (hy i).2 _ (mul_mem hz (alg_int b))
 
 variable {χ ξ}
-
-theorem mem_selfDualAdelicLattice {y : UnitaryLift.EvenUnitaryIndex Rank.r → AutomorphicRepresentationsGL.FiniteAdeles₄ F} : y ∈ selfDualAdelicLattice χ ξ ↔ ∀ i, y (.inl i) ∈ DefiniteUnitaryGroup.finiteIntegralAdeles F ∧ y (.inr i) ∈ integralAdelesDual χ ξ :=
-  Iff.rfl
 
 theorem exists_nsmul_mem_integralAdelesDual (hχ : UnitaryShimuraModels.PELDatumExistence.IsChi χ) : ∃ m : ℕ, 0 < m ∧ ∀ z ∈ DefiniteUnitaryGroup.finiteIntegralAdeles F, m • z ∈ integralAdelesDual χ ξ := by
   obtain ⟨m, hm, hi⟩ := den_int ξ
@@ -560,9 +551,6 @@ theorem fractionalIdealBasisElem_mem (i) : fractionalIdealBasisElem I i ∈ (I :
 variable (h1 : ∀ a, algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) a ∈ X ↔ a ∈ (I : Submodule (𝓞 F) F))
   (h2 : ∀ x ∈ X, ∀ n : ℕ, 0 < n → ∃ a : F, ∃ z ∈ X, x = algebraMap F _ a + n • z)
 include h1
-
-theorem co_mem (c : Free.ChooseBasisIndex ℤ I → ℤ) : ∑ i, c i • algebraMap F (AutomorphicRepresentationsGL.FiniteAdeles₄ F) (fractionalIdealBasisElem I i) ∈ X :=
-  sum_mem fun i _ => zsmul_mem ((h1 _).2 (fractionalIdealBasisElem_mem i)) _
 
 include h2 in
 theorem co_span {x : AutomorphicRepresentationsGL.FiniteAdeles₄ F} (hx : x ∈ X) {n : ℕ} (hn : 0 < n) :
@@ -1797,23 +1785,6 @@ section
 set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-noncomputable section
-namespace IwahoriModel
-open _root_.IwahoriModel.SG.Done in
-theorem uniEnd_of_presOf_presCmp (po : PresOf) (pc : PresCmp) : UniEnd :=
-  have ui : UnIff := unIff' UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un
-  have us : UniformisationSurjective := unSurj UnitarySimilitudeShimura.un
-  have ue : ComplexPointsUniformised := complexPointsUniformised_of_landherr landherrSplitUnitary₂ UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un entry
-  have uh : UniformisationHolomorphicLift := unHol _root_.UnitaryShimuraModels.Done.per object_baseChange_holds ue us ui entry levelStructureCalculus_holds po pc
-  have sm : SmU := complexShimuraVariety_smooth_of_orbit_dense ⟨shEx, heckeMapEtale_of IwahoriModel.SG.main_heckeMapsOverField, levelStructureCalculus_holds, entry, relCalc, ue, us, ui, uh⟩ orbDense UniformisedCohomology.invDom
-  uniEnd grpEx (vbU ui us ue entry levelStructureCalculus_holds relCalc (locU_of_holomorphicLift uh ui sm)) sm IwahoriModel.settEx UniformisedCompactification.quasiProjective_open_immersion_finite_holds
-end IwahoriModel
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open _root_.IwahoriModel _root_.IwahoriModel.SG.Done
@@ -1958,14 +1929,4 @@ theorem level_of_finer_level {y₁ : Sp ℂ ⟶ u.XC} {p : IwahoriModel.SG.Infin
 end LevelTransferObjects
 end IwahoriModel.UnitaryUniformisation
 end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-namespace IwahoriModel
-theorem fullK_repsCard_uniG_isCorrG (hG : GrpEx) (hV : UniformisationQuotientInputs) (hS : SmU) (hE : UnitarySettingExists) (hC : UniformisedCompactification.Cmp) (uh : HolomorphicIsogenySpreading) (ui : UnIff) (us : UniformisationSurjective)
-    (ue : ComplexPointsUniformised) (ob : IwahoriModel.IsogenyCorrespondence.ObjAt) : FullLevelSubgroups ∧ RepsCard ∧ UniformisationAtPrincipalLevel ∧ IsHeckeCorrAnyLevel :=
-  ⟨fullK, repsCard, uniformisation_groups_of_inputs hG hV hS hE hC, isCorrG uh ui us ue ob⟩
-end IwahoriModel
 end

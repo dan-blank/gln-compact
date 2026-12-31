@@ -588,45 +588,6 @@ end
 end
 section
 open scoped NumberField Classical
-open NumberField Filter
-open CharactersWithLocalConditions WeilDeligneTheory
-open AutomorphyLiftingStatement hiding Pl
-open AdelicSymplecticBasics (Pl)
-noncomputable section
-namespace RegularReciprocity.RestrictedParameterSupport
-
-theorem ovP_finite₂ (K : Fld) [NumberField K] (l : ℕ) [Fact l.Prime] : (UnitaryTraceFormula.ovP K l).Finite := by
-  have h0 : Ideal.span {((l : ℕ) : 𝓞 K)} ≠ ⊥ := by
-    rw [Ne, Ideal.span_singleton_eq_bot]
-    exact_mod_cast (Fact.out : l.Prime).ne_zero
-  refine (Ideal.finite_factors h0).subset fun w hw => ?_
-  show w.asIdeal ∣ _
-  rw [Ideal.dvd_iff_le, Ideal.span_singleton_le_iff_mem]
-  exact hw
-
-theorem galMem_of (hG : BaseChangeAndInduction.Glob) (hL : UnitaryTraceFormula.PlaceSplittingProperties) (gw : RegularReciprocity.St.GaloisRepExistsAlmostEverywhere → RegularReciprocity.RegularAlgebraicPatching.GaloisMatchingCMSpherical) : GalMem := by
-  intro h3 K _ _ l _ ι I _ N Q wt hi
-  have G := gw h3 K l ι
-  choose σ hσ using fun i => G (N i) (Q i) (hi i).1 (hi i).2.1
-  refine ⟨σ, fun i => ⟨(hσ i).1, (hσ i).2.1, ?_⟩⟩
-  have fin : (UnitaryTraceFormula.ovP K l ∪ RegularReciprocity.RegularAlgebraicPatching.NonsphericalPlaces (Q i)).Finite :=
-    (ovP_finite₂ K l).union (RegularReciprocity.RegularAlgebraicPatching.nonsphericalPlaces_finite hG hL (hi i).1 (Q i))
-  refine Filter.eventually_cofinite.2 (fin.subset fun u hu => ?_)
-  by_contra hn
-  simp only [Set.mem_union, not_or] at hn
-  obtain ⟨h1, h2⟩ := hn
-  apply hu
-  intro v'
-  have hb : ((Q i).loc u).Sph ∧ ((Q i).loc (UnitaryLift.cP u)).Sph := by
-    by_contra hc
-    exact h2 hc
-  exact (hσ i).2.2 u v' h1 hb.1 hb.2
-
-end RegularReciprocity.RestrictedParameterSupport
-end
-end
-section
-open scoped NumberField Classical
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl

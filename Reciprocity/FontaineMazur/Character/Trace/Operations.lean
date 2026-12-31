@@ -38,14 +38,6 @@ theorem IsTransversal.ind_eq [Fintype ι] (hx : IsTransversal H ⊤ x)
     rw [e, ← conj h h.2]
     simp only [mul_inv_rev, mul_assoc]
 
-theorem ind_conj [H.FiniteIndex] (conj : ∀ h ∈ H, ∀ g, τ (h⁻¹ * g * h) = τ g) (γ g : G) :
-    ind H τ (γ⁻¹ * g * γ) = ind H τ g := by
-  obtain ⟨n, x, hx⟩ := exists_isTransversal (T := H) le_top
-  have hy : IsTransversal H ⊤ (γ * x ·) :=
-    ⟨le_top, fun _ => trivial, fun g _ => by simpa [mul_assoc] using hx.existsUnique (γ⁻¹ * g) trivial⟩
-  rw [hx.ind_eq conj, hy.ind_eq conj]
-  simp only [mul_inv_rev, mul_assoc]
-
 namespace Linear
 
 variable {A : Type} [Ring A] (ρ : H →* A) {a b : G}

@@ -450,16 +450,6 @@ theorem index_eq_of_polynomialMulMatrix_ne_zero {qU : Cos L s → κ → κ' →
     (h : polynomialMulMatrix qU J Lk ≠ 0) : Lk.1.1 = J.1.1 ∧ ∃ m ∈ (qU J.1.1 Lk.2 J.2).support, Lk.1.2 = J.1.2 + m :=
   mulC_ne h
 
-theorem polynomialMulMatrix_col_finite (qU : Cos L s → κ → κ' → MvPolynomial (PositiveRootVariables L S) B) (Lk : CosetMonomialIndex L s S × κ) :
-    {J | polynomialMulMatrix qU J Lk ≠ 0}.Finite := by
-  classical
-  refine (((Finset.HasAntidiagonal.antidiagonal Lk.1.2).image fun x => ((Lk.1.1, x.1) : CosetMonomialIndex L s S)) ×ˢ
-    (Finset.univ : Finset κ')).finite_toSet.subset fun J hJ => ?_
-  obtain ⟨h1, m, -, h2⟩ := index_eq_of_polynomialMulMatrix_ne_zero hJ
-  refine Finset.mem_coe.2 (Finset.mem_product.2 ⟨Finset.mem_image.2 ⟨(J.1.2, m),
-    Finset.HasAntidiagonal.mem_antidiagonal.2 h2.symm, ?_⟩, Finset.mem_univ _⟩)
-  rw [h1]
-
 variable (I : Ideal B)
 
 theorem isNull_polynomialMulMatrix (qU : Cos L s → κ → κ' → MvPolynomial (PositiveRootVariables L S) B) (J : CosetMonomialIndex L s S × κ') :

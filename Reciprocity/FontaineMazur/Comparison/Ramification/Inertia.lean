@@ -18,37 +18,10 @@ def FiniteInertia : Prop :=
   ∀ 𝔓 : Ideal (𝓞 (AlgebraicClosure K)), 𝔓.IsMaximal → (ℓ : 𝓞 (AlgebraicClosure K)) ∈ 𝔓 →
     (ρ '' 𝔓.inertia Gal(AlgebraicClosure K/K)).Finite
 
-theorem statement_iff : WeightZeroImpliesFiniteImage ↔
-    ∀ (K : Type) [Field K] [NumberField K] (ℓ : ℕ) [Fact ℓ.Prime] (r : ℕ)
-      (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin r) (PadicAlgCl ℓ)),
-      Continuous ρ → (ramified ρ).Finite → FiniteInertia ρ → (Set.range ρ).Finite := Iff.rfl
-
-theorem continuous_iff_eps : Continuous ρ ↔ ∀ i j, ∀ ε > (0 : ℝ),
-    ∃ E : IntermediateField K (AlgebraicClosure K), FiniteDimensional K E ∧
-      ∀ σ : Gal(AlgebraicClosure K/K), (∀ x ∈ E, σ x = x) →
-        spectralNorm ℚ_[ℓ] (PadicAlgCl ℓ) ((ρ σ).val i j - if i = j then 1 else 0) < ε := by
-  have h1 : Continuous ρ ↔ ContinuousAt (fun σ => (ρ σ).val) 1 := by
-    refine ⟨fun h => (Units.continuous_val.comp h).continuousAt, fun h => ?_⟩
-    have hc : Continuous fun σ => (ρ σ).val :=
-      continuous_of_continuousAt_one ((Units.coeHom _).comp ρ) h
-    exact Units.continuous_iff.2
-      ⟨hc, (hc.comp continuous_inv).congr fun σ => by simp only [Function.comp, map_inv]⟩
-  have h2 : ContinuousAt (fun σ => (ρ σ).val) 1 ↔ ∀ i j, ContinuousAt (fun σ => (ρ σ).val i j) 1 :=
-    continuousAt_pi.trans (forall_congr' fun i => continuousAt_pi)
-  rw [h1, h2]
-  refine forall₂_congr fun i j => Metric.continuousAt_iff'.trans (forall₂_congr fun ε _ => ?_)
-  rw [Filter.Eventually, krullTopology_mem_nhds_one_iff]
-  simp [Set.subset_def, dist_eq_norm, Matrix.one_apply]
-
 end Hypotheses
 
 variable {K E L : Type*} [Field K] [Field E] [Field L] [Algebra K E] [Algebra K L] [Algebra E L]
   [IsScalarTower K E L]
-
-theorem coe_smul (σ : Gal(L/K)) (x : 𝓞 L) : ((σ • x : 𝓞 L) : L) = σ x := rfl
-
-theorem coe_algebraMap (x : 𝓞 K) :
-    ((algebraMap (𝓞 K) (𝓞 L) x : 𝓞 L) : L) = algebraMap K L x := rfl
 
 theorem algebraMap_restrict_smul [Normal K E] (σ : Gal(L/K)) (x : 𝓞 E) :
     algebraMap (𝓞 E) (𝓞 L) (restrictNormalHom E σ • x) = σ • algebraMap (𝓞 E) (𝓞 L) x :=
@@ -121,17 +94,5 @@ theorem card_map_inertia [NumberField K] [IsGalois K L] [IsGalois K E] [FiniteDi
   have : NumberField E := NumberField.of_module_finite K E
   rw [map_inertia]
   exact Ideal.card_inertia_eq_ramificationIdxIn (G := Gal(E/K)) (𝔓.under (𝓞 K)) (𝔓.under (𝓞 E))
-
-variable (K E L) in
-theorem continuous_restrict [Normal K E] :
-    Continuous (restrictNormalHom E : Gal(L/K) →* Gal(E/K)) := by
-  refine continuous_of_continuousAt_one _ fun s hs => ?_
-  rw [map_one, krullTopology_mem_nhds_one_iff] at hs
-  obtain ⟨F, hF, hs⟩ := hs
-  rw [Filter.mem_map, krullTopology_mem_nhds_one_iff]
-  refine ⟨F.map (IsScalarTower.toAlgHom K E L),
-    (F.equivMap (IsScalarTower.toAlgHom K E L)).toLinearEquiv.finiteDimensional,
-    fun σ hσ => hs fun x => (algebraMap E L).injective ?_⟩
-  exact (restrictNormal_commutes σ E x.1).trans (hσ ⟨_, x.1, x.2, rfl⟩)
 
 end FontaineMazurTheory.Checks.ArtinExamples

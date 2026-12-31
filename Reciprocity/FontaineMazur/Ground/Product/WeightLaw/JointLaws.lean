@@ -180,8 +180,6 @@ theorem ae_eq (h : J.Var x X) (h' : J.Var x Y) : X =ᵐ[μ] Y := by
   exact le_antisymm (le_of_forall_rat_lt_imp_le fun q lt => (e q).1 lt.le)
     (le_of_forall_rat_lt_imp_le fun q lt => (e q).2 lt.le)
 
-theorem unique (h : J.Var x X) (h' : J.Var y X) : x = y := RealFiltration.ext fun a => (h.step a).unique (h'.step a)
-
 theorem law_eq (h : J.Var x X) : x.law = μ.map X :=
   x.law_eq fun a => (Measure.map_apply h.measurable measurableSet_Ici).trans (h.step a).measure_eq
 
@@ -222,11 +220,6 @@ theorem coneAdd (h : J.Var x X) (h' : J.Var y Y) : J.Var (x ∔ y) fun ω => X �
     (iSup_le fun q => by simpa using x.step_inf_step_le_step_coneAdd y q (b - q))
   obtain ⟨q, h₁, h₂⟩ := exists_rat_btwn (show b - Y ω < X ω by linarith)
   exact mem_iUnion.2 ⟨q, h₂.le, show _ ≤ Y ω by linarith⟩
-
-theorem coneSum {ι : Type*} {s : Finset ι} {x : ι → RealFiltration L} {X : ι → Ω → ℝ}
-    (h : ∀ i ∈ s, J.Var (x i) (X i)) : J.Var (coneSum s x) fun ω => ∑ i ∈ s, X i ω :=
-  coneSum_induction_on (P := fun t z => J.Var z fun ω => ∑ i ∈ t, X i ω) s zero fun i hi t _ z hz => by
-    simpa only [Finset.sum_cons] using (h i hi).coneAdd hz
 
 theorem memLp (h : J.Var x X) : MemLp X 2 μ := (h.law_eq ▸ x.memLp_law).comp_of_map h.measurable.aemeasurable
 

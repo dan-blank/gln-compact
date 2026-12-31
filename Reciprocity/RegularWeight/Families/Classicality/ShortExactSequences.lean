@@ -245,32 +245,3 @@ end ClassicalExactSequences
 end PhiModuleTheory.O
 end
 end
-section
-
-noncomputable section
-namespace PhiModuleTheory.O
-open ChangeOfWeight PhiModuleTheory.D
-
-theorem clAsm (_hI : GenIso) (_hQ : SubQ) : ClAsm := by
-  intro A Δ _ _ Tp _ U 𝔇 t u p c 𝔪 S Dl D0 Q W V ι q φ r ψ hK hφ hA hW hWF hDl hn hSm hS hGQ hGφ hψ hc hr
-  have hle : ClassicalExactSequences.kerComposite ι φ ≤ LinearMap.ker ψ.1 := fun x hx => by
-    have hx' : φ.1 (ι.1 x) = 0 := hx
-    show ψ.1 x = 0
-    rw [hψ, hx', map_zero]
-  have G1 := Gen.left (ClassicalExactSequences.shortExact_ker_quotient_coker 𝔪 ι q φ hφ hA hW hWF hDl hS) hGQ
-    (Gen.base (hSm _ (ClassicalExactSequences.quoTors 𝔇 t u p c Q _ _ hn
-      (fun δ _ y => ClassicalExactSequences.torsion_pow_smul_act_mem_image_ker ι q φ p c hS hc δ y))))
-  have G2 := Gen.left (ClassicalExactSequences.shortExact_range_ker ι φ hφ hS) hGφ G1
-  refine Gen.mid (ClassicalExactSequences.shortExact_inclusion_quotient Dl (LinearMap.ker ψ.1) (ClassicalExactSequences.kerComposite ι φ) hK (ClassicalExactSequences.kerL_stable ι φ) hle) G2
-    (Gen.base (hSm _ (ClassicalExactSequences.quoTors 𝔇 t u p c _ _ _ hn ?_)))
-  intro δ hδ x
-  have hx : φ.1 (ι.1 x.1) ∈ LinearMap.ker r.1 := by
-    rw [LinearMap.mem_ker, ← hψ]
-    exact x.2
-  show φ.1 (ι.1 (((p : ℕ) : A) ^ c • Dl.act δ x.1)) = 0
-  rw [map_smul, map_smul, ι.2.1, φ.2.1]
-  exact hr δ hδ _ hx
-
-end PhiModuleTheory.O
-end
-end

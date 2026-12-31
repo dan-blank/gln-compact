@@ -113,14 +113,4 @@ theorem matches_lineOf (level : SolubleTowers.HasFiniteLevel₅ χ) (art : Autom
     ⟨by simp, fun hp good dvd => good (by simp [hp, Int.natCast_dvd.1 dvd, discr_ne_zero]),
       fun good mem => good (Finset.mem_insert_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ mem)))⟩ fun v => (hS v).1).matches
 
-theorem exists_matchesOutside_heckeSystem (Ω : Type) [Field Ω] [CharZero Ω] [IsGalois ℚ Ω] [IsAlgClosed Ω] [Algebra E Ω] (finite : IsOfFinOrder η.χ)
-    (covers : HasseWeil.Covers bad ℓ S) (unr : ∀ v ∉ S, η.Unr v) :
-    ∃ T : Gal(Ω/ℚ) → PadicAlgCl ℓ, MatchesOutside σ.toRingHom bad 0 T (heckeSystem η) := by
-  obtain ⟨χ, level, art⟩ := (SolubleTowers.art E).2.1 η finite
-  have : IsAlgClosure E Ω := ⟨‹_›, .tower_top (K := ℚ) E⟩
-  have : IsAlgClosure E CharactersWithLocalConditions.Qb := ⟨inferInstance, .tower_top (K := ℚ) E⟩
-  have e := IsAlgClosure.equiv E Ω CharactersWithLocalConditions.Qb
-  exact ⟨_, matchesOutside_of_rootsOfUnity σ covers (ρ := (lineOf σ χ).comp e.autCongr.toMonoidHom)
-    ((continuous_lineOf σ level).comp (Euler.continuous_autCongr e)) ((hasPolynomials_lineOf σ level art unr).comp e) (exists_heckeValue_pow finite)⟩
-
 end FontaineMazurTheory.Automorphy.Completion

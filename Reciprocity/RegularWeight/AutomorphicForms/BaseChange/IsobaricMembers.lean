@@ -118,24 +118,6 @@ theorem iso_of_attached_semisimple {l : ℕ} [Fact l.Prime] {K : Fld} [NumberFie
   obtain ⟨q', -, f'⟩ := AutomorphyLifting.E.HalfExponentBaseChange.isAttachedHalfExponent_iff.1 a'
   exact AutomorphicRepresentationsGL.GaloisRepresentationBasics.brauerNesbitt_semisimple_of_chebotarev PolarisedDeformation.ka.cheb n l K ι (gen r') (gen r) _ inferInstance (AutomorphicRepresentationsGL.isRep_genericFibre q') (AutomorphicRepresentationsGL.isRep_genericFibre q) s' s f' f
 
-def AttachedConjugateForm : Prop := St.GaloisRepExistsConjUnramified → ∀ (l n : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (K : Fld) [NumberField K], St.IsTotallyRealOrCM K →
-  ∀ (τ : AutomorphicRepresentationsGL.Cusp K (Fin n)) (e : ℤ) (σ : Rep n (Ol l)) (P : Ideal Zb) (hP : P.IsMaximal) (c : G), St.IsComplexConjugationElement c →
-  ∀ hc : (c • P).IsMaximal, 0 < n → τ.IsRegularAlgebraic → AutomorphyLifting.E.IsAttachedHalfExponent τ ι e σ → (l : Zb) ∉ P →
-  SymmetricPowerDeduction.Loc.Unr (AutomorphicRepresentationsGL.Cusp.par (ptP K inferInstance P hP) τ) → SymmetricPowerDeduction.Loc.Unr (AutomorphicRepresentationsGL.Cusp.par (ptP K inferInstance (c • P) hc) τ) →
-  ∃ σ' : Rep n (Ol l), AutomorphyLifting.E.IsAttachedHalfExponent τ ι e σ' ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen σ') ∧ (∀ s ∈ LocalInertiaGroup K P, gen σ' s = 1) ∧
-    ∀ φ, IsFrob K P φ → (gen σ' φ⁻¹).val.charpoly.map ι.toRingHom = AutomorphyLifting.E.hp τ e P hP
-
-theorem galoisAttachedRepConjUnramified_of_conjugateForm (g1 : AttachedConjugateForm) : GaloisAttachedRepConjUnramified := by
-  intro l3 l n _ ι K _ hK τ e σ P hP c hc hmc hn hev hra a ss hl u1 u2
-  obtain ⟨σ', a', s', hu, hfr⟩ := g1 l3 l n ι K hK τ e σ P hP c hc hmc hn hra a hl u1 u2
-  obtain ⟨X, hX⟩ := iso_of_attached_semisimple a ss a' s'
-  refine ⟨fun s hs => ?_, fun φ hφ => ?_⟩
-  · rw [hX s hs.2, hu s hs]; simp
-  · have hφK : φ⁻¹ ∈ Gal K := inv_mem (frob_loc hφ).2
-    rw [hX _ hφK, Units.val_mul, Units.val_mul, Matrix.charpoly_mul_comm, ← Matrix.mul_assoc, ← Units.val_mul,
-      inv_mul_cancel, Units.val_one, Matrix.one_mul]
-    exact hfr φ hφ
-
 end ComplexConjugationOnCM
 end RegularReciprocity
 end

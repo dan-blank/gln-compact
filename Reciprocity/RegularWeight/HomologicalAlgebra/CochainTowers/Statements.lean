@@ -189,20 +189,6 @@ namespace Classicality
 section
 variable {A Γ Γ' : Type} [CommRing A] [Group Γ] [Group Γ'] {U : Ultrafilter ℕ} {R R' : ℕ → Type} [∀ n, CommRing (R n)]
   [∀ n, CommRing (R' n)]
-def PrimeToPFunctor.restrictScalarsFamily (𝒳 : PrimeToPFunctor A Γ U R) (ρ : ∀ n, R' n →+* R n) (s' : ∀ n, A →+* R' n) (h : ∀ n a, ρ n (s' n a) = 𝒳.s n a) : PrimeToPFunctor A Γ U R' where
-  s := s'
-  I := 𝒳.I
-  κ := 𝒳.κ
-  lim := 𝒳.lim
-  F n := 𝒳.F n ⋙ restrictScalarsRepFunctor (ρ n)
-  add n := haveI := 𝒳.add n; ⟨fun {X Y f g} => by
-    ext v
-    show ((𝒳.F n).map (f + g)).hom v = ((𝒳.F n).map f).hom v + ((𝒳.F n).map g).hom v
-    simp; rfl⟩
-  smul n M _ _ a v := (𝒳.smul n M a v).trans (by rw [← h]; rfl)
-  exact := 𝒳.exact
-def PrimeToPFunctor.From (𝒳 : PrimeToPFunctor A Γ U R) (F : ∀ n, ModuleCat.{0} (A ⧸ 𝒳.I ^ 𝒳.κ n) ⥤ Rep.{0} (R n) Γ) : Prop :=
-  ∀ n, 𝒳.F n = moduleReductionFunctor (𝒳.I ^ 𝒳.κ n) ⋙ F n
 abbrev PrimeToPFunctor.Nat (𝒳 𝒴 : PrimeToPFunctor A Γ U R) : Type 1 := ∀ n, 𝒳.F n ⟶ 𝒴.F n
 end
 def ExF {A R Γ : Type} [CommRing A] [CommRing R] [Group Γ] (F : ModuleCat.{0} A ⥤ Rep.{0} R Γ) : Prop :=

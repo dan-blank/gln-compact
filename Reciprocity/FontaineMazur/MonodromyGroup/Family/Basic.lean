@@ -68,9 +68,6 @@ theorem relAt_le_add (S T S' T' : E.Sub) : relAt P p t S T ≤ relAt P p t S' T'
   linarith [relAt_triangle (P := P) (p := p) (t := t) S S' T, relAt_triangle (P := P) (p := p) (t := t) S' T' T,
     (relAt_le_relVal : relAt P p t S S' ≤ _), (relAt_le_relVal : relAt P p t T' T ≤ _)]
 
-theorem relAt_mono (hS : S ≤ S') (hT : T' ≤ T) : relAt P p t S T ≤ relAt P p t S' T' := by
-  simpa [relVal_eq_zero_iff.2 hS, relVal_eq_zero_iff.2 hT] using relAt_le_add (P := P) (p := p) (t := t) S T S' T'
-
 theorem relAt_mono_depth (le : t ≤ t') : relAt P p t S T ≤ relAt P p t' S T := by
   by_cases h : p.Prime ∧ 0 < t
   · have := log_prime_pos h.1
@@ -87,11 +84,7 @@ theorem relAt_sub_relAt (hp : p.Prime) (pos : 0 < t) (S T : E.Sub) :
 
 @[simp] theorem distAt_map (e : Embedding E E') : distAt P p t (e.sub S) (e.sub T) = distAt P p t S T := by simp [distAt]
 
-theorem distAt_comm (S T : E.Sub) : distAt P p t S T = distAt P p t T S := add_comm ..
-
 @[simp] theorem distAt_self : distAt P p t S S = 0 := by simp [distAt]
-
-theorem distAt_nonneg : 0 ≤ distAt P p t S T := add_nonneg relAt_nonneg relAt_nonneg
 
 theorem relAt_le_distAt : relAt P p t S T ≤ distAt P p t S T := le_add_of_nonneg_right relAt_nonneg
 
@@ -163,8 +156,6 @@ variable (l) [k : IsRange l]
 
 theorem atTop_le : atTop ≤ l := by rcases k.eq with rfl | rfl <;> simp
 
-theorem neBot : l.NeBot := neBot_of_le (atTop_le l)
-
 theorem tendsto_add (c : ℝ) : Tendsto (· + c) l l := by
   rcases k.eq with rfl | rfl
   exacts [tendsto_top, tendsto_atTop_add_const_right _ _ tendsto_id]
@@ -186,10 +177,6 @@ theorem InvariantAt.mono (h : InvariantAt P Q ε θ A u) (sub : Q' ⊆ Q) (le : 
     ((h.distAt_le p (sub hp) ((inv_anti₀ pos lower).trans large)).trans le)
 
 namespace Invariant
-
-theorem nonneg [IsRange l] (h : Invariant P l Q ε A) : 0 ≤ ε :=
-  have := IsRange.neBot l
-  h.choose_spec.2.exists.choose_spec.height.nonneg
 
 theorem mono (h : Invariant P l Q ε A) (sub : Q' ⊆ Q) (le : ε ≤ ε') : Invariant P l Q' ε' A :=
   h.imp fun _ h => ⟨h.1, h.2.mono fun _ k => k.mono sub le h.1 le_rfl⟩
@@ -312,9 +299,6 @@ theorem of_approx [IsRange l] (h : ∀ ε > (0 : ℝ), ∃ B : ℝ → E.Sub, Al
     Algebraic P l 𝓠 A := algebraic_iff_fine.2 <| .of_approx fun ε pos =>
   have ⟨_, h, near⟩ := h ε pos
   ⟨_, h.fine, .of_forall fun _ => near⟩
-
-theorem of_tendsto [IsRange l] (h : Algebraic P l 𝓠 A) (lim : Tendsto (fun u => dist (A u) (B u)) l (𝓝 0)) :
-    Algebraic P l 𝓠 B := of_approx fun _ pos => ⟨A, h, lim.eventually_le_const pos⟩
 
 theorem congr [IsRange l] (h : Algebraic P l 𝓠 A) (eq : A =ᶠ[l] B) : Algebraic P l 𝓠 B :=
   of_approx fun _ pos => ⟨A, h, eq.mono fun _ eq => by simpa [eq] using pos.le⟩

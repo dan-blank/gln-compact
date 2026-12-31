@@ -46,13 +46,6 @@ theorem invariantExtension₂_phiModuleDegree {b : G × Gf → ℝ} {T : ℝ} {�
   · exact h _ P hP
   · rfl
 
-theorem norm_invariantExtension_le {b : G × Gf → ℝ} {T : ℝ} {ζ : Frm G Gf ι δ} {B : ℝ} (hB0 : 0 ≤ B) (h : ∀ x, ‖ζ x‖ ≤ B) (x : G × Gf) :
-    ‖invariantExtension₂ Γ b T ζ x‖ ≤ B := by
-  simp only [invariantExtension₂]
-  split_ifs
-  · exact h _
-  · simpa using hB0
-
 theorem isContinuousEquivariantForm_invariantExtension (C : Cusps S Γ Kf m) (hK : L.K ≤ Kf) : ∃ M : ℝ, 0 ≤ M ∧ ∀ (j : Fin m) (T : ℝ), 0 ≤ T →
     ∀ ζ : Frm G Gf ι δ, IsContinuousEquivariantForm w (parabolicRationalPoints Γ (C.par j)) L ζ → (∀ w, ζ w ≠ 0 → T + M < C.b j w) →
     IsContinuousEquivariantForm w Γ L (invariantExtension₂ Γ (C.b j) T ζ) := by

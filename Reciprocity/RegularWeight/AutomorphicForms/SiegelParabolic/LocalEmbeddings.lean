@@ -14,13 +14,6 @@ abbrev I2 := UnitaryLift.EvenUnitaryIndex Rank.r
 abbrev FiniteAdelicGL₄ (E : Type) [Field E] [NumberField E] := GL I2 (AutomorphicRepresentationsGL.FiniteAdeles₄ E)
 theorem cmp_val {ι : Type} [Fintype ι] [DecidableEq ι] (w : Pl E) (A : GL ι (AutomorphicRepresentationsGL.FiniteAdeles₄ E)) :
     (ArithmeticGroupCohomology.localComponentGL w A).val = A.val.map (AutomorphicRepresentationsGL.ev w) := rfl
-theorem cmp_loc {ι : Type} [Fintype ι] [DecidableEq ι] (w : Pl E) (x : GL ι (Fv E w)) :
-    ArithmeticGroupCohomology.localComponentGL w (ArithmeticGroupCohomology.localToAdelicGL w x) = x :=
-  Units.ext (Matrix.ext fun _ _ => AutomorphicRepresentationsGL.ev_update_self _ _ _)
-theorem cmp_loc_ne {ι : Type} [Fintype ι] [DecidableEq ι] {w w' : Pl E} (h : w' ≠ w) (x : GL ι (Fv E w)) :
-    ArithmeticGroupCohomology.localComponentGL w' (ArithmeticGroupCohomology.localToAdelicGL w x) = 1 :=
-  Units.ext (Matrix.ext fun a b => (AutomorphicRepresentationsGL.ev_update_ne h _ _).trans (by
-    simp [Matrix.one_apply, apply_ite (AutomorphicRepresentationsGL.ev w')]))
 theorem gl_ext {g g' : FiniteAdelicGL₄ E} (h : ∀ w, ArithmeticGroupCohomology.localComponentGL w g = ArithmeticGroupCohomology.localComponentGL w g') : g = g' :=
   Units.ext (Matrix.ext fun a b => AutomorphicRepresentationsGL.ext_ev fun w =>
     congrArg (fun x : GL I2 (Fv E w) => x.val a b) (h w))
@@ -38,18 +31,6 @@ def tw (X : GL I2 A) : GL I2 A where
     calc _ = (UnitaryLift.EvenFormMatrix Rank.r A) * (X.valᴴ * ((UnitaryLift.EvenFormMatrix Rank.r A) * (UnitaryLift.EvenFormMatrix Rank.r A)) * (X⁻¹).valᴴ) * (UnitaryLift.EvenFormMatrix Rank.r A) := by simp only [Matrix.mul_assoc]
       _ = 1 := by rw [UnitaryLift.evenFormMatrix_mul_self, Matrix.mul_one, e, Matrix.mul_one, UnitaryLift.evenFormMatrix_mul_self]
 theorem tw_val (X : GL I2 A) : (tw X).val = (UnitaryLift.EvenFormMatrix Rank.r A) * (X⁻¹).valᴴ * (UnitaryLift.EvenFormMatrix Rank.r A) := rfl
-theorem tw_mul (X Y : GL I2 A) : tw (X * Y) = tw X * tw Y := by
-  refine Units.ext ?_
-  rw [Units.val_mul, tw_val, tw_val, tw_val, _root_.mul_inv_rev, Units.val_mul, conjTranspose_mul]
-  calc _ = (UnitaryLift.EvenFormMatrix Rank.r A) * (X⁻¹).valᴴ * 1 * (Y⁻¹).valᴴ * (UnitaryLift.EvenFormMatrix Rank.r A) := by simp only [Matrix.mul_one, Matrix.mul_assoc]
-    _ = _ := by rw [← UnitaryLift.evenFormMatrix_mul_self (n := Rank.r) (A := A)]; simp only [Matrix.mul_assoc]
-theorem tw_tw (X : GL I2 A) : tw (tw X) = X := by
-  refine Units.ext ?_
-  have e : ((tw X)⁻¹).val = UnitaryLift.EvenFormMatrix Rank.r A * X.valᴴ * UnitaryLift.EvenFormMatrix Rank.r A := rfl
-  rw [tw_val, e]
-  simp only [conjTranspose_mul, conjTranspose_conjTranspose, UnitaryLift.evenFormMatrix_conjTranspose]
-  calc _ = (UnitaryLift.EvenFormMatrix Rank.r A * UnitaryLift.EvenFormMatrix Rank.r A) * X.val * (UnitaryLift.EvenFormMatrix Rank.r A * UnitaryLift.EvenFormMatrix Rank.r A) := by simp only [Matrix.mul_assoc]
-    _ = X.val := by rw [UnitaryLift.evenFormMatrix_mul_self, Matrix.one_mul, Matrix.mul_one]
 theorem mem_iff (X : GL I2 A) : X ∈ UnitaryLift.UG (UnitaryLift.EvenFormMatrix Rank.r A) ↔ tw X = X := by
   have hi : X.val * (X⁻¹).val = 1 := by simp
   have hj : (X⁻¹).valᴴ * X.valᴴ = 1 := by rw [← conjTranspose_mul, hi, conjTranspose_one]
@@ -77,9 +58,6 @@ theorem cmp_tw (p : Pl E) (X : FiniteAdelicGL₄ E) : (ArithmeticGroupCohomology
   have hS : (UnitaryLift.EvenFormMatrix Rank.r (AutomorphicRepresentationsGL.FiniteAdeles₄ E)).map (AutomorphicRepresentationsGL.ev p) = UnitaryLift.EvenFormMatrix Rank.r (Fv E p) := by
     simp [UnitaryLift.EvenFormMatrix, Matrix.fromBlocks_map, Matrix.map_one]
   rw [cmp_val, tw_val, Matrix.map_mul, Matrix.map_mul, hS, e]
-theorem cmp_tw_congr (p : Pl E) {X Y : FiniteAdelicGL₄ E} (h : ArithmeticGroupCohomology.localComponentGL (UnitaryLift.cP p) X = ArithmeticGroupCohomology.localComponentGL (UnitaryLift.cP p) Y) :
-    ArithmeticGroupCohomology.localComponentGL p (tw X) = ArithmeticGroupCohomology.localComponentGL p (tw Y) :=
-  Units.ext (by rw [cmp_tw, cmp_tw, h])
 theorem cmp_tw_one (p : Pl E) {X : FiniteAdelicGL₄ E} (h : ArithmeticGroupCohomology.localComponentGL (UnitaryLift.cP p) X = 1) : ArithmeticGroupCohomology.localComponentGL p (tw X) = 1 := by
   refine Units.ext ?_
   rw [cmp_tw, h]

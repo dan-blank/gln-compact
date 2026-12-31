@@ -45,16 +45,6 @@ theorem norm_sq_add_le (nonneg : 0 ≤ ε) (hη : M.IsBarycentre s B z η) :
   rw [norm_coneAdd_sq]
   linarith [h.norm_sq_add_inner_le hη, mul_le_mul_of_nonneg_left (h.norm_le nonneg hη) nonneg]
 
-omit h in
-theorem smul {a : ℝ≥0} (pos : 0 < a) (h : M.Opposes s (a * B) z m ε) :
-    M.Opposes s B (fun p v => a • z p v) (a • m) (a * ε) := fun y c hy => by
-  have eq : M.gain s B (fun p v => a • z p v) y = a * M.gain s (a * B) z y := by
-    simp only [gain, pair_smul, integral_const_mul, mul_div_assoc]
-  have cancel : a * (c / (a * B)) = c / B := by
-    rw [← mul_div_assoc, mul_div_mul_left _ _ (mod_cast pos.ne')]
-  rw [eq, EuclideanCone.inner_smul_right]
-  linarith [mul_le_mul_of_nonneg_left (h hy) a.coe_nonneg]
-
 end Opposes
 
 theorem IsBarycentre.integral_le_inner_of_subset (h : M.IsBarycentre s B z η) (h' : M.IsBarycentre s' B' z η')

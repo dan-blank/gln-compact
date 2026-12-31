@@ -54,11 +54,6 @@ theorem relVal_filtLat_le (hδ : 0 ≤ δ) (hx : x.IsBounded R) (hy : y.IsBounde
   rw [relVal_of_ge (filtLat_mono hδ h hx inf_le_left), val_filtLat hδ hx, val_filtLat hδ h, ← mul_sub]
   rfl
 
-theorem dist_filtLat_le (hδ : 0 ≤ δ) (hx : x.IsBounded R) (hy : y.IsBounded R') :
-    dist (filtLat δ x) (filtLat δ y) ≤ size δ * (relVal x y + relVal y x) := by
-  rw [dist_eq_relVal_add_relVal, mul_add]
-  exact add_le_add (relVal_filtLat_le hδ hx hy) (relVal_filtLat_le hδ hy hx)
-
 theorem filtLat_translate (hδ : 0 ≤ δ) (hx : x.IsBounded R) (c : ℝ) :
     filtLat δ (x.translate c) = c • δ +ᵥ filtLat δ x :=
   filtLat_eq hδ (Pairing.isBounded_translate hx c) fun a => by
@@ -104,18 +99,6 @@ theorem filtLat_le_vadd_filtLat {δ' : Λ} (hδ : 0 ≤ δ) (hδ' : 0 ≤ δ') (
     rw [← sub_le_iff_le_add, ← smul_sub]
     exact (le_abs_self _).trans ((Depth.abs_smul _ _).trans_le
       (smul_le_smul_of_nonneg_right (abs_le.2 ha) (abs_nonneg _)))
-
-theorem filtLat_mono_depth {δ' : Λ} (hδ : 0 ≤ δ) (le : δ ≤ δ') (hx : x.IsBounded R) (nonneg : 0 ≤ x) :
-    filtLat δ x ≤ filtLat δ' x := by
-  simpa using filtLat_le_vadd_of_Icc (η := 0) hδ (hδ.trans le) hx (abs_nonneg R)
-    (RealFiltration.const_zero.trans_le nonneg) (hx.mono (le_abs_self R)).2
-    fun a ha => by simpa using smul_le_smul_of_nonneg_left le ha.1
-
-theorem filtLat_anti_depth {δ' : Λ} (hδ : 0 ≤ δ) (le : δ ≤ δ') (hx : x.IsBounded R) (nonpos : x ≤ 0) :
-    filtLat δ' x ≤ filtLat δ x := by
-  simpa using filtLat_le_vadd_of_Icc (η := 0) (hδ.trans le) hδ hx (neg_nonpos.2 (abs_nonneg R))
-    (hx.mono (le_abs_self R)).1 (nonpos.trans RealFiltration.const_zero.ge)
-    fun a ha => by simpa using smul_le_smul_of_nonpos_left le ha.2
 
 theorem filtLat_indicator (hδ : 0 ≤ δ) (S : E.Sub) : filtLat δ (indicator S) = δ +ᵥ S.red δ := by
   have e := Pairing.vadd_red 1 1 δ S

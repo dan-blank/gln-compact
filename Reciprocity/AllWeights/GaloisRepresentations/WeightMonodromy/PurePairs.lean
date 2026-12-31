@@ -111,10 +111,4 @@ theorem exists_root_of_smul {A : Matrix n n k} {c α : k} (hc : c ≠ 0) (h : (c
   refine (spectrum.smul_mem_smul_iff (r := Units.mk0 c hc)).1 ?_
   simpa [Units.smul_def, hc] using h
 
-theorem not_isPure_of_zero : ¬IsPure (diagonal ![(Q : k), 1]) 0 Q 1 := fun h => by
-  have mem : Pi.single 0 1 ∈ weightPart (diagonal ![(Q : k), 1]) Q (1 + (1 : ℕ)) :=
-    Submodule.mem_iSup_of_mem (Q : k) (Submodule.mem_iSup_of_mem (fun e => by simp [zpow_ofNat, one_add_one_eq_two])
-      (mem_iff.2 ⟨1, by ext i; fin_cases i <;> simp⟩))
-  simpa using (h.2 1).injOn mem (zero_mem _) (by rw [pow_one, zero_mulVec, zero_mulVec])
-
 end ReciprocityAllWeights.WeightMonodromy₂

@@ -20,9 +20,6 @@ theorem kilZ_iff_forall_smul_eq_zero (C : NonnegCochainComplex T) (j : ℕ) (b :
     exact (hcls_eq_zero_iff C j (b • v) (by rw [map_smul, hv, smul_zero])).1 (h (cocycleClass C j v hv))
 theorem SendsCocyclesToCoboundaries.mul {C : NonnegCochainComplex T} {j : ℕ} {b : T} (h : SendsCocyclesToCoboundaries C j b) (c : T) : SendsCocyclesToCoboundaries C j (c * b) := fun v hv => by
   rw [mul_smul]; exact Submodule.smul_mem _ _ (h v hv)
-theorem SendsCocyclesToCoboundaries.pow {C : NonnegCochainComplex T} {j : ℕ} {b : T} {e e' : ℕ} (h : SendsCocyclesToCoboundaries C j (b ^ e)) (he : e ≤ e') : SendsCocyclesToCoboundaries C j (b ^ e') := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le he
-  rw [pow_add, mul_comm]; exact h.mul _
 theorem dB0 (C : NonnegCochainComplex T) (j : ℕ) (v : C.X j) (h : v ∈ C.B j) : C.d j v = 0 := by
   cases j with
   | zero => rw [(Submodule.mem_bot T).1 h, map_zero]
@@ -83,87 +80,7 @@ theorem cone_div (C : NonnegCochainComplex T) (x : T) (j : ℕ) (b : T) (h : Sen
   obtain ⟨a, h1, h2⟩ := (cone_mem C x j (b • 0) (b • v)).1 this
   exact ⟨a, by rw [h1, smul_zero], h2⟩
 
-structure Gd {Y E : Type} [AddCommGroup Y] [Module T Y] [AddCommGroup E] [Module T E] (π : Y →ₗ[T] E) (r N : T) : Prop where
-  sur : Function.Surjective π
-  ker : ∀ v, π v = 0 → ∃ w, v = r • w
-  pz : ∀ v, π (r • v) = 0
-  kr : ∀ v : Y, r • v = 0 → ∃ w, v = N • w
-  kn : ∀ v : Y, N • v = 0 → ∃ w, v = r • w
-  zz : ∀ v : Y, N • r • v = 0
 variable {Y E : NonnegCochainComplex T} {π : NonnegCochainMap Y E} {r N : T}
-theorem exists_smul_sub_smul_mem_coboundaries (hg : ∀ j, Gd (π.f j) r N) {j : ℕ} {b : T} (h : SendsCocyclesToCoboundaries E j b) (v : Y.X j) (u) (hv : Y.d j v = r • u) :
-    ∃ w, b • v - r • w ∈ Y.B j := by
-  obtain ⟨β, hβ, e⟩ := exists_coboundary_lift₂ π (fun j => (hg j).sur) j _ (h (π.f j v) (by rw [← π.comm, hv, (hg _).pz]))
-  obtain ⟨w, hw⟩ := (hg j).ker (b • v - β) (by rw [map_sub, map_smul, e, sub_self])
-  exact ⟨w, by rw [← hw, sub_sub_cancel]; exact hβ⟩
-theorem exists_coboundary_smul_eq_smul (hg : ∀ j, Gd (π.f j) r N) {j : ℕ} {b : T} (h : SendsCocyclesToCoboundaries E j b) (a : Y.X j) (h1 : Y.d j a = 0) (h2 : r • a = 0) :
-    ∃ β ∈ Y.B j, b • a = N • β := by
-  obtain ⟨a', rfl⟩ := (hg j).kr a h2
-  obtain ⟨u, hu⟩ := (hg (j + 1)).kn (Y.d j a') (by rw [← map_smul, h1])
-  obtain ⟨w, hw⟩ := exists_smul_sub_smul_mem_coboundaries hg h a' u hu
-  exact ⟨_, hw, by rw [smul_sub, (hg j).zz, sub_zero, smul_comm]⟩
-theorem quo_cone (hg : ∀ j, Gd (π.f j) r N) (j : ℕ) (b : T) (h : ∀ k ≤ j, SendsCocyclesToCoboundaries E k b) :
-    SendsCocyclesToCoboundaries (Y.cone (mulC Y r)) j (b * b) := by
-  rintro ⟨a, c⟩ hv
-  cases j with
-  | zero =>
-    have h2 : r • a + 0 = 0 := congrArg Prod.snd hv
-    obtain ⟨β, hβ, e⟩ := exists_coboundary_smul_eq_smul hg (h 0 le_rfl) a (congrArg Prod.fst hv) (by rwa [add_zero] at h2)
-    refine mem_cone_coboundaries_zero Y r _ ?_
-    show (b * b) • a = 0
-    rw [mul_smul, e, (Submodule.mem_bot T).1 hβ, smul_zero, smul_zero]
-  | succ k =>
-    obtain ⟨h1, h2⟩ := cone_cyc Y r k a c hv
-    obtain ⟨w, hw⟩ := exists_smul_sub_smul_mem_coboundaries hg (h k (Nat.le_succ k)) (toX Y k c) a h2.symm
-    have h3 := dB0 Y k _ hw
-    obtain ⟨_, ⟨u, rfl⟩, e⟩ := exists_coboundary_smul_eq_smul hg (h (k + 1) le_rfl) (b • a - Y.d k w)
-      (by rw [map_sub, map_smul, h1, Y.dd, smul_zero, sub_zero])
-      (by rw [map_sub, map_smul, map_smul] at h3; rw [smul_sub, smul_comm, h2]; exact h3)
-    refine (cone_mem Y r k ((b * b) • a) ((b * b) • toX Y k c)).2 ⟨N • u + b • w, ?_, ?_⟩
-    · rw [map_add, map_smul, map_smul, ← e, smul_sub, mul_smul, sub_add_cancel]
-    · have := Submodule.smul_mem _ b hw
-      rwa [smul_add, smul_comm r N, (hg k).zz, zero_add, mul_smul, smul_comm r b, ← smul_sub]
-theorem cone_quo (hg : ∀ j, Gd (π.f j) r N) (b : T) (j : ℕ) (h : ∀ k ≤ j, SendsCocyclesToCoboundaries (Y.cone (mulC Y r)) k b) :
-    SendsCocyclesToCoboundaries E j (b ^ (j + 1)) := by
-  induction j using Nat.strong_induction_on with
-  | _ j ih =>
-  intro z hz
-  obtain ⟨x, rfl⟩ := (hg j).sur z
-  obtain ⟨u, hu⟩ := (hg (j + 1)).ker (Y.d j x) (by rw [π.comm, hz])
-  have h1 := h j le_rfl (N • x, 0) (by
-    rw [cone_a0]
-    refine Prod.ext ?_ ?_
-    · show Y.d j (N • x) = 0
-      rw [map_smul, hu, (hg _).zz]
-    · show r • N • x = 0
-      rw [smul_comm, (hg _).zz])
-  suffices H : ∃ β ∈ Y.B j, N • (b ^ (j + 1) • x - β) = 0 by
-    obtain ⟨β, hβ, e⟩ := H
-    obtain ⟨w, hw⟩ := (hg j).kn _ e
-    have h5 := (hg j).pz w
-    rw [← hw, map_sub, sub_eq_zero, map_smul] at h5
-    rw [h5]; exact hom_b Y π j β hβ
-  cases j with
-  | zero =>
-    have h2 : b • N • x = 0 := congrArg Prod.fst ((Submodule.mem_bot T (M := (Y.cone (mulC Y r)).X 0)).1 h1)
-    exact ⟨0, Submodule.zero_mem _, by rw [sub_zero, zero_add, pow_one, smul_comm, h2]⟩
-  | succ k =>
-    obtain ⟨a, ha, hb⟩ := (cone_mem Y r k (b • N • x) (b • (0 : Y.X k))).1 h1
-    rw [smul_zero, zero_sub, neg_mem_iff] at hb
-    have H : ∃ β ∈ Y.B k, r • (b ^ (k + 1) • a - β) = 0 := by
-      cases k with
-      | zero => exact ⟨0, Submodule.zero_mem _, by rw [sub_zero, smul_comm, (Submodule.mem_bot T).1 hb, smul_zero]⟩
-      | succ m =>
-        obtain ⟨c, hc⟩ := hb
-        obtain ⟨w, hw⟩ := exists_smul_sub_smul_mem_coboundaries hg ((ih m (by omega) fun k hk => h k (by omega)).pow (show m + 1 ≤ m + 1 + 1 by omega)) c a hc
-        have h3 := dB0 Y m _ hw
-        rw [map_sub, map_smul, map_smul, hc] at h3
-        exact ⟨Y.d m w, ⟨w, rfl⟩, by rw [smul_sub, smul_comm, h3]⟩
-    obtain ⟨β, hβ, e⟩ := H
-    obtain ⟨a', ha'⟩ := (hg k).kr _ e
-    have h4 := congrArg (Y.d k) ha'
-    rw [map_sub, dB0 Y k β hβ, sub_zero, map_smul, map_smul, ha] at h4
-    exact ⟨Y.d k a', ⟨a', rfl⟩, by rw [smul_sub, ← h4, pow_succ b (k + 1), mul_smul, smul_comm N, smul_comm N, sub_self]⟩
 end
 end CohomologyKillingQuotient
 end Classicality

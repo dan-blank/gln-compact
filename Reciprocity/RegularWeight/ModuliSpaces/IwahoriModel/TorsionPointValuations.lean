@@ -781,36 +781,6 @@ theorem FrobeniusReducedCount.frob_lvl (hT : T.sm K) (hK : GoodAt E₀ K ψ) (Z 
 attribute [local instance] EtaleCohomologyTheory.algebra_localization_algClosure
 variable [∀ v : Over k w, EtaleCohomologyTheory.Trait (ClosureValuationRing v.P) Qb]
 
-theorem FrobeniusReducedCount.exists_frobenius_match_iwahoriLevel (Z : ITower M) {KI : Subgroup (UnitarySimilitudeGroupType B C)} {v : Over k w} {c : UnitarySimilitudeGroupType B C} (D : TorsionValuationDeterminantData M)
-    (hs : IsStandardIwahoriCentralSetup E₀ T K KI ψ c) (b : IwahoriBase Z KI v) (σ : ClosureValuationRing v.P ≃+* ClosureValuationRing v.P) (g : G) (hg : g ∈ AutomorphyLiftingStatement.loc k v.P)
-    (hf : IsFrob k v.P g⁻¹) (hσ : ∀ a, ClosureValuationRing.toQ v.P (σ a) = g (ClosureValuationRing.toQ v.P a)) (m : ℕ) (p : T.Pt)
-    (d : Fin (N - 1) → ℕ) (hd : ∀ j : Fin (N - 1), ∑ᶠ x ∈ TorsionFlagSubgroup k w N (j.val + 1), D.val v p x = d j)
-    (tq : b.X.SpecialFibrePoints₂ → b.X.SpecialFibrePoints₂)
-    (htq : ∀ δ : UnitarySimilitudeGroupType B C, (tq (b.ptI (T.act p δ)).red).1 ≫ b.e =
-      spectrumMap₂ (IsLocalRing.ResidueField.mapEquiv σ.symm).toRingHom ≫ (b.ptI (T.act p δ)).red.1 ≫ b.e) :
-    ∃ (u : Fin N → Ew k w) (ϖ : Ew k w) (δF a : UnitarySimilitudeGroupType B C), M.W v p = Submodule.span (Ew k w) {u} ∧
-      (∀ l, Valued.v (u l) ≤ 1) ∧ u (FrobeniusReducedCount.cellIndex₂ d) = 1 ∧ (∀ l : Fin N, FrobeniusReducedCount.cellIndex₂ d < l → Valued.v (u l) < 1) ∧
-      Valued.v ϖ = WithZero.exp (-1) ∧ AtW w δF ∧ cw ψ δF = FrobeniusReducedCount.colLine (FrobeniusReducedCount.cellIndex₂ d) ϖ u ∧ a ∈ K ∧
-      ∀ δ : UnitarySimilitudeGroupType B C, (∀ y ∈ kpG hs.1.2.1 m, δ⁻¹ * y * δ ∈ KI) →
-        tq (b.ptI (T.act p δ)).red = (b.ptI (T.act p (δF * c * a * δ))).red := by
-  obtain ⟨u, ϖ, δF, hW, hu, hu1, hlt, hϖ, hAt, hcw, σ₀, hσ₀, hfr⟩ :=
-    FrobeniusReducedCount.cell_frob hs.1.2.2.2.2 hs.2 D v p d hd
-  obtain ⟨a, ha, hJ⟩ := FrobeniusReducedCount.frob_lvl hs.1.1 hs.1.2.1 Z m hfr
-  have hσe : (IsLocalRing.ResidueField.mapEquiv σ.symm).toRingHom = σ₀ := by
-    exact RingHom.ext fun x => by rw [FrobeniusReducedCount.res_frob v σ g hg hf hσ x, hσ₀]
-  have hLvI : IsOpenCompactConjugateInto K KI := hs.1.2.2.2.1.1
-  have hJl := principalSubgroup_isLevel hs.1.1 hs.1.2.1 m
-  have hred : ∀ q : T.Pt, (b.ptI q).red.1 ≫ b.e = Z.rd KI v q := fun q => by
-    simp only [NearbyCycles.IntegralModel₂.Pt.red, Category.assoc, b.ptI_e]; rfl
-  have hext : ∀ x x' : b.X.SpecialFibrePoints₂, x.1 ≫ b.e = x'.1 ≫ b.e → x = x' := fun x x' h =>
-    Subtype.ext (b.e_isPullback.hom_ext h (by rw [x.2, x'.2]))
-  refine ⟨u, ϖ, δF, a, hW, hu, hu1, hlt, hϖ, hAt, hcw, ha, fun δ h₃ => hext _ _ ?_⟩
-  have hτ : ∀ q, Z.rd (kpG hs.1.2.1 m) v q ≫ Z.τ δ _ KI hJl hLvI h₃ = Z.rd KI v (T.act q δ) := fun q => by
-    simp only [ITower.rd, Category.assoc, Z.pt_τ]
-  have e : T.act p (δF * c * a * δ) = T.act (T.act (T.act p (δF * c)) a) δ := by
-    simp only [T.act_mul]
-  rw [htq, hred, hred, hσe, e, ← hτ, ← hτ, hJ, Category.assoc]
-
 end IwahoriModel.IwahoriLevelModel₂
 end
 end

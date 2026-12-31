@@ -9,8 +9,6 @@ variable {C : ℝ} {D E N : ℝ → ℝ} {p : ℕ}
 
 noncomputable def growth (u : ℝ) : ℝ := exp (-u / 4) + exp (5 * u / 4)
 
-theorem growth_pos (u : ℝ) : 0 < growth u := by unfold growth; positivity
-
 @[fun_prop] theorem continuous_growth : Continuous growth := by unfold growth; fun_prop
 
 theorem Regular.integrable_growth_mul (hD : Regular D) : Integrable fun u => growth u * D u :=
@@ -166,12 +164,6 @@ theorem Regular.hasSum_primeTerm (hD : Regular D) (u : ℝ) :
   exact (hasSum_primes_of_vonMangoldt (term D u) (integers.terms hD u).hasSum).congr_fun fun p => by
     rw [primeTerm_eq p.2.two_le]
 
-theorem exists_abs_finiteTerm_le : ∃ K > 0, ∀ C D, RegularBy C D → ∀ u, |finiteTerm D u| ≤ K * C * growth u := by
-  refine ⟨max (∑' n : ℕ, vonMangoldt n * exp (-(5 / 4) * log n)) 1, by positivity, fun C D hD u => ?_⟩
-  have := hD.nonneg; have := growth_pos u
-  rw [finiteTerm_eq]
-  exact (integers.abs_le hD u).trans (by gcongr; exact le_max_left ..)
-
 theorem eventually_abs_finiteTerm_sub_le (C R : ℝ) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ n : ℕ in atTop,
     ∀ D, RegularBy C D → ∀ u, |u| ≤ R → |finiteTerm D u - ∑ p ∈ n.primesBelow, primeTerm p D u| ≤ ε := by
   obtain ⟨M, hM⟩ := (isCompact_Icc (a := -R) (b := R)).bddAbove_image continuous_growth.continuousOn
@@ -192,17 +184,9 @@ theorem eventually_abs_finiteTerm_sub_le (C R : ℝ) {ε : ℝ} (hε : 0 < ε) :
   rw [Finset.sum_sub_distrib] at h2
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-theorem primeTerm_nonneg (h : 0 ≤ D) (p : ℕ) (u : ℝ) : 0 ≤ primeTerm p D u :=
-  mul_nonneg (by positivity) (tsum_nonneg fun _ => add_nonneg (h _) (div_nonneg (h _) (by positivity)))
-
 theorem finiteTerm_nonneg (h : 0 ≤ D) (u : ℝ) : 0 ≤ finiteTerm D u :=
   mul_nonneg (by positivity) (tsum_nonneg fun _ =>
     mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (add_nonneg (h _) (div_nonneg (h _) (by positivity))))
-
-theorem primeTerm_add (hD : Regular D) (hE : Regular E) (hp : 2 ≤ p) (u : ℝ) :
-    primeTerm p (D + E) u = primeTerm p D u + primeTerm p E u := by
-  simp only [primeTerm, ← mul_add, ← (hD.summable_primeTerm hp u).tsum_add (hE.summable_primeTerm hp u), Pi.add_apply]
-  congr 2; ext i; ring
 
 theorem finiteTerm_add (hD : Regular D) (hE : Regular E) (u : ℝ) :
     finiteTerm (D + E) u = finiteTerm D u + finiteTerm E u := by
@@ -217,40 +201,12 @@ theorem finiteTerm_add (hD : Regular D) (hE : Regular E) (u : ℝ) :
   simp only [finiteTerm, ← tsum_mul_left, Pi.smul_apply, smul_eq_mul]
   congr 1; ext i; ring
 
-theorem primeTerm_translate (p : ℕ) (a : ℝ) (D : ℝ → ℝ) (u : ℝ) :
-    primeTerm p (translate a D) u = exp a * primeTerm p D (u - a) := by
-  simp only [primeTerm, translate_apply, ← mul_assoc, ← exp_add, add_sub_cancel, sub_add_eq_add_sub, sub_right_comm u a]
-
 theorem finiteTerm_translate (a : ℝ) (D : ℝ → ℝ) (u : ℝ) :
     finiteTerm (translate a D) u = exp a * finiteTerm D (u - a) := by
   simp only [finiteTerm, translate_apply, ← mul_assoc, ← exp_add, add_sub_cancel, sub_add_eq_add_sub, sub_right_comm u a]
 
-theorem primeTerm_mono (hD : Regular D) (hE : Regular E) (h : D ≤ E) (hp : 2 ≤ p) (u : ℝ) :
-    primeTerm p D u ≤ primeTerm p E u := by
-  rw [← add_sub_cancel D E, primeTerm_add hD (hE.sub hD) hp]
-  exact le_add_of_nonneg_right (primeTerm_nonneg (sub_nonneg.2 h) p u)
-
-theorem sum_le_primeTerm (hD : Regular D) (h : 0 ≤ D) (hp : 2 ≤ p) (n : ℕ) (u : ℝ) :
-    exp u * log p * ∑ i ∈ Finset.range n, (D (u + (i + 1) * log p) + D (u - (i + 1) * log p) / (p : ℝ) ^ (i + 1)) ≤
-      primeTerm p D u :=
-  mul_le_mul_of_nonneg_left ((hD.summable_primeTerm hp u).sum_le_tsum _ fun _ _ =>
-    add_nonneg (h _) (div_nonneg (h _) (by positivity))) (by positivity)
-
-theorem sum_primeTerm_le (hD : Regular D) (h : 0 ≤ D) {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime) (u : ℝ) :
-    ∑ p ∈ s, primeTerm p D u ≤ finiteTerm D u :=
-  sum_le_of_hasSum_primes (hD.hasSum_primeTerm u) (fun p _ => primeTerm_nonneg h p u) hs
-
 theorem Regular.continuous_primeTerm (hD : Regular D) (h : Continuous D) (hp : 2 ≤ p) : Continuous (primeTerm p D) :=
   primeTerm_eq hp ▸ (powers hp).continuous hD h
-
-theorem Regular.continuous_finiteTerm (hD : Regular D) (h : Continuous D) : Continuous (finiteTerm D) :=
-  finiteTerm_eq ▸ integers.continuous hD h
-
-theorem Regular.measurable_primeTerm (hD : Regular D) (hp : 2 ≤ p) : Measurable (primeTerm p D) :=
-  primeTerm_eq hp ▸ (powers hp).measurable hD
-
-theorem Regular.measurable_finiteTerm (hD : Regular D) : Measurable (finiteTerm D) :=
-  finiteTerm_eq ▸ integers.measurable hD
 
 theorem integrable_primeTerm_mul (hD : Regular D) (hE : Regular E) (hp : 2 ≤ p) :
     Integrable fun u => primeTerm p D u * E u := by
@@ -278,23 +234,8 @@ theorem hasSum_primeForm_finiteTerm (hD : Regular D) (hE : Regular E) :
   (hasSum_primes_of_vonMangoldt (fun t => (∫ u, exp u * (D (u + t) * E u)) + ∫ u, exp u * (E (u + t) * D u))
     (hasSum_integral_finiteTerm hD hE)).congr_fun fun p => (hasSum_primeForm_powers hD hE p.2.two_le).tsum_eq.symm
 
-theorem integral_finiteTerm_comm (hD : Regular D) (hE : Regular E) :
-    ∫ u, finiteTerm D u * E u = ∫ u, finiteTerm E u * D u :=
-  (hasSum_integral_finiteTerm hD hE).unique ((hasSum_integral_finiteTerm hE hD).congr_fun fun _ => by ring)
-
 theorem primeForm_comm (hD : Regular D) (hE : Regular E) (hp : 2 ≤ p) : primeForm p D E = primeForm p E D :=
   (hasSum_primeForm_powers hD hE hp).unique ((hasSum_primeForm_powers hE hD hp).congr_fun fun _ => by ring)
-
-theorem primeForm_nonneg (hD : 0 ≤ D) (hE : 0 ≤ E) (p : ℕ) : 0 ≤ primeForm p D E :=
-  integral_nonneg fun u => mul_nonneg (primeTerm_nonneg hD p u) (hE u)
-
-theorem primeForm_add_right (hN : Regular N) (hD : Regular D) (hE : Regular E) (hp : 2 ≤ p) :
-    primeForm p N (D + E) = primeForm p N D + primeForm p N E := by
-  simpa [primeForm, mul_add] using integral_add (integrable_primeTerm_mul hN hD hp) (integrable_primeTerm_mul hN hE hp)
-
-theorem primeForm_add_left (hD : Regular D) (hE : Regular E) (hN : Regular N) (hp : 2 ≤ p) :
-    primeForm p (D + E) N = primeForm p D N + primeForm p E N := by
-  rw [primeForm_comm (hD.add hE) hN hp, primeForm_add_right hN hD hE hp, primeForm_comm hN hD hp, primeForm_comm hN hE hp]
 
 @[simp] theorem primeForm_smul_left (p : ℕ) (c : ℝ) (D E : ℝ → ℝ) : primeForm p (c • D) E = c * primeForm p D E := by
   simp [primeForm, mul_assoc, integral_const_mul]

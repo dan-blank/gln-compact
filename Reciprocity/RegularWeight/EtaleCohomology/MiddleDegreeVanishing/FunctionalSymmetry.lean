@@ -623,10 +623,6 @@ theorem cohT_of (Λ : Type) [CommRing Λ] (l : ℕ) (hM : ModelProperties Λ l) 
   exact WeightRestriction.wt_res_to (v := j) (DerivedArrowOver.cart_isCartesianOfDegree j P) (by rw [← Category.assoc, hjG2]; exact h.symm) hEG hu.symm
     rfl m h2
 
-theorem cohU_of (Λ : Type) [CommRing Λ] (l : ℕ) (hM : ModelProperties Λ l) (hD : OpDef Λ l) (hS : CompactificationIndependence Λ) (hW : WtEx Λ) :
-    CompactifiedArrowExistence Λ l :=
-  NearbyCycles.compactifiedArrowExistence_of Λ l hD hW (cohT_of Λ l hM hD hS)
-
 end UnitaryCusps
 end
 end

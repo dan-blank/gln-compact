@@ -77,8 +77,6 @@ def placeComponentHom (v : LC.V) : (∀ v, LC.Ov v) →+* LC.K v :=
 def integralEmbeddingHom (e : LC.Emb) : (∀ v, LC.Ov v) →+* imageSubring O E :=
   ((LC.τ e).toRingHom.comp (placeComponentHom LC (LC.pl e))).codRestrict _ (fun x => LC.τint e _ (x (LC.pl e)).2)
 
-theorem coe_integralEmbeddingHom (e : LC.Emb) (x : ∀ v, LC.Ov v) : ((integralEmbeddingHom LC e x : imageSubring O E) : E) = LC.τ e (x (LC.pl e)) := rfl
-
 abbrev localBaseOfDatum (m : ℕ) : LocalDataAtP (imageSubring O E) where
   m := m
   Op := ∀ v, LC.Ov v
@@ -86,8 +84,6 @@ abbrev localBaseOfDatum (m : ℕ) : LocalDataAtP (imageSubring O E) where
   Emb := LC.Emb
   de := Classical.decEq _
   τ := integralEmbeddingHom LC
-
-theorem localBaseOfDatum_m (m : ℕ) : (localBaseOfDatum LC m).m = m := rfl
 
 def gImg {m : ℕ} (g : (localBaseOfDatum LC m).IntegralMatrix₂) (v : LC.V) : Matrix (Fin m) (Fin m) (LC.K v) := (placeComponentHom LC v).mapMatrix g
 

@@ -77,14 +77,6 @@ namespace Compares
 
 variable {L : (K → RealFiltration G.Sub) → ℝ} {L' : (K' → RealFiltration G.Sub) → ℝ} {ι ι' : Type}
 
-theorem mono (h : Compares V χ ψ k C L L') (le : C ≤ C') : Compares V χ ψ k C' L L' := by
-  intro Z m _ _ _ e ξ α g μ on fin
-  have := Real.log_natCast_nonneg (Nat.card Z)
-  exact (h e ξ α g μ on fin).trans (by gcongr)
-
-theorem div (h : Compares V χ ψ k C L L') {r : ℝ} (hr : 0 ≤ r) : Compares V χ ψ k (C / r) (L · / r) (L' · / r) :=
-  fun e ξ α g μ on fin => (div_le_div_of_nonneg_right (h e ξ α g μ on fin) hr).trans_eq (by ring)
-
 theorem expect [Fintype ι] [Nonempty ι] [Fintype ι'] [Nonempty ι'] {L : ι → (K → RealFiltration G.Sub) → ℝ}
     {L' : ι' → (K' → RealFiltration G.Sub) → ℝ} (h : ∀ i i', Compares V χ ψ k C (L i) (L' i')) :
     Compares V χ ψ k C (fun y => 𝔼 i, L i y) fun y => 𝔼 i, L' i y :=

@@ -198,9 +198,6 @@ variable {l : ℕ} [Fact l.Prime] {E : Cf l}
 def rU (E : Cf l) (q m : ℕ) (I : Type) : MvPolynomial (Fin (m + 1)) (OE E) →ₐ[OE E] NormFunctor.TTa E q m (I ⊕ Fin (m + 1)) :=
   MvPolynomial.rename fun k => Sum.inl (Sum.inr k)
 
-theorem rU_injective (q m : ℕ) (I : Type) : Function.Injective (rU E q m I) :=
-  MvPolynomial.rename_injective _ (fun a b h => by simpa using h)
-
 def uV' (m : ℕ) (j : ℕ) : MvPolynomial (Fin (m + 1)) (OE E) :=
   if h : j < m + 1 then MvPolynomial.X ⟨j, h⟩ else 1
 
@@ -335,18 +332,6 @@ theorem trace_unip {l m : ℕ} [Fact l.Prime] (A : Matrix (Fin m) (Fin m) (Ql l)
   have h0 : A.trace - (m : Ql l) = 0 := ht.eq_zero
   exact sub_eq_zero.1 h0
 
-theorem sum_map {A B N : Type} [CommRing A] [CommRing B] [AddCommMonoid N] (f : A →+* B) (hf : Function.Injective f)
-    (P : Polynomial A) (g : ℕ → B → N) (hg : ∀ k, g k 0 = 0) :
-    (P.map f).sum g = P.sum fun k c => g k (f c) := by
-  rw [Polynomial.sum_def, Polynomial.sum_def, Polynomial.support_map_of_injective _ hf]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Polynomial.coeff_map]
-
-theorem baseChange_end_pow {R S M : Type} [CommRing R] [CommRing S] [Algebra R S] [AddCommGroup M] [Module R M]
-    (f : Module.End R M) (k : ℕ) : (f ^ k).baseChange S = (f.baseChange S) ^ k := by
-  induction k with
-  | zero => rw [pow_zero, pow_zero]; exact LinearMap.baseChange_one R M
-  | succ k ih => rw [pow_succ, pow_succ, LinearMap.baseChange_mul, ih]
 end FramedDeformation.EndomorphismPowerBaseChange
 end
 end

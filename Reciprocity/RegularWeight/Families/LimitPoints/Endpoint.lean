@@ -240,7 +240,6 @@ theorem assemble (hD : DimensionEqualityStatement.LocalIsoPreservesDegree) : T.A
   have key := hO l E L q U Λ 𝒬 J hA O' LB 𝔇 W z f ϖ lam i X I (⟨gι, Φ.E₀, Φ.cx, gc, Φ.χ, gχU, ρ, gR', gg₀, ⟨V₀.P, V₀.max, hov⟩, j⟩ : GaloisInput X) v fv em Tg tU hpv hL hPl' hint hchi hOut
   exact key
 end DimensionEqualityAssembly
-theorem a2EndOf_holds : T.A2EndOf := DimensionEqualityAssembly.assemble localIsoPreservesDegree_holds
 end Classicality
 end
 end

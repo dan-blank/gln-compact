@@ -135,13 +135,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement
 noncomputable section
 namespace SemistableCompatibility.SplitReducibleGalois
 
-theorem mem_gal_sup {K₁ K₂ : Fld} {h : G} (h₁ : h ∈ Gal K₁) (h₂ : h ∈ Gal K₂) : h ∈ Gal (K₁ ⊔ K₂) := by
-  have e1 : K₁ ≤ IntermediateField.fixedField (Subgroup.zpowers h) :=
-    (IntermediateField.le_iff_le _ _).2 ((Subgroup.zpowers_le).2 h₁)
-  have e2 : K₂ ≤ IntermediateField.fixedField (Subgroup.zpowers h) :=
-    (IntermediateField.le_iff_le _ _).2 ((Subgroup.zpowers_le).2 h₂)
-  exact (Subgroup.zpowers_le).1 ((IntermediateField.le_iff_le _ _).1 (sup_le e1 e2))
-
 theorem gal_mono {K₁ K₂ : Fld} (hle : K₁ ≤ K₂) {h : G} (hh : h ∈ Gal K₂) : h ∈ Gal K₁ :=
   IntermediateField.fixingSubgroup_antitone hle hh
 

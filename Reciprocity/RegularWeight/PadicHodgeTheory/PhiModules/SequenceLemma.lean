@@ -31,14 +31,6 @@ theorem frob_sum {ι : Type} (n : ℤ) (t : Finset ι) (g : ι → F) :
   unfold frob
   exact map_sum _ _ _
 
-theorem frob_map_zero (n : ℤ) : frob p n (0 : F) = 0 := by
-  unfold frob
-  exact map_zero _
-
-theorem frob_neg (n : ℤ) (c : F) : frob p n (-c) = - frob p n c := by
-  unfold frob
-  exact map_neg _ _
-
 theorem p_pos : (0 : ℝ) < p := by
   exact_mod_cast (Fact.out : p.Prime).pos
 

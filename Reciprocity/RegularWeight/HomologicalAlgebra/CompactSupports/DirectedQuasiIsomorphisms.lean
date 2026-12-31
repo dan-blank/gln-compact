@@ -570,9 +570,6 @@ def cycMap (hAl : Alg) (u : S → D' × Y → D × Y) (hu : IsEquivariantLinePre
       show dif Λ q (pmap Λ u q c.1) = 0
       rw [dif_pmap hAl, show dif Λ q c.1 = 0 from c.2.2, map_zero]⟩
 
-theorem cycMap_val (hAl : Alg) (u : S → D' × Y → D × Y) (hu : IsEquivariantLinePreserving Γ Y u) (q : ℕ) (c : cyc (relativeEquivariantCochains ρ S D 𝒮) q) :
-    (cycMap ρ 𝒮 hAl u hu q c).1 = pmap Λ u q c.1 := rfl
-
 theorem bnd_le_comap_cycMap (hAl : Alg) (u : S → D' × Y → D × Y) (hu : IsEquivariantLinePreserving Γ Y u) (q : ℕ) :
     (coboundaryFamily (relativeEquivariantCochains ρ S D 𝒮) q).comap (cyc (relativeEquivariantCochains ρ S D 𝒮) q).subtype ≤
       ((coboundaryFamily (relativeEquivariantCochains ρ S D' 𝒮) q).comap (cyc (relativeEquivariantCochains ρ S D' 𝒮) q).subtype).comap (cycMap ρ 𝒮 hAl u hu q) := by
@@ -592,10 +589,6 @@ variable (ρ 𝒮) in
 def hmap (hAl : Alg) (u : S → D' × Y → D × Y) (hu : IsEquivariantLinePreserving Γ Y u) (q : ℕ) :
     FamilyCohomology (relativeEquivariantCochains ρ S D 𝒮) q →ₗ[Λ] FamilyCohomology (relativeEquivariantCochains ρ S D' 𝒮) q :=
   Submodule.mapQ _ _ (cycMap ρ 𝒮 hAl u hu q) (bnd_le_comap_cycMap hAl u hu q)
-
-theorem cohomologyMap_cohomologyClass (hAl : Alg) (u : S → D' × Y → D × Y) (hu : IsEquivariantLinePreserving Γ Y u) (q : ℕ) {c : AlexanderSpanierCochain₂ S (D × Y) N q}
-    (hc : c ∈ cyc (relativeEquivariantCochains ρ S D 𝒮) q) :
-    hmap ρ 𝒮 hAl u hu q (hcl hc) = hcl (cycMap ρ 𝒮 hAl u hu q ⟨c, hc⟩).2 := rfl
 
 theorem pmap_sub_mem (hAl : Alg) (w : S → D × Y → D × Y) (hw : IsEquivariantLinePreserving Γ Y w) (q : ℕ) (c : cyc (relativeEquivariantCochains ρ S D 𝒮) q) :
     pmap Λ w q c.1 - c.1 ∈ coboundaryFamily (relativeEquivariantCochains ρ S D 𝒮) q := by
@@ -634,10 +627,6 @@ variable (ρ 𝒮) in
 def hEqv (hAl : Alg) (u : S → D' × Y → D × Y) (v : S → D × Y → D' × Y) (hu : IsEquivariantLinePreserving Γ Y u) (hv : IsEquivariantLinePreserving Γ Y v) (q : ℕ) :
     FamilyCohomology (relativeEquivariantCochains ρ S D 𝒮) q ≃ₗ[Λ] FamilyCohomology (relativeEquivariantCochains ρ S D' 𝒮) q :=
   LinearEquiv.ofLinearMap (hmap ρ 𝒮 hAl u hu q) (hmap ρ 𝒮 hAl v hv q) (hmap_comp_hmap_eq_id hAl hv hu q) (hmap_comp_hmap_eq_id hAl hu hv q)
-
-theorem hEqv_cohomologyClass (hAl : Alg) (u : S → D' × Y → D × Y) (v : S → D × Y → D' × Y) (hu : IsEquivariantLinePreserving Γ Y u) (hv : IsEquivariantLinePreserving Γ Y v)
-    (q : ℕ) {c : AlexanderSpanierCochain₂ S (D × Y) N q} (hc : c ∈ cyc (relativeEquivariantCochains ρ S D 𝒮) q) :
-    hEqv ρ 𝒮 hAl u v hu hv q (hcl hc) = hcl (cycMap ρ 𝒮 hAl u hu q ⟨c, hc⟩).2 := rfl
 
 end IntegralDuality.RelativeEquivariantCohomologyEquiv
 end
@@ -681,8 +670,6 @@ def swapArgumentsEquiv (q : ℕ) : relativeEquivariantCochains ρ S Γ 𝒮 q �
   map_smul' _ _ := rfl
   left_inv _ := rfl
   right_inv _ := rfl
-
-theorem swapArgumentsEquiv_val (q : ℕ) (c : relativeEquivariantCochains ρ S Γ 𝒮 q) (y σ) : (swapArgumentsEquiv S ρ 𝒮 q c).1 y σ = c.1 σ y := rfl
 
 theorem zsmul_neg_one_pow (k : ℕ) (x : N) : ((-1 : ℤ) ^ k) • x = ((-1 : Λ) ^ k) • x := by
   rw [← Int.cast_smul_eq_zsmul Λ]; simp

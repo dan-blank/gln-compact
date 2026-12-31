@@ -78,9 +78,6 @@ lemma Bd.add (hA : Bd A c) (hB : Bd B c) : Bd (A + B) c := fun s t =>
 
 lemma Bd.neg (hA : Bd A c) : Bd (-A) c := fun s t => by simpa using hA s t
 
-lemma Bd.sub (hA : Bd A c) (hB : Bd B c) : Bd (A - B) c := by
-  rw [sub_eq_add_neg]; exact hA.add hB.neg
-
 lemma Bd.mono (hA : Bd A a) (hab : a ≤ b) : Bd A b := fun s t => (hA s t).trans hab
 
 lemma bd_zero (hc : 0 ≤ c) : Bd (0 : Matrix d d (Ql l)) c := fun s t => by simpa using hc

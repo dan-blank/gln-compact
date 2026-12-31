@@ -932,8 +932,6 @@ theorem mem_cap {G : Type} [Group G] {V W : Subgroup G} {g : G} (x : V) :
   · intro hx
     exact ⟨_, hx, by simp [MulAut.conj_apply, mul_assoc]⟩
 
-theorem tr_apply (g : TameTaylorWilesSystems.Gv w a) (f : Γ → ι → A) (x : Γ) : D.tr w A ι g f x = f (x * D.i w g) := rfl
-
 theorem tau_i (hrep : TameTaylorWilesSystems.RepOn U τ') (hinv : ∀ g k, τ' (g * D.i w k) = τ' g) (k : TameTaylorWilesSystems.Gv w a) :
     τ' (D.i w k) = 1 := by
   have := hinv 1 k; rw [one_mul] at this; rw [this, hrep.1]

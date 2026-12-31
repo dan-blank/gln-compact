@@ -40,9 +40,6 @@ variable {A : Type*} [CommRing A] {I : Ideal A} {α β : Type*}
 theorem isNull_sec {g : α × β → A} (hg : IsNull I g) (a : α) : IsNull I (fun b => g (a, b)) :=
   fun k => (hg k).preimage (Prod.mk_right_injective a).injOn
 
-theorem isNull_section_fst {g : α × β → A} (hg : IsNull I g) (b : β) : IsNull I (fun a => g (a, b)) :=
-  fun k => (hg k).preimage (Prod.mk_left_injective b).injOn
-
 variable [IsAdicComplete I A]
 
 theorem isNull_adicSum {g : α × β → A} (hg : IsNull I g) : IsNull I (fun a => adicSum₂ I (fun b => g (a, b))) :=
@@ -119,36 +116,7 @@ theorem isLimSum_equiv {γ : Type*} (e : γ ≃ α) {g : α → A} {L : A} (h : 
 theorem IsNull.mul_right' {g : α → A} (hg : IsNull I g) (h : α → A) : IsNull I (fun j => g j * h j) :=
   hg.mono fun _ _ hj => Ideal.mul_mem_right _ _ hj
 
-theorem IsNull.mul_left' {g : α → A} (hg : IsNull I g) (h : α → A) : IsNull I (fun j => h j * g j) :=
-  hg.mono fun _ _ hj => Ideal.mul_mem_left _ _ hj
-
-theorem isNull_finset_sum {ι : Type*} (s : Finset ι) {g : ι → α → A} (hg : ∀ i ∈ s, IsNull I (g i)) :
-    IsNull I (fun a => ∑ i ∈ s, g i a) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact IsNull.of_support ∅ fun a _ => by simp
-  | insert i s hi ih =>
-    have := (hg i (Finset.mem_insert_self i s)).add (ih fun j hj => hg j (Finset.mem_insert_of_mem hj))
-    convert this using 1
-    funext a
-    rw [Finset.sum_insert hi]
-    rfl
-
 variable [IsAdicComplete I A]
-
-theorem adicSum_finset_sum {ι : Type*} (s : Finset ι) {g : ι → α → A} (hg : ∀ i ∈ s, IsNull I (g i)) :
-    adicSum₂ I (fun a => ∑ i ∈ s, g i a) = ∑ i ∈ s, adicSum₂ I (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using nsum_eq_sum_of_support_subset (I := I) (g := fun _ : α => (0 : A)) ∅ fun _ _ => rfl
-  | insert i s hi ih =>
-    have h1 := hg i (Finset.mem_insert_self i s)
-    have h2 := isNull_finset_sum s fun j hj => hg j (Finset.mem_insert_of_mem hj)
-    rw [Finset.sum_insert hi, ← ih fun j hj => hg j (Finset.mem_insert_of_mem hj), ← nsum_add_of_isNull h1 h2]
-    congr 1
-    funext a
-    rw [Finset.sum_insert hi]
-    rfl
 
 theorem adicSum_mul_right {g : α → A} (hg : IsNull I g) (r : A) : adicSum₂ I (fun j => g j * r) = adicSum₂ I g * r := by
   rw [mul_comm, ← nsum_mul_left_of_isNull hg r]

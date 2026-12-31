@@ -81,9 +81,6 @@ theorem isFrobenius_frob (hp : p.Prime) : IsFrobenius p (frob Ω p) := by
   rw [frob, dif_pos hp]
   exact (exists_isFrobenius Ω hp).choose_spec
 
-theorem law_frob_pos (hp : p.Prime) : 0 < law F p (AlgEquiv.restrictNormalHom F (frob Ω p)) :=
-  (isFrobenius_frob Ω hp).law_pos F hp
-
 variable {Ω F}
 
 theorem IsFrobenius.exists_conj_eq (h : IsFrobenius p σ) (good : p ∉ ramified F) {g : Gal(F/ℚ)}

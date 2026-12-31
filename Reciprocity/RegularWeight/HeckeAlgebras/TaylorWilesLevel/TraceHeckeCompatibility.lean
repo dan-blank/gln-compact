@@ -107,10 +107,6 @@ theorem cmp_loc_ne {w w' : Pl L} (h : w' ≠ w) (x : GL (Fin m) (AdelicSymplecti
   Units.ext (Matrix.ext fun a b => (AutomorphicRepresentationsGL.ev_update_ne h _ _).trans (by
     simp [Matrix.one_apply, apply_ite (AutomorphicRepresentationsGL.ev w')]))
 
-theorem gl_ext {g g' : GLa L m} (h : ∀ w, localComponentGL w g = localComponentGL w g') : g = g' :=
-  Units.ext (Matrix.ext fun a b => AutomorphicRepresentationsGL.ext_ev fun w =>
-    congrArg (fun x : GL (Fin m) (AdelicSymplecticBasics.Fv L w) => x.val a b) (h w))
-
 theorem mem_prod {J : ∀ w : Pl L, Subgroup (GL (Fin m) (AdelicSymplecticBasics.Fv L w))} {g : GLa L m} :
     g ∈ prodGL J ↔ ∀ w, localComponentGL w g ∈ J w := by
   simp [prodGL, Subgroup.mem_iInf]
@@ -458,10 +454,6 @@ namespace TraceCorestrictionIdentities
 theorem keyF_holds : KeyF := TraceIdentityFullDegree.keyF_of TraceInvariance.trInv TopSymmetricCentralTranslation.central_translation_trace_holds ScalarElementComponents.scal
 
 end TraceCorestrictionIdentities
-
-theorem CentralTranslationTrace.trInv_holds : CentralTranslationTrace.TrInv := TraceInvariance.trInv
-theorem CentralTranslationTrace.elementarySymmetricIsCentral_holds : CentralTranslationTrace.ElementarySymmetricIsCentral := TopSymmetricCentralTranslation.central_translation_trace_holds
-theorem CentralTranslationTrace.scal_holds : CentralTranslationTrace.Scal := ScalarElementComponents.scal
 
 end Classicality
 
@@ -832,7 +824,6 @@ def dC (𝒬₂ : GlobalLevelData Λ₂ m (GLa L m)) (n : ℕ) : HyperspecialFac
     show (𝒬₂.D n).p ((𝒬₂.D n).j (emb Λ₂ m n h)) (Fin.castAdd q i) = 1
     rw [(𝒬₂.D n).pj, emb_l]
 
-theorem dC_j_eq_j_emb (𝒬₂ : GlobalLevelData Λ₂ m (GLa L m)) (n : ℕ) (h : GQ (wc Λ₂ n) m) : (dC 𝒬₂ n).j h = (𝒬₂.D n).j (emb Λ₂ m n h) := rfl
 theorem dc_jc_of_dc_kq (𝒬₂ : GlobalLevelData Λ₂ m (GLa L m)) (n : ℕ) (g : GQ (wc Λ₂ n) m) (Ys : Multiset (GLa L m))
     (hD : (dC 𝒬₂ n).IsDoubleCosetList (MaximalCompactAtQ (wc Λ₂ n) m) g Ys) : (𝒬₂.D n).IsDoubleCosetList (MaximalCompactAtConjugatePlaces Λ₂ m n) (emb Λ₂ m n g) Ys := by
   obtain ⟨Z', rfl, h1, h2⟩ := hD

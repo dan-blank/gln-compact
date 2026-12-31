@@ -175,9 +175,6 @@ def actionKernelSubgroup : Subgroup 𝒢 where
       rw [← map_mul]; exact (congrArg a.act (Subtype.ext (inv_mul_cancel x))).trans (map_one _)
     rwa [ex, mul_one] at h1
 
-theorem mem_actionKernelSubgroup {y : 𝒢} (h : y ∈ P.K) : y ∈ actionKernelSubgroup P a ↔ a.act ⟨y, P.le _ h⟩ = 1 :=
-  ⟨fun ⟨_, e⟩ => e, fun e => ⟨h, e⟩⟩
-
 theorem end_fin : Finite (Module.End A a.X) := by
   haveI := a.fin
   exact Finite.of_injective (fun f : Module.End A a.X => (f : a.X → a.X)) DFunLike.coe_injective

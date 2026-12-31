@@ -60,8 +60,6 @@ theorem value_eq (h : S.Small e) (le : ∀ i, |f i - g i| ≤ e i) : r.value f =
 @[simp] theorem value_const : r.value (fun _ => c) = 0 :=
   le_antisymm (r.value_nonpos (S.small_const c)) (by simpa using r.value_nonpos (S.small_const (-c)))
 
-theorem value_nonneg (le : ∀ i, 0 ≤ f i) : 0 ≤ r.value f := by simpa using r.value_mono le
-
 @[simp] theorem real_le_real {a b : ℝ} : r.real a ≤ r.real b ↔ a ≤ b :=
   ((OrderHomClass.mono r.real).strictMono_of_injective r.real.toRingHom.injective).le_iff_le
 

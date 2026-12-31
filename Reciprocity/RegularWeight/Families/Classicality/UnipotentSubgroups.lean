@@ -660,15 +660,6 @@ variable {p : ℕ} [Fact p.Prime] {Γ Γ' 𝔓 𝒢 σ σ' : Type} [Group Γ] [G
   {π : Γ →* Γ'} {s : Γ' →* Γ} {Q : HeckeMonoidDatum Γ 𝔓 σ'} {P : HeckeMonoidDatum Γ' 𝒢 σ} {pr : 𝔓 →* 𝒢} {sc : 𝒢 →* 𝔓} {ρ : ℕ}
   {y : Multiplicative (Fin ρ → ℚ_[p]) →* 𝔓} {Ad : 𝒢 →* Matrix (Fin ρ) (Fin ρ) ℚ_[p]}
 
-theorem prK (h : UnipotentRadicalData p π s Q P pr sc y Ad) (k : 𝔓) (hk : k ∈ Q.K) : pr k ∈ P.K := by
-  have h1 : k * (sc (pr k))⁻¹ ∈ pr.ker := by
-    rw [MonoidHom.mem_ker, map_mul, map_inv, h.sec, mul_inv_cancel]
-  rw [← h.ker] at h1
-  obtain ⟨x, hx⟩ := h1
-  have h2 : y (Multiplicative.ofAdd (Multiplicative.toAdd x)) * sc (pr k) ∈ Q.K := by
-    rw [ofAdd_toAdd, hx, inv_mul_cancel_right]; exact hk
-  exact ((h.lev _ _).1 h2).2
-
 theorem unip0Bare (h : UnipotentRadicalData p π s Q P pr sc y Ad) : UnipotentRadicalData p π s Q.bare P.bare pr sc y Ad where
   sec := h.sec
   y_injective := h.y_injective
@@ -1100,8 +1091,6 @@ def jRep (b : ℕ) : Rep.{0} S Γ := Rep.of (X := (Fin (b + 1) → π.ker) → N
       show N.ρ (p * q) (f fun i => kAct hs (p * q)⁻¹ (x i)) =
         N.ρ p (N.ρ q (f fun i => kAct hs q⁻¹ (kAct hs p⁻¹ (x i))))
       simp only [mul_inv_rev, kAct_mul, map_mul, Module.End.mul_apply] }
-theorem jRep_ρ (b : ℕ) (p : Γ) (f : (Fin (b + 1) → π.ker) → N.V) (x) :
-    (jRep hs N b).ρ p f x = N.ρ p (f fun i => kAct hs p⁻¹ (x i)) := rfl
 def alternatingSumLinear (b : ℕ) : ((Fin (b + 1) → π.ker) → N.V) →ₗ[S] ((Fin (b + 2) → π.ker) → N.V) where
   toFun f := IntegralDuality.alternatingFaceSum (b + 1) f
   map_add' f g := funext fun x => by simp [IntegralDuality.alternatingFaceSum, Finset.sum_add_distrib]
@@ -1110,7 +1099,6 @@ def jD (b : ℕ) : jRep hs N b ⟶ jRep hs N (b + 1) := Rep.ofHom ⟨alternating
   show IntegralDuality.alternatingFaceSum (b + 1) (fun y => N.ρ p (f fun i => kAct hs p⁻¹ (y i))) x =
     N.ρ p (IntegralDuality.alternatingFaceSum (b + 1) f fun i => kAct hs p⁻¹ (x i))
   simp only [IntegralDuality.alternatingFaceSum, map_sum, map_zsmul]⟩
-theorem jD_hom_eq_altS (b : ℕ) (f : (Fin (b + 1) → π.ker) → N.V) : (jD hs N b).hom f = IntegralDuality.alternatingFaceSum (b + 1) f := rfl
 theorem jD_comp_jD_eq_zero (b : ℕ) (f) : (jD hs N (b + 1)).hom ((jD hs N b).hom f) = 0 := IntegralDuality.alternatingFaceSum_alternatingFaceSum (b + 1) f
 def zRep (b : ℕ) : Rep.{0} S Γ := repKernel (jD hs N b)
 end toDualNumberHom
@@ -1151,7 +1139,6 @@ def icC (b : ℕ) : Rep.res π (cRep π s N b) ⟶ jRep hs N b := Rep.ofHom
     show N.ρ (s (π γ)) _ = N.ρ γ (N.ρ (γ⁻¹ * s (π γ)) _)
     conv_rhs => rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel_left]
     rfl⟩
-theorem cochainInflation_val (b : ℕ) (v : (uC π N).X b) : (icC hs N b).hom v = v.1 := rfl
 end infl
 section fnc
 variable {S Γ Γ' : Type} [CommRing S] [Group Γ] [Group Γ'] {π : Γ →* Γ'} {s : Γ' →* Γ} (hs : ∀ g, π (s g) = g)
@@ -1160,7 +1147,6 @@ def jMap (b : ℕ) : jRep hs N b ⟶ jRep hs N' b := Rep.ofHom
   ⟨{ toFun := fun f x => u.hom (f x), map_add' := fun f g => funext fun x => map_add _ _ _,
       map_smul' := fun c f => funext fun x => map_smul _ _ _ },
     fun p => LinearMap.ext fun f => funext fun x => Rep.hom_comm_apply u p _⟩
-theorem jMap_val (b : ℕ) (f : (Fin (b + 1) → π.ker) → N.V) (x) : (jMap hs u b).hom f x = u.hom (f x) := rfl
 theorem jMap_comm_differential (b : ℕ) (f) : (jMap hs u (b + 1)).hom ((jD hs N b).hom f) = (jD hs N' b).hom ((jMap hs u b).hom f) :=
   funext fun x => by
     show u.hom (IntegralDuality.alternatingFaceSum (b + 1) f x) = IntegralDuality.alternatingFaceSum (b + 1) (fun y => u.hom (f y)) x
@@ -1179,7 +1165,6 @@ def cMap (b : ℕ) : cRep π s N b ⟶ cRep π s N' b := Rep.ofHom ⟨unipotentC
   Subtype.ext (funext fun y => by
     refine (congrArg u.hom (conjugationCochainMap_val π (𝟙 N) (s g) b v y)).trans ((Rep.hom_comm_apply u _ _).trans ?_)
     exact (conjugationCochainMap_val π (𝟙 N') (s g) b (unipotentCochainLinearMap π u b v) y).symm)⟩
-theorem cMap_val (b : ℕ) (v : (uC π N).X b) (y) : ((cMap π s u b).hom v).1 y = u.hom (v.1 y) := rfl
 theorem cMap_comm_differential (b : ℕ) (v : (uC π N).X b) : (cMap π s u (b + 1)).hom ((cD π s N b).hom v) = (cD π s N' b).hom ((cMap π s u b).hom v) :=
   Subtype.ext (funext fun y => by
     show u.hom ((IntegralDuality.dCo _ _ _ b v).1 y) = (IntegralDuality.dCo _ _ _ b (unipotentCochainLinearMap π u b v)).1 y
@@ -1279,7 +1264,6 @@ def cocycleInflation (b : ℕ) : Rep.res π (aRep π s N b) ⟶ zRep hs N b := R
       have e := (IntegralDuality.dCo_val IntegralDuality.InvariantDownwardFamily.all IntegralDuality.InvariantDownwardFamily.emp (Rep.res π.ker.subtype N) b x.1 y).trans (if_pos trivial)
       exact e.symm.trans h),
     fun γ => LinearMap.ext fun x => Subtype.ext (Rep.hom_comm_apply (icC hs N b) γ x.1)⟩
-theorem cocycleInflation_val (b : ℕ) (x : aRep π s N b) : ((cocycleInflation hs N b).hom x).1 = x.1.1 := rfl
 theorem cocycleInflation_injective (b : ℕ) : Function.Injective (cocycleInflation hs N b).hom := fun x y h => by
   have h' : ((cocycleInflation hs N b).hom x).1 = ((cocycleInflation hs N b).hom y).1 := congrArg Subtype.val h
   exact Subtype.ext (Subtype.ext h')
@@ -1644,9 +1628,6 @@ theorem fm_ak_one_eq_self (v : 𝓕.V N.X) : fm 𝓕.F (ak d N 1) v = v := by
 
 theorem fm_ak_inv_cancel_left {k : 𝒢} (hk : k ∈ d.P.K) (v : 𝓕.V N.X) : fm 𝓕.F (ak d N k⁻¹) (fm 𝓕.F (ak d N k) v) = v := by
   rw [fm_ak_fm_ak_eq_mul d 𝓕 N (inv_mem hk) hk, inv_mul_cancel, fm_ak_one_eq_self]
-
-theorem fm_ak_cancel_inv_left {k : 𝒢} (hk : k ∈ d.P.K) (v : 𝓕.V N.X) : fm 𝓕.F (ak d N k) (fm 𝓕.F (ak d N k⁻¹) v) = v := by
-  rw [fm_ak_fm_ak_eq_mul d 𝓕 N hk (inv_mem hk), mul_inv_cancel, fm_ak_one_eq_self]
 
 theorem evalCochain_mul_mem_level {b : ℕ} (c : (uC d.π (inflatedInducedRep d 𝓕 N)).X b) (h k : 𝒢) (hk : k ∈ d.P.K) (x : Fin (b + 1) → d.π.ker) :
     fm 𝓕.F (ak d N k) (evalAtSection d 𝓕 N c (h * k) x) = evalAtSection d 𝓕 N c h x := by
@@ -2155,13 +2136,6 @@ theorem coBij_holds (hL : T.ShapiroLatticeCohomology) (hS : T.CoSpec) : T.CoBij 
 
 end UnipotentCohomologyStatements
 
-namespace GluingSeparationStatements
-
-theorem glue_holds : T.Glue := UnipotentCohomologyStatements.CoefficientGluing.glue
-
-theorem sep_holds : T.Sep := UnipotentCohomologyStatements.CoefficientSeparation.sep
-
-end GluingSeparationStatements
 end Classicality
 
 end

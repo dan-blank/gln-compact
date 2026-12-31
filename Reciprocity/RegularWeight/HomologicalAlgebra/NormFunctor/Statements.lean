@@ -152,9 +152,6 @@ def iwahoriPowerInvariantsEquiv (hC : IsC 𝒬 J Γ Z 𝒞 e) (n : ℕ) (X : Mod
         rw [e2, e1]
       exact ⟨x, Subtype.ext (Subtype.ext hx)⟩⟩
 
-theorem coe_iwahoriPowerInvariantsEquiv (hC : IsC 𝒬 J Γ Z 𝒞 e) (n : ℕ) (X : ModuleCat.{0} A) (x : ((𝒞.F n).obj X).V) :
-    ((iwahoriPowerInvariantsEquiv hC n X x : _) : Z → CoefficientReduction Λ J n X) = e n X x := rfl
-
 section dc
 variable {F' : Type} [Field F'] [NumberField F'] {q' m' : ℕ}
   {w' : Fin q' → IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F')} {ℋ' : Type} [Group ℋ']

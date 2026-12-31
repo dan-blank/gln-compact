@@ -127,9 +127,6 @@ end PhiModuleTheory.G
 end
 section
 
-end
-section
-
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.W BreuilKisin Polynomial SemistableCompatibility.CoefficientTensorMap SemistableCompatibility.CoefficientTensorInjective
 
@@ -926,7 +923,6 @@ theorem famSt : T.FamSt :=
   famSt_blockC A.exponentialLaws_holds A.logCocycleLaws_holds A.ivP A.sqP A.intP A.lawN A.weilDeligneLaws_holds A.realN A.sStMax A.weilDeligneOfPeriodMatrix_holds
     (fun p _ => galT_of_logCocycleLaws (A.exponentialLaws_holds p) (A.logCocycleLaws_holds p)) (Main1.clJ A.weilDeligneOfPeriodMatrix_holds)
 theorem boxSLaw : T.BoxSLaw := EichlerShimuraIwahori.boxSLaw (Main1.clJ A.weilDeligneOfPeriodMatrix_holds) (Main1.boxReg A.weilDeligneOfPeriodMatrix_holds) semistable_tangentBound
-theorem semistableLinksAtPRefined_holds : T.SemistableLinksAtPRefined := Main1.semistableLinksAtPRefined_of_tangentBound A.weilDeligneOfPeriodMatrix_holds semistable_tangentBound
 end SemistableCompatibility.BlockC
 
 end

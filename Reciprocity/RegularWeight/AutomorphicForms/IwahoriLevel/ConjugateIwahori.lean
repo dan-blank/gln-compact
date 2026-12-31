@@ -707,7 +707,6 @@ def colon (g : T) (P : Submodule T H) : Ideal T where
   zero_mem' := fun y => by rw [mul_zero, zero_smul]; exact P.zero_mem
   smul_mem' := fun c t ht y => by
     rw [smul_eq_mul, mul_left_comm, mul_smul]; exact P.smul_mem c (ht y)
-theorem mem_colon {g t : T} {P : Submodule T H} : t ∈ colon g P ↔ ∀ y : H, (g * t) • y ∈ P := Iff.rfl
 theorem sat_mem (hS : IwahoriLiftingStatements.NatEqUnitMulPrimePow) {p : ℕ} [Fact p.Prime] [Algebra (Ol p) T] (g : T) (n : ℕ) (t : T) (hn : n ≠ 0)
     (h : (n : T) * t ∈ colon g (IntegralDuality.powerTorsionSubmodule (algebraMap (Ol p) T p) H)) :
     t ∈ colon g (IntegralDuality.powerTorsionSubmodule (algebraMap (Ol p) T p) H) := by

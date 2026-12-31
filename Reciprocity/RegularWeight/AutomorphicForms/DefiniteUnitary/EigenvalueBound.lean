@@ -33,7 +33,6 @@ def RightTranslationLinear (J : Finset G) : Module.End K (G → κ' → K) where
   toFun := TT J
   map_add' F F' := by funext x; simp [TT, Finset.sum_add_distrib]
   map_smul' c F := by funext x; simp [TT, Finset.smul_sum]
-theorem rightTranslationLinear_apply (J : Finset G) (F : G → κ' → K) : RightTranslationLinear J F = TT J F := rfl
 variable {j : Γ →* G} {U : Subgroup G} {σ' : (I → GL (Fin N) K) →* Matrix κ' κ' K} {J : Type} {JJ : J → Finset G}
 def HeckeOperatorHypothesis (U : Subgroup G) (JJ : J → Finset G) (κ' : Type) : Prop :=
   ∀ (H : G → κ' → K), (∀ w ∈ U, ∀ g, H (g * w) = H g) → ∀ b,

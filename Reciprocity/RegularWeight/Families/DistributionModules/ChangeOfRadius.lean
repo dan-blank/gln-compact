@@ -219,13 +219,6 @@ theorem am_inj : Function.Injective (algebraMap O E) := fun x y h => by
 
 variable (D) in
 include D in
-theorem am_unit_ne (u : Oˣ) : algebraMap O E u ≠ 0 := by
-  rw [algebraMap_eq_coe_ringEmbedding (D := D)]
-  intro h0
-  exact (Units.map D.oe.toMonoidHom u).ne_zero (Subtype.ext h0)
-
-variable (D) in
-include D in
 theorem isUnitriangular_map_algebraMap {N : ℕ} (y : {x : Fin N × Fin N // x.1 < x.2} → O) : IsUni ((Classicality.upperUnipotentMatrix y).map (algebraMap O E)) := by
   rw [map_unitriangular_eq_unitriangularOfCoords (D := D)]; exact uni_map' _ (isUni_unitriangularOfCoords _)
 

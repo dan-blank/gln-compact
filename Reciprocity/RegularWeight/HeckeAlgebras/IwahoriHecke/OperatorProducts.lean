@@ -23,8 +23,6 @@ def monomialPointOfSet (S : Set (IwahoriCoset v m)) : Gv v m :=
 
 def monomialOrbitRep (β : IwahoriCoset v m) : Gv v m := monomialPointOfSet (iwahoriOrbit β)
 
-theorem mem_iwahoriOrbit_self (β : IwahoriCoset v m) : β ∈ iwahoriOrbit β := ⟨1, one_mem _, one_smul _ _⟩
-
 theorem iwahoriOrbit_eq_of_mem {β β' : IwahoriCoset v m} (h : β' ∈ iwahoriOrbit β) : iwahoriOrbit β' = iwahoriOrbit β := by
   obtain ⟨u, hu, rfl⟩ := h
   ext γ
@@ -368,9 +366,6 @@ def residueUnit₄ (u : Fv v) : (ResidueField (v.adicCompletionIntegers F))ˣ :=
 theorem residueUnit_val₂ {u : Fv v} (h : Valued.v u = 1) : (residueUnit₄ u : ResidueField (v.adicCompletionIntegers F)) = residueOfIntegral u h.le := by
   rw [residueUnit₄, dif_pos h]; rfl
 
-theorem finRes : Finite (ResidueField (v.adicCompletionIntegers F)) :=
-  Nat.finite_of_card_ne_zero (by rw [AutomorphyLiftingStatement.card_res v]; exact absNorm_ne_zero)
-
 theorem unit_lift (x : (ResidueField (v.adicCompletionIntegers F))ˣ) :
     ∃ (y : Fv v) (h : Valued.v y = 1), (x : ResidueField (v.adicCompletionIntegers F)) = residueOfIntegral y h.le := by
   obtain ⟨r, hr⟩ := residue_surjective (x : ResidueField (v.adicCompletionIntegers F))
@@ -529,8 +524,6 @@ section prod
 variable {T ι : Type} [CommRing T] [Fintype ι] {G : ι → Type} [∀ i, Group (G i)] {N : Type} [AddCommGroup N]
   [Module T N] (ρ : Representation T (∀ i, G i) N)
 
-def locR (i : ι) : Representation T (G i) N := MonoidHom.comp ρ (MonoidHom.mulSingle G i)
-
 theorem reps_pi {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} {X : ∀ i, Finset (G i)}
     (hX : ∀ i, IsDoubleCosetTransversal₃ (J i) (J' i) (g i) (X i)) :
     IsDoubleCosetTransversal₃ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g (Fintype.piFinset X) := by
@@ -541,76 +534,10 @@ theorem reps_pi {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} {X : ∀ i, Fins
   funext i
   exact hy' i _ ⟨Fintype.mem_piFinset.1 hz i, hzu i (Set.mem_univ i)⟩
 
-theorem fin_pi {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} (h : ∀ i, Finite (J i ⧸ TameTaylorWilesSystems.cap (J i) (J' i) (g i))) :
-    Finite (Subgroup.pi Set.univ J ⧸ TameTaylorWilesSystems.cap (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g) := by
-  choose X hX using fun i => reps_ex (h i)
-  exact fin_of_reps (reps_pi hX)
-
-theorem heckeOperator_pi_eq_sum {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i} {X : ∀ i, Finset (G i)}
-    (hX : ∀ i, IsDoubleCosetTransversal₃ (J i) (J' i) (g i) (X i)) {x : N} (hx : x ∈ fixedVectors₂ ρ (Subgroup.pi Set.univ J')) :
-    hkG ρ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g x = ∑ f ∈ Fintype.piFinset X, ρ (f * g) x :=
-  heckeOperator_eq_sum_of_transversal ρ (reps_pi hX) hx
-
 theorem reps_self {G₀ : Type} [Group G₀] (U : Subgroup G₀) : IsDoubleCosetTransversal₃ U U 1 ({1} : Finset G₀) := by
   refine ⟨fun x hx => by rw [Finset.mem_singleton.1 hx]; exact U.one_mem, fun u hu => ⟨1, ⟨by simp, by simpa using hu⟩, ?_⟩⟩
   rintro y ⟨hy, -⟩
   exact Finset.mem_singleton.1 hy
-
-theorem heckeOperator_pi_eq_comp_update {J J' : ∀ i, Subgroup (G i)} {g : ∀ i, G i}
-    (hf : ∀ i, Finite (J i ⧸ TameTaylorWilesSystems.cap (J i) (J' i) (g i))) (i₀ : ι) {x : N}
-    (hx : x ∈ fixedVectors₂ ρ (Subgroup.pi Set.univ J')) :
-    hkG ρ (Subgroup.pi Set.univ J) (Subgroup.pi Set.univ J') g x =
-      hkG (locR ρ i₀) (J i₀) (J' i₀) (g i₀)
-        (hkG ρ (Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (Subgroup.pi Set.univ J')
-          (Function.update g i₀ 1) x) := by
-  choose X hX using fun i => reps_ex (hf i)
-  have hX' : ∀ i, IsDoubleCosetTransversal₃ (Function.update J i₀ (J' i₀) i) (J' i) (Function.update g i₀ 1 i)
-      (Function.update X i₀ {1} i) := by
-    intro i
-    by_cases h : i = i₀
-    · subst h; simpa using reps_self (J' i)
-    · simpa [Function.update_of_ne h] using hX i
-  have hfin := fin_of_reps (reps_pi hX')
-  have hy := heckeOperator_mem_fixedSubmodule ρ hx (U := Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (g := Function.update g i₀ 1)
-  have hy' : hkG ρ (Subgroup.pi Set.univ (Function.update J i₀ (J' i₀))) (Subgroup.pi Set.univ J')
-      (Function.update g i₀ 1) x ∈ fixedVectors₂ (locR ρ i₀) (J' i₀) := by
-    refine (mem_fixedSubmodule_iff₂ _).2 fun u hu => (mem_fixedSubmodule_iff₂ ρ).1 hy _ fun i _ => ?_
-    by_cases h : i = i₀
-    · subst h; simpa using hu
-    · simpa [Pi.mulSingle_eq_of_ne h] using Subgroup.one_mem _
-  rw [heckeOperator_eq_sum_of_transversal _ (hX i₀) hy', heckeOperator_pi_eq_sum ρ hX hx, heckeOperator_pi_eq_sum ρ hX' hx]
-  simp only [map_sum]
-  rw [← Finset.sum_product']
-  refine Finset.sum_bij' (fun f _ => (f i₀, Function.update f i₀ 1)) (fun p _ => Function.update p.2 i₀ p.1)
-    ?_ ?_ ?_ ?_ ?_
-  · intro f hf'
-    refine Finset.mem_product.2 ⟨Fintype.mem_piFinset.1 hf' i₀, Fintype.mem_piFinset.2 fun i => ?_⟩
-    by_cases h : i = i₀
-    · subst h; simp
-    · simpa [Function.update_of_ne h] using Fintype.mem_piFinset.1 hf' i
-  · rintro ⟨a, f⟩ hp
-    obtain ⟨h1, h2⟩ := Finset.mem_product.1 hp
-    refine Fintype.mem_piFinset.2 fun i => ?_
-    by_cases h : i = i₀
-    · subst h; simpa using h1
-    · simpa [Function.update_of_ne h] using Fintype.mem_piFinset.1 h2 i
-  · intro f _; simp
-  · rintro ⟨a, f⟩ hp
-    obtain ⟨h1, h2⟩ := Finset.mem_product.1 hp
-    have h3 : f i₀ = 1 := by simpa using Fintype.mem_piFinset.1 h2 i₀
-    refine Prod.ext (by simp) ?_
-    funext i
-    by_cases h : i = i₀
-    · subst h; simp [h3]
-    · simp [Function.update_of_ne h]
-  · intro f _
-    simp only [locR, MonoidHom.comp_apply, MonoidHom.mulSingle_apply]
-    rw [← Module.End.mul_apply, ← map_mul]
-    congr 2
-    funext i
-    by_cases h : i = i₀
-    · subst h; simp
-    · simp [Function.update_of_ne h, Pi.mulSingle_eq_of_ne h]
 
 end prod
 
@@ -655,13 +582,6 @@ theorem diag_inv {x : Gv v m} (hx : x ∈ IwahoriSubgroup₃ v m) (i : Fin m) :
 
 def DiagonalEntriesArePowers (M : ℕ) (g : Gv v m) : Prop := ∀ i, ∃ y : Fv v, Valued.v y = 1 ∧ Valued.v (g.val i i - y ^ M) < 1
 
-theorem dp_congr {g h : Gv v m} (hg : DiagonalEntriesArePowers M g) (e : ∀ i, Valued.v (h.val i i - g.val i i) < 1) : DiagonalEntriesArePowers M h := by
-  intro i
-  obtain ⟨y, hy, hy'⟩ := hg i
-  refine ⟨y, hy, ?_⟩
-  have := valuation_add_lt_one₂ (e i) hy'
-  simpa using this
-
 theorem dp_one : DiagonalEntriesArePowers M (1 : Gv v m) := fun i => ⟨1, by simp, by simp⟩
 
 theorem dp_mul {g h : Gv v m} (hg : g ∈ IwahoriSubgroup₃ v m) (hh : h ∈ IwahoriSubgroup₃ v m) (a : DiagonalEntriesArePowers M g) (b : DiagonalEntriesArePowers M h) : DiagonalEntriesArePowers M (g * h) := by
@@ -698,18 +618,6 @@ theorem mem_iwahoriPowerSubgroup_iff {g : Gv v m} : g ∈ IwahoriPowerSubgroup v
   · exact fun h => ⟨h.1, Subgroup.subset_closure ⟨h.1, h.2⟩⟩
 
 theorem iwahoriPowerSubgroup_le_iwahori : IwahoriPowerSubgroup v m M ≤ IwahoriSubgroup₃ v m := inf_le_left
-
-theorem conj_mem_iwahoriPowerSubgroup {u g : Gv v m} (hu : u ∈ IwahoriSubgroup₃ v m) (hg : g ∈ IwahoriPowerSubgroup v m M) : u * g * u⁻¹ ∈ IwahoriPowerSubgroup v m M := by
-  obtain ⟨hI, hD⟩ := mem_iwahoriPowerSubgroup_iff.1 hg
-  have hui := (IwahoriSubgroup₃ v m).inv_mem hu
-  have hug := (IwahoriSubgroup₃ v m).mul_mem hu hI
-  refine mem_iwahoriPowerSubgroup_iff.2 ⟨(IwahoriSubgroup₃ v m).mul_mem hug hui, dp_congr hD fun i => ?_⟩
-  have e : (u * g * u⁻¹).val i i - g.val i i = ((u * g * u⁻¹).val i i - (u * g).val i i * (u⁻¹).val i i) +
-      (((u * g).val i i - u.val i i * g.val i i) * (u⁻¹).val i i +
-        g.val i i * ((u⁻¹).val i i * u.val i i - 1)) := by ring
-  rw [e]
-  exact valuation_add_lt_one₂ (diag_mul hug hui i) (valuation_add_lt_one₂ (valuation_mul_lt_one_of_lt_of_le (diag_mul hu hI i) ((mem_iwahori_iff₂.1 hui).1 i i).1)
-    (valuation_mul_lt_one_of_le_of_lt (diag_one hI i).le (diag_inv hu i)))
 
 theorem mem_iwahoriPowerSubgroup_of_sub_one {g : Gv v m} (h : ∀ i j, Valued.v ((g.val - 1) i j) < 1) : g ∈ IwahoriPowerSubgroup v m M := by
   have hI : g ∈ IwahoriSubgroup₃ v m := by

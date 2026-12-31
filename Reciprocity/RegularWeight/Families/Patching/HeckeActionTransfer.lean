@@ -63,23 +63,6 @@ def ConeIsoTopNilpotentSummand : Prop := ∀ (A Δ Tp : Type) [CommRing A] [Mono
     (∀ v, ((Ψ (𝔇.alg p yA • v) : N) : 𝒦₀.K j V₀) = (↑(hu.unit⁻¹) * 𝔇.utT p t - 1) • (Ψ v : 𝒦₀.K j V₀)) ∧
     ∀ (z : 𝔇.Tr p →+* Ql p) (ξ : Ideal (𝔇.Tr p)) (_ : ξ.IsPrime), ξ ≤ RingHom.ker z →
       ‖z (𝔇.utT p t) / z (𝔇.alg p u₀) - 1‖ < 1 → lgP ξ C = 0
-def PlainConeAlgebraComparison : Prop := ∀ (T A : Type) [CommRing T] [CommRing A] (Ob : Type 1) (𝒦₀ 𝒦 : DeltaFunctor T Ob) (V₀ Vy : Ob)
-  (α : A →+* T) (p : ℕ) [Fact p.Prime] (A₀ : Subring A) (yA : A) (S : Subring T) (uT u0 : T) (δ : ℕ) (hu : IsUnit u0),
-  IsUnit ((p : ℕ) : T) → (∀ a ∈ A₀, α a ∈ S) → (∀ a : A, ∃ b ∈ A₀, ∃ c : A, a = b + yA * c) → uT ∈ S →
-  ↑(hu.unit⁻¹) ∈ S → (∀ j, IsFiniteAfterInvertingP α p (𝒦₀.K j V₀)) → (∀ j, IsFiniteAfterInvertingP α p (𝒦.K j Vy)) →
-  (∀ j (v : 𝒦₀.K j V₀), α yA • v = 0) →
-  (∀ x : T, ∃ s ∈ S, ∀ j (v : 𝒦₀.K j V₀), x • v = s • v) → (∀ x : T, ∃ s ∈ S, ∀ j (v : 𝒦.K j Vy), x • v = s • v) →
-  Subsingleton (𝒦.K 0 Vy) →
-  (∀ (z' : T →+* Ql p) (ξ : Ideal T) (_ : ξ.IsPrime), ξ ≤ RingHom.ker z' → (∃ j, lgP ξ (𝒦.K j Vy) ≠ 0) →
-    ‖z' (α yA)‖ < 1) →
-  (∀ j, ∃ (N C : Submodule T (𝒦₀.K j V₀)) (Ψ : 𝒦.K (j + 1) Vy ≃+ N), IsCompl N C ∧
-    (∀ s ∈ S, ∀ v, ((Ψ (s • v) : N) : 𝒦₀.K j V₀) = s • (Ψ v : 𝒦₀.K j V₀)) ∧
-    (∀ v, ((Ψ (α yA • v) : N) : 𝒦₀.K j V₀) = (↑(hu.unit⁻¹) * uT - 1) • (Ψ v : 𝒦₀.K j V₀)) ∧
-    ∀ (z : T →+* Ql p) (ξ : Ideal T) (_ : ξ.IsPrime), ξ ≤ RingHom.ker z → ‖z uT / z u0 - 1‖ < 1 → lgP ξ C = 0) →
-  (∀ (z : T →+* Ql p), z (α yA) = 0 → ‖z uT / z u0 - 1‖ < 1 → Good 𝒦₀ V₀ (RingHom.ker z) δ →
-    ∃ z' : T →+* Ql p, (∀ s ∈ S, z' s = z s) ∧ z' (α yA) = z uT / z u0 - 1 ∧ Good 𝒦 Vy (RingHom.ker z') δ) ∧
-  ∀ (z' : T →+* Ql p), Good 𝒦 Vy (RingHom.ker z') δ →
-    ∃ z : T →+* Ql p, (∀ s ∈ S, z s = z' s) ∧ z (α yA) = 0 ∧ Good 𝒦₀ V₀ (RingHom.ker z) δ
 end T
 end ChangeOfWeight
 end
@@ -117,73 +100,6 @@ theorem mem_of_lengthAtPrime_ne_zero (ξ : Ideal T) [ξ.IsPrime] (X : Type) [Add
     (h : lgP ξ X ≠ 0) (x : T) (hx : ∀ v : X, x • v = 0) : x ∈ ξ := by
   by_contra hn
   exact h ((lengthAtPrime_eq_zero_iff ξ X).2 fun m => ⟨x, hn, hx m⟩)
-
-theorem lengthAtPrime_eq_of_isCompl (ξ : Ideal T) [ξ.IsPrime] (M : Type) [AddCommGroup M] [Module T M]
-    (N C : Submodule T M) (hNC : IsCompl N C) (hC : lgP ξ C = 0) : lgP ξ M = lgP ξ N := by
-  have hC' := (lengthAtPrime_eq_zero_iff ξ C).1 hC
-  let f := LocalizedModule.map ξ.primeCompl N.subtype
-  have hinj : Function.Injective f := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro a ha
-    induction a using LocalizedModule.induction_on with
-    | h n s =>
-      have h1 : f (LocalizedModule.mk n s) = LocalizedModule.mk (n : M) s := by
-        simp [f, LocalizedModule.map_mk]
-      rw [h1, ← LocalizedModule.zero_mk s, LocalizedModule.mk_eq] at ha
-      obtain ⟨u, hu⟩ := ha
-      rw [← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
-      refine ⟨u, ?_⟩
-      apply Subtype.ext
-      simpa using hu
-  have hsurj : Function.Surjective f := by
-    intro a
-    induction a using LocalizedModule.induction_on with
-    | h m s =>
-      have hm : m ∈ N ⊔ C := by rw [hNC.sup_eq_top]; trivial
-      obtain ⟨n, hn, c, hc, rfl⟩ := Submodule.mem_sup.1 hm
-      obtain ⟨t, ht, htc⟩ := hC' ⟨c, hc⟩
-      have htc' : t • c = 0 := by
-        have := congrArg Subtype.val htc
-        simpa using this
-      refine ⟨LocalizedModule.mk ⟨n, hn⟩ s, ?_⟩
-      simp only [f, LocalizedModule.map_mk, Submodule.subtype_apply]
-      rw [LocalizedModule.mk_eq]
-      refine ⟨⟨t, ht⟩, ?_⟩
-      simp only [Submonoid.smul_def, smul_add]
-      rw [smul_comm (t : T) (s : T) c, htc', smul_zero, add_zero]
-  unfold lgP
-  exact ((LinearEquiv.ofBijective f ⟨hinj, hsurj⟩).length_eq).symm
-
-theorem dim_eq (S : Subring T) (ξ ξ' : Ideal T) [ξ.IsPrime] [ξ'.IsPrime]
-    (h1 : ∀ x : T, ∃ s ∈ S, x - s ∈ ξ) (h2 : ∀ x : T, ∃ s ∈ S, x - s ∈ ξ')
-    (hS : ∀ s ∈ S, s ∈ ξ ↔ s ∈ ξ') : ringKrullDim (T ⧸ ξ) = ringKrullDim (T ⧸ ξ') := by
-  let φ : S →+* T ⧸ ξ := (Ideal.Quotient.mk ξ).comp S.subtype
-  let φ' : S →+* T ⧸ ξ' := (Ideal.Quotient.mk ξ').comp S.subtype
-  have sφ : Function.Surjective φ := by
-    intro q
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
-    obtain ⟨s, hs, hx⟩ := h1 x
-    refine ⟨⟨s, hs⟩, ?_⟩
-    simp only [φ, RingHom.comp_apply, Subring.subtype_apply]
-    rw [Ideal.Quotient.eq, ← neg_sub]
-    exact ξ.neg_mem hx
-  have sφ' : Function.Surjective φ' := by
-    intro q
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
-    obtain ⟨s, hs, hx⟩ := h2 x
-    refine ⟨⟨s, hs⟩, ?_⟩
-    simp only [φ', RingHom.comp_apply, Subring.subtype_apply]
-    rw [Ideal.Quotient.eq, ← neg_sub]
-    exact ξ'.neg_mem hx
-  have hk : RingHom.ker φ = RingHom.ker φ' := by
-    ext s
-    simp only [RingHom.mem_ker, φ, φ', RingHom.comp_apply, Subring.subtype_apply,
-      Ideal.Quotient.eq_zero_iff_mem]
-    exact hS s s.2
-  let e : T ⧸ ξ ≃+* T ⧸ ξ' :=
-    ((RingHom.quotientKerEquivOfSurjective sφ).symm.trans (Ideal.quotEquivOfEq hk)).trans
-      (RingHom.quotientKerEquivOfSurjective sφ')
-  exact ringKrullDim_eq_of_ringEquiv e
 
 end PlainFunctorLocalLength
 end ChangeOfWeight
@@ -365,11 +281,6 @@ def psSer (R X : Type) [CommRing R] [AddCommGroup X] [Module R X] (P : ℕ → R
 section
 variable {A Δ Tp : Type} [CommRing A] [Monoid Δ] [One Tp] {U : Ultrafilter ℕ}
 
-def sR (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) (A₀ : Subring A) (B : ∀ n, Subring (𝔇.H n)) (u₀ : A)
-    (hu : IsUnit (𝔇.alg p u₀)) : Subring (𝔇.Tr p) :=
-  Subring.closure ((𝔇.alg p '' (A₀ : Set A)) ∪ {x | ∃ g : ∀ n, 𝔇.H n, (∀ n, g n ∈ B n) ∧ x = algebraMap _ (𝔇.Tr p) g} ∪
-      (Set.range (𝔇.utT p) ∪ {↑(hu.unit⁻¹), (IsLocalization.Away.invSelf ((p : ℕ) : ∀ n, 𝔇.H n) : 𝔇.Tr p)}))
-
 abbrev DegreeLimitModule (𝔇 : PatchedFunctor A Δ Tp U) (M : ProfiniteCoefficientModule A Δ) (j : ℕ) : Type := ↥(Pk.plainCohomologySystem 𝔇 M j).lim
 
 def Hyp (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) (𝒦₀ 𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (t : Tp) (u₀ yA : A)
@@ -421,30 +332,6 @@ def PiPow : Prop := ∀ (A Δ Tp : Type) [CommRing A] [Monoid Δ] [One Tp] (U : 
     ∀ g : ∀ n, 𝔇.H n, ∃ P : ℕ → ∀ n, 𝔇.H n, (∀ i n, P i n ∈ Algebra.adjoin (B n) (Set.range (𝔇.ut n))) ∧
       ∀ v, Θ (g • v) = LocalizedLimitAnnihilation.psSer (∀ n, 𝔇.H n) (LocalizedLimitAnnihilation.DegreeLimitModule 𝔇 V₀ j) P (Θ v)
 
-def PiDec : Prop := PiCone → PiPow → ∀ (A Δ Tp : Type) [CommRing A] [Monoid Δ] [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) [Fact p.Prime] (𝒦₀ 𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (t : Tp) (u₀ yA : A)
-  (Vy V₀ : ProfiniteCoefficientModule A Δ) (A₀ : Subring A) (B : ∀ n, Subring (𝔇.H n)) (eV : Vy.X ≃+ (ℕ → V₀.X)),
-  LocalizedLimitAnnihilation.Hyp 𝔇 p 𝒦₀ 𝒦 t u₀ yA Vy V₀ A₀ B eV → ∀ (hu : IsUnit (𝔇.alg p u₀)),
-  Subsingleton (𝒦.K 0 Vy) ∧
-  ∀ j, ∃ (N C : Submodule (𝔇.Tr p) (𝒦₀.K j V₀)) (Ψ : 𝒦.K (j + 1) Vy ≃+ N), IsCompl N C ∧
-    (∀ s ∈ LocalizedLimitAnnihilation.sR 𝔇 p A₀ B u₀ hu, ∀ v, ((Ψ (s • v) : N) : 𝒦₀.K j V₀) = s • (Ψ v : 𝒦₀.K j V₀)) ∧
-    (∀ v, ((Ψ (𝔇.alg p yA • v) : N) : 𝒦₀.K j V₀) = (↑(hu.unit⁻¹) * 𝔇.utT p t - 1) • (Ψ v : 𝒦₀.K j V₀)) ∧
-    ∀ (z : 𝔇.Tr p →+* Ql p) (ξ : Ideal (𝔇.Tr p)) (_ : ξ.IsPrime), ξ ≤ RingHom.ker z →
-      ‖z (𝔇.utT p t) / z (𝔇.alg p u₀) - 1‖ < 1 → lgP ξ C = 0
-
-def PiAct : Prop := PiCone → PiPow → ∀ (A Δ Tp : Type) [CommRing A] [Monoid Δ] [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) [Fact p.Prime] (𝒦₀ 𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (t : Tp) (u₀ yA : A)
-  (Vy V₀ : ProfiniteCoefficientModule A Δ) (A₀ : Subring A) (B : ∀ n, Subring (𝔇.H n)) (eV : Vy.X ≃+ (ℕ → V₀.X)),
-  LocalizedLimitAnnihilation.Hyp 𝔇 p 𝒦₀ 𝒦 t u₀ yA Vy V₀ A₀ B eV → ∀ (hu : IsUnit (𝔇.alg p u₀)),
-  (∀ x : 𝔇.Tr p, ∃ s ∈ LocalizedLimitAnnihilation.sR 𝔇 p A₀ B u₀ hu, ∀ j (v : 𝒦₀.K j V₀), x • v = s • v) ∧
-  (∀ x : 𝔇.Tr p, ∃ s ∈ LocalizedLimitAnnihilation.sR 𝔇 p A₀ B u₀ hu, ∀ j (v : 𝒦.K j Vy), x • v = s • v)
-
-def PiPt : Prop := PiCone → PiPow → ∀ (A Δ Tp : Type) [CommRing A] [Monoid Δ] [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (p : ℕ) [Fact p.Prime] (𝒦₀ 𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (t : Tp) (u₀ yA : A)
-  (Vy V₀ : ProfiniteCoefficientModule A Δ) (A₀ : Subring A) (B : ∀ n, Subring (𝔇.H n)) (eV : Vy.X ≃+ (ℕ → V₀.X)),
-  LocalizedLimitAnnihilation.Hyp 𝔇 p 𝒦₀ 𝒦 t u₀ yA Vy V₀ A₀ B eV → IsUnit (𝔇.alg p u₀) →
-  ∀ (z' : 𝔇.Tr p →+* Ql p) (ξ : Ideal (𝔇.Tr p)) (_ : ξ.IsPrime), ξ ≤ RingHom.ker z' →
-    (∃ j, lgP ξ (𝒦.K j Vy) ≠ 0) → ‖z' (𝔇.alg p yA)‖ < 1
 end T
 end ChangeOfWeight
 end
@@ -519,98 +406,6 @@ theorem lengthAtPrime_eq_krullDim_saturated (ξ : Ideal T) [ξ.IsPrime] (X : Typ
     (lgP ξ X : WithBot ℕ∞) = Order.krullDim {N : Submodule T X // IsSaturatedAwayPrime ξ N} := by
   unfold lgP
   rw [Module.coe_length, Order.krullDim_eq_of_orderIso (satIso ξ X)]
-
-end PlainFunctorLocalLength
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-namespace PlainFunctorLocalLength
-
-variable {T : Type} [CommRing T]
-
-theorem symm_smul {X Y : Type} [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (S : Subring T) (Ψ : X ≃+ Y) (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) :
-    ∀ s ∈ S, ∀ v, Ψ.symm (s • v) = s • Ψ.symm v := by
-  intro s hs v
-  apply Ψ.injective
-  rw [hΨ s hs, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply]
-
-def preSub {X Y : Type} [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (S : Subring T) (Ψ : X ≃+ Y) (hY : ∀ x : T, ∃ s ∈ S, ∀ v : Y, x • v = s • v)
-    (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) (N : Submodule T X) : Submodule T Y where
-  carrier := {y | Ψ.symm y ∈ N}
-  add_mem' := by
-    intro a b ha hb
-    simp only [Set.mem_ofPred_eq, map_add] at ha hb ⊢
-    exact N.add_mem ha hb
-  zero_mem' := by simp
-  smul_mem' := by
-    intro x y hy
-    obtain ⟨s, hs, hsx⟩ := hY x
-    simp only [Set.mem_ofPred_eq] at hy ⊢
-    rw [hsx, symm_smul S Ψ hΨ s hs]
-    exact N.smul_mem s hy
-
-theorem mem_preSub {X Y : Type} [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (S : Subring T) (Ψ : X ≃+ Y) (hY : ∀ x : T, ∃ s ∈ S, ∀ v : Y, x • v = s • v)
-    (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) (N : Submodule T X) (y : Y) :
-    y ∈ preSub S Ψ hY hΨ N ↔ Ψ.symm y ∈ N := Iff.rfl
-
-theorem sat_preSub {X Y : Type} [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (S : Subring T) (ξX ξY : Ideal T) (Ψ : X ≃+ Y)
-    (hY : ∀ x : T, ∃ s ∈ S, (∀ v : Y, x • v = s • v) ∧ (x ∈ ξY ↔ s ∈ ξY))
-    (hS : ∀ s ∈ S, s ∈ ξX → s ∈ ξY)
-    (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) (N : Submodule T X) (hN : IsSaturatedAwayPrime ξX N) :
-    IsSaturatedAwayPrime ξY (preSub S Ψ (fun x => (hY x).imp fun s h => ⟨h.1, h.2.1⟩) hΨ N) := by
-  intro m t ht htm
-  obtain ⟨s, hs, hsx, hsi⟩ := hY t
-  rw [mem_preSub, hsx, symm_smul S Ψ hΨ s hs] at htm
-  rw [mem_preSub]
-  refine hN _ s ?_ htm
-  intro h
-  exact ht (hsi.2 (hS s hs h))
-
-def satMap {X Y : Type} [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (S : Subring T) (ξX ξY : Ideal T) (Ψ : X ≃+ Y)
-    (hX : ∀ x : T, ∃ s ∈ S, (∀ v : X, x • v = s • v) ∧ (x ∈ ξX ↔ s ∈ ξX))
-    (hY : ∀ x : T, ∃ s ∈ S, (∀ v : Y, x • v = s • v) ∧ (x ∈ ξY ↔ s ∈ ξY))
-    (hS : ∀ s ∈ S, s ∈ ξX ↔ s ∈ ξY)
-    (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) :
-    {N : Submodule T X // IsSaturatedAwayPrime ξX N} ≃o {N : Submodule T Y // IsSaturatedAwayPrime ξY N} where
-  toFun N := ⟨_, sat_preSub S ξX ξY Ψ hY (fun s hs => (hS s hs).1) hΨ N.1 N.2⟩
-  invFun N := ⟨_, sat_preSub S ξY ξX Ψ.symm hX (fun s hs => (hS s hs).2)
-    (symm_smul S Ψ hΨ) N.1 N.2⟩
-  left_inv N := by
-    apply Subtype.ext
-    ext x
-    simp [mem_preSub]
-  right_inv N := by
-    apply Subtype.ext
-    ext x
-    simp [mem_preSub]
-  map_rel_iff' := by
-    intro a b
-    constructor
-    · intro h x hx
-      have h1 : Ψ x ∈ preSub S Ψ (fun x => (hY x).imp fun s h => ⟨h.1, h.2.1⟩) hΨ a.1 := by
-        rw [mem_preSub, AddEquiv.symm_apply_apply]; exact hx
-      have h2 : Ψ.symm (Ψ x) ∈ b.1 := h h1
-      rwa [AddEquiv.symm_apply_apply] at h2
-    · intro h x hx
-      exact h hx
-
-theorem lengthAtPrime_eq_of_addEquiv (S : Subring T) (ξX ξY : Ideal T) [ξX.IsPrime] [ξY.IsPrime]
-    (X Y : Type) [AddCommGroup X] [Module T X] [AddCommGroup Y] [Module T Y]
-    (hX : ∀ x : T, ∃ s ∈ S, (∀ v : X, x • v = s • v) ∧ (x ∈ ξX ↔ s ∈ ξX))
-    (hY : ∀ x : T, ∃ s ∈ S, (∀ v : Y, x • v = s • v) ∧ (x ∈ ξY ↔ s ∈ ξY))
-    (hS : ∀ s ∈ S, s ∈ ξX ↔ s ∈ ξY)
-    (Ψ : X ≃+ Y) (hΨ : ∀ s ∈ S, ∀ v, Ψ (s • v) = s • Ψ v) : lgP ξX X = lgP ξY Y := by
-  apply WithBot.coe_injective
-  rw [lengthAtPrime_eq_krullDim_saturated, lengthAtPrime_eq_krullDim_saturated, Order.krullDim_eq_of_orderIso (satMap S ξX ξY Ψ hX hY hS hΨ)]
 
 end PlainFunctorLocalLength
 end ChangeOfWeight

@@ -6,9 +6,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.Reciprocity
 section
 namespace ReciprocityAssembly
 open RegularReciprocity RegularReciprocity.St
-theorem global_reciprocity_regular_weight : RegularGlobalReciprocity .dR ∧ RegularGlobalReciprocity .pst ∧ ReciprocityBijection .dR ∧ ReciprocityBijection .pst :=
-  have h := top weight
-  ⟨h.2.2.2.1, h.2.2.1, h.2.1, h.1⟩
 theorem r2 : ((∀ k, FontaineMazurIrreducible k) ∧ GaloisRepresentationIrreducible ∧ GaloisRepresentationGeometric .pst ∧ GaloisRepresentationGeometric .dR ∧ RegularGlobalReciprocity .pst ∧ RegularGlobalReciprocity .dR ∧ ReciprocityBijection .pst ∧ ReciprocityBijection .dR ∧ AutomorphyPotCrystalline ∧ PotCrystallineBijection ∧
       ∀ k, PureHodgeTateWeights k ∧ OddSign k ∧ OddTwo k ∧ LocalGlobal₂.OddCases k) ∧
     (CrystallineFrobeniusMatch ∧ CrystallineFrobeniusUnramifiedOverP ∧ LocalGlobalSemisimpleAtP) ∧

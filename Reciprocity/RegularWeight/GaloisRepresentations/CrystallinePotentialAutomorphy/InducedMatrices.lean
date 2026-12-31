@@ -368,9 +368,6 @@ def te {a b : ℕ} (X : GL (Fin b) (Ql p)) : (Fin (a * b) → Ql p) ≃ₗ[Ql p]
     (by rw [← Matrix.mulVecLin_mul, ← finKronecker_mul, one_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, finKronecker_one,
       Matrix.mulVecLin_one])
 
-theorem te_apply_eq {a b : ℕ} (X : GL (Fin b) (Ql p)) (v : Fin (a * b) → Ql p) :
-    te (a := a) X v = kr 1 X.val *ᵥ v := rfl
-
 def eqv (e : Fin N ≃ I × Fin d) (m : ℕ) (A : Rep m (Ol p)) (σ : I → G) :
     (Fin (N * m) → Ql p) ≃ₗ[Ql p] I → Fin (d * m) → Ql p :=
   (LinearEquiv.funCongrLeft (Ql p) (Ql p) (ix e m).symm).trans

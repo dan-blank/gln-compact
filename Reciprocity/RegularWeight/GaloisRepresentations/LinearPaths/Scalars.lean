@@ -382,11 +382,6 @@ instance : LieAlgebra ℚ_[l] (LA S hS) where
   toModule := inferInstance
   lie_smul a x y := LA.ext (by simp [mul_smul_comm, smul_mul_assoc, smul_sub])
 
-def vL : LA S hS →ₗ[ℚ_[l]] (∀ i, Matrix (Fin (n i)) (Fin (n i)) (Ql l)) where
-  toFun := LA.v
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 end
 
 end FramedDeformation.LpScD
@@ -717,9 +712,6 @@ def CharacterWeightSpace (χ : Module.Dual (Ql l) A) : Submodule (Ql l) (Fin m �
   zero_mem' a := by simp
   smul_mem' c v hv a := by
     rw [map_smul, hv a, smul_comm]
-
-theorem mem_Wt {χ : Module.Dual (Ql l) A} {v : Fin m → Ql l} :
-    v ∈ CharacterWeightSpace A χ ↔ ∀ a : A, (a : Module.End (Ql l) (Fin m → Ql l)) v = χ a • v := Iff.rfl
 
 theorem T_Wt (k : K) (χ : Module.Dual (Ql l) A) {v : Fin m → Ql l} (hv : v ∈ CharacterWeightSpace A χ) :
     T ρ k v ∈ CharacterWeightSpace A (χ.comp (cA A hst k⁻¹)) := by

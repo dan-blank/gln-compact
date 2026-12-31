@@ -217,8 +217,6 @@ variable {x : LF} {m n : ℕ}
 theorem flat_rho_weilIso_eq {n : ℕ} (M : LocalFieldModel x) (V : WD x n) (w : x.W) : (M.fl V).ρ (M.θ w) = V.ρ w := by
   simp [LocalFieldModel.fl]
 
-theorem flat_monodromy {n : ℕ} (M : LocalFieldModel x) (V : WD x n) : (M.fl V).N = V.N := rfl
-
 theorem iSup_range_flat (M : LocalFieldModel x) (U : WD x n) (j : Matrix (Fin n) (Fin m) ℂ) :
     ⨆ w, LinearMap.range ((M.fl U).ρ w * j).mulVecLin = ⨆ w, LinearMap.range (U.ρ w * j).mulVecLin := by
   refine (Equiv.iSup_congr M.θ.toEquiv fun w => ?_).symm

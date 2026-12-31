@@ -11,8 +11,6 @@ variable {a b u C : ℝ} {k l D E : ℝ → ℝ}
 
 def conv (k D : ℝ → ℝ) (u : ℝ) : ℝ := ∫ v, k v * D (u - v)
 
-theorem conv_eq_convolution (k D : ℝ → ℝ) : conv k D = k ⋆[ContinuousLinearMap.mul ℝ ℝ] D := rfl
-
 theorem conv_comm (k D : ℝ → ℝ) : conv k D = conv D k := by
   ext u
   rw [conv, ← integral_sub_left_eq_self _ _ u]
@@ -51,12 +49,6 @@ theorem conv_eq_zero_of_ge (hk : ∀ v, a < v → k v = 0) (hD : ∀ v, b ≤ v 
   obtain lt | le := lt_or_ge a v
   exacts [mul_eq_zero_of_left (hk v lt) _, mul_eq_zero_of_right _ (hD _ (by linarith))]
 
-theorem conv_eq_zero_of_le (hk : ∀ v < a, k v = 0) (hD : ∀ v ≤ b, D v = 0)
-    (hu : u ≤ a + b) : conv k D u = 0 := by
-  refine integral_eq_zero_of_ae (.of_forall fun v => ?_)
-  obtain lt | le := lt_or_ge v a
-  exacts [mul_eq_zero_of_left (hk v lt) _, mul_eq_zero_of_right _ (hD _ (by linarith))]
-
 theorem transform_conv {s : ℂ} (hk : Integrable fun u : ℝ => k u * Complex.exp (s * u))
     (hD : Integrable fun u : ℝ => D u * Complex.exp (s * u)) :
     transform (conv k D) s = transform k s * transform D s := by
@@ -75,9 +67,6 @@ theorem hat_conv (hk : Regular k) (hD : Regular D) (t : ℝ) :
 
 theorem deg_conv (hk : Integrable k) (hD : Integrable D) : deg (conv k D) = deg k * deg D :=
   integral_convolution (ContinuousLinearMap.mul ℝ ℝ) hk hD
-
-theorem wt_conv (hk : Regular k) (hD : Regular D) : wt (conv k D) = wt k * wt D := by
-  simp only [← deg_reflect, reflect_conv, deg_conv hk.reflect.integrable hD.reflect.integrable]
 
 theorem envelope_mul_envelope_le (u v : ℝ) : envelope u * envelope v ≤ envelope (u + v) := by
   simp only [envelope, ← exp_add, exp_le_exp]
@@ -100,11 +89,6 @@ namespace IsTest
 theorem integrable_conv (hk : IsTest k) (hD : LocallyIntegrable D) (u : ℝ) :
     Integrable fun v => k v * D (u - v) :=
   hk.2.convolutionExists_left (ContinuousLinearMap.mul ℝ ℝ) hk.continuous hD u
-
-theorem conv_add_left (hk : IsTest k) (hl : IsTest l) (hD : LocallyIntegrable D) :
-    conv (k + l) D = conv k D + conv l D := by
-  ext u
-  simp [conv, add_mul, integral_add (hk.integrable_conv hD u) (hl.integrable_conv hD u)]
 
 theorem conv_sub_left (hk : IsTest k) (hl : IsTest l) (hD : LocallyIntegrable D) :
     conv (k - l) D = conv k D - conv l D := by

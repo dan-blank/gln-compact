@@ -42,13 +42,6 @@ theorem isEntry_order_coord (b : R.Γ) (i : R.Index) : DeRham.Integral.IsEntry R
   rw [← mul_assoc, R.tr_mul_comm]
   simp [tr, mul_assoc]
 
-theorem ker_le_ker_sampleLattice : R.ρ.ker ≤ R.sampleLattice.ker := fun g (hg : R.ρ g = 1) => by
-  rw [MonoidHom.mem_ker, ← R.sampleLattice.map_one]
-  refine Matrix.ext fun i j => ?_
-  have same : R.copy g = R.copy 1 := R.copy_eq_copy_iff_matrixMod.2 (by simp [matrixMod, hg])
-  rw [sampleLattice_apply, sampleLattice_apply, same]
-  exact if_congr .rfl (R.cancel_pow (by simp [pow_mul_coord, tr, hg])) rfl
-
 def spanning (i : R.Copy × R.Index) : R.Sample n := R.vec n i.1 (R.order.basis i.2)
 
 theorem vec_eq_sum_spanning (c : R.Copy) (g : R.Γ) :

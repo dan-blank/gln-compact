@@ -327,7 +327,6 @@ def TermBd : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (k : Fld) (P : Ideal
   (PerfectRingCohomology.deg l k P * (m * (m - 1) / 2) ≤ PerfectRingCohomology.dm m k P h - m ^ 2 → Regular m P h)
 def DegSum : Prop := ∀ (l : ℕ) [Fact l.Prime] (L' : Fld) (ι : Type) [Fintype ι] (P : ι → Ideal Zb),
   Fd L' → Adm l L' P → ∑ i, PerfectRingCohomology.deg l L' (P i) ≤ Module.finrank ℚ (kp L')
-def GalStep : Prop := ∀ (L L' : Fld) (s : G), Fd L → Fd L' → L ≤ L' → s ∈ Gal (kp L') → s ∈ Gal L → s ∈ Gal L'
 def TrIn : Prop := ∀ (l : ℕ) [Fact l.Prime] (m : ℕ) (L' : Fld) (P : Ideal Zb) (σ : Rep m (Ol l)) (s : G),
   Fd L' → P.IsMaximal → (l : Zb) ∈ P → s ∈ Gal L' → IsRep (Gal L') σ →
   PadicHodge.D.dR m l L' P σ (hty m L' P σ) → PadicHodge.D.dR m l L' (s • P) σ (hty m L' (s • P) σ) →
@@ -524,9 +523,6 @@ theorem adm_reps {l : ℕ} {L' : Fld} {ι : Type} [Fintype ι] {P : ι → Ideal
 
 end FramedDeformation.AdmissibleRepresentatives
 
-theorem FramedDeformation.AcSt.galStep_holds : FramedDeformation.AcSt.GalStep := fun _ _ _ hL hL' h hs1 hs2 =>
-  PolarisedDeformation.hu.cm_key hL hL' h ⟨hs1, hs2⟩
-
 theorem FramedDeformation.AcSt.degSum_holds : FramedDeformation.AcSt.DegSum := by
   intro l _ L' ι _ P hL' hA
   have hs : ∀ Q ∈ Finset.univ.image P, (l : Zb) ∈ Q → Spl L' Q := fun Q hQ _ => by
@@ -659,8 +655,6 @@ theorem termBd : FramedDeformation.AcSt.TermBd := by
 end FramedDeformation.TermBoundEmbedding
 end
 section
-
-theorem FramedDeformation.AcSt.invBd_holds : FramedDeformation.AcSt.InvBd := FramedDeformation.InversionCountBound.invBd
 
 theorem FramedDeformation.AcSt.termBd_holds : FramedDeformation.AcSt.TermBd := FramedDeformation.TermBoundEmbedding.termBd
 

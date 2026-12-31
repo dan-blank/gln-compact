@@ -957,9 +957,6 @@ theorem l_zero (c : Cy) : (c.L.l : c.κ) = 0 := by
   have := (residue_eq_zero_iff _).2 ((mem_maximalIdeal _).2 h2)
   simpa using this
 
-theorem sysAt_W₂ (R : GoodReductionInfiniteLevelPoints c) (a : c.ι) (p : R.P) : (sysAt R a).W₂ p = R.W₂ p a := rfl
-theorem sysAt_W₁ (R : GoodReductionInfiniteLevelPoints c) (a : c.ι) (p : R.P) : (sysAt R a).W₁ p = R.W₁ p a := rfl
-
 theorem v_l_le (a : c.ι) : Valued.v (c.L.l : DefiniteUnitaryGroup.Ew c.E (c.v a)) ≤ 1 := by
   rw [(c.lw a).deg.2]; exact le_of_lt JumpCoordinateCovering.exp_lt
 

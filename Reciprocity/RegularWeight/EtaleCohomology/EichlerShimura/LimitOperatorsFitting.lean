@@ -146,70 +146,10 @@ def IdentityCorrespondences (M : IwahoriLevelModel T E₀ K ψ v c) : Option (Le
 def correspondenceFirstLeg (M : IwahoriLevelModel T E₀ K ψ v c) : ∀ o, IdentityCorrespondences M o ⟶ GeometricLevelVariety T M.K'
   | none => pullback.fst M.π M.π ≫ 𝟙 _
   | some q => tK T (rep M q) M.K' M.K' (admissible_of_mem_level M (rep_mem M q))
-def correspondenceSecondLeg (M : IwahoriLevelModel T E₀ K ψ v c) : ∀ o, IdentityCorrespondences M o ⟶ GeometricLevelVariety T M.K'
-  | none => pullback.snd M.π M.π ≫ 𝟙 _
-  | some _ => 𝟙 _
 def rq (M : IwahoriLevelModel T E₀ K ψ v c) : Option (LevelQuotient₂ M) → ℤ
   | none => 1
   | some _ => -1
 
-theorem isFinite_correspondenceSecondLeg (M : IwahoriLevelModel T E₀ K ψ v c) (o : Option (LevelQuotient₂ M)) : IsFinite (correspondenceSecondLeg M o) := by
-  cases o with
-  | none =>
-    have : IsFinite (pullback.snd M.π M.π) :=
-      MorphismProperty.of_isPullback (P := @IsFinite) (IsPullback.of_hasPullback M.π M.π) M.fin
-    exact (inferInstance : IsFinite (pullback.snd M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')))
-  | some q => exact (inferInstance : IsFinite (𝟙 (GeometricLevelVariety T M.K')))
-theorem etale_correspondenceSecondLeg (M : IwahoriLevelModel T E₀ K ψ v c) (o : Option (LevelQuotient₂ M)) : Etale (correspondenceSecondLeg M o) := by
-  cases o with
-  | none =>
-    have : Etale (pullback.snd M.π M.π) :=
-      MorphismProperty.of_isPullback (P := @Etale) (IsPullback.of_hasPullback M.π M.π) M.et
-    exact (inferInstance : Etale (pullback.snd M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')))
-  | some q => exact (inferInstance : Etale (𝟙 (GeometricLevelVariety T M.K')))
-
-theorem I1 (M : IwahoriLevelModel T E₀ K ψ v c) [Fintype (LevelQuotient₂ M)] (hG : Function.Injective (NearbyCycles.IntegralModel₂.Pt.gen : M.S.X.Pt → _))
-    (i : ℕ) : pullbackOnLimit (l := l) M.π i ∘ₗ trT M.π i =
-      ∑ q : LevelQuotient₂ M, pullbackOnLimit (tK T (rep M q) M.K' M.K' (admissible_of_mem_level M (rep_mem M q))) i := by
-  have hsp := smoothProjective_levelStructureMap M.smK'
-  have := qs_of_sp_structureMap hsp
-  have := locallyOfFiniteType_of_sp hsp
-  have hG' := smoothProjective_genericFibre M
-  have := qs_of_sp_structureMap hG'
-  have := locallyOfFiniteType_of_sp hG'
-  have := M.fin
-  have := M.et
-  have := isFinite_correspondenceSecondLeg M
-  have := etale_correspondenceSecondLeg M
-  have : IsFinite (pullback.snd M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')) := isFinite_correspondenceSecondLeg M none
-  have : Etale (pullback.snd M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')) := etale_correspondenceSecondLeg M none
-  rw [pull_as_op (yK T M.K') M.π, tr_as_op, compT (yK T M.K') M.S.X.fG (yK T M.K') M.π (𝟙 _) (𝟙 _) M.π
-    (pullback.fst M.π M.π) (pullback.snd M.π M.π) (IsPullback.of_hasPullback _ _)]
-  have key := transfer (l := l) (yK T M.K') (yK T M.K') (IdentityCorrespondences M) (correspondenceFirstLeg M) (correspondenceSecondLeg M) (rq M) (fun o => by
-      cases o
-      · change (pullback.fst M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')) ≫ yK T M.K' = (pullback.snd M.π M.π ≫ 𝟙 (GeometricLevelVariety T M.K')) ≫ yK T M.K'
-        rw [Category.comp_id, Category.comp_id]
-        change _ ≫ pullback.snd _ _ = _ ≫ pullback.snd _ _
-        rw [← M.ovπ, ← Category.assoc, pullback.condition, Category.assoc]
-      · rename_i q
-        change tK T (rep M q) M.K' M.K' (admissible_of_mem_level M (rep_mem M q)) ≫ yK T M.K' = 𝟙 (GeometricLevelVariety T M.K') ≫ yK T M.K'
-        rw [towerTransition_comp_structureMap, Category.id_comp]) (fun x' x hx => ?_) i
-  · rw [Fintype.sum_option] at key
-    simp only [rq, correspondenceFirstLeg, correspondenceSecondLeg, one_smul, neg_smul, Finset.sum_neg_distrib] at key
-    rw [← sub_eq_add_neg, sub_eq_zero] at key
-    refine key.trans (Finset.sum_congr rfl fun q _ => ?_)
-    exact (pull_as_op (yK T M.K') _ i).symm
-  · obtain ⟨P, rfl⟩ := exists_eq_ptX M.smK' x hx
-    rw [Fintype.sum_option]
-    have h0 : Nat.card {z : UnitarySimilitudeShimura.Sp Qb ⟶ IdentityCorrespondences M none // z ≫ correspondenceFirstLeg M none = x' ∧ z ≫ correspondenceSecondLeg M none = ptX T M.K' P} =
-        if x' ≫ M.π = ptX T M.K' P ≫ M.π then 1 else 0 := card_pullback_self_fibre M.π (ptX T M.K' P) x'
-    have hq : ∀ q, Nat.card {z : UnitarySimilitudeShimura.Sp Qb ⟶ IdentityCorrespondences M (some q) // z ≫ correspondenceFirstLeg M (some q) = x' ∧ z ≫ correspondenceSecondLeg M (some q) = ptX T M.K' P} =
-        if ptX T M.K' P ≫ tK T (rep M q) M.K' M.K' (admissible_of_mem_level M (rep_mem M q)) = x' then 1 else 0 :=
-      fun q => card_single _ _ _
-    rw [h0]
-    simp only [hq]
-    simp only [rq, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, one_mul, neg_one_mul, Finset.sum_neg_distrib]
-    rw [cnt_I1 M hG P x', add_neg_cancel]
 end EichlerShimuraIwahori.QuotientEtaleFibreCount
 end
 end
@@ -230,8 +170,6 @@ def deepLevelProjection (M : IwahoriLevelModel T E₀ K ψ v c) : GeometricLevel
 theorem isFinite_pip (M : IwahoriLevelModel T E₀ K ψ v c) : IsFinite (deepLevelProjection M) := M.fin
 theorem etale_pip (M : IwahoriLevelModel T E₀ K ψ v c) : Etale (deepLevelProjection M) := M.et
 theorem pip_comp_genericStructureMap (M : IwahoriLevelModel T E₀ K ψ v c) : deepLevelProjection M ≫ M.S.X.fG = yK T M.K' := M.ovπ
-theorem ptI_gen_eq_ptX_comp_pip (M : IwahoriLevelModel T E₀ K ψ v c) (P : T.Pt) : (M.ptI P).gen = ptX T M.K' P ≫ deepLevelProjection M := M.ptI_gen P
-
 theorem Phi_eq (M : IwahoriLevelModel T E₀ K ψ v c) (i : ℕ) (y : (EtaleCohomologyTheory.W l).H M.S.X.G i) :
     Phi M i y = ofK T (EtaleCohomologyTheory.W l) i (SmallLevel M) ((EtaleCohomologyTheory.W l).pull (deepLevelProjection M) i y) := rfl
 

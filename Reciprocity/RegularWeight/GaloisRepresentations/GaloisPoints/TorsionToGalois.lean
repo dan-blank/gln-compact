@@ -197,9 +197,6 @@ theorem entriesMemIdeal_mono {I J : Ideal B} (h : I ≤ J) {X : Matrix ι ι B} 
 theorem entriesMemIdeal_sum₂ {I : Ideal B} (s : Finset ℕ) {X : ℕ → Matrix ι ι B} (hX : ∀ k ∈ s, EntriesMemIdeal I (X k)) :
     EntriesMemIdeal I (∑ k ∈ s, X k) := fun i j => by
   rw [Matrix.sum_apply]; exact Ideal.sum_mem _ fun k hk => hX k hk i j
-theorem entriesMemIdeal_nsmul {I : Ideal B} {X : Matrix ι ι B} (hX : EntriesMemIdeal I X) (c : ℕ) : EntriesMemIdeal I (c • X) :=
-  fun i j => by rw [Matrix.smul_apply, nsmul_eq_mul]; exact I.mul_mem_left _ (hX i j)
-
 theorem entriesMemIdeal_pow_sub_one {J : Ideal B} {Z : Matrix ι ι B} (hZ : EntriesMemIdeal J (Z - 1)) (k : ℕ) : EntriesMemIdeal J (Z ^ k - 1) := by
   induction k with
   | zero => intro i j; simp
@@ -276,9 +273,6 @@ theorem incl_mem (hE : E ≤ E') (o : OE E) : incl hE o ∈ ResiduallyRationalSu
 def toResidueSubringTrunc (hE : E ≤ E') (K : ℕ) : OE E →+* ResiduallyRationalTruncation hE K :=
   ((NormFunctor.mkT E' K).comp (incl hE)).codRestrict (ResiduallyRationalTruncation hE K) fun o => ⟨incl hE o, incl_mem hE o, rfl⟩
 instance algS (hE : E ≤ E') (K : ℕ) : Algebra (OE E) (ResiduallyRationalTruncation hE K) := (toResidueSubringTrunc hE K).toAlgebra
-theorem alg_val (hE : E ≤ E') (K : ℕ) (o : OE E) :
-    ((algebraMap (OE E) (ResiduallyRationalTruncation hE K) o : ResiduallyRationalTruncation hE K) : Trc E' K) = NormFunctor.mkT E' K (incl hE o) := rfl
-
 def residueSubringTruncMaxIdeal (hE : E ≤ E') (K : ℕ) : Ideal (ResiduallyRationalTruncation hE K) := (truncationMaximalIdeal E' K).comap (ResiduallyRationalTruncation hE K).subtype
 
 theorem bI_pow (fd' : FiniteDimensional ℚ_[l] E') (hE : E ≤ E') (K : ℕ) : ∃ M, residueSubringTruncMaxIdeal hE K ^ M = ⊥ := by

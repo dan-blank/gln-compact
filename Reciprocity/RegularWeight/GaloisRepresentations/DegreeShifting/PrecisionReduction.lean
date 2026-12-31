@@ -269,11 +269,6 @@ def padicIntToCoeffIntegers (E' : Cf p) : ℤ_[p] →+* OE E' :=
       show ‖algebraMap ℚ_[p] (Ql p) (z : ℚ_[p])‖ ≤ 1
       rw [PadicAlgCl.norm_extends]; exact PadicInt.norm_le_one _⟩
 
-theorem padicIntToCoeffIntegers_coe (E' : Cf p) (z : ℤ_[p]) : ((padicIntToCoeffIntegers E' z : OE E') : Ql p) = algebraMap ℚ_[p] (Ql p) (z : ℚ_[p]) := rfl
-
-theorem sQ_eq {H : Type} [Group H] (E' : Cf p) (ψ : H →* ℤ_[p]ˣ) (g : H) : ((padicIntToCoeffIntegers E' (ψ g : ℤ_[p]) : OE E') : Ql p) = sQ ψ g :=
-  rfl
-
 theorem sQ_norm {H : Type} [Group H] (ψ : H →* ℤ_[p]ˣ) (g : H) : ‖sQ ψ g‖ = 1 := by
   unfold sQ
   rw [PadicAlgCl.norm_extends, ← PadicInt.norm_def]

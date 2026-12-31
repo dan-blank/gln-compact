@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.Families.Classicality.TwistedCocycleKernel
 
 namespace PhiModuleTheory.O
 
-theorem partGen : PartGen := partGenV vGauge
-
 theorem clEnd : ClEnd := clEndV vGauge
 
 end PhiModuleTheory.O

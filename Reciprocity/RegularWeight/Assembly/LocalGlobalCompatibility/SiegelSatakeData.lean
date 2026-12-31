@@ -10,8 +10,5 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.UnipotentEleme
 namespace WeightedShifting
 namespace SatakeSiegelData
 theorem satLg : GlobalSatakeParabolic := satLg_holds locSatN_holds locIw_holds
-theorem satUg : GlobalSatakeSiegel := satUg_holds satakeSiegelGenerator_holds
-theorem siegDat : SiegDat :=
-  siegDat_holds (sgY_holds (unipotentCoordinateHom_holds unipotentLatticeAdditiveMap_holds) unipotentFunctionalHitsOne_holds) sgM_holds sgStab_holds sgDense_holds
 end SatakeSiegelData
 end WeightedShifting

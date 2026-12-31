@@ -702,7 +702,6 @@ theorem card_mulM (s t : Multiset ℂ) : Multiset.card (mulM s t) = Multiset.car
   simp [mulM, Multiset.card_bind, Function.comp_def]
 theorem mulM_cons (a : ℂ) (s t : Multiset ℂ) : mulM (a ::ₘ s) t = t.map (a * ·) + mulM s t := by
   simp [mulM]
-theorem mulM_zero' (t : Multiset ℂ) : mulM 0 t = 0 := by simp [mulM]
 theorem mulM_add (s s' t : Multiset ℂ) : mulM (s + s') t = mulM s t + mulM s' t := by
   simp [mulM]
 theorem mulM_map (a : ℂ) (s t : Multiset ℂ) : mulM (s.map (a * ·)) t = (mulM s t).map (a * ·) := by
@@ -1351,19 +1350,14 @@ noncomputable section
 namespace RegularReciprocity
 open St
 def CcAe : Prop := (GaloisRepresentationExists → GaloisRepExistsConjUnramified) ∧ (GaloisRepExistsConjUnramified → GaloisRepExistsAlmostEverywhere) ∧ ∀ k, FontaineMazurIrreducible k → GaloisRepresentationExists → GaloisRepresentationIrreducible → ReciprocityAtAllUnramified k
-def clsExt0 : Cls := fun _ _ _ _ _ F ρ => ∀ a ∈ GalP F, ∀ b ∈ GalP F, ρ (a * b) = ρ a * ρ b
 namespace World
 variable (W : World)
-def PotentialAutomorphyExtendable (k : Kind) : Prop := W.PotentialAutomorphyAvoiding k clsExt0
-def RedInd0 (k : Kind) : Prop := W.GaloisRepOfForms False → (W.FontaineMazur₂ k Nice fun p n _ ι μ F ρ => IrrInf F ρ ∧ clsExt0 p n ι μ F ρ) →
-  W.FontaineMazur₂ k Nice fun p _ _ _ _ F ρ => IrrInf F ρ ∧ RealCyc p F
 def HeckeCharBecomesSpherical : Prop := AllN fun k => ∀ (χ : W.C k) (q : ℕ), W.rk χ = 1 → q.Prime → ∃ (L : Fld) (χ' : W.C L), IsCMNumberField₂ L ∧ k ≤ L ∧
   IsBC (W := W) {χ} {χ'} ∧ ∀ P : Ideal Zb, P.IsMaximal → (q : Zb) ∈ P → W.sph χ' P
 def QuadBC : Prop := AllN fun k => ∀ (π : W.C k) (w : ℤ) (q : ℕ) (X : Fld), Alg {π} w → q.Prime → IsFiniteOverRat X →
   ∃ (E : Fld) (π' : W.C (k ⊔ E)), ImSplit q E ∧ (∃ g ∈ Gal X, g ∉ Gal E) ∧ IsCMNumberField₂ (k ⊔ E) ∧ IsBC (W := W) {π} {π'}
 def PotCrystallineAutomorphyReduction : Prop := W.HeckeCharBecomesSpherical → GeometricSummands .pcr → GaloisRepExistsAlmostEverywhere → W.PotentialAutomorphyAll .pcr → AutomorphyPotCrystalline
 def PotCrystallineBijectionReduction : Prop := W.HeckeCharBecomesSpherical → GeometricSummands .pcr → GaloisRepExistsAlmostEverywhere → W.PotentialAutomorphyAll .pcr → W.GeoC .pcr True → PotCrystallineBijection
-def RedCris : Prop := GaloisRepExistsAlmostEverywhere → W.GeoC .pcr True → GaloisRepresentationCrystalline
 def RedPure : Prop := ∀ k, FontaineMazurIrreducible k → PureHodgeTateWeights k
 end World
 end RegularReciprocity

@@ -56,10 +56,6 @@ theorem JointlyGaussian.left (h : JointlyGaussian x y) : x.IsGaussian := by
 
 theorem JointlyGaussian.right (h : JointlyGaussian x y) : y.IsGaussian := h.symm.left
 
-theorem jointlyGaussian_of_mem {K : Set (RealFiltration L)} (cone : IsSubcone K) (gaussian : ∀ x ∈ K, x.IsGaussian)
-    (hx : x ∈ K) (hy : y ∈ K) : JointlyGaussian x y :=
-  fun a b => gaussian _ (cone.coneAdd_mem _ (cone.smul_mem a x hx) _ (cone.smul_mem b y hy))
-
 theorem IsGaussian.val_step_le (h : x.IsGaussian) {a : ℝ} (ha : 0 ≤ a) :
     val (x.step a) ≤ Real.exp (-a ^ 2 / (2 * ‖x‖ ^ 2)) := by
   have := h.hasSubgaussianMGF.measure_ge_le ha
@@ -146,14 +142,6 @@ theorem Var.map_combination (hx : J.Var x X) (hy : J.Var y Y) (h : x.JointlyGaus
   · simp only [mgf, Pi.add_apply, mul_add t, ← mul_assoc, hx.integral_exp_combination hy h]
     congr 1; ring
 
-theorem Var.map_tilted (hx : J.Var x X) (hy : J.Var y Y) (h : x.JointlyGaussian y) :
-    (μ.tilted Y).map X = gaussianReal ⟪x, y⟫ (‖x‖ ^ 2).toNNReal := by
-  refine map_eq_gaussianReal_of_mgf hx.measurable (sq_nonneg _) fun t => ?_
-  have := hx.integral_exp_combination hy h t 1
-  simp only [one_mul, add_comm _ (Y _)] at this
-  simp only [mgf, integral_exp_tilted, Pi.add_apply, this, hy.integral_exp h.right, ← Real.exp_sub]
-  congr 1; ring
-
 theorem Var.covariance_eq (hx : J.Var x X) (hy : J.Var y Y) (h : x.mean = 0) (h' : y.mean = 0) :
     covariance X Y μ = ⟪x, y⟫ := by
   simp only [covariance, ← hx.mean_eq, ← hy.mean_eq, h, h', sub_zero, hx.inner_eq hy]
@@ -168,104 +156,9 @@ theorem Var.hasGaussianLaw_prodMk (hx : J.Var x X) (hy : J.Var y Y) (h : x.Joint
   simp only [← smul_eq_mul, ← l.map_smul, ← l.map_add]
   simp
 
-theorem Var.integral_exp_mul_measure (hx : J.Var x X) (A : Set Ω) :
-    ∫ T, Real.exp T * μ.real ({ω | T ≤ X ω} ∩ A) = ∫ ω in A, Real.exp (X ω) ∂μ := by
-  have := J.isFiniteMeasure
-  have meas := hx.measurable
-  have anti : Antitone fun T => μ.real ({ω | T ≤ X ω} ∩ A) := fun _ _ h =>
-    measureReal_mono fun _ m => ⟨h.trans m.1, m.2⟩
-  rw [integral_eq_lintegral_of_nonneg_ae (.of_forall fun _ => by positivity)
-      (Real.measurable_exp.fun_mul anti.measurable).aestronglyMeasurable,
-    integral_eq_lintegral_of_nonneg_ae (.of_forall fun _ => by positivity) (by fun_prop),
-    ← lintegral_map (f := fun a => .ofReal (Real.exp a)) (by fun_prop) meas,
-    RealFiltration.lintegral_exp_eq_lintegral_measure_Ici]
-  congr 2 with T
-  rw [ENNReal.ofReal_mul (Real.exp_nonneg _), ofReal_measureReal, Measure.map_apply meas measurableSet_Ici,
-    Measure.restrict_apply (meas measurableSet_Ici)]; rfl
-
-theorem Var.integral_exp_mul_measure_preimage (hx : J.Var x X) (hy : J.Var y Y) (h : x.JointlyGaussian y)
-    {s : Set ℝ} (hs : MeasurableSet s) :
-    ∫ T, Real.exp (T - ‖y‖ ^ 2 / 2) * μ.real ({ω | T ≤ Y ω} ∩ X ⁻¹' s) =
-      (gaussianReal ⟪x, y⟫ (‖x‖ ^ 2).toNNReal).real s := by
-  rw [← hx.map_tilted hy h, map_measureReal_apply hx.measurable hs, Measure.real,
-    tilted_apply_eq_ofReal_integral' _ (hx.measurable hs), ENNReal.toReal_ofReal (by positivity)]
-  simp only [Real.exp_sub, div_mul_eq_mul_div, integral_div, hy.integral_exp_mul_measure, hy.integral_exp h.right]
-
-theorem isGaussianProcess {ι : Type*} {K : Set (RealFiltration L)} (cone : IsSubcone K)
-    (gaussian : ∀ x ∈ K, x.IsGaussian) {x : ι → RealFiltration L} {X : ι → Ω → ℝ} (mem : ∀ i, x i ∈ K)
-    (var : ∀ i, J.Var (x i) (X i)) : IsGaussianProcess X μ := by
-  classical
-  refine ⟨fun I => ⟨(measurable_pi_iff.2 fun i => by exact (var i).measurable).aemeasurable,
-    isGaussian_of_map_eq_gaussianReal fun l => ?_⟩⟩
-  have part (c : I → ℝ≥0) : ∃ z ∈ K, J.Var z fun ω => ∑ i, c i * X i ω :=
-    ⟨coneSum .univ fun i => c i • x i, coneSum_induction_on (P := fun _ z => z ∈ K) _ cone.zero_mem
-      fun i _ _ _ => cone.coneAdd_mem _ (cone.smul_mem _ _ (mem i)), .coneSum fun i _ => (var i).smul (c i)⟩
-  let c (i : I) := l fun j => if i = j then 1 else 0
-  obtain ⟨p, hp, vp⟩ := part fun i => (c i).toNNReal
-  obtain ⟨n, hn, vn⟩ := part fun i => (-c i).toNNReal
-  refine ⟨_, _, .trans ?_ (vp.map_combination vn (RealFiltration.jointlyGaussian_of_mem cone gaussian hp hn) 1 (-1))⟩
-  rw [Measure.map_map l.measurable (measurable_pi_iff.2 fun i => by exact (var i).measurable)]
-  congr 1 with ω
-  rw [one_mul, neg_one_mul, ← sub_eq_add_neg, ← Finset.sum_sub_distrib]
-  refine (l.toLinearMap.pi_apply_eq_sum_univ _).trans (Finset.sum_congr rfl fun i _ => ?_)
-  rw [← sub_mul, Real.coe_toNNReal', Real.coe_toNNReal', max_zero_sub_max_neg_zero_eq_self]
-  exact mul_comm ..
-
 end JointLaw
 
-section
-
-variable {x y w : RealFiltration L}
-
-open RealFiltration (JointlyGaussian)
-
-theorem _root_.RealFiltration.JointlyGaussian.val_inf (h : JointlyGaussian x y) (orthogonal : ⟪x, y⟫ = 0)
-    (a b : ℝ) : val (x.step a ⊓ y.step b) = val (x.step a) * val (y.step b) := by
-  obtain ⟨Ω, _, μ, J, X, Y, hx, hy⟩ := exists_jointLaw x y
-  have indep := (hx.hasGaussianLaw_prodMk hy h).indepFun_of_covariance_eq_zero
-    ((hx.covariance_eq hy h.left.mean_eq h.right.mean_eq).trans orthogonal)
-  rw [((hx.step a).inf (hy.step b)).val_eq, (hx.step a).val_eq, (hy.step b).val_eq]
-  exact (congrArg ENNReal.toReal (indep.measure_inter_preimage_eq_mul (Ici a) (Ici b) measurableSet_Ici
-    measurableSet_Ici)).trans ENNReal.toReal_mul
-
-theorem _root_.RealFiltration.JointlyGaussian.integral_exp_mul_val_inf (h : JointlyGaussian x w) (a : ℝ) :
-    ∫ T, Real.exp (T - ‖w‖ ^ 2 / 2) * val (w.step T ⊓ x.step a) =
-      (gaussianReal ⟪x, w⟫ (‖x‖ ^ 2).toNNReal).real (Ici a) := by
-  obtain ⟨Ω, _, μ, J, X, W, hx, hw⟩ := exists_jointLaw x w
-  simp only [((hw.step _).inf (hx.step a)).val_eq]
-  exact hx.integral_exp_mul_measure_preimage hw h measurableSet_Ici
-
-theorem _root_.RealFiltration.JointlyGaussian.integral_exp_mul_relVal (h : JointlyGaussian x w) (a : ℝ) :
-    ∫ T, Real.exp (T - ‖w‖ ^ 2 / 2) * relVal (w.step T) (x.step a) =
-      (gaussianReal ⟪x, w⟫ (‖x‖ ^ 2).toNNReal).real (Iio a) := by
-  obtain ⟨Ω, _, μ, J, X, W, hx, hw⟩ := exists_jointLaw x w
-  simp only [(hw.step _).relVal_eq (hx.step a), ← compl_Ici]
-  exact hx.integral_exp_mul_measure_preimage hw h measurableSet_Ici.compl
-
-end
-
-theorem val_step_inf_iSup_of_orthogonal {ι : Type*} [Finite ι] {K K' : Set (RealFiltration L)}
-    (cone : IsSubcone K) (gaussian : ∀ x ∈ K, x.IsGaussian) (flat : IsFlat K') {w : RealFiltration L}
-    {x : ι → RealFiltration L} (hw : w ∈ K ∩ K') (hx : ∀ i, x i ∈ K ∩ K') (orthogonal : ∀ i, ⟪w, x i⟫ = 0)
-    (a : ℝ) (b : ι → ℝ) :
-    val (w.step a ⊓ ⨆ i, (x i).step (b i)) = val (w.step a) * val (⨆ i, (x i).step (b i)) := by
-  obtain ⟨Ω, _, μ, J, X, var⟩ := exists_jointLaw_of_isFlat flat
-  have vw := var w hw.2
-  have vx (i) := var _ (hx i).2
-  have indep := (J.isGaussianProcess cone gaussian (x := Sum.elim (fun _ : Unit => w) x)
-    (X := Sum.elim (fun _ => X w) fun i => X (x i)) (Sum.rec (fun _ => hw.1) fun i => (hx i).1)
-    (Sum.rec (fun _ => vw) vx)).indepFun_of_covariance_eq_zero (fun _ => vw.measurable.aemeasurable)
-    (fun i => (vx i).measurable.aemeasurable) fun _ i =>
-      (vw.covariance_eq (vx i) (gaussian _ hw.1).mean_eq (gaussian _ (hx i).1).mean_eq).trans (orthogonal i)
-  have N := JointLaw.Event.iSup fun i => (vx i).step (b i)
-  rw [((vw.step a).inf N).val_eq, (vw.step a).val_eq, N.val_eq, iUnion_ofPred]
-  exact (congrArg ENNReal.toReal (indep.measure_inter_preimage_eq_mul {v | a ≤ v ()} {v | ∃ i, b i ≤ v i}
-    (by measurability) (by measurability))).trans ENNReal.toReal_mul
-
 variable {Λ : DepthSpace} {E F P : Bundle Λ}
-
-theorem Embedding.isGaussian_filt (e : Embedding E F) {x : RealFiltration E.Sub} (h : x.IsGaussian) :
-    (e.filt x).IsGaussian := RealFiltration.isGaussian_of_law_eq ((e.law_filt x).trans h)
 
 theorem Tensor.isGaussian_sum (t : Tensor E F P) {x : RealFiltration E.Sub} {y : RealFiltration F.Sub}
     (hx : x.IsGaussian) (hy : y.IsGaussian) : (t.sum x y).IsGaussian :=

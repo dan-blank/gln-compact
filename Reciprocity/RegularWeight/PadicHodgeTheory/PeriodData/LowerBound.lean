@@ -87,7 +87,6 @@ variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
 section dd
 theorem componentwiseGalois_apply (g : Γ p) (x : DDr E) (σ : Sg E) : componentwiseGaloisAction E g x σ = σDp g (x σ) := rfl
 theorem alg_apply (c : E) (σ : Sg E) : (algebraMap E (DDr E) c) σ = G.fD p (σ c) := rfl
-theorem mul_apply (x y : DDr E) (σ : Sg E) : (x * y) σ = x σ * y σ := rfl
 theorem dvd_apply {a b : DDr E} (h : a ∣ b) (σ : Sg E) : a σ ∣ b σ := by
   obtain ⟨c, rfl⟩ := h
   exact ⟨c σ, rfl⟩
@@ -97,8 +96,6 @@ theorem dvd_of_apply {a b : DDr E} (h : ∀ σ : Sg E, a σ ∣ b σ) : a ∣ b 
 theorem componentwiseGalois_algebraMap {g : Γ p} (hg : g ∈ conjugatesFixer E) (c : E) : componentwiseGaloisAction E g (algebraMap E (DDr E) c) = algebraMap E (DDr E) c := by
   refine funext fun σ => ?_
   rw [componentwiseGalois_apply, alg_apply, G.galois_algClosureToBdRPlus, hg σ c]
-theorem componentwiseGalois_smul {g : Γ p} (hg : g ∈ conjugatesFixer E) (c : E) (x : DDr E) : componentwiseGaloisAction E g (c • x) = c • componentwiseGaloisAction E g x := by
-  rw [Algebra.smul_def, map_mul, componentwiseGalois_algebraMap hg, Algebra.smul_def]
 end dd
 
 variable {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B) {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -675,8 +672,6 @@ theorem mor_E {E : PadicCoeffField p} (m : Mor p (OE E) (OE E)) (h : ∀ a, m.x 
 def coeffFixingAlgHom {E : PadicCoeffField p} (m : Mor p (OE E) (OE E)) (h : ∀ a, m.x a = a) :
     BmaxPlusWithCoefficients p (OE E) →ₐ[E] BmaxPlusWithCoefficients p (OE E) :=
   { m.B with commutes' := mor_E m h }
-theorem coeffFixingAlgHom_apply {E : PadicCoeffField p} (m : Mor p (OE E) (OE E)) (h : ∀ a, m.x a = a) (x) : coeffFixingAlgHom m h x = m.B x := rfl
-
 section
 variable {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E]
 def psE (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] : BdRPlusWithCoefficients p (OE E) ≃+* DDr E :=
@@ -694,9 +689,6 @@ theorem deRhamSplitting_galois {g : Γ p} (hg : g ∈ conjugatesFixer E) (y) : p
     have := deRhamProj_galois g σ y
     rw [e] at this
     exact this
-theorem deRhamSplitting_bdRPlus (b : BdRPlus p) (σ : Sg E) : (psE E (jD p _ b) : Sg E → BdRPlus p) σ = b := deRhamProj_inclusion σ b
-theorem sig_apply (g : Γ p) (x : DDr E) (σ : Sg E) :
-    (componentwiseGaloisAction E g x : Sg E → BdRPlus p) σ = σDp g ((x : Sg E → BdRPlus p) σ) := rfl
 end
 end
 end PhiModuleTheory.X.PeriodCoefficientExtension

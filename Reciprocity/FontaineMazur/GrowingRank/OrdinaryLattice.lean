@@ -61,20 +61,11 @@ theorem val_sub_eq (hU : Moderate U) {a : ℝ} (lim : Tendsto (fun h => (Module.
 @[simp] theorem sub_bot : Φ.sub p ⊥ = ⊥ := Eq.symm <| eq_of_le_of_val_le bot_le <| le_of_eq <|
   Φ.val_sub_eq p .bot (tendsto_const_nhds.congr fun h => by rw [Pi.bot_apply]; simp)
 
-@[simp] theorem sub_top : Φ.sub p ⊤ = ⊤ := eq_of_le_of_val_le le_top <| ge_of_eq <|
-  Φ.val_sub_eq p .top (tendsto_const_nhds.congr fun h => by have := (p h).nonempty; rw [Pi.top_apply]; simp)
-
 theorem sub_mono (hU : Moderate U) (hU' : Moderate U') (le : ∀ᶠ h in atTop, U h ≤ U' h) : Φ.sub p U ≤ Φ.sub p U' := by
   refine inf_eq_left.1 (eq_of_le_of_val_le inf_le_left (le_of_eq ?_))
   rw [← (Φ.isLimit p).inf hU hU']
   exact tendsto_nhds_unique_of_eventuallyEq ((Φ.isLimit p).tendsto_val hU) ((Φ.isLimit p).tendsto_val (hU.inf hU'))
     ((le.filter_mono Φ.le_atTop).mono fun h le => by beta_reduce; rw [Pi.inf_apply, inf_eq_left.2 le])
-
-theorem sub_finset_inf {J : Type*} (s : Finset J) {U : J → ∀ h, Submodule F (α h → F)} (h : ∀ j, Moderate (U j)) :
-    Φ.sub p (s.inf U) = s.inf fun j => Φ.sub p (U j) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons j s _ ih => rw [Finset.inf_cons, Finset.inf_cons, (Φ.isLimit p).inf (h j) (.finset_inf s h), ih]
 
 variable (𝔭) in
 inductive Basic : (∀ h, Submodule (𝓞 F) (α h → 𝓞 F)) → G.Lat → Prop

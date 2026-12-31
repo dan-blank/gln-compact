@@ -83,12 +83,6 @@ open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperInteg
 namespace ChangeOfWeight.LoFn
 variable {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O} {A : Type} [CommRing A]
 
-theorem rescaleSeries_C_mul {ι : Type} (μ : ι → A) (w : A) (g : MvPowerSeries ι A) :
-    rescaleSeries μ (MvPowerSeries.C w * g) = MvPowerSeries.C w * rescaleSeries μ g := by
-  ext j
-  rw [coeff_rescaleSeries, MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_C_mul, coeff_rescaleSeries]
-  ring
-
 theorem wtFac_congr {s : ℕ} {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ)) (κ : H →* Aˣ)
     {γ γ' : L.IntegralMatrix₂} {p p' : Pt L s S} (h : lowerDiagonalUnits γ p = lowerDiagonalUnits γ' p') : wtFac H κ γ p = wtFac H κ γ' p' := by
   unfold wtFac
@@ -104,44 +98,6 @@ def torMu [Algebra O A] {S : Finset L.Emb} (d : Fin L.m → L.Op) (hd : ∀ i j 
 
 variable [IsLocalRing O] {ϖ₀ : O}
 
-theorem tor_core (hEv : T.EvSub) [IsLocalRing A] [Algebra O A]
-    [IsAdicComplete (IsLocalRing.maximalIdeal A) A] [IsAdicComplete (Ideal.span {ϖ₀}) O]
-    (hϖA : algebraMap O A ϖ₀ ∈ IsLocalRing.maximalIdeal A) (hH : LocalBaseHypotheses L ϖ₀) {s : ℕ}
-    {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ)) (κ : H →* Aˣ) {d : Fin L.m → L.Op} {k : ℕ}
-    (hd : ∀ i j : Fin L.m, i ≤ j → d j ∣ d i) (hk : ∀ i, d i ∣ L.ϖp ^ k)
-    (f : PointFunctionSpace L s S A) (dd : ℕ) (c : Cos L s) {g : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A}
-    (hg : IsRes (IsLocalRing.maximalIdeal A) g)
-    (hfg : ∀ x, f (mkPt (cosAct L s (diagonal d) c) x) = evF (IsLocalRing.maximalIdeal A) g (ptVal x)) :
-    ∃ G : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A, IsRes (IsLocalRing.maximalIdeal A) G ∧
-      (HasWeightedBound (algebraMap O A ϖ₀) wtS dd g → HasWeightedBound (algebraMap O A ϖ₀) wtS dd G) ∧
-      ∀ x, actF H κ (diagonal d) f (mkPt c x) =
-        evF (IsLocalRing.maximalIdeal A) (rescaleSeries (torMu d hd) G) (ptVal x) := by
-  have hco := fun e : S => tor_coord (ϖ₀ := ϖ₀) hH hd hk c e
-  choose a' z' hz hx using hco
-  obtain ⟨g', hg', hgw', hge'⟩ := comp_core hEv hϖA hH a' z' hz dd hg
-  set w : A := (wtFac H κ (diagonal d) (mkPt c (fun _ _ => 0)) : A) with hw
-  refine ⟨MvPowerSeries.C w * g', (isRes_C w).mul hg', fun h => hasWeightedBound_C_mul w (hgw' h), fun x => ?_⟩
-  have hwv : lowerDiagonalUnits (diagonal d) (mkPt c x) = lowerDiagonalUnits (diagonal d) (mkPt c (fun _ _ => 0)) := by
-    funext q
-    simp only [lowerDiagonalUnits]
-    rw [(hx q.1 x).2 q.2, (hx q.1 (fun _ _ => 0)).2 q.2]
-  set y : S → UnipotentCoordinates.PositiveRoot L.m → O := fun e => torusContraction (fun α : ChangeOfWeight.PositiveRoot L.m =>
-    L.τ e (diagonalQuotient d hd α.1.1 α.1.2)) (x e) with hy
-  have h1 : ptAct (diagonal d) (mkPt c x) = mkPt (cosAct L s (diagonal d) c) (fun e (q : ChangeOfWeight.PositiveRoot L.m) =>
-      a' e q + evF (Ideal.span {ϖ₀}) (z' e q) (y e)) := by
-    show (cosAct L s (diagonal d) c, xNew (diagonal d) (mkPt c x)) = _
-    congr 1
-    funext e q
-    exact (hx e x).1 q
-  have h2 : ptVal (A := A) y = fun q => torMu d hd q * ptVal x q := by
-    funext q
-    simp only [ptVal, hy, torusContraction, torMu, map_mul]
-    ring
-  simp only [actF]
-  rw [wtFac_congr H κ hwv, ← hw, h1]
-  refine (congrArg (fun t => w * t) ((hfg _).trans (hge' y).symm)).trans ?_
-  rw [h2, ← evF_rescaleSeries, rescaleSeries_C_mul, restricted_eval_mul (isRes_C w) (isRes_rescaleSeries _ hg'), restricted_eval_C]
-
 end ChangeOfWeight.LoFn
 end
 end
@@ -153,8 +109,6 @@ open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperInteg
 namespace ChangeOfWeight.LoFn
 variable {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O}
 variable [IsLocalRing O] {ϖ₀ : O}
-
-theorem mkPt_eta {s : ℕ} {S : Finset L.Emb} (p : Pt L s S) : mkPt p.1 p.2 = p := rfl
 
 theorem v_unit [IsAdicComplete (Ideal.span {ϖ₀}) O] (hH : LocalBaseHypotheses L ϖ₀) {s : ℕ} (hs : 1 ≤ s) (e : L.Emb)
     {v : MvPowerSeries (ChangeOfWeight.PositiveRoot L.m) O} (hv0 : MvPowerSeries.constantCoeff v = 0)
@@ -324,89 +278,6 @@ theorem lowerDiagonalUnitsMem_of [IsAdicComplete (Ideal.span {ϖ₀}) O] (hCM : 
     intro p
     rw [lowerDiagonalUnits_mul hH.jacP hH.uniformizer_mem_nonZeroDivisors hH.tauNe hH.tauNu (lowUp_of hCM hH hs S) hx hy p]
     exact H.mul_mem (ihx _) (ihy p)
-
-end ChangeOfWeight.LoFn
-end
-end
-section
-
-noncomputable section
-open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
-
-namespace ChangeOfWeight.LoFn
-variable {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O} {A : Type} [CommRing A]
-variable [IsLocalRing O] {ϖ₀ : O} [IsAdicComplete (Ideal.span {ϖ₀}) O]
-
-theorem fnAct (hCM : T.ClaimMat) (hH : LocalBaseHypotheses L ϖ₀) {s : ℕ} (hs : 1 ≤ s) {S : Finset L.Emb}
-    (H : Subgroup (S × Fin L.m → Oˣ)) (κ : H →* Aˣ) (hHH : ContainsUnitParts L s S ϖ₀ H) :
-    (∀ f : PointFunctionSpace L s S A, actF H κ 1 f = f) ∧
-    (∀ γ ∈ L.IwahoriTorusMonoid, ∀ γ' ∈ L.IwahoriTorusMonoid, ∀ f : PointFunctionSpace L s S A,
-      actF H κ γ' (actF H κ γ f) = actF H κ (γ * γ') f) :=
-  actF_one_and_actF_mul hH.jacP hH.uniformizer_mem_nonZeroDivisors hH.tauNe hH.tauNu H κ (lowUp_of hCM hH hs S) (lowerDiagonalUnitsMem_of hCM hH hs hHH)
-
-variable [IsLocalRing A] [Algebra O A] [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
-
-theorem analytic_weightedBound_actF_of_mem_iwahori (hCM : T.ClaimMat) (hEv : T.EvSub) (hϖA : algebraMap O A ϖ₀ ∈ IsLocalRing.maximalIdeal A)
-    (hH : LocalBaseHypotheses L ϖ₀) {cK s : ℕ} (hs : cK + 1 ≤ s) {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ))
-    (κ : H →* Aˣ) (hK : IsAnalyticJointWeight O A ϖ₀ cK H κ) (hHH : ContainsUnitParts L s S ϖ₀ H) {γ : L.IntegralMatrix₂} (hγ : γ ∈ L.IwahoriSet₂)
-    (f : PointFunctionSpace L s S A) :
-    (IsAnalyticFunction f → IsAnalyticFunction (actF H κ γ f)) ∧ ∀ d, IsAnalyticWeightedBound ϖ₀ d f → IsAnalyticWeightedBound ϖ₀ d (actF H κ γ f) := by
-  have hW := lowerDiagonalUnitsMem_of hCM hH (by omega : 1 ≤ s) hHH
-  refine ⟨fun hf c => ?_, fun d hf c => ?_⟩
-  · obtain ⟨g, hg, -, hfg⟩ := hf (cosAct L s γ c)
-    obtain ⟨G, hG, -, hGe⟩ := exists_restrictedSeries_of_mem_iwahori hCM hEv hϖA hH hs H κ hK hW hγ f 0 c hg hfg
-    exact ⟨G, hG, trivial, hGe⟩
-  · obtain ⟨g, hg, hgw, hfg⟩ := hf (cosAct L s γ c)
-    obtain ⟨G, hG, hGw, hGe⟩ := exists_restrictedSeries_of_mem_iwahori hCM hEv hϖA hH hs H κ hK hW hγ f d c hg hfg
-    exact ⟨G, hG, hGw hgw, hGe⟩
-
-theorem exists_series_actF_diagonal (hEv : T.EvSub) (hϖA : algebraMap O A ϖ₀ ∈ IsLocalRing.maximalIdeal A) (hH : LocalBaseHypotheses L ϖ₀)
-    {s : ℕ} {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ)) (κ : H →* Aˣ) {d : Fin L.m → L.Op}
-    {k : ℕ} (hd : ∀ i j : Fin L.m, i ≤ j → d j ∣ d i) (hk : ∀ i, d i ∣ L.ϖp ^ k) (f : PointFunctionSpace L s S A)
-    (dd : ℕ) (c : Cos L s) {g : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A}
-    (hg : IsRes (IsLocalRing.maximalIdeal A) g)
-    (hfg : ∀ x, f (mkPt (cosAct L s (diagonal d) c) x) = evF (IsLocalRing.maximalIdeal A) g (ptVal x)) :
-    ∃ G : MvPowerSeries (S × ChangeOfWeight.PositiveRoot L.m) A, IsRes (IsLocalRing.maximalIdeal A) G ∧
-      (HasWeightedBound (algebraMap O A ϖ₀) wtS dd g → HasWeightedBound (algebraMap O A ϖ₀) wtS dd G) ∧
-      (∀ j, MvPowerSeries.coeff j (rescaleSeries (torMu d hd) G) = monomialValue₄ (torMu d hd) j * MvPowerSeries.coeff j G) ∧
-      ∀ x, actF H κ (diagonal d) f (mkPt c x) =
-        evF (IsLocalRing.maximalIdeal A) (rescaleSeries (torMu d hd) G) (ptVal x) := by
-  obtain ⟨G, hG, hGw, hGe⟩ := tor_core hEv hϖA hH H κ hd hk f dd c hg hfg
-  exact ⟨G, hG, hGw, fun j => coeff_rescaleSeries _ _ j, hGe⟩
-
-theorem hasWeightedBound_rescaleSeries {ι : Type} {ϖ : A} {w : ι → ℕ} {dd : ℕ} (μ : ι → A) {g : MvPowerSeries ι A}
-    (hg : HasWeightedBound ϖ w dd g) : HasWeightedBound ϖ w dd (rescaleSeries μ g) := fun j => by
-  rw [coeff_rescaleSeries]; exact Ideal.mul_mem_left _ _ (hg j)
-
-theorem isAnalytic_and_weightedBound_actF_diagonal (hEv : T.EvSub) (hϖA : algebraMap O A ϖ₀ ∈ IsLocalRing.maximalIdeal A) (hH : LocalBaseHypotheses L ϖ₀)
-    {s : ℕ} {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ)) (κ : H →* Aˣ) {d : Fin L.m → L.Op}
-    {k : ℕ} (hd : ∀ i j : Fin L.m, i ≤ j → d j ∣ d i) (hk : ∀ i, d i ∣ L.ϖp ^ k) (f : PointFunctionSpace L s S A) :
-    (IsAnalyticFunction f → IsAnalyticFunction (actF H κ (diagonal d) f)) ∧
-      ∀ dd, IsAnalyticWeightedBound ϖ₀ dd f → IsAnalyticWeightedBound ϖ₀ dd (actF H κ (diagonal d) f) := by
-  refine ⟨fun hf c => ?_, fun dd hf c => ?_⟩
-  · obtain ⟨g, hg, -, hfg⟩ := hf (cosAct L s (diagonal d) c)
-    obtain ⟨G, hG, -, hGe⟩ := tor_core hEv hϖA hH H κ hd hk f 0 c hg hfg
-    exact ⟨_, isRes_rescaleSeries _ hG, trivial, hGe⟩
-  · obtain ⟨g, hg, hgw, hfg⟩ := hf (cosAct L s (diagonal d) c)
-    obtain ⟨G, hG, hGw, hGe⟩ := tor_core hEv hϖA hH H κ hd hk f dd c hg hfg
-    exact ⟨_, isRes_rescaleSeries _ hG, hasWeightedBound_rescaleSeries _ (hGw hgw), hGe⟩
-
-theorem isAnalytic_and_weightedBound_actF (hCM : T.ClaimMat) (hEv : T.EvSub) (hϖA : algebraMap O A ϖ₀ ∈ IsLocalRing.maximalIdeal A)
-    (hH : LocalBaseHypotheses L ϖ₀) {cK s : ℕ} (hs : cK + 1 ≤ s) {S : Finset L.Emb} (H : Subgroup (S × Fin L.m → Oˣ))
-    (κ : H →* Aˣ) (hK : IsAnalyticJointWeight O A ϖ₀ cK H κ) (hHH : ContainsUnitParts L s S ϖ₀ H) {γ : L.IntegralMatrix₂} (hγ : γ ∈ L.IwahoriTorusMonoid) :
-    ∀ f : PointFunctionSpace L s S A, (IsAnalyticFunction f → IsAnalyticFunction (actF H κ γ f)) ∧
-      ∀ dd, IsAnalyticWeightedBound ϖ₀ dd f → IsAnalyticWeightedBound ϖ₀ dd (actF H κ γ f) := by
-  have hA := fnAct (A := A) hCM hH (by omega : 1 ≤ s) H κ hHH
-  induction hγ using Submonoid.closure_induction with
-  | mem x hx =>
-    rcases hx with hx | ⟨d, k, hd, hk, rfl⟩
-    · exact fun f => analytic_weightedBound_actF_of_mem_iwahori hCM hEv hϖA hH hs H κ hK hHH hx f
-    · exact fun f => isAnalytic_and_weightedBound_actF_diagonal hEv hϖA hH H κ hd hk f
-  | one => exact fun f => by rw [hA.1 f]; exact ⟨id, fun _ => id⟩
-  | mul x y hx hy ihx ihy =>
-    intro f
-    rw [← hA.2 x hx y hy f]
-    exact ⟨fun h => (ihy _).1 ((ihx f).1 h), fun dd h => (ihy _).2 dd ((ihx f).2 dd h)⟩
 
 end ChangeOfWeight.LoFn
 end

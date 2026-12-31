@@ -273,7 +273,6 @@ open LocallySymmetricDeRham.HeightInvariance₂ (dC zero_lt_dC nonempty_complexP
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
 abbrev StandardFlagSubspace₂ (E : CharactersWithLocalConditions.Fld) [NumberField E] (k : ℕ) : RationalSubspace₂ E := standardFlagSubspace E NN k
 theorem rkS {k : ℕ} (h : k ≤ NN) : finrank E (StandardFlagSubspace₂ E k) = k := Ch.rk_std h
-theorem rle (j : Fin Rank.r) : j.val + 1 ≤ Rank.r := j.2
 theorem le_size_of_le_rank {k : ℕ} (h : k ≤ Rank.r) : k ≤ NN := by simp only [NN]; omega
 theorem perp_standardFlagSubspace {k : ℕ} (h : k ≤ NN) : antidiagonalPerp (StandardFlagSubspace₂ E k) = StandardFlagSubspace₂ E (NN - k) := by
   have := WeightedUnfolding.perp_std (E := E) (N := NN) (j := NN - k) (Nat.sub_le _ _)
@@ -1808,95 +1807,9 @@ theorem phiModuleDegree_span (u : UnitaryGroupDatum l) {M : Rp (UnitaryBaseChang
   | zero => intro x P hP; simp
   | add a b _ _ ha hb => intro x P hP; simp [ha x P hP, hb x P hP]
   | smul c a _ h' => intro x P hP; simp [h' x P hP]
-theorem piP_of (H : DegreeUniqueness) : PiP := by
-  intro hy' E _ _ hB l u M i I h hm hHM hMdl L S T _ _ a hL hT θ y v v' hy hA nl nl'
-  have hyp := hy'
-  obtain ⟨-, -, -, -, cI, -, -, -, -, okU, trU, upU, in1, upA, geo, epl, -, -, -, tm, -, -, -, luu⟩ := hy'
-  have in1' := in1
-  obtain ⟨i0, hl0, -, -, -, -, -, locr, -, -, -, gpk, -⟩ := in1'
-  have os0 : UnitaryTraceFormula.LocalOrbitalIntegralBasics := i0.2.2.1
-  have hSS : UnitaryBaseChange.UnitaryDescentAscent.IsSemisimpleRepresentation₂ M := UnitaryBaseChange.UnitaryDescentAscent.ss u.finiteAdelicUnitaryGroupData hHM
-  obtain ⟨N, f, hN, hf, f0, fN, hNV⟩ := comp hSS hy.2.1
-  have deg : ∀ z ∈ N, HasFormDegree (Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)) (h z) := fun z hz => phiModuleDegree_span u hm hy.1.2 z (hNV hz)
-  have iso : IsIsotypicVector (u.lev L) M (f y) := fun g => by rw [← hf g, hy.1.1 g, map_smul]
-  have eig : ∀ t, M.π.asAlgebraHom (lift u (a.op t)) (f y) = θ t • f y := fun t => by
-    rw [← alg_eq (ρ := M) (ρ' := M) f hf, hy.2.2 t, map_smul]
-  have n2 : 0 < 2 * Rank.r := Nat.mul_pos Nat.zero_lt_two Rank.pos
-  obtain ⟨W⟩ := UnitaryTraceFormula.EvenRankSpectralSide.ex_half (E := E)
-  obtain ⟨ι, c, Y, σ, gx⟩ := gpk i0 hl0 locr E (2 * Rank.r) u.𝔅 u.A u.q n2 M hHM W
-  have ex : ∀ w, ∃ ρ : Rp (GLv (Fin (2 * Rank.r)) w), cP w ≠ w → UnitaryTraceFormula.IsSplitLocalComponent u.q M N w ρ := fun w => by
-    by_cases e : cP w = w
-    · exact ⟨⟨ℂ, 1⟩, fun n => (n e).elim⟩
-    · obtain ⟨ρ, hρ⟩ := (gx.uniq N hN w e).1
-      exact ⟨ρ, fun _ => hρ⟩
-  choose ρ hρ using ex
-  have sch : ∀ w, cP w ≠ w → UnitaryBaseChange.UnitaryDescentAscent.IsSchurIrreducible (ρ w) := fun w hw =>
-    UnitaryBaseChange.UnitaryDescentAscent.isSchurIrreducible_of_irred_of_admissible (hρ w hw).1.2 (locr os0 hl0 E (2 * Rank.r) w n2 (ρ w) (hρ w hw).1).1
-  obtain ⟨J, hJ, eK, hJS⟩ := hL.prod
-  obtain ⟨J', hJ', hJS', hker⟩ := hL.ker
-  have sph : UnitaryTraceFormula.IsSphericalAtInertPlaces u.q M N := ⟨f y, fN, f0, fun g hg => by
-    have m : u.ef g ∈ L.K := eK ▸ mem_inert u hJS hL.split g hg
-    have m' := mem_inert u hJS' hL.split g hg
-    have := isoK iso (u.ef g) m
-    rw [ContinuousMulEquiv.symm_apply_apply, hker ⟨_, m⟩ m'] at this
-    simpa using this⟩
-  have spw : ∀ w, cP w ≠ w → w ∉ S → (ρ w).Sph := fun w hw hS => by
-    obtain ⟨j, hj, -⟩ := luu E w hw
-    obtain ⟨v, v0, hv⟩ := locEig hj (hρ w hw) (sch w hw) hN fN f0
-    have hc : cP w ∉ S := fun m => hS (by
-      have := (hL.split _ m).2
-      rwa [show cP (cP w) = w from AutomorphyLiftingStatement.cPl_cPl w] at this)
-    refine ⟨v, v0, fun k hk => ?_⟩
-    have m : j k ∈ L.K := eK ▸ mem_loc hJS hj hS hc hk
-    have m' := mem_loc hJS' hj hS hc hk
-    have := isoK iso (j k) m
-    rw [hker ⟨_, m⟩ m'] at this
-    have := grp_eig hv (c := 1) (z := k) (by simpa using this)
-    simpa using this
-  obtain ⟨w₀, hw0, hty⟩ := hT
-  have hs0 := (hL.split w₀ hw0).1
-  have sc : AutomorphicRepresentationsGL.SC (ρ w₀) := by
-    obtain ⟨j, hj, -⟩ := luu E w₀ hs0
-    obtain ⟨v, v0, hv⟩ := locEig hj (hρ w₀ hs0) (sch w₀ hs0) hN fN f0
-    exact ((okU cI i0 tm luu E hB.1.1 l u).2.2 L S hL).2.2.2.2 w₀ hw0 hty |>.2 j hj (ρ w₀) (hρ w₀ hs0).1
-      ⟨v, v0, fun x hx => grp_eig hv (isoK iso _ hx)⟩
-  have noOdd : ∀ v, v ∉ S → cP v ≠ v → NoL l a S θ v → NoOdd u M h (Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)) ρ v :=
-    fun v hv hv' nv N' k' hN' hd' odd hsph hloc ρ' hρ' => H hyp E hB l u M i I h hm hHM hMdl L S T a hL ⟨w₀, hw0, hty⟩ _ θ y v hy hv hv' nv
-      N f ρ hN deg hf f0 fN (fun w hw => hρ w hw) N' k' hN' hd'
-      (fun e => by rw [e] at odd; exact (Nat.not_odd_iff_even.2 ⟨_, rfl⟩) odd) hsph hloc ρ' hρ'
-  obtain ⟨Pi, c1, c2, c3⟩ := upU in1 upA trU geo epl okU cI tm luu E hB l u M i I h hm N _ S ρ w₀ v v' hN deg sph
-    (fun w hw => ⟨hρ w hw, spw w hw⟩) hL.split hw0 sc hA (noOdd v hA.1 hA.2.2.1 nl) (noOdd v' hA.2.1 hA.2.2.2.1 nl')
-  refine ⟨Pi, c1, c2, fun w j hw hj => ?_⟩
-  obtain ⟨e, he⟩ := c3 w hw
-  obtain ⟨v, v0, hv⟩ := locEig hj (hρ w hw) (sch w hw) hN fN f0
-  refine ⟨e v, fun z => v0 (e.map_eq_zero_iff.1 z), fun z hz => ?_, fun t z hz => ?_⟩
-  · rw [← he, grp_eig hv (isoK iso _ hz), map_smul]
-  · have k := ideal_kill iso hz
-    rw [lift_sub, map_sub, LinearMap.sub_apply, eig, sub_eq_zero] at k
-    have := hv z _ k.symm
-    have h2 := alg_eq (ρ := ρ w) (ρ' := Pi.loc w) e.toLinearMap (fun g x => he g x) z v
-    exact h2.symm.trans ((congrArg e.toLinearMap this).trans (map_smul e.toLinearMap _ _))
 end DegreeSpanProjection
 end AutomorphicCohomology
 end
-end
-section
-namespace AutomorphicCohomology
-theorem chrOf_holds [IwahoriModel.Rank] : ChrOf :=
-  CharacterOfEigensystem.chrOf_of HeckeDegreeModel.modelP_holds SphericalSemisimplicity.semis LevelExtensionByPlace.eigensystemMiddleDegree_holds (DegreeSpanProjection.piP_of DegreeUniquenessProof.degreeUniqueness_holds)
-end AutomorphicCohomology
-end
-section
-namespace AutomorphicCohomology
-theorem chr_of [IwahoriModel.Rank] (h : UnitaryTraceFormula.SpectralInputs) (up : UnitaryTraceFormula.Up) : Chr :=
-  chrOf_holds deRhamInputs_holds deRhamIsomorphism_holds harmonicCuspFormsInject_holds cuspidalLevelClassesHarmonic_holds cohIso_holds UnitaryBaseChange.aut unitaryDatumExists_holds htU_holds cuspU_holds unitaryCohomologyComparison_holds unitarySupertraceFormula_holds
-    upU_holds h up UnitaryTraceFormula.geo UnitaryBaseChange.eulerPoincare_lefschetz_one UnitaryWhittaker.iwasawaDecompositionAll_holds UnitaryWhittaker.tSieg UnitaryWhittaker.tHt UnitaryWhittaker.tMeas' UnitaryWhittaker.tDec' TwistedTraceFormula.C.deg1 TwistedTraceFormula.C.deg2 IwahoriModel.VC.localUnitaryEmbedding_exists
-end AutomorphicCohomology
-end
-section
-namespace AutomorphicCohomology
-theorem chr_holds [IwahoriModel.Rank] : Chr := chr_of UnitaryTraceFormula.Top.in1 UnitaryTraceFormula.Top.up
-end AutomorphicCohomology
 end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator

@@ -104,38 +104,3 @@ def FrPre : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (L : Fld) [NumberField L
 end ReciprocityAssembly.A
 end
 end
-section
-
-open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation FramedDeformation FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements PadicHodge PH PadicHodge.Z
-open IwahoriModel (Rank)
-open scoped Classical Pointwise
-
-set_option linter.unusedVariables false
-noncomputable section
-namespace ReciprocityAssembly.A
-def GaloisPointExists : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : LocalLiftingRing.Cf l) (L : Fld) [NumberField L] [IsCMField L] (m q k : ℕ) (D : GlobalLiftingData l E m)
-  (Z : PatchedRingCoordinates D q k) (hr : Rank.r = m) (P₀ : Ideal Zb) (N : Fld) (Wp : Type) [Fintype Wp] (Pw : Wp → Ideal Zb) (γw : Wp → G)
-  (Ks : ℕ) (Xs : Wp → Fin (Ks + 1) → AutomorphyLiftingStatement.Rep m (Ol l)) (Dg : Set (Pt Z.R)) (U : Ultrafilter ℕ),
-  D.Ok → Z.A U → D.L = L → FiniteDimensional ℚ N → P₀.IsMaximal → (l : Zb) ∈ P₀ → (∀ σ : G, ∀ g ∈ Gal N, σ * g * σ⁻¹ ∈ Gal L) →
-  (∀ w, Pw w = γw w • P₀) → (∀ σ : G, ∃ w, σ * (γw w)⁻¹ ∈ Gal L) →
-  (∀ N' : Fld, FiniteDimensional ℚ N' → ∃ g ∈ Dec P₀ ⊓ Gal N', (∀ i : ℕ, 0 < i → eps l g ^ i ≠ 1) ∧
-    ∀ w s, ∃ lam : Fin m → Ql l, (AutomorphyLiftingStatement.gen (Xs w s) (γw w * g * (γw w)⁻¹)).val.charpoly =
-        ∏ a, (Polynomial.X - Polynomial.C (lam a)) ∧
-      (∀ a b (e : ℤ), |e| ≤ 2 * m + 2 → (a ≠ b ∨ e ≠ 0) → lam a ≠ eps l g ^ e * lam b) ∧
-      ∀ a w' x, ((AutomorphyLiftingStatement.gen (Xs w' s) (γw w' * g * (γw w')⁻¹)).val.charpoly).IsRoot x →
-        lam a * x ∉ Set.range (algebraMap ℚ_[l] (Ql l))) →
-  (∀ ψ ∈ Dg, ∃ s, ∀ w, ∃ X : GL (Fin Rank.r) (Ql l), ∀ g ∈ Dec (Pw w) ⊓ Gal L,
-    (rhoP Z ψ hr fun _ => g).val = X.val * Matrix.reindex (finCongr hr.symm) (finCongr hr.symm)
-      (AutomorphyLiftingStatement.gen (Xs w s) g).val * (X⁻¹ : GL (Fin Rank.r) (Ql l)).val) →
-  ∃ g₀ ∈ Dec P₀ ⊓ Gal N, (∀ i : ℕ, 0 < i → eps l g₀ ^ i ≠ 1) ∧
-    ∀ ψ₀ ∈ Dg, ∃ ε₁ > (0 : ℝ), ∃ κ > (0 : ℝ), ∀ ψ : Pt Z.R,
-      (∀ w (i : ℕ), ‖(rhoP Z ψ hr fun _ => γw w * g₀ * (γw w)⁻¹).val.charpoly.coeff i -
-        (rhoP Z ψ₀ hr fun _ => γw w * g₀ * (γw w)⁻¹).val.charpoly.coeff i‖ ≤ ε₁) →
-      ∀ σ σ' : G, (eig (rhoP Z ψ hr fun _ => σ * g₀ * σ⁻¹).val).Nodup ∧
-        ∀ x ∈ eig (rhoP Z ψ hr fun _ => σ * g₀ * σ⁻¹).val, ∀ y ∈ eig (rhoP Z ψ hr fun _ => σ * g₀ * σ⁻¹).val,
-        ∀ y' ∈ eig (rhoP Z ψ hr fun _ => σ' * g₀ * σ'⁻¹).val,
-          κ ≤ ‖x‖ ∧ (∀ e : ℤ, |e| ≤ 2 * m + 2 → (x ≠ y ∨ e ≠ 0) → κ ≤ ‖x - eps l g₀ ^ e * y‖) ∧
-          ∀ e : ℤ, κ ≤ ‖x * y' - eps l g₀ ^ e‖
-end ReciprocityAssembly.A
-end
-end

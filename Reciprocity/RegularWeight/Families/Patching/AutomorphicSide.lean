@@ -5,7 +5,4 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.PeriodicComplexes.CoinducedR
 namespace ChangeOfWeight
 theorem anchoredFiniteSlopeDeltaFunctor_holds : ChangeOfWeight.T.AnchoredFiniteSlopeDeltaFunctor := anchoredFiniteSlopeDeltaFunctor_of_snake snake_lemma_holds limit_exact_holds limit_cofinal_holds
 theorem anchoredPlainDeltaFunctor_holds : ChangeOfWeight.T.AnchoredPlainDeltaFunctor := anchoredPlainDeltaFunctor_of_snake snake_lemma_holds limit_exact_holds limit_cofinal_holds
-theorem stepA_holds : ChangeOfWeight.T.WeightStepPrimeLift := stepAHolds eulHolds longExactTwoOutOfThree_holds herbrandQuotient_holds (dAddHolds eulHolds longExactTwoOutOfThree_holds)
-theorem stepB_holds : ChangeOfWeight.T.WeightStepSpecialization := stepBHolds eulHolds longExactTwoOutOfThree_holds herbrandQuotient_holds (dAddHolds eulHolds longExactTwoOutOfThree_holds)
-theorem oneDegree_holds : ChangeOfWeight.T.OneDeg := oneDegHolds
 end ChangeOfWeight

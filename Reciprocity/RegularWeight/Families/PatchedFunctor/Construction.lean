@@ -22,9 +22,6 @@ theorem cochain_ext (v w : (cyC 𝒜 ℬ (indRep P F M)).X j)
     · exact Subtype.ext (funext (h y hy))
     · rw [(v : IntegralDuality.coch 𝒜.fr ℬ.fr _ j).2.2 y (Or.inl hy), (w : IntegralDuality.coch 𝒜.fr ℬ.fr _ j).2.2 y (Or.inl hy)])
 
-theorem val_add (u u' : (cyC 𝒜 ℬ (indRep P F M)).X j) (y) (g : 𝒢) :
-    ((u + u').1 y).1 g = (u.1 y).1 g + (u'.1 y).1 g := rfl
-
 theorem val_C (r : R) (u : (cyC 𝒜 ℬ (indRep P F M)).X j) (y) (g : 𝒢) :
     (((MvPolynomial.C r : MvPolynomial σ R) • u).1 y).1 g = r • (u.1 y).1 g := PermutationSumKernel.C_smul (P := P) F r (u.1 y) g
 

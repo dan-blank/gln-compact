@@ -425,8 +425,6 @@ theorem Intertwines₂.add {A A' : Module.End F V₁} {B B' : Module.End F V₂}
     Intertwines₂ Φ (A + A') (B + B') := fun y => by rw [LinearMap.add_apply, map_add, h, h']; rfl
 theorem Intertwines₂.sub {A A' : Module.End F V₁} {B B' : Module.End F V₂} (h : Intertwines₂ Φ A B) (h' : Intertwines₂ Φ A' B') :
     Intertwines₂ Φ (A - A') (B - B') := fun y => by rw [LinearMap.sub_apply, map_sub, h, h']; rfl
-theorem Intertwines₂.smul (a : F) {A : Module.End F V₁} {B : Module.End F V₂} (h : Intertwines₂ Φ A B) :
-    Intertwines₂ Φ (a • A) (a • B) := fun y => by rw [LinearMap.smul_apply, map_smul, h]; rfl
 theorem Intertwines₂.pow {A : Module.End F V₁} {B : Module.End F V₂} (h : Intertwines₂ Φ A B) (n : ℕ) :
     Intertwines₂ Φ (A ^ n) (B ^ n) := by
   induction n with

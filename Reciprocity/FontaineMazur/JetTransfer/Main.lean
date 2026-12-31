@@ -116,28 +116,6 @@ theorem hasDensity_of_line {x : ℝ} (lim : Tendsto (fun i => 𝔼 γ₀, cluste
   (eventually_dist_clusterContact_le Q refines large family mem inj ord hδ top pos).curry.mono fun _ =>
     le_of_tendsto (tendsto_const_nhds.dist lim)
 
-theorem exists_tendsto_clusterContact (h : G.HasCurve V.galois.toPlaces Q) :
-    ∃ x, Tendsto (fun i => 𝔼 γ₀, clusterContact 𝔏 z y δ (L i) γ₀) l (𝓝 x) := by
-  refine cauchy_map_iff_exists_tendsto.1 (Metric.cauchy_iff.2 ⟨inferInstance, fun ε pos => ?_⟩)
-  obtain ⟨η, near⟩ := (Short.eventually_iff.1
-    (eventually_dist_clusterContact_le Q refines large family mem inj ord hδ top (div_pos pos three_pos)).curry).exists
-  obtain ⟨d, near, d0⟩ := (near.and (eventually_gt_atTop 0)).exists
-  obtain ⟨S, hS⟩ := h.exists_curve d0
-  refine ⟨_, image_mem_map (near S hS), ?_⟩
-  rintro _ ⟨i, hi, rfl⟩ _ ⟨j, hj, rfl⟩
-  exact (dist_triangle_left ..).trans_lt ((add_le_add hi hj).trans_lt (by linarith))
-
-theorem IsTypical.transfer (h : IsTypical V.galois.toPlaces Q d S t) (curve : G.HasCurve V.galois.toPlaces Q) (ha : 0 ≤ a) :
-    ∃ Φ : ℝ → ℝ, (∀ w, Tendsto (fun i => 𝔼 γ₀, clusterContact 𝔏 z ((exp w).toNNReal • y) δ (L i) γ₀) l (𝓝 (Φ w))) ∧
-    ∀ u v, u ≤ v → v - u ≤ log ℓ → a * (v - u) < d →
-      d * sheetContact t S (δ • localDepth V₁ 𝔏) (Ico u v) y = ∫ w in u..v, Φ w / exp w := by
-  have scaled (w γ) : (((exp w).toNNReal • y) γ).step (-(a * exp w)) = ⊤ := by
-    simpa [RealFiltration.step_smul, exp_pos, exp_nonneg, neg_div] using top γ
-  choose Φ lim using fun w => exists_tendsto_clusterContact refines large family mem inj ord hδ (scaled w) curve
-  exact ⟨Φ, lim, fun u v uv short room => h.eq_integral (smul_pos hδ localDepth_pos).le
-    (smul_le_smul_of_nonneg_left (localDepth_le prime.out mem) hδ.le) ha top prime.out uv short room
-    fun w _ => hasDensity_of_line refines large family mem inj ord hδ (scaled w) (lim w)⟩
-
 end Prime
 
 variable (h : IsTypical V.galois.toPlaces Q d S t) (family : ∀ 𝔏 ∈ primeSupport (ℓ : 𝓞 F₁), ∀ i, Plane.HasFamily W ℓ 𝔏 (L i))

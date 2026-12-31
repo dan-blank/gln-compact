@@ -347,12 +347,6 @@ theorem movedWeight_apply_self {a : (k →+* ℂ) → Fin (n + 1) → ℤ} {τ :
     simp [this]
   · simp
 
-theorem movedWeight_eq_of_ne {a : (k →+* ℂ) → Fin (n + 1) → ℤ} {τ : Fin n → (k →+* ℂ)} (s : Fin n → ℕ) {τ' : k →+* ℂ}
-    (h : ∀ j, τ' ≠ conjugate (τ j)) (h' : ∀ j, τ' ≠ τ j) : mvS a τ s τ' = a τ' := by
-  funext i
-  rw [movedWeight_of_ne_conjugate s h]
-  simp [h']
-
 end mv
 end SemistableCompatibility.LocalGlobalCompatOfFlag
 end

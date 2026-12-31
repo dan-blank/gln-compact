@@ -256,21 +256,6 @@ theorem sq_zero (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A] :
     · rw [Ideal.mem_bot] at hp hq ⊢; rw [hp, hq, add_zero]
   rw [h, Ideal.map_bot]
 end tr
-theorem mat_inj {R N : Type} [CommRing R] [AddCommGroup N] [Module R N] {n : Type} [Fintype n] [DecidableEq n]
-    (m : Matrix n n R) (hm : IsUnit m.det) (t : n → N) (h : ∀ k, ∑ i, m k i • t i = 0) : t = 0 := by
-  funext j
-  have key : m.det • t j = ∑ k, m.adjugate j k • ∑ i, m k i • t i := by
-    simp_rw [Finset.smul_sum, smul_smul]
-    rw [Finset.sum_comm]
-    simp_rw [← Finset.sum_smul]
-    have e : ∀ i, ∑ k, m.adjugate j k * m k i = m.det * (1 : Matrix n n R) j i := fun i => by
-      have := congrFun (congrFun (Matrix.adjugate_mul m) j) i
-      rw [Matrix.mul_apply] at this
-      rw [this, Matrix.smul_apply, smul_eq_mul]
-    simp_rw [e, Matrix.one_apply, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
-  rw [show ∑ k, m.adjugate j k • ∑ i, m k i • t i = 0 by simp [h]] at key
-  exact (hm.smul_eq_zero).mp key
 theorem lie_zero {R : Type} [CommRing R] {V V' : Type} [AddCommGroup V] [Module R V] [AddCommGroup V'] [Module R V']
     (N : Type) [AddCommGroup N] [Module R N] (D₁ : V →ₗ[R] V') (D₂ : V →ₗ[R] V) (Q₁ : V' →ₗ[R] V) (Q₂ : V →ₗ[R] V)
     (hQ : Q₁ ∘ₗ D₁ + Q₂ ∘ₗ D₂ = LinearMap.id) (t : N ⊗[R] V) (h1 : D₁.lTensor N t = 0)

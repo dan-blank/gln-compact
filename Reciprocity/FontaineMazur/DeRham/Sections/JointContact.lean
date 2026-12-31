@@ -76,10 +76,6 @@ theorem lengthMod_le_jointContact (δ : Λ) (X : B.Sub) :
     lengthMod δ X (univ.inf U) ≤ ∑ i, lengthMod δ X (U i) + jointContact δ U :=
   relVal_red_le_jointContact ..
 
-theorem le_red_of_jointContact {U : ι → B.Sub} (zero : jointContact δ U = 0) {Y : B.Lat}
-    (le : ∀ i, Y ≤ (U i).red δ) : Y ≤ (univ.inf U).red δ :=
-  (le_inf' _ _ fun i _ => le i).trans (relVal_eq_zero_iff.1 ((jointContact_eq_relVal U δ).symm.trans zero))
-
 theorem jointContact_mono (hδ : 0 ≤ δ) (le : δ ≤ η) : jointContact δ U ≤ jointContact η U := by
   obtain ⟨ε, hε, rfl⟩ : ∃ ε, 0 ≤ ε ∧ η = ε + δ := ⟨η - δ, sub_nonneg.2 le, by simp⟩
   set M := univ.inf' univ_nonempty fun i => (U i).red δ
@@ -112,11 +108,6 @@ theorem jointContact_add (apart : δ ⊓ η = 0) :
   rw [split, key (red_inf_le_inf' ..) (le_o hδ) (red_inf_le_inf' ..) (le_o hη),
     key le_rfl (Sub.red_le_o hδ _) le_rfl (Sub.red_le_o hη _)]
   ring
-
-theorem jointContact_map {B' : Bundle Λ} (e : Embedding B B') (δ : Λ) :
-    jointContact δ (fun i => e.sub (U i)) = jointContact δ U := by
-  rw [jointContact, jointContact, ← e.val_lat, ← e.val_lat, ← e.red_sub, map_finset_inf, map_finset_inf']
-  simp only [Function.comp_def, e.red_sub]
 
 theorem sum_deg_add_jointContact_le [B.IsNeutral] {U : ι → B.Sub} (hδ : 0 ≤ δ) (fin : ∀ i, (U i).FinDeg) :
     ∑ i, (U i).deg + jointContact δ U ≤ (univ.inf U).deg := by

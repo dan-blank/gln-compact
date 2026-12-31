@@ -591,7 +591,6 @@ def TransferSigmaToRho : Prop := ∀ (l m : ℕ) [Fact l.Prime] (a : ℕ) (δ₀
     K' + 2 * a + m * m + Lq ≤ K → a + 1 ≤ M → PP V r hE x t δ → NearGaloisTriple A.χ D.E₀ D.c M (yP V V.S1 x) D.R' A.R₂ ρ ρ₂ κ →
     NearGaloisTriple A.χ D.E₀ D.c M (twistedSphericalHeckePoint A V x) A.Rt A.R₂t σ σ₂ κ' → IsTwistedParameterChoice A V hE x t t' b2 → (∀ i, LocalGlobalAtTaylorWilesPlace V Lq σ σ₂ t' δ b2 i) →
     AtQ V ((truncationReduction₂ E' h).comp x) t δ fun g => (ρ g).map (truncationReduction₂ E' h)
-def CompatibilityOfTwoStages : Prop := LocalGlobalAtTwistedPoint → TransferSigmaToRho → WeightedPointUniformExistence
 end WeightedShifting
 end
 end
@@ -609,7 +608,6 @@ theorem of_stages (hS : LocalGlobalAtTwistedPoint) (hR : TransferSigmaToRho) : W
   obtain ⟨t', b2, hTB, hAt⟩ :=
     hL L D A q V M K r E' hE x t δ J X₁ j ρ ρ₂ κ σ σ₂ κ' (by omega) hM hr hP hρ hσ hPS hKill
   exact hR l m a δ₀ L D A q V M K K' Lq h r E' hE x t δ ρ ρ₂ κ σ σ₂ κ' t' b2 (by omega) hM hP hρ hσ hTB hAt
-theorem residueMapAtPoint_holds : CompatibilityOfTwoStages := of_stages
 end TwoStageCompatibility
 end WeightedShifting
 end

@@ -175,26 +175,6 @@ theorem expC_rec {L : Fld} [NumberField L] {n : ℕ} (π : Cusp L (Fin n)) (hn :
     (P : Ideal Zb) (hP : P.IsMaximal) : RegularReciprocity.FullCompatibilityAwayFromP.ExponentsWithinHalf (AutomorphyLifting.MonodromyCompatibility.recT π P hP) :=
   RegularReciprocity.SphericalLocalCompatibility.regularAlgebraicParameterBound_holds n ⟨L, inferInstance, π⟩ P hP hn ra
 
-theorem of_autB {p n : ℕ} [Fact p.Prime] {b : Prop} {L : Fld} [NumberField L] {ι : Ql p ≃+* ℂ} {μ : HodgeTateWeightFamily p}
-    {r : Rep n (Ol p)} {π : Cusp L (Fin n)} (hn : 1 < n) (A : DeRhamReciprocity.IsAttachedToUnitaryCuspForm b L ι (hf n) μ r π) : π.IsRegularAlgebraic := by
-  apply AutomorphyLifting.E.IsobaricFrobeniusEigenvalues.regularAlgebraic_of_inf_eq_map_nodup π
-  · intro τ
-    obtain ⟨j, e⟩ := FramedDeformation.CrystallineLiftingExtension.ext_j ι τ
-    rw [← e, A.inf j, Multiset.card_map, (A.reg j).2]
-  · intro τ
-    obtain ⟨j, e⟩ := FramedDeformation.CrystallineLiftingExtension.ext_j ι τ
-    refine ⟨(μ j).map fun a => (n : ℤ) - 1 - a, (A.reg j).1.map fun a b h => by omega, ?_⟩
-    rw [← e, A.inf j, Multiset.map_map]
-    congr 1
-    funext a
-    simp only [Function.comp, AutomorphyLifting.E.hf]
-    push_cast [Nat.cast_sub (show 1 ≤ n by omega)]
-    ring
-
-theorem semiS_of_span_hinf_eq_top {p n : ℕ} [Fact p.Prime] {L : Fld} {r : Rep n (Ol p)}
-    (h : Submodule.span (Ql p) ((fun g => (gen r g).val) '' CyclotomicTowerGroup p L) = ⊤) : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L) (gen r) :=
-  DeRhamReciprocity.F.HeckePolynomialRoots₂.semisimple_of_irreducible₆ (DeRhamReciprocity.JointDensityTwoBlocks.irr_of_spans (S := (CyclotomicTowerGroup p L : Set G)) (fun g hg => hg.1) h)
-
 theorem cm_of_fd {L : Fld} [NumberField L] (h : PolarisedDeformation.Fd L) : IsCMField L := LocallySymmetricDeRham.HeckeIwahoriComparison.cm_of h.1
 
 theorem prime_under {P : Ideal Zb} (hP : P.IsMaximal) : ∃ l : ℕ, l.Prime ∧ (l : Zb) ∈ P := DworkFamily.CyclotomicCyclicStep.prime_in hP
@@ -249,59 +229,6 @@ open NormFunctor.GaleRyserInequalities NormFunctor.IwahoriParahoricFixedVectors 
 def MonodromyRankBoundedBy {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (R' : Rep n (Ol p)) (P₀ : Ideal Zb) :
     ∀ (L' : Fld) [NumberField L'], Cusp L' (Fin n) → Prop := fun L' _ π =>
   ∀ hP : P₀.IsMaximal, ∀ k, jordanTypePowerRank (AutomorphyLifting.MonodromyCompatibility.parameterJordanType (AutomorphyLifting.MonodromyCompatibility.recT π P₀ hP)) k ≤ jordanTypePowerRank (AutomorphyLifting.MonodromyCompatibility.parameterJordanType (AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L' P₀ hP ι R')) k
-
-theorem inner (h2 : NormFunctor.DegreeShiftingLocalGlobal) (h3 : NormFunctor.C.DegreeShiftingFromNormalSublevel) (h4 : NormFunctor.C.ExistsLevelWithGivenLocalSubgroup) (h5 : RegularReciprocity.LocalGlobal₂.LocalGlobalSemisimple₂) {p n : ℕ} [Fact p.Prime]
-    (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ : HodgeTateWeightFamily p) (R' : Rep n (Ol p)) (P₀ : Ideal Zb)
-    (hP₀ : P₀.IsMaximal) (hp : (p : Zb) ∉ P₀) (l₀ : ℕ) (hl₀ : l₀.Prime) (hl₀P : (l₀ : Zb) ∈ P₀) (Z₀ : Fld)
-    (hZ : ∀ σ ∈ WeilDeligneTheory.LocalInertiaGroup K P₀, σ ∈ Gal Z₀ → IsNilpotent ((gen R' σ).val - 1)) (n1 : 1 < n) (mu : DeRhamReciprocity.ContainsTwoPRootsOfUnity p K)
-    (repK : IsRep (Gal K) R') (gnr : DeRhamReciprocity.IsPotentiallyGenericAt K P₀ R') :
-    ∀ A : ℕ, ∃ lo hi : ℤ, lo ≤ hi ∧ ∀ (L' : Fld) [NumberField L'] [IsCMField L'] (E₀ : Fld) (B : Finset ℕ) (π₁ : Cusp L' (Fin n))
-    (wt : (L' →+* ℂ) → Fin n → ℤ) (S : Finset (Pl L')), K ≤ L' → {l₀} ⊆ B → p ∈ B → (∃ b ∈ B, b.Prime ∧ b ≠ p ∧ b ∉ ({l₀} : Finset ℕ)) →
-    DeRhamReciprocity.Aut L' ι (hf n) μ R' π₁ → (∀ P : Ideal Zb, P.IsMaximal → Off B P ∨ (p : Zb) ∈ P → Sph π₁ P) → π₁.Wt wt →
-    (∀ τ i, |wt τ i| ≤ A) → Submodule.span (Ql p) ((fun g => (gen R' g).val) '' CyclotomicTowerGroup p L') = ⊤ →
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B P → AutomorphyLiftingStatement.loc (kp L') P ≤ Gal L' ⊓ Gal Z₀) →
-    (∀ w P, TameTaylorWilesSystems.Ov w P → (Off B P ↔ w ∉ S)) → AdmissibleFieldData p n L' E₀ S →
-    (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι L' P R' (UnitaryTraceFormula.NormalizedHeckePolynomial n w (AutomorphicTensorProduct.sat (π₁.loc w)))) →
-    ∃ J : LvJ L' n, IsHyperspecialOutsideLevel p J S ∧ HasLocalFixedVectors π₁ J ∧ DegreeShiftingLocalGlobal₂ ι wt J S E₀ (torBox p n lo hi) R' ∧
-      ∀ π : Cusp L' (Fin n), π.Wt wt → HasLocalFixedVectors π J → MonodromyRankBoundedBy ι R' P₀ L' π := by
-  intro A
-  obtain ⟨lo, hi, hlh, hD⟩ := h2 n A
-  refine ⟨lo, hi, hlh, ?_⟩
-  intro L' _ _ E₀ B π₁ wt S hKL hB0 hpB hb aut1 sph1 wt1 wtA span1 hdec hS fld frob
-  have hn : 0 < n := by omega
-  have repL : IsRep (Gal L') R' := aut1.att.1
-  have nOff : ¬ Off B P₀ := fun h => h l₀ (hB0 (Finset.mem_singleton_self l₀)) hl₀ hl₀P
-  have hu : ∀ σ ∈ WeilDeligneTheory.LocalInertiaGroup (PolarisedDeformation.pt L' P₀ hP₀).k (PolarisedDeformation.pt L' P₀ hP₀).P, IsNilpotent ((gen R' σ).val - 1) := by
-    intro σ hσ
-    have h1 : σ ∈ AutomorphyLiftingStatement.loc (kp L') P₀ := mem_decompositionGroup_of_mem_inertia hσ
-    exact hZ σ ⟨hσ.1, Gal_anti hKL hσ.2⟩ (hdec P₀ hP₀ nOff h1).2
-  have hunr := unr_sup_wd (PolarisedDeformation.pt L' P₀ hP₀) ι R' (repL.mono inf_le_right) hp hu
-  have ss1 : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal L') (gen R') := semiS_of_span_hinf_eq_top span1
-  have hsup := sup_eq h5 ι π₁ R' hn ⟨wt, wt1⟩ aut1.att ss1 P₀ hP₀ hp
-  have hunl := unlinked_localWeilDeligneParameter_of_generic ι K L' hKL P₀ hP₀ hp R' repK gnr
-  have h10 := PhiModuleTheory.N.l10 (WeilDeligneTheory.locOf (PolarisedDeformation.pt L' P₀ hP₀)) (AutomorphyLifting.MonodromyCompatibility.recT π₁ P₀ hP₀) (AutomorphyLifting.MonodromyCompatibility.localWeilDeligneParameter L' P₀ hP₀ ι R')
-    (lawsLoc _) (RegularReciprocity.FullCompatibilityAwayFromP.segInj _) (RegularReciprocity.FullCompatibilityAwayFromP.dimPos (lawsLoc _)) hsup.symm hunl
-  obtain ⟨-, hs, -⟩ := AutomorphyLifting.MonodromyCompatibility.galoisJordanTypeDominance_holds p n L' ι R' P₀ hP₀ hp repL
-  have hunr1 : SymmetricPowerDeduction.Loc.Unr (SymmetricPowerDeduction.Loc.sup (AutomorphyLifting.MonodromyCompatibility.recT π₁ P₀ hP₀)) := hsup ▸ hunr
-  obtain ⟨hP', β, hβr, hβsz, hfix⟩ := parahoricFixed_of_jordanTypePowerRank_le π₁ P₀ hP₀ hn _ hs hunr1 (fun k => by
-    rw [← monodromyRank_eq_jordanTypePowerRank, ← monodromyRank_eq_jordanTypePowerRank]; exact h10.1 k)
-  have w0S : (PolarisedDeformation.pt L' P₀ hP₀).v ∈ S := by
-    by_contra h; exact nOff ((hS _ P₀ ⟨hP₀, (PolarisedDeformation.pt L' P₀ hP₀).ov⟩).2 h)
-  have w0p : (PolarisedDeformation.pt L' P₀ hP₀).v ∉ UnitaryTraceFormula.ovP L' p := place_notMem_placesAbove hp
-  have hbw : ∃ b ∈ B, b.Prime ∧ b ≠ p ∧ (b : 𝓞 L') ∉ (PolarisedDeformation.pt L' P₀ hP₀).v.asIdeal := by
-    obtain ⟨b, hbB, hbp, hbne, hb0⟩ := hb
-    exact ⟨b, hbB, hbp, hbne, prime_notMem_place_of_ne hl₀ hl₀P hbp (fun e => hb0 (e ▸ Finset.mem_singleton_self l₀))⟩
-  obtain ⟨J, J', g, g', fx, fx', pr, eq, nrm, ovp⟩ := h4 L' n p ι hn π₁ B S (PolarisedDeformation.pt L' P₀ hP₀).v
-    (AutomorphicTensorProduct.Par (PolarisedDeformation.pt L' P₀ hP₀).v β) hpB hbw sph1 hS w0S w0p (par_open _ _) (par_le _ _) hfix
-  have mu' : ∀ z : Qb, z ^ p = 1 → z ∈ L' := fun z hz => hKL (mu z (by rw [pow_mul', hz, one_pow]))
-  have dJ := hD L' p ι wt J S E₀ R' π₁ n1 mu' wtA fld g (fun w hw => (ovp w hw).1) wt1 aut1.conjSelfDual₂ aut1.att
-    span1 pr fx frob
-  have dJ' := h3 L' n p ι hn wt J J' S E₀ (torBox p n lo hi) R' fld.fd g g' nrm
-    (fun w hw => (ovp w hw).1.trans (ovp w hw).2.symm) dJ
-  refine ⟨J', g', fx', dJ', fun π wtπ fxπ hP k => ?_⟩
-  obtain ⟨y, y0, hy⟩ := fxπ (PolarisedDeformation.pt L' P₀ hP₀).v
-  rw [eq] at hy
-  exact jordanTypePowerRank_le_of_parahoricFixed π P₀ hP hn _ hs ⟨hP₀, β, hβr, hβsz, y, y0, hy⟩ k
 
 end NormFunctor.WeilDeligneMonodromyRank
 

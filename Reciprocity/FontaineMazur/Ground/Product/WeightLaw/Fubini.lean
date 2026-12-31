@@ -32,11 +32,6 @@ namespace Tensor
 
 variable (t : Tensor E F P) (x : RealFiltration E.Sub) (y : RealFiltration F.Sub) {S T : ℝ → E.Sub} {δ : Λ}
 
-theorem law_inl : (t.inl x).law = ENNReal.ofReal F.dim • x.law := RealFiltration.law_eq _ fun a => by
-  simp [x.law_Ici, mul_comm _ F.dim, ENNReal.ofReal_mul F.dim_nonneg]
-
-theorem law_inr : (t.inr y).law = ENNReal.ofReal E.dim • y.law := t.swap.law_inl y
-
 theorem law_sum : (t.sum x y).law = x.law.conv y.law :=
   RealFiltration.law_coneAdd_of_independent _ _ fun a b => by simp [RealFiltration.law_real_Ici]
 
@@ -155,11 +150,6 @@ theorem lengthMod_along (hδ : 0 ≤ δ) (hS : Monotone S) (hT : Monotone T) :
   rw [integral_add (hT.integrable_val.const_mul _) (hS.integrable_lengthMod hT), integral_const_mul,
     t.val_along y hT] at h₂
   linarith
-
-theorem contact_along (hδ : 0 ≤ δ) (hS : Monotone S) (hT : Monotone T) :
-    contact δ (t.along y S) (t.along y T) = ∫ b, contact δ (S b) (T b) ∂y.law := by
-  rw [contact, t.relVal_along y hS hT, t.lengthMod_along y hδ hS hT, ← integral_const_mul,
-    ← integral_sub ((hS.integrable_relVal hT).const_mul _) (hS.integrable_lengthMod hT)]; rfl
 
 end Tensor
 

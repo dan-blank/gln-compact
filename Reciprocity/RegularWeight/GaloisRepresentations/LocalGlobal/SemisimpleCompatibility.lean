@@ -35,21 +35,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.CMComposi
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main
 import Functoriality.SmallRank.GaloisRepresentations.Patching.Statement
 section
-open scoped Classical
-noncomputable section
-namespace RegularReciprocity
-namespace ComplexConjugationOnCM
-
-theorem zeroOf_of (ma : BaseChangeIsobaricSum₂) (g1 : AttachedConjugateForm) : RegularReciprocity.LocalGlobal₂.ZeroOf := fun l3 =>
-  lgZero_of AutomorphyLifting.TrivialMonodromyCompatibility.localParameterFromTraces_holds AutomorphyLifting.TrivialMonodromyCompatibility.localParameterDimension_holds (trZ_of_negativeDegreeTraceWitness (keyZ_of l3 (unramifyingFieldExists_of_fldCM AutomorphyLifting.TrivialMonodromyCompatibility.existsCMFieldWithFrobenius_holds TotallyRealModularity.totallyRealFieldWithFrobeniusPower_holds AutomorphyLifting.TrivialMonodromyCompatibility.trivialMonodromyPotentiallyUnramified_holds) (tracesOfSemisimpleRep_of_baseChangeIsobaricSum ma (sphericalCompatibilityTwisted_of_conjugatePlace (sphericalAtConjugatePlace_of (galoisAttachedRepConjUnramified_of_conjugateForm g1)) AutomorphyLifting.TrivialMonodromyCompatibility.weilDeligneTraceCharacter_holds)) AutomorphicRepresentationsGL.GaloisRepresentationBasics.cliff))
-
-end ComplexConjugationOnCM
-end RegularReciprocity
-end
-end
-section
-end
-section
 open scoped Pointwise
 namespace RegularReciprocity.SatakeBaseChange
 

@@ -12,12 +12,6 @@ namespace RegularReciprocity.SphericalLocalCompatibility
 def UnramifiedOfUnramifiedTrace : Prop := ∀ (l m : ℕ) [Fact l.Prime] (x : Pt) (ι : Ql l ≃+* ℂ) (r : Rep m (Ol l)) (φ : Par x),
   IsRep (Gal x.k) r → (l : Zb) ∉ x.P → SymmetricPowerDeduction.Loc.parameterDim φ = m → SymmetricPowerDeduction.Loc.Unr (l := locOf x) φ → (∃ c : ℝ, ∀ a ∈ φ, |a.2 - c| < 1 / 2) →
   (∀ g ∈ x.W, ι (gen r g).val.trace = chP x φ g) → wdPar x ι (fun g => (gen r g).val) = φ
-def UnrTr : Prop := ∀ (l m : ℕ) [Fact l.Prime] (x : Pt) (ι : Ql l ≃+* ℂ) (r : Rep m (Ol l)) (φ : Par x),
-  IsRep (Gal x.k) r → (l : Zb) ∉ x.P → SymmetricPowerDeduction.Loc.parameterDim φ = m → SymmetricPowerDeduction.Loc.Unr (l := locOf x) φ →
-  (∃ c : ℝ, ∀ a ∈ φ, |a.2 - c| < 1 / 2) → (∀ g ∈ x.W, ι (gen r g).val.trace = chP x φ g) →
-  ∀ σ ∈ LocalInertiaGroup x.k x.P, σ ∈ Gal x.k → gen r σ = 1
-theorem unramifiedOfUnramifiedTrace_of_locT (hA : UnrTr) (hT : AutomorphyLifting.TrivialMonodromyCompatibility.LocalParameterFromTraces) : UnramifiedOfUnramifiedTrace := fun l m _ x ι r φ hr hl hd hu hs htr =>
-  hT l m x ι r φ hr hl hd (fun e he => (hu e he).1) (fun g hg _ => htr g hg) ⟨x.k, x.fd, hA l m x ι r φ hr hl hd hu hs htr⟩
 def MonodromyVanishes : Prop := ∀ (l m : ℕ) [Fact l.Prime] (x : Pt) (ι : Ql l ≃+* ℂ) (r : Rep m (Ol l)) (φ : Par x),
   IsRep (Gal x.k) r → (l : Zb) ∉ x.P → SymmetricPowerDeduction.Loc.parameterDim φ = m → SymmetricPowerDeduction.Loc.Unr (l := locOf x) φ →
   (∃ c : ℝ, ∀ a ∈ φ, |a.2 - c| < 1 / 2) → (∀ g ∈ x.W, ι (gen r g).val.trace = chP x φ g) →

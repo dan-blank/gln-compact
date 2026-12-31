@@ -361,11 +361,6 @@ theorem act_X {Q : TaylorWilesPrimes q} {J : Type} {φ : J → G} (H : FramedDef
 
 variable {I : ℕ → Type} {I₀ : Type}
 
-theorem aeval_vX_X (n : ℕ) (i : ∀ n, I n) :
-    aeval (levelVariables (E := E) (q := q) (m := m) n) (X (Sum.inl i) : MvPolynomial ((∀ n, I n) ⊕ Fin (m + 1)) (OE E)) =
-      X (Sum.inl (Sum.inl (i n))) := by
-  simp [levelVariables]
-
 theorem aeval_vX_pX (inj : ∀ n, I n → I₀) (φ₀ : I₀ → G) (γ : ℕ → G) (h : ∀ n, γ n ∈ InverseElementsAtLevel inj φ₀ n) (n : ℕ) :
     aeval (levelVariables (E := E) (q := q) (m := m) n) (pX (E := E) (m := m) inj φ₀ γ) =
       X (Sum.inl (Sum.inl (ich h n))) := by

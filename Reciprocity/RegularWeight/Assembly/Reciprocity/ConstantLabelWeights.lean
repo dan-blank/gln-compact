@@ -1688,8 +1688,6 @@ namespace SemistableCompatibility.Top1
 open RegularReciprocity (W0)
 variable (h5 : T.WeightsAndCharactersStep) (hW : T.ExistsGridWeights)
 include h5 hW
-theorem filSt : T.FilSt := Top.filSt BlockE.localGlobalIwahoriDefinite_holds D.triC globalHalfStatement_holds h5 hW
-theorem pa0 : W0.PotentialAutomorphyPolarised .dR ∧ W0.PotentialAutomorphyPolarised .pst := Top.pa0 BlockE.localGlobalIwahoriDefinite_holds D.triC globalHalfStatement_holds h5 hW
 theorem fontaineMazur_polarised_potSemistable_and_deRham : RegularReciprocity.St.FontaineMazurPotSemistableCases ∧ RegularReciprocity.St.FontaineMazurDeRhamCases := Top.fontaineMazur_polarised_potSemistable_and_deRham BlockE.localGlobalIwahoriDefinite_holds D.triC globalHalfStatement_holds h5 hW
 theorem potential_automorphy_of_iwahoriSemistable (gal : W0.GaloisRepOfForms False) (hD : T.IwahoriSemistableGaloisRep) : W0.PAe .dR ∧ W0.PAe .pst :=
   Top.potential_automorphy_deRham_and_potSemistable BlockE.localGlobalIwahoriDefinite_holds D.triC globalHalfStatement_holds h5 hW gal hD
@@ -1699,8 +1697,6 @@ section
 
 namespace SemistableCompatibility.End
 open RegularReciprocity (W0)
-theorem filSt : T.FilSt := Top1.filSt fh5 existsGridWeights_holds
-theorem pa0 : W0.PotentialAutomorphyPolarised .dR ∧ W0.PotentialAutomorphyPolarised .pst := Top1.pa0 fh5 existsGridWeights_holds
 theorem fontaineMazur_polarised_potSemistable_and_deRham : RegularReciprocity.St.FontaineMazurPotSemistableCases ∧ RegularReciprocity.St.FontaineMazurDeRhamCases := Top1.fontaineMazur_polarised_potSemistable_and_deRham fh5 existsGridWeights_holds
 theorem potential_automorphy_of_galoisRep (gal : W0.GaloisRepOfForms False) (hD : T.IwahoriSemistableGaloisRep) : W0.PAe .dR ∧ W0.PAe .pst := Top1.potential_automorphy_of_iwahoriSemistable fh5 existsGridWeights_holds gal hD
 theorem stF : T.StF := Top.stF BlockE.localGlobalIwahoriDefinite_holds

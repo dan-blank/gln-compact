@@ -135,17 +135,6 @@ end
 end
 section
 
-namespace Classicality
-namespace SiegelCochainTowers
-theorem upB_of (hC : SectionRestrictionMapDefs.RmC) (hT : IntegralDuality.SiegelRestrictionAgreement) (hI : OrbitFunctionStatements.IndFnC) : T.UpB :=
-  T.upBOf_holds IntegralDuality.generalLinearCohomologyBounds_holds IntegralDuality.valuationKernelBounds_holds nuEx_holds IntegralDuality.unitaryCohomologyBounds_holds
-    (siegelZigzagOfParts_holds kerMap_holds packageRestriction_holds UnitaryCusps.qglEx IntegralDuality.existsUnipotentQuotient_holds (rMap_holds hC IntegralDuality.rmN (IntegralDuality.rmB_of_siegelIwasawaDecomposition hT IntegralDuality.siegelIwasawaDecomposition_holds)) five_holds desc_holds
-      (unipotentAwayQuasiIso_holds (IntegralDuality.unipotentQuasiIsoKilled_of (unipotentKernel_holds hI latRes_holds)))) UnitaryCusps.globEx locIw_holds
-end SiegelCochainTowers
-end Classicality
-end
-section
-
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
@@ -1043,12 +1032,6 @@ namespace SiegelCochainTowers
 theorem siegelZigzag_holds : T.SiegelZigzag := siegelZigzagOfParts_holds kerMap_holds packageRestriction_holds UnitaryCusps.qglEx IntegralDuality.existsUnipotentQuotient_holds (rMap_holds IntegralDuality.rmC IntegralDuality.rmN IntegralDuality.rmB) five_holds desc_holds
   (unipotentAwayQuasiIso_holds (IntegralDuality.unipotentQuasiIsoKilled_of (unipotentKernel_holds IntegralDuality.indFnC latRes_holds)))
 theorem upB : T.UpB := T.upBOf_holds IntegralDuality.generalLinearCohomologyBounds_holds IntegralDuality.valuationKernelBounds_holds nuEx_holds IntegralDuality.unitaryCohomologyBounds_holds siegelZigzag_holds UnitaryCusps.globEx locIw_holds
-theorem siegelDataOfZigzag_holds : T.SiegelDataOfZigzag := IntegralDuality.siegel_data_of_zigzag
-theorem siegelStratumInflation_holds : T.SiegelStratumInflation := IntegralDuality.siegel_stratum_unitary
-theorem levelIsInducedModule_holds : T.LevelIsInducedModule := IntegralDuality.unitary_level_induced
-theorem topG : T.VanishingAboveDimension₂ := IntegralDuality.top_degree_vanishing
-theorem intSh : T.IntSh := intSh_holds
-theorem normsNatural_holds : T.NormsNatural := IntegralDuality.natQ
 end SiegelCochainTowers
 end Classicality
 end

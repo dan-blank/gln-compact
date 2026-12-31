@@ -138,11 +138,6 @@ theorem Integrates.congruent {p : ℕ} (h : Integrates P 𝓜 y) (base : G.HasBa
   h.congruent_of_good moving moves continuous (fun _ _ _ hZ _ _ m => separated.modGood hZ m)
     fun _ _ _ hR _ => modSame_of_fine_of_base base hR
 
-theorem Frobenius.IsExactCover.congruent {p : ℕ} {y : K → ℝ → G.Sub} (h : V.IsExactCover G 𝓠) (base : G.HasBaseCurve P)
-    (hp : p.Prime) (separates : V.Separates G p {1}ᶜ) (hy : V.IsCoverFun y) : V.Congruent (pure p) y :=
-  have ⟨_, moving, moves, h⟩ := h.marks
-  (hy.integrates moving moves).congruent base moving (h p hp separates).1 (h p hp separates).2 hy.continuous
-
 theorem Frobenius.Moves.relates {𝓜 : Filter (Set K → ℝ → G.Sub)} (moves : V.Moves atTop 𝓜) (moving : IsMoving P 𝓜 volume) :
     Relates P 𝓜 fun x y : K => x⁻¹ * y := by
   intro A B A' B' hA hB hA' hB' disj ε pos

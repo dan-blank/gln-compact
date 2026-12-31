@@ -41,18 +41,6 @@ end
 
 variable {K : Type} [Field K] {A : ValuationSubring (AlgebraicClosure K)} {σ : Gal(AlgebraicClosure K/K)} {n : ℕ}
 
-theorem ActsAsPower.valuation_eq (h : ActsAsPower A σ n) (ne : n ≠ 0) (x : AlgebraicClosure K) : A.valuation (σ x) = A.valuation x := by
-  rcases eq_or_ne x 0 with rfl | x0
-  · simp
-  obtain ⟨m, m0, a, eq⟩ := exists_pow_eq_val (F := K) A.valuation x0
-  have unit : A.valuation (x ^ m / algebraMap K _ a) = 1 := by simp [← eq, x0]
-  have moved := eq_one_of_near (h _ ((A.valuation_le_one_iff _).1 unit.le)) unit
-  simp only [map_div₀, map_pow, σ.commutes, ← eq] at moved
-  exact (pow_left_inj₀ zero_le zero_le m0).1 (eq_of_div_eq_one moved)
-
-theorem actsAsPower_one : ActsAsPower A σ 1 ↔ σ ∈ ramGroup K A 0 := by
-  simp only [mem_ramGroup_zero fun x => (A.valuation_le_one_iff x).symm, ActsAsPower, pow_one, A.valuation_le_one_iff]
-
 variable [NumberField K]
 
 open IntermediateField in

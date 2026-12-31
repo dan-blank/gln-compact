@@ -145,11 +145,6 @@ theorem substA_identityCoordinates : substA I (identityCoordinates (I := I) (ι 
   ext f : 1
   exact Subtype.ext (substF_X_left f.2)
 
-theorem evI_substA (y : ι → RestrictedSeriesSubalgebra I ι) (f : RestrictedSeriesSubalgebra I ι) (x : ι → A) :
-    evI I x (substA I y f) = evI I (fun k => evI I x (y k)) f :=
-  evF_substF (fun i => (y i).2) f.2 x
-
-
 end ChangeOfWeight.RestrictedSeriesDerivative
 end
 section
@@ -287,20 +282,6 @@ theorem pbR_apply_minor (y : ι → RestrictedSeriesSubalgebra I ι) (ω : Finse
     pbR I y ω L = ∑ K : Finset ι, substA I y (ω K) * finsetMinor (jac I y) K L := by
   rw [pbR_apply]
   simp only [sortedWedge_eq_finsetMinor]
-
-theorem pullback_laws :
-    (∀ (y : ι → RestrictedSeriesSubalgebra I ι) (f : RestrictedSeriesSubalgebra I ι) (i : ι),
-      pdR I i (substA I y f) = ∑ k, substA I y (pdR I k f) * jac I y k i) ∧
-    (∀ (y : ι → RestrictedSeriesSubalgebra I ι) (ω : Finset ι → RestrictedSeriesSubalgebra I ι), dRes (pbR I y ω) = pbR I y (dRes ω)) ∧
-    (∀ (y y' : ι → RestrictedSeriesSubalgebra I ι) (ω : Finset ι → RestrictedSeriesSubalgebra I ι),
-      pbR I y' (pbR I y ω) = pbR I (fun k => substA I y' (y k)) ω) ∧
-    (∀ ω : Finset ι → RestrictedSeriesSubalgebra I ι, pbR I identityCoordinates ω = ω) ∧
-    (∀ (y : ι → RestrictedSeriesSubalgebra I ι) (c c' : A) (ω ω' : Finset ι → RestrictedSeriesSubalgebra I ι),
-      pbR I y (c • ω + c' • ω') = c • pbR I y ω + c' • pbR I y ω') ∧
-    (∀ (y : ι → RestrictedSeriesSubalgebra I ι) (f : RestrictedSeriesSubalgebra I ι) (x : ι → A),
-      evI I x (substA I y f) = evI I (fun k => evI I x (y k)) f) :=
-  ⟨fun y f i => pdR_substA_chain_rule y f i, dRes_pbR_comm, pbR_comp, pbR_identityCoordinates,
-    fun y c c' ω ω' => by rw [pbR_add, pbR_smul, pbR_smul], evI_substA⟩
 
 end ChangeOfWeight.RestrictedSeriesDerivative
 end

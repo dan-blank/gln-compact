@@ -65,13 +65,6 @@ theorem isBounded_barycentre {x : ι → RealFiltration E.Sub} {R : ι → ℝ} 
   ⟨by simpa [const] using const_le_barycentre apart fun i hi => (hx i hi).1,
     barycentre_le_const apart fun i hi => (hx i hi).2⟩
 
-theorem relVal_barycentre_le (x x' : ι → RealFiltration E.Sub) :
-    relVal (barycentre s δ x) (barycentre s δ x') ≤ ∑ i ∈ s, size (δ i) * relVal (x i) (x' i) := by
-  have := mean_mono (le_inf (barycentre_mono apart fun i _ => inf_le_left (a := x i) (b := x' i))
-    (barycentre_mono apart fun i _ => inf_le_right))
-  simp only [relVal, val_eq_mean, mean_barycentre apart, mul_sub, Finset.sum_sub_distrib] at this ⊢
-  linarith
-
 theorem barycentre_filt (e : Embedding E F) (x : ι → RealFiltration E.Sub) :
     barycentre s δ (fun i => e.filt (x i)) = e.filt (barycentre s δ x) := by
   refine tendsto_nhds_unique (tendsto_harderNarasimhan_dataLat apart _)
@@ -101,23 +94,5 @@ theorem barycentre_sum [P.IsNeutral] (t : Tensor E F P) (x : ι → RealFiltrati
   exact (eq_coneAdd_of_step_mem_uIcc (t.step_harderNarasimhan_lat_mem_uIcc _ _)).symm
 
 variable {G : Ground Λ} {κ : Type*} [Countable κ] {A : Set κ} {x y : ι → RealFiltration G.Sub}
-
-theorem filtOn_barycentre (hx : ∀ i ∈ s, G.FiltOn A (x i)) : G.FiltOn A (barycentre s δ x) :=
-  Ground.filtOn_iff.2 fun _ hf => (barycentre_filt apart ..).symm.trans
-    (barycentre_congr fun i hi => by rw [(hx i hi).rename_eq hf])
-
-theorem barycentre_coneAdd_of_filtOn (hx : ∀ i ∈ s, G.FiltOn A (x i)) (hy : ∀ i ∈ s, G.FiltOn Aᶜ (y i)) :
-    barycentre s δ (fun i => x i ∔ y i) = barycentre s δ x ∔ barycentre s δ y := by
-  rw [← (filtOn_barycentre apart hx).sum (filtOn_barycentre apart hy), ← barycentre_sum apart]
-  exact barycentre_congr fun i hi => by rw [(hx i hi).sum (hy i hi)]
-
-theorem barycentre_copySum (A : Finset κ) (x : κ → ι → RealFiltration G.Sub) :
-    barycentre s δ (fun i => G.copySum A (x · i)) = G.copySum A fun j => barycentre s δ (x j) := by
-  induction A using Finset.cons_induction with
-  | empty => simpa using barycentre_zero (E := G.toBundle) apart
-  | cons j A hj ih =>
-    simp only [G.copySum_cons]
-    rw [barycentre_coneAdd_of_filtOn apart (fun _ _ => G.filtOn_copy_self j _) (fun _ _ => G.filtOn_copySum_compl hj _),
-      ih, barycentre_filt apart]
 
 end FontaineMazurTheory

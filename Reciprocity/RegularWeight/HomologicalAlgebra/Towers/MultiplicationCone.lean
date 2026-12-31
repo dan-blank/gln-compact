@@ -474,26 +474,6 @@ theorem comp_kill (T : ComplexTower₂ R) (j i : ℕ) (b : ∀ n, R n) (h : ∀�
     (x : T.L U j) : (b • x).1 i = 0 :=
   ChangeOfWeight.Pk.up_kill b h (x.1 i)
 
-theorem psi_rel (T : ComplexTower₂ R) (θ t c : ∀ n, R n) (ψ : T.Hom T)
-    (hψ : ∀ i, ∃ hi : i ≤ ψ.σ i, ∀ᶠ n in (U : Filter ℕ), ∀ j x, t n • (T.tr n hi).f j x = c n • (ψ.f n i).f j x)
-    (j : ℕ) (x : (T.cone θ).L U j) : t • x = c • (ψ.cone θ).lm U j x := by
-  apply Subtype.ext
-  funext i
-  obtain ⟨hi, hev⟩ := hψ i
-  show t • x.1 i = c • upH U (fun n => (ψ.cone θ).f n i) j (x.1 (ψ.σ i))
-  rw [← x.2 i (ψ.σ i) hi]
-  induction x.1 (ψ.σ i) using Submodule.Quotient.induction_on with
-  | H v =>
-    refine (ChangeOfWeight.Pk.up_mk_eq (U := U) (H := R) (fun n => t n • hm ((T.cone θ).tr n hi) j (v n))
-      (fun n => c n • hm ((ψ.cone θ).f n i) j (v n))).2 ?_
-    filter_upwards [hev] with n hn
-    induction v n using Submodule.Quotient.induction_on with
-    | H z =>
-      refine congrArg Submodule.Quotient.mk (Subtype.ext ?_)
-      refine Prod.ext (hn j z.1.1) ?_
-      cases j with
-      | zero => exact Subsingleton.elim (α := PUnit) _ _
-      | succ k => exact hn k z.1.2
 end
 
 end ConeAnnihilationLemmas

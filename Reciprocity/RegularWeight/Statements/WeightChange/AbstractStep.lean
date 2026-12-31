@@ -16,23 +16,6 @@ def IsFiniteKilledBy (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (a : Ob) : Prop :=
 def Kills (𝒦 : DeltaFunctor T Ob) (x : T) (a : Ob) : Prop := ∀ j (v : 𝒦.K j a), x • v = 0
 end
 
-namespace T
-def WeightStepPrimeLift : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D D₀ V₀ : Ob) (x₀ : T)
-  (m₀ : Ideal T) [m₀.IsPrime] (δ : ℕ), IsFiniteKilledBy 𝒦 I D → 𝒦.SesX x₀ D D₀ → Kills 𝒦 x₀ D₀ → ClAt 𝒦 D₀ V₀ m₀ →
-  Good 𝒦 V₀ m₀ δ → ∃ (Z : Ideal T) (_ : Z.IsPrime), Z ≤ m₀ ∧ x₀ ∉ Z ∧ 𝒦.Fin Z D ∧ 𝒦.chi Z D ≠ 0 ∧
-    ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ Z)
-def WeightStepSpecialization : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D D₁ V₁ : Ob) (x₁ : T)
-  (m₁ : Ideal T) [m₁.IsPrime] (δ : ℕ) (Z : Ideal T) [Z.IsPrime], IsFiniteKilledBy 𝒦 I D → IsFiniteKilledBy 𝒦 I D₁ → 𝒦.SesX x₁ D D₁ →
-  Kills 𝒦 x₁ D₁ → ClAt 𝒦 D₁ V₁ m₁ → Z ≤ m₁ → x₁ ∈ m₁ → x₁ ∉ Z → 𝒦.Fin Z D → 𝒦.chi Z D ≠ 0 →
-  ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ Z) →
-  (∀ (Q : Ideal T) (_ : Q.IsPrime), Z ≤ Q → Q ≤ m₁ → x₁ ∈ Q →
-    (∀ Q' : Ideal T, Q'.IsPrime → Z ⊔ Ideal.span {x₁} ≤ Q' → Q' ≤ Q → Q' = Q) →
-    ringKrullDim (T ⧸ Q) + 1 = ringKrullDim (T ⧸ Z)) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), I ≤ P → P ≤ m₁ → x₁ ∉ P → 𝒦.Fin P D → 𝒦.chi P D ≠ 0 →
-    ((δ + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ P) → P = Z) →
-  (∀ (P : Ideal T) (_ : P.IsPrime), P ≤ m₁ → x₁ ∈ P → 𝒦.Sup P V₁ → ringKrullDim (T ⧸ P) ≤ (δ : WithBot ℕ∞)) →
-  Good 𝒦 V₁ m₁ δ
-end T
 end ChangeOfWeight
 end
 end
@@ -62,30 +45,6 @@ def FinDat {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {Tp : Type} [One Tp] 
     (∀ g, (∀ δ, 𝔇.cls δ = t → 𝔇.emb δ ≠ g) → ψ g = 0) ∧
     (∀ δ, 𝔇.cls δ = t → (N.act δ).comp ι.1 = ϖ ^ a • ψ (𝔇.emb δ)) ∧
     (∀ i, ∃ k, ∀ g, ∀ x ∈ F.F k, ψ g x ∈ N.F i)
-
-structure LocFam (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-    (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p : ℕ) : Type 2 where
-  D : ProfiniteCoefficientModule A Δ
-  σ : ℕ → A
-  x₀ : A
-  x₁ : A
-  D₀ : ProfiniteCoefficientModule A Δ
-  D₁ : ProfiniteCoefficientModule A Δ
-  V₀ : ProfiniteCoefficientModule A Δ
-  V₁ : ProfiniteCoefficientModule A Δ
-  ι : Type
-  Bad : ι → ProfiniteCoefficientModule A Δ
-  bad₀ : ι → Prop
-  bad₁ : ι → Prop
-  Dk : ℕ → ProfiniteCoefficientModule A Δ
-  Vc : ℕ → ProfiniteCoefficientModule A Δ
-  fib₀ : ProfiniteCoefficientModule.IsCokernelOfSmul x₀ D D₀
-  fib₁ : ProfiniteCoefficientModule.IsCokernelOfSmul x₁ D D₁
-  fibre_cokernel : ∀ k, ProfiniteCoefficientModule.IsCokernelOfSmul (σ k) D (Dk k)
-  finD : FinDat 𝔇 t₀ u p D
-  cl₀ : ∃ K, ProfiniteCoefficientModule.ShortExactExists K D₀ V₀ ∧ Gen (fun M => SmallSl 𝔇 t₀ u p M ∨ ∃ i, bad₀ i ∧ M = Bad i) K
-  cl₁ : ∃ K, ProfiniteCoefficientModule.ShortExactExists K D₁ V₁ ∧ Gen (fun M => SmallSl 𝔇 t₀ u p M ∨ ∃ i, bad₁ i ∧ M = Bad i) K
-  classicality₃ : ∀ k, ∃ K, ProfiniteCoefficientModule.ShortExactExists K (Dk k) (Vc k) ∧ Gen (fun M => SmallSl 𝔇 t₀ u p M) K
 
 structure LocFamR (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
     (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p : ℕ) (r : ℕ) : Type 2 where
@@ -121,18 +80,6 @@ namespace T
 def GenVan : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (T : Type) [CommRing T]
   (𝒦 : DeltaFunctor T (ProfiniteCoefficientModule A Δ)) (m : Ideal T) [m.IsPrime] (S : ProfiniteCoefficientModule A Δ → Prop),
   (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) → (∀ M, S M → 𝒦.Van m M) → ∀ M, Gen S M → 𝒦.Van m M
-def ClLoc : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p : ℕ) (L : LocFam A Δ Tp U 𝔇 t₀ u p) (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ))
-  (m : Ideal (𝔇.Tr p)) [m.IsPrime], (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) →
-  (∀ N, SmallSl 𝔇 t₀ u p N → ∀ j, Subsingleton (𝒦.K j N)) →
-  ((∀ i, L.bad₀ i → 𝒦.Van m (L.Bad i)) → ClAt 𝒦 L.D₀ L.V₀ m) ∧
-  ((∀ i, L.bad₁ i → 𝒦.Van m (L.Bad i)) → ClAt 𝒦 L.D₁ L.V₁ m) ∧
-  ∀ k, ClAt 𝒦 (L.Dk k) (L.Vc k) ⊤
-def FinLoc : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p : ℕ) (L : LocFam A Δ Tp U 𝔇 t₀ u p) (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)),
-  IsNoetherianRing A → (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) →
-  (∀ N, FinDat 𝔇 t₀ u p N → ∀ j, IsFiniteAfterInvertingP (𝔇.alg p) p (𝒦.K j N)) →
-  ∃ I : Ideal (𝔇.Tr p), IsFiniteKilledBy 𝒦 I L.D
 def ClLocR : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
   (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p r : ℕ) (L : LocFamR A Δ Tp U 𝔇 t₀ u p r)
   (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)) (m : Ideal (𝔇.Tr p)) [m.IsPrime], (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) →
@@ -140,11 +87,6 @@ def ClLocR : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : T
   ((∀ i, L.bad₀ i → 𝒦.Van m (L.Bad i)) → ClAt 𝒦 (L.Dp r L.e₀) L.V₀ m) ∧
   ((∀ i, L.bad₁ i → 𝒦.Van m (L.Bad i)) → ClAt 𝒦 (L.Dp r L.e₁) L.V₁ m) ∧
   ∀ e ∈ L.Cls, ClAt 𝒦 (L.Dp r e) (L.Vc e) ⊤
-def FinLocR : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (t₀ : Tp) (u : A) (p r : ℕ) (L : LocFamR A Δ Tp U 𝔇 t₀ u p r)
-  (𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ)), IsNoetherianRing A → (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) →
-  (∀ N, FinDat 𝔇 t₀ u p N → ∀ j, IsFiniteAfterInvertingP (𝔇.alg p) p (𝒦.K j N)) →
-  ∀ k (a : Fin k → A), (∀ i, a i ∈ L.Adm) → ∃ I : Ideal (𝔇.Tr p), IsFiniteKilledBy 𝒦 I (L.Dp k a)
 end T
 
 namespace T

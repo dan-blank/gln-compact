@@ -32,20 +32,6 @@ theorem rep_one {n : ℕ} {H : Subgroup (Γ p)} {ρ : LRep p n} (h : IsRepL H ρ
   rw [one_mul] at this
   exact (mul_eq_left.1 this.symm)
 
-theorem hodgeCocharacterZariskiStable_holds : SemistableCompatibility.T.HodgeCocharacterZariskiStable p := by
-  intro n H U V ρ δ a A f hρ hUH hU hV hA _ hf z
-  obtain ⟨U0, o0, h0⟩ := fix_conj hρ δ
-  let U' := U ⊓ V ⊓ U0
-  have hU' : IsOpen (U' : Set (Γ p)) := (hU.inter hV).inter o0
-  have key := eval_cocharacter_point_eq_zero (fun g => (ρ g).val.map (W.cI δ)) U' hU'
-    (fun g hg h hh => by
-      rw [hρ.2.1 g (hUH hg.1.1) h (hUH hh.1.1), Units.val_mul, Matrix.map_mul])
-    (by rw [rep_one hρ]; simp)
-    (fun s hs g hg => h0 s hs.2 g (hUH hg.1.1))
-    A.val A⁻¹.val A.mul_inv a (fun s hs => hA s hs.1.2) f (fun g hg => hf g hg.1.1) (z : ℂ_[p]) z.ne_zero
-  simp only [Units.val_zpow_eq_zpow_val]
-  exact key
-
 end
 end SemistableCompatibility.HodgeTateZariskiConjugation
 end
@@ -114,9 +100,6 @@ open Matrix MvPolynomial PadicHodge PadicHodge.G SemistableCompatibility.Resulta
 namespace SemistableCompatibility.DiagonalCharacterDiscriminant
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-
-theorem dgL_rankOne_val (χ : Γ p → (Qp p)ˣ) (g : Γ p) : (dgL (fun _ : Fin 1 => χ) g).val 0 0 = (χ g : Qp p) := by
-  simp [dgL]
 
 theorem chi_mul {H : Subgroup (Γ p)} {χ : Γ p → (Qp p)ˣ} (hi : IsRepL H (dgL fun _ : Fin 1 => χ)) :
     ∀ a ∈ H, ∀ b ∈ H, (χ (a * b) : Qp p) = χ a * χ b := fun a ha b hb => by
@@ -514,8 +497,6 @@ end
 section
 
 namespace SemistableCompatibility
-
-theorem htz (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.HodgeCocharacterZariskiStable p := SemistableCompatibility.HodgeTateZariskiConjugation.hodgeCocharacterZariskiStable_holds
 
 theorem genericEigenvalueElement_holds₂ (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.GenericEigenvalueElement p := SemistableCompatibility.GenericElementExistence.genericEigenvalueElement_holds
 

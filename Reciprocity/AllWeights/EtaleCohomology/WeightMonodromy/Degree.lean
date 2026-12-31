@@ -86,17 +86,6 @@ theorem exists_near {Q : Type} [Field Q] [IsAlgClosed Q] (ε : Q →+* PadicAlgC
 theorem norm_apply {F : IntermediateField ℚ_[p] (PadicAlgCl p)} (g : Gal(PadicAlgCl p/F)) (z : PadicAlgCl p) : ‖g z‖ = ‖z‖ :=
   (spectralNorm_eq_of_equiv (g.restrictScalars ℚ_[p]) z).symm
 
-theorem exists_pow_sub_pow {a b : ℕ} (lt : a < b) : ∃ z : PadicAlgCl p, ‖z‖ ≤ 1 ∧ z ^ b - z ^ a = 1 := by
-  have deg : (X ^ a + 1 : ℤ[X]).degree < b :=
-    (degree_add_le _ _).trans_lt (max_lt (by rw [degree_X_pow]; exact_mod_cast lt) (by rw [degree_one]; exact_mod_cast Nat.zero_lt_of_lt lt))
-  have monic := monic_X_pow_sub deg
-  obtain ⟨z, hz⟩ := IsAlgClosed.exists_aeval_eq_zero (PadicAlgCl p) (X ^ b - (X ^ a + 1) : ℤ[X]) (by
-    rw [degree_sub_eq_left_of_degree_lt (by rwa [degree_X_pow]), degree_X_pow]
-    exact_mod_cast (Nat.zero_lt_of_lt lt).ne')
-  refine ⟨z, norm_le_one_of_isIntegral ⟨_, monic, hz⟩, ?_⟩
-  simp only [map_sub, map_add, aeval_X_pow, map_one] at hz
-  linear_combination hz
-
 end Semisimple
 
 variable {p : ℕ} [Fact p.Prime]
@@ -112,14 +101,5 @@ theorem hasDegree_iff {Q : Type} [Field Q] [IsAlgClosed Q] (ε : Q →+* PadicAl
   rw [show g⁻¹ z - z ^ p ^ j = g⁻¹ (z - ε x) + (g⁻¹ (ε x) - ε x ^ p ^ j) + (ε x ^ p ^ j - z ^ p ^ j) by rw [map_sub]; ring]
   exact Semisimple.norm_add_lt (Semisimple.norm_add_lt ((Semisimple.norm_apply _ _).trans_lt hx) (h x))
     (Semisimple.norm_pow_sub_pow_lt (int x) hz (by rwa [norm_sub_rev]) _)
-
-theorem HasDegree.unique {i j : ℕ} {g : Gal(PadicAlgCl p/F)} (hi : HasDegree F i g) (hj : HasDegree F j g) : i = j := by
-  wlog le : i ≤ j generalizing i j
-  · exact (this hj hi (le_of_not_ge le)).symm
-  refine le.eq_of_not_lt fun lt => ?_
-  obtain ⟨z, hz, e⟩ := Semisimple.exists_pow_sub_pow (p := p) (Nat.pow_lt_pow_right (Fact.out : p.Prime).one_lt lt)
-  have := Semisimple.norm_add_lt (hi z hz) ((norm_sub_rev _ _).trans_lt (hj z hz))
-  rw [sub_add_sub_cancel', e, norm_one] at this
-  exact this.false
 
 end ReciprocityAllWeights.EtaleCohomologyOfVarieties

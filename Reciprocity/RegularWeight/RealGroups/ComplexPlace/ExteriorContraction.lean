@@ -255,19 +255,6 @@ theorem q_arith (hq : 0 < cohomologyBottomDegree E (n + 1)) : 1 ≤ lz E (n + 1)
   have hn : 0 < n := Nat.pos_of_ne_zero fun e => by subst e; simp at hq
   have : 2 ≤ Fintype.card (AutomorphicRepresentationsGL.CP E) * (n + 1) := by nlinarith
   omega
-theorem rng (u : GeneralLinearDatum l) {Zs : Submodule ℂ u.d.g.π.E} (hwt : ∀ y : u.M.Y, y ≠ 0 → (∀ p, u.i y p ∈ Zs) → ∀ p, u.i y p ≠ 0 →
-      cohomologyBottomDegree E (n + 1) ≤ p.1.card ∧ p.1.card ≤ cohomologyBottomDegree E (n + 1) + lz E (n + 1) + 1) (y : u.M.Y) (q : ℕ) (y0 : y ≠ 0) (yZ : ∀ p, u.i y p ∈ Zs)
-    (yq : ∀ p : Finset (ιN E n) × l.δN, p.1.card ≠ q → u.i y p = 0) : cohomologyBottomDegree E (n + 1) ≤ q ∧ q ≤ cohomologyBottomDegree E (n + 1) + lz E (n + 1) + 1 := by
-  obtain ⟨p, hp⟩ : ∃ p, u.i y p ≠ 0 := by
-    by_contra hh
-    push Not at hh
-    exact y0 (u.harm.inj (by rw [map_zero]; exact funext hh))
-  have e2 : p.1.card = q := by
-    by_contra hne
-    exact hp (yq p hne)
-  have := hwt y y0 yZ p hp
-  rw [e2] at this
-  exact this
 theorem pick {Y : Type} (A B : ℕ) (hAB : 0 < A → 1 ≤ B) (P : Y → ℕ → Prop) (hR : ∀ y q, P y q → A ≤ q ∧ q ≤ A + B + 1)
     (hZ : ∀ y q, P y q → ∃ y', P y' (q + 1) ∨ (0 < q ∧ P y' (q - 1))) {y : Y} {q : ℕ} (h : P y q) :
     ∃ y' q', P y' q' ∧ ((q' = 0 ∧ A = 0) ∨ (A + 1 ≤ q' ∧ q' ≤ A + B)) := by

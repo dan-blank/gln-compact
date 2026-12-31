@@ -465,10 +465,6 @@ theorem euclideanNormSq_nonneg (x : Fin IwahoriModel.Rank.r → ℂ) : 0 ≤ euc
 theorem norm_sq_le_euclideanNormSq (x : Fin IwahoriModel.Rank.r → ℂ) (i : Fin IwahoriModel.Rank.r) : ‖x i‖ ^ 2 ≤ euclideanNormSq x :=
   Finset.single_le_sum (f := fun i => ‖x i‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ i)
 
-theorem quad_two (M : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (x : Fin IwahoriModel.Rank.r → ℂ) : matrixQuadForm M x =
-    (∑ i, star (x i) * ∑ j, M i j * x j).re := by
-  simp [matrixQuadForm, dotProduct, mulVec]
-
 theorem quad_sub (P Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (x : Fin IwahoriModel.Rank.r → ℂ) :
     matrixQuadForm (P - Q) x = matrixQuadForm P x - matrixQuadForm Q x := by
   simp [matrixQuadForm, sub_mulVec, dotProduct_sub]
@@ -483,19 +479,6 @@ theorem quad_sub_smul (Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Ra
     matrixQuadForm (Q - (R : ℂ) • 1) x = matrixQuadForm Q x - R * euclideanNormSq x := by
   rw [quad_sub, ← quad_one]
   simp [matrixQuadForm, smul_mulVec, dotProduct_smul]
-
-theorem quad_ge {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} {R : ℝ} (h : (Q - (R : ℂ) • 1).PosDef) (x : Fin IwahoriModel.Rank.r → ℂ) :
-    R * euclideanNormSq x ≤ matrixQuadForm Q x := by
-  have := quad_nonneg h x
-  rw [quad_sub_smul] at this
-  linarith
-
-theorem quad_herm {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} (_hQ : Q.IsHermitian) (x : Fin IwahoriModel.Rank.r → ℂ) : matrixQuadForm Q x =
-    ∑ i, ∑ j, (star (x i) * Q i j * x j).re := by
-  rw [quad_two, Complex.re_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.mul_sum, Complex.re_sum]
-  exact Finset.sum_congr rfl fun j _ => by rw [mul_assoc]
 
 end FrameStability
 end UnitaryCusps
@@ -1003,26 +986,10 @@ namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace FrameStability
 
-def hermitianDet (Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) : ℝ := Q.det.re
-
-theorem det_herm {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} (hQ : Q.IsHermitian) : Q.det = (hermitianDet Q : ℂ) := by
-  have h : star Q.det = Q.det := by rw [← det_conjTranspose, hQ.eq]
-  exact (Complex.conj_eq_iff_re.mp h).symm
-
-theorem det_pos' {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} (hQ : Q.PosDef) : 0 < hermitianDet Q := by
-  exact (Complex.lt_def.mp hQ.det_pos).1
-
 theorem quad_smul (c : ℝ) (M : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (x : Fin IwahoriModel.Rank.r → ℂ) :
     matrixQuadForm ((c : ℂ) • M) x = c * matrixQuadForm M x := by
   unfold matrixQuadForm
   rw [smul_mulVec, dotProduct_smul, smul_eq_mul, Complex.re_ofReal_mul]
-
-theorem inv_quad {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ} (hQ : Q.PosDef) (x : Fin IwahoriModel.Rank.r → ℂ) :
-    matrixQuadForm Q⁻¹ x * hermitianDet Q = matrixQuadForm Q.adjugate x := by
-  have e : Q.adjugate = (hermitianDet Q : ℂ) • Q⁻¹ := by
-    have hu : IsUnit Q.det := (Matrix.isUnit_iff_isUnit_det _).mp hQ.isUnit
-    rw [Matrix.inv_def, ← det_herm hQ.1, smul_smul, Ring.inverse_eq_inv', mul_inv_cancel₀ hu.ne_zero, one_smul]
-  rw [e, quad_smul, mul_comm]
 
 theorem re_star_dot (u a : Fin IwahoriModel.Rank.r → ℂ) : (star u ⬝ᵥ a).re = (star a ⬝ᵥ u).re := by
   rw [star_dotProduct, Complex.star_def, Complex.conj_re]
@@ -1129,9 +1096,6 @@ theorem inv_le {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) �
         _ ≤ B * euclideanNormSq a := by gcongr
     have : B * (R * B) ≤ B * euclideanNormSq a := by nlinarith
     exact le_of_mul_le_mul_left this hpos
-
-theorem diag_re (A : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (i : Fin IwahoriModel.Rank.r) : ((-(A + Aᴴ)) i i).re = -2 * (A i i).re := by
-  simp [conjTranspose_apply]; ring
 
 theorem off_norm (A : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (i j : Fin IwahoriModel.Rank.r) : ‖(-(A + Aᴴ)) i j‖ ≤ ‖A i j‖ + ‖A j i‖ := by
   simp only [Matrix.neg_apply, Matrix.add_apply, conjTranspose_apply, norm_neg]
@@ -1290,25 +1254,6 @@ theorem block_low {Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r
   rw [sub_mulVec, smul_mulVec, one_mulVec, dotProduct_sub, dotProduct_smul, smul_eq_mul, Complex.sub_re,
     Complex.re_ofReal_mul, g1, g2] at g0
   unfold matrixQuadForm
-  linarith
-
-theorem quad_single (Q : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriModel.Rank.r) ℂ) (i : Fin IwahoriModel.Rank.r) :
-    matrixQuadForm Q (Pi.single i 1) = (Q i i).re := by
-  simp [matrixQuadForm]
-
-theorem q1_lim {ζ : ℕ → PlacewiseMatrix F} {δ : CuspBoundaryDatum F} (hs : IsStandardBoundarySequence ζ δ) (w : InfinitePlace F) (i : BIx δ.1) :
-    Tendsto (fun m => ((-(ζ m w + (ζ m w)ᴴ)) i.1 i.1).re) atTop (𝓝 (-2 * (δ.2 w i i).re)) := by
-  simp only [diag_re]
-  exact ((Complex.continuous_re.tendsto _).comp (hs.lim w i i)).const_mul _
-
-theorem q0_top {ζ : ℕ → PlacewiseMatrix F} {δ : CuspBoundaryDatum F} (hs : IsStandardBoundarySequence ζ δ) (w : InfinitePlace F) {i : Fin IwahoriModel.Rank.r} (hi : i ≤ δ.1) :
-    Tendsto (fun m => ((-(ζ m w + (ζ m w)ᴴ)) i i).re) atTop atTop := by
-  refine tendsto_atTop.2 fun R => (hs.top w R).mono fun m hm => ?_
-  have h1 := quad_nonneg hm (Pi.single i 1)
-  have e : (-(ζ m w + (ζ m w)ᴴ) - (R : ℂ) • initialProjector δ.1) i i = (-(ζ m w + (ζ m w)ᴴ)) i i - R := by
-    rw [Matrix.sub_apply, Matrix.smul_apply, initialProjector, diagonal_apply_eq, if_pos hi]
-    simp
-  rw [quad_single, e, Complex.sub_re, Complex.ofReal_re] at h1
   linarith
 
 theorem r_bound {ζ : ℕ → PlacewiseMatrix F} {c : Fin IwahoriModel.Rank.r} {C : ℝ}

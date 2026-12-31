@@ -140,10 +140,4 @@ theorem exists_commute_trace_ne_zero (e : k →+* ℂ) {Φ N ν : Matrix n n k} 
   · rw [trace_mul_sum b, mul_vecMulVec, mul_vecMulVec, trace_vecMulVec, dotProduct_comm]
     exact mul_ne_zero (Nat.cast_ne_zero.2 j.succ_ne_zero) hg
 
-omit [CharZero k] in
-theorem trace_special : ((1 : Matrix (Fin 2) (Fin 2) k) * ∑ i ∈ Finset.range (1 + 1),
-    !![0, 0; 1, 0] ^ i * vecMulVec ![1, 0] ![0, 1] * !![0, 0; 1, 0] ^ (1 - i)).trace = 2 := by
-  rw [trace_mul_sum (Commute.one_left _), one_mul, pow_one, mul_vecMulVec, trace_vecMulVec]
-  simp [dotProduct, mulVec, Fin.sum_univ_two]
-
 end ReciprocityAllWeights.FrobeniusSemisimplicity₂

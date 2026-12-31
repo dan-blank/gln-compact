@@ -89,12 +89,6 @@ theorem loc_eq (η : LocalGlobalTorsion.RC L A) (w : AdelicSymplecticBasics.Pl L
 theorem jI_finite_component (w v : AdelicSymplecticBasics.Pl L) (y : (w.adicCompletion L)ˣ) :
     ((AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y).2 : FiniteAdeleRing (𝓞 L) L) v = AutomorphicRepresentationsGL.ev v (AutomorphicRepresentationsGL.upd w 1 (y : w.adicCompletion L)) := rfl
 
-theorem jI_finite_component_inv (w v : AdelicSymplecticBasics.Pl L) (y : (w.adicCompletion L)ˣ) :
-    (((AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y).2)⁻¹ : (FiniteAdeleRing (𝓞 L) L)ˣ).val v = AutomorphicRepresentationsGL.ev v (AutomorphicRepresentationsGL.upd w 1 ((y⁻¹ : (w.adicCompletion L)ˣ) : w.adicCompletion L)) := rfl
-
-theorem emb_comp (a : Lˣ) (v : AdelicSymplecticBasics.Pl L) :
-    ((FiniteAdeleRing.unitEmbedding (𝓞 L) L a).val v) = ((a : L) : v.adicCompletion L) := rfl
-
 end
 
 section
@@ -116,22 +110,6 @@ theorem unr_of (hU : ∀ x : (FiniteAdeleRing (𝓞 L) L)ˣ, (∀ v, Valued.v (x
     show Valued.v ((1 : q₂.adicCompletion L) - 1) < 1
     rw [sub_self, map_zero]; exact zero_lt_one
 
-theorem tame_of (hU : ∀ x : (FiniteAdeleRing (𝓞 L) L)ˣ, (∀ v, Valued.v (x.val v) = 1) → Valued.v (x.val q₂ - 1) < 1 →
-      ψ (η.η x) = 1) (y : (q₂.adicCompletion L)ˣ) (hy : Valued.v ((y : q₂.adicCompletion L) - 1) < 1) :
-    ψ (locU η q₂ y) = 1 := by
-  have hy1 : Valued.v (y : q₂.adicCompletion L) = 1 := by
-    have := Valuation.map_eq_of_sub_lt (Valued.v : Valuation (q₂.adicCompletion L) _) (y := (y : q₂.adicCompletion L)) (x := 1)
-      (by rw [map_one]; exact hy)
-    rw [this, map_one]
-  apply hU
-  · intro v
-    show Valued.v (((AutomorphicRepresentationsGL.localIdeleEmbedding₂ q₂ y).2 : FiniteAdeleRing (𝓞 L) L) v) = 1
-    rw [jI_finite_component]
-    by_cases h : v = q₂
-    · subst h; rw [AutomorphicRepresentationsGL.ev_update_self]; exact hy1
-    · rw [AutomorphicRepresentationsGL.ev_update_ne h]; exact map_one _
-  · show Valued.v (((AutomorphicRepresentationsGL.localIdeleEmbedding₂ q₂ y).2 : FiniteAdeleRing (𝓞 L) L) q₂ - 1) < 1
-    rw [jI_finite_component, AutomorphicRepresentationsGL.ev_update_self]; exact hy
 end
 
 section

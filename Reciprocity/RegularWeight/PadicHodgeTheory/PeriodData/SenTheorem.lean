@@ -76,8 +76,6 @@ end
 variable {p : ℕ} [Fact p.Prime]
 
 def cQ : Qp p →+* ℂ_[p] := (thD p).comp (fD p)
-theorem algClosureToComplex_apply (a : Qp p) : cQ a = (a : ℂ_[p]) := thetaBdR_algClosureToBdRPlus _
-
 theorem ex_basis (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] :
     ∃ (b : Module.Basis (Sg E) ℚ_[p] E) (T' : Matrix (Sg E) (Sg E) ℂ_[p]),
       (Matrix.of fun σ l => DeRhamTensorComponents.cS σ (b l)) * T' = 1 := by

@@ -161,7 +161,6 @@ def classAddHom (n : ℕ) (X : ModuleCat.{0} A) : ((𝒞.F n).obj X).V →+ ((�
   toFun := eliminationClass hE n X
   map_zero' := cls_zero hE n X
   map_add' := cls_add hE n X
-theorem classAddHom_apply (n : ℕ) (X : ModuleCat.{0} A) (x) : classAddHom hE n X x = eliminationClass hE n X x := rfl
 end
 section
 variable {F₁ F₂ : Type} [Field F₁] [NumberField F₁] [Field F₂] [NumberField F₂] {l₁ l₂ q₁ q₂ m₁ m₂ : ℕ} {U : Ultrafilter ℕ}
@@ -221,8 +220,6 @@ def Inv (O : Type) [CommRing O] (q : ℕ) (B : Finset (Fin N)) : Subalgebra O (L
   mul_mem' {a b} ha hb := fun w hw => by rw [map_mul, ha w hw, hb w hw]
   add_mem' {a b} ha hb := fun w hw => by rw [map_add, ha w hw, hb w hw]
   algebraMap_mem' c := fun w hw => AlgHom.commutes _ c
-
-theorem mem_inv {x : LaurentRingAtQ O q N} : x ∈ Inv O q B ↔ ∀ w : NormFunctor.WQ q N, Pres B w → act O w x = x := Iff.rfl
 
 theorem pres_app {w : NormFunctor.WQ q N} (hw : Pres B w) (i : Fin q) (c : Fin N) : w i c ∈ B ↔ c ∈ B := hw i c
 
@@ -689,8 +686,6 @@ def blockInvariantConstants (O : Type) [CommRing O] (q : ℕ) (B : Finset (Fin N
   (algebraMap O (LaurentRingAtQ O q N)).codRestrict (BlockInvariantSubring O q B) fun r => (BlockInvariantSubalgebra O B).algebraMap_mem r
 
 theorem cst_coe (B : Finset (Fin N)) (r : O) : ((blockInvariantConstants O q B r : BlockInvariantSubring O q B) : LaurentRingAtQ O q N) = algebraMap O _ r := rfl
-
-theorem mem_Inv {B : Finset (Fin N)} {x : LaurentRingAtQ O q N} : x ∈ BlockInvariantSubalgebra O B ↔ BlkInv B x := Iff.rfl
 
 theorem t_act (w : NormFunctor.WQ q N) (z : PlaceRankIndex q N) : weylLaurentAction O w (laurentVar O z) = laurentVar O (w • z) := by
   rw [act_apply, laurentVar, laurentVar, AddMonoidAlgebra.mapDomain_single]

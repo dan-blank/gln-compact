@@ -129,14 +129,6 @@ theorem levelChange₃_injective [Free B.Adic M] (le : n ≤ N) : Injective (B.l
   obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ f
   exact (B.mk_pow_smul_eq_zero (Nat.sub_add_cancel le)).1 h
 
-theorem levelChange₃_eq_zero_iff (le : n ≤ N) {f : B.Level M N} :
-    B.levelChange₃ M N n f = 0 ↔ ∃ f', B.gen ^ n • f' = f := by
-  refine ⟨fun h => ?_, by rintro ⟨f, rfl⟩; simp⟩
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ f
-  rw [levelChange₃_mk, Nat.sub_eq_zero_of_le le, pow_zero, one_smul, mk_eq_zero] at h
-  obtain ⟨f, rfl⟩ := h
-  exact ⟨Submodule.Quotient.mk f, rfl⟩
-
 theorem pow_smul_eq_zero_iff [Free B.Adic M] (le : n ≤ N) {f : B.Level M N} :
     B.gen ^ n • f = 0 ↔ ∃ f', B.levelChange₃ M n N f' = f := by
   refine ⟨fun h => ?_, by rintro ⟨f, rfl⟩; rw [← map_smul, gen_pow_smul, map_zero]⟩
@@ -201,20 +193,9 @@ theorem read_pow_smul (k : ℕ) (f : B.Level M n) : B.read n l (B.gen ^ k • f)
 
 @[simp] theorem smul_read (f : B.Level M n) : B.ϖ ^ n • B.read n l f = 0 := by rw [← read_pow_smul, gen_pow_smul, map_zero]
 
-theorem read_map (g : M' →ₗ[B.Adic] M) (f : B.Level M' n) :
-    B.read n l (QuotSMulTop.map _ g f) = B.read n (l ∘ₗ g) f := by
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ f
-  rfl
-
 theorem read_levelChange₃ (le : n ≤ N) (f : B.Level M n) : B.read N l (B.levelChange₃ M n N f) = B.read n l f := by
   obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ f
   rw [levelChange₃_mk, read_mk, read_mk, map_smul, ← B.frac_pow_mul (N - n) n, Nat.sub_add_cancel le, smul_eq_mul]
-
-theorem read_levelChange₃_of_ge (le : n ≤ N) (f : B.Level M N) :
-    B.read n l (B.levelChange₃ M N n f) = B.ϖ ^ (N - n) • B.read N l f := by
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ f
-  rw [← B.read_levelChange₃ le, ← read_pow_smul]
-  simp [Nat.sub_eq_zero_of_le le]
 
 theorem exists_read_eq (onto : Surjective l) {a : B.Torus} (h : B.ϖ ^ n • a = 0) : ∃ f, B.read n l f = a := by
   obtain ⟨b, -, rfl⟩ := B.exists_of_len_le h le_rfl
@@ -233,9 +214,6 @@ theorem norm_seed_le (z : B.Digits n) : ‖B.seed z‖ ≤ B.radius := B.norm_li
 
 theorem exists_seed_add (z z' : B.Digits n) :
     ∃ b ∈ B.ball (3 * B.radius), B.seed (z + z') = B.seed z + B.seed z' + B.emb b := by simpa only [seed, map_add, mem_ball] using B.exists_lift_add _ _
-
-theorem exists_seed_smul (a : 𝓞 B.E) (z : B.Digits n) : ∃ b ∈ B.ball ((‖B.emb a‖ + 1) * B.radius),
-    B.seed (algebraMap _ B.Adic a • z) = B.emb a * B.seed z + B.emb b := by simpa only [seed, read_smul, mem_ball] using B.exists_lift_smul _ _
 
 def integer (z : B.Digits n) : 𝓞 B.E := B.floor (B.radix ^ n * B.seed z)
 

@@ -427,11 +427,6 @@ theorem finMid (j : ℕ) [Finite (C₁.H j)] [Finite (C₃.H j)] :
   obtain ⟨δ, h, -⟩ := ChangeOfWeight.snake_lemma_holds S
   exact MultiplicationConeFiniteness.finExt (g.hmap j) (f.hmap j) ((h C₁ C₂ C₃ f g hs).2 j).1
 
-theorem finRight (j : ℕ) [Finite (C₂.H j)] [Finite (C₁.H (j + 1))] :
-    Finite (C₃.H j) ∧ Nat.card (C₃.H j) ≤ Nat.card (C₂.H j) * Nat.card (C₁.H (j + 1)) := by
-  obtain ⟨δ, h, -⟩ := ChangeOfWeight.snake_lemma_holds S
-  exact MultiplicationConeFiniteness.finExt (δ f g j) (g.hmap j) ((h C₁ C₂ C₃ f g hs).2 j).2.1
-
 theorem finLeft0 [Finite (C₂.H 0)] : Finite (C₁.H 0) ∧ Nat.card (C₁.H 0) ≤ Nat.card (C₂.H 0) := by
   obtain ⟨δ, h, -⟩ := ChangeOfWeight.snake_lemma_holds S
   have hi := (h C₁ C₂ C₃ f g hs).1

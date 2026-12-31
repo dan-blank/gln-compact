@@ -142,34 +142,6 @@ theorem eig_zero (B : Matrix (Fin m') (Fin m') F) (c : F) (z : Fin m' → F) (h 
   rw [Matrix.sub_mulVec, h]
   simp [Matrix.scalar_apply]
 
-theorem low_zero (A : Matrix (Fin m) (Fin m) F) (B : Matrix (Fin m') (Fin m') F)
-    (Y T : Matrix (Fin (m + m')) (Fin (m + m')) F) (hY : reindexedBlockSum A B * Y = Y * T) (hT : T.BlockTriangular id)
-    (hc : ∀ j : Fin m, ¬ B.charpoly.IsRoot (T (Fin.castAdd m' j) (Fin.castAdd m' j))) :
-    ∀ (j : Fin m) (i : Fin m'), Y (Fin.natAdd m i) (Fin.castAdd m' j) = 0 := by
-  intro j
-  obtain ⟨k, hk⟩ : ∃ k, j.val = k := ⟨_, rfl⟩
-  induction k using Nat.strong_induction_on generalizing j with
-  | _ k ih =>
-  have key : B *ᵥ (fun i => Y (Fin.natAdd m i) (Fin.castAdd m' j)) =
-      T (Fin.castAdd m' j) (Fin.castAdd m' j) • (fun i => Y (Fin.natAdd m i) (Fin.castAdd m' j)) := by
-    ext i
-    have e := congrFun (congrFun hY (Fin.natAdd m i)) (Fin.castAdd m' j)
-    rw [bsum_mul_natAdd, Matrix.mul_apply, Fin.sum_univ_add] at e
-    have h2 : ∑ l : Fin m', Y (Fin.natAdd m i) (Fin.natAdd m l) * T (Fin.natAdd m l) (Fin.castAdd m' j) = 0 := by
-      refine Finset.sum_eq_zero fun l _ => ?_
-      rw [hT (by simp [Fin.lt_def]; omega), mul_zero]
-    have h1 : ∑ l : Fin m, Y (Fin.natAdd m i) (Fin.castAdd m' l) * T (Fin.castAdd m' l) (Fin.castAdd m' j) =
-        Y (Fin.natAdd m i) (Fin.castAdd m' j) * T (Fin.castAdd m' j) (Fin.castAdd m' j) := by
-      refine Finset.sum_eq_single j (fun l _ hl => ?_) (by simp)
-      rcases lt_or_gt_of_ne hl with h | h
-      · rw [ih l.val (by rw [← hk]; exact Fin.lt_def.mp h) l rfl, zero_mul]
-      · rw [@hT (Fin.castAdd m' l) (Fin.castAdd m' j) h, mul_zero]
-    rw [h1, h2, add_zero] at e
-    simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul]
-    rw [e, mul_comm]
-  intro i
-  exact congrFun (eig_zero B _ _ key (hc j)) i
-
 abbrev topLeft (Y : Matrix (Fin (m + m')) (Fin (m + m')) F) : Matrix (Fin m) (Fin m) F :=
   Y.submatrix (Fin.castAdd m') (Fin.castAdd m')
 
@@ -190,95 +162,7 @@ theorem det_topLeft (Y : Matrix (Fin (m + m')) (Fin (m + m')) F) (hY : Y.det ≠
     · exact congrFun hv0 i'
     · exact Finset.sum_eq_zero fun k _ => by rw [h0 k i', zero_mul]
 
-theorem topBlk (A : Matrix (Fin m) (Fin m) F) (B : Matrix (Fin m') (Fin m') F)
-    (Y T : Matrix (Fin (m + m')) (Fin (m + m')) F) (hY : reindexedBlockSum A B * Y = Y * T) (hT : T.BlockTriangular id) :
-    A * topLeft Y = topLeft Y * topLeft T := by
-  ext i j
-  have e := congrFun (congrFun hY (Fin.castAdd m' i)) (Fin.castAdd m' j)
-  rw [bsum_mul_castAdd, Matrix.mul_apply, Fin.sum_univ_add] at e
-  have h2 : ∑ l : Fin m', Y (Fin.castAdd m' i) (Fin.natAdd m l) * T (Fin.natAdd m l) (Fin.castAdd m' j) = 0 := by
-    refine Finset.sum_eq_zero fun l _ => ?_
-    rw [hT (by simp [Fin.lt_def]; omega), mul_zero]
-  rw [h2, add_zero] at e
-  simpa [Matrix.mul_apply] using e
 end BlockSumTopLeft
-end SemistableCompatibility
-end
-section
-
-open scoped Matrix
-open PadicHodge Polynomial
-
-namespace SemistableCompatibility
-noncomputable section
-
-namespace TopLeftSubFlag
-open BlockSumTopLeft
-variable {F : Type} [Field F] {m m' : ℕ}
-
-theorem conj_eq (Y : GL (Fin (m + m')) F) (M : Matrix (Fin (m + m')) (Fin (m + m')) F) :
-    M * Y.val = Y.val * (Y⁻¹.val * M * Y.val) := by
-  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
-
-theorem topLeft_tri (T : Matrix (Fin (m + m')) (Fin (m + m')) F) (hT : T.BlockTriangular id) :
-    (topLeft (m' := m') T).BlockTriangular id := fun i j hij => @hT (Fin.castAdd m' i) (Fin.castAdd m' j) hij
-
-theorem sub_flag (Y : GL (Fin (m + m')) F)
-    (h0 : ∀ (j : Fin m) (i : Fin m'), Y.val (Fin.natAdd m i) (Fin.castAdd m' j) = 0) :
-    ∃ Y' : GL (Fin m) F, ∀ (A : Matrix (Fin m) (Fin m) F) (B : Matrix (Fin m') (Fin m') F),
-      (Y⁻¹.val * reindexedBlockSum A B * Y.val).BlockTriangular id →
-      Y'⁻¹.val * A * Y'.val = topLeft (Y⁻¹.val * reindexedBlockSum A B * Y.val) := by
-  have hd : (topLeft Y.val).det ≠ 0 := det_topLeft Y.val (Matrix.isUnits_det_units Y).ne_zero h0
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hd, fun A B hT => ?_⟩
-  have e := topBlk A B Y.val _ (conj_eq Y (reindexedBlockSum A B)) hT
-  rw [Matrix.coe_units_inv]
-  show (topLeft Y.val)⁻¹ * A * topLeft Y.val = _
-  rw [Matrix.mul_assoc, e, Matrix.nonsing_inv_mul_cancel_left _ _ (isUnit_iff_ne_zero.mpr hd)]
-end TopLeftSubFlag
-
-open BlockSumTopLeft TopLeftSubFlag
-variable {p : ℕ} [Fact p.Prime]
-
-theorem identL_of (hW : T.WeilDeligneLaws p) (hN : T.SemistableRepLaws p) : T.IdentL p := by
-  intro m m' f H ρ ρ' R a hS hF ha hev
-  obtain ⟨hR, hF2⟩ := hF
-  have hs := (hN.sum m m' H ρ ρ' R hS).1.mp hR
-  refine ⟨hs.1, fun r N hrN => ?_⟩
-  obtain ⟨r', J', hr'⟩ := hW.ex m' H H ρ' hs.2.1 le_rfl hs.2
-  have hRW := hW.sum m m' H ρ ρ' R r N r' _ hS hrN hr'
-  obtain ⟨hin, Y, hYF, hYN1, hYN2⟩ := hF2 _ _ hRW
-  refine ⟨fun g hg hd => ?_, ?_⟩
-  · have e := hin g hg hd
-    ext i j
-    have := congrFun (congrFun e (Fin.castAdd m' i)) (Fin.castAdd m' j)
-    rw [bsum_castAdd_castAdd] at this
-    rw [this]
-    simp [Matrix.one_apply]
-  have hNt : ∀ Y' : GL (Fin m) (Qp p), Y'⁻¹.val * N * Y'.val = topLeft (Y⁻¹.val * reindexedBlockSum N (J'.map (Int.castRingHom _)) * Y.val) →
-      (Y'⁻¹.val * N * Y'.val).BlockTriangular id ∧ ∀ j, (Y'⁻¹.val * N * Y'.val) j j = 0 := by
-    intro Y' e
-    rw [e]
-    exact ⟨topLeft_tri _ hYN1, fun j => hYN2 (Fin.castAdd m' j)⟩
-  by_cases hg : ∃ g ∈ H, Deg g 0 f
-  · obtain ⟨g0, hg0, hd0⟩ := hg
-    obtain ⟨hT0, hdiag0⟩ := hYF g0 hg0 hd0
-    have hc : ∀ j : Fin m, ¬ (r' g0).charpoly.IsRoot
-        ((Y⁻¹.val * reindexedBlockSum (r g0) (r' g0) * Y.val) (Fin.castAdd m' j) (Fin.castAdd m' j)) := by
-      intro j
-      have key : (Y⁻¹.val * reindexedBlockSum (r g0) (r' g0) * Y.val) (Fin.castAdd m' j) (Fin.castAdd m' j) =
-          a (Fin.castAdd m' j).succ / a (Fin.castAdd m' j).castSucc :=
-        eq_div_of_mul_eq (ha _) (by rw [mul_comm]; exact hdiag0 _)
-      rw [key]
-      exact hev r' _ hr' g0 hg0 hd0 j
-    have h0 := low_zero (r g0) (r' g0) Y.val _ (conj_eq Y _) hT0 hc
-    obtain ⟨Y', hY'⟩ := sub_flag Y h0
-    refine ⟨Y', fun g hg hd => ?_, hNt Y' (hY' _ _ hYN1)⟩
-    obtain ⟨hT, hdiag⟩ := hYF g hg hd
-    rw [hY' _ _ hT]
-    exact ⟨topLeft_tri _ hT, fun j => hdiag (Fin.castAdd m' j)⟩
-  · obtain ⟨Y', hY1, hY2⟩ := NilpotentStrictTriangular.nil_tri m N (hW.str m H ρ r N hrN).1
-    exact ⟨Y', fun g hg' hd => absurd ⟨g, hg', hd⟩ hg, hY1, hY2⟩
-end
 end SemistableCompatibility
 end
 section
@@ -954,12 +838,6 @@ theorem isPartialFlag_ewd {m : ℕ} : IsPartialFlag m (fun i => ewd (F := F) n i
   · exact wedge_standardWedge_apply_of_lt i I l hl
   · exact wedge_standardWedge_apply_of_lt (i + 1) I l (by omega)
 
-theorem standardWedge_last (i : ℕ) (h : i ≤ n) : ewd (F := F) n i (Fin.castLE h) = 1 := by
-  simp only [ewd, dif_pos h]
-  rw [show (1 : Matrix (Fin n) (Fin n) F).submatrix (Fin.castLE h) (Fin.castLE h) = 1 by
-    ext a b; simp [one_apply, Fin.castLE_inj]]
-  exact det_one
-
 end
 end PartialFlagTensorPower
 end SemistableCompatibility
@@ -1352,55 +1230,6 @@ def wedgePeriods (d : Matrix (Fin n) (Fin n) (TT p)) (v : TT p) (i : ℕ) : (Fin
 theorem leadingMinors_one (i : ℕ) (h : i ≤ n) : mn (1 : Matrix (Fin n) (Fin n) (TT p)) i h = PartialFlagTensorPower.ewd n i := by
   funext I
   simp only [mn, PartialFlagTensorPower.ewd, dif_pos h]
-
-theorem wedgePeriods_ne_zero (d : GL (Fin n) (TT p)) (v : (TT p)ˣ) (i : ℕ) (h : i ≤ n) : wedgePeriods d.val v.val i ≠ 0 := by
-  intro h0
-  apply leadingMinors_ne_zero d i h
-  funext s
-  have := congrFun h0 s
-  simp only [wedgePeriods, dif_pos h, Pi.zero_apply] at this
-  simpa using v.isUnit.mul_right_eq_zero.1 this
-
-theorem wedgePeriods_galois_invariant (ρ : LRep p n) (ψ : Γ p → (Qp p)ˣ) (d : Matrix (Fin n) (Fin n) (TT p)) (v : TT p) (g : Γ p)
-    (hd : acT galoisActionTensor ρ g d = d) (hv : galoisActionTensor g v = algebraMap _ _ ((ψ g : (Qp p)ˣ) : Qp p) * v) (i : ℕ) :
-    (charTwistedTensorPower i ψ ρ g).map (algebraMap (Qp p) (TT p)) *ᵥ (fun s => galoisActionTensor g (wedgePeriods d v i s)) = wedgePeriods d v i := by
-  by_cases h : i ≤ n
-  · have e1 : (charTwistedTensorPower i ψ ρ g).map (algebraMap (Qp p) (TT p)) =
-        algebraMap (Qp p) (TT p) (((ψ g)⁻¹ : (Qp p)ˣ) : Qp p) • tpw i ((ρ g).val.map (algebraMap (Qp p) (TT p))) := by
-      ext I J
-      simp only [charTwistedTensorPower, tpw, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, map_prod]
-    have e2 : (fun s => galoisActionTensor g (wedgePeriods d v i s)) =
-        (algebraMap (Qp p) (TT p) ((ψ g : (Qp p)ˣ) : Qp p) * v) • mn (d.map (galoisActionTensor g)) i h := by
-      funext s
-      simp only [wedgePeriods, dif_pos h, map_mul, hv, Pi.smul_apply, smul_eq_mul]
-      rw [show d.map (galoisActionTensor g) = d.map ((galoisActionTensor g : TT p →ₐ[Qp p] TT p) : TT p →+* TT p) from rfl, leadingMinors_map]
-      rfl
-    rw [e1, e2, Matrix.smul_mulVec, Matrix.mulVec_smul, ← leadingMinors_mul,
-      show (ρ g).val.map (algebraMap (Qp p) (TT p)) * d.map (galoisActionTensor g) = d from hd, smul_smul, ← mul_assoc,
-      ← map_mul, Units.val_inv_eq_inv_val, inv_mul_cancel₀ (Units.ne_zero _), map_one, one_mul]
-    funext s
-    simp [wedgePeriods, dif_pos h]
-  · simp only [wedgePeriods, dif_neg h, Pi.zero_apply, map_zero]
-    exact mulVec_zero _
-
-theorem frobeniusTensor_wedgePeriods (d : Matrix (Fin n) (Fin n) (TT p)) (β : Fin n → Qp p)
-    (hd : d.map frobeniusTensor = d * diagonal (fun l => algebraMap _ _ (β l))) (v : TT p) (c : Qp p)
-    (hv : frobeniusTensor v = algebraMap _ _ c * v) (i : ℕ) (s : Fin i → Fin n) :
-    frobeniusTensor (wedgePeriods d v i s) = algebraMap _ _ (c * ∏ k : Fin i, if h : (k : ℕ) < n then β ⟨k, h⟩ else 1) * wedgePeriods d v i s := by
-  by_cases h : i ≤ n
-  · simp only [wedgePeriods, dif_pos h, map_mul, hv]
-    have e := congrFun (leadingMinors_map ((frobeniusTensor (p := p) : TT p →ₐ[Qp p] TT p) : TT p →+* TT p) d i h) s
-    rw [show d.map ((frobeniusTensor (p := p) : TT p →ₐ[Qp p] TT p) : TT p →+* TT p) = d.map frobeniusTensor from rfl, hd,
-      leadingMinors_mul_diagonal] at e
-    simp only [RingHom.coe_coe] at e
-    rw [← e, map_prod]
-    have e3 : ∀ k : Fin i, algebraMap (Qp p) (TT p) (if h : (k : ℕ) < n then β ⟨k, h⟩ else 1) =
-        algebraMap (Qp p) (TT p) (β (Fin.castLE h k)) := fun k => by
-      rw [dif_pos (by omega)]
-      rfl
-    simp only [e3]
-    ring
-  · simp [wedgePeriods, dif_neg h]
 
 theorem isPartialFlag_wedgePeriods {m : ℕ} (hmn : m ≤ n) (d : GL (Fin n) (TT p)) (v : ℕ → TT p) :
     IsPartialFlag m (fun i => wedgePeriods d.val (v i) i) := by

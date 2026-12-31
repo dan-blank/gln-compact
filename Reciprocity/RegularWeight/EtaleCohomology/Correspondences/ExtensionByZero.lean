@@ -140,9 +140,6 @@ variable {Λ : Type} [CommRing Λ] {Y : SmallScheme₂}
 def fv {J R : D Λ Y} (T : Tri J (done Λ Y) R) (y : Y) : EtaleHypercohomology J 0 →ₗ[Λ] Λ :=
   (LocallyConstant.evalₗ Λ y) ∘ₗ (lcEquiv Y (ModuleCat.of Λ Λ)).toLinearMap ∘ₗ (DerivedArrowOver.actLinearMap T.a 0 0)
 
-theorem sectionValueAtPoint_apply {J R : D Λ Y} (T : Tri J (done Λ Y) R) (y : Y) (c : EtaleHypercohomology J 0) :
-    fv T y c = lcEquiv Y (ModuleCat.of Λ Λ) (T.a.act c 0) y := rfl
-
 theorem sep {ι : Type} (pt : ι → Y) (s : Finset ι) (i : ι) (U0 : Set Y) (h0 : IsClopen U0) (hi : pt i ∈ U0)
     (h : ∀ i' ∈ s, ∃ W : Set Y, IsClopen W ∧ pt i ∈ W ∧ pt i' ∉ W) :
     ∃ U : Set Y, IsClopen U ∧ U ⊆ U0 ∧ pt i ∈ U ∧ ∀ i' ∈ s, pt i' ∉ U := by

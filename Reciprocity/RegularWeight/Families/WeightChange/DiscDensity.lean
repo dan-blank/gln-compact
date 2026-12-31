@@ -192,17 +192,11 @@ theorem pow_succ_dvd_padicPow_sub_one (t : ℤ_[p]) {k : ℕ} (ht : (p : ℤ_[p]
     exact ht)
   simpa using this
 
-theorem dvd_zp_sub_one (t : ℤ_[p]) : π ∣ zp z t - 1 := by
-  have := pow_succ_dvd_padicPow_sub_one hπ hπm hz t (k := 0) (by simp)
-  simpa using this
-
 def padicPowUnit (t : ℤ_[p]) : A.Rˣ where
   val := zp z t
   inv := zp z (-t)
   val_inv := by rw [← padicPow_add₃ hπ hπm hz, add_neg_cancel, padicPow_zero₂ hπ hπm hz]
   inv_val := by rw [← padicPow_add₃ hπ hπm hz, neg_add_cancel, padicPow_zero₂ hπ hπm hz]
-
-theorem coe_padicPowUnit (t : ℤ_[p]) : ((padicPowUnit hπ hπm hz t : A.Rˣ) : A.R) = zp z t := rfl
 
 end
 end
@@ -794,15 +788,6 @@ end PeriodModule
 end
 section
 
-namespace PeriodModule
-
-theorem identL_of (p : ℕ) [Fact p.Prime] (h1 : PerFin2 p) (h2 : RamChr p) : IdentL p :=
-  CharacterIdentification.main p (perChrM p) h1 h2
-
-end PeriodModule
-end
-section
-
 open scoped Matrix Classical
 open PadicHodge
 
@@ -939,20 +924,10 @@ theorem powCM : FractionalUnitPower p := powC p
 theorem crystalline_character_laws : CrystallineCharacterLaws p := chrLw p
 theorem chrDirM : ChrDir p := chrDir p
 theorem finPtExM : FinPtEx p := finPtEx p
-theorem refined_point_isPeriodDeRhamPoint : RefinedPointIsPeriodDeRhamPoint p := refinedPointMemEigenlocus_holds p
 theorem curveFamM : CurveFam p := curveFam p
 theorem discDensM : DiscDens p := discDens p
 theorem tangent_bound_fixed_parameters : TangentBoundFixedParameters p := tanKk p
-theorem sen_limit_holds : SenLimG p := senLimG p
-theorem senLimM : SenLim p := senLim p
-theorem perFin2M : PerFin2 p := perFin2 p
 theorem limX_holds : RefinedLimitFirstBlock p := limX_of p (perFin2 p) (senLim p)
-theorem ramChrM : RamChr p := ramChr p
-theorem identLM : IdentL p := identL_of p (perFin2 p) (ramChr p)
-theorem xConjM : RefinedPointConjugationInvariance p := xConj p
-theorem refined_point_frame_independent : RefinedPointFrameIndependent p := refConj p
-theorem baseDescM : BaseDesc p := baseDesc_of p (clPerM p)
-theorem baseAscM : BaseAsc p := baseAsc_of p (clPerM p)
 theorem k3B_holds : K3B p := k3B_of p (perFin2 p) (senLim p) (refConj p) (clPerM p)
 
 end PeriodModule

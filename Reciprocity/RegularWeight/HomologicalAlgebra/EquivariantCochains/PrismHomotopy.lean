@@ -162,10 +162,6 @@ def prismC (m m' : Mor 𝒜' ℬ' 𝒜 ℬ) (u : Rep.res m.φ M ⟶ M') (hφ : m
         smul_zero]
     · exact if_neg hy⟩
 
-theorem prismC_val (m m' : Mor 𝒜' ℬ' 𝒜 ℬ) (u : Rep.res m.φ M ⟶ M') (hφ : m'.φ = m.φ)
-    (hB : ∀ A, 𝒜'.mem A → ℬ'.mem A → ℬ.mem (m.ψ '' A ∪ m'.ψ '' A)) (n : ℕ) (f : coch 𝒜 ℬ M (n + 1)) (y) :
-    (prismC m m' u hφ hB n f).1 y = if 𝒜'.mem (Set.range y) then u.hom (prism m.ψ m'.ψ (n + 1) f.1 y) else 0 := rfl
-
 theorem diff (m m' : Mor 𝒜' ℬ' 𝒜 ℬ) (u : Rep.res m.φ M ⟶ M') (u' : Rep.res m'.φ M ⟶ M')
     (hu : ∀ v : M.V, u'.hom v = u.hom v) (hA : ∀ A, 𝒜'.mem A → 𝒜.mem (m.ψ '' A ∪ m'.ψ '' A))
     (n : ℕ) (f : coch 𝒜 ℬ M n) (hf : dCo 𝒜 ℬ M n f = 0) (y : Fin (n + 1) → Y') :

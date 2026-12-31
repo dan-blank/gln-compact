@@ -136,25 +136,6 @@ theorem zeroProp (p : Ideal T) [hp : p.IsPrime] (W : Wang N N' x) (hN : ∀ q, Z
     refine ⟨c * b, fun hcb => (hp.mem_or_mem hcb).elim hc hb, ?_⟩
     rw [← smul_smul, ← hu, ← map_smul, hcu, map_zero]
 
-theorem stepUp (z : Ideal T) [z.IsPrime] (W : Wang N N' x) (hx : x ∈ z) (q : ℕ) (hf : Module.Finite T (N q))
-    (h : ¬ ZeroAt z (N q)) : ¬ ZeroAt z (N' (q + 1)) := by
-  obtain ⟨a, d, ha0, hW⟩ := W.ex
-  obtain ⟨m, hm⟩ := nakayama_exists_not_divisible z (N q) x hx h
-  intro hz
-  obtain ⟨b, hb, hbm⟩ := hz (d q m)
-  rw [← map_smul] at hbm
-  obtain ⟨w, hw⟩ := ((hW q).2.1 _).mp hbm
-  exact hm b hb w hw
-
-theorem stepLow (z : Ideal T) [z.IsPrime] (W : Wang N N' x) (hx : x ∈ z) (q : ℕ) (hf : Module.Finite T (N q))
-    (h : ¬ ZeroAt z (N q)) (hfl : ∀ p : Ideal T, p.IsPrime → p < z → ZeroAt p (N q)) : ¬ ZeroAt z (N' q) := by
-  obtain ⟨a, d, ha0, hW⟩ := W.ex
-  obtain ⟨v, hv, hv'⟩ := kerLem z (N q) x hx h hfl
-  obtain ⟨w, rfl⟩ := ((hW q).1 v).mpr hv
-  intro hz
-  obtain ⟨b, hb, hbw⟩ := hz w
-  exact hv' b hb (by rw [← map_smul, hbw, map_zero])
-
 end
 
 section
@@ -197,12 +178,6 @@ theorem nonzeroBelow (hW : ∀ j < R, Wang (N j) (N (j + 1)) (x j)) (p : Ideal T
   obtain ⟨k, rfl⟩ : ∃ k, j = j' + k := ⟨j - j', by omega⟩
   obtain ⟨q, hq⟩ := h
   exact hq (zeroUp N x R hW p hp j' hne k hj q)
-
-theorem idealLe (I : Ideal T) (hI : ∀ j q, ∀ a ∈ I, ∀ v : N j q, a • v = 0) (p : Ideal T) (j q : ℕ)
-    (h : ¬ ZeroAt p (N j q)) : I ≤ p := by
-  intro a ha
-  by_contra hap
-  exact h fun v => ⟨a, hap, hI j q a ha v⟩
 
 theorem zeroMono {p z : Ideal T} (hpz : p ≤ z) (M : Type) [AddCommGroup M] [Module T M] (h : ¬ ZeroAt p M) :
     ¬ ZeroAt z M := fun hz => h fun v => by
@@ -478,28 +453,6 @@ end
 
 end WangIntervalHeightInduction
 end Classicality
-end
-end
-section
-
-noncomputable section
-namespace Classicality
-
-theorem intervalImpliesUniformForm_holds : Classicality.FiniteUpToPFormImplications.IntervalImpliesUniformForm := by
-  intro _ A T _ _ _ α p z _ hpz r d N _ _ x D hN0 hD hd hW hne
-  letI : Algebra A T := α.toAlgebra
-  letI : ∀ j q, Module A (N j q) := fun j q => Module.compHom (N j q) α
-  haveI : ∀ j q, IsScalarTower A T (N j q) := fun j q => ⟨fun a t v => by
-    change (α a * t) • v = α a • t • v
-    rw [mul_smul]⟩
-  have hf : ∀ j ≤ r, ∀ q, IsFiniteUpToPower α p (N j q) :=
-    WangSequenceFiniteness.finAll α p N x r (fun j hj => (hW j hj).2)
-      (fun M _ _ hM S => ((Classicality.UniformNakayamaProof.nakayamaUniform_holds A T α p z hpz M hM).2.2.1 S).1) hN0
-  obtain ⟨c, hc⟩ := WangIntervalHeightInduction.exists_interval_not_zeroAt N x r p hf (fun j hj => (hW j hj).2) d z inferInstance hpz hd r le_rfl hne
-  exact ⟨c, fun q h1 h2 => hc q h1 (by omega)⟩
-
-end Classicality
-
 end
 end
 section

@@ -115,9 +115,6 @@ theorem dmap_mul_leibniz {A : Type*} [CommRing A] [Algebra R A] (D : Derivation 
   refine Finset.sum_congr rfl fun k _ => ?_
   ring
 
-theorem dmap_add_matrix {A : Type*} [CommRing A] [Algebra R A] (D : Derivation R A A)
-    (P Q : Matrix (Fin m) (Fin m) A) : dmap D (P + Q) = dmap D P + dmap D Q := by
-  ext i j; simp [dmap]
 end
 
 section

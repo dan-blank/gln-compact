@@ -68,17 +68,10 @@ theorem res_mono : Monotone e.res := fun S T h => by
 
 @[simp] theorem res_bot : e.res ⊥ = ⊥ := e.sub_injective (by simp [sub_res])
 
-theorem res_sup (h : S ≤ e.sub ⊤) (T : E.Sub) : e.res (S ⊔ T) = e.res S ⊔ e.res T := e.sub_injective <| by
-  simp only [map_sup, sub_res, sup_inf_assoc_of_le _ h, inf_of_le_left h, ← sup_sup_distrib_right]
-
 theorem res_inf (h : e.sub ⊥ ≤ S) (T : E.Sub) : e.res (S ⊓ T) = e.res S ⊓ e.res T := e.sub_injective <| by
   have le := le_inf h (e.bot_le_sub ⊤)
   simp only [map_inf, sub_res]
   rw [sup_of_le_left le, ← inf_sup_assoc_of_le _ le, inf_inf_distrib_right]
-
-theorem relVal_res_le (S T : E.Sub) : e.ratio * relVal (e.res S) (e.res T) ≤ relVal S T := by
-  rw [← relVal_sub, sub_res, sub_res]
-  exact (relVal_sup_sup_le ..).trans ((relVal_inf_eq_of_le inf_le_right _).trans_le (relVal_mono inf_le_left le_rfl))
 
 theorem finDeg_res (h : S.FinDeg) : (e.res S).FinDeg := by
   rw [← e.finDeg_sub, sub_res]; exact (h.inf (by simp)).sup (by simp)
@@ -171,12 +164,6 @@ theorem isNeutral (le : SlopesLE Bundle.Sub.deg (e.sub ⊥) (e.sub ⊤) e.shift)
   have nonpos {X : A.Sub} (h : X.FinDeg) : X.deg ≤ 0 := by simpa using le.bound h bot_le le_top
   rw [e.deg_sub .top, e.val_sub ⊤] at ge
   exact ⟨(nonpos .top).antisymm (by nlinarith [e.ratio_pos]), nonpos⟩
-
-theorem isNeutral_of_degGE [E.IsNeutral] (h : e.shift = 0) (bot : (e.sub ⊥).DegGE 0)
-    (top : (e.sub ⊤).DegGE 0) : A.IsNeutral := by
-  refine e.isNeutral ⟨e.bot_le_sub _, bot.1, top.1, fun hX _ _ => ?_⟩ ?_ <;> rw [h]
-  · linarith [bot.2, Bundle.IsNeutral.deg_nonpos hX]
-  · linarith [top.2, Bundle.IsNeutral.deg_nonpos bot.1]
 
 @[simps] def refl (E : Bundle Λ) : Subquotient E E where
   ratio := 1

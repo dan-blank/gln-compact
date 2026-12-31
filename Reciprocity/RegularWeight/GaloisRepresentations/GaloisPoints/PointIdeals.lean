@@ -1156,41 +1156,6 @@ end
 section
 
 open scoped Matrix Classical NumberField Pointwise
-open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
-open AutomorphyLiftingStatement hiding Pl
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicRepresentationsGL (Cusp)
-open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
-
-noncomputable section
-namespace NormFunctor
-namespace C
-def LiftPhi : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) [NumberField K] (μ : HodgeTateWeightFamily p)
-  (R R' : Rep n (Ol p)) (π' : Cusp K (Fin n)) (B₀ : Finset ℕ) (Z₀ : Fld)
-  (Φ : ∀ (L' : Fld) [NumberField L'], Cusp L' (Fin n) → Prop), 1 < n → Fd K → DeRhamReciprocity.IsAvoidField K Y → IsRep (Gal K) R →
-  AutomorphyLifting.UnrAe K R → DeRhamReciprocity.Aut K ι (hf n) μ R' π' → DeRhamReciprocity.IsSphericalOverP p π' → DeRhamReciprocity.ResiduallyCongruentWithPairings False K (hf n) R R' → DeRhamReciprocity.RegularElementsSpan₂ K R R' →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → DeRhamReciprocity.MonEq K P R R' ∧ DeRhamReciprocity.IsPotentiallyGenericAt K P R') → DeRhamReciprocity.IsConnectedOverP R' R →
-  FiniteDimensional ℚ Z₀ →
-  (∀ A : ℕ, ∃ lo hi : ℤ, lo ≤ hi ∧ ∀ (L' : Fld) [NumberField L'] [IsCMField L'] (E₀ : Fld) (B : Finset ℕ) (π₁ : Cusp L' (Fin n))
-    (wt : (L' →+* ℂ) → Fin n → ℤ) (S : Finset (Pl L')), K ≤ L' → B₀ ⊆ B → p ∈ B → (∃ b ∈ B, b.Prime ∧ b ≠ p ∧ b ∉ B₀) →
-    DeRhamReciprocity.Aut L' ι (hf n) μ R' π₁ → (∀ P : Ideal Zb, P.IsMaximal → Off B P ∨ (p : Zb) ∈ P → Sph π₁ P) → π₁.Wt wt →
-    (∀ τ i, |wt τ i| ≤ A) → Submodule.span (Ql p) ((fun g => (gen R' g).val) '' CyclotomicTowerGroup p L') = ⊤ →
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B P → AutomorphyLiftingStatement.loc (kp L') P ≤ Gal L' ⊓ Gal Z₀) →
-    (∀ w P, TameTaylorWilesSystems.Ov w P → (Off B P ↔ w ∉ S)) → AdmissibleFieldData p n L' E₀ S →
-    (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι L' P R' (UnitaryTraceFormula.NormalizedHeckePolynomial n w (AutomorphicTensorProduct.sat (π₁.loc w)))) →
-    ∃ J : LvJ L' n, IsHyperspecialOutsideLevel p J S ∧ HasLocalFixedVectors π₁ J ∧ DegreeShiftingLocalGlobal₂ ι wt J S E₀ (torBox p n lo hi) R' ∧
-      ∀ π : Cusp L' (Fin n), π.Wt wt → HasLocalFixedVectors π J → Φ L' π) →
-  ∃ (L : Fld) (_ : NumberField L) (π : Cusp L (Fin n)), DeRhamReciprocity.Ext K L Y ∧ DeRhamReciprocity.IsAttachedToUnitaryCuspForm False L ι (hf n) μ R π ∧ Φ L π
-end C
-end NormFunctor
-end
-end
-section
-
-open scoped Matrix Classical NumberField Pointwise
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField Filter MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
@@ -1251,97 +1216,6 @@ def DegreeShiftingLocalGlobalCharpoly : Prop := ∀ m A : ℕ, ∃ lo hi : ℤ, 
   (∀ w ∉ S, ∀ P, TameTaylorWilesSystems.Ov w P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι L P R' (UnitaryTraceFormula.NormalizedHeckePolynomial m w (AutomorphicTensorProduct.sat (π'.loc w)))) → DegreeShiftingWithHeckePolynomials ι wt J S E₀ (torBox l m lo hi) R'
 namespace C
 def DegreeShiftingWeakening : Prop := DegreeShiftingLocalGlobalCharpoly → DegreeShiftingLocalGlobal
-def GalStepC : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (m l : ℕ) [Fact l.Prime] (E : Cf l)
-  (D : GlobalLiftingData l E m) (R' : Rep m (Ol l)) (𝒯 : TorsionLocalCondition l (Fin m)) (C₀ : BlockLocalCondition l m) (J : LvJ L m) (S : Finset (Pl L)) (d q s N₁ cg : ℕ)
-  (W : levelArithmeticSubgroup l J →* Matrix (Fin d) (Fin d) (OE E)) (θ' : IxS m S → OE E) (ε' : ℝ → ℝ) (Kf : ℝ → ℕ → ℕ) (b : ℕ → ℕ)
-  (Q : ℕ → TaylorWilesPrimes q) (Y : ∀ n, TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J) (sphericalHeckeMultiset m S)) (g : ∀ n, MvPolynomial (Y n).I (OE E))
-  (𝔍 : ∀ n, Fin (s + 1) → Ideal (Y n).T₁) (Iw : Set (Pl L)) (Cw : ℕ → Set (Pl L)) (U : Ultrafilter ℕ) (δ₀ : ℝ) (y' : (∀ n, (Y n).PP) →+* OE E)
-  (Dn : ℕ → Set G) (ix : ∀ n, G → (Y n).PP) (ixc : ∀ n, G → ℕ → (Y n).PP),
-  D.Ok → ¬ D.pol → D.L = L → D.F = kp L → (∀ g ∈ Gal L, (D.R' g).toBlocks₁₁.map ((↑) : OE E → Ql l) = (gen R' g).val) →
-  TrT 𝒯 → LimitClosureCondition (bothBlocksCondition 𝒯) C₀ False D.F D.L (fun g => D.a g) →
-  (∀ y : Pt D.R₀, y ∈ V D.R₀ D.J ↔ ∀ P : D.T, (l : Zb) ∈ P.1 → C₀ D.L P.1 fun g => (D.ρ (Sum.inl P) g).map y) →
-  (U : Filter ℕ) ≤ atTop → Tendsto b atTop atTop → (∀ ε > 0, 0 < ε' ε) → 0 < δ₀ → (∀ x, IsHeckeEigenvalueOfRep R' x.1.1 (x.2.val + 1) (θ' x)) →
-  (∀ n, (Q n).Ok l n D.F D.L D.T ∧ TwOf (Y n) (Q n) Iw ∧ DegreeShiftingLevelCharpoly W θ' D.T 𝒯 R' N₁ cg ε' Kf (Cw n) (b n) (Q n) (Y n) (g n) (𝔍 n) ∧
-    ∀ i, l ^ n ∣ Ideal.absNorm ((Y n).w i).asIdeal - 1 ∧ IsFrob L ((Q n).P i) ((Q n).φ i) ∧
-      δ₀ ≤ ‖(gen R' ((Q n).φ i)).val.charpoly.discr‖) →
-  (∀ f, Tendsto (fun n => ((aeval θ' ((Y n).β (f n)) : OE E) : Ql l)) (U : Filter ℕ) (nhds (y' f : Ql l))) →
-  (∀ n, ∀ γ ∈ Dn n, ∃ (w : Pl L) (P : Ideal Zb) (a : Fin m → (Y n).I), w ∈ Cw n ∧ TameTaylorWilesSystems.Ov w P ∧ IsFrob L P γ⁻¹ ∧
-    (∀ k, ((Y n).inj (a k)).1.1 = w ∧ ((Y n).inj (a k)).2 = k) ∧ (∀ k : Fin m, k.val = 0 → ix n γ = X (Sum.inl (a k))) ∧
-    (∀ k : Fin m, ixc n γ (m - (k.val + 1)) =
-      (-1) ^ (k.val + 1) * (Ideal.absNorm w.asIdeal : (Y n).PP) ^ ((k.val + 1) * k.val / 2) * X (Sum.inl (a k))) ∧
-    ixc n γ m = 1 ∧ ∀ i > m, ixc n γ i = 0) →
-  (∀ n, Nonempty (Y n).I) →
-  ∀ ε > (0 : ℝ), ∃ ε₁ > (0 : ℝ), ∀ z : (∀ n, (Y n).PP) →+* Ql l, (∀ o : OE E, z (constantLevelPolyPiHom Y (MvPowerSeries.C o)) = o) →
-    (∀ f, y' f = 0 → ‖z f‖ ≤ ε₁) → z (fun n => (Y n).up (g n)) ≠ 0 ∧ ∀ i, TorPt Y U (fun n => 𝔍 n i) z →
-      ∃ y : PolarisedDeformation.Pt D.R₀, ChangeOfWeight.GalPtY D U (fun _ : Fin 1 => 1) Q Dn ε (fun i _ => z (constantLevelPolyPiHom Y (etaVariable E i)))
-        (fun γ => z fun n => ix n (γ n)) (fun γ i => z fun n => ixc n (γ n) i) y
-end C
-end NormFunctor
-end
-end
-section
-
-open scoped Matrix Classical NumberField Pointwise
-open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField Filter MvPolynomial
-open AutomorphyLiftingStatement hiding Pl
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicRepresentationsGL (Cusp)
-open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
-open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
-
-noncomputable section
-namespace NormFunctor
-section gl
-variable {L : Fld} [NumberField L] {m l : ℕ} {J : LvJ L m} [Fact l.Prime] {E : Cf l} [IsCMField L]
-def LocalGlobalAtLevel {S : Finset (Pl L)} {q n : ℕ} (θ' : IxS m S → OE E)
-    (T : Finset (Ideal Zb)) (𝒯 : TorsionLocalCondition l (Fin m)) (R' : Rep m (Ol l)) (ε' : ℝ → ℝ) (Kf : ℝ → ℕ → ℕ)
-    (Cw : Set (Pl L)) (b : ℕ) (Q : TaylorWilesPrimes q) (Y : TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J) (sphericalHeckeMultiset m S)) {s : ℕ}
-    (𝔍 : Fin (s + 1) → Ideal Y.T₁) : Prop :=
-    ∀ (i : Fin (s + 1)) (ε : ℝ) (K K' : ℕ) (E' : Cf l) (hE : E ≤ E') (x : Y.T₁ →+* Trc E' K)
-      (t δ : Fin q × Fin m → OE E'), 0 < ε → Kf ε K' ≤ K → K ≤ b → FiniteDimensional ℚ_[l] E' →
-      𝔍 i ≤ RingHom.ker x → (∀ o, x (C o) = mkT E' K (incO hE o)) → (∀ z, IsUnit (t z)) →
-      (∀ z, x (X (Sum.inr (Sum.inl z))) = mkT E' K (δ z)) →
-      (∀ z : Fin q × Fin m, x (X (Sum.inr (Sum.inr z))) = mkT E' K (∏ a ∈ TameTaylorWilesSystems.firstS m (z.2.val + 1), t (z.1, a))) →
-      (∀ a, HasRepresentativeNear (ε' ε) (x (X (Sum.inl a))) (θ' (Y.inj a))) → (∀ z, ‖(δ z : Ql l) - 1‖ ≤ ε' ε) →
-      (∀ z : Fin q × Fin m, ‖((elementarySymmetricValue (fun a => t (z.1, a)) (z.2.val + 1) : OE E') : Ql l) - θ' (Y.sph z)‖ ≤ ε' ε) →
-      ∃ ρ : G → Matrix (Fin m) (Fin m) (Trc E' K'),
-        TorsionRepOfLevel L T R' 𝒯 Q ε (fun z => mkT E' K' (t z)) (fun z => mkT E' K' (δ z)) ρ ∧
-        ∀ a P φ, (Y.inj a).1.1 ∈ Cw → TameTaylorWilesSystems.Ov (Y.inj a).1.1 P → IsFrob L P φ →
-          Cmn (((-1) ^ ((Y.inj a).2.val + 1) * (Ideal.absNorm (Y.inj a).1.1.asIdeal : Trc E' K) ^
-            (((Y.inj a).2.val + 1) * (Y.inj a).2.val / 2)) * x (X (Sum.inl a)))
-            ((ρ φ⁻¹).charpoly.coeff (m - ((Y.inj a).2.val + 1)))
-end gl
-namespace C
-def GalStepD : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (m l : ℕ) [Fact l.Prime] (E : Cf l)
-  (D : GlobalLiftingData l E m) (R' : Rep m (Ol l)) (𝒯 : TorsionLocalCondition l (Fin m)) (C₀ : BlockLocalCondition l m) (J : LvJ L m) (S : Finset (Pl L)) (q s : ℕ)
-  (θ' : IxS m S → OE E) (ε' : ℝ → ℝ) (Kf : ℝ → ℕ → ℕ) (b : ℕ → ℕ)
-  (Q : ℕ → TaylorWilesPrimes q) (Y : ∀ n, TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J) (sphericalHeckeMultiset m S))
-  (𝔍 : ∀ n, Fin (s + 1) → Ideal (Y n).T₁) (Iw : Set (Pl L)) (Cw : ℕ → Set (Pl L)) (U : Ultrafilter ℕ) (δ₀ : ℝ)
-  (Dn : ℕ → Set G) (ix : ∀ n, G → (Y n).PP) (ixc : ∀ n, G → ℕ → (Y n).PP),
-  D.Ok → ¬ D.pol → D.L = L → D.F = kp L → (∀ g ∈ Gal L, (D.R' g).toBlocks₁₁.map ((↑) : OE E → Ql l) = (gen R' g).val) →
-  TrT 𝒯 → LimitClosureCondition (bothBlocksCondition 𝒯) C₀ False D.F D.L (fun g => D.a g) →
-  (∀ y : Pt D.R₀, y ∈ V D.R₀ D.J ↔ ∀ P : D.T, (l : Zb) ∈ P.1 → C₀ D.L P.1 fun g => (D.ρ (Sum.inl P) g).map y) →
-  (U : Filter ℕ) ≤ atTop → Tendsto b atTop atTop →
-  (∀ n, (Q n).Ok l n D.F D.L D.T ∧ TwOf (Y n) (Q n) Iw ∧ LocalGlobalAtLevel θ' D.T 𝒯 R' ε' Kf (Cw n) (b n) (Q n) (Y n) (𝔍 n) ∧
-    ∀ i, l ^ n ∣ Ideal.absNorm ((Y n).w i).asIdeal - 1 ∧ IsFrob L ((Q n).P i) ((Q n).φ i) ∧
-      δ₀ ≤ ‖(gen R' ((Q n).φ i)).val.charpoly.discr‖) →
-  (∀ n, ∀ γ ∈ Dn n, ∃ (w : Pl L) (P : Ideal Zb) (a : Fin m → (Y n).I), w ∈ Cw n ∧ TameTaylorWilesSystems.Ov w P ∧ IsFrob L P γ⁻¹ ∧
-    (∀ k, ((Y n).inj (a k)).1.1 = w ∧ ((Y n).inj (a k)).2 = k) ∧ (∀ k : Fin m, k.val = 0 → ix n γ = X (Sum.inl (a k))) ∧
-    (∀ k : Fin m, ixc n γ (m - (k.val + 1)) =
-      (-1) ^ (k.val + 1) * (Ideal.absNorm w.asIdeal : (Y n).PP) ^ ((k.val + 1) * k.val / 2) * X (Sum.inl (a k))) ∧
-    ixc n γ m = 1 ∧ ∀ i > m, ixc n γ i = 0) →
-  (∀ n, Nonempty (Y n).I) →
-  ∀ (ε : ℝ) (K₀ : ℕ), 0 < ε → ε < 1 → ε ≤ ‖(l : Ql l)‖ ^ K₀ → ‖(l : Ql l)‖ ^ K₀ < δ₀ → 0 ≤ ε' ε →
-  ∀ z : (∀ n, (Y n).PP) →+* Ql l, (∀ o : OE E, z (constantLevelPolyPiHom Y (MvPowerSeries.C o)) = o) →
-    (∀ f, (∀ᶠ n in (U : Filter ℕ), f n = 0) → z f = 0) →
-    (∀ a : ∀ n, (Y n).I, ∀ᶠ n in (U : Filter ℕ), ‖z (fun n => X (Sum.inl (a n))) - θ' ((Y n).inj (a n))‖ ≤ ε' ε) →
-    (∀ v, ∀ᶠ n in (U : Filter ℕ), ‖z (fun n => X (Sum.inr v)) - θ' ((Y n).sph v)‖ ≤ ε' ε) →
-    (∀ i, ‖z (constantLevelPolyPiHom Y (etaVariable E i))‖ ≤ ε' ε) → ∀ i, TorPt Y U (fun n => 𝔍 n i) z →
-      ∃ y : PolarisedDeformation.Pt D.R₀, ChangeOfWeight.GalPtY D U (fun _ : Fin 1 => 1) Q Dn ε (fun i _ => z (constantLevelPolyPiHom Y (etaVariable E i)))
-        (fun γ => z fun n => ix n (γ n)) (fun γ i => z fun n => ixc n (γ n) i) y
 end C
 end NormFunctor
 end

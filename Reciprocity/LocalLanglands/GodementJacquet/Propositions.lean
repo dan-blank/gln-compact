@@ -25,9 +25,6 @@ def J_one : Prop := ∀ (x : Pt) (ρ : Rp (GLv (Fin 1) x.v)) ψ, ρ.Good → Goo
   ∀ P Pd ε, IsGodementJacquetFactors x ψ ρ P Pd ε ↔ LEpsilonFactorsOfEq ρ (triv (GLv (Fin 1) x.v)) ψ P Pd ε
 def J_tensor : Prop := ∀ (x : Pt) (φ φ' χ : Par x), (∀ a ∈ φ, a.2 = 0) → (∀ a ∈ φ', a.2 = 0) → (∀ a ∈ χ, a.2 = 0) →
   (∀ σ ∈ WW x.k x.P, ∀ c, boundedParameterCharacter x χ σ c = boundedParameterCharacter x φ σ c * boundedParameterCharacter x φ' σ c) → χ = tenP φ φ'
-def J_product : Prop := ∀ (k : Fld) [NumberField k] (π π' : CF k), π.f.Unitary → π'.f.Unitary → ∃ Y : Isob k, AutomorphicTensorProduct.Unit Y ∧ AutomorphicTensorProduct.rank Y = π.rk * π'.rk ∧
-  ∀ v : AutomorphicTensorProduct.Pl k, finiteParameter (ptV k v) Y = tenP (π.f.par (ptV k v)) (π'.f.par (ptV k v))
-
 def FourierInversionAndIntegrability : Prop := ∀ (F : Type) [NormedField F] [IsUltrametricDist F] [ProperSpace F] [MeasurableSpace F] [BorelSpace F] (μ : Measure F) ψ δ (n : ℕ),
   WeightedShifting.IsSelfDual μ ψ δ → 0 < n →
     (∀ Φ : WeightedShifting.Mx n F → ℂ, WeightedShifting.IsTest Φ → WeightedShifting.IsTest (WeightedShifting.transform μ ψ Φ) ∧ ∀ x, WeightedShifting.transform μ ψ (WeightedShifting.transform μ ψ Φ) x = Φ (-x)) ∧

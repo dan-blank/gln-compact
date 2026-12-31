@@ -58,11 +58,6 @@ def IndBd : Prop := ∀ (Λ Γ 𝒢 M Y : Type) [CommRing Λ] [Group Γ] [Group 
   ∀ (T : Type) [CommRing T] [Algebra Λ T] (𝓜 : Rep.{0} T Γ) (ev : 𝓜.V →+ (𝒢 → M)), AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev →
     (n < j → CohomologyGroupsVanish 𝒮 𝓜 j) ∧ (Finite M → CohomologyFiniteCardLe 𝒮 𝓜 j c)
 
-def InducedCohomologyUnique : Prop := ∀ (Λ T T' Γ Γ₀ 𝒢 M Y : Type) [CommRing Λ] [CommRing T] [Algebra Λ T] [CommRing T'] [Algebra Λ T'] [Group Γ]
-  [Group Γ₀] [Group 𝒢] [AddCommGroup M] [Module Λ M] [MulAction Γ₀ Y] (ι : Γ →* 𝒢) (K : Subgroup 𝒢) (κ : Representation Λ K M)
-  (𝓜 : Rep.{0} T Γ) (𝓜' : Rep.{0} T' Γ) (ev : 𝓜.V →+ (𝒢 → M)) (ev' : 𝓜'.V →+ (𝒢 → M)) (φ : Γ₀ →* Γ) (𝒜 ℬ : InvariantDownwardFamily Γ₀ Y),
-  AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev → AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜' ev' → ∀ j, Nonempty (ComplexCohomology (cyC 𝒜 ℬ (Rep.res φ 𝓜)) j ≃ ComplexCohomology (cyC 𝒜 ℬ (Rep.res φ 𝓜')) j)
-
 def GLLevelSPartGeometry : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (m l : ℕ) (J : NormFunctor.LvJ L m) (S : Finset (Pl L)), 0 < m → NormFunctor.IsHyperspecialOutsideLevel l J S →
   ∃ e : GLa L m →* GLa L m, (∀ g w, localComponentGL w (e g) = if w ∈ UnitaryTraceFormula.ovP L l then localComponentGL w g else 1) ∧
     SPartProjection (rationalToAdelicGL₅ L m) (prodGL J) (NormFunctor.levelAwayFromPrime l J) (NormFunctor.levelArithmeticSubgroup l J) e ∧ (∀ g, ∃ γ, e (rationalToAdelicGL₅ L m γ * g) ∈ prodGL J) ∧
@@ -174,76 +169,6 @@ theorem indBd_of (hK : AutomorphicCohomology.ShK) (hF : FinTop) (hC : Cmp) (hL :
     have c2 : Nat.card (Hcs 𝒮 𝓜 (j + 1)) = B (j + 1) := Nat.card_congr β3.toEquiv
     rw [c1, c2] at h2
     exact le_trans h2 (Nat.le_add_left _ _)
-
-end IntegralDuality
-end
-end
-section
-
-open CategoryTheory Classicality
-open scoped Classical
-
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-namespace InducedCochainIso
-variable {T T' Γ₀ Y : Type} [CommRing T] [CommRing T'] [Group Γ₀] [MulAction Γ₀ Y]
-
-def cochainTermwiseEquiv (𝒜 ℬ : InvariantDownwardFamily Γ₀ Y) {N : Rep.{0} T Γ₀} {N' : Rep.{0} T' Γ₀} (u : N.V ≃+ N'.V)
-    (hu : ∀ γ x, u (N.ρ γ x) = N'.ρ γ (u x)) (j : ℕ) : coch 𝒜 ℬ N j ≃+ coch 𝒜 ℬ N' j where
-  toFun f := ⟨fun y => u (f.1 y), fun γ y => by beta_reduce; rw [f.2.1, hu], fun y h => by beta_reduce; rw [f.2.2 y h, map_zero]⟩
-  invFun f := ⟨fun y => u.symm (f.1 y), fun γ y => by
-      beta_reduce; rw [f.2.1]; apply u.injective; rw [hu, AddEquiv.apply_symm_apply, AddEquiv.apply_symm_apply],
-    fun y h => by beta_reduce; rw [f.2.2 y h, map_zero]⟩
-  left_inv f := Subtype.ext (funext fun y => u.symm_apply_apply _)
-  right_inv f := Subtype.ext (funext fun y => u.apply_symm_apply _)
-  map_add' f g := Subtype.ext (funext fun y => map_add u _ _)
-
-theorem cochainTermwiseEquiv_d (𝒜 ℬ : InvariantDownwardFamily Γ₀ Y) {N : Rep.{0} T Γ₀} {N' : Rep.{0} T' Γ₀} (u : N.V ≃+ N'.V)
-    (hu : ∀ γ x, u (N.ρ γ x) = N'.ρ γ (u x)) (j : ℕ) (f : coch 𝒜 ℬ N j) :
-    cochainTermwiseEquiv 𝒜 ℬ u hu (j + 1) (dCo 𝒜 ℬ N j f) = dCo 𝒜 ℬ N' j (cochainTermwiseEquiv 𝒜 ℬ u hu j f) :=
-  Subtype.ext (funext fun y => by
-    show u ((dCo 𝒜 ℬ N j f).1 y) = (dCo 𝒜 ℬ N' j _).1 y
-    rw [dCo_val, dCo_val]
-    split_ifs
-    · simp only [alternatingFaceSum, map_sum, map_zsmul]; rfl
-    · exact map_zero u)
-
-variable {Λ Γ 𝒢 M : Type} [CommRing Λ] [Algebra Λ T] [Algebra Λ T'] [Group Γ] [Group 𝒢] [AddCommGroup M] [Module Λ M]
-  {ι : Γ →* 𝒢} {K : Subgroup 𝒢} {κ : Representation Λ K M} {𝓜 : Rep.{0} T Γ} {𝓜' : Rep.{0} T' Γ} {ev : 𝓜.V →+ (𝒢 → M)}
-  {ev' : 𝓜'.V →+ (𝒢 → M)}
-
-theorem rng_eq (hI : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev) (hI' : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜' ev') : ev.range = ev'.range := by
-  ext f
-  rw [AddMonoidHom.mem_range, AddMonoidHom.mem_range]
-  exact (hI.rng f).trans (hI'.rng f).symm
-
-def indIso (hI : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev) (hI' : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜' ev') : 𝓜.V ≃+ 𝓜'.V :=
-  (AddMonoidHom.ofInjective hI.inj).trans ((AddEquiv.addSubgroupCongr (rng_eq hI hI')).trans
-    (AddMonoidHom.ofInjective hI'.inj).symm)
-
-theorem indIso_ev (hI : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev) (hI' : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜' ev') (x : 𝓜.V) : ev' (indIso hI hI' x) = ev x := by
-  show ev' ((AddMonoidHom.ofInjective hI'.inj).symm
-    (AddEquiv.addSubgroupCongr (rng_eq hI hI') (AddMonoidHom.ofInjective hI.inj x))) = ev x
-  rw [← AddMonoidHom.ofInjective_apply hI'.inj, AddEquiv.apply_symm_apply]
-  exact AddMonoidHom.ofInjective_apply hI.inj
-
-theorem indIso_rho (hI : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev) (hI' : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜' ev') (γ : Γ) (x : 𝓜.V) :
-    indIso hI hI' (𝓜.ρ γ x) = 𝓜'.ρ γ (indIso hI hI' x) := by
-  apply hI'.inj
-  funext g
-  rw [indIso_ev, hI.act, hI'.act, indIso_ev]
-
-end InducedCochainIso
-
-open InducedCochainIso in
-theorem indUq_main : InducedCohomologyUnique := by
-  intro Λ T T' Γ Γ₀ 𝒢 M Y _ _ _ _ _ _ _ _ _ _ _ ι K κ 𝓜 𝓜' ev ev' φ 𝒜 ℬ hI hI' j
-  let u0 := indIso hI hI'
-  let u : (Rep.res φ 𝓜).V ≃+ (Rep.res φ 𝓜').V := u0
-  have hu : ∀ γ x, u ((Rep.res φ 𝓜).ρ γ x) = (Rep.res φ 𝓜').ρ γ (u x) := fun γ x => indIso_rho hI hI' (φ γ) x
-  exact ⟨CoefficientCohomologyEquiv.hcEquiv (cyC 𝒜 ℬ (Rep.res φ 𝓜)) (cyC 𝒜 ℬ (Rep.res φ 𝓜')) (fun i => cochainTermwiseEquiv 𝒜.fr ℬ.fr u hu i)
-    (fun i v => cochainTermwiseEquiv_d 𝒜.fr ℬ.fr u hu i v) j⟩
 
 end IntegralDuality
 end

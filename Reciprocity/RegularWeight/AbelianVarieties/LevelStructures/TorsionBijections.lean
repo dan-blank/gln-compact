@@ -308,9 +308,6 @@ def fRead (hb : IsTorsionKernelBijection Φ₁ Φ₂ N β) (p : InfiniteLevelPoi
     exact hb.add (n * n') _ _ (Nat.mul_pos hn hn') (by rw [mul_comm n n', mul_smul, gRead_apply, h, smul_zero])
       (by rw [mul_smul, gRead_apply, h', smul_zero])
 
-theorem fRead_apply (hb : IsTorsionKernelBijection Φ₁ Φ₂ N β) (p : InfiniteLevelPoint c.D (s₁.comp c.s₀)) (θ₁ : Hom p.X u₁.X) (a : c.ι) (y : IwahoriModel.VLf (c.v a)) :
-    fRead hb p θ₁ a y = β (Hom.app θ₁ _ (p.μ.η ((c.lw a).ι₁ y))) := rfl
-
 theorem loc_k (hb : IsTorsionKernelBijection Φ₁ Φ₂ N β) (p : InfiniteLevelPoint c.D (s₁.comp c.s₀)) (θ₁ : Hom p.X u₁.X) (q : InfiniteLevelPoint c.D (s₂.comp c.s₀))
     (θ : Hom q.X u₂.X) (hp : IwahoriModel.IsogenyCorrespondence.IsLevelImageBy c.i p u₁ θ₁) (hq : IwahoriModel.IsogenyCorrespondence.IsLevelImageBy c.i q u₂ θ) (a : c.ι) (M : ℕ) :
     ∃ k ∈ IwahoriModel.KLf (c.v a), ∀ y, IwahoriModel.IsIntegralLocalVector ((c.L.l ^ M : ℕ) • y) → gRead q θ a (k.val *ᵥ y) = fRead hb p θ₁ a y := by

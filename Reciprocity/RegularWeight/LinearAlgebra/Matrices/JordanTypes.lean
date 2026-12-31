@@ -1329,17 +1329,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.F.SymmetricPowerProduct
-namespace SymmetricPowerProperties
-
-theorem all_three : SymPowerProductMultiplicative ∧ TensorSymPowerWeights ∧ SymPowerProductWeights := ⟨symPowerProductMultiplicative_holds, tensorSymPowerWeights_holds, symPowerProductWeights_holds⟩
-
-end SymmetricPowerProperties
-end DeRhamReciprocity.F.SymmetricPowerProduct
-
-end
-section
-
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 

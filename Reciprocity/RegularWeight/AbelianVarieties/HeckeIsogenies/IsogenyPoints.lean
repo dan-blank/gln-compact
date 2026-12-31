@@ -34,9 +34,6 @@ def IsogPi : Prop := AllFam fun c T L w l ψ i hi S hp X H hN M =>
         ν v (FrameDeterminantsIsogenyFactors.frFam (FrameDeterminantsIsogenyFactors.trG e ω) a0 ha0 ((T.pt (c.b.K i) (T.act p δ)).1 ≫ M.j) a') -
         ν v (FrameDeterminantsIsogenyFactors.frFam (FrameDeterminantsIsogenyFactors.trG e ω) a0 ha0 ((T.pt (c.b.K i) p).1 ≫ M.j) a)
 
-theorem isogPi_of_rest (h : IsogRest) : IsogPi := by
-  intro c T L w l ψ i hi S hp X H hN M hl hs hpr hf ob en e h1 h2 h3 ω om a0 ha0 ν hν hv
-  exact (h c T L w l ψ i hi S hp X H hN M hl hs hpr hf ob en e h1 h2 h3 ω om a0 ha0 ν hν hv).isog_pi
 end NonPolarizableAndCovers
 end
 end

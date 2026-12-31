@@ -48,32 +48,9 @@ instance (f : E.Sub → ℝ) [IsDegree f] (c : ℝ) : IsDegree fun S => f S + c 
     (CompleteMetricLattice.val_nonneg S) (abs_nonneg c)⟩ fun S T => by
       rw [← mul_add, ← mul_add, val_sup_add_val_inf]
 
-theorem IsDegree.le_sum_of_monotone (f : E.Sub → ℝ) [IsDegree f] {A : ℕ → E.Sub} {n : ℕ}
-    (hA : ∀ i < n, FinLE (A i) (A (i + 1))) (hX : X.FinDeg) :
-    f (X ⊓ A n) - f (X ⊓ A 0) ≤ ∑ i ∈ .range n, (f (X ⊓ A (i + 1) ⊔ A i) - f (A i)) := by
-  rw [← Finset.sum_range_sub fun i => f (X ⊓ A i)]
-  refine Finset.sum_le_sum fun i hi => ?_
-  have h := hA i (Finset.mem_range.1 hi)
-  have := IsDegree.supermodular f (hX.inf h.3) h.2
-  rw [inf_assoc, inf_of_le_right h.1] at this
-  linarith
-
-theorem IsDegree.le_sum_of_antitone (f : E.Sub → ℝ) [IsDegree f] {A : ℕ → E.Sub} {n : ℕ}
-    (hA : ∀ i < n, FinLE (A (i + 1)) (A i)) (hX : X.FinDeg) :
-    f (X ⊓ A 0) - f (X ⊓ A n) ≤ ∑ i ∈ .range n, (f (X ⊓ A i ⊔ A (i + 1)) - f (A (i + 1))) := by
-  rw [← Finset.sum_range_sub' fun i => f (X ⊓ A i)]
-  refine Finset.sum_le_sum fun i hi => ?_
-  have h := hA i (Finset.mem_range.1 hi)
-  have := IsDegree.supermodular f (hX.inf h.3) h.2
-  rw [inf_assoc, inf_of_le_right h.1] at this
-  linarith
-
 namespace Bundle.Sub
 
 theorem FinDeg.degGE (h : S.FinDeg) : S.DegGE S.deg := ⟨h, le_rfl⟩
-
-theorem FinDeg.finsetSup {s : Finset ι} {X : ι → E.Sub} (h : ∀ i ∈ s, (X i).FinDeg) : (s.sup X).FinDeg :=
-  Finset.sup_induction .bot (fun _ p _ q => p.sup q) h
 
 theorem FinDeg.finsetInf {s : Finset ι} {X : ι → E.Sub} (h : ∀ i ∈ s, (X i).FinDeg) : (s.inf X).FinDeg :=
   Finset.inf_induction .top (fun _ p _ q => p.inf q) h
@@ -84,20 +61,10 @@ theorem mono (h : S.DegGE a) (le : b ≤ a) : S.DegGE b := ⟨h.1, le.trans h.2�
 
 theorem bot : (⊥ : E.Sub).DegGE 0 := ⟨.bot, deg_bot.ge⟩
 
-theorem of_forall_lt (h : ∀ b < a, S.DegGE b) : S.DegGE a :=
-  ⟨(h _ (sub_one_lt a)).1, le_of_forall_lt_imp_le_of_dense fun b lt => (h b lt).2⟩
-
 theorem of_tendsto [l.NeBot] {X : ι → E.Sub} {c : ι → ℝ} (hX : Tendsto X l (𝓝 S)) (hc : Tendsto c l (𝓝 a))
     (h : ∀ᶠ i in l, (X i).DegGE (c i)) : S.DegGE a :=
   have := IsDegree.le_of_tendsto deg hX hc (h.mono fun _ h => ⟨h.1, h.2⟩)
   ⟨this.1, this.2⟩
-
-theorem of_approx (h : ∀ ε > (0 : ℝ), ∃ X : E.Sub, dist X S ≤ ε ∧ X.DegGE (a - ε)) : S.DegGE a := by
-  choose! X near ge using h
-  have zero : Tendsto (fun ε : ℝ => ε) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
-  exact of_tendsto (l := 𝓝[>] (0 : ℝ)) (X := X) (tendsto_iff_dist_tendsto_zero.2 (squeeze_zero' (.of_forall fun _ => dist_nonneg)
-    (eventually_nhdsWithin_of_forall near) zero)) (by simpa using zero.const_sub a)
-    (eventually_nhdsWithin_of_forall ge)
 
 variable [E.IsNeutral]
 
@@ -128,30 +95,6 @@ theorem finsetInf {s : Finset ι} {X : ι → E.Sub} {c : ι → ℝ} (h : ∀ i
   induction s using Finset.cons_induction with
   | empty => exact top
   | cons i s _ ih => rw [Finset.forall_mem_cons] at h; simpa using h.1.inf (ih h.2)
-
-theorem iSup_of_hasSum {X : ι → E.Sub} {c : ι → ℝ} (h : ∀ i, (X i).DegGE (c i)) (sum : HasSum c a) :
-    (⨆ i, X i).DegGE a := by
-  refine of_tendsto (l := atTop) (X := fun s : Finset ι => s.sup X) ?_ sum (.of_forall fun _ => finsetSup fun i _ => h i)
-  simp only [iSup_eq_iSup_finset X, ← Finset.sup_eq_iSup]
-  exact tendsto_atTop_iSup fun _ _ => Finset.sup_mono
-
-theorem iInf_of_hasSum {X : ι → E.Sub} {c : ι → ℝ} (h : ∀ i, (X i).DegGE (c i)) (sum : HasSum c a) :
-    (⨅ i, X i).DegGE a := by
-  refine of_tendsto (l := atTop) (X := fun s : Finset ι => s.inf X) ?_ sum (.of_forall fun _ => finsetInf fun i _ => h i)
-  simp only [iInf_eq_iInf_finset X, ← Finset.inf_eq_iInf]
-  exact tendsto_atTop_iInf fun _ _ => Finset.inf_mono
-
-protected theorem iSup [Fintype ι] {X : ι → E.Sub} {c : ι → ℝ} (h : ∀ i, (X i).DegGE (c i)) :
-    (⨆ i, X i).DegGE (∑ i, c i) := iSup_of_hasSum h (hasSum_fintype c)
-
-protected theorem iInf [Fintype ι] {X : ι → E.Sub} {c : ι → ℝ} (h : ∀ i, (X i).DegGE (c i)) :
-    (⨅ i, X i).DegGE (∑ i, c i) := iInf_of_hasSum h (hasSum_fintype c)
-
-theorem iSup_zero {κ : Sort*} {X : κ → E.Sub} (h : ∀ i, (X i).DegGE 0) : (⨆ i, X i).DegGE 0 :=
-  iSup_plift_down X ▸ iSup_of_hasSum (fun _ => h _) hasSum_zero
-
-theorem iInf_zero {κ : Sort*} {X : κ → E.Sub} (h : ∀ i, (X i).DegGE 0) : (⨅ i, X i).DegGE 0 :=
-  iInf_plift_down X ▸ iInf_of_hasSum (fun _ => h _) hasSum_zero
 
 end Bundle.Sub.DegGE
 
@@ -204,21 +147,6 @@ theorem trans (h : SlopesLE f S' X a) (h' : SlopesLE f X S a) : SlopesLE f S' S 
 theorem inf (h : SlopesLE f S' S a) (h' : SlopesLE f T' S a) : SlopesLE f (S' ⊓ T') S a :=
   (h'.inf_of_le h.2 h.1).trans h
 
-theorem inf_inf (h : SlopesLE f S' S a) (h' : SlopesLE f T' T a) : SlopesLE f (S' ⊓ T') (S ⊓ T) a :=
-  (h'.inf_left h.2).trans (by simpa only [inf_comm] using h.inf_left h'.3)
-
-theorem of_antitone {A : ℕ → E.Sub} {n : ℕ} (fin : (A 0).FinDeg) (h : ∀ i < n, SlopesLE f (A (i + 1)) (A i) a) :
-    SlopesLE f (A n) (A 0) a := by
-  induction n with
-  | zero => exact refl fin
-  | succ n ih => exact (h n (by omega)).trans (ih fun i _ => h i (by omega))
-
-theorem of_monotone {A : ℕ → E.Sub} {n : ℕ} (fin : (A 0).FinDeg) (h : ∀ i < n, SlopesLE f (A i) (A (i + 1)) a) :
-    SlopesLE f (A 0) (A n) a := by
-  induction n with
-  | zero => exact refl fin
-  | succ n ih => exact (ih fun i _ => h i (by omega)).trans (h n (by omega))
-
 theorem of_tendsto [l.NeBot] {X : ι → E.Sub} {c : ι → ℝ} (hX : Tendsto X l (𝓝 S')) (hc : Tendsto c l (𝓝 a))
     (h : ∀ᶠ i in l, SlopesLE f (X i) S (c i)) : SlopesLE f S' S a := by
   have le : S' ≤ S := le_of_tendsto hX (h.mono fun _ h => h.1)
@@ -237,9 +165,6 @@ theorem iInf {κ : Sort*} {X : κ → E.Sub} (fin : S.FinDeg) (h : ∀ i, Slopes
     SlopesLE f (S ⊓ ⨅ i, X i) S a :=
   ClosedSet.inf_iInf_mem (isClosed (f := f)) (fun _ p _ q => inf p q) (refl fin) h
 
-theorem iInf_top {κ : Sort*} {X : κ → E.Sub} (h : ∀ i, SlopesLE f (X i) ⊤ a) : SlopesLE f (⨅ i, X i) ⊤ a := by
-  simpa using iInf (f := f) (X := X) (a := a) .top (by simpa using h)
-
 end SlopesLE
 
 namespace SlopesGE
@@ -252,11 +177,6 @@ theorem of_neutral [E.IsNeutral] (h : S.FinDeg) : SlopesGE Sub.deg S ⊤ 0 :=
 theorem mono (h : SlopesGE f S' S a) (le : b ≤ a) : SlopesGE f S' S b :=
   ⟨h.1, h.2, h.3, fun hX p q => (mul_le_mul_of_nonneg_right le (sub_nonneg.2 (val_mono q))).trans (h.bound hX p q)⟩
 
-theorem of_forall_lt (h : ∀ b < a, SlopesGE f S' S b) : SlopesGE f S' S a :=
-  have h₁ := h _ (sub_one_lt a)
-  ⟨h₁.1, h₁.2, h₁.3, fun hX p q => le_of_tendsto (x := 𝓝[<] a) ((tendsto_id.mono_left nhdsWithin_le_nhds).mul_const _)
-    (eventually_nhdsWithin_of_forall fun b lt => (h b lt).bound hX p q)⟩
-
 theorem le_deg (h : SlopesGE f S' S a) : a * (val S - val S') ≤ f S - f S' := h.bound h.2 le_rfl h.1
 
 theorem quot (h : SlopesGE f S' S a) (hX : X.FinDeg) (h₁ : S' ≤ X) (h₂ : X ≤ S) : SlopesGE f X S a :=
@@ -264,9 +184,6 @@ theorem quot (h : SlopesGE f S' S a) (hX : X.FinDeg) (h₁ : S' ≤ X) (h₂ : X
 
 theorem shift (h : SlopesGE f S' S a) (e : ∀ X, g X = f X + c * val X) : SlopesGE g S' S (a + c) :=
   ⟨h.1, h.2, h.3, fun hX p q => by rw [e, e]; linarith [h.bound hX p q]⟩
-
-theorem slopesLE (h : SlopesGE f S' S a) (le : f S - f S' ≤ a * (val S - val S')) : SlopesLE f S' S a :=
-  ⟨h.1, h.2, h.3, fun hX p q => by linarith [h.bound hX p q]⟩
 
 theorem degGE (h : SlopesGE Sub.deg ⊥ S a) : S.DegGE (a * val S) := ⟨h.3, by simpa using h.le_deg⟩
 
@@ -293,21 +210,6 @@ theorem trans (h : SlopesGE f S' X a) (h' : SlopesGE f X S a) : SlopesGE f S' S 
 theorem sup (h : SlopesGE f S' S a) (h' : SlopesGE f S' T a) : SlopesGE f S' (S ⊔ T) a :=
   h'.trans (h.sup_of_le h'.3 h'.1)
 
-theorem sup_sup (h : SlopesGE f S' S a) (h' : SlopesGE f T' T a) : SlopesGE f (S' ⊔ T') (S ⊔ T) a :=
-  (h.sup_right h'.2).trans (by simpa only [sup_comm] using h'.sup_right h.3)
-
-theorem of_antitone {A : ℕ → E.Sub} {n : ℕ} (fin : (A 0).FinDeg) (h : ∀ i < n, SlopesGE f (A (i + 1)) (A i) a) :
-    SlopesGE f (A n) (A 0) a := by
-  induction n with
-  | zero => exact refl fin
-  | succ n ih => exact (h n (by omega)).trans (ih fun i _ => h i (by omega))
-
-theorem of_monotone {A : ℕ → E.Sub} {n : ℕ} (fin : (A 0).FinDeg) (h : ∀ i < n, SlopesGE f (A i) (A (i + 1)) a) :
-    SlopesGE f (A 0) (A n) a := by
-  induction n with
-  | zero => exact refl fin
-  | succ n ih => exact (ih fun i _ => h i (by omega)).trans (h n (by omega))
-
 theorem of_tendsto [l.NeBot] {X : ι → E.Sub} {c : ι → ℝ} (hX : Tendsto X l (𝓝 S)) (hc : Tendsto c l (𝓝 a))
     (h : ∀ᶠ i in l, SlopesGE f S' (X i) (c i)) : SlopesGE f S' S a := by
   have le : S' ≤ S := ge_of_tendsto hX (h.mono fun _ h => h.1)
@@ -321,13 +223,6 @@ theorem of_tendsto [l.NeBot] {X : ι → E.Sub} {c : ι → ℝ} (hX : Tendsto X
 
 theorem isClosed : IsClosed {X | SlopesGE f S' X a} :=
   IsSeqClosed.isClosed fun _ _ h lim => of_tendsto lim tendsto_const_nhds (.of_forall h)
-
-theorem iSup {κ : Sort*} {X : κ → E.Sub} (fin : S'.FinDeg) (h : ∀ i, SlopesGE f S' (X i ⊔ S') a) :
-    SlopesGE f S' ((⨆ i, X i) ⊔ S') a :=
-  ClosedSet.iSup_sup_mem (isClosed (f := f)) (fun _ p _ q => sup p q) (refl fin) h
-
-theorem iSup_bot {κ : Sort*} {X : κ → E.Sub} (h : ∀ i, SlopesGE f ⊥ (X i) a) : SlopesGE f ⊥ (⨆ i, X i) a := by
-  simpa using iSup (f := f) (X := X) (a := a) .bot (by simpa using h)
 
 theorem le_of_slopesLE (h : SlopesGE f S' S a) (h' : SlopesLE f K T b) (h₁ : S' ≤ K) (h₂ : S ≤ T) (lt : b < a) :
     S ≤ K := by

@@ -17,8 +17,6 @@ open UnitaryTraceFormula UnitaryTraceFormula.HeckeDoubleCosetSums UnitaryTraceFo
 open SymplecticTransfer (tμ qv unif IsIntegralMatrix₃)
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b N : ℕ}
 def DoubleCosetEntryConditions (w : Pl E) (N k : ℕ) : Set (GLv (Fin N) w) := {c | (scalarUniformizerMatrix w N)⁻¹ * c ∈ InverseDoubleCosetSet w N (N - k)}
-theorem zz_inv_mul_comm (x : GLv (Fin N) w) : (scalarUniformizerMatrix w N)⁻¹ * x = x * (scalarUniformizerMatrix w N)⁻¹ := by
-  rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, scalarUniformizer_comm, mul_assoc]; simp
 theorem mk_mem_doubleCoset_iff_mem_Cp {k : ℕ} (hk : k ≤ N) {x : GLv (Fin N) w} :
     ((x : GLv (Fin N) w) : GLv (Fin N) w ⧸ Kw w N) ∈ UnitaryTraceComparison.dc (Kw w N) (tk w N k) ↔ x ∈ DoubleCosetEntryConditions w N k := by
   rw [dc_tk_eq_dc_zz_mul_inv_tk hk]
@@ -503,8 +501,6 @@ def leviProjection (R : Type) [CommRing R] (a b : ℕ) : parJ R (a + b) a →* G
     refine Prod.ext (Units.ext ?_) (Units.ext ?_)
     · exact topLeftBlock_mul _ _ (bt1 h)
     · exact bottomRightBlock_mul₂ _ _ (bt1 g)
-theorem leviProjection_spec (R : Type) [CommRing R] (a b : ℕ) : ParabolicLevelStatements.IsLeviProjection a b (leviProjection R a b) := fun g => ⟨fun i j => rfl, fun i j => rfl⟩
-
 def tr (M : Matrix (Fin (a + b)) (Fin (a + b)) R) : Matrix (Fin a) (Fin b) R := fun i j => M (Fin.castAdd b i) (Fin.natAdd a j)
 theorem rx_finSumFinEquiv (M : Matrix (Fin a ⊕ Fin b) (Fin a ⊕ Fin b) R) (x y : Fin a ⊕ Fin b) :
     rx R a b M (finSumFinEquiv x) (finSumFinEquiv y) = M x y := by
@@ -960,8 +956,6 @@ theorem leviQuotient_parabolicLeviSection (x : GL (Fin a) E × standardParabolic
   have h1 := congrArg Prod.fst h
   have h2 := congrArg Prod.snd h
   exact Prod.ext h1 (Subtype.ext h2)
-theorem leviQuotient_fst (q : ParabolicLevelStatements.RefinedParabolic E a b σ) : (piQ q).1 = (leviProjection E a b (incl q)).1 := rfl
-theorem leviQuotient_snd (q : ParabolicLevelStatements.RefinedParabolic E a b σ) : (piQ q).2.1 = (leviProjection E a b (incl q)).2 := rfl
 def Xof (n : (piQ (E := E) (a := a) (b := b) (σ := σ)).ker) : Matrix (Fin a) (Fin b) E := tr n.1.1.val
 theorem ker_eq (n : (piQ (E := E) (a := a) (b := b) (σ := σ)).ker) : n.1.1 = nG (Xof n) := by
   refine eq_unipotentBlock_of_leviProjection_eq_one (incl n.1) ?_

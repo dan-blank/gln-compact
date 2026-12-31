@@ -113,7 +113,6 @@ def CongruenceModPowerImplication : Prop := AbsNear → TaylorWilesLevels.SplitD
 def WeightChangeAssembly : Prop := UnitaryDatumOneExists → DefiniteGroupCongruence → CongruenceExtendsFromDenseSet → RegularTameCharacterCombination → LocalCharacterCombination → AutomorphyLifting.E.T.Out0 → PolarisedDeformation.K.Fl → PolarisedDeformation.K.Lo → AutomorphyLifting.E.At → SphericalHeckeEigenvalues₂.PrincipalSeriesOfIwahoriVector →
   SphericalHeckeEigenvalues₂.PrincipalSeriesOfType → SphericalHeckeEigenvalues₂.CongruenceSubgroupTorsionFree → BaseChangeAndInduction.Glob → W2C
 def AuxiliaryTowerImplication : Prop := PolarisedDeformation.K.Fl → TowerWithPrescribedCompletions
-def TowerWeightChangeAssembly : Prop := W2C → TowerWithPrescribedCompletions → WtC → PolarisedDeformation.K.Fl → PolarisedDeformation.K.Lo → PolarisedDeformation.K.Up → PolarisedDeformation.K.Kill → AutomorphyLifting.T.PotentiallyIwahoriLevel → AutomorphyLifting.T.BfF → AutomorphyLifting.E.At → DeRhamReciprocity.W2T
 end DeRhamReciprocity.W
 end
 end
@@ -327,8 +326,6 @@ theorem strongWeightChange_of_potentiallyIwahoriLevel (hW2C : W2C) (hTow : Tower
       exact k3 (K ⊔ L₂) π' htw12 hu' hbc' P ⟨hP, hPB⟩
         ((loc_mono le_sup_right).trans ((hB2 P hP hPB).2.1.trans (Gal_anti (le_iSup Nj j)))) ((s3 P hP).1 hin)
 
-theorem towerWeightChangeAssembly_holds : TowerWeightChangeAssembly := fun hW2C hTow hWt hFl hLo hUp hKill hIw hBfF hAt =>
-  (strongWeightChange_of_potentiallyIwahoriLevel hW2C hTow hWt hFl hLo hUp hKill hIw hBfF hAt).w2t
 end DeRhamReciprocity.W
 end
 end

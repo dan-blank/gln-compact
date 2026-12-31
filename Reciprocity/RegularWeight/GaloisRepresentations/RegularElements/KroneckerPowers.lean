@@ -30,11 +30,6 @@ theorem kroneckerPow_one (d : ℕ) : tupleKroneckerPower d (1 : Matrix ι ι R) 
   · rw [if_neg h, if_neg]
     exact fun a => h (funext fun k => a k (Finset.mem_univ _))
 
-theorem kroneckerPow_pow (d k : ℕ) (x : Matrix ι ι R) : tupleKroneckerPower d (x ^ k) = tupleKroneckerPower d x ^ k := by
-  induction k with
-  | zero => simp [kroneckerPow_one]
-  | succ k ih => rw [pow_succ, kroneckerPow_mul, ih, pow_succ]
-
 theorem kroneckerPow_map {S : Type} [CommRing S] (f : R →+* S) (d : ℕ) (x : Matrix ι ι R) :
     (tupleKroneckerPower d x).map f = tupleKroneckerPower d (x.map f) := by
   ext i j; simp [tupleKroneckerPower_apply, map_prod]
@@ -48,9 +43,6 @@ theorem kroneckerPow_diagonal (d : ℕ) (v : ι → R) : tupleKroneckerPower d (
     obtain ⟨k, hk⟩ : ∃ k, i k ≠ j k := by
       by_contra c; push Not at c; exact h (funext c)
     exact Finset.prod_eq_zero (Finset.mem_univ k) (if_neg hk)
-
-theorem kroneckerPow_transpose (d : ℕ) (x : Matrix ι ι R) : tupleKroneckerPower d xᵀ = (tupleKroneckerPower d x)ᵀ := by
-  ext i j; simp [tupleKroneckerPower_apply]
 
 def Lin (d : ℕ) (f : Matrix ι ι R → R) : Prop :=
   ∃ c : (Fin d → ι) → (Fin d → ι) → R, ∀ x, f x = ∑ i, ∑ j, c i j * tupleKroneckerPower d x i j

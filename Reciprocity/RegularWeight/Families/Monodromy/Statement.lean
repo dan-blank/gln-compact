@@ -153,11 +153,6 @@ def PolarisedTargetOverFunctionField : Prop := ∀ (N n p q : ℕ) [Fact p.Prime
   IsResidualTarget L M q ρ c₀ J₀ → ∃ B : PolarisedRepWithAdjoint S L n (kl p), IsTargetRep B ρ om ∧
     (∀ h, S.σ h ∉ Gal L → B.J h = ρ (S.σ h * c₀⁻¹) * J₀) ∧
     ∀ h, GreenbergWilesCohomology.Conj (S.σ h) → (B.J h).valᵀ = (B.J h).val
-def SymmetricFormAtRealPoint : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J) (L : Fld)
-  (c : Qb) (S : Sg (kp L)) (Θ : ConjugationTransport N n u L c S) (Y : GL (Fin n) (kl p)) (A : PolarisedRepWithAdjoint S L n (kl p)) (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb))
-  (h : FunctionFieldGaloisGroup (kp L)), IsDworkParameterAnyRank N n u → ¬ p ∣ N → Fd L → K0 N n u ≤ L → c ∈ kp L → c ≠ 0 → MatrixPolarisation F → IrG F →
-  (∀ g, A.ρ g = Y⁻¹ * F.rhob (Θ.g g) * Y) → (∀ g, S.σ g = 1 → A.lam g = 1) → MemPlaceDecompositionGroup p0 h → GreenbergWilesCohomology.Conj (S.σ h) →
-  (A.J h).valᵀ = (A.J h).val
 def IntegralSpecialisationAfterTransport : Prop := ∀ (N n u p : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) (J : Jac p j) (F : Fam N n u p j J) (O : IntegralFamilyMonodromy F)
   (L : Fld) (c : Qb) (S : Sg (kp L)) (Θ : ConjugationTransport N n u L c S), IsDworkParameterAnyRank N n u → K0 N n u ≤ L → c ∈ kp L → c ≠ 0 →
   ∀ (a : Qb) (pl : MoretBaillyTheory.PlaceOverPoint₂ a) (k : Fld), a ^ N ≠ c → FiniteDimensional ℚ k → L ≤ k → a ∈ k →
@@ -233,10 +228,6 @@ def FibreAutomorphic : Prop := ∀ n N : ℕ, 3 ≤ n → ∃ C : ℕ, ∀ (u p 
   ∃ (_ : NumberField (Lp ⊔ L : Fld)) (π : Cusp (Lp ⊔ L : Fld) (Fin n)), Fd (Lp ⊔ L) ∧ τ ^ N ≠ c ∧
     Aut (Lp ⊔ L) ιp (AutomorphyLifting.E.hf n) (eta p n) (TensorProductLifting.tw (Fp.R c τ) fun g => (ψp g)⁻¹) π
 def BaseCaseAssemblyAllPrimes : Prop := IntegralFamilyExists → MonodromyParameterChoiceExists → SylowPermutationTargets → MonodromyNontrivialOdd → MonodromyNontrivialSquarefree → BigMonodromy → PrimeSwitchJacobiStatement → CurveStepStatement → S0 → FibreAutomorphic → Seed0
-def Seed0o : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K M Y : Fld) (m₀ : ℕ), p ≠ 2 → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K M →
-  IsAvoidField K Y → ∃ (m : ℕ) (L : Fld) (_ : NumberField L) (π : Cusp L (Fin m)) (V : Rep m (Ol p)) (μ : HodgeTateWeightFamily p), m₀ < m ∧
-    Ext K L Y ∧ Aut L ι (AutomorphyLifting.E.hf m) μ V π ∧ IsSymmetricallyPolarised L (AutomorphyLifting.E.hf m) V ∧ HasBigAdjointImage L V ∧ AbsorbsResidualReps K M L V
-def BaseCaseAssemblyOdd : Prop := IntegralFamilyExists → MonodromyParameterChoiceExists → SylowPermutationTargets → MonodromyNontrivialOdd → BigMonodromy → PrimeSwitchJacobiStatement → CurveStepStatement → S0 → FibreAutomorphic → Seed0o
 end DeRhamReciprocity.MonodromyResidualImage
 end
 end
@@ -289,9 +280,6 @@ def ParityDependentModulus (n p : ℕ) : ℕ := if Even n then 4 * n ^ 2 * (p - 
 theorem castHom_pow_mul_pow {N q p u : ℕ} (h : q ∣ N) (i j a : ℕ) (hu : (u : ZMod q) = (p : ZMod q) ^ a) :
     ZMod.castHom h (ZMod q) ((p : ZMod N) ^ i * (u : ZMod N) ^ j) = (p : ZMod q) ^ (i + a * j) := by
   rw [map_mul, map_pow, map_pow, map_natCast, map_natCast, hu, ← pow_mul, ← pow_add]
-
-theorem odd_K {t d : ℕ} (ht : t.Prime) (ht2 : 2 < t) (hd : Odd d) : Odd (t * d) :=
-  (ht.odd_of_ne_two (by omega)).mul hd
 
 theorem neg_core {n : ℕ} (hn : 3 ≤ n) (t : ℕ → ℕ) (hto : ∀ s, Odd (t s)) (ht0 : ∀ s, 0 < t s) (i j : ℕ)
     (y : ℕ → ℕ) (hy : ∀ s ∈ DivisorIndexFinset n, s ≠ 0 → s ≠ 1 → y s = i + t s * j)

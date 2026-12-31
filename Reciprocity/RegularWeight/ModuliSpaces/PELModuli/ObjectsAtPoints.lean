@@ -357,45 +357,6 @@ theorem ordinaryIsogenyDeterminedByPoints_of_calculus (K : LocalIsogenyCalculus)
     · exact fw (Or.inl ⟨h, ((K.dg O W L g κ w X Y₁ Y₂ f₁ q₁).2.2.2.1 f₂ d d q₂ h₁ h₂ h).2 rfl⟩)
     · exact fw (Or.inl ⟨((K.dg O W L g κ w X Y₂ Y₁ f₂ q₂).2.2.2.1 f₁ d d q₁ h₂ h₁ h).2 rfl, h⟩)
   exact fin (core L K hl rk nc ht hR pX p₁ p₂ a₁ a₂ hO H)
-theorem finiteIsogenyType_of_localIsogenyCalculus (K : LocalIsogenyCalculus) (rk : RkCalc) (nc : NilCalc) : FiniteIsogenyType := by
-  intro O _ _ _ _ _ W _ L g κ _ _ hl w r t X c ht hR pX hO hO'
-  obtain ⟨d₀⟩ := (lieEx_holds κ g X.X).1
-  have hm : ∀ u, L.HasKernelDegreeAtPlace u (L.mul X (2 * r)) (2 * Rank.r * (2 * r)) := fun u => degreeAt_mul_pow L K u X (hR u).1 (2 * r)
-  let T := {x : X.X.P κ // L.KernelAtPlace w (L.mul X (2 * r)) κ x ∨ L.KernelAtPlace (L.c w) (L.mul X (2 * r)) κ x}
-  have fT : Finite T := by
-    have a := (K.fs κ g X.X d₀ _ _ (hm w)).2.1
-    have b := (K.fs κ g X.X d₀ _ _ (hm (L.c w))).2.1
-    exact Set.Finite.to_subtype ((@Set.toFinite _ {x | L.KernelAtPlace w (L.mul X (2 * r)) κ x} a).union
-      (@Set.toFinite _ {x | L.KernelAtPlace (L.c w) (L.mul X (2 * r)) κ x} b))
-  have bd : ∀ y : Tgt X t, L.AtW w r c y.c y.f → ∃ d : Fin (2 * Rank.r * (2 * r) + 1), L.HasKernelDegreeAtPlace w y.f d := fun y hy => by
-    have q : IsLinearQuasiInvertible y.f := ((K.atPlace₃ O W L g κ w X y.Y y.Y c y.c y.c).2 r y.f hy).1
-    obtain ⟨f', e⟩ := hy.qi
-    obtain ⟨d, hd⟩ := exists_degreeAt₂ L K w y.f q
-    have D : L.DividesAtPlace w y.f (L.mul X (2 * r)) := ⟨1, f', IwahoriModel.PlacesAboveResidueChar.unitAt_one₂ L w, by rw [act_one, Hom.comp_id, e]⟩
-    have := ((K.dg O W L g κ w X y.Y X y.f q).2.2.2.1 _ d _ (q_mul L X (2 * r)) hd (hm w) D).1
-    exact ⟨⟨d, by omega⟩, hd⟩
-  classical
-  refine ⟨Fin (2 * Rank.r * (2 * r) + 1) × Set T, inferInstance, fun y => (if h : ∃ d : Fin (2 * Rank.r * (2 * r) + 1), L.HasKernelDegreeAtPlace w y.f d then h.choose else 0,
-    {x | Hom.app y.f _ x.1 = 0}), fun y y' hy hy' e => ?_⟩
-  have sp : ∀ y : Tgt X t, L.AtW w r c y.c y.f →
-      L.HasKernelDegreeAtPlace w y.f (if h : ∃ d : Fin (2 * Rank.r * (2 * r) + 1), L.HasKernelDegreeAtPlace w y.f d then h.choose else 0 : Fin (2 * Rank.r * (2 * r) + 1)) := fun y hy => by
-    rw [dif_pos (bd y hy)]; exact (bd y hy).choose_spec
-  have mem : ∀ (y : Tgt X t) (x : X.X.P κ), L.AtW w r c y.c y.f → L.IsPrimaryPoint X w x ∨ L.IsPrimaryPoint X (L.c w) x → Hom.app y.f _ x = 0 →
-      L.KernelAtPlace w (L.mul X (2 * r)) κ x ∨ L.KernelAtPlace (L.c w) (L.mul X (2 * r)) κ x := fun y x hy hx h => by
-    obtain ⟨f', e⟩ := hy.qi
-    have k : Hom.app (L.mul X (2 * r)) _ x = 0 := by rw [← e, Hom.comp_app, h, map_zero]
-    exact hx.imp (fun p => ⟨k, p⟩) fun p => ⟨k, p⟩
-  have e₁ := congrArg Prod.fst e
-  have e₂ := congrArg Prod.snd e
-  simp only at e₁ e₂
-  refine ordinaryIsogenyDeterminedByPoints_of_calculus K rk nc O W L g κ hl w r t X y.Y y'.Y c y.c y'.c y.f y'.f _ ht hR pX y.pol y'.pol hy hy' hO hO' (sp y hy)
-    (e₁ ▸ sp y' hy') fun x hx => ⟨fun h => ?_, fun h => ?_⟩
-  · have : (⟨x, mem y x hy hx h⟩ : T) ∈ {x : T | Hom.app y.f _ x.1 = 0} := h
-    rw [e₂] at this
-    exact this
-  · have : (⟨x, mem y' x hy' hx h⟩ : T) ∈ {x : T | Hom.app y'.f _ x.1 = 0} := h
-    rw [← e₂] at this
-    exact this
 end IwahoriModel.ModuliPoints
 end
 end
@@ -412,13 +373,8 @@ theorem height : Height := height_holds₂
 theorem rkCalc : RkCalc := rank_calculus_of_localIsogenyCalculus localIsogenyCalculus_holds
 theorem nilCalc : NilCalc := IwahoriModel.ModuliPoints.nilpotent_calculus_of_localIsogenyCalculus localIsogenyCalculus_holds
 theorem factP : OrdinaryIsogenyDeterminedByPoints := IwahoriModel.ModuliPoints.ordinaryIsogenyDeterminedByPoints_of_calculus localIsogenyCalculus_holds rkCalc nilCalc
-theorem finTyp : FiniteIsogenyType := IwahoriModel.ModuliPoints.finiteIsogenyType_of_localIsogenyCalculus localIsogenyCalculus_holds rkCalc nilCalc
-theorem frobenius_twist_calculus : FrobeniusAtPlaceCalculus := frobeniusAtPlaceCalculus_of_localIsogenyCalculus localIsogenyCalculus_holds
-theorem allPhi : AllPhi := allPhi_of_localIsogenyCalculus localIsogenyCalculus_holds
-theorem frobenius_twist_over_field : FrobeniusAtPlaceRecognition := frobeniusAtPlaceRecognition_of_localIsogenyCalculus localIsogenyCalculus_holds nilCalc
 theorem latticesOfHeckeType_holds : LatticesOfHeckeType := latT_holds
 theorem reductionSystemSubspaces_holds : ReductionSystemSubspaces := reductionSystemSubspaces_of_localIsogenyCalculus localIsogenyCalculus_holds rkCalc nilCalc latticesOfHeckeType_holds
-theorem rSysEq : RSysEq := rSysEq_of_frobeniusAtPlaceRecognition reductionSystemSubspaces_holds factP frobenius_twist_over_field latticesOfHeckeType_holds
 theorem polOf : SG.PolOf := SG.polarisation_of_height_rank localIsogenyCalculus_holds height rkCalc
 end IwahoriModel.LocDone
 end

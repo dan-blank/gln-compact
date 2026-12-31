@@ -429,7 +429,6 @@ namespace Classicality
 namespace SatakeSubmultiset
 theorem satSub_of (hU : BoundaryPointStatements.PointFactorsThroughUltrafilter) (hL : SatakeLabels.SatakeOperatorLabels) : SatSub :=
   SatakeLabels.satSubOfR_holds hU hL RC.wConj_holds
-theorem satSubOf_of (hL : SatakeLabels.SatakeOperatorLabels) : SatSubOf := fun hU => satSub_of hU hL
 end SatakeSubmultiset
 end Classicality
 end

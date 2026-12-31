@@ -21,9 +21,6 @@ include hη
 
 theorem norm_sq_le : ‖η‖ ^ 2 ≤ f η := sub_nonneg.1 hη.htLE.nonneg
 
-theorem htLE_iff : HtLE η h ↔ f η - ‖η‖ ^ 2 ≤ h :=
-  ⟨fun ht => by linarith [hη.le_inner ht, inner_self η], hη.htLE.mono⟩
-
 theorem dist_sq_le (hy : HtLE y h) : dist y η ^ 2 ≤ ‖η‖ ^ 2 + ‖y‖ ^ 2 - 2 * (f y - h) := by
   linarith [dist_sq_eq y η, hη.le_inner hy]
 
@@ -180,12 +177,6 @@ theorem dist_barycentre_le :
   simp only [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
   exact Finset.sum_le_sum fun i hi => le_of_abs_le (pairing_four_points_dist (apart.nonneg i hi) ..)
 
-theorem dist_barycentre_subset_le [DecidableEq ι] (sub : s' ⊆ s) :
-    dist (barycentre s δ x) (barycentre s' δ x) ≤ ∑ i ∈ s \ s', size (δ i) * ‖x i‖ := by
-  rw [barycentre_congr (s := s') (x' := fun i => if i ∈ s' then x i else 0) fun i hi => by rw [if_pos hi],
-    barycentre_subset apart.nonneg _ sub fun _ _ hi => if_neg hi, Finset.sdiff_eq_filter, Finset.sum_filter]
-  exact (dist_barycentre_le apart ..).trans (Finset.sum_le_sum fun i _ => by split_ifs <;> simp [norm_def])
-
 variable {x} in
 theorem tendsto_barycentre {κ : Type*} {l : Filter κ} {w : κ → ι → RealFiltration E.Sub}
     (lim : ∀ i ∈ s, Tendsto (w · i) l (𝓝 (x i))) :
@@ -208,20 +199,5 @@ theorem barycentre_translate (c : ι → ℝ) : barycentre s δ (fun i => (x i).
       Finset.sum_add_distrib, ← Finset.mul_sum, ← mean_barycentre apart, ← inner_self, ← inner_self,
       inner_translate, EuclideanCone.inner_comm (RealFiltration.translate _ a), inner_translate]
     linarith
-
-theorem barycentre_coneAdd_of_splits (opposite : IsOpposite u u') (hu : HtLE u 0) (hu' : HtLE u' 0)
-    (splits : ∀ i ∈ s, Splits u u' (x i)) (c : ι → ℝ≥0) {a : ℝ≥0} (ha : a = ∑ i ∈ s, size (δ i) * c i) :
-    barycentre s δ (fun i => x i ∔ c i • u) = barycentre s δ x ∔ a • u := by
-  have splits' i hi := (splits i hi).coneAdd opposite (opposite.splits_left.smul (c i))
-  refine eq_coneAdd_of_dist_le ((dist_barycentre_le apart ..).trans (le_of_eq ?_)) (le_of_eq ?_)
-  · simp only [dist_comm (_ ∔ _ : RealFiltration E.Sub), dist_self_coneAdd, EuclideanCone.norm_smul, ha, Finset.sum_mul, mul_assoc]
-  · have : ⟪u, barycentre s δ (fun i => x i ∔ c i • u)⟫ = ⟪u, barycentre s δ x⟫ + a * ‖u‖ ^ 2 := by
-      rw [inner_barycentre_of_splits apart _ opposite hu hu' splits',
-        inner_barycentre_of_splits apart _ opposite hu hu' splits, ha, Finset.sum_mul, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [(splits i hi).inner_left_coneAdd opposite (opposite.splits_left.smul (c i)), EuclideanCone.inner_smul_right,
-        inner_self]
-      ring
-    rw [CatZeroCone.inner_smul_left, CatZeroCone.inner_smul_left, this, EuclideanCone.norm_smul]; ring
 
 end FontaineMazurTheory

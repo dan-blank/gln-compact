@@ -145,8 +145,6 @@ def jQ : 𝒢 ⧸ Kp → 𝒢 ⧸ K := Quotient.map' (fS hP) fun a b h =>
 
 def jS : Cos (ι.comp Γ'.subtype) Kp → Cos ι K := jQ hP
 
-theorem cosetMap_mk₃ (g : 𝒢) : jS hP (QuotientGroup.mk g) = QuotientGroup.mk (fS hP g) := rfl
-
 theorem jS_injective₂ : Function.Injective (jS hP) := by
   intro a b h
   obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective a

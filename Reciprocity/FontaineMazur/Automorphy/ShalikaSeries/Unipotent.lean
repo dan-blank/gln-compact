@@ -118,9 +118,6 @@ theorem superSum_mul (hg : g ∈ unipotent n R) (hh : h ∈ unipotent n R) :
 @[simp] theorem superSum_one : superSum (1 : GL (Fin n) R).val = 0 := by
   rw [← upper_zero, superSum_upper]; simp [superSum]
 
-theorem superSum_inv (hg : g ∈ unipotent n R) : superSum (g⁻¹).val = -superSum g.val :=
-  eq_neg_of_add_eq_zero_left (by rw [← superSum_mul (inv_mem hg) hg, inv_mul_cancel, superSum_one])
-
 theorem lastRow_mul (g h : GL (Fin n) R) : lastRow (g * h) = lastRow g ᵥ* h.val := rfl
 
 theorem lastRow_eq_iff : lastRow g = lastRow 1 ↔ g ∈ rowGroup R n (n - 1) := by

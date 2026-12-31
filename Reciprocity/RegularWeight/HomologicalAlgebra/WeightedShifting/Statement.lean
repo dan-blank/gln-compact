@@ -58,18 +58,6 @@ def AlphaInj : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group 
     (e 0 - e i * c (∏ j ∈ I, t j))) = (p : T) ^ C →
   ∀ x : groupCohomology (Rep.res π W) n, Pure (Rep.res π W) φ (e 0 • LinearMap.id) n (e 0) x →
     groupCohomology.map (MonoidHom.id Γ) ι₀ n x = 0 → ((p : T) ^ C) • x = 0
-def AlphaTop : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group Γ] [Group Q] (π : Γ →* Q) (R s n p C : ℕ)
-  (y : Γ → Fin R → Λ) (A : Q →* Matrix (Fin R) (Fin R) Λ) (φ : Γ →* Γ) (t : Fin R → Λ) (c : Λ → T) (W : Rep T Γ)
-  (V : Rep T Γ) (κ : V ⟶ W) (u : V.V →ₗ[T] V.V) (uW : W.V →ₗ[T] W.V) (F : ℕ → Submodule T V.V) (e : ℕ → T) (d : T),
-  Function.Surjective π → (∀ γ, π (φ γ) = π γ) → (∀ g h, y (g * h) = y g + (A (π g)).mulVec (y h)) →
-  (∀ γ i, y (φ γ) i = t i * y γ i) → HasMonomialCohomologyBasis Λ π.ker y → Via c V.V → IsSemi V φ u → IsSemi W φ uW →
-  Function.Surjective κ.hom → (∀ v, κ.hom (u v) = uW (κ.hom v)) → F 0 = ⊥ → F s = LinearMap.ker κ.hom.toLinearMap → Monotone F →
-  (∀ i γ, ∀ v ∈ F i, V.ρ γ v ∈ F i) → (∀ i, ∀ v ∈ F (i + 1), u v - e (i + 1) • v ∈ F i) →
-  (∀ i, ∀ γ ∈ π.ker, ∀ v ∈ F (i + 1), V.ρ γ v - v ∈ F i) →
-  d * (∏ i ∈ Finset.Icc 1 s, ∏ I ∈ (Finset.univ : Finset (Finset (Fin R))).filter (fun I : Finset (Fin R) => I.card ≤ n + 1),
-    (e 0 - e i * c (∏ j ∈ I, t j))) = (p : T) ^ C →
-  ∀ x : groupCohomology W n, Pure W φ uW n (e 0) x →
-    ∃ z : groupCohomology V n, groupCohomology.map (MonoidHom.id Γ) κ n z = ((p : T) ^ C) • x
 def IsTensorCoefficientRep {S Γ : Type} [CommRing S] [Group Γ] (p k d : ℕ) (W : Γ →* Matrix (Fin d) (Fin d) S)
     (lam : Γ →* Multiplicative (ZMod (p ^ k))) (ρ : Representation S Γ (Fin d → ArithmeticGroupCohomology.GeometricSumRing S (p ^ k))) : Prop :=
   ∀ γ x, ρ γ x = fun i => AdjoinRoot.root _ ^ (Multiplicative.toAdd (lam γ)).val *
@@ -126,9 +114,6 @@ def IsLatticeOfWeight {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.
   ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (ρC : Representation ℂ (ArithmeticGroupCohomology.GLq F n) V) (e : V ≃ₗ[ℂ] (Fin d → ℂ)),
     AutomorphicCohomology.IsWt (fun τ => if OvA ι τ a ∨ OvA ι τ (cP a) then lam τ else 0) ρC ∧
     ∀ (γ : Γ) v, e (ρC γ v) = (W γ).map (fun o => ι (o : Ql p)) *ᵥ e v
-def latticeModPrimePowRep {F : Fld} [NumberField F] {p : ℕ} [Fact p.Prime] {n d : ℕ} (Γ : Subgroup (ArithmeticGroupCohomology.GLq F n)) (k : ℕ)
-    (W : Γ →* Matrix (Fin d) (Fin d) (Ol p)) : Representation (Ol p) Γ (Fin d → Ok p k) :=
-  wRep p k d W
 def iwahoriOrHyperspecialLevel₂ {F : Fld} [NumberField F] (iw : Prop) (n : ℕ) (w : Pl F) : Subgroup (GL (Fin n) (Fv F w)) :=
   if iw then AutomorphicRepresentationsGL.Iw w n else SymplecticTransfer.IntegralGLSubgroup w (Fin n)
 def HasIwahoriOrHyperspecialFixedVector {F : Fld} [NumberField F] (iw : Prop) {n : ℕ} (Q : AutomorphicRepresentationsGL.Cusp F (Fin n)) (w : Pl F) : Prop :=
@@ -143,62 +128,10 @@ def IsSumOfRACSDCTwists {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact 
       n i + 1 ≤ N ∧ ∀ τ, OvA ι τ a ∨ OvA ι τ (cP a) → ∀ j, |wt i τ j| ≤ B) ∧
     ∀ᶠ w in Filter.cofinite, cP w ≠ w → (lam w).map (· * (SymplecticTransfer.qv w : ℂ) ^ (((N : ℂ) - 1) / 2)) =
       ∑ i, (AutomorphicTensorProduct.sat ((Q i).loc w)).map (· * ((SymplecticTransfer.qv w : ℂ) ^ ((n i : ℂ) / 2) * (SymplecticTransfer.qv w : ℂ) ^ e i))
-def InteriorTorsionGaloisWeighted (n : ℕ) : Prop := ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ d B j : ℕ, B ≤ j → ∃ (N B' : ℕ), ∀ (iw : Prop) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime]
-  (ι : Ql p ≃+* ℂ) (E₀ : Fld) (S : Finset (Pl F)) (a : Pl F) (lam : (F →+* ℂ) → Fin n → ℤ),
-  Fintype.card (AutomorphicRepresentationsGL.CP F) = d → UnitarySimilitudeShimura.Base F E₀ → UnitaryTraceFormula.IsLargeCMField F (2 * n) → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S →
-  a ∈ UnitaryTraceFormula.ovP F p → 2 * (Finset.univ.filter fun τ => OvA ι τ a).card ≤ d → (∀ τ j, |lam τ j| ≤ B) →
-  (∀ τ, Antitone (lam τ)) → ∀ m₀ : Pl F → ℕ, (∀ v, m₀ (cP v) = m₀ v) → ∃ bad : Finset ℕ, ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ bad → MiddleDegreeVanishing.SplitsCompletelyIn F ℓ →
-  ∀ (k : ℕ) (m : Pl F → ℕ), (∀ w ∉ UnitaryTraceFormula.ovP F p, m w = m₀ w) →
-  (∀ w ∈ UnitaryTraceFormula.ovP F p, w ≠ a → w ≠ cP a → k * Module.finrank ℚ F ≤ m w) →
-  ∃ (Γ : Subgroup (ArithmeticGroupCohomology.GLq F n)) (m' : Pl F → ℕ),
-    let J := fun w => if w = a ∨ w = cP a then iwahoriOrHyperspecialLevel₂ iw n w else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n (m w)
-    let J' := fun w => if w = a ∨ w = cP a then iwahoriOrHyperspecialLevel₂ iw n w else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n (m' w)
-    Γ ≤ arithmeticGroupOfLevel n S J ∧ (Γ.subgroupOf (arithmeticGroupOfLevel n S J)).Normal ∧ arithmeticGroupOfLevel n S J' ≤ Γ ∧
-    (∀ w, m w ≤ m' w) ∧ (∀ w ∉ UnitaryTraceFormula.ovP F p, m' w = m₀ w) ∧
-    ∀ (dW : ℕ) (W : Γ →* Matrix (Fin dW) (Fin dW) (Ol p)), IsLatticeOfWeight ι a lam Γ W →
-    ∀ (A : (hyperspecialAwayLevel p n S).Act (HeckeRingGLAwayS p n S)), IsSphG p A →
-      ∃ (J : Type) (_ : Fintype J) (x : J → GPt p ι E₀ (2 * n) S),
-      (∀ i, IsSumOfRACSDCTwists ι iw (B' + j) a (x i).lam (2 * n)) ∧
-      ∀ q, n ^ 2 * (Finset.univ.filter fun τ => OvA ι τ a).card ≤ q → q ≤ B →
-        ∀ t ∈ ((gI p ℓ (galoisPointVanishingIdeal p ι x)) ^ N).map (siegelSatake p n S (s * (j : ℤ))),
-        ∀ y ∈ IntegralDuality.InteriorCohomology (IntegralDuality.InvariantSubspaceFamily.prop ((IntegralDuality.stdRep F (Fin n)).comp Γ.subtype)).spanDownwardFamily
-          (AutomorphicCohomology.coefficientModule A (wRep p k dW W) ((ArithmeticGroupCohomology.rationalToAdelicGL₅ F n).comp Γ.subtype)) q,
-          t • y = 0
 def IsWtAll {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {n d : ℕ}
     (lam : (F →+* ℂ) → Fin n → ℤ) (Γ : Subgroup (ArithmeticGroupCohomology.GLq F n)) (W : Γ →* Matrix (Fin d) (Fin d) (Ol p)) : Prop :=
   ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (ρC : Representation ℂ (ArithmeticGroupCohomology.GLq F n) V) (e : V ≃ₗ[ℂ] (Fin d → ℂ)),
     AutomorphicCohomology.IsWt lam ρC ∧ ∀ (γ : Γ) v, e (ρC γ v) = (W γ).map (fun o => ι (o : Ql p)) *ᵥ e v
-def HGw (n : ℕ) : Prop := ∀ d A B : ℕ, ∃ (N B' : ℕ), ∀ (iw : Prop) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ)
-  [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld) (S : Finset (Pl F)) (lam : (F →+* ℂ) → Fin n → ℤ),
-  Fintype.card (AutomorphicRepresentationsGL.CP F) = d → UnitarySimilitudeShimura.Base F E₀ → UnitaryTraceFormula.IsLargeCMField F (2 * n) → (∀ w ∈ S, cP w ≠ w ∧ cP w ∈ S) → UnitaryTraceFormula.ovP F p ⊆ S →
-  (∀ a ∈ UnitaryTraceFormula.ovP F p, 2 * (Finset.univ.filter fun τ => OvA ι τ a).card ≤ d) → (∀ τ j, |lam τ j| ≤ A) →
-  (∀ τ, Antitone (lam τ)) → ∀ m₀ : Pl F → ℕ, ∃ bad : Finset ℕ, ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ bad → MiddleDegreeVanishing.SplitsCompletelyIn F ℓ →
-  ∀ (k dW : ℕ) (W : arithmeticGroupOfLevel n S (fun w => if w ∈ UnitaryTraceFormula.ovP F p then iwahoriOrHyperspecialLevel₂ iw n w else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n (m₀ w)) →*
-      Matrix (Fin dW) (Fin dW) (Ol p)),
-    IsWtAll ι lam (arithmeticGroupOfLevel n S (fun w => if w ∈ UnitaryTraceFormula.ovP F p then iwahoriOrHyperspecialLevel₂ iw n w else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n (m₀ w))) W →
-    ∀ (A' : (hyperspecialAwayLevel p n S).Act (HeckeRingGLAwayS p n S)), IsSphG p A' → ∀ a ∈ UnitaryTraceFormula.ovP F p,
-      ∃ (J₁ J₂ J₃ : Type) (_ : Fintype J₁) (_ : Fintype J₂) (_ : Fintype J₃) (x₁ : J₁ → GPt p ι E₀ (2 * n) S)
-        (x₂ : J₂ → GPt p ι E₀ (2 * n) S) (x₃ : J₃ → GPt p ι E₀ (2 * n) S) (j₁ j₂ : ℤ),
-        |j₁| ≤ B' ∧ |j₂| ≤ B' ∧ (∀ i, IsSumOfRACSDCTwists ι iw B' a (x₁ i).lam (2 * n)) ∧ (∀ i, IsSumOfRACSDCTwists ι iw B' a (x₂ i).lam (2 * n)) ∧
-        (∀ (v : Pl F) (P : Ideal Zb), v ∉ S → TameTaylorWilesSystems.Ov v P → (∀ i, Unram F P (x₁ i).r) ∧ ∀ i, Unram F P (x₂ i).r) ∧
-        (∀ i, ∃ (a₁ b₁ : ℕ) (z₁ : GPt p ι E₀ (2 * a₁) S) (z₂ : GPt p ι E₀ (2 * b₁) S) (e₁ e₂ : ℤ), 0 < a₁ ∧ 0 < b₁ ∧
-          a₁ + b₁ = n ∧ ∀ v, cP v ≠ v → v ∉ S → (x₃ i).lam v =
-            (z₁.lam v).map (· * (SymplecticTransfer.qv v : ℂ) ^ e₁) + (z₂.lam v).map (· * (SymplecticTransfer.qv v : ℂ) ^ e₂)) ∧
-        ∀ q ≤ B, ∀ t ∈ (Ideal.span {(p : HeckeRingGLAwayS p n S) * siegelSatake p n S 0 (gen p (2 * n) S ℓ) *
-            siegelSatake p n S j₁ (gen p (2 * n) S ℓ) * siegelSatake p n S j₂ (gen p (2 * n) S ℓ)} *
-            (galoisPointVanishingIdeal p ι x₁).map (siegelSatake p n S j₁) * (galoisPointVanishingIdeal p ι x₂).map (siegelSatake p n S j₂) *
-            (galoisPointVanishingIdeal p ι x₃).map (siegelSatake p n S 0)) ^ N,
-          ∀ y : AutomorphicCohomology.coefficientCohomology A' (wRep p k dW W)
-            ((ArithmeticGroupCohomology.rationalToAdelicGL₅ F n).comp (arithmeticGroupOfLevel n S (fun w => if w ∈ UnitaryTraceFormula.ovP F p then iwahoriOrHyperspecialLevel₂ iw n w else UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w n (m₀ w))).subtype) q,
-            t • y = 0
-def ThetaEx : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (l : ℕ) [Fact l.Prime] (M : Fld) (S : Finset (Pl L)) (N₀ : ℕ)
-  (c : G), FiniteDimensional ℚ M → AutomorphicRepresentationsGL.IsCx c → ∃ (l₂ : ℕ) (q₂ : Pl L) (Q₂ : Ideal Zb) (θ : G → (Ol l)ˣ),
-    l₂.Prime ∧ N₀ < l₂ ∧ l₂ ≠ l ∧ q₂ ∉ S ∧ cP q₂ ∉ S ∧ cP q₂ ≠ q₂ ∧ TameTaylorWilesSystems.Ov q₂ Q₂ ∧
-    (∀ g ∈ Gal L, ∀ h ∈ Gal L, θ (g * h) = θ g * θ h) ∧ (∀ g ∈ Gal L, θ g ^ l₂ = 1) ∧
-    (∃ K' : Fld, FiniteDimensional ℚ K' ∧ ∀ g ∈ Gal L ⊓ Gal K', θ g = 1) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ AutomorphyLiftingStatement.Same L Q₂ P → ∀ g ∈ Ine P ⊓ Gal L, θ g = 1) ∧
-    (∃ τ ∈ Ine Q₂ ⊓ Gal L, θ τ ≠ 1) ∧
-    ∀ z₁ z₂ : (Ol l)ˣ, z₁ ^ l₂ = 1 → z₂ ^ l₂ = 1 → ∃ g ∈ Gal M ⊓ (Gal L ⊓ ⨅ n : ℕ, Gal (cyc (l ^ n))), θ g = z₁ ∧ θ (c * g * c⁻¹) = z₂
 def InParQ {F : Type} [Field F] [NumberField F] (w : Pl F) (m M : ℕ) (g : GL (Fin (m + m)) (Fv F w)) : Prop :=
   g ∈ SymplecticTransfer.IntegralGLSubgroup w (Fin (m + m)) ∧ (∀ i j : Fin m, Valued.v (g.val (Fin.natAdd m i) (Fin.castAdd m j)) < 1) ∧
     ∃ A ∈ NormFunctor.IwahoriPowerSubgroup (v := w) m M, ∀ i j, A.val i j = g.val (Fin.castAdd m i) (Fin.castAdd m j)
@@ -533,8 +466,6 @@ def supp (P : Fin d → Prop) : Submodule S (Fin d → quotientByPow S p k) wher
   add_mem' {u v} hu hv i hi := by simp [hu i hi, hv i hi]
   zero_mem' i _ := rfl
   smul_mem' c v hv i hi := by simp [hv i hi]
-theorem mem_supp {P : Fin d → Prop} {v : Fin d → quotientByPow S p k} : v ∈ supp (S := S) (p := p) (k := k) P ↔ ∀ i, P i → v i = 0 :=
-  Iff.rfl
 theorem wRep_apply (V : ΓP →* Matrix (Fin d) (Fin d) S) (γ : ΓP) (v : Fin d → quotientByPow S p k) (i : Fin d) :
     wRep p k d V γ v i = ∑ j, algebraMap S (quotientByPow S p k) (V γ i j) * v j := by
   simp [wRep, Matrix.mulVec, dotProduct]
@@ -1245,8 +1176,6 @@ def restrictScalarsRep (ρ : Representation T Γ V) : Representation S Γ V wher
   toFun g := (ρ g).restrictScalars S
   map_one' := by ext; simp
   map_mul' g h := by ext; simp
-
-theorem restrictScalarsRep_apply (ρ : Representation T Γ V) (g : Γ) (v : V) : restrictScalarsRep (S := S) ρ g v = ρ g v := rfl
 
 end resS
 

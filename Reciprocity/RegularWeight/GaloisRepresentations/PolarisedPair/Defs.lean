@@ -150,9 +150,6 @@ def TensorProductProperties : Prop := ∀ (p n m : ℕ) [Fact p.Prime] (ι : Ql 
   Aut K ι e μ r π → Aut K ι e' μ' r' π' → (∀ j, (multisetSumset (μ j) (μ' j)).Nodup) → Irr (Gal K) (gen (tn r r')) →
   ∃ Ψ : Cusp K (Fin (n * m)), Aut K ι (e + e') (fun j => multisetSumset (μ j) (μ' j)) (tn r r') Ψ ∧
     ∀ P : Ideal Zb, P.IsMaximal → Sph π P → Sph π' P → Sph Ψ P
-def SphericalPlaceUnramifiedPure : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (π : Cusp K (Fin n)), 0 < n → Fd K → Aut K ι e μ r π → Irr (Gal K) (gen r) →
-  ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → (Sph π P → Unram K P r ∧ IsPotentiallyUnramifiedPure ι K P r) ∧ (n = 1 → IsPotentiallyUnramifiedPure ι K P r)
 def ExistsCrystallineAlgebraicCharacter : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (a : (Qb →+* Ql p) → ℤ), Fd K → IsAvoidField K Y →
   AutomorphyLifting.X.IsConjugateSymmetricWeights K e (fun j => {a j}) → ∃ (L : Fld) (_ : NumberField L) (θ : G → (Ol p)ˣ) (χ : Cusp L (Fin 1)),
     FieldTower₃ K L ∧ Fd L ∧ LinearlyDisjointFromGalois K L Y ∧ Aut L ι e (fun j => {a j}) (c1 θ) χ ∧ IsSphericalOverP p χ ∧ IsSymmetricallyPolarised L e (c1 θ) ∧

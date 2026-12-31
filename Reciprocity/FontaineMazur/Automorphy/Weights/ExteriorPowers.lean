@@ -16,8 +16,6 @@ def conjugateBy (γ : G) (τ : G → L) (g : G) : L := τ (γ⁻¹ * g * γ)
 theorem conjugateBy_mul (γ δ : G) : conjugateBy (γ * δ) τ = conjugateBy γ (conjugateBy δ τ) :=
   funext fun g => congrArg τ (by group)
 
-theorem conjugateBy_one : conjugateBy 1 τ = τ := funext fun g => congrArg τ (by group)
-
 theorem conj_mem_iff [n : H.Normal] (γ g : G) : γ⁻¹ * g * γ ∈ H ↔ g ∈ H := by rw [n.mem_comm_iff, mul_inv_cancel_left]
 
 variable [Field L]

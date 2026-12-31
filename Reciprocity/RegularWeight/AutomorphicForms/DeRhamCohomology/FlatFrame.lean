@@ -714,9 +714,6 @@ theorem ol (hL : OpenLev L) : ∃ J : Subgroup Gf, IsOpen (J : Set Gf) ∧ ∀ c
 theorem continuous_of_form (hL : OpenLev L) (hc : Form w Γ L c) : Continuous c := by
   obtain ⟨J, o, h⟩ := ol (w := w) (Γ := Γ) hL
   exact jc (fun y => (hc.2 y).cont) o (h c hc.1)
-theorem continuous_of_form_zero (hL : OpenLev L) (hc : IsContinuousEquivariantForm w Γ L c) : Continuous c := by
-  obtain ⟨J, o, h⟩ := ol (w := w) (Γ := Γ) hL
-  exact jc hc.2 o (h c hc.1)
 theorem continuous_rightDerivative_of_form (hL : OpenLev L) (hc : Form w Γ L c) (Z) : Continuous (rightDerivative S Z c) := by
   obtain ⟨J, o, h⟩ := ol (w := w) (Γ := Γ) hL
   refine jc (fun y => ((hc.2 y).smooth_rightLieDerivative Z).cont) o fun x y u hu => ?_

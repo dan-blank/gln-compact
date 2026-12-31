@@ -43,13 +43,6 @@ theorem pt_over (x : c.A.Pts) : (x.1 ≫ c.ia) ≫ c.S.f = spm c.sκ := by
   have e3 : x.1 ≫ c.A.fs = 𝟙 _ := x.2
   simp only [Cy.ia, Category.assoc, e1]
   rw [reassoc_of% e2, reassoc_of% e3, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-theorem pts_inj {x y : c.A.Pts} (h : x.1 ≫ c.ia = y.1 ≫ c.ia) : x = y := by
-  have e2 : c.A.i ≫ c.A.f = c.A.fs ≫ spm (residue c.𝒪) := c.A.sqs.w
-  have ex : x.1 ≫ c.A.fs = 𝟙 _ := x.2
-  have ey : y.1 ≫ c.A.fs = 𝟙 _ := y.2
-  refine Subtype.ext (c.A.sqs.hom_ext (c.sq.hom_ext ?_ ?_) (ex.trans ey.symm))
-  · simpa [Cy.ia] using h
-  · rw [Category.assoc, Category.assoc, e2, reassoc_of% ex, reassoc_of% ey]
 variable {c}
 theorem ex_at (ho : ObjAt) (x : c.A.Pts) : ∃ u, c.AtK x u := (ho c.toCx).1 _ c.sκ _ (pt_over c x)
 theorem iso_at (ho : ObjAt) {x : Sp c.κ ⟶ c.S.X} {u u' : NaiveModuliObject c.i c.κ} (h : c.toCx.IsObjectAtPoint c.sκ x u) (h' : c.toCx.IsObjectAtPoint c.sκ x u') :
@@ -130,82 +123,6 @@ open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
-namespace IwahoriModel.ModuliPoints.ClosedPointObjects
-open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS Inv tp IsOrderLinearHom orderActionOnPoints IsFrob KEq HasQuasiInverse)
-open _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel _root_.IwahoriModel.SG _root_.IwahoriModel.IsogenyCorrespondence
-theorem quasiInvertible_of_isogenyAtPlace {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] {L : SplitPlaceIdempotents O W} {T : Type} [CommRing T] {g : ℕ}
-    {X Y : AbelianSchemeWithAction O T g} {a : _root_.UnitaryShimuraModels.Cl.Pic X.X.A} {b : _root_.UnitaryShimuraModels.Cl.Pic Y.X.A} {w : W} {r : ℕ} {f : Hom X.X Y.X}
-    (h : L.AtW w r a b f) : IsLinearQuasiInvertible f :=
-  ⟨h.lin, let ⟨f', e⟩ := h.qi; ⟨f', L.l ^ (2 * r), pow_pos L.prime.pos _, e⟩⟩
-section pt
-variable {c : Cy}
-theorem eq_of_iso (ho : ObjAt) {x₁ x₂ : c.A.Pts} {u₁ u₂ : NaiveModuliObject c.i c.κ} (h₁ : c.AtK x₁ u₁) (h₂ : c.AtK x₂ u₂)
-    (θ : Hom u₁.X u₂.X) (hi : IsIso (Hom.m θ)) (hl : IsOrderLinearHom u₁.ι u₂.ι θ) (hm : Mult (pcl u₁) (pcl u₂) θ 1) {m : ℕ}
-    (hv : Lvl (c.L.l ^ m) u₁ u₂ (c.L.l ^ m • θ)) : x₁ = x₂ :=
-  pts_inj c ((ho c.toCx).2.2.2.2.1 _ c.sκ _ _ u₁ u₂ θ m h₁ h₂ hi hl hm hv).1
-theorem fin_set (ho : ObjAt) {u₀ : NaiveModuliObject c.i c.κ} {n : ℕ} {S : Set c.A.Pts} {A : Tgt (toAbelianSchemeWithAction u₀) c.i.t → Prop} (hF : FinCl A)
-    (pick : ∀ x ∈ S, ∃ (u' : NaiveModuliObject c.i c.κ) (φ : Hom u₀.X u'.X), c.AtK x u' ∧ LevelScaledUpToPower c.L.l n u₀ u' φ ∧
-      ∀ hp, A ⟨toAbelianSchemeWithAction u', pcl u', hp, φ⟩) : S.Finite := by
-  obtain ⟨ι, _, lab, hl⟩ := hF
-  choose u' φ h₁ h₂ h₃ using pick
-  let F : S → ι := fun x => lab ⟨toAbelianSchemeWithAction (u' x.1 x.2), pcl _, pol_at ho (h₁ x.1 x.2), φ x.1 x.2⟩
-  have hi : Function.Injective F := by
-    rintro ⟨a, ha⟩ ⟨b, hb⟩ e
-    obtain ⟨θ, i₁, i₂, i₃, i₄⟩ := hl _ _ (h₃ a ha _) (h₃ b hb _) e
-    obtain ⟨m, hm⟩ := (h₂ a ha).iso (h₂ b hb) i₄
-    exact Subtype.ext (eq_of_iso ho (h₁ a ha) (h₁ b hb) θ i₁ i₂ i₃ hm)
-  have := Finite.of_injective F hi
-  exact Set.toFinite S
-end pt
-section
-variable {E : Type} [Field E] [NumberField E] {v : AutomorphyLiftingStatement.Pl E}
-variable {c : Cy} {w : c.D.I} (G : GD₀ c w v)
-theorem exists_type_of_rel (ha : HeckeLiftsAndCounts) {j : ℕ} (h₁ : 1 ≤ j) (h₂ : j ≤ 2 * Rank.r) {x' x : c.A.Pts} {u u'} (hr : (G.T j).Rel x' x)
-    (h : c.AtK x u) (h' : c.AtK x' u') : ∃ φ, TyL c.L w j u u' φ :=
-  let ⟨_, φ, _, t⟩ := (((ha c w E v G).2.2.2 j h₁ h₂).2.2.2 x' x u u' h h').1 hr; ⟨φ, t⟩
-theorem cl₁ (ho : ObjAt) (hm : StrMem) (hL : LatticesOfHeckeType) (he : RSysEq) (p δ δ') (hB : (G.R.pt p).red.pt ∉ c.clo (c.NonOrdinaryStratum w))
-    (hS : SameInv (G.R.sys.W₁ p) (G.R.sys.W₂ p) δ δ') : (G.R.pt (G.R.act p δ)).red = (G.R.pt (G.R.act p δ')).red := by
-  obtain ⟨r₁, a₁⟩ := (hL E v _ G.lw.deg).1 δ
-  obtain ⟨r₂, a₂⟩ := (hL E v _ G.lw.deg).1 δ'
-  have b₁ := a₁ (max r₁ r₂) (le_max_left _ _)
-  have b₂ := a₂ (max r₁ r₂) (le_max_right _ _)
-  obtain ⟨φ, e₁, l₁⟩ := G.R.isog p δ _ b₁
-  obtain ⟨φ', e₂, l₂⟩ := G.R.isog p δ' _ b₂
-  have o : c.L.IsOrdinaryAtPlace₂ w (toAbelianSchemeWithAction (G.R.u p)) := by_contra fun h => hB (((hm c w).2.2.2 _ _ (G.R.holds_at_field p)).2.2.1.2 h)
-  obtain ⟨θ, i₁, i₂, i₃, i₄⟩ := (he _ _ c.L _ _ E v w c.i.t G.R.sys (lz c) G.lw.deg c.ht p δ δ' _ φ φ' b₁ b₂ e₁ e₂).1 o hS
-  obtain ⟨m, hv⟩ := (LevelScaledUpToPower.of l₁).iso (LevelScaledUpToPower.of l₂) i₄
-  exact eq_of_iso ho (G.R.holds_at_field _) (G.R.holds_at_field _) θ i₁ i₂ i₃ hv
-theorem cl₂ (ho : ObjAt) (hm : StrMem) (ha : HeckeLiftsAndCounts) (hF : FiniteIsogenyType) (j : ℕ) (h₁ : 1 ≤ j) (h₂ : j ≤ 2 * Rank.r) (x : c.A.Pts)
-    (hx : x.pt ∉ c.clo (c.NonOrdinaryStratum w)) : {x' | (G.T j).Rel x' x}.Finite := by
-  obtain ⟨u, hu⟩ := ex_at ho x
-  have s := (hm c w).2.2.2 x u hu
-  have o : c.L.IsOrdinaryAtPlace₂ w (toAbelianSchemeWithAction u) := by_contra fun h => hx (s.2.2.1.2 h)
-  refine fin_set (n := 1) ho (hF _ _ c.L _ _ (lz c) w 1 c.i.t (toAbelianSchemeWithAction u) (pcl u) c.ht s.2.1 s.1 o (s.2.2.2.2.2.1 o))
-    fun x' hr => ?_
-  obtain ⟨u', hu'⟩ := ex_at ho x'
-  obtain ⟨φ, hφ⟩ := exists_type_of_rel G ha h₁ h₂ hr hu hu'
-  exact ⟨u', φ, hu', LevelScaledUpToPower.of (by simpa using hφ.2), fun _ => hφ.1.toAtW⟩
-theorem cl₃ (ho : ObjAt) (hm : StrMem) (hn : NilCalc) (ha : HeckeLiftsAndCounts) (w' : c.D.I) (j : ℕ) (h₁ : 1 ≤ j) (h₂ : j ≤ 2 * Rank.r)
-    (x' x : c.A.Pts) (hr : (G.T j).Rel x' x) : (x'.pt ∈ c.clo (c.NonOrdinaryStratum w') ↔ x.pt ∈ c.clo (c.NonOrdinaryStratum w')) ∧ True := by
-  obtain ⟨u, hu⟩ := ex_at ho x
-  obtain ⟨u', hu'⟩ := ex_at ho x'
-  obtain ⟨φ, hφ⟩ := exists_type_of_rel G ha h₁ h₂ hr hu hu'
-  have s := (hm c w').2.2.2 x u hu
-  have s' := (hm c w').2.2.2 x' u' hu'
-  have a := (hn _ _ c.L _ _ (lz c) w' (toAbelianSchemeWithAction u) s.2.1).2.2.2.2.2.1 (toAbelianSchemeWithAction u') φ (quasiInvertible_of_isogenyAtPlace hφ.1.toAtW)
-  refine ⟨?_, trivial⟩
-  rw [s.2.2.1, s'.2.2.1]
-  exact not_congr a.2.1.symm
-end
-end IwahoriModel.ModuliPoints.ClosedPointObjects
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
 open _root_.MiddleDegreeVanishing.HeckeCorrespondence (ClosedPointsClosure)
 open _root_.IwahoriModel.ModuliPoints.ClosedPointObjects _root_.UnitaryShimuraModels.AbS
@@ -215,10 +132,6 @@ theorem strMem (ho : ObjAt) (hc : ClosedPointsClosure) (hs : StrEq) (hn : NilCal
   refine ⟨ex_at ho, trivial, trivial, fun x u h => ⟨pol_at ho h, rk_at ho h, ?_, trivial, trivial, hj c w x u h⟩⟩
   rw [mem_closure_iff_of_ptClosed hc sY]
   exact has_iff _ h fun u' h' => not_congr (str_iff ho hn h h' w).1
-theorem geoB (ho : ObjAt) (hc : ClosedPointsClosure) (hs : StrEq) (hn : NilCalc) (hj : OrdSymC) (ha : HeckeLiftsAndCounts) (hL : LatticesOfHeckeType) (he : RSysEq)
-    (hF : FiniteIsogenyType) (_hAt : AtCalc) : OrdinaryReductionAndStrata :=
-  have hm := strMem ho hc hs hn hj
-  fun _ _ _ _ _ _ G => ⟨cl₁ G ho hm hL he, cl₂ G ho hm ha hF, cl₃ G ho hm hn ha, trivial, trivial⟩
 end IwahoriModel.IsogenyCorrespondence
 end
 end

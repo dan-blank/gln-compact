@@ -41,32 +41,6 @@ theorem rp_eq_of_rel {x y : X} (h : Rel act W x y) : rp act W y = rp act W x := 
     exact propext ⟨fun hz => rel_trans ha W hz (rel_symm ha W h), fun hz => rel_trans ha W hz h⟩
   rw [e]
 
-theorem ex_wf (x : X) : ∃ w ∈ W, x = act (rp act W x) w := rel_rp_self ha W x
-
-end
-
-def wf (act : X → Γ → X) (W : Subgroup Γ) (x : X) : Γ :=
-  if h : ∃ w ∈ W, x = act (rp act W x) w then h.choose else 1
-
-section
-variable {act : X → Γ → X} (ha : IsFreeRightAction act) (W : Subgroup Γ)
-include ha
-
-theorem wf_mem (x : X) : wf act W x ∈ W := by
-  have h := ex_wf ha W x
-  unfold wf; rw [dif_pos h]; exact h.choose_spec.1
-
-theorem wf_spec (x : X) : x = act (rp act W x) (wf act W x) := by
-  have h := ex_wf ha W x
-  unfold wf; rw [dif_pos h]; exact h.choose_spec.2
-
-theorem rp_act_of_mem (x : X) {g : Γ} (hg : g ∈ W) : rp act W (act x g) = rp act W x :=
-  rp_eq_of_rel ha W ⟨g, hg, rfl⟩
-
-theorem wf_act (x : X) {g : Γ} (hg : g ∈ W) : wf act W (act x g) = wf act W x * g := by
-  apply ha.free (rp act W x)
-  rw [ha.mul, ← wf_spec ha W x, ← rp_act_of_mem ha W x hg, ← wf_spec ha W]
-
 end
 
 end DeRhamReciprocity.F.FreeRightAction
@@ -157,11 +131,6 @@ open Classical DeRhamReciprocity.F.FreeRightAction DeRhamReciprocity.F.CosetEnum
 
 variable {Γ X : Type*} [Group Γ]
 
-def phi {m : ℕ} [NeZero m] (act : X → Γ → X) (W HL H : Subgroup Γ) (c : Γ) (σ : Fin m → Γ) (v : X → Fin m → ℤ)
-    (f : ℤ) (x : X) : ℤ :=
-  if wf act W x ∈ HL then v (rp act W x) (ix H σ (wf act W x))
-  else f - v (rp act W x) (ix H σ (wf act W x * c))
-
 section
 variable {m : ℕ} [NeZero m] {act : X → Γ → X} {W HL H : Subgroup Γ} {c : Γ} {σ : Fin m → Γ}
 
@@ -170,31 +139,6 @@ theorem mul_mem_of_mem_of_notMem (d : Dat W HL H c σ) {w : Γ} (hw : w ∈ W) (
   have e : c * (c * w) * c = w * c := by rw [← mul_assoc, d.cc, one_mul]
   rwa [e] at h
 
-theorem phi_H (ha : IsFreeRightAction act) (d : Dat W HL H c σ) (v : X → Fin m → ℤ) (f : ℤ) (x : X) {h : Γ}
-    (hh : h ∈ H) : phi act W HL H c σ v f (act x h) = phi act W HL H c σ v f x := by
-  have hw : h ∈ W := d.lw (d.hle hh)
-  unfold phi
-  rw [rp_act_of_mem ha W x hw, wf_act ha W x hw]
-  by_cases hx : wf act W x ∈ HL
-  · rw [if_pos (HL.mul_mem hx (d.hle hh)), if_pos hx, ix_mul_of_mem d hx hh]
-  · have hn : wf act W x * h ∉ HL := fun h' => hx (by
-      have := HL.mul_mem h' (HL.inv_mem (d.hle hh)); simpa using this)
-    rw [if_neg hn, if_neg hx]
-    have e : wf act W x * h * c = wf act W x * c * (c * h * c) := by
-      simp only [mul_assoc]; rw [← mul_assoc c c, d.cc, one_mul]
-    rw [e, ix_mul_of_mem d (mul_mem_of_mem_of_notMem d (wf_mem ha W x) hx) (d.nH h hh)]
-
-theorem phi_c (ha : IsFreeRightAction act) (d : Dat W HL H c σ) (v : X → Fin m → ℤ) (f : ℤ) (x : X) :
-    phi act W HL H c σ v f (act x c) = f - phi act W HL H c σ v f x := by
-  unfold phi
-  rw [rp_act_of_mem ha W x d.cw, wf_act ha W x d.cw]
-  by_cases hx : wf act W x ∈ HL
-  · have hn : wf act W x * c ∉ HL := fun h' => d.cn (by
-      have := HL.mul_mem (HL.inv_mem hx) h'; simpa using this)
-    rw [if_neg hn, if_pos hx, mul_assoc, d.cc, mul_one]
-  · rw [if_pos (mul_mem_of_mem_of_notMem d (wf_mem ha W x) hx), if_neg hx]
-    ring
-
 end
 
 section
@@ -202,49 +146,6 @@ variable {m : ℕ} [NeZero m] {act : X → Γ → X} {W HL H : Subgroup Γ} {c :
 
 theorem cXc (d : Dat W HL H c σ) (y : Γ) : c * (c * y * c) * c = y := by
   simp only [mul_assoc]; rw [d.cc, mul_one, ← mul_assoc c c, d.cc, one_mul]
-
-theorem phi_fib (ha : IsFreeRightAction act) (d : Dat W HL H c σ) (v : X → Fin m → ℤ) (f : ℤ) (x : X) :
-    (Finset.univ : Finset (Fin m)).val.map (fun i => phi act W HL H c σ v f (act x (σ i))) =
-      if wf act W x ∈ HL then Finset.univ.val.map (v (rp act W x))
-      else (Finset.univ.val.map (v (rp act W x))).map (f - ·) := by
-  have hs : ∀ i, σ i ∈ W := fun i => d.lw (d.mem i)
-  by_cases hx : wf act W x ∈ HL
-  · rw [if_pos hx]
-    have e : (fun i => phi act W HL H c σ v f (act x (σ i))) =
-        v (rp act W x) ∘ (fun i => ix H σ (wf act W x * σ i)) := by
-      funext i; unfold phi
-      rw [rp_act_of_mem ha W x (hs i), wf_act ha W x (hs i), if_pos (HL.mul_mem hx (d.mem i))]; rfl
-    rw [e, ← Multiset.map_map, univ_map_inj _ (ix_injective₂ d _ (fun i => HL.mul_mem hx (d.mem i)) ?_)]
-    intro i j hij; apply sig_inj d
-    have e2 : (wf act W x * σ i)⁻¹ * (wf act W x * σ j) = (σ i)⁻¹ * σ j := by group
-    rwa [e2] at hij
-  · rw [if_neg hx]
-    have hn : ∀ i, wf act W x * σ i ∉ HL := fun i h => hx (by
-      have := HL.mul_mem h (HL.inv_mem (d.mem i)); simpa using this)
-    have e : (fun i => phi act W HL H c σ v f (act x (σ i))) =
-        (fun y => f - y) ∘ v (rp act W x) ∘ (fun i => ix H σ (wf act W x * σ i * c)) := by
-      funext i; unfold phi
-      rw [rp_act_of_mem ha W x (hs i), wf_act ha W x (hs i), if_neg (hn i)]; rfl
-    have hu : ∀ i, wf act W x * σ i * c ∈ HL := by
-      intro i
-      have h1 := HL.mul_mem (mul_mem_of_mem_of_notMem d (wf_mem ha W x) hx) (d.nHL _ (d.mem i))
-      have e2 : wf act W x * c * (c * σ i * c) = wf act W x * σ i * c := by
-        simp only [mul_assoc]; rw [← mul_assoc c c, d.cc, one_mul]
-      rwa [e2] at h1
-    rw [e, ← Multiset.map_map, ← Multiset.map_map, univ_map_inj _ (ix_injective₂ d _ hu ?_)]
-    intro i j hij; apply sig_inj d
-    have e3 : (wf act W x * σ i * c)⁻¹ * (wf act W x * σ j * c) = c⁻¹ * ((σ i)⁻¹ * σ j) * c := by group
-    rw [e3, involution_inv_eq_self d] at hij
-    have := d.nH _ hij
-    rwa [cXc d] at this
-
-theorem gl (ha : IsFreeRightAction act) (d : Dat W HL H c σ) (tgt : X → Multiset ℤ) (ht : ∀ x, Multiset.card (tgt x) = m)
-    (f : ℤ) : ∃ Φ : X → ℤ, (∀ x, ∀ h ∈ H, Φ (act x h) = Φ x) ∧ (∀ x, Φ (act x c) = f - Φ x) ∧
-      ∀ x, (Finset.univ : Finset (Fin m)).val.map (fun i => Φ (act x (σ i))) =
-        if wf act W x ∈ HL then tgt (rp act W x) else (tgt (rp act W x)).map (f - ·) := by
-  choose v hv using fun x => enum (tgt x) (ht x)
-  refine ⟨phi act W HL H c σ v f, fun x h hh => phi_H ha d v f x hh, phi_c ha d v f, fun x => ?_⟩
-  rw [phi_fib ha d v f x, hv]
 
 end
 
@@ -258,8 +159,6 @@ namespace DeRhamReciprocity.F.DigitSumMultiset
 open Classical
 
 def sm (s t : Multiset ℤ) : Multiset ℤ := s.bind fun a => t.map (a + ·)
-
-theorem sm_zero_left₂ (t : Multiset ℤ) : sm 0 t = 0 := by simp [sm]
 
 theorem sm_cons_left (a : ℤ) (s t : Multiset ℤ) : sm (a ::ₘ s) t = t.map (a + ·) + sm s t := by
   simp [sm]
@@ -278,11 +177,6 @@ theorem multisetSumset_assoc₂ (a b c : Multiset ℤ) : sm (sm a b) c = sm a (s
   | empty => simp [sm]
   | cons x a ih =>
     rw [sm_cons_left, sm_add_left₂, ih, sm_cons_left, sumset_map_add_left]
-
-theorem card_sumset₃ (s t : Multiset ℤ) : Multiset.card (sm s t) = Multiset.card s * Multiset.card t := by
-  induction s using Multiset.induction_on with
-  | empty => simp [sm]
-  | cons a s ih => rw [sm_cons_left, Multiset.card_add, ih, Multiset.card_map, Multiset.card_cons]; ring
 
 theorem sm_map_sub (e D : ℤ) (s t : Multiset ℤ) :
     sm (s.map (e - ·)) (t.map (D - ·)) = (sm s t).map (e + D - ·) := by
@@ -444,14 +338,6 @@ theorem prod_two : ∀ k : ℕ, ∏ t : Fin k, (t.val + 1 + 1) = Nat.factorial (
     rw [Fin.prod_univ_castSucc]; simp only [Fin.coe_castSucc, Fin.val_last]
     rw [ih, Nat.factorial_succ (k + 1)]; ring
 
-theorem card_Sm_eq_factorial (hn : 1 ≤ n) : Multiset.card (WeightSumMultiset₂ n Bd) = Nat.factorial n := by
-  unfold WeightSumMultiset₂
-  rw [Multiset.card_map, Finset.card_val, Finset.card_univ, Fintype.card_pi]
-  simp only [Fintype.card_fin]
-  rw [prod_two]; congr 1; omega
-
-theorem card_Dm_eq_two : Multiset.card (OffsetPairMultiset n Bd q) = 2 := by simp [OffsetPairMultiset]
-
 theorem symmetricProduct_weight_shape (x : ∀ t : Fin (n - 1), Fin (t.val + 1 + 1)) :
     ∑ t : Fin (n - 1), ((((t.val + 1 : ℕ) : ℤ) - ((x t : ℕ) : ℤ)) * aT n Bd t + ((x t : ℕ) : ℤ) * (1 - aT n Bd t)) =
       cC n Bd + WeightedIndexSum n Bd x := by
@@ -581,79 +467,12 @@ open Classical DeRhamReciprocity.F.FreeRightAction DeRhamReciprocity.F.CosetEnum
 
 def Bd (e : ℤ) (μ : Multiset ℤ) : ℕ := (μ.map fun m => m.natAbs + (e - m).natAbs).sum
 
-theorem Bd_neg (e : ℤ) (μ : Multiset ℤ) : Bd e (μ.map (e - ·)) = Bd e μ := by
-  unfold Bd; rw [Multiset.map_map]; congr 1; apply Multiset.map_congr rfl; intro m _
-  simp only [Function.comp, sub_sub_cancel]; ring
-
 theorem Bd_le (e : ℤ) {μ : Multiset ℤ} {m : ℤ} (hm : m ∈ μ) : |m| ≤ (Bd e μ : ℤ) := by
   have h1 : m.natAbs + (e - m).natAbs ≤ Bd e μ :=
     Multiset.le_sum_of_mem (Multiset.mem_map_of_mem (fun m => m.natAbs + (e - m).natAbs) hm)
   rw [Int.abs_eq_natAbs]; omega
 
 variable {Γ X : Type*} [Group Γ]
-
-theorem weight_multiset_eq {act : X → Γ → X} (ha : IsFreeRightAction act) {W HL H H' : Subgroup Γ} {c : Γ} {n m m' : ℕ} [NeZero m] [NeZero m']
-    {σ : Fin m → Γ} {σ' : Fin m' → Γ} (dM : Dat W HL H c σ) (dM' : Dat W HL H' c σ')
-    (hm : m = 2 * n) (hm' : m' = 2 * Nat.factorial n) (hn : 1 ≤ n) (μ : X → Multiset ℤ) (e wθ f' : ℤ)
-    (hf' : f' = wθ - e + ∑ t : Fin (n - 1), ((t.val + 1 : ℕ) : ℤ))
-    (h1 : ∀ x, ∀ w ∈ HL, μ (act x w) = μ x) (h2 : ∀ x, ∀ w ∈ W, w ∉ HL → μ (act x w) = (μ x).map (e - ·))
-    (h3 : ∀ x, (μ x).Nodup ∧ Multiset.card (μ x) = n) :
-    ∃ aθ a' : X → ℤ, (∀ x, ∀ h ∈ H, aθ (act x h) = aθ x) ∧ (∀ x, aθ (act x c) = wθ - aθ x) ∧
-      (∀ x, ∀ h ∈ H', a' (act x h) = a' x) ∧ (∀ x, a' (act x c) = f' - a' x) ∧
-      ∀ x, sm (μ x) ((Finset.univ : Finset (Fin m')).val.map fun i => a' (act x (σ' i))) =
-          sm ((Finset.univ : Finset (Fin m)).val.map fun i => aθ (act x (σ i)) + cC n (Bd e (μ x)))
-            (WeightSumMultiset₂ n (Bd e (μ x))) ∧
-        (sm (μ x) ((Finset.univ : Finset (Fin m')).val.map fun i => a' (act x (σ' i)))).Nodup := by
-  set q := wθ - e
-  have hrp : ∀ x, (wf act W x ∈ HL → μ x = μ (rp act W x)) ∧
-      (wf act W x ∉ HL → μ x = (μ (rp act W x)).map (e - ·)) := by
-    intro x
-    have hx := wf_spec ha W x
-    constructor
-    · intro h; conv_lhs => rw [hx]
-      rw [h1 _ _ h]
-    · intro h; conv_lhs => rw [hx]
-      rw [h2 _ _ (wf_mem ha W x) h]
-  have hB : ∀ x, Bd e (μ (rp act W x)) = Bd e (μ x) := by
-    intro x
-    by_cases h : wf act W x ∈ HL
-    · rw [← (hrp x).1 h]
-    · rw [(hrp x).2 h, Bd_neg]
-  let tM : X → Multiset ℤ := fun r => (sm (μ r) (OffsetPairMultiset n (Bd e (μ r)) q)).map (fun z => z + -cC n (Bd e (μ r)))
-  let tW : X → Multiset ℤ := fun r => sm (OffsetPairMultiset n (Bd e (μ r)) q) (WeightSumMultiset₂ n (Bd e (μ r)))
-  have cM : ∀ r, Multiset.card (tM r) = m := by
-    intro r; simp only [tM]; rw [Multiset.card_map, card_sumset₃, card_Dm_eq_two, (h3 r).2, hm]; ring
-  have cW : ∀ r, Multiset.card (tW r) = m' := by
-    intro r; simp only [tW]; rw [card_sumset₃, card_Dm_eq_two, card_Sm_eq_factorial _ _ hn, hm']
-  obtain ⟨aθ, aH, ac, afib⟩ := gl ha dM tM cM wθ
-  obtain ⟨a', bH, bc, bfib⟩ := gl ha dM' tW cW f'
-  refine ⟨aθ, a', aH, ac, bH, bc, fun x => ?_⟩
-  set r := rp act W x
-  set B := Bd e (μ x)
-  have hBr : Bd e (μ r) = B := hB x
-  have fW : ((Finset.univ : Finset (Fin m')).val.map fun i => a' (act x (σ' i))) = sm (OffsetPairMultiset n B q) (WeightSumMultiset₂ n B) := by
-    rw [bfib x]
-    simp only [tW]; rw [hBr]
-    split_ifs
-    · rfl
-    · have e1 : f' = DeltaSum n B q + SetMax n B := by rw [hf', DeltaSum, setMax_eq]; ring
-      rw [e1, ← sm_map_sub, Dm_map_sub_eq_self, Sm_map_setMax_sub_eq_self]
-  have fM : ((Finset.univ : Finset (Fin m)).val.map fun i => aθ (act x (σ i)) + cC n B) = sm (μ x) (OffsetPairMultiset n B q) := by
-    have e0 : ((Finset.univ : Finset (Fin m)).val.map fun i => aθ (act x (σ i)) + cC n B) =
-        (((Finset.univ : Finset (Fin m)).val.map fun i => aθ (act x (σ i)))).map (· + cC n B) := by
-      rw [Multiset.map_map]; rfl
-    rw [e0, afib x]
-    simp only [tM]; rw [hBr]
-    split_ifs with h
-    · rw [Multiset.map_map, ← (hrp x).1 h]
-      conv_rhs => rw [← Multiset.map_id (sm (μ x) (OffsetPairMultiset n B q))]
-      apply Multiset.map_congr rfl; intro z _; simp
-    · rw [Multiset.map_map, Multiset.map_map, (hrp x).2 h]
-      conv_rhs => rw [← Dm_map_sub_eq_self n B q, sm_map_sub]
-      apply Multiset.map_congr rfl; intro z _
-      simp only [Function.comp, DeltaSum]; ring
-  rw [fW, fM, multisetSumset_assoc₂]
-  refine ⟨rfl, tot_nodup n B q hn (μ x) (h3 x).1 (fun m hm => Bd_le e hm)⟩
 
 end DeRhamReciprocity.F.BoundedWeights
 end

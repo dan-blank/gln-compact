@@ -70,16 +70,6 @@ theorem finset_inf (s : Finset κ) (h : ∀ k ∈ s, A.SubLim (S k) (S' k)) :
     rw [Finset.forall_mem_cons] at h
     simpa only [Finset.inf_cons] using h.1.inf (ih h.2)
 
-protected theorem iSup [Finite κ] (h : ∀ k, A.SubLim (S k) (S' k)) :
-    A.SubLim (fun i => ⨆ k, S k i) (⨆ k, S' k) := by
-  have := Fintype.ofFinite κ
-  simpa only [Finset.sup_univ_eq_iSup] using finset_sup .univ fun k _ => h k
-
-protected theorem iInf [Finite κ] (h : ∀ k, A.SubLim (S k) (S' k)) :
-    A.SubLim (fun i => ⨅ k, S k i) (⨅ k, S' k) := by
-  have := Fintype.ofFinite κ
-  simpa only [Finset.inf_univ_eq_iInf] using finset_inf .univ fun k _ => h k
-
 end Finite
 
 theorem tendsto_val (h : A.SubLim S S') : Tendsto (fun i => val (S i)) c.filter (𝓝 (val S')) :=
@@ -112,15 +102,6 @@ theorem relVal_le (h : A.SubLim S S') (k : A.SubLim T T')
 theorem dist_le (h : A.SubLim S S') (k : A.SubLim T T')
     (le : ∀ᶠ i in c.filter, dist (S i) (T i) ≤ a) : dist S' T' ≤ a :=
   le_of_tendsto (h.tendsto_dist k) le
-
-theorem le_iff (h : A.SubLim S S') (k : A.SubLim T T') :
-    S' ≤ T' ↔ Tendsto (fun i => relVal (S i) (T i)) c.filter (𝓝 0) :=
-  relVal_eq_zero_iff.symm.trans
-    ⟨fun eq => eq ▸ h.tendsto_relVal k, tendsto_nhds_unique (h.tendsto_relVal k)⟩
-
-theorem eq_iff (h : A.SubLim S S') (k : A.SubLim T T') :
-    S' = T' ↔ Tendsto (fun i => dist (S i) (T i)) c.filter (𝓝 0) :=
-  dist_eq_zero.symm.trans ⟨fun eq => eq ▸ h.tendsto_dist k, tendsto_nhds_unique (h.tendsto_dist k)⟩
 
 protected theorem le (h : A.SubLim S S') (k : A.SubLim T T') (le : ∀ᶠ i in c.filter, S i ≤ T i) :
     S' ≤ T' := relVal_nonpos_iff.1 (h.relVal_le k (le.mono fun _ => relVal_nonpos_iff.2))
@@ -256,19 +237,6 @@ theorem relVal_le (h : A.LatLim Y Y') (k : A.LatLim Z Z')
     (le : ∀ᶠ i in c.filter, relVal (Y i) (Z i) ≤ a * c.factor i) : relVal Y' Z' ≤ a :=
   le_of_tendsto_div (h.tendsto_relVal k) le
 
-theorem dist_le (h : A.LatLim Y Y') (k : A.LatLim Z Z')
-    (le : ∀ᶠ i in c.filter, dist (Y i) (Z i) ≤ a * c.factor i) : dist Y' Z' ≤ a :=
-  le_of_tendsto_div (h.tendsto_dist k) le
-
-theorem le_iff (h : A.LatLim Y Y') (k : A.LatLim Z Z') :
-    Y' ≤ Z' ↔ Tendsto (fun i => relVal (Y i) (Z i) / c.factor i) c.filter (𝓝 0) :=
-  relVal_eq_zero_iff.symm.trans
-    ⟨fun eq => eq ▸ h.tendsto_relVal k, tendsto_nhds_unique (h.tendsto_relVal k)⟩
-
-theorem eq_iff (h : A.LatLim Y Y') (k : A.LatLim Z Z') :
-    Y' = Z' ↔ Tendsto (fun i => dist (Y i) (Z i) / c.factor i) c.filter (𝓝 0) :=
-  dist_eq_zero.symm.trans ⟨fun eq => eq ▸ h.tendsto_dist k, tendsto_nhds_unique (h.tendsto_dist k)⟩
-
 protected theorem le (h : A.LatLim Y Y') (k : A.LatLim Z Z') (le : ∀ᶠ i in c.filter, Y i ≤ Z i) :
     Y' ≤ Z' := relVal_nonpos_iff.1 (h.relVal_le k (by simpa only [zero_mul, relVal_nonpos_iff]))
 
@@ -277,24 +245,13 @@ protected theorem eq (h : A.LatLim Y Y') (k : A.LatLim Z Z') (eq : ∀ᶠ i in c
 
 theorem unique (h : A.LatLim Y Y') (k : A.LatLim Y Z') : Y' = Z' := h.eq k (.of_forall fun _ => rfl)
 
-theorem limLat_eq (h : A.LatLim Y Y') : A.limLat Y = Y' :=
-  unique (Classical.epsilon_spec (p := A.LatLim Y) ⟨Y', h⟩) h
-
 theorem of_near (h : A.LatLim Y Y')
     (near : Tendsto (fun i => dist (Y i) (Z i) / c.factor i) c.filter (𝓝 0)) : A.LatLim Z Y' :=
   A.lat_congr h near
 
-protected theorem congr (h : A.LatLim Y Y') (eq : ∀ᶠ i in c.filter, Y i = Z i) : A.LatLim Z Y' :=
-  h.of_near (tendsto_nhds_of_eventually_eq (eq.mono fun _ eq => by simp [eq]))
-
 theorem of_boundedBy (k : D.Lim δ δ') (h : ∀ᶠ i in c.filter, (Y i).BoundedBy (δ i)) :
     A.LatLim Y (A.limLat Y) :=
   Classical.epsilon_spec (p := A.LatLim Y) (A.lat_exists_lim k h)
-
-theorem boundedBy (h : A.LatLim Y Y') (k : D.Lim δ δ')
-    (le : ∀ᶠ i in c.filter, (Y i).BoundedBy (δ i)) : Y'.BoundedBy δ' :=
-  ⟨k.nonneg (le.mono fun _ h => h.nonneg), (A.lat_o.vadd k.neg).le h (le.mono fun _ h => h.ge),
-    h.le (A.lat_o.vadd k) (le.mono fun _ h => h.le)⟩
 
 theorem exists_between (h : A.LatLim Y Y') (k : A.LatLim Z Z') {X' : E'.Lat}
     (h₁ : Y' ≤ X') (h₂ : X' ≤ Z') : ∃ X, A.LatLim X X' ∧ ∀ i, Y i ≤ Z i → Y i ≤ X i ∧ X i ≤ Z i := by
@@ -343,14 +300,6 @@ theorem red_le_red (hS : A.SubLim S S') (hT : A.SubLim T T') (k : D.Lim δ δ')
 theorem lengthMod_le (hS : A.SubLim S S') (hT : A.SubLim T T') (k : D.Lim δ δ')
     (le : ∀ᶠ i in c.filter, lengthMod (δ i) (S i) (T i) ≤ a * c.factor i) : lengthMod δ' S' T' ≤ a :=
   le_of_tendsto_div (hS.tendsto_lengthMod hT k) le
-
-theorem lengthMod_eq_zero (hS : A.SubLim S S') (hT : A.SubLim T T') (k : D.Lim δ δ')
-    (eq : ∀ᶠ i in c.filter, lengthMod (δ i) (S i) (T i) = 0) : lengthMod δ' S' T' = 0 :=
-  eq_of_tendsto_div (hS.tendsto_lengthMod hT k) (by simpa only [zero_mul])
-
-theorem contact_le (hS : A.SubLim S S') (hT : A.SubLim T T') (k : D.Lim δ δ')
-    (le : ∀ᶠ i in c.filter, contact (δ i) (S i) (T i) ≤ a * c.factor i) : contact δ' S' T' ≤ a :=
-  le_of_tendsto_div (hS.tendsto_contact hT k) le
 
 theorem contact_eq_zero (hS : A.SubLim S S') (hT : A.SubLim T T') (k : D.Lim δ δ')
     (eq : ∀ᶠ i in c.filter, contact (δ i) (S i) (T i) = 0) : contact δ' S' T' = 0 :=

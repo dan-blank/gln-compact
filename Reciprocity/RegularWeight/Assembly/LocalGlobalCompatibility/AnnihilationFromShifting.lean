@@ -25,9 +25,6 @@ theorem dnS_main : DnS := dnS_holds placeProjectionOrbitDecomposition_holds
 theorem killAOf_holds (hG : ∀ n, 0 < n → DeepLevelClassesAllTwists n) (hA : DnA) : KillAOf :=
   fun hHG hDX hTQ hTF hNu hAQ hAG hMC hTV hDQ hDS hGO =>
     AnnihilationAssembly.idealPowersAnnihilateCohomology_of_actions hG hA hHG hDX hTQ hTF hNu hAQ hAG hMC hTV hDQ hDS hGO
-theorem idealPowersAnnihilateCohomology_of_interior (hH : ∀ n, 0 < n → HGx n) (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) (hM : ModCore) (hO : GoodOf) : IdealPowersAnnihilateCohomology :=
-  killAOf_holds (deepG_of hI) dnA_holds hH (deepX_of hI) twQ_holds twF_holds (NormCharacterExistence.nuEx_holds NormCongruenceProof.normCg_holds)
-    glTaylorWilesActionExists_holds actG_holds hM topDegreeVanishing_holds dnQ_holds dnS_main hO
 end WeightedShifting
 end
 section

@@ -442,9 +442,6 @@ section
 
 namespace DeRhamReciprocity.F.FirstFieldsSplitting
 
-theorem existsFirstFieldsSplit_holds (hF : DeRhamReciprocity.F.FirstFieldsAndLabels.ExistsFirstFields) (hL : DeRhamReciprocity.F.FirstFieldsAndLabels.ExistsPlaceLabels) : DeRhamReciprocity.F.FirstFieldsSplitStatement.ExistsFirstFieldsSplit :=
-  DeRhamReciprocity.F.SplittingClausePreserved.existsFirstFieldsSplit_holds hF hL
-
 theorem filPre_of (hY : DeRhamReciprocity.F.RankTwoBlockExtension) (hK : DeRhamReciprocity.AvoidFieldsAndWitnesses) (hFl : PolarisedDeformation.K.Fl) (hL : DeRhamReciprocity.F.LocY) (hF : DeRhamReciprocity.F.FirstFieldsAndLabels.ExistsFirstFields)
     (hFL : DeRhamReciprocity.F.FirstFieldsAndLabels.ExistsPlaceLabels) (hZr : DeRhamReciprocity.F.LocY → DeRhamReciprocity.F.BlockMonodromySupport.BlockMonodromyNonzeroIff) : DeRhamReciprocity.F.FilPre :=
   DeRhamReciprocity.F.StagewiseFieldConstruction.filPre_of hY hK hFl hL (DeRhamReciprocity.F.SplittingClausePreserved.existsFirstFieldsSplit_holds hF hFL) hZr

@@ -236,9 +236,6 @@ theorem exists_localDataAtCoefficientField {L : Fld} {a : G → Ql l} {r r' : G 
 
 def HodgeTateGaloisInvariant (L : Fld) (ν : HodgeTateWeightFamily l) : Prop := ∀ (j : Qb →+* Ql l) (g : G), g ∈ Gal L → ν (j.comp (g : Qb →+* Qb)) = ν j
 
-def Blk (L : Fld) (r : G → BlockMatrix₃ (n₀ * mC) (Ql l)) (R S : Rep (n₀ * mC) (Ol l)) : Prop :=
-  ∀ g ∈ Gal L, (r g).toBlocks₁₁ = (gen R g).val ∧ (r g).toBlocks₂₂ = (gen S g).val
-
 namespace T
 def LocalDataOverEll : Prop := ∀ (l : ℕ) [Fact l.Prime] (n₀ mC : ℕ) (L : Fld) (B : Finset ℕ) (a : G → Ql l)
   (r r' : G → BlockMatrix₃ (n₀ * mC) (Ql l)) (R R' : Rep (n₀ * mC) (Ol l)) (ν ν' : HodgeTateWeightFamily l) (𝒞 : LocalRepCondition l (n₀ * mC)),

@@ -555,11 +555,6 @@ theorem pos_of_sign (hB : MonodromySignPosSemidef F) : UnipotentMonodromyPositiv
 
 end MonodromySchwarzBound
 
-open MonodromySchwarzBound in
-theorem MonodromySchwarzBound.disc_monodromy_of_schwarzMatrixBall (F : Type) [Field F] [NumberField F] [IsCMField F] (hS : SchwarzMatrixBall F) (hN : SquareZeroLogMonodromy F)
-    (hB : MonodromySignPosSemidef F) (hT : TrivialMonodromyRemovable F) : DiscMonodromyDichotomy F :=
-  disc_monodromy_of_positivity hS (trInt F) hN (pos_of_sign hB) hT
-
 end UnitaryCusps
 end
 end
@@ -1150,11 +1145,6 @@ theorem schwarzMatrixBall_of_schwarzOffDiagonal {F : Type} [Field F] [NumberFiel
 
 end MonodromySchwarzBound
 
-open MonodromySchwarzBound in
-theorem MonodromySchwarzBound.disc_monodromy_of_majorantPosDef (F : Type) [Field F] [NumberField F] [IsCMField F] (hO : SchwarzOffDiagonal F) (hM : MajorantPosDef)
-    (hN : SquareZeroLogMonodromy F) (hB : MonodromySignPosSemidef F) (hT : TrivialMonodromyRemovable F) : DiscMonodromyDichotomy F :=
-  disc_monodromy_of_positivity (schwarzMatrixBall_of_schwarzOffDiagonal hM hO) (trInt F) hN (pos_of_sign hB) hT
-
 end UnitaryCusps
 end
 end
@@ -1178,11 +1168,6 @@ theorem iso_plane (x : BlockIndex₅ → ℂ) (hx : ∀ i, x (Sum.inr i) = 0) : 
 theorem pair_mv {m : Type} [Fintype m] (A : Matrix BlockIndex₅ m ℂ) (x : BlockIndex₅ → ℂ) (c : m → ℂ) :
     star x ⬝ᵥ (A *ᵥ c) = star (Aᴴ *ᵥ x) ⬝ᵥ c := by
   rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose, Matrix.dotProduct_mulVec]
-
-theorem pair_mv' {m : Type} [Fintype m] (A : Matrix m BlockIndex₅ ℂ) (x : m → ℂ) (c : BlockIndex₅ → ℂ) :
-    star x ⬝ᵥ (A *ᵥ c) = star (Aᴴ *ᵥ x) ⬝ᵥ c := by
-  rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose, Matrix.dotProduct_mulVec]
-
 
 theorem splitForm_dotProduct_frame_mulVec (z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) (c : Fin IwahoriModel.Rank.r → ℂ) :
     star (z *ᵥ c) ⬝ᵥ (Sfm ℂ *ᵥ (z *ᵥ c)) = star c ⬝ᵥ ((zᴴ * Sfm ℂ * z) *ᵥ c) := by

@@ -1101,9 +1101,6 @@ def ClR {p n : ℕ} [Fact p.Prime] (μ : HodgeTateWeightFamily p) (σ : Fin (2 *
     TwoCl (fun j i => symPowerProductWeights₂ aθ an bn (fun t => t.val + 1) (j.comp (σ i : Qb →+* Qb))) S j₁ j₂ ∧
     TwoCl (fun j i => multisetSumset (μ j) {a' (j.comp (σ' i : Qb →+* Qb))}) S' j₁ j₂
 
-theorem cl_iff {p n : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K Y : Fld} {e : ℤ} {μ : HodgeTateWeightFamily p} {r : Rep n (Ol p)}
-    {b : Prop} (d : St4 ι K Y e μ r b) : Cl d ↔ ClR μ d.σ d.σ' d.aθ d.a' d.an d.bn := Iff.rfl
-
 def WeightChoiceWithClusters : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y →
   DworkFamily.IsRegularHodgeTate n μ → AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ →
   ∃ an bn : Fin (n - 1) → (Qb →+* Ql p) → ℤ, RankTwoBlockWeights K n an bn ∧ (∀ t j j', an t j = an t j' ∧ bn t j = bn t j') ∧

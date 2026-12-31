@@ -570,9 +570,6 @@ theorem bd_p (k : ℕ) : Bd 0 ((p : B0 p) ^ k) := by
 theorem bd_ppow {c k : ℕ} {b : B0 p} (h : Bd (c + k) b) : Bd c ((p : B0 p) ^ k * b) := by
   unfold Bd at *; rw [← mul_assoc, ← pow_add]; exact h
 theorem bd_ex (b : B0 p) : ∃ c, Bd c b := exists_small_prime_pow_mul b
-theorem bd_f {c : ℕ} {b : B0 p} (h : Bd c b) : Bd c (fB ℤ_[p] b) := by
-  have := BreuilKisin.FreenessAndGeneration.small_map_of_morphism (mφ p ℤ_[p]) h
-  unfold Bd; rwa [map_mul, map_pow, map_natCast] at this
 theorem bd_g (g : Γ p) {c : ℕ} {b : B0 p} (h : Bd c b) : Bd c (gB ℤ_[p] g b) := by
   have := BreuilKisin.FreenessAndGeneration.small_map_of_morphism (mσ ℤ_[p] g) h
   unfold Bd; rwa [map_mul, map_pow, map_natCast] at this
@@ -583,8 +580,6 @@ def MBd (c : ℕ) (M : Matrix (Fin n) (Fin n) (B0 p)) : Prop := ∀ i j, Bd c (M
 
 theorem matrixBound_mono₂ {c c' : ℕ} (h : c ≤ c') {M : Matrix (Fin n) (Fin n) (B0 p)} (hM : MBd c M) : MBd c' M :=
   fun i j => bd_mono h (hM i j)
-theorem matrixBound_add {c : ℕ} {M M' : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) (h' : MBd c M') : MBd c (M + M') :=
-  fun i j => bd_add (h i j) (h' i j)
 theorem matrixBound_mul {c c' : ℕ} {M M' : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) (h' : MBd c' M') :
     MBd (c + c') (M * M') := fun i j => by
   rw [Matrix.mul_apply]; exact bd_sum _ fun l _ => bd_mul (h i l) (h' l j)
@@ -592,7 +587,6 @@ theorem matrixBound_one : MBd 0 (1 : Matrix (Fin n) (Fin n) (B0 p)) := fun i j =
   rw [Matrix.one_apply]; split_ifs
   · exact bd_one
   · exact bd_zero 0
-theorem matrixBound_zero (c : ℕ) : MBd c (0 : Matrix (Fin n) (Fin n) (B0 p)) := fun _ _ => bd_zero c
 theorem matrixBound_pow {c : ℕ} {M : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) (k : ℕ) : MBd (k * c) (M ^ k) := by
   induction k with
   | zero => rw [pow_zero, zero_mul]; exact matrixBound_one
@@ -607,8 +601,6 @@ theorem exists_matrixBound (M : Matrix (Fin n) (Fin n) (B0 p)) : ∃ c, MBd c M 
   obtain ⟨c, hc⟩ := exists_forall_small_prime_pow_mul fun ij : Fin n × Fin n => M ij.1 ij.2
   exact ⟨c, fun i j => hc (i, j)⟩
 theorem matrixBound_map_padicInt (a : Matrix (Fin n) (Fin n) ℤ_[p]) : MBd 0 (a.map (aB ℤ_[p])) := fun _ _ => bd_int _
-theorem matrixBound_map_frobenius {c : ℕ} {M : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) : MBd c (M.map (fB ℤ_[p])) :=
-  fun i j => bd_f (h i j)
 theorem matrixBound_map_galois (g : Γ p) {c : ℕ} {M : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) : MBd c (M.map (gB ℤ_[p] g)) :=
   fun i j => bd_g g (h i j)
 
@@ -627,40 +619,11 @@ theorem polyBound_add {c : ℕ} {f g : SemistablePeriodRing₂ p ℤ_[p]} (hf : 
   rw [coeff_add]; exact bd_add (hf k) (hg k)
 theorem polyBound_mul {c c' : ℕ} {f g : SemistablePeriodRing₂ p ℤ_[p]} (hf : PBd c f) (hg : PBd c' g) : PBd (c + c') (f * g) := fun k => by
   rw [coeff_mul]; exact bd_sum _ fun x _ => bd_mul (hf _) (hg _)
-theorem polyBound_zero (c : ℕ) : PBd c (0 : SemistablePeriodRing₂ p ℤ_[p]) := fun k => by rw [coeff_zero]; exact bd_zero c
-theorem polyBound_sum {c : ℕ} {ι : Type} (s : Finset ι) {x : ι → SemistablePeriodRing₂ p ℤ_[p]} (h : ∀ i ∈ s, PBd c (x i)) :
-    PBd c (∑ i ∈ s, x i) := Finset.sum_induction _ _ (fun _ _ => polyBound_add) (polyBound_zero c) h
 theorem polyBound_pow {c : ℕ} {f : SemistablePeriodRing₂ p ℤ_[p]} (h : PBd c f) (k : ℕ) : PBd (k * c) (f ^ k) := by
   induction k with
   | zero => rw [pow_zero, zero_mul, ← C_1]; exact polyBound_C bd_one
   | succ k ih => rw [pow_succ, Nat.succ_mul]; exact polyBound_mul ih h
 
-def MatrixPolyBound (c : ℕ) (M : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])) : Prop := ∀ i j, PBd c (M i j)
-
-theorem matrixPolyBound_mono {c c' : ℕ} (h : c ≤ c') {M : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])} (hM : MatrixPolyBound c M) :
-    MatrixPolyBound c' M := fun i j => polyBound_mono h (hM i j)
-theorem matrixPolyBound_mul {c c' : ℕ} {M M' : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])} (h : MatrixPolyBound c M) (h' : MatrixPolyBound c' M') :
-    MatrixPolyBound (c + c') (M * M') := fun i j => by
-  rw [Matrix.mul_apply]; exact polyBound_sum _ fun l _ => polyBound_mul (h i l) (h' l j)
-theorem matrixPolyBound_add {c : ℕ} {M M' : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])} (h : MatrixPolyBound c M) (h' : MatrixPolyBound c M') :
-    MatrixPolyBound c (M + M') := fun i j => polyBound_add (h i j) (h' i j)
-theorem matrixPolyBound_smul {c c' : ℕ} {a : SemistablePeriodRing₂ p ℤ_[p]} (ha : PBd c a) {M : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])}
-    (h : MatrixPolyBound c' M) : MatrixPolyBound (c + c') (a • M) := fun i j => by
-  rw [Matrix.smul_apply, smul_eq_mul]; exact polyBound_mul ha (h i j)
-theorem matrixPolyBound_sum {c : ℕ} {ι : Type} (s : Finset ι) {M : ι → Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])}
-    (h : ∀ i ∈ s, MatrixPolyBound c (M i)) : MatrixPolyBound c (∑ i ∈ s, M i) := fun a b => by
-  rw [Matrix.sum_apply]; exact polyBound_sum _ fun i hi => h i hi a b
-theorem matrixPolyBound_map_C {c : ℕ} {M : Matrix (Fin n) (Fin n) (B0 p)} (h : MBd c M) : MatrixPolyBound c (M.map C) :=
-  fun i j => polyBound_C (h i j)
-theorem matrixPolyBound_pow {c : ℕ} {M : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])} (h : MatrixPolyBound c M) (k : ℕ) :
-    MatrixPolyBound (k * c) (M ^ k) := by
-  induction k with
-  | zero =>
-    rw [pow_zero, zero_mul]
-    have : (1 : Matrix (Fin n) (Fin n) (SemistablePeriodRing₂ p ℤ_[p])) = (1 : Matrix (Fin n) (Fin n) (B0 p)).map C :=
-      (Matrix.map_one _ (map_zero _) (map_one _)).symm
-    rw [this]; exact matrixPolyBound_map_C matrixBound_one
-  | succ k ih => rw [pow_succ, Nat.succ_mul]; exact matrixPolyBound_mul ih h
 end PeriodDenominatorBound
 end
 end SemistableCompatibility
@@ -945,17 +908,9 @@ theorem isBreuilKisinApproximable_neg {x : BdRPlus p} (hx : IsBreuilKisinApproxi
   have := isBreuilKisinApproximable_mul S hS (isBreuilKisinApproximable_intCast S hS (-1)) hx
   simpa using this
 
-theorem isBreuilKisinApproximable_sub {x y : BdRPlus p} (hx : IsBreuilKisinApproximable K u h x) (hy : IsBreuilKisinApproximable K u h y) : IsBreuilKisinApproximable K u h (x - y) := by
-  rw [sub_eq_add_neg]; exact isBreuilKisinApproximable_add S hS hx (isBreuilKisinApproximable_neg S hS hy)
-
 theorem isBreuilKisinApproximable_sum {ι : Type} (s : Finset ι) {x : ι → BdRPlus p} (hx : ∀ i ∈ s, IsBreuilKisinApproximable K u h (x i)) :
     IsBreuilKisinApproximable K u h (∑ i ∈ s, x i) :=
   Finset.sum_induction _ _ (fun _ _ => isBreuilKisinApproximable_add S hS) (by simpa using isBreuilKisinApproximable_intCast S hS (h := h) 0) hx
-
-theorem isBreuilKisinApproximable_pow {x : BdRPlus p} (hx : IsBreuilKisinApproximable K u h x) (n : ℕ) : IsBreuilKisinApproximable K u h (x ^ n) := by
-  induction n with
-  | zero => simpa using isBreuilKisinApproximable_intCast S hS (h := h) 1
-  | succ n ih => rw [pow_succ]; exact isBreuilKisinApproximable_mul S hS ih hx
 
 def MatrixApproximable {n : ℕ} (K : PadicCoeffField p) (u : Fl p) (h : ℕ) (M : Matrix (Fin n) (Fin n) (BdRPlus p)) : Prop :=
   ∀ i j, IsBreuilKisinApproximable K u h (M i j)
@@ -1539,9 +1494,6 @@ theorem poly_sep {R m n : Type} [CommRing R] [IsAdicComplete (Ideal.span {(p : R
     {X Y : Matrix m n R[X]} (h : ∀ k, DvdMatrix ((p : R[X]) ^ k) (X - Y)) : X = Y := by
   ext i j a
   exact sub_eq_zero.1 (by simpa using haus_dvd (p : R) fun k => p_pow_dvd_polynomial_iff_coeff.1 (h k i j) a)
-
-theorem p_pow_dvd_matrix_map_C {R m n : Type} [CommRing R] {k : ℕ} {X : Matrix m n R} (h : DvdMatrix ((p : R) ^ k) X) :
-    DvdMatrix ((p : R[X]) ^ k) (X.map C) := by simpa using h.map (p := p) (C : R →+* R[X])
 
 theorem p_pow_dvd_matrix_map_derivative {R m n : Type} [CommRing R] {k : ℕ} {X : Matrix m n R[X]} (h : DvdMatrix ((p : R[X]) ^ k) X) :
     DvdMatrix ((p : R[X]) ^ k) (X.map fun f => derivative f) := fun i j => by

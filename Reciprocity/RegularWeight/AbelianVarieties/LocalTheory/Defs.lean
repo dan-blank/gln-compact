@@ -82,13 +82,9 @@ def FrobeniusTwistData₃.Map {L : SplitPlaceIdempotents O W} {n : ℕ} {X X' Y 
 def HasHeightAndDimension (X : AbelianSchemeWithAction O R g) : Prop := ∀ w, L.HasKernelDegreeAtPlace w (L.mul X 1) (2 * Rank.r) ∧ ∀ X' (τ : L.FrobeniusTwistData₃ 1 X X'), L.HasKernelDegreeAtPlace w τ.F Rank.r
 def IsFrobeniusType (w : W) {X Y : AbelianSchemeWithAction O R g} (c : Cl.Pic X.X.A) (c' : Cl.Pic Y.X.A) (f : Hom X.X Y.X) : Prop :=
   L.IsIsogenyOfHeckeType w Rank.r c c' f ∧ ∀ X' (τ : L.FrobeniusTwistData₃ 1 X X'), L.Eqv w f τ.F
-def IsPhi (w : W) {X Y : AbelianSchemeWithAction O R g} (c : Cl.Pic X.X.A) (c' : Cl.Pic Y.X.A) (h : Hom X.X Y.X) : Prop :=
-  L.AtW w 1 c c' h ∧ ∀ X' (τ : L.FrobeniusTwistData₃ 2 X X'), L.Eqv w h τ.F
 section field
 variable {κ : Type} [Field κ]
 def IsOrdinaryAtPlace₂ (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := Nat.card {x : X.X.P κ // L.KernelAtPlace w (L.mul X 1) κ x} = L.l ^ Rank.r
-def Nil (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := ∃ n X', ∃ τ : L.FrobeniusTwistData₃ n X X', L.DividesAtPlace w (L.mul X' 1) τ.V
-def Bas (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := L.Nil w X ∧ L.Nil (L.c w) X
 def SSp (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := ∃ X', ∃ τ : L.FrobeniusTwistData₃ 2 X X', L.DividesAtPlace w (L.mul X 1) τ.F
 def LieAlgebraPart (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) : Submodule κ d.V :=
   ⨆ (D : d.V →ₗ[κ] d.V) (_ : Lie.IsDifferentialOf d d (End.h (X.i (L.e w))) D), LinearMap.range D
@@ -528,37 +524,6 @@ structure Tgt {O : Type} [CommRing O] [StarRing O] {R : Type} [CommRing R] {g : 
   c : Cl.Pic Y.X.A
   pol : IsPol Y c t
   f : Hom X.X Y.X
-def FinCl {O : Type} [CommRing O] [StarRing O] {R : Type} [CommRing R] {g : ℕ} {X : AbelianSchemeWithAction O R g} {t : ℕ}
-    (A : Tgt X t → Prop) : Prop :=
-  ∃ (ι : Type) (_ : Finite ι) (lab : Tgt X t → ι), ∀ y y', A y → A y' → lab y = lab y' → IsoBy y.c y'.c y.f y'.f
-def FiniteIsogenyType : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (r t : ℕ) (X : AbelianSchemeWithAction O κ g) (c : Cl.Pic X.X.A), ¬ L.l ∣ t → L.HasHeightAndDimension X → IsPol X c t →
-  L.IsOrdinaryAtPlace₂ w X → L.IsOrdinaryAtPlace₂ (L.c w) X → FinCl fun y : Tgt X t => L.AtW w r c y.c y.f
-def FrobeniusAtPlaceCalculus : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (R : Type) [CommRing R] [IsNoetherianRing R], (L.l : R) = 0 → ∀ (w : W) (t : ℕ) (X Y₁ Y₂ : AbelianSchemeWithAction O R g) (c : Cl.Pic X.X.A) (c₁ : Cl.Pic Y₁.X.A)
-  (c₂ : Cl.Pic Y₂.X.A), ¬ L.l ∣ t → IsPol X c t → IsPol Y₁ c₁ t → IsPol Y₂ c₂ t →
-  (∀ f₁ f₂, L.IsFrobeniusType w c c₁ f₁ → L.IsFrobeniusType w c c₂ f₂ → IsoBy c₁ c₂ f₁ f₂) ∧
-  (∀ f₁ f₂, L.IsPhi w c c₁ f₁ → L.IsPhi w c c₂ f₂ → IsoBy c₁ c₂ f₁ f₂) ∧
-  (IsLocalRing R → ∀ f₁ f₂, L.IsIsogenyOfHeckeType w (2 * Rank.r) c c₁ f₁ → L.IsIsogenyOfHeckeType w (2 * Rank.r) c c₂ f₂ → IsoBy c₁ c₂ f₁ f₂) ∧
-  (IsLocalRing R → ∀ (Y₃ : AbelianSchemeWithAction O R g) (c₃ : Cl.Pic Y₃.X.A) a₁ a₂ s, IsPol Y₃ c₃ t → L.IsFrobeniusType w c c₁ a₁ → L.IsFrobeniusType w c₁ c₂ a₂ →
-    L.IsIsogenyOfHeckeType w (2 * Rank.r) c₃ c₂ s → ∃ h, L.IsPhi w c c₃ h ∧ Hom.comp s h = Hom.comp a₂ a₁)
-inductive PhiIsogenyChain {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] (L : SplitPlaceIdempotents O W) {R : Type} [CommRing R] {g : ℕ}
-    (t : ℕ) (X : AbelianSchemeWithAction O R g) (c : Cl.Pic X.X.A) : List W → Tgt X t → Prop
-  | nil (h : IsPol X c t) : PhiIsogenyChain L t X c [] ⟨X, c, h, Hom.id X.X⟩
-  | cons (w : W) (ws : List W) (y : Tgt X t) (Z : AbelianSchemeWithAction O R g) (c' : Cl.Pic Z.X.A) (hp : IsPol Z c' t) (h : Hom y.Y.X Z.X) :
-      PhiIsogenyChain L t X c ws y → L.IsPhi w y.c c' h → PhiIsogenyChain L t X c (w :: ws) ⟨Z, c', hp, Hom.comp h y.f⟩
-def AllPhi : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (R : Type) [CommRing R] [IsNoetherianRing R], (L.l : R) = 0 → ∀ (t : ℕ) (X X' : AbelianSchemeWithAction O R g) (c : Cl.Pic X.X.A) (ws : List W) (y : Tgt X t)
-  (τ : L.FrobeniusTwistData₃ 2 X X'), ¬ L.l ∣ t → IsPol X c t → ws ≠ [] → ws.Nodup → (∀ w, w ∈ ws ↔ L.c w ∉ ws) → PhiIsogenyChain L t X c ws y →
-  IsoBy y.c (Cl.pbc τ.gA c) y.f (L.l ^ (ws.length - 1) • τ.F)
-def FrobeniusAtPlaceRecognition : Prop := ∀ (O : Type) [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (W : Type) [Fintype W]
-  (L : SplitPlaceIdempotents O W) (g : ℕ) (κ : Type) [Field κ] [IsAlgClosed κ], (L.l : κ) = 0 → ∀ (w : W) (t : ℕ) (X Y : AbelianSchemeWithAction O κ g) (c : Cl.Pic X.X.A) (c' : Cl.Pic Y.X.A), ¬ L.l ∣ t →
-  L.HasHeightAndDimension X → IsPol X c t → IsPol Y c' t →
-  (∀ f (d : X.X.Lie), L.IsIsogenyOfHeckeType w Rank.r c c' f → (L.IsFrobeniusType w c c' f ↔ L.TangentKernelAt w X d f = L.LieAlgebraPart w X d)) ∧
-  (∀ f, L.IsIsogenyOfHeckeType w Rank.r c c' f → L.IsOrdinaryAtPlace₂ w X → (L.IsFrobeniusType w c c' f ↔ ∀ x : X.X.P κ, L.KernelAtPlace w f κ x → x = 0)) ∧ True ∧ True
-def LangFixedBasis : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (p f n : ℕ) (V : Type) [AddCommGroup V] [Module κ V]
-  [Module.Finite κ V] (Φ : V →+ V), p.Prime → (p : κ) = 0 → 0 < f → Module.finrank κ V = n → Function.Injective Φ →
-  (∀ (a : κ) v, Φ (a • v) = a ^ p ^ f • Φ v) → ∃ b : Module.Basis (Fin n) κ V, ∀ i, Φ (b i) = b i
 end IwahoriModel
 end
 end
@@ -651,14 +616,6 @@ def IsHeckeMap {D : Dat k} {i j : Lev D} {K : Type} [Field K] {s₀ : 𝓞 k →
 def EtFor : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (M : ℕ) (hM : 0 < M)
   (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K) (S : Sh (i.full M hM) s₀) (S' : Sh i s₀),
   Function.Injective s₀ → ∃ a, IsHeckeMap S S' 1 a ∧ IsFinite a ∧ Etale a ∧ Surjective a
-def HeckeFull : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i j : Lev D) (δ : D.G),
-  ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ∀ (K : Type) [Field K] [CharZero K] (s₀ : 𝓞 k →+* K)
-    (S : Sh (i.full M hM) s₀) (S' : Sh j s₀), Function.Injective s₀ → IsProper S'.f → ∃ a, IsHeckeMap S S' δ a
-def HeckeMap : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (K : Type) [Field K] [CharZero K]
-  (s₀ : 𝓞 k →+* K), Function.Injective s₀ → (∀ (i : Lev D) (S : Sh i s₀), IsProper S.f) →
-  ∀ (i j : Lev D) (δ : D.G) (S : Sh i s₀) (S' : Sh j s₀), (∀ a ∈ i.K, δ⁻¹ * a * δ ∈ j.K) →
-  ∃ a, IsHeckeMap S S' δ a ∧ IsFinite a ∧ Etale a ∧ Surjective a ∧ ∀ a', IsHeckeMap S S' δ a' → a' = a
-
 def ExtObj : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (O : Type) [CommRing O]
   [IsDomain O] [IsDiscreteValuationRing O] [CharZero O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
   (u : NaiveModuliObject i K) (Y : AbS O D.g) (gY : u.X.A ⟶ Y.A), IsUnit (i.n : O) → IsUnit (i.t : O) →
@@ -971,12 +928,6 @@ export _root_.UnitaryShimuraModels.Adm (isUnit_of_ne_zero)
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {R : Type} [CommRing R] (s : 𝓞 k →+* R)
   {E : Type} [Ring E] [Algebra R E] (ρ : D.O →+* E)
 
-theorem a_rel : (D.a : D.O) * D.a - D.t₀ * D.a + D.m₀ = 0 := by
-  have h1 : star (D.a : D.O) = D.t₀ - D.a := eq_sub_of_add_eq' D.a_tr
-  have h2 := D.a_mul_star
-  rw [h1, mul_sub, ← Int.cast_comm] at h2
-  rw [← h2]; abel
-
 theorem quad_rel : aeval (ρ D.α) (∏ j, (X - C (s (D.τ j D.α)))) = 0 := by
   have h : (∏ j, (X - C (s (D.τ j D.α)))) = D.pol.map (Int.castRingHom R) := by
     rw [show Int.castRingHom R = s.comp (Int.castRingHom (𝓞 k)) from RingHom.ext_int _ _, ← Polynomial.map_map,
@@ -984,19 +935,6 @@ theorem quad_rel : aeval (ρ D.α) (∏ j, (X - C (s (D.τ j D.α)))) = 0 := by
     simp
   rw [h, ← algebraMap_int_eq, aeval_map_algebraMap]
   exact (Polynomial.aeval_algHom_apply ρ.toIntAlgHom D.α D.pol).trans (by rw [D.pol_α, map_zero])
-
-theorem z_rel [Algebra ℚ R] (j : D.I) : ∃ Q : R[X],
-    (ρ D.α - algebraMap R E (s (D.τ j D.α))) * aeval (ρ D.α) Q = 0 ∧ IsUnit (Q.eval (s (D.τ j D.α))) := by
-  refine ⟨∏ j' ∈ Finset.univ.erase j, (X - C (s (D.τ j' D.α))), ?_, ?_⟩
-  · have h := _root_.IwahoriModel.SG.Adm.quad_rel D s ρ
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j), map_mul, map_sub, aeval_X, aeval_C] at h
-    exact h
-  · have h : eval (s (D.τ j D.α)) (∏ j' ∈ Finset.univ.erase j, (X - C (s (D.τ j' D.α)))) =
-        s (∏ j' ∈ Finset.univ.erase j, (D.τ j D.α - D.τ j' D.α)) := by
-      simp [eval_prod, map_prod]
-    rw [h]
-    exact isUnit_of_ne_zero s _ (Finset.prod_ne_zero_iff.mpr fun j' hj' =>
-      sub_ne_zero.mpr fun h => (Finset.ne_of_mem_erase hj') (D.sep h).symm)
 
 end Adm
 end SG

@@ -72,12 +72,6 @@ theorem twistedDual_val (e : ℤ) (ρ : LRep p n) (g : Γ p) :
   rw [duL, Units.val_mul, Matrix.smul_eq_diagonal_mul]
   rfl
 
-theorem jordanType_du (hW : T.WeilDeligneLaws p) (hP : T.PurityLaws p) (ι : Qp p ≃+* ℂ) {H H' : Subgroup (Γ p)} {ρ ρ' : LRep p n}
-    {J J' : Matrix (Fin n) (Fin n) ℤ} (e₀ : ℤ) (s : Γ p) (Y : GL (Fin n) (Qp p))
-    (e : ∀ g ∈ H', ρ' g = Y * duL e₀ ρ (s⁻¹ * g * s) * Y⁻¹) (h : TyL J H ρ) (h' : TyL J' H' ρ') (d : ℕ) :
-    rkJ J d = rkJ J' d :=
-  rank_pow_eq_of_jordanType_conj hW hP ι s Y e ((hP.dual ι 0 n H ρ (duL e₀ ρ) e₀ fun g _ => twistedDual_val e₀ ρ g).2.2 J h) h' d
-
 end JordanTypeConjugationDual
 end SemistableCompatibility
 end
@@ -415,24 +409,6 @@ theorem deRhamWeights_induced {N D : ℕ} {I : Type} [Fintype I] {L M : Fld} {σ
     (hspl : ∀ Q : Ideal Zb, Q.IsMaximal → (p : Zb) ∈ Q → loc L Q ≤ Gal M) (hZ : DrW M ν Z) :
     DrW L (inducedWeights σ ν) B :=
   fun P hP hp => DeRhamReciprocity.N.InducedRepProperties.InducedDeRham.deRham_induced L M σ e Z B hR hB hspl ν (fun Q hQ hq => hZ Q hQ hq) P hP hp fL
-
-theorem symPowerProductJordanType_cast {s s' D : ℕ} (hs : s' = s) (M : Fld) (P : Ideal Zb) {Y' : Fin s' → Rep 2 (Ol p)}
-    {Y : Fin s → Rep 2 (Ol p)} {k' : Fin s' → ℕ} {k : Fin s → ℕ} (hY : ∀ t, Y' t = Y (Fin.cast hs t))
-    (hk : ∀ t, k' t = k (Fin.cast hs t)) : symPowerProductJordanType M P Y' k' D = symPowerProductJordanType M P Y k D := by
-  subst hs
-  have eOne : Y' = Y := funext fun t => by simpa using hY t
-  have e2 : k' = k := funext fun t => by simpa using hk t
-  rw [eOne, e2]
-
-theorem symPowerProductWeights₂_cast {s s' : ℕ} (hs : s' = s) (aθ : (Qb →+* Ql p) → ℤ) {a' b'' : Fin s' → (Qb →+* Ql p) → ℤ}
-    {a b : Fin s → (Qb →+* Ql p) → ℤ} {k' : Fin s' → ℕ} {k : Fin s → ℕ} (ha : ∀ t, a' t = a (Fin.cast hs t))
-    (hb : ∀ t, b'' t = b (Fin.cast hs t)) (hk : ∀ t, k' t = k (Fin.cast hs t)) :
-    symPowerProductWeights₂ aθ a' b'' k' = symPowerProductWeights₂ aθ a b k := by
-  subst hs
-  have eOne : a' = a := funext fun t => by simpa using ha t
-  have e2 : b'' = b := funext fun t => by simpa using hb t
-  have e3 : k' = k := funext fun t => by simpa using hk t
-  rw [eOne, e2, e3]
 
 end ProductTypeAndWeightsCast
 end SemistableCompatibility

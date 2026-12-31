@@ -27,19 +27,12 @@ theorem WtOf.mono {d e : ℤ} {f : MvPowerSeries ι B} (h : d ≤ e) (hf : WtOf 
 
 theorem WtOf.zero (d : ℤ) : WtOf ϖ w d (0 : MvPowerSeries ι B) := fun m => by simp
 
-theorem WtOf.add {d : ℤ} {f g : MvPowerSeries ι B} (hf : WtOf ϖ w d f) (hg : WtOf ϖ w d g) :
-    WtOf ϖ w d (f + g) := fun m => by rw [map_add]; exact dvd_add (hf m) (hg m)
-
 theorem WtOf.sum {κ : Type} {s : Finset κ} {d : ℤ} {f : κ → MvPowerSeries ι B}
     (h : ∀ i ∈ s, WtOf ϖ w d (f i)) : WtOf ϖ w d (∑ i ∈ s, f i) := fun m => by
   rw [map_sum]; exact Finset.dvd_sum fun i hi => h i hi m
 
 theorem WtOf.zsmul {d : ℤ} {f : MvPowerSeries ι B} (hf : WtOf ϖ w d f) (z : ℤ) : WtOf ϖ w d (z • f) :=
   fun m => by rw [map_zsmul, zsmul_eq_mul]; exact Dvd.dvd.mul_left (hf m) _
-
-theorem WtOf.C_mul {d : ℤ} {f : MvPowerSeries ι B} (hf : WtOf ϖ w d f) (r : B) :
-    WtOf ϖ w d (MvPowerSeries.C r * f) :=
-  fun m => by rw [MvPowerSeries.coeff_C_mul]; exact Dvd.dvd.mul_left (hf m) _
 
 theorem WtOf.mul {d e : ℤ} {f g : MvPowerSeries ι B} (hf : WtOf ϖ w d f) (hg : WtOf ϖ w e g) :
     WtOf ϖ w (d + e) (f * g) := fun m => by
@@ -90,9 +83,6 @@ theorem of_wtB {d : ℕ} {f : MvPowerSeries ι B} (h : HasWeightedBound ϖ w d f
   refine (pow_dvd_pow _ ?_).trans this
   omega
 
-theorem wtB_of_wtOf {d : ℕ} {f : MvPowerSeries ι B} (h : WtOf ϖ w d f) : HasWeightedBound ϖ w d f := fun m => by
-  refine Ideal.mem_span_singleton.mpr ((pow_dvd_pow _ ?_).trans (h m))
-  omega
 end
 
 end PhiModuleTheory.O.OffsetWeightedBounds

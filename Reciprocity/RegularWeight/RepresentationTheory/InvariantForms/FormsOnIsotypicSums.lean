@@ -1106,9 +1106,6 @@ variable {p n : ℕ} [Fact p.Prime]
 
 def HasIntegralEntries₄ (M : Matrix (Fin n) (Fin n) (Ql p)) : Prop := ∀ i j, M i j ∈ Ol p
 
-theorem hasIntegralEntries_mul {M N : Matrix (Fin n) (Fin n) (Ql p)} (hM : HasIntegralEntries₄ M) (hN : HasIntegralEntries₄ N) : HasIntegralEntries₄ (M * N) :=
-  fun i j => by rw [Matrix.mul_apply]; exact sum_mem fun k _ => mul_mem (hM i k) (hN k j)
-
 theorem intg_smul_of_mem {s : Ql p} (hs : s ∈ Ol p) {M : Matrix (Fin n) (Fin n) (Ql p)} (hM : HasIntegralEntries₄ M) :
     HasIntegralEntries₄ (s • M) :=
   fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hs (hM i j)

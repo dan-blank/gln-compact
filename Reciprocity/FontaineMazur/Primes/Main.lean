@@ -36,10 +36,6 @@ theorem abs_sum_law_mul_sub_le : ∃ C > 0, ∀ (f : Gal(F/ℚ) → ℝ) (B X Y 
     X ≤ Y → |∑ p ∈ between X Y, log p / p * ∑ g, law F p g * f g - (𝔼 g, f g) * log (Y / X)| ≤
       C * B * X ^ (-(1 / 20) : ℝ) := abs_sum_mul_sub_le (hasDensity_law F)
 
-theorem hasDensity_sum_law_mul {f : Gal(F/ℚ) → ℝ} (hf : ∀ g, f g ∈ Set.Icc 0 1) (pos : 0 < 𝔼 g, f g) :
-    HasDensity (fun p => ∑ g, law F p g * f g) (𝔼 g, f g) (1 / 20) :=
-  hasDensity_sum_mul (hasDensity_law F) (sum_law_le_one F ·) hf pos
-
 theorem tendsto_tsum_law_mul (bad : Finset ℕ) {D : Gal(F/ℚ) → ℝ → ℝ} (hD : ∀ g, Continuous (D g))
     (hs : ∀ g, HasCompactSupport (D g)) :
     Tendsto (fun x => ∑' p : ℕ, if p ∈ bad then 0 else log p / p * ∑ g, law F p g * D g (x - log p))

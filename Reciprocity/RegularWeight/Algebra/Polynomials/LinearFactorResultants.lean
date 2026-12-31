@@ -376,8 +376,6 @@ lemma exists_prim (N : ℕ) (hN : 0 < N) : ∃ ζ : Qb, IsPrimitiveRoot ζ N := 
     (Polynomial.degree_cyclotomic_pos N Qb hN).ne'
   exact ⟨ζ, (Polynomial.isRoot_cyclotomic_iff).1 hζ⟩
 
-lemma smul_coe (g : G) (x : Zb) : ((g • x : Zb) : Qb) = g (x : Qb) := rfl
-
 lemma card_ne_zero {F : Fld} {P : Ideal Zb} {φ : G} (h : IsFrob F P φ) (hP : P ≠ ⊤) :
     Nat.card (𝓞 F ⧸ P.under (𝓞 F)) ≠ 0 := by
   intro h0

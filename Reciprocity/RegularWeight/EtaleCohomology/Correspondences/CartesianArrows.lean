@@ -602,14 +602,6 @@ theorem exists_cartesian_inverse₂ {X : SmallScheme₂} {M M' : D Λ X} {α : D
   refine ⟨β, DerivedArrowOver.IsCartesianOfDegree.of_comp (Category.id_comp _) (add_zero 0) ?_ hα, hβ⟩
   rw [hβ]; exact DerivedArrowOver.id_isCartesianOfDegree _
 
-theorem isCartesian_of_comp_cancel {X Y : SmallScheme₂} {f : X ⟶ Y} {M M' : D Λ X} {K : D Λ Y} {α : DerivedArrowOver (𝟙 X) 0 M M'} (hα : α.IsCartesianOfDegree)
-    {ψ : DerivedArrowOver f 0 M' K} (h : (α.comp ψ f 0).IsCartesianOfDegree) : ψ.IsCartesianOfDegree := by
-  obtain ⟨β, hβ, hβα⟩ := exists_cartesian_inverse₂ hα
-  have e : ψ = β.comp (α.comp ψ f 0) f 0 := by
-    rw [← DerivedArrowOver.comp_assoc β α ψ (Category.id_comp _) (Category.id_comp _) (Category.id_comp _) (add_zero 0)
-      (add_zero 0) (add_zero 0), hβα, DerivedArrowOver.id_comp]
-  rw [e]; exact hβ.comp h (Category.id_comp _) (add_zero 0)
-
 theorem isCartesianOfDegree_comp_of_cartesian {X Y : SmallScheme₂} {f : X ⟶ Y} {M M' : D Λ X} {K K' : D Λ Y} {c : DerivedArrowOver f 0 M K} {c' : DerivedArrowOver f 0 M' K}
     (hc : c.IsCartesianOfDegree) (hc' : c'.IsCartesianOfDegree) {r : DerivedArrowOver (𝟙 Y) 0 K K'} (h : (c.comp r f 0).IsCartesianOfDegree) : (c'.comp r f 0).IsCartesianOfDegree := by
   obtain ⟨α, hα⟩ := (hc.bij (𝟙 X) f (Category.id_comp _) 0 0 rfl M').2 c'

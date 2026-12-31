@@ -207,9 +207,6 @@ def cut (hK : ∀ k ∈ K, j k ∈ KP) (q : J → 𝒬) (hq : ∀ i h, j h * q i
     rw [map_mul, mul_assoc, hq, ← mul_assoc]
     exact triv_mem.1 f.2 _ (hK k hk) _⟩) (fun f f' => rfl)
 
-theorem cut_val (hK : ∀ k ∈ K, j k ∈ KP) (q : J → 𝒬) (hq : ∀ i h, j h * q i = q i * j h) (f : Fn b N) (g : 𝒢) (i : J) :
-    (cut (a := a) hK q hq f).val g i = f.val (j g * q i) := rfl
-
 theorem kill_one (K : Subgroup 𝒢) (KP : Subgroup 𝒬) (j : 𝒢 →* 𝒬) (ι : Γ →* 𝒢) (ιP : Qg →* 𝒬) (e : Γ →* Qg)
     (b : (Level.triv S KP).Act T) (a : (Level.triv S K).Act T₁) (f₁ : T₁ →+* T) (q : J → 𝒬)
     (he : Function.Injective e) (hι : ∀ γ, ιP (e γ) = j (ι γ))

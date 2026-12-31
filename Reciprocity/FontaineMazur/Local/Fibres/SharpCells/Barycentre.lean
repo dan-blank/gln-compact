@@ -190,11 +190,6 @@ theorem htLE_stepEta (hM : 0 ≤ M) : HtLE (T.stepEta z X) (25 * (M + 1) ^ 4 * X
   rw [Step.coe_toNNReal_inv_frequency, inv_mul_le_iff₀ X.frequency_pos₂]
   linarith [pow_le_pow_left₀ ((EuclideanCone.norm_nonneg _).trans (norm_barycentre_le apart id)) (h.sum_size_le T X hM) 2]
 
-theorem mean_stepEta : (T.stepEta z X).mean = 0 := by
-  rw [h.stepEta_eq, mean_smul, Sites.simpleCentre,
-    mean_barycentre (T.apart_fibres _ (T.integrable_stripDepth ..) (T.stripDepth_nonneg _ _ _)), Finset.sum_eq_zero, mul_zero]
-  exact SimpleFunc.forall_mem_range.2 fun v => by simp [(h.value _).mean_eq]
-
 end IsStepMarking
 
 end FontaineMazurTheory.Local

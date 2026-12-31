@@ -235,8 +235,6 @@ end IsLower
 
 namespace IsUpper
 
-theorem approx (h : m.IsUpper Z K) (c : m.Choice) : S.IsApprox fun i => K i _ (c.v i) := (h.choose_spec.2 c).approx
-
 theorem near (h : m.IsUpper Z K) (s : S.Short fun i => dist (Z i) (Z' i)) : m.IsUpper Z' K :=
   h.imp fun _ h => ⟨s.dist_symm.dist_trans h.1, h.2⟩
 

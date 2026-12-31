@@ -528,8 +528,6 @@ abbrev cQ : Qp p →+* ℂ_[p] := algebraMap (Qp p) ℂ_[p]
 
 theorem algClosureToComplex_eq_coe (a : Qp p) : cQ a = (a : ℂ_[p]) := (PadicComplex.coe_eq p a).symm
 
-theorem eq_of_cQ_eq {a b : Qp p} (h : cQ a = cQ b) : a = b := (cQ (p := p)).injective h
-
 theorem galois_algClosureToComplex (g : Γ p) (a : Qp p) : σC g (cQ a) = cQ (g a) := by
   rw [algClosureToComplex_eq_coe, algClosureToComplex_eq_coe, σC_coe]
 

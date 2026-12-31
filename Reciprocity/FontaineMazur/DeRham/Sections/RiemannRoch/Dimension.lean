@@ -248,10 +248,6 @@ theorem excess_le_val (room : ∑ i ∈ s, a i * deg (D i) ≤ d) :
 variable (hL : IsDivisor L) (avoids : ∀ i ∈ s, ∀ x, L x = 0 ∨ D i x = 0)
 include hL avoids
 
-theorem farRank_nonpos :
-    X.farRank d S t (t.left (S L) ⊓ s.inf fun i => condition t S (D i) (y i)) ((farLat X V s D y).hn.step (deg L - d)) ≤ 0 :=
-  farRank_step_nonpos m h t X hL (by simp [cap_disjoint m X hL avoids])
-
 theorem val_le : d * val (t.left (S L) ⊓ s.inf fun i => condition t S (D i) (y i)) ≤
     slopeExcess (farLat X V s D y).deg ⊥ ⊤ (deg L - d) := by
   refine ge_of_tendsto ((continuous_excess _).continuousWithinAt (s := Set.Iio (deg L - d))) ?_

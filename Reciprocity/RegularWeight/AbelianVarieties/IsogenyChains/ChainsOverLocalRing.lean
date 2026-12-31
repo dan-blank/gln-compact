@@ -285,8 +285,6 @@ def ptS {Y : AbelianSchemeWithAction O κ g} {Z : AbS κ g} (V : Hom Y.X Z) (w :
     have h0 := (IwahoriModel.AdelicLattices.LevelSubgroupIntegrality.isGrp_kernelAt_over_field L Y w V) κ
     have := h0.2 0 x h0.1 hx
     rwa [zero_sub] at this
-theorem mem_ptS {Y : AbelianSchemeWithAction O κ g} {Z : AbS κ g} (V : Hom Y.X Z) (w : W) (y : Y.X.P κ) :
-    y ∈ ptS L V w ↔ L.KernelAtPlace w V κ y := Iff.rfl
 variable (L) in
 def kernelTangentSubmodule {Y : AbelianSchemeWithAction O κ g} {Z : AbS κ g} (V : Hom Y.X Z) (w : W) (d : Y.X.Lie) : Submodule κ d.V where
   carrier := {v | TanIn d (L.KernelAtPlace w V) v}
@@ -307,91 +305,6 @@ def kernelTangentSubmodule {Y : AbelianSchemeWithAction O κ g} {Z : AbS κ g} (
     exact kernelAt_map V w (scale₃ c) (hv dualNumberEpsIdeal_mul_self)
 theorem mem_kernelTangentSubmodule {Y : AbelianSchemeWithAction O κ g} {Z : AbS κ g} (V : Hom Y.X Z) (w : W) (d : Y.X.Lie) (v : d.V) :
     v ∈ kernelTangentSubmodule L V w d ↔ TanIn d (L.KernelAtPlace w V) v := Iff.rfl
-end
-section
-variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] {W : Type} [Fintype W]
-  {L : SplitPlaceIdempotents O W} {g : ℕ} {κ : Type} [Field κ] [IsAlgClosed κ]
-  {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-theorem gen_bound (K : LocalIsogenyCalculus) (hl : (L.l : κ) = 0) {X : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g} (D : SquareZeroDeformation L X) (w : W)
-    (hrk : L.HasHeightAndDimension D.X₀) : ∃ G : List (D.X₀'.X.P (DualNumber κ)), G.length ≤ Rank.r ∧ (∀ x₁ ∈ G, L.KernelAtPlace w D.τ₀.V _ x₁) ∧
-      ∀ I : Ideal (TrivSqZeroExt κ M), (∀ x₁ ∈ G, ∀ (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A]
-        [Algebra κ A] [IsScalarTower κ (TrivSqZeroExt κ M) A] (x : D.X'.X.P A) (ψ : DualNumber κ →ₐ[κ] A),
-        I ≤ RingHom.ker (algebraMap _ A) → (P.map D.X₀'.X ψ x₁).1 = x.1 ≫ D.k → Hom.app D.τ.V _ x = 0) →
-      D.KillsTangentKernel w I := by
-  obtain ⟨d⟩ := (UnitaryShimuraModels.lieEx_holds κ g D.X₀'.X).1
-  have hN : L.HasKernelDegreeAtPlace w D.τ₀.V Rank.r := by
-    have := (((rank_calculus_of_localIsogenyCalculus K) O W L g κ hl D.X₀).2 hrk).2.2 w 1 D.X₀' D.τ₀
-    simpa using this.2.1
-  have fs := K.fs κ g D.X₀'.X d _ _ hN
-  have : Finite (ptS L D.τ₀.V w) := fs.2.1
-  haveI : Fact L.l.Prime := ⟨L.prime⟩
-  have hk : ∀ h : ptS L D.τ₀.V w, L.l • h = 0 := fun h => Subtype.ext (by
-    rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero]; exact kill_l K hl w D.τ₀ h.2)
-  obtain ⟨e, bH, hcard, hgen⟩ := gens_ex L.l (ptS L D.τ₀.V w) hk
-  let bT := Module.finBasis κ (kernelTangentSubmodule L D.τ₀.V w d)
-  have hli : LinearIndependent κ (fun i => (bT i : d.V)) :=
-    bT.linearIndependent.map' (kernelTangentSubmodule L D.τ₀.V w d).subtype (Submodule.ker_subtype _)
-  have hob := OrdinaryTangentBound.ord_bound K hl w D.τ₀ hrk d _ hli (fun i => (bT i).2)
-  have hes : e + Module.finrank κ (kernelTangentSubmodule L D.τ₀.V w d) ≤ Rank.r := by
-    have h2 : L.l ^ (e + Module.finrank κ (kernelTangentSubmodule L D.τ₀.V w d)) ≤ L.l ^ Rank.r := by
-      rw [pow_add, ← hcard]; exact hob
-    exact (Nat.pow_le_pow_iff_right L.prime.one_lt).1 h2
-  refine ⟨List.ofFn (fun i => P.map D.X₀'.X (iota κ) (bH i : D.X₀'.X.P κ)) ++
-    List.ofFn (fun j => tv d (bT j : d.V)), ?_, ?_, ?_⟩
-  · simp only [List.length_append, List.length_ofFn]; exact hes
-  · intro x₁ hx
-    rw [List.mem_append, List.mem_ofFn, List.mem_ofFn] at hx
-    rcases hx with ⟨i, rfl⟩ | ⟨j, rfl⟩
-    · exact kernelAt_map _ w (iota κ) (bH i).2
-    · exact (mem_kernelTangentSubmodule _ w d _).1 (bT j).2 dualNumberEpsIdeal_mul_self
-  · intro I hG
-    have hS : ∀ x₁ ∈ List.ofFn (fun i => P.map D.X₀'.X (iota κ) (bH i : D.X₀'.X.P κ)) ++
-        List.ofFn (fun j => tv d (bT j : d.V)), x₁ ∈ gdS D I :=
-      fun x₁ hx => (cond_iff D I x₁).1 (fun A _ _ _ _ x ψ hI hx' => hG x₁ hx A x ψ hI hx')
-    have hc : ∀ y : ptS L D.τ₀.V w, P.map D.X₀'.X (iota κ) (y : D.X₀'.X.P κ) ∈ gdS D I := by
-      let S' : AddSubgroup (ptS L D.τ₀.V w) :=
-        { carrier := {y | P.map D.X₀'.X (iota κ) (y : D.X₀'.X.P κ) ∈ gdS D I}
-          zero_mem' := by
-            show P.map D.X₀'.X (iota κ) 0 ∈ gdS D I
-            rw [map_zero]; exact (gdS D I).zero_mem
-          add_mem' := fun {y y'} hy hy' => by
-            show P.map D.X₀'.X (iota κ) ((y : D.X₀'.X.P κ) + y') ∈ gdS D I
-            rw [map_add]; exact (gdS D I).add_mem hy hy'
-          neg_mem' := fun {y} hy => by
-            show P.map D.X₀'.X (iota κ) (-(y : D.X₀'.X.P κ)) ∈ gdS D I
-            rw [map_neg]; exact (gdS D I).neg_mem hy }
-      exact hgen S' (fun i => hS _ (List.mem_append_left _ (List.mem_ofFn.2 ⟨i, rfl⟩)))
-    have ht : ∀ v ∈ kernelTangentSubmodule L D.τ₀.V w d, tv d v ∈ gdS D I := by
-      let T' : Submodule κ (kernelTangentSubmodule L D.τ₀.V w d) :=
-        { carrier := {v | tv d (v : d.V) ∈ gdS D I}
-          zero_mem' := by
-            show tv d 0 ∈ gdS D I
-            rw [tangentPoint_zero]; exact (gdS D I).zero_mem
-          add_mem' := fun {v v'} hv hv' => by
-            show tv d ((v : d.V) + v') ∈ gdS D I
-            rw [tangentPoint_add]; exact (gdS D I).add_mem hv hv'
-          smul_mem' := fun c v hv => by
-            show tv d (c • (v : d.V)) ∈ gdS D I
-            rw [← tangentPoint_smul]; exact isCompatibleDualPoint_map D I hv _ }
-      have htop : T' = ⊤ := by
-        rw [eq_top_iff, ← bT.span_eq, Submodule.span_le]
-        rintro _ ⟨j, rfl⟩
-        exact hS _ (List.mem_append_right _ (List.mem_ofFn.2 ⟨j, rfl⟩))
-      intro v hv
-      have : (⟨v, hv⟩ : kernelTangentSubmodule L D.τ₀.V w d) ∈ T' := htop ▸ Submodule.mem_top
-      exact this
-    intro A _ _ _ _ x x₁ ψ hI hx hK
-    obtain ⟨v, hv⟩ := decomp d x₁
-    have hy : L.KernelAtPlace w D.τ₀.V κ (P.map D.X₀'.X (proj κ) x₁) := kernelAt_map _ w (proj κ) hK
-    have hvT : v ∈ kernelTangentSubmodule L D.τ₀.V w d := by
-      rw [mem_kernelTangentSubmodule]; intro h
-      have e1 : tv d v = x₁ - P.map D.X₀'.X (iota κ) (P.map D.X₀'.X (proj κ) x₁) := eq_sub_of_add_eq' hv.symm
-      have := ((IwahoriModel.AdelicLattices.LevelSubgroupIntegrality.isGrp_kernelAt_over_field L D.X₀' w D.τ₀.V) (DualNumber κ)).2 _ _ hK (kernelAt_map _ w (iota κ) hy)
-      rw [← e1] at this; exact this
-    have hmem := (gdS D I).add_mem (hc ⟨_, hy⟩) (ht v hvT)
-    rw [← hv] at hmem
-    have hC := (cond_iff D I x₁).2 hmem
-    exact hC A x ψ hI hx
 end
 end TangentGeneratorBound
 end UnitaryVanishing

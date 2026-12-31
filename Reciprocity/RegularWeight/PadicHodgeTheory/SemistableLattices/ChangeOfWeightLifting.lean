@@ -45,14 +45,6 @@ open PadicHodge Polynomial
 
 namespace SemistableCompatibility.T
 variable (p : ℕ) [Fact p.Prime]
-def HodgeCocharacterZariskiStable : Prop := ∀ (n : ℕ) (H U V : Subgroup (Γ p)) (ρ : LRep p n) (δ : Γ p) (a : Fin n → ℤ) (A : GL (Fin n) ℂ_[p])
-  (f : MvPolynomial (Option (Fin n × Fin n)) ℂ_[p]), IsRepL H ρ → U ≤ H → IsOpen (U : Set (Γ p)) →
-  IsOpen (V : Set (Γ p)) →
-  (∀ g ∈ V, (ρ g).val.map (W.cI δ) * A.val.map (σC g) * Matrix.diagonal (fun l => G.eC g ^ a l) = A.val) →
-  (∀ m, ∃ x : Qp p, f.coeff m = W.cI δ x) →
-  (∀ g ∈ U, MvPolynomial.eval (fun o => o.elim (G.eC g : ℂ_[p]) fun q => W.cI δ ((ρ g).val q.1 q.2)) f = 0) →
-  ∀ z : ℂ_[p]ˣ, MvPolynomial.eval (fun o => o.elim (z : ℂ_[p])
-    fun q => (A.val * Matrix.diagonal (fun l => ((z ^ (-a l) : ℂ_[p]ˣ) : ℂ_[p])) * A⁻¹.val) q.1 q.2) f = 0
 def GenericEigenvalueElement : Prop := ∀ (S : Type) [Fintype S] (I : S → Type) [∀ s, Fintype (I s)] (m : S → ℕ) (H U : Subgroup (Γ p))
   (χ : ∀ s, I s → Γ p → (Qp p)ˣ) (C : ∀ s, LRep p (m s)) (δ : S → Γ p) (a : ∀ s, I s → ℤ) (w : ∀ s, Fin (m s) → ℤ)
   (E₀ : ℕ), U ≤ H → IsOpen (U : Set (Γ p)) →

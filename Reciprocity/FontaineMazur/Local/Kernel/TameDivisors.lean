@@ -21,9 +21,6 @@ theorem form_zero (Q : Form K) (x : Pt K) : Q 0 x = 0 := by simpa using Q.map_sm
 theorem form_sub (Q : Form K) (h : IsTest D) (h' : IsTest D') (x : Pt K) : Q (D - D') x = Q D x - Q D' x := by
   rw [eq_sub_iff_add_eq, ← Q.map_add (h.sub h') h', sub_add_cancel]
 
-theorem form_left (Q : Form K) (h : IsTest D) (g x : Pt K) : Q (left g D) x = g.freq * Q D (g⁻¹ * x) := by
-  rw [← Q.map_left h, mul_inv_cancel_left]
-
 theorem form_nonneg (h : G.HasCurve V Q) (hD : IsTestDivisor D) (hx : D x = 0) : 0 ≤ Q D x := by
   obtain ⟨S, hS⟩ := h
   simpa using hS.sum_le_pairing hD hx ∅

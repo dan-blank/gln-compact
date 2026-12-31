@@ -428,10 +428,6 @@ def trE (a : L.Act T) (G : 𝒢) (u : N ≃ₗ[S] N) : ArithmeticGroupCohomology
       simp only [LinearMap.comp_apply, LinearMap.id_apply, rho_val, AutomorphicCohomology.FunctionModuleMaps.fnLin_val, MonoidHom.id_apply,
         LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, inv_inv, inv_mul_cancel_left, mul_inv_cancel_left])
 
-theorem trE_val (a : L.Act T) (G : 𝒢) (u : N ≃ₗ[S] N) (f : ArithmeticGroupCohomology.Fn a N) (y : 𝒢) :
-    (trE a G u f).val y = u (f.val (G * y)) := by
-  show u (f.val ((G⁻¹)⁻¹ * y)) = _; rw [inv_inv]
-
 theorem coh_conj (a : L.Act T) (ι₁ : Γ₁ →* 𝒢) (ι₂ : Γ₂ →* 𝒢) (e : Γ₁ ≃* Γ₂) (G : 𝒢)
     (he : ∀ γ, ι₂ (e γ) = G⁻¹ * ι₁ γ * G) (ρ₁ : Representation S Γ₁ N) (ρ₂ : Representation S Γ₂ N)
     (u : N ≃ₗ[S] N) (hu : ∀ γ x, u (ρ₁ γ x) = ρ₂ (e γ) (u x)) (q : ℕ) :

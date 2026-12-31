@@ -97,11 +97,6 @@ theorem hasCells_of_isSeed {m : ℕ} (h : IsSeed N m w) (hm : 0 < m) : HasCells 
 
 namespace HasCells
 
-theorem mono {M : ℕ} {a' : Place K → Fin k → ℂ} (h : HasCells N a W) (eq : ∀ v, ¬Divides v M → ¬Divides v N ∧ a v = a' v) : HasCells M a' W :=
-  ⟨fun v hv => h.1 v (eq v hv).1, fun v hv => h.2 v (eq v hv).1, fun v hv => (eq v hv).2 ▸ h.3 v (eq v hv).1⟩
-
-theorem of_pow {c : ℕ} (h : HasCells (N ^ c) a W) : HasCells N a W := h.mono fun _ hv => ⟨mt divides_of_pow hv, rfl⟩
-
 theorem apply (h : HasCells N a W) (hv : ¬Divides v N) {u c : Local v n} (hu : u ∈ upperUnipotent _ n) (hc : c ∈ RamanujanSelberg.KO v n) (μ)
     (one : component v y = 1) : W (single v (u * torusAt v μ * c) * y) =
       LocalHarmonicAnalysis.StrongMultiplicityOne₂.psi v (superSum u.val) * ((root v ^ twoRho μ)⁻¹ * schur (a v) μ * W y) := by
@@ -116,9 +111,6 @@ theorem schur_ne_zero (h : HasCells N a W) (ne : W g ≠ 0) (hv : ¬Divides v N)
   obtain ⟨x, y, one, rfl⟩ := exists_single_mul v g
   rw [← norm_ne_zero_iff, h.norm_apply hv x one] at ne
   simpa [one] using right_ne_zero_of_mul (left_ne_zero_of_mul ne)
-
-theorem detOrder_nonneg (h : HasCells N a W) (ne : W g ≠ 0) (hv : ¬Divides v N) : 0 ≤ detOrder v g := by
-  rw [detOrder_eq, order_eq_sum]; exact Finset.sum_nonneg fun i _ => nonneg_of_schur_ne_zero (h.schur_ne_zero ne hv) i
 
 theorem order_eq_zero (h : HasCells N a W) (ne : W g ≠ 0) (hv : ¬Divides v N) (z : a v = 0) : order (component v g) = 0 := by
   have := h.schur_ne_zero ne hv

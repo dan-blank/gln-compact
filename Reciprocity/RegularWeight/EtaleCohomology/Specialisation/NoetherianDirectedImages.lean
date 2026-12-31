@@ -87,16 +87,6 @@ theorem rat_of_closed {k : Type} [Field k] [IsAlgClosed k] {X : SmallScheme₂} 
     exact e.symm_apply_apply z
   · exact Scheme.fromSpecResidueField_apply x _
 
-theorem desc_id_surj (k : Type) [Field k] :
-    Function.Surjective (Scheme.descResidueField (Scheme.stalkClosedPointTo (𝟙 (Sp k)))).hom := by
-  have h := Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField k (Sp k) (𝟙 _)
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective ((Sp k).fromSpecResidueField ((𝟙 (Sp k) : Sp k ⟶ Sp k) (closedPoint k)))
-  rw [← hφ, ← Spec.map_comp] at h
-  have h' := Spec.map_injective (h.trans (Spec.map_id _).symm)
-  intro z
-  refine ⟨φ.hom z, ?_⟩
-  exact congrArg (fun f => f.hom z) h'
-
 theorem res_iso {k : Type} [Field k] [IsAlgClosed k] {X : SmallScheme₂} (s : X ⟶ Sp k) [LocallyOfFiniteType s]
     {x : X} (hx : IsClosed {x}) : IsIso (X.fromSpecResidueField x ≫ s) := by
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace s

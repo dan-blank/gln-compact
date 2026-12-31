@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.AnalyticWeight
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-import Reciprocity.RegularWeight.Families.ClassicalModules.CoefficientModule
 section
 
 noncomputable section

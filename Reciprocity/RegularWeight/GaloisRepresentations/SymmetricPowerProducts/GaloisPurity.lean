@@ -443,7 +443,6 @@ def cE (S : GL n (Ql p)) : (n → Ql p) ≃ₗ[Ql p] (n → Ql p) :=
     (by rw [← Matrix.toLin'_mul, Units.mul_inv, Matrix.toLin'_one])
     (by rw [← Matrix.toLin'_mul, Units.inv_mul, Matrix.toLin'_one])
 
-theorem generalLinearMap_apply (S : GL n (Ql p)) (v : n → Ql p) : cE S v = S.val *ᵥ v := rfl
 theorem cE_symm_apply_eq_inv_mulVec (S : GL n (Ql p)) (v : n → Ql p) : (cE S).symm v = (S⁻¹).val *ᵥ v := rfl
 
 theorem inv_mulVec_eq_zero (S : GL n (Ql p)) (v : n → Ql p) : (S⁻¹).val *ᵥ v = 0 ↔ v = 0 := by

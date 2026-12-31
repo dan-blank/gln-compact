@@ -44,10 +44,6 @@ def Polar (symm : Bool) (F : Fld) (r : Rep p n) : Prop :=
   ∃ χ : AbsGaloisRat → Ql p, (∀ a ∈ Gal F, ∀ b ∈ Gal F, χ (a * b) = χ a * χ b) ∧ ContinuousOn χ (Gal F) ∧
     ∀ c, IsCC c → ∃ A : Matrix (Fin n) (Fin n) (Ql p), IsUnit A.det ∧ (symm = true → A.transpose = A) ∧
       ∀ g ∈ Gal F, (r g).val.transpose * A * (r (c * g * c)).val = χ g • A
-def Pure (ι : Ql p ≃+* ℂ) {F : Fld} (μ : Emb F p → Multiset ℤ) : Prop :=
-  ∃ w : ℤ, ∀ τ : Emb F p, μ (ι.symm.toRingHom.comp ((starRingEnd ℂ).comp (ι.toRingHom.comp τ))) = (μ τ).map (w - ·)
-def CyclotomicIntersectionTotallyReal (F : Fld) (p : ℕ) : Prop := ∀ (e : Qb →+* ℂ) (x : Qb), x ∈ F → x ∈ primePowerCyclotomicField p → star (e x) = e x
-
 structure Aut (F : Fld) [NumberField F] (n : ℕ) where
   φ : RamanujanSelberg.G F n → ℂ
   cusp : RamanujanSelberg.IsCuspForm φ
@@ -64,11 +60,6 @@ def Match (ι : Ql p ≃+* ℂ) (r : Rep p n) (π : Aut F n) (P : Ideal Zb) (v :
 def Attached (ι : Ql p ≃+* ℂ) (r : Rep p n) (π : Aut F n) : Prop :=
   ∃ B : Finset ℕ, ∀ (P : Ideal Zb) (v : RamanujanSelberg.Pl F), P.IsMaximal → Off B P → v.asIdeal = P.under (𝓞 F) →
     ∃ a, RamanujanSelberg.Sat v π.φ a ∧ Match ι r π P v a
-def AttachedAtUnramifiedPlaces (ι : Ql p ≃+* ℂ) (r : Rep p n) (π : Aut F n) : Prop :=
-  Attached ι r π ∧ ∀ (P : Ideal Zb) (v : RamanujanSelberg.Pl F) a, P.IsMaximal → (p : Zb) ∉ P → v.asIdeal = P.under (𝓞 F) →
-    RamanujanSelberg.Sat v π.φ a → (∀ g ∈ Ine P ⊓ Gal F, r g = 1) ∧ Match ι r π P v a
-def Same (π π' : Aut F n) : Prop := π.s = π'.s ∧ ∃ B : Finset ℕ, ∀ v : RamanujanSelberg.Pl F,
-  (∀ l ∈ B, l.Prime → (l : 𝓞 F) ∉ v.asIdeal) → ∀ a, RamanujanSelberg.Sat v π.φ a ↔ RamanujanSelberg.Sat v π'.φ a
 end aut
 
 def L4 (k : Kind) : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ)
@@ -79,24 +70,10 @@ def RegularFontaineMazur (k : Kind) : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : 
   ((Polar true F r ∧ Irr (Gal (F ⊔ primePowerCyclotomicField p)) r) ∨ (Odd n ∧ Polar false F r ∧ Irr (Gal F) r) ∨
     (n = 2 ∧ Polar true F r ∧ Irr (Gal F) r)) →
   RegGeo k F r μ → ∃ π : Aut F n, Attached ι r π ∧ HasWt ι π μ
-def L4pure (k : Kind) : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ)
-  (r : Rep p n) (μ : Emb F p → Multiset ℤ), 1 ≤ n → (IsTotallyReal F ∨ IsCMField F) →
-  IsRep F r → Irr (Gal (F ⊔ primePowerCyclotomicField p)) r → Pure ι μ → CyclotomicIntersectionTotallyReal F p →
-  RegGeo k F r μ → ∃ π : Aut F n, Attached ι r π ∧ HasWt ι π μ
-def L3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ) (π : Aut F n),
-  1 ≤ n → (IsTotallyReal F ∨ IsCMField F) → RegAlg π → ∃ r : Rep p n, IsRep F r ∧ IsSemisimpleOnSubgroup (Gal F) r ∧ AttachedAtUnramifiedPlaces ι r π
 def L3irr : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ) (π : Aut F n)
   (r : Rep p n), 1 ≤ n → (IsTotallyReal F ∨ IsCMField F) → RegAlg π →
   IsRep F r → IsSemisimpleOnSubgroup (Gal F) r → Attached ι r π → Irr (Gal F) r
 def L3geo (k : Kind) : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ)
   (π : Aut F n) (r : Rep p n), 1 ≤ n → (IsTotallyReal F ∨ IsCMField F) → RegAlg π →
   IsRep F r → IsSemisimpleOnSubgroup (Gal F) r → Attached ι r π → ∃ μ, RegGeo k F r μ ∧ HasWt ι π μ
-def Bij (k : Kind) : Prop := L4 k ∧ ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (F : Fld) [NumberField F] (ι : Ql p ≃+* ℂ),
-  1 ≤ n → (IsTotallyReal F ∨ IsCMField F) →
-  (∀ π : Aut F n, RegAlg π → ∃ (r : Rep p n) (μ : Emb F p → Multiset ℤ), IsRep F r ∧ Irr (Gal F) r ∧ RegGeo k F r μ ∧
-    Attached ι r π ∧ HasWt ι π μ) ∧
-  (∀ (π : Aut F n) (r r' : Rep p n), IsRep F r → IsRep F r' → Irr (Gal F) r → Irr (Gal F) r' →
-    Attached ι r π → Attached ι r' π → ∃ Y : GL (Fin n) (Ql p), ∀ g ∈ Gal F, r' g = Y * r g * Y⁻¹) ∧
-  (∀ (π π' : Aut F n) (r : Rep p n), IsRep F r → Irr (Gal F) r → Attached ι r π → Attached ι r π' → Same π π')
-def All : Prop := (∀ k, L4 k ∧ RegularFontaineMazur k ∧ L4pure k) ∧ L3 ∧ L3irr ∧ L3geo .pst ∧ L3geo .dR ∧ Bij .pst ∧ Bij .dR
 end RegularReciprocityRestated

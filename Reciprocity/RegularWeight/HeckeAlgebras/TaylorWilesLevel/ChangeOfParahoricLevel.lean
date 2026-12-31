@@ -444,52 +444,6 @@ theorem lat_tr {L : Fld} [NumberField L] {m l : ℕ} [Fact l.Prime] {E : LocalLi
   subst h
   exact hl
 
-section step
-open LocalLiftingRing PolarisedDeformation MvPolynomial
-open FramedDeformation (TaylorWilesPrimes)
-
-theorem stepY {L : Fld} [NumberField L] [IsCMField L] {m l : ℕ} [Fact l.Prime] (hm : 0 < m) {J J' : LvJ L m}
-    {S : Finset (Pl L)} (hG : IsHyperspecialOutsideLevel l J S) (hG' : IsHyperspecialOutsideLevel l J' S)
-    (hJJn : ∀ w, J w ≤ J' w ∧ ∀ g ∈ J' w, ∀ k ∈ J w, g * k * g⁻¹ ∈ J w) (hl : ∀ w ∈ UnitaryTraceFormula.ovP L l, J w = J' w)
-    {E : Cf l} {d : ℕ} (W' : levelArithmeticSubgroup l J' →* Matrix (Fin d) (Fin d) (OE E)) (θ' : IxS m S → OE E)
-    (T : Finset (Ideal Zb)) (𝒯 : TorsionLocalCondition l (Fin m)) (R' : Rep m (Ol l)) (N₁ cg : ℕ) (ε' : ℝ → ℝ) (Kf : ℝ → ℕ → ℕ)
-    (Cw : Set (Pl L)) (b : ℕ) {q n : ℕ} (Q : TaylorWilesPrimes q) {Iw : Set (Pl L)}
-    (Y' : TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J') (sphericalHeckeMultiset m S)) (hTw : TwOf Y' Q Iw) (hwS : ∀ i, Y'.w i ∉ S)
-    (hw : Function.Injective Y'.w) {s : ℕ}
-    (hmain : ∀ Y : TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J) (sphericalHeckeMultiset m S), TwOf Y Q Iw →
-      ∃ (g : MvPolynomial Y.I (OE E)) (𝔍 : Fin (s + 1) → Ideal Y.T₁),
-        DegreeShiftingLevel (W'.comp (MulEquiv.subgroupCongr (gam_eq hl)).toMonoidHom) θ' T 𝒯 R' N₁ cg ε' Kf Cw b Q Y g 𝔍) :
-    ∃ (g : MvPolynomial Y'.I (OE E)) (𝔍 : Fin (s + 1) → Ideal Y'.T₁),
-      DegreeShiftingLevel W' θ' T 𝒯 R' (N₁ * (Fintype.card (AutomorphicRepresentationsGL.CP L) * m ^ 2 - 1 + 1)) cg ε' Kf Cw b Q Y' g 𝔍 := by
-  have hJJ : ∀ w, J w ≤ J' w := fun w => (hJJn w).1
-  obtain ⟨c₁, hc₁, hs₁⟩ := SmallLevelSystem.canonSmall Y' hG hG' hJJ hwS hTw hw hm
-  let Y : TaylorWilesLevelData E L m q n (GLa L m) (levelAwayFromPrime l J) (sphericalHeckeMultiset m S) :=
-    { w := Y'.w, ϖ := Y'.ϖ, u := Y'.u, tw := Y'.tw, D := ParahoricLevelChange.levelDataEnlarge Y' hG hG' hJJ hwS hTw, I := Y'.I, inj := Y'.inj,
-      sph := Y'.sph, away := Y'.away, hsph := Y'.hsph, sys := SmallLevelSystem.sysSmall Y' hG hG' hJJ hwS hTw hw, XU := Y'.XU,
-      hU := Y'.hU, a₁ := c₁, sys₁ := hs₁ }
-  have hTwY : TwOf Y Q Iw := ⟨hTw.ov, hTw.uni, hTw.dia, hTw.proj, hTw.emb, hTw.inj, hTw.rng, hTw.sph⟩
-  obtain ⟨g, 𝔍, k1, k2, k3⟩ := hmain Y hTwY
-  refine ⟨g, 𝔍, k1, ?_, k3⟩
-  have hk : ∀ f ∈ (Ideal.span {MvPolynomial.rename Sum.inl g} * ∏ i, 𝔍 i) ^ N₁, ∀ j,
-      ∀ x : AutomorphicCohomology.coefficientCohomology c₁ (latticeRepBaseChange W' (IntegersModPrimePow E b)) (arithmeticSubgroupEmbedding l J') j, f • x = 0 :=
-    fun f hf j => kill_tr (gam_eq hl) c₁ W' j f (k2 f hf j)
-  have hn : ∀ w, ∀ g ∈ J' w, ∀ k ∈ J w, g * k * g⁻¹ ∈ J w := fun w => (hJJn w).2
-  have : ((Level.triv (OE E) ((ParahoricLevelChange.levelDataEnlarge Y' hG hG' hJJ hwS hTw).lev (IwahoriPowerSubgroupPi Y'.w m (l ^ n)))).K.subgroupOf
-      (Level.triv (OE E) (Y'.D.lev (IwahoriPowerSubgroupPi Y'.w m (l ^ n)))).K).Normal :=
-    ⟨fun x hx y => Subgroup.mem_subgroupOf.2
-      (KillingDescentRelIndex.conj_mem Y' hG hG' hJJ hwS hTw hn _ y.2 _ (Subgroup.mem_subgroupOf.1 hx))⟩
-  have : ((Level.triv (OE E) ((ParahoricLevelChange.levelDataEnlarge Y' hG hG' hJJ hwS hTw).lev (IwahoriPowerSubgroupPi Y'.w m (l ^ n)))).K.subgroupOf
-      (Level.triv (OE E) (Y'.D.lev (IwahoriPowerSubgroupPi Y'.w m (l ^ n)))).K).FiniteIndex :=
-    Subgroup.finiteIndex_iff.2 (KillingDescentRelIndex.relIdx Y' hG hG' hJJ hwS hTw hl)
-  obtain ⟨cb, hcb, hcbs⟩ := CohomologyIsoCommuting.canon Y'.sys₁
-  have key := KillingDescentRelIndex.kill_desc (KillingDescentRelIndex.levelDataEnlarge_lev_le Y' hG hG' hJJ hwS hTw) (fun i => opS (OE E) (SmallLevelSystem.opsOne Y' i))
-    (SphericalCommutation.generators_commute_modulo_level Y' hG hG' hJJ hwS hTw hw hm) c₁ hc₁ cb hcb Y'.a₁ (CohomologyIsoCommuting.sys_congr hcbs Y'.sys₁)
-    (latticeRepBaseChange W' (IntegersModPrimePow E b)) (arithmeticSubgroupEmbedding l J') (Fintype.card (AutomorphicRepresentationsGL.CP L) * m ^ 2 - 1)
-    (fun j hj => KoneLevelVanishing.twistedCohomology_subsingleton_of_lt hm hG' _ Y'.a₁ (latticeRepBaseChange W' (IntegersModPrimePow E b)) inf_le_left (KoneLevelVanishing.exists_level_le_lev_kone Y' hG' hwS hTw) j hj) _ hk
-  rw [pow_mul]
-  exact key
-end step
-
 end NormFunctor.KillingTransferStep
 end
 end

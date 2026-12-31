@@ -57,21 +57,6 @@ end
 
 end ChangeOfWeight.TorsionFreeModuleFiniteness
 
-namespace ChangeOfWeight
-
-theorem stdFinHolds : ChangeOfWeight.T.StdFin := by
-  intro F _ O _ L s ϖ hL lam hlam A _ _ _ I V p h e u Tp _ U 𝔇 t hc hI hinj hV
-  have := hc.noe
-  obtain ⟨hfin, ht⟩ := TorsionFreeModuleFiniteness.std_fin hL lam hlam I hinj V hV
-  have hp : ∃ w : Aˣ, ((p : ℕ) : A) = algebraMap O A ϖ ^ e * w := by
-    obtain ⟨w, hw⟩ := hc.ram
-    exact ⟨Units.map (algebraMap O A).toMonoidHom w, by
-      rw [← map_natCast (algebraMap O A), hw, map_mul, map_pow]; rfl⟩
-  refine ⟨TorsionFreeModuleFiniteness.finDat_of 𝔇 t u p V _ h e hfin hc.pos hc.slope hp ht, fun M hM => ?_⟩
-  obtain ⟨hMf, hMt⟩ := TorsionFreeModuleFiniteness.lat_fin p _ M V hfin ht hM
-  exact TorsionFreeModuleFiniteness.finDat_of 𝔇 t u p M _ h e hMf hc.pos hc.slope hp hMt
-
-end ChangeOfWeight
 end
 end
 section

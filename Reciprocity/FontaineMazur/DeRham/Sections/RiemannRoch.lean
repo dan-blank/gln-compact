@@ -12,23 +12,6 @@ open Cover Fibres
 
 variable {Λ : DepthSpace} {E W B : Bundle Λ} [IsSpace W] {ι : Type*} {P : PrimeDepths Λ} {s : Finset ι} {a : ι → ℝ} {d : ℝ}
 
-section Far
-
-variable {K : Type} [Group K] [SheetGroup K] {law : FrobeniusLaw K} {V : Cover.Places P law} {S : (Pt K → ℝ) → E.Sub}
-  {D : ι → Pt K → ℝ} {y : ι → RealFiltration W.Sub} {L : Pt K → ℝ}
-
-theorem IsMarked.farRank_nonpos (m : IsMarked s D y a) (h : IsWeakCurve V d S) (t : Tensor E W B) (X : Scales ℕ) [X.IsFar]
-    [law.Along X] (hL : IsDivisor L) (avoids : ∀ i ∈ s, ∀ x, L x = 0 ∨ D i x = 0) :
-    X.farRank d S t (t.left (S L) ⊓ s.inf fun i => condition t S (D i) (y i)) ((farLat X V s D y).hn.step (deg L - d)) ≤ 0 :=
-  Dimension.farRank_nonpos m h t X hL avoids
-
-theorem IsMarked.val_eq_far (m : IsMarked s D y a) (h : IsWeakCurve V d S) (t : Tensor E W B) (X : Scales ℕ) [X.IsFar]
-    [law.Along X] (hL : IsDivisor L) (avoids : ∀ i ∈ s, ∀ x, L x = 0 ∨ D i x = 0) (room : ∑ i ∈ s, a i * deg (D i) ≤ d) :
-    d * val (t.left (S L) ⊓ s.inf fun i => condition t S (D i) (y i)) =
-      slopeExcess (farLat X V s D y).deg ⊥ ⊤ (deg L - d) := Dimension.val_eq m h t X hL avoids room
-
-end Far
-
 variable {F : Type} [Field F] [NumberField F] [IsGalois ℚ F] {V : PlaceDepths P (Primes.ramified F) (Primes.law F)}
   {S : (Pt Gal(F/ℚ) → ℝ) → E.Sub} {L : Pt Gal(F/ℚ) → ℝ} {b M : ℝ} {z : Marking Gal(F/ℚ) W} {u r : ι → ℝ}
 

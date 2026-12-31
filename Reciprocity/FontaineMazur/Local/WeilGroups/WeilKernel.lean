@@ -39,9 +39,6 @@ theorem measurable_kernel_apply (h : MeasurableSet A) : Measurable fun v => T.ke
 theorem total_apply (h : MeasurableSet A) : T.total A = ∫⁻ v, T.kernel v A :=
   Measure.bind_apply h T.measurable_kernel.aemeasurable
 
-theorem ae_ae_of_total {P : Pt K → Prop} (h : ∀ᵐ φ ∂T.total, P φ) : ∀ᵐ v, ∀ᵐ φ ∂T.kernel v, P φ :=
-  Measure.ae_ae_of_ae_bind T.measurable_kernel.aemeasurable h
-
 theorem lintegral_total {f : Pt K → ℝ} (h : IsOff f) :
     ∫⁻ φ, .ofReal (f φ) ∂T.total = .ofReal (∫ v, ∫ φ, f φ ∂T.kernel v) := by
   rw [total, Measure.lintegral_bind T.measurable_kernel.aemeasurable h.continuous.measurable.ennreal_ofReal.aemeasurable,

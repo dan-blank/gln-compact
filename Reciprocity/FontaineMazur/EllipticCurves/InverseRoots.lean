@@ -62,22 +62,4 @@ theorem map_factor : (factor W 𝔭).map (Int.castRingHom ℂ) = ((eigenvalues W
     linear_combination X * sum - X ^ 2 * product
   all_goals simp [h]
 
-theorem card_eigenvalues_le : (eigenvalues W 𝔭).card ≤ 2 := by
-  obtain h | ⟨a, -, h⟩ | h := eigenvalues_cases W 𝔭
-  · obtain ⟨α, eq, -⟩ := h.exists_eigenvalue
-    simp [eq]
-  all_goals simp [h]
-
-theorem norm_eigenvalue_le : ∀ α ∈ eigenvalues W 𝔭, ‖α‖ ≤ √(Ideal.absNorm 𝔭.asIdeal) := by
-  obtain h | ⟨a, one, h⟩ | h := eigenvalues_cases W 𝔭
-  · exact fun α mem => (h.norm_eigenvalue α mem).le
-  · simp [h, ← Int.cast_abs, one, Nat.one_le_iff_ne_zero, Ideal.absNorm_eq_zero_iff, 𝔭.ne_bot]
-  · simp [h]
-
-theorem conj_eigenvalues : (eigenvalues W 𝔭).map (starRingEnd ℂ) = eigenvalues W 𝔭 := by
-  obtain h | ⟨a, -, h⟩ | h := eigenvalues_cases W 𝔭
-  · obtain ⟨α, eq, -⟩ := h.exists_eigenvalue
-    simpa [eq] using Multiset.pair_comm (starRingEnd ℂ α) α
-  all_goals simp [h]
-
 end FontaineMazurTheory.Elliptic

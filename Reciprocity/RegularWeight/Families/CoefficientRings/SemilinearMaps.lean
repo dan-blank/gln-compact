@@ -488,15 +488,6 @@ theorem exists_natCast_eq_irreducible_pow_mul_unit (fd : FiniteDimensional ℚ_[
   rw [h, hn, pow_zero, mul_one] at h1
   exact (mem_maximalIdeal _).1 h1 u.isUnit
 
-theorem dvd_of_max (fd : FiniteDimensional ℚ_[l] E) {ϖ : OE E} (hϖ : Irreducible ϖ) {o : OE E}
-    (ho : o ∈ maximalIdeal (OE E)) : ϖ ∣ o := by
-  haveI := integers_isDiscreteValuationRing₃ fd
-  rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).1 hϖ] at ho
-  exact Ideal.mem_span_singleton.1 ho
-
-theorem irreducible_dvd_prime (fd : FiniteDimensional ℚ_[l] E) {ϖ : OE E} (hϖ : Irreducible ϖ) : ϖ ∣ (l : OE E) :=
-  dvd_of_max fd hϖ lmax
-
 theorem finRes (fd : FiniteDimensional ℚ_[l] E) (h : ℕ) [IsLocalRing (PS E h)] : Finite (ResidueField (PS E h)) := by
   have := PolarisedDeformation.ca2.fin_pow fd (LocalLiftingRing.A.mvPowerSeriesCompleteLocal fd (Fin h)) 1
   rw [pow_one] at this
@@ -509,23 +500,6 @@ end
 
 section
 variable {σ O : Type} [CommRing O]
-
-theorem coeffX (i : σ) (m : σ →₀ ℕ) (y : MvPowerSeries σ O) :
-    coeff (m + Finsupp.single i 1) (X i * y) = coeff m y := by
-  rw [X, add_comm, coeff_add_monomial_mul, one_mul]
-
-theorem divC {a : O} {z : MvPowerSeries σ O} (h : ∀ m, a ∣ coeff m z) : z ∈ Ideal.span {C a} := by
-  choose w hw using h
-  let W : MvPowerSeries σ O := fun m => w m
-  refine Ideal.mem_span_singleton'.2 ⟨W, ?_⟩
-  ext m
-  rw [coeff_mul_C, hw m, mul_comm]
-  rfl
-
-theorem dvd_coeff_of_mem_span_singleton_C {a : O} {z : MvPowerSeries σ O} (h : z ∈ Ideal.span {C a}) (m : σ →₀ ℕ) : a ∣ coeff m z := by
-  obtain ⟨w, rfl⟩ := Ideal.mem_span_singleton'.1 h
-  rw [coeff_mul_C]
-  exact dvd_mul_left _ _
 
 theorem C_mem_maximalIdeal_mvPowerSeries_iff [IsLocalRing O] {a : O} : (C a : MvPowerSeries σ O) ∈ maximalIdeal _ ↔ a ∈ maximalIdeal O := by
   rw [LocalLiftingRing.A.mem_max, constantCoeff_C]

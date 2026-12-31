@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
-import Reciprocity.RegularWeight.Families.ClassicalModules.CoefficientModule
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.IwahoriAction
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.BinomialSeries
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
@@ -197,9 +196,6 @@ noncomputable section
 namespace ChangeOfWeight
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.MinorMonomialLattice PhiModuleTheory.D IsLocalRing
 
-def IsBoundedDominatedWeight {Em : Type} {m : ℕ} (S : Finset Em) (μ w : Em → Fin m → ℤ) : Prop :=
-  (∀ e ∈ S, w e = μ e) ∧ (∀ e, PhiModuleTheory.O.DomLe (w e) (μ e)) ∧ ∀ e k, ∃ a b, μ e a - m ≤ w e k ∧ w e k ≤ μ e b + m
-
 namespace T
 def BadFin : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L : LocalDataAtP O) (s : ℕ) (ϖ : O)
   (A : Type) [CommRing A] [IsLocalRing A] [Algebra O A] (I : Ideal A) (p h e : ℕ) (u : A)
@@ -212,20 +208,6 @@ def StdEx : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L 
   (∀ S : Finset L.Emb, ∃ n : ℕ, Nonempty (Module.Basis (Fin n) O (classicalSpace lam s S))) ∧
   ∀ (A : Type) [CommRing A] [IsLocalRing A] [Algebra O A] (I : Ideal A), IsNoetherianRing A →
     Finite (A ⧸ maximalIdeal A) → ∃ V : ProfiniteCoefficientModule A L.IwahoriTorusMonoid, hL.IsStd lam hlam I V
-def StdCen : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L : LocalDataAtP O) (s : ℕ) (ϖ : O)
-  (hL : LocalHypotheses₂ L s ϖ) (lam : L.Emb → Fin L.m → ℤ) (hlam : ∀ e, Antitone (lam e)) (A : Type) [CommRing A] [IsLocalRing A]
-  [Algebra O A] (I : Ideal A) (V : ProfiniteCoefficientModule A L.IwahoriTorusMonoid) (δ : L.IwahoriTorusMonoid) (z : L.Op), hL.IsStd lam hlam I V →
-  δ.1 = Matrix.diagonal (fun _ => z) → ∀ x, V.act δ x =
-    algebraMap O A ((∏ e, upart (L.τ e L.ϖp) ((L.τ e z : O) : F) ^ (∑ i, lam e i) : Oˣ) : O) • x
-def StdFin : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L : LocalDataAtP O) (s : ℕ) (ϖ : O)
-  (hL : LocalHypotheses₂ L s ϖ) (lam : L.Emb → Fin L.m → ℤ) (hlam : ∀ e, Antitone (lam e)) (A : Type) [CommRing A] [IsLocalRing A]
-  [Algebra O A] (I : Ideal A) (V : ProfiniteCoefficientModule A L.IwahoriTorusMonoid) (p h e : ℕ) (u : A) (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A L.IwahoriTorusMonoid Tp U) (t : Tp), IsCoefficientRingSlope ϖ A u p h e → I.IsPrime → Function.Injective (algebraMap O (A ⧸ I)) →
-  hL.IsStd lam hlam I V → FinDat 𝔇 t u p V ∧ ∀ M, LatIn p M V → FinDat 𝔇 t u p M
-def StdRad : Prop := ∀ (F : Type) [Field F] [CharZero F] (O : Subring F) [IsLocalRing O] (L : LocalDataAtP O) (s s' : ℕ) (ϖ : O)
-  (hL : LocalHypotheses₂ L s ϖ) (hL' : LocalHypotheses₂ L s' ϖ) (lam : L.Emb → Fin L.m → ℤ) (hlam : ∀ e, Antitone (lam e)) (A : Type)
-  [CommRing A] [IsLocalRing A] [Algebra O A] (I : Ideal A) (V : ProfiniteCoefficientModule A L.IwahoriTorusMonoid),
-  hL.IsStd lam hlam I V → hL'.IsStd lam hlam I V
 def LatIso : Prop := ∀ (A Δ T : Type) [CommRing A] [Monoid Δ] [CommRing T] (α : A →+* T) (p : ℕ)
   (𝒦 : DeltaFunctor T (ProfiniteCoefficientModule A Δ)) (M V : ProfiniteCoefficientModule A Δ), IsUnit ((p : ℕ) : T) → (∀ a b c, ProfiniteCoefficientModule.ShortExactExists a b c → 𝒦.Ses a b c) →
   (∀ (x : A) (C : ProfiniteCoefficientModule A Δ), (∀ v : C.X, x • v = 0) → ∀ j (v : 𝒦.K j C), α x • v = 0) → LatIn p M V →

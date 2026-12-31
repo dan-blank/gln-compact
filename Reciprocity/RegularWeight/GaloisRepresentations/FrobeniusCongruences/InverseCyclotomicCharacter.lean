@@ -82,9 +82,6 @@ def sqM (r : Rep m (Ol l)) (hE : ∀ g ∈ Gal L, ∀ i j, (gen r g).val i j ∈
 section
 variable {r : Rep m (Ol l)} {hE : ∀ g ∈ Gal L, ∀ i j, (gen r g).val i j ∈ E}
 
-theorem sq_apply (γ : ℕ → G) (hγ : Classicality.IsGaloisSequence L γ) (i j : Fin m) (n : ℕ) :
-    ((sqM r hE γ hγ i j n : OE E) : Ql l) = (gen r (γ n)).val i j := rfl
-
 theorem sq_congr {γ γ' : ℕ → G} (e : γ = γ') (hγ : Classicality.IsGaloisSequence L γ) (hγ' : Classicality.IsGaloisSequence L γ') : sqM r hE γ hγ = sqM r hE γ' hγ' := by
   subst e; rfl
 

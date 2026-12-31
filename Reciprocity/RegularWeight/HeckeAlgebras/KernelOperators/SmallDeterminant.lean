@@ -20,7 +20,6 @@ def BlockProductCloseToFrobeniusDet : Prop := ForallBoundedGaloisData fun l _ E 
     (∀ b, (∀ x : ModP Φ j, b • x = 0) → z' b = 0) → ∀ i : Fin q, ∃ φ : ℕ → G, (∀ n, FrAt (F.Λ.w n i) (φ n)) ∧
       ‖vz 𝒢 z' (i, true, ⟨Rank.r, by omega⟩) + ∏ a ∈ firstBlock Rank.r, (((𝒢.τ (i, a) : (OE E)ˣ) : OE E) : Ql l) -
         (𝒢.ρ fun n => (φ n)⁻¹).val.det‖ < 1
-def SdCCOf : Prop := IntPt → ResidualCentralCharacter → CentralElementsAction → PrincipalSplitPrimeExists → RayClassFieldExists → ConeLimitFiniteOverWeightSpace → WeightSpaceBounds.SiegelStratumBound → WeightSpaceBounds.MonomialFiltrationData → CentralActsByCoefficients → BlockProductCloseToFrobeniusDet
 end SmallDeterminantSupportPoint
 end Classicality
 end
@@ -51,7 +50,6 @@ theorem blockDeterminantSmall_of (h : BlockProductCloseToFrobeniusDet) : BlockDe
   intro _ l _ E L _ _ q U _ _ F Z hF₀ hZ₀ hZ 𝒢 hG M s hs o Φ hΦ j z' h₁ h₂ i
   obtain ⟨φ, hφ, hv⟩ := h l E L q U F Z hF₀ hZ₀ hZ 𝒢 hG M s hs o Φ hΦ j z' h₁ h₂ i
   exact small_of_two _ _ _ hv (hG.det i φ hφ)
-theorem blockDeterminantSmallOfFinite_of (h : SdCCOf) : SmallDeterminantReduction.BlockDeterminantSmallOfFinite := fun a b c d e f g k m => blockDeterminantSmall_of (h a b c d e f g k m)
 end SmallDeterminantFromSupportPoint
 end Classicality
 end

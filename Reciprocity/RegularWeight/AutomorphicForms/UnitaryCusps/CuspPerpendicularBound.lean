@@ -117,24 +117,6 @@ namespace MajorantArcScaling
 
 def hC (x y : BlockIndex₅ → ℂ) : ℂ := star x ⬝ᵥ (Sfm ℂ *ᵥ y)
 
-theorem hC_add_l (x x' y : BlockIndex₅ → ℂ) : hC (x + x') y = hC x y + hC x' y := by
-  simp [hC, star_add, add_dotProduct]
-theorem hC_add_r (x y y' : BlockIndex₅ → ℂ) : hC x (y + y') = hC x y + hC x y' := by
-  simp [hC, mulVec_add, dotProduct_add]
-theorem hC_smul_l (c : ℂ) (x y : BlockIndex₅ → ℂ) : hC (c • x) y = star c * hC x y := by
-  simp [hC, star_smul, smul_dotProduct]
-theorem hC_smul_r (c : ℂ) (x y : BlockIndex₅ → ℂ) : hC x (c • y) = c * hC x y := by
-  simp [hC, mulVec_smul, dotProduct_smul]
-
-theorem splitForm_conjTranspose : (Sfm ℂ)ᴴ = Sfm ℂ := by
-  unfold Sfm; simp [fromBlocks_conjTranspose]
-theorem splitForm_mul_self₂ : Sfm ℂ * Sfm ℂ = 1 := by
-  unfold Sfm; simp [fromBlocks_multiply, fromBlocks_one]
-
-theorem hC_star (x y : BlockIndex₅ → ℂ) : star (hC x y) = hC y x := by
-  unfold hC
-  rw [star_dotProduct, star_star, star_mulVec, splitForm_conjTranspose, dotProduct_comm, dotProduct_mulVec, dotProduct_comm]
-
 theorem hC_E {E : Matrix BlockIndex₅ BlockIndex₅ ℂ} (hs : Eᴴ * Sfm ℂ = -(Sfm ℂ * E)) (x y : BlockIndex₅ → ℂ) :
     hC (E *ᵥ x) y = -hC x (E *ᵥ y) := by
   unfold hC
@@ -165,31 +147,6 @@ theorem hC_expand (x y : BlockIndex₅ → ℂ) : hC x y =
   unfold hC Sfm
   simp [dotProduct, mulVec, fromBlocks, Fintype.sum_sum_type, Finset.sum_add_distrib, Matrix.one_apply]
 
-section Mon
-variable {E : Matrix BlockIndex₅ BlockIndex₅ ℂ}
-
-theorem im_form (hs : Eᴴ * Sfm ℂ = -(Sfm ℂ * E)) (x : BlockIndex₅ → ℂ) : (hC x (E *ᵥ x)).re = 0 := by
-  have h := hC_star x (E *ᵥ x)
-  rw [hC_E hs] at h
-  have := congrArg Complex.re h
-  simp at this; linarith
-
-theorem E_E (hs : Eᴴ * Sfm ℂ = -(Sfm ℂ * E)) (hq : E * E = 0) (x : BlockIndex₅ → ℂ) :
-    hC (E *ᵥ x) (E *ᵥ x) = 0 := by
-  rw [hC_E hs, mulVec_mulVec, hq]; simp [hC]
-
-theorem line_form (hs : Eᴴ * Sfm ℂ = -(Sfm ℂ * E)) (hq : E * E = 0) (x : BlockIndex₅ → ℂ) (y : ℝ) :
-    (hC (x + ((y : ℂ) * Complex.I) • (E *ᵥ x)) (x + ((y : ℂ) * Complex.I) • (E *ᵥ x))).re =
-      (hC x x).re - 2 * y * (hC x (E *ᵥ x)).im := by
-  have e1 : hC (E *ᵥ x) x = -hC x (E *ᵥ x) := by
-    have := hC_E hs x x; exact this
-  simp only [hC_add_l, hC_add_r, hC_smul_l, hC_smul_r, E_E hs hq, e1]
-  have hr := im_form hs x
-  simp [Complex.add_re, Complex.mul_re, Complex.mul_im, hr]
-  ring
-
-end Mon
-
 end MajorantArcScaling
 end UnitaryCusps
 end
@@ -218,20 +175,12 @@ theorem map_one_add (E : Matrix BlockIndex₅ BlockIndex₅ F) (w : InfinitePlac
 theorem isUnitaryMonodromy_of_unitary {E : Matrix BlockIndex₅ BlockIndex₅ F} (hE : IsMon E) {γ : GL BlockIndex₅ F} (hγ : IsUni γ) (e : γ.val = 1 + E) : IsUnitaryMonodromy E :=
   ⟨hE, fun w => by rw [← map_one_add, ← e]; exact FrameStability.uni_place hγ w⟩
 
-theorem neg_const {z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ} (hz : (-(zᴴ * Sfm ℂ * z)).PosDef) :
-    IsNeg (fun _ => z : InfiniteFrame F) := fun _ => hz
-
 theorem IsUnitaryMonodromy.sq {E : Matrix BlockIndex₅ BlockIndex₅ F} (h : IsUnitaryMonodromy E) (w : InfinitePlace F) :
     E.map w.embedding * E.map w.embedding = 0 := by
   rw [← Matrix.map_mul, h.mon.2.1]; simp
 
 theorem IsUnitaryMonodromy.skew {E : Matrix BlockIndex₅ BlockIndex₅ F} (h : IsUnitaryMonodromy E) (w : InfinitePlace F) :
     (E.map w.embedding)ᴴ * Sfm ℂ = -(Sfm ℂ * E.map w.embedding) := skew_of (h.uni w) (h.sq w)
-
-theorem IsUnitaryMonodromy.neg {E : Matrix BlockIndex₅ BlockIndex₅ F} (h : IsUnitaryMonodromy E) (w : InfinitePlace F) (s : ℂ) (hs : 0 ≤ s.im)
-    (z : Matrix BlockIndex₅ (Fin IwahoriModel.Rank.r) ℂ) (hz : (-(zᴴ * Sfm ℂ * z)).PosDef) :
-    (-(((1 + s • E.map w.embedding) * z)ᴴ * Sfm ℂ * ((1 + s • E.map w.embedding) * z))).PosDef :=
-  h.mon.2.2 s hs (fun _ => z) (neg_const hz) w
 
 theorem IsUnitaryMonodromy.dual {E : Matrix BlockIndex₅ BlockIndex₅ F} (h : IsUnitaryMonodromy E) (w : InfinitePlace F) (b v : BlockIndex₅ → F) :
     hC (vectorAtPlace w b) (vectorAtPlace w (E *ᵥ v)) = -hC (vectorAtPlace w (E *ᵥ b)) (vectorAtPlace w v) := by
@@ -422,13 +371,6 @@ theorem translate_mem_domain {B : Matrix (Fin IwahoriModel.Rank.r) (Fin IwahoriM
     have b := h.pos w x
     have : 0 ≤ 2 * u.im * matrixQuadForm (hermitianOfSkewBlock (B.map w.embedding)) x := by positivity
     linarith
-
-theorem diag_neg {ζ : PlacewiseMatrix F} (hζ : InDom ζ) (w : InfinitePlace F) (i : Fin IwahoriModel.Rank.r) : (ζ w i i).re < 0 := by
-  have := (hζ w).diag_pos (i := i)
-  have h2 := (Complex.lt_def.1 this).1
-  have h3 := diag_re (ζ w) i
-  simp only [Complex.zero_re] at h2
-  linarith
 
 theorem quad_proj_nonneg (c : Fin IwahoriModel.Rank.r) (x : Fin IwahoriModel.Rank.r → ℂ) : 0 ≤ matrixQuadForm (initialProjector c) x := by
   unfold matrixQuadForm initialProjector

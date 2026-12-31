@@ -184,10 +184,6 @@ def SphericalEigenvectorSpan : Prop := Hyps → UnitaryTraceFormula.AllK fun E _
   (a : L.Act T), UnitaryProductLevel L S → (∃ w ∈ S, TypeAt L w) → ∀ k, ∃ s : Finset M.Y, (∀ y ∈ s, InV u L h k y) ∧
     (∀ y ∈ s, ∀ t w n, w ∉ S → SphOp a w n t → ∃ z : ℂ, M.π.asAlgebraHom (lift u (a.op t)) y = z • y) ∧
     ∀ y, InV u L h k y → ∃ z : M.Y → ℂ, y = ∑ y' ∈ s, z y' • y'
-def EigensystemMiddleDegree : Prop := Hyps → UnitaryTraceFormula.AllK fun E _ _ => UnitaryTraceFormula.IsLargeCMField E (2 * Rank.r) → ∀ (l : UnitaryWeight E) (u : UnitaryGroupDatum l) (M : Rp (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅)) i I h,
-  u.IsHarmonicModule M i I h → UnitaryBaseChange.IsSmoothAdmissibleUnitarisable M → IsDeRhamModel u h → ∀ (L : Level ℂ (UUa E)) (S : Finset (Pl E)) (T : Type) [CommRing T] [Algebra ℂ T]
-  (a : L.Act T), UnitaryProductLevel L S → (∃ w ∈ S, TypeAt L w) → ∀ k θ y (v : Pl E), Eig u a h k θ y → v ∉ S → cP v ≠ v →
-  NoLow a (matRep l.ρ) S θ v → k = Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)
 def PiP : Prop := Hyps → UnitaryTraceFormula.AllK fun E _ _ => UnitaryTraceFormula.IsLargeCMField E (2 * Rank.r) → ∀ (l : UnitaryWeight E) (u : UnitaryGroupDatum l) (M : Rp (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅)) i I h,
   u.IsHarmonicModule M i I h → UnitaryBaseChange.IsSmoothAdmissibleUnitarisable M → IsDeRhamModel u h → ∀ (L : Level ℂ (UUa E)) (S : Finset (Pl E)) (T : Type) [CommRing T] [Algebra ℂ T]
   (a : L.Act T), UnitaryProductLevel L S → (∃ w ∈ S, TypeAt L w) → ∀ θ y (v v' : Pl E), Eig u a h (Rank.r ^ 2 * Fintype.card (AutomorphicRepresentationsGL.CP E)) θ y →
@@ -294,78 +290,7 @@ theorem coh_tr (hC : CohIso) (a : L.Act T) (ρ : Representation ℂ Γ N) (ρ' :
     (he : ∀ γ v, e (ρ γ v) = ρ' γ (e v)) (k : ℕ) : Nonempty (coefficientCohomology a ρ ι k ≃ₗ[T] coefficientCohomology a ρ' ι k) :=
   hC.1 T Γ Γ (MulEquiv.refl Γ) (coefficientModule a ρ ι) (coefficientModule a ρ' ι) (fnMap a e) (fnMap_eqv a ρ ρ' ι e he) k
 end tr
-theorem noLow_tr {V : Type} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ (UUq E) V) (hC : CohIso)
-    (e : V ≃ₗ[ℂ] ((∀ i, Fin (l.d i)) → ℂ)) (he : ∀ γ v, e (ρ γ v) = l.ρ γ *ᵥ e v) {L : Level ℂ (UUa E)} {T : Type} [CommRing T]
-    [Algebra ℂ T] {a : L.Act T} {S : Finset (Pl E)} {θ : T →ₐ[ℂ] ℂ} {v : Pl E} (nl : NoLow a ρ S θ v) :
-    NoLow a (matRep l.ρ) S θ v := by
-  obtain ⟨L', T', i1, i2, a', hL, h1, h2, h3, I, pl, n, t, t', hp, hz⟩ := nl
-  refine ⟨L', T', i1, i2, a', hL, h1, h2, h3, I, pl, n, t, t', hp, fun k hk x hx => ?_⟩
-  obtain ⟨f⟩ := coh_tr hC a' ρ (matRep l.ρ) (rationalToAdelicUnitary₂ E) e he k
-  have := hz k hk (f.symm x) fun p => by rw [← map_smul, hx p, map_smul]
-  simpa using this
 end CohomologyTransport
-end AutomorphicCohomology
-end
-end
-section
-open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
-open NumberField MeasureTheory Filter
-open AdelicSymplecticBasics (Pl Fv)
-open UnitaryLift (cP)
-open AutomorphicComparison (Rp GLv)
-open AutomorphicRepresentationsGL (Cusp)
-open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct)
-open IwahoriModel (Rank)
-open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
-open ArithmeticGroupCohomology (IsLev Level)
-open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace AutomorphicCohomology
-namespace CharacterOfEigensystem
-open UnitaryHarmonicStatements CohomologyTransport
-variable [Rank]
-theorem chrOf_of (hMo : ModelP) (hSe : SphericalEigenvectorSpan) (hDe : EigensystemMiddleDegree) (hPi : PiP) : ChrOf := by
-  intro h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24
-  have H : Hyps := ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23, h24⟩
-  intro E _ _ hB wt V _ _ ρ L S T _ _ a hW hL hT k
-  obtain ⟨l, eV, rfl, hV⟩ := hW
-  obtain ⟨u, M, i, I, h, hm, hHM, md⟩ := hMo H E hB l
-  obtain ⟨ψ₀, hψ₀⟩ := md L S T a hL hT k
-  obtain ⟨f⟩ := coh_tr h5 a ρ (matRep l.ρ) (rationalToAdelicUnitary₂ E) eV hV k
-  obtain ⟨s, hs1, hs2, hs3⟩ := hSe H E hB l u M i I h hm hHM md L S T a hL hT k
-  have hψ := iso_map f.symm hψ₀
-  set ψ : M.Y → coefficientCohomology a ρ (rationalToAdelicUnitary₂ E) k := fun y => f.symm (ψ₀ y) with hψd
-  refine ⟨⟨s.image ψ, ?_, ?_⟩, ?_⟩
-  · intro x hx t w n hw hsp
-    obtain ⟨y, hy, rfl⟩ := Finset.mem_image.1 hx
-    obtain ⟨z, hz⟩ := hs2 y hy t w n hw hsp
-    refine ⟨z, ?_⟩
-    rw [← hψ.hk t y (hs1 y hy), hz, hψ.smul z y (hs1 y hy)]
-  · intro x
-    obtain ⟨y, hy, rfl⟩ := hψ.surj x
-    obtain ⟨z, hz⟩ := hs3 y hy
-    refine ⟨fun x' => z (if hx : ∃ y' ∈ s, ψ y' = x' then hx.choose else 0), ?_⟩
-    rw [Finset.sum_image (fun y₁ h₁ y₂ h₂ e => iso_inj hψ (hs1 y₁ h₁) (hs1 y₂ h₂) e)]
-    conv_lhs => rw [hz, (iso_sum hψ z s hs1).2]
-    refine Finset.sum_congr rfl fun y' hy' => ?_
-    have hx : ∃ y'' ∈ s, ψ y'' = ψ y' := ⟨y', hy', rfl⟩
-    dsimp only
-    rw [dif_pos hx, iso_inj hψ (hs1 _ hx.choose_spec.1) (hs1 y' hy') hx.choose_spec.2]
-  · intro x θ v v' hx0 hxe hA hN hN'
-    obtain ⟨y, hy, rfl⟩ := hψ.surj x
-    have hE : Eig u a h k θ y := by
-      refine ⟨hy, fun h0 => hx0 (by rw [h0]; exact iso_zero hψ), fun t => ?_⟩
-      refine iso_inj hψ (hψ.pres t y hy) (inV_smul u L h k (θ t) hy) ?_
-      rw [hψ.hk t y hy, hψ.smul _ _ hy, hxe t]
-    have n1 := noLow_tr ρ h5 eV hV hN
-    have n2 := noLow_tr ρ h5 eV hV hN'
-    have hk := hDe H E hB l u M i I h hm hHM md L S T a hL hT k θ y v hE hA.1 hA.2.2.1 n1
-    subst hk
-    exact ⟨rfl, hPi H E hB l u M i I h hm hHM md L S T a hL hT θ y v v' hE hA n1 n2⟩
-end CharacterOfEigensystem
 end AutomorphicCohomology
 end
 end
@@ -594,8 +519,6 @@ def degreeSubmodule (u : UnitaryGroupDatum l) {M : Rp (UnitaryBaseChange.FiniteA
 section hm
 variable {u : UnitaryGroupDatum l} {M : Rp (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅)} {i : M.Y →ₗ[ℂ] (Finset u.ι × u.δ → u.g.π.E)} {I : Module.End ℂ M.Y}
   {h : M.Y →ₗ[ℂ] Frm u.A.ArchimedeanUnitaryProduct (UnitaryBaseChange.FiniteAdelicUnitaryGroup₃ E u.𝔅) u.ι u.δ}
-theorem deg_inv (H : u.IsHarmonicModule M i I h) (k : ℕ) : IsInvariantSubmodule M (degreeSubmodule u h k) := fun g y hy x P hP => by
-  rw [H.rep.eqv]; exact hy _ P hP
 theorem ex_deg (H : u.IsHarmonicModule M i I h) (k : ℕ) : ∃ P : Module.End ℂ M.Y, Eqv M P ∧ (∀ y, P y ∈ degreeSubmodule u h k) ∧
     ∀ y ∈ degreeSubmodule u h k, P y = y := by
   choose f hf using fun y => H.cmpt y k

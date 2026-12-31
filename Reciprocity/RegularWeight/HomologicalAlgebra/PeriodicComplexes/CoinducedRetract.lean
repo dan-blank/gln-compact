@@ -289,71 +289,6 @@ end
 section
 
 noncomputable section
-namespace ChangeOfWeight
-
-theorem stepAHolds (h1 : ChangeOfWeight.T.LongExactEulerVanishing) (h2 : ChangeOfWeight.T.LongExactTwoOutOfThree) (h3 : ChangeOfWeight.T.HerbrandQuotientDimOne) (h4 : ChangeOfWeight.T.EulerLengthAdditivity) :
-    ChangeOfWeight.T.WeightStepPrimeLift := by
-  intro T _ Ob 𝒦 I D D₀ V₀ x₀ m₀ _ δ hFI hS hK hCl hG
-  obtain ⟨ξ, hξ, hξm, hdim, hfinV, hchiV⟩ := hG
-  have hE : ∀ j, lgP ξ (𝒦.K j D₀) = lgP ξ (𝒦.K j V₀) := hCl ξ hξ hξm
-  have hfin0 : ∀ j, lgP ξ (𝒦.K j D₀) < ⊤ := fun j => (hE j) ▸ hfinV j
-  have hchi0 : 𝒦.chi ξ D₀ ≠ 0 := by
-    have : 𝒦.chi ξ D₀ = 𝒦.chi ξ V₀ := by simp only [DeltaFunctor.chi, alternatingLength, hE]
-    rw [this]
-    exact hchiV
-  have hvan : (∀ j, lgP ξ (𝒦.K j D₀) = 0) → False := fun h =>
-    hchi0 (by simp [DeltaFunctor.chi, alternatingLength, h])
-  have hx : x₀ ∈ ξ := by
-    by_contra hx
-    exact hvan fun j => LocalLengthAdditivity.localLength_eq_zero_of_smul_eq_zero ξ _ x₀ hx (hK j)
-  obtain ⟨hL, hT0⟩ := LocalLengthAdditivity.lgP_deltaFunctor_eq_quo_add_tor 𝒦 ξ x₀ D D₀ hS
-  have hIξ : I ≤ ξ := by
-    intro a ha
-    by_contra haξ
-    apply hvan
-    intro j
-    rw [hL j, LocalLengthAdditivity.localLength_eq_zero_of_smul_eq_zero ξ _ a haξ (LocalLengthAdditivity.killQuo x₀ a ((hFI.2 j).2 a ha)),
-      LocalLengthAdditivity.localLength_eq_zero_of_smul_eq_zero ξ _ a haξ (LocalLengthAdditivity.killTor x₀ a ((hFI.2 (j + 1)).2 a ha)), add_zero]
-  have hQ : ∀ j, lgP ξ (Quo x₀ (𝒦.K j D)) < ⊤ := fun j =>
-    lt_of_le_of_lt (by rw [hL j]; exact le_self_add) (hfin0 j)
-  have hTr : ∀ j, lgP ξ (Tor x₀ (𝒦.K (j + 1) D)) < ⊤ := fun j =>
-    lt_of_le_of_lt (by rw [hL j]; exact le_add_self) (hfin0 j)
-  have hTr' : ∀ j, lgP ξ (Tor x₀ (𝒦.K j D)) < ⊤ := by
-    intro j
-    cases j with
-    | zero => rw [hT0]; simp
-    | succ j => exact hTr j
-  have htop : lgP ξ (Tor x₀ (𝒦.K (𝒦.D + 1) D)) = 0 := by
-    have := 𝒦.top (𝒦.D + 1) D (Nat.lt_succ_self _)
-    exact LocalLengthAdditivity.lgP_eq_zero_of_forall_eq_zero ξ _ (fun v => Subtype.ext (Subsingleton.elim _ _))
-  have hq : (∑ j ∈ Finset.range (𝒦.D + 1), (-1 : ℤ) ^ j *
-      (((lgP ξ (Quo x₀ (𝒦.K j D))).toNat : ℤ) - ((lgP ξ (Tor x₀ (𝒦.K j D))).toNat : ℤ))) ≠ 0 := by
-    have hid := LocalLengthAdditivity.altId (fun j => ((lgP ξ (𝒦.K j D₀)).toNat : ℤ))
-      (fun j => ((lgP ξ (Quo x₀ (𝒦.K j D))).toNat : ℤ))
-      (fun j => ((lgP ξ (Tor x₀ (𝒦.K j D))).toNat : ℤ)) (𝒦.D + 1) ?_ ?_ ?_
-    · intro h0
-      exact hchi0 (hid.trans h0)
-    · intro j
-      rw [hL j, ENat.toNat_add (hQ j).ne (hTr j).ne]
-      push_cast
-      rfl
-    · simp [hT0]
-    · simp [htop]
-  have H := h3 T I x₀ ξ 𝒦.D (fun j => 𝒦.K j D) hFI.1 hIξ hx (fun j => hFI.2 j)
-    (fun j => ⟨hQ j, hTr' j⟩)
-  obtain ⟨P, hP, ⟨-, -, hPξ, hxP, -⟩, hfinP, hchiP⟩ := H.1 hq
-  refine ⟨P, hP, hPξ.trans hξm, hxP, hfinP, hchiP, ?_⟩
-  have hlt : P < ξ := lt_of_le_of_ne hPξ (fun e => hxP (by rw [e]; exact hx))
-  calc (((δ + 1 : ℕ) : WithBot ℕ∞)) = (δ : WithBot ℕ∞) + 1 := by push_cast; rfl
-    _ ≤ ringKrullDim (T ⧸ ξ) + 1 := by gcongr
-    _ ≤ ringKrullDim (T ⧸ P) := LocalLengthAdditivity.dimStep P ξ hlt
-
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
 namespace ChangeOfWeight.LocalLengthQuotient
 open Function DerivedPatching.ModuleLengths
 
@@ -363,9 +298,6 @@ theorem dimStep {T : Type} [CommRing T] (r ξ : Ideal T) [r.IsPrime] [ξ.IsPrime
     (Ideal.Quotient.factor_surjective hle) (r := Ideal.Quotient.mk r a) ?_ ?_
   · exact mem_nonZeroDivisors_of_ne_zero (fun h => hna (Ideal.Quotient.eq_zero_iff_mem.1 h))
   · rw [Ideal.Quotient.factor_mk]; exact Ideal.Quotient.eq_zero_iff_mem.2 ha
-
-theorem lengthAtPrime_eq_len {T : Type} [CommRing T] (P : Ideal T) [hP : P.IsPrime] (M : Type) [AddCommGroup M]
-    [Module T M] : lgP P M = len ⟨P, hP⟩ M := rfl
 
 theorem memOfKill {T : Type} [CommRing T] (P : Ideal T) [P.IsPrime] (M : Type) [AddCommGroup M]
     [Module T M] (a : T) (ha : ∀ v : M, a • v = 0) (h : lgP P M ≠ 0) : a ∈ P := by
@@ -606,69 +538,7 @@ theorem supLe {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (
   intro a ha
   exact memOfKill Z _ a (fun v => (hF.2 j).2 a ha v) hj
 
-theorem finite_length_of_fibre_ringKrullDim_le {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (I : Ideal T) (D₁ V₁ : Ob) (x₁ : T)
-    (m₁ ξ : Ideal T) [hξ : ξ.IsPrime] (δ : ℕ) (hF : IsFiniteKilledBy 𝒦 I D₁) (hK : Kills 𝒦 x₁ D₁)
-    (hCl : ClAt 𝒦 D₁ V₁ m₁) (hξm : ξ ≤ m₁) (hξd : (δ : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ ξ))
-    (exists_place_above₆ : ∀ (P : Ideal T) (_ : P.IsPrime), P ≤ m₁ → x₁ ∈ P → 𝒦.Sup P V₁ →
-      ringKrullDim (T ⧸ P) ≤ (δ : WithBot ℕ∞)) : 𝒦.Fin ξ D₁ := by
-  intro j
-  refine lt_top_iff_ne_top.2 (lenFin I hF.1 ⟨ξ, hξ⟩ (𝒦.K j D₁) (hF.2 j).1 (hF.2 j).2 ?_)
-  intro r hr hrq0
-  have hrq : r.1 ≤ ξ := hrq0
-  by_contra hne
-  have hlt : r.1 < ξ := lt_of_le_of_ne hrq (fun e => hne (PrimeSpectrum.ext e))
-  have hl : lgP r.1 (𝒦.K j D₁) ≠ 0 := fun e => (len_zero.1 e) hr
-  have hx : x₁ ∈ r.1 := memOfKill r.1 _ x₁ (hK j) hl
-  obtain ⟨a, haξ, har⟩ := SetLike.exists_of_lt hlt
-  have hd := dimStep r.1 ξ hrq a haξ har
-  have hsup : 𝒦.Sup r.1 V₁ := ⟨j, by rw [← hCl r.1 r.2 (hrq.trans hξm) j]; exact hl⟩
-  have hb := exists_place_above₆ r.1 r.2 (hrq.trans hξm) hx hsup
-  exact noSucc δ (((add_le_add hξd (le_refl 1)).trans hd).trans hb)
-
 end ChangeOfWeight.LocalLengthQuotient
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-
-theorem stepBHolds (h1 : ChangeOfWeight.T.LongExactEulerVanishing) (h2 : ChangeOfWeight.T.LongExactTwoOutOfThree) (h3 : ChangeOfWeight.T.HerbrandQuotientDimOne) (h4 : ChangeOfWeight.T.EulerLengthAdditivity) :
-    ChangeOfWeight.T.WeightStepSpecialization := by
-  intro T _ Ob 𝒦 I D D₁ V₁ x₁ m₁ _ δ Z _ hFD hFD1 hS hK hCl hZm hxm hxZ hFZ hχZ hdZ hdim huniq exists_place_above₆
-  have hJ : Z ⊔ Ideal.span {x₁} ≤ m₁ := sup_le hZm ((Ideal.span_singleton_le_iff_mem _).2 hxm)
-  obtain ⟨ξ, hξmin, hξm⟩ := Ideal.exists_minimalPrimes_le hJ
-  have hξ : ξ.IsPrime := hξmin.1.1
-  have hZξ : Z ≤ ξ := le_sup_left.trans hξmin.1.2
-  have hxξ : x₁ ∈ ξ := hξmin.1.2 (Ideal.mem_sup_right (Ideal.mem_span_singleton_self x₁))
-  have hmin : ∀ Q : Ideal T, Q.IsPrime → Z ⊔ Ideal.span {x₁} ≤ Q → Q ≤ ξ → Q = ξ :=
-    fun Q hQ hle hQξ => le_antisymm hQξ (hξmin.2 ⟨hQ, hle⟩ hQξ)
-  have hdξ : ringKrullDim (T ⧸ ξ) + 1 = ringKrullDim (T ⧸ Z) :=
-    hdim ξ hξ hZξ hξm hxξ (fun Q' hQ' h1 h2 => hmin Q' hQ' h1 h2)
-  have hδξ : (δ : WithBot ℕ∞) ≤ ringKrullDim (T ⧸ ξ) :=
-    LocalLengthQuotient.dimCancel _ (LocalLengthQuotient.dimNe ξ) δ (hdξ ▸ hdZ)
-  have hIZ : I ≤ Z := LocalLengthQuotient.supLe 𝒦 I D Z hFD hχZ
-  have hfin1 : 𝒦.Fin ξ D₁ := LocalLengthQuotient.finite_length_of_fibre_ringKrullDim_le 𝒦 I D₁ V₁ x₁ m₁ ξ δ hFD1 hK hCl hξm hδξ exists_place_above₆
-  obtain ⟨hQT, hchi⟩ := LocalLengthQuotient.chiEq 𝒦 ξ x₁ D D₁ hS hfin1
-  have huq : ∀ (P : Ideal T) (hP : P.IsPrime), (P.IsPrime ∧ I ≤ P ∧ P ≤ ξ ∧ x₁ ∉ P ∧
-      ∀ Q : Ideal T, Q.IsPrime → P ⊔ Ideal.span {x₁} ≤ Q → Q ≤ ξ → Q = ξ) →
-      (∀ j, lgP P (𝒦.K j D) < ⊤) → alternatingLength P (𝒦.D + 1) (fun j => 𝒦.K j D) ≠ 0 → P = Z := by
-    intro P hP hA hPF hPc
-    refine huniq P hP hA.2.1 (hA.2.2.1.trans hξm) hA.2.2.2.1 hPF hPc ?_
-    have hd := LocalLengthQuotient.dimStep P ξ hA.2.2.1 x₁ hxξ hA.2.2.2.1
-    push_cast
-    exact (add_le_add hδξ (le_refl 1)).trans hd
-  have hH := h3 T I x₁ ξ 𝒦.D (fun j => 𝒦.K j D) hFD.1 (hIZ.trans hZξ) hxξ (fun j => hFD.2 j) hQT
-  have hq := hH.2 Z inferInstance ⟨inferInstance, hIZ, hZξ, hxZ, hmin⟩ hFZ hχZ huq
-  have hV : ∀ j, lgP ξ (𝒦.K j D₁) = lgP ξ (𝒦.K j V₁) := fun j => hCl ξ hξ hξm j
-  refine ⟨ξ, hξ, hξm, hδξ, fun j => (hV j) ▸ hfin1 j, ?_⟩
-  have hc : 𝒦.chi ξ V₁ = 𝒦.chi ξ D₁ := by
-    unfold DeltaFunctor.chi alternatingLength
-    exact Finset.sum_congr rfl (fun j _ => by rw [hV j])
-  rw [hc, hchi]
-  exact hq
-
-end ChangeOfWeight
 end
 end
 section
@@ -1399,12 +1269,6 @@ theorem lengthAtPrime_eq_zero_iff_primeCompl_smul {T : Type} [CommRing T] (𝔭 
   unfold lgP
   rw [Module.length_eq_zero_iff, LocalizedModule.subsingleton_iff]
 
-theorem lengthAtPrime_eq_zero_of_subsingleton {T : Type} [CommRing T] (𝔭 : Ideal T) [𝔭.IsPrime] (M : Type) [AddCommGroup M]
-    [Module T M] [Subsingleton M] : lgP 𝔭 M = 0 := by
-  rw [lengthAtPrime_eq_zero_iff_primeCompl_smul]
-  intro m
-  exact ⟨1, 𝔭.primeCompl.one_mem, Subsingleton.elim _ _⟩
-
 theorem van_mid {T : Type} [CommRing T] (𝔭 : Ideal T) [𝔭.IsPrime] (L : LongExactSequence₂ T) (k : ℕ)
     (h0 : lgP 𝔭 (L.X k) = 0) (h2 : lgP 𝔭 (L.X (k + 2)) = 0) : lgP 𝔭 (L.X (k + 1)) = 0 := by
   rw [lengthAtPrime_eq_zero_iff_primeCompl_smul] at *
@@ -1425,116 +1289,6 @@ theorem van_zero {T : Type} [CommRing T] (𝔭 : Ideal T) [𝔭.IsPrime] (L : Lo
   obtain ⟨s, hs, hsy⟩ := h1 (L.f 0 y)
   refine ⟨s, hs, L.inj ?_⟩
   rw [map_smul, hsy, map_zero]
-
-theorem sum_three (u v w : ℕ → ℤ) (n : ℕ) :
-    ∑ k ∈ Finset.range (3 * n), (-1 : ℤ) ^ k *
-      (if k % 3 = 0 then u (k / 3) else if k % 3 = 1 then v (k / 3) else w (k / 3)) =
-    ∑ j ∈ Finset.range n, (-1 : ℤ) ^ j * (u j - v j + w j) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [show 3 * (n + 1) = 3 * n + 1 + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, ih, Finset.sum_range_succ]
-    have e0 : (3 * n) % 3 = 0 := by omega
-    have e1 : (3 * n + 1) % 3 = 1 := by omega
-    have e2 : (3 * n + 1 + 1) % 3 = 2 := by omega
-    have d0 : (3 * n) / 3 = n := by omega
-    have d1 : (3 * n + 1) / 3 = n := by omega
-    have d2 : (3 * n + 1 + 1) / 3 = n := by omega
-    simp only [e0, e1, e2, d0, d1, d2, if_true, show (2 : ℕ) ≠ 0 from by omega,
-      show (2 : ℕ) ≠ 1 from by omega, if_false, one_ne_zero]
-    have hp : (-1 : ℤ) ^ (3 * n) = (-1) ^ n := by rw [pow_mul]; norm_num
-    rw [pow_add, pow_add, hp]
-    ring
-
-end LocalLengthExactSequence
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-namespace LocalLengthExactSequence
-
-variable {T : Type} [CommRing T] (𝔭 : Ideal T) [𝔭.IsPrime] (L : LongExactSequence₂ T) (la lb lc : ℕ → ℕ∞)
-
-theorem pos_eq (hA : ∀ j, lgP 𝔭 (L.X (3 * j)) = la j) (hB : ∀ j, lgP 𝔭 (L.X (3 * j + 1)) = lb j)
-    (hC : ∀ j, lgP 𝔭 (L.X (3 * j + 2)) = lc j) (k : ℕ) :
-    lgP 𝔭 (L.X k) = if k % 3 = 0 then la (k / 3) else if k % 3 = 1 then lb (k / 3) else lc (k / 3) := by
-  obtain ⟨j, rfl | rfl | rfl⟩ : ∃ j, k = 3 * j ∨ k = 3 * j + 1 ∨ k = 3 * j + 2 := ⟨k / 3, by omega⟩
-  · rw [if_pos (by omega), hA, show 3 * j / 3 = j by omega]
-  · rw [if_neg (by omega), if_pos (by omega), hB, show (3 * j + 1) / 3 = j by omega]
-  · rw [if_neg (by omega), if_neg (by omega), hC, show (3 * j + 2) / 3 = j by omega]
-
-theorem fin_rest (h' : ChangeOfWeight.T.LongExactTwoOutOfThree)
-    (hA : ∀ j, lgP 𝔭 (L.X (3 * j)) = la j) (hB : ∀ j, lgP 𝔭 (L.X (3 * j + 1)) = lb j)
-    (hC : ∀ j, lgP 𝔭 (L.X (3 * j + 2)) = lc j) :
-    ((∀ j, la j < ⊤) → (∀ j, lc j < ⊤) → ∀ j, lb j < ⊤) ∧
-    ((∀ j, la j < ⊤) → (∀ j, lb j < ⊤) → ∀ j, lc j < ⊤) ∧
-    ((∀ j, lb j < ⊤) → (∀ j, lc j < ⊤) → ∀ j, la j < ⊤) := by
-  have P := pos_eq 𝔭 L la lb lc hA hB hC
-  refine ⟨fun ha hc j => ?_, fun ha hb j => ?_, fun hb hc j => ?_⟩
-  · rw [← hB]
-    refine h' T 𝔭 L 1 (by norm_num) (fun k hk => ?_) _
-    rw [P k]
-    by_cases h0 : k % 3 = 0
-    · rw [if_pos h0]; exact ha _
-    rw [if_neg h0]
-    by_cases h1 : k % 3 = 1
-    · rw [if_pos h1]; exact absurd h1 hk
-    · rw [if_neg h1]; exact hc _
-  · rw [← hC]
-    refine h' T 𝔭 L 2 (by norm_num) (fun k hk => ?_) _
-    rw [P k]
-    by_cases h0 : k % 3 = 0
-    · rw [if_pos h0]; exact ha _
-    rw [if_neg h0]
-    by_cases h1 : k % 3 = 1
-    · rw [if_pos h1]; exact hb _
-    · rw [if_neg h1]; exact absurd (by omega) hk
-  · rw [← hA]
-    refine h' T 𝔭 L 0 (by norm_num) (fun k hk => ?_) _
-    rw [P k]
-    by_cases h0 : k % 3 = 0
-    · rw [if_pos h0]; exact absurd h0 hk
-    rw [if_neg h0]
-    by_cases h1 : k % 3 = 1
-    · rw [if_pos h1]; exact hb _
-    · rw [if_neg h1]; exact hc _
-
-theorem sum_trunc (f : ℕ → ℤ) (D n : ℕ) (hn : D + 1 ≤ n) (hf : ∀ j, D < j → f j = 0) :
-    ∑ j ∈ Finset.range n, f j = ∑ j ∈ Finset.range (D + 1), f j := by
-  symm
-  apply Finset.sum_subset (Finset.range_subset_range.2 hn)
-  intro j _ hj
-  rw [Finset.mem_range] at hj
-  exact hf j (by omega)
-
-theorem euler_three (h : ChangeOfWeight.T.LongExactEulerVanishing)
-    (hA : ∀ j, lgP 𝔭 (L.X (3 * j)) = la j) (hB : ∀ j, lgP 𝔭 (L.X (3 * j + 1)) = lb j)
-    (hC : ∀ j, lgP 𝔭 (L.X (3 * j + 2)) = lc j) (ha : ∀ j, la j < ⊤) (hb : ∀ j, lb j < ⊤)
-    (hc : ∀ j, lc j < ⊤) (n : ℕ) (hn : L.N ≤ 3 * n) :
-    ∑ j ∈ Finset.range n, (-1 : ℤ) ^ j * (((la j).toNat : ℤ) - ((lb j).toNat : ℤ) + ((lc j).toNat : ℤ))
-      = 0 := by
-  have P := pos_eq 𝔭 L la lb lc hA hB hC
-  have hfin : ∀ k, lgP 𝔭 (L.X k) < ⊤ := by
-    intro k
-    rw [P k]
-    by_cases h0 : k % 3 = 0
-    · rw [if_pos h0]; exact ha _
-    rw [if_neg h0]
-    by_cases h1 : k % 3 = 1
-    · rw [if_pos h1]; exact hb _
-    · rw [if_neg h1]; exact hc _
-  have E := h T 𝔭 L hfin (3 * n) hn
-  unfold alternatingLength at E
-  rw [← sum_three (fun j => ((la j).toNat : ℤ)) (fun j => ((lb j).toNat : ℤ))
-    (fun j => ((lc j).toNat : ℤ)) n, ← E]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [P k]
-  split_ifs <;> rfl
 
 end LocalLengthExactSequence
 end ChangeOfWeight
@@ -1559,27 +1313,7 @@ theorem longExactSequence_lgP_eq {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : D
   · obtain ⟨e⟩ := (hL j).2.2
     exact lengthAtPrime_eq_of_linearEquiv 𝔭 e
 
-theorem chi_trunc {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (𝔭 : Ideal T) [𝔭.IsPrime]
-    (a : Ob) (n : ℕ) (hn : 𝒦.D + 1 ≤ n) :
-    ∑ j ∈ Finset.range n, (-1 : ℤ) ^ j * ((lgP 𝔭 (𝒦.K j a)).toNat : ℤ) = 𝒦.chi 𝔭 a := by
-  unfold DeltaFunctor.chi alternatingLength
-  apply sum_trunc _ _ _ hn
-  intro j hj
-  have := 𝒦.top j a hj
-  rw [lengthAtPrime_eq_zero_of_subsingleton]
-  simp
-
 end LocalLengthExactSequence
-
-theorem dAddHolds (h : ChangeOfWeight.T.LongExactEulerVanishing) (h' : ChangeOfWeight.T.LongExactTwoOutOfThree) : ChangeOfWeight.T.EulerLengthAdditivity := by
-  intro T _ Ob 𝒦 𝔭 _ a b c hs
-  obtain ⟨L, hA, hB, hC⟩ := LocalLengthExactSequence.longExactSequence_lgP_eq 𝒦 𝔭 hs
-  refine ⟨LocalLengthExactSequence.fin_rest 𝔭 L _ _ _ h' hA hB hC, fun ha hb hc => ?_⟩
-  have E := LocalLengthExactSequence.euler_three 𝔭 L _ _ _ h hA hB hC ha hb hc (𝒦.D + 1 + L.N) (by omega)
-  simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at E
-  rw [LocalLengthExactSequence.chi_trunc 𝒦 𝔭 a _ (by omega), LocalLengthExactSequence.chi_trunc 𝒦 𝔭 b _ (by omega),
-    LocalLengthExactSequence.chi_trunc 𝒦 𝔭 c _ (by omega)] at E
-  linarith
 
 theorem dVanHolds (h : ChangeOfWeight.T.LongExactEulerVanishing) (h' : ChangeOfWeight.T.LongExactTwoOutOfThree) : ChangeOfWeight.T.DeltaFunctorVanishing := by
   intro T _ Ob 𝒦 𝔭 _ a b c

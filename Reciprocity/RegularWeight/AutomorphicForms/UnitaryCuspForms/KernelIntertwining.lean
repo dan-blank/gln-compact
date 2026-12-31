@@ -54,9 +54,6 @@ theorem itw_tC_laurent (n : ℕ) (x : LaurentRingAtQ O q m) : IsIntertwined (tC 
 theorem itw_tC_P {h : ℕ} (η : Fin h → A) (c : ℕ → PlaceRankIndex q m → Fin h → LaurentRingAtQ O q m) (n : ℕ) (z : PlaceRankIndex q m) :
     IsIntertwined (tC hC hC' hk) n (𝒬.P J η c n z) (𝒬'.P J η c n z) :=
   intertwines_sum _ n _ _ _ fun a _ => isIntertwined_mul _ n (itw_tC_o hC hC' hk n _) (itw_tC_laurent hC hC' hk n _)
-theorem itw_tC_delta_sub_one_sub_P {h : ℕ} (η : Fin h → A) (c : ℕ → PlaceRankIndex q m → Fin h → LaurentRingAtQ O q m) (n : ℕ) (z : PlaceRankIndex q m) :
-    IsIntertwined (tC hC hC' hk) n ((𝒬.δ J n z : 𝒬.R J n) - 1 - 𝒬.P J η c n z) ((𝒬'.δ J n z : 𝒬'.R J n) - 1 - 𝒬'.P J η c n z) :=
-  intertwines_sub _ n (intertwines_sub _ n (itw_tC_delta hC hC' hk n z) (isIntertwined_one _ n)) (itw_tC_P hC hC' hk η c n z)
 end LaurentIntertwiner
 end Classicality
 end

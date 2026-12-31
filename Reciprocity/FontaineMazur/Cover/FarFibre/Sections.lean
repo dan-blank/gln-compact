@@ -84,17 +84,9 @@ theorem eventually_val_farSections : ∀ᶠ ψ in thin K, val (X.farSections S �
   rw [h.val_of_admissible (hψ.isDivisor.left _) (adm.left _), deg_left]
   field_simp [h.pos.ne']
 
-theorem farSections_embedding (e : Embedding E T) (hF : IsDivisor F) :
-    X.farSections (fun D => e.sub (S D)) F = (X.farEmbedding e).sub (X.farSections S F) :=
-  ((X.embeddingLimit_farEmbedding e).sub (h.subLim_farSections X hF)).limSub_eq
-
 theorem farSections_left (t : Tensor E W T) (hF : IsDivisor F) :
     X.farSections (fun D => t.left (S D)) F = (X.farTensor t).left (X.farSections S F) :=
   ((X.tensorLimit_farTensor t).left (h.subLim_farSections X hF)).limSub_eq
-
-theorem farSections_right (t : Tensor W E T) (hF : IsDivisor F) :
-    X.farSections (fun D => t.right (S D)) F = (X.farTensor t).right (X.farSections S F) :=
-  ((X.tensorLimit_farTensor t).right (h.subLim_farSections X hF)).limSub_eq
 
 end IsWeakCurve
 

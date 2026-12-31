@@ -30,12 +30,6 @@ def PTr {R : Type} [CommRing R] : (s : ℕ) → {m : Fin (s + 1) → ℕ} →
   | 0, _, A => A 0
   | s + 1, _, A => reindexedKronecker₂ (A 0) (PTr s (fun t => A t.succ))
 
-theorem tensorIndexEquiv_zero {s : ℕ} {m : Fin (s + 2) → ℕ} (u : Fin (dimR (s + 1) m)) :
-    eR (s + 1) m u 0 = (finProdFinEquiv.symm u).1 := rfl
-
-theorem eR_succ_eq_eR_tail {s : ℕ} {m : Fin (s + 2) → ℕ} (u : Fin (dimR (s + 1) m)) (t : Fin (s + 1)) :
-    eR (s + 1) m u t.succ = eR s (Fin.tail m) (finProdFinEquiv.symm u).2 t := rfl
-
 theorem iteratedKronecker_apply {R : Type} [CommRing R] : ∀ (s : ℕ) {m : Fin (s + 1) → ℕ}
     (A : ∀ t, Matrix (Fin (m t)) (Fin (m t)) R) (u v : Fin (dimR s m)),
     PTr s A u v = ∏ t, A t (eR s m u t) (eR s m v t)
@@ -416,15 +410,6 @@ theorem permMatrixGL_conj {R : Type} [CommRing R] {n : ℕ} (π : Equiv.Perm (Fi
   rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv, Equiv.symm_symm]
   rfl
 
-theorem iteratedKronecker_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) : ∀ (s : ℕ) {m : Fin (s + 1) → ℕ}
-    (A : ∀ t, Matrix (Fin (m t)) (Fin (m t)) R), (PTr s A).map f = PTr s (fun t => (A t).map f)
-  | 0, _, _ => rfl
-  | s + 1, m, A => by
-    have e : PTr (s + 1) A = reindexedKronecker₂ (A 0) (PTr s (m := Fin.tail m) fun t => A t.succ) := rfl
-    rw [e]
-    exact (KroneckerProductRank.kronecker_map f _ _).trans
-      (congrArg (reindexedKronecker₂ ((A 0).map f)) (iteratedKronecker_map f s (m := Fin.tail m) fun t => A t.succ))
-
 theorem localPullback_eq_perm_conj_iteratedKronecker {M : Fld} {s : ℕ} {k : Fin (s + 1) → ℕ} {Y : Fin (s + 1) → Rep 2 (Ol p)}
     (eZ : Fin (dimR s fun t => k t + 1) ≃ ∀ t, Fin (k t + 1)) {Z₀ : Rep (dimR s fun t => k t + 1) (Ol p)}
     (hZ : IsPrd (Gal M) 1 Y k eZ Z₀) {σ : G} {j : Qb →+* Ql p} {γ : Γ p}
@@ -589,28 +574,10 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open DeRhamReciprocity DeRhamReciprocity.F
 namespace GaloisSupCyclotomic
 
-theorem gal_sup (K N : Fld) : Gal (K ⊔ N) = Gal K ⊓ Gal N := IntermediateField.fixingSubgroup_sup
-
-theorem mem_gal_sup {K N : Fld} {g : G} : g ∈ Gal (K ⊔ N) ↔ g ∈ Gal K ∧ g ∈ Gal N := by
-  rw [gal_sup]; rfl
-
 theorem field_le_of_tower {K K' : Fld} (h : FieldTower₃ K K') : K ≤ K' := by
   induction h with
   | refl => exact le_rfl
   | tail _ hs ih => obtain ⟨d, hd⟩ := hs; exact ih.trans hd.2.2.2.1
-
-theorem eps_mul (p : ℕ) [Fact p.Prime] (g h : G) : eps p (g * h) = eps p g * eps p h := by
-  simp only [eps]
-  rw [← map_mul]
-  congr 1
-  have : (g * h).toRingEquiv = g.toRingEquiv * h.toRingEquiv := rfl
-  rw [this, map_mul]
-  push_cast
-  rfl
-
-theorem hInf_mul_mem {p : ℕ} [Fact p.Prime] {K : Fld} {g h : G} (hg : g ∈ CyclotomicTowerGalois p K) (hh : h ∈ CyclotomicTowerGalois p K) :
-    g * h ∈ CyclotomicTowerGalois p K :=
-  ⟨mul_mem hg.1 hh.1, by rw [eps_mul, hg.2, hh.2, one_mul]⟩
 
 theorem cycUp_of (hF : FrattiniAvoidFieldKeepsJointImage) : T.CycUp := by
   intro p _ L M hL fM _ hcyc
@@ -705,8 +672,6 @@ theorem localHalfStatement_holds : T.LocalHalfStatement := by
       polarisedCondition := d.polarisedCondition,
       jt := d.jt,
       atp := ConjugateTensorAtP.tensor_local_properties_over_p hS (hL p).1 (hL p).2 ι d.pos d.eZ d.baseProduct d.ty d.atb d.locM }⟩
-
-theorem cycUp : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage → T.CycUp := GaloisSupCyclotomic.cycUp_of
 
 end SemistableCompatibility
 end

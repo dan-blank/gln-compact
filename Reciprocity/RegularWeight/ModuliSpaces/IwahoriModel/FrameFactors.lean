@@ -14,18 +14,6 @@ open CharactersWithLocalConditions (Qb)
 variable {k : Type} [Field k] [NumberField k] {D : Dat k} {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R}
   {S : Sh i s₀} {ω : Coc S.X}
 
-theorem algebraic_eval_eq_evalAt {Y : SmallScheme₄} (x : Sp Qb ⟶ Y) {U : Y.Opens} (h : ⊤ ≤ x ⁻¹ᵁ U) (c : Γ(Y, U)) :
-    evQ x h c = evalAt x U h c := rfl
-
-theorem frFam_frAt {X : SmallScheme₄} (e : X ≅ S.X) (ob : ModuliObjectBaseChange) (hs : IsUnit (s₀ D.dis)) (om : HodgeBundleData S ω)
-    (a0 : (Sp Qb ⟶ X) → ω.I) (ha0 : ∀ x, ⊤ ≤ x ⁻¹ᵁ trU e ω (a0 x)) (x : Sp Qb ⟶ X) (a : ω.I)
-    (h : ⊤ ≤ x ⁻¹ᵁ trU e ω a) (h₁ : ⊤ ≤ (x ≫ e.hom) ⁻¹ᵁ ω.U a) (h₀ : ⊤ ≤ (x ≫ e.hom) ⁻¹ᵁ ω.U (a0 x))
-    (s : R →+* Qb) (v : NaiveModuliObject₂ i Qb) (hv : (x ≫ e.hom) ≫ S.c = S.pt s v) (d : v.X.Lie) :
-    frFam (trG e ω) a0 ha0 x a =
-      frR (frAt ob hs om a (x ≫ e.hom) h₁ s v hv d) (frAt ob hs om (a0 x) (x ≫ e.hom) h₀ s v hv d) := by
-  rw [frFam, dif_pos h, frameRatio_chartFrame_eq_cocycle ob hs om a (a0 x) (x ≫ e.hom) h₁ h₀ (top_le_preimage_of_transportedChart e ω (top_le_inf x h (ha0 x))),
-    evalAtPoint_transportedCocycle]
-  rfl
 end FrameDeterminantsIsogenyFactors
 end IwahoriLevelModel₂
 end IwahoriModel
@@ -112,7 +100,6 @@ theorem famMat_of (lj : IgusaReductionAtPrincipalLevel) (fj : FrobeniusAtPrincip
   rw [T.act_mul]
   exact hI₁
 
-theorem famMat_of' (lw : IgusaReductionCongruence) (fj : FrobeniusAtPrincipalLevel) : FamMat := famMat_of (igusaReductionAtPrincipalLevel_of_congruence lw) fj
 theorem famMat_of_tor (ts : TorSec) (hi : UnitaryShimuraModels.IsogenyReduction) (rc : UnitaryShimuraModels.RelCalc) (f0 : UnitaryShimuraModels.IsogenyDeterminedByVisibleKernel) (fj : FrobeniusAtPrincipalLevel) : FamMat :=
   famMat_of (levJ_of_tor ts hi rc f0) fj
 theorem famMat_of_tor_adj (ts : TorSec) (hi : UnitaryShimuraModels.IsogenyReduction) (rc : UnitaryShimuraModels.RelCalc) (f0 : UnitaryShimuraModels.IsogenyDeterminedByVisibleKernel) (fa : FrobAdj) : FamMat :=

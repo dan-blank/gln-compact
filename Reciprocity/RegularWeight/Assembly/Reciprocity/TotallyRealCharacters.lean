@@ -638,8 +638,6 @@ open DworkFamily.St (Fld Zb Qb AbsGaloisRat)
 open World TensorDualLaws
 theorem isobaricInfinityType_eq_comp {k : Fld} [NumberField k] (A : W0.I k) (j : Qb →+* ℂ) :
     isobaricInfinityType A j = BaseChangeAndInduction.isobaricInfinitesimalCharacter (toI A) (j.comp (algebraMap k Qb)) := infinityType_eq_bind_toI A j
-theorem comp_incl {k K : Fld} (h : k ≤ K) (j : Qb →+* ℂ) :
-    (j.comp (algebraMap K Qb)).comp (AutomorphicRepresentationsGL.incl h) = j.comp (algebraMap k Qb) := rfl
 theorem baseChange_infinity_type (B : Basic) (ib : TotallyRealModularity.G.InfinitesimalCharWeakBaseChange) : W0.BaseChangeInfinityType := by
   rintro k K ⟨_, ck⟩ ⟨_, cK⟩ h A A' hbc j
   rw [isobaricInfinityType_eq_comp, isobaricInfinityType_eq_comp, ib k K h (toI A) (toI A') ck cK (toI_unitary A) (toI_unitary A') ((isBaseChange_iff_weakBaseChange B h A A').1 hbc)]
@@ -710,7 +708,6 @@ theorem w0Laws : W0.Laws :=
 theorem w0Calc : W0.Calc := World.calcOf basic w0Laws
 theorem w0Red : W0.Red := World.redOf basic hodge w0Laws
 theorem w0Skel : W0.Skel := World.skelOf basic hodge w0Laws (uniq basic)
-theorem irrFil0 : IrrFil := irrFil basic hodge
 theorem clsUp0 : World.ClsUp := clsUp basic
 end RegularReciprocity
 end

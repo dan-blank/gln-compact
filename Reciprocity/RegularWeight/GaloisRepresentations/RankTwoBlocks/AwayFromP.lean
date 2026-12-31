@@ -40,12 +40,6 @@ def ProductAndInducedRepsExist : Prop := ∀ (p s D N c : ℕ) [Fact p.Prime] (L
   FiniteDimensional ℚ L → L ≤ M → FiniteDimensional ℚ M → IsCosetRepresentativeSystem L M σ → IsRep (Gal M) (c1 θ) → (∀ t, IsRep (Gal M) (Y t)) →
   (∃ Z : Rep D (Ol p), IsPrd (Gal M) θ Y k eZ Z ∧ IsRep (Gal M) Z ∧ ∃ B : Rep N (Ol p), IsInducedInBasis L M σ eB Z B ∧ IsRep (Gal L) B) ∧
   (IsCosetRepresentativeSystem L M σ' → ∃ W : Rep c (Ol p), TensorProductLifting.IsInd L M σ' θ W ∧ IsRep (Gal L) W)
-def FilOf : Prop := FilPre → ProductAndInducedRepsExist → SymmetricPairingBlocksInduction → TnL → ResidualRamificationStatements.IwahoriInertiaUnipotent → (∀ (p : ℕ) [Fact p.Prime], PhiModuleTheory.P.PDp p ∧ PadicHodge.T.LocalPotDiagonalizable p ∧ RelCl (p := p)) → FilCore → RankTwoBlockExtension → CyclicTotallyRealExtension₂ → EllipticCurveWithReduction →
-  W2I → JointDensityDichotomy → JointDensityByDimension → FrattiniAvoidFieldKeepsJointImage → AvoidFieldsAndWitnesses → IndX → BcX → TensorProductProperties → TwX → ExistsCrystallineAlgebraicCharacter → AlgebraicCharactersSplitOverP → AlgebraicCharacterPure → PolarisedDeformation.K.Fl → BigAutomorphicHodgeTateRegular → CrystallineOverP₂ → SphericalLocalCompatibility₂ → JTa →
-  RegularReciprocity.IrrFil → BrG → PotentiallyCrystallineLaws →
-  ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p)) (b : Prop),
-  1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → IsPotCrystallineWithWeights K μ r → DworkFamily.IsRegularHodgeTate n μ → AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ →
-  IsIrreducibleOnCyclotomicTower K r → ConjugateMonodromyAgrees K r → (b → IsSymmetricallyPolarised K e r) → FilOut potCrystallineLocalTheory b K Y ι e μ r
 end DeRhamReciprocity.F
 end
 end
@@ -150,10 +144,6 @@ structure Dat {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : 
 
 def AuxiliaryFactorFinalStep : Prop := FilCore → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
   (r : Rep n (Ol p)) (b : Prop), 1 < n → Dat ι K Y e μ r b → FilOut potCrystallineLocalTheory b K Y ι e μ r
-def ExistsInducedTensorData : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p))
-  (b : Prop), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → IsPotCrystallineWithWeights K μ r → DworkFamily.IsRegularHodgeTate n μ →
-  AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ → IsIrreducibleOnCyclotomicTower K r → ConjugateMonodromyAgrees K r → (b → IsSymmetricallyPolarised K e r) → Nonempty (Dat ι K Y e μ r b)
-
 end InducedTensorData
 end DeRhamReciprocity.F
 end
@@ -228,14 +218,6 @@ structure St4 {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : 
   inertiaConditionAtP : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → ∀ g ∈ Gal L, Ine (g • P) ⊓ Gal L ≤ Gal M ∧ Sph χ (g • P) ∧
     ∀ t, Sph (πY t) (g • P)
 
-def RankTwoBlockFieldDataExist : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p))
-  (b : Prop), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → IsPotCrystallineWithWeights K μ r → DworkFamily.IsRegularHodgeTate n μ →
-  AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ → IsIrreducibleOnCyclotomicTower K r → ConjugateMonodromyAgrees K r → (b → IsSymmetricallyPolarised K e r) → Nonempty (St4 ι K Y e μ r b)
-def ExistsSplitDisjointExtension : Prop := CyclicTotallyRealExtension₂ → FrattiniAvoidFieldKeepsJointImage → AvoidFieldsAndWitnesses → ∀ (p n c : ℕ) [Fact p.Prime] (K L Y : Fld) (r : Rep n (Ol p)), 0 < c →
-  Fd K → IsAvoidField K Y → Ext K L Y → IsRep (Gal K) r → IsIrreducibleOnCyclotomicTower K r →
-  ∃ (M' : Fld) (σ' : Fin c → G), Fd M' ∧ FieldTower₃ L M' ∧ GalOver (kp L) M' ∧ (∀ i, σ' i ∈ CyclotomicTowerGalois p L) ∧
-    (∀ g ∈ Gal L, ∃! i, (σ' i)⁻¹ * g ∈ Gal M') ∧ Ext K M' Y ∧ IsIrreducibleOnCyclotomicTower M' r ∧
-    ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl L P → Spl M' P ∧ loc L P ≤ Gal M'
 def JordanTypeSymmetricPowerTensor : Prop := JTa → ∀ (p s D : ℕ) [Fact p.Prime] (M : Fld) (P : Ideal Zb) (θ : G → (Ol p)ˣ) (Y : Fin s → Rep 2 (Ol p))
   (k : Fin s → ℕ) (eZ : Fin D ≃ ∀ t, Fin (k t + 1)) (Z : Rep D (Ol p)), FiniteDimensional ℚ M → P.IsMaximal →
   (p : Zb) ∉ P → IsPrd (Gal M) θ Y k eZ Z → IsRep (Gal M) Z → IsRep (Gal M) (c1 θ) → (∀ t, IsRep (Gal M) (Y t)) →
@@ -253,26 +235,6 @@ def TensorInducedIrreducible : Prop := RegularReciprocity.IrrFil → BrG → ∀
   AutomorphyLifting.UnrAe L r → IsPotCrystallineWithWeights L μ r → DworkFamily.IsRegularHodgeTate n μ → IsIrreducibleOnCyclotomicTower M' r → IsRep (Gal M') (c1 θ') → IsPotCrystallineWithWeights M' (fun j => {a' j}) (c1 θ') →
   TensorProductLifting.IsInd L M' σ' θ' W → IsRep (Gal L) W →
   (∀ j, (multisetSumset (μ j) (Finset.univ.val.map fun i => a' (j.comp (σ' i : Qb →+* Qb)))).Nodup) → IsIrreducibleOnCyclotomicTower L (tn r W)
-def TensorInducedPolarised : Prop := TnL → SymmetricPairingBlocksInduction → ∀ (p n c : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (L M' : Fld) [NumberField M'] (σ' : Fin c → G)
-  (θ' : G → (Ol p)ˣ) (a' : (Qb →+* Ql p) → ℤ) (χ' : Cusp M' (Fin 1)) (e : ℤ) (r : Rep n (Ol p)) (W : Rep c (Ol p)),
-  Fd L → Fd M' → GalOver (kp L) M' → (∀ i, σ' i ∈ Gal L) → (∀ g ∈ Gal L, ∃! i, (σ' i)⁻¹ * g ∈ Gal M') →
-  IsRep (Gal L) r → IsIrreducibleOnCyclotomicTower M' r → IsSymmetricallyPolarised L e r → Aut M' ι (AutomorphyLifting.E.hf (n * c) - e) (fun j => {a' j}) (c1 θ') χ' →
-  TensorProductLifting.IsInd L M' σ' θ' W → IsRep (Gal L) W → IsSymmetricallyPolarised L (AutomorphyLifting.E.hf (n * c)) (tn r W)
-def TensorPotCrystallineUnramified : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B → TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W →
-  IsRep (Gal d.L) (tn r W) ∧ AutomorphyLifting.UnrAe d.L (tn r W) ∧
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) (tn r W) ∧ IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B ∧ IsConnectedOverP B (tn r W)
-def RankTwoBlockDataAssembly : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop), 1 < n → DworkFamily.IsRegularHodgeTate n μ → St4 ι K Y e μ r b → Nonempty (Dat ι K Y e μ r b)
-
-theorem inducedTensorData_of_fields_of_tensor (h4 : RankTwoBlockFieldDataExist) (h5 : RankTwoBlockDataAssembly) : ExistsInducedTensorData := by
-  intro hH p n _ ι K Y e μ r b hn hK hmu hav hr hu hpc hreg hwok hih hsym polarization_condition
-  obtain ⟨d⟩ := h4 hH p n ι K Y e μ r b hn hK hmu hav hr hu hpc hreg hwok hih hsym polarization_condition
-  exact h5 hH p n ι K Y e μ r b hn hreg d
-
 end InducedTensorStatements₂
 end DeRhamReciprocity.F
 end
@@ -302,42 +264,6 @@ def Cl {p n : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K Y : Fld} {e : ℤ} {�
     (d : St4 ι K Y e μ r b) : Prop := ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P →
   ∃ (j₁ j₂ : Qb →+* Ql p) (S : Finset (Fin (2 * n))) (S' : Finset (Fin (2 * Nat.factorial n))),
     PadicHodge.Ind j₁ P ∧ PadicHodge.Ind j₂ P ∧ TwoCl (wB d) S j₁ j₂ ∧ TwoCl (wW d) S' j₁ j₂
-
-def InducedUnramifiedPotCrystalline : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (W : Rep (2 * Nat.factorial n) (Ol p)), 1 < n →
-  TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W → AutomorphyLifting.UnrAe d.L W ∧ IsPotCrystallineWithWeights d.L d.ν W
-def InducedRepPotCrystalline : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)), 1 < n → DworkFamily.IsRegularHodgeTate n μ → IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B →
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B
-def ClusterRelationForBlocks : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), Cl d → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B → TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W →
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) (tn r W) → IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B → IsConnectedOverP B (tn r W)
-def TensorPotCrystallineClustered : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (Z : Rep (Nat.factorial n) (Ol p))
-  (B : Rep (n * (2 * Nat.factorial n)) (Ol p)) (W : Rep (2 * Nat.factorial n) (Ol p)), Cl d → 1 < n → DworkFamily.IsRegularHodgeTate n μ →
-  IsPrd (Gal d.M) d.θ d.Yb (fun t => t.val + 1) d.eZ Z → IsRep (Gal d.M) Z → IsInducedInBasis d.L d.M d.σ d.eB Z B →
-  IsRep (Gal d.L) B → TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W →
-  IsRep (Gal d.L) (tn r W) ∧ AutomorphyLifting.UnrAe d.L (tn r W) ∧
-  IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) (tn r W) ∧ IsPotCrystallineWithWeights d.L (fun j => multisetSumset (μ j) (d.ν j)) B ∧ IsConnectedOverP B (tn r W)
-
-theorem tensorPotCrystallineClustered_of (hw : InducedUnramifiedPotCrystalline) (hb : InducedRepPotCrystalline) (hr : ClusterRelationForBlocks) : TensorPotCrystallineClustered := by
-  intro hH p n _ ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW
-  have fdL : Fd d.L := d.extL.fd
-  obtain ⟨hWu, hWp⟩ := hw hH p n ι K Y e μ r b d W hn hI hW
-  have ht := hH.auxiliaryHypothesis₃ p n (2 * Nat.factorial n) d.L r r W fdL d.rep d.rep hW
-  have hrr : IsConnectedOverP r r := fun _ _ _ _ _ => Relation.ReflTransGen.refl
-  have hpc := ((hH.potentiallyCrystallineAwayFromP p n d.L r r μ fdL d.rep d.rep d.pcr d.pcr hrr).2.1 _ W d.ν hW hWp).1
-  have hpb := hb hH p n ι K Y e μ r b d Z B hn hreg hprd hZ hind hB
-  exact ⟨ht.1, ht.2.2.2.1 d.unr hWu, hpc, hpb, hr hH p n ι K Y e μ r b d Z B W hcl hn hreg hprd hZ hind hB hI hW hpc hpb⟩
-
-def XWp : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p)
-  (r : Rep n (Ol p)) (b : Prop) (d : St4 ι K Y e μ r b) (W : Rep (2 * Nat.factorial n) (Ol p)), 1 < n →
-  TensorProductLifting.IsInd d.L d.M' d.σ' d.θ' W → IsRep (Gal d.L) W → IsPotCrystallineWithWeights d.L d.ν W
 
 end InducedCharacterWeights
 end DeRhamReciprocity.F
@@ -416,17 +342,6 @@ def CharacterWeightEquations {p : ℕ} [Fact p.Prime] (n : ℕ) (e : ℤ) (μ : 
   (∀ j, ν j = Finset.univ.val.map fun i => a' (j.comp (σ' i : Qb →+* Qb))) ∧
   AutomorphyLifting.X.IsConjugateSymmetricWeights M wθ (fun j => {aθ j}) ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights M' (AutomorphyLifting.E.hf (n * (2 * Nat.factorial n)) - e) (fun j => {a' j})
 
-def ExistsBlockAndCharacterWeights : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y →
-  DworkFamily.IsRegularHodgeTate n μ → AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ →
-  ∃ an bn : Fin (n - 1) → (Qb →+* Ql p) → ℤ, RankTwoBlockWeights K n an bn ∧
-    ∀ (L M M' : Fld) (σ : Fin (2 * n) → G) (σ' : Fin (2 * Nat.factorial n) → G), Ext K L Y → Ext K M Y →
-      GalOver L M → GalOver (kp L) M → IsCosetRepresentativeSystem L M σ →
-      (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl L P ∧ loc L P ≤ Gal M) →
-      Fd M' → FieldTower₃ L M' → GalOver (kp L) M' → (∀ i, σ' i ∈ CyclotomicTowerGalois p L) →
-      (∀ g ∈ Gal L, ∃! i, (σ' i)⁻¹ * g ∈ Gal M') → Ext K M' Y →
-      (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl M' P ∧ loc L P ≤ Gal M') →
-      ∃ (wθ : ℤ) (aθ a' : (Qb →+* Ql p) → ℤ) (ν : HodgeTateWeightFamily p), CharacterWeightEquations n e μ M M' σ σ' an bn wθ aθ a' ν
-
 structure Q4 {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p)) where
   L : Fld
   M : Fld
@@ -472,10 +387,6 @@ structure Q4 {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : �
   irr' : IsIrreducibleOnCyclotomicTower M' r
   splM' : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl L P → Spl M' P ∧ loc L P ≤ Gal M'
 
-def ExistsFieldsAndWeights : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p)),
-  1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → DworkFamily.IsRegularHodgeTate n μ → AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ → IsIrreducibleOnCyclotomicTower K r →
-  ConjugateMonodromyAgrees K r → Nonempty (Q4 ι K Y e μ r)
-
 structure AutomorphicCharacterData {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (w : ℤ) (a : (Qb →+* Ql p) → ℤ)
     (θ : G → (Ol p)ˣ) (χ : Cusp M (Fin 1)) (N : Fld) : Prop where
   aut : Aut M ι w (fun j => {a j}) (c1 θ) χ
@@ -497,19 +408,6 @@ structure FieldWeightCharacterData {p n : ℕ} [Fact p.Prime] (ι : Ql p ≃+* �
   N' : Fld
   ch : AutomorphicCharacterData ι q.M q.wθ q.aθ θ χ N
   ch' : AutomorphicCharacterData ι q.M' (AutomorphyLifting.E.hf (n * (2 * Nat.factorial n)) - e) q.a' θ' χ' N'
-
-def ExistsAuxiliaryCharacters : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p)),
-  Fd K → Q4 ι K Y e μ r → Nonempty (FieldWeightCharacterData ι K Y e μ r)
-
-def ExistsLastTowerBaseChange : Prop := Hyp → ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K Y : Fld) (e : ℤ) (μ : HodgeTateWeightFamily p) (r : Rep n (Ol p))
-  (b : Prop), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → IsPotCrystallineWithWeights K μ r → DworkFamily.IsRegularHodgeTate n μ →
-  AutomorphyLifting.X.IsConjugateSymmetricWeights K e μ → IsIrreducibleOnCyclotomicTower K r → ConjugateMonodromyAgrees K r → (b → IsSymmetricallyPolarised K e r) → FieldWeightCharacterData ι K Y e μ r → Nonempty (St4 ι K Y e μ r b)
-
-theorem fa4_of (hq : ExistsFieldsAndWeights) (hc : ExistsAuxiliaryCharacters) (hl : ExistsLastTowerBaseChange) : RankTwoBlockFieldDataExist := by
-  intro hH p n _ ι K Y e μ r b hn hK hmu hav hr hu hpc hreg hwok hih hsym polarization_condition
-  obtain ⟨q⟩ := hq hH p n ι K Y e μ r hn hK hmu hav hr hu hreg hwok hih hsym
-  obtain ⟨c⟩ := hc hH p n ι K Y e μ r hK q
-  exact hl hH p n ι K Y e μ r b hn hK hmu hav hr hu hpc hreg hwok hih hsym polarization_condition c
 
 end WeightChoice
 end DeRhamReciprocity.F
@@ -578,17 +476,6 @@ theorem splM {p n : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K Y : Fld} {e : �
   refine hl ⟨hg.1, hs ⟨hg.1, Gal_anti hk hg.2⟩⟩
 
 end TowerRepresentativesSplitting
-
-open TowerRepresentativesSplitting in
-theorem existsAuxiliaryCharacters_holds : ExistsAuxiliaryCharacters := by
-  intro hH p n _ ι K Y e μ r _ q
-  have := q.nL; have := q.nM
-  have : NumberField q.M' := nf' q
-  obtain ⟨θ, χ, N, h1, h2, h3, h4, h5⟩ :=
-    hH.chr0 p ι q.M q.wθ q.aθ q.extM₀.fd (splM q) q.wt.2.2.2.1
-  obtain ⟨th2, chi2, N2, k1, k2, k3, k4, k5⟩ :=
-    hH.chr0 p ι q.M' _ q.a' q.fd' (fun P hP hp => (q.splM' P hP hp (q.splitAboveP P hP hp).1).1) q.wt.2.2.2.2
-  exact ⟨FieldWeightCharacterData.mk q θ χ N th2 chi2 N2 ⟨h1, h2, h3, h4, h5⟩ ⟨k1, k2, k3, k4, k5⟩⟩
 
 end WeightChoice
 end DeRhamReciprocity.F
@@ -1156,26 +1043,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace DeRhamReciprocity.F
-namespace TensorInducedIrreduciblePolarised
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-open InducedTensorData
-
-theorem tensorInducedIrreducibleOfUnramified_holds : TensorInducedUnramified.TensorInducedIrreducibleOfUnramified := TensorInducedUnramified.tensorInducedIrreducibleOfUnramified_holds₂
-theorem tensorInducedPolarisedOfGalois_holds : TensorInducedUnramified.TensorInducedPolarisedOfGalois := TensorInducedUnramified.tensorInducedPolarisedOfGalois_holds₂
-
-end TensorInducedIrreduciblePolarised
-end DeRhamReciprocity.F
-
-end
-end
-section
-
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F
 namespace InducedUnramifiedConjugation
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open InducedTensorData InducedTensorStatements₂ InducedCharacterWeights
@@ -1235,9 +1102,6 @@ theorem unr_W {p n : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {K Y : Fld} {e : 
     rw [if_pos (Subgroup.mem_inf.1 (key i)).2, if_pos rfl, hθ i]
   · rw [if_neg (fun h => hij (off i j h)), if_neg hij]
 
-theorem xw_of (h : XWp) : InducedUnramifiedPotCrystalline := fun hH p n _ ι K Y e μ r b d W hn hI hW =>
-  ⟨unr_W d W hI, h hH p n ι K Y e μ r b d W hn hI hW⟩
-
 end InducedUnramifiedConjugation
 end DeRhamReciprocity.F
 end
@@ -1276,18 +1140,6 @@ structure Good (K Y N₀ : Fld) (r : Rep n (Ol p)) (an bn : Fin (n - 1) → (Qb 
   weightsAdmissible : ∀ t, AutomorphyLifting.X.IsConjugateSymmetricWeights M 1 (fun j => {an t j, bn t j})
   jt : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → ∃ β : Multiset ℕ, HasJordanType L P r β ∧
     (2 * Nat.factorial n) • β = ∑ i, labelPredictedJordanType ((σ i)⁻¹ • P) U (Nat.factorial n)
-
-def ExistsFirstFieldsWithLabels : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K Y N₀ : Fld) (r : Rep n (Ol p))
-  (an bn : Fin (n - 1) → (Qb →+* Ql p) → ℤ), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsAvoidField K Y → FiniteDimensional ℚ N₀ →
-  IsRep (Gal K) r → AutomorphyLifting.UnrAe K r → IsIrreducibleOnCyclotomicTower K r → ConjugateMonodromyAgrees K r →
-  (∀ t, an t ≠ bn t ∧ (∀ j, an t j + bn t j = 1) ∧ AutomorphyLifting.X.IsConjugateSymmetricWeights K 1 (fun j => {an t j, bn t j})) →
-  ∃ (L₀ M₀ Yv : Fld) (_ : NumberField L₀) (_ : NumberField M₀) (σ₀ : Fin (2 * n) → G) (B₀ : Finset ℕ)
-    (U : Fin (n - 1) → Set (Ideal Zb)),
-    Fd L₀ ∧ L₀ ≤ M₀ ∧ IsCosetRepresentativeSystem L₀ M₀ σ₀ ∧ (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl L₀ P) ∧ p ∉ B₀ ∧ IsAvoidField L₀ Yv ∧ (∀ t, ∀ P ∈ U t, ¬ Off B₀ P) ∧
-    (∀ t t', t ≠ t' → Disjoint (U t) (U t')) ∧
-    ∀ (L M : Fld) (σ : Fin (2 * n) → G), Ext L₀ L Yv → M = M₀ ⊔ L → IsCosetRepresentativeSystem L M σ → (∀ i, (σ₀ i)⁻¹ * σ i ∈ Gal M₀) →
-      (∀ P : Ideal Zb, P.IsMaximal → ¬ Off B₀ P → loc L₀ P ≤ Gal L) →
-      (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → Spl L P) → Good p K Y N₀ r an bn B₀ U L M σ
 
 def BlockMonodromyNonzeroIff : Prop := ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (M : Fld) [NumberField M] (B₀ : Finset ℕ)
   (U : Set (Ideal Zb)) (a b : (Qb →+* Ql p) → ℤ) (Y : Rep 2 (Ol p)) (π : Cusp M (Fin 2)), Fd M →

@@ -214,20 +214,6 @@ theorem torsionFree_of_flat (M : Type) [AddCommGroup M] [Module O M] [Module.Fla
 abbrev oV {X : SmallScheme₂} (f : X ⟶ Sp O) (V : X.Opens) : O →+* Γ(X, V) :=
   (f.appLE ⊤ V le_top).hom.comp (Scheme.ΓSpecIso (.of O)).inv.hom
 
-theorem flat_of_torsionFree_sections (ν : TraitValuation O) {X : SmallScheme₂} (f : X ⟶ Sp O)
-    (H : ∀ (V : X.affineOpens) (a : O) (s : Γ(X, V)), a ≠ 0 → oV f V a * s = 0 → s = 0) : Flat f := by
-  refine HasRingHomProperty.of_iSup_eq_top (P := @Flat) (fun V : X.affineOpens ↦ V)
-    (iSup_affineOpens_eq_top X) fun V ↦ ?_
-  have e : (f.appLE ⊤ V.1 le_top).hom = (oV f V.1).comp (Scheme.ΓSpecIso (.of O)).hom.hom := by
-    ext x; simp [oV]
-  rw [e]
-  refine RingHom.Flat.comp (RingHom.Flat.of_bijective ?_) ?_
-  · exact (Scheme.ΓSpecIso (.of O)).commRingCatIsoToRingEquiv.bijective
-  · letI := (oV f V.1).toAlgebra
-    change Module.Flat O Γ(X, V.1)
-    refine flat_of_torsionFree ν _ fun a s ha hs ↦ H V a s ha ?_
-    rwa [Algebra.smul_def] at hs
-
 theorem torsionFree_sections_of_flat {X : SmallScheme₂} (f : X ⟶ Sp O) [Flat f] (V : X.affineOpens) (a : O) (s : Γ(X, V)) (ha : a ≠ 0)
     (hs : oV f V a * s = 0) : s = 0 := by
   have h1 : (f.appLE ⊤ V.1 le_top).hom.Flat :=
@@ -433,12 +419,6 @@ theorem acyc_of_sub {X Y : SmallScheme₂} {f : X ⟶ Y} {m : ℤ} {K : D Λ X} 
     (hK : ∀ n, Subsingleton (EtaleHypercohomology K n)) (hL : ∀ n, Subsingleton (EtaleHypercohomology L n)) : φ.Acyc := by
   intro n k h
   exact ⟨fun a b _ => Subsingleton.elim a b, fun y => ⟨0, Subsingleton.elim _ _⟩⟩
-
-theorem isCartesianOfDegree_congr {X Y Z : SmallScheme₂} {f : X ⟶ Y} {g : Y ⟶ Z} {n m k : ℤ} {K : D Λ X} {L : D Λ Y} {M : D Λ Z}
-    (φ : DerivedArrowOver f n K L) (ψ : DerivedArrowOver g m L M) {fg fg' : X ⟶ Z} (e : fg = fg') (h h' hk) :
-    (φ.comp ψ fg k h hk).IsCartesianOfDegree ↔ (φ.comp ψ fg' k h' hk).IsCartesianOfDegree := by
-  subst e; rfl
-
 
 theorem acyc_fib {k : Type} [Field k] [IsAlgClosed k] {X S : SmallScheme₂} [IsQuasiCompactSeparated S] (c : X ⟶ S) (hc : UniversalPushforwardBaseChange Λ c)
     (s : S ⟶ Sp k) [LocallyOfFiniteType s] {K : D Λ X} {L : D Λ S} (hL : Bdd L) (ψ : DerivedArrowOver c 0 K L)

@@ -61,18 +61,6 @@ variable {c : ∀ i, G.points.Point (A i)} {z : ∀ i, V i → G.points.Point (A
 
 include hs box ht low crude
 
-theorem lower (le : ∀ E : Elements (meanScale S h pos) fun j => G.pairingAt ((s : ℝ) • d j.1 j.2),
-      (E.group fun j => z j.1 j.2) ≤ E.group fun j => c j.1) :
-    S.Small fun i => -G.points.mass (bary (h i) fun k => datum G.points s true (z i k)) -
-      ⟪c i, bary (h i) fun k => datum G.points s true (z i k)⟫ := by
-  have : (meanScale S h pos).Moderate fun j => A j.1 := m.mean
-  have key := Small.sum_mul (Sharp.small_of_le_group (Sharp.pull (T := meanScale S h pos) box Sigma.fst Small.mean) crude le)
-  refine ((key.const_mul s).add low).mono fun i => ?_
-  grw [← test (h i) (pos i) (ht i), mass_bary _ (pos i), ← sub_add, mul_sum, ← sum_neg_distrib, ← sum_sub_distrib]
-  gcongr with k hk
-  rw [datum, pair_smul ((h i).nonneg k hk) hs, Points.mass_smul, NNReal.coe_natCast]
-  linarith
-
 theorem upper (le : ∀ E : Elements (meanScale S h pos) fun j => G.pairingAt ((s : ℝ) • d j.1 j.2),
       (E.group fun j => c j.1) ≤ E.group fun j => z j.1 j.2) :
     S.Small fun i => -G.points.mass (c i) - ⟪c i, bary (h i) fun k => datum G.points s false (z i k)⟫ := by

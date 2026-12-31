@@ -672,9 +672,6 @@ theorem inv_ex (hd : d ∈ S.Cl) (c : IwahoriCoverData.SwapTransportData Λ w b)
     (RestrictedPieceLimit.iwahoriCover_isLimitPiece_parahoric h h1 hl hL c).1 (RestrictedPieceLimit.iwahoriCover_isLimitPiece_cornerTube h h1 hl hL hd c).1 c.rel c.hk hLe
     (PieceMapBijectivity.adm_γ h h1 hl hL c) eF eYo.le (Or.inl eYo) (map_mem_and_beta_map_eq h h1 hl hL hd c) (beta_mem_and_map_eq h h1 hl hL hd c)
 
-theorem r5_of : ∃ Rl, R5 Λ Rl ∧ ((h.rl O K hl hL).choose = Rl) := by
-  exact ⟨_, (h.rl O K hl hL).choose_spec.2.2.2.2, rfl⟩
-
 end InverseKernelExistence
 end NearbyCycles
 end

@@ -267,9 +267,6 @@ theorem conj_mem_principalCongruence₂ {w : Pl F} {N a : ℕ} {h x : GL (Fin N)
 theorem mem_unitaryLevelSubgroup_iff {S : Finset (Pl F)} {J : ∀ w : Pl F, Subgroup (GL (Fin (2 * Rank.r)) (Fv F w))} {x : UUq F} :
     x ∈ unitaryCongruenceSubgroup S J ↔ ∀ w ∈ S, unitaryLocalComponent w (rationalToAdelicUnitary₂ F x) ∈ J w := by
   simp [unitaryCongruenceSubgroup, Subgroup.mem_iInf]
-theorem mem_cong {S : Finset (Pl F)} {m : Pl F → ℕ} {g : GLq F Rank.r} :
-    g ∈ cong Rank.r S m ↔ ∀ w ∈ S, localComponentGL w (rationalToAdelicGL₅ F Rank.r g) ∈ UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w Rank.r (m w) := by
-  simp [cong, Subgroup.mem_iInf]
 theorem leviEmbedding_mem_siegel (g : GLq F Rank.r) : UnitaryLift.mH (n := Rank.r) g ∈ siegel F := by
   show (UnitaryLift.mat (UnitaryLift.mH (n := Rank.r) g)).toBlocks₂₁ = 0
   simp [UnitaryLift.mH, UnitaryLift.mkU, UnitaryLift.mat]

@@ -42,24 +42,7 @@ def GaloisCharacterExists : Prop := Hyp → ∀ (p : ℕ) [Fact p.Prime] (K : Fl
     ∀ (K' : Fld), FieldTower₃ K K' → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → loc K' P ≤ Gal N →
       PadicHodge.D.cris 1 p K' P (c1 θ)
 
-def SphericalOfCrystalline : Prop := Hyp → ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (e : ℤ)
-  (a : (Qb →+* Ql p) → ℤ) (θ : G → (Ol p)ˣ) (χ : Cusp K (Fin 1)), Aut K ι e (fun j => {a j}) (c1 θ) χ →
-    ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → PadicHodge.D.cris 1 p K P (c1 θ) → Sph χ P
-
 def CharacterOverSplitTower : Prop := Hyp → AlgebraicCharacterPure → AlgebraicCharactersSplitOverP → ExistsCrystallineAlgebraicCharacter
-
-theorem characterTransfer_of (h1 : CharacterPurityAwayFromP) (h2 : DeRhamCharacterAutomorphic) (h3 : GaloisCharacterExists) (h4 : SphericalOfCrystalline) (h5 : CharacterOverSplitTower) : TrC := by
-  intro a b c d e f g h i j k l m n
-  have H : Hyp := ⟨a, b, c, d, e, f, g, h, i, j, k, l, m, n⟩
-  have cp : AlgebraicCharacterPure := fun p _ ι K _ e w θ hK => ⟨h1 H p ι K e w θ hK, h2 H p ι K e w θ hK⟩
-  have c0 : AlgebraicCharactersSplitOverP := by
-    intro p _ ι K _ e w hK hS hW
-    obtain ⟨θ, N, hR, hU, hP, hT, hS', hN, hC⟩ := h3 H p K e w hK hS hW
-    obtain ⟨χ, hχ⟩ := h2 H p ι K e w θ hK hR hU hP hT
-    refine ⟨θ, χ, N, hχ, hS', hP, hN, fun K' _ χ' hKK' hA P hPm hpP hl => ?_⟩
-    have hc := hC K' hKK' P hPm hpP hl
-    exact ⟨h4 H p ι K' e w θ χ' hA P hPm hpP hc, hc⟩
-  exact ⟨cp, c0, h5 H cp c0⟩
 
 end AlgebraicCharacterPurity
 end DeRhamReciprocity.F
@@ -310,44 +293,6 @@ end
 end
 section
 
-open scoped Matrix Pointwise Classical Topology
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.F
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-namespace AlgebraicCharacterPurity
-namespace WeightZeroPurityStatements
-namespace CharacterFiniteBadPlaces
-
-theorem entry_eq {p : ℕ} [Fact p.Prime] (θ : G → (Ol p)ˣ) (g : G) :
-    (gen (c1 θ) g).val 0 0 = ((θ g : Ol p) : Ql p) := by
-  simp [AutomorphyLiftingStatement.gen, PolarisedDeformation.c1, TensorProductLifting.dg]
-
-theorem val_one {p : ℕ} [Fact p.Prime] (K : Fld) (θ : G → (Ol p)ˣ) (h : IsRep (Gal K) (c1 θ)) :
-    θ 1 = 1 := by
-  have h1 := congrArg (fun M : GL (Fin 1) (Ol p) => M.val 0 0) (h.1 1 (one_mem _) 1 (one_mem _))
-  simp [PolarisedDeformation.c1, TensorProductLifting.dg, Matrix.mul_apply] at h1
-  exact Units.ext (by simpa using h1)
-
-theorem finite_bad {p : ℕ} [Fact p.Prime] (m : ℕ) (hm : 0 < m) :
-    IsClosed {z : Ql p | z ^ m = 1 ∧ z ≠ 1} := by
-  apply Set.Finite.isClosed
-  apply Set.Finite.subset ((Polynomial.nthRoots m (1 : Ql p)).toFinset.finite_toSet)
-  intro z hz
-  simp only [Finset.mem_coe, Multiset.mem_toFinset]
-  exact (Polynomial.mem_nthRoots hm).2 hz.1
-
-end CharacterFiniteBadPlaces
-
-end WeightZeroPurityStatements
-end AlgebraicCharacterPurity
-end DeRhamReciprocity.F
-end
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp)
@@ -424,11 +369,6 @@ def GaloisCharacterOfLocal : Prop := Hyp → LocalCrystallineCharacterExists →
     IsPotCrystallineWithWeights K (fun j => {a j}) (c1 θ) ∧ IsPolarisedOnTraces K e (c1 θ) ∧ IsSymmetricallyPolarised K e (c1 θ) ∧ FiniteDimensional ℚ N ∧
     ∀ (K' : Fld), FieldTower₃ K K' → ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → loc K' P ≤ Gal N →
       PadicHodge.D.cris 1 p K' P (c1 θ)
-
-def CharacterAutomorphicEven : Prop := Hyp → ∀ (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (e : ℤ)
-  (a : (Qb →+* Ql p) → ℤ) (θ : G → (Ol p)ˣ), Even e → Fd K →
-  IsRep (Gal K) (c1 θ) → AutomorphyLifting.UnrAe K (c1 θ) → IsPotCrystallineWithWeights K (fun j => {a j}) (c1 θ) → IsPolarisedOnTraces K e (c1 θ) →
-    ∃ χ : Cusp K (Fin 1), Aut K ι e (fun j => {a j}) (c1 θ) χ
 
 theorem galCh_of (h : GaloisCharacterOfLocal) (hl : LocalCrystallineCharacterExists) : GaloisCharacterExists := fun H p _ K _ e a => h H hl p K e a
 
@@ -699,10 +639,6 @@ theorem le_of (hG : BrG) (p : ℕ) [Fact p.Prime] (L M : Fld) [NumberField L] (h
 
 theorem comp_symm {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (φ : Qb →+* ℂ) :
     ι.toRingHom.comp (ι.symm.toRingHom.comp φ) = φ := by
-  ext x; simp
-
-theorem symm_comp {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (j : Qb →+* Ql p) :
-    ι.symm.toRingHom.comp (ι.toRingHom.comp j) = j := by
   ext x; simp
 
 theorem isobaric_infinityType_singleton {k : Fld} (s : RegularReciprocity.W0.C k) (φ : Qb →+* ℂ) :

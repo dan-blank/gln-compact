@@ -59,17 +59,6 @@ def _root_.UniformisedCompactification.Cor.AdaptedR {l : ℕ} {R : Type} [CommRi
         ∀ Z, IsNeg Z → u'.π j' Z ≫ b' ≫ c.σ δ = u'.π m (actF γ.val Z) ≫ b') ∨
       ∃ γ ∈ u.Γ j, (∀ Z, IsNeg Z → u'.π j' Z ≫ b' ≫ c.σ δ = u'.π j' (actF γ.val Z) ≫ b') ∧
         ((∃ γ' ∈ u'.Γ j', ∀ v, (γ' * γ).val *ᵥ v ∈ cuspSubspace g one ↔ v ∈ cuspSubspace g one) → δ ∈ c.Δ')
-def MainAbs : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (l : ℕ) (R : Type) [CommRing R]
-  [IsDomain R] [IsNoetherianRing R] [Algebra R ℂ] [FaithfulSMul R ℂ] (X XC : SmallScheme₂) [IsQuasiCompactSeparated X] (f : X ⟶ Sp R)
-  [SmoothOfRelativeDimension (unitaryDomainDim F) f] (ω : Coc X) (fC : XC ⟶ Sp ℂ) (b : XC ⟶ X) (u : Unif F fC ω b)
-  (𝒞 : Type) (c : 𝒞 → Cor l f ω), Codim F → IsPullback b fC f (specMapOfRingHom₂ (algebraMap R ℂ)) →
-  (∀ (Γ : Subgroup (GL BlockIndex₅ F)) Λ n, Arith Γ Λ n → ∃ G₀ 𝔖, IsSieg Γ G₀ 𝔖) →
-  (∀ (j : u.J) (g : GL BlockIndex₅ F) (one : Fin IwahoriModel.Rank.r) (T₀ : ℕ), IsUni g → ∃ (g' : GL BlockIndex₅ F) (T : ℕ) (x : 𝒞), IsUni g' ∧
-    cuspSubspace g' one = cuspSubspace g one ∧ T₀ ≤ T ∧ (c x).AdaptedR u j g' one T) →
-  ∃ r : R, r ≠ 0 ∧ ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (ρ : R →+* κ), ρ r ≠ 0 →
-    ∀ (Z : SmallScheme₂) (h : Z ⟶ Sp κ) (a : Z ⟶ X), IsPullback a h f (specMapOfRingHom₂ ρ) →
-    ∀ (m : ℕ) (s : ∀ i, Γ(Z, a ⁻¹ᵁ ω.U i)), 0 < m → ω.Sec a m s → (∀ x, (c x).Compat h a m s) →
-      IsFibreCompactification l (unitaryDomainDim F) h (ω.nz a s)
 end UnitaryCusps
 end
 end

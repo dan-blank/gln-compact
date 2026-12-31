@@ -1226,7 +1226,6 @@ section
 
 namespace FramedDeformation.UltralimitQuotients
 
-theorem newton_holds : FramedDeformation.UltralimitQuotients.Newton := FramedDeformation.NewtonIdempotentLifting.newton_all
 theorem idem_holds : FramedDeformation.UltralimitQuotients.Idem := FramedDeformation.NewtonIdempotentLifting.idem_all
 theorem nearY_holds : FramedDeformation.UltralimitQuotients.NearnessOnBaseAndVariables := FramedDeformation.LinearPowerEstimate.nearY_all
 theorem fix_holds (hT : FramedDeformation.UltralimitQuotients.TaylorFirstOrderComplete) : FramedDeformation.UltralimitQuotients.Fix := FramedDeformation.ChartFixedPoints.fix_all hT

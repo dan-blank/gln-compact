@@ -24,17 +24,11 @@ def tens {R : Type} [CommRing R] {J : Type} [Fintype J] [DecidableEq J] {κ : J 
     ext a b
     simp only [map_mul, Matrix.of_apply, Matrix.mul_apply, Finset.prod_univ_sum,
       Fintype.piFinset_univ, Finset.prod_mul_distrib]
-theorem tens_apply {R : Type} [CommRing R] {J : Type} [Fintype J] [DecidableEq J] {κ : J → Type} [∀ j, Fintype (κ j)]
-    [∀ j, DecidableEq (κ j)] (τ : ∀ j, Γ →* Matrix (κ j) (κ j) R) (g : Γ) (a b : ∀ j, κ j) :
-    tens τ g a b = ∏ j, τ j g (a j) (b j) := rfl
 def kron {R : Type} [CommRing R] {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (σ : Γ →* Matrix α α R) (σ' : Γ →* Matrix β β R) : Γ →* Matrix (α × β) (α × β) R where
   toFun g := Matrix.kroneckerMap (· * ·) (σ g) (σ' g)
   map_one' := by rw [map_one, map_one]; exact Matrix.one_kronecker_one
   map_mul' g h := by rw [map_mul, map_mul]; exact Matrix.mul_kronecker_mul _ _ _ _
-theorem kron_apply {R : Type} [CommRing R] {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
-    (σ : Γ →* Matrix α α R) (σ' : Γ →* Matrix β β R) (g : Γ) (a b : α × β) :
-    kron σ σ' g a b = σ g a.1 b.1 * σ' g a.2 b.2 := rfl
 def restr {K B : Type} [CommRing K] [CommRing B] {σ : Type} [Fintype σ] [DecidableEq σ] (φ : B →+* K)
     (hφ : Function.Injective φ) (f : Γ →* Matrix σ σ K) (h : ∀ g i j, ∃ b, φ b = f g i j) : Γ →* Matrix σ σ B where
   toFun g := Matrix.of fun i j => (h g i j).choose
@@ -96,7 +90,6 @@ def fac (l : GeneralLinearWeight F n) (i : AutomorphicRepresentationsGL.CP F) :
   MatrixRepresentationTensor.kron ((l.ξ i).comp (Matrix.GeneralLinearGroup.map (AutomorphicRepresentationsGL.coE i)))
     ((l.ξ' i).comp ((Matrix.GeneralLinearGroup.map (starRingEnd ℂ)).comp (Matrix.GeneralLinearGroup.map (AutomorphicRepresentationsGL.coE i))))
 def weightMatrixRep (l : GeneralLinearWeight F n) : GLq F n →* Matrix l.δ l.δ ℂ := MatrixRepresentationTensor.tens (fac l)
-theorem weightMatrixRep_apply (l : GeneralLinearWeight F n) (γ : GLq F n) (x y : l.δ) : weightMatrixRep l γ x y = SphericalLevelStatements.weightEntry l γ x y := rfl
 def phi {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (l : GeneralLinearWeight F n) : GLq F n →* Matrix l.δ l.δ (Ql p) :=
   (ι.symm.toRingHom.mapMatrix : Matrix l.δ l.δ ℂ →+* Matrix l.δ l.δ (Ql p)).toMonoidHom.comp (weightMatrixRep l)
 theorem phi_apply {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (l : GeneralLinearWeight F n) (γ : GLq F n) (x y : l.δ) :

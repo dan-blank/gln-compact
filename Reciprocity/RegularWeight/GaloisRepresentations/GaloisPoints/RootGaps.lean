@@ -514,46 +514,6 @@ namespace NormFunctor
 namespace NearbyRootSeparation
 open Polynomial
 
-theorem sep_near {K : Type} [NormedField K] [IsAlgClosed K] (m : ℕ) (b : Fin m → K) (χ : K)
-    (hsep : ∀ α : Fin m → K, (∀ e : Fin m, (∏ s, (X - C (α s))).coeff e = b e) → ∀ j j', α j ≠ χ * α j') :
-    ∃ ε > (0 : ℝ), ∀ a : Fin m → K, (∀ e : Fin m, ‖(∏ s, (X - C (a s))).coeff e - b e‖ ≤ ε) →
-      ∀ j j', a j ≠ χ * a j' := by
-  rcases isEmpty_or_nonempty (Fin m) with hm | hm
-  · exact ⟨1, one_pos, fun a _ j => (IsEmpty.false j).elim⟩
-  obtain ⟨α, hα⟩ := RootContinuity.split_fin m b
-  have hαc : ∀ e : Fin m, (∏ s, (X - C (α s))).coeff e = b e := fun e => by rw [hα, RootContinuity.monicOfLowerCoeffs_coeff]
-  have hs := hsep α hαc
-  have hne : (Finset.univ : Finset (Fin m × Fin m)).Nonempty := Finset.univ_nonempty
-  set κ := Finset.univ.inf' hne (fun p : Fin m × Fin m => ‖α p.1 - χ * α p.2‖) with hκ
-  have hκpos : 0 < κ := by
-    rw [hκ, Finset.lt_inf'_iff]
-    intro p _
-    exact norm_pos_iff.2 (sub_ne_zero.2 (hs p.1 p.2))
-  have hκle : ∀ t t', κ ≤ ‖α t - χ * α t'‖ := fun t t' =>
-    Finset.inf'_le (fun p : Fin m × Fin m => ‖α p.1 - χ * α p.2‖) (Finset.mem_univ (t, t'))
-  set θ := κ / (2 * (1 + ‖χ‖)) with hθ
-  have hθpos : 0 < θ := div_pos hκpos (by positivity)
-  obtain ⟨R, -, -, hR⟩ := RootContinuity.roots_cont m α
-  obtain ⟨ε, hε, hεc⟩ := hR θ hθpos
-  refine ⟨ε, hε, fun a ha j j' hj => ?_⟩
-  have hc : ∀ e : Fin m, ‖(∏ s, (X - C (α s))).coeff e - (∏ s, (X - C (a s))).coeff e‖ ≤ ε := fun e => by
-    rw [hαc, norm_sub_rev]; exact ha e
-  obtain ⟨-, t, ht⟩ := hεc a hc j
-  obtain ⟨-, t', ht'⟩ := hεc a hc j'
-  have key : α t - χ * α t' = (α t - a j) + χ * (a j' - α t') := by rw [hj]; ring
-  have hle : ‖α t - χ * α t'‖ ≤ θ * (1 + ‖χ‖) := by
-    rw [key]
-    calc ‖(α t - a j) + χ * (a j' - α t')‖ ≤ ‖α t - a j‖ + ‖χ‖ * ‖a j' - α t'‖ := by
-          refine (norm_add_le _ _).trans ?_; rw [norm_mul]
-      _ ≤ θ + ‖χ‖ * θ := by
-          exact add_le_add (by rw [norm_sub_rev]; exact ht.le) (mul_le_mul_of_nonneg_left ht'.le (norm_nonneg _))
-      _ = θ * (1 + ‖χ‖) := by ring
-  have h2 : θ * (1 + ‖χ‖) = κ / 2 := by
-    rw [hθ]; field_simp
-  have := (hκle t t').trans hle
-  rw [h2] at this
-  linarith
-
 theorem charpoly_conj {R : Type} [CommRing R] {n : ℕ} (P M P' : Matrix (Fin n) (Fin n) R) (h : P' * P = 1) :
     (P * M * P').charpoly = M.charpoly := by
   rw [Matrix.charpoly_mul_comm, ← mul_assoc, h, one_mul]

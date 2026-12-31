@@ -532,31 +532,6 @@ namespace NearbyCycles
 namespace StalkColimitRestriction
 open AbelianDirectSystem
 variable {Λ : Type} [CommRing Λ] {X U T : SmallScheme₂}
-theorem isCohomologyColimitAt_iff_of_bijective (S : DerivedDirectSystem Λ X) {a : T ⟶ X} {a' : U ⟶ X} (b : U ⟶ T) (h : b ≫ a = a')
-    (hW : ∀ m n, Function.Bijective fun y : PullbackHypercohomologyAlong (S.W m) a n => y.res b a' h)
-    (h₀ : ∀ n, Function.Bijective fun y : PullbackHypercohomologyAlong S.W₀ a n => y.res b a' h) :
-    IsCohomologyColimitAt Λ S.W S.W₀ S.ρ S.β a ↔ IsCohomologyColimitAt Λ S.W S.W₀ S.ρ S.β a' := by
-  constructor
-  · intro H n
-    refine ⟨fun z' => ?_, fun m y' hy' => ?_⟩
-    · obtain ⟨z, rfl⟩ := (h₀ n).2 z'
-      obtain ⟨m, y, hy⟩ := (H n).1 z
-      exact ⟨m, y.res b a' h, by rw [ChartPullbackRestriction.apb_act_res, hy]⟩
-    · obtain ⟨y, rfl⟩ := (hW m n).2 y'
-      rw [ChartPullbackRestriction.apb_act_res] at hy'
-      have h1 : (auxTermNine Λ (S.β m) a).act y n = 0 := (h₀ n).1 (by simp only; rw [hy', PullbackHypercohomologyAlong.res_zero])
-      obtain ⟨m', hm, H'⟩ := (H n).2 m y h1
-      exact ⟨m', hm, by simp only; rw [ChartPullbackRestriction.apb_act_res, H', PullbackHypercohomologyAlong.res_zero]⟩
-  · intro H n
-    refine ⟨fun z => ?_, fun m y hy => ?_⟩
-    · obtain ⟨m, y', hy'⟩ := (H n).1 (z.res b a' h)
-      obtain ⟨y, rfl⟩ := (hW m n).2 y'
-      refine ⟨m, y, (h₀ n).1 ?_⟩
-      simp only
-      rw [← ChartPullbackRestriction.apb_act_res]; exact hy'
-    · obtain ⟨m', hm, H2⟩ := (H n).2 m (y.res b a' h) (by rw [ChartPullbackRestriction.apb_act_res, hy, PullbackHypercohomologyAlong.res_zero])
-      rw [ChartPullbackRestriction.apb_act_res] at H2
-      exact ⟨m', hm, (hW m' n).1 (by simp only; rw [H2, PullbackHypercohomologyAlong.res_zero])⟩
 theorem act_bij {Y : SmallScheme₂} {K L : D Λ Y} {φ : DerivedArrowOver (𝟙 Y) 0 K L} (hφ : φ.IsCartesianOfDegree) (n : ℤ) :
     Function.Bijective fun c : EtaleHypercohomology L n => φ.act c n :=
   ((DerivedArrowOver.isPush_iff_isCartesianOfDegree φ).2 hφ).acyc n n (zero_add n)

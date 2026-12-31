@@ -14,9 +14,6 @@ variable {P : Points} (β : P.Pairing) [β.IsLocal] {Ω A B α : Type} [Finite �
 theorem noise_pair_infoSubWhole_eq_sub_mass (f : Ω → α) (x : P.Point Ω) : β.pair (P.noise f) x = β.pair (P.info f) x - P.mass x :=
   β.noise_pair_fibrePoint_eq f x
 
-theorem subgroupPointNoise_pair (K : AddSubgroup A) (x : P.Point A) :
-    β.pair (P.subgroupPointNoise K) x = β.pair (P.infoMod K) x - P.mass x := β.noise_pair_infoSubWhole_eq_sub_mass _ x
-
 theorem shearBy_pair_le (h : Ω → B) (u x : P.Point Ω) (v y : P.Point B) :
     β.pair (P.relabel (shearBy h) (P.sum u v)) (P.sum x y) ≤
       β.pair u x + β.pair v y + ‖P.sum x y‖ * P.shearDist h (u ∔ P.whole Ω) v := by
@@ -74,13 +71,5 @@ theorem subgroupPointNoise_add_le : β.pair (P.subgroupPointNoise K) x + β.pair
   rw [← P.norm_subgroupPointNoise_sq, ← P.norm_subgroupPointNoise_sq, ← norm_sum_sq, sqrt_sq (EuclideanCone.norm_nonneg _), ← pair_sum,
     ← subgroupPointNoise_prod]
   linarith [β.pair_le_shearBy_pair θ (P.subgroupPointNoise (K.prod L)) x y, β.shearBy_subgroupPointNoise_pair_le θ K L x y]
-
-theorem infoMod_add_le : β.pair (P.infoMod K) x + β.pair (P.infoMod L) y ≤
-    β.pair (P.infoMod (K ⊓ L.comap θ)) x + β.pair (P.infoMod (K.map θ ⊔ L)) y +
-      P.shearDist θ x y * √(logIndex K + logIndex L) := by
-  rw [← P.norm_infoMod_sq, ← P.norm_infoMod_sq, ← norm_sum_sq, sqrt_sq (EuclideanCone.norm_nonneg _), ← pair_sum, sum_infoMod]
-  have := β.shearBy_subgroupPointNoise_pair_le θ K L x y
-  simp only [subgroupPointNoise, relabel_coneAdd, relabel_neg, coneAdd_neg_pair, mass_sum] at this
-  linarith [β.pair_le_shearBy_pair θ (P.infoMod (K.prod L)) x y]
 
 end FontaineMazurTheory.Traces.Points.Pairing

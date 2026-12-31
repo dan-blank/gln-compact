@@ -17,9 +17,6 @@ structure IsLocallyBounded (F : G K n → ℂ) : Prop where
 theorem IsLocallyBounded.of_continuous (c : Continuous F) : IsLocallyBounded F :=
   ⟨c.measurable, fun _ h => h.exists_bound_of_continuousOn c.continuousOn⟩
 
-theorem IsLocallyBounded.of_le {M : ℝ} (m : Measurable F) (le : ∀ g, ‖F g‖ ≤ M) : IsLocallyBounded F :=
-  ⟨m, fun _ _ => ⟨M, fun g _ => le g⟩⟩
-
 theorem IsLocallyBounded.mul (h : IsLocallyBounded W) (h' : IsLocallyBounded F) : IsLocallyBounded fun g => W g * F g :=
   ⟨h.1.mul h'.1, fun A c => let ⟨_, a⟩ := h.2 A c; let ⟨_, b⟩ := h'.2 A c; ⟨_, fun g m => norm_mul_le_of_le (a g m) (b g m)⟩⟩
 
@@ -42,15 +39,9 @@ structure IsCompactWhittaker (W : G K n → ℂ) : Prop where
   bounded : IsLocallyBounded W
   support : ∃ C, IsCompact C ∧ ∀ g, W g ≠ 0 → ∃ x, upper x * g ∈ C
 
-theorem IsSeed.isCompactWhittaker {N m : ℕ} (h : IsSeed N m W) (hm : 0 < m) (hN : 0 < N) : IsCompactWhittaker W :=
-  ⟨h.whittaker, .of_continuous (h.osc.continuous hm hN), _, isCompact_ball hN, h.support⟩
-
 theorem IsWhittaker.mul_lastRow (h : IsWhittaker W) (u : Fin n → Adele K) :
     IsWhittaker fun g => W g * psi K (lastRow g ⬝ᵥ u) := fun x g => by
   simp only [h x g, lastRow_unipotent_mul (upper_mem x), mul_assoc]
-
-theorem series_eq_cosetSum (W : G K n → ℂ) (u : Fin n → Adele K) :
-    series W u = cosetSum (unipotent n K) fun g => W g * psi K (lastRow g ⬝ᵥ u) := rfl
 
 theorem IsWhittaker.isAutomorphic_series (h : IsWhittaker W) (u : Fin n → Adele K) : IsAutomorphic (series W u) :=
   (h.mul_lastRow u).fixedBy.cosetSum_rat
@@ -73,9 +64,6 @@ include hW
 theorem mul (hF : IsLocallyBounded F) (fixed : ∀ x g, F (upper x * g) = F g) : IsCompactWhittaker fun g => W g * F g :=
   ⟨fun x g => by simp only [hW.1 x g, fixed, mul_assoc], hW.2.mul hF,
     hW.3.imp fun _ h => ⟨h.1, fun g ne => h.2 g (left_ne_zero_of_mul ne)⟩⟩
-
-theorem mul_lastRow (u : Fin n → Adele K) : IsCompactWhittaker fun g => W g * psi K (lastRow g ⬝ᵥ u) :=
-  hW.mul (.of_continuous (by fun_prop)) fun x g => by rw [lastRow_unipotent_mul (upper_mem x)]
 
 theorem exists_isCompact : ∃ C, IsCompact C ∧ ∀ g, W g ≠ 0 → ∃ γ ∈ unipotent n K, rat K γ * g ∈ C := by
   obtain ⟨C, c, hC⟩ := hW.support
@@ -107,15 +95,6 @@ theorem measurable_series {X : Type} [TopologicalSpace X] [MeasurableSpace X] [O
     Measurable fun x => series W (u x) (h x) :=
   Measurable.tsum fun _ => (hW.2.1.comp (Continuous.measurable (by fun_prop))).mul (Continuous.measurable (by fun_prop))
 
-theorem continuous_series (c : Continuous W) : Continuous fun p : (Fin n → Adele K) × G K n => series W p.1 p.2 := by
-  refine continuous_iff_continuousAt.2 fun p => ?_
-  obtain ⟨A, hA, mem⟩ := exists_compact_mem_nhds p.2
-  obtain ⟨s, hs⟩ := hW.exists_finset hA
-  refine (Continuous.continuousAt (by fun_prop : Continuous fun p : (Fin n → Adele K) × G K n =>
-    ∑ γ ∈ s, W (rat K γ.out⁻¹ * p.2) * psi K (lastRow (rat K γ.out⁻¹ * p.2) ⬝ᵥ p.1))).congr ?_
-  filter_upwards [continuousAt_snd.preimage_mem_nhds mem] with q hq
-  exact (tsum_eq_sum fun γ out => by rw [hs _ hq γ out, zero_mul]).symm
-
 theorem integrable_mul (fixed : FixedBy (unipotent n K) F) (hF : IsLocallyBounded F) :
     Integrable (fun g => W g * F g) (quotientMeasure (unipotent n K)) := by
   obtain ⟨C, c, hC⟩ := hW.exists_isCompact
@@ -132,11 +111,6 @@ theorem integrable_norm_sq : Integrable (fun g => ‖W g‖ ^ 2) (quotientMeasur
 theorem integral_mul (fixed : FixedBy (unipotent n K) F) (hF : IsLocallyBounded F) :
     ∫ g, W g * F g ∂quotientMeasure (unipotent n K) = ∫ g, W g * Automorphy.whittaker F g ∂quotientMeasure (unipotent n K) :=
   hW.1.integral_mul fixed (hW.2.mul hF).1 (hW.integrable_mul fixed hF)
-
-theorem integral_series_mul (auto : IsAutomorphic F) (hF : IsLocallyBounded F) (u : Fin n → Adele K) :
-    ∫ h, series W u h * F h ∂quotientMeasure ⊤ = ∫ g, W g * psi K (lastRow g ⬝ᵥ u) * F g ∂quotientMeasure (unipotent n K) :=
-  have h := hW.mul_lastRow u
-  h.1.fixedBy.integral_cosetSum_mul auto (h.2.mul hF).1 (h.integrable_mul auto.fixedBy hF)
 
 end IsCompactWhittaker
 

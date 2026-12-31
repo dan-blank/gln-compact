@@ -747,9 +747,6 @@ theorem rank_wd {l n : ℕ} [Fact l.Prime] (x : Pt) (ι : Ql l ≃+* ℂ) (r : G
 end
 end PhiModuleTheory.N.WeilDeligneRankBaseChange
 
-namespace PhiModuleTheory.N
-theorem rk (l n : ℕ) [Fact l.Prime] : MonodromyRankFromParameter l n := fun x ι r k _ => WeilDeligneRankBaseChange.rank_wd x ι r k
-end PhiModuleTheory.N
 end
 section
 
@@ -2202,7 +2199,4 @@ theorem sgs : ∀ (l n : ℕ) [Fact l.Prime], SGs l n := by
   simpa using this
 
 end PhiModuleTheory.N
-end
-section
-
 end

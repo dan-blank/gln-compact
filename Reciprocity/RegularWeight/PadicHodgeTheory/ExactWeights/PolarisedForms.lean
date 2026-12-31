@@ -31,11 +31,6 @@ theorem geoPol2 (pa : W0.PotentialAutomorphyPolarised .pcr) : GeoPol2 := by
   have g := endGaloisOfEndWeights_holds (· ≤ 2) (fun _ _ h h' => h.trans h') pLC locc' worldLaws_holds glue sphericalPointProperty_holds upW e
   intro k _ _ p _ ι n P a r h
   exact geoPolR_of (senD_of g) k p ι n P a r (Nat.succ_le_succ h)
-theorem geoPol_sym (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PAs) : GeoPol := by
-  have e := endWeightsOfSymmetricCase_holds W0 worldLaws_holds polarisedSymmetricMonodromy_holds (toC (ReciprocityAssembly₂.fontaine_mazur_class_of_potential_automorphy l3 RegularReciprocity.clsUp0.2.2.2.2 pa))
-  have g := endGaloisOfEndWeights_holds (fun _ => True) (fun _ _ _ h => h) pLC locc' worldLaws_holds glue sphericalPointProperty_holds upW e
-  intro k _ _ p _ ι n P a r
-  exact geoPolR_of (senD_of g) k p ι n P a r trivial
 theorem geoPol_of (e : PolarisedWeightsProgressionFree W0) : GeoPol := by
   have s := senWeightsAllPlaces_holds Top.in1 pLC locF iwLoc slope_holds₂ weightInterpolation_holds glue limG sphericalPointProperty_holds nh0 sep2_holds
     (galoisExactWeightsConclusion_holds pLC locc' worldLaws_holds glue sphericalPointProperty_holds upW e)
@@ -94,7 +89,6 @@ section
 namespace NonPolarizableAndCovers
 open RegularReciprocity RegularReciprocity.St
 theorem crystalline_spherical (d : J.DsB True) : W0.CrisC := crystalline_spherical_of_descent J.geometricBoxOfLimit_holds d
-theorem geoCr (pa : W0.PotentialAutomorphyPolarised .pcr) (d : J.DsB True) (n : ℕ) (f : FontaineMazurBelowRank .pcr n) : GeometricInRank .pcr True n := geoCr_of J.geometricRegularOfLimit_holds pa d n f
 theorem geometric_of_potentialAutomorphy (pa : W0.PotentialAutomorphyPolarised .pcr) (d : J.DsB True) (l3 : GaloisRepExistsAlmostEverywhere) (p1 : W0.PotentialAutomorphyAll .pcr) : W0.GeoC .pcr True :=
   geometric_potCrystalline_of J.geometricRegularOfLimit_holds pa d l3 p1
 theorem fontaineMazur_below_rank_two (k : Kind) : FontaineMazurBelowRank k 2 := fun _ _ _ _ _ _ _ _ _ _ h => absurd h.2.1 (not_lt.2 h.1)

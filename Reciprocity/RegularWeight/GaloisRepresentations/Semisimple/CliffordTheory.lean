@@ -1121,47 +1121,6 @@ theorem unrAE_of_iso {p n : ℕ} [Fact p.Prime] {F : Fld} {ρ ρ0 : Rep p n} (h 
   calc ρ g = X⁻¹ * (X * ρ g * X⁻¹) * X := by group
     _ = 1 := by rw [← h1]; group
 
-theorem redCris (B : Basic) (L : W.Laws) (K : W.Calc) (S : W.Skel) (Q : W.QuadBC) : W.RedCris := by
-  intro l3 geo p _ F _ ι f e hF hr hs hp ρ hrep hss hatt P hP hpP j hj
-  obtain ⟨ρ0, r0, s0, u0, a0⟩ := l3 p F ι f e hF hr hs
-  have hunr : IsUnramifiedAlmostEverywhere F ρ := unrAE_of_iso (S.uniq.1 p f.n F ι f.φ e ρ ρ0 f.cusp hrep r0 hss s0 hatt a0) u0
-  obtain ⟨π, hrk, hsa, alg, reg, hmtf⟩ := model L F hF ι f e hr
-  have hmt := hmtf ρ hatt
-  have hsph : ∀ P', P'.IsMaximal → (p : Zb) ∈ P' → W.sph π P' := fun P' hP' hp' => by
-    obtain ⟨v, hv⟩ := exists_place_under_maximal F hP'
-    obtain ⟨a, ha⟩ := hp v (by rw [hv, Ideal.mem_comap, map_natCast]; exact hp')
-    exact (hsa P' v a hP' hv ha).1
-  have nF : Nice F := ⟨inferInstance, hF⟩
-  obtain ⟨E, π', hE, -, hcm, hbc⟩ := Q F nF π _ p F alg Fact.out inferInstance
-  obtain ⟨_, hcm'⟩ := hcm
-  have nK : Nice (F ⊔ E) := ⟨inferInstance, Or.inr hcm'⟩
-  have hle : F ≤ F ⊔ E := le_sup_left
-  have fdK : IsFiniteOverRat (F ⊔ E) := inferInstance
-  have hres := (B.ops p f.n F ρ inferInstance hrep).2.2.2.2.2 (F ⊔ E) fdK hle
-  have hrepK := hres.1
-  have hunrK := hres.2.2.2.1 hunr
-  have hssK := (B.bn p f.n F ρ inferInstance hrep).2.2.1 (F ⊔ E) fdK hle hss
-  have hmt' : FrobeniusSatakeMatch ι {π'} _ ρ := (((K.m F nF p ι f.n {π} _ ρ hrep hunr).2 hmt).2.2.2.1 (F ⊔ E) {π'} nK hle).1 hbc
-  have hrk' : W.rk π' = f.n := by
-    have := ((K.m (F ⊔ E) nK p ι f.n {π'} _ ρ hrepK hunrK).2 hmt').1
-    rwa [rank_single] at this
-  have alg' : Alg {π'} ((f.n : ℤ) - 1 - e) := fun J z hz =>
-    alg J z (by rwa [L.baseChangeInput F (F ⊔ E) nF nK hle {π} {π'} hbc J] at hz)
-  have reg' : Reg {π'} := fun J => by rw [L.baseChangeInput F (F ⊔ E) nF nK hle {π} {π'} hbc J]; exact reg J
-  have sph' : ∀ P', P'.IsMaximal → (p : Zb) ∈ P' → W.sph π' P' := fun P' hP' hp' => by
-    have := (L.bcx F (F ⊔ E) nF nK hle {π} {π'} hbc P' hP' ((sphI_singleton_iff₂ π P').2 (hsph P' hP' hp'))).1
-    exact (sphI_singleton_iff₂ π' P').1 this
-  obtain ⟨μ, -, hc⟩ := geo p (F ⊔ E) ι π' _ f.n ρ ⟨inferInstance, hcm'⟩ hrk' alg' reg' (fun _ => sph') hrepK hssK hunrK hmt'
-  have h1 := hc trivial P hP hpP j hj
-  have hloc : localGaloisSubgroup j (F ⊔ E) P = localGaloisSubgroup j F P := by
-    unfold localGaloisSubgroup
-    congr 1
-    rw [(B.gal.1 F E).2.1]
-    apply le_antisymm
-    · exact inf_le_inf_left _ inf_le_left
-    · exact le_inf inf_le_left (le_inf inf_le_right (inf_le_left.trans (hE.2.2 P hP hpP)))
-  rwa [hloc] at h1
-
 end RegularReciprocity.CliffordConjugateSum
 end
 end

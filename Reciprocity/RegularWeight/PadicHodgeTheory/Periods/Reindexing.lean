@@ -24,12 +24,6 @@ def reindexMatrixFin (e : ι ≃ Fin n) (X : Matrix ι ι R) : Matrix (Fin n) (F
 
 def unix (e : ι ≃ Fin n) (X : Matrix (Fin n) (Fin n) R) : Matrix ι ι R := reindexAlgEquiv ℤ R e.symm X
 
-theorem unix_apply (e : ι ≃ Fin n) (X : Matrix (Fin n) (Fin n) R) (i j : ι) :
-    unix e X i j = X (e i) (e j) := rfl
-
-theorem reindex_reix_map {S : Type} [CommRing S] (e : ι ≃ Fin n) (f : R →+* S) (X : Matrix ι ι R) :
-    (reindexMatrixFin e X).map f = reindexMatrixFin e (X.map f) := rfl
-
 theorem unix_map {S : Type} [CommRing S] (e : ι ≃ Fin n) (f : R →+* S) (X : Matrix (Fin n) (Fin n) R) :
     (unix e X).map f = unix e (X.map f) := rfl
 
@@ -218,11 +212,6 @@ theorem bmaxMap_coefficient (y : A →ₐ[ℤ_[p]] C) (a : A) : (mx y).B (Breuil
 
 theorem bmaxMap_padicInt (y : A →ₐ[ℤ_[p]] C) (z : ℤ_[p]) : (mx y).B (W.zB p A z) = W.zB p C z := by
   simp [W.zB, Mor.morphism_map_toBmax, Mor.morphism_map_ainf, mx]
-
-theorem gB_apply_zB (g : Γ p) (z : ℤ_[p]) : BreuilKisin.gB (p := p) A g (W.zB p A z) = W.zB p A z := W.σ_z g z
-
-theorem frobenius_bmax_padicInt (z : ℤ_[p]) : BreuilKisin.fB (p := p) A (W.zB p A z) = W.zB p A z := by
-  simp [BreuilKisin.fB, W.zB, Mor.morphism_map_toBmax, Mor.morphism_map_ainf, mφ]
 
 theorem xD_rD_aR (y : A →ₐ[ℤ_[p]] C) (a : A) : xD y (coeffAinfToBdRPlus p A (aR p A a)) = coeffAinfToBdRPlus p C (aR p C (y a)) := by
   rw [xD_rD_eq_rD_mx, Mor.morphism_map_coeff]; rfl

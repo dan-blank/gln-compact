@@ -40,11 +40,4 @@ structure Parameter.IsAlgebraic (P : Parameter 𝔔) : Prop where
   sign : ∀ (e : Ω →+* ℂ) (c : Gal(Ω/ℚ)), ComplexEmbedding.IsConj e c →
     σ (ρ c).val.trace = Complex.I ^ w * (P.real.map (·.1.sign)).sum
 
-def MatchAwayFromEll : Prop :=
-  ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosure ℚ Ω] (𝔔 : ∀ p, PrimeAbove Ω p) (𝒮 : Set (Parameter 𝔔))
-    (ℓ : ℕ) [Fact ℓ.Prime] (σ : PadicAlgCl ℓ →+* ℂ), IsSystem 𝒮 → MatchesAll σ 𝒮 →
-    ∀ (r w : ℕ) (ρ : Gal(Ω/ℚ) →* GL (Fin r) (PadicAlgCl ℓ)), IsIrreducibleArithmetic ρ w →
-    ∀ P ∈ 𝒮, P.MatchesAlmostEverywhere σ ρ w →
-      (∀ p : Nat.Primes, (p : ℕ) ≠ ℓ → P.MatchesAt σ ρ w p) ∧ P.IsAlgebraic σ ρ w
-
 end FontaineMazurTheory.Local.Parameters

@@ -260,8 +260,6 @@ def genericPointLift (c : PerfectTestObject p) (y : (pt (Z.io v hj) D.c₀.g).ob
   D.pb₀.lift (specInvertPrime c ≫ y.1) (spectrumMap₂ (fieldToInvertPrime v hj c)) (localisation_point_square_comm v hj c y)
 theorem genericPointLift_comp_inclusion (c : PerfectTestObject p) (y : (pt (Z.io v hj) D.c₀.g).obj c) :
     genericPointLift v D hj c y ≫ D.j₀ = specInvertPrime c ≫ y.1 := D.pb₀.lift_fst _ _ _
-theorem genericPointLift_comp_structureMap (c : PerfectTestObject p) (y : (pt (Z.io v hj) D.c₀.g).obj c) :
-    genericPointLift v D hj c y ≫ D.b ≫ D.fK = spectrumMap₂ (fieldToInvertPrime v hj c) := D.pb₀.lift_snd _ _ _
 variable {v hj} in
 theorem j₀_cancel {T : SmallScheme₃} (a b : T ⟶ D.S) (h : a ≫ D.j₀ = b ≫ D.j₀) : a = b := by
   have := mono_spec_toK (w := w)

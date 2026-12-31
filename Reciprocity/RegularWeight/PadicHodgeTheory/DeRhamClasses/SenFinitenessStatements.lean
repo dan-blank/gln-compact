@@ -768,9 +768,6 @@ theorem psi_ppow (h : IsIntegralRepCongruentOne H R) {T j t : ℕ} {L : Matrix �
   ext g
   simp only [MonoidHom.pow_apply, psi_apply, kap_ppow, MonoidHom.one_apply]
 
-theorem psi_res (h : IsIntegralRepCongruentOne H R) {T j k t : ℕ} {L : Matrix ι ι ℤ_[p]} (hk : j ≤ k) (ht : t ≤ 2 * j) :
-    (psi h T j t L ht).comp (Subgroup.inclusion (gG_le_gG_of_le h T hk)) = psi h T k t L (by omega) := rfl
-
 theorem psi_triv (h : IsIntegralRepCongruentOne H R) {T j t : ℕ} {L : Matrix ι ι ℤ_[p]} {ht : t ≤ 2 * j} (g : inertiaCongruenceFiltration h T j)
     (hg : MatrixDivisibleByPrimePow t (R g.1 - 1)) : psi h T j t L ht g = 1 := addChar_matrixLinearForm_eq_one_of_dvd L hg
 

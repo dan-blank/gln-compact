@@ -453,22 +453,11 @@ theorem preservesCohomologyIso_of_relativeScalarInvariance {σ : Λ →+* Λ'} (
       (Category.comp_id (𝟙 Y)) (Category.comp_id f) hk (add_zero m) (add_zero k)]
   exact (Function.Bijective.of_comp_iff _ (h (𝟙 Y) m L hL)).1 (comm ▸ (h f k K hK).comp (hψ m k hk))
 
-theorem cohomology_restrictScalars_of_rel {σ : Λ →+* Λ'} (h : RelativeCohomologyScalarInvariance σ) : PushforwardRestrictScalars.RestrictScalarsPreservesVanishing σ := by
-  intro X K hK b hs
-  obtain ⟨_, hsurj⟩ := h (𝟙 X) b K hK
-  refine ⟨fun x y => ?_⟩
-  obtain ⟨x', rfl⟩ := hsurj x
-  obtain ⟨y', rfl⟩ := hsurj y
-  rw [Subsingleton.elim x' y']
-
 end RestrictScalarsAcyclic
 open RestrictScalarsAcyclic RestrictScalarsAcyclic in
 theorem coefficientChangeAlongSurjection_of_relR (Λ : Type) [CommRing Λ]
     (hR : ∀ (Λ' : Type) [CommRing Λ'] (σ : Λ →+* Λ'), Function.Surjective σ → RelativeCohomologyScalarInvariance σ) : CoefficientChangeAlongSurjection Λ :=
   coefficientChangeAlongSurjection_of_acycR Λ fun Λ' _ σ hσ => preservesCohomologyIso_of_relativeScalarInvariance (hR Λ' σ hσ)
-open RestrictScalarsAcyclic RestrictScalarsAcyclic ZModPrimePowerCoefficients in
-theorem derivedCoefficientChange_of_rel (hR : ∀ (p k : ℕ) (hk : 0 < k), RelativeCohomologyScalarInvariance (zmodPrimePowReduction p k hk)) : DerivedCoefficientChange :=
-  derivedCoefficientChange_of (fun p k hk => restrictScalars_pushforward_of_preservesCohomologyIso (preservesCohomologyIso_of_relativeScalarInvariance (hR p k hk))) (fun p k hk => cohomology_restrictScalars_of_rel (hR p k hk))
 end NearbyCycles
 end
 end

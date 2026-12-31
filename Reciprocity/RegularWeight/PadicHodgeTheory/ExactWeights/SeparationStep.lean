@@ -482,9 +482,6 @@ theorem sum_E (w : T) (f : (k →+* ℂ) → ℝ) :
     refine ⟨⟨τ, w.1, w.2, h⟩, Finset.mem_filter.2 ⟨Finset.mem_univ _, ?_⟩, rfl⟩
     exact Subtype.ext (InverseTransposeAtComplexPlaces.place_unique_of_over (over_placeOfEmbedding (ι := ι) ⟨τ, w.1, w.2, h⟩) h)
 
-theorem card_E (w : T) : ((cWt ι T w : ℕ) : ℝ) = ∑ τ : EmT ι T with placeUnderEmbedding₂ ι T τ = w, (1 : ℝ) := by
-  rw [Finset.sum_const, nsmul_eq_mul, mul_one]; rfl
-
 def beta (w : Pl k) (α : Fin (n + 1) → ℂ) (j : Fin (n + 1)) : Ql p :=
   ι.symm ((SymplecticTransfer.qv w : ℂ) ^ ((((n + 1 : ℕ) : ℂ) - 1) / 2) * α j)
 

@@ -20,8 +20,6 @@ def linearYonedaHomotopyEquiv {P Q : ChainComplex C ℕ} (e : HomotopyEquiv P Q)
     homotopyHomInvId := (Homotopy.unop e'.homotopyInvHomId).trans (Homotopy.ofEq (by simp; rfl))
     homotopyInvHomId := (Homotopy.unop e'.homotopyHomInvId).trans (Homotopy.ofEq (by simp; rfl)) }
 
-theorem linearYonedaHomotopyEquiv_hom_f {P Q : ChainComplex C ℕ} (e : HomotopyEquiv P Q) (Y : C) (i : ℕ) (x : Q.X i ⟶ Y) :
-    ((linearYonedaHomotopyEquiv e Y : HomotopyEquiv (Q.linearYonedaObj R Y) _).hom.f i).hom x = e.hom.f i ≫ x := rfl
 end yon
 
 variable {R : Type} [Ring R]
@@ -136,14 +134,9 @@ theorem lt_exS (f : A →ₗ[k] B) (g : B →ₗ[k] D) (h : B →ₗ[k] A) (h' :
   exact ⟨-(LinearMap.lTensor M h y), by rw [map_neg, neg_eq_iff_add_eq_zero]; exact e'⟩
 end lt
 
-theorem lTensor_hom (V A B : Rep.{0} k G) (f : A ⟶ B) (x : (V ⊗ A).V) :
-    (V ◁ f).hom x = LinearMap.lTensor V.V f.hom.toLinearMap x := rfl
-
 variable (V : Rep.{0} k G) [Module.Projective k V.V]
 
 abbrev tStd : ChainComplex (Rep.{0} k G) ℕ := ((tensorLeft V).mapHomologicalComplex _).obj (Rep.standardComplex k G)
-
-theorem tStd_d (i j : ℕ) : (tStd V).d i j = V ◁ (Rep.standardComplex k G).d i j := rfl
 
 theorem tStd_dε : (tStd V).d 1 0 ≫ V ◁ Rep.standardComplex.ε k G = 0 := by
   exact (MonoidalCategory.whiskerLeft_comp V _ _).symm.trans (by
@@ -211,8 +204,6 @@ def kerImEquivOfHomotopyEquiv {K L : HomologicalComplex (ModuleCat.{0} R) c} (e 
     (LinearMap.ext fun x => by
       rw [LinearMap.comp_apply, ← kerImMap_comp, kerImMap_htpy e.homotopyHomInvId, kerImMap_id]; rfl)
 
-theorem kerImEquivOfHomotopyEquiv_apply {K L : HomologicalComplex (ModuleCat.{0} R) c} (e : HomotopyEquiv K L) (j : ι) (x : HqK K j) :
-    kerImEquivOfHomotopyEquiv e j x = kerImMap e.hom j x := rfl
 end hq
 section add
 variable {R R' A B D A' B' D' : Type} [Ring R] [Ring R'] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
@@ -239,10 +230,6 @@ def kerImAddHom (a : A →+ A') (b : B →+ B') (hf : ∀ x, f' (a x) = b (f x))
     congr 1
     exact Subtype.ext (map_add b x.1 y.1)
 
-theorem kerImAddHom_mk (a : A →+ A') (b : B →+ B') (hf : ∀ x, f' (a x) = b (f x)) (hg : ∀ x, g x = 0 → g' (b x) = 0)
-    (x : B) (hx : x ∈ LinearMap.ker g) :
-    kerImAddHom a b hf hg (Submodule.Quotient.mk ⟨x, hx⟩) = Submodule.Quotient.mk ⟨b x, hg x hx⟩ := rfl
-
 def kerImAddEquiv (a : A ≃+ A') (b : B ≃+ B') (d : D ≃+ D') (hf : ∀ x, f' (a x) = b (f x)) (hg : ∀ x, g' (b x) = d (g x)) :
     KernelModRange f g ≃+ KernelModRange f' g' :=
   have hg1 : ∀ x, g x = 0 → g' (b.toAddMonoidHom x) = 0 := fun x hx => by
@@ -262,9 +249,6 @@ def kerImAddEquiv (a : A ≃+ A') (b : B ≃+ B') (d : D ≃+ D') (hf : ∀ x, f
       exact congrArg Submodule.Quotient.mk (Subtype.ext (b.apply_symm_apply x.1))
     map_add' := map_add _ }
 
-theorem kerImAddEquiv_mk (a : A ≃+ A') (b : B ≃+ B') (d : D ≃+ D') (hf : ∀ x, f' (a x) = b (f x))
-    (hg : ∀ x, g' (b x) = d (g x)) (x : B) (hx : x ∈ LinearMap.ker g) (hx' : b x ∈ LinearMap.ker g') :
-    kerImAddEquiv a b d hf hg (Submodule.Quotient.mk ⟨x, hx⟩) = Submodule.Quotient.mk ⟨b x, hx'⟩ := rfl
 end add
 
 theorem scIso_π {R : Type} [Ring R] (S : ShortComplex (ModuleCat.{0} R)) (c : S.cycles) :
@@ -544,7 +528,6 @@ theorem neg_pow_smul (n : ℕ) (v : N) : ((-1 : ℤ) ^ n) • v = ((-1 : Λ) ^ n
   rw [← Int.cast_smul_eq_zsmul Λ]; simp
 
 theorem ihom_asLinearMap_add (y z : ((ihom (vRep Γ S)).obj (intRep₂ ρ)).V) : asL ρ (y + z) = asL ρ y + asL ρ z := rfl
-theorem ihom_asLinearMap_zsmul (n : ℤ) (y : ((ihom (vRep Γ S)).obj (intRep₂ ρ)).V) : asL ρ (n • y) = n • asL ρ y := rfl
 theorem ihom_asLinearMap_sum {ι : Type} (t : Finset ι) (y : ι → ((ihom (vRep Γ S)).obj (intRep₂ ρ)).V) :
     asL ρ (∑ i ∈ t, y i) = ∑ i ∈ t, asL ρ (y i) := by
   classical
@@ -624,12 +607,6 @@ def kerImReindexOfEq {R' : Type} [Ring R'] (K : CochainComplex (ModuleCat.{0} R'
     (hi : (ComplexShape.up ℕ).prev j = i) (hi' : (ComplexShape.up ℕ).next j = i') :
     HqK K j ≃ₗ[R'] KernelModRange (K.d i j).hom (K.d j i').hom := by
   subst hi hi'; exact LinearEquiv.refl _ _
-
-theorem kerImReindexOfEq_mk {R' : Type} [Ring R'] (K : CochainComplex (ModuleCat.{0} R') ℕ) (j i i' : ℕ)
-    (hi : (ComplexShape.up ℕ).prev j = i) (hi' : (ComplexShape.up ℕ).next j = i') (x : K.X j)
-    (hx : x ∈ LinearMap.ker (K.d j ((ComplexShape.up ℕ).next j)).hom) (hx' : x ∈ LinearMap.ker (K.d j i').hom) :
-    kerImReindexOfEq K j i i' hi hi' (Submodule.Quotient.mk ⟨x, hx⟩) = Submodule.Quotient.mk ⟨x, hx'⟩ := by
-  subst hi hi'; rfl
 
 theorem prev_eq (j : ℕ) : (ComplexShape.up ℕ).prev j = j - 1 := by cases j <;> simp
 theorem next_eq (j : ℕ) : (ComplexShape.up ℕ).next j = j + 1 := by simp

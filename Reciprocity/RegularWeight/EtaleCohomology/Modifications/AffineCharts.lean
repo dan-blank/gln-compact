@@ -1190,9 +1190,6 @@ theorem delta_eq_constOn_mul_of_eq {O K : Type} [CommRing O] [Field K] [Algebra 
   rw [hqf]
   simp only [globalConstant, FlatTorsionFree.oV, RingHom.comp_apply, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
   rfl
-theorem constSection_eq_constOn_top {O : Type} [CommRing O] {T : SmallScheme₂} (f : T ⟶ Sp O) (t : O) : globalConstant f t = FlatTorsionFree.oV f ⊤ t := by
-  simp only [globalConstant, FlatTorsionFree.oV, RingHom.comp_apply, Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
-  rfl
 end ChartConstantSections
 open TorsionFreeQuotientAlgebra
 

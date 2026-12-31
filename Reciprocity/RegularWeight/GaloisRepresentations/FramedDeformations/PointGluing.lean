@@ -300,8 +300,6 @@ def piRepresentationMatrix (W : Raw D U ex Q) (γ : ℕ → G) : BlockMatrix₃ 
 def piFramingMatrix (W : Raw D U ex Q) (v : FramedPlace D.F D.T) : BlockMatrix₃ m (∀ n, (W.Rn n).R) :=
   Matrix.of fun i j n => W.α n v i j
 
-theorem r_eq (W : Raw D U ex Q) (γ : ℕ → G) : W.pat.r γ = (piRepresentationMatrix W γ).map (LL W) := by ext; rfl
-theorem a_eq (W : Raw D U ex Q) (v : FramedPlace D.F D.T) : W.pat.α v = (piFramingMatrix W v).map (LL W) := by ext; rfl
 theorem piRepresentationMatrix_map_eval (W : Raw D U ex Q) (γ : ℕ → G) (n : ℕ) : (piRepresentationMatrix W γ).map (evalAtLevel₂ W n) = W.r n (γ n) := by
   ext; rfl
 theorem piFramingMatrix_map_eval (W : Raw D U ex Q) (v : FramedPlace D.F D.T) (n : ℕ) : (piFramingMatrix W v).map (evalAtLevel₂ W n) = W.α n v := by

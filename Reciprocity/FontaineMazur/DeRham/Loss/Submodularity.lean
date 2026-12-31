@@ -49,9 +49,6 @@ theorem translate (y : K → RealFiltration G.Sub) (c : ℝ) : L (fun κ => (y �
 theorem perm (g : LocalPerm) (y : K → RealFiltration G.Sub) : L (g • y) = L y :=
   of_bounded y (isClosed_eq (by fun_prop) L.continuous) fun _ _ p => L.isEnergy.perm p g
 
-theorem rename (f : ℕ ↪ ℕ) (y : K → RealFiltration G.Sub) : L (fun κ => (G.rename f).filt (y κ)) = L y :=
-  of_bounded y (isClosed_eq (by fun_prop) L.continuous) fun _ _ p => L.isEnergy.rename p f
-
 theorem abs_sub_le (ha : 0 ≤ a) (bounded : ∀ κ, (y κ).IsBounded a) (near : ∀ κ, dist (y' κ) (y κ) ≤ ε) :
     |L y' - L y| ≤ Δ * (a + ε) * ε := by
   simpa only [extend_of_continuous L.continuous] using L.isEnergy.abs_extend_sub_le ha bounded near
@@ -144,9 +141,6 @@ theorem FiltrationFunctionalLECost.translate (H : L.FiltrationFunctionalLECost �
 
 theorem FiltrationFunctionalLECost.perm (H : L.FiltrationFunctionalLECost μ y c) (g : LocalPerm) : L.FiltrationFunctionalLECost μ (g • y) c :=
   H.imp fun _ h => ⟨fun κ => (h.1 κ).filt (G.perm g), by rw [← smul_comm g, L.perm]; exact h.2⟩
-
-theorem FiltrationFunctionalLECost.rename (H : L.FiltrationFunctionalLECost μ y c) (f : ℕ ↪ ℕ) : L.FiltrationFunctionalLECost μ (fun κ => (G.rename f).filt (y κ)) c :=
-  H.imp fun _ h => ⟨fun κ => (h.1 κ).filt _, by simpa only [Pi.smul_def, ← Embedding.filt_smul, L.rename] using h.2⟩
 
 theorem FiltrationFunctionalLECost.exists_inf_sup (H : L.FiltrationFunctionalLECost μ y c) (pos : 0 < μ) (b : ℝ) : ∃ c₁ c₂, c₁ + c₂ ≤ c ∧
     L.FiltrationFunctionalLECost μ (fun κ => y κ ⊓ const b) c₁ ∧ L.FiltrationFunctionalLECost μ (fun κ => y κ ⊔ const b) c₂ := by
@@ -258,25 +252,6 @@ theorem FiltrationFunctionalLECost.mono (H : L.FiltrationFunctionalLECost μ y c
   have := L.smul_le (t := (μ' / μ).toNNReal) (Real.toNNReal_le_one.2 ((div_le_one hμ).2 le)) (μ.toNNReal • y)
   rw [smul_smul, ← Real.toNNReal_mul (by positivity), div_mul_cancel₀ _ hμ.ne', Real.coe_toNNReal _ (by positivity)] at this
   exact (mul_le_mul_of_nonneg_left this (div_pos (size_pos L.isEnergy.pos) pos).le).trans_eq (by field_simp)
-
-theorem FiltrationFunctionalLECost.convex' (H : L.FiltrationFunctionalLECost μ y c) (H' : L.FiltrationFunctionalLECost μ y' c) (pos : 0 < μ) {s t : ℝ≥0} (sum : s + t = 1) :
-    L.FiltrationFunctionalLECost μ (fun κ => s • y κ ∔ t • y' κ) c :=
-  (H.convex H' pos sum).le (by rw [← add_mul, ← NNReal.coe_add, sum]; simp)
-
-theorem FiltrationFunctionalLECost.proj {ι : Type*} [Countable ι] (H : L.FiltrationFunctionalLECost μ y c) (pos : 0 < μ) (s : Set ι) :
-    L.FiltrationFunctionalLECost μ (fun κ => G.proj s (y κ)) c :=
-  Loss.proj_mem (L.isClosed_filtrationFunctionalLECost c μ) (fun _ p _ q _ _ => FiltrationFunctionalLECost.convex' p q pos) (fun f : {f // IndexRelabelling.Fixes s f} => (G.rename f.1).filt)
-    (fun _ => Embedding.inner_filt _) (fun f _ p => FiltrationFunctionalLECost.rename p f.1) H (fun f _ => Ground.filtOn_iff.1 (G.filtOn_proj _ _) _ f.2)
-    (fun _ => ge_of_eq (Ground.inner_proj ..)) fun _ _ h => (Ground.filtOn_iff.2 fun f hf => h ⟨f, hf⟩).inner_le_proj _
-
-theorem FiltrationFunctionalLECost.condProj {α : Type} (H : L.FiltrationFunctionalLECost μ y c) (pos : 0 < μ) (Z : SampleSpace → α) :
-    L.FiltrationFunctionalLECost μ (fun κ => ModP.condProj Z (y κ)) c := by
-  refine Loss.proj_mem (L.isClosed_filtrationFunctionalLECost c μ) (fun _ p _ q _ _ => FiltrationFunctionalLECost.convex' p q pos) (fun g : {g : LocalPerm // g • Z = Z} => (g.1 • ·))
-    (fun g => EuclideanCone.inner_group_smul g.1) (fun g _ p => FiltrationFunctionalLECost.perm p g.1) H (fun g _ => ModP.dependsOnVar_condProj Z _ _ g.2)
-    (fun _ => ?_) fun κ w h => ?_
-  · rw [EuclideanCone.inner_comm, ModP.inner_condProj_self]
-  · simp only [EuclideanCone.inner_comm w]
-    exact ModP.DependsOnVar.inner_le_inner_condProj (fun g hg => h ⟨g, hg⟩) _
 
 end Energy
 

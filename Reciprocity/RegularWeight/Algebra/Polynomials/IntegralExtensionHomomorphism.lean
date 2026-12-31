@@ -350,8 +350,6 @@ def incl (E' : Cf l) : OE E' →+* Ol l where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem incl_coe (E' : Cf l) (o : OE E') : algebraMap (Ol l) (Ql l) (incl E' o) = (o : Ql l) := rfl
-
 theorem norm_congr {E' : Cf l} {n : ℕ} (o o' : OE E') (h : NormFunctor.mkT E' n o = NormFunctor.mkT E' n o') :
     ‖(o : Ql l) - o'‖ ≤ ‖(l : Ql l)‖ ^ n := by
   have hm : o - o' ∈ Ideal.span {(l : OE E') ^ n} := Ideal.Quotient.eq.1 h
@@ -704,9 +702,6 @@ include H
 
 theorem rr {h : G} (hh : h ∈ Gal L) : ρ h * ρ h⁻¹ = 1 := by
   rw [← H.hom h hh _ (inv_mem hh), mul_inv_cancel, H.one]
-theorem rr' {h : G} (hh : h ∈ Gal L) : ρ h⁻¹ * ρ h = 1 := by
-  rw [← H.hom _ (inv_mem hh) h hh, inv_mul_cancel, H.one]
-
 theorem mul_twistedDual_transpose {h : G} (hh : h ∈ Gal L) : ρ h * (dl ρ a h)ᵀ = a h • 1 ∧ dl ρ a h * (ρ h)ᵀ = a h • 1 := by
   constructor
   · rw [dl, transpose_smul, transpose_transpose, Matrix.mul_smul, rr H hh]

@@ -761,43 +761,6 @@ section
 variable {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] {L : SplitPlaceIdempotents O W} {g : ℕ}
   {κ : Type} [Field κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
   {X : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g}
-  {U : Type} [CommRing U] [Algebra (TrivSqZeroExt κ M) U] [Algebra κ U] [IsScalarTower κ (TrivSqZeroExt κ M) U]
-theorem lift_ex (D : SquareZeroDeformation L X) (ψu : DualNumber κ →ₐ[κ] U) (x₁ : D.X₀'.X.P (DualNumber κ)) :
-    ∃ xu : D.X'.X.P U, xu.1 ≫ D.k = (P.map D.X₀'.X ψu x₁).1 := by
-  obtain ⟨e, he⟩ := bcPt_holds _ _ (inT κ M) g D.X₀'.X D.X'.X D.k D.isBaseChange₂.bc _ (spm (algebraMap _ U))
-  refine ⟨e.symm ⟨(P.map D.X₀'.X ψu x₁).1, (P.map D.X₀'.X ψu x₁).2.trans ?_⟩, ?_⟩
-  · rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
-  · rw [← he]
-    exact congrArg Subtype.val (e.apply_symm_apply _)
-theorem killsTangentKernel_of_universal_point (D : SquareZeroDeformation L X) (w : W) (l : M →ₗ[κ] κ) (ψu : DualNumber κ →ₐ[κ] U) (J : Ideal U)
-    (huniv : ∀ (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A] [Algebra κ A]
-      [IsScalarTower κ (TrivSqZeroExt κ M) A] (ψ : DualNumber κ →ₐ[κ] A),
-      linearFormKerIdeal l ≤ RingHom.ker (algebraMap (TrivSqZeroExt κ M) A) →
-      ∃ φ : U →ₐ[TrivSqZeroExt κ M] A, (φ.restrictScalars κ).comp ψu = ψ ∧ J ≤ RingHom.ker φ)
-    (hU : ∀ (xu : D.X'.X.P U) (x₁ : D.X₀'.X.P (DualNumber κ)), xu.1 ≫ D.k = (P.map D.X₀'.X ψu x₁).1 →
-      L.KernelAtPlace w D.τ₀.V _ x₁ → P.map X.X (Ideal.Quotient.mkₐ (TrivSqZeroExt κ M) J) (Hom.app D.τ.V _ xu) = 0) :
-    D.KillsTangentKernel w (linearFormKerIdeal l) := by
-  intro A _ _ _ _ x x₁ ψ hI hx hK
-  obtain ⟨xu, hxu⟩ := lift_ex D ψu x₁
-  obtain ⟨φ, hφ, hJ⟩ := huniv A ψ hI
-  have hφψ : (spm φ.toRingHom : Spec (CommRingCat.of A) ⟶ _) ≫ spm ψu.toRingHom = spm ψ.toRingHom := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← hφ]
-    rfl
-  have e1 : x = P.map D.X'.X φ xu := by
-    apply lift_uniq D
-    simp only [P.map, Pt.res_val, Category.assoc]
-    rw [hxu, ← hx]
-    simp only [P.map, Pt.res_val, ← Category.assoc, hφψ]
-  have e2 : φ = (Ideal.Quotient.liftₐ J φ (fun a ha => hJ ha)).comp
-      (Ideal.Quotient.mkₐ (TrivSqZeroExt κ M) J) := by
-    ext a
-    rfl
-  rw [e1, app_map, e2, map_comp, hU xu x₁ hxu hK, map_zero]
-end
-section
-variable {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] {L : SplitPlaceIdempotents O W} {g : ℕ}
-  {κ : Type} [Field κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-  {X : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g}
 theorem zero_val_congr {R : Type} [CommRing R] {Y : AbS R g} {T : SmallScheme₄} {t₁ t₂ : T ⟶ Sp R} (h : t₁ = t₂) :
     (0 : Y.Pt t₁).1 = (0 : Y.Pt t₂).1 := by
   subst h
@@ -877,42 +840,6 @@ theorem tensor_basis_sum (I : Ideal U) (β : Module.Basis ι R V) (z : I ⊗[R] 
     obtain ⟨c₂, rfl⟩ := h₂
     exact ⟨c₁ + c₂, by simp [TensorProduct.add_tmul, Finset.sum_add_distrib]⟩
 end
-section
-variable {R : Type} [CommRing R] {g : ℕ} {X : AbS R g} {U : Type} [CommRing U] [Algebra R U]
-  {ι : Type} [Fintype ι]
-theorem tau_mod (d : X.Lie) (β : ι → d.V) (I J : Ideal U) (hI : I * I = ⊥) (c : ι → I) (hc : ∀ b, (c b : U) ∈ J) :
-    P.map X (Ideal.Quotient.mkₐ R J) (d.τ U I hI (∑ b, c b ⊗ₜ[R] β b)) = 0 := by
-  have hI' : I.map (Ideal.Quotient.mk J) * I.map (Ideal.Quotient.mk J) = ⊥ := by
-    rw [← Ideal.map_mul, hI, Ideal.map_bot]
-  rw [map_sum, map_sum]
-  refine Finset.sum_eq_zero fun b _ => ?_
-  have h0 : (Ideal.Quotient.mkₐ R J) (c b) = ((0 : I.map (Ideal.Quotient.mk J)) : U ⧸ J) := by
-    rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem.2 (hc b)]
-    rfl
-  rw [d.nat U (U ⧸ J) (Ideal.Quotient.mkₐ R J) I _ hI hI' (c b) 0 (β b) h0, TensorProduct.zero_tmul, map_zero]
-end
-section
-variable {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] {L : SplitPlaceIdempotents O W} {g : ℕ}
-  {κ : Type} [Field κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-  {X : AbelianSchemeWithAction O (TrivSqZeroExt κ M) g}
-  {U : Type} [CommRing U] [Algebra (TrivSqZeroExt κ M) U] [Algebra κ U] [IsScalarTower κ (TrivSqZeroExt κ M) U]
-  {ι : Type} [Fintype ι] [DecidableEq ι]
-theorem killsTangentKernel_of_coordinates (D : SquareZeroDeformation L X) (w : W) (l : M →ₗ[κ] κ) (d : X.X.Lie) (β : Module.Basis ι (TrivSqZeroExt κ M) d.V)
-    (ψu : DualNumber κ →ₐ[κ] U) (I J : Ideal U) (hI : I * I = ⊥)
-    (hM : ∀ a ∈ RingHom.ker (fsT κ M), algebraMap (TrivSqZeroExt κ M) U a ∈ I)
-    (huniv : ∀ (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A] [Algebra κ A]
-      [IsScalarTower κ (TrivSqZeroExt κ M) A] (ψ : DualNumber κ →ₐ[κ] A),
-      linearFormKerIdeal l ≤ RingHom.ker (algebraMap (TrivSqZeroExt κ M) A) →
-      ∃ φ : U →ₐ[TrivSqZeroExt κ M] A, (φ.restrictScalars κ).comp ψu = ψ ∧ J ≤ RingHom.ker φ)
-    (hc : ∀ (xu : D.X'.X.P U) (x₁ : D.X₀'.X.P (DualNumber κ)), xu.1 ≫ D.k = (P.map D.X₀'.X ψu x₁).1 →
-      L.KernelAtPlace w D.τ₀.V _ x₁ → ∀ c : ι → I, Hom.app D.τ.V _ xu = d.τ U I hI (∑ b, c b ⊗ₜ β b) → ∀ b, (c b : U) ∈ J) :
-    D.KillsTangentKernel w (linearFormKerIdeal l) := by
-  refine killsTangentKernel_of_universal_point D w l ψu J huniv fun xu x₁ hx hK => ?_
-  obtain ⟨z, hz⟩ := v_tau D w d ψu I hI hM xu x₁ hx hK
-  obtain ⟨c, rfl⟩ := tensor_basis_sum I β z
-  rw [← hz]
-  exact tau_mod d β I J hI c (hc xu x₁ hx hK c hz.symm)
-end
 end TangentAnnihilationCoordinates
 end UnitaryVanishing
 end
@@ -924,20 +851,6 @@ namespace UnitaryVanishing
 namespace UniversalTangentRing
 section
 variable {κ : Type} [Field κ] {M : Type} [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M]
-abbrev SqZeroExtDualNumberRing (κ M : Type) [Field κ] [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M] : Type :=
-  Polynomial (TrivSqZeroExt κ M) ⧸ Ideal.span {(Polynomial.X : Polynomial (TrivSqZeroExt κ M)) ^ 2}
-def dualGeneratorClass : SqZeroExtDualNumberRing κ M := Ideal.Quotient.mk _ Polynomial.X
-theorem dualGeneratorClass_mul_self : (dualGeneratorClass : SqZeroExtDualNumberRing κ M) * dualGeneratorClass = 0 := by
-  rw [dualGeneratorClass, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, ← sq]
-  exact Ideal.subset_span rfl
-def dualNumberToSqZeroExt : DualNumber κ →ₐ[κ] SqZeroExtDualNumberRing κ M :=
-  DualNumber.lift ⟨(Algebra.ofId κ _, dualGeneratorClass), dualGeneratorClass_mul_self, fun a => Commute.all (dualGeneratorClass : SqZeroExtDualNumberRing κ M) _⟩
-theorem dualNumberToSqZeroExt_eps : dualNumberToSqZeroExt (κ := κ) (M := M) DualNumber.eps = dualGeneratorClass := by
-  simp [dualNumberToSqZeroExt]
-def toU : TrivSqZeroExt κ M →+* SqZeroExtDualNumberRing κ M := algebraMap (TrivSqZeroExt κ M) (SqZeroExtDualNumberRing κ M)
-def idM (κ M : Type) [Field κ] [AddCommGroup M] [Module κ M] [Module κᵐᵒᵖ M] [IsCentralScalar κ M] :
-    Ideal (SqZeroExtDualNumberRing κ M) := Ideal.map toU (RingHom.ker (fsT κ M))
-def extendedKernelIdeal (l : M →ₗ[κ] κ) : Ideal (SqZeroExtDualNumberRing κ M) := Ideal.map toU (linearFormKerIdeal l)
 theorem ker_sq : RingHom.ker (fsT κ M) * RingHom.ker (fsT κ M) = ⊥ := by
   refine le_bot_iff.1 (Ideal.mul_le.2 fun a ha b hb => ?_)
   rw [RingHom.mem_ker] at ha hb
@@ -947,35 +860,6 @@ theorem ker_sq : RingHom.ker (fsT κ M) * RingHom.ker (fsT κ M) = ⊥ := by
   ext
   · simp [ha']
   · simp [TrivSqZeroExt.snd_mul, ha', hb']
-theorem idM_sq : idM κ M * idM κ M = ⊥ := by
-  have h := Ideal.map_mul toU (RingHom.ker (fsT κ M)) (RingHom.ker (fsT κ M))
-  rw [ker_sq, Ideal.map_bot] at h
-  exact h.symm
-theorem idM_mem (a : TrivSqZeroExt κ M) (ha : a ∈ RingHom.ker (fsT κ M)) :
-    toU a ∈ idM κ M :=
-  Ideal.mem_map_of_mem toU ha
-theorem univ (l : M →ₗ[κ] κ) (A : Type) [CommRing A] [Algebra (TrivSqZeroExt κ M) A] [Algebra κ A]
-    [IsScalarTower κ (TrivSqZeroExt κ M) A] (ψ : DualNumber κ →ₐ[κ] A)
-    (hI : linearFormKerIdeal l ≤ RingHom.ker (algebraMap (TrivSqZeroExt κ M) A)) :
-    ∃ φ : SqZeroExtDualNumberRing κ M →ₐ[TrivSqZeroExt κ M] A, (φ.restrictScalars κ).comp dualNumberToSqZeroExt = ψ ∧ extendedKernelIdeal l ≤ RingHom.ker φ := by
-  have hsq : ∀ p ∈ Ideal.span {(Polynomial.X : Polynomial (TrivSqZeroExt κ M)) ^ 2},
-      Polynomial.aeval (ψ DualNumber.eps) p = 0 := by
-    intro p hp
-    obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton'.1 hp
-    rw [map_mul, map_pow, Polynomial.aeval_X, sq, ← map_mul, DualNumber.eps_mul_eps, map_zero, mul_zero]
-  let φ : SqZeroExtDualNumberRing κ M →ₐ[TrivSqZeroExt κ M] A := Ideal.Quotient.liftₐ _ (Polynomial.aeval (ψ DualNumber.eps)) hsq
-  refine ⟨φ, ?_, ?_⟩
-  · apply DualNumber.algHom_ext
-    have h1 : φ dualGeneratorClass = ψ DualNumber.eps := by
-      simp only [φ, dualGeneratorClass, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
-      exact Polynomial.aeval_X _
-    simpa [dualNumberToSqZeroExt_eps] using h1
-  · rw [extendedKernelIdeal, Ideal.map_le_iff_le_comap]
-    intro a ha
-    rw [Ideal.mem_comap, RingHom.mem_ker]
-    have h2 : φ (toU a) = algebraMap (TrivSqZeroExt κ M) A a := φ.commutes a
-    rw [h2]
-    exact hI ha
 end
 end UniversalTangentRing
 end UnitaryVanishing
@@ -1039,31 +923,12 @@ theorem cond_iff (x₁ : D.X₀'.X.P (DualNumber κ)) : Cond D I x₁ ↔ Gd D I
     exact h A x ψ hI (by rw [← hx, kE_val_eq_comp])
   · intro h A _ _ _ _ x ψ hI hx
     exact h A ψ hI x (Subtype.ext (by rw [kE_val_eq_comp, hx]))
-theorem isCompatibleDualPoint_zero : Gd D I 0 := by
-  intro A _ _ _ _ ψ _ x hx
-  rw [map_zero] at hx
-  have : x = 0 := kE_injective D A (by rw [hx, map_zero])
-  rw [this, map_zero]
 theorem isCompatibleDualPoint_add {x₁ y₁ : D.X₀'.X.P (DualNumber κ)} (hx : Gd D I x₁) (hy : Gd D I y₁) : Gd D I (x₁ + y₁) := by
   intro A _ _ _ _ ψ hI x hxe
   obtain ⟨a, ha⟩ := kE_surjective D A (P.map D.X₀'.X ψ x₁)
   obtain ⟨b, hb⟩ := kE_surjective D A (P.map D.X₀'.X ψ y₁)
   have : x = a + b := kE_injective D A (by rw [hxe, map_add, map_add, ha, hb])
   rw [this, map_add, hx A ψ hI a ha, hy A ψ hI b hb, add_zero]
-theorem condition_neg {x₁ : D.X₀'.X.P (DualNumber κ)} (hx : Gd D I x₁) : Gd D I (-x₁) := by
-  intro A _ _ _ _ ψ hI x hxe
-  obtain ⟨a, ha⟩ := kE_surjective D A (P.map D.X₀'.X ψ x₁)
-  have : x = -a := kE_injective D A (by rw [hxe, map_neg, map_neg, ha])
-  rw [this, map_neg, hx A ψ hI a ha, neg_zero]
-theorem isCompatibleDualPoint_map {x₁ : D.X₀'.X.P (DualNumber κ)} (hx : Gd D I x₁) (φ : DualNumber κ →ₐ[κ] DualNumber κ) :
-    Gd D I (P.map D.X₀'.X φ x₁) := by
-  intro A _ _ _ _ ψ hI x hxe
-  rw [← TangentAnnihilationCoordinates.map_comp] at hxe; exact hx A _ hI x hxe
-def gdS : AddSubgroup (D.X₀'.X.P (DualNumber κ)) where
-  carrier := {x | Gd D I x}
-  zero_mem' := isCompatibleDualPoint_zero D I
-  add_mem' := isCompatibleDualPoint_add D I
-  neg_mem' := condition_neg D I
 end
 end SpecialFibreTangentEquiv
 end UnitaryVanishing

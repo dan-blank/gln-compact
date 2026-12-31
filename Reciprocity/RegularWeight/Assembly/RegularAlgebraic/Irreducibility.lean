@@ -12,26 +12,11 @@ open scoped NumberField Polynomial
 open Polynomial
 namespace RegularReciprocity.HalfIntegerPowers
 open AdelicSymplecticBasics (Pl)
-theorem q_eq {F : DworkFamily.St.Fld} [NumberField F] (w : Pl F) : RamanujanSelberg.q w = SymplecticTransfer.qv w := rfl
 theorem cpow_half_int_eq_sqrt_zpow {q : ℝ} (hq : 0 < q) (m : ℤ) : (q : ℂ) ^ ((m : ℂ) / 2) = ((√q : ℝ) : ℂ) ^ m := by
   have e : ((m : ℂ) / 2) = ((((m : ℝ) / 2 : ℝ)) : ℂ) := by push_cast; ring
   rw [e, ← Complex.ofReal_cpow hq.le, Real.sqrt_eq_rpow, ← Complex.ofReal_zpow, ← Real.rpow_intCast,
     ← Real.rpow_mul hq.le]
   congr 2
-  ring_nf
-theorem hp_eq {k : DworkFamily.St.Fld} [NumberField k] (N : ℕ) (e : ℤ) (w : Pl k) (a : Multiset ℂ) (hq : RamanujanSelberg.q w = SymplecticTransfer.qv w) :
-    UnitaryTraceFormula.NormalizedHeckePolynomial N w (a.map fun z => (SymplecticTransfer.qv w : ℂ) ^ (-((e : ℂ) / 2)) * z) = RegularReciprocity.St.heckePoly ((N : ℤ) - 1 - e) w a := by
-  simp only [UnitaryTraceFormula.NormalizedHeckePolynomial, RegularReciprocity.St.heckePoly, Multiset.map_map, Function.comp_def]
-  congr 1
-  refine Multiset.map_congr rfl fun z _ => ?_
-  have hpos : 0 < SymplecticTransfer.qv w := by
-    rw [SymplecticTransfer.qv]
-    exact_mod_cast Nat.pos_of_ne_zero (by
-      rw [Ne, Ideal.absNorm_eq_zero_iff]; exact w.ne_bot)
-  have h0 : (SymplecticTransfer.qv w : ℂ) ≠ 0 := by exact_mod_cast hpos.ne'
-  rw [hq, ← mul_assoc, ← Complex.cpow_add _ _ h0, ← cpow_half_int_eq_sqrt_zpow hpos]
-  congr 3
-  push_cast
   ring_nf
 end RegularReciprocity.HalfIntegerPowers
 end

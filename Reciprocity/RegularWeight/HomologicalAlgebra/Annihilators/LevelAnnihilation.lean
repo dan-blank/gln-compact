@@ -79,8 +79,6 @@ namespace IntegralDuality
 
 theorem indBd : IndBd := indBd_of AutomorphicCohomology.shK_holds finTop_holds cmp relativeLongExactSequence_holds
 
-theorem indUq : InducedCohomologyUnique := indUq_main
-
 theorem hcRel_exists {T Γ Y : Type} [CommRing T] [Group Γ] [MulAction Γ Y] (𝒜 ℬ : InvariantDownwardFamily Γ Y) (N : Rep.{0} T Γ) (j : ℕ) :
     Nonempty (ComplexCohomology (cyC 𝒜 ℬ N) j ≃ₗ[T] Hrel 𝒜 ℬ N j) := ⟨hcRel 𝒜 ℬ N j⟩
 
@@ -127,12 +125,6 @@ theorem j_eq {w w' : Fin q → IsDedekindDomain.HeightOneSpectrum (𝓞 L)} (hw 
     rw [← hp, ← hp', D.pj, D'.pj]
   · simp only [not_exists] at hw₁
     rw [he _ _ fun i h => hw₁ i h, he' _ _ fun i h => hw₁ i h]
-
-theorem p_eq {w w' : Fin q → IsDedekindDomain.HeightOneSpectrum (𝓞 L)} (hw : w = w') {K K' : Subgroup (GLa L m)}
-    (D : HyperspecialFactorData w m (GLa L m) K) (D' : HyperspecialFactorData w' m (GLa L m) K') (hp : ∀ g i, D.p g i = localComponentGL (w i) g)
-    (hp' : ∀ g i, D'.p g i = localComponentGL (w' i) g) (g : GLa L m) : HEq (D.p g) (D'.p g) := by
-  subst hw
-  exact heq_of_eq (funext fun i => by rw [hp, hp'])
 
 theorem lev_eq {w w' : Fin q → IsDedekindDomain.HeightOneSpectrum (𝓞 L)} (hw : w = w') {K K' : Subgroup (GLa L m)}
     (hK : K = K') (D : HyperspecialFactorData w m (GLa L m) K) (D' : HyperspecialFactorData w' m (GLa L m) K') (hp : ∀ g i, D.p g i = localComponentGL (w i) g)
@@ -301,24 +293,6 @@ theorem shapiro_smul_eq_zero {Λ T T' Γ 𝒢 M Y : Type} [CommRing Λ] [CommRin
   apply h.injective
   rw [map_smul, ← hz, ← map_smul, hz0, map_zero, map_zero]
 
-theorem exists_shapiro_addEquiv {Λ T T' Γ 𝒢 M Y : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [CommRing T'] [Algebra Λ T'] [Group Γ]
-    [Group 𝒢] [AddCommGroup M] [Module Λ M] [MulAction Γ Y] [Nonempty Y] (ι : Γ →* 𝒢) (K Kp : Subgroup 𝒢)
-    (Γ' : Subgroup Γ) (e : 𝒢 →* 𝒢) (κ : Representation Λ K M) (𝓜 : Rep.{0} T Γ) (ev : 𝓜.V →+ (𝒢 → M))
-    (a : (ArithmeticGroupCohomology.Level.triv Λ Kp).Act T') (ρ : Representation Λ Γ' M) (hS : SPartProjection ι K Kp Γ' e)
-    (hw : ∀ g, ∃ γ, e (ι γ * g) ∈ K) (hI : AutomorphicCohomology.IsInducedFunctionModule ι K κ 𝓜 ev) (hκ : ∀ k : K, e k.1 = 1 → κ k = 1)
-    (hρ : ∀ (γ : Γ') (h : e (ι γ) ∈ K), ρ γ = κ ⟨_, h⟩) :
-    ∃ b : 𝓜.V →+ ArithmeticGroupCohomology.Fn a M, (∀ x g, (b x).val g = ev x ((e g)⁻¹ * g)) ∧ ∀ j : ℕ,
-      ∃ β : ComplexCohomology (cyC (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) InvariantDownwardFamily.emp 𝓜) j ≃+ AutomorphicCohomology.coefficientCohomology a ρ (ι.comp Γ'.subtype) j,
-        ∀ (t : T) (t' : T'), (∀ x, b (t • x) = t' • b x) → ∀ y, β (t • y) = t' • β y := by
-  obtain ⟨b, hb, hn⟩ := AutomorphicCohomology.shK_holds Λ T T' Γ 𝒢 M Y ι K Kp Γ' e κ 𝓜 ev a ρ InvariantDownwardFamily.emp hS hw hI hκ hρ
-  refine ⟨b, hb, fun j => ?_⟩
-  obtain ⟨β, -, hβ⟩ := (hn j).1
-  have hbij := IntegralDuality.cmp Γ Y T InvariantDownwardFamily.all InvariantDownwardFamily.all 𝓜 ‹_› j
-  obtain ⟨h⟩ := hcRel_exists (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) InvariantDownwardFamily.emp 𝓜 j
-  let τ : groupCohomology 𝓜 j ≃ₗ[T] Hrel (InvariantDownwardFamily.all : InvariantDownwardFamily Γ Y) InvariantDownwardFamily.emp 𝓜 j := LinearEquiv.ofBijective _ hbij
-  refine ⟨(h.trans τ.symm).toAddEquiv.trans β, fun t t' hbt y => ?_⟩
-  show β ((h.trans τ.symm) (t • y)) = t' • β ((h.trans τ.symm) y)
-  rw [map_smul, hβ t t' hbt]
 end IntegralDuality.ShapiroAnnihilation
 end
 end

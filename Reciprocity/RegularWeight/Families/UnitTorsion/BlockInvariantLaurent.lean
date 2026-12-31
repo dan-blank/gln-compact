@@ -225,7 +225,6 @@ def invariantUnit (a : InvariantRing R W) (u : Rˣ) (h : InvariantRing.val _ _ a
     show ((u⁻¹ : Rˣ) : R) * InvariantRing.val _ _ a = 1
     rw [h, Units.inv_mul])
 
-theorem val_invariantUnit (a : InvariantRing R W) (u : Rˣ) (h : InvariantRing.val _ _ a = u) : ((invariantUnit a u h : (InvariantRing R W)ˣ) : InvariantRing R W) = a := rfl
 end
 
 theorem congr_prod {V : Type} [CommRing V] (I : Ideal V) {ι : Type} [Fintype ι] (c : V) (α γ z : ι → Vˣ) (bc bn : ι → ℤ)
@@ -553,10 +552,6 @@ theorem tors_of (h1 : ConeLimitFiniteOverWeightSpace) (h2 : IntegralPointOverWei
     (fun z' hz hk i => h4 l E L q U F Z hF hZ hB 𝒢 h𝒢 M s hD o Φ hΦ j z' hz hk _ (hg i)) x
   obtain ⟨b, hb, i, hx⟩ := hU'
   exact ⟨b, fun h => hb (RingHom.mem_ker.mpr h), i, hx⟩
-theorem torsOf_of (h1 : ConeLimitFiniteOfInputs) (h2 : IntegralPointOverWeightSpace) (h3 : KillingUnitOfInputs) (h4 : GeneratorsSmallOfInputs) : TorsPOf := by
-  intro hCEA hConcreteClassicalityData hCentralElementsAction hUnitEx hPrincipalSplitPrimeExists hRayF hCCQ hResSep hUT hIntPt hFinM hMonoF hSiegelStratumInflation hIwahoriLevelBounds
-  exact tors_of (h1 hFinM hMonoF hIwahoriLevelBounds hSiegelStratumInflation) h2 (h3 hCEA hConcreteClassicalityData hCentralElementsAction hUnitEx hPrincipalSplitPrimeExists hRayF)
-    (h4 hIntPt hCCQ hResSep hCentralElementsAction hPrincipalSplitPrimeExists hRayF) hUT
 end TorsionAtPointAssembly
 end Classicality
 end

@@ -141,13 +141,6 @@ def closedUnitBallSubring₇ (K : Type) [NormedField K] [IsUltrametricDist K] : 
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
 
-theorem det_le {n : Type} [Fintype n] [DecidableEq n] (M : Matrix n n K)
-    (h : ∀ i j, ‖M i j‖ ≤ 1) : ‖M.det‖ ≤ 1 := by
-  let M' : Matrix n n (closedUnitBallSubring₇ K) := fun i j => ⟨M i j, h i j⟩
-  have hM : (closedUnitBallSubring₇ K).subtype.mapMatrix M' = M := by ext i j; rfl
-  rw [← hM, ← RingHom.map_det]
-  exact (M'.det).2
-
 theorem adj_le {n : Type} [Fintype n] [DecidableEq n] (M : Matrix n n K)
     (h : ∀ i j, ‖M i j‖ ≤ 1) (i j : n) : ‖M.adjugate i j‖ ≤ 1 := by
   let M' : Matrix n n (closedUnitBallSubring₇ K) := fun i j => ⟨M i j, h i j⟩

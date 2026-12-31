@@ -47,10 +47,6 @@ theorem Data.triv (h : Data π a r t) {n : W} (hn : π n = 1) (j : J) : a n j = 
   rw [inv_mul_cancel_right, h.add n m hn hm, h.eqv n m hm, add_comm] at e
   exact (add_right_cancel e).symm
 
-theorem Data.a_eq (h : Data π a r t) {g g' : W} (e : π g = π g') (j : J) : a g j = a g' j := by
-  have : g = g * g'⁻¹ * g' := by simp
-  rw [this, map_mul, Module.End.mul_apply, h.triv (by simp [e])]
-
 variable (π r t) in
 def factorSet₂ (g : W) (q : Q) : J := r (g * t q * (t (π g * q))⁻¹)
 

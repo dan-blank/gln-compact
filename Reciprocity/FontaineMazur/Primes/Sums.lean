@@ -24,12 +24,6 @@ theorem primeSum_eq_sum (hs : ∀ p ∈ s, p.Prime)
     (mem : ∀ p : ℕ, p.Prime → a p ≠ 0 → f (log p) ≠ 0 → p ∈ s) :
     primeSum a f = ∑ p ∈ s, log p / p * a p * f (log p) := (hasSum_of_finset hs mem).tsum_eq
 
-theorem primeSum_eq_tsum_primes (a : ℕ → ℝ) (f : ℝ → ℝ) :
-    primeSum a f = ∑' p : Nat.Primes, log (p : ℕ) / (p : ℕ) * a p * f (log (p : ℕ)) := by
-  refine (tsum_congr fun p => ?_).trans
-    (_root_.tsum_subtype {p : ℕ | p.Prime} fun p => log p / p * a p * f (log p)).symm
-  simp [Set.indicator_apply]
-
 theorem hasSum_between (a : ℕ → ℝ) {u w : ℝ} (zero : ∀ v ∉ Set.Icc u w, D v = 0) (x : ℝ) :
     HasSum (fun p : ℕ => if p.Prime then log p / p * a p * D (x - log p) else 0)
       (∑ p ∈ between (exp (x - w)) (exp (x - u)), log p / p * a p * D (x - log p)) :=

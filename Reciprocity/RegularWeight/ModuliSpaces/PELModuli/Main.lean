@@ -71,10 +71,6 @@ theorem entry : Entry := exists_levelImage_of_rosatiCalculus rosCalc
 theorem levelStructureCalculus_holds : LevelStructureCalculus := levelStructureCalculus_of_relationCalculus bcEx_holds relCalc
 theorem act : Act := action_holds
 theorem shEx : ShEx := shimura_model_exists modEx object_baseChange_holds injective_descent_holds admissible_clopen_holds levelStructureCalculus_holds clos_holds
-theorem heckeFull : HeckeFull :=
-  hecke_full_level_holds bcEx_holds bcHom_holds isogOf_holds factor_holds object_baseChange_holds relCalc act entry levelStructureCalculus_holds
-theorem heckeMap_of (ef : EtFor) : HeckeMap :=
-  heckeMap_of_levelStructureCalculus ef heckeFull etTrick_holds glue_holds₂ relCalc act entry levelStructureCalculus_holds shEx
 theorem towerPointCalculus_holds : TowerPointCalculus := towerPointCalculus_of_inputs object_baseChange_holds relCalc act entry clRigid bcHom_holds rigid_holds₂ lieD_holds lieBC_holds
 end SG.Done
 
@@ -84,7 +80,6 @@ namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
 theorem etFor : EtFor := EtFor_pf3 bcEx_holds bcHom_holds glue_holds₂ levelStructureCalculus_holds entry relCalc
-theorem hodgeBundleExists_holds : HodgeBundleExists := hodgeBundleExists_of_objectBaseChange shEx object_baseChange_holds
 end SG.Done
 
 end
@@ -349,12 +344,6 @@ theorem kills_of (hl : IsOrderLinearHom X.i Y.i φ) (h : ∀ u, u ≠ w → L.Di
 
 end AdmissibleQuasiInverse
 open AdmissibleQuasiInverse _root_.IwahoriModel.AbelianSchemeProduct _root_.IwahoriModel.IsogenyAtPlaceCancellation
-
-theorem qiGeo : MultiplierQuasiInverse := by
-  intro k _ _ D i Ω _ _ _ s u u' φ m hd hu hu' hm hM
-  obtain ⟨p, hp⟩ := ((IwahoriModel.SG.Done.levelStructureCalculus_holds k D Ω s i hd).1 u).1 hu
-  obtain ⟨p', hp'⟩ := ((IwahoriModel.SG.Done.levelStructureCalculus_holds k D Ω s i hd).1 u').1 hu'
-  exact AdmissibleIsogenyQuasiInverse.exists_quasiInverse_of_level_of_multiplier isogMult hp hp' hm hM
 
 theorem atwOf : IsogenyAtPlaceIffClosedConditions := by
   intro O _ _ _ _ _ W _ L g T _ _ w t X Y c c' φ ht pX pY
@@ -1032,136 +1021,10 @@ theorem act_nat (X : AbelianSchemeWithAction O R g) (n : ℕ) (x : X.X.Pt t) : o
 theorem act_zero (X : AbelianSchemeWithAction O R g) (a : O) : orderActionOnPoints X.i a (0 : X.X.Pt t) = 0 :=
   map_zero (Hom.app (End.h (X.i a)) t)
 
-theorem primary_idempotent_of_torsion (X : AbelianSchemeWithAction O R g) (w : W) (x : X.X.Pt t) (h : L.l • x = 0) : L.IsPrimaryPoint X w (orderActionOnPoints X.i (L.e w) x) := by
-  obtain ⟨b, hb⟩ := e_idem L w
-  have h0 : orderActionOnPoints X.i ((L.l : O) * b) x = 0 := by
-    rw [mul_comm, ← act_mul, act_nat, h, act_zero]
-  refine ⟨1, ?_, ?_⟩
-  · rw [pow_one, ← act_nat X, act_mul, mul_comm, ← act_mul, act_nat, h, act_zero]
-  · rw [act_mul, hb, h0]
 end ob
 
 variable {c : Cx} {T : Type} [CommRing T]
 
-abbrev placeComponent (w : c.D.I) {X : AbelianSchemeWithAction c.D.O T c.D.g} {Y : AbS T c.D.g} (φ : Hom X.X Y) : Hom X.X Y :=
-  Hom.comp φ (End.h (X.i (c.L.e w)))
-
-theorem oLinear_placeComponent {w : c.D.I} {X Y : AbelianSchemeWithAction c.D.O T c.D.g} {φ : Hom X.X Y.X} (h : IsOrderLinearHom X.i Y.i φ) :
-    IsOrderLinearHom X.i Y.i (placeComponent (c := c) w φ) := fun b => by
-  have e : Hom.comp (End.h (X.i (c.L.e w))) (End.h (X.i b)) = Hom.comp (End.h (X.i b)) (End.h (X.i (c.L.e w))) := by
-    show X.i (c.L.e w) * X.i b = X.i b * X.i (c.L.e w)
-    rw [← map_mul, ← map_mul, mul_comm]
-  rw [Hom.comp_assoc, e, ← Hom.comp_assoc, h b, Hom.comp_assoc]
-
-section kit
-variable [IsNoetherianRing T] (hK : LocalIsogenyCalculus) {w : c.D.I} {X X' Y : AbelianSchemeWithAction c.D.O T c.D.g}
-include hK
-
-theorem dvdAt_of_kills_placeComponent {F : Hom X.X X'.X} {φ : Hom X.X Y.X} (hF : IsLinearQuasiInvertible F) (hφ : IsOrderLinearHom X.i Y.i φ)
-    (h : Kills F (placeComponent (c := c) w φ)) : c.L.DividesAtPlace w F φ := by
-  have H := (hK.dv _ _ c.L c.D.g T).2.2.2.2.2 w X X' Y F (placeComponent (c := c) w φ) hF (oLinear_placeComponent hφ)
-  obtain ⟨b, ρ, hb, e⟩ := H.1.2 fun A _ _ x hx => ⟨h A x hx.1, hx.2⟩
-  have U := (hK.dv _ _ c.L c.D.g T).1 w
-  refine ⟨c.L.e w * b, ρ, U.2.2.1 _ _ U.2.1 hb, ?_⟩
-  rw [← e, Hom.comp_assoc]
-  congr 1
-  rw [map_mul]
-  rfl
-
-theorem kills_placeComponent_of_dvdAt {F : Hom X.X X'.X} {V : Hom X'.X X.X} {φ : Hom X.X Y.X} (hF : IsLinearQuasiInvertible F) (hφ : IsOrderLinearHom X.i Y.i φ)
-    (hV : Hom.comp V F = c.L.mul X 1) (h : c.L.DividesAtPlace w F φ) : Kills F (placeComponent (c := c) w φ) := by
-  intro A _ _ x hx
-  have hl : c.L.l • x = 0 := by
-    have e := Hom.comp_app V F _ x
-    rw [hV, hx, map_zero, SplitPlaceIdempotents.mul, Hom.app_nsmul_id, pow_one] at e
-    exact e
-  have H := (hK.dv _ _ c.L c.D.g T).2.2.2.2.2 w X X' Y F φ hF hφ
-  have hy : Hom.app F _ (orderActionOnPoints X.i (c.L.e w) x) = 0 := by
-    have e := congrArg (fun q => Hom.app q _ x) (hF.1 (c.L.e w))
-    simp only [Hom.comp_app] at e
-    rw [e, hx, map_zero]
-  rw [Hom.comp_app]
-  exact (H.1.1 h A _ ⟨hy, primary_idempotent_of_torsion c.L X w x hl⟩).1
-end kit
-
-section rep
-variable [IsNoetherianRing T] (hK : LocalIsogenyCalculus) (hO : ObjAt) {w : c.D.I} {j : ℕ} (J : HeckeCorrespondenceScheme c w j)
-include hK hO
-
-theorem rep_ex (hl : (c.L.l : T) = 0) (s : c.O₀ →+* T) (z : Sp T ⟶ J.C) (hz : (z ≫ J.c₂) ≫ c.S.f = spm s) :
-    ∃ (u u' : NaiveModuliObject c.i T) (φ : Hom u.X u'.X) (X' : AbelianSchemeWithAction c.D.O T c.D.g) (_ : c.L.FrobeniusTwistData₃ 1 (toAbelianSchemeWithAction u) X'), J.Rep s z u u' φ := by
-  have h₁ : (z ≫ J.c₁) ≫ c.S.f = spm s := by rw [← hz, Category.assoc, Category.assoc, J.ov]
-  obtain ⟨u, U⟩ := (hO c).1 T s _ hz
-  obtain ⟨u', U'⟩ := (hO c).1 T s _ h₁
-  obtain ⟨φ, R⟩ := J.ex s z u u' U U'
-  obtain ⟨X', ⟨τ⟩⟩ := (hK.tw _ _ c.L c.D.g T hl).1 1 (toAbelianSchemeWithAction u)
-  exact ⟨u, u', φ, X', τ, R⟩
-
-theorem kill_ideal (hl : (c.L.l : T) = 0) {s : c.O₀ →+* T} {z : Sp T ⟶ J.C} {u u' : NaiveModuliObject c.i T} {φ : Hom u.X u'.X}
-    (R : J.Rep s z u u' φ) {X' : AbelianSchemeWithAction c.D.O T c.D.g} (τ : c.L.FrobeniusTwistData₃ 1 (toAbelianSchemeWithAction u) X') :
-    ∃ I : Ideal T, ∀ (A : Type) [CommRing A] [IsNoetherianRing A] (σ : T →+* A) (v v' : NaiveModuliObject c.i A) (φ' : Hom v.X v'.X)
-      (Y' : AbelianSchemeWithAction c.D.O A c.D.g) (τ' : c.L.FrobeniusTwistData₃ 1 (toAbelianSchemeWithAction v) Y'), J.Rep (σ.comp s) (spm σ ≫ z) v v' φ' →
-      (Kills τ'.F (placeComponent (c := c) (X := toAbelianSchemeWithAction v) w φ') ↔ I ≤ RingHom.ker σ) := by
-  obtain ⟨hi, -⟩ := _root_.UnitaryShimuraModels.isogOf_holds T c.D.g u.X X'.X τ.F τ.V (c.L.l ^ 1) (pow_pos c.L.prime.pos _) τ.VF
-  obtain ⟨I, hI⟩ := (killsKernelIsClosed_holds T c.D.g u.X X'.X u'.X τ.F (placeComponent (c := c) (X := toAbelianSchemeWithAction u) w φ)).1 hi
-  refine ⟨I, fun A _ _ σ v v' φ' Y' τ' R' => ?_⟩
-  have hlA : (c.L.l : A) = 0 := by rw [← map_natCast σ, hl, map_zero]
-  obtain ⟨g, hg⟩ := ((hO c).2.2.1 T A s σ _ u v (J.at₂ R)).1 (by
-    have := J.at₂ R'
-    rwa [Category.assoc] at this)
-  obtain ⟨g', hg'⟩ := ((hO c).2.2.1 T A s σ _ u' v' (J.at₁ R)).1 (by
-    have := J.at₁ R'
-    rwa [Category.assoc] at this)
-  obtain ⟨φ₂, e⟩ := _root_.UnitaryShimuraModels.IntegralPointsContraction.exists_hom_baseChange₂ hg.1 hg'.1 φ
-  obtain rfl : φ₂ = φ' := (J.eq_iff (J.bc σ v v' φ₂ g g' R hg hg' e) R').1 rfl
-  obtain ⟨X'', a', hX⟩ := (hK.bc _ _ c.L c.D.g T A σ).1 X'
-  have ob : IsActionBaseChange σ (toAbelianSchemeWithAction u) (toAbelianSchemeWithAction v) g := ⟨hg.1, hg.2.1⟩
-  obtain ⟨e', he, -, hF, -⟩ := ((hK.bc _ _ c.L c.D.g T A σ).2 (toAbelianSchemeWithAction u) X' X' (toAbelianSchemeWithAction v) X'' X'' g a' a' ob hX hX).2.1 hl 1 τ Y' τ'
-  refine hI A σ v.X Y'.X v'.X g e' g' τ'.F _ hg.1 he.bc hg'.1 hF ?_
-  simp only [Hom.comp_m, Category.assoc, e]
-  rw [← Category.assoc, hg.2.1, Category.assoc]
-end rep
-
-def FrobeniusKernelKilled {w : c.D.I} {j : ℕ} (J : HeckeCorrespondenceScheme c w j) (z : Sp T ⟶ J.C) : Prop :=
-  ∀ (s : c.O₀ →+* T) (u u' : NaiveModuliObject c.i T) (φ : Hom u.X u'.X), J.Rep s z u u' φ → ∀ (X' : AbelianSchemeWithAction c.D.O T c.D.g)
-    (τ : c.L.FrobeniusTwistData₃ 1 (toAbelianSchemeWithAction u) X'), Kills τ.F (placeComponent (c := c) (X := toAbelianSchemeWithAction u) w φ)
-
-theorem ring_inj {A B : Type} [CommRing A] [CommRing B] {s s' : A →+* B} (e : spm s = spm s') : s = s' :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective e)
-
-theorem s_uniq (hO : ObjAt) {w : c.D.I} {j : ℕ} {J : HeckeCorrespondenceScheme c w j} {z : Sp T ⟶ J.C} {s s' : c.O₀ →+* T} {u u' v v' : NaiveModuliObject c.i T}
-    {φ : Hom u.X u'.X} {φ' : Hom v.X v'.X} (R : J.Rep s z u u' φ) (R' : J.Rep s' z v v' φ') : s = s' :=
-  ring_inj (((hO c).2.1 T s _ u (J.at₂ R)).symm.trans ((hO c).2.1 T s' _ v (J.at₂ R')))
-
-section kq
-variable [IsNoetherianRing T] (hK : LocalIsogenyCalculus) (hO : ObjAt) {w : c.D.I} {j : ℕ} (J : HeckeCorrespondenceScheme c w j)
-include hK hO
-
-theorem frobeniusKernelKilled_of_one (hl : (c.L.l : T) = 0) {s : c.O₀ →+* T} {z : Sp T ⟶ J.C} {u u' : NaiveModuliObject c.i T} {φ : Hom u.X u'.X}
-    (R : J.Rep s z u u' φ) {X' : AbelianSchemeWithAction c.D.O T c.D.g} (τ : c.L.FrobeniusTwistData₃ 1 (toAbelianSchemeWithAction u) X')
-    (h : Kills τ.F (placeComponent (c := c) (X := toAbelianSchemeWithAction u) w φ)) : FrobeniusKernelKilled J z := by
-  obtain ⟨I, hI⟩ := kill_ideal hK hO J hl R τ
-  have e : ∀ {s' : c.O₀ →+* T} {v v' : NaiveModuliObject c.i T} {φ' : Hom v.X v'.X}, J.Rep s' z v v' φ' →
-      J.Rep ((RingHom.id T).comp s') (spm (RingHom.id T) ≫ z) v v' φ' := fun R' => by
-    rwa [AbS.specMap_id₁₀, Category.id_comp, RingHom.id_comp]
-  intro s' v v' φ' R' Y' τ'
-  obtain rfl := s_uniq hO R R'
-  exact (hI T (RingHom.id T) v v' φ' Y' τ' (e R')).2 ((hI T (RingHom.id T) u u' φ X' τ (e R)).1 h)
-
-theorem frobeniusKernelKilled_iff_ideal_le (hl : (c.L.l : T) = 0) (s : c.O₀ →+* T) (z : Sp T ⟶ J.C) (hz : (z ≫ J.c₂) ≫ c.S.f = spm s) :
-    ∃ I : Ideal T, ∀ (A : Type) [CommRing A] [IsNoetherianRing A] (σ : T →+* A), FrobeniusKernelKilled J (spm σ ≫ z) ↔ I ≤ RingHom.ker σ := by
-  obtain ⟨u, u', φ, X', τ, R⟩ := rep_ex hK hO J hl s z hz
-  obtain ⟨I, hI⟩ := kill_ideal hK hO J hl R τ
-  refine ⟨I, fun A _ _ σ => ?_⟩
-  have hlA : (c.L.l : A) = 0 := by rw [← map_natCast σ, hl, map_zero]
-  have hzA : ((spm σ ≫ z) ≫ J.c₂) ≫ c.S.f = spm (σ.comp s) := by
-    rw [AbS.specMap_comp₂₈, ← hz]
-    simp only [Category.assoc]
-  obtain ⟨v, v', φ', Y', τ', R'⟩ := rep_ex hK hO J hlA _ _ hzA
-  refine ⟨fun h => (hI A σ v v' φ' Y' τ' R').1 (h _ v v' φ' R' Y' τ'), fun h s' b b' ψ R₂ Z τ₂ => ?_⟩
-  obtain rfl := s_uniq hO R' R₂
-  exact (hI A σ b b' ψ Z τ₂ R₂).2 h
-end kq
 end IdempotentKernelIdeal
 end IwahoriModel.IsogenyCorrespondence
 end

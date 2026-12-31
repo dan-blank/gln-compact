@@ -543,9 +543,6 @@ def aTowerToCohomologyTower (b : ℕ) : StrictTowerHom ((aTw π s 𝒩 (b + 1)).
 theorem strictShortExact_cTowerToBTower (b : ℕ) : StrictShortExact U (acT π s 𝒩 𝒜 ℬ b) (cTowerToBTower π s 𝒩 𝒜 ℬ b) :=
   towerCoefficientChange_strictShortExact 𝒜 ℬ _ _ _ _ (fun n i => Subtype.val_injective) (fun n i => LinearMap.surjective_rangeRestrict _)
     (fun n i x => cochainToCoboundary_eq_zero_iff π s _ b x)
-theorem strictShortExact_aTowerToCohomologyTower (b : ℕ) : StrictShortExact U (bTowerToATowerSucc π s 𝒩 𝒜 ℬ b) (aTowerToCohomologyTower π s 𝒩 𝒜 ℬ b) :=
-  towerCoefficientChange_strictShortExact 𝒜 ℬ _ _ _ _ (fun n i x y h => Subtype.ext (congrArg Subtype.val h : _)) (fun n i => Submodule.mkQ_surjective _)
-    (fun n i x => cocycleToCohomology_eq_zero_iff π s _ b x)
 theorem sA_all (b : ℕ) : ∀ n i j, Function.Injective ((((bTowerToATowerSucc π s 𝒩 𝒜 ℬ b).f n i).f j)) ∧
     Function.Surjective ((((aTowerToCohomologyTower π s 𝒩 𝒜 ℬ b).f n i).f j)) ∧
     LinearMap.range (((bTowerToATowerSucc π s 𝒩 𝒜 ℬ b).f n i).f j) = LinearMap.ker (((aTowerToCohomologyTower π s 𝒩 𝒜 ℬ b).f n i).f j) :=

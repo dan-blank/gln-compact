@@ -906,8 +906,6 @@ theorem rankTwoBlockProperties_holds (hK : AvoidFieldsAndWitnesses) (hFr : Fratt
     (hNC : NCl) (hNF : NormalClosureCMField) (hCo : GaloisSubgroupFiniteLeftCosets) (hCR : ConjRep) : RankTwoBlockProperties :=
   SeparationWitnessAssembly.rankTwoBlockProperties_of hK hFr hWB hJ0 hJ1 hT hPS hNC hNF hCo hCR
 
-theorem sepCrit_holds (hJ0 : JointDensityDichotomy) (hT : AdjointQuotientTrace) : SepCrit := sepCrit_of hJ0 hT
-
 end DeRhamReciprocity.F.UnipotentSeparation
 
 end

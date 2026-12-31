@@ -39,11 +39,6 @@ noncomputable def cyc : Gal(L/K) →* GL (Fin 1) (PadicAlgCl ℓ) :=
   (Units.map (toMatrix ℓ).toMonoidHom).comp
     ((cyclotomicCharacter L ℓ).comp (MulSemiringAction.toRingAut Gal(L/K) L))
 
-theorem continuous_cyc : Continuous (cyc K L ℓ) := by
-  have h : Continuous (toMatrix ℓ) := Continuous.matrix_diagonal (continuous_pi fun _ =>
-    (continuous_algebraMap ℚ_[ℓ] (PadicAlgCl ℓ)).comp continuous_subtype_val)
-  exact (Continuous.units_map (toMatrix ℓ).toMonoidHom h).comp (cyclotomicCharacter.continuous ℓ K L)
-
 variable {K L ℓ} in
 theorem cyc_eq_one_iff [IsAlgClosed L] [CharZero L] (σ : Gal(L/K)) :
     cyc K L ℓ σ = 1 ↔ ∀ (n : ℕ) (t : L), t ^ ℓ ^ n = 1 → σ t = t := by
@@ -82,52 +77,6 @@ theorem ramified_cyc [NumberField K] :
   rw [(hu.pow _).mul_left_eq_zero, Nat.cast_pow] at h2
   rw [← Ideal.Quotient.eq_zero_iff_mem, map_natCast]
   exact eq_zero_of_pow_eq_zero h2
-
-theorem finite_ramified_cyc [NumberField K] : (ramified (cyc K (AlgebraicClosure K) ℓ)).Finite :=
-  (Ring.HasFiniteQuotients.finite_setOf_mem (ℓ : 𝓞 K) (Nat.cast_ne_zero.2 hℓ.out.ne_zero)).subset
-    (ramified_cyc K ℓ)
-
-theorem dvd_card_cyc_inertia [Algebra ℚ L] [IsAlgClosed L] [IsGalois ℚ L] (𝔓 : Ideal (𝓞 L))
-    [𝔓.IsMaximal] [𝔓.LiesOver (Ideal.span {(ℓ : ℤ)})] (k : ℕ) (E : Type) [Field E] [NumberField E]
-    (hE : IsCyclotomicExtension {ℓ ^ (k + 1)} ℚ E) :
-    ℓ ^ k * (ℓ - 1) ∣ Nat.card ((𝔓.inertia Gal(L/ℚ)).map (cyc ℚ L ℓ)) := by
-  have : IsGalois ℚ E := IsCyclotomicExtension.isGalois {ℓ ^ (k + 1)} ℚ E
-  let ι : E →ₐ[ℚ] L := IsAlgClosed.lift
-  let _ : Algebra E L := ι.toRingHom.toAlgebra
-  have : CharZero L := charZero_of_injective_algebraMap (algebraMap E L).injective
-  have := IsScalarTower.of_algebraMap_eq (R := ℚ) (S := E) (A := L) fun x => (ι.commutes x).symm
-  rw [← IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_prime_pow ℓ k E,
-    ← Ideal.card_inertia_eq_ramificationIdxIn (G := Gal(E/ℚ)) _ (𝔓.under (𝓞 E)), ← map_inertia ℚ E 𝔓,
-    ← Subgroup.relIndex_ker, ← Subgroup.relIndex_ker]
-  refine Subgroup.relIndex_dvd_of_le_left _ fun σ hσ => ?_
-  have hζ := IsCyclotomicExtension.zeta_spec (ℓ ^ (k + 1)) ℚ E
-  refine AlgEquiv.coe_algHom_injective ((hζ.powerBasis ℚ).algHom_ext ?_)
-  rw [hζ.powerBasis_gen ℚ]
-  exact (algebraMap E L).injective ((restrictNormal_commutes σ E _).trans
-    ((cyc_eq_one_iff σ).1 hσ (k + 1) _ (by rw [← map_pow, hζ.pow_eq_one, map_one])))
-
-theorem exists_infinite_cyc_inertia [Algebra ℚ L] [IsAlgClosed L] [CharZero L] (h : IsGalois ℚ L) :
-    ∃ 𝔓 : Ideal (𝓞 L), 𝔓.IsMaximal ∧ (ℓ : 𝓞 L) ∈ 𝔓 ∧ (cyc ℚ L ℓ '' 𝔓.inertia Gal(L/ℚ)).Infinite := by
-  obtain ⟨𝔓, h𝔓, hover⟩ :=
-    Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L) (Ideal.span {(ℓ : ℤ)})
-  refine ⟨𝔓, h𝔓, ?_, fun hfin => ?_⟩
-  · have := Ideal.mem_span_singleton_self (ℓ : ℤ)
-    rw [hover.over] at this
-    simpa using this
-  have : Finite ((𝔓.inertia Gal(L/ℚ)).map (cyc ℚ L ℓ)) := hfin.to_subtype
-  have key (k : ℕ) := Nat.le_of_dvd Nat.card_pos (dvd_of_mul_right_dvd
-    (dvd_card_cyc_inertia L ℓ 𝔓 k (CyclotomicField (ℓ ^ (k + 1)) ℚ)
-      (CyclotomicField.isCyclotomicExtension (ℓ ^ (k + 1)) ℚ)))
-  exact (Nat.lt_pow_self hℓ.out.one_lt).not_ge (key _)
-
-theorem cyclotomic_example : ∃ (K : Type) (_ : Field K) (_ : NumberField K)
-    (ρ : Gal(AlgebraicClosure K/K) →* GL (Fin 1) (PadicAlgCl ℓ)),
-    Continuous ρ ∧ (ramified ρ).Finite ∧ ¬ FiniteInertia ρ ∧ (Set.range ρ).Infinite := by
-  have hG (K : Type) [Field K] [NumberField K] : IsGalois K (AlgebraicClosure K) := inferInstance
-  let _ : Algebra ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.instAlgebra ℚ
-  obtain ⟨𝔓, h𝔓, hmem, hinf⟩ := exists_infinite_cyc_inertia (AlgebraicClosure ℚ) ℓ (hG ℚ)
-  exact ⟨ℚ, inferInstance, inferInstance, cyc ℚ (AlgebraicClosure ℚ) ℓ, continuous_cyc _ _ _,
-    finite_ramified_cyc ℚ ℓ, fun h => hinf (h 𝔓 h𝔓 hmem), hinf.mono (Set.image_subset_range _ _)⟩
 
 end Cyclotomic
 

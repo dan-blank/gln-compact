@@ -286,8 +286,6 @@ def permutationRepUnits : Γ →* (Matrix Ω Ω K)ˣ where
   map_one' := by ext1; exact actionMatrix_one₂
   map_mul' g h := by ext1; exact actionMatrix_mul g h
 
-theorem prep_coe_val (g : Γ) : ((permutationRepUnits (Γ := Γ) (Ω := Ω) (K := K) g : (Matrix Ω Ω K)ˣ) : Matrix Ω Ω K) = permutationActionMatrix K g := rfl
-
 theorem det_sq (g : Γ) : (permutationActionMatrix K g : Matrix Ω Ω K).det * (permutationActionMatrix K g : Matrix Ω Ω K).det = 1 := by
   have h1 := congrArg Matrix.det (actionMatrix_mul_inv (K := K) (Ω := Ω) g)
   rw [Matrix.det_mul, Matrix.det_one, ← actionMatrix_transpose, Matrix.det_transpose] at h1
@@ -622,8 +620,6 @@ lemma over_mul {a b : GK} {σ τ : G} (ha : Over a σ) (hb : Over b τ) : Over (
   show a (b (kc x)) = _
   rw [hb, ha]
   rfl
-
-lemma over_one : Over (1 : GK) 1 := fun _ => rfl
 
 def sg (g : GK) : G := if h : ∃ σ, Over g σ then h.choose else 1
 

@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamClasses.SenFinitenessStatements
 import Functoriality.SmallRank.EllipticCurves.Conductor.SatakeTransport
-import Functoriality.SmallRank.LocalFields.WeilGroup.Main
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GlobalStatement
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality

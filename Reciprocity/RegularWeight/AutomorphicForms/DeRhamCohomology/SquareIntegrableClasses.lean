@@ -191,7 +191,6 @@ theorem innr_conj_symm (c c' : Frm G Gf ι δ) : formInnerProduct g c c' = conj 
   congr 1
   funext x
   simp [map_sum, mul_comm]
-theorem formInnerProduct_zero_left (c : Frm G Gf ι δ) : formInnerProduct g 0 c = 0 := by simp [formInnerProduct]
 theorem inner_eq_innr_of_clsJ {X X' : SquareIntegrableClasses.SquareIntegrableForms (Finset ι × δ) g} {c c' : Frm G Gf ι δ} (h : SquareIntegrableClasses.IsFormClass g X c) (h' : SquareIntegrableClasses.IsFormClass g X' c') :
     ⟪X', X⟫_ℂ = formInnerProduct g c c' := SquareIntegrableClasses.inner_cls g h h'
 theorem cpt_bdd {Γ : Subgroup (G × Gf)} {c : Frm G Gf ι δ} (hc : Continuous c) (hs : HasCompactSupportModLattice Γ c) (hi : ∀ γ ∈ Γ, ∀ x, c (γ * x) = c x) :
@@ -761,7 +760,6 @@ theorem rep_of {Y : J → QuotientL2Space g} (h : ∀ P, ∃ φ : C2S g.Γ g.μ 
   exact this
 def CochainRightAction (k : G) (Y : Finset ι × δ → QuotientL2Space g) : Finset ι × δ → QuotientL2Space g :=
   fun p => ∑ q, (SmoothVectorEstimates.LC S k ⊗ₖ w.W k) p q • rightTranslateL2 g (g.j1 k) (Y q)
-theorem Rk_eq (k : G) (Y : Finset ι × δ → QuotientL2Space g) : matrixTensorOperator (SmoothVectorEstimates.LC S k ⊗ₖ w.W k) (SmoothVectorEstimates.rE (piL g) k) Y = CochainRightAction w k Y := rfl
 theorem mem_Co' {Y : Finset ι × δ → QuotientL2Space g} : Y ∈ w.RelativeLieCochains (piL g) ↔ ∀ k ∈ S.K, CochainRightAction w k Y = Y := SmoothVectorEstimates.mem_Co w
 theorem eq_of_cls {L : ArithmeticGroupCohomology.Level ℂ Gf} {Y : Finset ι × δ → QuotientL2Space g} {f : Frm G Gf ι δ} (hR : IsFunctionClass g Y f) (hY : Y ∈ w.RelativeLieCochains (piL g))
     (hl : ∀ (u : L.K) p, rightTranslateL2 g (g.j2 u) (Y p) = (L.χ u : ℂ) • Y p) (hi : ∀ γ ∈ latticeImage g, ∀ x, f (γ * x) = f x) : IsEquivariantForm w (latticeImage g) L f := by
@@ -1189,8 +1187,6 @@ variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpac
   [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
   [Group Gf] [TopologicalSpace Gf] [MeasurableSpace Gf] [LG Gf] [Fintype δ] [DecidableEq δ] {S : Sym G A ι κ} {g : Glob G Gf}
   (w : S.CoefficientSystem δ)
-theorem continuous_inner_cochain (z : Finset ι × δ → QuotientL2Space g) : Continuous fun x : Finset ι × δ → QuotientL2Space g => SmoothVectorEstimates.ip z x :=
-  continuous_finsetSum _ fun p _ => continuous_const.inner (continuous_apply p)
 theorem continuous_ip_left {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] (z : Finset ι × δ → E) :
     Continuous fun x : Finset ι × δ → E => SmoothVectorEstimates.ip x z :=
   continuous_finsetSum _ fun p _ => (continuous_apply p).inner continuous_const
@@ -1891,9 +1887,6 @@ variable {X Y : Finset ι × δ → QuotientL2Space g} {c f : Frm G Gf ι δ}
 theorem RegularClass.cls (h : RegularClass S g X c Y f) (hX : IsFunctionClass g X c) : IsFunctionClass g Y f := by
   obtain ⟨K, hk, rfl, rfl⟩ := h
   exact isFunctionClass_kernelCochainOperator hk.cont hk.cs hX
-theorem RegularClass.sm (h : RegularClass S g X c Y f) (p) : Y p ∈ SmoothVectorEstimates.SmoothVectors₄ S (piL g) := by
-  obtain ⟨K, hk, rfl, rfl⟩ := h
-  exact TK_mem_Sm hk X p
 theorem RegularClass.der (h : RegularClass S g X c Y f) (hc : ∀ y, Continuous fun x => c (x, y)) (Z : S.g) :
     RegularClass S g X c (fun p => S.DL (piL g) Z (Y p)) (rightDerivative S Z f) := by
   obtain ⟨K, hk, rfl, rfl⟩ := h

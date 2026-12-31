@@ -309,9 +309,6 @@ theorem cl_zero (N : Rep.{0} T Γ) (j : ℕ) (c : LinearMap.ker ((Classicality.c
 def hcB (N : Rep.{0} T Γ) (j : ℕ) : Classicality.ComplexCohomology (Classicality.cyC 𝒜 ℬ N) j →ₗ[T] Hrel 𝒜 ℬ N j :=
   Submodule.liftQ _ (clL 𝒜 ℬ N j) fun c hc => by rw [LinearMap.mem_ker]; exact (cl_zero 𝒜 ℬ N j c).2 hc
 
-theorem cohomologyComparison_mk (N : Rep.{0} T Γ) (j : ℕ) (c : LinearMap.ker ((Classicality.cyC 𝒜 ℬ N).d j)) :
-    hcB 𝒜 ℬ N j (Submodule.Quotient.mk c) = cl 𝒜 ℬ N j c := rfl
-
 theorem cohomologyComparison_bijective (N : Rep.{0} T Γ) (j : ℕ) : Function.Bijective (hcB 𝒜 ℬ N j) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun y hy => ?_, fun x => ?_⟩
   · induction y using Submodule.Quotient.induction_on with

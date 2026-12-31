@@ -23,11 +23,6 @@ def etale (i : ℕ) : Multiset ℂ := eigenvalues ι ((EtaleCohomologyTheory.W �
 theorem gal_pow (fixes : ∀ r, g (φ r) = φ r) (n i : ℕ) : (EtaleCohomologyTheory.W ℓ).gal f φ i (g ^ n) = (EtaleCohomologyTheory.W ℓ).gal f φ i g ^ n :=
   FrobeniusEtaleAction.gal_power (EtaleCohomologyTheory.weilCoh ℓ) fixes n i
 
-theorem exists_gal_conj {f' : Y ⟶ Spec (.of R')} {p : Y ⟶ X} {ψ : R →+* R'} (square : IsPullback p f' f (spectrumMap₂ ψ)) (φ' : R' →+* Qb) (i : ℕ) :
-    ∃ e : (EtaleCohomologyTheory.W ℓ).H (bc f (φ'.comp ψ)) i ≃ₗ[ℚ_[ℓ]] (EtaleCohomologyTheory.W ℓ).H (bc f' φ') i, ∀ g : G, (∀ r, g (φ' r) = φ' r) →
-      (EtaleCohomologyTheory.W ℓ).gal f' φ' i g = e.conj ((EtaleCohomologyTheory.W ℓ).gal f (φ'.comp ψ) i g) :=
-  FrobeniusEtaleAction.exists_conj (EtaleCohomologyTheory.weilCoh ℓ) square φ' i
-
 theorem etale_card (g' : G) (i : ℕ) : (etale ι f φ g i).card = (etale ι f φ g' i).card :=
   (card_eigenvalues ι _).trans (card_eigenvalues ι _).symm
 

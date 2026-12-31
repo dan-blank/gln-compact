@@ -454,115 +454,6 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace CharpolyCoefficientIndex
-set_option maxHeartbeats 6400000 in
-theorem asmHolds : Asm := by
-  intro sF sC sG sZ sD sW sH sI sT h1 h2 h3 h4 h5 h6 h7 _ l _ E L _ _ q U Λ 𝒬 𝒬b ix ixb ιb J S hA _ O' _ _ LB 𝔇 W s₀ ϖ hL eb iw J' K'
-    ι D R' θ' Q Y ιx Iw Cw box CA JA ε' δ₀ K₀ dL cc EllOk OkE Ig _ Nr Wt _ lam hlam Iμ Aμ Vμ Ref x₀ u 𝒦 𝒦₀
-    fd hr hσ hU hiw hJ hG gl glb tw hI hη hoe heb hle hb hx ha hinj hY p1 p2 p3 p4 htv hbox hε hK₀ hδ hDS hpr hstd an an0
-  have hX : IndexingHypotheses ix ixb ιb Q Y ιx Iw Cw := ⟨hb, fun n a => (hx n a).2.2, ha, fun n => (hinj n).2.1, fun n => (hY n).2.1,
-    fun n => (hY n).2.2.2.2.2.1, fun n i => ((hY n).2.2.2.2.2.2 i).2.1⟩
-  obtain ⟨T, hT⟩ := twEx tw
-  choose d Wm ρC wt V₂ w1 w2 w3 w4 w5 w6 using fun μ => sW h5 h6 l E L q U Λ 𝒬 J hA O' LB 𝔇 W J' K' T s₀ ϖ hL eb ι (lam μ)
-    (hlam μ) (Iμ μ) (Vμ μ) (Aμ μ) fd (hiw.imp And.right And.right) hJ hoe heb hle (hstd μ).1 (hstd μ).2
-  choose s N₁ Kf 𝓔 Γ g1 g2 g3 g4 using fun μ => hDS (Aμ μ) (wt μ) _ (ρC μ) (d μ) (Wm μ) (w1 μ) (w2 μ) (w3 μ) (w4 μ)
-  choose bad hbad using fun μ n => g4 μ n n le_rfl
-  obtain ⟨B, hB⟩ := badAll bad
-  choose ℓ l1 l2 l3 wP l4 l5 l6 l7 using fun i n => hpr i n (B n)
-  obtain ⟨thn, γg, ai, ht, hoff, hγ⟩ := thAll (hA := hA) (sF L) hX (fun n => (hinj n).2.2) wP Nr (fun i n c => (l7 i n c).2.2)
-    fun i n c => (l7 i n c).2.1
-  obtain ⟨th₀, hth⟩ := exists_tendsto_charpoly_coeff (U := U) sC fd R' (fun g => (D.R' g).toBlocks₁₁) p4
-  choose qL hq using fun i => sC l E U (fun n => ℓ i n) fd
-  have hq' : ∀ i, Tendsto (fun n => (ℓ i n : Ql l)) (U : Filter ℕ) (nhds (qL i : Ql l)) := fun i =>
-    (hq i).congr fun n => Subring.coe_natCast _ _
-  choose dl hdl using fun μ => sD l E L q U Λ 𝒬 J hA O' LB 𝔇 W (lam μ)
-  have hlp : 0 < ‖(l : Ql l)‖ ^ K₀ := pow_pos (norm_pos_iff.2 (Nat.cast_ne_zero.2 (Fact.out : l.Prime).ne_zero)) _
-  refine ⟨{
-    𝔇 := 𝔇, t := LB.t0c, u := u, 𝒦 := 𝒦, η := fun i _ => W.η i
-    X := fun γ => -thR W fun n => thn n (γ n) (Rank.r - 1)
-    g := 1, Th := fun γ e => thR W fun n => thn n (γ n) e
-    rk := hA, gA := fun i => MvPowerSeries.X i
-    hgen := fun e x => (sG l E hA e x).imp fun p hp => ⟨Algebra.adjoin_mono Set.subset_union_right hp.1, hp.2⟩
-    anchor := an, 𝒦₀ := 𝒦₀, anchor₀ := an0
-    hTh := fun γ e => ⟨fun n => W.φ n (C (thn n (γ n) e)), fun n => (W.pat.h0 n _).2 ⟨_, rfl⟩, rfl⟩
-    rad := fun ε => ε' (min ε (‖(l : Ql l)‖ ^ K₀)), rad_pos := fun ε h => hε _ (lt_min h hlp)
-    th₀ := th₀, dlP := fun μ => if iw then 1 else dl μ
-    Ig := Ig, gW := fun i μ => thR W (gSeq (ℓ i) (ai i) (Γ μ)), dL := dL, cc := cc, γg := γg
-    γg_mem := fun i c n => (hγ i c n).2.2.1, qL := fun i => qL i, 𝓔 := 𝓔, 𝓔_pure := g2
-    gnz := ?_, galR₀ := ?_ }, rfl, thn, ℓ, rfl, rfl, HEq.rfl, HEq.rfl, rfl, fun _ _ => rfl, HEq.rfl, fun _ => rfl, ht.e, ht.d, ht.s,
-    hoff, fun ε h => congrArg ε' (min_eq_left h), hth, fun μ val h => ?_, g3, Equiv.refl _, rfl, fun _ => rfl,
-    fun i => ⟨hq' i, fun n k => ⟨(hγ i k n).2.1, _, (hγ i k n).1, (l7 i n k).1⟩⟩⟩
-  · rintro i μ z α ⟨M, j, hs⟩ ho hα a1 a2 a3 a4 a5
-    refine map_aeval_ne_zero_of_generic (g1 μ) (z.comp (thR W)) _ _ (fun c e n => thn n (γg i c n) e) (fun c k => funext fun n => ?_) _
-      (tendsto_nhds_unique ((zLim sC sZ fd W hI an0 hs ho).2 (ℓ i)) (hq' i)) α hα a1 a2 a3 a4 a5
-    rw [((hγ i c n).2.2.2 k).2, (l7 i n c).1]; rfl
-  · rintro ε e1 e2 μ z ⟨j, hs⟩ ⟨i, hg⟩ hd ho hη' hbl
-    have hk : KillsPatchedAnnihilator T (V₂ μ) (z.comp (thR W)) := by
-      rcases hiw with ⟨-, -, hK⟩ | ⟨hn, -, hK⟩
-      · exact sI l E L q U Λ 𝒬 J hA O' LB 𝔇 W J' K' T (lam μ) (Vμ μ) (V₂ μ) 𝒦₀ j z fd hr hI hoe (hlam μ) (w6 μ).1 an0 hs ho hK
-      · refine sH h1 l E L q U Λ 𝒬 J hA O' LB 𝔇 W J' K' T (lam μ) (Vμ μ) (V₂ μ) 𝒦₀ j z fd hr hI hoe (hlam μ) (w6 μ).1 an0 hs ho hK
-          ((hdl μ _).1 ?_)
-        rwa [if_neg hn] at hd
-    have hy : ∀ n (x : Fin dL × Fin Rank.r), ∃ y, ((Y n).inj y).1.1 = wP i n x.1 ∧ ((Y n).inj y).2 = x.2 := fun n x => by
-      obtain ⟨a, ha'⟩ := (l7 i n x.1).2.1
-      exact ha' ▸ hX.yEx n a x.2
-    choose iy hiy using hy
-    let b : ℕ → ℕ := fun n => if bad μ n ⊆ B n then n else 0
-    have hbt : Tendsto b atTop atTop := tendsto_id.congr' ((hB μ).mono fun n hn => (if_pos hn).symm)
-    have hds : ∀ n, ∃ 𝔍 : Fin (s μ + 1) → Ideal (Y n).T₁, DegreeShiftingOneLevel (Wm μ) θ' D.T (box (Aμ μ)) R' (N₁ μ + 1) ε'
-        (fun a e k => Kf μ a e k + 1) (Cw n) (b n) (Q n) (Y n) (aeval (fun o : Option (Fin dL × Fin Rank.r) =>
-          o.elim (ℓ i n : MvPolynomial (Y n).I (OE E)) fun z => X (iy n z)) (Γ μ)) 𝔍 := fun n => by
-      by_cases hn : bad μ n ⊆ B n
-      · obtain ⟨𝔍, h⟩ := hbad μ n (ℓ i n) (l1 i n) (fun h => l2 i n (hn h)) (l3 i n) (wP i n) (iy n) (l4 i n) (l5 i n) (l6 i n)
-          (hiy n)
-        exact ⟨𝔍, by rw [show b n = n from if_pos hn]; exact degreeShiftingOneLevel_succ h⟩
-      · exact ⟨_, by rw [show b n = 0 from if_neg hn]; exact degreeShiftingOneLevel_bot⟩
-    choose 𝔍 h𝔍 using hds
-    have hs1 : ∀ o : OE E, z.comp (thR W) (fun n => W.Pk.𝒟.s n (algebraMap (OE E) (PS E hA) o)) = o := fun o =>
-      (congrArg z (thR_scalar_eq_alg W _)).trans (ho o)
-    obtain ⟨zz, Rel, r0, r1, r2, r3, r4, r5⟩ := sT h2 h3 h7 l E L q U Λ 𝒬 J hA O' LB 𝔇 W J' K' T 𝒬b ixb ιb S ι Q Y ιx Iw (d μ) (s μ)
-      (N₁ μ + 1) (Wm μ) (Iμ μ) (V₂ μ) b _ 𝔍 (z.comp (thR W)) fd hr hG (hiw.imp (·.2.1) (·.2.1)) glb hT hη
-      (fun n => ⟨(hY n).2.1, (hY n).2.2.1, (hY n).2.2.2.1, (hY n).2.2.2.2.1, (hY n).2.2.2.2.2.1, (h𝔍 n).1⟩)
-      (hbt.mono_left hU) (w5 μ) hk hs1
-    have hc : ∀ n, Nonempty (Fin dL) := fun n => by
-      obtain ⟨P, hP, hl⟩ := Ideal.exists_le_maximal (Ideal.span {((ℓ i n : ℕ) : 𝓞 L)}) fun h => by
-        have := congrArg Ideal.absNorm h
-        rw [Ideal.absNorm_span_natCast, Ideal.absNorm_top, pow_eq_one_iff_left Module.finrank_pos.ne'] at this
-        exact (l1 i n).one_lt.ne' this
-      obtain ⟨c, -⟩ := (l5 i n ⟨P, hP.isPrime, Ring.ne_bot_of_isMaximal_of_not_isField hP (RingOfIntegers.not_isField L)⟩).1
-        (hl (Ideal.mem_span_singleton_self _))
-      exact ⟨c⟩
-    obtain ⟨c₀⟩ := hc 0
-    have e0 : 0 < min ε (‖(l : Ql l)‖ ^ K₀) := lt_min e1 hlp
-    have hz := zLim sC sZ fd W hI an0 hs ho
-    have hη2 : ∀ a, z.comp (thR W) (fun n => W.Pk.𝒟.s n (W.η a)) = z (𝔇.alg l (W.η a)) := fun a => congrArg z (thR_scalar_eq_alg W _)
-    obtain ⟨y, hy⟩ := galZ h4 { D with J := JA (Aμ μ) } (box (Aμ μ)) (CA (Aμ μ)) (Wm μ) (Γ μ) (ℓ i) ε' _ b 𝔍 δ₀ iy (ai i) _ K₀
-      (fun a n => W.Pk.𝒟.s n (W.η a)) (fun o n => W.Pk.𝒟.s n (algebraMap (OE E) (PS E hA) o)) hX ht ⟨r3, r4⟩
-      ⟨hε _ e0, htv, hG.ell, hz.1, hz.2, hth, hbl, fun n => ⟨_, (hγ i c₀ n).2.2.1⟩⟩ r0
-      (fun n x => hX.eq ((hγ i x.1 n).2.2.2 x.2).1 (hiy n x).1 (hiy n x).2) (hbox _).2.2.1 p1 p2 p3 p4 (hbox _).1 (hbox _).2.1
-      (hbox _).2.2.2 hU hbt (fun n => (hY n).1) h𝔍 (fun n => (hY n).2.2.2.2.2.2) (fun n => ⟨iy n (c₀, ⟨0, hr⟩)⟩) e0
-      ((min_le_left _ _).trans_lt e2) (min_le_right _ _) hδ r1 r2 hs1 (fun a => (hη2 a).symm ▸ hη' a 0) hg r5
-    exact ⟨y, galPtY_mono (min_le_left _ _) (funext fun a => funext fun _ => hη2 a) (fun γ _ => ⟨(map_neg z _).symm, rfl⟩) hy⟩
-  · show eval₂ _ val (if iw then 1 else dl μ) ≠ 0
-    by_cases hi : iw
-    · rw [if_pos hi, eval₂_one]; exact one_ne_zero
-    · rw [if_neg hi]; exact (hdl μ val).2 (h.resolve_left hi)
-end CharpolyCoefficientIndex
-end ChangeOfWeight
-end
-end
-section
-
-open scoped Classical Matrix
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing Filter MvPolynomial
-open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
-open IwahoriModel (Rank)
-open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-
-noncomputable section
-namespace ChangeOfWeight
-namespace CharpolyCoefficientIndex
 def AutomorphicDataAssembly : Prop := FrInf → IntegersUltrafilterCompact → PowerSeriesGenerated → SupportPointLimit → DlpEx → WtLat → KillingIwahoriToHyperspecial → KillingIwahoriToIwahori → TorsionPointAllOperators →
   T.IwahoriHyperspecialComparison → T.BigTw → T.TorHs → NormFunctor.C.GalStepE → T.StdExt → T.StdLat → NormFunctor.TopFin → T.AutDatEx2
 set_option maxHeartbeats 6400000 in
@@ -711,10 +602,6 @@ def quotientKerPointEquiv {A R : Type} [CommRing A] [CommRing R] [Algebra R A] (
 
 theorem quotientKerPointEquiv_mk {A R : Type} [CommRing A] [CommRing R] [Algebra R A] (f : A →ₐ[R] R) (I : Ideal A)
     (h : RingHom.ker f = I) (y : A) : quotientKerPointEquiv f I h (Ideal.Quotient.mk I y) = f y := rfl
-
-theorem mulVec_map {R S : Type} [CommRing R] [CommRing S] {d : ℕ} (φ : R →+* S) (N : Matrix (Fin d) (Fin d) R)
-    (u : Fin d → R) : (fun i => φ ((N.mulVec u) i)) = (N.map φ).mulVec (fun i => φ (u i)) :=
-  funext fun i => RingHom.map_mulVec φ N u i
 
 end ChangeOfWeight.IwahoriLatticeRestriction
 end

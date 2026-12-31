@@ -40,34 +40,4 @@ theorem rec_of (model : J_model) (gj : GodementJacquet) (recs : IsRecs rec') : G
     ((gj x n ρ ψ pos good psi generic P Pd ε).1 k) s
   rwa [e] at this
 
-theorem recF_factors (x : Pt) (A : Isob x.k) (ψ) (s : ℂ) : ParameterLFactorInv (finiteParameter x A) s = (A.map fun σ => ParameterLFactorInv (σ.f.par x) s).prod ∧
-    ParameterLFactorInv (dualP (finiteParameter x A)) s = (A.map fun σ => ParameterLFactorInv (dualP (σ.f.par x)) s).prod ∧ epsPsi x ψ (finiteParameter x A) s = (A.map fun σ => epsPsi x ψ (σ.f.par x) s).prod := by
-  unfold finiteParameter ParameterLFactorInv dualP epsPsi
-  simp only [Multiset.map_bind, Multiset.prod_bind, and_self]
-
-theorem pairs_of (recs : IsRecs rec') (gj : GodementJacquetRec) (product : J_product) : PairFactors := fun k _ π π' u u' => by
-  obtain ⟨Y, unit, rank, h⟩ := product k π π' u u'
-  refine ⟨Y, unit, rank, fun v => ⟨h v, fun ψ psi P Pd ε hY => ?_⟩⟩
-  have sha (σ : CF k) := _root_.RankinSelbergTheory.Main.sha k σ.rk σ.f v ψ σ.2 psi.1 psi.2
-  obtain ⟨Q, Qd, η, le⟩ := LocalHarmonicAnalysis.rankinSelbergLocalFactors_holds (ptV k v) _ _ (π.f.loc v) (π'.f.loc v) ψ π.2 π'.2 (sha π).1 (sha π').1 psi (sha π).2 (sha π').2
-  have pair (s : ℂ) : Q.eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) = ParameterLFactorInv (finiteParameter (ptV k v) Y) s ∧ Qd.eval ((SymplecticTransfer.qv v : ℂ) ^ (-s)) = ParameterLFactorInv (dualP (finiteParameter (ptV k v) Y)) s ∧
-      η s = epsPsi (ptV k v) ψ (finiteParameter (ptV k v) Y) s := by
-    rw [h v]
-    exact (recs.1 (ptV k v)).pair _ _ _ _ ψ Q Qd η π.2 π'.2 (sha π).1 (sha π').1 psi (sha π).2 (sha π').2 le s
-  have one (σ) (m : σ ∈ Y) (s : ℂ) := (gj (ptV k v) _ (σ.f.loc v) ψ σ.2 (sha σ).1 psi (sha σ).2).2 _ _ _ (hY σ m) s
-  have a : (Y.map P).prod = Q := LocalHarmonicAnalysis.WhittakerTypeLFactors.poly_ext (v := v) fun s => by
-    refine Eq.trans ?_ ((pair s).1.trans (recF_factors (ptV k v) Y ψ s).1).symm
-    rw [Polynomial.eval_multiset_prod, Multiset.map_map]
-    exact congrArg _ (Multiset.map_congr rfl fun σ m => (one σ m s).1)
-  have b : (Y.map Pd).prod = Qd := LocalHarmonicAnalysis.WhittakerTypeLFactors.poly_ext (v := v) fun s => by
-    refine Eq.trans ?_ ((pair s).2.1.trans (recF_factors (ptV k v) Y ψ s).2.1).symm
-    rw [Polynomial.eval_multiset_prod, Multiset.map_map]
-    exact congrArg _ (Multiset.map_congr rfl fun σ m => (one σ m s).2.1)
-  have c : (Y.map ε).prod = η := funext fun s => by
-    refine Eq.trans ?_ ((pair s).2.2.trans (recF_factors (ptV k v) Y ψ s).2.2).symm
-    rw [Pi.multiset_prod_apply, Multiset.map_map]
-    exact congrArg _ (Multiset.map_congr rfl fun σ m => (one σ m s).2.2)
-  rw [a, b, c]
-  exact le
-
 end LocalLanglandsTheory

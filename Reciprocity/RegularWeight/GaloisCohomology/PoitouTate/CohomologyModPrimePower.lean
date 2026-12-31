@@ -735,29 +735,6 @@ open PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.Greenber
 
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄
-namespace PresentationColumns
-theorem cols {Λ X Y Z : Type} [CommRing Λ] [Fintype Y] [Fintype Z] [DecidableEq Z] (d : Matrix X Y Λ)
-    (M : Matrix X Z Λ) (h : ∀ z, ∃ v, d *ᵥ v = M *ᵥ Pi.single z 1) : ∃ s : Matrix Y Z Λ, d * s = M := by
-  choose v hv using h
-  refine ⟨Matrix.of fun y z => v z y, Matrix.ext fun x z => ?_⟩
-  have := congrFun (hv z) x
-  rw [Matrix.mulVec_single_one] at this
-  exact this
-end PresentationColumns
-open PresentationColumns
-
-theorem matAsm_holds : SelmerAlgebraStatements.MatAsm := by
-  intro Λ F₁ F₂ T _ _ _ _ _ _ r d₁ d₂ ε A B β h1 h2 h3 _ h5 h6
-  obtain ⟨s, hs⟩ := cols d₂ (β • ε) fun z => by
-    rw [Matrix.smul_mulVec]; exact h5 _
-  have hu : d₂ * (β • (1 : Matrix F₂ F₂ Λ) - s * d₂) = 0 := by
-    rw [Matrix.mul_sub, ← Matrix.mul_assoc, hs, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, h2, sub_self]
-  obtain ⟨s₂, hs₂⟩ := cols d₁ (β • (β • (1 : Matrix F₂ F₂ Λ) - s * d₂)) fun z => by
-    rw [Matrix.smul_mulVec]
-    exact h6 _ (by rw [Matrix.mulVec_mulVec, hu, Matrix.zero_mulVec])
-  refine ⟨s₂, β • (s * A), by rw [Matrix.mul_assoc, h1, Matrix.mul_zero], ?_⟩
-  rw [hs₂, Matrix.smul_mul, Matrix.mul_assoc, ← Matrix.mul_assoc A, h3, h2, smul_sub, sub_add_cancel,
-    smul_smul, pow_two]
 
 theorem selmerAlgebra_statement_holds : SelmerAlgebraStatements.InducedCharacterLinear := by
   intro L Γ Λ ω Y _ _ _ _ _ _ _ a g R χ e hL hΛ hR he hχ

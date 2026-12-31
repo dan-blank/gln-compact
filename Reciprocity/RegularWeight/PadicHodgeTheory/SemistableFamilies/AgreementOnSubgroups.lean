@@ -44,9 +44,6 @@ theorem norm_p_lt : ‖(p : Qp p)‖ < 1 := by
   have e : (p : Qp p) = algebraMap ℚ_[p] (Qp p) (p : ℚ_[p]) := by simp
   rw [e, PadicAlgCl.norm_extends]; exact Padic.norm_p_lt_one
 theorem norm_p_le : ‖(p : Qp p)‖ ≤ 1 := norm_p_lt.le
-theorem norm_p_pow_le (c : ℕ) : ‖(p : Qp p)‖ ^ (c + 1) ≤ ‖(p : Qp p)‖ := by
-  simpa using pow_le_pow_of_le_one (norm_nonneg _) norm_p_le (Nat.succ_le_succ (Nat.zero_le c))
-
 theorem near_sub {a b : Matrix (Fin n) (Fin n) (Qp p)} {t : ℝ} {i j : Fin n} (ha : ‖(a - 1) i j‖ ≤ t)
     (hb : ‖(b - 1) i j‖ ≤ t) : ‖(a - b) i j‖ ≤ t := by
   have : (a - b) i j = (a - 1) i j + -(b - 1) i j := by simp [Matrix.sub_apply]
@@ -599,21 +596,6 @@ theorem kill_of (hCl : T.ClJ) {lo hi : ℤ} (hlh : lo ≤ hi) {E : LocalLiftingR
     {y : R.R →ₐ[LocalLiftingRing.OE E] LocalLiftingRing.OE E} {σ : Rep n (Ol p)} (hy : LocalLiftingRing.IsPt (loc k P) ρ (toAlgClosurePoint y : R.R →+* Ql p) σ)
     (hb : IsSemistableInRangeMonodromyLe J lo hi k P σ) : idS R ρ (loc k P) (IsSemistableInRangeMonodromyLe J lo hi k P) ≤ RingHom.ker y := by
   rw [← ker_toQl_eq_ker]; exact ((hCl n p k P E _ R ρ J lo hi hlh S).1.pts (toAlgClosurePoint y) σ hy).2 hb
-
-theorem near_of (hK : T.CongruentPointSmallOnKernel) {c : ℕ} {E : LocalLiftingRing.Cf p} {k : Fld} {P : Ideal Zb} {R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E}
-    {ρ : Rep n R.R} (S : PerfectRingCohomology.UniversalLiftingRingData k P E (fun _ => 1) R ρ) {y z : R.R →ₐ[LocalLiftingRing.OE E] LocalLiftingRing.OE E}
-    {σ σ' : Rep n (Ol p)} (hy : LocalLiftingRing.IsPt (loc k P) ρ (toAlgClosurePoint y : R.R →+* Ql p) σ)
-    (hz : LocalLiftingRing.IsPt (loc k P) ρ (toAlgClosurePoint z : R.R →+* Ql p) σ')
-    (sy : ∀ g ∈ loc k P, ∀ a a', ‖((gen σ g).val - 1) a a'‖ ≤ ‖(p : Ql p)‖ ^ (c + 1))
-    (sz : ∀ g ∈ loc k P, ∀ a a', ‖((gen σ' g).val - 1) a a'‖ ≤ ‖(p : Ql p)‖ ^ (c + 1)) :
-    ∀ r, z r = 0 → ‖((y r : LocalLiftingRing.OE E) : Ql p)‖ ≤ ‖(p : Ql p)‖ ^ (c + 1) := fun r hr =>
-  hK p n E (loc k P) _ R ρ (toAlgClosurePoint z) (toAlgClosurePoint y) c S.fd (LocalLiftingRing.goodLoc p k P Fact.out S.at'.1 S.at'.2.1) S.univ
-    (fun g hg s t => by
-      have e1 : toAlgClosurePoint y ((ρ g).val s t) = (gen σ g).val s t :=
-        congrArg (fun M : GL (Fin n) (Ql p) => M.val s t) (hy g hg)
-      have e2 : toAlgClosurePoint z ((ρ g).val s t) = (gen σ' g).val s t :=
-        congrArg (fun M : GL (Fin n) (Ql p) => M.val s t) (hz g hg)
-      rw [e1, e2]; exact near_sub (sy g hg s t) (sz g hg s t)) r (by simp [toQl_apply_eq_coe, hr])
 
 theorem formallySmoothAt_of_box_of_type (hS : T.SmJ) {lo hi : ℤ} (hlh : lo ≤ hi) {E : LocalLiftingRing.Cf p} {k : Fld} {P : Ideal Zb}
     {R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {ρ : Rep n R.R} {J : Matrix (Fin n) (Fin n) ℤ} (S : PerfectRingCohomology.UniversalLiftingRingData k P E (fun _ => 1) R ρ)

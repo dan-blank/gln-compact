@@ -320,9 +320,6 @@ section
 
 theorem FramedDeformation.RealPlaceSurjectivity.realPlaceAntidiagonalLift_holds : FramedDeformation.RealPlaceSurjectivity.T.RealPlaceAntidiagonalLift₂ := FramedDeformation.RealPlaceLift.realPlaceAntidiagonalLift
 
-theorem FramedDeformation.RealPlaceDimensionSum.surj_holds (hP : FramedDeformation.RealPlaceSurjectivity.T.LiftP) : FramedDeformation.RealPlaceDimensionSum.T.Surj :=
-  FramedDeformation.RealPlaceSurjectivity.surj hP FramedDeformation.RealPlaceSurjectivity.realPlaceAntidiagonalLift_holds
-
 end
 section
 

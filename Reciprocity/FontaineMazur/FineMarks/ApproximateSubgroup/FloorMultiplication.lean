@@ -74,8 +74,6 @@ theorem Mild.of_eq (h : S.Mild c) (eq : ∀ i, c i = c' i) : S.Mild c' := funext
 
 theorem Mild.mul (h : S.Mild c) (k : S.Mild c') : S.Mild fun i => c i * c' i := (h.slight.mul k.slight).mild
 
-theorem Mild.add (h : S.Mild c) (k : S.Mild c') : S.Mild fun i => c i + c' i := (h.slight.add k.slight).mild
-
 theorem Mild.sub (h : S.Mild c) (k : S.Mild c') : S.Mild fun i => c i - c' i := (h.slight.sub k.slight).mild
 
 theorem Mild.pull {T : Scale J} (h : S.Mild c) {p : J → I} (hp : ∀ {f}, S.Small f → T.Small fun j => f (p j)) :
@@ -197,19 +195,9 @@ theorem close_add_mul (c c' : I → B.Space) (n : I → ℕ) :
   simp only [Base.mul_eq, add_mul]
   exact (isAlmostHom_ofReal n).map_add _ _
 
-theorem close_sub_mul (c c' : I → B.Space) (n : I → ℕ) :
-    S.Close (fun i x => B.mul (c i - c' i) (k i) (n i) (z i x)) fun i x =>
-      B.mul (c i) (k i) (n i) (z i x) - B.mul (c' i) (k i) (n i) (z i x) := by
-  simp only [Base.mul_eq, sub_mul]
-  exact (isAlmostHom_ofReal n).map_sub _ _
-
 theorem Mild.hasSmallRange_mul (h : S.Mild fun i => c i * B.radix ^ k i) (n : I → ℕ) :
     S.HasSmallRange fun i x => B.mul (c i) (k i) (n i) (z i x) :=
   ((h.slight.mul (slight_seed z)).of_eq fun _ _ => mul_assoc ..).fewValues_ofReal_of_slight n
-
-theorem Mild.close_mul (h : S.Mild fun i => (c i - c' i) * B.radix ^ k i) (n : I → ℕ) :
-    S.Close (fun i x => B.mul (c i) (k i) (n i) (z i x)) fun i x => B.mul (c' i) (k i) (n i) (z i x) :=
-  ⟨(close_sub_mul z c c' n).symm.fewValues_of_close (h.hasSmallRange_mul z n)⟩
 
 theorem Slight.within_mul (h : S.Slight fun i x => f i x / B.radix ^ m i) (n : I → ℕ) :
     S.Within (fun i x => B.ofReal (n i) (f i x)) fun i => range (B.mul 1 (m i) (n i)) :=

@@ -236,9 +236,5 @@ end
 section
 namespace WeightedShifting
 theorem flagStabiliserKilledByPower_main : DeepLevelFlagStatements.FlagStabiliserKilledByPower := flagStabiliserKilledByPower_holds placeProjectionOrbitDecomposition_holds
-theorem deepX_of (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) : ∀ n, 0 < n → DeepLevelAllClasses n :=
-  deepXOf_holds flagStabiliserKilledByPower_main hI IntegralDuality.bdK nilI_holds IntegralDuality.shP IntegralDuality.partGL flagStd_holds
-theorem deepG_of (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) : ∀ n, 0 < n → DeepLevelClassesAllTwists n :=
-  fun n hn => deepGOf_holds twK_main n hn (deepX_of hI n hn)
 end WeightedShifting
 end

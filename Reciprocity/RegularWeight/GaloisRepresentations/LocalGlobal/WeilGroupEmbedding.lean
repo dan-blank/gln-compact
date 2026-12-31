@@ -374,18 +374,6 @@ theorem chP_sum {α : Type} (s : Finset α) (φ : α → Par x) :
   | empty => simp [chP_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, chP_add, ih]
 
-theorem resP_zero (s : G) : AutomorphicRepresentationsGL.resP x y s 0 = 0 := by
-  simp [AutomorphicRepresentationsGL.resP]
-
-theorem resP_add (s : G) (φ ψ : Par x) : AutomorphicRepresentationsGL.resP x y s (φ + ψ) = AutomorphicRepresentationsGL.resP x y s φ + AutomorphicRepresentationsGL.resP x y s ψ := by
-  simp [AutomorphicRepresentationsGL.resP, Multiset.add_bind]
-
-theorem resP_sum (s : G) {α : Type} (t : Finset α) (φ : α → Par x) :
-    AutomorphicRepresentationsGL.resP x y s (∑ i ∈ t, φ i) = ∑ i ∈ t, AutomorphicRepresentationsGL.resP x y s (φ i) := by
-  induction t using Finset.induction_on with
-  | empty => simp [resP_zero]
-  | insert a t ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, resP_add, ih]
-
 theorem chP_resP_one (o : Ov x y 1) (φ : Par x) {g : G} (hg : g ∈ y.W) :
     chP y (AutomorphicRepresentationsGL.resP x y 1 φ) g = chP x φ g := by
   rw [LocalLanglandsCorrespondence.ParameterRestrictionInduction₂.paramChar_restrict_of_over o]

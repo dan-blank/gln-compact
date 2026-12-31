@@ -196,9 +196,6 @@ def conjugationKroneckerRep₂ (W : Γ p → Matrix (Fin n) (Fin n) E) (g : Γ p
 theorem mul_apply_inv_of_isRp {H : Subgroup (Γ p)} {W : Γ p → Matrix (Fin n) (Fin n) E} (hW : IsContinuousRepOn H W) {g : Γ p}
     (hg : g ∈ H) : W g * W g⁻¹ = 1 := by
   rw [← hW.mul g hg _ (H.inv_mem hg), mul_inv_cancel, hW.one]
-theorem apply_inv_mul_of_isRp {H : Subgroup (Γ p)} {W : Γ p → Matrix (Fin n) (Fin n) E} (hW : IsContinuousRepOn H W) {g : Γ p}
-    (hg : g ∈ H) : W g⁻¹ * W g = 1 := by
-  rw [← hW.mul _ (H.inv_mem hg) g hg, inv_mul_cancel, hW.one]
 theorem isContinuousRepOn_mono {H H' : Subgroup (Γ p)} {ι : Type} [Fintype ι] [DecidableEq ι] {W : Γ p → Matrix ι ι E}
     (hW : IsContinuousRepOn H W) (h : H' ≤ H) (ho : IsOpen (H' : Set (Γ p))) : IsContinuousRepOn H' W where
   op := ho
@@ -309,8 +306,6 @@ theorem AdS.mul (hR : R.Ok) {a b : ℤ} {M N : Matrix (Fin n) (Fin n) B[X]} (hM 
 theorem adapted_zero (a : ℤ) : AdS R k a 0 := fun _ _ => isFrobeniusEigenPolynomial_zero _
 theorem AdS.add {a : ℤ} {M N : Matrix (Fin n) (Fin n) B[X]} (hM : AdS R k a M) (hN : AdS R k a N) :
     AdS R k a (M + N) := fun i j => (hM i j).add (hN i j)
-theorem AdS.neg {a : ℤ} {M : Matrix (Fin n) (Fin n) B[X]} (hM : AdS R k a M) : AdS R k a (-M) :=
-  fun i j => (hM i j).neg
 theorem AdS.sub {a : ℤ} {M N : Matrix (Fin n) (Fin n) B[X]} (hM : AdS R k a M) (hN : AdS R k a N) :
     AdS R k a (M - N) := fun i j => (hM i j).sub (hN i j)
 theorem adapted_one : AdS R k 0 (1 : Matrix (Fin n) (Fin n) B[X]) := fun i j => by
@@ -360,18 +355,6 @@ theorem map_derivative_map_sX (g : Γ p) (M : Matrix (Fin n) (Fin n) B[X]) :
     (M.map (R.sX g)).map derivative = (M.map derivative).map (R.sX g) := by
   ext i j; simp only [Matrix.map_apply, derivative_polynomialGaloisAction]
 end deriv
-
-section sig
-theorem deRhamGaloisAction_apply (g : Γ p) (x : DDr E) (σ : Sg E) :
-    (componentwiseGaloisAction E g x : Sg E → BdRPlus p) σ = σDp g ((x : Sg E → BdRPlus p) σ) := rfl
-theorem alg_apply (a : E) (σ : Sg E) : (algebraMap E (DDr E) a : Sg E → BdRPlus p) σ = G.fD p (σ a) := rfl
-theorem deRhamGaloisAction_mul (g h : Γ p) (x : DDr E) : componentwiseGaloisAction E (g * h) x = componentwiseGaloisAction E g (componentwiseGaloisAction E h x) :=
-  funext fun σ => by rw [deRhamGaloisAction_apply, deRhamGaloisAction_apply, deRhamGaloisAction_apply]; exact G.σDp_mul g h _
-theorem deRhamGaloisAction_one (x : DDr E) : componentwiseGaloisAction E 1 x = x :=
-  funext fun σ => by rw [deRhamGaloisAction_apply]; exact G.σDp_one _
-theorem deRhamGaloisAction_algebraMap {g : Γ p} (hg : g ∈ conjugatesFixer E) (a : E) : componentwiseGaloisAction E g (algebraMap E (DDr E) a) = algebraMap E (DDr E) a :=
-  funext fun σ => by rw [deRhamGaloisAction_apply, alg_apply, G.galois_algClosureToBdRPlus, hg σ a]
-end sig
 
 end
 end PhiModuleTheory.X.AdaptedPolynomialMatrices

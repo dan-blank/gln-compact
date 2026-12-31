@@ -808,9 +808,6 @@ section
 
 namespace PhiModuleTheory.MonomialModuleReduction
 
-theorem decUniqHolds : PhiModuleTheory.MonomialModuleExistenceStatements.DecUniq :=
-  fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hinj ha hb => PhiModuleTheory.DecompositionUniqueness₂.decUniq hinj ha hb
-
 theorem redHolds : PhiModuleTheory.MonomialModuleExistenceStatements.Red := PhiModuleTheory.MonomialModuleExistence.modExOf
 
 end PhiModuleTheory.MonomialModuleReduction

@@ -15,174 +15,6 @@ import Reciprocity.RegularWeight.Heights.UnitaryReduction.MajorantBlocks
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.GeometricData
 import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeMap
 section
-open CategoryTheory
-open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-namespace PerfectPairingCharacterModule
-section pair
-variable {Λ Γ N N' : Type} [CommRing Λ] [Group Γ] [AddCommGroup N] [Module Λ N] [AddCommGroup N']
-  (m : ℕ) [NeZero m] (B : N →+ N' →+ ZMod m)
-def pairingCharacter : N' →+ CharacterModule N where
-  toFun w := (DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m).comp (B.flip w)
-  map_zero' := by ext v; show DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m (B v 0) = 0; rw [map_zero, map_zero]
-  map_add' w w' := by
-    ext v; show DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m (B v (w + w')) = DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m (B v w) + DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m (B v w'); rw [map_add, map_add]
-theorem pairingCharacter_apply (w : N') (v : N) : pairingCharacter m B w v = DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m (B v w) := rfl
-theorem chOf_bijective (hN : ∀ v : N, m • v = 0) (hB : Function.Bijective fun w : N' => B.flip w) :
-    Function.Bijective (pairingCharacter m B) := by
-  constructor
-  · refine (injective_iff_map_eq_zero _).2 fun w h => ?_
-    have h1 : B.flip w = B.flip 0 := by
-      ext v
-      have := DFunLike.congr_fun h v
-      rw [pairingCharacter_apply] at this
-      rw [map_zero, AddMonoidHom.zero_apply, AddMonoidHom.flip_apply]
-      exact DualEmbeddingDimensionShift.eps_inj m (this.trans (map_zero _).symm)
-    exact hB.1 h1
-  · intro ψ
-    have hv : ∀ v, ∃ z, DualEmbeddingDimensionShift.zmodToRatAddCircle₂ m z = ψ v := fun v =>
-      DualEmbeddingDimensionShift.eps_range m (ψ v) (by rw [← map_nsmul, hN, map_zero])
-    choose f hf using hv
-    let fA : N →+ ZMod m :=
-      { toFun := f
-        map_zero' := DualEmbeddingDimensionShift.eps_inj m (by rw [hf, map_zero, map_zero])
-        map_add' := fun v v' => DualEmbeddingDimensionShift.eps_inj m (by rw [hf, map_add, map_add, hf, hf]) }
-    obtain ⟨w, hw⟩ := hB.2 fA
-    refine ⟨w, ?_⟩
-    ext v
-    rw [pairingCharacter_apply, ← hf v]
-    exact congrArg _ (DFunLike.congr_fun hw v)
-end pair
-section rep
-variable {Λ Γ N N' : Type} [CommRing Λ] [Group Γ] [AddCommGroup N] [Module Λ N] [AddCommGroup N']
-  {m : ℕ} [NeZero m] (B : N →+ N' →+ ZMod m) [Module (ZMod m) N'] [Module (ZMod m) (CharacterModule N)]
-  (ρ : Representation Λ Γ N) (ρ' : Representation (ZMod m) Γ N')
-theorem chOf_equivariant (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) (γ : Γ) (w : N') :
-    pairingCharacter m B (ρ' γ w) = DualTorsionRepresentation.characterContragredientRep (m := m) ρ γ (pairingCharacter m B w) := by
-  ext v
-  rw [DualTorsionRepresentation.characterContragredientRep_apply, pairingCharacter_apply, pairingCharacter_apply, ← hB γ (ρ γ⁻¹ v) w]
-  congr 2
-  rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
-variable {𝒢 : Type} [Group 𝒢] {K : Subgroup 𝒢} (ι : Γ →* 𝒢) {T' : Type} [CommRing T'] [Algebra (ZMod m) T']
-  (a' : (ArithmeticGroupCohomology.Level.triv (ZMod m) K).Act T')
-def pairingCharacterFn (F : ArithmeticGroupCohomology.Fn a' N') : ArithmeticGroupCohomology.Fn a' (CharacterModule N) :=
-  ⟨fun g => pairingCharacter m B (ArithmeticGroupCohomology.Fn.val (a := a') F g), fun k g => by
-    refine Eq.trans ?_ (one_smul (ZMod m) _).symm
-    show pairingCharacter m B (ArithmeticGroupCohomology.Fn.val (a := a') F (g * k.1)) = pairingCharacter m B (ArithmeticGroupCohomology.Fn.val (a := a') F g)
-    rw [CosetRepresentativeEquiv.fn_inv a' F g k.1 k.2]⟩
-theorem pairingCharacterFn_val (F : ArithmeticGroupCohomology.Fn a' N') (g : 𝒢) : ArithmeticGroupCohomology.Fn.val (a := a') (pairingCharacterFn B a' F) g = pairingCharacter m B (ArithmeticGroupCohomology.Fn.val (a := a') F g) := rfl
-def pairingCharacterCoefHom : AutomorphicCohomology.coefficientModule a' ρ' ι →+ AutomorphicCohomology.coefficientModule a' (DualTorsionRepresentation.characterContragredientRep (m := m) ρ) ι where
-  toFun F := pairingCharacterFn B a' F
-  map_zero' := ArithmeticGroupCohomology.Fn.ext fun g => map_zero (pairingCharacter m B)
-  map_add' F F' := ArithmeticGroupCohomology.Fn.ext fun g => map_add (pairingCharacter m B) _ _
-theorem pairingCharacterCoefHom_bijective (hN : ∀ v : N, m • v = 0) (hB : Function.Bijective fun w : N' => B.flip w) :
-    Function.Bijective (pairingCharacterCoefHom B ρ ρ' ι a') := by
-  have hc := chOf_bijective m B hN hB
-  constructor
-  · intro F F' h
-    refine ArithmeticGroupCohomology.Fn.ext (a := a') fun g => hc.1 ?_
-    have := congrArg (fun G : ArithmeticGroupCohomology.Fn a' (CharacterModule N) => ArithmeticGroupCohomology.Fn.val (a := a') G g) h
-    exact this
-  · intro G
-    let e := AddEquiv.ofBijective (pairingCharacter m B) hc
-    refine ⟨(⟨fun g => e.symm (ArithmeticGroupCohomology.Fn.val (a := a') G g), fun k g => by
-      refine Eq.trans ?_ (one_smul (ZMod m) _).symm
-      show e.symm (ArithmeticGroupCohomology.Fn.val (a := a') G (g * k.1)) = e.symm (ArithmeticGroupCohomology.Fn.val (a := a') G g)
-      rw [CosetRepresentativeEquiv.fn_inv a' G g k.1 k.2]⟩ : ArithmeticGroupCohomology.Fn a' N'), ArithmeticGroupCohomology.Fn.ext (a := a') fun g => ?_⟩
-    show pairingCharacter m B (e.symm _) = _
-    exact e.apply_symm_apply _
-theorem pairingCharacterCoefHom_equivariant (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w) (γ : Γ) (F : ArithmeticGroupCohomology.Fn a' N') :
-    pairingCharacterCoefHom B ρ ρ' ι a' ((AutomorphicCohomology.coefficientModule a' ρ' ι).ρ γ F) = (AutomorphicCohomology.coefficientModule a' (DualTorsionRepresentation.characterContragredientRep (m := m) ρ) ι).ρ γ (pairingCharacterCoefHom B ρ ρ' ι a' F) :=
-  ArithmeticGroupCohomology.Fn.ext (a := a') fun g => chOf_equivariant B ρ ρ' hB γ _
-theorem pairingCharacterCoefHom_smul (t' : T') (F : ArithmeticGroupCohomology.Fn a' N') :
-    pairingCharacterCoefHom B ρ ρ' ι a' (t' • F) = t' • pairingCharacterCoefHom B ρ ρ' ι a' F := by
-  refine ArithmeticGroupCohomology.Fn.ext (a := a') fun g => ?_
-  show pairingCharacter m B (ArithmeticGroupCohomology.Fn.val (a := a') (t' • F) g) = ArithmeticGroupCohomology.Fn.val (a := a') (t' • pairingCharacterFn B a' F) g
-  rw [ArithmeticGroupCohomology.Fn.smul_val, ArithmeticGroupCohomology.Fn.smul_val, CochainKillingCriterion.transl_eq', CochainKillingCriterion.transl_eq']
-  let u := (pairingCharacter m B).toZModLinearMap m
-  show u _ = _
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun h _ => ?_
-  rw [map_smul]; rfl
-end rep
-end PerfectPairingCharacterModule
-end IntegralDuality
-namespace IntegralDuality
-open ArithmeticGroupCohomology (funRep funRho)
-open ArithmeticGroupCohomology.Top (Cos)
-namespace PerfectPairingCharacterModule
-variable {Λ T Γ 𝒢 N N' Y : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [Group Γ] [Group 𝒢] [AddCommGroup N]
-  [Module Λ N] [AddCommGroup N'] [MulAction Γ Y] {K : Subgroup 𝒢} (a : (ArithmeticGroupCohomology.Level.triv Λ K).Act T)
-  (ρ : Representation Λ Γ N) (ι : Γ →* 𝒢) (𝒮 : InvariantDownwardFamily Γ Y) {m : ℕ} [NeZero m] [Module (ZMod m) N']
-  [Module (ZMod m) (CharacterModule N)] (ρ' : Representation (ZMod m) Γ N') {T' : Type} [CommRing T']
-  [Algebra (ZMod m) T'] (a' : (ArithmeticGroupCohomology.Level.triv (ZMod m) K).Act T') (B : N →+ N' →+ ZMod m) (r j : ℕ)
-  (e : groupHomology (Rep.of (Top.finRho (Cos ι K) ρ)) r ≃ₗ[Λ] Hcs 𝒮 (funRep (Cos ι K) (Rep.of ρ)) j)
-theorem kill_gen (hN : ∀ v : N, m • v = 0) (hB : ∀ γ v w, B (ρ γ v) (ρ' γ w) = B v w)
-    (hbij : Function.Bijective fun w : N' => B.flip w) {n : ℕ} (X : HoroballGeometricDatum (Cos ι K) 𝒮 n)
-    (hX : ∀ h : 𝒢, ∃ c : ℝ, 0 < c ∧ ∀ ℓ g x, X.ht ℓ (cosMk ι K (g * h)) x ≤ c * X.ht ℓ (cosMk ι K g) x)
-    (he : ∀ φ F G, Top.IsKer ρ φ → X.Bd φ → Top.IsFinsuppKernelMap φ F → Top.IsFunctionKernelMap φ G → ∀ x,
-      e (groupHomology.map (MonoidHom.id Γ) F r x) = (Mor.ofLe (fun _ h => h) fun _ _ h => h).fr.map G j (e x))
-    (t : T) (t' : T') (c : 𝒢 → ℤ) (hA : ∀ g, ArithmeticGroupCohomology.cosetCoef K (a.op t) g = (c g : Λ))
-    (hA' : ∀ g, ArithmeticGroupCohomology.cosetCoef K (a'.op t') g = (c g⁻¹ : ZMod m)) (hK : ∀ y : AutomorphicCohomology.coefficientCohomology a' ρ' ι r, t' • y = 0) :
-    ∀ x : Hcs 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) j, t • x = 0 := by
-  obtain ⟨F, hG1, hG2⟩ := MultiplicativelyClosedKillers.good_gen a ρ ι 𝒮 a' r j e hN X hX he t t' c hA hA'
-  have k1 := (CochainKillingCriterion.kills_iff (AutomorphicCohomology.coefficientModule a' ρ' ι) r t').1 hK
-  let E := AddEquiv.ofBijective (pairingCharacterCoefHom B ρ ρ' ι a') (pairingCharacterCoefHom_bijective B ρ ρ' ι a' hN hbij)
-  have hE : ∀ v, E v = pairingCharacterCoefHom B ρ ρ' ι a' v := fun v => rfl
-  have k2 := CochainKillingCriterion.killsCohomologyOnCochains_of_bijective (CochainKillingCriterion.repAddMonoidHom (AutomorphicCohomology.coefficientModule a' (DualTorsionRepresentation.characterContragredientRep (m := m) ρ) ι).ρ)
-    (CochainKillingCriterion.repAddMonoidHom (AutomorphicCohomology.coefficientModule a' ρ' ι).ρ) (fun v => t' • v) (fun v => t' • v) E.symm.toAddMonoidHom E.symm.bijective
-    (fun γ v => E.injective (by
-      show E (E.symm _) = E ((AutomorphicCohomology.coefficientModule a' ρ' ι).ρ γ (E.symm v))
-      rw [E.apply_symm_apply, hE, pairingCharacterCoefHom_equivariant B ρ ρ' ι a' hB, ← hE, E.apply_symm_apply]; rfl))
-    (fun v => E.injective (by
-      show E (E.symm _) = E (t' • E.symm v)
-      rw [E.apply_symm_apply, hE, pairingCharacterCoefHom_smul, ← hE, E.apply_symm_apply])) r k1
-  have k3 := CochainKillingCriterion.killsCohomologyOnCochains_of_bijective (CochainKillingCriterion.repAddMonoidHom (ContragredientCharacterModule.chRep (Rep.of (Top.finRho (Cos ι K) ρ))).ρ)
-    (CochainKillingCriterion.repAddMonoidHom (AutomorphicCohomology.coefficientModule a' (DualTorsionRepresentation.characterContragredientRep (m := m) ρ) ι).ρ) (ContragredientCharacterModule.chMap F).hom (fun v => t' • v)
-    (DualTorsionRepresentation.finsuppCharacterToCoef ρ ι a') (DualTorsionRepresentation.finsuppCharacterToCoef_bijective ρ ι a') (fun γ ψ => DualTorsionRepresentation.finsuppCharacterToCoef_equivariant ρ ι a' γ ψ) hG2 r k2
-  have k4 := CochainKillingCriterion.map_eq_zero_of_killsCohomologyOnCochains _ (ContragredientCharacterModule.chMap F) r k3
-  have k5 := (uctKill Λ Γ (Rep.of (Top.finRho (Cos ι K) ρ)) F r).1.2 k4
-  intro x
-  obtain ⟨y, hy⟩ := CoefficientEquivalenceCochains.exists_relCl (𝒜 := InvariantDownwardFamily.all.fr) (ℬ := 𝒮.fr) (CosetRepresentativeEquiv.coefEquivCosetFunctions a ρ ι) x
-  have h1 := hG1 x (e.symm y) (by rwa [e.apply_symm_apply])
-  rw [k5] at h1
-  have h2 : e ((0 : groupHomology (Rep.of (Top.finRho (Cos ι K) ρ)) r ⟶ _).hom (e.symm y)) = 0 := by
-    rw [ModuleCat.hom_zero, LinearMap.zero_apply, map_zero]
-  rw [h2] at h1
-  exact CoefficientEquivalenceCochains.eq_zero_of_relCl_zero _ h1
-end PerfectPairingCharacterModule
-end IntegralDuality
-end
-end
-section
-open ArithmeticGroupCohomology.Top (Cos)
-set_option linter.unusedVariables false
-noncomputable section
-namespace IntegralDuality
-theorem dualK : FixedLevelDuality := by
-  intro Λ T Γ 𝒢 N N' Y _ _ _ _ _ _ _ _ _ K a ρ ι 𝒮 n p k _ ρ' T' _ _ a' B G I' hG hp hN hB hbij hS j hj hK
-  obtain ⟨X, hX⟩ := hG
-  have : NeZero (p ^ k) := ⟨pow_ne_zero _ hp.ne'⟩
-  let _ : Module (ZMod (p ^ k)) (CharacterModule N) := AddCommGroup.zmodModule fun ψ => by
-    ext v; show (p ^ k) • ψ v = 0; rw [← map_nsmul, hN, map_zero]
-  obtain ⟨r, hr, rfl⟩ : ∃ r, r ≤ n ∧ j = n - r := ⟨n - j, Nat.sub_le _ _, by omega⟩
-  rw [show n - (n - r) = r by omega] at hK
-  obtain ⟨e, he⟩ := ((Top.dual Γ Y (Cos ι K) Λ N 𝒮 n X ρ) r).2 hr
-  have hgen : ∀ t ∈ G, ∀ x : Hcs 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) (n - r), t • x = 0 := fun t ht => by
-    obtain ⟨t', ht', c, hc⟩ := hS t ht
-    exact PerfectPairingCharacterModule.kill_gen a ρ ι 𝒮 ρ' a' B r (n - r) e hN hB hbij X hX he t t' c (fun g => (hc g).1)
-      (fun g => by simpa using (hc g).2) (hK t' ht')
-  have hle : Ideal.span G ≤ Module.annihilator T (Hcs 𝒮 (AutomorphicCohomology.coefficientModule a ρ ι) (n - r)) :=
-    Ideal.span_le.2 fun t ht => Module.mem_annihilator.2 (hgen t ht)
-  intro s hs x
-  exact Module.mem_annihilator.1 (hle hs) x
-end IntegralDuality
-end
-end
-section
 open Matrix Filter Topology
 open scoped ComplexOrder
 set_option linter.unusedSectionVars false
@@ -1097,7 +929,6 @@ def complexGLCellHomeomorphHom : (AutomorphicRepresentationsGL.CP E → GL (Fin 
     continuous_toFun := continuous_complexGLCellAction h
     continuous_invFun := continuous_complexGLCellAction h⁻¹ })
   fun a b => Homeomorph.ext fun Q => complexGLCellAction_mul a b Q
-theorem complexGLCellHomeomorphHom_rational (γ : GLq E N) (Q : PosDefHermitianCell E N) : complexGLCellHomeomorphHom (fun w => atC w γ) Q = γ • Q := rfl
 end glact
 end UnitaryUnipotentElements
 end UnitaryCusps
@@ -1130,7 +961,6 @@ def complexUnitaryCellHomeomorphHom : (AutomorphicRepresentationsGL.CP E → Eve
     continuous_invFun := continuous_complexUnitaryCellAction h⁻¹ })
   fun a b => Homeomorph.ext fun Q => complexUnitaryCellAction_mul a b Q
 def unitaryAtComplexPlaces (γ : UUq E) : AutomorphicRepresentationsGL.CP E → EvenUnitaryGroup Rank.r ℂ := fun w => ⟨atC w γ.1, complex_component_rational_unitary w γ⟩
-theorem complexUnitaryCellHomeomorphHom_rational (γ : UUq E) (Q : MajorantCell E) : complexUnitaryCellHomeomorphHom (unitaryAtComplexPlaces γ) Q = γ • Q := rfl
 end uact
 end UnitaryUnipotentElements
 namespace UnitarySymmetricSpace₂
@@ -1448,137 +1278,6 @@ theorem unitaryGeometricData_holds : IntegralDuality.UnitaryGeometricData :=
 end UnitaryCusps.UnitarySymmetricSpace₂
 end
 section
-open NumberField Matrix
-open AdelicSymplecticBasics (Pl Fv)
-open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ localComponentGL prodGL IsLev IsTorsionFreeLevel)
-open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace UnitaryCusps.UnitarySymmetricSpace₂
-namespace GeneralLinearSPart
-variable {E : Type} [Field E] [NumberField E] {N : ℕ}
-
-theorem mem_prod {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))} {g : GLa E N} :
-    g ∈ prodGL J ↔ ∀ w, localComponentGL w g ∈ J w := by
-  simp only [prodGL, Subgroup.mem_iInf, Subgroup.mem_comap]
-
-theorem isGeneralLinearLevel_prod {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))} (hJ : IsLev J) : IntegralDuality.IsGeneralLinearLevel (prodGL J) :=
-  ⟨fun g hg => mem_prod.2 fun w => (hJ.1 w).2 (mem_prod.1 hg w), J, hJ, le_rfl⟩
-
-theorem spart (J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))) (S : Finset (Pl E)) (e : GLa E N →* GLa E N)
-    (hc : ∀ g w, localComponentGL w (e g) = if w ∈ S then localComponentGL w g else 1) (hi : ∀ g, e (e g) = e g)
-    (hm : ∀ g h, e h = 1 → e g * h = h * e g) :
-    IntegralDuality.SPartProjection (rationalToAdelicGL₅ E N) (prodGL J) (prodGL fun w => if w ∈ S then ⊤ else J w) (IntegralDuality.generalLinearSLevelSubgroup J S) e where
-  idem := hi
-  comm := hm
-  eK k hk := by
-    rw [mem_prod] at hk ⊢
-    intro w
-    rw [hc]
-    split_ifs
-    · exact hk w
-    · exact one_mem _
-  memP g := by
-    rw [mem_prod, mem_prod]
-    refine forall_congr' fun w => ?_
-    rw [map_mul, map_inv, hc]
-    split_ifs
-    · simp only [inv_mul_cancel, one_mem, Subgroup.mem_top]
-    · rw [inv_one, one_mul]
-  memG γ := by
-    rw [mem_prod]
-    simp only [IntegralDuality.generalLinearSLevelSubgroup, Subgroup.mem_iInf, Subgroup.mem_comap, MonoidHom.comp_apply]
-    constructor
-    · intro h w
-      rw [hc]
-      split_ifs with hw
-      · exact h w hw
-      · exact one_mem _
-    · intro h w hw
-      have := h w
-      rwa [hc, if_pos hw] at this
-end GeneralLinearSPart
-
-theorem generalLinearSGeometricData_holds : IntegralDuality.GeneralLinearSGeometricData := by
-  intro E _ _ _ N J S hN hJ hn
-  obtain ⟨e, hc, hi, hm, -⟩ := UnitaryCusps.UnitarySymmetricSpace₂.partGL E N S
-  have hgeo := UnitaryCusps.UnitarySymmetricSpace₂.generalLinearGeometricData_holds E N (prodGL J) hN (GeneralLinearSPart.isGeneralLinearLevel_prod hJ) hn
-  exact IntegralDuality.pullS (GLq E N) (GLa E N) (IntegralDuality.RepresentationLines (IntegralDuality.stdRep E (Fin N)))
-    (IntegralDuality.RepresentationLines ((IntegralDuality.stdRep E (Fin N)).comp (IntegralDuality.generalLinearSLevelSubgroup J S).subtype)) (rationalToAdelicGL₅ E N) (prodGL J) _ (IntegralDuality.generalLinearSLevelSubgroup J S) e _ _ _ id
-    (GeneralLinearSPart.spart J S e hc hi hm) Function.bijective_id (fun _ _ => rfl) (fun A => by show IntegralDuality.spn A ≠ ⊤ ↔ IntegralDuality.spn (id '' A) ≠ ⊤; rw [IntegralDuality.spn, IntegralDuality.spn, iSup_image]; rfl) hgeo
-end UnitaryCusps.UnitarySymmetricSpace₂
-end
-end
-section
-open NumberField Matrix
-open AdelicSymplecticBasics (Pl Fv)
-open ArithmeticGroupCohomology (IsLev IsTorsionFreeLevel)
-open IwahoriModel (Rank)
-open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-noncomputable section
-namespace UnitaryCusps.UnitarySPart
-variable [Rank] {E : Type} [Field E] [NumberField E] [IsCMField E]
-
-theorem mem_unitaryProductLevel_iff {J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w))} {g : UUa E} :
-    g ∈ unitaryProductLevel₂ J ↔ ∀ w, unitaryLocalComponent w g ∈ J w := by
-  simp only [unitaryProductLevel₂, Subgroup.mem_iInf, Subgroup.mem_comap]
-
-open Classical in
-theorem sPart_unitaryProductLevel (J : ∀ w : Pl E, Subgroup (GL (Fin (2 * Rank.r)) (Fv E w))) (S : Finset (Pl E)) (e : UUa E →* UUa E)
-    (hc : ∀ g w, unitaryLocalComponent w (e g) = if w ∈ S then unitaryLocalComponent w g else 1) (hi : ∀ g, e (e g) = e g)
-    (hm : ∀ g h, e h = 1 → e g * h = h * e g) :
-    IntegralDuality.SPartProjection (rationalToAdelicUnitary₂ E) (unitaryProductLevel₂ J) (unitaryProductLevel₂ fun w => if w ∈ S then ⊤ else J w) (IntegralDuality.unitarySArithmeticSubgroup J S) e where
-  idem := hi
-  comm := hm
-  eK k hk := by
-    rw [mem_unitaryProductLevel_iff] at hk ⊢
-    intro w
-    rw [hc]
-    split_ifs
-    · exact hk w
-    · exact one_mem _
-  memP g := by
-    rw [mem_unitaryProductLevel_iff, mem_unitaryProductLevel_iff]
-    refine forall_congr' fun w => ?_
-    rw [map_mul, map_inv, hc]
-    split_ifs with h
-    · simp only [Subgroup.mem_top, inv_mul_cancel, one_mem]
-    · rw [inv_one, one_mul]
-  memG γ := by
-    rw [mem_unitaryProductLevel_iff]
-    simp only [IntegralDuality.unitarySArithmeticSubgroup, Subgroup.mem_iInf, Subgroup.mem_comap, MonoidHom.comp_apply]
-    constructor
-    · intro h w
-      rw [hc]
-      split_ifs with hw
-      · exact h w hw
-      · exact one_mem _
-    · intro h w hw
-      have := h w
-      rwa [hc, if_pos hw] at this
-end UnitaryCusps.UnitarySPart
-namespace UnitaryCusps.UnitarySymmetricSpace₂
-open UnitarySPart in
-theorem unitarySGeometricData_holds : IntegralDuality.UnitarySGeometricData := by
-  intro _ E _ _ _ J S hU hJ hS hN
-  obtain ⟨e, hc, hi, hm, -⟩ := unitarySPartExists_holds₂ E S hS
-  have hL : IntegralDuality.IsUnitaryLevel (unitaryProductLevel₂ J) :=
-    ⟨fun g hg => mem_unitaryProductLevel_iff.2 fun w => (hJ.1 w).2 (mem_unitaryProductLevel_iff.1 hg w), J, hJ, le_rfl⟩
-  have hG := unitaryGeometricData_holds E (unitaryProductLevel₂ J) hU hL hN
-  exact IntegralDuality.pullS (UUq E) (UUa E) (IntegralDuality.RepresentationLines ((IntegralDuality.unitaryStandardRep E).comp (MonoidHom.id (UUq E))))
-    (IntegralDuality.RepresentationLines ((IntegralDuality.unitaryStandardRep E).comp (IntegralDuality.unitarySArithmeticSubgroup J S).subtype)) (rationalToAdelicUnitary₂ E) _ _ _ e
-    (IntegralDuality.unitaryIsotropicSubspaces E (MonoidHom.id (UUq E))).spanDownwardFamily (IntegralDuality.unitaryIsotropicSubspaces E (IntegralDuality.unitarySArithmeticSubgroup J S).subtype).spanDownwardFamily _ (fun x => x)
-    (sPart_unitaryProductLevel J S e hc hi hm) Function.bijective_id (fun γ y => rfl) (fun A => by
-      show _ ↔ (IntegralDuality.unitaryIsotropicSubspaces E (MonoidHom.id (UUq E))).mem (⨆ ℓ ∈ (fun x => x) '' A, IntegralDuality.RepresentationLines.sub ℓ)
-      rw [iSup_image]
-      rfl) hG
-end UnitaryCusps.UnitarySymmetricSpace₂
-end
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem compactSupportVanishingAboveMiddle_holds : CompactSupportVanishingAboveMiddle := vanC_of_duality_of_universalCoefficientKilling Top.dual uctDual uctKill vanH
@@ -1587,8 +1286,6 @@ theorem unitary_geometricData : UnitaryGeometricData := UnitaryCusps.UnitarySymm
 theorem congruenceTorsionFree_holds₂ : CongruenceTorsionFree := UnitaryCusps.UnitarySymmetricSpace₂.congruenceTorsionFree_holds₃
 theorem partGL : PartGL := UnitaryCusps.UnitarySymmetricSpace₂.partGL
 theorem unitarySPartExists_holds : UnitarySPartExists := UnitaryCusps.UnitarySymmetricSpace₂.unitarySPartExists_holds₂
-theorem generalLinear_sGeometricData : GeneralLinearSGeometricData := UnitaryCusps.UnitarySymmetricSpace₂.generalLinearSGeometricData_holds
-theorem unitary_sGeometricData : UnitarySGeometricData := UnitaryCusps.UnitarySymmetricSpace₂.unitarySGeometricData_holds
 end IntegralDuality
 end
 end

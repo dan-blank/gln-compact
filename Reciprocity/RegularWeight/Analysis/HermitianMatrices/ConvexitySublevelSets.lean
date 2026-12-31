@@ -914,9 +914,6 @@ lemma skew_conj (g : GL BlockIndex₅ F) (hg : IsUni g) (E : Matrix BlockIndex�
     _ = _ := by rw [hgs]; simp only [Matrix.mul_assoc]
 
 
-lemma splitForm_apply_right (i k : BlockIndex₅) : Sfm F i k = if k = dualIndex i then 1 else 0 := by
-  rcases k with k | k <;> rcases i with i | i <;> simp [Sfm, dualIndex, Matrix.one_apply, eq_comm]
-
 lemma eq_opp_iff (i k : BlockIndex₅) : i = dualIndex k ↔ k = dualIndex i := by
   constructor <;> rintro rfl <;> rw [dualIndex_dualIndex₂]
 
@@ -1070,11 +1067,6 @@ theorem decArc_of (hD : TDecay) (hMon : DiscMonodromyDichotomy F) (hP : ArcDiscE
 theorem uniformArcDecay_of_arcEstimates (_hDisc : DiscMajorantPolynomialGrowth F) (hMon : DiscMonodromyDichotomy F) (_hWitt : WittIsotropicSubspaceIsCusp F) (_hHt : THtInf F) (_hSieg : TSiegA F)
     (hP : ArcDiscEstimates F) : TDecArcU F :=
   decArc_of decayA hMon hP
-
-theorem decArcA (hDisc : DiscMajorantPolynomialGrowth F) (hMon : DiscMonodromyDichotomy F) (hWitt : WittIsotropicSubspaceIsCusp F) (hHt : THtInf F) (hSieg : TSiegA F)
-    (hP : ArcDiscEstimates F) : TDecArc F := by
-  obtain ⟨c₁, hc₁, h⟩ := uniformArcDecay_of_arcEstimates hDisc hMon hWitt hHt hSieg hP
-  exact fun Γ Λ n hA => ⟨c₁, hc₁, h Γ Λ n hA⟩
 
 end UnitaryCusps
 end

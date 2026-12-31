@@ -33,11 +33,6 @@ variable (G) in
 theorem filtOn_copy (h : i ∈ s) (x : RealFiltration G.Sub) : G.FiltOn s ((G.copy i).filt x) :=
   (G.embOn_copy h).filt x
 
-variable (G s) in
-theorem isClosed_filtOn : IsClosed {x | G.FiltOn s x} := by
-  simp only [filtOn_iff, setOf_forall]
-  exact isClosed_iInter fun f => isClosed_iInter fun _ => isClosed_eq (by fun_prop) continuous_id
-
 namespace FiltOn
 
 theorem rename_eq (h : G.FiltOn s x) {f : ℕ ↪ ℕ} (hf : IndexRelabelling.Fixes s f) : (G.rename f).filt x = x :=
@@ -46,21 +41,13 @@ theorem rename_eq (h : G.FiltOn s x) {f : ℕ ↪ ℕ} (hf : IndexRelabelling.Fi
 theorem rename_congr (h : G.FiltOn s x) {f g : ℕ ↪ ℕ} (agree : EqOn f g (IndexRelabelling.of s)) :
     (G.rename f).filt x = (G.rename g).filt x := RealFiltration.ext fun a => (h a).rename_congr agree
 
-protected theorem relabel (h : G.FiltOn s x) (σ : ι ↪ ι') : G.FiltOn (σ '' s) ((G.relabel σ).filt x) :=
-  fun a => (h a).relabel σ
-
 theorem mono (h : G.FiltOn s x) (le : s ⊆ s') : G.FiltOn s' x := fun a => (h a).mono le
-
-theorem compl (h : G.FiltOn s' x) (d : Disjoint s s') : G.FiltOn sᶜ x := h.mono d.subset_compl_left
 
 theorem sup (hx : G.FiltOn s x) (hy : G.FiltOn s y) : G.FiltOn s (x ⊔ y) := fun a => (hx a).sup (hy a)
 
 theorem inf (hx : G.FiltOn s x) (hy : G.FiltOn s y) : G.FiltOn s (x ⊓ y) := fun a => (hx a).inf (hy a)
 
 theorem translate (h : G.FiltOn s x) (c : ℝ) : G.FiltOn s (x.translate c) := fun _ => h _
-
-theorem truncate (h : G.FiltOn s x) (R : ℝ≥0) : G.FiltOn s (x.truncate R) :=
-  (h.inf (filtOn_const _)).sup (filtOn_const _)
 
 theorem smul (h : G.FiltOn s x) (a : ℝ≥0) : G.FiltOn s (a • x) :=
   filtOn_iff.2 fun f hf => by rw [Embedding.filt_smul, h.rename_eq hf]
@@ -88,9 +75,6 @@ theorem coneAdd_assoc (hx : G.FiltOn s x) (hy : G.FiltOn sᶜ y) (hy' : G.FiltOn
 theorem inner_coneAdd_coneAdd (hx : G.FiltOn s x) (hy : G.FiltOn sᶜ y) (hx' : G.FiltOn s x')
     (hy' : G.FiltOn sᶜ y') : ⟪x ∔ y, x' ∔ y'⟫ = ⟪x, x'⟫ + ⟪y, y'⟫ + x.mean * y'.mean + x'.mean * y.mean := by
   rw [← hx.sum hy, ← hx'.sum hy', Tensor.inner_sum_sum]; simp
-
-theorem inner_coneAdd (hx : G.FiltOn s x) (hx' : G.FiltOn s x') (hy : G.FiltOn sᶜ y) :
-    ⟪x, x' ∔ y⟫ = ⟪x, x'⟫ + x.mean * y.mean := by simpa using hx.inner_coneAdd_coneAdd filtOn_zero hx' hy
 
 end FiltOn
 
@@ -181,16 +165,6 @@ theorem copySum_coneAdd : G.copySum s x ∔ G.copySum s y = G.copySum s fun i =>
     exact (G.filtOn_copy_self i _).coneAdd_coneAdd (G.filtOn_copySum_compl h x) (G.filtOn_copy_self i _)
       (G.filtOn_copySum_compl h y)
 
-theorem copySum_translate (c : ι → ℝ) :
-    (G.copySum s fun i => (x i).translate (c i)) = (G.copySum s x).translate (∑ i ∈ s, c i) := by
-  induction s using Finset.cons_induction <;>
-    simp [copySum_cons, RealFiltration.translate_zero, Embedding.filt_translate,
-      RealFiltration.translate_coneAdd_translate, *]
-
-theorem relabel_copySum (σ : ι ↪ ι') (x : ι' → RealFiltration G.Sub) :
-    (G.relabel σ).filt (G.copySum s fun i => x (σ i)) = G.copySum (s.map σ) x := by
-  induction s using Finset.cons_induction <;> simp [copySum_cons, Embedding.filt_coneAdd, *]
-
 @[simp] theorem mean_copySum : (G.copySum s x).mean = ∑ i ∈ s, (x i).mean := by
   induction s using Finset.cons_induction <;> simp [copySum_cons, RealFiltration.mean_coneAdd, *]
 
@@ -224,28 +198,6 @@ theorem dist_copySum_sq (h : ∀ i ∈ s, (x i).mean = (y i).mean) :
   simp +contextual only [RealFiltration.dist_sq_eq_inner, inner_copySum', h, Finset.sum_sub_distrib,
     Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
-
-variable (s x y) in
-theorem dist_copySum_le : dist (G.copySum s x) (G.copySum s y) ≤ ∑ i ∈ s, dist (x i) (y i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s h ih => rw [copySum_cons, copySum_cons]; exact (dist_coneAdd_coneAdd_le ..).trans (by simpa)
-
-variable (s) in
-@[fun_prop] theorem continuous_copySum : Continuous (G.copySum s) := by
-  change Continuous fun x => G.copySum s x
-  induction s using Finset.cons_induction with
-  | empty => simpa using continuous_const
-  | cons i s h ih => simp only [copySum_cons]; exact .coneAdd (by fun_prop) ih
-
-theorem copySum_mono (h : ∀ i ∈ s, x i ≤ y i) : G.copySum s x ≤ G.copySum s y :=
-  coneSum_induction_on₂ (P := fun _ x y => x ≤ y) s le_rfl fun i hi _ _ _ _ =>
-    RealFiltration.coneAdd_mono (by simpa using h i hi)
-
-theorem isBounded_copySum {R : ι → ℝ} (h : ∀ i ∈ s, (x i).IsBounded (R i)) :
-    (G.copySum s x).IsBounded (∑ i ∈ s, R i) :=
-  ⟨by simpa [copySum_translate] using G.copySum_mono fun i hi => (h i hi).1,
-    by simpa [copySum_translate] using G.copySum_mono fun i hi => (h i hi).2⟩
 
 theorem isOpposite_copySum (h : ∀ i ∈ s, IsOpposite (x i) (y i)) : IsOpposite (G.copySum s x) (G.copySum s y) :=
   (G.copySum_coneAdd ..).trans ((G.copySum_congr h).trans (G.copySum_zero s))

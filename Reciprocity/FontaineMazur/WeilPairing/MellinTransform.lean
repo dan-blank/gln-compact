@@ -45,9 +45,6 @@ theorem transform_conj (D : ℝ → ℝ) (s : ℂ) : transform D (conj s) = conj
 theorem transform_at_zero (D : ℝ → ℝ) : transform D 0 = deg D := by
   simp [transform, deg, ← integral_complex_ofReal]
 
-theorem transform_at_one (D : ℝ → ℝ) : transform D 1 = wt D := by
-  simp [transform, wt, ← integral_complex_ofReal, mul_comm]
-
 theorem transform_block (h : a ≤ b) (hs : s ≠ 0) :
     transform (block a b) s = (Complex.exp (s * b) - Complex.exp (s * a)) / s := by
   rw [← integral_exp_mul_complex hs, intervalIntegral.integral_of_le h, ← integral_indicator measurableSet_Ioc,

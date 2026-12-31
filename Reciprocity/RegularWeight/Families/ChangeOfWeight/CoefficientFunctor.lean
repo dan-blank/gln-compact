@@ -119,8 +119,6 @@ theorem smul_hcls (C : NonnegCochainComplex R) (j : ℕ) (c : R) (v : C.X j) (hv
   rw [← Submodule.Quotient.mk_smul]
   rfl
 
-theorem hcls_zero_eq_zero (C : NonnegCochainComplex R) (j : ℕ) (h : C.d j 0 = 0) : CochainCone.cocycleClass C j 0 h = 0 := rfl
-
 variable {f : NonnegCochainMap C₁ C₂} {g : NonnegCochainMap C₂ C₃} (hs : IsDegreewiseShortExact f g)
 include hs
 
@@ -1238,35 +1236,6 @@ theorem clAt_of {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob)
 
 end CoefficientFunctorAuxiliary
 
-theorem clLocHolds (h : T.DeltaFunctorVanishing) (h' : T.LongExactEulerVanishing) (h'' : T.LongExactTwoOutOfThree) : T.ClLoc := by
-  intro A _ Δ _ Tp _ U 𝔇 t₀ u p L 𝒦 m _ hS hsm
-  have vsm : ∀ (N : ProfiniteCoefficientModule A Δ) (ξ : Ideal (𝔇.Tr p)) (_ : ξ.IsPrime), SmallSl 𝔇 t₀ u p N →
-      ∀ j, lgP ξ (𝒦.K j N) = 0 := by
-    intro N ξ _ hN j
-    have := hsm N hN j
-    exact CoefficientFunctorAuxiliary.localLength_eq_zero_of_subsingleton₂ ξ _
-  refine ⟨fun hb => ?_, fun hb => ?_, fun k => ?_⟩
-  · obtain ⟨K, hses, hgen⟩ := L.cl₀
-    have hvan : 𝒦.Van m K := by
-      refine genVanHolds h A Δ _ 𝒦 m _ hS ?_ K hgen
-      intro M hM
-      rcases hM with hM | ⟨i, hi, rfl⟩
-      · exact vsm M m ‹_› hM
-      · exact hb i hi
-    exact CoefficientFunctorAuxiliary.clAt_of 𝒦 K _ _ m ((hS _ _ _).2 hses) fun ξ _ hξ j => CoefficientFunctorAuxiliary.localLength_eq_zero_of_le hξ _ (hvan j)
-  · obtain ⟨K, hses, hgen⟩ := L.cl₁
-    have hvan : 𝒦.Van m K := by
-      refine genVanHolds h A Δ _ 𝒦 m _ hS ?_ K hgen
-      intro M hM
-      rcases hM with hM | ⟨i, hi, rfl⟩
-      · exact vsm M m ‹_› hM
-      · exact hb i hi
-    exact CoefficientFunctorAuxiliary.clAt_of 𝒦 K _ _ m ((hS _ _ _).2 hses) fun ξ _ hξ j => CoefficientFunctorAuxiliary.localLength_eq_zero_of_le hξ _ (hvan j)
-  · obtain ⟨K, hses, hK⟩ := L.classicality₃ k
-    refine CoefficientFunctorAuxiliary.clAt_of 𝒦 K _ _ ⊤ ((hS _ _ _).2 hses) fun ξ hξ _ j => ?_
-    have := hξ
-    exact genVanHolds h A Δ _ 𝒦 ξ _ hS (fun M hM => vsm M ξ hξ hM) K hK j
-
 end ChangeOfWeight
 
 end
@@ -1506,38 +1475,11 @@ variable {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) {S : T
 
 def FunctorExact : Prop := ∀ (N' N N'' : ModuleCat.{0} S) (f : N' ⟶ N) (g : N ⟶ N''), Function.Injective f →
     Function.Surjective g → LinearMap.range f.hom = LinearMap.ker g.hom → 𝒦.Ses (Φ N') (Φ N) (Φ N'')
-def AnnihilatorsActByZero : Prop := ∀ (N : ModuleCat.{0} S) (s : S), (∀ n : N, s • n = 0) → Kills 𝒦 (ι s) (Φ N)
 def FunctorNonZeroDivisor : Prop := ∀ (N : ModuleCat.{0} S) (s : S), (∀ n : N, s • n = 0 → n = 0) →
     𝒦.SesX (ι s) (Φ N) (Φ (ModuleCat.of S (N ⧸ (Ideal.span {s} • ⊤ : Submodule S N))))
 
 variable {𝒦 Φ}
 
-theorem shortExact_map_of_range_eq_ker (h : FunctorExact 𝒦 Φ) {A B C : Type} [AddCommGroup A] [Module S A] [AddCommGroup B] [Module S B]
-    [AddCommGroup C] [Module S C] (f : A →ₗ[S] B) (g : B →ₗ[S] C) (hf : Function.Injective f)
-    (hg : Function.Surjective g) (hfg : LinearMap.range f = LinearMap.ker g) :
-    𝒦.Ses (Φ (ModuleCat.of S A)) (Φ (ModuleCat.of S B)) (Φ (ModuleCat.of S C)) :=
-  h _ _ _ (ModuleCat.ofHom f) (ModuleCat.ofHom g) hf hg hfg
-
-theorem van_zero (hk : AnnihilatorsActByZero 𝒦 ι Φ) (𝔭 : Ideal T) [𝔭.IsPrime] {A : Type} [AddCommGroup A] [Module S A]
-    [Subsingleton A] (j : ℕ) : VanishesElementwiseAt 𝔭 (𝒦.K j (Φ (ModuleCat.of S A))) := by
-  have h1 := hk (ModuleCat.of S A) 1 (fun n => Subsingleton.elim _ _)
-  rw [map_one] at h1
-  exact van_of_kills 𝒦 𝔭 h1 (fun h => (inferInstance : 𝔭.IsPrime).ne_top
-    (Ideal.eq_top_of_isUnit_mem _ h isUnit_one)) j
-
-theorem van_equiv (hs : FunctorExact 𝒦 Φ) (hk : AnnihilatorsActByZero 𝒦 ι Φ) (𝔭 : Ideal T) [𝔭.IsPrime] {A B : Type}
-    [AddCommGroup A] [Module S A] [AddCommGroup B] [Module S B] (e : A ≃ₗ[S] B) (j : ℕ)
-    (hB : VanishesElementwiseAt 𝔭 (𝒦.K j (Φ (ModuleCat.of S B)))) : VanishesElementwiseAt 𝔭 (𝒦.K j (Φ (ModuleCat.of S A))) := by
-  have hses := shortExact_map_of_range_eq_ker hs (0 : PUnit →ₗ[S] A) e.toLinearMap (fun x y _ => Subsingleton.elim x y)
-    e.surjective (by
-      ext x
-      simp only [LinearMap.mem_range, LinearMap.zero_apply, LinearMap.mem_ker, LinearEquiv.coe_coe]
-      constructor
-      · rintro ⟨_, rfl⟩
-        simp
-      · intro h
-        exact ⟨PUnit.unit, by rw [(e.map_eq_zero_iff).mp h]⟩)
-  exact vanishesElementwiseAt_middle_of_shortExact 𝒦 𝔭 hses j (van_zero ι hk 𝔭 j) hB
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1588,81 +1530,6 @@ def BdOut (𝒦 : DeltaFunctor T Ob) (Φ : ModuleCat.{0} S → Ob) (m : Ideal T)
     [Module S N] : Prop :=
   ∀ j, (j < a ∨ a + l₀ < j) → VanishesElementwiseAt m (𝒦.K j (Φ (ModuleCat.of S N)))
 
-theorem bd_prime (hk : AnnihilatorsActByZero 𝒦 ι Φ) (hx : FunctorNonZeroDivisor 𝒦 ι Φ)
-    (hF : ∀ N : ModuleCat.{0} S, Module.Finite S N → ∀ j, Module.Finite T (𝒦.K j (Φ N)))
-    {𝔫 : Ideal S} {m : Ideal T} [m.IsPrime] {a l₀ : ℕ} (h𝔫 : m.comap ι = 𝔫)
-    (exists_place_above₆ : ∀ j, (j < a ∨ a + l₀ < j) → VanishesElementwiseAt m (𝒦.K j (Φ (ModuleCat.of S (S ⧸ 𝔫)))))
-    (J : Ideal S)
-    (IH : ∀ J', J < J' → ∀ (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N],
-      (∀ r ∈ J', ∀ n : N, r • n = 0) → BdOut 𝒦 Φ m a l₀ N)
-    (𝔮 : Ideal S) [h𝔮 : 𝔮.IsPrime] (hJ : J ≤ 𝔮) : BdOut 𝒦 Φ m a l₀ (S ⧸ 𝔮) := by
-  have hmem : ∀ s : S, ι s ∈ m ↔ s ∈ 𝔫 := fun s => by rw [← h𝔫, Ideal.mem_comap]
-  rcases lt_or_eq_of_le hJ with hlt | heq
-  · exact IH 𝔮 hlt (S ⧸ 𝔮) (fun r hr => kill_quot 𝔮 r hr)
-  by_cases hq𝔫 : 𝔮 ≤ 𝔫
-  · rcases lt_or_eq_of_le hq𝔫 with hlt𝔫 | heq𝔫
-    · obtain ⟨s, hs𝔫, hs𝔮⟩ := SetLike.exists_of_lt hlt𝔫
-      have hX := hx (ModuleCat.of S (S ⧸ 𝔮)) s (quotient_eq_zero_of_smul_eq_zero_of_not_mem 𝔮 s hs𝔮)
-      have hQ : BdOut 𝒦 Φ m a l₀ ((S ⧸ 𝔮) ⧸ (Ideal.span {s} • ⊤ : Submodule S (S ⧸ 𝔮))) := by
-        refine IH (𝔮 ⊔ Ideal.span {s}) ?_ _ (smul_quotient_quotient_eq_zero_of_mem_sup 𝔮 s)
-        rw [heq]
-        refine lt_of_le_of_ne le_sup_left (fun h => hs𝔮 ?_)
-        rw [h]
-        exact Ideal.mem_sup_right (Ideal.mem_span_singleton_self s)
-      intro j hj
-      have := hF (ModuleCat.of S (S ⧸ 𝔮)) (inferInstanceAs (Module.Finite S (S ⧸ 𝔮))) j
-      exact VanishesElementwiseAt.of_div (ι s) ((hmem s).mpr hs𝔫) (exists_smul_eq_smul_of_sesX_vanishing 𝒦 m hX j (hQ j hj))
-    · subst heq𝔫
-      exact exists_place_above₆
-  · obtain ⟨s, hs𝔮, hs𝔫⟩ := Set.not_subset.mp hq𝔫
-    have hkill := hk (ModuleCat.of S (S ⧸ 𝔮)) s (kill_quot 𝔮 s hs𝔮)
-    exact fun j _ => van_of_kills 𝒦 m hkill (fun h => hs𝔫 ((hmem s).mp h)) j
-end
-
-end ChangeOfWeight.FiniteLengthDegreeBounds
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight.FiniteLengthDegreeBounds
-
-section
-variable {T : Type} [CommRing T] {Ob : Type 1} {𝒦 : DeltaFunctor T Ob} {S : Type} [CommRing S] {ι : S →+* T}
-  {Φ : ModuleCat.{0} S → Ob}
-
-theorem bd_all [IsNoetherianRing S] (hs : FunctorExact 𝒦 Φ) (hk : AnnihilatorsActByZero 𝒦 ι Φ) (hx : FunctorNonZeroDivisor 𝒦 ι Φ)
-    (hF : ∀ N : ModuleCat.{0} S, Module.Finite S N → ∀ j, Module.Finite T (𝒦.K j (Φ N)))
-    {𝔫 : Ideal S} {m : Ideal T} [m.IsPrime] {a l₀ : ℕ} (h𝔫 : m.comap ι = 𝔫)
-    (exists_place_above₆ : ∀ j, (j < a ∨ a + l₀ < j) → VanishesElementwiseAt m (𝒦.K j (Φ (ModuleCat.of S (S ⧸ 𝔫)))))
-    (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N] : BdOut 𝒦 Φ m a l₀ N := by
-  have key : ∀ J : Ideal S, ∀ (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N],
-      (∀ r ∈ J, ∀ n : N, r • n = 0) → BdOut 𝒦 Φ m a l₀ N := by
-    intro J
-    induction J using WellFoundedGT.induction with
-    | _ J IH =>
-      intro N _ _ hfin hJ
-      refine IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime S hfin
-        (motive := fun (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N] =>
-          (∀ r ∈ J, ∀ n : N, r • n = 0) → BdOut 𝒦 Φ m a l₀ N) ?_ ?_ ?_ hJ
-      · intro N _ _ _ _ _ j _
-        exact van_zero ι hk m j
-      · intro N _ _ _ p e hN
-        have hJp : J ≤ p.1 := fun r hr => by
-          have h1 := hN r hr (e.symm 1)
-          rw [← map_smul, LinearEquiv.map_eq_zero_iff, Algebra.smul_def, mul_one,
-            Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem] at h1
-          exact h1
-        have := p.2
-        intro j hj
-        exact van_equiv ι hs hk m e j (bd_prime hk hx hF h𝔫 exists_place_above₆ J IH p.1 hJp j hj)
-      · intro N₁ _ _ _ N₂ _ _ _ N₃ _ _ _ f g hf hg hfg h1 h3 hN j hj
-        have hses := shortExact_map_of_range_eq_ker hs f g hf hg (LinearMap.exact_iff.mp hfg).symm
-        refine vanishesElementwiseAt_middle_of_shortExact 𝒦 m hses j (h1 (fun r hr n => hf ?_) j hj) (h3 (fun r hr n => ?_) j hj)
-        · rw [map_smul, hN r hr, map_zero]
-        · obtain ⟨n', rfl⟩ := hg n
-          rw [← map_smul, hN r hr, map_zero]
-  exact key ⊥ N (fun r hr n => by rw [Ideal.mem_bot.mp hr, zero_smul])
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1684,24 +1551,6 @@ def quotEqv (N : Type) [AddCommGroup N] [Module S N] (r : S) :
 theorem eq_zero_of_smul_eq_zero_of_isSMulRegular {N : Type} [AddCommGroup N] [Module S N] {r : S} (h : IsSMulRegular N r) :
     ∀ n : N, r • n = 0 → n = 0 := fun n hn => h (show r • n = r • (0 : N) by rw [hn, smul_zero])
 
-theorem van_regular (hs : FunctorExact 𝒦 Φ) (hk : AnnihilatorsActByZero 𝒦 ι Φ) (hx : FunctorNonZeroDivisor 𝒦 ι Φ) (𝔭 : Ideal T) [𝔭.IsPrime]
-    (l : List S) : ∀ (N : Type) [AddCommGroup N] [Module S N], RingTheory.Sequence.IsWeaklyRegular N l →
-      (∀ j, VanishesElementwiseAt 𝔭 (𝒦.K j (Φ (ModuleCat.of S N)))) →
-      ∀ j, VanishesElementwiseAt 𝔭 (𝒦.K j (Φ (ModuleCat.of S (N ⧸ (Ideal.ofList l • ⊤ : Submodule S N))))) := by
-  induction l with
-  | nil =>
-    intro N _ _ _ hN j
-    have e : (N ⧸ (Ideal.ofList ([] : List S) • ⊤ : Submodule S N)) ≃ₗ[S] N :=
-      Submodule.quotEquivOfEqBot _ (by rw [Ideal.ofList_nil, Submodule.bot_smul])
-    exact van_equiv ι hs hk 𝔭 e j (hN j)
-  | cons r rs ih =>
-    intro N _ _ hreg hN j
-    obtain ⟨h1, h2⟩ := (RingTheory.Sequence.isWeaklyRegular_cons_iff N r rs).mp hreg
-    have hX := hx (ModuleCat.of S N) r (eq_zero_of_smul_eq_zero_of_isSMulRegular h1)
-    have hq : ∀ i, VanishesElementwiseAt 𝔭 (𝒦.K i (Φ (ModuleCat.of S (QuotSMulTop r N)))) := fun i =>
-      van_equiv ι hs hk 𝔭 (quotEqv N r) i (vanE_of_sesX_of_vanE_succ 𝒦 𝔭 hX i (hN i) (hN (i + 1)))
-    exact van_equiv ι hs hk 𝔭 (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner N r rs) j
-      (ih (QuotSMulTop r N) h2 hq j)
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1773,58 +1622,6 @@ theorem exists_min (D : ℕ) (K : ℕ → Type) [∀ j, AddCommGroup (K j)] [∀
   by_contra hj
   have hJQ := (key Q hQ).mp ⟨j, hj⟩
   exact absurd (hξ.2 ⟨hQ, hJQ⟩ hlt.le) (not_le_of_gt hlt)
-end
-
-end ChangeOfWeight.FiniteLengthDegreeBounds
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight.FiniteLengthDegreeBounds
-
-section
-variable {T : Type} [CommRing T] {Ob : Type 1} {𝒦 : DeltaFunctor T Ob} {S : Type} [CommRing S] {ι : S →+* T}
-  {Φ : ModuleCat.{0} S → Ob}
-
-theorem step_regular (hx : FunctorNonZeroDivisor 𝒦 ι Φ)
-    (hF : ∀ N : ModuleCat.{0} S, Module.Finite S N → ∀ j, Module.Finite T (𝒦.K j (Φ N)))
-    (ξ : Ideal T) [hξ : ξ.IsPrime] (l : List S) (hl : ∀ x ∈ l, ι x ∈ ξ) :
-    ∀ (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N] (j : ℕ),
-      RingTheory.Sequence.IsWeaklyRegular N l →
-      (∀ Q : Ideal T, Q.IsPrime → Q < ξ → ∀ i, VanishesElementwiseAt Q (𝒦.K i (Φ (ModuleCat.of S N)))) →
-      ¬ VanishesElementwiseAt ξ (𝒦.K j (Φ (ModuleCat.of S N))) →
-      l.length ≤ j ∧ ∃ N' : ModuleCat.{0} S, Module.Finite S N' ∧
-        ¬ VanishesElementwiseAt ξ (𝒦.K (j - l.length) (Φ N')) := by
-  induction l with
-  | nil =>
-    intro N _ _ _ j _ _ hnv
-    exact ⟨Nat.zero_le _, ModuleCat.of S N, inferInstanceAs (Module.Finite S N), by simpa using hnv⟩
-  | cons x rs ih =>
-    intro N _ _ _ j hreg hmin hnv
-    obtain ⟨h1, h2⟩ := (RingTheory.Sequence.isWeaklyRegular_cons_iff N x rs).mp hreg
-    have hX := hx (ModuleCat.of S N) x (eq_zero_of_smul_eq_zero_of_isSMulRegular h1)
-    have h2' : RingTheory.Sequence.IsWeaklyRegular (N ⧸ (Ideal.span {x} • ⊤ : Submodule S N)) rs :=
-      (LinearEquiv.isWeaklyRegular_congr (quotEqv N x) rs).mp h2
-    have hxξ : ι x ∈ ξ := hl x List.mem_cons_self
-    have hmin1 : ∀ Q : Ideal T, Q.IsPrime → Q < ξ → ∀ i,
-        VanishesElementwiseAt Q (𝒦.K i (Φ (ModuleCat.of S (N ⧸ (Ideal.span {x} • ⊤ : Submodule S N))))) :=
-      fun Q hQ hlt i => vanE_of_sesX_of_vanE_succ 𝒦 Q hX i (hmin Q hQ hlt i) (hmin Q hQ hlt (i + 1))
-    have hFj := hF (ModuleCat.of S N) (inferInstanceAs (Module.Finite S N)) j
-    obtain ⟨w, hw0, hwnv⟩ := exists_ker_of_nil (ι x)
-      (nil_of_min' (fun Q hQ hlt => hmin Q hQ hlt j) (ι x) hxξ) hnv
-    have hj0 : j ≠ 0 := by
-      rintro rfl
-      have h0 := eq_zero_of_sesX_smul_eq_zero 𝒦 hX w hw0
-      exact hwnv 1 (fun h => hξ.ne_top (Ideal.eq_top_of_isUnit_mem _ h isUnit_one)) (by rw [h0, smul_zero])
-    obtain ⟨j', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj0
-    have hnv1 := not_vanE_of_sesX_torsion 𝒦 ξ hX j' w hw0 hwnv
-    obtain ⟨hlen, N', hN'f, hN'⟩ :=
-      ih (fun y hy => hl y (List.mem_cons_of_mem _ hy)) _ j' h2' hmin1 hnv1
-    refine ⟨by simp only [List.length_cons]; omega, N', hN'f, ?_⟩
-    have e : j'.succ - (x :: rs).length = j' - rs.length := by simp
-    rw [e]
-    exact hN'
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1929,86 +1726,6 @@ theorem localLength_lt_top_of_vanishes_below (I : Ideal T) (hI : IsNoetherianRin
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight.FiniteLengthDegreeBounds
-
-section
-variable {T : Type} [CommRing T] {Ob : Type 1} {𝒦 : DeltaFunctor T Ob} {S : Type} [CommRing S] {ι : S →+* T}
-  {Φ : ModuleCat.{0} S → Ob}
-
-theorem sup_m (hs : FunctorExact 𝒦 Φ) (hk : AnnihilatorsActByZero 𝒦 ι Φ) (hx : FunctorNonZeroDivisor 𝒦 ι Φ) {𝔫 : Ideal S} {m : Ideal T} [m.IsPrime]
-    (hreg : ∃ l : List S, Ideal.ofList l = 𝔫 ∧ RingTheory.Sequence.IsWeaklyRegular S l)
-    (hsup : 𝒦.Sup m (Φ (ModuleCat.of S (S ⧸ 𝔫)))) :
-    ∃ j, ¬ VanishesElementwiseAt m (𝒦.K j (Φ (ModuleCat.of S S))) := by
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨l, hl, hr⟩ := hreg
-  have hv := van_regular hs hk hx m l S hr hcon
-  obtain ⟨j, hj⟩ := hsup
-  apply (localLength_ne_zero_iff_not_vanishesElementwiseAt _ _).mp hj
-  have e : (S ⧸ 𝔫) ≃ₗ[S] (S ⧸ (Ideal.ofList l • ⊤ : Submodule S S)) :=
-    Submodule.quotEquivOfEq _ _ (by rw [smul_eq_mul, Ideal.mul_top, hl])
-  exact van_equiv ι hs hk m e j (hv j)
-
-theorem deg_bounds [IsNoetherianRing S] (hx : FunctorNonZeroDivisor 𝒦 ι Φ)
-    (hF : ∀ N : ModuleCat.{0} S, Module.Finite S N → ∀ j, Module.Finite T (𝒦.K j (Φ N)))
-    {m : Ideal T} [m.IsPrime] {a l₀ : ℕ} (hBd : ∀ (N : Type) [AddCommGroup N] [Module S N]
-      [Module.Finite S N], BdOut 𝒦 Φ m a l₀ N)
-    (ξ : Ideal T) [ξ.IsPrime] (hξm : ξ ≤ m)
-    (hmin : ∀ Q : Ideal T, Q.IsPrime → Q < ξ → ∀ i, VanishesElementwiseAt Q (𝒦.K i (Φ (ModuleCat.of S S))))
-    (l : List S) (hl : ∀ x ∈ l, x ∈ ξ.comap ι) (hreg : RingTheory.Sequence.IsWeaklyRegular S l)
-    (j : ℕ) (hnv : ¬ VanishesElementwiseAt ξ (𝒦.K j (Φ (ModuleCat.of S S)))) : a + l.length ≤ j ∧ j ≤ a + l₀ := by
-  constructor
-  · obtain ⟨hlen, N', hN'f, hN'⟩ := step_regular hx hF ξ l (fun x hx => Ideal.mem_comap.mp (hl x hx))
-      S j hreg hmin hnv
-    by_contra hlt
-    exact hN' ((hBd N' (j - l.length) (Or.inl (by omega))).mono hξm)
-  · by_contra hlt
-    exact hnv ((hBd S j (Or.inr (by omega))).mono hξm)
-end
-
-end ChangeOfWeight.FiniteLengthDegreeBounds
-
-namespace ChangeOfWeight
-
-theorem oneDegHolds : ChangeOfWeight.T.OneDeg := by
-  intro T _ Ob 𝒦 I S _ _ ι Φ 𝔫 m _ a l₀ hS hK hX hF hCM h𝔫 hcomap exists_place_above₆ hsup
-  have hF' : ∀ N : ModuleCat.{0} S, Module.Finite S N → ∀ j, Module.Finite T (𝒦.K j (Φ N)) :=
-    fun N hN j => ((hF N hN).2 j).1
-  have hfibV : ∀ j, (j < a ∨ a + l₀ < j) → FiniteLengthDegreeBounds.VanishesElementwiseAt m (𝒦.K j (Φ (ModuleCat.of S (S ⧸ 𝔫)))) :=
-    fun j hj => (FiniteLengthDegreeBounds.localLength_eq_zero_iff_vanishesElementwiseAt _ _).mp (exists_place_above₆ j hj)
-  have hBd := fun (N : Type) [AddCommGroup N] [Module S N] [Module.Finite S N] =>
-    FiniteLengthDegreeBounds.bd_all hS hK hX hF' hcomap hfibV N
-  have hm := FiniteLengthDegreeBounds.sup_m hS hK hX h𝔫 hsup
-  have hfinS : Module.Finite S (ModuleCat.of S S) := inferInstanceAs (Module.Finite S S)
-  have hfin : ∀ j, Module.Finite T (𝒦.K j (Φ (ModuleCat.of S S))) := hF' _ hfinS
-  obtain ⟨ξ, hξ, hξm, hsupξ, hmin⟩ := FiniteLengthDegreeBounds.exists_min 𝒦.D (fun j => 𝒦.K j (Φ (ModuleCat.of S S)))
-    (fun j hj Q hQ => FiniteLengthDegreeBounds.van_top 𝒦 Q j hj) m hm
-  obtain ⟨l, hl𝔭, hlen, hreg⟩ := hCM (ξ.comap ι) (Ideal.comap_isPrime ι ξ)
-  have key := fun j hj => FiniteLengthDegreeBounds.deg_bounds hX hF' hBd ξ hξm hmin l hl𝔭 hreg j hj
-  obtain ⟨j₁, hj₁⟩ := hsupξ
-  have hle : l.length ≤ l₀ := by
-    have := key j₁ hj₁
-    omega
-  refine ⟨ξ, hξ, hξm, fun j => ?_, ⟨j₁, (FiniteLengthDegreeBounds.localLength_ne_zero_iff_not_vanishesElementwiseAt _ _).mpr hj₁⟩, ?_, ?_, ?_⟩
-  · exact FiniteLengthDegreeBounds.localLength_lt_top_of_vanishes_below I (hF _ hfinS).1 ξ _ ((hF _ hfinS).2 j).2
-      (fun Q hQ hlt => hmin Q hQ hlt j)
-  · intro ξ' hξ' hlt ⟨j, hj⟩
-    exact (FiniteLengthDegreeBounds.localLength_ne_zero_iff_not_vanishesElementwiseAt _ _).mp hj (hmin ξ' hξ' hlt j)
-  · rw [← hlen]
-    exact_mod_cast hle
-  · intro j hj
-    have h := key j ((FiniteLengthDegreeBounds.localLength_ne_zero_iff_not_vanishesElementwiseAt _ _).mp hj)
-    rw [← hlen]
-    constructor
-    · exact_mod_cast h.1
-    · exact_mod_cast h.2
-
-end ChangeOfWeight
 end
 end
 section
@@ -2143,11 +1860,6 @@ theorem ultraproductAddHom_smul (f : ∀ n, X n →+ Y n) (c : ∀ n, H n) (e : 
   | H x =>
     rw [← Submodule.Quotient.mk_smul, ultraproductAddHom_mk, ultraproductAddHom_mk, ← Submodule.Quotient.mk_smul]
     exact congrArg Submodule.Quotient.mk (funext fun n => e n (x n))
-
-theorem ultraproductAddHom_toAddMonoidHom (f : ∀ n, X n →ₗ[H n] Y n) (x : UPr U H X) :
-    upA U (fun n => (f n).toAddMonoidHom) x = upMap U f x := by
-  induction x using Submodule.Quotient.induction_on with
-  | H x => rfl
 
 theorem ultraproductAddHom_id (f : ∀ n, X n →+ X n) (e : ∀ n v, f n v = v) (x : UPr U H X) : upA U f x = x := by
   induction x using Submodule.Quotient.induction_on with
@@ -3391,35 +3103,6 @@ theorem stepDHolds (h1 : ChangeOfWeight.T.LongExactEulerVanishing) (h2 : ChangeO
   rw [hchi]
   exact hq
 
-theorem galTopHolds : ChangeOfWeight.T.GalTop := by
-  intro T _ Ob 𝒦 I D 𝓔 K _ _ β J₁ Diag₁ δ fr e ζ₀ Z _ hde hIZ hZ0 hFZ hcZ hdZ hFU hEng
-  subst hde
-  obtain ⟨𝔮, h𝔮, hJ, hco, hq0, hdim⟩ := hFU
-  have hqd : ((δ + fr + 1 : ℕ) : WithBot ℕ∞) ≤ ringKrullDim (𝓔 ⧸ 𝔮) := DimensionCancellation.dimUp _ _ δ fr hdZ hdim
-  obtain ⟨ζ₁, h1, hq1⟩ := hEng 𝔮 h𝔮 hJ hq0 hqd
-  refine ⟨ζ₁, h1, ?_⟩
-  intro y hy
-  rw [← hco] at hy
-  exact RingHom.mem_ker.mpr (RingHom.mem_ker.mp (hq1 (Ideal.mem_comap.mp hy)))
-
-theorem galStageHolds : ChangeOfWeight.T.GalStage := by
-  intro T _ Ob 𝒦 I D Dx x 𝓔 K _ _ β J Jc δ fr e ζ₁ Z _ hde hx hFI hZq hFU hFC hUQ hFib
-  subst hde
-  obtain ⟨𝔮, h𝔮, hJ, hco, hq1, hqd⟩ := hZq
-  refine ⟨?_, ?_⟩
-  · intro P hP hIP hP1 hxP hFP hcP hdP
-    obtain ⟨𝔮', h𝔮', hJ', hco', hker', hdim'⟩ := hFU P hP hIP hP1 hxP hFP hcP hdP
-    have hq : 𝔮' = 𝔮 :=
-      hUQ 𝔮' 𝔮 h𝔮' h𝔮 hJ' hJ hker' hq1 (DimensionCancellation.dimUp _ _ δ fr hdP hdim') hqd
-    rw [← hco, ← hco', hq]
-  · intro P hP hP1 hxP hS
-    have hIP : I ≤ P := by
-      intro a ha
-      obtain ⟨j, hj⟩ := hS
-      exact LocalLengthQuotient.memOfKill P _ a ((hFI.2 j).2 a ha) hj
-    obtain ⟨𝔮', h𝔮', hJc, hco', hq', hdim'⟩ := hFC P hP hIP hP1 hxP hS
-    exact DimensionCancellation.cancelFr _ δ fr (le_trans hdim' (hFib 𝔮' h𝔮' hJc hq'))
-
 end ChangeOfWeight
 
 end
@@ -3511,11 +3194,6 @@ section
 noncomputable section
 namespace ChangeOfWeight
 namespace GaloisRingLocalization
-
-theorem withBot_natCast_add_le {a b : ℕ} {x y : WithBot ℕ∞} (h : (a : WithBot ℕ∞) ≤ x) (h' : x + (b : WithBot ℕ∞) ≤ y) :
-    ((a + b : ℕ) : WithBot ℕ∞) ≤ y := by
-  push_cast
-  exact le_trans (add_le_add h le_rfl) h'
 
 theorem withBot_false_of_le_of_le_of_lt {a b : ℕ} {x : WithBot ℕ∞} (h : (a : WithBot ℕ∞) ≤ x) (h' : x ≤ (b : WithBot ℕ∞)) (hab : b < a) :
     False := by
@@ -3676,15 +3354,6 @@ theorem ideal_le_of_sup {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunct
   intro f hf
   obtain ⟨j, hj⟩ := h
   exact mem_of_kills 𝒦 P a f (fun j' v => (hI.2 j').2 f hf v) j hj
-
-theorem withBot_le_of_add_natCast_le {x : WithBot ℕ∞} {a b : ℕ} (h : x + (b : WithBot ℕ∞) ≤ ((a + b : ℕ) : WithBot ℕ∞)) :
-    x ≤ (a : WithBot ℕ∞) := by
-  induction x using WithBot.recBotCoe with
-  | bot => exact bot_le
-  | coe y =>
-    induction y using ENat.recTopCoe with
-    | top => exfalso; norm_cast at h
-    | coe n => norm_cast at h ⊢; omega
 
 theorem fibre_down {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (Dd : ℕ → Ob) (xx : ℕ → T)
     (m₁ : Ideal T) [m₁.IsPrime] (r δ : ℕ)

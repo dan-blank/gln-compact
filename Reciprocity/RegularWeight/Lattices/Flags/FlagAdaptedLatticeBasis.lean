@@ -922,10 +922,6 @@ def mkEnd (D : (LocalGL₃ u → A) → LocalGL₃ u → A) (hadd : ∀ f f', D 
     map_zero' := Subtype.ext (show D 0 = 0 by simpa using hadd 0 0)
     map_add' := fun f f' => Subtype.ext (hadd f.1 f'.1) }
 
-theorem mkEnd_apply (D : (LocalGL₃ u → A) → LocalGL₃ u → A) (hadd : ∀ f f', D (f + f') = D f + D f')
-    (hinv : ∀ f, IsRightInvariantUnder (IwH u l hl) f → IsRightInvariantUnder (IwH u l hl) (D f)) (f : RightInvariantFunctions₄ (IwH u l hl) A) :
-    (mkEnd u l hl A D hadd hinv f).1 = D f.1 := rfl
-
 theorem opS_add (hdg : DegOne u l) (hc : LevelDoubleCosetDecomposition) (i : ℕ) (f f' : LocalGL₃ u → A) : opS u l hl i (f + f') = opS u l hl i f + opS u l hl i f' :=
   dcOp_add_of_finite_orbit A _ _ _ ((hc E u l hl hdg sAll).2.1 sAll _) f f'
 

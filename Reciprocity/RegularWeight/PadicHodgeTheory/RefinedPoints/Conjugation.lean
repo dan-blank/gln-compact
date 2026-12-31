@@ -256,9 +256,6 @@ variable {E' : PadicCoeffField p} {N : ℕ}
 def toO (M : Matrix (Fin N) (Fin N) (Qp p)) (hM : ∀ s t, M s t ∈ E' ∧ ‖M s t‖ ≤ 1) :
     Matrix (Fin N) (Fin N) (PadicHodge.OE E') := fun s t => ⟨M s t, hM s t⟩
 
-theorem toIntegralMatrix_map_val (M : Matrix (Fin N) (Fin N) (Qp p)) (hM : ∀ s t, M s t ∈ E' ∧ ‖M s t‖ ≤ 1) :
-    (toO M hM).map (PadicHodge.OE E').val = M := rfl
-
 theorem inv_rel (β : GL (Fin N) (Qp p)) (c : ℕ) (B Bi : Matrix (Fin N) (Fin N) (PadicHodge.OE E'))
     (hB : B.map (PadicHodge.OE E').val = (p : Qp p) ^ c • β.val) (hBi : Bi.map (PadicHodge.OE E').val = (p : Qp p) ^ c • (β⁻¹).val) :
     Bi * B = ((p : PadicHodge.OE E') ^ (2 * c)) • (1 : Matrix (Fin N) (Fin N) (PadicHodge.OE E')) := by

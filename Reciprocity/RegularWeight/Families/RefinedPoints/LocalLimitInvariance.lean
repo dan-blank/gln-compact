@@ -179,14 +179,6 @@ theorem limAt2_conj {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π π' 
   · rw [Units.val_mul, ← Matrix.mul_assoc, hX h hh, Matrix.mul_assoc, h1 h hh, ← Matrix.mul_assoc]
   · rw [Units.val_mul, ← Matrix.mul_assoc, hY h hh, Matrix.mul_assoc, h2 h hh, ← Matrix.mul_assoc]
 
-theorem limAt2_cast {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π : Γ p → Qp p} {m r : ℕ} (hrm : m = r)
-    {ρ ρ₂ : Γ p → Matrix (Fin r) (Fin r) (Qp p)} {w₁ : Γ p → Fin r → ℤ} {a : ℕ → Qp p}
-    (hL : LimAt2 H f T π ρ ρ₂ w₁ a) :
-    LimAt2 H f T π (fun g => (ρ g).submatrix (Fin.cast hrm) (Fin.cast hrm))
-      (fun g => (ρ₂ g).submatrix (Fin.cast hrm) (Fin.cast hrm)) (fun δ k => w₁ δ (Fin.cast hrm k)) a := by
-  subst hrm
-  exact hL
-
 end RefinedLimitAtPlace
 end ChangeOfWeight
 end
@@ -327,64 +319,6 @@ theorem crystallineChar_liftU {E₁ E₂ : PadicCoeffField p} (hle : E₁ ≤ E�
 
 theorem big_mono {H : Subgroup (Γ p)} {E E' : PadicCoeffField p} (hle : E ≤ E') (h : PeriodModule.Big H E) : PeriodModule.Big H E' :=
   fun a ha γ => hle (h a ha γ)
-
-theorem pi_ne {H : Subgroup (Γ p)} {f : ℕ} {T : Finset (Γ p)} {π : Γ p → Qp p} (h : Classicality.EmbeddingRepresentatives H f T π) :
-    ∀ δ ∈ T, π δ ≠ 0 := by
-  intro δ hδ h0
-  have := h.abs δ hδ
-  rw [h0, norm_zero, zero_pow (Finset.card_ne_zero_of_mem hδ)] at this
-  exact (pow_pos (norm_prime_pos (p := p)) f).ne this
-
-end ConjugateRefinedLimit
-end ChangeOfWeight
-end
-end
-section
-
-open scoped Matrix
-open PadicHodge
-
-noncomputable section
-namespace ChangeOfWeight
-namespace ConjugateRefinedLimit
-variable {p : ℕ} [Fact p.Prime]
-
-theorem pNeZero : (p : Qp p) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-
-theorem normalizedEigenvalue_ne_zero {m : ℕ} {R Em Tp : Type} [CommRing R] {Pd : PlacesOverPData p m R Em Tp} {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E]
-    (hOk : Pd.Ok E) (lam : Em → Fin m → ℤ) {u : Tp → Qp p} (hu : ∀ v, ∀ i ≤ m, u (Pd.tU v i) ≠ 0) (v : Pd.V) :
-    ∀ i, 1 ≤ i → i ≤ m → Pd.aU lam u v i ≠ 0 := fun i _ hi => by
-  simp only [ChangeOfWeight.PlacesOverPData.aU]
-  exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ pNeZero)) (hu v i hi))
-    (Finset.prod_ne_zero_iff.2 fun δ hδ => zpow_ne_zero _ (pi_ne (hOk.emb v) δ hδ))
-
-theorem weight_eq_of_same_embedding {m : ℕ} {R Em Tp : Type} [CommRing R] {Pd : PlacesOverPData p m R Em Tp} {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E]
-    (hOk : Pd.Ok E) (w : Em → Fin m → ℤ) (v : Pd.V) :
-    ∀ δ δ', Classicality.SameFixedFieldEmbedding (Pd.H v) δ δ' → Pd.hw w v δ = Pd.hw w v δ' := fun δ δ' hs =>
-  funext fun l => by simp only [ChangeOfWeight.PlacesOverPData.hw, hOk.same v δ δ' hs]
-
-theorem identLoc_of (h : PeriodModule.IdentL p) : ChangeOfWeight.T.IdentLoc p := by
-  intro E _ m R Em Tp _ Pd Φ lam y u χ α wt hOk hLR hu hχ hβ v i hi1 him
-  obtain ⟨w, -, hLA⟩ := hLR
-  obtain ⟨Ea, hEa, ρ₁, β₁, hβ₁, hLL⟩ := hLA v
-  obtain ⟨β, hβv⟩ := hβ v
-  have hle1 : E ≤ E ⊔ Ea := le_sup_left
-  have hle2 : Ea ≤ E ⊔ Ea := le_sup_right
-  let χ' : Fin m → Γ p → (OE (E ⊔ Ea))ˣ := fun l => PeriodModule.UnitValueMap.extendCharacterValues hle1 (χ v l)
-  have hc : ∀ g ∈ Pd.H v, (PeriodModule.dgG χ' g).val.map (OE (E ⊔ Ea)).val =
-      (β⁻¹ * β₁).val * (ρ₁ g).val.map (OE Ea).val * ((β⁻¹ * β₁)⁻¹).val := by
-    intro g hg
-    have e1 : (PeriodModule.dgG χ' g).val.map (OE (E ⊔ Ea)).val =
-        Matrix.diagonal fun l => (((χ v l g : (OE E)ˣ) : OE E) : Qp p) := by
-      ext a b; simp only [PeriodModule.dgG, Matrix.map_apply, Matrix.diagonal_apply]; split_ifs <;> rfl
-    rw [e1]; exact eq_conj_of_common_intertwiner _ _ _ β β₁ (hβv g hg) (hβ₁ g hg)
-  obtain ⟨ρ', wt1, wt1', hRd, hR', hD, hlim⟩ := limLoc_of_conj hle2 (β⁻¹ * β₁) hc hLL
-  obtain ⟨M₀, hM₀, hM⟩ := h (E ⊔ Ea) (Pd.H v) (Pd.f v) (Pd.T v) (Pd.π v) (big_mono hle1 (hOk.big v)) (hOk.emb v)
-    (fun δ hδ => hle1 (hOk.mem v δ hδ))
-  obtain ⟨Z, hZ⟩ := hM m m χ' (α v) (wt v) (Pd.hw w v) (fun g => (ρ' g).val) (Pd.aU lam u v)
-    (fun l => crystallineChar_liftU hle1 (hχ v l)) hR' (weight_eq_of_same_embedding hOk w v) (normalizedEigenvalue_ne_zero hOk lam hu v)
-  obtain ⟨j, hj, n, M, w', s, A', h1, h2, h3, -, h5, h6⟩ := hlim M₀ hM₀ Z
-  exact hZ j hj n M w' s A' h1 (fun δ δ' hs => (h2 δ δ' hs).2) h3 h5 h6 i hi1 him
 
 end ConjugateRefinedLimit
 end ChangeOfWeight

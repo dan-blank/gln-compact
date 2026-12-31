@@ -18,11 +18,6 @@ theorem aB_pow {A : Type} [CommRing A] [Algebra ℤ_[p] A] (c : ℕ) :
 theorem smul_app {A ι : Type} [CommRing A] [Algebra ℤ_[p] A] (c : ℕ) (x : ι → BmaxPlusWithCoefficients p A) (l : ι) :
     ((p : BmaxPlusWithCoefficients p A) ^ c • x) l = (p : BmaxPlusWithCoefficients p A) ^ c * x l := rfl
 
-theorem baseChangePeriodVector_p_pow_smul {E E' : PadicCoeffField p} (hE : E ≤ E') {ι : Type} (c : ℕ) (x : ι → BmaxPlusWithCoefficients p (OE E)) :
-    baseChangePeriodVector (inc hE) ((p : BmaxPlusWithCoefficients p (OE E)) ^ c • x) = (p : BmaxPlusWithCoefficients p (OE E')) ^ c • baseChangePeriodVector (inc hE) x := by
-  funext l
-  simp [baseChangePeriodVector, map_mul, map_pow, map_natCast]
-
 section gen
 variable {A C : Type} [CommRing A] [Algebra ℤ_[p] A] [CommRing C] [Algebra ℤ_[p] C] {ι : Type} {r : ℕ}
 

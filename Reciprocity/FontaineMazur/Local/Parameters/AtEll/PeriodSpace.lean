@@ -7,15 +7,6 @@ open PeriodRingTheory Matrix
 
 namespace FontaineMazurTheory.Local.Parameters.AtEll
 
-theorem exists_trace_map {k V V' : Type} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup V'] [Module k V'] {f : V →ₗ[k] V'}
-    (inj : Function.Injective f) {A : Module.End k V} {A' : Module.End k V'} (comm : ∀ v, A' (f v) = f (A v)) {S : Submodule k V}
-    (keeps : ∀ v ∈ S, A v ∈ S) {S' : Submodule k V'} (eq : S.map f = S') :
-    ∃ keeps' : ∀ v ∈ S', A' v ∈ S', LinearMap.trace k S' (A'.restrict keeps') = LinearMap.trace k S (A.restrict keeps) := by
-  subst eq
-  refine ⟨by rintro _ ⟨v, m, rfl⟩; exact ⟨_, keeps v m, (comm v).symm⟩, ?_⟩
-  rw [← LinearMap.trace_conj' _ (S.equivMapOfInjective f inj)]
-  exact congrArg _ (LinearMap.ext ((S.equivMapOfInjective f inj).surjective.forall.2 fun v => Subtype.ext (by simpa using comm v)))
-
 variable {ℓ j : ℕ} [Fact ℓ.Prime] {g : GalK ℚ_[ℓ]} {n : Type} [Fintype n] [DecidableEq n] {ρ : GalK ℚ_[ℓ] →* Matrix n n (PadicAlgCl ℓ)}
 
 local notation "𝕜" => PadicAlgCl ℓ
@@ -59,14 +50,6 @@ theorem range_combine : LinearMap.range B.combine = AtEll.weilDeligne ρ B.H.toS
   rw [B.value_eq, one_smul] at this
   exact ⟨(B.coords (replicateCol Unit d) · ()), replicateCol_injective (ι := Unit)
     (B.mul_coords (fun g m => weilAction_eq_self.1 (fixes g m)) (congrArg (replicateCol Unit) this))⟩
-
-theorem finrank_eq : Module.finrank 𝕜 (AtEll.weilDeligne ρ B.H.toSubgroup (value ℓ)) = Fintype.card n := by
-  rw [← range_combine, LinearMap.finrank_range_of_inj B.combine_injective, Module.finrank_fintype_fun_eq_card]
-
-theorem map_ker (k : ℕ) : (LinearMap.ker (B.N ^ k).mulVecLin).map B.combine =
-    AtEll.weilDeligne ρ B.H.toSubgroup (value ℓ) ⊓ LinearMap.ker (monodromy ℓ n ^ k) := by
-  rw [← range_combine, ← Submodule.map_comap_eq]
-  exact congrArg _ (Submodule.ext fun v => by simp [monodromy_combine, map_eq_zero_iff _ B.combine_injective])
 
 end PeriodBasis
 

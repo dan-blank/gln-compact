@@ -106,17 +106,6 @@ theorem directSum_inf : p.directSum t (fun i => S i ⊓ T i) = p.directSum t S �
   rw [← add_le_add_iff_left (val (p.directSum t S ⊔ p.directSum t T)), val_sup_add_val_inf]
   simp only [← directSum_sup, val_directSum, ← Finset.sum_add_distrib, ← mul_add, val_sup_add_val_inf, le_rfl]
 
-theorem directSum_inf_cell (i : ι) :
-    p.directSum t S ⊓ t.right (p.cell i) = t.left (S i) ⊓ t.right (p.cell i) := by
-  classical
-  have single (S : ι → E.Sub) :
-      p.directSum t (fun j => if j = i then S j else ⊥) = t.left (S i) ⊓ t.right (p.cell i) :=
-    le_antisymm (iSup_le fun j => by by_cases h : j = i <;> simp [h]) (le_iSup_of_le i (by simp))
-  have := p.directSum_inf t S fun j => if j = i then ⊤ else ⊥
-  have e (j) : (S j ⊓ if j = i then ⊤ else ⊥) = if j = i then S j else ⊥ := by split_ifs <;> simp
-  simp only [e, single, map_top, top_inf_eq] at this
-  exact this.symm
-
 theorem relVal_directSum : relVal (p.directSum t S) (p.directSum t T) = ∑ i, w i * relVal (S i) (T i) := by
   simp only [relVal, ← directSum_inf, val_directSum, mul_sub, Finset.sum_sub_distrib]
 
@@ -173,10 +162,6 @@ theorem degGE_directSum {a : ι → ℝ} (h : ∀ i, (S i).DegGE (a i)) :
     (p.directSum t S).DegGE (∑ i, w i * a i) :=
   ⟨p.finDeg_directSum t S fun i => (h i).1, (p.deg_directSum t S fun i => (h i).1) ▸
     Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h i).2 (p.nonneg i)⟩
-
-theorem slopesGE_directSum {a : ℝ} (h : ∀ i, SlopesGE Bundle.Sub.deg ⊥ (S i) a) :
-    SlopesGE Bundle.Sub.deg ⊥ (p.directSum t S) a :=
-  .iSup_bot fun i => by simpa using t.slopesGE_bot (h i) ((p.degGE i).slopesGE .bot bot_le)
 
 end Cells
 

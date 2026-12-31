@@ -57,9 +57,6 @@ theorem mul_mul (h : S.Mild c) (h' : S.Mild c') (z) : E.mul k c (E.mul k c' z) =
     E.almostHomMap_congr_of_close ((isAlmostHom_mul c k k).comp (isAlmostHom_mul c' k k)) (h.close_mul_mul (fun _ z => z) h')]
   rfl
 
-theorem mul_congr (h : S.Mild fun i => (c i - c' i) * B.radix ^ k i) : E.mul k c = E.mul k c' :=
-  E.almostHomMap_congr_of_close (isAlmostHom_mul ..) (h.close_mul (fun _ z => z) k)
-
 variable (B) in
 def scalar : B.Space →+* AddMonoid.End (E.El fun i => B.Digits (k i)) where
   toFun c := E.mul k fun _ => c

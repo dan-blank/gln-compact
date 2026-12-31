@@ -543,10 +543,6 @@ theorem siegel_stratum_data : Classicality.T.SiegelDataOfZigzag := by
 end SiegelStratumAssembly
 end IntegralDuality
 
-namespace IntegralDuality
-theorem siegel_data_of_zigzag : Classicality.T.SiegelDataOfZigzag := SiegelStratumAssembly.siegel_stratum_data
-end IntegralDuality
-
 end
 
 end

@@ -16,9 +16,6 @@ theorem ιF_mem (x : 𝓞 F) : ιF F x ∈ F := ((x : F)).2
 def toO {O : ValuationSubring Qb} {P : Ideal Zb} (hO : EllipticTateModule.IsValuationRingOf O P) : 𝓞 F →+* O :=
   (ιF F).codRestrict O.toSubring fun x => (hO (algebraMap (𝓞 F) Zb x)).1
 
-theorem coe_toValuationSubring {O : ValuationSubring Qb} {P : Ideal Zb} (hO : EllipticTateModule.IsValuationRingOf O P) (x : 𝓞 F) :
-    ((toO hO x : O) : Qb) = ιF F x := rfl
-
 theorem le_one {O : ValuationSubring Qb} {P : Ideal Zb} (hO : EllipticTateModule.IsValuationRingOf O P) (x : 𝓞 F) :
     O.valuation (ιF F x) ≤ 1 := (O.valuation_le_one_iff _).2 (hO (algebraMap (𝓞 F) Zb x)).1
 

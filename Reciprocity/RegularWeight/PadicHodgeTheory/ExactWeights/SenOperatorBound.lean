@@ -774,13 +774,6 @@ def GeometricForLocalCondition (R : LocCond) (s : Prop) : Prop := UnitaryTraceFo
 def regCond (s : Prop) : LocCond := fun p _ n lo hi k P r => RegAt s lo hi k P r
 def boxCond (s : Prop) : LocCond := fun p _ n lo hi k P r => BoxAt s lo hi k P r
 
-theorem regularity_eq_for_regularCondition (s : Prop) : PolarisedRegularInWeightBox s = RegularForLocalCondition (regCond s) s := rfl
-theorem limit_eq_for_regularCondition (s : Prop) : AlgebraLimitTheorem s = LimitForLocalCondition (regCond s) := rfl
-theorem geometric_eq_for_regularCondition (s : Prop) : ConstituentsRegularOverGoodField s = GeometricForLocalCondition (regCond s) s := rfl
-theorem regularity_eq_for_boxCondition (s : Prop) : PolarisedBoxAtPlace s = RegularForLocalCondition (boxCond s) s := rfl
-theorem limit_eq_for_boxCondition (s : Prop) : BoxLimitTheorem s = LimitForLocalCondition (boxCond s) := rfl
-theorem geometric_eq_for_boxCondition (s : Prop) : GeoB0 s = GeometricForLocalCondition (boxCond s) s := rfl
-
 end NonPolarizableAndCovers.J.LocalConditionGeneralisation
 end
 end

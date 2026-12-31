@@ -1038,7 +1038,6 @@ theorem injective_archEmbedding : Function.Injective (archimedeanEmbeddingVector
   funext j
   exact w.embedding.injective (congrFun (congrFun h w) j)
 def kEmb (K : (InfinitePlace F → UnitaryLift.EvenUnitaryIndex Rank.r → ℂ) →ₗ[ℝ] d.V) : (UnitaryLift.EvenUnitaryIndex Rank.r → F) →+ d.V := K.toAddMonoidHom.comp UnIff.archEmbeddingAddHom
-theorem kEmb_apply (y : UnitaryLift.EvenUnitaryIndex Rank.r → F) : kEmb K y = K (archimedeanEmbeddingVector y) := rfl
 theorem k_nsmul (n : ℕ) (y : UnitaryLift.EvenUnitaryIndex Rank.r → F) : K (archimedeanEmbeddingVector (n • y)) = n • K (archimedeanEmbeddingVector y) := map_nsmul (kEmb K) n y
 theorem k_add (y y' : UnitaryLift.EvenUnitaryIndex Rank.r → F) : K (archimedeanEmbeddingVector (y + y')) = K (archimedeanEmbeddingVector y) + K (archimedeanEmbeddingVector y') := map_add (kEmb K) y y'
 theorem k_sub (y y' : UnitaryLift.EvenUnitaryIndex Rank.r → F) : K (archimedeanEmbeddingVector (y - y')) = K (archimedeanEmbeddingVector y) - K (archimedeanEmbeddingVector y') := map_sub (kEmb K) y y'
@@ -1753,22 +1752,6 @@ theorem adaptU_of (ph : PhiIn) : AdaptU :=
 end CoverUniformization
 end IwahoriModel
 
-namespace IwahoriModel.SG
-open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
-
-theorem main_v4All_phi (hHS : HomSpread) (hPh : IwahoriModel.PhiIn) (hFR : IwahoriModel.FinRed) : V4All :=
-  have h := main_hasse
-  v4All_of UnitaryCusps.mainAbs UnitaryCusps.siegAll IwahoriModel.CoverUniformization.smoothUniformisation_holds
-    (IwahoriModel.uniformisationWithRepresentatives_of_finiteReduction IwahoriModel.CoverUniformization.uniIff IwahoriModel.CoverUniformization.uniSurj IwahoriModel.CoverUniformization.uniEx IwahoriModel.arith_stabiliser_at_level hPh hFR)
-    (main_corEx_open hHS) (IwahoriModel.CoverUniformization.adaptU_of hPh) etale_forget_level_holds latticeLevel_holds
-    h.2.2.2.1 h.2.1 h.2.2.1 shimuraField_holds
-
-theorem main_v4All (hHS : HomSpread) (hWD : IwahoriModel.ValueIndependentOfDatum) (hNe : IwahoriModel.PhiNe) (hHol : IwahoriModel.PhiHol)
-    (hFR : IwahoriModel.FinRed) : V4All :=
-  main_v4All_phi hHS (IwahoriModel.CoverUniformization.phiIn_of hWD hNe hHol) hFR
-
-end IwahoriModel.SG
-
 end
 end
 section
@@ -1778,20 +1761,7 @@ variable [Rank]
 noncomputable section
 namespace IwahoriModel.SG
 theorem mod_heckeR : HeckeR := main_heckeR_open homSpread_holds
-theorem mod_corEx : CorEx := main_corEx_open homSpread_holds
-theorem mod_v4All (hWD : IwahoriModel.ValueIndependentOfDatum) (hNe : IwahoriModel.PhiNe) (hHol : IwahoriModel.PhiHol) (hFR : IwahoriModel.FinRed) : V4All :=
-  main_v4All homSpread_holds hWD hNe hHol hFR
 end IwahoriModel.SG
-end
-end
-section
-set_option linter.unusedSectionVars false
-open IwahoriModel (Rank)
-variable [Rank]
-noncomputable section
-namespace IwahoriModel
-theorem uniformisationTheorem_holds : UniEnd := uniEnd_of_presOf_presCmp presOf presCmp
-end IwahoriModel
 end
 end
 section
@@ -1805,8 +1775,6 @@ theorem complexPointsUniformised_holds : ComplexPointsUniformised := complexPoin
 theorem uniformisationSurjective_holds : UniformisationSurjective := unSurj UnitarySimilitudeShimura.un
 theorem uniformisationRelationIff_holds : UnIff := unIff' UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un
 theorem cmPoint_holds : CMPointExistence := cmPt uniformisationSurjective_holds UnitarySimilitudeShimura.un0
-theorem localTheorem_holds : LocEnd := locEnd
-theorem isCorrU_of (ob : IwahoriModel.IsogenyCorrespondence.ObjAt) : IsHeckeCorrespondenceComplex := isCorrU (holomorphicIsogenySpreading_of_uniformised complexPointsUniformised_holds) uniformisationRelationIff_holds uniformisationSurjective_holds complexPointsUniformised_holds ob
 theorem uniformisationHolomorphicLift_holds : UniformisationHolomorphicLift := unHol _root_.UnitaryShimuraModels.Done.per object_baseChange_holds complexPointsUniformised_holds uniformisationSurjective_holds uniformisationRelationIff_holds entry levelStructureCalculus_holds presOf presCmp
 theorem smoothUniformisation_of_majorant : SmU := complexShimuraVariety_smooth_of_orbit_dense ⟨shEx, heckeMapEtale_of IwahoriModel.SG.main_heckeMapsOverField, levelStructureCalculus_holds, entry, relCalc, complexPointsUniformised_holds, uniformisationSurjective_holds, uniformisationRelationIff_holds,
   uniformisationHolomorphicLift_holds⟩ orbDense UniformisedCohomology.invDom
@@ -1824,9 +1792,6 @@ namespace IwahoriModel
 open _root_.IwahoriModel.SG.Done
 theorem valueIndependentOfDatum_holds : ValueIndependentOfDatum := valueIndependentOfDatum_of_relationIff uniformisationRelationIff_holds relCalc UnitarySimilitudeShimura.un0
 theorem phi_nonvanishing_holds : PhiNe := phiNe uniformisationRelationIff_holds relCalc UnitarySimilitudeShimura.un0 entry
-theorem coverUniformisation_of_holomorphic (ph : PhiHol) : CoverUniformisation :=
-  coverUniformisation_of_levelStructure uniformisationRelationIff_holds uniformisationSurjective_holds complexPointsUniformised_holds entry levelStructureCalculus_holds (fun F _ _ _ c i x hU hn => arith_stabiliser_at_level F c i x hU hn)
-    (phiIn valueIndependentOfDatum_holds phi_nonvanishing_holds phiInvM (phiChgM valueIndependentOfDatum_holds phi_nonvanishing_holds) ph (IwahoriModel.UnitaryUniformisation.phiHb_of valueIndependentOfDatum_holds))
 end IwahoriModel
 end
 end

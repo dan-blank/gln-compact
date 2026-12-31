@@ -287,8 +287,6 @@ theorem two_ge : ‖(l : Ql l)‖ ≤ ‖(2 : Ql l)‖ := by
     rw [Padic.norm_natCast_eq_one_iff.2 hc]
     exact Padic.norm_p_lt_one.le
 
-theorem truncReduce_mk {E' : Cf l} {K K' : ℕ} (h : K' ≤ K) (x : OE E') : rdc E' h (mkT E' K x) = mkT E' K' x := rfl
-
 theorem map_mk_map_reduction {E' : Cf l} {K K' : ℕ} (h : K' ≤ K) (X : Matrix (Fin m) (Fin m) (OE E')) :
     (X.map (mkT E' K)).map (rdc E' h) = X.map (mkT E' K') := by ext i j; rfl
 

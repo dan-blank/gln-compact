@@ -36,13 +36,6 @@ theorem IsFiniteCharacter.exists_complex (hχ : IsFiniteCharacter (galois F) χ)
     rfl
   · rw [extendedTrace_of_notMem _ g mem, hχ.zero g mem]
 
-variable (σ) in
-include σ in
-theorem IsFiniteCharacter.isArithmetic (hχ : IsFiniteCharacter (galois F) χ) : ∃ bad, IsArithmetic bad (galois F) 0 χ := by
-  obtain ⟨ξ, level, -, rfl⟩ := hχ.exists_complex σ
-  obtain ⟨η, art, -⟩ := (SolubleTowers.art F).1 ξ level
-  exact (matches_lineOf σ level art).1
-
 section
 
 variable {n : ℕ} (ρ : AutomorphicRepresentationsGL.Cusp F (Fin n)) {ξ : CharactersWithLocalConditions.Gal F →* ℂˣ} {η : AutomorphicRepresentationsGL.Hecke F} (level : SolubleTowers.HasFiniteLevel₅ ξ) (art : AutomorphicRepresentationsGL.IsArt ξ η)

@@ -728,11 +728,6 @@ theorem deg_vPt_le (j : L.MonomialExponent N) : LocalDataAtPrime.deg (Polynomial
   rw [deg_add]
   exact Nat.le_add_right _ _
 
-theorem offPt_le (j : L.MonomialExponent N) : LocalDataAtPrime.deg (PolynomialActionHighestWeight.offPt v j).1 ≤ LocalDataAtPrime.deg j := by
-  conv_rhs => rw [← vPt_add_offPt (v := v) j]
-  rw [deg_add]
-  exact Nat.le_add_left _ _
-
 theorem vPt_supp (j : L.MonomialExponent N) : ∀ x ∈ (PolynomialActionHighestWeight.vPt v j).support, L.pl x.1 = v := fun x hx => by
   unfold PolynomialActionHighestWeight.vPt at hx
   rw [Finsupp.support_filter, Finset.mem_filter] at hx
@@ -1472,10 +1467,6 @@ theorem triangularDecomposition_dual_point (T : Set L.V) (θ : L.G N ≃* L.G N)
     rw [hθe, hy, hy, heq]
 end loc
 
-theorem decD : DeepTriangularDecomposition.DecompositionDuality := by
-  intro p _ O E _ _ _ _ _ _ _ ϖ L hO N T θ δ y y' u hθ h
-  exact triangularDecomposition_dual_point T θ δ y y' u hθ h
-
 theorem decU : DeepTriangularDecomposition.DecompositionUniqueness₃ := by
   intro p _ O E _ _ _ _ _ _ _ ϖ L hO N δ y y₁ y₂ u₁ u₂ h₁ h₂
   have hinj : Function.Injective (algebraMap O E) := by
@@ -1574,8 +1565,6 @@ section
 
 namespace Classicality
 namespace DeepTriangularDecomposition
-theorem decD_holds : DecompositionDuality := TriangularDecomposition.decD
-theorem decU_holds : DecompositionUniqueness₃ := TriangularDecomposition.decU
 theorem conj_holds : Conj := DualProductConjugation.conj
 end DeepTriangularDecomposition
 end Classicality
@@ -1747,16 +1736,6 @@ theorem piKronecker_one₂ : kr (fun i => (1 : Matrix (Fin (D i)) (Fin (D i)) R)
   · rw [if_neg h]
     obtain ⟨i, hi⟩ := Function.ne_iff.1 h
     exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
-
-theorem piKronecker_map (f : R →+* S) (A : ∀ i, Matrix (Fin (D i)) (Fin (D i)) R) :
-    (kr A).map f = kr fun i => (A i).map f := by
-  ext a b
-  simp [piKronecker_apply, map_prod]
-
-theorem piKronecker_smul (c : ι → R) (A : ∀ i, Matrix (Fin (D i)) (Fin (D i)) R) :
-    kr (fun i => c i • A i) = (∏ i, c i) • kr A := by
-  ext a b
-  simp [piKronecker_apply, Finset.prod_mul_distrib]
 
 def krH {M : Type} [Monoid M] (eq : Fin (Fintype.card (∀ i, Fin (D i))) ≃ (∀ i, Fin (D i)))
     (T : ∀ i, M →* Matrix (Fin (D i)) (Fin (D i)) R) :
@@ -2056,23 +2035,6 @@ def MinRepD : Prop := ∀ (O E : Type) [CommRing O] [IsDomain O] [IsDiscreteValu
       ∀ c, ((∏ i, u i ^ μ i : Oˣ) : O) * MvPolynomial.eval y' (q c) = ∑ c', T₀ g c c' * MvPolynomial.eval y (q c')) ∧
     DefiniteUnitaryGroup.IsHighestWeightRep (fun i => μ i.rev) ξ ∧ R * R' = 1 ∧ R' * R = 1 ∧
     ∀ g : GL (Fin N) E, (T g).map ιc * R = R * ξ (Matrix.GeneralLinearGroup.map ιc g)
-def LatticeAndAlgebraicAction : Prop := ∀ (O E : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field E] [Algebra O E]
-  [IsFractionRing O E] (N k : ℕ) (μ : Fin N → ℤ), (∀ i j : Fin N, i < j → μ i + k ≤ μ j) →
-  ∃ (D : ℕ) (q : Fin D → MvPolynomial {x : Fin N × Fin N // x.1 < x.2} O) (T : GL (Fin N) E →* Matrix (Fin D) (Fin D) E),
-    LinearIndependent O q ∧ (∀ j, hdeg j ≤ k → MvPolynomial.monomial j 1 ∈ Submodule.span O (Set.range q)) ∧
-    PolynomialActionIdentity μ q T ∧ IsIntegralOnIntegralPoints (O := O) T ∧ IsComplexFormBasis (E := E) μ q
-def T0Part : Prop := ∀ (O E : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field E] [Algebra O E]
-  [IsFractionRing O E] (t : Eˣ) (π : O), algebraMap O E π = t → ¬ IsUnit π → ∀ (N k : ℕ) (μ : Fin N → ℤ),
-  (∀ i j : Fin N, i < j → μ i + k ≤ μ j) → ∀ (D : ℕ) (q : Fin D → MvPolynomial {x : Fin N × Fin N // x.1 < x.2} O)
-  (T : GL (Fin N) E →* Matrix (Fin D) (Fin D) E), LinearIndependent O q →
-  (∀ j, hdeg j ≤ k → MvPolynomial.monomial j 1 ∈ Submodule.span O (Set.range q)) → PolynomialActionIdentity μ q T → IsIntegralOnIntegralPoints (O := O) T →
-  ∃ T₀ : DlP (N := N) O t →* Matrix (Fin D) (Fin D) O,
-    (∀ (g : GL (Fin N) E) (hg : g ∈ IwP O t), T g = (T₀ ⟨g, show g ∈ DlP O t from le_sup_left (a := (IwP O t).toSubmonoid) hg⟩).map (algebraMap O E)) ∧
-    (∀ (a : Fin N → ℤ) (h : diagonalZpowUnit t a ∈ DlP O t), Antitone a → T (diagonalZpowUnit t a) = ((t : E) ^ ∑ i, μ i * a i) • (T₀ ⟨_, h⟩).map (algebraMap O E)) ∧
-    ∀ (g : DlP (N := N) O t) (y y' : {x : Fin N × Fin N // x.1 < x.2} → O) (b : Matrix (Fin N) (Fin N) E) (kk : Fin N → ℤ) (u : Fin N → Oˣ),
-      (∀ i j, i < j → b i j = 0) → (∀ i, b i i = (t : E) ^ kk i * algebraMap O E (u i)) →
-      (g : GL (Fin N) E).val * (upperUnipotentMatrix y).map (algebraMap O E) = (upperUnipotentMatrix y').map (algebraMap O E) * b →
-      ∀ c, ((∏ i, u i ^ μ i : Oˣ) : O) * MvPolynomial.eval y' (q c) = ∑ c', T₀ g c c' * MvPolynomial.eval y (q c')
 def XiPart : Prop := ∀ (O E : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field E] [Algebra O E] [IsFractionRing O E] (N : ℕ)
   (μ : Fin N → ℤ), Monotone μ → ∀ (ιc : E →+* ℂ) (D : ℕ) (q : Fin D → MvPolynomial {x : Fin N × Fin N // x.1 < x.2} O)
   (T : GL (Fin N) E →* Matrix (Fin D) (Fin D) E), PolynomialActionIdentity μ q T → IsComplexFormBasis (E := E) μ q →
@@ -2080,16 +2042,6 @@ def XiPart : Prop := ∀ (O E : Type) [CommRing O] [IsDomain O] [IsDiscreteValua
     DefiniteUnitaryGroup.IsHighestWeightRep (fun i => μ i.rev) ξ ∧ R * R' = 1 ∧ R' * R = 1 ∧
     ∀ g : GL (Fin N) E, (T g).map ιc * R = R * ξ (Matrix.GeneralLinearGroup.map ιc g)
 
-theorem minRepD_of (h1 : LatticeAndAlgebraicAction) (h2 : T0Part) (h3 : XiPart) : MinRepD := by
-  intro O E _ _ _ _ _ _ t π hπ hu N k μ hμ ιc
-  obtain ⟨D, q, T, hq, hm, hA, hI, hC⟩ := h1 O E N k μ hμ
-  obtain ⟨T₀, h5, h6, h7⟩ := h2 O E t π hπ hu N k μ hμ D q T hq hm hA hI
-  have hmono : Monotone μ := fun i j hij => by
-    rcases hij.lt_or_eq with h | h
-    · have := hμ i j h; omega
-    · rw [h]
-  obtain ⟨ξ, R, R', h8, h9, h10, h11⟩ := h3 O E N μ hmono ιc D q T hA hC
-  exact ⟨D, q, T, T₀, ξ, R, R', hq, hm, hA, hI, h5, h6, h7, h8, h9, h10, h11⟩
 end IntegralMinorAction
 end Classicality
 
@@ -2924,9 +2876,6 @@ namespace IntegralMinorAction
 
 theorem xiPart_holds (hH : PolynomialActionHighestWeight.MinorModelIrreducible) : XiPart := xiPart_of TransposeContragredient.xiCon_holds hH RepresentationAgreement.agree_holds
 
-theorem minRepD_holds (h1 : LatticeAndAlgebraicAction) (h2 : T0Part) (hH : PolynomialActionHighestWeight.MinorModelIrreducible) : MinRepD :=
-  minRepD_of h1 h2 (xiPart_holds hH)
-
 end IntegralMinorAction
 end Classicality
 
@@ -3524,14 +3473,6 @@ theorem mono_of (N k : ℕ) (μ : Fin N → ℤ) (hμ : ∀ i j : Fin N, i < j �
   · have := hμ i j h; omega
   · rw [h]
 
-theorem tPart_of (hF : LatFree) (hM : MonoLat) (hA : ActLat) (hC : ComplexLatticeBasis) : LatticeAndAlgebraicAction := by
-  intro O E _ _ _ _ _ _ N k μ hμ
-  have := infinite_frac O E
-  obtain ⟨D, q, hq, hs⟩ := hF O N (MinorMonomialLattice.wMult fun i => μ i.rev)
-  obtain ⟨T, hT1, hT2⟩ := hA O E N μ (mono_of N k μ hμ) D q hq hs
-  refine ⟨D, q, T, hq, fun j hj => ?_, hT1, hT2, hC O E N μ D q hq hs⟩
-  rw [hs]
-  exact hM O E N k _ (wMult_ge N k μ hμ) j hj
 end MonotoneWeightAssembly
 end Classicality
 end
@@ -4085,10 +4026,6 @@ theorem minorRepresentation_of_action_lattice (hA : ActLat) (hC : ComplexLattice
   obtain ⟨T₀, h5, h6, h7⟩ := CompactTorusPart.t0PartS_of hW hT O E t π hπ hu N k μ hμ D q T hq hs hm hT1 hT2
   obtain ⟨ξ, R, R', h8, h9, h10, h11⟩ := hX O E N μ hmono ιc D q T hT1 (hC O E N μ D q hq hs)
   exact ⟨D, q, T, T₀, ξ, R, R', hq, hm, hT1, hT2, h5, h6, h7, h8, h9, h10, h11⟩
-theorem minorRepresentation_of_free_monomial_lattice (hF : LatFree) (hM : MonoLat) (hA : ActLat) (hC : ComplexLatticeBasis) (hW : IwahoriTorusExponent) (hT : TorInt)
-    (hX : XiPart) : MinRepD :=
-  minorRepresentation_of_action_lattice hA hC hW hT hX
-
 theorem minRepD_of_open (hA : ActLat) (hC : ComplexLatticeBasis) (hW : IwahoriTorusExponent) (hX : XiPart) : MinRepD :=
   minorRepresentation_of_action_lattice hA hC hW TorusIntegrality.torInt_holds hX
 end MinorRepresentationAssembly

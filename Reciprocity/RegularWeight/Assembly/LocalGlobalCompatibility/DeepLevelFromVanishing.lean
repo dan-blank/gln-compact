@@ -20,6 +20,4 @@ theorem parahoricGaloisLift_van (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.
     (AutomorphicCohomology.liftN'_of IwahoriModel.VC.localUnitaryEmbedding_exists (AutomorphicCohomology.lifts_of_van hV).2.2.2.1)
 theorem deepLevelInteriorClasses_of_vanishing (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) (hL : ParahoricEigenvectorLocalData) : ∀ n, 0 < n → DeepLevelInteriorClasses n :=
   dIntXOf_holds (intLoG_van hV) satakeSiegelParahoric_holds (fun [IwahoriModel.Rank] => parahoricGaloisLift_van hV hL parahoricGaloisLift_implication_holds) (unitaryParahoricActionExists_of (parOf_holds kOneOperatorsCommute_holds₂)) IntegralDuality.finTop_holds geometricDatumTaylorWiles_holds
-theorem deepLevelAllClasses_of_vanishing (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) (hL : ParahoricEigenvectorLocalData)  : ∀ n, 0 < n → DeepLevelAllClasses n :=
-  deepXOf_holds flagStabiliserKilledByPower_main (deepLevelInteriorClasses_of_vanishing hV hL) IntegralDuality.bdK nilI_holds IntegralDuality.shP IntegralDuality.partGL flagStd_holds
 end WeightedShifting

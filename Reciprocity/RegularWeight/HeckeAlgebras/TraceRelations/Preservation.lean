@@ -473,13 +473,6 @@ theorem preservesTraceRelation_diamond {Jl : LvJ L m} {ix : ∀ n, 𝒬.I n → 
   rw [smul_toZ, smul_toZ, Pk₂.hC.dia, smul_toZ, mul_assoc, mul_assoc, ← map_mul, ← map_mul,
     (comm_y Λ₂ n y (hRY Y hY y hy) z).eq]
 end
-theorem relationsCommuteWithIwahoriTrace_of_torusOperators (hT : IwahoriTorusOperators.TorusOperatorsPreserveIwahoriTrace) : IwahoriTrace.RelationsCommuteWithIwahoriTrace := by
-  intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc
-    n z
-  have ht := hT L m l q h U Λ 𝒬 Jl S ix O A 𝒢 σ J η c Pk P jp hm hG hJ hA hη hl Λ₂ 𝒬₂ ix₂ c₂ Pk₂ hD hG₂ hκ hix hcp hc n
-  exact LaurentTracePreservation.preservesTraceRelation_diamond_sub_one_sub (R := IwahoriTrace.IsRepI Λ₂ m n) (preservesTraceRelation_scalar _) (preservesTraceRelation_diamond hG hG₂ _ fun Y hY y hy => (hY.1 y hy).2)
-    (fun z => (ht z).1) (fun z => (ht z).2) (fun i b a => (hc n i b a).1) z
-
 end IwahoriRelationsPreservation
 end Classicality
 end
@@ -788,14 +781,6 @@ variable {L : Fld} [NumberField L] [IsCMField L] {l q : ℕ} {U : Ultrafilter �
 theorem exists_addMonoidHom_eq_traceMap (hD : IsDbl Λ Λ₂) (J : Ideal A) (n : ℕ) (X : ModuleCat.{0} A) :
     ∃ f : CoefficientReduction Λ₂ J n X →+ CoefficientReduction Λ J n X, ∀ a, f a = TraceMapCharacterisation.xc hD J n X a :=
   castHom J X (congrFun hD.κ n)
-theorem coeffReductionMap_sum (hD : IsDbl Λ Λ₂) (J : Ideal A) (n : ℕ) (X : ModuleCat.{0} A) {ι : Type} (s : Finset ι)
-    (f : ι → CoefficientReduction Λ₂ J n X) : TraceMapCharacterisation.xc hD J n X (∑ i ∈ s, f i) = ∑ i ∈ s, TraceMapCharacterisation.xc hD J n X (f i) := by
-  obtain ⟨g, hg⟩ := exists_addMonoidHom_eq_traceMap hD J n X
-  simp only [← hg]; exact map_sum g f s
-theorem xc_multiset_sum (hD : IsDbl Λ Λ₂) (J : Ideal A) (n : ℕ) (X : ModuleCat.{0} A) {ι : Type} (s : Multiset ι)
-    (f : ι → CoefficientReduction Λ₂ J n X) : TraceMapCharacterisation.xc hD J n X (s.map f).sum = (s.map fun i => TraceMapCharacterisation.xc hD J n X (f i)).sum := by
-  obtain ⟨g, hg⟩ := exists_addMonoidHom_eq_traceMap hD J n X
-  simp only [← hg]; rw [map_multiset_sum, Multiset.map_map]; rfl
 end
 section
 variable {F : Type} [Field F] [NumberField F] {q m : ℕ} {w : Fin (q + q) → IsDedekindDomain.HeightOneSpectrum (𝓞 F)}

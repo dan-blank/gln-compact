@@ -1,9 +1,0 @@
-import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.Main
-import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.NumberFieldsOfDeRham
-
-namespace ReciprocityAllWeights.EtaleCohomologyOfVarieties
-
-theorem jannsenOverNumberFields (del : DelignePurity) : JannsenOverNumberFields :=
-  jannsenOverNumberFields_of_deRham cohomologyIsDeRham del
-
-end ReciprocityAllWeights.EtaleCohomologyOfVarieties

@@ -18,23 +18,8 @@ section
 
 variable {Λ : ι → DepthSpace} {D : c.DepthLimit Λ Λ'} {G : ∀ i, Ground (Λ i)} (L : c.GroundLimit D G G')
 
-theorem copy (k : κ) :
-    c.EmbeddingLimit L.toBundleLimit L.toBundleLimit (fun i => (G i).copy k) (G'.copy k) := L.rename _
-
 theorem copy₂ {k l : κ} (h : k ≠ l) :
     c.EmbeddingLimit L.toBundleLimit L.toBundleLimit (fun i => (G i).copy₂ h) (G'.copy₂ h) := L.rename _
-
-theorem tensorOn (f g h) : c.TensorLimit L.toBundleLimit L.toBundleLimit L.toBundleLimit
-    (fun i => (G i).tensorOn f g h) (G'.tensorOn f g h) := L.tensor.map (L.rename _)
-
-theorem split (s : Set κ) : c.TensorLimit L.toBundleLimit L.toBundleLimit L.toBundleLimit
-    (fun i => (G i).split s) (G'.split s) := L.tensorOn _ _ _
-
-theorem on {S S'} (l : L.SubLim S S') (h : ∀ᶠ i in c.filter, (G i).IsSupportedOnFactors s (S i)) : G'.IsSupportedOnFactors s S' :=
-  fun f hf => ((L.rename f).sub l).eq l (h.mono fun _ h => h f hf)
-
-theorem latOn {Y Y'} (l : L.LatLim Y Y') (h : ∀ᶠ i in c.filter, (G i).LatOn s (Y i)) : G'.LatOn s Y' :=
-  fun f hf => ((L.rename f).lat l).eq l (h.mono fun _ h => h f hf)
 
 include L in
 theorem exists_isIteratedLimit_comp_eq {Λ₁ : DepthSpace} {G₁ : Ground Λ₁} (χ : DepthHom Λ₀ Λ₁) (φ : ∀ i, DepthHom Λ₀ (Λ i))
@@ -77,8 +62,6 @@ variable [c.IsBddBelow] (S : G₀.Sub)
 @[simp] theorem constLimit_tensor_left : L.old (G₀.tensor.left S) = G'.tensor.left (L.old S) := L.tensor.constLimit_left_of_tensorLimit S
 
 @[simp] theorem constLimit_tensor_right : L.old (G₀.tensor.right S) = G'.tensor.right (L.old S) := L.tensor.constLimit_right_of_tensorLimit S
-
-theorem on_limit_image {S : G₀.Sub} (h : G₀.IsSupportedOnFactors s S) : G'.IsSupportedOnFactors s (L.old S) := L.on (L.subLim_constLimit S) (.of_forall fun _ => h)
 
 end Scales.GroundLimit
 

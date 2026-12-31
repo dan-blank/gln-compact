@@ -562,15 +562,6 @@ theorem World.redInd (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Cal
     W.RedInd k :=
   InducedIrreducibility.ofCm W k fun hG hy => InducedIrreducibility.cmGoal True W B H L K R k hG hy
 
-theorem World.redInd0 (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) (R : W.Red) (k : Kind) :
-    W.RedInd0 k := by
-  intro hG hy0 p n _ F ι μ ρ hN hn hg ⟨hi, hr⟩
-  have hy : InducedIrreducibility.Hyp False W k := fun p n _ F ι μ ρ hN hn hg ⟨hi, _, hm⟩ => hy0 p n F ι μ ρ hN hn hg ⟨hi, hm⟩
-  obtain ⟨hK, hF⟩ := hN
-  rcases hF with hF | hF
-  · exact InducedIrreducibility.trCase False W k hy p n F ι μ ρ hF ⟨hK, Or.inl hF⟩ hn hg hi False.elim
-  · exact InducedIrreducibility.cmGoal False W B H L K R k hG hy p n F ι μ ρ ⟨hK, hF⟩ hn hg hi False.elim hr
-
 end RegularReciprocity
 
 end

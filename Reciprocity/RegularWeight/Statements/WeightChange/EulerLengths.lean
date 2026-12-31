@@ -70,10 +70,6 @@ def DeltaFunctor.Van (𝔭 : Ideal T) [𝔭.IsPrime] (a : Ob) : Prop := ∀ j, l
 end
 
 namespace T
-def EulerLengthAdditivity : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (𝔭 : Ideal T) [𝔭.IsPrime] (a b c : Ob),
-  𝒦.Ses a b c → ((𝒦.Fin 𝔭 a → 𝒦.Fin 𝔭 c → 𝒦.Fin 𝔭 b) ∧ (𝒦.Fin 𝔭 a → 𝒦.Fin 𝔭 b → 𝒦.Fin 𝔭 c) ∧
-    (𝒦.Fin 𝔭 b → 𝒦.Fin 𝔭 c → 𝒦.Fin 𝔭 a)) ∧
-  (𝒦.Fin 𝔭 a → 𝒦.Fin 𝔭 b → 𝒦.Fin 𝔭 c → 𝒦.chi 𝔭 b = 𝒦.chi 𝔭 a + 𝒦.chi 𝔭 c)
 def DeltaFunctorVanishing : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunctor T Ob) (𝔭 : Ideal T) [𝔭.IsPrime] (a b c : Ob),
   (𝒦.Van 𝔭 a → 𝒦.Fin 𝔭 a ∧ 𝒦.chi 𝔭 a = 0) ∧
   (𝒦.Ses a b c → (𝒦.Van 𝔭 a → 𝒦.Van 𝔭 c → 𝒦.Van 𝔭 b) ∧ (𝒦.Van 𝔭 a → 𝒦.Van 𝔭 b → 𝒦.Van 𝔭 c) ∧
@@ -338,20 +334,6 @@ abbrev PatchedFunctor.FiniteSlopeCohomology (𝔇 : PatchedFunctor A Δ Tp U) (n
   ((𝔇.D n a).cone (𝔇.phi n t u a)).H j
 abbrev PatchedFunctor.FiniteSlopeUltraproduct (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (a : FiniteCoefficientModule A Δ) (j : ℕ) : Type :=
   UPr U 𝔇.H fun n => 𝔇.FiniteSlopeCohomology n t u a j
-def PatchedFunctor.inducedConeMap (𝔇 : PatchedFunctor A Δ Tp U) (n : ℕ) (t : Tp) (u : A) {a b : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) :
-    NonnegCochainMap ((𝔇.D n a).cone (𝔇.phi n t u a)) ((𝔇.D n b).cone (𝔇.phi n t u b)) :=
-  NonnegCochainMap.coneMap (𝔇.map n f) fun j v => by
-    show (𝔇.map n f).f j ((𝔇.ut n t - 𝔇.s n u) • v) = (𝔇.ut n t - 𝔇.s n u) • (𝔇.map n f).f j v
-    exact LinearMap.map_smul _ _ _
-def PatchedFunctor.UltraproductFiniteSlopeMap (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {a b : FiniteCoefficientModule A Δ} (f : FiniteCoefficientModule.Hom a b) (j : ℕ) :
-    𝔇.FiniteSlopeUltraproduct t u a j →ₗ[∀ n, 𝔇.H n] 𝔇.FiniteSlopeUltraproduct t u b j :=
-  upMap U fun n => (𝔇.inducedConeMap n t u f).hmap j
-def PatchedFunctor.FiniteQuotientLimit (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (M : ProfiniteCoefficientModule A Δ) (j : ℕ) :
-    Submodule (∀ n, 𝔇.H n) (∀ i, 𝔇.FiniteSlopeUltraproduct t u (M.q i) j) where
-  carrier := {x | ∀ i, 𝔇.UltraproductFiniteSlopeMap t u (M.tr i) j (x (i + 1)) = x i}
-  add_mem' hx hy i := by simp [hx i, hy i]
-  zero_mem' i := by simp
-  smul_mem' c x hx i := by simp [hx i]
 end
 end
 
@@ -380,17 +362,6 @@ def ProfiniteCoefficientModule.IsCokernelOfSmul (x : A) (M P : ProfiniteCoeffici
       LinearMap.map_smul], fun i => ⟨i, fun v hv => Submodule.smul_mem _ x hv⟩⟩ g
 end
 
-namespace T
-def PatchedFiniteSlopeDeltaFunctor : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Monoid Δ] (Tp : Type) [One Tp] (U : Ultrafilter ℕ)
-  (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (p : ℕ), p.Prime →
-  ∃ 𝒦 : DeltaFunctor (𝔇.Tr p) (ProfiniteCoefficientModule A Δ), 𝒦.D = 𝔇.TopDegree + 1 ∧
-    (∀ a b c, 𝒦.Ses a b c ↔ ProfiniteCoefficientModule.ShortExactExists a b c) ∧
-    (∀ (x : A) a c, ProfiniteCoefficientModule.IsCokernelOfSmul x a c → 𝒦.SesX (𝔇.alg p x) a c) ∧
-    (∀ N, SmallSl 𝔇 t u p N → ∀ j, Subsingleton (𝒦.K j N)) ∧
-    (∀ N N₀ N₁, ProfiniteCoefficientModule.ShortExactExists N₁ N N₀ → SmallSl 𝔇 t u p N₁ → (∃ i, N₀.F i = ⊥) → ∀ j, IsFiniteAfterInvertingP (𝔇.alg p) p (𝒦.K j N)) ∧
-    ∀ (M : ProfiniteCoefficientModule A Δ) (i : ℕ), M.F i = ⊥ → ∀ j, Nonempty (𝒦.K j M ≃ₗ[𝔇.Tr p]
-      LocalizedModule (Submonoid.powers ((p : ℕ) : ∀ n, 𝔇.H n)) (𝔇.FiniteSlopeUltraproduct t u (M.q i) j))
-end T
 end ChangeOfWeight
 end
 end

@@ -1010,9 +1010,6 @@ def opEnd (H : Subgroup Γ) (g : Γ) (hfin : (MulAction.orbit H (g : Γ ⧸ H)).
         ∑ᶠ c ∈ MulAction.orbit H (g : Γ ⧸ H), f.1 (x * c.out) + ∑ᶠ c ∈ MulAction.orbit H (g : Γ ⧸ H), f'.1 (x * c.out)
       exact finsum_mem_add_distrib hfin) }
 
-theorem opEnd_val (H : Subgroup Γ) (g : Γ) (hfin : (MulAction.orbit H (g : Γ ⧸ H)).Finite) (f : RightInvariantFunctions₄ H A) :
-    (opEnd (A := A) H g hfin f).1 = doubleCosetOperator₄ H H g f.1 := rfl
-
 theorem comm_tr (H : Subgroup Γ) (g : Γ) (T : Module.End ℤ (RightInvariantFunctions₄ H A)) (hT : ∀ f, (T f).1 = doubleCosetOperator₄ H H g f.1)
     (y : Γ) : Commute T (leftTranslateInvariant H y) := LinearMap.ext fun f => Subtype.ext (funext fun z => by
   show (T (leftTranslateInvariant (A := A) H y f)).1 z = (T f).1 (y * z)

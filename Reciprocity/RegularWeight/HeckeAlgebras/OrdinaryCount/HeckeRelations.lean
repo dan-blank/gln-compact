@@ -19,11 +19,6 @@ theorem adjacentTransposition_symm (i : ℕ) : (adjacentTransposition i).symm = 
   · exact Equiv.symm_swap _ _
   · rfl
 
-theorem adjacentTransposition_mul_self₂ (i : ℕ) : adjacentTransposition i * adjacentTransposition i = 1 := by
-  unfold adjacentTransposition; split_ifs
-  · exact Equiv.swap_mul_self _ _
-  · rfl
-
 theorem localPermutationMatrix_val_apply (σ : Equiv.Perm Ixh) (a b : Ixh) :
     (localPermutationMatrix₂ u σ).val a b = if a = σ b then 1 else 0 := by
   simp [localPermutationMatrix₂, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, Equiv.Perm.inv_def]
@@ -465,9 +460,6 @@ def mkB (h1 : 1 ≤ i) (h2 : i < 2 * Rank.r) (M M' : Matrix (Fin 2) (Fin 2) (Def
   ⟨emb i M, emb i M', by rw [emb_mul h1 h2, h, emb_one h1 h2], by rw [emb_mul h1 h2, mul_eq_one_comm.1 h, emb_one h1 h2]⟩
 
 theorem mkB_val (M M' : Matrix (Fin 2) (Fin 2) (DefiniteUnitaryGroup.Ew E u)) (h : M * M' = 1) : (mkB u h1 h2 M M' h).val = emb i M := rfl
-theorem mkB_inv (M M' : Matrix (Fin 2) (Fin 2) (DefiniteUnitaryGroup.Ew E u)) (h : M * M' = 1) :
-    (mkB u h1 h2 M M' h)⁻¹ = mkB u h1 h2 M' M (mul_eq_one_comm.1 h) := rfl
-
 include h1 h2 in
 theorem elementary_val_eq_emb (c : DefiniteUnitaryGroup.Ew E u) : (SimpleReflectionElementaryMatrix.ue i c : LocalGL₃ u).val = emb i !![1, c; 0, 1] := by
   refine Matrix.ext fun a b => ?_; rw [SimpleReflectionElementaryMatrix.ue_val_apply (h1 := h1) (h2 := h2)]
@@ -490,11 +482,6 @@ theorem s_emb : (localPermutationMatrix₂ u (adjacentTransposition i)).val = em
     split_ifs at this ⊢ <;> (try simp only [Fin.ext_iff] at *) <;> first | rfl | (exfalso; omega) | simp | omega
   · rw [if_neg hk]; have := fun h => hk (key.2 h)
     split_ifs at this ⊢ <;> (try simp only [Fin.ext_iff] at *) <;> first | rfl | (exact this (by omega)) | (exfalso; exact this (by omega)) | (exfalso; omega) | simp
-
-theorem lam_apply (l : ℕ) (hl : l ≠ 0) (j : ℕ) (a b : Ixh) :
-    (lam u l hl j).val a b = if a = b then (l : DefiniteUnitaryGroup.Ew E u) ^ (if a.val < j then (1 : ℤ) else 0) else 0 := by
-  show Matrix.diagonal _ a b = _
-  rw [Matrix.diagonal_apply]
 
 include h1 h2 in
 theorem lam_emb (l : ℕ) (hl : l ≠ 0) :
@@ -621,8 +608,6 @@ theorem trv_comp_of_restrict {U U₀ : Subgroup G} (hUU : U ≤ U₀) {g : G} {I
   obtain ⟨j, rfl, hj⟩ := hp w hw k hk
   exact ⟨j, hj, fun j' hj' => he (hu _ (hUU hj'))⟩
 
-theorem trv_one_of_conj_mem {U : Subgroup G} {g : G} (hg : ∀ w ∈ U, g⁻¹ * w * g ∈ U) : IsConjTransversal U g (fun _ : Unit => (1 : G)) :=
-  ⟨fun _ => U.one_mem, fun w hw => ⟨(), by simpa using hg w hw, fun _ _ => rfl⟩⟩
 end abs
 
 variable [Rank] {E : Type} [Field E] [NumberField E] {u : AutomorphyLiftingStatement.Pl E} {l : ℕ} {hl : l ≠ 0}

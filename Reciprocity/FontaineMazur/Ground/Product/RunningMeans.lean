@@ -38,12 +38,6 @@ theorem map_runningMean {j : X → Y} (hj : IsConeEmbedding j) (ξ : ℕ → X) 
     j (runningMean ξ n) = runningMean (fun k => j (ξ k)) n := by
   rw [runningMean, hj.map_smul, map_runningSum hj, runningMean]
 
-theorem sum_inner_le_inner_runningSum (z : X) (ξ : ℕ → X) (n : ℕ) :
-    ∑ k ∈ Finset.range n, ⟪z, ξ k⟫ ≤ ⟪z, runningSum ξ n⟫ := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, runningSum_succ]; linarith [inner_add_inner_le z (runningSum ξ n) (ξ n)]
-
 theorem dist_runningSum_le (ξ ξ' : ℕ → X) (n : ℕ) :
     dist (runningSum ξ n) (runningSum ξ' n) ≤ ∑ k ∈ Finset.range n, dist (ξ k) (ξ' k) := by
   induction n with
@@ -125,12 +119,6 @@ theorem atLeast_induction {p : L → Prop} (bot : p ⊥) (top : p ⊤) (sup : �
     have ih := ih fun k _ => h k (by omega)
     rw [atLeast_succ]; exact sup _ _ (ih _) (inf _ _ (ih _) (h n (by omega)))
 
-theorem map_atLeast {M : Type*} [Lattice M] [BoundedOrder M] (f : BoundedLatticeHom L M) (n j : ℕ) :
-    f (atLeast V n j) = atLeast (fun k => f (V k)) n j := by
-  induction n generalizing j with
-  | zero => cases j <;> simp
-  | succ n ih => simp [atLeast_succ, ih]
-
 variable {V} in
 theorem sum_le_sum_atLeast {p : L → Prop} (bot : p ⊥) (top : p ⊤) (sup : ∀ a b, p a → p b → p (a ⊔ b))
     (inf : ∀ a b, p a → p b → p (a ⊓ b)) {f : L → ℝ} (hf : ∀ a b, p a → p b → f a + f b ≤ f (a ⊔ b) + f (a ⊓ b))
@@ -210,10 +198,6 @@ theorem inner_runningSum_indicator (V : ℕ → L) (n : ℕ) (y : RealFiltration
     ⟪runningSum (fun k => RealFiltration.indicator (V k)) n, y⟫ =
       ∑ j ∈ Finset.range n, ⟪RealFiltration.indicator (atLeast V n (j + 1)), y⟫ := by
   rw [inner_eq_lovasz, lovasz_runningSum_indicator]; simp [inner_indicator_bot]
-
-theorem mean_runningSum (ξ : ℕ → RealFiltration L) (n : ℕ) :
-    (runningSum ξ n).mean = ∑ k ∈ Finset.range n, (ξ k).mean := by
-  induction n <;> simp [runningSum_succ, mean_coneAdd, Finset.sum_range_succ, *]
 
 end Steps
 

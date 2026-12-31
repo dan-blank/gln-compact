@@ -19,14 +19,6 @@ variable {u : ℝ} {D E N : ℝ → ℝ}
 theorem pairing_translate (a : ℝ) (D : ℝ → ℝ) (u : ℝ) : pairing (translate a D) u = exp a * pairing D (u - a) := by
   simp only [pairing, finiteTerm_translate, archTerm_translate, mul_add]
 
-theorem pairing_reflect (D : ℝ → ℝ) (u : ℝ) : pairing (reflect D) u = exp u * pairing D (-u) := by
-  rw [pairing, pairing, archTerm_reflect, mul_add, finiteTerm, finiteTerm, ← tsum_mul_left (a := exp (-u))]
-  congr with n
-  obtain rfl | pos := n.eq_zero_or_pos
-  · simp
-  simp only [reflect, neg_add', show -(u - log n) = -u + log n by ring, exp_add, exp_sub, exp_log (Nat.cast_pos.2 pos)]
-  field
-
 theorem pairing_add (hD : IsSmooth D) (hE : IsSmooth E) (u : ℝ) : pairing (D + E) u = pairing D u + pairing E u := by
   simp only [pairing, finiteTerm_add hD.regular hE.regular,
     archTerm_add hD.regular hE.regular (hD.differentiable u) (hE.differentiable u)]
@@ -34,14 +26,6 @@ theorem pairing_add (hD : IsSmooth D) (hE : IsSmooth E) (u : ℝ) : pairing (D +
 
 theorem pairing_sub (hD : IsSmooth D) (hE : IsSmooth E) (u : ℝ) : pairing (D - E) u = pairing D u - pairing E u := by
   rw [eq_sub_iff_add_eq, ← pairing_add (hD.sub hE) hE, sub_add_cancel]
-
-theorem pairing_sum {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, IsSmooth (D i)) (u : ℝ) :
-    pairing (∑ i ∈ s, D i) u = ∑ i ∈ s, pairing (D i) u := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s hi ih =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.sum_cons, Finset.sum_cons, pairing_add h.1 (.sum s h.2), ih h.2]
 
 theorem finiteTerm_le_pairing (h0 : 0 ≤ D) (h : D u = 0) : finiteTerm D u ≤ pairing D u :=
   le_add_of_nonneg_right (archTerm_nonneg h0 h)
@@ -217,53 +201,6 @@ theorem Converges.tendsto_form {ι : Type*} {F G : ι → ℝ → ℝ} {l : Filt
   refine (((hF.tendsto_deg.mul hG.tendsto_wt).add (hF.tendsto_wt.mul hG.tendsto_deg)).sub
     ((hF.tendsto_polar hG).const_mul 2)).congr' ?_
   filter_upwards [hF.eventually_regular, hG.eventually_regular] with i h h' using (form_eq h h').symm
-
-theorem exists_abs_primeTerm_le_exp_half {p : ℕ} (hp : 2 ≤ p) : ∃ K ≥ 0, ∀ (D : ℝ → ℝ) (C : ℝ),
-    (∀ v, |D v| ≤ C * exp (-(1 / 2) * v)) → ∀ u, |primeTerm p D u| ≤ K * C * exp (u / 2) := by
-  have pos : 0 < log p := log_pos (mod_cast hp)
-  have geometric : Summable fun i : ℕ => exp (-(log p / 2)) ^ (i + 1) :=
-    (summable_nat_add_iff 1).2 (summable_geometric_of_lt_one (exp_nonneg _) (by simpa))
-  refine ⟨2 * log p * ∑' i : ℕ, exp (-(log p / 2)) ^ (i + 1), by positivity, fun D C h u => ?_⟩
-  rw [primeTerm, ← tsum_mul_left, ← norm_eq_abs]
-  refine tsum_of_norm_bounded (((geometric.hasSum.mul_left _).mul_right _).mul_right _) fun i => ?_
-  have power : (p : ℝ) ^ (i + 1) = exp ((i + 1 : ℕ) * log p) := by rw [exp_nat_mul, exp_log (by positivity)]
-  grw [norm_eq_abs, abs_mul, abs_add_le, abs_div, h, h, power, abs_exp, abs_of_pos (by positivity), ← exp_nat_mul]
-  calc _ = log p * C * (exp (u + -(1 / 2) * (u + (i + 1) * log p)) +
-        exp (u + -(1 / 2) * (u - (i + 1) * log p) - (i + 1 : ℕ) * log p)) := by rw [exp_sub, exp_add, exp_add]; ring
-    _ = 2 * log p * C * exp ((i + 1 : ℕ) * -(log p / 2) + u / 2) := by push_cast; ring_nf
-    _ ≤ _ := by rw [exp_add]; linarith
-
-theorem exists_abs_primeForm_le {p : ℕ} (hp : 2 ≤ p) (C : ℝ) : ∃ K, ∀ D E : ℝ → ℝ, (∀ u, |D u| ≤ C * envelope u) → Regular E →
-    |primeForm p D E| ≤ K * weilNorm E := by
-  obtain ⟨K, K0, hK⟩ := exists_abs_primeTerm_le_exp_half hp
-  refine ⟨K * C, fun D E hD hE => ?_⟩
-  have C0 : 0 ≤ C := nonneg_of_mul_nonneg_left ((abs_nonneg _).trans (hD 0)) (envelope_pos 0)
-  have h₁ : Integrable fun u => |E u| := hE.abs.integrable
-  have h₂ : Integrable fun u => exp u * |E u| := hE.abs.integrable_exp_mul
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (sqrt_nonneg _)) (by positivity))
-  rw [← integral_add h₁ h₂, ← integral_const_mul, ← norm_eq_abs]
-  refine norm_integral_le_of_norm_le ((h₁.add h₂).const_mul _) (.of_forall fun u => ?_)
-  have : 2 * exp (u / 2) ≤ 1 + exp u := by simpa using two_mul_exp_half_mul_le 0 u
-  grw [norm_eq_abs, abs_mul, hK D C (fun v => by grw [hD, envelope_le_exp (σ := -(1 / 2)) (by norm_num)]),
-    show exp (u / 2) ≤ 1 + exp u by linarith [exp_pos (u / 2)]]
-  linarith
-
-theorem Converges.tendsto_primeForm {ι : Type*} {F G : ι → ℝ → ℝ} {l : Filter ι} {C : ℝ} {p : ℕ}
-    (hF : Converges F l D) (hG : Converges G l E) (hC : ∀ᶠ i in l, ∀ u, |F i u| ≤ C * envelope u) (hp : 2 ≤ p) :
-    Tendsto (fun i => primeForm p (F i) (G i)) l (𝓝 (primeForm p D E)) := by
-  have hD := hF.regular
-  have hE := hG.regular
-  obtain ⟨B, hB⟩ := hG.regular
-  obtain ⟨K, hK⟩ := exists_abs_primeForm_le hp C
-  obtain ⟨K', hK'⟩ := exists_abs_primeForm_le hp B
-  refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero' (.of_forall fun _ => norm_nonneg _) ?_
-    (by simpa only [mul_zero, add_zero] using (hG.3.const_mul K).add (hF.3.const_mul K')))
-  filter_upwards [hF.eventually_regular, hG.eventually_regular, hC] with i f g le
-  refine le_of_eq_of_le (congrArg _ ?_) (norm_add_le_of_le (E := ℝ) (hK _ _ le (g.sub hE)) (hK' _ _ hB.abs_le (f.sub hD)))
-  have h₁ := primeForm_add_right f (g.sub hE) hE hp
-  have h₂ := primeForm_add_left (f.sub hD) hD hE hp
-  rw [sub_add_cancel] at h₁ h₂
-  linarith [primeForm_comm hE (f.sub hD) hp]
 
 theorem exists_Q_block_le : ∃ K > 0, ∀ a, ∀ h ∈ Ioc (0 : ℝ) 1,
     Q (block a (a + h)) ≤ K * exp a * h * (1 - log h) := by

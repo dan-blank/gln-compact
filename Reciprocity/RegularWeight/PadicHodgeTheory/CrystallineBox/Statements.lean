@@ -121,15 +121,6 @@ def CrystallineAnyWeight : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : C
   P.IsRegularAlgebraicConjSelfDual → P.Wt a → IsRep (Gal k) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) →
   (∀ᶠ w in cofinite, ∀ v : UnitarySimilitudeShimura.Over k w, UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r (NormalizedHeckePolynomial (n + 1) w (AutomorphicTensorProduct.sat (P.loc w)))) →
   ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), w ∈ ovP k p → (P.loc w).Sph → _root_.Crystallinity.IsCrystallineInWeightRange ι a v.P r
-def CrystallineDefiniteGroup : Prop := AllL fun k _ _ p _ ι => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y (r : Rep (n + 1) (Ol p)) (lo hi : ℤ), 0 < n →
-  IsLargeCMField k (n + 1) → (∀ w ∈ ovP k p, cP (E := k) w ≠ w) → IsIrreducibleSubrepresentation D.M Y → IsSphericalAtInertPlaces D.q D.M Y →
-  IsRep (Gal k) r → AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal k) (gen r) →
-  (∀ᶠ w in cofinite, ∀ (v : UnitarySimilitudeShimura.Over k w) ρ, cP w ≠ w → IsSplitLocalComponent D.q D.M Y w ρ → ρ.Sph →
-    UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v.P r (NormalizedHeckePolynomial (n + 1) w (AutomorphicTensorProduct.sat ρ))) →
-  (∀ τ, lo ≤ l.a τ (Fin.last n) ∧ l.a τ 0 + n ≤ hi) →
-  ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w), w ∈ ovP k p → (∃ ρ, IsSplitLocalComponent D.q D.M Y w ρ ∧ ρ.Sph) →
-    (∃ w₀ ∈ ovP k p, w₀ ≠ w ∧ w₀ ≠ cP w) → AutomorphyLifting.X.IsCrystallineWeightsIn (n + 1) lo hi k v.P r
-def CrystallineDefiniteGroupOf : Prop := SpectralInputs → ConjugatePlaceComponent → Up → _root_.Crystallinity.FsE → WeakGaloisRepresentationsOfCuspForms → CrystallineAnyWeight → CrystallineSemisimpleLimit → CrystallineDefiniteGroup
 end aut
 end FramedDeformation.CrystallineBox
 end

@@ -57,13 +57,6 @@ def SphericalGenerationOverTorus : Prop := ∀ (K : Type) [Field K] (L : Discret
       thM L R p.1 - (L.q : A) • thM L R p.2).prod ^ N) x ∈
     Submodule.span A {y | ∃ a ∈ Submonoid.closure {u | ∃ j ≤ m, u = iwahoriOperatorU₂ L R j ∨ u = Ring.inverse (iwahoriOperatorU₂ L R j)},
       ∃ x' : M, y = a (R.rho (fun g => open Classical in if g ∈ integralGL₂ L m then 1 else 0) x')}
-def SatakeBernsteinForm : Prop := ∀ (K : Type) [Field K] (L : DiscretelyValuedFieldData K) (m : ℕ) (A : Type) [CommRing A] (M : Type)
-  [AddCommGroup M] [Module A M] (R : HeckeRingModule (iwahoriSubgroup L m) A M), IsUnit (L.q : A) → ∀ k ≤ m, ∀ x' : M,
-  let x := R.rho (fun g => open Classical in if g ∈ integralGL₂ L m then 1 else 0) x'
-  ((L.q : A) ^ (k * (k - 1) / 2)) • R.rho (doubleCosetIndicator₃ (integralGL₂ L m) (uniformizerCocharacter L m k)) x =
-    ((∏ i ∈ Finset.range m, ∑ j ∈ Finset.range (i + 1), L.q ^ j : ℕ) : A) •
-      ∑ S ∈ (Finset.range m).powersetCard k, (S.toList.map (thM L R)).prod x
-
 def IwahoriHyperspecialComparison : Prop := ∀ (p : ℕ) [Fact p.Prime] (A Γ 𝒢 Δ Tp Δ' Tp' Y : Type) [CommRing A] [IsLocalRing A] [Group Γ] [Group 𝒢]
   [Monoid Δ] [One Tp] [Monoid Δ'] [One Tp'] [MulAction Γ Y] (U : Ultrafilter ℕ) (R : ℕ → Type) [∀ n, CommRing (R n)]
   (𝒳 : PrimeToPFunctor A Γ U R) (P : HeckeMonoidDatum Γ 𝒢 Tp) (P' : HeckeMonoidDatum Γ 𝒢 Tp') (𝒜 ℬ : IntegralDuality.InvariantDownwardFamily Γ Y) (e : P.Δ ≃* Δ) (e' : P'.Δ ≃* Δ')
@@ -90,19 +83,6 @@ def IwahoriHyperspecialComparison : Prop := ∀ (p : ℕ) [Fact p.Prime] (A Γ �
   (∀ v, ∀ k ≤ m, u v k ≠ 0) → (∀ v, ∀ a < m, ∀ b < m, a ≠ b → θ v a ≠ ((L v).q : Ql p) * θ v b) →
   ∀ r : ∀ n, R n, (fun n => φ' n (MvPolynomial.C (r n))) ∈ 𝔇'.PatchedCohomologyAnnihilator₂ V' →
     z (algebraMap (∀ n, 𝔇.H n) (𝔇.Tr p) fun n => φ n (MvPolynomial.C (r n))) = 0
-end T
-end ChangeOfWeight
-end
-end
-section
-
-noncomputable section
-namespace ChangeOfWeight
-namespace T
-def HeckeOperatorOne : Prop := ∀ (A Γ 𝒢 Δ Tp Y : Type) [CommRing A] [Group Γ] [Group 𝒢] [Monoid Δ] [One Tp] [MulAction Γ Y]
-  (U : Ultrafilter ℕ) (R : ℕ → Type) [∀ n, CommRing (R n)] (𝒳 : Classicality.PrimeToPFunctor A Γ U R) (P : Classicality.HeckeMonoidDatum Γ 𝒢 Tp)
-  (𝒜 ℬ : IntegralDuality.InvariantDownwardFamily Γ Y) (e : P.Δ ≃* Δ) (𝔇 : PatchedFunctor A Δ Tp U) φ ε, Classicality.IsPatchedFunctor 𝒳 P 𝒜 ℬ e 𝔇 φ ε → (P.t 1 : 𝒢) = 1 →
-  ∀ n (a : FiniteCoefficientModule A Δ) j (v : (𝔇.D n a).X j), (𝔇.I ^ 𝔇.κ n • ⊤ : Submodule A a.X) = ⊥ → 𝔇.ut n 1 • v = v
 end T
 end ChangeOfWeight
 end

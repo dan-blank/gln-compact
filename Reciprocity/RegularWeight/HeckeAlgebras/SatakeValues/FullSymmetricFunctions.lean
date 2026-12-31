@@ -166,11 +166,8 @@ open scoped Classical
 noncomputable section
 namespace Classicality
 namespace ResidualTorusValueMain
-open T UnitTorsionStatements SmallGenerators ResidualTorusValues BlockSymmetricValues SmallDeterminantReduction WeightSpaceBounds
-theorem blockValuesMulEsymmOf_holds : BlockValuesMulEsymmOf := FullSymmetricValues.blockValuesMulEsymmOf_holds
+open T UnitTorsionStatements SmallGenerators ResidualTorusValues BlockSymmetricValues WeightSpaceBounds
 theorem residualTorusValueOf_of (hD : BlockDeterminantSmallOf) : ResidualTorusValueOf := ResidualTorusValueProof.residualTorusValueOf_of FullSymmetricValues.blockValuesMulEsymmOf_holds hD
-theorem residualTorusValueOfFinite_of (hD : BlockDeterminantSmallOfFinite) : ResidualTorusValueOfFinite := fun a b c d e f g h k =>
-  ResidualTorusValueProof.residualTorusValue_of FullSymmetricValues.blockValuesMulEsymm_holds (hD a b c d e f g h k)
 end ResidualTorusValueMain
 end Classicality
 end

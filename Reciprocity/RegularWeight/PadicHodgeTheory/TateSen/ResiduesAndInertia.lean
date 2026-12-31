@@ -1325,16 +1325,3 @@ end GaloisAveraging
 end
 end PhiModuleTheory.T
 end
-section
-
-open scoped Matrix
-open PadicHodge
-
-namespace PhiModuleTheory.T
-variable (p : ℕ) [Fact p.Prime]
-def ApproxInvariantsFiniteModPow : Prop := ∀ (n : ℕ) (H : Subgroup (Γ p)) (ρ : LRep p n) (δ : Γ p), IsRepL H ρ →
-  ∃ c : ℕ, ∀ k : ℕ, ∃ F : Finset (Fin n → ℂ_[p]), ∀ x : Fin n → ℂ_[p], (∀ i, ‖x i‖ ≤ 1) →
-    (∀ g ∈ H, ∀ i, ‖(((ρ g).val.map (W.cI δ) *ᵥ fun l => σC g (x l)) - x) i‖ ≤ ‖(p : ℂ_[p])‖ ^ (k + c)) →
-    ∃ f ∈ F, ∀ i, ‖x i - f i‖ ≤ ‖(p : ℂ_[p])‖ ^ k
-end PhiModuleTheory.T
-end

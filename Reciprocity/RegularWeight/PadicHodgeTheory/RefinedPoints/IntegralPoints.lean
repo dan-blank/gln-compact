@@ -56,34 +56,5 @@ theorem compatible_restrictEmbedding {E E' : PadicCoeffField p} [FiniteDimension
 end
 end CompatibleEmbeddingRestriction
 
-theorem refinedPointMemEigenlocus_holds (p : ℕ) [Fact p.Prime] : RefinedPointIsPeriodDeRhamPoint p := by
-  intro E _ m g f A k P j ρ η kB IsA lo hi y E' x W α ew hI hk hBig hRD hEE' hFin hm h1 hRef hC hew hkB hbox
-  have : FiniteDimensional ℚ_[p] E' := hFin.1
-  set H := localGaloisComap j k P with hHdef
-  set V : Γ p → Matrix (Fin m) (Fin m) (OE E') := fun γ => (ρ (res j γ)).map x with hVdef
-  obtain ⟨hRF, hCr, hWs, hinj, A₀, hFm, hcp⟩ := hRef
-  have hRL : IsRepL H (mL V) := hRF.1
-  have hE : ∀ g ∈ H, ∀ a b, (mL V g).val a b ∈ E' := fun g _ a b => PointMatrixEntries.mL_entry_mem V g a b
-  have hn : ∀ g ∈ H, ∀ a b, ‖(mL V g).val a b‖ ≤ 1 := fun g _ a b => PointMatrixEntries.norm_matrixToQpBarRep_le_one V g a b
-  set ρ' := WedgeCloseness.lg hRL hE hn with hρ'
-  have he : ∀ g ∈ H, mL V g = toL ρ' g := fun g hg => (WedgeCloseness.toQpBarRep_integralModel hRL hE hn g hg).symm
-  have hval : ∀ g ∈ H, (ρ' g).val = V g := fun g hg => by
-    apply WedgeCloseness.map_inj'
-    have e := congrArg Units.val (WedgeCloseness.toQpBarRep_integralModel hRL hE hn g hg)
-    change (ρ' g).val.map (OE E').val = _ at e
-    rw [e, PointMatrixEntries.matrixToQpBarRep_val V (PointMatrixEntries.unit_at x hm h1 hg)]
-  have hBig' : Big H E' := fun a ha γ => hEE' (hBig a ha γ)
-  refine ⟨E', hEE', x, hFin, fun o => by rw [hFin.2]; exact y.commutes o, fun i hi1 him => ?_,
-    fun δ hA => ⟨hRL, W δ, fun l => hbox δ hA l, (hWs δ).2⟩⟩
-  obtain ⟨-, hCc, hCf, hCd⟩ := hC i hi1 him
-  have hP := PeriodModule.wCrisK1_of p (PeriodModule.perTr p) (PeriodModule.phiF p) (PeriodModule.ordP p) E' H m g f i ρ'
-    (fun γ => Units.map x.toMonoidHom (η i (res j γ))) A₀ α W (ew i) (fun σ => kB i (BaseCoefficientField.rs hEE' σ)) hBig'
-    (WedgeCloseness.rp_lg_val hRL hE hn) (WedgeCloseness.crys_congr he hCr) hRD (WedgeCloseness.frobeniusMatrix_congr₄ he hFm) hcp hinj hi1 him hCc hCf
-    (fun δ => ⟨(hWs δ).1.monotone, WedgeCloseness.deRhamBasis_congr_of_eqOn hRL.1 he (hWs δ).2⟩) hCd (fun δ => hew i δ hi1 him)
-    (fun δ σ hc => hkB i δ _ hi1 him (CompatibleEmbeddingRestriction.compatible_restrictEmbedding hEE' hc))
-  obtain ⟨z, hz, hz0⟩ := hP
-  have hz' := (PeriodFamilyCongruence.per_congr H (BasePointWedgeDual.wdg_congr_on_subgroup H i hval (fun _ _ => rfl)) _ _ _ z).1 hz
-  exact ⟨z, BaseCoefficientField.per_coarse hEE' (kB i) _ (fun _ => rfl) hz', hz0⟩
-
 end PeriodModule
 end

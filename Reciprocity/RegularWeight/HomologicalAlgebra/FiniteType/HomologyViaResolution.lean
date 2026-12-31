@@ -62,7 +62,6 @@ noncomputable section
 namespace IntegralDuality.FreeCoinvariantsNaturality
 variable {k Γ : Type} [CommRing k] [Group Γ] (A : Rep.{0} k Γ)
 def groupRingRightAction (a : MonoidAlgebra k Γ) (v : A) : A := a.coeff.sum fun g c => c • A.ρ g⁻¹ v
-theorem groupRingRightAction_zero (a : MonoidAlgebra k Γ) : groupRingRightAction A a 0 = 0 := by simp [groupRingRightAction]
 theorem coinvariantsTensorFreeToFinsupp_mk_single {α : Type} [DecidableEq α] (l : α) (a : MonoidAlgebra k Γ) (m : A) :
     Rep.coinvariantsTensorFreeToFinsupp A α (Rep.coinvariantsTensorMk A (Rep.free k Γ α) m (Finsupp.single l a)) =
       Finsupp.single l (groupRingRightAction A a m) := by

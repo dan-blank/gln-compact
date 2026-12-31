@@ -851,30 +851,8 @@ theorem exists_N (J : LvJ L Rank.r) (hJ : IsLev J) (w₀ : Pl L) (p₀ : ℕ) (h
   exact h2.trans hn₀.le
 end lev
 
-theorem levEx_holds : Classicality.T.LevEx := by
-  intro _ L _ _ l _ O E _ _ _ _ Lc pv κ 𝒢 S J hL hU hS hG hJ hw₀
-  obtain ⟨w₀, h₀, hw₀', p₀, hp, hpw, hbox⟩ := hw₀
-  obtain ⟨N, hN1, hN2⟩ := exists_N J hG.lev w₀ p₀ hp
-  have hsub : UnitaryTraceFormula.ovP L l ⊆ S := fun w hw => hG.ell w hw
-  have hfin : (UnitaryTraceFormula.ovP L l).Finite := S.finite_toSet.subset hsub
-  refine ⟨gl_part 𝒢 hL J hJ, unitaryLevelFamily 𝒢 S J N, ⟨hG, ⟨hfin.toFinset, Set.Finite.coe_toFinset hfin, ?_⟩, prA_mem_prodGL_of_mem_unitaryLevelFamily hL S J N hG hJ hN1,
-    unitaryLevelFamily_sec hL S J N hG hJ⟩, mem_prodUU_unitaryLevelFamily_iff hL S J N, fun v => ⟨unitaryLevelFamily_pv hL S J N v, unitaryLevelFamily_cP_pv hL S J N v⟩⟩
-  refine ⟨unitaryLevelFamily_lev hL S J N hG, fun w hw => ?_, hS, by simpa using hsub, fun w => ?_, by simp,
-    neat_of_deep_component S J N hG _ w₀ (unitaryLevelFamily_off hL S J N w₀ hw₀' h₀) p₀ hp hpw hbox hN2⟩
-  · exact unitaryLevelFamily_out hL S J N w (fun h => hw (hsub h)) hw
-  · simp only [Set.Finite.mem_toFinset]
-    constructor
-    · intro h
-      obtain ⟨v, e | e⟩ := (hL.mem _).1 h
-      · exact (hL.mem _).2 ⟨v, Or.inr (by rw [← e, UnitaryLift.conjPlace_conjPlace₆])⟩
-      · exact (hL.mem _).2 ⟨v, Or.inl (by rw [← UnitaryLift.conjPlace_conjPlace₆ w, e, UnitaryLift.conjPlace_conjPlace₆])⟩
-    · intro h
-      obtain ⟨v, e | e⟩ := (hL.mem _).1 h
-      · exact (hL.mem _).2 ⟨v, Or.inr (by rw [e])⟩
-      · exact (hL.mem _).2 ⟨v, Or.inl (by rw [e, UnitaryLift.conjPlace_conjPlace₆])⟩
 end IwahoriCompletionComparison
 
-theorem levEx : Classicality.T.LevEx := IwahoriCompletionComparison.levEx_holds
 end UnitaryCusps
 end
 end

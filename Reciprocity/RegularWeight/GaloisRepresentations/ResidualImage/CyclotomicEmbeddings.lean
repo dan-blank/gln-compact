@@ -919,9 +919,6 @@ section
 namespace DeRhamReciprocity.MonodromyResidualImage.CyclotomicEmbeddingExponents
 namespace UnitEvaluationFromCyclotomic
 
-theorem unitEval_of_cosetIsPrimeExponentSet_cycEv (hL : CosetIsPrimeExponentSet) (hC : CycEv) : DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums.UnitEval :=
-  unitEval_of hL CyclotomicReciprocityExistence.rec_ex CyclotomicLocalArtin.loc_a hC
-
 theorem unitEval_of_cyc (hC : CycEv) : DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums.UnitEval :=
   unitEval_of CyclotomicPrimeCosets.cosetIsPrimeExponentSet_holds CyclotomicReciprocityExistence.rec_ex CyclotomicLocalArtin.loc_a hC
 

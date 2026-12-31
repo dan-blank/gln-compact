@@ -85,10 +85,6 @@ theorem digit_teichmuller_mul₂ (x : Fl p) (a : Ainf p) (n : ℕ) : dg (tm x * 
       rw [tiltTeichmuller_mul]; ring
     rw [e, digit_teichmuller_add_succ, digit_teichmuller_add_succ, ih]
 
-theorem digit_p_mul_zero (b : Ainf p) : dg ((p : Ainf p) * b) 0 = 0 := by
-  have := digit_teichmuller_add_zero (0 : Fl p) b
-  rwa [show tm (0 : Fl p) = 0 from WittVector.teichmuller_zero p, zero_add] at this
-
 theorem digit_p_mul_succ (b : Ainf p) (n : ℕ) : dg ((p : Ainf p) * b) (n + 1) = dg b n := by
   have := digit_teichmuller_add_succ (0 : Fl p) b n
   rwa [show tm (0 : Fl p) = 0 from WittVector.teichmuller_zero p, zero_add] at this
@@ -554,8 +550,6 @@ theorem rad_pow (X : RootExtensionData A A' m) (k : ℤ) :
   rw [zpow_mul, ← X.hρ]
   congr 1
   rw [zpow_natCast, ← pow_mul, ← pow_mul, mul_comm]
-
-theorem rad_pos' : 0 < A'.ρ ^ p := pow_pos A'.ρ0 p
 
 theorem index1 (hA : A.Side A.a1 (A.ρ ^ p)) (hA' : A'.Side A'.a1 (A'.ρ ^ p))
     (X : RootExtensionData A A' m) (f : A.B1) (hf : f ≠ 0) :

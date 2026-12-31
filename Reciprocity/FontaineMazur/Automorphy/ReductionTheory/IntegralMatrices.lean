@@ -72,18 +72,4 @@ theorem exists_mem_ball_of_integral {r : G K n} (int : IsIntegral r.val) (one : 
   rw [updateRow_apply, Pi.single_apply]
   split_ifs <;> simp [int v a b]
 
-variable (K n) in
-theorem count_unipotent_cosets_integral : ∃ C : ℕ, ∀ N ≥ (2 : ℕ), ∀ (c : ℕ) (g : G K n),
-    ∃ s : Finset (GL (Fin n) K ⧸ unipotent n K), s.card ≤ N ^ ((c + 1) * C) ∧
-      ∀ (γ : GL (Fin n) K) x (r : G K n), IsIntegral r.val → displacement r = 0 → degree r ≤ c * log N →
-        upper x * (rat K γ⁻¹ * g * r⁻¹) ∈ ball K n N → ↑γ ∈ s := by
-  obtain ⟨C, h⟩ := count_unipotent_cosets K n
-  refine ⟨C, fun N hN c g => ?_⟩
-  obtain ⟨s, card, hs⟩ := h (N ^ (c + 1)) (hN.trans (Nat.le_self_pow (by simp) N)) g
-  refine ⟨s, by rwa [pow_mul], fun γ x r int one deg mem => ?_⟩
-  obtain ⟨D, pos, eq, small⟩ := exists_mem_ball_of_integral int one
-  have : (D : ℝ) ≤ N ^ c := by rwa [eq, ← le_log_iff_exp_le (by positivity), log_pow]
-  exact hs γ x (N * D) (by positivity) (by rw [pow_succ']; exact Nat.mul_le_mul_left N (mod_cast this))
-    (by simpa only [mul_assoc, inv_mul_cancel, mul_one] using mul_mem_ball mem small)
-
 end FontaineMazurTheory.Automorphy

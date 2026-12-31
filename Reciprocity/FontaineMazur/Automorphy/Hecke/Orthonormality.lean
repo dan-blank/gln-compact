@@ -14,10 +14,6 @@ namespace FontaineMazurTheory.Automorphy.Hecke
 
 variable {K : Type} [Field K] [NumberField K] {v : Place K} {n k N : ℕ} {a : Place K → Fin k → ℂ} {w W : G K n → ℂ}
 
-theorem continuous_raise {D : ℝ} (hD : DegreeLE D w) (h : Continuous w) (a : Place K → Fin k → ℂ) : Continuous (raise a w) :=
-  continuous_iff_continuousAt.2 fun g => (continuous_act (weighted n a 1 (D - degree g + 1)) h).continuousAt.congr <|
-    ((continuous_degree.tendsto g).eventually_const_le (sub_one_lt _)).mono fun _ _ => (raise_eq_act hD a (by linarith)).symm
-
 theorem continuous_lower {D : ℝ} (hD : DegreeGE D w) (h : Continuous w) (a : Place K → Fin k → ℂ) : Continuous (lower a w) :=
   continuous_iff_continuousAt.2 fun g => (continuous_act (push dual (weighted n a 1 (degree g - D + 1))) h).continuousAt.congr <|
     ((continuous_degree.tendsto g).eventually_le_const (lt_add_one _)).mono fun _ _ => (lower_eq_act hD a (by linarith)).symm
@@ -116,8 +112,6 @@ theorem measurableSet_slice (e : Place K →₀ ℕ) : MeasurableSet (slice n N 
 
 variable (n) in
 def mass (a : Place K → Fin k → ℂ) (e : Place K →₀ ℕ) : ℝ := e.prod fun v => localMass n (a v)
-
-theorem mass_nonneg (e : Place K →₀ ℕ) : 0 ≤ mass n a e := prod_nonneg fun _ _ => localMass_nonneg
 
 theorem mass_single (pos : 0 < n) : mass n a (.single v 1) = ‖∑ i, a v i‖ ^ 2 := by simp [mass, localMass_one pos]
 

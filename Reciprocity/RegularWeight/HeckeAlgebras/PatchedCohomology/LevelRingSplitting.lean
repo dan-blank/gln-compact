@@ -118,7 +118,6 @@ variable {F : Type} [Field F] [NumberField F] {l q : ℕ} {U : Ultrafilter ℕ} 
 def OperatorGeneratedSubring : Subring (𝒬.R J n) := Subring.closure (𝒬.o J n '' A₀ ∪ Set.range (𝒬.op J n) ∪
   Set.range (fun z => (𝒬.δ J n z : 𝒬.R J n)) ∪ Set.range (fun z => (𝒬.t J n z : 𝒬.R J n)) ∪
   Set.range fun z => ((𝒬.t J n z)⁻¹ : (𝒬.R J n)ˣ).val)
-theorem sub_eq : 𝒬.sub J A₀ n = (OperatorGeneratedSubring 𝒬 J A₀ n).comap (InvariantRing.val _ _) := rfl
 theorem o_mem {a : A} (ha : a ∈ A₀) : 𝒬.o J n a ∈ OperatorGeneratedSubring 𝒬 J A₀ n :=
   Subring.subset_closure (Or.inl (Or.inl (Or.inl (Or.inl ⟨a, ha, rfl⟩))))
 theorem op_mem (i) : 𝒬.op J n i ∈ OperatorGeneratedSubring 𝒬 J A₀ n := Subring.subset_closure (Or.inl (Or.inl (Or.inl (Or.inr ⟨i, rfl⟩))))
@@ -266,9 +265,6 @@ variable {F : Type} [Field F] [NumberField F] {l q : ℕ} {U : Ultrafilter ℕ} 
 def fb {X Y : ModuleCat.{0} A} (hX : (J ^ Λ.κ n • ⊤ : Submodule A X) = ⊥) (f : X →ₗ[A₀] Y) : CoefficientReduction Λ J n X →+ CoefficientReduction Λ J n Y :=
   ((J ^ Λ.κ n • ⊤ : Submodule A Y).mkQ.toAddMonoidHom.comp f.toAddMonoidHom).comp
     (Submodule.quotEquivOfEqBot _ hX).toLinearMap.toAddMonoidHom
-
-theorem inducedQuotientMap_mk {X Y : ModuleCat.{0} A} (hX : (J ^ Λ.κ n • ⊤ : Submodule A X) = ⊥) (f : X →ₗ[A₀] Y) (w : X) :
-    fb A₀ n hX f (Submodule.Quotient.mk w) = Submodule.Quotient.mk (f w) := rfl
 
 theorem quotient_mk_surjective_Xb {X : ModuleCat.{0} A} (v : CoefficientReduction Λ J n X) : ∃ w : X, (Submodule.Quotient.mk w : CoefficientReduction Λ J n X) = v :=
   Submodule.Quotient.mk_surjective _ v
@@ -524,8 +520,6 @@ def IdealQuotientMap (g : CoefficientReduction Λ J n X →+ CoefficientReductio
       ((𝒞.F n).obj Y).V ⧸ (Ideal.span S • ⊤ : Submodule (𝒬.R J n) ((𝒞.F n).obj Y).V) :=
   QuotientAddGroup.map _ _ (TcH hC g) fun v hv => Tc_mem_span_smul_top hC g S hS v hv
 
-theorem TQ_apply_mk (g : CoefficientReduction Λ J n X →+ CoefficientReduction Λ J n Y) (S : Set (𝒬.R J n)) (hS : S ⊆ CommutingScalarSubring₂ hC g) (x) :
-    IdealQuotientMap hC g S hS (Submodule.Quotient.mk x) = Submodule.Quotient.mk (LevelCohomologyMap hC n g x) := rfl
 end IntegralDuality.HeckeCompatibleInducedMap
 
 

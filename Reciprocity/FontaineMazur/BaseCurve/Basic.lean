@@ -179,9 +179,6 @@ theorem eq_bot (hD : IsDivisor D) (hd : E.dim ≤ deg D) : S D = ⊥ := (h.rochB
 
 theorem map_zero : S 0 = ⊤ := (h.rochBelow _).map_zero le_rfl
 
-theorem map_inf (hD : IsDivisor D) (hD' : IsDivisor D') (hd : deg (D ⊔ D') ≤ E.dim) :
-    S (D ⊓ D') = S D ⊔ S D' := (h.rochBelow _).map_inf hD hD' le_sup_left le_sup_right hd
-
 theorem dist_le (hD : IsDivisor D) (hD' : IsDivisor D') : dist (S D) (S D') ≤ ∫ u, |D u - D' u| :=
   (h.rochBelow _).dist_le hD hD' le_sup_left le_sup_right
 

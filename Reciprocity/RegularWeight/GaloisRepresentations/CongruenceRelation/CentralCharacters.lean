@@ -281,7 +281,6 @@ end
 section
 namespace EichlerShimuraIwahori
 theorem torsionLimitEigenvalues_holds (p : ℕ) [Fact p.Prime] : TorsionLimitEigenvalues p := tLE p (torsionLimitKeepsRelation_holds p) (maxT p) (subQ_holds p) (laws_holds p)
-theorem eichlerShimura_module_limit_holds : EichlerShimuraModuleTorsionLimit := moduleTorsionLimitRelation_of_eigenvalues (fun p _ => torsionLimitEigenvalues_holds p) rDw
 theorem eichlerShimura_limit_holds : EichlerShimuraSemisimpleLimit := semisimpleLimitRelation_of_eigenvalues (fun p _ => torsionLimitEigenvalues_holds p) rDw
 end EichlerShimuraIwahori
 end

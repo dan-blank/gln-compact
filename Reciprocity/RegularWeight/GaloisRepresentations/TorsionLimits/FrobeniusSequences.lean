@@ -20,7 +20,7 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusSequenceUnitNorms
-open T UnitTorsionStatements SatakeSubmultiset ResidualPigeonholeDefs ResidueOfIntegralElements EigenvalueNormOne₂
+open T UnitTorsionStatements SatakeSubmultiset ResidualPigeonholeDefs ResidueOfIntegralElements
 
 theorem complexConj_conj_mem_gal₂ {L : Fld} [NumberField L] [IsCMField L] {c : G} (hc : AutomorphicRepresentationsGL.IsCx c) {g : G} (hg : g ∈ Gal L) :
     c * g * c⁻¹ ∈ Gal L := by
@@ -41,31 +41,6 @@ theorem complexConj_conj_mem_gal₂ {L : Fld} [NumberField L] [IsCMField L] {c :
   intro x hx
   show c (g (c⁻¹ x)) = x
   rw [hci, hg _ (hL x hx), hcc]
-
-theorem frobeniusEigenvaluesNormOne_holds : FrobeniusEigenvaluesNormOne := by
-  intro Rk l _ E L _ _ q U _ _ F Z hF hZ hB 𝒢 h𝒢 w φ hw
-  have hφ : ∀ n, φ n ∈ Gal L := fun n => by
-    obtain ⟨P, -, hP⟩ := (hw n).2
-    exact hP.1
-  obtain ⟨E', -, hfin⟩ := h𝒢.seq.fin
-  have ent : ∀ a : ℕ → G, (∀ n, a n ∈ Gal L) → ∀ i j, ‖(𝒢.ρ a).val i j‖ ≤ 1 := fun a ha i j => by
-    have h := hfin a ha i j
-    simp only [LocalLiftingRing.OE, Subring.mem_inf] at h
-    exact mem_integers_iff_norm_le_one₆.mp h.2
-  have h1 : 𝒢.ρ 1 = 1 := by
-    have h := h𝒢.seq.mul 1 1 (fun n => (Gal L).one_mem) (fun n => (Gal L).one_mem)
-    rw [mul_one] at h
-    exact mul_left_cancel (a := 𝒢.ρ 1) (by rw [mul_one]; exact h.symm)
-  have eigs : ∀ γ : ℕ → G, (∀ n, γ n ∈ Gal L) → ∀ x ∈ eig (𝒢.ρ γ).val, ‖x‖ = 1 := fun γ hγ => by
-    have hinv : ∀ n, γ⁻¹ n ∈ Gal L := fun n => (Gal L).inv_mem (hγ n)
-    have hm : 𝒢.ρ γ * 𝒢.ρ γ⁻¹ = 1 := by rw [← h𝒢.seq.mul γ γ⁻¹ hγ hinv, mul_inv_cancel, h1]
-    exact eig_norm_one _ _ (ent γ hγ) (ent γ⁻¹ hinv) (by rw [← Units.val_mul, hm, Units.val_one])
-  have g1 : ∀ n, (φ n)⁻¹ ∈ Gal L := fun n => (Gal L).inv_mem (hφ n)
-  refine ⟨?_, eigs _ g1, eigs _ fun n => complexConj_conj_mem_gal₂ h𝒢.base.2.2.2 (g1 n)⟩
-  have ht := (h𝒢.chU (fun n => (φ n)⁻¹) g1).norm
-  have hc : ∀ n, ‖(((𝒢.χ (φ n)⁻¹ : (Ol l)ˣ) : Ol l) : Ql l)‖ = 1 := fun n => (isUnit_iff _).mp (𝒢.χ (φ n)⁻¹).isUnit
-  simp only [hc] at ht
-  exact (tendsto_nhds_unique tendsto_const_nhds ht).symm
 
 end FrobeniusSequenceUnitNorms
 end Classicality

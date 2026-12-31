@@ -421,7 +421,6 @@ namespace RegularReciprocity
 namespace QuadraticExtensionGalois
 open St
 
-theorem gal_mul_mem {M : Fld} {a b : AbsGaloisRat} (ha : a ∈ Gal M) (hb : b ∈ Gal M) : a * b ∈ Gal M := (Gal M).mul_mem ha hb
 def galoisProductSubgroup (k L M : Fld) (hkL : k ≤ L) (hs : Stable (Gal k) M) : Subgroup AbsGaloisRat where
   carrier := {g | ∃ h ∈ Gal L, h⁻¹ * g ∈ Gal M}
   one_mem' := ⟨1, (Gal L).one_mem, by simpa using (Gal M).one_mem⟩

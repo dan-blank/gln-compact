@@ -354,17 +354,6 @@ end
 end
 section
 
-namespace DeRhamReciprocity.MonodromyResidualImage.NontrivialInertia
-
-theorem grp : DeRhamReciprocity.MonodromyResidualImage.BigMonodromy := DeRhamReciprocity.MonodromyResidualImage.grp_holds
-theorem sq : DeRhamReciprocity.MonodromyResidualImage.PrimeSwitchJacobiStatement := DeRhamReciprocity.MonodromyResidualImage.sq_holds
-theorem ine : DeRhamReciprocity.MonodromyResidualImage.SingularInertiaNontrivial := DeRhamReciprocity.MonodromyResidualImage.inertiaNontrivial_holds
-
-end DeRhamReciprocity.MonodromyResidualImage.NontrivialInertia
-
-end
-section
-
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 

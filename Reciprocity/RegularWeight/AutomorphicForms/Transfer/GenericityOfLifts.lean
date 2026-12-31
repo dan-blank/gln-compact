@@ -10,41 +10,11 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace DeRhamReciprocity.GenericityAwayFromP
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
-def LiftGenericPure : Prop := ∀ (p n : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ μ' : HodgeTateWeightFamily p)
-  (R R' : Rep n (Ol p)) (π' : Cusp K (Fin n)) (P₀ : Ideal Zb), 1 < n → Fd K → ContainsTwoPRootsOfUnity p K → IsRep (Gal K) R → AutomorphyLifting.UnrAe K R →
-  IsAttachedToUnitaryCuspForm False K ι (AutomorphyLifting.E.hf n) μ' R' π' → IsSphericalOverP p π' → (∀ g ∈ Gal K, red R g = red R' g) → RegularElementsSpan₂ K R R' →
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → MonEq K P R R' ∧ IsPotentiallyGenericAt K P R') →
-  IsPotCrystallineWithWeights K μ R → DworkFamily.IsRegularHodgeTate n μ → IsPotCrystallineWithWeights K μ' R' → IsBreakFreeDiagonalisable R → IsBreakFreeDiagonalisable R' →
-  (∀ (P : Ideal Zb) (j : Qb →+* Ql p), P.IsMaximal → (p : Zb) ∈ P → PadicHodge.Ind j P →
-    ∃ H w, SemistableCompatibility.IsWeilDelignePure ι w H (PadicHodge.localPullbackRep j R')) →
-  P₀.IsMaximal → (p : Zb) ∉ P₀ → NormFunctor.IsGenericAt K P₀ R
-end DeRhamReciprocity.GenericityAwayFromP
-end
-end
-section
-
-open scoped Matrix Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-
-noncomputable section
-namespace DeRhamReciprocity.GenericityAwayFromP
-open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DeRhamReciprocity.F DeRhamReciprocity.N
 
 def GenericOfInduced : Prop := ∀ (p n d c N : ℕ) [Fact p.Prime] (L M : Fld) (σ : Fin c → G) (e : Fin N ≃ Fin c × Fin (n * d))
   (r : Rep n (Ol p)) (X : Rep d (Ol p)) (ρ : Rep N (Ol p)) (P : Ideal Zb), 0 < N → (∀ i, σ i ∈ Gal L) → IsRep (Gal L) r →
   IsInducedInBasis L M σ e (tn r X) ρ → NormFunctor.IsGenericAt L P ρ → NormFunctor.IsGenericAt L P r
-def PairWithSeedGeneric : Prop := SharedTransferHypotheses → LiftGenericPure → LatticesWithEqualReductions False → TrN → NoBreakOppositeClusters → (∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.LocalPotDiagonalizable p) →
-  ∀ (p n m : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (μ μ' ν : HodgeTateWeightFamily p) (e : ℤ) (ρ B : Rep n (Ol p))
-  (A : Rep m (Ol p)) (π : Cusp K (Fin n)) (α : Cusp K (Fin m)) (P₀ : Ideal Zb), 1 < n → 2 * n + 1 < m → Fd K → ContainsTwoPRootsOfUnity p K →
-  IsRep (Gal K) ρ → AutomorphyLifting.UnrAe K ρ → IsPotCrystallineWithWeights K μ ρ → (∀ j, (μ j).card = n) → IsAttachedToUnitaryCuspForm False K ι e μ' B π → IsSphericalOverP p π → IsPotCrystallineWithWeights K μ' B →
-  IsPureOverPOpen ι e B →
-  RegularElementsSpan₂ K ρ B → (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → MonEq K P ρ B ∧ IsGenericAfterTensoring ι K P B) →
-  IsInitialAutomorphicRep True K ι (AutomorphyLifting.E.hf (n * m) - e) ν A α → Cong K (tn ρ A) (tn B A) →
-  (∀ j, (multisetSumset (μ j) (ν j)).Nodup ∧ (multisetSumset (μ' j) (ν j)).Nodup) → IsBreakFreeDiagonalisable (tn ρ A) → IsBreakFreeDiagonalisable (tn B A) →
-  P₀.IsMaximal → (p : Zb) ∉ P₀ → NormFunctor.IsGenericAt K P₀ ρ
-
 end DeRhamReciprocity.GenericityAwayFromP
 end
 end

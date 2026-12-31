@@ -55,8 +55,6 @@ def kernelComplex : NonnegCochainComplex T where
     simp only [kSub, LinearMap.mem_ker] at hc ⊢; rw [stratumRestriction_d, hc, map_zero]
   dd j v := Subtype.ext (dCo_dCo _ _ _ j v.1)
 
-theorem kCx_d (j : ℕ) (v : (kernelComplex m N).X j) : ((kernelComplex m N).d j v).1 = dCo _ _ N j v.1 := rfl
-
 variable (hle : ℬ.FamilyLe 𝒮)
 
 def relativeCochainMap : NonnegCochainMap (cyC InvariantDownwardFamily.all 𝒮 N) (cyC InvariantDownwardFamily.all ℬ N) :=
@@ -271,8 +269,6 @@ def inducedCoeffMap : IndS P F₁ M →+ IndS P F₂ M where
   map_zero' := Subtype.ext (funext fun g => map_zero (τ _))
   map_add' f f' := Subtype.ext (funext fun g => map_add (τ _) _ _)
 
-theorem inducedCoeffMap_val (f : IndS P F₁ M) (g : 𝒢) : (inducedCoeffMap P M τ nat f).1 g = τ _ (f.1 g) := rfl
-
 theorem inducedCoeffMap_indU (a : σ) (f : IndS P F₁ M) : inducedCoeffMap P M τ nat (indU P F₁ M a f) = indU P F₂ M a (inducedCoeffMap P M τ nat f) :=
   Subtype.ext (funext fun g => by
     show τ _ (∑ x ∈ P.rep a, fm F₁ (M.act x) (f.1 (g * x))) = ∑ x ∈ P.rep a, fm F₂ (M.act x) (τ _ (f.1 (g * x)))
@@ -301,7 +297,6 @@ def mapTR : indRep P F₁ M ⟶ indRep P F₂ M :=
                  rw [MvPolynomial.map_id] at this
                  exact this }, fun γ => LinearMap.ext fun f => inducedCoeffMap_indG P M τ nat rho γ f⟩
 
-theorem mapTR_val (f : Ind P F₁ M) (g : 𝒢) : ((mapTR P M τ nat rho lin).hom f).1 g = τ _ (f.1 g) := rfl
 end lin
 
 section down
@@ -316,8 +311,6 @@ def inducedMapToRes : IndS P F₁ M →ₗ[R] IndS (P.comapGlobalGroup ζ) F₂ 
     rw [← nat]; exact congrArg (τ _) (f.2 k hk g)⟩
   map_add' f f' := Subtype.ext (funext fun g => map_add (τ _) _ _)
   map_smul' r f := Subtype.ext (funext fun g => lin _ r (f.1 g))
-
-theorem inducedMapToRes_val (f : IndS P F₁ M) (g : 𝒢) : (inducedMapToRes P M ζ τ nat lin f).1 g = τ _ (f.1 g) := rfl
 
 def resToInducedLinear : (Rep.res ζ (indRep P F₁ M)).V →ₗ[MvPolynomial σ R] (indRep (P.comapGlobalGroup ζ) F₂ M).V where
   toFun := inducedMapToRes P M ζ τ nat lin
@@ -337,8 +330,6 @@ def resToInducedRepHom : Rep.res ζ (indRep P F₁ M) ⟶ indRep (P.comapGlobalG
     fun γ => LinearMap.ext fun f => Subtype.ext (funext fun g => by
       show τ _ ((F₁.obj _).ρ (ζ γ) (f.1 (P.ι (ζ γ)⁻¹ * g))) = (F₂.obj _).ρ γ (τ _ (f.1 (P.ι (ζ γ⁻¹) * g)))
       rw [rho, map_inv ζ])⟩
-
-theorem resToInducedRepHom_val (f : (Rep.res ζ (indRep P F₁ M)).V) (g : 𝒢) : ((resToInducedRepHom P M ζ τ nat rho lin).hom f).1 g = τ _ (f.1 g) := rfl
 
 def inducedMapOfRes (τ' : ∀ X, (F₂.obj X).V →+ (F₁.obj X).V)
     (nat' : ∀ {X Y : ModuleCat.{0} A} (f : X ⟶ Y) v, τ' Y ((F₂.map f).hom v) = (F₁.map f).hom (τ' X v))
@@ -374,11 +365,6 @@ def inducedToResRepHom (τ' : ∀ X, (F₂.obj X).V →+ (F₁.obj X).V)
       show τ' _ ((F₂.obj _).ρ γ (f.1 (P.ι (ζ γ⁻¹) * g))) = (F₁.obj _).ρ (ζ γ) (τ' _ (f.1 (P.ι (ζ γ)⁻¹ * g)))
       rw [rho', map_inv ζ])⟩
 
-theorem inducedToResRepHom_val (τ' : ∀ X, (F₂.obj X).V →+ (F₁.obj X).V)
-    (nat' : ∀ {X Y : ModuleCat.{0} A} (f : X ⟶ Y) v, τ' Y ((F₂.map f).hom v) = (F₁.map f).hom (τ' X v))
-    (rho' : ∀ X γ v, τ' X ((F₂.obj X).ρ γ v) = (F₁.obj X).ρ (ζ γ) (τ' X v))
-    (lin' : ∀ X (r : R) v, τ' X (r • v) = r • τ' X v) (f : (indRep (P.comapGlobalGroup ζ) F₂ M).V) (g : 𝒢) :
-    ((inducedToResRepHom P M ζ τ' nat' rho' lin').hom f).1 g = τ' _ (f.1 g) := rfl
 end down
 end
 
@@ -529,9 +515,6 @@ def towerResToInduced (n i : ℕ) : Rep.res m.φ ((𝒳.tw P M).N n i) ⟶ (𝒳
   resToInducedRepHom P (M.q i) m.φ (F₁ := 𝒳.F n) (F₂ := 𝒳₀.F n) (τ n) (fun f v => hτ.nat n f v) (fun X γ v => hτ.rho n X γ v)
     (fun X r v => hτ.lin n X r r v rfl)
 
-theorem towerResToInduced_val (n i : ℕ) (f : (Rep.res m.φ ((𝒳.tw P M).N n i)).V) (g : 𝒢) :
-    ((towerResToInduced 𝒳 𝒳₀ P M m hτ n i).hom f).1 g = τ n _ (f.1 g) := rfl
-
 theorem towerResToInduced_tr (n : ℕ) {i i' : ℕ} (h : i ≤ i') (v) : (towerResToInduced 𝒳 𝒳₀ P M m hτ n i).hom (((𝒳.tw P M).tr n h).hom v) =
     ((𝒳₀.tw (P.comapGlobalGroup m.φ) M).tr n h).hom ((towerResToInduced 𝒳 𝒳₀ P M m hτ n i').hom v) :=
   Subtype.ext (funext fun g => hτ.nat n _ _)
@@ -539,9 +522,6 @@ theorem towerResToInduced_tr (n : ℕ) {i i' : ℕ} (h : i ≤ i') (v) : (towerR
 def towerInducedToRes (n i : ℕ) : (𝒳₀.tw (P.comapGlobalGroup m.φ) M).N n i ⟶ Rep.res m.φ ((𝒳.tw P M).N n i) :=
   inducedToResRepHom P (M.q i) m.φ (F₁ := 𝒳.F n) (F₂ := 𝒳₀.F n) (τ' n) (fun f v => hτ'.nat n f v) (fun X γ v => hτ'.rho n X γ v)
     (fun X r v => hτ'.lin n X r r v rfl)
-
-theorem tauR'_val (n i : ℕ) (f : ((𝒳₀.tw (P.comapGlobalGroup m.φ) M).N n i).V) (g : 𝒢) :
-    ((towerInducedToRes 𝒳 𝒳₀ P M m hτ' n i).hom f).1 g = τ' n _ (f.1 g) := rfl
 
 theorem tauR'_tr (n : ℕ) {i i' : ℕ} (h : i ≤ i') (v) :
     (towerInducedToRes 𝒳 𝒳₀ P M m hτ' n i).hom (((𝒳₀.tw (P.comapGlobalGroup m.φ) M).tr n h).hom v) =
@@ -695,9 +675,6 @@ def rCf (n : ℕ) (a : FiniteCoefficientModule A P'.Δ) (j : ℕ) :
   map_add' c c' := Subtype.ext (funext fun y => map_add (rInd 𝒳₁ 𝒴 P' ρ hr n a) _ _)
   map_smul' b c := Subtype.ext (funext fun y =>
     inducedCoeffMap_indA P' a (r n) (fun f v => hr.nat n f v) (ρ n) (fun X x v => hr.lin n X x (ρ n x) v rfl) b (c.1 y))
-
-theorem rCf_val (n : ℕ) (a : FiniteCoefficientModule A P'.Δ) (j : ℕ) (c : (cyC 𝒜 ℬ (indRep P' (𝒳₁.F n) a)).X j) (y) :
-    (rCf 𝒳₁ 𝒴 P' ρ hr 𝒜 ℬ n a j c).1 y = rInd 𝒳₁ 𝒴 P' ρ hr n a (c.1 y) := rfl
 
 def restrictScalarsCochainHom (n : ℕ) (a : FiniteCoefficientModule A P'.Δ) :
     NonnegCochainMap (cyC 𝒜 ℬ (indRep P' (𝒳₁.F n) a)) (complexRestrictScalars (mvPolynomialRingChange ρ n) (cyC 𝒜 ℬ (indRep P' (𝒴.F n) a))) where

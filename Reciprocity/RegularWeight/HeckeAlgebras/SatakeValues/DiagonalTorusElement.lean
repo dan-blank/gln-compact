@@ -362,9 +362,6 @@ end ConeLimitFiniteness
 namespace WeightSpaceBounds
 theorem coneLimitFiniteOfBounds_holds : ConeLimitFiniteOfBounds := fun hFM hOf hLes hLaw hFin hNak hDep hBP hFil =>
   ConeLimitFiniteness.tpFinOf hFM hOf hLes hLaw hFin hNak hDep hBP hFil
-theorem coneLimitFiniteOfDiagonal_holds : ConeLimitFiniteOfDiagonal := fun hFM hMF hIw hSg hOf hLes hLaw hFin hNak hDep hCe hBr hDg =>
-  coneLimitFiniteOfBounds_holds hFM hOf hLes hLaw hFin hNak hDep (AutomorphicCohomology.siegelStratumBoundOf_holds hIw hSg hCe hBr AutomorphicCohomology.weightSpaceBoundGL_holds)
-    (FiltrationFromDiagonal.zbFilOfD hMF hDg)
 theorem zbFilOfD_holds : MonomialFiltrationDataOfDiagonal := FiltrationFromDiagonal.zbFilOfD
 end WeightSpaceBounds
 end Classicality
@@ -442,19 +439,6 @@ theorem norm_mul_sub_mul_le_of_le_one {a a' b b' : Ql l} {ε : ℝ} (ha : ‖a -
 
 theorem norm_mul_le_one_of_le_one₂ {a b : Ql l} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : ‖a * b‖ ≤ 1 := by
   rw [norm_mul]; exact mul_le_one₀ ha (norm_nonneg _) hb
-
-theorem nrm_le {a a' : Ql l} {ε : ℝ} (hε : ε ≤ 1) (h : ‖a - a'‖ ≤ ε) (h' : ‖a'‖ ≤ 1) : ‖a‖ ≤ 1 := by
-  have e : a = (a - a') + a' := by ring
-  rw [e]
-  exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (h.trans hε) h')
-
-theorem norm_pow_sub_pow_le_of_le_one {a a' : Ql l} {ε : ℝ} (ha : ‖a - a'‖ ≤ ε) (h1 : ‖a‖ ≤ 1) (h2 : ‖a'‖ ≤ 1) (k : ℕ) :
-    ‖a ^ k - a' ^ k‖ ≤ ε := by
-  induction k with
-  | zero => simpa using (norm_nonneg _).trans ha
-  | succ k ih =>
-    rw [pow_succ, pow_succ]
-    exact norm_mul_sub_mul_le_of_le_one ih ha (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) h2) h1
 
 theorem norm_aeval_sub_aeval_le {σ : Type} (u u' : σ → Ql l) {ε : ℝ} (hε : 0 ≤ ε) (hu : ∀ i, ‖u i - u' i‖ ≤ ε) (h1 : ∀ i, ‖u i‖ ≤ 1)
     (h2 : ∀ i, ‖u' i‖ ≤ 1) (Q : MvPolynomial σ (Ol l)) :

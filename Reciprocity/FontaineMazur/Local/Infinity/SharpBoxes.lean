@@ -37,9 +37,6 @@ abbrev Generic := Elements S fun i => (P i).innerPairing
 theorem sharp_sum (h : S.IsSharp a) (k : S.IsSharp c) : S.IsSharp fun i => (P i).sum (a i) (c i) :=
   ⟨h.1.sum k.1, (h.2.add k.2).mono fun i => by rw [Points.mass_sum, Points.norm_sum_sq]; linarith⟩
 
-theorem sharp_relabel (h : S.IsSharp a) (e : ∀ i, A i ≃+ B i) : S.IsSharp fun i => (P i).relabel (e i).toEquiv (a i) :=
-  ⟨h.1.relabel e, by simpa using h.2⟩
-
 theorem sharp_subgroupPointNoise (N : ∀ i, AddSubgroup (A i)) : S.IsSharp fun i => (P i).subgroupPointNoise (N i) :=
   ⟨inferInstance, small_of_nonpos fun i => by simp [Points.norm_subgroupPointNoise_sq]⟩
 
@@ -51,32 +48,6 @@ variable [S.Moderate A] [S.Moderate B]
 
 theorem value_inner (h : S.IsSharp a) (k : S.IsCrudeSubgroup₂ b) (E : Generic S P) :
     (E.value fun i => ⟪a i, b i⟫) = E.dim (E.group a ⊓ E.group b) := by simpa using (h.dim_inf E b).symm
-
-theorem value_norm_sq (h : S.IsSharp a) (E : Generic S P) : (E.value fun i => ‖a i‖ ^ 2) = E.dim (E.group a) := by
-  simpa only [EuclideanCone.inner_self, inf_idem] using value_inner h h.1 E
-
-theorem short_of_group_eq (h : S.IsSharp a) (k : S.IsSharp b) (eq : ∀ E : Generic S P, E.group a = E.group b) :
-    S.Short fun i => dist (a i) (b i) :=
-  small_of_elements (fun i => (P i).innerPairing) fun E => by
-    simp only [EuclideanCone.dist_sq_eq, Ruler.value_sub, Ruler.value_add, Ruler.value_const_mul, value_norm_sq h,
-      value_norm_sq k, value_inner h k.1, eq E, inf_idem, map_ofNat]
-    linarith
-
-theorem arrow_of_mapsTo (h : S.IsSharp a) (k : S.IsSharp c) (f : ∀ i, A i →+ B i)
-    (maps : ∀ E : Generic S P, ∀ x ∈ E.group a, E.map f x ∈ E.group c) : S.Arrow (fun i x => f i x) a c := by
-  have := h.1; have := k.1
-  refine ⟨short_of_group_eq (sharp_relabel (sharp_sum h k) fun i => shearEquiv (f i)) (sharp_sum h k) fun E => ?_⟩
-  refine (E.group_relabel (h.1.sum k.1).self fun i => shearEquiv (f i)).trans ?_
-  rw [E.group_sum,
-    E.map_congr (f := fun i => (shearEquiv (f i) : A i × B i →+ A i × B i))
-      (g := fun i => (AddMonoidHom.fst (A i) (B i)).prod (.snd _ _ + (f i).comp (.fst _ _))) fun _ _ => rfl]
-  refine le_antisymm (AddSubgroup.map_le_iff_le_comap.2 <| E.forall_pair.2 fun x y m => ?_) (E.forall_pair.2 fun x y m => ?_)
-  all_goals have ⟨mx, my⟩ : x ∈ E.group a ∧ y ∈ E.group c := (by simpa using m)
-  · simpa [mx] using add_mem my (maps E x mx)
-  · exact ⟨E.pair x (y - E.map f x), by simpa [mx] using sub_mem my (maps E x mx), by simp⟩
-
-theorem arrow_of_le (h : S.IsSharp a) (k : S.IsSharp b) (le : ∀ E : Generic S P, E.group a ≤ E.group b) :
-    S.Arrow (fun _ x => x) a b := arrow_of_mapsTo h k (fun _ => .id _) fun E _ m => by simpa using le E m
 
 theorem acute (h : S.IsCrudeSubgroup₂ a) (k : S.IsCrudeSubgroup₂ b) : S.Small fun i => -⟪a i, b i⟫ := by
   simpa using k.zero.pair_mono_right (fun i => (P i).innerPairing) a

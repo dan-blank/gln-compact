@@ -267,53 +267,6 @@ def LocalDegreesSmall : Prop := ForallPatchingInputs fun {L} _ _ {n₀ mC l} _ {
     IsLocA LA pa κa → (∀ v, LA.d v = Module.finrank ℚ_[l] (LA.K v)) →
     ∀ v, 2 * ((n₀ * mC) ^ 2 + 4) * LA.d v ≤ ∑ v', LA.d v'
 
-namespace SplitPlaceRationalSeparation
-theorem ne_of_splitE {L E₀ : Fld} [NumberField L] [IsCMField L] {w : AdelicSymplecticBasics.Pl L} (h : UnitarySimilitudeShimura.SplitE E₀ w) :
-    UnitaryLift.cP w ≠ w := by
-  obtain ⟨x, hx, -, hn⟩ := h
-  intro e
-  exact hn (by rw [show AutomorphyLiftingStatement.conjPlace L w = w from e]; exact hx)
-
-theorem level_eq_iwahori_or_hyperspecial {L : Fld} [NumberField L] {m : ℕ} (l : ℕ) (J : LvJ L m) (iw : Prop)
-    (h : ∀ w ∈ UnitaryTraceFormula.ovP L l, J w = WeightedShifting.iwahoriOrHyperspecialLevel₂ iw m w) :
-    (iw → J = ChangeOfWeight.PatchingLocalRings.iwahoriLevelAbove l J) ∧ (¬ iw → J = hyperspecialAtResidueCharLevel l (ChangeOfWeight.PatchingLocalRings.iwahoriLevelAbove l J)) := by
-  constructor
-  · intro hi
-    funext w
-    unfold ChangeOfWeight.PatchingLocalRings.iwahoriLevelAbove
-    split_ifs with hw
-    · rw [h w hw, WeightedShifting.iwahoriOrHyperspecialLevel₂, if_pos hi]
-    · rfl
-  · intro hi
-    funext w
-    unfold hyperspecialAtResidueCharLevel ChangeOfWeight.PatchingLocalRings.iwahoriLevelAbove
-    split_ifs with hw
-    · rw [h w hw, WeightedShifting.iwahoriOrHyperspecialLevel₂, if_neg hi]
-    · rfl
-
-theorem X_mem {l : ℕ} [Fact l.Prime] {E : Cf l} {h : ℕ} [IsLocalRing (PS E h)] (i : Fin h) :
-    (MvPowerSeries.X i : PS E h) ∈ maximalIdeal (PS E h) := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff,
-    MvPowerSeries.constantCoeff_X]
-  exact not_isUnit_zero
-
-theorem rat_of {l : ℕ} [Fact l.Prime] {L : Fld} [NumberField L] {E : Cf l} (LA : Classicality.LocalDataAtPrime l (OE E) E)
-    (pa : LA.V → AdelicSymplecticBasics.Pl L) (κa : ∀ v, LA.K v ≃+* AdelicSymplecticBasics.Fv L (pa v)) :
-    ∀ v (x : ℚ), κa v (algebraMap ℚ_[l] (LA.K v) x) = x := fun v x =>
-  (congrArg (κa v) (map_ratCast (algebraMap ℚ_[l] (LA.K v)) x)).trans (map_ratCast (κa v) x)
-
-theorem sep_of {l : ℕ} [Fact l.Prime] {L : Fld} [NumberField L] {E : Cf l} (LA : Classicality.LocalDataAtPrime l (OE E) E)
-    (pa : LA.V → AdelicSymplecticBasics.Pl L) (κa : ∀ v, LA.K v ≃+* AdelicSymplecticBasics.Fv L (pa v)) (ebA : LA.Emb ≃ (L →+* Ql l))
-    (heb : ∀ e (x : L), ebA e x = (LA.τ e ((κa (LA.pl e)).symm (algebraMap L (AdelicSymplecticBasics.Fv L (pa (LA.pl e))) x)) : Ql l)) :
-    ∀ e e', LA.pl e = LA.pl e' → (∀ x : ∀ v, LA.K v, LA.τ e (x _) = LA.τ e' (x _)) → e = e' := by
-  intro e₁ e₂ hpl hτ
-  apply ebA.injective
-  apply RingHom.ext
-  intro x
-  rw [heb e₁ x, heb e₂ x]
-  exact congrArg (fun y : E => (y : Ql l)) (hτ fun v => (κa v).symm (algebraMap L _ x))
-end SplitPlaceRationalSeparation
-
 end PatchingBaseLevels
 end ChangeOfWeight
 end
@@ -840,11 +793,6 @@ lemma frob_div {P : Ideal Zb} (hP : P.IsMaximal) {φ φ' : G} (hφ : IsFrob ⊥ 
   rw [smul_sub, ← mul_smul, ← mul_smul, inv_mul_cancel, one_smul] at h2
   exact h2
 
-lemma frob_gal {N : Fld} {P : Ideal Zb} (hP : P.IsMaximal) (hI : Ine P ≤ Gal N) {φ φ' : G}
-    (hφ : IsFrob ⊥ P φ) (hφ' : IsFrob ⊥ P φ') (hN : φ ∈ Gal N) : φ' ∈ Gal N := by
-  have := mul_mem hN (hI (frob_div hP hφ hφ'))
-  rwa [mul_inv_cancel_left] at this
-
 lemma inertia_infinite {ℓ : ℕ} (hℓ : ℓ.Prime) {P : Ideal Zb} (hP : P.IsMaximal) (h : (ℓ : Zb) ∈ P) :
     (Ine P : Set G).Infinite := by
   haveI : Fact ℓ.Prime := ⟨hℓ⟩
@@ -1110,13 +1058,6 @@ end
 section
 
 namespace ChangeOfWeight
-theorem CharpolyCoefficientIndex.asmTwo (sD : CharpolyCoefficientIndex.DlpEx) (sW : CharpolyCoefficientIndex.WtLat) (sH : CharpolyCoefficientIndex.KillingIwahoriToHyperspecial) (sI : CharpolyCoefficientIndex.KillingIwahoriToIwahori) (sT : CharpolyCoefficientIndex.TorsionPointAllOperators) (h1 : T.IwahoriHyperspecialComparison) :
-    T.AutDatEx :=
-  CharpolyCoefficientIndex.asmHolds CharpolyCoefficientIndex.frInfHolds CharpolyCoefficientIndex.cptOHolds CharpolyCoefficientIndex.powerSeriesGenerated_holds CharpolyCoefficientIndex.limZHolds sD sW sH sI sT h1 bigTwHolds
-    (T.torHs_of IntegralDuality.dsLink (NormFunctor.C.torsionPoint_of_shift_of_norm (Classicality.vShiftM_holds Classicality.InducedCochainExactness.inducedCochainExact_holds) Classicality.normK_holds)) NormFunctor.C.galStepE_holds
-    stdExtHolds stdLatHolds IntegralDuality.topFin_holds
-theorem CharpolyCoefficientIndex.asmThree (sW : CharpolyCoefficientIndex.WtLat) (sH : CharpolyCoefficientIndex.KillingIwahoriToHyperspecial) (sI : CharpolyCoefficientIndex.KillingIwahoriToIwahori) (sT : CharpolyCoefficientIndex.TorsionPointAllOperators) : T.AutDatEx :=
-  CharpolyCoefficientIndex.asmTwo CharpolyCoefficientIndex.dlpExHolds sW sH sI sT iwahori_hyperspecial_holds
 theorem CharpolyCoefficientIndex.asmThreeB (sW : CharpolyCoefficientIndex.WtLat) (sH : CharpolyCoefficientIndex.KillingIwahoriToHyperspecial) (sI : CharpolyCoefficientIndex.KillingIwahoriToIwahori) (sT : CharpolyCoefficientIndex.TorsionPointAllOperators) : T.AutDatEx2 :=
   CharpolyCoefficientIndex.asmBHolds CharpolyCoefficientIndex.frInfHolds CharpolyCoefficientIndex.cptOHolds CharpolyCoefficientIndex.powerSeriesGenerated_holds CharpolyCoefficientIndex.limZHolds CharpolyCoefficientIndex.dlpExHolds sW sH sI sT iwahori_hyperspecial_holds bigTwHolds
     (T.torHs_of IntegralDuality.dsLink (NormFunctor.C.torsionPoint_of_shift_of_norm (Classicality.vShiftM_holds Classicality.InducedCochainExactness.inducedCochainExact_holds) Classicality.normK_holds)) NormFunctor.C.galStepE_holds
@@ -1353,7 +1294,6 @@ end
 section
 
 namespace ChangeOfWeight
-theorem autDatExHolds : T.AutDatEx := CharpolyCoefficientIndex.asmThree CharpolyCoefficientIndex.wtLatHolds CharpolyCoefficientIndex.killingIwahoriToHyperspecial_holds ReciprocityAssembly.cohomologyAnnihilator_holds CharpolyCoefficientIndex.torZHolds
 theorem autDatEx2Holds : T.AutDatEx2 := CharpolyCoefficientIndex.asmThreeB CharpolyCoefficientIndex.wtLatHolds CharpolyCoefficientIndex.killingIwahoriToHyperspecial_holds ReciprocityAssembly.cohomologyAnnihilator_holds CharpolyCoefficientIndex.torZHolds
 end ChangeOfWeight
 end

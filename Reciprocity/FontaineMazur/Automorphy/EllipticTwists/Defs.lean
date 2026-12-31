@@ -1,5 +1,4 @@
 import Reciprocity.FontaineMazur.Automorphy.EllipticTwists.Statement
-import Reciprocity.FontaineMazur.Automorphy.EllipticTwists.Parameters
 import Reciprocity.FontaineMazur.Automorphy.Conditional.Main
 
 noncomputable section
@@ -27,13 +26,5 @@ def ramifiedPrimes : Finset ℕ := (discr F).natAbs.primeFactors
 def inducedTrace {R : Type} [AddCommMonoid R] (x : Place F → R) (p : ℕ) : R := ∑ v ∈ primesAbove F {p} with residueDegree v = 1, x v
 
 variable (W : WeierstrassCurve (𝓞 F))
-
-def reduction (v : Place F) : WeierstrassCurve (𝓞 F ⧸ v.asIdeal) := W.map (Ideal.Quotient.mk v.asIdeal)
-
-def curveSystem : Completion.System F := fun v => parameters (reduction W v)
-
-def curveTrace (v : Place F) : ℝ := normalisedTrace (reduction W v)
-
-def badPrimes : Finset ℕ := (Ideal.absNorm (Ideal.span {W.Δ})).primeFactors
 
 end FontaineMazurTheory.Automorphy.EllipticTwists

@@ -217,8 +217,6 @@ def mul : Presented G → Presented G → Presented G := lift₂ .mul fun {_ P _
 
 theorem mul_mk (P Q : Exact G) : mul (mk P) (mk Q) = mk (P.mul Q) := rfl
 
-theorem map_mk (v : Visible e₀ e) (P : Exact G) : map v (mk P) = mk (P.map v) := rfl
-
 theorem sup_mul : ∀ Y Y' Z : Presented G, mul (Y ⊔ Y') Z = mul Y Z ⊔ mul Y' Z := onto.forall₃.2 fun P P' Q =>
   le_antisymm (Exact.sum_mul_le Q _ (P.exists_sup P').choose_spec.1 (sup_le_iff'.1 le_rfl).1 (sup_le_iff'.1 le_rfl).2)
     (sup_le (mul_beyond (Exact.full _) Q.full (sup_le_iff'.1 le_rfl).1 Q.same) (mul_beyond (Exact.full _) Q.full (sup_le_iff'.1 le_rfl).2 Q.same))

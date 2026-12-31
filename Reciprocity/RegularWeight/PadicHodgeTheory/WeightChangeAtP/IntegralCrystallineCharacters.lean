@@ -281,14 +281,6 @@ theorem zpwr_inv (z : ℤ_[p]) : padicPower c⁻¹ z = padicPower c (-z) := by
 theorem unramifiedCharOfFrobenius_val (g : Γ p) : ((unramifiedCharOfFrobenius c g : (Qp p)ˣ) : Qp p) = padicPower c (-UnramifiedAdditiveCharacter.nu g) := by
   rw [unramifiedCharOfFrobenius_val_inv hc, zpwr_inv hc]
 
-theorem norm_unramifiedCharOfFrobenius_sub_one_le (g : Γ p) : ‖((unramifiedCharOfFrobenius c g : (Qp p)ˣ) : Qp p) - 1‖ ≤ ‖c - 1‖ := by
-  rw [unramifiedCharOfFrobenius_val_inv hc]
-  have := norm_unramifiedCharValue_sub_one_le (inv_near hc) g
-  rwa [IntegralUnitCharacter.nrm_inv (nrm_eq (hc.trans_lt norm_p_lt_one₃))] at this
-
-theorem norm_unramifiedCharOfFrobenius (g : Γ p) : ‖((unramifiedCharOfFrobenius c g : (Qp p)ˣ) : Qp p)‖ = 1 := by
-  rw [unramifiedCharOfFrobenius_val_inv hc]; exact norm_unramifiedCharValue (inv_near hc) g
-
 theorem chrB_unramifiedCharOfFrobenius : IsIntegralCrystallineCharacter ⊤ (unramifiedCharOfFrobenius c) c (fun _ => 0) := by
   have hc' := inv_near hc
   have c1 : ‖c‖ = 1 := nrm_eq (hc.trans_lt norm_p_lt_one₃)

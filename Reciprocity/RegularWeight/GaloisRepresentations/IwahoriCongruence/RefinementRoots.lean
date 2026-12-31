@@ -193,14 +193,6 @@ theorem good_of_cl (r : Rep N (Ol l)) (a : ℕ → Ol l) (φ : G) (hφ : φ ∈ 
   have hD : (∏ i : Fin N, (a i : Ql l)) ^ j ≠ 0 :=
     pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun i _ => coe_ne (ha i i.2.le))
   exact sub_eq_zero.1 ((mul_eq_zero.1 e.symm).resolve_left hD)
-theorem good_lim (hL : TracePolynomialIdentityLimit) (r : Rep N (Ol l)) (a : ℕ → Ol l) (φ : G) (hφ : φ ∈ Gal k) (c : Fin N → Ol l)
-    (hc : ∀ i, c i ≠ 0) (ha : ∀ i ≤ N, a i ≠ 0) (hr : IsRep (Gal k) r) [NumberField k]
-    (hap : ∀ m : ℕ, ∃ (J : Type) (_ : Fintype J) (ρ : J → Rep N (Ol l)) (b : J → ℕ → Ol l) (D : Set G),
-      D ⊆ Gal k ∧ (Gal k : Set G) ⊆ closure D ∧ (∀ j, IsRep (Gal k) (ρ j) ∧ Good φ c (ρ j) (b j)) ∧
-      ∀ Q : MvPolynomial (D ⊕ ℕ) (Ol l), (∀ j, MvPolynomial.eval (Sum.elim (fun g : D => (ρ j g).val.trace) (b j)) Q = 0) →
-        (l : Ol l) ^ m ∣ MvPolynomial.eval (Sum.elim (fun g : D => (r g).val.trace) a) Q) :
-    Good φ c r a :=
-  good_of_cl r a φ hφ c hc ha hr (hL l N k r a hr (Good φ c) hap).1
 end lim
 end EichlerShimuraIwahori.CharpolyOfTraceLimit
 end
@@ -296,20 +288,6 @@ def PolAt (ι : Ql p ≃+* ℂ) (a : (k →+* ℂ) → Fin (n + 1) → ℤ) {w :
 def SupercuspidalApproximantCharpoly : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) (r : Rep (n + 1) (Ol p)),
   PrimeRankApproximant k p ι n P r → (∀ u ∈ ovP k p, cP u ≠ u ∧ AutomorphicRepresentationsGL.SC (P.loc u)) → ¬ MonomialRepresentationLines.IsMonomialRep k r → ∀ (w : Pl k) (v : UnitarySimilitudeShimura.Over k w) α, w ∉ ovP k p → cP w ≠ w →
     HasIwahoriEigenvector (P.loc w) α → HasCharpolyAtPrime ι k v.P r (NormalizedHeckePolynomial (n + 1) w (ms α))
-
-theorem polynomialAt_of_pol (hP : ApproximantIwahoriCharpoly) (ι : Ql p ≃+* ℂ) (a : (k →+* ℂ) → Fin (n + 1) → ℤ) {w : Pl k} (v : UnitarySimilitudeShimura.Over k w)
-    {w₀ : Pl k} (hpr : (n + 1).Prime) (hod : Odd (n + 1)) (hnp : n + 1 ≠ p) (h0 : w₀ ∈ ovP k p) (hw : w ∉ ovP k p)
-    (hcw : cP w ≠ w) : PolAt ι a v w₀ := by
-  intro P r α hc hs sc iw hr hss hF
-  have rc : P.IsRegularAlgebraicConjSelfDual := ⟨⟨_, hc.2.2⟩, hc.2.1⟩
-  have fin : (ovP k p ∪ {x | ¬ (P.loc x).Sph}).Finite :=
-    (AttachedGaloisRepresentation.finite_placesOver₄ (k := k) (p := p)).union (eventually_cofinite.1 (BaseChangeAndInduction.CuspFormLocalComponents₂.sph_ae P))
-  have cof : ∀ᶠ u in cofinite, ∀ v' : UnitarySimilitudeShimura.Over k u, UnitarySimilitudeShimura.HasFrobeniusCharpoly ι k v'.P r (NormalizedHeckePolynomial (n + 1) u (AutomorphicTensorProduct.sat (P.loc u))) := by
-    refine eventually_cofinite.2 (fin.subset fun u hu => ?_)
-    by_contra q
-    simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at q
-    exact hu fun v' => hF u v' q.1 q.2
-  exact hP k p ι n P r ⟨hpr, hod, hnp, ⟨w₀, h0, sc⟩, rc, hr, hss, cof⟩ w v α hw hcw iw
 
 theorem member (I : SpectralInputs) (hU : Up) (hG : WeakGaloisRepresentationsOfCuspForms) (ι : Ql p ≃+* ℂ) (hB : IsLargeCMField k (n + 1)) {E₀ : Fld}
     {l : AlgebraicWeight₂ (A0 k n)} (D : DefiniteUnitaryForms₂ l) {S₁ : Finset (Pl k)} (hSp : ∀ x ∈ ovP k p, x ∈ S₁) {w w₀ : Pl k} (v : UnitarySimilitudeShimura.Over k w)

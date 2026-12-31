@@ -233,14 +233,6 @@ theorem inner_info_mark_nonneg (le : t ≤ n) (g : Γ) {α : Type} (Z : L.Reg n 
   rw [mark, EuclideanCone.inner_smul_right]
   exact mul_nonneg (NNReal.coe_nonneg _) (P.inner_info_reading_nonneg (R.fills le g) Z)
 
-theorem mass_displaced_le (le : t ≤ n) (g : Γ) (d : 𝒮 → B.Torus) :
-    P.mass (R.displaced P t n g d) ≤ R.weight g * (t * B.unit) := by
-  grw [displaced, P.mass_smul, P.mass_reading_le (R.fills_displaced le g d)]
-
-theorem le_mass_displaced (le : t ≤ n) (g : Γ) (d : 𝒮 → B.Torus) :
-    R.weight g * (t * B.unit - B.carry) ≤ P.mass (R.displaced P t n g d) := by
-  grw [displaced, P.mass_smul, P.le_mass_reading (R.fills_displaced le g d)]
-
 theorem norm_mark_le (le : t ≤ n) (g : Γ) : ‖R.mark P t n g‖ ≤ R.weight g * √(t * B.unit) := by
   grw [mark, EuclideanCone.norm_smul, le_sqrt_of_sq_le (P.norm_reading_sq_le (R.fills le g))]
 
@@ -259,10 +251,6 @@ theorem height_displaced (M : Model) [M.HasReadings] (le : t ≤ n) (g : Γ) (d 
 theorem isBarycentre_box (S : W.Stage) (t n : ℕ) (hb : 0 < b) (hX : 0 < X) (γ : Γ) :
     S.IsBarycentre (window 1 X) (b * X) (fun _ v => R.mark S.toPoints t n (γ⁻¹ * S.frob v))
       (R.box S t n b X γ) := S.isBarycentre _ _ hb hX
-
-theorem box_mul (S : W.Stage) (le : t ≤ n) (hb : 0 < b) (hX : 0 < X) (γ : Γ) (hh : h ∈ L.coarse) :
-    R.box S t n b X (γ * h) = S.relabel (L.act n h⁻¹) (R.box S t n b X γ) :=
-  S.centre_eq_relabel hb hX _ fun _ g => by rw [mul_inv_rev, mul_assoc, R.mark_mul _ le (inv_mem hh)]
 
 theorem inner_info_box_nonneg (S : W.Stage) (le : t ≤ n) (hb : 0 < b) (hX : 0 < X) (γ : Γ) {α : Type}
     (Z : L.Reg n → α) : 0 ≤ ⟪S.info Z, R.box S t n b X γ⟫ :=

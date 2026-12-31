@@ -362,9 +362,6 @@ theorem contact_step_eq_zero (hδ : 0 ≤ δ) (le : pairing δ y x ≤ size δ *
   simp only [Function.comp]
   field_simp
 
-theorem stepsWithoutContact_iff (hδ : 0 ≤ δ) : StepsWithoutContact δ y x ↔ pairing δ y x ≤ size δ * ⟪y, x⟫ :=
-  ⟨fun h => (h.pairing_eq hδ).le, fun h a b _ => contact_step_eq_zero hδ h a b⟩
-
 theorem Pairing.vol_add_vol_le_of_disjoint {A B C D : E.Lat} (disjoint : δ ⊓ δ' = 0) (h₁ : A ≤ δ +ᵥ C)
     (h₂ : B ≤ δ +ᵥ D) (h₃ : A ≤ δ' +ᵥ D) (h₄ : B ≤ δ' +ᵥ C) (S : E.Sub) : A.vol S + B.vol S ≤ C.vol S + D.vol S := by
   obtain ⟨Δ, ⟨eA, eB⟩, eC, eD⟩ :=
@@ -468,9 +465,6 @@ theorem mono (h : CongruentMod δ x x') (hδ' : 0 ≤ δ') (le : δ' ≤ δ) : C
   of_red_le hδ'
     (fun t _ hs => Sub.red_le_of_depth_le (h.red_le (hδ'.trans le) t hs.le) (smul_le_smul_of_nonneg_left le hs.le))
     fun t _ hs => Sub.red_le_of_depth_le (h.symm.red_le (hδ'.trans le) t hs.le) (smul_le_smul_of_nonneg_left le hs.le)
-
-theorem smul_depth (h : CongruentMod δ x x') (hδ : 0 ≤ δ) {t : ℝ} (h₀ : 0 ≤ t) (h₁ : t ≤ 1) :
-    CongruentMod (t • δ) x x' := h.mono (smul_nonneg h₀ hδ) (smul_le_of_le_one_left hδ h₁)
 
 end CongruentMod
 

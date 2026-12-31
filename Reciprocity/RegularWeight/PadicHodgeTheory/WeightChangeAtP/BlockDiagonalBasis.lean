@@ -416,21 +416,6 @@ def TupleTensorBasePointSingle : Prop := ∀ (H : Subgroup (Γ p)) (C : LRep p m
     (∀ h ∈ H', ∀ x y, (p : OE E) ∣ ((ρ h).val - 1) x y) → (∀ h ∈ H', (p : ℤ_[p]) ∣ PadicHodge.chi h - 1) →
     PeriodModule.BasePointHypotheses H' (n₀ * m) g (fun σ => IsB (dOf σ)) (fun i σ => kB i (dOf σ)) (fun δ => ¬ IsB δ) lo hi ρ η'
       (fun δ l => a (o l).1 δ + (o l).2.val * G) ew
-def TuplePeriodsTwistInvariantSingle : Prop := ∀ (H : Subgroup (Γ p)) (C : LRep p m) (J : Matrix (Fin m) (Fin m) ℤ) (G : ℕ) (χ θ : Fin n₀ → Γ p → (Qp p)ˣ) (b bθ : Fin n₀ → Qp p)
-  (a dθ : Fin n₀ → Γ p → ℤ) (o : Fin (n₀ * m) ≃ Fin n₀ × Fin m) (η : ℕ → Γ p → (Qp p)ˣ) (β : ℕ → Qp p)
-  (γ : Fin m → Qp p) (blk lev : Fin m → ℕ) (g : ℕ) (kB : ℕ → Γ p → ℕ) (k : ℕ) (ew : ℕ → Γ p → ℤ),
-  (∀ a', IsIntegralCrystallineCharacter H (χ a') (b a') (a a') ∧ IsIntegralCrystallineCharacter H (θ a') (bθ a') (dθ a')) → IsGenericFrobeniusValues b β →
-  (∀ j, γ j = β (blk j) * (p : Qp p) ^ lev j) → IsRealisedByMonodromyDatum H C J G → HasGoodDatumOnOpenSubgroups H C J G γ →
-  (∀ i ≤ n₀ * m, IsIntegralCrystallineCharacter H (η i) (∏ l : Fin (n₀ * m), if l.val < i then b (o l).1 * γ (o l).2 else 1) (ew i)) →
-  ∀ H' ≤ H, IsOpen (H' : Set (Γ p)) → ∀ (E : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (ρ ρ' : Γ p → GL (Fin (n₀ * m)) (OE E))
-    (η₀ η' : ℕ → Γ p → (OE E)ˣ), PeriodModule.Big H' E → (∀ h ∈ H', toL ρ h = sumCharTensorOrdered o χ (fun _ => C) h) →
-    (∀ h ∈ H', toL ρ' h = sumCharTensorOrdered o (fun a' h => χ a' h * θ a' h ^ k) (fun _ => C) h) →
-    (∀ i, ∀ h ∈ H', (((η₀ i h : (OE E)ˣ) : OE E) : Qp p) = η i h) →
-    (∀ i, ∀ h ∈ H', (((η' i h : (OE E)ˣ) : OE E) : Qp p) =
-      η i h * ∏ a', θ a' h ^ (k * (Finset.univ.filter fun l : Fin (n₀ * m) => l.val < i ∧ (o l).1 = a').card)) →
-    ∀ i, 1 ≤ i → i ≤ n₀ * m → PeriodModule.HasPer H' (PeriodModule.twistedExteriorPower₂ i (fun h => (ρ h).val) (η₀ i)) (AlgHom.id ℤ_[p] (OE E)) g
-      (fun σ => kB i (dOf σ)) →
-    PeriodModule.HasPer H' (PeriodModule.twistedExteriorPower₂ i (fun h => (ρ' h).val) (η' i)) (AlgHom.id ℤ_[p] (OE E)) g (fun σ => kB i (dOf σ))
 end T
 end SemistableCompatibility
 end

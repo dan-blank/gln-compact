@@ -235,12 +235,6 @@ def qKer (W : Pk.OpenStableSubmodule N) (g : 𝔇.Gp) : (Pk.finiteQuotientModule
 def qInc (W : Pk.OpenStableSubmodule N) : FiniteCoefficientModule.Hom (Pk.finiteQuotientModule F (preimageOpenSubmodule 𝔇 ι ψ hF W)) (Pk.finiteQuotientModule N W) :=
   (Pk.fW ι W).comp (Pk.qHom F (preimageOpenSubmodule_le_pull 𝔇 ι ψ hF W))
 
-theorem qKer_mk (W : Pk.OpenStableSubmodule N) (g : 𝔇.Gp) (v : F.X) :
-    qKer 𝔇 ι ψ hF W g (Submodule.Quotient.mk v) = Submodule.Quotient.mk (ψ g v) := rfl
-
-theorem qInc_mk (W : Pk.OpenStableSubmodule N) (v : F.X) :
-    (qInc 𝔇 ι ψ hF W).1 (Submodule.Quotient.mk v) = Submodule.Quotient.mk (ι.1 v) := rfl
-
 theorem biInv_qKer (hbi : ∀ k k' g, 𝔇.cls k = 1 → 𝔇.cls k' = 1 →
       ψ (𝔇.emb k * g * 𝔇.emb k') = (N.act k).comp ((ψ g).comp (F.act k'))) (W : Pk.OpenStableSubmodule N) :
     biInv 𝔇 (Pk.finiteQuotientModule F (preimageOpenSubmodule 𝔇 ι ψ hF W)).act (Pk.finiteQuotientModule N W).act (qKer 𝔇 ι ψ hF W) := by
@@ -489,9 +483,6 @@ def hAdd (C C' : NonnegCochainComplex R) (T : ∀ j, C.X j →+ C'.X j) (hd : �
         obtain ⟨y, hy⟩ := hx'
         exact ⟨T k y, by rw [← hd, hy]⟩)
 
-theorem hAdd_hcls (T : ∀ j, C.X j →+ C'.X j) (hd : ∀ j v, T (j + 1) (C.d j v) = C'.d j (T j v)) (j : ℕ)
-    (v : C.X j) (hv : C.d j v = 0) :
-    hAdd C C' T hd j (CochainCone.cocycleClass C j v hv) = CochainCone.cocycleClass C' j (T j v) (by rw [← hd, hv, map_zero]) := rfl
 end
 
 section

@@ -90,12 +90,6 @@ def rep : AdicRep Γ B where
   coarse := T.level 1
   coarse_fixes _ h := fixes_of_mem_congruence h.1.1
 
-theorem rep_coarse : T.rep.coarse = T.level 1 := rfl
-
-theorem level_le_kernel (h : 1 ≤ n) : T.level n ≤ T.rep.kernel n := by
-  rw [AdicRep.kernel_eq_inf_congruence]
-  exact le_inf (T.level_anti h) fun _ h => h.1.1
-
 def vec : T.rep.M := ⟨T.τ, T.τ_mem⟩
 
 def eval (x : Γ) : T.rep.M →ₗ[B.Adic] B.Adic := T.lattice.eval x
@@ -109,11 +103,6 @@ theorem ext_eval {f f' : T.rep.M} (h : ∀ x, T.eval x f = T.eval x f') : f = f'
 theorem surjective_eval (x : Γ) : Surjective (T.eval x) :=
   T.lattice.surjective_eval T.τ_mem T.primitive.choose_spec x
 
-theorem exists_form_vec : ∃ l : T.rep.M →ₗ[B.Adic] B.Adic, l T.vec = 1 := by
-  obtain ⟨x, unit⟩ := T.primitive
-  obtain ⟨c, hc⟩ := unit.exists_left_inv
-  exact ⟨c • T.eval x, hc⟩
-
 theorem rank_pos : 0 < T.rep.rank :=
   have := (T.surjective_eval 1).nontrivial
   Module.finrank_pos
@@ -122,13 +111,6 @@ theorem span_vec : Submodule.span B.Adic (Set.range (T.rep.ρ · T.vec)) = ⊤ :
   refine top_unique (Submodule.span_span_coe_preimage.ge.trans (Submodule.span_mono ?_))
   rintro f ⟨g, e⟩
   exact ⟨g⁻¹, Subtype.ext (Eq.trans (funext fun x => congrArg (fun g => T.τ (g * x)) (inv_inv g)) e)⟩
-
-theorem exists_basis_vec : ∃ (g : Fin T.rep.rank → Γ) (b : Basis (Fin T.rep.rank) B.Adic T.rep.M),
-    ∀ i, b i = T.rep.ρ (g i) T.vec := by
-  have := Module.finitePresentation_of_finite B.Adic T.rep.M
-  obtain ⟨κ, a, b, h⟩ := Module.exists_basis_of_span_of_flat _ T.span_vec
-  let e : κ ≃ Fin T.rep.rank := b.indexEquiv (finBasis _ _)
-  exact ⟨a ∘ e.symm, b.reindex e, fun i => by simp [h]⟩
 
 theorem aeval_poly (h : W.IsFrob p φ) : aeval (T.rep.ρ φ⁻¹) ((T.poly p).map (algebraMap _ B.Adic)) = 0 := by
   refine LinearMap.ext_on_range T.span_vec fun g => T.ext_eval fun y => ?_
@@ -171,14 +153,6 @@ def dual : AdicRep Γ B where
   coarse := T.level 1
   coarse_fixes _ h := fixes_of_mem_congruence (mem_congruence_twisted h.1.2 (T.dvd_χ_pow_sub_one h _))
 
-theorem dual_coarse : T.dual.coarse = T.level 1 := rfl
-
-theorem dual_rank : T.dual.rank = T.rep.rank := T.lattice.finrank_hull
-
-theorem level_le_dual_kernel (h : 1 ≤ n) : T.level n ≤ T.dual.kernel n := by
-  rw [AdicRep.kernel_eq_inf_congruence]
-  exact le_inf (T.level_anti h) fun _ h => mem_congruence_twisted h.1.2 (T.dvd_χ_pow_sub_one h _)
-
 def dualEval (x : Γ) : T.dual.M →ₗ[B.Adic] B.Adic := T.lattice.hull.eval x
 
 def incl : T.rep.M →ₗ[B.Adic] T.dual.M := Submodule.inclusion T.lattice.le_hull
@@ -187,32 +161,5 @@ def incl : T.rep.M →ₗ[B.Adic] T.dual.M := Submodule.inclusion T.lattice.le_h
 
 @[simp] theorem dualEval_ρ (x g : Γ) (f : T.dual.M) :
     T.dualEval x (T.dual.ρ g f) = T.χ g ^ T.w * T.dualEval (g⁻¹ * x) f := rfl
-
-theorem ext_dualEval {f f' : T.dual.M} (h : ∀ x, T.dualEval x f = T.dualEval x f') : f = f' :=
-  Subtype.ext (funext h)
-
-theorem ρ_incl (g : Γ) (f : T.rep.M) : T.dual.ρ g (T.incl f) = T.χ g ^ T.w • T.incl (T.rep.ρ g f) := rfl
-
-theorem incl_injective : Injective T.incl := Submodule.inclusion_injective T.lattice.le_hull
-
-theorem exists_incl_eq : ∃ c : ℕ, ∀ f' : T.dual.M, ∃ f, T.incl f = B.gen ^ c • f' :=
-  T.lattice.exists_smul_mem.imp fun _ h f' => ⟨⟨_, h f'.1 f'.2⟩, rfl⟩
-
-theorem surjective_dualEval (x : Γ) : Surjective (T.dualEval x) := .of_comp (g := T.incl) (T.surjective_eval x)
-
-theorem exists_form_incl_vec : ∃ l : T.dual.M →ₗ[B.Adic] B.Adic, l (T.incl T.vec) = 1 := by
-  obtain ⟨x, unit⟩ := T.primitive
-  obtain ⟨c, hc⟩ := unit.exists_left_inv
-  exact ⟨c • T.dualEval x, hc⟩
-
-theorem exists_basis_dual [Finite ι] {g : ι → Γ} (h : T.lattice.IsBasis g) :
-    ∃ b : Basis ι B.Adic T.dual.M, ∀ i, b.coord i = T.dualEval (g i) :=
-  h.exists_basis.imp fun _ hb i => LinearMap.ext fun f => hb f i
-
-theorem span_dualEval : Submodule.span B.Adic (Set.range T.dualEval) = ⊤ := by
-  obtain ⟨b, hb⟩ := T.exists_basis_dual T.isBasis_marked
-  refine top_unique (b.dualBasis.span_eq.ge.trans (Submodule.span_mono ?_))
-  rintro _ ⟨i, rfl⟩
-  exact ⟨_, (hb i).symm.trans (by simp)⟩
 
 end FontaineMazurTheory.Boxes.Trace

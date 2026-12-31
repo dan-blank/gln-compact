@@ -48,10 +48,6 @@ def TraceIdentitiesPassToLimit : Prop := UnitaryTraceFormula.AllL fun k _ _ p _ 
   ∃ r : Rep N (Ol p), UnitaryTraceFormula.AtS ι E₀ S lam r ∧ ∀ Φ : MvPolynomial (Gal k ⊕ X) (Ol p),
     (∀ m j, MvPolynomial.aeval (Sum.elim (fun g : Gal k => (gen (r' m j) g).val.trace) fun x => (u' m j x : Ql p)) Φ = 0) →
     MvPolynomial.aeval (Sum.elim (fun g : Gal k => (gen r g).val.trace) fun x => (u x : Ql p)) Φ = 0
-def TwistsSeparateBlocks : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (n : ℕ) (A B : Matrix (Fin n) (Fin n) K) (s : K) (α : Multiset K)
-  (Z : Finset ℤ), s ≠ 0 → (∀ e : ℕ, 0 < e → s ^ e ≠ 1) → α.card = n → 0 ∉ α → n ^ 2 < Z.card →
-  (∀ j ∈ Z, (α.map fun x => Polynomial.X - Polynomial.C (x * s ^ j)).prod ∣ ((s ^ j) • A).charpoly * ((s ^ (-j)) • B).charpoly) →
-  A.charpoly = (α.map fun x => Polynomial.X - Polynomial.C x).prod
 def levelTopAtS {F : Fld} [NumberField F] (p : ℕ) [Fact p.Prime] (n : ℕ) (S : Finset (Pl F)) (J : ∀ w : Pl F, Subgroup (GL (Fin n) (Fv F w))) :
     Level (Ol p) (GLa F n) := Level.triv _ (prodGL fun w => if w ∈ S then ⊤ else J w)
 def EigPiJ : Prop := ∀ (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (n : ℕ)
@@ -306,10 +302,6 @@ end
 end
 section
 namespace AutomorphicCohomology
-
-theorem twistsSeparateBlocks_holds : TwistsSeparateBlocks := by
-  intro K _ _ n A B s α Z hs hr hcard h0 hZ hdiv
-  exact TwistsSeparateBlocksProof.twistsSeparateBlocks_main n A B s α Z hs hr hcard h0 hZ hdiv
 
 namespace IwahoriSatakeFromLocal
 

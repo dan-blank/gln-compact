@@ -1079,7 +1079,6 @@ set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-theorem dimT_holds : AutomorphyLifting.TrivialMonodromyCompatibility.LocalParameterDimension := AutomorphyLifting.TrivialMonodromyCompatibility.localParameterDimension_holds
 theorem satPar : SatPar := fun K _ m τ P hP hm hs => AutomorphyLifting.TrivialMonodromyCompatibility.UnramifiedLocalGlobal.satake_eq_satake_parameter hm τ P hP hs
 theorem parTShift : ParTShift := fun m π P hP => AutomorphyLifting.TrivialMonodromyCompatibility.LocalGlobalTotallyRealAssembly.normalizedParameter_eq_shift π P hP
 theorem sphUnr : SphUnr := fun m π P hP hm hs => by
@@ -1160,9 +1159,6 @@ theorem nZero_of (hE : FrEig) : MonodromyVanishes := by
   have z := n0 hL fun μ h1 h2 => hE l m x ι r φ hrep hl hd hu hs htr F⁻¹ hF μ h1 h2
   exact Matrix.toLin'.injective (z.trans (map_zero _).symm)
 end
-theorem allOf_of_unrTr (hA : UnrTr) : RegularReciprocity.LocalGlobal₂.AllOf :=
-  allOf_of (unramifiedOfUnramifiedTrace_of_locT hA AutomorphyLifting.TrivialMonodromyCompatibility.localParameterFromTraces_holds) AutomorphyLifting.TrivialMonodromyCompatibility.localParameterDimension_holds sphUnr regularAlgebraicParameterBound_holds unrFr satPar parTShift RegularReciprocity.RegularAlgebraicPatching.twAbsL RegularReciprocity.RegularAlgebraicPatching.twistRegularAlgebraic_holds
-    RegularReciprocity.w0_down latSt (attSt RegularReciprocity.RegularAlgebraicPatching.twAbsL)
 theorem allOf_of_nZero (hZ : MonodromyVanishes) : RegularReciprocity.LocalGlobal₂.AllOf :=
   allOf_of (unramifiedOfUnramifiedTrace_of_monodromyVanishes hZ) AutomorphyLifting.TrivialMonodromyCompatibility.localParameterDimension_holds sphUnr regularAlgebraicParameterBound_holds unrFr satPar parTShift RegularReciprocity.RegularAlgebraicPatching.twAbsL RegularReciprocity.RegularAlgebraicPatching.twistRegularAlgebraic_holds
     RegularReciprocity.w0_down latSt (attSt RegularReciprocity.RegularAlgebraicPatching.twAbsL)

@@ -172,8 +172,6 @@ theorem CommutingOperatorsNilpotent.pointIdealChineseRemainder_holds : Commuting
   intro K P _ X Λ e F Q hF hQ
   exact PointIdealPowerMembership.core K P X Λ e F Q hF hQ
 
-theorem pointIdealChineseRemainder_proof : CommutingOperatorsNilpotent.PointIdealChineseRemainder := CommutingOperatorsNilpotent.pointIdealChineseRemainder_holds
-
 end AutomorphicCohomology
 
 end

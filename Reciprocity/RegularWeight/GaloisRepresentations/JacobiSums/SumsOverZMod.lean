@@ -1006,14 +1006,6 @@ theorem trTwoL_of_unitEval (U : DeRhamReciprocity.MonodromyResidualImage.PowerCo
 end TraceNontrivialityTwo
 end DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter
 
-namespace DeRhamReciprocity.MonodromyResidualImage.TraceNontriviality
-
-theorem trTwo_of_unitEval (U : DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums.UnitEval) : TrTwo :=
-  fun N n u _ j J B hpar hsq hnp norms_le_uniformBound hc hi =>
-    DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.TraceNontrivialityTwo.trTwoL_of_unitEval U N n u j J B hpar hsq hnp norms_le_uniformBound hc hi
-
-end DeRhamReciprocity.MonodromyResidualImage.TraceNontriviality
-
 namespace DeRhamReciprocity.MonodromyResidualImage
 
 theorem monodromyNontrivialSquarefree_of_unitEval (U : DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums.UnitEval) : MonodromyNontrivialSquarefree :=

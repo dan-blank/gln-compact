@@ -28,9 +28,6 @@ def push (j : Γ →* Γ') : Alg Γ →ₐ[ℂ] Alg Γ' := MonoidAlgebra.lift �
 
 @[simp] theorem push_point (j : Γ →* Γ') (r : Γ) : push j (point r) = point (j r) := MonoidAlgebra.lift_of _ _
 
-theorem push_push (i : Γ' →* Γ'') (j : Γ →* Γ') (t : Alg Γ) : push i (push j t) = push (i.comp j) t := by
-  induction t using induction <;> simp [*]
-
 @[simp] theorem push_id (t : Alg Γ) : push (.id Γ) t = t := by
   induction t using induction <;> simp [*]
 
@@ -62,10 +59,6 @@ theorem act_fun_add (t : Alg Γ) (F F' : Γ → ℂ) (g : Γ) : act t (fun y => 
 
 theorem act_fun_sub (t : Alg Γ) (F F' : Γ → ℂ) (g : Γ) : act t (fun y => F y - F' y) g = act t F g - act t F' g :=
   congrFun (map_sub (act t) F F') g
-
-theorem act_fun_sum {ι : Type*} (t : Alg Γ) (s : Finset ι) (F : ι → Γ → ℂ) (g : Γ) :
-    act t (fun y => ∑ i ∈ s, F i y) g = ∑ i ∈ s, act t (F i) g := by
-  rw [← Finset.sum_fn, map_sum, Finset.sum_apply]
 
 theorem act_left_of_eq (t : Alg Γ) {F : Γ → ℂ} {x : Γ} {c : ℂ} (h : ∀ y, F (x * y) = c * F y) (g : Γ) :
     act t F (x * g) = c * act t F g := by
@@ -194,9 +187,6 @@ def rep (c : Γ ⧸ H) : Γ := if c = (1 : Γ) then 1 else c.out
   unfold rep; split_ifs <;> simp [*]
 
 theorem rep_of_mem {k : Γ} (h : k ∈ H) : rep (k : Γ ⧸ H) = 1 := if_pos (QuotientGroup.eq.2 (by simpa))
-
-theorem exists_rep_eq (g : Γ) : ∃ k ∈ H, rep (g : Γ ⧸ H) = g * k :=
-  ⟨_, QuotientGroup.eq.1 (mk_rep (g : Γ ⧸ H)).symm, by simp⟩
 
 theorem sum_mem_keeping {s : Finset (Γ ⧸ H)} (hs : ∀ k ∈ H, ∀ c ∈ s, k • c ∈ s) {r : Γ ⧸ H → Γ} (hr : ∀ c, (r c : Γ ⧸ H) = c) :
     ∑ c ∈ s, point (r c) ∈ keeping H := fun F h k hk g => by

@@ -144,12 +144,6 @@ theorem exists_trace {v : T.Place} (hp : (T.prime v).Prime) (good : T.prime v �
   (h.trace (IsGoodFrobenius.conj ⟨hp, good, T.isFrobenius v hp⟩ (T.gal κ)) 1).imp fun a k =>
     ⟨B.toCl_injective (by rw [h.trace_adic, B.toCl_algebraMap, k.1]; simp), by simpa [IsIntegralForm.exp_half_mul hp] using k.2⟩
 
-theorem hasTraces (ι) : (h.rep T).HasTraces ι bad 0 False := ⟨r, fun v hp good κ _ => by simpa using h.exists_trace T hp good κ⟩
-
-theorem nonempty_far [Registers G] [NeZero r] (ι) : Nonempty (Far (h.rep T) ι False) :=
-  let ⟨_, pos, le⟩ := h.logRootDiscr_level
-  Lattice.Rep.nonempty_far False.elim (h.hasTraces T ι) h.ramified_level pos le
-
 variable {T} {σ : PadicAlgCl ℓ →+* ℂ} {U : K → Matrix (Fin r) (Fin r) ℂ} (hU : T.Realises σ H w τ U)
 
 include hU in

@@ -150,8 +150,6 @@ theorem doubling_part : Doubling (Fintype.card O.ι * ((D + 1) * (w + 1) ^ d) : 
   rw [Nat.cast_mul]
   exact doubling_image (doubling_pi fun i => by split_ifs; exacts [doubling_box, doubling_zero (by positivity)]) _
 
-theorem zero_mem_part : 0 ∈ part O t D w := doubling_part.1
-
 theorem exists_of_mem_part (hx : x ∈ part O t D w) : ∃ v : O.ι → Poly d, (∀ i, v i ∈ box d D w) ∧ O.order.val v = x :=
   mem_part.1 (part_mono le_rfl le_rfl hx)
 

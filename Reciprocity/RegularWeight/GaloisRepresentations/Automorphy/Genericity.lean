@@ -62,16 +62,6 @@ theorem cls_of_fd (k : RegularReciprocity.St.Kind) (𝒞 : RegularReciprocity.Cl
   exact GenericityDescent.local_generic_of_isGenericAt x (hx.le.trans hFK) iso
     (h p n ι μ K ρ r x.P (by omega) fdK hMu geoK irrK cK rr iso x.max hp)
 
-theorem fd_of_fil (k : RegularReciprocity.St.Kind) (𝒞 : RegularReciprocity.Cls) (b : Prop) (kit : AvoidFieldsAndWitnesses) (fil : FilC k 𝒞 potCrystallineLocalTheory b) (gn : NormFunctor.C.FillerGenericity) :
-    GenericForLattices k 𝒞 := by
-  intro p n _ ι μ K ρ r P hn hK hMu geo irr cl rr iso hP hp
-  obtain ⟨e, -, out⟩ := fil p n ι μ K ρ r hn hK hMu geo irr cl rr iso
-  obtain ⟨Y, av, -⟩ := kit.1 K K hK hK.1.fd
-  obtain ⟨c, L, M, _, _, σ, θ, a, χ, W, ν, B, π, hc, eL, -, -, mt, -⟩ := out Y av
-  have le := FieldChainAgreement.chain_le eL.chain
-  exact GenericityDescent.isGenericAt_of_le le (GenericityDescent.isGenericAt_left_of_tensor hc (gn p (n * c) ι L _ _ B π P
-    (lt_of_lt_of_le hn (Nat.le_mul_of_pos_right n hc)) eL.fd (fun z hz => le (hMu z hz)) mt hP hp))
-
 end DeRhamReciprocity.GenericityAwayFromP.GenericityFieldClass
 end
 end

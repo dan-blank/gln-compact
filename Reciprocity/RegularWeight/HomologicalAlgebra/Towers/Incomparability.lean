@@ -101,8 +101,6 @@ def PowSaturation₂ (ϖ : O) (S : Submodule O L) : Submodule O L where
     rintro c x ⟨k, hk⟩
     exact ⟨k, by rw [smul_comm]; exact S.smul_mem _ hk⟩
 
-theorem mem_sat {ϖ : O} {S : Submodule O L} {x : L} : x ∈ PowSaturation₂ ϖ S ↔ ∃ k : ℕ, ϖ ^ k • x ∈ S := Iff.rfl
-
 theorem le_sat (ϖ : O) (S : Submodule O L) : S ≤ PowSaturation₂ ϖ S := fun x hx => ⟨0, by simpa using hx⟩
 
 theorem sat_sat {ϖ : O} {S : Submodule O L} (k : ℕ) (x : L) (h : ϖ ^ k • x ∈ PowSaturation₂ ϖ S) : x ∈ PowSaturation₂ ϖ S := by

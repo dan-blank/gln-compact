@@ -124,12 +124,6 @@ theorem monomialWeightsLe_X (i : σ) : MonomialWeightsLe w (w i) (X i : MvPolyno
   · rw [← h, Finsupp.weight_apply, Finsupp.sum_single_index (by simp), one_smul]
   · exact absurd rfl hd
 
-theorem monomialWeightsLe_add {n : ℕ} {P Q : MvPolynomial σ R} (hP : MonomialWeightsLe w n P) (hQ : MonomialWeightsLe w n Q) : MonomialWeightsLe w n (P + Q) := fun d hd => by
-  classical
-  rcases Finset.mem_union.1 (support_add hd) with h | h
-  · exact hP d h
-  · exact hQ d h
-
 theorem monomialWeightsLe_mul {n n' : ℕ} {P Q : MvPolynomial σ R} (hP : MonomialWeightsLe w n P) (hQ : MonomialWeightsLe w n' Q) : MonomialWeightsLe w (n + n') (P * Q) :=
   fun d hd => by
     classical

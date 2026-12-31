@@ -144,8 +144,6 @@ theorem bdRPlus_eq_zero_of_fixed_of_theta_eq_zero (Z : Subgroup (Γ p)) (hZ : Is
 
 abbrev iq : Qp p →+* ℂ_[p] := (G.cA (p := p)).toRingHom
 
-theorem iq_eq_coe (a : Qp p) : iq a = (a : ℂ_[p]) := rfl
-
 theorem algClosure_to_padicComplex_injective : Function.Injective (iq (p := p)) := (iq (p := p)).injective
 
 theorem iq_galois_equivariant (g : Γ p) (a : Qp p) : iq (g a) = σC g (iq a) := (σC_coe g a).symm
@@ -437,8 +435,6 @@ variable {Λ : Type} [NormedCommRing Λ] [NormedAlgebra ℂ_[p] Λ]
   {ev : BdRPlusWithCoefficients p A →+* BdRPlus p} {eL : Λ →+* ℂ_[p]}
 
 def pointToAlgebraicClosure (x : A →ₐ[ℤ_[p]] OE E) : A →+* Qp p := (OE E).val.toRingHom.comp x.toRingHom
-
-theorem xq_apply (x : A →ₐ[ℤ_[p]] OE E) (a : A) : pointToAlgebraicClosure x a = (x a : Qp p) := rfl
 
 theorem Point₃.val (P : Pt θ E x δ ev eL) (a : A) :
     eL (θ (coeffAinfToBdRPlus p A (aR p A a))) = iq (δ⁻¹ (pointToAlgebraicClosure x a)) := by

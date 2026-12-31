@@ -25,11 +25,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (AbS AbelianSchemeBaseChangeExists HomBaseChange Inv RosatiCompatiblePullback Sp SymmetricPullback ofPolarisedAbelianScheme spm)
 open AbS Cl
-namespace ObjectDescent
-open _root_.UnitaryShimuraModels.Obj
-variable {R S : Type} [CommRing R] [CommRing S] {g : ℕ} {X : AbS R g} {X' : AbS S g} {φ : R →+* S}
-  {gA : X'.A ⟶ X.A} {O : Type} [Ring O] [StarRing O] {ι : O →+* End X} {ι' : O →+* End X'}
-end ObjectDescent
 variable {k : Type} [Field k] [NumberField k]
 theorem ObjectDescent.exists_polarisedObject_baseChange (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) (D : Dat k) {T T' : Type} [CommRing T] [CommRing T']
     (φ : T →+* T') (t : ℕ) (u : PObj D t T) : ∃ (u' : PObj D t T') (gA : u'.X.A ⟶ u.X.A), u.IsPolarisedBaseChange φ u' gA := by
@@ -70,15 +65,6 @@ namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (AbS)
 open AbS
-namespace ObjectDescent
-open _root_.UnitaryShimuraModels.Obj
-variable {k : Type} [Field k] [NumberField k] {T : Type} [CommRing T] (D : Dat k)
-theorem quad {V : Type} [AddCommGroup V] [Module T V] (Dv : D.O →+* Module.End T V)
-    (s : NumberField.RingOfIntegers k →+* T) :
-    Polynomial.aeval (Dv D.α) (∏ j, (Polynomial.X - Polynomial.C (s (D.τ j D.α)))) = 0 :=
-  _root_.IwahoriModel.SG.Adm.quad_rel D s Dv
-
-end ObjectDescent
 end SG
 
 end

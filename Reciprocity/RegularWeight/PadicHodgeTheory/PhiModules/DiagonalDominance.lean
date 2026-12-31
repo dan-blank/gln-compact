@@ -133,9 +133,6 @@ theorem norm_uniformizer_pow (k : ℤ) : ‖A.pw k‖ = (A.ρ ^ p) ^ k := by
 theorem continuousA1 : Continuous A.a1 :=
   AddMonoidHomClass.continuous_of_bound A.a1 1 fun x => by simpa using normA1 A x
 
-theorem continuousA2 : Continuous A.a2 :=
-  AddMonoidHomClass.continuous_of_bound A.a2 1 fun x => by simpa using normA2 A x
-
 theorem continuous_frobenius_annulus (hp : 0 < p) : Continuous A.fa := by
   refine continuous_of_continuousAt_zero A.fa ?_
   rw [ContinuousAt, map_zero, tendsto_zero_iff_norm_tendsto_zero]

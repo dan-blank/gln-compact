@@ -122,10 +122,6 @@ variable (ℓ) in
 theorem eventually_le (C : ℝ) : ∀ᶠ ξ in generic ℓ, C ≤ ξ.m :=
   mem_iInf_of_mem (⌈C⌉₊, ∅) fun _ h => Nat.ceil_le.1 h.1
 
-variable (ℓ) in
-theorem tendsto_m : Tendsto (fun ξ : Multipliers ℓ => (ξ.m : ℝ)) (generic ℓ) atTop :=
-  tendsto_atTop.2 (eventually_le ℓ)
-
 theorem IsGeneric.mono {ξ : Multipliers ℓ} {P P' : Set ℤ_[ℓ]} (h : ξ.IsGeneric P t) (sub : P' ⊆ P) :
     ξ.IsGeneric P' t := fun ψ mem => h ψ fun i => sub (mem i)
 

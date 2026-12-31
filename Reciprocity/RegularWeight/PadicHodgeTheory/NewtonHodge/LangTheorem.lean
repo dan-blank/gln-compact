@@ -83,13 +83,6 @@ def iK : kk p →+* Fl p :=
       (algebraMap (Fl p) (TiltFractionField₄ p)).rangeRestrict_surjective⟩).symm.toRingHom.comp
     (((i0 : kk p →ₐ[ZMod p] TiltFractionField₄ p) : kk p →+* TiltFractionField₄ p).codRestrict _ i0_mem)
 
-theorem algebraMap_iK (x : kk p) : algebraMap (Fl p) (TiltFractionField₄ p) (iK x) = i0 x := by
-  set e := RingEquiv.ofBijective (algebraMap (Fl p) (TiltFractionField₄ p)).rangeRestrict
-    ⟨fun a b h => IsFractionRing.injective (Fl p) (TiltFractionField₄ p) (congrArg Subtype.val h),
-      (algebraMap (Fl p) (TiltFractionField₄ p)).rangeRestrict_surjective⟩
-  have := congrArg Subtype.val (e.apply_symm_apply (((i0 : kk p →ₐ[ZMod p] TiltFractionField₄ p) : kk p →+* TiltFractionField₄ p).codRestrict _ i0_mem x))
-  exact this
-
 theorem iK_frobenius (x : kk p) : iK (frobenius (kk p) p x) = frobenius (Fl p) p (iK x) := by
   rw [frobenius_def, frobenius_def, map_pow]
 

@@ -145,8 +145,6 @@ def LimitPointsOfSidonDirection : Prop := ForallBoundedGaloisData fun l _ E L _ 
     (normalisedUpEigenvalue F.v₀ (l ^ 𝒢.f) (wtU F.Lc.pl o Z.β Rank.r) (F.yU Φ.pointOnThirdRing)) ∧
   EmbeddingRepresentatives (PadicHodge.localGaloisComap 𝒢.j L 𝒢.V₀.P) 𝒢.f 𝒢.T fun δ => piE F.Lc (𝒢.em δ)
 def GenVOf : Prop := UnitaryCohomologyVanishing → GenericElementExists
-def TorsPOf : Prop := AbstractClassicality → ConcreteClassicalityData → CentralElementsAction → UnitEx → PrincipalSplitPrimeExists → RayClassFieldExists → ResidualCentralCharacter → ResSep → UnitTors → IntPt → FinitenessAndCompactness → MonomialModuleCompactness → SiegelStratumInflation → IwahoriLevelBounds → SiegelStratumTorsion
-def BdZOf : Prop := BdAnn → WeightedShifting.ProperFaceAnnihilatorPoints → IntPt → FinitenessAndCompactness → MonomialModuleCompactness → MonomialModuleProperties → BdZ
 def UCuspOf : Prop := ClS → MonomialModuleProperties → MonomialModuleCompactness → IntCl → KerLaw → IntAdj → IntSh → LevelIsInducedModule → UnitaryCohomologyVanishing → IwahoriHeckeIdentity → (∀ [Rank], IwahoriGaloisDeterminant) → SidonMultisetUnique → UCusp
 def A2LimOf : Prop := Curve → UCusp → LimitCuspFormGaloisRep → (∀ (p : ℕ) [Fact p.Prime], LocPer p ∧ PhiModuleTheory.T.ConjugatesConvergeOfTraces p) → SidonMultisetUnique → SeqLim → RefinedPointConjStable → PrincipalSplitPrimeExists → RayClassFieldExists → LimitPointsOfSidonDirection
 end T
