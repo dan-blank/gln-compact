@@ -1,12 +1,14 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaSeries.Summable
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaSeries.Shift
+public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.FrameJacobians.ReducedSeries
 
 @[expose] public section
 
 noncomputable section
 
 namespace AbcNumberFields.ThetaHeights
+open AbcNumberFields.ThetaHeights.FrameJacobianReduced (sum_char_fin)
 
 open Matrix Complex
 
@@ -25,42 +27,6 @@ private lemma thetaTerm_add_div (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g →
   rw [h]
   ring
 
-private lemma sum_exp_mul_div {M : ℕ} (hM : 0 < M) (n : ℤ) :
-    ∑ t : Fin M, exp (2 * Real.pi * I * ((n : ℂ) * ((t : ℕ) : ℂ) / M)) =
-      if (M : ℤ) ∣ n then (M : ℂ) else 0 := by
-  have hM' : (M : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
-  have key : ∀ t : ℕ, exp (2 * Real.pi * I * ((n : ℂ) * (t : ℂ) / M)) =
-      exp (2 * Real.pi * I * n / M) ^ t := by
-    intro t
-    rw [← exp_nat_mul]
-    congr 1
-    ring
-  simp only [key]
-  rw [Fin.sum_univ_eq_sum_range (fun t => exp (2 * Real.pi * I * n / M) ^ t)]
-  split_ifs with h
-  · obtain ⟨q, rfl⟩ := h
-    have h1 : exp (2 * Real.pi * I * (((M : ℤ) * q : ℤ) : ℂ) / M) = 1 := by
-      push_cast
-      rw [mul_div_assoc, mul_div_cancel_left₀ _ hM', mul_comm]
-      exact exp_int_mul_two_pi_mul_I q
-    rw [h1]
-    simp
-  · have h1 : exp (2 * Real.pi * I * n / M) ≠ 1 := by
-      intro h1
-      rw [exp_eq_one_iff] at h1
-      obtain ⟨m, hm⟩ := h1
-      rw [div_eq_iff hM'] at hm
-      have h2 : (n : ℂ) = ((M * m : ℤ) : ℂ) := by
-        push_cast
-        exact mul_left_cancel₀ two_pi_I_ne_zero (hm.trans (by ring))
-      exact h ⟨m, by exact_mod_cast h2⟩
-    have h2 : exp (2 * Real.pi * I * n / M) ^ M = 1 := by
-      rw [← exp_nat_mul, show (M : ℂ) * (2 * Real.pi * I * n / M) = n * (2 * Real.pi * I) by
-        field_simp]
-      exact exp_int_mul_two_pi_mul_I n
-    rw [geom_sum_eq h1, h2]
-    simp
-
 private lemma sum_exp_dotProduct {M : ℕ} (hM : 0 < M) (n : Fin g → ℤ) :
     ∑ b : Fin g → Fin M, exp (2 * Real.pi * I * ∑ j, (n j : ℂ) * ((b j : ℕ) : ℂ) / M) =
       if ∀ j, (M : ℤ) ∣ n j then (M : ℂ) ^ g else 0 := by
@@ -72,7 +38,7 @@ private lemma sum_exp_dotProduct {M : ℕ} (hM : 0 < M) (n : Fin g → ℤ) :
   simp only [h]
   rw [← Fintype.prod_sum
     (fun j (t : Fin M) => exp (2 * Real.pi * I * ((n j : ℂ) * ((t : ℕ) : ℂ) / M)))]
-  simp only [sum_exp_mul_div hM, Fintype.prod_ite_zero, Finset.prod_const, Finset.card_univ,
+  simp only [sum_char_fin hM, Fintype.prod_ite_zero, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin]
 
 theorem classMoment_eq_sum (s : Multiset (Fin g)) {M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}

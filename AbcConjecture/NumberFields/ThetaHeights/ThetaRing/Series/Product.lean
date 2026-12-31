@@ -13,11 +13,11 @@ variable {g : ℕ}
 
 open AbcNumberFields.Preliminaries₃
 
-private theorem exponentTrace_add (m m' : SiegelIndex g → ℤ) :
+theorem exponentTrace_add (m m' : SiegelIndex g → ℤ) :
     exponentTrace (m + m') = exponentTrace m + exponentTrace m' := by
   simp [exponentTrace, Finset.sum_add_distrib]
 
-private theorem seriesTerm_add (M d d' : ℕ) (m m' : SiegelIndex g → ℤ) (x : BaseIndex g → ℂ) :
+theorem seriesTerm_add (M d d' : ℕ) (m m' : SiegelIndex g → ℤ) (x : BaseIndex g → ℂ) :
     seriesTerm M (d + d') (m + m') x = seriesTerm M d m x * seriesTerm M d' m' x := by
   simp only [seriesTerm, pow_add, Pi.add_apply, Int.cast_add, add_mul, add_div, Finset.sum_add_distrib, mul_add,
     Complex.exp_add]

@@ -23,16 +23,6 @@ private theorem abs_le_exponentTrace {m : SiegelIndex g → ℤ} (hm : IsAdmissi
     Finset.single_le_sum (f := fun k => m (diagIndex k)) (fun k _ => hdiag k) (Finset.mem_univ j)
   linarith [hm p, hle p.1.1, hle p.1.2]
 
-private theorem exponentTrace_add (m m' : SiegelIndex g → ℤ) :
-    exponentTrace (m + m') = exponentTrace m + exponentTrace m' := by
-  simp [exponentTrace, Finset.sum_add_distrib]
-
-private theorem seriesTerm_add (d d' : ℕ) (m m' : SiegelIndex g → ℤ) (x : BaseIndex g → ℂ) :
-    seriesTerm M (d + d') (m + m') x = seriesTerm M d m x * seriesTerm M d' m' x := by
-  simp only [seriesTerm, pow_add, Pi.add_apply, Int.cast_add, add_mul, add_div, Finset.sum_add_distrib, mul_add,
-    Complex.exp_add]
-  ring
-
 theorem seriesCoeff_mul (hM : 0 < M) {F G : BaseRing g} {d d' : ℕ} (hF : IsThetaSeries ⊤ M F)
     (hG : IsThetaSeries ⊤ M G) (hdF : IsFormOfDegree d F) (hdG : IsFormOfDegree d' G) (m : SiegelIndex g → ℤ)
     (s : Finset (SiegelIndex g → ℤ))
@@ -48,7 +38,7 @@ theorem seriesCoeff_mul (hM : 0 < M) {F G : BaseRing g} {d d' : ℕ} (hF : IsThe
     rintro ⟨⟨⟨d₁, m₁⟩, d₂, m₂⟩, h₁, h₂⟩ ⟨hd, hB⟩
     have t₁ := exponentTrace_nonneg h₁
     have t₂ := exponentTrace_nonneg h₂
-    rw [exponentTrace_add] at hB
+    rw [AbcNumberFields.ThetaHeights.exponentTrace_add] at hB
     dsimp only at hd hB t₁ t₂
     exact ⟨⟨show d₁ ≤ D by omega, fun p _ => abs_le.mp ((abs_le_exponentTrace h₁ p).trans (by linarith))⟩,
       ⟨show d₂ ≤ D by omega, fun p _ => abs_le.mp ((abs_le_exponentTrace h₂ p).trans (by linarith))⟩⟩
@@ -83,7 +73,7 @@ theorem seriesCoeff_mul (hM : 0 < M) {F G : BaseRing g} {d d' : ℕ} (hF : IsThe
         seriesTerm M (i.1.1.1 + i.1.2.1) (i.1.1.2 + i.1.2.2) x.1 = fF i.1.1 * gG i.1.2 := by
       intro i
       simp only [fF, gG]
-      rw [seriesTerm_add]
+      rw [AbcNumberFields.ThetaHeights.seriesTerm_add]
       ring
     have hv : (F * G).1 x = F.1 x * G.1 x := rfl
     simp only [hterm, hv]

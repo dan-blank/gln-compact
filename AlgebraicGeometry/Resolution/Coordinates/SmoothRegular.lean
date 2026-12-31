@@ -408,7 +408,7 @@ private theorem exists_ltSeries_polynomial {B : Type*} [CommRing B] [IsJacobsonR
   · rw [RelSeries.snoc_length, hlen]
   · rw [RelSeries.last_snoc]
 
-private theorem exists_ltSeries_mvPolynomial_fin (K : Type u) [Field K] :
+theorem exists_ltSeries_mvPolynomial_fin (K : Type u) [Field K] :
     ∀ (N : ℕ) (M : Ideal (MvPolynomial (Fin N) K)), M.IsMaximal →
       ∃ p : LTSeries (PrimeSpectrum (MvPolynomial (Fin N) K)), p.length = N ∧
         p.last.asIdeal = M := by

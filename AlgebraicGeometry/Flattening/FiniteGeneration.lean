@@ -1,4 +1,5 @@
 import AlgebraicGeometry.Flattening.Saturation
+import AlgebraicGeometry.Flattening.Descent
 
 open scoped nonZeroDivisors
 open MvPolynomial
@@ -6,6 +7,7 @@ open MvPolynomial
 universe u
 
 namespace FlatteningTheory
+open FlatteningTheory.Desc (smul_baseChange_le)
 
 namespace O
 
@@ -33,27 +35,6 @@ lemma exists_preimage_of_mem_baseChange {φ : A →+* E} (hφ : Function.Surject
     obtain ⟨a, ha, rfl⟩ := hx
     obtain ⟨q, rfl⟩ := map_surjective φ hφ p
     exact ⟨q • a, L.smul_mem _ ha, fmap_smul φ q a⟩
-
-lemma ideal_smul_baseChange_le (φ : A →+* E) (𝔞 : Ideal A) (N : Sub n r A) :
-    ((𝔞.map φ).map (C : E →+* MvPolynomial (Fin n) E)) • bc φ N ≤
-      bc φ ((𝔞.map (C : A →+* MvPolynomial (Fin n) A)) • N) := by
-  rw [Ideal.map_map]
-  refine Submodule.smul_le.2 fun g hg v hv => ?_
-  induction hg using Submodule.span_induction with
-  | zero => simp
-  | add x y _ _ hx hy => rw [add_smul]; exact add_mem hx hy
-  | smul p x _ hx => rw [smul_assoc]; exact Submodule.smul_mem _ _ hx
-  | mem g hg =>
-    obtain ⟨a, ha, rfl⟩ := hg
-    induction hv using Submodule.span_induction with
-    | zero => simp
-    | add x y _ _ hx hy => rw [smul_add]; exact add_mem hx hy
-    | smul p x _ hx => rw [smul_comm]; exact Submodule.smul_mem _ _ hx
-    | mem x hx =>
-      obtain ⟨w, hw, rfl⟩ := hx
-      have := freeMap_mem_baseChange φ (Submodule.smul_mem_smul
-        (Ideal.mem_map_of_mem (C : A →+* MvPolynomial (Fin n) A) ha) hw)
-      rwa [fmap_smul, map_C] at this
 
 lemma sum_rep (s : Finset A) {N : Sub n r A} {v : Fr n r A}
     (h : v ∈ ((Ideal.span (s : Set A)).map (C : A →+* MvPolynomial (Fin n) A)) • N) :
@@ -189,7 +170,7 @@ end O
 open O in
 theorem rowO (hP : RowPure.{u}) (hV : RowVal.{u}) (hL : RowLoc.{u}) : RowO.{u} := by
   intro n r A _ t N hv hN hK
-  have pu : Pure N := pure hv hN fun 𝔞 w hw h => ((hL n r A _).1 t w).1 (ideal_smul_baseChange_le _ 𝔞 N
+  have pu : Pure N := pure hv hN fun 𝔞 w hw h => ((hL n r A _).1 t w).1 (smul_baseChange_le _ 𝔞 N
     ((hP _ _ _ _).1 hK.2 _ _ (freeMap_mem_baseChange _ hw) fun i α => by
       rw [fmap_apply, coeff_map]; exact Ideal.mem_map_of_mem _ (h i α)))
   refine ⟨?_, (hP _ _ _ _).2 pu⟩

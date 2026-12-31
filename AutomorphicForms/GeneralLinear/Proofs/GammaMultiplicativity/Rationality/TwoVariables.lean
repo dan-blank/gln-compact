@@ -1,44 +1,12 @@
 import AutomorphicForms.GeneralLinear.GammaMultiplicativity.EqualRoots
+import AutomorphicForms.GeneralLinear.Proofs.GammaMultiplicativity.Analyticity.BoxSplitting
+import AutomorphicForms.GeneralLinear.Proofs.GammaMultiplicativity.Analyticity.Nonvanishing
 
 open Complex Polynomial Filter
 open scoped Topology
 open GeneralLinearForms.GammaMultiplicativity
 
 namespace GeneralLinearForms.Proofs₂.TwoVariableRationality
-
-lemma an {f : ℂ → ℂ} (hf : Differentiable ℂ f) : AnalyticOnNhd ℂ f Set.univ :=
-  (hf.differentiableOn).analyticOnNhd isOpen_univ
-
-lemma mul_ne {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (f0 : f ≠ 0) (g0 : g ≠ 0) : (fun s => f s * g s) ≠ 0 := by
-  intro h
-  rcases (an hf).eq_zero_or_eq_zero_of_mul_eq_zero (an hg) (fun z _ => congrFun h z) isPreconnected_univ with h | h
-  · exact f0 (funext fun z => h z (Set.mem_univ z))
-  · exact g0 (funext fun z => h z (Set.mem_univ z))
-
-lemma dX {q : ℝ} (hq : 1 < q) : Differentiable ℂ (fun s : ℂ => (q : ℂ) ^ (-s)) := by
-  have : (q : ℂ) ≠ 0 := by exact_mod_cast (by linarith : q ≠ 0)
-  exact (differentiable_id.neg).const_cpow (Or.inl this)
-
-lemma dP {q : ℝ} (hq : 1 < q) (D : ℂ[X]) (ζ : ℂ) :
-    Differentiable ℂ (fun s : ℂ => D.eval (ζ * (q : ℂ) ^ (-s))) :=
-  D.differentiable.comp ((dX hq).const_mul ζ)
-
-lemma dE (b : ℂ) : Differentiable ℂ (fun s : ℂ => exp (b * s)) :=
-  (differentiable_id.const_mul b).cexp
-
-lemma nz {q : ℝ} (hq : 1 < q) {D : ℂ[X]} (hD : D ≠ 0) {ζ : ℂ} (hζ : ζ ≠ 0) :
-    (fun s : ℂ => D.eval (ζ * (q : ℂ) ^ (-s))) ≠ 0 := by
-  intro h
-  apply hD
-  apply Polynomial.eq_zero_of_infinite_isRoot
-  refine Set.infinite_of_injective_forall_mem (f := fun n : ℕ => ζ * (q : ℂ) ^ n) ?_ ?_
-  · intro m n hmn
-    have h1 : (q : ℂ) ^ m = (q : ℂ) ^ n := mul_left_cancel₀ hζ hmn
-    have h2 : q ^ m = q ^ n := by exact_mod_cast h1
-    exact pow_right_injective₀ (by linarith) (by linarith) h2
-  · intro n
-    have := congrFun h (-(n : ℂ))
-    simpa [Polynomial.IsRoot] using this
 
 lemma step (hdom : St_dom) (hcr : EntireCrossElimination) (σ : ℝ) (I U I0 U0 jR jL j0 aR bR aL bL pz p0 qz q0 Pz P0 Qz Q0 : ℂ → ℂ) (cR bRr cL bLl c10 b10 c30 b30 : ℂ)
     (dI : Differentiable ℂ I) (dU : Differentiable ℂ U) (dI0 : Differentiable ℂ I0) (dU0 : Differentiable ℂ U0) (djR : Differentiable ℂ jR) (djL : Differentiable ℂ jL)
@@ -53,17 +21,17 @@ lemma step (hdom : St_dom) (hcr : EntireCrossElimination) (σ : ℝ) (I U I0 U0 
   have dc : ∀ c : ℂ, Differentiable ℂ (fun _ : ℂ => c) := fun c => differentiable_const c
   have i1 := hcr {s : ℂ | σ < s.re} (fun s => I s * pz s) (fun s => I0 s * p0 s) (fun s => cR * exp (bRr * s) * jR s * U s * qz s) (fun s => c10 * exp (b10 * s) * U0 s * q0 s)
     (fun s => I0 s * U0 s * q0 s) aR bR (isOpen_lt continuous_const Complex.continuous_re) ⟨((σ + 1 : ℝ) : ℂ), by simp⟩ (dI.mul dpz) (dI0.mul dp0)
-    (((((dc cR).mul (dE bRr)).mul djR).mul dU).mul dqz) ((((dc c10).mul (dE b10)).mul dU0).mul dq0) ((dI0.mul dU0).mul dq0)
-    (mul_ne (dI0.mul dU0) dq0 (mul_ne dI0 dU0 nI0 nU0) nq0)
+    (((((dc cR).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE bRr)).mul djR).mul dU).mul dqz) ((((dc c10).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE b10)).mul dU0).mul dq0) ((dI0.mul dU0).mul dq0)
+    (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.mul_ne (dI0.mul dU0) dq0 (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.mul_ne dI0 dU0 nI0 nU0) nq0)
     (fun s hs => ⟨hR s hs, (hR0 s hs).1, fun hN => (hR0 s hs).2 (left_ne_zero_of_mul (left_ne_zero_of_mul hN)) (right_ne_zero_of_mul (left_ne_zero_of_mul hN)) (right_ne_zero_of_mul hN)⟩)
   have i2 := hcr {s : ℂ | s.re < -σ} (fun s => I s * Qz s) (fun s => I0 s * Q0 s) (fun s => cL * exp (bLl * s) * U s * Pz s * jL s) (fun s => c30 * exp (b30 * s) * U0 s * P0 s * j0 s)
     U0 aL bL (isOpen_lt Complex.continuous_re continuous_const) ⟨((-σ - 1 : ℝ) : ℂ), by simp⟩ (dI.mul dQz) (dI0.mul dQ0)
-    (((((dc cL).mul (dE bLl)).mul dU).mul dPz).mul djL) (((((dc c30).mul (dE b30)).mul dU0).mul dP0).mul dj0) dU0 nU0
+    (((((dc cL).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE bLl)).mul dU).mul dPz).mul djL) (((((dc c30).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE b30)).mul dU0).mul dP0).mul dj0) dU0 nU0
     (fun s hs => ⟨hL s hs, (hL0 s hs).1, (hL0 s hs).2⟩)
   refine hdom (fun s => I s * I0 s * U s * U0 s) _ _ (((dI.mul dI0).mul dU).mul dU0)
-    (((((((((dc c10).mul (dE b10)).mul (dc cL)).mul (dE bLl)).mul dpz).mul dPz).mul djL).mul dq0).mul dQ0)
-    ((((((((((dc cR).mul (dE bRr)).mul (dc c30)).mul (dE b30)).mul djR).mul dqz).mul dQz).mul dP0).mul dp0).mul dj0)
-    (mul_ne ((dI.mul dI0).mul dU) dU0 (mul_ne (dI.mul dI0) dU (mul_ne dI dI0 nI nI0) nU) nU0) ?_
+    (((((((((dc c10).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE b10)).mul (dc cL)).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE bLl)).mul dpz).mul dPz).mul djL).mul dq0).mul dQ0)
+    ((((((((((dc cR).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE bRr)).mul (dc c30)).mul (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dE b30)).mul djR).mul dqz).mul dQz).mul dP0).mul dp0).mul dj0)
+    (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.mul_ne ((dI.mul dI0).mul dU) dU0 (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.mul_ne (dI.mul dI0) dU (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.mul_ne dI dI0 nI nI0) nU) nU0) ?_
   intro s
   have e1 := i1 s
   have e2 := i2 s
@@ -75,10 +43,10 @@ theorem main : St_dom → EntireCrossElimination → St_two := by
   obtain ⟨J₁, J₂, U0, k', d₁, d₂, d₃, d₄, f₁, f₂, f₃, f₄, dJ₁, dJ₂, dU0, dj₀, dk', nJ₁, nJ₂, nU0, hd₁, hd₂, hd₃, hd₄, hR0, hL0⟩ := hG0
   have d1 : Differentiable ℂ (fun _ : ℂ => (1 : ℂ)) := differentiable_const 1
   have A := step hdom hcr σ I₁ U J₁ U0 (fun _ => 1) j j₀ aR bR aL bL _ _ _ _ _ _ _ _ c₁ b₁ c₃ b₃ d₁ f₁ d₃ f₃ dI₁ dU dJ₁ dU0 d1 dj dj₀
-    (dP hq Pg ζ) (dP hq Pg ζ₀) (dP hq Qg ζ) (dP hq Qg ζ₀) (dP hq PΓ ζ) (dP hq PΓ ζ₀) (dP hq QΓ ζ) (dP hq QΓ ζ₀) nI₁ nU nJ₁ nU0 (nz hq hQg hζ₀)
+    (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Pg ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Pg ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Qg ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Qg ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq PΓ ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq PΓ ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq QΓ ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq QΓ ζ₀) nI₁ nU nJ₁ nU0 (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.nz hq hQg hζ₀)
     (fun s hs => by rw [(hR s hs).1]; ring) (fun s hs => ⟨(hR0 s hs).1, (hR0 s hs).2.2⟩) (fun s hs => (hL s hs).1) (fun s hs => ⟨(hL0 s hs).1, (hL0 s hs).2.2⟩)
   have B := step hdom hcr σ I₂ U J₁ U0 j' (fun _ => 1) j₀ aR bR aL bL _ _ _ _ _ _ _ _ c₂ b₂ c₄ b₄ d₁ f₁ d₃ f₃ dI₂ dU dJ₁ dU0 dj' d1 dj₀
-    (dP hq Pg ζ) (dP hq Pg ζ₀) (dP hq Qg ζ) (dP hq Qg ζ₀) (dP hq PΓ ζ) (dP hq PΓ ζ₀) (dP hq QΓ ζ) (dP hq QΓ ζ₀) nI₂ nU nJ₁ nU0 (nz hq hQg hζ₀)
+    (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Pg ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Pg ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Qg ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq Qg ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq PΓ ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq PΓ ζ₀) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq QΓ ζ) (GeneralLinearForms.Proofs₂.AnalyticBoxSplitting.dP hq QΓ ζ₀) nI₂ nU nJ₁ nU0 (GeneralLinearForms.Proofs₂.GammaAnalyticNonvanishing.nz hq hQg hζ₀)
     (fun s hs => (hR s hs).2.1) (fun s hs => ⟨(hR0 s hs).1, (hR0 s hs).2.2⟩) (fun s hs => by rw [(hL s hs).2.1]; ring) (fun s hs => ⟨(hL0 s hs).1, (hL0 s hs).2.2⟩)
   refine ⟨⟨c₁ * d₃ / (d₁ * c₃), b₁ + f₃ - f₁ - b₃, div_ne_zero (mul_ne_zero hc₁ hd₃) (mul_ne_zero hd₁ hc₃), ?_⟩,
     j', c₂ * d₃ / (d₁ * c₄), b₂ + f₃ - f₁ - b₄, dj', div_ne_zero (mul_ne_zero hc₂ hd₃) (mul_ne_zero hd₁ hc₄), ?_⟩

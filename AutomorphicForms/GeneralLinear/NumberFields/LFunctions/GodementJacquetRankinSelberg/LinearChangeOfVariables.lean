@@ -1,4 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.GodementJacquetRankinSelberg.ProductMeasureScaling
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.MatrixMeasures.DeterminantScaling
 
 open Matrix MeasureTheory Filter
 open scoped Classical Topology
@@ -6,6 +7,7 @@ open scoped Classical Topology
 noncomputable section
 namespace WeightedShifting
 namespace MatrixNormsChangeOfVariables
+open GeneralLinearForms.GodementJacquet.LocalFieldLinearChange (rows_map)
 variable {F : Type} [NormedField F] [IsUltrametricDist F] {n : ℕ}
 
 theorem norm_mul (x y : Mx n F) : ‖mul x y‖ ≤ ‖x‖ * ‖y‖ := (norm_le_iff (by positivity)).2 fun i k => by
@@ -70,9 +72,9 @@ omit [IsUltrametricDist F] in
 theorem right_map (H : IsSelfDual μ ψ δ) (g : Mx n F) (hg : (of g).det ≠ 0) : (mat μ n).map (mul · g) = ENNReal.ofReal (‖(of g).det‖⁻¹ ^ n) • mat μ n := by
   have := H.haar
   have := H.haarVec n
-  have h := vec_map μ (scale H) (of g)ᵀ (by rwa [det_transpose])
+  have h := GeneralLinearForms.GodementJacquet.LocalFieldLinearChange.vec_map μ (scale H) (of g)ᵀ (by rwa [det_transpose])
   rw [det_transpose] at h
-  have h' := rows_map (ι := Fin n) (vec μ n) _ (cont_mulVec (of g)ᵀ).measurable ‖(of g).det‖⁻¹.toNNReal h
+  have h' := rows_map (ι := Fin n) (vec μ n) _ (GeneralLinearForms.GodementJacquet.LocalFieldLinearChange.cont_mulVec (of g)ᵀ).measurable ‖(of g).det‖⁻¹.toNNReal h
   rw [ENNReal.ofReal, Real.toNNReal_pow (by positivity), ← ENNReal.smul_def]
   have e : (mul · g) = fun (x : Mx n F) i => (of g)ᵀ *ᵥ x i := by
     ext x i k; simp [mul_apply, mulVec, dotProduct, mul_comm]
@@ -119,7 +121,7 @@ open MatrixNormsChangeOfVariables
 theorem s_basic : St_basic := by
   intro F _ _ _ _ _ μ ψ δ n H _
   have := H.haar
-  refine ⟨⟨H.haar, H.small, fun x => H.norm (-x), fun y => ?_, H.ball⟩, fun g hg => ⟨vec_map μ (scale H) _ hg, left_map H g hg, right_map H g hg⟩,
+  refine ⟨⟨H.haar, H.small, fun x => H.norm (-x), fun y => ?_, H.ball⟩, fun g hg => ⟨GeneralLinearForms.GodementJacquet.LocalFieldLinearChange.vec_map μ (scale H) _ hg, left_map H g hg, right_map H g hg⟩,
     perm_mp μ, MatrixNormsChangeOfVariables.norm_mul, unit, move H⟩
   simpa [AddChar.inv_apply] using H.ker (-y)
 

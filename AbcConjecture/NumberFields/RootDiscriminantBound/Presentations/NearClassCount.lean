@@ -11,7 +11,7 @@ private theorem finite_house_le (B : ℝ) : {s : 𝓞 F | house (s : F) ≤ B}.F
     (fun _ _ _ _ h => RingOfIntegers.coe_injective h)).subset fun s hs => ?_
   exact ⟨s.isIntegral_coe, fun φ => (norm_embedding_le_house _ φ).trans hs⟩
 
-private theorem house_sub_le (x y : F) : house (x - y) ≤ house x + house y := by
+theorem house_sub_le (x y : F) : house (x - y) ≤ house x + house y := by
   rw [sub_eq_add_neg]
   refine (house_add_le _ _).trans (le_of_eq ?_)
   simp only [house, map_neg, norm_neg]

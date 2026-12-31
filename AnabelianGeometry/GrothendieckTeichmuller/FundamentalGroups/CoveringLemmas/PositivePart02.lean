@@ -5,22 +5,22 @@ namespace PadicSections.GrothendieckTeichmullerTheory.T
 section
 variable {n : ℕ}
 
-private theorem adjacentSwap_val₂ (i : Fin n) (k : Fin (n + 1)) :
+theorem adjacentSwap_val₂ (i : Fin n) (k : Fin (n + 1)) :
     (adjacentSwap₃ i k).1 = if k.1 = i.1 then i.1 + 1 else if k.1 = i.1 + 1 then i.1 else k.1 := by
   simp only [adjacentSwap₃, Equiv.swap_apply_def, Fin.ext_iff, Fin.val_castSucc, Fin.val_succ]
   split_ifs <;> simp
 
-private theorem mul_swap_mul_swap (w : PermutationsOfStrands n) (i : Fin n) : w * adjacentSwap₃ i * adjacentSwap₃ i = w := by
+theorem mul_swap_mul_swap (w : PermutationsOfStrands n) (i : Fin n) : w * adjacentSwap₃ i * adjacentSwap₃ i = w := by
   simp [adjacentSwap₃, mul_assoc]
 
-private theorem swap_lt_swap_or_adjacent (i : Fin n) {a b : Fin (n + 1)} (h : a < b) :
+theorem swap_lt_swap_or_adjacent (i : Fin n) {a b : Fin (n + 1)} (h : a < b) :
     adjacentSwap₃ i a < adjacentSwap₃ i b ∨ (a = i.castSucc ∧ b = i.succ) := by
   simp only [Fin.lt_def, Fin.ext_iff, adjacentSwap_val₂, Fin.val_castSucc, Fin.val_succ] at *
   split_ifs <;> omega
 
-private def IsDescentAt (w : PermutationsOfStrands n) (i : Fin n) : Prop := w i.succ < w i.castSucc
+def IsDescentAt (w : PermutationsOfStrands n) (i : Fin n) : Prop := w i.succ < w i.castSucc
 
-private theorem eq_one_or_exists_isDescentAt (w : PermutationsOfStrands n) : w = 1 ∨ ∃ i, IsDescentAt w i := by
+theorem eq_one_or_exists_isDescentAt (w : PermutationsOfStrands n) : w = 1 ∨ ∃ i, IsDescentAt w i := by
   by_contra h
   rw [not_or, not_exists] at h
   apply h.1
@@ -32,7 +32,7 @@ private theorem eq_one_or_exists_isDescentAt (w : PermutationsOfStrands n) : w =
   ext k
   exact congrArg Fin.val (le_antisymm hm.apply_le hm.le_apply)
 
-private theorem descent_induction (P : PermutationsOfStrands n → Prop)
+theorem descent_induction (P : PermutationsOfStrands n → Prop)
     (h : ∀ w, (∀ i, IsDescentAt w i → P (w * adjacentSwap₃ i)) → P w) (w : PermutationsOfStrands n) : P w := by
   have wf : WellFounded (InvImage (· < ·)
       (fun w : PermutationsOfStrands n => (toLex (fun k => w k) : Lex (Fin (n + 1) → Fin (n + 1))))) :=
@@ -47,7 +47,7 @@ private theorem descent_induction (P : PermutationsOfStrands n → Prop)
     · show w (adjacentSwap₃ i i.castSucc) < w i.castSucc
       simpa [adjacentSwap₃, IsDescentAt] using hi
 
-private theorem sw_braid_relation_of_adjacent {i j : Fin n} (h : i.1 + 1 = j.1) :
+theorem sw_braid_relation_of_adjacent {i j : Fin n} (h : i.1 + 1 = j.1) :
     adjacentSwap₃ i * adjacentSwap₃ j * adjacentSwap₃ i = adjacentSwap₃ j * adjacentSwap₃ i * adjacentSwap₃ j := by
   have e : j.castSucc = i.succ := Fin.ext h.symm
   have n1 : i.castSucc ≠ i.succ := by simp [Fin.ext_iff]

@@ -1,40 +1,9 @@
 import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.ProfiniteCompletion.Part02
+import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.ProfiniteCompletion.Part05
 
 namespace PadicSections.GrothendieckTeichmullerTheory.T
 open Set
 variable {X Y W : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace W]
-
-theorem discretePathMap_class_eq_map (f : C(X, Y)) {x y : X} (p : Path x y) :
-    umap f (discretePathClass p) = discretePathClass (p.map f.continuous) := by
-  rw [umap, PathGroupoidUniversalGroup.lift_apply_ucls]
-
-theorem discretePathClass_eq_of_forall {x y x' y' : X} (p : Path x y) (q : Path x' y') (h : ∀ s, p s = q s) :
-    discretePathClass p = discretePathClass q := by
-  have hx : x = x' := by rw [← p.source, h, q.source]
-  have hy : y = y' := by rw [← p.target, h, q.target]
-  subst hx hy
-  exact congrArg discretePathClass (Path.ext (funext h))
-
-theorem discretePathClass_const_path (x : X) : discretePathClass (Path.refl x) = 1 := by
-  have h := ucls_path_trans (Path.refl x) (Path.refl x)
-  rw [Path.refl_trans_refl] at h
-  exact (mul_eq_left.1 h.symm)
-
-theorem map_mem_discretePathClasses (f : C(X, Y)) {x y : X} {g : PathGroupoidUniversalGroup X} (h : g ∈ DiscretePathClasses x y) :
-    umap f g ∈ DiscretePathClasses (f x) (f y) := by
-  obtain ⟨p, rfl⟩ := h
-  exact ⟨_, (discretePathMap_class_eq_map f p).symm⟩
-
-theorem discretePathClasses_trans {x y z : X} {g h : PathGroupoidUniversalGroup X} (hh : h ∈ DiscretePathClasses y z) (hg : g ∈ DiscretePathClasses x y) :
-    h * g ∈ DiscretePathClasses x z := by
-  obtain ⟨p, rfl⟩ := hg
-  obtain ⟨q, rfl⟩ := hh
-  exact ⟨_, ucls_path_trans p q⟩
-
-theorem discretePathClasses_symm {x y : X} {g : PathGroupoidUniversalGroup X} (hg : g ∈ DiscretePathClasses x y) : g⁻¹ ∈ DiscretePathClasses y x := by
-  obtain ⟨p, rfl⟩ := hg
-  refine ⟨p.symm, ?_⟩
-  rw [eq_inv_iff_mul_eq_one, ← ucls_path_trans, ucls_eq_of_homotopic (Path.Homotopic.trans_symm p), discretePathClass_const_path]
 
 theorem zpow_mem_discretePathClasses (hU : UBas) {x : X} {g : PathGroupoidUniversalGroup X} (hg : g ∈ DiscretePathClasses x x) (m : ℤ) : g ^ m ∈ DiscretePathClasses x x := by
   rw [← (hU X).1 x] at hg ⊢
@@ -43,12 +12,12 @@ theorem zpow_mem_discretePathClasses (hU : UBas) {x : X} {g : PathGroupoidUniver
 theorem discretePathMap_map_of_eq (g : C(Y, W)) (f : C(X, Y)) (h : C(X, W)) (e : ∀ x, g (f x) = h x) {x y : X}
     {u : PathGroupoidUniversalGroup X} (hu : u ∈ DiscretePathClasses x y) : umap g (umap f u) = umap h u := by
   obtain ⟨p, rfl⟩ := hu
-  rw [discretePathMap_class_eq_map, discretePathMap_class_eq_map, discretePathMap_class_eq_map]
-  exact discretePathClass_eq_of_forall _ _ fun s => e _
+  rw [discretePathMap_discretePathClass₂, discretePathMap_discretePathClass₂, discretePathMap_discretePathClass₂]
+  exact discretePathClass_congr₃ _ _ fun s => e _
 
 theorem discretePathMap_id_of_mem {x y : X} {u : PathGroupoidUniversalGroup X} (hu : u ∈ DiscretePathClasses x y) : umap (ContinuousMap.id X) u = u := by
   obtain ⟨p, rfl⟩ := hu
-  rw [discretePathMap_class_eq_map]; rfl
+  rw [discretePathMap_discretePathClass₂]; rfl
 
 theorem bijOn_pathMap_of_homeomorph (F : C(X, Y)) (hF : IsHomeomorph F) (a b : X) :
     BijOn (umap F) (DiscretePathClasses a b) (DiscretePathClasses (F a) (F b)) ∧ BijOn (profinitePathMap F) (P a b) (P (F a) (F b)) := by
@@ -58,10 +27,10 @@ theorem bijOn_pathMap_of_homeomorph (F : C(X, Y)) (hF : IsHomeomorph F) (a b : X
   have e2 : ∀ y, F (E y) = y := h2
   constructor
   · refine InvOn.bijOn (f' := umap E) ⟨fun u hu => ?_, fun u hu => ?_⟩
-      (fun u hu => map_mem_discretePathClasses F hu) (fun u hu => ?_)
+      (fun u hu => umap_mem_ud F hu) (fun u hu => ?_)
     · rw [discretePathMap_map_of_eq E F (.id _) e1 hu, discretePathMap_id_of_mem hu]
     · rw [discretePathMap_map_of_eq F E (.id _) e2 hu, discretePathMap_id_of_mem hu]
-    · have := map_mem_discretePathClasses E hu
+    · have := umap_mem_ud E hu
       rwa [e1, e1] at this
   · refine InvOn.bijOn (f' := profinitePathMap E) ⟨fun u _ => ?_, fun u _ => ?_⟩
       (fun u hu => P.map F hu) (fun u hu => ?_)
@@ -123,13 +92,13 @@ theorem LMkK_ker (productStatement₂ : ProductStatement) (hU : UBas) (f : C(X, 
       ∀ t ∈ DiscretePathClasses a b, t * discretePathClass γ = discretePathClass δ * t) := by
   have h := bijOn_pathMap_prod productStatement₂ f k hF a a
   have u1 : umap f (discretePathClass γ) = 1 := by
-    rw [discretePathMap_class_eq_map, discretePathClass_eq_of_forall _ (Path.refl (f a)) hγ, discretePathClass_const_path]
+    rw [discretePathMap_discretePathClass₂, discretePathClass_congr₃ _ (Path.refl (f a)) hγ, discretePathClass_refl₄]
   have g1 : profinitePathMap f (cls γ) = 1 := by
     rw [gmap_cls_eq_cls_map, cls_congr _ (Path.refl (f a)) hγ, cls_refl]
   have hm : discretePathClass γ ∈ DiscretePathClasses a a := ⟨γ, rfl⟩
   refine ⟨Subset.antisymm ?_ ?_, Subset.antisymm ?_ ?_, ?_⟩
   · rintro g ⟨hg, e⟩
-    obtain ⟨m, hm'⟩ := hc _ (map_mem_discretePathClasses k hg)
+    obtain ⟨m, hm'⟩ := hc _ (umap_mem_ud k hg)
     refine ⟨m, h.1.injOn (zpow_mem_discretePathClasses hU hm m) hg ?_⟩
     simp only [map_zpow, u1, one_zpow, e, hm']
   · rintro _ ⟨m, rfl⟩
@@ -139,7 +108,7 @@ theorem LMkK_ker (productStatement₂ : ProductStatement) (hU : UBas) (f : C(X, 
       P.ind (isCompact_range (continuous_zp_pathGroup _)).isClosed fun p => by
         obtain ⟨m, hm'⟩ := hc _ ⟨p, rfl⟩
         refine ⟨Hat.of (Multiplicative.ofAdd m), ?_⟩
-        rw [zp_hat_of_eq_zpow₂, gmap_cls_eq_cls_map, cls, cls, hm', map_zpow, discretePathMap_class_eq_map]; rfl
+        rw [zp_hat_of_eq_zpow₂, gmap_cls_eq_cls_map, cls, cls, hm', map_zpow, discretePathMap_discretePathClass₂]; rfl
     obtain ⟨m, hm'⟩ := this (P.map k hg)
     refine ⟨m, h.2.injOn (zp_mem_loops (cls_mem γ) m) hg ?_⟩
     simp only [map_zp_pathGroup, g1, one_zp_pathGroup, e, hm']
@@ -147,9 +116,9 @@ theorem LMkK_ker (productStatement₂ : ProductStatement) (hU : UBas) (f : C(X, 
     exact ⟨zp_mem_loops (cls_mem γ) m, by rw [map_zp_pathGroup, g1, one_zp_pathGroup]⟩
   · rintro hδ ⟨t0, ht0, e⟩ t ht
     have u2 : umap f (discretePathClass δ) = 1 := by
-      rw [discretePathMap_class_eq_map, discretePathClass_eq_of_forall _ (Path.refl (f b)) hδ, discretePathClass_const_path]
-    refine (bijOn_pathMap_prod productStatement₂ f k hF a b).1.injOn (discretePathClasses_trans ht hm) (discretePathClasses_trans ⟨δ, rfl⟩ ht) ?_
-    obtain ⟨m, hm'⟩ := hc _ (discretePathClasses_trans (discretePathClasses_symm (map_mem_discretePathClasses k ht0)) (map_mem_discretePathClasses k ht))
+      rw [discretePathMap_discretePathClass₂, discretePathClass_congr₃ _ (Path.refl (f b)) hδ, discretePathClass_refl₄]
+    refine (bijOn_pathMap_prod productStatement₂ f k hF a b).1.injOn (mul_mem_discretePathClasses₃ ht hm) (mul_mem_discretePathClasses₃ ⟨δ, rfl⟩ ht) ?_
+    obtain ⟨m, hm'⟩ := hc _ (mul_mem_discretePathClasses₃ (inv_mem_discretePathClasses₃ (umap_mem_ud k ht0)) (umap_mem_ud k ht))
     rw [inv_mul_eq_iff_eq_mul] at hm'
     have e' := congrArg (umap k) e
     simp only [map_mul] at e'

@@ -70,7 +70,7 @@ private lemma mem_Lt_smul_lattice_iff (g : SL(2, ℤ)) (τ : ℍ) (x : ℂ) :
     push_cast
     linear_combination (-2 * ((τ : ℂ) * m + n)) * hdetC
 
-private lemma sl2_denom_ne_zero (g : SL(2, ℤ)) (τ : ℍ) : ((g 1 0 : ℤ) : ℂ) * τ + ((g 1 1 : ℤ) : ℂ) ≠ 0 := by
+lemma sl2_denom_ne_zero (g : SL(2, ℤ)) (τ : ℍ) : ((g 1 0 : ℤ) : ℂ) * τ + ((g 1 1 : ℤ) : ℂ) ≠ 0 := by
   intro h0
   have hc := coe_specialLinearGroup_apply g τ
   have him := (g • τ).im_pos

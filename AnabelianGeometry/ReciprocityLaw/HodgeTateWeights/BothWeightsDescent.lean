@@ -1,9 +1,11 @@
 import AnabelianGeometry.ReciprocityLaw.Defs
+import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 
 set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights.Semilinear
+open MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights.Embedding (denseRange_padicComplex)
 open Filter Topology Matrix Polynomial MulAction
 
 theorem mem_span_invariants {G C V : Type} [Group G] [Field C] [AddCommGroup V] [Module C V]
@@ -38,28 +40,6 @@ theorem mem_span_invariants {G C V : Type} [Group G] [Field C] [AddCommGroup V] 
     hx 1 (one_smul G t)] at h
 
 variable {ℓ N : ℕ} [Fact ℓ.Prime]
-
-theorem denseRange_of_isAlgClosed {k : Type} [Field k] [IsAlgClosed k] (ι : k →+* ℂ_[ℓ]) :
-    DenseRange ι := by
-  have : CharZero k := ι.charZero
-  refine dense_closure.1 (Dense.mono ?_ UniformSpace.Completion.denseRange_coe)
-  rintro _ ⟨x, rfl⟩
-  have hx : IsIntegral ℚ_[ℓ] (x : ℂ_[ℓ]) :=
-    (Algebra.IsIntegral.isIntegral (R := ℚ_[ℓ]) x).algebraMap (B := ℂ_[ℓ])
-  generalize (x : ℂ_[ℓ]) = z at hx
-  refine Metric.mem_closure_iff.2 fun ε hε => ?_
-  let n := (minpoly ℚ_[ℓ] z).natDegree
-  have hδ : 0 < (ε / max ‖z‖ 1) ^ n / (n + 1) := by positivity
-  obtain ⟨P, hP, hdeg, hcoeff⟩ := exists_monic_and_natDegree_eq_and_norm_map_algebraMap_coeff_sub_lt
-    (K := ℚ) (Padic.denseRange_ratCast ℓ) (minpoly.monic hx) hδ
-  obtain ⟨y, hy, h⟩ := exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt hδ (minpoly.aeval ℚ_[ℓ] z)
-    (minpoly.monic hx) (hP.map _) (by rw [natDegree_map, hdeg]) hcoeff (IsAlgClosed.splits _)
-  rw [aroots_def, Polynomial.map_map, Subsingleton.elim (RingHom.comp _ _) (ι.comp (algebraMap ℚ k)),
-    ← Polynomial.map_map, (IsAlgClosed.splits _).roots_map] at hy
-  obtain ⟨y, -, rfl⟩ := Multiset.mem_map.1 hy
-  rw [mul_div_cancel₀ _ (by positivity), Real.pow_rpow_inv_natCast (by positivity)
-    (minpoly.natDegree_pos hx).ne', div_mul_cancel₀ _ (by positivity)] at h
-  exact ⟨_, ⟨y, rfl⟩, (dist_eq_norm _ _).trans_lt h⟩
 
 theorem apply_algebraMap {s : RingAut ℂ_[ℓ]} (hs : Continuous s) (c : ℚ_[ℓ]) :
     s (algebraMap _ _ c) = algebraMap _ _ c :=
@@ -105,7 +85,7 @@ def nearOne : Filter (decompositionGroup ι) := comap (·.1.1) (𝓝 1)
 theorem tendsto_apply (z : ℂ_[ℓ]) : Tendsto (·.1.2 z) (nearOne ι) (𝓝 z) := by
   refine Metric.tendsto_nhds.2 fun ε hε => ?_
   obtain ⟨c, hc, hcε⟩ := NormedField.exists_norm_lt ℚ_[ℓ] (half_pos hε)
-  obtain ⟨y, hy⟩ := (denseRange_of_isAlgClosed ι).exists_dist_lt z hc
+  obtain ⟨y, hy⟩ := (denseRange_padicComplex ι).exists_dist_lt z hc
   refine mem_comap.2 ⟨_, (stabilizer_isOpen_of_isIntegral (K := K) y).mem_nhds (one_mem _),
     fun g (hg : g.1.1 y = y) => (dist_triangle_right _ _ (ι y)).trans_lt ?_⟩
   have := norm_apply_lt g.2.1 ((dist_eq_norm _ _).symm.trans_lt hy)

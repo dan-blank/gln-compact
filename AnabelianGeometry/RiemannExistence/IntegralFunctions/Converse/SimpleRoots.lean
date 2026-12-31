@@ -63,36 +63,6 @@ theorem eval_derivative_eq_dividedDifference (P : Polynomial ℂ) {n : ℕ} (h :
     ring
   · intro m; simp
 
-theorem norm_root_le_of_monic₂ (p : Polynomial ℂ) (hp : p.Monic) (z : ℂ) (hz : p.eval z = 0) :
-    ‖z‖ ≤ 1 + ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖ := by
-  have hS : 0 ≤ ∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖ :=
-    Finset.sum_nonneg fun _ _ => norm_nonneg _
-  by_cases h1 : ‖z‖ ≤ 1
-  · linarith
-  push Not at h1
-  have hN : p.natDegree ≠ 0 := by
-    intro h0
-    have : p = 1 := Polynomial.eq_one_of_monic_natDegree_zero hp h0
-    rw [this, Polynomial.eval_one] at hz
-    exact one_ne_zero hz
-  have hsum : p.eval z = z ^ p.natDegree + ∑ i ∈ Finset.range p.natDegree, p.coeff i * z ^ i := by
-    conv_lhs => rw [hp.as_sum]
-    simp [Polynomial.eval_finsetSum]
-  rw [hsum, add_eq_zero_iff_eq_neg] at hz
-  have h2 : ‖z‖ ^ p.natDegree ≤
-      (∑ i ∈ Finset.range p.natDegree, ‖p.coeff i‖) * ‖z‖ ^ (p.natDegree - 1) := by
-    rw [← norm_pow, hz, norm_neg, Finset.sum_mul]
-    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i hi => ?_)
-    rw [norm_mul, norm_pow]
-    exact mul_le_mul_of_nonneg_left
-      (pow_le_pow_right₀ h1.le (by have := Finset.mem_range.1 hi; omega)) (norm_nonneg _)
-  have h3 : ‖z‖ ^ p.natDegree = ‖z‖ * ‖z‖ ^ (p.natDegree - 1) := by
-    rw [← pow_succ']; congr 1; omega
-  rw [h3] at h2
-  have h4 : 0 < ‖z‖ ^ (p.natDegree - 1) := by positivity
-  have := le_of_mul_le_mul_right h2 h4
-  linarith
-
 def FamilyDividedDifference {T : Type} (P : T → Polynomial ℂ) (n : ℕ) (q : T × ℂ × ℂ) : ℂ :=
   PolynomialDividedDifference (fun i => (P q.1).coeff i) (n + 1) q.2.1 q.2.2
 

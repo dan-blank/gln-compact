@@ -1,23 +1,25 @@
 import AutomorphicForms.GeneralLinear.LaplaceEigenvalues.CasimirOperator
 import AutomorphicForms.GeneralLinear.Proofs.LaplaceEigenvalues.NewtonIdentity
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.CapelliOperator.Casimir
 
 open NumberField Complex RamanujanSelberg Matrix
 open scoped Classical
 
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.LaplaceCasimirEigenvalue
+open GeneralLinearForms.GodementJacquet.CapelliIntertwining (ElementaryDerivative SmoothFunctionSubmodule₂ ev_apply)
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.ClassicalForms GeneralLinearForms.LaplaceEigenvalues
 
 theorem dd (h1 : ConverseTheoremPreliminaries.St_r1) (h2 : ColumnDeterminantCoefficients₂) (n : ℕ) (f : GL (Fin n) ℝ → ℂ) (l : Multiset ℂ)
     (hI : InfAt (MonoidHom.id _) f l) (x : GL (Fin n) ℝ) :
     ∑ a, ∑ b, wd [(a, a), (b, b)] f x = l.sum ^ 2 * f x := by
   have hs := hI.2.1
-  have hD : (∑ a, ElementaryDerivation h1 n a a) ⟨f, hs⟩ = l.sum • (⟨f, hs⟩ : SmoothRealGLSubmodule h1 n) := by
+  have hD : (∑ a, ElementaryDerivative h1 n a a) ⟨f, hs⟩ = l.sum • (⟨f, hs⟩ : SmoothFunctionSubmodule₂ h1 n) := by
     apply Subtype.ext
     funext y
     rw [← ev_apply, map_sum]
     exact (cas h1 h2 n f l hI y).1
-  have h : (((∑ a, ElementaryDerivation h1 n a a) * (∑ a, ElementaryDerivation h1 n a a)) ⟨f, hs⟩).1 x = (l.sum • l.sum • (⟨f, hs⟩ : SmoothRealGLSubmodule h1 n)).1 x := by
+  have h : (((∑ a, ElementaryDerivative h1 n a a) * (∑ a, ElementaryDerivative h1 n a a)) ⟨f, hs⟩).1 x = (l.sum • l.sum • (⟨f, hs⟩ : SmoothFunctionSubmodule₂ h1 n)).1 x := by
     rw [Module.End.mul_apply, hD, map_smul, hD]
   rw [Finset.sum_mul_sum, ← ev_apply, map_sum] at h
   simp only [map_sum] at h

@@ -1,35 +1,11 @@
 import Mathlib
+import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.SerreRegularLocalLemmas
 set_option autoImplicit false
 
 namespace ArtinAllFieldsProofs.HomStack
 open IsLocalRing
 
 variable {A : Type} [CommRing A] [IsLocalRing A] {x : A}
-
-theorem isLocalRing_quot_span (hx : x ∈ maximalIdeal A) : IsLocalRing (A ⧸ Ideal.span {x}) := by
-  have : Nontrivial (A ⧸ Ideal.span {x}) := Submodule.Quotient.nontrivial_iff.mpr (by
-    rw [Ne, Ideal.span_singleton_eq_top]; exact (mem_maximalIdeal x).1 hx)
-  exact IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-
-theorem mk_mem_maximalIdeal_quot (hx : x ∈ maximalIdeal A) [IsLocalRing (A ⧸ Ideal.span {x})] (a : A) :
-    Ideal.Quotient.mk (Ideal.span {x}) a ∈ maximalIdeal (A ⧸ Ideal.span {x}) ↔ a ∈ maximalIdeal A := by
-  constructor
-  · intro h
-    by_contra ha
-    have hu : IsUnit a := by
-      by_contra hu; exact ha ((mem_maximalIdeal a).2 hu)
-    exact (mem_maximalIdeal _).1 h (hu.map _)
-  · intro ha h
-    obtain ⟨b, hb⟩ := Ideal.Quotient.mk_surjective (h.unit⁻¹ : (A ⧸ Ideal.span {x})ˣ).1
-    have h1 : Ideal.Quotient.mk (Ideal.span {x}) (a * b) = 1 := by
-      rw [map_mul, hb]; exact h.mul_val_inv
-    have h2 : a * b - 1 ∈ Ideal.span {x} := by
-      rw [← Ideal.Quotient.eq, h1, map_one]
-    have hxm : Ideal.span {x} ≤ maximalIdeal A := (Ideal.span_singleton_le_iff_mem _).2 hx
-    have h3 : a * b ∈ maximalIdeal A := Ideal.mul_mem_right _ _ ha
-    have h4 : (1 : A) ∈ maximalIdeal A := by
-      have := sub_mem h3 (hxm h2); simpa using this
-    exact (maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).2 h4)
 
 theorem quot_smul_eq (a : A)
     (n : ↥(maximalIdeal A) ⧸ (Ideal.span {x} • ⊤ : Submodule A (maximalIdeal A))) :
@@ -114,7 +90,7 @@ theorem split (hx : x ∈ maximalIdeal A) (hx2 : x ∉ maximalIdeal A ^ 2) (reg 
       ext c
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective c
       rw [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply, quot_smul_eq,
-        mk_mem_maximalIdeal_quot hx]
+        mk_mem_maximalIdeal_iff hx]
       constructor
       · intro h
         have : residue A a = 0 := by rw [← hψa, h, map_zero]

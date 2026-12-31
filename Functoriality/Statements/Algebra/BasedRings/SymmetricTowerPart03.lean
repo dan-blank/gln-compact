@@ -1,4 +1,5 @@
 import Functoriality.Statements.Statements.Cuspidality.BasedRings
+import Functoriality.Statements.Algebra.BasedRings.SymmetricTowerPart08
 open scoped Classical
 namespace TransferCuspidality.SelfTwistReducibleSym
 variable {R : Type} [CommRing R] (B : TransferCuspidality.Based R)
@@ -48,41 +49,10 @@ theorem key (hL : B.Lem) {π ω : R} {S : ℕ → R} (hT : B.Tow π ω S) (hTL :
       exact this _ hχ
   omega
 
-theorem hasCRank3 (hL : B.Lem) {x : R} (hxP : x ∈ B.Pos) (hxC : x ∉ B.C) (hr : B.rk x = 3) : B.ContainsCharacter x := by
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hr
-    omega
-  obtain ⟨c, hc, hpos⟩ := hL.ex x hxP hx0
-  have hrest := (hL.occ c hc x hxP).mp hpos
-  have hrc := (B.dual c hc).2.2.2
-  have hle := hL.rkLe c hc x hxP hpos
-  have hrr := hL.rk0 (x - c) hrest
-  have hsub : B.rk (x - c) = B.rk x - B.rk c := map_sub _ _ _
-  by_cases h3 : B.rk c = 3
-  · exact absurd (hle.2 (by omega) ▸ hc) hxC
-  by_cases h1 : B.rk c = 1
-  · exact ⟨c, ⟨hc, h1⟩, hpos⟩
-  have hdC : x - c ∈ B.C := hrr.2.2 (by omega)
-  refine ⟨x - c, ⟨hdC, by omega⟩, ?_⟩
-  have hsplit : x = c + (x - c) := by ring
-  have hn := hL.nonneg (x - c) (hL.ofC _ hdC) c (hL.ofC _ hc)
-  have ho : B.ip (x - c) (x - c) = 1 := by rw [B.orth _ hdC _ hdC, if_pos rfl]
-  have hs : B.ip (x - c) x = B.ip (x - c) c + B.ip (x - c) (x - c) := by
-    rw [← map_add]; congr 1
-  rw [hs, ho]
-  omega
-
-theorem shareC {ω : R} {S : ℕ → R} (hTL : B.SymmetricTowerIdentities ω S) (a b : ℕ) (ha : S a ∈ B.C) (hb : S b ∈ B.C)
-    (hab : a ≠ b) : ¬ B.ContainsCharacter (S (a + b)) := by
-  intro h
-  obtain ⟨c, hc, d, hd, hc1, hd1, hcd⟩ := hTL.share a b h
-  rw [eqOfPos B ha hc hc1, eqOfPos B hb hd hd1, hTL.rank, hTL.rank] at hcd
-  omega
-
 end TransferCuspidality.SelfTwistReducibleSym
 
 namespace TransferCuspidality
+open TransferCuspidality.FirstSymContainingCharacter (hasThree shareNo)
 open TransferCuspidality.SelfTwistReducibleSym in
 theorem selfTwistReducibilityCriteria_holds : TransferCuspidality.SelfTwistReducibilityCriteria := by
   intro R _ B hL π ω S hT hTL
@@ -100,7 +70,7 @@ theorem selfTwistReducibilityCriteria_holds : TransferCuspidality.SelfTwistReduc
     exact noHasC B hS2 (by rw [hTL.rank]; omega) hc
   · intro hS2
     have hr2 : B.rk (S 2) = 3 := by rw [hTL.rank]; norm_num
-    obtain ⟨χ, hχ, hχp⟩ := hasCRank3 B hL (hpos 2) hS2 hr2
+    obtain ⟨χ, hχ, hχp⟩ := hasThree B hL (hpos 2) hS2 hr2
     have hchrω := hL.chr ω hω
     have hθω : B.Char (B.θ ω) := hchrω.2.1
     have hηc : B.Char (χ * B.θ ω) := (hL.chr χ hχ).2.2.2.1 _ hθω
@@ -131,14 +101,14 @@ theorem selfTwistReducibilityCriteria_holds : TransferCuspidality.SelfTwistReduc
     obtain ⟨i, hi0, hik, hc⟩ := key B hL hT hTL 2 hS2 hη hne hfix
     interval_cases i
     · exact noHasC B hS2 (by rw [hTL.rank]; norm_num) hc
-    · exact shareC B hTL 3 1 hS3 hS1C (by norm_num) hc
+    · exact shareNo B hTL 3 1 hS3 hS1C (by norm_num) hc
   · rintro hS3 ⟨η, hη, hne, hfix⟩ hS4
     have hS2 : S 2 ∈ B.C := (hTL.crit 2).mpr fun j hj hj2 => (hTL.crit 3).mp hS3 j hj (by omega)
     obtain ⟨i, hi0, hik, hc⟩ := key B hL hT hTL 3 hS3 hη hne hfix
     interval_cases i
     · exact noHasC B hS2 (by rw [hTL.rank]; norm_num) hc
-    · exact shareC B hTL 3 1 hS3 hS1C (by norm_num) hc
-    · exact shareC B hTL 4 2 hS4 hS2 (by norm_num) hc
+    · exact shareNo B hTL 3 1 hS3 hS1C (by norm_num) hc
+    · exact shareNo B hTL 4 2 hS4 hS2 (by norm_num) hc
   · rintro hS4 hS5 ⟨D, hDP, hD⟩ hS6
     have hchrω := hL.chr ω hω
     have hrD : B.rk D = 3 := by

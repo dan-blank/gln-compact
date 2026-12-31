@@ -1,41 +1,9 @@
 import Mathlib
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorFreeGroup.GaloisTransport.IdempotentTraces
 
 namespace AbsoluteGrothendieck.SenOperatorClosedSurface.GaloisMomentTransport
+open AbsoluteGrothendieck.SenOperatorFreeProP.GaloisTransport (aeval_apply_eq_eval_smul_of_eigenvector₄ apply_aeval_lagrange_basis exists_trace_eq_natCast_of_idempotent)
 open Polynomial
-
-theorem exists_trace_eq_natCast_of_idempotent₂ {K W : Type} [Field K] [AddCommGroup W] [Module K W]
-    [FiniteDimensional K W] (f : Module.End K W) (hf : f * f = f) :
-    ∃ m : ℕ, LinearMap.trace K W f = m :=
-  ⟨_, (LinearMap.IsIdempotentElem.isProj_range f hf).trace⟩
-
-theorem pow_apply_eq_pow_smul_of_eigenvector₃ {K W : Type} [Field K] [AddCommGroup W] [Module K W] (A : Module.End K W)
-    (c : K) (w : W) (hw : A w = c • w) (n : ℕ) : (A ^ n) w = c ^ n • w := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, map_smul, hw, smul_smul, pow_succ]
-
-theorem aeval_apply_of_eigenvector₃ {K W : Type} [Field K] [AddCommGroup W] [Module K W] (A : Module.End K W)
-    (c : K) (w : W) (hw : A w = c • w) (q : K[X]) : aeval A q w = q.eval c • w := by
-  induction q using Polynomial.induction_on' with
-  | add p q hp hq => simp [hp, hq, add_smul]
-  | monomial n a =>
-    rw [aeval_monomial, eval_monomial, Module.End.mul_apply, pow_apply_eq_pow_smul_of_eigenvector₃ A c w hw n,
-      Module.algebraMap_end_apply, smul_smul]
-
-theorem apply_aeval_lagrangeBasis_eq_smul {K W : Type} [Field K] [AddCommGroup W] [Module K W]
-    (A : Module.End K W) {ι : Type} [DecidableEq ι] (s : Finset ι) (v : ι → K)
-    (hA : aeval A (Lagrange.nodal s v) = 0) {i : ι} (hi : i ∈ s) (x : W) :
-    A (aeval A (Lagrange.basis s v i) x) = v i • aeval A (Lagrange.basis s v i) x := by
-  have h1 : (X - C (v i)) * Lagrange.basis s v i =
-      C (Lagrange.nodalWeight s v i) * Lagrange.nodal s v := by
-    rw [Lagrange.basis_eq_prod_sub_inv_mul_nodal_div hi, ← Lagrange.nodal_erase_eq_nodal_div hi,
-      Lagrange.nodal_eq_mul_nodal_erase hi (v := v)]
-    ring
-  have h2 := congrArg (fun q => aeval A q x) h1
-  simp only [map_mul, map_sub, aeval_X, aeval_C, hA, mul_zero, Module.End.mul_apply,
-    LinearMap.sub_apply, Module.algebraMap_end_apply, LinearMap.zero_apply] at h2
-  exact sub_eq_zero.mp h2
 
 theorem exists_trace_pow_mul_idempotent_eq_intCast₂ {K W : Type} [Field K] [CharZero K] [AddCommGroup W] [Module K W]
     [FiniteDimensional K W] (A e : Module.End K W) (S : Finset ℤ)
@@ -57,7 +25,7 @@ theorem exists_trace_pow_mul_idempotent_eq_intCast₂ {K W : Type} [Field K] [Ch
     intro q k hk
     ext x
     rw [Module.End.mul_apply, Module.End.mul_apply, Module.algebraMap_end_apply,
-      aeval_apply_of_eigenvector₃ A (v k) (E k x) (apply_aeval_lagrangeBasis_eq_smul A S v hN hk x) q]
+      aeval_apply_eq_eval_smul_of_eigenvector₄ A (v k) (E k x) (apply_aeval_lagrange_basis A S v hN hk x) q]
   have hEE : ∀ k ∈ S, E k * E k = E k := by
     intro k hk
     have := hq (Lagrange.basis S v k) k hk
@@ -88,7 +56,7 @@ theorem exists_trace_pow_mul_idempotent_eq_intCast₂ {K W : Type} [Field K] [Ch
   · intro k hk
     have hid : (E k * e) * (E k * e) = E k * e := by
       rw [mul_assoc, ← mul_assoc e, ← hcomm, mul_assoc, he, ← mul_assoc, hEE k hk]
-    obtain ⟨m, hm⟩ := exists_trace_eq_natCast_of_idempotent₂ _ hid
+    obtain ⟨m, hm⟩ := exists_trace_eq_natCast_of_idempotent _ hid
     refine ⟨k ^ j * m, ?_⟩
     rw [← Algebra.smul_def, map_smul, hm, smul_eq_mul]
     simp [v]

@@ -11,7 +11,7 @@ open Matrix Complex Filter
 
 variable {g : ℕ}
 
-private lemma exists_mul_sq_sum_abs_le {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :
+lemma exists_mul_sq_sum_abs_le {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : Fin g → ℝ, c * (∑ i, |x i|) ^ 2 ≤ x ⬝ᵥ Y *ᵥ x := by
   have hzero : ∀ x : Fin g → ℝ, ∑ i, |x i| = 0 → x = 0 := fun x hx => funext fun i =>
     abs_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg fun _ _ => abs_nonneg _).1 hx i
@@ -108,7 +108,7 @@ private lemma dotProduct_siegelChart_mulVec (τ : Matrix (Fin g) (Fin g) ℂ)
     u ⬝ᵥ siegelChart τ t *ᵥ u = u ⬝ᵥ τ *ᵥ u + ∑ p, t p * (u ⬝ᵥ siegelDirection p *ᵥ u) := by
   rw [siegelChart, add_mulVec, dotProduct_add, dotProduct_sum_smul_mulVec]
 
-private lemma half_mul_sq_le_im_siegelChart {τ : Matrix (Fin g) (Fin g) ℂ} {c : ℝ}
+lemma half_mul_sq_le_im_siegelChart {τ : Matrix (Fin g) (Fin g) ℂ} {c : ℝ}
     (hc : ∀ x : Fin g → ℝ, c * (∑ i, |x i|) ^ 2 ≤ x ⬝ᵥ τ.map im *ᵥ x) {t : SiegelIndex g → ℂ}
     (ht : 4 * ((Fintype.card (SiegelIndex g) : ℝ) + 1) * ‖t‖ ≤ c) (x : Fin g → ℝ) :
     c / 2 * (∑ i, |x i|) ^ 2 ≤
@@ -133,7 +133,7 @@ private lemma half_mul_sq_le_im_siegelChart {τ : Matrix (Fin g) (Fin g) ℂ} {c
   have h2 := mul_nonneg (norm_nonneg t) hs2
   nlinarith [hc x, him.1]
 
-private lemma siegel_siegelChart {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm) {c : ℝ}
+lemma siegel_siegelChart {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm) {c : ℝ}
     (hc0 : 0 < c) (hc : ∀ x : Fin g → ℝ, c * (∑ i, |x i|) ^ 2 ≤ x ⬝ᵥ τ.map im *ᵥ x)
     {t : SiegelIndex g → ℂ} (ht : 4 * ((Fintype.card (SiegelIndex g) : ℝ) + 1) * ‖t‖ ≤ c) :
     Siegel (siegelChart τ t) := by
@@ -166,7 +166,7 @@ private lemma summable_exp_neg_mul_abs_int {a : ℝ} (ha : 0 < a) :
     simp only [Int.cast_neg, Int.cast_natCast, abs_neg, Nat.abs_cast]
     ring
 
-private lemma summable_exp_neg_mul_sum_abs {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :
+lemma summable_exp_neg_mul_sum_abs {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :
     Summable fun n : Fin g → ℤ => Real.exp (-(a * ∑ j, |(n j : ℝ) + v j|)) := by
   classical
   let f : Fin g → ℤ → ℝ := fun j k => Real.exp (a * |v j|) * Real.exp (-(a * |(k : ℝ)|))
@@ -195,12 +195,12 @@ private lemma summable_exp_neg_mul_sum_abs {a : ℝ} (ha : 0 < a) (v : Fin g →
   simp only [add_neg_cancel_right, abs_neg] at h
   nlinarith
 
-private lemma exp_neg_mul_sq_le {k : ℝ} (hk : 0 ≤ k) (s : ℝ) :
+lemma exp_neg_mul_sq_le {k : ℝ} (hk : 0 ≤ k) (s : ℝ) :
     Real.exp (-(k * s ^ 2)) ≤ Real.exp k * Real.exp (-(k * s)) := by
   rw [← Real.exp_add, Real.exp_le_exp]
   nlinarith [mul_nonneg hk (sq_nonneg (s - 1 / 2))]
 
-private lemma sq_mul_exp_neg_mul_sq_le {k : ℝ} (hk : 0 < k) (s : ℝ) :
+lemma sq_mul_exp_neg_mul_sq_le {k : ℝ} (hk : 0 < k) (s : ℝ) :
     s ^ 2 * Real.exp (-(k * s ^ 2)) ≤ 2 / k * Real.exp k * Real.exp (-(k * s)) := by
   have h1 : k / 2 * s ^ 2 ≤ Real.exp (k / 2 * s ^ 2) := by
     linarith [Real.add_one_le_exp (k / 2 * s ^ 2)]
@@ -217,7 +217,7 @@ private lemma sq_mul_exp_neg_mul_sq_le {k : ℝ} (hk : 0 < k) (s : ℝ) :
 private def latticeShift (M : ℕ) (a : Fin g → Fin M) (n : Fin g → ℤ) : Fin g → ℝ :=
   fun j => n j + ((a j : ℕ) : ℝ) / M
 
-private def thetaExponent (M : ℕ) (c : Characteristic g M) (X : Matrix (Fin g) (Fin g) ℂ)
+def thetaExponent (M : ℕ) (c : Characteristic g M) (X : Matrix (Fin g) (Fin g) ℂ)
     (n : Fin g → ℤ) : ℂ :=
   Real.pi * I * ((fun j => (latticeShift M c.1 n j : ℂ)) ⬝ᵥ X *ᵥ
       fun j => (latticeShift M c.1 n j : ℂ)) +
@@ -232,7 +232,7 @@ private lemma thetaConstant_eq_tsum (M : ℕ) (X : Matrix (Fin g) (Fin g) ℂ)
   push_cast
   rfl
 
-private lemma norm_exp_thetaExponent (M : ℕ) (c : Characteristic g M)
+lemma norm_exp_thetaExponent (M : ℕ) (c : Characteristic g M)
     (X : Matrix (Fin g) (Fin g) ℂ) (n : Fin g → ℤ) :
     ‖cexp (thetaExponent M c X n)‖ = Real.exp (-(Real.pi *
       ((fun j => (latticeShift M c.1 n j : ℂ)) ⬝ᵥ X *ᵥ
@@ -245,11 +245,11 @@ private lemma norm_exp_thetaExponent (M : ℕ) (c : Characteristic g M)
   congr 1
   simp [Complex.mul_re]
 
-private def chartDerivative (x : Fin g → ℝ) : (SiegelIndex g → ℂ) →L[ℂ] ℂ :=
+def chartDerivative (x : Fin g → ℝ) : (SiegelIndex g → ℂ) →L[ℂ] ℂ :=
   ∑ p, (Real.pi * I * ((fun j => (x j : ℂ)) ⬝ᵥ siegelDirection p *ᵥ fun j => (x j : ℂ))) •
     ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : SiegelIndex g => ℂ) p
 
-private lemma thetaExponent_siegelChart (M : ℕ) (c : Characteristic g M)
+lemma thetaExponent_siegelChart (M : ℕ) (c : Characteristic g M)
     (τ : Matrix (Fin g) (Fin g) ℂ) (t : SiegelIndex g → ℂ) (n : Fin g → ℤ) :
     thetaExponent M c (siegelChart τ t) n =
       thetaExponent M c τ n + chartDerivative (latticeShift M c.1 n) t := by
@@ -267,7 +267,7 @@ private lemma thetaExponent_siegelChart (M : ℕ) (c : Characteristic g M)
   simp only [this]
   ring
 
-private lemma norm_chartDerivative_le (x : Fin g → ℝ) :
+lemma norm_chartDerivative_le (x : Fin g → ℝ) :
     ‖chartDerivative x‖ ≤
       (Fintype.card (SiegelIndex g) : ℝ) * (2 * Real.pi * (∑ j, |x j|) ^ 2) := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun t => ?_

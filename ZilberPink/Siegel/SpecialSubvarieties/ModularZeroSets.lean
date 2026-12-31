@@ -29,7 +29,7 @@ private lemma act_mul_apply (hL : L2) (a b : Sp g) {τ : Pt g} (hτ : τ ∈ sie
   rw [hm]
   exact ((h4 _ (h2 b).1).2 τ hτ).2.2 _ (h2 a).1
 
-private lemma closed_setOf_forall_mem {ι : Type*} {𝓕 : Set (Pt g → ℂ)} (T : Set ι)
+lemma closed_setOf_forall_mem {ι : Type*} {𝓕 : Set (Pt g → ℂ)} (T : Set ι)
     (Z : ι → Set (Pt g)) (h : ∀ i ∈ T, Closed 𝓕 (Z i)) :
     Closed 𝓕 {τ ∈ siegel g | ∀ i ∈ T, τ ∈ Z i} := by
   choose S hS hZ using h
@@ -50,7 +50,7 @@ private lemma closed_setOf_forall_mem {ι : Type*} {𝓕 : Set (Pt g → ℂ)} (
       rw [hZ i hi]
       exact ⟨hτ, fun f hf' => hf f ⟨i, hi, hf'⟩⟩
 
-private lemma exists_finset_forall_exists_eq {α β : Type*} [Nonempty α] (f : α → β)
+lemma exists_finset_forall_exists_eq {α β : Type*} [Nonempty α] (f : α → β)
     (h : (Set.range f).Finite) : ∃ s : Finset α, ∀ a, ∃ b ∈ s, f b = f a := by
   classical
   exact ⟨h.toFinset.image (Function.invFun f),

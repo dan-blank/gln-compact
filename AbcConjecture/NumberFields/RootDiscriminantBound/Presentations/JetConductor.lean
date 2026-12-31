@@ -7,7 +7,7 @@ open NumberField MvPolynomial
 section OrderIdeal
 variable {R : Type} [CommRing R] {r : ℕ}
 
-private def orderIdeal (R : Type) [CommRing R] (r m : ℕ) : Ideal (MvPolynomial (Fin r) R) where
+def orderIdeal (R : Type) [CommRing R] (r m : ℕ) : Ideal (MvPolynomial (Fin r) R) where
   carrier := {η | ∀ μ : Fin r →₀ ℕ, μ.degree < m → η.coeff μ = 0}
   add_mem' := by
     intro a b ha hb μ hμ
@@ -30,13 +30,13 @@ private theorem mem_orderIdeal {m : ℕ} {η : MvPolynomial (Fin r) R} :
     η ∈ orderIdeal R r m ↔ ∀ μ : Fin r →₀ ℕ, μ.degree < m → η.coeff μ = 0 :=
   Iff.rfl
 
-private theorem mem_orderIdeal_zero (η : MvPolynomial (Fin r) R) : η ∈ orderIdeal R r 0 :=
+theorem mem_orderIdeal_zero (η : MvPolynomial (Fin r) R) : η ∈ orderIdeal R r 0 :=
   mem_orderIdeal.2 fun _ h => absurd h (Nat.not_lt_zero _)
 
-private theorem orderIdeal_anti {a b : ℕ} (h : a ≤ b) : orderIdeal R r b ≤ orderIdeal R r a :=
+theorem orderIdeal_anti {a b : ℕ} (h : a ≤ b) : orderIdeal R r b ≤ orderIdeal R r a :=
   fun _ hη => mem_orderIdeal.2 fun μ hμ => mem_orderIdeal.1 hη μ (lt_of_lt_of_le hμ h)
 
-private theorem mul_mem_orderIdeal {a b : ℕ} {x y : MvPolynomial (Fin r) R}
+theorem mul_mem_orderIdeal {a b : ℕ} {x y : MvPolynomial (Fin r) R}
     (hx : x ∈ orderIdeal R r a) (hy : y ∈ orderIdeal R r b) : x * y ∈ orderIdeal R r (a + b) := by
   classical
   refine mem_orderIdeal.2 fun μ hμ => ?_
@@ -50,7 +50,7 @@ private theorem mul_mem_orderIdeal {a b : ℕ} {x y : MvPolynomial (Fin r) R}
   · have h2 : p.2.degree < b := by omega
     simp [mem_orderIdeal.1 hy _ h2]
 
-private theorem X_mem_orderIdeal (i : Fin r) :
+theorem X_mem_orderIdeal (i : Fin r) :
     (X i : MvPolynomial (Fin r) R) ∈ orderIdeal R r 1 := by
   refine mem_orderIdeal.2 fun μ hμ => ?_
   obtain rfl : μ = 0 := (Finsupp.degree_eq_zero_iff μ).1 (by omega)
@@ -72,7 +72,7 @@ private theorem sub_mem_orderIdeal_one {η : MvPolynomial (Fin r) R} {a : R} (h 
   obtain rfl : μ = 0 := (Finsupp.degree_eq_zero_iff μ).1 (by omega)
   simp [h]
 
-private theorem jetEq_iff {m : ℕ} {η η' : MvPolynomial (Fin r) R} :
+theorem jetEq_iff {m : ℕ} {η η' : MvPolynomial (Fin r) R} :
     JetEq m η η' ↔ η - η' ∈ orderIdeal R r m := by
   simp only [JetEq, mem_orderIdeal, coeff_sub, sub_eq_zero]
 

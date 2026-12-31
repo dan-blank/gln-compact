@@ -1,8 +1,18 @@
 import AbcConjecture.NumberFields.RootDiscriminantBound.JetFlag
 import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.TraceSectionNorms
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.FrameReduction
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.JetCalculus
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.JetNormBounds
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.NumberSystemDualFrames
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.PolynomialFlag
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.RemovalData
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.RigidGeometry.JetsToValues.SeriesTranslation
 
 noncomputable section
 namespace AbcNumberFields.DegreeFree
+open AbcNumberFields.DegreeFree.FrameReduction (house_ratCast_le)
+open AbcNumberFields.DegreeFree.JetCalculus (coeff_le_jetNorm jetNorm_C_le)
+open TranscendenceDegreeOne.E.Lg (deg_eq)
 open NumberField Module MvPolynomial TraceSection
 
 section Main
@@ -141,6 +151,7 @@ private lemma jet_traceSection (m : ℕ) (hm : 1 ≤ m) (s : Fin r → 𝓞 F)
 end Pieces
 
 section Sizes
+open AbcNumberFields.DegreeFree.SmallRepresentativesFacts (jetNorm_one_le jetNorm_sub_le)
 variable {F : Type} [Field F] [NumberField F] {r : ℕ}
 
 private lemma degree_traceSection (m : ℕ) (s : Fin r → 𝓞 F) (b' : Fin (finrank ℚ F) → F)
@@ -172,7 +183,7 @@ private lemma degree_traceSection (m : ℕ) (s : Fin r → 𝓞 F) (b' : Fin (fi
       calc μ j * _ ≤ μ j * 1 := Nat.mul_le_mul_left _ this
         _ = μ j := mul_one _
     calc ∑ j, _ ≤ ∑ j, μ j := Finset.sum_le_sum fun j _ => h1 j
-      _ = μ.degree := (degree_eq_sum μ).symm
+      _ = μ.degree := (deg_eq μ).symm
       _ ≤ m - 1 := by have := (Finset.mem_filter.mp hμ).2; omega
   intro ν hν i
   rw [hΨ] at hν
@@ -185,24 +196,24 @@ private lemma jetNorm_frame_le (ℓ G : ℝ) (hG : 0 < G) (b' : Fin (finrank ℚ
     (hb' : ∀ i, house (b' i) * G ≤ 4) (Pi : Fin (finrank ℚ F) → MvPolynomial (Fin r) ℤ)
     (hPi : ∀ i, PolyLe ℓ 1 (Pi i) (2 * G)) :
     jetNorm ℓ (∑ i, C (b' i) * map (Int.castRingHom F) (Pi i)) ≤ 8 * finrank ℚ F * 2 ^ r := by
-  refine (jetNorm_sum_le _ _ _).trans ?_
+  refine (AbcNumberFields.DegreeFree.JetCalculus.jetNorm_sum_le _ _ _).trans ?_
   calc ∑ i, jetNorm ℓ (C (b' i) * map (Int.castRingHom F) (Pi i))
       ≤ ∑ _i : Fin (finrank ℚ F), (4 / G) * (2 ^ r * (2 * G)) := by
         refine Finset.sum_le_sum fun i _ => (jetNorm_C_mul_le _ _ _).trans ?_
         have h1 := jetNorm_map_int_le (F := F) ℓ 1 (Pi i) (2 * G) (hPi i)
         have h2 : house (b' i) ≤ 4 / G := by rw [le_div_iff₀ hG]; exact hb' i
         norm_num at h1
-        exact mul_le_mul h2 h1 (jetNorm_nonneg _ _) (div_nonneg (by norm_num) hG.le)
+        exact mul_le_mul h2 h1 (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) (div_nonneg (by norm_num) hG.le)
     _ = 8 * finrank ℚ F * 2 ^ r := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         field_simp; ring
 
 private lemma jetNorm_upperBernstein_le (ℓ : ℝ) (m : ℕ) (hm : 1 ≤ m) (L : MvPolynomial (Fin r) F) :
     jetNorm ℓ (upperBernstein m L) ≤ (1 + 2 * jetNorm ℓ L) ^ (2 * m - 1) := by
-  have hNL0 := jetNorm_nonneg ℓ L
+  have hNL0 := AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ L
   have hN1L : jetNorm ℓ (1 - L) ≤ 1 + jetNorm ℓ L :=
     (jetNorm_sub_le _ _ _).trans (by linarith [jetNorm_one_le (F := F) (r := r) ℓ])
-  have hN1L0 := jetNorm_nonneg ℓ (1 - L)
+  have hN1L0 := AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ (1 - L)
   have hterm : ∀ k, jetNorm ℓ (L ^ k * (1 - L) ^ (2 * m - 1 - k) *
       ((2 * m - 1).choose k : MvPolynomial (Fin r) F)) ≤
       jetNorm ℓ L ^ k * jetNorm ℓ (1 - L) ^ (2 * m - 1 - k) * ((2 * m - 1).choose k : ℝ) := by
@@ -211,12 +222,12 @@ private lemma jetNorm_upperBernstein_le (ℓ : ℝ) (m : ℕ) (hm : 1 ≤ m) (L 
     refine (jetNorm_C_mul_le _ _ _).trans ?_
     rw [mul_comm]
     refine mul_le_mul ?_ (house_natCast_le' _) (house_nonneg _) (by positivity)
-    refine (jetNorm_mul_le _ _ _).trans ?_
-    exact mul_le_mul (jetNorm_pow_le _ _ _) (jetNorm_pow_le _ _ _) (jetNorm_nonneg _ _)
-      (pow_nonneg (jetNorm_nonneg _ _) _)
+    refine (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_mul_le _ _ _).trans ?_
+    exact mul_le_mul (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_pow_le _ _ _) (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_pow_le _ _ _) (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _)
+      (pow_nonneg (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) _)
   rw [upperBernstein]
   calc _ ≤ ∑ k ∈ Finset.Ico m (2 * m), jetNorm ℓ (L ^ k * (1 - L) ^ (2 * m - 1 - k) *
-        ((2 * m - 1).choose k : MvPolynomial (Fin r) F)) := jetNorm_sum_le _ _ _
+        ((2 * m - 1).choose k : MvPolynomial (Fin r) F)) := AbcNumberFields.DegreeFree.JetCalculus.jetNorm_sum_le _ _ _
     _ ≤ ∑ k ∈ Finset.Ico m (2 * m),
         jetNorm ℓ L ^ k * jetNorm ℓ (1 - L) ^ (2 * m - 1 - k) * ((2 * m - 1).choose k : ℝ) :=
         Finset.sum_le_sum fun k _ => hterm k
@@ -235,7 +246,7 @@ private lemma jetNorm_jet_le (ℓ B : ℝ) (hB : 0 ≤ B) (m : ℕ) (hm : 1 ≤ 
     jetNorm ℓ (∑ μ ∈ η.support.filter (fun μ => μ.degree < m),
       C ((η.coeff μ : 𝓞 F) : F) * ∏ i, (X i - C ((s i : 𝓞 F) : F)) ^ μ i) ≤ m ^ r * (2 ^ m * B)
           := by
-  refine (jetNorm_sum_le _ _ _).trans ?_
+  refine (AbcNumberFields.DegreeFree.JetCalculus.jetNorm_sum_le _ _ _).trans ?_
   have hXs : ∀ i, jetNorm ℓ (X i - C ((s i : 𝓞 F) : F) : MvPolynomial (Fin r) F) ≤
       2 * Real.exp ℓ := by
     intro i
@@ -249,10 +260,10 @@ private lemma jetNorm_jet_le (ℓ B : ℝ) (hB : 0 ≤ B) (m : ℕ) (hm : 1 ≤ 
     refine (jetNorm_C_mul_le _ _ _).trans ?_
     have hprod : jetNorm ℓ (∏ i, (X i - C ((s i : 𝓞 F) : F)) ^ μ i) ≤
         (2 * Real.exp ℓ) ^ μ.degree := by
-      rw [degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
-      refine (jetNorm_prod_le _ _ _).trans ?_
-      exact Finset.prod_le_prod₀ (fun i _ => jetNorm_nonneg _ _) fun i _ =>
-        (jetNorm_pow_le _ _ _).trans (pow_le_pow_left₀ (jetNorm_nonneg _ _) (hXs i) _)
+      rw [deg_eq, ← Finset.prod_pow_eq_pow_sum]
+      refine (AbcNumberFields.DegreeFree.JetCalculus.jetNorm_prod_le _ _ _).trans ?_
+      exact Finset.prod_le_prod₀ (fun i _ => AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) fun i _ =>
+        (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_pow_le _ _ _).trans (pow_le_pow_left₀ (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) (hXs i) _)
     calc house ((η.coeff μ : 𝓞 F) : F) * jetNorm ℓ _
         ≤ house ((η.coeff μ : 𝓞 F) : F) * (2 * Real.exp ℓ) ^ μ.degree :=
           mul_le_mul_of_nonneg_left hprod (house_nonneg _)
@@ -266,7 +277,7 @@ private lemma jetNorm_jet_le (ℓ B : ℝ) (hB : 0 ≤ B) (m : ℕ) (hm : 1 ≤ 
     have hμm := (Finset.mem_filter.mp hμ).2
     refine mem_exponentBox fun i => ?_
     have : μ i ≤ μ.degree := by
-      rw [degree_eq_sum]
+      rw [deg_eq]
       exact Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
     omega
   have hcard := (Finset.card_le_card hsub).trans (card_exponentBox (r := r) (m - 1))
@@ -289,7 +300,7 @@ private lemma jetNorm_shift_error_le (m : ℕ) (s : Fin r → 𝓞 F) (ℓ Λ : 
     jetNorm ℓ (aeval (fun i => C ((s i : 𝓞 F) : F) + X i) R) ≤ Real.exp (10 * m * Λ) := by
   refine (jetNorm_aeval_le _ _ _).trans ?_
   have hg : ∀ i, jetNorm ℓ (C ((s i : 𝓞 F) : F) + X i : MvPolynomial (Fin r) F) ≤
-      2 * Real.exp ℓ := fun i => (jetNorm_add_le _ _ _).trans
+      2 * Real.exp ℓ := fun i => (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_add_le _ _ _).trans
     (by linarith [jetNorm_X_le (F := F) ℓ i, jetNorm_C_le (F := F) (r := r) ℓ ((s i : 𝓞 F) : F),
         hsF i])
   have h1e : 1 ≤ 2 * Real.exp ℓ := by linarith [Real.one_le_exp hℓ]
@@ -297,12 +308,12 @@ private lemma jetNorm_shift_error_le (m : ℕ) (s : Fin r → 𝓞 F) (ℓ Λ : 
       ∏ i, jetNorm ℓ (C ((s i : 𝓞 F) : F) + X i) ^ ν i ≤ 1 / 2 * (2 * Real.exp ℓ) ^ (r * (3 * m))
           := by
     intro ν hν
-    refine mul_le_mul (hRc ν) ?_ (Finset.prod_nonneg fun i _ => pow_nonneg (jetNorm_nonneg _ _) _)
+    refine mul_le_mul (hRc ν) ?_ (Finset.prod_nonneg fun i _ => pow_nonneg (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) _)
       (by norm_num)
     calc ∏ i, jetNorm ℓ (C ((s i : 𝓞 F) : F) + X i) ^ ν i ≤ ∏ i, (2 * Real.exp ℓ) ^ ν i :=
-          Finset.prod_le_prod₀ (fun i _ => pow_nonneg (jetNorm_nonneg _ _) _) fun i _ =>
-            pow_le_pow_left₀ (jetNorm_nonneg _ _) (hg i) _
-      _ = (2 * Real.exp ℓ) ^ ν.degree := by rw [degree_eq_sum, Finset.prod_pow_eq_pow_sum]
+          Finset.prod_le_prod₀ (fun i _ => pow_nonneg (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) _) fun i _ =>
+            pow_le_pow_left₀ (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) (hg i) _
+      _ = (2 * Real.exp ℓ) ^ ν.degree := by rw [deg_eq, Finset.prod_pow_eq_pow_sum]
       _ ≤ _ := pow_le_pow_right₀ h1e (hRdeg ν hν)
   have hcard : (R.support.card : ℝ) ≤ (3 * m + 1) ^ r := by
     exact_mod_cast (Finset.card_le_card hR).trans (card_exponentBox _)
@@ -415,7 +426,7 @@ theorem nearSectionOf : NearSectionOf := by
   have hΨsupp := degree_traceSection m s b' Pi (fun i => (hPiLe i).1) η Ψ hΨ
   have hΨdeg : ∀ ν ∈ Ψ.support, ν.degree ≤ r * (3 * m) := by
     intro ν hν
-    rw [degree_eq_sum]
+    rw [deg_eq]
     calc ∑ i, ν i ≤ ∑ _i : Fin r, 3 * m := Finset.sum_le_sum fun i _ => hΨsupp ν hν i
       _ = r * (3 * m) := by simp
   have hℓ0 := hP.size.1
@@ -425,10 +436,10 @@ theorem nearSectionOf : NearSectionOf := by
   have hNΨ : jetNorm ℓ Ψ ≤
       (1 + 16 * finrank ℚ F * 2 ^ r) ^ (2 * m - 1) * (m ^ r * (2 ^ m * B)) := by
     rw [hΨ]
-    refine (jetNorm_mul_le _ _ _).trans (mul_le_mul ?_ (jetNorm_jet_le ℓ B hB m hm s hsF η hη)
-      (jetNorm_nonneg _ _) (by positivity))
+    refine (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_mul_le _ _ _).trans (mul_le_mul ?_ (jetNorm_jet_le ℓ B hB m hm s hsF η hη)
+      (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg _ _) (by positivity))
     refine (jetNorm_upperBernstein_le ℓ m hm _).trans (pow_le_pow_left₀ (by
-      have := jetNorm_nonneg ℓ (∑ i, C (b' i) * map (Int.castRingHom F) (Pi i)); positivity) ?_ _)
+      have := AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ (∑ i, C (b' i) * map (Int.castRingHom F) (Pi i)); positivity) ?_ _)
     linarith [jetNorm_frame_le (F := F) (r := r) ℓ G hG b' hb' Pi hPiLe]
   obtain ⟨R, hR⟩ : ∃ R : MvPolynomial (Fin r) F,
     R = map (algebraMap ℚ F) Q - map (Int.castRingHom F) P := ⟨_, rfl⟩
@@ -471,7 +482,7 @@ theorem nearSectionOf : NearSectionOf := by
     rw [hPc, notMem_support_iff.mp h, map_zero, round_zero]
   · by_cases hν : ν ∈ Ψ.support
     · rw [hPc]
-      have hq := abs_trace_le (Ψ.coeff ν)
+      have hq := AbcNumberFields.DegreeFree.NumberSystemOfParts.abs_trace_le (Ψ.coeff ν)
       have hround : |((round (Algebra.trace ℚ F (Ψ.coeff ν)) : ℤ) : ℝ)| ≤
           |((Algebra.trace ℚ F (Ψ.coeff ν) : ℚ) : ℝ)| + 1 / 2 := by
         have h1 := abs_sub_round (Algebra.trace ℚ F (Ψ.coeff ν))

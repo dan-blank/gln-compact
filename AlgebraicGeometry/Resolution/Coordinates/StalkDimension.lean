@@ -8,10 +8,6 @@ open CategoryTheory AlgebraicGeometry
 
 namespace Hironaka
 
-private noncomputable def irreducibleClosedsOfPoint {α : Type u} [TopologicalSpace α] (y : α) :
-    TopologicalSpace.IrreducibleCloseds α :=
-  ⟨closure {y}, isIrreducible_singleton.closure, isClosed_closure⟩
-
 private noncomputable def fromSpecStalkPoint (X : Scheme.{u}) (x : X)
     (p : PrimeSpectrum (X.presheaf.stalk x)) : X :=
   (X.fromSpecStalk x).base p
@@ -27,86 +23,6 @@ private theorem exists_fromSpecStalkPoint_eq (X : Scheme.{u}) (x : X) {y : X} (h
     rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]; exact h
   obtain ⟨p, hp⟩ := hy
   exact ⟨p, hp⟩
-
-private theorem stalk_ringKrullDim_le_topologicalKrullDim (X : Scheme.{u}) (x : X) :
-    ringKrullDim (X.presheaf.stalk x) ≤ topologicalKrullDim X := by
-  have hmono : StrictMono (fun p : PrimeSpectrum (X.presheaf.stalk x) =>
-      OrderDual.toDual (irreducibleClosedsOfPoint (fromSpecStalkPoint X x p))) := by
-    intro p q hpq
-    refine OrderDual.toDual_lt_toDual.mpr ?_
-    have h1 : fromSpecStalkPoint X x p ⤳ fromSpecStalkPoint X x q :=
-      (fromSpecStalkPoint_specializes_iff X x p q).mpr
-        ((PrimeSpectrum.le_iff_specializes p q).mp hpq.le)
-    have hle : irreducibleClosedsOfPoint (fromSpecStalkPoint X x q) ≤
-        irreducibleClosedsOfPoint (fromSpecStalkPoint X x p) :=
-      specializes_iff_closure_subset.mp h1
-    refine lt_of_le_of_ne hle ?_
-    intro hEq
-    have hc : closure {fromSpecStalkPoint X x q} = closure {fromSpecStalkPoint X x p} :=
-      congrArg TopologicalSpace.IrreducibleCloseds.carrier hEq
-    have h2 : fromSpecStalkPoint X x q ⤳ fromSpecStalkPoint X x p :=
-      specializes_iff_closure_subset.mpr hc.symm.subset
-    have h3 : q ≤ p :=
-      (PrimeSpectrum.le_iff_specializes q p).mpr
-        ((fromSpecStalkPoint_specializes_iff X x q p).mp h2)
-    exact absurd (lt_of_lt_of_le hpq h3) (lt_irrefl p)
-  have h4 : Order.krullDim (PrimeSpectrum (X.presheaf.stalk x)) ≤
-      Order.krullDim ((TopologicalSpace.IrreducibleCloseds X)ᵒᵈ) :=
-    Order.krullDim_le_of_strictMono _ hmono
-  exact le_trans h4 (le_of_eq Order.krullDim_orderDual)
-
-private theorem topologicalKrullDim_le_iSup_ringKrullDim_stalk (X : Scheme.{u}) :
-    topologicalKrullDim X ≤ ⨆ x : X, ringKrullDim (X.presheaf.stalk x) := by
-  unfold topologicalKrullDim
-  refine iSup_le fun s => ?_
-  obtain ⟨x, hx⟩ := QuasiSober.sober (s 0).isIrreducible' (s 0).isClosed'
-  have hgen : ∀ i : Fin (s.length + 1), ∃ p : PrimeSpectrum (X.presheaf.stalk x),
-      closure {fromSpecStalkPoint X x p} = (s i).carrier := by
-    intro i
-    obtain ⟨y, hy⟩ := QuasiSober.sober (s i).isIrreducible' (s i).isClosed'
-    have hsub : closure {x} ⊆ closure {y} := by
-      rw [hy, hx]
-      exact s.strictMono.monotone (Fin.zero_le i)
-    obtain ⟨p, hp⟩ := exists_fromSpecStalkPoint_eq X x (specializes_iff_closure_subset.mpr hsub)
-    refine ⟨p, ?_⟩
-    rw [hp]
-    exact hy
-  choose q hq using hgen
-  have hstep : ∀ i : Fin s.length,
-      OrderDual.toDual (q i.castSucc) < OrderDual.toDual (q i.succ) := by
-    intro i
-    refine OrderDual.toDual_lt_toDual.mpr ?_
-    have hlt : s i.castSucc < s i.succ := s.strictMono Fin.castSucc_lt_succ
-    have hsub : closure {fromSpecStalkPoint X x (q i.castSucc)} ⊆
-        closure {fromSpecStalkPoint X x (q i.succ)} := by
-      rw [hq i.castSucc, hq i.succ]
-      exact hlt.le
-    have h1 : fromSpecStalkPoint X x (q i.succ) ⤳ fromSpecStalkPoint X x (q i.castSucc) :=
-      specializes_iff_closure_subset.mpr hsub
-    refine lt_of_le_of_ne
-      ((PrimeSpectrum.le_iff_specializes (q i.succ) (q i.castSucc)).mpr
-        ((fromSpecStalkPoint_specializes_iff X x (q i.succ) (q i.castSucc)).mp h1)) ?_
-    intro hEq
-    have h2 : closure {fromSpecStalkPoint X x (q i.succ)} =
-        closure {fromSpecStalkPoint X x (q i.castSucc)} :=
-      congrArg
-        (fun z : PrimeSpectrum (X.presheaf.stalk x) => closure {fromSpecStalkPoint X x z}) hEq
-    rw [hq i.succ, hq i.castSucc] at h2
-    have h3 : s i.succ ≤ s i.castSucc := h2.subset
-    exact absurd (lt_of_lt_of_le hlt h3) (lt_irrefl _)
-  calc (s.length : WithBot ℕ∞)
-      ≤ Order.krullDim ((PrimeSpectrum (X.presheaf.stalk x))ᵒᵈ) :=
-        Order.LTSeries.length_le_krullDim
-          (⟨s.length, fun i => OrderDual.toDual (q i), hstep⟩ :
-            LTSeries ((PrimeSpectrum (X.presheaf.stalk x))ᵒᵈ))
-    _ = ringKrullDim (X.presheaf.stalk x) := Order.krullDim_orderDual
-    _ ≤ ⨆ y : X, ringKrullDim (X.presheaf.stalk y) :=
-        le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x
-
-theorem topologicalKrullDim_eq_iSup_ringKrullDim_stalk (X : Scheme.{u}) :
-    topologicalKrullDim X = ⨆ x : X, ringKrullDim (X.presheaf.stalk x) :=
-  le_antisymm (topologicalKrullDim_le_iSup_ringKrullDim_stalk X)
-    (iSup_le fun x => stalk_ringKrullDim_le_topologicalKrullDim X x)
 
 theorem ringKrullDim_stalk_le_topologicalKrullDim (X : Scheme.{u}) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ topologicalKrullDim X := by
@@ -333,129 +249,6 @@ private theorem exists_ltSeries_comap {A B : Type u} [CommRing A] [CommRing B] (
   exact ⟨⟨s.length, fun i => PrimeSpectrum.comap (φ : A →+* B) (s i), fun i => hstrict (s.step i)⟩,
     rfl, rfl⟩
 
-private theorem comap_C_map_C {S : Type u} [CommRing S] (I : Ideal S) :
-    Ideal.comap (Polynomial.C : S →+* Polynomial S) (I.map (Polynomial.C : S →+* Polynomial S))
-      = I := by
-  refine Ideal.ext fun a => ?_
-  constructor
-  · intro h
-    have h2 : (Polynomial.C a) ∈ I.map (Polynomial.C : S →+* Polynomial S) := h
-    have h3 := (Ideal.mem_map_C_iff).mp h2 0
-    simpa using h3
-  · intro h
-    exact Ideal.mem_map_of_mem _ h
-
-private theorem isMaximal_comap_C {S : Type u} [CommRing S] [IsJacobsonRing S]
-    (M' : Ideal (Polynomial S)) (hM' : M'.IsMaximal) :
-    (Ideal.comap (Polynomial.C : S →+* Polynomial S) M').IsMaximal := by
-  have := hM'
-  have hint : ((Ideal.Quotient.mk M').comp (Polynomial.C : S →+* Polynomial S)).IsIntegral :=
-    Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing M'
-  have hbot : (⊥ : Ideal (Polynomial S ⧸ M')).IsMaximal := by
-    let fieldQuot : Field (Polynomial S ⧸ M') := Ideal.Quotient.field M'
-    exact Ideal.bot_isMaximal
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal'
-    ((Ideal.Quotient.mk M').comp (Polynomial.C : S →+* Polynomial S)) hint
-    (⊥ : Ideal (Polynomial S ⧸ M'))
-  have hker : Ideal.comap ((Ideal.Quotient.mk M').comp (Polynomial.C : S →+* Polynomial S))
-      (⊥ : Ideal (Polynomial S ⧸ M')) = Ideal.comap (Polynomial.C : S →+* Polynomial S) M' := by
-    refine Ideal.ext fun a => ?_
-    rw [Ideal.mem_comap, Ideal.mem_comap, Ideal.mem_bot, RingHom.comp_apply,
-      Ideal.Quotient.eq_zero_iff_mem]
-  rw [← hker]
-  exact hmax
-
-private theorem map_C_ne_of_isMaximal {S : Type u} [CommRing S] (N : Ideal S) (hN : N.IsMaximal)
-    (M' : Ideal (Polynomial S)) (hM' : M'.IsMaximal) :
-    N.map (Polynomial.C : S →+* Polynomial S) ≠ M' := by
-  intro h
-  have hX : (Polynomial.X : Polynomial S) ∉ M' := by
-    rw [← h]
-    intro hmem
-    have h1 := (Ideal.mem_map_C_iff).mp hmem 1
-    rw [Polynomial.coeff_X_one] at h1
-    exact hN.ne_top ((Ideal.eq_top_iff_one N).mpr h1)
-  obtain ⟨y, i, hi, hyi⟩ := hM'.exists_inv hX
-  rw [← h] at hi
-  have hc := (Ideal.mem_map_C_iff).mp hi 0
-  have h0 : (y * Polynomial.X + i).coeff 0 = (1 : Polynomial S).coeff 0 := by rw [hyi]
-  rw [Polynomial.coeff_add, Polynomial.coeff_one_zero, Polynomial.mul_coeff_zero,
-    Polynomial.coeff_X_zero, mul_zero, zero_add] at h0
-  have hone : (1 : S) ∈ N := by rw [← h0]; exact hc
-  exact hN.ne_top ((Ideal.eq_top_iff_one N).mpr hone)
-
-private theorem exists_ltSeries_of_isMaximal_mvPolynomial (k : Type u) [Field k] :
-    ∀ (m : ℕ) (M : Ideal (MvPolynomial (Fin m) k)), M.IsMaximal →
-      ∃ s : LTSeries (PrimeSpectrum (MvPolynomial (Fin m) k)),
-        s.length = m ∧ s.last.asIdeal = M := by
-  intro m
-  induction m with
-  | zero =>
-    intro M hM
-    exact ⟨RelSeries.singleton _ ⟨M, hM.isPrime⟩, rfl, rfl⟩
-  | succ n ih =>
-    intro M hM
-    have := hM
-    have hJ : IsJacobsonRing (MvPolynomial (Fin n) k) := by
-      have : Algebra.FiniteType k (MvPolynomial (Fin n) k) := inferInstance
-      exact isJacobsonRing_of_finiteType (A := k)
-    let φ : MvPolynomial (Fin (n + 1)) k ≃+* Polynomial (MvPolynomial (Fin n) k) :=
-      (MvPolynomial.finSuccEquiv k n).toRingEquiv
-    let M' : Ideal (Polynomial (MvPolynomial (Fin n) k)) :=
-      Ideal.comap
-        (φ.symm : Polynomial (MvPolynomial (Fin n) k) →+* MvPolynomial (Fin (n + 1)) k) M
-    have hM'max : M'.IsMaximal :=
-      Ideal.comap_isMaximal_of_surjective _ (RingEquiv.surjective φ.symm)
-    let N : Ideal (MvPolynomial (Fin n) k) :=
-      Ideal.comap
-        (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)) M'
-    have hNmax : N.IsMaximal := isMaximal_comap_C M' hM'max
-    obtain ⟨t, htlen, htlast⟩ := ih N hNmax
-    have hFs : StrictMono (fun p : PrimeSpectrum (MvPolynomial (Fin n) k) =>
-        (⟨p.asIdeal.map
-            (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)),
-          (Ideal.isPrime_map_C_iff_isPrime p.asIdeal).mpr p.isPrime⟩ :
-          PrimeSpectrum (Polynomial (MvPolynomial (Fin n) k)))) := by
-      refine Monotone.strictMono_of_injective ?_ ?_
-      · intro p q hpq
-        rw [← PrimeSpectrum.asIdeal_le_asIdeal]
-        exact Ideal.map_mono ((PrimeSpectrum.asIdeal_le_asIdeal p q).mpr hpq)
-      · intro p q hpq
-        have h' : p.asIdeal.map
-              (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k))
-            = q.asIdeal.map
-              (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)) :=
-          congrArg PrimeSpectrum.asIdeal hpq
-        refine PrimeSpectrum.ext ?_
-        rw [← comap_C_map_C p.asIdeal, ← comap_C_map_C q.asIdeal, h']
-    let t1 : LTSeries (PrimeSpectrum (Polynomial (MvPolynomial (Fin n) k))) :=
-      ⟨t.length, fun i => ⟨(t i).asIdeal.map
-          (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)),
-        (Ideal.isPrime_map_C_iff_isPrime (t i).asIdeal).mpr (t i).isPrime⟩,
-        fun i => hFs (t.step i)⟩
-    have ht1last : t1.last.asIdeal = N.map
-        (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)) := by
-      show (t.last).asIdeal.map
-          (Polynomial.C : MvPolynomial (Fin n) k →+* Polynomial (MvPolynomial (Fin n) k)) = _
-      rw [htlast]
-    have hle : t1.last.asIdeal ≤ M' := by
-      rw [ht1last]
-      exact Ideal.map_le_iff_le_comap.mpr le_rfl
-    have hlt : t1.last <
-        (⟨M', hM'max.isPrime⟩ : PrimeSpectrum (Polynomial (MvPolynomial (Fin n) k))) := by
-      refine lt_of_le_of_ne ((PrimeSpectrum.asIdeal_le_asIdeal _ _).mp hle) ?_
-      intro hEq
-      have hEq' : t1.last.asIdeal = M' := congrArg PrimeSpectrum.asIdeal hEq
-      rw [ht1last] at hEq'
-      exact map_C_ne_of_isMaximal N hNmax M' hM'max hEq'
-    obtain ⟨s, hslen, hslast⟩ := exists_ltSeries_comap φ (t1.snoc _ hlt)
-    refine ⟨s, ?_, ?_⟩
-    · rw [hslen]
-      show t.length + 1 = n + 1
-      rw [htlen]
-    · rw [hslast, RelSeries.last_snoc]
-      exact comap_comap_symm φ M
-
 private theorem exists_ltSeries_of_isMaximal_mvPolynomial_uLift (k : Type u) [Field k] (m : ℕ)
     (M : Ideal (MvPolynomial (ULift.{u} (Fin m)) k)) (hM : M.IsMaximal) :
     ∃ s : LTSeries (PrimeSpectrum (MvPolynomial (ULift.{u} (Fin m)) k)),
@@ -467,7 +260,7 @@ private theorem exists_ltSeries_of_isMaximal_mvPolynomial_uLift (k : Type u) [Fi
       (Ideal.comap (φ.symm : MvPolynomial (Fin m) k →+* MvPolynomial (ULift.{u} (Fin m)) k)
         M).IsMaximal :=
     Ideal.comap_isMaximal_of_surjective _ (RingEquiv.surjective φ.symm)
-  obtain ⟨t, htlen, htlast⟩ := exists_ltSeries_of_isMaximal_mvPolynomial k m _ hmax
+  obtain ⟨t, htlen, htlast⟩ := exists_ltSeries_mvPolynomial_fin k m _ hmax
   obtain ⟨s, hslen, hslast⟩ := exists_ltSeries_comap φ t
   refine ⟨s, by rw [hslen, htlen], ?_⟩
   rw [hslast, htlast]

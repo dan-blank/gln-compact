@@ -125,7 +125,7 @@ private lemma finrank_le_two_pow : finrank ℚ F ≤ 2 ^ digits F :=
   (Nat.le_pow_clog one_lt_two _).trans
     (Nat.pow_le_pow_right (by norm_num) (by unfold digits; omega))
 
-private lemma two_le_digits : 2 ≤ digits F := by
+lemma two_le_digits : 2 ≤ digits F := by
   unfold digits; omega
 
 end Sizes

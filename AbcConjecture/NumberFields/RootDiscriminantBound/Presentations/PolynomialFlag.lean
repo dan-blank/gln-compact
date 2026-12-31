@@ -139,12 +139,12 @@ private lemma log_coverRadius_le : Real.log (coverRadius F) ≤ differentSize F 
   linarith [logRootDisc_nonneg F]
 
 variable (F) in
-private lemma differentSize_nonneg : 0 ≤ differentSize F := by
+lemma differentSize_nonneg : 0 ≤ differentSize F := by
   have := Real.log_nonneg (by linarith [two_le_coverRadius F] : (1 : ℝ) ≤ coverRadius F)
   linarith [log_coverRadius_le F]
 
 variable (F) in
-private lemma log_basisLoss_nonneg : 0 ≤ Real.log (basisLoss F) := by
+lemma log_basisLoss_nonneg : 0 ≤ Real.log (basisLoss F) := by
   unfold basisLoss
   rw [Real.log_exp]
   positivity

@@ -156,11 +156,11 @@ private theorem exists_polynomial_of_differentiableAt_off {f : ℂ → ℂ} {B :
   obtain ⟨p, hp, hpg⟩ := exists_polynomial_of_differentiable hg hgb
   exact ⟨p, hp, fun z hz => (hgf z hz).symm.trans (hpg z)⟩
 
-private def restrictLine {d : ℕ} (F : MvPolynomial (Fin d) ℂ) (s v : Fin d → ℂ) :
+def restrictLine {d : ℕ} (F : MvPolynomial (Fin d) ℂ) (s v : Fin d → ℂ) :
     Polynomial ℂ :=
   MvPolynomial.aeval (fun j => Polynomial.C (s j) + Polynomial.C (v j) * Polynomial.X) F
 
-private theorem eval_restrictLine {d : ℕ} (F : MvPolynomial (Fin d) ℂ) (s v : Fin d → ℂ)
+theorem eval_restrictLine {d : ℕ} (F : MvPolynomial (Fin d) ℂ) (s v : Fin d → ℂ)
     (z : ℂ) : (restrictLine F s v).eval z = eval (s + z • v) F := by
   unfold restrictLine
   induction F using MvPolynomial.induction_on with

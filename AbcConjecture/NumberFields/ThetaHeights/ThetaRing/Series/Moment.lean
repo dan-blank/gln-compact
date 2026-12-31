@@ -17,17 +17,17 @@ open AbcNumberFields.Preliminaries₃
 private theorem levelRoot_mem_levelField (M : ℕ) : levelRoot M ∈ levelField M :=
   (IntermediateField.mem_toSubfield _ _).2 (IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton _))
 
-private def scaledIndex (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) : ℤ :=
+def scaledIndex (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) : ℤ :=
   M * n j + ((c.1 j : ℕ) : ℤ)
 
-private def momentExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (p : SiegelIndex g) : ℤ :=
+def momentExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (p : SiegelIndex g) : ℤ :=
   scaledIndex M c n p.1.1 * scaledIndex M c n p.1.2
 
-private def momentCoeff (s : Multiset (Fin g)) (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) : ℂ :=
+def momentCoeff (s : Multiset (Fin g)) (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) : ℂ :=
   monomialWeight s (fun j => n j + ((c.1 j : ℕ) : ℝ) / M) *
     levelRoot M ^ (8 * ∑ j, scaledIndex M c n j * ((c.2 j : ℕ) : ℤ))
 
-private theorem scaledIndex_cast {M : ℕ} (hM : 0 < M) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) :
+theorem scaledIndex_cast {M : ℕ} (hM : 0 < M) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) :
     (scaledIndex M c n j : ℂ) = M * (((n j : ℝ) + ((c.1 j : ℕ) : ℝ) / M : ℝ) : ℂ) := by
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
   simp only [scaledIndex]
@@ -50,7 +50,7 @@ private theorem momentCoeff_mem {M : ℕ} (s : Multiset (Fin g)) (c : Characteri
     rw [h]
     exact SubfieldClass.ratCast_mem _ _
 
-private theorem isAdmissibleExponent_momentExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) :
+theorem isAdmissibleExponent_momentExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) :
     IsAdmissibleExponent (momentExponent M c n) := by
   intro p
   simp only [momentExponent, diagIndex, abs_mul]
@@ -58,7 +58,7 @@ private theorem isAdmissibleExponent_momentExponent (M : ℕ) (c : Characteristi
   rw [sq_abs, sq_abs] at h
   nlinarith [h]
 
-private theorem finite_momentExponent {M : ℕ} (hM : 0 < M) (c : Characteristic g M) (B : ℕ) :
+theorem finite_momentExponent {M : ℕ} (hM : 0 < M) (c : Characteristic g M) (B : ℕ) :
     {n : Fin g → ℤ | exponentTrace (momentExponent M c n) ≤ B}.Finite := by
   refine (Set.finite_Icc (fun _ => -((B : ℤ) + M)) fun _ => (B : ℤ) + M).subset fun n hn => ?_
   have hn : exponentTrace (momentExponent M c n) ≤ B := hn
@@ -79,7 +79,7 @@ private theorem finite_momentExponent {M : ℕ} (hM : 0 < M) (c : Characteristic
     · nlinarith [mul_le_mul_of_nonneg_right hM1 hn0]
     · nlinarith [mul_le_mul_of_nonpos_right hM1 hn0.le]
 
-private theorem momentCoeff_mul_seriesTerm {M : ℕ} (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M)
+theorem momentCoeff_mul_seriesTerm {M : ℕ} (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M)
     (n : Fin g → ℤ) (x : BaseIndex g → ℂ) :
     momentCoeff s M c n * seriesTerm M 0 (momentExponent M c n) x =
       monomialWeight s (fun j => n j + ((c.1 j : ℕ) : ℝ) / M) *

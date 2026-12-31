@@ -16,7 +16,7 @@ open Matrix Complex MvPolynomial
 
 variable {g M : ℕ}
 
-private theorem card_siegelIndex_eq (g : ℕ) : Fintype.card (SiegelIndex g) = relDim g := by
+theorem card_siegelIndex_eq (g : ℕ) : Fintype.card (SiegelIndex g) = relDim g := by
   rw [← Fintype.card_congr (Sym2.sortEquiv (α := Fin g)), Sym2.card, Fintype.card_fin, Nat.choose_two_right,
     Nat.add_sub_cancel, mul_comm, relDim]
 

@@ -1,9 +1,11 @@
 import AnabelianGeometry.SectionConjecture.Places.RiemannRochConsequences
+import AnabelianGeometry.SectionConjecture.GenusInequality.Reductions
 
 set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂
+open SectionsAndComplements.FunctionField₂.GenusInequality₂ (integral_iff)
 open scoped IntermediateField Classical
 open Filter Module
 open scoped Pointwise
@@ -27,7 +29,7 @@ theorem IsPlace.comap [Algebra.IsAlgebraic F L] {w : ValuationSubring L} (hw : I
     IsPlace k (w.comap (algebraMap F L)) where
   ne h := hw.ne (top_le_iff.1 fun x _ => by
     have h1 : IsIntegral (Algebra.adjoin F {(0 : L)}) x := (Algebra.IsIntegral.isIntegral (R := F) x).tower_top
-    exact (isIntegral_iff_places 0 x).1 h1 ⟨w, hw.ne, fun a => show a ∈ w.comap _ by rw [h]; trivial⟩ (zero_mem _))
+    exact (integral_iff 0 x).1 h1 ⟨w, hw.ne, fun a => show a ∈ w.comap _ by rw [h]; trivial⟩ (zero_mem _))
   mem a := by
     show algebraMap F L _ ∈ w
     rw [← IsScalarTower.algebraMap_apply]; exact hw.mem a

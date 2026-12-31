@@ -1,46 +1,17 @@
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
+import Results.Clauses.Motives.Projectors.NewtonIdentities
 
 set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms
+open MainClauses.ArithmeticGeometry.Projector (Image)
 open Polynomial
 open scoped TensorProduct
 
-namespace ANewton
-
-theorem esymm_of_psum (E : Type) [Field E] [CharZero E] (b : ℕ → E) (i : ℕ) : ∃ c : E, ∀ (k : Type) [Field k] (ψ : E →+* k) (s : Multiset k),
-    (∀ j, (s.map (· ^ j)).sum = ψ (b j)) → s.esymm i = ψ c := by
-  induction i using Nat.strong_induction_on with
-  | _ i ih =>
-    classical
-    choose! c hc using ih
-    rcases Nat.eq_zero_or_pos i with rfl | hi
-    · exact ⟨1, fun k _ ψ s _ => by simp [Multiset.esymm]⟩
-    refine ⟨(i : E)⁻¹ * ((-1) ^ (i + 1) * ∑ a ∈ Finset.HasAntidiagonal.antidiagonal i with a.1 < i, (-1) ^ a.1 * c a.1 * b a.2), fun k _ ψ s hs => ?_⟩
-    have hu : (Finset.univ : Finset s.ToType).val.map (fun x : s.ToType => (x : k)) = s := Multiset.map_univ_coe s
-    have he : ∀ j, MvPolynomial.aeval (fun x : s.ToType => (x : k)) (MvPolynomial.esymm s.ToType k j) = s.esymm j := fun j => by
-      rw [MvPolynomial.aeval_esymm_eq_multiset_esymm, hu]
-    have hp : ∀ j, MvPolynomial.aeval (fun x : s.ToType => (x : k)) (MvPolynomial.psum s.ToType k j) = ψ (b j) := fun j => by
-      rw [← hs j]
-      conv_rhs => rw [← hu, Multiset.map_map]
-      simp [MvPolynomial.psum]
-    have h := congrArg (MvPolynomial.aeval (fun x : s.ToType => (x : k))) (MvPolynomial.mul_esymm_eq_sum s.ToType k i)
-    simp only [map_mul, map_pow, map_neg, map_one, map_sum, map_natCast, he, hp] at h
-    have hi' : (i : k) ≠ 0 := by
-      rw [← map_natCast ψ]
-      exact (_root_.map_ne_zero ψ).2 (Nat.cast_ne_zero.2 hi.ne')
-    simp only [map_mul, map_pow, map_neg, map_one, map_sum, map_natCast, map_inv₀]
-    rw [eq_inv_mul_iff_mul_eq₀ hi', h]
-    congr 1
-    refine Finset.sum_congr rfl fun a ha => ?_
-    rw [hc a.1 (Finset.mem_filter.1 ha).2 k ψ s hs]
-
-end ANewton
-
 theorem power_sums (h₁ : MainClauses.IntegralRep.St_trace_pow) : St_power_sums := by
   intro E _ _ n b
-  choose c hc using ANewton.esymm_of_psum E b
+  choose c hc using Image.exists_esymm E b
   refine ⟨∑ j ∈ Finset.range (n + 1), (-1) ^ j * (C (c j) * X ^ (n - j)), fun k _ ψ M hM => ?_⟩
   let f := algebraMap k (AlgebraicClosure k)
   apply Polynomial.map_injective f f.injective

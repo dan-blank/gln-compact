@@ -1,4 +1,6 @@
 import AnabelianGeometry.RiemannExistence.PuncturedPlaneCoverings
+import AnabelianGeometry.RiemannExistence.Analysis.CauchyRiemannSolution.Sheets
+import AnabelianGeometry.RiemannExistence.Analysis.CutoffLemmas
 
 noncomputable section
 
@@ -8,28 +10,6 @@ open MeasureTheory Complex Metric Filter Topology Set
 open scoped Classical
 
 variable {S : Set ℂ} {Y : Type} [TopologicalSpace Y] {p : Y → Base S}
-
-theorem t2Space_of_cov (hc : Cov S Y p) : T2Space Y := by
-  refine ⟨fun y1 y2 hne => ?_⟩
-  by_cases h : p y1 = p y2
-  · exact hc.cov.isSeparatedMap y1 y2 h hne
-  · obtain ⟨u, v, hu, hv, h1, h2, hd⟩ := t2_separation h
-    exact ⟨p ⁻¹' u, p ⁻¹' v, hu.preimage hc.cov.continuous, hv.preimage hc.cov.continuous,
-      h1, h2, hd.preimage p⟩
-
-theorem isLocSec_eventuallyEq_of_eq (hc : Cov S Y p) {V V' : Set ℂ} {s s' : ℂ → Y} (hs : IsLocSec p V s)
-    (hs' : IsLocSec p V' s') {z : ℂ} (hz : z ∈ V) (hz' : z ∈ V') (he : s z = s' z) :
-    s =ᶠ[𝓝 z] s' := by
-  obtain ⟨e, hye, hpe⟩ := hc.cov.isLocalHomeomorph (s z)
-  have c1 : ContinuousAt s z := hs.2.2.1.continuousAt (hs.1.mem_nhds hz)
-  have c2 : ContinuousAt s' z := hs'.2.2.1.continuousAt (hs'.1.mem_nhds hz')
-  have e1 : ∀ᶠ w in 𝓝 z, s w ∈ e.source := c1.preimage_mem_nhds (e.open_source.mem_nhds hye)
-  have e2 : ∀ᶠ w in 𝓝 z, s' w ∈ e.source :=
-    c2.preimage_mem_nhds (e.open_source.mem_nhds (by rw [← he]; exact hye))
-  filter_upwards [e1, e2, hs.1.mem_nhds hz, hs'.1.mem_nhds hz'] with w h1 h2 h3 h4
-  have hp : p (s w) = p (s' w) := Subtype.ext ((hs.2.2.2 w h3).trans (hs'.2.2.2 w h4).symm)
-  rw [hpe] at hp
-  exact e.injOn h1 h2 hp
 
 def basePointOverOrDefault (b0 : Base S) (z : ℂ) : Base S := if h : z ∈ S then b0 else ⟨z, h⟩
 
@@ -89,7 +69,7 @@ theorem sheetTestFunction_apply_section {V : Set ℂ} {s : ℂ → Y} (hs : IsLo
 theorem sheetTestFunction_comp_eventuallyEq (hc : Cov S Y p) {V V' : Set ℂ} {s s' : ℂ → Y} (hs : IsLocSec p V s)
     (hs' : IsLocSec p V' s') (φ : ℂ → ℂ) {z : ℂ} (hz : z ∈ V) (hz' : z ∈ V') (he : s z = s' z) :
     (sheetTestFunction p V s φ ∘ s') =ᶠ[𝓝 z] φ := by
-  filter_upwards [isLocSec_eventuallyEq_of_eq hc hs hs' hz hz' he, hs.1.mem_nhds hz] with w h1 h2
+  filter_upwards [locSec_eventuallyEq hc hs hs' hz hz' he, hs.1.mem_nhds hz] with w h1 h2
   simp only [Function.comp_apply]
   rw [← h1, sheetTestFunction_apply_section hs φ h2]
 
@@ -97,7 +77,7 @@ theorem sheetTestFunction_comp_eventuallyEq_zero (hc : Cov S Y p) {V V' : Set �
     (hs' : IsLocSec p V' s') {φ : ℂ → ℂ} (hφV : tsupport φ ⊆ V) {z : ℂ} (hz' : z ∈ V')
     (hne : ¬ (z ∈ V ∧ s z = s' z)) :
     (sheetTestFunction p V s φ ∘ s') =ᶠ[𝓝 z] 0 := by
-  have := t2Space_of_cov hc
+  have := cov_t2 hc
   by_cases ht : z ∈ tsupport φ
   · have hz : z ∈ V := hφV ht
     have hne' : s z ≠ s' z := fun h => hne ⟨hz, h⟩
@@ -142,7 +122,7 @@ theorem smooth_sheetTestFunction (hc : Cov S Y p) {V : Set ℂ} {s : ℂ → Y} 
 theorem hasCompactSupport_sheetTestFunction (hc : Cov S Y p) {V : Set ℂ} {s : ℂ → Y} (hs : IsLocSec p V s)
     {φ : ℂ → ℂ} (hφc : HasCompactSupport φ) (hφV : tsupport φ ⊆ V) :
     HasCompactSupport (sheetTestFunction p V s φ) ∧ tsupport (sheetTestFunction p V s φ) ⊆ s '' V := by
-  have := t2Space_of_cov hc
+  have := cov_t2 hc
   have hK : IsCompact (s '' tsupport φ) := IsCompact.image_of_continuousOn hφc (hs.2.2.1.mono hφV)
   have hsub : Function.support (sheetTestFunction p V s φ) ⊆ s '' tsupport φ := by
     rw [Function.support_subset_iff']
@@ -268,7 +248,7 @@ theorem weyl_Y_of
     show g (Vy (s z) hyW) (sy (s z) hyW) hs' hsW' ((p (s z) : Base S) : ℂ) = g V s hs hsW z
     rw [hpz]
     rw [hpz] at hz' hss
-    have hag := isLocSec_eventuallyEq_of_eq hc hs hs' hz hz' hss.symm
+    have hag := locSec_eventuallyEq hc hs hs' hz hz' hss.symm
     obtain ⟨N, hN, hNo, hzN⟩ :=
       _root_.eventually_nhds_iff.mp (hag.and ((hs.1.inter hs'.1).mem_nhds ⟨hz, hz'⟩))
     have hNV : N ⊆ V := fun w hw => (hN w hw).2.1

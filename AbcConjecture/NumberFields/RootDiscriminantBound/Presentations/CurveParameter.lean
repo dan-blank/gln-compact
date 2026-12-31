@@ -1,4 +1,6 @@
 import AbcConjecture.NumberFields.RootDiscriminantBound.JetFlag
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.JetCalculus
+import AbcConjecture.NumberFields.RootDiscriminantBound.Presentations.JetNormBounds
 
 noncomputable section
 namespace AbcNumberFields.DegreeFree
@@ -7,124 +9,24 @@ open NumberField MvPolynomial
 section Norm
 variable {F : Type} [Field F] [NumberField F] {r : ℕ} (ℓ : ℝ)
 
-private theorem house_zero_eq : house (0 : F) = 0 := by simp [house]
-
-private theorem house_one_eq : house (1 : F) = 1 := by
-  simpa using house_intCast (K := F) 1
-
-private theorem house_neg_eq (x : F) : house (-x) = house x := by simp [house]
-
-private theorem jetNorm_eq_sum {η : MvPolynomial (Fin r) F} {s : Finset (Fin r →₀ ℕ)}
-    (hs : η.support ⊆ s) :
-    jetNorm ℓ η = ∑ μ ∈ s, house (η.coeff μ) * Real.exp (ℓ * μ.degree) := by
-  unfold jetNorm
-  refine Finset.sum_subset hs fun μ _ hμ => ?_
-  rw [notMem_support_iff.mp hμ, house_zero_eq, zero_mul]
-
-private theorem jetNorm_nonneg (η : MvPolynomial (Fin r) F) : 0 ≤ jetNorm ℓ η :=
-  Finset.sum_nonneg fun _ _ => mul_nonneg (house_nonneg _) (Real.exp_pos _).le
-
-private theorem jetNorm_zero : jetNorm ℓ (0 : MvPolynomial (Fin r) F) = 0 := by
-  simp [jetNorm]
-
-private theorem jetNorm_add_le (η η' : MvPolynomial (Fin r) F) :
-    jetNorm ℓ (η + η') ≤ jetNorm ℓ η + jetNorm ℓ η' := by
-  classical
-  rw [jetNorm_eq_sum ℓ (s := η.support ∪ η'.support) support_add,
-    jetNorm_eq_sum ℓ (s := η.support ∪ η'.support) Finset.subset_union_left,
-    jetNorm_eq_sum ℓ (s := η.support ∪ η'.support) Finset.subset_union_right,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_le_sum fun μ _ => ?_
-  rw [show (η + η').coeff μ = η.coeff μ + η'.coeff μ from rfl, ← add_mul]
-  exact mul_le_mul_of_nonneg_right (house_add_le _ _) (Real.exp_pos _).le
-
-private theorem jetNorm_neg (η : MvPolynomial (Fin r) F) : jetNorm ℓ (-η) = jetNorm ℓ η := by
-  simp [jetNorm, house_neg_eq]
-
-private theorem jetNorm_sum_le {ι : Type} (t : Finset ι) (f : ι → MvPolynomial (Fin r) F) :
-    jetNorm ℓ (∑ i ∈ t, f i) ≤ ∑ i ∈ t, jetNorm ℓ (f i) := by
-  classical
-  refine Finset.induction_on t (by simp [jetNorm_zero]) ?_
-  intro a t ha ih
-  rw [Finset.sum_insert ha, Finset.sum_insert ha]
-  exact (jetNorm_add_le ℓ _ _).trans (add_le_add le_rfl ih)
-
-private theorem jetNorm_monomial (μ : Fin r →₀ ℕ) (c : F) :
-    jetNorm ℓ (monomial μ c) = house c * Real.exp (ℓ * μ.degree) := by
-  classical
-  rw [jetNorm_eq_sum ℓ (s := {μ}) support_monomial_subset, Finset.sum_singleton, coeff_monomial]
-  simp
-
-private theorem jetNorm_mul_le (η η' : MvPolynomial (Fin r) F) :
-    jetNorm ℓ (η * η') ≤ jetNorm ℓ η * jetNorm ℓ η' := by
-  have hprod : η * η' = ∑ μ ∈ η.support, ∑ ν ∈ η'.support,
-      monomial (μ + ν) (η.coeff μ * η'.coeff ν) := by
-    conv_lhs => rw [η.as_sum, η'.as_sum]
-    rw [Finset.sum_mul_sum]
-    simp_rw [monomial_mul_monomial]
-  calc jetNorm ℓ (η * η')
-      ≤ ∑ μ ∈ η.support, ∑ ν ∈ η'.support,
-          jetNorm ℓ (monomial (μ + ν) (η.coeff μ * η'.coeff ν)) := by
-        rw [hprod]
-        exact (jetNorm_sum_le ℓ _ _).trans (Finset.sum_le_sum fun μ _ => jetNorm_sum_le ℓ _ _)
-    _ ≤ ∑ μ ∈ η.support, ∑ ν ∈ η'.support,
-          house (η.coeff μ) * Real.exp (ℓ * μ.degree) *
-            (house (η'.coeff ν) * Real.exp (ℓ * ν.degree)) := by
-        refine Finset.sum_le_sum fun μ _ => Finset.sum_le_sum fun ν _ => ?_
-        rw [jetNorm_monomial, map_add, Nat.cast_add, mul_add, Real.exp_add]
-        calc house (η.coeff μ * η'.coeff ν) * (Real.exp (ℓ * μ.degree) * Real.exp (ℓ * ν.degree))
-            ≤ house (η.coeff μ) * house (η'.coeff ν) *
-                (Real.exp (ℓ * μ.degree) * Real.exp (ℓ * ν.degree)) :=
-              mul_le_mul_of_nonneg_right (house_mul_le _ _) (by positivity)
-          _ = _ := by ring
-    _ = jetNorm ℓ η * jetNorm ℓ η' := by rw [jetNorm, jetNorm, Finset.sum_mul_sum]
-
-private theorem jetNorm_C (c : F) : jetNorm ℓ (C c : MvPolynomial (Fin r) F) = house c := by
-  rw [C_apply, jetNorm_monomial]
-  simp
-
-private theorem jetNorm_X (i : Fin r) : jetNorm ℓ (X i : MvPolynomial (Fin r) F) = Real.exp ℓ := by
-  change jetNorm ℓ (monomial (Finsupp.single i 1) (1 : F)) = _
-  rw [jetNorm_monomial, Finsupp.degree_single, house_one_eq]
-  simp
-
-private theorem jetNorm_one : jetNorm ℓ (1 : MvPolynomial (Fin r) F) = 1 := by
-  rw [← C_1, jetNorm_C, house_one_eq]
-
-private theorem jetNorm_pow_le (η : MvPolynomial (Fin r) F) (n : ℕ) :
-    jetNorm ℓ (η ^ n) ≤ jetNorm ℓ η ^ n := by
-  induction n with
-  | zero => simp [jetNorm_one]
-  | succ n ih =>
-    rw [pow_succ, pow_succ]
-    exact (jetNorm_mul_le ℓ _ _).trans (mul_le_mul_of_nonneg_right ih (jetNorm_nonneg ℓ _))
-
-private theorem jetNorm_prod_le {ι : Type} (t : Finset ι) (f : ι → MvPolynomial (Fin r) F) :
-    jetNorm ℓ (∏ i ∈ t, f i) ≤ ∏ i ∈ t, jetNorm ℓ (f i) := by
-  classical
-  refine Finset.induction_on t (by simp [jetNorm_one]) ?_
-  intro a t ha ih
-  rw [Finset.prod_insert ha, Finset.prod_insert ha]
-  exact (jetNorm_mul_le ℓ _ _).trans (mul_le_mul_of_nonneg_left ih (jetNorm_nonneg ℓ _))
-
 private theorem jetNorm_aeval_le {p : MvPolynomial (Fin r) F} {z : Fin r → MvPolynomial (Fin r) F}
     {B ρ : ℝ} (hB : ∀ μ, house (p.coeff μ) ≤ B) (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1)
     (hz : ∀ i, jetNorm ℓ (z i) ≤ ρ) (hdeg : ∀ μ ∈ p.support, 2 ≤ μ.degree) :
     jetNorm ℓ (aeval z p) ≤ p.support.card * (B * ρ ^ 2) := by
   rw [aeval_def, eval₂_eq', algebraMap_eq]
-  refine (jetNorm_sum_le ℓ _ _).trans ?_
+  refine (AbcNumberFields.DegreeFree.JetCalculus.jetNorm_sum_le ℓ _ _).trans ?_
   rw [← nsmul_eq_mul]
   refine Finset.sum_le_card_nsmul _ _ _ fun μ hμ => ?_
-  refine (jetNorm_mul_le ℓ _ _).trans ?_
-  rw [jetNorm_C]
+  refine (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_mul_le ℓ _ _).trans ?_
+  rw [AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_C]
   have hprod : jetNorm ℓ (∏ i, z i ^ μ i) ≤ ρ ^ 2 := by
-    refine (jetNorm_prod_le ℓ _ _).trans ?_
+    refine (AbcNumberFields.DegreeFree.JetCalculus.jetNorm_prod_le ℓ _ _).trans ?_
     calc ∏ i, jetNorm ℓ (z i ^ μ i) ≤ ∏ i, ρ ^ μ i :=
-          Finset.prod_le_prod₀ (fun i _ => jetNorm_nonneg ℓ _) fun i _ =>
-            (jetNorm_pow_le ℓ _ _).trans (pow_le_pow_left₀ (jetNorm_nonneg ℓ _) (hz i) _)
+          Finset.prod_le_prod₀ (fun i _ => AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ _) fun i _ =>
+            (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_pow_le ℓ _ _).trans (pow_le_pow_left₀ (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ _) (hz i) _)
       _ = ρ ^ μ.degree := by rw [Finset.prod_pow_eq_pow_sum, Finsupp.degree_eq_sum]
       _ ≤ ρ ^ 2 := pow_le_pow_of_le_one hρ0 hρ1 (hdeg μ hμ)
-  exact mul_le_mul (hB μ) hprod (jetNorm_nonneg ℓ _) ((house_nonneg _).trans (hB μ))
+  exact mul_le_mul (hB μ) hprod (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_nonneg ℓ _) ((house_nonneg _).trans (hB μ))
 
 end Norm
 
@@ -348,7 +250,7 @@ private theorem curveApprox_jetNorm_le {i₁ i₂ : Fin r} {α : F} {h : Fin r �
     jetNorm ℓ (curveApprox i₁ i₂ α h k i) ≤ ρ := by
   have hρ0 : 0 ≤ ρ := by rw [hρ]; positivity
   induction k generalizing i with
-  | zero => simp [curveApprox, jetNorm_zero, hρ0]
+  | zero => simp [curveApprox, AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_zero, hρ0]
   | succ k ih =>
     have hk := hh _ ih
     change jetNorm ℓ (curveSubst i₁ i₂ α h (curveApprox i₁ i₂ α h k) i) ≤ ρ
@@ -359,17 +261,17 @@ private theorem curveApprox_jetNorm_le {i₁ i₂ : Fin r} {α : F} {h : Fin r �
         mul_le_mul_of_nonneg_right hA1 (by linarith)
       calc jetNorm ℓ (C α⁻¹ * (X i₂ + aeval (curveApprox i₁ i₂ α h k) (h i₂)))
           ≤ house α⁻¹ * (Real.exp ℓ + ρ / 2) := by
-            refine (jetNorm_mul_le ℓ _ _).trans ?_
-            rw [jetNorm_C]
-            refine mul_le_mul_of_nonneg_left ((jetNorm_add_le ℓ _ _).trans ?_) (house_nonneg _)
-            rw [jetNorm_X]
+            refine (AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_mul_le ℓ _ _).trans ?_
+            rw [AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_C]
+            refine mul_le_mul_of_nonneg_left ((AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_add_le ℓ _ _).trans ?_) (house_nonneg _)
+            rw [AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_X]
             linarith [hk i₂]
         _ ≤ Real.exp (-A) * (Real.exp ℓ + ρ / 2) :=
             mul_le_mul_of_nonneg_right hα (by linarith [Real.exp_pos ℓ])
         _ = Real.exp (ℓ - A) + Real.exp (-A) * (ρ / 2) := by
             rw [sub_eq_add_neg, Real.exp_add]; ring
         _ ≤ ρ := by linarith
-    · rw [jetNorm_neg]
+    · rw [AbcNumberFields.DegreeFree.SmallRepresentativesFacts.jetNorm_neg]
       linarith [hk i]
 
 end Main

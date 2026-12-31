@@ -1,44 +1,13 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FiniteLevelDuality.PoincareDuality.Statements
+import AnabelianGeometry.PadicSection.Covers.Heisenberg
 
 namespace AbsoluteGrothendieck.DualityKoszulLatticeNorm
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
 section
+open MainClauses.AnabelianReciprocity.PadicSection.Covers (exists_mem_center_orderOf_eq)
 variable {Q : Type} [Group Q] [Finite Q]
-
-theorem exists_central_orderOf_eq_of_normal_ne_bot (hQ : IsPGroup p Q) (N : Subgroup Q) [N.Normal] (hN : N ≠ ⊥) :
-    ∃ x ∈ N, x ∈ Subgroup.center Q ∧ orderOf x = p := by
-  have hA : IsPGroup p (ConjAct Q) := hQ.of_equiv ConjAct.toConjAct
-  have hNp : IsPGroup p N := hQ.to_subgroup N
-  have : Nontrivial N := (Subgroup.nontrivial_iff_ne_bot N).mpr hN
-  have dvd : p ∣ Nat.card N := by
-    obtain ⟨n, hn0, hn⟩ := hNp.nontrivial_iff_card.mp inferInstance
-    exact hn.symm ▸ dvd_pow_self _ (ne_of_gt hn0)
-  have h1 : (1 : N) ∈ MulAction.fixedPoints (ConjAct Q) N := fun g => smul_one g
-  obtain ⟨w, hw, hw1⟩ := hA.exists_fixed_point_of_prime_dvd_card_of_fixed_point N dvd h1
-  have hwc : (w : Q) ∈ Subgroup.center Q := by
-    rw [Subgroup.mem_center_iff]
-    intro g
-    have h := congrArg Subtype.val (hw (ConjAct.toConjAct g))
-    rw [ConjAct.Subgroup.val_conj_smul, ConjAct.toConjAct_smul] at h
-    calc g * w = g * w * g⁻¹ * g := by group
-      _ = w * g := by rw [h]
-  have hC : Nontrivial (N ⊓ Subgroup.center Q : Subgroup Q) := by
-    refine nontrivial_of_ne 1 ⟨w, Subgroup.mem_inf.mpr ⟨w.2, hwc⟩⟩ ?_
-    intro h
-    apply hw1
-    have h' := congrArg (fun z : (N ⊓ Subgroup.center Q : Subgroup Q) => (z : Q)) h
-    exact Subtype.ext h'
-  have hCp : IsPGroup p (N ⊓ Subgroup.center Q : Subgroup Q) := hQ.to_subgroup _
-  have dvdC : p ∣ Nat.card (N ⊓ Subgroup.center Q : Subgroup Q) := by
-    obtain ⟨n, hn0, hn⟩ := hCp.nontrivial_iff_card.mp hC
-    exact hn.symm ▸ dvd_pow_self _ (ne_of_gt hn0)
-  have := Fintype.ofFinite (N ⊓ Subgroup.center Q : Subgroup Q)
-  rw [Nat.card_eq_fintype_card] at dvdC
-  obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card p dvdC
-  have hx2 := Subgroup.mem_inf.mp x.2
-  exact ⟨x, hx2.1, hx2.2, by rw [Subgroup.orderOf_coe]; exact hx⟩
 
 theorem exists_invariant_character_of_normal_lt (hQ : IsPGroup p Q) (N₀ N : Subgroup Q) [N₀.Normal] [N.Normal] (hlt : N₀ < N) :
     ∃ χ : Q → ZMod p, (∀ a ∈ N, ∀ b ∈ N, χ (a * b) = χ a + χ b) ∧
@@ -60,7 +29,7 @@ theorem exists_invariant_character_of_normal_lt (hQ : IsPGroup p Q) (N₀ N : Su
       Subgroup.mem_map_of_mem _ hn₁N
     rw [h, Subgroup.mem_bot] at h2
     exact (QuotientGroup.eq_one_iff n₁).mp h2
-  obtain ⟨x, hxN', hxc, hxo⟩ := exists_central_orderOf_eq_of_normal_ne_bot p (hQ.to_quotient M) _ hN'
+  obtain ⟨x, hxN', hxc, hxo⟩ := exists_mem_center_orderOf_eq p (hQ.to_quotient M) _ hN'
   obtain ⟨n₀, hn₀N, hn₀x⟩ := Subgroup.mem_map.mp hxN'
   have hZn : (Subgroup.zpowers x).Normal := ⟨fun y hy g => by
     have hyc : y ∈ Subgroup.center (Q ⧸ M) := (Subgroup.zpowers_le.mpr hxc) hy

@@ -52,7 +52,7 @@ private theorem exists_finset_of_levelRoot_pow {M : ℕ} {F : BaseRing g} (T : F
     refine ⟨levelRoot M ^ n • G, Finset.mem_image.2 ⟨(levelRoot M ^ n, G), ?_, rfl⟩, map_smul _ _ _⟩
     exact Finset.mem_product.2 ⟨levelRoot_pow_mem_levelRoots M n, hG⟩
 
-private theorem modularJacobian_smul_rows (c : BaseIndex g → ℂ) (F : BaseIndex g → BaseRing g) :
+theorem modularJacobian_smul_rows (c : BaseIndex g → ℂ) (F : BaseIndex g → BaseRing g) :
     modularJacobian (fun s => c s • F s) = (∏ s, c s) • modularJacobian F := by
   have h : smoothRing.jacobian (fun s => c s • F s) =
       algebraMap ℂ (BaseRing g) (∏ s, c s) * smoothRing.jacobian F := by

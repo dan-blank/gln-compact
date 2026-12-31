@@ -1,5 +1,6 @@
 import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.ProfiniteCompletion.Part02
 import AnabelianGeometry.GrothendieckTeichmuller.FundamentalGroups.CoveringLemmas.MarkingPart02
+import AnabelianGeometry.GrothendieckTeichmuller.ProfiniteGroups.ProfiniteCompletion.Part05
 
 namespace PadicSections.GrothendieckTeichmullerTheory.T
 open Set
@@ -60,18 +61,18 @@ theorem moduli_quotient_ker_of (slc_holds : ConfigurationSlice) (productStatemen
     rintro ⟨z, r, -, -, h⟩ _ ⟨p, rfl⟩
     have h1 : ∀ u ∈ DiscretePathClasses (k a).1 (k a).1, u = 1 := by
       rintro _ ⟨p, rfl⟩
-      rw [ucls_eq_of_homotopic (SimplyConnectedSpace.paths_homotopic p (Path.refl _)), discretePathClass_const_path]
+      rw [ucls_eq_of_homotopic (SimplyConnectedSpace.paths_homotopic p (Path.refl _)), discretePathClass_refl₄]
     obtain ⟨m, hm⟩ := hRing1 (fun c => c ≠ 0) 0 (Ioi 0) ordConnected_Ioi (by simp)
       (fun w hw => by simpa using hw) (k a).2 ((γ.map k.continuous).map continuous_snd)
       (p.map continuous_snd) (fun s => by
         change (k (γ s)).2.1 = _
         rw [hk, hk, (h s).1 i trivial, (h s).1 j trivial]; ring)
       (fun s => by simpa using (p s).2.2)
-    have hz := zpow_mem_discretePathClasses hUBas (map_mem_discretePathClasses k (⟨γ, rfl⟩ : discretePathClass γ ∈ DiscretePathClasses a a)) m
+    have hz := zpow_mem_discretePathClasses hUBas (umap_mem_ud k (⟨γ, rfl⟩ : discretePathClass γ ∈ DiscretePathClasses a a)) m
     refine ⟨m, (productStatement₂ _ _ (k a) (k a)).1.injOn ⟨p, rfl⟩ hz (Prod.ext ?_ ?_)⟩
-    · exact (h1 _ (map_mem_discretePathClasses ContinuousMap.fst ⟨p, rfl⟩)).trans
-        (h1 _ (map_mem_discretePathClasses ContinuousMap.fst hz)).symm
-    · simp only [map_zpow, discretePathMap_class_eq_map]
+    · exact (h1 _ (umap_mem_ud ContinuousMap.fst ⟨p, rfl⟩)).trans
+        (h1 _ (umap_mem_ud ContinuousMap.fst hz)).symm
+    · simp only [map_zpow, discretePathMap_discretePathClass₂]
       exact hm
 
 end PadicSections.GrothendieckTeichmullerTheory.T

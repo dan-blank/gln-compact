@@ -56,7 +56,7 @@ private lemma norm_theta_term {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (x y :
 
 variable {g : ℕ}
 
-private def shiftVec (M : ℕ) (a : Fin g → Fin M) (n : Fin g → ℤ) : Fin g → ℝ :=
+def shiftVec (M : ℕ) (a : Fin g → Fin M) (n : Fin g → ℤ) : Fin g → ℝ :=
   fun j => (n j : ℝ) + ((a j : ℕ) : ℝ) / M
 
 private def thetaTerm (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (ch : Characteristic g M)

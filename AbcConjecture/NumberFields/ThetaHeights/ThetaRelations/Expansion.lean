@@ -17,7 +17,7 @@ def IntSeries (M d H E : ℕ) (F : BaseRing g) : Prop :=
     seriesCoeff M d m F = ∑ j, (w j : ℂ) * levelRoot M ^ (j : ℕ) ∧
       ∑ j, |w j| ≤ H * ((exponentTrace m).toNat + 1) ^ E
 
-private theorem levelRoot_pow_order (hM : 0 < M) : levelRoot M ^ (8 * M ^ 2) = 1 := by
+theorem levelRoot_pow_order (hM : 0 < M) : levelRoot M ^ (8 * M ^ 2) = 1 := by
   rw [levelRoot, ← Complex.exp_nat_mul]
   have hM' : (M : ℂ) ≠ 0 := by exact_mod_cast hM.ne'
   have h : ((8 * M ^ 2 : ℕ) : ℂ) * (2 * Real.pi * I / (8 * M ^ 2)) = 2 * Real.pi * I := by

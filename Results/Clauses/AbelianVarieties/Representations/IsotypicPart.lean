@@ -1,40 +1,16 @@
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
+import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Eigenbasis
 
 set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms
+open MainClauses.AnabelianReciprocity.ProP.Count.Members (exists_splitting)
 open Matrix
 open scoped Classical
 
 namespace AIsotypic
 variable {k : Type} [Field k] {N : ℕ}
-
-theorem idempotent_factor (u : Matrix (Fin N) (Fin N) k) (hu : u * u = u) :
-    ∃ (n : ℕ) (I : Matrix (Fin N) (Fin n) k) (L : Matrix (Fin n) (Fin N) k), L * I = 1 ∧ I * L = u := by
-  let W := LinearMap.range (Matrix.toLin' u)
-  let e : W ≃ₗ[k] (Fin (Module.finrank k W) → k) := (Module.finBasis k W).equivFun
-  refine ⟨Module.finrank k W, LinearMap.toMatrix' (W.subtype ∘ₗ e.symm.toLinearMap),
-    LinearMap.toMatrix' (e.toLinearMap ∘ₗ (Matrix.toLin' u).rangeRestrict), ?_, ?_⟩
-  · rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
-    congr 1
-    apply LinearMap.ext
-    intro x
-    have h : (Matrix.toLin' u).rangeRestrict ((e.symm x : W) : Fin N → k) = e.symm x := by
-      obtain ⟨y, hy⟩ := (e.symm x).2
-      apply Subtype.ext
-      change Matrix.toLin' u _ = _
-      rw [← hy, Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.mulVec_mulVec, hu]
-    change e ((Matrix.toLin' u).rangeRestrict ((e.symm x : W) : Fin N → k)) = x
-    rw [h, e.apply_symm_apply]
-  · rw [← LinearMap.toMatrix'_comp]
-    conv_rhs => rw [← LinearMap.toMatrix'_toLin' u]
-    congr 1
-    apply LinearMap.ext
-    intro x
-    change ((e.symm (e ((Matrix.toLin' u).rangeRestrict x)) : W) : Fin N → k) = _
-    rw [e.symm_apply_apply]
-    rfl
 
 theorem exists_projection {G : Type} (r : G → GL (Fin N) k) (hr : Semisimple r) (V : Submodule k (Fin N → k)) (hV : Stable r V) :
     ∃ p : Matrix (Fin N) (Fin N) k, (∀ g, p * (r g).val = (r g).val * p) ∧ (∀ y, p *ᵥ y ∈ V) ∧ ∀ y ∈ V, p *ᵥ y = y := by
@@ -88,7 +64,7 @@ theorem isotypic (h₁ : St_eigenspaces) (h₂ : St_matrix_units) : St_isotypic 
   have hdim := (h₁ E k N z).1 ψ
   let o : Fin d := ⟨0, hd⟩
   have hc : ∀ a b g, u a b * (ρ g).val = (ρ g).val * u a b := fun a b => (hcomm _).2 (huD a b)
-  obtain ⟨n, I, L, hLI, hIL⟩ := idempotent_factor (u o o) (by rw [hu, ite_eq_left rfl])
+  obtain ⟨n, I, L, hLI, hIL⟩ := exists_splitting (u o o) (by rw [hu, ite_eq_left rfl])
   have huI : u o o * I = I := by rw [← hIL, Matrix.mul_assoc, hLI, Matrix.mul_one]
   have hIM : ∀ g, I * (L * (ρ g).val * I) = (ρ g).val * I := fun g => by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hIL, hc, Matrix.mul_assoc, huI]

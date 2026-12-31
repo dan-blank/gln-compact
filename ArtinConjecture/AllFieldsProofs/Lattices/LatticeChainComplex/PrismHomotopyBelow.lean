@@ -1,8 +1,10 @@
 import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.OrderedChains
+import ArtinConjecture.AllFieldsProofs.Lattices.LatticeChainComplex.PrismHomotopyAbove
 
 set_option autoImplicit false
 
 namespace ArtinAllFieldsLemmas.PrismHomotopyBelow
+open ArtinAllFieldsLemmas.PrismHomotopyAbove (chainProj_eq_zero_of_not_simplex pj proj_single_simplex)
 
 open ArtinAllFieldsProofs.Dim
 
@@ -87,42 +89,23 @@ variable (A : Adm V)
 noncomputable def emb (i : ℕ) : (OrderedSimplex A i →₀ ℤ) →ₗ[ℤ] (List V →₀ ℤ) :=
   Finsupp.linearCombination ℤ (fun c => Finsupp.single (List.ofFn c.1) (1 : ℤ))
 
-open scoped Classical in
-noncomputable def nrm (i : ℕ) : (List V →₀ ℤ) →ₗ[ℤ] (OrderedSimplex A i →₀ ℤ) :=
-  Finsupp.linearCombination ℤ (fun l =>
-    if h : ∃ c : OrderedSimplex A i, List.ofFn c.1 = l then Finsupp.single h.choose (1 : ℤ) else 0)
-
-theorem normalize_single_simplex {i : ℕ} (c : OrderedSimplex A i) :
-    nrm A i (Finsupp.single (List.ofFn c.1) (1 : ℤ)) = Finsupp.single c (1 : ℤ) := by
-  have h : ∃ c' : OrderedSimplex A i, List.ofFn c'.1 = List.ofFn c.1 := ⟨c, rfl⟩
-  simp only [nrm, Finsupp.linearCombination_single, one_smul, dif_pos h]
-  rw [Subtype.ext (List.ofFn_injective h.choose_spec)]
-
-theorem nrm_zero {i : ℕ} (q : Fin (i + 1) → V)
-    (hq : ¬ (StrictMono q ∧ A.rel (q 0) (q (Fin.last i)))) :
-    nrm A i (Finsupp.single (List.ofFn q) (1 : ℤ)) = 0 := by
-  have h : ¬ ∃ c : OrderedSimplex A i, List.ofFn c.1 = List.ofFn q := by
-    rintro ⟨c, hc⟩
-    exact hq (List.ofFn_injective hc ▸ c.2)
-  simp only [nrm, Finsupp.linearCombination_single, one_smul, dif_neg h]
-
-theorem nrm_emb {i : ℕ} (z : OrderedSimplex A i →₀ ℤ) : nrm A i (emb A i z) = z := by
-  have h : (nrm A i).comp (emb A i) = LinearMap.id := by
+theorem nrm_emb {i : ℕ} (z : OrderedSimplex A i →₀ ℤ) : pj A i (emb A i z) = z := by
+  have h : (pj A i).comp (emb A i) = LinearMap.id := by
     refine Finsupp.lhom_ext' fun c => LinearMap.ext_ring ?_
-    simp [emb, normalize_single_simplex, -List.ofFn_succ]
+    simp [emb, proj_single_simplex, -List.ofFn_succ]
   exact LinearMap.congr_fun h z
 
 theorem nrm_map_emb (φ : V → V) {i : ℕ} (z : OrderedSimplex A i →₀ ℤ) :
-    nrm A i (Finsupp.lmapDomain ℤ ℤ (List.map φ) (emb A i z)) = push A φ i z := by
-  have h : (nrm A i).comp ((Finsupp.lmapDomain ℤ ℤ (List.map φ)).comp (emb A i)) =
+    pj A i (Finsupp.lmapDomain ℤ ℤ (List.map φ) (emb A i z)) = push A φ i z := by
+  have h : (pj A i).comp ((Finsupp.lmapDomain ℤ ℤ (List.map φ)).comp (emb A i)) =
       push A φ i := by
     refine Finsupp.lhom_ext' fun c => LinearMap.ext_ring ?_
     simp only [LinearMap.comp_apply, emb, push, Finsupp.lsingle_apply,
       Finsupp.linearCombination_single, one_smul, Finsupp.lmapDomain_apply,
       Finsupp.mapDomain_single, List.map_ofFn]
     split_ifs with hc
-    · exact normalize_single_simplex A (⟨φ ∘ c.1, hc⟩ : OrderedSimplex A i)
-    · exact nrm_zero A _ hc
+    · exact proj_single_simplex A (⟨φ ∘ c.1, hc⟩ : OrderedSimplex A i)
+    · exact chainProj_eq_zero_of_not_simplex A _ hc
   exact LinearMap.congr_fun h z
 
 theorem boundary_emb {i : ℕ} (z : OrderedSimplex A (i + 1) →₀ ℤ) :
@@ -136,15 +119,15 @@ theorem boundary_emb {i : ℕ} (z : OrderedSimplex A (i + 1) →₀ ℤ) :
 
 theorem bd_nrm {i : ℕ} (q : Fin (i + 2) → V) (hm : Monotone q)
     (hr : A.rel (q 0) (q (Fin.last (i + 1)))) :
-    bd A i (nrm A (i + 1) (Finsupp.single (List.ofFn q) (1 : ℤ))) =
-      nrm A i (dd (Finsupp.single (List.ofFn q) (1 : ℤ))) := by
+    bd A i (pj A (i + 1) (Finsupp.single (List.ofFn q) (1 : ℤ))) =
+      pj A i (dd (Finsupp.single (List.ofFn q) (1 : ℤ))) := by
   rw [listBoundary_single, listBoundary_ofFn, map_sum]
   simp only [map_zsmul]
   by_cases hs : StrictMono q
   · obtain ⟨c, rfl⟩ : ∃ c : OrderedSimplex A (i + 1), c.1 = q := ⟨⟨q, hs, hr⟩, rfl⟩
-    rw [normalize_single_simplex A c, bd, Finsupp.linearCombination_single, one_smul]
-    exact Finset.sum_congr rfl fun j _ => congrArg _ (normalize_single_simplex A (face A j c)).symm
-  · rw [nrm_zero A q (fun h => hs h.1), map_zero]
+    rw [proj_single_simplex A c, bd, Finsupp.linearCombination_single, one_smul]
+    exact Finset.sum_congr rfl fun j _ => congrArg _ (proj_single_simplex A (face A j c)).symm
+  · rw [chainProj_eq_zero_of_not_simplex A q (fun h => hs h.1), map_zero]
     obtain ⟨k, hk⟩ : ∃ k : Fin (i + 1), q k.castSucc = q k.succ := by
       by_contra hne
       push Not at hne
@@ -161,7 +144,7 @@ theorem bd_nrm {i : ℕ} (q : Fin (i + 2) → V) (hm : Monotone q)
     rw [Fintype.sum_eq_add k.castSucc k.succ hne, he]
     · simp [pow_succ]
     · rintro j ⟨hj1, hj2⟩
-      rw [nrm_zero A (q ∘ j.succAbove) ?_, smul_zero]
+      rw [chainProj_eq_zero_of_not_simplex A (q ∘ j.succAbove) ?_, smul_zero]
       intro h
       obtain ⟨a, ha⟩ := Fin.exists_succAbove_eq hj1.symm
       obtain ⟨b, hb⟩ := Fin.exists_succAbove_eq hj2.symm
@@ -209,9 +192,9 @@ theorem prism_ext {M : Type} [AddCommGroup M] (U : Set V) (φ : V → V) (hφ : 
 theorem bd_nrm_prism {i : ℕ} (U : Set V) (φ : V → V) (hφ : Monotone φ)
     (hU : ∀ x ∈ U, φ x ≤ x) (c : OrderedSimplex A i) (hc : ∀ j, c.1 j ∈ U)
     (hr : A.rel (φ (c.1 0)) (c.1 (Fin.last i))) :
-    bd A i (nrm A (i + 1) (pl φ (List.ofFn c.1))) = nrm A i (dd (pl φ (List.ofFn c.1))) := by
-  refine prism_ext U φ hφ hU (List.ofFn c.1) ?_ ?_ ((bd A i).comp (nrm A (i + 1)))
-    ((nrm A i).comp dd) ?_
+    bd A i (pj A (i + 1) (pl φ (List.ofFn c.1))) = pj A i (dd (pl φ (List.ofFn c.1))) := by
+  refine prism_ext U φ hφ hU (List.ofFn c.1) ?_ ?_ ((bd A i).comp (pj A (i + 1)))
+    ((pj A i).comp dd) ?_
   · exact List.pairwise_ofFn.2 fun a b hab => c.2.1.monotone hab.le
   · intro x hx
     obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hx
@@ -241,7 +224,7 @@ theorem bd_prism {i : ℕ} (U : Set V) (φ : V → V) (hφ : Monotone φ)
     (hU : ∀ x ∈ U, φ x ≤ x)
     (hr : ∀ c : OrderedSimplex A i, (∀ j, c.1 j ∈ U) → A.rel (φ (c.1 0)) (c.1 (Fin.last i)))
     (z : OrderedSimplex A i →₀ ℤ) (hz : SuppIn A U z) :
-    bd A i (nrm A (i + 1) (pp φ (emb A i z))) = nrm A i (dd (pp φ (emb A i z))) := by
+    bd A i (pj A (i + 1) (pp φ (emb A i z))) = pj A i (dd (pp φ (emb A i z))) := by
   simp only [emb, Finsupp.linearCombination_apply, Finsupp.sum, map_sum, map_zsmul, prismBelow_single]
   exact Finset.sum_congr rfl fun c hc =>
     congrArg _ (bd_nrm_prism A U φ hφ hU c (hz c hc) (hr c (hz c hc)))
@@ -265,7 +248,7 @@ theorem move {i : ℕ} (U : Set V) (φ : V → V) (hφ : Monotone φ) (hU : ∀ 
     (hr : ∀ c : OrderedSimplex A i, (∀ j, c.1 j ∈ U) → A.rel (φ (c.1 0)) (c.1 (Fin.last i)))
     (z : OrderedSimplex A i →₀ ℤ) (hz : SuppIn A U z) (h0 : pp φ (dd (emb A i z)) = 0) :
     ∃ w, bd A i w = z - push A φ i z :=
-  ⟨nrm A (i + 1) (pp φ (emb A i z)), by
+  ⟨pj A (i + 1) (pp φ (emb A i z)), by
     rw [bd_prism A U φ hφ hU hr z hz, homotopy, h0, sub_zero, map_sub, nrm_emb, nrm_map_emb]⟩
 
 end ArtinAllFieldsLemmas.PrismHomotopyBelow

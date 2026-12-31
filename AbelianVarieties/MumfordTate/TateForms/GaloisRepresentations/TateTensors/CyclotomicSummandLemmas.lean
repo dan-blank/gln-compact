@@ -1,4 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.MumfordTateGroup.Defs
+import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TateForms.PadicLimit
 
 open Complex Matrix
 open scoped NumberField
@@ -9,44 +10,12 @@ variable {g n : ℕ}
 
 variable {K : IntermediateField ℚ ℂ} {J : Type} [Fintype J] [DecidableEq J]
 
-lemma isPrimitiveRoot_exp_one_div_real (N : ℕ) (hN : N ≠ 0) : IsPrimitiveRoot (ee (1 / (N : ℝ))) N := by
-  have h := Complex.isPrimitiveRoot_exp N hN
-  convert h using 1
-  unfold ee
-  congr 1
-  push_cast
-  ring
-
 lemma circleExp_one_div_pow₂ (N k : ℕ) : ee (1 / (N : ℝ)) ^ k = ee ((k : ℝ) / N) := by
   unfold ee
   rw [← Complex.exp_nat_mul]
   congr 1
   push_cast
   ring
-
-lemma galois_character_castHom_compatible (X : GalRep K n) {M N : ℕ} (h : M ∣ N) (hN : N ≠ 0) (γ : ℂ ≃ₐ[K] ℂ) :
-    ZMod.castHom h (ZMod M) (X.χ N γ) = X.χ M γ := by
-  have hM0 : M ≠ 0 := by rintro rfl; exact hN (zero_dvd_iff.mp h)
-  haveI : NeZero M := ⟨hM0⟩
-  haveI : NeZero N := ⟨hN⟩
-  obtain ⟨k, rfl⟩ := h
-  have hk0 : k ≠ 0 := by rintro rfl; exact hN (mul_zero M)
-  have hM : (M : ℝ) ≠ 0 := by exact_mod_cast hM0
-  have hk : (k : ℝ) ≠ 0 := by exact_mod_cast hk0
-  have hζ : ee (1 / ((M * k : ℕ) : ℝ)) ^ k = ee (1 / (M : ℝ)) := by
-    rw [circleExp_one_div_pow₂]
-    congr 1
-    push_cast
-    rw [div_eq_div_iff (mul_ne_zero hM hk) hM]
-    ring
-  have h1 := X.χ_spec (M * k) hN γ
-  have h2 := X.χ_spec M hM0 γ
-  have hp := isPrimitiveRoot_exp_one_div_real M hM0
-  have e1 : ee (1 / (M : ℝ)) ^ (X.χ (M * k) γ).val = ee (1 / (M : ℝ)) ^ (X.χ M γ).val := by
-    rw [← h2, ← hζ, map_pow, h1, ← pow_mul, ← pow_mul, Nat.mul_comm k]
-  rw [pow_eq_pow_mod _ hp.pow_eq_one] at e1
-  have e2 := hp.pow_inj (Nat.mod_lt _ (Nat.pos_of_ne_zero hM0)) (ZMod.val_lt _) e1
-  rw [ZMod.castHom_apply, ZMod.cast_eq_val, ← ZMod.natCast_mod, e2, ZMod.natCast_zmod_val]
 
 noncomputable def cyclotomicSummandMatrix (X : GalRep K n) (N : ℕ) : (ℂ ≃ₐ[K] ℂ) →* Mat (ZMod N) (n + 1) where
   toFun γ := reindex finSumFinEquiv finSumFinEquiv
@@ -65,7 +34,7 @@ noncomputable def addCyclotomicSummand (X : GalRep K n) : GalRep K (n + 1) where
     intro M N h hN γ
     simp only [cyclotomicSummandMatrix, MonoidHom.coe_mk, OneHom.coe_mk, reindex_apply, ← submatrix_map,
       fromBlocks_map, smul_one_eq_diagonal, X.rep_castHom_compatible h hN γ, Matrix.map_zero, map_zero,
-      Matrix.diagonal_map, galois_character_castHom_compatible X h hN γ]
+      Matrix.diagonal_map, castHom_character_of_dvd X h hN γ]
   χ := X.χ
   χ_spec := X.χ_spec
   ψ := reindex finSumFinEquiv finSumFinEquiv (fromBlocks X.ψ 0 0 0)

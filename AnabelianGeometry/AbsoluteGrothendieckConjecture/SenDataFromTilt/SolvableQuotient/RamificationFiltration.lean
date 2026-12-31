@@ -1,18 +1,16 @@
 import Mathlib
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DifferentialModules.AlmostInvariantElements.UltrametricPowers
+import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Series
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Compactoid
 
 namespace AbsoluteGrothendieck.SenDataFromTilt.RamificationSolvable
 
 noncomputable section
+open AbsoluteGrothendieck.DifferentialModuleFamily (inv_pow_sub_le)
+open ArtinSoluble.Z.K.CompactoidLinearLimit (add_le)
+open MainClauses.AnabelianReciprocity.ProP.Seeds.Symmetry (norm_sub_le_bound)
 
 variable {F : Type*} [NormedField F] [IsUltrametricDist F]
-
-theorem ultrametric_norm_sub_le_of_le₂ {x y : F} {t : ℝ} (hx : ‖x‖ ≤ t) (hy : ‖y‖ ≤ t) : ‖x - y‖ ≤ t := by
-  have := IsUltrametricDist.norm_add_le_max x (-y)
-  rw [norm_neg, ← sub_eq_add_neg] at this
-  exact this.trans (max_le hx hy)
-
-theorem ultrametric_norm_add_le_of_le₃ {x y : F} {t : ℝ} (hx : ‖x‖ ≤ t) (hy : ‖y‖ ≤ t) : ‖x + y‖ ≤ t :=
-  (IsUltrametricDist.norm_add_le_max x y).trans (max_le hx hy)
 
 theorem norm_coeff_le_one_of_norm_sum_pow_le_one (K : Subfield F) (v : F) (e : ℕ) (h0 : 0 < ‖v‖) (h1 : ‖v‖ < 1)
     (hK : ∀ x ∈ K, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖v‖ ^ ((e : ℤ) * k))
@@ -75,19 +73,6 @@ theorem norm_coeff_le_one_of_norm_sum_pow_le_one (K : Subfield F) (v : F) (e : �
   rw [hk]
   exact zpow_le_one₀ h0 h1.le (mul_nonneg (Int.natCast_nonneg _) hk0)
 
-theorem norm_pow_sub_pow_le_norm_sub₂ {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (n : ℕ) :
-    ‖x ^ n - y ^ n‖ ≤ ‖x - y‖ := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have e : x ^ (n + 1) - y ^ (n + 1) = x * (x ^ n - y ^ n) + (x - y) * y ^ n := by ring
-    rw [e]
-    refine ultrametric_norm_add_le_of_le₃ ?_ ?_
-    · rw [norm_mul]
-      exact (mul_le_of_le_one_left (norm_nonneg _) hx).trans ih
-    · rw [norm_mul, norm_pow]
-      exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hy)
-
 variable {G : Type*} [Group G] [MulSemiringAction G F]
 
 omit [IsUltrametricDist F] in
@@ -110,7 +95,7 @@ theorem norm_smul_sub_le_of_eq_sum_mul_pow (hiso : ∀ (g : G) (x : F), ‖g •
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun i _ => ?_
   rw [← mul_sub, norm_mul]
   refine (mul_le_of_le_one_left (norm_nonneg _) (hc i)).trans ?_
-  exact norm_pow_sub_pow_le_norm_sub₂ (by rw [hiso]; exact h1.le) h1.le _
+  exact inv_pow_sub_le (by rw [hiso]; exact h1.le) h1.le _
 
 def ramificationSubgroup (hiso : ∀ (g : G) (x : F), ‖g • x‖ = ‖x‖) (H : Subgroup G) (v : F) (t : ℝ)
     (ht : 0 ≤ t) : Subgroup G where
@@ -122,7 +107,7 @@ def ramificationSubgroup (hiso : ∀ (g : G) (x : F), ‖g • x‖ = ‖x‖) (
     have e : (a * b) • v - v = a • (b • v - v) + (a • v - v) := by
       rw [smul_sub, mul_smul]; ring
     rw [e]
-    exact ultrametric_norm_add_le_of_le₃ (by rw [hiso]; exact hb') ha'
+    exact add_le (by rw [hiso]; exact hb') ha'
   inv_mem' := by
     rintro a ⟨ha, ha'⟩
     refine ⟨H.inv_mem ha, ?_⟩
@@ -146,7 +131,7 @@ theorem norm_mul_smul_sub_mul_smul_comm_le (hiso : ∀ (g : G) (x : F), ‖g •
     field_simp
     ring
   rw [e]
-  refine ultrametric_norm_sub_le_of_le₂ ?_ ?_
+  refine norm_sub_le_bound ?_ ?_
   · rw [norm_mul, hiso]
     exact mul_le_mul_of_nonneg_left ((hmove a b).trans ha) h0.le
   · rw [norm_mul, hiso]
@@ -210,7 +195,7 @@ theorem exists_solvable_chain_of_finite_orbit (hiso : ∀ (g : G) (x : F), ‖g 
     rw [mem_Ram]
     refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
     rw [zero_add, pow_one]
-    exact ultrametric_norm_sub_le_of_le₂ (hiso g v).le le_rfl
+    exact norm_sub_le_bound (hiso g v).le le_rfl
   · intro g hg
     exact ⟨hg.1, hg.2.trans (pow_le_pow_of_le_one h0.le h1.le (Nat.le_succ _))⟩
   · intro a ha b hb

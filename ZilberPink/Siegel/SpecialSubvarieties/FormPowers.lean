@@ -11,12 +11,12 @@ open Matrix Complex MvPolynomial
 
 variable {g : ℕ}
 
-private def thetaExp (g M : ℕ) : ℕ := 8 * M ^ 2 * (Fintype.card (LevelCharacteristic g M)).factorial
+def thetaExp (g M : ℕ) : ℕ := 8 * M ^ 2 * (Fintype.card (LevelCharacteristic g M)).factorial
 
-private theorem thetaExp_pos {M : ℕ} (hM : 0 < M) : 0 < thetaExp g M := by
+theorem thetaExp_pos {M : ℕ} (hM : 0 < M) : 0 < thetaExp g M := by
   unfold thetaExp; have := Nat.factorial_pos (Fintype.card (LevelCharacteristic g M)); positivity
 
-private theorem thetaExp_even (g M : ℕ) : Even (thetaExp g M) :=
+theorem thetaExp_even (g M : ℕ) : Even (thetaExp g M) :=
   ⟨4 * M ^ 2 * (Fintype.card (LevelCharacteristic g M)).factorial, by unfold thetaExp; ring⟩
 
 private theorem act_mul (hL2 : L2) (γ δ : Sp g) {τ : Pt g} (hτ : τ ∈ siegel g) :
@@ -39,7 +39,7 @@ private theorem act_neg (hL2 : L2) (γ : Sp g) {τ : Pt g} (hτ : τ ∈ siegel 
 private theorem den_neg (γ : Mat g ℤ) (τ : Pt g) : den (-γ) τ = -den γ τ := by
   ext i j; simp [den, toBlocks₂₁, toBlocks₂₂, Matrix.mul_apply, Matrix.add_apply]; ring
 
-private theorem pow_two_mul_eq {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (LevelCharacteristic g M))}
+theorem pow_two_mul_eq {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (LevelCharacteristic g M))}
     (hB : Base g M c 𝒯) (γ : Sp g) {τ : Pt g} (hτ : τ ∈ siegel g) (hne : thetaNull₂ M τ ≠ 0) {s : ℂ}
     (hs : thetaNull₂ M (act γ.1 τ) = s • thetaNull₂ M τ) :
     s ^ (2 * thetaExp g M) = (den γ.1 τ).det ^ thetaExp g M := by
@@ -88,7 +88,7 @@ private theorem form_stab (hL2 : L2) {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset 
     · exact .inl (by rw [hinv]; ring)
     · exact .inr (by rw [hinv]; ring)
 
-private theorem posSemidef_of_reduced {c : ℝ} (hc : 0 < c) {τ : Pt g} (hτ : Reduced c τ) :
+theorem posSemidef_of_reduced {c : ℝ} (hc : 0 < c) {τ : Pt g} (hτ : Reduced c τ) :
     (τ.map im - (c ^ 2) • (1 : Matrix (Fin g) (Fin g) ℝ)).PosSemidef := by
   refine .of_dotProduct_mulVec_nonneg ?_ fun m => ?_
   · refine Matrix.IsHermitian.ext fun i j => ?_
@@ -178,7 +178,7 @@ private theorem aForm_pow (hL2 : L2) (hS7 : S7) (hA2 : A2) {M : ℕ} {𝒯 : Fin
             (mul_le_mul_of_nonneg_right (le_abs_self C) (by positivity))) _
       _ = |C| ^ thetaExp g M * ‖thetaNull₂ M τ‖ ^ (2 * thetaExp g M * k) := by ring
 
-private theorem isForm_pow (hL2 : L2) (hA2 : A2) (hTH1 : ThetaUpperBound) {M : ℕ} {𝒯 : Finset (Finset (LevelCharacteristic g M))}
+theorem isForm_pow (hL2 : L2) (hA2 : A2) (hTH1 : ThetaUpperBound) {M : ℕ} {𝒯 : Finset (Finset (LevelCharacteristic g M))}
     (hl : Lvl g M 𝒯) (k : ℕ) (P : MvPolynomial (LevelCharacteristic g M) ℂ) (hP : P.IsHomogeneous k) :
     IsForm (stab g M) (thetaExp g M * k) fun τ => eval (thetaNull₂ M τ) P ^ (2 * thetaExp g M) := by
   obtain ⟨hstab, -, -, hnul, -, -, hnorm, hform⟩ := hA2 g M 𝒯 hl

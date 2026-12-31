@@ -1,34 +1,11 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.UnitFiltration.DiscreteValueGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.FiniteExtensions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.CriticalUnitLevel.Norms
 namespace AbsoluteGrothendieck.LocalSteinbergForms.FiltrationPartA
 open AbsoluteGrothendieck.LocalSteinbergForms.SteinbergSymbolBasics Polynomial
 noncomputable section
+open AbsoluteGrothendieck.LocalSteinbergForms.FilB (norm_primitiveRoot_pow_sub_one_of_not_dvd)
 variable {p : ℕ} [hp : Fact p.Prime]
-
-theorem norm_pow_sub_one_le_of_norm_le_one {K : Type} [NormedField K] [IsUltrametricDist K] {z : K} (hz : ‖z‖ ≤ 1) (i : ℕ) :
-    ‖z ^ i - 1‖ ≤ ‖z - 1‖ := by
-  rw [← mul_geom_sum, norm_mul]
-  have hs : ‖∑ j ∈ Finset.range i, z ^ j‖ ≤ 1 :=
-    IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
-      (fun j _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hz)
-  calc ‖z - 1‖ * ‖∑ j ∈ Finset.range i, z ^ j‖ ≤ ‖z - 1‖ * 1 :=
-        mul_le_mul_of_nonneg_left hs (norm_nonneg _)
-    _ = ‖z - 1‖ := mul_one _
-
-theorem norm_eq_one_of_isPrimitiveRoot {K : Type} [NormedField K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) : ‖ζ‖ = 1 := by
-  have h1 : ‖ζ‖ ^ p = 1 := by rw [← norm_pow, hζ.pow_eq_one, norm_one]
-  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hp.out.ne_zero).1 h1
-
-theorem norm_primitiveRoot_pow_sub_one_eq {K : Type} [NormedField K] [IsUltrametricDist K] {ζ : K} (hζ : IsPrimitiveRoot ζ p)
-    {i : ℕ} (hi : ¬ p ∣ i) : ‖ζ ^ i - 1‖ = ‖ζ - 1‖ := by
-  have : NeZero p := ⟨hp.out.ne_zero⟩
-  refine le_antisymm (norm_pow_sub_one_le_of_norm_le_one (norm_eq_one_of_isPrimitiveRoot hζ).le i) ?_
-  have hc : i.Coprime p := Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hp.out).2 hi)
-  have hk : IsPrimitiveRoot (ζ ^ i) p := hζ.pow_of_coprime i hc
-  obtain ⟨j, -, hj⟩ := hk.eq_pow_of_pow_eq_one hζ.pow_eq_one
-  have hn : ‖ζ ^ i‖ ≤ 1 := by rw [norm_pow, norm_eq_one_of_isPrimitiveRoot hζ, one_pow]
-  calc ‖ζ - 1‖ = ‖(ζ ^ i) ^ j - 1‖ := by rw [hj]
-    _ ≤ ‖ζ ^ i - 1‖ := norm_pow_sub_one_le_of_norm_le_one hn j
 
 theorem norm_p_zeta {K : Type} [NormedField K] [IsUltrametricDist K] {ζ : K} (hζ : IsPrimitiveRoot ζ p) :
     ‖(p : K)‖ = ‖ζ - 1‖ ^ (p - 1) := by
@@ -43,7 +20,7 @@ theorem norm_p_zeta {K : Type} [NormedField K] [IsUltrametricDist K] {ζ : K} (h
     obtain ⟨k, hk, hkμ⟩ := hζ.eq_pow_of_pow_eq_one hμ'.pow_eq_one
     have hk0 : k ≠ 0 := by
       rintro rfl; exact hμ'.ne_one hp.out.one_lt (by rw [← hkμ, pow_zero])
-    rw [← hkμ, norm_sub_rev, norm_primitiveRoot_pow_sub_one_eq hζ (fun h => hk0 (Nat.eq_zero_of_dvd_of_lt h hk))]
+    rw [← hkμ, norm_sub_rev, norm_primitiveRoot_pow_sub_one_of_not_dvd hζ (fun h => hk0 (Nat.eq_zero_of_dvd_of_lt h hk))]
   rw [h1, norm_prod, Finset.prod_congr rfl h2, Finset.prod_const, hζ.card_primitiveRoots,
     Nat.totient_prime hp.out]
 

@@ -1,14 +1,18 @@
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonFactors.Nonvanishing
+import ArtinConjecture.GaloisFields.LFunctions.EpsilonStability.Monomials
+import ArtinConjecture.GaloisFields.LFunctions.LocalFactorComparison.EpsilonShift
 set_option autoImplicit false
 open Polynomial LocalCorrespondence LocalCorrespondence.LF Matrix
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.expB
+open ArtinGaloisProofs.LocalFactorComparisonTwist (q_ne_zero)
+open ArtinGaloisProofs.e_st (mulVec_mem_monodromy_invariants)
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem exists_polynomial_natDegree_le_Linv_eq (V : WD x n) (Φ : x.W) : ∃ P : ℂ[X], P.coeff 0 = 1 ∧ P.natDegree ≤ n ∧
     ∀ s, V.WeilDeligneLFactorInv Φ s = P.eval ((x.q : ℂ) ^ (-s)) := by
-  have hst : ∀ u ∈ V.inertiaInvariantsKerMonodromy, (V.ρ Φ).mulVecLin u ∈ V.inertiaInvariantsKerMonodromy := mulVec_mem_invN₂ V Φ
+  have hst : ∀ u ∈ V.inertiaInvariantsKerMonodromy, (V.ρ Φ).mulVecLin u ∈ V.inertiaInvariantsKerMonodromy := mulVec_mem_monodromy_invariants V Φ
   let T : V.inertiaInvariantsKerMonodromy →ₗ[ℂ] V.inertiaInvariantsKerMonodromy := (V.ρ Φ).mulVecLin.restrict hst
   let b := Module.finBasis ℂ V.inertiaInvariantsKerMonodromy
   let M := LinearMap.toMatrix b b T
@@ -20,7 +24,7 @@ theorem exists_polynomial_natDegree_le_Linv_eq (V : WD x n) (Φ : x.W) : ∃ P :
   · have hL : ∀ a ∈ V.inertiaInvariantsKerMonodromy, (1 - (x.q : ℂ) ^ (-s) • V.ρ Φ).mulVecLin a ∈ V.inertiaInvariantsKerMonodromy := by
       intro a ha
       simp only [Matrix.mulVecLin_apply, Matrix.sub_mulVec, Matrix.one_mulVec, Matrix.smul_mulVec]
-      exact V.inertiaInvariantsKerMonodromy.sub_mem ha (V.inertiaInvariantsKerMonodromy.smul_mem _ (mulVec_mem_invN₂ V Φ a ha))
+      exact V.inertiaInvariantsKerMonodromy.sub_mem ha (V.inertiaInvariantsKerMonodromy.smul_mem _ (mulVec_mem_monodromy_invariants V Φ a ha))
     rw [WD.WeilDeligneLFactorInv, detOn, dif_pos hL, ← LinearMap.det_toMatrix b]
     have e : (1 - (x.q : ℂ) ^ (-s) • V.ρ Φ).mulVecLin.restrict hL = 1 - (x.q : ℂ) ^ (-s) • T :=
       LinearMap.ext fun a => Subtype.ext (by
@@ -46,12 +50,12 @@ theorem dual_poly (x : LocalCorrespondence.LF) (Q : ℂ[X]) (N : ℕ) (hQ : Q.na
     simp [← coeff_zero_eq_eval_zero, h0]
   · set t := (x.q : ℂ) ^ (-s) with ht
     have htn : t ≠ 0 := by
-      rw [ht, Complex.cpow_def_of_ne_zero (q_ne x)]; exact Complex.exp_ne_zero _
+      rw [ht, Complex.cpow_def_of_ne_zero (q_ne_zero x)]; exact Complex.exp_ne_zero _
     letI : Invertible t⁻¹ := invertibleOfNonzero (inv_ne_zero htn)
     have key := eval₂_reflect_mul_pow (RingHom.id ℂ) t⁻¹ N Q1 hd
     rw [invOf_eq_inv, inv_inv] at key
     have e1 : (x.q : ℂ) ^ (-(1 - s)) = (x.q : ℂ)⁻¹ * t⁻¹ := by
-      rw [show -(1 - s) = (-1 : ℂ) + s by ring, Complex.cpow_add _ _ (q_ne x), Complex.cpow_neg_one, ht,
+      rw [show -(1 - s) = (-1 : ℂ) + s by ring, Complex.cpow_add _ _ (q_ne_zero x), Complex.cpow_neg_one, ht,
         Complex.cpow_neg, inv_inv]
     rw [e1]
     change eval t (reflect N Q1) * t⁻¹ ^ N = eval t⁻¹ Q1 at key

@@ -1,10 +1,14 @@
 import AutomorphicForms.GeneralLinear.Proofs.LaplaceEigenvalues.CapelliCoefficients
+import ArtinConjecture.GaloisFields.Families.InvariantForms.BurnsideSymmetricFunctions
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.CapelliOperator.Casimir
 
 open Complex Matrix
 open scoped Classical
 
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.LaplaceCasimirEigenvalue
+open ArtinGaloisProofs.f7_71 (esymm_big)
+open GeneralLinearForms.GodementJacquet.CasimirEigenvalue₂ (cc es1 rho rho_sum rr)
 
 theorem tri {M : Type} [AddCommMonoid M] (n : ℕ) (a : Fin n) (g : Fin n → M) :
     ∑ b, g b = g a + ∑ b, (if a < b then g b else 0) + ∑ b, (if b < a then g b else 0) := by
@@ -85,7 +89,7 @@ theorem es2 (z : ℂ) (l : Multiset ℂ) : (z ::ₘ l).esymm 2 = l.esymm 2 + z *
 
 theorem newton (l : Multiset ℂ) : l.sum ^ 2 - 2 * l.esymm 2 = (l.map (· ^ 2)).sum := by
   induction l using Multiset.induction_on with
-  | empty => simp [es 0 2 (by simp)]
+  | empty => simp [esymm_big 0 2 (by simp)]
   | cons z l ih => rw [es2, Multiset.sum_cons, Multiset.map_cons, Multiset.sum_cons, ← ih]; ring
 
 theorem fin (n : ℕ) (P Q : Fin n → Fin n → ℂ) (W : Fin n → ℂ) (φ e1 e2 s2 : ℂ) (hPQ : ∀ a, P a a = Q a a)

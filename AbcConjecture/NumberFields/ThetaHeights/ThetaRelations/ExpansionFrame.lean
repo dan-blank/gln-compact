@@ -1,5 +1,6 @@
 module
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaRelations.ExpansionTheta
+public import AbcConjecture.NumberFields.ThetaHeights.ThetaRelations.SiegelLemmaRelation
 
 @[expose] public section
 
@@ -11,78 +12,41 @@ open Matrix Complex
 
 variable {g M : ℕ}
 
-private def shiftIndex (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) : ℤ :=
-  M * n j + ((c.1 j : ℕ) : ℤ)
-
-private def shiftExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) (p : SiegelIndex g) : ℤ :=
-  shiftIndex M c n p.1.1 * shiftIndex M c n p.1.2
-
 private def shiftPhase (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) : ℤ :=
-  8 * ∑ j, shiftIndex M c n j * ((c.2 j : ℕ) : ℤ)
+  8 * ∑ j, scaledIndex M c n j * ((c.2 j : ℕ) : ℤ)
 
 private def shiftWeight (s : Multiset (Fin g)) (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) : ℤ :=
-  (s.map fun j => shiftIndex M c n j).prod
+  (s.map fun j => scaledIndex M c n j).prod
 
 private def shiftCoeff (s : Multiset (Fin g)) (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) : ℂ :=
   monomialWeight s (fun j => n j + ((c.1 j : ℕ) : ℝ) / M) * levelRoot M ^ shiftPhase M c n
 
-private theorem shiftIndex_cast (hM : 0 < M) (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) :
-    (shiftIndex M c n j : ℂ) = M * (((n j : ℝ) + ((c.1 j : ℕ) : ℝ) / M : ℝ) : ℂ) := by
-  have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
-  simp only [shiftIndex]
-  push_cast
-  field_simp
-
-private theorem isAdmissibleExponent_shiftExponent (M : ℕ) (c : Characteristic g M) (n : Fin g → ℤ) :
-    IsAdmissibleExponent (shiftExponent M c n) := by
-  intro p
-  simp only [shiftExponent, diagIndex, abs_mul]
-  have h := two_mul_le_add_sq |shiftIndex M c n p.1.1| |shiftIndex M c n p.1.2|
-  rw [sq_abs, sq_abs] at h
-  nlinarith [h]
-
 private theorem abs_shiftIndex_le (c : Characteristic g M) (n : Fin g → ℤ) (j : Fin g) :
-    |shiftIndex M c n j| ≤ exponentTrace (shiftExponent M c n) := by
-  have h1 : shiftIndex M c n j * shiftIndex M c n j ≤ exponentTrace (shiftExponent M c n) := by
-    unfold exponentTrace shiftExponent diagIndex
-    exact Finset.single_le_sum (f := fun i => shiftIndex M c n i * shiftIndex M c n i)
+    |scaledIndex M c n j| ≤ exponentTrace (momentExponent M c n) := by
+  have h1 : scaledIndex M c n j * scaledIndex M c n j ≤ exponentTrace (momentExponent M c n) := by
+    unfold exponentTrace momentExponent diagIndex
+    exact Finset.single_le_sum (f := fun i => scaledIndex M c n i * scaledIndex M c n i)
       (fun i _ => mul_self_nonneg _) (Finset.mem_univ j)
-  have h2 := Int.le_self_sq |shiftIndex M c n j|
+  have h2 := Int.le_self_sq |scaledIndex M c n j|
   rw [sq_abs, sq] at h2
   exact h2.trans h1
 
-private theorem finite_shiftExponent (hM : 0 < M) (c : Characteristic g M) (B : ℕ) :
-    {n : Fin g → ℤ | exponentTrace (shiftExponent M c n) ≤ B}.Finite := by
-  refine (Set.finite_Icc (fun _ => -((B : ℤ) + M)) fun _ => (B : ℤ) + M).subset fun n hn => ?_
-  have hn : exponentTrace (shiftExponent M c n) ≤ B := hn
-  have hj : ∀ j, |shiftIndex M c n j| ≤ B := fun j => (abs_shiftIndex_le c n j).trans hn
-  refine ⟨fun j => ?_, fun j => ?_⟩ <;>
-  · have h := abs_le.1 (hj j)
-    have ha : (((c.1 j : ℕ) : ℤ)) < M := Nat.cast_lt.2 (c.1 j).isLt
-    have ha0 : (0 : ℤ) ≤ ((c.1 j : ℕ) : ℤ) := Nat.cast_nonneg _
-    have hM1 : (1 : ℤ) ≤ M := Nat.one_le_cast.2 hM
-    have hB : (0 : ℤ) ≤ B := Nat.cast_nonneg _
-    simp only [shiftIndex] at h
-    rcases le_or_gt 0 (n j) with hn0 | hn0
-    · nlinarith [mul_le_mul_of_nonneg_right hM1 hn0]
-    · nlinarith [mul_le_mul_of_nonpos_right hM1 hn0.le]
-
 private theorem shiftCoeff_mul_seriesTerm (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M)
     (n : Fin g → ℤ) (x : BaseIndex g → ℂ) :
-    shiftCoeff s M c n * seriesTerm M 0 (shiftExponent M c n) x =
+    shiftCoeff s M c n * seriesTerm M 0 (momentExponent M c n) x =
       monomialWeight s (fun j => n j + ((c.1 j : ℕ) : ℝ) / M) *
         thetaTerm (baseMatrix x) (fun j => (0 : Fin g → ℂ) j + ((c.2 j : ℕ) : ℂ) / M)
           (fun j => n j + ((c.1 j : ℕ) : ℝ) / M) := by
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
-  have hA := shiftIndex_cast hM c n
-  have h1 : 2 * Real.pi * I * ∑ p, (shiftExponent M c n p : ℂ) * x (some p) / (M : ℂ) ^ 2 =
+  have hA := scaledIndex_cast hM c n
+  have h1 : 2 * Real.pi * I * ∑ p, (momentExponent M c n p : ℂ) * x (some p) / (M : ℂ) ^ 2 =
       Real.pi * I * ∑ p, x (some p) * (2 * ((((n p.1.1 : ℝ) + ((c.1 p.1.1 : ℕ) : ℝ) / M : ℝ) : ℂ) *
         (((n p.1.2 : ℝ) + ((c.1 p.1.2 : ℕ) : ℝ) / M : ℝ) : ℂ))) := by
     rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun p _ => ?_
-    rw [shiftExponent, Int.cast_mul, hA, hA]
+    rw [momentExponent, Int.cast_mul, hA, hA]
     field_simp
-  have h2 : ((8 * ∑ j, shiftIndex M c n j * ((c.2 j : ℕ) : ℤ) : ℤ) : ℂ) * (2 * Real.pi * I / (8 * M ^ 2)) =
+  have h2 : ((8 * ∑ j, scaledIndex M c n j * ((c.2 j : ℕ) : ℤ) : ℤ) : ℂ) * (2 * Real.pi * I / (8 * M ^ 2)) =
       2 * Real.pi * I * ((fun j => (((n j : ℝ) + ((c.1 j : ℕ) : ℝ) / M : ℝ) : ℂ)) ⬝ᵥ
         fun j => (0 : Fin g → ℂ) j + ((c.2 j : ℕ) : ℂ) / M) := by
     simp only [dotProduct, Pi.zero_apply, zero_add, Int.cast_mul, Int.cast_sum, Int.cast_ofNat, Finset.mul_sum,
@@ -97,26 +61,26 @@ private theorem shiftCoeff_mul_seriesTerm (hM : 0 < M) (s : Multiset (Fin g)) (c
   ring
 
 private theorem hasSum_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M) (x : baseOpen g) :
-    HasSum (fun n => shiftCoeff s M c n * seriesTerm M 0 (shiftExponent M c n) x.1) ((nullMoment s M c).1 x) ∧
-      Summable fun n => ‖shiftCoeff s M c n * seriesTerm M 0 (shiftExponent M c n) x.1‖ := by
+    HasSum (fun n => shiftCoeff s M c n * seriesTerm M 0 (momentExponent M c n) x.1) ((nullMoment s M c).1 x) ∧
+      Summable fun n => ‖shiftCoeff s M c n * seriesTerm M 0 (momentExponent M c n) x.1‖ := by
   have hs := summable_norm_thetaMoment s (τ := baseMatrix x.1) x.2 (fun j => ((c.1 j : ℕ) : ℝ) / M)
     (fun j => (0 : Fin g → ℂ) j + ((c.2 j : ℕ) : ℂ) / M)
   simp only [shiftCoeff_mul_seriesTerm hM]
   exact ⟨hs.of_norm.hasSum, hs⟩
 
 private theorem seriesCoeff_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M)
-    (m : SiegelIndex g → ℤ) : ∃ S : Finset (Fin g → ℤ), (∀ n ∈ S, shiftExponent M c n = m) ∧
+    (m : SiegelIndex g → ℤ) : ∃ S : Finset (Fin g → ℤ), (∀ n ∈ S, momentExponent M c n = m) ∧
       seriesCoeff M 0 m (nullMoment s M c) = ∑ n ∈ S, shiftCoeff s M c n := by
   classical
   have hfin : ∀ D B : ℕ,
-      {n : Fin g → ℤ | (fun _ => 0) n ≤ D ∧ exponentTrace (shiftExponent M c n) ≤ B}.Finite := fun D B => by
+      {n : Fin g → ℤ | (fun _ => 0) n ≤ D ∧ exponentTrace (momentExponent M c n) ≤ B}.Finite := fun D B => by
     simp only [zero_le, true_and]
-    exact finite_shiftExponent hM c B
-  rw [seriesCoeff_eq_tsum hM (d := fun _ => 0) (isAdmissibleExponent_shiftExponent M c) hfin
+    exact finite_momentExponent hM c B
+  rw [seriesCoeff_eq_tsum hM (d := fun _ => 0) (isAdmissibleExponent_momentExponent M c) hfin
     (hasSum_nullMoment hM s c) 0 m]
-  refine ⟨(finite_shiftExponent hM c (exponentTrace m).toNat).toFinset.filter fun n => shiftExponent M c n = m,
+  refine ⟨(finite_momentExponent hM c (exponentTrace m).toNat).toFinset.filter fun n => momentExponent M c n = m,
     fun n hn => (Finset.mem_filter.1 hn).2, ?_⟩
-  rw [tsum_eq_sum (s := (finite_shiftExponent hM c (exponentTrace m).toNat).toFinset) fun n hn => ?_,
+  rw [tsum_eq_sum (s := (finite_momentExponent hM c (exponentTrace m).toNat).toFinset) fun n hn => ?_,
     Finset.sum_filter]
   · simp
   · simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hn
@@ -126,7 +90,7 @@ private theorem seriesCoeff_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : 
     · rfl
 
 private theorem shiftWeight_cons (j : Fin g) (s : Multiset (Fin g)) (c : Characteristic g M) (n : Fin g → ℤ) :
-    shiftWeight (j ::ₘ s) M c n = shiftIndex M c n j * shiftWeight s M c n := by
+    shiftWeight (j ::ₘ s) M c n = scaledIndex M c n j * shiftWeight s M c n := by
   simp [shiftWeight]
 
 private theorem pow_mul_monomialWeight (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M)
@@ -135,11 +99,11 @@ private theorem pow_mul_monomialWeight (hM : 0 < M) (s : Multiset (Fin g)) (c : 
   induction s using Multiset.induction_on with
   | empty => simp [monomialWeight, shiftWeight]
   | cons j s ih =>
-    rw [monomialWeight_cons, Multiset.card_cons, pow_succ, shiftWeight_cons, Int.cast_mul, ← ih, shiftIndex_cast hM]
+    rw [monomialWeight_cons, Multiset.card_cons, pow_succ, shiftWeight_cons, Int.cast_mul, ← ih, scaledIndex_cast hM]
     ring
 
 private theorem abs_shiftWeight_le (s : Multiset (Fin g)) (c : Characteristic g M) (n : Fin g → ℤ) {T : ℕ}
-    (hT : ∀ j, |shiftIndex M c n j| ≤ T) : |shiftWeight s M c n| ≤ (T : ℤ) ^ Multiset.card s := by
+    (hT : ∀ j, |scaledIndex M c n j| ≤ T) : |shiftWeight s M c n| ≤ (T : ℤ) ^ Multiset.card s := by
   induction s using Multiset.induction_on with
   | empty => simp [shiftWeight]
   | cons j s ih =>
@@ -147,43 +111,36 @@ private theorem abs_shiftWeight_le (s : Multiset (Fin g)) (c : Characteristic g 
     exact mul_le_mul (hT j) ih (abs_nonneg _) (Int.natCast_nonneg T)
 
 private theorem card_le_of_shiftExponent_eq (hM : 0 < M) (c : Characteristic g M) (m : SiegelIndex g → ℤ)
-    (S : Finset (Fin g → ℤ)) (hS : ∀ n ∈ S, shiftExponent M c n = m) : S.card ≤ 2 ^ g := by
+    (S : Finset (Fin g → ℤ)) (hS : ∀ n ∈ S, momentExponent M c n = m) : S.card ≤ 2 ^ g := by
   classical
-  have h := Finset.card_le_card_of_injOn (fun n (j : Fin g) => decide (0 ≤ shiftIndex M c n j))
+  have h := Finset.card_le_card_of_injOn (fun n (j : Fin g) => decide (0 ≤ scaledIndex M c n j))
     (s := S) (t := (Finset.univ : Finset (Fin g → Bool))) (fun _ _ => by simp) ?_
   · simpa using h
   · intro n hn n' hn' he
     funext j
-    have h1 : shiftIndex M c n j * shiftIndex M c n j = shiftIndex M c n' j * shiftIndex M c n' j := by
+    have h1 : scaledIndex M c n j * scaledIndex M c n j = scaledIndex M c n' j * scaledIndex M c n' j := by
       have := congrFun ((hS n hn).trans (hS n' hn').symm) (diagIndex j)
-      simpa [shiftExponent, diagIndex] using this
+      simpa [momentExponent, diagIndex] using this
     have h2 := congrFun he j
     simp only [decide_eq_decide] at h2
-    have h3 : shiftIndex M c n j = shiftIndex M c n' j := by
+    have h3 : scaledIndex M c n j = scaledIndex M c n' j := by
       rcases mul_self_eq_mul_self_iff.1 h1 with h | h
       · exact h
-      · by_cases ha : 0 ≤ shiftIndex M c n j
+      · by_cases ha : 0 ≤ scaledIndex M c n j
         · have hb := h2.1 ha
           omega
-        · have hb : ¬ 0 ≤ shiftIndex M c n' j := fun hb => ha (h2.2 hb)
+        · have hb : ¬ 0 ≤ scaledIndex M c n' j := fun hb => ha (h2.2 hb)
           omega
-    simp only [shiftIndex] at h3
+    simp only [scaledIndex] at h3
     have hM' : (M : ℤ) ≠ 0 := by exact_mod_cast hM.ne'
     exact mul_left_cancel₀ hM' (by linarith)
-
-private theorem levelRoot_pow_period (hM : 0 < M) : levelRoot M ^ (8 * M ^ 2) = 1 := by
-  have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
-  rw [levelRoot, ← Complex.exp_nat_mul]
-  convert Complex.exp_two_pi_mul_I using 2
-  push_cast
-  field_simp
 
 private theorem levelRoot_zpow (hM : 0 < M) (e : ℤ) :
     levelRoot M ^ e = levelRoot M ^ (e % ((8 * M ^ 2 : ℕ) : ℤ)).toNat := by
   have h0 : levelRoot M ≠ 0 := Complex.exp_ne_zero _
   have hK : (0 : ℤ) < ((8 * M ^ 2 : ℕ) : ℤ) := by exact_mod_cast (by positivity : 0 < 8 * M ^ 2)
   conv_lhs => rw [← Int.emod_add_mul_ediv e ((8 * M ^ 2 : ℕ) : ℤ)]
-  rw [zpow_add₀ h0, _root_.zpow_mul, zpow_natCast, levelRoot_pow_period hM, _root_.one_zpow, mul_one, ← zpow_natCast,
+  rw [zpow_add₀ h0, _root_.zpow_mul, zpow_natCast, levelRoot_pow_order hM, _root_.one_zpow, mul_one, ← zpow_natCast,
     Int.toNat_of_nonneg (Int.emod_nonneg _ hK.ne')]
 
 private theorem intSeries_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : Characteristic g M) :
@@ -226,11 +183,6 @@ private theorem intSeries_nullMoment (hM : 0 < M) (s : Multiset (Fin g)) (c : Ch
           push_cast
           gcongr
           exact_mod_cast hcard
-
-private theorem card_siegelIndex_eq (g : ℕ) : Fintype.card (SiegelIndex g) = relDim g := by
-  unfold relDim
-  rw [← Fintype.card_congr (Sym2.sortEquiv (α := Fin g)), Sym2.card, Fintype.card_fin, Nat.choose_two_right,
-    Nat.add_sub_cancel, mul_comm]
 
 private def columnWeight : BaseIndex g → Multiset (Fin g) := fun t => t.elim 0 fun p => p.1.1 ::ₘ p.1.2 ::ₘ 0
 

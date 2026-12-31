@@ -1,9 +1,11 @@
 import AnabelianGeometry.SectionConjecture.Places.OrderFunction
+import AnabelianGeometry.SectionConjecture.GenusInequality.Reductions
 
 set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂
+open SectionsAndComplements.FunctionField₂.GenusInequality₂ (integral_iff)
 open scoped IntermediateField Classical
 open Filter Module
 
@@ -11,32 +13,11 @@ variable {k F : Type} [Field k] [Field F] [Algebra k F]
 
 theorem deg_eq (D : Place k F →₀ ℤ) : D.sum (fun _ n => n) = Finsupp.degree D := rfl
 
-theorem isIntegral_iff_places (t y : F) : IsIntegral (Algebra.adjoin k {t}) y ↔ ∀ w : Place k F, t ∈ w.1 → y ∈ w.1 := by
-  have h := iInf_valuationSubring_superset (s := ((Algebra.adjoin k {t}).toSubring : Set F))
-  rw [Subring.closure_eq] at h
-  have h2 : IsIntegral (Algebra.adjoin k {t}) y ↔ y ∈ (integralClosure (Algebra.adjoin k {t}).toSubring F).toSubring := Iff.rfl
-  rw [h2, ← h, Subring.mem_iInf]
-  constructor
-  · intro H w ht
-    refine H ⟨w.1, fun x hx => ?_⟩
-    replace hx : x ∈ Algebra.adjoin k {t} := hx
-    show x ∈ w.1
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx => exact hx ▸ ht
-    | algebraMap a => exact w.2.mem a
-    | add x y _ _ hx hy => exact add_mem hx hy
-    | mul x y _ _ hx hy => exact mul_mem hx hy
-  · rintro H ⟨V, hV⟩
-    show y ∈ V
-    rcases eq_or_ne V ⊤ with rfl | h
-    · trivial
-    · exact H ⟨V, h, fun a => hV (Subalgebra.algebraMap_mem _ a)⟩ (hV (Algebra.self_mem_adjoin_singleton k t))
-
 theorem mem_V (hF : RiemannRochForCurve k F) {t : F} (ht : t ≠ 0) (m : ℕ) (y : F) :
     y ∈ V k t m ↔ y = 0 ∨ ∀ w : Place k F, m * min 0 (ord w.1 t) ≤ ord w.1 y := by
   refine mem_span_ord hF _ (fun f hf => ?_) y
   show _ ∧ _ ↔ _
-  rw [isIntegral_iff_places, isIntegral_iff_places, ← forall_and]
+  rw [integral_iff, integral_iff, ← forall_and]
   refine forall_congr' fun w => ?_
   simp only [mem_iff_ord (hF.isDiscreteValuationRingPlace w), ord_inv, ord_div hf (pow_ne_zero m ht), ord_pow]
   rcases lt_trichotomy (ord w.1 t) 0 with h | h | h

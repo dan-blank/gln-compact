@@ -1,8 +1,10 @@
 import AnabelianGeometry.RiemannExistence.IntegralFunctions.Converse.LocalHomeomorphism
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.FundamentalGroupGenerators.PolynomialGrowth.IntegralElementBounds
 
 noncomputable section
 
 namespace NonPolarizableAndCovers
+open AbsoluteGrothendieck.CurveFundamentalGroupGenerators.PolynomialGrowth (norm_root_le_one_add_sum_norm_coeff)
 
 open scoped Classical
 open Polynomial
@@ -20,7 +22,7 @@ theorem bound_eval (ψ : Pts B) (b : B) (p : Polynomial A) (hp : p.Monic)
     have := congrArg (ψ.hom : B →+* ℂ) hb
     rw [Polynomial.hom_eval₂, map_zero, hc] at this
     exact this
-  have := norm_root_le_of_monic₂ _ (hp.map _) _ h1
+  have := norm_root_le_one_add_sum_norm_coeff _ (hp.map _) _ h1
   rw [hp.natDegree_map] at this
   simpa only [coeff_map] using this
 
