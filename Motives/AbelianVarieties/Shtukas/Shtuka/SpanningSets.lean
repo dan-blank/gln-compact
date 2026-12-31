@@ -149,11 +149,6 @@ def Covectors (Y : ∀ i, W.Flag (X i)) (y : ∀ i, W.Flag (Res R M (n i))) (f :
   ∀ p, Good V p → I.Negligible (fun i => p i) → HoldsAtPlacesOverPrimeSequence W V p fun ω =>
     (W.fibre I ω Δ).Mor Y (fun i => ((finrank R O : ℝ) • y i)) fun i => (covector M W V tr n ω i).comp (f i)
 
-omit [StateTheory] [Nakayama] [Free R M] [Chebotarev] in
-theorem Covectors.mono [∀ i, Finite (X i)] {Δ' : I → ℝ} (h : Covectors W V tr Y y f Δ) (le : ∀ᶠ i in I.𝒰, Δ' i ≤ Δ i) :
-    Covectors W V tr Y y f Δ' :=
-  fun p g n => (h p g n).mono fun ω h d => (W.fibre_finer ω 1 zero_le_one (by simpa using le)).mor (h d)
-
 omit [StateTheory] [Nakayama] [Free R M] in
 theorem Covectors.spans [∀ i, Finite (X i)] (h : Covectors W V tr Z y (fun _ => .id _) Δ) (h' : Covectors W V tr Y y f Δ)
     (hV : Small V tr) (pos : ∀ᶠ i in I.𝒰, 0 < Δ i) (posH : ∀ᶠ i in I.𝒰, 0 < H i) (neg : I.Negligible (H / Δ)) :

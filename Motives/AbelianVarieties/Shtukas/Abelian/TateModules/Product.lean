@@ -42,10 +42,6 @@ namespace TateModule
 @[simp] theorem point_zero (S : TateModule A ρ) : S.point 0 = 1 := by
   simpa using (S.point_add 0 0).symm
 
-theorem finite (S : TateModule A ρ) : FiniteDimensional ℚ_[ℓ] V := by
-  obtain ⟨n, b, -⟩ := S.kernel
-  exact .of_basis b
-
 def congr (S : TateModule A ρ) (e : W ≃ₗ[ℚ_[ℓ]] V) (h : ∀ σ a, e (τ σ a) = ρ σ (e a)) : TateModule A τ where
   point a := S.point (e a)
   point_add a b := by rw [map_add, S.point_add]
@@ -114,18 +110,6 @@ theorem IsTate.prod (h : IsTate ρ) (h' : IsTate τ) : IsTate (ρ.prod τ) := by
   toFun g := LinearMap.pi fun i => ρ i g ∘ₗ LinearMap.proj i
   map_one' := LinearMap.ext fun x => funext fun i => by simp
   map_mul' g h := LinearMap.ext fun x => funext fun i => by simp
-
-theorem IsTate.pi {κ : Type} [Finite κ] {U : κ → Type} [∀ i, AddCommGroup (U i)] [∀ i, Module ℚ_[ℓ] (U i)]
-    {ρ : ∀ i, Representation ℚ_[ℓ] Gal(L/K) (U i)} (h : ∀ i, IsTate (ρ i)) : IsTate (piRep ρ) := by
-  revert U
-  induction κ using Finite.induction_empty_option with
-  | of_equiv e ih =>
-    intro U _ _ ρ h
-    exact (ih fun i => h (e i)).congr (LinearEquiv.piCongrLeft _ U e).symm fun _ _ => rfl
-  | h_empty => exact fun _ => ⟨_, ⟨.zero _⟩⟩
-  | h_option ih =>
-    intro U _ _ ρ h
-    exact ((h none).prod (ih fun i => h (some i))).congr (LinearEquiv.piOptionEquivProd _) fun _ _ => rfl
 
 theorem IsTate.exists_fin (h : IsTate ρ) : ∃ (A : AbelianVariety K) (n : ℕ)
     (τ : Representation ℚ_[ℓ] Gal(L/K) (Fin n → ℚ_[ℓ])) (e : V ≃ₗ[ℚ_[ℓ]] Fin n → ℚ_[ℓ]),

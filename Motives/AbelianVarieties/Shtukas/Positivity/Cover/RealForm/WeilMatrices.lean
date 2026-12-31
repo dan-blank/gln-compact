@@ -40,11 +40,6 @@ theorem exists_good_system : ∃ (k : IntermediateField ℚ Qbar) (_ : NumberFie
   · obtain ⟨s, a⟩ := rep_inertia m hp n σ i
     exact ⟨G.ge s, (e ⟨σ, G.ge s⟩ s).2 a⟩
 
-theorem exists_system : ∃ (k : IntermediateField ℚ Qbar) (_ : NumberField k) (S : GaussianFoundations.SlidingFunctions.System k 2),
-    k.fixingSubgroup = m.V.G ∧ ∀ σ : k.fixingSubgroup, (S.ρ σ).trace = char m σ := by
-  obtain ⟨k, _, S, G, e, -⟩ := exists_good_system m
-  exact ⟨k, ‹_›, S, G, fun σ => (dif_pos σ.2).symm.trans (congrFun e σ)⟩
-
 theorem exists_isWeil (hp : p.Prime) (hS : p ∉ m.V.S) (f : IsFrobenius p σ) (s : σ ∈ m.V.G) : ∃ P, IsWeil m p σ P := by
   obtain ⟨P, eq, norm⟩ := poly_rep m hp hS f s
   have monic : P.Monic := monic_of_injective (Int.castRingHom ℚ_[2]).injective_int (eq ▸ LinearMap.charpoly_monic _)

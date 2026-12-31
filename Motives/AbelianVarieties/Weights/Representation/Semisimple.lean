@@ -15,12 +15,6 @@ theorem semisimple_tprod (h : ρ.IsSemisimpleRepresentation) (h' : τ.IsSemisimp
     (ρ.tprod τ).IsSemisimpleRepresentation :=
   Semisimple.tprod h h'
 
-theorem semisimple_dual (h : ρ.IsSemisimpleRepresentation) : ρ.dual.IsSemisimpleRepresentation :=
-  semisimple_of_hasCoeffsIn h (hasCoeffsIn_dual_self ρ)
-
-theorem semisimple_extPow (h : ρ.IsSemisimpleRepresentation) (n : ℕ) : (extPow ρ n).IsSemisimpleRepresentation :=
-  semisimple_of_hasCoeffsIn h (coeff_extPow_mem (hasCoeffsIn_self ρ) n)
-
 omit [FiniteDimensional k V] [IsAlgClosed k] [CharZero k] in
 theorem mem_part_linHom {f : End k V} : f ∈ part 1 (ρ.linHom ρ) ↔ ∀ g v, f (ρ g v) = ρ g (f v) := by
   simp only [part, Submodule.mem_iInf, End.mem_eigenspace_iff, MonoidHom.one_apply, one_smul, LinearMap.ext_iff]

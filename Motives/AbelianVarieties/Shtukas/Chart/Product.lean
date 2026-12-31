@@ -163,17 +163,6 @@ theorem dil_oplus (t : ℝ) : ((t : ℝ) • S.oplus y y') = S.oplus ((t : ℝ) 
     (GaussianFoundations.Flag.map_smul y (S.inlFlagMap₃ Γ) t).symm
     (GaussianFoundations.Flag.map_smul y' (S.inrFlagMap₃ Ω) t).symm
 
-theorem oplus_shift (a b : ℝ) : S.oplus (GaussianFoundations.Flag.shift y a) (GaussianFoundations.Flag.shift y' b) = GaussianFoundations.Flag.shift (S.oplus y y') (a + b) := by
-  simp only [S.oplus_eq_map]
-  exact (congrArg₂ (@HAdd.hAdd (GaussianFoundations.Flag _) _ _ instHAdd) (GaussianFoundations.Flag.map_shift y (S.inlFlagMap₃ Γ) a)
-    (GaussianFoundations.Flag.map_shift y' (S.inrFlagMap₃ Ω) b)).trans (shift_add_shift _ _ _ _)
-
-variable {y z y' z'} in
-theorem oplus_mono (h : y ≤ z) (h' : y' ≤ z') : S.oplus y y' ≤ S.oplus z z' := by
-  simp only [S.oplus_eq_map]
-  exact add_le_add (GaussianFoundations.Flag.map_mono (S.inlFlagMap₃ Γ) h)
-    (GaussianFoundations.Flag.map_mono (S.inrFlagMap₃ Ω) h')
-
 @[simp] theorem len_oplus : GaussianFoundations.Flag.mean (S.oplus y y') = GaussianFoundations.Flag.mean y + GaussianFoundations.Flag.mean y' := by
   simp only [S.oplus_eq_map]
   exact (GaussianFoundations.Flag.mean_add _ _).trans <| congrArg₂ _
@@ -200,9 +189,6 @@ theorem oplus_comm : S.move (.prodComm Ω Γ) (S.oplus y y') = S.oplus y' y := b
   · rw [cut_move, cut_oplus_zero, cut_zero_oplus, Spaces.inr_apply]; exact (S.map_trans _ _ _).symm.trans (S.map_refl _)
   · rw [cut_move, cut_oplus_zero, cut_zero_oplus]; rfl
 
-theorem oplus_unit : S.move (.prodPUnit Ω) (S.oplus y (0 : S.Flag Unit)) = y :=
-  GaussianFoundations.Flag.ext fun t => by rw [cut_move, cut_oplus_zero]; exact S.unit _
-
 variable (h : S.Exact)
 include h
 
@@ -219,13 +205,7 @@ theorem dist_oplus_sq : dist (S.oplus y y') (S.oplus z z') ^ 2 =
     dist y z ^ 2 + dist y' z' ^ 2 + 2 * (GaussianFoundations.Flag.mean y - GaussianFoundations.Flag.mean z) * (GaussianFoundations.Flag.mean y' - GaussianFoundations.Flag.mean z') := by
   simp only [S.oplus_eq_map]; exact (S.indep Ω Γ h).dist_sum_sq y z y' z'
 
-theorem size_oplus_sq : ‖S.oplus y y'‖ ^ 2 = ‖y‖ ^ 2 + ‖y'‖ ^ 2 + 2 * GaussianFoundations.Flag.mean y * GaussianFoundations.Flag.mean y' := by
-  rw [← GaussianFoundations.Flag.pair_self, S.pair_oplus _ _ _ _ h, GaussianFoundations.Flag.pair_self, GaussianFoundations.Flag.pair_self]; ring
-
 theorem dist_oplus_left : dist (S.oplus y y') (S.oplus z y') = dist y z :=
-  (sq_eq_sq₀ dist_nonneg dist_nonneg).1 <| by rw [S.dist_oplus_sq _ _ _ _ h]; simp
-
-theorem dist_oplus_right : dist (S.oplus y y') (S.oplus y z') = dist y' z' :=
   (sq_eq_sq₀ dist_nonneg dist_nonneg).1 <| by rw [S.dist_oplus_sq _ _ _ _ h]; simp
 
 theorem oplus_assoc [Finite Ω'] [Nonempty Ω'] (w : S.Flag Ω') :
@@ -252,21 +232,6 @@ theorem oplus_assoc [Finite Ω'] [Nonempty Ω'] (w : S.Flag Ω') :
     simp only [S.oplus_add_oplus₃ _ _ _ _ h, FiniteCoverTheory.Flags.coneAdd_zero₂, FiniteCoverTheory.Flags.flag_zero_add]
   rw [a, move_add₃, move_add₃, one, two, three]
   simp only [S.oplus_add_oplus₃ _ _ _ _ h, FiniteCoverTheory.Flags.coneAdd_zero₂, FiniteCoverTheory.Flags.flag_zero_add]
-
-theorem oplus_assoc_symm [Finite Ω'] [Nonempty Ω'] (w : S.Flag Ω') :
-    S.move (Equiv.prodAssoc Ω Γ Ω').symm (S.oplus y (S.oplus y' w)) = S.oplus (S.oplus y y') w := by
-  rw [← S.oplus_assoc _ _ h, move_symm_move]
-
-theorem oplus_oplus_comm [Finite Ω'] [Nonempty Ω'] [Finite Γ'] [Nonempty Γ'] (w : S.Flag Ω') (w' : S.Flag Γ') :
-    S.move (.prodProdProdComm Ω Γ Ω' Γ') (S.oplus (S.oplus y y') (S.oplus w w')) =
-      S.oplus (S.oplus y w) (S.oplus y' w') := by
-  have right {A B : Type} [Finite A] [Nonempty A] (e : A ≃ B) (z : S.Flag A) :
-      S.oplus y (S.move e z) = S.move ((Equiv.refl Ω).prodCongr e) (S.oplus y z) := by rw [move_oplus, move_refl]
-  have mid := S.move_oplus (S.oplus y' w) w' (.prodComm _ _) (.refl _)
-  rw [oplus_comm, move_refl] at mid
-  rw [← S.oplus_assoc_symm y y' h, ← S.oplus_assoc_symm y w h, ← S.oplus_assoc y' w h, ← S.oplus_assoc w y' h, ← mid]
-  simp only [right, move_move]
-  rfl
 
 end Oplus
 

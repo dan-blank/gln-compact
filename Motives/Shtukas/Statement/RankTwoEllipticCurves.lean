@@ -20,38 +20,12 @@ structure RationalSystem where
 
 variable {K}
 
-open Classical in
-def IsTateModule (E : WeierstrassCurve K) {q : ℕ} [Fact q.Prime]
-    (ρ : Representation (PadicAlgCl q) (NumberFieldGaloisGroup K) (Fin 2 → PadicAlgCl q)) : Prop :=
-  ∃ (point : (Fin 2 → ℚ_[q]) →+ (E.baseChange (AlgebraicClosure K)).toAffine.Point)
-    (g : (Fin 2 → PadicAlgCl q) ≃ₗ[PadicAlgCl q] (Fin 2 → PadicAlgCl q)),
-    (∀ P, P ∈ point.range ↔ ∃ n : ℕ, q ^ n • P = 0) ∧ (∀ x, point x = 0 ↔ ∀ i, ‖x i‖ ≤ 1) ∧
-    ∀ (σ : NumberFieldGaloisGroup K) x, ∃ y, ρ σ (g (algebraMap _ _ ∘ x)) = g (algebraMap _ _ ∘ y) ∧
-      point y = Affine.Point.map (W' := E) σ.toAlgHom (point x)
-
 namespace RationalSystem
 variable (S : RationalSystem K)
 
 def D (q : ℕ) [Fact q.Prime] : Subalgebra ℚ_[q] (Module.End (PadicAlgCl q) (Fin 2 → PadicAlgCl q)) :=
   Algebra.adjoin ℚ_[q] (Set.range (S.ρ q))
 
-def IsElliptic : Prop := ∃ E : WeierstrassCurve (𝓞 K), E.Δ ≠ 0 ∧
-  (∀ (q) [Fact q.Prime], IsTateModule (E.baseChange K) (S.ρ q)) ∧
-  ∀ᶠ v : Place K in cofinite, (Nat.card (E.map (Ideal.Quotient.mk v.asIdeal)).toAffine.Point : ℤ) = ResidueFieldSize v + 1 - S.a v
-
 end RationalSystem
-
-def SingleQuaternionAlgebraOverRat : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : RationalSystem K),
-  ∃ a b : ℚ, a ≠ 0 ∧ b ≠ 0 ∧ ∀ (q) [Fact q.Prime], Nonempty (ℍ[ℚ_[q], a, b] ≃ₐ[ℚ_[q]] S.D q)
-
-def SplitSystemsComeFromEllipticCurves : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : RationalSystem K),
-  (∀ (q) [Fact q.Prime], Nonempty (S.D q ≃ₐ[ℚ_[q]] Matrix (Fin 2) (Fin 2) ℚ_[q])) → S.IsElliptic
-
-def RealEmbeddingEllipticRealization : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : RationalSystem K),
-  Nonempty (K →+* ℝ) → S.IsElliptic
-
-def SteinbergEllipticRealization : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : RationalSystem K),
-  (∀ (q) [Fact q.Prime], ∃ (σ : NumberFieldGaloisGroup K) (x y : ℚ_[q]), x ≠ y ∧
-    (S.ρ q σ).charpoly = (X - C (algebraMap _ _ x)) * (X - C (algebraMap _ _ y))) → S.IsElliptic
 
 end ShtukaTheory.Statement

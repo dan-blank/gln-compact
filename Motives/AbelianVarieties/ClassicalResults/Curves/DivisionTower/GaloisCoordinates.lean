@@ -20,9 +20,6 @@ theorem red_lift (j : ℕ) (h : HomologyBasisIndex g → ZMod (ℓ ^ j)) : red j
 theorem red_add (j : ℕ) (a b : HomologyBasisIndex g → ℤ_[ℓ]) : red j (a + b) = red j a + red j b := funext fun k => by
   simp only [red, Pi.add_apply, map_add]
 
-theorem red_neg (j : ℕ) (a : HomologyBasisIndex g → ℤ_[ℓ]) : red j (-a) = -red j a := funext fun k => by
-  simp only [red, Pi.neg_apply, map_neg]
-
 theorem red_smul (j : ℕ) (a : HomologyBasisIndex g → ℤ_[ℓ]) : red j (ℓ ^ j • a) = 0 := funext fun k => by
   simp only [red, Pi.smul_apply, Pi.zero_apply]
   rw [map_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul]

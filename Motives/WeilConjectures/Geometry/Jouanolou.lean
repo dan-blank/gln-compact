@@ -176,10 +176,6 @@ theorem Lies.ratio (hx : 𝓜.Lies z x) (ne : z ⟨a, one⟩ ≠ 0) : ∃ φ, (�
   obtain ⟨φ, hφ⟩ : ∃ φ, (𝓜.U a).π.map φ = x := by grind [hx.2 a]
   exact ⟨φ, hφ, funext <| by simp [(hx.2 a).2 φ hφ (val _), ne, fn]⟩
 
-theorem Lies.unique (hx : 𝓜.Lies z x) (hx' : 𝓜.Lies z x') : x = x' := by
-  obtain ⟨a, -, ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hx.1.trans_ne one_ne_zero)
-  grind [hx.ratio a ne, hx'.ratio a ne, (𝓜.U a).P.comp_val_injective.eq_iff]
-
 variable (𝓜)
 
 theorem exists_equations : ∃ (ι : Type) (_ : Fintype ι) (f : ι → _), zeros f = 𝓜.variety := by

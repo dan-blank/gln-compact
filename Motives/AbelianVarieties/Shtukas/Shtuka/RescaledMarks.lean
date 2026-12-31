@@ -18,9 +18,6 @@ theorem inCap_aff (hB : 0 < B) (h : y ∈ Set.Icc (GaussianFoundations.Flag.cons
   refine FiniteCoverTheory.Flags.InCap.mono (FiniteCoverTheory.Flags.InCap.shift (FiniteCoverTheory.Flags.InCap.dil h (t := (2 * B)⁻¹) (by positivity)) (-(1 / 2))) (le_of_eq ?_) (le_of_eq ?_) <;>
     field_simp <;> norm_num
 
-theorem dist_aff (hB : 0 < B) (y z : GaussianFoundations.Flag L) : dist (aff B y) (aff B z) = (2 * B)⁻¹ * dist y z := by
-  rw [aff, aff, dist_shift, dist_dil (by positivity)]
-
 theorem d1_aff (hB : 0 < B) (y z : GaussianFoundations.Flag L) : dist₁ (aff B y) (aff B z) = (2 * B)⁻¹ * dist₁ y z := by
   rw [aff, aff, d1_shift, d1_dil (by positivity)]
 
@@ -51,9 +48,6 @@ variable [Finite Ω] [Nonempty Ω]
 
 theorem flag_aff {S T : System} (f : S.Hom T) (y : S.Flag Ω) : f.flag (aff B y) = aff B (f.flag y) := by
   rw [aff, aff, f.flag_shift, f.flag_dil]
-
-theorem move_aff (S : System) {Ω' : Type} (e : Ω ≃ Ω') (y : S.Flag Ω) : S.move e (aff B y) = aff B (S.move e y) := by
-  rw [aff, aff, S.move_shift, S.move_dil]
 
 theorem distOneAt_aff (hB : 0 < B) (ω : W.Place) (Δ : ℝ) (y z : W.Flag Ω) :
     distOneAt W ω Δ (aff B y) (aff B z) = (2 * B)⁻¹ * distOneAt W ω Δ y z := by

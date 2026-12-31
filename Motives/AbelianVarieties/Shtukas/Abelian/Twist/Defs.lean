@@ -42,8 +42,6 @@ theorem add (h : Summand A B i q) (k : Summand A' B' i q) : Summand (A + A') (B 
 theorem smul (h : Summand A B i q) (c : R) : Summand (c • A) (c • B) i q := by
   constructor <;> simp only [Matrix.smul_mul, Matrix.mul_smul, h.one, h.incl, h.proj]
 
-theorem zero (e : q * i = 1) : Summand 0 0 i q := ⟨e, by simp, by simp⟩
-
 theorem sum {α : Type} (e : q * i = 1) (s : Finset α) {A : α → Matrix ι ι R} {B : α → Matrix κ κ R}
     (h : ∀ a, Summand (A a) (B a) i q) : Summand (∑ a ∈ s, A a) (∑ a ∈ s, B a) i q := by
   constructor <;> simp only [Matrix.sum_mul, Matrix.mul_sum, e, (h _).incl, (h _).proj]

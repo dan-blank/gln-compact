@@ -1,4 +1,4 @@
-import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.FaltingsTheorems.Defs
+import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statements
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Rosati.TraceForm
 import Results.Clauses.AbelianVarieties.Endomorphisms.EndomorphismRing
 
@@ -82,57 +82,6 @@ variable {K : Type} [Field K] [NumberField K] {ℓ : ℕ} [Fact ℓ.Prime] {V W 
   [AddCommGroup W] [Module ℚ_[ℓ] W] {ρ : Representation ℚ_[ℓ] (GaloisGroup K) V} {τ : Representation ℚ_[ℓ] (GaloisGroup K) W}
   {A : AbelianVariety K}
 
-theorem exists_compare (S : TateModule A ρ) (S' : TateModule A τ) : ∃ p : V →ₗ[ℚ_[ℓ]] W, ∀ a, S.point a = S'.point (p a) := by
-  obtain ⟨T, e, he, -⟩ := (coordinates K ℓ A).2 V ρ S
-  obtain ⟨T', e', he', -⟩ := (coordinates K ℓ A).2 W τ S'
-  obtain ⟨M, hM, -⟩ := (induced K ℓ A A T T' (𝟙 _) inferInstance).1
-  refine ⟨e'.symm.toLinearMap ∘ₗ M.toLin' ∘ₗ e.toLinearMap, fun a => ?_⟩
-  rw [← Category.comp_id (S.point a), he, he', ← hM]
-  simp
-
-theorem trace_rational [FiniteDimensional ℚ_[ℓ] V] (S : TateModule A ρ) (φ : A.X ⟶ A.X) [IsMonHom φ] (f : Module.End ℚ_[ℓ] V)
-    (hf : S.Induces S φ f) : ∃ t : ℚ, LinearMap.trace _ _ f = t := by
-  obtain ⟨g, r, -, H⟩ := homology_and_weil_holds.homology K A
-  obtain ⟨τ, S', -, hr⟩ := H ℓ
-  obtain ⟨p, hp⟩ := exists_compare S S'
-  obtain ⟨q, hq⟩ := exists_compare S' S
-  have e₁ : f = q ∘ₗ (((r φ).map Int.cast).toLin' ∘ₗ p) := (existsUnique_induces S φ).unique hf fun a => by
-    rw [hp, hr φ inferInstance, hq]
-    rfl
-  have e₂ : p ∘ₗ q = LinearMap.id := (existsUnique_induces S' (𝟙 _)).unique
-    (fun a => by rw [Category.comp_id, hq, hp]; rfl) fun a => Category.comp_id _
-  refine ⟨(r φ).trace, ?_⟩
-  rw [e₁, LinearMap.trace_comp_comm', LinearMap.comp_assoc, e₂, LinearMap.comp_id, Matrix.trace_toLin'_eq]
-  simp [Matrix.trace]
-
 end Ring
-
-theorem ring' : StRing := by
-  intro K _ _ A ℓ _ n ρ S
-  have : IsCommMonObj A.X := isCommMonObj_of_isProper_of_geometricallyIntegral A.X
-  let E : Submonoid (Module.End ℚ_[ℓ] (Fin n → ℚ_[ℓ])) :=
-    { carrier := ends S
-      one_mem' := ⟨𝟙 _, inferInstance, fun a => Category.comp_id _⟩
-      mul_mem' := by
-        rintro f g ⟨φ, _, hf⟩ ⟨θ, _, hg⟩
-        exact ⟨θ ≫ φ, inferInstance, fun a => by rw [← Category.assoc, hg, hf, Module.End.mul_apply]⟩ }
-  let p : Multiplicative (Fin n → ℚ_[ℓ]) →* _ := MonoidHom.mk' (fun a => S.point a.toAdd) fun _ _ => S.point_add _ _
-  refine Ring.semisimple _ fun x hx h => Ring.eq_zero (E := E) ?_ ?_ ?_ ?_ fun g hg => h g (Algebra.subset_adjoin hg)
-  · rintro c f ⟨φ, _, hf⟩ g ⟨θ, _, hg⟩
-    have := MainClauses.AbelianCuspForms.EndomorphismRing.isMonHom_zpow φ c
-    refine ⟨φ ^ c * θ, MainClauses.AbelianCuspForms.EndomorphismRing.isMonHom_mul _ _, fun a => ?_⟩
-    rw [MonObj.comp_mul, GrpObj.comp_zpow, hf, hg, LinearMap.add_apply, S.point_add, LinearMap.smul_apply]
-    exact congrArg (· * _) (map_zpow p (.ofAdd (f a)) c).symm
-  · rintro f ⟨φ, hφ, hf⟩
-    exact @Ring.trace_rational K _ _ _ _ _ _ _ _ (MainClauses.AbelianCuspForms.Bridge.toCol A) _ (MainClauses.AbelianCuspForms.Bridge.tateToCol S) φ hφ f hf
-  · rintro f ⟨φ, hφ, hf⟩ h0
-    obtain ⟨θ, g, hθ, hg, ne⟩ := Rosati.traceForm K A ℓ n ρ S φ f hφ hf h0
-    exact ⟨g, ⟨θ, hθ, hg⟩, ne⟩
-  · have e := Algebra.adjoin_eq_span ℚ_[ℓ] (E : Set (Module.End ℚ_[ℓ] (Fin n → ℚ_[ℓ])))
-    rw [Submonoid.closure_eq] at e
-    rw [← e]
-    exact hx
-
-theorem ring : StInduced → StRing := fun _ => ring'
 
 end AbelianMotives.ClassicalResults₂.FaltingsTheorems

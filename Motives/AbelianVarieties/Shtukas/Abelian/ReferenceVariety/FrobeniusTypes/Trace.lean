@@ -15,12 +15,6 @@ def biForm : LinearMap.BilinForm R O :=
 
 theorem biTrace_eq (b b' : O) : biTrace R b b' = biForm R O b b' := rfl
 
-theorem biTrace_map (e : O ≃ₐ[R] O') (b b' : O) : biTrace R (e b) (e b') = biTrace R b b' := by
-  rw [biTrace, biTrace, ← LinearMap.trace_conj' _ e.toLinearEquiv]
-  congr 1
-  ext z
-  simp [LinearEquiv.conj_apply]
-
 theorem biTrace_one [Free R O] [Module.Finite R O] : biTrace R (1 : O) 1 = finrank R O := by
   simp [biTrace, ← End.one_eq_id]
 
@@ -94,17 +88,5 @@ theorem type_mono (h : Speed.Ordinary R C q F F' t) (le : C ≤ C') : Speed.Ordi
   obtain ⟨f, m, d, b, k⟩ := h.poly
   exact { h with
     poly := ⟨f, m, d.trans le, fun i => (b i).trans (pow_le_pow_right₀ (by exact_mod_cast h.prime.pos) le), k⟩ }
-
-theorem type_map (h : Speed.Ordinary R C q F F' t) (e : O ≃ₐ[R] O') : Speed.Ordinary R C q (e F) (e F') t := by
-  have ev (x : O) (p : ℤ[X]) : aeval (e x) p = e (aeval x p) := aeval_algHom_apply (e : O →+* O').toIntAlgHom x p
-  refine ⟨h.prime, by simpa using congrArg e h.mul, by simpa using congrArg e h.mul', ?_, ?_,
-    e.toLinearEquiv.finrank_eq ▸ h.type_le, ?_⟩
-  · simpa only [ev, EmbeddingLike.map_eq_zero_iff] using h.semisimple
-  · simpa only [← map_pow, Types.biTrace_map] using h.rational
-  · simpa only [← map_add, ev, ← map_mul, Types.biTrace_map, EmbeddingLike.map_eq_zero_iff] using h.poly
-
-theorem type_conj (h : Speed.Ordinary R C q F F' t) {u w : O} (uw : u * w = 1) (wu : w * u = 1) :
-    Speed.Ordinary R C q (u * F * w) (u * F' * w) t :=
-  type_map h (MulSemiringAction.toAlgEquiv R O (ConjAct.toConjAct (⟨u, w, uw, wu⟩ : Oˣ)))
 
 end ShtukaTheory.Abelian.Reference

@@ -194,25 +194,4 @@ def HAlgebraic : Prop := ∀ (d : ℕ) (W : Witness ℓ d) (g : ℕ) (K : Type) 
     Nonempty (ShtukaTheory.Abelian.TateModule A ρ) ∧ ∀ (σ : Gal(Qbar/K)) (τ : GalQ), (∀ a, σ a = τ a) →
       ρ σ = toLin' (((W.family g).gal τ (algebraMap K Qbar ∘ x)).map ((↑) : ℤ_[ℓ] → ℚ_[ℓ]))
 
-variable {ℓ} in
-structure Left {d : ℕ} (W : Witness ℓ d) : Prop where
-  smooth (g) : 0 < g → Algebra.Smooth ℚ (MvPolynomial (Fin (W.family g).m) ℚ ⧸ (W.family g).base)
-  level (g) : 0 < g → Family.Level (W.family g)
-  masserWustholz (g) : 0 < g → ∃ C : ℕ, ∀ (K : IntermediateField ℚ Qbar) [FiniteDimensional ℚ K] (x), (W.family g).IsPointOfBase x → (∀ i, x i ∈ K) →
-    ∃ b : ℕ, 0 < b ∧ b ≤ C * (Module.finrank ℚ K * ShtukaTheory.Abelian.height x) ^ C ∧ ∀ (j : ℕ) (u : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ_[ℓ]),
-      (∀ σ ∈ K.fixingSubgroup, ∃ w, (W.family g).gal σ x * u - u * (W.family g).gal σ x = ℓ ^ j • w) →
-      ∃ w, ∀ σ ∈ K.fixingSubgroup, Commute ((W.family g).gal σ x) (b • u + ℓ ^ j • w)
-  lifts : ∃ bound : ℕ → ℕ → ℝ, (∀ (g : ℕ) {ε : ℝ}, 0 < ε → ∀ᶠ p : ℕ in Filter.atTop, bound g p ≤ (p : ℝ) ^ ε) ∧
-    ∀ {p v P} (e : Qbar →+* ℂ), IsPrimeOver p v → ShtukaTheory.Abelian.Ordinary p P →
-      ∃ j : ℝ[X], P.map (Int.castRingHom ℝ) ∣ j ^ 2 + 1 ∧ ∀ g, 0 < g → (W.family g).p₀ ≤ p →
-        ∀ D : ShtukaTheory.Abelian.DeligneModule g p P j, ∃ x f, (W.family g).IsLift D v e x f ∧ ShtukaTheory.Abelian.height x ≤ bound g p
-  curves (g) : 0 < g → (W.family g).HasCurves
-
-theorem moduli'_of (h₁ : HBasic ℓ) (h₂ : WeilFrobeniusTheorems ℓ) (h₃ : HRigid ℓ) (h₄ : HPairing ℓ) (h₅ : HAlgebraic ℓ) {d : ℕ} (hd : 0 < d)
-    (W : Witness ℓ d) (h : Left W) : ∃ M : Moduli' ℓ, M.HasCurves := by
-  obtain ⟨bound, hb, hD⟩ := h.lifts
-  exact ⟨⟨W.family, fun hg => h₁ d W _ hd (h.smooth _ hg), fun hg => h.level _ hg,
-    fun hg => ⟨fun a b c e f k => h₂ d W _ _ _ _ _ _ a b c e f k, h.masserWustholz _ hg⟩, h₃ d W, h₄ d W,
-    fun K _ _ _ x _ hx => h₅ d W _ K x hx, bound, hb, hD⟩, h.curves⟩
-
 end AbelianMotives.ClassicalResults₂.VersalFamily

@@ -36,16 +36,8 @@ theorem dim_sup_le (a : Def A) (b : Def B) : dim (A ⊔ B) ≤ dim A + dim B := 
 theorem excess_eq (a : Def A) (b : Def B) : excess A B = dim A - dim (A ⊓ B) := by
   unfold excess; linarith [modular a b]
 
-theorem excess_nonneg (a : Def A) (b : Def B) : 0 ≤ excess A B := sub_nonneg.2 (b.dim_mono (a.sup b) le_sup_right)
-
 theorem le_iff (a : Def A) (b : Def B) : A ≤ B ↔ excess A B ≤ 0 :=
   ⟨fun h => by simp [excess, h], fun h => le_sup_left.trans (b.eq_of_dim_le (a.sup b) le_sup_right (sub_nonpos.1 h)).ge⟩
-
-theorem excess_triangle (a : Def A) (b : Def B) (c : Def C) : excess A C ≤ excess A B + excess B C := by
-  have h := modular (a.sup b) (b.sup c)
-  have := b.dim_mono ((a.sup b).inf (b.sup c)) (le_inf le_sup_right le_sup_left)
-  have := (a.sup c).dim_mono ((a.sup b).sup (b.sup c)) (sup_le_sup le_sup_left le_sup_right)
-  unfold excess; linarith
 
 theorem finsetSup {ι : Type*} {s : Finset ι} {A : ι → AddSubgroup E} (h : ∀ k ∈ s, Def (A k)) : Def (s.sup A) :=
   Finset.sup_induction def_bot (fun _ a _ b => a.sup b) h
@@ -238,8 +230,6 @@ def homAt (x : φ.E X) : (∀ i, X i →+ X' i) →+ φ.E X' := .mk' (φ.hom · 
 
 @[simp] theorem hom_zero (x : φ.E X) : φ.hom (fun i => (0 : X i →+ X' i)) x = 0 := (homAt x).map_zero
 
-theorem hom_neg (f : ∀ i, X i →+ X' i) (x : φ.E X) : φ.hom (fun i => -f i) x = -φ.hom f x := (homAt x).map_neg f
-
 theorem hom_sub (f f' : ∀ i, X i →+ X' i) (x : φ.E X) : φ.hom (fun i => f i - f' i) x = φ.hom f x - φ.hom f' x :=
   (homAt x).map_sub f f'
 
@@ -252,9 +242,6 @@ theorem hom_eq_zero (h : ∀ᶠ i in I.𝒰, f i = 0) (x : φ.E X) : φ.hom f x 
 theorem hom_exact (h : ∀ᶠ i in I.𝒰, ∀ y, g i y = 0 → ∃ x, f i x = y) {y : φ.E X'} (hy : φ.hom g y = 0) :
     ∃ x, φ.hom f x = y := φ.noises.exact h y hy
 
-theorem hom_surjective (h : ∀ᶠ i in I.𝒰, Surjective (f i)) : Surjective (φ.hom f) := fun y =>
-  hom_exact (g := fun i => (0 : X' i →+ X' i)) (h.mono fun _ h y _ => h y) (hom_zero y)
-
 theorem hom_eq_zero_of_ker {g : ∀ i, X i →+ X'' i} (h : ∀ᶠ i in I.𝒰, ∀ x, f i x = 0 → g i x = 0) (hx : φ.hom f x = 0) :
     φ.hom g x = 0 := by
   obtain ⟨y, rfl⟩ := hom_exact (f := fun i => (f i).ker.subtype) (.of_forall fun _ y h => ⟨⟨y, h⟩, rfl⟩) hx
@@ -264,12 +251,6 @@ theorem hom_eq_zero_of_ker {g : ∀ i, X i →+ X'' i} (h : ∀ᶠ i in I.𝒰, 
 theorem hom_injective (h : ∀ᶠ i in I.𝒰, Injective (f i)) : Injective (φ.hom f) :=
   (injective_iff_map_eq_zero _).2 fun x hx =>
     (hom_id x).symm.trans (hom_eq_zero_of_ker (h.mono fun _ h => (injective_iff_map_eq_zero _).1 h) hx)
-
-theorem range_hom_le {g : ∀ i, X'' i →+ X' i} (h : ∀ᶠ i in I.𝒰, (f i).range ≤ (g i).range) :
-    (φ.hom f).range ≤ (φ.hom g).range := by
-  rintro _ ⟨x, rfl⟩
-  refine hom_exact (g := fun i => QuotientAddGroup.mk' (g i).range) (.of_forall fun _ y => (QuotientAddGroup.eq_zero_iff y).1) ?_
-  rw [hom_hom, hom_eq_zero (h.mono fun _ h => AddMonoidHom.ext fun y => (QuotientAddGroup.eq_zero_iff _).2 (h ⟨y, rfl⟩))]
 
 def both (x : φ.E X) (y : φ.E X') : φ.E fun i => X i × X' i :=
   φ.hom (fun i => .inl (X i) (X' i)) x + φ.hom (fun i => .inr (X i) (X' i)) y
@@ -400,8 +381,6 @@ def actAt (x : φ.Hat R M) : (I → M →ₗ[R] M') →+ φ.Hat R M' := .mk' (φ
 
 @[simp] theorem act_zero (x : φ.Hat R M) : φ.act (fun _ => (0 : M →ₗ[R] M')) x = 0 := (actAt x).map_zero
 
-theorem act_neg (f : I → M →ₗ[R] M') (x : φ.Hat R M) : φ.act (fun i => -f i) x = -φ.act f x := (actAt x).map_neg f
-
 theorem act_sub (f f' : I → M →ₗ[R] M') (x : φ.Hat R M) : φ.act (fun i => f i - f' i) x = φ.act f x - φ.act f' x :=
   (actAt x).map_sub f f'
 
@@ -438,9 +417,6 @@ instance : Module (I → ℤ) (φ.Hat R M) where
   zero_smul x := by simp [smul_def]
 
 theorem const_smul (k : ℤ) (x : φ.Hat R M) : (fun _ : I => k) • x = k • x := Int.cast_smul_eq_zsmul (I → ℤ) k x
-
-theorem smul_congr (h : ∀ᶠ i in I.𝒰, m i = m' i) (x : φ.Hat R M) : m • x = m' • x := by
-  rw [smul_def, smul_def, act_congr (h.mono fun _ h => by rw [h])]
 
 theorem proj_pow_smul (n : I → ℕ) (x : φ.Hat R M) : φ.proj n ((fun i => (Adic.L R : ℤ) ^ n i) • x) = 0 := by
   rw [smul_def, proj_act]

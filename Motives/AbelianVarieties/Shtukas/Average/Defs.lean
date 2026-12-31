@@ -50,10 +50,6 @@ theorem Index.tame_of_approx : ∀ {I : Index} {L : I → Type} [∀ i, Complete
     (∀ ε > 0, ∃ z, I.Tame z ∧ ∀ᶠ i in I.𝒰, dist (y i) (z i) ≤ ε * √(I.U i)) → I.Tame y :=
   @TameFlagLaws.Index_tame_of_approx _
 
-theorem Index.Tame.dist_of_d1 : ∀ {I : Index} {L : I → Type} [∀ i, CompleteLattice (L i)] [∀ i, GaussianFoundations.RankLattice (L i)] [∀ i, CompleteSpace (L i)] {y z : ∀ i, GaussianFoundations.Flag (L i)}, I.Tame y → I.Tame z →
-    ∀ ε > 0, ∃ δ > 0, ∀ᶠ i in I.𝒰, dist₁ (y i) (z i) ≤ δ * √(I.U i) → dist (y i) (z i) ≤ ε * √(I.U i) :=
-  @TameFlagLaws.Index_Tame_dist_of_d1 _
-
 theorem Index.Tame.move : ∀ {I : Index} {S : I → System} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)] {Ω' : I → Type} {y : ∀ i, (S i).Flag (Ω i)},
     I.Tame y → ∀ e : ∀ i, Ω i ≃ Ω' i, I.Tame fun i => (S i).move (e i) (y i) :=
   @TameFlagLaws.Index_Tame_move _
@@ -367,23 +363,12 @@ theorem HeightedPlaceSystem.height_shift : ∀ (W : HeightedPlaceSystem) {Ω : T
 theorem HeightedPlaceSystem.height_clip_le₂ : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y : W.Flag Ω) (a b : ℝ), W.height (clip y a b) ≤ W.height y :=
   @HeightAverageLaws.Flag_height_clip_le _
 
-theorem HeightedPlaceSystem.height_submod : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y z : W.Flag Ω), W.height (y ⊓ z) + W.height (y ⊔ z) ≤ W.height y + W.height z :=
-  @HeightAverageLaws.Flag_height_submodular _
-
 theorem HeightedPlaceSystem.height_add_le₂ : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y z : W.Flag Ω), W.height (y + z) ≤ W.height y + W.height z :=
   @HeightAverageLaws.Flag_height_add_le _
 
 theorem HeightedPlaceSystem.height_oplus : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {Ω' : Type} [Finite Ω'] [Nonempty Ω'] (y : W.Flag Ω) (z : W.Flag Ω'),
     W.height (W.oplus y z) ≤ W.height y + W.height z :=
   @HeightAverageLaws.Flag_height_directSum _
-
-theorem HeightedPlaceSystem.height_lowerSemicontinuous₂ : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω], LowerSemicontinuous (W.height : W.Flag Ω → _) :=
-  @HeightAverageLaws.Flag_height_lowerSemicontinuous _
-
-theorem HeightedPlaceSystem.exists_finite : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {y : W.Flag Ω} {a b ε : ℝ}, (y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) → 0 < ε →
-    ∃ z : W.Flag Ω, (z ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) ∧ (Set.range (⇑z)).Finite ∧ (∀ t, W.ht (Ω := Ω) (z t) ≠ ∞) ∧
-      W.height z ≠ ∞ ∧ W.height z ≤ W.height y ∧ dist y z ≤ ε :=
-  @HeightAverageLaws.Flag_exists_finite_approx _
 
 theorem HeightedPlaceSystem.antitone_pair : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (ω : W.Place) (y z : W.Flag Ω),
     Antitone fun Δ => GaussianFoundations.Flag.pair ((W.red ω Δ).flag y) ((W.red ω Δ).flag z) :=
@@ -392,10 +377,6 @@ theorem HeightedPlaceSystem.antitone_pair : ∀ (W : HeightedPlaceSystem) {Ω : 
 theorem HeightedPlaceSystem.monotone_dist : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (ω : W.Place) (y z : W.Flag Ω),
     Monotone fun Δ => dist ((W.red ω Δ).flag y) ((W.red ω Δ).flag z) :=
   @HeightAverageLaws.Flag_monotone_dist _
-
-theorem HeightedPlaceSystem.monotone_d1 : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (ω : W.Place) (y z : W.Flag Ω),
-    Monotone fun Δ => dist₁ ((W.red ω Δ).flag y) ((W.red ω Δ).flag z) :=
-  @HeightAverageLaws.Flag_monotone_distOne _
 
 theorem HeightedPlaceSystem.tendsto_dist : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (ω : W.Place) (y z : W.Flag Ω),
     Tendsto (fun Δ => dist ((W.red ω Δ).flag y) ((W.red ω Δ).flag z)) (𝓝[>] 0) (𝓝 (dist ((W.red ω 0).flag y) ((W.red ω 0).flag z))) :=
@@ -408,18 +389,6 @@ theorem HeightedPlaceSystem.tendsto_pair : ∀ (W : HeightedPlaceSystem) {Ω : T
 theorem HeightedPlaceSystem.measurable_pair : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y z : W.Flag Ω) {Δ : W.Place → ℝ}, Measurable Δ →
     Measurable fun ω => GaussianFoundations.Flag.pair ((W.red ω (Δ ω)).flag y) ((W.red ω (Δ ω)).flag z) :=
   @HeightAverageLaws.Flag_measurable_pair _
-
-theorem HeightedPlaceSystem.measurable_dist : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y z : W.Flag Ω) {Δ : W.Place → ℝ}, Measurable Δ →
-    Measurable fun ω => dist ((W.red ω (Δ ω)).flag y) ((W.red ω (Δ ω)).flag z) :=
-  @HeightAverageLaws.Flag_measurable_dist _
-
-theorem HeightedPlaceSystem.measurable_d1 : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (y z : W.Flag Ω) {Δ : W.Place → ℝ}, Measurable Δ →
-    Measurable fun ω => dist₁ ((W.red ω (Δ ω)).flag y) ((W.red ω (Δ ω)).flag z) :=
-  @HeightAverageLaws.Flag_measurable_distOne _
-
-theorem HeightedPlaceSystem.pair_neutral : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] (ω : W.Place) (Δ : ℝ) {y z : W.Flag Ω},
-    W.height y = 0 → W.height z = 0 → GaussianFoundations.Flag.pair ((W.red ω Δ).flag y) ((W.red ω Δ).flag z) = GaussianFoundations.Flag.pair y z :=
-  @HeightAverageLaws.Flag_pair_neutral _
 
 theorem HeightedPlaceSystem.liouville_pair : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {y z : W.Flag Ω} {a b a' b' : ℝ} {Δ : W.Place → ℝ},
     (y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) → (z ∈ Set.Icc (GaussianFoundations.Flag.const a') (GaussianFoundations.Flag.const b')) → Measurable Δ →
@@ -450,18 +419,6 @@ theorem HeightedPlaceSystem.inCap_avg : ∀ (W : HeightedPlaceSystem) {Ω : Type
     (∀ v, w.d v ≠ 0 → (C v ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b))) → (W.avg w s C ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) :=
   @HeightAverageLaws.Flag_average_mem_interval _
 
-theorem HeightedPlaceSystem.call_avg : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C C' : AlgebraicPrime → W.Flag Ω} (t : ℝ), 0 < s → w.Marks C → w.Marks C' →
-    GaussianFoundations.Flag.excess (W.avg w s C') (W.avg w s C) t ≤ ∫ v, GaussianFoundations.Flag.excess (C' v) (C v) t ∂w.law :=
-  @HeightAverageLaws.Flag_posPart_average _
-
-theorem HeightedPlaceSystem.d1_avg : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C C' : AlgebraicPrime → W.Flag Ω}, 0 < s → w.Marks C → w.Marks C' →
-    dist₁ (W.avg w s C) (W.avg w s C') ≤ ∫ v, dist₁ (C v) (C' v) ∂w.law :=
-  @HeightAverageLaws.Flag_distOne_average _
-
-theorem HeightedPlaceSystem.dist_avg_sq : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C C' : AlgebraicPrime → W.Flag Ω}, 0 < s → w.Marks C → w.Marks C' →
-    dist (W.avg w s C) (W.avg w s C') ^ 2 ≤ ∫ v, dist (C v) (C' v) ^ 2 ∂w.law :=
-  @HeightAverageLaws.Flag_dist_average_sq _
-
 theorem HeightedPlaceSystem.dist_avg_le : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C C' : AlgebraicPrime → W.Flag Ω} {B : ℝ}, 0 < s → w.Marks C → w.Marks C' →
     (∀ v, w.d v ≠ 0 → dist (C v) (C' v) ≤ B) → dist (W.avg w s C) (W.avg w s C') ≤ B :=
   @HeightAverageLaws.Flag_dist_average_le _
@@ -487,10 +444,6 @@ theorem HeightedPlaceSystem.dist_avg_const : ∀ (W : HeightedPlaceSystem) {Ω :
     dist (W.avg w s fun _ => z) z ^ 2 ≤ 2 * H / s :=
   @HeightAverageLaws.Flag_dist_average_const _
 
-theorem HeightedPlaceSystem.height_avg : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C : AlgebraicPrime → W.Flag Ω} {b : ℝ}, 0 < s → w.Marks C →
-    (∀ v, w.d v ≠ 0 → (C v ∈ Set.Icc (GaussianFoundations.Flag.const (-b)) (GaussianFoundations.Flag.const b))) → W.height (W.avg w s C) ≤ .ofReal (4 * s * b ^ 2) :=
-  @HeightAverageLaws.Flag_height_average _
-
 theorem HeightedPlaceSystem.d1_avg_local : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {C C' : AlgebraicPrime → W.Flag Ω} {b Δ : ℝ}, 0 < s → 0 < b →
     w.Marks C → w.Marks C' → (∀ v, w.d v ≠ 0 → (C v ∈ Set.Icc (GaussianFoundations.Flag.const (-b)) (GaussianFoundations.Flag.const b)) ∧ (C' v ∈ Set.Icc (GaussianFoundations.Flag.const (-b)) (GaussianFoundations.Flag.const b)) ∧ 2 * s * b * w.d v ≤ Δ) →
     dist₁ (W.avg w s C) (W.avg w s C') ≤
@@ -500,14 +453,6 @@ theorem HeightedPlaceSystem.d1_avg_local : ∀ (W : HeightedPlaceSystem) {Ω : T
 theorem HeightedPlaceSystem.dist_avg_scale : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {s' B : ℝ} {C : AlgebraicPrime → W.Flag Ω}, 0 < s → 0 < s' → w.Marks C →
     (∀ v, w.d v ≠ 0 → ‖C v‖ ≤ B) → dist (W.avg w s C) (W.avg w s' C) ≤ 2 * B * |Real.log (s' / s)| :=
   @HeightAverageLaws.Flag_dist_average_scale _
-
-theorem HeightedPlaceSystem.avg_reweight : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {w' : Weight} {C C' : AlgebraicPrime → W.Flag Ω}, 0 < s →
-    (∀ v, ((w.d v : ℝ) • C v) = ((w'.d v : ℝ) • C' v)) → W.avg w s C = W.avg w' s C' :=
-  @HeightAverageLaws.Flag_average_reweight _
-
-theorem HeightedPlaceSystem.d1_avg_weight : ∀ (W : HeightedPlaceSystem) {Ω : Type} [Finite Ω] [Nonempty Ω] {w : Weight} {s : ℝ} {w' : Weight} {C C' : AlgebraicPrime → W.Flag Ω}, 0 < s → w.Marks C → w'.Marks C' →
-    dist₁ (W.avg w s C) (W.avg w' s C') ≤ ∫ v, dist ((w.d v : ℝ) • C v) ((w'.d v : ℝ) • C' v) :=
-  @HeightAverageLaws.Flag_distOne_average_weight _
 
 theorem HeightedPlaceSystem.generic_finer : ∀ (W : HeightedPlaceSystem) {I : Index} (φ : W.Fibre I), (W.generic I).Finer φ :=
   @HeightAverageLaws.Fibre_generic_finer _
@@ -519,10 +464,6 @@ theorem HeightedPlaceSystem.fibre_finer : ∀ (W : HeightedPlaceSystem) {I : Ind
 theorem Fibre.Finer.same : ∀ {I : Index} {S : I → System} {φ ψ : Fibre I S} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
     {y z : ∀ i, (S i).Flag (Ω i)}, φ.Finer ψ → φ.Same y z → ψ.Same y z :=
   @HeightAverageLaws.Fibre_Finer_same _
-
-theorem Fibre.Finer.pairing_le : ∀ {I : Index} {S : I → System} {φ ψ : Fibre I S} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {y z : ∀ i, (S i).Flag (Ω i)}, φ.Finer ψ → I.Tame y → I.Tame z → φ.pairing y z ≤ ψ.pairing y z :=
-  @HeightAverageLaws.Fibre_Finer_pairing_le _
 
 theorem Fibre.Finer.mor : ∀ {I : Index} {S : I → System} {φ ψ : Fibre I S} {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, Finite (X' i)]
     {Y : ∀ i, (S i).Flag (X i)} {Y' : ∀ i, (S i).Flag (X' i)} {f : ∀ i, X i →+ X' i}, φ.Finer ψ → φ.Mor Y Y' f → ψ.Mor Y Y' f :=
@@ -572,11 +513,6 @@ theorem HeightedPlaceSystem.same_zero : ∀ {W : HeightedPlaceSystem} {I : Index
     {y z : ∀ i, W.Flag (Ω i)} {ω : I → W.Place},
     (W.fibre I ω 0).Same y z ↔ (W.atZero ω).Same (fun i => (W.red (ω i) 0).flag (y i)) (fun i => (W.red (ω i) 0).flag (z i)) :=
   @HeightAverageLaws.Flag_same_zero _
-
-theorem HeightedPlaceSystem.pairing_zero : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {y z : ∀ i, W.Flag (Ω i)} {ω : I → W.Place},
-    (W.fibre I ω 0).pairing y z = (W.atZero ω).pairing (fun i => (W.red (ω i) 0).flag (y i)) (fun i => (W.red (ω i) 0).flag (z i)) :=
-  @HeightAverageLaws.Flag_pairing_zero _
 
 theorem HeightedPlaceSystem.mor_zero : ∀ {W : HeightedPlaceSystem} {I : Index} {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, Finite (X' i)]
     {Y : ∀ i, W.Flag (X i)} {Y' : ∀ i, W.Flag (X' i)} {f : ∀ i, X i →+ X' i} {ω : I → W.Place},
@@ -641,10 +577,6 @@ theorem HeightedPlaceSystem.Low.dil : ∀ {W : HeightedPlaceSystem} {I : Index} 
     {y : ∀ i, W.Flag (Ω i)} {H : I → ℝ}, W.Low y H → ∀ t : ℝ, W.Low (fun i => ((t : ℝ) • y i)) H :=
   @HeightAverageLaws.Flag_low_dilate _
 
-theorem HeightedPlaceSystem.Low.low_add₃ : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {y z : ∀ i, W.Flag (Ω i)} {H : I → ℝ}, W.Low y H → W.Low z H → W.Low (fun i => (y i + z i)) H :=
-  @HeightAverageLaws.Flag_low_add _
-
 theorem HeightedPlaceSystem.Low.oplus : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
     {Ω' : I → Type} [∀ i, Finite (Ω' i)] [∀ i, Nonempty (Ω' i)] {y : ∀ i, W.Flag (Ω i)} {z : ∀ i, W.Flag (Ω' i)} {H : I → ℝ},
     W.Low y H → W.Low z H → W.Low (fun i => W.oplus (y i) (z i)) H :=
@@ -693,14 +625,6 @@ theorem HeightedPlaceSystem.Load.pair_at : ∀ {W : HeightedPlaceSystem} {I : In
       μ i {ω | GaussianFoundations.Flag.pair (y i) (z i) + ε * I.U i < GaussianFoundations.Flag.pair ((W.red ω (Δ i)).flag (y i)) ((W.red ω (Δ i)).flag (z i))}) I.𝒰 (𝓝 0) :=
   @HeightAverageLaws.PlaceMass_pair_at _
 
-theorem HeightedPlaceSystem.Load.pairing_all : ∀ {W : HeightedPlaceSystem} {I : Index} {α : I → Type} {A : ∀ i, Finset (α i)} {Ω : ∀ i, α i → Type} [∀ i a, Finite (Ω i a)] [∀ i a, Nonempty (Ω i a)]
-    {y z : ∀ i a, W.Flag (Ω i a)} {μ : I → Measure W.Place} {Δ H : I → ℝ}, W.Load μ Δ H → I.Negligible (fun i => (A i).card) →
-    (∀ a : ∀ i, α i, (∀ i, a i ∈ A i) → (I.Tame fun i => y i (a i)) ∧ (I.Tame fun i => z i (a i)) ∧
-      W.Low (fun i => y i (a i)) H ∧ W.Low (fun i => z i (a i)) H) →
-    ∀ᶠ ω in I.nearly μ, ∀ a : ∀ i, α i, (∀ i, a i ∈ A i) → (W.fibre I ω Δ).pairing (fun i => y i (a i)) (fun i => z i (a i)) =
-      (W.generic I).pairing (fun i => y i (a i)) fun i => z i (a i) :=
-  @HeightAverageLaws.PlaceMass_pairing_all _
-
 theorem HeightedPlaceSystem.Load.rk : ∀ {W : HeightedPlaceSystem} {I : Index} {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X' i)]
     {Y : ∀ i, W.Flag (X i)} {μ : I → Measure W.Place} {Δ H : I → ℝ}, W.Load μ Δ H → (W.generic I).State Y → W.Light Y H →
     ∀ f : ∀ i, X i →+ X' i, ∀ᶠ ω in I.nearly μ, (W.fibre I ω Δ).rk Y f = (W.generic I).rk Y f :=
@@ -713,11 +637,6 @@ theorem HeightedPlaceSystem.Load.box : ∀ {W : HeightedPlaceSystem} {I : Index}
 theorem HeightedPlaceSystem.Load.isLattice : ∀ {W : HeightedPlaceSystem} {I : Index} {R M : Type} [CommRing R] [Adic R] [AddCommGroup M] [Module R M]
     {Y : I → W.Boxes R M} {μ : I → Measure W.Place} {Δ H : I → ℝ}, W.Load μ Δ H → W.LowLattice Y H → ∀ᶠ ω in I.nearly μ, (W.fibre I ω Δ).IsLattice Y :=
   @HeightAverageLaws.PlaceMass_isLattice _
-
-theorem HeightedPlaceSystem.Load.same : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {y z : ∀ i, W.Flag (Ω i)} {μ : I → Measure W.Place} {Δ H : I → ℝ}, W.Load μ Δ H →
-    I.Tame y → I.Tame z → W.Light y H → W.Light z H → (∃ᶠ ω in I.nearly μ, (W.fibre I ω Δ).Same y z) → (W.generic I).Same y z :=
-  @HeightAverageLaws.PlaceMass_same _
 
 theorem HeightedPlaceSystem.Load.mor : ∀ {W : HeightedPlaceSystem} {I : Index} {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, Finite (X' i)]
     {Y : ∀ i, W.Flag (X i)} {Y' : ∀ i, W.Flag (X' i)} {f : ∀ i, X i →+ X' i} {μ : I → Measure W.Place} {Δ H : I → ℝ}, W.Load μ Δ H →
@@ -770,39 +689,11 @@ theorem HeightedPlaceSystem.Marking.mor_avg_local : ∀ {W : HeightedPlaceSystem
     (W.generic I).Mor (fun i => W.avg (w i) (s i) (C i)) (fun i => W.avg (w i) (s i) (C' i)) f :=
   @HeightAverageLaws.Marking_morphism_average_local _
 
-theorem HeightedPlaceSystem.Marking.size_avg : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {w : I → Weight} {s : I → ℝ} {C C' : ∀ i, AlgebraicPrime → W.Flag (Ω i)} {n : I → ℕ} {P : ∀ i, ℕ → W.L (Ω i)},
-    W.Marking w C → W.Marking w C' → (∀ᶠ i in I.𝒰, 0 < s i) →
-    (∀ᶠ i in I.𝒰, (∀ k < n i, W.ht (P i k) = 0) ∧ (Finset.range (n i)).sup (P i) = ⊤ ∧ ∑ k ∈ .range (n i), GaussianFoundations.rk (P i k) = 1 ∧
-      ∀ v t (X : W.L (Ω i)), (w i).d v ≠ 0 → X = (C' i v) t → W.ht X = 0 ∧ ∑ k ∈ .range (n i), GaussianFoundations.rk (X ⊓ P i k) = GaussianFoundations.rk X) →
-    (∀ b ≥ 1, ∀ᶠ ω in I.nearly fun i => W.weighted (w i), ∀ ε > 0, ∀ᶠ i in I.𝒰,
-      let v := W.pri (ω i); let r := W.red (ω i) (b * √(I.U i) * s i * (w i).d v)
-      gradedFlagDist (n i) (fun k => r.sub ((Finset.range k).sup (P i))) (r.flag (C i v)) (r.flag (C' i v)) ≤ ε * √(I.U i)) →
-    ∀ ε > 0, ∀ᶠ i in I.𝒰, ‖W.avg (w i) (s i) (C i)‖ ≤ ‖W.avg (w i) (s i) (C' i)‖ + ε * √(I.U i) :=
-  @HeightAverageLaws.Marking_size_average _
-
-theorem HeightedPlaceSystem.Marking.same_scale : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {w : I → Weight} {s : I → ℝ} {s' : I → ℝ} {C : ∀ i, AlgebraicPrime → W.Flag (Ω i)}, W.Marking w C → (∀ᶠ i in I.𝒰, 0 < s i) →
-    Tendsto (fun i => s' i / s i) I.𝒰 (𝓝 1) → (W.generic I).Same (fun i => W.avg (w i) (s i) (C i)) (fun i => W.avg (w i) (s' i) (C i)) :=
-  @HeightAverageLaws.Marking_same_scale₂ _
-
-theorem HeightedPlaceSystem.Marking.same_weight : ∀ {W : HeightedPlaceSystem} {I : Index} {Ω : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
-    {w : I → Weight} {s : I → ℝ} {w' : I → Weight} {C C' : ∀ i, AlgebraicPrime → W.Flag (Ω i)}, W.Marking w C → W.Marking w' C' → (∀ᶠ i in I.𝒰, 0 < s i) →
-    (∀ ε > 0, ∀ᶠ i in I.𝒰, ∫ v, dist (((w i).d v : ℝ) • C i v) (((w' i).d v : ℝ) • C' i v) ≤ ε * √(I.U i)) →
-    (W.generic I).Same (fun i => W.avg (w i) (s i) (C i)) (fun i => W.avg (w' i) (s i) (C' i)) :=
-  @HeightAverageLaws.Marking_same_weight₂ _
-
 theorem HeightedPlaceSystem.Marking.state_avg : ∀ {W : HeightedPlaceSystem} {I : Index} {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)]
     {w : I → Weight} {s : I → ℝ} {C : ∀ i, AlgebraicPrime → W.Flag (X i)} {b : ℝ}, W.Marking w C → (∀ᶠ i in I.𝒰, 0 < s i) → 0 < b →
     (∀ᶠ v in I.nearly fun i => (w i).law, (W.generic I).State (fun i => C i (v i)) ∧
       (W.generic I).Mor (fun i => C i (v i)) (fun i => W.whole (X i) (-b)) fun _ => .id _) → (W.generic I).State (fun i => W.avg (w i) (s i) (C i)) :=
   @HeightAverageLaws.Marking_state_average _
-
-theorem HeightedPlaceSystem.Marking.rk_avg_le : ∀ {W : HeightedPlaceSystem} {I : Index} {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)]
-    {X' : I → Type} [∀ i, AddCommGroup (X' i)] {w : I → Weight} {s : I → ℝ} {C : ∀ i, AlgebraicPrime → W.Flag (X i)} {f : ∀ i, X i →+ X' i} {a : ℝ},
-    W.Marking w C → (∀ᶠ i in I.𝒰, 0 < s i) → I.Sample X → (∀ᶠ v in I.nearly fun i => (w i).law, (W.generic I).rk (fun i => C i (v i)) f ≤ a) →
-    (W.generic I).rk (fun i => W.avg (w i) (s i) (C i)) f ≤ a :=
-  @HeightAverageLaws.Marking_rank_average_le _
 
 theorem HeightedPlaceSystem.Marking.rk_avg_id : ∀ {W : HeightedPlaceSystem} {I : Index} {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)]
     {w : I → Weight} {s : I → ℝ} {C : ∀ i, AlgebraicPrime → W.Flag (X i)} {a : ℝ}, W.Marking w C → (∀ᶠ i in I.𝒰, 0 < s i) →

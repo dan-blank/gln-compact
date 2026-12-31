@@ -122,21 +122,6 @@ theorem coeff_of_isProj {μ} (h1 : ev χ μ = 1) (hμ : LinearMap.IsProj (part �
     exact (mem_part χ ρ).1 (hμ.map_mem v) x
   rw [ev_comp ρ f, ← ρ.asAlgebraHom_def, this, map_smul, smul_eq_mul, mul_comm]
 
-theorem coeff_semisimple (h : ρ.IsSemisimpleRepresentation) (f : End K V →ₗ[K] K) {e : End K V}
-    (he : LinearMap.IsProj (part χ ρ) e) (hc : ∀ σ, e * ρ σ = ρ σ * e) :
-    Coeff χ (fun σ => f (ρ σ)) (f e) := by
-  obtain ⟨μ, h1, hμ⟩ := exists_isProj χ ρ h
-  have hx (x) : Commute e (ρ.asAlgebraHom x) := by
-    induction x using ring_induction with
-    | of g => rw [ρ.asAlgebraHom_of]; exact hc g
-    | add x y hx hy => rw [map_add]; exact hx.add_right hy
-    | smul r x hx => rw [map_smul]; exact hx.smul_right r
-  have : e = ρ.asAlgebraHom μ := by
-    ext v
-    rw [← hμ.map_id _ (he.map_mem v), ← he.map_id _ (hμ.map_mem v)]
-    exact congr($((hx μ).eq.symm) v)
-  exact this ▸ coeff_of_isProj χ ρ h1 hμ f
-
 theorem coeff_trace_semisimple (h : ρ.IsSemisimpleRepresentation) :
     Coeff χ (fun σ => LinearMap.trace K V (ρ σ)) (finrank K (part χ ρ)) := by
   obtain ⟨μ, h1, hμ⟩ := exists_isProj χ ρ h

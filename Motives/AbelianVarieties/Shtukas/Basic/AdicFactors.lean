@@ -62,9 +62,6 @@ variable {R} in
 theorem pow_dvd_map {A : Type} [CommRing A] (f : R →+* A) {ℓ n : ℕ} (h : ℓ ∣ L R) {x : R} (e : (L R : R) ^ n ∣ x) :
     (ℓ : A) ^ n ∣ f x := (pow_dvd_pow_of_dvd (Nat.cast_dvd_cast h) n).trans (by simpa using map_dvd f e)
 
-theorem proj_unique (f : R →+* ℤ_[ℓ]) : f = proj R h := RingHom.ext fun x => sub_eq_zero.1 <| eq_zero_of_dvd fun n => by
-  simpa only [map_sub, map_natCast, sub_sub_sub_cancel_right, L_padicInt] using
-    (pow_dvd_map f h (dvd_sub_val n x)).sub (pow_dvd_map (proj R h) h (dvd_sub_val n x))
 end
 
 variable (R) in

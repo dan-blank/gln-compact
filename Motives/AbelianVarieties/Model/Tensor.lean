@@ -196,8 +196,6 @@ theorem exists_rightAt (Ω ω Δ) : ∃ e : BoundedLatticeHom ((𝒲.R ω Δ).L 
 variable (Ω) in
 def rightAt (ω Δ) : BoundedLatticeHom ((𝒲.R ω Δ).L Ω) ((I.site ω).Red Δ) := (I.exists_rightAt Ω ω Δ).choose
 
-theorem embed_rightAt (Ω ω Δ) : ∀ X, GaussianFoundations.rk (I.rightAt Ω ω Δ X) = GaussianFoundations.rk X := (I.exists_rightAt Ω ω Δ).choose_spec.1
-
 theorem red_right (ω Δ) (X : 𝒲.L Ω) : (I.site ω).red Δ (I.right Ω X) = I.rightAt Ω ω Δ ((𝒲.red ω Δ).sub X) :=
   (I.exists_rightAt Ω ω Δ).choose_spec.2.1 X
 

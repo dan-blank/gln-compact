@@ -47,8 +47,6 @@ theorem hom_one : (ρ fun _ => 1) = 1 := ρ.map_one
 theorem hom_sum (s : Finset κ') (f : κ' → I → A) : (ρ fun i => ∑ k ∈ s, f k i) = ∑ k ∈ s, ρ (f k) := by
   rw [← map_sum, Finset.sum_fn]
 
-theorem mat_add (f g : I → Matrix ι κ A) : (mat ρ fun i => f i + g i) = mat ρ f + mat ρ g :=
-  Matrix.ext fun _ _ => hom_add ..
 theorem mat_sub (f g : I → Matrix ι κ A) : (mat ρ fun i => f i - g i) = mat ρ f - mat ρ g :=
   Matrix.ext fun _ _ => hom_sub ..
 theorem mat_zero : (mat ρ fun _ => (0 : Matrix ι κ A)) = 0 := Matrix.ext fun _ _ => hom_zero ρ

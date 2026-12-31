@@ -84,7 +84,5 @@ structure Data [Chebotarev] (e : Qbar →+* ℂ) where
   spanning : ∃ n, ∀ a, ∃ τ : _ → GalQ, (A a).tateModuleGaloisRep.IsFrame n (fun j => (τ j • v₁).frob) ∧
     ∀ j k, (τ j • v₁).abs ((A a).x k - τ j (x₁ k)) ≤ (v₁.p : ℝ)⁻¹
 
-def DataExist [Chebotarev] : Prop := V.Connected → ∀ e, Nonempty (Data M V e)
-
 end Reference
 end ShtukaTheory.Abelian

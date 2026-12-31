@@ -199,14 +199,6 @@ theorem lattice (F : Speed.Fixed W U v g x τ) : ∃ x G, Lattice W U v tr d N x
     simpa only [LinearMap.comp_apply, map_sum, map_smul, map_zsmul, (U i).conj_inv_conj b, Finset.smul_sum, mul_smul,
       smul_comm (m i) (_ : ℤ_[ℓ])] using congrArg (fun z => m i • (U i).conj (σ i)⁻¹ z) (e ((U i).conj (σ i) z))
 
-omit hg in
-theorem exists_lattice : ∃ (n : ℕ) (x : Fin n → I → E) (τ G : _), Lattice W U v tr d N x τ G := by
-  obtain ⟨r, h⟩ := S.exists_cuts
-  obtain ⟨g, hg⟩ := I.skolem h
-  obtain ⟨x, τ, F⟩ := S.fixed hg
-  obtain ⟨x, G, L⟩ := S.lattice hg F
-  exact ⟨_, x, τ, G, L⟩
-
 end Setting
 
 namespace Lattice

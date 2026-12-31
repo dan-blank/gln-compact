@@ -63,8 +63,6 @@ theorem congr {α' : S →+* T} (h : M.Maps α P P') (e : α = α') : M.Maps α'
 
 theorem add (h : M.Maps α P P') (h' : M.Maps α Q Q') : M.Maps α (P + Q) (P' + Q') := ⟨h.1, by rw [map_add, h.2, h'.2]⟩
 
-theorem sub (h : M.Maps α P P') (h' : M.Maps α Q Q') : M.Maps α (P - Q) (P' - Q') := ⟨h.1, by rw [map_sub, h.2, h'.2]⟩
-
 theorem nsmul (h : M.Maps α P P') (N : ℕ) : M.Maps α (N • P) (N • P') := ⟨h.1, by rw [map_nsmul, h.2]⟩
 
 end Maps

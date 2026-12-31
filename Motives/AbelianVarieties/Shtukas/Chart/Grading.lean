@@ -35,10 +35,6 @@ theorem IsGrading.sum_gap_le (h : IsGrading n A) (X Y : L) :
 
 theorem grDist_nonneg (X Y : L) : 0 ≤ grDist n A X Y := sum_nonneg fun _ _ => _root_.dist_nonneg
 
-theorem IsGrading.grDist_le (h : IsGrading n A) (X Y : L) : grDist n A X Y ≤ dist X Y := by
-  simp only [grDist, GaussianFoundations.dist_eq_excess_add_excess, sum_add_distrib]
-  exact add_le_add (h.sum_gap_le X Y) (h.sum_gap_le Y X)
-
 theorem continuous_gap_piece (B C : L) : Continuous fun x : L × L => GaussianFoundations.exc (x.1 ⊓ C ⊔ B) (x.2 ⊓ C ⊔ B) := by
   simp -failIfUnchanged only [GaussianFoundations.excess_eq_rank_sub_rank_inf₂]; fun_prop
 
@@ -116,15 +112,6 @@ theorem grD1_eq_sum_pieceGap : gradedFlagDist n A y z =
   exact (integral_finsetSum _ fun k _ => (i y z k).add (i z y k)).trans (sum_congr rfl fun k _ => integral_add (i y z k) (i z y k))
 
 theorem grD1_nonneg : 0 ≤ gradedFlagDist n A y z := integral_nonneg fun _ => grDist_nonneg _ _
-
-theorem grD1_comm : gradedFlagDist n A y z = gradedFlagDist n A z y := by rw [grD1_eq_sum_pieceGap, grD1_eq_sum_pieceGap, add_comm]
-
-@[simp] theorem grD1_self : gradedFlagDist n A y y = 0 := by simp [gradedFlagDist, grDist]
-
-theorem grD1_triangle : gradedFlagDist n A y w ≤ gradedFlagDist n A y z + gradedFlagDist n A z w := by
-  simp only [grD1_eq_sum_pieceGap, ← sum_add_distrib]
-  exact sum_le_sum fun k _ => by
-    linarith [pieceGap_triangle (A k) (A (k + 1)) y z w, pieceGap_triangle (A k) (A (k + 1)) w z y]
 
 theorem IsGrading.grD1_le_dist1 (h : IsGrading n A) : gradedFlagDist n A y z ≤ dist₁ y z :=
   ((grD1_eq_sum_pieceGap y z).trans_le (add_le_add (h.sum_pieceGap_le y z) (h.sum_pieceGap_le z y))).trans_eq (FiniteCoverTheory.Flags.d1_eq y z).symm

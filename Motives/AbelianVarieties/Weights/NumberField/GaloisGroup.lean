@@ -65,9 +65,6 @@ theorem liesOver_iff {L : Type} [Field L] [Algebra ℚ L] (v : Place ℚ) (P : I
 theorem isFrobeniusAt_rat (v : Place ℚ) (σ : NumberFieldGaloisGroup ℚ) : IsFrobeniusAt v σ ↔ IsFrobenius (below v) σ :=
   exists_congr fun P => and_congr_right fun _ => and_congr (liesOver_iff v P) (by rw [placeNorm_rat_eq_below])
 
-theorem isInertiaAt_rat (v : Place ℚ) (σ : NumberFieldGaloisGroup ℚ) : IsInertiaAt v σ ↔ IsInertia (below v) σ :=
-  exists_congr fun P => and_congr_right fun _ => and_congr (liesOver_iff v P) Iff.rfl
-
 theorem exists_isFrobeniusAt (v : Place K) : ∃ σ, IsFrobeniusAt v σ := by
   obtain ⟨⟨P, hP, h⟩⟩ := v.asIdeal.nonempty_primesOver (S := 𝓞 (AlgebraicClosure K))
   obtain ⟨σ, hσ⟩ := exists_frobenius_of_liesOver v P

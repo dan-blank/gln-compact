@@ -130,9 +130,6 @@ theorem act_V {ι : Type} [Fintype ι] [DecidableEq ι] {F V : Matrix ι ι ℤ}
 variable (w) in
 def herm (F V F' V' : S) : S := casimir w (.mulLeft ℤ F') (.mulLeft ℤ V') (.mulRight ℤ F) (LinearMap.mulRight ℤ V) 1
 
-theorem map_herm (f : S →+* A) (F V F' V' : S) : f (herm w F V F' V') = herm w (f F) (f V) (f F') (f V') := by
-  apply casimir_keeps w (f : S →+ A) (.id A) <;> simp
-
 theorem herm_adj {F V F' V' : S} (r : Rel w F V) (s : Rel w F' V') :
     F' * herm w F V F' V' = herm w F V F' V' * F ∧ V' * herm w F V F' V' = herm w F V F' V' * V := by
   have a := LinearMap.congr_fun (Pair.sides ℤ s r).mul_eq 1

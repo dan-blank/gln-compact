@@ -24,11 +24,6 @@ theorem root_const (c : ℂ) : Root fun _ => c :=
   ⟨0, by simpa [Function.comp_def] using ((isLittleO_const_id_atTop c).comp_tendsto
     (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)).isBigO⟩
 
-theorem root_sum {I : Type} (s : Finset I) {f : I → ℕ → ℂ} (h : ∀ i, Root (f i)) : Root fun N => ∑ i ∈ s, f i N := by
-  induction s using Finset.cons_induction with
-  | empty => exact root_const 0
-  | cons i s hi ih => simpa only [sum_cons] using (h i).add ih
-
 theorem abel_bound {c : ℕ → ℝ} {θ B : ℝ} (hθ : 0 ≤ θ) (hB : 0 ≤ B) (N : ℕ)
     (h : ∀ n ≤ N, |∑ m ∈ Ioc 0 n, c m| ≤ B * (n : ℝ) ^ θ * √n) :
     |∑ m ∈ Ioc 0 N, c m / (m : ℝ) ^ θ - (∑ m ∈ Ioc 0 N, c m) / (N : ℝ) ^ θ| ≤ 3 * B * θ * √N := by
@@ -120,39 +115,6 @@ theorem primesLE_eq (N : ℕ) : Nat.primesLE N = (Ioc 0 N).filter Nat.Prime := b
   exact ⟨fun h => ⟨⟨h.2.pos, h.1⟩, h.2⟩, fun h => ⟨h.1.2, h.2⟩⟩
 
 theorem floor_half (w : ℕ) : ⌊(w / 2 : ℝ)⌋₊ = w / 2 := mod_cast Nat.floor_div_eq_div (K := ℝ) w 2
-
-theorem root_of_cancels {a : ℕ → ℤ} {w : ℕ} {r : ℝ} (h : Cancels a (w / 2) r) : Root fun N =>
-    ∑ p ∈ Nat.primesLE N, a p * (Real.log p / (p : ℝ) ^ (w / 2 : ℝ) : ℝ) - (if Even w then r else 0 : ℝ) * (N : ℂ) := by
-  obtain ⟨C, h⟩ := h
-  replace h := h.comp_tendsto tendsto_natCast_atTop_atTop
-  simp only [Function.comp_def, Nat.floor_natCast, floor_half] at h
-  set r' := if Even w then r else 0 with hr
-  have small (k : ℕ) (hk : (k : ℝ) ≤ w / 2 + 1 / 2) :
-      (fun N : ℕ => (N : ℝ) ^ k) =O[atTop] fun N : ℕ => (N : ℝ) ^ (w / 2 + 1 / 2 : ℝ) * Real.log N ^ C := by
-    refine .of_norm_eventuallyLE ?_
-    filter_upwards [(Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 1,
-      eventually_ge_atTop 1] with N (hN : 1 ≤ Real.log N) N1
-    rw [Real.norm_of_nonneg (by positivity), ← Real.rpow_natCast]
-    exact (Real.rpow_le_rpow_of_exponent_le (mod_cast N1) hk).trans (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hN))
-  have main : (fun N : ℕ => r * (N : ℝ) ^ (w / 2 + 1) / ((w / 2 : ℕ) + 1) - r' * ∑ m ∈ Ioc 0 N, (m : ℝ) ^ (w / 2 : ℝ))
-      =O[atTop] fun N : ℕ => (N : ℝ) ^ (w / 2 + 1 / 2 : ℝ) * Real.log N ^ C := by
-    obtain ⟨k, rfl | rfl⟩ := w.even_or_odd'
-    · refine (((IsBigO.of_norm_le (power_sum k)).trans (small k (by push_cast; linarith))).const_mul_left r).congr_left fun N => ?_
-      simp [hr]
-      ring
-    · refine ((small (k + 1) (by push_cast; linarith)).const_mul_left (r / (k + 1))).congr_left fun N => ?_
-      simp [hr, show (2 * k + 1) / 2 = k by omega]
-      ring
-  refine (root_div (θ := w / 2) (C := C) (c := fun m => (if m.Prime then a m * Real.log m else 0) - r' * (m : ℝ) ^ (w / 2 : ℝ))
-    (by positivity) ((h.add main).congr_left fun N => ?_)).congr (.of_forall fun N => ?_)
-  · rw [sum_sub_distrib, ← mul_sum, primesLE_eq, sum_filter]
-    ring
-  · rw [sum_congr rfl (g := fun m : ℕ => (if m.Prime then a m * (Real.log m / (m : ℝ) ^ (w / 2 : ℝ)) else 0) - r') fun m hm => by
-      have := (mem_Ioc.1 hm).1
-      split_ifs <;> field_simp
-      ring]
-    rw [sum_sub_distrib, ← sum_filter, ← primesLE_eq]
-    simp [mul_comm]
 
 variable {K : Type} [Field K] [NumberField K]
 

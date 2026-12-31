@@ -17,16 +17,6 @@ variable {V ι : Type*} [SemilatticeInf V] {X Y : V} {s : Finset ι} {f : ι →
 
 @[simp] theorem meet_empty : meet X ∅ f = X := rfl
 
-theorem meet_insert [DecidableEq ι] (i : ι) : meet X (insert i s) f = meet X s f ⊓ f i := by
-  rw [meet, Finset.fold_insert_idem, inf_comm]; rfl
-
-theorem le_meet_iff : Y ≤ meet X s f ↔ Y ≤ X ∧ ∀ i ∈ s, Y ≤ f i :=
-  Finset.fold_op_rel_iff_and le_inf_iff
-
-theorem meet_le_base : meet X s f ≤ X := (le_meet_iff.1 le_rfl).1
-
-theorem meet_le {i : ι} (hi : i ∈ s) : meet X s f ≤ f i := (le_meet_iff.1 le_rfl).2 i hi
-
 end meet
 
 @[ext] structure Strip (G : Type) where

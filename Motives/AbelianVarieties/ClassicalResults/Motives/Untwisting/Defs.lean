@@ -74,8 +74,6 @@ def U1c : Prop :=
     ∃ F : IntermediateField ℚ Qbar, FiniteDimensional ℚ F ∧
       ∀ K : IntermediateField ℚ Qbar, FiniteDimensional ℚ K → F ≤ K → InVarietyOver K β
 
-def U3 : Prop := NumberFieldAbelianVarietyTheorems → ShtukaTheory.Abelian.Hodge ℓ → Untwist ℓ
-
 def U4 : Prop :=
   NumberFieldAbelianVarietyTheorems → ∀ (V : WeightOne ℓ) (m : ℕ) [NeZero m] (j : Qbar →+* PadicAlgCl ℓ)
     (β : GalQ → Matrix (Fin m) (Fin m) (PadicAlgCl ℓ)) (ϑ : GalQ → PadicAlgCl ℓ),
@@ -107,7 +105,5 @@ structure Known' : Prop where
   classicalTheorems : NumberFieldAbelianVarietyTheorems
   untwist : Untwist 2
   moduli : ∃ M : Moduli 2, M.Pairing ∧ M.HasCurves
-
-theorem Known'.of_known (u : U3 2) (K : ShtukaTheory.Abelian.AbelianVarietyHypotheses) : Known' := ⟨K.numberFieldTheorems, K.hodge.elim (u K.numberFieldTheorems), K.moduli⟩
 
 end AbelianMotives.ClassicalResults₂.Hodge

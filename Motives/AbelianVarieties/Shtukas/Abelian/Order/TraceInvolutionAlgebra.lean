@@ -229,8 +229,6 @@ def rightT : E →ₐ[K] Matrix (Fin n) (Fin n) K := .ofLinearMap
     map_smul' _ _ := by ext; simp [right_apply] }
   (by simp [right]) fun _ _ => by simp [← right_mul]
 
-theorem rightT_apply (d : E) : rightT e d = (right e d)ᵀ := rfl
-
 theorem gram_right (d : E) : (right e d)ᵀ * A.gram e = A.gram e * right e (A.dag d) :=
   A.gram_adj e fun x y => by simp only [LinearMap.mulRight_apply, A.daggerMul]; rw [mul_assoc, A.comm, mul_assoc]
 

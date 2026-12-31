@@ -16,8 +16,6 @@ def space (d : ℕ) (τ : sym g) (u : Fin g → ℂ) : Submodule ℂ ((Fin g →
   smul_mem' c f h := ⟨h.diff.const_smul c, fun j z => by simp only [Pi.smul_apply, h.one],
     fun j z => by simp only [Pi.smul_apply, h.tau, smul_eq_mul]; ring⟩
 
-theorem mem_space {d : ℕ} {u : Fin g → ℂ} {f : (Fin g → ℂ) → ℂ} : f ∈ space d τ u ↔ IsClassicalThetaFunction d τ u f := Iff.rfl
-
 theorem cl_mul {a b : ℕ} {u u' w : Fin g → ℂ} {f f' : (Fin g → ℂ) → ℂ} (h : a • u + b • u' = (a + b) • w)
     (hf : IsClassicalThetaFunction a τ u f) (hf' : IsClassicalThetaFunction b τ u' f') : IsClassicalThetaFunction (a + b) τ w (f * f') := by
   refine ⟨hf.diff.mul hf'.diff, fun j z => by simp only [Pi.mul_apply, hf.one, hf'.one], fun j z => ?_⟩

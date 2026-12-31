@@ -20,7 +20,10 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.DoublingTrivialisation
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.WeilPairingRiemannForm
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.Sections
-import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.RiemannRoch
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Polarisation.TensorPowerVanishing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.SectionsRankOfVanishing
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerFiniteOfEulerCharacteristic
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianEulerCharacteristicSquareStabilizerRank
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.Functoriality
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.LineBundleKernel
 
@@ -41,8 +44,5 @@ theorem stKernel : StKernel := kernel unif stFunctor weil_riemann
 theorem stKernelIs : StKernelIs := kernelIs line stPull unif stFunctor stKernel liouville
 
 theorem polarised : Polarised := polarised_of appellHumbert unif stFunctor stKernel stSections positive principal
-
-theorem thetaAlgebraic : ThetaAlgebraic :=
-  thetaAlgebraic_of unif stFunctor stSections (riemannRoch unif) stKernelIs stCount
 
 end AbelianMotives.ClassicalResults₂.AppellHumbert₂

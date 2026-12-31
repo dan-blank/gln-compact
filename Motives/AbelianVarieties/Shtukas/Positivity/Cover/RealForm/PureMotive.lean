@@ -68,27 +68,6 @@ theorem exists_isPoly {Γ W : Type} [Group Γ] [AddCommGroup W] [Module ℚ_[2] 
 section
 variable {W : Type} [AddCommGroup W] [Module ℚ_[2] W] [FiniteDimensional ℚ_[2] W] {R : Representation ℚ_[2] GalQ W}
 
-theorem charpoly_frobenius {p : ℕ} (hp : p.Prime) (unram : ∀ σ, IsInertia p σ → R σ = 1) {σ τ : GalQ} (f : IsFrobenius p σ)
-    (f' : IsFrobenius p τ) : (R τ).charpoly = (R σ).charpoly := by
-  obtain ⟨v, rfl, a⟩ := (AlgebraicPrime.isFrobenius_iff hp).1 f
-  obtain ⟨w, e, b⟩ := (AlgebraicPrime.isFrobenius_iff hp).1 f'
-  obtain ⟨g, rfl⟩ := AlgebraicPrime.exists_smul_eq e.symm
-  rw [← mul_inv_cancel_left (g * σ * g⁻¹) τ, map_mul, unram _ ((a.conj g).isInertia b).isInertia, mul_one, map_mul, map_mul]
-  exact LinearEquiv.charpoly_conj (LinearMap.GeneralLinearGroup.toLinearEquiv (R.asGroupHom g)) (R σ)
-
-theorem exists_poly (gal : IsGaloisRep R) (small : ∃ C : ℝ, ∀ᶠ p : ℕ in atTop, p.Prime → ∀ σ, IsFrobenius p σ →
-      Weights.Statement.SmallTrace (R σ) (C * (p : ℝ) ^ (1 : ℝ))) (dual : ∀ σ, R.character σ = χ₁ 2 σ ^ 2 * R.character σ⁻¹)
-    {p : ℕ} (good : Weights.Statement.Good 5 R p) : ∃ P : ℤ[X], (∀ z ∈ P.aroots ℂ, ‖z‖ = √p ^ 2) ∧
-    ∀ σ, IsFrobenius p σ → (R σ).charpoly = P.map (Int.castRingHom _) := by
-  obtain ⟨C, h⟩ := small
-  obtain ⟨σ, f⟩ := exists_isFrobenius good.1
-  have d := densityOne_of_eventually tendsto_primeVal ((tendsto_primeVal.eventually h).mono fun q h => h q.2)
-  have := AbelianMotives.ModelBaseHypothesis.mostPrimesBoundEveryPrime_holds 2 5 W R 1 gal ⟨zero_le_one, C, d⟩ p σ good f
-  rw [Real.rpow_one] at this
-  obtain ⟨P, k⟩ := exists_isPoly (ρ := R) (g := σ) (p := p) (χ₁ 2) dual (by rw [coe_χ₁, χ_frobenius good.1 good.2.2.1 f]) this
-  rw [Real.sq_sqrt p.cast_nonneg]
-  exact ⟨P, k.norm, fun τ f' => (charpoly_frobenius good.1 good.2.2.2 f f').trans k.eq⟩
-
 open GaussianFoundations.SlidingFunctions (SmallTraces InInertiaAt) in
 theorem exists_found {H : Subgroup GalQ} (o : IsOpen (H : Set GalQ)) (ρ : Representation ℚ_[2] H W)
     (cont : Weights.Statement.IsContinuous ρ)
@@ -303,12 +282,6 @@ theorem ind_small : ∃ C : ℝ, ∀ᶠ p : ℕ in atTop, p.Prime → ∀ σ, Is
   refine ⟨∑ c, a c, (character_ind m σ).trans (by simp [← e]), ?_⟩
   rw [Int.cast_sum, Finset.sum_mul]
   exact (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum fun c _ => le c)
-
-theorem poly_ind (hp : p.Prime) (hS : p ∉ m.V.S) : ∃ P : ℤ[X], (∀ z ∈ P.aroots ℂ, ‖z‖ = √p ^ 2) ∧
-    ∀ σ, IsFrobenius p σ → (ind m σ).charpoly = P.map (Int.castRingHom _) :=
-  exists_poly (isGaloisRep m) (ind_small m) (ind_dual m) (good m hp hS)
-
-theorem char_one : char m 1 = Module.finrank ℚ_[2] (Space m) := (trace_rep m 1).symm.trans (rep m).char_one
 
 instance : Nontrivial (Space m) := by
   have := (m.small index).nontrivial

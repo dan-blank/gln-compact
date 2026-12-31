@@ -28,8 +28,6 @@ variable [Finite X]
 
 theorem zero : S.OnChain A 0 := fun _ _ _ h _ => (S.coneFlat_chart h).zero_mem
 
-theorem whole (b : ℝ) : S.OnChain A (S.whole X b) := fun _ _ _ h _ => ⟨_, (S.whole_eq_chart h b).symm⟩
-
 theorem add (a : S.OnChain A y) (b : S.OnChain A z) : S.OnChain A (y + z) :=
   fun ι _ q h k => (S.coneFlat_chart h).add_mem_cone₂ (a ι q h k) (b ι q h k)
 

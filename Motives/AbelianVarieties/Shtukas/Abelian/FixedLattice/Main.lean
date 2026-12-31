@@ -49,9 +49,4 @@ theorem positiveAt {W : HeightedPlaceSystem} {m : Positive.Motive} (h : m.IsPosi
   exact vec ⟨⟨.of_forall fun _ => p, .of_forall fun _ => n, .const _⟩, .of_forall fun _ => f, k.mono fun _ => And.right,
     k.mono fun i k => by rw [Preworld.prime_eq_mover_smul k.1, Spot.prime_of₂]⟩ (.const 0)
 
-theorem fixed [StateTheory] [ElementFunctorNoiseTheory] [HeightAverageLaws] {W : HeightedPlaceSystem} [W.HasShtukas] [W.HasSpeed] (hM : M.Pairing)
-    (pos : ∀ m : Positive.Motive, m.IsPositive W) {I : Index} {a : I → D.primes} (ha : I.HasSize (fun i => (D.v (a i)).p) 1)
-    (t : D.Traces W a) : D.Fixed W a :=
-  fixed_of_positiveAt D hM (fun a => positiveAt (pos (motive D a)) (D.isPrime a) (D.good a) (D.frob a)) ha t
-
 end ShtukaTheory.Abelian.Fixed

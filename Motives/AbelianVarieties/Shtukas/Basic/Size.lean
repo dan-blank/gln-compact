@@ -61,15 +61,6 @@ theorem saturated {α : I → Sort*} {P : ℕ → ∀ i, α i → Prop}
   obtain ⟨n, t, e⟩ := I.diagonal (P := fun n i => ∀ k ≤ n, P k i (x n i)) fun n => (Set.finite_Iic n).eventually_all.2 (hx n)
   exact ⟨fun i => x (n i) i, fun k => by filter_upwards [t.eventually_ge_atTop k, e] with i a b using b _ le_rfl k a⟩
 
-theorem saturated' {κ : Type*} [Countable κ] {α : I → Sort*} {P : κ → ∀ i, α i → Prop}
-    (h : ∀ s : Finset κ, ∃ x : ∀ i, α i, ∀ k ∈ s, ∀ᶠ i in I.𝒰, P k i (x i)) :
-    ∃ x : ∀ i, α i, ∀ k, ∀ᶠ i in I.𝒰, P k i (x i) := by
-  obtain ⟨f, hf⟩ := exists_injective_nat κ
-  obtain ⟨x, hx⟩ := I.saturated (P := fun n i x => ∀ k, f k = n → P k i x) fun n => by
-    obtain ⟨x, hx⟩ := h ((Finset.Iic n).preimage f hf.injOn)
-    exact ⟨x, fun m hm => ((eventually_all_finset _).2 hx).mono fun i hi k e => hi k (by simpa [e])⟩
-  exact ⟨x, fun k => (hx (f k)).mono fun i hi => hi k rfl⟩
-
 theorem diagonal_pos {P : ℝ → I → Prop} (h : ∀ ε > 0, ∀ᶠ i in I.𝒰, P ε i) :
     ∃ ε : I → ℝ, (∀ i, 0 < ε i) ∧ Tendsto ε I.𝒰 (𝓝 0) ∧ ∀ᶠ i in I.𝒰, P (ε i) i := by
   obtain ⟨n, t, e⟩ := I.diagonal fun n : ℕ => h (1 / (n + 1)) (by positivity)
@@ -100,25 +91,9 @@ theorem tendsto (h : I.Bounded f) : Tendsto f I.𝒰 (𝓝 (I.lim f)) := by
   exact tendsto_nhds_limUnder ⟨a, ha⟩
 theorem const (a : ℝ) : I.Bounded fun _ => a := of_tendsto tendsto_const_nhds
 theorem add (h : I.Bounded f) (k : I.Bounded g) : I.Bounded fun i => f i + g i := of_tendsto (h.tendsto.add k.tendsto)
-theorem sub (h : I.Bounded f) (k : I.Bounded g) : I.Bounded fun i => f i - g i := of_tendsto (h.tendsto.sub k.tendsto)
 theorem mul (h : I.Bounded f) (k : I.Bounded g) : I.Bounded fun i => f i * g i := of_tendsto (h.tendsto.mul k.tendsto)
-theorem neg (h : I.Bounded f) : I.Bounded fun i => -f i := of_tendsto h.tendsto.neg
-theorem of_le (h : I.Bounded g) (le : ∀ᶠ i in I.𝒰, |f i| ≤ g i) : I.Bounded f :=
-  h.imp fun _ h => by filter_upwards [h, le] with i a b using b.trans ((le_abs_self _).trans a)
-theorem lim_add (h : I.Bounded f) (k : I.Bounded g) : I.lim (fun i => f i + g i) = I.lim f + I.lim g :=
-  lim_eq (h.tendsto.add k.tendsto)
-theorem lim_sub (h : I.Bounded f) (k : I.Bounded g) : I.lim (fun i => f i - g i) = I.lim f - I.lim g :=
-  lim_eq (h.tendsto.sub k.tendsto)
-theorem lim_mul (h : I.Bounded f) (k : I.Bounded g) : I.lim (fun i => f i * g i) = I.lim f * I.lim g :=
-  lim_eq (h.tendsto.mul k.tendsto)
 theorem lim_const_mul (h : I.Bounded f) (c : ℝ) : I.lim (fun i => c * f i) = c * I.lim f := lim_eq (h.tendsto.const_mul c)
-theorem lim_le_lim (h : I.Bounded f) (k : I.Bounded g) (le : ∀ᶠ i in I.𝒰, f i ≤ g i) : I.lim f ≤ I.lim g :=
-  le_of_tendsto_of_tendsto h.tendsto k.tendsto le
 end Bounded
-
-theorem le_or_tendsto (f : I → ℝ) : (∃ C, ∀ᶠ i in I.𝒰, f i ≤ C) ∨ Tendsto f I.𝒰 atTop :=
-  or_iff_not_imp_left.2 fun h => tendsto_atTop.2 fun C =>
-    (Ultrafilter.eventually_not.2 fun k => h ⟨C, k⟩).mono fun _ => le_of_not_ge
 
 namespace SizeLE
 theorem mono (h : I.SizeLE m a) (le : a ≤ b) : I.SizeLE m b := fun c hc => h c (le.trans_lt hc)
@@ -166,8 +141,6 @@ theorem prod {κ : Type*} {s : Finset κ} {m : κ → I → ℝ} {a : κ → ℝ
     simpa only [Finset.sum_cons, Finset.prod_cons] using (h k (by simp)).mul (ih fun j hj => h j (by simp [hj]))
 theorem tendsto_zero (h : I.SizeLE m a) (lt : a < 0) : Tendsto m I.𝒰 (𝓝 0) :=
   squeeze_zero_norm' (h (a / 2) (by linarith)) (tendsto_exp_atBot.comp (I.tendsto.const_mul_atTop_of_neg (by linarith)))
-theorem int_eq_zero {m : I → ℤ} (h : I.SizeLE (fun i => m i) a) (lt : a < 0) : ∀ᶠ i in I.𝒰, m i = 0 :=
-  (h.eventually_lt lt).mono fun i e => Int.abs_lt_one_iff.1 (by rw [zero_mul, exp_zero] at e; exact_mod_cast e)
 theorem moderate (h : I.SizeLE m a) : I.Moderate m := ⟨a, h⟩
 theorem mul_negligible (h : I.SizeLE m a) (k : I.Negligible m') : I.SizeLE (fun i => m i * m' i) a := by simpa using h.mul k
 theorem negligible_mul (h : I.SizeLE m a) (k : I.Negligible m') : I.SizeLE (fun i => m' i * m i) a := by
@@ -176,8 +149,6 @@ end SizeLE
 
 theorem Negligible.mul (h : I.Negligible m) (k : I.Negligible m') : I.Negligible fun i => m i * m' i := SizeLE.mul_negligible h k
 theorem Negligible.pow (h : I.Negligible m) (k : ℕ) : I.Negligible fun i => m i ^ k := by simpa using SizeLE.pow h k
-theorem Bounded.negligible (h : I.Bounded m) : I.Negligible m := h.elim fun C h => (SizeLE.const C).of_le h
-
 theorem not_sizeLE : ¬ I.SizeLE m a ↔ ∃ b > a, ∀ᶠ i in I.𝒰, exp (b * I.U i) < |m i| := by
   simp [SizeLE]
 
@@ -191,7 +162,6 @@ theorem eventually_gt (h : I.HasSize m a) (lt : b < a) : ∀ᶠ i in I.𝒰, exp
 theorem sizeLE (h : I.HasSize m a) : I.SizeLE m a := fun b hb => by
   filter_upwards [h.pos, h.eventually_lt hb] with i p e using (abs_of_pos p).trans_le e.le
 theorem moderate (h : I.HasSize m a) : I.Moderate m := ⟨a, h.sizeLE⟩
-theorem unique (h : I.HasSize m a) (k : I.HasSize m b) : a = b := tendsto_nhds_unique h.tendsto k.tendsto
 theorem congr (h : I.HasSize m a) (e : ∀ᶠ i in I.𝒰, m i = m' i) : I.HasSize m' a :=
   ⟨by filter_upwards [h.pos, e] with i p e using e ▸ p, h.tendsto.congr' (e.mono fun i e => by simp [e])⟩
 theorem cast (h : I.HasSize m a) (e : ∀ i, m i = m' i) (e' : a = b) : I.HasSize m' b := e' ▸ h.congr (.of_forall e)
@@ -400,14 +370,6 @@ theorem hasSize_digits {L : ℝ} (hL : 1 < L) (h : 0 ≤ a) : I.HasSize (fun i =
     ((SizeLE.exp a).of_le (.of_forall fun i => (abs_of_pos (by positivity)).trans_le (pow_digits_le hL h i)))
 theorem modulus_digits {L : ℝ} (hL : 1 < L) (a : ℝ) : I.Modulus (I.digits L a) :=
   (Modulus.of_moderate hL (hasSize_digits hL (abs_nonneg a)).moderate).mono (digits_mono hL (le_abs_self a))
-
-theorem exists_gt_moduli {P : I → ℕ → Prop} (h : ∀ n, I.Modulus n → ∀ᶠ i in I.𝒰, P i (n i)) :
-    ∃ N : I → ℕ, (∀ n, I.Modulus n → ∀ᶠ i in I.𝒰, n i ≤ N i) ∧ ∀ᶠ i in I.𝒰, P i (N i) := by
-  obtain ⟨k, t, e⟩ := I.diagonal fun k : ℕ => h (fun i => ⌊k * I.U i⌋₊)
-    ⟨k, .of_forall fun i => Nat.floor_le (mul_nonneg k.cast_nonneg (I.U_nonneg i))⟩
-  refine ⟨fun i => ⌊k i * I.U i⌋₊, fun n ⟨C, hn⟩ => ?_, e.mono fun i e => e _ le_rfl⟩
-  filter_upwards [hn, t.eventually_ge_atTop ⌈C⌉₊] with i x y
-  exact Nat.le_floor (x.trans (mul_le_mul_of_nonneg_right (Nat.ceil_le.1 y) (I.U_nonneg i)))
 
 namespace Sample
 variable {Ω Ω' : I → Type}

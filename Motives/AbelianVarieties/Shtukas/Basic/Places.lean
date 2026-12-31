@@ -81,17 +81,10 @@ instance isZeroOrProbability_above : IsZeroOrProbabilityMeasure (W.above p) := b
 
 instance nonempty_place : Nonempty W.Place := nonempty_of_isProbabilityMeasure (W.above 0)
 
-theorem exists_char_eq (h : p = 0 ∨ p.Prime) : ∃ ω, W.char ω = p :=
-  have := W.isProbability_above h
-  (W.ae_above p).exists
-
 theorem volume_eq_sum_above : (volume : Measure W.Place) = .sum W.above := by
   have := Measure.restrict_iUnion (μ := (volume : Measure W.Place)) (s := fun p => {ω | W.char ω = p})
     (fun p q ne => Set.disjoint_left.2 fun _ a b => ne (a.symm.trans b)) fun p => W.measurableSet_char (· = p)
   rwa [show ⋃ p, {ω | W.char ω = p} = .univ by ext; simp, Measure.restrict_univ] at this
-
-theorem volume_eq_tsum_above (A : Set W.Place) : volume A = ∑' p, W.above p A := by
-  rw [← Measure.sum_apply_of_countable, ← volume_eq_sum_above]
 
 theorem withDensity_char (c : ℕ → ℝ≥0∞) (A : Set W.Place) :
     (volume.withDensity fun ω => c (W.char ω)) A = ∑' p, c p * W.above p A := by
@@ -128,18 +121,11 @@ theorem integral_weighted (f : W.Place → ℝ) : ∫ ω, f ω ∂W.weighted w =
 theorem integral_comp_pri_of_measurable {f : AlgebraicPrime → ℝ} (hf : Measurable f) : ∫ ω, f (W.pri ω) = ∫ v, f v := by
   rw [← W.measurePreserving_underlyingPrime.map_eq, integral_map W.measurable_underlyingPrime.aemeasurable hf.aestronglyMeasurable]
 
-theorem integral_weighted_prime {f : AlgebraicPrime → ℝ} (hf : Measurable f) : ∫ ω, f (W.pri ω) ∂W.weighted w = ∫ v, f v ∂w.law := by
-  rw [← (W.measurePreserving_prime_weighted w).map_eq, integral_map W.measurable_underlyingPrime.aemeasurable hf.aestronglyMeasurable]
-
 variable {w} {w' : Weight}
 
 theorem weighted_le_volume {c : ℝ} (h : ∀ v, w.d v ≤ c) : W.weighted w ≤ ENNReal.ofReal c • volume := by
   rw [← withDensity_const]
   exact withDensity_mono (.of_forall fun _ => ENNReal.ofReal_le_ofReal (h _))
-
-theorem weighted_le_weighted {c : ℝ} (h : ∀ v, w.d v ≤ c * w'.d v) : W.weighted w ≤ ENNReal.ofReal c • W.weighted w' := by
-  rw [Preworld.weighted, Preworld.weighted, ← withDensity_smul' _ _ ENNReal.ofReal_ne_top]
-  exact withDensity_mono (.of_forall fun _ => (ENNReal.ofReal_le_ofReal (h _)).trans_eq (ENNReal.ofReal_mul' (w'.nonneg _)))
 
 theorem weighted_le_sum {S : Finset ℕ} {c : ℕ → ℝ} (h : ∀ v, w.d v ≠ 0 → v.p ∈ S ∧ w.d v ≤ c v.p) (A : Set W.Place) :
     W.weighted w A ≤ ∑ p ∈ S, .ofReal (c p) * W.above p A := by
@@ -177,14 +163,6 @@ theorem anchored_apply (o : IsOpen (H : Set GalQ)) (A : Set W.Place) :
 theorem anchored_le_above (H : Subgroup GalQ) (v : Spot) : W.anchored H v ≤ (H.index : ℝ≥0∞) • W.above v.p :=
   fun A => mul_le_mul_right (Measure.restrict_le_self (μ := W.above v.p) A) (H.index : ℝ≥0∞)
 
-theorem anchored_le_volume (H : Subgroup GalQ) (v : Spot) : W.anchored H v ≤ (H.index : ℝ≥0∞) • volume :=
-  fun A => (W.anchored_le_above H v A).trans (mul_le_mul_right (W.above_le_volume v.p A) (H.index : ℝ≥0∞))
-
-theorem anchored_le_anchored (le : H ≤ H') (v : Spot) : W.anchored H v ≤ (H.relIndex H' : ℝ≥0∞) • W.anchored H' v := by
-  rw [Preworld.anchored, Preworld.anchored, smul_smul, ← Nat.cast_mul, Subgroup.relIndex_mul_index le]
-  exact fun A => mul_le_mul_right (Measure.restrict_mono (μ := W.above v.p) (s := {ω | W.mover v ω ∈ H})
-    (s' := {ω | W.mover v ω ∈ H'}) (fun _ h => le h) le_rfl A) (H.index : ℝ≥0∞)
-
 theorem ae_anchored (o : IsOpen (H : Set GalQ)) (v : Spot) : ∀ᵐ ω ∂W.anchored H v, W.char ω = v.p ∧ W.mover v ω ∈ H :=
   Measure.ae_smul_measure ((ae_restrict_of_ae (W.ae_above v.p)).and (ae_restrict_mem (W.measurableSet_mover v o))) _
 
@@ -199,9 +177,6 @@ theorem isProbability_anchored (o : IsOpen (H : Set GalQ)) (h : v.p = 0 ∨ v.p.
 
 instance isFinite_anchored : IsFiniteMeasure (W.anchored H v) :=
   ⟨(W.anchored_le_above H v _).trans_lt (ENNReal.mul_lt_top (ENNReal.natCast_lt_top _) (measure_lt_top _ _))⟩
-
-theorem anchored_mul {g : GalQ} (hg : g ∈ H) : W.anchored H ⟨v.p, g * v.g⟩ = W.anchored H v := by
-  simp [Preworld.anchored, Preworld.mover, ← mul_assoc, H.mul_mem_cancel_right (H.inv_mem hg)]
 
 end HeightedPlaceSystem
 end ShtukaTheory

@@ -82,30 +82,6 @@ theorem IsLattice.bdd_id (h : φ.IsLattice Y) : φ.Bdd Y Y (fun _ => .id) 0 :=
 theorem IsLattice.state (h : φ.IsLattice Y) (hn : I.Modulus n) (le : t ≤ n) : φ.State fun i => Y i (n i) (t i) :=
   (h.box n t hn le).toState
 
-def IsQuasiIntegralElement (φ : Fibre I S) (Y : ∀ i, (S i).Boxes R M) (x : I → M) (a : ℝ) : Prop :=
-  φ.IsQuasiIntegralBounded (fun i => (S i).β R) Y (fun i => .toSpanSingleton R M (x i)) a
-
-theorem qVec_iff : φ.IsQuasiIntegralElement Y v a ↔ ∃ m b, I.IntSize m b ∧ φ.Vec Y (fun i => m i • v i) (a + b) :=
-  exists₂_congr fun m _ => and_congr_right fun _ =>
-    ⟨fun h => h.cast (fun i c => smul_comm (m i) c (v i)) le_rfl, fun h => Bdd.cast h (fun i c => smul_comm c (m i) (v i)) le_rfl⟩
-
-theorem Bdd.qBdd (h : φ.Bdd Y Y' f a) : φ.IsQuasiIntegralBounded Y Y' f a :=
-  ⟨fun _ => 1, 0, intSize_const one_ne_zero, h.cast (by simp) (by simp)⟩
-
-theorem IsQuasiIntegralBounded.cast (h : φ.IsQuasiIntegralBounded Y Y' f a) (e : ∀ i x, f i x = f' i x) (le : a ≤ b) : φ.IsQuasiIntegralBounded Y Y' f' b :=
-  let ⟨m, c, s, h⟩ := h; ⟨m, c, s, h.cast (by simp [e]) (by simpa)⟩
-
-theorem IsQuasiIntegralBounded.mono (h : φ.IsQuasiIntegralBounded Y Y' f a) (le : a ≤ b) : φ.IsQuasiIntegralBounded Y Y' f b := h.cast (fun _ _ => rfl) le
-
-theorem IsQuasiIntegralBounded.neg (h : φ.IsQuasiIntegralBounded Y Y' f a) : φ.IsQuasiIntegralBounded Y Y' (fun i => -f i) a :=
-  let ⟨m, c, s, h⟩ := h; ⟨m, c, s, h.neg.cast (by simp) le_rfl⟩
-
-theorem IsQuasiIntegralBounded.congr_null (h : φ.IsQuasiIntegralBounded Y Y' f a) (e : I.Null R fun i => f i - f' i) : φ.IsQuasiIntegralBounded Y Y' f' a :=
-  let ⟨m, c, s, h⟩ := h; ⟨m, c, s, h.congr_null ((e.zsmul m).of_eq fun _ => smul_sub ..)⟩
-
-theorem IsQuasiIntegralBounded.of_zsmul (h : φ.IsQuasiIntegralBounded Y Y' (fun i => m i • f i) a) (s : I.IntSize m b) : φ.IsQuasiIntegralBounded Y Y' f (a - b) :=
-  let ⟨_, _, s', h⟩ := h; ⟨_, _, s'.int_mul s, h.cast (by simp [mul_smul]) (by linarith)⟩
-
 variable [StateTheory] [ElementFunctorNoiseTheory] [Module.Free R M] [Module.Free R M']
   [Module.Free R M''] [Module.Finite R M''] {x y : φ.Hat R M} {A B : AddSubgroup (φ.Hat R M)}
 
@@ -291,8 +267,6 @@ theorem hdim_sup_le_add : φ.hdim (A ⊔ B) ≤ φ.hdim A + φ.hdim B := by lina
 
 omit q
 
-theorem eq_bot (h : φ.hdim A ≤ 0) : A = ⊥ := (p.lattice.inside_bot.eq_of_le_of_hdim_le p bot_le (by simpa)).symm
-
 theorem hdim_le_finrank_mul_of_le_range (f : I → M' →ₗ[R] M) (h0 : 0 ≤ τ) (le : A ≤ φ.ball Y τ) (r : A ≤ (φ.act f).range) :
     φ.hdim A ≤ Module.finrank R M' * τ := by
   obtain ⟨n, s⟩ := I.exists_powSize R h0
@@ -381,14 +355,6 @@ theorem cancel {c : ℝ} (h : φ.Bdd Y Y' (fun i => m i • f i) a) (k : φ.Bdd 
   (ElementFunctorNoiseTheory.bdd_iff l l').2 fun _ x hx => l'.balls.cancel s (k.mem l l' hx)
     (l'.mem_of_le (act_zsmul m f x ▸ h.mem l l' hx) (by linarith))
 
-theorem of_pow_smul (h : φ.Bdd Y Y' (fun i => (Adic.L R : ℤ) ^ n i • f i) a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y')
-    (s : I.PowSize R n ν) : φ.Bdd Y Y' f (a - ν) :=
-  (ElementFunctorNoiseTheory.bdd_iff l l').2 fun τ x hx => by
-    have := h.mem l l' hx
-    rw [act_zsmul] at this
-    obtain ⟨y, hy, e⟩ := l'.balls.div s this (proj_pow_smul ..)
-    exact l'.mem_of_le (smul_injective s.intSize_pow e ▸ hy) (by linarith)
-
 theorem null (h : φ.Bdd Y Y' f a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') (neg : a < 0) : I.Null R f :=
   l.balls.null (neg_pos.2 neg) fun _ hx => l'.eq_zero_of_nonpos (h.mem l l' hx) (by simp)
 
@@ -400,12 +366,6 @@ theorem of_forall_gt (h : ∀ b > a, φ.Bdd Y Y' f b) (l : φ.IsLattice Y) (l' :
   (ElementFunctorNoiseTheory.bdd_iff l l').2 fun τ x hx => l'.balls.le_of_forall ((l.inside τ).map l' (h _ (lt_add_one a)))
     (fun ε pos => AddSubgroup.map_le_iff_le_comap.2 fun _ hy =>
       add_assoc τ a ε ▸ (h (a + ε) (by linarith)).mem l l' hy) ⟨x, hx, rfl⟩
-
-theorem exists_least (h : φ.Bdd Y Y' f a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') (ne : ¬ I.Null R f) :
-    ∃ c ≥ 0, ∀ b, φ.Bdd Y Y' f b ↔ c ≤ b := by
-  have lo (b) (k : φ.Bdd Y Y' f b) : 0 ≤ b := not_lt.1 fun lt => ne (k.null l l' lt)
-  refine ⟨sInf {b | φ.Bdd Y Y' f b}, le_csInf ⟨a, h⟩ lo, fun b => ⟨fun k => csInf_le ⟨0, lo⟩ k, mono ?_⟩⟩
-  exact of_forall_gt (fun b lt => let ⟨_, k, lt⟩ := exists_lt_of_csInf_lt ⟨a, h⟩ lt; mono k lt.le) l l'
 
 end Bdd
 
@@ -421,12 +381,6 @@ private theorem pull (h : φ.Vec Y (fun i => m i • v i) a) :
 theorem of_zsmul (h : φ.Vec Y (fun i => m i • v i) a) (l : φ.IsLattice Y) (s : I.IntSize m 0) : φ.Vec Y v a :=
   h.pull.of_zsmul (isLattice_β R) l s
 
-theorem cancel {c : ℝ} (h : φ.Vec Y (fun i => m i • v i) a) (k : φ.Vec Y v c) (l : φ.IsLattice Y) (s : I.IntSize m b) :
-    φ.Vec Y v (a - b) := h.pull.cancel k (isLattice_β R) l s
-
-theorem of_pow_smul (h : φ.Vec Y (fun i => (Adic.L R : ℤ) ^ n i • v i) a) (l : φ.IsLattice Y) (s : I.PowSize R n ν) :
-    φ.Vec Y v (a - ν) := h.pull.of_pow_smul (isLattice_β R) l s
-
 theorem null (h : φ.Vec Y v a) (l : φ.IsLattice Y) (neg : a < 0) : I.Null R v := by
   simpa using (Bdd.null h (isLattice_β R) l neg).apply fun _ => 1
 
@@ -437,9 +391,6 @@ theorem null_of_mem (h : φ.Vec Y v a) (l : φ.IsLattice Y) (s : I.PowSize R n �
 
 theorem of_forall_gt (h : ∀ b > a, φ.Vec Y v b) (l : φ.IsLattice Y) : φ.Vec Y v a := Bdd.of_forall_gt h (isLattice_β R) l
 
-theorem exists_least (h : φ.Vec Y v a) (l : φ.IsLattice Y) (ne : ¬ I.Null R v) : ∃ c ≥ 0, ∀ b, φ.Vec Y v b ↔ c ≤ b :=
-  Bdd.exists_least h (isLattice_β R) l fun z => ne (by simpa using z.apply fun _ => 1)
-
 end Vec
 
 theorem vec_intCast (s : I.SizeLE (fun i => m i) a) : φ.Vec (fun i => (S i).β R) (fun i => (m i : R)) a :=
@@ -449,58 +400,6 @@ theorem vec_β_iff {x : I → R} : φ.Vec (fun i => (S i).β R) x a ↔
     ∃ d u : I → ℤ, (∀ i, 0 < d i) ∧ I.IntSize d 0 ∧ I.SizeLE (fun i => u i) a ∧ I.Null R fun i => (d i : R) * x i - u i :=
   ⟨ElementFunctorNoiseTheory.fraction, fun ⟨_, _, _, sd, su, z⟩ =>
     Vec.of_zsmul ((vec_intCast su).congr_null (z.neg.of_eq (by simp))) (isLattice_β R) sd⟩
-
-namespace IsQuasiIntegralBounded
-
-theorem bdd (h : φ.IsQuasiIntegralBounded Y Y' f a) (k : φ.Bdd Y Y' f b) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') : φ.Bdd Y Y' f a :=
-  let ⟨_, _, s, h⟩ := h; (h.cancel k l l' s).mono (by simp)
-
-theorem zsmul (h : φ.IsQuasiIntegralBounded Y Y' f a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') (s : I.SizeLE (fun i => m i) b) :
-    φ.IsQuasiIntegralBounded Y Y' (fun i => m i • f i) (a + b) :=
-  let ⟨k, c, s', h⟩ := h; ⟨k, c, s', (h.zsmul l l' s).cast (fun i x => smul_comm (m i) (k i) (f i x)) (by linarith)⟩
-
-theorem add (h : φ.IsQuasiIntegralBounded Y Y' f a) (k : φ.IsQuasiIntegralBounded Y Y' f' a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') :
-    φ.IsQuasiIntegralBounded Y Y' (fun i => f i + f' i) a := by
-  obtain ⟨m, b, s, h⟩ := h
-  obtain ⟨m', b', s', k⟩ := k
-  exact ⟨_, _, s.int_mul s', ((h.zsmul l l' s'.int_sizeLE).add ((k.zsmul l l' s.int_sizeLE).mono (by linarith))).cast
-    (fun i x => by simp [mul_smul, smul_comm (m i)]) (by linarith)⟩
-
-theorem sub (h : φ.IsQuasiIntegralBounded Y Y' f a) (k : φ.IsQuasiIntegralBounded Y Y' f' a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') :
-    φ.IsQuasiIntegralBounded Y Y' (fun i => f i - f' i) a := by simpa only [sub_eq_add_neg] using h.add k.neg l l'
-
-theorem sum {ι : Type*} {s : Finset ι} {f : ι → I → M →ₗ[R] M'} (h : ∀ k ∈ s, φ.IsQuasiIntegralBounded Y Y' (f k) a) (l : φ.IsLattice Y)
-    (l' : φ.IsLattice Y') : φ.IsQuasiIntegralBounded Y Y' (fun i => ∑ k ∈ s, f k i) a := by
-  rw [← Finset.sum_fn]
-  exact Finset.sum_induction f (φ.IsQuasiIntegralBounded Y Y' · a) (fun _ _ p q => p.add q l l') Bdd.zero.qBdd h
-
-theorem comp (k : φ.IsQuasiIntegralBounded Y' Y'' g b) (h : φ.IsQuasiIntegralBounded Y Y' f a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y')
-    (l'' : φ.IsLattice Y'') : φ.IsQuasiIntegralBounded Y Y'' (fun i => g i ∘ₗ f i) (a + b) := by
-  obtain ⟨m, c, s, h⟩ := h
-  obtain ⟨m', c', s', k⟩ := k
-  exact ⟨_, _, s.int_mul s', (k.comp h l l' l'').cast (fun i x => by simp [mul_smul, smul_comm (m i)]) (by linarith)⟩
-
-theorem vec (h : φ.IsQuasiIntegralBounded Y Y' f b) (hv : φ.IsQuasiIntegralElement Y v a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') :
-    φ.IsQuasiIntegralElement Y' (fun i => f i (v i)) (a + b) := (h.comp hv (isLattice_β R) l l').cast (by simp) le_rfl
-
-theorem of_forall_gt (h : ∀ b > a, φ.IsQuasiIntegralBounded Y Y' f b) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') : φ.IsQuasiIntegralBounded Y Y' f a := by
-  obtain ⟨m, c, s, k⟩ := h _ (lt_add_one a)
-  exact ⟨m, c, s, Bdd.of_forall_gt (fun b lt =>
-    (((h (b - c) (by linarith)).zsmul l l' s.int_sizeLE).bdd k l l').mono (by simp)) l l'⟩
-
-theorem exists_least (h : φ.IsQuasiIntegralBounded Y Y' f a) (l : φ.IsLattice Y) (l' : φ.IsLattice Y') (ne : ¬ I.Null R f) :
-    ∃ c, ∀ b, φ.IsQuasiIntegralBounded Y Y' f b ↔ c ≤ b := by
-  obtain ⟨m, d, s, k⟩ := h
-  obtain ⟨c, -, e⟩ := k.exists_least l l' fun z => ne (z.of_zsmul s)
-  exact ⟨c - d, fun b => ⟨fun h => by linarith [(e _).1 ((h.zsmul l l' s.int_sizeLE).bdd k l l')],
-    fun le => ⟨m, d, s, (e _).2 (by linarith)⟩⟩⟩
-
-theorem closed (h : φ.IsQuasiIntegralBounded Y Y' f a) (l' : φ.IsLattice Y') : φ.Closed Y f :=
-  let ⟨m, b, s, h⟩ := h
-  ⟨M', _, _, ‹_›, ‹_›, Y', _, _, l', h, ⟨fun i => m i • .id, Null.zero.of_eq fun _ => by ext; simp⟩,
-    fun _ => .id, m, b, s, Null.zero.of_eq (by simp)⟩
-
-end IsQuasiIntegralBounded
 
 theorem Inside.inf_closed (p : φ.Inside Y A) (c : φ.Closed Y f) : φ.Inside Y (A ⊓ (φ.act f).ker) := by
   obtain ⟨P, _, _, _, _, Z, g, a, l, hg, ⟨h, e⟩, h', m, b, s, e'⟩ := c

@@ -1,4 +1,8 @@
-import AbelianVarieties.EffectiveTheta.Theta.Main
+import AbelianVarieties.EffectiveTheta.Equations.Main
+import AbelianVarieties.EffectiveTheta.Tangent.Main
+import AbelianVarieties.EffectiveTheta.Torsion.Dense
+import AbelianVarieties.EffectiveTheta.Torsion.TangentKernel
+import AbelianVarieties.EffectiveTheta.Torsion.Rational
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.ThetaConstantDescent
 

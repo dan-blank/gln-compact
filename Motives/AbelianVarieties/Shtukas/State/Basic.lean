@@ -31,9 +31,6 @@ variable {L : I → Type} [∀ i, CompleteLattice (L i)] [∀ i, GaussianFoundat
 
 theorem Normed.zero : I.Normed (L := L) fun _ => 0 := ⟨0, by simp⟩
 
-theorem Normed.add : I.Normed y → I.Normed z → I.Normed fun i => (y i + z i)
-  | ⟨a, h⟩, ⟨b, k⟩ => ⟨a + b, by filter_upwards [h, k] with i h k; linarith [GaussianFoundations.Flag.norm_add_le (y i) (z i)]⟩
-
 theorem Normed.smul {c : ℝ} (hc : 0 ≤ c) : I.Normed y → I.Normed fun i => ((c : ℝ) • y i)
   | ⟨a, h⟩ => ⟨c * a, h.mono fun i h => by rw [GaussianFoundations.Flag.norm_smul _ hc, mul_assoc]; gcongr⟩
 
@@ -116,14 +113,6 @@ theorem Same.trans (h : φ.Same y z) (k : φ.Same z w) : φ.Same y w :=
 
 theorem IsSum.symm (h : φ.IsSum y z w) : φ.IsSum z y w := by simpa only [IsSum, FiniteCoverTheory.Flags.coneAdd_comm₂] using h
 
-theorem IsSum.same (h : φ.IsSum y z w) (k : φ.IsSum y z w₁) : φ.Same w w₁ :=
-  Close.of_le (φ := φ) h k fun _ _ => dist_triangle_left ..
-
-theorem IsSum.congr (h : φ.IsSum y z w) (ey : φ.Same y y₁) (ez : φ.Same z z₁) (ew : φ.Same w w₁) :
-    φ.IsSum y₁ z₁ w₁ :=
-  Close.of_le (φ := φ) (Close.of_le (φ := φ) (Close.of_le (φ := φ) ey ez fun _ _ => dist_coneAdd_le₂ ..) h
-    fun _ _ => dist_triangle_left ..) ew fun _ _ => dist_triangle ..
-
 variable [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
 
 theorem Same.of_dist (h : ∀ ε > 0, ∀ᶠ i in I.𝒰, dist (y i) (z i) ≤ ε * √(I.U i)) : φ.Same y z :=
@@ -147,14 +136,6 @@ theorem Same.oplus [∀ i, Finite (Ω' i)] [∀ i, Nonempty (Ω' i)] (h : φ.Sam
     φ.Same (fun i => (S i).oplus (y i) (y' i)) fun i => (S i).oplus (z i) (z' i) :=
   Close.of_le (φ := φ) h h' fun c i => by
     simpa only [System.Hom.flag_oplus _ _ _ (φ.base i)] using System.dist_oplus_le ..
-
-theorem IsSum.smul (h : φ.IsSum y z w) (t : ℝ) :
-    φ.IsSum (fun i => ((t : ℝ) • y i)) (fun i => ((t : ℝ) • z i)) fun i => ((t : ℝ) • w i) := by
-  simpa only [IsSum, Close, System.Hom.flag_dil, flag_smul_add] using Close.smul (φ := φ) h t
-
-theorem IsSum.move (h : φ.IsSum y z w) (e : ∀ i, Ω i ≃ Ω' i) :
-    φ.IsSum (fun i => (S i).move (e i) (y i)) (fun i => (S i).move (e i) (z i)) fun i => (S i).move (e i) (w i) := by
-  simpa only [IsSum, System.Hom.flag_move, ← System.move_add₃, System.dist_move] using h
 
 theorem dist_red_mono (φ : Fibre I S) {c c' : ℝ} (hc : 0 < c) (le : c ≤ c') (i : I) (y z : (S i).Flag (Ω i)) :
     dist ((φ.red c i).flag y) ((φ.red c i).flag z) ≤ dist ((φ.red c' i).flag y) ((φ.red c' i).flag z) := by
@@ -221,21 +202,6 @@ theorem pairing_self (φ : Fibre I S) (y : ∀ i, (S i).Flag (Ω i)) :
 theorem pairing_move (φ : Fibre I S) (e : ∀ i, Ω i ≃ Ω' i) (y z : ∀ i, (S i).Flag (Ω i)) :
     φ.pairing (fun i => (S i).move (e i) (y i)) (fun i => (S i).move (e i) (z i)) = φ.pairing y z := by
   simp only [pairing, System.Hom.flag_move, System.pair_move]
-
-theorem pairing_smul_left (h : I.Normed y) (k : I.Normed z) {t : ℝ} (ht : 0 ≤ t) :
-    φ.pairing (fun i => ((t : ℝ) • y i)) z = t * φ.pairing y z := by
-  refine Tendsto.limUnder_eq (((φ.tendsto_pairing h k).const_mul t).congr fun c => (Index.lim_eq ?_).symm)
-  simpa only [System.Hom.flag_dil, GaussianFoundations.Flag.pair_smul_left _ _ ht, mul_div_assoc] using (φ.tendsto_pair h k c).const_mul t
-
-theorem pairing_smul_right (h : I.Normed y) (k : I.Normed z) {t : ℝ} (ht : 0 ≤ t) :
-    φ.pairing y (fun i => ((t : ℝ) • z i)) = t * φ.pairing y z := by
-  rw [pairing_comm, pairing_smul_left k h ht, pairing_comm]
-
-theorem lim_red_le_pairing (φ : Fibre I S) (h : I.Normed y) (k : I.Normed z) {c : ℝ} (hc : 0 < c) :
-    (I.lim fun i => GaussianFoundations.Flag.pair ((φ.red c i).flag (y i)) ((φ.red c i).flag (z i)) / I.U i) ≤ φ.pairing y z :=
-  ge_of_tendsto (φ.tendsto_pairing h k) <| mem_of_superset (Ioo_mem_nhdsGT hc) fun d hd =>
-    le_of_tendsto_of_tendsto' (φ.tendsto_pair h k c) (φ.tendsto_pair h k d) fun i =>
-      div_le_div_of_nonneg_right (φ.pair_red_anti hd.1 hd.2.le ..) (I.U_nonneg i)
 
 theorem lim_le_pairing (φ : Fibre I S) (h : I.Normed y) (k : I.Normed z) :
     (I.lim fun i => GaussianFoundations.Flag.pair (y i) (z i) / I.U i) ≤ φ.pairing y z :=

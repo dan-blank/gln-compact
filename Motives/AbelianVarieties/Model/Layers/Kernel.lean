@@ -37,11 +37,6 @@ structure Stair (E : ∀ a, (Loc v a).Sub ι) : Prop where
 theorem lower_map {a b : ℝ} (h : IsLayer a 0 b) (g : Mat ι κ) (Z : (Loc v a).Sub ι) : layerAt v h (Z.map g) = (layerAt v h Z).map g :=
   layerAt_map v h g (by simp [twistAt_eq_top h.pos'])
 
-theorem Stair.map {E : ∀ a, (Loc v a).Sub ι} (t : Stair E) (g : Mat ι κ) : Stair fun a => (E a).map g where
-  down h := (lower_map h g _).trans_le (map_mono g (t.down h))
-  up h e := (map_mono g (t.up h e)).trans <| by
-    rw [← layerAt_inf_top, ← layerAt_map v h g inf_le_right]; exact Lax.mono _ (map_mono g inf_le_left)
-
 theorem layerAt_ker {a s b : ℝ} (h : IsLayer a s b) (e : s + b = a) (X : L.Sub ι) (f : Mat ι κ) :
     layerAt v h (redAt v a X ⊓ ker f) = redAt v b X ⊓ ker f := by
   rw [layerAt_inf v h _ (by simp [twistAt_eq_bot h.pos' e.ge]), ← redAt_ker a, layerAt_redAt, layerAt_redAt, redAt_ker]
@@ -101,11 +96,6 @@ theorem eval {α : Type*} (f : α → L.Sub Unit) (p : Formula α) : Rep (leaves
   | var x => simpa [leaves, Formula.eval] using red (v := v) (f x)
   | inf p q a b => exact a.inf b
   | sup p q a b => exact a.sup b
-
-theorem stair (h : Rep n E) : Stair E := by
-  obtain ⟨κ, μ, _, _, X, f, g, -, e⟩ := h
-  obtain rfl := funext e
-  exact (stair_ker X f).map g
 
 theorem layers (r : RegularPlace v) (h : Rep n E) : ∃ k k' : ℝ → ℝ, AntitoneOn k (Ioi 0) ∧ AntitoneOn k' (Ioi 0) ∧
     (∀ a, k a ∈ Icc 0 n ∧ k' a ∈ Icc 0 n ∧ rk (E a) = k a - k' a) ∧

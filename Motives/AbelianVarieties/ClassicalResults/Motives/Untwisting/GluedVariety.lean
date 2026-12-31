@@ -94,13 +94,6 @@ theorem GluedVarietyUntwist.large (u : GluedVarietyUntwist ℓ) {K W : Type} [Fi
   refine ⟨⟨⟨AlgEquiv.restrictScalars K, rfl⟩, fun _ _ => rfl⟩, fun _ _ => rfl, u K K' Qbar W τ _ (fun _ => rfl) t,
     fun σ γ e => @sub γ fun a => (e a).symm.trans (σ.commutes ⟨a, (sup_le_iff.1 le).1 a.2⟩)⟩
 
-theorem GluedVarietyUntwist.u1c (u : GluedVarietyUntwist ℓ) : U1c ℓ := by
-  rintro m β ⟨K, _, _, _, A, n, τ, i, t, inj, k⟩
-  obtain ⟨F, fin, h⟩ := u.large ⟨A, t⟩ k
-  refine ⟨F, fin, fun K' fin' le => ?_⟩
-  obtain ⟨res, e, ⟨B, t⟩, k⟩ := h K' fin' le
-  exact ⟨B, n, _, i, t, inj, fun σ γ s => k σ γ s (res σ) fun a => (e σ a).trans (s a)⟩
-
 theorem InVariety.of_index {K ι : Type} [Field K] [NumberField K] [Algebra K Qbar] [Fintype ι] [DecidableEq ι]
     {τ : Representation ℚ_[ℓ] Gal(Qbar/K) (ι → ℚ_[ℓ])} (t : IsTate τ) {m : ℕ}
     {β : GalQ → Matrix (Fin m) (Fin m) (PadicAlgCl ℓ)} {i : Matrix ι (Fin m) (PadicAlgCl ℓ)}

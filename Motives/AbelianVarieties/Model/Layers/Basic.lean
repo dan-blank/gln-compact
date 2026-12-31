@@ -28,10 +28,6 @@ variable {S : Sites D} (ω : Site S) {Δ : ℝ}
 theorem share_of_nonpos (h : Δ ≤ 0) (p) : ω.share Δ p = ω.share 0 p := by
   simp only [share, depths, h.not_gt, lt_irrefl, ite_false]
 
-theorem share_mem (Δ : ℝ) (p) : ω.share Δ p ∈ Icc (0 : ℝ) 1 :=
-  isClosed_Icc.mem_of_tendsto (ω.tendsto_share Δ p)
-    (.of_forall fun _ => ⟨GaussianFoundations.rk_nonneg _, (GaussianFoundations.Flag.rk_le_top _).trans_eq FiniteCoverTheory.DivisibilityMarkings.Av.NeutralBundleDegrees.total_eq⟩)
-
 theorem len_expr_meet (Δ : ℝ) (X Y : L.Sub Unit) :
     GaussianFoundations.rk (ω.expr Δ (.inf (.var X) (.var Y))) = rk (redAt ω.v (Δ * ω.ord) X ⊓ redAt ω.v (Δ * ω.ord) Y) := rfl
 

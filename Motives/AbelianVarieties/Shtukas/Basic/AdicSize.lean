@@ -21,9 +21,4 @@ theorem HasSize.index_ker_down (h : I.HasSize (fun i => (L R : ℝ) ^ t i) τ) (
     I.HasSize (fun i => (Res.down R M (n i) (t i)).ker.index) (Module.finrank R M * τ) := by
   simpa only [Res.index_ker_down R M (le _), Nat.cast_pow, pow_mul] using h.pow _
 
-theorem HasSize.card_ker_down (h : I.HasSize (fun i => (L R : ℝ) ^ n i) a) (k : I.HasSize (fun i => (L R : ℝ) ^ t i) τ)
-    (le : t ≤ n) : I.HasSize (fun i => Nat.card (Res.down R M (n i) (t i)).ker) (Module.finrank R M * (a - τ)) := by
-  simpa only [Res.card_ker_down R M (le _), Nat.cast_pow, pow_mul, pow_sub₀ _ (pos_real R).ne' (le _), div_eq_mul_inv]
-    using (h.div k).pow _
-
 end ShtukaTheory.Index

@@ -155,48 +155,11 @@ structure IsCuspidal (d : ℕ) (w : ℝ) (r : Place K → Multiset ℂ) (Λ : �
     Λ =ᶠ[codiscrete ℂ] fun z => ε z * Λ' (1 + w - z)
 end
 
-def LFunctionZeroFreeHalfPlane : Prop :=
-  ∀ (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M] (d w : ℕ) (Q : Place K → M[X])
-    (ρ : Reps ℓ K M d) (S : Finset (Place K)), IsSystem Q ρ → HasWeight Q S w →
-    ∃ m : ℕ, (∀ ι, m = if Even w then multiplicityOf (ρ ι) (χPow ℓ (w / 2 : ℕ)) else 0) ∧ ∀ e : M →+* ℂ,
-      (∃ C : ℕ, (fun x : ℝ => (∑ᶠ (v : Place K) (_ : ResidueFieldSize v ≤ x),
-          (rootsIn e (Q v)).sum * (Real.log (ResidueFieldSize v) / (ResidueFieldSize v : ℝ) ^ (w / 2 : ℝ) : ℝ)) - m * x)
-        =O[atTop] fun x : ℝ => √x * Real.log x ^ C) ∧
-      ∃ F : ℂ → ℂ, (∀ z : ℂ, (1 + w) / 2 < z.re → DifferentiableAt ℂ F z ∧ F z ≠ 0) ∧
-        ∀ z : ℂ, 1 + w / 2 < z.re → HasEuler (fun v => rootsIn e (Q v)) S z (F z / (z - (1 + w / 2)) ^ m)
-
 def SatoTateTheorem : Prop :=
   ∀ (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M] (d w : ℕ) (Q : Place K → M[X])
     (ρ : Reps ℓ K M d) (S : Finset (Place K)) (ι : M →+* PadicAlgCl ℓ) (j : PadicAlgCl ℓ →+* ℂ),
     IsSystem Q ρ → HasWeight Q S w → (ρ ι).IsSemisimpleRepresentation →
     ObeysSatoTate (fun v => (Q v).map (j.comp ι)) w j (ρ ι)
-
-def IsJointSatoTateGroup {ℓ : ℕ} [Fact ℓ.Prime] {K : Type} [Field K] {r : ℕ} {d : Fin r → ℕ} (j : PadicAlgCl ℓ →+* ℂ)
-    (ρ : ∀ i, Representation (PadicAlgCl ℓ) (NumberFieldGaloisGroup K) (Fin (d i) → PadicAlgCl ℓ)) :
-    Subgroup (GL (Σ i, Fin (d i)) ℂ) → Prop :=
-  Maximal fun H => IsCompact (H : Set (GL (Σ i, Fin (d i)) ℂ)) ∧
-    ∀ P : MvPolynomial (Option ((Σ i, Fin (d i)) × Σ i, Fin (d i))) ℂ,
-    (∀ σ, P.eval (fun x => j (x.elim (χPow ℓ 1 σ) fun a =>
-      Matrix.blockDiagonal' (fun i => (ρ i σ).toMatrix') a.1 a.2)) = 0) →
-    ∀ g ∈ H, P.eval (fun x => x.elim 1 fun a => g a.1 a.2) = 0
-
-open MeasureTheory in
-def JointSatoTateTheorem : Prop :=
-  ∀ (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M] (r : ℕ) (d w : Fin r → ℕ)
-    (Q : Fin r → Place K → M[X]) (ρ : ∀ i, Reps ℓ K M (d i)) (S : Finset (Place K))
-    (ι : M →+* PadicAlgCl ℓ) (j : PadicAlgCl ℓ →+* ℂ),
-    (∀ i, IsSystem (Q i) (ρ i)) → (∀ i, HasWeight (Q i) S (w i)) → (∀ i, (ρ i ι).IsSemisimpleRepresentation) →
-    (∃ H, IsJointSatoTateGroup j (ρ · ι) H) ∧ ∀ H, IsJointSatoTateGroup j (ρ · ι) H →
-      ∀ [MeasurableSpace H] [BorelSpace H] (μ : Measure H) [μ.IsHaarMeasure] [IsProbabilityMeasure μ]
-        (f : (Fin r → ℕ → ℂ) → ℂ), Continuous f →
-        Tendsto (fun x : ℕ => (∑ᶠ (v : Place K) (_ : ResidueFieldSize v ≤ x),
-            f fun i => (((Q i v).map (j.comp ι)).scaleRoots ((ResidueFieldSize v : ℝ) ^ (-w i / 2 : ℝ) : ℝ)).coeff) /
-              Nat.card {v : Place K // ResidueFieldSize v ≤ x})
-          atTop (𝓝 (∫ g, f (fun i => (g.val.val.blockDiag' i).charpoly.coeff) ∂μ))
-
-def IndependenceOfEllNumberField (ℓ' : ℕ) [Fact ℓ'.Prime] : Prop :=
-  ∀ (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M] (d : ℕ) (Q : Place K → M[X])
-    (ρ : Reps ℓ K M d) (ρ' : Reps ℓ' K M d), IsSystem Q ρ → IsSystem Q ρ' → ∀ ι ι', Alike (ρ ι) (ρ' ι')
 
 def CuspFormTheorem : Prop :=
   ∀ (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M] (d : ℕ) (w : ℝ) (Q : Place K → M[X])
@@ -219,15 +182,5 @@ def IsSemisimplification (ρ : Representation ℚ_[ℓ] (NumberFieldGaloisGroup 
     (τ : Representation (PadicAlgCl ℓ) (NumberFieldGaloisGroup K) (Fin d → PadicAlgCl ℓ)) : Prop :=
   IsNumberFieldGaloisRepresentation τ ∧ τ.IsSemisimpleRepresentation ∧ ∀ σ, (τ σ).charpoly = (ρ σ).charpoly.map (algebraMap _ _)
 end
-
-def TheoremD : Prop :=
-  ∀ (K V : Type) [Field K] [NumberField K] [AddCommGroup V] [Module ℚ_[ℓ] V] [FiniteDimensional ℚ_[ℓ] V]
-    (ρ : Representation ℚ_[ℓ] (NumberFieldGaloisGroup K) V) (Q : Place K → ℤ[X]) (S : Finset (Place K)) (w : ℕ),
-    IsLikeCohomology ρ Q S w →
-    (∃ (m : ℕ) (F : ℂ → ℂ), (∀ z : ℂ, (1 + w) / 2 < z.re → DifferentiableAt ℂ F z ∧ F z ≠ 0) ∧
-      ∀ z : ℂ, 1 + w / 2 < z.re → HasEuler (fun v => (Q v).aroots ℂ) S z (F z / (z - (1 + w / 2)) ^ m)) ∧
-    (∃ τ, IsSemisimplification (d := Module.finrank ℚ_[ℓ] V) ρ τ) ∧
-    ∀ τ j, IsSemisimplification (d := Module.finrank ℚ_[ℓ] V) ρ τ →
-      ObeysSatoTate (fun v => (Q v).map (Int.castRingHom ℂ)) w j τ
 
 end Weights.Statement

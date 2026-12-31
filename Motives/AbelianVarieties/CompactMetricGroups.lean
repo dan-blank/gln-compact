@@ -112,23 +112,15 @@ theorem isCompact_t {s : Set ℝ} (h : IsCompact s) : IsCompact {z : Z G | z.t �
   ext z
   exact (and_iff_left trivial).symm
 
-theorem isProperMap_t : IsProperMap (t : Z G → ℝ) :=
-  isProperMap_iff_isCompact_preimage.2 ⟨continuous_t, fun _ => isCompact_t⟩
-
 def tau (s : ℝ) : Z G := ⟨s, 1⟩
 
 @[simp] theorem tau_t (s : ℝ) : (tau s : Z G).t = s := rfl
 @[simp] theorem tau_g (s : ℝ) : (tau s : Z G).g = 1 := rfl
 @[simp] theorem tau_zero : (tau 0 : Z G) = 1 := rfl
 theorem tau_add (s u : ℝ) : (tau (s + u) : Z G) = tau s * tau u := by ext <;> simp
-theorem tau_neg (s : ℝ) : (tau (-s) : Z G) = (tau s)⁻¹ := by ext <;> simp
-theorem tau_sub (s u : ℝ) : (tau (s - u) : Z G) = tau s / tau u := by ext <;> simp
 theorem tau_comm (s : ℝ) (z : Z G) : tau s * z = z * tau s := by ext <;> simp [add_comm]
-@[fun_prop] theorem continuous_tau : Continuous (tau : ℝ → Z G) := continuous_mk continuous_id continuous_const
-
 def R (z : Z G) : ℝ := Real.exp z.t
 
-theorem R_pos (z : Z G) : 0 < z.R := Real.exp_pos _
 @[simp] theorem R_one : (1 : Z G).R = 1 := Real.exp_zero
 @[simp] theorem R_mul (x y : Z G) : (x * y).R = x.R * y.R := Real.exp_add ..
 @[simp] theorem R_inv (x : Z G) : x⁻¹.R = x.R⁻¹ := Real.exp_neg _
@@ -158,8 +150,6 @@ instance instBorelSpace : BorelSpace (Z G) := ⟨rfl⟩
 
 @[fun_prop] theorem measurable_t : Measurable (t : Z G → ℝ) := continuous_t.measurable
 @[fun_prop] theorem measurable_g : Measurable (g : Z G → G) := continuous_g.measurable
-@[fun_prop] theorem measurable_R : Measurable (R : Z G → ℝ) := continuous_R.measurable
-
 @[fun_prop] theorem measurable_mk {X : Type*} [MeasurableSpace X] {f : X → ℝ} {k : X → G} (hf : Measurable f)
     (hk : Measurable k) : Measurable fun x => (⟨f x, k x⟩ : Z G) :=
   equivProd.symm.continuous.measurable.comp (hf.prodMk hk)
@@ -178,11 +168,6 @@ theorem kappa_toProd : MeasurePreserving Z.equivProd (kappa G) (volume.prod G.ha
 
 theorem kappa_time : MeasurePreserving Z.t (kappa G) volume :=
   (measurePreserving_fst (μ := volume) (ν := G.haar)).comp kappa_toProd
-
-theorem integral_kappa {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : Z G → E} (hf : Integrable f (kappa G)) :
-    ∫ z, f z ∂kappa G = ∫ t, ∫ g, f ⟨t, g⟩ ∂G.haar :=
-  (kappa_fromProd.integral_comp Z.equivProd.symm.toHomeomorph.measurableEmbedding f).symm.trans
-    (integral_prod _ (kappa_fromProd.integrable_comp_of_integrable hf))
 
 instance : IsMulLeftInvariant (kappa G) := ⟨fun z => (kappa_fromProd.comp
   (((measurePreserving_add_left volume z.t).prod (measurePreserving_mul_left G.haar z.g)).comp kappa_toProd)).map_eq⟩

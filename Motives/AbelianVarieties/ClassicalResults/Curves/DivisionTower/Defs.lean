@@ -235,8 +235,6 @@ structure Leaves : Prop where
 
 def HasCurvesOfShortList : Prop := Leaves ℓ g → ∀ X : Family ℓ g, X.Basic → HasCurves' X → X.HasCurves
 
-def LConverse : Prop := ∀ X : Family ℓ g, X.HasCurves → HasCurves' X
-
 variable {ℓ g r}
 
 namespace Generic'

@@ -18,9 +18,6 @@ theorem simple_pair (hf : AlgebraicPrime.Simple f) (hg : AlgebraicPrime.Simple g
   rw [Finset.notMem_union] at h
   exact Prod.ext (hS u h.1) (hT u h.2)
 
-theorem simple_zero {α : Type*} [Zero α] : AlgebraicPrime.Simple fun _ => (0 : α) :=
-  ⟨AlgebraicPrime.locConst_const _, ∅, fun _ _ => rfl⟩
-
 end Average
 
 namespace Model
@@ -132,35 +129,6 @@ theorem ev_mem {ι : Type} [Fintype ι] {μ : Measure (ι → ℝ)} [IsFiniteMea
       fun ⟨n, h⟩ => by linarith [Nat.one_div_pos_of_nat (α := ℝ) (n := n)]⟩
 
 end Push
-
-section
-
-variable {Ω Ω' ι ι' : Type}
-
-theorem isChart_iff {q : ι → Setoid Ω} :
-    IsChart q ↔ (∀ x y, (∀ k, q k x y) → x = y) ∧ ∀ f : ι → Ω, ∃ x, ∀ k, q k x (f k) := by
-  refine and_congr (by simp [Function.Injective, funext_iff, Quotient.eq]) ⟨fun h f => ?_, fun h f => ?_⟩
-  · simpa [funext_iff, Quotient.eq] using h fun k => Quotient.mk _ (f k)
-  · exact (h fun k => (f k).out).imp fun x h => funext fun k => (Quotient.sound (h k)).trans (Quotient.out_eq _)
-
-theorem isChart_unit : IsChart fun _ : Unit => (⊥ : Setoid Ω) :=
-  isChart_iff.2 ⟨fun _ _ h => h (), fun f => ⟨f (), fun _ => rfl⟩⟩
-
-theorem isChart_comap {q : ι → Setoid Ω} (h : IsChart q) (e : Ω ≃ Ω') : IsChart fun k => (q k).comap e.symm := by
-  rw [isChart_iff] at h ⊢
-  exact ⟨fun x y k => e.symm.injective (h.1 _ _ k), fun f => (h.2 (e.symm ∘ f)).elim fun x h =>
-    ⟨e x, by simpa [Setoid.comap_rel] using h⟩⟩
-
-theorem isChart_sum {q : ι → Setoid Ω} {q' : ι' → Setoid Ω'} (h : IsChart q) (h' : IsChart q') :
-    IsChart (Sum.elim (fun k => (q k).comap Prod.fst) fun k => (q' k).comap Prod.snd) := by
-  rw [isChart_iff] at h h' ⊢
-  refine ⟨fun x y k => Prod.ext (h.1 _ _ fun i => k (.inl i)) (h'.1 _ _ fun i => k (.inr i)), fun f => ?_⟩
-  obtain ⟨x, a⟩ := h.2 fun k => (f (.inl k)).1
-  obtain ⟨y, b⟩ := h'.2 fun k => (f (.inr k)).2
-  exact ⟨(x, y), Sum.rec a b⟩
-
-
-end
 
 section Push
 variable {L M : Type} [CompleteLattice L] [GaussianFoundations.RankLattice L] [CompleteSpace L] [CompleteLattice M] [GaussianFoundations.RankLattice M] [CompleteSpace M] {f : GaussianFoundations.Flag.Map L M} (h : GaussianFoundations.Flag.Map.IsEmb f)

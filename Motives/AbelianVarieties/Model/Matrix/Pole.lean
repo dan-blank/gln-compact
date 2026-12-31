@@ -32,17 +32,6 @@ theorem comp (k : PoleAt v t g) (h : PoleAt v s f) : PoleAt v (t + s) (g.comp f)
   exact ⟨N' + N, V' + V, _, _, x'.add x, y'.add y, by linarith,
     ((k.add_const (N - V)).mono (fun _ => (zero_add _).ge) fun _ => le_of_eq (by abel)).comp h⟩
 
-theorem exists_common (h : PoleAt v t f) (k : PoleAt v t f') : ∃ (N V : L.Div) (n m : ℝ), HasOrder v N n ∧ HasOrder v V m ∧ n - m ≤ t ∧
-    (f.Mor (fun _ => 0) fun _ => N - V) ∧ f'.Mor (fun _ => 0) fun _ => N - V := by
-  obtain ⟨N, V, n, m, x, y, e, h⟩ := h
-  obtain ⟨N', V', n', m', x', y', e', k⟩ := k
-  refine ⟨(N + V') ⊔ (N' + V), V + V', _, _, (x.add y').sup (x'.add y), y.add y', sub_le_iff_le_add.2 (max_le (by linarith) (by linarith)),
-    h.mono (fun _ => le_rfl) fun _ => le_sub_iff_add_le.2 (le_sup_left.trans_eq' ?_),
-    k.mono (fun _ => le_rfl) fun _ => le_sub_iff_add_le.2 (le_sup_right.trans_eq' ?_)⟩ <;> abel
-
-theorem add (h : PoleAt v t f) (k : PoleAt v t f') : PoleAt v t (f + f') := let ⟨N, V, n, m, x, y, e, h, k⟩ := h.exists_common k; ⟨N, V, n, m, x, y, e, h.add k⟩
-theorem sub (h : PoleAt v t f) (k : PoleAt v t f') : PoleAt v t (f - f') := let ⟨N, V, n, m, x, y, e, h, k⟩ := h.exists_common k; ⟨N, V, n, m, x, y, e, h.sub k⟩
-
 theorem tuple {f : α → L.Map ι κ} (h : ∀ c, PoleAt v 0 (f c)) : PoleAt v 0 (Map.tuple f) := by
   have := Fintype.ofFinite α
   choose N o m using fun c => (h c).exists_mor (.zero v) (.zero v) (by simp)

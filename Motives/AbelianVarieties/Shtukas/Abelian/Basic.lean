@@ -400,8 +400,6 @@ theorem nonneg (h : X.IsHomAt Y x y e c u) : 0 ≤ c := let ⟨_, L, a, _⟩ := 
 theorem mono (h : X.IsHomAt Y x y e c u) (le : c ≤ d) : X.IsHomAt Y x y e d u :=
   let ⟨f, L, a, b⟩ := h; ⟨f, L, a.trans le, b⟩
 
-theorem one : X.IsHomAt X x x e 1 1 := ⟨1, .id _ _, ContinuousLinearMap.norm_id_le, by simp, by simp⟩
-
 theorem zero : X.IsHomAt Y x y e 0 0 := ⟨0, 0, by simp, by simp, by simp⟩
 
 theorem mul (k : Y.IsHomAt Z y z e d w) (h : X.IsHomAt Y x y e c u) : X.IsHomAt Z x z e (d * c) (w * u) := by
@@ -411,19 +409,6 @@ theorem mul (k : Y.IsHomAt Z y z e d w) (h : X.IsHomAt Y x y e c u) : X.IsHomAt 
   refine ⟨f' * f, L'.comp L, (L'.opNorm_comp_le L).trans (by gcongr), fun t => ?_, ?_⟩
   · rw [ContinuousLinearMap.comp_apply, b, b', intMat_mul, mulVec_mulVec]
   · rw [Matrix.mul_assoc, h, ← Matrix.mul_assoc, h', intMat_mul, Matrix.mul_assoc]
-
-theorem add (h : X.IsHomAt Y x y e c u) (k : X.IsHomAt Y x y e d u') : X.IsHomAt Y x y e (c + d) (u + u') := by
-  obtain ⟨f, L, a, b, h⟩ := h
-  obtain ⟨f', L', a', b', h'⟩ := k
-  exact ⟨f + f', L + L', norm_add_le_of_le a a', fun t => by simp [Matrix.map_add, add_mulVec, b, b'],
-    by simp [Matrix.map_add, Matrix.add_mul, Matrix.mul_add, h, h']⟩
-
-theorem zsmul (h : X.IsHomAt Y x y e c u) (n : ℤ) : X.IsHomAt Y x y e (|(n : ℝ)| * c) (n • u) := by
-  obtain ⟨f, L, a, b, h⟩ := h
-  have m (R : Type) [Ring R] : intMat R (n • f) = n • intMat R f := by ext; simp
-  refine ⟨n • f, n • L, (norm_zsmul_le n L).trans (by rw [Int.norm_eq_abs]; gcongr), fun t => ?_, ?_⟩
-  · rw [m, smul_mulVec, map_zsmul, ← b]; rfl
-  · rw [m, Matrix.smul_mul, Matrix.mul_smul, h]
 
 theorem gal (B : X.Basic) (B' : Y.Basic) (hx : X.IsPointOfBase x) (hy : Y.IsPointOfBase y) {σ : GalQ} (h : X.IsHomAt Y x y (e.comp σ) c u) :
     X.IsHomAt Y (σ ∘ x) (σ ∘ y) e c (Y.gal σ y * u * X.gal σ⁻¹ (σ ∘ x)) := by

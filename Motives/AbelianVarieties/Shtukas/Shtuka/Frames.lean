@@ -58,10 +58,6 @@ theorem Admissible.mul_left (h : I.Admissible x) (n : I.Negligible m) (le : ∀�
 theorem admissible_exp_sqrt (I : Index) : I.Admissible fun i => exp √(I.U i) :=
   ⟨I.hasSize_exp_sqrt.sizeLE, fun k => (Poly.unit.pow k).le_exp_sqrt.mono fun _ => (le_abs_self _).trans⟩
 
-theorem Negligible.exists_admissible (n : I.Negligible m) :
-    ∃ x, I.Admissible x ∧ ∀ i, (|m i| + 1) * exp √(I.U i) ≤ x i :=
-  ⟨_, I.admissible_exp_sqrt.mul_left ((SizeLE.abs n).add (.const 1)) (.of_forall fun _ => by simp), fun _ => le_rfl⟩
-
 theorem Modulus.admissible_window_of_modulus {n : I → ℕ} (h : I.Modulus n) {c : ℝ} (pos : 0 < c) (le : ∀ᶠ i in I.𝒰, c * I.U i ≤ n i) :
     I.Admissible fun i => GalRep.win (n i) := by
   obtain ⟨C, hC⟩ := h
@@ -90,11 +86,6 @@ theorem Modulus.admissible_or {n : I → ℕ} (h : I.Modulus n) :
   filter_upwards [Ultrafilter.eventually_not.2 (mt (h.admissible_window_of_modulus pos) no)] with i a
   exact (div_lt_iff₀ (I.U_pos i)).2 (not_le.1 a)
 
-theorem Modulus.admissible_or_hasSize {n : I → ℕ} (h : I.Modulus n) {L : ℝ} (pos : 0 < L) :
-    (I.Admissible fun i => GalRep.win (n i)) ∨ I.HasSize (fun i => L ^ n i) 0 :=
-  h.admissible_or.imp_right fun t => ⟨.of_forall fun _ => pow_pos pos _, by
-    simpa [div_mul_eq_mul_div] using t.mul_const (log L)⟩
-
 variable {B B' : I → Set ℕ}
 
 theorem rare_iff : I.Rare x B ↔
@@ -121,30 +112,6 @@ theorem Rare.union (h : I.Rare x B) (h' : I.Rare x B') : I.Rare x fun i => B i �
   refine Finset.sum_le_sum fun q _ => ?_
   rw [← Set.indicator_union_add_inter_apply]
   exact le_add_of_nonneg_right (indicator_nonneg _ _)
-
-theorem Rare.of_logSum {S : I → Finset ℕ} (pos : ∀ᶠ i in I.𝒰, 0 < x i)
-    (h : Tendsto (fun i => Galois.logSum (S i) / x i) I.𝒰 (𝓝 0)) : I.Rare x fun i => S i := by
-  refine rare_iff.2 (squeeze_zero' (.of_forall fun _ => Finset.sum_nonneg fun _ _ => indicator_nonneg _ _) ?_ h)
-  filter_upwards [pos] with i a
-  rw [Finset.sum_indicator_eq_sum_inter, Galois.logSum, Finset.sum_div]
-  refine le_trans (Finset.sum_le_sum fun q w => ?_)
-    (Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right fun _ _ _ => by positivity)
-  exact div_le_div_of_nonneg_left (log_natCast_nonneg q) a (window_bounds (Finset.mem_inter.1 w).1).2.1
-
-theorem Rare.of_le {S : I → Finset ℕ} (pos : ∀ᶠ i in I.𝒰, 0 < x i) (h : ∀ᶠ i in I.𝒰, Galois.logSum (S i) * I.U i ≤ x i) :
-    I.Rare x fun i => S i := by
-  refine .of_logSum pos (squeeze_zero' (pos.mono fun _ a => div_nonneg (Galois.logSum_nonneg _) a.le) ?_ (I.tendsto_div 1))
-  filter_upwards [pos, h] with i a b using (div_le_div_iff₀ a (I.U_pos i)).2 (by linarith)
-
-theorem Rare.of_poly {S : I → Finset ℕ} (hx : Large x) (h : I.Poly fun i => Galois.logSum (S i)) : I.Rare x fun i => S i :=
-  .of_le hx.pos (hx.poly (h.mul .unit))
-
-theorem Negligible.exists_rare {S : I → Finset ℕ} (h : I.Negligible fun i => Galois.logSum (S i)) :
-    ∃ x, I.Admissible x ∧ I.Rare x fun i => S i := by
-  obtain ⟨x, hx, le⟩ := h.exists_admissible
-  refine ⟨x, hx, .of_le hx.toLarge.pos ?_⟩
-  filter_upwards [I.admissible_exp_sqrt.toLarge.poly .unit] with i a
-  exact (mul_le_mul (by linarith [le_abs_self (Galois.logSum (S i))]) a (I.U_nonneg i) (by positivity)).trans (le i)
 
 end Index
 
@@ -243,9 +210,6 @@ theorem Frames.translate (h : Frames V A) {a b : I → GalQ} (ha : ∀ᶠ i in I
 
 theorem Frames.mul_right (h : Frames V A) {b : I → GalQ} (hb : ∀ᶠ i in I.𝒰, b i ∈ (V i).G) :
     Frames V fun i => {σ | σ * b i ∈ A i} := by simpa using h.translate (a := 1) (.of_forall fun _ => one_mem _) hb
-
-theorem Frames.mul_left (h : Frames V A) {a : I → GalQ} (ha : ∀ᶠ i in I.𝒰, a i ∈ (V i).G) :
-    Frames V fun i => {σ | a i * σ ∈ A i} := by simpa using h.translate (b := 1) ha (.of_forall fun _ => one_mem _)
 
 namespace Small
 variable (hV : Small V tr)
@@ -429,12 +393,6 @@ theorem weight_d : ∀ᶠ i in I.𝒰, ∀ v,
 theorem weight_ne_zero : ∀ᶠ i in I.𝒰, ∀ v,
     ((V i).weight (A i) (x i)).d v ≠ 0 ↔ v.p ∈ Galois.window (V i).S (x i) ∧ v.frob ∈ A i := by
   filter_upwards [h.stable.choose_spec, h.integral_pos hV hx] with i s pos v using s.weight_ne_zero pos
-
-theorem le_weight : ∀ᶠ i in I.𝒰, ∀ v, ((V i).weight (A i) (x i)).d v ≠ 0 → 1 / (4 * x i) ≤ ((V i).weight (A i) (x i)).d v := by
-  obtain ⟨c, pos, le⟩ := h.le_integral hV hx
-  filter_upwards [le, h.weight_d hV hx] with i le eq v ne
-  rw [eq] at ne ⊢
-  exact ((V i).le_primeWeight (div_ne_zero_iff.1 ne).1).trans (le_div_self ((V i).unnormalised_nonneg ..) (pos.trans_le le.1) le.2)
 
 theorem weight_le : ∃ C > 0, ∀ᶠ i in I.𝒰, ∀ v, ((V i).weight (A i) (x i)).d v ≤ C * ((1 + log (x i)) / x i) := by
   obtain ⟨c, pos, le⟩ := h.le_integral hV hx

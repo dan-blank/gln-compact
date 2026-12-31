@@ -117,7 +117,6 @@ def inlFlagMap₂ : GaussianFoundations.Flag.Map (I.shares ω Δ Ω).Lat (I.shar
 def inrFlagMap₂ : GaussianFoundations.Flag.Map (I.shares ω Δ Ω').Lat (I.shares ω Δ (Ω × Ω')).Lat :=
   ((I.mapM ω Δ (.prodComm Ω' Ω)).comp (I.inlFlagMap₂ ω Δ Ω' Ω)).copy ((I.spaces ω Δ).inr Ω) rfl
 theorem coe_inlFlagMap₂ : ⇑(I.inlFlagMap₂ ω Δ Ω Ω') = (I.spaces ω Δ).inl Ω' := rfl
-theorem coe_inrFlagMap₂ : ⇑(I.inrFlagMap₂ ω Δ Ω Ω') = (I.spaces ω Δ).inr Ω := rfl
 theorem embed_inl : (I.inlFlagMap₂ ω Δ Ω Ω').IsEmb := by
   rw [inlFlagMap₂, GaussianFoundations.Flag.Map.copy_eq]; exact ((I.real_inl Ω Ω').lift ω Δ).1.choose_spec.1
 theorem embed_inr : (I.inrFlagMap₂ ω Δ Ω Ω').IsEmb := by

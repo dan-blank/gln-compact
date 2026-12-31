@@ -48,10 +48,4 @@ theorem isCoords (h1 : StLine) {R : Type} [CommRing R] {A : Scheme.{0}} {f : A �
     rw [Scheme.Hom.comp_appLE]
     exact this
 
-theorem basis_fibre {g N : ℕ} {R k : Type} [CommRing R] [Field k] (X : VersalFamily.Framed g N R) {φ : R →+* k}
-    (F : VersalFamily.Fibre (VersalFamily.toAbelianScheme X) φ) :
-    IsSectionBasisOn F.B.X.hom (F.pull X.pol) ⊤ fun i => pullbackLocalSection F.pr (X.frame.σ i) :=
-  (AbelianSchemePropertyBundle.sections_finite_projective_basis_pullback_universe_zero X.L X.bundle X.pol
-    X.pol_isInvertible X.pol_veryAmple).2.2.1 X.frame.σ X.frame_basis k φ _ _ F.pr F.isBase.isPullback
-
 end AbelianMotives.ClassicalResults₂.AppellHumbert₂.Lift

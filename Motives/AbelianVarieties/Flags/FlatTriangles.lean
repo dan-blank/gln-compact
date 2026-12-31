@@ -88,45 +88,6 @@ theorem dist_sq_sort (x y z w : GaussianFoundations.Flag L) : dist (x ⊓ y) (z 
   rw [← integral_add (i ..) (i ..), ← integral_add (i ..) (i ..)]
   refine mul_le_mul_of_nonneg_left (integral_mono ((i ..).add (i ..)) ((i ..).add (i ..)) fun s => ?_) zero_le_two
   linarith [call_sort x y z w s, call_sort z w x y s]
-theorem dist_sq_cut (x y z : GaussianFoundations.Flag L) : dist (x ⊓ z) (y ⊓ z) ^ 2 + dist (x ⊔ z) (y ⊔ z) ^ 2 ≤ dist x y ^ 2 :=
-  (dist_sq_sort x z y z).trans_eq (by rw [dist_self z]; ring)
-theorem size_sq_sort (x y : GaussianFoundations.Flag L) : ‖x ⊓ y‖ ^ 2 + ‖x ⊔ y‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  have i := (x ⊓ y).integrable_sq
-  have j := (x ⊔ y).integrable_sq
-  rw [GaussianFoundations.Flag.law_inf, integrable_map_measure (by fun_prop) (by fun_prop)] at i
-  rw [GaussianFoundations.Flag.law_sup, integrable_map_measure (by fun_prop) (by fun_prop)] at j
-  simp only [GaussianFoundations.Flag.norm_sq]
-  rw [GaussianFoundations.Flag.law_inf, GaussianFoundations.Flag.law_sup, ← x.joint_fst y, ← x.joint_snd y]
-  iterate 4 rw [integral_map (by fun_prop) (by fun_prop)]
-  refine (integral_add i j).symm.trans (.trans (congrArg _ (funext fun p => ?_)) (integral_add (x.memLp_fst y).integrable_sq (x.memLp_snd y).integrable_sq))
-  rcases le_total p.1 p.2 with l | l
-  · simp [l]
-  · simp [l, add_comm]
-theorem flag_inf_add_sup (x y : GaussianFoundations.Flag L) : ((x ⊓ y) + (x ⊔ y)) = (x + y) := by
-  refine (GaussianFoundations.Flag.add_eq (fun a b => ?_) (by rw [GaussianFoundations.Flag.mean_add, add_comm, len_val])).symm
-  rcases le_total a b with l | l
-  · exact le_trans (le_inf (inf_le_inf_left _ (y.step_le l)) (inf_le_right.trans le_sup_right)) ((x ⊓ y).inf_le_add (x ⊔ y) (a := a) (b := b) le_rfl)
-  · exact le_trans (le_inf (inf_le_inf_right _ (x.step_le l)) (inf_le_left.trans le_sup_left))
-      ((x ⊓ y).inf_le_add (x ⊔ y) (a := b) (b := a) (add_comm a b).le)
-theorem dist_inf_sup (x y : GaussianFoundations.Flag L) : dist (x ⊓ y) (x ⊔ y) = dist x y := by
-  have e := (x ⊓ y).norm_add_sq (x ⊔ y)
-  rw [flag_inf_add_sup] at e
-  refine (sq_eq_sq₀ dist_nonneg dist_nonneg).1 ?_
-  linarith [dist_sq_eq (x ⊓ y) (x ⊔ y), dist_sq_eq x y, size_sq_sort x y, x.norm_add_sq y]
-theorem pair_mono_diff (h : x ≤ y) (k : z ≤ w) : GaussianFoundations.Flag.pair x w - GaussianFoundations.Flag.pair x z ≤ GaussianFoundations.Flag.pair y w - GaussianFoundations.Flag.pair y z := by
-  rw [x.pair_comm w, x.pair_comm z, y.pair_comm w, y.pair_comm z]
-  refine ((w.integrates_pair x).sub (z.integrates_pair x)).le ((w.integrates_pair y).sub (z.integrates_pair y)) fun t => ?_
-  have l := ((w.integrates_meanOn (x t)).sub (z.integrates_meanOn (x t))).le ((w.integrates_meanOn (y t)).sub (z.integrates_meanOn (y t)))
-    fun s => by linarith [GaussianFoundations.Flag.rectangle (GaussianFoundations.Flag.le_def.1 k s) (GaussianFoundations.Flag.le_def.1 h t)]
-  linarith
-theorem pair_mono_right (h : 0 ≤ x) (k : y ≤ z) : GaussianFoundations.Flag.pair x y ≤ GaussianFoundations.Flag.pair x z := by
-  have l := pair_mono_diff h k
-  rwa [GaussianFoundations.Flag.pair_zero_left, GaussianFoundations.Flag.pair_zero_left, sub_self, sub_nonneg] at l
-theorem pair_mono_left (h : x ≤ y) (k : 0 ≤ z) : GaussianFoundations.Flag.pair x z ≤ GaussianFoundations.Flag.pair y z := by
-  have l := pair_mono_diff h k
-  rwa [GaussianFoundations.Flag.pair_zero_right, GaussianFoundations.Flag.pair_zero_right, sub_zero, sub_zero] at l
-theorem ind_nonneg (X : L) : 0 ≤ GaussianFoundations.Flag.ind X :=
-  (inCap_ind X).1
 open GaussianFoundations GaussianFoundations.Flag in
 private theorem add_step_le {α : Type*} [Lattice α] [BoundedOrder α] [RankLattice α] [CompleteSpace α] (y z : GaussianFoundations.Flag α) {S : α}
     (l : s < t) (h : ∀ a, y a ⊓ z (s - a) ≤ S) : (y + z) t ≤ S := by

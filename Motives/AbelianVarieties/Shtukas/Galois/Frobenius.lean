@@ -116,7 +116,6 @@ theorem IsFrob.abs_apply (h : v.IsFrob σ) (x : Qbar) : v.abs (σ x) = v.abs x :
 theorem IsFrob.abs_lt (h : v.IsFrob σ) {x : Qbar} (hx : v.abs x ≤ 1) : v.abs (σ x - x ^ v.p) < 1 :=
   abs_lt_of_pow h.1 h.2 h.1.ne_zero hx
 
-theorem IsInertia.smul_eq (h : v.IsInertia σ) : σ • v = v := smul_eq_of_pow h.1 (by simpa using h.2) one_ne_zero
 theorem IsInertia.abs_apply (h : v.IsInertia σ) (x : Qbar) : v.abs (σ x) = v.abs x :=
   abs_apply_of_pow h.1 (by simpa using h.2) one_ne_zero x
 theorem IsInertia.abs_lt (h : v.IsInertia σ) {x : Qbar} (hx : v.abs x ≤ 1) : v.abs (σ x - x) < 1 := by
@@ -127,8 +126,6 @@ theorem IsFrob.conj (h : v.IsFrob σ) (g : GalQ) : (g • v).IsFrob (g * σ * g�
 
 theorem IsInertia.conj (h : v.IsInertia σ) (g : GalQ) : (g • v).IsInertia (g * σ * g⁻¹) :=
   ⟨h.1, fun x hx => by simpa using h.2 _ (isIntegral_gal g.symm hx)⟩
-
-theorem isInertia_one (h : v.p.Prime) : v.IsInertia 1 := ⟨h, by simp⟩
 
 theorem IsInertia.mul (h : v.IsInertia σ) (h' : v.IsInertia τ) : v.IsInertia (σ * τ) :=
   ⟨h.1, fun x hx => abs_sub_lt_trans h.1 (h.2 _ (isIntegral_gal τ hx)) (h'.2 x hx)⟩
@@ -186,9 +183,6 @@ variable {S S' : Finset ℕ} {H H' : Subgroup GalQ} {v : AlgebraicPrime} {σ τ 
 
 theorem Unram.mono (h : Unram S H) (s : S ⊆ S') (le : H ≤ H') : Unram S' H' :=
   fun v hv σ hσ => le (h v (fun m => hv (s m)) σ hσ)
-
-theorem Unram.inf (h : Unram S H) (h' : Unram S H') : Unram S (H ⊓ H') :=
-  fun v hv σ hσ => ⟨h v hv σ hσ, h' v hv σ hσ⟩
 
 theorem Unram.normalCore (h : Unram S H) : Unram S H.normalCore := fun v hv _ hσ g => h (g • v) hv _ (hσ.conj g)
 
@@ -261,12 +255,6 @@ theorem place_of_isFrob (h : v.IsFrob (toQ K g)) : ∃ u : Place K, ResidueField
 
 theorem place_of_isInertia (h : v.IsInertia (toQ K g)) : ∃ u : Place K, below u = v.p ∧ IsInertiaAt u g :=
   Weights.Field.of_isInertia_toQ h.1 h.isInertia
-
-theorem isFrob_of_place {u : Place K} (hu : (ResidueFieldSize u).Prime) (h : IsFrobeniusAt u g) :
-    ∃ v : AlgebraicPrime, v.p = ResidueFieldSize u ∧ v.IsFrob (toQ K g) := by
-  have := Weights.Field.up_aux h
-  rw [Weights.Field.below_eq_of_placeNorm_eq hu rfl] at this
-  exact (AlgebraicPrime.isFrobenius_iff hu).1 this
 
 theorem isInertia_of_place {u : Place K} (h : IsInertiaAt u g) : ∃ v : AlgebraicPrime, v.p = below u ∧ v.IsInertia (toQ K g) :=
   (AlgebraicPrime.isInertia_iff (Weights.Field.below_prime u)).1 (Weights.Field.isInertia_toQ h)

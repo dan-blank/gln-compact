@@ -37,8 +37,6 @@ theorem hol_of_analytic {A : Scheme.{0}} {e : E g → CPt A} (h : Analytic fun v
 
 def ofPt (B : VersalFamily.AV ℂ) (x : Pt B.X.hom) : B.Pt := Over.homMk x.1 x.2
 
-theorem toPt_ofPt (B : VersalFamily.AV ℂ) (x : Pt B.X.hom) : homAsPoint (ofPt B x) = x := rfl
-
 variable {B : VersalFamily.AV ℂ}
 
 def hom {h : SmoothOfRelativeDimension g B.X.hom} (u : Unif (abelianVarietyOf B h)) : Multiplicative (E g) →* B.Pt :=
@@ -241,24 +239,5 @@ theorem isAppellHumbert_of_normal (H1 : AppellHumbert) (H2 : WeilRiemann) (h4 : 
     have h5 : ‖v‖ ^ 2 ≤ 0 := by nlinarith
     have h6 : v = 0 := norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h5 (sq_nonneg _)))
     rw [h6, map_zero, map_zero]
-
-theorem isCoords {X : AV g} {𝓛 : X.A.Modules} {N : ℕ} {ε : SectionEvaluation₂ 𝓛} (h9 : StSections) (P : ProjPresentation 𝓛 X.f N) (x : Pt X.f) :
-    IsEv x.1 𝓛 ε → VersalFamily.IsCoords (x.1 ≫ P.toProj) (fun i => ε ⊤ (P.σ i)) := fun h => by
-  obtain ⟨⟨i, hi⟩, H⟩ := h9.coord P h
-  have hU := (H i).1.1 hi
-  have hv := fun j => (H i).2 j hi
-  generalize x.1 ≫ P.toProj = y at hU hv ⊢
-  have hA := Proj.isAffineOpen_basicOpen _ _ (ProjSpace.X_mem_one ℂ N i) one_pos
-  have e : Spec.map (Proj.awayToSection _ (MvPolynomial.X i)) ≫
-      Proj.awayι _ (MvPolynomial.X i) (ProjSpace.X_mem_one ℂ N i) one_pos = hA.fromSpec := by
-    rw [← cancel_epi hA.isoSpec.hom, hA.isoSpec_hom_fromSpec, ← Category.assoc]
-    exact (Proj.basicOpenIsoSpec _ _ (ProjSpace.X_mem_one ℂ N i) one_pos).hom_inv_id_assoc _
-  refine ⟨i, (Proj.awayToSection _ (MvPolynomial.X i) ≫ y.appLE _ ⊤ hU ≫ (Scheme.ΓSpecIso (.of ℂ)).hom).hom, ?_, hi.isUnit,
-    fun j => ?_⟩
-  · change y = Spec.map (Proj.awayToSection _ (MvPolynomial.X i) ≫ y.appLE _ ⊤ hU ≫ (Scheme.ΓSpecIso (.of ℂ)).hom) ≫ _
-    rw [Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc, e,
-      IsAffineOpen.SpecMap_appLE_fromSpec y hA (isAffineOpen_top _), IsAffineOpen.fromSpec_top, ← Scheme.isoSpec_Spec_hom,
-      Iso.hom_inv_id_assoc]
-  · exact (eq_div_iff hi).1 ((dite_eq_left hU).symm.trans (hv j))
 
 end AbelianMotives.ClassicalResults₂.AppellHumbert₂

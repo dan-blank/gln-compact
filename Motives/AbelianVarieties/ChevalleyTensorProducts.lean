@@ -145,9 +145,6 @@ end
 theorem semisimple_iff : ρ.IsSemisimpleRepresentation ↔ ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ g v ∈ W) →
     ∃ W' : Submodule k V, (∀ g, ∀ v ∈ W', ρ g v ∈ W') ∧ IsCompl W W' := Weights.Examples.semisimple_iff
 
-theorem Semisimple.prod (h : ρ.IsSemisimpleRepresentation) (h' : π.IsSemisimpleRepresentation) :
-    (ρ.prod π).IsSemisimpleRepresentation := Weights.Examples.semisimple_prod h h'
-
 theorem Semisimple.of_equiv (e : V ≃ₗ[k] U) (he : ∀ g v, e (ρ g v) = π g (e v)) (h : π.IsSemisimpleRepresentation) :
     ρ.IsSemisimpleRepresentation := semisimple_iff.2 fun W hW => by
   obtain ⟨W', s, c⟩ := semisimple_iff.1 h (Submodule.orderIsoMapComap e W) (by
@@ -175,11 +172,6 @@ def coeffAlgebra (π : Representation k G U) : Subalgebra k (G → k) := Algebra
 
 theorem hasCoeffsIn_self (ρ : Representation k G V) : HasCoeffsIn ρ (coeffAlgebra ρ) :=
   fun l v => Algebra.subset_adjoin ⟨l, v, .inl rfl⟩
-
-theorem hasCoeffsIn_dual_self [FiniteDimensional k V] (ρ : Representation k G V) : HasCoeffsIn ρ.dual (coeffAlgebra ρ) :=
-  fun v l => by
-    obtain ⟨v, rfl⟩ := (evalEquiv k V).surjective v
-    exact Algebra.subset_adjoin ⟨l, v, .inr rfl⟩
 
 theorem sum_mul_mem {ι : Type} [Fintype ι] {x y : ι → G → k} {f : G → k} (hx : ∀ i, x i ∈ A) (hy : ∀ i, y i ∈ A)
     (e : ∀ g, f g = ∑ i, x i g * y i g) : f ∈ A := by
@@ -211,14 +203,6 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 
 def ofMatrix (R : G →* Matrix n n k) : Representation k G (n → k) :=
   (Matrix.toLinAlgEquiv' (R := k) (n := n)).toAlgHom.toMonoidHom.comp R
-
-theorem ofMatrix_apply (R : G →* Matrix n n k) (g v) : ofMatrix R g v = R g *ᵥ v := rfl
-
-theorem hasCoeffsIn_ofMatrix {R : G →* Matrix n n k} (h : ∀ i j, (fun g => R g i j) ∈ A) : HasCoeffsIn (ofMatrix R) A :=
-  hasCoeffsIn_of_basis (Pi.basisFun k n) fun i j => by simpa [ofMatrix_apply] using h i j
-
-theorem entry_mem (R : G →* Matrix n n k) (i j) : (fun g => R g i j) ∈ coeffAlgebra (ofMatrix R) := by
-  simpa [ofMatrix_apply] using hasCoeffsIn_self (ofMatrix R) (.proj i) (Pi.single j 1)
 
 end
 

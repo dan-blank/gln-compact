@@ -132,30 +132,5 @@ theorem embed_lift (hf : ∀ x y, f (x ⊓ y) = f x ⊓ f y) (h : ∀ x, Gaussia
   refine ⟨g, ⟨s, (dense v).induction_on₂ (p := fun X Y => g (X ⊓ Y) = g X ⊓ g Y) (isClosed_eq (by fun_prop) (by fun_prop)) fun x y => ?_⟩, e⟩
   simp only [e, ← InfHomClass.map_inf, lift_of (gap_le_of_len mono h), hf]
 
-theorem exists_steps {y : GaussianFoundations.Flag (Compl v)} {a b : ℝ} (hy : SimpleOn (Set.range (of v)) y) (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b))
-    (hab : a ≤ b) : ∃ g : ℝ → V, FiniteCoverTheory.Flags.Steps a b g ∧ (Set.range g).Finite ∧ ∀ t, y t = of v (g t) := by
-  classical
-  have : Nonempty V := ⟨⊥⟩
-  have fin : (Set.range y).Finite := hy.simple
-  let k (Z : Compl v) : V := (fin.toFinset.filter (Z ≤ ·)).inf (Function.invFun (of v))
-  have mono : Monotone k := fun _ _ l => Finset.inf_mono (Finset.monotone_filter_right _ fun _ _ p => l.trans p)
-  have sec (t : ℝ) : of v (k (y t)) = y t := by
-    rw [map_finset_inf]
-    refine le_antisymm ((Finset.inf_le (b := y t) (by simp)).trans (Function.invFun_eq (hy.mem t)).le) (Finset.le_inf fun X p => ?_)
-    obtain ⟨⟨s, rfl⟩, l⟩ : X ∈ Set.range y ∧ y t ≤ X := by simpa using p
-    exact l.trans (Function.invFun_eq (hy.mem s)).ge
-  refine ⟨fun t => if t < a then ⊤ else if t ≤ b then k (y t) else ⊥, ⟨fun s t l => ?_, fun t p => by simp [p],
-    fun t p => by simp [p.not_ge, (hab.trans p.le).not_gt]⟩, (((fin.image k).insert ⊥).insert ⊤).subset ?_, fun t => ?_⟩
-  · split_ifs
-    any_goals first | exact le_top | exact bot_le | exact mono (y.step_le l)
-    all_goals linarith
-  · rintro _ ⟨t, rfl⟩
-    dsimp only
-    split_ifs
-    exacts [.inl rfl, .inr (.inr ⟨_, ⟨t, rfl⟩, rfl⟩), .inr (.inl rfl)]
-  · dsimp only
-    split_ifs with p q
-    exacts [(InCap.cut_top h p.le).trans (TopHomClass.map_top _).symm, (sec t).symm, (InCap.cut_bot h (not_le.1 q)).trans (BotHomClass.map_bot _).symm]
-
 end Compl
 end Cover

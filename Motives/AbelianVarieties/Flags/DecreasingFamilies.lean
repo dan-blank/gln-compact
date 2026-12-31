@@ -13,63 +13,9 @@ variable {L M N : Type*} [CompleteLattice L] [GaussianFoundations.RankLattice L]
 section C
 variable {y z : GaussianFoundations.Flag L} {g : ℝ → L} {f : L → ℝ}
 
-private theorem tailLen_neg (h : t ≤ 0) : tailLen g t = GaussianFoundations.rk (g t) - GaussianFoundations.rk (⊤ : L) := by
-  simp [tailLen, h]
-private theorem tailLen_pos (h : 0 < t) : tailLen g t = GaussianFoundations.rk (g t) := by
-  simp [tailLen, h.not_ge]
-
-private theorem mul_le_setIntegral {μ : Measure ℝ} {H : ℝ → ℝ} {S : Set ℝ} (i : Integrable H μ) (m : MeasurableSet S) (fin : μ S ≠ ⊤)
-    (h : ∀ u ∈ S, c ≤ H u) : μ.real S * c ≤ ∫ u in S, H u ∂μ := by
-  have l := setIntegral_mono_on (integrableOn_const (C := c) fin) i.integrableOn m h
-  rwa [setIntegral_const, smul_eq_mul] at l
-
-theorem integrable_tail_cut (y : GaussianFoundations.Flag L) : Integrable fun t => (1 + |t|) * tailLen (⇑y) t := by
-  have sq {X : ℝ → ℝ} (m : Measurable X) (l : ∀ x, |X x| ≤ |x|) : Integrable (fun x => |x| * X x) y.law :=
-    y.integrable_sq.mono' (measurable_id.abs.mul m).aestronglyMeasurable (.of_forall fun x => by
-      rw [Real.norm_eq_abs, abs_mul, abs_abs, ← sq_abs, sq]
-      exact mul_le_mul_of_nonneg_left (l x) (abs_nonneg x))
-  have up := (GaussianFoundations.Flag.integrates_between (P := y.law) (X := fun x => x) (Z := fun _ => 0) (f := fun x => |x|) measurable_id measurable_const
-    measurable_id.abs (sq (by fun_prop) fun x => by rcases le_total x 0 with p | p <;> simp [p])).integrable
-  have down := (GaussianFoundations.Flag.integrates_between (P := y.law) (X := fun _ => 0) (Z := fun x => x) (f := fun x => |x|) measurable_const measurable_id
-    measurable_id.abs (sq (by fun_prop) fun x => by rcases le_total x 0 with p | p <;> simp [p])).integrable
-  simp only [add_mul, one_mul]
-  refine (integrable_tail y).add ((up.add down).mono' (continuous_abs.aestronglyMeasurable.mul (integrable_tail y).1) (.of_forall fun t => ?_))
-  rw [Real.norm_eq_abs, abs_mul, abs_abs, mul_comm, Pi.add_apply]
-  rcases le_or_gt t 0 with p | p
-  · have l := mul_le_setIntegral (c := |t|) y.integrable.abs (measurableSet_Iio (a := t)) (measure_ne_top _ _) fun u (q : u < t) => by
-      rw [abs_of_nonpos p, abs_of_nonpos (q.le.trans p)]
-      exact neg_le_neg q.le
-    rw [tailLen_neg p, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 (GaussianFoundations.Flag.rk_le_top _)), ← y.law_Iio]
-    simpa [p, p.not_gt, Iio] using l
-  · have l := mul_le_setIntegral (c := |t|) y.integrable.abs (measurableSet_Ici (a := t)) (measure_ne_top _ _) fun u (q : t ≤ u) =>
-      abs_le_abs_of_nonneg p.le q
-    rw [tailLen_pos p, abs_of_nonneg (GaussianFoundations.rk_nonneg _), ← y.law_Ici]
-    simpa [p, p.not_ge, Ici] using l
-
 theorem rk_left (left : ∀ t, ContinuousWithinAt g (Iic t) t) (t : ℝ) :
     Tendsto (fun s => GaussianFoundations.rk (g s)) (𝓝[<] t) (𝓝 (GaussianFoundations.rk (g t))) :=
   GaussianFoundations.Flag.tendsto_rk ((left t).mono Iio_subset_Iic_self)
-
-theorem tame_of_tail (anti : Antitone g) (tail : Integrable fun t => (1 + |t|) * tailLen g t) : GaussianFoundations.Flag.Tame g := by
-  have i := tail.sub tail.comp_neg
-  have s := (i.hasSum_intervalIntegral 0).summable.comp_injective Nat.cast_injective
-  refine ⟨anti, (summable_nat_add_iff 1).1 (s.of_nonneg_of_le (fun k => mul_nonneg (Nat.cast_nonneg _) (GaussianFoundations.Flag.tails_nonneg _ _)) fun k => ?_)⟩
-  have l := mul_le_setIntegral (c := (k + 1) * GaussianFoundations.Flag.tails g (k + 1)) i (measurableSet_Ioc (a := (k : ℝ)) (b := k + 1)) measure_Ioc_lt_top.ne
-    fun u m => by
-      have p : 0 < u := k.cast_nonneg.trans_lt m.1
-      have v := GaussianFoundations.rk_mono (anti m.2)
-      have w := GaussianFoundations.rk_mono (anti (neg_le_neg m.2))
-      rw [Pi.sub_apply, abs_neg, abs_of_pos p, ← mul_sub, tailLen_pos p, tailLen_neg (neg_nonpos.2 p.le)]
-      refine mul_le_mul (by linarith [m.1]) ?_ (GaussianFoundations.Flag.tails_nonneg _ _) (by positivity)
-      unfold GaussianFoundations.Flag.tails
-      linarith
-  rw [← intervalIntegral.integral_of_le (by linarith)] at l
-  simpa using l
-
-theorem tame_cut (y : GaussianFoundations.Flag L) : GaussianFoundations.Flag.Tame (⇑y) := tame_of_tail y.antitone (integrable_tail_cut y)
-
-theorem exists_cut (g : ℝ → L) (h : GaussianFoundations.Flag.Tame g) (left : ∀ t, ContinuousWithinAt g (Iic t) t) : ∃ y : GaussianFoundations.Flag L, (⇑y) = g :=
-  ⟨.ofSteps g h (rk_left left), rfl⟩
 
 theorem countable_cut (y : GaussianFoundations.Flag L) : {t | ¬ ContinuousAt (⇑y) t}.Countable := by
   refine (rk_monotone.comp_antitone y.antitone).countable_not_continuousAt.mono ?_
@@ -79,11 +25,6 @@ theorem countable_cut (y : GaussianFoundations.Flag L) : {t | ¬ ContinuousAt (�
   rcases le_total s t with p | p
   · rw [dist_comm, ← GaussianFoundations.dist_of_le (y.step_le p), abs_dist]
   · rw [abs_sub_comm, ← GaussianFoundations.dist_of_le (y.step_le p), abs_dist]
-
-private theorem mul_le_gap {δ : ℝ} (p : 0 ≤ δ) (a : ℝ) (h : ∀ u ∈ Ioc a (a + δ), c ≤ GaussianFoundations.exc (y u) (z u)) : δ * c ≤ GaussianFoundations.Flag.excess y z 0 := by
-  have l := mul_le_setIntegral (integrable_gap_cut y z) measurableSet_Ioc measure_Ioc_lt_top.ne h
-  rw [Real.volume_real_Ioc_of_le (le_add_of_nonneg_right p), add_sub_cancel_left] at l
-  exact l.trans ((setIntegral_le_integral (integrable_gap_cut y z) (.of_forall fun _ => GaussianFoundations.exc_nonneg _ _)).trans_eq (integral_gap_cut y z))
 
 theorem continuousAt_cut (h : ContinuousAt (⇑y) t) : ContinuousAt (fun p : GaussianFoundations.Flag L × ℝ => p.1 p.2) (y, t) := by
   refine Metric.tendsto_nhds.2 fun ε pos => ?_
@@ -111,16 +52,8 @@ theorem layer_eq (h : f ⊥ = 0) (y : GaussianFoundations.Flag L) (t : ℝ) : la
   rw [layer, GaussianFoundations.Flag.zero_apply, apply_ite f, h]
 theorem spread_eq_integral (h : f ⊤ = 0) (y : GaussianFoundations.Flag L) : spread f y = ∫ t, f (y t) :=
   integral_congr_ae (.of_forall fun t => by rw [layer, h, ite_self, sub_zero])
-theorem spread_anchor (h : f ⊥ = 0) (a : ℝ) : spread f (GaussianFoundations.Flag.const a) = a * f ⊤ := by
-  have k := GaussianFoundations.Flag.integrates_layers (P := Measure.dirac ()) (X := fun _ => a) (f := fun _ => f ⊤) measurable_const measurable_const
-    (integrable_const _) (integrable_const _)
-  refine (k.congr (fun t => ?_) (by rw [integral_dirac, mul_comm])).eq
-  by_cases p : t ≤ a <;> simp [layer, GaussianFoundations.Flag.const_apply, p, h]
-theorem spread_len (y : GaussianFoundations.Flag L) : spread GaussianFoundations.rk y = GaussianFoundations.Flag.mean y :=
-  y.integrates_mean.eq
 private theorem integrates_layer_pair (y z : GaussianFoundations.Flag L) : GaussianFoundations.Flag.Integrates (layer (fun X => GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) z) y) (GaussianFoundations.Flag.pair y z) :=
   (FiniteCoverTheory.Flags.integrates_layers y z).congr (fun t => by rw [layer, ind_top, GaussianFoundations.Flag.pair_const_left, one_mul]) rfl
-theorem integrable_layer_pair (y z : GaussianFoundations.Flag L) : Integrable (layer (fun X => GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) z) y) := (integrates_layer_pair y z).integrable
 theorem integral_layer_pair (y z : GaussianFoundations.Flag L) : ∫ t, layer (fun X => GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) z) y t = GaussianFoundations.Flag.pair y z := (integrates_layer_pair y z).eq
 theorem spread_pair (y z : GaussianFoundations.Flag L) : spread (fun X => GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) z) y = GaussianFoundations.Flag.pair y z := integral_layer_pair y z
 theorem _root_.FiniteCoverTheory.Flags.Simple.integrableOn (h : GaussianFoundations.Flag.IsFinite y) (f : L → ℝ) {a b : ℝ} : IntegrableOn (fun t => f (y t)) (Ioc a b) :=

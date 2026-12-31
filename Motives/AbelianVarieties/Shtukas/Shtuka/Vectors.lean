@@ -18,10 +18,6 @@ include hV hs
 
 theorem facts_β : Facts W V tr s fun _ => W.β R := HeightedPlaceSystem.HasShtukas.facts hV hs (lowLattice_β W R s)
 
-theorem Z_trace : (W.generic I).Bdd (Z W V s) (fun _ => W.β R) (fun _ => tr) 0 :=
-  have := hV.finite
-  covec_Z.2 (facts_β W hV hs).trace
-
 theorem Z_one : (W.generic I).Vec (Z W V s) (fun _ => 1) 0 :=
   have := hV.finite
   vec_Z.2 (facts_β W hV hs).unit
@@ -45,22 +41,7 @@ theorem Z_frob (hp : Good V p) (ha : I.SizeLE (fun i => p i) a) (hθ : 0 ≤ θ)
   (((facts_β W hV hs).frob hp ha hθ hΔ.sizeLE h).and (.of_nearly (Z_tfae W hV hs hp hΔ))).mono
     fun _ ⟨x, y⟩ => (y _ _ _ (.head _) _ (by simp)).2 (covec_Z.2 x)
 
-theorem Z_frob_zero (hp : Good V p) (ha : I.Negligible fun i => p i) (hΔ : I.HasSize (Δ / s) 0) :
-    HoldsAtPlacesOverPrimeSequence W V p fun ω => (W.fibre I ω Δ).Vec (Z W V s) (fun i => (V i).ρ (W.frob (ω i))) 0 :=
-  have := hV.finite
-  (((facts_β W hV hs).frob_zero hp ha hΔ.sizeLE).and (.of_nearly (Z_tfae W hV hs hp hΔ))).mono
-    fun _ ⟨x, y⟩ => (y _ _ _ (.head _) _ (by simp)).2 (covec_Z.2 x)
-
 variable {W} {Y : I → W.Boxes R M}
-
-theorem Z_into {f : I → M →ₗ[R] O} (l : W.LowLattice Y s) (hΔ : I.HasSize (Δ / s) 0)
-    (h : AtWindow W V fun ω =>
-      (W.fibre I ω Δ).Bdd Y (fun _ => W.β R) (fun i => formAt tr ((V i).ρ (W.frob (ω i))) ∘ₗ f i) a) :
-    (W.generic I).Bdd Y (Z W V s) f a := by
-  have := hV.finite
-  refine bdd_Z_right.2 ((facts_β W hV hs).into l hΔ (h.mono fun ω h => ?_))
-  convert h using 2
-  ext; simp
 
 theorem Z_out [Module.Free R M] {f : I → O →ₗ[R] M} (l : W.LowLattice Y s) (hΔ : I.HasSize (Δ / s) 0)
     (h : AtWindow W V fun ω => (W.fibre I ω Δ).Vec Y (fun i => f i ((V i).ρ (W.frob (ω i)))) a) :

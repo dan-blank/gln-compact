@@ -9,17 +9,6 @@ open scoped Pointwise
 
 abbrev Qbar := AlgebraicClosure ℚ
 
-def emb (M : Type) [Field M] [CharZero M] [IsAlgClosed M] : Qbar →+* M :=
-  (IsAlgClosed.lift : Qbar →ₐ[ℚ] M).toRingHom
-
-theorem exists_isFrobenius {p : ℕ} (hp : p.Prime) : ∃ σ, IsFrobenius p σ :=
-  Weights.Field.exists_isFrobenius hp
-
-def frob (p : Nat.Primes) : AbsoluteGaloisGroupOfRationals := (exists_isFrobenius p.2).choose
-
-theorem isFrobenius_frob (p : Nat.Primes) : IsFrobenius p.val (frob p) :=
-  (exists_isFrobenius p.2).choose_spec
-
 theorem lift_inertia {K L : Type} [Field K] [Field L] [Algebra K L] [IsGalois K L]
     (P : Ideal (𝓞 L)) [P.IsPrime] (σ : 𝓞 L ≃+* 𝓞 L)
     (h : ∀ x : 𝓞 K, σ (algebraMap _ _ x) - algebraMap _ _ x ∈ P) :
@@ -72,29 +61,7 @@ theorem lift_inertia {K L : Type} [Field K] [Field L] [Algebra K L] [IsGalois K 
 
 variable (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] [Algebra K Qbar]
 
-def res : AbsoluteGaloisGroupOfRationals →* Gal(K/ℚ) := AlgEquiv.restrictNormalHom K
-
-theorem res_surjective : Function.Surjective (res K) := AlgEquiv.restrictNormalHom_surjective Qbar
-
 variable {K}
-
-theorem algebraMap_res (σ : AbsoluteGaloisGroupOfRationals) (x : K) : algebraMap K Qbar (res K σ x) = σ (algebraMap K Qbar x) :=
-  σ.restrictNormal_commutes K x
-
-theorem algebraMap_res_smul (σ : AbsoluteGaloisGroupOfRationals) (x : 𝓞 K) :
-    algebraMap _ (𝓞 Qbar) (res K σ • x) = σ • algebraMap _ (𝓞 Qbar) x :=
-  RingOfIntegers.ext (algebraMap_res σ (x : K))
-
-theorem res_eq_one {σ : AbsoluteGaloisGroupOfRationals} : res K σ = 1 ↔ ∀ x : K, σ (algebraMap K Qbar x) = algebraMap K Qbar x := by
-  simp only [AlgEquiv.ext_iff, ← algebraMap_res, (algebraMap K Qbar).injective.eq_iff, AlgEquiv.one_apply]
-
-def cyc : AbsoluteGaloisGroupOfRationals →* ℤ_[2] :=
-  (Units.coeHom _).comp ((cyclotomicCharacter Qbar 2).comp (MulSemiringAction.toRingAut AbsoluteGaloisGroupOfRationals Qbar))
-
-theorem coe_cyc (σ : AbsoluteGaloisGroupOfRationals) : (cyc σ : ℚ_[2]) = χ σ := rfl
-
-theorem continuous_cyc : Continuous cyc :=
-  Units.continuous_val.comp (cyclotomicCharacter.continuous 2 ℚ Qbar)
 
 theorem eq_of_sub_mem {S : Type} [CommRing S] [IsDomain S] {P : Ideal S} {x y : S} {m : ℕ}
     (hx : x ^ m = 1) (hy : y ^ m = 1) (hm : (m : S) ∉ P) (h : x - y ∈ P) : x = y := by
@@ -106,32 +73,5 @@ theorem eq_of_sub_mem {S : Type} [CommRing S] [IsDomain S] {P : Ideal S} {x y : 
   simp only [map_sum, map_mul, map_pow, Ideal.Quotient.eq.2 h, geom_sum₂_self, map_zero] at h2
   rw [(((IsUnit.of_pow_eq_one hy m0).map _).pow _).mul_left_eq_zero] at h2
   exact Ideal.Quotient.eq_zero_iff_mem.1 (by simpa using h2)
-
-theorem cyc_eq {p e : ℕ} (hp : p.Prime) (h2 : p ≠ 2) {σ : AbsoluteGaloisGroupOfRationals} {P : Ideal (𝓞 Qbar)} (hP : P.IsPrime)
-    (hpP : ↑p ∈ P) (h : ∀ x, σ • x - x ^ e ∈ P) : cyc σ = e := by
-  refine PadicInt.ext_of_toZModPow.1 fun n => ?_
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Qbar (2 ^ n)
-  let z : 𝓞 Qbar := ⟨ζ, hζ.isIntegral (by positivity)⟩
-  have hz : z ^ 2 ^ n = 1 := RingOfIntegers.ext hζ.1
-  have hn : ((2 ^ n : ℕ) : 𝓞 Qbar) ∉ P := by
-    intro hn
-    have c : IsCoprime (p : 𝓞 Qbar) ((2 ^ n : ℕ) : 𝓞 Qbar) :=
-      (((Nat.coprime_primes hp Nat.prime_two).2 h2).pow_right n).cast
-    obtain ⟨a, b, c⟩ := c
-    exact hP.one_notMem (c ▸ P.add_mem (P.mul_mem_left _ hpP) (P.mul_mem_left _ hn))
-  have h1 : σ ζ = ζ ^ e := RingOfIntegers.ext_iff.1 (eq_of_sub_mem
-    (by rw [← smul_pow', hz, smul_one]) (by rw [pow_right_comm, hz, one_pow]) hn (h z))
-  have h3 : σ ζ = ζ ^ ((cyc σ).toZModPow n).val := cyclotomicCharacter.spec 2 σ.toRingEquiv ζ hζ.1
-  have h4 := ((hζ.isOfFinOrder (by positivity)).pow_eq_pow_iff_modEq).1 (h3.symm.trans h1)
-  rw [← hζ.eq_orderOf, ← ZMod.natCast_eq_natCast_iff] at h4
-  simpa using h4
-
-theorem cyc_frobenius {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) {σ : AbsoluteGaloisGroupOfRationals} (h : IsFrobenius p σ) : cyc σ = p := by
-  obtain ⟨P, hP, hpP, h⟩ := h
-  exact cyc_eq hp h2 hP hpP h
-
-theorem cyc_inertia {p : ℕ} (hp : p.Prime) (h2 : p ≠ 2) {σ : AbsoluteGaloisGroupOfRationals} (h : IsInertia p σ) : cyc σ = 1 := by
-  obtain ⟨P, hP, hpP, h⟩ := h
-  simpa using cyc_eq (e := 1) hp h2 hP hpP (by simpa using h)
 
 end Motives.Galois

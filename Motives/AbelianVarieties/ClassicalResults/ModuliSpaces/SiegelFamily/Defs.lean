@@ -263,8 +263,4 @@ def StSmooth : Prop := All fun {_ _ _ _ X} _ => Algebra.Smooth ℚ (MvPolynomial
 def StLevel : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (X : ∀ g, Family ℓ g) (g d : ℕ), 0 < g → Model (X g) d →
   Nonempty (Pts (X g)) → Basic' (X g) → Pairing' X → Family.Level (X g)
 
-def StNonempty : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (X : ∀ g, Family ℓ g),
-  (∀ {p v P} (e : Qbar →+* ℂ), IsPrimeOver p v → Ordinary p P → ∃ j : Polynomial ℝ, P.map (Int.castRingHom ℝ) ∣ j ^ 2 + 1 ∧
-    ∀ g, 0 < g → (X g).p₀ ≤ p → ∀ D : DeligneModule g p P j, ∃ x f, (X g).IsLift D v e x f) → ∀ g, 0 < g → Nonempty (Pts (X g))
-
 end AbelianMotives.ClassicalResults₂.SiegelFamily

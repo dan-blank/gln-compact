@@ -20,10 +20,6 @@ theorem isChart_iff {q : ι → Setoid Ω} :
   · obtain ⟨x, e⟩ := h fun k => (a k).out
     exact ⟨x, funext fun k => (Quotient.sound (e k)).trans (a k).out_eq⟩
 
-theorem isChart_of_bijective {A : ι → Type} {e : Ω → ∀ k, A k} (h : Bijective e) :
-    IsChart fun k => Setoid.ker fun x => e x k := isChart_iff.2
-  ⟨fun _ _ k => h.1 (funext k), fun a => (h.2 fun k => e (a k) k).imp fun _ k => congrFun k⟩
-
 theorem isChart_pair {f : Ω → α} {g : Ω → β} (h : Bijective fun x => (f x, g x)) :
     IsChart ![Setoid.ker f, Setoid.ker g] := isChart_iff.2 ⟨fun _ _ k => h.1 (Prod.ext (k 0) (k 1)),
   fun a => by
@@ -49,12 +45,6 @@ theorem IsChart.sum {q : ι → Setoid Ω} {q' : ι' → Setoid Ω'} (h : IsChar
   obtain ⟨x', e'⟩ := s' fun k => (a (.inr k)).2
   exact ⟨(x, x'), Sum.rec e e'⟩
 
-theorem IsChart.group {q : ι → Setoid Ω} (h : IsChart q) (π : ι → ι') : IsChart fun j => joint q {k | π k = j} := by
-  obtain ⟨i, s⟩ := isChart_iff.1 h
-  refine isChart_iff.2 ⟨fun _ _ e => i _ _ fun k => e (π k) k rfl, fun a => (s fun k => a (π k)).imp ?_⟩
-  rintro x e j k rfl
-  exact e k
-
 theorem IsChart.exists_mix {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) (x y : Ω) :
     ∃ z, joint q s z x ∧ joint q sᶜ z y := by
   classical
@@ -63,9 +53,6 @@ theorem IsChart.exists_mix {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) (
 
 theorem IsChart.eq_of_joint {q : ι → Setoid Ω} (h : IsChart q) {s : Set ι} {x y : Ω} (a : joint q s x y)
     (b : joint q sᶜ x y) : x = y := (isChart_iff.1 h).1 _ _ fun k => (em (k ∈ s)).elim (a k) (b k)
-
-theorem IsChart.compl {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) : IsChart ![joint q s, joint q sᶜ] :=
-  isChart_iff.2 ⟨fun _ _ k => h.eq_of_joint (k 0) (k 1), fun a => (h.exists_mix s (a 0) (a 1)).imp fun _ k => Fin.forall_fin_two.2 k⟩
 
 theorem IsChart.isReading_joint {q : ι → Setoid Ω} (h : IsChart q) (s : Set ι) : IsEquipartitionReading₂ (joint q s) := by
   choose m a b using h.exists_mix s
@@ -113,29 +100,6 @@ theorem IsEquipartitionReading₂.prod {q : Setoid Ω} {q' : Setoid Ω'} (h : Is
 theorem isReading_bot : IsEquipartitionReading₂ (⊥ : Setoid Ω) := isChart_bot.isReading ()
 
 theorem isReading_top : IsEquipartitionReading₂ (⊤ : Setoid Ω) := fun _ _ => rfl
-
-theorem IsEquipartitionReading₂.exists_chart [Finite Ω] [Nonempty Ω] {q q' : Setoid Ω} (h : IsEquipartitionReading₂ q) (h' : IsEquipartitionReading₂ q') (le : q' ≤ q) :
-    ∃ r : Fin 3 → Setoid Ω, IsChart r ∧ q = r 0 ∧ q' = joint r {0, 1} := by
-  obtain ⟨x₀⟩ := ‹Nonempty Ω›
-  obtain ⟨g, b⟩ := h'.exists_complement x₀
-  let π : Quotient q' → Quotient q := Quotient.lift (Quotient.mk q) fun _ _ e => Quotient.sound (le e)
-  obtain ⟨f, c⟩ := Chart.exists_complement π (n := Nat.card {y // q x₀ y} / Nat.card {y // q' x₀ y}) <| Quotient.ind fun x => by
-    have : Nat.card {y // q x y} = Nat.card {z // π z = ⟦x⟧} * Nat.card {y // q' x₀ y} := by
-      rw [← Nat.card_fin (Nat.card {y // q' x₀ y}), ← Nat.card_prod]
-      exact Nat.card_congr (((Equiv.ofBijective _ b).subtypeEquiv (q := fun z => π z.1 = ⟦x⟧)
-        fun _ => (eq_comm.trans Quotient.eq).symm).trans (Equiv.prodSubtypeFstEquivSubtypeProd (p := fun z => π z = ⟦x⟧)))
-    rw [h x₀ x, this, Nat.mul_div_cancel _ (g x₀).pos]
-  have key {x y} (u : q x y) (v : f ⟦x⟧ = f ⟦y⟧) : Quotient.mk q' x = ⟦y⟧ := c.1 (Prod.ext (Quotient.sound u) v)
-  refine ⟨![q, Setoid.ker fun x => f ⟦x⟧, Setoid.ker g], isChart_iff.2 ⟨fun x y e => b.1 (Prod.ext (key (e 0) (e 1)) (e 2)),
-    fun a => ?_⟩, rfl, Setoid.ext fun x y => ⟨fun e => ?_, fun e => Quotient.exact (key (e 0 (by simp)) (e 1 (by simp)))⟩⟩
-  · obtain ⟨z, u⟩ := c.2 (⟦a 0⟧, f ⟦a 1⟧)
-    obtain ⟨x, v⟩ := b.2 (z, g (a 2))
-    obtain ⟨rfl, w⟩ := Prod.mk.inj v
-    refine ⟨x, fun k => ?_⟩
-    fin_cases k
-    exacts [Quotient.exact (Prod.mk.inj u).1, (Prod.mk.inj u).2, w]
-  · rintro k (rfl | rfl)
-    exacts [le e, congrArg f (Quotient.sound e)]
 
 theorem ent_nonneg [Finite Ω] (q : Setoid Ω) : 0 ≤ ent q := by
   refine div_nonneg (finsum_nonneg fun x => Real.log_nonneg ?_) (Nat.cast_nonneg _)

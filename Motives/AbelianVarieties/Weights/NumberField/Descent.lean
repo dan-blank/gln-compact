@@ -103,17 +103,6 @@ theorem exists_entries_basis {I : Type} [Fintype I] [DecidableEq I] (b : Module.
   exists_entries ((LinearMap.toMatrixAlgEquiv b : _ →* _).comp ρ) fun i j =>
     (h (b j) (b.coord i)).congr fun g => (LinearMap.toMatrix_apply b b (ρ g) i j).symm
 
-theorem exists_values (h : IsContinuous ρ) (Φ : Module.End (PadicAlgCl ℓ) U →ₗ[PadicAlgCl ℓ] PadicAlgCl ℓ) :
-    ∃ E : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ), FiniteDimensional ℚ_[ℓ] E ∧ ∀ g, Φ (ρ g) ∈ E := by
-  let b := Module.finBasis (PadicAlgCl ℓ) U
-  obtain ⟨E, _, hE⟩ := exists_entries_basis b h
-  obtain ⟨E', fin, le, mem⟩ := exists_larger E fun i => Φ (b.end i)
-  refine ⟨E', fin, fun g => ?_⟩
-  rw [← b.end.sum_repr (ρ g), map_sum]
-  refine sum_mem fun i _ => ?_
-  rw [map_smul]
-  exact mul_mem (le (by simpa [Matrix.stdBasis] using hE g i.1 i.2)) (mem i)
-
 theorem exists_restriction (h : IsContinuous ρ) :
     ∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℚ_[ℓ] W) (_ : FiniteDimensional ℚ_[ℓ] W)
       (R : Representation ℚ_[ℓ] G W), IsContinuous R ∧ (∀ g, ρ g = 1 → R g = 1) ∧

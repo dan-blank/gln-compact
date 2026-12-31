@@ -206,14 +206,7 @@ structure StSections : Prop where
 def Polarised : Prop := ∀ (g : ℕ) (X : AV g) (𝓛 : X.A.Modules) (d : ℕ) (s : Γ(𝓛, ⊤)), IsInvertible 𝓛 → 0 < d → s ≠ 0 →
   X.KernelIs 𝓛 d → ∃ (u : Unif X) (χ : (HomologyBasisIndex g → ℤ) → ℂ) (τ : E g → SectionEvaluation₂ 𝓛), Principal u.Ω ∧ IsAppellHumbertTrivialisation u 𝓛 ((d : ℂ) • 1) χ τ
 
-def StRiemannRoch : Prop := ∀ (g : ℕ) (X : AV g) (𝓛 : X.A.Modules) (d : ℕ) (s : Γ(𝓛, ⊤)), IsInvertible 𝓛 → 0 < d → s ≠ 0 →
-  X.KernelIs 𝓛 d → ∃ σ : Fin (d ^ g) → Γ(𝓛, ⊤), X.Indep σ
-
 def StKernelIs : Prop := ∀ (g : ℕ) (X : AV g) (u : Unif X) (𝓛 : X.A.Modules) (d : ℕ) χ τ, 0 < d → Principal u.Ω →
   IsAppellHumbertTrivialisation u 𝓛 ((d : ℂ) • 1) χ τ → X.KernelIs 𝓛 d
-
-def ThetaAlgebraic : Prop := ∀ (g : ℕ) (X : AV g) (u : Unif X) (𝓛 : X.A.Modules) (d : ℕ) χ τ (s₀ : Γ(𝓛, ⊤)) (θ : E g → ℂ),
-  0 < d → s₀ ≠ 0 → Principal u.Ω → IsAppellHumbertTrivialisation u 𝓛 ((d : ℂ) • 1) χ τ → Theta u.Ω ((d : ℂ) • 1) χ θ →
-  ∃ s : Γ(𝓛, ⊤), ∀ v, θ v = τ v ⊤ s
 
 end AbelianMotives.ClassicalResults₂.AppellHumbert₂

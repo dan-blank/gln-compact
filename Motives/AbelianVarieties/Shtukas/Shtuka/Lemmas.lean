@@ -120,17 +120,8 @@ end AtLarge
 
 namespace AtWindow
 
-theorem of_forall (B : I → Finset ℕ) (hB : I.Negligible fun i => Galois.logSum (B i))
-    (h : ∀ p, Good V p → I.Admissible (fun i => p i) → (∀ᶠ i in I.𝒰, p i ∉ B i) → HoldsAtPlacesOverPrimeSequence W V p P) : AtWindow W V P :=
-  AtLarge.atWindow ⟨B, hB, h⟩
-
 theorem mono (h : AtWindow W V P) (k : ∀ ω, P ω → Q ω) : AtWindow W V Q :=
   let ⟨x, B, a, b, c⟩ := h; ⟨x, B, a, b, fun p hp => (c p hp).mono k⟩
-
-theorem and_forall (h : AtWindow W V P) (k : ∀ p, Good V p → I.Admissible (fun i => p i) → HoldsAtPlacesOverPrimeSequence W V p Q) :
-    AtWindow W V fun ω => P ω ∧ Q ω :=
-  let ⟨x, B, a, b, c⟩ := h
-  ⟨x, B, a, b, fun p hp => have g := good_of_window a (hp.mono fun _ h => h.1); (c p hp).and (k p g.1 g.2)⟩
 
 end AtWindow
 
@@ -181,8 +172,6 @@ variable {φ : W.Fibre I} {Y Y₁ Y₂ : I → W.Boxes R M} {Y' Y₁' : I → W.
 
 theorem Equal.refl (Y : I → W.Boxes R M) : Equal φ Y Y := fun _ _ _ _ => .refl _
 theorem Equal.symm (h : Equal φ Y Y₁) : Equal φ Y₁ Y := fun n t a b => (h n t a b).symm
-theorem Equal.trans (h : Equal φ Y Y₁) (k : Equal φ Y₁ Y₂) : Equal φ Y Y₂ := fun n t a b => (h n t a b).trans (k n t a b)
-
 theorem standard_self (hs : ∀ i, 0 < s i) : I.HasSize (s / s) 0 :=
   Index.HasSize.one.cast (fun i => (div_self (hs i).ne').symm) rfl
 
@@ -198,13 +187,6 @@ theorem Equal.congr {f : I → M →ₗ[R] M'} (h : Equal φ Y Y₁) (h' : Equal
     φ.Bdd Y₁ Y₁' f a := fun n t t' x y z w => (b n t t' x y z w).congr (h n t x y) (h' n t' x z)
 
 theorem Equal.bdd (h : Equal φ Y Y₁) (l : φ.IsLattice Y) : φ.Bdd Y Y₁ (fun _ => .id) 0 := (refl Y).congr h (bdd_id l)
-
-theorem Equal.of_bdd [StateTheory] (l : φ.IsLattice Y) (l₁ : φ.IsLattice Y₁) (h : φ.Bdd Y Y₁ (fun _ => .id) 0)
-    (k : φ.Bdd Y₁ Y (fun _ => .id) 0) : Equal φ Y Y₁ := fun n t a b => by
-  have z : I.SizeLE (fun i => (Adic.L R : ℝ) ^ t i / (Adic.L R : ℝ) ^ t i) (-0) :=
-    (Index.SizeLE.const 1).cast (fun i => (div_self (pow_pos (Adic.pos_real R) _).ne').symm) (by simp)
-  exact ((h n t t a b b z).ext (by simp)).same ((k n t t a b b z).ext (by simp))
-    (l.box n t a b).toState (l₁.box n t a b).toState
 
 theorem nearly_isLattice [HeightAverageLaws] (h : W.LowLattice Y s) (hs : ∀ i, 0 < s i) (hΔ : I.HasSize (Δ / s) 0) (p : I → ℕ) :
     ∀ᶠ ω in I.nearly fun i => W.above (p i), (W.fibre I ω Δ).IsLattice Y := by

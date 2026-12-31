@@ -194,7 +194,4 @@ theorem direct_summand_weight_one_of_baseChange (base : U1c ℓ) : U8 ℓ := fun
   have : NumberField K := {}
   exact ⟨K, this, (k K fin le_rfl).exists_summand pub⟩
 
-variable (ℓ) in
-theorem u8 : U8 ℓ := direct_summand_weight_one_of_baseChange (u1c ℓ)
-
 end AbelianMotives.ClassicalResults₂.Hodge

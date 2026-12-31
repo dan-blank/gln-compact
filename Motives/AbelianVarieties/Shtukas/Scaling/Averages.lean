@@ -116,13 +116,6 @@ theorem len_mean (hs : 0 < s) : GaussianFoundations.Flag.mean (mean W d s C) = �
   congr 1; ext v
   rw [GaussianFoundations.Flag.mean_smul _ (mul_nonneg hs.le (m.nonneg v))]; field_simp
 
-theorem d1_marks (m' : Marked W d C') (hs : 0 < s) : dist₁ (mean W d s C) (mean W d s C') ≤ ∫ v, d v * dist₁ (C v) (C' v) := by
-  refine (d1_dil_le (by positivity) ..).trans ((inv_mul_le_iff₀ hs).2 ((dist1_hn_le (m.marks s) (m'.marks s)).trans ?_))
-  rw [← integral_const_mul]
-  exact integral_mono_of_nonneg (.of_forall fun _ => d1_nonneg _ _)
-    ((simple_left m.simple (m.loc.map₂ m'.loc dist₁) (· * ·) zero_mul).integrable.const_mul s)
-    (.of_forall fun v => (d1_dil_le (mul_nonneg hs.le (m.nonneg v)) ..).trans_eq (mul_assoc ..))
-
 variable (cap : ∀ v, (C v ∈ Set.Icc (GaussianFoundations.Flag.const (-1)) (GaussianFoundations.Flag.const 0)))
 include cap
 

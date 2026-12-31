@@ -68,9 +68,4 @@ theorem pairing_holds : HPairing ℓ :=
   pairing ℓ abelianScheme_fibre_properties on (lift ℓ) (special_holds ℓ) (formMove_holds ℓ) (formChange_holds ℓ) (bettiCoord_holds ℓ)
 theorem algebraic_holds : HAlgebraic ℓ := algebraic ℓ abelianScheme_fibre_properties on (lift ℓ)
 
-theorem moduli'_of_left {d : ℕ} (hd : ¬ ℓ ∣ d) (hAH : AppellHumbertWeilPairing d) (h : ∀ W : Witness ℓ d, Left W) : ∃ M : Moduli' ℓ, M.HasCurves := by
-  obtain ⟨W⟩ := witness_holds ℓ d hd hAH
-  exact moduli'_of ℓ (basic_holds ℓ) (weil_holds ℓ) (rigid_holds ℓ) (pairing_holds ℓ) (algebraic_holds ℓ)
-    (Nat.pos_of_ne_zero fun e : d = 0 => hd (by rw [e]; exact dvd_zero ℓ)) W (h W)
-
 end AbelianMotives.ClassicalResults₂.VersalFamily

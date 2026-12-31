@@ -128,7 +128,6 @@ variable {q q' : Setoid Ω} (a b : ℝ)
 @[simp] theorem len_whole : GaussianFoundations.Flag.mean (S.whole Ω b) = 0 := S.len_chart isChart_bot _
 theorem whole_add_whole₂ : (S.whole Ω a + S.whole Ω b) = S.whole Ω (a + b) := S.chart_add_chart₂ isChart_bot _ _
 theorem dil_whole {t : ℝ} (ht : 0 ≤ t) : ((t : ℝ) • S.whole Ω b) = S.whole Ω (t * b) := S.dil_chart isChart_bot _ ht
-theorem pair_whole : GaussianFoundations.Flag.pair (S.whole Ω a) (S.whole Ω b) = a * b * Real.log (Nat.card Ω) := (S.pair_chart isChart_bot _ _).trans (by simp)
 theorem size_whole_sq : ‖S.whole Ω b‖ ^ 2 = b ^ 2 * Real.log (Nat.card Ω) := (S.size_chart_sq isChart_bot _).trans (by simp)
 @[simp] theorem move_whole (e : Ω ≃ Ω') : S.move e (S.whole Ω b) = S.whole Ω' b := by
   have := Finite.of_equiv _ e; have := e.symm.nonempty
@@ -144,9 +143,6 @@ theorem len_read (h : IsEquipartitionReading₂ q) : GaussianFoundations.Flag.me
 theorem size_read_sq (h : IsEquipartitionReading₂ q) : ‖S.read q‖ ^ 2 = ent q := (S.size_chart_sq h.isChart _).trans (by simp [complete])
 theorem pair_read_whole (h : IsEquipartitionReading₂ q) : GaussianFoundations.Flag.pair (S.read q) (S.whole Ω b) = b * ent q := by
   rw [S.whole_eq_chart h.isChart]; exact (S.pair_chart h.isChart _ _).trans (by simp [complete])
-theorem pair_read_of_le (h : IsEquipartitionReading₂ q) (h' : IsEquipartitionReading₂ q') (le : q' ≤ q) : GaussianFoundations.Flag.pair (S.read q) (S.read q') = ent q := by
-  obtain ⟨r, k, rfl, rfl⟩ := h.exists_chart h' le
-  rw [S.read_eq_chart k, S.read_joint k, S.pair_chart k]; simp [Fin.sum_univ_three]
 theorem move_read (e : Ω ≃ Ω') (h : IsEquipartitionReading₂ q) : S.move e (S.read q) = S.read (q.comap e.symm) := by
   have := Finite.of_equiv _ e; have := e.symm.nonempty
   exact ((congrArg _ (S.read_eq_chart h.isChart 0)).trans (S.move_chart e _ h.isChart)).trans

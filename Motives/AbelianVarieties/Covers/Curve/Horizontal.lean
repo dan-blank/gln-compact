@@ -73,20 +73,6 @@ theorem ae_kills_lift (nz : j ≠ 0) (o : MeasurableSet O) : ∀ᵐ v ∂above c
   rw [e] at this
   exact excTo_eq_zero.1 this d ⟨l.1, big⟩
 
-theorem ae_kills_colour (nz : j ≠ 0) (o : IsOpen O) : ∀ᵐ v ∂above c q, ∀ (u h ξ) (B : 𝒵' → ℝ), InPeriod q ξ h B →
-    (∀ z, B z ≠ 0 → z * θ v ^ j * z⁻¹ ∈ O) → (1 + ((q : ℝ) ^ j)⁻¹) * (h * Real.log q) < u →
-    Kills c (u • {v | θ v ^ j ∈ O}.indicator (c.ord q)) (B ∘ π) v
-      ((u - (1 + ((q : ℝ) ^ j)⁻¹) * (h * Real.log q)) * Real.exp ξ * c.ord q v) := by
-  filter_upwards [ae_kills_lift f nz o.measurableSet] with v k u h ξ B i mem lt
-  have n := (i.profile.nonneg 1).trans (i.le 1)
-  have m : MeasurableSet (𝒵'.pos ⁻¹' Icc ξ (ξ + Real.log q) ∩ (fun z => z * θ v ^ j * z⁻¹) ⁻¹' O) :=
-    (𝒵'.measurable_pos measurableSet_Icc).inter (o.preimage (by fun_prop)).measurableSet
-  refine Glue.kills_mono (k u h ξ _ m n (fun _ i => i.1) (fun _ i => i.2) lt) ⟨fun _ => i.profile.nonneg _,
-    π.measurePreserving.integrable_comp_of_integrable i.profile.integrable, .intro (π.isProperMap.isCompact_preimage i.profile.compact)
-      fun z m => image_eq_zero_of_notMem_tsupport (f := B) m⟩ (profile_lift m (fun _ i => i.1) n) fun z => ?_
-  rw [lift, constIndicatorProfile]
-  exact le_indicator_apply (fun _ => i.le _) fun m => le_of_eq (by_contra fun e => m ⟨i.mem e, mem _ e⟩)
-
 theorem horizontal (ne : q ≠ p) {A : Set 𝒵'} (cl : IsClosed A) {ε : ℝ} (pos : 0 < ε) : ∃ K : ℝ → L.Sub Unit,
     (∀ u, Neutral (K u)) ∧ Antitone K ∧ (∀ u ≥ 0, 1 - ((above c q).real (θ ⁻¹' A) + ε) * u ≤ rk (K u)) ∧
     ∀ᵐ v ∂above c q, ∀ u ξ U h w Δ, MeasurableSet U → (∀ z ∈ U, 𝒵'.pos z ∈ Icc ξ (ξ + 1 / 2)) → 0 ≤ h →

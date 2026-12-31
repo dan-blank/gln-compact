@@ -106,22 +106,6 @@ theorem nearly_along (hx : X.Small x) (h : W.LowLattice Y fun _ => 1) (hΔ : I.H
   filter_upwards [(Theorem.props hx h).betti hΔ.sizeLE, nearly_lattice h hΔ _, nearly_lattice (low_tateBoxes hx h) hΔ _]
     with ω b l l' k using ⟨.of (b k).1 l l', .of (b k).2 l' l⟩
 
-theorem entries_of_bdd (hx : X.Small x) (hx' : X'.Small x') (h : W.LowLattice Y fun _ => 1) (h' : W.LowLattice Y' fun _ => 1)
-    (hΔ : I.HasSize Δ 0) {f} (b : (W.generic I).Bdd (X.tateBoxes W x Y) (X'.tateBoxes W x' Y') f a) :
-    ∀ᶠ ω in I.nearly fun _ => W.above 0, ∀ j k, (W.fibre I ω Δ).Bdd Y Y'
-      (fun i => tensorCoordinate M' (X'.betti (x' i) (W.pri (ω i))) j ∘ₗ f i ∘ₗ ins M (X.betti (x i) (W.pri (ω i))) k) a := by
-  filter_upwards [nearly_along hx h hΔ, nearly_along hx' h' hΔ, nearly_lattice h hΔ _, nearly_lattice h' hΔ _,
-    nearly_lattice (low_tateBoxes hx h) hΔ _, nearly_lattice (low_tateBoxes hx' h') hΔ _] with ω s s' l l' t t' j k
-  exact (((IsIntegralLatticeMap.generic b t t').pre (s k).1).post (s' j).2).bdd l l'
-
-theorem bdd_of_entries (hx : X.Small x) (hx' : X'.Small x') (h : W.LowLattice Y fun _ => 1) (h' : W.LowLattice Y' fun _ => 1)
-    (hΔ : I.HasSize Δ 0) {f : I → _ →ₗ[ℤ_[ℓ]] _} (e : ∃ᶠ ω in I.nearly fun _ => W.above 0, ∀ j k, (W.fibre I ω Δ).Bdd Y Y'
-      (fun i => tensorCoordinate M' (X'.betti (x' i) (W.pri (ω i))) j ∘ₗ f i ∘ₗ ins M (X.betti (x i) (W.pri (ω i))) k) a) :
-    (W.generic I).Bdd (X.tateBoxes W x Y) (X'.tateBoxes W x' Y') f a := by
-  refine bdd_of_infinite (low_tateBoxes hx h) (low_tateBoxes hx' h') hΔ (e.mp ?_)
-  filter_upwards [nearly_along hx h hΔ, nearly_along hx' h' hΔ, nearly_lattice h hΔ _, nearly_lattice h' hΔ _] with ω s s' l l' e
-  exact s.out fun k => s'.into fun j => .of (e j k) l l'
-
 theorem bdd_of_matrix (hx : X.Small x) (hx' : X'.Small x') (h : W.LowLattice Y fun _ => 1) {f : I → Matrix ι' ι ℤ_[ℓ]}
     (e : ∃ᶠ ω in I.nearly fun _ => W.above 0, ∃ A : I → Matrix ι' ι ℤ, (∀ j k, I.SizeLE (fun i => A i j k) a) ∧
       ∀ᶠ i in I.𝒰, X.HasMatrix X' (x i) (x' i) (W.pri (ω i)) (f i) (A i)) :
@@ -135,35 +119,8 @@ theorem bdd_of_isHom (hx : X.Small x) (hx' : X'.Small x') (h : W.LowLattice Y fu
     (W.generic I).Bdd (X.tateBoxes W x Y) (X'.tateBoxes W x' Y) (fun i => onTate M (f i)) a :=
   bdd_of_matrix hx hx' h (nearly_matrix hx hx' hf hc).frequently
 
-theorem bdd_swap (hx : X.Small x) (hx' : X'.Small x') (h : W.LowLattice Y fun _ => 1) :
-    (W.generic I).Bdd (X.tateBoxes W x (X'.tateBoxes W x' Y)) (X'.tateBoxes W x' (X.tateBoxes W x Y))
-      (fun _ => (leftComm ℤ_[ℓ] (ι → ℤ_[ℓ]) (ι' → ℤ_[ℓ]) M).toLinearMap) 0 := by
-  refine bdd_of_infinite (low_tateBoxes hx (low_tateBoxes hx' h)) (low_tateBoxes hx' (low_tateBoxes hx h)) .one (Eventually.frequently ?_)
-  filter_upwards [nearly_along hx h .one, nearly_along hx' h .one, nearly_along hx (low_tateBoxes hx' h) .one,
-    nearly_along hx' (low_tateBoxes hx h) .one] with ω s s' t t'
-  exact t.out fun k => s'.out fun j => ((s k).1.post (t' j).1).of_eq fun i => rfl
-
 theorem low_β {R : Type} [CommRing R] [Adic R] {s : I → ℝ} : W.LowLattice (fun _ => W.β R) s :=
   ⟨isLattice_β R, fun _ _ _ _ => .of_neutral (.of_forall fun _ => W.height_chart _ (Chart.isChart_digits R _ _))⟩
-
-theorem matrix_of_bdd (hx : X.Small x) (hx' : X'.Small x') {f : I → Matrix ι' ι ℤ_[ℓ]}
-    (b : (W.generic I).Bdd (X.tateBoxes W x fun _ => W.β ℤ_[ℓ]) (X'.tateBoxes W x' fun _ => W.β ℤ_[ℓ]) (fun i => onTate _ (f i)) a) :
-    ∀ᶠ ω in I.nearly fun _ => W.above 0, ∃ (d : I → ℤ) (A : I → Matrix ι' ι ℤ), (∀ i, 0 < d i) ∧ I.Negligible (fun i => d i) ∧
-      ∀ j k, I.SizeLE (fun i => A i j k) a ∧ I.Null ℤ_[ℓ] fun i =>
-        (d i : ℤ_[ℓ]) * ((X'.betti (x' i) (W.pri (ω i)))⁻¹.val * (f i * (X.betti (x i) (W.pri (ω i))).val)) j k - A i j k := by
-  filter_upwards [entries_of_bdd hx hx' low_β low_β .one b] with ω e
-  choose d u pos hd hu z using fun q : ι' × ι => ElementFunctorNoiseTheory.fraction (φ := W.fibre I ω fun _ => 1) (a := a)
-    (x := fun i => ((X'.betti (x' i) (W.pri (ω i)))⁻¹.val * (f i * (X.betti (x i) (W.pri (ω i))).val)) q.1 q.2) (by
-      unfold Vec; convert e q.1 q.2 using 2 with i; rw [crd_comp_onTate_comp_ins]; ext; simp)
-  have ng (s : Finset (ι' × ι)) : I.Negligible fun i => ∏ q ∈ s, (d q i : ℝ) := by
-    simpa using Index.SizeLE.prod (s := s) fun q _ => (hd q).int_sizeLE
-  refine ⟨fun i => ∏ q, d q i, fun i => .of fun j k => (∏ q ∈ Finset.univ.erase (j, k), d q i) * u (j, k) i,
-    fun i => Finset.prod_pos fun q _ => pos q i, by simpa using ng _, fun j k => ⟨?_, ?_⟩⟩
-  · simpa using (hu (j, k)).negligible_mul (ng (Finset.univ.erase (j, k)))
-  · refine ((z (j, k)).zsmul fun i => ∏ q ∈ Finset.univ.erase (j, k), d q i).of_eq fun i => ?_
-    dsimp only
-    rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ (j, k)), Matrix.of_apply, zsmul_eq_mul, Int.cast_mul, Int.cast_mul]
-    ring
 
 theorem count_le {n t : I → ℕ} {τ : ℝ} {J : ℕ}
     {f : Fin J → ∀ i, Res ℤ_[ℓ] ((ι → ℤ_[ℓ]) ⊗[ℤ_[ℓ]] ℤ_[ℓ]) (n i) →+ Res ℤ_[ℓ] ((ι → ℤ_[ℓ]) ⊗[ℤ_[ℓ]] M) (n i)}

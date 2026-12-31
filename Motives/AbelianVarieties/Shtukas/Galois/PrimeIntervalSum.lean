@@ -41,19 +41,4 @@ theorem sum_pWeight : ∃ C : ℝ, 0 < C ∧ ∀ (a b : ℝ) (s S : Finset Nat.P
   have e : C * exp (-a / 4) ≤ C * exp (-a / 5) := mul_le_mul_of_nonneg_left (exp_le_exp.2 (by linarith)) C0.le
   rw [abs_le]; constructor <;> linarith [h.1, h.2]
 
-open Filter Topology in
-theorem _root_.AbelianMotives.logDensity_pWeight : AbelianMotives.LogDensity pWeight 1 := fun a b s ab l u => by
-  obtain ⟨C, -, hC⟩ := GaussianFoundations.Motives.primeWeights.out
-  have bd : BddAbove s := bddAbove_Icc.mono u
-  have t : Tendsto (fun x : ℝ => C * exp (-(a + x) / 4)) atTop (𝓝 (C * 0)) := (tendsto_exp_atBot.comp
-    ((tendsto_neg_atTop_atBot.comp (tendsto_atTop_add_const_left _ a tendsto_id)).atBot_div_const four_pos)).const_mul C
-  rw [mul_zero] at t
-  rw [mul_one, tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero (fun _ => norm_nonneg _) (fun x => ?_) t
-  have h : |∑ p ∈ logWindow x s, pWeight p - (b + x - (a + x))| ≤ C * exp (-(a + x) / 4) :=
-    hC (a + x) (b + x) _ (by linarith)
-      (fun p hp => (mem_logWindow bd).2 (l ⟨lt_sub_iff_add_lt.2 hp.1, sub_lt_iff_lt_add.2 hp.2⟩))
-      fun p hp => ⟨le_sub_iff_add_le.1 (u ((mem_logWindow bd).1 hp)).1, sub_le_iff_le_add.1 (u ((mem_logWindow bd).1 hp)).2⟩
-  rwa [add_sub_add_right_eq_sub] at h
-
 end ShtukaTheory

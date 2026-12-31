@@ -40,6 +40,4 @@ variable {M hg} (σ : GalQ) (x : (M.theta hg).Pt)
 @[simp] theorem rational_coord : (M.rational hg).coord x = x.1 := rfl
 @[simp] theorem rational_conj : ((M.rational hg).conj σ x).1 = σ ∘ x.1 := rfl
 @[simp] theorem rational_gal : ((M.rational hg).gal σ x).val = (M.family g).gal σ x.1 := rfl
-theorem rational_gal_inv : ((M.rational hg).gal σ x)⁻¹.val = (M.family g).gal σ⁻¹ (σ ∘ x.1) := rfl
-
 end ShtukaTheory.Abelian.Moduli

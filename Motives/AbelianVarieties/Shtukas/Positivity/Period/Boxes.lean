@@ -164,9 +164,6 @@ theorem times_β (φ : W.Fibre I) (h : I.SizeLE (fun i => c i) b) (h0 : 0 ≤ τ
     ∀ y ∈ φ.N (S.β τ), times φ c y ∈ φ.N (S.β τ') :=
   ((S.state_β φ τ).mor_iff (S.state_β φ τ')).1 (S.mor_β φ h h0 le hi)
 
-theorem β_mono (φ : W.Fibre I) (h0 : 0 ≤ τ) (le : τ ≤ τ') (hi : τ ≤ 100 * S.top) : φ.N (S.β τ) ≤ φ.N (S.β τ') :=
-  ((S.state_β φ τ).N_le_iff (S.state_β φ τ')).2 (S.mor_β_id φ h0 le hi)
-
 theorem N_box (l : φ.IsLattice Y) (h : 0 ≤ τ) (le : τ ≤ 100 * S.top) : φ.N (S.box Y τ) = (φ.ball Y τ).map (φ.proj S.n) :=
   (l.balls.map_proj S.modulus (S.t_le τ) (S.size_t h le)).symm
 
@@ -260,9 +257,6 @@ theorem real_eq (φ : W.Fibre I) (τ : ℕ) : S.flags.real φ τ ⊓ (φ.hom S.f
     rw [AddSubgroup.mem_comap, yr_axis_eq_ite]
     split_ifs
     exacts [hy, zero_mem _]
-
-theorem def_real (φ : W.Fibre I) (τ : ℕ) : Def (S.flags.real φ τ ⊓ (φ.hom S.flags.y₂).ker) :=
-  S.real_eq φ τ ▸ HasDim.Def.finsetSup fun _ _ => (S.state_β φ τ).def_N.map _
 
 theorem dim_real (φ : W.Fibre I) {τ : ℕ} (le : τ ≤ 4 * S.top) :
     dim (S.flags.real φ τ ⊓ (φ.hom S.flags.y₂).ker) = S.k * τ := by

@@ -37,13 +37,4 @@ theorem improve_holds : HImprove := improve_of SiegelFamily.frames_holds
 
 theorem lift_holds : SmallHeightCanonicalLiftOfTheta := lift_of improve_holds series_holds lLiftMove
 
-theorem witness_lift (W : VersalFamily.Witness 2 3) {g : ℕ} (hg : 0 < g) :
-    ∃ C : ℝ, ∀ (p : ℕ) (P : Polynomial ℤ) (j : Polynomial ℝ) (D : DeligneModule g p P j) v e x f T τ (b : ℝ), IsPrimeOver p v →
-      (W.family g).p₀ ≤ p → (W.family g).IsLift D v e x f → IsUnit T → SiegelFamily.HasPeriod (SiegelFamily.chg ((W.family g).period (e ∘ x)) T) τ →
-      HasProjectiveHeightLe (fun a : HomologyBasisIndex g → Fin 4 => cst τ fun i => (a i : ℕ) / 4) b →
-      ∃ x' f', (W.family g).IsLift D v e x' f' ∧ height x' ≤ C * (2 * b + 2 * g + 1) := by
-  have B (g) : Basic' (W.family g) := VersalFamily.basic_holds 2 3 W g (by norm_num) (SiegelFamily.witness_smooth W (by norm_num) g)
-  have R : AbelianMotives.ClassicalResults₂.Rigid W.family := AbelianMotives.ClassicalResults₂.lRigid 2 W.family (fun g _ => B g) (VersalFamily.pairing_holds 2 3 W) (VersalFamily.rigid_holds 2 3 W)
-  exact lift_holds W g (B g) fun y y' c w e e' h h' => R e e' hg hg h h'
-
 end AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

@@ -70,10 +70,6 @@ theorem isUnit_natCast {m : ℕ} : IsUnit (m : R) ↔ m.Coprime (L R) := by
 
 variable (R) {M : Type} [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M]
 
-include R in
-theorem zsmul_injective {m : ℤ} (h : m ≠ 0) : Injective fun x : M => m • x := fun x y e =>
-  (isRegular_intCast (R := R) h).isSMulRegular (M := M) (by simpa only [Int.cast_smul_eq_zsmul] using e)
-
 theorem pow_smul_injective (n : ℕ) : Injective fun x : M => (L R : R) ^ n • x := (isRegular_pow R n).isSMulRegular
 
 end Adic
@@ -96,26 +92,12 @@ theorem map_mem_mults (f : M →ₗ[R] M') {x : M} (h : x ∈ mults R M n) : f x
   obtain ⟨y, rfl⟩ := h
   exact ⟨f y, by simp⟩
 
-theorem mem_mults_equiv (e : M ≃ₗ[R] M') {x : M} : e x ∈ mults R M' n ↔ x ∈ mults R M n :=
-  ⟨fun h => by simpa using map_mem_mults e.symm.toLinearMap h, map_mem_mults e.toLinearMap⟩
-
 theorem mem_mults_prod {x : M × M'} : x ∈ mults R (M × M') n ↔ x.1 ∈ mults R M n ∧ x.2 ∈ mults R M' n := by
   simp [mem_mults, Prod.ext_iff]
 
 theorem mem_mults_pi {M : ι → Type} [∀ k, AddCommGroup (M k)] [∀ k, Module R (M k)] {x : ∀ k, M k} :
     x ∈ mults R (∀ k, M k) n ↔ ∀ k, x k ∈ mults R (M k) n := by
   simp only [mem_mults, funext_iff, Pi.smul_apply, Classical.skolem]
-
-theorem mem_mults_basis [Finite ι] (b : Module.Basis ι R M) {x : M} :
-    x ∈ mults R M n ↔ ∀ k, (L R : R) ^ n ∣ b.repr x k := by
-  simp [← mem_mults_equiv b.equivFun, mem_mults_pi, mem_mults_self]
-
-theorem mults_eq_smul_top : mults R M n = Ideal.span {(L R : R)} ^ n • ⊤ := by
-  ext x
-  simp [mem_mults, Ideal.span_singleton_pow, Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
-
-theorem eq_zero_of_mem_mults [Module.Free R M] {x : M} (h : ∀ n, x ∈ mults R M n) : x = 0 :=
-  (Module.forall_dual_apply_eq_zero_iff R x).1 fun f => eq_zero_of_dvd fun n => mem_mults_self.1 (map_mem_mults f (h n))
 
 theorem pow_smul_mem_mults [Module.IsTorsionFree R M] {x : M} :
     (L R : R) ^ t • x ∈ mults R M n ↔ x ∈ mults R M (n - t) := by
@@ -149,9 +131,6 @@ theorem smul_eq_nsmul (r : R) (x : Res R M n) (h : n ≤ n' := by rfl) : r • x
 
 theorem hom_smul (f : Res R M n →+ Res R M' n') (r : R) (x : Res R M n) : f (r • x) = r • f x := by
   rw [smul_eq_nsmul r x (le_max_left n n'), smul_eq_nsmul r (f x) (le_max_right n n'), map_nsmul]
-
-theorem smul_mem {D : AddSubgroup (Res R M n)} (r : R) {x : Res R M n} (h : x ∈ D) : r • x ∈ D :=
-  smul_eq_nsmul r x ▸ D.nsmul_mem h _
 
 instance subsingleton_zero : Subsingleton (Res R M 0) := Submodule.Quotient.subsingleton_iff.2 mults_zero
 
@@ -242,10 +221,6 @@ def zmod (n : ℕ) : Res R R n ≃+ ZMod (L R ^ n) :=
 @[simp] theorem zmod_mk (x : R) : zmod R n (mk R n x) = toZMod n x := rfl
 @[simp] theorem zmod_mk' (x : R) : zmod R n (Ideal.Quotient.mk (mults R R n) x) = toZMod n x := rfl
 
-theorem zmod_smul (r : R) (x : Res R R n) : zmod R n (r • x) = toZMod n r * zmod R n x := by
-  obtain ⟨x, rfl⟩ := mk_surjective x
-  exact map_mul (toZMod n) r x
-
 theorem val_eq (x : Res R R n) : val x = (zmod R n x).val := by
   conv_rhs => rw [← Quotient.out_eq x]
   rfl
@@ -258,9 +233,6 @@ theorem val_injective : Injective (val : Res R R n → ℕ) := LeftInverse.injec
 theorem val_natCast (m : ℕ) : val (mk R n (m : R)) = m % L R ^ n := by rw [val_mk, map_natCast, ZMod.val_natCast]
 @[simp] theorem val_zero : val (0 : Res R R n) = 0 := by rw [val_eq, map_zero, ZMod.val_zero]
 theorem val_add (x y : Res R R n) : val (x + y) = (val x + val y) % L R ^ n := by simp only [val_eq, map_add, ZMod.val_add]
-
-theorem val_nsmul (m : ℕ) (x : Res R R n) : val (m • x) = m * val x % L R ^ n := by
-  rw [← ZMod.val_natCast, Nat.cast_mul, natCast_val, val_eq, map_nsmul, nsmul_eq_mul]
 
 theorem val_zsmul (m : ℤ) (x : Res R R n) : (val (m • x) : ℤ) = m * val x % L R ^ n := by
   rw [← Nat.cast_pow, ← ZMod.val_intCast, Int.cast_mul, Int.cast_natCast, natCast_val, val_eq, map_zsmul, zsmul_eq_mul]
@@ -286,7 +258,6 @@ def prod (n : ℕ) : Res R (M × M') n ≃+ Res R M n × Res R M' n :=
     ⟨mk_surjective.forall₂.2 fun _ _ h => mk_eq_mk.2 (mem_mults_prod.2 ⟨mk_eq_mk.1 congr($h.1), mk_eq_mk.1 congr($h.2)⟩),
       .of_comp (g := mk R n) (mk_surjective.prodMap mk_surjective)⟩
 
-theorem prod_apply (x) : prod R M M' n x = (map n (.fst R M M') x, map n (.snd R M M') x) := rfl
 @[simp] theorem prod_mk (x : M × M') : prod R M M' n (mk R n x) = (mk R n x.1, mk R n x.2) := rfl
 @[simp] theorem prod_symm_mk (x : M) (y : M') : (prod R M M' n).symm (mk R n x, mk R n y) = mk R n (x, y) :=
   (AddEquiv.symm_apply_eq _).2 rfl
@@ -300,7 +271,6 @@ def pi (n : ℕ) : Res R (∀ k, N k) n ≃+ ∀ k, Res R (N k) n :=
       fun y => ⟨mk R n fun k => (y k).out, funext fun k => (y k).out_eq⟩⟩
 
 variable {R N}
-theorem pi_apply (x k) : pi R N n x k = map n (.proj k) x := rfl
 @[simp] theorem pi_mk (x : ∀ k, N k) : pi R N n (mk R n x) = fun k => mk R n (x k) := rfl
 @[simp] theorem pi_symm_mk (x : ∀ k, N k) : (pi R N n).symm (fun k => mk R n (x k)) = mk R n x :=
   (AddEquiv.symm_apply_eq _).2 rfl
@@ -312,20 +282,11 @@ def basis [Finite ι] (b : Module.Basis ι R M) (n : ℕ) : Res R M n ≃+ (ι �
 @[simp] theorem basis_mk [Finite ι] (b : Module.Basis ι R M) (x : M) (k : ι) :
     basis b n (mk R n x) k = mk R n (b.repr x k) := rfl
 
-theorem basis_apply [Finite ι] (b : Module.Basis ι R M) (x) (k : ι) : basis b n x k = map n (b.coord k) x := by
-  obtain ⟨x, rfl⟩ := mk_surjective x
-  rfl
-
 def coords [Finite ι] (b : Module.Basis ι R M) (n : ℕ) : Res R M n ≃+ (ι → ZMod (L R ^ n)) :=
   (basis b n).trans (.piCongrRight fun _ => zmod R n)
 
 @[simp] theorem coords_mk [Finite ι] (b : Module.Basis ι R M) (x : M) (k : ι) :
     coords b n (mk R n x) k = toZMod n (b.repr x k) := rfl
-
-theorem sum_coords [Fintype ι] (b : Module.Basis ι R M) (x : Res R M n) : ∑ k, (coords b n x k).val • mk R n (b k) = x := by
-  obtain ⟨x, rfl⟩ := mk_surjective x
-  refine .trans ?_ ((map_sum (mults R M n).mkQ _ _).symm.trans (congrArg (mk R n) (b.sum_repr x)))
-  exact Finset.sum_congr rfl fun k _ => (smul_eq_nsmul (b.repr x k) (mk R n (b k))).symm
 
 instance finite [Module.Finite R M] : Finite (Res R M n) := by
   obtain ⟨k, f, h⟩ := Module.Finite.exists_fin' R M

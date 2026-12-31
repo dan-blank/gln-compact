@@ -101,32 +101,6 @@ theorem exists_row {ι : Type} [Fintype ι] {g : ι → M} {e : ℕ} (h : mults 
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (h (smul_mem_mults (n := e) y))
   exact ⟨a, by rw [ha, smul_smul, ← pow_succ', hy, add_sub_cancel]⟩
 
-theorem exists_isUnit_add {a u b : R} (h : a * u + b = 1) : ∃ t, IsUnit (a + t * b) := by
-  have : IsReduced (ZMod (L R ^ 1)) := isReduced_zmod.2 (.inl (by simpa using squarefree))
-  let f := toZMod (R := R) 1
-  obtain ⟨e, idem, he⟩ := (IsArtinianRing.isSemisimpleRing_of_isReduced _).ideal_eq_span_idempotent (.span {f a})
-  obtain ⟨c, hc⟩ : e ∣ f a := Ideal.mem_span_singleton.1 (he ▸ Ideal.mem_span_singleton_self _)
-  obtain ⟨d, hd⟩ : f a ∣ e := Ideal.mem_span_singleton.1 (he ▸ Ideal.mem_span_singleton_self _)
-  obtain ⟨t, ht⟩ := toZMod_surjective R 1 (1 - e)
-  refine ⟨t, Adic.isUnit_iff.2 (.of_mul_eq_one (d * e + 1 - e) ?_)⟩
-  have h : f b = 1 - f a * f u := by rw [eq_sub_of_add_eq' h]; simp
-  have idem : e * e = e := idem
-  have ae : f a * e = f a := by linear_combination (e - 1) * hc + c * idem
-  rw [map_add, map_mul, ht]
-  change (f a + (1 - e) * f b) * _ = 1
-  rw [show (1 - e) * f b = 1 - e by linear_combination (1 - e) * h + f u * ae]
-  linear_combination -e * hd - ae + (2 - d) * idem
-
-theorem exists_basis_of_form {ι : Type} (b : Basis ι R M) (j : ι) {g : M} {l : M →ₗ[R] R} (h : l g = 1) :
-    ∃ b' : Basis ι R M, b' j = g := by
-  obtain ⟨t, ht⟩ := exists_isUnit_add (add_sub_cancel (b.coord j g * l (b j)) 1)
-  obtain ⟨u, hu⟩ := ht.exists_right_inv
-  obtain ⟨f, f1, fg⟩ : ∃ f : M →ₗ[R] R, f (b j) = 1 ∧ f g * u = 1 :=
-    ⟨b.coord j + t • (l - l (b j) • b.coord j), by simp, by rw [← hu]; simp [h, mul_comm]⟩
-  refine ⟨b.map (.ofLinearMap (.id + f.smulRight (g - b j)) (.id - u • f.smulRight (g - b j)) ?_ ?_),
-    show b j + f (b j) • (g - b j) = g by simp [f1]⟩ <;>
-    ext x <;> simp [f1] <;> linear_combination (norm := module) (-f x * fg) • (g - b j)
-
 variable [Free R O] [Module.Finite R O]
 
 omit [Adic R] [Module.Finite R O] in
@@ -135,19 +109,6 @@ theorem exists_form_unit [Nontrivial O] {g : O} (h : IsUnit g) : ∃ l : O →�
   let b := Free.chooseBasis R O
   obtain ⟨j⟩ := b.index_nonempty
   exact ⟨b.coord j ∘ₗ .mulLeft R (b j * ↑h.unit⁻¹), by simp⟩
-
-variable (R) in
-theorem exists_basis_unit {g : O} (h : IsUnit g) (j : Fin (finrank R O)) : ∃ b : Basis (Fin (finrank R O)) R O, b j = g := by
-  have : Nontrivial O := nontrivial_of_finrank_pos (R := R) j.pos
-  obtain ⟨l, hl⟩ := exists_form_unit R h
-  exact exists_basis_of_form (finBasis R O) j hl
-
-omit [Module.Finite R O] in
-variable (R M) in
-theorem exists_retraction [Nontrivial O] {g : O} (h : IsUnit g) (n : ℕ) :
-    ∃ r : Res R (O ⊗[R] M) n →+ Res R M n, ∀ x, r (Res.map n (TensorProduct.mk R O M g) x) = x := by
-  obtain ⟨l, hl⟩ := exists_form_unit R h
-  exact ⟨Res.map n (contr M l), Res.mk_surjective.forall.2 fun x => by rw [Res.map_mk, Res.map_mk]; simp [hl]⟩
 
 variable {tr : O →ₗ[R] R}
 

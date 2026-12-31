@@ -65,10 +65,5 @@ theorem exists_right (h : ModerateMatrix A) (e : ∀ᶠ i in I.𝒰, ∃ B : Mat
   · rw [Matrix.mul_add, ← Matrix.mul_assoc (A i) _ (A i * q i), ← Matrix.mul_assoc (A i), mul_adjugate, Matrix.smul_mul,
       Matrix.one_mul, key]
 
-theorem exists_left {A : I → Matrix n m ℤ} (h : ModerateMatrix A) (e : ∀ᶠ i in I.𝒰, ∃ B : Matrix m n ℤ, B * A i = 1) :
-    ∃ B : I → Matrix m n ℤ, ModerateMatrix B ∧ ∀ᶠ i in I.𝒰, B i * A i = 1 := by
-  obtain ⟨B, mB, e⟩ := h.transpose.exists_right (e.mono fun i ⟨B, e⟩ => ⟨Bᵀ, by rw [← transpose_mul, e, transpose_one]⟩)
-  exact ⟨_, mB.transpose, e.mono fun i e => by simpa using congrArg Matrix.transpose e⟩
-
 end ModerateMatrix
 end ShtukaTheory.Theta

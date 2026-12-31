@@ -31,25 +31,6 @@ theorem toMatrix_extPow {d : ℕ} (b : Basis (Fin d) k V) (ρ : Representation k
   ext i j
   simp [LinearMap.toMatrix_apply]
 
-theorem coeff_extPow_mem {ρ : Representation k G V} {A : Subalgebra k (G → k)}
-    (h : ∀ (l : Dual k V) v, (fun g => l (ρ g v)) ∈ A) (n : ℕ) (l : Dual k (⋀[k]^n V)) (v) :
-    (fun g => l (extPow ρ n g v)) ∈ A := by
-  let b := finBasis k V
-  let B := b.exteriorPower n
-  have m (s t) : (fun g => LinearMap.toMatrix B B (extPow ρ n g) s t) ∈ A := by
-    simp only [B, toMatrix_extPow]
-    simp only [Matrix.det_apply', Matrix.submatrix_apply, LinearMap.toMatrix_apply]
-    rw [← Finset.sum_fn]
-    refine sum_mem fun π _ => A.smul_mem (x := fun _ => _) ?_ (_ : k)
-    rw [← Finset.prod_fn]
-    exact prod_mem fun i _ => h (b.coord _) _
-  convert sum_mem fun s (_ : s ∈ Finset.univ) => sum_mem fun t (_ : t ∈ Finset.univ) =>
-    A.smul_mem (m s t) (B.repr v t * l (B s)) using 1
-  ext g
-  rw [← B.sum_repr (extPow ρ n g v), map_sum, ← LinearMap.toMatrix_mulVec_repr B B]
-  simp only [map_smul, Matrix.mulVec, dotProduct, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
-
 variable [IsAlgClosed k]
 
 theorem card_eigs (f : End k V) : (eigs f).card = finrank k V := by
@@ -115,10 +96,6 @@ theorem character_pow (ρ : Representation k G V) (g : G) (j : ℕ) :
     ρ.character (g ^ j) = ((eigs (ρ g)).map (· ^ j)).sum := by
   rw [Representation.character, trace_eq_sum, map_pow, eigs_pow]
 
-theorem character_zpow (ρ : Representation k G V) (g : G) (j : ℤ) :
-    ρ.character (g ^ j) = ((eigs (ρ g)).map (· ^ j)).sum := by
-  rw [Representation.character, trace_eq_sum, eigs_zpow]
-
 theorem eigs_smul (c : k) (f : End k V) : eigs (c • f) = (eigs f).map (c * ·) := by
   have := eigs_aeval f (c • X)
   rw [map_smul, aeval_X] at this
@@ -145,11 +122,6 @@ theorem character_extPow (ρ : Representation k G V) (n : ℕ) (g : G) :
   have := Matrix.charpoly_coeff_eq_sum_minors (LinearMap.toMatrix b b (ρ g)) n (by simpa)
   rw [← t, LinearMap.charpoly_toMatrix, Fintype.card_fin, coeff_charpoly _ h] at this
   exact (mul_left_cancel₀ (by simp) this).symm
-
-theorem character_extPow_eq_coeff (ρ : Representation k G V) {n : ℕ} (h : n ≤ finrank k V) (g : G) :
-    (extPow ρ n).character g = (-1) ^ n * (ρ g).charpoly.coeff (finrank k V - n) := by
-  rw [coeff_charpoly _ h, character_extPow, ← mul_assoc, ← mul_pow]
-  simp
 
 variable [CharZero k]
 

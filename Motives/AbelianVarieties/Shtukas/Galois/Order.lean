@@ -20,8 +20,6 @@ def level (ρ : Γ →* O) (n : ℕ) : Subgroup Γ where
     rw [hy, mul_add, mul_one, mul_smul_comm] at this
     exact ⟨-(ρ g⁻¹ * y), by rw [← this, smul_neg, add_neg_cancel_right]⟩
 
-theorem mem_level {ρ : Γ →* O} {n : ℕ} {g : Γ} : g ∈ level ρ n ↔ ∃ y, ρ g = 1 + n • y := Iff.rfl
-
 instance (ρ : Γ →* O) (n : ℕ) : (level ρ n).Normal := by
   refine ⟨?_⟩
   rintro h ⟨y, hy⟩ g

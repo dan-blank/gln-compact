@@ -32,69 +32,6 @@ theorem generic {d δ} (G : C.Generic d δ) : Generic' C d δ where
   derivation i := G.derivation _ (G.y_mem i)
   rank := by simpa using rankLE (G.split 0)
 
-theorem reduces {d v j} (R : C.Reduces d v j) : Reduces' C d v j where
-  smooth := R.smooth
-  poles := by
-    obtain ⟨b, k, pole, int, h⟩ := R.poles
-    refine ⟨b, pole, int, fun i i' n => ?_⟩
-    obtain ⟨f, hf, le, lead⟩ := h i
-    exact ⟨f, hf, k, le, by simp [lead, n.symm]⟩
-
-theorem analytic {d δ e period betti} (G : C.Generic d δ) (T : C.Analytic δ e period betti) :
-    ∃ T' : Analytic' C δ e period betti, T'.θ = T.θ :=
-  ⟨{  θ := T.θ
-      curve := T.curve
-      point := T.point
-      γ := T.γ
-      isTheta := T.isTheta
-      θ_zero := T.θ_zero
-      point_const := T.point_const
-      point_y i z hz := by rw [T.point_y i z hz, div_mul_cancel₀ _ (T.θ_ne z hz)]
-      point_add := T.point_add
-      point_zero f := by
-        have h := (T.hasSum f).self_of_nhds.2
-        rw [T.γ_zero] at h
-        simpa using h.unique (hasSum_single 0 fun n hn => by simp [hn])
-      exists_point := T.exists_point
-      algebraic := T.algebraic
-      γ_zero := T.γ_zero
-      analyticAt := T.analyticAt
-      inverse := (T.hasSum C.t).mono fun t h => ⟨h.1, by
-        have h := h.2
-        rw [G.taylor_t] at h
-        simpa using h.unique (hasSum_single 1 fun n hn => by simp [PowerSeries.coeff_X, hn])⟩
-      differential := T.differential }, rfl⟩
-
-theorem standard {X : Family ℓ g} {P : Patch X} (S : P.Standard) : Standard' P where
-  monic := S.monic
-  unit hx z := by
-    obtain ⟨u, h⟩ := S.unit
-    have := h _ hx
-    rw [map_mul, z, mul_zero] at this
-    exact zero_ne_one this
-  generic h := generic (S.generic h)
-  reduces j h := reduces (S.reduces j h)
-  congruent := S.congruent
-  parameter := S.parameter
-  finite := S.finite
-  analytic := by
-    obtain ⟨M, Q, F, hQ, hF, h⟩ := S.analytic
-    refine ⟨M, Q, F, hQ, hF, fun x e hx => ?_⟩
-    obtain ⟨T, hT⟩ := h x e hx
-    obtain ⟨T', same⟩ := analytic (S.generic hx) T
-    refine ⟨T', ?_⟩
-    rw [← same] at hT
-    exact hT
-
 end Converse
-
-theorem lConverse (ℓ : ℕ) [Fact ℓ.Prime] (g : ℕ) : LConverse ℓ g := fun X h x hx => by
-  by_contra n
-  have : (⊤ : Ideal (MvPolynomial (Fin X.m) ℚ)) ≤ RingHom.ker (MvPolynomial.aeval x).toRingHom := by
-    refine h.ge.trans (sup_le hx (Ideal.span_le.2 ?_))
-    rintro _ ⟨P, S, rfl⟩
-    by_contra ne
-    exact n ⟨P, Converse.standard S, hx, ne⟩
-  exact RingHom.ker_ne_top _ (top_le_iff.1 this)
 
 end AbelianMotives.ClassicalResults₂.Curves

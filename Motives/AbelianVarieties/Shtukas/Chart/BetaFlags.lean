@@ -35,7 +35,6 @@ theorem isChart_digits : IsChart ![low R n t, high R n t] := by
   · show Res.val x % _ = _ % _; simp [e]
   · show Res.val x / _ = _ / _; rw [e, Nat.add_mul_div_left _ _ p, Nat.div_eq_of_lt m, zero_add]
 
-theorem isReading_low_part : IsEquipartitionReading₂ (low R n t) := (isChart_digits R n t).isReading 0
 theorem isReading_high_part : IsEquipartitionReading₂ (high R n t) := (isChart_digits R n t).isReading 1
 
 variable {n t} (h : t ≤ n)
@@ -65,9 +64,6 @@ theorem β_eq_chart : S.β R n t = S.chart ![low R n t, high R n t] ![-1, 0] := 
 
 @[simp] theorem len_β : GaussianFoundations.Flag.mean (S.β R n t) = 0 := S.len_chart (isChart_digits R n t) _
 
-theorem displ_β : (S.β R n t).law = gaussianReal 0 (‖S.β R n t‖ ^ 2).toNNReal :=
-  S.displ_zero_chart (isChart_digits R n t) _
-
 @[simp] theorem Hom.flag_β {S T : System} (f : S.Hom T) : f.flag (S.β R n t) = T.β R n t :=
   f.flag_chart (isChart_digits R n t) _
 
@@ -76,10 +72,6 @@ theorem read_high : S.read (high R n t) = S.chart ![low R n t, high R n t] ![0, 
 
 theorem beta_eq_read_add_whole : S.β R n t = (S.read (high R n t) + S.whole _ (-1)) := by
   rw [read_high, S.whole_eq_chart (isChart_digits R n t), S.chart_add_chart₂ (isChart_digits R n t), β_eq_chart]
-  congr 1; ext k; fin_cases k <;> simp
-
-theorem beta_add_whole : (S.β R n t + S.whole _ 1) = S.read (high R n t) := by
-  rw [read_high, β_eq_chart, S.whole_eq_chart (isChart_digits R n t), S.chart_add_chart₂ (isChart_digits R n t)]
   congr 1; ext k; fin_cases k <;> simp
 
 section
@@ -96,9 +88,6 @@ theorem beta_add_quot : (S.β R n t + S.quot (Res.down R R n t).ker) = 0 := by
 
 theorem size_β_sq : ‖S.β R n t‖ ^ 2 = t * Real.log (Adic.L R) := by
   rw [β_eq_chart, S.size_chart_sq (isChart_digits R n t)]; simp [ent_low R h]
-
-theorem pair_β_quot : GaussianFoundations.Flag.pair (S.β R n t) (S.quot (Res.down R R n t).ker) = -(t * Real.log (Adic.L R)) := by
-  rw [S.quot_ker_down R h, β_eq_chart, S.pair_chart (isChart_digits R n t)]; simp [ent_low R h]
 
 theorem pair_β_whole (b : ℝ) : GaussianFoundations.Flag.pair (S.β R n t) (S.whole _ b) = -(b * (t * Real.log (Adic.L R))) := by
   rw [S.whole_eq_chart (isChart_digits R n t), β_eq_chart, S.pair_chart (isChart_digits R n t)]; simp [ent_low R h]

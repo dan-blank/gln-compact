@@ -73,22 +73,6 @@ theorem nearly_mono {C : ℝ≥0∞} (hC : C ≠ ∞) (h : ∀ᶠ i in I.𝒰, �
 theorem nearly_mono_smul {C : ℝ≥0∞} (hC : C ≠ ∞) (h : ∀ᶠ i in I.𝒰, ν i ≤ C • μ i) : I.nearly ν ≤ I.nearly μ :=
   nearly_mono hC (h.mono fun _ e A => e A)
 
-theorem nearly_mono_le (h : ∀ᶠ i in I.𝒰, ν i ≤ μ i) : I.nearly ν ≤ I.nearly μ :=
-  nearly_mono_smul ENNReal.one_ne_top (by simpa)
-
-theorem nearly_congr (h : ∀ᶠ i in I.𝒰, ν i = μ i) : I.nearly ν = I.nearly μ :=
-  (nearly_mono_le (h.mono fun _ e => e.le)).antisymm (nearly_mono_le (h.mono fun _ e => e.ge))
-
-theorem nearly_restrict_le (A : I → Set α) : I.nearly (fun i => (μ i).restrict (A i)) ≤ I.nearly μ :=
-  nearly_mono_le (.of_forall fun _ => Measure.restrict_le_self)
-
-theorem nearly_restrict_iff {A : I → Set α} (hA : ∀ i, MeasurableSet (A i)) :
-    (∀ᶠ ω in I.nearly fun i => (μ i).restrict (A i), P ω) ↔ ∀ᶠ ω in I.nearly μ, (∀ᶠ i in I.𝒰, ω i ∈ A i) → P ω := by
-  refine ⟨fun ⟨B, t, k⟩ => ⟨fun i => B i ∩ A i, by simpa only [Measure.restrict_apply' (hA _)] using t,
-    fun ω e a => k ω (by filter_upwards [e, a] with i x y z using x ⟨z, y⟩)⟩, fun h => ?_⟩
-  exact (nearly_of_ae (p := fun i x => x ∈ A i) (.of_forall fun i => ae_restrict_mem (hA i))).mp
-    (h.filter_mono (nearly_restrict_le A))
-
 theorem tendsto_nearly {ν : I → Measure β} {g : I → α → β} {C : ℝ≥0∞} (hC : C ≠ ∞)
     (h : ∀ᶠ i in I.𝒰, ∀ A, MeasurableSet A → μ i (g i ⁻¹' A) ≤ C * ν i A) :
     Tendsto (fun ω i => g i (ω i)) (I.nearly μ) (I.nearly ν) := fun _ hS =>
@@ -118,12 +102,6 @@ theorem nearly_forall_le {a : ℝ} (h : ∀ b > a, ∀ᶠ ω in I.nearly μ, ∀
     ∀ᶠ ω in I.nearly μ, ∀ b > a, ∀ᶠ i in I.𝒰, f i (ω i) ≤ b :=
   nearly_forall_gt (fun _ _ _ _ le e => e.mono fun _ e => e.trans le) h
 
-theorem nearly_tendsto_iff {a : ℝ} : (∀ᶠ ω in I.nearly μ, Tendsto (fun i => f i (ω i)) I.𝒰 (𝓝 a)) ↔
-    ∀ ε > 0, Tendsto (fun i => μ i {x | ε < |f i x - a|}) I.𝒰 (𝓝 0) := by
-  simp only [← not_le (b := (_ : ℝ)) (a := |_|), ← nearly_eventually_iff]
-  refine ⟨fun h ε hε => h.mono fun ω t => t.eventually (Metric.closedBall_mem_nhds a hε), fun h => ?_⟩
-  exact (nearly_forall_le (f := fun i x => |f i x - a|) h).mono fun ω e => Metric.nhds_basis_closedBall.tendsto_right_iff.2 e
-
 theorem nearly_le_of_lintegral (m : ∀ i, AEMeasurable (f i) (μ i))
     (h : Tendsto (fun i => ∫⁻ x, .ofReal (f i x) ∂μ i) I.𝒰 (𝓝 0)) : ∀ᶠ ω in I.nearly μ, ∀ ε > 0, ∀ᶠ i in I.𝒰, f i (ω i) ≤ ε :=
   nearly_forall_le fun ε hε => (nearly_eventually_iff (p := fun i x => f i x ≤ ε)).2 <|
@@ -131,17 +109,6 @@ theorem nearly_le_of_lintegral (m : ∀ i, AEMeasurable (f i) (μ i))
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds (by simpa using ENNReal.Tendsto.div_const h (.inr z))
       (fun _ => bot_le) fun i => (measure_mono fun _ e => ENNReal.ofReal_le_ofReal (le_of_not_ge e)).trans
         (meas_ge_le_lintegral_div (m i).ennreal_ofReal z ENNReal.ofReal_ne_top)
-
-theorem nearly_tendsto_of_lintegral (m : ∀ i, AEMeasurable (f i) (μ i)) (pos : ∀ i x, 0 ≤ f i x)
-    (h : Tendsto (fun i => ∫⁻ x, .ofReal (f i x) ∂μ i) I.𝒰 (𝓝 0)) :
-    ∀ᶠ ω in I.nearly μ, Tendsto (fun i => f i (ω i)) I.𝒰 (𝓝 0) :=
-  (nearly_le_of_lintegral m h).mono fun ω e => Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε hε =>
-    (e ε hε).mono fun i e => by simpa [abs_of_nonneg (pos i _)]
-
-theorem nearly_tendsto_of_integral (m : ∀ i, Integrable (f i) (μ i)) (pos : ∀ i x, 0 ≤ f i x)
-    (h : Tendsto (fun i => ∫ x, f i x ∂μ i) I.𝒰 (𝓝 0)) : ∀ᶠ ω in I.nearly μ, Tendsto (fun i => f i (ω i)) I.𝒰 (𝓝 0) :=
-  nearly_tendsto_of_lintegral (fun i => (m i).aemeasurable) pos <| by
-    simpa [ofReal_integral_eq_lintegral_ofReal (m _) (.of_forall (pos _))] using ENNReal.tendsto_ofReal h
 
 theorem integral_le_of_nearly [∀ i, IsFiniteMeasure (μ i)] {a C : ℝ} (m : ∀ᶠ i in I.𝒰, Integrable (f i) (μ i))
     (bdd : ∀ᶠ i in I.𝒰, ∀ᵐ x ∂μ i, f i x ≤ C) (h : ∀ᶠ ω in I.nearly μ, ∀ᶠ i in I.𝒰, f i (ω i) ≤ a) {ε : ℝ} (hε : 0 < ε) :
@@ -203,28 +170,12 @@ theorem neBot (h : I.Often μ P) : (I.nearly μ).NeBot := ⟨fun e => h.frequent
 theorem of_nearly {c : ℝ} (pos : 0 < c) (le : ∀ᶠ i in I.𝒰, c ≤ (μ i).real .univ) (h : ∀ᶠ ω in I.nearly μ, P ω) : I.Often μ P :=
   ((of_le pos (fun _ => .univ) le).and_nearly h).mono fun _ => And.right
 
-theorem mono_measure [∀ i, IsFiniteMeasure (ν i)] {C : ℝ≥0∞} (h : I.Often μ P) (hC : C ≠ ∞)
-    (k : ∀ᶠ i in I.𝒰, ∀ A, μ i A ≤ C * ν i A) : I.Often ν P := by
-  obtain ⟨A, c, p, m, le, e⟩ := h
-  refine ⟨A, c / (C.toReal + 1), by positivity, m, ?_, e⟩
-  filter_upwards [le, k] with i a b
-  have : (μ i).real (A i) ≤ C.toReal * (ν i).real (A i) :=
-    (ENNReal.toReal_mono (by finiteness) (b (A i))).trans_eq ENNReal.toReal_mul
-  rw [div_le_iff₀ (by positivity)]
-  linarith [measureReal_nonneg (μ := ν i) (s := A i)]
 end Often
 
 theorem nearly_neBot {c : ℝ} (pos : 0 < c) (le : ∀ᶠ i in I.𝒰, c ≤ (μ i).real .univ) : (I.nearly μ).NeBot :=
   (Often.of_le pos (fun _ => .univ) le).neBot
 
 instance [∀ i, IsProbabilityMeasure (μ i)] : (I.nearly μ).NeBot := nearly_neBot one_pos (by simp)
-
-theorem often_or_nearly_not [∀ i, IsFiniteMeasure (μ i)] (m : ∀ i, MeasurableSet {x | p i x}) :
-    I.Often μ (fun ω => ∀ᶠ i in I.𝒰, p i (ω i)) ∨ ∀ᶠ ω in I.nearly μ, ∀ᶠ i in I.𝒰, ¬ p i (ω i) := by
-  refine or_iff_not_imp_left.2 fun n => (nearly_eventually_iff_le (p := fun i x => ¬ p i x)).2 fun ε hε => ?_
-  refine (Ultrafilter.eventually_not.2 fun k => n (Often.of_le hε m k)).mono fun i e => ?_
-  simp only [not_not]
-  exact (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top _ _) hε.le).2 (le_of_not_ge e)
 
 theorem exists_mem_of_nearly {A : I → Set α} {c : ℝ≥0∞} (pos : 0 < c) (le : ∀ᶠ i in I.𝒰, c ≤ μ i (A i))
     (h : ∀ᶠ ω in I.nearly μ, P ω) : ∃ ω, P ω ∧ ∀ᶠ i in I.𝒰, ω i ∈ A i := by

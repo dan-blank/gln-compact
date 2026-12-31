@@ -203,12 +203,6 @@ theorem IsGeometricallySemisimple.int (n : ℤ) : IsGeometricallySemisimple (n :
 
 instance : Module.Flat R (FractionAlgebraicClosure₂ R) := .trans R (FractionRing R) _
 
-theorem IsGeometricallySemisimple.eq_zero (h : IsGeometricallySemisimple A) {n : ℕ} (e : A ^ n = 0) : A = 0 := by
-  have : FaithfulSMul R (FractionAlgebraicClosure₂ R) := (faithfulSMul_iff_algebraMap_injective _ _).2 cl_injective
-  have k : up A = 0 := End.eq_zero_of_isNilpotent_isSemisimple ⟨n, by rw [← map_pow, e, map_zero]⟩ h
-  ext x
-  exact Module.Flat.tensorProduct_mk_injective R M (FractionAlgebraicClosure₂ R) (by simpa using! congrArg (· (1 ⊗ₜ x)) k)
-
 theorem finrank_range_le_up (A : End R M) : finrank R A.range ≤ finrank (FractionAlgebraicClosure₂ R) (up A).range := by
   obtain ⟨v, hv⟩ := exists_linearIndependent_of_le_finrank (le_refl (finrank R A.range))
   have k := Module.Flat.linearIndependent_one_tmul (S := FractionAlgebraicClosure₂ R) (hv.map' _ A.range.ker_subtype)

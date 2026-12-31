@@ -14,9 +14,6 @@ theorem AlgebraicPrime.IsInertia.toAbs {v : AlgebraicPrime} (h : v.IsInertia σ)
 
 namespace Abelian
 
-theorem IsFrob.isFrob_of_isFrob_abs {v : AlgebraicPrime} (hp : v.p.Prime) (h : IsFrob v.abs v.p σ) : v.IsFrob σ :=
-  ⟨hp, fun _ k => h _ (AlgebraicPrime.abs_le_one hp k)⟩
-
 theorem IsFrob.isInertia {v : AlgebraicPrime} (hp : v.p.Prime) (h : IsFrob v.abs 1 σ) : v.IsInertia σ :=
   ⟨hp, fun _ k => by simpa using h _ (AlgebraicPrime.abs_le_one hp k)⟩
 

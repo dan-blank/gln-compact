@@ -31,12 +31,6 @@ theorem principal_torus_mem_family : PrincipalTorusInLevelThreeFamily := princip
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] (W : VersalFamily.Witness ℓ 3)
 
-theorem witness_torus {g : ℕ} (Ω : AppellHumbert₂.Period g) (h : AppellHumbert₂.Principal Ω) :
-    ∃ (z : Pts (W.family g)) (T : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ) (L : AppellHumbert₂.E g ≃ₗᵢ[ℂ] AppellHumbert₂.E g), IsUnit T ∧
-      ∀ a, chg ((W.family g).period z) T a = L (Ω a) := by
-  obtain ⟨Φ, ⟨L⟩⟩ := frames_holds ℓ g 3 _ _ _ (W.D g) (by norm_num) W.sign
-  exact principal_torus_mem_family ℓ g 3 _ _ _ _ Φ (W.versal g) L rfl Ω h
-
 theorem witness_nonempty (g : ℕ) : Nonempty (Pts (W.family g)) := by
   obtain ⟨Φ, ⟨L⟩⟩ := frames_holds ℓ g 3 _ _ _ (W.D g) (by norm_num) W.sign
   let e : Fin ((W.D g).family.n + 1) ≃ (Fin g → Fin 3) := Fintype.equivOfCardEq (by simpa using Φ.card)

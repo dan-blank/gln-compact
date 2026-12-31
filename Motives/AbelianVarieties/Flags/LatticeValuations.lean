@@ -22,10 +22,6 @@ theorem gap_eq_sup : v.gap x y = v (x ⊔ y) - v y := by
 theorem gap_nonneg : 0 ≤ v.gap x y := sub_nonneg.2 (v.mono inf_le_left)
 @[simp] theorem gap_self : v.gap x x = 0 := by
   rw [v.gap_eq, inf_idem, sub_self]
-theorem gap_inf : v.gap x (x ⊓ y) = v.gap x y := by
-  rw [v.gap_eq, v.gap_eq, inf_left_idem]
-theorem gap_of_le {x y : α} (h : x ≤ y) : v.gap x y = 0 := by
-  rw [v.gap_eq, inf_eq_left.2 h, sub_self]
 theorem gap_of_ge {x y : α} (h : y ≤ x) : v.gap x y = v x - v y := by
   rw [v.gap_eq, inf_eq_right.2 h]
 theorem gap_mono_left {x y : α} (h : x ≤ y) (z : α) : v.gap x z ≤ v.gap y z := by
@@ -56,12 +52,6 @@ theorem gap_inf_le : v.gap (x ⊓ y) (z ⊓ w) ≤ v.gap x z + v.gap y w := by
   linarith [v.gap_triangle (x ⊓ y) (x ⊓ w) (z ⊓ w), v.gap_inf_left_le x y w, v.gap_inf_right_le x z w]
 theorem gap_sup_le : v.gap (x ⊔ y) (z ⊔ w) ≤ v.gap x z + v.gap y w := by
   linarith [v.gap_triangle (x ⊔ y) (x ⊔ w) (z ⊔ w), v.gap_sup_left_le x y w, v.gap_sup_right_le x z w]
-theorem gap_add_source : v.gap (x ⊔ y) z ≤ v.gap x z + v.gap y z := by
-  have := v.gap_sup_le x y z z
-  rwa [sup_idem] at this
-theorem gap_add_target : v.gap x (y ⊓ z) ≤ v.gap x y + v.gap x z := by
-  have := v.gap_inf_le x x y z
-  rwa [inf_idem] at this
 theorem d1_eq : v.d1 x y = v.gap x y + v.gap y x := rfl
 theorem gap_le_d1 : v.gap x y ≤ v.d1 x y := le_add_of_nonneg_right (v.gap_nonneg y x)
 theorem d1_eq_sub : v.d1 x y = v (x ⊔ y) - v (x ⊓ y) := by
@@ -69,8 +59,6 @@ theorem d1_eq_sub : v.d1 x y = v (x ⊔ y) - v (x ⊓ y) := by
   ring
 theorem d1_comm : v.d1 x y = v.d1 y x := by
   rw [v.d1_eq_sub, v.d1_eq_sub, sup_comm, inf_comm]
-theorem d1_nonneg : 0 ≤ v.d1 x y :=
-  (v.gap_nonneg x y).trans (v.gap_le_d1 x y)
 @[simp] theorem d1_self : v.d1 x x = 0 := by
   rw [v.d1_eq, v.gap_self, add_zero]
 theorem d1_triangle : v.d1 x z ≤ v.d1 x y + v.d1 y z := by

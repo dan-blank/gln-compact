@@ -55,9 +55,4 @@ theorem known₁_of (w : VersalFamilyProperties) (s : SiegelBaseProperties) (a :
   let ⟨_, m, l⟩ := K.witness
   ⟨K.faltings, untwist_of_halfTwist K.faltings (t K.faltings), moduli_of w s a c m l⟩
 
-theorem abelianVarieties₂_of (w : VersalFamilyProperties) (s : SiegelBaseProperties) (a : SiegelFamily.GoodLevelThreeParametersRealised) (c : Cv.CurvesHead 2)
-    (t : MainClauses.AbelianCuspForms.Faltings → Hodge.HalfTwist 2) (K : Known₂) :
-    TheoremB 2 ∧ RationalSystemQuaternionicRealization ∧ NewformOccurs ∧ NewformQuaternion :=
-  abelianVarieties₁ (known₁_of w s a c t (K.one w.witness))
-
 end AbelianMotives.ClassicalResults₂

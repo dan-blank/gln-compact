@@ -155,14 +155,6 @@ theorem integral_norm_le (h : Marks D m) (k : Marks D b) (cap : ∀ᵐ ω ∂all
   simp -failIfUnchanged only [] at this
   exact this
 
-theorem eht_av_le (h : Marks D m) (k : Marks D b) (cap : ∀ᵐ ω ∂allPlaces D, (m ω ∈ Set.Icc (GaussianFoundations.Flag.const (-b ω)) (GaussianFoundations.Flag.const (b ω)))) (t : ℝ) :
-    extendedHeight ((av D m) t) ≤ .ofReal (2 * ∫ ω, b ω ∂allPlaces D) := by
-  obtain ⟨T, z⟩ := h.supp
-  rw [GaussianFoundations.Flag.eht_eq_ofReal_of_finiteHeight (bdl_average₂ h t), av_eq_average₂ h z]
-  refine ENNReal.ofReal_le_ofReal (((h.avg T).ht_step_le t).trans ?_)
-  rw [mul_one]
-  exact mul_le_mul_of_nonneg_left (integral_norm_le h k cap z) zero_le_two
-
 theorem lintegral_eht_av_le (h : Marks D m) (k : Marks D b) (cap : ∀ᵐ ω ∂allPlaces D, (m ω ∈ Set.Icc (GaussianFoundations.Flag.const (-b ω)) (GaussianFoundations.Flag.const (b ω)))) :
     ∫⁻ t, extendedHeight ((av D m) t) ≤ .ofReal (4 * (∫ ω, b ω ∂allPlaces D) ^ 2) := by
   obtain ⟨T, z⟩ := h.supp

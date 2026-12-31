@@ -60,8 +60,6 @@ theorem norm_expRiemannForm (x y : E g) : ‖ep x y‖ = 1 := by
   rw [ep, norm_exp]
   simp
 
-theorem ep_ne_zero (x y : E g) : ep x y ≠ 0 := exp_ne_zero _
-
 theorem expRiemannForm_lattice_eq_one (hΩ : Principal Ω) (a b : HomologyBasisIndex g → ℤ) : ep (lat Ω a) (lat Ω b) = 1 := by
   obtain ⟨ψ, -, hψ⟩ := hΩ
   have h : (inner ℂ (lat Ω a) (lat Ω b)).im = ((a ⬝ᵥ ψ *ᵥ b : ℤ) : ℝ) := by

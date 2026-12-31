@@ -22,12 +22,6 @@ variable {k V : Type} [Field k] [AddCommGroup V] [Module k V]
 
 def ind (ρ : Representation k (NumberFieldGaloisGroup K) V) : Representation k AbsoluteGaloisGroupOfRationals (Cosets K → V) := induce toQ_injective ρ
 
-theorem exists_corner_ind (ρ : Representation k (NumberFieldGaloisGroup K) V) : ∃ (j : V →ₗ[k] Cosets K → V) (π : (Cosets K → V) →ₗ[k] V),
-    (∀ σ x, π (ind ρ (toQ K σ) (j x)) = ρ σ x) ∧ ∀ γ ∉ (toQ K).range, ∀ x, π (ind ρ γ (j x)) = 0 := by
-  obtain ⟨j, π, -, h⟩ := exists_corner toQ_injective ρ
-  exact ⟨j, π, fun σ x => by rw [ind, h, byZero_apply toQ_injective],
-    fun γ hγ x => by rw [ind, h, byZero_of_notMem ρ hγ, LinearMap.zero_apply]⟩
-
 theorem exists_into_ind (ρ : Representation k (NumberFieldGaloisGroup K) V) :
     ∃ j : V →ₗ[k] Cosets K → V, Function.Injective j ∧ ∀ σ x, ind ρ (toQ K σ) (j x) = j (ρ σ x) := by
   obtain ⟨j, π, h1, h2⟩ := exists_corner toQ_injective ρ

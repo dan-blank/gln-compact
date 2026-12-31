@@ -21,8 +21,6 @@ def Sub (P : α → Prop) (f : α → ℝ) : Prop := ∀ X, P X → ∀ Y, P Y �
 
 theorem piece_bot {A B : α} (h : A ≤ B) : piece f A B ⊥ = 0 := by
   rw [piece, Between.val_bot, inf_eq_left.2 h, sub_self]
-theorem piece_top (A B : α) : piece f A B ⊤ = f B - f A := rfl
-
 theorem integrates_const (bot : f ⊥ = 0) (c : ℝ) : Integrates (lay f (const c)) (c * f ⊤) := by
   have k := Flag.integrates_layers (P := Measure.dirac ()) (X := fun _ => c) (f := fun _ => f ⊤) measurable_const measurable_const
     (integrable_const _) (integrable_const _)
@@ -171,9 +169,6 @@ protected theorem _root_.FiniteCoverTheory.Flags.Simple.isFinite_add₂ (h : Gau
   Lovasz.isFinite_add h k
 protected theorem _root_.FiniteCoverTheory.Flags.Simple.dil (h : GaussianFoundations.Flag.IsFinite y) (s : ℝ) : GaussianFoundations.Flag.IsFinite ((s : ℝ) • y) :=
   ((Set.Finite.insert ⊤ h).insert ⊥).subset (range_subset_iff.2 (y.comp_mem _))
-protected theorem _root_.FiniteCoverTheory.Flags.Simple.push (h : GaussianFoundations.Flag.IsFinite y) (g : GaussianFoundations.Flag.Map L M) : GaussianFoundations.Flag.IsFinite (GaussianFoundations.Flag.map y g) :=
-  Lovasz.isFinite_map h g
-
 namespace SimpleOn
 theorem top_mem (h : SimpleOn D y) : ⊤ ∈ D :=
   h.simple.exists_top.elim fun t e => e ▸ h.mem t
@@ -184,8 +179,6 @@ theorem isLat (h : SimpleOn D y) (l : IsSublattice D) : GaussianFoundations.Flag
 theorem mono {E : Set L} (h : SimpleOn D y) (l : D ⊆ E) : SimpleOn E y := by
   obtain ⟨fin, m⟩ := h
   exact ⟨fin, range_subset_iff.1 ((range_subset_iff.2 m).trans l)⟩
-protected theorem shift (h : SimpleOn D y) (s : ℝ) : SimpleOn D (GaussianFoundations.Flag.shift y s) :=
-  ⟨FiniteCoverTheory.Flags.Simple.shift h.simple s, GaussianFoundations.Flag.In.shift (P := (· ∈ D)) h.mem s⟩
 protected theorem inf (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) : SimpleOn D (y ⊓ z) :=
   ⟨FiniteCoverTheory.Flags.Simple.inf h.simple k.simple, fun t => l.infClosed (h.mem t) (k.mem t)⟩
 protected theorem sup (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) : SimpleOn D (y ⊔ z) :=
@@ -193,18 +186,10 @@ protected theorem sup (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D)
 protected theorem dil (h : SimpleOn D y) (s : ℝ) : SimpleOn D ((s : ℝ) • y) :=
   ⟨FiniteCoverTheory.Flags.Simple.dil h.simple s, fun t =>
     insert_subset h.bot_mem (insert_subset h.top_mem (range_subset_iff.2 h.mem)) (y.comp_mem _ t)⟩
-protected theorem clip (h : SimpleOn D y) (a b : ℝ) : SimpleOn D (clip y a b) := by
-  refine ⟨FiniteCoverTheory.Flags.Simple.sup (FiniteCoverTheory.Flags.Simple.inf h.simple (simple_anchor b)) (simple_anchor a), fun t => ?_⟩
-  rw [FiniteCoverTheory.Flags.clip_apply_eq_ite]
-  split_ifs
-  exacts [h.top_mem, h.mem t, h.bot_mem]
 end SimpleOn
 
 protected theorem SimpleOn.simpleOn_add (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) : SimpleOn D (y + z) :=
   ⟨FiniteCoverTheory.Flags.Simple.isFinite_add₂ h.simple k.simple, Lovasz.in_add (h.isLat l) h.simple k.simple h.mem k.mem⟩
-protected theorem SimpleOn.chord (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) (u : unitInterval) : SimpleOn D (chord y z u) :=
-  (h.dil _).simpleOn_add (k.dil _) l
-
 theorem IsBasisLattice.simpleOn_anchor (h : IsBasisLattice D) (a : ℝ) : SimpleOn D (GaussianFoundations.Flag.const a) := by
   refine ⟨simple_anchor a, fun t => ?_⟩
   rw [GaussianFoundations.Flag.const_apply]
@@ -230,17 +215,6 @@ theorem SimpleOn.spread_add_le_of_submodular (h : SimpleOn D y) (k : SimpleOn D 
     (sub : ∀ X ∈ D, ∀ Y ∈ D, f (X ⊓ Y) + f (X ⊔ Y) ≤ f X + f Y) : spread f (y + z) ≤ spread f y + spread f z :=
   Lovasz.add_le (h.isLat l) bot sub h.simple k.simple h.mem k.mem
 
-theorem spread_neg (f : L → ℝ) (y : GaussianFoundations.Flag L) : spread (fun X => -f X) y = -spread f y := by
-  rw [spread, spread, ← integral_neg]
-  refine integral_congr_ae (.of_forall fun t => ?_)
-  simp only [layer]
-  split_ifs <;> ring
-
-theorem SimpleOn.le_spread_add_of_supermodular (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) (bot : f ⊥ = 0)
-    (sup : ∀ X ∈ D, ∀ Y ∈ D, f X + f Y ≤ f (X ⊓ Y) + f (X ⊔ Y)) : spread f y + spread f z ≤ spread f (y + z) := by
-  have e := h.spread_add_le_of_submodular (f := fun X => -f X) k l (neg_eq_zero.2 bot) fun X u Y v => by linarith [sup X u Y v]
-  simp only [spread_neg] at e
-  linarith
 end D
 
 end AbelianMotives.Flags

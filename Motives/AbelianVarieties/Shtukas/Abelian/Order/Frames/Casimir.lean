@@ -106,8 +106,6 @@ theorem divDiff_comm (a b : C) : divDiff w a b = divDiff w b a :=
 namespace Pair
 variable {w} {F V F' V' : S}
 
-theorem symm (r : Pair w F V F' V') : Pair w F' V' F V := ⟨r.snd, r.fst, r.FF.symm, r.VerschiebungFrobeniusCommute.symm, r.FV.symm, r.VV.symm⟩
-
 theorem sides (R : Type) [CommRing R] [Algebra R S] (r : Rel w F V) (s : Rel w F' V') :
     Pair w (LinearMap.mulLeft R F) (.mulLeft R V) (.mulRight R F') (.mulRight R V') :=
   have c (a b : S) := (LinearMap.commute_mulLeft_right (R := R) a b).eq

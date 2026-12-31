@@ -43,9 +43,6 @@ theorem orthogonal_small {Θ : I → Matrix (Fin D.k) (Fin D.k) ℝ} (o : ∀ i,
   rw [abs_le_one_iff_mul_self_le_one, ← this]
   exact Finset.single_le_sum (f := fun l => Θ i l l' * Θ i l l') (fun _ _ => mul_self_nonneg _) (Finset.mem_univ l)
 
-theorem Ann.sub (k : D.Ann φ c τ y a) (k' : D.Ann φ c τ y' a) : D.Ann φ c τ (y - y') a :=
-  ⟨k.le, k.size, sub_mem k.real k'.real, k.small, by rw [map_sub]; exact sub_mem k.mem k'.mem⟩
-
 theorem Ann.congr (k : D.Ann φ c τ y a) (e : ∀ᶠ i in I.𝒰, ∀ l, a i l = a' i l) : D.Ann φ c τ y a' := by
   refine ⟨k.le, k.size, k.real, fun l => (k.small l).congr (e.mono fun _ e => e l), ?_⟩
   convert k.mem using 2

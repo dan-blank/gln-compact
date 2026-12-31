@@ -58,18 +58,6 @@ theorem betti_gal (hx : X.IsPointOfBase x) (e : Qbar →+* ℂ) (σ : GalQ) :
   exact (B.same_torsion (hx.gal σ)).1 <| .of_map e <| (B.betti_torsion e a j (hx.gal σ)).trans <|
     (B.betti_torsion (e.comp σ) a j hx).symm.trans ((B.gal_torsion σ _ hx).map e)
 
-theorem betti_conj (hx : X.IsPointOfBase x) (e : Qbar →+* ℂ) : ∃ S : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ,
-    (∀ a, ‖X.period (conj ∘ e ∘ x) (intMat ℝ S *ᵥ a)‖ = ‖X.period (e ∘ x) a‖) ∧
-    X.betti x ((starRingEnd ℂ).comp e) * intMat ℤ_[ℓ] S = X.betti x e := by
-  obtain ⟨S, h⟩ := B.theta_conj (hx.map e)
-  refine ⟨S, fun a => (h a).1, ext_torsion fun a j => ?_⟩
-  have k := (h fun i => a i / ℓ ^ j).2
-  rw [intMat_mulVec_div] at k
-  rw [coe_mul, ← mulVec_mulVec, show (intMat ℤ_[ℓ] S).map ((↑) : ℤ_[ℓ] → ℚ_[ℓ]) = intMat ℚ_[ℓ] S from rfl,
-    intMat_mulVec_div]
-  exact (B.same_torsion hx).1 <| .of_map ((starRingEnd ℂ).comp e) <| (B.betti_torsion _ _ j hx).trans <|
-    k.symm.trans ((B.betti_torsion e a j hx).map (starRingEnd ℂ)).symm
-
 theorem isUnit_betti (hx : X.IsPointOfBase x) (e : Qbar →+* ℂ) : IsUnit (X.betti x e) := by
   have zero (a : ℤ_[ℓ]) : PadicInt.toZMod a = 0 ↔ ¬ IsUnit a := by
     rw [← RingHom.mem_ker, PadicInt.ker_toZMod]; rfl

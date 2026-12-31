@@ -75,9 +75,4 @@ theorem square_root_cancellation (ℓ : ℕ) [Fact ℓ.Prime] : Weights.Statemen
   rw [e, multiplicityOf_map _ (character_overClosure ρ)]
   exact cancels h sm
 
-theorem traceTheorem : Motives.Statement.TraceSquareRootCancellation := by
-  intro V _ _ _ ρ a θ h sm
-  exact ⟨_, cancels ⟨h.continuous, h.unramified⟩ ⟨sm.nonneg, sm.eq, sm.bound⟩,
-    fun s => multiplicityOf_semisimple s _⟩
-
 end AbelianMotives.ModelBaseHypothesis

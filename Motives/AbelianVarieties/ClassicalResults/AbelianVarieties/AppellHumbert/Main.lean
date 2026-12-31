@@ -36,32 +36,8 @@ theorem polarised_of (H : AppellHumbert) (h4 : StUnif) (h7 : StFunctor) (h8 : St
   simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply, inner_smul_right, hS]
   rw [← mul_assoc, mul_inv_cancel₀ hd', one_mul]
 
-theorem IsEv.zero {A : Scheme.{0}} {x : CPt A} {𝓛 : A.Modules} {ε : SectionEvaluation₂ 𝓛} (h : IsEv x 𝓛 ε) (U : A.Opens) : ε U 0 = 0 := by
-  have := h.add U 0 0
-  rw [add_zero] at this
-  exact left_eq_add.1 this
-
 theorem IsEv.sum {A : Scheme.{0}} {x : CPt A} {𝓛 : A.Modules} {ε : SectionEvaluation₂ 𝓛} (h : IsEv x 𝓛 ε) (U : A.Opens) {ι : Type}
     (t : Finset ι) (s : ι → Γ(𝓛, U)) : ε U (∑ i ∈ t, s i) = ∑ i ∈ t, ε U (s i) :=
   map_sum (AddMonoidHom.mk' (ε U) (h.add U)) s t
-
-theorem thetaAlgebraic_of (h4 : StUnif) (h7 : StFunctor) (h9 : StSections) (h10 : StRiemannRoch) (h11 : StKernelIs)
-    (a12 : StCount) : ThetaAlgebraic := by
-  intro g X u 𝓛 d χ τ s₀ θ hd hs hP hA hθ
-  obtain ⟨σ, hσ⟩ := h10 g X 𝓛 d s₀ hA.inv hd hs (h11 g X u 𝓛 d χ τ hd hP hA)
-  have hi := h9.indep σ hA.inv hA.triv hσ
-  have hm : θ ∈ Submodule.span ℂ (Set.range fun i v => τ v ⊤ (σ i)) := by
-    by_contra hn
-    have := a12 g u.Ω d (d ^ g + 1) χ (Fin.cons θ fun i v => τ v ⊤ (σ i)) hP hd
-      (fun a h0 => by simpa [h0] using hA.norm a) (fun i => Fin.cases hθ (fun j => h7.theta (σ j) hA) i)
-      (linearIndependent_finCons.2 ⟨hi, hn⟩)
-    omega
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 hm
-  refine ⟨∑ i, X.const (c i) • σ i, fun v => ?_⟩
-  have hv := hA.triv.isEv v trivial
-  rw [hv.sum, ← hc, Finset.sum_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hv.smul, h4.const (u.pt v)]
-  rfl
 
 end AbelianMotives.ClassicalResults₂.AppellHumbert₂

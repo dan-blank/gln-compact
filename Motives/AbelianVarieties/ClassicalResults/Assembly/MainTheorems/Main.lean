@@ -10,6 +10,4 @@ theorem abelianVarieties : TheoremB 2 ∧ RationalSystemQuaternionicRealization 
 
 theorem abelian_main_theorem_ell_two : TheoremB 2 := abelianVarieties.1
 
-theorem theorem1_of_transfers (t : GeneralLinearForms.AdelicTransferComparison.Transfers) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields := theorem1_of_transfers₂ t known₂
-
 end AbelianMotives.ClassicalResults₂.MainTheorems₄

@@ -7,15 +7,6 @@ namespace ShtukaTheory.Chart
 open FiniteCoverTheory.Flags hiding dist_sq_eq gap_dil displ_second clip_apply₂ step_eq_top step_eq_bot inf_apply_le_add_apply gap_eq_integral d1_eq_integral len_eq_integral pair_eq_integral pair_indic Steps clamp quadrilateral d1_sq_le dist_sq_le_d1 dist_sq_eq_calls excess_add_add_le pair_supermodular dist_sq_clamp tendsto_truncation excess_map_add_independent_of_capped
 open AbelianMotives.Flags MeasureTheory ProbabilityTheory Set
 
-theorem ext_of_quadrants {μ ν : Measure (ℝ × ℝ)} [IsFiniteMeasure μ]
-    (h : ∀ s t, μ (Ici s ×ˢ Ici t) = ν (Ici s ×ˢ Ici t)) (u : μ univ = ν univ) : μ = ν := by
-  have sp : IsCountablySpanning (range (Ici : ℝ → Set ℝ)) := ⟨fun n => Ici (-(n : ℝ)), fun n => ⟨_, rfl⟩,
-    eq_univ_of_forall fun x => let ⟨n, hn⟩ := exists_nat_ge (-x); mem_iUnion.2 ⟨n, neg_le.1 hn⟩⟩
-  refine ext_of_generate_finite _ (generateFrom_eq_prod (borel_eq_generateFrom_Ici ℝ).symm
-    (borel_eq_generateFrom_Ici ℝ).symm sp sp).symm (isPiSystem_Ici.prod isPiSystem_Ici) ?_ u
-  rintro _ ⟨_, ⟨s, rfl⟩, _, ⟨t, rfl⟩, rfl⟩
-  exact h s t
-
 variable {L : Type*} [CompleteLattice L] [GaussianFoundations.RankLattice L] [CompleteSpace L]
 
 theorem displ_of_tails {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsProbabilityMeasure μ] (one : GaussianFoundations.rk (⊤ : L) = 1)

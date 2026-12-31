@@ -35,8 +35,6 @@ theorem up_mul (F G : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ_[
 
 theorem up_transpose (F : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ_[ℓ]) : up Fᵀ = (up F)ᵀ := rfl
 
-theorem up_neg (F : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ_[ℓ]) : up (-F) = -up F := rfl
-
 theorem up_smul (c : ℤ_[ℓ]) (F : Matrix (HomologyBasisIndex g) (HomologyBasisIndex g) ℤ_[ℓ]) : up (c • F) = (c : ℚ_[ℓ]) • up F := rfl
 
 variable {k : Type} [Field k] {B : AV k} {n : ℕ} {S T : Coord ℓ n B.Pt} {𝓛 : B.X.left.Modules} {ζ ζ' : ℕ → k} {Ψ F : Matrix (Fin n) (Fin n) ℚ_[ℓ]}

@@ -117,30 +117,9 @@ theorem marking (t : I.Tame y) (c : ℝ) :
   have := hV.free; have := hV.finite; have := hV.nontrivial
   (h.unitMarks hV hx n).marking t c
 
-theorem tame_average_of_tame (t : I.Tame y) (s : I → ℝ) : I.Tame (spreadFlag W V A x s y) := fun ε hε => by
-  have := hV.finite
-  obtain ⟨b, hb, e⟩ := (h.marking hV hx t (Module.finrank R O)).tame_avg (s := s) ε hε
-  refine ⟨b, hb, ?_⟩
-  filter_upwards [e, h.spread_eq (M := M) hV hx W] with i e eq
-  rwa [spreadFlag, eq]
-
 theorem light_average_of_tame (t : I.Tame y) (hs : ∀ᶠ i in I.𝒰, 0 < s i) : W.Light (spreadFlag W V A x s y) fun i => s i * I.U i :=
   have := hV.finite
   ((h.marking hV hx t _).light_avg hs).congr (h.same_average_avgMarks hV hx _ s y).symm
-
-theorem same_spreadFlag (e : (W.generic I).Same y z) (hs : ∀ᶠ i in I.𝒰, 0 < s i) :
-    (W.generic I).Same (spreadFlag W V A x s y) (spreadFlag W V A x s z) := by
-  have := hV.free; have := hV.finite; have := hV.nontrivial
-  have r : (0 : ℝ) < Module.finrank R O := Nat.cast_pos.2 hV.rank_pos
-  have u := h.unitMarks hV hx n
-  refine .of_dist fun ε hε => ?_
-  obtain ⟨c, e⟩ := (e _ (div_pos hε r)).exists
-  filter_upwards [h.spread_eq (M := M) hV hx W, e, u.unit, u.marks, hs] with i eq e un m hs
-  have d : dist (y i) (z i) ≤ ε / Module.finrank R O * √(I.U i) :=
-    (congrArg₂ dist (FiniteCoverTheory.Flags.push_id (y i)) (FiniteCoverTheory.Flags.push_id (z i))).ge.trans e
-  rw [spreadFlag, spreadFlag, eq, eq]
-  refine W.dist_avg_le hs ((marks_mark m _).comp _) ((marks_mark m _).comp _) fun v hv => ?_
-  rwa [dist_dil r.le, dist_mark (un v hv), ← le_div_iff₀' r, ← div_mul_eq_mul_div]
 
 variable [StateTheory] (hs : ∀ᶠ i in I.𝒰, 0 < s i) (hn : I.Modulus n) (hy : (W.generic I).State y)
 include hs hn hy

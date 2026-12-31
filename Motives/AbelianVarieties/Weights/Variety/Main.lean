@@ -16,21 +16,6 @@ theorem map_rat {k : Type} [Field k] (e : ℚ →+* k) (P : ℤ[X]) :
     (P.map (Int.castRingHom ℚ)).map e = P.map (Int.castRingHom k) := by
   rw [Polynomial.map_map, RingHom.ext_int (e.comp _) (Int.castRingHom k)]
 
-omit [NumberField K] in
-theorem exists_semisimplification (h : IsNumberFieldGaloisRepresentation ρ) :
-    ∃ τ, IsSemisimplification (d := Module.finrank ℚ_[ℓ] V) ρ τ := by
-  let b := Module.finBasis ℚ_[ℓ] V
-  let A := (algebraMap ℚ_[ℓ] (PadicAlgCl ℓ)).mapMatrix.toMonoidHom.comp
-    ((LinearMap.toMatrixAlgEquiv b).toAlgHom.toMonoidHom.comp ρ)
-  have hA (σ) : A σ = (LinearMap.toMatrix b b (ρ σ)).map (algebraMap _ _) := rfl
-  have c : Continuous A := continuous_matrix fun i j => by
-    simp only [hA, Matrix.map_apply, LinearMap.toMatrix_apply]
-    exact (continuous_algebraMap ℚ_[ℓ] (PadicAlgCl ℓ)).comp (h.continuous (b j) (b.coord i))
-  obtain ⟨τ, s⟩ := exists_simplifies (ofMatrix A) (isContinuous_ofMatrix c)
-  refine ⟨τ, ⟨s.continuous, h.unramified.mono fun v u σ hσ => s.ker σ (ofMatrix_eq_one ?_)⟩, s.semisimple, fun σ => ?_⟩
-  · simp [hA, u σ hσ]
-  · rw [s.charpoly, ofMatrix_apply, Matrix.charpoly_toLin', hA, Matrix.charpoly_map, LinearMap.charpoly_toMatrix]
-
 theorem coeff_le (h : IsLikeCohomology ρ Q S w) :
     ∃ C : ℕ, ∀ᶠ v in cofinite, ∀ i, |((Q v).coeff i : ℝ)| ≤ (ResidueFieldSize v : ℝ) ^ C := by
   let d := Module.finrank ℚ_[ℓ] V
@@ -70,15 +55,5 @@ theorem obeysSatoTate (T : SatoTateTheorem ℓ) {M : Type} [Field M] [NumberFiel
     (s : (τ ι).IsSemisimpleRepresentation) : ObeysSatoTate (fun v => (Q v).map (j.comp ι)) w j (τ ι) := by
   have := T K M d w Q τ S ι j h hw s
   exact this
-
-theorem theoremD (L : LFunctionZeroFreeHalfPlane ℓ) (T : SatoTateTheorem ℓ) : TheoremD ℓ := by
-  intro K V _ _ _ _ _ ρ Q S w h
-  obtain ⟨τ, s⟩ := exists_semisimplification h.galois
-  refine ⟨?_, ⟨τ, s⟩, fun τ j s => ?_⟩
-  · obtain ⟨m, -, H⟩ := L K ℚ _ w _ _ S (isSystem h s) (hasWeight h)
-    obtain ⟨-, F, hF, e⟩ := H (Rat.castHom ℂ)
-    simp only [rootsIn, map_rat] at e
-    exact ⟨m, F, hF, e⟩
-  · simpa only [map_rat] using obeysSatoTate T (Rat.castHom _) j (isSystem h s) (hasWeight h) s.2.1
 
 end Weights.Variety

@@ -30,19 +30,9 @@ theorem primeSumTheorem : PrimeSumTheorem ℓ := Field.primeSum_of_traceSum (tra
 theorem weightDecomposition : Purity.WeightDecomposition ℓ :=
   Purity.weightDecomposition (Purity.systemPurity (secondWeightTheoremNumberField_five ℓ))
 
-theorem lFunctionTheorem : Statement.LFunctionZeroFreeHalfPlane ℓ := LFunction.lFunctionTheorem (primeSumTheorem ℓ)
-
 theorem satoTateTheorem : Statement.SatoTateTheorem ℓ := SatoTate.satoTateTheorem (traceSum ℓ)
-
-theorem theoremD : Statement.TheoremD ℓ := Variety.theoremD (lFunctionTheorem ℓ) (satoTateTheorem ℓ)
 
 theorem cuspFormTheorem : Statement.CuspFormTheorem ℓ :=
   LFunction.cuspFormTheorem (traceSum ℓ) (primeSumTheorem ℓ) (weightDecomposition ℓ)
-
-theorem independenceOfEll_holds : Statement.IndependenceOfEllOverRat ℓ ℓ' :=
-  Rep.theoremF (mostPrimesBoundEveryPrime_five ℓ) (traceSum ℓ) (traceSum ℓ') (weightDecomposition ℓ) (weightDecomposition ℓ')
-
-theorem weightTheoremWithTraces_holds : Statement.IndependenceOfEllNumberField ℓ ℓ' :=
-  Rep.weightTheoremWithTraces_of_traceSumTheorem (traceSum ℓ) (traceSum ℓ') (weightDecomposition ℓ) (weightDecomposition ℓ')
 
 end Weights

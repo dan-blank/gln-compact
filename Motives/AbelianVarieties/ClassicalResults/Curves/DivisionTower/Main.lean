@@ -57,10 +57,6 @@ theorem leaves (ℓ : ℕ) [Fact ℓ.Prime] (g : ℕ) : Leaves ℓ g where
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {g : ℕ} {X : Family ℓ g}
 
-theorem hasCurves (B : X.Basic) (h : HasCurves' X) : X.HasCurves := hasCurvesOfShortList_holds ℓ g (leaves ℓ g) X B h
-
-theorem hasCurves_iff (B : X.Basic) : HasCurves' X ↔ X.HasCurves := ⟨hasCurves B, lConverse ℓ g X⟩
-
 theorem moduli (h : ∃ M : Moduli' ℓ, ∀ g, 0 < g → HasCurves' (M.family g)) :
     ∃ M : Moduli ℓ, M.Pairing ∧ M.HasCurves :=
   moduli_of_all_leaves (leaves ℓ) (lGalPairing ℓ) (lRigid ℓ) (lMonodromy ℓ) h

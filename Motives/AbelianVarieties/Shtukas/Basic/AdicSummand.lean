@@ -67,28 +67,9 @@ theorem free_of_isCompl {N N' : Submodule R M} [Module.Free R N] (h : IsCompl N 
     exact Subtype.prop _
   exact .of_equiv ((N.quotientEquivOfIsCompl S' c).symm ≪≫ₗ N.quotientEquivOfIsCompl N' h)
 
-theorem free_quotient {N N' : Submodule R M} [Module.Free R N] (h : IsCompl N N') : Module.Free R (M ⧸ N) :=
-  have := free_of_isCompl h
-  .of_equiv (N.quotientEquivOfIsCompl N' h).symm
-
 theorem finrank_add_of_isCompl {N N' : Submodule R M} [Module.Free R N] (h : IsCompl N N') :
     finrank R N + finrank R N' = finrank R M := by
   have := free_of_isCompl h
   rw [← finrank_prod, (N.prodEquivOfIsCompl N' h).finrank_eq]
-
-theorem exists_basis_sum {N N' : Submodule R M} (h : IsCompl N N') (b : Basis κ R N) :
-    ∃ c : Basis (κ ⊕ Fin (finrank R M - Fintype.card κ)) R M, ∀ k, c (.inl k) = b k := by
-  have := Module.Free.of_basis b
-  have := free_of_isCompl h
-  refine ⟨(b.prod (finBasisOfFinrankEq R N' ?_)).map (N.prodEquivOfIsCompl N' h), by simp⟩
-  rw [← finrank_add_of_isCompl h, finrank_eq_card_basis b, Nat.add_sub_cancel_left]
-
-theorem exists_basis_option {g : M} (f : M →ₗ[R] R) (h : f g = 1) :
-    ∃ c : Basis (Option (Fin (finrank R M - 1))) R M, c none = g := by
-  let e := LinearEquiv.ofLeftInverse (f := .toSpanSingleton R M g) (g := f) fun r => by simp [h]
-  obtain ⟨c, hc⟩ := exists_basis_sum (LinearMap.isCompl_of_proj (f := e.toLinearMap ∘ₗ f) e.apply_symm_apply)
-    ((Basis.singleton Unit R).map e)
-  exact ⟨c.reindex ((Equiv.sumComm _ _).trans (Equiv.optionEquivSumPUnit _).symm),
-    (Basis.reindex_apply _ _ _).trans ((hc ()).trans (by simp [e]))⟩
 
 end ShtukaTheory.Adic

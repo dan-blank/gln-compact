@@ -1,6 +1,8 @@
-import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.Moduli
+import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.FamilyStatements
+import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Main
+import Motives.AbelianVarieties.ClassicalResults.Curves.InAbelianSchemes.Main
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.Main
-import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.OfTransfers
+import Results.Clauses.AbelianVarieties.Assembly.MainFromFaltings
 
 namespace AbelianMotives.ClassicalResults₂
 open ShtukaTheory.Abelian
@@ -9,13 +11,7 @@ theorem Known₂'.known₁ (K : Known₂') : Known₁ := known₁_of versalFamil
 
 theorem Known₂.known₁ (K : Known₂) : Known₁ := (K.one VersalFamily.nonempty_witness).known₁
 
-theorem abelianVarieties₂' (K : Known₂') : TheoremB 2 ∧ RationalSystemQuaternionicRealization ∧ NewformOccurs ∧ NewformQuaternion :=
-  abelianVarieties₁ K.known₁
-
 theorem abelianVarieties₂ (K : Known₂) : TheoremB 2 ∧ RationalSystemQuaternionicRealization ∧ NewformOccurs ∧ NewformQuaternion :=
   abelianVarieties₁ K.known₁
-
-theorem theorem1_of_transfers₂ (t : GeneralLinearForms.AdelicTransferComparison.Transfers) (K : Known₂) : MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields :=
-  theorem1_of_transfers t K.known₁
 
 end AbelianMotives.ClassicalResults₂

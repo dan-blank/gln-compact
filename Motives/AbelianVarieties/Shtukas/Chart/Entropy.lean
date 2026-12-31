@@ -8,10 +8,6 @@ variable {Ω α β : Type} [Finite Ω] [Nonempty Ω]
 
 def conditionalEntropy (q q' : Setoid Ω) : ℝ := ent (q ⊓ q') - ent q'
 
-theorem System.dist_read_le (S : System) {q q' : Setoid Ω} (h : IsEquipartitionReading₂ q) (h' : IsEquipartitionReading₂ q') :
-    dist (S.read q) (S.read q') ≤ 10000 * √(conditionalEntropy q q' + conditionalEntropy q' q) :=
-  (S.dist_read h h').trans_eq <| by rw [conditionalEntropy, conditionalEntropy, inf_comm q']; congr 2; ring
-
 open Classical Finset in
 theorem conditionalEntropy_le_gibbs [Fintype Ω] (f : Ω → α) (g : Ω → β) (w : α → β → ℝ) (pos : ∀ a b, 0 < w a b) {K : ℝ}
     (sum : ∀ x, ∑ a ∈ image f {y | g y = g x}, w a (g x) ≤ K) :
@@ -67,60 +63,13 @@ theorem conditionalEntropy_le_log (f : Ω → α) (g : Ω → β) {m : ℕ} (few
   rw [Finset.sum_const, nsmul_eq_mul]
   exact div_le_one_of_le₀ (few x) (by positivity)
 
-theorem conditionalEntropy_le_fano (f : Ω → α) (g : Ω → β) (h : β → α) {m : ℕ} {δ : ℝ} (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m)
-    (rare : ({x | f x ≠ h (g x)}.ncard : ℝ) ≤ δ * Nat.card Ω) :
-    conditionalEntropy (Setoid.ker f) (Setoid.ker g) ≤ δ * Real.log m + 3 * √δ := by
-  classical
-  have := Fintype.ofFinite Ω
-  obtain ⟨one, few⟩ := card_image_le_of_ncard_le₂ few
-  have N : (0 : ℝ) < Nat.card Ω := Nat.cast_pos.2 Nat.card_pos
-  have hδ : 0 ≤ δ := nonneg_of_mul_nonneg_left ((Nat.cast_nonneg _).trans rare) N
-  have lm := Real.log_nonneg one
-  have key (ε : ℝ) (hε : 0 < ε) : conditionalEntropy (Setoid.ker f) (Setoid.ker g) ≤ ε + δ * (Real.log m + ε⁻¹) := by
-    refine (conditionalEntropy_le_gibbs f g (fun a b => if a = h b then 1 else ε / m) (fun _ _ => by positivity) (K := 1 + ε) fun x => ?_).trans ?_
-    · refine (Finset.sum_le_sum (g := fun a => (if a = h (g x) then 1 else 0) + ε / m) fun a _ => ?_).trans ?_
-      · have : 0 ≤ ε / m := by positivity
-        split_ifs <;> linarith
-      rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_const, nsmul_eq_mul]
-      refine add_le_add (by split_ifs <;> simp) ((mul_le_mul_of_nonneg_right (few x) (by positivity)).trans_eq ?_)
-      field_simp
-    rw [add_sub_cancel_left, add_le_add_iff_left, div_le_iff₀ N, mul_right_comm]
-    refine le_trans ?_ (mul_le_mul_of_nonneg_right rare (by positivity))
-    rw [← Finset.coe_filter_univ, Set.ncard_coe_finset, ← nsmul_eq_mul, ← Finset.sum_const, Finset.sum_filter]
-    refine Finset.sum_le_sum fun x _ => ?_
-    by_cases e : f x = h (g x)
-    · simp [e]
-    have := Real.log_le_sub_one_of_pos (inv_pos.2 hε)
-    rw [Real.log_inv] at this
-    simp only [e, ↓reduceIte, ne_eq, not_false_eq_true]
-    rw [Real.log_div hε.ne' (by positivity)]
-    linarith
-  rcases hδ.eq_or_lt with rfl | hδ
-  · exact le_of_forall_pos_le_add fun ε hε => by simpa using key ε hε
-  have s := Real.sqrt_pos.2 hδ
-  have e : δ * (√δ)⁻¹ = √δ := Real.div_sqrt
-  linarith [key _ s]
-
 namespace System
 variable (S : System) {f : Ω → α} {g : Ω → β} {m : ℕ}
-
-theorem dist_read_le_sqrt_log₂ (hf : IsEquipartitionReading₂ (Setoid.ker f)) (hg : IsEquipartitionReading₂ (Setoid.ker g))
-    (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m) (few' : ∀ x, (g '' {y | f y = f x}).ncard ≤ m) :
-    dist (S.read (Setoid.ker f)) (S.read (Setoid.ker g)) ≤ 10000 * √(2 * Real.log m) :=
-  (S.dist_read_le hf hg).trans <| by gcongr; linarith [conditionalEntropy_le_log f g few, conditionalEntropy_le_log g f few']
 
 theorem dist_read_le_sqrt_log_of_entropy_eq₂ (hf : IsEquipartitionReading₂ (Setoid.ker f)) (hg : IsEquipartitionReading₂ (Setoid.ker g))
     (e : ent (Setoid.ker f) = ent (Setoid.ker g)) (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m) :
     dist (S.read (Setoid.ker f)) (S.read (Setoid.ker g)) ≤ 10000 * √(2 * Real.log m) := by
   have := conditionalEntropy_le_log f g few
-  rw [conditionalEntropy] at this
-  exact (S.dist_read hf hg).trans (by gcongr 10000 * √?_; linarith)
-
-theorem dist_read_fano (hf : IsEquipartitionReading₂ (Setoid.ker f)) (hg : IsEquipartitionReading₂ (Setoid.ker g)) (h : β → α) {δ : ℝ}
-    (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m) (rare : ({x | f x ≠ h (g x)}.ncard : ℝ) ≤ δ * Nat.card Ω) :
-    dist (S.read (Setoid.ker f)) (S.read (Setoid.ker g)) ≤
-      10000 * √(2 * (δ * Real.log m + 3 * √δ) + ent (Setoid.ker g) - ent (Setoid.ker f)) := by
-  have := conditionalEntropy_le_fano f g h few rare
   rw [conditionalEntropy] at this
   exact (S.dist_read hf hg).trans (by gcongr 10000 * √?_; linarith)
 

@@ -37,7 +37,4 @@ theorem abelianVarieties_of (base : GluedVarietyUntwist 2) (K : Known') : Theore
   ⟨B, theoremA_of_theoremB K.classicalTheorems B, newformOccurs_of_theoremB K.classicalTheorems B,
     newformQuaternion_of_theoremB K.classicalTheorems B⟩
 
-theorem abelianVarieties (K : Known') : TheoremB 2 ∧ RationalSystemQuaternionicRealization ∧ NewformOccurs ∧ NewformQuaternion :=
-  abelianVarieties_of (u1a 2) K
-
 end AbelianMotives.ClassicalResults₂.Hodge

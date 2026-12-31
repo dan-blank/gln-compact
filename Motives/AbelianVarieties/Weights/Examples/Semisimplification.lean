@@ -93,12 +93,4 @@ theorem exists_simplifies [Infinite k] [FiniteDimensional k V] (ρ : Representat
     rfl
 end
 
-theorem exists_semisimple {ℓ d : ℕ} [Fact ℓ.Prime] {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M]
-    {Q : Place K → Polynomial M} {ρ : Reps ℓ K M d} (h : IsSystem Q ρ) :
-    ∃ τ : Reps ℓ K M d, IsSystem Q τ ∧ ∀ ι, (τ ι).IsSemisimpleRepresentation := by
-  choose τ s using fun ι => exists_simplifies (ρ ι) (h.galois ι).continuous
-  exact ⟨τ, ⟨fun ι => ⟨(s ι).continuous, (h.galois ι).unramified.mono fun _ u σ hσ => (s ι).ker σ (u σ hσ)⟩,
-    fun ι => (h.charpoly ι).mono fun _ c σ hσ => ((s ι).charpoly σ).trans (c σ hσ), h.small⟩,
-    fun ι => (s ι).semisimple⟩
-
 end Weights.Examples

@@ -48,16 +48,6 @@ theorem IsIntegralLatticeMap.bdd (h : IsIntegralLatticeMap φ Y Y' f a) (l : φ.
 theorem IsIntegralLatticeMap.int (l : φ.IsLattice Y) {m : I → ℤ} (h : I.SizeLE (fun i => m i) a) : IsIntegralLatticeMap φ Y Y (fun i => m i • .id) a :=
   .of (l.smul m a h) l l
 
-omit [Module.Free R M] [Module.Finite R M] in
-theorem IsIntegralLatticeMap.cancel {m : ℤ} (h : IsIntegralLatticeMap φ Y Y' (fun i => m • f i) a) (ne : m ≠ 0) (l : φ.IsLattice Y') : IsIntegralLatticeMap φ Y Y' f a := by
-  intro τ x hx
-  have s : I.IntSize (fun _ => m) 0 := Index.intSize_const ne
-  obtain ⟨y, hy, z, hz, e⟩ := (ElementFunctorNoiseTheory.balls l).divide (τ := τ + a) s ((add_zero (τ + a)).symm ▸ h τ x hx)
-  rw [(ElementFunctorNoiseTheory.balls l).nonpos le_rfl, AddSubgroup.mem_bot] at hy
-  rw [hy, zero_add, act_zsmul fun _ => m] at e
-  have : φ.act f x - z = 0 := ElementFunctorNoiseTheory.eq_zero s (by rw [smul_def, map_sub, ← smul_def, ← smul_def, e, sub_self])
-  rwa [sub_eq_zero.1 this]
-
 variable {X X' Z : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, AddCommGroup (Z i)]
 
 theorem exact_iff_rk [StateTheory] {y : ∀ i, (S i).Flag (X i)} {y' : ∀ i, (S i).Flag (X' i)} (h : φ.State y) (h' : φ.State y')

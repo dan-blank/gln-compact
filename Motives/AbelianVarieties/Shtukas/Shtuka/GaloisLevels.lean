@@ -185,8 +185,6 @@ def level (n : ℕ) : Scaling.Level where
 
 @[simp] theorem level_S : (V.level n).S = V.S := rfl
 
-theorem mem_level : g ∈ (V.level n).H ↔ ∀ b, b * g * b⁻¹ ∈ V.ker n := Iff.rfl
-
 theorem ker_of_level (hg : g ∈ (V.level n).H) : g ∈ V.ker n := (V.ker n).normalCore_le hg
 
 theorem level_good {p : ℕ} : (V.level n).Good p ↔ p.Prime ∧ p ∉ V.S :=
@@ -255,8 +253,6 @@ structure Stable (n : ℕ) (A : Set GalQ) : Prop where
   sub : ∀ g ∈ A, g ∈ V.G
   right : ∀ g ∈ A, ∀ k ∈ V.ker n, g * k ∈ A
 
-theorem stable_G (n : ℕ) : V.Stable n V.G := ⟨fun _ h => h, fun _ h _ k => V.G.mul_mem h k.1⟩
-
 theorem stable_cls (e : ℕ) (g : GalQ) : V.Stable (e + 1) (V.cls e g) :=
   ⟨fun _ h => h.1, fun _ h _ k => ⟨mul_mem h.1 k.1, by simpa using add_mem (V.mul_ker_sub h.1 k) h.2⟩⟩
 
@@ -305,11 +301,6 @@ theorem locConst_window (x : ℝ) : AlgebraicPrime.LocConst fun v => v.p ∈ Gal
 end Stable
 
 theorem mem_cls (hg : g ∈ V.G) : σ ∈ V.cls e g ↔ g⁻¹ * σ ∈ V.ker (e + 1) := (V.inv_mul_mem_ker hg).symm
-
-theorem self_mem_cls (hg : g ∈ V.G) : g ∈ V.cls e g := ⟨hg, by simp⟩
-
-theorem cls_eq (m : σ ∈ V.cls e g) : V.cls e σ = V.cls e g := Set.ext fun _ =>
-  and_congr_right fun _ => ⟨fun k => by simpa using add_mem k m.2, fun k => by simpa using sub_mem k m.2⟩
 
 theorem haar_cls (hg : g ∈ V.G) : haar.real (V.cls e g) = ((V.ker (e + 1)).index : ℝ)⁻¹ := by
   rw [← haar_subgroup (V.isOpen_ker _), ← haar_translate g⁻¹ 1 (V.ker (e + 1))]
@@ -401,10 +392,6 @@ theorem raw_ne_zero_iff_mem_window : V.raw A x v ≠ 0 ↔ v.p ∈ Galois.window
   have := (window_bounds h.1).1
   rw [V.primeWeight_eq h.1 h.2]
   exact (lt_of_lt_of_le (by positivity) (weight_bounds h.1).1).ne'
-
-theorem le_primeWeight (h : V.raw A x v ≠ 0) : 1 / (4 * x) ≤ V.raw A x v := by
-  obtain ⟨w, m⟩ := V.raw_ne_zero_iff_mem_window.1 h
-  exact V.primeWeight_eq w m ▸ (weight_bounds w).1
 
 theorem primeWeight_le (h : 1 ≤ x) (v : AlgebraicPrime) : V.raw A x v ≤ (1 + log x) / x := by
   have := log_nonneg h

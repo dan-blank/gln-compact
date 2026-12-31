@@ -68,29 +68,6 @@ structure Identifies : Prop where
   ker (n) : O n ⊓ (T n).ker = Z n
   comm {n y} : y ∈ O n → d' y ∈ O (n + 1) ∧ T (n + 1) (d' y) = d (T n y)
 
-namespace Identifies
-variable (e : Identifies d N d' T O Z) (j : ℤ)
-include e
-
-theorem cocycles : O j ⊓ (Z (j + 1)).comap d' = O j ⊓ d.ker.comap (T j) := by
-  ext y
-  simp +contextual [← e.ker, e.comm]
-
-theorem coboundaries : Z j ⊔ (O (j - 1)).map d' = O j ⊓ ((N (j - 1)).map d).comap (T j) := by
-  ext y
-  have lift (c) (hc : c ∈ O (j - 1)) : y - d' c ∈ Z j ↔ y ∈ O j ∧ d (T (j - 1) c) = T j y := by
-    rw [← e.ker]
-    grind [mem_inf, LinearMap.mem_ker, sub_mem_iff_left, e.comm hc]
-  simp +contextual [mem_sup_map_iff, ← e.map, and_congr_right (lift _), and_left_comm, eq_comm]
-
-theorem rank_eq : quotientRank (O j ⊓ (Z (j + 1)).comap d') (Z j ⊔ (O (j - 1)).map d') =
-    quotientRank (N j ⊓ d.ker) ((N (j - 1)).map d) := by
-  rw [e.cocycles, e.coboundaries, ← e.map j]
-  exact quotientRank_eq (T j) map_inf_eq_map_inf_comap.ge (by simp +contextual [Submodule.ext_iff])
-    (map_inf_eq_map_inf_comap.trans_le le_sup_right)
-
-end Identifies
-
 theorem acyclic_subcomplex :
     (subcomplex d N h).Acyclic ↔ ∀ j, N j ⊓ d.ker ≤ (N (j - 1)).map d := by
   simp [Acyclic, ExactAt, ShortComplex.moduleCat_exact_iff, Subtype.ext_iff, sc,

@@ -211,23 +211,6 @@ theorem coeff_character (ρ : Representation k G V) (ψ : G →* k) : Coeff ψ �
   obtain ⟨n, μ, c, h1, h2, h⟩ := exists_chain ρ ψ
   rwa [le_antisymm (((chain_multiplicityOf ρ ψ).le_rank h1).trans h2) c.le]
 
-theorem multiplicityOf_pos_iff (ρ : Representation k G V) (ψ : G →* k) :
-    0 < multiplicityOf ρ ψ ↔ ∃ A B : Subrepresentation ρ, A < B ∧ ∀ σ, ∀ v ∈ B, ρ σ v - ψ σ • v ∈ A := by
-  refine ⟨fun h => ?_, fun ⟨A, B, l, h⟩ => Chain.le (n := 1) ⟨fun _ => A, fun _ => B, fun _ => l, by simp, fun _ => h⟩⟩
-  obtain ⟨A, B, h1, -, h3⟩ := chain_multiplicityOf ρ ψ
-  exact ⟨_, _, h1 ⟨0, h⟩, h3 _⟩
-
-theorem isRoot_of_multiplicityOf_pos {ρ : Representation k G V} {ψ : G →* k} (h : 0 < multiplicityOf ρ ψ) (σ : G) :
-    (ρ σ).charpoly.IsRoot (ψ σ) := by
-  obtain ⟨A, B, l, h⟩ := (multiplicityOf_pos_iff ρ ψ).1 h
-  obtain ⟨v, hB, hA⟩ := SetLike.exists_of_lt l
-  rw [← End.hasEigenvalue_iff_isRoot_charpoly, End.hasEigenvalue_iff, End.eigenspace_def, Ne, LinearMap.ker_eq_bot]
-  intro inj
-  have m : ∀ x ∈ A.toSubmodule, (ρ σ - ψ σ • 1) x ∈ A.toSubmodule := fun x hx =>
-    sub_mem (A.apply_mem_toSubmodule σ hx) (Submodule.smul_mem _ _ hx)
-  obtain ⟨w, hw, e⟩ := (LinearMap.injOn_iff_surjOn m).1 inj.injOn (h σ v hB)
-  exact hA (inj e ▸ hw)
-
 theorem finrank_part_le (ρ : Representation k G V) (ψ : G →* k) : finrank k (part ψ ρ) ≤ multiplicityOf ρ ψ :=
   (chain_part ρ ψ).le
 
@@ -256,14 +239,6 @@ theorem multiplicityOf_add {ρ : Representation k G V} {ρ' : Representation k G
     multiplicityOf τ ψ = multiplicityOf ρ ψ + multiplicityOf ρ' ψ := by
   have := (coeff_character ρ ψ).add (coeff_character ρ' ψ) (isClassFun_character ρ)
   rw [← show τ.character = ρ.character + ρ'.character from funext h] at this
-  exact_mod_cast coeff_unique (isClassFun_character τ) (coeff_character τ _) this
-
-theorem multiplicityOf_sum {ι : Type} (s : Finset ι) {T : ι → Type} [∀ i, AddCommGroup (T i)] [∀ i, Module k (T i)]
-    [∀ i, FiniteDimensional k (T i)] {ρ : ∀ i, Representation k G (T i)} {τ : Representation k G U}
-    (h : ∀ g, τ.character g = ∑ i ∈ s, (ρ i).character g) (ψ : G →* k) :
-    multiplicityOf τ ψ = ∑ i ∈ s, multiplicityOf (ρ i) ψ := by
-  have := coeff_sum s 1 (fun i _ => isClassFun_character (ρ i)) fun i _ => coeff_character (ρ i) ψ
-  simp only [Pi.one_apply, one_mul, ← h] at this
   exact_mod_cast coeff_unique (isClassFun_character τ) (coeff_character τ _) this
 
 theorem multiplicityOf_twist {ρ : Representation k G V} {τ : Representation k G U} (φ : G →* k)

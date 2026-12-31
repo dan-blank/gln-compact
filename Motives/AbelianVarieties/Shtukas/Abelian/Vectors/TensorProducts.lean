@@ -83,21 +83,6 @@ theorem id (l : φ.IsLattice Y) : Map φ Y Y (fun _ => .id) 0 :=
 theorem zsmul (h : Map φ Y Y' f a) {m : I → ℤ} (hm : I.SizeLE (fun i => m i) b) :
     Map φ Y Y' (fun i => m i • f i) (a + b) := (int h.right hm).comp h
 
-theorem cancel {m : I → ℤ} {c : ℝ} (k : Map φ Y Y' f c) (hm : I.IntSize m b) (h : Map φ Y Y' (fun i => m i • f i) (a + b)) :
-    Map φ Y Y' f a :=
-  of_mem h.left h.right fun _ _ hx => (ElementFunctorNoiseTheory.balls h.right).cancel hm (k.mem hx) <| by
-    rw [add_assoc]
-    exact Set.mem_of_eq_of_mem (act_comp (f := f) (g := fun i => m i • LinearMap.id) _).symm (h.mem hx)
-
-theorem of_zsmul {m : I → ℤ} (hm : I.IntSize m 0) (h : Map φ Y Y' (fun i => m i • f i) a) : Map φ Y Y' f a :=
-  of_mem h.left h.right fun τ x hx => by
-    have B := ElementFunctorNoiseTheory.balls h.right
-    obtain ⟨y, hy, z, hz, e⟩ := B.divide (τ := τ + a) hm (by rw [add_zero]; exact h.mem hx)
-    rw [B.nonpos le_rfl, AddSubgroup.mem_bot] at hy
-    rw [hy, zero_add] at e
-    rwa [sub_eq_zero.1 (ElementFunctorNoiseTheory.eq_zero (x := φ.act f x - z) hm <| (map_sub _ _ _).trans <|
-      sub_eq_zero.2 ((act_comp x).symm.trans e))]
-
 end Map
 
 namespace Integral

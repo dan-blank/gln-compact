@@ -196,9 +196,6 @@ theorem map_haar (v : AlgebraicPrime) : (haar.map fun g : GalQ => g • v) = law
     Measure.map_map (measurable_smul_const _) (measurable_mul_const k)]
   simp only [Function.comp_def, mul_smul, e]
 
-theorem ae_lawAt (h : p = 0 ∨ p.Prime) : ∀ᵐ v ∂lawAt p, v.p = p :=
-  (ae_map_iff (measurable_smul_const _).aemeasurable (measurableSet_p (· = p))).2 (.of_forall fun _ => base_p h)
-
 open Classical in
 theorem volume_apply {s : Set AlgebraicPrime} (hs : MeasurableSet s) :
     volume s = ∑' p : ℕ, if p = 0 ∨ p.Prime then lawAt p s else 0 := by

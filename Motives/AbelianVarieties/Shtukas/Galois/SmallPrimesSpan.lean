@@ -65,23 +65,4 @@ theorem span_frob (ℓ : ℕ) [Fact ℓ.Prime] (d : ℕ) : ∃ C : ℝ, 1 ≤ C 
   obtain ⟨σ, hσ, k, hk, e⟩ := h g
   exact ⟨g * k, by rwa [← eq_inv_mul_iff_mul_eq.1 e] at hσ, by simpa using hk⟩
 
-theorem trace_eq_of_small (ℓ : ℕ) [Fact ℓ.Prime] (d : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
-    ∀ (V V' : Type) [AddCommGroup V] [Module ℚ_[ℓ] V] [FiniteDimensional ℚ_[ℓ] V]
-      [AddCommGroup V'] [Module ℚ_[ℓ] V'] [FiniteDimensional ℚ_[ℓ] V'] (H : Subgroup GalQ) (S : Finset ℕ)
-      (ρ : Representation ℚ_[ℓ] H V) (ρ' : Representation ℚ_[ℓ] H V') (x : ℝ),
-      finrank ℚ_[ℓ] V ≤ d → finrank ℚ_[ℓ] V' ≤ d → IsOpen (H : Set GalQ) → Unram S H →
-      Weights.Statement.IsContinuous ρ → Weights.Statement.IsContinuous ρ' →
-      (∀ v : AlgebraicPrime, v.p ∉ S → ∀ σ : H, v.IsInertia σ → ρ σ = 1 ∧ ρ' σ = 1) → (C * H.index * (1 + logSum S)) ^ 24 ≤ x →
-      (∀ σ : H, InWindow S x σ → LinearMap.trace _ V (ρ σ) = LinearMap.trace _ V' (ρ' σ)) →
-      ∀ g, LinearMap.trace _ V (ρ g) = LinearMap.trace _ V' (ρ' g) := by
-  obtain ⟨C, C1, h⟩ := span_frob ℓ (d * d + d * d)
-  refine ⟨C, C1, fun V V' _ _ _ _ _ _ H S ρ ρ' x dim dim' o unr cont cont' triv hx eq g => ?_⟩
-  specialize h (End ℚ_[ℓ] V × End ℚ_[ℓ] V') H S (MonoidHom.prod ρ ρ') x
-    (by rw [finrank_prod, finrank_linearMap, finrank_linearMap]; gcongr) o unr
-    (fun l => ((continuous_form cont (l ∘ₗ .inl _ _ _)).add (continuous_form cont' (l ∘ₗ .inr _ _ _))).congr
-      fun g => by simp [← map_add])
-    (fun v hv σ hσ => Prod.ext_iff.2 (triv v hv σ hσ)) hx g
-  exact LinearMap.eqOn_span (f := LinearMap.trace _ V ∘ₗ .fst _ _ _) (g := LinearMap.trace _ V' ∘ₗ .snd _ _ _)
-    (by rintro _ ⟨σ, hσ, rfl⟩; exact eq σ hσ) h
-
 end ShtukaTheory.Galois

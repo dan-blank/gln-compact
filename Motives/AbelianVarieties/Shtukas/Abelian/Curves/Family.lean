@@ -223,8 +223,6 @@ def theta : Theta.Family ℓ (HomologyBasisIndex g) := Family.toTheta (M.basic h
 
 variable {M hg hg'} {x y : (M.theta hg).Pt} {v : AlgebraicPrime}
 
-theorem theta_h : (M.theta hg).h x = height x.1 := rfl
-
 theorem theta_good : (M.theta hg).Good x v ↔ v.p.Prime ∧ M.p₁ hg ≤ v.p ∧ ∀ i, v.abs (x.1 i) ≤ 1 :=
   ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
 

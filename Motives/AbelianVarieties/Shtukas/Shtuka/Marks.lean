@@ -92,11 +92,6 @@ theorem mark_zero : mark W z (0 : W.Flag (Res R M n)) = 0 := by
 theorem size_mark : ‖mark W z y‖ = ‖y‖ := by
   rw [FiniteCoverTheory.Flags.norm_eq_dist, ← mark_zero hz, dist_mark hz, FiniteCoverTheory.Flags.norm_eq_dist]
 
-theorem len_mark : GaussianFoundations.Flag.mean (mark W z y) = GaussianFoundations.Flag.mean y := by
-  obtain ⟨Γ, _, _, e, -, h⟩ := exists_mark (W := W) (R := R) (M := M) hz n
-  rw [h, System.len_move]
-  exact (W.embed_inl _ Γ).toIsSpec.mean y
-
 end
 end GalRep
 
@@ -244,25 +239,6 @@ theorem mor (h : UnitMarks R w u n) (h' : UnitMarks R w u' n') (hy : (W.generic 
   refine (h.marking hy.tame c).mor_avg (h'.marking hy'.tame c) hs ?_
   filter_upwards [h.nearly, h'.nearly, nearly_marked w] with v a b d
   exact (m.mark hy hy' hn hn' a b ((e.and d).mono fun _ e => e.1 _ e.2)).smul c
-
-omit [HeightAverageLaws] [StateTheory] in
-theorem map (h : UnitMarks R w u n) (f : I → O →ₗ[R] O') (hf : ∀ᶠ i in I.𝒰, ∀ z, IsUnit z → IsUnit (f i z)) :
-    UnitMarks R w (fun i v => f i (u i v)) n :=
-  ⟨(h.unit.and hf).mono fun _ e v d => e.2 _ (e.1 v d), h.marks.mono fun i m => m.comp (Res.map (n i) (f i))⟩
-
-theorem move (h : UnitMarks R w u n) (hy : (W.generic I).State y) (hn : I.Modulus n) (hs : ∀ᶠ i in I.𝒰, 0 < s i)
-    (f : I → O →ₗ[R] O') (hf : ∀ᶠ i in I.𝒰, ∀ z, IsUnit z → IsUnit (f i z))
-    (e : ∀ i, Res R (O ⊗[R] M) (n i) ≃+ Res R (O' ⊗[R] M) (n i))
-    (he : ∀ᶠ i in I.𝒰, ∀ x, e i x = Res.map (n i) ((f i).rTensor M) x) :
-    (W.generic I).Same (fun i => W.move (e i).toEquiv (avgMarks W w s c u y i))
-      (avgMarks W w s c (fun i v => f i (u i v)) y) := by
-  have a := h.marking hy.tame c
-  have b : W.Marking w fun i v => W.move (e i).toEquiv ((c : ℝ) • mark W (u i v) (y i)) :=
-    ⟨a.marks.mono fun _ m => m.comp _, fun v d => (a.tame v d).move (S := fun _ => W.toSystem) _⟩
-  refine .trans (.of_eq (a.marks.mono fun i m => (W.avg_move _ m).symm)) (b.same_avg ((h.map f hf).marking hy.tame c) hs ?_)
-  filter_upwards [h.nearly, (h.map f hf).nearly] with v p q
-  simp only [System.move_dil]
-  exact (hy.move_mark hn p q e (he.mono fun i he x => (he _).trans congr($(rTensor_comp_markHom _ _ _) x))).smul c
 
 theorem _root_.ShtukaTheory.Shtuka.marking_const (t : I.Tame Y) (w : I → Weight) : W.Marking w fun i _ => Y i :=
   ⟨.of_forall fun _ => .const _, fun _ _ => t⟩

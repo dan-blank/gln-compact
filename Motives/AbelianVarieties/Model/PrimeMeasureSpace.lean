@@ -5,27 +5,6 @@ noncomputable section
 namespace ShtukaTheory.ModelOverPrimes
 open MeasureTheory Filter
 
-theorem exists_finset {α : Type*} {f : AlgebraicPrime → α} (h : AlgebraicPrime.LocConst f) (p : ℕ) :
-    ∃ s : Finset Qbar, ∀ v w : AlgebraicPrime, v.p = p → w.p = p → (∀ x ∈ s, v.abs x = w.abs x) → f v = f w := by
-  let b := AlgebraicPrime.base p
-  have cl : IsClosed {g : GalQ × GalQ | f (g.1 • b) ≠ f (g.2 • b)} := by
-    have l := h.isLocallyConstant b
-    have := ((l.comp_continuous continuous_fst).prodMk (l.comp_continuous continuous_snd)) {x | x.1 = x.2}
-    exact this.isClosed_compl
-  obtain ⟨s, hs⟩ := cl.isCompact.elim_finite_subcover (fun x : Qbar => {g : GalQ × GalQ | (g.1 • b).abs x ≠ (g.2 • b).abs x})
-    (fun x => by
-      have l := ((AlgebraicPrime.locConst_abs x).isLocallyConstant b).continuous
-      exact isOpen_ne_fun (l.comp continuous_fst) (l.comp continuous_snd))
-    fun g n => by
-      by_contra c
-      simp only [Set.mem_iUnion, not_exists] at c
-      exact n (congrArg f (AlgebraicPrime.ext rfl (AbsoluteValue.ext fun x => not_not.1 (c x))))
-  refine ⟨s, fun v w hv hw e => by_contra fun n => ?_⟩
-  obtain ⟨g, rfl⟩ : ∃ g : GalQ, g • b = v := by subst hv; exact v.exists_smul_base
-  obtain ⟨g', rfl⟩ : ∃ g : GalQ, g • b = w := by subst hw; exact w.exists_smul_base
-  obtain ⟨x, m, c⟩ := Set.mem_iUnion₂.1 (hs (a := (g, g')) n)
-  exact c (e x m)
-
 instance : Countable Qbar := Set.countable_univ_iff.1 <|
   (Algebraic.countable ℚ Qbar).mono fun x _ => Algebra.IsAlgebraic.isAlgebraic x
 

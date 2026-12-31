@@ -76,8 +76,6 @@ theorem Marks.finite (h : Marks D m) : (Set.range m).Finite := by
   · exact .inr (Set.mem_biUnion i ⟨ω.2, rfl⟩)
   · exact .inl (t ω i)
 
-theorem Marks.measurable [MeasurableSpace α] (h : Marks D m) : Measurable m := h.marks.measurable (fun b _ => b) fun _ => measurable_const
-
 theorem Marks.integrable {c : PrimePlace L → ℝ} (h : Marks D c) : Integrable c (allPlaces D) := by
   obtain ⟨T, t⟩ := h.supp
   have i : Integrable c (loads D (unitLoads T)) := h.marks.integrable fun b => b
@@ -126,8 +124,6 @@ theorem measurePreserving_x : MeasurePreserving (x : Site S → _) volume (allPl
 theorem measurable_ord : Measurable (ord : Site S → ℝ) :=
   (measurable_from_prod_countable_right (f := fun ω : PrimePlace L => D.ord ω.1 ω.2) fun p => Places.measurable_order (D.div p)).comp
     measurableEmbedding_x.measurable
-theorem range_x : Set.range (x : Site S → _) = S.good := Subtype.range_val
-
 instance : SigmaFinite (volume : Measure (Site S)) := measurePreserving_x.sigmaFinite
 
 theorem integral_x (f : PrimePlace L → ℝ) : ∫ ω : Site S, f ω.x = ∫ ω, f ω ∂allPlaces D :=

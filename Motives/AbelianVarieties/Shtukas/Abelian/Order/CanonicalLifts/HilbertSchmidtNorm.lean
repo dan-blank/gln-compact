@@ -27,8 +27,6 @@ theorem int_zero : intMat R (0 : Matrix ι κ ℤ) = 0 := map_zero (intHom R)
 
 theorem int_neg (A : Matrix ι κ ℤ) : intMat R (-A) = -intMat R A := map_neg (intHom R) A
 
-theorem int_sub (A B : Matrix ι κ ℤ) : intMat R (A - B) = intMat R A - intMat R B := map_sub (intHom R) A B
-
 theorem int_smul (n : ℤ) (A : Matrix ι κ ℤ) : intMat R (n • A) = n • intMat R A := map_smul (intHom R) n A
 
 theorem int_nsmul (n : ℕ) (A : Matrix ι κ ℤ) : intMat R (n • A) = n • intMat R A := map_nsmul (intHom R) n A
@@ -159,8 +157,6 @@ theorem norm_one_sq : ‖A.vec A 1‖ ^ 2 = Fintype.card ι := by simp [norm_vec
 variable {A B C} {f f' : Matrix κ ι ℝ} {g : Matrix ν κ ℝ}
 
 namespace Hom
-
-theorem one : A.Hom A 1 := by simp [Hom]
 
 theorem mul (k : B.Hom C g) (h : A.Hom B f) : A.Hom C (g * f) := by
   rw [Hom, ← Matrix.mul_assoc, k, Matrix.mul_assoc, h, Matrix.mul_assoc]

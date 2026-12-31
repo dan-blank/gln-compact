@@ -154,9 +154,6 @@ theorem β {t : ℕ} (h : t ≤ n) : IsMark R N n 1 (N.β R n t) := ⟨_, _, fun
 
 theorem zero (e : X ≃+ (Fin r → Res R R n)) : IsMark R N n r (0 : N.Flag X) := ⟨e, 0, by simp, (mark_zero e).symm⟩
 
-theorem whole (e : X ≃+ (Fin r → Res R R n)) : IsMark R N n r (N.whole X (-1)) :=
-  ⟨e, _, fun _ => le_rfl, (mark_full e).symm⟩
-
 omit [Finite X'] in
 theorem move (h : IsMark R N n r y) (f : X ≃+ X') : IsMark R N n r (N.move f.toEquiv y) := by
   obtain ⟨e, t, h, rfl⟩ := h

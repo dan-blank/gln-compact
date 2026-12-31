@@ -31,10 +31,6 @@ theorem anchor (h : IsMean μ Ψ) (c : ℝ) : Ψ Ω (fun _ => GaussianFoundation
 theorem inCap (h : IsMean μ Ψ) {C : α → N.Flag Ω} {l r : ℝ} (c : ∀ a, (C a ∈ Set.Icc (GaussianFoundations.Flag.const l) (GaussianFoundations.Flag.const r))) : Ψ Ω C ∈ Set.Icc (GaussianFoundations.Flag.const l) (GaussianFoundations.Flag.const r) :=
   ⟨(h.anchor l).ge.trans (h.mono fun a => (c a).1), (h.mono fun a => (c a).2).trans (h.anchor r).le⟩
 
-theorem capped (h : IsMean μ Ψ) {C : α → N.Flag Ω} (c : ∀ a, Capped (C a)) : Capped (Ψ Ω C) := by
-  obtain ⟨t, k⟩ := (Filter.eventually_all.2 fun a => (c a).eventually).exists
-  exact (FiniteCoverTheory.Flags.InCap.capped (h.inCap k))
-
 theorem call_le (h : IsMean μ Ψ) (C C' : α → N.Flag Ω) (c : ℝ) :
     GaussianFoundations.Flag.excess (Ψ Ω C') (Ψ Ω C) c ≤ ∑ a, μ a * GaussianFoundations.Flag.excess (C' a) (C a) c := by
   have l : Ψ Ω C' ⊔ Ψ Ω (fun a => GaussianFoundations.Flag.shift (C a) c) ≤ Ψ Ω fun a => C' a ⊔ GaussianFoundations.Flag.shift (C a) c :=
@@ -75,36 +71,6 @@ theorem const_chart (h : IsMean μ Ψ) {ι : Type} [Finite ι] {q : ι → Setoi
 
 theorem const_whole (h : IsMean μ Ψ) (b : ℝ) : Ψ Ω (fun _ => N.whole Ω b) = S.whole Ω b :=
   h.const_chart isChart_bot _
-
-theorem mean_add_whole₂ (h : IsMean μ Ψ) {C : α → N.Flag Ω} {b : ℝ}
-    (k : ∀ a, GaussianFoundations.Flag.pair (C a) (N.whole Ω b) + GaussianFoundations.Flag.pair (C a) (N.whole Ω (-b)) = 0) :
-    Ψ Ω (fun a => (C a + N.whole Ω b)) = (Ψ Ω C + S.whole Ω b) := by
-  have p (C : α → N.Flag Ω) (b) : ∑ a, μ a * GaussianFoundations.Flag.pair (C a) (N.whole Ω b) ≤ GaussianFoundations.Flag.pair (Ψ Ω C) (S.whole Ω b) :=
-    h.le_pair C _ isChart_bot
-  have p1 := p C (-b)
-  have p2 := p (fun a => (C a + N.whole Ω b)) b
-  have d := h.dist_sq_le (fun a => (C a + N.whole Ω b)) C
-  have s := GaussianFoundations.Flag.le_pair_add_left (S.whole Ω b) (S.whole Ω (-b)) (Ψ Ω C)
-  simp only [eq_neg_of_add_eq_zero_right (k _), mul_neg, sum_neg_distrib] at p1
-  simp only [pair_add_self_right, dist_add_left_eq_norm, mul_add, sum_add_distrib, h.sum_const] at p2 d
-  rw [S.whole_add_whole₂, add_neg_cancel, S.whole_zero] at s
-  have e := (N.size_whole_sq (Ω := Ω) b).trans (S.size_whole_sq (Ω := Ω) b).symm
-  apply eq_add_of_norm_sq_le_pair
-  generalize ∑ a, μ a * GaussianFoundations.Flag.pair (C a) (N.whole Ω b) = z at p1 p2
-  simp only [FiniteCoverTheory.Flags.pair_eq, FiniteCoverTheory.Flags.norm_eq_dist, dist_self, dist_comm] at p1 p2 d s e ⊢
-  linarith
-
-theorem single [DecidableEq α] (hN : N.Exact) (r : N.Hom S) (a : α) :
-    IsMean (Pi.single a 1) (fun _ C => r.flag (C a) : Rule N S α) where
-  nonneg b := by rw [Pi.single_apply]; positivity
-  total := by simp
-  mono l := r.flag_mono (l a)
-  move e C := r.flag_move _ e
-  zero _ _ _ := r.flag_zero
-  len_eq C := by simp [Pi.single_apply]
-  shift_eq C c := by simp [Pi.single_apply, r.flag_shift]
-  oplus C C' := r.flag_oplus _ _ hN
-  le_pair {_ _ _ _ _ q} C c hq := by simpa [Pi.single_apply, r.flag_chart hq] using r.le_pair_flag (C a) (N.chart q c)
 
 protected theorem chord (hS : S.Exact) (h : IsMean μ Ψ) (h' : IsMean μ' Ψ') (t : unitInterval) :
     IsMean (fun a => (1 - t) * μ a + t * μ' a) (fun Ω C => chord (Ψ Ω C) (Ψ' Ω C) t : Rule N S α) := by

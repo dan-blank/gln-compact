@@ -30,8 +30,6 @@ variable {L : Lin} [GaussianFoundations.World L] [Sheaves L] [Places L] {D : Pri
 variable (D) in
 def redTo (x : PrimePlace L) (Δ : ℝ) : GaussianFoundations.Flag.Map (L.Sub Unit) ((Loc x.2 (Δ * D.ord x.1 x.2)).Sub Unit) := .ofSpec (redAt x.2 (Δ * D.ord x.1 x.2))
 
-theorem redTo_apply (x : PrimePlace L) (Δ : ℝ) (X : L.Sub Unit) : redTo D x Δ X = redAt x.2 (Δ * D.ord x.1 x.2) X := rfl
-
 variable (D) in
 theorem grade_redTo (x : PrimePlace L) (Δ : ℝ) : GaussianFoundations.Flag.Map.IsSpec (redTo D x Δ) := GaussianFoundations.Flag.Map.isSpec_ofSpec _
 

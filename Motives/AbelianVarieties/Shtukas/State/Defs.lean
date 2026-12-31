@@ -195,11 +195,6 @@ theorem Same.of_oplus {Ω Ω' : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonem
     φ.Same y z ∧ φ.Same y' z' :=
   StateTheory.same_of_oplus e hy hz hy' hz' my mz
 
-theorem IsSum.oplus {Ω Ω' : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)] [∀ i, Finite (Ω' i)] [∀ i, Nonempty (Ω' i)] {y z w : ∀ i, (S i).Flag (Ω i)} {y' z' w' : ∀ i, (S i).Flag (Ω' i)}
-    (e : φ.IsSum y z w) (e' : φ.IsSum y' z' w') (hy : I.Tame y) (hz : I.Tame z) (hy' : I.Tame y') (hz' : I.Tame z') :
-    φ.IsSum (fun i => (S i).oplus (y i) (y' i)) (fun i => (S i).oplus (z i) (z' i)) (fun i => (S i).oplus (w i) (w' i)) :=
-  StateTheory.isSum_oplus e e' hy hz hy' hz'
-
 theorem state_zero {X : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, Finite (X i)]
     (hX : I.Sample X) :
     φ.State (X := X) fun _ => 0 :=
@@ -295,11 +290,6 @@ theorem State.move_mor {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, A
     φ.Mor (fun i => (S i).move (e i).toEquiv (Y i)) Y fun i => (e i).symm.toAddMonoidHom :=
   StateTheory.state_move_mor h e
 
-theorem State.zero_mor {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X' i)] [∀ i, Finite (X' i)] {Y : ∀ i, (S i).Flag (X i)}
-    (h : φ.State Y) (f : ∀ i, X' i →+ X i) :
-    φ.Mor (fun _ => 0) Y f :=
-  StateTheory.state_zero_mor h f
-
 theorem State.mor_smul {X : I → Type} [∀ i, AddCommGroup (X i)] {Y : ∀ i, (S i).Flag (X i)} {c c' : ℝ}
     (h : φ.State Y) (hc : 0 ≤ c) (le : c ≤ c') :
     φ.Mor (fun i => ((c : ℝ) • Y i)) (fun i => ((c' : ℝ) • Y i)) fun _ => .id _ :=
@@ -375,11 +365,6 @@ theorem State.rk_sum_id {X : I → Type} [∀ i, AddCommGroup (X i)] {Y Y' Z : �
     φ.rk Z (fun i => .id (X i)) = φ.rk Y (fun i => .id (X i)) + φ.rk Y' fun i => .id (X i) :=
   StateTheory.state_rk_sum_id h h' e
 
-theorem State.sum_whole_cancel {X : I → Type} [∀ i, AddCommGroup (X i)] {Y Z : ∀ i, (S i).Flag (X i)} {b : ℝ}
-    (h : φ.State Y) (e : φ.IsSum Y (fun i => (S i).whole (X i) (-b)) Z) :
-    φ.IsSum Z (fun i => (S i).whole (X i) b) Y :=
-  StateTheory.state_sum_whole_cancel h e
-
 theorem State.rk_sum_whole {X X' : I → Type} [∀ i, AddCommGroup (X i)] [∀ i, AddCommGroup (X' i)] {Y Z : ∀ i, (S i).Flag (X i)} {b : ℝ}
     (h : φ.State Y) (e : φ.IsSum Y (fun i => (S i).whole (X i) (-b)) Z) (f : ∀ i, X i →+ X' i) :
     φ.rk Z f = φ.rk Y f + b * I.lim fun i => Real.log (f i).ker.index / I.U i :=
@@ -404,11 +389,6 @@ theorem Box.pairing_self {X : I → Type} [∀ i, AddCommGroup (X i)] {Y : ∀ i
     (h : φ.Box Y D) :
     φ.pairing Y Y = I.lim fun i => Real.log (D i).index / I.U i :=
   StateTheory.box_pairing_self h
-
-theorem Box.isSum {X : I → Type} [∀ i, AddCommGroup (X i)] {Y : ∀ i, (S i).Flag (X i)} {D : ∀ i, AddSubgroup (X i)}
-    (h : φ.Box Y D) :
-    φ.IsSum Y (fun i => (S i).quot (D i)) fun _ => 0 :=
-  StateTheory.box_isSum h
 
 theorem State.box {X : I → Type} [∀ i, AddCommGroup (X i)] {Y : ∀ i, (S i).Flag (X i)} {D : ∀ i, AddSubgroup (X i)}
     (h : φ.State Y) (r : (I.lim fun i => Real.log (D i).index / I.U i) ≤ φ.rk Y (fun i => QuotientAddGroup.mk' (D i))) (short : φ.pairing Y Y ≤ I.lim fun i => Real.log (D i).index / I.U i) :

@@ -11,7 +11,4 @@ namespace AbelianMotives.ClassicalResults₂.VersalFamily
 
 theorem nonempty_witness : Nonempty (Witness 2 3) := witness_holds 2 3 (by decide) (AppellHumbert₂.witness_appellHumbert (by decide))
 
-theorem moduli'_two (h : ∀ W : Witness 2 3, Left W) : ∃ M : Moduli' 2, M.HasCurves :=
-  moduli'_of_left 2 (by decide) (AppellHumbert₂.witness_appellHumbert (by decide)) h
-
 end AbelianMotives.ClassicalResults₂.VersalFamily

@@ -19,10 +19,6 @@ def CanonicalLifts (W : VersalFamily.Witness ℓ d) : Prop := ∃ bound : ℕ �
       ∃ j : ℝ[X], P.map (Int.castRingHom ℝ) ∣ j ^ 2 + 1 ∧ ∀ g, 0 < g → (W.family g).p₀ ≤ p →
         ∀ D : ShtukaTheory.Abelian.DeligneModule g p P j, ∃ x f, (W.family g).IsLift D v e x f ∧ ShtukaTheory.Abelian.height x ≤ bound g p
 
-theorem VersalFamily.Left.masserWustholz' {W : VersalFamily.Witness ℓ d} (h : VersalFamily.Left W) : MasserWustholz W := h.masserWustholz
-
-theorem VersalFamily.Left.canonicalLifts {W : VersalFamily.Witness ℓ d} (h : VersalFamily.Left W) : CanonicalLifts W := h.lifts
-
 structure Known₂ : Prop where
   faltings : MainClauses.AbelianCuspForms.Faltings
   masserWustholz (W : VersalFamily.Witness 2 3) : MasserWustholz W

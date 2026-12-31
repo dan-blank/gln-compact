@@ -21,14 +21,6 @@ theorem card_rootsIn (h : IsSystem Q ρ) (e : M →+* ℂ) : ∀ᶠ v in cofinit
 theorem bounded (h : IsSystem Q ρ) (hw : HasWeight Q S W) (e : M →+* ℂ) : Bounded (fun v => rootsIn e (Q v)) S (W / 2) :=
   ⟨⟨d, (card_rootsIn h e).mono fun _ => le_of_eq⟩, fun v hv α hα => (hw v hv e α hα).le⟩
 
-theorem lFunctionTheorem (H : PrimeSumTheorem ℓ) : LFunctionZeroFreeHalfPlane ℓ := by
-  intro K M _ _ _ _ d w Q ρ S h hw
-  obtain ⟨m, hm, sum⟩ := H K M d w Q ρ S h hw
-  refine ⟨m, hm, fun e => ⟨sum e, ?_⟩⟩
-  obtain ⟨C, hC⟩ := sum e
-  obtain ⟨F, dF, hF⟩ := (bounded h hw e).continues hC
-  exact ⟨F, fun z hz => dF z (by linarith), fun z hz => by simpa using hF z hz⟩
-
 theorem continues_rankin (H : TraceSumTheorem ℓ) (h : IsSystem Q ρ) (hw : HasWeight Q ∅ W) (e : M →+* ℂ) :
     ∃ m : ℕ, (∀ ι, multiplicityOf ((ρ ι).linHom (ρ ι)) (1 : NumberFieldGaloisGroup K →* PadicAlgCl ℓ) = m) ∧
       ∀ S, Continues (rankin (fun v => rootsIn e (Q v)) fun v => rootsIn e (Q v)) S W (W + 1 / 2) m := by
