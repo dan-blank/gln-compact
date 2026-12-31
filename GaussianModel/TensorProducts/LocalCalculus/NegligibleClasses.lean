@@ -52,16 +52,6 @@ def Over {ι : Type} (R : ι → ℝ) (G : ι → Set P) (B : ι → P → ℝ) 
 variable {ι κ J : Type} {R t a : ι → ℝ} {𝒯 : Theory R P} {A : ι → Type} {s : ∀ i, Finset (A i)} {u v B B' : ι → P → ℝ} {x y y' : ι → Cls P} {c : ι → ℂ}
   {G G' : ι → Set P}
 
-theorem exists_deg_le (P : Type) [Setting I n P] : ∃ C ≥ (0 : ℝ), ∀ {k : ℕ} {D : P → ℝ} {H : Fin k → P → ℝ} {ε : ℝ} {M : Fin k → ℝ}, IsDivisor D → SizeLE D ε →
-    (∀ a, DominatedSizeLE (H a) (M a)) → ‖deg (cl D * ∏ a, cl (H a))‖ ≤ C * ε * ∏ a, M a := by
-  have := Pos.top_nonneg P
-  refine ⟨Pos.top P * 3 ^ (2 * half n), by positivity, fun {k D H ε M} d s h => ?_⟩
-  have := s.nonneg; have := prod_nonneg (s := univ) fun a _ => (h a).1.nonneg
-  by_cases e : 1 + #(univ : Finset (Fin k)) = 2 * half n
-  · grw [((Pos.le_cl d s).prod univ h).deg, prod_mul_distrib, prod_const, ← mul_assoc, mul_right_comm _ ε]
-    gcongr; exacts [by norm_num, by omega]
-  rw [Setting.graded (mul_mem_grade (cl_mem_grade d) (prod_mem_grade fun a _ => Pos.divisor (h a))) e, norm_zero]; positivity
-
 theorem deg_eq_zero_of_cube {b D Y Y' : P → ℝ} (c : IsConvex b) (cube : cl b ^ 3 = 0) (d : IsDivisor D) (l : ∀ p, |D p| ≤ b p) (y : IsConvex Y) (y' : IsConvex Y')
     (m : Y ≤ b) (m' : Y' ≤ b) {k : ℕ} {x : Cls P} (h : x ∈ grade P k) : deg (cl D * cl Y * cl Y' * x) = 0 := by
   refine norm_le_zero_iff.1 (Pos.ConvexProductsLe.grade (fun x k => ?_) h).deg

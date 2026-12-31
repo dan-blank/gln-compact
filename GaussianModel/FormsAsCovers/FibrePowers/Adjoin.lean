@@ -44,10 +44,4 @@ abbrev adjoin (cauchy : ∀ h ∈ 𝓕.H, ∀ ψ, h.matrixSizes.Agree (late.toFi
 
 end Factor
 
-theorem exists_units_adjoin_sqFactor {L L' : Lin} [World L] [Arith L] [World L'] [Sheaves L'] [Places L'] {Z : GaussianFoundations.Flow} {N : Integers.Cover (thetaCode L) Z}
-    (R : Integers.Realisation N L') (rich : (Bands.consts R.curve).Rich) (𝓜 : (CoverField.of N).Moderate) (𝓣 : (CoverField.of N).Two) :
-    ∃ e : Bands.profiles R → ℕ → Bands.Eqn R.curve, (∀ θ n, (e θ n).IsFor θ (1 / (n + 1))) ∧ ∀ᶠ p in R.ext.copies,
-      ∃ U cauchy, ((𝓜.sqFactor 𝓣).adjoin (u := fun θ n => (e θ n).matrix p) U cauchy).IsSharp :=
-  (Bands.exists_units rich).imp fun _ h => ⟨h.1, h.2.mono fun _ h => ⟨h.1, h.2, { 𝓜.isSharp_sq 𝓣 with }⟩⟩
-
 end FormsAsCovers.Powers

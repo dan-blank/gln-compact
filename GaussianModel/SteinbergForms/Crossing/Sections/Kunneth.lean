@@ -48,8 +48,6 @@ theorem eventually_starts : ∀ᶠ d in atTop, ∃ ω : Width, (∀ k, ω k ∈ 
 namespace Over
 variable (o : μ.Over F)
 
-abbrev copy {j} (e : o.emb = j) : μ.Over F := { o with emb := j, const := e ▸ o.const, map_space := e ▸ o.map_space, map_D := e ▸ o.map_D }
-
 theorem exists_vector [HasRationals K] (A : Acting S q Y Z) (ℓ : Line F W) (room : Room S U W Y) (three : 2 < n) (long : max n (2 * G.m) < L) (s : μ.Starts L E w t ℓ.ω)
     {y : I → Cyc N F} {X : I → ℕ → K.Sub Unit} (late : ∀ i, Late μ.var.toGround w 𝒰 (o.frame (y i).frame) (y i).cell (X i)) (valid : ∀ i m, ((y i).at' (X i m)).Valid R)
     (count : R.Countable) (off : Disjoint (U ∪ W) R) (int : Integrable e) {big : I → ℝ} (small : ∀ i, max 1 (max (big i) ‖(y i).frame.width‖) ≤ t) {c : I → ι → ℝ} {b : ι → I}

@@ -49,12 +49,5 @@ theorem bezout (e : P.Agrees 𝒜) {o : 𝔸 → F.I → Qbar} (O : F.Origins o)
       (by nlinarith [w.2]) le_rfl
   · simpa only [eq, excess_eq_zero₂.2 le_top, add_zero] using! (Chart.collision_fixed a pt thin.nonneg (g * slide θ)).exists_count (Chart.rank_nonneg a g) l
 
-theorem nearly {o : Qbar → F.I → Qbar} {e : P.Agrees 𝒜} {O : F.Origins o} {J b S} (u : (P.cover e O).IsSurface (fun g a => ValuedField.red (A (F.dir g (o a)))) J (rank A) b S)
-    (s) {N} (w : (P.cover e O).Moves N) (v0 : 0 < v) (M m : ℝ) (p : 0 < η) : ∃ ε > 0, ∀ᶠ g in Leaf.long, ∀ D, Thin ε D → mass D ≤ m → ∀ n,
-      d + η ≤ rank A g * n + ∫ θ in Adele.cell 1, x.torsion (fun k => A (F.fixed (g * slide θ) k)) D (rank A g) → (Cover.Standard.leaf s w).Nearly ((u.marked s w).fn g) n v M := by
-  obtain ⟨ξ, q, small⟩ := exists_pos_mul_lt (half_pos p) M
-  obtain ⟨ε, pos, k⟩ := h.bezout a t pt e O (v := v) (v / ξ) m (half_pos p)
-  exact ⟨ε, pos, k.mono fun g k D thin l n i => u.nearly s w v0 q (k D thin l) (by linarith)⟩
-
 end Points.Far.Polys.Sharp
 end RankTwoForms

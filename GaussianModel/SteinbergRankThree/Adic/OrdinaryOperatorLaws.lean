@@ -31,9 +31,6 @@ theorem ordOp_sub (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop
 theorem ordOp_sum {α : Type*} {s : Finset α} {a : α → ∀ i, Matrix (ι i) (ι i) Cl} (h : ∀ j ∈ s, Ordinary (a j) := by intros; fun_prop) :
     (ordOp K R fun i => ∑ j ∈ s, a j i) = ∑ j ∈ s, ordOp K R (a j) := Bop.ext (by simpa using ordMap_sum R h)
 
-theorem ordOp_congr_null (n : NullMatrix fun i => a i - b i) (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
-    ordOp K R a = ordOp K R b := Bop.ext (ordMap_congr_null R n h k)
-
 theorem ordOp_mul [∀ i, Fintype (ι i)] (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
     (ordOp K R fun i => a i * b i) = ordOp K R a * ordOp K R b := Bop.ext (ordMap_mul R h k)
 
@@ -69,9 +66,6 @@ theorem ordOp_tens_assoc (R'' : Chart μ) (d₁ d₂ d₃ d₄) (a : ∀ i, Matr
 
 theorem ordOp_comap [∀ i, Fintype (ι i)] [∀ i, Fintype (κ i)] [∀ i, DecidableEq (ι i)] (e : ∀ i, κ i ↪ ι i) {a : ∀ i, Matrix (κ i) (κ i) Cl} (h : Ordinary a := by fun_prop) :
     ordOp K (R.comap e) a = ordOp K R fun i => (Adic.incl Cl (e i) * a i * (Adic.incl Cl (e i))ᵀ :) := Bop.ext (ordMap_comap R e h)
-
-theorem ordOp_fst [∀ i, DecidableEq (κ i)] (R : Chart fun i => ι i × κ i) (h : Ordinary a := by fun_prop) :
-    ordOp K R.fst a = ordOp K R fun i => a i ⊗ₖ 1 := Bop.ext (ordMap_fst R h)
 
 variable {R R'} in
 theorem ordOp_kronecker_one [∀ i, DecidableEq (κ i)] (o : ordMap K R' (fun _ => 1) = 1) (d) (h : Ordinary a := by fun_prop) :
@@ -216,29 +210,5 @@ theorem act_scalarOp (e : ‖scalarOp K c‖ = (ℓ : ℝ) ^ (-t)) (M : K.Mod Un
   simpa using act_diag_scalarOp e M
 
 @[simp] theorem act_ellPow (t : ℝ) (M : K.Mod Unit) : (scalarOp K (ellPow t)).val.act M = twist t M := act_scalarOp (by simp) M
-
-theorem exists_ordOp_eq_of_norm_lt [∀ i, Fintype (ι i)] (l : ‖ordOp K R a‖ < r) :
-    ∃ b, Ordinary b ∧ (∀ᶠ i in σ.𝒰, ∀ u v, ‖b i u v‖ ≤ r ^ σ.N i) ∧ ordOp K R b = ordOp K R a := by
-  classical
-  have pos := (norm_nonneg _).trans_lt l
-  by_cases h : Ordinary a; swap; · exact ⟨_, .zero, .of_forall (by simp [pos.le]), by simp [ordOp_of_not R h]⟩
-  obtain ⟨t, rfl⟩ := Bop.exists_rpow pos
-  obtain ⟨p, b, _, _, e⟩ : ∃ p b : ∀ i, Matrix (ι i) (ι i) Cl, Ordinary p ∧ Ordinary b ∧ ∀ᶠ i in σ.𝒰, p i * p i = p i ∧
-      (∀ u v, ‖(ellPow (-t) i • a i * p i) u v‖ ≤ 1) ∧ (∀ u v, ‖b i u v‖ ≤ 1) ∧ p i + b i * ellPow (-t) i • a i = 1 := by
-    obtain ⟨𝕜, m, -, e⟩ := (h.smul (.ellPow (-t))).eventually_lift.exists
-    choose Y p b k u v w using fun i => Adic.exists_threshold (m i)
-    refine ⟨_, _, .of_bounded (Adic.bounded_proj k), .of_bounded (.of_le_one v), e.mono fun i e => ?_⟩
-    simp only [e, ← Matrix.map_mul, ← Matrix.map_add _ (map_add _), w, (k i).mul_eq (k i) le_rfl]; exact ⟨trivial, u i, v i, Matrix.map_one _ (map_zero _) (map_one _)⟩
-  have small : ‖ordOp K R fun i => 1 - p i‖ < 1 := by
-    grw [← ordOp_congr R (e.mono fun _ e => eq_sub_of_add_eq' e.2.2.2), ordOp_mul R, norm_mul_le, norm_ordOp_le_one R (e.mono fun _ e => e.2.2.1)]
-    rwa [one_mul, ordOp_smul R, norm_scalarOp_mul, norm_scalarOp_ellPow, Real.rpow_neg (by simp), inv_mul_lt_one₀ pos]
-  have := norm_mul_le (ordOp K R fun i => 1 - p i) (ordOp K R fun i => 1 - p i)
-  rw [← ordOp_mul R, ordOp_congr R (e.mono fun _ e => (IsIdempotentElem.one_sub e.1).eq)] at this
-  have z : (ordOp K R fun i => 1 - p i) = 0 := norm_le_zero_iff.1 (by nlinarith)
-  rw [ordOp_sub R, sub_eq_zero] at z
-  refine ⟨fun i => a i * p i, by fun_prop, e.mono fun i e u v => ?_, by rw [ordOp_mul R, ← z, ordOp_mul_one]⟩
-  have := e.2.1 u v
-  rw [Matrix.smul_mul, Matrix.smul_apply, norm_smul, ellPow, norm_zpow, norm_ell, _root_.inv_zpow, inv_mul_le_one₀ (zpow_pos (one_pos.trans Bop.one_lt) _)] at this
-  grw [this, ← Real.rpow_mul_natCast (by simp), ← Real.rpow_intCast]; exact Real.rpow_le_rpow_of_exponent_le Bop.one_lt.le (Int.floor_le _)
 
 end SteinbergRankThree

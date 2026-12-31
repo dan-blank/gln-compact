@@ -55,10 +55,4 @@ structure Rows.IsTrue (ρ : (P → ℝ) → ℝ) : Prop where
   le_norm {v w s} : s ∈ secs X (deg w - deg v) → ‖s‖ * ‖F.act v v 1‖ ≤ ‖F.act v w s‖
   calm {u v w a y x} : (0, x) ∈ F.graph u v w a y → ‖x‖ ≤ ‖y‖ * ‖F.act w w 1‖
 
-variable (B) in
-structure HasFrames (ρ : (P → ℝ) → ℝ) : Prop where
-  mono {D D'} : IsConvex D' → D ≤ D' → ρ D ≤ ρ D'
-  pos {D} : IsConvex D → 0 ≤ D → 0 < ρ D
-  frame {V : Type} [Fintype V] {deg : V → P → ℝ} : (∀ v, IsConvex (deg v)) → (∃ v, 0 ≤ deg v) → ∃ F : Rows B deg, F.IsTrue ρ
-
 end FormsAsCovers.Summit.Far

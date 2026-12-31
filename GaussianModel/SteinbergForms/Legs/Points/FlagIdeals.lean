@@ -30,13 +30,4 @@ theorem pull_mem_ideal [DecidableEq ι] {y : Polarised A} {z : Polarised A'} {P 
   rw [y.mem_ideal, z.mem_ideal, ← Germ.comp_pull, Germ.ofMatrix_comp, e, ← Germ.ofMatrix_comp, Germ.comp_pull, w]
   exact pull_above_iff z.weight_pos (isUnit_of_mul_isUnit_right (e ▸ u.mul (isUnit_frame y))) b
 
-theorem ideal_eq_of_long {y : Polarised A} {z : Polarised A'} (w : y.weight = z.weight)
-    (h : ∀ l k, z.weight l < z.weight k → ∀ i, y.frame i l = z.frame i l) : y.ideal = z.ideal := by
-  classical
-  obtain ⟨Q, q⟩ := isUnit_frame z
-  ext ν f
-  simpa using pull_mem_ideal (f := f) (ν := ν) (T := Q⁻¹.1 * y.frame) w isUnit_one (by rw [← q, Units.mul_inv_cancel_left, one_mul]) fun k l c => by
-    simp only [mul_apply, h l k c]
-    rw [← mul_apply, ← q, Units.inv_mul, one_apply_ne (by rintro rfl; exact c.false)]
-
 end SteinbergForms.CM

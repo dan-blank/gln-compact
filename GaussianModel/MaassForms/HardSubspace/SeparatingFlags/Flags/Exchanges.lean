@@ -6,13 +6,6 @@ namespace Maass.HardSubspace₂.SeparatingFlags₂.Flags
 open GaussianFoundations GaussianFoundations.Flag Lin.Sub Scales Function
 open scoped symmDiff
 
-theorem enflo_inequality {α : Type} [Lattice α] [BoundedOrder α] [RankLattice α] {f g : Map α α} (e : f.IsEmb) (e' : g.IsEmb) (i : ∀ X, f (f X) = X)
-    (c : ∀ X, f (g X) = g (f X)) (y : GaussianFoundations.Flag α) : d2 y ((y.map g).map f) ^ 2 ≤ d2 y (y.map f) ^ 2 + d2 y (y.map g) ^ 2 := by
-  have q := quadrilateral y (y.map f) ((y.map g).map f) (y.map g)
-  have u : d2 (y.map f) (y.map g) = d2 y ((y.map g).map f) := by rw [← e.d2]; congr; ext1; exact i _
-  have v : d2 ((y.map g).map f) (y.map g) = d2 y (y.map f) := by rw [← e'.d2 y, d2_comm]; congr 1; ext1; exact c _
-  rw [u, v, e.d2, d2_comm (y.map g)] at q; linarith
-
 variable {L : Lin} [Ranked L] {ι κ : Type} [Finite ι] [Finite κ] {M i j : ℕ} {C l : ℝ}
 
 theorem moved_le {f : Map (L.Sub ι) (L.Sub ι)} (e : f.IsEmb) (y x : SubspaceFlag₂ L ι) : measureRootMeanSquare (gap y (y.map f)) ≤ 2 * measureRootMeanSquare (gap y x) + measureRootMeanSquare (gap x (x.map f)) := by
@@ -28,12 +21,6 @@ theorem pair_nonpos {y : SubspaceFlag₂ L ι} (h : Condition.Semistable y) (x :
 
 theorem norm_le_whole [Nonempty ι] {y : SubspaceFlag₂ L ι} (h : Condition.Semistable y) : ‖y‖ ^ 2 ≤ whole y ^ 2 * Nat.card ι := by
   linarith [displacement_eq y ▸ h.far, sq_nonneg ‖y‖]
-
-theorem whole_le [Nonempty ι] (y : SubspaceFlag₂ L ι) {x : SubspaceFlag₂ L ι} (h : ∀ t, ∃ Y : L.Sub Unit, Y.pow ι = x t) : whole y ≤ 2 * measureRootMeanSquare (gap y x) := by
-  have : x.map (spread (.prodComm ι ι)) = x.map (spread (.refl _)) := by
-    ext t; obtain ⟨Y, e⟩ := h t; simpa [← e] using forall_comm
-  refine (rootMeanSquare_triangle _ (x.map (spread (.prodComm ι ι))) _).trans_eq ?_
-  rw [gap_spread, this, gap_spread, rootMeanSquare_comm x, two_mul]
 
 theorem block_double (o : 2 ^ (i + 1) ≤ M) : (block 0 (2 ^ (i + 1)) : Set (Fin M)) = block 0 (2 ^ i) ∆ (blockSwap (2 ^ i) (2 ^ i) ⁻¹' block 0 (2 ^ i)) := by
   ext; simp only [Set.mem_symmDiff]; grind [swapNat]

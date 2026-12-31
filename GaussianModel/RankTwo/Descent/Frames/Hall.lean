@@ -26,18 +26,6 @@ theorem exists_spanning (r : k.Rich) (t : T.Countable) (c : R.Countable) (d : Di
   rw [sup_comm, exc_sup_eq_sub_of_le (inf_le_inf_left _ h.le)]
   nlinarith [rk_le_one P]
 
-theorem exists_spanning_sharp (r : k.Rich) (t : T.Countable) (c : R.Countable) (d : Disjoint R T) (kp : k P) (kn : k N) (kk : k K) (p : On R P) (a : On R A)
-    (n : On T N) (a' : On T A') (o : On (R ∪ T) K) (pos : 0 < exc N A') (m0 : 0 < μ) (e : 0 < ε) (d0 : 0 < δ) (flat : (1 - ε ^ 2) * μ * exc P A ≤ rawHull k μ P A)
-    (small : exc (P ⊓ N) K + μ * exc K (A ⊔ A') ≤ (1 + ε ^ 2) * μ * exc P A * exc N A') :
-    ∃ P' U, k P' ∧ k U ∧ P' ≤ P ∧ U ≤ N ∧ rk U ≤ (1 + ε) * exc N A' ∧ On Rᶜ U ∧ (∀ S, On S P → On (S ∪ T) K → On S P') ∧
-      exc P P' ≤ 2 * ε * μ * exc P A ∧ (1 - 2 * ε - ε ^ 2) * exc P A ≤ exc P' A ∧ exc (P' ⊓ N) (P' ⊓ U ⊔ K) ≤ δ := by
-  obtain ⟨C, U, kc, ku, l, l', ru, off, on, cost, span⟩ := exists_spanning (u := (1 + ε) * exc N A') r t c d kp kn kk p n o (by positivity) d0
-  have h₁ := (le_unnormalisedHull_inf_sup (B := A') r m0.le kc kn (on R p o) a (by sites) (by sites)).trans (rawHull_le m0.le kk)
-  have h₂ := flat.trans (rawHull_le_add_excess m0.le P C A)
-  have few : exc P C ≤ 2 * ε * μ * exc P A := le_of_mul_le_mul_left (by linear_combination h₁ + exc N A' * h₂ + cost + small) (mul_pos e pos)
-  exact ⟨C, U, kc, ku, l, l', ru.trans_le (min_le_left ..), off, on, few,
-    le_of_mul_le_mul_left (by linarith [unnormalisedHull_le_mul (A := A) kc m0.le]) m0, span⟩
-
 theorem rankModulo_le_of_spanned {W J U : Ω.Sub Unit} (w : On R W) (n : On R N) (j : On R J) (u : On Rᶜ U) (i : Indep W (N ⊓ N')) (i' : Indep W (N ⊓ U)) (i'' : Indep W K := by sites) :
     exc (W ⊓ N ⊓ N') (J ⊓ U ⊔ W ⊓ K) ≤ rk U * exc (W ⊓ N) J + rk W * exc (N ⊓ N') (N ⊓ U ⊔ K) := by
   have a := isProduct_inf.flip.excess_tensor_eq i (show Indep W (N ⊓ U ⊔ K) by sites)

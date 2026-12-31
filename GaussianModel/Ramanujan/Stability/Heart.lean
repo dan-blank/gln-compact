@@ -89,14 +89,6 @@ theorem isTri_toImage (f : X ⟶ Y) : IsTri (kernel.ι f).hom (factorThruImage f
   have e : kernel.ι f ≫ factorThruImage f = 0 := comp_factorThruImage_eq_zero (kernel.condition f)
   shortExact_iff.1 ⟨(ShortComplex.mk _ _ e).exact_of_f_is_kernel (isKernelOfComp (image.ι f) f (kernelIsKernel f) e (image.fac f))⟩
 
-theorem isTri_image (f : X ⟶ Y) : IsTri (image.ι f).hom (cokernel.π f).hom :=
-  have e : image.ι f ≫ cokernel.π f = 0 := image_ι_comp_eq_zero (cokernel.condition f)
-  shortExact_iff.1 ⟨(ShortComplex.mk _ _ e).exact_of_g_is_cokernel (isCokernelOfComp (factorThruImage f) f (cokernelIsCokernel f) e (image.fac f))⟩
-
-theorem cuts_cone {f : X ⟶ Y} {g : Y.obj ⟶ C} (t : IsTri f.hom g) : σ.Cuts θ ((kernel f).obj⟦(1 : ℤ)⟧) C (cokernel f).obj :=
-  have ⟨_, _, k, _⟩ := (isTri_toImage f).rot.choose_spec.exists_octahedron (s := g) (isTri_image f) (by rwa [← image.fac f] at t)
-  ⟨k.isExt, (kernel f).2.2.shift _, (cokernel f).2.1⟩
-
 theorem above_of_mono (f : X ⟶ Y) [Mono f] (h : σ.above a Y.obj) : σ.above a X.obj := by
   rcases le_total a (θ + π) with l | l
   · exact (isTri_cokernel f).isExt.above₁ h (cokernel f).2.1

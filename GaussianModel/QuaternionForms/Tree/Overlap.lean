@@ -135,10 +135,6 @@ theorem _root_.QuaternionForms.Disc.min_le_overlap (x y z : Point c) : min (Δ.o
 
 theorem overlap_trans {r : ℝ≥0∞} (h : r ≤ Δ.overlap x y) (k : r ≤ Δ.overlap y z) : r ≤ Δ.overlap x z := (le_min h k).trans (Δ.min_le_overlap ..)
 
-theorem overlap_of_lt (h : Δ.overlap y z < Δ.overlap x y) : Δ.overlap x z = Δ.overlap y z := by
-  have a := Δ.min_le_overlap x y z; have b := Δ.min_le_overlap y x z
-  rw [Δ.overlap_comm y x] at b; grind
-
 theorem min_overlap {r : ℝ≥0∞} (h : r ≤ Δ.overlap x y) (z) : min (Δ.overlap z x) r = min (Δ.overlap z y) r := by
   have a := Δ.min_le_overlap z x y; have b := Δ.min_le_overlap z y x
   rw [Δ.overlap_comm y x] at b; grind

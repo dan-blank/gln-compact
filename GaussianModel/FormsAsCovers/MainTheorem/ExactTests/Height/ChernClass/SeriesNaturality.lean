@@ -67,10 +67,6 @@ theorem aeval_chern (u : Fin 4 ⊕ Bool × ι × ι → A) : aeval u (chernPoly 
   refine (PowerSeries.coeff_map (RingHomClass.toRingHom (aeval (R := ℂ) u)) ..).symm.trans ?_
   rw [map_mul, map_chern]; simp
 
-omit [CommRing C] [Algebra ℂ C] in
-theorem aeval_chernPoly (c : C → A) (z ξ η ν : A) (M N : Matrix ι ι C) :
-    aeval (Sum.elim ![z, ξ, η, ν] fun v => c (cond v.1 N M v.2.1 v.2.2)) (chernPoly ι j) = coeff j (lin ν * chern z ξ η (mixed c M N)) := aeval_chern _
-
 section
 variable (u v : σ → A)
 

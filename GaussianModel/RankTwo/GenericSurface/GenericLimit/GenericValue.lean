@@ -22,8 +22,6 @@ def limit (t : (α → Problem) → ℝ) (x : α → Entry ι) : ℝ := ⨆ ξ :
 
 theorem zero_le_least (x) : 0 ≤ Y.least x := Real.iInf_nonneg fun _ => Y.ex_nonneg _
 
-theorem surplus_le_ex (x) : Y.surplus c x ≤ Y.ex (c.problem x) := sub_le_self _ (Y.zero_le_least _)
-
 theorem surplus_nonneg (c : Rows ι) (x) : 0 ≤ Y.surplus c x := by
   have (x : Letter) B : Y.least x ≤ Y.ex (x.problem ⟨B, c.s, c.w, 0⟩) :=
     ciInf_le_of_le ⟨0, Set.forall_mem_range.2 fun _ => Y.ex_nonneg _⟩ ⟨⟨B, c.s, c.w, 0⟩, rfl⟩ le_rfl

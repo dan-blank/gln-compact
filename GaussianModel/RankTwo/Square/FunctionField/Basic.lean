@@ -107,11 +107,6 @@ theorem tendsto_excess₂ {P'} (a : Q.IsFn P A) (b : Q.IsFn P' B) : Tendsto (fun
 theorem tendsto_dist {P'} (a : Q.IsFn P A) (b : Q.IsFn P' B) : Tendsto (fun t => dist (A t) (B t)) (cocompact Posn) (𝓝 (genericExcess A B + genericExcess B A)) :=
   (a.tendsto_excess₂ b).add (b.tendsto_excess₂ a)
 
-theorem tendsto_jets (a : Q.IsFn P A) (F : Q.Factor) (p : Profile φ) (U : L.Sub ι) : Tendsto (fun t => F.jets (shift t φ) U (A t)) (cocompact Posn)
-    (𝓝 (F.width * genericExcess (fun _ => U) (fun t => A t ⊔ (F.K (shift t φ)).pow ι) / mass φ)) := by
-  simp only [Factor.jets, mass_shift]
-  exact (((const (Q := Q) (P := ⊤) trivial).tendsto_excess₂ (a.toTop.sup (K F p).pow)).const_mul _).div_const _
-
 theorem uniform (a : Q.IsFn P A) (e : 0 < ε) : ∃ δ > 0, ∀ᶠ t in cocompact Posn, ∀ s, ‖s - t‖ ≤ δ → dist (A s) (A t) ≤ ε := by
   have p : 0 < ε / 3 := by positivity
   obtain ⟨R, ⟨_, _, X, Y, f, -, y, h⟩, near⟩ := a.exists_rat p

@@ -135,9 +135,6 @@ theorem rank_add_rank_le {f : X ⟶ Y} {g : Y ⟶ Z} (w : f ≫ g = 0) : rank f 
 theorem len_of_exact {S : ShortComplex C} (h : S.Exact) : len S.X₂ = rank S.f + rank S.g := by
   linarith [len_homology S, len_of_isZero (S.exact_iff_isZero_homology.1 h)]
 
-theorem len_le_of_exact {S : ShortComplex C} (h : S.Exact) : len S.X₂ ≤ len S.X₁ + len S.X₃ := by
-  linarith [len_of_exact h, rank_le_src S.f, rank_le_tgt S.g]
-
 theorem rank_comp_eq (f : X ⟶ Y) (g : Y ⟶ Z) : rank (f ≫ g) = rank f - rank (kernel.ι (f ≫ g) ≫ f) := by
   have h : (ShortComplex.mk (kernel.ι (f ≫ g) ≫ factorThruImage f) (image.ι f ≫ g) (by simp)).Exact := by
     rw [ShortComplex.exact_iff_exact_up_to_refinements]
@@ -222,8 +219,6 @@ section
 variable [Length C]
 
 theorem len_eq_zero_iff : len X = 0 ↔ IsZero X := ⟨isZero_of_len, len_of_isZero⟩
-theorem len_pos_iff : 0 < len X ↔ ¬IsZero X := by rw [← len_eq_zero_iff, (len_nonneg X).lt_iff_ne']
-
 @[simp] theorem rank_eq_zero_iff {f : X ⟶ Y} : rank f = 0 ↔ f = 0 :=
   ⟨fun h => by rw [← image.fac f, (isZero_of_len h).eq_zero_of_src (image.ι f), comp_zero], fun h => by simp [h]⟩
 
@@ -250,9 +245,6 @@ theorem exact_of_len_le {S : ShortComplex C} (h : len S.X₂ ≤ rank S.f + rank
 
 theorem shortExact_of_mono {S : ShortComplex C} (h : S.Exact) (m : Mono S.f) (l : len S.X₂ = len S.X₁ + len S.X₃) : S.ShortExact :=
   .mk' h m ((epi_iff_rank _).2 (by linarith [len_of_exact h, rank_of_mono S.f]))
-
-theorem shortExact_of_epi {S : ShortComplex C} (h : S.Exact) (e : Epi S.g) (l : len S.X₂ = len S.X₁ + len S.X₃) : S.ShortExact :=
-  .mk' h ((mono_iff_rank _).2 (by linarith [len_of_exact h, rank_of_epi S.g])) e
 
 theorem faithful_of_scales [SemiLength D] (F : C ⥤ D) [F.Additive] [F.PreservesMonomorphisms] [F.PreservesEpimorphisms] {c : ℝ}
     [Scales F c] (hc : c ≠ 0) : F.Faithful :=

@@ -104,9 +104,6 @@ theorem mul_le_excess (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (s0 : 0 �
 theorem mul_excess_le₄ (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Monotone A) (b : Monotone B) (s0 : 0 ≤ s) (l : s ≤ t) (t1 : t ≤ 1) :
     (t - s) * exc (A s) (B t) ≤ exc X Y := w.mul_le_excess h k s0 l t1 fun _ m => excess_mono₃ (a m.1) (b m.2)
 
-theorem mul_excess_le_of_antitone (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Antitone A) (b : Antitone B) (s0 : 0 ≤ s) (l : s ≤ t) (t1 : t ≤ 1) :
-    (t - s) * exc (A t) (B s) ≤ exc X Y := w.mul_le_excess h k s0 l t1 fun _ m => excess_mono₃ (a m.2) (b m.1)
-
 theorem rk_inf_eq_meanOn (h : u.HasIntegral y X) (b : y.LawSupportedIn (Icc 0 1)) (o : u.Off Z) : rk (X ⊓ Z) = y.meanOn Z := by
   obtain ⟨b0, b1⟩ := GaussianFoundations.Flag.lawSupportedIn_Icc_iff.1 b
   exact (h.rk_inf o).trans (w.integral_eq_of_vanishes (fun t l => by simp [l.not_ge])
@@ -122,13 +119,6 @@ theorem dist_eq_dist (h : u.HasIntegral y X) (k : u.HasIntegral z Y) (a : y.LawS
   rw [h.dist_eq k, ← (y.integrates_dist z).2]
   exact w.integral_eq_of_vanishes (fun _ _ => rfl) (fun t l => by simp [top_unique (a0 ▸ y.antitone l), top_unique (b0 ▸ z.antitone l)])
     fun t l => by simp [a1 t l, b1 t l]
-
-theorem rk_inf_eq_pair (w' : v.IsUniform) (h : u.HasIntegral y X) (k : v.HasIntegral z Y) (a : y.LawSupportedIn (Icc 0 1)) (b : z.LawSupportedIn (Icc 0 1))
-    (o : ∀ t, u.Off (z t)) (o' : v.Off X) : rk (X ⊓ Y) = y.pair z := by
-  obtain ⟨b0, b1⟩ := GaussianFoundations.Flag.lawSupportedIn_Icc_iff.1 b
-  rw [((hasIntegral_const o').inf k).rk_eq, ← (y.integrates_pair z).2]
-  exact w'.integral_eq_of_vanishes (fun t l => by simp [l.not_ge, w.rk_inf_eq_meanOn h a (o t)])
-    (fun t l => by simp [l, top_unique (b0 ▸ z.antitone l), GaussianFoundations.Flag.meanOn_top]) fun t l => by simp [b1 t l]
 
 end IsUniform
 end GaussianFoundations.Galois.Label

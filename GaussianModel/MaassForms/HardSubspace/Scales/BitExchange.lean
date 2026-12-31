@@ -80,10 +80,6 @@ theorem push_push (e : P ↪ Q) (f : Q ↪ R) (X : L.Sub _) : push f (push e X) 
   ext v; simp only [mem_push, extend_extend]
   exact ⟨fun h z => by simpa only [extend_eq (e := f) (u := z ∘ f) (z := z) (w := z) (by simp) (by simp)] using h z (z ∘ f), fun h _ _ => h _⟩
 
-theorem push_inf (e : P ↪ Q) (X Y : L.Sub _) : push e (X ⊓ Y) = push e X ⊓ push e Y := spread_inf ..
-
-theorem push_sup (e : P ↪ Q) (X Y : L.Sub _) : push e (X ⊔ Y) = push e X ⊔ push e Y := spread_sup ..
-
 variable (y z : SubspaceFlag₂ L (P → Bool)) {S T : Set P}
 
 theorem map_push (e : P ↪ Q) (f : Q ↪ R) : (y.map (push e)).map (push f) = y.map (push (e.trans f)) := GaussianFoundations.Flag.ext fun _ => push_push ..

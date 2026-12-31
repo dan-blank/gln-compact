@@ -12,11 +12,6 @@ variable {L Ω : Lin} [World L] [Tensor Ω] {Θ : Integers.Theta L} {Z Z' : Flow
 
 variable [HasCopies L] {N' : Cover Θ Z'} {f : Z' →ₜ* Z}
 
-theorem restricts_of_contains (h : Contains N' N f) : Restricts N' N f := by
-  obtain ⟨g, r⟩ := exists_restricts N' N h.le
-  convert r; ext u
-  exact eq_of_act_eq N ((h.pos u).trans (r.pos_eq u).symm) fun _ _ _ m => (h.act u m).symm.trans (r.act_eq u m).symm
-
 theorem map_periods (r : Restricts N' N f) (x : CoverPoint N' Ω) :
     x.periods.map f.1 = CoverPoint.periods (N := N) (x.restrict N.act.constants_le le_rfl r.le) := by
   refine le_antisymm (Subgroup.map_le_iff_le_comap.2 fun z m ι _ X a => (congrArg (x ·) (r.act_eq z a)).trans (m ι X (r.le a))) (r.surjective.forall.2 fun u h => ?_)

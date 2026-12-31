@@ -49,10 +49,6 @@ theorem Within.image_le (c : Within U C t) (o : D.LiesOn U) : (D.hom C).image (.
   refine Lin.Map.image_le_iff.2 fun x m => Lin.Map.mem_preimage.2 (Lin.Map.mem_image.2 ⟨fun a => P a.1 (x a), ?_, by simp [e]⟩)
   exact Lin.Sub.mem_pi.2 fun w => ⟨Op.apply_mem ⟨_, (o w).1, p w⟩ (Lin.Sub.mem_pi.1 m w), mem_pow.2 fun _ => (e w _).1⟩
 
-theorem rank_le_total (o : D.LiesOn U) (c : C ∈ adm U) : D.rank C ≤ D.total := by
-  rw [Dg.rank, quotRank_image_eq_preimage, Dg.total, ← excess_pi₂]
-  exact excess_mono₃ le_rfl fun x m => Lin.Map.mem_preimage.2 (Dg.hom_mem D.bot_mono (fun j => (o j).2) c x m)
-
 variable (D D' U) in
 structure Maps (m : Mat D.ι D'.ι) : Prop where
   left : D.LiesOn U

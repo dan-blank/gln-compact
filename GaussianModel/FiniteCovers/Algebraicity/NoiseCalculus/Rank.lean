@@ -83,16 +83,12 @@ theorem gap_inf_inf : r.gap (Y ⊓ Y') (Z ⊓ Z') ≤ r.gap Y Z + r.gap Y' Z' :=
 theorem gap_map_le : r.gap (Y.map f) (Z.map f) ≤ r.gap Y Z := by
   rw [gap_map_eq, gap_eq]; gcongr; exact le_pull_iff.2 ⟨inf_le_left, map_mono inf_le_right⟩
 theorem gap_smul_le (N : I.Z) : r.gap (N • Y) (N • Z) ≤ r.gap Y Z := r.gap_map_le ..
-theorem gap_smul {N : I.Z} (h : N ≠ 0) : r.gap (N • Y) (N • Z) = r.gap Y Z := by simp only [gap, ← Noise.smul_sup, r.dim_smul _ h]
 theorem gap_pull_le : r.gap (Y.pull f V) (Z.pull f V') ≤ r.gap Y Z + r.gap V V' := by
   refine (r.gap_mono le_rfl (show Z ⊓ (Y.pull f V).pull f V' ≤ _ by rw [le_iff]; simp +contextual)).trans
     ((r.gap_inf_le ..).trans (add_le_add (r.gap_mono pull_le le_rfl) ?_))
   rw [r.gap_of_ge pull_le, ← gap_map_eq, map_pull]; gcongr; exact inf_le_right
 theorem gap_prod : r.gap (Y.prod V) (Z.prod V') = r.gap Y Z + r.gap V V' := by
   simp only [gap_eq, show Y.prod V ⊓ Z.prod V' = (Y ⊓ Z).prod (V ⊓ V') from Noise.ext (by simp; tauto), dim_prod]; ring
-theorem gap_add_le : r.gap (Y.map (f + g)) V ≤ r.gap (Y.map f) V + r.gap (Y.map g) V :=
-  (r.gap_mono (map_add_le g) le_rfl).trans (r.gap_sup_le ..)
-
 end
 
 section
@@ -110,9 +106,6 @@ theorem dim_pi (hY : Internal Y := by fun_prop) : r.dim (.pi n Y) = n.sum fun j 
     simp
   rw [iSup_succ iW, ← r.dim_map_of_injective (Y := Y j) (f := .single A n j) fun x _ h => by simpa [lt] using congr(Hom.eval A n j $h),
     ← dim_sup_add_inf, this, dim_bot, add_zero]
-theorem gap_iSup_le (hY : Internal Y := by fun_prop) : r.gap (.iSup n Y) Z ≤ n.sum fun j => r.gap (Y j) Z := by
-  simpa [iSup_zero hY] using n.le_add_sum (fun k => r.gap (.iSup k Y) Z) (g := fun j => r.gap (Y j) Z) fun j _ =>
-    iSup_succ (n := j) hY ▸ r.gap_sup_le ..
 theorem gap_iInf_le (hY : Internal Y := by fun_prop) :
     r.gap Z' (Z.iInf n Y) ≤ r.gap Z' Z + n.sum fun j => r.gap Z' (Y j) := by
   simpa [iInf_zero hY] using n.le_add_sum (fun k => r.gap Z' (Z.iInf k Y)) (g := fun j => r.gap Z' (Y j)) fun j _ =>
@@ -195,10 +188,6 @@ class Faithful (M : Model I) : Prop where
   le {A : Carrier I} {Y Z : M.Noise A} : (∀ r : M.Rank, r.gap Y Z = 0) → Y ≤ Z
 
 variable [M.Faithful]
-
-theorem Noise.le_of_chain (n : I.N) (Y : I.N → M.Noise A) (h : ∀ j < n, Y j ≤ Y (j + 1)) (hY : Internal Y := by fun_prop) :
-    Y 0 ≤ Y n := Faithful.le fun r => (r.gap_nonneg _ _).antisymm' <|
-  (r.gap_chain n Y).trans_eq (by rw [n.sum_congr fun j lt => r.gap_of_le (h j lt)]; simp)
 
 theorem Noise.ge_of_chain (n : I.N) (Y : I.N → M.Noise A) (h : ∀ j < n, Y (j + 1) ≤ Y j) (hY : Internal Y := by fun_prop) :
     Y n ≤ Y 0 := Faithful.le fun r => (r.gap_nonneg _ _).antisymm' <|

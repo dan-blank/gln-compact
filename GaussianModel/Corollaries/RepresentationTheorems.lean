@@ -1,6 +1,6 @@
 import GaussianModel.Corollaries.Bijection
 import GaussianModel.Corollaries.CentralCharacter.Main
-import GaussianModel.Corollaries.FunctionalEquation.Main
+import GaussianModel.Corollaries.FunctionalEquation.CuspFormSums
 import GaussianModel.Corollaries.Galois.Main
 import GaussianModel.Corollaries.SatoTate.Main
 

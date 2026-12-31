@@ -70,10 +70,6 @@ theorem exhaustive (f : Herm k q) : ∃ j, f ∈ F k q j := (Submodule.mem_iSup_
   let A : Subalgebra k (Herm k q) := { carrier := {f | P f}, mul_mem' := mul _ _, add_mem' := add _ _, algebraMap_mem' := const }
   F_le (W := A.toSubmodule) (fun a b _ => A.mul_mem (A.pow_mem u a) (A.pow_mem y b)) (exhaustive f).choose_spec
 
-theorem ringHom_ext {R : Type} [CommRing R] {φ ψ : Herm k q →+* R} (const : ∀ c, φ (algebraMap k _ c) = ψ (algebraMap k _ c))
-    (u : φ (u k q) = ψ (u k q)) (y : φ (y k q) = ψ (y k q)) : φ = ψ :=
-  RingHom.ext (induction const u y (by simp +contextual) (by simp +contextual))
-
 theorem repr_y_mul (f : Herm k q) (i : ℕ × Fin (q + 1)) : (basis k q).repr (y k q * f) (i.1 + 1, i.2) = (basis k q).repr f i := by
   refine LinearMap.congr_fun ((basis k q).ext (f₁ := (basis k q).coord _ ∘ₗ .mulLeft k (y k q)) (f₂ := (basis k q).coord i) fun l => ?_) f
   have : y k q * basis k q l = basis k q (l.1 + 1, l.2) := by rw [basis_apply, basis_apply]; ring

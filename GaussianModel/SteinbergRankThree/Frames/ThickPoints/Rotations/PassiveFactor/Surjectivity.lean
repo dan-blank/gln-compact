@@ -162,12 +162,4 @@ theorem IsPassiveFactor.exists_section (h : IsPassiveFactor T Z) {V₀ V₁ V₂
 
 theorem _root_.SteinbergRankThree.Lam.Framing.Onto.takesJets {F : Framing K} {V p t} (h : F.Onto V p t) : TakesJets F V p t := ⟨h.measurable, h.out⟩
 
-variable (K) in
-theorem exists_takesJets : ∃ (B : NNReal) (C : ℝ), ∀ (T : Framing K) V p t, MeasurableSet V → Sparse B (onLeaf 1 '' V) → C * t ≤ T.w → TakesJets T V p t := by
-  obtain ⟨B, C, h⟩ := Framing.exists_onto K
-  refine ⟨B, C, fun T V p t m s l => ⟨m, ?_⟩⟩
-  have k := m.inter T.label.isOpen_window.measurableSet
-  rw [Cuts.jetsOn, Cuts.only_congr m k fun _ h => by simp [h]]
-  exact (h T p k Set.inter_subset_right (s.mono le_rfl (Set.image_mono Set.inter_subset_left)) l).out
-
 end SteinbergRankThree.Rotations

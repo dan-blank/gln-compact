@@ -75,9 +75,6 @@ theorem ae_image (p : 0 ≤ D) : ∀ᵐ v : L.Place, rk (image v (ideal D)) = if
 theorem ae_avoids : ∀ᵐ v : L.Place, ∀ s, order (spot s) v = 0 → ∀ c : ℝ, Avoids v (c • spot s) :=
   ae_all_iff.2 fun s => (ae_image (spot_nonneg s)).mono fun _ h z => Avoids.smul ⟨_, spot_nonneg s, le_rfl, rk_eq_card.1 (by simp [h, z])⟩ (spot_nonneg s)
 
-theorem ae_remote : ∀ᵐ v : L.Place, (∀ s, order (spot s) v = 0) → Remote matrices v :=
-  ae_avoids.mono fun _ h z _ ⟨_, o, m⟩ => (ordinary_induction Avoids.mono .add (fun s => h s (z s)) o).value m
-
 abbrev Over (s : Option Nat.Primes) (v : L.Place) : Prop := 0 < ord (spot s) v
 
 theorem isOpen_over (s) : IsOpen {v | Over s v} := isOpen_iff_eventually.2 fun _ o =>

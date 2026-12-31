@@ -55,14 +55,6 @@ theorem vecMul_turn (a : Fin n → ℚ_[ℓ]) (k t s) :
   · simp [q, ne, ne.symm]; field_simp; ring
   · simp [p, q]
 
-theorem turn_shear (k : Fin n) (s t) : turn k s * shear k (s - t) = turn k t := ext_rows fun a r => by
-  have ne := ne_next k; have := scale_ne_zero k
-  simp only [shear, ← vecMul_sl, vecMul_transvection, vecMul_turn]
-  generalize k + 1 = l at *
-  by_cases q : r = l
-  · simp [q, ne.symm]; field_simp; ring
-  · simp [q]
-
 theorem turn_comm (h : k ≠ l) (p : k ≠ l + 1) (q : l ≠ k + 1) (s t) : Commute (turn k s) (turn l t) := ext_rows fun a r => by
   have e : k + 1 ≠ l + 1 := by simpa
   simp only [← vecMul_sl, vecMul_turn, h, p, q, e, h.symm, p.symm, q.symm, e.symm, ite_false]

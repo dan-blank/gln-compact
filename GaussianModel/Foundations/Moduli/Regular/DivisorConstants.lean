@@ -84,26 +84,4 @@ theorem excess_along₂ (l : ∫ v, J v ≤ k) (d : σ.Dom F) (d' : σ.Dom G) : 
   exact tendsto_nhds_unique ((((continuous_excess₃ continuous_fst continuous_snd).tendsto _).comp ((tendsto_along σ F).prodMk_nhds (tendsto_along σ G))).congr
     fun n => excess_reduce₂ σ r l n _ _) ((t.sub (tendsto_excess_vanishing σ r d')).comp (tendsto_atTop_mono (Nat.le_add_left · k) tendsto_id))
 
-theorem excess_along_eq_integral (l : ∫ v, J v ≤ k) {B X : L.Sub ι} (b : Bdl B) (x : Bdl X) (d : σ.Dom (sheaf B)) (d' : σ.Dom (sheaf X)) :
-    exc (along σ k J (sheaf B)) (along σ k J (sheaf X)) =
-      ∫ t in Ioo 0 (exc B X), ∫ v, max (J v - quantile (sheaf B ⊔ sheaf X) (Nat.card ι - rk X - t) v) 0 := by
-  rw [excess_along₂ σ r l d d', lenMod_sheaf r.nonneg x, ← Graphs.excMod_eq r.integrable r.nonneg b x, Graphs.excMod]
-  obtain ⟨s, m, z, _⟩ := r.integrable.aefinStronglyMeasurable.exists_set_sigmaFinite
-  have cut {f : L.Place → ℝ} (h : ∀ v, J v = 0 → f v = 0) : ∫ v, f v = ∫ v in s, f v :=
-    (setIntegral_eq_integral_of_ae_compl_eq_zero (((ae_restrict_iff' m.compl).1 z).mono fun v e n => h v (e n))).symm
-  rw [cut (by simp +contextual), integral_congr_ae (μ := volume.restrict (Ioo _ _)) (.of_forall fun t => cut (by simp +contextual)),
-    ← integral_integral_swap]
-  · refine integral_congr_ae (ae_restrict_of_ae ((ae_lt_quantile_iff (sheaf B ⊔ sheaf X)).mono fun v h => ?_))
-    refine ((Graphs.integrableOn_excessAtDepth ..).integral_eq_integral_Ioc_meas_le (.of_forall (Graphs.excAt_nonneg _ _ _))
-      (.of_forall (Graphs.excessAt_le_excess _ _ _))).trans (integral_Ioc_eq_integral_Ioo.trans (setIntegral_congr_fun measurableSet_Ioo fun t m => ?_))
-    specialize h (Nat.card ι - rk X - t) (by simp only [sheafCorank, Hom.map_sup, sat_sheaf b, sat_sheaf x, exc, mem_Ioo] at m ⊢; linarith)
-    have p := quantile_nonneg (sheaf B ⊔ sheaf X) (Nat.card ι - rk X - t) v
-    refine (measureReal_congr (eventuallyEqSet_iff.2 ((volume.ae_ne (0 : ℝ)).mono fun a n => ?_))).trans Real.volume_real_Icc |>
-      (measureReal_restrict_apply' measurableSet_Ioc).trans
-    specialize h a
-    simp only [mem_inter_iff, mem_ofPred_eq, Graphs.excAt_eq b x, mem_Ioc, mem_Icc]; grind
-  · have i := r.integrable.integrableOn (s := s).comp_fst (volume.restrict (Ioo 0 (exc B X)))
-    exact i.mono ((i.1.sub (Measurable.aestronglyMeasurable (by fun_prop))).sup aestronglyMeasurable_const) (.of_forall fun p =>
-      (Real.norm_of_nonneg (le_max_right ..)).trans_le (max_le ((sub_le_self _ (quantile_nonneg ..)).trans (le_abs_self _)) (norm_nonneg _)))
-
 end GaussianFoundations.Moduli.Regular

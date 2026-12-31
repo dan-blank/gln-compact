@@ -144,8 +144,6 @@ theorem basicCut_nonneg (R k a) (B : AtomicBall n N) : 0 ≤ basicCut N R k a B 
 theorem basicCut_le_cut (R k a) (B : AtomicBall n N) : basicCut N R k a B ≤ cut (cutRadius n N R) B := by
   unfold basicCut; linarith [mul_le_of_le_one_right (plateau_nonneg R B) (exactCut_le_one k a B)]
 
-theorem basicCut_le_one (R k a) (B : AtomicBall n N) : basicCut N R k a B ≤ 1 := (basicCut_le_cut ..).trans (cut_le_one _ _)
-
 theorem cut_of_spaced (s : B.Spaced (reach n N R)) (b : B.BlurLE (reach n N R)) : cut (cutRadius n N R) B = 1 :=
   cut_eq_one (zero_lt_one.trans_le one_le_cutRadius) (((exists_cutPower n).choose_spec N _ two_le_reach size_le_reach).1 B s b)
 

@@ -104,8 +104,6 @@ theorem exists_turn : ∃ i : ∀ n, power (E.M n) (Fin (K'.q n) × Fin (K.q n))
   ⟨fun n => curried (E.M n) _ _ ≪≫ ⟨⟨fun a => ModuleCat.ofHom (Second.flipMap _ ((E.M n).obj a) _ _), fun _ _ _ => rfl⟩,
     ⟨fun a => ModuleCat.ofHom (Second.flipMap _ ((E.M n).obj a) _ _), fun _ _ _ => rfl⟩, rfl, rfl⟩, fun _ _ => rfl⟩
 
-theorem pre_refl {Y : X.Over} {M : Y.Mod H} (Z : GradedSubmodules M) : Rough.pre (Iso.refl M).hom Z = Z := rfl
-
 theorem mem_twice {Z S : (K.on E).Sub} (l : Z ≤ S) {n a v} (h : v ∈ (spread (M := E.M n) (twice K' S Z n)).1 a) (i) : (fun j => v (i, j)) ∈ (S n).1 a := by
   have le : twice K' S Z n ≤ S.pow K'.toMult n := (twice_apply K' S Z n).trans_le (Rough.relate_le _ (l n))
   generalize twice K' S Z n = A at h le

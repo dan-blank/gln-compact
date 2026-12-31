@@ -133,9 +133,6 @@ end Path.Joined
 theorem Box.isBox {X : Bool → Frames K n} (R : Box X) : IsBox (A := (X · |>.Y.nets)) (d := (X · |>.dim)) (X · |>.rep) R.rep := fun _ _ _ m => by
   ext v z; exact (R.act_pure m v z.1 z.2).trans (boxMap_apply ..).symm
 
-theorem Box.nonempty_of_plain {X : Bool → Frames K n} (h : ∀ c, IsPlain (X c).sites (X c).cut.parts (X c).rep) (apart : Disjoint (X true).sites (X false).sites) : Nonempty (Box X) :=
-  let ⟨ρ, k⟩ := exists_box (d := (X · |>.dim)) h apart; ⟨ρ, k.adic h, fun m v p q => congr($(k m) v (p, q)).trans (boxMap_apply ..)⟩
-
 theorem Box.two_of_joined {X : Bool → Frames K n} {U U' : Bool → _} {p : ∀ c, (X c).Path (U c) j} {O : ∀ c, (X c).Other K'} (J : ∀ c, (p c).Joined (O c) u j' (U' c))
     {R' : Box (O · |>.frames)} (R : Box X) (apart : Disjoint (U' true ∪ (p true).sites) (U' false ∪ (p false).sites))
     (h : R'.Two 𝒰 e big (J true).path (J false).path x) : R.Two 𝒰 e big (p true) (p false) x := h.mono <| by

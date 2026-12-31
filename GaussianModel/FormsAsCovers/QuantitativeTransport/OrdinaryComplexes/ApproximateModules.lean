@@ -98,10 +98,6 @@ theorem right (h : Within W φ (rows j Z)) : IsExt X Y Z → Within W (φ + fun 
 
 end Within
 
-theorem near_iff [Module ℝ G] {Δ ε} : Near (𝔸 := 𝔸) W Δ ε M ↔ ∃ φ, Within W φ M ∧ ∀ a ∈ Δ, φ ((a : ℝ) • 𝔸.h) ≤ ε := by
-  simp only [Near, len_kernel, len_cokernel]
-  exact ⟨fun ⟨Z, N, p, i, o, h⟩ => ⟨_, ⟨Z, N, p, i, o, fun _ => le_rfl⟩, h⟩, fun ⟨_, ⟨Z, N, p, i, o, h⟩, k⟩ => ⟨Z, N, p, i, o, fun a m => (h _).trans (k a m)⟩⟩
-
 variable {A A' : GrMod 𝒜 (ModuleCat.{0} R)}
 
 def HasRows : ObjectProperty (GrMod 𝒜 (ModuleCat.{0} R)) := fun A => ∀ a, elen (A.obj a) ≠ ⊤

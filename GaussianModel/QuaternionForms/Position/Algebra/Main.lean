@@ -1,6 +1,5 @@
 import GaussianModel.QuaternionForms.Position.Algebra.TwoVariableElements
 import GaussianModel.QuaternionForms.Position.QuotientsAndSubgroups.Quotient
-import GaussianModel.QuaternionForms.Threefold.Subalgebra
 
 noncomputable section
 namespace QuaternionForms
@@ -146,52 +145,6 @@ theorem real (ψ : F' →ᵥ F) (fixed : ∀ γ ∈ inertia D, ∀ a, S γ (ψ a
   simp at a b
   refine (θ.commutes _).trans ?_
   ext <;> simp <;> linarith [a.1, a.2, b.1, b.2]
-
-theorem complex [VComplete F'] {S' : Scaling F' D'} (Δ' : Disc S') {ψ : F' →ᵥ F} {π : ScaledHom D D'} (q : S.IsQuot S' ψ.int π)
-    (e : Z.image (π : D →* D').ker = Spin.circle) : Nonempty ((Pt.ground F').algebra ≃ₐ[ℝ] ℂ) := by
-  have top : (Pt.ground F').algebra ≠ ⊤ := fun t => by
-    obtain ⟨θ, h⟩ := o.exists_commute r ψ
-    obtain ⟨γ, (k : π γ = 1), m⟩ := Z.mem_image.1 (e.ge (Spin.mem_circle (q := GaussianFoundations.Lie.S3.I) |>.2 ⟨rfl, rfl⟩))
-    have := congr($((h γ (by simp [← π.pos_map, k]) (NHom.ext (by simp [q.comm, k])) (θ.symm GaussianFoundations.Lie.S3.J) (by simp [t])).eq).imK)
-    simp only [(Z.mem_graph_of_bot r.bot).1 m, θ.apply_symm_apply, imK_mul] at this
-    norm_num at this
-  suffices bot : (Pt.ground F').algebra ≠ ⊥ from ((Threefold.subalgebra_cases _).resolve_left fun ⟨e⟩ =>
-    bot (Subalgebra.eq_bot_of_finrank_one (by simpa using e.toLinearEquiv.finrank_eq))).resolve_right fun ⟨e⟩ =>
-      top (Algebra.toSubmodule_eq_top.1 (Submodule.eq_top_of_finrank_eq e.toLinearEquiv.finrank_eq))
-  intro bot
-  have inj : Injective ψ.int := fun a b e => 𝒪.ext (ψ.toOpHom.injective (congrArg 𝒪.val e))
-  obtain ⟨c, const⟩ : ∃ c : Const F →ᵣ 𝒪 F', ∀ a, ψ.int (c a) = 𝒪.ofConst F a := by
-    choose c h using fun a => q.fixed (a := 𝒪.ofConst F a) (by simp)
-    exact ⟨⟨⟨⟨⟨c, inj (by simp [h])⟩, fun _ _ => inj (by simp [h])⟩, inj (by simp [h]), fun _ _ => inj (by simp [h])⟩, fun _ _ => inj (by simp [h])⟩, h⟩
-  obtain ⟨R, _, d, ⟨V⟩⟩ := exists_vars (𝒪.ofConst F)
-  obtain ⟨R', _, d', ⟨V'⟩⟩ := exists_vars c
-  obtain ⟨χ, k, θ, C, ne, main⟩ := exists_spread o r V
-  obtain ⟨φ, alg, var⟩ := V'.exists_lift (V.alg.comp ψ.int) V.var (by simp [const])
-  let x : Bool → Point (V'.alg.comp (𝒪.ofConst F')) := fun i => ⟨cond i ((V'.var (.inr ())).hom.comp ψ.int) V'.alg, fun a => by
-    obtain ⟨b, h⟩ : ∃ b, ψ.int (𝒪.ofConst F' a) = 𝒪.ofConst F b := ⟨.mk _ (q.const a), rfl⟩
-    cases i; · rfl
-    simp only [cond, NHom.comp_apply]
-    rw [h, Point.const, inj (h.trans (const _).symm), V'.alg_const]⟩
-  have down {p a} (s : Second Δ Z V p a) : Δ'.PlacesAt (Z.push π q.surjective) x (p.comap φ) (cond · a 1) := Disc.placesAt_comap.2 <| by
-    simpa using s.covers (x := fun i => ((x i).map φ).map p.hom) Δ' q.nearQuot (by rintro (_ | _) <;> simp [x, alg, var])
-  have cf : Continuous fun p : S3 => part 1 (Spin.hopf p.1) := by fun_prop
-  obtain ⟨g, cg, reads⟩ := exists_reads (Δ := Δ) (Z := Z) (V := V) k φ cf fun p p' τ τ' u u' a b h => by
-    have a := down a
-    have b := h ▸ down b
-    obtain rfl : τ = τ' := neg_injective <| Real.exp_injective <|
-      (norm_place τ u).symm.trans ((congrArg (· ^ 2) ((a.norm_eq true).trans (b.norm_eq true).symm)).trans (norm_place τ' u'))
-    have := congrFun (a.density_eq b true false) 1
-    simp only [(Supplement.rep_one _).density, inv_one, mul_one, Shape.push_H, e, newton_circle, inv_inj, enorm_eq_iff_norm_eq, cond] at this
-    have := congr($this ^ 2)
-    simp only [norm_sub_sq_real, Spin.norm_hopf, norm_place, add_left_inj, sub_right_inj] at this
-    have i (w : ℍ) : inner ℝ w (Spin.hopf 1) = part 1 w := by simp only [Spin.hopf, one_mul, star_one, mul_one, inner_def, re_mul, re_star, imI_star, imJ_star, imK_star]; simp [part_apply]
-    simpa [i, place, Spin.hopf_smul] using this
-  have val := main GaussianFoundations.Lie.S3.I (by fun_prop) cf reads
-  obtain ⟨t, h⟩ := bot.le (show element Δ Z V' (.ground F') χ g GaussianFoundations.Lie.S3.I ∈ _ from Variety.Ω_mem _)
-  rw [← element_map (y := .ground F') (y' := .ground F) o r k cg V const alg var (ψ.pt_comp (.id _)), ← h] at val
-  have := eq_zero_of_spread (part 1) (q := GaussianFoundations.Lie.S3.I) (mul_left_cancel₀ ne (((part 1).map_smul ..).symm.trans ((congrArg (part 1) val).symm.trans (by
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.ofId_apply, AlgEquiv.commutes]; simp [part_apply]))))
-  simp [part_apply] at this
 
 end PreDisc.Obeys
 end QuaternionForms

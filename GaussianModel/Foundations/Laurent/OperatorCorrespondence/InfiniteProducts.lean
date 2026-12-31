@@ -114,12 +114,6 @@ theorem HasProducts.of_galois {F : SubField L} (h : HasProducts K) (g : IsGalois
 theorem hasProducts_range (σ : SitedFieldEmbedding L L') : HasProducts σ.range ↔ Products L := (hasProducts_image σ).trans ⟨.mk, (·.1)⟩
 theorem HasProducts.lin (h : HasProducts K) : Products K.lin := (hasProducts_range K.incl).1 (by simpa)
 
-theorem HasProducts.of_algebraic (h : HasProducts K) : IsAlgebraicExt K N → HasProducts N := fun ⟨l, _, _, _, j, _, g, m⟩ =>
-  (hasProducts_image j).1 (((hasProducts_image j).2 h).of_galois g (by simpa) m)
-
-theorem Products.of_galois [Complete L'] [Products L] (σ : SitedFieldEmbedding L L') (g : σ.range.IsGalois) : Products L' :=
-  ⟨((hasProducts_range σ).2 ‹_›).of_galois g.top le_top le_rfl⟩
-
 omit [Complete L] in
 theorem exchanges_generated {I : Type*} [Nonempty I] {x : I → Op L} (c : ∀ (g : Sym) i, g • x i ∈ Set.range x)
     (h : ∀ (g : Sym) (T : Set Site) (i : ℕ → I), T.Countable → (∀ s ∈ T, g s = s) →

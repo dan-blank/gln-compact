@@ -85,32 +85,6 @@ theorem van_sum {s : Finset α} {J : α → Ω.Place → ℝ} (h : ∀ a ∈ s, 
     filter_upwards [this] with v e
     exact or_iff_not_imp_left.2 fun z => by rw [Finset.sum_apply]; exact Finset.sum_eq_zero fun b m => (e b m).resolve_left z
 
-theorem lenTo_image_bounds (b : Bdl K) (b' : Bdl A) (v : Ω.Place) {x y : ℝ} (p : 0 ≤ x) (l : x ≤ y) :
-    lenTo (sheaf K ⊔ sheaf A) v y - lenTo (sheaf A) v y - (lenTo (sheaf K ⊔ sheaf A) v x - lenTo (sheaf A) v x) ∈ Icc 0 (exc K A * (y - x)) := by
-  have h₁ := lenTo_sub_le_rk (sheaf K ⊔ sheaf A) v l
-  have h₂ := le_lenTo_sub (sheaf K ⊔ sheaf A) v p l
-  have h₃ := tail_anti (le_sup_right : sheaf A ≤ sheaf K ⊔ sheaf A) v x
-  rw [tail_sheaf, sheafCorank, sat_sheaf b'] at h₃
-  rw [Hom.map_sup, sat_sheaf b, sat_sheaf b'] at h₁
-  rw [lenTo_sheaf b' v p, lenTo_sheaf b' v (p.trans l), exc]
-  constructor <;> nlinarith
-
-theorem van_le_add (h : IsIdeal J) (h' : IsIdeal J') (b : Bdl K) (b' : Bdl A) :
-    van J' K A ≤ van J K A + exc K A * ∫ v, max (J' v - J v) 0 := by
-  have i {J : Ω.Place → ℝ} (h : IsIdeal J) : Integrable fun v => lenTo (sheaf K ⊔ sheaf A) v (J v) - lenTo (sheaf A) v (J v) :=
-    (integrable_lenTo _ h.1).sub (integrable_lenTo _ h.1)
-  have j : Integrable fun v => exc K A * max (J' v - J v) 0 := ((h'.1.sub h.1).pos_part).const_mul _
-  rw [van, van, lenMod_sub h.1, lenMod_sub h'.1, ← integral_const_mul, ← integral_add (i h) j]
-  refine integral_mono_ae (i h') ((i h).add j) ?_
-  filter_upwards [h.2, h'.2] with v p p'
-  rcases le_total (J v) (J' v) with l | l
-  · rw [max_eq_left (by linarith)]; linarith [(lenTo_image_bounds b b' v p l).2]
-  · rw [max_eq_right (by linarith)]; linarith [(lenTo_image_bounds b b' v p' l).1]
-
-theorem van_mono_ideal (h : IsIdeal J) (h' : IsIdeal J') (l : J' ≤ᵐ[volume] J) (b : Bdl K) (b' : Bdl A) : van J' K A ≤ van J K A := by
-  have : ∫ v, max (J' v - J v) 0 = 0 := integral_eq_zero_of_ae (by filter_upwards [l] with v e; simpa using e)
-  simpa [this] using van_le_add h h' b b'
-
 theorem liouville (h : IsIdeal J) (b : Bdl K) (b' : Bdl A) :
     exc K A * (∫ v, J v) + ht (K ⊔ A) + ht (K ⊓ A) ≤ ht K + ht A + van J K A := by
   have := ht_add_le_height h.1 (sheaf K ⊔ sheaf A)

@@ -59,7 +59,6 @@ theorem euler' (σ : k →+* k') (hσ : Bijective σ) (e : ∀ c, f.ring (algebr
 omit S
 variable {Y : Variety k} {f : Map Y X} [f.Linear] {N : Y.Mod}
 
-theorem h_eq (S : f.Same M N) (i : ℕ) (g : X.G) : N.h i (f.deg g) = M.h i g := S.h_eq' (.id k) bijective_id Linear.commutes i g
 theorem euler (S : f.Same M N) (g : X.G) : N.euler (f.deg g) = M.euler g := S.euler' (.id k) bijective_id Linear.commutes g
 
 end Same
@@ -76,8 +75,6 @@ theorem same_cut : (X.cutMap I).Same (X.O.quot I) (X.cut I).O :=
 variable {X}
 
 theorem good_cut : (X.cut I).O.Good g ↔ (X.O.quot I).Good g := (X.same_cut I).good
-theorem H_cut_eq_bot : ((X.cut I).O.H i).deg g = ⊥ ↔ ((X.O.quot I).H i).deg g = ⊥ := (X.same_cut I).H_eq_bot
-theorem h_cut (i : ℕ) (g : X.G) : (X.cut I).O.h i g = (X.O.quot I).h i g := (X.same_cut I).h_eq i g
 theorem euler_cut (g : X.G) : (X.cut I).O.euler g = (X.O.quot I).euler g := (X.same_cut I).euler g
 
 theorem Mod.same_cut (M : X.Mod) : (X.cutMap I).Same (M.modIdeal I) ((X.cutMap I).pull M) := by

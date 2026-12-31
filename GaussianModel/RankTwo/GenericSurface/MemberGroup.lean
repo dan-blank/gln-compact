@@ -67,7 +67,5 @@ def move : ℝ := Lattices.move m.g + (‖m.leg 0‖ + ‖m.leg 1‖)
 
 theorem skew_nonneg : 0 ≤ m.skew := abs_nonneg _
 theorem size_pos : 0 < m.size := mul_pos (add_pos (m.pos 0) (m.pos 1)) (by linarith [m.skew_nonneg])
-theorem move_nonneg : 0 ≤ m.move := add_nonneg (Lattices.move_nonneg _) (by positivity)
-
 end Member
 end RankTwoForms

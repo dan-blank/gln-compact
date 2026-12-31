@@ -81,9 +81,6 @@ theorem Factor.Follows.taylor (u : F.Follows δ U A) (v : F.Follows δ' V B) (a 
   exact ⟨le_of_tendsto_of_tendsto (((b.tendsto_rk_huge ξ).const_sub _).sub_const _) t (r.mono fun _ h => le_trans (by dsimp only; gcongr) h.1),
     le_of_tendsto_of_tendsto t (((a.tendsto_rk_huge ξ).sub_const _).add_const _) (r.mono fun _ h => h.2.trans (by dsimp only; gcongr))⟩
 
-omit [Sheaves L] [Places L] [Q.Crossings] in
-private theorem genericRank_const : grk (fun _ => X) = rk X := tendsto_const_nhds.limUnder_eq
-
 theorem Factor.Follows.jets_le_taylor (u : F.Follows δ U A) (a : Q.IsFn P A) (o : ∀ t, On F.sitesᶜ (A t)) (e : 0 < ε) :
     ∀ᶠ ℓ in 𝓝[>] 0, ∀ ξ θ X, 0 < θ → ℓ * θ < F.width → On F.sitesᶜ X → F.jets (strip ξ ℓ θ) U X ≤ δ + ε + Q.taylor (θ * exp ξ.1) ξ A fun _ => X := by
   obtain ⟨η, ⟨e, half⟩, l : _ ≤ _⟩ := (Eventually.and (Ioc_mem_nhdsGT one_half_pos) (nhdsWithin_le_nhds
@@ -169,10 +166,6 @@ theorem taylor_le_card : Q.taylor θ ξ A B ≤ Nat.card ι := le_of_tendsto' (a
 theorem taylor_mono_depth (l : θ ≤ θ') : Q.taylor θ ξ A B ≤ Q.taylor θ' ξ A B :=
   le_of_tendsto_of_tendsto' (a.tendsto_huge b p ξ) (a.tendsto_huge b (p.trans_le l) ξ) fun _ => Q.reductionRankModulo_mono_depth _ _ l
 
-theorem taylor_le_add_depth (q : 0 < θ') : Q.taylor θ' ξ A B ≤ Q.taylor θ ξ A B + |θ' - θ| / θ' * genericExcess A B :=
-  le_of_tendsto_of_tendsto' (a.tendsto_huge b q ξ) ((a.tendsto_huge b p ξ).add (((a.tendsto_excess₂ b).comp (Q.tendsto_leg ξ)).const_mul _))
-    fun _ => Q.reductionRankModulo_le_add_depth _ _ p.le q
-
 theorem taylor_swap : Q.taylor θ ξ B A = Q.taylor θ ξ A B + grk B - grk A :=
   tendsto_nhds_unique_of_eventuallyEq (b.tendsto_huge a p ξ) (((a.tendsto_huge b p ξ).add (b.tendsto_rk_huge ξ)).sub (a.tendsto_rk_huge ξ))
     (Q.eventually_unit.mono fun _ u => Q.reductionRankModulo_swap _ _ u p)
@@ -183,10 +176,6 @@ theorem taylor_triangle (c : Q.IsFn P'' C) : Q.taylor θ ξ A C ≤ Q.taylor θ 
 theorem taylor_mono {A' B' : Posn → L.Sub ι} (a' : Q.IsFn ⊤ A') (b' : Q.IsFn ⊤ B') (l : ∀ t, A t ≤ A' t) (k : ∀ t, B' t ≤ B t) :
     Q.taylor θ ξ A B ≤ Q.taylor θ ξ A' B' :=
   le_of_tendsto_of_tendsto' (a.tendsto_huge b p ξ) (a'.tendsto_huge b' p ξ) fun _ => Q.reductionRankModulo_mono _ _ (l _) (k _)
-
-theorem taylor_prod {A' B' : Posn → L.Sub κ} (a' : Q.IsFn ⊤ A') (b' : Q.IsFn ⊤ B') :
-    Q.taylor θ ξ (fun t => (A t).prod (A' t)) (fun t => (B t).prod (B' t)) = Q.taylor θ ξ A B + Q.taylor θ ξ A' B' :=
-  Tendsto.limUnder_eq (by simpa using (a.tendsto_huge b p ξ).add (a'.tendsto_huge b' p ξ))
 
 theorem taylor_sup_pow {K : Posn → L.Sub Unit} (k : Q.IsFn P'' K) (oa : ∀ t, On Sᶜ (A t)) (ob : ∀ t, On Sᶜ (B t)) (o : ∀ t, On S (K t)) :
     Q.taylor θ ξ (fun t => A t ⊔ (K t).pow ι) (fun t => B t ⊔ (K t).pow ι) = (1 - grk K) * Q.taylor θ ξ A B :=
@@ -202,14 +191,6 @@ theorem taylor_sup_le (X Y) : Q.taylor θ ξ (fun _ => X ⊔ Y) A ≤ Q.taylor �
   have t (X : L.Sub ι) := (IsFn.const (P := ⊤) (X := X) trivial).tendsto_huge a p ξ
   (le_of_tendsto_of_tendsto' (t _) (((t X).add (t Y)).add (Q.tendsto_loss (P := ⊤) trivial trivial p)) fun _ => reductionRankModulo_sup_le ..).trans_eq (add_zero _)
 
-theorem taylor_inf_le (X Y) : (Q.taylor θ ξ A fun _ => X ⊓ Y) ≤ (Q.taylor θ ξ A fun _ => X) + Q.taylor θ ξ A fun _ => Y :=
-  have t (X : L.Sub ι) := a.tendsto_huge (.const (P := ⊤) (X := X) trivial) p ξ
-  (le_of_tendsto_of_tendsto' (t _) (((t X).add (t Y)).add (Q.tendsto_loss (P := ⊤) trivial trivial p)) fun _ => reductionRankModulo_inf_le ..).trans_eq (add_zero _)
-
-theorem taylor_map_le (f : Mat ι κ) (X : L.Sub ι) : (Q.taylor θ ξ (fun _ => X.map f) fun t => (A t).map f) ≤ Q.taylor θ ξ (fun _ => X) A :=
-  (le_of_tendsto_of_tendsto' ((IsFn.const (P := ⊤) trivial).tendsto_huge (a.toTop.map f) p ξ)
-    (((IsFn.const (P := ⊤) trivial).tendsto_huge a p ξ).add (Q.tendsto_loss (P := ⊤) trivial trivial p)) fun _ => reductionRankModulo_map_le ..).trans_eq (add_zero _)
-
 omit p
 variable (q : 0 < h)
 include q
@@ -217,13 +198,6 @@ include q
 theorem drift_nonneg (t) : 0 ≤ Q.drift h A t :=
   have c := IsFn.const (Q := Q) (P := ⊤) (X := A t) trivial
   add_nonneg (a.taylor_nonneg c (by positivity)) (c.taylor_nonneg a (by positivity))
-
-theorem drift_mono {h'} (l : h ≤ h') (t) : Q.drift h A t ≤ Q.drift h' A t :=
-  have c := IsFn.const (Q := Q) (P := ⊤) (X := A t) trivial
-  add_le_add (a.taylor_mono_depth c (by positivity) (by gcongr)) (c.taylor_mono_depth a (by positivity) (by gcongr))
-
-theorem drift_eq (t) : Q.drift h A t = 2 * (Q.taylor (h * exp t.1) t A fun _ => A t) + rk (A t) - grk A := by
-  rw [drift, a.taylor_swap (.const (P := ⊤) trivial) (by positivity), genericRank_const]; ring
 
 end IsFn
 end RankTwoForms.Square

@@ -142,11 +142,6 @@ instance (τ : F ⟶ F') [NatTrans.CommShift τ ℤ] : NatTrans.CommShift (desce
   rw [commShiftIso_comp_hom_app, commShiftIso_comp_hom_app, Category.assoc] at this
   exact (cancel_epi ((descend 𝔸 𝔸' F).map (((𝔸.LargeLocalisation R).commShiftIso n).hom.app K))).1 (this.trans (NatTrans.naturality_assoc (descendMap 𝔸 𝔸' τ) _ _).symm)⟩
 
-def descendAdj {U : GradedHomotopyCategory 𝒜' R' ⥤ GradedHomotopyCategory 𝒜 R} [U.CommShift ℤ] [U.IsTriangulated] [KeepsNull 𝔸' 𝔸 U] (a : F ⊣ U) :
-    descend 𝔸 𝔸' F ⊣ descend 𝔸' 𝔸 U :=
-  letI : CatCommSq F (𝔸.LargeLocalisation R) (𝔸'.LargeLocalisation R') (descend 𝔸 𝔸' F) := ⟨(descendIso ..).symm⟩
-  letI : CatCommSq U (𝔸'.LargeLocalisation R') (𝔸.LargeLocalisation R) (descend 𝔸' 𝔸 U) := ⟨(descendIso ..).symm⟩
-  a.localization (𝔸.LargeLocalisation R) (𝔸.null R).trW (𝔸'.LargeLocalisation R') (𝔸'.null R').trW _ _
 end
 
 attribute [irreducible] descend

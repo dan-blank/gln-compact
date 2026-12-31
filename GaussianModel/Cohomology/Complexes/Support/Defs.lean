@@ -23,9 +23,6 @@ theorem mem_idealOf (s : X.Form) : s.val ∈ idealOf f ↔ f.ring s.val = 0 :=
   ⟨fun (h : structureSheafUnit f s.val = 0) => by rw [← fromPush_structureSheafUnit, h, map_zero],
     fun h => f.push_eq ((structureSheafUnit f).map_mem s.mem) (zero_mem _) (by rw [fromPush_structureSheafUnit, h, map_zero])⟩
 
-theorem range_subset_zeros : Set.range f.pt ⊆ X.zeros (idealOf f) := Set.range_subset_iff.2 fun _ =>
-  le_of_forms fun s h => (f.mem_pt s.mem).2 ((mem_idealOf f s).1 h ▸ zero_mem _)
-
 theorem Immersion.of_surjective [f.Affine] (h : Surjective f.ring) (b : Bijective f.deg) : Immersion f where
   deg := b.2
   null := (Submodule.mkQ_surjective _).forall.2 fun y _ _ => ⟨0, by

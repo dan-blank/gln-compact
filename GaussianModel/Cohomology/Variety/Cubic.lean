@@ -47,9 +47,6 @@ theorem res_eq_zero {p} : res W p = 0 ↔ W.toProjective.polynomial ∣ p := Ide
 theorem irr_le {P : Ideal (MvPolynomial (Fin 3) k)} : (space k (Fin 3)).irr ≤ P ↔ ∀ i, X i ∈ P :=
   show ∏ _ : Unit, Ideal.span (X '' .univ) ≤ P ↔ _ by simp [Ideal.span_le, Set.range_subset_iff]
 
-theorem exists_coord (x : (cubic W).Point) : ∃ i, res W (X i) ∉ x.ideal :=
-  not_forall.1 ((irr_le (P := x.ideal.comap (res W))).not.1 (((space k (Fin 3)).cutMap _).irr_not_le x))
-
 def originCoords : (cubic W).Coords k where
   eval := Ideal.Quotient.liftₐ (.span {W.toProjective.polynomial}) (aeval ![0, 1, 0])
     ((Ideal.span_singleton_le_iff_mem (RingHom.ker (aeval (R := k) (S₁ := k) ![0, 1, 0]))).2 equation_zero)

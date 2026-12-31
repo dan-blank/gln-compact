@@ -60,12 +60,6 @@ theorem map_altSum {B' F : Type*} [AddCommGroup B'] [FunLike F B B'] [AddMonoidH
   rw [altSum_eq_sum h, altSum_eq_sum (N := N) fun n c => by rw [h n c, map_zero]]
   simp only [map_sum, map_zsmul]
 
-theorem altSum_add (h : ∀ᶠ n in atTop, l (H n) = 0) (h' : ∀ᶠ n in atTop, l' (H n) = 0) :
-    altSum (fun V => l V + l' V) H = altSum l H + altSum l' H := by
-  obtain ⟨N, h⟩ := eventually_atTop.1 (h.and h')
-  rw [altSum_eq_sum fun n c => (h n c).1, altSum_eq_sum fun n c => (h n c).2, altSum_eq_sum (N := N) fun n c => by simp [h n c]]
-  simp only [smul_add, Finset.sum_add_distrib]
-
 theorem FinOn.zero (h : FinOn S H) (hl : IsAdditive U l) : ∀ᶠ n in atTop, l (H n) = 0 := h.null.mono fun _ => hl.null
 theorem FinOn.mono (h : FinOn S H) (le : S ⊆ U) : FinOn U H := ⟨fun n => (h.each n).mono le, h.null⟩
 
@@ -167,8 +161,6 @@ theorem nonempty_iso_map (K : X.Chain) (F : X.Mod ⥤ Y.Mod) [F.PreservesZeroMor
   refine (K.map F).toH_eq_zero.trans (.trans (exists_congr fun m => ?_) (h d (K.toH n) (LinearMap.exact_map_mkQ_range _) z).symm)
   rw [← inj.eq_iff, ← comp]; rfl
 
-theorem supp_H (n : ℕ) : X.supp (K.H n) ⊆ X.supp (K.obj n) := (supp_subset_of_surjective _ (K.toH_surjective n)).trans (supp_sub _)
-
 theorem disjoint_H {n : ℕ} : Disjoint U (X.supp (K.H (n + 1))) ↔ X.ExactOn U (K.d (n + 1)).hom (K.d n).hom :=
   ((exactOn_iff_surjOn (K.dd n)).trans surjOn_iff_disjoint).symm
 
@@ -237,7 +229,6 @@ theorem Resolves.null {e : K.obj 0 ⟶ V} (h : K.Resolves e .univ) (n : ℕ) : X
 variable [IsNoetherianRing X.A]
 
 theorem on_H {n : ℕ} (h : (K.obj n).IsCoherentSupportedIn S) : (K.H n).IsCoherentSupportedIn S := (h.sub _).of_surjective _ (K.toH_surjective n)
-theorem coherent_H {n : ℕ} (h : X.Coherent (K.obj n)) : X.Coherent (K.H n) := (on_H ⟨h, le_rfl⟩).coherent
 theorem finOn_H (h : FinOn S K.obj) : FinOn S K.H := ⟨fun n => on_H (h.each n), h.null.mono fun _ z => (on_H (.of_null z)).null⟩
 
 theorem altSum_H (hl : IsAdditive S l) (h : FinOn S K.obj) : altSum l K.H = altSum l K.obj := by
@@ -253,10 +244,6 @@ theorem altSum_H (hl : IsAdditive S l) (h : FinOn S K.obj) : altSum l K.H = altS
   obtain ⟨N, z⟩ := eventually_atTop.1 (h.null.and ((finOn_H h).zero hl))
   rw [altSum_eq_sum (N := N + 1) fun n _ => (z n (by omega)).2, altSum_eq_sum (N := N + 1) fun n _ => hl.null (z n (by omega)).1, e,
     hl.null ((z N le_rfl).1.of_injective _ (s.short N).inj), smul_zero, add_zero]
-
-theorem Resolves.finOn {e : K.obj 0 ⟶ V} (h : K.Resolves e .univ) (hV : V.IsCoherentSupportedIn S) : FinOn S K.H :=
-  ⟨by rintro (_ | n); exacts [h.like.symm.on hV, .of_null (h.null n)],
-    eventually_atTop.2 ⟨1, by rintro (_ | n) c; exacts [absurd c (by simp), h.null n]⟩⟩
 
 theorem Resolves.altSum_eq {e : K.obj 0 ⟶ V} (h : K.Resolves e .univ) (hl : IsAdditive S l) (hV : V.IsCoherentSupportedIn S) : altSum l K.H = l V :=
   (altSum_eq_first fun n => hl.null (h.null n)).trans (h.like.symm.apply_eq hl hV).symm

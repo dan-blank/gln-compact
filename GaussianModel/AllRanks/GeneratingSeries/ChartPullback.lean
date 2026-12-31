@@ -66,9 +66,6 @@ theorem linear_pull : IsLinearMap ℂ (pullTest (k := k) d) := by
 
 def leftGL : GL (Fin n) Zhat →* GL (Fin n) 𝔸 := .mk' (fun l => joinGL 1 (.map Zhat.subtype l)) fun _ _ => by rw [joinGL_mul, map_mul, mul_one]
 
-theorem level_left (h : Ψ.level ∣ M) (l) : (slide (leftGL l) 1 Ψ).level ∣ M := by
-  simpa using (within_one (γ := leftGL l) ⟨l, rfl⟩).level_slide (within_one (γ := 1) (by simp)) h
-
 def IsLift {N : Window} (U : Chart n N) (l : GL (Fin n) Zhat) : Prop := U.datum = .clean (.map N.residue l)
 
 theorem exists_isLift {N : Window} {U : Chart n N} (h : U.datum.Clean) : ∃ l, IsLift U l :=
@@ -98,11 +95,6 @@ theorem pull_sheet (s : U'.IsSheet U) (v : Ψ.level ∣ M) : pullTest U'.datum �
 
 theorem chartTestFunction_sheet (s : U'.IsSheet U) (v : Ψ.level ∣ M) : chartTestFunction U' Ψ = chartTestFunction U Ψ :=
   (exists_isLift s.clean).elim fun _ e => (e.sheet (v.trans s.divides.den)).trans ((e.base s).sheet v).symm
-
-theorem chartTestFunction_slide (s : U'.IsSheet U) (v : Ψ.level ∣ M) {γ} (v' : (slide 1 γ (pullTest U.datum Ψ)).level ∣ M') :
-    chartTestFunction U' (slide 1 γ (pullTest U.datum Ψ)) = slide 1 γ Ψ := by
-  obtain ⟨l, e⟩ := exists_isLift s.clean
-  rw [e.sheet v', (e.base s).pull v]; simp [slide_slide]
 
 theorem sum_sheets_sheets {A : Type} [AddCommMonoid A] (a : M ∣ M') (b : M' ∣ M'') (U : Chart n (.sym M)) (f : Chart n (.sym M'') → A) :
     ∑ U' ∈ U.sheets (.sym M'), ∑ U'' ∈ U'.sheets (.sym M''), f U'' = ∑ U'' ∈ U.sheets (.sym M''), f U'' := by

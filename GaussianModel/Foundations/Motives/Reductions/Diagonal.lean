@@ -24,8 +24,6 @@ theorem diagMap_app (m : Mat ι κ) (x : ι → L.M) : diagMap κ f (m.app x) = 
 theorem hasMap_diagMap {f : L.Map Unit Unit} {P : Class L} (h : P.HasMap f) : P.HasMap (diagMap ι f) :=
   .comp (.ofMat _) (h.right.comp (.ofMat _))
 
-theorem onMap_diagMap (φ : Hom L L') : φ.onMap (diagMap ι f) = diagMap ι (φ.onMap f) := by simp [diagMap]
-
 def diagHom : Hom L L := .mk' (fun X => (diagMap _ u⁻¹.1).preimage X) (fun _ _ => preimage_inf ..)
   (fun m X => Lin.Sub.ext fun y => by
     simp only [mem_preimage, mem_map]

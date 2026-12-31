@@ -71,9 +71,6 @@ omit P in
 theorem continuous_share₂ (Λ) : Continuous fun p : V n × V n => J.share₂ J' η Λ p.1 p.2 :=
   (((continuous_lenQuot_left η Λ).comp (J.continuous_K.fst'.sup J'.continuous_K.snd')).div_const _).div_const _
 theorem share_nonneg (Λ a) : 0 ≤ J.share η Λ a := div_nonneg length_nonneg J.unit_pos.le
-omit P in
-theorem share₂_comm (Λ a b) : J.share₂ J' η Λ a b = J'.share₂ J η Λ b a := by rw [share₂, share₂, sup_comm, mul_comm]
-
 theorem excess_inf_eq_unit_mul_rk (o : On J.frame.sitesᶜ Z) (a) : exc (J.N ⊓ Z) (J.K a) = J.unit * rk Z := by
   have := rk_sup_add_inf (J.N ⊓ Z) (J.K a)
   rw [inf_right_comm, inf_eq_right.2 (J.K_le a), Indep.rk_inf ⟨_, J.on_N, o⟩, Indep.rk_inf ⟨_, J.on_K a, o⟩] at this

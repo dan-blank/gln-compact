@@ -59,9 +59,6 @@ theorem free_move (c : K →ₒ R) (J : Site ↪ Site) (h : R) : ∃ T : Set Sit
 theorem free_hom (c : K →ₒ R) (h : R) : ∃ T : Set Site, T.Countable ∧ ∀ t, Lies Tᶜ t → c t ⫫ h :=
   (exists_lies h).imp fun _ => .imp_right fun l _ o => c.apart (o.apart l disjoint_compl_left)
 
-variable (k F) in
-theorem isPair_self : @IsPair k k F F _ _ _ _ _ ⟨.id k⟩ (.id F) (emb k F).toRingHom := letI : Consts k k := ⟨.id k⟩; ⟨fun _ => rfl, free_hom _, fun _ => id⟩
-
 theorem IsFrame.beside {p : k} {z : F} (f : IsFrame ε p z) (a : F →+* R) {h : R} (o : a (emb k F p) ⫫ h) : Beside ‖p‖ (a z) h :=
   ⟨_, map_dvd a f.dvd, by simp, by simp [o.symm.rank_mul, mul_comm]⟩
 

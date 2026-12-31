@@ -42,10 +42,6 @@ theorem le_burden (g : IsGauge (constants Ω) ⊤ f) : ν⁻¹ * f Z ≤ burden 
 theorem burden_nonneg (g : IsGauge (constants Ω) ⊤ f) : 0 ≤ burden f ν Z a :=
   (mul_nonneg (inv_nonneg.2 (zero_le_one.trans h.one_le)) (g.nonneg Z)).trans (h.le_burden g)
 
-protected theorem perm (g) : Layer k ν (perm g Z) (perm g a) (perm g C) :=
-  ⟨by simpa using h.source, by simpa using h.bdl, by simpa [lt_iff_le_not_ge] using h.lt, by simpa using h.mem, by simpa using h.neutral,
-    isCompl_hom h.compl (perm g).toHom, h.one_le, by simpa using h.le_hull⟩
-
 end Layer
 
 theorem entropy_le_add (l : A ≤ B) (one : 1 ≤ ν) (h : ∀ u ≥ ν, hull A u ≤ hull B u + ν * (rk B - rk A)) :

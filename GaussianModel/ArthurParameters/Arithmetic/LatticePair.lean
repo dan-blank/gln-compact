@@ -193,10 +193,4 @@ theorem exists_pair [Field K₀] [Algebra K₀ K] (e : (n → K) ≃ₗ[K₀] Fi
   have _ := isLocal_extend O O₀ K₀ K this
   exact G.exists_pair_of_norms O e E D ne
 
-variable (K) in
-theorem exists_lattice (p : ℕ) [Fact p.Prime] [IsDomain O] [IsDiscreteValuationRing O] [Finite (IsLocalRing.ResidueField O)] [CharZero O]
-    [Algebra ℤ_[p] O] [Module.Finite ℤ_[p] O] [IsFractionRing O K] {c : O} (ne : c ≠ 0) :
-    ∃ Γ : Subgroup (GL n K), G.IsLattice O Γ ∧ IsDeep c Γ :=
-  let ⟨Γ, _, h, d⟩ := G.exists_pair O O (.funCongrLeft K K (Fintype.equivFin n).symm) p 0 ne; ⟨Γ, h.toIsLattice, d⟩
-
 end ArthurParameters.Chevalley

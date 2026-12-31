@@ -129,11 +129,6 @@ theorem ScalarPolynomialRing.exists_act [Nominal B] (ρ : Act A B) (x : σ → B
   refine ⟨χ.comp (lift φ q fun g i => w i (m.apply i) g).toAct, comp_toAct_apart p, by simpa, ?_, fun i => by simp [u, (m.apply i).fixed (fix (k i))]⟩
   convert e using 1; ext; simp
 
-theorem Act.commute_apply [Nominal B] (ρ : Act A B) {a b : A} (h : a ⫫ ρ) (k : a ⫫ ρ b) : Commute (ρ a) (ρ b) := by
-  obtain ⟨g, e, m⟩ := (apart_prod.2 ⟨h, k⟩).exists_away b
-  simp only [Prod.smul_mk, Prod.mk.injEq, smul_eq_iff] at e
-  exact MulAction.injective g (by simpa only [smul_mul', e] using (m.comm.map ρ).eq)
-
 theorem Act.exists_algebra [HasConst Q] (ρ : Act A Q) (h : ρ ⫫ z) :
     ∃ (R : Type) (_ : NRing R) (χ : Act R Q) (φ : A →ᵣ R) (j : Q →ᵣ R), χ ⫫ z ∧ χ 1 = ρ 1 ∧ Injective χ ∧ j.Serves ∧ φ.range ⊔ j.range = ⊤ ∧
       (χ.comp φ.toAct).Agrees ρ ∧ ∀ b, b ⫫ χ → χ (j b) = b * χ 1 := by

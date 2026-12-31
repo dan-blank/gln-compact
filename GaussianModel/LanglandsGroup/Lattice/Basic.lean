@@ -27,9 +27,6 @@ theorem excessLength_sub_le (p : 0 ≤ V) (l : V ≤ V') (X Y : L.Sub ι) : exce
   have := lenAt_sub_le (.fst + .snd) (X.prod Y) p l
   rw [← Lin.Sub.sup_eq_map] at this; simp only [excessLength, exc]; linarith
 
-theorem excessLength_add (h : V ⊓ V' = 0) (X Y : L.Sub ι) : excessLength (V + V') X Y = excessLength V X Y + excessLength V' X Y := by
-  simp only [excessLength, lenAt_add _ _ h, map_add]; ring
-
 theorem excessLength_sup_add_inf (V V' : L.Div) (X Y : L.Sub ι) : excessLength (V ⊔ V') X Y + excessLength (V ⊓ V') X Y = excessLength V X Y + excessLength V' X Y := by
   have := congrArg ddeg (inf_add_sup V V')
   simp only [excessLength, map_add] at this ⊢; linear_combination lenAt_sup_add_inf (.fst + .snd) (X.prod Y) V V' - rk Y * this

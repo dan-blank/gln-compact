@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Tests.FullNorm
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.DirectImageCommutes
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.Main
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.FarTests.DirectImage
 import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.DivisorEquations
@@ -133,47 +133,6 @@ theorem descends_euler {β} (k : (theoryOf H R Y).IsTest (fun _ => True) β ((th
   rw [map_one] at k
   exact ⟨Period.Local.euler, ⟨by intro _ _ _ e _ _ _; apply k.1 e <;> trivial, k.2, by intro _ _; apply k.3; trivial⟩, fun M _ => by
     rw [map_one]; exact (Period.Local.euler_ob_eq_chi.trans ((e.eulerChar_directImage m _ 0).trans (congrArg _ (map_zero _)))).symm⟩
-
-variable (d) in
-set_option maxHeartbeats 1600000 in
-theorem PullbackFormula.eventually_descends (Φ : PullbackFormula Z pr f σ) : ∀ᶠ H in polars P, ∀ {X : Summit.Model P d} (Y : X.Over) {z : Deg H}, Φ.Within (Deg H) → IsConvex z.1 → 0 ≤ z.1 → SeesOnly Y z (sharp pr) →
-    ∃ B, ∀ {P' : Type} [Divisors P'] (d' : ℕ) [NeZero d'] {ρ : P' → P} (k : Summit.Exact.Pulls ρ) (U), ∀ᶠ H' in polars P', ∀ {X' : Summit.Model P' d'} {Y' : X'.Over} (e : Link.Proper Y Y' ρ)
-      (m : H.1 ∘ ρ ∈ Deg H'), IsConvex (e.deg m z).1 → SeesOnly Y' (e.deg m z) (sharp (pr ∘ ρ)) → ∀ {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {β ξ ζ χ τ},
-        Descends (R := R) Z z e m β ζ χ → Doubles Y' (e.deg m z) (Φ.pull k U).1 ξ χ τ → Descends Z z e m (B * β) (ξ * ζ) (τ <| IsomorphismClass.out ·) := by
-  filter_upwards [Φ.exists_double d, Prime.Lift.First.isTest_double d Φ] with H terms tests X Y z has cz pz sees
-  have sees₀ := sees
-  obtain ⟨a, sum, terms⟩ := terms Y cz pz sees 1
-  refine (tests Y cz pz sees 1).imp fun B tests P' _ d' _ ρ k U => ?_
-  filter_upwards [polars_values (eventually_theories_of_rich (d := d') (term_unique (Ω := sharp (pr ∘ ρ)) (Φ.pull k U).1 (Φ.pull k U).eff.1 (Φ.pull k U).eff.2 le_rfl))]
-    with H' unique X' Y' e m cv sees R _ _ _ β ξ ζ χ τ ⟨χ₀, test, same'⟩ ⟨s', term', val⟩
-  let T := theoryOf H' R Y'
-  obtain ⟨s, term, bound, -⟩ := terms test
-  have pos : 0 ≤ (e.deg m z).1 := fun _ => pz _
-  have c := e.commutes R Z m
-  have mem {M : T.Ob} (k : Lives (Z ∘ ρ) Y' (e.deg m z) M) (g : Deg H') : Lives Z Y z (descent e m (T.twist g M)) := have k := k.twist cv pos g
-    ⟨Link.away_iso (e.isAway_directImage m has.1 Φ.eff.2 pz k.1 (by rw [LiesOn, isoClass_out]; exact k.2)) (FormsAsCovers.Tests.Cox.outIso _).symm, c.liesOn has.1 Φ.eff.2 k.2 k.2⟩
-  have same {ξ χ χ' M} (e : ∀ g : Deg H', χ (T.twist g M) = χ' (T.twist g M)) : T.op ξ χ M = T.op ξ χ' M := by rw [op_derive, op_derive, funext e]
-  have next (l) : IsTerm (Φ.pull k U).1 T (Lives (Z ∘ ρ) Y' (e.deg m z)) (T.op ξ χ) l (T.op (ξ * ζ) (s l <| descent e m ·)) := by
-    refine ⟨fun _ _ _ t x y z => ?_, fun x M live o => ?_⟩
-    · rw [op_derive, op_derive, op_derive, ← Pi.add_apply, ← map_add]
-      exact congrArg (Fibres.derive H' _ _ · 0) (funext fun g => (term l).1 (c.ext (T.ext_twist _ t) (x.twist cv pos _).2 (z.twist cv pos _).2) (mem x _) (mem y _) (mem z _))
-    refine (same (χ' := T.op ((Φ.pull k U).ζ l x) (χ₀ <| descent e m ·)) fun g => ((term l).2 x _ (mem live _)
-      (c.liesOn (has.2 l x).1 (Φ.div l x).2 (live.twist cv pos _).2 (o.imp fun _ => T.kills_twist _))).trans (by
-        rw [map_one, ← MvPolynomial.rename_id_apply (Φ.ζ l x)]
-        exact op_along c (Lives.thick (Z := Z ∘ ρ) cv pos sees) (Lives.thick cz pz sees₀) (fun M k => ⟨k.2, T.twist_zero M ▸ mem k 0⟩) (has.2 l x).2 test.1 _ (live.twist cv pos g))).trans ?_
-    rw [← Tests.Sheaves.op_mul, mul_comm, ← mul_assoc, Tests.Sheaves.op_mul, ← Tests.Sheaves.op_mul (χ := χ)]
-    exact same fun g => (same' _ (live.twist cv pos _)).symm
-  refine ⟨_, (tests test).2 (fun E => ∑' l, s l (ob E)) ⟨s, term, fun _ _ _ => rfl⟩, fun M live => ?_⟩
-  refine (val _ live.1 (by rw [isoClass_out]; exact live.2)).trans ?_
-  simp only [isoClass_out]
-  refine (tsum_congr fun l => (unique Y' R ((isClosed_thick (R := R) (Y'.all.cox H') (Y'.narrow H') (g := e.deg m z) cv pos).isFinite (sees R) (Y'.all.regular H')) (term' l) (next l)
-    (fun _ a b => ⟨⟨a, b⟩, a, b⟩) _ live.1 live.2).trans (op_derive ..)).trans (.trans ?_ (op_derive ..).symm)
-  suffices ∀ x, HasSum (fun l => Fibres.translate H' x (fun g => s l (descent e m (T.twist g M))) 0) (Fibres.translate H' x (fun g => ∑' l, s l (descent e m (T.twist g M))) 0) from (this _).tsum_eq
-  intro x
-  induction x using AddMonoidAlgebra.induction_linear with
-  | zero => simp
-  | add _ _ a b => simp only [map_add]; exact a.add b
-  | single g c => simpa [Fibres.translate] using (Summable.of_norm_bounded ((sum.mul_right β).mul_right _) fun l => bound l _ (mem live g)).hasSum.mul_left c
 
 variable (d d') in
 theorem exists_descends_le (θ : MvPolynomial ι ℝ) (K : ℝ) : ∃ C ≥ (0 : ℝ), ∀ {P P' R : Type} [Divisors P] [Divisors P'] [Ring R] [Algebra ℚ R] [BigLength R] {X : Summit.Model P d}

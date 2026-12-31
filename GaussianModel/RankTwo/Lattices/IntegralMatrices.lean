@@ -350,13 +350,6 @@ theorem carries_self_iff {γ : SL(2, AuxInt)} : Carries (ofAux γ) e e ↔
   simp only [carries_iff, takes_self, auxPow_eq, padCls_zero, padCls_neg]
 theorem Carries.exists_even (h : Carries γ e e') (o : γ 0 0 = 1) : ∃ δ, ofAux δ = γ :=
   h.exists_aux.imp fun δ k => k.resolve_right fun k => one_ne_zero (eq_zero_of_odd (δ := δ) (i := 0) (x := 1) (by simp [k, o]))
-theorem carries_upper_iff {x} : Carries (upper x) e e ↔ ∃ a : AuxInt, a.1 ∈ auxPow (-e) ∧ auxAdele a = x := by
-  have k a : Carries (upper (auxAdele a)) e e ↔ a.1 ∈ auxPow (-e) := by
-    simp [show upper (auxAdele a) = ofAux (upper a) by entries [], carries_self_iff, auxPow_eq 0, FractionalIdeal.one_mem_one, FractionalIdeal.zero_mem]
-  refine ⟨fun h => ?_, fun ⟨a, m, q⟩ => q ▸ (k a).2 m⟩
-  obtain ⟨δ, q⟩ := h.exists_even rfl
-  obtain rfl : auxAdele (δ 0 1) = x := congr($q 0 1)
-  exact ⟨_, (k _).1 h, rfl⟩
 theorem carries_slide_iff {x} : Carries (slide x) e e ↔ ∃ a : AuxInt, a.1 ∈ auxPow e ∧ auxAdele a = x := by
   have k a : Carries (slide (auxAdele a)) e e ↔ a.1 ∈ auxPow e := by
     simp [show slide (auxAdele a) = ofAux (lower (algebraMap _ _ auxMu * a)) by entries [], carries_self_iff, auxPow_eq 0,
@@ -367,7 +360,6 @@ theorem carries_slide_iff {x} : Carries (slide x) e e ↔ ∃ a : AuxInt, a.1 �
   have q : auxAdele (δ 1 0) = auxMu * x := congr($q 1 0)
   obtain rfl : auxAdele (u * δ 1 0) = x := by rw [map_mul, q]; linear_combination x * i
   exact ⟨_, (k _).1 h, rfl⟩
-theorem carries_upper {a : FldInt} (m : (a : Fld) ∈ auxPow (-e)) : Carries (upper (toAdele a)) e e := carries_upper_iff.2 ⟨_, m, auxAdele_int a⟩
 theorem carries_slide {a : FldInt} (m : (a : Fld) ∈ auxPow e) : Carries (slide a) e e := carries_slide_iff.2 ⟨_, m, auxAdele_int a⟩
 theorem carries_fricke (e) : Carries fricke e (-e) := by
   obtain ⟨δ, q, t⟩ := exists_fricke_aux (omegaMat e)
@@ -406,12 +398,4 @@ theorem Carries.conj_unit (h : Carries γ e e') (k) : Carries ((dil (.unit k))�
   convert a.mul b using 1
   · rw [← q, dil_mul]; simp only [mul_assoc]; rw [← mul_assoc (dil _) fricke, dil_mul_fricke]; group
   · simp [Leg.cls]
-theorem conj_heckeMatrix_unit_mem (k) (m : γ ∈ Γ₀.map ofSL) : (hop (.unit k))⁻¹ * γ * hop (.unit k) ∈ Γ₀.map ofSL := by
-  obtain ⟨γ, m, rfl⟩ := m
-  have c := (carries_zero.2 (ofSL_mem m)).conj_unit k
-  obtain ⟨δ, q, -⟩ := exists_conj_aux k (γ.map (algebraMap ..))
-  obtain ⟨η, n, e | e⟩ := mem_Γ.1 c
-  · exact ⟨η, n, by simp [e, hop, mul_assoc]⟩
-  · simp only [ofSL_eq, q, sheetMatrix, ← map_inv, ← map_mul] at e; exact (odd_ne _ _ e).elim
-
 end RankTwoForms.Lattices

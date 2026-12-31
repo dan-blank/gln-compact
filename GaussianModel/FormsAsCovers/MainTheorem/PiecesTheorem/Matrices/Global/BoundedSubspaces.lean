@@ -19,16 +19,6 @@ theorem add_le_norm_mul (a b : J) : ‖a‖ + ‖b‖ ≤ ‖a * b‖ + 1 := by
 theorem norm_le_rk (x : Matrix ι Unit J) (i) : ‖x i ()‖ ≤ Mx.rk x :=
   le_trans (by rw [show x.submatrix _ _ = diagonal fun _ => x i () by ext; simp, Mx.rk_diagonal]; simp) (Mx.rk_submatrix_le x (fun _ : Unit => i) id)
 
-theorem exists_trimmed (z a : J) : ∃ t : J, ∀ {R : Type} [Ring R] (f : J →+* R) y, f t ∣ y ↔ f z ∣ y ∧ f z ∣ f a * y := by
-  obtain ⟨i, e⟩ := OpField.regular z
-  obtain ⟨w, eq⟩ : ∃ w, a * z - z * i * (a * z) = w := ⟨_, rfl⟩
-  obtain ⟨j, k⟩ := OpField.regular w
-  refine ⟨z * (1 - j * w), fun f y => ⟨fun h => ⟨(map_dvd f (dvd_mul_right ..)).trans h, .trans (map_mul f .. ▸ map_dvd f ⟨i * (a * z) * (1 - j * w), sub_eq_zero.1 ?_⟩) (mul_dvd_mul_left _ h)⟩, ?_⟩⟩
-  swap; · rw [← mul_assoc, ← mul_assoc z, ← mul_assoc z, ← sub_mul, eq, mul_one_sub, ← mul_assoc, k, sub_self]
-  rintro ⟨⟨x, rfl⟩, t, h⟩
-  have null : f w * x = 0 := by rw [← eq, map_sub, sub_mul, map_mul f (z * i), mul_assoc, map_mul f a, mul_assoc, h, ← mul_assoc, ← map_mul, e, sub_self]
-  exact ⟨x, by simp [mul_assoc, sub_mul, null]⟩
-
 namespace Plane
 
 theorem sample_ring {z} (h : S.IsSample u z) (p : 0 ≤ u) : up W.j z ∈ W.ring := (eventually_ge_atTop u).mono fun _ l => (W.up_comp z).symm ▸ W.mono l (W.sample p h)
@@ -177,30 +167,5 @@ theorem exists_near (x : J) (pos : 0 < ε) : ∃ (V : W.Vectors M a) (b z : J), 
   rw [← back, dotProduct, dotProduct, Finset.sum_mul, ← Finset.sum_sub_distrib]
   refine (norm_sum_le ..).trans ((Finset.sum_le_card_nsmul _ _ η fun r _ => ?_).trans ((nsmul_eq_mul ..).trans_le small.le))
   rw [mul_assoc, ← mul_sub]; exact (Laurent.rank_mul_le_right ..).trans (near r)
-
-theorem exists_matches (c : T.Clears) (x : J) (pos : 0 < ε) : ∃ (b z : J) (U : Set Site), IsUnit b ∧ ‖x * b - z‖ ≤ ε ∧ U.Countable ∧ ∀ (f : ∀ j i, T.Maps M (a i) (a j)) (s t), W.IsLinear L U f →
-    W.lift (pushMat A A f) *ᵥ (j ∘ q) = op (j s) • (j ∘ q) → (∀ y, j t ∣ y ↔ j z ∣ y ∧ j z ∣ j s * y) → ∃ 𝒵, W.IsStable U 𝒵 ∧ W.Matches A 𝒵 (unfolded j q t) := by
-  obtain ⟨V, b, z, plain, eq, unit, near⟩ := h.exists_near A gen pq qp x pos
-  obtain ⟨U, 𝒵, count, stable, m⟩ := V.exists_stable A plain
-  have mem {z y} : y ∈ unfolded j q z ↔ ∃ w, j z ∣ w ∧ op w • (j ∘ q) = y := ⟨fun ⟨w, e⟩ => ⟨_, ⟨w (), rfl⟩, .trans (by ext; simp [mulVec, dotProduct, mul_assoc]) e⟩,
-    by rintro ⟨_, ⟨w, rfl⟩, rfl⟩; exact ⟨fun _ => w, by ext; simp [mulVec, dotProduct, mul_assoc]⟩⟩
-  have inj {x y : Up W.E} (e : op x • (j ∘ q) = op y • (j ∘ q)) : x = y := by simpa [← RingHom.map_dotProduct, pq] using congrArg ((j ∘ p) ⬝ᵥ ·) e
-  refine ⟨b, z, U, unit, near, count, fun f s t linear e k => ⟨_, stable.inf linear, ?_⟩⟩
-  have val (w) : Mx.lin (W.lift <| pushMat A A f) (op w • (j ∘ q)) = op (j s * w) • (j ∘ q) := (mulVec_smul ..).trans (by rw [e, smul_smul]; rfl)
-  have same : unfolded j q z ⊓ (unfolded j q z).comap (Mx.lin (W.lift <| pushMat A A f)) = unfolded j q t := Submodule.ext fun y => by
-    simp only [Submodule.mem_inf, Submodule.mem_comap, mem, k]
-    exact ⟨by rintro ⟨⟨w, a, rfl⟩, _, b, e⟩; exact ⟨w, ⟨a, inj (e.trans (val w)) ▸ b⟩, rfl⟩, by rintro ⟨w, ⟨a, b⟩, rfl⟩; exact ⟨⟨w, a, rfl⟩, _, b, (val w).symm⟩⟩
-  rw [eq] at m
-  refine same ▸ m.inf A m c f fun ε pos => ?_
-  obtain ⟨V, _, w, -, eq, ⟨b, rfl⟩, near⟩ := h.exists_near A gen pq qp t pos
-  have le {x y w} (d : y ∣ w) : Products.xs (unfolded j q x) (unfolded j q y) ≤ ‖x - w‖ := by
-    grw [Products.relLength_mono₂ (A' := unfolded j q (x - w) ⊔ unfolded j q y) ?_ le_rfl, Products.relLength_sup_self, Products.relLength_mono₂ le_rfl bot_le]
-    · refine (mass_img _).trans_le (le_trans (le_of_eq (congrArg _ ?_)) ((Mx.rk_mul_le_right (replicateCol Unit (j ∘ q)) (diagonal fun _ => j (x - w))).trans (by simp [Mx.rk_diagonal, -map_sub, norm_hom])))
-      ext; simp [-map_sub]
-    intro _ m; obtain ⟨_, ⟨r, rfl⟩, rfl⟩ := mem.1 m
-    exact Submodule.mem_sup.2 ⟨_, mem.2 ⟨_, ⟨r, rfl⟩, rfl⟩, _, mem.2 ⟨_, (map_dvd j d).mul_right r, rfl⟩, by rw [← add_smul, ← op_add, ← add_mul, ← map_add, sub_add_cancel]⟩
-  rw [same]
-  refine ⟨V, eq ▸ ⟨(le (dvd_mul_right w b⁻¹.1)).trans ?_, (le (dvd_mul_right t b)).trans (by rwa [norm_sub_rev])⟩⟩
-  nth_rw 1 [← b.mul_inv_cancel_right t]; grw [← sub_mul, Laurent.rank_mul_le_left, near]
 
 end FormsAsCovers.Summit.Prime.Yoneda.Plane.Bounds

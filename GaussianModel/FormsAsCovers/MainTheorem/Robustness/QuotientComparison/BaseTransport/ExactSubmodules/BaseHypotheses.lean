@@ -35,13 +35,6 @@ theorem solid_place (h : IsSolid C u) (i) : u ∘ C.place i = u ∘ C.place 0 :=
     (e _).trans (.trans (congrArg₂ (fun (c : Grand.Chain _) y => c.val φ + FormsAsCovers.Period.Over.extra y χ) (C.T.det_twin _ i 0) (C.T.extra_twin _ i 0)) (e _).symm)
   exact (dist_triangle_right ..).trans ((add_le_add (same ▸ near (C.place i q)) (near (C.place 0 q))).trans (by linarith only [small]))
 
-theorem _root_.FormsAsCovers.Summit.Prime.Strong.ConcaveBand.eventually_le {s} (b : Strong.ConcaveBand C s) : ∀ᶠ c : ℝ in atTop, ∀ l : ℕ, ∀ p ∈ Fibres.sharp C.pr,
-    b.W p ≤ c * (C.bandData.B s p - l * C.fast p)⁺ + c * l * C.fast p := by
-  obtain ⟨k, le⟩ := b.inside
-  filter_upwards [eventually_ge_atTop k, eventually_ge_atTop 0] with c large pos l p m
-  rw [mul_assoc, ← mul_add]
-  exact (le p m).trans (mul_le_mul large (sup_le (sub_le_iff_le_add.1 (le_posPart _)) (add_nonneg (posPart_nonneg _) (mul_nonneg l.cast_nonneg (Chain.z_nonneg _)))) (posPart_nonneg _) pos)
-
 namespace Footing
 variable [Summit.Closed.IsCover C.surface.F] {A : C.base.counted.Atlas} (B : Footing C.toScene A C.surface.F)
 

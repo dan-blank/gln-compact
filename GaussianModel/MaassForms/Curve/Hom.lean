@@ -107,7 +107,6 @@ theorem integral_sq (ψ) : ∫ g, l.profile ψ g ^ 2 = l.thickness * l.scale * �
 theorem profile_add (ψ φ) : l.profile (ψ + φ) = l.profile ψ + l.profile φ := by ext g; by_cases m : g ∈ l.dom <;> simp [profile_apply, m, mul_add]
 theorem profile_smul (c : ℝ) (ψ) : l.profile (c • ψ) = c • l.profile ψ := by ext g; by_cases m : g ∈ l.dom <;> simp [profile_apply, m, mul_left_comm]
 @[gcongr] theorem profile_mono {ψ φ} (h : ψ ≤ φ) : l.profile ψ ≤ l.profile φ := (exists_add_of_le h).elim fun _ e => by simp [e, profile_add]
-theorem profile_star (ψ : Profile G) : l.profile ψ.star = (l.profile ψ).star := by ext g; by_cases m : g ∈ l.dom <;> simp [profile_apply, m, l.proj_inv]
 theorem profile_about (ψ : Profile G) {g} (m : g ∈ l.dom) : l.profile (ψ.about (l.proj g)) = (l.profile ψ).about g := by
   ext u; by_cases n : u ∈ l.dom <;> simp [profile_apply, m, n, mul_mem_cancel_right, l.map_mul, l.proj_inv]
 theorem profile_translate (ψ : Profile G) {g} (m : g ∈ l.dom) : l.profile (l.proj g • ψ) = g • l.profile ψ := by
@@ -226,14 +225,6 @@ theorem Ext.maps {Q : Type} [MulAction G Q] [Points G Q] {C' : Curve Ω' G Q} (e
 @[simps] def Ext.hom {Q : Type} [MulAction G Q] [Points G Q] {C' : Curve Ω' G Q} (e : C.Ext C') : C.Hom C' :=
   ⟨e.emb, .refl G, e.pt, fun m => ⟨_, e.mem m, e.maps m⟩⟩
 
-variable (C) in
-theorem exists_hom_smul (g : G) : ∃ φ : C.Hom C, φ.emb = .id Ω ∧ φ.pt = (g • ·) ∧ φ.level.scale = 1 := by
-  let e : G ≃ₜ* G := ⟨MulAut.conj g⁻¹, IsTopologicalGroup.continuous_conj _, (continuous_const_mul _).mul continuous_const⟩
-  have (u : G) : e u = g⁻¹ * u * g⁻¹⁻¹ := rfl
-  have s := HaarGroup.Level.scale_ofEquiv e 1 one_pos ((MeasureTheory.measurePreserving_mul_left _ g⁻¹).mul_right _ _)
-  refine ⟨⟨.id Ω, .ofEquiv e 1 one_pos, (g • ·), fun {T} m => ⟨_, C.translate_mem m g⁻¹, fun y => ⟨by simp [s], fun ψ => congrArg T.K ?_⟩⟩⟩, rfl, rfl, s⟩
-  rw [← Divisor.about_about, Divisor.translate_about]; congr 1; ext; simp [this, mul_assoc]
-
 namespace Var
 
 structure Hom (v : C.Var) (v' : C'.Var) (l : G.Level G') where
@@ -340,13 +331,6 @@ theorem subbundle_emb_iff (a : v.field A) : v'.Subbundle₃ (ρ.emb A) ↔ v.Sub
 theorem ht_eq (a : v.field A) : v'.ht (ρ.emb A) = l.scale * v.ht A := by
   unfold ht; rw [Real.mul_iSup_of_nonneg l.scale_pos.le]; exact congrArg sSup (ρ.range_eq a)
 theorem const_iff (a : v.field A) : v'.const (ρ.emb A) ↔ v.const A := by simp [Var.const_iff, ρ.subbundle_emb_iff a, ρ.ht_eq a, l.scale_pos.ne']
-theorem step_eq (a : v.field A) (w) : v'.step (ρ.emb A) (l.scale * w) = ρ.emb (v.step A w) := by
-  have s := v.mem_field_of_bdl (v.subbundle_step a w)
-  refine eq_of_le_of_rk_le (v'.step_le_of_h0 (ρ.field a) (ρ.field s) (ρ.emb.mono s a (v.step_le a w)) ?_) ?_
-  · rw [ρ.h0_eq a, ρ.h0_eq s, v.h0_eq_step a, v.h0_eq_step s, v.step_step a, min_self]
-  refine (ρ.emb.rk_eq s).trans_le (Morphisms.rk_step_le v a fun t => le_of_mul_le_mul_left ?_ l.scale_pos)
-  simpa only [← mul_sub, ρ.h0_eq a, mul_assoc] using Morphisms.h0_sub_le v' (ρ.field a) (l.scale * w) (l.scale * t)
-
 theorem field_eq (d : l.dom = ⊤) (i : Injective l.proj) : v'.field = v'.const ⊔ ρ.emb.range := by
   obtain ⟨T, m, T', m', w, h⟩ := ρ.wide 1
   exact le_antisymm (Ground.adjoin_le_of_frame m' (h.1 ▸ mul_pos l.scale_pos (by linarith)) le_sup_left
@@ -410,11 +394,9 @@ def Hom.ofLe : v.Hom u (.refl G) := ⟨(SitedFieldEmbedding.id Ω).toPartialFiel
   let ⟨T, m, w, o⟩ := v.wide w; ⟨T, ⟨m, o⟩, T, le.frames ⟨m, o⟩, w, by simp, by simp [e]⟩⟩
 
 @[simp] theorem Hom.ofLe_apply : (Hom.ofLe le e).emb A = A := rfl
-theorem field_le_of_le : v.field ≤ u.field := fun _ _ _ => (Hom.ofLe le e).field
 theorem h0_of_le (a : v.field A) : u.h0 A = v.h0 A := funext (by simpa using (Hom.ofLe le e).h0_eq a)
 theorem bdl_iff_bdl_of_field (a : v.field A) : u.Subbundle₃ A ↔ v.Subbundle₃ A := (Hom.ofLe le e).subbundle_emb_iff a
 theorem ht_of_le (a : v.field A) : u.ht A = v.ht A := by simpa using (Hom.ofLe le e).ht_eq a
-theorem step_of_le (a : v.field A) : u.step A = v.step A := funext (by simpa using (Hom.ofLe le e).step_eq a)
 theorem Γ_of_le (m : T ∈ v.frames) (a : v.dom T A) : u.Γ T A = v.Γ T A := (Hom.ofLe le e).Γ_eq m (le.frames m) ⟨by simp, by simp [e]⟩ a a.2
 theorem val_of_le (a : v.field A) (y) : u.val y A = v.val y A :=
   let ⟨_, m, w, o⟩ := v.wide 1

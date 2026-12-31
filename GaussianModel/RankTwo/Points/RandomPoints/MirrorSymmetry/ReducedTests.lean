@@ -29,11 +29,5 @@ theorem rk_map_red (h : SameReducedTests c X X') (M : Mat ι κ) : rk ((red X').
 theorem excMod_eq (h : SameReducedTests c (X.prod Z) (X'.prod Z')) (p : 0 < θ) : excMod (c * θ) X' Z' = excMod θ X Z := by
   rw [excMod_eq_test _ _ p, excMod_eq_test _ _ (mul_pos h.pos p), h.test_eq _ p]; simpa using h.rk_map .snd
 
-theorem excess_eq_of_sameReducedTests (h : SameReducedTests c (X.prod Z) (X'.prod Z')) : exc X' Z' = exc X Z := by
-  simpa [exc, ← Lin.Sub.sup_eq_map] using congr($(h.rk_map (.fst + .snd)) - $(h.rk_map .snd))
-
-theorem excess_reduction_eq (h : SameReducedTests c (X.prod Z) (X'.prod Z')) : exc (red X') (red Z') = exc (red X) (red Z) := by
-  simpa [exc, ← Lin.Sub.sup_eq_map] using congr($(h.rk_map_red (.fst + .snd)) - $(h.rk_map_red .snd))
-
 end SameReducedTests
 end RankTwoForms.Points

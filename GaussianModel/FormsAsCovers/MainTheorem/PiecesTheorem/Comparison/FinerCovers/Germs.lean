@@ -49,32 +49,4 @@ theorem Joint.limHom_eq (J x) :
   exact (congrArg _ (up_mk ..)).trans ((limHom_mk ..).trans ((congrArg _ (funext fun _ => 𝒥.placed ..)).trans
     (limHom_mk (B := M.ground z count apart) (Yoneda.placed E.ψ J) x).symm))
 
-set_option maxHeartbeats 1600000 in
-theorem Joint.exists_germ (div : ∀ ε > 0, ∃ C, Divides H' A' ε C) {ρ : Type} [Fintype ρ] [DecidableEq ρ] {deg : ρ → Deg K} [IsChain Y deg] {o : Deg K} {V : Y.Mod K}
-    {flat : Flat fun _ => V} {k : Deg K → ℕ} {Q : ∀ a : Deg K, Limit.IsConvex a.1 → (h.sites U Λ dom E z count apart inf).Row flat (a + o) (k a)} (Φ : (Sites.inner Q).Folding deg)
-    (clears : (h.baseComparison₂ U Λ dom).Clears) (fold : ∀ s, (𝐠).inner F tripleUltrafilter (ofFEmb ((𝐠).whole tripleUltrafilter).incl (Φ.fold s)).graph) {x : Op (M.tame z count apart).L}
-    (m : (𝐠).inner F' tripleUltrafilter (ofFEmb ((𝐠).whole tripleUltrafilter).incl x).graph) {ε : ℝ} (pos : 0 < ε) : ∃ b y : Op (M.tame z count apart).L, IsUnit b ∧ ‖x * b - y‖ ≤ ε ∧
-      ∀ s, ∃ t, (∀ w, t ∣ w ↔ y ∣ w ∧ y ∣ Φ.fold s * w) ∧ ∀ j, ∃ g : Sites.Germ (𝒥.plane Λ h dom R) Q (a := deg j) fun l => Φ.V ⟨j, l⟩ () * t,
-        g.Φ = limHom (B := M.ground z count apart) (Yoneda.placed N.guest.ψ (h.placing U Λ dom (C := M.ground z count apart) inf).J) := by
-  have onto := h.onto U Λ dom (C := M.ground z count apart) inf
-  obtain ⟨j, e⟩ := IsBase.exists_down N.U N.guest z count apart onto
-  let ι := ofFEmb (SubField.inclusion ((𝐠).inner_le F' tripleUltrafilter))
-  have same (x) : ofFEmb ((𝐠).whole tripleUltrafilter).incl (ι x) = ofFEmb ((𝐠).inner F' tripleUltrafilter).incl x := Op.graph_inj.1 (by simp [ι])
-  have lift {a} (m : (𝐠).inner F' tripleUltrafilter (Op.graph a)) := (range_graph_iff ((𝐠).inner F' tripleUltrafilter).incl).1 ((SubField.range_incl _).ge m)
-  have mem {x} (m : (𝐠).inner F' tripleUltrafilter (ofFEmb ((𝐠).whole tripleUltrafilter).incl x).graph) : x ∈ ι.toRingHom.range :=
-    (lift m).imp fun _ e => (ofFEmb ((𝐠).whole tripleUltrafilter).incl).injective ((same _).trans e)
-  have down {x} : (∃ a, (𝐠).inner F tripleUltrafilter (Op.graph a) ∧ (h.sites U Λ dom E z count apart inf).Φ x = toUltra tripleUltrafilter a) → Yoneda.up 𝒥.j x ∈ j.range := fun ⟨_, m, k⟩ => by
-    obtain ⟨a, rfl⟩ := lift ((𝐠).inner_mono 𝒥.le tripleUltrafilter m)
-    have := (e a).symm.trans ((𝒥.limHom_eq z count apart _ x).trans k).symm
-    exact ⟨a, (AddMonoidHomClass.isometry_of_norm _ (norm_hom _)).injective this⟩
-  exact Sites.exists_germ Φ (W := 𝒥.plane Λ h dom R) (j := j) ⟨fun c => down (E.const_inner z count apart _ c), fun m => down (E.sample_inner z count apart _ Λ m),
-    fun x _ => N.base.exists_fraction N.U N.guest z count apart onto (scales_flow H' N.pos) div (𝒥.plane Λ h dom R).ring
-      (fun v _ m => (eventually_ge_atTop v).mono fun _ l => (𝒥.plane Λ h dom R).mono l m) e x⟩ (𝒥.limHom_eq z count apart _) ι.toRingHom
-    (fun x => (congrArg (toUltra tripleUltrafilter) (same x)).trans (e x)) (fun c => mem <| by
-      obtain ⟨u, e, m⟩ := (h.sites U Λ dom E z count apart inf).κ_mem c
-      rw [show ofFEmb ((𝐠).whole tripleUltrafilter).incl ((h.sites U Λ dom E z count apart inf).κ c) = ultraproductOpHom tripleUltrafilter u from (toUltra tripleUltrafilter).injective (e.trans (toUltra_ultraproductOpHom ..).symm)]
-      exact ((𝐠).isBounded_inner F' tripleUltrafilter).const_le ⟨_, inferInstance, fun q => Wild.of_mem (k := M.k) (W := inferInstance) (m q), (graph_ultraproductOpHom ..).symm⟩) clears
-    (fun s => mem ((𝐠).inner_mono 𝒥.le tripleUltrafilter (fold s))) (mem m).choose pos |>.imp fun b => .imp fun y => .imp_right <| .imp_left
-      (congrArg (fun x : Op (M.tame z count apart).L => ‖x * b - y‖) (mem m).choose_spec).ge.trans
-
 end FormsAsCovers.Summit.Prime.Yoneda

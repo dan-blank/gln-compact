@@ -48,10 +48,6 @@ theorem prob_le (h : w ≤ v) (s : Set P) : w.prob s ≤ v.prob s := apply_le h 
 theorem ae_le_of_le_scale {p} (h : w ≤ v.scale c p) : w.ae ≤ v.ae := fun _ m => (prob_le h _).trans (mul_nonpos_of_nonneg_of_nonpos p m)
 theorem ae_le (h : w ≤ v) : w.ae ≤ v.ae := fun _ m => (prob_le h _).trans m
 
-theorem apply_le_add (h : w ≤ v) (le : ∀ z, f z ≤ c) (b : Bdd f := by fun_prop) : v f ≤ w f + (v.mass - w.mass) * c := by
-  have := apply_le h fun z => sub_nonneg.2 (le z)
-  simp only [map_sub, const] at this; linarith
-
 theorem exists_add_of_le (h : w ≤ v) : ∃ u, v = w + u := ⟨⟨v.1 - w.1, fun f b p => sub_nonneg.2 (h f b p)⟩, ext fun f => (add_sub_cancel (w f) (v f)).symm⟩
 
 end
@@ -75,7 +71,6 @@ theorem restrict_le : w.restrict s ≤ w := (le_add_of_nonneg_right (Weight.zero
 @[gcongr] theorem restrict_le_restrict {s t : Set P} (h : s ⊆ t) : w.restrict s ≤ w.restrict t := by
   simpa [Set.inter_eq_right.2 h] using (w.restrict t).restrict_le s
 
-theorem restrict_map (e : P → Q) (s : Set Q) : (w.map e).restrict s = (w.restrict (e ⁻¹' s)).map e := rfl
 @[simp] theorem map_map (e : P → Q) (e' : Q → α) : (w.map e).map e' = w.map fun z => e' (e z) := rfl
 @[simp] theorem map_id : (w.map fun z => z) = w := rfl
 
@@ -175,8 +170,6 @@ def prod (v : Weight Q) : Weight (P × Q) := w.bind (fun z => v.map (z, ·)) (.c
 instance [w.IsMean] (v : Weight Q) [v.IsMean] : (w.prod v).IsMean := ⟨by simp⟩
 
 theorem prod_fst (v : Weight Q) [v.IsMean] : (w.prod v).map Prod.fst = w := ext (by simp)
-theorem prod_snd [w.IsMean] (v : Weight Q) : (w.prod v).map Prod.snd = v := ext (by simp)
-
 def pow : ∀ n, Weight (Fin n → P)
   | 0 => dirac Fin.elim0
   | n + 1 => (w.prod (pow n)).map fun y => Fin.cons y.1 y.2

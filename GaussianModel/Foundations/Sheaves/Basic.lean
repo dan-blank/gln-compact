@@ -100,11 +100,6 @@ theorem height_comap_le (f : Mat κ ι) (F : L.Sheaf ι) : height (F.comap f) �
 theorem height_sup_le (F G : L.Sheaf ι) : height (F ⊔ G) ≤ height F + height G := by simp [← height_sup_add_inf F G]
 theorem height_inf_le (F G : L.Sheaf ι) : height (F ⊓ G) ≤ height F + height G := by simp [← height_sup_add_inf F G]
 
-theorem height_finsetSup_le (s : Finset β) (F : β → L.Sheaf ι) : height (s.sup F) ≤ ∑ a ∈ s, height (F a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ h => rw [Finset.sup_cons, Finset.sum_cons]; linarith [height_sup_le (F a) (s.sup F)]
-
 theorem height_finsetInf_le (s : Finset β) (F : β → L.Sheaf ι) : height (s.inf F) ≤ ∑ a ∈ s, height (F a) := by
   induction s using Finset.cons_induction with
   | empty => simp
@@ -150,20 +145,14 @@ theorem len_of_le (h : F ≤ G) : len F G = 0 := by simp [len, h]
 theorem len_swap (F G : L.Sheaf ι) : len G F = len F G + height F - height G := by simp only [len, sup_comm]; ring
 theorem len_sup_self (F G : L.Sheaf ι) : len (F ⊔ G) G = len F G := by simp [len]
 theorem len_self_inf (F G : L.Sheaf ι) : len F (F ⊓ G) = len F G := by simp [len_eq]
-theorem len_le_height (F G : L.Sheaf ι) : len F G ≤ height G := by simp [len]
-
 theorem len_sup_eq (F F' G : L.Sheaf ι) : len (F ⊔ F') G = len F (F' ⊔ G) + len F' G := by simp [len, sup_assoc]
 theorem len_inf_eq (F G G' : L.Sheaf ι) : len F (G ⊓ G') = len F G + len (F ⊓ G) G' := by simp [len_eq, inf_assoc]
-theorem len_add_len (h : G ≤ F) (h' : H ≤ G) : len F G + len G H = len F H := by simp [len_of_ge, h, h', h'.trans h]
-
 theorem len_map (f : Mat ι κ) (F : L.Sheaf ι) (G : L.Sheaf κ) : len (F.map f) G = len F (G.comap f) := by
   rw [len, len_eq]; linarith [height_fibre f F G]
 
 theorem len_nonneg (s : sat F ≤ sat G) : 0 ≤ len F G := sub_nonneg.2 (height_anti le_sup_right (by simpa))
 theorem le_of_len_le (s : sat F ≤ sat G) (h : len F G ≤ 0) : F ≤ G := sup_eq_right.1 (eq_of_le le_sup_right (by simpa) (sub_nonpos.1 h)).symm
 theorem le_iff_len : F ≤ G ↔ sat F ≤ sat G ∧ len F G = 0 := ⟨fun h => ⟨sat.mono h, len_of_le h⟩, fun h => le_of_len_le h.1 h.2.le⟩
-
-theorem len_le_torsion (s : sat F ≤ sat G) : len F G ≤ height G - ht (sat G) := sub_le_sub_left (by simpa [s] using ht_sat_le (F ⊔ G)) _
 
 theorem len_mono_left (h : F ≤ F') (s : sat F' ≤ sat F ⊔ sat G) : len F G ≤ len F' G :=
   sub_le_sub_left (height_anti (sup_le_sup_right h G) (by simpa)) _
@@ -205,14 +194,6 @@ theorem len_finsetSup_le {s : Finset β} {F G : β → L.Sheaf ι} (h : ∀ a �
     rw [Finset.forall_mem_cons] at h; rw [Finset.sup_cons, Finset.sup_cons, Finset.sum_cons]
     exact (len_sup_sup h.1 (by simpa only [Hom.map_finsetSup] using Finset.sup_mono_fun h.2)).trans (add_le_add le_rfl (ih h.2))
 
-theorem len_finsetInf_le {s : Finset β} {F G : β → L.Sheaf ι} (h : ∀ a ∈ s, sat (F a) ≤ sat (G a)) :
-    len (s.inf F) (s.inf G) ≤ ∑ a ∈ s, len (F a) (G a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ ih =>
-    rw [Finset.forall_mem_cons] at h; rw [Finset.inf_cons, Finset.inf_cons, Finset.sum_cons]
-    exact (len_inf_inf h.1 (by simpa only [Hom.map_finsetInf] using Finset.inf_mono_fun h.2)).trans (add_le_add le_rfl (ih h.2))
-
 theorem len_map_le (f : Mat ι κ) (s : sat F ≤ sat G) : len (F.map f) (G.map f) ≤ len F G :=
   (len_map ..).trans_le (len_mono le_rfl ((gc f).le_u_l G) s)
 theorem len_comap_le (f : Mat κ ι) (s : sat F ≤ sat G) : len (F.comap f) (G.comap f) ≤ len F G :=
@@ -249,17 +230,5 @@ theorem ideal_inf (hV : 0 ≤ V) (hV' : 0 ≤ V') : ideal (V ⊓ V') = ideal V �
   have := height_sup_add_inf (ideal V) (ideal V')
   rw [← ideal_sup, height_ideal hV, height_ideal hV', height_ideal (hV.trans le_sup_left), ← map_add, ← inf_add_sup V V', map_add] at this
   rw [height_ideal (le_inf hV hV')]; linarith
-
-theorem ideals_le_comap {V : ι → L.Div} {V' : κ → L.Div} {f : Mat ι κ} (h : f.Integral (fun i => -V i) fun k => -V' k) :
-    ideals V ≤ (ideals V').comap f := by
-  classical
-  have := Fintype.ofFinite ι
-  intro x hx
-  simp only [mem_comap, mem_ideals, Mat.app_eq_sum] at hx ⊢
-  refine fun k => fun_sum_mem (x := fun i _ => f.row k i • x i) fun i _ => ?_
-  by_cases l : V' k ≤ V i
-  · exact zsmul_mem (ideal_anti l (hx i)) (f.row k i)
-  · have := h k (Pi.single i 1) fun j hj => Pi.single_eq_of_ne (by rintro rfl; exact l (neg_le_neg_iff.1 hj)) _
-    simp_all [Mat.app_single]
 
 end GaussianFoundations.Sheaf

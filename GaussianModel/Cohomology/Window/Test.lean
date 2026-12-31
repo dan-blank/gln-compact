@@ -96,15 +96,9 @@ namespace WindowAlgebraModule
 variable {k Λ B : Type} [CommRing k] [Ring Λ] [Algebra k Λ] [Ring B] [Algebra k B] {d : Test B} {V V₁ V₂ V₃ : WindowAlgebraModule k Λ B}
   {f : V₁ →ₗ[Λ] V₂} {g : V₂ →ₗ[Λ] V₃}
 
-theorem short_quot {U} (h : V.Stable U) : Short (V.sub U h) V (V.quot U h) U.subtype U.mkQ :=
-  ⟨fun _ _ => rfl, fun _ _ => rfl, U.injective_subtype, LinearMap.exact_subtype_mkQ U, U.mkQ_surjective⟩
-
 theorem short_range (hf : V₁.IsHom V₂ f) (hg : V₂.IsHom V₃ g) (e : Exact f g) :
     Short (V₂.sub _ hf.range) V₂ (V₃.sub _ hg.range) f.range.subtype g.rangeRestrict :=
   ⟨fun _ _ => rfl, fun b v => Subtype.ext (hg b v), Subtype.val_injective, fun v => by simp [Subtype.ext_iff, e v], g.surjective_rangeRestrict⟩
-
-theorem short_ker (hg : V₂.IsHom V₃ g) : Short (V₂.sub _ hg.ker) V₂ (V₃.sub _ hg.range) g.ker.subtype g.rangeRestrict :=
-  ⟨fun _ _ => rfl, fun b v => Subtype.ext (hg b v), Subtype.val_injective, fun v => by simp [Subtype.ext_iff], g.surjective_rangeRestrict⟩
 
 namespace Short
 variable (s : Short V₁ V₂ V₃ f g)
@@ -113,20 +107,6 @@ include s
 theorem cycle {v : d.idx → V₂} (z : V₃.mat d.mat (fun i => g (v i)) = 0) : ∃ u, V₁.mat d.mat u = 0 ∧ ∀ j, f (u j) = V₂.mat d.mat v j := by
   choose u e using fun j => (s.exact (V₂.mat d.mat v j)).1 (by simp [s.right.mat, z])
   exact ⟨u, funext fun j => s.inj (by simp [s.left.mat, e]), e⟩
-
-theorem regular₁ (h₂ : d.Regular V₂) (h₃ : d.Regular V₃) : d.Regular V₁ := fun v z => by
-  obtain ⟨w, hw⟩ := h₂ _ (s.left.cycle z)
-  obtain ⟨x, hx⟩ := h₃ (fun i => g (w i)) (by ext; simp [← s.right.mat, hw, s.exact.apply_apply_eq_zero])
-  choose y hy using fun i => s.surj (x i)
-  choose u hu using fun i => (s.exact ((w - V₂.mat d.mat y) i)).1 (by simp [s.right.mat, hy, hx])
-  exact ⟨u, funext fun j => s.inj (by simp only [s.left.mat, hu]; change V₂.mat _ (_ - _) j = _; simp [hw])⟩
-
-theorem regular₂ (h₁ : d.Regular V₁) (h₃ : d.Regular V₃) : d.Regular V₂ := fun v z => by
-  obtain ⟨x, hx⟩ := h₃ _ (s.right.cycle z)
-  choose y hy using fun i => s.surj (x i)
-  choose u hu using fun i => (s.exact ((v - V₂.mat d.mat y) i)).1 (by simp [s.right.mat, hy, hx])
-  obtain ⟨w, hw⟩ := h₁ u (funext fun j => s.inj (by simp only [s.left.mat, hu]; change V₂.mat _ (_ - _) j = _; simp [z]))
-  exact ⟨y + fun i => f (w i), by ext j; simp [← s.left.mat, hw, hu]⟩
 
 theorem regular₃ (h₁ : d.Regular V₁) (h₂ : d.Regular V₂) : d.Regular V₃ := fun v z => by
   choose y hy using fun i => s.surj (v i)

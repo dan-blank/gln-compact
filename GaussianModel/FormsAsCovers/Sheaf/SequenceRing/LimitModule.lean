@@ -17,24 +17,6 @@ open Grand.GradedComplexes (Rees)
 open QuaternionForms (Rk Gauge)
 open scoped ENNReal
 
-theorem rank_modest {Λ ι : Type} [Ring Λ] [Infinite ι] (ℓ : Gauge Λ) {M N : (modest ℓ ι).FullSubcategory} (f : M ⟶ N) {X : ModuleCat.{0} Λ}
-    (e : M.obj ⟶ X) (m : X ⟶ N.obj) [Epi e] [Mono m] (w : e ≫ m = f.hom) : rank f = (Transport.size ℓ X).toReal :=
-  let Y : (modest ℓ ι).FullSubcategory := ⟨X, (modest ℓ ι).prop_of_epi e M.2⟩
-  have := (modest ℓ ι).ι.epi_of_epi_map (f := ObjectProperty.homMk (Y := Y) e) ‹_›
-  have := (modest ℓ ι).ι.mono_of_mono_map (f := ObjectProperty.homMk (X := Y) m) ‹_›
-  rank_eq_len (Y := Y) (ObjectProperty.homMk e) (ObjectProperty.homMk m) (ObjectProperty.hom_ext _ w)
-
-theorem Tower.isRank_of {P C : Type*} [Category P] [Preadditive P] [HasFiniteBiproducts P] [Category C] [Abelian C] [SemiLength C] (F : P ⥤ C) [F.Additive] {ρ : Ranks P}
-    (h : ∀ ⦃V W : P⦄ (f : V ⟶ W), RamanujanBound.rank (F.map f) = ρ f) : IsRank ρ where
-  comp a f b := by simpa only [← h, Functor.map_comp] using (rank_comp_le_right (F.map a) _).trans (rank_comp_le_left (F.map f) (F.map b))
-  sum {_ _ V W} f := by
-    have := Abelian.hasFiniteBiproducts (C := C)
-    simp only [← h, ← rank_biproduct_map]
-    refine rank_congr (F.mapBiproduct V) (F.mapBiproduct W) (biproduct.hom_ext _ _ fun j => ?_)
-    simp only [Functor.mapBiproduct_hom, Category.assoc]
-    erw [biproduct.map_π, biproduct.lift_π, biproduct.lift_π_assoc]
-    rw [← F.map_comp, ← F.map_comp, biproduct.map_π]
-
 namespace Tower
 
 variable {I G : Type} [AddCommGroup G] [Module ℚ G] [DecidableEq G] (T : Tower I G)
@@ -64,36 +46,6 @@ abbrev Γ : GrMod T.ring (BddFamily T.𝒰 T.Spaces) where
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-theorem rank_spaces (i) {V W : Free T.ring} (f : V ⟶ W) :
-    RamanujanBound.rank ((Free.val (T.spaces i)).map f) = (Rk (T.image (fun k j => Rees.val _ (Free.mat f k j)) V.deg i) ⊥).toReal / T.size i := by
-  let N := T.image (fun k j => Rees.val _ (Free.mat f k j)) V.deg i
-  let e j : (T.term i).obj (V.deg j) ⟶ .of _ N := ModuleCat.ofHom <| (col fun k => Rees.val _ (Free.mat f k j) i).restrict (q := N) fun ξ x =>
-    ⟨Pi.single j ξ, fun l _ => by by_cases e : l = j <;> simp [e, x], by ext; simp [Pi.single_apply]⟩
-  let m k : .of _ N ⟶ (T.term i).obj (W.deg k) := ModuleCat.ofHom <| (LinearMap.proj k).restrict (p := N) <| by
-    rintro _ ⟨ξ, x, rfl⟩
-    simpa using sum_mem (t := .univ) (S := (T.Y i).Γ (T.deg i (W.deg k))) fun j _ => by simpa using Rees.val_mem (Free.mat_mem f k j) i _ _ (x j trivial)
-  have : Epi (biproduct.desc e) := (ModuleCat.epi_iff_surjective _).2 <| by
-    rintro ⟨_, ξ, x, rfl⟩
-    refine ⟨∑ j, biproduct.ι (fun j => (T.term i).obj (V.deg j)) j ⟨ξ j, x j trivial⟩, ?_⟩
-    refine (map_sum ..).trans ((Finset.sum_congr (g := fun j => e j ⟨ξ j, x j trivial⟩) rfl fun j _ => congr($(biproduct.ι_desc e j) ⟨ξ j, x j trivial⟩)).trans ?_)
-    ext; simp [e]
-  have : Mono (biproduct.lift m) := (ModuleCat.mono_iff_injective _).2 fun x y h => Subtype.ext <| funext fun k => by
-    have e x : biproduct.π (fun k => (T.term i).obj (W.deg k)) k (biproduct.lift m x) = m k x := congr($(biproduct.lift_π m k) x)
-    exact congrArg Subtype.val ((e x).symm.trans (h ▸ e y))
-  have w : biproduct.desc e ≫ biproduct.lift m = (Free.val (T.term i)).map f := biproduct.hom_ext _ _ fun k => biproduct.hom_ext' _ _ fun j => by
-    simp only [Category.assoc, biproduct.lift_π, biproduct.ι_desc_assoc, biproduct.matrix_π, biproduct.ι_desc]
-    exact ModuleCat.hom_ext (LinearMap.ext fun ξ => Subtype.ext (congrArg (Rees.val T.filt · i • ξ.1) (DirectSum.decompose_of_mem_same T.ring (Free.mat_mem f k j)).symm))
-  let u : Free.val (T.spaces i) ⋙ ObjectProperty.ι _ ≅ Free.val (T.term i) := Free.valIso (T.spaces i) _
-  rw [rank_modest _ _ (u.hom.app V ≫ biproduct.desc e) (biproduct.lift m ≫ u.inv.app W) (by rw [Category.assoc, reassoc_of% w]; exact NatIso.naturality_2 u f), size_eq]
-  simp [div_eq_inv_mul, N]
-
-theorem rank_Γ {V W : Free T.ring} (f : V ⟶ W) : RamanujanBound.rank ((Free.val T.Γ).map f) = T.ρ f :=
-  tendsto_nhds_unique (BddFamily.tendsto_rank _) <| (T.tends_rank ..).2.congr fun i =>
-    let u := Free.valIso T.Γ (BddFamily.eval T.𝒰 T.Spaces i)
-    ((rank_congr (u.app V) (u.app W) (u.hom.naturality f).symm).trans (T.rank_spaces i f)).symm
-
-theorem isRank : IsRank T.ρ := isRank_of (Free.val T.Γ) fun _ _ => T.rank_Γ
-
 variable {K E : Type} [OpField K] [Algebra ℚ K] [AddCommGroup E] [Module ℚ E] {d : ℕ} (Y : Grand.Variety K E d)
 
 abbrev of (𝒰 : Ultrafilter I) (H : I → Val E → ℝ) (φ : I → E) (p : ∀ i, IsPolytope (H i)) (a : ∀ i, Ring.Absorbs Y (H i))
@@ -113,15 +65,6 @@ abbrev of (𝒰 : Ultrafilter I) (H : I → Val E → ℝ) (φ : I → E) (p : �
   le q := (exists_nat_ge (max (q.1 : ℝ) q.2)).imp fun n l i => by
     simpa using add_le_add (smul_le_smul_of_nonneg_right (le_of_max_le_left l) (a i).nonneg) (smul_le_smul_of_nonneg_right (le_of_max_le_right l) (Toric.seg_nonneg (φ i)))
   huge := by simpa
-
-omit [Algebra ℚ K] in
-theorem vol_ratio_le {H : Val E → ℝ} (p : IsPolytope H) (a : Ring.Absorbs Y H) {φ : E} {c : ℝ} (pos : 0 < c) (l : (1 + c) * Y.vol H ≤ Y.vol (H + Toric.seg φ))
-    {N : ℕ} (n : 0 < N) : Y.vol H / Y.vol (H + Toric.seg (N • φ)) ≤ (c * N)⁻¹ := by
-  have := vol_add_smul_le Y p (Toric.isPolytope_seg (N • φ)) (q := (N : ℚ)⁻¹) (by simp) (Nat.cast_inv_le_one N)
-  rw [← Toric.seg_smul (by simp), ← Nat.cast_smul_eq_nsmul ℚ, inv_smul_smul₀ (by positivity), Nat.cast_smul_eq_nsmul] at this
-  grw [sub_le_self _ a.vol_pos.le] at this
-  refine div_le_of_le_mul₀ (by simp) (by positivity) ?_
-  rw [mul_inv, mul_assoc, le_inv_mul_iff₀ pos]; push_cast at this; linarith
 
 end Tower
 

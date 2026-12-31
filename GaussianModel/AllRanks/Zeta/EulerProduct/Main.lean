@@ -37,9 +37,6 @@ theorem IsProduct.exists_lift {φ : 𝓢(_, ℂ)} {F : Mat (frank n) j (Fld n) �
   · rw [e, mul_comm]
     exact congrArg₂ (c · * φ ·) (funext fun v => Matrix.ext fun _ _ => ev_withArch ..) (funext fun _ => arch_withArch ..)
 
-theorem lift_moved (g) (h : GA j (Fld n)) (Ψ) (X : Mat (frank n) j (Fld n)) : lift (Test.turn h (Test.slide (resGL n g) 1 Ψ)) X = lift Ψ (g.1 * X * h.1) := by
-  rw [Column.lift_turn, Column.lift_slide, Matrix.mul_assoc]
-
 theorem IsGood.exists_lift {F} (h : IsGood V F) : ∃ Ψ : Test (Fin n × Fin (frank n)) ℂ, lift Ψ = F := by
   obtain ⟨b, φ, S, -, cut⟩ := h
   obtain ⟨Ψ, e⟩ := cut.1.exists_lift

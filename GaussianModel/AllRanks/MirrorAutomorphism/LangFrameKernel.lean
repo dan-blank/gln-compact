@@ -149,15 +149,5 @@ theorem exists_lang_off (F' : 𝕜.ordinary.Frame Q') (F : 𝕜.ordinary.Frame Q
   rw [abs_sub_comm, show (m * ∑ c, γ c - 1 : ℝ) = m * (∑ c, γ c - (m : ℝ)⁻¹) by field_simp, abs_mul]
   exact le_of_eq (by simp; field_simp; simp)
 
-theorem exists_lang (F' : 𝕜.ordinary.Frame Q') (F : 𝕜.ordinary.Frame Q) (pos : 0 < Q.scale) (two : 2 ≤ m) (wide : 2 * p * κ * Q.scale < Q'.scale) (t0 : 0 ≤ θ)
-    (v : Λ → ℝ) {o : Λ → ZMod p × ZMod p → ℝ} (z : 0 ≤ o) (le : ∀ l b, o l b ≤ κ) (many : ∀ l, m * lineMass (o l) ≤ n) :
-    ∃ R : Λ → 𝕜.k.Sub (Fin n ⊕ Unit),
-      (∀ l {Ω : Lin} [Tensor Ω] (j : SitedFieldEmbedding 𝕜.k Ω) (K : Ω.Sub Unit), On F'.sites K →
-        min (v l) 1 - θ - m * lineMass (o l) * (1 - rk K) ≤ rk ((j (R l)).relImage (K.pow _))) ∧
-      ∀ γ b, 0 ≤ γ → ∑ c, γ c ≤ 1 → (∀ c, γ c * Q'.scale < θ * Q.scale) → ∃ u : 𝕜.k.Map Unit Unit, Bijective u ∧ ∀ l ψ, 0 ≤ ψ → ψ ≤ 1 → Follows γ b (o l) ψ →
-        dist (u.image ((R l).relImage ((F'.residueOrderPolys 1 γ).pow _))) (F.residueOrderPolys (v l) ψ) ≤
-          θ + 2 * |m * ∑ c, γ c - 1| + max (m * lineMass (o l) * ∑ c, γ c - ∑ j, ψ j) 0 :=
-  (exists_lang_off F' F pos two wide t0 v z le many).imp fun _ => And.right
-
 end
 end Grand.Mirror

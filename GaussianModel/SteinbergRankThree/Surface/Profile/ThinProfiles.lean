@@ -85,9 +85,6 @@ theorem exists_flat (v : V ∈ 𝓝ˢ (U : Set G)) (e : 0 < ε) : ∃ β : Profi
 theorem mul_mem_nhdsSet (v : V ∈ 𝓝 1) : V * (U : Set G) ∈ 𝓝ˢ (U : Set G) := subset_interior_iff_mem_nhdsSet.1 fun u m =>
   subset_interior_mul_left ⟨1, mem_interior_iff_mem_nhds.2 v, u, m, one_mul u⟩
 
-theorem mul_mem_nhdsSet' (v : V ∈ 𝓝 1) : (U : Set G) * V ∈ 𝓝ˢ (U : Set G) := subset_interior_iff_mem_nhdsSet.1 fun u m =>
-  subset_interior_mul_right ⟨u, m, 1, mem_interior_iff_mem_nhds.2 v, mul_one u⟩
-
 theorem exists_fixes_star : ∃ V ∈ 𝓝ˢ (U : Set G), ∀ α : Profile G, U.Fixes α → tsupport α ⊆ V → U.Fixes α.star := by
   refine ⟨_, U.mul_mem_nhdsSet (inv_mem_nhds_one G U.normal), fun α f s => fixes_star_iff.2 ?_⟩
   have k (u) (m : u ∈ U) (g) : α g ≤ α (u * g) := by

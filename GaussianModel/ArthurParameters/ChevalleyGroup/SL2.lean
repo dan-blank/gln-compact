@@ -49,7 +49,6 @@ theorem map_twist : (twist z m).map f = twist (Units.map f z) (m.map f) := by ap
 theorem upper_add : upper (c + d) = upper c * upper d := by apply ext <;> simp [add_comm]
 theorem lower_add : lower (c + d) = lower c * lower d := by apply ext <;> simp
 theorem weyl_eq : (weyl : SL(2, R)) = upper 1 * lower (-1) * upper 1 := by apply ext <;> simp
-theorem weyl_mul_weyl : (weyl : SL(2, R)) * weyl = diag (-1) := by apply ext <;> simp
 theorem diag_mul_weyl : diag z * weyl = upper z.1 * lower (-z⁻¹.1) * upper z.1 := by apply ext <;> simp
 
 variable {m}

@@ -7,10 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Generic
 
 variable {τ : Scale} {L : Lin} [World L] [HasCopies L] {W : AllFields τ L} (Y : Coordinate W)
 
-theorem Coordinate.exists_members : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (S : Members Ω), Nonempty (S.Realises Y) :=
-  let ⟨Ω, a, b, ⟨M⟩⟩ := exists_model Y.hasLimits
-  ⟨Ω, a, b, M.exists_members Y.hasLimits⟩
-
 omit [HasCopies L] in
 theorem Coordinate.exists_presurface {Ω : Lin} [Tensor Ω] {S : Members Ω} (R : S.Realises Y) (h : Y.HasDegree)
     (deg : ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, S.Formula X → ∃ d, R.HasDegree X d) :

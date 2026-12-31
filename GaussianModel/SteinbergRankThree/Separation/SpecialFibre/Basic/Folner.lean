@@ -73,11 +73,6 @@ theorem eventually_mean_mean_units (g h : Addrˣ) (B r : ℝ) (e : 0 < ε) : ∀
   (eventually_mean_mean_map B (‖A‖ * |r|) e).mono fun _ k f a b => k f a b ((AddMonoidHom.mulRight h.1).comp (.mulLeft g.1)) id r
     ((continuous_const_mul _).mul continuous_const) continuous_id fun v l => ⟨A v, A.le_opNorm_of_le l, by simp [A]⟩
 
-theorem eventually_mean_mean_near (B r : ℝ) (e : 0 < ε) : ∀ᶠ R in atTop, ∀ f : Addr → ℝ, Continuous f → (∀ u, |f u| ≤ B) →
-    ∀ μ, size (μ - 1) ≤ 1 / 6 → |mean R (fun t => mean r fun s => f (t * μ + s)) - mean R fun t => f (t * μ)| ≤ ε :=
-  (eventually_mean_mean_map B (2 * |r|) e).mono fun _ k f a b μ h => k f a b (.mulRight μ) id r (continuous_mul_const μ) continuous_id
-    fun v l => (exists_re_mul_eq h v).imp fun _ m => ⟨by linarith [m.1], m.2⟩
-
 theorem eventually_mean_le (B r : ℝ) (e : 0 < ε) : ∀ᶠ R in atTop, ∀ f : Addr → ℝ, Continuous f → (∀ u, |f u| ≤ B) →
     ∀ c, (∀ v, mean r (fun t => f (re v + t)) ≤ c) → mean R f ≤ c + ε :=
   (eventually_mean_mean B r e).mono fun R k f a b c h => by
@@ -93,12 +88,6 @@ theorem eventually_mean_units (g h : Addrˣ) (B r : ℝ) (e : 0 < ε) : ∀ᶠ R
   (eventually_mean_mean_units g h B r e).mono fun R k f a b c δ l => by
     grw [abs_sub_le _ (mean R fun t => mean r fun s => f (g * t * h + s)), abs_sub_comm, k f a b, add_comm, add_le_add_iff_right]
     exact abs_mean_sub_const_le fun v _ => by simpa using l (reRight h (reLeft g v))
-
-theorem eventually_mean_near (B r : ℝ) (e : 0 < ε) : ∀ᶠ R in atTop, ∀ f : Addr → ℝ, Continuous f → (∀ u, |f u| ≤ B) →
-    ∀ c δ, (∀ v, |mean r (fun t => f (re v + t)) - c| ≤ δ) → ∀ μ, size (μ - 1) ≤ 1 / 6 → |mean R (fun t => f (t * μ)) - c| ≤ δ + ε :=
-  (eventually_mean_mean_near B r e).mono fun R k f a b c δ l μ h => by
-    grw [abs_sub_le _ (mean R fun t => mean r fun s => f (t * μ + s)), abs_sub_comm, k f a b μ h, add_comm, add_le_add_iff_right]
-    exact abs_mean_sub_const_le fun v _ => by simpa using l (reRight μ v)
 
 theorem mean_le_mul_mean (p : 0 < r) {v : RealAddress} (l : ‖v‖ + r ≤ R) (h : ∀ t, 0 ≤ f t) (a : Continuous f := by fun_prop) :
     mean r (fun t => f (re v + t)) ≤ (R / r) ^ Module.finrank ℝ RealAddress * mean R f := by

@@ -47,17 +47,6 @@ structure IsProfile (τ : P → ℝ) : Prop where
   nonneg (p : P) : 0 ≤ τ p
   le (R : ℝ) : ∃ K ≥ 0, ∀ σ, |σ| < R → ∀ p, graph (pair p).det σ ≤ K * τ p
 
-theorem isProfile_theta {Φ : ℝ → ℝ} {φ : Exponent (base n)} (cont : Continuous Φ) (pos : ∀ σ, 0 < Φ σ)
-    (sum : ∀ c : Chain (base n), c.IsFixed → IsFinite c → HasSum (fun σ => graph c σ * Φ σ) (c.val φ)) : IsProfile fun p : P => |(pair p).det.val φ| := by
-  have z (c : Chain (base n)) (σ) := mul_nonneg (graph_nonneg c σ) (pos σ).le
-  refine ⟨(FlatOn.of_unit ((PairPlaces.dets P).unit φ)).congr fun p m => .symm (abs_of_nonneg ((sum _ (pair p).det_fixed ((pair p).isFinite_det.2 m)).nonneg (z _))),
-    fun _ => abs_nonneg _, fun R => ?_⟩
-  obtain ⟨a, za, le⟩ := (isCompact_Icc (a := -R) (b := R)).exists_forall_le' cont.continuousOn fun σ _ => pos σ
-  refine ⟨a⁻¹, by positivity, fun σ l p => le_of_ne_zero (by positivity) fun ne => (le_inv_mul_iff₀' za).2 ?_⟩
-  have := graph_nonneg (pair p).det σ
-  grw [le σ (abs_le.1 l.le), ← le_abs_self]
-  exact le_hasSum (sum _ (pair p).det_fixed (isFinite_of_graph (pair p).det_fixed ne)) σ fun _ _ => z ..
-
 variable [NeZero n] (T : IsProfile τ) (two : 2 ≤ frank n) (whole : ∀ᶠ p in almost P, Whole (pair p).chain)
 include T two whole
 

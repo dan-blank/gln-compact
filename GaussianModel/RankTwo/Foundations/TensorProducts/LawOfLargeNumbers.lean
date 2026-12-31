@@ -68,11 +68,6 @@ theorem expMean_smul (n : frk N ≠ 0) (m : frk M ≠ 0) (g : N ≋ I := by with
 theorem expMean_mul (n : frk N ≠ 0) (m : frk N' ≠ 0) (g : N ≋ I := by within) (y : N' ≋ J := by within) (h : Apart (N.prod I) (N'.prod J) := by sites) :
     expMean (N * N') (I * J) = expMean N I + expMean N' J := expMean_smul n m
 
-theorem relLaw_smul (g : I ≲ N := by within) (y : Y ≲ M := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
-    relLaw (N • M) (I • Y) = relLaw N I ∗ relLaw M Y := by
-  rw [relLaw_eq_expLaw _ _ (g.smul y), relLaw_eq_expLaw N I, relLaw_eq_expLaw M Y, expLaw_smul, fibreRank_smul N M, Measure.conv_smul_left, Measure.conv_smul_right,
-    smul_smul, ENNReal.ofReal_mul (by simp)]
-
 structure Concentrated (M Y : K.Mod ι) (m v : ℝ) : Prop where
   comm : M ≋ Y
   mgf (l : ℝ) : ∫ e, exp (l * (e - m)) ∂expLaw M Y ≤ exp (v * l ^ 2 / 2)

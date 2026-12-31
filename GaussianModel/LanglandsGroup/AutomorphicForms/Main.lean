@@ -29,8 +29,6 @@ theorem represents (p : IsTensor α) : Represents Θ α := by
 
 theorem transfer (s : SameGroup Θ' Θ) : CarriesAll Θ' := .of_represents fun _ _ _ _ o => (h.represents (.object o)).transfer s
 
-theorem corollary : TensorProductRiemannHypothesis := fun _ _ _ _ p => (h.represents p).riemann
-
 end CarriesAll
 
 end LanglandsGroupTheory

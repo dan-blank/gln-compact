@@ -124,10 +124,6 @@ def top : OrderWithModulus F :=
 theorem modulusSize_top : (top F).modulusSize = fun _ ↦ 0 := by
   ext (_ | _) <;> simp [modulusSize, top]
 
-variable {F} in
-theorem isNear_top {v : Place F} (le : v.abs z ≤ exp (v.arch * τ)) : (top F).IsNear τ z v :=
-  .of_abs_le (by simpa [modulusSize_top])
-
 theorem minkowskiThreshold_top : (top F).minkowskiThreshold = logDegreeRootDiscr F := by
   simp [minkowskiThreshold, modulusSize_top]
 

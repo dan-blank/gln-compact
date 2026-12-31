@@ -61,9 +61,6 @@ theorem Cross.tendsto_restrict {t} (le : ∀ c, Λ₀.sec c ⊆ Λ.sec ((t + 1) 
   Filter.tendsto_iInf_iInf fun _ => Filter.tendsto_principal_principal.2 fun W ⟨B, G, a, l, size, flat, hi, lo⟩ =>
     ⟨B, G, a, l, size, flat, Gauge.zero_trans _ (Gauge.eq_zero _ (iSup_le fun _ => W.row_le _)) hi, lo⟩
 
-theorem Chart.exists_restrict {C' : Chart S} : C.A ∈ C'.holo → ∃ t, ∀ c, C.degrees.sec c ⊆ C'.degrees.sec ((t + 1) * c) :=
-  .imp fun _ l c => S.mono ((nsmul_le_nsmul_right l c).trans (C'.more c))
-
 theorem Chart.Certifies.isLayered (h : C.Certifies V Z u z w) (on : X.Upon C)
     (nil : ∀ D ∈ ({V, Z} : Set _), ∃ c : ℕ, ∀ p, 0 < X.U p → 0 < X.z p → min (X.U p) (X.z p) + c * D p ≤ 0) {l : Filter I} {W : I → Lat C.degrees}
     (lim : Tendsto W l (X.squared _ r D₀ area)) : Lat.IsLayered l W u z w := fun ε p =>

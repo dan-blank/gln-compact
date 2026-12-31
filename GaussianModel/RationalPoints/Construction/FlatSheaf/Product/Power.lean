@@ -128,14 +128,6 @@ private theorem hi_le (i : α ↪ β) {h} (t : W.Takes h P.g fun a => Q.g (i a))
   let ⟨h, t⟩ := P.copies.exists_takes (Q.copies_comp i)
   (P.factors_factor Λ a).comp (P.factors_emb Q i t) ((Q.factors_factor Λ (i a)).congr fun s m => (t a s m).symm) (P.hi_le Q i t) Y
 
-@[simp] theorem emb_emb (i : α ↪ β) (j : β ↪ γ) (Y : P.lin.Sub ι) : Q.emb R j (P.emb Q i Y) = P.emb R (i.trans j) Y :=
-  let ⟨g, t⟩ := P.copies.exists_takes (Q.copies_comp i); let ⟨h, u⟩ := Q.copies.exists_takes (R.copies_comp j)
-  (P.factors_emb Q i t).comp (Q.factors_emb R j u) (P.factors_emb R (i.trans j) fun a s m => (congrArg h (t a s m)).trans (u _ s m)) (Q.hi_le R j u) Y
-
-@[simp] theorem emb_refl (Y : P.lin.Sub ι) : P.emb P (.refl α) Y = Y :=
-  let ⟨_, t⟩ := P.limit.exists_to Y
-  ((P.factors_emb P (.refl α) (h := 1) fun _ _ _ => rfl).apply t).unique (t.of_eq fun n j => (t.has.has n j).induced_eq.symm)
-
 theorem isProduct (i : α ↪ γ) (j : β ↪ γ) (b : Function.Bijective (Sum.elim i j)) :
     R.sheaf.IsProduct P.sheaf Q.sheaf (select (c := c) U i) (select (c := c) U j) (P.emb R i) (Q.emb R j) :=
   let ⟨_, t⟩ := P.copies.exists_takes (R.copies_comp i); let ⟨_, u⟩ := Q.copies.exists_takes (R.copies_comp j)

@@ -21,21 +21,6 @@ theorem of_le (m : a ∈ Γ.sec t s) (p : t ≤ t' := by omega) (q : s ≤ s' :=
 
 theorem pow_mem (m : a ∈ Γ.sec t s) (n : ℕ) : a ^ n ∈ Γ.sec (t * n) (s * n) := n.rec (pow_zero a ▸ Γ.one ..) fun n i => pow_succ a n ▸ Γ.mul i m
 
-abbrev coordinateFibreBand (unit : IsUnit Γ.x) : Band K F where
-  toGrid := Γ
-  ring := { carrier := {a | ∃ n, a ∈ Γ.sec n n}
-            one_mem' := ⟨0, Γ.one ..⟩
-            zero_mem' := ⟨0, zero_mem _⟩
-            neg_mem' := .imp fun _ => neg_mem
-            mul_mem' := fun ⟨_, a⟩ ⟨_, b⟩ => ⟨_, Γ.mul a b⟩
-            add_mem' := fun ⟨m, a⟩ ⟨n, b⟩ => ⟨m + n, add_mem (Γ.of_le a) (Γ.of_le b)⟩ }
-  sec_le {t s _} m := ⟨t + s, Γ.of_le m⟩
-  y := Γ.x
-  y_mem := ⟨1, Γ.of_le Γ.mem.1⟩
-  y_central a := (Γ.central a).1
-  y_unit := unit
-  reach := 1
-
 variable {Γ} (inv : η * (Γ.ξ - 1) = 1)
 include inv
 
@@ -61,24 +46,9 @@ theorem Space.map_mul {𝔸 : Space F} (Z : 𝔸.Sub) (a b) : Z.map (𝔸.φ (a 
 namespace Free
 variable {Γ : Grid K F} (E : Free Γ) {t s t' s' : ℕ}
 
-theorem row_mono (p : t ≤ t' := by omega) (q : s ≤ s' := by omega) : E.row t s ≤ E.row t' s' := fun _ m => by simpa [p, q] using E.keeps (Γ.one (t' - t) (s' - s)) m
-
 def Divides : Prop := ∀ k t s, E.G (E.row (k + t) s) (E.row k s ⊔ (E.row t s).map (E.φ (Γ.x ^ k))) = 0
 
-theorem hi_band_unit (unit) : hi (𝔹 := Γ.coordinateFibreBand unit) E = ⨆ t, ⨆ s, E.row t s := le_antisymm
-  (iSup₂_le fun _ ⟨_, m⟩ => map_le_iff_le_comap.2 <| iSup₂_le fun _ _ _ i => le_iSup₂ (f := E.row) _ _ (E.keeps m i)) (iSup₂_le (row_le (𝔹 := Γ.coordinateFibreBand unit) E))
-
 variable {E}
-
-abbrev Divides.box (h : E.Divides) (unit) {γ m} (monic : E.Monic γ m) : Box (Γ.coordinateFibreBand unit) where
-  toFree := E
-  monic
-  finite k := by
-    nth_rw 1 [hi_band_unit]
-    exact E.G.iSup_eq_zero.2 fun t => E.G.iSup_eq_zero.2 fun s => bot_unique <| (h k t s).le.trans' <|
-      E.G.mono E.row_mono (sup_le_sup (le_iSup_of_le s (E.row_mono (one_mul k).ge)) (map_mono (row_le (𝔹 := Γ.coordinateFibreBand unit) E ..)))
-  γ
-  m
 
 variable (inv : η * (Γ.ξ - 1) = 1)
 

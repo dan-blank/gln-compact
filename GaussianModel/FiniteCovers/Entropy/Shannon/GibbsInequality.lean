@@ -126,44 +126,10 @@ theorem gap_pi_le [Fintype ι] {B : ι → Type*} (k : Ω → ∀ i, A i) (k' : 
 theorem abs_ent_sub_le : |ent k - ent k'| ≤ gap k k' := by
   rw [abs_le, gap]; constructor <;> linarith [given_swap k k', given_nonneg k k', given_nonneg k' k]
 
-theorem abs_given_sub_le : |given k c - given k' c'| ≤ gap k k' + gap c c' := by
-  rw [abs_le, gap, gap]; constructor
-  · linarith [given_triangle k' k c', given_triangle k c c', given_nonneg k k', given_nonneg c' c]
-  · linarith [given_triangle k k' c, given_triangle k' c' c, given_nonneg k' k, given_nonneg c c']
-
 variable {k k' c c'}
 
 theorem info_mono (e : k.FactorsThrough k') (f : c.FactorsThrough c') : info k c ≤ info k' c' := by
   linarith [info_le_add k k' c, info_le_add c c' k', given_eq_zero.2 e, given_eq_zero.2 f, info_comm c k', info_comm c' k']
-
-theorem ent_le_info (h : c.FactorsThrough k) (h' : c.FactorsThrough k') : ent c ≤ info k k' := le_trans (by simp [info]) (info_mono h h')
-
-theorem info_eq_zero : info k k' = 0 ↔ ∀ a b, pr (fun x => k x = a ∧ k' x = b) = pr (k · = a) * pr (k' · = b) := by
-  classical
-  cases isEmpty_or_nonempty Ω; · simp [info_eq, ent, pr]
-  have p x : 0 < pr (k · = k x) := prob_pos₄ x rfl
-  have q x : 0 < pr fun y => k y = k x ∧ k' y = k' x := prob_pos₄ x ⟨rfl, rfl⟩
-  have r x := div_pos (prob_pos₄ (E := (k' · = k' x)) x rfl) (q x)
-  let f x := pr (k · = k x) * (pr (k' · = k' x) / pr fun y => k y = k x ∧ k' y = k' x)
-  have one x : f x = 1 ↔ pr (fun y => k y = k x ∧ k' y = k' x) = pr (k · = k x) * pr (k' · = k' x) := by
-    simp only [f]; rw [← mul_div_assoc, div_eq_one_iff_eq (q x).ne', eq_comm]
-  have e : info k k' = -𝔼 x, logb 2 (f x) := by
-    simp only [f, logb_mul (p _).ne' (r _).ne', Finset.expect_add_distrib, info, given_eq_expect, ent, Finset.expect_neg_distrib]; ring
-  refine ⟨fun h a b => ?_, fun h => by simp [e, fun x => (one x).2 (h ..)]⟩
-  have z : 𝔼 x, log (f x) = 0 := by
-    simpa only [e, logb, ← Finset.expect_div, neg_eq_zero, div_eq_zero_iff, (log_pos one_lt_two).ne', or_false] using h
-  have l : 𝔼 x, f x ≤ 1 := expect_ratio_le (w := fun a _ => pr (k · = a)) (fun _ _ => prob_nonneg₆ _) fun _ =>
-    ⟨Finset.univ.image k, by simpa using (sum_prob (E := fun _ => True) (k := k) (s := Finset.univ.image k) (by simp)).le, by simp⟩
-  have o x : f x = 1 := by_contra fun n => by
-    have : 𝔼 x, log (f x) < 𝔼 x, (f x - 1) := Finset.expect_lt_expect (fun x _ => log_le_sub_one_of_pos (mul_pos (p x) (r x)))
-      ⟨x, by simp, log_lt_sub_one_of_pos (mul_pos (p x) (r x)) n⟩
-    rw [Finset.expect_sub_distrib, Fintype.expect_const] at this; linarith
-  have le a : pr (fun x => k x = a ∧ k' x = b) ≤ pr (fun x => k x = a ∧ True) * pr (k' · = b) := by
-    by_cases m : ∃ x, k x = a ∧ k' x = b
-    · obtain ⟨x, rfl, rfl⟩ := m; simp [(one x).1 (o x)]
-    · simp only [not_exists.1 m, prob_false]; exact mul_nonneg (prob_nonneg₆ _) (prob_nonneg₆ _)
-  simpa using (Finset.sum_eq_sum_iff_of_le (s := insert a (Finset.univ.image k)) fun a _ => le a).1
-    (by rw [← Finset.sum_mul, sum_prob (by simp), sum_prob (by simp)]; simp) a (by simp)
 
 theorem Lens.given_rest [Nonempty Ω'] (l : Lens Ω Ω') (k : Ω → α) : given k l.rest = 𝔼 x, ent fun a => k (l.set a x) := by
   classical

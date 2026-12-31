@@ -53,8 +53,6 @@ structure Linear (X : ∀ n, Sys (Ω n)) : Prop where
   rational : 𝓥.out.Rational X
   bounded : ∃ t : ℝ, ∀ᶠ n in 𝓥.𝒰, (𝓥.term n).Linear (X n) fun _ => t * 𝓥.unit n
 
-def From (R : Set ι) (X : ∀ n, Sys (Ω n)) : Prop := ∀ᶠ n in 𝓥.𝒰, (X n).Over (𝓥.term n).const ((𝓥.term n).fieldOn R)
-
 end Products
 end
 
@@ -64,8 +62,6 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] {ι : Type} [Fintype ι] (V : Prod
 @[simps] def products : Products (fun _ : ℕ => Ω) ι := { 𝒰 := hyperfilter ℕ, term _ := V, unit _ := 1, unit_pos _ := one_pos }
 
 abbrev family : Varieties (fun _ : ℕ => Ω) ι := V.products.out
-
-theorem variety_family : V.variety.family = V.family := rfl
 
 abbrev cls (X : Sys Ω) : V.family.Cl := V.family.cls fun _ => X
 

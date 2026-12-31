@@ -40,12 +40,6 @@ theorem simple_copies {A B : Set Site} (_ : Disjoint A B) {Z : L.Sub ι} (m : (O
   rw [On.congr x ((e i i).1.trans (e i j).1.symm), On.congr y ((e j j).2.trans (e i j).2.symm), ← Hom.map_inf, ← Hom.map_map]
   exact ⟨(Emb.dist_eq ..).trans_le l.le, Emb.rk_eq .., Emb.rk_eq ..⟩
 
-theorem Simple.emb {L' : Lin} [World L'] (φ : Emb L L') (o : ∀ (S : Set Site) {ι : Type} [Finite ι] {X : L.Sub ι}, On S X → On S (φ X))
-    {R K : ℕ} {ε : ℝ} {A B} {Z : Fin R → Fin R → L.Sub ι} (h : Simple K ε A B Z) : Simple K ε A B fun i j => φ (Z i j) := by
-  obtain ⟨κ, _, f, X, Y, a, b, k, x, y, h⟩ := h
-  refine ⟨κ, ‹_›, f, _, _, a, b, k, fun i => o _ (x i), fun j => o _ (y j), ?_⟩
-  simpa only [← Hom.map_inf, ← Hom.map_map, Emb.dist_eq, Emb.rk_eq]
-
 theorem simple_scalarKer {k : Type} [Field k] [Module k L.M] [Scalars k L] {R : ℕ} (l : Fin R → Matrix κ μ k) (r : Fin R → Matrix μ ι k)
     {Z : Fin R → Fin R → L.Sub ι} (e : ∀ i j x, x ∈ Z i j ↔ act (l i) (act (r j) x) = 0) {a : ℝ} (c : ∀ i j, rk (Z i j) = a) (A B) :
     Simple (Nat.card ι + Nat.card μ) 0 A B Z := by

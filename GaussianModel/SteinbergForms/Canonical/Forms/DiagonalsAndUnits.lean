@@ -89,10 +89,6 @@ theorem lim_full (h : ∀ᶠ ε in 𝓝[>] 0, 1 - ε ≤ C.norm (x ε)) : ∀ᶠ
   (tendsto_of_tendsto_of_tendsto_of_le_of_le' ((Continuous.tendsto' (by fun_prop) _ _ (by simp)).mono_left nhdsWithin_le_nhds) tendsto_const_nhds h
     (.of_forall fun _ => C.norm_le _)) tendsto_tiny
 
-theorem lim_congr (h : ∀ᶠ ε in 𝓝[>] 0, C.norm (x ε - y ε) ≤ ε) : ∀ᶠ n in slow, C.lim n x = C.lim n y := by
-  filter_upwards [C.lim_norm (x - y) ((squeeze_zero' (.of_forall fun _ => C.gauss.nonneg ..) h nhdsWithin_le_nhds).comp tendsto_tiny), C.lim_ops (x - y) y] with n a b
-  simpa [C.eq_zero a.le] using b.1
-
 theorem lim_lies (h : ∀ᶠ ε in 𝓝[>] 0, Lies S (x ε)) : ∀ᶠ n in slow, Lies S (C.lim n x) := by
   choose f e using C.cls_surjective
   obtain ⟨T, c, on⟩ := Laurent.exists_lies (f ∘ x ∘ tiny)

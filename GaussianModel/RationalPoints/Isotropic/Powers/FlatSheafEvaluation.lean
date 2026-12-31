@@ -130,9 +130,6 @@ theorem ht_le : ht (e.emb Λ G Y) ≤ F.ht e.lim Y := ((e.exists_emb Λ G).choos
 theorem rational : Λ.K c (e.emb Λ G Y) := let ⟨_, t⟩ := Γ.exists_to Y
   ⟨(e.to_emb Λ G y t).mem (fun n => (e.mem n).mono (fun _ _ _ => c.alg_of_const) le_rfl) (e.alg t.has), ((e.exists_emb Λ G).choose_spec y).1.1⟩
 
-theorem on_emb {S} (a : e.atlas.sites ⊆ S) (w : W.sites ⊆ S) : On S (e.emb Λ G Y) :=
-  let ⟨_, t⟩ := Γ.exists_to Y; (e.to_emb Λ G y t).on a fun n j => On.mono (e.on t.has n j) w
-
 theorem ht_emb [Unbounded (𝒰 : Filter I)] (p : ∀ n, e.probe n = e.lim) : ht (e.emb Λ G Y) = F.ht e.lim Y := by
   obtain ⟨X, t, f, best⟩ := G.exists_best_at (y e.lim)
   have q n : (W n).ht e.lim (X n) = (e.pieces n).ht fun j => e.ev n j (X n j) := p n ▸ Stage.sum_congr _ (e.ht_eq f n)

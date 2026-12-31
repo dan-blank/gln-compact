@@ -127,13 +127,6 @@ theorem finite_of_fibre_eq_scalarMap {Y' : (Fam (J → M k) L).Sub κ} {A : (J �
   filter_upwards [e, g, fibre_map (G ⊓ Y.comap .fst) .snd, fibre_inf G (Y.comap .fst), fibre_comap Y (.fst (κ := κ))] with p e g a b c
   rw [e, a, b, c]; ext; simp [g, (Equiv.sumArrowEquivProdArrow ..).symm.surjective.exists, and_comm]
 
-theorem fin_of_kcomap {Y' : (Fam (J → M k) L).Sub κ} {A : (J → M k) → Matrix ι κ k} (h : Fam.Fin t Y) (a : Rational A)
-    (e : ∀ᶠ p in general _, Y'.fibre p = (Y.fibre p).scalarComap (A p)) : Fam.Fin t Y' := by
-  obtain ⟨G, o, g⟩ := exists_graph (L := L) a
-  refine cast (congrArg _ (eq_iff.2 ?_)) (Class.map (f := .fst) _ (Class.inf _ (fin_of_ordinary o t) (Class.comap (f := .snd) _ h)))
-  filter_upwards [e, g, fibre_map (G ⊓ Y.comap .snd) .fst, fibre_inf G (Y.comap .snd), fibre_comap Y (.snd (ι := κ))] with p e g a b c
-  rw [e, a, b, c]; ext; simp [g, (Equiv.sumArrowEquivProdArrow ..).symm.surjective.exists]
-
 section
 variable (o' : (Ordinary k L).fam _ E') (o : (Ordinary k L).fam _ E) (l : E' ≤ E)
 include o' o l

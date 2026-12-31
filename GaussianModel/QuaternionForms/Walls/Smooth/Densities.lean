@@ -61,27 +61,6 @@ theorem exists_exhaustion [LocallyCompactSpace X] (o : IsOpen U ∧ IsSigmaCompa
     fun x i => (Nat.find_spec (e x)).resolve_left (· i),
     fun C s k => (b C s k).imp fun N b x i => (b x i).elim fun n m => (Nat.find_le (.inr m.2)).trans m.1⟩
 
-theorem innerRegular_withDensity [IsFiniteMeasure μ] [μ.InnerRegular] (i : ∫⁻ x, h x ∂μ ≠ ⊤) : (μ.withDensity h).InnerRegular := by
-  refine ⟨fun A m r l => ?_⟩
-  obtain ⟨δ, q, b⟩ := exists_pos_setLIntegral_lt_of_measure_lt i (tsub_pos_of_lt l).ne'
-  obtain ⟨C, s, k, d⟩ := m.exists_isCompact_sdiff_lt (measure_ne_top μ _) q.ne'
-  exact ⟨C, s, k, lt_of_tsub_lt_tsub_left (le_measure_sdiff.trans_lt ((withDensity_apply' ..).trans_lt (b _ d)))⟩
-
-theorem exists_measure_compact {L : (X → ℝ) → ℝ} (m : IsMeasureOn L K) (k : IsCompact K) (p : ∀ φ, IsTest φ → 0 ≤ φ → tsupport φ ⊆ K → 0 ≤ L φ) :
-    ∃ ν : Measure X, IsFiniteMeasure ν ∧ ν.InnerRegular ∧ ∀ φ, IsTest φ → tsupport φ ⊆ K → L φ = ∫ x, φ x ∂ν := by
-  obtain ⟨μ, q, _, _, i, e⟩ := m K le_rfl k
-  have b : ∀ᵐ x ∂μ, x ∈ K → 0 ≤ q x := ae_imp_of_ae_restrict <| ae_nonneg_of_forall_setIntegral_nonneg i.restrict fun A m _ => by
-    have t := isTest_indicator (m.inter k.measurableSet) inter_subset_right k
-    have s := tsupport_indicator_subset_of (φ := 1) (inter_subset_right (s := A)) k
-    rw [Measure.restrict_restrict m, ← integral_indicator_smul (m.inter k.measurableSet), ← e _ t s]
-    exact p _ t (indicator_nonneg (by simp)) s
-  refine ⟨_, isFiniteMeasure_withDensity_ofReal i.2, innerRegular_withDensity i.lintegral_lt_top.ne, fun φ t s => ?_⟩
-  rw [e φ t s, integral_withDensity_eq_integral_toReal_smul₀ i.aemeasurable.ennreal_ofReal (by simp)]
-  refine integral_congr_ae (b.mono fun x b => ?_)
-  by_cases i : x ∈ K
-  · simp [b i, mul_comm]
-  · simp [image_eq_zero_of_notMem_tsupport (mt (@s x) i)]
-
 theorem exists_measure_iSup {ν : κ → Measure X} (d : Directed (· ≤ ·) ν) : ∃ μ : Measure X, ∀ A, MeasurableSet A → μ A = ⨆ i, ν i A := by
   refine ⟨.ofMeasurable (fun A _ => ⨆ i, ν i A) (by simp) fun A m j => ?_, Measure.ofMeasurable_apply⟩
   simp only [measure_iUnion j m, ENNReal.tsum_eq_iSup_sum]
@@ -136,34 +115,6 @@ theorem exists_common [Countable κ] {L : κ → (X → ℝ) → F} {U : κ → 
     ← integral_finsetSum _ fun _ _ => integrable_smul (t _) (n _)]
   congr with x
   obtain z | z := z x <;> simp [indicator_apply, z]
-
-theorem exists_measure [LocallyCompactSpace X] {L : (X → ℝ) → ℝ} (m : IsMeasureOn L U) (o : IsOpen U)
-    (p : ∀ φ, IsTest φ → 0 ≤ φ → tsupport φ ⊆ U → 0 ≤ L φ) : ∃ μ : Measure X, μ.InnerRegular ∧ μ Uᶜ = 0 ∧ (∀ K ⊆ U, IsCompact K → μ K < ⊤) ∧
-      ∀ φ, IsTest φ → tsupport φ ⊆ U → L φ = ∫ x, φ x ∂μ := by
-  let ι := {K // K ⊆ U ∧ IsCompact K}
-  choose ν _ _ e using fun K : ι => exists_measure_compact (m.mono K.2.1) K.2.2 fun φ a b s => p φ a b (s.trans K.2.1)
-  have k (K : ι) := K.2.2.measurableSet
-  have v (K C : ι) {A} (m : MeasurableSet A) (s : A ⊆ K.1) (t : A ⊆ C.1) : ν K A = ν C A := by
-    have e (K : ι) (s : A ⊆ K.1) := (e K _ (isTest_indicator m s K.2.2) (tsupport_indicator_subset_of s K.2.2)).trans (integral_indicator_one m)
-    exact (measureReal_eq_measureReal_iff).1 ((e K s).symm.trans (e C t))
-  have l (K C : ι) {A} (m : MeasurableSet A) (s : A ∩ K.1 ⊆ C.1) : (ν K).restrict K.1 A ≤ (ν C).restrict C.1 A := by
-    rw [Measure.restrict_apply m, Measure.restrict_apply m, v K C (m.inter (k K)) inter_subset_right s]
-    exact measure_mono (subset_inter inter_subset_left s)
-  obtain ⟨μ, d⟩ := exists_measure_iSup (ν := fun K => (ν K).restrict K.1) fun K C => ⟨⟨_, union_subset K.2.1 C.2.1, K.2.2.union C.2.2⟩,
-    Measure.le_iff.2 fun _ m => l _ _ m fun _ i => .inl i.2, Measure.le_iff.2 fun _ m => l _ _ m fun _ i => .inr i.2⟩
-  have r (K : ι) {A} (m : MeasurableSet A) (s : A ⊆ K.1) : μ A = ν K A := by
-    rw [d A m, ← (ν K).restrict_eq_self s]
-    exact le_antisymm (iSup_le fun C => l C K m (inter_subset_left.trans s)) (le_iSup_of_le K le_rfl)
-  refine ⟨μ, ⟨fun A m t b => ?_⟩, ?_, fun K s c => (r ⟨K, s, c⟩ c.measurableSet le_rfl).trans_lt (measure_lt_top ..), fun φ t s => ?_⟩
-  · simp only [d A m, lt_iSup_iff, Measure.restrict_apply m] at b
-    obtain ⟨K, b⟩ := b
-    obtain ⟨C, s, c, b⟩ := (m.inter (k K)).exists_lt_isCompact b
-    exact ⟨C, s.trans inter_subset_left, c, by rwa [r K c.measurableSet (s.trans inter_subset_right)]⟩
-  · rw [d _ o.measurableSet.compl, ENNReal.iSup_eq_zero]
-    exact fun K => by rw [Measure.restrict_apply' (k K), (disjoint_compl_left_iff_subset.2 K.2.1).inter_eq, measure_empty]
-  let K : ι := ⟨_, s, t.compact⟩
-  have z (μ : Measure X) := setIntegral_eq_integral_of_forall_compl_eq_zero (μ := μ) fun _ => image_eq_zero_of_notMem_tsupport (f := φ)
-  rw [e K φ t le_rfl, ← z μ, ← z (ν K), (Measure.restrict_congr_meas (k K)).2 fun A s m => r K m s]
 
 end IsMeasureOn
 

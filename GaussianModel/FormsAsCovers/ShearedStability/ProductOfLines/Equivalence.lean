@@ -56,28 +56,4 @@ theorem IsIterated.comap [F.IsEquivalence] [G.IsEquivalence] {row : ℤ → N �
     fun X => by rw [← σ.mass_iso (e X), ← σ.additive.iso (e X), ← ρ.additive.iso (e X), ← σ.mass_comap]; exact z _
   exact ⟨_, ⟨_, _, h, rfl, rfl⟩, fun _ _ b => u.1 b, fun _ _ b => u.2 b⟩
 
-theorem IsProduct.exists_comap [F.Full] [F.Faithful] [G.Full] [G.Faithful] {S : Cond D} {S' : Cond V} {T' : Cond N} {row' : ℤ → N → V}
-    (h : IsProduct k T' S' row') (it : IsIterated k C h.value S'.σ T'.σ) (c : IsComplete T'.σ) (i : IsImage S' S.σ fun E => F.obj E.obj)
-    (all : ∀ X, T'.P X → G.essImage X) {row : ℤ → M → D} (e : ∀ n E, row' n (G.obj E) ≅ F.obj (row n E)) :
-    ∃ (T : Cond M) (h : IsProduct k T S row), IsComplete T.σ ∧ IsIterated k C h.value S.σ T.σ := by
-  have mem X : S'.P (F.obj X) ↔ S.P X := (i.mem _).trans ⟨fun ⟨E, ⟨e⟩⟩ => S.P.prop_of_iso (F.preimageIso e) E.2, fun p => ⟨⟨X, p⟩, ⟨.refl _⟩⟩⟩
-  have f (E) : S'.P ((S.P.ι ⋙ F).obj E) := (mem _).2 E.2
-  have g (E) : T'.P (((T'.P.inverseImage G).ι ⋙ G).obj E) := E.2
-  have : (S'.P.lift _ f).IsEquivalence := { essSurj := ⟨fun E => ((i.mem _).1 E.2).imp fun _ ⟨e⟩ => ⟨ObjectProperty.isoMk _ e⟩⟩ }
-  have : (T'.P.lift _ g).IsEquivalence :=
-    { essSurj := ⟨fun E => have ⟨X, ⟨e⟩⟩ := all _ E.2; ⟨⟨X, T'.P.prop_of_iso e.symm E.2⟩, ⟨ObjectProperty.isoMk _ e⟩⟩⟩ }
-  let T : Cond M := ⟨_, T'.σ.comap (T'.P.lift _ g)⟩
-  have m X : T.P X ↔ ∀ n, S.P (row n X) := (h.mem _).trans (forall_congr' fun n => (S'.P.prop_iff_of_iso (e n X)).trans (mem _))
-  have u {X} (p : T.P X) : T.mass X = T'.mass (G.obj X) := (T.mass_eq p).trans ((T'.σ.mass_comap (T'.P.lift _ g) _).trans (T'.mass_eq p).symm)
-  have v {X} (p : T.P X) n : S'.mass (row' n (G.obj X)) = S.mass (row n X) :=
-    (S'.mass_iso (e n X)).trans ((i.mass ⟨_, (m X).1 p n⟩).trans (S.mass_eq _).symm)
-  refine ⟨T, ⟨m, @fun X p => ?_, fun p => ?_, fun n p => ?_⟩, isComplete_comap _ c, ?_⟩
-  · exact (T.Z_eq p).trans <| (T'.Z_eq p).symm.trans <| (h.Z p).trans <| Finset.sum_congr rfl fun n _ => congrArg _ <|
-      (S'.Z_iso (e n X)).trans ((i.Z ⟨_, (m X).1 p n⟩).trans (S.Z_eq _).symm)
-  · simpa only [u p, v p] using h.mass_le p
-  · simpa only [u p, v p] using h.le_mass n p
-  convert it.comap (S'.P.lift _ f) (T'.P.lift _ g) (row' := fun n E => ⟨_, (m _).1 E.2 n⟩) fun n E => ObjectProperty.isoMk _ (e n E.obj) using 1
-  exact Stability.eq_of_eq (ext_below fun _ E => ⟨fun b => (i.below.2 b).snd, fun b => i.below.1 ⟨f E, b⟩⟩)
-    (funext fun E => (i.Z E).symm.trans (S'.Z_eq (f E)))
-
 end FormsAsCovers.Shear

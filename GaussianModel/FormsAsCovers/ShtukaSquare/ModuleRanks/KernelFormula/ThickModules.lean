@@ -75,9 +75,6 @@ theorem cl_insert (e : a + w = b := by push_cast; linarith) : N.G (N.cl (insert 
 theorem excess_insert {W} (e : a + w = b := by push_cast; linarith) : N.G (N.cl (insert (w, f) I) b) W ≤ N.G (N.im f a b) W + N.G (N.cl I b) W :=
   (N.G.triangle ..).trans ((add_le_add (cl_insert e).le (N.G.sup_le_add ..)).trans (zero_add _).le)
 
-theorem act_act (h : N.Has w s) (k : N.Has w' f) (ξ) (e : b + w = c := by push_cast; linarith) (e' : a + w' = b := by push_cast; linarith) :
-    N.M.act b c s (N.M.act a b f ξ) = N.M.act a c (s * f) ξ := N.thick.act_act (h.mem e) (k.mem e') ξ
-
 theorem map_im (h : s ∈ N.𝓡.sec (c - b)) (k : f ∈ N.𝓡.sec (b - a)) : (N.im f a b).map (N.M.act b c s) = N.im (s * f) a c := by
   rw [← map_comp, im, N.thick.mul h k]; rfl
 

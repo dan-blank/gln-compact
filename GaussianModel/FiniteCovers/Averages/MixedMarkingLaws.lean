@@ -32,9 +32,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Pri
 section Fixed
 variable {ι : Type} (W : Loads Z ι) {m m' : ι → Z → L.SubspaceFlag} {B B' : ℝ}
 
-theorem tendsto_burden (c : ∀ i ∈ W.index, ∀ᵐ ζ, ContinuousAt (W.κ i) ζ) :
-    Tendsto (T.burden W) (comap Z.pos atTop) (𝓝 (∑ i ∈ W.index, ∫ ζ, W.κ i ζ)) := tendsto_finsetSum _ fun i a => T.tendsto_total (W.confined i) (c i a)
-
 theorem tendsto_mean_weigh {f : ι → Z → ℝ} (h : ∀ i, BddReal (f i)) :
     Tendsto (fun ξ => ∫ z in unitBand Z ξ, |T.weigh W z f - ∑ i ∈ W.index, ∫ ζ, W.κ i ζ * f i ζ|) atTop (𝓝 0) := by
   have k (i) := (W.confined i).mul (h i)
@@ -149,15 +146,6 @@ theorem near_remoteBandCoherence (c : ∀ i ∈ W.index, ∀ᵐ ζ, ContinuousAt
 
 theorem remoteBandCoherence_nonneg : 0 ≤ T.remoteBandCoherence W m := ge_of_tendsto' (T.tendsto_remoteBandCoherence W h 0) fun _ => by positivity
 
-theorem remoteBandCoherence_translate (u : Z) : T.remoteBandCoherence (W.translate u) (fun i ζ => m i (ζ * u)) = T.remoteBandCoherence W m := by
-  refine (((T.tendsto_remoteBandCoherence W h fun _ => 0 - Z.pos u).comp (tendsto_atTop_add_const_left _ (-Z.pos u) tendsto_id)).congr fun ξ => ?_).limUnder_eq
-  simp only [Frobenius.mixed_translate, Function.comp]
-  rw [← (measurePreserving_mul_left volume u⁻¹).setIntegral_preimage_emb (measurableEmbedding_mulLeft _)]
-  congr 2; ext; simp [unitBand, add_assoc]
-
-theorem remoteBandCoherence_aut (τ : Aut L) : T.remoteBandCoherence W (fun i ζ => τ • m i ζ) = T.remoteBandCoherence W m := by
-  simp [Frobenius.remoteBandCoherence, T.mixed_aut W h.bddFlags]
-
 theorem exists_typical {ι' : Type} {W' : Loads Z ι'} {m' : ι' → Z → L.SubspaceFlag} (h' : ConstantMarks B' m') {f : ι → Z → ℝ} (k : ∀ i, BddReal (f i)) :
     ∃ z : ℝ → Z, Tendsto z atTop (comap Z.pos atTop) ∧ Tendsto (fun ξ => ‖T.mixed W m 0 (z ξ)‖) atTop (𝓝 √(T.remoteBandCoherence W m)) ∧
       Tendsto (fun ξ => ‖T.mixed W' m' 0 (z ξ)‖) atTop (𝓝 √(T.remoteBandCoherence W' m')) ∧
@@ -172,17 +160,6 @@ theorem exists_typical {ι' : Type} {W' : Loads Z ι'} {m' : ι' → Z → L.Sub
   have o (x y z : ℝ) : |x| ≤ |x| + |y| + |z| ∧ |y| ≤ |x| + |y| + |z| ∧ |z| ≤ |x| + |y| + |z| := by clear * -; grind
   exact ⟨z, tendsto_comap_iff.2 (tendsto_atTop_mono (fun ξ => (of_not_not (i ξ)).1) tendsto_id), (s fun _ => (o ..).1).sqrt.congr (by simp),
     (s fun _ => (o ..).2.1).sqrt.congr (by simp), s fun _ => (o ..).2.2⟩
-
-theorem sqrt_remoteBandCoherence_le_of {ι' : Type} {W' : Loads Z ι'} {m' : ι' → Z → L.SubspaceFlag} (h' : ConstantMarks B' m') {f : ι → Z → ℝ} (k : ∀ i, BddReal (f i))
-    (l : ∀ᶠ z in comap Z.pos atTop, ‖T.mixed W m 0 z‖ ≤ ‖T.mixed W' m' 0 z‖ + T.weigh W z f) :
-    √(T.remoteBandCoherence W m) ≤ √(T.remoteBandCoherence W' m') + ∑ i ∈ W.index, ∫ ζ, W.κ i ζ * f i ζ :=
-  let ⟨_, t, a, b, c⟩ := T.exists_typical W h (W' := W') h' k
-  le_of_tendsto_of_tendsto a (b.add c) (t.eventually l)
-
-theorem sqrt_remoteBandCoherence_le (h' : ConstantMarks B' m') :
-    √(T.remoteBandCoherence W m) ≤ √(T.remoteBandCoherence W m') + ∑ i ∈ W.index, ∫ ζ, W.κ i ζ * d2 (m i ζ) (m' i ζ) :=
-  T.sqrt_remoteBandCoherence_le_of W h h' (fun i => (h.bddFlags i).d2 (h'.bddFlags i)) <| .of_forall fun z => by
-    grw [← T.d2_mixed_le W h.bddFlags 0 z h'.bddFlags, add_comm]; simpa using d2_triangle (T.mixed W m 0 z) (T.mixed W m' 0 z) 0
 
 theorem le_sqrt_remoteBandCoherence {x : L.SubspaceFlag} (n : x.In (Neutral ·)) : ∑ i ∈ W.index, ∫ ζ, W.κ i ζ * pair (m i ζ) x ≤ √(T.remoteBandCoherence W m) * ‖x‖ :=
   let ⟨_, _, a, _, c⟩ := T.exists_typical W h (W' := W) h fun i => (h.bddFlags i).pair (.const x)

@@ -61,16 +61,11 @@ theorem Made.mono {f : A ⟶ W.total M} (h : W.Made S G f) (s : S ≤ S') (g : G
 
 theorem rows_id : W.rows (𝟙 M) = 𝟙 _ := biproduct.hom_ext _ _ (by simp [rows])
 
-variable (W S G) in
-def formulas : Formulas (W.total M) := ⟨W.Made S G, S, .id, .comp, .sum, .pull⟩
-
 variable {𝔽 : Formulas (W.total M)}
 
 variable (𝔽) in
 def IsClosure (C : W.Good M) : Prop := ∃ (A : D) (f : A ⟶ _), 𝔽.Mem f ∧ ∃ θ < Real.pi / 2,
   ∀ C' : W.Good M, C ≤ C' ↔ σ.loι θ A ≫ f ≫ biproduct.π _ W.first ≫ (W.T W.first).map C'.p = 0
-
-theorem IsClosure.made {C : W.Good M} : IsClosure (W.formulas S G) C → C ∈ W.made S G := fun ⟨_, _, m, _, l, h⟩ => Made.closure m l h
 
 theorem exists_made_round (first : End.of (W.act M (𝟙 (W.T W.first))) ∈ 𝔽.ring) (sec : ∀ s ∈ W.sec W.first W.last, End.of (W.act M s) ∈ 𝔽.ring)
     {f : A ⟶ W.total M} {h : _ ⟶ B} (m : 𝔽.Mem f) (t : IsTri f h) {C : W.Good M} (n : 𝔽.Mem (W.rows C.ι)) {ε : ℝ} (pos : 0 < ε) :

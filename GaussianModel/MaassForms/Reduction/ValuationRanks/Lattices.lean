@@ -122,32 +122,5 @@ theorem exists_isSum (const : constants L ≤ E) (c : IsSplitting d) (m : ∀ j,
   exact ⟨(Lin.Map.isUnit_iff.2 ⟨(Lin.Map.injective_iff_surjective _ rfl).2 s, s⟩).unit, .sum fun j _ => mi j, (integers v).sum_mem fun j _ => p j, range,
     fun j => ⟨q j, (pol_neutral (nq j)).le, fun u => ((e ..).1 (sum j u).symm).2⟩⟩
 
-theorem exists_bounded_near (const : constants L ≤ E) (m : φ ∈ autOver E.toClass) (p : φ.1 ∈ integers v) (z : 0 ≤ s) :
-    ∃ ψ ∈ autOver E.toClass ⊓ ϖ.bounded, rk (ψ.1 - φ.1).range ≤ 1 - ϖ.r s φ.1 := by
-  obtain ⟨c, mc, k⟩ := ϖ.exists_smith (.of_le const) m s
-  obtain ⟨d, n, idem, -, -, r, -⟩ := exists_idempotent (v := v) (P := 1) .one (by simp) (rk_nonneg (c.comp φ.1).ker) (by simp [rk_le_one])
-  replace idem (u) : d (d u) = d u := DFunLike.congr_fun idem u
-  have a := (c.comp φ.1).rk_ker_add_range
-  obtain ⟨i, q, -, nq, pi, im, e⟩ := exists_lattice v const ((mc.comp m).preimage E.bot) n r.symm
-  obtain ⟨i', q', mi, nq', pi', -, e'⟩ := exists_lattice v const (mc.preimage E.bot) n (by
-    rw [Lin.Map.range, Lin.Map.image_comp, ← Lin.Map.range, φ.1.surjective_iff.1 (Lin.Map.isUnit_iff.1 φ.isUnit).2] at a; linarith [c.rk_ker_add_range])
-  let ψ := φ.1 * (c * φ.1) + i' * q * (1 - c * φ.1)
-  have inv : (c + i * q' * (1 - φ.1 * c)) * ψ = 1 := Lin.Map.ext fun u => by
-    have h (u) := (e' u _).1 rfl; simp only [Lin.Map.mem_preimage, Lin.Sub.mem_bot] at h
-    obtain ⟨w, -, x⟩ := Lin.Map.mem_image.1 (im.le (Lin.Map.mem_image.2 ⟨u - c (φ.1 u), mem_top, rfl⟩))
-    have : i (d (q (u - c (φ.1 u)))) = u - c (φ.1 u) := (e ..).2 ⟨by simp [k.inv], by simp only [← x, idem]⟩
-    simp [ψ, h, k.inv, -map_sub, this]
-  have j : Function.Injective ψ := Function.LeftInverse.injective (g := ⇑(c + i * q' * (1 - φ.1 * c))) (DFunLike.congr_fun inv :)
-  have u := Lin.Map.isUnit_iff.2 ⟨j, (ψ.injective_iff_surjective rfl).1 j⟩
-  have int {a b c} (x : a ∈ integers v) (y : Neutral.HasMap b) (z : c ∈ integers v) : a * b * (1 - c) ∈ integers v :=
-    mul_mem (mul_mem x (pol_neutral y).le) (sub_mem (one_mem _) z)
-  refine ⟨u.unit, ⟨.add (.comp m (mc.comp m)) (.comp (mi.comp (nq.mono const)) (.sub .one (mc.comp m))), 0, s,
-    (ϖ.r_at_zero _).trans_le (add_mem (mul_mem p k.source) (int pi' nq k.source)), ?_⟩, ?_⟩
-  · rw [Units.inv_eq_of_mul_eq_one_left (u := u.unit) inv]
-    exact (ϖ.r_add ..).trans (add_nonpos k.r_inv (ϖ.r_of_nonpos (int pi nq' k.target) (by simpa)).le)
-  · have l : (c.comp φ.1).range ≤ (ψ - φ.1).ker := by simp [SetLike.le_def, ψ, k.inv]
-    have := (ψ - φ.1).rk_ker_add_range; simp only [Nat.card_unique, Nat.cast_one] at this
-    rw [u.unit_spec]; linarith [rk_mono l, k.rk_source]
-
 end
 end Maass.Reduction.ValuationRanks.Valuations

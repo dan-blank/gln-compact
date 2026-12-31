@@ -118,9 +118,6 @@ variable [Finite α]
 theorem exists_unit (h : A.Ample Λ H) : ∃ θ ∈ sec X s H, IsUnit θ :=
   let ⟨f, m, u⟩ := X.exists_unit h (Set.finite_range s).toFinset; ⟨_, ⟨f, m, rfl⟩, Pi.isUnit_iff.2 fun a => u _ (by simp)⟩
 
-theorem under_mul_sec (h : A.Ample Λ H) (S) : Under π S (sec X s H * S) :=
-  let ⟨θ, m, u⟩ := exists_unit X s h; ⟨θ, u, fun _ n => mem_sup_left (mul_mem_mul m n)⟩
-
 variable [A.HasCM] [Λ.IsLattice ℚ]
 
 def reg : Subalgebra R (α → MvPowerSeries ι R) where

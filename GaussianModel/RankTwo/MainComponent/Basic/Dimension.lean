@@ -34,9 +34,6 @@ theorem exists_length (l : Y ≤ N.lat) (m k) : ∃ c J, 𝓢.Has 𝒰 N J m k �
   obtain ⟨J, c, h, n⟩ := e.finite s p
   exact ⟨c, J, h.mono e.toEven le_rfl a b, n.mono l le_rfl⟩
 
-theorem le_dim (l : Y ≤ N.lat) (h : ∀ J x, 𝓢.Has 𝒰 N J m k → 𝓢.LengthLe 𝒰 κ N Y J x → c ≤ x) : c ≤ 𝓢.dim 𝒰 κ N Y m k :=
-  le_csInf (e.exists_length l m k) fun x ⟨J, a, b⟩ => h J x a b
-
 theorem hullLe (l : Y ≤ N.lat) (m k) : 𝓢.HullLe 𝒰 κ N Y m k (𝓢.dim 𝒰 κ N Y m k) := .of_forall_pos fun ε p => by
   obtain ⟨c, ⟨J, h, n⟩, o⟩ := Real.lt_sInf_add_pos (e.exists_length l m k) p
   exact e.hullLe_of_has l h (n.weaken e.toScaled o.le)
@@ -130,10 +127,6 @@ theorem lenHull_le (l : Y ≤ N.lat) (m : Level) (q : 0 < Λ) (p : 0 < ε) : ∀
     𝓢.w.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) ≤ (𝓢.dim 𝒰 κ N Y m 0 + ε) * (κ i * 𝓢.w (N.familySample i).rank) := by
   simpa only [lenHull_cond_points (l _)] using e.hullLe l m 0 Λ q ε p
 
-theorem gaussHull_le (l : Y ≤ N.lat) (k : ℝ) (q : 0 < Λ) (p : 0 < ε) : ∀ᶠ i in 𝒰,
-    𝓢.g.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun _ => k) ≤ (𝓢.dim 𝒰 κ N Y 0 k + ε) * (κ i * 𝓢.w (N.familySample i).rank) := by
-  simpa only [lenHull_cond_gauss (l _)] using e.hullLe l 0 k Λ q ε p
-
 theorem le_bothHull (l : Y ≤ N.lat) (h : c < 𝓢.dim 𝒰 κ N Y m k) :
     ∀ᶠ Λ in atTop, ∀ᶠ i in 𝒰, c * (κ i * 𝓢.w (N.familySample i).rank) ≤ 𝓢.both.lenHull (Λ * κ i) (Y i) (𝓢.cond N m k i) := by
   have := e.unbounded
@@ -143,10 +136,6 @@ theorem le_bothHull (l : Y ≤ N.lat) (h : c < 𝓢.dim 𝒰 κ N Y m k) :
   refine (eventually_ge_atTop Λ).mono fun Λ' o => h.mono fun i h => ?_
   have := e.unit_pos i
   linarith [𝓢.both.lenHull_mono (mul_le_mul_of_nonneg_right o this.le) le_rfl (fun _ => le_rfl) (withinAll_cond (𝓢 := 𝓢) (m := m) (k := k) (l i)), mul_pos p (e.pos i)]
-
-theorem le_lenHull (l : Y ≤ N.lat) (h : c < 𝓢.dim 𝒰 κ N Y m 0) : ∀ᶠ Λ in atTop, ∀ᶠ i in 𝒰,
-    c * (κ i * 𝓢.w (N.familySample i).rank) ≤ 𝓢.w.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) := by
-  simpa only [lenHull_cond_points (l _)] using e.le_bothHull l h
 
 theorem le_gaussHull (l : Y ≤ N.lat) (h : c < 𝓢.dim 𝒰 κ N Y 0 k) : ∀ᶠ Λ in atTop, ∀ᶠ i in 𝒰,
     c * (κ i * 𝓢.w (N.familySample i).rank) ≤ 𝓢.g.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun _ => k) := by

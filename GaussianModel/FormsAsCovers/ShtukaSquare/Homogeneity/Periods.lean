@@ -78,11 +78,4 @@ theorem exists_cell_mem (l : IsLattice L) {T : Submodule ℝ (Test (Fin n) ℝ)}
   · rw [mem_ball_zero_iff, norm_smul]
     exact (mul_le_of_le_one_right (norm_nonneg _) m).trans_lt small
 
-theorem exists_cell (l : IsLattice L) : ∃ φ, IsCell L φ := (exists_cell_mem good l (T := ⊤) fun _ _ _ => trivial).imp fun _ => And.right
-
-theorem exists_period (l : IsStable L) {a : (Fld n)ˣ} {ξ y} (m : y ∈ L) (e : ξ ⬝ᵥ y = (FinitePlace.embedding v a.1)⁻¹) : ∃ ψ, IsPeriod a L ξ ψ := by
-  obtain ⟨φ, f⟩ := exists_cell good (l.isStable_integralSublattice ξ).1
-  obtain ⟨u, k, rfl⟩ := exists_isAt y
-  exact ⟨_, φ, u, f, k, m, e, rfl⟩
-
 end FormsAsCovers.Blur.Homog

@@ -78,8 +78,6 @@ structure Best (X : ∀ n, SumSubobject (F.obj n) κ) (Y : SumSubobject (Λ.lim.
 
 variable {Λ} {Y Y' : SumSubobject (Λ.lim.obj F) κ}
 
-theorem SumTo.le_dgr_of_reaches (h : Λ.SumTo X Y) (s : Sat Y ⊤) (r : Reaches X c) : c ≤ dgr Y := let ⟨_, t, k, l⟩ := Λ.exists_lim r; k.unique h t s ▸ l
-
 theorem HasSubobjectLimit.unique {X : ∀ n, Subobject (F.obj n)} {Y Y'} (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X Y') (s : IsSubbundle Y) (t : IsSubbundle Y') : Y = Y' :=
   auxiliaryTransform.injective (h.sum.unique k.sum (subbundle_iff.1 s) (subbundle_iff.1 t))
 

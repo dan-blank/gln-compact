@@ -30,22 +30,11 @@ namespace LieCover
 attribute [instance] world sheaves places
 variable {Λ : LanglandsGroupTheory.Labels W (Fld n)} (C : LieCover Λ) (Fr : Ideles.DegOne (Fld n) → flow Λ) (S : Finset (Ideles.Place (Fld n))) {X : Total.Surface L n}
 
-def IsUnder (T : Total 𝓖 𝓗 X) : Prop := Summit.Cover.IsGood C.R S (C.q ∘ Fr) T.base
-
 variable {C Fr S}
-
-def IsUnder.bands {T : Total 𝓖 𝓗 X} (h : C.IsUnder Fr S T) : Summit.Cover.Bands (n := base n) C.R C.labels S (C.q ∘ Fr) fun p => (T.place p).1.det :=
-  (h _ T.mem_base T.places.dets fun χ => (T.places.mem_units _).2 ⟨(0, χ), by simp [Period.Over.val]⟩).some
 
 theorem _root_.FormsAsCovers.Summit.Cover.IsGood.comap {X' : Total.Surface L n} {G G' : Set _} {Fr} (h : Summit.Cover.IsGood (Γ := C.labels) C.R S Fr G) (f : X.Hom X')
     (l : ∀ r : _ × (ℕ → ℝ), r ∈ G' → (r.1, r.2 ∘ f.index) ∈ G) : Summit.Cover.IsGood C.R S Fr G' := fun _ _ y m chains unit =>
   h (fun p => ((y p).1, (y p).2 ∘ f.index)) (fun p => l _ (m p)) chains fun _ => by simpa only [f.extra_comp] using unit _
-
-variable (Λ) in
-theorem exists_above (abs : LanglandsGroupTheory.IsAbsolute W) {Y} (M : Integers.Cover (thetaCode L) Y) (lie : Y.Lie) : ∃ C : LieCover Λ, M.field ≤ C.cover.field := by
-  obtain ⟨Y', M', Γ, q, res, lie, le⟩ := FormsAsCovers.Cover.exists_restriction abs Λ M lie
-  obtain ⟨L', _, _, _, R, rich⟩ := Powers.Bands.exists_realisation_rich M'
-  exact ⟨⟨Y', M', lie, Γ, q, res, L', R, rich⟩, le⟩
 
 variable (Λ) in
 theorem exists_nhds : ∃ V ∈ nhds (1 : Z), ∀ {Y} (f : Z.Hom Y), Y.Lie → (∀ z, f z = 1 → z ∈ V) → ∃ C : LieCover Λ, ∀ w, C.q w = 1 ↔ f (Fast.incl Λ w) = 1 := by
@@ -68,38 +57,6 @@ theorem exists_finiteDim (C : ℕ → LieCover Λ) (finite : ∀ j, ((C j).q '' 
 
 variable (𝓗) (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n)) (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n)
 include abs true frob rank
-
-variable (C S) in
-theorem exists_surface : ∃ X : Total.Surface L n, X.F = .of C.cover ∧ ∀ ⦃P : Type⦄ ⦃l : Filter P⦄ [CountableInterFilter l] ⦃x⦄, FormsAsCovers.Cover.Hartogs.Follows 𝓗 X l x →
-    ∃ G, Summit.Cover.IsGood C.R S (C.q ∘ Fr) G ∧ (∀ᶠ p in l, ((x p).1.det, (x p).2) ∈ G) ∧ FormsAsCovers.Cover.Model.IsBounded {q : Pair n × _ | (q.1.det, q.2) ∈ G} :=
-  have true := FormsAsCovers.Cover.isTrue_base true
-  let ⟨leg, group⟩ := FormsAsCovers.Cover.group_eq_fixing (n := base n) abs true C.restricts
-  Summit.Cover.exists_good_of_follows (n := n) C.R S leg group (Summit.Cover.isEven (n := base n) C.R (Fast.isOrdinary (n := base n) abs true) frob C.restricts C.lie)
-    C.rich C.lie rank 𝓗
-
-theorem exists_total (B : Total.Bases n) {m} (uses : ∀ s ∈ 𝓖.sights, s.UsesOnly m) (G : Total.Ground L n) (C : ℕ → LieCover Λ) (S : ℕ → Finset (Ideles.Place (Fld n)))
-    {Y} (N : Integers.Cover (thetaCode L) Y) (dim : FiniteDim Y) (le : ∀ j, (C j).cover.field ≤ N.field) :
-    ∃ (X : _) (T : Total 𝓖 𝓗 X), X.F = .of N ∧ T.ground = G ∧ T.bases = B ∧ T.Persists ∧ ∀ j, (C j).IsUnder Fr (S j) T := by
-  choose X field h using fun j => (C j).exists_surface 𝓗 (S j) abs true frob rank
-  obtain ⟨X', f, e, onto⟩ := Total.Surface.exists_join X (CoverField.moderate_of_finiteDim N dim).some fun j => field j ▸ le j
-  obtain ⟨T, rfl⟩ := Total.exists_core rank uses 𝓗 X' G
-  choose l count follows lim using fun j => FormsAsCovers.Cover.Hartogs.exists_universal 𝓗 (X j)
-  choose G good full bounded using fun j => h j (follows j)
-  obtain ⟨T, rfl, b, base⟩ := T.exists_total B (Q := (· = {r | ∀ j, (r.1, r.2 ∘ (f j).index) ∈ G j})) fun A P _ x r =>
-    ⟨_, rfl, eventually_countable_forall.2 fun j => (lim j (FormsAsCovers.Cover.Hartogs.follows_smaller T r (f j))).eventually (full j), fun i => by
-      obtain ⟨j, k, rfl⟩ := onto i
-      obtain ⟨φ, l⟩ := bounded j k
-      exact ⟨(f j).wide φ, fun q m fin => (l ((f j).place q) (m j) fin).trans_eq congr($((f j).val_place q) φ)⟩⟩
-  exact ⟨X', T, e, rfl, b, fun _ g C _ _ _ _ r => base ▸ eventually_countable_forall.2 fun j =>
-    (lim j (FormsAsCovers.Cover.Hartogs.follows_smaller C r ((f j).trans g))).eventually (full j), fun j => (good j).comap (f j) fun _ m => base.le m j⟩
-
-theorem exists_tower (B : Total.Bases n) {m} (uses : ∀ s ∈ 𝓖.sights, s.UsesOnly m) (left : 𝓖.SeesLegs) (right : 𝓗.SeesLegs) {G : Total.Ground L n} (full : G.IsFull)
-    (C : ℕ → LieCover Λ) (S : ℕ → Finset (Ideles.Place (Fld n))) (finite : ∀ j, ((C j).q '' {w | (C 0).q w = 1}).Finite) :
-    ∃ (X : _) (T : Total 𝓖 𝓗 X), (∃ (Y : _) (N : Integers.Cover (thetaCode L) Y), FiniteDim Y ∧ X.F = .of N) ∧ T.ground = G ∧ T.bases = B ∧ T.HasSquare ∧ T.Persists ∧
-      ∀ j, (C j).IsUnder Fr (S j) T := by
-  obtain ⟨Y, N, dim, le⟩ := exists_finiteDim C finite
-  obtain ⟨X, T, field, rfl, e, h⟩ := exists_total 𝓗 abs true frob rank B uses G C S N dim le
-  exact ⟨X, T, ⟨Y, N, dim, field⟩, rfl, e, Total.hasSquare ⟨full, left, right⟩, h⟩
 
 end LieCover
 end FormsAsCovers.Summit

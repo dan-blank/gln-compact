@@ -17,13 +17,6 @@ structure _root_.RankTwoForms.GenericSurface.FirstDegreeLe (S : GenericSurface �
   formula : S.Formula (X.source ⊓ X.kernel)
   tilt : ∀ Λ ≥ 0, (S.height 0).tilt X Λ ≤ b
 
-theorem Carries.rows_plain [IsRich L] (c : F.Carries Γ) {s} (i : ((F.sample R f).plain s).Iso M) :
-    G.RowBound M (Member.degree s 0) ∧ Γ.Sees M (Member.degree s 0) := by
-  have r : M.rank = fun _ => (1 / 2) ^ s.card := i.rank_eq.symm.trans (funext fun _ => (F.sample R f).rank_plain)
-  have t : Γ.Bezout M.kernel (F.w M.rank * Member.degree s 0) := by
-    rw [r, Weight.const, Weight.IsMean.mass_eq, one_mul]; exact c _ _ ((F.algebraic_plain _ R f s).iso i)
-  exact ⟨t.rowBound (by simp [r]), t.sees (by simp [r])⟩
-
 namespace Embeds
 variable (e : F.Embeds R f) (h : (F.sample R f).IsGeneric F.w)
 include e h

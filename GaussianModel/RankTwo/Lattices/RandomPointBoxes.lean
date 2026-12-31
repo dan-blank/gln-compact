@@ -47,8 +47,6 @@ theorem isProbability_box (r : 0 < R) (w : 0 < W) : IsProbabilityMeasure (boxLaw
   cond_isProbabilityMeasure_of_finite (by have := ballVol_pos; rw [volume_box r]; positivity) (by simp [volume_box r w.le])
 theorem isProbability_markBall (r : 0 < R) : IsProbabilityMeasure volume[|markBall c R] :=
   cond_isProbabilityMeasure_of_finite (by have := ballVol_pos; rw [volume_markBall r.le]; positivity) (by simp [volume_markBall r.le])
-theorem isProbability_cell (w : 0 < W) : IsProbabilityMeasure volume[|Adele.cell W] :=
-  cond_isProbabilityMeasure_of_finite (by rw [Adele.volume_cell w.le]; positivity) (by simp [Adele.volume_cell w.le])
 @[simp] theorem cond_cell_one : volume[|Adele.cell 1] = volume.restrict (Adele.cell 1) := by simp [ProbabilityTheory.cond]
 theorem boxLaw_eq (c R W) : boxLaw c R W = (volume[|markBall c R].prod volume[|Adele.cell W]).map fun z => horo z.1 z.2 := by
   have m : MeasurableSet (markBall c R ×ˢ Adele.cell W) := measurableSet_markBall.prod Adele.measurableSet_cell
@@ -61,20 +59,6 @@ theorem boxLaw_eq (c R W) : boxLaw c R W = (volume[|markBall c R].prod volume[|A
     Measure.map_map measurable_horo preserving_mark.1, box, preserving_mark.measure_preimage m.nullMeasurableSet, Measure.prod_prod,
     Measure.restrict_eq_self _ s, ENNReal.mul_inv (.inr b) (.inl a), mul_comm]
   simp [Function.comp_def]
-theorem boxLaw_mul_dil (r : ℝ) : (boxLaw c R W).map (· * dil (.real r)) = boxLaw ((Leg.real r)⁻¹.root • c) ((fldRoot r)⁻¹ * R) (fldRoot r ^ 2 * W) := by
-  have p : 0 < fldRoot r := by positivity
-  have e : (· * dil (.real r)) ⁻¹' box ((Leg.real r)⁻¹.root • c) ((fldRoot r)⁻¹ * R) (fldRoot r ^ 2 * W) = box c R W := by
-    ext g
-    have a v : ‖(Leg.real r)⁻¹.root.1 v‖ = (fldRoot r)⁻¹ := by
-      rw [← Leg.real_inv, Leg.root_real, Complex.norm_of_nonneg (by positivity), fldRoot_inv]
-    have b : ((Leg.real r).val * angle g).1 = fldRoot r ^ 2 • (angle g).1 := ArchOf.ext fun v => by
-      rw [Prod.fst_mul, ArchOf.mul_apply, Leg.val_real]; rfl
-    refine and_congr (and_congr (iff_of_true (mark_ne_zero _) (mark_ne_zero _)) (forall_congr' fun v => ?_)) (forall_congr' fun i => ?_) <;> dsimp only
-    · rw [mark_mul_dil, ← smul_sub, markAt_smul, a, mul_le_mul_iff_right₀ (inv_pos.2 p)]
-    · rw [angle_mul_dil, b]; generalize fldRoot r = t at p; simp [p]
-  simp only [boxLaw, ProbabilityTheory.cond]
-  rw [← e, Measure.map_smul _ (by fun_prop), ← Measure.restrict_map (by fun_prop) measurableSet_box, map_mul_right_eq_self, measure_preimage_mul_right]
-
 theorem markBall_axis (r : 0 < R) (p : 0 < ε) (i v) :
     volume (markBall c R ∩ {y | ‖(y i).1 v‖ ≤ ε * R}) ≤ .ofReal (4 ^ (2 * fldDeg) * ε) * volume (markBall c R) := by
   set S := markBall c R ∩ {y | ‖(y i).1 v‖ ≤ ε * R}
@@ -141,6 +125,4 @@ def standard (T : ℝ) : Measure G := boxLaw (fun _ => Adele.inf (algebraMap ℝ
 theorem size_standard (o : 1 ≤ T) : ∀ᵐ g ∂standard T, size g ≤ 26 * angleSize * T ^ 4 := (ae_cond_mem measurableSet_box).mono fun g m => by
   grw [size_le_of_centred o (by grw [← o]; norm_num) m]
   linarith [show T ≤ angleSize * T ^ 4 by grw [← one_le_angleSize, one_mul]; exact le_self_pow₀ o (by simp)]
-theorem mark_standard : ∀ᵐ g ∂standard T, ∀ i v, ‖(g i 1).1 v‖ ∈ Icc T (3 * T) := (ae_cond_mem measurableSet_box).mono fun _ => mark_mem_of_box
-
 end RankTwoForms.Lattices

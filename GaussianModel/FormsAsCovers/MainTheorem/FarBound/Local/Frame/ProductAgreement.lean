@@ -11,9 +11,6 @@ open GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Grand.Limit
 
 variable {P P₀ ι : Type} [Divisors P] [Divisors P₀] [Fintype ι] {d d₀ : ℕ} {X : Summit.Model P d} {X₀ : Summit.Model P₀ d₀} {B : Fibration X} {B₀ : Fibration X₀}
 
-theorem contracts_product {S : Pairing X} {E : Base X} {c : (P → ℝ) → ℝ → E.cone} {R N : Type} [Ring R] [AddCommGroup N] [Module R N] [Module S.Φ N] [SMulCommClass S.Φ R N]
-    {G : Gauge R} (flat : (S.product R N).IsFlat G E c) : Contracts ⟨R, N, G, _, flat⟩ := fun π => ⟨AddMonoidHom.eval π, fun _ _ => rfl⟩
-
 namespace Along
 
 variable (f : Along ι B₀ B) (Z : B₀.Seed) (S : B.Square)

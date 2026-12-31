@@ -38,24 +38,4 @@ theorem exists_good_tensor (V : X.Mod) [Module.Finite X.A V] : ∃ B : Finset X.
       (·.injOn_lTensor_of_coker (Q := M) (.of_injective p.hom.ker.injective_subtype) (.of_exact ex) (.of_surjective hp) x rfl))
     (lTensor_exact M ex hp) (LinearMap.lTensor_surjective M hp)
 
-theorem eventually_deep_tensor (hh : X.Ample h) {V : X.Mod} (hV : X.Bundle V) (D : ℕ) (g a : X.G) :
-    ∀ᶠ r : ℕ in atTop, ∀ M : X.Mod, M.Deep D h g → (M.tensor V).Deep D h (a - r • h) := by
-  induction D generalizing V with
-  | zero => exact .of_forall fun _ _ _ => deep_zero
-  | succ D ih =>
-    have := hV.finite
-    obtain ⟨n, d, u, H⟩ := V.exists_embedding
-    obtain ⟨inj, flat⟩ := H _ hV.flat
-    filter_upwards [ih (V := coker u) ⟨inferInstance, flat⟩, eventually_all.2 fun i => eventually_deep hh (D + 1) g (a + d i)] with r ih H M deep
-    obtain ⟨e, he⟩ := M.exists_tensor_free d
-    have ex := u.hom.exact_map_mkQ_range
-    have hp := u.hom.range.mkQ_surjective
-    exact deep₁ (f := tensorMap (𝟙 M) u) (f' := tensorMap (𝟙 M) (toQuot _ u.hom.range))
-      (.of_on (flat.injOn_lTensor_of_coker (Q := M) inj (.of_exact ex) (.of_surjective hp)) (.of_exact (lTensor_exact M ex hp))
-        (.of_surjective (LinearMap.lTensor_surjective M hp)))
-      ((deep_congr e (.of_bijective he)).1 (deep_pi fun i => deep_twist.2 (add_sub_right_comm a .. ▸ H i M deep))) (ih M (deep.of_le D.le_succ))
-
-theorem exists_deep_tensor (hh : X.Ample h) {V : X.Mod} (hV : X.Bundle V) (D : ℕ) (g a : X.G) :
-    ∃ r : ℕ, ∀ M : X.Mod, M.Deep D h g → (M.tensor V).Deep D h (a - r • h) := (eventually_deep_tensor hh hV D g a).exists
-
 end RamanujanBound.Variety.Mod

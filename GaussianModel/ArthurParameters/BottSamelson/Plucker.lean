@@ -189,10 +189,6 @@ theorem plucker_of_le (le : G.lattice b (G.chamber w m j) ≤ G.lattice b (G.cha
 
 theorem plucker_mem (l : j ≤ d) (S) : G.plucker w k j b S ∈ (G.tower w k).invariants d := (G.exists_basis w k j b).choose_spec.minor_mem l S
 
-theorem plucker_scale (χ : AddChar (Degree ι) R) (m : Gal R) :
-    ∃ c, ∀ S, value (scale (G.tower w k).γ χ m) (G.plucker w k j b S) * c = χ (∑ i, G.rowWt (S i)) * value m (G.plucker w k j b S) :=
-  (G.exists_basis w k j b).choose_spec.minor_scale χ m
-
 theorem exists_hodge : ∃ g, ∀ S, G.plucker w k j b S ∈ forms k (G.tower w k).γ (g + ∑ i, (G.rowWt (S i) - G.rowWt i.1)) :=
   (G.exists_basis w k j b).choose_spec.exists_degree
 
@@ -200,8 +196,6 @@ def hodge : Degree ι := (G.exists_hodge w k j b).choose
 
 theorem plucker_mem_forms (S) : G.plucker w k j b S ∈ forms k (G.tower w k).γ (G.hodge w k j b + ∑ i, (G.rowWt (S i) - G.rowWt i.1)) :=
   (G.exists_hodge w k j b).choose_spec S
-
-theorem tau_mem_forms : G.tau w k j b ∈ forms k (G.tower w k).γ (G.hodge w k j b) := by simpa [top] using G.plucker_mem_forms w k j b (G.top _ _)
 
 theorem birkhoff_iff : (∃ p, G.Birkhoff (G.chamber w m j) p) ↔ IsUnit (value m (∏ b, G.tau w k j b)) := by
   have key (R : Type) [CommRing R] [IsDomain R] [Algebra k R] (m : Gal R) (u : IsUnit (value m (∏ b, G.tau w k j b))) : ∃ p, G.Birkhoff (G.chamber w m j) p := by

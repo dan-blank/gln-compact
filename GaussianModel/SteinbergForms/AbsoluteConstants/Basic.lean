@@ -148,7 +148,4 @@ theorem of_flatExt [Sited K] {j : SitedFieldEmbedding k K} (h : FlatExt j) : Abs
       On.mono (e.on (mem o) t) (Set.union_subset (d.mono_left l).subset_compl_left le_rfl)
   exact ⟨k', _, _, φ, abs, im⟩
 
-theorem of_isGalois [Tensor K] [Complete K] {j : SitedFieldEmbedding k K} (h : j.range.IsGalois) : Absolute j :=
-  of_flatExt (Nullstellensatz.FlatTheory.galois rich_top h)
-
 end SteinbergForms.Absolute

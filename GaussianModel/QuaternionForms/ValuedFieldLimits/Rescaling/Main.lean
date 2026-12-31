@@ -82,11 +82,6 @@ theorem lenTo_map (h : Scales c φ) (s : ℝ) (a : E) : lenTo s (φ a) = c * len
 theorem len_map (h : Scales c φ) (a : E) : len (φ a) = .ofReal c * len a := by
   simpa [len, h.rks_map, h.pos] using Limit.lintegral_div h.pos (fun s => .ofReal (1 - rks s a)) (Ioi 0)
 
-theorem poleAt_map (h : Scales c φ) (s : ℝ) (a : E) : poleAt s (φ a) = .ofReal c * poleAt (s / c) a := by
-  simpa [poleAt, h.rks_map, h.pos] using Limit.lintegral_div h.pos (fun s => .ofReal (rks s a)) (Iio s)
-
-theorem pole_map (h : Scales c φ) (a : E) : pole (φ a) = .ofReal c * pole a := by simp [pole_eq_poleAt, h.poleAt_map]
-theorem mean_map (h : Scales c φ) (a : E) : mean (φ a) = c * mean a := by simp [mean, h.len_map, h.pole_map, h.pos.le, mul_sub]
 theorem within_iff (h : Scales c φ) : Within s s' (φ a) ↔ Within (s / c) (s' / c) a := by simp only [within_iff_rks, h.le_v_iff, h.rks_map]
 theorem within (h : Scales c φ) (k : Within s s' a) : Within (c * s) (c * s') (φ a) := by simpa [h.within_iff, h.pos.ne']
 

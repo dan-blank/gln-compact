@@ -9,9 +9,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {θ ρ μ : ℝ} {L : Set Site} {�
 theorem len_le_rk {M : K.Mod ι} (i : M ≤ ball (-1)) (p : 0 < θ) : len M (ball θ) ≤ (θ + 1) * rk (span M) :=
   (len_le_mul_gens (t := θ + 1) (by positivity) (by grw [i]; simp)).trans (by grw [gens_le_rk])
 
-theorem len_comp_le (f : K.Map ι κ) {M} (i : f.act (ball 0) ≤ ball 0) (m : M ≤ ball (-1)) : len (f.act M) (ball θ) ≤ len M (ball θ) := by
-  rw [len_image f M _ (torsion ((act_mono f m).trans (act_ball_le i _)) le_rfl)]; exact len_mono_right M (act_le_iff.1 (act_ball_le i θ)) (torsion m le_rfl)
-
 theorem le_len_comp (f : K.Map ι κ) {M} (i : f.act (ball 0) ≤ ball 0) (m : M ≤ ball 0) (p : 0 < θ) :
     len M (ball θ) + len (f.act (ball 0)) (ball θ) ≤ len (f.act M) (ball θ) + θ * Nat.card ι := by
   have := len_le_add_lost m (act_le_iff.1 (act_ball_le i θ))

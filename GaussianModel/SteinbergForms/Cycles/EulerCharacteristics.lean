@@ -68,9 +68,6 @@ theorem euler_mul (b' : Y'.IsBundle F v') {U} (h : Y.LiesOn U) (h' : Y'.LiesOn U
   rw [map_mul, MvPolynomial.eval_rename, MvPolynomial.eval_rename]
   convert n using 4 with ⟨k | k, a⟩ <;> simp [e, e', Function.comp_def, Prod.map]
 
-theorem euler_box (b' : Y'.IsBundle F v') (π : ι → κ) (π' : ι' → κ') (g g') :
-    (Y.box Y').euler S (Sum.map π π') (Sum.elim g g') = Y.euler S π g * Y'.euler S π' g' := by rw [Sheaf.box, b.euler_mul (b'.move _), euler_move]
-
 theorem euler_map [S'.Smooth] (f : F.Hom F' τ) (e : S'.bound = S.bound) (s : ∀ i, (τ.app (Y.cell i)).supp ⊆ S'.nhd) (π : ι → κ) (g) :
     (Y.map f b.within.mem).euler S' π (τ.aut ∘ g) = G.vol τ.scale ^ (Fintype.card ι + Fintype.card κ) * Y.euler S π g := by
   obtain ⟨w, k, -, p⟩ := b.exists_hasPoly κ; obtain ⟨t, -, z, q⟩ := (b.map f e s).exists_hasPoly κ

@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.ShtukaSquare.ThickPoint.Lines.OrdinaryLine
-import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Pencils
+import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Cells
+import GaussianModel.AllRanks.Heights.Size
 
 noncomputable section
 

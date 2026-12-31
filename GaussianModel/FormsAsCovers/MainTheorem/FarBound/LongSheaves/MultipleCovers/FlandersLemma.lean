@@ -13,8 +13,6 @@ open scoped ENNReal NNReal
 
 variable {Λ M N : Type} [Ring Λ] [AddCommGroup M] [Module Λ M] [AddCommGroup N] [Module Λ N] (G : QuaternionForms.Gauge Λ) {D : Type*}
 
-def Descends (X : Submodule Λ M) : Prop := ∀ ⦃K : ℕ → Submodule Λ M⦄, Antitone K → (∀ n, G.Closed (K n)) → G X (⨅ n, K n) ≤ ⨆ n, G X (K n)
-
 theorem le_of_forall_nat {x S : ℝ≥0∞} (h : ∀ k : ℕ, k * x ≤ (k + 1) * S) : x ≤ S := by
   induction S using ENNReal.recTopCoe with | top => exact le_top | coe S => ?_
   lift x to ℝ≥0 using ne_top_of_le_ne_top (b := (1 + 1) * S) (by finiteness) (by simpa using h 1)
@@ -83,62 +81,5 @@ theorem exists_general (𝒞 : AddSubmonoid (M →ₗ[Λ] N)) {X : D → Submodu
   have three := sum_le_sum (s := univ) fun (n : Fin (k + 1)) _ => (eq ⟨n.1 • c.1 + c', add_mem (nsmul_mem c.2 _) m⟩).ge.trans (le_iSup Φ _)
   rw [← mul_sum, sum_add_distrib, ← eq, sum_comm] at two
   exact (mul_le_mul_right (add_le_add le_rfl one) _).trans (two.trans (three.trans_eq (by simp)))
-
-theorem exists_trimmed (𝒞 : AddSubmonoid (Module.End Λ N)) {X : D → Submodule Λ N} (Y : D → Submodule Λ N) {s : Finset D}
-    (fin : ∀ a ∈ s, G (X a) ⊥ ≠ ∞) (whole : ∀ a ∈ s, Descends G (X a)) {ε : ℝ≥0∞} (pos : ε ≠ 0) : ∃ c ∈ 𝒞, ∃ X' ≤ X,
-      (∀ a ∈ s, G (X a) (X' a) ≤ G ((X a).map c) (Y a) + ε ∧ G (⨆ c' ∈ 𝒞, (X' a).map c') ((X a).map c ⊔ Y a) ≤ ε) ∧
-      (∀ a, ∀ v ∈ X a, (∀ c' ∈ 𝒞, c' v ∈ Y a) → v ∈ X' a) ∧
-      ∀ ⦃f : Module.End Λ N⦄ ⦃a b⦄, (∀ c' ∈ 𝒞, Commute c' f) → X a ≤ (X b).comap f → Y a ≤ (Y b).comap f → X' a ≤ (X' b).comap f := by
-  obtain ⟨τ, τp, sum⟩ := ENNReal.exists_pos_sum_of_countable' pos ℕ
-  obtain ⟨K, Z, c, mem, K0, Z0, Ks, Zs, gen⟩ : ∃ (K Z : ℕ → D → Submodule Λ N) (c : ℕ → Module.End Λ N), (∀ n, c n ∈ 𝒞) ∧ K 0 = ⊤ ∧ Z 0 = Y ∧
-      (∀ n a, K (n + 1) a = K n a ⊓ (G.closure (Z n a)).comap (c n)) ∧ (∀ n a, Z (n + 1) a = (X a ⊓ K n a).map (c n) ⊔ G.closure (Z n a)) ∧
-      ∀ n, ∀ c' ∈ 𝒞, ∀ a ∈ s, G ((X a ⊓ K n a ⊓ (G.closure (Z n a)).comap (c n)).map c') (Z (n + 1) a) ≤ τ n := by
-    choose c mem gen using fun n (p : (D → Submodule Λ N) × (D → Submodule Λ N)) => exists_general G 𝒞 (X := X ⊓ p.1) (G.closure <| p.2 ·)
-      (fun a m => ne_top_of_le_ne_top (fin a m) (G.mono_left inf_le_left)) (τp n).ne'
-    let S : ℕ → (D → Submodule Λ N) × (D → Submodule Λ N) := Nat.rec (⊤, Y) fun n p =>
-      (fun a => p.1 a ⊓ (G.closure (p.2 a)).comap (c n p), fun a => (X a ⊓ p.1 a).map (c n p) ⊔ G.closure (p.2 a))
-    exact ⟨(S · |>.1), (S · |>.2), fun n => c n (S n), fun _ => mem .., rfl, rfl, fun _ _ => rfl, fun _ _ => rfl, fun n => gen n (S n)⟩
-  simp only [inf_assoc, ← Ks] at gen
-  have up n a : G.closure (Z n a) ≤ Z (n + 1) a := Zs n a ▸ le_sup_right
-  have mono a : Monotone (Z · a) := monotone_nat_of_le_succ fun n => (G.le_closure _).trans (up n a)
-  refine ⟨c 0, mem 0, fun a => X a ⊓ ⨅ n, K n a, fun _ => inf_le_left, fun a o => ?_, fun a v m h => ⟨m, (Submodule.mem_iInf _).2 fun n => ?_⟩,
-    fun f a b comm x y v m => ⟨x m.1, (Submodule.mem_iInf _).2 fun n => ?_⟩⟩
-  · have anti : Antitone (K · a) := antitone_nat_of_succ_le fun n => (Ks n a).trans_le inf_le_left
-    have one n : G (X a) (K (n + 1) a) = G (X a) (K n a) + G ((X a ⊓ K n a).map (c n)) (Z n a) := by rw [Ks, G.inf_right, ← G.map_left, G.closure_right]
-    have key n : G (X a) (K (n + 1) a) ≤ G ((X a).map (c 0)) (Y a) + ∑ i ∈ range n, τ i ∧ G (Z (n + 1) a) ((X a).map (c 0) ⊔ Y a) ≤ ∑ i ∈ range n, τ i := by
-      induction n with
-      | zero => exact ⟨by simp [one, K0, Z0], Zs 0 a ▸ (G.sup_sup ..).trans (by simp [K0, Z0])⟩
-      | succ n ih =>
-        rw [one, sum_range_succ, ← add_assoc]
-        refine ⟨add_le_add ih.1 (gen n _ (mem _) a o), (G.triangle _ (Z (n + 1) a) _).trans ((add_comm ..).trans_le (add_le_add ih.2 ?_))⟩
-        rw [Zs (n + 1)]; exact (G.sup_le_add ..).trans (by simpa using gen n _ (mem _) a o)
-    have part n : ∑ i ∈ range n, τ i ≤ ε := (ENNReal.sum_le_tsum _).trans sum.le
-    have null : G (⨆ c' ∈ 𝒞, (X a ⊓ ⨅ n, K n a).map c') (⨆ n, Z n a) = 0 := G.iSup_eq_zero.2 fun c' => G.iSup_eq_zero.2 fun m => nonpos_iff_eq_zero.1 <|
-      ge_of_tendsto' (ENNReal.tendsto_atTop_zero_of_tsum_ne_top sum.ne_top) fun n =>
-        (G.mono (Submodule.map_mono (inf_le_inf_left _ (iInf_le _ (n + 1)))) (le_iSup (Z · a) (n + 1))).trans (gen n c' m a o)
-    constructor
-    · refine (G.self_inf ..).trans_le ((whole a o anti fun n => ?_).trans (iSup_le fun n => (G.anti_right (anti n.le_succ)).trans ((key n).1.trans (add_le_add le_rfl (part n)))))
-      induction n with
-      | zero => simp [K0]
-      | succ n ih => simpa only [Ks] using ih.inf ((G.closed_closure _).comap _)
-    refine (G.triangle _ (⨆ n, Z n a) _).trans ?_
-    rw [null, zero_add, G.iSup_left (mono a).directed_le]
-    exact iSup_le fun n => (G.mono_left (mono a n.le_succ)).trans ((key n).2.trans (part n))
-  · induction n with
-    | zero => simp [K0]
-    | succ n ih => exact Ks n a ▸ ⟨ih, G.le_closure _ (mono a n.zero_le (by simpa only [Z0] using h _ (mem n)))⟩
-  suffices K n a ≤ (K n b).comap f ∧ Z n a ≤ (Z n b).comap f from this.1 ((Submodule.mem_iInf _).1 m.2 n)
-  induction n with
-  | zero => simpa [K0, Z0]
-  | succ n ih =>
-    have cl := (G.closure_mono ih.2).trans_eq (G.closure_comap ..)
-    have e w : c n (f w) = f (c n w) := congr($(comm _ (mem n) |>.eq) w)
-    simp only [Ks, Zs]
-    exact ⟨fun w k => ⟨ih.1 k.1, show c n (f w) ∈ G.closure _ from e w ▸ cl k.2⟩,
-      sup_le (Submodule.map_le_iff_le_comap.2 fun w k => Submodule.mem_sup_left ⟨f w, ⟨x k.1, ih.1 k.2⟩, e w⟩) fun _ k => Submodule.mem_sup_right (cl k)⟩
-
-omit [Algebra ℚ Λ] in
-theorem descends [RamanujanBound.BigLength Λ] (X : Submodule Λ M) : Descends (Grand.ParametrisedFamilies.gauge Λ) X := fun K anti _ => by
-  simpa only [← Submodule.comap_iInf, QuaternionForms.Gauge.top_comap_subtype] using Wild.gauge_iInf (N := fun n => (K n).comap X.subtype) fun _ _ l => Submodule.comap_mono (anti l)
 
 end FormsAsCovers.Summit.Far.Double

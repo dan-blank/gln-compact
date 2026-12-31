@@ -71,15 +71,6 @@ variable (F n m η c) in
 def Bounds : Prop := ∃ e ≤ (1 : ℝ≥0), e * m ≤ η ∧ ∀ o ∈ (Finset.range n).powerset.insertNone,
   ∀ ⦃R N : Type⦄ [Ring R] [AddCommGroup N] [Module R N] (G : Gauge R) (φ : Φ →+* Module.End R N) (Z), G (times φ (rings b F.ring o) Z) ⊥ ≤ (1 + e) * G (times φ (Λ.sec c) Z) ⊥
 
-variable (F n m) in
-theorem eventually_bounds (pos : 0 < η) : ∀ᶠ c in Filter.atTop, Bounds b n F m η c := by
-  obtain ⟨e, e0, small⟩ := exists_pos_mul_lt pos m
-  have tame : ∀ o, Λ.IsTame (rings b F.ring o) | none => F.isRing.tame | some s => ((exists_sites b F.isRing F.const).choose_spec.2 s).tame
-  choose c h using fun o => tame o (1 + (min e 1 : ℝ≥0)) (mod_cast lt_add_of_pos_right 1 (lt_min e0 one_pos))
-  filter_upwards [(Finset.range n).powerset.insertNone.eventually_all.2 fun o _ => Filter.eventually_ge_atTop (c o)] with k l
-  exact ⟨min e 1, min_le_right .., by grw [min_le_left, mul_comm, small], fun o i R N _ _ _ G φ Z => (h o G φ Z).trans (mul_le_mul' le_rfl
-    (G.mono_left (times_mono (fun x m => by simpa [l o i] using Λ.mul m (Λ.const (k - c o) 1)) le_rfl)))⟩
-
 variable {b ι} (lies : ∀ v, Lies F.S (F.act v v 1)) (bounded : W.Bounded Λ) (top : ∀ v, ht v ≤ k) (bounds : Bounds b n F m η c)
   (h : IsNarrow b ι n Λ F.ring (Λ.sec c * W.of ((n + 1) * k)) m η P)
 

@@ -15,19 +15,6 @@ open scoped ContDiff Matrix.Norms.Operator Classical
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem deriv_eq_sum {φ : GA F → ℂ} {τ s t} (h : HasExponents φ τ s t) (g) (i j : Fin 2) (x : F) :
-    deriv (fun t : ℝ => near φ g (t • Matrix.single i j (mixedEmbedding F x))) 0 = ∑ σ : F →+* ℂ, σ x * Statement.lie σ i j φ g := by
-  obtain ⟨L, d⟩ := (h.hasDerivs g).differentiableAt (by simp)
-  obtain ⟨c, e⟩ := (Submodule.top_le_span_range_iff_forall_exists_fun ℂ).1 ((independent_embAt F).span_eq_top_of_card_eq_finrank
-    (by rw [Module.finrank_linearMap_self, mixedEmbedding.finrank, Embeddings.card])).ge (L.1 ∘ₗ Matrix.singleLinearMap ℝ i j)
-  replace e (y : mixedSpace F) : L (.single i j y) = ∑ σ, c σ * embAt σ y := by simpa using congr($e y).symm
-  refine (deriv_near d (Matrix.single i j (mixedEmbedding F x))).trans ((e _).trans (Finset.sum_congr rfl fun σ _ => ?_))
-  rw [lie_eq d, part, Matrix.smul_single, up_single, up_single, e, e, embAt_embedding, mul_comm]; congr 1
-  have : ((InfinitePlace.mk σ).mult : ℂ) ≠ 0 := Nat.cast_ne_zero.2 InfinitePlace.mult_ne_zero
-  simp only [embAt_atEmbedding, mul_add, mul_ite, mul_zero, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, smul_eq_mul,
-    mul_one, map_one, Complex.conj_I]
-  rw [eq_div_iff this]; ring_nf; simp only [Complex.I_sq]; ring
-
 def valueAt (g : GA F) : Fn F →L[ℝ] ℂ := BoundedContinuousFunction.evalCLM ℝ g
 
 theorem lie_smooth {φ : Fn F} (s : Smooth φ) (σ i j) : Statement.lie σ i j φ = lie σ (.single i j 1) φ := funext fun g => by

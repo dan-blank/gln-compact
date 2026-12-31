@@ -72,9 +72,6 @@ variable {E}
 
 theorem eq_measure (m : Measure (G.Space E)) [IsProbabilityMeasure m] [SMulInvariantMeasure (G.points 𝔸[E]) _ m] : m = G.measure E := measure_unique _ _
 
-theorem lintegral_haar {f : G.points 𝔸[E] → ℝ≥0∞} (m : Measurable f) :
-    ∫⁻ g, f g ∂G.haar E = ∫⁻ ω, ∑' γ : G.rational E, f (ω.out * γ) ∂G.measure E := lintegral_lift _ m
-
 theorem ae_haar (p : G.Space E → Prop) : (∀ᵐ g : G.points 𝔸[E] ∂G.haar E, p g) ↔ ∀ᵐ ω ∂G.measure E, p ω := ae_lift _
 
 theorem ergodic_away (v : Place E) {f : G.Space E → ℂ} (m : AEMeasurable f (G.measure E))

@@ -57,10 +57,6 @@ theorem random_marked {ε : ℝ} (e : 0 < ε) : ∀ᶠ R in atTop, Random Γ ε 
 theorem norm_centre {T : ℝ} (p : 0 ≤ T) : ‖(fun _ => Adele.inf (algebraMap ℝ _ (2 * T)) : Plane)‖ = 2 * T := by
   rw [pi_norm_const, Adele.norm_inf, norm_algebraMap', Real.norm_of_nonneg (by positivity)]
 
-theorem random_standard : ∃ C > (0 : ℝ), ∃ κ > (0 : ℝ), ∀ N ≠ (0 : Ideal FldInt), ∀ T ≥ 1, Random (Γm N) (C * Ideal.absNorm N / T ^ κ) (standard T) := by
-  obtain ⟨C, p, κ, q, h⟩ := random_square
-  exact ⟨C, p, κ, q, fun N n T o => h N n _ T o _ (by grw [o]; norm_num) (norm_centre (by positivity)).le⟩
-
 theorem eventually_standard (A : ℝ) {ε : ℝ} (e : 0 < ε) : ∀ᶠ t : ℝ in atTop, ∀ N ≠ (0 : Ideal FldInt), Ideal.absNorm N ≤ Real.exp (A * t) → ∀ r : Leg, ‖r‖ ≤ A * t →
     Random (Γm N) ε ((standard (Real.exp (t ^ 2))).map (· * dil r)) := by
   obtain ⟨C, p, κ, q, h⟩ := random_box

@@ -69,13 +69,6 @@ theorem mean_le_of_long (u : (𝒰 : Filter ℝ) ≤ atTop) (p : ∀ g (a : FldI
 
 theorem integral_circle (f : Angle → ℝ) : ∫ θ, f θ = ∫ φ in Adele.cell 1, f φ := (Angle.integral_cell f).symm
 
-theorem mean_abs_sub (u : (𝒰 : Filter ℝ) ≤ atTop) (h : Tendsto f long (𝓝 a)) (m : Measurable f := by fun_prop) (B : Bdd f := by fun_prop) :
-    (mean 𝒰 fun g => |f g - a|) = 0 := by
-  refine le_antisymm (mean_le_const u fun η e => ?_) (Weight.nonneg _ fun _ => abs_nonneg _)
-  obtain ⟨R, h⟩ := eventually_long.1 (Metric.tendsto_nhds.1 h η e)
-  refine eventually_long.2 ⟨R, fun g l => (Real.le_norm_self _).trans ((norm_integral_le_of_norm_le_const (C := η) (.of_forall fun φ => ?_)).trans (by simp))⟩
-  simpa using! (h (g * slide φ) (by simpa)).le
-
 end
 
 variable {τ : Scale} {F K : Lin} [Tensor F] [Tensor K] [ValuedField K] {ι : Type} [Finite ι] {𝒜 : Line τ F} {𝓛 : Leaf 𝒜} (V : Place 𝓛.toFunctions K)
@@ -109,10 +102,6 @@ variable {V} (O : Origin V) (Y : F.Sub Unit)
 theorem short_lower (o g) (φ : Adele) : O.short (X.fn g) Y o φ = O.short (X.fn (g * slide φ)) Y o 0 := by
   simp [Origin.short, Place.length, X.fn_lower, Prod.mk_zero_zero]
 
-theorem le_order (l : O.Linked) (T : Term F K Unit) (o : On 𝒜.sitesᶜ T.Y) (g) (φ : Adele) :
-    T.o * X.r g - X.shortOf T.Y T.o (g * slide φ) ≤ T.order O (X.fn g) φ := by
-  grw [Term.order, X.target_fn, short_lower, l.orders X _ o T.nonneg]
-
 @[simp] theorem fn_lower_int (g) (a : FldInt) : X.fn (g * slide (a : Adele)) = X.fn g := by funext; simp [X.fn_lower, Prod.mk_zero_zero]
 
 theorem continuous_short_fn (p : 0 ≤ o) (θ) : Continuous fun g => O.short (X.fn g) Y o θ := Metric.continuous_iff'.2 fun g _ e =>
@@ -121,21 +110,5 @@ theorem continuous_short_fn (p : 0 ≤ o) (θ) : Continuous fun g => O.short (X.
 
 theorem bdd_short_fn (p : 0 ≤ o) (θ) : Bdd fun g => O.short (X.fn g) Y o θ := .of_mem (b := o) fun g =>
   (short_mem O Y (X.fn_fn g) p θ).imp_right fun h => h.trans (mul_le_of_le_one_right p (by simpa using (X.r_mem g).2))
-
-theorem short_perm (σ) (A : Pt → F.Sub ι) (Y o θ) : O.short (fun z => perm σ (A z)) (perm σ Y) o θ = O.short A Y o θ := by
-  have (t) (B : F.Sub ι) := len_move σ (lat (V.emb Y)) (ball t ⊔ sub (V.emb B))
-  simp only [move_lat, Hom.map_sup, move_ball, move_sub] at this
-  simp [Origin.short, Place.length, this]
-
-theorem short_mul {A : Pt → F.Sub Unit} {Y} {S : Set Site} (g) (y : On S Y) (a : ∀ z, On S (A z)) (i : ∀ z, On Sᶜ (X.fn g z)) (o θ) :
-    O.short (fun z => A z ⊔ X.fn g z) Y o θ = X.r g * O.short A Y o θ := by
-  simp only [Origin.short, ← Weight.const_mul, ← mul_div_assoc]
-  congr! 3 with t
-  have := (((X.tendsto_rk g).comp ((Leaf.tendsto_add (θ, 0)).mono_left (O.over t).generic)).const_sub 1).mul
-    (V.tendsto_length A (O.point t) (lat (V.emb Y)) (ball (o * t)) θ)
-  rw [sub_sub_cancel] at this
-  refine ultrafilterLimitMean_eq (this.congr fun z => ?_)
-  simpa [sup_assoc] using (len_sup_pow (M := lat (V.emb Y)) (Z := ball (o * t) ⊔ sub (V.emb (A (z + (θ, 0))))) (by within) (by simpa)
-    (by sites [V.emb.on (a (z + (θ, 0)))]) (V.emb.on (i (z + (θ, 0))))).symm
 
 end RankTwoForms.Leaf.Tube

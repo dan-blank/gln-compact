@@ -18,29 +18,6 @@ theorem tensor_le {A} : tensor R H E ≤ A ↔ ∀ g ∈ E, ∀ v : H, (fun x =>
 
 @[simp] theorem tensor_bot : tensor R H (⊥ : Submodule ℂ (X → ℂ)) = ⊥ := eq_bot_iff.2 (tensor_le.2 (by simp [funext_iff]; simp +contextual))
 
-theorem tensor_span_le {s : Set (X → ℂ)} {A} : tensor R H (span ℂ s) ≤ A ↔ ∀ g ∈ s, ∀ v : H, (fun x => g x • v) ∈ A := by
-  refine tensor_le.trans ⟨fun h g m => h g (subset_span m), fun h g m => ?_⟩
-  induction m using span_induction with
-  | mem g m => exact h g m
-  | zero => simp [← Pi.zero_def]
-  | add f g _ _ a b => exact fun v => by simpa [add_smul, Pi.add_def] using add_mem (a v) (b v)
-  | smul r g _ a => exact fun v => by simpa [smul_smul, mul_comm] using a (r • v)
-
-theorem tensor_iSup (E : α → Submodule ℂ (X → ℂ)) : tensor R H (⨆ a, E a) = ⨆ a, tensor R H (E a) := by
-  refine le_antisymm ?_ (iSup_le fun a => tensor_mono (le_iSup E a))
-  rw [iSup_eq_span E, tensor_span_le]
-  exact fun g m v => (Set.mem_iUnion.1 m).elim fun a m => mem_iSup_of_mem a (smul_mem_tensor m v)
-
-theorem tensor_sup (E F : Submodule ℂ (X → ℂ)) : tensor R H (E ⊔ F) = tensor R H E ⊔ tensor R H F := by
-  rw [sup_eq_iSup, tensor_iSup, iSup_bool_eq]; rfl
-
-theorem map_tensor {L : (X → H) →ₗ[R] Y → H} (l : (X → ℂ) →ₗ[ℂ] Y → ℂ) (h : ∀ g ∈ E, ∀ v, L (fun x => g x • v) = fun y => l g y • v) :
-    (tensor R H E).map L = tensor R H (E.map l) :=
-  le_antisymm (map_le_iff_le_comap.2 (tensor_le.2 fun g m v => by rw [mem_comap, h g m]; exact smul_mem_tensor (mem_map_of_mem m) v))
-    (tensor_le.2 (by rintro _ ⟨g, m, rfl⟩ v; exact ⟨_, smul_mem_tensor m v, h g m v⟩))
-
-theorem map_funLeft_tensor (y : Y → X) : (tensor R H E).map (.funLeft R H y) = tensor R H (E.map (.funLeft ℂ ℂ y)) := map_tensor _ fun _ _ _ => rfl
-
 theorem eq_of_duals {v w : H} (h : ∀ l : Dual ℂ H, l v = l w) : v = w := eval_apply_injective ℂ (LinearMap.ext h)
 
 theorem exists_sum_of_duals {n} (b : Basis (Fin n) ℂ E) (h : ∀ l : Dual ℂ H, l ∘ Φ ∈ E) : ∃ v : Fin n → H, Φ = ∑ i, fun x => (b i).1 x • v i := by
@@ -67,16 +44,6 @@ theorem mem_tensor [FiniteDimensional ℂ E] : Φ ∈ tensor R H E ↔ ∀ l : D
   exact sum_mem fun i _ => smul_mem_tensor (Subtype.prop _) _⟩
 
 @[simp] theorem tensor_top [Finite X] : tensor R H (⊤ : Submodule ℂ (X → ℂ)) = ⊤ := by ext; simp [mem_tensor]
-
-theorem tensor_inf (E F : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ E] : tensor R H (E ⊓ F) = tensor R H E ⊓ tensor R H F :=
-  le_antisymm (le_inf (tensor_mono inf_le_left) (tensor_mono inf_le_right)) fun _ m =>
-    mem_tensor.2 fun l => ⟨dual_mem_of_tensor m.1 l, dual_mem_of_tensor m.2 l⟩
-
-theorem tensor_iInf [Finite X] (E : α → Submodule ℂ (X → ℂ)) : tensor R H (⨅ a, E a) = ⨅ a, tensor R H (E a) := by
-  ext; simp only [mem_tensor, mem_iInf]; exact forall_comm
-
-theorem comap_funLeft_tensor [Finite X] (F : Submodule ℂ (Y → ℂ)) [FiniteDimensional ℂ F] (y : Y → X) :
-    (tensor R H F).comap (.funLeft R H y) = tensor R H (F.comap (.funLeft ℂ ℂ y)) := by ext; simp only [mem_comap, mem_tensor]; rfl
 
 variable [HasDim R]
 

@@ -64,8 +64,6 @@ theorem box_copies {e e' : Site ↪ Site} (d) (x : ClassSpace X R) (y : ClassSpa
 
 theorem box_sites_symm (x : ClassSpace X R) (y : ClassSpace Y R) : box (Pairing.sites k R).symm x y = x ⊠ y := box_copies disjoint_even_odd.symm x y
 
-theorem cross_comm (x : ClassSpace X R) (y : ClassSpace Y R) : pull ((Y.snd X).pair (Y.fst X)) (x ⊠ y) = y ⊠ x := (box_comm ..).trans (box_sites_symm ..)
-
 variable (k R) in
 theorem exists_reassociation : ∃ (e e' : Site ↪ Site) (d : _), let P := Pairing.sites k R; let Q := Pairing.copies k R e e' d
     P.left.comp P.left = Q.left ∧ P.left.comp P.right = Q.right.comp P.left ∧ P.right = Q.right.comp P.right := by
@@ -76,11 +74,6 @@ theorem exists_reassociation : ∃ (e e' : Site ↪ Site) (d : _), let P := Pair
   · obtain ⟨t, rfl⟩ | ⟨t, rfl⟩ := TestsBoundedBy.even_or_odd t <;> simp [a, b]
   · exact (copyAlong_twice _ _ x).trans ((congrArg (copyAlong · x) (DFunLike.ext _ _ a).symm).trans (copyAlong_twice e TestsBoundedBy.even x).symm)
   · exact (congrArg (copyAlong · x) (DFunLike.ext _ _ b).symm).trans (copyAlong_twice e TestsBoundedBy.odd x).symm
-
-theorem cross_assoc {Z : Variety k} [Z.Projective] (x : ClassSpace X R) (y : ClassSpace Y R) (z : ClassSpace Z R) :
-    (x ⊠ y) ⊠ z = pull (((X.fst Y).comp ((X.prod Y).fst Z)).pair ((X.snd Y).prodMap (.id Z))) (x ⊠ y ⊠ z) := by
-  obtain ⟨_, _, d, a, b, c⟩ := exists_reassociation k R
-  rw [box_assoc _ _ _ _ a b c, box_copies]
 
 theorem change_cross {K : Type} [Field K] [Algebra K S] {X' Y' : Variety K} [X'.Projective] [Y'.Projective] {f : Map X' X} {g : Map Y' Y}
     {p : Map (X'.prod Y') (X.prod Y)} {φ : R →ₒ S} (hf : f.Changes φ.toRingHom) (hg : g.Changes φ.toRingHom) (hp : p.Changes φ.toRingHom)

@@ -29,35 +29,6 @@ namespace RayPrime
 
 theorem chebyshev : ∃ C > 0, ∀ x ≥ 0, ∑ p ∈ upTo x, log p.1 ≤ C * x := ⟨classDeg * log 4, by have := classDeg_pos; positivity, fun x z => by
   grw [sum_le (f := (log ·)) _ fun _ _ => by positivity, image_theta prop (fun _ => mem_upTo.1) z, mul_assoc]⟩
-theorem card_upTo_le : ∃ C > 0, ∀ x > 1, (upTo x).card ≤ C * x / log x := by
-  obtain ⟨C, p, h⟩ := chebyshev
-  refine ⟨2 * C + C / log 2 * 2, by positivity, fun x o => (le_div_iff₀ (log_pos o)).2 ?_⟩
-  have z : 0 < x := by positivity
-  have a : (upTo √x).card ≤ C * √x / log 2 := (le_div_iff₀ (by positivity)).2 <| le_trans (by
-    simpa using (upTo √x).card_nsmul_le_sum (log ·.1) _ fun p _ => log_le_log two_pos (mod_cast p.2.two_le)) (h _ (sqrt_nonneg x))
-  have b p (_ : p ∈ upTo x) : log x ≤ 2 * log p.1 + if p ∈ upTo √x then 2 * √x else 0 := by
-    split_ifs with m
-    · linarith [log_sqrt z.le, log_le_self (sqrt_nonneg x), log_natCast_nonneg p.1]
-    · linarith [log_sqrt z.le, log_le_log (sqrt_pos.2 z) (le_of_not_ge (mt mem_upTo.2 m))]
-  grw [← nsmul_eq_mul, Finset.card_nsmul_le_sum _ _ _ b, Finset.sum_add_distrib, ← Finset.mul_sum, h x z.le, Finset.sum_ite_mem, Finset.sum_const,
-    nsmul_eq_mul, Finset.inter_subset_right, a]
-  linear_combination C / log 2 * 2 * mul_self_sqrt z.le
-theorem mertens : ∃ C > 0, ∀ x ≥ 1, |∑ p ∈ upTo x, log p.1 / p.1 - log x| ≤ C := by
-  have e : ∀ p : RayPrime, _ = p.1 := absNorm_above
-  simpa only [e] using Lattices.PrimeSums.mertens above_injective (datum.cofinite.subset fun w h => ⟨h.1, fun m => h.2 ⟨equiv.symm ⟨w, m⟩, rfl⟩⟩)
-    (S := upTo) fun _ p => by rw [e, mem_upTo]
-theorem upTo_mono : Monotone upTo := fun _ _ l _ m => mem_upTo.2 ((mem_upTo.1 m).trans l)
-theorem window_le : ∃ C > 0, ∀ x > 0, ∀ y ≥ x, ∑ p ∈ upTo y \ upTo x, log p.1 / p.1 ≤ log y - log x + C := by
-  obtain ⟨C, p, h⟩ := mertens
-  refine ⟨2 * C, by positivity, fun x z y l => ?_⟩
-  have e {x : ℝ} (l : x < 1) : upTo x = ∅ := Finset.eq_empty_of_forall_notMem fun p m => l.not_ge (le_trans (mod_cast p.2.pos) (mem_upTo.1 m))
-  rcases lt_or_ge y 1 with a | a
-  · simp [e a]; linarith [log_le_log z l]
-  have := le_of_abs_le (h y a)
-  rcases lt_or_ge x 1 with b | b
-  · simp [e b]; linarith [log_neg z b]
-  rw [Finset.sum_sdiff_eq_sub (upTo_mono l)]; linarith [(abs_le.1 (h x b)).1]
-
 theorem finite_frob (t : ℝ) {S} (k : IsCompact S) : {p : RayPrime | p.frob - (t, 0) ∈ S}.Finite := (k.image continuous_fst).bddAbove.elim fun y b =>
   (finite_le (exp (y + t))).subset fun _ m => le_exp_of_log_le (sub_le_iff_le_add.1 (b ⟨_, m, rfl⟩))
 theorem equidistributed {f : Posn → ℝ} (c : Continuous f) (k : HasCompactSupport f) :
@@ -134,59 +105,13 @@ theorem tendsto_window_in {c : ℝ} (o : 1 ≤ c) :
   have a : (0 : ℝ) < p.1 := mod_cast p.2.pos
   have b : 0 < c := by positivity
   simp [Set.indicator, ← log_mul b.ne' z.ne', log_le_log_iff a (mul_pos b z), log_lt_log_iff z a, and_comm]
-theorem tendsto_theta_in : Tendsto (fun x => (∑ p ∈ upTo x with p.frob.2.2 ∈ U, log p.1) / x) atTop (𝓝 (U.card / Fintype.card RayClass)) := by
-  have w := @tendsto_window_in U
-  generalize (U.card / _ : ℝ) = δ at w ⊢
-  obtain ⟨C, -, b⟩ := window_le
-  have e {x : ℝ} (z : 0 < x) s : ∑ p ∈ upTo x with p.frob.2.2 ∈ U, (Set.Iio (p.1 / x)).indicator (fun _ => log p.1 / p.1) s = ∑ p ∈ upTo x \ upTo (s * x) with p.frob.2.2 ∈ U, log p.1 / p.1 := by
-    simp [Finset.sdiff_eq_filter, Finset.sum_filter, Set.indicator, lt_div_iff₀ z, ← ite_and, and_comm]
-  have := tendsto_integral_filter_of_dominated_convergence (l := atTop) (μ := volume.restrict (.Ioc 0 1)) (f := (-log · * δ))
-    (F := fun x s => ∑ p ∈ upTo x with p.frob.2.2 ∈ U, (Set.Iio (p.1 / x)).indicator (fun _ => log p.1 / p.1) s) (C - log ·)
-    (.of_forall fun _ => Finset.aestronglyMeasurable_fun_sum _ fun _ _ => aestronglyMeasurable_const.indicator measurableSet_Iio)
-    ((eventually_gt_atTop 0).mono fun x z => ae_restrict_of_forall_mem measurableSet_Ioc fun s m => by
-      grw [e z, norm_of_nonneg (by positivity), Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset ..) fun _ _ _ => by positivity,
-        b _ (mul_pos m.1 z) _ (mul_le_of_le_one_left z.le m.2), log_mul m.1.ne' z.ne']; linarith)
-    ((integrable_const C).sub intervalIntegral.intervalIntegrable_log'.1) (ae_restrict_of_forall_mem measurableSet_Ioc fun s m =>
-      log_inv s ▸ ((w ((one_le_inv₀ m.1).2 m.2)).comp (tendsto_id.const_mul_atTop m.1)).congr'
-        ((eventually_gt_atTop 0).mono fun x z => by simp [e z, m.1.ne']))
-  rw [show ∫ s in .Ioc 0 1, -log s * δ = δ by simp [← intervalIntegral.integral_of_le]] at this
-  refine this.congr' ((eventually_gt_atTop 0).mono fun x z => ?_)
-  dsimp only
-  rw [integral_finsetSum _ fun _ _ => by exact (integrable_const _).indicator measurableSet_Iio, Finset.sum_div]
-  refine Finset.sum_congr rfl fun p m => ?_
-  have a : (0 : ℝ) < p.1 := mod_cast p.2.pos
-  have := (div_le_one z).2 (mem_upTo.1 (Finset.mem_filter.1 m).1)
-  rw [integral_indicator_const _ measurableSet_Iio, measureReal_restrict_apply measurableSet_Iio, show Set.Iio (p.1 / x) ∩ .Ioc 0 1 = .Ioo 0 (p.1 / x) by grind,
-    volume_real_Ioo_of_le (by positivity), smul_eq_mul, sub_zero]
-  field_simp
-theorem tendsto_card_in {c : ℝ} (o : 1 ≤ c) :
-    Tendsto (fun x => {p ∈ upTo (c * x) \ upTo x | p.frob.2.2 ∈ U}.card * log x / x) atTop (𝓝 ((c - 1) * (U.card / Fintype.card RayClass))) := by
-  have p : 0 < c := by positivity
-  have t := (((tendsto_theta_in U).comp (tendsto_id.const_mul_atTop p)).const_mul c).sub (tendsto_theta_in U)
-  rw [← sub_one_mul] at t
-  replace t : Tendsto (fun x => (∑ p ∈ upTo (c * x) \ upTo x with p.frob.2.2 ∈ U, log p.1) / x) atTop _ := t.congr' <| (eventually_gt_atTop 0).mono fun x z => by
-    simp only [Finset.sum_filter, Finset.sum_sdiff_eq_sub (upTo_mono (le_mul_of_one_le_left z.le o)), Function.comp, id]; field_simp
-  have u := t.div ((tendsto_log_atTop.const_div_atTop (log c)).add_const 1) (by simp)
-  rw [zero_add, div_one] at u
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' u t ?_ ?_ <;> filter_upwards [eventually_gt_atTop 1] with x l
-  · have := log_pos l; have := log_nonneg o
-    grw [Pi.div_apply, Finset.sum_le_card_nsmul _ _ (log (c * x)) fun p m => log_le_log (mod_cast p.2.pos) (mem_upTo.1 (Finset.mem_sdiff.1 (Finset.mem_filter.1 m).1).1),
-      log_mul p.ne' (by positivity), nsmul_eq_mul]
-    exact le_of_eq (by field_simp)
-  grw [← Finset.card_nsmul_le_sum _ _ (log x) fun p m => log_le_log (by positivity) (le_of_not_ge (mt mem_upTo.2 (Finset.mem_sdiff.1 (Finset.mem_filter.1 m).1).2)), nsmul_eq_mul]
 end
 
 theorem tendsto_window {c : ℝ} (o : 1 ≤ c) : Tendsto (fun x => ∑ p ∈ upTo (c * x) \ upTo x, log p.1 / p.1) atTop (𝓝 (log c)) := by
   simpa using tendsto_window_in .univ o
-theorem tendsto_theta : Tendsto (fun x => (∑ p ∈ upTo x, log p.1) / x) atTop (𝓝 1) := by simpa using tendsto_theta_in .univ
-theorem tendsto_card {c : ℝ} (o : 1 ≤ c) : Tendsto (fun x => (upTo (c * x) \ upTo x).card * log x / x) atTop (𝓝 (c - 1)) := by
-  simpa using tendsto_card_in .univ o
 theorem tendsto_window_principal {c : ℝ} (o : 1 ≤ c) :
     Tendsto (fun x => ∑ p ∈ upTo (c * x) \ upTo x with p.Principal, log p.1 / p.1) atTop (𝓝 (log c / Fintype.card RayClass)) := by
   simpa [principal_iff_frob, div_eq_mul_inv] using tendsto_window_in {0} o
-theorem tendsto_card_principal {c : ℝ} (o : 1 ≤ c) :
-    Tendsto (fun x => {p ∈ upTo (c * x) \ upTo x | p.Principal}.card * log x / x) atTop (𝓝 ((c - 1) / Fintype.card RayClass)) := by
-  simpa [principal_iff_frob, div_eq_mul_inv] using tendsto_card_in {0} o
 theorem exists_near {ε : ℝ} (p : 0 < ε) : ∃ T, ∀ z : Posn, T ≤ z.1 → ∃ p : RayPrime, dist p.frob z < ε := by
   obtain ⟨S, -, f, h⟩ := (isCompact_univ (X := PositionAngleClass)).finite_cover_balls (half_pos p)
   have k (w : Posn) : ∀ᶠ t : ℝ in atTop, ∃ p : RayPrime, dist (p.frob - (t, 0)) w < ε / 2 := by
@@ -210,7 +135,6 @@ theorem exists_class (e : RayClass) (x : ℝ) : ∃ p : RayPrime, rayClass p.cls
   linarith [(abs_lt.1 (max_lt_iff.1 h).1).1, le_max_right T (x + 1), p.frob_fst, log_le_self p.1.cast_nonneg]
 theorem frequently_class (e : RayClass) : ∃ᶠ p : RayPrime in cofinite, rayClass p.cls = e := fun h =>
   let ⟨P, h⟩ := eventually_iff.1 h; let ⟨p, k, l⟩ := exists_class e P; h p (mod_cast l.le) k
-theorem exists_principal (x : ℝ) : ∃ p : RayPrime, p.Principal ∧ x < p.1 := (exists_class 0 x).imp fun _ => .imp_left principal_iff_frob.2
 theorem frequently_principal : ∃ᶠ p : RayPrime in cofinite, p.Principal := (frequently_class 0).mono fun _ => principal_iff_frob.2
 instance instInfinite : Infinite RayPrime := Set.infinite_univ_iff.1 ((frequently_cofinite_iff_infinite.1 frequently_principal).mono (Set.subset_univ _))
 

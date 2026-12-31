@@ -85,18 +85,10 @@ theorem law_spec (n : k N) (A : Ω.Sub Unit) : (∀ Λ, 0 ≤ Λ → ∫ x, min 
 theorem integral_min_law (x : k X.source) (l : 0 ≤ Λ) : ∫ x, min x Λ ∂law k X = X.raw k Λ := by
   simpa [Sys.raw] using (law_spec x X.kernel).1 Λ l
 
-theorem hull_eq_mean (x : k X.source) (l : 0 ≤ Λ) : X.hull k Λ = mean k X (min · Λ) := by rw [mean, integral_min_law x l, Sys.hull_eq_div]
-
 theorem law_univ (x : k X.source) : (law k X).real univ = X.rank := by
   simpa [integral_min_of_le_one, Sys.raw, unnormalisedHull_of_le_one x, Sys.rank] using integral_min_law x zero_le_one
 
 theorem law_Ici (n : k N) (l : 0 ≤ Λ) (A : Ω.Sub Unit) : (law k (sys N A)).real (Ici Λ) = exc (minimiser k Λ N A) A := (law_spec n A).2 Λ l
-
-theorem lemma_14_2_1 (n : k N) (l : 0 ≤ Λ) (A : Ω.Sub Unit) : exc (minimiser k Λ N A) A / exc N A = prob k (sys N A) (Ici Λ) := by
-  rw [prob, law_Ici n l, Sys.rank_sys]
-
-theorem law_Iio (x : k X.source) (Λ : ℝ) : (law k X).real (Iio Λ) = X.rank - (law k X).real (Ici Λ) := by
-  rw [← compl_Ici, measureReal_compl measurableSet_Ici, law_univ x]
 
 def Above (k : SubField Ω) (Λ : ℝ) (X : Sys Ω) : Prop := ∀ᵐ x ∂law k X, Λ ≤ x
 
@@ -108,54 +100,9 @@ theorem above_iff (x : k X.source) (l : 0 ≤ Λ) : Above k Λ X ↔ Λ * X.rank
 theorem above_minimiser {A'} (h : IsMinimiser k Λ N A C) (a : A ≤ A') : Above k Λ (sys C A') :=
   (above_iff (by simpa using h.mem) h.nonneg).2 (by simp [h.unnormalisedHull_self h.nonneg le_rfl a])
 
-theorem Above.le_minimiser (h : Above k Λ (sys C A)) (c : k C) (n : k N) (le : C ≤ N) (l : 0 ≤ Λ) : C ≤ minimiser k Λ N A :=
-  le_sup_left.trans ((isMinimiser n l A).sup (isMinimiser_self c l (by simpa using (above_iff (by simpa) l).1 h)) le_rfl le le_rfl).le_minimiser
-
-theorem law_Ici_le (s : K.IsSub k X) (x : k X.source) (l : 0 ≤ Λ) : (law k K).real (Ici Λ) ≤ (law k X).real (Ici Λ) := by
-  obtain ⟨C, N, A, c, le, rfl, rfl⟩ := s
-  rw [Sys.source_mem_sys] at x
-  have m := isMinimiser c l A
-  rw [law_Ici c l, law_Ici x l]
-  exact excess_mono₃ ((above_minimiser m le_rfl).le_minimiser m.mem x (m.le.trans le) l) le_rfl
-
-theorem lemma_14_2_3 (s : K.IsSub k X) (x : k X.source) (l : 0 ≤ Λ) (p : 0 < K.rank) : K.rank / X.rank * prob k K (Ici Λ) ≤ prob k X (Ici Λ) := by
-  rw [prob, mul_comm, div_mul_div_cancel₀ p.ne']
-  exact div_le_div_of_nonneg_right (law_Ici_le s x l) X.rank_nonneg
-
-theorem law_eq_sum {α : Type*} {s : Finset α} {Y : α → Sys Ω} {c : α → ℝ} (y : ∀ a ∈ s, k (Y a).source) (p : ∀ a ∈ s, 0 ≤ c a)
-    (h : ∀ Λ, 0 ≤ Λ → X.raw k Λ = ∑ a ∈ s, c a * (Y a).raw k Λ) : law k X = ∑ a ∈ s, ENNReal.ofReal (c a) • law k (Y a) := by
-  refine law_eq fun Λ l => ?_
-  rw [h Λ l, integral_finsetSum_measure fun _ _ => integrable_min ..]
-  exact Finset.sum_congr rfl fun a m => by simp [integral_min_law (y a m) l, p a m]
-
-theorem law_mul_const (r : k.Rich) (x : k X.source) (c : k C) : law k (X * sys C ⊥) = ENNReal.ofReal (rk C) • law k X := by
-  simpa using law_eq_sum (X := X * sys C ⊥) (s := {()}) (fun _ _ => x) (fun _ _ => rk_nonneg C) fun Λ l => by
-    simp [Sys.unnormalizedHull_mul_const (Y := sys C ⊥) r x (by simpa) (by simp) l, mul_comm]
-
-theorem law_mix {α : Type*} [Fintype α] {Y : α → Sys Ω} {p : α → ℝ} (h : X.IsMix k p Y) (r : k.Rich) (y : ∀ a, k (Y a).source) (z : 0 < X.rank) :
-    law k X = ∑ a, ENNReal.ofReal (X.rank * p a / (Y a).rank) • law k (Y a) :=
-  law_eq_sum (fun a _ => y a) (fun a _ => div_nonneg (mul_nonneg z.le (h.nonneg z a)) (Y a).rank_nonneg) fun Λ l => by
-    have := h.hull r y z l
-    simp only [Sys.hull_eq_div, div_eq_iff z.ne', Finset.sum_mul] at this
-    exact this.trans (Finset.sum_congr rfl fun _ _ => by ring)
-
-theorem H4 (r : k.Rich) (s : k.Swaps F) (x : X.Over k F) (y : Y.Over k F) (l : 0 ≤ Λ) : X.hull k Λ ≤ (X * Y).hull k Λ := by
-  simpa using ((Sys.incl_mul r s X y).covers r x (x.mul y)).hull_le l
-
 theorem Above.mul (h : Above k Λ X) (r : k.Rich) (x : k X.source) (y : k Y.source) (l : 0 ≤ Λ) : Above k Λ (X * Y) := by
   rw [above_iff (Sys.source_mem_mul x y) l, Sys.rank_mul, ← mul_assoc]
   exact (mul_le_mul_of_nonneg_right ((above_iff x l).1 h) Y.rank_nonneg).trans (Sys.unnormalizedHull_le_mul r x y l)
-
-theorem prob_le_mul (r : k.Rich) (x : k X.source) (y : Y.Over k F) (l : 0 ≤ Λ) : prob k X (Ici Λ) ≤ prob k (X * Y) (Ici Λ) := by
-  obtain ⟨N, A, rfl⟩ := X.exists_rep
-  have n : k N := by simpa using x
-  have m := isMinimiser n l A
-  have s := Sys.isSub_sys m.mem m.le A
-  have a := law_Ici_le (s.mul_right y.1) (Sys.source_mem_mul x y.1) l
-  rw [measureReal_congr (s := Ici Λ) (t := univ) (eventuallyEqSet_univ.2 ((above_minimiser m le_rfl).mul r s.source y.1 l)), law_univ (s.mul_right y.1).source,
-    Sys.rank_mul, Sys.rank_sys] at a
-  rw [prob, prob, law_Ici n l, Sys.rank_mul, ← mul_div_mul_right _ _ y.3.ne']
-  exact div_le_div_of_nonneg_right a (mul_nonneg (Sys.rank_nonneg _) y.3.le)
 
 end
 end Maass.Varieties.Printed.Counting

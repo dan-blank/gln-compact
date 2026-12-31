@@ -123,12 +123,5 @@ theorem Rational.exists_narrow (x : 𝓕.Rational X) (e : 0 < ε) : ∃ C, ∀�
   obtain ⟨j, c⟩ := ((tendsto_add_atTop_nat 1).eventually c).exists
   exact ⟨_, (c.and x.over).mono fun n h => .of_mul (pow_succ' (X n) j ▸ h.1) h.2 (h.2.pow j)⟩
 
-theorem Rational.null_scale (x : 𝓕.Rational X) (t : Tendsto k 𝓕.𝒰 atTop) : (𝓕.scale k).Null X := fun ε e => by
-  obtain ⟨C, c⟩ := x.exists_narrow e
-  refine (c.and (((tendsto_natCast_atTop_atTop.comp t).const_mul_atTop e).eventually_ge_atTop C)).mono fun n ⟨c, l⟩ => c.mono ?_ le_rfl
-  have := 𝓕.unit_pos n
-  grw [scale_unit, ← le_max_left, l]
-  exact le_of_eq (by simp; ring)
-
 end Family
 end SteinbergRankThree.Hodge

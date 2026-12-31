@@ -65,14 +65,6 @@ include c k
 theorem continuous_weightedAutocorrelation : Continuous (corr ψ) := continuousOn_univ.1 <|
   continuousOn_integral_of_compact_support k (Continuous.continuousOn (by fun_prop)) fun _ _ _ h => by simp [image_eq_zero_of_notMem_tsupport h]
 
-theorem integral_exp_mul_corr : ∫ u, Z.exp u * corr ψ u = (∫ σ, ψ σ) * ∫ σ, Z.exp σ * ψ σ := by
-  simp only [corr, ← integral_const_mul (Z.exp _)]
-  rw [integral_integral_swap (f := fun u σ => Z.exp u * (Z.exp σ * ψ σ * ψ (σ * u)))
-    (Continuous.integrable_of_hasCompactSupport (by fun_prop) ((compact_pair k).mono fun _ => right_ne_zero_of_mul)), ← integral_mul_const]
-  congr 1; ext σ
-  rw [← integral_mul_left_eq_self (fun σ => Z.exp σ * ψ σ) σ, ← integral_const_mul]
-  congr 1; ext u; rw [Z.exp_mul]; ring
-
 theorem le_integral_crossing {C : ℝ} (C₀ : 0 ≤ C) (h : ℝ) (π z : Z) :
     h * corr ψ (π * z⁻¹) - C * (h ^ 2 * (Z.exp (π * z⁻¹))⁻¹ + (Z.exp π)⁻¹) * corr ψ 1 ≤
       ∫ σ in tsupport ψ, crossing C ψ (fun σ => h * ψ (σ * z⁻¹)) π σ := by

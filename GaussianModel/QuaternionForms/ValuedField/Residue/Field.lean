@@ -154,12 +154,6 @@ theorem red_eq_zero_of_pos (h : 0 < v (a : E)) : red a = 0 := red_eq_zero.2 (rks
 @[simp] theorem isUnit_red : IsUnit (red a) ↔ IsUnit a := by simp [isUnit_iff_rank, 𝒪.isUnit_iff_within, within_iff_rks]
 theorem Res.mem_consts : x ∈ consts (Res E) ↔ ∃ c, red (𝒪.ofConst E c) = x := .rfl
 
-theorem exists_red_eq (x : Res E) : ∃ a : 𝒪 E, red a = x ∧ ‖(a : E)‖ = ‖x‖ := exists_cls_rank x
-
-theorem exists_red_eq_apart (h : x ⫫ z) : ∃ a : 𝒪 E, red a = x ∧ a ⫫ z := by
-  obtain ⟨a, rfl⟩ := red_surjective x
-  exact red.exists_preimage_apart h
-
 theorem exists_idem_red_eq (i : x * x = x) : ∃ e : 𝒪 E, red e = x ∧ e * e = e := exists_idem i
 
 theorem 𝒪.regular_iff : (∃ b, a * b * a = a) ↔ rks 0 (a : E) = ‖(a : E)‖ := by

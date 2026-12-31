@@ -17,9 +17,6 @@ def span (f : A ⟶ Y) : (lin Y).Sub Unit := ⟨(ev fun _ => f).range, A, _, fun
 
 theorem mem_span {f : A ⟶ Y} {x} : x ∈ span f ↔ ∃ z, ap f z = x () := exists_congr fun _ => funext_iff.trans Unique.forall_iff
 
-theorem exists_span (X : (lin Y).Sub Unit) : ∃ (A : C) (f : A ⟶ Y), span f = X :=
-  have ⟨A, f, h⟩ := exists_spans X; ⟨A, f (), SetLike.ext fun x => (h x).symm⟩
-
 theorem img_span (f : A ⟶ Y) (u : Y ⟶ Y) : img (op u) (span f) = span (f ≫ u) := SetLike.ext fun _ => by
   simp only [mem_img, mem_span, exists_exists_eq_and, ← ap_ap]; rfl
 
@@ -40,20 +37,6 @@ variable [Length C]
 instance instRankedLinOfFactLtRealOfNatLen [p : Fact (0 < len Y)] : Ranked (lin Y) := ranked p.out
 
 variable [Fact (0 < len Y)]
-
-theorem rk_span (f : A ⟶ Y) : rk (span f) = RamanujanBound.rank f / len Y := 
-  .trans (dite_eq_left (c := Finite Unit) inferInstance) (congrArg (· / len Y) (size_unit f fun _ => mem_span))
-
-theorem excess_span₂ (f : A ⟶ Y) (g : B ⟶ Y) : exc (span f) (span g) = (RamanujanBound.rank (biprod.desc f g) - RamanujanBound.rank g) / len Y := by
-  rw [sub_div, ← rk_span, ← rk_span]; exact congrArg (rk · - _) ((chart Y).sub_desc f g).symm
-
-theorem excess_span_eq_rank_div_len (f : A ⟶ Y) (g : B ⟶ Y) : exc (span f) (span g) = RamanujanBound.rank (f ≫ cokernel.π g) / len Y := by
-  have a := rank_frobenius biprod.inr (biprod.desc f g) (cokernel.π g)
-  have b := rank_sylvester (biprod.desc f g) (cokernel.π g)
-  rw [show biprod.desc f g ≫ cokernel.π g = biprod.fst ≫ f ≫ cokernel.π g by apply biprod.hom_ext' <;> simp] at a b
-  rw [rank_epi_comp, rank_of_epi (cokernel.π g), len_cokernel] at b
-  simp at a
-  rw [excess_span₂]; congr 1; linarith
 
 def IsPull {P Q Y : C} (p : Q ⟶ P) (a : P ⟶ Y) (u : A ⟶ Y) : Prop := ∀ z, (∃ y, ap u y = ap a z) ↔ ∃ t, ap p t = z
 

@@ -117,21 +117,6 @@ theorem red_le (r : SteinbergRankThree.Legs.Reduces (FieldUltraproduct.ultra �
 
 include le br h s0 cR big
 
-theorem exists_solutions : ∃ T ∈ C.frames, T.width = s * M / 2 ∧ Disjoint R T.sites ∧ ∃ S, T.unit * (c * (s * M)) ≤ rk S ∧ S ≤ T.K 0 ∧
-    ∀ (D : Div 𝔩), ∀ Y ∈ Set.range μ, (∀ v, D v ≤ s ∧ (D v ≠ 0 → μ v = Y)) → S ≤ T.K D ⊔ emb Y := by
-  have p := half_pos (mul_pos s0 h.pos)
-  obtain ⟨T, m, w, d, P, r⟩ := br j R cR _ p
-  have tM := (tendsto_unit E r (w ▸ p) ((h.tendsto_card b).mono_left le)).const_mul s
-  refine ⟨T, m, w, d, _, le_trans (by rw [w]; grind) (le_of_tendsto_of_tendsto ((tM.const_mul c).sub
-    ((tM.div_const 2).sub (tendsto_unit E r (w ▸ p) r.width)).abs) (tendsto_rk_red hat _) ?_), red_le (s := s) E const b o r d⟩
-  filter_upwards [le big] with m (l : _ ≤ _)
-  have u := E.unit_pos (P m)
-  rw [E.rk_sols _ s0 (fun a => by rw [b]; split <;> sites [r.sites m])]
-  refine sub_le_comm.1 ?_
-  obtain q | q := le_total (P m).width (s * #(X m).support / 2)
-  · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).2]) (le_abs_self _)
-  · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).1]) (abs_nonneg _)
-
 theorem isTheta (u : Dial L) (ru : Disjoint R u.sites) (c0 : 0 ≤ c) {O : ℝ → Set (Away 𝔩)} {B} {V : Away 𝔩 → ℕ → L.Sub Unit} (n : ∀ ε > 0, O ε ∈ 𝓝 0)
     (f : B ∈ cocompact _) (ov : ∀ v ∈ B, ∀ m, On (R ∪ u.sites) (V v m)) (half : ∀ v ∈ B, ∀ᶠ m in atTop, rk (V v m) = 1 / 2)
     (near : ∀ ε > 0, ∀ v ∈ B, ∀ᶠ m : ℕ in atTop, ∀ a ∈ disc 𝔩 (m + j), addr 𝔩 a - v ∈ O ε → μ (addr 𝔩 a) = ⊤ ∧ exc (value 𝓜 u (X m) s a) (V v m) ≤ ε) :

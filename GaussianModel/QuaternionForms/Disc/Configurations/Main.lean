@@ -27,26 +27,9 @@ theorem eq_of_depth [Subsingleton ι] {p q : Pt (ConfigurationRing F ι)} (h : �
       fun j a => ⟨a, by rw [Subsingleton.elim i j]; rfl⟩) ?_
     simpa only [Pt.comap_eq, NHom.pt_eq_iff_depth] using! h i
 
-theorem eq_of_finite {p q : Pt (ConfigurationRing F ι)} (h : ∀ s : Finset ι, p.comap (lift fun i : s => var F i.1) = q.comap (lift fun i : s => var F i.1)) :
-    p = q := by
-  classical
-  let Q (s : Finset ι) := (lift fun i : s => var F i.1).toRingHom.range
-  have m : Monotone Q := by
-    rintro s t l _ ⟨a, rfl⟩
-    refine ⟨lift (fun i : s => var F ⟨i.1, l i.2⟩) a, ?_⟩
-    simp only [NHom.coe_toRingHom, ← NHom.comp_apply]; congr 1; ext <;> simp
-  ext r a
-  obtain ⟨s, b, rfl⟩ := (Subring.mem_iSup_of_directed m.directed_le).1 <| RTensor.mem (Q := ⨆ s, Q s)
-    (fun a => le_iSup Q ∅ ⟨_, lift_base _ a⟩) (fun i a => le_iSup Q {i} ⟨_, lift_var (ι := ({i} : Finset ι)) _ ⟨i, by simp⟩ a⟩) a
-  exact congrArg (·.lenTo r b) (h s)
-
 theorem comap_congr {x y : ι → Point c} (h : ∀ i, (x i).EqAt (y i) p) : p.comap (lift x) = p.comap (lift y) := by
   simp only [Point.EqAt] at h
   simp only [Pt.comap_eq, comp_lift, h]
-
-theorem isCompact_depths {K : ι → Set ℝ≥0∞} (h : ∀ i, IsClosed (K i)) : IsCompact {p : Pt (ConfigurationRing F ι) | ∀ i, (var F i).depthAt p ∈ K i} := by
-  rw [ofPred_forall]
-  exact (isClosed_iInter fun i => (h i).preimage (var F i).continuous_depthAt).isCompact
 
 end ConfigurationRing
 

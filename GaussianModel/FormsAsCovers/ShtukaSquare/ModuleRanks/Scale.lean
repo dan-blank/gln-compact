@@ -70,16 +70,8 @@ def Cell.total (ρ : SubquotientModule₂ ℚ c.R Λ → ℝ≥0∞) (T : ℚ) (
 
 def Cell.rank : ℝ≥0 := (κ.ρ * φ.ν / c.square.vol).toNNReal
 
-theorem Cell.rank_pos : 0 < κ.rank φ := Real.toNNReal_pos.2 (div_pos (mul_pos κ.ρ_pos φ.is.comes.pos) c.square.vol_pos)
-
 theorem Cell.isLabelled : Formula.IsLabelled c.Q c.mem κ.𝓒 c.ι ((frank n * frank n : ℕ) + 2) :=
   { dense := ⟨_, κ.dense, κ.same⟩, hom := c.uniform', pos := by positivity, small := κ.small.imp fun _ => And.right, settles := c.settles }
-
-theorem Cell.isIdeal (l i) : φ.𝓢.IsIdeal (κ.eqs φ l i) := ⟨fun _ => And.left, fun {a f p} m k =>
-  ⟨(a + p.1, f * p.2), ⟨φ.𝓢.mul_mem m k.1, k.2.mul_left (c.square.poly_mem (φ.is.le _ m))⟩, 1, φ.𝓢.one_mem' _, (mul_one _).symm⟩⟩
-
-theorem tendsto_scale {b : ℚ} (p : 0 < b) : Tendsto (fun s : {s : ℚ // 0 < s} => b * s) atTop atTop :=
-  ((tendsto_Ioi_atTop (a := (0 : ℚ))).1 tendsto_id).const_mul_atTop p
 
 theorem directs_top (τ : ℚ) : ∀ᶠ φ in c.directs, τ ≤ φ.τ := mem_inf_of_left ((eventually_ge_atTop τ).comap _)
 
@@ -94,50 +86,17 @@ def scaled (𝓡 : Graded ℚ c.R) : Graded ℚ c.R := 𝓡.comap (.mulRight s.1
 
 theorem scaled_le (h : 𝓡 ≤ sections c.R) : c.scaled s 𝓡 ≤ sections c.R := fun _ _ m => (c.flow s).mem_rat.1 (h _ m)
 
-theorem inv_mem_scaled {a x} : (c.flow s).inv x ∈ (c.scaled s 𝓡).sec (a * s) ↔ x ∈ 𝓡.sec a :=
-  iff_of_eq (congrArg₂ (· ∈ 𝓡.sec ·) ((c.flow s).right x) (mul_inv_cancel_right₀ s.2.ne' a))
-
-theorem countable_scaled (h : 𝓡.all.Countable) : (c.scaled s 𝓡).all.Countable :=
-  h.preimage ((mul_left_injective₀ (inv_ne_zero s.2.ne')).prodMap (Function.LeftInverse.injective (c.flow s).left))
-
-theorem large_scaled {p : _ → Prop} (h : ∀ᶠ 𝓡 in (sections c.R).large, p 𝓡) : ∀ᶠ 𝓡 in (sections c.R).large, p (c.scaled s 𝓡) :=
-  let ⟨_, sub, count, h⟩ := Graded.eventually_large.1 h
-  (Graded.eventually_subset ((c.flow s).image_subset sub) (count.image _)).mono fun _ l => h _ (Set.image_subset_iff.1 l)
-
 theorem Direct.large : ∀ᶠ 𝓡 in (sections c.R).large, φ.𝓢.all.Countable → φ.𝓢.Maps 𝓡 Prod.snd φ.Φ := eventually_imp_distrib_left.2 fun h =>
   (eventually_countable_forall.2 fun a => eventually_countable_forall.2 fun b => (eventually_countable_ball (h.preimage (Prod.mk_right_injective (b - a)))).2
     fun _ m => Graded.eventually_mem (φ.is.mem_sec m)).mono fun _ h => ⟨φ.is.isRep, h _ _ _⟩
 
-abbrev Direct.Into (𝓡 : Graded ℚ c.R) : Prop := φ.𝓢.Maps (c.scaled s 𝓡) Prod.snd φ.Φ
-
-abbrev Direct.From (𝓡 : Graded ℚ c.R) : Prop := onto c.Q c.mem true (c.scaled s 𝓡).all ⊆ φ.𝓢.all
-
-theorem onto_subset (le : 𝓡 ≤ sections c.R) : onto c.Q c.mem true 𝓡.all ⊆ c.square.graded.all := by rintro _ ⟨⟨a, x⟩, m, rfl⟩; exact fst_mem (a := a) (x := x) (le _ m)
-
-theorem directs_from (le : 𝓡 ≤ sections c.R) (h : 𝓡.all.Countable) : ∀ᶠ φ in c.directs, φ.From s 𝓡 :=
-  directs_ring (Graded.eventually_subset (onto_subset (scaled_le s le)) ((countable_scaled s h).image _))
-
 variable {s φ}
-
-theorem Direct.Into.maps (h : φ.Into s 𝓡) : φ.𝓢.Maps 𝓡 (·.2 / s.1) fun a b f => (c.flow s).hom (φ.Φ a b f) :=
-  ⟨h.1.map (c.flow s).hom.toRingHom, fun {a b _} m => sub_div b.2 a.2 s.1 ▸ h.mem m⟩
-
-theorem Direct.From.maps (h : φ.From s 𝓡) (T : ℚ) : 𝓡.Maps φ.𝓢 (· * s.1, T * s) fun _ _ x => c.fst ((c.flow s).inv x) :=
-  Graded.maps_hom (c.fst.comp (c.flow s).inv) fun {a b x} m => by
-    rw [Prod.mk_sub_mk, sub_self, ← sub_mul]; exact h ⟨((b - a) * s, (c.flow s).inv x), (inv_mem_scaled s (𝓡 := 𝓡)).2 m, rfl⟩
-
-theorem Cell.isFirm (r : IsFirm 𝓡₀ G ρ) (f : φ.From s 𝓡₀) (i : φ.Into s 𝓡) (T l) : IsFirm 𝓡 G (κ.total s φ ρ T · l) :=
-  isFirm_sum _ fun j => ((r.pull (f.maps T)).cut (κ.isIdeal φ l j)).pull i.maps
 
 namespace IsLow
 
 theorem toOver : c.IsLow 𝓡 G w N → N.Over 𝓡 | ⟨_, _, _, h⟩ => h.1
 
 theorem mono (le : 𝓡₀ ≤ 𝓡) (l : w ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡₀ G w' N | ⟨_, _, k, h⟩ => ⟨_, _, fun g m => ⟨(k g m).1, (k g m).2.trans l⟩, h.mono le⟩
-
-theorem quot {A} (st : N.Stable 𝓡 A) : c.IsLow 𝓡 G w N → c.IsLow 𝓡 G w (N.quot A) | ⟨_, _, k, h⟩ => ⟨_, _, k, h.quot st⟩
-
-theorem covers {N'} (st : N.Covers N' 𝓡 G) : c.IsLow 𝓡 G w N → c.IsLow 𝓡 G w N' | ⟨_, _, k, h⟩ => ⟨_, _, k, st.thick h⟩
 
 theorem twist {e} (p : 0 ≤ e) (l : w + e ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡 G w' (N.twist e)
   | ⟨_, _, k, h⟩ => ⟨_, _, Finset.forall_mem_image.2 fun g m => ⟨add_nonneg (k g m).1 p, by linarith [(k g m).2]⟩, h.twist e⟩
@@ -148,14 +107,7 @@ theorem turn (σ : Symmetry c.Y (2 * frank n - 2)) (le : 𝓡₀ ≤ sections c.
 theorem flow (le : 𝓡 ≤ sections c.R) (l : w * s ≤ w') : c.IsLow 𝓡 G w N → c.IsLow (c.scaled s 𝓡) G w' ((c.flow s).turn N) :=
   turn _ (scaled_le s le) (Set.image_subset_iff.2 fun _ => id) l
 
-theorem back (le : 𝓡 ≤ sections c.R) (l : w ≤ w' * s) (h : c.IsLow (c.scaled s 𝓡) G w N) : c.IsLow 𝓡 G w' (N.along (· * s.1) (c.flow s).inv) := by
-  refine (congrArg (fun p => c.IsLow 𝓡 G w' (N.along p (c.flow s).inv)) (funext (div_inv_eq_mul · s.1))).mp
-    (h.turn (c.flow ⟨_, inv_pos.2 s.2⟩) le (Set.image_subset_iff.2 fun p m => ?_) ((div_le_iff₀ s.2).2 l))
-  exact (congrArg (_ ∈ (c.scaled s 𝓡).sec ·) (div_inv_eq_mul p.1 s.1)).mpr ((inv_mem_scaled s).2 m)
-
 end IsLow
-
-theorem usual_low {Z b} : ∀ᶠ M in c.usual Z b, c.IsLow M.𝓡 M.G 0 M.N := usual_thick.mono fun _ ⟨_, h⟩ => ⟨_, _, by simp, h⟩
 
 theorem flow_act (s g x) : (c.flow s).hom (c.act g x) = c.act g ((c.flow s).hom x) := by
   obtain ⟨x, rfl⟩ := UltraPower.mk_surjective late x

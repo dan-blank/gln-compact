@@ -107,13 +107,4 @@ theorem System.IsTate.infinite {S : System ℓ 2} (h : S.IsTate W) : {z | ∃ p,
   clear * - hz p0
   grind
 
-theorem exists_integral_model (E : WeierstrassCurve ℚ) [E.IsElliptic] : ∃ (W : Affine ℤ) (c : VariableChange ℚ), W.Δ ≠ 0 ∧ W⁄ℚ = c • E := by
-  obtain ⟨d, hd⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ) ![E.a₁, E.a₂, E.a₃, E.a₄, E.a₆]
-  choose a ha using hd
-  simp only [eq_intCast, zsmul_eq_mul] at ha
-  let W : Affine ℤ := ⟨a 0, d * a 1, d ^ 2 * a 2, d ^ 3 * a 3, d ^ 5 * a 4⟩
-  let c : VariableChange ℚ := ⟨(Units.mk0 (d.1 : ℚ) (by simp))⁻¹, 0, 0, 0⟩
-  have e : W⁄ℚ = c • E := by ext <;> simp [W, c, WeierstrassCurve.baseChange, variableChange_def, ha] <;> ring
-  exact ⟨W, c, fun h => (c • E).isUnit_Δ.ne_zero (by simp [← e, WeierstrassCurve.baseChange, h]), e⟩
-
 end GaussianFoundations.Motives

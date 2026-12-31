@@ -150,8 +150,6 @@ theorem frequently_isTame (p : ∀ i, 0 < a i) (e : 0 < ε) : ∃ᶠ X in flats 
   have g := gives_floor (p · |>.le); have := seeds_neBot F
   (tendsto_frame F g p).frequently (eventually_isTame F g e).frequently
 
-theorem frequently_obeys (p : ∀ i, 0 < a i) (e : 0 < ε) : ∃ᶠ X in late 𝓢 a, IsTame 𝓢 a ε X.1 := (frequently_isTame F p e).filter_mono (flats_le_frameFilter p)
-
 theorem ready (B : ∀ i, (cuttingBlockFilter 𝓢 i).NeBot) : Ready 𝓢 :=
   ⟨F.fits, F.w_eq ▸ F.steady, fun h p l => h.mono_degree fun i => ⟨p i, l i⟩, B, frequently_isTame F⟩
 

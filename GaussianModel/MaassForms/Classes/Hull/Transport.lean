@@ -47,10 +47,6 @@ theorem hullOn_eq (n : V.const N) (l : 0 ≤ Λ) (o : On T.sitesᶜ N) (o' : On 
     V.hullOn s (N ⊓ T.K E) (A ⊔ T.K (α.about (V.pt i))) a Λ = T.unit * α.mass * V.hullOn s N A a Λ := by
   rw [hullOn_congr (A' := A) (Class.inf _ n h.const) l (by simp only [inf_assoc, h.kernel o']), hullOn_inf_const n l h.const (by apart) (by apart), h.rk_eq]
 
-theorem hilbertOn_eq (n : V.const N) (x : V.field A) (o : On T.sitesᶜ N) (o' : On T.sitesᶜ A) :
-    V.hilbertOn s (N ⊓ T.K E) (A ⊔ T.K (α.about (V.pt i))) a = T.unit * α.mass * V.hilbertOn s N A a := by
-  rw [hilbertOn_congr (A' := A) (by simp only [inf_assoc, h.kernel o']), hilbertOn_inf_const n x h.const (by apart) (by apart), h.rk_eq]
-
 end Fills
 
 theorem exists_fills (m : T ∈ V.frames i) (w : 0 < T.width) :

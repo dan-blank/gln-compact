@@ -27,8 +27,6 @@ variable [Datum] {σ : Scale} {ι A B : Type} [Fintype ι] [Fintype A] [Fintype 
   self := by simp
   leaf := by simp
 
-theorem radial_hsMap [DecidableEq ι] {a b : ι} (n : a ≠ b) : (halfSpaceSlide b).Radial (hsMap a).leaf := fun _ _ _ => by simp [n]
-
 variable [TatePeriod]
 
 variable (B) in
@@ -41,9 +39,5 @@ variable (B) in
     · simpa [n] using (Pt.isFn_x (B := B) a).comp (isFn_fst (Q := Hs))
   self _ := Pt.ext (by simp) (by simp)
   leaf := by simp
-
-theorem radial_x [DecidableEq A] {a b : A} (n : a ≠ b) : (coordinateSlide B b).Radial (Map.x B a).leaf := fun _ _ _ => by simp [n]
-
-theorem radial_y [DecidableEq A] (b : A) : (coordinateSlide B b).Radial Pt.y := fun _ _ _ => rfl
 
 end SteinbergRankThree.Bundles

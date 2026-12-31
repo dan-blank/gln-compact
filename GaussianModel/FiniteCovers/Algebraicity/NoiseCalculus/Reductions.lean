@@ -122,7 +122,6 @@ theorem hat_map_of_inverse (g : B.Hom A) (h : ∀ x ∈ Y, g (f x) = x) : T.hat 
   rw [e, e, T.hat_map_of_inverse g _ f fun x _ => inv _ x, T.hat_pi]; simp
 
 theorem le_hat_sup : T.hat Y ⊔ T.hat Y' ≤ T.hat (Y ⊔ Y') := sup_le (T.hat_mono le_sup_left) (T.hat_mono le_sup_right)
-theorem hat_inf_le : T.hat (Y ⊓ Y') ≤ T.hat Y ⊓ T.hat Y' := le_inf (T.hat_mono inf_le_left) (T.hat_mono inf_le_right)
 theorem hat_pull_le : T.hat (Y.pull f Z) ≤ (T.hat Y).pull f (T.hat Z) :=
   le_pull_iff.2 ⟨T.hat_mono pull_le, T.hat_map (le_pull_iff.1 le_rfl).2⟩
 
@@ -147,14 +146,8 @@ theorem loss_eq_sup : T.loss p γ δ f Y Z = (T.marking₂ p γ δ).gap (T.hat (
   rw [Rank.gap_of_ge _ (sup_le (T.hat_map le_sup_left) (T.hat_mono le_sup_right)), dim_hat, Pretheory.loss]
 theorem loss_eq_pull : T.loss p γ δ f Y Z = (T.marking₂ p γ δ).gap ((T.hat Y).pull f (T.hat Z)) (T.hat (Y.pull f Z)) := by
   simp [loss_eq_gap, Rank.gap_map_eq, Rank.gap_of_ge _ (T.hat_pull_le f Y Z)]
-theorem loss_nonneg : 0 ≤ T.loss p γ δ f Y Z := by rw [loss_eq_sup]; apply Rank.gap_nonneg
-theorem defect_nonneg (s) : 0 ≤ T.defect s δ f Y Z := by
-  rw [defect_eq]; exact Family.mean_nonneg _ fun _ _ => T.loss_nonneg ..
 theorem loss_le_none : T.loss p γ δ f Y Z ≤ Fintype.card X.G * T.loss p none δ f Y Z := by
   simp only [loss_eq_sup]; apply gap_le_none
-theorem loss_anti : Antitone fun δ => T.loss p γ δ f Y Z := fun δ δ' h => sub_le_sub_left
-  (by simpa [map_coprod] using T.reductionRank_mono p γ (f.coprod (.id B)) (Y.prod Z) h) _
-
 end
 
 instance (Y : T.gen.Noise A) : T.IsImage (T.hat Y) := ⟨_, .id A, Y, map_id.symm⟩
@@ -168,10 +161,6 @@ instance (Z Z' : T.loc.Noise A) [T.IsImage Z] [T.IsImage Z'] : T.IsImage (Z ⊔ 
   ⟨_, g.coprod g', Y.prod Y', by rw [hat_prod, map_coprod, e, e']⟩
 instance (Z : T.loc.Noise A) (Z' : T.loc.Noise B) [T.IsImage Z] [T.IsImage Z'] : T.IsImage (Z.prod Z') := by
   unfold Noise.prod; infer_instance
-
-theorem isImage_iSup {Y : I.N → T.gen.Noise A} {f : I.N → A.Hom B} (hY : Internal Y := by fun_prop)
-    (hf : Internal f := by fun_prop) : T.IsImage (.iSup n fun j => (T.hat (Y j)).map (f j)) :=
-  ⟨_, .sumOfComponentHoms n f, .pi n Y, by rw [T.hat_pi, map_sumOfComponentHoms]⟩
 
 section
 variable (p : I.P) (γ : Option X.G) {δ δ' : I.K} (Z : T.loc.Noise A) [T.IsImage Z]

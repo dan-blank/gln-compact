@@ -87,16 +87,4 @@ theorem marriage (c : S.Countable) (h : Shares α β S) (b : J → B) (p q : K �
   rw [rank_act_self] at x y
   exact (far k _ _ f).trans (add_le_add x y)
 
-theorem near_iso_of_ranks (c : S.Countable) (h : Shares α β S) (same : ∀ b, ‖α b‖ = ‖β b‖) (b : J → B) (pos : 0 < ε) :
-    ∃ ψ : R, (∀ j, ‖ψ * α (b j) - β (b j) * ψ‖ ≤ ε) ∧ 1 ≤ ‖ψ‖ + ε := by
-  have mem {x} (l : Lies Sᶜ x) : (x, x) ∈ (α.prod β).range := (h x l).imp fun _ e => Prod.ext e.1 e.2
-  obtain ⟨g, τ, gen, ψ, comm, le⟩ := exists_replacement (α := (RingHom.fst R R).comp (α.prod β).range.subtype)
-    (β := (RingHom.snd R R).comp (α.prod β).range.subtype) c (fun x l => ⟨⟨_, mem l⟩, rfl, rfl⟩) (fun j => (α.prod β).rangeRestrict (b j)) (fun _ : Unit => 1) 1 pos
-  have : IsIso τ := gen.isIso_of_spectators (fun μ _ _ _ ι _ x => by
-    obtain ⟨e, l, mul, sum, k⟩ := exists_fresh_units c μ (Sum.elim (fun i => (x i).1.1) fun i => (x i).1.2)
-    refine ⟨fun i j => ⟨_, mem (l i j)⟩, fun i j k l => ?_, ?_, fun i j n => Subtype.ext (Prod.ext (k i j (.inl n)) (k i j (.inr n)))⟩
-    · split <;> ext <;> simp [*]
-    · ext <;> simp [Prod.fst_sum, Prod.snd_sum, sum]) (by rintro ⟨_, x, rfl⟩; exact (rank_act_self _).trans ((same x).trans (rank_act_self _).symm))
-  exact ⟨ψ, comm, by simpa [rank_of_mono τ, len_obj g.J.toFunctor] using le ()⟩
-
 end FormsAsCovers.Hall

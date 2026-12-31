@@ -40,14 +40,6 @@ theorem fieldAnomaly_eq_sum (a : (Fld n)ˣ) :
     c.fieldAnomaly a = -(∑ᶠ v, c.zFin v * log (FinitePlace.mk v a.1)) - ∑ w, c.zInf w * (w.mult * log (w a.1)) := by
   rw [h.fieldAnomaly_eq, sum_zInf_mul, finsum_eq_single _ c.prime fun v k => by rw [c.zFin_of_ne k, zero_mul]]
 
-theorem exists_frame_linear (ht : t ∈ c.times N.mod) {f : FramedBall n N j} (e : f.ball = c.ball N t) : ∃ ρ, f.IsLinear ρ c.place := by
-  obtain s | p := c.z_nonneg.eq_or_lt'
-  · exact f.exists_isLinear_of_sharp (by rw [e, c.ball_of_sharp N s]; exact AtomicBall.isSharp_sharp _) (e ▸ c.points_ball N s ht)
-      (fun a _ => h.int_mem_group N.mod s a) _
-  obtain ⟨_, b, k⟩ := c.exists_isBlurred p
-  obtain ⟨ρ, l⟩ := h.exists_isLinear k
-  exact ((l.flow _).frame N).of_ball_eq (e.trans (k.ball_eq N t)).symm
-
 end IsFixed
 
 end Grand.Chain

@@ -70,10 +70,6 @@ variable {θ θ' : I → ℝ} (V : ValuedLimit 𝒰 F fun i s => t i (s * θ i))
   (m : ∀ᶠ i in 𝒰, (t i).Mono) (p : ∀ᶠ i in 𝒰, 0 < θ' i)
 include m p
 
-theorem exists_rescale {C : ℝ} (c : 0 < C) (h : ∀ᶠ i in 𝒰, θ' i ≤ C * θ i) :
-    ∃ z : Galois.Point V.K V'.K, ∀ ⦃ι : Type⦄ [Finite ι] (X : ∀ i, (F i).Sub ι), z (V.lim X) = V'.lim X :=
-  V.exists_point V' fun s q => ⟨s * C, mul_pos q c, by filter_upwards [m, p, h] with i m p h using m (mul_pos q p) (by nlinarith)⟩
-
 theorem exists_rescale_red (h : Tendsto (fun i => θ i / θ' i) 𝒰 atTop) :
     ∃ z : Galois.Point V.K.Res V'.K, ∀ ⦃ι : Type⦄ [Finite ι] (X : ∀ i, (F i).Sub ι), z (red (V.lim X)) = V'.lim X :=
   V.exists_point_red V' fun s' q s r => by

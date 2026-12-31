@@ -19,8 +19,6 @@ variable {ι κ ν : Type} [Finite ι] [Finite κ] [Finite ν] {Y : L.Sheaf κ} 
 namespace AdditiveSheafSize
 variable (μ : AdditiveSheafSize)
 
-theorem eq_zero (h : F ≤ G) : μ.of F G = 0 := by rw [← μ.self_inf, inf_eq_left.2 h, μ.self]
-
 theorem anti (h : G' ≤ G) : μ.of F G ≤ μ.of F G' := by
   rw [← μ.self_inf, ← μ.self_inf F G', ← μ.add_of_le inf_le_left (inf_le_inf_left F h)]; exact le_self_add
 
@@ -38,10 +36,6 @@ theorem sup_left (F F' G : L.Sheaf ι) : μ.of (F ⊔ F') G = μ.of F G + μ.of 
 
 theorem mono (h : F ≤ F') : μ.of F G ≤ μ.of F' G := by rw [← sup_eq_right.2 h, μ.sup_left]; exact le_self_add
 
-theorem triangle (F G H : L.Sheaf ι) : μ.of F H ≤ μ.of F G + μ.of G H := by
-  grw [μ.mono (le_sup_right (a := G)), μ.sup_left, μ.anti (le_sup_left (a := G) (b := H)), add_comm]
-
-theorem map_le (f : Mat ι κ) (F G : L.Sheaf ι) : μ.of (F.map f) (G.map f) ≤ μ.of F G := (μ.map_left ..).trans_le (μ.anti (Lin.Sub.map_le_iff.1 le_rfl))
 end AdditiveSheafSize
 
 def Index : Type := (Σ n, L.Sheaf (Fin n)) × ℕ
@@ -134,8 +128,6 @@ theorem gen_add (h : Into Y X m) (k : Into Y X m') : Into Y X (m + m') ∧ gen Y
   have i : Into Y X (m + m') := ⟨fun y p => by simpa using add_mem (h.1 y p) (k.1 y p)⟩
   ⟨i, Arrows.ext fun p => show _ = (gen Y X m).val p + (gen Y X m').val p by simp [gen_apply, h, k, i]⟩
 
-theorem gen_zero (h : Into Y X m) (e : m = 0) : gen Y X m = 0 := Arrows.ext fun p => show _ = 0 by rw [gen_apply h]; simp [e]
-
 variable {M : Type} [AddCommGroup M] [Module Arrows M] {N N' P : Submodule Arrows M} {x x' : M}
 
 def Colon (N : Submodule Arrows M) (X : L.Sheaf ι) (x : M) (G : L.Sheaf ι) : Prop :=
@@ -144,7 +136,6 @@ def Colon (N : Submodule Arrows M) (X : L.Sheaf ι) (x : M) (G : L.Sheaf ι) : P
 namespace Colon
 
 theorem of_mem (h : Into Y X m) (k : gen Y X m • x ∈ N) : Colon N X x (Y.map m) := ⟨κ, ‹_›, Y, m, h, k, le_rfl⟩
-theorem self (X : L.Sheaf ι) (h : x ∈ N) : Colon N X x X := by simpa using of_mem (.one X) (N.smul_mem _ h)
 theorem anti (l : G' ≤ G) : Colon N X x G → Colon N X x G' | ⟨κ, i, Y, m, h, k, e⟩ => ⟨κ, i, Y, m, h, k, l.trans e⟩
 theorem mono (l : N ≤ N') : Colon N X x G → Colon N' X x G | ⟨κ, i, Y, m, h, k, e⟩ => ⟨κ, i, Y, m, h, l k, e⟩
 theorem le : Colon N X x G → G ≤ X | ⟨_, _, _, _, h, _, e⟩ => e.trans h.le
@@ -183,51 +174,6 @@ namespace AdditiveSheafSize
 variable (μ : AdditiveSheafSize) {r : ℝ≥0∞}
 
 def size (N P : Submodule Arrows M) : ℝ≥0∞ := ⨆ (ι : Type) (_ : Finite ι) (X : L.Sheaf ι) (x ∈ N), ⨅ (G) (_ : Colon P X x G), μ.of X G
-
-theorem le_size (X : L.Sheaf ι) (h : x ∈ N) : ⨅ (G) (_ : Colon P X x G), μ.of X G ≤ μ.size N P :=
-  le_iSup₂_of_le ι ‹_› (le_iSup₂_of_le X x (le_iSup_of_le h le_rfl))
-
-theorem size_le (h : ∀ (ι : Type) [Finite ι] (X : L.Sheaf ι), ∀ x ∈ N, ⨅ (G) (_ : Colon P X x G), μ.of X G ≤ r) : μ.size N P ≤ r := by
-  simpa only [size, iSup_le_iff] using h
-
-theorem size_add_le {s} (h : ∀ (ι : Type) [Finite ι] (X : L.Sheaf ι), ∀ x ∈ N, (⨅ (G) (_ : Colon P X x G), μ.of X G) + s ≤ r) : μ.size N P + s ≤ r := by
-  have l := le_add_self.trans (h Unit ⊤ 0 (zero_mem _))
-  rcases eq_or_ne s ∞ with rfl | n
-  · simpa using l
-  exact add_le_of_le_tsub_right_of_le l (μ.size_le fun ι _ X x m => ENNReal.le_sub_of_add_le_right n (h ι X x m))
-
-theorem size_sup (N N' P : Submodule Arrows M) : μ.size (N ⊔ N') P = μ.size N P + μ.size N' (N ⊔ P) := by
-  refine le_antisymm (μ.size_le fun ι _ X _ h => ?_) (μ.size_add_le fun ι _ X x h => (add_comm ..).trans_le (μ.size_add_le fun κ _ Y y k => ?_))
-  · obtain ⟨x, p, x', q, rfl⟩ := Submodule.mem_sup.1 h
-    refine tsub_le_iff_left.1 (le_trans (le_iInf₂ fun G g => tsub_le_iff_tsub_le.1 ?_) (μ.le_size X q))
-    obtain ⟨_, _, Y, m, i, k, e⟩ := Colon.add (((Colon.self X p).mono le_sup_left).anti g.le) g
-    obtain ⟨y, s, z, t, k⟩ := Submodule.mem_sup.1 k
-    refine le_trans (le_iInf₂ fun H c => tsub_le_iff_left.2 ?_) (μ.le_size Y s)
-    refine iInf₂_le_of_le _ ((Colon.gen_iff i).1 (k ▸ c.add ((Colon.self Y t).anti c.le))).2 ?_
-    exact (μ.triangle ..).trans (add_le_add (μ.anti e) (μ.map_le ..))
-  have p : Into (X.prod Y) X .fst := ⟨by simp +contextual⟩
-  have q : Into (X.prod Y) Y .snd := ⟨by simp⟩
-  have i : Into X (X.prod Y) .inl := ⟨by simp [← Pi.zero_def]⟩
-  have j : Into Y (X.prod Y) .inr := ⟨by simp [← Pi.zero_def]⟩
-  obtain ⟨z, m, s, t⟩ : ∃ z ∈ N ⊔ N', gen X (X.prod Y) .inl • z = gen X X 1 • x ∧ gen Y (X.prod Y) .inr • z = gen Y Y 1 • y := by
-    refine ⟨_, Submodule.add_mem_sup (N.smul_mem (gen (X.prod Y) X .fst) h) (N'.smul_mem (gen (X.prod Y) Y .snd) k), ?_, ?_⟩
-    · rw [smul_add, smul_smul, smul_smul, gen_mul p i, gen_mul q i, gen_zero (q.comp i) (by ext; simp), gen_congr (m' := 1) (p.comp i) (by simp)]; simp
-    · rw [smul_add, smul_smul, smul_smul, gen_mul p j, gen_mul q j, gen_zero (p.comp j) (by ext; simp), gen_congr (m' := 1) (q.comp j) (by simp)]; simp
-  refine le_trans (le_iInf₂ fun G g => ?_) (μ.le_size (X.prod Y) m)
-  have one {ν : Type} [Finite ν] {Z : L.Sheaf ν} {n x P G} (i : Into Z (X.prod Y) n) (s : gen Z (X.prod Y) n • z = gen Z Z 1 • x) (g : Colon P (X.prod Y) z G) :
-      ⨅ (H) (_ : Colon P Z x H), μ.of Z H ≤ μ.of (Z.map n) G := by
-    have := (Colon.gen_iff i (G := Z ⊓ G.comap n)).2 ⟨inf_le_left, g.anti (Lin.Sub.map_le_iff.2 inf_le_right)⟩
-    exact iInf₂_le_of_le _ ((Colon.gen_iff (.one Z)).1 (s ▸ this)).2 (by rw [Lin.Sub.map_one, μ.self_inf, μ.map_left])
-  grw [← μ.mono (sup_le i.le j.le), μ.sup_left, add_comm, one i s g, one j t (.sup (.of_mem i (s ▸ Submodule.mem_sup_left (N.smul_mem _ h))) (g.mono le_sup_right))]
-
-def gauge : QuaternionForms.Gauge Arrows where
-  of := μ.size
-  map_left f N P := by
-    have e {ι : Type} [Finite ι] (X : L.Sheaf ι) (x) : Colon P X (f x) = Colon (P.comap f) X x := by ext; simp [Colon]
-    exact le_antisymm (μ.size_le fun ι _ X _ ⟨x, h, k⟩ => k ▸ e X x ▸ μ.le_size X h) (μ.size_le fun ι _ X x h => e X x ▸ μ.le_size X ⟨x, h, rfl⟩)
-  sup_left := μ.size_sup
-  eq_zero h := le_zero_iff.1 (μ.size_le fun ι _ X x k => iInf₂_le_of_le _ (.self X (h k)) (μ.self _).le)
-  le_of_fg h := μ.size_le fun ι _ X x k => (μ.le_size X (Submodule.mem_span_singleton_self x)).trans (h _ (by simpa) (Submodule.fg_span_singleton x))
 
 end AdditiveSheafSize
 end Arakelov.Lattice

@@ -90,8 +90,6 @@ theorem of_le (h : Tiny g) (k : ∀ᶠ j in atTop, |f j| ≤ g j) : Tiny f :=
 theorem zero : Tiny fun _ => 0 := fun _ => by simp
 protected theorem abs (h : Tiny f) : Tiny fun j => |f j| := by simpa [Tiny] using h
 theorem neg (h : Tiny f) : Tiny fun j => -f j := by simpa [Tiny] using h
-theorem toModerate (h : Tiny f) : Moderate f := ⟨0, by simpa using h 0⟩
-
 theorem mul_right (h : Tiny f) (k : Moderate g) : Tiny fun j => f j * g j := fun n => by
   obtain ⟨a, k⟩ := k
   filter_upwards [h (n + a), k, eventually_gt_atTop 0] with j h k hj
@@ -121,10 +119,6 @@ theorem pow (h : Tiny f) {n : ℕ} (hn : 0 < n) : Tiny fun j => f j ^ n := by si
 theorem tendsto (h : Tiny f) : Tendsto f atTop (𝓝 0) := squeeze_zero_norm' (by simpa using h 1) tendsto_inv_atTop_nhds_zero_nat
 
 theorem eventually_le (h : Tiny f) {c : ℝ} (hc : 0 < c) : ∀ᶠ j in atTop, f j ≤ c := h.tendsto.eventually (ge_mem_nhds hc)
-
-theorem le_inv (h : Tiny f) (k : Moderate g) : ∀ᶠ j in atTop, ∀ x > 0, x⁻¹ ≤ g j → f j ≤ x := by
-  filter_upwards [(h.abs.mul_right k).eventually_le one_pos] with j h x hx hg
-  exact (le_abs_self _).trans ((mul_inv_le_iff₀ hx).1 (le_trans (by gcongr) h) |>.trans_eq (one_mul x))
 
 theorem exp_far {c : ℝ} (hc : 0 < c) : Tiny fun j => exp (-(c * log j ^ 4)) := fun n => by
   filter_upwards [(Moderate.index.pow n).le_exp hc, eventually_gt_atTop 0] with j h hj
@@ -163,16 +157,6 @@ theorem Tiny.exists_tail (h : Tiny f) : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, 0
   · filter_upwards [key k, hs] with j h s
     rw [abs_of_nonneg (by positivity)]; exact hasSum_le h s.hasSum (hasSum_geometric_two' _)
   · simp only; rw [h.tsum_eq_zero_add]; simp [pow_succ, mul_assoc]
-
-theorem Tiny.sum_levels (h : Tiny f) : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ n, ∑ i ∈ .range n, |f (2 ^ i * j)| ≤ ε j := by
-  obtain ⟨ε, hε, k⟩ := h.exists_tail
-  refine ⟨ε, hε, (eventually_forall_ge_atTop.2 k).mono fun j k n => ?_⟩
-  have k i := k (2 ^ i * j) (Nat.le_mul_of_pos_left _ (by positivity))
-  have : ∑ i ∈ .range n, |f (2 ^ i * j)| + ε (2 ^ n * j) = ε j := by
-    induction n with
-    | zero => simp
-    | succ n ih => rw [Finset.sum_range_succ, pow_succ', mul_assoc]; linarith [(k n).2]
-  linarith [(k n).1]
 
 syntax "tiny" : tactic
 macro_rules | `(tactic| tiny) => `(tactic| with_reducible first

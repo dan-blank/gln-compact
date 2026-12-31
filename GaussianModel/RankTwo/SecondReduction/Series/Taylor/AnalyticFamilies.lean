@@ -35,8 +35,6 @@ protected theorem old {X : L.Sub ι} (o : On S X) : Φ.Analytic S fun _ => lat (
 
 theorem top : Φ.Analytic S fun _ => (ball 0 : Φ.K.Mod ι) := by simpa using Analytic.old (Φ := Φ) (X := (⊤ : L.Sub ι)) (Class.top (On S))
 
-theorem bot : Φ.Analytic S fun _ => (⊥ : Φ.K.Mod ι) := by simpa using Analytic.old (Φ := Φ) (X := (⊥ : L.Sub ι)) (Class.bot (On S))
-
 protected theorem ball (k : Continuous d) (n : ∀ u, 0 ≤ d u) : Φ.Analytic S fun u => (ball (d u) : Φ.K.Mod ι) := by
   refine (Family.ball k n).analytic fun ψ p c => ⟨1, fun ε e => (eventually_wide S (mass ψ)).mono fun F m => ?_⟩
   have f : Continuous (ψ ⊓ fun u => d u / (Φ.unit * exp u.1)) := c.inf (k.div₀ (by fun_prop) fun _ => (Φ.scale_pos _).ne')
@@ -71,8 +69,6 @@ theorem prod (b : Φ.Analytic S T) : Φ.Analytic S fun u => (R u).prod (T u) :=
 
 theorem sup (b : Φ.Analytic S R') : Φ.Analytic S fun u => R u ⊔ R' u := ((a.prod b).map _).congr fun _ => (Lin.Sub.sup_eq_map ..).symm
 
-theorem sup_ball (n : 0 ≤ θ) : Φ.Analytic S fun u => R u ⊔ ball θ := a.sup (.ball continuous_const fun _ => n)
-
 theorem inf_comap (b : Φ.Analytic S T) (f : Mat ι κ) (l : ∀ u, ball (d u) ≤ T u) (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => R u ⊓ (T u).comap f := by
   refine Family.analytic (by simpa [l] using a.family.inf_comap b.family k f) fun ψ p c => ?_
   obtain ⟨φ, q, c, le, deep⟩ := Φ.exists_deeper p c k
@@ -89,18 +85,6 @@ theorem inf (b : Φ.Analytic S R') (l : ∀ u, ball (d u) ≤ R' u) (k : Continu
 theorem comap (f : Mat κ ι) (l : ∀ u, ball (d u) ≤ R u) (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => ball 0 ⊓ (R u).comap f := top.inf_comap a f l
 
 omit a
-
-theorem finsetSup {β : Type*} {s : Finset β} {R : Posn → β → Φ.K.Mod ι} (h : ∀ b ∈ s, Φ.Analytic S (R · b)) : Φ.Analytic S fun u => s.sup (R u) := by
-  induction s using Finset.cons_induction with
-  | empty => exact bot
-  | cons b s _ k => simpa using (h b (by simp)).sup (k fun b m => h b (by simp [m]))
-
-theorem finsetInf {β : Type*} {s : Finset β} {R : Posn → β → Φ.K.Mod ι} (h : ∀ b ∈ s, Φ.Analytic S (R · b)) (l : ∀ b ∈ s, ∀ u, ball (d u) ≤ R u b)
-    (k : Continuous d := by fun_prop) : Φ.Analytic S fun u => ball 0 ⊓ s.inf (R u) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using top
-  | cons b s _ i =>
-    exact ((i (fun b m => h b (by simp [m])) fun b m => l b (by simp [m])).inf (h b (by simp)) (l b (by simp))).congr fun _ => by simp [inf_comm, inf_left_comm]
 
 theorem of_near (c : S.Countable) (o : ∀ u, Lies S (R u)) (l : ∀ u, R u ≤ ball 0) (h : ∀ θ > 0, ∀ r : ℝ, ∀ ε > 0, ∃ S' R', S'.Countable ∧ Φ.Analytic S' R' ∧
     ∀ u : Posn, |u.1| ≤ r → len (R u) (R' u ⊔ ball θ) ≤ ε ∧ len (R' u) (R u ⊔ ball θ) ≤ ε) : Φ.Analytic S R := by

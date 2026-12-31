@@ -97,38 +97,6 @@ open Filtration Tests.Tower
 
 variable {K X R : Type} [GaussianFoundations.Laurent.OpField K] [Algebra ℚ K] {d : ℕ} [Ring R] [BigLength R] (T : Tests.Tower K d X)
 
-def HasSmallVanishingSections (z H F : X → ℝ) : Prop := ∀ δ > (0 : ℝ), ∃ k : ℕ, ∃ s ∈ T.sec (δ • H), IsUnit s ∧
-  ∀ V, V - F ∈ T.space.Convex → ∀ x ∈ T.sec V, x * s ∈ T.sec (k • z + V + δ • H - F)
-
 variable {T}
-
-theorem isSharp_thick {H : T.space.Convex} {z : T.space.under H} (cz : z.1 ∈ T.space.Convex) (pz : 0 ≤ z.1) {Y : Tests.Space X} {Ω : Set X}
-    (h : ∀ F ∈ Y.Div, (∀ p : Ω, F p = 0) → HasSmallVanishingSections T z H F) :
-    IsSharp (T.whole.cox H) Y Ω fun M : (T.whole.axes H).Mod R => (ofTower T H).IsThickComplex M ∧ Avoids ((T.whole.cox H).form z) M.obj := by
-  intro a b x y div zero M q i j
-  refine isZero_of_charts (Q := fun M => (ofTower T H).IsThickComplex M ∧ Avoids ((T.whole.cox H).form z) M.obj ∧ Nil ((T.whole.cox H).form a) M.obj ∧ Nil ((T.whole.cox H).form b) M.obj)
-    (fun y M ⟨t, v, i, j⟩ => ⟨(ofTower T H).triClass.ext₃ (ext_res y M) t (t.tw _), (avoidsClass _).ext₃ (ext_cone _) v (v.twist _), nil_cone' i _, nil_cone' j _⟩)
-    (fun l M ⟨t, v, i, j⟩ w => ?_) ⟨q.1, q.2, i, j⟩
-  obtain ⟨n, i, j⟩ : ∃ n : ℕ, Kills ((T.whole.cox H).form (n • a)) (𝟙 M.obj) ∧ Kills ((T.whole.cox H).form (n • b)) (𝟙 M.obj) := by
-    simp only [← Nat.cast_smul_eq_nsmul ℝ, Cox.form_smul _ x, Cox.form_smul _ y]
-    obtain ⟨⟨m, i⟩, n, j⟩ := And.intro (nil_iff.1 i) (nil_iff.1 j)
-    exact ⟨m + n, i.of_dvd (pow_dvd_pow _ (by simp)), j.of_dvd (pow_dvd_pow _ (by simp))⟩
-  refine isZero_of_thick t i j fun δ p => ?_
-  obtain ⟨k, s, ms, unit, h⟩ := h ((d + 1) • n • (a.1 ⊓ b.1)) (nsmul_mem (nsmul_mem div _) _) (fun p => smul_eq_zero_of_right (d + 1) (smul_eq_zero_of_right n (zero p))) δ p
-  obtain ⟨m, u, u'⟩ := ((eventually_sub (F := T.whole) ((d + 1) • n • a)).and (eventually_sub (F := T.whole) ((d + 1) • n • b))).exists
-  obtain ⟨ξ, mξ, e⟩ := exists_of (SetLike.pow_mem_graded m ((T.whole.axes H).mem l))
-  have pk : 0 ≤ (k • z).1 := nsmul_nonneg pz k
-  refine ⟨_, ⟨s, ⟨ms, unit⟩, rfl⟩, (T.whole.cox H).form (k • z) * (T.whole.axes H).form l ^ m,
-    .mul (by rw [← Nat.cast_smul_eq_nsmul ℝ, (T.whole.cox H).form_smul pz]; exact v.pow k) (w.pow m), ?_⟩
-  change ((T.whole.cox H).form (k • z)).x * (T.whole.axes H).x l ^ m * _ ∈ _
-  rw [← e, show ((T.whole.cox H).form (k • z)).x = T.whole.of (k • z) 1 from ite_eq_left pk, ← of_mul (T.whole.one pk) mξ rfl,
-    ← of_mul (g := k • z + _) (g' := δ • T.space.polar H) (T.whole.mul (T.whole.one pk) mξ) ms rfl, one_mul]
-  have cv {g : X → ℝ} (u : (m • (T.whole.axes H).h).1 - g ∈ T.space.Convex) : k • z.1 + (m • (T.whole.axes H).h).1 + δ • H.1 - g ∈ T.space.Convex := by
-    convert add_mem u (add_mem (nsmul_mem cz k) (T.space.Convex.smul_mem p.le H.2)) using 1; abel
-  replace x : 0 ≤ (n • a).1 := nsmul_nonneg x n
-  replace y : 0 ≤ (n • b).1 := nsmul_nonneg y n
-  rw [nsmul_inf n] at h
-  exact (Holds.of x (Ideal.subset_span (.inl rfl))).inf (.of y (Ideal.subset_span (.inr rfl))) x y (cv u) (cv u') _
-    (h _ (by rw [nsmul_inf, sub_inf]; exact T.space.sup_mem u u') ξ mξ)
 
 end FormsAsCovers.Infinity.True.Finite

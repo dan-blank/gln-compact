@@ -60,17 +60,4 @@ theorem eq_zero_of_recurrence (ne : ∀ i, β i ≠ 0) (h : ∀ i j, β i ≠ x 
   have top : (euler β).coeff n ≠ 0 := by simpa [coeff_euler, esym_top, prod_eq_zero_iff] using ne
   rw [← co hj, eq_zero_of_dvd_of_degree_lt (cop.dvd_of_dvd_mul_right dvd) (d.trans_le (le_degree_of_ne_zero top)), coeff_zero]
 
-theorem exists_recurrence {i j : Fin n} (h : β i = x * β j) :
-    ∃ c : ℕ → ℂ, c (n - 1) = 1 ∧ ∀ l, ∑ j ∈ range n, (ratio x β).coeff (j + 1 + l) * c j = 0 := by
-  let Q (β : Fin n → ℂ) (i) : ℂ[X] := ∏ l ∈ univ.erase i, (1 - C (β l) * X)
-  have d (β i) : (Q β i).degree < n := degree_le_natDegree.trans_lt <| Nat.cast_lt.2 <|
-    (natDegree_prod_le ..).trans_lt <| (sum_le_card_nsmul _ _ 1 fun _ _ => by compute_degree).trans_lt (by simpa using i.pos)
-  have split (β i) : euler β = Q β i * (1 - C (β i) * X) := (prod_erase_mul _ _ (mem_univ i)).symm
-  have e : (Q β i : ℂ⟦X⟧) * ratio x β = (Q (x • β) j : ℂ⟦X⟧) := by
-    refine mul_right_cancel₀ (right_ne_zero_of_mul_eq_one (inv_mul_euler β)) ?_
-    rw [mul_assoc, ratio_mul_euler, ← Polynomial.coe_mul, ← Polynomial.coe_mul, split β i, split _ j, h, mul_left_comm]; rfl
-  refine ⟨fun k => (Q β i).coeff (n - 1 - k), by simp [Q, coeff_zero_prod], fun l => ?_⟩
-  rw [← coeff_mul_series (d β i), e, coeff_coe]
-  exact coeff_eq_zero_of_degree_lt ((d ..).trans_le (Nat.cast_le.2 (by omega)))
-
 end RamanujanBound.Primitive

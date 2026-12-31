@@ -176,20 +176,12 @@ theorem dim_le_share (N θ X) (n : 𝒦.Frame N := by amb) (h : θ ∈ Set.Icc 0
 theorem dim_le (N θ X) (n : 𝒦.Frame N := by amb) (h : θ ∈ Set.Icc 0 𝒦.H := by degs) (l : X ≤ N.source := by amb) : 𝒦.dim N θ X ≤ θ * N.vol + 𝒦.η := by
   linear_combination 𝒦.balanced n h l + mul_le_mul_of_nonneg_left (N.share_le_depth 𝒦.w θ X) n.valid.vol_nonneg
 
-theorem deficit_le_length (N θ X) (n : 𝒦.Frame N := by amb) (h : θ ∈ Set.Icc 0 𝒦.H := by degs) (l : X ≤ N.source := by amb) :
-    N.vol * N.deficit 𝒦.w θ X ≤ 𝒦.length N N.source (X ⊔ 𝒦.zero N θ) + 2 * 𝒦.η := by
-  rw [Amb.deficit_eq]; linarith [𝒦.balanced n h l, 𝒦.le_dim n h, 𝒦.dim_le_add N θ N.source X]
-
 theorem dim_eq_len (N θ X) (l : X ≤ N.source := by amb) (h : 0 ≤ θ := by degs) :
     𝒦.dim N θ X = len X (twist θ (N.source ⊔ sub (𝒦.rel N))) / (𝒦.unit N.gen * N.rank) := by
   rw [dim_def, Data.length, Data.zero, inf_comm, ← sup_inf_assoc_of_le _ (twist_le _ h), len_inf_of_le l, Hom.map_sup, twist_sub]
 
 theorem dim_twist (N s t X) (l : X ≤ N.source := by amb) (h : 0 ≤ s := by degs) (h' : 0 ≤ t := by degs) : 𝒦.dim N (s + t) (twist s X) = 𝒦.dim N t X := by
   rw [𝒦.dim_eq_len N t X, 𝒦.dim_eq_len N (s + t) (twist s X), ← twist_twist, len_twist s X (twist t (N.source ⊔ sub (𝒦.rel N)))]
-
-theorem gauss_def (N θ X) : 𝒦.gauss N θ X = 𝒦.length N X (𝒦.jet N θ) := rfl
-
-theorem gauss_nonneg (N θ X) (n : N.Valid := by amb) : 0 ≤ 𝒦.gauss N θ X := 𝒦.length_nonneg N _ _
 
 @[simp] theorem gauss_sup_jet (N θ X) : 𝒦.gauss N θ (X ⊔ 𝒦.jet N θ) = 𝒦.gauss N θ X := 𝒦.length_sup_of_le N X le_rfl
 

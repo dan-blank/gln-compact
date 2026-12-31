@@ -57,22 +57,4 @@ theorem thick (big : X.IsBig H) (h : AreUniformlyThick tripleUltrafilter M) (o :
 
 end Flat
 
-theorem exists_limit_sheaf (big : X.IsBig H) (bound : ∀ a, ∃ n : ℕ, ∀ q, elen ((M q).obj a) ≤ n) (thick : AreUniformlyThick tripleUltrafilter M)
-    (o : ∀ q, ∀ a : Deg H, IsConvex a.1 → IsOver (M q) a) (reg : ∀ g : Deg H, IsConvex g.1 → Tendsto (fun q => fault (M q) g) tripleUltrafilter (𝓝 0)) :
-    ∃ E : Y.flat.Sheaf H, (∀ a : Deg H, IsConvex a.1 → Tendsto (fun q => dim (M q) a) tripleUltrafilter (𝓝 (E.size a))) ∧
-      (∀ D ≥ 0, (∀ a b : Deg H, a.1 + D ≤ b.1 → Tendsto (fun q => reach (M q) a b 1) tripleUltrafilter (𝓝 0)) → Kills E.M D) ∧
-      ∀ a v : Deg H, IsConvex a.1 → IsConvex v.1 → ∀ r, ∀ δ > (0 : ℝ), (∀ᶠ q in tripleUltrafilter, Kernels (M q) a (v + δ • 𝐡) r) → Kernels E.M a v r := by
-  obtain ⟨L⟩ := nonempty_flat big bound thick
-  obtain ⟨E, f, onto, same⟩ := (L.isRegular reg).exists_sheaf (fun a c => L.isOver (o · a c)) (L.thick big thick o (L.isRegular reg))
-  have size {a : Deg H} (c : IsConvex a.1) : dim E.M a = dim L.mod a := by simpa only [reach_one] using (same a c).2 a c 1
-  refine ⟨E, fun a c => (L.tendsto_dim a).trans_eq (congrArg _ (size c).symm), fun D p h => (L.kills p h).quot E.plain f onto, fun a v x y r δ p h s m u => ?_⟩
-  rw [size x, (same a x).2 (a + v) (Divisors.add_mem x y)]; exact L.kernels big (o · a x) p y h s m u
-
-theorem Sheaf.exists_flat (E : Y.Sheaf H) (big : X.IsBig H) : ∃ (N : Y.Mod H) (f : E.M ⟶ N) (L : Flat fun _ => N), AreUniformlyThick tripleUltrafilter.1 (fun _ => N) ∧ IsRegular L.mod ∧
-    ∀ a : Deg H, IsConvex a.1 → IsIso (f.app a) ∧ IsOver N a := by
-  obtain ⟨N, f, iso, fin, thick⟩ := E.exists_saturated tripleUltrafilter.1
-  obtain ⟨L⟩ := nonempty_flat big (fun a => (ENNReal.exists_nat_gt (fin a)).imp fun _ l _ => l.le) thick
-  exact ⟨N, f, L, thick, L.isRegular fun g c => (isExactAt_of_good H.2 (E.regular.of_iso f iso) c).fault fin ▸ tendsto_const_nhds,
-    fun a c => ⟨iso a c, (E.plain.isOver a).of_iso f (iso a c)⟩⟩
-
 end FormsAsCovers.Summit.Model.Over

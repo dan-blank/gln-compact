@@ -40,16 +40,6 @@ theorem Powers.Reduces.eq_iff (h : ϖ.Reduces (𝓝[>] 0) x) : x A = x B ↔ ϖ.
 theorem Powers.Agree.val_eq (h : ϖ.Agree A B) : val v A = val v B := eq_iff_rk.2 <| by
   simpa [h.1] using ge_of_tendsto h.2 (eventually_nhdsWithin_of_forall fun _ p => ϖ.rk_le_rOn _ (.ofMat _) p)
 
-theorem Powers.Multiplies.rk_map_ulim_eq {N} {θ : PartialFieldEmb N L} {t} (h : ϖ.Multiplies ϖ θ t) (pos : 0 < t) (const : constants L ≤ N) (same : SameValues v v θ)
-    {𝒰 : Ultrafilter ℕ} {x : Galois.Point (FieldUltrapower 𝒰 L) k} (r : ϖ.depths.IsReduction l x) (f : Mat ι κ) {A : ℕ → L.Sub ι} (m : ∀ n, N (A n)) :
-    rk ((x (ulim 𝒰 fun n => θ (A n))).map f) = rk ((x (ulim 𝒰 A)).map f) := by
-  have := r.isEnd.neBot
-  have lim (s) (A : ℕ → L.Sub ι) := Remote.tendsto_limUnder_of_mem (𝒱 := 𝒰) (u := fun n => ϖ.rOn s (A n) (.ofMat f)) fun n => ⟨ϖ.r_nonneg .., ϖ.r_le_card ..⟩
-  have a := r.tendsto_rk f A; have b := r.tendsto_rk f fun n => θ (A n); simp only [mul_one] at a b
-  refine tendsto_nhds_unique (ScalesPos.tendsto (fun s s' p l => ?_) pos r.isEnd b) a
-  have k (n) := h.rOn const same f (m n) p l
-  exact ⟨le_of_tendsto_of_tendsto' (lim s A) (lim (t * s') _) (k · |>.1), le_of_tendsto_of_tendsto' (lim (t * s) _) (lim s' A) (k · |>.2)⟩
-
 namespace Sound
 variable (h : Sound Θ p ϖ) {N : SubField L} {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] (E : GalExt Θ.field N G)
 include h E

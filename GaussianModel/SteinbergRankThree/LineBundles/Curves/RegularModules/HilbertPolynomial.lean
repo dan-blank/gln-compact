@@ -20,13 +20,6 @@ theorem Grows.prod_eq_zero (g : P.Grows c n) (X : Model P.hilbert) (l : n < m) {
     (k : ∀ i, μ i ∈ AddSubgroup.closure ((c ⊓ M.nef : AddSubmonoid _) : Set M.Λ)) : ∏ i, (X.χ (μ i) - 1) = 0 :=
   char_prod_eq_zero (N := c ⊓ M.nef) X.χ (fun μ k => pow_eq_zero_of_le l (g.pow_eq_zero X (μ := ⟨μ, k.2⟩) k.1)) k
 
-theorem Regular.exists_extension (p : P.Regular) (f : ∀ a, P.length a ≠ ⊤) : ∃ F : M.Λ → ℝ, (∀ a : M.nef, F a = P.hilbert a) ∧
-    ∀ c ≤ M.nef, ∀ n, P.Grows c n → ∀ m > n, ∀ μ : Fin m → M.Λ, (∀ i, μ i ∈ AddSubgroup.closure (c : Set M.Λ)) →
-      ∀ x, ∑ I : Finset (Fin m), (-1) ^ (m - I.card) * F (x + ∑ i ∈ I, μ i) = 0 := by
-  obtain ⟨X⟩ := p.model f
-  refine ⟨fun x => X.l (X.χ x), X.eq, fun c o n g m l μ k x => ?_⟩
-  rw [difference_eq, g.prod_eq_zero X l (by rwa [inf_of_le_left o]), mul_zero, map_zero]
-
 theorem Regular.difference_eq_zero (p : P.Regular) (f : ∀ a, P.length a ≠ ⊤) {c m} (g : P.Grows c n) (l : n < m) (a) (μ : Fin m → M.nef)
     (k : ∀ i, (μ i).1 ∈ c) : ∑ I : Finset (Fin m), (-1) ^ (m - I.card) * P.hilbert (a + ∑ i ∈ I, μ i) = 0 := by
   obtain ⟨X⟩ := p.model f

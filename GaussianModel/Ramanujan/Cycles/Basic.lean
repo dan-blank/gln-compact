@@ -39,9 +39,6 @@ theorem _root_.RamanujanBound.Variety.Mod.IsCoherentSupportedIn.dom_linear (a b 
     (e : ∀ x ∈ X.supp V, c'' x = a • c x + b • c' x) : V.IsCoherentSupportedIn (C.dom ρ c'') :=
   ⟨h.1, fun x m => ⟨(h.2 m).1, fun y l => by rw [e x m, e y (mem_supp_of_le m l), (h.2 m).2 y l, (h'.2 m).2 y l]; simp⟩⟩
 
-theorem _root_.RamanujanBound.Variety.Mod.IsCoherentSupportedIn.dom_congr (h : V.IsCoherentSupportedIn (C.dom ρ c)) (e : Set.EqOn c' c (X.supp V)) : V.IsCoherentSupportedIn (C.dom ρ c') :=
-  h.dom_linear 1 0 h fun _ m => by simp [e m]
-
 variable [IsNoetherianRing X.A]
 
 theorem isFamily_symbol : IsFamily (C.dom ρ c) fun x V => C.symbol ρ x V (c x) :=

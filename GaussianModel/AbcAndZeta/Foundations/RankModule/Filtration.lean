@@ -82,8 +82,6 @@ noncomputable def toMetricLatticeHom (ι : Type) [Fintype ι] :
 
 noncomputable def mapFiltration : N.Filtration := x.map (r.toMetricLatticeHom Unit)
 
-theorem step_mapFiltration (c : ℝ) : (r.mapFiltration x).step c = r.app (x.step c) := rfl
-
 @[simp] theorem mapFiltration_zero : r.mapFiltration 0 = 0 := RealFiltration.map_zero _
 
 theorem mapFiltration_smul (t : ℝ≥0) : r.mapFiltration (t • x) = t • r.mapFiltration x :=

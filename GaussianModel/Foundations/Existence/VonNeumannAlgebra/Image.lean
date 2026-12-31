@@ -44,16 +44,12 @@ theorem image_le : image f ≤ A ↔ proj A * f = f := by rw [le_iff_proj, proj_
 @[simp] theorem rk_image (f : Matrix ι κ N) : rk (image f) = mrank f := by simp [Constants.rk_eq, proj_image, mrank, mτ_apply, tr_def]
 @[simp] theorem mrank_proj_eq (A : (k N).Sub ι) : mrank (proj A) = rk A := by rw [← rk_image, image_proj]
 theorem image_mul_le (f : Matrix ι κ N) (g : Matrix κ μ N) : image (f * g) ≤ image f := by simp [image_le, ← Matrix.mul_assoc]
-theorem image_le_image (h : ∀ y : Matrix ι ι N, y * g = 0 → y * f = 0) : image f ≤ image g := by rw [image_le, proj_image, matrixRangeProjection_mul_of h]
 @[simp] theorem image_eq_bot : image f = ⊥ ↔ f = 0 := by rw [← rk_eq_zero, rk_image, mrank_eq_zero]
 @[simp] theorem image_zero : image (0 : Matrix ι κ N) = ⊥ := by simp
 @[simp] theorem image_one [DecidableEq ι] : image (1 : Matrix ι ι N) = ⊤ := by simpa using image_mul_le (1 : Matrix ι ι N) (proj ⊤)
 @[simp] theorem proj_bot : proj (⊥ : (k N).Sub ι) = 0 := image_eq_bot.1 (image_proj _)
 @[simp] theorem proj_top [DecidableEq ι] : proj (⊤ : (k N).Sub ι) = 1 := by simpa using proj_image_mul (1 : Matrix ι ι N)
 @[simp] theorem image_neg (f : Matrix ι κ N) : image (-f) = image f := eq_of_forall_ge_iff (by simp [image_le])
-theorem image_smul {a : ℂ} (h : a ≠ 0) (f : Matrix ι κ N) : image (a • f) = image f := eq_of_forall_ge_iff (by simp [image_le, h])
-theorem image_smul_le (a : ℂ) (f : Matrix ι κ N) : image (a • f) ≤ image f := by simp [image_le]
-
 theorem image_add_le (f g : Matrix ι κ N) : image (f + g) ≤ image f ⊔ image g := by
   rw [image_le, Matrix.mul_add, image_le.1 le_sup_left, image_le.1 le_sup_right]
 
@@ -68,17 +64,6 @@ theorem image_row (f : Matrix Unit κ N) : image f = Finset.univ.sup fun j => im
 
 theorem image_unit (f : Matrix Unit Unit N) : image f = im (f () ()) := by simp [image_row]
 theorem perm_image (g) (f : Matrix ι κ N) : perm g (image f) = image (f.map (move g)) := proj_injective (by simp [Constants.proj_perm, proj_image, matrixRangeProjection_move])
-theorem mrank_add_le (f g : Matrix ι κ N) : mrank (f + g) ≤ mrank f + mrank g := by simpa using (rk_mono (image_add_le f g)).trans (rk_sup_le ..)
-
-theorem exc_image_le_mrank_sub (f g : Matrix ι κ N) : exc (image f) (image g) ≤ mrank (f - g) := by
-  nth_grw 1 [← sub_add_cancel f g, image_add_le, excess_sup_le₂, excess_self₃, add_zero, excess_le_rk₂, rk_image]
-
-theorem on_iff_proj {S} : On S A ↔ ∀ i j, proj A i j ∈ alg S := by
-  have e g : perm g A = A ↔ ∀ i j, move g (proj A i j) = proj A i j := by simp [← proj_injective.eq_iff, Constants.proj_perm, ← Matrix.ext_iff]
-  refine ⟨fun ⟨T, l, c, h⟩ i j => ⟨T, l, c, fun g f => (e g).1 (h g f) i j⟩, fun h => ?_⟩
-  choose T l c h using h
-  exact ⟨⋃ i, ⋃ j, T i j, by simpa, by simpa, fun g f => (e g).2 fun i j => h i j g fun s m => f s (Set.mem_iUnion₂.2 ⟨i, j, m⟩)⟩
-
 theorem on_image {S} (h : ∀ i j, f i j ∈ alg S) : On S (image f) := by
   choose T l c h using h
   exact ⟨⋃ i, ⋃ j, T i j, by simpa, by simpa, fun g e => by

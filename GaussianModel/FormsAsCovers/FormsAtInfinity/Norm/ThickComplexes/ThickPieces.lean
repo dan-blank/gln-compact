@@ -182,13 +182,4 @@ theorem thick_cut {x : ℝ} {n : ℕ} {D : ℕ → P → ℝ} (p : 1 ≤ x) (z :
     rw [mul_assoc _ 4]; gcongr; linarith [Nat.floor_le (show 0 ≤ 2 * x by positivity)]
   · rwa [← K.killed_ord (by simpa using le i l), map_sub, e i l.le, e _ l] at k
 
-omit reg [Algebra ℚ R] in
-theorem mass_twist {x : ℝ} {u v : G} (p : 1 ≤ x) (h : x • 𝔸.h + u ∈ K.nef) (h' : x • 𝔸.h - v ∈ K.nef) (e : (tw u).obj M ≅ (tw v).obj M) :
-    ‖(tw u).obj M‖ ≤ (2 * x) ^ const r n₀ * ‖M‖ := by
-  have m {g} (h : x • 𝔸.h - g ∈ K.nef) := K.mono h (Nat.le_ceil x)
-  simp only [Nat.cast_smul_eq_nsmul] at m
-  refine (norm_tw_le K.toAmple (Nat.ceil_pos.2 (by positivity)) (by simpa using m (g := -u) (by simpa)) (m h') e).trans
-    (mul_le_mul_of_nonneg_right (le_trans ?_ ((exists_const r n₀).choose_spec.2.1 x p)) (by simp))
-  rw [one_mul]; gcongr ?_ ^ _; linarith [Nat.ceil_lt_add_one (show 0 ≤ x by positivity)]
-
 end FormsAsCovers.Infinity.Thickness

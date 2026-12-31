@@ -83,9 +83,6 @@ variable {v : ℕ → B.ring}
 
 @[fun_prop] theorem continuous_density : Continuous (B.density v n a) := by unfold density; fun_prop
 
-theorem density_mem (σ) : B.density v n a σ ∈ Set.Icc 0 1 := ⟨div_nonneg (sum_nonneg fun _ _ => miss_mem.1) (by positivity),
-  div_le_one_of_le₀ ((sum_le_sum fun _ _ => miss_mem.2).trans (by simp)) (by positivity)⟩
-
 theorem IsLadder.bounds (l : B.IsLadder δ ε v) (e0 : 0 ≤ ε) (h : B.Below r m (‖ρ ·‖)) (le : ν ≤ C • B.μ) {s : ι → ℝ≥0}
     (dom : ∀ x, ∑ i, corankAt ρ (s i) δ x ≤ (n + 1 : ℝ)⁻¹ * lack ν x) (a) :
     ∑ i, rankAt ρ (s i) ((n + 1) * δ) a ≤ integral ν (B.density v n a) + C * (3 / (n + 1) + ε) ∧

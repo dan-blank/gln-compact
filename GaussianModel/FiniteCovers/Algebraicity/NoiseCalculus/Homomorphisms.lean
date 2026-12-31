@@ -122,10 +122,6 @@ namespace Carrier.Hom
     simp only [comp_out, eval, single]
     split_ifs with a b
     exacts [Pi.single_eq_of_ne (M := fun _ => A i) (fun e => h ⟨congrArg Fin.val e, a⟩) x, rfl, rfl, rfl]
-theorem eval_of_le (h : n ≤ j) (x : F.E (A.pow n)) : eval A n j x = 0 :=
-  (app_congr ((N.le_iff_out.1 h).mono fun _ h _ => by simp [eval, h.not_gt]) x).trans (zero_app x)
-theorem single_of_le (h : n ≤ j) (x : F.E A) : single A n j x = 0 :=
-  (app_congr ((N.le_iff_out.1 h).mono fun _ h _ => by simp [single, h.not_gt]) x).trans (zero_app x)
 theorem eval_pi {f : I.N → A.Hom B} (h : j < n) (x : F.E A) (hf : Internal f := by fun_prop) :
     eval B n j (pi n f x) = f j x := (comp_app ..).symm.trans congr($(F.hom_congr ((exists_pi n f).choose_spec hf j h)) x)
 theorem total_single (h : j < n) (x : F.E A) : total A n (single A n j x) = x := (comp_app ..).symm.trans <|
@@ -153,16 +149,6 @@ theorem sum_succ {f : I.N → A.Hom B} (x : F.E A) (hf : Internal f := by fun_pr
   filter_upwards [sum_out hf fun j lt => h j (N.lt_add_one_iff.1 lt), sum_out hf fun j lt => h j lt.le, h n le_rfl, n.out_succ]
     with i a b c d y
   rw [add_out, a, b, c, d, Finset.sum_range_succ]; rfl
-theorem app_sum {f : I.N → A.Hom B} (g : B.Hom C) (x : F.E A) (hf : Internal f := by fun_prop) :
-    g (sum n f x) = sum n (fun j => g.comp (f j)) x := by
-  obtain ⟨r, h⟩ := hf.indexedHom.exists_list n
-  have hg : Internal fun j => g.comp (f j) :=
-    (hf.indexedHom.map fun i => (g.out i).comp).internalHom fun _ => .of_forall fun _ => rfl
-  refine (comp_app ..).symm.trans (app_congr ?_ x)
-  filter_upwards [sum_out hf fun j lt => h j lt.le,
-    sum_out (n := n) hg (r := fun i k => (g.out i).comp (r i k)) fun j lt => (h j lt.le).mono fun i h => congrArg (g.out i).comp h]
-    with i a b y
-  simp [a, b]
 theorem sum_congr [F.Separated] {f : I.N → A.Hom C} {g : I.N → B.Hom C} {x : F.E A} {y : F.E B} (h : ∀ j < n, f j x = g j y)
     (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) : sum n f x = sum n g y := by
   simp only [sum, comp_app]
@@ -252,10 +238,6 @@ theorem out_val (α : Point (int I)) : ∀ᶠ i in I.𝒰, α.val.out i = α.out
 @[simp] theorem hom_smul (N : I.Z) (α : Point A) (x : F.E (int I)) : (N • α).hom x = N • α.hom x := (app_hom (N • Hom.id A) α x).symm
 @[simp] theorem hom_couple (α : Point A) (α' : Point B) (x : F.E (int I)) :
     (couple α α').hom x = couple (α.hom x) (α'.hom x) := by ext <;> simp
-theorem hom_point (α : Point A) (x : Point (int I)) : α.hom x = x.val • α := eq_iff_out.2 <| by
-  filter_upwards [out_app α.hom x, out_smul x.val α, out_val x] with i a b c; rw [a, b, c]; rfl
-theorem hom_one (α : Point A) : α.hom (one I) = α := by rw [hom_point, val_one, one_smul]
-
 end Point
 
 namespace Internal
@@ -313,11 +295,6 @@ namespace Internal
   h.indexedPoint.internalZ fun _ => Point.out_val _
 
 end Internal
-
-theorem Point.val_sum {f : I.N → A.Hom (int I)} (α : Point A) (hf : Internal f := by fun_prop) :
-    (Hom.sum n f α).val = Z.sum n fun j => (f j α).val :=
-  N.induction (P := fun n => (Hom.sum n f α).val = Z.sum n fun j => (f j α).val) n (by simp) fun j _ h => by
-    rw [Hom.sum_succ α, Z.sum_succ j, val_add, h]
 
 namespace Carrier.Widths
 

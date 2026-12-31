@@ -37,17 +37,6 @@ def pull (s : J × Fin (m + 1)) : Module.End ℝ (affine J (Fin (m + 1))) :=
 def balanced (e : J → Fin (m + 1) → Module.End ℝ N) (S : Set (J × Fin (m + 1))) : Submodule ℝ (N ⊗[ℝ] Forms m J) :=
   ⨅ s ∉ S, ((e s.1 s.2).rTensor _).eqLocus ((ExteriorAlgebra.map (pull q s)).toLinearMap.lTensor N)
 
-variable (m) in
-structure Coupling where
-  val : Fin (m + 1) → Fin (m + 1) → Pos Bool (Fin (m + 1)) → ℝ
-  isPiecewiseLinear₂ (k l) : IsPiecewiseLinear₃ (coords _ _) (val k l)
-  nonneg (k l p) : 0 ≤ val k l p
-  row (k p) : ∑ l, val k l p = p true k
-  col (l p) : ∑ k, val k l p = p false l
-
-def Coupling.minor (P : Coupling m) (β p : Pos Bool (Fin (m + 1))) : ℝ := Matrix.det <| .of fun i j : Fin m =>
-  P.val i.succ j.succ p - β true i.succ * p false j.succ - p true i.succ * β false j.succ + β true i.succ * β false j.succ
-
 end
 
 variable [Datum] {ι : Type}

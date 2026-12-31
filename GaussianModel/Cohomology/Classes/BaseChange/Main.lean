@@ -77,10 +77,6 @@ theorem change_spec (f : Map X' X) : ∃ C ≥ (0 : ℝ), ∀ (R R' : Type) [Rin
   obtain rfl : T = change f φ := ext_sheaf fun E s => (e E s).trans (w _ _ _ (d E) s).symm
   exact ⟨b, w⟩
 
-theorem exists_norm_change_le (f : Map X' X) : ∃ C ≥ (0 : ℝ), ∀ (R R' : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R]
-    [Ring R'] [Algebra K R'] [Norm R'] [Neumann R'] (φ : R →+* R'), f.Changes φ → ∀ x : ClassSpace X R, ‖change f φ x‖ ≤ C * ‖x‖ :=
-  let ⟨C, p, h⟩ := change_spec f; ⟨C, p, fun R R' _ _ _ _ _ _ _ _ φ c => (h R R' φ c).1⟩
-
 section
 variable {f : Map X' X} {g : Map Y' Y} {φ : R →+* R'}
 

@@ -48,7 +48,6 @@ open Bezout
 @[simp] theorem rkOf_copy (g : 𝔖) (a : A) : rkOf (g • a) = rkOf a := by simp [rkOf_eq (A := A)]
 @[simp] theorem rkOf_eq_zero : rkOf a = 0 ↔ a = 0 := by simp [rkOf_eq (A := A), map_eq_zero_iff _ incl_injective]
 theorem rkOf_mul_le_left (a b : A) : rkOf (a * b) ≤ rkOf a := by simp [rkOf_eq (A := A), rank_mul_le_left]
-theorem rkOf_mul_le_right (a b : A) : rkOf (a * b) ≤ rkOf b := by simp [rkOf_eq (A := A), rank_mul_le_right]
 theorem rkOf_le_of_dvd : a ∣ b → rkOf b ≤ rkOf a := fun ⟨_, h⟩ => h ▸ rkOf_mul_le_left ..
 
 theorem rkOf_one_sub (i : e * e = e) : rkOf (1 - e) = 1 - rkOf e := by

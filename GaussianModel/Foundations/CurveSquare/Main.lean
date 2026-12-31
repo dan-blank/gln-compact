@@ -23,9 +23,6 @@ variable [Sheaves L] [Places L] [RegularDivisors L] {Z : Flow} (c : Curve L Z) [
 theorem reg_le_alg : c.Reg ≤ c.Alg := c.square.reg_alg
 theorem alg_smoothing (a : c.Alg A) (b w : ℝ) : c.Alg (smoothing b A w) := c.square.alg_smoothing a b w
 
-theorem tr_smoothing (a : c.Alg A) (u : Z) (b w : ℝ) : c.tr u (smoothing b A w) = smoothing (Z.exp u * b) (c.tr u A) (Z.exp u * w) :=
-  c.square.tr_smoothing a u b w
-
 theorem bundle_translate_and_height (a : c.Alg X) (b : Bdl X) (u : Z) : Bdl (c.tr u X) ∧ ht (c.tr u X) = Z.exp u * ht X := by
   obtain _ | _ := isEmpty_or_nonempty ι
   · obtain rfl : X = ⊥ := by ext x; simp [Subsingleton.elim x 0]

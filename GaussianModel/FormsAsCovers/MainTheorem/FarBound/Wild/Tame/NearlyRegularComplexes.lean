@@ -84,14 +84,4 @@ theorem exists_middle (r : ℕ) [NeZero r] : ∃ p : ℕ, ∀ q : ℕ, ∃ N : �
     s.le_mass (σ.hi _ X), t.le_mass, s.hi_le fun n m => le (by simp) (by grind), t.lo_le fun n m => le (by simp) (by grind)]
   linarith [(irreg_nonneg ..).trans (reg 1 (by grind))]
 
-theorem exists_back (r n : ℕ) : ∃ C ≥ 0, ∀ {G : Type} [AddCommGroup G] {h c : G} {f : G → ℝ} {x}, op h ((.X - .C 1) ^ (r + 1)) f = 0 →
-    (∀ j ≤ r, |f (c + (j + n) • h)| ≤ x) → |f c| ≤ C * x := by
-  obtain ⟨u, deg, a, e⟩ := exists_quot r (p := .X ^ n) (by simp) 1
-  refine ⟨∑ j ∈ range (r + 1), |u.coeff j|, by positivity, fun {G} _ h c f x z l => ?_⟩
-  have k : op h (u * .X ^ n - 1) f = 0 := by rw [e, mul_comm, map_mul]; exact (congrArg (op h a) z).trans (map_zero _)
-  rw [u.as_sum_range' _ deg, sum_mul, map_sub, map_sum] at k
-  replace k : ∑ j ∈ range (r + 1), u.coeff j * f (c + (j + n) • h) = f c := by simpa [sub_eq_zero, op_monomial] using congrFun k c
-  grw [← k, abs_sum_le_sum_abs, sum_mul]
-  exact sum_le_sum fun j m => by grw [abs_mul, l j (mem_range_succ_iff.1 m)]
-
 end FormsAsCovers.Summit.Far.Tame

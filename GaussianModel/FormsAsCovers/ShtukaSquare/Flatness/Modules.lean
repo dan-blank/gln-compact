@@ -70,8 +70,6 @@ def im (w : ℝ) (s : R) (t : ℝ) : Submodule M.Λ M.V := (M.deg (t - w)).map (
 def row (w : ℝ) (F : Set R) (t : ℝ) : Submodule M.Λ M.V := ⨆ f ∈ F, M.im w f t
 
 theorem im_le (h : s ∈ sec R w) (t) : M.im w s t ≤ M.deg t := map_le_iff_le_comap.2 fun _ m => by simpa using M.act_mem h m
-theorem row_le (h : F ⊆ sec R w) (t) : M.row w F t ≤ M.deg t := iSup₂_le fun _ m => M.im_le (h m) t
-theorem le_row (h : s ∈ F) : M.im w s t ≤ M.row w F t := le_iSup₂_of_le s h le_rfl
 theorem ne_top (h : X ≤ M.deg t) : M.G X Z ≠ ∞ := ne_top_of_le_ne_top (M.finite t) (M.G.mono h bot_le)
 
 theorem im_mul (h : s ∈ sec R a) (k : s' ∈ sec R b) (t) : M.im (a + b) (s * s') t = (M.im b s' (t - a)).map (M.act a s) := by

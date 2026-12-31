@@ -55,10 +55,6 @@ theorem twists_le (l : j < Λ) (s) : twists B v R D s ≤ (h.cross Λ).hi B D :=
   grw [← (h.bounds l).1]
   exact sub_nonneg.1 ((add_nonneg (nsmul_nonneg (posPart_nonneg R) (s + r)) (nsmul_nonneg (posPart_nonneg v) n)).trans_eq (by module))
 
-theorem hi_le (l : j < Λ) : (h.cross Λ).hi B D ≤ ⨆ s, twists B v R D s := iSup_le fun n => le_iSup_of_le (n * Λ) <| row_le_twists B (n * 3) <| by
-  grw [(h.bounds l).2.1]
-  exact sub_nonneg.1 ((nsmul_nonneg (posPart_nonneg v) r).trans_eq (by module))
-
 variable [Limit.Divisors P] (b : IsBranch u v ((u + j • v⁺) ⊔ q) j)
 
 theorem mem_branch (h : Crosses S u v q x ξ) : R ∈ S.cone := S.sup_mem (add_mem h.slow.2.1 (nsmul_mem (S.sup_mem h.fast.2.1 (zero_mem _)) j)) h.mem
@@ -80,14 +76,5 @@ theorem row_le (l : j < Λ) (mD : D ∈ S.cone) (k n : ℕ) : B.row (D + n • R
   exact (B.mono (add_le_add le_rfl (nsmul_le_nsmul_left (posPart_nonneg _) (by omega)))).trans <| iter.trans <| sup_le_sup
     (B.mono (add_le_add le_rfl (nsmul_le_nsmul_right ((le_add_of_nonneg_right (posPart_nonneg _)).trans (h.bounds l).1) _)))
     ((row_le_twists B (n + r) (add_le_add (le_add_of_nonneg_right (nsmul_nonneg (posPart_nonneg v) _)) le_rfl)).trans (h.deep_le B b l k 0))
-
-theorem exists_ker (mD : D ∈ S.cone) {ε : ℝ≥0∞} (pos : ε ≠ 0) : ∃ C ≠ ∞, ∀ ⦃Λ a s : ℕ⦄, j < Λ → s + j * a ≤ Λ * a →
-    B.G (twists B v R D s ⊓ (h.cross Λ).lo B a a D) (twists B v R (D + a • R) s) ≤ 2 * a * (ε * (Λ * a : ℕ) + C) := by
-  refine ((b.onBundle B h.slow h.fast h.mem_branch mD).exists_ker pos).imp fun C => .imp_right fun main Λ a s l long =>
-    (B.G.mono (inf_le_inf_left _ ?_) (b.onBundle_deep B h.slow h.fast h.mem_branch mD a s)).trans (main long)
-  have one {w y} (k : IsScalar S w y) (n : ℕ) : (h.cross Λ).hi B (D + n • w) ≤ (⨆ s, twists B v R D s).map (B.φ y ^ n) := by
-    rw [Submodule.map_iSup]; exact (h.hi_le B l).trans (iSup_mono fun s => (k.map_twists B s n).ge)
-  exact sup_le_sup ((B.loc_le (h.cross Λ).toChart a (sub_nonneg.1 ((nsmul_nonneg (h.bounds l).2.2 a).trans_eq (by module)))).trans (one h.slow a))
-    ((B.loc_le (h.cross Λ).toChart 0 (sub_nonneg.1 ((nsmul_nonneg (posPart_nonneg v) (Λ * a)).trans_eq (by unfold cross; module)))).trans (one h.fast _))
 
 end FormsAsCovers.Summit.Far.Long.Crosses

@@ -131,17 +131,6 @@ variable {f} (c : KeepsCentre f)
 
 def up (V : Ordinary 𝒜') : Ordinary 𝒜 := V.map c.deg.mapMat_.mapArrow.obj
 
-theorem direct_apply (V : Ordinary 𝒜') {Y} (e : direct f X ≅ Y) : Nonempty (direct f ((c.up V).apply X) ≅ V.apply Y) := by
-  induction V generalizing X Y with
-  | nil => exact ⟨e⟩
-  | cons x V h =>
-    obtain ⟨K, m⟩ := exists_models X
-    refine h (ObjectProperty.isoMk _ ((models_direct f ⟨⟨coneModel (c.deg.mapMat_.map x.hom) m.1.some⟩, fun a =>
-      saturated_mapping _ (saturated_on m.2 _ a) (saturated_on m.2 _ a)⟩).1.some ≪≫ (𝔸'.Q R).mapIso (mappingCone.mapHomologicalComplexIso _ (f.res R)) ≪≫ ?_ ≪≫
-        (coneModel x.hom ((isFin _).ι.mapIso e.symm ≪≫ (models_direct f m).1.some)).symm))
-    let i := Functor.isoWhiskerRight (c.onComplex K) (𝔸'.Q R)
-    exact (𝔸'.isTri_cone _).coneIso.symm ≪≫ (coneCongr (i.app x.left) (i.app x.right) (i.hom.naturality x.hom)).symm ≪≫ (𝔸'.isTri_cone _).coneIso
-
 @[simps] def form (y : Form 𝒜') : Form 𝒜 := ⟨f.deg y.g, f.ring y.x, f.mem _ _ y.mem, fun z => (Subring.mem_center_iff.1 (c y.cen y.mem) z).symm⟩
 
 theorem avoids {y} (u : Avoids (c.form y) X.obj) : Avoids y (direct f X).obj :=

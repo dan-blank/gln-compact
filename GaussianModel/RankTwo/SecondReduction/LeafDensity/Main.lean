@@ -45,10 +45,4 @@ theorem AllMixed.exists {T : Set Site} (c : T.Countable) :
   simp only [Set.disjoint_union_left, Set.disjoint_iUnion_left] at k
   exact ⟨Λ.move g, k.1, fun a => (k.2 a).symm, h g d (fun a => (k.2 a).symm) m⟩
 
-theorem AllMixed.sameExponents (law : ∀ {φ : Lattices.Lat → ℝ}, Measurable φ → Bdd φ → (F.w fun z => φ (F.plane z)) = ∫ l, φ l) : SameExponents (plain F Y p m) := by
-  obtain ⟨Λ, -, o, mixed⟩ := h.exists d m Set.countable_empty
-  obtain ⟨Λ', -, k⟩ := exists_isPlain (F := F) d m Λ
-  obtain ⟨T, c, -, t⟩ := k.exists_on
-  exact Dense.sameExponents law k.1 (isPlain_plain d o m).off k.off c t k.rk_eq k.longRows mixed
-
 end RankTwoForms.Integers.Dense

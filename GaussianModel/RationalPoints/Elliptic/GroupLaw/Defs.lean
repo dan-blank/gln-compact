@@ -70,21 +70,6 @@ private theorem sum_vec {n} (F : (Fin (n + 1) → Fin 2) → k) : ∑ c, F c = �
 
 variable (k)
 
-theorem parallelogram : ∃ (f : Matrix (Fin 3) (Fin 2 → Fin 2) k) (g : Matrix (Fin 3) (Fin 4 → Fin 2) k), ∀ p q : M k,
-    act f (chart · ![p + q, p - q]) ≠ 0 ∧ k ∙ act f (chart · ![p + q, p - q]) = k ∙ act g (chart · ![p, p, q, q]) := by
-  let f : Matrix (Fin 3) (Fin 2 → Fin 2) k := .of fun a c => M.branch a.succ (c 0) * M.branch a.succ (c 1)
-  let g : Matrix (Fin 3) (Fin 4 → Fin 2) k := .of fun a c => M.graph a.succ (c 0) (c 2) * M.graph a.succ (c 1) (c 3)
-  have hf (p q : M k) a : act f (seg ![p, q]) a = p.branchAt a.succ * q.branchAt a.succ := by simp [act_chart, sum_vec, f, M.branchAt]; ring
-  have hg (p q : M k) a : act g (seg ![p, p, q, q]) a = p.graphAt q a.succ ^ 2 := by
-    simp [act_chart, sum_vec, g, M.graphAt, Fin.prod_univ_four]; ring
-  refine ⟨f, g, fun p q => ⟨fun z : act f (seg _) = 0 => ?_, (?_ : k ∙ act f (seg _) = k ∙ act g (seg _))⟩⟩
-  · obtain ⟨a, h⟩ := M.exists_branchAt 0 (p + q) (p - q)
-    cases a using Fin.cases with
-    | zero => simp [M.branchAt, M.branch] at h
-    | succ a => simpa [hf, h] using congrFun z a
-  · obtain ⟨c, n, h⟩ := M.graphAt_sq p q
-    exact Submodule.span_singleton_eq_span_singleton.2 ⟨.mk0 c n, by ext; simp [hf, hg, h]⟩
-
 theorem cube : ∃ (f : Matrix (Fin 4) (Fin 3 → Fin 2) k) (g : Matrix (Fin 4) (Fin 4 → Fin 2) k), ∀ p q r : M k,
     act f (chart · ![p + q, p + r, q + r]) ≠ 0 ∧ k ∙ act f (chart · ![p + q, p + r, q + r]) = k ∙ act g (chart · ![p, q, r, p + q + r]) := by
   let f (ε : Fin 4 → Bool) : Matrix (Fin 4) (Fin 3 → Fin 2) k := .of fun a c => (bif ε a then 1 else -1) * M.branch a (c 0) * M.graph a (c 1) (c 2)

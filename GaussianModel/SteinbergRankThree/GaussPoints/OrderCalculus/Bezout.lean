@@ -74,10 +74,6 @@ theorem sum_le_of_units (fin : a.Finite V) {r} {g : ℕ → B.Arc → ℝ≥0∞
     grw [Finset.sum_range_succ, ih (fun i _ => t i (by omega)) x fun i c => le_inf (l i (by omega)) (m i c)]
     exact M.add_le_of_unit fin x q o p le z inf_le_right inf_le_left (l r (by omega))
 
-theorem sum_le_of_triangular (fin : a.Finite V) {r} {g : ℕ → B.Arc → ℝ≥0∞} (t : B.Triangular b r g) (o : ∀ i < r, B.Order c (g i)) (le : b + c ≤ a)
-    (p : B.Order a u) (l : ∀ i < r, g i ≤ u) : ∑ i ∈ .range r, M.mult a (g i) ≤ M.mult a u :=
-  M.sum_le_of_units fin (fun i m => let ⟨h, x⟩ := t i m; ⟨b, c, h, le, o i m, x⟩) p l
-
 theorem sum_inf_layer_le (fin : a.Finite V) {s : Finset I} {g G : I → B.Arc → ℝ≥0∞} (oe : B.Order a' e) (apart : (s : Set I).Pairwise fun i j => G i ⊓ G j = 0)
     (z : ∀ i ∈ s, B.Order b (G i) ∧ ∀ w, g i w ≠ 0 → G i w ≠ 0 ∧ e w ≤ G i w) (o : ∀ i ∈ s, B.Order d (g i)) {t : ℝ≥0} (p : 0 < t)
     (oφ : B.Order c φ) (oψ : B.Order a ψ) (nested : φ ≤ ψ) (l : c + (a' + t • b) + d ≤ a) :
@@ -151,12 +147,6 @@ theorem sum_inf_le_volume (fin : a.Finite V) {s : Finset I} {g G : I → B.Arc �
 theorem sum_le_of_isolated (fin : a.Finite V) {s : Finset I} {g} (z : B.Isolated a' b s g) (o : ∀ i ∈ s, B.Order d (g i)) {t : ℝ≥0} (p : 0 < t)
     (l : a' + t • b + d ≤ a) (y : B.Order a u) : ∑ i ∈ s, M.mult a (u ⊓ g i) ≤ M.mult a u := by
   simpa only [M.zero fin, sub_zero, zero_add] using M.sum_layer_le fin z o p .zero y (fun _ => zero_le) (by simpa)
-
-theorem sum_le_volume (fin : a.Finite V) {s : Finset I} {g} (z : B.Isolated a' b s g) (o : ∀ i ∈ s, B.Order d (g i)) {t : ℝ≥0} (p : 0 < t)
-    (l : a' + t • b + d ≤ a) : ∑ i ∈ s, M.mult a (g i) ≤ a.cls V ⬝ a.cls V := by
-  have ⟨e, _, oe, _, h⟩ := z
-  replace oe := oe.mono (le_self_add.trans (le_self_add.trans l))
-  exact le_trans (Finset.sum_le_sum fun i m => by rw [inf_eq_right.2 (h i m).2.1]) ((M.sum_le_of_isolated fin z o p l oe).trans (M.le_volume fin oe))
 
 variable {M} in
 theorem Fills.scale {Γ : Cell F} {m : ℝ} (h : M.Fills Γ m) (v : Γ.Valid V.toPolarised) {t : ℝ≥0} (p : 0 < t) : M.Fills (.smul t Γ) (t ^ 2 * m) := by

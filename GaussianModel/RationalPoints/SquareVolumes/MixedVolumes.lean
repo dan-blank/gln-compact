@@ -20,9 +20,6 @@ theorem mix_swap (Y : L.Sub ι) (Y' : L.Sub κ) : mix (f.submatrix Prod.swap id)
   simp only [mix, mem_scalarComap, Lin.Sub.mem_sup, mem_left, mem_right]
   constructor <;> exact fun ⟨a, h, b, h', e⟩ => ⟨b ∘ Prod.swap, h', a ∘ Prod.swap, h, funext fun p => (add_comm ..).trans (congrFun e p.swap)⟩
 
-@[gcongr] theorem mix_mono (l : X ≤ Y) (l' : X' ≤ Y') : mix f X X' ≤ mix f Y Y' :=
-  scalarComap_mono f (sup_le_sup (fun _ h => mem_left.2 fun _ => l (mem_left.1 h _)) fun _ h => mem_right.2 fun _ => l' (mem_right.1 h _))
-
 variable {f} in
 theorem mix_mem (P : Class L) [P.HasScalars k] (h : P Y) (h' : P Y') : P (mix f Y Y') := by unfold mix; in_class
 

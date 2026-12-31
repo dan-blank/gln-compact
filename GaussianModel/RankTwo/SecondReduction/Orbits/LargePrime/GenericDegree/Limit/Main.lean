@@ -33,10 +33,4 @@ theorem sharp_piece {p : α → Equiv.Perm Site} (m : α → Member) (d : Pairwi
     simp only [Lin.Map.preimage]; linarith
   · rw [exc, ← sup_assoc _ C', sup_comm C]; ring
 
-theorem sharp_member (m : Member) (apart : Disjoint P.low.sites Y.sites) : P.Sharp (F.value Y.toRules · m) (1 - rk (S.member m)) (ht (S.line.emb (S.member m))) ∧
-    Tendsto (Far.rank (F.value Y.toRules · m)) Leaf.long (𝓝 (1 - rk (S.member m))) := by
-  have o (a : Unit) : Disjoint P.low.sites ((1 : Unit → Equiv.Perm Site) a '' Y.sites) := by simpa
-  simpa [kernel, perm_one] using And.intro (sharp_cut (fun _ => m) P emb Subsingleton.pairwise o farey Y.hasLimits (Class.top _) (Class.bot _) (Class.top _) (Class.bot _))
-    (tendsto_rank_sup (fun _ => m) P emb Subsingleton.pairwise o farey Y.hasLimits (Class.bot _) (Class.bot _))
-
 end RankTwoForms.Integers.Orbits.Sharp.Limit

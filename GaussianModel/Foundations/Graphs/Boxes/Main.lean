@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Graphs.Boxes.QuantileSheaves
-import GaussianModel.Foundations.Graphs.Boxes.Castelnuovo
 
 noncomputable section
 namespace GaussianFoundations.Boxes
@@ -66,47 +65,5 @@ theorem exists_boxes : Nonempty (GraphBoxes c) := by
     adj_bump := R.adj_bump (fun _ m => s.symmetric m.1) hC T (by simpa using c.tendsto_modulus A 1) }⟩
 
 instance : GraphBoxes c := (exists_boxes c).some
-
-theorem eventually_formula [GraphBoxes c] : ∀ᶠ y : c.Point in c.generic, ∀ ψ φ' φ, IsProfile ψ → IsProfile φ' → IsProfile φ →
-    y.Λ ψ φ' φ = boxIntegral (GraphBoxes.ℓ c) ψ φ' φ ∧ Tendsto (fun k => excMod (y.graph φ') (c.K k ψ) (y (c.K k φ))) atTop (𝓝 (y.Λ ψ φ' φ)) :=
-  (eventually_generic_settled c).mono fun _ s ψ _ _ h p' p =>
-    have ⟨_, e, k⟩ := (s.2.and (GraphBoxes.Λ_eq h p' p)).exists
-    ⟨(e _ _ _ h p' p).symm.trans k, tendsto_Λ s.1 p' p ψ⟩
-
-theorem integral_le_excess_kernel_apply (f : y.Fine) (h : IsProfile ψ) (p : IsProfile φ) {k : ℕ} {w : ℝ} (l : w ≤ k) (e : ∫ σ, φ σ = w - ∫ σ, ψ σ) :
-    ∫ σ, φ σ ≤ exc (c.K k ψ ⊓ c.σ.T k w) (y (c.K k φ)) := by
-  obtain ⟨v, pos, -⟩ := f.exists_place (p := fun _ => True) (by simp)
-  obtain ⟨r, bound⟩ := ((IsCompact.inv h.3).mul p.3).bddAbove_image Z.continuous_pos.continuousOn
-  let u := Z.real (r + 1)
-  have d : Disjoint (Z.shift u ψ).support φ.support := Set.disjoint_left.2 fun σ m m' => by
-    have := bound (mem_image_of_mem _ (mul_mem_mul (inv_mem_inv.2 (subset_tsupport ψ (a := σ * u⁻¹) m)) (subset_tsupport φ m')))
-    norm_num [u] at this
-  have dT := c.alg_of_const (c.σ.const_T k w)
-  have pure := Curve.Point.pure_of_unit pos
-  let X := c.tr (u * (y.offset v)⁻¹) (c.K k ψ)
-  have : val v (X ⊓ c.σ.T k w ⊓ y (c.K k φ)) ≤ val v (c.σ.van k (y.graph (Z.shift u ψ ⊔ φ)) ⊓ c.σ.T k w) := by
-    rw [y.graph_sup, c.σ.vanLaws.sup (f.regular (h.shift u)) (f.regular p), val_inf v (Neutral.inf (neutral_van ..) (neutral_van ..)) (c.C.neutral (c.σ.const_T ..)),
-      val_inf v (neutral_van ..) (neutral_van ..), ← f.apply_K p, ← f.apply_K (h.shift u), inf_right_comm X]
-    grw [Lax.inf_le, Lax.inf_le, pure.val_tr _ (f.dom_K h k), inv_mul_cancel_right, c.K_shift h]
-  have := rk_mono this
-  rw [Spec.rk_eq, Spec.rk_eq, c.σ.vanLaws.rk_inf_T (f.regular ((h.shift u).sup p)) l, deg_graph f ((h.shift u).sup p), sup_eq_add (h.shift u) p d,
-    integral_add' (h.shift u).2 p.2, Flow.integral_shift, e, add_sub_cancel, sub_self, max_self] at this
-  rw [excess_eq_rank_sub_rank_inf₂, c.rk_K_inf_T h l, ← c.rk_tr (u * (y.offset v)⁻¹), (c.tr _).map_inf (c.Alg.inf (c.alg_K k ψ) dT) (c.alg_of_const (y.const _)),
-    (c.tr _).map_inf (c.alg_K k ψ) dT, c.tr_const (y.const _), c.tr_const (c.σ.const_T ..)]
-  linarith [le_max_left (w - ∫ σ, ψ σ) 0]
-
-theorem castelnuovo (h : IsProfile ψ) {k : ℕ} {w : ℝ} (lo : ∫ σ, ψ σ ≤ w) (l : w ≤ k) (b : Bdl (c.K k ψ ⊓ c.σ.T k w)) :
-    (w - ∫ σ, ψ σ) * ∫ σ, Z.exp σ * ψ σ ≤ ht (c.K k ψ ⊓ c.σ.T k w) := by
-  obtain ⟨y, s, C, hC, T⟩ := ((eventually_generic_settled c).and (thin c)).exists
-  refine s.rules.castelnuovo s.isEven hC T (by simpa using c.tendsto_modulus (c.alg_of_expr c.expr_B) 1) h (sub_nonneg.2 lo) fun φ' φ p' p e => ?_
-  have r := s.1.regular p'
-  have comp := mul_le_mul_of_nonneg_left (integral_le_excess_kernel_apply c s.1 h p l e) p'.integral_nonneg
-  have le := (excMod_mono r.integrable r.nonneg (inf_le_left (b := c.σ.T k w)) le_rfl).trans (le_Λ s.1 p' p ψ k)
-  set K := c.K k ψ ⊓ c.σ.T k w
-  have H := (ht_add_le_height r.integrable (sheaf K ⊔ sheaf (y (c.K k φ)))).trans (height_sup_le ..)
-  rw [Hom.map_sup, sat_sheaf b, sat_sheaf (y.isBundle_point_apply _), height_sheaf b, height_neutral (y.neutral _), deg_graph s.1 p'] at H
-  rw [excMod_eq r.integrable r.nonneg b (y.isBundle_point_apply _), deg_graph s.1 p'] at le
-  rw [e, exc] at comp
-  linarith [Degrees.ht_nonneg (Bdl.sup b (y.isBundle_point_apply (c.K k φ)))]
 
 end GaussianFoundations.Boxes

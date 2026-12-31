@@ -16,7 +16,6 @@ variable {k : Type} [Field k] [Module k L.M] [Scalars k L] [c.C.toClass.HasScala
 
 instance : (V.tr y x).KeepsScalars k := by unfold tr; infer_instance
 
-theorem translate_scalarMap (h : V.Mov X) (f : Matrix κ ι k) : V.tr y x (X.scalarMap₂ f) = (V.tr y x X).scalarMap₂ f := (V.tr y x).map_scalarMap_of_class f h
 theorem tr_kcomap (h : V.Mov X) (f : Matrix ι κ k) : V.tr y x (X.scalarComap f) = (V.tr y x X).scalarComap f := (V.tr y x).map_kcomap f h
 end
 

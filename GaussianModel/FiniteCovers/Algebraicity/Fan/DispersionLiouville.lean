@@ -46,8 +46,6 @@ theorem average_eq (p : 0 < s) (c : Nat.Primes → L.SubspaceFlag) : average D d
   rwa [Flag.smul_smul _ (inv_pos.2 p).le p.le, Flag.smul_smul _ (inv_pos.2 p).le k.pos.le, inv_mul_cancel₀ p.ne', Flag.one_smul,
     Marks.degree_smul, inv_mul_cancel_left₀ p.ne'] at this
 
-theorem blend_aut (τ : Aut L) (c : Nat.Primes → L.SubspaceFlag) : blend D d (fun p => τ • c p) = τ • blend D d c := average_aut (h.avg D c) τ
-
 theorem norm_le (n : ∀ p, ‖c p‖ = ρ) : ‖blend D d c‖ ≤ ρ :=
   (h.avg D c).norm_le.trans (h.integral_prime_le D (f := (‖c ·‖)) fun p _ => (n p).le)
 

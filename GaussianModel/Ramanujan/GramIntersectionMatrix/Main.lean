@@ -97,12 +97,6 @@ theorem degreeAt_sum {f : Lat 𝔖.F.O 𝔖.F.K (𝔖.m + 1) → M} (inv : ∀ (
   simp only [smul_smul] at this ⊢
   rw [reps.free h this, one_smul]
 
-theorem degreeAt_eq {f : Lat 𝔖.F.O 𝔖.F.K (𝔖.m + 1) → M} (eigen : Lat.IsEigen α f) (inv : ∀ (γ : Γ) A, f (γ • A) = ρ γ (f A)) {x y : ℕ}
-    (hx : x < 𝔖.m + 1) (hy : y < 𝔖.m + 1) (e : A.level = y + 1) {R} (reps : IsReps Γ (fun A : Lat 𝔖.F.O 𝔖.F.K (𝔖.m + 1) => A.level = x + 1) R) :
-    C.degreeAt ρ A (∑ B ∈ R, C.cycle ρ (B.scale 1) B (f B)) =
-      (scaling 𝔖.F.O (𝔖.m + 1) 𝔖.F.p y * scaling 𝔖.F.O (𝔖.m + 1) 𝔖.F.p x * form α y x / (-𝔖.F.p) ^ 𝔖.m : ℂ) • f A := by
-  rw [C.degreeAt_sum ρ inv (window hy e) hx reps, sum_meet eigen (by simp) hx hy e]; simp
-
 variable [IsGround 𝔖.k] {Ω : Type} [MeasurableSpace Ω] [MulAction Γ Ω] {𝒞 : Colours Ω} [𝒞.Invariant Γ] [C.unif.cover.IsLamination 𝒞]
   {f : Lat 𝔖.F.O 𝔖.F.K (𝔖.m + 1) → Ω → ℂ} (big : 0 < 𝔖.m) (h : IsEigenform Γ α f) (reg : ∀ A, 𝒞.Regulated (f A)) (gen : IsGeneric 𝔖.F.q α)
 include C big h reg gen
@@ -146,10 +140,6 @@ theorem hasSign : HasSign 𝔖.F.p 𝒞.μ f := fun T sub c ν ⟨x₀, c0, A₀
     exact linear _ _ _ _ _ this
 
 variable [MeasurableConstSMul Γ Ω] [SMulInvariantMeasure Γ Ω 𝒞.μ]
-
-open scoped ComplexOrder in
-theorem trace_le (live : ∃ A, A.level = 0 ∧ ¬f A =ᵐ[𝒞.μ] 0) : (∑ i, α i) * ∑ i, (α i)⁻¹ ≤ (𝔖.m + 1 : ℕ) ^ 2 :=
-  trace_le_of_hasSign h (IsSmallLattice.exists_isReps Γ) (by omega) live (Nat.cast_pos.2 𝔖.F.p_pos) (C.hasSign big h reg gen)
 
 theorem tempered (live : ∃ A, ¬f A =ᵐ[𝒞.μ] 0) (unit : ‖∏ i, α i‖ = 1) : ∀ i, ‖α i‖ = 1 :=
   tempered_of_hasSign h (IsSmallLattice.exists_isReps Γ) live unit (Nat.cast_pos.2 𝔖.F.p_pos) (C.hasSign big h reg gen)

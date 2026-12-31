@@ -20,11 +20,9 @@ theorem shift_apply : shift t φ σ = φ (σ - t) := rfl
 @[simp] theorem shift_zero : shift t 0 = 0 := rfl
 @[simp] theorem shift_shift : shift t (shift s φ) = shift (s + t) φ := by ext; simp [shift, sub_sub, add_comm]
 theorem shift_add : shift t (φ + ψ) = shift t φ + shift t ψ := rfl
-theorem shift_sub : shift t (φ - ψ) = shift t φ - shift t ψ := rfl
 theorem shift_smul : shift t (c • φ) = c • shift t φ := rfl
 theorem shift_sup : shift t (φ ⊔ ψ) = shift t φ ⊔ shift t ψ := rfl
 theorem shift_inf : shift t (φ ⊓ ψ) = shift t φ ⊓ shift t ψ := rfl
-theorem shift_sum (s : Finset α) (φ : α → Posn → ℝ) : shift t (∑ a ∈ s, φ a) = ∑ a ∈ s, shift t (φ a) := by ext; simp [shift]
 @[gcongr] theorem shift_mono (l : φ ≤ ψ) : shift t φ ≤ shift t ψ := fun _ => l _
 
 @[simp] theorem adj_adj : adj (adj φ) = φ := by ext; simp [adj, exp_neg]
@@ -32,7 +30,6 @@ theorem shift_sum (s : Finset α) (φ : α → Posn → ℝ) : shift t (∑ a �
 theorem adj_add : adj (φ + ψ) = adj φ + adj ψ := by ext; simp [adj, mul_add]
 theorem adj_sub : adj (φ - ψ) = adj φ - adj ψ := by ext; simp [adj, mul_sub]
 theorem adj_smul : adj (c • φ) = c • adj φ := by ext; simp [adj, mul_left_comm]
-theorem adj_sup : adj (φ ⊔ ψ) = adj φ ⊔ adj ψ := funext fun _ => mul_max_of_nonneg _ _ (exp_nonneg _)
 theorem adj_inf : adj (φ ⊓ ψ) = adj φ ⊓ adj ψ := funext fun _ => mul_min_of_nonneg _ _ (exp_nonneg _)
 theorem adj_shift : adj (shift t φ) = exp t.1 • shift (-t) (adj φ) := by
   ext σ; simp only [adj, shift, Pi.smul_apply, smul_eq_mul, ← mul_assoc, ← exp_add, Prod.fst_sub, Prod.fst_neg]; congr 2 <;> abel
@@ -120,9 +117,6 @@ end
 theorem mass_sum {s : Finset α} {φ : α → Posn → ℝ} (p : ∀ a ∈ s, Profile (φ a)) : mass (∑ a ∈ s, φ a) = ∑ a ∈ s, mass (φ a) := by
   simpa [mass] using integral_finsetSum s fun a m => (p a m).2
 
-theorem comass_sum {s : Finset α} {φ : α → Posn → ℝ} (p : ∀ a ∈ s, Profile (φ a)) : comass (∑ a ∈ s, φ a) = ∑ a ∈ s, comass (φ a) := by
-  simpa [comass, Finset.mul_sum] using integral_finsetSum s fun a m => (p a m).integrable_mul continuous_fst.rexp
-
 def OpenProfile (φ : Posn → ℝ) : Prop := Rules.IsOpenProfile (φ ∘ posFlow.out)
 
 theorem openProfile_iff : OpenProfile φ ↔ 0 ≤ φ ∧ LowerSemicontinuous φ ∧ BddAbove (range φ) ∧ HasCompactSupport φ :=
@@ -153,7 +147,6 @@ theorem openProfile_indicator {S : Set Posn} (o : IsOpen S) (b : Bornology.IsBou
 
 theorem slabStrip_apply : slabStrip ξ a b h σ = if ξ.1 < σ.1 ∧ σ.1 < ξ.1 + a ∧ dist σ.2 ξ.2 < b / 2 then h else 0 := by
   classical simp only [slabStrip, indicator_apply, mem_positionBox]
-theorem strip_eq (c : sideOf ℓ ≤ 2⁻¹ ∨ 1 ≤ ℓ) : strip ξ ℓ h = slabStrip ξ (sideOf ℓ) (sideOf ℓ) h := by rw [strip, boxAt_eq_positionBox c]; rfl
 @[simp] theorem smul_slabStrip : c • slabStrip ξ a b h = slabStrip ξ a b (c * h) := by ext; simp [slabStrip_apply]
 @[simp] theorem shift_slabStrip : shift t (slabStrip ξ a b h) = slabStrip (ξ + t) a b h := by
   ext; simp only [shift, slabStrip_apply, Prod.fst_sub, Prod.snd_sub, Prod.fst_add, Prod.snd_add, dist_sub_eq_dist_add_left]; grind
@@ -191,26 +184,15 @@ theorem openProfile_strip (n : 0 ≤ h) : OpenProfile (strip ξ ℓ h) := openPr
 theorem profile_strip (n : 0 ≤ h) : Profile (strip ξ ℓ h) := (openProfile_strip n).profile
 
 theorem mass_strip (n : 0 ≤ ℓ) : mass (strip ξ ℓ h) = ℓ * h := by simp [mass, strip, n]
-theorem integral_mul_strip (f : Posn → ℝ) : ∫ σ, f σ * strip ξ ℓ h σ = (∫ σ in boxAt ξ ℓ, f σ) * h := by
-  simp only [strip, ← indicator_mul_right _ f]; rw [integral_indicator measurableSet_boxAt, integral_mul_const]
 theorem le_comass_strip (n : 0 ≤ ℓ) (p : 0 ≤ h) : exp ξ.1 * (ℓ * h) ≤ comass (strip ξ ℓ h) :=
   mass_strip n ▸ mass_le_comass (profile_strip p) fun _ z => (mem_of_strip z).1.le
 theorem comass_strip_le (n : 0 ≤ ℓ) (p : 0 ≤ h) : comass (strip ξ ℓ h) ≤ exp (ξ.1 + sideOf ℓ) * (ℓ * h) :=
   mass_strip (ξ := ξ) n ▸ comass_le_mass (profile_strip p) fun _ z => (mem_of_strip z).2.le
 
-theorem adj_strip_apply : adj (strip ξ ℓ h) σ = strip (-ξ - (sideOf ℓ, 0)) ℓ (exp (-σ.1) * h) σ := by
-  classical simp only [adj, strip, indicator_apply, neg_mem_boxAt, mul_ite, mul_zero]
-theorem adj_strip_le (n : 0 ≤ h) : adj (strip ξ ℓ h) ≤ strip (-ξ - (sideOf ℓ, 0)) ℓ (exp (ξ.1 + sideOf ℓ) * h) := fun σ => by
-  simp only [adj_strip_apply, strip_apply, Prod.fst_sub, Prod.fst_neg]; split_ifs with a; gcongr; linarith [a.1]; rfl
-theorem le_adj_strip (n : 0 ≤ h) : strip (-ξ - (sideOf ℓ, 0)) ℓ (exp ξ.1 * h) ≤ adj (strip ξ ℓ h) := fun σ => by
-  simp only [adj_strip_apply, strip_apply, Prod.fst_sub, Prod.fst_neg]; split_ifs with a; gcongr; linarith [a.2.1]; rfl
-
 theorem Thin.mono (p : Thin δ φ) (l : δ ≤ ε) : Thin ε φ := ⟨p.1, p.2, fun σ => (p.3 σ).trans l, fun n => (p.4 n).trans l⟩
 theorem Thin.raw (p : Thin δ φ) : Rules.Thin δ 1 (φ ∘ posFlow.out) := ⟨p.1.raw, fun _ => p.3 _, fun {σ} n => (dist_zero_right (posFlow.out σ)).trans_le (p.4 n)⟩
 theorem Thin.of_le (p : Thin δ φ) (q : Profile ψ) (m : 0 < mass ψ) (l : ψ ≤ φ) : Thin δ ψ :=
   ⟨q, m, fun σ => (l σ).trans (p.3 σ), fun {σ} n => p.4 fun z => n (((l σ).trans_eq z).antisymm (q.1 σ))⟩
-theorem Thin.comass_le (p : Thin δ φ) : comass φ ≤ exp δ * mass φ := comass_le_mass p.1 fun _ n => (abs_le.1 ((Posn.abs_fst_le _).trans (p.4 n))).2
-theorem Thin.le_comass (p : Thin δ φ) : exp (-δ) * mass φ ≤ comass φ := mass_le_comass p.1 fun _ n => (abs_le.1 ((Posn.abs_fst_le _).trans (p.4 n))).1
 theorem Thin.mass_le (p : Thin δ φ) : mass φ ≤ 2 * δ ^ 2 := by
   have n := (p.nonneg 0).trans (p.3 0)
   refine (integral_mono_ae p.integrable (profile_slabStrip (ξ := (-δ, 0)) (a := 2 * δ) (b := 2) n).2 ?_).trans
@@ -234,9 +216,6 @@ instance : thin.NeBot := tendsto_strip_thin.neBot
 
 theorem eventually_mass_le (p : 0 < ε) : ∀ᶠ φ in thin, mass φ ≤ ε :=
   (eventually_thin (sqrt_pos.2 (half_pos p))).mono fun _ t => t.mass_le.trans_eq (by rw [sq_sqrt (half_pos p).le]; ring)
-
-theorem tendsto_mass_thin : Tendsto mass thin (𝓝[>] 0) := (nhdsGT_basis 0).tendsto_right_iff.2 fun _ p => by
-  filter_upwards [eventually_thin one_pos, eventually_mass_le (half_pos p)] with φ t l using ⟨t.pos, by linarith⟩
 
 macro "profile" : tactic => `(tactic| repeat' first
   | with_reducible first

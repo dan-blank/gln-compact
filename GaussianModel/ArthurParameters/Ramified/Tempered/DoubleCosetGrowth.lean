@@ -25,8 +25,6 @@ theorem Bdd.mul (p : Bdd r γ) (q : Bdd r' γ') : Bdd (r * r') (γ * γ') := fun
   exact ⟨IsUltrametricDist.norm_sum_le_of_forall_le_of_nonempty Finset.univ_nonempty fun c _ => norm_mul_le_of_le (p a c).1 (q c b).1,
     mul_comm r' r ▸ IsUltrametricDist.norm_sum_le_of_forall_le_of_nonempty Finset.univ_nonempty fun c _ => norm_mul_le_of_le (q a c).2 (p c b).2⟩
 
-theorem Bdd.inv (p : Bdd r γ) : Bdd r γ⁻¹ := fun a b => (p a b).symm
-
 theorem Bdd.one : Bdd 1 (1 : GL m K) := fun a b => by by_cases e : a = b <;> simp [e]
 
 theorem bdd_integral {x} (h : x ∈ G.integral v) : Bdd 1 x.1 := by

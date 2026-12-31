@@ -17,8 +17,6 @@ variable {Λ₀ Λ : Degrees K Φ} {t : ℕ} (le : ∀ c, Λ₀.sec c ⊆ Λ.sec
 
 theorem hi_restrict (W : Lat Λ) : (W.restrict le).hi = W.hi := le_antisymm (iSup_le fun _ => W.row_le _) (iSup_mono fun n => W.mono (Nat.le_mul_of_pos_left n t.succ_pos))
 
-theorem pair_restrict (W : Lat Λ) (a : Λ₀.IsTame A) (b : Λ.IsTame A) : (W.restrict le).pair a = W.pair b := by unfold Lat.pair; congr 1; exact congrArg _ (hi_restrict le W)
-
 theorem len_restrict (W : Lat Λ) : (W.restrict le).base.space.len = W.base.space.len := congrArg ((length W.V).real · W.lo) (hi_restrict le W)
 
 theorem tendsto_restrict {m} : Tendsto (Lat.restrict · le) (deepTameLattices 𝒩 Λ m) (deepTameLattices 𝒩 Λ₀ m) :=

@@ -139,26 +139,5 @@ theorem dot_le_growth (d : Fintype.card ι = 2) (nef : Nef ξ) (c0 : 0 < c) (amp
   exact ⟨M, Y, m, y, i.mono fun _ h => incl_mono h (by linarith only [δε]),
     le_of_mul_le_mul_left (smul_dot.ge.trans ((dot_mono_left (.cls Y) above).trans le)) (by positivity)⟩
 
-theorem inter_le_of_lines (d : Fintype.card ι = 2) (x : 𝓕.Rational X) (v : 𝓕.Box V a) (a0 : ∀ i, 0 < a i)
-    (lines : ∀ W b (m : ℕ), 𝓕.Box W b → CoversLines 𝓕 (X ^ m * W)) (z : 𝓕.Over Z) (size : ∀ᶠ n in 𝓕.𝒰, (Z n).size ≤ C * (Z n).rank)
-    (price : 𝓕.vol (𝓕.cls (X * V)) < Λ) (h : ∃ᶠ t : ℕ in atTop, 𝓕.hull ((X * V) ^ t * Z) (Λ * t ^ 2) ≤ t ^ 2 * 𝓕.vol (𝓕.cls (X * V)) + t * q) :
-    𝓕.Rational Z ∧ 𝓕.inter (𝓕.cls (X * V) * 𝓕.cls Z) ≤ q := by
-  obtain ⟨i, min⟩ := Finite.exists_min a
-  have box (m : ℕ) : ∃ b, 𝓕.Box (V ^ m) b := by
-    induction m with
-    | zero => exact ⟨0, by simpa using Box.one⟩
-    | succ m h => rw [pow_succ]; exact ⟨_, h.choose_spec.mul v⟩
-  refine dot_le_growth d (.cls _) (a0 i) ?_ z size price <| tendsto_natCast_atTop_atTop.frequently <| h.mono fun t h =>
-    ⟨_, mul_pow X V t ▸ lines _ _ t (box t).choose_spec, cls_pow (x.mul v.even.rational) t, h⟩
-  rw [cls_mul x v.even.rational, v.cls_eq, rulings, Finset.smul_sum]
-  exact le_add_of_nonneg_of_le (Nef.cls X).nonneg (Finset.sum_le_sum fun j _ => smul_le_smul_of_nonneg_right (min j) (𝓕.nef_ruling j).nonneg)
-
-theorem HasRoots.inter_le_growth (x : HasRoots 𝓕 X b) (d : Fintype.card ι = 2)
-    (full : ∀ W c (m : ℕ) Λ, 𝓕.Box W c → 0 ≤ Λ → 𝓕.hull (X ^ m * W) Λ = min (𝓕.vol (𝓕.cls (X ^ m * W))) Λ)
-    (v : 𝓕.Box V a) (a0 : ∀ i, 0 < a i) (z : 𝓕.Over Z) (size : ∀ᶠ n in 𝓕.𝒰, (Z n).size ≤ C * (Z n).rank) (price : 𝓕.vol (𝓕.cls (X * V)) < Λ)
-    (h : ∃ᶠ t : ℕ in atTop, 𝓕.hull ((X * V) ^ t * Z) (Λ * t ^ 2) ≤ t ^ 2 * 𝓕.vol (𝓕.cls (X * V)) + t * q) :
-    𝓕.Rational Z ∧ 𝓕.inter (𝓕.cls (X * V) * 𝓕.cls Z) ≤ q :=
-  inter_le_of_lines d x.even.rational v a0 (fun _ _ m w => (x.pow m).coversLines w fun W c => full W c m) z size price h
-
 end
 end Maass.Varieties.Growth

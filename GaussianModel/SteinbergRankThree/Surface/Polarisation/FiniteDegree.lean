@@ -101,9 +101,6 @@ theorem finite_of_exprAt (a : v.exprAt U A) (n : v.const N) (p : 0 < exc N A) : 
   .of_adjoin (N := fun i : v.Leaf U => i.frame.space) (fun i => .of_width (V := v.polarised U u) (width_pad i.mem i.fits i.ne_zero i.fixes))
     (fun _ => Frame.K_le ..) a n p
 
-theorem finite_pad {T ψ} (m : T ∈ v.frames) (f : U.Fixes ψ) (w : S.bound * ψ.peak ≤ T.width) (p : 0 < (v.pad T ψ).rank) :
-    (v.polarised U u).Finite (v.pad T ψ) := v.finite_of_exprAt u (v.exprAt_K u m f w) (v.const_space m) (p.trans_eq (Sys.rank_sys ..))
-
 theorem exists_near_finite (a : v.fieldAt U A) {ε : ℝ} (e : 0 < ε) :
     ∃ B, v.fieldAt U B ∧ dist A B < ε ∧ ∀ N, v.const N → 0 < exc N B → (v.polarised U u).Finite (sys N B) :=
   let ⟨B, b, d⟩ := v.exists_near_exprAt u a e; ⟨B, v.exprAt_le U b, d, fun _ => v.finite_of_exprAt u b⟩

@@ -66,8 +66,6 @@ def toGround : PartialFieldEmb (constants S.L) 𝔊.K :=
   (((𝔊.deep.hat.toPPoint ⊤).after (udiag 𝒱 S.L) fun _ _ _ => trivial).toPPoint _).toPartialFieldEmb fun _ _ _ _ x y =>
     ((Emb.rk_eq ..).symm.trans ((𝔊.deep.hat.rk_eq _).symm.trans (congrArg rk (𝔊.deep.hat_sup x y)))).le
 
-theorem toGround_apply {ι : Type} [Finite ι] (X : S.L.Sub ι) : toGround 𝔊 X = 𝔊.deep.hat (udiag 𝒱 _ X) := rfl
-
 def groundConstants : SubField 𝔊.K := (toGround 𝔊).toSitedFieldEmbedding.range
 
 theorem Over.nonempty_ground (W : Over (Neutral : Class O.L) t) : Nonempty (Over (groundConstants 𝔊).toClass t) :=

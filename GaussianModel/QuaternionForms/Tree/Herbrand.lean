@@ -172,10 +172,4 @@ theorem min_lower (σ s) : min (.ofReal (psi R J s)) (lower R J σ) = J.relIndex
   · rw [inter_eq_right.2 u, min_eq_left (measure_mono u)]
 end
 
-theorem sum_min_lower (h : IsFiltration R) (f : (R 0 : Set D).Finite) (s : ℝ) :
-    ∑ σ ∈ f.toFinset, min (.ofReal (psi R ⊥ s)) (lower R ⊥ σ) = Nat.card (R 0) * .ofReal s := by
-  have o : IsOpen ((⊥ : Subgroup D) : Set D) := isOpen_singleton_of_finite_mem_nhds 1 (h.isOpen.mem_nhds (one_mem _)) f
-  simp [min_lower h o bot_le, ← Finset.mul_sum]
-  simp [h.descends.spread_apply f.measurableSet, fun r => prob_of_subset (h.compact r) (h.le r)]
-
 end QuaternionForms.Ram

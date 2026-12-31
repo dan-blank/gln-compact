@@ -54,14 +54,4 @@ theorem exists_hodgeModel (two : 2 ≤ frank n) (𝓔 : Ground L n) {𝔾 : Subg
     ((Ground.volume_le 𝓢 e q' (poly ..) ((cube_nonneg _).trans wide) (pos (s.mem_insert_self 0)) z).trans
       ((mul_le_mul_of_nonneg_left h (div_pos z' z).le).trans_eq (by rw [same, mul_comm C, ← mul_assoc, div_mul_cancel₀ _ z.ne'])))
 
-theorem exists_geometry (two : 2 ≤ frank n) {𝔾 : Subgroup (GL (Fin n) 𝔸)} [Countable 𝔾] (le : 𝔾 ≤ special n)
-    {T : Set (Test (Fin n) ℝ)} (count : T.Countable) {A : Set (Op (Sht (matrices L) n))} (count' : A.Countable) : haveI : NeZero (2 * frank n - 2) := ⟨by omega⟩
-    ∃ (𝓖 : Setting L n) (V : Submodule ℚ (Test (Fin n) ℝ)) (stable : _) (M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A), T ⊆ V ∧
-      M.X.geometry.Symmetric (ℕ → 𝔾) ∧ M.X.geometry.Strong (ℕ → 𝔾) ∧ M.X.geometry.Ample ∧ ∃ c > 0, ∀ t > 0, M.X.geometry.len (M.X.geometry.Γ t) = c * t ^ (2 * frank n - 2) := by
-  have : NeZero (2 * frank n - 2) := ⟨by omega⟩
-  have lin := le.trans special_le
-  obtain ⟨𝓖, suits, -⟩ := exists_suits (L := L) two lin ∅ Set.countable_empty
-  obtain ⟨V, stable, sub, ⟨M⟩⟩ := exists_hodgeModel two (ground 𝓖) lin (fun g m => absDet_special g (le m)) (fun g m => fixes_special g (le m)) suits count count'
-  exact ⟨𝓖, V, stable, M, sub, (M.X.symmetric 𝔾).1, (M.X.symmetric 𝔾).2, M.X.ample, _, M.X.tower.v_pos, fun t p => by rw [M.X.len_Γ p, Fintype.card_unit, mul_one]⟩
-
 end FormsAsCovers.Blur.True

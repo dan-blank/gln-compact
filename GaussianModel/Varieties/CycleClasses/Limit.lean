@@ -41,13 +41,6 @@ variable {γ} {x y : ℕ → ClassSpace X R} {a b : Λ X γ}
 
 theorem _root_.GaussianVarieties.Λ.lim (a : Λ X γ) : γ.LimCl a.lift a := by simp [LimCl, Λ.lift]
 
-theorem limCl_zero_iff : γ.LimCl x 0 ↔ Tendsto (fun i => e.norm R (S.units (γ.n i)) (x i) / S.volAt (γ.n i)) γ.filter (𝓝 0) := by
-  rw [LimCl, tendsto_zero_iff_norm_tendsto_zero]
-  refine ⟨fun h => squeeze_zero (fun i => div_nonneg (apply_nonneg ..) (γ.volAt_pos S i).le) (fun i => ?_)
-    (by simpa using h.const_mul (Module.finrank ℝ (ClassSpace X R) : ℝ)), squeeze_zero (fun _ => norm_nonneg _) fun i => ?_⟩
-  · rw [div_le_iff₀ (γ.volAt_pos S i), mul_assoc]; exact (Λ.norm_frame γ (γ.pos i) _).2
-  · exact (le_div_iff₀ (γ.volAt_pos S i)).2 (Λ.norm_frame γ (γ.pos i) _).1
-
 theorem BoundedCl.lim (h : γ.BoundedCl x) : γ.LimCl x (γ.limCl x) := by
   obtain ⟨C, h⟩ := h
   obtain ⟨a, -, l⟩ := (isCompact_closedBall (0 : Λ X γ) C).ultrafilter_le_nhds' (γ.filter.map fun i => Λ.frame X γ (γ.n i) (x i)) <|

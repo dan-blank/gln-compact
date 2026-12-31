@@ -45,11 +45,6 @@ structure IsReady : Prop where
   charts : ∀ z ∈ [C.fast, C.slow], ∃ u, C.total.InChart u ∧ u ⊔ 0 = legUnit • z
   base : ∃ A, IsPlus A ∧ ∃ k > (0 : ℝ), C.total.Pseudo (k • (C.fast + C.slow) - A) ∧ |strip C| ≤ A ∧ ∃ c > (0 : ℝ), ∀ x, wall C x ≤ A x.1 + c * |x.2|
 
-theorem eventually_inChart {J : Scene G → Type} [∀ X, Countable (J X)] (u : ∀ X : Scene G, J X → X.T.P → ℝ) (m : ∀ X j, u X j ∈ units X.T.P) : ∀ᶠ C in choices G, ∀ j, C.total.InChart (u C.toScene j) :=
-  eventually_choices.2 fun X => by
-    filter_upwards with k; filter_upwards with o; filter_upwards with N; filter_upwards with ε A; filter_upwards with S; filter_upwards with η; filter_upwards with κ K B
-    exact ((eventually_countable_forall.2 fun j => X.T.eventually_inChart (m X j)).filter_mono X.T.counted.aligned_le).mono fun _ h => .of_forall fun _ _ _ => h
-
 variable (G) in
 theorem eventually_ready : ∀ᶠ C in choices G, IsReady C := eventually_choices.2 fun X => by
   classical

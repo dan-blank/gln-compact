@@ -78,10 +78,6 @@ theorem trueValue_eq (e : R.Expr ι) (z) : F.trueValue R e z = F.limit.lim fun i
   have := (isFormula_formula R e F.tendsto).hasLim
   F.limit.lim_congr ((onFar_formula R e F.tendsto).mono fun _ h => h _)
 
-theorem valueOf_member (Y : Rules W) (m z) : F.valueOf (fun i B z => Y.member (Line.direction B ((F.p i).leg, 1) z) m) z = F.value Y z m :=
-  have := (IsFormula.member F.tendsto Y m).hasLim
-  F.limit.lim_congr ((IsFormula.eventually_fits F.tendsto m).exists.choose_spec.mono fun _ f => onFar_member Y (by simpa using f.ordered) ..)
-
 instance (Y : Rules W) (m) : HasLim (F.value Y · m) := .of_on Y.countable fun _ => F.on_member ..
 
 theorem tendsto_rk_trueValue (e : R.Expr ι) : Tendsto (fun z => rk (F.trueValue R e z)) F.typicalPt (𝓝 (rk (R.generic e))) :=

@@ -45,10 +45,6 @@ theorem IsSeries.map [NeZero k] [CompleteSpace B] {F F' : ι → Test (Fin n × 
   level := h.level.imp fun _ l => ⟨l.1, fun U => ⟨(Test.level_map_dvd ..).trans (l.2 U).1, (Test.level_map_dvd ..).trans (l.2 U).2⟩⟩
   continuous := ⟨(L.continuous.comp h.continuous.1).congr (congrFun (thetas_map L h.sparse.slow).symm), (L.continuous.comp h.continuous.2).congr (congrFun (thetas_map L h.dense.slow).symm)⟩
 
-theorem IsSeries.total_map [NeZero k] [CompleteSpace B] {F F' : ι → Test (Fin n × Fin k) B} (h : IsSeries F F') (L : B →L[ℂ] B') (γ) :
-    total (fun U => (F U).map (L.restrictScalars ℝ)) (fun U => (F' U).map (L.restrictScalars ℝ)) γ = L (total F F' γ) :=
-  congr($(thetas_map L h.sparse.slow) γ + $(thetas_map L h.dense.slow) γ).trans (map_add ..).symm
-
 def Form.Balances (f : Form (frank n) (Fld n)) (s : ℂ) (o : ℕ) (F F' : ι → Test (Fin n × Fin (frank n + 1)) ℂ) : Prop := ∀ i,
   (∀ u, ∑' U, f.period (theta (face i (F U).mat)) u = -∑' U, f.period (theta (face i (F' U).mat)) u) ∧
     ∀ j ≤ o, moment (fun u => ∑' U, f.period (theta (face i (F U).mat)) u) j s = 0
@@ -75,11 +71,6 @@ def label (Ψ : Test (Fin n × Fin (frank n)) ℂ) (g : Matrix (Fin n) (Fin n) �
 
 theorem res_log (𝓕 : GA (frank n) (Fld n) → B) : f.res (fun γ => Real.log (detNorm γ) • 𝓕 γ) = f.lead 𝓕 := by rw [res, f.period_log, moment_mul, lead]
 theorem res_smul (c : ℂ) (𝓕 : GA (frank n) (Fld n) → B) : f.res (fun γ => c • 𝓕 γ) = c • f.res 𝓕 := by rw [res, f.period_smul, moment_smul, res]
-theorem res_neg (𝓕 : GA (frank n) (Fld n) → B) : f.res (fun γ => -𝓕 γ) = -f.res 𝓕 := by simpa using f.res_smul (-1) 𝓕
-
-theorem label_mul_ratGL (Ψ g) {δ : GL (Fin n) ℚ} (m : δ ∈ linearIn n ℚ) : f.label Ψ (g * (ratGL δ).1) = f.label Ψ g := by
-  simp only [label, Matrix.mul_assoc]; exact congrArg _ (theta_ratGL_mul (fun X : Matrix (Fin n) (Fin (frank n)) 𝔸 => Ψ.mat (g * X)) m)
-
 variable {f}
 
 theorem res_add (h : f.Entire 𝓕) (k : f.Entire 𝓖) : f.res (fun γ => 𝓕 γ + 𝓖 γ) = f.res 𝓕 + f.res 𝓖 := by simp only [res, h.1.period_add k.1, h.2.moment_add k.2]
@@ -153,15 +144,6 @@ theorem exists_lead_le : ∃ k, ∃ C ≥ 0, ∀ F : Test (Fin n × Fin (frank n
   have ⟨k, C, p, h⟩ := f.exists_weight_le B (o + 1) s
   ⟨k, C * ∫ u : ℝ, Real.exp (-|u|), by positivity, fun F => (norm_integral_le_of_norm_le (integrable_exp_neg_abs.const_mul _) (.of_forall (h F))).trans_eq <| by
     rw [integral_const_mul, mul_right_comm]⟩
-
-def leading : Test (Fin n × Fin (frank n)) B →ₗ[ℂ] B where
-  toFun F := f.lead (theta F.mat)
-  map_add' F G := by
-    rw [show theta (F + G).mat = fun γ => theta F.mat γ + theta G.mat γ from funext fun γ => (summable_theta F γ).of_norm.tsum_add (summable_theta G γ).of_norm]
-    simp only [lead, (f.hasPeriod_theta F).period_add (f.hasPeriod_theta G), (f.vanishes_theta F).1.2.moment_add (f.vanishes_theta G).1.2]
-  map_smul' c F := by
-    rw [show theta (c • F).mat = fun γ => c • theta F.mat γ from funext fun γ => tsum_const_smul'' c]
-    simp only [lead, f.period_smul, moment_smul, RingHom.id_apply]
 
 theorem mat_slide_one (Ψ : Test (Fin n × Fin (frank n)) ℂ) (g : GL (Fin n) 𝔸) :
     (fun Y : Matrix (Fin n) (Fin (frank n)) 𝔸 => Ψ.mat (g.1 * Y)) = (Ψ.slide g 1).mat := by ext; simp

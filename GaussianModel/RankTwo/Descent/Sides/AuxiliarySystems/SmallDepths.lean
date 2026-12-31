@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Foundations.LangtonValuedLattices.HallLemma.SampledProduct
+import GaussianModel.RankTwo.Foundations.LangtonValuedLattices.HallLemma.Product
 import GaussianModel.RankTwo.Foundations.LangtonValuedLattices.SampledSystems
 import GaussianModel.RankTwo.Foundations.SampledSystems.Rank
 

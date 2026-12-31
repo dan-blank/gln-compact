@@ -34,15 +34,7 @@ theorem of_covers {f : RankTwoForms.Statement.Eigenform F} {a : ℕ} (h : Statem
     simpa [satake, IsAlgClosed.card_roots_eq_natDegree] using congrArg Multiset.card (e u frob)
   exact k equipped abs i Λ ρ (Forms.algebraic_at_infinity Λ i (fun χ => ((represents_character equipped Θ χ).absolute abs).2 Λ) h ρ e) e
 
-theorem finiteGroups (k : Covers.NoLegs) : FiniteGroups := fun _ _ _ _ h => of_covers h fun _ _ _ _ _ _ _ h abs i Λ ρ w e =>
-  fromFiniteGroup e (k h abs i _ _ ρ Λ.isOpen ((hasWeight_zero Λ.isOpen).1 w))
-
-theorem weilNumbers (k : Covers.Weil) : WeilNumbers := fun F _ _ _ a h => of_covers h fun _ _ _ _ _ _ _ h abs i Λ ρ => k h abs i F Λ 2 a ρ _
-
 theorem artinRepresentations (k : Covers.NoLegs) (artin : Covers.Artin) : ArtinRepresentations := fun F _ _ _ h =>
   of_covers h fun _ _ _ _ _ _ _ h abs i Λ ρ w e => artin h abs i F Λ 2 ρ _ e (k h abs i _ _ ρ Λ.isOpen ((hasWeight_zero Λ.isOpen).1 w))
-
-theorem galoisRepresentations (k : Covers.Compatible) : GaloisRepresentations := fun F _ _ _ a h =>
-  of_covers h fun _ _ _ _ _ _ _ h abs i Λ ρ => k h abs i F Λ 2 a ρ _
 
 end FiniteCoverTheory.Join

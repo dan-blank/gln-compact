@@ -161,6 +161,4 @@ variable {k : Type} [CommRing k] (X Y : Variety k)
 
 theorem flat_fst [Module.Flat k Y.A] : (X.fst Y).ring.Flat := flat_left k X.A Y.A
 theorem flat_snd [Module.Flat k X.A] : (X.snd Y).ring.Flat := flat_right k X.A Y.A
-theorem flat_extendMap (K : Type) [CommRing K] [Algebra k K] [Module.Flat k K] : (X.extendMap K).ring.Flat := flat_right k K X.A
-
 end RamanujanBound.Variety

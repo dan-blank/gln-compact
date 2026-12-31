@@ -213,12 +213,4 @@ theorem deg_two {U} (hW : IsWeights W) (hU : IsWeights U) (hV : IsWeights V) (sU
   congr 3
   linear_combination -inf_add_sup u v
 
-theorem proper_two (ou : 0 ≤ u) (ov : 0 ≤ v) (Q : S.Proper (u ::ₘ v ::ₘ l)) : S.Proper ((u ⊓ v) ::ₘ l) := by
-  have D := Q.div
-  simp only [Multiset.forall_mem_cons] at D
-  refine ⟨Multiset.forall_mem_cons.2 ⟨D.1.inf D.2.1, D.2.2⟩, isLower_vertical Q.vertical ?_⟩
-  simp only [Under, Multiset.forall_mem_cons]
-  refine ⟨⟨u ⊓ v, by simp, 1, fun p => ?_⟩, ⟨u ⊓ v, by simp, 1, fun p => ?_⟩, Under.of_subset (Multiset.subset_cons ..)⟩ <;>
-    exact (abs_le_abs_of_nonneg (le_inf ou ov p) (by simp)).trans_eq (one_mul _).symm
-
 end FormsAsCovers.Boundary.Half

@@ -171,7 +171,6 @@ namespace IsSystem
 
 theorem isChar (h : IsSystem ι H f) : IsChar H f := by obtain ⟨k, _, S, rfl, rfl⟩ := h; exact S.isChar ι
 theorem isOpen (h : IsSystem ι H f) : IsOpen (H : Set GalQ) := by obtain ⟨k, _, -, rfl, -⟩ := h; exact k.fixingSubgroup_isOpen
-theorem finiteIndex (h : IsSystem ι H f) : H.FiniteIndex := finiteIndex_of_isOpen h.isOpen
 protected theorem mem_adic (h : IsSystem ι H f) : f ∈ adic ι := by obtain ⟨k, _, S, rfl, rfl⟩ := h; exact mem_adic S.continuous_f
 
 theorem exists_system (h : IsSystem ι H f) (e : k.fixingSubgroup = H) : ∃ S : System k ℓ, S.char ι = f := by

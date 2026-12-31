@@ -105,16 +105,6 @@ theorem hasSum_moment [CompleteSpace B] {𝓕 : ι → GA n E → B} (m : ∀ i,
   dsimp only
   rw [tsum_mul_left, norm_smul, Complex.norm_of_nonneg ENNReal.toReal_nonneg, ENNReal.tsum_toReal_eq (by simp)]; rfl
 
-theorem integrable_prod {𝓕 : X → GA n E → B} (m : StronglyMeasurable (uncurry 𝓕)) (h : Slow fun γ => ∫⁻ x, ‖𝓕 x γ‖ₑ ∂ν) (u) :
-    Integrable (uncurry fun γ x => f.phase γ • 𝓕 x (ray u * γ)) (f.μ.prod ν) :=
-  ⟨((f.measurable.comp measurable_fst).stronglyMeasurable.smul (m.comp_measurable (measurable_snd.prodMk
-      ((continuous_const_mul (ray u)).measurable.comp measurable_fst)))).aestronglyMeasurable,
-    (lintegral_prod_le _).trans_lt ((lintegral_mono fun _ => lintegral_mono fun _ => f.enorm_phase_smul ..).trans_lt (f.lintegral_slow h u))⟩
-
-theorem period_integral {𝓕 : X → GA n E → B} (m : StronglyMeasurable (uncurry 𝓕)) (h : Slow fun γ => ∫⁻ x, ‖𝓕 x γ‖ₑ ∂ν) :
-    f.period (fun γ => ∫ x, 𝓕 x γ ∂ν) = fun u => ∫ x, f.period (𝓕 x) u ∂ν := by
-  ext u; simp only [period, ← integral_smul]; exact integral_integral_swap (f.integrable_prod m h u)
-
 variable {f}
 
 namespace HasPeriod

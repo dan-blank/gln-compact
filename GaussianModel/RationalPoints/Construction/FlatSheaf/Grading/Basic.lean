@@ -68,23 +68,6 @@ theorem best_of_neutral (h : ∀ m l, W.Neutral x (X m l)) : Best G 𝒱 x X := 
   · exact fun l _ => W.h0_of_nonpos (isBundleQuotientAlong_piece _ l (W.isBundleQuotientAlong_top (h m l).1)) (n m l) (by simp)
 
 theorem best_bot : Best G 𝒱 x fun _ _ => (⊥ : K.Sub ι) := best_of_neutral fun _ _ => Class.bot _
-theorem best_top : Best G 𝒱 x fun _ _ => (⊤ : K.Sub ι) := best_of_neutral fun _ _ => Class.top _
-
-theorem Best.splice (h : Best G 𝒱 x X) (h' : Best G 𝒱 x Y) (B) : Best G 𝒱 x (splice B X Y) := by
-  refine ⟨fun m l => by unfold Grading.splice; split; exacts [h.1 m l, h'.1 m l], fun ε p => ?_⟩
-  obtain ⟨s, a⟩ := h.2 _ (half_pos p)
-  obtain ⟨t, b⟩ := h'.2 _ (half_pos p)
-  refine ⟨max s t, (a.and b).mono fun m k => le_trans ?_ ((add_le_add k.1 k.2).trans (add_halves ε).le)⟩
-  simp only [Grading.h0, Grading.h1, ← sum_add_distrib]
-  refine sum_le_sum fun l _ => ?_
-  have u {A : K.Sub ι} (f : W.Fin x A) := (G m).isBundleQuotientAlong_piece l (W.isBundleQuotientAlong_top f)
-  have d {A : K.Sub ι} (f : W.Fin x A) := (G m).isBundleQuotientAlong_piece l (W.isBundleQuotientAlong_bot f)
-  unfold Grading.splice; split
-  · exact le_add_of_le_of_nonneg (add_le_add (W.h0_mono (u (h.1 m l)) (by simp)) (W.h1_anti (d (h.1 m l)) (by simp)))
-      (add_nonneg (W.h0_nonneg (u (h'.1 m l)) _) (W.h1_nonneg (d (h'.1 m l)) _))
-  · exact le_add_of_nonneg_of_le (add_nonneg (W.h0_nonneg (u (h.1 m l)) _) (W.h1_nonneg (d (h.1 m l)) _))
-      (add_le_add (W.h0_mono (u (h'.1 m l)) (by simp)) (W.h1_anti (d (h'.1 m l)) (by simp)))
-
 end Grading
 
 namespace Graded
@@ -115,21 +98,6 @@ theorem lim_sup (X Y : M → ℕ → K.Sub ι) : g.lim (fun m l => (G m).piece l
     rw [piece_eq_self _ _ (le_sup_of_le_left (le_piece ..)) (sup_le (piece_le ..) (piece_le ..))]; simp [exc, T]
   rw [excess_of_ge₂ b, exc] at e
   exact (eq_of_le_of_rk_le (sup_le a b) (by linarith)).symm
-
-theorem fin_lim (a : Best G 𝒱 x X) : W'.Fin x (g.lim X) := by
-  obtain ⟨t, h⟩ := a.2 1 one_pos
-  refine (g.ht_le (C := t * rk (g.lim X) + 2) a.1 ?_).1
-  filter_upwards [h, ((g.tendsto_rk X).const_mul t).eventually_le_const (lt_add_one _)] with m h r
-  have u : 0 ≤ (G m).h0 x (X m) (fun _ => ⊤) (-t) := sum_nonneg fun l _ => W.h0_nonneg (isBundleQuotientAlong_piece _ l (W.isBundleQuotientAlong_top (a.1 m l))) _
-  have d : 0 ≤ (G m).h0 x (fun _ => ⊥) (X m) t := sum_nonneg fun l _ => W.h0_nonneg (isBundleQuotientAlong_piece _ l (W.isBundleQuotientAlong_bot (a.1 m l))) _
-  have z : (G m).ht x (fun _ => (⊥ : K.Sub ι)) = 0 := sum_eq_zero fun l _ => by simpa using W.ht_of_neutral (neutral_pow ..)
-  linarith [(G m).h0_sub_h1 (fun l => W.isBundleQuotientAlong_bot (a.1 m l)) t]
-
-theorem tendsto_h1 (a : Best G 𝒱 x X) (b : Best G 𝒱 x Y) (l : X ≤ Y) (t : ℝ) :
-    Tendsto (fun m => (G m).h1 x (X m) (Y m) t) 𝒱 (𝓝 (W'.h1 x (g.lim X) (g.lim Y) t)) := by
-  convert (g.tendsto_h0 a b l t).sub (((g.tendsto_ht a).sub (g.tendsto_ht b)).add ((g.tendsto_excess₂ Y X).const_mul t)) using 2 with m
-  · linarith [(G m).h0_sub_h1 (fun n => ⟨a.1 m n, b.1 m n, l m n⟩) t]
-  · rw [excess_of_ge₂ (g.lim_mono l)]; linarith [W'.h0_sub_h1 ⟨g.fin_lim a, g.fin_lim b, g.lim_mono l⟩ t]
 
 def gr : Spec K K' where
   toFun A := g.lim fun _ _ => A
@@ -184,10 +152,6 @@ theorem lim_inf_event (X : M → ℕ → K.Sub ι) (B) : g.lim X ⊓ (g.event B)
   rw [pow_event, ← g.lim_inf]
   exact g.lim_congr fun m l => by by_cases h : l ∈ B m <;> simp [splice, h, le_piece, piece_le, piece_eq_self _ _ le_rfl (pow_le ..)]
 
-theorem lim_sup_event (X : M → ℕ → K.Sub ι) (B) : g.lim X ⊔ (g.event B).pow ι = g.lim (splice B (fun _ _ => ⊤) X) := by
-  rw [pow_event, ← g.lim_sup]
-  exact g.lim_congr fun m l => by by_cases h : l ∈ B m <;> simp [splice, h, le_piece, piece_le, piece_eq_self _ _ (pow_le ..) le_rfl]
-
 theorem event_inter (B C : M → Set ℕ) : g.event (fun m => B m ∩ C m) = g.event B ⊓ g.event C := by
   rw [event, event, event, ← g.lim_inf, ← g.lim_piece]; congr 1; funext m l
   by_cases b : l ∈ B m <;> by_cases c : l ∈ C m <;> simp [splice, b, c, pow_le]
@@ -198,9 +162,6 @@ theorem event_union (B C : M → Set ℕ) : g.event (fun m => B m ∪ C m) = g.e
 
 @[simp] theorem event_empty : g.event (fun _ => ∅) = ⊥ := (g.lim_congr (by simp [splice])).trans g.lim_bot
 @[simp] theorem event_univ : g.event (fun _ => .univ) = ⊤ := (g.lim_congr (by simp [splice])).trans g.lim_top
-
-theorem event_mono (h : ∀ᶠ m in 𝒱, B m ⊆ C m) : g.event B ≤ g.event C :=
-  g.lim_le <| h.mono fun m h l _ => piece_mono _ l <| by by_cases b : l ∈ B m; exacts [by simp [splice, h b], by simp [splice, b]]
 
 theorem isCompl_event (B : M → Set ℕ) : IsCompl (g.event B) (g.event fun m => (B m)ᶜ) :=
   .of_eq (by simp [← event_inter]) (by simp [← event_union])

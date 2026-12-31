@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.Defs
-import GaussianModel.FormsAsCovers.MainTheorem.Transport.Modules.JointInjectivity
+import GaussianModel.FormsAsCovers.MainTheorem.Transport.Modules.RoundingRows
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false

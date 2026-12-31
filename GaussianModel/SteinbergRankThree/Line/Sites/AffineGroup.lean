@@ -162,17 +162,10 @@ theorem sum_extend_slice {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : 
   · rw [Measure.volume_eq_prod, integral_prod_mul fun c => α (shift c), integral_indicator_one (.singleton f)]
     exact (congrArg (_ * ·) (count_real_singleton f)).trans (mul_one _)
 
-theorem mass_eq_sum_slice {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : ψ.mass = ∑ f ∈ s, (slice ψ f).mass := by
-  simpa using congrArg Divisor.mass (sum_extend_slice ψ h).symm
-
 @[simp] theorem about_extend : F.toDiv ((extend f α).about x) = α.about (f • x) := Divisor.ext fun y => by
   rw [Line.about_apply, coe_toDiv, Divisor.about_apply, finsum_cond_eq_sum_of_cond_iff (extend f α) (p := (· • x = y)) (t := {F.affine (y - f • x, f)})]; · simp
   intro g; obtain ⟨c, f', rfl⟩ := exists_affine g
   simp +contextual [eq_sub_iff_add_eq]
-
-theorem about_affine {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : ψ.about x y = ∑ f ∈ s, ψ (F.affine (y - f • x, f)) := by
-  conv_lhs => rw [← sum_extend_slice ψ h, Divisor.about_sum, Divisor.sum_apply]
-  exact Finset.sum_congr rfl fun f _ => by rw [← coe_toDiv, about_extend]; simp
 
 theorem map_extend_thin : map (extend 1) (thin (Shift v)) = thin F.Affine := by
   refine le_antisymm (fun s m => ?_) fun s m => ?_ <;> obtain ⟨V, n, δ, d, h⟩ := eventually_thin.1 m

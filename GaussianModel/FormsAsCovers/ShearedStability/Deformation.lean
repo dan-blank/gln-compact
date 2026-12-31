@@ -38,9 +38,6 @@ theorem sub (h : IsTest σ t a) (k : IsTest σ t' b) : IsTest σ (fun E => t E -
 theorem const_mul (h : IsTest σ t a) (c : ℝ) : IsTest σ (fun E => c * t E) (|c| * a) :=
   ⟨h.1.const_mul c, fun E => by rw [abs_mul, mul_assoc]; exact mul_le_mul_of_nonneg_left (h.2 E) (abs_nonneg c)⟩
 
-theorem of_comparable (h : IsTest σ t a) (p : 0 ≤ a) (c : Comparable σ τ C) : IsTest τ t (a * C) :=
-  ⟨h.1, fun E => by grw [h.2 E, c.ge E, mul_assoc]⟩
-
 end IsTest
 
 theorem Comparable.symm (h : Comparable σ τ C) : Comparable τ σ C := ⟨h.2, h.1⟩

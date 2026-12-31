@@ -137,11 +137,6 @@ theorem mem_cut {y} : y ∈ o.cut p s ↔ ∃ x : κ → Univ Λ, (∀ k, x k �
 
 theorem mem_span {y} : y ∈ o.span m ↔ ∃ x : κ → Univ Λ, (∀ k, x k ∈ o.unit) ∧ act m x = y := by simp [span, mem_cut]
 
-theorem directSum_cut_eq_cut_fromBlocks : directSumSubgroup (o.cut p s) (o.cut p' s') = o.cut (fromBlocks p 0 0 p') (fromBlocks s 0 0 s') := by
-  ext y; simp only [mem_directSumSubgroup, mem_cut]; constructor
-  · rintro ⟨⟨x, h⟩, x', h'⟩; exact ⟨Sum.elim x x', by simp [h, h']⟩
-  · rintro ⟨x, h, e, rfl⟩; simp at e; exact ⟨⟨x ∘ .inl, by simp [h, e]⟩, x ∘ .inr, by simp [h, e]⟩
-
 theorem cut_map [Fintype ι] (f : Matrix ι' ι Λ) : (o.cut p s).map (act f) = o.cut (f * p) s := by
   rw [cut, cut, AddSubgroup.map_map]; congr 1; exact AddMonoidHom.ext fun x => by simp
 

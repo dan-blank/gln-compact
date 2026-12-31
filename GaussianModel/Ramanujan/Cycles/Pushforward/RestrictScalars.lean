@@ -30,8 +30,6 @@ abbrev direct : X.Mod where
 
 variable {V}
 
-theorem mem_direct {g : X.G} {v : f.Direct V} : v ∈ (f.direct V).deg g ↔ f.ofDirect V v ∈ V.deg (f.deg g) := .rfl
-
 def toDirect (u : N →ₛₗ[f.ring] V) (m : ∀ g, ∀ n ∈ N.deg g, u n ∈ V.deg (f.deg g)) : N ⟶ f.direct V :=
   ⟨⟨⟨u, u.map_add⟩, u.map_smulₛₗ⟩, m _ _⟩
 

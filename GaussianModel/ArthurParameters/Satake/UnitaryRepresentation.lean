@@ -136,9 +136,6 @@ theorem wt (h : V.Maps W A) {a b} (ne : A a b ≠ 0) : W.wt a = V.wt b := C.dual
     simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc, e, f]; simp only [← Matrix.mul_assoc, e, f]
   simpa [V.lie, W.lie, mul_comm (A a b), ne, Cartan.dual, vecMul_transpose, mulVec] using congr($this a b)
 
-theorem torus (h : V.Maps W A) (g) : W.torus g * A = A * V.torus g := by
-  ext a b; by_cases z : A a b = 0; simp [DualRep.torus, z]; simp [DualRep.torus, h.wt z, mul_comm]
-
 theorem ext (p : V.Maps W A) (q : V.Maps W B) (h : ∀ X, W.Maps V X → (A * X).trace = (B * X).trace) : A = B :=
   sub_eq_zero.1 (trace_mul_conjTranspose_self_eq_zero_iff.1 (by rw [Matrix.sub_mul, trace_sub, h _ (p.sub q).adj, sub_self]))
 

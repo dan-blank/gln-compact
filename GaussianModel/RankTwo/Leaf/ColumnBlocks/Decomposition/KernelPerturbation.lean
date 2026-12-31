@@ -53,13 +53,6 @@ variable (w) in
 def Like (Θ ε : ℝ) (X X' : Samp K P) : Prop := 0 < Θ ∧ 0 ≤ ε ∧ ∃ q e, Covers X Θ q (lat X'.source) X'.kernel e ∧ Bdd e ∧ w e ≤ ε * w X'.rank ∧
   q * w X.rank ≤ (1 + ε) * w X'.rank
 
-theorem like_of_excMod [HasLim A] [HasLim B] (a : ∀ z, A z ≤ N) (b : ∀ z, B z ≤ N) (r : w.share A N ≤ (1 + ε) * w.share B N)
-    (h : (w fun z => excMod Θ (A z) (B z)) ≤ ε * w.share B N) (t : 0 < Θ := by positivity) (p : 0 ≤ ε := by positivity) : Like w Θ ε (sampledSystem₂ N A) (sampledSystem₂ N B) := by
-  refine ⟨t, p, _, fun z => excMod Θ (A z) (B z), .covers_of_sample_eq (N := N) (A := B) ⟨_, _, ⊥, .copy (S := .univ) (E := ⊤) rfl (by simp) (by simp) (Class.top _), by simp,
-    fun z => ?_⟩ (by simp), bdd_excMod .., by simpa, by simpa⟩
-  dsimp only [excMod]
-  rw [mul_div_cancel₀ _ t.ne', sup_comm (sub _), len_ball_sup (lat_mono (a z)) (b z) t.le]; simp [lat_inf_sub, a]
-
 variable (w) in
 structure Even (X : Samp K P) : Prop where
   hasRank : X.HasRank w (w X.rank)

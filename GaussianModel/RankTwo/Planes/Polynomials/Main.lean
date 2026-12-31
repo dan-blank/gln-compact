@@ -63,12 +63,6 @@ theorem Frame.exists_factor (F : Frame W Q') {c : τ → ℕ} (l : ∀ᶠ i in �
     rw [inside]; simp [e, Nat.mod_eq_of_lt, Nat.add_mul_div_left _ _ p.2.pos, Nat.div_eq_of_lt, Fin.ext_iff]
   · exact (not_not.1 (mt (outside _ u v) h)).trans (ite_eq_right (by simp only [← range]; tauto)).symm
 
-theorem Frame.exists_coarser (F : Frame W Q') {n} (w : ∀ᶠ i in τ.𝒰, Q' i = n * Q i) : ∃ G : Frame W Q, G.sites = F.sites ∧ G.Coarser F.toActs n := by
-  have w' := w.mono fun _ e => (e.trans (mul_comm ..)).symm
-  obtain ⟨G, s, h⟩ := F.exists_factor (Q := Q) (c := fun _ => n) (w'.mono fun _ => le_of_eq)
-    (tendsto_const_nhds.congr' (w'.mono fun i e => by simp [e, (Q'.pos i).ne']))
-  exact ⟨G, s, w, fun a e => (h a e).trans (F.act_congr e.kroneckerWithIdentity (w'.mono fun i e => by simp [kroneckerWithIdentity, e]))⟩
-
 variable (τ) in
 theorem exists_rounding : ∃ ν : ℝ → τ → ℕ, ∀ l > 0, (∀ i, ν l i ≤ l * τ.N i) ∧ (Width.N τ).Ratio (ν l) l ∧ ∀ n : ℕ, 0 < n → ∀ᶠ i in τ.𝒰, ν (n * l) i = n * ν l i := by
   obtain ⟨s, slow, small⟩ := τ.exists_slow fun k => τ.tendsto_N.eventually_ge_atTop (k * k.factorial)

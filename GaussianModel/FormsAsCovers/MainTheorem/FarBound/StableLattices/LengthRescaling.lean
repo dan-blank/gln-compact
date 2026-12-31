@@ -30,14 +30,6 @@ theorem type_scale (tame : Λ.IsTame A) (ω : G → Module.End P.V.R P.N) : (((P
     unfold pair; congr 1 <;> exact span_scale pos _]
   exact Ops.type_unit ((P.pair tame).ops ω)
 
-theorem Tight.scale {η} (h : P.Tight A η) : (P.scale t).Tight A (t * η) := by
-  refine ⟨mul_nonneg t.2 h.nonneg, ?_, fun Z z => ?_⟩ <;> simp only [span_scale pos, ENNReal.ofReal_mul t.coe_nonneg, ENNReal.ofReal_coe_nnreal]
-  exacts [mul_le_mul_right h.ker t, mul_le_mul_right (h.coker ⟨z.1, z.2, z.3⟩) t]
-
-theorem _root_.FormsAsCovers.Summit.Far.Wide.Fills.scale (h : Wide.Fills A P e) : Wide.Fills A (P.scale t) (t * e) := by
-  refine ⟨fun Z z => ?_, ?_⟩ <;> rw [span_scale pos]
-  exacts [mul_le_mul_right (h.row ⟨z.1, z.2, z.3⟩) t, mul_le_mul_right h.pure t]
-
 end Lat
 
 theorem dim_scale {G' V V' T} {X : Ops G V} {Y : Ops G V'} {U : Formula G'} (e : X.type = (t : ℝ) • Y.type) (j : G' → G) (m : Made T U) :

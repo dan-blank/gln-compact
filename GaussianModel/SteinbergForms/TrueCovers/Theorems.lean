@@ -11,12 +11,6 @@ instance : Actual.RankAtMost := ⟨fun h a => Definite.rank_le h a _⟩
 
 instance : Actual.HasCovers := Actual.hasCovers geometry
 
-theorem trueClaims : Statement.UnconditionalRiemannHypotheses := Actual.trueClaims claims
-
 theorem trueCovers : Statement.TrueCovers := Actual.trueCovers
-
-theorem trueRationalClaims : Statement.RationalGivenBaseChangeJacquetLanglands := Actual.trueRationalClaims
-
-theorem trueRationalCovers : Statement.TrueRationalCovers := Actual.trueRationalCovers
 
 end SteinbergForms.Final

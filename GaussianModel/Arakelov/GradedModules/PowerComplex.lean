@@ -142,10 +142,6 @@ theorem bijective_termMap : Bijective (x.termMap m T k a) := by
 theorem regular_term {W'} (h : T.Regular x W') (l : ∀ a ∈ W, k • m • x.unit + a ∈ W') : (x.term m T k).mod.Regular x W :=
   (Regular.congr _ fun _ _ _ => bijective_termMap).2 (.pi fun _ => h.twist l)
 
-theorem length_term (μ : Gauge Λ) : μ (x.term m T k a) ⊥ = (r + 1).choose k * T.length μ (k • m • x.unit + a) := by
-  rw [← μ.top_bot_subtype, μ.congr (.ofBijective _ bijective_termMap)]
-  exact (length_pi μ _).trans (by simp)
-
 theorem regular_zero (h : ∀ a, Subsingleton (T a)) : T.Regular x W := fun _ _ z _ => ⟨z, Subsingleton.elim ..⟩
 
 theorem regular_cycles {W'} {k : ℕ} (h : T.Regular x W') (l : ∀ a ∈ W, ∀ i, k ≤ i → i ≤ r + 1 → i • m • x.unit + a ∈ W')

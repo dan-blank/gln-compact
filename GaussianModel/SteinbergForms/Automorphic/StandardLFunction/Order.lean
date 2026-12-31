@@ -65,8 +65,6 @@ theorem emb_mat (x) : emb ι (mat ι x) = adeleAt v 1 • x := by
 
 theorem emb_mul (m x) : emb ι m * x = emb ι (m * mat ι x) := by rw [← mat_emb ι m, ← map_mul, emb_mat, emb_mat, smul_mul_assoc]
 theorem mul_emb (x m) : x * emb ι m = emb ι (mat ι x * m) := by rw [← mat_emb ι m, ← map_mul, emb_mat, emb_mat, mul_smul_comm]
-theorem smul_emb (r : Adele F) (m) : r • emb ι m = emb ι (ev v r • m) := by simp [Algebra.smul_def, mul_emb, -map_mul]
-
 theorem coords_emb (m i) : Alg.coords (emb ι m) i = adeleAt v (Alg.coords (equiv ι m) i) := by
   conv_lhs => rw [← mat_emb ι m, emb_mat]
   simp [adeleAt_mul, equiv_apply]
@@ -153,8 +151,6 @@ theorem isOpen_order : IsOpen (order f : Set AlgebraAdeles) := by
     (isOpen_integral.preimage ((continuous_apply i).comp Alg.coords.continuous)).mem_nhds (by simp)
   filter_upwards [(eventually_cofinite.1 (eventually_whole f)).eventually_all.2 fun v _ => eventually_all.2 (a v), eventually_all.2 b] with x a b
   refine mem_order.2 fun v h => by_contra fun ne => ne (a v (fun k => ne ((k h x).2 fun i => b i v)) h)
-
-theorem isClopen_order : IsClopen (order f : Set AlgebraAdeles) := ⟨(order f).toAddSubgroup.isClosed_of_isOpen (isOpen_order f), isOpen_order f⟩
 
 theorem isOpen_core : IsOpen (core f : Set AlgebraAdelesˣ) := Submonoid.isOpen_units (isOpen_order f)
 

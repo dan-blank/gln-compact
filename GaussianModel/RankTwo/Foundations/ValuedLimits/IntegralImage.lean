@@ -17,17 +17,6 @@ theorem sum_axis [Fintype ι] (a : L.Map ι κ) : ∑ i, (a.comp (axis i)).comp 
   classical
   ext; simp [axis, coord, Function.extend_def]
 
-theorem ext_axis {a b : L.Map ι κ} (h : ∀ i, a.comp (axis i) = b.comp (axis i)) : a = b := by
-  have := Fintype.ofFinite ι
-  rw [← sum_axis a]; simp only [h, sum_axis]
-
-theorem exists_columns (c : ι → L.Map Unit κ) : ∃ a : L.Map ι κ, (fun i => a.comp (axis i)) = c := by
-  have := Fintype.ofFinite ι
-  refine ⟨∑ i, (c i).comp (coord i), funext fun i => Lin.Map.ext fun u => ?_⟩
-  classical
-  rw [Lin.Map.comp_apply, Lin.Map.sum_apply, Finset.sum_eq_single i (fun j _ n => by simp [axis, coord, n.symm]) (by simp)]
-  simp [axis, coord, Function.extend_def]
-
 variable [Tensor L] (ϖ : Prevaluation L)
 
 def Integral (a : L.Map ι κ) : Prop := pol ϖ.val a ≤ 0

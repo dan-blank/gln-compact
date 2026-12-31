@@ -29,9 +29,6 @@ theorem d2_sq_le : d2 Y Y' ^ 2 ≤ g Y - g' Y - g Y' + g' Y' := by
 
 theorem d2_le (p : 0 ≤ ε) (l : g Y - g' Y - g Y' + g' Y' ≤ ε * d2 Y Y') : d2 Y Y' ≤ ε := by nlinarith [h.d2_sq_le h']
 
-theorem rise_le (l : g Y - g' Y - g Y' + g' Y' ≤ ε * d2 Y Y') : ‖Y'‖ ^ 2 - ‖Y‖ ^ 2 ≤ 2 * (g' Y - g Y) + ε ^ 2 := by
-  have := h'.le_rise h; rw [d2_comm] at this; linarith [sq_nonneg (ε - d2 Y Y')]
-
 theorem unique (e : ∀ y : L.SubspaceFlag, y.height ≠ ∞ → g y = g' y) : Y = Y' :=
   d2_eq_zero.1 (le_antisymm (h.d2_le h' le_rfl (by simp [e _ h.finite, e _ h'.finite])) (d2_nonneg ..))
 

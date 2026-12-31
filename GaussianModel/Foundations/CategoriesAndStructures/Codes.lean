@@ -116,8 +116,4 @@ theorem exists_code [HasCompletions] (h : IsCode π τ A) : ∃ (L : Lin) (_ : W
   obtain ⟨c, k⟩ := (k (0 : ℝ) ⟨h.constant, h.rank_one⟩).1.exists_code h
   exact ⟨L, _, c, _, k⟩
 
-theorem exists_ne_of_height {c : ℝ} (p : 0 < c) (h : ∀ z, c * Z.exp z ≤ height (A z)) : ∃ z z', A z ≠ A z' := by
-  obtain ⟨t, k⟩ := ((Real.tendsto_exp_atTop.const_mul_atTop p).eventually_gt_atTop (height (A 1))).exists
-  exact ⟨Z.real t, 1, fun e => k.not_ge (by simpa [e] using h (Z.real t))⟩
-
 end GaussianFoundations.Bridge

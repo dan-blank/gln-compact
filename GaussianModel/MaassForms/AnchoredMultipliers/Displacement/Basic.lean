@@ -106,35 +106,4 @@ theorem displacement_mix {θ : α → Fin R → Fin R → Graph Ω} (q : Q.In T.
   simp only [displacement, turn_eq_relImage]
   rw [← T.dist_mix_left (fun c => T.Off.relImage (t c) u) u, T.mix_relImage t fun _ => u, T.mix_const u, this]
 
-theorem displacement_tables {S : Set Site} {P : Fin R → Set Site} {T : Fin R → Partition Ω α} {Θ : Fin R → Graph Ω}
-    {X : Fin R → Fin R → α → Graph Ω} {d : ℝ} (q : Q.In (On S)) (u : On S U) (x : ∀ i j c, On S (X i j c)) (off : ∀ i, Disjoint (P i) S)
-    (apart : Pairwise fun i i' => Disjoint (P i) (P i')) (t : ∀ i, (T i).In (On (P i))) (p : ∀ i, IsPacking (Θ i)) (o : ∀ i, On (P i) (Θ i))
-    (h : ∀ c : Fin R → α, (displacement Q U fun i j => X i j (c i)) = d) :
-    (displacement Q U fun i j => turn (Θ i) ((T i).mix (X i j))) = d := by
-  let θ (s : Finset (Fin R)) (c : Fin R → α) i j := if i ∈ s then turn (Θ i) ((T i).mix (X i j)) else X i j (c i)
-  suffices ∀ s c, displacement Q U (θ s c) = d by simpa [θ] using this .univ fun i => (T i).exists_ne_bot.choose
-  intro s
-  induction s using Finset.induction with
-  | empty => simpa [θ] using h
-  | insert k s n ih =>
-    intro c
-    have on c i j : On (P k)ᶜ (θ s c i j) := by
-      unfold θ; split_ifs with m
-      · have d := apart (ne_of_mem_of_not_mem m n).symm
-        exact turn_mem _ (On.compl (o i) d) (((t i).subset d.subset_compl_left).mix fun _ => On.compl (x ..) (off k))
-      · exact On.compl (x ..) (off k)
-    have fix {ι : Type} [Finite ι] {Z : Ω.Sub ι} (z : On (P k)ᶜ Z) := turn_of_indep (p k) (On.indep_compl (o k) z)
-    have q π := On.compl (q π) (off k)
-    have u := On.compl u (off k)
-    obtain ⟨φ, e⟩ := exists_emb (p k)
-    have := displacement_mix (θ := fun a => θ s (Function.update c k a)) (fun π => (t k).off (q π)) ((t k).off u) fun _ _ _ => (t k).off (on ..)
-    simp only [ih, Partition.mean_const] at this
-    rw [← this, eq_comm, ← displacement_map φ (fun π => (e ..).trans (fix (q π))) ((e ..).trans (fix u))]
-    congr 1; funext i j
-    obtain rfl | ne := eq_or_ne i k
-    · simp [θ, n, e]
-    · have a a : θ s (Function.update c k a) i j = θ s c i j := by simp [θ, ne]
-      simp only [a, e, (T k).mix_const ((t k).off (on c i j)), fix (on c i j)]
-      simp [θ, ne]
-
 end Maass.Anchored.Displacement

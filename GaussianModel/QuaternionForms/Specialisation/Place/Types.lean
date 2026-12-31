@@ -38,8 +38,6 @@ theorem exists_residue : ∃ (F : Type) (_ : CField F) (j : F →ₒ E) (y : Spe
   obtain ⟨y, rfl⟩ := z.exists_map_eq j fun a m => r ▸ ⟨.mk a (z.entire_le m), rfl⟩
   exact ⟨F, _, j, y, rfl, fun b => let ⟨a, e⟩ := r.le ⟨b, rfl⟩; ⟨a, j.injective ((y.map_apply j).symm.trans e)⟩, by ext; simp [c, j.injective.eq_iff]⟩
 
-theorem type_comp_eq_comap (φ : L' →ₒ L) (h : ∀ c ∈ consts L', φ c ∈ consts L) {k} : (z.comp φ k).tp = z.tp.comap (Entire.map φ h) := by ext; simp
-
 theorem Place.rank_mono {z' : Special L E'} (l : z.finite ≤ z'.finite) (a : L) : ‖z a‖ ≤ ‖z' a‖ := by
   by_cases h : a ∈ z.finite
   · obtain ⟨b, m, q, -, r⟩ := z.exists_quasi h

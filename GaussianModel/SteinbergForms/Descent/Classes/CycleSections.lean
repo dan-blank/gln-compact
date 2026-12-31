@@ -211,9 +211,6 @@ theorem term_null (g : G) : (R.term Y).null (R.tuple M) id (fun _ => g) = R.emb 
 theorem term_hang : (R.term Y).hang ⟨R.tuple M, fun _ => α⟩ = R.term (Y.hang j α r.mem) := by
   rw [Cycle.Term.hang, term_top]; erw [R.term_null h r 1]; simp only [inv_one, Frame.translate_one]; rfl
 
-theorem term_next : (R.term Y).next ⟨R.tuple M, fun _ => α⟩ = R.term (Y.next j α r.mem) := by
-  rw [Cycle.Term.next]; erw [R.relations_term_eq_emb_diagonal h r 1]; simp [pow_unit, term, Cyc.Term.next]
-
 theorem term_pairing (k : Z.Valid j V) (s : Root F M Z.cell V) (g : G) :
     (R.term Y).pairing (R.term Z) (R.tuple M) id 1 id (fun _ => g) = Y.pairing j M g Z / M.unit := by
   rw [Cycle.Term.pairing, R.term_null k s]; erw [R.term_null h r 1]

@@ -169,9 +169,6 @@ variable (P : Poles ℓ r w ι)
 theorem vanishes_of_kills {D x} (n : Kills (P.jets F D) x) : P.Vanishes F 1 D x :=
   fun C => (n C).mono fun i n => by rw [Pi.one_apply, one_smul]; exact P.small_of_laurent F n
 
-theorem null_of_jets (h : IsLevel ℓ σ r) {D : Div ℓ} (l : w < D.mass) {x} (n : Kills (P.jets F D) x) : Null x :=
-  P.narrow F h.tendsto 1 D l x (fun i => P.degree_numerator F i _) (P.vanishes_of_kills F n)
-
 theorem exists_frame (h : IsLevel ℓ σ r) (p : 0 < w) (R : Chart ι) (n : 𝒜.top R ≠ ⊥) :
     ∃ T, Reduces F 𝒜 (P.coords F R) r 1 (fun i => (P.order i).degree) T ∧ T.width = w ∧ ∀ D, T.K D = 𝒜.ker R (Kills (P.jets F D)) := by
   obtain ⟨T, a, b, -⟩ := P.exists_reduces F 𝒜 R h p n (P.tendsto_degree h.tendsto) (by simp) (P.narrow F h.tendsto 1)

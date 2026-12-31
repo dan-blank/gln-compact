@@ -66,11 +66,6 @@ theorem uprod_mono (h : ∀ᶠ i in 𝒰, F i ≤ F' i) : uprod 𝒰 F ≤ uprod
 
 theorem image_udiag_le [Tensor L] [Complete L] (F : SubField L) : F.image (udiag 𝒰 L) ≤ F.upow 𝒰 := (gc _ _ _).2 (by simp)
 
-theorem ultrapower_inf_range_diagonal [Tensor L] [Complete L] (F : SubField L) : F.upow 𝒰 ⊓ (udiag 𝒰 L).range = F.image (udiag 𝒰 L) := by
-  ext ι _ Y; constructor
-  · rintro ⟨h, X, -, rfl⟩; exact ⟨X, subfieldUltrapower_udiag_iff.1 h, rfl⟩
-  · rintro ⟨X, h, rfl⟩; exact ⟨subfieldUltrapower_udiag_iff.2 h, SitedFieldEmbedding.range_self ..⟩
-
 theorem HasPackings.uprod (h : ∀ i, (k i).HasPackings) : (uprod 𝒰 k).HasPackings := fun ι _ _ => by
   choose Φ p m using fun i => h i ι
   obtain ⟨g, -, s⟩ := Nullstellensatz.exists_supported_copy Set.countable_empty Φ
@@ -165,9 +160,6 @@ theorem ext_ultralimit [Sited L] {σ τ : SitedFieldEmbedding (FieldUltraproduct
 theorem uprod_comp (τ : ∀ i, SitedFieldEmbedding (K' i) (K'' i)) : uprod 𝒰 (fun i => (τ i).comp (σ i)) = (uprod 𝒰 τ).comp (uprod 𝒰 σ) :=
   ext_ultralimit fun _ _ _ _ => by simp
 
-theorem uprod_congr {σ τ : ∀ i, SitedFieldEmbedding (K i) (K' i)} (h : ∀ᶠ i in 𝒰, σ i = τ i) : uprod 𝒰 σ = uprod 𝒰 τ :=
-  ext_ultralimit fun _ _ _ _ => by rw [uprod_ultralimit, uprod_ultralimit]; exact ultralimit_congr₄ (h.mono fun i e => by rw [e])
-
 @[simp] theorem uprod_comp_ultralimit [Sited L] (j : ∀ i, SitedFieldEmbedding L (K i)) : (uprod 𝒰 σ).comp (.ulim 𝒰 j) = .ulim 𝒰 fun i => (σ i).comp (j i) :=
   ext fun _ _ _ => by simp
 
@@ -183,13 +175,6 @@ variable (𝒰 K) in
   map_mul' σ τ := uprod_comp σ τ
 
 theorem _root_.Maass.HasLim.of_fEmb (h : HasLim fun i => σ i (X i)) : HasLim X := .of_imp (fun i => σ i (X i)) fun i _ => (σ i).on_iff.1
-
-theorem surjective_uprod {σ : ∀ i, SitedFieldEmbedding (K i) (K' i)} (h : ∀ i, (σ i).Surjective) : (uprod 𝒰 σ).Surjective := fun Z => by
-  obtain ⟨Y, s, rfl⟩ := exists_ultralimit_eq Z
-  choose X e using fun i => h i (Y i)
-  obtain rfl := funext e
-  have := s.of_fEmb σ
-  exact ⟨_, uprod_ultralimit σ X⟩
 
 theorem image_uprod [∀ i, Complete (K i)] (F : ∀ i, SubField (K i)) :
     (SubField.uprod 𝒰 F).image (uprod 𝒰 σ) = .uprod 𝒰 fun i => (F i).image (σ i) := by

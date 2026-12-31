@@ -92,43 +92,9 @@ theorem prod_snd (b : Subbundle F) : P.prod Q (fun p => F p.2) = Q F ⊓ P.base.
 theorem prod_tensor (b : Subbundle E) (b' : Subbundle F) : P.prod Q (fun p => tensor (E p.1) (F p.2)) = (P E).tens (Q F) := by
   ext; rw [← mem_toV, h.isProd.tensor_eq b b']; simp
 
-theorem map_fst [Q.Full] : (P.prod Q).map (·.1) = P := ext fun _ _ _ b => by simp [b, h.prod_fst]
-theorem map_snd [P.Full] : (P.prod Q).map (·.2) = Q := ext fun _ _ _ b => by simp [b, h.prod_snd]
-
 theorem prod_pres {G : X × Y → Submodule k (μ → k)} (b : Subbundle G) (e : Pres G) :
     P.prod Q G = (P.base ⊓ Q.base).pow μ ⊓ ((P e.E₁).tens (Q.base.pow e.κ) ⊔ (P.base.pow e.ι).tens (Q e.E₂)).scalarComap e.f := by
   ext; rw [← mem_toV, h.isProd.mem_pres b e]; simp [h.prod_base, mem_sup, Submodule.mem_sup]
-
-theorem prod_in (p : P.In K) (q : Q.In K) : (P.prod Q).In K := by
-  refine ⟨h.prod_base ▸ K.inf p.base q.base, ?_⟩
-  rintro (j | j)
-  · exact (h.prod_fst (.lineOf j)).symm.subst (motive := (K ·)) (K.inf (p.mem _) (K.pow q.base))
-  · exact (h.prod_snd (.lineOf j)).symm.subst (motive := (K ·)) (K.inf (q.mem _) (K.pow p.base))
-
-theorem map_left {φ : X → Z} (m : Morphism φ) : (P.map φ).Commute Q :=
-  ⟨fun c _ _ _ _ f _ _ a b e => by simpa [a, b] using h.left c f (m.pull a) (m.pull b) fun _ => e _, fun c => by simpa [c] using h.right (m.pull c)⟩
-
-theorem map_right {φ : Y → Z} (m : Morphism φ) : P.Commute (Q.map φ) := (h.symm.map_left m).symm
-
-theorem prod_map {Z' : Type} [Variety k Z'] {φ : X → Z} {ψ : Y → Z'} (m : Morphism φ) (m' : Morphism ψ) :
-    (P.map φ).prod (Q.map ψ) = (P.prod Q).map fun p => (φ p.1, ψ p.2) := by
-  refine ofLines_eq h.prod_base ?_
-  rintro (j | j) <;> simp only [Sum.elim_inl, Sum.elim_inr, map_lines]
-  exacts [h.prod_fst (m.pull (.lineOf j)), h.prod_snd (m'.pull (.lineOf j))]
-
-theorem prod_comm : Q.prod P = (P.prod Q).map fun p => (p.2, p.1) := by
-  refine ofLines_eq (h.prod_base.trans (inf_comm ..)) ?_
-  rintro (j | j) <;> rw [map_lines]
-  exacts [h.prod_snd (.lineOf j), h.prod_fst (.lineOf j)]
-
-theorem push_prod (φ : PHom K L') [φ.KeepsScalars k] (p : P.In K) (q : Q.In K) :
-    (P.push φ p).prod (Q.push φ q) = (P.prod Q).push φ (h.prod_in p q) := by
-  refine ofLines_eq (by simp [h.prod_base, p.base, q.base]) ?_
-  rintro (j | j)
-  · exact (congrArg (φ ·) (h.prod_fst (.lineOf j))).trans (by simp [p.mem, q.base, K.pow])
-  · exact (congrArg (φ ·) (h.prod_snd (.lineOf j))).trans (by simp [q.mem, p.base, K.pow])
-
-theorem hom_prod (φ : Hom L L') [φ.KeepsScalars k] : (P.hom φ).prod (Q.hom φ) = (P.prod Q).hom φ := h.push_prod ..
 
 end Commute
 
@@ -149,9 +115,6 @@ variable [Tensor L] [Siteless k L]
 
 omit [Ground k] [Siteless k L] in
 theorem symm (h : P.Separate Q) : Q.Separate P := fun _ _ _ _ E F => (h F E).symm
-
-theorem of_on {S T : Set Site} (p : P.In (On S)) (q : Q.In (On T)) (d : Disjoint S T) : P.Separate Q :=
-  fun _ _ _ _ E F => On.indep (p.mem E) (q.mem F) d
 
 theorem of_lines [P.Full] [Q.Full] (h : ∀ j l, Indep (P.lines j) (Q.lines l)) : P.Separate Q := fun _ _ _ _ E F =>
   In.mem (K := Apart (Q F)) ⟨by simp, fun j => Indep.symm (In.mem (K := Apart (P.lines j)) ⟨by simp, fun l => (h j l).symm⟩ F)⟩ E

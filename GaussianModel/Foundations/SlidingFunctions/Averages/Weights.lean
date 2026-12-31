@@ -35,8 +35,6 @@ private theorem support₂ {P Q R : Z → Prop} (h : ∃ ξ, ∀ ζ, ¬P ζ → 
 
 namespace Confined
 
-theorem of_zero (h : Confined f) (k : BddReal g) (l : ∀ ζ, f ζ = 0 → g ζ = 0) : Confined g := ⟨k, support₂ h.2 h.2 fun ζ _ => l ζ⟩
-
 @[fun_prop] theorem zero : Confined fun _ : Z => 0 := ⟨.const 0, by simp⟩
 @[fun_prop] theorem add (h : Confined f) (k : Confined g) : Confined fun ζ => f ζ + g ζ := ⟨h.1.add k.1, support₂ h.2 k.2⟩
 @[fun_prop] theorem sub (h : Confined f) (k : Confined g) : Confined fun ζ => f ζ - g ζ := ⟨h.1.sub k.1, support₂ h.2 k.2⟩

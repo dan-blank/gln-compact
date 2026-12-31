@@ -77,12 +77,6 @@ theorem lenShare_submodular (B : P → K.Mod ι) (X Y) (u : X ⊔ Y ≲ᵤ B := 
 theorem lenShare_sup_le (B : P → K.Mod ι) (X Y) (u : X ⊔ Y ≲ᵤ B := by within_all) : w.lenShare B (X ⊔ Y) ≤ w.lenShare B X + w.lenShare B Y := by
   linarith [w.lenShare_submodular B X Y, w.lenShare_nonneg B (X ⊓ Y)]
 
-theorem lenShare_finsetSup_le {α : Type*} (B : P → K.Mod ι) (s : Finset α) (Y : α → K.Mod ι) (u : s.sup Y ≲ᵤ B := by within_all) :
-    w.lenShare B (s.sup Y) ≤ ∑ a ∈ s, w.lenShare B (Y a) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s n h => rw [Finset.sup_cons] at u ⊢; grw [Finset.sum_cons, w.lenShare_sup_le B _ _, h (by within_all)]
-
 theorem lenShare_sup (B : P → K.Mod ι) (Y X) (u : Y ⊔ X ≲ᵤ B := by within_all) :
     w.lenShare B (Y ⊔ X) = w.lenShare B X + w.lenShare (fun z => B z ⊔ X) Y := by
   simp only [lenShare, ← map_add]
@@ -95,16 +89,6 @@ theorem lenShare_quot (l : X ≤ Y) (B : P → K.Mod ι) (u : Y ≲ᵤ B := by w
 
 theorem lenShare_quot_le (B : P → K.Mod ι) (Y X) (u : Y ≲ᵤ B := by within_all) : w.lenShare (fun z => B z ⊔ X) Y ≤ w.lenShare B Y :=
   w.lenShare_mono (fun _ => le_sup_left) le_rfl
-
-theorem lenShare_inf_le (B C : P → K.Mod ι) (Y) (u : Y ≲ᵤ B := by within_all) (v : Y ≲ᵤ C := by within_all) :
-    w.lenShare (fun z => B z ⊓ C z) Y ≤ w.lenShare B Y + w.lenShare C Y := by
-  simp only [lenShare, ← map_add]
-  exact w.mono (fun z => len_inf_le _ _ _ ((u.inf v).within z)) (bdd_len _ _ (u.inf v)) ((bdd_len _ B).add (bdd_len _ C))
-
-theorem lenShare_prod (B : P → K.Mod ι) (C : P → K.Mod κ) (Y Z) (u : Y ≲ᵤ B := by within_all) (v : Z ≲ᵤ C := by within_all) :
-    w.lenShare (fun z => (B z).prod (C z)) (Y.prod Z) = w.lenShare B Y + w.lenShare C Z := by
-  simp only [lenShare, ← map_add]
-  exact w.congr fun z => len_prod _ _ _ _ (u.within z) (v.within z)
 
 theorem lenShare_image (f : Mat κ ι) (B : P → K.Mod ι) (Y : K.Mod κ) (u : Y.map f ≲ᵤ B := by within_all) :
     w.lenShare B (Y.map f) = w.lenShare (fun z => (B z).comap f) Y := w.congr fun z => len_map _ _ _ (u.within z)

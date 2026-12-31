@@ -116,66 +116,10 @@ lemma _root_.FormsAsCovers.Infinity.Tail.Deg.shiftsSmoothingDegree_const (a : De
       convert IsHomogeneousSmoothing.mono (d := c + d) (j + i) ⟨φ.weight m.smooth, _, φ.spin.mul m.spin.choose_spec⟩ (a.mul b) using 2
       simp only [smul_mul_assoc, pow_add, mul_smul, mul_assoc]; rfl, .mono j φ (b.mul a)⟩
 
-lemma shiftsSmoothingDegree_conv {κ : Kernel n Ω} (round : κ.IsRound) : ShiftsSmoothingDegree 0 (conv κ) := .of fun c j φ B b => by
-  refine ⟨?_, b.mul_conv_induction κ (fun T => IsHomogeneousSmoothing (c + 0) fun R => (R : ℂ) ^ j • (mollify φ R * T R)) (by simp; exact .zero)
-    (fun _ _ s t => by simp only [Pi.add_apply, mul_add, smul_add]; exact s.add t) fun i q m A a => ?_⟩
-  · obtain ⟨ψ, e⟩ := φ.conv round; simp only [e]; exact .mono j ψ b.mono
-  · obtain ⟨ψ, e⟩ := φ.conv_weight round m.smooth.continuous m.spin.choose_spec
-    simp only [mul_smul_comm, smul_smul, ← pow_add, ← mul_assoc, e]; exact .mono _ ψ a.mono
-
-lemma shiftsSmoothingDegree_pow_smul_one (i : ℕ) : ShiftsSmoothingDegree i fun R : ℝ => ((R : ℂ) ^ i • 1 : FormOperator n) := .of fun c j φ B b => by
-  simpa [smul_smul, pow_add] using IsHomogeneousSmoothing.mono (d := c + i) (j + i) φ b.mono
-
 lemma ShiftsSmoothingDegree.sub (a : ShiftsSmoothingDegree d T) (b : ShiftsSmoothingDegree d U) : ShiftsSmoothingDegree d (T - U) := by
   convert a.add (Deg.one.neg.shiftsSmoothingDegree_const.mul b) using 1; ext1; simp [sub_eq_add_neg]
 
 lemma IsHomogeneousSmoothing.sub (a : IsHomogeneousSmoothing d T) (b : IsHomogeneousSmoothing d U) : IsHomogeneousSmoothing d (T - U) := by
   convert a.add (Deg.one.neg.shiftsSmoothingDegree_const.left b) using 1; ext1; simp [sub_eq_add_neg]
-
-lemma IsHomogeneousSmoothing.dilate (s : IsHomogeneousSmoothing d S) {r : ℝ} (h : r ≠ 0) : IsHomogeneousSmoothing d fun R => S (r * R) := by
-  induction s with
-  | mono j φ b =>
-    obtain ⟨ψ, e⟩ := φ.dilate h
-    convert IsHomogeneousSmoothing.mono j ψ (b.smul ((r : ℂ) ^ j)) using 2
-    simp only [e, mul_smul_comm]; push_cast; module
-  | zero => exact .zero
-  | add _ _ a b => exact a.add b
-
-lemma ShiftsSmoothingDegree.double (t : ShiftsSmoothingDegree d T) : ShiftsSmoothingDegree d fun R => T (2 * R) := fun c k S s l => by
-  simpa [Pi.mul_def] using (t c k _ (s.dilate (r := 2⁻¹) (by simp)) l).imp (·.dilate two_ne_zero) (·.dilate two_ne_zero)
-
-lemma shiftsSmoothingDegree_two_K0 : ShiftsSmoothingDegree 2 (K₀ (n := n)) := by
-  convert (shiftsSmoothingDegree_pow_smul_one 2).mul (k := 2) (((deg_gauge (n := n)).1.shiftsSmoothingDegree_const.mul (k := 0) (deg_lefschetz.shiftsSmoothingDegree_const.mul (k := 0) (shiftsSmoothingDegree_conv (κ := green n) (exists_green n).choose_spec.choose_spec.1))).mul (k := 0) deg_gauge.2.shiftsSmoothingDegree_const) using 1
-  ext1; simp only [K₀, Pi.mul_apply, smul_mul_assoc, one_mul]
-
-lemma shiftsSmoothingDegree_one_sub_hat_pow (i : ℕ) : ShiftsSmoothingDegree 0 fun R => (1 - hat (K₀ R) : FormOperator n) ^ i := by
-  have p := (deg_d₁ (n := n)).shiftsSmoothingDegree_const; have q := (deg_d₂ (n := n)).shiftsSmoothingDegree_const; have r := shiftsSmoothingDegree_two_K0 (n := n)
-  have : ShiftsSmoothingDegree 0 fun R => (1 - hat (K₀ R) : FormOperator n) := Deg.one.shiftsSmoothingDegree_const.sub (((((p.mul (k := -2) q).mul r).sub ((p.mul (k := 1) r).mul q)).add
-    ((q.mul (k := 1) r).mul p)).sub ((r.mul (k := 1) q).mul p))
-  induction i with
-  | zero => exact Deg.one.shiftsSmoothingDegree_const
-  | succ i h => exact h.mul this
-
-theorem spun_zero_P : IsHomogeneousSmoothing 0 (P (n := n)) := by
-  obtain ⟨φ, round, -, e⟩ := Newton.exists_step (n := n)
-  have m : IsHomogeneousSmoothing 0 (mollify φ) := by simpa using IsHomogeneousSmoothing.mono (d := 0) 0 ⟨φ, 0, spin_of_round round⟩ Deg.one
-  have this (i : ℕ) : IsHomogeneousSmoothing 0 fun R => (1 - hat (K₀ R)) ^ i - (1 - hat (K₀ R) - mollify φ R) ^ i := by
-    induction i with
-    | zero => simp only [pow_zero, sub_self]; exact .zero
-    | succ i h =>
-      convert ((shiftsSmoothingDegree_one_sub_hat_pow i).left (k := 0) m).add (((shiftsSmoothingDegree_one_sub_hat_pow 1).sub (U := mollify φ) (shiftsSmoothingDegree_conv round)).right h) using 1
-      ext1 R; simp only [Pi.add_apply, Pi.mul_apply, Pi.sub_apply, pow_succ _ i, pow_one]
-      generalize (1 - hat (K₀ R) : FormOperator n) = A; generalize (A - mollify φ R) ^ i = B; noncomm_ring
-  convert this (2 * n + 1) with R; rw [pow_of_raises (e R), sub_zero]; rfl
-
-theorem spun_two_homotopy : IsHomogeneousSmoothing 2 (Newton.S (n := n)) := by
-  have s (j : ℕ) : ShiftsSmoothingDegree 0 fun R => ∑ i ∈ range (j + 1), (1 - hat (K₀ R) : FormOperator n) ^ i := by
-    induction j with
-    | zero => simpa using shiftsSmoothingDegree_one_sub_hat_pow 0
-    | succ j h => simp only [sum_range_succ _ (j + 1)]; exact h.add (shiftsSmoothingDegree_one_sub_hat_pow (j + 1))
-  have k : ShiftsSmoothingDegree 2 (K (n := n)) := by
-    convert shiftsSmoothingDegree_two_K0.mul (k := 2) (s (2 * n)) using 1; ext1; simp only [Pi.mul_apply, K]
-  convert (k.double.right (k := 2) spun_zero_P).sub (k.left (spun_zero_P.dilate two_ne_zero)) using 1
-  ext1; simp only [Pi.sub_apply, Pi.mul_apply, Newton.S]
 
 end FormsAsCovers.Summit.Tempered.Leaf

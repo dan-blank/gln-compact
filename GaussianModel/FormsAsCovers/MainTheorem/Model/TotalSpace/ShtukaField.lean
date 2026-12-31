@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.CompositumCharts
-import GaussianModel.FormsAsCovers.Cover.Model.Main
+import GaussianModel.FormsAsCovers.Cover.Model.DegreeInvariance
+import GaussianModel.FormsAsCovers.Cover.Model.SectionAlgebra.Main
+import GaussianModel.FormsAsCovers.Period.Divisors.Main
 
 noncomputable section
 namespace FormsAsCovers.Summit.Total

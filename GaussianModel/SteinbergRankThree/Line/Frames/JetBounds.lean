@@ -203,28 +203,5 @@ theorem bounded_jets (D) : Bounded (P.jets F D) := by
   exact (P.jets_le F D).imp fun C h => h.mono fun i h p u => by
     simpa [Pi.norm_single] using h (Pi.single u 1) _ (fun b s _ => (F.coeff_le_gauss ..).trans (P.gauss_numerator_le F i b _)) p
 
-open Classical in
-theorem exists_rightInverse (h : IsLevel v σ r) {D : Div v} (l : D.mass < w) :
-    ∃ b : ∀ i, Matrix (ι i) (Slots (orders (r i) (σ.N i) D)) E, Bounded b ∧ ∀ᶠ i in σ.𝒰, P.jets F D i * b i = 1 := by
-  obtain ⟨A, e⟩ : ∃ A : Div v, A.mass = w + 1 := exists_profile_mass (Shift v) (by linarith [D.mass_nonneg])
-  obtain ⟨C, c⟩ := P.exists_determines F h.tendsto (D := D + A) le_self_add (.inr l) (by linarith [D.mass_add A, D.mass_nonneg])
-  obtain ⟨B, b⟩ := P.norm_le F
-  have : ∀ᶠ i in σ.𝒰, ∃ x : Slots (orders (r i) (σ.N i) D) → ι i → E, ∀ p, ‖x p‖ ≤ Real.exp ((B + C) * σ.N i) ∧ P.jets F D i *ᵥ x p = Pi.single p 1 := by
-    filter_upwards [c, b] with i c b
-    obtain ⟨z, ge, -, deg, c⟩ := c 1
-    rw [one_smul] at ge
-    let J : (ι i → E) →ₗ[E] Slots z → E := ((P.laurent F i).submatrix Subtype.val id).mulVecLin
-    have q (x) : ‖x‖ ≤ Real.exp ((B + C) * σ.N i) * ‖J x‖ := by
-      rw [add_mul, Real.exp_add, mul_assoc]
-      exact b x _ (by positivity) (c _ (P.degree_numerator F i x) _ (norm_nonneg _) (P.small_of_laurent F (norm_le_pi_norm (J x))))
-    choose x e using (J.injective_iff_surjective_of_finrank_eq_finrank (by simp [P.card_eq, deg])).1
-      ((injective_iff_map_eq_zero J).2 fun x e => by simpa [e] using q x)
-    let f (p : Slots (orders (r i) (σ.N i) D)) : Slots z := ⟨p, p.2.trans_le (ge _)⟩
-    exact ⟨fun p => x (Pi.single (f p) 1), fun p => ⟨(q _).trans (by simp [e, Pi.norm_single]),
-      funext fun s => (congrFun (e _) (f s)).trans (by simp [Pi.single_apply, f, Subtype.ext_iff])⟩⟩
-  obtain ⟨x, h⟩ := Filter.skolem.1 this
-  exact ⟨fun i => (Matrix.of (x i))ᵀ, ⟨_, h.mono fun i h u p => (norm_le_pi_norm _ u).trans (h p).1⟩,
-    h.mono fun i h => Matrix.ext fun s p => (congrFun (h p).2 s).trans (Pi.single_apply ..)⟩
-
 end Poles
 end SteinbergRankThree.Line

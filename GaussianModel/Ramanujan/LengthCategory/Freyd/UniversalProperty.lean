@@ -201,8 +201,6 @@ theorem isKernel_ker (X : Ker P) : IsKernel (P := P) ((Freyd.of (Ker P)).obj X) 
   ⟨_, _, X.unop.rel.unop, ⟨(isLimitForkMapOfIsLimit' (Freyd.of (Ker P)) _
     (CokernelCofork.IsColimit.ofπOp _ _ X.unop.isColimitπ)).conePointUniqueUpToIso (limit.isLimit _)⟩⟩
 
-theorem isKernel_of (Q : P) : IsKernel ((of P).obj Q) := isKernel_ker _
-
 theorem exists_resolution (A : Formula P) : ∃ (K₂ K₁ K₀ : Formula P) (i : K₂ ⟶ K₁) (d : K₁ ⟶ K₀) (p : K₀ ⟶ A) (a : i ≫ d = 0)
     (b : d ≫ p = 0), IsKernel K₂ ∧ IsKernel K₁ ∧ IsKernel K₀ ∧ Mono i ∧ (ShortComplex.mk _ _ a).Exact ∧
     (ShortComplex.mk _ _ b).Exact ∧ Epi p :=

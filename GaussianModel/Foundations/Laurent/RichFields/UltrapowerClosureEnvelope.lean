@@ -200,13 +200,4 @@ theorem _root_.GaussianFoundations.Laurent.exists_envelope : ∃ (E : Type) (_ :
 
 variable {F}
 
-theorem _root_.GaussianFoundations.Laurent.exists_closed_envelope (a : Galois.IsClosure (⊤ : SubField F) ⊤) :
-    ∃ (E : Type) (_ : OpField E) (_ : AlgClosed E) (_ : Envelope F E),
-      ∀ {Ω : Type} [Field Ω] {ω : Ω →+* Op F}, IsScalars ω → PerfectField Ω → PerfectField (Scalar E) := by
-  obtain ⟨E, _, V, h⟩ := exists_envelope F
-  refine ⟨_, _, inferInstance, V.closure a, fun s p => ?_⟩
-  have := h s p; have := scalar_integral (AlgClosure.galois E).isGalois
-  algebraize [(AlgClosure.emb E).scalar]
-  exact Algebra.IsAlgebraic.perfectField (K := Scalar E)
-
 end GaussianFoundations.Laurent.Envelope

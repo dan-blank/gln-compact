@@ -27,24 +27,11 @@ structure IsCopy (j : Y.C →ₒ L) (T : F →+* L) : Prop where
   smul (g : 𝔖) (x) : T (spare g • x) = spare g • T x
   const (c) : T (ev (emb Y.C F c)) = ev (j c)
 
-structure IsMean (j : Y.C →ₒ L) (T : F →+* L) : Prop extends IsCopy j T where
-  spans {α ι γ : Type} [Fintype α] [Fintype ι] [Fintype γ] {M : Matrix α ι F} {N : ℕ} {ω : ℝ} : 0 < N → Mean.Hall Y.C γ (range even) N ω M →
-    ∃ ξ : L, N * ‖ξ‖ ≤ 1 ∧ ω ≤ Mx.rk (M.map (T · * od ξ))
-
 theorem exists_copier (j : Y.C →ₒ L) : ∃ (𝕋 : EvenSiteBaseChange Y) (f : L →ₒ 𝕋.base.C), ∀ c, f (j c) = 𝕋.change.j c := by
   let alg := algebraAlong ℚ (j.comp (twice Y.K))
   obtain ⟨G, _, _, _, c, rfl⟩ := exists_change Y.Fn j
   exact ⟨⟨⟨L, G, Y.full.change.trans c⟩, c.trans ((Change.ultra _ _ late).trans (.ultra _ _ late)), fun _ => rfl, ((twice L).comp c.j).toRingHom, map_ev ((twice L).comp c.j),
     ((twice L).comp c.j).lies_iff.2⟩, twice L, fun _ => rfl⟩
-
-variable (Y F) in
-theorem exists_isMean [HasPoints Y.C F] : ∃ (𝕋 : EvenSiteBaseChange Y) (T : F →+* _), IsMean 𝕋.change.j T := by
-  obtain ⟨L, _, j, T, smul, const, gen⟩ := Mean.exists_mean Y.C F
-  obtain ⟨𝕋, f, e⟩ := exists_copier j
-  refine ⟨𝕋, f.toRingHom.comp T, ⟨fun g x => (congrArg f (smul g x)).trans (map_smul ..), fun a => (congrArg f (const a)).trans (e a ▸ map_ev ..)⟩, fun {_ _ _} _ _ _ M N ω p h => ?_⟩
-  obtain ⟨ξ, o, s, r⟩ := gen (M := M) (ω := ω) countable_empty p (by rwa [compl_empty, image_univ])
-  obtain ⟨ξ, rfl⟩ := exists_oddEmbedding_eq (s := ξ) (by simpa using lies_of_spare countable_empty o)
-  exact ⟨f ξ, by simpa using s, r.trans_eq ((Mx.rk_map (φ := f) f.rank_map _).symm.trans (congrArg _ (Matrix.ext fun _ _ => (map_mul f ..).trans (congrArg _ (map_oddEmbedding ..)))))⟩
 
 theorem exists_solution [Fintype α] [Fintype β] {n : ℕ} (s : α → Y.Fn) (B : Matrix β (α × Fin n) Y.C) {Λ ρ : ℝ} (z : 0 < Λ) (lt : n * Mx.rk B < Λ * ρ) :
     ∃ x : α → Y.C, (∀ b l, ∑ i, B b (i, l) * x i = 0) ∧ excess Y.C Λ (range s) ∅ ≤ ρ + ‖Free.comb s x‖ :=
@@ -71,23 +58,6 @@ theorem dim_map (a) : (A.map t).R.dim a = A.R.dim a := rk_map ..
 def Generates (A : Action G j) (h v : Deg H) (ω : ℝ) : Prop := ∀ ⦃ι : Type⦄ [Fintype ι] ⦃s : ι → Y.Ring⦄ ⦃N : ℕ⦄ ⦃Λ ρ : ℝ⦄, (∀ i, s i ∈ Y.all.sec v) → 0 < N → 0 < Λ →
   A.n h * (N * A.R.dim h) < Λ * ρ → ∃ ξ : L, N * ‖ξ‖ ≤ 1 ∧
     A.R.dim h * (excess Y.C Λ (range (Y.fn <| s ·)) ∅ - ρ) - ω ≤ Mx.rk (.of fun k (p : ι × _) => A.R.act h (h + v) (s p.1) k p.2 * od ξ)
-
-theorem generates (t : IsMean j T) (k : A.R.Kernels h v ω) (c : IsConvex v.1) : (A.map t.1).Generates h v ω := fun ι _ s N Λ ρ m pos z lt => by
-  rw [dim_map] at lt ⊢
-  have dim := A.R.dim_nonneg h
-  have ω0 : 0 ≤ ω := let ⟨_, m, u⟩ := Y.exists_central c; by linarith [k _ m u, A.R.rk_le_left (mem_step m h)]
-  have ρ0 : 0 < ρ := pos_of_mul_pos_right (lt.trans_le' (by positivity)) z.le
-  refine t.spans (γ := Fin (A.n h)) (M := .of fun k (p : ι × _) => A.R.act h (h + v) (s p.1) k p.2) pos fun β _ B o r => ?_
-  choose B' e using fun u p => exists_even (o u p)
-  obtain rfl : (Matrix.of B').map ev = B := Matrix.ext e
-  rw [rk_map] at r
-  obtain ⟨x, mem, big⟩ := exists_solution (Y.fn <| s ·) (.of B') z (lt.trans_le' (by
-    grw [r]; gcongr; nlinarith [excess_le_one (K := Y.C) (Λ := Λ) (S := range (Y.fn <| s ·)) (T := ∅)]))
-  obtain ⟨u, sec, val, eq⟩ := A.exists_comb (fun i => mem_step (m i) h) x
-  refine ⟨.of fun p l => if p.2 = l then ev (x p.1) else 0, Matrix.ext fun b l => ?_, le_trans (b := Mx.rk (A.R.act h (h + v) u)) ?_ (congrArg _ ?_).le⟩
-  · simpa [mul_apply, Fintype.sum_prod_type] using congrArg ev (mem b l)
-  · rw [← val] at big; nlinarith [A.le_rk k c (add_sub_cancel_left h v ▸ sec)]
-  · rw [eq]; ext; simp [mul_apply, Fintype.sum_prod_type, Matrix.sum_apply, apply_ite (emb Y.C F)]
 
 theorem Generates.map {A : Action G (emb Y.C F)} (k : A.Generates h v ω) : (A.map t).Generates h v ω := fun ι _ s N Λ ρ m pos z lt => by
   rw [dim_map] at lt ⊢

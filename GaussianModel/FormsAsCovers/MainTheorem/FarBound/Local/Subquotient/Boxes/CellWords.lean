@@ -90,14 +90,6 @@ variable (R : Reference S r D₀)
 
 abbrev bundle : Bundle S r D₀ := ⟨R.free.toSpace, R.rows⟩
 
-theorem reaches_self (area : R.free.u = σ * R.rows.u) : R.Reaches R.cross R.grid σ R.rows.u := by
-  obtain ⟨η, -, inv⟩ := R.inv
-  refine ⟨R.rows.pos, area, rfl, ⟨1, by simpa [R.cross.nonneg] using R.cross.z_nonneg⟩, _, S.mono (sub_le_sub_right R.cross.fast.2.2.2 _) R.mem,
-    ⟨⟨_, η, inv, (R.grid.central η).2.symm.trans inv⟩, rfl⟩, (R.grid.central · |>.2), fun n => .of_forall fun p => ⟨n + p, fun t a m => ?_⟩⟩
-  induction p with
-  | zero => simpa
-  | succ p h => simpa only [pow_succ', mul_assoc, (R.grid.central (_ * a)).2.eq] using! R.grid.mul h R.grid.mem.2
-
 theorem eventually_short (tame : R.cross.degrees.IsTame 𝓐) (pos : 0 < ε) : ∀ᶠ k : ℕ in atTop, ∀ ⦃L T⦄, R.free.mul L (R.free.row T 1) ≤ R.free.G.closure (R.free.mul 𝓐 (R.cross.hi R.bundle 0)) →
     R.free.G (R.free.mul L (R.free.row T 1)) ⊥ ≠ ∞ → ∀ᶠ n : ℕ in atTop, ∃ t ≥ k, R.free.G (R.free.mul L (R.free.row T n) ⊔ R.free.mul 𝓐 (R.rows.row (R.cross.poles r k + n • R.f)))
       (R.free.mul 𝓐 (R.rows.row (t • R.cross.A - k • R.cross.U))) ≤ .ofReal ((R.cross.width * R.rows.u + ε) * k * n) := by

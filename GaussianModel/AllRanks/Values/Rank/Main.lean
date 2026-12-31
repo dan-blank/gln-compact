@@ -92,36 +92,4 @@ theorem Setting.exists_usesOnly (two : 2 ≤ frank n) (m) {S : Finset (FarHeight
   obtain ⟨H, rfl | rfl⟩ := shape s i
   exacts [.second H, .first H]
 
-namespace Place
-
-open Toric Finset FarHeightComposite
-open Lower (cube)
-open Chow (of)
-
-theorem eventually_hasPlanar {𝓖 : Setting L n} {m} (r : ∀ s ∈ 𝓖.sights, s.UsesOnly m) {d : ℕ} (dim : 2 * frank n = d + 1) :
-    ∀ᶠ j : ℕ in atTop, HasPlaces 𝓖.numbers d (cube 𝓖.edge) (fun ψ => j * ψ.gauge j) fun c : {c : Chain n // c.IsFixed ∧ c.IsPlanar} => -c.1.val := by
-  obtain ⟨M, p, h⟩ := hasPlaces_units 𝓖.isUnits 𝓖.stable dim (Lower.isPolytope_cube _) (Lower.cube_nonneg _) (one_pos.trans_eq 𝓖.vol_cube.symm)
-    (val := fun c : {c : Chain n // c.IsFixed ∧ c.IsPlanar} => -c.1.val) (by simpa only [AddMonoidHom.neg_apply, neg_inj, Subtype.exists, exists_prop, and_assoc] using Value.hasPlanar 𝓖 r)
-  have size : ∀ s ∈ heights 𝓖.sights, ∀ᶠ j : ℕ in atTop, ∀ ψ, s.matrixSizes.Within (hyperfilter ℕ) (𝓖.u ψ) (j * ψ.gauge j / M) := forall_heights.2 fun s m => by
-    obtain ⟨i, C, -, w⟩ := s.ρ.size_of_gauge
-    exact (eventually_le_gauge (M * C) i).mono fun j l ψ ε e => Nat.hyperfilter_le_atTop <|
-      (𝓖.tracks ψ).within m (fun _ => (w _).mono ((le_div_iff₀' p).2 (mul_assoc M .. ▸ l ψ)) le_rfl) ε e
-  filter_upwards [(eventually_all_finset _).2 size] with j w
-  exact h _ (fun _ => mul_nonneg (by simp) (Test.gauge_nonneg ..)) fun ψ i => w _ (listed_mem i) ψ
-
-theorem seesPlanar (two : 2 ≤ frank n) (𝓖 : Setting L n) : ∃ k, ∀ φ : ℕ → Exponent n, Summable (fun i => (φ i).gauge k) →
-    ∃ C : ℝ, ∀ (ε : ℝ) (D : Val (Exponent n) → ℝ) (Δ : Fin (2 * frank n - 1) → Val (Exponent n) → ℝ), 0 < ε → IsToric D → (∀ j, IsPolytope (Δ j)) →
-      (∀ (c : Chain n) m, c.IsFixed → c.IsPlanar → c.HasMajorant φ m → -(ε * m) ≤ D c.val ∧ ∀ j, |Δ j c.val| ≤ m) →
-        -(C * ε) ≤ (numbers 𝓖).num (of D * ∏ j, of (Δ j)) := by
-  obtain ⟨𝓗, uses, -⟩ := Setting.exists_usesOnly (L := L) two (Classical.arbitrary _) (S := ∅) (by simp) Set.countable_empty
-  obtain ⟨r, pos, e⟩ := 𝓖.num_eq_smul two 𝓗
-  refine (eventually_hasPlanar uses (d := 2 * frank n - 1) (by omega)).exists.imp fun j B φ s => ?_
-  obtain ⟨C, h⟩ := B.sees_chains (s.mul_left _)
-  refine ⟨r * C, fun ε D Δ p a q l => ?_⟩
-  rw [numbers, Numbers.comap_num, e, LinearMap.smul_apply, smul_eq_mul, mul_assoc, ← mul_neg, mul_le_mul_iff_right₀ pos]
-  simpa only [map_mul, map_prod, Chow.map_of _ a, Chow.map_of _ (q _).toric] using
-    h ε _ _ p (a.comp (-.id _)) (fun i => (q i).comp (-.id _)) fun c u s => by simpa using l c.1 u c.2.1 c.2.2 (by simpa [Chain.HasMajorant] using s)
-
-end Place
-
 end Grand

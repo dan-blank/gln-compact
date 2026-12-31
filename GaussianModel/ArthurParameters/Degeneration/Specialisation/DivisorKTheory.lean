@@ -157,9 +157,5 @@ theorem moduleKClass_sheaf (o : R.Over y x) (I : Ideal (T c.1).stack.A) [(T c.1)
   obtain ⟨s, n, a, d, e⟩ := (immersion_sat (T c.1).θ).surj w h
   exact ⟨_, n, e ▸ Ideal.mem_map_of_mem _ ((mem ⟨_, a, d⟩).2 (e ▸ J.mul_mem_left _ m))⟩
 
-theorem moduleKClass_initial (o : R.Over y x) : moduleKClass _ (L.map.pull y.sheaf) = KGroup.of _ ((T c.1).stack.O.quot ((𝒦.chart c.2).initial x : Ideal (T c.1).stack.A)) :=
-  L.moduleKClass_sheaf o _ ((𝒦.chart c.2).leads x) le_rfl (fun z _ u _ m => ⟨1, z.ideal.one_notMem, (one_mul u).symm ▸ m⟩)
-    fun a => ⟨fun m => Chart.initial_le _ m, fun m => Ideal.subset_span ⟨_, a.mem, m⟩⟩
-
 end Leads
 end ArthurParameters.Cut.Special

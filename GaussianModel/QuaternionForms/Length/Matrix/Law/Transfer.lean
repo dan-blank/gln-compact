@@ -13,9 +13,6 @@ variable {A E E' ι κ μ ι' κ' σ : Type} [Ring A] [VField E] [VField E'] [Fi
 
 namespace MatrixLaw
 
-theorem lt_v_sum {S : Finset α} {f : α → E} (h : ∀ i ∈ S, s < v (f i)) : s < v (∑ i ∈ S, f i) :=
-  Finset.sum_induction f (s < v ·) (fun _ _ => lt_v_add) (by simp) h
-
 def Int (P : Packing e ι) : Prop := ∀ i, 0 ≤ v (P.inj i) ∧ 0 ≤ v (P.proj i)
 
 variable {P : Packing e ι} {Q : Packing e κ}
@@ -88,9 +85,7 @@ variable [DecidableEq σ] [Nonempty σ]
 
 theorem like_toOp (a : Matrix σ σ E) : Like a (toOp a) := by unfold toOp; exact ((exists_toOp E σ).choose_spec a).1
 theorem MatrixLaw.rk_toOp (a : Matrix σ σ E) : rk a = card σ * ‖toOp a‖ := by unfold toOp; exact ((exists_toOp E σ).choose_spec a).2.1
-theorem toOp_const {a : Matrix σ σ E} (h : ∀ i j, a i j ∈ consts E) : toOp a ∈ consts E := by unfold toOp; exact ((exists_toOp E σ).choose_spec a).2.2 h
 @[simp] theorem v_toOp (a : Matrix σ σ E) : v (toOp a) = Mx.v a := v_of_rks (by simp) (like_toOp a).rks
-theorem toOp_injective : Injective (toOp : Matrix σ σ E → E) := (injective_iff_map_eq_zero _).2 fun a h => by simpa [h] using rk_toOp a
 @[simp] theorem isUnit_toOp {a : Matrix σ σ E} : IsUnit (toOp a) ↔ IsUnit a := by simp [isUnit_iff_rank, isUnit_iff_rk, rk_toOp]
 
 theorem MatrixLaw.toOp_inverse (a : Matrix σ σ E) : toOp (Ring.inverse a) = Ring.inverse (toOp a) := by
@@ -130,17 +125,9 @@ theorem exists_mon [DecidableEq σ] : ∃ ρ : Matrix σ σ E →* E, ∀ a, Lik
 
 end MatrixLaw
 
-theorem tendsto_rks_atBot (a : Matrix ι κ E) : Tendsto (Mx.rks · a) atBot (𝓝 0) := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  simpa [rks_tr n] using (QuaternionForms.tendsto_rks_atBot (tr n a)).const_mul (n + 1 : ℝ)
-
 theorem tendsto_rks_atTop (a : Matrix ι κ E) : Tendsto (Mx.rks · a) atTop (𝓝 (rk a)) := by
   obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
   simpa [rks_tr n, rk_tr n] using (QuaternionForms.tendsto_rks_atTop (tr n a)).const_mul (n + 1 : ℝ)
-
-theorem tendsto_rks_right (s : ℝ) (a : Matrix ι κ E) : Tendsto (Mx.rks · a) (𝓝[≥] s) (𝓝 (Mx.rks s a)) := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  simpa [rks_tr n] using (QuaternionForms.tendsto_rks_right s (tr n a)).const_mul (n + 1 : ℝ)
 
 theorem Like.rk (h : Like a c) : rk a = card ι * ‖c‖ :=
   tendsto_nhds_unique (tendsto_rks_atTop a) (by simpa [h.rks] using (QuaternionForms.tendsto_rks_atTop c).const_mul (card ι : ℝ))
@@ -218,24 +205,8 @@ theorem Splits.rank_right (h : Mx.Splits s a q) : rk (q * a) = Mx.rks s a := by
   obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
   rw [rks_tr n, rk_tr n, tr_mul, (h.tr n).rank_right]
 
-theorem Splits.rank_first (h : Mx.Splits s a q) : rk (a * q * a) = Mx.rks s a := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  rw [rks_tr n, rk_tr n, tr_mul, tr_mul, (h.tr n).rank_first]
-
 theorem Splits.idem_left (h : Mx.Splits s a q) : a * q * (a * q) = a * q := by rw [Matrix.mul_assoc, ← Matrix.mul_assoc q, h.quasi]
 theorem Splits.idem_right (h : Mx.Splits s a q) : q * a * (q * a) = q * a := by rw [← Matrix.mul_assoc, h.quasi]
-
-theorem Splits.rks_first (h : Mx.Splits s a q) (r : ℝ) : Mx.rks r (a * q * a) = Mx.rks (min r s) a := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  simp only [rks_tr n, tr_mul, (h.tr n).rks_first]
-
-theorem Splits.rks_rest (h : Mx.Splits s a q) (r : ℝ) : Mx.rks r (a - a * q * a) = Mx.rks (max r s) a - Mx.rks s a := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  simp only [rks_tr n, tr_sub, tr_mul, (h.tr n).rks_rest, mul_sub]
-
-theorem exists_le_v_rank (s : ℝ) (a : Matrix ι κ E) : ∃ a', s ≤ Mx.v a' ∧ Mx.rks s a' = 0 ∧ rk (a - a') = Mx.rks s a :=
-  let ⟨_, h⟩ := exists_splits s a
-  ⟨_, h.rest, h.null, by simpa using h.rank_first⟩
 
 @[simp] theorem rks_map (φ : E →ᵥ E') : Mx.rks s (a.map φ) = Mx.rks s a := by
   obtain ⟨q, h⟩ := exists_splits s a
@@ -258,17 +229,6 @@ theorem MatrixLaw.rks_pack' {P : Packing e ι} {Q : Packing e κ} (p : Int P) (q
 
 omit [Fintype ι] in
 theorem MatrixLaw.int_incl {e : 𝒪 E} (P : Packing e ι) : Int (P.map (𝒪.incl E)) := by simp [MatrixLaw.Int]
-
-theorem rks_pack {e : 𝒪 E} (P : Packing e ι) (Q : Packing e κ) (h : e ⫫ a) (s : ℝ) :
-    rks s (pack (P.map (𝒪.incl E)) (Q.map (𝒪.incl E)) a) = ‖(e : E)‖ * Mx.rks s a := rks_pack' (int_incl P) (int_incl Q) (NHom.apart _ h) s
-
-theorem poleAt_pack {e : 𝒪 E} (P : Packing e ι) (Q : Packing e κ) (h : e ⫫ a) (s : ℝ) :
-    poleAt s (pack (P.map (𝒪.incl E)) (Q.map (𝒪.incl E)) a) = .ofReal ‖(e : E)‖ * Mx.poleAt s a := by
-  simp only [poleAt, Mx.poleAt, rks_pack P Q h, ENNReal.ofReal_mul (norm_nonneg _), lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-
-theorem v_pack {e : 𝒪 E} (P : Packing e ι) (Q : Packing e κ) (h : e ⫫ a) (n : e ≠ 0) : v (pack (P.map (𝒪.incl E)) (Q.map (𝒪.incl E)) a) = Mx.v a := by
-  have n : ‖(e : E)‖ ≠ 0 := fun h => n (𝒪.ext (norm_eq_zero.1 h))
-  exact v_of_rks (inv_ne_zero n) fun s => by rw [rks_pack P Q h, inv_mul_cancel_left₀ n]
 
 theorem like_pack {e : 𝒪 E} {P : Packing e ι} (f : P.Full) (Q : Packing e κ) (h : e ⫫ a) : Like a (pack (P.map (𝒪.incl E)) (Q.map (𝒪.incl E)) a) :=
   ⟨fun s => by rw [rks_pack' (int_incl P) (int_incl Q) (NHom.apart _ h), ← mul_assoc, rank_full (f.map _), one_mul]⟩

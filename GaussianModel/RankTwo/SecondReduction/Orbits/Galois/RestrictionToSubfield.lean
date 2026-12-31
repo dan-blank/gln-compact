@@ -147,13 +147,5 @@ variable (X : Marked 𝓛) (f : ∀ g z, N (X.fn g z)) (j : ∀ g m θ, N (X.jet
   continuous_fn := by simpa only [N.toLin.dist_eq (f ..) (f ..)] using X.continuous_fn
   continuous_jets m := N.toLin.continuous (fun _ => j ..) (X.continuous_jets m)
 
-theorem incl_jet (g m) : N.incl ((h.marked X f j).jet g m) = X.jet g m := by simp [Marked.jet, j]
-
-theorem hasDegrees {n} (k : X.HasDegrees n) : (h.marked X f j).HasDegrees n :=
-  fun η p v M => (k η p v M).mono fun _ k => h.nearly (by simpa [f] using k)
-
-theorem shortOf (Y o g) : (h.marked X f j).shortOf Y o g = X.shortOf (N.incl Y) o g :=
-  (N.incl.excess_hom_eq ..).symm.trans (by simp only [Marked.shortOf, Lax.map_pow, Hom.map_sup, incl_jet, h.steps.incl_zeros])
-
 end Within
 end RankTwoForms.Leaf

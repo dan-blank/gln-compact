@@ -86,8 +86,6 @@ theorem deg_super (h : Fam.Fin t Y) (h' : Fam.Fin t Y') : Fam.deg t Y + Fam.deg 
   classical simpa [add_comm] using deg_kfibre (1 : Matrix ι ι k) h h'
 
 theorem deg_le_deg_scalarMap (f : Matrix κ ι k) (h : Fam.Fin t Y) : Fam.deg t Y ≤ Fam.deg t (Y.scalarMap₂ f) := neg_le_neg (ENNReal.toReal_mono h (height_scalarMap_le ..))
-theorem le_deg_kcomap (f : Matrix ι κ k) (h : Fam.Fin t Y) : Fam.deg t Y ≤ Fam.deg t (Y.scalarComap f) := neg_le_neg (ENNReal.toReal_mono h (height_kcomap_le ..))
-
 theorem height_kcomap {f : Matrix ι κ k} (l : Y ≤ scalarMap₂ f ⊤) : height t (Y.scalarComap f) = height t Y :=
   (height_kcomap_le ..).antisymm (by simpa [scalarMap_scalarComap, l] using height_scalarMap_le t (Y.scalarComap f) f)
 

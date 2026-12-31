@@ -139,14 +139,6 @@ theorem PullbackFormula.exists_bounded (Φ : PullbackFormula Z pr f σ) : ∃ H�
     have := size_nonneg h E; have : 0 ≤ ‖E‖ := size_polar E ▸ size_nonneg ..
     grw [le_abs_self (tsum _), ← size_polar, size_le am.nef dom, ← mul_assoc, small]
 
-theorem PullbackFormula.exists_natural (Φ : PullbackFormula Z pr f σ) (ξ : Tests.Poly P) : ∀ᶠ H in polars P, ∀ {X : Summit.Model P d} (Y : X.Over) {z W : Deg H},
-    W.1 = Z → IsConvex z.1 → 0 ≤ z.1 → SeesOnly Y z (sharp pr) → ∃ t : Generic.Test (Y.all.axes H),
-      (∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], Sums Y z Φ.1 ξ (t (R := R))) ∧ ∀ (b : ℕ) ⦃h⦄, IsAmple (Y.all.rich H) h → IsNatural (Y.all.rich H) (kind Y z (b • W)) h t := by
-  obtain ⟨H₀, cH, _, k⟩ := Φ.exists_bounded d
-  filter_upwards [k, polars_mem (Tests.Space.mem_div (Y := whole P) cH)] with H k m X Y z W a b c e
-  obtain ⟨⟨K, one, dom⟩, β, t⟩ := And.intro ((eventually_ge_atTop 1).and ((IsAmple.polar (A := Y.all.rich H)).eventually ⟨H₀, m⟩)).exists (exists_isTest Y H ξ)
-  exact (k Y a b c e (ρ := K) one dom.2 t).imp fun _ => .imp_right And.right
-
 variable (d) in
 open Infinity.True.Finite in
 theorem PullbackFormula.sums_special (Φ : PullbackFormula Z pr f σ) (special : IsSpecial D N pr) : ∀ᶠ H in polars P, ∀ {X : Summit.Model P d} {Y : X.Over} {z : Deg H},

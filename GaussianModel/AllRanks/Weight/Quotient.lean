@@ -115,10 +115,6 @@ theorem tendsto_rksQuot (X) (a : E) : Tendsto (rksQuot · X a) atTop (𝓝 (exc 
   obtain ⟨p, h⟩ := exists_projAlong X
   simpa [h.rksQuot, h.rank_mul] using tendsto_rks_atTop (p * a)
 
-theorem tendsto_rksQuot_right (s : ℝ) (X) (a : E) : Tendsto (rksQuot · X a) (𝓝[≥] s) (𝓝 (rksQuot s X a)) := by
-  obtain ⟨p, h⟩ := exists_projAlong X
-  simpa [h.rksQuot] using tendsto_rks_right s (p * a)
-
 @[simp] theorem rksQuot_smul (g : 𝔖) : rksQuot s (g • X) (g • a) = rksQuot s X a := by
   obtain ⟨p, h⟩ := exists_projAlong X
   rw [h.rksQuot, (h.smul g).rksQuot, ← smul_mul', rks_smul]

@@ -199,17 +199,6 @@ theorem Length.norm_le {g K w c} (h : F.Length l pt x (m + 1) w c) (M : F.Maps l
     rw [map_add]
     exact (norm_add_le_of_le p q).trans (by rw [← add_mul]; exact mul_le_mul_of_nonneg_right le (pow_pos F.K_pos _).le)
 
-theorem Concave.norm_le_length {Z} (z : F.Concave Z) {ι} [Fintype ι] (a : ι → ℝ) (u : ι → Fin (m + 1) → P → ℝ) {c} (p : 0 ≤ c)
-    (tame : ∀ j i, u j i ∈ F.Tame) (h : ∀ U : Ultrafilter P, (∀ᶠ p in U, 0 < Z p) → ∃ (pt : P → Point n) (x : _) (k : ι → Fin (m + 1) → Fn n),
-      F.LeafAt (F.near Z U) pt x ∧ (∀ j i, F.Reads (F.near Z U) pt (u j i) (k j i)) ∧
-      F.Length (F.near Z U) pt x (m + 1) (∑ j, a j • hessProd (k j) x) c) :
-    ∀ᶠ T in F.theories, ∀ b χ, T.IsTest (T.LiesOn Z) b χ →
-      T.IsTest (T.LiesOn Z) (c * F.K ^ (m + 1) * b * 4 ^ F.C) (T.op (∑ j, a j • ∏ i, X (u j i)) χ) := by
-  refine z.norm_le (sum_mem fun j _ => F.polys.smul_mem (prod_mem fun i _ => X_mem (tame j i)) _) (mul_nonneg p (pow_pos F.K_pos _).le) fun U m => ?_
-  obtain ⟨pt, x, k, leaf, r, len⟩ := h U m
-  obtain ⟨M⟩ := leaf.nonempty_maps (g := 0) (t := 0) tendsto_const_nhds (by simp) zero_le_one (by simpa using semi_zero 1 one_pos)
-  simpa only [map_sum, map_smul, M.computes (r _)] using len.norm_le M
-
 end Setup
 
 end FormsAsCovers.Infinity.Norm

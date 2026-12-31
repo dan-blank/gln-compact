@@ -1,1 +1,1 @@
-import GaussianModel.QuaternionForms.Zeros.Series.GenericPointLaw
+import GaussianModel.QuaternionForms.Zeros.Series.Fibre

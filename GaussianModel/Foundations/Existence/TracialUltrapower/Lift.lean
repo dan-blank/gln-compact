@@ -75,21 +75,5 @@ theorem exists_between (lo : algebraMap ℝ N' p ≤ x) (hi : x ≤ algebraMap �
   have := (m n).2.1
   exact ⟨IsVonNeumannSubalgebra.cfc _ (m n).1, algebraMap_le_cfc _ _ _ (by simp), cfc_le_algebraMap _ _ _ (by simp [l])⟩
 
-theorem exists_isProj (p : IsStarProjection x) : ∃ a, u.Lim a x ∧ ∀ n, a n ∈ alg S ∧ IsStarProjection (a n) := by
-  obtain ⟨a, h, m⟩ := u.exists_selfAdjoint m p.2
-  have e (f : ℝ → ℝ) (k : Continuous f) (z : f 0 = 0) (o : f 1 = 1) : u.Lim (fun n => cfc f (a n)) x := by
-    convert h.cfc (fun n => (m n).2.1) f
-    refine (cfc_id ℝ x p.2).symm.trans (cfc_congr fun t m => ?_)
-    obtain rfl | rfl := p.1.spectrum_subset ℝ m <;> simp [z, o]
-  have f := e (fun t => max (2 * t - 1) 0) (by fun_prop) (by simp) (by norm_num)
-  have g := e (fun t => min (2 * t) 1) (by fun_prop) (by simp) (by simp)
-  have k := u.lim_spec fun n => (isProj_supp (cfc (fun t : ℝ => max (2 * t - 1) 0) (a n))).norm_le
-  refine ⟨_, ?_, fun n => ⟨supp_mem (IsVonNeumannSubalgebra.cfc (fun t => max (2 * t - 1) 0) (m n).1), isProj_supp _⟩⟩
-  have e₁ := (k.mul f).eq f (by simp)
-  have e₂ := (g.mul k).eq (Lim.one.mul k) (.of_forall fun n => mul_supp_eq.2 (by
-    rw [one_mul, ← cfc_mul ..]; exact cfc_congr fun _ _ => by grind))
-  convert k
-  simpa [p.2.star_eq, (k.isProj (by simp [isProj_supp])).2.star_eq, e₂] using congrArg star e₁.symm
-
 end Ultrapower
 end GaussianFoundations.Existence

@@ -100,9 +100,6 @@ theorem exact_right (h : A ⊓ ker d ⊑ A.map d) (k : ker d ⊑ range d) : Acyc
   refine (almost_comap.2 (h.left (by rw [map_comap_eq, inf_comm]; exact inf_le_inf_left _ z)) : A.comap d ⊑ comap d _).trans ?_
   rw [comap_map_eq]; exact (almost_of_le le_sup_right).sup (k.right le_sup_left)
 
-theorem exact_left (h : ker d ⊑ range d) (k : Acyclic d A) : A ⊓ ker d ⊑ A.map d :=
-  (h.inf_left A).trans (by simpa [map_comap_eq, inf_comm, Submodule.map_sup, le_ker_iff_map.1 z] using Almost.map k d)
-
 theorem exact_middle (h : A ⊓ ker d ⊑ A.map d) (k : Acyclic d A) : ker d ⊑ range d := by
   refine ((Almost.left k (ker_le_comap d)).inf (.refl _)).trans ?_
   rw [sup_inf_assoc_of_le _ z]; exact (Almost.refl _).sup (h.right map_le_range)

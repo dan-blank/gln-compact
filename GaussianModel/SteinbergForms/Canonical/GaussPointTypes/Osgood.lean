@@ -18,9 +18,6 @@ def ample : Filter Z where
 theorem tendsto_ample {f : Z → Z'} (c : Continuous f) (o : IsOpenMap f) : Tendsto f (ample Z) (ample Z') :=
   fun _ h => (Dense.preimage h o).mono (preimage_interior_subset_interior_preimage c)
 
-theorem exists_of_ample {α : Type} {f : α → Z} {p : Z → Prop} (d : DenseRange f) (h : ∀ᶠ z in ample Z, p z) [Nonempty Z] : ∃ a, p (f a) :=
-  (d.exists_mem_open isOpen_interior (Dense.nonempty h)).imp fun _ m => interior_subset m
-
 variable [BaireSpace Z]
 
 theorem osgood {J : Type} (g : G ∈ residual Z) {f : J → Z → ℝ} (s : ℕ → Set J) (c : ∀ n, ∀ j ∈ s n, ContinuousOn (f j) G) (e : 0 < ε)

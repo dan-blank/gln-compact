@@ -159,14 +159,6 @@ theorem dim_le_of_eventually (l : Y ≤ N.lat) (h : ∀ ε > 0, ∀ᶠ i in 𝒰
   e.dim_le_of_hullLe l <| e.hullLe_of_eventually l fun ε p => (h _ (half_pos p)).mono fun i ⟨J, j, w, s, g, n⟩ =>
     ⟨J, j, w, by rw [lenShare_cond]; linarith, by linarith [mul_pos p (e.pos i)]⟩
 
-theorem dim_le_of_lenHull (l : Y ≤ N.lat) (h : ∀ Λ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰,
-    𝓢.w.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) ≤ (c + ε) * (κ i * 𝓢.w (N.familySample i).rank)) : 𝓢.dim 𝒰 κ N Y m 0 ≤ c :=
-  e.dim_le_of_hullLe l (by simpa only [HullLe, lenHull_cond_points (l _)])
-
-theorem dim_le_of_gaussHull (l : Y ≤ N.lat) (h : ∀ Λ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰,
-    𝓢.g.lenHull (Λ * κ i) (Y i) (vanish (N.lat i) (N.kernel i) fun _ => k) ≤ (c + ε) * (κ i * 𝓢.w (N.familySample i).rank)) : 𝓢.dim 𝒰 κ N Y 0 k ≤ c :=
-  e.dim_le_of_hullLe l (by simpa only [HullLe, lenHull_cond_gauss (l _)])
-
 end Scaled
 end Surface
 end RankTwoForms.Component

@@ -29,10 +29,6 @@ def ofInt : SmallDir n C X K where
     refine sum_le_sum fun i _ => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun σ => ?_
     grw [← norm_le_pi_norm t i]; simp [Algebra.smul_def, ← Rat.norm_cast_real]
 
-theorem site_ofInt (t) : (ofInt K α c x h).site t = (∑ i, t i * α i : ℚ) := by simp [ofInt, Fintype.linearCombination_apply, Algebra.smul_def]
-
-theorem int_mem (m : ℤ) : (m : K) ∈ (ofInt K α c x h).members := ⟨m, rfl⟩
-
 end Grand.SmallDir
 
 namespace Grand.SmallDir

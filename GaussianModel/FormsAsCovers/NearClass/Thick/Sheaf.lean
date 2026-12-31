@@ -61,22 +61,4 @@ theorem thickOn_complex (E : Lift.Sheaf 𝔽 R) : ThickOn K γ E.complex := by
     (Lift.Filtered.good E.exact ⟨_, nef _ m'⟩) (mono _) (by have := E.finite ⟨_, nef _ m⟩; rwa [← E.full_sec] at this))]
   exact (le_abs_self _).trans (single_le_sum (f := fun n : ℕ => |(res _ E.complex).obj.chi (n • 𝔸.h + _)|) (by simp) (mem_range_succ_iff.2 k))
 
-theorem isSlight [Grand.FineAxes 𝔸] {s : Scale r} (one : 1 ≤ s.v) {ν : Grand.PolyFun G →ₗ[ℝ] ℝ}
-    (standard : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], ∃ σ : Stability (𝔸.Mod R), Standard s σ)
-    (small : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R] (M : (thickSheaves R K reg γ).Ob),
-      2 * s.C * |ν (hilbert (IsomorphismClass.out M.1)) - ∑ n, (s.coef n).re * hilbert (IsomorphismClass.out M.1) (n.1 • 𝔸.h)| ≤ (thickSheaves R K reg γ).mass M) :
-    Lift.IsSlight 𝔽 s ν := fun R _ _ _ => (standard R).imp fun σ st => by
-  have mild : IsMild σ := by
-    have := (st.turns_twist (n := -1) (by simpa)).below.mono (show s.ε ≤ π / 8 by linarith [two_le_pi, s.le])
-    rwa [neg_one_zsmul] at this
-  have p := one_pos.trans_le s.one_le_C
-  refine ⟨st, ThickOn K γ, fun M => ν (hilbert M) - (σ.Z M).re, ⟨isTriClass_thick,
-    fun θ M => Thick.cuts K.toAmple (fun _ => rfl) mild p.le (fun M => ⟨st.mass_le M, st.norm_le M⟩) (σ.cuts θ M),
-    fun t _ _ _ => by simp only [hilbert_additive t, σ.additive t, map_add, Complex.add_re]; ring, fun {M} h => ?_⟩,
-    fun E => ⟨thickOn_complex K reg nef unit pos E, by rw [add_sub_cancel, E.hilbert_complex]⟩⟩
-  have := (small R (thickObject reg h)).trans ((mass_thickObject h).trans_le (st.norm_le M))
-  rw [show hilbert (ob M).out = hilbert M from hilbert_additive.iso (outIso M),
-    show ∑ n, (s.coef n).re * hilbert M (n.1 • 𝔸.h) = (σ.Z M).re by simp [st.Z_eq, coe_hilbert]] at this
-  exact le_of_mul_le_mul_left (by linarith) p
-
 end FormsAsCovers.Near

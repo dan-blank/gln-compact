@@ -25,22 +25,6 @@ theorem Below.mono (h : Below X t u) (pos : 0 ≤ u) (c : ℝ) (le : v ≤ c •
 
 theorem Below.trans : Below X t u → Below X u v → Below X t v | ⟨r, a⟩, ⟨s, b⟩ => ⟨r * s, ((Cancel.effective_nsmul a s).add b).mono (by rw [nsmul_sub, mul_nsmul, sub_add_sub_cancel])⟩
 
-theorem Cone.hasWalls (𝒞 : Cone P) {V} (band : -V ∈ 𝒞.1) {good : ∀ H : (convex P).Convex, Deg H → Prop}
-    (late : ∀ A ∈ 𝒞.1, ∀ᶠ H in Fibres.polars P, ∀ ⦃Z : Deg H⦄ ⦃c : ℝ⦄, Cvx (c • A - Z.1) → good H Z) : HasWalls 𝒞 V⁺ good := fun K m c c0 => by
-  have plus {V} (m : -V ∈ 𝒞.1) : -V + V⁺ ∈ 𝒞.1 := by rw [posPart_def, add_sup, neg_add_cancel, add_zero]; exact 𝒞.sup (zero_mem _) m
-  have first := 𝒞.smul (c := c) (plus m); have second := 𝒞.smul (c := c) m
-  have each : ∀ u ∈ ({V⁺ ⊓ c • K⁺, c • K⁺, V⁺} : Set _), ∃ A ∈ 𝒞.1, A + u ∈ 𝒞.1 := by
-    rintro _ (rfl | rfl | rfl)
-    exacts [⟨_, 𝒞.sup (add_mem (plus band) second) (add_mem band first), 𝒞.congr (add_mem (plus band) first) (funext fun _ => by dsimp; clear * -; grind)⟩,
-      ⟨_, second, 𝒞.congr first⟩, ⟨_, band, plus band⟩]
-  choose! A mem sum using each
-  obtain ⟨S, eq⟩ := (Set.toFinite {V⁺ ⊓ c • K⁺, c • K⁺, V⁺}).exists_finset
-  have all {T} (sub : T ⊆ S) := 𝒞.1.sum_mem fun u i => add_mem (mem u ((eq u).1 (sub i))) (sum u ((eq u).1 (sub i)))
-  classical
-  refine ⟨_, fun u i => ?_, fun _ m => late _ (add_mem m (all subset_rfl))⟩
-  rw [← Finset.sum_erase_add _ _ ((eq u).2 i)]
-  exact ⟨𝒞.nef (𝒞.congr (add_mem (all (S.erase_subset u)) (add_mem (sum u i) (sum u i)))), 𝒞.nef (𝒞.congr (add_mem (all (S.erase_subset u)) (add_mem (mem u i) (mem u i))))⟩
-
 variable (C) in
 abbrev Sinks (u : C.T.P → ℝ) : Prop := (C.T.ballBase C.target.square.full).Descends u
 

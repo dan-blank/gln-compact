@@ -34,11 +34,6 @@ theorem mul_le_gain (a : S ≤ S' ⊔ multiples c) (b : U ≤ multiples π) : S 
   obtain ⟨y, rfl⟩ := b m
   exact ⟨x * y, by simp [smul_smul, mul_comm]⟩
 
-theorem pow_le_mod (a : S ≤ S' ⊔ multiples c) (n : ℕ) : S ^ n ≤ S' ^ n ⊔ multiples c := by
-  induction n with
-  | zero => exact le_sup_left
-  | succ n h => exact mul_le_mod h a
-
 theorem adjoin_le_mod {A : Subalgebra R O} (h : S ≤ A.toSubmodule ⊔ multiples c) : (adjoin R (S : Set O)).toSubmodule ≤ A.toSubmodule ⊔ multiples c := by
   intro x m
   induction m using adjoin_induction with

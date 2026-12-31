@@ -17,14 +17,6 @@ open Robustness.Exact (off)
 
 variable {P K ι κ : Type} [Grand.Limit.Divisors P] [GaussianFoundations.Laurent.OpField K] [Fintype κ] [DecidableEq κ] {d n : ℕ} {𝕏 : Summit.Model P d} {H : (convex P).Convex} {a b c : Deg H} {η δ ε m : ℝ}
 
-theorem clear_sub {W} {Z : κ → GrMod (𝕏.self.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)} (e : W ⟶ Strong.piMod Z) (inj : Function.Injective (e.app (a + c)).hom) (cv : Cvx (b - a))
-    (l : ∀ w : Fin (d + 1) → _, Products.Lat.Divides 𝕏.self w ↑(b - a) (d • (b - a).1) → ∑ l, kos Rk (Z l) (𝕏.self.all.cen (b - a) <| w ·) (b - a) (a + c) ≤ .ofReal η) : Clear (W.twist c) a b η := by
-  obtain ⟨w, chart, -⟩ := 𝕏.self.all.params cv
-  refine ⟨(𝕏.self.all.of (b - a) <| w ·), fun _ => Tests.Filtration.of_mem .., le_trans ?_ ((StrongRankDescent.socle_le_kos (a := a + c) (b := b + c) (𝕏.self.all.cen (b - a) <| w ·) (by simp) (by module)).trans
-    ((Robustness.Compare.kos_pi Z fun _ => Tests.Filtration.of_mem ..).trans (l w (Products.Spans.divides_of_isChart _ chart))))⟩
-  apply Robustness.Link.gauge_le Rk (e.app (a + c)).hom
-  exact fun v k => ⟨(Submodule.mem_iInf _).2 fun i => (Products.Rough.hom_act e _ v).symm.trans ((congrArg _ ((Submodule.mem_iInf _).1 k i)).trans (map_zero _)), fun z => inj (z.trans (map_zero _).symm)⟩
-
 theorem serene_of_pow_dvd_ramDeg [NeZero d] {𝕋 : Summit.Near.EvenSiteBaseChange 𝕏.self} {χ 𝒯 𝓞 h W} {T : Pairs.Leaf H 𝕋 χ} (k : T.IsTorsionReduced 𝒯 𝓞 h n (.ofReal η)) {Γ : Bed H 𝕋}
     (odd : ∃ ι, Γ.R.IsRowMatrixModel T.V ι ∧ ∀ a, Weak.ample H a → Weak.Invariant ((T.Y.row a).map (ι a))) (finite : ∀ a, Cvx a → elen (T.V.obj a) ≠ ⊤)
     (kills : ∀ a, Cvx a → Cvx (a + W) → T.V.act a (a + W) (𝕏.self.all.of W 1) = 0) (pos : 0 ≤ η ∧ 0 ≤ m) (size : Rk (T.Y.row 0) (T.X.row 0) ≤ .ofReal m) :

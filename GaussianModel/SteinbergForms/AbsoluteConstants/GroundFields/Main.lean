@@ -96,13 +96,4 @@ theorem divisibleScales.big : Tendsto PNat.val divisibleScales atTop :=
 theorem divisibleScales.stable : Tendsto (· * 8) divisibleScales divisibleScales :=
   (basis.tendsto_iff basis).2 fun n _ => ⟨n, trivial, fun _ d => Dvd.dvd.mul_right d _⟩
 
-theorem exists_groundField (𝓔 : Constants.Enlargement N k K) (abs : AbsoluteOver 𝓔.base) {F : Type} [Field F] [NumberField F] (i : F →+* Qbar)
-    (φ : F →+* Cl) {r : Set (RankTest K)} (c : r.Countable) :
-    ∃ S : O.Stretch, (∀ n : ℕ+, ∀ᶠ t in S.𝒯, n ∣ S.e t) ∧ ∀ ⦃𝒱 : Ultrafilter ℕ⦄, (𝒱 : Filter ℕ) ≤ atTop → ∀ ⦃s : Set (RankTest S.L)⦄, s.Countable →
-      ∃ (𝔊 : GroundField S 𝒱) (𝓒 : 𝔊.Enlarged 𝓔), KeepsRanks (fun Y => 𝓒.point Y) r ∧ KeepsRanks (fun Y => 𝔊.point Y) s ∧ 𝔊.deep.num.comp i = φ := by
-  obtain ⟨S, t, h⟩ := exists_groundField_along 𝓔 abs i (exists_prime φ).choose_spec c divisibleScales.big divisibleScales.stable
-  refine ⟨S, fun n => t (divisibleScales.dvd n), fun 𝒱 free s c => ?_⟩
-  obtain ⟨𝔊, 𝓒, a, b, e, -⟩ := h free c (fun _ => ∅) (by simp)
-  exact ⟨𝔊, 𝓒, a, b, e⟩
-
 end SteinbergForms

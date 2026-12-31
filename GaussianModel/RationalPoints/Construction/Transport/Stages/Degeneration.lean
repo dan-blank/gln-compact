@@ -84,8 +84,6 @@ theorem weight_eq : (h.scene.stages n).weight j = S.weight n j.1 * Nat.card (S.s
 theorem sites_eq : h.scene.stages.sites = S.stages.sites := rfl
 theorem vars_eq' (j : S.J n) : (S.stages n j).vars = (S.seat n j.1).whole.vars := rfl
 theorem stages_probe_eq_whole_probe (j : S.J n) : (S.stages n j).probe = (S.seat n j.1).whole.probe := rfl
-theorem hi_le' (j : S.J n) : (S.stages n j).hi ≤ (S.seat n j.1).whole.hi := (S.seat n j.1).step_mono j.2.2
-
 theorem on_part : On S.sites ((S.seat n j.1).part j.2) := Class.pack _ (S.on n j.1) (Class.pi _ fun w => On.mono ((h.seat n j.1).parted j.2 w).on S.subset)
 
 theorem fills (m) : Flat.Fills (fun j : {j : h.scene.J n // j.1 = m} => (h.scene.stages n j.1).lo ⊓ (S.seat n m).whole.hi)

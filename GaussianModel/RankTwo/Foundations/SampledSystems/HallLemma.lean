@@ -63,12 +63,6 @@ theorem generates (A : P → K.Sub Unit) [w.IsMeanExchangeable A] (a : ∀ z, On
 theorem eventually_min_lt_exc_add {Z : K.Sub Unit} (a : On S Z) (e : 0 < ε) : ∀ᶠ G in l, min r (exc N Z) < exc G Z + ε :=
   (h.generates (.dirac ()) (fun _ => Z) (fun _ => a) e).mono fun _ k => sub_lt_iff_lt_add'.1 (abs_lt.1 k).2
 
-theorem hull_le {Z : K.Sub Unit} (o : On S Z) (c : exc N Z ≤ r) (e : 0 < ε) :
-    ∀ᶠ G in l, ∀ (w : Weight P) A Λ, 0 ≤ Λ → w.hull Λ N A ≤ w.hull Λ G A + Λ * w.share A Z + ε := by
-  filter_upwards [h.mem, h.eventually_min_lt_exc_add o e] with G g k w A Λ p
-  rw [min_eq_right c] at k
-  linarith [w.hull_le_add_excess Λ N (Z ⊔ G) A, exc_sup_eq_sub_of_le g.1 Z, w.hull_sup_le Z G A p, w.hull_le_mul Λ Z A]
-
 end IsGeneral
 
 theorem Samp.exists_general [IsRich K] (X : Samp K P) (w : Weight P) [X.HasMeanExchangeableKernel w] (lo : 0 ≤ r) (hi : r ≤ X.size) (e : 0 < ε) :

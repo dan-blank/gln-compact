@@ -113,16 +113,6 @@ theorem exists_norm_jetPull_le (h : IsFn 𝕜 φ) (ρ) : ∃ C : ℕ, ∀ z ∈ 
   rw [Finset.prod_pow_eq_pow_sum, ← Finsupp.degree_eq_sum, ← pow_mul]
   gcongr; exacts [Jet.one_le_ell, e.2.le]
 
-theorem ordinary_jetMul [IsOrder o] (a : IsFn 𝕜 f) (z) : Ordinary fun i => jetMul (o i) z f := by
-  obtain ⟨ρ, m⟩ := exists_region z
-  obtain ⟨n, b⟩ := a.exists_bound
-  obtain ⟨C, c⟩ := IsOrder.exists_pow_le o (n * (ρ + 1) + (ρ + 1))
-  obtain ⟨k, h, l⟩ := ((Coef.eventually_has z).and (eventually_ge_atTop 𝕜)).exists
-  refine ⟨⟨C, c.mono fun i c u v => le_trans ?_ c⟩, k, .of_forall fun i => jetMul_mem (a.mono l) h⟩
-  refine (norm_jetMul_le (B := ℓ ^ (n * (ρ + 1))) a (fun y m => mod_cast b ρ y m) m u v).trans ?_
-  rw [← pow_add, add_mul (n * _)]
-  exact pow_le_pow_right₀ Jet.one_le_ell (Nat.add_le_add_right (Nat.le_mul_of_pos_right _ (Nat.zero_lt_of_lt u.2)) _)
-
 theorem ordinary_jetPull [IsOrder o] (h : IsFn 𝕜 φ) (z) : Ordinary fun i => jetPull (o i) φ z := by
   obtain ⟨ρ, m⟩ := exists_region z
   obtain ⟨n, b⟩ := exists_norm_jetPull_le h ρ

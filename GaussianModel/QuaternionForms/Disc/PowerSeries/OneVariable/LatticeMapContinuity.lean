@@ -83,12 +83,6 @@ theorem tendsto_pow [VComplete E] {a : 𝒪 E} (h : ∀ x : ℕ → 𝒪 E, (∀
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le g
   simpa [pow_add] using (dist_mul_right (a ^ N 0) 0 (a ^ n)).trans (by simpa [z, y] using b : _ ≤ ε)
 
-theorem rem_X_pow {B : Type} [Ring B] [DecidableEq κ] {K : RIdeal B⟦X⟧} {p : κ → B} {b} (h : IsBasisMod C K p b) (n : ℕ) (f) :
-    h.rem (X ^ n * f) = h.matrix X ^ n *ᵥ h.rem f := by
-  induction n with
-  | zero => simp
-  | succ n k => simp [pow_succ', mul_assoc, rem_X_mul, k]
-
 theorem tendsto_rem [VComplete E] {K : RIdeal (𝒪 E)⟦X⟧} {p : κ → 𝒪 E} {b} (h : IsBasisMod C K p b) {α : Type} {l : Filter α} {n : α → ℕ}
     (t : Tendsto n l atTop) (f : α → (𝒪 E)⟦X⟧) (m) : Tendsto (fun i => h.rem (X ^ n i * f i) m) l (𝓝 0) := by
   classical

@@ -204,13 +204,6 @@ open HomologicalComplex in
 @[reassoc] theorem toTwist_of : (𝔸.toTwist R x g).app ((𝔸.of R).obj M) ≫ (𝔸.twistOf R g).hom.app M = (𝔸.of R).map ((toTwistF 𝒜 _ x g).app M) :=
   (toTwist_Q_assoc ..).trans (((𝔸.Q R).map_comp ..).symm.trans ((𝔸.Q R).congr_map (to_single_hom_ext rfl)))
 
-theorem center_Q : (𝔸.center R x).app ((𝔸.Q R).obj K) = (𝔸.Q R).map (((centerF 𝒜 _ x).mapHomologicalComplex _).app K) := by
-  have := Model.id.strict .id ((centerF 𝒜 _ x).mapHomologicalComplex _) (.refl ((𝔸.Q R).obj K))
-  rw [Model.id_on] at this
-  exact (Category.comp_id _).symm.trans (this.trans (Category.id_comp _))
-
-theorem center_of : (𝔸.center R x).app ((𝔸.of R).obj M) = (𝔸.of R).map ((centerF 𝒜 _ x).app M) :=
-  (𝔸.center_Q R x ((single _ _ 0).obj M)).trans ((𝔸.Q R).congr_map (HomologicalComplex.to_single_hom_ext rfl))
 end
 
 section

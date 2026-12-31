@@ -8,16 +8,12 @@ variable {K K' K'' : Lin} [Tensor K] [Tensor K'] [Tensor K''] {A A' : Type} {S :
 
 @[simp] theorem config_sites (t ν) : (p.config x t ν).sites = (x (p.degree + t)).sites := rfl
 
-theorem config_map (j : SitedFieldEmbedding K K') (t ν) : (p.map j).config (x.map j) t ν = (p.config x t ν).map j := rfl
-
 theorem config_push (e : A → A') (x : Family K A') (t ν) : (p.push e).config x t ν = p.config (x.comap e) t ν :=
   Config.ext rfl (funext fun a => by cases a <;> rfl)
 
 @[simp] theorem map_map (j : SitedFieldEmbedding K K') (j' : SitedFieldEmbedding K' K'') : (p.map j).map j' = p.map (j'.comp j) := rfl
 
 @[simp] theorem map_id : p.map (.id K) = p := rfl
-
-theorem map_push (j : SitedFieldEmbedding K K') (e : A → A') : (p.push e).map j = (p.map j).push e := rfl
 
 variable {p} in
 theorem In.mono {P Q : Class K} (h : p.In P) (l : P ≤ Q) : p.In Q := ⟨fun a => l (h.mark a), fun V => l (h.label V)⟩

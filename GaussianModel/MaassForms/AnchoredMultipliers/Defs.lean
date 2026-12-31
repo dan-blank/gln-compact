@@ -126,16 +126,6 @@ structure Sheaves (r : Request V α β) (H ε : ℝ) where
 
 attribute [instance] Sheaves.finite
 
-structure Substitution (z w w' : V) (a b : ℝ) (l : Filter (SubspaceOperator Ω)) : Prop extends Degeneration 𝔊.Rational l where
-  fix {ι : Type} [Finite ι] {X : Ω.Sub ι} : 𝔊.Rational X → 𝔊.Dep {z}ᶜ X → ∀ᶠ φ in l, φ ι X = X
-  dep {ι : Type} [Finite ι] {X : Ω.Sub ι} {A} : 𝔊.Rational X → 𝔊.Dep A X → ∀ᶠ φ in l, 𝔊.Dep (A \ {z} ∪ {w, w'}) (φ ι X)
-  rational {ι : Type} [Finite ι] {X : Ω.Sub ι} : 𝔊.Rational X → ∀ᶠ φ in l, 𝔊.Rational (φ ι X)
-  far {ι : Type} [Finite ι] {X : Ω.Sub ι} {ζ} : 𝔊.Rational X → Short ζ → ζ z = 0 → ζ w = 0 → ζ w' = 0 → ∀ᶠ φ in l, 𝔊.form (φ ι X) ζ ≤ 𝔊.form X ζ
-  near {ι : Type} [Finite ι] {X : Ω.Sub ι} (s t : ℝ) : 𝔊.Rational X →
-    ∀ᶠ φ in l, 𝔊.form (φ ι X) (s • axis w + t • axis w') ≤ 𝔊.form X (s • axis w + t • axis w' + (a * s + b * t) • axis z)
-
-def HasSubstitutions : Prop := ∀ z w w' a b, z ≠ w → z ≠ w' → w ≠ w' → ∃ l, 𝔊.Substitution z w w' a b l
-
 structure Descent (t : ℝ) (l : Filter (SubspaceOperator Ω)) : Prop extends Degeneration 𝔊.Rational l where
   unmixed {ι : Type} [Finite ι] {X : Ω.Sub ι} : 𝔊.small X → 𝔊.Rational X → Unmixed kind (𝔊.form X)
   fix {ι : Type} [Finite ι] {X : Ω.Sub ι} : 𝔊.small X → ∀ᶠ φ in l, φ ι X = X
@@ -154,22 +144,6 @@ def toRows (kind : A → Bool) (j : J) (ρ : A → J) : Renamings fun v : J × A
 
 @[simp] theorem toRows_apply (j : J) (ρ : A → J) (v) : (toRows kind j ρ).1 v = (swap j (ρ v.2) v.1, v.2) := rfl
 
-namespace Geometry
-variable (𝔊 : Geometry Ω fun v : J × A => kind v.2)
-
-def table (j : J) {m : ℕ} (Q : Partition Ω (A → Fin m)) (e : Fin m → J) (X : Ω.Sub ι) : Ω.Sub ι :=
-  Q.mix fun c => 𝔊.rename (toRows kind j (e ∘ c)) X
-
-def FewPoints (j : J) (G : β → Ω.Sub (Unit ⊕ Unit)) (m : ℕ) (δ : ℝ) : Prop :=
-  ∀ e e' : Fin m → J, (Sum.elim e e').Injective → (∀ c, e c ≠ j ∧ e' c ≠ j) → ∀ S : Set Site, S.Countable → (∀ b, On S (G b)) →
-    ∃ (Q : Partition Ω (A → Fin m)) (Θ : Ω.Sub (Unit ⊕ Unit)), (∀ c c', rk (Q c) = rk (Q c')) ∧ Q.In (On Sᶜ) ∧ IsPacking Θ ∧ On Sᶜ Θ ∧
-      ∀ b, dist (turn Θ (𝔊.table j Q e (G b))) (𝔊.table j Q e' (G b)) ≤ δ
-
-def HasSmoothing (C : ℕ) : Prop := ∀ (H : ℝ), 2 ≤ H → Fintype.card A ≤ H → ∀ (j : J) (α β : Type) [Finite α] [Finite β] (r : Request (J × A) α β),
-  r.Within {v | v.1 = j} H → ∀ ε ∈ Set.Icc (0 : ℝ) 1, 𝔊.Sheaves r H ε →
-    ∃ (𝒮 : 𝔊.Sheaves r (H ^ C) (ε + H⁻¹)) (n : ℕ), 2 ^ n ≤ H ^ C ∧ 𝔊.FewPoints j 𝒮.G (2 ^ n) H⁻¹
-
-end Geometry
 end Rows
 
 end Maass.Anchored

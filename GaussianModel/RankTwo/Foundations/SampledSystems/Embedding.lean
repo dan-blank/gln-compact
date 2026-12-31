@@ -8,18 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Nullstel
 
 variable {K K' : Lin} {P ι : Type} [Finite ι] {Λ : ℝ} (w : Weight P)
 
-theorem Weight.tendsto_minimiser_left [Ranked K] [Complete K] (N : K.Sub ι) (A : P → K.Sub ι) (p : 0 < Λ) :
-    Tendsto (w.minimiser · N A) (𝓝[<] Λ) (𝓝 (w.minimiser Λ N A)) := by
-  have e : ∀ᶠ t in 𝓝[<] Λ, t ∈ Set.Ioo 0 Λ := Ioo_mem_nhdsLT p
-  have t : Tendsto (w.minimiser · N A) (𝓝[<] Λ) (𝓝 (⨅ t : Set.Ioo 0 Λ, w.minimiser t N A)) := tendsto_iInf_of_eventually
-    (fun t => Eventually.mono (Ioo_mem_nhdsLT t.2.2) fun _ s => w.minimiser_anti N A s.1.le t.2.1.le) (e.mono fun t m => iInf_le_of_le ⟨t, m⟩ le_rfl)
-  have l := le_iInf fun t : Set.Ioo 0 Λ => w.minimiser_anti N A t.2.2.le t.2.1.le
-  generalize ⨅ t : Set.Ioo 0 Λ, w.minimiser t N A = J at t l
-  rwa [l.antisymm (IsMinimiser.le_minimiser ⟨le_of_tendsto' t (by simp), ?_⟩)]
-  have c : Continuous fun p : ℝ × K.Sub ι => exc N p.2 + p.1 * w.share A p.2 := by fun_prop
-  have := (c.tendsto (Λ, J)).comp ((tendsto_id.mono_left nhdsWithin_le_nhds).prodMk_nhds t)
-  exact tendsto_nhds_unique_of_eventuallyEq this (((w.continuous_hull N A).tendsto Λ).mono_left nhdsWithin_le_nhds) (e.mono fun t m => (w.isMinimiser t N A m.1.le).eq)
-
 section
 variable [Sited K] [Sited K'] [Complete K] [Complete K'] (σ : SitedFieldEmbedding K K')
 
@@ -68,14 +56,6 @@ theorem IsMinimiser.emb {J} (h : w.IsMinimiser Λ N A J) (σ : SitedFieldEmbeddi
   ⟨σ.mono h.le, by simp [l, h.eq]⟩
 
 @[simp] theorem deficit_emb (l : 0 ≤ Λ := by positivity) : w.deficit Λ (σ N) (fun z => σ (A z)) = w.deficit Λ N A := by simp [deficit, l]
-
-theorem emb_minimiser (l : 0 ≤ Λ := by positivity) : σ (w.minimiser Λ N A) = w.minimiser Λ (σ N) fun z => σ (A z) := by
-  obtain rfl | p := l.eq_or_lt
-  · simp
-  refine ((w.isMinimiser Λ N A).emb σ).le_minimiser.antisymm (ge_of_tendsto ((σ.continuous.tendsto _).comp (w.tendsto_minimiser_left N A p)) ?_)
-  filter_upwards [Ioo_mem_nhdsLT p] with t ⟨a, b⟩ using ((w.isMinimiser t N A).emb σ).le_of_lt (w.isMinimiser Λ _ _) b le_rfl fun _ => le_rfl
-
-theorem emb_relations : σ (w.relations N A) = w.relations (σ N) fun z => σ (A z) := by simp [relations, emb_minimiser]
 
 end Weight
 end

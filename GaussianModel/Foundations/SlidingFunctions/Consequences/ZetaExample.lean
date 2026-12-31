@@ -7,36 +7,6 @@ open Systems hiding frobAt
 open Filter MeasureTheory Asymptotics Polynomial
 open scoped Convolution
 
-theorem exists_window : ∃ η, IsWindow η := by
-  let β : ContDiffBump (0 : ℝ) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
-  let b (x) := 2 * β.normed volume x
-  have s := contDiff_const (c := (2 : ℝ)).mul (β.contDiff_normed (μ := volume) (n := ⊤))
-  have k : HasCompactSupport b := β.hasCompactSupport_normed.mul_left
-  have even (x) : b (-x) = b x := congrArg (2 * ·) (β.normed_neg x)
-  have n (x) : 0 ≤ b x := mul_nonneg zero_le_two (β.nonneg_normed x)
-  have c : Continuous b := s.continuous
-  have int {f : ℝ → ℝ} (h : Continuous f) : Integrable fun x => b x * f x := (c.mul h).integrable_of_hasCompactSupport k.mul_right
-  have sq (γ) : cosine (b ⋆ b) γ = cosine b γ ^ 2 := by
-    have C := int (f := fun x => Real.cos (γ * x)) (by fun_prop)
-    have S := int (f := fun x => Real.sin (γ * x)) (by fun_prop)
-    have odd := integral_neg_eq_self (fun x => b x * Real.sin (γ * x)) volume
-    simp only [even, mul_neg, Real.sin_neg, integral_neg, neg_eq_self] at odd
-    have := integral_sub (C.integrable_convolution (.lsmul ℝ ℝ) C) (S.integrable_convolution (.lsmul ℝ ℝ) S)
-    rw [integral_convolution _ C C, integral_convolution _ S S, odd] at this
-    refine Eq.trans (congrArg (integral volume) (funext fun x => ?_)) (this.trans (by simp [cosine, sq]))
-    simp only [convolution_lsmul, smul_eq_mul, mul_assoc]
-    rw [← integral_mul_const, ← integral_sub (int (by fun_prop)) (int (by fun_prop))]
-    congr 1; ext y; rw [show γ * x = γ * y + γ * (x - y) by ring, Real.cos_add]; ring
-  refine ⟨b ⋆ b, k.contDiff_convolution_right _ c.locallyIntegrable s, k.convolution _ k, fun _ => convolution_neg_of_neg_eq _ (.of_forall even) (.of_forall even),
-    fun _ => integral_nonneg fun _ => mul_nonneg (n _) (n _), fun γ => sq γ ▸ sq_nonneg _, fun {γ} l => sq γ ▸ one_le_pow₀ ?_⟩
-  refine le_trans (by simp [b, integral_mul_const, integral_const_mul, β.integral_normed])
-    (integral_mono (int (continuous_const (y := 1 / 2))) (int (f := fun x => Real.cos (γ * x)) (by fun_prop)) fun x => ?_)
-  by_cases z : β.normed volume x = 0
-  · simp [b, z]
-  have near : |x| ≤ 1 := (mem_ball_zero_iff.1 (β.support_normed_eq.subset z)).le
-  refine mul_le_mul_of_nonneg_left ?_ (n x)
-  grw [← Real.one_sub_sq_div_two_le_cos, ← sq_abs, abs_mul, l, near]; norm_num
-
 variable {ℓ : ℕ} [Fact ℓ.Prime] (ι : ℚ_[ℓ] →+* ℂ)
 
 theorem exists_power (j : ℕ) : ∃ S : System ⊥ ℓ, S.char ι = cycloPow ι j ∧ ∀ p, S.Good p ↔ p.Prime ∧ p ≠ ℓ := by

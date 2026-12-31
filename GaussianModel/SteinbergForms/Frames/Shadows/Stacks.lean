@@ -20,17 +20,11 @@ theorem isJets_stack (w : u.IsUniform) (c : u.In v.const.toClass) (o : u.Off A) 
 
 theorem on_stack (o : u.Off A) (c : u.In (On R)) (r : On R A) : On R (v.stack E u A) := (v.hasIntegral_stack e a o).mem (On.closed R) c (v.on_shade e a r)
 
-theorem stack_mem {F : SubField Ω} (w : u.IsUniform) (c : u.In F.toClass) (o : u.Off A) (h : ∀ τ ∈ Set.Ioo 0 1, F (v.shade E τ A)) :
-    F (v.stack E u A) := ((v.hasIntegral_stack e a o).mem_iff c).2 (w.ae_mem.mono h)
-
 theorem excess_stack_le (b : v.field B) (w : u.IsUniform) (o : u.Off A) (o' : u.Off B) : exc (v.stack E u A) (v.stack E u B) ≤ exc A B :=
   (w.exc_eq_intervalIntegral (v.hasIntegral_stack e a o) (v.hasIntegral_stack e b o')).trans_le (v.integral_excess_shade_shade_le e a b)
 
 theorem dist_stack_le (b : v.field B) (w : u.IsUniform) (o : u.Off A) (o' : u.Off B) : dist (v.stack E u A) (v.stack E u B) ≤ dist A B :=
   add_le_add (v.excess_stack_le e a b w o o') (v.excess_stack_le e b a w o' o)
-
-theorem excess_stack_le_acts (w : u.IsUniform) (o : u.Off A) (y : u.Off Y) : exc Y (v.stack E u A) ≤ v.acts E Y A :=
-  (w.exc_eq_intervalIntegral (Label.hasIntegral_const y) (v.hasIntegral_stack e a o)).trans_le (v.integral_excess_shade_le e a Y)
 
 theorem exists_isJets : ∃ B, v.IsJets E A B :=
   have ⟨_, r, o⟩ := exists_on A

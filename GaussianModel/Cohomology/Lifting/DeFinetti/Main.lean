@@ -26,15 +26,4 @@ theorem exists_ext_of_tame (d : ∀ i, Matrix (ι i) (κ i) (R ⊗[k] W)) (r : I
   obtain ⟨g, q⟩ := Site.exists_extend c TestsBoundedBy.even.injective.injOn
   exact (RamanujanBound.copyAlong_eq (E.emb.toOpHom.lies_iff.2 l) q).trans (by simp [RamanujanBound.copyAlong_eq l q])
 
-theorem exists_ext_of_tame_kronecker (a : ∀ i, σ i → Matrix (ι i) (κ i) R) (w : ∀ i, σ i → Matrix (μ i) (ν i) W) (r : I → ℝ)
-    (h : ∀ (Λ : NeumannAlg k) (j : R →ₐ[k] Λ), Tame j → ∀ F : Finset I, ∃ (N : NeumannAlg k) (Q : Pairing k Λ W N),
-      ∀ i ∈ F, mrank (∑ s, ((a i s).map j).map Q.left ⊗ₖ (w i s).map Q.right) = r i) :
-    ∃ (E : Ext k R) (ρ : W →ₐ[k] E),
-      ∀ i, mrank (∑ s, ((a i s).map E.emb).map (Pairing.sites k E).left ⊗ₖ ((w i s).map ρ).map (Pairing.sites k E).right) = r i := by
-  let d (i) : Matrix (ι i × μ i) (κ i × ν i) (R ⊗[k] W) := .of fun p q => ∑ s, a i s p.1 q.1 ⊗ₜ w i s p.2 q.2
-  have e (i) {N : Type} [Ring N] [Algebra k N] (P : Pairing k R W N) : (d i).map P.both = ∑ s, (a i s).map P.left ⊗ₖ (w i s).map P.right := by
-    ext; simp [d, Matrix.sum_apply, Pairing.both]
-  have := exists_ext_of_tame d r
-  simp only [e] at this; exact this h
-
 end GaussianCohomology

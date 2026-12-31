@@ -39,20 +39,6 @@ theorem exists_baseTransport_of_cell (s : B.SplitsAt 𝒰) {h : B.SplitsAt tripl
 
 variable {n : ι → Deg H → ℕ} {R : ∀ l, Weak.Rows 𝕋.base.C (ample H) (n l) X.self.all.sec}
 
-theorem IsScalar.spread (u : ∀ l, Stem (T l) (R l)) (𝒯 : ι → Set (Deg H)) (side) {Z S V} {x y : ι → 𝕋.base.C} {r : ∀ l, (T l).Row (x l) (y l) 0} {a b : Deg H} (p : IsConvex b.1)
-    (q : IsConvex (a - b).1) (h : ∀ z : Subring.center X.self.Ring, z.1 ∈ X.self.all.sec ↑(a - 0) →
-      IsScalar Z S (((Summit.Prime.Pairs.relation r V).map (Compare.hit _ 0 a z)).map ((down u).app a))) (k : IsScalar Z S (slice (fun l => (u l).clean (𝒯 l)) .univ a)) :
-    IsScalar Z S ((Summit.Prime.Pairs.spread 𝒯 side V r b (a - b) a).map ((down u).app a)) := by
-  rw [Summit.Prime.Pairs.spread, Submodule.map_sup, Submodule.map_iSup, ← Finset.sup_univ_eq_iSup]
-  refine .sup (Finset.sup_induction .bot (fun _ x _ => x.sup) fun i _ => ?_) ?_
-  · obtain ⟨z, e⟩ : ∃ z : Subring.center X.self.Ring, Summit.Prime.Pairs.words X.self b (a - b) i = z :=
-      ⟨Summit.Prime.Pairs.axesAt _ (a - b) i.1 * Summit.Prime.Pairs.axesAt _ b i.2, by rw [Summit.Prime.Pairs.words, Subring.coe_mul]⟩
-    have mem := Summit.Prime.Pairs.words_mem (𝕐 := X.self) p q i
-    rw [e, add_sub_cancel] at mem; rw [e]; exact h z mem
-  rwa [← map_down (A := Summit.Prime.Pairs.dead T 𝒯 side true a ⊓ Summit.Prime.Pairs.dead T 𝒯 side false a) (fun l => (u l).clean (𝒯 l)) fun v =>
-    ((mem_side (T := fun l => (T l).clean (𝒯 l)) side).and (mem_side (T := fun l => (T l).clean (𝒯 l)) side)).trans
-      ⟨fun h l _ => by cases e : side l; exacts [h.2 l (by simpa), h.1 l (by simpa)], fun h => by constructor <;> exact fun l _ => h l (by simp)⟩] at k
-
 set_option maxHeartbeats 400000 in
 theorem still (u : ∀ l, Stem (T l) (R l)) (side) {w : Compare.Wish X H J} {Z} (few : O.taken.Countable) (inj : ∀ l (a : Deg H), IsConvex a.1 → Function.Injective ((T l).val a))
     (const : ∀ l a c, (R l).act a a (X.self.const c) = ev (𝕋.change.j (.mk late c)) • (R l).act a a 1) (cZ : IsConvex O.Z.1) (poles : ∀ o ∈ w.poles, ∃ t ≥ (0 : ℝ), t • O.Z = o)

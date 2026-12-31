@@ -45,9 +45,6 @@ theorem ran_le (f : X ⟶ Y) : ran f ≤ rank X := nullity f ▸ le_add_of_nonne
 
 theorem ran_le_right (f : X ⟶ Y) (g : Y ⟶ Z) : ran (f ≫ g) ≤ ran g := le_of_mono (image.preComp f g)
 
-theorem ran_le_left (f : X ⟶ Y) (g : Y ⟶ Z) : ran (f ≫ g) ≤ ran f := by
-  simpa [ran.eq_1 f] using (ran_le_right (factorThruImage f) (image.ι f ≫ g)).trans (ran_le _)
-
 theorem ran_mono (f : X ⟶ Y) [Mono f] : ran f = rank X := ran_eq (𝟙 X) f (by simp)
 
 theorem ran_epi_comp (f : X ⟶ Y) (g : Y ⟶ Z) [Epi f] : ran (f ≫ g) = ran g := ran_eq (f ≫ factorThruImage g) (image.ι g) (by simp)
@@ -63,14 +60,6 @@ theorem frobenius (j : A ⟶ X) (f : X ⟶ Y) (p : Y ⟶ Z) (z : j ≫ f ≫ p =
   have := sylvester (j ≫ factorThruImage f) (image.ι f ≫ p) (by simpa)
   rwa [← ran_comp_mono _ (image.ι f), ← ran_epi_comp (factorThruImage f), Category.assoc, image.fac, image.fac_assoc] at this
 
-theorem exchange (j : A ⟶ X) (f : X ⟶ Y) (u : X ⟶ Z) (z : j ≫ u = 0) : ran (j ≫ f) + ran u ≤ ran f + ran (kernel.ι f ≫ u) := by
-  have a := frobenius j (biprod.lift f u) biprod.snd (by simpa)
-  have b := ran_le_left (j ≫ biprod.lift f u) biprod.fst
-  have c := sylvester (kernel.ι (kernel.ι f ≫ u) ≫ kernel.ι f) (biprod.lift f u) (by ext <;> simp)
-  rw [ran_mono (_ ≫ _)] at c
-  simp only [Category.assoc, biprod.lift_fst, biprod.lift_snd] at a b
-  linarith [nullity f, nullity (kernel.ι f ≫ u)]
-
 variable [Abelian C] [Ranked C] [MonoidalCategory C] [MonoidalRightAction C D]
 
 variable (C D) in
@@ -83,14 +72,6 @@ class Acts : Prop where
 
 attribute [instance] Acts.mono Acts.epi
 attribute [simp] Acts.zero_left Acts.zero_right
-
-theorem acts_self [MonoidalPreadditive C] [∀ W : C, PreservesFiniteLimits (tensorRight W)] [∀ W : C, PreservesFiniteColimits (tensorRight W)]
-    (h : ∀ V W : C, rank (V ⊗ W) = rank V * rank W) : Acts C C :=
-  ⟨h, fun f _ W => (tensorRight W).map_mono f, fun f _ W => (tensorRight W).map_epi f, fun _ _ _ => MonoidalPreadditive.zero_whiskerRight,
-    fun _ _ _ => MonoidalPreadditive.whiskerLeft_zero⟩
-
-theorem ran_act [Acts C D] (f : X ⟶ Y) (W : C) : ran (f ⊵ᵣ W) = ran f * rank W :=
-  (ran_eq (factorThruImage f ⊵ᵣ W) (image.ι f ⊵ᵣ W) (by rw [← comp_actionHomLeft, image.fac])).trans (Acts.rank_eq ..)
 
 end
 end Maass.Varieties.Printed.Divisors.Hall

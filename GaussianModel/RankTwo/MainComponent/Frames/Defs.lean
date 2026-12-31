@@ -68,10 +68,6 @@ theorem Fits.fillsRow (h : 𝓢.Fits Q) (R : ℝ) : ∀ η > 0, ∀ᶠ m in skew
     𝓢.grids.swap.FillsRow (Q.member (skew m.1 m.2).mirror ^ j) (j * m.1) (2 * η) η := fun η p =>
   (h.fillsRow_turn R η p).mono fun _ h => by simpa only [Member.turn_zero] using h 0
 
-variable {𝓢} in
-theorem Fits.slight (h : 𝓢.Fits Q) {ε : ℝ} (p : 0 < ε) : ∃ η > 0, ∀ σ > 0, ∀ᶠ m in skewPairFilter, ∀ M, 𝓢.Small m σ η M → 𝓢.Slight m ε M :=
-  (h.slight_turn p).imp fun _ => .imp_right fun h σ p => (h σ p).mono fun _ h => by simpa only [Member.turn_zero] using h 0
-
 structure Bases (m : I → Member × Member) (M : I → Samp K Q.P) (κ : I → ℝ) : Prop where
   piece (i) : ∃ s σ, 𝓢.Piece s σ (M i)
   pos (i) : 0 < κ i

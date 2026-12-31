@@ -99,11 +99,5 @@ theorem Rational.exists_subspace (x : 𝓕.Rational fun n => sys (N n) (A n)) : 
   rw [← mul_div_assoc, mul_div_cancel₀ _ (one_pos.trans_le (big j m)).ne']
   linarith
 
-theorem Rational.exists_bounded (x : 𝓕.Rational X) :
-    ∃ U, 𝓕.Rational U ∧ 𝓕.Incl U X ∧ (∀ᶠ n in 𝓕.𝒰, (U n).size ≤ 2 * (U n).rank) ∧ ‖𝓕.cls U - 𝓕.cls X‖ = 0 := by
-  obtain ⟨N, A, rfl⟩ : ∃ N A : ∀ n, (Ω n).Sub Unit, X = fun n => sys (N n) (A n) := ⟨_, _, funext fun n => (X n).sys_source.symm⟩
-  obtain ⟨U, u, r, e⟩ := x.exists_subspace
-  exact ⟨_, u.rational x one_pos, u.incl x.over, r.mono fun _ h => by simpa [h.2] using h.1, e⟩
-
 end
 end Maass.Varieties

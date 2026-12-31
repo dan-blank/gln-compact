@@ -1,5 +1,10 @@
 import GaussianModel.FormsAsCovers.SheavesAsTuples.FlatSubspaces.Defs
-import GaussianModel.Foundations.Nullstellensatz.Imaginaries.Main
+import GaussianModel.Foundations.Nullstellensatz.Imaginaries.AlgebraicElement
+import GaussianModel.Foundations.Nullstellensatz.Hensel.Main
+import GaussianModel.Foundations.Nullstellensatz.MeanField.Main
+import GaussianModel.Foundations.Nullstellensatz.Corollaries
+import GaussianModel.Foundations.Integers.Nonvacuity
+import GaussianModel.Foundations.Statement.Nullstellensatz.Covers
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Limit
 
 namespace FormsAsCovers.Tuples

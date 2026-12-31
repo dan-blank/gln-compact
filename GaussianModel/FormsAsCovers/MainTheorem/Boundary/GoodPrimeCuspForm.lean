@@ -58,12 +58,6 @@ theorem _root_.FormsAsCovers.Summit.Total.isSolid {L : Lin} [World L] [Grand.Ari
 variable [NeZero d] [NeZero N] {w : List ((P → Pair n) × (Lattices n N → ℝ))}
 
 omit [IsGauss (Fld n)] in
-theorem isBounded_word (h : IsWord Z w) : IsBounded X Z (word Z w) := by
-  induction w with
-  | nil => exact isBounded_id
-  | cons x w i => obtain ⟨⟨z, _, s⟩, k⟩ := List.forall_mem_cons.1 h; exact (i k).test z s
-
-omit [IsGauss (Fld n)] in
 theorem isRapid_exp {b} {f : ℤ → Lattices n N → ℝ} (h : FormsAsCovers.Boundary.Good.IsRapid b f) (x y : ℝ) :
     FormsAsCovers.Boundary.Good.IsRapid b fun j z => Real.exp (x + j * y) • f j z := by
   obtain ⟨a, one, h⟩ := h
@@ -80,37 +74,5 @@ theorem isRapid_exp {b} {f : ℤ → Lattices n N → ℝ} (h : FormsAsCovers.Bo
 omit [IsGauss (Fld n)] in
 theorem weight_smul (φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ) (ψ : ℝ → ℂ) (c : ℝ) :
     Cusp.weight (n := n) N φ (fun σ => c * ψ σ) = c • Cusp.weight N φ ψ := by ext; simp [Cusp.weight]; ring
-
-theorem vanishesOn_weightTestProduct {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {ρ : ℝ → ℝ} {τ s R : ℝ} {g : Polynomial ℝ} {l : List ((P → Pair n) × ℂ)} {v : _ → P → ℝ}
-    (tame : Cusp.IsTame N φ) (cut : IsCutoff 0 ρ) (τ0 : 0 < τ) (g0 : g ≠ 0) (ne : l ≠ [])
-    (h : ∀ x ∈ l, Infinity.True.IsFamily x.1 ∧ IsSpecial Z N x.1 ∧ (∀ p, 0 < Z p → (x.1 p).chain.mirror.z = 0) ∧ IsSolid X B (v x) x.1 ∧
-      SatisfiesHeckeRecurrence₂ Z (Hecke.dead X B Z L) N (x.2 • φ) ρ x.1 g τ s)
-    (theta : X.HasTheta B) (B0 : 0 ≤ B.1) (du : u ∈ (convex P).Div) (le : u ∈ Set.Icc 0 (l.map v).sum) (Z0 : 0 ≤ Z) (R0 : 0 < R)
-    (small : (convex P).Dominates ((R / (20 * Hecke.supportFrameCostConst d)) • B.1) Z) (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) :
-    VanishesOn X B Z L R u (weightTestProduct N φ l Z (cutoffAt n ρ s)) := by
-  have short (a : ℂ) (s) : ∃ σ, IsShort (weightOf N (a • φ) (cutoffAt n ρ s)) σ := ⟨_, (cut.cutoffAt s).isShort (tame_smul tame a)⟩
-  have words {k} (sub : k ⊆ l) : ∃ w : List (_ × (Lattices n N → ℝ)), IsWord Z w ∧ word Z w = weightTestProduct N φ k Z (cutoffAt n ρ s) :=
-    ⟨k.map fun x => (x.1, weightOf N (x.2 • φ) (cutoffAt n ρ s)), List.forall_mem_map.2 fun x m => ⟨(h x (sub m)).2.1, short ..⟩,
-      by funext T χ; simp [word, weightTestProduct, List.foldr_map]⟩
-  have each (x) (m : x ∈ l) : NearlyNullOnCover X B Z L (v x) (weightTestProduct N φ l Z (cutoffAt n ρ s)) := by
-    obtain ⟨fam, z, fin, solid, recurs⟩ := h x m
-    obtain ⟨a, b, rfl⟩ := List.append_of_mem m
-    obtain ⟨w, is, eq⟩ := words (k := a ++ b) (by simp)
-    obtain ⟨⟨a', ia, ea⟩, b', ib, eb⟩ := And.intro (words (k := a) (by simp)) (words (k := b) (by simp))
-    obtain ⟨q, one, rapid⟩ := Box.isRapid (tame_smul tame x.2) (ψ := fun y => ρ (s + y)) (by have := cut.1.continuous; fun_prop)
-      (.intro (isCompact_closedBall (-s) (1 / 4)) fun y o => by_contra fun k => o (by simpa [Real.dist_eq, add_comm] using cut.2 (Complex.ofReal_ne_zero.1 k))) τ0
-    replace rapid : FormsAsCovers.Boundary.Good.IsRapid q fun j => weightOf N (x.2 • φ) (cutoffAt n ρ (s + j * τ)) := by
-      convert isRapid_exp rapid (-((frank n - 1) / 2 * s)) (-((frank n - 1) / 2 * τ)) using 3 with j y
-      refine .trans ?_ (congrFun (weight_smul _ _ _) y)
-      unfold weightOf
-      congr 1; funext σ
-      simp only [cutoffAt, ← Complex.ofReal_mul, mul_assoc (ρ _), ← Real.exp_add]; ring_nf
-    refine (fades z fam fin one rapid (fun _ => short ..) g0 (isBounded_word is) (fun j => Set.mem_of_eq_of_mem ?_ (recurs j w is)) solid.2 solid.1 0).congr ?_
-    · funext T χ; simp [recurrence, word]
-    filter_upwards [Hecke.polars_true X (z.comm (short x.2 s).choose_spec (ia.isLocal (d := d))), isBounded_word (X := X) ib] with H comm ⟨_, t⟩ Y M on
-    simpa [eq, ea, eb, weightTestProduct] using (comm Y (t Y) M on).symm
-  obtain ⟨w, is, eq⟩ := words (.refl l)
-  exact (NearlyNullOnCover.mono (List.sum_induction_nonempty (NearlyNullOnCover X B Z L · _) (fun _ _ => .add) (by simpa) (List.forall_mem_map.2 each)) le.2).vanishes theta B0 du le.1 Z0 R0 small lines
-    (eq ▸ (isBounded_word is).mimics)
 
 end FormsAsCovers.Summit.Boundary

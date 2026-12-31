@@ -72,23 +72,6 @@ theorem divides (h : IsStandard d α f μ Λ) (t : HasTerms α a) (b : ∀ ξ, �
       fun z l => ?_, fun s _ => ⟨c.riemann s, fun m => mul_eq_zero_of_right _ (zero s m)⟩⟩
   simp only [c.eq z (by linarith), GaussianFoundations.Motives.Conductors.logLocalFactorProduct, exp_add, ← e z l]; ring
 
-theorem riemann_of_product {Q : RationalCuspForms} (P : Q.RationalCuspFormHypotheses) {π : Q.Form} {S : Finset ℕ} {L : ℂ → ℂ} {poles : Multiset ℝ}
-    (unit : ∀ p : ℕ, p.Prime → p ∉ S → ∀ z ∈ Q.α π p, ‖z‖ ≤ 1) (d : DifferentiableOn ℂ L {s | 0 < s.re})
-    (prod : ∀ s : ℂ, 2 < s.re →
-      HasProd (fun p : {p : ℕ // p.Prime ∧ p ∉ S} => Cover.Statement.factor (Q.α π) p s) (L s / (poles.map fun τ : ℝ => s - (1 + τ * I)).prod))
-    (zeros : ∀ s : ℂ, 0 < s.re → L s = 0 → s.re = 1 / 2) :
-    (∀ s, 0 < meromorphicOrderAt (Q.Λ π) s → s.re = 1 / 2) ∧ ∀ p : ℕ, p.Prime → ∀ z ∈ Q.α π p, ‖z‖ ≤ 1 := by
-  have h := isStandard P {π}
-  unfold RationalCuspForms.params at h
-  simp only [Multiset.map_singleton, Multiset.prod_singleton, Multiset.singleton_bind] at h
-  refine (Divides.riemann (fun p hp => ⟨_, L, ((differentiable_prod (fun z => differentiable_fun_id.sub_const z) (poles.map fun τ : ℝ => 1 + τ * I)).fun_mul
-    (h.differentiable_strip S)).differentiableOn, d, fun s l => ?_, fun s l => ⟨zeros s l, fun m => ?_⟩⟩) h).imp_right
-      fun k p hp z m => k p hp z m ((P.bound π).1 p hp z m)
-  · rw [mul_assoc, (h.hasProd_strip S l).unique (prod s l), Multiset.map_map]
-    exact mul_div_cancel₀ _ (by simpa [sub_eq_zero] using fun τ _ e => by norm_num [e] at l)
-  have mem : p ∈ S := by_contra fun n => (unit p hp n _ m).not_gt (norm_natCast_cpow_of_pos hp.pos s ▸ Real.one_lt_rpow (mod_cast hp.one_lt) l)
-  exact mul_eq_zero_of_right _ (strip_eq_zero hp mem m)
-
 theorem exists_order {F g : ℂ → ℂ} {z : ℂ} (h : MeromorphicAt F z) (c : ∀ s, z.re < s.re → ContinuousAt g s)
     (e : ∀ s, z.re < s.re → F =ᶠ[𝓝[≠] s] fun s => exp (g s)) :
     ∃ n : ℤ, meromorphicOrderAt F z = n ∧ Tendsto (fun x : ℝ => (g (z + (x - 1 : ℝ))).re / Real.log (1 / (x - 1))) (𝓝[>] 1) (𝓝 (-n)) := by

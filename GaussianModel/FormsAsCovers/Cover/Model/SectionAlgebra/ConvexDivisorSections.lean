@@ -74,12 +74,6 @@ variable (𝒜 : Atlas K Λ Y) {D : P → ℝ} {s : ℕ → Λ}
 variable {𝒜} in
 abbrev stages (X : ℕ → 𝒜.pieces) (n : ℕ) : Stage K P := (X n).1.stage o
 
-variable {𝒜 o} in
-theorem near_mono {X X' : ℕ → 𝒜.pieces} (l : ∀ᶠ n in late, X n ≤ X' n) {Q} (q : Stage.Near (stages o X) D Q) : ∃ Q, Stage.Near (stages o X') D Q :=
-  have ⟨_, h⟩ := Filter.skolem.1 (l.mono fun n ⟨f, _, e⟩ => (⟨f.exp, fun p => AddMonoidHom.ext fun φ => congrArg (o.val p) (e φ)⟩ :
-    ∃ g, ∀ p, ((stages o X' n).val p).comp g = (stages o X n).val p))
-  ⟨_, Bounded.id.near h q⟩
-
 theorem exists_has {t : Set (P → ℝ)} (c : t.Countable) (sub : t ⊆ units P) :
     ∃ X : ℕ → 𝒜.pieces, ∀ X' : ℕ → 𝒜.pieces, (∀ᶠ n in late, X n ≤ X' n) → ∀ u ∈ t, ∀ᶠ n in late, (stages o X' n).Has u := by
   have := c.to_subtype
@@ -131,70 +125,12 @@ theorem mem_sec : s ∈ sec o 𝒜 D ↔ ∀ᶠ X : 𝒜.Seq o in atTop, X.iso s
 
 theorem Seq.mem (X : 𝒜.Seq o) (m : X.iso s ∈ X.tower.sec D) : s ∈ sec o 𝒜 D := (eventually_ge_atTop X).mono fun _ l => Seq.mono (.of_forall l) m
 
-theorem Seq.symm_mem (X : 𝒜.Seq o) {s} (m : s ∈ X.tower.sec D) : X.iso.symm s ∈ sec o 𝒜 D := X.mem (by rwa [RingEquiv.apply_symm_apply])
-
-theorem map_mem {γ : Λ →+* Λ} {f F} (b : Bounded F) (val : ∀ p φ, o.val p (f φ) = o.val (F p) φ) (h : ∀ A : 𝒜.pieces, ∃ B : 𝒜.pieces, Piece.Maps γ f A.1 B.1)
-    (m : s ∈ sec o 𝒜 D) : γ ∘ s ∈ sec o 𝒜 (D <| F ·) := by
-  obtain ⟨X, m⟩ := (mem_sec.1 m).exists
-  choose B h using h
-  obtain ⟨X', l⟩ := exists_seq o 𝒜 (B ∘ X.1)
-  refine X'.mem (Seq.mem_sec b val (.of_forall fun n => ?_) m)
-  exact (h _).trans (l n)
-
 variable (o 𝒜)
-
-theorem const_mem (A : 𝒜.pieces) {Q} (q : IsPolytope Q) {s} (m : A.1.iso s ∈ A.1.X.𝒜 Q) : (fun _ => s) ∈ sec o 𝒜 (Q ∘ (A.1.stage o).val) := by
-  obtain ⟨X, le⟩ := exists_seq o 𝒜 fun _ => A
-  choose f a b using fun n => (le n : Piece.Maps ..)
-  exact X.mem ((Tower.mem_sec (T := X.tower) (Bounded.id.near (S := fun _ => A.1.stage o) (S' := stages o X.1) (g := (f · |>.exp)) (Q := fun _ => Q)
-    (.of_forall fun n p => AddMonoidHom.ext fun φ => congrArg (o.val p) (b n φ)) ⟨(A.1.stage o).convex q, fun _ => q, .of_eq (.of_forall fun _ => rfl)⟩)).2
-      (.of_mem fun n => ((f n).mem_of_eq m (a n s).symm fun _ => rfl :)))
-
-theorem eventually_mem {t : Set ((ℕ → Λ) × (P → ℝ))} (c : t.Countable) (h : ∀ p ∈ t, p.1 ∈ sec o 𝒜 p.2) :
-    ∀ᶠ X : 𝒜.Seq o in atTop, ∀ p ∈ t, X.iso p.1 ∈ X.tower.sec p.2 := by
-  have := c.to_subtype
-  choose A m using fun p : t => (mem_sec.1 (h p p.2)).exists
-  obtain ⟨B, a⟩ := exists_above (A · |>.1)
-  obtain ⟨C, b⟩ := exists_seq o 𝒜 B
-  exact (eventually_ge_atTop C).mono fun X l p i => Seq.mono ((a ⟨p, i⟩).mono fun n a => a.trans (b.trans l n)) (m ⟨p, i⟩)
 
 def IsChart (U : P → ℝ) (y : Fin (d + 1 + 1) → Subring.center (ℕ → Λ)) : Prop := ∀ᶠ X : 𝒜.Seq o in atTop,
   ∃ (L : _) (x : ∀ n, _ → Cen (X.tower.X n)), X.tower.Near U L ∧ (∀ n, IsParams _ (L n) (x n)) ∧ ∀ i, X.iso (y i) = (Tower.scalar (x · i)).1
 
 variable [Algebra ℚ K]
-
-theorem exists_isChart (c : IsConvex D) : ∃ y, IsChart o 𝒜 D y := by
-  obtain ⟨X, L, l⟩ := (eventually_near o 𝒜 c).exists
-  choose x h _ using fun n => exists_params_sup (X.1 n).1.X (l.2 n) (l.2 n)
-  simp only [sup_idem] at h
-  choose y e using fun n i => (Subring.centerCongr (X.1 n).1.iso).surjective (x n i)
-  refine ⟨fun i => ⟨(y · i), Subring.mem_center_iff.2 fun s => funext fun n => Subring.mem_center_iff.1 (y n i).2 (s n)⟩, (eventually_ge_atTop X).mono fun X' le => ?_⟩
-  choose f a b using fun n => (le n : Piece.Maps ..)
-  have near := Bounded.id.near (S' := stages o X'.1) (g := (f · |>.exp)) (.of_forall fun n p => AddMonoidHom.ext fun φ => congrArg (o.val p) (b n φ)) l
-  have params (n : ℕ) := (f n).isParams (y := fun i => Subring.centerCongr (X'.1 n).1.iso (y n i)) (l.2 n) (h n) fun i => by rw [← e]; exact (a n (y n i)).symm
-  exact ⟨_, _, near, params, fun _ => rfl⟩
-
-def filtration : Filtration (allConvex P) (d + 1) (ℕ → Λ) where
-  sec := sec o 𝒜
-  one l := mem_sec.2 (.of_forall fun _ => by rw [map_one]; exact one_mem_sec l)
-  mul a b := ((mem_sec.1 a).and b).mono fun _ m => by rw [map_mul]; exact mul_mem_sec m.1 m.2
-  X := 0
-  mem := zero_mem (sec o 𝒜 0)
-  IsChart := IsChart o 𝒜
-  params l := by
-    refine (exists_isChart o 𝒜 l).imp fun y h => ⟨h, fun i => Eventually.mono h fun X ⟨L, x, l, p, e⟩ => e i ▸ (Tower.mem_sec l).2 (.of_mem fun n => (p n).mem i),
-      fun D q c _ m _ z => ?_⟩
-    obtain ⟨X, ⟨L, x, l, p, e⟩, ⟨Q, q⟩, m⟩ := (Eventually.and h ((eventually_near o 𝒜 q).and (eventually_all.2 m))).exists
-    have eq (c S) : X.iso (RamanujanBound.Koszul.d y c S) = RamanujanBound.Koszul.d (fun i => Tower.scalar (x · i)) (X.iso <| c ·) S :=
-      map_koszul X.iso.toAddMonoidHom (fun i s => (map_mul X.iso (y i).1 s).trans (congrArg (· * _) (e i))) c S
-    obtain ⟨b, m, k⟩ := Tower.koszul p l q m (funext fun S => by rw [← eq, z, zero_smul]; exact map_zero X.iso)
-    exact ⟨(X.iso.symm <| b ·), 0, (X.symm_mem <| m ·), fun _ => zero_mem _, funext fun S => X.iso.injective <| by
-      rw [smul_zero, add_zero, eq]; simp only [RingEquiv.apply_symm_apply]; exact congrFun k S⟩
-  skoda u v m := by
-    obtain ⟨X, m, u, v⟩ := ((mem_sec.1 m).and ((eventually_near o 𝒜 u).and (eventually_near o 𝒜 v))).exists
-    obtain ⟨a, p, b, q, f, -, e⟩ := X.tower.whole.skoda u v m
-    rw [show X.tower.whole.X = 0 from rfl, zero_smul, add_zero] at e
-    exact ⟨_, X.symm_mem p, _, X.symm_mem q, 0, zero_mem _, by rw [smul_zero, add_zero, ← map_add, e, RingEquiv.symm_apply_apply]⟩
 
 end Atlas
 end

@@ -109,13 +109,6 @@ def Degree.measures : Measures S (halves c w) E where
         ext1 Λ; simp only [Function.comp, Fin.update_cons_zero, Fin.cons_zero, Fin.cons_succ, Fin.tail, Finset.sum_cons]; abel_nf
     simpa only [algebraMap_smul] using! (key .univ f (allowed h F hf)).2
 
-theorem Degree.measures_prod (F : Fits S (halves c w) l K) {g : Fin (j + 1) → Test (Fin n) ℝ} (s : ∀ Λ, ∏ i, g i (adelicCoordinates n (Λ i)) ≠ 0 → Λ ∈ K) :
-    S.Proper (factors c w .univ g + l) ∧ (I.measures h).ν l (fun Λ => ∏ i, g i (adelicCoordinates n (Λ i))) = I.deg (factors c w .univ g + l) :=
-  have k := F.compact.image coords.continuous
-  have s : ∀ v, tensor g v ≠ 0 → v ∈ coords '' K := coords.surjective.forall.2 fun Λ z => ⟨Λ, s Λ z, rfl⟩
-  ⟨(tame_compact I h F.div k (subset_domain h F)).proper s, (isMeasure I h l).eq F.div k (subset_domain h F) (_, _)
-    (Submodule.subset_span ⟨g, s, Prod.ext (funext fun v => congrArg (tensor g) (coords.apply_symm_apply v).symm) rfl⟩)⟩
-
 theorem Degree.measures_mul (F : Fits S (halves c w) l K) (hf : IsWeight K f) {γ : Matrix (Fin (j + 1)) (Fin (j + 1)) (Fld n)} (z : γ.det ≠ 0) :
     (I.measures h).ν l (fun Λ => f fun i => ∑ k, γ i k • Λ k) = (I.measures h).ν l f := by
   refine (Matrix.diagonal_transvection_induction_of_det_ne_zero (fun γ => Keeps I l h fun Λ i => ∑ k, γ i k • Λ k) γ z (fun d z => ?_) (fun t => ?_)

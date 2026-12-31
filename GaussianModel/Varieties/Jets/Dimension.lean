@@ -8,30 +8,6 @@ open RamanujanBound RamanujanBound.Variety Filter Module
 
 variable (X : Variety Qbar) {S : Blocks} [e : Embedded X S]
 
-theorem exists_independent : ∀ᶠ a : ℕ in atTop, ∀ (z : Size S) (v : S.ι → ℕ), z.t ≤ v + 1 → ∃ V : Fin z.rank → X.deg (e.unit v),
-    ∀ w : S.ι → ℕ, (∀ i, a ≤ w i) → ∀ g : Fin z.rank → X.deg (e.unit w),
-      ∑ p, (X.fst X).ring (V p) * (X.snd X).ring (g p) ∈ e.thick z.t → g = 0 := .of_forall fun _ z v l => by
-  obtain ⟨N, D, ζ, W⟩ := exists_words X
-  have := (minimalPrimes.finite_of_isNoetherianRing X.A).to_subtype
-  have ex (n) (k : n ≤ z.rank) : ∃ V : Fin n → X.deg (e.unit v), ∀ P, LinearIndependent P.1.ResidueField fun p => genericJet D z.t P ((X.fst X).ring (V p)) := by
-    induction n with
-    | zero => exact ⟨0, fun _ => linearIndependent_empty_type⟩
-    | succ n ih =>
-      obtain ⟨V, ind⟩ := ih (by omega)
-      let j (P : minimalPrimes X.A) : X.deg (e.unit v) →ₗ[Qbar] boundedMultiIndices z.t → P.1.ResidueField := ⟨⟨fun a => genericJet D z.t P ((X.fst X).ring a), fun _ _ => funext fun _ => by simp only [genericJet, Submodule.coe_add, map_add]; rfl⟩,
-        fun c a => funext fun _ => by
-          simp only [genericJet, Submodule.coe_smul, Pi.smul_apply]
-          rw [Algebra.smul_def, map_mul, Map.Linear.commutes, ← Map.Linear.commutes (f := X.snd X), FirstVariableOperator.map_mul, map_mul, ← IsScalarTower.algebraMap_apply, ← Algebra.smul_def]; rfl⟩
-      obtain ⟨a, h⟩ := Submodule.exists_forall_notMem_of_forall_ne_top (fun P : minimalPrimes X.A =>
-          ((Submodule.span P.1.ResidueField (.range (j P ∘ V))).restrictScalars Qbar).comap (j P)) fun P q => by
-        have := finrank_le_of_span_eq_top (v := j P ∘ V) (top_unique ((W.span l P).ge.trans (Submodule.span_le.2 (Set.range_subset_iff.2 (Submodule.eq_top_iff'.1 q)))))
-        simp [z.card_boundedMultiIndices] at this; omega
-      exact ⟨Fin.cons a V, fun P => show LinearIndependent _ (j P ∘ Fin.cons a V) by rw [Fin.comp_cons]; exact linearIndependent_finCons.2 ⟨ind P, h P⟩⟩
-  refine (ex _ le_rfl).imp fun V ind w _ g m => funext fun p => Subtype.ext (eq_zero_of_minimal fun P => Ideal.algebraMap_residueField_eq_zero.1 <|
-    Fintype.linearIndependent_iff.1 (ind P) (fun p => algebraMap X.A _ (g p)) (funext fun α => ?_) p)
-  have := congrArg (algebraMap X.A P.1.ResidueField) (FirstVariableOperator.Kills.iSup (fun i r k => W.kills_of_mem α.2 i r (Ideal.pow_right_mono (diag_le_affine e i) _ k)) _ m)
-  simpa only [map_sum, mul_comm ((X.fst X).ring _), FirstVariableOperator.map_mul, map_mul, map_zero, Finset.sum_apply] using! this
-
 theorem finrank_thick_sub : ∀ᶠ a : ℕ in atTop, ∀ b : ℕ, ∃ C : ℝ, ∀ z z' : Size S, z'.t ≤ z.t → ∀ v ∈ Set.Icc (a • z.t) (b • z.u), ∀ w ∈ Set.Icc (a • z.t) (b • z.u),
     (finrank Qbar (((X.prod X).O.sub (e.thick z'.t)).deg (e.unit v, e.unit w)) : ℝ) ≤
       finrank Qbar (((X.prod X).O.sub (e.thick z.t)).deg (e.unit v, e.unit w)) + C * z.vol * (z.rank - z'.rank) := by

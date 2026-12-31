@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.Adelic.CuspSpace
-import GaussianModel.MaassForms.Adelic.CuspVolume
 
 namespace Maass.Automorphic.Decay
 open Adelic Filter Topology MeasureTheory Set
@@ -57,11 +56,6 @@ theorem value_le_sqrt (h : IsCompact K) (B : ℝ) : ∃ C ≥ 0, ∀ φ : G ℓ 
   · rw [indicator_mul_left, norm_mul]
     exact mul_le_mul_of_nonneg_right ((b u).trans (indicator_le_indicator (le_abs_self B))) (norm_nonneg _)
   · grw [integral_indicator h.measurableSet, integral_const_mul, l]; simp [mul_assoc]
-
-theorem dilation_upper {Y : ℝ} (h : 0 < Y) (x : ℝ) : dilation Y * upper x = upper (x / Y) * dilation Y := by
-  have e : Real.exp (Real.log Y / 2) ^ 2 = Y := by rw [sq, ← Real.exp_add, add_halves, Real.exp_log h]
-  refine Subtype.ext (?_ : (dilation Y).1 * (upper x).1 = (upper (x / Y)).1 * (dilation Y).1)
-  simp [dilation, Real.exp_neg]; field_simp; rw [e, mul_comm]
 
 theorem alt_horocycle {u} (m : u ∈ U ℓ 1) {Y : ℝ} (h : 1 ≤ Y) (x : ℝ) : alt (u * real (dilation Y * upper x)) = Y := by
   have e : Real.exp (Real.log Y / 2) ^ 2 = Y := by rw [sq, ← Real.exp_add, add_halves, Real.exp_log (by linarith)]

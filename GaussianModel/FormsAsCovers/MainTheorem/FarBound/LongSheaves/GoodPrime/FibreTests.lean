@@ -133,59 +133,7 @@ theorem IsStrict.on (h : IsStrict d U V Z k l Φ) : letI L := k.map (·.2) ++ l;
   exact (abs_add_le ..).trans (add_le_add (points_le S y0 ample c0 lines first (near Y) sub) ((points_floor test (fun υ m => (div_theory S.H Y).ge (deg_le S.mem ⟨c, lines υ m⟩))
     sub r0 second).trans ((mul_le_mul_of_nonneg_left small (by positivity)).trans_eq (by field_simp))))
 
-theorem areNull_of_lines_mem_deg (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) : AreNull Z (Hecke.dead X B Z L) d := fun Φ Ψ same =>
-  Hecke.mem_vanishing_of_approx (Ψ := fun _ : Unit => 0) lines (fun _ => zero_mem _) <| (Hecke.polars_true X same).mono fun H same ε z => ⟨(), fun Y => by
-    have zero {M} (m : (theory H Y).LiesOn Z M) : ((Φ - Ψ) (theory H Y) euler - (0 : Operator P) (theory H Y) euler) M = 0 :=
-      (sub_zero _).trans (sub_eq_zero.2 (same Y ((Y.all.cox H).isTest_chi (R := Y.Cᵐᵒᵖ) (Y.all.regular H) _) M m))
-    exact ⟨fun _ _ _ _ a b c => by rw [zero a, zero b, zero c, add_zero], z.le, fun m => by rw [zero m, abs_zero]; exact mul_nonneg z.le (mass_nonneg ..)⟩⟩
-
 variable (h : IsStrict d U V Z k l Φ)
 include h
-
-theorem IsStrict.cost_test_bound_at_good_prime {G : P → ℝ} (cG : IsConvex G) (has : IsNullUpToNormCost Z (theories P d ⊓ 𝓟 {T | T.H - G ∈ T.Nef}) (Hecke.dead X B Z (k.map (·.2) ++ l)) Φ a) :
-    letI L := k.map (·.2) ++ l; ∀ᶠ H in polars P, ∀ ⦃S : Scale X⦄, S.H = H → U ∈ S.base → B.1 ∈ Deg S.B → IsConvex (S.H.1 - G) → ∀ y > (0 : ℝ), IsConvex (S.U.1 - y • S.H.1) →
-      ∀ c > (0 : ℝ), (∀ υ ∈ L, (convex P).Dominates (c • S.B.1) (υ ⊔ 0)) →
-        ∀ D, S.fits.family.HasDeepNormOnLayer (fun i => S.N i ^ L.length • exact d V k l S.H) D U ((dominatedPointCostConstant d * c) ^ L.length * (a * cost d y⁻¹)) := by
-  obtain ⟨Ψ, null, near⟩ := has
-  replace null : ∀ᶠ H in polars P, X.IsBig H.1 → ∀ ⦃b : Deg H⦄, b.1 = B → ∀ r > 0, Hecke.VanishesOnThickSheavesAt X Z (k.map (·.2) ++ l) (Φ - Ψ) b r := null
-  rw [HasNorm, eventually_inf_principal] at near
-  filter_upwards [h.on X, null, Hecke.polars_true X near, polars_mem (mem_div (Y := convex P) cG)]
-  rintro _ on null near deg S rfl mem under above y y0 ample c c0 lines D
-  obtain ⟨b, eq⟩ : ∃ b : Deg S.H, b.1 = B := ⟨⟨B, deg_le S.mem under⟩, rfl⟩
-  have test (Y : X.Over) : (theory S.H Y).IsTest ((theory S.H Y).LiesOn Z) 1 euler := (Y.all.cox S.H).isTest_chi (R := Y.Cᵐᵒᵖ) (Y.all.regular S.H) _
-  have nef (Y : X.Over) : (theory S.H Y).H - G ∈ (theory S.H Y).Nef := ⟨polar S.H - ⟨G, deg⟩, above, rfl⟩
-  refine on rfl mem y y0 ample c c0 lines (b := b) (Set.mem_of_eq_of_mem eq under) (D := D) (a := a) (t := fun Y => Ψ (theory S.H Y) euler) (Q := fun _ _ _ => True)
-    (fun Y => (near Y (nef Y) (test Y)).of_le (mul_one a).le) (fun _ _ _ _ => trivial) fun ω lim ε z => ?_
-  filter_upwards [null S.large eq y y0 1 one_pos 1 lim ε z] with N null h ab Y σ E m rounds fine has _ kills
-  have narrow := rounds.narrow fine.regular; have pi := Real.pi_gt_three
-  have share : IsShare σ E E h (supportFrameCostConst d) 1 (Y.all.rich S.H) := ⟨⟨.base, narrow.mono (by linarith only [pi]) (by linarith only [pi])⟩, (one_mul _).ge,
-    fun _ p _ _ => (le_add_of_nonneg_right (mul_nonneg p (size_nonneg h E))).trans (one_mul _).ge, fun _ => id⟩
-  have := null ab rounds fine has share (narrow.mono (by linarith only [pi]) (by norm_num)) (by rwa [one_smul])
-  rwa [Pi.sub_apply, Pi.sub_apply] at this
-
-theorem IsStrict.on_boundary (null : Boundary.VanishesOn X B Z (k.map (·.2) ++ l) y u Φ) (y0 : 0 < y) : letI L := k.map (·.2) ++ l
-    ∀ᶠ H in polars P, ∀ ⦃S : Scale X⦄, S.H = H → U ∈ S.base → B.1 ∈ Deg S.B → IsConvex (S.U.1 - y • S.H.1) → ∀ c > (0 : ℝ), (∀ υ ∈ L, (convex P).Dominates (c • S.B.1) (υ ⊔ 0)) →
-      0 ≤ u → (convex P).Dominates ((80 * supportFrameCostConst d)⁻¹ • S.U.1) u → ∀ ⦃D : S.I → Set (P → ℝ)⦄, (∀ i, u ∈ D i) →
-        S.fits.family.HasDeepNormOnLayer (fun i => S.N i ^ L.length • exact d V k l S.H) D U 0 := by
-  filter_upwards [h.on X, null]
-  rintro _ on null S rfl mem under ample c c0 lines u0 small D kills
-  obtain ⟨g, rfl⟩ : ∃ g : Deg S.H, g.1 = u := ⟨⟨u, deg_le S.deg ⟨_, small⟩⟩, rfl⟩
-  obtain ⟨b, eq⟩ : ∃ b : Deg S.H, b.1 = B := ⟨⟨B, deg_le S.mem under⟩, rfl⟩
-  have cost := Hecke.one_le_supportFrameCostConst d
-  have dom i : Dom (X.self.all.rich S.H) ((80 * supportFrameCostConst d)⁻¹ • S.fits.family.h i) g := by
-    have k := small.mono (H' := (80 * supportFrameCostConst d)⁻¹ • (S.U.1 + S.N i • S.B.1)) (by
-      rw [smul_add, add_sub_cancel_left]; exact (convex P).Convex.smul_mem (by positivity) ((convex P).Convex.smul_mem (S.pos i).le S.B.2))
-    exact ⟨k.1, k.2⟩
-  have less : (80 * supportFrameCostConst d)⁻¹ ≤ (20 * supportFrameCostConst d)⁻¹ := by gcongr; norm_num
-  have main := on rfl mem y y0 ample c c0 lines (b := b) (Set.mem_of_eq_of_mem eq under) (D := D) (a := 0) (t := fun _ => 0)
-    (Q := fun h _ E => Dom (X.self.all.rich S.H) ((80 * supportFrameCostConst d)⁻¹ • h) g ∧ Hecke.Killed g E)
-  rw [zero_mul, mul_zero] at main
-  refine main (fun Y => ?_) (fun i Y E fine => ⟨dom i, ?_⟩) fun ω lim ε z => ?_
-  · exact ⟨fun _ _ _ _ _ _ _ => (add_zero 0).symm, le_rfl, fun _ => abs_zero.trans_le (zero_mul _).ge⟩
-  · exact Hecke.Small.killed (.of_le (S.fits.family.ample i).nef (dom i) less) (S.fits.family.ample i) u0 (fine.fewer (Set.singleton_subset_iff.2 (kills i)))
-  filter_upwards [null S.large eq (g := g) rfl lim ε z] with N null h ab Y σ E m rounds fine has q kills
-  have := null ab rounds fine has q.1 kills q.2
-  simp only [Boundary.pointed, LinearMap.comp_apply, LinearMap.proj_apply] at this
-  rwa [sub_zero]
 
 end FormsAsCovers.Summit.Far.Prime

@@ -17,9 +17,6 @@ theorem mul_le' (k : ‖b‖ ≤ d) (h : ‖a‖ ≤ 1) : ‖b * a‖ ≤ d := b
 theorem len_eq_matLen (a : Bop K) (θ) : a.len θ = matLen (.of fun _ _ : Unit => a) θ := by simp [matLen, Bop.len, lattice]
 omit [SteinbergRankThree.Datum] in
 @[simp] theorem len_zero (θ) : (0 : Bop K).len θ = 0 := by simp [Bop.len]
-omit [SteinbergRankThree.Datum] in
-theorem matLen_nonneg (M : Matrix α β (Bop K)) (θ) : 0 ≤ matLen M θ := len_nonneg ..
-
 theorem matLen_eq_zero (h : ∀ u v, ‖M u v‖ ≤ (ℓ : ℝ) ^ (-θ)) : matLen M θ = 0 := len_of_le (act_toMap_le h)
 
 theorem matLen_add_le (M N : Matrix α β (Bop K)) (θ) : matLen (M + N) θ ≤ matLen M θ + matLen N θ := by

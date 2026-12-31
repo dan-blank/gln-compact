@@ -73,7 +73,6 @@ theorem relDim_le_one (A C : Submodule N N) : exc A C ≤ 1 := (relDim_le_realDi
   refine (sub_le_sub_right (dim_mono (sup_le_sup_right a C)) _).trans (?_ : exc A' C ≤ _)
   rw [relDim_eq_sub_inf, relDim_eq_sub_inf]; exact sub_le_sub_left (dim_mono (inf_le_inf_left _ c)) _
 
-theorem relDim_add (a : V ≤ W) (b : W ≤ U) : exc U V = exc U W + exc W V := by rw [relDim_of_ge a, relDim_of_ge b, relDim_of_ge (a.trans b)]; ring
 theorem relDim_sup (A A' C : Submodule N N) : exc (A ⊔ A') C = exc A (A' ⊔ C) + exc A' C := by unfold exc; rw [sup_assoc]; ring
 theorem relDim_sup_le (A A' C : Submodule N N) : exc (A ⊔ A') C ≤ exc A C + exc A' C := by rw [relDim_sup]; gcongr; exact le_sup_right
 theorem relDim_triangle₃ (A W C : Submodule N N) : exc A C ≤ exc A W + exc W C := by

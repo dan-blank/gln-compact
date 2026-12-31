@@ -136,8 +136,6 @@ def allFields (W : AllFields τ L) : AllFields (plain τ) (Merged L) where
     rw [← W.restrict_wide]
     simp only [wide, Wide.restrict, Matrices.restrict]; congr 2; ext1 k; congr 1; ext; simp [expand, apply_dite f]
 
-theorem splitting_eq (W : AllFields τ L) : (allFields fits W).splitting.toPrimeDivisors = (W.map (RankTwoForms.Merge.ext L)).splitting.toPrimeDivisors := rfl
-
 theorem hasSwaps (h : (Neutral : Class L).HasSwaps) : (Neutral : Class (Merged L)).HasSwaps := fun g _ c fix _ _ X ε p =>
   let ⟨θ, G, Y, n, o, k⟩ := h (blocks g) _ (countable_blocks c) (fun _ m => blocks_fix (fix _ m)) X ε p
   ⟨θ, G, Y, n, on_merged.2 o, k⟩

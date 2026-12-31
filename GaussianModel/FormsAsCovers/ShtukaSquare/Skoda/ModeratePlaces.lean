@@ -131,13 +131,6 @@ theorem exists_sections (q : IsPolytope Q) (z : 0 ≤ Q) (pos : 0 < vol (U.numbe
   exact ⟨2 ^ a, b, σ, by positivity, by simpa, Pi.isUnit_iff.2 unit, h.mono near,
     List.forall_iff_forall_mem.1 ⟨⟨bounded_of_mem bd rep o mb, below.of_mem mb⟩, bounded_of_mem bd rep o mσ, below.of_mem mσ⟩⟩
 
-variable {U 𝓢} in
-omit [Countable I] in
-theorem below_power {b c : I → Op Ω} {l : ℕ} (q : IsPolytope Q) (h : (U.monos 𝓢).Below (single b) (points Q)) (p : IsPower b l c) :
-    (U.monos 𝓢).Below (single c) (points (l • Q)) :=
-  p.induction (P := fun l c => (U.monos 𝓢).Below (single c) (points (l • Q))) (.of_mono (U.monos 𝓢).one (by simp)) fun l c g k a => by
-    rw [map_mul, succ_nsmul, points_add (q.nsmul l) q]; exact k.mul (copy_single g b ▸ h.copy g) a
-
 open GaussianFoundations.Laurent in
 theorem exists_marginal {L K' F : Type} [QuaternionForms.CField L] [OpField K'] [OpField F] [Variety.Consts K' F] (J : L →ₒ UltraPower F 𝒰)
     (consts : ∀ x : I → K', ∃ s ∈ QuaternionForms.consts L, UltraPower.mk 𝒰 (Place.coeff F x) = J s) (q : IsPolytope Q) (z : 0 ≤ Q) (pos : 0 < vol (U.numbers 𝓢) Q) (ι : Op Ω →ₒ F)
@@ -186,32 +179,5 @@ theorem exists_marginal {L K' F : Type} [QuaternionForms.CField L] [OpField K'] 
   refine ⟨(x ·.1), mod, fun c m => ?_⟩
   obtain ⟨a, e⟩ := O.exists_map (f := ultralimitMap 𝒰 fun n => mapOf (c n)) (by rw [← ultralimit_graph]; simpa only [graph_mapOf, IsTight] using m)
   exact ⟨ψ a, ((hψ a).trans (hχ (same.2 (by rw [e, ← ultralimit_graph]; simp only [graph_mapOf])))).symm, fun y => by rw [← e, val]; rfl⟩
-
-variable {U 𝓢} in
-theorem Functions.exists_sec {𝓦 : Polar (counter 𝓢) d} (Φ : Functions 𝓦) (q : IsPolytope Q) (z : 0 ≤ Q) (above : ∀ s, (U.monos 𝓢).Above (𝓦.W s) (points (s • Q))) {y}
-    {t : ℚ} (p : 0 < t) (m : (U.monos 𝓢).Below (single y) (t • points Q)) : ∃ s, UltraPower.mk 𝒰 y = Φ.j.hom s ∧ 𝓦.Sec Φ.j t s := by
-  have l := points_smul p Q ▸ m
-  have w := (l.mono (points_mono fun G => by simpa using mul_le_mul_of_nonneg_right (Nat.le_ceil (t : ℝ)) (z G))).sub (above ⌈(t : ℝ)⌉₊)
-  have n : (t.num.toNat : ℝ) = t.den * t := by
-    rw [← Int.cast_natCast, Int.toNat_of_nonneg (Rat.num_nonneg.2 p.le)]; exact_mod_cast t.den_mul_eq_num.symm
-  exact (Φ.mem ⟨_, w⟩).imp fun s e => ⟨e, _, t.den, t.num.toNat, _, e, w, t.den_pos, n.le,
-    fun c h => ((below_power (q.ratCast_smul p.le) l h).mono (points_mono fun G => by simp [n, mul_assoc])).sub (above _)⟩
-
-theorem Dominates.follows {𝓦 : Polar (counter 𝓢) d} {𝔞 : Filtration 𝓦.toGraded} {b : I → Op Ω} (dom : Dominates (listed H) 𝒰 𝔞.sec b) (q : IsPolytope Q) (z : 0 ≤ Q)
-    (pos : 0 < vol (U.numbers 𝓢) Q) (above : ∀ s, (U.monos 𝓢).Above (𝓦.W s) (points (s • Q))) (tight : IsTight (listed H) 𝒰 b)
-    (deg : (counter 𝓢).Sub (single b) (𝓦.W 1)) (unit : ∃ σ ∈ 𝔞.sec 1 0, IsUnit σ) (inv : IsUnit b) : Follows 𝓦 𝔞.sec b := by
-  obtain ⟨Φ⟩ : Nonempty (Functions 𝓦) := inferInstance
-  refine Functions.Dominates.follows (Φ := Φ) (fun μ _ mod low => ?_) deg unit inv
-  obtain ⟨x, mod, val⟩ := exists_marginal U 𝓢 Φ.j.hom Φ.const q z pos (.id _) (fun _ => (const_iff k).1) mod.finite (C := 10) (by simp)
-    fun p m => (Φ.exists_sec q z above p m).imp fun _ h => ⟨h.1, mod _ _ h.2⟩
-  replace val (y c) (m : IsTight (listed H) 𝒰 c) : (ValuedPoint.mk _ (x y)).val (ultralimitMap 𝒰 fun i => mapOf (c i)) = Φ.value y c :=
-    let ⟨_, e, h⟩ := val c m; (h y).trans (Functions.value_eq e y).symm
-  refine (mod.elim (fun {X} _ μ p => ∀ w : X → ℝ, Measurable w → (∀ j t, ∀ s ∈ 𝔞.sec j t, ∀ᵐ x ∂μ, (j * w x - 5 * t : ℝ) ≤ v ((p x).val (ultralimitMap 𝒰 fun i => mapOf (s i)))) →
-    ∀ᵐ x ∂μ, w x ≤ QuaternionForms.mean ((p x).val (ultralimitMap 𝒰 fun i => mapOf (b i)))) dom (·.2) (measurable_subtype_coe.comp measurable_snd)
-    fun j t c m => (low j t c m).mono fun y l => ?_).mono fun y l => ?_
-  · by_cases h : IsTight (listed H) 𝒰 c
-    · exact l.trans_eq (congrArg v (val y c h).symm)
-    · rw [ValuedPoint.val_of_not fun f => h (by simpa only [← ultralimit_graph, graph_mapOf, IsTight] using f.1), QuaternionForms.v_zero]; exact le_top
-  · exact l.trans_eq (congrArg QuaternionForms.mean (val y b tight))
 
 end FormsAsCovers.Blur.Skoda

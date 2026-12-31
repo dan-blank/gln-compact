@@ -19,8 +19,6 @@ def absolute : Integers.Cover (thetaCode L) (Weil L) :=
     exact ⟨a, b, c, d, f, rfl⟩
   ⟨⟨_, _, _, _⟩, h.choose_spec.choose_spec.choose_spec.choose, h.choose_spec.choose_spec.choose_spec.choose_spec.choose⟩
 
-theorem of_absolute : CoverField.of (absolute L) = .closure L := rfl
-
 def smallest : CoverField L := ⟨intField L, le_rfl, (CoverField.closure L).int_le, fun t _ h => Grand.intField_frob h t⟩
 
 def Zone.plain {Z : GaussianFoundations.Flow} {f : ℝ → ℝ} (p : IsProfile (f ∘ Z.pos)) (c : Continuous f) (m : Rules.mass (f ∘ Z.pos) = 1) : Zone Z (Z.ker × Z.ker) :=
@@ -35,16 +33,6 @@ instance (Z : GaussianFoundations.Flow) : Nonempty (Zone Z (Z.ker × Z.ker)) := 
   have p : IsProfile _ := ⟨fun _ => le_max_right .., c.integrable_of_hasCompactSupport s, s⟩
   have pos := Rules.mass_pos (z := 1) p c (by simp)
   exact ⟨.plain (f := fun t => _ * max (1 - |t|) 0) (p.smul (inv_pos.2 pos).le) (by fun_prop) (Rules.mass_smul.trans (inv_mul_cancel₀ pos.ne'))⟩
-
-theorem value_graph_le {Ω : Lin} [Tensor Ω] {x g q g' q' : Op Ω} {φ : Spec Ω Ω} (a : Bound.Base.Has φ q q') (b : Bound.Base.Has φ g g') (e : g * (q - x) = 1) :
-    (φ x.graph).map .fst ≤ g'.range ∧ (φ x.graph).map .snd ≤ (q' * g' - 1).range := by
-  have eq {w} (m : w ∈ φ x.graph) : g' (q' (w (.inl ())) - w (.inr ())) = w (.inl ()) := by
-    have := Bound.Base.transfer (X := x.graph) (Y := ⊥) (x := Sum.elim (fun _ : Unit => g * q - 1) fun _ : Unit => g) (x' := Sum.elim (fun _ => g' * q' - 1) fun _ => g')
-      (Sum.rec (fun _ => (b.mul a).sub Bound.Base.has_one) fun _ => b) 1 (.fst - .snd) (fun u k => by
-        simpa [funext_iff, Unique.forall_iff, ← mem_graph_iff.1 k, sub_eq_iff_eq_add, add_comm] using congr($e (u (.inl ())))) m
-    simpa [funext_iff, Unique.forall_iff, sub_eq_iff_eq_add, add_comm] using this
-  exact ⟨Lin.Sub.map_le_iff.2 fun _ m => Op.mem_range.2 ⟨_, (eq m).trans (by simp)⟩,
-    Lin.Sub.map_le_iff.2 fun w m => Op.mem_range.2 ⟨q' (w (.inl ())) - w (.inr ()), by rw [Op.sub_apply, Op.mul_apply, eq m]; simp⟩⟩
 
 namespace ContainsCurveConstants
 variable {L} {L' Ω : Lin} [World L'] [Sheaves L'] [Places L'] [Tensor Ω] [Complete Ω] {R : Realisation (absolute L) L'} {k : SubField Ω}
@@ -85,22 +73,6 @@ theorem norm_le {T ε} (t : 0 < T) (e : 0 < ε) (x : (H.banded z).ring) (h : H.i
   have := H.rk_map_le b .snd t e h
   rw [has_value (b.integral _ (H.doubled.integral le_rfl b x)), b.width, Nat.card_unique, Nat.cast_one, one_mul, Nat.cast_succ] at this
   exact this.trans_eq (congrArg (· + _ + _) (rank_smul b.g (value (b.val H.doubled) x.1)).symm)
-
-theorem exists_fraction {T ε x} (t : 0 < T) (e : 0 < ε) (h : H.isGeneric.Small T ε (Op.graph x)) : ∃ g h : (H.banded z).ring, x * g = h ∧
-    ∀ m : ℕ, 1 ≤ ‖((H.banded z).box m).ρ g‖ + 6 * ε + 2 * T / (m + 1) ∧ ‖x‖ ≤ ‖((H.banded z).box m).ρ h‖ + 6 * ε + 2 * T / (m + 1) := by
-  obtain ⟨q, c, g, mem, inv⟩ := Bound.Base.exists_const (E := .range (H.banded z).pt) (Exact.rich k) le_top (Residues.swaps k) (x := x) trivial
-  replace c : q ∈ (H.banded z).ring := Bound.Base.const_mem le_top c
-  refine ⟨⟨g, mem⟩, ⟨_, sub_mem (mul_mem c mem) (one_mem _)⟩, show x * g = q * g - 1 by rw [← inv]; noncomm_ring, fun m => ?_⟩
-  let b : z.OddSiteBox R.curve m := Classical.ofNonempty
-  have has (x) := has_value (b.integral _ (H.doubled.integral le_rfl b x))
-  have u : Bound.Base.Has _ g _ := has ⟨g, mem⟩; have v : Bound.Base.Has _ (q * g - 1) _ := ((has ⟨q, c⟩).mul u).sub Bound.Base.has_one
-  change 1 ≤ ‖b.g • value (b.val H.doubled) g‖ + _ + _ ∧ _ ≤ ‖b.g • value (b.val H.doubled) (q * g - 1)‖ + _ + _
-  rw [rank_smul, rank_smul, v.value_eq]
-  have a := H.rk_map_le b .fst t e h; have d := H.rk_map_le b .snd t e h
-  have le := value_graph_le (has ⟨q, c⟩) u (mul_eq_one_comm.1 inv)
-  rw [b.width, Nat.card_unique, Nat.cast_one, one_mul, Nat.cast_succ] at a d
-  rw [top_unique (a := x.graph.map .fst) fun v _ => Lin.Sub.mem_map.2 ⟨Sum.elim v fun _ => x (v ()), mem_graph_iff.2 rfl, by simp⟩, rk_top, Nat.card_unique, Nat.cast_one] at a
-  exact ⟨a.trans (add_le_add (add_le_add (rk_mono le.1) le_rfl) le_rfl), d.trans (add_le_add (add_le_add (rk_mono le.2) le_rfl) le_rfl)⟩
 
 theorem deep {I : Type} [Countable I] {𝒰 : Ultrafilter I} [Unbounded (𝒰 : Filter I)] (a : I → (H.banded z).ring) (h : H.isGeneric.whole 𝒰 (ultraproductOpHom 𝒰 (a · |>.1)).graph)
     {r : ℕ → ℝ} (lim : ∀ m, Tendsto (fun i => ‖((H.banded z).box m).ρ (a i)‖) 𝒰 (𝓝 (r m))) : Tendsto r atTop (𝓝 ‖ultraproductOpHom 𝒰 (a · |>.1)‖) := by

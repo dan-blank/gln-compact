@@ -34,39 +34,7 @@ theorem sum {X : ι → Points F → Ser (Ser F)} (S : Finset ι) (h : ∀ m, Po
 
 theorem congr (h : Poly d X) (e : ∀ i < d, p i = q i) : X p = X q := by induction h <;> simp [*]
 
-theorem lies (h : Poly d X) : Lies univ X := by
-  induction h with
-  | const Z => exact (Nominal.lies Z).of fun _ e => funext fun _ => e
-  | var m _ _ q => exact q.of fun g e => funext fun p => by simpa [smul_comm g] using congrArg (_ • · p) e
-  | add _ _ p q => exact (lies_prod.2 ⟨p, q⟩).of (by simp +contextual [funext_iff])
-
-theorem expand (h : Poly (d + 1) X) :
-    ∃ (S : Finset ℤ) (Y : ℤ → Points F → Ser (Ser F)), (∀ m, Poly d (Y m)) ∧ ∀ p, X p = ∑ m ∈ S, (p d).val ^ m • Y m p := by
-  induction h with
-  | const Z h => exact ⟨{0}, fun _ _ => Z, fun _ => const Z h, by simp⟩
-  | @var i _ k l _ q =>
-    obtain ⟨S, Y, h, e⟩ := q
-    obtain l | rfl := Nat.lt_succ_iff_lt_or_eq.1 l
-    · exact ⟨S, _, fun m => (h m).var k l, by simp [e, Finset.smul_sum, smul_smul, mul_comm]⟩
-    · exact ⟨S.map (addLeftEmbedding k), fun m => Y (m - k), fun _ => h _, by simp [e, Finset.smul_sum, smul_smul, zpow_add₀]⟩
-  | add _ _ p q =>
-    obtain ⟨⟨S, Y, h, e⟩, S', Y', h', e'⟩ := And.intro p q
-    refine ⟨S ∪ S', fun m p => (if m ∈ S then Y m p else 0) + if m ∈ S' then Y' m p else 0, fun m => ?_, by simp [e, e', Finset.sum_add_distrib]⟩
-    dsimp only; split_ifs <;> apply add <;> first | exact const 0 | apply h | apply h'
-
 end Poly
-
-theorem val_of_values {S : Finset ℤ} {Y : ℤ → Ser (Ser F)} (h : ∀ c ≠ (0 : Scalar (Ser F)), ∑ m ∈ S, C.scalar c ^ m • Y m ∈ Val r) : ∀ m ∈ S, Y m ∈ Val r := by
-  induction S using Finset.induction generalizing Y with
-  | empty => simp
-  | insert k S n q =>
-    have a (m) (i : m ∈ S) : Y m ∈ Val r := by
-      have z : t F ^ m - t F ^ k ≠ 0 := sub_ne_zero.2 fun e => n (by rwa [← show m = k by simpa using congrArg ord e])
-      have := q (Y := fun m => C.scalar (t F ^ m - t F ^ k) • Y m) (fun c o => ?_) m i
-      · rwa [smul_mem_val_iff ((map_ne_zero _).2 z), ord_C, Int.cast_zero, sub_zero] at this
-      convert sub_mem (h (c * t F) (by simpa)) (Val.mono (Val.smul (s := C.scalar (t F) ^ k) (h c o)) (by simp)) using 1
-      simp [n, Finset.smul_sum, smul_smul, mul_zpow, mul_sub, sub_smul, mul_comm, smul_sub]
-    simpa [n, add_mem_cancel_right (sum_mem a), eq_true a] using h 1 one_ne_zero
 
 structure Analytic (d : ℕ) (Ω : Set (Points F)) (X : Points F → Ser (Ser F)) : Prop where
   bounded : ∃ r, ∀ p ∈ Ω, X p ∈ Val r
@@ -93,9 +61,6 @@ theorem smul (h : Analytic d Ω X) (c : Scalar (Ser (Ser F))) : Analytic d Ω fu
 theorem sum {X : ι → Points F → Ser (Ser F)} (S : Finset ι) (h : ∀ m, Analytic d Ω (X m)) : Analytic d Ω fun p => ∑ m ∈ S, X m p :=
   Finset.sum_fn S X ▸ Finset.sum_induction X (Analytic d Ω) (fun _ _ => add) (const (zero_mem _)) fun m _ => h m
 
-theorem exists_poly (h : Analytic d Ω X) (m : q ∈ Ω) (r) : ∃ P, Poly d P ∧ P q = X q ∧ ∀ p ∈ Ω, X p - P p ∈ Val r :=
-  let ⟨P, i, v⟩ := h.approx r; ⟨_, i.add (.const _ (Val.series (v q m))), by simp, fun p n => by simpa only [sub_add_eq_sub_sub] using sub_mem (v p n) (v q m)⟩
-
 variable (lt : i < d) (b : ∀ p ∈ Ω, (p i).n ≤ B)
 include b
 
@@ -106,12 +71,6 @@ include lt
 theorem var (k : ℤ) (h : Analytic d Ω X) : Analytic d Ω fun p => (p i).val ^ k • X p := by
   suffices Analytic d Ω fun p => (p i).val ^ k • 1 by simpa using this.mul h
   exact ⟨⟨_, fun p m => Val.mono (Val.smul Val.one) ((le_mul b m k).trans (by simp [mul_comm]))⟩, fun _ => ⟨_, .var k lt (.const 1), by simp⟩⟩
-
-theorem emb {Z : Ser F} (h : Z ∈ series F) : Analytic d Ω fun p => (p i).emb Z := by
-  obtain ⟨k, v⟩ := exists_val h
-  refine ⟨⟨_, fun p m => Val.mono ((p i).scales.val v) (le_mul b m k)⟩, fun r =>
-    ⟨_, .sum (.Ico k ⌈r⌉₊) fun n => .var n lt (.const (C (C (coeff n Z)))), fun p m => ?_⟩⟩
-  simpa using Val.mono (b := r) ((p i).scales.val (Val.sub_sum v ⌈r⌉₊)) ((Nat.le_ceil r).trans (le_mul_of_one_le_left (by simp) (p i).one_le))
 
 theorem ev {Θ : Ser (Ser F)} (lt' : l < d) (o : ∀ p ∈ Ω, (p l).n < (p i).n) (h : Θ ∈ plane F) : Analytic d Ω fun p => ev (p i) (p l) Θ := by
   obtain ⟨k, v⟩ := exists_val₂ h
@@ -129,11 +88,5 @@ theorem ev {Θ : Ser (Ser F)} (lt' : l < d) (o : ∀ p ∈ Ω, (p l).n < (p i).n
   simp [Dirichlet.ev, o p m, smul_smul, zpow_sub₀, div_zpow, div_mul_eq_mul_div, mul_div_assoc]
 
 end Analytic
-
-theorem Poly.analytic {Ω : Set (Points F)} {B : ℝ} (h : Poly d X) (b : ∀ p ∈ Ω, ∀ i < d, (p i).n ≤ B) : Analytic d Ω X := by
-  induction h with
-  | const _ h => exact .const h
-  | var m l _ q => exact q.var l (b · · _ l) m
-  | add _ _ p q => exact p.add q
 
 end GaussianFoundations.Laurent.Dirichlet.AnalyticTower

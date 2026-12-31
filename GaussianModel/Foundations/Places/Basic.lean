@@ -100,7 +100,6 @@ theorem tail_inf (h : Sheaf.Apart I I') (v a) : tail (I ⊓ I') v a = 1 - (1 - t
 
 theorem hiddenDegree_product (h : Sheaf.Apart F G) : hid (F ⊠ G) = rk (sat G) * hid F + rk (sat F) * hid G := product_of_law h (law_product h)
 theorem hiddenDegree_smul (h : Sheaf.Apart I F) : hid (I • F) = rk (sat F) * hid I + rk (sat I) * hid F := by rw [smul_def, hiddenDegree_reindex, hiddenDegree_product h]
-theorem hiddenDegree_mul (h : Sheaf.Apart I I') : hid (I * I') = rk (sat I') * hid I + rk (sat I) * hid I' := hiddenDegree_smul h
 @[simp] theorem hiddenDegree_pow (I : L.Sheaf Unit) : hid (I.pow ι) = Nat.card ι * hid I := by simpa using hiddenDegree_smul (I := I) (F := (⊤ : L.Sheaf ι)) (by simp)
 
 theorem hiddenDegree_inf_pow (h : Sheaf.Apart I F) : hid (F ⊓ I.pow ι) = rk (sat F) * hid I + rk (sat I) * hid F := by
@@ -108,9 +107,6 @@ theorem hiddenDegree_inf_pow (h : Sheaf.Apart I F) : hid (F ⊓ I.pow ι) = rk (
   simp [hiddenLength_sup_pow h, sheafCorank] at this; linarith
 
 theorem hiddenPart_sup (h : Sheaf.Apart I I') : hid (I ⊔ I') = sheafCorank I' * hid I + sheafCorank I * hid I' := by simpa [pow_unit] using hiddenLength_sup_pow h.symm
-
-theorem hiddenDegree_inf (h : Sheaf.Apart I I') : hid (I ⊓ I') = rk (sat I') * hid I + rk (sat I) * hid I' := by
-  simpa [pow_unit, add_comm] using hiddenDegree_inf_pow h.symm
 
 theorem tail_sheaf_product (hX : Bdl X) (h : Sheaf.Apart (sheaf X) G) (v a) :
     Nat.card (ι × κ) - tail (sheaf X ⊠ G) v a = rk X * (Nat.card κ - tail G v a) := by

@@ -13,9 +13,6 @@ protected theorem Lin.Map.Mor.hn (m : f.Mor D E) : HarderNarasimhanLattice.Mor (
   rw [show f.image (X ⊓ f.preimage Z) = f.image X ⊓ Z by ext; aesop, inf_assoc, inf_eq_right.2 (f.preimage_mono bot_le)] at this
   linarith [f.rk_exact X, rk_sup_add_inf (f.image X) Z]
 
-theorem image_step_le [Complete L] (n : Neutral f.graph) (h : IsSubbundlePair X' X) (h' : IsSubbundlePair Z' Z) (l' : f.image X' ≤ Z') (l : f.image X ≤ Z) (a : ℝ) :
-    f.image (step X' X a) ≤ step Z' Z a := (Lin.Map.mor_zero_iff.2 n).hn.step h h' l' l a
-
 omit [Ranked L] [Degrees L] in
 theorem Lin.Sub.relPreimage_relImage_eq (l : R.comap .inl ≤ X) (l' : X ≤ R.map .fst) : R.relPreimage (R.relImage X) = X := by
   ext x; simp only [mem_relPreimage, mem_relImage]

@@ -46,7 +46,6 @@ theorem exists_sections : ∃ C, (h.legs l).Sections C ∧ (h.legs l).HasBases :
 theorem hasBases : (h.legs l).HasBases := (h.exists_sections l).choose_spec.2
 theorem hasFrames : (h.legs l).HasFrames := Legs.hasFrames (h.fits l) (h.hasBases l)
 theorem hasMultipliers : (h.legs l).HasMultipliers := Legs.hasMultipliers (h.fits l) (h.hasBases l)
-theorem hasSpectators : (h.legs l).HasSpectators := Legs.hasSpectators (h.fits l) (h.hasBases l)
 theorem hasPoles : (h.legs l).HasPoles := Legs.hasPoles (plainFlat S j) (h.hasBases l) (h.hasFrames l)
 theorem hasGauss : (h.legs l).HasGauss := Legs.hasGauss (h.hasBases l) (Legs.seesPoints (h.fits l)) h.gauss
 

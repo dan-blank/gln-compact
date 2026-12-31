@@ -52,20 +52,6 @@ theorem entire_mul_ne_zero (hf : Differentiable ℂ f) (hg : Differentiable ℂ 
 theorem entire_cancel {g' : E → ℂ} (hf : Differentiable ℂ f) (n : f ≠ 0) (hg : Continuous g) (hg' : Continuous g')
     (h : ∀ x, f x ≠ 0 → g x = g' x) : g = g' := hg.ext_on (dense_ne_zero hf n) hg' h
 
-theorem entire_ae_ne_zero [FiniteDimensional ℂ E] [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
-    (h : Differentiable ℂ f) (n : f ≠ 0) : ∀ᵐ x ∂μ, f x ≠ 0 := by
-  obtain ⟨a, n⟩ := Function.ne_iff.1 n
-  have := FiniteDimensional.proper ℂ E
-  have := FiniteDimensional.trans ℝ ℂ E
-  have c := h.continuous
-  have k : ∀ᵐ v ∂μ, ∀ᵐ t : ℝ, f (a + t • v) ≠ 0 := .of_forall fun v =>
-    ((countable_zeros_line h n v).preimage Complex.ofReal_injective).ae_notMem _
-  rw [Measure.ae_ae_comm (isOpen_ne_fun (by fun_prop) continuous_const).measurableSet] at k
-  obtain ⟨t, k, z⟩ := (k.and (Measure.ae_ne _ 0)).exists
-  filter_upwards [(measurePreserving_add_left μ (-a)).quasiMeasurePreserving.ae
-    ((Measure.quasiMeasurePreserving_smul μ (inv_ne_zero z)).ae k)] with x m
-  rwa [smul_inv_smul₀ z, add_neg_cancel_left] at m
-
 variable (E) in
 def entire : Subalgebra ℂ (E → ℂ) where
   carrier := {f | Differentiable ℂ f}

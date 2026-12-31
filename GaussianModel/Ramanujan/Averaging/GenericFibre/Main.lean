@@ -27,10 +27,6 @@ theorem Dominant.surjective {f : Map P X} [f.Linear] (h : B.Dominant f) : Surjec
   refine ⟨B.genericMap.pt y, Point.ext_forms fun s => ?_⟩
   rw [f.mem_pt s.mem, Family.mem_pt_fibre, comp_apply, Map.mem_pt _ s.mem, Map.mem_pt _ (Map.map_mem _ s.mem), Family.fibreTo_extendMap]
 
-omit [IsAlgClosed k] in
-theorem Dominant.weakLefschetz₃_total (h : B.Dominant f.toMap) (w : X.WeakLefschetz₃ ρ.I) : P.WeakLefschetz₃ π.I :=
-  (w.comap f.toMap h.surjective).of_zeros_eq (Set.ext fun _ => f.le_pt.symm.trans f.mem_Z.symm)
-
 omit [IsAlgClosed k] [P.Projective] in
 theorem horizontal_generic (B : P.Params) (I : Ideal P.A) [P.Homog I] [G : B.Good I] : (family B).Horizontal P.generic :=
   .of_le (((family B).range_pt_fibre isGeneric.1).le ⟨G.weakLef.nonempty.some, rfl⟩) (generic_le _)

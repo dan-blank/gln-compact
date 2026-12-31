@@ -67,9 +67,6 @@ theorem density_push (h : Δ.Obeys Z) (k : Δ'.Obeys Z') (q : S'.NearQuot S φ �
   rw [← h.crossing, Δ.crossing_covers Δ' q, Measure.restrict_restrict_of_subset (by simp), Z'.measure_push]
   simp only [Measure.restrict_map π.continuous.measurable m, preimage_ofPred_eq, π.pos_map, k.crossing]
 
-theorem top_iff (h : Δ.Obeys Z) (k : Δ'.Obeys Z') (q : S'.NearQuot S φ π) : Z.H = ⊤ ↔ Z'.image (π : D' →* D).ker = ⊤ := by
-  rw [← not_iff_not, ← Ne, ← density_self_eq_top one_ne_zero, h.density_push k q, density_self_eq_top one_ne_zero, Z'.push_H]
-
 theorem pull_eq_conj (h : Δ.Obeys Z) (k : Δ'.Obeys Z') (q : S'.NearQuot S φ π) (z : Z.H = ⊥) : ∃ g, Z.pull π = Z'.conj g := by
   obtain ⟨g, e⟩ := Supplement.eq_conj z (h.density_push k q)
   have z' : (Z.pull π).H = ⊥ := (Z.pull_H π).trans z
@@ -81,19 +78,7 @@ theorem pull_eq_conj (h : Δ.Obeys Z) (k : Δ'.Obeys Z') (q : S'.NearQuot S φ �
   rw [← (Shape.mem_graph_of_bot _ z').1 m, (Shape.mem_graph_of_bot _ z').1 (le (Shape.rot_mem _ σ))]
   exact Shape.rot_mem ..
 
-theorem _root_.QuaternionForms.PreDisc.Places.subgroup (h : Δ.Places Z x a) (o : IsOpenEmbedding π) {S' : Scaling F D'} (k : ∀ σ, S' σ = S (π σ)) (Δ' : Disc S') :
-    Δ'.Places (Z.pull π) x a :=
-  ⟨h.ne_zero, h.depth, fun i j => by
-    rw [Δ.green_comp o k Δ' (.inl (h.depth_ne_top i)), Z.measure_pull _ _ π o, ← preimage_unequal π]
-    simp only [Measure.restrict_smul, ← o.measurableEmbedding.comap_restrict, h.green]⟩
-
-theorem subgroup (h : Δ.Obeys Z) (o : IsOpenEmbedding π) {S' : Scaling F D'} (k : ∀ σ, S' σ = S (π σ)) (Δ' : Disc S') : Δ'.Obeys (Z.pull π) :=
-  fun _ _ _ _ x z t => (h x z t).imp fun _ p => p.subgroup o k Δ'
-
 end Obeys
-
-theorem Fills.subgroup (h : Δ.Fills Z) (o : IsOpenEmbedding π) {S' : Scaling F D'} (k : ∀ σ, S' σ = S (π σ)) (Δ' : Disc S') : Δ'.Fills (Z.pull π) :=
-  fun _ a n => let ⟨E, _, i, c, x, p⟩ := h a n; ⟨E, _, i, c, x, p.subgroup o k Δ'⟩
 
 end PreDisc
 end QuaternionForms

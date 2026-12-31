@@ -44,23 +44,6 @@ theorem length_mul_le (p : 𝒦.Priced N w θ J μ) (p' : 𝒦.Priced (N * M) w 
   grw [𝒦.length_triangle (N * M) (X * Y) (Z * Y ⊔ J * Y) (Z * Y ⊔ I), add_le_add_iff_left, sup_comm (Z * Y) (J * Y), 𝒦.length_sup_of_le _ _ le_sup_left]
   gcongr; exact le_sup_right
 
-theorem le_length_mul_const (p : 𝒦.Priced N w θ J μ) (p' : 𝒦.Priced (N * Q) w θ I ν) (X Z : K.Mod Unit) (q : Q.IsConst := by amb)
-    (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (a : Apart X Q.source := by sites) (a' : Apart Z Q.source := by sites) :
-    𝒦.length N X (Z ⊔ J) + 𝒦.length (N * Q) (N * Q).source I ≤
-      𝒦.length (N * Q) (X * Q.source) (Z * Q.source ⊔ I) + 𝒦.length N N.source J + 𝒦.H ^ 2 * 𝒦.η := by
-  have := p.valid; have := p.lies; have := p.le; have := p'.le
-  have : (N * Q).source ≲ J * Q.source := Within.mul (I := N.source) (by within) .rfl
-  have : X * Q.source ≤ (N * Q).source := by amb
-  have j : I ⊔ J * Q.source ≤ (N * Q).source := by amb
-  have e₁ := 𝒦.length_sup_eq (N * Q) (N * Q).source I (J * Q.source)
-  have e₂ := 𝒦.length_le_add (N * Q) (N * Q).source (J * Q.source) I
-  have e₃ := 𝒦.length_le_add (N * Q) (X * Q.source) I (Z * Q.source ⊔ J * Q.source)
-  have e₄ : 𝒦.length (N * Q) (N * Q).source _ = _ := 𝒦.length_mul_const N Q N.source J
-  rw [sup_eq_left.2 p'.le, sup_comm] at e₁
-  rw [← 𝒦.length_mul_const N Q X (Z ⊔ J), sup_mul_eq]
-  linarith [p.length_mul_small p' Q.source, 𝒦.length_mono (N * Q) (le_refl I) (le_sup_right (a := Z * Q.source) (b := J * Q.source)),
-    𝒦.length_mono (N * Q) (le_refl (X * Q.source)) (show Z * Q.source ⊔ I ≤ I ⊔ (Z * Q.source ⊔ J * Q.source) by order)]
-
 theorem length_le_const (p : 𝒦.Priced (N * Q) w θ J μ) (p' : 𝒦.Priced (N * M) w θ I ν) (X) (r : Q.rank = ρ * M.rank) (h : 1 ≤ ρ := by degs)
     (n : N.Valid := by amb) (m : M.Valid := by amb) (q : Q.IsConst := by amb) (g : M.gen ≤ N.gen := by degs)
     (d : Disjoint N.sites (M.sites ∪ Q.sites) := by sites) (i : Q.source ≤ M.source := by amb) (l : X ≤ (N * Q).source := by amb) :
@@ -95,23 +78,6 @@ theorem dim_mul_le (N M : Amb K P) (θ X Y) (n : 𝒦.Frame N := by amb) (m : M.
     𝒦.dim (N * M) θ (X * Y) ≤ rk (span Y) / M.rank * 𝒦.dim N θ X + 𝒦.H ^ 2 * 𝒦.η := by
   simpa [dim_def] using (n.price_lengthLeMulShare_of_mem_Icc θ).length_mul_le (f.price_lengthLeMulShare_of_mem_Icc θ) X ⊥ Y
 
-theorem dim_mul_const_le (N Q : Amb K P) (θ X) (n : 𝒦.Frame N := by amb) (q : Q.IsConst := by amb) (h : θ ∈ Set.Icc 0 𝒦.H := by degs)
-    (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (a : Apart X Q.source := by sites) :
-    𝒦.dim (N * Q) θ (X * Q.source) ≤ 𝒦.dim N θ X + 𝒦.H ^ 2 * 𝒦.η := by
-  simpa only [← q.rank, div_self q.1.rank_pos.ne', one_mul] using 𝒦.dim_mul_le N Q θ X Q.source
-
-theorem length_le_mul_const (N Q : Amb K P) (θ) (X Z : K.Mod Unit) (n : 𝒦.Frame N := by amb) (q : Q.IsConst := by amb) (h : θ ∈ Set.Icc 0 𝒦.H := by degs)
-    (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (a : Apart X Q.source := by sites) (a' : Apart Z Q.source := by sites) :
-    𝒦.length N X (Z ⊔ 𝒦.zero N θ) ≤ 𝒦.length (N * Q) (X * Q.source) (Z * Q.source ⊔ 𝒦.zero (N * Q) θ) + 3 * (𝒦.H ^ 2 * 𝒦.η) := by
-  have f := n.mul_const q d
-  have a := 𝒦.le_dim f h; have b := 𝒦.dim_le N θ N.source
-  simp only [dim_def, q.mul_vol] at a b
-  linarith [(n.price_lengthLeMulShare_of_mem_Icc θ).le_length_mul_const (f.price_lengthLeMulShare_of_mem_Icc θ) X Z, 𝒦.η_le 2]
-
-theorem dim_le_mul_const (N Q : Amb K P) (θ X) (n : 𝒦.Frame N := by amb) (q : Q.IsConst := by amb) (h : θ ∈ Set.Icc 0 𝒦.H := by degs)
-    (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (a : Apart X Q.source := by sites) :
-    𝒦.dim N θ X ≤ 𝒦.dim (N * Q) θ (X * Q.source) + 3 * (𝒦.H ^ 2 * 𝒦.η) := by simpa [dim_def] using 𝒦.length_le_mul_const N Q θ X ⊥
-
 theorem dim_le_const (N M Q : Amb K P) (θ X) (r : Q.rank = M.rank) (n : 𝒦.Frame N := by amb) (m : M.Valid := by amb) (q : Q.IsConst := by amb)
     (f : 𝒦.Frame (N * M) := by amb) (g : M.gen ≤ N.gen := by degs) (h : θ ∈ Set.Icc 0 𝒦.H := by degs)
     (d : Disjoint N.sites (M.sites ∪ Q.sites) := by sites) (i : Q.source ≤ M.source := by amb) (l : X ≤ (N * Q).source := by amb) :
@@ -123,24 +89,5 @@ theorem dim_const_le (N M Q : Amb K P) (θ X) (r : Q.rank = M.rank) (n : 𝒦.Fr
     (d : Disjoint N.sites (M.sites ∪ Q.sites) := by sites) (i : Q.source ≤ M.source := by amb) (l : X ≤ (N * Q).source := by amb) :
     𝒦.dim (N * Q) θ X ≤ 𝒦.dim (N * M) θ X + N.vol * M.deficit 𝒦.w θ Q.source + 𝒦.H ^ 2 * 𝒦.η := by
   simpa only [dim_def, q.mul_vol] using ((n.mul_const q (by sites)).price_lengthLeMulShare_of_mem_Icc θ).length_const_le (f.price_lengthLeMulShare_of_mem_Icc θ) X r
-
-theorem dim_const_le_deficit_part (k) (N M Q : Amb K P) (θ X) (r : Q.rank = M.rank) (n : 𝒦.Frame N := by amb) (m : M.Valid := by amb) (q : Q.IsConst := by amb)
-    (f : 𝒦.Frame (N * M) := by amb) (g : M.gen ≤ N.gen := by degs) (h : θ ∈ Set.Icc 0 𝒦.H := by degs)
-    (d : Disjoint N.sites (M.sites ∪ Q.sites) := by sites) (i : Q.source ≤ M.source := by amb) (l : X ≤ (N * Q).source := by amb) :
-    𝒦.dim (N * Q) θ X ≤ 𝒦.dim (N * M) θ X + N.vol * (M.deficit (𝒦.page k) θ Q.source + (N * Q).share (𝒦.page !k) θ X) + 𝒦.H ^ 2 * 𝒦.η := by
-  have p := (n.mul_const q (by sites)).price_lengthLeMulShare_of_mem_Icc θ
-  have a : (N * Q).share 𝒦.w θ (X ⊓ 𝒦.zero (N * M) θ) ≤ M.deficit (𝒦.page k) θ Q.source + (N * Q).share (𝒦.page !k) θ X + 𝒦.η := by
-    linarith [𝒦.share_page_add_share_page_not k (N * Q) θ (X ⊓ 𝒦.zero (N * M) θ), N.share_const_le (𝒦.page k) M Q θ (X ⊓ 𝒦.zero (N * M) θ) r, f.proportion_part_zero k θ,
-      (N * M).share_le_share (𝒦.page k) θ (inf_le_right (a := X) (b := 𝒦.zero (N * M) θ)),
-      (N * Q).share_le_share (𝒦.page !k) θ (inf_le_left (a := X) (b := 𝒦.zero (N * M) θ))]
-  rw [q.mul_vol] at p
-  simp only [dim_def]
-  linarith [p.length_le_of_share a, p.length_const_le_add (f.price_lengthLeMulShare_of_mem_Icc θ) X (r.trans (one_mul _).symm)]
-
-theorem gauss_mul_le (N M : Amb K P) (θ X Y) (n : 𝒦.Frame N := by amb) (m : M.Valid := by amb) (f : 𝒦.Frame (N * M) := by amb)
-    (g : M.gen ≤ N.gen := by degs) (h : 1 ≤ θ := by degs) (b : ∀ i, 2 * θ ≤ N.deg i := by amb) (d : Disjoint N.sites M.sites := by sites)
-    (x : X ≤ N.source := by amb) (l : Y ≤ M.source := by amb) (o : Lies N.sitesᶜ Y := by sites) (a : Apart X Y := by sites) :
-    𝒦.gauss (N * M) θ (X * Y) ≤ rk (span Y) / M.rank * 𝒦.gauss N θ X + 𝒦.H ^ 2 * 𝒦.η := by
-  simpa [gauss_def] using (n.price_length_dimension_bound_of_one_le θ).length_mul_le (f.price_length_dimension_bound_of_one_le θ) X ⊥ Y
 
 end RankTwoForms.Lift.Kit

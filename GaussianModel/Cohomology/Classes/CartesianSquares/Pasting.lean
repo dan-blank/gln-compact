@@ -34,24 +34,10 @@ theorem supp_push_sections [X.Projective] [Y.Projective] (f : Map Y X) [f.Linear
   rw [show Mod.mapH (0 : N ⟶ N) 0 = 0 from Mod.hom_injective mapH_zero, show f.pushMap 0 = 0 from f.pushFunctor.map_zero ..] at i
   exact fun x => not_imp_not.1 fun h => Module.notMem_support_iff'.2 fun m => Variety.injOn_iff.1 i x h m rfl
 
-theorem independent_of_flatOn [X.Projective] [X'.Projective] [g.Linear] (h : f.FlatOn (f.pt ⁻¹' .range g.pt)) : f.Independent g :=
-  Independent.symm fun N _ ⟨_, mem, b⟩ => (RightExact.acyclic_of_injOn (T := f.rightExact) (U := f.pt ⁻¹' .range g.pt) h _).generise fun y _ m =>
-    ⟨y, g.supp_push_sections N ((InjOn.of_injective (S := .univ) (g.pushMap_injective (u := N.toH)
-      (toH_bijective_of_chart (Ideal.le_radical mem) b).1)).supp ⟨trivial, m⟩), le_rfl⟩
-
-theorem Cartesian.independent_of_flat [X.Projective] [X'.Projective] [g.Linear] (c : Cartesian f g f' g') (e : Map W Y)
-    (h : f.FlatOn (f.pt ⁻¹' .range g.pt)) (h' : (f.comp e).FlatOn ((f.comp e).pt ⁻¹' .range g.pt)) : e.Independent g' :=
-  c.independent (independent_of_flatOn h) (independent_of_flatOn h')
-
 theorem Cartesian.between {e : Map W Y} {e' : Map W' Y'} {g'' : Map W' W} {p p'} (c : Cartesian f g f' g') (d : Cartesian p g p' g'')
     (a : f.ring.Flat) (b : p.ring.Flat) (w : e.comp g'' = g'.comp e') (x : f.comp e = p) (y : f'.comp e' = p') : Cartesian e g' e' g'' ∧ e.Independent g' := by
   subst x y
   exact ⟨(c.paste_iff w).1 d, c.independent ((flatOn_of_ring a).independent g).symm ((flatOn_of_ring b).independent g).symm⟩
-
-theorem square_prodMap (f : Map X' X) (g : Map Y' Y) [f.Linear] [g.Linear] :
-    Cartesian (f.prodMap (.id Y)) ((Map.id X).prodMap g) (f.prodMap (.id Y')) ((Map.id X').prodMap g) ∧
-      (f.prodMap (.id Y)).Independent ((Map.id X).prodMap g) :=
-  (cartesian_snd g X).flip.between (cartesian_snd g X').flip (flat_snd ..) (flat_snd ..) (by simp) (by simp) (by simp)
 
 theorem square_graph (f : Map Y X) (e : Map W Y) [f.Linear] [e.Linear] :
     Cartesian ((Map.id X).prodMap e) (f.pair (.id Y)) e ((f.comp e).pair (.id W)) ∧ ((Map.id X).prodMap e).Independent (f.pair (.id Y)) :=

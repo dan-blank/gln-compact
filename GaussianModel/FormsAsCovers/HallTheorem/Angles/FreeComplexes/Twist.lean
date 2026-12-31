@@ -22,18 +22,6 @@ theorem Fits.isGood (h : Fits F) (l : d + 𝔸.h ≤ 0) : IsGood d F :=
 
 theorem Fits.congr (h : Fits F) (e : F.dim = F'.dim) : Fits F' := ⟨e ▸ h.1, e ▸ h.2⟩
 
-theorem Fits.corank_eq (h : Fits F) (e : F.dim = F'.dim) (l : d + 𝔸.h ≤ 0) (x : ι → _) : corank d x F = corank d x F' := funext fun A => by
-  obtain ⟨_, _, t⟩ := IsTri.cone (lin 𝔸 d x A)
-  rw [(Presents.of_tri t).dim (h.isGood l), (Presents.of_tri t).dim ((h.congr e).isGood l), e]
-
-theorem corank_comap (F : RankFn (𝔸'.Mod R)) (Φ : 𝔸.Mod R ⥤ 𝔸'.Mod R) [Φ.CommShift ℤ] [Φ.IsTriangulated] {d'} {x : ι → _} {y : ι → _}
-    (e : O 𝔸' R d' ⟶ O 𝔸 R d ⋙ Φ) (e' : O 𝔸' R (d' + 𝔸'.h) ⟶ O 𝔸 R (d + 𝔸.h) ⋙ Φ) (_ : ∀ W, IsIso (e.app W)) (_ : ∀ W, IsIso (e'.app W))
-    (h : ∀ i W, (timesO 𝔸' R (y i) _ _).app W ≫ e.app W = e'.app W ≫ Φ.map ((timesO 𝔸 R (x i) _ _).app W)) :
-    corank d x (F.comap Φ) = corank d' y F := funext fun A => by
-  refine congrArg₂ HSub.hSub ((F.comap_dim Φ _).trans (F.dim_iso (asIso (e.app A.tgt))).symm) ?_
-  rw [RankFn.comap_r, ← F.iso_comp (e'.app A.src), ← F.comp_iso (lin ..) (e.app A.tgt)]
-  simp only [lin, Functor.map_sum, Preadditive.sum_comp, Preadditive.comp_sum, Category.assoc, h, e'.naturality_assoc, Functor.map_comp, Functor.comp_map]
-
 section
 
 variable {T : GrMod (Deg ω) (ModuleCat.{0} R) ⥤ GrMod (Deg ω') (ModuleCat.{0} R)} {a' b' : G'}
@@ -83,35 +71,11 @@ theorem exists_twist (n) {a' b'} (h : a + n = a') (k : b + n = b') : ∃ (e : O 
     exact (isIso_iff_of_reflects_iso _ (isFin _).ι).1 (IsIso.comp_isIso' ((𝔸.of R).map_isIso ((mate (J a)).app W.obj)) inferInstance)
   exact ⟨_, _, i a, i b, fun x => times_mateO (J a) (J b) _ fun _ => rfl⟩
 
-theorem corank_twist (F : RankFn (𝔸.Mod R)) (n) (x : ι → _) : corank d x (F.comap (FinPart.map (𝔸.twist R n))) = corank (d - n) x F :=
-  have ⟨e, e', i, j, h⟩ := exists_twist 𝔸 R n (sub_add_cancel d n) (show d - n + 𝔸.h + n = d + 𝔸.h by abel)
-  corank_comap F _ e e' i j fun _ => h _
-
 theorem Fits.twist (h : Fits F) {n} (p : 0 ≤ n) : Fits (F.comap (FinPart.map (𝔸.twist R n))) := by
   refine ⟨fun Y z => (F.comap_dim ..).trans (h.low _ fun b l j m => (cohomologyLength_twist₂ ..).trans (z _ (add_nonneg l p) j m)), fun a W l j m => ?_⟩
   obtain ⟨e, -, _, -⟩ := exists_twist 𝔸 R n (sub_add_cancel a n) (sub_add_cancel a n)
   rw [F.comap_dim]
   exact (F.dim_iso (((FinPart.map (𝔸.twist R n)).commShiftIso j).app _ ≪≫ (shiftFunctor _ j).mapIso (asIso (e.app W)).symm)).trans
     (h.free _ W (sub_nonpos.2 (l.trans p)) j m)
-
-variable (𝔸 d) in
-theorem exists_subst (x : ι → MvPolynomial V ℤ) [Spans 𝔸 x] (y : κ → MvPolynomial V ℤ) (h : ∀ k, y k ∈ Deg ω 𝔸.h) : ∃ m : ι → κ → ℤ,
-    ∀ (R : Type) [Ring R] [BigLength R] (A : Pencil κ (Val R)), lin 𝔸 d y A = lin 𝔸 d x ⟨A.src, A.tgt, fun i => ∑ k, m i k • A.map k⟩ := by
-  have s {y} (h : y ∈ Deg ω 𝔸.h) : y ∈ Submodule.span ℤ (.range x) := by
-    induction h using IsWeightedHomogeneous.induction_on with
-    | zero => exact zero_mem _
-    | add _ _ _ _ p q => exact add_mem p q
-    | monomial m k e =>
-      rw [← mul_one k, ← smul_eq_mul, ← smul_monomial]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span (Spans.out m e))
-  choose m e using fun k => (Submodule.mem_span_range_iff_exists_fun ℤ).1 (s (h k))
-  refine ⟨fun i k => m k i, fun R _ _ A => ?_⟩
-  obtain ⟨t, w⟩ : ∃ t : MvPolynomial V ℤ →+ _, ∀ y, (timesO 𝔸 R y d (d + 𝔸.h)).app A.tgt = t y := by
-    refine ⟨.mk' (fun y => (timesO 𝔸 R y d (d + 𝔸.h)).app A.tgt) fun u v => ObjectProperty.hom_ext _ (((𝔸.of R).congr_map ?_).trans (𝔸.of R).map_add), fun _ => rfl⟩
-    show lift _ = lift _ + lift _
-    rw [map_add, Preadditive.comp_add, lift, Functor.map_add, Preadditive.add_comp]; rfl
-  simp only [lin, w, ← e, map_sum, map_zsmul, Functor.map_sum, Functor.map_zsmul, Preadditive.comp_sum, Preadditive.sum_comp, Preadditive.zsmul_comp,
-    Preadditive.comp_zsmul]
-  exact Finset.sum_comm
 
 end FormsAsCovers.Hall.Angles.Free

@@ -61,10 +61,6 @@ theorem mem_cell_smul (k : s ∈ L.sections j) (m : MeasurableSet Z) (a : Measur
   rwa [(Lam.Label.mem_sections.1 k).2, box_only v (L.measurable_smul_window _), Set.inter_eq_left.2] at this
   grw [← l, ofLin_smul_prod]; exact fun x i => ⟨(c x i).1, p.trans_le (c x i).2⟩
 
-theorem mem_cell_smul_iff (k : s ∈ L.sections j) (m : MeasurableSet Z) (a : Measurable A) {γ : Γ} (l : Z ×ˢ {u | 0 < A (-u)} ⊆ L.window)
-    (l' : (γ • Z) ×ˢ {u | 0 < A (-u)} ⊆ L.window) : s ∈ cell L.toCuts (γ • Z) (γ • z) η A ↔ s ∈ cell L.toCuts Z z η A :=
-  ⟨fun h => by simpa using mem_cell_smul k (m.const_smul γ) a l' h γ⁻¹, fun h => mem_cell_smul k m a l h γ⟩
-
 theorem box_act_ofShift (m : MeasurableSet S) {a} (h : box L.toCuts S z η r (substitutionOp _ a s) = 0) (b : D) :
     box L.toCuts (Aff.ofShift b • S) z η r (substitutionOp _ (b + a) (L.act j (.ofShift b) s)) = 0 := by
   have o (a) := (isOper_boxPoly (σ := σ) η r z).comp (isOper_slide a)

@@ -72,19 +72,11 @@ def sum : S.pt.Colouring π 𝒞 := (exists_colouring_sum S t c).choose
 
 variable (V : π.Compact) (B : 𝒞)
 
-theorem rank_sum (a) : rank (((sum S t c).e V B).app a) = ∑ i, rank (((c i).e V B).app a) := ((exists_colouring_sum S t c).choose_spec V B).1 a
-
 @[reassoc] theorem sum_π (i) : (sum S t c).e V B ≫ Hom.sec (S.π i) V.V = Hom.sec (S.π i) V.V ≫ (c i).e V B :=
   (((exists_colouring_sum S t c).choose_spec V B).2 i).1
 
 @[reassoc] theorem ι_sum (i) : Hom.sec (S.ι i) V.V ≫ (sum S t c).e V B = (c i).e V B ≫ Hom.sec (S.ι i) V.V :=
   (((exists_colouring_sum S t c).choose_spec V B).2 i).2
-
-theorem euler_sum : (sum S t c).euler V B = ∑ i, (c i).euler V B :=
-  ((IsHilbert.sum _ fun i => (c i).isHilbert V B).congr (.of_forall fun a => by simp [rank_sum])).hilbert_eq
-
-theorem density_sum_le (a) : ((sum S t c).space V a).density ≤ ∑ i, ((c i).space V a).density := Coloured.density_le fun B =>
-  (rank_sum S t c V B a).trans_le (by rw [Finset.sum_mul]; exact Finset.sum_le_sum fun i _ => ((c i).space V a).rank_le B)
 
 end Colouring
 end

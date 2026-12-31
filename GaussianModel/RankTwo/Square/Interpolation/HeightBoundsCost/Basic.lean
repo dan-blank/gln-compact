@@ -52,18 +52,6 @@ theorem mix [Fintype α] {R : Maass.Partition L α} {S : Set Site} {X : α → L
   exact ⟨R.mix Z, Maass.Partition.In.mix (fun a => k (n a)) p, n.bdl_mixture z, R.dist_mix_le (fun a => r.off (s a)) (fun a => r.off (o a)) d,
     (n.ht_mix z fun a => r.off (s a)).trans_le (R.mean_le_mean fun a _ => e a)⟩
 
-theorem tens (l : Low P η h X) (k : Low P η' h' Y) (i : Indep X Y) :
-    Low P (Nat.card κ * η + Nat.card ι * η') ((rk Y + η') * h + (rk X + η) * h') (X.tens Y) := by
-  obtain ⟨S, T, s, t, j, x, y⟩ := i.exists_countable
-  obtain ⟨Z, p, z, o, d, e⟩ := l.exists_off t (On.mono x j.subset_compl_right)
-  obtain ⟨S, T, s, t, j, x, y⟩ := (On.indep_compl y o).exists_countable
-  obtain ⟨Z', p', z', o', d', e'⟩ := k.exists_off t (On.mono x j.subset_compl_right)
-  refine ⟨Z.tens Z', by in_class, by in_class, by grw [Lin.Sub.tens, Lin.Sub.tens, dist_inf_inf, dist_left, dist_right, d, d'], ?_⟩
-  have a : rk Z ≤ rk X + η := by linarith [abs_le.1 (abs_rk_sub_le Z X)]
-  have b : rk Z' ≤ rk Y + η' := by linarith [abs_le.1 (abs_rk_sub_le Z' Y)]
-  have := l.nonneg; have := k.nonneg; have := rk_nonneg Z; have := rk_nonneg Z'
-  grw [ht_tens z z' (On.indep_compl y o'), e, e', a, b]
-
 end Low
 
 variable {T : Type*} {l l' : Filter T} {w : T → ℝ}
@@ -86,8 +74,6 @@ theorem field (a : HeightApproxAlongCost P l w H A) (k : P ≤ P') : HeightAppro
 theorem map (a : HeightApproxAlongCost P l w H A) (f : Mat ι κ) : HeightApproxAlongCost P l w H fun t => (A t).map f := fun η e => (a η e).mono fun _ h => h.map f
 theorem comap (a : HeightApproxAlongCost P l w H A) (f : Mat κ ι) : HeightApproxAlongCost P l w H fun t => (A t).comap f := fun η e => (a η e).mono fun _ h => h.comap f
 protected theorem perm (a : HeightApproxAlongCost P l w H A) (g) : HeightApproxAlongCost P l w H fun t => perm g (A t) := fun η e => (a η e).mono fun _ h => h.perm g
-theorem reindex (a : HeightApproxAlongCost P l w H A) (e : ι ≃ κ) : HeightApproxAlongCost P l w H fun t => (A t).reindex e := a.comap _
-
 theorem nonneg [l.NeBot] (a : HeightApproxAlongCost P l w H A) : 0 ≤ H := le_of_forall_pos_le_add fun η e =>
   nonneg_of_mul_nonneg_left (a η e).exists.choose_spec.nonneg (exp_pos _)
 
@@ -110,20 +96,11 @@ theorem finsetInf {β : Type*} {s : Finset β} {A : β → T → L.Sub ι} {H : 
   | empty => exact neutral P.top Neutral.top
   | cons i s _ k => rw [Finset.forall_mem_cons] at a; simpa only [Finset.sum_cons, Finset.inf_cons] using a.1.inf (k a.2)
 
-theorem finsetSup {β : Type*} {s : Finset β} {A : β → T → L.Sub ι} {H : β → ℝ} (a : ∀ i ∈ s, HeightApproxAlongCost P l w (H i) (A i)) :
-    HeightApproxAlongCost P l w (∑ i ∈ s, H i) fun t => s.sup (A · t) := by
-  induction s using Finset.cons_induction with
-  | empty => exact neutral P.toClass.bot Neutral.bot
-  | cons i s _ k => rw [Finset.forall_mem_cons] at a; simpa only [Finset.sum_cons, Finset.sup_cons] using a.1.sup (k a.2)
-
 theorem inter [Fintype α] {A : α → T → L.Sub ι} {H : α → ℝ} (a : ∀ i, HeightApproxAlongCost P l w (H i) (A i)) : HeightApproxAlongCost P l w (∑ i, H i) fun t => inter (A · t) := by
   unfold Lin.Sub.inter; convert finsetInf (s := .univ) fun i _ => a i
 
 theorem pi [Fintype α] {A : α → T → L.Sub ι} {H : α → ℝ} (a : ∀ i, HeightApproxAlongCost P l w (H i) (A i)) : HeightApproxAlongCost P l w (∑ i, H i) fun t => .pi (A · t) :=
   inter fun i => (a i).comap _
-
-theorem sigma [Fintype α] {ι : α → Type} [∀ i, Finite (ι i)] {A : ∀ i, T → L.Sub (ι i)} {H : α → ℝ} (a : ∀ i, HeightApproxAlongCost P l w (H i) (A i)) :
-    HeightApproxAlongCost P l w (∑ i, H i) fun t => .sigma (A · t) := inter fun i => (a i).comap _
 
 theorem inter_const {A : κ → T → L.Sub ι} (a : ∀ i, HeightApproxAlongCost P l w H (A i)) : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => .inter (A · t) := by
   cases nonempty_fintype κ; simpa using inter a
@@ -131,13 +108,6 @@ theorem inter_const {A : κ → T → L.Sub ι} (a : ∀ i, HeightApproxAlongCos
 theorem left (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).left κ := inter_const fun _ => a.comap _
 theorem right (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).right κ := inter_const fun _ => a.comap _
 theorem pow {A : T → L.Sub Unit} (a : HeightApproxAlongCost P l w H A) (κ) [Finite κ] : HeightApproxAlongCost P l w (Nat.card κ * H) fun t => (A t).pow κ := inter_const fun _ => a.comap _
-
-theorem tens {r r'} (a : HeightApproxAlongCost P l w H A) (b : HeightApproxAlongCost P l w H' B) (i : ∀ t, Indep (A t) (B t)) (x : Tendsto (fun t => rk (A t)) l (𝓝 r))
-    (y : Tendsto (fun t => rk (B t)) l (𝓝 r')) : HeightApproxAlongCost P l w (r' * H + r * H') fun t => (A t).tens (B t) :=
-  of_small (fun η => Nat.card κ * η + Nat.card ι * η) (fun η => (r' + η + η) * (H + η) + (r + η + η) * (H' + η)) fun η e => by
-    filter_upwards [a η e, b η e, x.eventually_le_const (lt_add_of_pos_right _ e), y.eventually_le_const (lt_add_of_pos_right _ e)] with t h k x y
-    have := h.nonneg; have := k.nonneg
-    exact (h.tens k (i t)).mono le_rfl (by grw [x, y]; linarith)
 
 theorem mix [Fintype α] {R : Maass.Partition L α} {S : Set Site} {A : α → T → L.Sub ι} {H : α → ℝ} (a : ∀ i, HeightApproxAlongCost P l w (H i) (A i)) (k : constants L ≤ P)
     (n : R.In Neutral) (c : S.Countable) (r : R.In (On S)) (o : ∀ i t, On Sᶜ (A i t)) : HeightApproxAlongCost P l w (∑ i, rk (R i) * H i) fun t => R.mix (A · t) :=
@@ -201,8 +171,6 @@ namespace BoundedAtBothEndsCost
 theorem mk (a : HeightApproxAtBotCost P H₁ A) (b : HeightApproxAtTopCost P H₂ A) : BoundedAtBothEndsCost P H₁ H₂ A := cost_heightBounds_iff.2 ⟨a, b⟩
 theorem fst (a : BoundedAtBothEndsCost P H₁ H₂ A) : HeightApproxAtBotCost P H₁ A := (cost_heightBounds_iff.1 a).1
 theorem snd (a : BoundedAtBothEndsCost P H₁ H₂ A) : HeightApproxAtTopCost P H₂ A := (cost_heightBounds_iff.1 a).2
-theorem neutral (p : P X) (n : Neutral X) : BoundedAtBothEndsCost P 0 0 fun _ => X := mk (.neutral p n) (.neutral p n)
-
 theorem of_ht (k : ∀ t, P (A t) ∧ Bdl (A t) ∧ ht (A t) ≤ H₁ + H₂ * exp t.1) : BoundedAtBothEndsCost P H₁ H₂ A := by
   refine mk (.of_ht (f := fun t => H₁ + H₂ * exp t.1) ?_ (by simp [k])) (.of_ht (f := fun t => H₁ / exp t.1 + H₂) ?_ (by simp [add_mul, k]))
   · simpa using ((tendsto_exp_atBot.comp Posn.tendsto_fst_atBot).const_mul H₂).const_add H₁
@@ -222,7 +190,6 @@ theorem field (k : P ≤ P') : BoundedAtBothEndsCost P' H₁ H₂ A := mk (a.fst
 theorem exact [ExactField P'] (m : ∀ t, P' (A t)) : BoundedAtBothEndsCost P' H₁ H₂ A := mk (a.fst.exact m) (a.snd.exact m)
 theorem map (f : Mat ι κ) : BoundedAtBothEndsCost P H₁ H₂ fun t => (A t).map f := mk (a.fst.map f) (a.snd.map f)
 theorem comap (f : Mat κ ι) : BoundedAtBothEndsCost P H₁ H₂ fun t => (A t).comap f := mk (a.fst.comap f) (a.snd.comap f)
-theorem reindex (e : ι ≃ κ) : BoundedAtBothEndsCost P H₁ H₂ fun t => (A t).reindex e := a.comap _
 protected theorem perm (g) : BoundedAtBothEndsCost P H₁ H₂ fun t => perm g (A t) := mk (a.fst.perm g) (a.snd.perm g)
 theorem inf (b : BoundedAtBothEndsCost P H₁' H₂' A') : BoundedAtBothEndsCost P (H₁ + H₁') (H₂ + H₂') fun t => A t ⊓ A' t := mk (a.fst.inf b.fst) (a.snd.inf b.snd)
 theorem sup (b : BoundedAtBothEndsCost P H₁' H₂' A') : BoundedAtBothEndsCost P (H₁ + H₁') (H₂ + H₂') fun t => A t ⊔ A' t := mk (a.fst.sup b.fst) (a.snd.sup b.snd)
@@ -232,11 +199,6 @@ theorem right (κ) [Finite κ] : BoundedAtBothEndsCost P (Nat.card κ * H₁) (N
 
 theorem congr (d : Tendsto (fun t => dist (A t) (A' t)) (cocompact Posn) (𝓝 0)) : BoundedAtBothEndsCost P H₁ H₂ A' :=
   mk (a.fst.congr (d.mono_left Posn.atBot_le_cocompact)) (a.snd.congr (d.mono_left Posn.atTop_le_cocompact))
-
-theorem tens {r r'} (b : BoundedAtBothEndsCost P H₁' H₂' B) (i : ∀ t, Indep (A t) (B t)) (x : Tendsto (fun t => rk (A t)) (cocompact Posn) (𝓝 r))
-    (y : Tendsto (fun t => rk (B t)) (cocompact Posn) (𝓝 r')) : BoundedAtBothEndsCost P (r' * H₁ + r * H₁') (r' * H₂ + r * H₂') fun t => (A t).tens (B t) :=
-  mk (a.fst.tens b.fst i (x.mono_left Posn.atBot_le_cocompact) (y.mono_left Posn.atBot_le_cocompact))
-    (a.snd.tens b.snd i (x.mono_left Posn.atTop_le_cocompact) (y.mono_left Posn.atTop_le_cocompact))
 
 protected theorem scale [HasCopies L] (m : ∀ t, Θ.field (A t)) (b c : Posn) : BoundedAtBothEndsCost Θ.field (exp b.1 * H₁) (exp c.1 * H₂) (scale Θ b c A) :=
   mk (a.fst.scale₁ m b c) (a.snd.scale₂ m b c)
@@ -248,16 +210,7 @@ end
 theorem pow {A : Posn → L.Sub Unit} (a : BoundedAtBothEndsCost P H₁ H₂ A) (κ) [Finite κ] : BoundedAtBothEndsCost P (Nat.card κ * H₁) (Nat.card κ * H₂) fun t => (A t).pow κ :=
   mk (a.fst.pow κ) (a.snd.pow κ)
 
-theorem of_near (k : ∀ ε > 0, ∃ A', BoundedAtBothEndsCost P (H₁ + ε) (H₂ + ε) A' ∧ ∀ᶠ t in cocompact Posn, dist (A' t) (A t) ≤ ε) : BoundedAtBothEndsCost P H₁ H₂ A :=
-  mk (.of_near fun ε e => (k ε e).imp fun _ h => ⟨h.1.fst, Posn.atBot_le_cocompact h.2⟩) (.of_near fun ε e => (k ε e).imp fun _ h => ⟨h.1.snd, Posn.atTop_le_cocompact h.2⟩)
-
 variable {A : α → Posn → L.Sub ι} {H₁ H₂ : α → ℝ} {s : Finset α}
-
-theorem finsetInf (a : ∀ i ∈ s, BoundedAtBothEndsCost P (H₁ i) (H₂ i) (A i)) : BoundedAtBothEndsCost P (∑ i ∈ s, H₁ i) (∑ i ∈ s, H₂ i) fun t => s.inf (A · t) :=
-  mk (.finsetInf fun i m => (a i m).fst) (.finsetInf fun i m => (a i m).snd)
-
-theorem finsetSup (a : ∀ i ∈ s, BoundedAtBothEndsCost P (H₁ i) (H₂ i) (A i)) : BoundedAtBothEndsCost P (∑ i ∈ s, H₁ i) (∑ i ∈ s, H₂ i) fun t => s.sup (A · t) :=
-  mk (.finsetSup fun i m => (a i m).fst) (.finsetSup fun i m => (a i m).snd)
 
 theorem pi [Fintype α] (a : ∀ i, BoundedAtBothEndsCost P (H₁ i) (H₂ i) (A i)) : BoundedAtBothEndsCost P (∑ i, H₁ i) (∑ i, H₂ i) fun t => .pi (A · t) :=
   mk (.pi fun i => (a i).fst) (.pi fun i => (a i).snd)

@@ -65,12 +65,6 @@ omit e in
 theorem Family.twist_twist {I σ} (x : I → X.System σ) (M : Family X R I) (a b : ℤ) : (M.twist x a).twist x b = M.twist x (b + a) :=
   (Family.mk.injEq ..).mpr (funext fun _ => (twist_eq ..).trans (by rw [add_smul]))
 
-theorem dies_twist_iff (j : ℤ) : VanishesAfterConvolutions γ μ k o (M.twist 𝔷 j) ↔ VanishesAfterConvolutions γ μ k o M := by
-  have h (p : ℤ → Prop) : (∀ᶠ g in atTop, p (g + j)) ↔ ∀ᶠ g in atTop, p g := by rw [← eventually_map (m := (· + j)), map_add_atTop_eq]
-  cases k with
-  | zero => exact Iff.trans (by simp only [VanishesAfterConvolutions, twist_eq, add_smul]) (h _)
-  | succ k => exact forall₂_congr fun _ _ => Iff.trans (by simp only [Family.twist_twist]) (h _)
-
 variable [IsHard (lin R)] [AlgClosed R]
 
 theorem Kernel.regular {I} {s : Stages S I} {N o} {M : Family X R I} (K : Kernel X s N) (h : M.Regular o (s.axes X)) :

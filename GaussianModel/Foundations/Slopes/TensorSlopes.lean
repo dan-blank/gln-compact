@@ -173,17 +173,6 @@ theorem ge (H : S.QuotientSlopesGe a b s) (H' : T.QuotientSlopesGe a' b' t) : U.
   (U.ge_iff_ae p.pair (U.saturated _ _)).2 <| p.ae isClosed_Ici ((S.ge_iff_ae p.left (S.saturated _ _)).1 H)
     ((T.ge_iff_ae p.right (T.saturated _ _)).1 H') fun _ _ => add_le_add
 
-theorem h0_le_split (H : S.Le a b t) (s w : ℝ) :
-    U.h0 a'' b'' w ≤ (rk b - rk a) * T.h0 a' b' (s + w) + (S.law a b).real (Ioi s) * T.h0 a' b' (t + w) := by
-  have i := (integrable_const (μ := S.law a b) (T.h0 a' b' (t + w))).indicator (measurableSet_Ioi (a := s))
-  rw [p.h0_eq, ← S.law_univ p.left, ← smul_eq_mul, ← smul_eq_mul, ← integral_const, ← integral_indicator_const _ measurableSet_Ioi,
-    ← integral_add (integrable_const _) i]
-  refine integral_mono_ae (integrable_h0 p.left p.right w) ((integrable_const _).add i) ?_
-  filter_upwards [(S.le_iff_ae p.left (S.saturated _ _)).1 H] with x l
-  simp only [indicator_apply, mem_Ioi]; split
-  · exact le_add_of_nonneg_of_le (T.h0_nonneg p.right _) (T.h0_mono p.right (by linarith))
-  · rw [add_zero]; exact T.h0_mono p.right (by linarith)
-
 theorem h0_le_add (s w : ℝ) : U.h0 a'' b'' w ≤ (rk b - rk a) * T.h0 a' b' (s + w) + S.h0 a b (-s) * (rk b' - rk a') := by
   have i := (integrable_posPart_add (S.integrable_law p.left (S.saturated _ _)) (-s)).mul_const (rk b' - rk a')
   rw [p.h0_eq, ← S.law_univ p.left, ← smul_eq_mul, ← integral_const, S.h0_eq_integral p.left (S.saturated _ _), ← integral_mul_const,

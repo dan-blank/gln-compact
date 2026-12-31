@@ -39,8 +39,6 @@ theorem mean_le_volume : scaleMean (B.sumColength a s I ε) ≤ a.cls V ⬝ a.cl
 theorem le_multOf (i : ∀ i ∈ s, B.Ideals a (f i) (I i)) (e : 0 < ε) : scaleMean (B.sumColength a s I ε) ≤ B.multOf a s f := by
   unfold multOf; exact le_csSup ⟨_, fun _ ⟨_, _, _, _, e⟩ => e ▸ mean_le_volume fin⟩ ⟨I, ε, e, i, rfl⟩
 
-theorem mults_le_volume {s} : B.mults a s ≤ a.cls V ⬝ a.cls V := multOf_le fun _ _ _ _ => mean_le_volume fin
-
 theorem multOf_singleton (i : α) : B.multOf a {i} f = B.mult a (f i) :=
   le_antisymm (multOf_le fun _ _ e h => (h i (mem_singleton_self i)).le_mult fin e)
     (mult_le fun I _ e h => le_multOf (s := {i}) (I := fun _ => I) fin (by simpa) e)
@@ -122,14 +120,5 @@ theorem mults_super (k : ∀ f ∈ s ∪ t, B.Reached a f) : B.mults a s + B.mul
   classical
   exact colengths_super (finite_source fin r) (image_subset_image inter_subset_left) (image_subset_image inter_subset_right)
     fun p m => by rwa [image_union, mem_union] at m
-
-theorem eventually_lt_mults (k : ∀ f ∈ s, B.Reached a f) (l : c < B.mults a (insert h s)) :
-    ∀ᶠ u : ℝ≥0 in 𝓝 1, ∀ g, B.Reached a g → u • h ≤ g → c < B.mults a (insert g s) := by
-  obtain ⟨d, p, near⟩ := exists_lt_multOf (β := B.Arc → ℝ≥0∞) fin W l (#s + 1)
-  filter_upwards [(NNReal.continuous_coe.tendsto 1).eventually_const_le (sub_lt_self 1 p)] with u big g r le
-  refine near _ _ (card_insert_le ..) (by simpa [r] using k) ((forall_mem_insert ..).2 ⟨⟨h, by simp, fun w => ?_⟩, fun f m => ⟨f, by simp [m]⟩⟩)
-  have one : (1 : ℝ≥0∞) ≤ u + .ofReal d := by simpa [ENNReal.ofReal_add, p.le] using ENNReal.ofReal_le_ofReal (sub_le_iff_le_add.1 big)
-  refine (le_mul_of_one_le_left' one).trans ((add_mul ..).trans_le (add_le_add ?_ (mul_le_of_le_one_right' (min_le_right ..))))
-  exact (mul_le_mul_right (min_le_left ..) _).trans (le w)
 
 end SteinbergRankThree.Gauss.Fibre

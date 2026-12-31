@@ -27,9 +27,6 @@ theorem coord_nudge (h : z ∈ region P ρ) (l : ρ < s) (b k) : coord (nudge z 
 theorem nudge_mem_disc (h : z ∈ region P ρ) (l : ρ < s) (b) : nudge z s b ∈ disc z ((ℓ : NNReal)⁻¹ ^ s) := fun k => by
   rw [coord_nudge h l, add_sub_cancel_left, nnnorm_ell_pow_mul]; exact mul_le_of_le_one_right' (b k).norm_le_one
 
-theorem nudge_mem_region (h : z ∈ region P ρ) (l : ρ < s) (b) : nudge z s b ∈ region P ρ := by
-  rwa [mem_region_iff_height, height_eq_of_mem_disc (inv_pow_mul_height_lt h l) (nudge_mem_disc h l b), ← mem_region_iff_height]
-
 theorem has_nudge {𝕜 : Coef} (m : 𝕜.Has z) (h : z ∈ region P ρ) (l : ρ < s) (b) : 𝕜.Has (nudge z s b) := fun k => by
   rw [coord_nudge h l]; exact add_mem (m k) (mul_mem (pow_mem (natCast_mem ..) _) (Coef.algebraMap_mem ..))
 

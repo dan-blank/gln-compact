@@ -54,34 +54,10 @@ theorem Inside.shift (h : P ⋐ Q) (τ : D) : P.shift τ ⋐ Q.shift τ := fun _
 theorem Inside.sharp (h : P ⋐ Q) (τ : D) : P.sharp τ ⋐ Q.sharp τ := fun σ m => by simpa using h _ (tsupport_sharp.le m)
 theorem Inside.comap (h : P ⋐ Q) (π : ScaledHom D' D) : P.comap π ⋐ Q.comap π := fun _ m => h _ (tsupport_comap π m)
 
-theorem exists_margin {X : Type} [TopologicalSpace X] {K : Set X} {f : X → ℝ} {g : X → D} (k : IsCompact K) (c : Continuous f) (d : Continuous g)
-    (h : ∀ x ∈ K, f x < Q (g x)) : ∃ δ > 0, ∃ V ∈ 𝓝 (1 : D), ∀ x ∈ K, ∀ u ∈ V, ∀ v ∈ V, f x + δ ≤ Q (u * g x * v) := by
-  have e : ∀ᶠ p : ℝ × D × D in 𝓝 (0, 1, 1), ∀ x ∈ K, f x + p.1 < Q (p.2.1 * g x * p.2.2) :=
-    k.eventually_forall_of_forall_eventually fun x m => ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simpa using h x m)
-  obtain ⟨δ, p, e⟩ := e.curry_nhds.exists_gt
-  obtain ⟨V, v, e⟩ := mem_prod_self_iff.1 (nhds_prod_eq.ge e)
-  exact ⟨δ, p, V, v, fun x m u a v b => (@e (u, v) ⟨a, b⟩ x m).le⟩
-
-theorem inside_iff : P ⋐ Q ↔ ∃ δ > 0, ∃ V ∈ 𝓝 (1 : D), ∀ σ, 0 < P σ → ∀ u ∈ V, ∀ v ∈ V, P σ + δ ≤ Q (u * σ * v) := by
-  refine ⟨fun h => ?_, fun ⟨δ, p, V, v, h⟩ σ m => (lt_add_of_pos_right _ p).trans_le ?_⟩
-  · obtain ⟨δ, p, V, v, k⟩ := exists_margin P.compact P.continuous continuous_id h
-    exact ⟨δ, p, V, v, fun σ m => k σ (mem_tsupport m)⟩
-  · exact le_on_closure (f := (P · + δ)) (fun σ m => by simpa using h σ (pos_iff.2 m) 1 (mem_of_mem_nhds v) 1 (mem_of_mem_nhds v))
-      (by fun_prop) Q.continuous.continuousOn m
-
 theorem le_on_tsupport {f g : D × D → ℝ} (c : Continuous f) (d : Continuous g) (h : ∀ σ τ, 0 < B σ → 0 < C τ → f (σ, τ) ≤ g (σ, τ))
     (m : σ ∈ tsupport B) (n : τ ∈ tsupport C) : f (σ, τ) ≤ g (σ, τ) :=
   le_on_closure (s := support B ×ˢ support C) (fun _ m => h _ _ (pos_iff.2 m.1) (pos_iff.2 m.2)) c.continuousOn d.continuousOn
     (closure_prod_eq.ge (mk_mem_prod m n))
-
-theorem fitsInside_iff : FitsInside B C P ↔
-    ∃ δ > 0, ∃ V ∈ 𝓝 (1 : D), ∀ σ τ, 0 < B σ → 0 < C τ → ∀ u ∈ V, ∀ v ∈ V, B σ + C τ / expo σ + δ ≤ P (u * (σ * τ) * v) := by
-  refine ⟨fun h => ?_, fun ⟨δ, p, V, v, h⟩ σ m τ n => (lt_add_of_pos_right _ p).trans_le ?_⟩
-  · obtain ⟨δ, p, V, v, k⟩ := exists_margin (f := fun p => B p.1 + C p.2 / expo p.1) (B.isCompact_tsupport.prod C.compact)
-      (by fun_prop (disch := simp)) continuous_mul fun _ m => h _ m.1 _ m.2
-    exact ⟨δ, p, V, v, fun σ τ m n => k (σ, τ) ⟨mem_tsupport m, mem_tsupport n⟩⟩
-  · exact le_on_tsupport (f := fun p => B p.1 + C p.2 / expo p.1 + δ) (by fun_prop (disch := simp)) (P.continuous.comp continuous_mul)
-      (fun σ τ m n => by simpa using h σ τ m n 1 (mem_of_mem_nhds v) 1 (mem_of_mem_nhds v)) m n
 
 theorem FitsInside.fits (h : FitsInside B C P) : Fits B C P := fun σ τ m n => (h σ (mem_tsupport m) τ (mem_tsupport n)).le
 

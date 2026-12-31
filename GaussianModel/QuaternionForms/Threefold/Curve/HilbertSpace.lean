@@ -13,7 +13,6 @@ theorem summable_herm (α β : Vec) : Summable fun n => star (α.coord n) * β.c
   simpa [Vec.coord] using lp.summable_mul (E := fun _ : ℕ => ℍ) (p := 2) (q := 2) (by simpa using Real.HolderConjugate.two_two) α β
 
 theorem coord_add (n) : (α + β).coord n = α.coord n + β.coord n := rfl
-theorem coord_smul (n) : (r • α).coord n = r • α.coord n := rfl
 theorem coord_op_smul (n) : (α <• c).coord n = α.coord n * c := rfl
 
 def single (n : ℕ) : ℍ →L[ℝ] Vec := lp.singleContinuousLinearMap ℝ (fun _ : ℕ => ℍ) 2 n
@@ -82,47 +81,5 @@ def Grad.hermitianFormBilin : Vec →L[ℝ] Vec →L[ℝ] ℍ :=
 theorem sum_herm {κ : Type*} {s : Finset κ} {α : κ → Vec} : herm (∑ i ∈ s, α i) β = ∑ i ∈ s, herm (α i) β := map_sum (hermitianFormBilin.flip β) α s
 theorem herm_sum {κ : Type*} {s : Finset κ} {β : κ → Vec} : herm α (∑ i ∈ s, β i) = ∑ i ∈ s, herm α (β i) := map_sum (hermitianFormBilin α) β s
 @[fun_prop] theorem continuous_herm : Continuous fun p : Vec × Vec => herm p.1 p.2 := hermitianFormBilin.continuous₂
-
-theorem herm_eq_ratio : herm α β = ‖α‖ ^ 2 • ratio α β := by by_cases h : α = 0 <;> simp [ratio, h]
-
-theorem herm_sub_ratio : herm α (β - α <• ratio α β) = 0 := by
-  rw [herm_sub, herm_op_smul, herm_self, Quaternion.coe_mul_eq_smul, ← herm_eq_ratio, sub_self]
-
-theorem norm_sub_op_smul : ‖β - α <• c‖ ^ 2 = ‖β - α <• ratio α β‖ ^ 2 + ‖α‖ ^ 2 * ‖ratio α β - c‖ ^ 2 := by
-  rw [show β - α <• c = α <• (ratio α β - c) + (β - α <• ratio α β) by simp [sub_smul], norm_add_sq_real, ← re_herm, op_smul_herm, herm_sub_ratio,
-    Vec.norm_op_smul]
-  simp [mul_pow, add_comm]
-
-theorem sum_starForm {J : Type} [Fintype J] [DecidableEq J] (o : J) (η η' θ : J → Vec) : ∑ j, ∑ k, starForm (fun _ => herm) o η η' θ θ j k =
-    ((∏ s ∈ {o}ᶜ, ‖η' s‖ ^ 2) * ‖θ o + ∑ s ∈ {o}ᶜ, η s <• ratio (η' s) (θ s)‖ ^ 2 +
-      ∑ j ∈ {o}ᶜ, (∏ s ∈ {o, j}ᶜ, ‖η' s‖ ^ 2) * ‖η j‖ ^ 2 * ‖θ j - η' j <• ratio (η' j) (θ j)‖ ^ 2 : ℝ) := by
-  let ζ (s) := if s = o then θ o else η s <• ratio (η' s) (θ s)
-  have P (S : Finset J) (j) (h : j ∉ S) : ∏ s ∈ Sᶜ, ‖η' s‖ ^ 2 = (∏ s ∈ (S ∪ {j})ᶜ, ‖η' s‖ ^ 2) * ‖η' j‖ ^ 2 := by
-    rw [Finset.union_singleton, Finset.compl_insert, Finset.prod_erase_mul _ _ (by simpa)]
-  have a (s) := herm_eq_ratio (α := η' s) (β := θ s)
-  have b (s) : herm (θ s) (η' s) = ‖η' s‖ ^ 2 • star (ratio (η' s) (θ s)) := by rw [← star_herm, a]; simp
-  have key (j k) : starForm (fun _ => herm) o η η' θ θ j k = (∏ s ∈ {o}ᶜ, ‖η' s‖ ^ 2) • herm (ζ j) (ζ k) + if j = k then if j ∈ ({o}ᶜ : Finset J) then
-      (((∏ s ∈ {o, j}ᶜ, ‖η' s‖ ^ 2) * ‖η j‖ ^ 2 * ‖θ j - η' j <• ratio (η' j) (θ j)‖ ^ 2 : ℝ) : ℍ) else 0 else 0 := by
-    simp only [starForm, re_herm, real_inner_self_eq_norm_sq, ζ]
-    by_cases hj : j = o <;> by_cases hk : k = o
-    · simp [hj, hk]
-    · simp [hj, hk, P {o} k (by simpa), a, mul_smul]
-    · simp [hj, hk, P {o} j (by simpa), b, mul_smul, Finset.pair_comm]
-    by_cases e : j = k
-    · subst e
-      have := norm_sub_op_smul (α := η' j) (β := θ j) (c := 0)
-      simp only [MulOpposite.op_zero, zero_smul, sub_zero] at this
-      simp only [hj, ite_true, ite_false, herm_self, Quaternion.smul_coe, Finset.mem_compl, Finset.mem_singleton, not_false_eq_true, ← Quaternion.coe_add]
-      congr 1
-      simp [P {o} j (by simpa), this]
-      ring
-    · rw [P {o} j (by simpa), P ({o} ∪ {j}) k (by simp [hk, Ne.symm e]), Finset.union_assoc, ← Finset.insert_eq, ← Finset.insert_eq]
-      simp [hj, hk, e, a, b, mul_smul, mul_assoc]
-  have s : ∑ s, ζ s = θ o + ∑ s ∈ {o}ᶜ, η s <• ratio (η' s) (θ s) := by
-    rw [Fintype.sum_eq_add_sum_compl o]
-    exact congrArg₂ _ (ite_eq_left rfl) (Finset.sum_congr rfl fun s h => ite_eq_right (by simpa using h))
-  simp only [key, Finset.sum_add_distrib, ← Finset.smul_sum, ← herm_sum, ← sum_herm, s, herm_self, Quaternion.smul_coe, Finset.sum_ite_eq,
-    Finset.mem_univ, ite_true, Finset.sum_ite_mem, Finset.univ_inter, Quaternion.coe_add]
-  exact congrArg _ (map_sum (algebraMap ℝ ℍ) _ _).symm
 
 end QuaternionForms.Walls

@@ -85,12 +85,6 @@ theorem finsetSup {α : Type} {s : Finset α} {Y : α → ∀ i, Submodule Qbar 
   | empty => exact bot 𝒜 A
   | cons k s _ n => rw [Finset.forall_mem_cons] at h; simpa using h.1.sup (n h.2)
 
-theorem finsetInf {α : Type} {s : Finset α} {Y : α → ∀ i, Submodule Qbar (ι i → Qbar)} {X : α → L.Sub κ} (h : ∀ k ∈ s, 𝒜.Rep A (Y k) (X k)) :
-    𝒜.Rep A (fun i => s.inf (Y · i)) (𝒜.sub A ⊓ s.inf X) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using top 𝒜 A
-  | cons k s _ n => rw [Finset.forall_mem_cons] at h; simpa [inf_left_comm] using h.1.inf (n h.2)
-
 variable [Ranked L] [𝒜.Faithful]
 
 theorem ratio (h : 𝒜.Rep A Y X) : Q.Ratio (fun i => finrank Qbar (Y i)) (rk X) := by

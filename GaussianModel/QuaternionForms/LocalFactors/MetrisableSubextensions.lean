@@ -80,17 +80,6 @@ theorem exists_level {S : Set L} (c : S.Countable) : ∃ (Z : Flow) (q : _ →�
 
 variable [α.Integral] {z : Special L E}
 
-theorem periods_restrict (h : β.periods z ≠ ⊥) : α.periods (x.restrict z) ≠ ⊥ := fun e => h <| eq_bot_iff.2 fun σ m => β.faithful σ fun a => by
-  obtain ⟨Z, q, l, sub⟩ := x.exists_level (countable_singleton a)
-  obtain ⟨a, rfl⟩ := sub rfl
-  obtain ⟨_, _, ⟨C⟩, -⟩ := Integral.out l.X
-  suffices l.X.β.periods (l.restrict x z) = ⊥ by rw [l.equivariant, show q σ = 1 from this.le ((l.mem_periods x).2 fun _ => m _), one_apply]
-  refine by_contra fun n => ?_
-  obtain ⟨o, k⟩ := C.exists_place n
-  obtain ⟨τ, m, p⟩ := Cocompact.exists_pos (D := o.D)
-  rw [← l.restrict_restrict, ← l.X.out.map_periods, ← k, periods_congr (Special.finite_map ..)] at e
-  exact p.ne' (e.le ⟨τ, m, rfl⟩)
-
 theorem exists_const (h : α.periods (x.restrict z) ≠ ⊥) : ∃ y : Special L (Const L), y.finite = z.finite ∧ ∀ c : Const L, y c = c := by
   obtain ⟨y, e⟩ := z.exists_map_eq z.const fun a _ => by
     obtain ⟨Z, q, l, sub⟩ := x.exists_level (countable_singleton a)

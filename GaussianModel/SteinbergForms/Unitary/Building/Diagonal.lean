@@ -55,13 +55,6 @@ theorem sum_cell (ν : (Fin 2 → Diagonal) → ℝ) (z : ∀ d i, d i = 0 → �
   · replace z := k.elim (z _)
     exact (sum_eq_zero fun d _ => ite_eq_right_iff.2 fun e => e ▸ z).trans z.symm
 
-theorem graphClass_eq [DecidableEq ι] (ne : a ≠ b) (γ : Γ) (p v) :
-    algebraMapInv (graphClass a b γ p [v]) = ∏ i, algebraMapInv (diagonals a b (mats (Pi.mulSingle a γ)) i (p ∘ halves a b i) [v ∘ halves a b i]) := by
-  have e (i) : mats (Pi.mulSingle a γ) ∘ halves a b i = chambers γ i := funext fun s => by cases s <;> simp [mats_apply, halves, chambers, ne.symm]
-  have k (i) : algebraMapInv (diagonals a b (mats (Pi.mulSingle a γ)) i (p ∘ halves a b i) [v ∘ halves a b i]) = algebraMapInv (diagonal (halves a b i) (chambers γ i) p [v]) := by
-    rw [diagonals, e, diagonal_single, diagonal_single, AlgHom.commutes, AlgHom.commutes]; rfl
-  simp [k, graphClass, cup]
-
 theorem mean_cell [DecidableEq ι] (ne : a ≠ b) {i j} (z : i ≠ j) (μ : Diagonal → ℝ) {p : Pos Bool (Fin n)} {l s} (out : next s ∉ p.face ∪ hull l) (L : Module.Dual ℝ (Forms m Bool)) :
     isModule_locals.op (halves a b i s.1, s.2) (∑ d : values a b, (L (d.1 i p l) * μ (d.1 j)) • cell a b d) =
       ∑ d : values a b, (L (ExteriorAlgebra.map (pull ℓ (next s)) (d.1 i p l)) * μ (d.1 j)) • cell a b d := by

@@ -121,12 +121,8 @@ theorem value_mul {e} : S.value g (m * u) e = S.act u (S.value (u.g * g * dil (u
 theorem act_value {e} : S.act u (S.value g m e) = S.value (u.g⁻¹ * g * (dil (u.leg 0 / u.leg 1))⁻¹) (m * u) (e - (u.leg 0 / u.leg 1).cls) := by
   rw [value_mul, sub_add_cancel]; simp [mul_assoc]
 
-theorem value_translate (h) {e} : S.value g (m * .translate h) e = S.value (h * g) m e := by simp [value_mul, S.act_translate, Leg.cls]
-
 @[simp] theorem mirror_valueOn {e} : S.mirror (S.value g m e) = S.value (g * fricke) m.mirror (-e) := by
   simp [value, S.mirror_act, S.mirror_fixedOn, mul_assoc, dil_mul_fricke, ← dil_inv, add_comm, Leg.cls]
-
-theorem mirror_value : S.mirror (S.value g m) = S.value (g * fricke) m.mirror := S.mirror_valueOn
 
 theorem formula_const (h : S.const X) : S.Formula X := Class.le_adjoin _ _ h
 
@@ -198,12 +194,6 @@ variable (S : Presurface Ω)
 theorem exists_formula (X : Ω.Sub ι) (e : 0 < ε) : ∃ Y, S.Formula Y ∧ dist X Y < ε :=
   Class.closure_iff.1 (SubField.adjoin_iff_span.1 (S.generate ▸ trivial)) ε e
 
-theorem dist_member : ∃ C ≥ 0, ∀ m u, dist (S.member m) (S.member u) ^ 2 ≤ C * (m * u⁻¹).move := by
-  obtain ⟨C, h⟩ := S.holder
-  refine ⟨|C|, abs_nonneg _, fun m u => ?_⟩
-  rw [← S.dist_member_mul u⁻¹, mul_inv_cancel, S.member_one]
-  exact (h _).trans (mul_le_mul_of_nonneg_right (le_abs_self _) (Member.move_nonneg _))
-
 theorem height_apply : (S.height i).emb X = S.line.emb (S.side i X) := rfl
 theorem height_zero : (S.height 0).emb X = S.line.emb X := rfl
 theorem height_one : (S.height 1).emb X = S.line.emb (S.mirror X) := rfl
@@ -214,10 +204,6 @@ theorem height_act (h : S.Formula X) (i m) : ht ((S.height i).emb (S.act m X)) =
   fin_cases i
   · exact S.ht_act m h
   · exact (congrArg (ht <| S.line.emb ·) (S.mirror_act m X)).trans (S.ht_act m.mirror (S.formula_mirror h))
-
-theorem height_mirror (X : Ω.Sub ι) (i) : ht ((S.height i).emb (S.mirror X)) = ht ((S.height i.rev).emb X) := by
-  fin_cases i
-  exacts [rfl, congrArg (ht <| S.line.emb ·) (S.mirror_mirror X)]
 
 theorem le_tilt_act (h : S.Formula X) (i) (e : 0 < ε) : ∀ᶠ Λ in atTop, ∀ m : Member,
     m.scale i * (ht ((S.height i).emb X) - ε) ≤ tiltHt (Λ * m.scale i) ((S.height i).emb (S.act m X)) := by

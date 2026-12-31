@@ -44,8 +44,6 @@ protected theorem ValAt.atRadius (h : X ∈ ValAt r a) (hq : q ≠ 0) (l : r ≤
 theorem valAt_le_dom (hq : q ≠ 0) (l : r ≤ p / q) (a) : ValAt (F := F) r a ≤ (atRadius p q).dom ⌈-(q * a)⌉₊ := fun _ h =>
   Val₂.mono (ValAt.zoom h hq l) (neg_le.1 (Nat.le_ceil _)) (by simp)
 
-theorem contracts_atRadius : (atRadius (F := F) p q).Contracts := contracts_swap.comp _
-
 theorem ValAt.atRadius_mem_iff (h : X ∈ ValAt r b) (hq : q ≠ 0) (l : r ≤ p / q) : atRadius p q X ∈ Val (q * a) ↔ X ∈ ValAt (p / q) a := by
   have v := ValAt.zoom h hq l
   rw [← zoom_mem_iff hq, mem_val₂_iff_swap (Val₂.plane v), and_iff_left v.1]; rfl
@@ -66,19 +64,6 @@ theorem ValAt.atRadius_mem_iff (h : X ∈ ValAt r b) (hq : q ≠ 0) (l : r ≤ p
   simp only [monomial₂_eq, map_one, ← Algebra.algebraMap_eq_smul_one, ← map_add, zpow_natCast]; congr 1
   simp; ring
 
-theorem deforms_slide : Deforms (slide (F := F) p) (.id _) := map_id (F := Ser F) ▸ deforms_shift.under.subst _
-
-protected theorem ValAt.slide (hp : p ≠ 0) (h : X ∈ Val a) : slide p X ∈ ValAt p a :=
-  (rotate_mem_valAt_iff (by simp [radius_unit hp])).2 (by simpa [radius_unit hp, valAt_zero] using deforms_shift.under_mem h)
-
 @[simp] theorem slide_C_C (x : F) : slide p (C (C x)) = C (C (C x)) := by simp [slide, deforms_shift.under_C]
 @[simp] theorem slide_t : (slide p).scalar (t (Ser F)) = C.scalar (t _) := by simp [slide, deforms_shift.under_t]
-theorem slide_comp_map : (slide p).comp (map C) = C.comp (map (C (F := F))) := weak_ext (Null.discrete F).ser.ser.ser (by simp) (by simp)
-
-theorem slide_comp_radius (hp : p ≠ 0) (hq : q ≠ 0) : (slide p).comp (radius p q) = (map (radius p q)).comp (taylor (F := F)) := by
-  have : (slide p).scalar (C.scalar (t F)) = C.scalar (C.scalar (t F)) + C.scalar ((1 + C.scalar (t F) * t _ ^ p) * (t _ ^ p)⁻¹) * t _ := by
-    rw [slide, comp_scalar_apply, deforms_shift.under_C_scalar, shift_t, map_add, map_add, map_t, map_C_scalar, subst_C_scalar, subst_t]
-    rw [ord_mul ((map_ne_zero _).2 (by simp [radius_unit hp])) t_ne_zero, ord_C]; simp
-  exact weak_ext (Null.discrete F).ser.ser.ser (by simp) (by simp [hp, hq, this]; have := t_ne_zero (F := Ser F); field_simp; ring)
-
 end GaussianFoundations.Laurent.Ser

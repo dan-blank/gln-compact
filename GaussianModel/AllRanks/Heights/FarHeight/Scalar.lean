@@ -152,11 +152,6 @@ theorem rho_neg : H.rho b (-φ) = (H.rho b φ)⁻¹ := by simp [rho, o.scalar_ne
 
 theorem rho_sub : H.rho b (φ - ψ) = H.rho b φ / H.rho b ψ := by rw [sub_eq_add_neg, o.rho_add, o.rho_neg, div_eq_mul_inv]
 
-theorem rho_sum {β : Type*} (s : Finset β) (φ : β → Test (Fin n) ℝ) : H.rho b (∑ a ∈ s, φ a) = ∏ a ∈ s, H.rho b (φ a) := by
-  induction s using Finset.cons_induction <;> simp [o.rho_zero, o.rho_add, *]
-
-theorem rho_nsmul (m : ℕ) : H.rho b (m • φ) = H.rho b φ ^ m := by simpa using o.rho_sum (.range m) fun _ => φ
-
 theorem size_rho_le (z : N ≠ 0) (d : φ.level ∣ N) : (H.rho b φ).Size (chebConst n * (1 + c) * N ^ (n + 1) * Test.cheb φ) 0 :=
   (o.isNumber_scalar φ).size fun ε p => (o.deg_scalar_le φ z d (H.eventually_covers φ)).mono fun k l => by linarith [mul_pos p (H.unit_pos k)]
 
@@ -171,16 +166,9 @@ theorem rhoHt_nonneg : 0 ≤ H.rhoHt b φ := ht_nonneg (o.bounded_scalar_graph �
 
 theorem rhoHt_le_iff : H.rhoHt b φ ≤ s ↔ (H.rho b φ).Size s 0 := ⟨fun l => (o.size_rho φ).mono l le_rfl, fun h => (hasSize_zero.1 (InvertibleMatrixClass.size_matrixClass.1 h)).2⟩
 
-theorem rhoHt_add : H.rhoHt b (φ + ψ) ≤ H.rhoHt b φ + H.rhoHt b ψ := by simpa [o.rhoHt_le_iff, o.rho_add] using (o.size_rho φ).mul (o.size_rho ψ)
-
 theorem rhoHt_neg : H.rhoHt b (-φ) = H.rhoHt b φ :=
   have key φ : H.rhoHt b (-φ) ≤ H.rhoHt b φ := (o.rhoHt_le_iff _).2 (o.rho_neg φ ▸ (o.size_rho φ).inv)
   (key φ).antisymm (by simpa using key (-φ))
-
-theorem disc_rho : disc (H.rho b φ) (H.rho b ψ) ≤ H.rhoHt b (φ - ψ) :=
-  (InvertibleMatrixClass.Size.disc_le (o.rho_sub φ ψ ▸ o.size_rho (φ - ψ))).trans_eq (add_zero _)
-
-theorem rho_div_self : H.rho b φ / H.rho b φ = 1 := by rw [← o.rho_sub, sub_self, o.rho_zero]
 
 theorem isChebyshev : IsChebyshev (chebConst n * (1 + c)) (H.rhoHt b) := by
   have ⟨a, h⟩ := (SmallDir.isChebyshev n).choose_spec

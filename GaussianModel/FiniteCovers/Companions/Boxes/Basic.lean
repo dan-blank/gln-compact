@@ -39,11 +39,6 @@ theorem integral_unitLoads (z) (F : PrimePlace L → ℝ) :
 theorem weigh_unitLoads (price z f) : T.weigh (unitLoads Z price) z f = ∫ ω, f () (T.θ ω * z⁻¹) ∂window D 1 (Z.pos z) := by
   simp [Frobenius.weigh, Frobenius.total, integral_unitLoads]
 
-theorem gain_unitLoads (price m t z y) : T.gain (unitLoads Z price) m t z y =
-    (∫ ω, response ω.2 (D.thick 1 (Z.pos z - t - log ω.1) ω) (m () (T.θ ω * z⁻¹)) y ∂window D 1 (Z.pos z)) -
-      max 1 price * y.height.toReal / exp (Z.pos z - t) := by
-  simp [Frobenius.gain, Frobenius.respond, integral_unitLoads]
-
 theorem burden_unitLoads (price z) : T.burden (unitLoads Z price) z = (window D 1 (Z.pos z)).real univ := by
   simpa using weigh_unitLoads (T := T) price z fun _ _ => 1
 
@@ -92,9 +87,6 @@ theorem bddFlags_marks (i) : BddFlags (B.shifted N k n τ i) := B.constantMarks.
 
 @[fun_prop] theorem bddFlags_Y {α : Type*} [MeasurableSpace α] {z : α → Z} (h : Measurable z) : BddFlags fun x => B.Y price N k n (z x) :=
   T.bddFlags_mixed _ B.bddFlags_marks measurable_const h
-
-theorem continuous_marks (i) : Continuous fun ζ => Sq.mk (B.shifted N k n τ i ζ) :=
-  continuous_iff_continuousAt.2 fun _ => B.M.continuousAt_marks _ _ (B.isShift ..) fun _ => (B.continuous_shift ..).continuousAt
 
 theorem weigh_norm_le (z) : T.weigh (unitLoads Z price) z (‖B.marks N k n · ·‖) ≤ 4 := by
   grw [T.weigh_le _ _ (B := 1) (fun i => (B.bddFlags_marks i).norm) fun _ _ _ _ => B.norm_marks_le .., burden_unitLoads, window_real_le, mul_one]

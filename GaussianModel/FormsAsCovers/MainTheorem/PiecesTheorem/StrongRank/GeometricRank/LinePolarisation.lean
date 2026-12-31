@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankDescent.SmallSlopePolarisation
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankDescent.AlmostRegularity
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Moduli.SmallSlopeNorms
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.Main
 
@@ -62,18 +62,5 @@ theorem eventually_above {S} (large : S ∈ polars (P × ℝ)) : ∀ᶠ H in pol
     ⟨H'.2, flat.nonneg.trans le, flat.pos.trans_le (Free.vol_mono X.line flat.1 H'.2 le)⟩,
     inside (convex_fst H.2) 2 (mix 0 (2 * r)⁻¹ 2) fun _ => by rw [eq]; dsimp; field_simp; ring, 
     inside convex_ends 1 (mix 2⁻¹ (2 * r)⁻¹ 1) fun _ => by rw [eq]; dsimp; field_simp; ring, more⟩
-
-set_option maxHeartbeats 800000 in
-theorem IsAbove.exists_linePolarisation (k : IsAbove X H H') {N Λ : ℕ} {h : Deg H} {κ δ : ℝ} (N0 : 0 < N) (κ0 : 0 < κ) (mem : Ω ∈ Deg H' ∧ (Ω ⟨·, 0⟩) ∈ Deg H) (cv : IsConvex Ω)
-    (above : IsConvex (h.1 - κ • H.1 - (Ω ⟨·, 0⟩))) (slope : IsSloped (κ • H'.1 + Ω) δ) (pos : 0 < δ) (long : 2 * δ ≤ Λ) (slight : 2 * δ ≤ ε * Λ) :
-    ∃ (p : Deg H') (s : SmallSlopeLinePolarisation h p N ε), (s.L : ℕ) = 3 * N * Λ ∧ ∀ x, p.1 x = h.1 x.1 + (κ * (H'.1 x - H.1 x.1) + (Ω x - Ω (x.1, 0))) + Λ * |x.2| := by
-  have up {u} (m : u ∈ Deg H) : u ∘ Prod.fst ∈ Deg H' := (X.toLine.isPull.deg k.dom ⟨u, m⟩).2
-  have Λ0 : 0 < Λ := Nat.cast_pos.1 (long.trans_lt' (by positivity))
-  have one : (1 : ℝ) ≤ N := mod_cast N0
-  obtain ⟨s, eq⟩ := StrongRankDescent.exists_linePolarisation (N := N) (ε := ε) (L := ⟨3 * N * Λ, by positivity⟩) (e := ⟨_, k.ends⟩) (q := ⟨_, add_mem (up (sub_mem (h - κ • (convex P).polar H).2 mem.2))
-    (add_mem (κ • (convex _).polar H').2 mem.1)⟩) k.polar (up h.2) (fun _ => rfl) (Divisors.add_mem (convex_fst above) (Divisors.add_mem (Divisors.smul_mem κ0.le H'.2) cv))
-    (fun x => le_of_eq_of_le (congrArg _ (show h.1 x.1 - κ * H.1 x.1 - Ω (x.1, 0) + (κ * H'.1 x + Ω x) - _ = κ * H'.1 x + Ω x - (κ * H'.1 (x.1, 0) + Ω (x.1, 0)) by
-      rw [← k.polar]; ring)) (slope.2 x)) pos long (by simp only [PNat.mk_coe]; push_cast; nlinarith only [slight, pos, one]) (by simp only [PNat.mk_coe]; push_cast; linarith only)
-  exact ⟨_, s, congrArg _ eq, fun x => show h.1 x.1 - κ * H.1 x.1 - Ω (x.1, 0) + (κ * H'.1 x + Ω x) + Λ * |x.2| = _ by ring⟩
 
 end FormsAsCovers.Summit.Prime.Strong

@@ -38,22 +38,6 @@ theorem map_taylor (a : IsFn 𝕜 f) (b : IsFn 𝕜 φ) {y : Q} (Φ : MvPowerSer
 theorem taylor_comp (a : IsFn 𝕜 f) (b : IsFn 𝕜 φ) (y) : taylor y (fun x => f (φ x)) = (taylor (φ y) f).subst (taylorMap y φ) :=
   (a.map_taylor b _ (MvPowerSeries.substAlgHom_X (b.hasSubst y))).trans (MvPowerSeries.substAlgHom_apply ..)
 
-theorem coeff_taylorMap_pow (b : IsFn 𝕜 φ) (y) {α : Var P →₀ ℕ} {β : Var Q →₀ ℕ} (h : β.degree < α.degree) :
-    coeff β (∏ i, taylorMap y φ i ^ α i) = 0 := by
-  refine MvPowerSeries.coeff_of_lt_order ((Nat.cast_lt.2 h).trans_le (le_trans ?_ (MvPowerSeries.le_order_prod ..)))
-  rw [α.degree_eq_sum, Nat.cast_sum]
-  exact sum_le_sum fun i _ => MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero _ (b.constantCoeff_taylorMap y i)
-
-theorem coeff_taylor_comp (a : IsFn 𝕜 f) (b : IsFn 𝕜 φ) (y) {β : Var Q →₀ ℕ} {s : Finset (Var P →₀ ℕ)} (h : ∀ α, α.degree ≤ β.degree → α ∈ s) :
-    coeff β (taylor y fun x => f (φ x)) = ∑ α ∈ s, coeff α (taylor (φ y) f) * coeff β (∏ i, taylorMap y φ i ^ α i) := by
-  simp only [a.taylor_comp b, MvPowerSeries.coeff_subst (b.hasSubst y), Finsupp.prod_pow, smul_eq_mul]
-  exact finsum_eq_sum_of_support_subset _ fun α n => h α (not_lt.1 fun l => n (mul_eq_zero_of_right _ (b.coeff_taylorMap_pow y l)))
-
-theorem coeff_taylor_comp_eq_zero (a : IsFn 𝕜 f) (b : IsFn 𝕜 φ) {y} {n : ℕ} (h : ∀ α : Var P →₀ ℕ, α.degree < n → coeff α (taylor (φ y) f) = 0)
-    (β : Var Q →₀ ℕ) (l : β.degree < n) : coeff β (taylor y fun x => f (φ x)) = 0 := by
-  rw [a.coeff_taylor_comp b y (s := (Finsupp.finite_of_degree_le β.degree).toFinset) (by simp)]
-  exact sum_eq_zero fun α m => mul_eq_zero_of_left (h α (l.trans_le' (by simpa using m))) _
-
 theorem taylor_rename (a : IsFn 𝕜 f) (b : IsFn 𝕜 φ) (e : Var P → Var Q) (h : ∀ x i, coord (φ x) i = coord x (e i)) (y) :
     taylor y (fun x => f (φ x)) = rename e (taylor (φ y) f) := a.map_taylor b _ (by simp [taylorMap, h])
 

@@ -44,7 +44,6 @@ def pull (E : Divisor G P) : Divisor G' P' := ⟨fun y => l.thickness * E (q.pro
 @[simp] theorem pull_zero : q.pull 0 = 0 := by ext; simp
 theorem pull_add (E E') : q.pull (E + E') = q.pull E + q.pull E' := by ext; simp [mul_add]
 theorem pull_sup (E E') : q.pull (E ⊔ E') = q.pull E ⊔ q.pull E' := by ext; simp [mul_max_of_nonneg, l.pos.le]
-theorem pull_smul (c : ℝ) (E) : q.pull (c • E) = c • q.pull E := by ext; simp [mul_left_comm]
 theorem pull_translate {g} (m : g ∈ l.dom) (E) : q.pull (l.proj g • E) = g • q.pull E := by ext; simp [q.proj_smul, m, l.proj_inv]
 
 variable [Points G P] [Points G' P']
@@ -79,23 +78,6 @@ theorem frame_translate (T : Frame k G' P') {g} (m : g ∈ l.dom) : (q.frame T).
 @[simp] theorem box_frame (T T' : Frame k G' P') (A B) : (q.frame T).box (q.frame T') A B = T.box T' (q.pull A) (q.pull B) := by simp [Frame.box]
 
 variable [Complete k] [IsRich k] (C : Curve k G' P') {T T' : Frame k G' P'}
-
-theorem D_frame (m : T ∈ C.frames) (m' : T' ∈ C.frames) (d : Disjoint T.sites T'.sites) (ψ) : (q.frame T).D (q.frame T') ψ = T.D T' (l.profile ψ) := by
-  refine le_antisymm (Curve.le_D_of_far m m' d (by simpa using (q.frame T).D_le (q.frame T') ψ) fun η p => frequently_iff.2 fun s => ?_)
-    ((Frame.le_D ..).2 fun A B h => q.box_frame T T' A B ▸ T.D_le_box T' (q.isBox_pull h))
-  obtain ⟨δ, pos, small⟩ := (((ψ.tendsto_mass_lower.const_sub ψ.mass).const_mul (T.unit * T'.unit * l.scale)).eventually_le_const (u := η) (by simpa)).exists_gt
-  obtain ⟨c, share⟩ := l.thin_share s
-  obtain ⟨α, ⟨β, s, b, -⟩, box⟩ := (share.and (ψ.thin_isBox (P := P) pos)).exists
-  refine ⟨β, s, .of_forall fun y => ?_⟩
-  have e (A B) : T.box T' A B = T'.mark B (T.K A) ⊓ T.K 0 := by
-    rw [Frame.mark, sup_comm, sup_inf_assoc_of_le _ (inf_le_left.trans (T.K_le A))]; simp [Frame.box, inf_comm]
-  have le := l.profile_mono (show ψ.lower δ ≤ ψ from Divisor.le_def.2 (by simp))
-  have o (A) := On.compl (T.on_K A) d.symm
-  have tri := T'.jets_triangle (o ((l.profile (ψ.lower δ)).about y)) (o ((l.profile ψ).about y)) (β.about y) (T'.mark (β.about y) (T.K ((l.profile (ψ.lower δ)).about y)))
-  have u := T'.unit_pos; have := β.mass_nonneg
-  grw [Frame.jets, Frame.jets, excess_self₃, div_le_iff₀ u, Divisor.mass_about, T.excess_kernel_le, Divisor.mass_sub (Divisor.about_mono le y)] at tri
-  grw [Frame.D_le_box _ _ (box (q.proj y)), box_frame, pull_about, pull_about, e, e, excess_inf_right_le, Morphisms.mark_anti (Divisor.about_mono b y), tri, ← small]
-  simp; linarith
 
 theorem exists_nhd : ∃ V ∈ 𝓝 (1 : G), ∀ T ∈ C.frames, ∀ T' ∈ C.frames, Disjoint T.sites T'.sites →
     (q.frame T).Compatible (C.bound * l.thickness / l.scale) V (q.frame T') := by

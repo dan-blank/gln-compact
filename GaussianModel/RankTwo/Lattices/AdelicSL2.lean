@@ -44,8 +44,6 @@ theorem dil_mul_quarter (r) : dil r * quarter = quarter * (dil r)⁻¹ := by ent
 
 def ofSL : SL(2, FldInt) →* G := SpecialLinearGroup.map toAdele
 @[simp] theorem ofSL_apply (γ i j) : ofSL γ i j = γ i j := rfl
-theorem ofSL_injective : Function.Injective ofSL := fun γ δ e => Matrix.SpecialLinearGroup.ext γ δ fun i j =>
-  RingOfIntegers.ext (toArch.injective (congrArg (fun g : G => (g i j).1) e))
 @[simp] theorem ofSL_upper (n : FldInt) : ofSL (upper n) = upper (n : Adele) := by entries []
 @[simp] theorem ofSL_lower (n : FldInt) : ofSL (lower n) = lower (n : Adele) := by entries []
 @[simp] theorem ofSL_quarter : ofSL quarter = quarter := by entries []
@@ -77,10 +75,6 @@ theorem fricke_mul_slide (x) : fricke * slide x = upper (-x) * fricke := by
 @[fun_prop] theorem continuous_mul_matrix (g : G) : Continuous fun k : G => k * g := continuous_mul_const _
 @[fun_prop] theorem continuous_entry (i j) : Continuous fun g : G => g i j := continuous_subtype_val.matrix_elem i j
 @[fun_prop] theorem measurable_entry (i j) : Measurable fun g : G => g i j := (continuous_entry i j).measurable
-theorem measurable_of_entries {X : Type*} [MeasurableSpace X] {f : X → G} (m : ∀ i j, Measurable fun x => f x i j) : Measurable f :=
-  have e : IsClosedEmbedding fun (g : G) (i j : Fin 2) => g i j := SpecialLinearGroup.isClosedEmbedding_val
-  e.measurableEmbedding.measurable_comp_iff.1 (measurable_pi_iff.2 fun i => measurable_pi_iff.2 (m i))
-
 def nrm (A : Matrix (Fin 2) (Fin 2) Adele) : ℝ := ∑ i, ∑ j, ‖A i j‖
 theorem nrm_nonneg (A) : 0 ≤ nrm A := by unfold nrm; positivity
 theorem abs_le_nrm (A i j) : ‖A i j‖ ≤ nrm A :=

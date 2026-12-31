@@ -14,8 +14,6 @@ theorem apply_eq (N' : Above Θ Z') {u u'} (e : N.posn u = N'.posn u') (h : Θ.f
   fieldOf_ext _ _ N.le N'.le (fun n => by rw [Acts.const _ _ n, Acts.const _ _ n]) (by simp [Above.act_theta, e]) h
 
 theorem apply_eq_tr (u) (h : Θ.field X) : N.act u X = Θ.tr (N.posn u) X := N.apply_eq Θ.cover.toAbove rfl h
-theorem apply_mem (u) (h : Θ.field X) : Θ.field (N.act u X) := N.apply_eq_tr u h ▸ Θ.cover.act.mem _ h
-
 @[simp] theorem toLogPosition_mul (u w) : N.posn (u * w) = N.posn u + N.posn w := Θ.injective <| by
   simpa [N.act_theta] using N.act.mul_apply u w (N.le (Θ.mem 0))
 

@@ -90,17 +90,10 @@ variable [SemiLength C] [SemiLength C']
 variable (𝔸 g) in
 def koszulHomologyLength (M : GrMod 𝒜 C) (a : ℤ) : ℝ := len (koszul 𝔸 g M a).homology
 
-theorem koszulHomologyLength_nonneg : 0 ≤ koszulHomologyLength 𝔸 g M a := len_nonneg _
-
 theorem koszulHomologyLength_congr (f : M ⟶ N) (h : ∀ n ∈ Set.Icc a (a + 2), IsIso (f.app (deg 𝔸 g n))) : koszulHomologyLength 𝔸 g M a = koszulHomologyLength 𝔸 g N a :=
   len_congr (ShortComplex.homologyMapIso (koszulIso f h))
 
 theorem koszulHomologyLength_map (T : C ⥤ C') [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] {c} [Scales T c] (M : GrMod 𝒜 C) :
     koszulHomologyLength 𝔸 g (M.map T) a = c * koszulHomologyLength 𝔸 g M a := (len_congr (koszulMap T M)).trans (len_obj T _)
-
-theorem defect_map {R : Type} [Ring R] [BigLength R] {U : C ⥤ ModuleCat.{0} R} [U.Additive] [PreservesFiniteLimits U] [PreservesFiniteColimits U]
-    (h : ∀ X, elen (U.obj X) = .ofReal (len X)) (M : GrMod 𝒜 C) :
-    defect 𝔸 (M.map U) (deg 𝔸 g a) (deg 𝔸 g (a + 1)) (deg 𝔸 g (a + 1 + 1)) = .ofReal (koszulHomologyLength 𝔸 g M a) :=
-  (elength_koszul_homology_eq_defect _).symm.trans ((objectLength_congr (koszulMap U M)).trans (h _))
 
 end FormsAsCovers.GenericFibreTheory.Test

@@ -170,12 +170,6 @@ theorem h0_tr (a : c.Alg A) (u : Z) (w : ℝ) : h0 ⊥ (c.tr u A) (Z.exp u * w) 
   refine le_trans (le_of_eq ?_) (le_h0_bot h.1 ((c.tr z).mono x a (peak_le ..)) _)
   rw [h.2, c.rk_tr, h0_eq_peak, Z.exp_mul]; ring
 
-theorem hp_tr (a : c.Alg A) (u : Z) (b w : ℝ) : hp (Z.exp u * b) (c.tr u A) (Z.exp u * w) = Z.exp u * hp b A w := by
-  refine (scales (f := fun u => hp (Z.exp u * b) (c.tr u A) (Z.exp u * w)) (fun u z => ?_) u).trans (by simp)
-  have a := c.alg_tr u a; have x := c.alg_smoothing' a (Z.exp u * b) (Z.exp u * w); have h := c.bundle_translate_and_height x (subbundle_smoothing ..) z
-  refine le_trans (le_of_eq ?_) (le_hp h.1 ..)
-  rw [← c.tr_tr, h.2, c.rk_tr, (c.tr z).exc_apply_apply x a, hp_eq, Z.exp_mul]; simp only [abs_mul, abs_of_pos (Z.exp_pos _)]; ring
-
 theorem h0_translate_of_subquotient (x : c.Alg X) (a : c.Alg A) (h : IsSubbundlePair X A) (u : Z) (w : ℝ) :
     h0 (c.tr u X) (c.tr u A) (Z.exp u * w) = Z.exp u * h0 X A w := by
   have q u : IsSubbundlePair (c.tr u X) (c.tr u A) := ⟨(c.bundle_translate_and_height x h.1 u).1, (c.bundle_translate_and_height a h.2 u).1, (c.tr u).mono x a h.3⟩

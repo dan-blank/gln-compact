@@ -211,8 +211,4 @@ theorem cls_covers (x : S.Fixed X) (h : Sys.Covers S.V.const 0 X Y) : S.cls Y �
   · simpa using proj_mono ((Varieties.covers_of_zero (.of_forall fun _ => h)).cls_le x y)
   · exact cls_of_not y ▸ (nef_cls X).nonneg
 
-theorem cls_incl (x : S.Fixed X) (y : Y.Over S.V.const S.V.field) (h : ∀ ε > 0, Sys.Incl S.V.const ε Y X) : S.Fixed Y ∧ S.cls Y ≼ S.cls X :=
-  have i : S.V.family.Incl (fun _ => Y) fun _ => X := fun ε e => .of_forall fun _ => h ε e
-  ⟨i.rational (.of_forall fun _ => y) x, by simpa using proj_mono (i.cls_le (.of_forall fun _ => y) x)⟩
-
 end RankTwoForms.Surf

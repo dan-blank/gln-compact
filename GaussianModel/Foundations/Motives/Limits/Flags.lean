@@ -79,10 +79,6 @@ theorem integral_joint (h : Λ.Tends y v) (h' : Λ.Tends z w) {f : ℝ × ℝ �
 protected theorem pair (h : Λ.Tends y v) (h' : Λ.Tends z w) : Tendsto (fun n => pair (y n) (z n)) 𝒰 (𝓝 (pair v w)) :=
   h.integral_joint h' (by fun_prop) 1 fun p => abs_le.2 ⟨by nlinarith [sq_nonneg (p.1 + p.2)], by nlinarith [sq_nonneg (p.1 - p.2)]⟩
 
-protected theorem dist (h : Λ.Tends y v) (h' : Λ.Tends z w) : Tendsto (fun n => dist (y n) (z n)) 𝒰 (𝓝 (dist v w)) :=
-  h.integral_joint h' (by fun_prop) 1 fun p => by
-    rw [abs_abs]; nlinarith [abs_sub p.1 p.2, sq_abs p.1, sq_abs p.2, sq_nonneg (|p.1| - 1), sq_nonneg (|p.2| - 1)]
-
 protected theorem d2 (h : Λ.Tends y v) (h' : Λ.Tends z w) : Tendsto (fun n => d2 (y n) (z n)) 𝒰 (𝓝 (d2 v w)) :=
   (h.integral_joint h' (by fun_prop) 2 fun p => by rw [abs_sq]; nlinarith [sq_nonneg (p.1 + p.2)]).sqrt
 
@@ -137,9 +133,6 @@ protected theorem add (h : Λ.Tends y v) (h' : Λ.Tends z w) : Λ.Tends (fun n =
 protected theorem map (h : Λ.Tends y w) {f : ℕ → Flag.Map (L.Sub ι) (L.Sub ι)} {f' : Flag.Map (L'.Sub ι) (L'.Sub ι)} (s : ∀ n, (f n).IsSpec)
     (k : ∀ X Y, Λ.To X Y → Λ.To (fun n => f n (X n)) (f' Y)) : Λ.Tends (fun n => (y n).map (f n)) (w.map f') :=
   ⟨by simpa only [UnifSq, sqTail, (s _).law] using h.unifSq, h.step.mono fun _ => k _ _⟩
-
-protected theorem perm (h : Λ.Tends y w) (g) : Λ.Tends (fun n => (y n).map (.ofEmb (perm g))) (w.map (.ofEmb (perm g))) :=
-  h.map (fun _ => Map.isSpec_ofSpec _) fun _ _ k => k.perm g
 
 theorem aut {y : ℕ → L.SubspaceFlag} {w : L'.SubspaceFlag} (h : Λ.Tends y w) {τ : ℕ → Aut L} {τ' : Aut L'} (g : Λ.To (fun n => Aut.graph (τ n)) (Aut.graph τ')) :
     Λ.Tends (fun n => τ n • y n) (τ' • w) := h.map (fun n => ⟨Aut.rk_smul (τ n)⟩) fun _ _ k => k.aut g

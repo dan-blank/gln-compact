@@ -54,57 +54,6 @@ theorem mul : Described R l a → Described R l b → Described R l (a * b) := b
   · rintro ⟨u, u', ⟨e, g, g'⟩, rfl, rfl⟩
     rw [mul_assoc, (h _ _).2 ⟨u, g, rfl, rfl⟩, e, (k _ _).2 ⟨u', g', rfl, rfl⟩]
 
-theorem inverse (u : ∀ᶠ z in l, IsUnit (a z)) : Described R l a → Described R l fun z => Ring.inverse (a z) := by
-  rintro ⟨κ, μ, _, _, G, p, q, h⟩
-  refine ⟨κ, μ, ‹_›, ‹_›, G, q, p, ?_⟩
-  filter_upwards [h, u] with z h u x y
-  rw [eq_comm, Ring.inverse_mul_eq_iff_eq_mul _ _ _ u, h]; grind
-
-theorem of_closure {S : Set (Z → E)} (h : ∀ a ∈ S, Described R l a) (m : a ∈ Subring.closure S) : Described R l a := by
-  induction m using Subring.closure_induction with
-  | mem a m => exact h a m
-  | zero => exact of_mem R.zero_mem
-  | one => exact of_mem R.one_mem
-  | add _ _ _ _ h k => exact h.add k
-  | mul _ _ _ _ h k => exact h.mul k
-  | neg _ _ h => simpa using (of_mem (R.neg_mem R.one_mem)).mul h
-
-theorem exists_rank (h : Described R l a) (c : ∀ c ∈ consts E, (fun _ => c) ∈ R)
-    (k : ∀ b ∈ R, ∃ S : Set Site, S.Countable ∧ ∀ᶠ z in l, Lies S (b z)) :
-    ∃ n : ℕ, ∃ b ∈ R, ∃ b' ∈ R, ∀ᶠ z in l, ‖a z‖ = n * (‖b z‖ - ‖b' z‖) := by
-  obtain ⟨κ, μ, _, _, G, p, q, h⟩ := h
-  have pack (H : Option μ → κ → R) : ∃ b ∈ R, ∀ᶠ z in l, Mx.rk (.of fun i j => (H i j).1 z) = Fintype.card (Option μ ⊕ κ) * ‖b z‖ := by
-    choose S n L using fun i : Option μ × κ => k _ (H i.1 i.2).2
-    obtain ⟨f, -, F⟩ : ∃ f : Frame, True ∧ ⋃ i, S i ⊆ range f := by
-      have d := (countable_iUnion n).union (countable_range (default : Frame))
-      have := d.to_subtype
-      have := ((infinite_range_of_injective (default : Frame).injective).mono (subset_union_right (s := ⋃ i, S i))).to_subtype
-      obtain ⟨e⟩ : Nonempty (ℕ ≃ ↥((⋃ i, S i) ∪ range (default : Frame))) := nonempty_equiv_of_countable
-      exact ⟨⟨_, Subtype.val_injective.comp e.injective⟩, trivial, fun s m => ⟨e.symm ⟨s, .inl m⟩, by simp⟩⟩
-    obtain ⟨e, P, -, r, -, A, -⟩ := Mx.exists_full (Const E) (Option μ ⊕ κ) f
-    let Q := P.map (Const.incl E)
-    refine ⟨∑ i, ∑ j, (fun _ => Q.inj (.inl i)) * (H i j).1 * fun _ => Q.proj (.inr j), sum_mem fun i _ => sum_mem fun j _ =>
-      mul_mem (mul_mem (c _ (Const.mem _)) (H i j).2) (c _ (Const.mem _)), (eventually_all.2 L).mono fun z L => ?_⟩
-    have := Mx.rk_pack (a := .of fun i j => (H i j).1 z) (Q.comp .inl) (Q.comp .inr)
-      (Lies.of_frame (Mx.lies_iff.2 fun i j => (L (i, j)).mono ((subset_iUnion S _).trans F)) ((Const.incl E).apart A))
-    rw [rkOf_field, rkOf_field, OpHom.rank_map, r, eq_inv_mul_iff_mul_eq₀ (by positivity)] at this
-    rw [← this]; congr 2; simp only [Finset.sum_apply]; rfl
-  obtain ⟨b, m, B⟩ := pack (·.elim q G)
-  obtain ⟨b', m', B'⟩ := pack (·.elim 0 G)
-  refine ⟨Fintype.card (Option μ ⊕ κ), b, m, b', m', ?_⟩
-  filter_upwards [h, B, B'] with z h B B'
-  rw [mul_sub, ← B, ← B']
-  let M (q : κ → R) : Matrix (Option μ) κ E := .of fun i j => (i.elim q G j).1 z
-  have K q u : u ∈ Mx.ker (M q) ↔ form q z u = 0 ∧ ∀ i, form (G i) z u = 0 := funext_iff.trans Option.forall
-  let f := (LinearMap.proj none).comp (Mx.lin (M q))
-  have F u : f u = form q z u := rfl
-  have := Rk.map_add_ker f (Mx.ker (M 0))
-  rw [show Mx.ker (M 0) ⊓ f.ker = Mx.ker (M q) by ext; simp only [Submodule.mem_inf, K]; simp [F, and_comm],
-    show (Mx.ker (M 0)).map f = img (a z) by ext; simp only [Submodule.mem_map, K]; simp [F, mem_img, dvd_def, h],
-    Rk_img, Mx.Rk_ker, Mx.Rk_ker, rkOf_field, ← ENNReal.ofReal_add (by simp) (sub_nonneg.2 (Mx.rk_le_cols _)),
-    ENNReal.ofReal_eq_ofReal_iff (add_nonneg (by simp) (sub_nonneg.2 (Mx.rk_le_cols _))) (sub_nonneg.2 (Mx.rk_le_cols _))] at this
-  change _ = Mx.rk (M q) - Mx.rk (M 0); linarith
-
 end Described
 
 theorem generic_complement {a e : E} {γ : Const E} (g : IsGeneric (Const.incl E).toNHom {a, e} γ) (r : ‖e‖ = 1 - ‖a‖) :

@@ -60,16 +60,6 @@ include S y' y h
 
 theorem isSubbundlePair_image : IsSubbundlePair (φ Y') (φ Y) := ⟨S.bdl y' h.1, S.bdl y h.2, φ.mono y' y h.3⟩
 
-theorem slopes_eq : slopes (φ Y') (φ Y) = (slopes Y' Y).map (d * ·) := by
-  have q := S.isSubbundlePair_image y' y h
-  refine GaussianFoundations.slopes_eq q ((integrable_map_measure (by fun_prop) (by fun_prop)).2 ((integrable_slopes h).const_mul d)) fun w => ?_
-  rw [integral_map (by fun_prop) (by fun_prop)]
-  obtain rfl | n := eq_or_ne d 0
-  · rw [h0_neutral ⟨q.1, by simpa using S.ht_eq y' h.1⟩ ⟨q.2, by simpa using S.ht_eq y h.2⟩ q.3, φ.rk_eq y, φ.rk_eq y', mul_comm]
-    simp [slopes_univ h]
-  rw [← mul_div_cancel₀ w n, S.h0_eq y' y h, h0_eq_integral h, ← integral_const_mul]
-  simp only [mul_max_of_nonneg _ _ S.nonneg, mul_add, mul_zero]
-
 theorem step_eq (steps : P.HasSteps) (p : 0 < d) (a : ℝ) : step (φ Y') (φ Y) (d * a) = φ (step Y' Y a) := by
   have q := S.isSubbundlePair_image y' y h; have s := steps h y' y
   refine le_antisymm (ge_of_tendsto ((φ.tendsto_iff (.of_forall s) (s a)).2 ((tendsto_step h a).mono_left (nhdsWithin_mono a Set.Iio_subset_Iic_self)))

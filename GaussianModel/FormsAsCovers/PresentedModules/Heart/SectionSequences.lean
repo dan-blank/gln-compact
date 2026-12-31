@@ -85,28 +85,4 @@ variable {A Λ M : Type} [Ring A] {F : Filtration Y d A} [Ring Λ] [Algebra ℚ 
 
 def length (D : P → ℝ) : ℝ≥0∞ := ℓ (W.N D) ((W.N D).map (DistribSMul.toLinearMap Λ M F.X.1))
 
-open Transport ModuleCat.Algebra in
-theorem hasSheaf (H : Y.Convex) (fin : ∀ g : Y.under H, length W ℓ g ≠ ∞) : HasSheaf (F.axes H) {g | g.1 ∈ Y.Convex} fun g => (length W ℓ g).toReal := by
-  have len (a : Y.under H) : Transport.size ℓ ((W.graded H).obj a) = length W ℓ a := (ℓ.top_bot_quotient (W.multiples a)).trans (ℓ.top_comap_subtype ..)
-  obtain ⟨ι, _, mem⟩ : ∃ (ι : Type) (_ : Infinite ι), ∀ a, modest ℓ ι ((W.graded H).obj a) := ⟨ℕ ⊕ Σ a : Y.under H, W.Part a, inferInstance, fun a =>
-    ⟨len a ▸ fin a, Cardinal.mk_le_of_injective (f := fun x => .inr ⟨a, x⟩) fun _ _ => by simp⟩⟩
-  obtain ⟨C, ⟨Φ⟩⟩ := exists_lenCat ℚ (modest ℓ ι).FullSubcategory
-  let E := Transport.inside (modest ℓ ι) (W.graded H) mem
-  have good {g} h := good_transfer (M := E) (U := (modest ℓ ι).ι) (W.good (g := g) h) (Φ.toFunctor ⋙ C.enlarge.F)
-  refine ⟨C.enlarge.R, inferInstance, inferInstance, inferInstance, E.map (Φ.toFunctor ⋙ C.enlarge.F), fun g h =>
-    ⟨by simpa only [zero_smul, add_zero] using good h 0, (C.enlarge.elen_obj _).trans (congrArg _ ?_)⟩⟩
-  dsimp only; rw [← len]
-  exact (len_obj Φ.toFunctor _).trans (one_mul _)
-
-theorem hasSheaf_add (H : Y.Convex) {Q} (q : Q ∈ Y.Convex) (fin : ∀ g : Y.under H, length W ℓ (g + Q) ≠ ∞) :
-    HasSheaf (F.axes H) {g | g.1 ∈ Y.Convex} fun g => (length W ℓ (g + Q)).toReal :=
-  hasSheaf ⟨fun D => W.N (D + Q), fun s v => add_assoc _ _ Q ▸ W.smul s v, fun c m => by simpa only [add_right_comm] using W.exact c (add_mem m q)⟩ ℓ H fin
-
-theorem hasSheaf_term (H : (Y.family ι).Convex) (i : ι) (fin : ∀ g : Space.under H, length W ℓ (curry g.1 i) ≠ ∞) :
-    HasSheaf ((Filtration.family fun _ : ι => F).axes H) {g | g.1 ∈ (Y.family ι).Convex} fun g => (length W ℓ (curry g.1 i)).toReal :=
-  let _ : Module (ι → A) M := .compHom M (Pi.evalRingHom _ i)
-  have : SMulCommClass (ι → A) Λ M := ⟨fun s => smul_comm (s i)⟩
-  hasSheaf (F := .family fun _ : ι => F) (M := M)
-    ⟨fun D => W.N (curry D i), fun s v => W.smul (s i trivial) v, by rintro _ _ _ ⟨x, c, rfl⟩ q; exact W.exact (c i) (q i)⟩ ℓ H fin
-
 end FormsAsCovers.Language

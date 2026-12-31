@@ -71,16 +71,4 @@ structure Converges (A' : ℕ → Style M Z) (A : Style M Z) : Prop where
 
 def AEContinuous (A : Style M Z) : Prop := ∀ᵐ ζ, ContinuousAt A.strength ζ ∧ ContinuousAt A.type ζ ∧ ContinuousAt A.shift ζ
 
-theorem exists_converges (A : Style M Z) : ∃ A' : ℕ → Style M Z, Converges A' A ∧ ∀ i, (A' i).AEContinuous := by
-  obtain ⟨κ, δ, B, h, b, t⟩ := A.narrow.dense
-  obtain ⟨τ, k, s⟩ := exists_steps A.measurable_type
-  exact ⟨fun i => ⟨κ i, τ i, δ i, (h i).1, (k i).1⟩, ⟨⟨B, b⟩, (t.and s).mono fun _ => and_assoc.1⟩,
-    fun i => (k i).2.mono fun _ c => ⟨(h i).2.1.continuousAt, c, (h i).2.2.continuousAt⟩⟩
-
-theorem Converges.shifted {A' A₁' : ℕ → Style M Z} {A A₁ δ} (h : Converges A' A) (s : A.Shifted A₁ δ) (s' : ∀ i, (A' i).Shifted (A₁' i) δ) :
-    Converges A₁' A₁ := by
-  refine ⟨by simpa only [(s' _).1] using h.1, h.2.mono fun ζ ⟨a, b, c⟩ => ?_⟩
-  simp only [s.1, s.2, s.3, (s' _).1, (s' _).2, (s' _).3, Metric.tendstoUniformly_iff] at b ⊢
-  exact ⟨a, fun ε p => ((b ε p).and c).mono fun i h => by simpa [h.2] using h.1, c⟩
-
 end GaussianFoundations.SlidingFunctions.Style

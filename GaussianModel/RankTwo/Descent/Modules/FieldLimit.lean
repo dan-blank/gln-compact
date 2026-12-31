@@ -44,9 +44,6 @@ theorem pow {X : k.Sub Unit} {x} (ι : Type) [Finite ι] (h : V.Rep X x) : V.Rep
 theorem relImage {R : k.Sub (ι ⊕ κ)} {r} (h : V.Rep R r) (h' : V.Rep X x) : V.Rep (R.relImage X) fun i => (r i).relImage (x i) :=
   V.map _ (V.inf (V.comap _ h') h)
 
-theorem relPreimage {R : k.Sub (κ ⊕ ι)} {r} (h : V.Rep R r) (h' : V.Rep X x) : V.Rep (R.relPreimage X) fun i => (r i).relPreimage (x i) :=
-  V.map _ (V.inf (V.comap _ h') h)
-
 theorem relComp {α : Type} [Finite α] {R : k.Sub (ι ⊕ κ)} {S : k.Sub (α ⊕ ι)} {r s} (h : V.Rep R r) (h' : V.Rep S s) :
     V.Rep (R.relComp S) fun i => (r i).relComp (s i) := V.map _ (V.inf (V.comap _ h') (V.comap _ (V.comap _ h)))
 

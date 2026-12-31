@@ -50,12 +50,6 @@ theorem exists_rooms {Q : ι → Set Site} (c : R.Countable) (q : ∀ i, (Q i).C
       Set.infinite_of_injective_forall_mem (inj.comp (Prod.mk_right_injective i)) (by simp [m])⟩⟩
   exact .union_left ((d n).union_right (by simp [Set.disjoint_right, m])) (by simp [Set.disjoint_left, m, inj.eq_iff, n.symm])
 
-theorem Room.exists_perm {H U} (h : Room R Q H) (c : R.Countable) (u : U.Countable) (d : Disjoint R U) :
-    ∃ g : Equiv.Perm Site, (∀ s ∈ R ∪ Q, g s = s) ∧ g '' U ⊆ H := by
-  obtain ⟨g, f, l⟩ := SteinbergRankThree.Near.exists_perm_into (T := H) (c.union (h.countable.mono h.subset)) u (h.infinite.mono (by have := h.off; tauto_set))
-  refine ⟨g, f, Set.image_subset_iff.2 fun s m => (l ⟨s, m, rfl⟩).elim (Or.rec (fun r => ?_) (h.subset ·)) id⟩
-  exact (d.notMem_of_mem_left (g.injective (f _ (.inl r)) ▸ r) m).elim
-
 variable (Ω ι) in
 structure Factors where
   space : ι → Ω.Sub Unit

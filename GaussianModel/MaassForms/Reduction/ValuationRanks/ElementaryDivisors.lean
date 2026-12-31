@@ -156,17 +156,6 @@ theorem ae_general (f : Mat ι κ) (A : L.Sub ι) : ∀ᵐ v, ∀ o : 0 < ord V 
   · exact (h n).1 ▸ (((continuousWithinAt_tailOf f (B n) v 0).mono Set.Ioi_subset_Ici_self).tendsto).const_sub _
   · simpa [rkAt_eq _ _ _ (b n), sheafCorank, b n] using (h n).2.const_sub (Nat.card κ : ℝ)
 
-theorem rk_redAt [Locals L] (o : 0 < ord V v) (f : Mat ι κ) (A) {Δ} (p : 0 < Δ) :
-    Δ * rk ((redAt v (ord V v * Δ) A).map f) = ∫ s in Ioc 0 Δ, (N.powers o).rOn s A (.ofMat f) := by
-  refine Degrees.dense.induction (P := fun A => Δ * rk ((redAt v (ord V v * Δ) A).map f) = ∫ s in Ioc 0 Δ, (N.powers o).rOn s A (.ofMat f))
-    (fun A (b : Bdl A) => ?_) (isClosed_eq (by fun_prop) (continuous_of_dominated (bound := fun _ => Nat.card κ)
-      (fun _ => (Powers.monotone_rOn ..).measurable.aestronglyMeasurable) (fun _ => .of_forall fun _ => (abs_of_nonneg (Powers.r_nonneg ..)).trans_le (Powers.r_le_card ..))
-      (by simp) (.of_forall fun s => ((N.powers o).lipschitz_rOn s _).continuous))) A
-  rw [setIntegral_congr_ae measurableSet_Ioc (((N.scalesPos o f A).ae_eq (Powers.monotone_rOn _ _ _)).mono fun _ h m => h m.1), ← intervalIntegral.integral_of_le p.le,
-    intervalIntegral.integral_comp_mul_left (rkAt v · f A) o.ne', eq_inv_smul_iff₀ o.ne', smul_eq_mul, ← mul_assoc, ← imAt_sheaf _ _ b, ← imAt_map,
-    ((N.hasOrder o).regular o).rk_imAt (mul_pos o p), mul_zero, intervalIntegral.integral_of_le (mul_pos o p).le]
-  simp only [rkAt_eq _ _ _ b, lenTo]
-
 end Numbers
 end
 end Maass.Reduction.ValuationRanks.Valuations

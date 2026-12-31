@@ -73,26 +73,4 @@ variable {B : Ground} {A : B.Tame tripleUltrafilter} {F : Type} [OpField F] [Con
 
 def miss (R : Inner Y H A) (a b : Deg H) (s : Y.Ring) : ℝ := rank R b b - Mx.rk (R.act a b fun _ => s)
 
-theorem Face.tendsto_miss (p : Cvx a.1) (c : Cvx b.1) (m : s ∈ Y.all.sec ↑(b - a)) :
-    Tendsto (fun i : ℕ => (dim q.Q (b + o + T.deg (i, i)) - reach q.Q (a + o + T.deg (i, i)) (b + o + T.deg (i, i)) s) / i ^ 2) atTop (𝓝 (miss q.inner a b s)) := by
-  obtain ⟨_, _, _, ⟨W⟩⟩ := q.standard
-  have key {a : Deg H} {s} (p : Cvx a.1) (m : s ∈ Y.all.sec ↑(b - a)) :
-      Tendsto (fun i : ℕ => reach q.Q (a + o + T.deg (i, i)) (b + o + T.deg (i, i)) s / i ^ 2) atTop (𝓝 (Mx.rk (q.inner.act a b fun _ => s))) := by
-    convert Sites.tendsto_blockRank (α := Unit) (β := Unit) W q.clears q.big q.taut q.R (s := fun _ _ => s) (fun _ => p) (fun _ => c) fun _ _ => ⟨p, c, fun _ => m⟩ using 2
-    · rw [blockRank_unit, Model.reach, add_sub_add_right_eq_sub, add_sub_add_right_eq_sub]
-    exact (Mx.rk_submatrix (q.inner.act a b fun _ => s) (Equiv.uniqueSigma fun _ : Unit => _) (Equiv.uniqueSigma fun _ : Unit => _)).symm
-  simpa only [reach_one, sub_div] using! (key c (Y.all.one_mem_sub b)).sub (key p m)
-
-theorem Face.miss_nonneg (p : Cvx a.1) (c : Cvx b.1) (m : s ∈ Y.all.sec ↑(b - a)) : 0 ≤ miss q.inner a b s :=
-  ge_of_tendsto' (q.tendsto_miss p c m) fun _ => div_nonneg (sub_nonneg.2 (reach_le_right (q.taut.isOver _).finite)) (sq_nonneg _)
-
-theorem Face.miss_mul (x : Cvx a.1) (y : Cvx b.1) (z : Cvx c.1) (m : s ∈ Y.all.sec ↑(b - a)) (n : t ∈ Y.all.sec ↑(c - b)) :
-    miss q.inner a c (t * s) ≤ miss q.inner b c t + miss q.inner a b s :=
-  le_of_tendsto_of_tendsto' (q.tendsto_miss x z (Y.all.mul_mem_sub m n)) ((q.tendsto_miss y z n).add (q.tendsto_miss x y m)) fun i => by
-    have := q.taut.space
-    simp only [← add_div, ← coker_eq (q.taut.isOver _).finite]; gcongr
-    refine ENNReal.toReal_le_add ((Rk.triangle _ (mul q.Q (b + o + T.deg (i, i)) _ t).hom.range _).trans (add_le_add le_rfl
-      (le_trans (Rk.mono (Submodule.map_top _).ge ?_) (Rk.map_le ..)))) (Rk_finite _ _) (Rk_finite _ _)
-    rintro _ ⟨_, ⟨v, rfl⟩, rfl⟩; exact ⟨v, (mul_mul (by simpa using m) (by simpa using n) v).symm⟩
-
 end FormsAsCovers.Summit.Prime.Interior

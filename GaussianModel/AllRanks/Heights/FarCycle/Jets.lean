@@ -39,9 +39,6 @@ theorem thin_mul (h : IsPoly Adm g) (h' : IsPoly Adm g') : (thinOp F z fun i => 
 theorem thin_add (h : IsPoly Adm g) (h' : IsPoly Adm g') : (thinOp F z fun i => g i + g' i) = thinOp F z g + thinOp F z g' := by
   simpa only [thinOp, add_mul, add_modByMonic] using F.oper_add (isOper_thin (Q := Q) z h) (isOper_thin (Q := Q) z h')
 
-theorem thin_congr (h : IsPoly Adm g) (e : ∀ᶠ i in τ.𝒰, g i = g' i) : thinOp F z g = thinOp F z g' :=
-  F.oper_congr (isOper_thin z h) (e.mono fun _ e _ => by rw [e])
-
 theorem thin_one : (thinOp F z fun _ => 1) = 1 := (F.oper_congr_cut (isOper_thin z .one) (.of_forall fun i p d => by
   rw [one_mul, (modByMonic_eq_self_iff (monic_root_one z i)).2 (by simpa [root_one] using d)])).trans F.oper_id
 

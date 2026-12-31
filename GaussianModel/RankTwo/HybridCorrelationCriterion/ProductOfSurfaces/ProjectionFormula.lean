@@ -133,10 +133,6 @@ theorem num_prod [DecidableEq ι] {s : Finset ι} {Z : α → 𝓕.Cl} (n : ∀ 
   rw [← num_eq.1 ((map_smul ..).trans h), ← h]
   simp [Finset.prod_mul_prod_compl, inter_prod_ruling]
 
-theorem num_prod_eq_zero {s : Finset ι} {Z : α → 𝓕.Cl} (n : ∀ a ∈ t, Varieties.Nef (Z a)) (z : ∀ a ∈ t, ∀ i ∉ s, 𝓕.degree i (Z a) = 0) (e : s.card < t.card) :
-    num 𝓕 (∏ a ∈ t, (Z a : 𝓕.Chow)) = 0 :=
-  prod_mem (M := ⊥) (fun a m => ⟨n a m, z a m⟩) fun _ z => (num_ext (b := 0) fun _ y _ => by simp [inter_of_lt z y e]).trans (map_zero _)
-
 omit [Nonempty ι] in
 theorem Arrow.exists_along (h : Arrow 𝓕 𝓖 φ id r) {Z : 𝓕.Cl} (n : Nef Z) : ∃ W : 𝓖.Cl, Along (.map ⟨r, h.right⟩ .univ) W ∧ h.chow Z = num 𝓖 W := by
   obtain ⟨X, x, rfl⟩ := n.exists_cls
@@ -152,18 +148,5 @@ theorem Arrow.chow_prod (h : Arrow 𝓕 𝓖 φ id r) (Z : α → 𝓕.Cl) (e : 
   rw [rest_id, mul_one, rest_eq 𝓖 (.map ⟨r, h.right⟩ .univ)ᶜ (by simp)] at this
   refine q.trans ((num_prod (fun a _ => (w a).nef) (fun a _ => (w a).zero) (by simpa)).trans ?_)
   rw [this, Finset.prod_map]; rfl
-
-set_option linter.unusedSectionVars false in
-theorem Arrow.chow_prod_eq_zero (h : Arrow 𝓕 𝓖 φ id r) (Z : α → 𝓕.Cl) (e : Fintype.card ι < t.card) : h.chow (∏ a ∈ t, (Z a : 𝓕.Chow)) = 0 := by
-  refine prod_ext h.chow.toLinearMap 0 Z fun Z n => ?_
-  choose W w q using fun a => Arrow.exists_along h (n a)
-  simpa [q] using num_prod_eq_zero (t := t) (fun a _ => (w a).nef) (fun a _ => (w a).zero) (by simpa)
-
-theorem Arrow.chow_pow (h : Arrow 𝓕 𝓖 φ id r) (Z : 𝓕.Cl) (e : m = Fintype.card ι) :
-    h.chow Z ^ m = 𝓕.inter ((Z : 𝓕.Chow) ^ m) • num 𝓖 (∏ i, (𝓖.ruling (r i) : 𝓖.Chow)) := by
-  simpa using Arrow.chow_prod h (t := .range m) (fun _ => Z) (by simpa)
-
-theorem Arrow.chow_pow_eq_zero (h : Arrow 𝓕 𝓖 φ id r) (Z : 𝓕.Cl) (e : Fintype.card ι < m) : h.chow Z ^ m = 0 := by
-  simpa using Arrow.chow_prod_eq_zero h (t := .range m) (fun _ => Z) (by simpa)
 
 end RankTwoForms.Hybrid

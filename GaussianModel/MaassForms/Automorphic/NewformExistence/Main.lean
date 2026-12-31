@@ -20,46 +20,12 @@ theorem exists_joint {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {v : H ℓ} {f : ℍ → ℝ} {p : ℕ} {k : ℝ → ℝ}
 
-theorem classic_hecke (h : Classic 1 v f) (q : p.Prime) (d : ¬p ∣ 1 * ℓ) : Classic 1 (heckeOp ℓ 1 p v) (heckeSum p f) := by
-  refine ⟨h.hecke q d, ((h.hecke q d).fixed_iff (one ℓ)).1 fun u m => ?_⟩
-  choose j a using fun i => (existsUnique_hecke q d (t := u * Adelic.hecke ℓ 1 p i) (by
-    obtain ⟨x, a, y, b, e⟩ := DoubleCoset.mem_doubleCoset.1 (hecke_mem q d i)
-    exact DoubleCoset.mem_doubleCoset.2 ⟨_, mul_mem m a, y, b, by simp only [e, mul_assoc]⟩)).exists
-  simp only [heckeOp, sum_apply, map_sum]
-  refine Fintype.sum_bijective j (Finite.injective_iff_bijective.1 fun x y e => ?_) _ _ fun i => ?_
-  · exact (existsUnique_hecke q d (hecke_mem q d y)).unique (by simpa [mul_assoc, e] using mul_mem (inv_mem (a x)) (a y)) (by simp)
-  · simpa only [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left] using congrArg (rep (Adelic.hecke ℓ 1 p (j i))) (h.fixed (one ℓ) _ (a i))
-
 theorem padded_hecke {N} (q : p.Prime) (d : ¬p ∣ N) (f) : padded (heckeSum p f) = heckeAll N p (padded f) := funext fun z => by
   by_cases l : 0 < z.im
   · simpa [padded_coe _ ⟨z, l⟩, hecke_eq q d, q.ne_zero, heckeSum] using hecke_padded (N := N) (n := p) f ⟨z, l⟩
   · simp [heckeAll_prime q, fold, padded_apply, l, q.pos]
 
 variable [Adelic.Decay ℓ]
-
-theorem exists_eigenvector : ∃ (v : H ℓ) (f k : _) (c μ : ℝ), Classic 1 v f ∧ f ≠ 0 ∧ Test k ∧ c ≠ 0 ∧ smear k f = c • f ∧ smear (radial k) f = μ • f ∧
-    ∀ p, p.Prime → ¬p ∣ ℓ → ∃ b : ℂ, heckeAll ℓ p (padded f) = b • padded f := by
-  obtain ⟨v, z, h⟩ := exists_spherical (ℓ := ℓ)
-  have n := one ℓ
-  obtain ⟨δ, p⟩ := (positive n h z).exists
-  have t := test_bump δ
-  have k : IsCompactOperator (selberg n (bump δ)) := (Adelic.Decay.isHilbertSchmidt (smooth_kern n t)).isCompactOperator
-  obtain ⟨c, e, z⟩ := not_forall₂.1 ((ContinuousLinearMap.eq_zero_of_forall_hasEigenvalue_eq_zero k (selberg_symm n t)).not.2 fun e => by simp [e] at p)
-  have := ContinuousLinearMap.finite_dimensional_eigenspace k c z
-  have l {v} (m : selberg n (bump δ) v = c • v) : Classic 1 v (c⁻¹ • shadow n (bump δ) v) := by simpa [m, z] using (classic_shadow n t v).smul c⁻¹
-  let P := {p : ℕ // p.Prime ∧ ¬p ∣ 1 * ℓ}
-  have s {v f k} (h : Classic 1 v f) (t : Test k) (p : P) := (acts_hecke p.2.1 p.2.2).choose_spec.1.comm n t h ((classic_hecke h p.2.1 p.2.2).fixed n)
-  have j := exists_joint (fun i : Option P => i.elim (selberg n (radial (bump δ))) (heckeOp ℓ 1 ·)) e
-  simp only [mem_eigenspace_iff, Option.forall, Option.elim, ContinuousLinearMap.coe_coe] at j
-  obtain ⟨v, m, o, ⟨μ, a⟩, b⟩ := j ⟨fun v m => by rw [← (l m).radial_comm n t t, m, map_smul], fun p v m => by rw [← s (l m) t, m, map_smul]⟩
-    ⟨fun v _ w _ => selberg_symm n t.rad v w, fun p v a w b => (inner_heckeOp p.2.1 p.2.2 ((l a).fixed n) ((l b).fixed n)).1⟩
-    ⟨⟨by simp, fun p v m => (s (l m) t.rad p).symm⟩, fun p => ⟨fun v m => s (l m) t.rad p, fun q v m =>
-      (((classic_hecke (l m) q.2.1 q.2.2).hecke p.2.1 p.2.2).eq_iff ((classic_hecke (l m) p.2.1 p.2.2).hecke q.2.1 q.2.2)).2 (padded_injective (by
-        simp only [padded_hecke p.2.1 p.2.2, padded_hecke q.2.1 q.2.2, heckeAll_comm (periodic_padded (l m).2) p.2.1 q.2.1]))⟩⟩
-  have h := l m
-  refine ⟨v, _, _, c, μ, h, (h.1.eq_iff .zero).not.1 o, t, z, ((h.classical_selberg_convolution n t).1.eq_iff (h.1.smul _)).1 m, ((h.classical_selberg_convolution n t.rad).1.eq_iff (h.1.smul _)).1 a, fun p q d => ?_⟩
-  obtain ⟨b, e⟩ := b ⟨p, q, by simpa⟩
-  exact ⟨b, by rw [← padded_hecke q d, ((h.hecke q (by simpa)).eq_iff (h.1.smul _)).1 e, map_smul]; rfl⟩
 
 theorem isCuspForm {c μ : ℝ} (h : Classic 1 v f) (t : Test k) (z : c ≠ 0) (a : smear k f = c • f) (b : smear (radial k) f = μ • f) : IsCuspForm ℓ (f ·) := by
   have n := one ℓ
@@ -81,35 +47,5 @@ theorem isCuspForm {c μ : ℝ} (h : Classic 1 v f) (t : Test k) (z : c ≠ 0) (
   simp only [q] at s
   rw [intervalIntegral.integral_comp_neg fun x => f (γ • (x +ᵥ z)), intervalIntegral.integral_symm, neg_zero, neg_neg, neg_eq_zero] at s
   rw [intervalIntegral.integral_ofReal, s, Complex.ofReal_zero]
-
-theorem exists_newform : ∃ f a, IsNewform ℓ f a := by
-  obtain ⟨v, f, k, c, μ, h, z, t, n, a, b, e⟩ := exists_eigenvector (ℓ := ℓ)
-  have l {f : ℍ → ℝ} (h : IsCuspForm ℓ (f ·)) : ∃ C, ∀ z, ‖f z‖ ≤ C := by simpa using h.bounded (NeZero.ne ℓ)
-  obtain ⟨⟨w, j⟩, u⟩ := exists_fricke h (l (isCuspForm h t n a b))
-  obtain ⟨ε, o, z⟩ : ∃ ε : ℝ, ε * ε = 1 ∧ f + ε • (f <| fricke ℓ • ·) ≠ 0 := by
-    contrapose! z
-    linear_combination (norm := module) (2⁻¹ : ℝ) • (z 1 (by simp) + z (-1) (by simp))
-  have x := h.add (j.smul ε)
-  set g := f + ε • (f <| fricke ℓ • ·)
-  have s {k} {c : ℝ} (t : Test k) (a : smear k f = c • f) : smear k g = c • g := by
-    have : smear k (f <| fricke ℓ • ·) = c • (f <| fricke ℓ • ·) := funext fun z => (smear_smul k f ((fricke ℓ).mapGL ℝ) z).symm.trans (congrFun a _)
-    rw [t.smear_add h.1.continuous (j.1.smul ε).continuous, smear_const_smul, a, this]; module
-  have m := isCuspForm x t n (s t a) (s t.rad b)
-  choose A q using heckeAll_eigen (N := ℓ) (periodic_padded x.2) fun p q => by
-    by_cases d : p ∣ ℓ
-    · rw [(Nat.prime_dvd_prime_iff_eq q Fact.out).1 d, (exists_fricke x (l m)).2,
-        show (g <| fricke ℓ • ·) = ε • g by ext; simp [g, mul_add, ← mul_assoc, o, add_comm], map_smul]
-      exact ⟨-ε, by simp⟩
-    obtain ⟨b, e⟩ := e p q d
-    rw [show padded g = padded f + (-ε : ℂ) • heckeAll ℓ ℓ (padded f) by simp [g, u], heckeAll_add, heckeAll_smul,
-      heckeAll_comm (periodic_padded h.2) q Fact.out, e, heckeAll_smul]
-    exact ⟨b, by module⟩
-  refine ⟨_, fun n => A n / √n, ⟨m, fun e => z (funext fun x => by simpa using congrFun e x), fun n _ => funext fun z => ?_⟩, fun M d φ a b c => ?_⟩
-  · simp only [hecke_padded, q, Pi.smul_apply, padded_coe, smul_eq_mul, mul_div_right_comm]
-  obtain rfl := ((Nat.dvd_prime Fact.out).1 (dvd_of_mul_right_dvd b)).resolve_right a.ne
-  obtain ⟨odd, rfl⟩ : ∃ odd : Bool, d = ℓ ^ odd.toNat := by simpa using (Nat.dvd_prime Fact.out).1 b
-  simpa only [one_mul] using petersson_oldform_eq_zero x (l m) c odd
-
-theorem newformsExist (h : ∀ (ℓ : ℕ) [Fact ℓ.Prime], Adelic.Decay ℓ) : NewformsExist := fun _ p => have := Fact.mk p; exists_newform
 
 end Maass.Automorphic.Exists

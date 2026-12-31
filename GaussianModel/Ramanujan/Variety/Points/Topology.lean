@@ -36,8 +36,6 @@ def vanishing (X : Variety k) (S : Set X.Point) : Ideal X.A := ⨅ x ∈ S, x.id
 instance : X.Homog (X.vanishing S) := by unfold vanishing; infer_instance
 @[simp] theorem mem_vanishing {a : X.A} : a ∈ X.vanishing S ↔ ∀ x ∈ S, a ∈ x.ideal := by simp [vanishing]
 theorem le_vanishing : I ≤ X.vanishing S ↔ S ⊆ X.zeros I := le_iInf₂_iff
-theorem isRadical_vanishing : (X.vanishing S).IsRadical := fun _ ⟨n, h⟩ => mem_vanishing.2 fun x hx => x.isPrime.mem_of_pow_mem n (mem_vanishing.1 h x hx)
-
 theorem zeros_vanishing (h : IsClosed Z) : X.zeros (X.vanishing Z) = Z := by
   obtain ⟨C, hC, rfl⟩ := isClosed_induced_iff.1 h
   obtain ⟨I, rfl⟩ := (PrimeSpectrum.isClosed_iff_zeroLocus_ideal C).1 hC
@@ -112,8 +110,6 @@ theorem isCompact_compl_zeros (h : I.FG) : IsCompact (X.zeros I)ᶜ := by
   obtain ⟨g, hg⟩ := not_forall.1 (mt (X.O.mem_of_proj_mem (S := x.ideal)) n)
   exact ⟨a, m, g, X.O.mem_degrees.2 fun e => hg (e ▸ zero_mem _), i, hg, hi⟩
 
-theorem Form.isCompact_chart (s : X.Form) : IsCompact s.chart := s.chart_eq ▸ isCompact_compl_zeros (Submodule.fg_span_singleton _)
-
 instance : CompactSpace X.Point := ⟨by simpa using isCompact_compl_zeros X.irr_fg⟩
 instance [IsNoetherianRing X.A] : NoetherianSpace X.Point := (IsInducing.induced Point.toSpec).noetherianSpace
 instance [IsNoetherianRing X.A] : WellFoundedGT X.Point := StrictMono.wellFoundedGT (f := Point.ideal) fun _ _ h => h
@@ -161,8 +157,6 @@ theorem Point.ext_forms (h : ∀ s : X.Form, s.val ∈ x.ideal ↔ s.val ∈ y.i
 
 namespace Map
 variable (f : Map Y X)
-
-theorem preimage_chart (s : X.Form) : f.pt ⁻¹' s.chart = (f.form s).chart := Set.ext fun _ => (f.mem_pt s.mem).not
 
 theorem continuous_pt : Continuous f.pt := continuous_iff_isClosed.2 fun Z h => by
   obtain ⟨I, _, rfl⟩ := isClosed_iff_zeros.1 h

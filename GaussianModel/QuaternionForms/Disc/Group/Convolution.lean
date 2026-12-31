@@ -43,14 +43,6 @@ theorem add_conv (A B C : Profile D) : (A + B).conv C = A.conv C + B.conv C := b
 theorem conv_add (A B C : Profile D) : A.conv (B + C) = A.conv B + A.conv C := by simpa using congrArg adj (add_conv B.adj C.adj A.adj)
 @[simp] theorem smul_conv (c : ℝ) (B C : Profile D) : (c • B).conv C = c • B.conv C := by ext; simp [conv_eq, integral_const_mul]
 @[simp] theorem conv_smul (c : ℝ) (B C : Profile D) : B.conv (c • C) = c • B.conv C := by ext; simp [conv_apply, mul_left_comm _ (max c 0), integral_const_mul]
-theorem conv_shift (B C : Profile D) (τ : D) : B.conv (C.shift τ) = (B.conv C).shift τ := by ext; simp [conv_apply', mul_assoc]
-theorem sharp_conv (B C : Profile D) (τ : D) : (B.sharp τ).conv C = (B.conv C).sharp τ := by ext; simp [conv_eq, mul_assoc, integral_const_mul]
-
-theorem shift_conv_sharp (B C : Profile D) (τ : D) : (B.shift τ).conv (C.sharp τ) = expo τ • B.conv C := by
-  ext
-  rw [conv_apply, ← integral_mul_left_eq_self _ τ⁻¹]
-  simp [conv_apply, mul_assoc, mul_left_comm _ (expo τ), integral_const_mul]
-
 @[gcongr] theorem conv_mono (h : B ≤ B') (k : C ≤ C') : B.conv C ≤ B'.conv C' := by
   obtain ⟨B', rfl⟩ := exists_add_of_le h
   obtain ⟨C', rfl⟩ := exists_add_of_le k
@@ -116,18 +108,9 @@ theorem measure_conv (B C : Profile D) : (B.conv C).measure = (B.measure.prod C.
 @[simp] theorem mass_conv (B C : Profile D) : (B.conv C).mass = B.mass * C.mass := by
   simpa [Measure.real, Measure.map_apply measurable_mul, Measure.prod_apply, mul_comm] using congrArg (·.real univ) (measure_conv B C)
 
-theorem conv_assoc (A B C : Profile D) : (A.conv B).conv C = A.conv (B.conv C) :=
-  measure_injective (by simp only [measure_conv]; exact Measure.mconv_assoc ..)
-
 theorem lintegral_measure_conv (B C : Profile D) {f : D → ℝ≥0∞} (h : Measurable f) :
     ∫⁻ σ, f σ ∂(B.conv C).measure = ∫⁻ σ, ∫⁻ τ, f (σ * τ) ∂C.measure ∂B.measure :=
   measure_conv B C ▸ Measure.lintegral_mconv h
-
-theorem integral_measure_conv (B C : Profile D) {f : D → E} (h : ContinuousOn f (tsupport B * tsupport C)) :
-    ∫ σ, f σ ∂(B.conv C).measure = ∫ σ, ∫ τ, f (σ * τ) ∂C.measure ∂B.measure := by
-  have i := (B.conv C).integrable_measure (tsupport_conv B C ▸ h)
-  rw [measure_conv] at i ⊢
-  exact integral_mconv i
 
 end Profile
 end QuaternionForms

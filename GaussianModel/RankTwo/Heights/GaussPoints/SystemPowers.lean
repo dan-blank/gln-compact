@@ -89,23 +89,4 @@ theorem eventually_fills (e : 0 < ε) (e1 : ε ≤ 1 / 2) : ∀ᶠ m : ℕ in at
   refine le_of_mul_le_mul_left ?_ (by positivity : 0 < k * N'.rank * y * r)
   linear_combination key + k * N'.rank * y * r * N.rank * q ^ m * m * N.unit * (z1 + η1 / 5 + (234 / 5 + 5 * η + 10 * ζ) * z0.le)
 
-theorem eventually_flat (e : 0 < ε) (e1 : ε ≤ 1 / 2) : ∀ᶠ m : ℕ in atTop, ∀ (𝒞 : Curve K w) {Z T : Samp K P} {q x β ν} [Z.HasMeanExchangeableKernel w], 𝒞.Has Z q 1 → Z.size = 1 →
-    (∀ z, Z.rank z = q) → 0 < β → β ≤ 1 → 0 < ν → (∀ᶠ N in 𝒞.frames (ε ^ 4 / 8 * β), N.Fills w Z q 1 (ε ^ 4 / 8)) → 𝒞.Has T x ((1 + ε ^ 2 / 2) * β) →
-    (1 - ε ^ 4) * (β * ν) * x ≤ T.hull w (β * ν) → (1 - ε ^ 4) * ν * (x * q) ≤ (T * Z).hull w ν → (T * Z).hull w (2 * ν) ≤ (1 + ε ^ 4) * ν * (x * q) →
-      (1 - 26 * ε) * (m * ν) * (x * q ^ m) ≤ (T * Z ^ m).hull w (m * ν) := by
-  filter_upwards [eventually_fills (K := K) (w := w) e e1] with m h 𝒞 Z T q x β ν _ z size rank β0 β1 ν0 fills t flat lo hi
-  have b0 : 0 < ε ^ 4 / 8 * β := by positivity
-  have := 𝒞.neBot b0; have := 𝒞.pos z; have := 𝒞.pos t
-  obtain ⟨N, n, (nz : _ ≤ _), (pow : _ ≤ _), nt⟩ := ((𝒞.has_frame b0 (lt_add_one _)).and <| fills.and <|
-    (h 𝒞 z size rank b0 (mul_le_of_le_one_right (by positivity) β1) fills).and <|
-    𝒞.upper t b0 ((1 + ε ^ 2) * β) (by linear_combination β * ε ^ 2 / 8 * (by nlinarith : ε ^ 2 < 4)) (2 * (1 + m)) (by positivity)).exists
-  have := N.unit_pos; have := N.rank_pos
-  obtain ⟨k, k0, ek⟩ : ∃ k > 0, N.unit = k * ν := ⟨N.unit / ν, by positivity, by field_simp⟩
-  simp only [ek, one_mul] at nz pow nt
-  have key := transfer (Λ := m * ν) (Λ' := 2 * (1 + m) * (k * ν)) (𝒞.rank t) (𝒞.rank n) (𝒞.rank z) ‹_› ‹_› ‹_› k0 (by positivity) ν0 e e1 (by positivity)
-    (by linear_combination 2 * m * ν * k0.le) (by linear_combination 2 * ν * k0.le) flat lo hi
-    (by linear_combination nz + 7 / 8 * ε ^ 4 * ν * N.rank * q * k0.le) (by rw [mul_comm T]; linarith) (.refl T) (by rw [sub_self]; positivity) _ ((𝒞.rank z).pow m)
-  grw [mul_left_comm k, ← pow] at key
-  exact le_of_mul_le_mul_left (by linarith) (by positivity : 0 < k * N.rank)
-
 end RankTwoForms.Heights.Gauss.Curve

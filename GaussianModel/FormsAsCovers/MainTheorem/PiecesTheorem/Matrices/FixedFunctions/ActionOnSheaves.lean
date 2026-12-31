@@ -58,31 +58,4 @@ theorem sec_mirrored (c : IsConvex (b - a).1) (f : T.IsFree a b s) (g : T.IsFree
     rw [k, map_mul, ← mul_assoc, e, sub_self, show act L _ _ 0 = 0 from LinearMap.ext fun x => by simpa using act_sum L (α := Empty) (b := b + T.deg (n, n)) (s := 0) nofun x]; simp) m i
   linarith
 
-variable (L) in
-def _root_.FormsAsCovers.Summit.Prime.Yoneda.IsContinuous (a : Deg H) : Prop :=
-  ∀ ⦃b : Deg H⦄, IsConvex (b - a).1 → ∀ ε > 0, ∃ η > 0, ∀ y ∈ Y.wideSec ↑(b - a), ‖y‖ ≤ η → Rk (act L a b y).range ⊥ ≤ .ofReal ε
-
-theorem exists_sec_le (c : IsConvex (b - a).1) (cont : ∀ v ≥ 0, IsContinuous L (a + T.deg v)) (p : 0 < ε) : ∃ ρ > 0, ∀ D, ∃ η > 0, ∀ ⦃x s t⦄, T.IsFree a b s → T.IsFree a b t →
-    S.IsNear D ρ η x → Lies T.reservedᶜ x → ‖Y.seq s * up T.ι x - Y.seq t‖ ≤ η → Mx.rk (op x • sec A B s - sec A B t) ≤ ε := by
-  obtain ⟨r, e, base, -, frac⟩ := A.narrow one_pos (half_pos p)
-  obtain ⟨ρ, pos, few⟩ := exists_pos_mul_lt (half_pos p) (l * r * 4)
-  refine ⟨ρ, pos, fun C => ?_⟩
-  obtain ⟨D, le, z⟩ := exists_ge_ge C 0
-  obtain ⟨n, big, shift⟩ := ((eventually_gt_atTop D).and ((tendsto_shift (1 - ρ) D).eventually_const_le (sub_lt_self _ pos))).exists
-  have n0 := pow_pos (z.trans_lt big) 2
-  obtain ⟨η, q, small⟩ := cont (n - D, n - D) ⟨sub_nonneg.2 big.le, sub_nonneg.2 big.le⟩ (b := b + T.deg (n, n)) (by
-    rw [add_sub_add_comm, ← map_sub]; exact c.add (T.isConvex (by simpa [Prod.le_def]))) _ (mul_pos pos n0)
-  refine ⟨min (η / 2) ρ, by positivity, fun x s t f g ⟨y, q, p, h, large, near, ratio⟩ o eq => ?_⟩
-  rw [le_min_iff] at near ratio eq; rw [le_div_iff₀ n0] at shift
-  obtain ⟨one, val⟩ := error_spec A B f g o
-  refine (congrArg Mx.rk one).ge.trans ((frac.mul _).rk_le.trans ?_)
-  have each (i j) : rkOf (((op x • sec A B s - sec A B t) * mx A.G e) i j) ≤ 4 * ρ := by
-    have k := norm_sec_le A B c f g ⟨h.1.mono ⟨le, le⟩, h.2.mono ⟨le, le⟩, h.3⟩ z big.le (mul_pos pos n0).le (fun w m k => small w m <| by
-      rw [k, show Y.seq s * up T.ι p - Y.seq t * up T.ι q = (Y.seq s * up T.ι x - Y.seq t) * up T.ι q - Y.seq s * up T.ι (x * q - p) by rw [map_sub, map_mul]; noncomm_ring]
-      grw [norm_sub_le, Laurent.rank_mul_le_left, Laurent.rank_mul_le_right, OpHom.rank_map, eq.1, ratio.1, add_halves]) (base j) i
-    refine (congrArg norm (val _ (base j) i)).trans_le ?_
-    grw [norm_sub_le_norm_sub_add_norm_sub _ ((sec A B s *ᵥ A.G (e j)) i * y), ← mul_sub, Laurent.rank_mul_le_right, near.2]
-    exact le_of_mul_le_mul_right (by linarith [mul_le_mul_of_nonneg_right large (sq_nonneg (n - D))]) n0
-  grw [Mx.rk_le_sum, Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => each i j]; simp; linarith
-
 end FormsAsCovers.Summit.Prime.Yoneda.NearSectionPair

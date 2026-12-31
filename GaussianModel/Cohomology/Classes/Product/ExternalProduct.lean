@@ -72,10 +72,6 @@ theorem change_box {K R' S' N' : Type} [Field K] [Ring R'] [Algebra K R'] [Norm 
   rw [box_cl P s t, hu.cl s, hv.cl t, box_cl P' (hu.isSheaf s) (hv.isSheaf t)]
   exact IsChange.cl (u := w) ⟨hp, smul, mem _ _, w.map_add, w.map_smulₛₗ, B.tensor.isInduced T (fun _ => rfl) (fun _ => rfl) w hw⟩ (isSheaf_box P s t)
 
-theorem box_ord {V : X.Mod} {V' : Y.Mod} (c : X.Coherent V) (c' : Y.Coherent V') : box P (ord R V) (ord S V') = ord N (V.box V') :=
-  (box_cl P (isSheaf_times R c) (isSheaf_times S c')).trans <| Like.cl <| (P.product_congr (Line.like_pull_times ..) (Line.like_pull_times ..)).trans <|
-    (P.like_product_times ..).trans <| ((Pairing.like_times_tensor ..).symm.map _).trans (like_map_times _ _ (.self _))
-
 theorem pull_cl_of_bijective {f : Map Y X} [f.Linear] (f' : Map X Y) (e : f.comp f' = .id X) (e' : f'.comp f = .id Y) {E : X.Rep R} {F : Y.Rep R}
     (s : E.IsSheaf) (g : E →ₗ[R] F) (b : Bijective g) (smul : ∀ a z, g (a • z) = f.ring a • g z) (mem : ∀ d, ∀ z ∈ E.deg d, g z ∈ F.deg (f.deg d)) :
     pull f E.cl = F.cl := by

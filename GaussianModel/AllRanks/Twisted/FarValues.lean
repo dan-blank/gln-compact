@@ -102,12 +102,6 @@ theorem finsetInf {s : Finset J} {X : J → E.Sub ι} {Y : I → J → Ω.Sub ι
     simp only [Finset.inf_cons]; rw [Finset.forall_mem_cons] at h
     exact (h.1.inf (k h.2)).mono (by rw [Finset.card_cons]; push_cast; linarith)
 
-protected theorem relComp {X : E.Sub (κ ⊕ μ)} {X' : E.Sub (ι ⊕ κ)} {Y Y'} (h : v.Follows δ X Y) (k : v.Follows δ' X' Y') :
-    v.Follows (δ' + δ) (X.relComp X') fun i => (Y i).relComp (Y' i) := ((k.comap _).inf ((h.comap _).comap _)).map _
-
-protected theorem follows_congruenceRel {K X X' : E.Sub Unit} {N Y Y'} (k : v.Follows ε K N) (h : v.Follows δ X Y) (h' : v.Follows δ' X' Y') :
-    v.Follows (δ + δ' + ε) (congruenceRel K X X') fun i => congruenceRel (N i) (Y i) (Y' i) := (h.prod h').inf (k.comap _)
-
 end Follows
 
 theorem eventually_auto [Complete Ω] [IsRich Ω] (v : Values E Ω l) {a : Auto E} {A : Set Site} (c : A.Countable) (o : On Aᶜ a.1.graph)

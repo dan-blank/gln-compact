@@ -124,8 +124,6 @@ abbrev Product.wideAxes (k : f.lines.Fits H H') : AxesMap ((f.hom.under Y).wide.
 
 end
 
-def IsModulus (ω : ℝ → ℝ) : Prop := (∀ x, 0 ≤ ω x) ∧ Tendsto ω (𝓝 0) (𝓝 0)
-
 abbrev Sizes.windows {k} (z : Sizes d d' k) : Windows (k * (d' + 1)) := ⟨z.N + z.L - 1, z.M, by have := z.le; have := z.many; omega⟩
 
 namespace Levels

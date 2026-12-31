@@ -143,8 +143,6 @@ def tuple (D : blocks Y deg) (sq : D * D = 0) (scalar : Lies ∅ D.1) : Tuple A 
 
 def on (c : B.Cell tripleUltrafilter) (m : ℕ) : blocks Y deg →+* Op (c.Λ m).L := (h.loc c m).comp ((A.ι.toRingHom.comp F.fold).codRestrict _ fun s => (F.fold_mem h s).1)
 
-theorem on_apply (c m s) : F.on h c m s = c.loc m (A.ι (F.fold s)) := rfl
-
 end Folding
 
 end Inner

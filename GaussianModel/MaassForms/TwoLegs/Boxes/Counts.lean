@@ -93,10 +93,6 @@ theorem profile_idele (P : Pattern L (mixedSpace F)) (t : Idele F) (m : θ ∈ S
 
 end
 
-theorem tendsto_prime {x : ι → Idele F} (h : Tendsto x l (Ideles.fine F)) (p : ι → Place F) (j : ι → ℕ) :
-    Tendsto (fun i => x i * primeIdele (p i) ^ j i) l (Ideles.fine F) :=
-  tendsto_comap_iff.2 (squeeze_zero (fun _ => (inorm_pos _).le) (fun _ => GaussianFoundations.Theta.inorm_mul_prime ..) (tendsto_inorm.comp h))
-
 theorem eventually_prime {Q : Idele F → Prop} (h : ∀ᶠ x in Ideles.fine F, Q x) : ∀ᶠ x in Ideles.fine F, ∀ p (j : ℕ), Q (x * primeIdele p ^ j) :=
   eventually_fine.2 ((eventually_fine.1 h).imp fun _ h => ⟨h.1, fun _ l _ _ => h.2 _ ((GaussianFoundations.Theta.inorm_mul_prime ..).trans l)⟩)
 

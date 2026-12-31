@@ -97,10 +97,6 @@ theorem eventually_isConj {Fr} (f : AreFrobenius Λ Fr) (q : flow Λ →ₜ* Y) 
   obtain ⟨g, e⟩ : ∃ g, q (Fr v) = q (g * u * g⁻¹) := conj _ _ fu fr
   exact ⟨u, per, isConj_iff.2 ⟨q g, by simp [e]⟩⟩
 
-theorem eventually_isPeriod {Fr} (f : AreFrobenius Λ Fr) (r : IsRestriction q) (lie : Y.Lie) (R : Realisation M D) :
-    ∀ᶠ v : DegOne F in cofinite, ∀ θ, IsConj (q (Fr v)) θ → (boxes Γ R div).IsPeriod v.1 θ :=
-  (h.eventually_isConj f q (lie_flow Γ lie)).mono fun _ ⟨_, p, c⟩ _ k => p r R (c.trans k)
-
 omit h [Sheaves L] [Places L] [Integers.Large L] in
 theorem _root_.FormsAsCovers.Period.Fast.IsPeriodBelow.map {w θ} (h : IsPeriodBelow Λ div 𝔭 w) (R : Realisation N D) {q : (flow Λ).Hom Y} (c : IsConj (q w) θ) :
     ((boxes Λ R div).map q).IsPeriod 𝔭 θ := by

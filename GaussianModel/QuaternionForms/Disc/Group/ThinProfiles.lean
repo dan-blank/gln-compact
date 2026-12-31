@@ -77,15 +77,6 @@ theorem tendsto_thin_of {F G : Profile D → Profile D} (m : Monotone F) (z : �
 theorem tendsto_adj_thin (σ : D) : Tendsto adj (thin σ) (thin σ⁻¹) := tendsto_thin_of (G := adj) (fun _ _ => adj_mono) (by simp) (by simp) (by simp)
 theorem tendsto_adj_thin_one : Tendsto adj (thin (1 : D)) (thin 1) := by simpa using tendsto_adj_thin (1 : D)
 
-theorem tendsto_shift_thin (σ τ : D) : Tendsto (shift · τ) (thin σ) (thin (σ * τ)) :=
-  tendsto_thin_of (G := (shift · τ⁻¹)) (fun _ _ h => shift_mono h τ) (by simp) (by simp) (by simp)
-
-theorem tendsto_sharp_thin (σ τ : D) : Tendsto (sharp · τ) (thin σ) (thin (τ⁻¹ * σ)) :=
-  tendsto_thin_of (G := (sharp · τ⁻¹)) (fun _ _ h => sharp_mono h τ) (by simp) (by simp) (by simp)
-
-theorem tendsto_smul_thin (σ : D) (h : 0 < c) : Tendsto (c • ·) (thin σ) (thin σ) :=
-  tendsto_thin_of (G := (c⁻¹ • ·)) (fun _ _ => smul_mono le_rfl) (fun _ => Profile.smul_ne_zero h) (by simp [Profile.smul_smul h.le, h.ne']) (by simp [h])
-
 theorem Inside.thin_sharp (h : P ⋐ Q.sharp σ) : ∀ᶠ β in thin σ, FitsInside β P Q := by
   have e : ∀ᶠ p : ℝ × D in 𝓝 (0, σ), ∀ τ ∈ tsupport P, p.1 + P τ / expo p.2 < Q (p.2 * τ) :=
     P.isCompact_tsupport.eventually_forall_of_forall_eventually fun τ m =>
@@ -99,11 +90,6 @@ theorem Inside.thin_shift (h : P ⋐ Q) (σ : D) : ∀ᶠ β in thin σ, FitsIns
   ((tendsto_adj_thin σ).eventually (Inside.thin_sharp (P := P.adj) (Q := Q.adj.sharp σ) (by simpa using h.adj))).mono fun _ k => by simpa using k.adj
 
 theorem Inside.thin_right (h : P ⋐ Q) : ∀ᶠ β in thin 1, FitsInside P β Q := by simpa using h.thin_shift 1
-
-theorem thin_fitsInside (h : 0 < P (σ * τ)) : ∀ᶠ p in thin σ ×ˢ thin τ, FitsInside p.1 p.2 P := by
-  obtain ⟨C, c, i⟩ := ((frequently_thin_pos τ).and_eventually (thin_inside (P := P.sharp σ) (by simpa))).exists
-  obtain ⟨B, b, f⟩ := ((frequently_thin_pos σ).and_eventually i.thin_sharp).exists
-  exact ((thin_inside b).prod_mk (thin_inside c)).mono fun _ k => f.mono k.1.le k.2.le le_rfl
 
 theorem tendsto_integral_thin [CompleteSpace E] {f : D → E} (h : V ∈ 𝓝 σ) (c : ContinuousOn f V) :
     Tendsto (fun β : Profile D => β.mass⁻¹ • ∫ τ, f τ ∂β.measure) (thin σ) (𝓝 (f σ)) := by
@@ -125,9 +111,6 @@ theorem tendsto_mean {F : D → Profile D} {G : Profile D → Profile D} (c : Co
     simpa [average_eq, h] using (convex_Icc (A ρ) (B ρ)).average_mem (f := (F · ρ)) isClosed_Icc
       (β.ae_pos.mono fun _ m => And.imp (·.le ρ) (·.le ρ) (t (mem_tsupport m))) (β.integrable_measure (by fun_prop))
   exact k _ (fun ρ => (e ρ).1) fun ρ => (e ρ).2
-
-theorem tendsto_conv_thin (P : Profile D) (σ : D) : Tendsto (fun β : Profile D => β.mass⁻¹ • P.conv β) (thin σ) (𝓝 (P.shift σ)) :=
-  tendsto_mean (by fun_prop) P.conv_eq σ
 
 theorem tendsto_thin_adj_conv (P : Profile D) : Tendsto (fun β : Profile D => β.mass⁻¹ • β.adj.conv P) (thin 1) (𝓝 P) := by
   simpa using tendsto_mean (F := P.sharp) (by fun_prop) (adj_conv_eq · P) 1
@@ -155,12 +138,6 @@ theorem thin_induction (P : Profile D) {p : Profile D → Prop} (zero : p 0)
     obtain ⟨n, l⟩ := exists_lt_nsmul q (P σ)
     exact (mul ⟨Q, fun β l => (eq_or_ne β 0).elim (by simp +contextual) (k β · l)⟩ n).imp fun T e => by simpa [e, ← natCast_smul] using l
   simpa using Q.2 P i.le 0 (by simp) zero
-
-theorem exists_sum_thin (P : Profile D) {p : D → Profile D → Prop} (h : ∀ σ ∈ tsupport P, ∀ᶠ β in thin σ, p σ β) :
-    ∃ (n : ℕ) (σ : ℕ → D) (β : ℕ → Profile D), ∑ i ∈ .range n, β i = P ∧ ∀ i < n, σ i ∈ tsupport P ∧ p (σ i) (β i) := by
-  refine P.thin_induction (p := fun A => ∃ (n : ℕ) (σ : ℕ → D) (β : ℕ → Profile D), ∑ i ∈ .range n, β i = A ∧ ∀ i < n, σ i ∈ tsupport P ∧ p (σ i) (β i))
-    ⟨0, 1, 0, by simp⟩ fun τ m => (h τ m).mono fun γ k A _ ⟨n, σ, β, e, l⟩ => ?_
-  exact ⟨n + 1, (·.casesOn τ σ), (·.casesOn γ β), by simp [Finset.sum_range_succ', e], Nat.forall_lt_succ_left.2 ⟨⟨m, k⟩, l⟩⟩
 
 theorem haar_preimage_pos_Ico_eq_mul (p : 0 < pos τ) (k : ℤ) (n : ℕ) :
     haar D (pos ⁻¹' Ico (k * pos τ) ((k + n) * pos τ)) = n * haar D (pos ⁻¹' Ico 0 (pos τ)) := by

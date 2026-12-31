@@ -114,12 +114,6 @@ def σ : 𝔊.Δ R →+* 𝔊.Δ R := lift Witt.σ
 @[simp] theorem map_map : map b (map a z) = map (b.comp a) z := ext (by simp)
 theorem map_σ : map a (σ z) = σ (map a z) := ext (by simp)
 
-theorem map_injective {a : R →ₐ[𝔊.k] S} (h : Function.Injective a) : Function.Injective (map a) :=
-  fun _ _ e => ext fun i => h (by simpa using congr(($e).digit i))
-
-theorem map_surjective {a : R →ₐ[𝔊.k] S} (h : Function.Surjective a) : Function.Surjective (map a) :=
-  fun z => (h.comp_left.comp digit_bijective.2 z.digit).imp fun _ e => ext fun i => (digit_map ..).trans (congrFun e i)
-
 theorem σ_bijective [PerfectRing R 𝔊.p] : Function.Bijective (σ : 𝔊.Δ R → _) := by
   refine (digit_bijective.of_comp_iff' _).1 ?_
   convert ((PerfectRing.bijective_frobenius (R := R) (p := 𝔊.p)).iterate 𝔊.F₀.f).comp_left.comp (digit_bijective (𝔊 := 𝔊)) using 1

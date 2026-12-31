@@ -98,15 +98,6 @@ theorem exists_isNef : ∃ (B : ℝ≥0) (C : ℝ), 0 < C ∧ ∀ (n : ℕ) (S :
     Finset.prod_fiberwise_of_maps_to fun y a => Finset.mem_range.2 (l y a), Finset.prod_const, Finset.card_range]
   ring
 
-theorem exists_isWide : ∃ (B : ℝ≥0) (C : ℝ), 0 < C ∧ ∀ (n : ℕ) (S : Fin n → Set Gt) ψ, IsSimple ψ → (∀ k, Sparse B (S k)) → support ψ ⊆ ⋃ k, S k →
-    ∀ t w, (∀ u, ψ u ≤ t) → C * (n * t) < w → ∀ x, IsWide polarisation.ω (metric w * cellWeight (σ := σ) x ψ) := by
-  obtain ⟨B, C, c, nef⟩ := exists_isNef (σ := σ)
-  refine ⟨B, C, c, fun n S ψ h sp cover t w top wide x => ?_⟩
-  have t0 := (h.nonneg 1).trans (top 1)
-  refine ((isWide_metric (sub_pos.2 wide)).mul_left (nef n S ψ h sp cover t _ top le_rfl x)).congr polarisation.ample
-    ((isMetric_metric w).1.mul (h.isWeight x)) fun R g => (eventually_exponent_eq_add_sub (by positivity) wide.le).mono fun i e z _ => ?_
-  simp only [Pi.mul_apply, metric, e]; ring
-
 end IsSimple
 
 end SteinbergRankThree.Lam

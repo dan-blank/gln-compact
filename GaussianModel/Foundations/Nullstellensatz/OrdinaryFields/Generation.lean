@@ -1,4 +1,5 @@
-import GaussianModel.Foundations.Statement.Nullstellensatz.OrdinaryFields
+import GaussianModel.Foundations.Statement.Nullstellensatz.Hensel
+import GaussianModel.Foundations.Lines.PolynomialModel.TensorPower
 import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Packings
 import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Numbers
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Defs
@@ -131,12 +132,6 @@ theorem Plain.mem (h : Plain e) {M N : Class K} (m : ∀ s, M (e (basis s))) (n 
   | insert s S _ ih =>
     exact mem_of_entries ((isPacking_basis s).hom e.toHom) (n s)
       (ih (On.mono (On.inter (h.off s X) (entries_mem (On.mono (e.on (on_basis s)) (by simp)) o)) (by grind)) (entries_mem (m s) x))
-
-theorem IsDense.plain_self (d : IsDense e) : Plain e := d.plain (.id K) (by convert isGalois_top (Ω := K); ext; simp)
-
-theorem IsDense.exists_eq (d : IsDense e) {X : K.Sub ι} (o : On S X) : ∃ Y, e Y = X :=
-  (d.plain_self.mem (M := ⊤) (N := .image e.toHom ⊤) (fun _ => trivial) (fun _ => ⟨_, trivial, rfl⟩)
-    (d.numbers.forall.2 fun a _ => ⟨_, trivial, (graph_mapNumbers e (scalar F B a)).symm⟩) o trivial).imp fun _ => And.right
 
 theorem Plain.le (h : Plain e) {M N : SubField K} (m : ∀ s, M (e (basis s))) (n : ∀ s, N (e (basis s))) (l : ∀ a : numbers K, M a.1.graph → N a.1.graph) :
     M ≤ N := by

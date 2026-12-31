@@ -36,20 +36,6 @@ theorem eventually_hull_mem (x : V.Finite X) {m : ℕ} (p : 0 < m) (l : 0 ≤ Λ
     le_div_iff₀ (by positivity), div_le_iff₀ (by positivity), show q.2 * j ^ 2 * (m ^ 2 * Λ) = q.2 * (m * j) ^ 2 * Λ by ring] at h
   exact ⟨by linarith only [h.1], by linarith only [h.2]⟩
 
-theorem frequently_isRoof_hull_le (x : V.Finite X) (z : V.Finite Z) (t : Timelike (V.cls Z - V.cls X)) (e : 0 < ε) :
-    ∃ᶠ m : ℕ in atTop, ∃ R : Sys Ω, R.Over V.const V.field ∧ Sys.Incl V.const ε (X ^ m) R ∧ Sys.Incl V.const ε (Z ^ m) R ∧
-      ∃ η ∈ Set.Ioc 0 ε, ∀ᶠ p in V.pads (η * m), (p.1 * R).hull V.const (p.2 * m ^ 2 / ε) ≤ p.2 * m ^ 2 * (V.cls Z ⬝ V.cls Z + ε) := by
-  have le := sub_nonneg.1 t.nonneg
-  obtain ⟨m, p, R, r, l⟩ := exists_isRoof_self_intersection_le x z le (by
-    have := t.pos
-    simp only [dot_sub, sub_dot] at this
-    linarith [(nef_cls X).dot_le le, cls_dot_nonneg (V := V) Z X]) (lt_add_of_pos_right _ (half_pos e))
-  obtain ⟨η, h, w⟩ := ((eventually_hull_mem r.finite p (inv_pos.2 e).le (half_pos e)).and (Ioc_mem_nhdsGT e)).exists
-  refine (tendsto_id.const_mul_atTop' p).frequently (h.mono fun j h => ?_).frequently
-  refine ⟨R ^ j, (r.pow j).finite.over, pow_mul X m j ▸ (r.pow j).left.mono e.le, pow_mul Z m j ▸ (r.pow j).right.mono e.le, η, w,
-    h.mono fun q h => h.2.2.trans (mul_le_mul_of_nonneg_left ?_ h.1.2.le)⟩
-  grw [min_le_left]; linarith
-
 theorem frequently_mapsInto_of_le (x : V.Finite X) (z : V.Finite Z) (big : 0 < V.cls X ⬝ V.cls X) (le : V.cls X ≤ V.cls Z) (e : 0 < ε) :
     ∀ᶠ η in 𝓝[>] (0 : ℝ), ∃ᶠ m : ℕ in atTop, ∀ᶠ p in V.pads (η * m), ∃ (Q : _) (Y : Sys Ω), V.const Q ∧ Q ≠ ⊥ ∧
       Y.IsSub V.const (p.1 * X ^ m * sys Q ⊥) ∧ Y.rank = (p.1 * X ^ m * sys Q ⊥).rank ∧

@@ -11,9 +11,6 @@ instance instIsLocalRing [IsLocalRing R] : IsLocalRing (Witt ι) := res.domain_i
 section
 variable [PerfectRing R F.p]
 
-theorem isReduced_of_perfect (F : Local) [PerfectRing R F.p] : IsReduced R :=
-  (isReduced_iff_pow_one_lt F.p F.p_prime.one_lt).2 fun _ h => (PerfectRing.bijective_frobenius (p := F.p)).1 (by simpa)
-
 theorem pow_dvd_iff : ϖ ι ^ n ∣ x ↔ x ∈ tail ι n := by
   refine ⟨mem_tail_of_dvd, fun h => ?_⟩
   have s := (PerfectRing.bijective_frobenius (R := R) (p := F.p)).2.iterate n

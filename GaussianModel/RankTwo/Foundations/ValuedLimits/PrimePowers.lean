@@ -63,8 +63,6 @@ def power (h : 0 < θ := by positivity) : Numbers (Planes.power W p θ) := (prim
 
 @[simp] theorem power_toFun (h : 0 < θ) (s) : (power W p h).toFun s = (prime W p).toFun (θ * Real.log p * s) := rfl
 
-theorem prime_toFun (s) : (prime W p).toFun s = (numbers p.rat W.rat).toFun s := congrArg (numbers p.rat W.rat).toFun (one_mul s)
-
 end Maass.Reduction.ValuationRanks.Valuations.Numbers
 
 namespace RankTwoForms

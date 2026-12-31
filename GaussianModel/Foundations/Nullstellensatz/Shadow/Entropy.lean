@@ -67,8 +67,6 @@ theorem boltzmannNormalizedExp_eq (h : E.LawSupportedIn (Icc a b)) : boltzmannNo
   comp_congr (S := _ ∩ _) (Filter.Eventually.and h (Classical.epsilon_spec (p := fun b => E.LawSupportedIn (Iic b)) ⟨b, h.mono Icc_subset_Iic_self⟩))
     fun x m => by rw [min_eq_left m.1.2, min_eq_left m.2]
 
-theorem logMeanExp_map {f : Flag.Map α β} (e : f.IsSpec) : logMeanExp (E.map f) = logMeanExp E := by simp [logMeanExp, e.law]
-
 theorem boltzmannNormalizedExp_map {f : Flag.Map α β} (e : f.IsSpec) : boltzmannNormalizedExp (E.map f) = (boltzmannNormalizedExp E).map f := by
   simp [boltzmannNormalizedExp, LawSupportedIn, logMeanExp, e.law]
 
@@ -146,10 +144,6 @@ theorem logMeanExp_comp_log : logMeanExp (σ.comp _ (score_log_max p)) = log σ.
   rw [logMeanExp, Flag.integral_comp _ _ exp]
   exact congrArg _ (integral_congr_ae (Filter.Eventually.mono h fun x m => by simp [m.1, exp_log (p.trans_le m.1)]))
 
-theorem boltzmannNormalizedExp_log (m : σ.mean = 1) : boltzmannNormalizedExp (σ.comp _ (score_log_max p)) = σ := by
-  rw [boltzmannNormalizedExp_eq (lawSupportedIn_comp_log p h), comp_comp]
-  exact (comp_congr h fun x k => by simp [logMeanExp_comp_log p h, m, k.1, log_le_log (p.trans_le k.1) k.2, exp_log (p.trans_le k.1)]).trans (σ.comp_id .id)
-
 theorem Shadow.pair_log : pair σ (σ.comp _ (score_log_max p)) = -entropy σ := by
   nth_rw 1 [← σ.comp_id .id]
   rw [pair, integral_joint_comp_self _ _ _ fun p => p.1 * p.2, entropy, ← integral_neg]
@@ -157,10 +151,6 @@ theorem Shadow.pair_log : pair σ (σ.comp _ (score_log_max p)) = -entropy σ :=
 
 theorem gibbs_log (r : ρ.LawSupportedIn (Icc 0 b')) (m : ρ.mean = 1) : entropy ρ + pair ρ (σ.comp _ (score_log_max p)) ≤ log σ.mean :=
   (gibbs_pinsker r m (lawSupportedIn_comp_log p h)).trans (logMeanExp_comp_log p h ▸ sub_le_self _ (by positivity))
-
-theorem gibbs_pinsker_log (m' : σ.mean = 1) (r : ρ.LawSupportedIn (Icc 0 b')) (m : ρ.mean = 1) :
-    entropy ρ + pair ρ (σ.comp _ (score_log_max p)) ≤ -(dist ρ σ ^ 2 / 2) := by
-  simpa [logMeanExp_comp_log p h, boltzmannNormalizedExp_log p h, m'] using gibbs_pinsker r m (lawSupportedIn_comp_log p h)
 
 end
 end GaussianFoundations.Nullstellensatz

@@ -100,8 +100,6 @@ theorem exists_least_share (Γ : Subgroup G) [IsClosed (Γ : Set G)] (o : IsOpen
   obtain ⟨p, -, l⟩ := (this.lowerSemicontinuousOn _).exists_isMinOn univ_nonempty isCompact_univ
   exact ⟨p.1, p.2, by simpa [isMinOn_iff] using l⟩
 
-def haarShare (Γ : Subgroup G) [IsClosed (Γ : Set G)] (C : Set G) : ℝ := ⨆ p : G × G, (haarLaw Γ).real {γ | p.1 * γ * p.2 ∈ C}
-
 namespace Cover
 variable {Y : Cover R G} {a b : Frame} {X : R} {X' : R'}
 
@@ -127,13 +125,6 @@ theorem HasGroup.exists_share [IsClosed (Γ : Set G)] (h : Y.HasGroup Γ) (φ : 
   simp [o.measurableSet] at z
   rw [x, y]; simp [z, c.measurableSet, preimage_preimage]
 
-theorem HasGroup.haar_inequality [IsClosed (Γ : Set G)] (h : Y.HasGroup Γ) (φ : R →ₒ R') (s : (a, X) ⫫ (b, X')) (c : IsClosed C) :
-    (1 - haarShare Γ C) * ‖X‖ * ‖X'‖ ≤ ‖φ (Y a b Cᶜ) * φ X * X'‖ := by
-  obtain ⟨g, g', l⟩ := h.exists_share φ s c.isOpen_compl
-  grw [← l]; gcongr
-  refine le_of_le_of_eq ?_ (probReal_compl_eq_one_sub (s := {γ : Γ | g * γ * g' ∈ C}) (c.preimage (by fun_prop)).measurableSet).symm
-  gcongr; exact le_ciSup_of_le ⟨1, forall_mem_range.2 fun _ => measureReal_le_one⟩ (g, g') le_rfl
-
 theorem HasGroup.mul_ne_zero (h : Y.HasGroup Γ) (φ : R →ₒ R') (s : (a, X) ⫫ (b, X')) (o : IsOpen B) (m : ∀ g g', ∃ γ ∈ Γ, g * γ * g' ∈ B)
     (x : X ≠ 0) (x' : X' ≠ 0) : φ (Y a b B) * φ X * X' ≠ 0 := by
   have := h.isClosed
@@ -144,19 +135,6 @@ theorem HasGroup.mul_ne_zero (h : Y.HasGroup Γ) (φ : R →ₒ R') (s : (a, X) 
 
 theorem Connected.mul_ne_zero (h : Y.Connected) (φ : R →ₒ R') (s : (a, X) ⫫ (b, X')) (o : IsOpen B) (n : B.Nonempty) (x : X ≠ 0) (x' : X' ≠ 0) :
     φ (Y a b B) * φ X * X' ≠ 0 := h.hasGroup.mul_ne_zero φ s o (fun g g' => ⟨g⁻¹ * n.some * g'⁻¹, by simpa [mul_assoc] using n.some_mem⟩) x x'
-
-theorem HasGroup.exists_quotients (h : Y.HasGroup Γ) (φ : R →ₒ R') (s : (a, X) ⫫ (b, X')) (c : IsClosed C)
-    (l : ‖φ (Y a b Cᶜ) * φ X * X'‖ < ‖X‖ * ‖X'‖ / 2) : ∃ Γ', Y.HasGroup Γ' ∧ ∀ γ ∈ Γ', ∃ x ∈ C, γ * x ∈ C := by
-  have := h.isClosed
-  obtain ⟨g, g', k⟩ := h.exists_share φ s c.isOpen_compl
-  set A := {γ : Γ | g * γ * g' ∈ Cᶜ}
-  refine ⟨_, h.conj g⁻¹, ?_⟩
-  rintro _ ⟨γ, m, rfl⟩
-  by_contra! n
-  have := measureReal_union_le (μ := haarLaw Γ) A ((⟨γ, m⟩ * ·) ⁻¹' A)
-  rw [eq_univ_of_forall (s := A ∪ _) fun x => imp_iff_not_or.1 fun i => by simpa [A, mul_assoc] using n _ i, measureReal_def _ (_ ⁻¹' A),
-    measure_preimage_mul, ← measureReal_def, probReal_univ] at this
-  nlinarith [mul_nonneg (norm_nonneg X) (norm_nonneg X')]
 
 end Cover
 end GaussianFoundations.Laurent

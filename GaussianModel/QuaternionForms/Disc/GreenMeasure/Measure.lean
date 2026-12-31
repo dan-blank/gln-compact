@@ -139,10 +139,6 @@ theorem G_move_right : Δ.G P x (S.move σ y) = Δ.G (P.shift σ) x y := by
 
 theorem G_move_left : Δ.G P (S.move σ x) y = Δ.G (P.sharp σ) x y := by rw [← G_adj, G_move_right, ← Profile.adj_sharp, G_adj]
 
-theorem green_swap (h : x.depth ≠ ∞ ∨ y.depth ≠ ∞) : Δ.green y x = ((Δ.green x y).withDensity fun σ => .ofReal (expo σ)⁻¹).map (·⁻¹) := by
-  refine (tame Δ).ext (((tame Δ).withDensity (continuous_expMap₂.fun_inv₀ discExp_ne_zero) (by simp)).map (.inv D)) fun P => Δ.G_adj.symm.trans ?_
-  rw [lintegral_map (by fun_prop) (by fun_prop), lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)]; simp [PreDisc.G]
-
 theorem green_move_right (h : x.depth ≠ ∞ ∨ y.depth ≠ ∞) : Δ.green x (S.move σ y) = (Δ.green x y).map (· * σ⁻¹) :=
   (tame Δ).ext ((tame Δ).map (.mulRight σ⁻¹)) fun P => by rw [lintegral_map (by fun_prop) (by fun_prop)]; exact Δ.G_move_right
 

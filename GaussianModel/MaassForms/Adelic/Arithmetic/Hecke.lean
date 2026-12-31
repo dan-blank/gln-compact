@@ -34,10 +34,6 @@ theorem commute_real_finPart (r γ) : Commute (real (ℓ := ℓ) r) (finPart γ)
     exact ((isCls_real r).mul k).eq (k.mul (isCls_real r)) (by simp) (by simp)
   · exact .one_right _
 
-theorem commute_real_heckeSet {t} (h : t ∈ heckeSet ℓ M p) (r) : Commute (real r) t := by
-  obtain ⟨u, a, v, b, rfl⟩ := DoubleCoset.mem_doubleCoset.1 h
-  exact ((commute_real_level a r).mul_right (commute_real_finPart ..)).mul_right (commute_real_level b r)
-
 theorem mul_mul_mem_heckeSet {u t v} (a : u ∈ U ℓ M) (h : t ∈ heckeSet ℓ M p) (b : v ∈ U ℓ M) : u * t * v ∈ heckeSet ℓ M p :=
   (DoubleCoset.doubleCoset_eq_of_mem h).subset (DoubleCoset.mem_doubleCoset.2 ⟨u, a, v, b, rfl⟩)
 
@@ -127,10 +123,6 @@ theorem IsCls.inv {g : G ℓ} {r m} : IsCls g r m → IsCls g⁻¹ r.adjugate m.
 theorem inv_mem_heckeSet (h : p.Prime) (d : ¬p ∣ M * ℓ) {t} (m : t ∈ heckeSet ℓ M p) : t⁻¹ ∈ heckeSet ℓ M p :=
   have ⟨_, o, k⟩ := isCls_of_mem_heckeSet h d m
   (mem_heckeSet_iff_isCls h d).2 ⟨_, adjugate_mem_order o, by simpa [adjugate_smul] using k.inv⟩
-
-theorem mem_heckeSet (h : p.Prime) (d : ¬p ∣ M * ℓ) {t} :
-    t ∈ heckeSet ℓ M p ↔ ∃ g : AdelicGLRationalDet ℓ, ∃ m ∈ order ℓ M M, g.1.1 = pairMat (√p • 1, m) ∧ cls g = t :=
-  (mem_heckeSet_iff_isCls h d).trans ⟨fun ⟨m, o, g, e⟩ => ⟨g, m, o, e⟩, fun ⟨g, m, o, e⟩ => ⟨m, o, g, e⟩⟩
 
 theorem conj_mem_heckeSet (h : p.Prime) (d : ¬p ∣ M * ℓ) {k t} (u : k ∈ DiagonalModLevelUnits ℓ M) (m : t ∈ heckeSet ℓ M p) :
     conj (finiteAdelicGL k) t ∈ heckeSet ℓ M p :=

@@ -91,14 +91,6 @@ theorem len_eq (h : A.Short B Q) : B.len = A.len + Q.len := by
   obtain ⟨f, g, i, e, s, -⟩ := h
   rw [len, moduleLength_eq_add_of_exact e i s]; exact ENNReal.toReal_add A.finite Q.finite
 
-theorem corank_le (h : A.Short B Q) (a) : B.corank a ≤ A.corank a + Q.corank a := by
-  obtain ⟨f, g, i, e, s, cf, cg⟩ := h
-  have d (K : Submodule V.R A.M) : B.dim (K.map f) = A.dim K := by simp [dim_map, LinearMap.ker_eq_bot.2 i]
-  have l := B.dim_mono (show (A.im a).map f ≤ f.range ⊓ B.im a by rintro _ ⟨_, ⟨x, rfl⟩, rfl⟩; exact ⟨⟨_, rfl⟩, _, (cf ..).symm⟩)
-  have t := d ⊤
-  rw [Submodule.map_top, dim_top] at t
-  rw [corank_of_onto g s cg, dim_sup, e.linearMap_ker_eq, corank, corank]; linarith [d (A.im a)]
-
 theorem zero (h : A.Short B Q) (z : B.act a = 0) : A.act a = 0 ∧ Q.act a = 0 := by
   obtain ⟨f, g, i, -, s, cf, cg⟩ := h
   exact ⟨LinearMap.ext fun x => i (by simp [cf, z]), LinearMap.ext (s.forall.2 fun x => by simp [← cg, z])⟩
@@ -178,8 +170,6 @@ theorem Stable.within (h : W.Stable K) (k : W.Stable K') : k.sub.Stable (K.comap
 theorem Stable.piece (h : W.Stable K) (k : W.Stable K') (le : K ≤ K') : W.Piece K K' (h.within k).quot :=
   .of_onto k le (mkQ _) (mkQ_surjective _) (fun _ _ => rfl) fun _ => Quotient.mk_eq_zero _
 
-theorem Stable.subquotient (h : W.Stable K) (k : W.Stable K') : (h.within k).quot.Subquotient W := ⟨_, _, _, k.short, (h.within k).short⟩
-
 theorem Stable.short_within (h : W.Stable K) (h' : W.Stable K') (h'' : W.Stable K'') (l : K ≤ K') (l' : K' ≤ K'') :
     (h.within h').quot.Short (h.within h'').quot (h'.within h'').quot := by
   refine ⟨mapQ _ _ (inclusion l') fun _ => id, mapQ _ _ .id fun _ m => l m, (injective_iff_map_eq_zero _).2 ?_, ?_, ?_, fun a => ?_, fun a => ?_⟩ <;>
@@ -189,9 +179,6 @@ theorem Stable.short_within (h : W.Stable K) (h' : W.Stable K') (h'' : W.Stable 
     rintro ⟨⟨z⟩, e⟩
     exact (K'.sub_mem_iff_right z.2).1 (l ((Submodule.Quotient.eq (K.comap K''.subtype)).1 e))
   exacts [⟨mkQ _ x, rfl⟩, rfl, rfl]
-
-theorem Subquotient.piece (h : B.Subquotient W) : ∃ K K', W.Piece K K' B :=
-  let ⟨_, _, _, ⟨f, _, i, _, _, cf, _⟩, _, g, _, _, s, _, cg⟩ := h; ⟨_, _, .of_maps f g i s cf cg⟩
 
 theorem Subquotient.pieces (h : B.Subquotient W) (k : A.Short B Q) : ∃ K K' K'', W.Piece K K' A ∧ W.Piece K K'' B ∧ W.Piece K' K'' Q := by
   obtain ⟨_, X, _, ⟨f, -, i, -, -, cf, -⟩, -, g, -, -, s, -, cg⟩ := h

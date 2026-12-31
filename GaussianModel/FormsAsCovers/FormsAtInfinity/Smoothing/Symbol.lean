@@ -102,9 +102,6 @@ lemma der_smul {c : Pt ι n → ℂ} (s : IsSmoothFamily₂ c) (f : IsSmoothFami
 lemma der_mul {c d : Pt ι n → ℂ} (s : IsSmoothFamily₂ c) (f : IsSmoothFamily₂ d) (h : z.2.1 ∈ dom n) (e u) :
     der e (fun z => c z * d z) z u = c z * der e d z u + der e c z u * d z := der_smul s f h e u
 
-lemma der_sum {κ} [Fintype κ] {F : κ → Pt ι n → V} (f : ∀ a, IsSmoothFamily₂ (F a)) (h : z.2.1 ∈ dom n) (e u) :
-    der e (fun z => ∑ a, F a z) z u = ∑ a, der e (F a) z u := wirtingerDeriv_sum (fun a _ => (f a).diff h) e u
-
 @[simp] lemma der_index (c : ι → V) (e u) : der e (fun z : Pt ι n => c z.1) z u = 0 := wirtingerDeriv_const (c z.1) e u
 
 @[simp] lemma der_const (c : V) (e u) : der e (fun _ : Pt ι n => c) z u = 0 := wirtingerDeriv_const c e u

@@ -113,23 +113,6 @@ end Sections
 
 variable [NeZero r] [FineAxes 𝔸] {s : Scale r} {z : PolyFun G →ₗ[ℝ] ℝ}
 
-variable (𝔽 s z) in
-def IsSlight : Prop := ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], ∃ σ : Stability (𝔸.Mod R), Standard s σ ∧ ∃ Q β, IsTestOn σ Q (1 / 2) β ∧
-  ∀ E : Sheaf 𝔽 R, Q E.complex ∧ (σ.Z E.complex).re + β E.complex = z E.chi
-
-theorem IsSlight.exists_functor {I : Type} [Algebra ℚ R] (h : IsSlight 𝔽 s z) (b₀ : s.b₀ = 0) (E : I → Sheaf 𝔽 R) :
-    ∃ (C : LenCat ℚ) (Φ : InducedCategory _ E ⥤ C) (_ : Φ.Additive), (∀ i, len (Φ.obj i) = z (E i).chi) ∧
-      (∀ {i j : InducedCategory _ E} (f : i ⟶ j), (∀ x ∈ (E i).sec (s.b₁.toNat • 𝔽.h), lin f.hom x = 0 → x = 0) → Mono (Φ.map f)) ∧
-      ∀ {i j k : InducedCategory _ E} (f : i ⟶ j) (g : j ⟶ k), Filtered.Short f.hom g.hom → ∃ w, (ShortComplex.mk (Φ.map f) (Φ.map g) w).ShortExact := by
-  obtain ⟨σ, st, Q, β, test, eq⟩ := h R
-  obtain ⟨C, Φ, _, len, mono, ex⟩ := test.exists_functor st b₀ (by norm_num)
-    (inducedFunctor fun i => (E i).mod) (fun i => (E i).complex.property) (fun i => (eq (E i)).1) fun i n => Filtered.good (E i).exact (n • 𝔽.h)
-  let T : InducedCategory _ E ⥤ InducedCategory _ fun i => (E i).mod := ⟨id, fun f => ⟨Filtered.map f.hom⟩, fun _ => rfl, fun _ _ => rfl⟩
-  have : T.Additive := ⟨rfl⟩
-  refine ⟨C, T ⋙ Φ, inferInstance, fun i => (len i).trans (.trans (by simp; rfl) (eq (E i)).2),
-    fun {i j} f inj => mono (T.map f) fun t n l => homologyLength_cone_eq_zero_of_injective (f := f.hom) t (inj_of_le inj l), 
-    fun f g w => ⟨_, ex (.mk (T.map f) (T.map g) (InducedCategory.hom_ext w.map_zero)) w.isTri⟩⟩
-
 abbrev both {I : Type} (E : I → Sheaf 𝔽 R) : I ⊕ I × I → Sheaf 𝔽 R := Sum.elim E fun p => pair (E p.1) (E p.2)
 
 omit [NeZero r] [FineAxes 𝔸] in
@@ -190,10 +173,5 @@ theorem Sections.exists_range {I : Type} {β} {E : I → Sheaf 𝔽 R} (H : Sect
   generalize Set.rangeSplitting E = f
   exact ⟨⟨H.R', (H.obj <| f ·), fun i j => H.map (f i) (f j), fun _ => H.map_id _, H.map_comp, fun _ => H.finite _, fun _ => H.len _,
     fun _ _ => H.inj _ _, fun _ _ _ => H.exact _ _ _, fun i _ _ => H.onto (f i) _ _, fun _ _ _ _ => H.square _ _ _ _⟩, fun i j => h (f i) (f j)⟩
-
-theorem IsSlight.nonempty_range {I : Type} [Algebra ℚ R] (h : IsSlight 𝔽 s z) (b₀ : s.b₀ = 0) (E : I → Sheaf 𝔽 R) :
-    Nonempty (Sections (Subtype.val : Set.range E → _) z (s.b₁.toNat • 𝔽.h)) :=
-  let ⟨_, Φ, _, len, mono, short⟩ := h.exists_functor b₀ (both E)
-  ((exists_sections E Φ len mono short).choose.exists_range ⊤ fun _ _ _ => trivial).nonempty
 
 end FormsAsCovers.Near.Lift

@@ -102,13 +102,6 @@ theorem tmul_mem {m x} (d : IsPolytope D) (l : ∀ G w, D G + w m ≤ P (.coprod
     (tmul : ∀ m D, IsPolytope D → (∀ G w, D G + w m ≤ P (.coprod G w)) → ∀ x ∈ N D, C (x ⊗ₜ V.unit m)) : C z :=
   Submodule.closure_induction zero (fun x y _ _ => add x y) (by rintro r _ ⟨m, D, d, l, x, h, rfl⟩; exact tmul m D d l _ ((N D).smul_mem r h)) h
 
-theorem times_mono : Monotone (V.times N) := fun _ _ k _ h =>
-  times_induction h (zero_mem _) (fun _ _ => add_mem) fun _ _ d l _ => tmul_mem d fun G w => (l G w).trans (k _)
-
-theorem rTensor_mem {R' M' : Type} [Ring R'] [AddCommGroup M'] [Module R' M'] [Module ℚ M'] {N' : (Val E → ℝ) → Submodule R' M'} (f : M →ₗ[ℚ] M')
-    (d : IsPolytope D) (H : ∀ Δ, IsPolytope Δ → ∀ x ∈ N Δ, f x ∈ N' (D + Δ)) {z} (h : z ∈ V.times N P) : f.rTensor V.K z ∈ V.times N' (left V.Lat D + P) :=
-  times_induction h (by simp) (by simp +contextual [add_mem]) fun _ _ p l x h => tmul_mem (d.add p) (by simpa [add_assoc] using l) (H _ p x h)
-
 variable [Module ℚ E] (V)
 
 theorem times_eq (h : ExactFrom N Δ) (p : IsPolytope P) : V.times N P = (torus N P).map (value R M V.unit) :=

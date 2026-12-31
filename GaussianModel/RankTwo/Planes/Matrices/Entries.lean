@@ -62,10 +62,6 @@ theorem fromRows {b : ∀ i, Matrix (μ' i) (ι i) Qbar} (h : Entries P a) (h' :
 theorem fromCols {b : ∀ i, Matrix (ι' i) (μ i) Qbar} (h : Entries P a) (h' : Entries P b) : Entries P fun i => fromCols (a i) (b i) := by
   simpa [transpose_fromRows] using (h.transpose.fromRows h'.transpose).transpose
 
-theorem fromBlocks {p : ∀ i, Matrix (ι' i) (μ i) Qbar} {q : ∀ i, Matrix (μ' i) (ι i) Qbar} (h : Entries P a) (k : Entries P p) (k' : Entries P q)
-    (h' : Entries P b) : Entries P fun i => fromBlocks (a i) (p i) (q i) (b i) := by
-  simpa using (h.fromCols k).fromRows (k'.fromCols h')
-
 theorem sigma {α : Type} [Finite α] {ι' : α → τ → Type} {a : ∀ i, Matrix (Σ k, ι' k i) (ι i) Qbar}
     (h : ∀ k, Entries P fun i => (a i).submatrix (Sigma.mk k) id) : Entries P a := fun _ e =>
   let ⟨k, e⟩ := Ultrafilter.eventually_exists_iff.1 (e.mono fun _ => Sigma.exists.1); h k e

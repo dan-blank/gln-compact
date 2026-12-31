@@ -56,19 +56,6 @@ theorem on_sum (c m s) : (R.sum h cv).on c m a b s = diagOf fun j => R.on c m (a
 
 theorem rk_on_sum (c m s) : Mx.rk ((R.sum h cv).on c m a b s) = ∑ j, Mx.rk (R.on c m (a + u j) (b + u j) s) := by rw [on_sum, rk_diagOf]
 
-theorem rk_matrix_sum {α β : Type} [Fintype α] [Fintype β] (c m) (a : β → Deg H) (b : α → Deg H) (s : α → β → _) :
-    Mx.rk (of fun (p : Σ i, Fin ((R.sum h cv).n (b i))) (q : Σ k, Fin ((R.sum h cv).n (a k))) => (R.sum h cv).on c m (a q.1) (b p.1) (s p.1 q.1) p.2 q.2) =
-      ∑ j, Mx.rk (of fun (p : Σ i, Fin (R.n (b i + u j))) (q : Σ k, Fin (R.n (a k + u j))) => R.on c m (a q.1 + u j) (b p.1 + u j) (s p.1 q.1) p.2 q.2) := by
-  let f {α : Type} (b : α → Deg H) (p : Σ j i, Fin (R.n (b i + u j))) : Σ i, Fin ((R.sum h cv).n (b i)) := ⟨p.2.1, (label _).symm ⟨p.1, p.2.2⟩⟩
-  have onto {α : Type} (b : α → Deg H) : (f b).Surjective := fun ⟨i, r⟩ => ⟨⟨_, i, (label _ r).2⟩, congrArg (Sigma.mk i) ((label _).symm_apply_apply r)⟩
-  refine .trans (le_antisymm ?_ (Mx.rk_submatrix_le _ (f b) (f a))) (.trans (congrArg _ (Matrix.ext fun ⟨j, p⟩ ⟨k, q⟩ => ?_)) (Yoneda.rk_blocks _))
-  · refine le_trans (le_of_eq ?_) (Mx.rk_submatrix_le _ (Function.surjInv (onto b)) (Function.surjInv (onto a)))
-    rw [submatrix_submatrix, (Function.rightInverse_surjInv _).id, (Function.rightInverse_surjInv _).id, submatrix_id_id]
-  simp only [submatrix_apply, of_apply, f, on_sum, diagOf, Equiv.apply_symm_apply]
-  obtain rfl | n := eq_or_ne j k
-  · simp only [blockDiagonal'_apply_eq, of_apply]
-  simp only [blockDiagonal'_apply_ne _ _ _ n]
-
 variable {R}
 
 theorem IsThick.sum (thick : R.IsThick) : (R.sum h cv).IsThick := fun c e ε p => by

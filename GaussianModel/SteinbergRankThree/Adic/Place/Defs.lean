@@ -15,13 +15,9 @@ theorem Place.log_pos : 0 < Real.log ℓ := Real.log_pos (mod_cast one_lt_ell)
 
 def ellDiv : L.Div := Real.log ℓ • W.rat.div ellSpot
 
-theorem ellDiv_eq : ellDiv W = Real.log ℓ • W.splitting.div ⟨ℓ, Fact.out⟩ := rfl
-
 @[simp] theorem ddeg_ellDiv_eq_log : ddeg (ellDiv W) = Real.log ℓ := by simp [ellDiv, Wide.divisorDegree_div]
 
 theorem posDiv_ellDiv : PosDiv (ellDiv W) := ⟨Places.smul_div_nonneg Place.log_pos.le (W.rat.div_nonneg _), by simpa using Place.log_pos⟩
-
-theorem ellDiv_map {L' : Lin} [World L'] (φ : Ext L L') : ellDiv (W.map φ) = φ.div (ellDiv W) := (map_smul φ.div ..).symm
 
 variable [Sheaves L] [Places L]
 

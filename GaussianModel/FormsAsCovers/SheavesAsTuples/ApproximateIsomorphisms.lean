@@ -122,15 +122,6 @@ theorem exists_weights (R : Type) [OpField R] {r : X → ℝ} (p : ∀ x, 0 ≤ 
     · simp only [update_apply]; have := o.mul_eq y z; grind
     · by_cases y = x <;> simp [*]
 
-theorem exists_isometries {S : Set Site} (c : S.Countable) {w : X → Op L} (i : ∀ x, w x * w x = w x) (o : ∀ x, Lies Sᶜ (w x)) (one : ∑ x, ‖w x‖ = 1) :
-    ∃ α β : X → Op L, Lies Sᶜ (α, β) ∧ (∀ x, β x * α x = w x) ∧ Pairwise (β · * α · = 0) ∧ ∑ x, α x * β x = 1 := by
-  obtain ⟨q, O, r⟩ := exists_weights (Op L) (fun x => norm_nonneg (w x)) one
-  choose α β a b d _ _ e using fun x => exists_equivalent (O.idem x) (i x) (r x)
-  obtain ⟨g, f, l⟩ := (lies_pi.2 o).exists_copy c (Nominal.lies (α, β))
-  refine ⟨g • α, g • β, l, fun x => by simpa [← smul_mul', b] using congrFun f x, fun x y n => ?_, by simp [← smul_mul', ← smul_sum, a, O.complete]⟩
-  have : β x * α y = 0 := by rw [← e, ← d, mul_assoc, ← mul_assoc (q x), O.ortho n]; simp
-  simp [← smul_mul', this]
-
 theorem exists_idem_off {S : Set Site} (c : S.Countable) {Z : L.Sub Unit} (o : On Sᶜ Z) : ∃ p : Op L, p * p = p ∧ p.range = Z ∧ Lies Sᶜ p := by
   let _ : MulAction Laurent.Sym (L.Sub Unit) := { smul g X := perm g X, one_smul := perm_one, mul_smul := perm_mul }
   obtain ⟨p, i, r⟩ := exists_idem Z

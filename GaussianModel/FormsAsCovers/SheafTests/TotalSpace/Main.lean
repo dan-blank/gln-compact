@@ -1,7 +1,7 @@
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.BoundaryVanishing
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.ThickSheaf
 import GaussianModel.FormsAsCovers.Period.Local.DisjointFibres
-import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.Main
+import GaussianModel.FormsAsCovers.SheafTests.DivisorAlgebra.ShtukaStages
 
 namespace FormsAsCovers.Tests.Box
 open GaussianFoundations.Laurent (Op)
@@ -36,11 +36,6 @@ theorem lies_over : Over (sharp P) G pair (first P G) (second P G) := by
     funext fun p => (G.orders (places h two) p).1, rfl, fun {p} l => (iff p).2 (le_of_lt (by simpa [e] using l))⟩
   unfold Chain.fieldAnomaly
   simpa only [Chain.fieldMirror_G] using c.unit _
-
-theorem exist : Stage.Exist (Op J.k.lin) P :=
-  have unit (φ) : (fun p : P => (pair p).val φ) ∈ units P := add_mem ((PairPlaces.chains P).unit _) ((PairPlaces.dets P).unit _)
-  Stage.exist (K := Op J.k.lin) h.computes (by omega) (fun u => ⟨fun m => (PairPlaces.exists_exponent m).imp fun _ e => (funext e).symm, fun ⟨φ, e⟩ => e ▸ unit φ⟩)
-    fun s => by obtain ⟨E, a, b, f, X, -, -, c, d, -⟩ := J.variety s; exact ⟨E, a, b, f, X, c, d⟩
 
 variable [NeZero N] (K : Charts (sharp P) (fun p => (pair p).chain) (fun p => graph (pair p).det) N) {σ : ℝ} {u : P → ℝ}
   {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {α : Fin (frank n) → ℂ} (tame : IsTame N φ) (hα : RamanujanBound.Statement.HasSatake G.v φ α)

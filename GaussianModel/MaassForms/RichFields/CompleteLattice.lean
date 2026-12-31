@@ -52,8 +52,6 @@ theorem tendsto_iSup_of_monotone [Preorder J] {X : J → L.Sub ι} (h : Monotone
 theorem tendsto_iInf_of_antitone [Preorder J] {X : J → L.Sub ι} (h : Antitone X) : Tendsto X atTop (𝓝 (⨅ j, X j)) :=
   tendsto_iInf_of_eventually (fun j => (eventually_ge_atTop j).mono fun _ l => h l) (.of_forall (iInf_le X))
 
-theorem exists_finsetSup_near (X : J → L.Sub ι) (e : 0 < ε) : ∃ s : Finset J, dist (s.sup X) (⨆ j, X j) < ε :=
-  (Metric.tendsto_nhds.1 (tendsto_finsetSup X) ε e).exists
 theorem exists_finsetInf_near (X : J → L.Sub ι) (e : 0 < ε) : ∃ s : Finset J, dist (s.inf X) (⨅ j, X j) < ε :=
   (Metric.tendsto_nhds.1 (tendsto_finsetInf X) ε e).exists
 
@@ -108,36 +106,6 @@ theorem iInf_of_directed (d : Directed (· ≥ ·) X) (c : IsClosed {A | p A}) (
   exact c.mem_of_tendsto (tendsto_iInf_of_eventually (l := atBot) (Y := fun A : Set.range X => A.1)
     (fun i => eventually_le_atBot (⟨X i, i, rfl⟩ : Set.range X)) (.of_forall fun A => sInf_le A.2)) (.of_forall fun ⟨_, i, e⟩ => e ▸ h i)
 
-theorem exists_near_iSup (d : Directed (· ≤ ·) X) (e : 0 < ε) : ∃ i, dist (X i) (⨆ i, X i) < ε := by
-  obtain ⟨_, ⟨i, rfl⟩, h⟩ := Metric.mem_closure_iff.1
-    (iSup_of_directed (p := (· ∈ closure (Set.range X))) d isClosed_closure fun i => subset_closure ⟨i, rfl⟩) ε e
-  exact ⟨i, by rwa [dist_comm]⟩
-
-theorem exists_near_iInf (d : Directed (· ≥ ·) X) (e : 0 < ε) : ∃ i, dist (X i) (⨅ i, X i) < ε := by
-  obtain ⟨_, ⟨i, rfl⟩, h⟩ := Metric.mem_closure_iff.1
-    (iInf_of_directed (p := (· ∈ closure (Set.range X))) d isClosed_closure fun i => subset_closure ⟨i, rfl⟩) ε e
-  exact ⟨i, by rwa [dist_comm]⟩
-
-theorem exists_seq_tendsto_iSup {X : J → L.Sub ι} [Nonempty J] (d : Directed (· ≤ ·) X) :
-    ∃ u : ℕ → J, Monotone (fun n => X (u n)) ∧ Tendsto (fun n => X (u n)) atTop (𝓝 (⨆ j, X j)) := by
-  obtain ⟨s, c, e⟩ := exists_countable_iSup X
-  obtain ⟨v, hv⟩ := Set.countable_iff_exists_subset_range.1 c
-  choose w a b using d
-  let u (n : ℕ) : J := n.rec (v 0) fun n j => w j (v n)
-  have m : Monotone fun n => X (u n) := monotone_nat_of_le_succ fun n => a ..
-  refine ⟨u, m, le_antisymm (iSup_comp_le X u) (e.ge.trans (iSup₂_le fun j h => ?_)) ▸ tendsto_iSup_of_monotone m⟩
-  obtain ⟨n, rfl⟩ := hv h; exact le_iSup_of_le (n + 1) (b ..)
-
-theorem exists_seq_tendsto_iInf {X : J → L.Sub ι} [Nonempty J] (d : Directed (· ≥ ·) X) :
-    ∃ u : ℕ → J, Antitone (fun n => X (u n)) ∧ Tendsto (fun n => X (u n)) atTop (𝓝 (⨅ j, X j)) := by
-  obtain ⟨s, c, e⟩ := exists_countable_iInf X
-  obtain ⟨v, hv⟩ := Set.countable_iff_exists_subset_range.1 c
-  choose w a b using d
-  let u (n : ℕ) : J := n.rec (v 0) fun n j => w j (v n)
-  have m : Antitone fun n => X (u n) := antitone_nat_of_succ_le fun n => a ..
-  refine ⟨u, m, le_antisymm ((le_iInf₂ fun j h => ?_).trans e.le) (le_iInf_comp X u) ▸ tendsto_iInf_of_antitone m⟩
-  obtain ⟨n, rfl⟩ := hv h; exact iInf_le_of_le (n + 1) (b ..)
-
 theorem rk_iSup_le (d : Directed (· ≤ ·) X) (h : ∀ i, rk (X i) ≤ c) : rk (⨆ i, X i) ≤ c :=
   iSup_of_directed (p := (rk · ≤ c)) d (isClosed_le continuous_rk continuous_const) h
 theorem le_rk_iInf (d : Directed (· ≥ ·) X) (h : ∀ i, c ≤ rk (X i)) : c ≤ rk (⨅ i, X i) :=
@@ -156,22 +124,7 @@ theorem apply_iInf_of_directed [ConditionallyCompleteLattice T] [TopologicalSpac
   (IsGLB.ciInf_eq ⟨Set.forall_mem_range.2 fun i => m (iInf_le X i), fun b h =>
     iInf_of_directed (p := (b ≤ f ·)) d (isClosed_le continuous_const c) fun i => h ⟨i, rfl⟩⟩).symm
 
-theorem rk_iSup (d : Directed (· ≤ ·) X) : rk (⨆ i, X i) = ⨆ i, rk (X i) := apply_iSup_of_directed d rk_strictMono.monotone continuous_rk
 theorem rk_iInf (d : Directed (· ≥ ·) X) : rk (⨅ i, X i) = ⨅ i, rk (X i) := apply_iInf_of_directed d rk_strictMono.monotone continuous_rk
-
-theorem iSup_inf_of_directed (d : Directed (· ≤ ·) X) (A : L.Sub ι) : (⨆ i, X i) ⊓ A = ⨆ i, X i ⊓ A :=
-  apply_iSup_of_directed (f := (· ⊓ A)) d (fun _ _ => inf_le_inf_right A) (by fun_prop)
-theorem iInf_sup_of_directed (d : Directed (· ≥ ·) X) (A : L.Sub ι) : (⨅ i, X i) ⊔ A = ⨅ i, X i ⊔ A :=
-  apply_iInf_of_directed (f := (· ⊔ A)) d (fun _ _ l => sup_le_sup_right l A) (by fun_prop)
-theorem inf_iSup_of_directed (d : Directed (· ≤ ·) X) (A : L.Sub ι) : A ⊓ ⨆ i, X i = ⨆ i, A ⊓ X i := by
-  simpa only [inf_comm A] using iSup_inf_of_directed d A
-theorem sup_iInf_of_directed (d : Directed (· ≥ ·) X) (A : L.Sub ι) : A ⊔ ⨅ i, X i = ⨅ i, A ⊔ X i := by
-  simpa only [sup_comm A] using iInf_sup_of_directed d A
-
-theorem iSup_comap (d : Directed (· ≤ ·) X) (f : Mat κ ι) : (⨆ i, X i).comap f = ⨆ i, (X i).comap f :=
-  apply_iSup_of_directed d (gc f).monotone_u (by fun_prop)
-theorem iInf_map (d : Directed (· ≥ ·) X) (f : Mat ι κ) : (⨅ i, X i).map f = ⨅ i, (X i).map f :=
-  apply_iInf_of_directed d (gc f).monotone_l (by fun_prop)
 
 theorem _root_.GaussianFoundations.Spec.map_iSup (φ : Spec L L') (d : Directed (· ≤ ·) X) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
   apply_iSup_of_directed (f := fun A => φ A) d (fun _ _ => φ.mono) φ.continuous
@@ -179,9 +132,6 @@ theorem _root_.GaussianFoundations.Spec.map_iInf (φ : Spec L L') (d : Directed 
   apply_iInf_of_directed (f := fun A => φ A) d (fun _ _ => φ.mono) φ.continuous
 
 end Directed
-
-theorem iSup_map (f : Mat ι κ) (X : I → L.Sub ι) : (⨆ i, X i).map f = ⨆ i, (X i).map f := (gc f).l_iSup
-theorem iInf_comap (f : Mat κ ι) (X : I → L.Sub ι) : (⨅ i, X i).comap f = ⨅ i, (X i).comap f := (gc f).u_iInf
 
 @[simp] theorem _root_.GaussianFoundations.Emb.map_iSup (φ : Emb L L') (X : I → L.Sub ι) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
   apply_iSup_of_class ⊤ φ.continuous.continuousWithinAt (by simp) (by simp) fun _ => trivial
@@ -192,26 +142,6 @@ theorem _root_.GaussianFoundations.PartialRankEmbedding.map_iSup {P : Class L} (
   apply_iSup_of_class P (φ.continuousOn _ (c.iSup_mem h)) (by simp) (fun _ _ => φ.map_sup) h
 theorem _root_.GaussianFoundations.PartialRankEmbedding.map_iInf {P : Class L} (φ : PartialRankEmbedding P L') (c : P.Closed) (h : ∀ i, P (X i)) : φ (⨅ i, X i) = ⨅ i, φ (X i) :=
   apply_iInf_of_class P (φ.continuousOn _ (c.iInf_mem h)) (by simp) (fun _ _ => φ.map_inf) h
-
-theorem apply_iSup_of_sup {f : L.Sub ι → L'.Sub κ} (c : Continuous f) (bot : f ⊥ = ⊥) (sup : ∀ A B, f (A ⊔ B) = f A ⊔ f B)
-    (X : I → L.Sub ι) : f (⨆ i, X i) = ⨆ i, f (X i) := apply_iSup_of_class ⊤ c.continuousWithinAt bot (fun A B _ _ => sup A B) fun _ => trivial
-theorem apply_iInf_of_inf {f : L.Sub ι → L'.Sub κ} (c : Continuous f) (top : f ⊤ = ⊤) (inf : ∀ A B, f (A ⊓ B) = f A ⊓ f B)
-    (X : I → L.Sub ι) : f (⨅ i, X i) = ⨅ i, f (X i) := apply_iInf_of_class ⊤ c.continuousWithinAt top (fun A B _ _ => inf A B) fun _ => trivial
-
-theorem iSup_powSub (Q : I → L.Sub Unit) : (⨆ i, Q i).pow κ = ⨆ i, (Q i).pow κ := apply_iSup_of_sup (by fun_prop) (by simp) (fun _ _ => pow_sup ..) Q
-theorem iInf_powSub (Q : I → L.Sub Unit) : (⨅ i, Q i).pow κ = ⨅ i, (Q i).pow κ := apply_iInf_of_inf (by fun_prop) (by simp) (fun _ _ => pow_inf ..) Q
-theorem iSup_left (X : I → L.Sub ι) : (⨆ i, X i).left κ = ⨆ i, (X i).left κ := apply_iSup_of_sup (by fun_prop) (by simp) (fun _ _ => left_sup ..) X
-theorem iInf_left (X : I → L.Sub ι) : (⨅ i, X i).left κ = ⨅ i, (X i).left κ := apply_iInf_of_inf (by fun_prop) (by simp) (fun _ _ => left_inf ..) X
-theorem iSup_right (X : I → L.Sub ι) : (⨆ i, X i).right κ = ⨆ i, (X i).right κ := apply_iSup_of_sup (by fun_prop) (by simp) (fun _ _ => right_sup ..) X
-theorem iInf_right (X : I → L.Sub ι) : (⨅ i, X i).right κ = ⨅ i, (X i).right κ := apply_iInf_of_inf (by fun_prop) (by simp) (fun _ _ => right_inf ..) X
-theorem iSup_reindex (e : ι ≃ κ) (X : I → L.Sub ι) : (⨆ i, X i).reindex e = ⨆ i, (X i).reindex e := by simp only [reindex_eq_map, iSup_map]
-theorem iInf_reindex (e : ι ≃ κ) (X : I → L.Sub ι) : (⨅ i, X i).reindex e = ⨅ i, (X i).reindex e := iInf_comap ..
-theorem iSup_prodSub (X : I → L.Sub ι) (Y : I → L.Sub κ) : (⨆ i, X i).prod (⨆ i, Y i) = ⨆ i, (X i).prod (Y i) := by
-  simp only [prod_eq_sup, iSup_map, iSup_sup_eq]
-theorem iInf_prodSub (X : I → L.Sub ι) (Y : I → L.Sub κ) : (⨅ i, X i).prod (⨅ i, Y i) = ⨅ i, (X i).prod (Y i) := by
-  simp only [Lin.Sub.prod, iInf_comap, iInf_inf_eq]
-theorem iInf_tens [Nonempty I] (X : I → L.Sub ι) (Y : L.Sub κ) : (⨅ i, X i).tens Y = ⨅ i, (X i).tens Y := by simp only [tens, iInf_left, iInf_inf]
-theorem tens_iInf [Nonempty I] (Y : L.Sub κ) (X : I → L.Sub ι) : Y.tens (⨅ i, X i) = ⨅ i, Y.tens (X i) := by simp only [tens, iInf_right, inf_iInf]
 
 section
 variable {X Y : J → L.Sub ι} {e : J → ℝ}
@@ -224,16 +154,8 @@ theorem excess_iInf_iInf_le (h : ∀ j, exc (X j) (Y j) ≤ e j) (s : HasSum e c
     ((tendsto_finsetInf X).prodMk_nhds (tendsto_finsetInf Y))) s fun t => (exc_finsetInf_le_sum₂ t X Y).trans (Finset.sum_le_sum fun j _ => h j)
 theorem dist_iSup_iSup_le (h : ∀ j, dist (X j) (Y j) ≤ e j) (s : HasSum e c) : dist (⨆ j, X j) (⨆ j, Y j) ≤ c :=
   le_of_tendsto_of_tendsto' ((tendsto_finsetSup X).dist (tendsto_finsetSup Y)) s fun t => (dist_finsetSup t X Y).trans (Finset.sum_le_sum fun j _ => h j)
-theorem dist_iInf_iInf_le (h : ∀ j, dist (X j) (Y j) ≤ e j) (s : HasSum e c) : dist (⨅ j, X j) (⨅ j, Y j) ≤ c :=
-  le_of_tendsto_of_tendsto' ((tendsto_finsetInf X).dist (tendsto_finsetInf Y)) s fun t => (dist_finsetInf t X Y).trans (Finset.sum_le_sum fun j _ => h j)
-
-theorem excess_iSup_le_sum (h : ∀ j, exc (X j) A ≤ e j) (s : HasSum e c) : exc (⨆ j, X j) A ≤ c :=
-  (excess_mono₃ le_rfl iSup_const_le).trans (excess_iSup_iSup_le h s)
 theorem excess_iInf_le_sum (h : ∀ j, exc A (X j) ≤ e j) (s : HasSum e c) : exc A (⨅ j, X j) ≤ c :=
   (excess_mono₃ le_iInf_const le_rfl).trans (excess_iInf_iInf_le h s)
-theorem rk_iSup_le_sum (h : ∀ j, rk (X j) ≤ e j) (s : HasSum e c) : rk (⨆ j, X j) ≤ c := by
-  simpa using excess_iSup_le_sum (X := X) (A := ⊥) (by simpa using h) s
-
 end
 end Ranked
 
@@ -250,20 +172,10 @@ end Sited
 section Tensor
 variable [Tensor L] [Complete L] {X : I → L.Sub ι} {R : I → L.Sub Unit} {Y : L.Sub κ} {Q : L.Sub Unit}
 
-theorem iSup_tens (h : ∀ i, Indep (X i) Y) : (⨆ i, X i).tens Y = ⨆ i, (X i).tens Y :=
-  apply_iSup_of_class (f := (tens · Y)) (Apart Y) (Continuous.continuousWithinAt (by fun_prop)) (by simp [tens]) (fun _ _ => sup_tens) h
-theorem tens_iSup (h : ∀ i, Indep Y (X i)) : Y.tens (⨆ i, X i) = ⨆ i, Y.tens (X i) :=
-  apply_iSup_of_class (Apart Y) (Continuous.continuousWithinAt (by fun_prop)) (by simp [tens])
-    (fun _ _ a b => tens_sup (Indep.symm a) (Indep.symm b)) fun i => (h i).symm
-
 theorem iSup_inf_pow (h : ∀ i, Indep (X i) Q) : (⨆ i, X i) ⊓ Q.pow ι = ⨆ i, X i ⊓ Q.pow ι :=
   apply_iSup_of_class (f := (· ⊓ Q.pow ι)) (Apart Q) (Continuous.continuousWithinAt (by fun_prop)) (by simp) (fun _ _ => sup_inf_pow) h
 theorem iInf_sup_pow (h : ∀ i, Indep (X i) Q) : (⨅ i, X i) ⊔ Q.pow ι = ⨅ i, X i ⊔ Q.pow ι :=
   apply_iInf_of_class (f := (· ⊔ Q.pow ι)) (Apart Q) (Continuous.continuousWithinAt (by fun_prop)) (by simp) (fun _ _ => inf_sup_pow) h
-
-theorem inf_pow_iSup (h : ∀ i, Indep Y (R i)) : Y ⊓ (⨆ i, R i).pow κ = ⨆ i, Y ⊓ (R i).pow κ :=
-  apply_iSup_of_class (f := fun Q => Y ⊓ Q.pow κ) (Apart Y) (Continuous.continuousWithinAt (by fun_prop)) (by simp)
-    (fun _ _ a b => inf_pow_sup (Indep.symm a) (Indep.symm b)) fun i => (h i).symm
 
 theorem sup_pow_iInf (h : ∀ i, Indep Y (R i)) : Y ⊔ (⨅ i, R i).pow κ = ⨅ i, Y ⊔ (R i).pow κ := by
   refine apply_iInf_of_class (f := fun Q => Y ⊔ Q.pow κ) (Apart Y) (Continuous.continuousWithinAt (by fun_prop)) (by simp)

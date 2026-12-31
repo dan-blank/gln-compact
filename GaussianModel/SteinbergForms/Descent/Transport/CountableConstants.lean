@@ -72,18 +72,12 @@ theorem plain_perm (x : plain i Q P X) (g : Equiv.Perm Site) (q : ∀ ⦃ι : Ty
 theorem plain_emb (x : plain i Q P X) (f : SitedFieldEmbedding F F') : plain (f.comp i) Q P (f X) :=
   plain_le (closed_plain.preimage f.toEmb) (fun _ _ _ o => plain_of_on (f.on o)) (fun _ _ _ => plain_const (i := f.comp i)) x
 
-theorem plain_on (q : Q ≤ On R) : plain i Q P ≤ On (R ∪ P) := plain_le (On.closed _) (fun _ _ _ => On.inr) fun _ _ _ h => On.inl (i.on (q h))
-
 theorem plain_eventually {l : Filter β} [CountableInterFilter l] {R : β → Class k} (x : plain i Q P X)
     (q : ∀ (ι : Type) [Finite ι] (Y : k.Sub ι), Q Y → ∀ᶠ b in l, R b Y) : ∀ᶠ b in l, plain i (R b) P X :=
   plain_le (closed_often l fun _ => closed_plain) (fun _ _ _ o => .of_forall fun _ => plain_of_on o) (fun _ _ _ h => (q _ _ h).mono fun _ => plain_const) x
 
 theorem plain_large (x : plain i Q P X) : ∀ᶠ Z in large Site, plain i (Q ⊓ On Z) P X :=
   plain_eventually x fun _ _ Y q => (large_on Y).mono fun _ o => ⟨q, o⟩
-
-theorem plain_countable (x : plain i (Q ⊓ On R) P X) : ∃ S ⊆ R, S.Countable ∧ plain i (Q ⊓ On S) P X :=
-  let ⟨Z, c, h⟩ := exists_large (plain_large x)
-  ⟨R ∩ Z, Set.inter_subset_left, c.mono Set.inter_subset_right, plain_mono (fun _ _ _ h => by exact ⟨h.1.1, On.inter h.1.2 h.2⟩) le_rfl h⟩
 
 theorem plain_off (x : plain i Q P X) (o : On Rᶜ X) (cR : R.Countable) (cS : S.Countable) (p : P ⊆ S) (d : Disjoint R S)
     (q : ∀ g : Equiv.Perm Site, (∀ s ∈ S, g s = s) → ∀ ⦃ι : Type⦄ [Finite ι] ⦃Y : k.Sub ι⦄, Q Y → Q (perm g Y)) : plain i (Q ⊓ On Rᶜ) P X := by

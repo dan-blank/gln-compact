@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Density
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Base.Defs
 import GaussianModel.FormsAsCovers.Cover.Main
-import GaussianModel.FormsAsCovers.Cover.Base.Degrees
 
 noncomputable section
 namespace FormsAsCovers.Summit

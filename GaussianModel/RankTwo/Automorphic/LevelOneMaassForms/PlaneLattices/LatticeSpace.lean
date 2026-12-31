@@ -7,8 +7,6 @@ open scoped MatrixGroups ENNReal
 
 def Γ : Subgroup G := ofInt.range
 abbrev Lat := G ⧸ Γ
-abbrev Γm (N : ℕ) : Subgroup G := (CongruenceSubgroup.Gamma N).map ofInt
-
 scoped instance : DiscreteTopology Γ := inferInstanceAs (DiscreteTopology (SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom ℝ)).range)
 
 variable {g h : G}
@@ -114,41 +112,6 @@ theorem coord_eq {γ} : coord g = γ ↔ basis g * ofInt γ = g :=
 @[simp] theorem coord_basis (Λ) : coord (basis Λ) = 1 := by simp [coord_eq]
 @[simp] theorem coord_mul (g γ) : coord (g * ofInt γ) = coord g * γ := by simp [coord_eq, ← mul_assoc]
 scoped instance instCountableSpecialLinearGroupFinOfNatNatInt_gaussianModel : Countable SL(2, ℤ) := inferInstanceAs (Countable {A : Fin 2 → Fin 2 → ℤ // Matrix.det A = 1})
-theorem measurable_coord {X : Type*} [MeasurableSpace X] (F : SL(2, ℤ) → X) : Measurable fun g => F (coord g) :=
-  let : MeasurableSpace SL(2, ℤ) := ⊤
-  measurable_from_top.comp (measurable_to_countable' fun γ => by
-    simpa [preimage, coord_eq] using measurableSet_eq_fun (f := fun g : G => basis g * ofInt γ) (by fun_prop) measurable_id)
-
 def altitude (Λ : Lat) : ℝ := size (basis Λ)
-theorem altitude_le (g : G) : altitude g ≤ size g := ((exists_basis.choose_spec.2 g).2 (coord g)).trans_eq (congrArg size (basis_mul_coord g))
-theorem two_le_altitude (Λ) : 2 ≤ altitude Λ := two_le_size _
-theorem altitude_smul_le (g : G) (Λ) : altitude (g • Λ) ≤ size g * altitude Λ := by
-  grw [show g • Λ = (g * basis Λ : G) from congrArg (g • ·) (mk_basis Λ).symm, altitude_le, size_mul_le]; rfl
 @[fun_prop] theorem measurable_altitude : Measurable altitude := by unfold altitude; fun_prop
-theorem isCompact_altitude_le (R : ℝ) : IsCompact {Λ | altitude Λ ≤ R} := by
-  convert (isCompact_size_le R).image (QuotientGroup.continuous_mk (N := Γ))
-  exact subset_antisymm (fun Λ h => ⟨basis Λ, h, by simp⟩) (forall_mem_image.2 fun g h => (altitude_le g).trans h)
-
-theorem volume_altitude : ∃ C > 0, ∀ t > 0, volume.real {Λ | t ≤ altitude Λ} ≤ C / t ^ 2 := by
-  have c := covol_pos Γ
-  refine ⟨256 / (covol Γ).toReal, by positivity, fun t p => ?_⟩
-  have := (measure_mono (s := {Λ | t ≤ altitude Λ}) fun Λ h => mem_siegel p fun g e => h.trans (e ▸ altitude_le g)).trans (quotientMeasure_image_le Γ _)
-  rw [volume_siegel (by positivity), quotientMeasure_eq_smul] at this
-  replace := ENNReal.toReal_le_of_le_ofReal (by positivity) this
-  rw [div_right_comm, le_div_iff₀' c]
-  exact (ENNReal.toReal_mul.ge.trans this).trans_eq (by ring)
-
-theorem integrable_altitude : Integrable altitude := by
-  obtain ⟨C, p, h⟩ := volume_altitude
-  have n : 0 ≤ᵐ[volume] altitude := .of_forall fun _ => (size_pos _).le
-  refine ⟨by fun_prop, (hasFiniteIntegral_iff_ofReal n).2 ?_⟩
-  rw [lintegral_eq_lintegral_meas_le _ n (by fun_prop)]
-  refine (setLIntegral_mono (by fun_prop) fun t (q : 0 < t) => ?_).trans_lt (integrable_inv_one_add_sq.const_mul (1 + C)).restrict.lintegral_lt_top
-  rw [← ofReal_measureReal]
-  refine ENNReal.ofReal_le_ofReal ((le_div_iff₀ (by positivity)).2 ?_)
-  linarith [(le_div_iff₀ (by positivity)).1 (h t q), measureReal_le_one (μ := volume) (s := {Λ | t ≤ altitude Λ})]
-
-theorem integrable_log_altitude : Integrable fun Λ => Real.log (altitude Λ) := integrable_altitude.mono' measurable_altitude.log.aestronglyMeasurable
-  (.of_forall fun Λ => have := two_le_altitude Λ; (abs_of_nonneg (Real.log_nonneg (by linarith))).trans_le (Real.log_le_self (by linarith)))
-
 end Automorphic.Plain

@@ -27,8 +27,6 @@ theorem norm_α_le (h : A.IsCover) (v i) : ‖A.α v i‖ ≤ 1 := by
   by_cases m : v ∈ S
   exacts [by simp [A.zero v m], (h.tempered v m i).le]
 
-theorem norm_trace_le (h : A.IsCover) (v) : ‖A.trace v‖ ≤ 3 := (norm_sum_le_of_le _ fun i _ => norm_α_le h v i).trans (by simp)
-
 variable (A ψ) in
 def root (v : Place F) (i : Fin 3) (s : ℂ) : ℂ := A.α v i * (ψ.χ v.asIdeal * Complex.exp (-s * log (pnorm v)))
 

@@ -128,8 +128,5 @@ def IsTame (s : S.R₁) : Prop := ∀ w > 0, ∀ ε > 0, ∃ a : Op (Sht (matric
 
 def IsThick (A : Set (Label n)) : Prop := ∃ t > 0, ∃ μ > 0, ∀ᶠ t' in atTop, μ * t' ^ S.d ≤ S.length A 1 (t, t')
 
-def IsRigid (β β' : Set (Label n)) : Prop := ∃ C > (0 : ℝ), ∃ σ ∈ S.sec₁ C, IsUnit σ ∧ ∀ D, ∀ f ∈ S.eqns β' C D, ∀ t > 0,
-  Tendsto (fun t' => (S.G (S.im (S.fst σ * f) (t, t')) (S.span β 1 (C, C) ((C, 0) + D + (t, t')))).toReal / t' ^ S.d) atTop (𝓝 0)
-
 end Square
 end FormsAsCovers.Blur.Diagonal

@@ -92,11 +92,6 @@ theorem fermat (n : ℕ) : ‖(n : 𝕂) ^ p - n‖ < 1 := by
 
 def Teich (t : 𝕂) : Prop := ∃ f > 0, t ^ p ^ f = t
 
-theorem pow_pow_mul (h : t ^ p ^ f = t) (n : ℕ) : t ^ p ^ (f * n) = t := by
-  induction n with
-  | zero => simp
-  | succ n k => rw [Nat.mul_succ, pow_add, pow_mul, k, h]
-
 theorem pow_pred (h : t ^ p ^ f = t) (z : t ≠ 0) : t ^ (p ^ f - 1) = 1 := by
   rw [pow_sub₀ _ z (pow_pos hp.1.pos _), h]; simp [z]
 

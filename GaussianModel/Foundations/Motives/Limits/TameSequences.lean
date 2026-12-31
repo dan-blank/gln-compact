@@ -70,8 +70,6 @@ theorem exists_tends_of_near (U : UnifSq 𝒰 y) (h : ∀ ε > 0, ∃ z v, Λ.Te
 def flag (Λ : SubspaceLimitRule 𝒰 L L') (y : ℕ → Flag (L.Sub ι)) : Flag (L'.Sub ι) := Classical.epsilon (Λ.Tends y)
 
 theorem tends_flag (h : ∃ w, Λ.Tends y w) : Λ.Tends y (Λ.flag y) := Classical.epsilon_spec h
-theorem Tends.flag_eq (h : Λ.Tends y w) : Λ.flag y = w := (tends_flag ⟨_, h⟩).unique h
-
 theorem dist_le_d2 (y z : L.SubspaceFlag) : dist y z ≤ d2 y z := le_of_sq_le_sq (by simpa using dist_sq_le y z) (d2_nonneg ..)
 
 theorem unifSq_of_near (h : ∀ ε > 0, ∃ z, UnifSq 𝒰 z ∧ ∀ᶠ n in 𝒰, d2 (z n) (y n) ≤ ε) : UnifSq 𝒰 y := fun ε e => by
@@ -178,29 +176,5 @@ theorem Tends.height_le_of_tendsto (h : Λ.Tends y w) {a : ℕ → ℝ≥0∞} {
   rwa [← sub_mul, abs_mul, abs_of_pos (a := (k + 1 : ℝ)) (by positivity), ← le_div_iff₀ (by positivity)] at this
 
 theorem Tends.height_le (h : Λ.Tends y w) {C} (e : ∀ᶠ n in 𝒰, (y n).height ≤ C) : w.height ≤ C := h.height_le_of_tendsto e tendsto_const_nhds
-
-theorem Tends.lintegral_joint_le (h : Λ.Tends y v) (h' : Λ.Tends z w) {f : ℝ × ℝ → ℝ} (c : Continuous f) {C}
-    (e : ∀ᶠ n in 𝒰, ∫⁻ p, .ofReal (f p) ∂joint (y n) (z n) ≤ C) : ∫⁻ p, .ofReal (f p) ∂joint v w ≤ C := by
-  let g (k : ℕ) p := max (min (f p) k) 0
-  have bd k p : |g k p| ≤ k := by have : (0 : ℝ) ≤ k := k.cast_nonneg; grind
-  have eq (k : ℕ) (μ : Measure (ℝ × ℝ)) [IsFiniteMeasure μ] : .ofReal (∫ p, g k p ∂μ) = ∫⁻ p, min (.ofReal (f p)) k ∂μ := by
-    rw [ofReal_integral_eq_lintegral_ofReal (.of_bound (by fun_prop) _ (.of_forall (bd k))) (.of_forall fun _ => le_max_right ..)]; simp [g]
-  have le (k : ℕ) : ∫⁻ p, min (.ofReal (f p)) k ∂joint v w ≤ C := by
-    rw [← eq]
-    refine le_of_tendsto (ENNReal.tendsto_ofReal (h.integral_joint h' (f := g k) (by fun_prop) k fun p => ?_)) (e.mono fun n e => ?_)
-    · exact (bd k p).trans (le_mul_of_one_le_right (by simp) (by nlinarith [sq_nonneg p.1, sq_nonneg p.2]))
-    · exact (eq ..).trans_le ((lintegral_mono fun _ => min_le_left ..).trans e)
-  refine le_of_eq_of_le ?_ (iSup_le le)
-  rw [← lintegral_iSup (fun _ => by fun_prop) fun _ _ l _ => by dsimp only; gcongr]
-  simp [← inf_iSup_eq, ENNReal.iSup_natCast]
-
-theorem Tends.cost_meanDeviation_le_of_tends (h : Λ.Tends y v) (h' : Λ.Tends z w) {φ : ℝ → ℝ} (c : Continuous φ) {C} (e : ∀ᶠ n in 𝒰, cost φ (y n) (z n) ≤ C) :
-    cost φ v w ≤ C := h.lintegral_joint_le h' (by fun_prop) e
-
-theorem Tends.lintegral_le (h : Λ.Tends y v) {φ : ℝ → ℝ} (c : Continuous φ) {C} (e : ∀ᶠ n in 𝒰, ∫⁻ x, .ofReal (φ x) ∂(y n).law ≤ C) :
-    ∫⁻ x, .ofReal (φ x) ∂v.law ≤ C := by
-  have k {L : Lin} [World L] (y : Flag (L.Sub ι)) : ∫⁻ x, .ofReal (φ x) ∂y.law = ∫⁻ p, .ofReal (φ p.1) ∂joint y y := by
-    rw [← joint_fst y y, lintegral_map (by fun_prop) measurable_fst]
-  simp only [k] at e ⊢; exact h.lintegral_joint_le h (by fun_prop) e
 
 end GaussianFoundations.Motives.SubspaceLimitRule

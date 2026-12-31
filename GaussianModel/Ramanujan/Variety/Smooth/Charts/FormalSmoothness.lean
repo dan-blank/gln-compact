@@ -35,11 +35,6 @@ theorem congr {p q : Ideal A} [p.IsPrime] [q.IsPrime] (e : p = q) : IsSmoothAt k
 theorem of_away {p : Ideal A} [p.IsPrime] {a : A} (n : a ∉ p) (h : FormallySmooth k (Localization.Away a)) : IsSmoothAt k p :=
   (iff_lifts p).2 (((formallySmooth_iff_lifts (.powers a) _).1 h).mono ((Submonoid.powers_le (P := p.primeCompl)).2 n))
 
-theorem of_retract [FormallySmooth k B] (i : A →ₐ[k] B) (r : B →ₐ[k] A) (h : ∀ a, r (i a) = a) : FormallySmooth k A :=
-  .of_comp_surjective fun _ _ _ I hI f =>
-    have ⟨g, e⟩ := FormallySmooth.comp_surjective k B I hI (f.comp r)
-    ⟨g.comp i, AlgHom.ext fun a => by simpa [h] using congr($e (i a))⟩
-
 theorem comp [Algebra A B] [IsScalarTower k A B] {q : Ideal B} [q.IsPrime] (h : IsSmoothAt k (q.comap (algebraMap A B))) (h' : IsSmoothAt A q) :
     IsSmoothAt k q := (iff_lifts q).2 fun C _ _ I hI f u => by
   obtain ⟨g, e⟩ := (iff_lifts _).1 h C I hI (f.comp (IsScalarTower.toAlgHom ..)) fun _ m => u _ m

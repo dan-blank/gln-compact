@@ -89,8 +89,6 @@ def comap (p : Map s t) (X : Fam L s) : Fam L t := ⟨fun T => (X.fib T).comap (
 @[simp] theorem fib_top : (⊤ : Fam L s).fib T = ⊤ := rfl
 @[simp] theorem fib_bot : (⊥ : Fam L s).fib T = ⊥ := rfl
 theorem fib_map {p : Map t s} : (X.map p).fib T = (X.fib T).map (.pull (p.fib T)) := rfl
-theorem fib_comap {p : Map s t} : (X.comap p).fib T = (X.fib T).comap (.pull (p.fib T)) := rfl
-
 @[simp] theorem mem_inf : x ∈ X ⊓ Y ↔ x ∈ X ∧ x ∈ Y := forall_and
 @[simp] theorem mem_top : x ∈ (⊤ : Fam L s) := fun _ => trivial
 @[simp] theorem mem_bot : x ∈ (⊥ : Fam L s) ↔ x = 0 := funext_iff.symm
@@ -133,9 +131,6 @@ theorem of_grade (X : Fam L s) (T : Grade) : χ.of (X.fib (grade T.card)) = χ.o
 
 theorem size_eq (X : Fam L s) {N} (h : s.bound ≤ N) : χ.size X = ∑ n ∈ .range N, weight n * χ.of (X.fib (grade n)) :=
   total_eq fun T l => by rw [X.fib_eq_bot (h.trans l), of_bot]
-
-theorem size_sub (X Y : Fam L s) : χ.size X - χ.size Y = total fun T => χ.of (X.fib T) - χ.of (Y.fib T) := by
-  rw [total_eq (N := s.bound) fun T l => by simp [Fam.fib_eq_bot _ l], χ.size_eq X le_rfl, χ.size_eq Y le_rfl]; simp [NNReal.smul_def, mul_sub]
 
 @[simp] theorem size_bot : χ.size (⊥ : Fam L s) = 0 := by simp [size, total]
 

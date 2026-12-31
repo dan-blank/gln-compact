@@ -89,8 +89,6 @@ instance [Length C] : Length (Act k ϖ C) where
 instance [Length C] : Scales (forget k ϖ C) 1 := ⟨fun _ => (one_mul _).symm⟩
 
 theorem e_one (U : Act k ϖ C) : U.obj.e 1 = 𝟙 _ := by simpa using U.2.scalar 1
-theorem e_zero (U : Act k ϖ C) : U.obj.e 0 = 0 := by simpa using U.2.scalar 0
-
 instance : SMul Λ (U ⟶ V) :=
   ⟨fun a f => ObjectProperty.homMk ⟨U.obj.e a ≫ f.hom.f, fun b => by
     rw [Category.assoc, ← f.hom.comm, ← reassoc_of% U.2.mul, ← reassoc_of% U.2.mul, mul_comm]⟩⟩

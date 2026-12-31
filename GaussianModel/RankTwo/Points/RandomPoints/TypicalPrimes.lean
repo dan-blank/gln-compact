@@ -104,15 +104,6 @@ theorem Far.tendsto_real (F : Far W) : Tendsto (fun i => (F.p i : ℝ)) F.𝒰 a
 theorem Far.tendsto_cofinite (F : Far W) : Tendsto F.p F.𝒰 cofinite :=
   le_cofinite_iff_eventually_ne.2 fun p => (F.tendsto.eventually_ne_atTop p).mono fun _ n e => n (congrArg _ e)
 
-theorem Far.exists_cls (F : Far W) : ∃ c, ∀ᶠ i in F.𝒰, (F.p i).cls = c :=
-  let ⟨c, h⟩ := (Ultrafilter.eventually_exists_iff (f := F.𝒰) (P := fun (c : ∀ j, Fin (datum.ord j)) i => (F.p i).cls = fun j => (c j : ℤ))).1
-    (.of_forall fun i => ⟨fun j => ⟨_, (F.p i).natCls_lt j⟩, rfl⟩)
-  ⟨_, h⟩
-
-def Far.cls (F : Far W) : Cls := F.exists_cls.choose
-
-theorem Far.eventually_cls (F : Far W) : ∀ᶠ i in F.𝒰, (F.p i).cls = F.cls := F.exists_cls.choose_spec
-
 def dyadic (P : ℕ) : Finset RayPrime := (RayPrime.finite_val_le (2 * P)).toFinset.filter (P < ·.1)
 
 @[simp] theorem mem_dyadic {P p} : p ∈ dyadic P ↔ P < p ∧ p ≤ 2 * P := by simp [dyadic, and_comm]
@@ -253,15 +244,6 @@ theorem frequently_typical_principal (l : Tendsto t 𝒰 atTop) : ∃ᶠ ω in t
   obtain ⟨ω, m⟩ := (skolem (P := fun i (z : {x : PrimePlace L | x.1.Principal}) => z.1 ∉ B i)).1 (b.mp ((l.eventually k).mono fun i l b =>
     let ⟨x, a, b⟩ := Set.not_subset.1 fun s => (b.trans_lt l).not_ge (measure_mono s); ⟨⟨x, a⟩, b⟩))
   exact h (ω · |>.1) m fun i => (ω i).2
-
-variable (W) in
-theorem frequently_principal : ∃ᶠ F in typicalFar W, F.Principal := fun h =>
-  have l := Ultrafilter.of_le (atTop : Filter ℝ)
-  let ⟨_, p, h, _, a, b, _⟩ := ((frequently_typical_principal W (𝒰 := .of atTop) (t := id) l).and_eventually
-    ((typical_of_typicalFar (t := id) h l).and (typical_exists_far W (t := id) l))).exists
-  h a b ⟨p⟩
-
-theorem exists_principal (h : ∀ᶠ F in typicalFar W, Q F) : ∃ F : Far W, F.Principal ∧ Q F := ((frequently_principal W).and_eventually h).exists
 
 instance : Nonempty (Far W) := nonempty_of_neBot (typicalFar W)
 

@@ -151,15 +151,11 @@ def mapRing (φ : τ → A →+* B) : Legs τ A →+* Legs τ B := liftRing fun 
 
 theorem const_eq (a : τ → A) : const a = mk fun i => Rows.scalar (a i) := rfl
 theorem shift_mk (e) (x : ∀ i : τ, Stage A i) : shift e (mk x) = mk fun i => Rows.shift e (x i) := rfl
-theorem map_mk (φ : τ → A →+ B) (x) : map φ (mk x) = mk fun i => Rows.map (φ i) (x i) := rfl
 theorem mapRing_eq (φ : τ → A →+* B) (f) : mapRing φ f = map (fun i => (φ i).toAddMonoidHom) f := rfl
 
-theorem const_congr {a b : τ → A} (h : ∀ᶠ i in τ.𝒰, a i = b i) : const a = const b := mk_eq.2 (h.mono fun _ => congrArg Rows.scalar)
 theorem commute_const (a : τ → A) (f : Legs τ A) : Commute (const a) f := f.ind fun _ => mk_congr fun _ => Rows.commute_scalar ..
 @[simp] theorem shift_const (e) (a : τ → A) : shift e (const a) = const a := mk_congr fun _ => Rows.shift_scalar ..
 @[simp] theorem shift_refl : shift (.refl _) f = f := f.ind fun _ => mk_congr fun _ => Rows.shift_refl _
-theorem shift_shift (e e') (f : Legs τ A) : shift e (shift e' f) = shift (e'.trans e) f := f.ind fun _ => mk_congr fun _ => Rows.shift_shift ..
-theorem map_shift (φ : τ → A →+ B) (e f) : map φ (shift e f) = shift e (map φ f) := f.ind fun _ => mk_congr fun _ => Rows.map_shift ..
 @[simp] theorem map_const (φ : τ → A →+ B) (a) : map φ (const a) = const fun i => φ i (a i) := mk_congr fun _ => Rows.map_scalar ..
 @[simp] theorem mapRing_const (φ : τ → A →+* B) (a) : mapRing φ (const a) = const fun i => φ i (a i) := map_const (fun i => (φ i).toAddMonoidHom) a
 

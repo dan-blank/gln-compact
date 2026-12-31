@@ -86,18 +86,6 @@ theorem affine_mem {m} (h : m ∈ inertSet p) (c : ℚ_[p]) {r : ℚ_[p]} (n : r
 
 theorem smul_mem {m} (h : m ∈ inertSet p) {r : ℚ_[p]} (n : r ≠ 0) : r • m ∈ inertSet p := by simpa using affine_mem h 0 n
 
-theorem one_mem_closure : 1 ∈ closure {m ∈ inertSet p | m.det = 1} := by
-  obtain ⟨n, h⟩ := nonempty_inertSet p
-  have d : Tendsto (fun t : ℚ_[p] => (1 + t • n).det) (𝓝 0) (𝓝 1) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
-  have c : Tendsto (fun t : ℚ_[p] => (1 + t • n) ^ 3) (𝓝 0) (𝓝 1) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
-  have b : Tendsto (fun t : ℚ_[p] => n + t • n ^ 2 + (t ^ 2 / 3) • n ^ 3) (𝓝 0) (𝓝 n) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
-  refine mem_closure_of_tendsto (b := 𝓝[≠] 0) (f := fun t : ℚ_[p] => (1 + t • n).det⁻¹ • (1 + t • n) ^ 3)
-    (by simpa using ((d.inv₀ one_ne_zero).smul c).mono_left nhdsWithin_le_nhds) (eventually_nhdsWithin_iff.2 ?_)
-  filter_upwards [d.eventually_ne one_ne_zero, b.eventually_mem (isOpen_inertSet.mem_nhds h)] with t d b (z : t ≠ 0)
-  refine ⟨smul_mem ?_ (inv_ne_zero d), by simp [d]⟩
-  convert affine_mem b 1 (mul_ne_zero three_ne_zero z) using 1
-  simp only [pow_succ, pow_zero, mul_add, add_mul, one_mul, mul_one, smul_mul_assoc, mul_smul_comm]; module
-
 theorem exists_add_mem {C : Set (M₃ ℚ_[p])} (c : IsCompact C) : ∃ m, ∀ a ∈ C, a + m ∈ inertSet p := by
   obtain ⟨n, h⟩ := nonempty_inertSet p
   have : ∀ᶠ t : ℚ_[p] in 𝓝 0, ∀ a ∈ C, t • a + n ∈ inertSet p := c.eventually_forall_of_forall_eventually fun a _ =>

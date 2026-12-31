@@ -10,9 +10,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topolog
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] {S : Surface Ω G P} {ι : Type} [Finite ι]
   {Φ : Type} [Group Φ] [TopologicalSpace Φ] {A B C N Q X Y Y' Z : Ω.Sub Unit} {U : Set Site} {σ τ : ℝ} {ψ : Profile G} {v : S.Var}
 
-theorem isWeight_acts (v : S.Var) (e : S.IsCell ψ) {A : Ω.Sub ι} (a : v.field A) (F : SubField Ω) : IsWeight F (v.acts ψ · A) :=
-  ⟨v.acts_bot e a, fun {Y Z} _ _ => by simpa [add_comm] using v.acts_le_add e a a Y Z, fun {Y Z} _ _ => by simpa using v.acts_sup_add_inf e a a Y Z⟩
-
 namespace Symmetries
 
 structure Cells (R : v.Symmetries Φ) (s : Finset Φ) (ψ : Profile G) : Prop where
@@ -20,8 +17,6 @@ structure Cells (R : v.Symmetries Φ) (s : Finset Φ) (ψ : Profile G) : Prop wh
   cell : ∀ φ ∈ s, S.IsCell ((R.scaling φ).app ψ)
 
 theorem shade_eq (R : v.Symmetries Φ) (s ψ τ A) : R.shade s ψ τ A = flag R.field (R.weight s ψ · A) ⊤ τ := by simp [shade, flag]
-
-theorem weight_nonneg (R : v.Symmetries Φ) (s ψ Y A) : 0 ≤ R.weight s ψ Y A := div_nonneg (sum_nonneg fun _ _ => v.acts_nonneg ..) (by simp)
 
 namespace Cells
 variable {R : v.Symmetries Φ} {s : Finset Φ} {φ : Φ} (e : R.Cells s ψ)
@@ -55,12 +50,6 @@ include e
 
 theorem weight_le {c} (h : ∀ φ ∈ s, v.acts ((R.scaling φ).app ψ) (R.act φ Y) (R.act φ A) ≤ c) : R.weight s ψ Y A ≤ c := e.weight_eq ▸ expect_le e.1 h
 
-theorem acts_le_weight (m : φ ∈ s) (Y A) : v.acts ((R.scaling φ).app ψ) (R.act φ Y) (R.act φ A) ≤ s.card * R.weight s ψ Y A := by
-  rw [weight, mul_div_cancel₀ _ (by simpa using e.1.ne_empty)]
-  exact single_le_sum (f := fun φ => v.acts _ (R.act φ Y) (R.act φ A)) (fun φ _ => v.acts_nonneg ((R.scaling φ).app ψ) ..) m
-
-theorem weight_const_right (c : R.const A) (y : R.field Y) : R.weight s ψ Y A = exc Y A := e.weight_eq ▸ e.cost.const_right c y
-
 variable (a : R.field A)
 include a
 
@@ -68,9 +57,6 @@ theorem isWeight : IsWeight R.field (R.weight s ψ · A) := e.weight_eq ▸ e.co
 
 theorem weight_le_add (b : R.field B) (y : R.field Y) (z : R.field Z) : R.weight s ψ Y A ≤ exc Y Z + R.weight s ψ Z B + exc B A :=
   e.weight_eq ▸ e.cost.le_add a b y z
-
-theorem weight_mono (b : R.field B) (y : R.field Y) (z : R.field Z) (l : Y ≤ Z) (k : B ≤ A) : R.weight s ψ Y A ≤ R.weight s ψ Z B :=
-  e.weight_eq ▸ e.cost.mono a b y z l k
 
 theorem weight_sup_add_inf (b : R.field B) (y : R.field Y) (z : R.field Z) :
     R.weight s ψ (Y ⊔ Z) (A ⊔ B) + R.weight s ψ (Y ⊓ Z) (A ⊓ B) ≤ R.weight s ψ Y A + R.weight s ψ Z B := e.weight_eq ▸ e.cost.sup_add_inf a b y z
@@ -85,15 +71,6 @@ theorem weight_mul (y : R.field Y) (n : R.const N) (c : R.field C) (oY : On U Y)
   simpa [a, y, c, R.le n] using v.acts_mul (e.2 φ m) (R.field_le (R.act.mem φ a)) (R.const_le (R.act_const φ n)) (R.field_le (R.act.mem φ c))
     ((R.act φ).on y oY) ((R.act φ).on a oA) ((R.act φ).on (R.le n) oN) ((R.act φ).on c oC)
 
-theorem weight_mul_const (y : R.field Y) (n : R.field N) (c : R.const C) (oY : On U Y) (oA : On U A) (oN : On Uᶜ N) (oC : On Uᶜ C) :
-    R.weight s ψ (Y ⊓ N) (A ⊔ C) = R.weight s ψ Y A * exc N C := by
-  rw [weight, weight, div_mul_eq_mul_div, sum_mul, sum_congr rfl fun φ m => ?_]
-  simpa [a, y, n, R.le c] using v.acts_mul_const (e.2 φ m) (R.field_le (R.act.mem φ a)) (R.const_le (R.act_const φ c))
-    ((R.act φ).on y oY) ((R.act φ).on a oA) ((R.act φ).on n oN) ((R.act φ).on (R.le c) oC)
-
-theorem weight_relImage_le {Θ : Ω.Sub (Unit ⊕ Unit)} (c : R.const Θ) (y : R.field Y) :
-    R.weight s ψ (Θ.relImage Y) (Θ.relImage A) ≤ R.weight s ψ Y A := e.weight_eq ▸ e.cost.relImage_le c a y
-
 theorem field_shade (τ) : R.field (R.shade s ψ τ A) := e.shade_eq ▸ e.cost.mem a τ
 theorem on_shade (o : On U A) (τ) : On U (R.shade s ψ τ A) := e.shade_eq ▸ e.cost.on a o τ
 
@@ -104,13 +81,9 @@ theorem shade_mono (b : R.field B) (l : A ≤ B) (t : σ ≤ τ) : R.shade s ψ 
 theorem monotone_shade : Monotone (R.shade s ψ · A) := e.shade_eq ▸ e.cost.monotone a
 theorem shade_of_one_le (t : 1 ≤ τ) : R.shade s ψ τ A = ⊤ := e.shade_eq ▸ e.cost.of_one_le a t
 
-theorem mul_excess_shade_le₂ (y : R.field Y) (τ) : τ * exc Y (R.shade s ψ τ A) ≤ R.weight s ψ Y A := R.shade_eq .. ▸ (e.isWeight a).mul_excess_flag_le y le_top τ
-
 theorem sub_le_mul_excess (y : R.field Y) (τ) : R.weight s ψ (R.shade s ψ τ A ⊔ Y) A - R.weight s ψ Y A ≤ τ * exc (R.shade s ψ τ A) Y :=
   R.shade_eq .. ▸ (e.isWeight a).sub_le_mul_excess y ⊤ τ
 
-theorem const_le_shade (c : R.const X) (l : X ≤ A) (t : 0 ≤ τ) : X ≤ R.shade s ψ τ A := e.shade_eq ▸ e.cost.const_le_shade a c l t
-theorem shade_le_const (c : R.const X) (l : A ≤ X) (t : τ < 1) : R.shade s ψ τ A ≤ X := e.shade_eq ▸ e.cost.shade_le_const a c l t
 theorem integral_rk_shade : ∫ τ in 0..1, rk (R.shade s ψ τ A) = rk A := e.shade_eq ▸ e.cost.integral_rk a
 theorem integral_excess_top_shade₂ : ∫ τ in 0..1, exc ⊤ (R.shade s ψ τ A) = exc ⊤ A := e.shade_eq ▸ e.cost.integral_excess_top_weightShade a
 
@@ -119,17 +92,6 @@ theorem integral_excess_shade_le (y : R.field Y) : ∫ τ in 0..1, exc Y (R.shad
 
 theorem integral_excess_shade_shade_le (b : R.field B) : ∫ τ in 0..1, exc (R.shade s ψ τ A) (R.shade s ψ τ B) ≤ exc A B :=
   e.shade_eq ▸ e.cost.integral_excess_weightShade_le a b
-
-theorem shade_perm (g τ) : R.shade s ψ τ (perm g A) = perm g (R.shade s ψ τ A) := e.shade_eq ▸ e.cost.shade_perm a g τ
-
-theorem shade_relImage {Θ : Ω.Sub (Unit ⊕ Unit)} {X' Z'} (c : R.const Θ) (i : GraphIso Θ X Z X' Z') (lo : X ≤ A) (hi : A ≤ Z) (t : τ ∈ Set.Ico 0 1) :
-    R.shade s ψ τ (Θ.relImage A) = Θ.relImage (R.shade s ψ τ A) := e.shade_eq ▸ e.cost.shade_relImage a c i lo hi t
-
-theorem shade_inf (c : R.const Q) (i : Indep A Q) (t : τ < 1) : R.shade s ψ τ (A ⊓ Q) = R.shade s ψ τ A ⊓ Q := by
-  simpa [e.shade_eq] using e.cost.shade_inf_pow a c i t
-
-theorem shade_sup (c : R.const Q) (i : Indep A Q) (t : 0 ≤ τ) : R.shade s ψ τ (A ⊔ Q) = R.shade s ψ τ A ⊔ Q := by
-  simpa [e.shade_eq] using e.cost.shade_sup_pow a c i t
 
 theorem monotone_act_shade (φ) : Monotone fun τ => R.act φ (R.shade s ψ τ A) :=
   fun _ _ l => (R.act φ).mono (e.field_shade a _) (e.field_shade a _) (e.monotone_shade a l)

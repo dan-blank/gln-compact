@@ -113,18 +113,8 @@ theorem cohomologyLength_eq_gradedHomologyLength_of_koszul (h : ∀ b > a + r, �
   exact (cohomologyLength_congr₂ (asIso ((c.axes.Q R).map ((c.axes.toCech R).app K))) a j).trans ((cohomologyLength_eq_of_saturated c (c.axes.saturated_cech K a)).trans
     (le_antisymm (((tri_cone f).le [] a j).1.trans (by rw [z j le_rfl, add_zero]; rfl)) (((tri_cone f).le_left [] a j).trans (by rw [z _ (by omega), zero_add]; rfl))))
 
-structure HasBoundedKoszulHomology (n b : ℕ) (m η : ℝ≥0) (K : GradedComplex 𝒜 R) : Prop where
-  low : ∀ a < 0, ∀ j, rl K a j = 0
-  amp (a j : ℤ) : n < |j| → kl (all c) K a j = 0
-  first (a j : ℤ) : a ≤ n → kl (all c) K a j ≤ m
-  rest (a j : ℤ) : n < a → a ≤ b → kl (all c) K a j ≤ η
-
 def Ends (n : ℕ) (K : GradedComplex 𝒜 R) : Prop := ∀ a > (n : ℤ), ∀ j, kl (all c) K a j = 0
 
 variable {c} {n k e : ℕ}
-
-theorem Ends.homologyLength_le_of_koszul_le {x} (h : Ends c k K) (low : ∀ a < 0, ∀ j, rl K a j = 0) (le : ∀ a, kl (all c) K a j ≤ x) (p : k ≤ a + r) (q : a ≤ e) :
-    ((c.axes.Q R).obj K).hl a j ≤ (e + 1) ^ (r + 1) * x :=
-  (cohomologyLength_eq_gradedHomologyLength_of_koszul c fun b _ _ _ => h b (by omega) _).trans_le (by simpa using gradedHomologyLength_le_pow_mul low (fun a _ => le a) q)
 
 end FormsAsCovers.Infinity.True.Inverse.Down

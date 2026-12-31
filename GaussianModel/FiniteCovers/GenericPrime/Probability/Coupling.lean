@@ -26,8 +26,4 @@ theorem exists_coupling (k k' : Ω → α) :
     congr 3; ext; simp
   · rw [e, filter_eq_empty_iff.2 fun x _ m => h ⟨x, m⟩]; simp
 
-theorem exists_coupling_of_le {k k' : Ω → α} {ε : ℝ} (p : 0 ≤ ε) (h : ∀ a, pr (k' · = a) ≤ pr (k · = a) + ε) :
-    ∃ γ : Equiv.Perm Ω, pr (fun x => k (γ x) ≠ k' x) ≤ Fintype.card α * ε :=
-  (exists_coupling k k').imp fun _ l => l.trans ((sum_le_sum fun a _ => max_le (sub_le_iff_le_add'.2 (h a)) p).trans (by simp))
-
 end FiniteCoverTheory.Generic

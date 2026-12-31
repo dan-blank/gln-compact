@@ -31,19 +31,6 @@ theorem mem_of_rows (h : Rows S.P X) (a) : S.P (rowAt a X) :=
   Box.induction (P := fun a => S.P (rowAt a X)) 0 h (fun i a p q => mem₃ _ (row_koszul i a X) q (mem₂ _ (.biprod ..) p p))
     (fun i a p q => mem₁ _ (row_koszul i a X) (mem₂ _ (.biprod ..) p p) q) a
 
-theorem exists_mass_row_le (a : Fin r → ℤ) : ∃ C ≥ 0, ∀ {R : Type} [Ring R] [BigLength R] (S : Stable (Val R)) (X),
-    (∀ a, S.P (rowAt (r := r) a X)) → S.mass (rowAt a X) ≤ C * total S X := by
-  induction a using Box.induction (c := 0) with
-  | base a m => exact ⟨1, zero_le_one, fun S X _ => by simpa [total] using single_le_sum (f := fun a => S.mass (rowAt a X)) (by simp) m⟩
-  | add i a p q =>
-    obtain ⟨⟨C, _, p⟩, C', _, q⟩ := And.intro p q
-    exact ⟨2 * C + C', by linarith, fun S X h => by
-      linarith [p S X h, q S X h, S.mass_le₂ (.biprod ..) (h a) (h a), S.mass_le₃ (row_koszul i a X) (h _) (mem₂ _ (.biprod ..) (h a) (h a))]⟩
-  | sub i a p q =>
-    obtain ⟨⟨C, _, p⟩, C', _, q⟩ := And.intro p q
-    exact ⟨2 * C + C', by linarith, fun S X h => by
-      linarith [p S X h, q S X h, S.mass_le₂ (.biprod ..) (h a) (h a), S.mass_le₁ (row_koszul i a X) (mem₂ _ (.biprod ..) (h a) (h a)) (h _)]⟩
-
 theorem eventually_charge (I : Finset (Fin r)) (z) {δ : ℝ} (p : 0 < δ) :
     ∀ᶠ z' in nhds z, ∀ X, ‖charge S I z X - charge S I z' X‖ ≤ δ * total S X := by
   filter_upwards [(RamanujanBound.Lines.box r 0).eventually_all.2 fun a _ => Metric.tendsto_nhds.1 ((continuous_weight I a).tendsto z) δ p] with z' h X

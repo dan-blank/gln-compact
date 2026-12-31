@@ -186,9 +186,5 @@ theorem Moderate.tendsto_twist {r} (y : V.Moderate x P Y r) (d : V.Lifts x D) (h
   exact d.tendsto_twist_general (l := (⊤ : Filter Unit)) (Q := (d.fits.q Y · (P.v j))) (.of_forall fun _ => ⟨rfl, (mix_C.1 y.price.mem).2.1, h⟩)
     ((y.eventually_hasFiniteSectionDegree d j).mono fun a k t => by simpa [ev] using k t) (by simpa [← (h v').2, ev] using y.tendsto_increment d j) t
 
-theorem Lifts.tendsto_twist (d : V.Lifts x D) (y : (V.mix ι P).Bounded Y) (h : ∀ u, V.Fin (p u) Y ∧ V.deg (p u) Y = g u) {j : σ} (ex : p x' = x) (ev : p v' = P.v j)
-    (t : c.spectrum.N) : Tendsto (fun a => d.fits.q Y a (P.v j) t - d.fits.q Y a (P.v j) 0) atTop (𝓝 (-2 * ⟪g.kappa x' v', t⟫ - rk Y * ‖t‖ ^ 2)) :=
-  (Moderate.of_bounded y (ex ▸ (h x').1)).exists.elim fun _ y => y.tendsto_twist d h ex ev t
-
 end Vars
 end GaussianFoundations.Points.Construction

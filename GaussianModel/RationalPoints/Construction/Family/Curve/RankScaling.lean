@@ -26,19 +26,6 @@ section
 variable [Tensor L] [Siteless k L]
 
 variable (k ι) in
-theorem scales_tens {Q' Q : L.Sub κ} (l : Q' ≤ Q) :
-    Scales k (fun N : L.Sub ι => Indep N Q' ∧ Indep N Q) (fun N => Q'.right ι ⊔ N.tens Q) (rk Q - rk Q') := by
-  refine ⟨Nat.card ι * rk Q', fun σ β _ _ f N h inj => ?_⟩
-  have i : Indep (Lin.Sub.pi N) Q := Class.pi (Apart Q) fun s => (h s).2
-  have i' : Indep (Lin.Sub.pi N) Q' := Class.pi (Apart Q') fun s => (h s).1
-  have e : (Lin.Sub.pi fun s => Q'.right ι ⊔ (N s).tens Q) = (Q'.right _ ⊔ (Lin.Sub.pi N).tens Q).reindex (.prodAssoc ..) := by
-    rw [reindex_eq_map, Lin.Sub.map_sup, ← reindex_eq_map, ← reindex_eq_map, pi_sup]; congr 1 <;> ext <;> simp [forall_and, forall_comm (α := σ) (β := κ)]
-  have le := (scalarComap_mono _ (pi_mono fun s => sup_le (b := (N s).tens Q) (right_mono l) inf_le_right)).trans (kcomap_right_le inj (Q.right ι))
-  trans rk ((Q'.right _ ⊔ ((Lin.Sub.pi N).scalarComap (kroneckerOneRight ι f)).tens Q).reindex (.prodAssoc ..))
-  · rw [← inf_eq_left.2 le, ← layer_tens_kcomap i' l, e]; congr 1; ext; simp
-  · rw [rk_reindex, rk_layer_tens (Class.kcomap (Apart Q) i) (Class.kcomap (Apart Q') i') l]; simp; ring
-
-variable (k ι) in
 theorem scales_pow {Q' Q : L.Sub Unit} (l : Q' ≤ Q) :
     Scales k (fun N : L.Sub ι => Indep N Q' ∧ Indep N Q) (fun N => Q'.pow ι ⊔ N ⊓ Q.pow ι) (rk Q - rk Q') := by
   refine ⟨Nat.card ι * rk Q', fun σ β _ _ f N h inj => ?_⟩

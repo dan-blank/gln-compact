@@ -144,9 +144,6 @@ theorem excess_bigFibre_eq_sum (K k Z) : exc (g + L.up (K + k)) ↓(L.big K k Z)
   rw [e, ← big_sup, h.excess_top_big_eq_sum, (h.mono le_sup_right).excess_top_big_eq_sum, ← sum_sub_distrib]
   exact sum_congr rfl fun _ _ => (e ..).symm
 
-theorem gap_big (z : L.Over g Z) (K k) : gap (g + L.up (K + k)) ↓(L.big K k Z) ↓(L.big K k N) = ∑ j ∈ range (K + 1), gap g ↓(Z j) ↓(N j) := by
-  simp only [gap, h.excess_bigFibre_eq_sum, z.excess_bigFibre_eq_sum, sum_add_distrib]
-
 variable (lin : ∀ j, IsLinear g (N j))
 include lin
 

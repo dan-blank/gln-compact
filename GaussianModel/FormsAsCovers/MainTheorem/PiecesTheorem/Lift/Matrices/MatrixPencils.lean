@@ -21,11 +21,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {P K L ι γ δ α β : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} [OpField K] [OpField L] [Fintype ι] [Fintype γ] [Fintype δ]
   [Fintype α] [Fintype β] {n : Deg H → ℕ} {z W h a b g g' : Deg H} {s : X.self.Ring}
 
-theorem rank_matrix_le {C : Type*} [Category C] [Abelian C] [SemiLength C] {A A' : α → C} {B B' : β → C} {f : ∀ i j, A i ⟶ B j} {g : ∀ i j, A' i ⟶ B' j} (u : ∀ i, A' i ⟶ A i)
-    (v : ∀ j, B j ⟶ B' j) (e : ∀ i j, u i ≫ f i j ≫ v j = g i j) : RamanujanBound.rank (biproduct.matrix g) ≤ RamanujanBound.rank (biproduct.matrix f) := by
-  refine (congrArg _ (biproduct.hom_ext' _ _ fun i => biproduct.hom_ext _ _ fun j => ?_)).trans_le (rank_comp_comp_le (biproduct.map u) (biproduct.matrix f) (biproduct.map v))
-  simp [e]
-
 theorem act_component {G B S : Type} {C : Type*} [Category C] [Preadditive C] [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]
     (M : GrMod 𝒜 C) (a b x) : M.act a b x = M.act a b (DirectSum.decompose 𝒜 x (b - a)) := by
   refine DirectSum.Decomposition.inductionOn 𝒜 (by simp) (fun {g} x => ?_) (fun _ _ p q => by simp [p, q]) x

@@ -9,9 +9,6 @@ variable {α : Type*} [Lattice α] [OrderBot α] [RankLattice α] {K N K' N' : �
 
 def overlap (K N K' N' : α) : ℝ := rk (K ⊓ K') - rk (N ⊓ K' ⊔ K ⊓ N')
 
-theorem overlap_comm : overlap K N K' N' = overlap K' N' K N := by
-  rw [overlap, overlap, inf_comm K, sup_comm, inf_comm K, inf_comm N]
-
 theorem overlap_eq (h : N ≤ K) (h' : N' ≤ K') :
     overlap K N K' N' = rk (K ⊓ K') - rk (K ⊓ N') - (rk (N ⊓ K') - rk (N ⊓ N')) := by
   have := rk_sup_add_inf (N ⊓ K') (K ⊓ N')

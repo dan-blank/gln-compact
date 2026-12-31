@@ -31,10 +31,6 @@ theorem map_smul_eq (γ : SL(2, ℤ)) (z : ℍ) : γ.map (Int.castRingHom ℝ) �
 def peak (z : ℍ) : ℝ := ((ModularGroup.exists_max_im z).choose • z).im
 
 theorem le_peak (γ : SL(2, ℤ)) (z : ℍ) : (γ • z).im ≤ peak z := (ModularGroup.exists_max_im z).choose_spec γ
-theorem peak_smul (γ : SL(2, ℤ)) (z : ℍ) : peak (γ • z) = peak z := by
-  have (γ : SL(2, ℤ)) (z : ℍ) : peak (γ • z) ≤ peak z := by rw [peak, ← mul_smul]; apply le_peak
-  exact (this γ z).antisymm (by simpa only [inv_smul_smul] using this γ⁻¹ (γ • z))
-
 theorem continuous_peak : Continuous peak := by
   have : LipschitzWith 1 fun z => Real.log (peak z) := .of_le_add fun z w => by
     obtain ⟨γ, e⟩ : ∃ γ : SL(2, ℤ), peak z = (γ • z).im := ⟨_, rfl⟩
@@ -102,10 +98,6 @@ theorem continuous_alt : Continuous (alt (ℓ := ℓ)) := by
 theorem alt_mul (g) {γ} (h : γ ∈ Γv ℓ 0) : alt (g * γ) = alt g := by
   obtain ⟨u, a, r, δ, b, rfl⟩ := AdelicHaarMeasure.exists_eq g
   rw [mul_assoc, alt_eq a r b, alt_eq a r (mul_mem b h)]
-
-theorem alt_out (g : G ℓ) : alt (g : G ℓ ⧸ Γe ℓ).out = alt g := by
-  obtain ⟨γ, e⟩ := QuotientGroup.mk_out_eq_mul (Γe ℓ) g
-  rw [e, alt_mul g (Γe_le false γ.2)]
 
 theorem alt_real {u} (h : u ∈ U ℓ 1) {r : SL(2, ℝ)} (l : 1 ≤ (r⁻¹ • UpperHalfPlane.I).im) : alt (u * real r) = (r⁻¹ • UpperHalfPlane.I).im := by
   rw [← mul_one (u * _), alt_eq h r (one_mem _), peak_eq l, max_eq_left l]

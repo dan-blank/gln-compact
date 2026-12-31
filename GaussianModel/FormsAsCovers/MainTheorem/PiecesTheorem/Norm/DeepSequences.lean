@@ -23,10 +23,6 @@ variable (Y) in
 theorem exists_injective (n : g ∈ (Y.all.rich H).nef) : ∃ z ∈ injective Y H, z ∈ Y.all.deg H g :=
   let ⟨_, mem, u⟩ := Y.exists_central (U := g.1) (by exact n); ⟨_, ⟨_, _, mem, u, rfl⟩, of_mem ..⟩
 
-theorem Holds.sees (o : Holds (X := X) h k r) (e : κ.U = injective Y H) : Sees (r • k) h κ 0 := fun n _ =>
-  let ⟨z, i, m⟩ := exists_injective Y ((Y.all.rich H).nef.smul_mem (show 0 ≤ (n : ℝ)⁻¹ by positivity) o.rest)
-  ⟨z, m, fun _ j _ => e ▸ ⟨mul_mem_injective i j, mul_mem_injective j i⟩⟩
-
 theorem Sees.thin_le (s : Sees (r • k) h κ n₀) (o : Holds (X := X) h k r) {n : ℕ} (big : max n₀ 2 ≤ n) (l : Dom (Y.all.rich H) (((n : ℝ)⁻¹ * r) • k) g) :
     thin (injective Y H) h g E ≤ (1 + cost d 1) ^ 2 * thin κ.U h ((n : ℝ)⁻¹ • h) E := by
   obtain ⟨z, m, mul⟩ := s n (le_of_max_le_left big)

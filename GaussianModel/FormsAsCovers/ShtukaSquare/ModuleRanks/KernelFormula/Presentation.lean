@@ -22,9 +22,6 @@ structure Presents (u : R) (X : Set (ℝ × R)) (T D T' : ℝ) : Prop extends S.
 
 variable {S}
 
-theorem len_eq : S.len t = Y.G (⨆ l, ⨆ c, Y.im (S.a l c) t) (Y.ideal S.B (S.w + t)) := by
-  rw [len, A, ideal_union, Y.G.sup_self, ideal_eq, iSup_range, iSup_sigma]; simp only [add_sub_cancel_left]
-
 theorem spans_iff (mem : u ∈ secs Y.toSpace S.A S.w) :
     S.len T ≤ exc Y.toSpace S.B S.w u T ↔ ∀ m ∈ secs Y.toSpace S.A S.w, Y.G (Y.im m T) (Y.im u T ⊔ Y.ideal S.B (S.w + T)) = 0 := by
   have sub {m} (k : m ∈ secs Y.toSpace S.A S.w) : Y.im m T ≤ cl Y.toSpace S.A (S.w + T) := Y.times_le.2 (k.2 (t := T))

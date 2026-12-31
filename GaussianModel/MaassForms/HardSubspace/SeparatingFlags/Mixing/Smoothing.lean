@@ -14,20 +14,8 @@ namespace Gentle
 variable {T : GaussianFoundations.Flag A → GaussianFoundations.Flag A} (h : Gentle T) (F G : GaussianFoundations.Flag A)
 include h
 
-theorem posPart_le (a : ℝ) : ∫ p, max (p.1 - p.2 - a) 0 ∂joint (T F) (T G) ≤ ∫ p, max (p.1 - p.2 - a) 0 ∂joint F G := by
-  have e (F G : GaussianFoundations.Flag A) : ∫ p, max (p.1 - p.2 - a) 0 ∂joint F G = (F.shift (-a) ⊔ G).mean - G.mean :=
-    (integrates_excess_shift F G a).unique (integrates_rk_sub ..) (by simp [exc])
-  rw [e, e, ← h.shift, h.mean, ← h.mean (F.shift _ ⊔ G)]; gcongr; exact h.mono.le_map_sup _ _
-
 theorem dist_le : dist (T F) (T G) ≤ dist F G := by
   rw [dist_eq_inf, dist_eq_inf, h.mean, h.mean, ← h.mean (F ⊓ G)]; gcongr; exact h.mono.map_inf_le _ _
-
-theorem d2_le : d2 (T F) (T G) ≤ d2 F G := by
-  have a := integral_sq_eq (by fun_prop) (memLp_sub (T F) (T G))
-  have b := integral_sq_eq (by fun_prop) (memLp_sub F G)
-  rw [d2, d2, a.2, b.2]; gcongr √(2 * ?_)
-  refine integral_mono a.1 b.1 fun a => add_le_add (h.posPart_le F G a) ?_
-  simpa [integral_swap F G, integral_swap (T F) (T G)] using h.posPart_le G F a
 
 end Gentle
 
@@ -91,23 +79,6 @@ theorem law_T (p : 0 ≤ w) : (T g w F).law = (joint F (F.map g)).map fun p => m
   simp only [shift_zero, add_zero] at this
   rw [T, law_sup_shift_inf_shift _ _ (by positivity), this, Measure.map_map (by fun_prop) (by fun_prop)]; rfl
 
-theorem map_T (e : Embeds f) (c : ∀ a, f (g a) = g' (f a)) : (T g w F).map f = T g' w (F.map f) := by
-  obtain ⟨⟨_, s⟩, i⟩ := e
-  rw [T, T, show (F.map f).map g' = (F.map g).map f by ext; simp [c], ← s.map_add fun _ _ => i .., ← Flag.map_smul]
-  ext; simp only [map_apply, Flag.inf_apply, Flag.sup_apply, shift_apply, i, s.sup (i ..)]
-
-variable {F} in
-theorem T_eq (p : 0 ≤ w) (e : F.map g = F) : T g w F = F := by
-  rw [T, e, add_self, Flag.smul_smul _ (by simp) (by simp), inv_mul_cancel₀ two_ne_zero, Flag.one_smul, sup_of_le_left, inf_of_le_left (F.le_shift (by positivity))]
-  intro t; simp only [shift_apply]; exact F.step_le (by linarith)
-
-theorem squares (p : 0 ≤ w) (s t : ℝ) : 2 * w * (s - min s (2⁻¹ * (s + t) + w / 2)) + 2 * w * (t - min t (2⁻¹ * (t + s) + w / 2)) ≤
-    s ^ 2 - min (max s (2⁻¹ * (s + t) - w / 2)) (2⁻¹ * (s + t) + w / 2) ^ 2 + (t ^ 2 - min (max t (2⁻¹ * (t + s) - w / 2)) (2⁻¹ * (t + s) + w / 2) ^ 2) := by
-  wlog l : t ≤ s; · linarith [this p t s (le_of_not_ge l)]
-  obtain h | h := le_total s (t + w)
-  · rw [max_eq_left, max_eq_left, min_eq_left, min_eq_left] <;> linarith
-  · rw [max_eq_left, max_eq_right, min_eq_right, min_eq_left, min_eq_left] <;> linarith [sq_nonneg (s - t - w)]
-
 namespace Reflects
 variable (h : Reflects g) (p : 0 ≤ w)
 include h p
@@ -124,23 +95,6 @@ theorem gentle : Gentle (T g w) where
     rw [T, T, map_shift, shift_add, add_shift, shift_shift, smul_shift _ (by simp)]
     ext; simp only [Flag.inf_apply, Flag.sup_apply, shift_apply]; ring_nf
 
-theorem map_T_le : (T g w F).map g ≤ (T g w F).shift w := by
-  refine (map_mono g inf_le_right).trans ?_
-  rw [map_shift, Flag.map_smul, h.map_add, h.map_map, add_comm]
-  intro t; simp only [T, Flag.inf_apply, Flag.sup_apply, shift_apply]
-  exact le_inf (le_sup_of_le_right (step_le _ (by linarith))) (step_le _ (by linarith))
-
-theorem dist_T_le : w * dist F (T g w F) ≤ ‖F‖ ^ 2 - ‖T g w F‖ ^ 2 := by
-  have ⟨_, i, e⟩ := moments (law_T (g := g) F p)
-  have ⟨⟨j, a⟩, k, b⟩ := moments (joint_fst F (F.map g)).symm
-  have : (F ⊓ T g w F).law = (joint F (F.map g)).map fun p => min p.1 (2⁻¹ * (p.1 + p.2) + w / 2) := by
-    rw [T, ← inf_assoc, inf_sup_self, law_inf, joint_mid, Measure.map_map (by fun_prop) (by fun_prop)]; rfl
-  have ⟨⟨l, c⟩, _⟩ := moments this
-  have := h.integral_le ((j.sub l).const_mul (2 * w)) (k.sub i) fun s t => by
-    simpa only [Pi.sub_apply] using squares p s t
-  rw [integral_const_mul, integral_sub' j l, integral_sub' k i] at this
-  rw [dist_eq_inf, (h.gentle p).mean, a, b, c, e]; linarith
-
 end Reflects
 
 variable {σ ι : Type*} {g : σ → Map A A} {g' : σ → Map B B} (l : List σ)
@@ -150,56 +104,7 @@ def smooth (g : σ → Map A A) (w : ℝ) (l : List σ) (F : GaussianFoundations
 @[simp] theorem smooth_nil : smooth g w [] F = F := rfl
 @[simp] theorem smooth_cons (s) : smooth g w (s :: l) F = T (g s) w (smooth g w l F) := rfl
 
-theorem map_smooth (e : Embeds f) (c : ∀ s a, f (g s a) = g' s (f a)) : (smooth g w l F).map f = smooth g' w l (F.map f) := by
-  induction l <;> simp [map_T _ e (c _), *]
-
-variable {F l} in
-theorem smooth_eq (p : 0 ≤ w) (e : ∀ s ∈ l, F.map (g s) = F) : smooth g w l F = F := by
-  induction l <;> simp_all [T_eq]
-
-variable {F} in
-theorem smooth_in {P : A → Prop} (h : IsLat P) (c : IsClosed {a | P a}) (k : ∀ s a, P a → P (g s a)) (m : F.In P) : (smooth g w l F).In P := by
-  induction l with
-  | nil => exact m
-  | cons s l m =>
-    have := (m.add (z := (smooth g w l F).map (g s)) (fun t => k s _ (m t)) h c).smul h 2⁻¹
-    exact (m.sup (this.shift _) h).inf (this.shift _) h
-
 variable (h : ∀ s, Reflects (g s)) (p : 0 ≤ w)
 include h p
-
-theorem gentle_smooth : Gentle (smooth g w l) := by
-  induction l with
-  | nil => exact ⟨monotone_id, by simp, by simp⟩
-  | cons s l a => have b := (h s).gentle p; exact ⟨b.mono.comp a.mono, by simp [a.mean, b.mean], by simp [a.shift, b.shift]⟩
-
-variable {F} in
-theorem lawSupportedIn_smooth {a b : ℝ} (s : F.LawSupportedIn (Icc a b)) : (smooth g w l F).LawSupportedIn (Icc a b) := by
-  have e (F : GaussianFoundations.Flag A) : F.LawSupportedIn (Icc a b) ↔ const a ≤ F ∧ F ≤ const b := by
-    simp only [lawSupportedIn_Icc_iff, Flag.le_def, const_apply]
-    refine and_congr ⟨fun e t => ?_, fun h => by simpa using h a⟩ (forall_congr' fun t => by split_ifs with l <;> simp [l, ← not_le])
-    split_ifs with l; exacts [e ▸ F.step_le l, bot_le]
-  rw [e] at s ⊢
-  rw [← smooth_eq (g := g) (l := l) (F := const a) p (by simp), ← smooth_eq (g := g) (l := l) (F := const b) p (by simp)]
-  exact s.imp ((gentle_smooth l h p).mono ·) ((gentle_smooth l h p).mono ·)
-
-variable {l} in
-theorem map_smooth_le (c : ∀ s t a, g s (g t a) = g t (g s a)) {s} (m : s ∈ l) : (smooth g w l F).map (g s) ≤ (smooth g w l F).shift w := by
-  induction m with
-  | head => exact (h s).map_T_le _ p
-  | tail t _ ih => rw [smooth_cons, map_T _ (h s).embeds (c s t), ← ((h t).gentle p).shift]; exact ((h t).gentle p).mono ih
-
-theorem sum_dist_le [Fintype ι] [DecidableEq ι] (slot : σ → ι) :
-    w * ∑ i, dist (smooth g w l F) (smooth g w (l.filter (slot · ≠ i)) F) ≤ ‖F‖ ^ 2 - ‖smooth g w l F‖ ^ 2 := by
-  induction l with
-  | nil => simp
-  | cons s l ih =>
-    have (i : ι) : dist (smooth g w (s :: l) F) (smooth g w ((s :: l).filter (slot · ≠ i)) F) ≤
-        (if slot s = i then dist (smooth g w l F) (smooth g w (s :: l) F) else 0) + dist (smooth g w l F) (smooth g w (l.filter (slot · ≠ i)) F) := by
-      split_ifs with e
-      · simpa [e] using dist_triangle_left ..
-      · simpa [e] using ((h s).gentle p).dist_le ..
-    grw [Finset.sum_le_sum fun i _ => this i, Finset.sum_add_distrib, Fintype.sum_ite_eq, smooth_cons]
-    linarith [(h s).dist_T_le (smooth g w l F) p]
 
 end Maass.HardSubspace₂.SeparatingFlags₂.Mixing

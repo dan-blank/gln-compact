@@ -121,7 +121,6 @@ theorem emb_base (X : L.Sub ι) : ∃ f, d.emb (j X) = perm f X := by
 def constants : SubField Ω := ⟨Neutral.preimage d.emb.toHom, closed_neutral.preimage d.emb, fun g X h => by
   obtain ⟨f, e⟩ := d.emb_perm g X; simpa [e] using h⟩
 
-theorem constants_base {X : L.Sub ι} : d.constants (j X) ↔ Neutral X := by obtain ⟨f, e⟩ := d.emb_base X; simp [constants, e]
 theorem constants_off (h : On Tᶜ X) : d.constants X ↔ Neutral (d.av X) := by obtain ⟨f, e⟩ := d.emb_off h; simp [constants, e]
 
 private theorem same {X Y : L.Sub ι} (h : ∃ f, Y = perm f X) : (Bdl Y ↔ Bdl X) ∧ (Bdl X → ht Y = ht X) ∧ ∀ D, vol D Y = vol D X := by

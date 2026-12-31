@@ -44,11 +44,6 @@ theorem ae_forall_of_isClosed {α : Sort*} {s : Set L.Place} {P : α → L.Place
   filter_upwards [e] with v k hv i
   exact closure_minimal (fun v h => h.2.2 (h.2.1.2 h.1)) (c i) ((Measure.dense_of_ae (e.and (h i))).open_subset_closure_inter o (k.1 hv))
 
-theorem measure_inter_iUnion_null {α : Sort*} {s : Set L.Place} {U : α → Set L.Place} (m : MeasurableSet s) (o : ∀ i, IsOpen (U i))
-    (h : ∀ i, volume (s ∩ U i) = 0) : volume (s ∩ ⋃ i, U i) = 0 := by
-  simp only [measure_eq_zero_iff_ae_notMem, mem_inter_iff, not_and, mem_iUnion, not_exists] at h ⊢
-  exact ae_forall_of_isClosed m (fun i => (o i).isClosed_compl) h
-
 end
 
 variable [Places L] {F : L.Sheaf ι} {G : L.Sheaf κ} {X : L.Sub ι} {Y : L.Sub κ}

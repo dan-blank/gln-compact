@@ -131,23 +131,4 @@ theorem Pt.measure_ext_min [HasConst R] [μ.Regular] [ν.Regular]
   have k := (measurable_basic b).stronglyMeasurable
   rw [integral_trim tails_le k, this, ← integral_trim tails_le k]
 
-theorem Pt.isKernel_min {α : Type*} [HasConst R] [TopologicalSpace α] {κ : α → Measure (Pt R)} (r : ∀ i, (κ i).Regular)
-    (b : ∃ C : NNReal, ∀ i, κ i univ ≤ C) (h : ∀ a (s : ℝ), 0 < s → Baire fun i => ∫⁻ x, min (x.len a) (.ofReal s) ∂κ i) : IsKernel κ := by
-  let _ := baire α
-  have e := tails_induction (P := fun V => Baire fun i => κ i V)
-    (fun a => by
-      simp only [tail_eq _ (measurable_len a)]
-      exact .iSup fun q => .iSup fun p => ((h a _ (add_pos one_pos p)).sub (h a 1 one_pos)).div_const _)
-    fun V W e t => measurable_of_tendsto_metrizable e (tendsto_pi_nhds.2 fun i => t (κ i))
-  have e (L) : Baire fun i => (κ i).trim tails_le (tails L) := by
-    simpa only [trim_measurableSet_eq tails_le (.basic _ (mem_range_self L))] using e L
-  have : Measurable fun i => (κ i).trim tails_le := @Measurable.measure_of_isPiSystem α (Pt R) _ (.generateFrom (range tails))
-    (fun i => (κ i).trim tails_le) (fun i => isFiniteMeasure_trim _) _ rfl isPiSystem_tails (forall_mem_range.2 e) (by simpa [tails] using e [])
-  refine isKernel r b fun u b => ?_
-  have k := ENNReal.measurable_ofReal.comp (measurable_basic b)
-  have e (i) : ∫ x, u x ∂κ i = (∫⁻ x, (ENNReal.ofReal ∘ u) x ∂(κ i).trim tails_le).toReal := by
-    rw [lintegral_trim _ k]; exact integral_eq_lintegral_of_nonneg_ae (.of_forall b.nonneg) b.continuous.aestronglyMeasurable
-  simp only [e]
-  exact ((Measure.measurable_lintegral k).comp this).ennreal_toReal
-
 end QuaternionForms

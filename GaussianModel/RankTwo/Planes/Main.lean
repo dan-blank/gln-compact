@@ -1,5 +1,7 @@
 import GaussianModel.RankTwo.Planes.Markings.Main
-import GaussianModel.RankTwo.Planes.Codes.Main
+import GaussianModel.RankTwo.Planes.Codes.Alphabet
+import GaussianModel.RankTwo.Planes.PascalLattice.Basic
+import GaussianModel.RankTwo.Planes.PascalLattice.Heights
 import GaussianModel.RankTwo.Planes.BoundedLines.Main
 import GaussianModel.RankTwo.Planes.Words.Main
 import GaussianModel.RankTwo.Planes.States.FaithfulCoordinate

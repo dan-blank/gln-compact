@@ -85,40 +85,5 @@ theorem exists_least (const : constants L ≤ E) (scale : ϖ.HasScale E) {d : A 
   rw [← sub_le_iff_le_add']
   exact ((le_div_iff₀ ((half_pos p).trans_le l)).2 (by linarith)).trans (div_le_div_of_nonneg_left pos.le (half_pos p) l)
 
-theorem langton (const : constants L ≤ E) (scale : ϖ.HasScale E) (fin : ∀ φ ∈ autOver E.toClass, Tendsto (ϖ.r · φ.1) atTop (𝓝 1))
-    {K : A → J → L.Sub Unit} (m : ∀ a j, E (K a j)) (dec : ∀ a, Finset.univ.sup (K a) = ⊤ ∧ ∑ j, rk (K a j) = 1) {η : ℝ} (pos : 0 < η)
-    {k : Lin} [Tensor k] {𝒰 : Ultrafilter ℕ} (u : ↑𝒰 ≤ (atTop : Filter ℕ)) {x : Galois.Point (FieldUltrapower 𝒰 L) k} (r : ϖ.depths.IsReduction (𝓝[>] 0) x) :
-    ∃ Θ : ℕ → Aut L, (∀ n, Θ n ∈ autOver E.toClass) ∧ ∀ X, E.upow 𝒰 X →
-      Fintype.card A * (1 - rk X - η) ≤ ∑ a, ∑ j, exc (x (ulim 𝒰 fun n => (Θ n).1.image (K a j))) (x X) := by
-  choose d c e using fun a => exists_splitting (v := v) (fun j => rk_nonneg (K a j)) (dec a).2
-  obtain ⟨δ, p, small⟩ := exists_pos_mul_lt pos (Fintype.card J)
-  have (a : A) : ∃ ψ ∈ autOver E.toClass ⊓ ϖ.bounded, ∀ j, exc (ψ.1.image (d a j).range) (K a j) ≤ δ := by
-    obtain ⟨φ, m, h⟩ := exists_isSum v const (c a) (m a) (e a · |>.symm) fun X l => top_unique ((dec a).1.ge.trans (by simpa))
-    obtain ⟨s, l, z⟩ := (((fin φ m).eventually_const_lt (sub_lt_self 1 p)).and (eventually_ge_atTop 0)).exists
-    refine (exists_bounded_near const m h.pol z).imp fun ψ k => ⟨k.1, fun j => ?_⟩
-    rw [← h.range j, Lin.Map.mul_eq_comp, Lin.Map.range.eq_1 (.comp ..), Lin.Map.image_comp]
-    grw [Lin.Map.excess_image_le_rk_sub, Lin.Map.image_mono _ le_top, k.2]; linarith
-  choose ψ b near using this
-  choose Θ mΘ least using fun n : ℕ => exists_least const scale c b (Nat.one_div_pos_of_nat (n := n))
-  refine ⟨Θ, (mΘ · |>.1), ?_⟩
-  rintro _ ⟨X, _, mX, rfl⟩
-  choose q mq i using fun n => exists_proj v (.of_le const) (mX n)
-  choose f value t using fun a j => r.tendsto_image (f := fun n => 1 - q n) (fun n => pol_one_sub (i n).pol) fun n => (Θ n).1.image (K a j)
-  have le (a j) : x (ulim 𝒰 X) ≤ (f a j).ker := by
-    simpa using x.le_preimage (value a j) (Y := ⊥) (by
-      simpa using ultralimit_mono₄ (𝒰 := 𝒰) (X := X) (Y := fun n => (1 - q n).ker) (.of_forall fun n _ m => by simp [(i n).fix m]))
-  refine le_trans (ge_of_tendsto (tendsto_finsetSum _ fun a _ => tendsto_finsetSum _ fun j _ => t a j) (eventually_nhdsWithin_of_forall fun s z => ?_))
-    (Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun j _ => (Lin.Map.rk_image ..).trans_le (excess_mono₃ le_rfl (le a j)))
-  refine (le_of_tendsto_of_tendsto' ((((tendsto_rk_ultralimit 𝒰 X).const_sub 1).sub_const η).const_mul _)
-    ((tendsto_finsetSum .univ fun a _ => tendsto_finsetSum .univ fun j _ => Remote.tendsto_limUnder_of_mem
-      (u := fun n => ϖ.rOn s ((Θ n).1.image (K a j)) (1 - q n)) fun n => ⟨ϖ.r_nonneg .., ϖ.r_le_card ..⟩).add
-      ((tendsto_one_div_add_atTop_nhds_zero_nat.mono_left u).div_const (s / 2))) fun n => ?_).trans_eq (by simp)
-  have move (a j) := (ϖ.rankOn_le_add_excess s _ (1 - q n) _).trans (add_le_add_right (((Θ n).1.excess_image_le₄ ..).trans (near a j)) _)
-  have := least n s z (1 - q n) (pol_one_sub (i n).pol) (.sub .one (mq n)) (by ext1; simp [(i n).fix ((i n).mem _)])
-  grw [Finset.sum_le_sum fun a _ => Finset.sum_le_sum fun j _ => move a j] at this
-  have rank : 1 - rk (X n) ≤ rk (1 - q n).range := by simpa [(i n).range] using (1 - q n).rk_image_add_le (q n) ⊤
-  simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at this
-  nlinarith [Nat.cast_nonneg (α := ℝ) (Fintype.card A)]
-
 end
 end Maass.Reduction.ValuationRanks.Valuations

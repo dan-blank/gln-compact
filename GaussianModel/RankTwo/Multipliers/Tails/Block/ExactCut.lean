@@ -31,8 +31,6 @@ theorem quot_size (h : IsQuot Q X) : Q.size = X.size := by obtain ⟨_, _, _, -,
 
 theorem exc_le_exc_of_inf_le_of_le {B D : Ω.Sub Unit} (l : N ⊓ A ≤ B) (d : D ≤ N) : exc D B ≤ exc D A := by rw [← Hulls.excess_inf_right_of_le₂ (b := A) d]; gcongr
 
-theorem quot_rank (h : IsQuot Q X) : Q.rank ≤ X.rank := by obtain ⟨_, _, _, l, rfl, rfl⟩ := h; simpa using exc_le_exc_of_inf_le_of_le l le_rfl
-
 theorem cut_quot (c : Sys.IsCut k V j η C X) (x : k X.source) (q : IsQuot Q X) (e : η * X.rank ≤ η' * Q.rank) :
     ∃ D, Sys.IsCut k V j η' D Q ∧ D.size = C.size ∧ D.rank ≤ C.rank := by
   obtain ⟨N, A, B, l, rfl, rfl⟩ := q

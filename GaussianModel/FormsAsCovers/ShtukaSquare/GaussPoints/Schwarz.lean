@@ -172,11 +172,6 @@ include h q0 f
 theorem schwarzAt (x i) (J : Finset σ) : SchwarzAt p M (28 * δ) (fun a u => d.defect q (Z (ε.point a u)) C) (Λ.lift x i) (J.piecewise (Λ.u i) 0) := fun v w S l => by
   convert (h x i J (v ·)).sum_le q0 f C w l <;> ext <;> simp [Root.point, -ZMod.natCast_val] <;> ring
 
-theorem expect_le : 𝔼 x, 𝔼 i, d.defect q (Z (ε.point (Λ.lift x i) (Λ.u i))) C ≤ 𝔼 x, 𝔼 i, d.defect q (Z (ε.point (Λ.lift x i) 0)) C + Fintype.card σ * (30 * δ) := by
-  have := Λ.expect_mean_le (fun _ _ => d.defect_mem q0 ..) (h.schwarzAt q0 f C) f.side_pos f.side_lt univ
-  simp only [mean, piecewise_univ, card_univ] at this
-  exact this.trans_eq (by ring)
-
 theorem sum_le (few : M ≤ δ * p) {a : P → σ → ZMod p} (simple : Zero.IsSimple M a) : ∑ j, 𝔼 i, d.defect q (Z (ε.point (Λ.lift (a j) i) (Λ.u i))) C ≤
     M ^ Fintype.card σ * (𝔼 x, 𝔼 i, d.defect q (Z (ε.point (Λ.lift x i) 0)) C + Fintype.card σ * (61 * δ)) := by
   refine (Λ.sum_le (fun _ _ => d.defect_mem q0 ..) (h.schwarzAt q0 f C) (by linarith [f.pos]) f.side_pos f.side_lt simple).trans ?_

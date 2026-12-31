@@ -37,8 +37,6 @@ theorem eventually_G_gap (f : 𝓢(Euc (Fin n), ℝ)) (M y u) {ε : ℝ} (hε : 
     (seminorm_translate_sub_le φ _ (u' - u))).trans h)).neg.congr fun p => ?_
   simp [φ, ← bump_add, ← vec_add, gap_eq]
 
-theorem entry_mem_units (w x) : (fun p : P => entry (chain p) N 1 w x) ∈ units P := by simpa only [entry_one] using G_mem_units _
-
 theorem isConvex_neg_G (φ) : IsConvex fun p : P => -(chain p).G φ := by simpa using isConvex_G (P := P) (-φ)
 
 theorem isConvex_neg_entry (hd : d ≠ 0) (w x) : IsConvex fun p : P => -entry (chain p) N d w x := by
@@ -64,10 +62,6 @@ theorem isConvex_neg_sInf {T : Type*} [TopologicalSpace T] {f : T → P → ℝ}
 
 theorem isConvex_neg_least (hd : d ≠ 0) (w) {U} (hU : IsCompact U) : IsConvex fun p : P => -least (chain p) N d w U :=
   isConvex_neg_sInf (fun x _ => isConvex_neg_entry hd w x) (sizeContinuousOn_entry hd w U) hU
-
-theorem least_le_entry (hd : d ≠ 0) (w) {U x} (hU : IsCompact U) (m : x ∈ U) (p : P) : least (chain p) N d w U ≤ entry (chain p) N d w x := by
-  refine csInf_le (hU.bddBelow_image fun x m => Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε hε => ?_) (mem_image_of_mem _ m)
-  exact (sizeContinuousOn_entry hd w U x m _ (div_pos hε (majorant_pos p))).mono fun _ h => (h p).trans_eq (div_mul_cancel₀ _ (majorant_pos p).ne')
 
 theorem isConvex_neg_across (N ε ξ) : IsConvex fun p : P => -across (chain p) N ε ξ :=
   isConvex_neg_sInf (fun _ _ => isConvex_neg_G _) (fun u _ _ h => eventually_nhdsWithin_of_eventually_nhds (eventually_G_gap _ _ 0 u h)) (isCompact_sphere 0 1)

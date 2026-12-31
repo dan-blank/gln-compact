@@ -35,10 +35,6 @@ def enlarge (c : T.Countable) (c' : B.Countable) (d : Disjoint (M.sites ∪ T) (
     p_mem := o M.p_mem
     q_mem := o M.q_mem }
 
-theorem Rational.of_enlarge {c : T.Countable} {c' : B.Countable} {d} (h : (M.enlarge c c' d).Rational Y) : M.Rational Y :=
-  ⟨h.1.mono fun _ m => ⟨m.1.1, Lies.mono m.2 (Set.compl_subset_compl.2 Set.subset_union_left)⟩,
-    fun m => h.2 ⟨⟨m.1, Lies.mono m.2 Set.subset_union_left⟩, Lies.mono m.2 Set.subset_union_left⟩⟩
-
 theorem Rational.moved (h : M.Rational Y) (f : ∀ s ∈ M.sites ∪ M.spare, g s = s) : M.Rational (perm g Y) :=
   ⟨definable_copy h.1 fun _ m => ⟨shared_ring _ (fun s m => f s (.inl m)) _ m.1, lies_copy_compl m.2 fun s m => f s (.inr m)⟩,
     fun m => Lies.fixed m.2 (fun s m => f s (.inl m)) ▸ (h.2 m).smul g⟩
@@ -85,20 +81,6 @@ theorem rational (c : T.Countable) (d : Disjoint (M.sites ∪ M.spare) T) (o : O
 variable {j : SitedFieldEmbedding k L} {X Z : L.Sub Unit} {d : Op k} {C γ : ℝ} (m : d ∈ M.ring) (l : Lies (M.sites ∪ M.spare) d)
   (pure : ∀ Y, M.Rational Y → irregularity d ⊥ Y ≤ C * (M.tilt j (j Y) + γ))
 include m l pure
-
-theorem irregularity_le : M.IsWild j X → irregularity (up j d) ⊥ X ≤ C * (M.tilt j X + γ) := by
-  rintro ⟨T, c, apart, o, k⟩
-  have := M.disjoint
-  let M' := M.enlarge c Set.countable_empty (by grind)
-  obtain ⟨w, i, new⟩ := Site.exists_new ℕ (M'.countable.union M'.spare_countable)
-  have far : Disjoint ((M.sites ∪ T) ∪ (M.spare ∪ ∅)) (Set.range w) := Set.disjoint_right.2 (Set.forall_mem_range.2 new)
-  obtain ⟨Y, s⟩ := exists_shadow (M := M') (j := j) ⟨o, fun m => k _ ⟨m.1, Lies.mono m.2 (by grind)⟩⟩ (Set.countable_range w)
-    (Set.infinite_range_of_injective i) far
-  refine le_trans ?_ ((pure Y s.toRational.of_enlarge).trans_eq (congrArg (fun x => C * (x + γ)) s.tilt_eq))
-  have := s.le (.pre (a := d) ⟨⟨m, l.mono (by grind)⟩, l.mono (by grind)⟩ .bot)
-  rw [pre_bot, ← Op.ker_map] at this
-  simp only [irregularity, excess_bot₂, rk_img]; simp only [excess_eq_rank_sub_rank_inf₂, s.rk_eq, rk_bot]
-  linarith [show rk (X ⊓ (up j d).ker) ≤ _ from this]
 
 end IsWild
 end Kron

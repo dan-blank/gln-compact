@@ -58,14 +58,6 @@ theorem sub_eq {A B} : e.sub A = B ↔ ∀ x, e x ∈ B ↔ x ∈ A := by rw [eq
 
 @[simp] theorem symm_sub (A) : e.symm.sub (e.sub A) = A := e.sub.symm_apply_apply A
 
-theorem sub_comap (Φ A) : e.sub (.comap Φ A) = (e.sub A).comap (e.conj Φ) := e.sub_eq.2 (by simp)
-
-theorem sub_ker (Φ) : e.sub (LinearMap.ker Φ) = LinearMap.ker (e.conj Φ) := e.sub_eq.2 (by simp)
-
-theorem sub_map (Φ A) : e.sub (.map Φ A) = (e.sub A).map (e.conj Φ) := e.sub_eq.2 (by simp [e.surjective.exists])
-
-theorem sub_range (Φ) : e.sub (LinearMap.range Φ) = LinearMap.range (e.conj Φ) := by simpa using e.sub_map Φ ⊤
-
 theorem le_dim_sub (A) : dim A ≤ dim (e.sub A) := dim_le_iff.2 fun n x m => by
   refine le_trans (ENNReal.ofReal_le_ofReal (sub_le_sub_left ?_ _)) (le_dim (x := fun i => e (x i)) (by simpa))
   refine (rk_mono (colSpan_le_iff.2 fun v k => ?_)).trans_eq ((perm g).rk_eq _)
@@ -85,15 +77,9 @@ theorem lat_eq {A B} : e.lat A = B ↔ ∀ x, e x ∈ B ↔ x ∈ A := by rw [eq
 
 @[simp] theorem symm_lat : e.symm.lat (e.lat A) = A := e.lat.symm_apply_apply A
 
-theorem lat_restrictScalars (A : Submodule (Bop K)ᵐᵒᵖ M) : e.lat (A.restrictScalars _) = (e.sub A).restrictScalars _ := rfl
-
-theorem lat_comap : e.lat (A.comap (Φ.restrictScalars _)) = (e.lat A).comap ((e.conj Φ).restrictScalars _) := e.lat_eq.2 (by simp)
-
 theorem lat_ker : e.lat (LinearMap.ker (Φ.restrictScalars (UnitBallSubring₆ K))) = LinearMap.ker ((e.conj Φ).restrictScalars (UnitBallSubring₆ K)) := e.lat_eq.2 (by simp)
 
 theorem lat_map : e.lat (A.map (Φ.restrictScalars _)) = (e.lat A).map ((e.conj Φ).restrictScalars _) := e.lat_eq.2 (by simp [e.surjective.exists])
-
-theorem lat_pi {ι : Type*} (A : ι → Submodule (UnitBallSubring₆ K) M) : (e.pi ι).lat (.pi .univ A) = .pi .univ fun i => e.lat (A i) := (lat_eq _).2 (by simp)
 
 def semilinear : M →ₛₗ[UnitBallSubring₆.perm K g] M' := ⟨⟨e, map_add e⟩, fun a => e.map_smul a.1⟩
 
@@ -101,15 +87,11 @@ def semilinear : M →ₛₗ[UnitBallSubring₆.perm K g] M' := ⟨⟨e, map_add
 
 theorem lat_eq_map : e.lat A = A.map e.semilinear := e.lat_eq.2 (by simp)
 
-theorem lat_span (S) : e.lat (.span _ S) = .span _ (e '' S) := (e.lat_eq_map _).trans (Submodule.map_span ..)
-
 theorem lat_deep (t) : e.lat (deep t A) = deep t (e.lat A) := e.lat_eq.2 fun x => by
   have k (x) : mulPower K M' t (e x) = e (mulPower K M t x) := by simp [mulPower, (Bop.on_power (K := K) ∅ t).fixed (g := g)]
   simp [deep, e.surjective.exists, k]
 
 theorem perm_lat_latticeInterior : e.lat (opn A) = opn (e.lat A) := by simp only [opn, OrderIso.map_iSup, lat_deep]
-
-theorem lat_openLat (v : ι → M) : e.lat (openLat K v) = openLat K fun i => e (v i) := by rw [openLat, perm_lat_latticeInterior, lat_span, ← Set.range_comp]; rfl
 
 theorem isLat {A} : IsLat A → IsLat (e.lat A) := fun ⟨B, f, h⟩ => ⟨e.lat B, e.lat_eq_map B ▸ f.map _, by rw [← perm_lat_latticeInterior, h]⟩
 

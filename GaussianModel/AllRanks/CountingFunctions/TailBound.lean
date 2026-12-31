@@ -116,11 +116,6 @@ theorem exists_base {α : Sort*} [Countable α] {N : α → I → Sys Ω} (h : �
 
 variable {𝓢}
 
-theorem IsBase.mul_negligible (b : 𝓢.IsBase P κ (Z * N)) (z : H.Negligible 𝒰 Z) (x : Systems k 𝒰 N) : 𝓢.IsBase (P * Z) κ N :=
-  ⟨b.negligible.mul z, b.pos, x, fun l => by rw [mul_assoc, b.eq l, 𝓢.hull_negligible z x l], fun w sub share corank l => by
-    simp only [Pi.mul_apply, mul_assoc] at sub share corank
-    exact 𝓢.hull_negligible z x l ▸ b.le (z.bounded.mul w) sub share corank l⟩
-
 theorem IsBase.le_hull (b : 𝓢.IsBase P κ N) (x : H.Bounded 𝒰 N) (sub : ∀ᶠ n in 𝒰, (Y n).IsSub k (P n * N n))
     (share : Tendsto (fun n => (Y n).rank / (P n * N n).rank) 𝒰 (𝓝 σ))
     (corank : Tendsto (fun n => ((P n * N n).size - (Y n).size) / (P n * N n).rank / κ n) 𝒰 (𝓝 (𝓢.hull N Λ - Λ * σ))) (σ0 : 0 < σ) (l : 0 ≤ Λ) :

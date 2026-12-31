@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.FrobeniusDense
+import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.Roots
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Equidistribution
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.SelfTwists
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.Main
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.InvariantMean
@@ -67,20 +68,5 @@ theorem card_le_one (H : Q.RationalCuspFormHypotheses) (c : IsChar d f) (one : H
   have := mean_le (g := fun p => d ^ 2 - ‖f (W.frob p)‖ ^ 2) (((Density.const (d ^ 2)).add (h.smul (-1))).congr (e.mono fun p e => by rw [e.2]; ring))
     (fun _ => sub_nonneg.2 (bound _)) ((hasMean_const _).sub one)
   exact le.trans (Nat.cast_le_one.1 (by linarith : (m : ℝ) ≤ 1))
-
-theorem orthogonal_of_not [IsTopologicalGroup G] (K : AllSatisfyClassicalTheorems Q F) (tame : Tame (Q.α π))
-    (no : ∀ {d f}, IsChar d f → ¬∀ᶠ p in large, ∀ j : ℕ, f (W.frob p ^ j) = ((Q.α π p).map (· ^ j)).sum) (c : IsChar d f) :
-    Density (fun p => ((Q.α π p).sum * conj (f (W.frob p))).re) 0 := by
-  refine char_induction (P := fun _ f => Density (fun p => ((Q.α π p).sum * conj (f (W.frob p))).re) 0) c (by simpa using Density.const 0)
-    (fun _ _ a b => (a.add b).of_eq (by simp only [Pi.add_apply, map_add, mul_add, Complex.add_re, implies_true]) (add_zero _)) fun ρ c u s => ?_
-  have k := isChar_of_inv ρ c u
-  obtain ⟨l, -, roots⟩ := W.exists_sum K k
-  replace roots := large_iff.2 roots
-  have e : ∀ᶠ p in large, (∀ z ∈ Q.params l p, ‖z‖ ≤ 1) ∧ (Q.params l p).sum = (ρ (W.frob p)).trace :=
-    roots.mono fun p e => ⟨fun z m => (e.1 z m).le, by simpa using (e.2 1).symm⟩
-  refine (orthogonal_sum K.1 tame (fun m => no k ?_) (e.mono fun _ h => h.1)).congr (e.mono fun p e => by rw [e.2])
-  obtain ⟨l, rfl⟩ := Multiset.exists_cons_of_mem m
-  obtain rfl : l = 0 := by simpa using card_le_one W K.1 k (hasMean_of_schur W c u s) e
-  exact roots.mono fun p e => by simpa only [AutomorphicGLn.Converse.Rational.params_cons, AutomorphicGLn.Converse.Rational.params_zero, add_zero] using e.2
 
 end LanglandsGroupTheory.RankThree

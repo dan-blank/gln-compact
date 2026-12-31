@@ -96,22 +96,6 @@ theorem _root_.FormsAsCovers.Summit.Products.Lat.Bridge.climbs (b : Bridge 𝒟 
   dsimp only
   linarith only [s, hA.small, (excess_nonneg₃ ..).trans hA.respects.move]
 
-theorem _root_.FormsAsCovers.Summit.Products.Lat.Stairs.Climbs.copy {W' : Stage F} {𝒟' : Family W'} (h : S.Climbs q A B ρ τ) (fine : 𝒟.IsFine) (a : 𝒟.Def g A) (b : 𝒟.Def g B)
-    (t : Transfer 𝒟 𝒟') : (S.copy t).Climbs q (t.map g A) (t.map g B) ρ τ := by
-  have key {g g' I J} e e' (i : 𝒟.Def g I) (j : 𝒟.Def g' J) (eq : g' + e' = g + e) (x : e .slow = 0 ∧ e .round = 0 ∧ e .rest = 0) (y : e' .slow = 0 ∧ e' .round = 0 ∧ e' .rest = 0) :
-      exc (g + e) (𝒟'.span e (t.map g I)) (𝒟'.span e' (t.map g' J)) = exc (g + e) (𝒟.span e I) (𝒟.span e' J) := by
-    have k := Same.of (t.span y.1 y.2.1 y.2.2 j)
-    rw [eq] at k
-    rw [← (Same.of (t.span x.1 x.2.1 x.2.2 i)).exc k, t.exc (i.span fine x.1) (eq ▸ j.span fine y.1)]
-  refine ⟨?_, fun n l i li j lj => (key _ _ S.right b (add_assoc ..).symm (by simp [grid]) (by simp [grid])).trans_le (h.inside n l i li j lj), fun i li j lj => ?_⟩
-  · have d := a.span fine (e := Dir.fast.by (R * f)) rfl
-    have k := (Same.of (show gap _ (t.map _ S.A) (t.map _ _) = 0 by rw [gap, t.exc S.left d, t.exc d S.left]; exact h.base)).trans (.of (t.span rfl rfl rfl a))
-    exact gap_eq_zero.2 ⟨k.1, k.2⟩
-  · dsimp only [Stairs.copy]
-    rw [key _ _ S.right S.left rfl, key _ _ S.right S.left rfl]
-    · exact h.first i li j lj
-    all_goals simp [grid]
-
 theorem into_le {z : W.Scalar (Dir.fast.by f)} {n i j : ℕ} (h : S.Climbs q A B ρ τ) (s : 𝒟.Still g q A B T (4 * R * f) τ) (fine : 𝒟.IsFine) (a : 𝒟.Def g A) (b : 𝒟.Def g B) (big : 2 ≤ R)
     (unit : z.IsFixed) (l : n ≤ R + 2) (li : i ≤ q) (lj : j ≤ 2 * q) : letI o := grid q i j 0; letI t (n : ℕ) := Dir.fast.by (n * f) + o
     exc (g + Dir.fast.by (R * f) + t n) (𝒟.span (t n) S.Z) (𝒟.span (t n) S.A) ≤ exc (g + o) (𝒟.span o B) (𝒟.span o A) + 2 * τ ∧

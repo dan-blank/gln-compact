@@ -54,16 +54,5 @@ omit h
 theorem leg₁_const (C : (Const L).Sub ι) : leg₁ L n ((constants L).incl C) = const _ n C :=
   ext_emb fun x => (emb_leg₁ (legField_const C) x).trans (x.isGeneric.emb_const C).symm
 
-theorem leg₂_const (C : (Const L).Sub ι) : leg₂ L n ((constants L).incl C) = const _ n C := ext_emb fun x => (emb_leg₂ (legField_const C) x).trans <| by
-  simp only [(closedFlow L).neutral _ ((constants L).incl_mem C), ulim_const_eq_ultrapowerDiagonal, IsGeneric.emb_const]; rfl
-
-theorem legField_iff : legField L n Z ↔ ∃ X, ∀ x : GenericPoint (matrices L) n, x.emb X = udiag x.𝒰 L Z := by
-  refine ⟨fun h => ⟨_, emb_leg₁ h⟩, fun ⟨X, e⟩ => (legField L n).closed.of_dist fun ε p => ?_⟩
-  obtain ⟨Y, v, inv⟩ := exists_values X
-  obtain ⟨x, int⟩ := GenericPoint.exists_int (W := matrices L) (n := n) (tendsto_shrink_stableRecedingFilter.comp tendsto_natCast_atTop_atTop)
-  obtain ⟨i, d⟩ := ((tendsto_dist_ultralimit x.𝒰 (fun _ => Z) (Y <| x.pt ·)).eventually_lt_const (u := ε) (by rwa [← v.emb_eq, e, ulim_const_eq_ultrapowerDiagonal, dist_self])).exists
-  obtain ⟨m, α, k⟩ := int i
-  exact ⟨_, k ▸ FarPoint.legField_invariant (inv _) fun _ => ⟨_, rfl⟩, d⟩
-
 end Sht
 end Grand

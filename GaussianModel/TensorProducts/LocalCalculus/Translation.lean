@@ -14,7 +14,6 @@ def Loc.shift (U : P → ℝ) : Loc P →ₐ[ℂ] Loc P where
   map_add' _ _ := rfl
   commutes' _ := rfl
 
-theorem Loc.shift_apply (X : Loc P) (p s) : shift U X p s = X p (s + (U p).toNNReal) := rfl
 @[simp] theorem Loc.shift_poly (η) : shift U (poly η) = poly η := rfl
 @[simp] theorem Loc.shift_complexDivisor : shift U (divisorCondition w) = divisorCondition w := rfl
 @[simp] theorem Loc.shift_divisor : shift U (dv V) = dv V := rfl

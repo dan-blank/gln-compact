@@ -43,7 +43,6 @@ variable (h : Y.StronglyConnected)
 include h
 
 theorem connected_map (φ : F →ₒ F') : (Y.image (map φ)).Connected := by simpa using h.out φ one_ne_zero
-theorem connected : Y.Connected := by simpa using h.connected_map (.id F)
 theorem connected_expand (z : n ≠ 0) : (Y.image (expand n)).Connected := by simpa using h.out (.id F) z
 
 theorem of_iso (i : Y ≋ Y') (m : Y'.Meromorphic) : Y'.StronglyConnected := ⟨m, fun φ _ z => (h.out φ z).of_iso ((i.image _).image _)⟩
@@ -56,8 +55,6 @@ protected theorem map (φ : F →ₒ F') : (Y.image (map φ)).StronglyConnected 
 
 protected theorem expand (z : n ≠ 0) : (Y.image (expand n)).StronglyConnected :=
   ⟨h.meromorphic.expand n, fun φ m y => by rw [Y.image_image, expand_comp_expand y z]; exact h.out φ (mul_ne_zero y z)⟩
-
-theorem subsingleton (u : Y.Unramified) : Subsingleton G := let ⟨_, _, φ, k⟩ := u; (h.connected_map φ).subsingleton k
 
 end StronglyConnected
 

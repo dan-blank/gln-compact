@@ -174,20 +174,6 @@ theorem cut (N : Submodule (RealShiftAlgebra R) (Row R κ)) : IsGauge O (cut F N
     exact fun i j => ⟨⟨i.1 ⊔ j.1, Set.union_subset i.2 j.2⟩,
       add_le_add (h.mono .rfl (.of_le (by dsimp; order))) (h.mono .rfl (.of_le (by dsimp; order)))⟩
 
-theorem cut_congr {N : Submodule (RealShiftAlgebra R) (Row R κ)} {φ ψ : Row R ι →ₗ[RealShiftAlgebra R] Row R κ}
-    (e : ∀ x, φ x - ψ x ∈ N) (m n : Rows R ι) :
-    Cube.cut F N (m.map φ) (n.map φ) ≤ Cube.cut F N (m.map ψ) (n.map ψ) := by
-  refine le_cut fun k hk => ?_
-  have key (φ ψ : Row R ι →ₗ[RealShiftAlgebra R] Row R κ) (m : Rows R ι) : RowsInSpan O (m.map φ) (m.map (φ - ψ) ⊔ m.map ψ) := by
-    rintro _ ⟨x, hx, rfl⟩
-    rw [← sub_add_cancel (φ x) (ψ x)]
-    exact add_mem (Submodule.subset_span (.inl ⟨x, hx, rfl⟩)) (Submodule.subset_span (.inr ⟨x, hx, rfl⟩))
-  refine (cut_le F (k := k ⊔ m.map (φ - ψ) ⊔ n.map (ψ - φ)) ?_).trans ((h.mono (key φ ψ m) .rfl).trans ?_)
-  · rintro _ ((hx | ⟨x, -, rfl⟩) | ⟨x, -, rfl⟩)
-    exacts [hk hx, e x, by simpa using neg_mem (e x)]
-  rw [h.chain, h.zero (.of_le (by order)), zero_add]
-  exact h.mono .rfl (((key ψ φ n).trans (.of_le (by order))).sup (.of_le (by order)))
-
 variable [IsOrder O]
 
 theorem antitone_up (m n g : Rows R κ) : Antitone fun b => F m (n ⊔ up b g) :=

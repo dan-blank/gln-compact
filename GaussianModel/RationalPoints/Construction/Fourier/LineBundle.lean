@@ -107,9 +107,6 @@ def Generated (ξ : LineBundle X) : Prop := ∀ p, ∃ f ∈ ξ.sec, f p ≠ 0
 theorem Generated.one : (1 : LineBundle X).Generated := fun _ => ⟨_, const_mem 1, one_ne_zero⟩
 theorem Generated.mul (h : ξ.Generated) (h' : η.Generated) : (ξ * η).Generated := fun p =>
   let ⟨_, a, n⟩ := h p; let ⟨_, b, m⟩ := h' p; ⟨_, mul_mem a b, mul_ne_zero n m⟩
-theorem Generated.pow (h : ξ.Generated) (n : ℕ) : (ξ ^ n).Generated := fun p => let ⟨_, a, z⟩ := h p; ⟨_, pow_mem a n, pow_ne_zero _ z⟩
-theorem Generated.eq_of_le (h : ξ.Generated) (l : ξ.sec ≤ η.sec) : ξ = η := ext_at fun p => let ⟨f, a, n⟩ := h p; ⟨f, n, a p, l a p⟩
-
 theorem Generated.mem_of_mul (h : η.Generated) (m : ∀ g ∈ η.sec, (fun p => f p * g p) ∈ (ξ * η).sec) : f ∈ ξ.sec := fun p =>
   let ⟨g, a, n⟩ := h p; (m g a p).of_mul (a p) n
 

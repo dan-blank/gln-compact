@@ -25,14 +25,6 @@ def locEmb : Emb (Loc v a) (Loc v a) := ⟨diagHom ((onLoc v a).toHomUnits τ), 
   rw [mapAt, diagMap, diagMap, PHom.onMap_comp _ (.ofMat _) (n.right.comp (.ofMat _)), PHom.onMap_comp _ n.right (.ofMat _), PHom.onMap_right _ n,
     PHom.onMap_ofMat, PHom.onMap_ofMat]; rfl
 
-theorem smul_imAt (F : L.Sheaf Unit) : τ • imAt v a F = imAt v a (onSheaf τ F) := by
-  have h (τ : Aut L) (F : L.Sheaf Unit) : τ • imAt v a F ≤ imAt v a (onSheaf τ F) := by
-    rw [onSheaf_eq]
-    refine Local.image_le (imAt v a) ((Lax.mono _ inf_le_left).trans_eq ?_) ?_ (graph_inf_le _ F)
-    · rw [graph_sheafMap, diagMap_unit, imAt_sheaf _ _ (Neutral.bdl (neutral τ)), graph_mapAt (neutral τ)]
-    · rw [← imAt_map, map_inf_comap, Lin.Map.graph_total, top_inf_eq]
-  exact (h τ F).antisymm ((loc_smul_le τ⁻¹).1 ((h ..).trans_eq (by simp)))
-
 @[simp] theorem locVol_emb (t : ι → ℝ) (X : L.Sub ι) : locVol v t (emb τ X) = locVol v t X := by
   obtain ⟨N, p, m⟩ := exists_range t t
   simp only [locVol_eq _ (by positivity) fun i => (m i).1]
@@ -41,11 +33,5 @@ theorem smul_imAt (F : L.Sheaf Unit) : τ • imAt v a F = imAt v a (onSheaf τ 
 end Aut
 
 variable {a} {s b : ℝ} (h : IsLayer a s b)
-
-theorem Aut.smul_liftAt (Y : (Loc v b).Sub Unit) : τ • liftAt v h Y = liftAt v h (τ • Y) := by
-  obtain ⟨Z, rfl⟩ := layerAt_surjective v h Y; simp [Aut.smul_layerAt, liftAt_layerAt]
-
-theorem perm_liftAt (g) (Y : (Loc v b).Sub ι) : perm g (liftAt v h Y) = liftAt v h (perm g Y) := by
-  obtain ⟨Z, rfl⟩ := layerAt_surjective v h Y; simp [← layerAt_perm, liftAt_layerAt]
 
 end GaussianFoundations.Motives

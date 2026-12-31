@@ -112,71 +112,7 @@ theorem AreLevels.rows : ∀ᶠ i in D.𝒰, ∀ᶠ p : ℕ in atTop, ∀ c ∈ 
 variable (corner : ∀ p, w p = 0 → 0 < w' p → zeros C.Ω p = 0)
 include mod t legs inside corner
 
-theorem AreLevels.isEven (N) (pos : 0 < ε) : ∀ᶠ i in D.𝒰, ∀ ⦃δ E⦄, C.IsUnder ψ δ E → ∀ c ∈ baseRows (D.h i) (D.κ i) N,
-    IsEven (α.form E ^ m i) (α.form (C.fibre j)) ((GrMod.twistF O.deg _ (b + o)).obj V) c y y' (ε * m i) (O.cox (Y.all.cox H)).form := by
-  obtain ⟨l1, ψ0, s0, -⟩ := And.intro f.legs.1.2 (levels.bounds f)
-  have large := levels.large; have ceil := Nat.le_ceil ((4 * d' + 3) * ((∫ y, ψ y) + 1))
-  generalize ⌈(4 * d' + 3) * ((∫ y, ψ y) + 1)⌉₊ = κ at large ceil
-  have κ0 : 0 < κ := Nat.cast_pos.1 (ceil.trans_lt' (by positivity))
-  filter_upwards [(levels.tendsto f).eventually_ge_atTop (u.1 + 1), (levels.tendsto f).eventually_ge_atTop (3 * (u.2 + 1)), (levels.top.const_mul_atTop' κ0).eventually
-    ((Set.finite_Iic (2 * N)).eventually_all.2 fun k _ => f.eventually_isEven mod t slant legs ⟨C.deg j, funext fun p => (eq_or_ne (w p) 0).elim
-      (fun z => by simpa [z] using zeros_nonneg _ p) fun z => by simpa [C.sharp j p z] using (α.nef (g := (1, 0)) ⟨zero_le_one, le_rfl⟩).2 p⟩
-      (b := b + (k + 1) • h) (sub_add_eq_add_sub b a _ ▸ inside.add (nef.1 (nsmul_mem levels.ample.nef (k + 1)))) 3
-      (by positivity : 0 < ε / κ))] with i l₁ l₂ even δ E under c mem
-  obtain ⟨k, le, v, ⟨-, v₁, v₂⟩, rfl⟩ := levels.row mem
-  replace large := mul_le_mul_of_nonneg_right large (m i).cast_nonneg; have : 0 ≤ k * (s * m i) := by positivity
-  apply IsEven.twist
-  convert even k le ((k + 1) * (s * m i) - v.2 - κ * m i * l' - 1) (by push_cast; linarith) ((k + 1) * (s * m i)) ⟨by positivity, by push_cast; linarith⟩
-    ((k + 1) * (s * m i) - v.1) (by linarith) (m i • E) (by grw [map_nsmul, Prod.smul_snd, nsmul_eq_mul, under.2.choose_spec.2.1, Nat.cast_mul, ← ceil]; linarith only)
-      fun p x y => let ⟨_, l⟩ := nsmul_mem under.1 (m i); le_antisymm (by simpa only [corner p x y, mul_zero, smul_zero] using l p x) (zeros_nonneg _ p) using 1
-  exacts [(AddChar.map_nsmul_eq_pow ..).symm, by ext; simp [twists]; ring, by push_cast; field_simp]
-
 set_option quotPrecheck false in
 local notation "𝕋" => Tests.Cox.sheaves (Y.all.cox H) (Y.all.rich H).regular K
-
-set_option maxHeartbeats 800000 in
-theorem AreLevels.exists_roundings [Summit.Generic.HasStandard (Y.all.axes H)] (small : e ≤ 2) (ties : ∀ ρ ∈ 𝓡, φ ρ.x = 0 ∧ Dom A ((roundCount d (twistCount d) : ℝ)⁻¹ • h) ρ.g) {x I I'}
-    (div : Lat.Divides Y x h (d • h.1)) (flaws : ∀ n ≤ roundingFlawIndex d (twistCount d), ρ x h (b + n • h) ≤ I) (I0 : 0 ≤ I) (lt : I < I') :
-    letI M := (GrMod.twistF O.deg _ (b + o)).obj V; letI η := flawCostConstant d (twistCount d) * I' * (4 * l * s)
-    letI Z := (Y.all.cox H).ord (C.spot (𝓑.prime j)).leg ⊓ (Y.all.cox H).ord (C.spot (𝓑.prime j)).leg'
-    ∃ μ > 0, ∃ (ν : _) (E : ι → ℕ → (O.axes (Y.all.axes H)).Mod K), Tendsto ν (𝓝[>] 0) (𝓝 0) ∧ (∀ δ, δ ≤ ν δ) ∧
-    (∀ᶠ i in D.𝒰, ∀ᶠ p : ℕ in atTop, IsLight A 𝓡 (sections α) (D.h i + (4 * p) • y) (μ * (m i * p)) (E i p) ν ∧
-      Rounds (roundingRows h Φ z z' A (s * m i) (4 * p * l)) M (E i p) (η * (m i * p))) ∧
-    ∀ ⦃r ω ε⦄, 0 < r → 0 < ε → Robustness.Ranks.IsModulus D.𝒰 ω → (∀ i, ∀ θ ∈ Set.Icc 0 1, ν θ * (boxSumConstantCost d * r * μ) ≤ ω i θ) → ∀ᶠ i in D.𝒰,
-    ∀ {R₀ : Type} [Ring R₀] [Algebra ℚ R₀] [BigLength R₀] {V₀ mean} {Q₀ : (Y.all.axes H).Mod R₀}, IsRead (D.κ i) (D.h i) (ω i) V₀ Q₀ (boxSumErrorCostConstant d (Summit.Generic.reach d) * (r * η)) →
-    C.Tiles M (Summit.Generic.window (D.κ i) (D.h i) (Summit.Generic.reach d)) r ψ (m i) V₀ mean → ∀ {a δ ξ σ}, Window ξ σ ψ → (𝕋).IsTest ((𝕋).LiesOn Z) a δ →
-    (∀ Q : (Y.all.axes H).Mod K, (D.κ i).Has (D.h i) Q → (𝕋).LiesOn Z (Tests.Cox.ob Q) → D.t Q = δ (Tests.Cox.ob Q)) →
-    ∃ c > 0, ∀ᶠ p in atTop, ∀ (tied : ∀ ρ ∈ 𝓡, Annihilates₂ ρ (Tests.Cox.ob (E i p))) ⦃g⦄, Continuous g →
-      (∀ φ ∈ 𝒯, Window ξ σ φ → (C.system tied).Has (Y.all.rich H).regular j φ δ (∫ y, φ y * g y)) → (∀ y, |W.pos y - σ| < ξ → |g y| ≤ c) ∧
-        |c * mean (c⁻¹ • g) - D.t Q₀| ≤ Summit.Generic.Scale.slack d * (boxSumErrorCostConstant d (Summit.Generic.reach d) * (r * η)) + 3 * ε := by
-  obtain ⟨l0, -, s0, -⟩ := And.intro f.legs.1.1 (levels.bounds f)
-  have two : 2 ≤ twistCount d := by unfold twistCount; omega
-  have one : (1 : ℝ) ≤ twistCount d * 1 := by norm_cast; omega
-  have := flawCostConstant_pos (d := d) (twistCount d); have := I0.trans_lt lt
-  obtain ⟨μ, μ0, ν, lim, le, round⟩ := f.exists_rounds mod t slant legs nef levels.suits.exists.choose_spec.moves.some levels.ample inside (v := 1) ⟨zero_le_one, one, one, one⟩ one_pos
-    ⟨two, small.trans (mod_cast two)⟩ div flaws I0 lt
-  let good (i) (p : ℕ) (E : (O.axes (Y.all.axes H)).Mod K) := IsLight A 𝓡 (sections α) (D.h i + (4 * p) • y) (μ * (4 * l * s) * (m i * p)) E ν ∧
-    Rounds (roundingRows h Φ z z' A (s * m i) (4 * p * l)) ((GrMod.twistF O.deg _ (b + o)).obj V) E (flawCostConstant d (twistCount d) * I' * (4 * l * s) * (m i * p))
-  have := (CategoryTheory.Limits.HasZeroObject.zero (C := (O.axes (Y.all.axes H)).Mod K)).nonempty
-  have all : ∀ᶠ i in D.𝒰, ∀ᶠ p in atTop, good i p (Classical.epsilon (good i p)) := by
-    filter_upwards [(levels.tendsto f).eventually round] with i round
-    filter_upwards [((tendsto_natCast_atTop_atTop.const_mul_atTop four_pos).atTop_mul_const l0).eventually round] with p round
-    exact Classical.epsilon_spec <| (round (roundingRows h Φ z z' A (s * m i) (4 * p * l)) 𝓡 (fun _ => id) ties).imp fun _ k =>
-      ⟨by convert k.1 using 1; exacts [by rw [levels.degree, f.legs.2.1]; ext; simp; ring, by ring], by convert k.2 using 1; ring⟩
-  refine ⟨_, by positivity, ν, _, lim, le, all, fun r ω ε r0 pos modulus under => ?_⟩
-  filter_upwards [all, levels.rows f slant nef, levels.suits, levels.isEven (ε := r * (flawCostConstant d (twistCount d) * I' * (4 * l * s)) / r / (16 * 𝐍 * (𝐍 + 1) + 18)) f mod t slant legs inside nef corner 𝐍 (by positivity),
-    eventually_mean (M := (GrMod.twistF O.deg _ (b + o)).obj V) (η := r * (flawCostConstant d (twistCount d) * I' * (4 * l * s))) C (Y.all.rich H).regular D modulus pos (by positivity)
-      (by positivity) r0 under lim] with i all rows suits even main R₀ _ _ _ V₀ mean Q₀ read tiles a δ ξ σ window test same
-  obtain ⟨B, bound⟩ := C.exists_bound (Y.all.rich H).regular j suits.ample
-  obtain ⟨c, c0, big⟩ := ((eventually_gt_atTop 0).and (eventually_ge_atTop (a * B * (μ * (4 * l * s) * m i)))).exists
-  refine ⟨c, c0, ?_⟩
-  filter_upwards [all, rows, eventually_gt_atTop 0, main suits (levels.unit i ▸ Set.finite_singleton _) (by simpa only [div_mul_eq_mul_div _ (_ + 18 : ℝ)] using even)
-    (fun ρ k => mod.ends (ties ρ k).1 _) read tiles test same c c0] with p ⟨light, rounds⟩ rows p0 main tied g cont has
-  replace rounds : Rounds _ _ _ _ := ⟨rounds.1.mono rows le_rfl, fun c k => rounds.2 c (rows c k)⟩
-  have abs (φ o) (w : Window ξ σ φ) := (bound (mul_assoc _ (m i : ℝ) p ▸ light) p0 test (has φ o w)).trans (mul_le_mul_of_nonneg_right big (MeasureTheory.integral_nonneg w.1.1))
-  have key (y) (near) : |g y| ≤ c := abs_le'.2 ⟨le_of_integrals C.supply cont (fun φ m w => le_of_abs_le (abs φ m w)) near,
-    le_of_integrals C.supply cont.neg (fun φ m w => by simpa [MeasureTheory.integral_neg] using (abs_le'.1 (abs φ m w)).2) near⟩
-  exact ⟨key, main light (by rwa [mul_div_cancel_left₀ _ r0.ne']) cont (fun y m => key y (window.near m)) fun φ m l =>
-    has φ m ⟨C.supply.profile m, fun n => window.near fun z => n (((l _).trans_eq z).antisymm ((C.supply.profile m).1 _))⟩⟩
 
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement

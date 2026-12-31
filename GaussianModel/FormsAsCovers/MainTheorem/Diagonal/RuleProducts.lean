@@ -57,8 +57,6 @@ theorem le_image (m : f ∈ g) : W.map (S.act f) ≤ S.image g W := le_iSup₂_o
 
 @[gcongr] theorem image_mono (l : g ⊆ N) (k : W ≤ W') : S.image g W ≤ S.image N W' := iSup₂_le fun _ m => (Submodule.map_mono k).trans (le_image (l m))
 
-theorem image_sup : S.image g (W ⊔ W') = S.image g W ⊔ S.image g W' := by simp only [image, Submodule.map_sup, iSup_sup_eq]
-
 @[simp] theorem image_one : S.image {1} W = W := by simp [image]
 
 @[gcongr] theorem ideal_mono (l : N ⊆ N') : S.ideal N ≤ S.ideal N' := image_mono l le_rfl

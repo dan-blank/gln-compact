@@ -43,13 +43,6 @@ theorem mul_mem_vanish_right {φ : C.Germs B} (ψ) (h : φ ∈ C.vanish B T J) :
 theorem mem_vanish_of_forms (h : ∀ x ∈ T.base, ∃ s : X.Form, s.val ∉ x.ideal ∧ s.val • φ ∈ C.vanish M T J) : φ ∈ C.vanish M T J :=
   mem_vanish.2 fun x γ p n => let ⟨_, s, v⟩ := h x ⟨γ, p⟩; (Point.germ_cancel_mem s).1 (mem_vanish.1 v x γ p n)
 
-theorem bind_mem_vanish_of_forall {σ : M →ₗ[X.A] C.Germs N} (h : ∀ m, σ m ∈ C.vanish N T J) (φ) : C.bind σ φ ∈ C.vanish N T J := by
-  refine mem_vanish.2 fun x γ p n => ?_
-  rw [bind_apply]
-  induction φ x n γ using germ_induction with
-  | one m => simpa using mem_vanish.1 (h m) x γ p n
-  | smul s z h e => exact (Point.germ_cancel_mem h).1 (by simpa using e)
-
 theorem toGerms_mem_vanish (h : m ∈ (J • ⊤ : Submodule X.A M)) : C.toGerms m ∈ C.vanish M T J :=
   mem_vanish.2 fun _ _ _ _ => Submodule.smul_top_le_comap_smul_top J (TensorProduct.mk X.A _ M 1) h
 

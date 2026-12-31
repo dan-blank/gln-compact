@@ -47,10 +47,6 @@ theorem hull_le_cube (x : X.Over V.const V.field) (v : V.family.Box B fun _ => �
   refine ge_of_tendsto ((tendsto_hullAt (Over.mul (.of_forall fun _ => x) v.even.over) l).comp this) (eventually_nhdsWithin_of_forall fun z (h : 0 < z) => ?_)
   exact (hull_mono_width x p (by linarith) l).trans (hullAt_mul_cube x v h l).ge
 
-theorem cube_le_hull (x : X.Over V.const V.field) (v : V.family.Box B fun _ => τ) (lt : τ < τ') (l : 0 ≤ Λ) :
-    V.family.hull ((fun _ => X) * B) Λ ≤ V.hull X (fun _ => τ') Λ := by
-  simpa using (hull_le_hullAt (Over.mul (.of_forall fun _ => x) v.even.over) (fun _ => sub_pos.2 lt) l).trans (hullAt_mul_cube x v (sub_pos.2 lt) l).le
-
 theorem bogomolov_two (y : V.family.Rational Y) (m : 0 ≤ μ) (l : 1 ≤ c) :
     c * V.family.hull Y μ + V.family.hull Y (c ^ 2 * μ) ≤ (c + 1) * ((μ + V.family.vol (V.family.cls Y)) / 2) := by
   have v := volume_nonneg (Nef.cls (𝓕 := V.family) Y)

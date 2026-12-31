@@ -199,16 +199,4 @@ theorem generates_at : ∃ T' : Set (GL (Fin n) 𝔸), T'.Countable ∧ T' ⊆ g
   rw [h.1, h.2, show (f (τ i) + j i • ((point p p').ϖ + (point p p').ϖ')).val = _ from hτ i]
   simp only [smul_neg, smul_sub, smul_comm (g i).1.1 (w : ℝ), smul_inv_smul, add_smul, show w • bell n = (w : ℝ) • bell n from rfl]; abel
 
-variable (L) in
-theorem generates : ∃ T' : Set (GL (Fin n) 𝔸), T'.Countable ∧ (∀ g ∈ T', g ∈ linearGL n ∧ 𝔸.absDet g = 1) ∧
-    ∀ 𝓖 : Setting L n, ∃ T : Set (Test (Fin n) ℝ), T.Countable ∧
-    ∀ (V : Submodule ℚ (Test (Fin n) ℝ)) (𝔾 : Subgroup (GL (Fin n) 𝔸)) [Countable V] [Countable 𝔾] (C : Cone (Sht.Ground L n) (Op (Sht (matrices L) n)) V)
-      (γ : 𝔾 → C.G →ₒ C.G), T ⊆ V → T' ⊆ 𝔾 → Acts 𝓖 C γ → Generates 𝓖 C γ := by
-  have := RamanujanBound.Cusp.infinite_places (Fld n)
-  obtain ⟨v, good, v', good', ne⟩ : {v : Place (Fld n) | (latticeDenominator n : 𝓞 (Fld n)) ∉ v.asIdeal}.Nontrivial :=
-    ((Ideal.finite_factors (I := .span {(latticeDenominator n : 𝓞 (Fld n))}) (by simpa using latticeDenominator_ne_zero n)).subset fun _ => Ideal.dvd_span_singleton.2).infinite_compl.nontrivial
-  obtain ⟨T', b, sub, h⟩ := generates_at L two ne good good'
-  exact ⟨T', b, fun _ m => of_mem_group (sub m), fun 𝓖 => (h 𝓖).imp fun _ =>
-    And.imp_right fun h V 𝔾 _ _ C γ s s' A _ _ _ _ _ a b c d e f k => let ⟨_, h⟩ := h V 𝔾 C γ s s' A a b c d e f k; ⟨_, h⟩⟩
-
 end FormsAsCovers.Blur.Periods

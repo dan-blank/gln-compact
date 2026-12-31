@@ -28,9 +28,6 @@ theorem isTest_restrict (a : IsTest φ) (m : MeasurableSet U) : IsTest (U.indica
   ⟨a.measurable.indicator m, a.bounded.imp fun _ b x => (norm_indicator_le_norm_self φ x).trans (b x),
     a.compact.of_isClosed_subset (isClosed_tsupport _) tsupport_indicator_subset⟩
 
-theorem integral_indicator_smul (m : MeasurableSet U) : ∫ x, (U.indicator 1 x : ℝ) • p x ∂μ = ∫ x in U, p x ∂μ := by
-  simp [← indicator_smul_apply_left, integral_indicator m]
-
 theorem exists_densities [Countable κ] {L : κ → (X → ℝ) → F} {K : κ → Set X} (m : ∀ i, IsMeasureOn (L i) (K i)) (k : ∀ i, IsCompact (K i)) :
     ∃ μ : Measure X, IsFiniteMeasure μ ∧ μ.Regular ∧
       ∀ i, ∃ p, StronglyMeasurable p ∧ Integrable p μ ∧ ∀ φ, IsTest φ → tsupport φ ⊆ K i → L i φ = ∫ x, φ x • p x ∂μ := by

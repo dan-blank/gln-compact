@@ -153,12 +153,4 @@ theorem Rk_push {φ : F} (h : ∀ a, rkOf (φ a) = rkOf a) (X Y : Submodule Aᵐ
   obtain ⟨S, a, b, s, rfl, rfl⟩ := exists_spread₂ f g
   rw [push_spread, push_spread, gauge_spread s, gauge_spread (involution_map s φ), QuaternionForms.Rk_push h]
 
-theorem saturated_push (φ : F) (s : Saturated X) : Saturated (push φ X) ∧ Rk (push φ X) ⊥ = Rk X ⊥ := by
-  classical
-  constructor
-  · obtain ⟨p, i, rfl⟩ := saturated_iff_img.1 s
-    exact saturated_iff_img.2 ⟨_, by rw [← Matrix.map_mul, i], push_img φ p⟩
-  · obtain ⟨S, e, t, i, rfl⟩ := exists_spread_idem s
-    simp [gauge_spread_bot t, gauge_spread_bot (involution_map t φ), rkOf_map_idem φ i]
-
 end QuaternionForms.Mx

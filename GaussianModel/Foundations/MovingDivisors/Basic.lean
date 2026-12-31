@@ -55,17 +55,6 @@ theorem coe_sum (s : Finset β) (D : β → c.Div) : ∀ᶠ y in c.generic, ∀�
 
 theorem coe_nsmul (n : ℕ) (D : c.Div) : ∀ᶠ y in c.generic, ∀ᵐ v, (n • D) y v = n * D y v := by simpa using coe_sum (.range n) fun _ => D
 
-theorem coe_finsetSup (s : Finset β) (D : β → c.Div) : ∀ᶠ y in c.generic, ∀ᵐ v, ∀ a ≥ 0, s.sup D y v ≤ a ↔ ∀ b ∈ s, D b y v ≤ a := by
-  induction s using Finset.cons_induction with
-  | empty => exact coe_zero.mono fun _ h => h.mono fun _ h => by simp [h]
-  | cons b s _ ih =>
-    filter_upwards [ih, (D b).coe_sup (s.sup D)] with y a b
-    filter_upwards [a, b] with v a b x p; simp [a x p, b]
-
-theorem add_sup (E D D' : c.Div) : E + D ⊔ D' = (E + D) ⊔ (E + D') := ext <| by
-  filter_upwards [E.coe_add (D ⊔ D'), D.coe_sup D', (E + D).coe_sup (E + D'), E.coe_add D, E.coe_add D'] with y a b c d e
-  filter_upwards [a, b, c, d, e] with v a b c d e; simp [a, b, c, d, e, add_max]
-
 theorem sup_add_inf (D D' : c.Div) : D ⊔ D' + D ⊓ D' = D + D' := ext <| by
   filter_upwards [(D ⊔ D').coe_add (D ⊓ D'), D.coe_sup D', D.coe_inf D', D.coe_add D'] with y a b c d
   filter_upwards [a, b, c, d] with v a b c d; simp [a, b, c, d]
@@ -77,7 +66,6 @@ theorem mass_eq (D : c.Div) : ∀ᶠ y in c.generic, ∫ v, D y v = D.mass := by
 @[simp] theorem mass_nonneg (D : c.Div) : 0 ≤ D.mass := dist_nonneg
 @[simp] theorem mass_zero : (0 : c.Div).mass = 0 := dist_self _
 @[simp] theorem mass_eq_zero : D.mass = 0 ↔ D = 0 := dist_eq_zero
-theorem abs_mass_sub_le (D D' : c.Div) : |D.mass - D'.mass| ≤ dist D D' := abs_dist_sub_le ..
 @[fun_prop] theorem continuous_mass : Continuous (mass : c.Div → ℝ) := continuous_id.dist continuous_const
 
 @[simp] theorem mass_add (D D' : c.Div) : (D + D').mass = D.mass + D'.mass := by

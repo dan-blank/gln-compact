@@ -70,13 +70,6 @@ end
 
 variable {P ι : Type} [Divisors P] {d K : ℕ} {X : Summit.Model P d} {η w w' k k' x y : ℝ} {E : P → ℝ}
 
-theorem keeps_of_spanned {Y : X.Over} {H} {F V : Type} [Ring F] [AddCommGroup V] [Module Fᵐᵒᵖ V] {φ : Y.all.Alg H →+* Module.End Fᵐᵒᵖ V} {ρ} {A : Sub (Y.all.deg H) φ}
-    {g : ι → P → ℝ} {U : ι → Submodule Fᵐᵒᵖ V} (c : ∀ j, IsConvex (g j))
-    (e : ∀ D : Deg H, IsConvex D.1 → A.row D = ⨆ j, ⨆ s ∈ Y.all.sec (D.1 + g j), (U j).map ((ρ : Y.Ring →+* Module.End Fᵐᵒᵖ V) s)) : Keeps ρ A := fun D D' s a b k => by
-  rw [e D a, e D' b]
-  refine iSup_le fun j => iSup₂_le fun t m => Submodule.map_le_iff_le_comap.1 (le_iSup_of_le j (le_iSup₂_of_le (s * t) ?_ (by rw [map_mul, ← Submodule.map_comp]; rfl)))
-  exact one_mul (s * t) ▸ (k.mul (.of_mem (a.add (c j)) m)).mem (b.add (c j)) (fun _ => by dsimp; linarith) (Y.all.one le_rfl)
-
 namespace Cover
 variable (C : Cover X) {B D D' g : Deg C.H} {A : Sub (C.Y.all.deg C.H) C.φ} {s : C.Y.Ring}
 

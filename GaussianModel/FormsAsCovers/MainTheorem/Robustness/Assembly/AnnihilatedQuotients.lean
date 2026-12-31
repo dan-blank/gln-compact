@@ -34,8 +34,6 @@ theorem IsFinite.exists_onto {W : Type} [AddCommGroup W] [Module R W] {χ : B �
   rw [← erank_eq, ← Gauged.eq, ← add_zero (erank _), ← null a, imageLength_add_cokernel, Transport.Frame.length_gradedPoints_obj] at k
   exact (ENNReal.add_left_inj ENNReal.ofReal_ne_top).1 (k.trans (zero_add _).symm)
 
-theorem IsFinite.act_moved {I a b x} (h : A.IsFinite) (m : (a, b) ∈ I) (k : x ∈ 𝒜 (b - a)) (one : φ x = 1) : (A.sp (A.moved I ⊔ C)).act a b x = 0 := by
-  rw [← RamanujanBound.rank_eq_zero_iff, h.rank_act k, one, Module.End.one_eq_id, Submodule.map_id, row_sup, Gauge.eq_zero _ (le_sup_of_le_left (A.le_moved m))]; rfl
 end Sub
 
 variable {ι : Type} {𝒰 : Ultrafilter ι} {r N K : ℕ} {η : ℝ}
@@ -62,23 +60,6 @@ variable {P : Type} [Grand.Limit.Divisors P] {d : ℕ} {X : Summit.Model P d} {H
 
 variable (h D N) in
 def killed : Set (Deg H × Deg H) := {p | ∃ n ∈ Icc 1 N, ∃ g : Deg H, g.1 ∈ D ∧ (n • h, n • h + g) = p}
-
-set_option maxHeartbeats 800000 in
-theorem exists_covers (am : Transport.IsAmple (X.self.all.rich H) h) {Γ : Bed H 𝕋} {j u} (bed : Γ.R.IsRowMatrixModel (F.mod (.sum ∅ id)) j) (map : IsMap χ φ u) (onto : F.map map = A)
-    (one : ∀ g : Deg H, 0 ≤ g.1 → φ (X.self.all.of g 1) = 1) (small : Transport.AreSmall X.self D ((N : ℝ)⁻¹ • h)) (fin : A.IsFinite) (late : N + d < K)
-    (reg : ∀ n ∈ Icc 1 (2 * K), koszulHomologyLength₃ am.axes (A.sp C) (n • h) ≤ η) (kills : (Rk ((A.moved (killed N h D)).row (K • h)) (C.row (K • h))).toReal ≤ η) :
-    letI ε := (d + 2) ^ K * η; ∃ (M : _) (f : A.sp C ⟶ M), (∀ n ∈ Icc 1 K, isoError (f.app (n • h)) ≤ ε) ∧ Covers Γ D h N (η + weight d * ε) M := by
-  have mem {g : Deg H} (m : g.1 ∈ D) (a) : X.self.all.of g 1 ∈ X.self.all.deg H (a + g - a) := by rw [add_sub_cancel_left]; exact Tests.Filtration.of_mem ..
-  have le : A.moved (killed N h D) ≤ A := fun c => iSup₂_le <| by
-    rintro _ ⟨n, _, g, m, rfl⟩
-    exact iSup₂_le fun x k => Submodule.map_le_iff_le_comap.2 fun v i => A.stable k (by simpa [one g (small _ m).1] using A.stable (mem m _) i)
-  obtain ⟨f, near⟩ := Sub.IsFinite.exists_quotient (l := stage 𝕋 am ⟨∅, ∅, ∅⟩) fin le reg kills
-  obtain ⟨p, null⟩ := fin.exists_onto map onto (A.moved (killed N h D) ⊔ C)
-  refine ⟨_, f, near, ⟨_, j, p, bed, fun n _ => (null _).trans_le bot_le⟩, ⟨am.axes, rfl, fun n m => ?_⟩, small,
-    fun g m n k => fin.act_moved (I := killed N h D) ⟨n, mem_Icc.2 k, g, m, rfl⟩ (mem m _) (one g (small _ m).1)⟩
-  · rw [Set.mem_Icc] at m
-    exact (Ranks.defect_le_add_of_isoError_le (𝔸 := am.axes) f fun k _ => by rw [Transport.IsAmple.axes_h, ← add_smul]; exact near _ (mem_Icc.2 (by omega))).2.trans
-      (add_le_add (reg n (mem_Icc.2 (by omega))) le_rfl)
 
 end Whole
 end FormsAsCovers.Summit.Robustness

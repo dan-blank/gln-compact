@@ -52,68 +52,6 @@ theorem up_ruling (𝓕 : Varieties Ω ι) (i) : ∀ᶠ k in 𝓕.slow, 𝓕.up 
   obtain ⟨V, v⟩ := 𝓕.exists_axis i zero_le_one
   filter_upwards [up_cls v.even.rational, v.slow] with k h w using by simpa [v.even.cls_axis, w.even.cls_axis] using h
 
-theorem cls_le_of_roots {R : ℕ → ∀ n, Sys (Ω n)} {σ : ℝ} (r : ∀ m > 0, 𝓕.Even (R m) ((m : ℝ)⁻¹ • a))
-    (root : ∀ m > 0, ∀ l > 0, ∀ᶠ n in 𝓕.𝒰, R (m * l) n ^ l = R m n) (o : 𝓕.Over M) (q : 𝓕.Rational Q) (s : 0 < σ)
-    (h : ∀ᶠ n in 𝓕.𝒰, Cut.IsQuot (Q n) (R 1 n * M n) ∧ σ * (R 1 n * M n).rank ≤ (Q n).rank) : 𝓕.cls (R 1) ≤ 𝓕.cls Q := by
-  obtain rfl | a0 := eq_or_ne a 0
-  · rw [cls_eq_zero (by simp [(r 1 one_pos).deg_eq])]; exact (Nef.cls _).nonneg
-  obtain ⟨α, le⟩ := Finite.exists_le a
-  refine le_of_forall_le_add (𝓕.rulings + 𝓕.cls (R 1)) fun x x0 => ?_
-  obtain ⟨m, lt⟩ := exists_nat_one_div_lt x0
-  obtain ⟨T, κ, t, ab⟩ := exists_isPad (a := fun _ => x) (fun p : ℕ+ × ℕ => (r p.1 p.1.2).over.pow p.2) fun _ => x0
-  have w := t.box.even.rational
-  have c : 𝓕.Covers (Q * T) (R (m + 1) ^ m) := fun ε e => by
-    have z (c : ℝ) := (tendsto_const_div_atTop_nhds_zero_nat c).eventually_lt_const (lt_min one_pos (half_pos e))
-    obtain ⟨l, ⟨l0, l1, l2⟩, l3⟩ := (((eventually_gt_atTop 0).and ((z (cutConst (Fintype.card ι) * (α / x) ^ 2 / (m + 1) / σ)).and (z (m + 1)))).and
-      ((tendsto_const_div_atTop_nhds_zero_nat (α / (m + 1))).eventually_le_const x0)).exists
-    have p : 0 < (m + 1) * l := by positivity
-    have v := r _ p
-    obtain ⟨j, time⟩ := exists_timed v.over (v.thin (smul_ne_zero (by positivity) a0)) ((m + 1) * l).cast_nonneg
-    have big : (((m + 1) * l : ℕ) : ℝ)⁻¹ * α ≤ x := le_of_eq_of_le (by push_cast; field_simp) l3
-    have := ((t.hasCut time v (fun r => (ab (⟨_, p⟩, r)).1) (fun i => mul_le_mul_of_nonneg_left (le i) (by positivity)) big).mul_right o).quot time
-      (q.over.mul w.over) s <| by
-        filter_upwards [h, root 1 one_pos _ p] with n h e
-        rw [one_mul] at e
-        simp only [Nat.floor_natCast, Pi.mul_apply, Pi.pow_apply, e, mul_rotate (T n)]
-        exact ⟨h.1.mul_right _, by simpa only [Sys.rank_mul _ (T n), mul_assoc σ] using mul_le_mul_of_nonneg_right h.2 (T n).rank_nonneg⟩
-    rw [lt_min_iff] at l1 l2
-    filter_upwards [this.covers (m := l * m) (ε := ε) time (lt_of_eq_of_lt (by push_cast; field_simp) l1.1) (Nat.cast_lt.2 (by linarith))
-      (lt_of_eq_of_lt (by push_cast; field_simp; ring) ((add_lt_add l1.2 l2.2).trans_eq (add_halves ε))), root _ m.succ_pos l l0] with n h e
-    rwa [pow_mul, e] at h
-  have v := (r _ m.succ_pos).rational
-  have e : 𝓕.cls (R (m + 1) ^ (m + 1)) = 𝓕.cls (R 1) := cls_congr (by simpa using root 1 one_pos _ m.succ_pos)
-  have := c.cls_le (q.mul w) (v.pow _)
-  rw [cls_mul q w, t.box.cls_eq, ← smul_sum, ← rulings, cls_pow v, ← sub_nonneg] at this
-  rw [← e, cls_pow v, ← sub_nonneg]
-  convert add_nonneg this (smul_nonneg (sub_nonneg.2 ((div_le_iff₀ (by positivity)).1 lt.le)) (Nef.cls (𝓕 := 𝓕) (R (m + 1))).nonneg) using 1
-  push_cast; module
-
-theorem cls_le_quotient (x : 𝓕.Rational X) : ∀ᶠ k in 𝓕.slow, ∀ (M : ∀ n, Sys (Ω n)) (N A B : ∀ n, (Ω n).Sub Unit), 𝓕.Over M →
-    (∀ᶠ n in 𝓕.𝒰, sys (N n) (A n) = X n ^ k n * M n) → (∃ σ > 0, ∀ᶠ n in 𝓕.𝒰, σ * exc (N n) (A n) ≤ exc (N n) (A n ⊔ B n)) →
-      (𝓕.scale k).Rational (fun n => sys (N n) (A n ⊔ B n)) →
-        (𝓕.scale k).cls (fun n => X n ^ k n) ≤ (𝓕.scale k).cls fun n => sys (N n) (A n ⊔ B n) := by
-  filter_upwards [x.slow_ray, slow_pos, slow_tendsto] with k ray pos big M N A B o e ⟨σ, s, share⟩ q
-  obtain ⟨p, h⟩ := exists_diagonal_nat (l := (𝓕.𝒰 : Filter I)) (p := fun m n (p : ℕ × ℕ) => m ! ∣ p.1 ∧ p.1 + p.2 = k n ∧ m * p.2 ≤ k n) fun c =>
-    (big.eventually_ge_atTop (c * c !)).mono fun n l => ⟨(c ! * (k n / c !), k n % c !), fun m le =>
-      ⟨(Nat.factorial_dvd_factorial le).mul_right _, Nat.div_add_mod .., (Nat.mul_le_mul le (Nat.mod_lt _ c.factorial_pos).le).trans l⟩⟩
-  have pos' (n) : (0 : ℝ) < k n := Nat.cast_pos.2 (pos n)
-  have dvd {m} (z : 0 < m) := (h m).mono fun _ h => (Nat.dvd_factorial z le_rfl).trans h.1
-  have rest : Tendsto (fun n => ((p n).2 / k n : ℝ)) 𝓕.𝒰 (𝓝 0) := tendsto_order.2 ⟨fun _ l => .of_forall fun n => l.trans_le (by positivity), fun ε e =>
-    let ⟨m, l⟩ := exists_nat_one_div_lt e
-    (h (m + 1)).mono fun n h => l.trans_le' ((div_le_div_iff₀ (pos' n) (by positivity)).2 (by norm_cast; linarith [h.2.2]))⟩
-  have z := ray _ _ rest
-  have r (m : ℕ) (z : 0 < m) := ray (fun n => (p n).1 / m) (m : ℝ)⁻¹ <| .congr' (f₁ := fun n => (1 - (p n).2 / k n : ℝ) / m)
-    (by filter_upwards [h 0, dvd z] with n h d
-        rw [Nat.cast_div_charZero d, one_sub_div (pos' n).ne', div_right_comm, ← h.2.1]; simp) (by simpa using (rest.const_sub 1).div_const (m : ℝ))
-  refine le_of_eq_of_le ?_ (cls_le_of_roots r (fun m a l b => ?_) (z.over.mul o) q s ?_)
-  · rw [← add_zero (cls _ fun n => X n ^ ((p n).1 / 1)), ← cls_eq_zero (X := fun n => X n ^ (p n).2) (by simp [z.deg_eq]),
-      ← cls_mul (r 1 one_pos).rational z.rational]
-    exact cls_congr ((h 0).mono fun n h => by simp [← pow_add, h.2.1])
-  · exact (dvd (Nat.mul_pos a b)).mono fun n d => by rw [← pow_mul, ← Nat.div_div_eq_div_mul, Nat.div_mul_cancel (Nat.dvd_div_of_mul_dvd d)]
-  · refine (e.and (share.and (h 0))).mono fun n ⟨e, s, h⟩ => ?_
-    rw [Nat.div_one, Pi.mul_apply, ← mul_assoc, ← pow_add, h.2.1, ← e]
-    exact ⟨⟨_, _, _, inf_le_right.trans le_sup_left, rfl, rfl⟩, by simpa⟩
-
 variable [DecidableEq ι]
 
 theorem newton (m : i ∈ s) (x : 𝓕.Over X) (v : 𝓕.Box V (Pi.single i δ)) (l : 0 ≤ Λ) (l' : 0 ≤ Λ') :

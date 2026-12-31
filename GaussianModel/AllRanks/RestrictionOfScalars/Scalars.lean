@@ -30,7 +30,6 @@ def vec : (Fin (frank n) → S) ≃+ (Fin n → R) where
 
 theorem vec_apply (x i) : e.vec x i = e.repr (x ((restrictionIndexEquiv n).symm i).1) ((restrictionIndexEquiv n).symm i).2 := rfl
 theorem vec_restrictionIndexEquiv (x p) : e.vec x (restrictionIndexEquiv n p) = e.repr (x p.1) p.2 := by simp [vec_apply]
-theorem vec_symm_apply (u i) : e.vec.symm u i = e.repr.symm fun a => u (restrictionIndexEquiv n (i, a)) := rfl
 theorem vec_smul (r x) : e.vec (e.lift r • x) = r • e.vec x := by ext; simp [vec_apply, repr_lift_mul]
 theorem vec_symm_smul (r u) : e.vec.symm (r • u) = e.lift r • e.vec.symm u := e.vec.injective (by simp [vec_smul])
 theorem vec_single (p) : e.vec (Pi.single p.1 (e.emb (fieldBasis n p.2))) = Pi.single (restrictionIndexEquiv n p) 1 := by
@@ -62,7 +61,6 @@ theorem restrictScalarsLeftInverse_mat (A) : e.restrictScalarsLeftInverse (e.mat
 theorem mat_injective : Function.Injective e.mat := Function.LeftInverse.injective e.restrictScalarsLeftInverse_mat
 
 def gl : GL (Fin (frank n)) S →* GL (Fin n) R := Units.map e.mat.toMonoidHom
-theorem val_gl (g) : (e.gl g).1 = e.mat g.1 := rfl
 theorem gl_injective : Function.Injective e.gl := Units.map_injective e.mat_injective
 
 theorem exists_reg : ∃ f : S →+* Matrix (Fin (fdeg n)) (Fin (fdeg n)) R, ∀ x y, f x *ᵥ e.repr y = e.repr (x * y) := by
@@ -203,15 +201,7 @@ theorem Restriction.hom_rat {R S : Type} [CommRing R] [Algebra ℚ R] [CommRing 
 
 def resMatQ : Matrix (Fin (frank n)) (Fin (frank n)) (Fld n) →+* Matrix (Fin n) (Fin n) ℚ := (Restriction.rat n).mat
 def restrictScalarsRat₂ : GL (Fin (frank n)) (Fld n) →* GL (Fin n) ℚ := (Restriction.rat n).gl
-theorem val_restrictScalarsRat (γ) : (restrictScalarsRat₂ n γ).1 = resMatQ n γ.1 := rfl
 theorem resMatQ_restrictionCoordinates (A x) : resMatQ n A *ᵥ restrictionCoordinates n x = restrictionCoordinates n (A *ᵥ x) := by simpa only [Restriction.rat_vec] using! (Restriction.rat n).mat_vec A x
-theorem resMatQ_restrictionIndexEquiv (A p q) : resMatQ n A (restrictionIndexEquiv n p) (restrictionIndexEquiv n q) = (fieldBasis n).repr (A p.1 q.1 * fieldBasis n q.2) p.2 := (Restriction.rat n).mat_restrictionIndexEquiv ..
-theorem resMatQ_scalar (c) : resMatQ n (scalar _ c) = mult n c := by simpa using! (Restriction.rat n).mat_emb c
-theorem resMatQ_transpose (A : Matrix _ _ (Fld n)) : resMatQ n Aᵀ = (twistIn n ℚ).1 * (resMatQ n A)ᵀ * (twistIn n ℚ).1 := Restriction.mat_transpose ..
-theorem resMatQ_comm (A c) : resMatQ n A * mult n c = mult n c * resMatQ n A := by simpa using! (Restriction.rat n).mat_comm A c
-theorem restrictScalarsRat_scalar (c) : restrictScalarsRat₂ n (GeneralLinearGroup.scalar _ c) = unitsMulGL n c := Units.ext ((resMatQ_scalar n c).trans (val_unitsMulGL ..).symm)
-theorem restrictScalarsRat_mem (γ) : restrictScalarsRat₂ n γ ∈ linearIn n ℚ := Restriction.gl_mem ..
-theorem restrictScalarsRat_injective : Function.Injective (restrictScalarsRat₂ n) := Restriction.gl_injective _
 variable {n} in
 theorem exists_restrictScalarsRat_eq {g} (h : g ∈ linearIn n ℚ) : ∃ γ, restrictScalarsRat₂ n γ = g := Restriction.exists_gl _ h
 

@@ -37,32 +37,6 @@ theorem Far.exists_stopped {I E : Type*} [MetricSpace E] [CompleteSpace E] {l : 
   have : ∀ᶠ x in l, U x m = V m x := m.rec (.of_forall fun _ => rfl) fun m a => (a.and (h m)).mono fun x a => by simp only [s, a.1, a.2, ite_true]
   exact this.mono fun x e => e ▸ dist_le_of_le_geometric_two_of_tendsto (d x) (t x) m
 
-theorem FarPoint.gap_frob_of_mem (x : FarPoint n) (h : intField L Z) (e : FarFormula L n ι) (ξ : ℝ) :
-    e.gap (constants L).incl ((x.model (matrices L)).scale ξ) (frob L ξ Z) = e.gap (constants L).incl (x.model (matrices L)) Z := by
-  have z := intField_le_closure L h
-  obtain ⟨S, c, o, r⟩ := Site.exists_large ((eventually_on Z).and (eventually_on e.rel))
-  obtain ⟨g, f⟩ := (eventually_isFresh (A := e.Frames) (c.union (countable_levels (matrices L)))).exists
-  have a (ξ : ℝ) {X} (o : On S X) := Formula.gap_eq_of_placed (j := (constants L).incl) (T := (x.model (matrices L)).scale ξ) (f.placed _ fun _ => x.on_model ..) c o r
-  have b (ξ : ℝ) : rk (frob L ξ Z ⊓ e.eval (constants L).incl ((x.model (matrices L)).scale ξ) g) =
-      (rk Z + e.gap (constants L).incl (x.model (matrices L)) ⊥ - e.gap (constants L).incl ((x.model (matrices L)).scale ξ) (frob L ξ Z)) / 2 := by
-    rw [rk_inf_eq_dist, ← (x.sameCounts_scale _ ξ).gap_emb (Class.bot _), PHom.map_bot, a ξ (Class.bot _), bot_dist, (frob L ξ).rk_eq z,
-      a ξ (X := frob L ξ Z) ((frob L ξ).toPPoint.on z o)]
-  have := ((precode_frob h).inf (.relImage (.const ((constants L).incl_mem e.rel)) (x.precode_input _ (fun _ => x.precode_model ..) g))).rk_eq
-    (hasPositivePrimeWeight_splitPrimes _ (Set.finite_range _)) (Metric.uniformContinuous_iff.2 fun ε p => ?_) ξ 0
-  · rw [← Formula.eval, ← Formula.eval, b, b, FarModel.scale_zero, (closedFlow L).zero z] at this; linarith
-  obtain ⟨δ, d, small⟩ := Metric.eventually_nhds_iff.1 <| ContinuousAt.eventually_lt (x₀ := 0) (f := fun t => dist (frob L t Z) Z + 6 * (2 * |t|) * e.weight)
-    (by have := (closedFlow L).continuous z; fun_prop) (continuousAt_const (y := ε)) (by simpa [(closedFlow L).zero z])
-  have key {ξ η} (l : dist ξ η < δ) : e.gap (constants L).incl ((x.model (matrices L)).scale ξ) (frob L ξ Z) <
-      e.gap (constants L).incl ((x.model (matrices L)).scale η) (frob L η Z) + ε := by
-    have := small (y := ξ - η) (by simpa [Real.dist_eq] using l)
-    rw [← (frob L η).dist_eq ((closedFlow L).mem _ z) z, ← (closedFlow L).add _ _ z, add_sub_cancel] at this
-    linarith [e.gap_le_dist (constants L).incl ((x.model (matrices L)).scale ξ) (frob L ξ Z) (frob L η Z),
-      le_of_abs_le (e.abs_gap_sub_le (constants L).incl (T := (x.model (matrices L)).scale ξ) (T' := (x.model (matrices L)).scale η) (by positivity)
-        (fun _ => (x.akin_model_scale _ ξ η _).comp _) (frob L η Z))]
-  refine ⟨δ, d, fun {ξ η} l => ?_⟩
-  rw [← Formula.eval, ← Formula.eval, b, b]; have := key l; have := key ((dist_comm η ξ).trans_lt l)
-  rw [Real.dist_eq, abs_lt]; constructor <;> linarith
-
 structure Sht.HasValues (X : (Sht (matrices L) n).Sub ι) (Y : FarPoint n → L.Sub ι) : Prop where
   mem (x) : intClosure L (Y x)
   gap_frob (x : FarPoint n) (e : FarFormula L n ι) (ξ : ℝ) :

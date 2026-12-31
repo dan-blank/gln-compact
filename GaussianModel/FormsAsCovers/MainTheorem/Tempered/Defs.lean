@@ -71,13 +71,4 @@ structure IsSource (σ : ℝ) (μ : Bool → Fin (k + 2) → ℂ) (N : ℕ) (W :
   char (i e) : HasParameters (rightD e) (μ e) (W i)
   tame (L : List (Bool × Fin (k + 2) × Fin (k + 2))) : L.length ≤ N → (fun i => (L.map fun q => rightD q.1 q.2.1 q.2.2).prod (W i)) ∈ tame (harish σ ·.1) κ
 
-def Falls (δ : ℝ) (X : ℝ → κ → Forms (k + 2)) : Prop := ∀ L H, ∃ C, ∀ i R l x, 1 ≤ R → 1 ≤ l → l ^ 2 ≤ H * R → Natural H l x →
-  ‖Tail.word l x L (X R i x)‖ ≤ C * ((R * l) ^ (-δ) / l ^ (2 * k + 3))
-
-def steps (n : ℕ) : Set (ℝ → FormOperator n) :=
-  {fun R => d₁ * S R * d₂ + (S R * d₂ - d₂ * S R) * d₁, fun R => P R * d₁, fun R => P R * d₂, fun R => d₁ * P R * d₂}
-
-def Projects (σ : ℝ) (μ : Bool → Fin (k + 2) → ℂ) : Prop := ∃ Q : ℂ[X][X], Q.evalEval 0 0 = 1 ∧ ∃ δ > 0, ∃ N,
-  ∀ {κ : Type} {W : κ → Forms (k + 2)}, IsSource σ μ N W → ∀ T ∈ steps (k + 2), Falls δ fun R i => project Q T R (W i)
-
 end FormsAsCovers.Summit.Tempered

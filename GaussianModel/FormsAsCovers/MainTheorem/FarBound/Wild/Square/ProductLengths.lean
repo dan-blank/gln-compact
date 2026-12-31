@@ -16,19 +16,11 @@ variable {P R N : Type} [Divisors P] {d n : ℕ} {X : Model P d} {D c E E' : P �
 local notation "𝚽" => UltraPower X.F tripleUltrafilter
 local notation "𝕂" => UltraPower X.k tripleUltrafilter
 
-theorem wide_mono (l : E ≤ E') : wide X E ⊆ wide X E' := image_mono fun _ h => Tendsto.mono_right h (systems_mono l)
-
 theorem wide_both (a b) {φ} : φ ∈ wide X E → emb 𝕂 𝚽 a * φ * emb 𝕂 𝚽 b ∈ wide X E := by
   obtain ⟨⟨a, rfl⟩, b, rfl⟩ := And.intro (UltraPower.mk_surjective _ a) (UltraPower.mk_surjective _ b)
   rintro ⟨p, lim, rfl⟩
   exact ⟨(fun q => emb X.k X.F (a q)) * p * fun q => emb X.k X.F (b q), systems_of lim (.of_forall fun q _ k => (k.const (a q)).of_span (finite_singleton _)
     (singleton_subset_iff.2 (Submodule.smul_mem _ (op (b q)) (subset_span ⟨_, rfl, rfl⟩)))), by simp only [map_mul, emb_mk]⟩
-
-theorem wide_add {φ ψ} : φ ∈ wide X E → ψ ∈ wide X E → φ + ψ ∈ wide X E
-  | ⟨p, a, e⟩, ⟨q, b, f⟩ => ⟨p + q, systems_span (systems_union a b) (.of_forall fun _ => ⟨finite_singleton _,
-    singleton_subset_iff.2 (add_mem (subset_span (.inl rfl)) (subset_span (.inr rfl)))⟩), by rw [map_add, e, f]⟩
-
-theorem one_mem_wide (l : 0 ≤ E) : 1 ∈ wide X E := wide_mono l ⟨1, tendsto_systems.2 fun _ p => .of_forall fun _ => isSystem_one p, map_one _⟩
 
 variable (X) in
 def core (E : P → ℝ) (Y : Submodule R N) : Submodule R N := ⨅ φ ∈ wide X E, Y.comap (DistribSMul.toLinearMap R N φ)
@@ -80,12 +72,6 @@ theorem weak (b : S.HasBases 𝒞 D ε c) {ι : Type} [Finite ι] {E : ι → �
 
 variable {S} (b : S.HasBases 𝒞 D ε c) (full : IsFull (UltraPower X.k tripleUltrafilter) (UltraPower X.F tripleUltrafilter) Y) (fin : G Y ⊥ ≠ ∞)
 include b full fin
-
-theorem row_le : G (S.row 𝒞 D c Y) ⊥ ≤ (S.rank 𝒞 D + .ofReal ε) * G Y ⊥ := gauge_biSup_le G fun A sub f => by
-  have := f.to_subtype
-  obtain ⟨n, u, e, sum, k⟩ := b.weak (E := fun p : A => p.1.1) (v := (·.1.2)) (S.lat_subset _ <| sub ·.2)
-  grw [rank, ← Rk.mono_left (Submodule.span_mono (range_subset_iff.2 fun p : A => mem_iUnion_of_mem p.1.1 (sub p.2))), ← sum, ← free_le G e full fin]
-  exact le_trans (G.mono (iSup₂_le fun p m => let ⟨_, i, (eq : p.2 = _)⟩ := k ⟨p, m⟩; eq ▸ S.core_le u e i) (Submodule.map_bot _).le) (G.map_le ..)
 
 variable {K Ψ ι J : Type} [OpField K] [OpField Ψ] [Consts K Ψ] [Serves K Ψ] [Module Ψ N] [SMulCommClass Ψ R N] [Fintype ι] [Fintype J]
 

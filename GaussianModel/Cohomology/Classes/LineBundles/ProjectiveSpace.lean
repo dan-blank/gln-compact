@@ -28,11 +28,6 @@ theorem chi_smul_one (x : ClassSpace (point k) R) : chi x • 1 = x := by
     (like_of_ray (g := 0) _ (polarises_point k 0).ample fun _ => b).symm.cl.trans (cl_times (M := (point k).O) .of_finite _)
   simp [e]
 
-variable (k R) in
-theorem bijective_chi_point : Bijective (chi : ClassSpace (point k) R → ℝ) := bijective_iff_has_inverse.2 ⟨(· • 1), chi_smul_one, fun _ => by simp⟩
-
-theorem push_toPoint (x : ClassSpace X R) : push X.toPoint x = chi x • 1 := by rw [← chi_smul_one (push _ x), chi_push]
-
 theorem Line.dim_space_le (e : Nat.card σ = n + 1) : (space k σ).dim ≤ n := by
   have := Fintype.ofFinite σ
   have : Nonempty σ := (Nat.card_pos_iff.1 (by omega)).1

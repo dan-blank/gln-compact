@@ -112,10 +112,6 @@ theorem Within.deep (h : P.Within W D B S) (p : D ∈ poles W) : ∀ᶠ i in P.�
   exact r _ _ (g.2.weaken fun z k => by simp [P.interior.divisorWeight_eq_powNeg_of_interior p k, low_eq_zero k.2 p])
 
 omit [Fence W] in
-theorem lim_times {x} (h : Limited P.𝒰 fun i => P.read i (S i)) (k : Limited P.𝒰 x) : P.lim (times S x) = P.lim S * limitBoundedOperator _ x := by
-  simpa [lim, times] using limitBoundedOperator_mul P.pow h k
-
-omit [Fence W] in
 theorem read_weak {i} {F S : L.Fun} {x : Bop K} (a b : X.forms) (o : F.On X.sitesᶜ) (h : ∀ j, let y := (P.list i).point j
       Weak (y.1 • P.view.U i) (blob y.2 (P.view.r i)) ε (pw θ) (L.left (a.1 i.1 y) (op x • F) - L.left (b.1 i.1 y) S)) :
     ∃ g f, Small θ ε (P.diag a i * P.read i F * g • x - P.diag b i * P.read i ((L.copy g f).map S)) := by

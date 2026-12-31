@@ -13,9 +13,6 @@ def Renames (e : κ ≃ κ') (f : L.Map κ κ) (g : L.Map κ' κ') : Prop := ∀
 theorem Renames.preimage {e : κ ≃ κ'} {f : L.Map κ κ} {g} (h : Renames e f g) (X : L.Sub κ) : (f.preimage X).reindex e = g.preimage (X.reindex e) := by
   ext x; simp [funext (h x)]
 
-theorem Renames.hasMap {e : κ ≃ κ'} {f : L.Map κ κ} {g} (h : Renames e f g) {P : Class L} (p : P.HasMap f) : P.HasMap g := by
-  convert (Class.HasMap.ofMat (.pull e.symm)).comp (p.comp (.ofMat (.pull e))); ext x k; simp [h x]
-
 variable (κ) in
 theorem exists_renames : ∃ (n : ℕ) (e : Fin n ≃ κ), (∀ (𝒜 : Acts Q R L) T, Renames e (𝒜.oper _ _ T) (𝒜.oper _ _ T)) ∧
     ∀ {Q'} (𝒥 : Acts (Q.mul Q') R L) (a : ∀ n i, Matrix (Fin (n * Q i) × Fin (Q' i)) (Fin (n * Q i) × Fin (Q' i)) Qbar),

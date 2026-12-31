@@ -16,9 +16,6 @@ theorem Cls.Nonneg.between' {Z Ξ : Cls ι} {t : ℝ} (z : Z.Nonneg) (u : (Z - �
 
 namespace Law
 
-theorem mean_le {α : Type} (X : Law α) {φ ψ : α → ℝ} (h : ∀ a, φ a ≤ ψ a) : X.mean φ ≤ X.mean ψ :=
-  Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h _) (X.nonneg i)
-
 theorem zero_le_mean {α : Type} (X : Law α) {φ : α → ℝ} (h : ∀ a, 0 ≤ φ a) : 0 ≤ X.mean φ :=
   Finset.sum_nonneg fun i _ => mul_nonneg (X.nonneg i) (h _)
 

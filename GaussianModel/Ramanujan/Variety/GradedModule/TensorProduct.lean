@@ -60,19 +60,11 @@ variable (M N P)
 @[simps!] def tensorLid : X.O.tensor M ≅ M := tensorIsoOf X.O M M (TensorProduct.lid ..) fun _ _ _ ha _ => M.smul_mem ha
 @[simps!] def tensorRid : M.tensor X.O ≅ M := tensorIsoOf M X.O M (TensorProduct.rid ..) fun _ _ _ hm _ ha => M.smul_mem' ha hm
 
-@[simps!] def tensorAssoc : (M.tensor N).tensor P ≅ M.tensor (N.tensor P) :=
-  tensorIsoOf (M.tensor N) P _ (TensorProduct.assoc ..) fun _ _ _ hx _ hp => tensor_induction hx
-    (fun _ _ _ hm _ hn e => M.tmul_mem (N.tensor P) hm (N.tmul_mem P hn hp rfl) (by rw [← e, add_assoc]))
-    fun _ _ a b => by simpa [add_tmul] using add_mem a b
-
 @[simps!] def twistTensor (g : X.G) : (M.twist g).tensor N ≅ (M.tensor N).twist g :=
   tensorIsoOf (M.twist g) N _ (.refl _ _) fun _ _ _ hm _ hn => M.tmul_mem N hm hn
 
 @[simps!] def tensorTwist (g : X.G) : M.tensor (N.twist g) ≅ (M.tensor N).twist g :=
   tensorIsoOf M (N.twist g) _ (.refl _ _) fun _ _ _ hm _ hn => M.tmul_mem N hm hn
-
-@[simps!] def lineTensor (g : X.G) : (X.O.twist g).tensor M ≅ M.twist g :=
-  tensorIsoOf (X.O.twist g) M _ (TensorProduct.lid ..) fun _ _ _ ha _ hm => M.smul_mem' ha hm
 
 @[simps!] def tensorLine (g : X.G) : M.tensor (X.O.twist g) ≅ M.twist g :=
   tensorIsoOf M (X.O.twist g) _ (TensorProduct.rid ..) fun _ _ _ hm _ ha => M.smul_mem' ha hm
@@ -87,9 +79,6 @@ def tensorQuot (I : Ideal X.A) [X.Homog I] : M.tensor (X.O.quot I) ≅ M.modIdea
 @[simps!] def tensorProd : M.tensor (N.prod P) ≅ (M.tensor N).prod (M.tensor P) :=
   tensorIsoOf M (N.prod P) _ (prodRight X.A X.A ..) fun _ _ _ hm _ h => ⟨M.tmul_mem N hm h.1, M.tmul_mem P hm h.2⟩
 
-@[simps!] def prodTensor : (M.prod N).tensor P ≅ (M.tensor P).prod (N.tensor P) :=
-  tensorIsoOf (M.prod N) P _ (prodLeft X.A X.A ..) fun _ _ _ h _ hp => ⟨M.tmul_mem P h.1 hp, N.tmul_mem P h.2 hp⟩
-
 @[simps!] def tensorPi [Fintype ι] [DecidableEq ι] (F : ι → X.Mod) : M.tensor (pi F) ≅ pi fun i => M.tensor (F i) :=
   tensorIsoOf M (pi F) _ (piRight X.A X.A M fun i => F i) fun _ _ _ hm _ h => mem_pi.2 fun i => M.tmul_mem (F i) hm (mem_pi.1 h i)
 
@@ -103,10 +92,5 @@ def freeTensor [Finite ι] (d : ι → X.G) : (X.free d).tensor M ≅ pi fun i =
 
 @[simp] theorem freeTensor_tmul [Finite ι] (d : ι → X.G) (x : ι →₀ X.A) (m : M) (i : ι) : ((M.freeTensor d).hom.hom ⬝ x ⊗ₜ m) i = x i • m := by
   simp [freeTensor]
-
-@[simps!] def freeTensorFree (d : ι → X.G) (d' : κ → X.G) : (X.free d).tensor (X.free d') ≅ X.free fun i : ι × κ => d i.1 + d' i.2 :=
-  tensorIsoOf (X.free d) (X.free d') _ (finsuppTensorFinsupp' X.A ι κ) fun _ _ _ h _ h' => mem_free.2 fun ⟨i, j⟩ => by
-    rw [finsuppTensorFinsupp'_apply_apply]
-    exact X.mul_mem (mem_free.1 h i) (mem_free.1 h' j)
 
 end RamanujanBound.Variety.Mod

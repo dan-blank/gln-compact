@@ -159,11 +159,6 @@ theorem ht_sup_add_inf (h' : W.Fin Y) (n x) :
     (W n).ht x (fun j => X n j ⊔ Y n j) + (W n).ht x (fun j => X n j ⊓ Y n j) ≤ (W n).ht x (X n) + (W n).ht x (Y n) := by
   gather_sums; exact (W n).sum_le fun j => (h.piece n j).ht_sup_add_inf (h'.piece n j) x
 
-theorem le_h0 (h' : W.Fin Y) (a : W.Fin A) (l : X ≤ A) (l' : A ≤ Y) (n x t) :
-    (W n).ht x (X n) - (W n).ht x (A n) + t * ((W n).rk (A n) - (W n).rk (X n)) ≤ (W n).h0 x (X n) (Y n) t := by
-  gather_sums; exact (W n).sum_le fun j => (h.piece n j).le_h0 (h'.piece n j) (a.piece n j) (l n j) (l' n j) x t
-
-theorem price_stageDegreeExcess_nonneg (n x t) : 0 ≤ (W n).price x (X n) t := (W n).sum_nonneg fun j => (h.piece n j).price_pieceDegreeExcess_nonneg x t
 theorem price_stageDegreeExcess_antitone (n x) : Antitone ((W n).price x (X n)) := fun _ _ l => (W n).sum_le fun j => (h.piece n j).price_pieceDegreeExcess_antitone x l
 
 theorem price_height_le_add_stageDegreeExcess (h' : W.Fin Y) (n x t) : (W n).ht x (X n) ≤ (W n).ht x (Y n) + (W n).price x (X n) t + t * (W n).dist (X n) (Y n) := by

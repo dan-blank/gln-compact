@@ -58,9 +58,6 @@ theorem exists_size_le (T : 𝓢(V, E) →L[ℝ] 𝓢(W, F)) (k : ℕ) : ∃ l, 
 theorem exists_norm_le (T : 𝓢(V, E) →L[ℝ] F) : ∃ l, ∃ C > 0, ∀ f, ‖T f‖ ≤ C * size l f :=
   exists_le_size ((normSeminorm ℝ F).comp T.toLinearMap) T.continuous.norm
 
-theorem size_le_sup (k) (f : 𝓢(V, E)) : size k f ≤ 2 ^ k * (Finset.Iic (k, k)).sup (schwartzSeminormFamily ℝ V E) f :=
-  size_le_iff.2 fun _ a => f.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (k, k)) le_rfl a
-
 structure Bound (k : ℕ) (w : V → ℝ) (g : V → E) : Prop where
   smooth : ContDiff ℝ ∞ g
   le : ∀ j ≤ k, ∀ u, ‖iteratedFDeriv ℝ j g u‖ ≤ w u

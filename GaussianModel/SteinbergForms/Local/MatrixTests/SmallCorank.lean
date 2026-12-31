@@ -101,12 +101,6 @@ theorem Cong.mono (h : Cong θ D ε a a') {D' ε'} (l : D ≤ D') (l' : ε ≤ �
 
 variable [Finite J]
 
-theorem Cong.of_approxAnnihilates (h : ∀ j, ∀ᶠ i in σ.𝒰, ∀ v, ‖v‖ ≤ 1 → ApproxAnnihilates (a j i) (small (θ + D) i) v → ApproxAnnihilates (b j i) (small θ i) v) : Cong θ D 0 a b := by
-  refine ⟨Unit, Unit, inferInstance, inferInstance, inferInstance, inferInstance, κ, inferInstance, _, _, isInt_selectionMatrix fun _ => Prod.snd,
-    isInt_selectionMatrix fun _ => Prod.snd, (eventually_all.2 h).mono fun i h => ?_⟩
-  have (v : κ i → Cl) : ‖fun k : Unit × κ i => v k.2‖ = ‖v‖ := Prod.snd_surjective.pi_norm_comp v
-  simpa [this] using h
-
 variable [HasChart κ] [HasChart κ'] (Y : J → K.Sub Unit)
 
 theorem Cong.test_le (c : Cong θ D ε a a') (h : ∀ j, IsInt (a j)) (h' : ∀ j, IsInt (a' j)) (p : 0 < θ) (q : 0 ≤ D) :
@@ -139,15 +133,5 @@ theorem Cong.test_le (c : Cong θ D ε a a') (h : ∀ j, IsInt (a j)) (h' : ∀ 
   have l₅ : (1 - ε) * test b Y (θ + D) ≤ test a Y (θ + D) := by grw [test, test, ← l₄, mul_div_assoc]
   have l₆ : test a' Y θ ≤ length b Y (θ + D) / θ + ε := by grw [test, l₁, l₂, l₃, one_mul, add_div, mul_div_cancel_left₀ _ p.ne']
   nlinarith [length_div_le b Y p q, test_le_one b Y (add_pos_of_pos_of_nonneg p q)]
-
-theorem test_le_of_rows (h : ∀ j, IsInt (a j)) (h' : ∀ j, IsInt (b j)) (p : 0 < θ) (q : 0 ≤ D)
-    (c : ∀ j, ∀ᶠ i in σ.𝒰, ∃ E : Finset (ρ' j i), E.card ≤ ε * card (κ i) ∧
-      ∀ v, ‖v‖ ≤ 1 → ApproxAnnihilates (a j i) (small (θ + D) i) v → ∀ u ∉ E, ‖(b j i *ᵥ v) u‖ ≤ small θ i) :
-    test b Y θ ≤ test a Y (θ + D) + Nat.card J * ε + D / θ := by
-  grw [test, length_le_of_rows Y h h' p.le c, add_div, length_div_le a Y p q, mul_div_cancel_left₀ _ p.ne', add_right_comm]
-
-theorem test_le_of_approxKernel_imp (h : ∀ j, IsInt (a j)) (h' : ∀ j, IsInt (b j)) (p : 0 < θ) (q : 0 ≤ D)
-    (c : ∀ j, ∀ᶠ i in σ.𝒰, ∀ v, ‖v‖ ≤ 1 → ApproxAnnihilates (a j i) (small (θ + D) i) v → ApproxAnnihilates (b j i) (small θ i) v) : test b Y θ ≤ test a Y (θ + D) + D / θ := by
-  grw [test, length_le_of_implies Y h h' c, length_div_le a Y p q]
 
 end SteinbergForms.Local

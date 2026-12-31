@@ -131,8 +131,6 @@ theorem abs_sub_le (m : Ω.Mean O S) (t : ∀ a ∈ O, |h (a +ᵥ x) - r| ≤ ε
 theorem const (m : Ω.Mean O S) (r : ℝ) : S • ContinuousMap.const Ω.X r = .const _ r :=
   ContinuousMap.ext fun _ => (m.le (by simp)).antisymm (m.ge (by simp))
 
-theorem apply_inf (m : Ω.Mean O S) (h : C(Ω.X, ℝ)) : (S • h) Ω.inf = h Ω.inf := (m.le (by simp)).antisymm (m.ge (by simp))
-
 theorem norm_le (m : Ω.Mean O S) (h : C(Ω.X, ℝ)) : ‖S • h‖ ≤ ‖h‖ :=
   mem_closedBall_zero_iff.1 <| m.smul_mem Metric.isClosed_closedBall (convex_closedBall ..) fun _ _ =>
     mem_closedBall_zero_iff.2 ((ContinuousMap.norm_le_of_nonempty _).2 fun _ => h.norm_coe_le_norm _)
@@ -150,12 +148,6 @@ theorem approx (m : Ω.Mean O S) (F : List C(Ω.X, ℝ)) (p : 0 < ε) : ∃ (ι 
   exact ⟨ι, _, w, b, w0, w1, o, fun h i x => by simpa [Finset.sum_smul, ← e] using (ContinuousMap.norm_coe_le_norm _ x).trans (n h i)⟩
 
 end Mean
-
-theorem mean_near {N : Set Ω.Op} (n : N ∈ 𝓝 1) : ∃ O ∈ 𝓝 0, ∀ S, Ω.Mean O S → S ∈ N := by
-  have : LocallyConvexSpace ℝ Ω.Op := .induced Ω.act
-  obtain ⟨Z, z, c, s⟩ := exists_mem_nhds_isClosed_subset n
-  obtain ⟨K, ⟨k, v⟩, l⟩ := (LocallyConvexSpace.convex_basis (𝕜 := ℝ) _).mem_iff.1 z
-  exact ⟨_, continuous_T.tendsto' 0 1 T_zero k, fun S m => s (closure_minimal l c (m.mem isClosed_closure v.closure fun _ i => subset_closure i))⟩
 
 theorem exists_mean {l : Filter I} [l.NeBot] {S : I → Ω.Op} {f : C(Ω.X, ℝ) → C(Ω.X, ℝ)} (m : ∀ᶠ i in l, Ω.Mean O (S i))
     (t : ∀ h, Tendsto (S · • h) l (𝓝 (f h))) : ∃ P, Ω.Mean O P ∧ ∀ h, P • h = f h := by
@@ -179,10 +171,5 @@ theorem exists_mean_integral [MeasurableSpace I] {μ : Measure I} {κ : I → �
   refine exists_mean (l := atTop ×ˢ atTop) (.of_forall a) fun h => tendsto_iff_dist_tendsto_zero.2 <|
     squeeze_zero' (.of_forall fun _ => dist_nonneg) ?_ (tendsto_one_div_add_atTop_nhds_zero_nat.comp tendsto_snd)
   exact ((eventually_ge_atTop {h}).prod_inl _).mono fun p e => b p h (by simpa using e)
-
-theorem le_of_pt {f f' : Ω.X → ℝ} (a : ∀ a, f (Ω.pt a) ≤ f' (Ω.pt a)) (i : f Ω.inf ≤ f' Ω.inf) (x) (c : Continuous f := by fun_prop)
-    (c' : Continuous f' := by fun_prop) : f x ≤ f' x := by
-  by_cases e : x = Ω.inf
-  exacts [e ▸ i, of_pt (isClosed_le c c') univ_mem e fun b _ => a b]
 
 end Grand.Laplace.Space

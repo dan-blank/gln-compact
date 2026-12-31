@@ -18,8 +18,6 @@ theorem Term.pull_poly : (t.pull ρ).poly (D ∘ ρ) = rename (· ∘ ρ) (t.pol
 
 theorem Term.pull_smul : (c • t).pull ρ = c • t.pull ρ := congrArg (Term.mk _ _) (map_smul _ c t.Θ)
 
-theorem Term.pull_mul : (s * t).pull ρ = s.pull ρ * t.pull ρ := congrArg (Term.mk _ _) (map_mul _ s.Θ t.Θ)
-
 @[simp] theorem Term.smul_poly : (c • t).poly D = c • t.poly D := mul_smul_comm c _ t.Θ
 
 namespace Class
@@ -46,8 +44,6 @@ theorem mul_poly : (ζ * ξ).poly D j = ((ζ.terms j).map fun s => ((ξ.terms j)
 theorem pull_add : (ζ + ξ).pull ρ = ζ.pull ρ + ξ.pull ρ := congrArg mk (funext fun _ => Multiset.map_add ..)
 
 theorem pull_smul : (c • ζ).pull ρ = c • ζ.pull ρ := congrArg mk (by simp [smul_terms, pull, Term.pull_smul])
-
-theorem pull_mul : (ζ * ξ).pull ρ = ζ.pull ρ * ξ.pull ρ := congrArg mk (by simp [mul_terms, pull, Multiset.map_bind, Multiset.bind_map, Term.pull_mul])
 
 theorem HasNorm.isTest {T : Sheaves P} {χ} (h : ζ.HasNorm T D a) (p : 0 ≤ a) (t : T.IsTest (fun _ => True) c χ) :
     (∀ M, Tendsto (fun j => T.op (ζ.poly D j) χ M) (hyperfilter ℕ) (𝓝 (ζ.test T D χ M))) ∧ T.IsTest (fun _ => True) (a * c) (ζ.test T D χ) := by

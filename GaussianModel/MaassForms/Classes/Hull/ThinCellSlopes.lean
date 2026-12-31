@@ -117,10 +117,6 @@ theorem Hull.IsKernel.even (h : IsKernel V i T I) (e : 0 < ε) : ∀ᶠ α in th
   · rwa [(V.height i).emb.rk_eq k, (V.height i).emb.rk_eq y, ← excess_of_ge₂ (h.ge α), ← div_le_iff₀ q]
   · grw [(V.height i).emb.exc_apply_apply n y, ← mul_assoc, small, ← (le_div_iff₀ q).1 big]; linarith
 
-theorem eventually_even_cell (m : T ∈ V.frames i) (w : 0 < T.width) (e : 0 < ε) :
-    ∀ᶠ α in thin _, (V.cell i T α).Over V.const (V.fieldOn {i}) ∧ (V.height i).Even (V.cell i T α) T.width ε ε := by
-  classical exact (isKernel m w).over.and ((isKernel m w).even e)
-
 theorem Hull.exists_tidy [Fintype ι] (m : T ∈ V.frames i) (w : 0 < T.width) (e : 0 < ε) :
     ∃ I, IsKernel V i T I ∧ ∀ᶠ α in thin _, V.IsCell i (sys (T.K 0) (I α)) T.width ε := by
   classical

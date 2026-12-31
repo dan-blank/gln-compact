@@ -101,8 +101,6 @@ theorem bijective : Bijective h.toFun := by
 
 theorem continuous : Continuous h.equiv := continuous_of_bdd fun R => ⟨R, 0, fun s t b => by rwa [funext (h.equiv_apply s), h.bdd_iff, add_zero]⟩
 
-theorem chart_sites : (L'.chart.sites : Set Site) = g '' L.chart.sites := by rw [h.jets.choose_spec.1.sites]; simp
-
 theorem off {a} (o : L.Off a) : L'.Off (g • a) := fun q => by
   obtain ⟨e, c, -⟩ := h.jets
   have k := ordOp_renames (K := K) c fun i => (q i).submatrix (e i).symm (e i).symm
@@ -157,14 +155,6 @@ theorem le_iff : L'.Le (h.equiv s) (f.weight ρ) ↔ L.Le s ρ := by
   constructor <;> exact fun k => ⟨by simpa [← h.conj_only_univ] using k.1, by simpa only [leOver_iff] using k.2⟩
 
 variable [IsFoliation P Γ H] [IsFoliation P' Γ' H']
-
-theorem conj_scalar {α : Type} {Z : α → Set H} {θ} (m : IsScalar Z θ) :
-    h.equiv.conj (L.scalar Z θ) = L'.scalar (fun a => f.base ⁻¹' Z a) fun a i z => θ a i (f.leaf z) := (SiteEquiv.conj_eq _).2 fun s => by
-  lamination_instances P Γ H; lamination_instances P' Γ' H'
-  refine (((m.hasSum s).map h.equiv h.continuous).congr_fun fun a => ?_).unique ((f.isScalar m).hasSum _)
-  rw [← h.conj_only (m.measurable a), ← h.conj_mul (m.isMult a), SiteEquiv.conj_apply, SiteEquiv.conj_apply]; rfl
-
-theorem conj_sect (t : Sect P Γ H) {w} (p : 0 < w) : h.equiv.conj (t.scalar L.toCuts w) = (f.sect t).scalar L'.toCuts w := h.conj_scalar (t.isScalar p)
 
 theorem conj_push (γ) : h.equiv.conj (L.push (f.hom γ)) = L'.push γ :=
   (SiteEquiv.conj_eq _).2 fun s => Fun.ext fun z => by simp only [equiv_apply, Label.push_apply, h.move, f.leaf_smul, map_inv, smul_mul']

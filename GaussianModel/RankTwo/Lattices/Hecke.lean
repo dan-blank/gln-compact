@@ -62,27 +62,6 @@ theorem conj_mem_iff (p : RayPrime) {γ} : (hop p.leg)⁻¹ * ofInt γ * hop p.l
     refine absurd (u ((K.mul_mem_cancel_left (x := .fricke) m).1 (this ▸ K.mul_mem (l (by simp [mem_keeps])) m))) p.ideal.isPrime.one_notMem
   · exact (Subgroup.mul_mem_cancel_left _ (inv_mem (mem_keeps.2 (by simpa [turn] using u m)))).1 e
 
-theorem conj_mem_Γm (p : RayPrime) (N) [NeZero N] : ∃ M, NeZero M ∧ ∀ γ ∈ Γm M, (hop p.leg)⁻¹ * γ * hop p.leg ∈ Γm N := by
-  obtain ⟨u, D, n, e, a⟩ := PrimeDilation.exists_integral p
-  generalize hop p.leg = h at *
-  choose A a using a
-  refine ⟨.span {auxMu * D} * N, ⟨mul_ne_zero (by simpa) (NeZero.ne N)⟩, ?_⟩
-  rintro _ ⟨γ, m, rfl⟩
-  simp only [SetLike.mem_coe, mem_gamma, Ideal.mem_span_singleton_mul, eq_sub_iff_add_eq] at m
-  obtain ⟨v, ⟨x, x', hx⟩, ⟨y, y', hy⟩, ⟨z, z', hz⟩, w, w', hw⟩ := m
-  have k i j : ∃ t ∈ N, (h⁻¹ * ofInt γ * h) i j = (1 : G) i j + toAdele (auxMu * t) := by
-    refine ⟨((Matrix.of A).adjugate * !![x, y; auxMu * z, w] * Matrix.of A) i j, ?_, ?_⟩
-    · rw [← Ideal.Quotient.eq_zero_iff_mem] at x' y' z' w' ⊢; simp [Matrix.mul_apply, x', y', z', w']
-    have d := det_eq h
-    simp only [mul_entry, inv_entries, ofInt_apply, IntMat.leg, v, γ.corner_eq, ← hx, ← hy, ← hz, ← hw, Matrix.mul_apply, Matrix.adjugate_fin_two]
-    fin_cases i <;> fin_cases j <;> simp [a, ← e] <;> first | linear_combination d | ring
-  choose t m k using k
-  obtain ⟨δ, d⟩ : ∃ δ : SL(2, FldInt), δ.1 = !![1 + auxMu * t 0 0, auxMu * t 0 1; auxMu * t 1 0, 1 + auxMu * t 1 1] :=
-    ⟨⟨_, toAdele_injective (by have := det_eq (h⁻¹ * ofInt γ * h); simp only [k] at this; simpa using this)⟩, rfl⟩
-  have l : auxMu ∣ δ 1 0 := by simp [d]
-  have : (IntMat.of δ l).low = t 1 0 := by simp [IntMat.low_eq, d]
-  exact ⟨.of δ l, mem_gamma.2 (by simp [this, d, N.mul_mem_left, m]), by apply ext_entries <;> rw [k] <;> simp [d]⟩
-
 theorem mul_dil_eq_iff (p : RayPrime) (g : G) (γ δ) :
     ((g * ofInt γ * hop p.leg : G) : Lat) = (g * ofInt δ * hop p.leg : G) ↔ (γ : _ ⧸ keeps p.asIdeal) = δ := by
   rw [QuotientGroup.eq, QuotientGroup.eq, ← conj_mem_iff p]; simp [mul_assoc]
@@ -141,10 +120,6 @@ theorem hecke_mk [AddCommMonoid E] (φ : Lat → E) (g : G) : hecke p φ g = ∑
 
 theorem hecke_smul [AddCommMonoid E] (φ : Lat → E) (g : G) (Λ) : hecke p φ (g • Λ) = hecke p (φ <| g • ·) Λ := by
   induction Λ using QuotientGroup.induction_on; simp [hecke_mk p, mul_assoc]
-
-theorem hecke_upper [AddCommMonoid E] (φ : Lat → E) (g : G) :
-    hecke p φ g = φ (g * hop p.leg⁻¹ : G) + ∑ b ∈ .range p, φ (g * upper (b : Adele) * hop p.leg : G) := by
-  simp [hecke_mk p, turn, mk_fricke_heckeMatrix, Finset.sum_range]
 
 theorem hecke_sheet [AddCommMonoid E] (φ : Lat → E) (g : G) {e} {t : FldInt} (m : (t : Fld) ∈ auxPow e) (n : t ∉ p.asIdeal) :
     hecke p φ (g * sheetMatrix e : G) = φ (g * dil p.leg * sheetMatrix (e + p.cls) : G) +
@@ -218,13 +193,6 @@ theorem edges_swap : (edges p).map Prod.swap = edges p := by
     simp [F, shift_mk a, shift_mk b, shift_mk c, ← mul_assoc, back])
   rw [e, Measure.map_smul _ (by fun_prop), Measure.map_map measurable_swap m, s, ← Measure.map_map m (preserving_shift c).1, (preserving_shift c).2]
 
-theorem lintegral_neighbour_comm₂ {F : Lat → Lat → ℝ≥0∞} (m : Measurable (uncurry F)) : ∫⁻ Λ, ∑ i, F (neighbourLattice₂ p Λ i) Λ = ∫⁻ Λ, ∑ i, F Λ (neighbourLattice₂ p Λ i) := by
-  have a {F} (m : Measurable F) : ∫⁻ z, F z ∂edges p = ∫⁻ Λ, ∑ i, F (Λ, neighbourLattice₂ p Λ i) := by
-    rw [lintegral_finsetSum _ fun _ _ => by fun_prop, edges, lintegral_finsetSum_measure]
-    exact Finset.sum_congr rfl fun i _ => lintegral_map m (by fun_prop)
-  have := a m
-  rwa [← edges_swap p, lintegral_map m measurable_swap, a (by fun_prop)] at this
-
 theorem integral_neighbour_comm₂ [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Lat → Lat → E} (i : Integrable (uncurry F) (edges p)) :
     ∫ Λ, ∑ i, F (neighbourLattice₂ p Λ i) Λ = ∫ Λ, ∑ i, F Λ (neighbourLattice₂ p Λ i) := by
   have a {F : _ → E} (i : Integrable F (edges p)) : ∫ z, F z ∂edges p = ∫ Λ, ∑ i, F (Λ, neighbourLattice₂ p Λ i) := by
@@ -247,9 +215,6 @@ theorem quasiMeasurePreserving_neighbour₂ (i) : Measure.QuasiMeasurePreserving
 theorem memLp_neighbour₂ [NormedAddCommGroup E] {φ : Lat → E} {q} (h : MemLp φ q) (i) : MemLp (fun Λ => φ (neighbourLattice₂ p Λ i)) q :=
   (h.of_measure_le_smul (by simp) (map_neighbour_le₂ p i)).comp_of_map (by fun_prop)
 theorem memLp_hecke [NormedAddCommGroup E] {φ : Lat → E} {q} (h : MemLp φ q) : MemLp (hecke p φ) q := memLp_finsetSum _ fun i _ => memLp_neighbour₂ p h i
-
-theorem lintegral_hecke {φ : Lat → ℝ≥0∞} (m : Measurable φ) : ∫⁻ Λ, hecke p φ Λ = (p + 1) * ∫⁻ Λ, φ Λ :=
-  (lintegral_neighbour_comm₂ p (F := fun Λ _ => φ Λ) (by fun_prop)).trans (by simp [lintegral_const_mul _ m])
 
 theorem integral_hecke [NormedAddCommGroup E] [NormedSpace ℝ E] {φ : Lat → E} (i : Integrable φ) : ∫ Λ, hecke p φ Λ = (p + 1 : ℝ) • ∫ Λ, φ Λ := by
   have j := integrable_finsetSum_measure.1 (sum_map_neighbour₂ p ▸ i.smul_measure (c := p + 1) (by simp))

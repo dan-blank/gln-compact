@@ -129,8 +129,6 @@ def zC (j : J) (k : Fin 2) : Centre (D.commutant L y) := segreC y o j 0 k + tC y
 
 @[simp] theorem val_centreElement (j k) : Centre.val (zC y o j k) = D.z L.toJets (y ·) j k := by rw [zC, map_add, map_mul, val_segreC, val_segreC]; rfl
 
-theorem commutes_eqn (b) : D.Commutes L y (D.eqn L.toJets (y ·) b) :=
-  (D.commutant L y).sub_mem (commutes_fine y o (y b) gaussPoint.η) (commutes_point y o b false _ (.inr (.inr rfl)))
 theorem commutes_segre (j k l) : D.Commutes L y (D.segre L.toJets (y ·) j k l) := by rw [← val_segreC y o]; exact (segreC y o j k l).val_mem
 theorem commutes_z (j k) : D.Commutes L y (D.z L.toJets (y ·) j k) := by rw [← val_centreElement y o]; exact (zC y o j k).val_mem
 

@@ -198,10 +198,6 @@ theorem actual_K (y) (ψ : Profile G) : (actual b y).K T ψ = T.K (ψ.about y) :
 theorem K_move (g ψ) : x.K (T.move g) ψ = perm g (x.K T ψ) := by
   rw [K, ext_frame_K b.e (C.move_mem m g) (b.C'.move_mem (b.e.mem m) g) (Points.nonempty G).some (by simp [b.e.K_about m])]; exact x.val.map_perm ..
 
-theorem K_translate (g ψ) : x.K (T.translate g) ψ = x.K T (g • ψ) := by
-  rw [K, ext_frame_K b.e (C.translate_mem m g) (b.C'.translate_mem (b.e.mem m) g) (Points.nonempty G).some (by simp [Divisor.translate_about, b.e.K_about m])]
-  simp [K, Divisor.translate_about]
-
 theorem K_sub_eq (E) (ψ : Profile G) : x.K (T.sub E) ψ = x.val ((b.e.frame T).K (E.push b.e.pt b.e.injective + ψ.about b.u.pt)) := by
   rw [K, ext_frame_K b.e (C.sub_mem m E) (b.C'.sub_mem (b.e.mem m) (E.push b.e.pt b.e.injective)) (Points.nonempty G).some (by simp [← b.e.K_push m])]; rfl
 

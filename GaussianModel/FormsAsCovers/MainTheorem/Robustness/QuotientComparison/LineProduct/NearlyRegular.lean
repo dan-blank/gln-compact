@@ -147,45 +147,6 @@ theorem kos_turn {M : Y.Mod H} {z : Fin k → _} {g a} : kos Rk (turn M) z g a �
   unfold kos; generalize differential (turn M) z g a = D, differential M z g a = E at e
   exact Rk_le_semilinear j fun v (z : D v = 0) => ⟨by rw [LinearMap.mem_ker, ← e, z, j.map_zero], fun h => (i.2.exists.1 h).imp fun w h => i.1 ((e w).trans h)⟩
 
-set_option maxHeartbeats 800000 in
-theorem exists_kos (k r m : ℕ) : ∃ n : ℕ, ∀ {P : Type} [Divisors P] {d} {X : Summit.Model P d} {Y : X.Over} {H H'} (T : PolarisedCircleProduct Y H H') {M : Y.Mod H} {a Q g e : Deg H'} {t : ℚ} {η : ℝ}
-    {y : Fin k → Subring.center Y.Ring} {x : Subring.center Y.Ring} {z : Fin r → Subring.center (Y.line.all.Alg H')},
-    (∀ c : Deg H, IsConvex c.1 → IsOver M c ∧ tame M c = ⊤) → IsConvex a.1 ∧ IsConvex Q.1 ∧ IsConvex g.1 ∧ IsConvex e.1 → 0 ≤ t →
-    (∀ x, Q.1 (x.1, 0) = Q.1 x ∧ g.1 x = t * |x.2| ∧ e.1 (x.1, 0) ≤ e.1 x) → (∀ i, (y i).1 ∈ Y.all.sec (T.mid Q)) → x.1 ∈ Y.all.sec (T.mid e) →
-    (∀ i, (z i).1 ∈ Y.line.all.deg H' (Q + g + e)) → (∀ s ∈ Y.line.all.deg H' (Q + g + e), s ^ m ∈ Ideal.span (.range (z · |>.1))) →
-    (∀ i ≤ n, ∀ j ≤ n, ∀ l ≤ n, letI b := a + i • Q + j • g + l • e; rowKoszulLength M y (T.mid Q) (T.mid b) ≤ .ofReal η ∧ (slopes b).1 + (slopes b).2 + 4 * t ≤ T.L ∧
-      2 * Over.loss M (T.mid b) (T.mid (b + e)) x + |(slopes e).1 + (slopes e).2| / T.L * dim M (T.mid (b + e)) ≤ η) →
-    kos Rk (T.times M) z (Q + g + e) a ≤ 2 ^ n * .ofReal η := by
-  refine ⟨(m + m + 1) * (k + 2 + r + 1) + 18, fun {P} _ d X Y H H' T M a Q g e t η y x z rows ⟨ca, cQ, cg, ce⟩ p eq dy dx dz span h => ?_⟩
-  let w i := Y.line.all.cen g (PolarisedCircleProduct.ends Y t i); let u := Y.line.all.cen e (raised x)
-  let Ω (n : ℕ) := {a | ∀ i ≤ n, ∀ j ≤ n, ∀ l ≤ n, letI b := a + i • Q + j • g + l • e
-    rowKoszulLength (T.long M) (raised <| y ·) Q b ≤ .ofReal η ∧ kos Rk (T.long M) w g b ≤ .ofReal η ∧ kos Rk (T.long M) ![u] e b ≤ .ofReal η}
-  have anti : Antitone Ω := fun _ _ le _ h i _ j _ l _ => h i (by omega) j (by omega) l (by omega)
-  have step (i j l : Fin 2) {s} (k : i.1 • Q + j.1 • g + l.1 • e = s) (n) : ∀ a ∈ Ω (n + 1), a + s ∈ Ω n := fun a h i' _ j' _ l' _ => by
-    rw [show a + s + i' • Q + j' • g + l' • e = a + (i' + i) • Q + (j' + j) • g + (l' + l) • e by rw [← k]; module]
-    exact h _ (by omega) _ (by omega) _ (by omega)
-  have deg i : (w i * u).1 ∈ Y.line.all.deg H' (g + e) := SetLike.mul_mem_graded (of_mem ..) (of_mem ..)
-  have first := kos_product Rk (M := T.long M) (y := w) (w := ![u]) (m := 1) (n := 18) (g := g) (g' := e) (Ω := Ω) (fun _ => of_mem ..) (Fin.forall_fin_one.2 (of_mem ..)) deg
-    (fun i _ => Ideal.subset_span ⟨i, by simp⟩) ⟨anti, by rintro _ (rfl | rfl | rfl); exacts [step 0 1 0 (by simp), step 0 0 1 (by simp), step 0 1 1 (by simp)]⟩
-    (fun a h => by simpa only [zero_smul, add_zero] using (h 0 le_rfl 0 le_rfl 0 le_rfl).2) rfl
-  grw [kos_turn, pow_add, mul_assoc]
-  refine kos_product Rk (y := (Y.line.all.cen Q <| raised <| y ·)) (g := Q) (Ω := (Ω <| · + 18)) (fun _ => of_mem ..) deg dz
-    (fun i j => span _ (add_assoc Q g e ▸ SetLike.mul_mem_graded (of_mem ..) (deg j))) ⟨fun _ _ l => anti (by omega), ?_⟩
-    (fun a h => ⟨le_mul_of_one_le_of_le (one_le_pow₀ one_le_two) (by simpa only [zero_smul, add_zero] using (h 0 bot_le 0 bot_le 0 bot_le).1), first a h⟩) rfl a fun i hi j hj l hl => ?_
-  · rintro _ (rfl | rfl | rfl) n; exacts [step 1 0 0 (by simp) _, step 0 1 1 (by simp) _, step 1 1 1 (by simp) _]
-  have c : IsConvex (a + i • Q + j • g + l • e).1 := (convex _).Convex.add_mem (add_mem (add_mem ca (nsmul_mem cQ _)) (nsmul_mem cg _)) (nsmul_mem ce _)
-  specialize h i hi j hj l hl
-  generalize a + i • Q + j • g + l • e = b at h c
-  have o {b : Deg H'} (c : IsConvex b.1) := rows (T.mid b) (Line.isConvex_middle c)
-  have c' : IsConvex (b + e).1 := Divisors.add_mem c ce
-  refine ⟨(T.koszulDefect_raised_le dy (eq · |>.1) fun n => (o ((convex _).Convex.add_mem c (nsmul_mem cQ n))).2).trans h.1,
-    (T.koszulDefect_ends_eq_zero (mod_cast p) (eq · |>.2.1) (o c).2 c h.2.1).trans_le bot_le, (kos_single Rk (of_mem ..)).trans ?_⟩
-  have := T.loss_long ⟨(o c).1, (o c').1⟩ ⟨(o c).2, (o c').2⟩ (mem_step (T.raised_mem (eq · |>.2.2) dx) b) (mem_step dx (T.mid b)) T.fn_raised
-  rw [Over.loss, Over.mul, add_sub_cancel_left] at this
-  grw [← h.2.2, ← this, ENNReal.ofReal_add (by positivity) (by positivity), ENNReal.ofReal_toReal (Rk_row_ne_top (T.finite_long (o c).1.finite) _ _),
-    ENNReal.ofReal_toReal (Rk_row_ne_top (T.finite_long (o c').1.finite) _ _)]
-  rfl
-
 end
 
 end FormsAsCovers.Summit.Robustness.Link

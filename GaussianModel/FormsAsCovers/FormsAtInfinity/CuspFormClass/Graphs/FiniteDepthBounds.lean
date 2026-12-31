@@ -62,25 +62,10 @@ theorem IsConcaveAtInfinity.abs_le (h : IsConcaveAtInfinity F.toFibre C) (cτ : 
     ⟨(low on).mono fun _ _ => min_le_left .., on, fun N i on => (eff _).2 N (cuts N (fun _ a b c => i a b (inherits a b c)) (liesOn_mono (low on) inf_le_left))
       ((low on).mono fun _ _ => min_le_of_right_le (min_le_right ..))⟩).trans_eq (by simp only [Fintype.card_empty]; ring)
 
-theorem IsConcaveAtInfinity.isTest (h : IsConcaveAtInfinity F.toFibre C) (d : E ∈ Y.Div) (sum : ∀ p, E p + G p = F.z p) : ∀ᶠ T in F.theories, ∀ t, ∀ a ≥ 0, T.Additive (T.LiesOn (F.z ⊓ C)) t →
-    (∀ M, T.LiesOn (F.z ⊓ (C ⊓ E)) M ∨ T.LiesOn (F.z ⊓ (C ⊓ G)) M → |t M| ≤ a * T.mass M) → T.IsTest (T.LiesOn (F.z ⊓ C)) (a * (2 ^ F.C) ^ 2) t := by
-  obtain ⟨A, cA, eA⟩ := h.exists_concave
-  have := h.div; have := F.dom.div
-  filter_upwards [F.rich (eventually_nef cA), F.rich (eventually_nef (Y.sup_mem cA (zero_mem _))), price_eventually_theory_constants_eq F, F.rich (eventually_eff (D := F.z ⊓ (C ⊓ E)) (by divisor)),
-    F.rich (eventually_div (u := (F.z ⊓ C) ⊔ 0 - (F.z ⊓ (C ⊓ E)) ⊔ 0) (by divisor))] with T n n' cost eff div t a pa add le
-  rw [← liesOn_congr eA] at add ⊢
-  refine cost.2 ▸ isTest_of_concave (D := ![(F.z ⊓ (C ⊓ E)) ⊔ 0, (F.z ⊓ C) ⊔ 0 - (F.z ⊓ (C ⊓ E)) ⊔ 0])
-    (Fin.forall_fin_two.2 ⟨eff, div, sub_nonneg.2 (by gcongr; exact inf_le_left)⟩) n n' (by simp [eA]) add pa
-    (Fin.forall_fin_two.2 ⟨fun N on => le N (.inl (liesOn_sup_zero ▸ on)), fun N on => le N (.inr (on.mono fun p => ?_))⟩)
-  have := sum p; dsimp; grind
-
 def IsWellInside (F : Setup Y) (U : Ultrafilter P) (C : P → ℝ) : Prop := ∃ c > 0, ∀ᶠ p in U, c * F.z p ≤ C p
 
 theorem IsWellInside.inf {U} : IsWellInside F U C → IsWellInside F U E → IsWellInside F U (C ⊓ E)
   | ⟨a, pa, h⟩, ⟨b, pb, k⟩ => ⟨min a b, lt_min pa pb, (h.and k).mono fun p l => (min_mul_of_nonneg _ _ (F.nonneg p)).trans_le (min_le_min l.1 l.2)⟩
-
-theorem between_or_between_sub (U) (C) (pos : 0 < a) : IsWellInside F U C ∨ IsWellInside F U (a • F.z - C) := (U.em fun p => a / 2 * F.z p ≤ C p).imp (⟨_, half_pos pos, ·⟩)
-  fun h => ⟨_, half_pos pos, h.mono fun p l => by dsimp; linarith⟩
 
 theorem of_long {Z : Y.Convex} {Q : ℕ → Sheaves P → Prop} (h : ∀ N, ∀ᶠ T in (long N (wider F) Z).theories, Q N T) :
     ∀ᶠ T in F.theories, ∀ s > (0 : ℝ), s ≤ 1 → T.Dom s Z.1 → ∃ N : ℕ, 1 / (N + 1) ≤ 2 * s ∧ Q N T := by

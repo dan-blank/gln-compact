@@ -12,15 +12,6 @@ theorem size_dil_le (r : Leg) : size (dil r) ≤ 2 * r.skew * max (fldRoot r) (f
   have o : 1 ≤ max (fldRoot r) (fldRoot r)⁻¹ := by simpa [one_le_inv₀ (Real.exp_pos _)] using le_total ..
   have := r.skew_pos
   grw [size_dil, Leg.norm_root_le, Leg.norm_root_le, Leg.skew_inv, Leg.coe_inv, fldRoot_inv, max_le o le_sup_left, max_le o le_sup_right]; linarith
-theorem size_dil_real {r : ℝ} (p : 0 < r) : size (dil (.real r)) ≤ 2 * max (√r) (√r)⁻¹ := by
-  have k {r : ℝ} (o : 1 ≤ r) : max (fldRoot r) (fldRoot r)⁻¹ ≤ √r :=
-    max_le (fldRoot_le_sqrt o) ((inv_le_one_of_one_le₀ (one_le_fldRoot o)).trans (by simpa))
-  grw [size_dil_le, Leg.skew_real, Leg.coe_real p, mul_one]; gcongr 1
-  obtain o | o := le_total 1 r
-  exacts [le_max_of_le_left (k o), le_max_of_le_right (by simpa [fldRoot_inv, and_comm] using k ((one_le_inv₀ p).2 o))]
-theorem size_dil_prime (p : RayPrime) : size (dil p.leg) ≤ 2 * Leg.maxSkew * fldRoot p.1 := by
-  have o := one_le_fldRoot (r := p.1) (mod_cast p.2.pos)
-  grw [size_dil_le, p.skew_le, p.coe_leg, max_eq_left ((inv_le_one_of_one_le₀ o).trans o)]
 theorem dil_le_exp : ∃ C > 0, ∀ r : Leg, size (dil r) ≤ 2 * Real.exp (C * ‖r‖) ∧ move (dil r) ≤ 2 * (Real.exp (C * ‖r‖) - 1) := by
   refine Leg.norm_archLog_le.imp fun C ⟨p, k⟩ => ⟨p, fun r => ?_⟩
   have h (s : Leg) : ‖s.root‖ ≤ Real.exp (C * ‖s‖) ∧ ‖s.root - 1‖ ≤ Real.exp (C * ‖s‖) - 1 := by
@@ -73,12 +64,6 @@ theorem mem_of_inf {S : Submonoid G} (u : ∀ x, upper (Adele.inf x) ∈ S) (l :
   obtain ⟨a, b, c, d, rfl⟩ := mem_identityComponent_iff.1 m
   exact mul_mem (mul_mem (mul_mem (l a) (u b)) (l c)) (u d)
 theorem exists_elementary (g : G) : ∃ a b c d, lower a * upper b * lower c * upper d = g := elementary g
-theorem surjective_mod {I : Ideal FldInt} (n : I ≠ ⊥) : Function.Surjective (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)) := fun g => by
-  have := I.finiteQuotientOfFreeOfNeBot n
-  have := elementary g
-  simp only [Ideal.Quotient.mk_surjective.exists] at this
-  obtain ⟨a, b, c, d, rfl⟩ := this
-  exact ⟨lower a * upper b * lower c * upper d, by entries []⟩
 theorem exists_even_level (k) : ∃ γ ∈ IntMat.even, atLevel (ofInt γ) = k := by
   have := elementary k
   simp only [toModN_surjective.exists] at this
@@ -129,7 +114,6 @@ theorem markAt_mulVec_le (g : G) (y v) : markAt (g.1 *ᵥ y) v ≤ size g * mark
 theorem markLen_nonneg (y) : 0 ≤ markLen y := Real.rpow_nonneg (Finset.prod_nonneg fun _ _ => pow_nonneg (markAt_nonneg ..) _) _
 theorem markLen_pow (y) : markLen y ^ fldDeg = ∏ v, markAt y v ^ v.mult := 
   Real.rpow_inv_natCast_pow (Finset.prod_nonneg fun _ _ => pow_nonneg (markAt_nonneg ..) _) fldDeg_pos.ne'
-theorem Unimodular.markLen_pos (h : Unimodular y) : 0 < markLen y := Real.rpow_pos_of_pos (Finset.prod_pos fun v _ => pow_pos (h.markAt_pos v) _) _
 theorem markLen_le (y) : markLen y ≤ ‖y‖ := le_of_pow_le_pow_left₀ fldDeg_pos.ne' (norm_nonneg _) <| by
   rw [markLen_pow, pow_fldDeg]; gcongr; exacts [fun _ _ => pow_nonneg (markAt_nonneg ..) _, markAt_nonneg .., markAt_le ..]
 theorem le_markLen {R : ℝ} (h : ∀ v, R ≤ markAt y v) : R ≤ markLen y := (le_total R 0).elim (·.trans (markLen_nonneg _)) fun _ =>
@@ -139,13 +123,6 @@ theorem markLen_smul_pow (x : Adele) (y) : markLen (x • y) ^ fldDeg = archNorm
 theorem markLen_root_smul (r : Leg) (y) : markLen (r.root • y) = fldRoot (r * auxNorm r.cls) * markLen y := by
   rw [← pow_left_inj₀ (markLen_nonneg _) (mul_nonneg (Real.exp_nonneg _) (markLen_nonneg _)) fldDeg_pos.ne', markLen_smul_pow, mul_pow, r.archNorm_root]
   congr 1; rw [Real.sqrt_eq_iff_eq_sq (mul_pos r.pos (auxNorm_pos _)).le (by positivity), ← pow_mul', fldRoot_pow (by simp)]
-theorem markLen_smul (r : Leg) (y) : markLen (r.val • y) = fldRoot (r * auxNorm r.cls) ^ 2 * markLen y := by
-  rw [← r.root_mul_self, mul_smul, markLen_root_smul, markLen_root_smul]; ring
-theorem markLen_mulVec_le (g : G) (y) : markLen (g.1 *ᵥ y) ≤ size g * markLen y :=
-  le_of_pow_le_pow_left₀ fldDeg_pos.ne' (mul_nonneg (size_pos g).le (markLen_nonneg _)) <| by
-    simp only [mul_pow, markLen_pow]; simp only [pow_fldDeg, ← Finset.prod_mul_distrib, ← mul_pow]
-    gcongr; exacts [fun _ _ => pow_nonneg (markAt_nonneg ..) _, markAt_nonneg .., markAt_mulVec_le ..]
-
 def mark (g : G) : Plane := fun i => g i 1
 def coMark (y : Plane) : Plane := fun i =>
   (.of (fun v => star (![(y 1).1 v, -(y 0).1 v] i) / (‖(y 0).1 v‖ ^ 2 + ‖(y 1).1 v‖ ^ 2 : ℝ))
@@ -174,7 +151,6 @@ theorem coMark_root_smul (r : Leg) (y) : coMark (r.root • y) = r⁻¹.root •
   have n := left_ne_zero_of_mul_eq_one e
   have := (map_ne_zero (starRingEnd ℂ)).2 n
   fin_cases i <;> simp [coMark, mul_pow, ← mul_add, ← Complex.mul_conj' (r.root.1 v), eq_inv_of_mul_eq_one_right e] <;> field_simp
-theorem coMark_smul (r : Leg) (y) : coMark (r.val • y) = r⁻¹.val • coMark y := by simp only [← Leg.root_mul_self, mul_smul, coMark_root_smul]
 theorem continuousOn_coMark : ContinuousOn coMark {y | Unimodular y} := by
   refine continuousOn_pi.2 fun i => .prodMk (ArchOf.isClosedEmbedding_coe.continuousOn_iff.2 <| continuousOn_pi.2 fun v => .div ?_ (by fun_prop) fun y h => mod_cast (sq_pos_of_ne h v).ne') ?_
   · fin_cases i <;> simp <;> fun_prop
@@ -195,8 +171,6 @@ theorem mark_mul_dil (g : G) (r) : mark (g * dil r) = r⁻¹.root • mark g := 
 theorem markLen_mul_dil (g : G) (r) : markLen (mark (g * dil r)) = markLen (mark g) / fldRoot (r * auxNorm r.cls) := by
   rw [mark_mul_dil, markLen_root_smul, Leg.coe_inv, show r⁻¹.cls = -r.cls from rfl, auxNorm_neg, ← mul_inv, fldRoot_inv, inv_mul_eq_div]
 theorem norm_mark_le (g : G) : ‖mark g‖ ≤ size g := (pi_norm_le_iff_of_nonempty _).2 fun _ => abs_le_size ..
-theorem inv_size_le (g : G) (v) : (size g)⁻¹ ≤ markAt (mark g) v := (inv_le_iff_one_le_mul₀' (size_pos g)).2 <| by
-  grw [← size_inv, ← markAt_mulVec_le, ← mark_mul, inv_mul_cancel]; simp [markAt, mark]
 theorem horo_add (y θ t) : horo y (θ + t) = horo y θ * slide t := by simp only [horo, slide_add, mul_assoc]
 theorem coe_horo (h : Unimodular y) (θ) : (horo y θ).1 = !![coMark y 0 + y 0 * (auxMu * θ), y 0; coMark y 1 + y 1 * (auxMu * θ), y 1] := by
   rw [horo, Matrix.SpecialLinearGroup.coe_mul]; simp [h]
@@ -210,18 +184,9 @@ theorem angle_mul_slide (g : G) (θ) : angle (g * slide θ) = angle g + θ := by
   simpa [horo_add] using angle_horo (mark_ne_zero g) (angle g + θ)
 theorem angle_mul_dil (g : G) (r) : angle (g * dil r) = r.val * angle g := by
   simp [angle, mark_mul_dil, coMark_root_smul, Matrix.mul_apply, coe_dil, ← r.root_sq]; ring
-theorem horo_mul_dil (h : Unimodular y) (θ r) : horo y θ * dil r = horo (r⁻¹.root • y) (r.val * θ) := by
-  rw [← horo_mark (_ * _), mark_mul_dil, angle_mul_dil, mark_horo h, angle_horo h]
 theorem angle_apply (g : G) (v) : (auxMu * angle g).1 v =
     ((g 0 0).1 v * star ((g 0 1).1 v) + (g 1 0).1 v * star ((g 1 1).1 v)) / (‖(g 0 1).1 v‖ ^ 2 + ‖(g 1 1).1 v‖ ^ 2 : ℝ) := by
   rw [mu_mul_angle]; simp [coMark, mark]; ring
-theorem angle_apply_le (g : G) (v) : (‖(auxMu * angle g).1 v‖ + 1) * markAt (mark g) v ≤ size g := by
-  have p := (mark_ne_zero g).markAt_pos v
-  have k i j := norm_mul_le_of_le ((le_markAt _ i v).trans (markAt_coMark (mark g) v)) ((g j 0).norm_apply_le v)
-  have a : ‖(auxMu * angle g).1 v‖ ≤ _ := le_of_eq_of_le (by rw [mu_mul_angle]; rfl) (norm_sub_le_of_le (k 0 1) (k 1 0))
-  have b : markAt (mark g) v ≤ _ := (max_le_max ((g 0 1).norm_apply_le v) ((g 1 1).norm_apply_le v)).trans (max_le_add_of_nonneg (by simp) (by simp))
-  rw [← mul_add, le_inv_mul_iff₀ p] at a
-  linarith [size_eq g]
 theorem size_le_mark (g : G) : size g ≤ 2 * (‖coMark (mark g)‖ + ‖mark g‖ * (‖auxMu * angle g‖ + 1)) := by
   conv_lhs => rw [← horo_mark g, size_eq, coe_horo (mark_ne_zero g)]
   have a i := norm_le_pi_norm (mark g) i

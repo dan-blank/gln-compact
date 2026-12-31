@@ -61,9 +61,6 @@ theorem sum_sup : sum P ⊔ sum Q = sum fun a => P a ⊔ Q a := by
   choose a p b q e using h
   exact ⟨fun _ k => a k (), p, fun _ k => b k (), q, funext₂ fun _ k => congrFun (e k) ()⟩
 
-theorem image_sum : (toMap (hom α r)).image (sum P) = sum fun a => (toMap r).image (P a) := by
-  ext; simp [Laurent.exists_unit_fun, funext_iff, Unique.forall_iff, Classical.skolem, forall_and]; rfl
-
 theorem ker_hom : (hom α r).ker = sum fun _ => r.ker := by ext; simp [funext_iff]; rfl
 
 variable [Ranked N] [Nonempty α]

@@ -84,19 +84,6 @@ theorem rk_Γ_sup (m : T ∈ v.frames) (a : v.dom T A) (E : Divisor G P) :
     rk (v.Γ T A ⊔ (T.K E).pow ι) = T.unit * (v.h0 A T.width - v.h0 A (T.width - E.mass) + Nat.card ι * max (T.width - E.mass) 0) := by
   rw [eq_sub_of_add_eq (rk_sup_add_inf (v.Γ T A) _), v.rk_Γ_inf m a, v.rk_Γ m a, rk_pow, T.rk_K]; ring
 
-theorem rk_step_le (a : v.field A) {r : ℝ} (h : ∀ t, v.h0 A w - v.h0 A (w - t) ≤ t * r) : rk (v.step A w) ≤ r := by
-  obtain n | p := le_or_gt w 0
-  · have := h 1
-    grw [v.step_le_of_h0 a v.field.bot bot_le (by simp [v.h0_of_nonpos _ n])]
-    simpa [v.h0_of_nonpos A n, v.h0_of_nonpos A (w := w - 1) (by linarith), rk_bot] using this
-  obtain ⟨T, m, rfl, o, -⟩ := exists_frame v A w Set.countable_empty
-  suffices T.unit * (rk (v.step A T.width) - r) ≤ 0 by nlinarith [T.unit_pos]
-  refine ge_of_tendsto (v.tendsto_dist_step m ⟨a, o⟩) ?_
-  filter_upwards [thin_mass_pos, tendsto_mass_thin.eventually_le_const p] with α q l
-  grw [le_div_iff₀ q, ← abs_rk_sub_le, ← neg_le_abs, rk_Γ_sup v m ⟨a, o⟩, T.rk_mark (v.on_step a o _) (by simpa), Divisor.mass_about,
-    max_eq_left (by linarith)]
-  nlinarith [h α.mass, T.unit_pos]
-
 theorem excess_step_kernel_le (m : U ∈ v.frames) {α : Profile G} (l : α.mass ≤ U.width) (w) :
     (w - α.mass) * exc (U.K (α.about v.pt)) (v.step (U.K (α.about v.pt)) w) ≤ U.unit * (α.mass ^ 2 + C.bound * ∫ g, α g ^ 2) := by
   have k := v.field_K m α

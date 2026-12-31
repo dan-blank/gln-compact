@@ -142,9 +142,6 @@ theorem ext {x y : Full} (a : addr x = addr y) (m : mat x = mat y) : x = y := eq
 theorem coords_symm (x i) : Alg.coords (equiv.symm x) i = scalEquiv.symm (Alg.coords x.1 i, coordsL x.2 i) :=
   congrFun (Alg.coords.apply_symm_apply _) i
 
-theorem reducedNorm_equiv_symm (x) : reducedNorm₂ (equiv.symm x) = scalEquiv.symm (reducedNorm₂ x.1, x.2.det) := by
-  rw [RingEquiv.eq_symm_apply, scalEquiv_apply, ← reducedNorm_addr, ← det_mat, addr_symm, mat_symm]
-
 @[fun_prop] theorem continuous_equiv : Continuous equiv := continuous_addr.prodMk continuous_mat
 
 @[fun_prop] theorem continuous_symm : Continuous equiv.symm := Alg.coords.symm.continuous.comp <| continuous_pi fun i =>

@@ -106,8 +106,6 @@ def cup (μ : IsBox M N P) (e : i + j = n) : X.H i M →ₗ[k] Y.H j N →ₗ[k]
     (fun a c d => by rw [← algebraMap_smul X.A, LinearMap.map_smulₛₗ₂, Map.Linear.commutes]; exact algebraMap_smul ..) (fun _ => map_add _)
     fun a c d => by rw [← algebraMap_smul Y.A, map_smulₛₗ, Map.Linear.commutes]; exact algebraMap_smul ..
 
-theorem cup_apply (e : i + j = n) (c : X.H i M) (d : Y.H j N) : μ.cup e c d = Map.cup μ.bil e c d := rfl
-
 theorem cup_smul_left (e : i + j = n) (a : X.A) (c : X.H i M) (d : Y.H j N) : μ.cup e (a • c) d = (X.fst Y).ring a • μ.cup e c d :=
   (Map.cup μ.bil e).map_smulₛₗ₂ a c d
 
@@ -157,11 +155,6 @@ theorem exists_kunneth (n : ℕ) (g : X.G) (h : Y.G) :
 
 def kunneth (μ : IsBox M N P) (n : ℕ) (g : X.G) (h : Y.G) :
     (∀ p : antidiagonal n, (M.H p.1.1).deg g ⊗[k] (N.H p.1.2).deg h) ≃ₗ[k] (P.H n).deg (g, h) := (μ.exists_kunneth n g h).choose
-
-theorem kunneth_single (p : antidiagonal n) (c : (M.H p.1.1).deg g) (d : (N.H p.1.2).deg h) :
-    (μ.kunneth n g h (Pi.single p (c ⊗ₜ d))).1 = μ.cup (mem_antidiagonal.1 p.2) c d := by
-  refine ((μ.exists_kunneth n g h).choose_spec _).trans ?_
-  rw [Fintype.sum_eq_single p fun q ne => by rw [Pi.single_eq_of_ne ne, map_zero, map_zero], Pi.single_eq_same]; rfl
 
 theorem cup_zero_bijective : Bijective (lift (μ.cup (zero_add 0))) := by
   have e (x) : lift (μ.cup (zero_add 0)) x = μ.bil.total 0 (Pi.single 0 (Pi.single 0 x)) := by

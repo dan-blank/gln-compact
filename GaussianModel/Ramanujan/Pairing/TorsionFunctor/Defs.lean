@@ -57,8 +57,6 @@ abbrev cutAlg : (P.cut I).Alg := 𝒜.comap (P.cutMap I)
 
 def toCut : 𝒜.B →+* (cutAlg 𝒜 I).B := .mk' ⟨⟨𝒜.toComap _, rfl⟩, 𝒜.toComap_mul _⟩ (𝒜.toComap _).map_add
 
-theorem toCut_apply (x) : toCut 𝒜 I x = 𝒜.toComap (P.cutMap I) x := rfl
-
 theorem toCut_algebraMap (a : P.A) : toCut 𝒜 I (algebraMap P.A _ a) = algebraMap (P.cut I).A _ ((P.cutMap I).ring a) := by
   rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]; exact (𝒜.toComap _).map_smulₛₗ ..
 

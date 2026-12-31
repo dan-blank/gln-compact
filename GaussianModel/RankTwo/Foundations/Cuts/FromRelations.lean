@@ -73,34 +73,4 @@ theorem IsSub.exists_cutsTo (h : L.IsSub (X * V)) (w : Weight P) (t : ℝ) (t0 :
   have := exc_nonneg (N ⊓ M) J
   linear_combination r + rk M ^ ⌈t * rk M⌉₊ * exc (N ⊓ M) J * i
 
-theorem Cuts.specialise {n : ℕ} (h : Cuts V n e (sampledSystem₂ N A) Y) : ∃ C ≤ N, sampledSystem₂ C A = Y ∧ ∀ {K' : Lin} [Tensor K'] (x : Galois.Point K K'),
-    Cuts (V.map x) n e (sampledSystem₂ (x N) fun z => x (A z)) (sampledSystem₂ (x C) fun z => x (A z)) := by
-  generalize eq : sampledSystem₂ N A = X at h
-  induction h with
-  | zero i d p =>
-    obtain ⟨C, l, rfl⟩ := isSub_iff.1 (eq ▸ i)
-    exact ⟨C, l, rfl, fun x => .zero (isSub_sampled_of_le (x.mono l)) d p⟩
-  | succ _ s d le ih =>
-    obtain ⟨C, l, rfl, k⟩ := ih eq
-    obtain ⟨S, c, n, a⟩ := exists_common_sites C A
-    obtain ⟨M, B, T, t, j, m, b, i, rfl⟩ := V.exists_off c
-    have := HasLim.of_on t b
-    replace m := On.compl m j; replace b z := On.compl (b z) j
-    obtain ⟨D, l', -, r, rfl⟩ := s.exists_off n a m b Set.countable_empty (by simp) (by simp) (by simp) (by simp)
-    refine ⟨D, l'.trans (inf_le_left.trans l), rfl, fun x => (k x).succ ?_ d (by simpa only [size_map] using le)⟩
-    rw [map_sampled_of_le x i]
-    refine (step_sampled_excess_sup (x.on n) (fun z => x.on (a z)) (x.on m) (fun z => x.on (b z)) ((x.mono l').trans (x.inf_le ..))).mono (fun z => ?_) s.bdd
-    rw [← x.map_sup_of_indep (On.indep_compl (a z) (b z))]; exact (x.excess_spec_le ..).trans (r z)
-
-theorem CutsTo.specialise (h : (sampledSystem₂ N A).CutsTo w V t η Y s) : ∃ C ≤ N, sampledSystem₂ C A = Y ∧ ∀ {K' : Lin} [Tensor K'] (x : Galois.Point K K'),
-    (sampledSystem₂ (x N) fun z => x (A z)).CutsTo w (V.map x) t η (sampledSystem₂ (x C) fun z => x (A z)) s := by
-  obtain ⟨p, o, Q, k, e, q, r, c, b⟩ := h
-  obtain ⟨S, d, n, a⟩ := exists_common_sites N A
-  obtain ⟨M, m, rfl⟩ := q.exists_off d
-  simp only [sampledSystem_mul n a m fun _ => Class.bot _, sup_bot_eq] at c
-  obtain ⟨C, l, rfl, c'⟩ := c.specialise
-  refine ⟨C, l.trans inf_le_left, rfl, fun x => ⟨by simpa, o, _, k, e, isNonzeroSpace_sampled_bot (x M), by simpa using r, ?_, by simpa using b⟩⟩
-  simp only [sampledSystem_mul (x.on n) (fun z => x.on (a z)) (x.on m) fun _ => Class.bot _, sup_bot_eq]
-  exact (c' x).isSub (isSub_sampled_of_le (x.inf_le ..)) (.refl _)
-
 end RankTwoForms.Samp

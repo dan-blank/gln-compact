@@ -73,11 +73,6 @@ theorem exists_rep (l : d + 𝔸.h ≤ b) : ∃ y : Rep ι, ∀ (R : Type) [Ring
     ← BigLength.rank_eq, e]
   simp
 
-variable {𝔸 d x} in
-theorem cohomologyLength_cone_eq_zero_of_pos {A : Pencil ι (Val R)} {X} {p : _ ⟶ X} (t : IsTri (lin 𝔸 d x A) p) (l : d + 𝔸.h ≤ b) : ∀ j > 0, X.obj.hl b j = 0 := fun j p => by
-  simpa [cohomologyLength_O_of_ne_zero A.src (le_add_ρ 𝔸 l) (show j + 1 ≠ 0 by omega),
-    cohomologyLength_O_of_ne_zero A.tgt (le_add_ρ 𝔸 ((le_add_of_nonneg_right (Cells.h_nonneg (𝔸 := 𝔸))).trans l)) p.ne'] using homology_length_cone_le t.isExt b j
-
 theorem exists_norm_O_le : ∃ C : ℕ, ∀ (R : Type) [Ring R] [BigLength R] (W : Val R), ‖(O 𝔸 R d).obj W‖ ≤ C * len W := by
   obtain ⟨C, h⟩ := 𝔸.exists_esize_twist_le (-d)
   refine ⟨C * ∑ n ∈ .range (r + 1), Fintype.card (Mon ω d (n • 𝔸.h + d)), fun R _ _ W => ?_⟩
@@ -88,13 +83,5 @@ theorem exists_norm_O_le : ∃ C : ℕ, ∀ (R : Type) [Ring R] [BigLength R] (W
   show _ * esize ((𝔸.twist R d).obj ((O 𝔸 R d).obj W).obj) ≤ _
   rw [Large.esize_eq 0 (by simp +contextual [k])]
   simp [k, mul_assoc, Finset.sum_mul]
-
-theorem exists_norm_cone_le : ∃ C : ℕ, ∀ (R : Type) [Ring R] [BigLength R] (A : Pencil ι (Val R)) (X) (p : _ ⟶ X),
-    IsTri (lin 𝔸 d x A) p → ‖X‖ ≤ C * A.size := by
-  obtain ⟨C, h⟩ := exists_norm_O_le 𝔸 d
-  obtain ⟨D, k⟩ := exists_norm_O_le 𝔸 (d + 𝔸.h)
-  refine ⟨C + D, fun R _ _ A X p t => ?_⟩
-  rw [Pencil.size, Nat.cast_add]
-  linarith [FinPart.isNorm.le₃ t.isExt, h R A.tgt, k R A.src, mul_nonneg C.cast_nonneg (len_nonneg A.src), mul_nonneg D.cast_nonneg (len_nonneg A.tgt)]
 
 end FormsAsCovers.Hall.Angles.Free

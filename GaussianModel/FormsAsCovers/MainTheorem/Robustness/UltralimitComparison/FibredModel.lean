@@ -94,22 +94,6 @@ theorem image_image_oddEmbedding {F G : Type} [OpField F] [OpField G] (φ : F �
 
 theorem image_tens {F G : Type} [OpField F] [OpField G] (φ : F →ₒ G) (A W : Set F) : φ '' tens A W = tens (φ '' A) (φ '' W) := by simp [tens, Set.image_mul, Set.image_image]
 
-theorem Widths.Absorbs.exists_trim (h : Z.Absorbs B) {Q : ℕ → P → ℝ} (mono : Monotone Q) : ∃ W : ℕ × ℕ → Finset 𝔽, ∀ ε > 0, ∀ᶠ a in wide,
-    Z.Exact Q ε 0 (W a) ∧ Among ε (W a) (X.self.embed '' B.pad (a.1 + 1) a.2) ∧ Among ε (X.self.embed '' B.pad (a.1 + 1) a.2) (W a) := by
-  have ex (b : ℕ) := exists_diagonal (l := late) (W := fun _ => Finset 𝔽) (ι := Set.Ioi (0 : ℚ)) (tendsto_id'.2 Nat.hyperfilter_le_atTop)
-    (Q := fun ε i W => Z.Exact Q ε.1 0 W ∧ Among ε.1 W (X.self.embed '' B.pad b i) ∧ Among ε.1 (X.self.embed '' B.pad b i) W) fun s => by
-    obtain ⟨η, p, le⟩ := (s.eventually_all.2 fun i _ => eventually_le_nhds (Rat.cast_pos (K := ℝ) |>.2 i.2)).exists_gt
-    refine (h.pad (B.isPolytope_cube.natCast_smul b) (half_pos p)).mono fun i k => ?_
-    replace k : Z.Gen (η / 2) (((0 : ℚ) : ℝ) • Q) (X.self.embed '' B.pad b i) := by rw [Rat.cast_zero, zero_smul]; exact k.subset (Set.image_image ..).le
-    obtain ⟨trim, y, n, exact, dvd⟩ := k.exists_exact le_rfl mono
-    refine ⟨(k.1.image trim).toFinset, fun ε m => ?_⟩
-    have := le ε m; rw [Set.Finite.coe_toFinset]
-    exact ⟨exact.mono (by linarith), ⟨y, by linarith, Set.forall_mem_image.2 fun s m => ⟨s, .inr m, dvd_sub_comm.1 (dvd s m)⟩⟩, y, by linarith, fun s m => ⟨_, .inr ⟨s, m, rfl⟩, dvd s m⟩⟩
-  choose W trims using ex
-  refine ⟨fun a => W (a.1 + 1) a.2, fun ε p => ?_⟩
-  obtain ⟨η, z, lt⟩ := exists_pos_rat_lt p
-  exact eventually_curry_iff.2 (.of_forall fun b => (trims (b + 1) ⟨η, z⟩).mono fun _ k => ⟨k.1.mono lt.le, k.2.1.mono lt.le, k.2.2.mono lt.le⟩)
-
 namespace Inside
 variable (E : Inside B Y)
 
@@ -168,20 +152,5 @@ theorem eventually_excess (t i) {Λ : ℝ} (pΛ : 0 < Λ) (p : 0 < ε) :
     simpa [pΛ.ne'] using (Seeds.HasFewFunctions.up B.le (r := Λ * r) ⟨by positivity, y, le_rfl, by simpa using k⟩).excess_le pΛ
   exact le_trans (by linarith [(div_lt_iff₀ pΛ).2 small]) (add_le_add le_rfl key)
 
-theorem sharp [NeZero e] {Γ} (h : Z.Holds E.fn Y.tower Q) (gen : Generates Q E.fn) (base : Z.Absorbs B) (seeds : Z.Seeds Q c 𝒰 S O Γ e m)
-    (size : ∀ t, ulim 𝒰 (fun q => Rk (c.row Q Γ t q) ⊥) = .ofReal (m * max (t : ℝ) 0 ^ e))
-    (hull : ∀ q, ∀ N : Set X.F, N.Finite → ∀ Λ > 0, excess X.k Λ N ∅ ≤ excess (S q).Φ Λ ((S q).x '' (X.self.embed '' N)) ∅) :
-    Sharp E.fn c 𝒰 (fun _ => Rk) (S · |>.act) (c.row Q Γ) (m / Y.tower.v) := by
-  let _ := E.consts
-  obtain ⟨W, trim⟩ := base.exists_trim h.mono
-  refine Widths.IsAbsolute.sharp (B := fun q => ((S q).plain (O q) (Z.width c q)).bimodule) h ⟨seeds.grows gen h.le, fun _ => rfl, size, _, wide, inferInstance, _, _,
-    E.widens fun ε p => (trim ε p).mono fun _ => And.right, fun ε p => (trim ε p).mono fun _ => And.left, E.hull.mono fun i same t A ε Λ _ pΛ p near => ?_⟩
-  filter_upwards [trim _ (half_pos p), E.eventually_excess t i pΛ (half_pos p)] with a trim rich q
-  have key := hull q (tens (od '' (E.hom '' Y.tower.pad t i)) (B.pad (a.1 + 1) a.2)) (((((Y.tower.finite t i).image _).image _).image _).mul ((B.finite_pad ..).image _)) _
-    (mul_pos pΛ (B.count_pos (b := a.1 + 1) a.1.succ_pos a.2))
-  rw [image_tens (F := X.F), image_image_oddEmbedding (F := X.F), Set.image_image X.self.embed] at key
-  replace key := key.trans ((S q).le_excess ((near.map od).tens trim.2.2))
-  change _ ≤ excess (S q).Φ _ ((S q).x '' _) ∅
-  linarith [same t Λ pΛ]
 end Inside
 end FormsAsCovers.Summit.Robustness.Bridge

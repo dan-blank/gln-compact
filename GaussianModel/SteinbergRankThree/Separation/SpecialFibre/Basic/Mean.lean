@@ -32,13 +32,9 @@ theorem integrable_ballProb (h : Continuous f) (R : ℝ) : Integrable (fun v => 
 @[simp] theorem mean_zero (f) : mean 0 f = f 0 := by simp [mean_eq_integral]
 theorem mean_congr (h : ∀ v, ‖v‖ ≤ |R| → f (re v) = g (re v)) : mean R f = mean R g := by
   simp only [mean_eq_integral]; exact integral_congr_ae ((ae_ballProb R).mono fun _ => h _)
-theorem mean_neg (R) (f : Addr → ℝ) : mean R (fun t => -f t) = -mean R f := by simp only [mean_eq_integral, integral_neg]
 theorem mean_const_mul (R c) (f : Addr → ℝ) : mean R (fun t => c * f t) = c * mean R f := by simp only [mean_eq_integral, integral_const_mul]
 theorem mean_mul_const (R c) (f : Addr → ℝ) : mean R (fun t => f t * c) = mean R f * c := by simp only [mean_eq_integral, integral_mul_const]
 theorem mean_div (R c) (f : Addr → ℝ) : mean R (fun t => f t / c) = mean R f / c := mean_mul_const ..
-theorem mean_comp_neg (R) (f : Addr → ℝ) : mean R (fun t => f (-t)) = mean R f := by
-  have h := (Measure.measurePreserving_neg (volume : Measure RealAddress)).setIntegral_preimage_emb measurableEmbedding_neg (fun v => f (re (R • v))) (closedBall 0 1)
-  simp only [mean, setAverage_eq, ← h]; simp
 theorem mean_add (a : Continuous f := by fun_prop) (b : Continuous g := by fun_prop) : mean R (fun t => f t + g t) = mean R f + mean R g := by
   simp only [mean_eq_integral, integral_add (integrable_ballProb a R) (integrable_ballProb b R)]
 theorem mean_sub (a : Continuous f := by fun_prop) (b : Continuous g := by fun_prop) : mean R (fun t => f t - g t) = mean R f - mean R g := by
@@ -65,12 +61,6 @@ theorem abs_mean_sub_const_le (h : ∀ v, ‖v‖ ≤ |R| → |f (re v) - c| ≤
   simpa using abs_mean_sub_le (g := fun _ => c) h
 theorem exists_le_mean (R f) (a : Continuous f := by fun_prop) : ∃ v, ‖v‖ ≤ |R| ∧ f (re v) ≤ mean R f :=
   exists_notMem_null_le_integral (integrable_ballProb a R) (ae_ballProb R) |>.imp' (R • ·) fun v h => ⟨not_not.1 h.1, h.2.trans (mean_eq_integral ..).ge⟩
-theorem exists_mean_le (R f) (a : Continuous f := by fun_prop) : ∃ v, ‖v‖ ≤ |R| ∧ mean R f ≤ f (re v) := by
-  simpa [mean_neg] using exists_le_mean R fun t => -f t
-
-theorem mul_ballProb_le (R c) (h : ∀ t, 0 ≤ f t) (a : Continuous f := by fun_prop) : c * ballProb.real {v | c ≤ f (re (R • v))} ≤ mean R f :=
-  mean_eq_integral R f ▸ mul_meas_ge_le_integral_of_nonneg (.of_forall fun _ => h _) (integrable_ballProb a R) c
-
 @[fun_prop] theorem continuous_mean {X : Type*} [TopologicalSpace X] {R : X → ℝ} {f : X → Addr → ℝ} (a : Continuous R) (b : Continuous fun x : X × Addr => f x.1 x.2) :
     Continuous fun x => mean (R x) (f x) := by
   simp only [mean, setAverage_eq]

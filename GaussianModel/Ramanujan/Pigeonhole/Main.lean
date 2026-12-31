@@ -43,19 +43,6 @@ theorem exists_limit (𝒰 : Ultrafilter I) (P : I → Means F A C 1) :
 
 end Pigeon.Means
 
-theorem theorem_H (k : ℝ) (d : ℕ) (c : ℝ) {η : ℝ} (pos : 0 < η) : ∃ R : ℕ, ∀ {p : ℕ} {F : Fld p}, HardWith F.L k →
-    ∀ {K : Type} [Field K] {C : LenCat K}, C.Over F → ∀ {A V X : Type} [Fintype A] [Fintype V] [Fintype X], R ≤ Fintype.card A →
-    ∀ s t : X → V, (∀ v, Nat.card {x // s x = v ∨ t x = v} ≤ d) → ∀ (E : V → A → C) (f : ∀ x a, E (s x) a ⟶ E (t x) a) (m : V → ℝ),
-    (∀ v a, len (E v a) ≤ m v) → ∑ v, m v ≤ c →
-    ∃ (D : LenCat K) (M N : Mean A C D) (φ : _), D.Over F ∧ M.Disjoint N ∧ M.error N s t E f φ ≤ η := by
-  obtain ⟨R, h⟩ := related k d c pos
-  refine ⟨R, fun hard K _ C o A V X _ _ _ big s t deg E f m le sum => ?_⟩
-  have degree (u : X → V) (e : ∀ x, s x = u x ∨ t x = u x) : Degree u d := .of_card fun v =>
-    (Finite.card_le_of_embedding (Subtype.impEmbedding _ _ fun x q => q ▸ e x)).trans (deg v)
-  obtain ⟨P, φ, l⟩ := h hard o big (degree s (by simp)) (degree t (by simp)) E f m le sum
-  obtain ⟨M, N, m, dis, iso, comm⟩ := P.exists_means
-  exact ⟨P.D, M, N, fun v => m (φ v), P.isOver, dis, by simp only [Mean.error, iso, comm]; exact l⟩
-
 theorem pigeonhole {p : ℕ} (F : Fld p) [IsHard F.L] {Ω : Type} [MeasurableSpace Ω] (𝒞 : Colours Ω) {Γ : Type*} [Group Γ] [MulAction Γ Ω]
     [𝒞.Invariant Γ] [𝒞.FiniteEntropy Γ] {V X : Type} [Fintype V] [Fintype X] (s t : X → V) (γ : X → Γ) (c : ℝ) {η : ℝ} (pos : 0 < η) :
     ∃ R : ℕ, ∀ {K : Type} [Field K] {C : LenCat K}, C.Over F → ∀ {A : Type} [Fintype A], R ≤ Fintype.card A →

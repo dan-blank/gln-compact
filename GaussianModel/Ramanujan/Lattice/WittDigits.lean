@@ -13,11 +13,6 @@ theorem Local.algebraMap_ϖK : algebraMap (F.W k) (F.UnramifiedCompletion k) (Wi
 
 @[simp] theorem Local.σK_ϖK : F.σK k (F.ϖK k) = F.ϖK k := by simp [ϖK]
 
-theorem Local.σK_surjective : Function.Surjective (F.σK k) := fun x => by
-  obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (F.W k) x
-  obtain ⟨⟨a, rfl⟩, b, rfl⟩ := And.intro (Witt.σ_bijective.2 a) (Witt.σ_bijective.2 b)
-  exact ⟨algebraMap _ _ a / algebraMap _ _ b, by simp⟩
-
 namespace Affine
 
 open Local
@@ -86,11 +81,6 @@ theorem reg_det {G : S → Matrix (Fin n) (Fin n) (F.UnramifiedCompletion k)} (h
 
 @[fun_prop] theorem Reg.frob (h : A.Reg v) : A.Reg fun s => F.σK k (v s) :=
   let ⟨N, a, m, e⟩ := h; ⟨N, fun s => (a s).σ, fun i => pow_mem (m i) _, fun s m => by simpa using congrArg (F.σK k) (e s m)⟩
-
-theorem Reg.of_frob (h : A.Reg fun s => F.σK k (v s)) : A.Reg v := by
-  obtain ⟨N, a, m, e⟩ := h
-  obtain ⟨a, rfl⟩ := Witt.σ_bijective.2.comp_left a
-  exact ⟨N, a, fun i => A.of_pow (e := F.f) (m i), fun s m => (F.σK k).injective (by simpa using e s m)⟩
 
 theorem Reg.exists_integral (h : A.Reg v) : A.Closed {s | v s ∈ (algebraMap (F.W k) _).range} ∧
     ∃ w : A.W, ∀ s ∈ A.pts, ∀ a, algebraMap _ _ a = v s → ev s w = a := by

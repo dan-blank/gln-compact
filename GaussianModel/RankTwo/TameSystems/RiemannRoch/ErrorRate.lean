@@ -129,13 +129,6 @@ theorem vol_le_dim : k ^ 2 * 𝓕.vol (𝓕.cls N) ≤ 𝓕.dim (V * N ^ k) + 11
 
 end Rate
 
-theorem NormLe.abs_dim_pow_sub_le (x : 𝓕.NormLe N b) (v : 𝓕.Box V fun _ => t) (b0 : 0 < b) (e0 : 0 < e) (e1 : e ≤ 1) (lo : b ≤ e ^ 2 * t)
-    (hi : t ≤ e ^ 2 * (k * b)) : |𝓕.dim (V * N ^ k) - k ^ 2 * 𝓕.vol (𝓕.cls N)| ≤ rateConst * e * (k * b) ^ 2 := by
-  have p : 0 ≤ e * (k * b) ^ 2 := by positivity
-  have := price_hull_le_parameter₂ (v.mild.mul (x.mild.pow k)).over (mul_nonneg (sq_nonneg (k : ℝ)) (Nef.cls (𝓕 := 𝓕) N).vol_nonneg)
-  rw [rateConst, abs_le]
-  constructor <;> linarith [Rate.dim_le_hull_vol x v b0 e0 e1 lo hi, Rate.vol_le_dim x v b0 e0 e1 lo hi, mul_nonneg quotientConst_pos.le p]
-
 theorem NormLe.abs_hull_pow_sub_le' (x : 𝓕.NormLe N b) (v : 𝓕.Box V fun _ => t) (b0 : 0 < b) (e0 : 0 < e) (e1 : e ≤ 1) (lo : b ≤ e ^ 2 * t)
     (hi : t ≤ e ^ 2 * (k * b)) (l : 0 ≤ Λ) : |𝓕.hull (V * N ^ k) Λ - min (k ^ 2 * 𝓕.vol (𝓕.cls N)) Λ| ≤ rateConst * e * (k * b) ^ 2 := by
   have p : 0 ≤ e * (k * b) ^ 2 := by positivity

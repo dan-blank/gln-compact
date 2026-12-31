@@ -60,10 +60,4 @@ theorem hull_le (h : O.Small B) (t : Tendsto u (hyperfilter ℕ) atTop) (p : (K.
   linear_combination key + rawHull K.S.V.const Λ M D * (lo + O.weight B * T.κ n * exc N A * (by linarith only [e1] : ε / 100 ≤ 0.05)) +
     T.κ n * exc N A * exc M D * (0.8 * q0.le + 1.1 * q * e1 - 1.9 * div_mul_cancel₀ q w0.ne')
 
-theorem hullIn_le (h : O.Small B) (t : Tendsto u (hyperfilter ℕ) atTop) (p : (K.scaled u).Rational P) (v : O.variation B u P ≤ ε) (e : 0 < ε)
-    (b : ∀ i, 1 + (K.S.cls (O.prod B.members)).1 i + (K.scaled u).deg P i ≤ d) (l : 0 ≤ Λ) :
-    (K.scaled u).hullIn P 1 Λ ≤ 7 * ε * Λ + 2 * (d / ε) ^ 2 / O.weight B :=
-  le_of_tendsto (tendsto_hullIn p.over (fun _ => one_pos) l) <| (h.hull_le t p v e b).mono fun n h => by
-    rw [Pi.one_apply, mul_one, div_one]; exact h Λ l
-
 end RankTwoForms.Origin.Small

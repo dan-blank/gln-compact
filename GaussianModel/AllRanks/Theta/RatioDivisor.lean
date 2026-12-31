@@ -115,11 +115,6 @@ theorem exists_hasDiv (r₀ : v.Rational x₀) (e : ψ.mass = ψ'.mass) (p : 0 <
   obtain ⟨F, x⟩ := Auto.exists_graph (graphIso_down g c o)
   exact ⟨F, x ▸ (i.mono (P' := v.field.toClass) v.const_le).down v.field.bot f, by simpa [x, r, u.ne'] using h.down c i o⟩
 
-theorem exists_hasDivisor (r₀ : v.Rational x₀) (e : ψ.mass = ψ'.mass) :
-    ∃ F : ℕ → Auto Ω, (∀ j, v.field (F j).1.graph) ∧ HasDivisor v x₀ (⇑ψ - ⇑ψ') atTop F := by
-  choose F f h using fun j : ℕ => exists_hasDiv r₀ e (Nat.one_div_pos_of_nat (n := j))
-  exact ⟨F, f, fun ε p => (tendsto_one_div_add_atTop_nhds_zero_nat.eventually_le_const p).mono fun j l => ⟨f j, (h j).mono l l⟩⟩
-
 variable [Tensor Ω'] [Complete Ω'] [IsRich Ω'] [MulAction G P'] [Points G P'] {C' : Curve Ω' G P'} {v' : C'.Var} {ρ : v.Hom v' (.refl G)}
 
 theorem exists_bdl_ht_add_dist_lt_of_hom {R : Ω.Sub ι} {X : Ω'.Sub ι} (r : v.field R) (x : v'.Subbundle₃ X) (h : v'.ht X + dist X (ρ.emb R) < ε) :

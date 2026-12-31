@@ -105,26 +105,6 @@ theorem single [DecidableEq α] (hN : N.Exact) (r : N.Hom S) (a : α) :
   oplus C C' := r.flag_oplus _ _ hN
   le_pair {_ _ _ _ _ q} C c hq := by simpa [Pi.single_apply, r.flag_chart hq] using r.le_pair_flag (C a) (N.chart q c)
 
-protected theorem chord (hS : S.Exact) (h : IsMean μ Ψ) (h' : IsMean μ' Ψ') (t : unitInterval) :
-    IsMean (fun a => (1 - t) * μ a + t * μ' a) (fun Ω C => chord (Ψ Ω C) (Ψ' Ω C) t : Rule N S α) := by
-  have t0 := t.2.1
-  have t1 := sub_nonneg.2 t.2.2
-  have e (f : α → ℝ) : ∑ a, ((1 - t) * μ a + t * μ' a) * f a = (1 - t) * ∑ a, μ a * f a + t * ∑ a, μ' a * f a := by
-    simp only [add_mul, sum_add_distrib, mul_sum, mul_assoc]
-  exact {
-    nonneg a := add_nonneg (mul_nonneg t1 (h.nonneg a)) (mul_nonneg t0 (h'.nonneg a))
-    total := by simpa [h.total, h'.total] using e fun _ => 1
-    mono l := chord_mono (h.mono l) (h'.mono l) t
-    move f C := by simp only [h.move, h'.move, chord_eq_smul_add_smul, S.move_add₂, S.move_dil]
-    zero _ _ _ := by simp [h.zero, h'.zero]
-    len_eq C := by rw [len_chord, e, h.len_eq, h'.len_eq]
-    shift_eq C c := by rw [h.shift_eq, h'.shift_eq, chord_shift, e]
-    oplus C C' := by rw [h.oplus, h'.oplus, oplus_chord hS]
-    le_pair C c hq := by
-      rw [e]
-      exact (add_le_add (mul_le_mul_of_nonneg_left (h.le_pair C c hq) t1)
-        (mul_le_mul_of_nonneg_left (h'.le_pair C c hq) t0)).trans (pair_chord ..) }
-
 protected theorem bar (hS : S.Exact) {κ : Type} [Fintype κ] [Nonempty κ] {Ψ : κ → Rule N S α}
     (h : ∀ j, IsMean μ (Ψ j)) : IsMean μ (fun Ω C => bar fun j => Ψ j Ω C : Rule N S α) where
   nonneg := (h (Classical.arbitrary κ)).nonneg

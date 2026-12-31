@@ -34,18 +34,4 @@ theorem IsFn.exists_mapsTo {φ : P → Q} (h : IsFn 𝕜 φ) (R) : ∃ R', MapsT
   obtain rfl : w = affine a := funext e
   exact H.self_of_nhdsSet a (subset_closure ⟨o, k⟩) z m
 
-theorem Domain.inter_preimage (d : Domain 𝕜 Y) {Z : Set Q} (e : Domain 𝕜 Z) {φ : P → Q} (h : IsFn 𝕜 φ) : Domain 𝕜 (Y ∩ φ ⁻¹' Z) := by
-  classical
-  obtain ⟨⟨R, s, k, rfl⟩, A, M⟩ := And.intro d e.exists_isModel
-  obtain ⟨t, e⟩ := M.fg
-  have l := Algebra.adjoin_le_iff.1 (e.trans_le M.le)
-  have E z : z ∈ Z ↔ ∀ g ∈ t, ‖g z‖₊ ≤ 1 := ⟨fun m g n => (l n).2 z m, fun b => by
-    have l : A ≤ Integral 𝕜 {z} := e ▸ Algebra.adjoin_le fun g m => ⟨(l m).1, forall_eq.2 (b g m)⟩
-    obtain ⟨y, m, e : ∀ a : A, a.1 z = _⟩ := M.point ((Pi.evalAlgHom _ _ z).comp A.val) fun a => (l a.2).2 z rfl
-    convert m; refine coord_injective (funext fun i => ?_)
-    obtain ⟨u, a, p, c⟩ := M.exists_mul_mem (isFn_coord i)
-    exact mul_left_cancel₀ (p y m) ((congrArg (· * _) (e ⟨u, a⟩)).symm.trans (e ⟨_, c⟩))⟩
-  exact ⟨R, s ∪ t.image (· ∘ φ), Finset.forall_mem_union.2 ⟨k, Finset.forall_mem_image.2 fun g m => (l m).1.comp h⟩, Set.ext fun z => by
-    simp only [Finset.forall_mem_union, Finset.forall_mem_image]; exact (and_congr_right' (E _)).trans and_assoc⟩
-
 end SteinbergRankThree.Half

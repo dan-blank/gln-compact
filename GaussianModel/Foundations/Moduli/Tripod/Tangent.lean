@@ -20,8 +20,6 @@ theorem hasPackings (x : c.Valued Ω) : (⊤ : SubField Ω).HasPackings := fun �
 
 theorem tripod_extend (j : SitedFieldEmbedding Ω Ω') (s) (x : c.Valued Ω) : c.tripod s (c.extend j x) = (c.tripod s x).map (j ·) := by simp [tripod, Rough.map]
 
-theorem extend_shift (j : SitedFieldEmbedding Ω Ω') (ξ) (x : c.Valued Ω) : c.extend j (c.shift ξ x) = c.shift ξ (c.extend j x) := rfl
-
 variable (Ω) in
 theorem exists_complete : ∃ (Ω' : Lin) (_ : Tensor Ω') (_ : Complete Ω'), Nonempty (SitedFieldEmbedding Ω Ω') :=
   let ⟨Ω', _, _, Λ, _⟩ := Nullstellensatz.exists_fUltra (hyperfilter ℕ) fun _ => Ω; ⟨Ω', _, ‹_›, ⟨Λ.diagonal⟩⟩
@@ -112,12 +110,6 @@ theorem Moved.period (m : Moved c x) (h : c.SameTangent c q x x) (l : 1 < q) : �
   have := a.1; have e {q} (p : 0 < q) := (sameTangent_extend j).symm.trans (sameTangent_iff (m.extend j) (m.extend j) a a p)
   obtain ⟨p, n, k, f⟩ := (Lines.Theory.out Ω').period l ((e (by linarith)).1 h)
   exact ⟨p, n, k.1, f, (e (mod_cast k.1.pos)).2 k.2⟩
-
-theorem Moved.char_unique {p' : ℕ} (m : Moved c x) (k : p.Prime) (k' : p'.Prime) (h : c.SameTangent c p x x) (h' : c.SameTangent c p' x x) :
-    p = p' := by
-  obtain ⟨Ω', _, _, j, A, a, -⟩ := m.exists_tangent
-  have := a.1; have e {q} (p : 0 < q) := (sameTangent_extend j).symm.trans (sameTangent_iff (m.extend j) (m.extend j) a a p)
-  exact (Lines.Theory.out Ω').char_unique ⟨k, (e (mod_cast k.pos)).1 h⟩ ⟨k', (e (mod_cast k'.pos)).1 h'⟩
 
 theorem Moved.exists_shift (m : Moved c x) (m' : Moved c' x') (k : p.Prime) (h : c.SameTangent c p x x) (h' : c'.SameTangent c' p x' x') :
     ∃ ξ, c.SameTangent c' 1 x (c'.shift ξ x') := by

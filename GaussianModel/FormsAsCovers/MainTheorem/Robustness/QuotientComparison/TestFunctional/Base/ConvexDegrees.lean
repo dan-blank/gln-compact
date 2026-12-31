@@ -33,23 +33,6 @@ theorem HasVertices.isConvex {Q : P → ℝ} {φ : Fin (r + 1) → X.E n₀} (h 
 
 theorem OnBase.smul (h : OnBase 𝓑 Z) {c : ℝ} (p : 0 ≤ c) : OnBase 𝓑 (c • Z) := fun b q => by simpa [mul_assoc] using h (b * c) (mul_nonneg q p)
 
-theorem eventually_onBase {Z : P → ℝ} (h : ∀ ε > 0, ∃ (n r : ℕ) (φ : Fin (r + 1) → X.E n) (Q : _), HasVertices 𝓑 Q φ ∧ ∀ p, |Q p - Z p| ≤ ε * majorant p) :
-    ∀ᶠ H in Fibres.polars P, ∀ c > (0 : ℝ), c • majorant ≤ H.1 → ∀ g : Deg H, g.1 = Z → OnBase 𝓑 g := by
-  obtain ⟨M, bound⟩ := Divisors.exists_le (Divisors.limit_mem (u := Z) fun ε p => let ⟨_, _, _, Q, v, l⟩ := h ε p; ⟨Q, v.isConvex, fun p => (abs_sub_comm ..).trans_le (l p)⟩)
-  choose n r φ Q v near using fun k : ℕ => h (1 / (k + 1)) (by positivity)
-  filter_upwards [eventually_countable_forall.2 fun k => Fibres.polars_mem (Submodule.subset_span (v k).isConvex)] with H mem c pc big g e b pb θ pθ
-  have pos := half_pos (mul_pos pθ pc)
-  obtain ⟨δ, pδ, small⟩ := exists_pos_mul_lt pos |M|
-  obtain ⟨t, lo, hi⟩ := exists_rat_btwn (lt_add_of_pos_right b pδ)
-  have pt := le_trans pb lo.le
-  obtain ⟨k, late⟩ := ((tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (t : ℝ)).eventually_le_const (u := θ * c / 2) (by rwa [mul_zero])).exists
-  refine ⟨_, _, _, (t : ℝ) • ⟨Q k, mem k⟩, (v k).smul pt, fun p => ?_⟩
-  have := (majorant_pos p).le
-  change |t * Q k p - _| ≤ _
-  grw [e, show t * Q k p - b * Z p = t * (Q k p - Z p) + (t - b) * Z p by ring, abs_add_le, abs_mul, abs_mul, near, bound, le_abs_self M, abs_of_nonneg pt, abs_of_pos (sub_pos.2 lo),
-    ← show c * majorant p ≤ _ from big p, ← mul_assoc, late, show (t : ℝ) - b ≤ δ by linarith]
-  nlinarith
-
 theorem commute_rat (χ : ℚ →+* A) (q : ℚ) (x : A) : Commute (χ q) x := (((isUnit_iff_ne_zero (a := (q.den : ℚ))).2 (by simp)).map χ).mul_right_cancel (by
     rw [mul_assoc x, ← _root_.map_mul, Rat.mul_den_eq_num, map_natCast, (Nat.commute_cast x _).right_comm, ← map_natCast χ, ← _root_.map_mul, Rat.mul_den_eq_num, map_intCast, Int.cast_comm])
 

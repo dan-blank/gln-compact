@@ -33,10 +33,6 @@ theorem IsCurrent.map (C : IsCurrent H I) {π : X → X'} (p : Pulls π H H') (t
   isCurrent_map C p fun _ u => u.bounded.elim fun _ l =>
     TestOn.tests_of_testOn_tsupport ⟨t.1.mul_bounded (u.1.comp p.continuous.measurable) fun _ _ => l _, tsupport_mul_subset_left⟩ t
 
-theorem IsCurrent.map_proper (C : IsCurrent H I) {π : X → X'} (p : Pulls π H H') (k : IsProperMap π) :
-    IsCurrent H' fun ψ c' => I (ψ ∘ π) (c'.map (.comap π)) := by
-  simpa only [one_mul, add_zero] using isCurrent_map (φ := 1) (c := 0) C p fun ψ u => by simpa using u.comp k
-
 theorem IsCurrent.const_mul (C : IsCurrent H I) (r : ℝ) : IsCurrent H fun ψ c => r * I ψ c where
   measure c := measure_const_mul (C.measure c) r
   mul_comm t := by rw [C.mul_comm t]

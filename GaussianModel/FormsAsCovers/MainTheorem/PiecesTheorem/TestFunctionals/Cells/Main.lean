@@ -179,6 +179,4 @@ def test : S.tuple.Test (price d) :=
             ((le (M.map fun z => ((1 - 0) * (c.along π q).loc m (A.ι z) : Op ((c.along π q).Λ m).L)) (dvd_of_le p₄.1 (p₂.2.1.trans p₄.2.1.symm).le)).antisymm (le _ (dvd_of_le p₂.1 (p₄.2.1.trans p₂.2.1.symm).le)))) (-1),
         tuple_koszulLength_nonneg .bot x bot_le⟩ }
 
-theorem test_apply (c X Y) : S.test.t c X Y = -S.σ (-1) c X Y / unit d := rfl
-
 end FormsAsCovers.Summit.Prime.Inner.Folding.Deep

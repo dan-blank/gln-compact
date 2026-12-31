@@ -95,8 +95,5 @@ instance [h : f.IsPerfect] : f.spare.IsPerfect := by
   exact ⟨F.hom.line, fun a => (DFunLike.congr_fun (R.lift_j R F.hom.change) a).trans (F.const a), fun w => (R.lift_hom_emb R F.hom.change _).trans (congrArg _ (F.new w)),
     hom_ext T (φ := (R.lift R F.hom.change).hom.comp (T.lift R f.hom.change).hom) (ψ := (T.lift R f.hom.change).hom) (by simp) (by simp [F.old])⟩
 
-theorem Frobenius.cancel {f : Product ι X X'} [h : f.IsPerfect] {s} (F : f.Frobenius r) (G : f.Frobenius s) (e : r * s = 1) : ∀ a, F.hom.change.hom (G.hom.change.hom a) = a :=
-  h.ext (φ := F.hom.change.hom.comp G.hom.change.hom) (ψ := .id _) (by simp [F.new, G.new, smul_smul, e]) (by simp [F.old, G.old])
-
 end Far.Line.Product
 end FormsAsCovers.Summit

@@ -76,27 +76,4 @@ theorem Rules.energy_le (R : Rules H I) {K} (t : Tests H φ c) (k : ∀ x ∈ ts
   simp only [Multiset.singleton_add]
   nlinarith [abs_nonneg C]
 
-theorem Rules.mul_eq_zero (R : Rules H I) {f g ψ : X → ℝ} (t : Tests H φ {.mul f g}) (n : 0 ≤ φ) (p : IsCut H c (tsupport φ))
-    (e : I φ (.sq f ::ₘ c) = 0) (u : IsTest ψ) (s : ∀ x, φ x = 0 → ψ x = 0) : I ψ (.mul f g ::ₘ c) = 0 := by
-  obtain ⟨F, t⟩ := tests_singleton_iff.1 t
-  obtain ⟨F, G⟩ := forall₂_and.1 F
-  obtain ⟨C, l⟩ := u.bounded
-  have u : TestOn (tsupport φ) ψ := ⟨u, closure_mono fun x => mt (s x)⟩
-  let χ (k : ℕ) := {x | ψ x * ψ x ≤ k * φ x}.indicator ψ
-  have v k : TestOn _ (χ k) := u.indicator (measurableSet_le (u.1.1.mul u.1.1) (t.1.const_mul _))
-  have T {f} (F : SmoothOn H f (tsupport φ)) : Tests H φ {.sq f} := testCondition_mul (tests_zero_iff_isTest.2 t) F F
-  have z k : I (χ k) (.mul f g ::ₘ c) = 0 := by
-    have w := testOn_indicator t.compact
-    have a := R.cauchy (c := c) ((v k).tests_of_testOn_tsupport (T F)) (w.tests_of_testOn_tsupport (T G)) fun q m x i => p q m x (union_subset (v k).2 w.2 i)
-    have b := abs_apply_le (C := k) (isMeasureOn_of_tests R.1 (tests_of_isCut t (isCut_cons F p)))
-      (fun ψ u z => R.nonneg u.1 z fun q m x i => isCut_cons F p q m x (u.2 i)) ((v k).mul_test (v k).1) (testOn_self t) fun x => by
-      by_cases h : ψ x * ψ x ≤ k * φ x <;> simp [χ, h, mul_nonneg k.cast_nonneg (n x)]
-    rw [e, mul_zero, abs_nonpos_iff] at b
-    simpa [b, mul_indicator (v k).2] using a
-  refine tendsto_nhds_unique ((isMeasureOn_of_tests R.1 (testCondition_mul (tests_of_isCut t p) F G)).tendsto t.compact (fun k => (v k).1.1) (fun k => (v k).2)
-    (fun k x => (norm_indicator_le_norm_self ψ x).trans (l x)) fun x => tendsto_nhds_of_eventually_eq ?_) (by simp [z])
-  rcases (n x).eq_or_lt' with h | h
-  · simp [χ, s x h]
-  · exact ((tendsto_natCast_atTop_atTop.atTop_mul_const h).eventually_ge_atTop (ψ x * ψ x)).mono fun k h => by simp [χ, h]
-
 end QuaternionForms.Walls

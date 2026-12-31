@@ -41,16 +41,6 @@ structure Footing (X : Scene G) (A : X.base.counted.Atlas) (𝔽 : CoverField X.
   divides (k : ℕ) : 4 ≤ C k ∧ Yoneda.Divides (W := X.base.counted) (X.holds.restrict le 𝓣) A (1 / (k + 1)) (C k)
   fixes (s) : Yoneda.Fixes B s
 
-theorem eventually_flow_over_base (X : Scene G) {ι : Type} [Countable ι] {𝔽 : ι → CoverField X.L} [∀ j, IsCover (𝔽 j)] (le : ∀ j, (𝔽 j).field ≤ X.surface.F.field) (𝓣 : ∀ j, (𝔽 j).Two)
-    (𝓜 : ∀ j, (𝔽 j).Moderate) [∀ j, (FormsAsCovers.Near.Diagonal.large (𝓣 j)).NeBot] :
-    ∀ᶠ A in X.base.counted.aligned, ∀ j, Nonempty (Footing X A (𝔽 j)) := by
-  choose B fixes halves using fun j => Eventually.exists <| (Yoneda.eventually_fixes_cover (𝓣 j)).and <| eventually_countable_forall.2 fun ρ : {ρ : Fin 2 → ℚ // ∀ i, 0 < ρ i} =>
-    eventually_hasHalves (scales_flow (W := X.base.counted) (X.holds.restrict (le j) (𝓣 j)) ρ.2)
-  choose C four div using fun j (k : ℕ) => Closed.uniform_divides (W := X.base.counted) (𝓣 := 𝓣 j) (ε := 1 / (k + 1)) (𝓜 := 𝓜 j) Nat.one_div_pos_of_nat
-  filter_upwards [X.eventually_isBase le (B · |>.2), X.base.counted.aligned_le (eventually_countable_forall.2 fun j =>
-    (eventually_countable_forall.2 (halves j)).and (eventually_countable_forall.2 fun k => div j k (X.holds.restrict (le j) (𝓣 j))))] with A base k j
-  exact ⟨le j, (B j).2, (base j).1, fun ρ p => ⟨(base j).2 ρ p, (k j).1 ⟨ρ, p⟩⟩, C j, fun i => ⟨four j i, (k j).2 i⟩, fixes j⟩
-
 theorem eventually_based (X : Scene G) {𝔽 : CoverField X.L} [IsCover 𝔽] (le : 𝔽.field ≤ X.surface.F.field) (𝓣 : 𝔽.Two) (𝓜 : 𝔽.Moderate) :
     ∀ᶠ B in FormsAsCovers.Near.Diagonal.large 𝓣, ∀ᶠ A in X.base.counted.aligned, ∃ (F : Footing X A 𝔽) (_ : F.𝓣 = 𝓣) (_ : F.S = B.1), F.B ≍ B.2 := by
   choose C four div using fun k : ℕ => Closed.uniform_divides (W := X.base.counted) (𝓣 := 𝓣) (ε := 1 / (k + 1)) (𝓜 := 𝓜) Nat.one_div_pos_of_nat
@@ -85,35 +75,5 @@ structure Floor.Steps (Φ : Floor (Y := Y.flat) H f home 𝔽) (n : F.ι) (α β
   flat : Generic.IsPencil Y.flat.flat (Φ.baseComparison₃.deg ((1 : ℚ), 0)) ∧ Generic.IsPencil Y.flat.flat (Φ.baseComparison₃.deg (0, (1 : ℚ)))
   halves : HasHalves Φ.flowed Φ.B A
   low : ∃ K, A.model.IsBig (K : (convex _).Convex) ∧ ∀ v, poles Φ.flowed v ∈ Deg K
-
-set_option maxHeartbeats 1200000 in
-theorem Footing.exists_floor (same : (diag late).comp ((diag late).comp (baseConstsEmbedding Y.flat (marked C.holds) f)) = i) {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ]
-    [T2Space Γ] (z : Zone (Weil C.L) Γ) {rows shared : Set Site} (count : (rows ∪ shared).Countable) (apart : Disjoint rows shared) (inf : rows.Infinite) (n α β) {t : ℚ≥0} (t0 : 0 < t) :
-    ∃ Φ : Floor (Y := Y.flat) H f home 𝔽, B.Flows times Φ ∧ Nonempty (Φ.Steps F n α β t) := by
-  obtain ⟨⟨ρ, pos, flow⟩, k, mem⟩ := And.intro (F.exists_flow n α β t0) B.base.units
-  obtain ⟨φ, val⟩ : ∃ φ : Fin 2 → C.top.E k, ∀ j q, C.top.val k q (φ j) = C.T.val (C.place 0 q) (C.target.square.full.hom.exp (C.target.square.full.holds.half j)) :=
-    ⟨fun j => f.exp k ⟨_, mem j⟩, fun j q => (congrFun (f.val k ⟨_, mem j⟩) q).trans (Total.pull_exp C.target.square.full _ _)⟩
-  have eq (v q) : C.base.pull (poles ((marked (W := C.base.counted) (C.holds.restrict B.le B.𝓣)).flow ρ) v) (C.place 0 q) =
-      v.1 * ρ 0 * max (C.top.val k q (φ 0)) 0 + v.2 * ρ 1 * max (C.top.val k q (φ 1)) 0 := by
-    rw [poles_flow _ (pos · |>.le), val, val]; exact Total.pull_poles C.target.square.full (v.1 * ρ 0, v.2 * ρ 1) _
-  have unit (ψ : C.top.E k) : Limit.IsConvex (C.top.val k · ψ) := C.top.isConvex (Toric.isPolytope_lin ψ)
-  have leg (j) : (fun q => max (C.top.val k q (φ j)) 0) ∈ Deg H := by
-    have := F.pos n; have := this.1; have := (F.pos n).2.1
-    have k : ∀ j, ![C.fast, C.slow] j ∘ C.place 0 ∈ Deg H := Fin.forall_fin_two.2
-      ⟨(Submodule.smul_mem_iff _ (by positivity)).1 (F.fast n ▸ (F.frame.fast.deg n).2), (Submodule.smul_mem_iff _ (by positivity)).1 (F.slow n ▸ (F.frame.slow.deg n).2)⟩
-    exact Set.mem_of_eq_of_mem (funext fun q => by simp only [Pi.add_apply, val, Total.half_eq]; fin_cases j <;> rfl)
-      ((Deg H).add_mem ((Deg H).smul_mem (Real.log 2) (k j)) (val_mem_deg C.top H (φ j)))
-  have dom (v) : C.base.pull (poles ((marked (W := C.base.counted) (C.holds.restrict B.le B.𝓣)).flow ρ) v) ∘ C.place 0 ∈ Deg H :=
-    Set.mem_of_eq_of_mem (funext (eq v)) ((Deg H).add_mem ((Deg H).smul_mem (v.1 * ρ 0) (leg 0)) ((Deg H).smul_mem (v.2 * ρ 1) (leg 1)))
-  obtain ⟨K, big, low⟩ := exists_polarisation B.base
-  obtain ⟨_, ⟨a, b⟩, U, Λ, E, line, rfl⟩ := Term.exists_floor f (C.holds.restrict B.le B.𝓣) home (by rw [← same]; exact congrArg ((diag late).comp <| (diag late).comp ·) (baseConstsEmbedding_restrict ..))
-    B.base (B.flows ρ pos).1 dom big low z count apart inf (times ρ).1 (times ρ).2
-  obtain ⟨Θ, x, y, e⟩ := flow ((B.flows ρ pos).1.baseComparison₂ U Λ dom).deg φ val fun _ => rfl
-  have pencil (j) {v} (p : 0 ≤ v) (h : ∀ x : Fin 2 → ℝ, v.1 * ρ 0 * x 0 + v.2 * ρ 1 * x 1 = ρ j * x j) : Generic.IsPencil Y.flat.flat (((B.flows ρ pos).1.baseComparison₂ U Λ dom).deg v) :=
-    isPencil_leg _ (φ := ρ j • φ j) (((B.flows ρ pos).1.baseComparison₂ U Λ dom).isConvex p) fun q => ((eq v q).trans (h fun j => max (C.top.val k q (φ j)) 0)).trans <| by
-      rw [map_rat_smul, Rat.smul_def, mul_max_of_nonneg _ _ (Rat.cast_nonneg.2 (pos j).le), mul_zero, max_comm]
-  exact ⟨_, ⟨ρ, pos, U, Λ, dom, E, line, rfl, Prod.ext a b⟩, ⟨Θ, x, y, fun a b => (e a b).elim fun ψ e => ⟨Ends.mem_principal e, (unit ψ).congr e,
-      (unit (-ψ)).congr fun q => by rw [map_neg, e]; exact neg_sub ..⟩,
-    ⟨pencil 0 (by simp [Prod.le_def]) (by simp), pencil 1 (by simp [Prod.le_def]) (by simp)⟩, (B.flows ρ pos).2, exists_polarisation (B.flows ρ pos).1⟩⟩
 
 end FormsAsCovers.Summit.Prime.Term

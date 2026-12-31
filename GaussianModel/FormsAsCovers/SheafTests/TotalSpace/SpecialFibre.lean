@@ -12,9 +12,6 @@ structure Local : Prop extends Period.Restricts i T T' S ρ where
   cone {U : P → ℝ} {M : T.Ob} : T.Eff U → T.LiesOn S M → ρ (T.cone U M) = T'.cone (U ∘ i) (ρ M)
   mass : ∃ c ≥ 0, ∀ M, T.LiesOn S M → T'.mass (ρ M) ≤ c * T.mass M
 
-theorem Local.of_localises {F ι : Type} [Field F] [NumberField F] {X : GaussianFoundations.Flow} {B : Period.Boxes F X ι} {𝒯} {D : Period.Base B Y 𝒯} {χ χ₀}
-    (h : D.Localises i T T' ρ χ χ₀) (𝔭) : Local i T T' (D.z 𝔭 ⊓ D.z' 𝔭) ρ := ⟨h.restricts 𝔭, h.kills 𝔭, h.cone 𝔭, h.mass 𝔭⟩
-
 theorem Local.isTest (h : Local i T T' S ρ) : ∃ c ≥ 0, ∀ ⦃a t⦄, T'.IsTest (T'.LiesOn (S ∘ i)) a t → T.IsTest (T.LiesOn S) (c * a) (t ∘ ρ) :=
   h.mass.imp fun c ⟨p, l⟩ => ⟨p, fun a t k => ⟨fun _ _ _ e x y z => k.additive (h.ext e x z) (h.liesOn x x) (h.liesOn y y) (h.liesOn z z), mul_nonneg p k.nonneg,
     fun m => (k.le (h.liesOn m m)).trans (by nlinarith [l _ m, k.nonneg])⟩⟩

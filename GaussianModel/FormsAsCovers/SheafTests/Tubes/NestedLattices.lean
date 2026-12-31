@@ -118,17 +118,6 @@ theorem Acts.exists_older (k : Acts c e) (s : Stays c) (α) : ∃ L : Submodule 
   · simp
   · exact (s.mem_points (by simpa)).trans (by rw [sub_le_sub_iff_left, or_iff_right z])
 
-theorem Acts.isLeast (k : Acts c e) (s : Stays c) (o : g.1 = (toInt e M).map Int.cast) (m : IsLeast (range fun j => age c (e (M *ᵥ Pi.single j 1))) α) :
-    IsLeast ((fun v => age c (toInt e M *ᵥ v)) '' {0}ᶜ) α := by
-  obtain ⟨j, p⟩ := m.1
-  obtain ⟨L, l⟩ := k.exists_older s α
-  refine ⟨⟨e (Pi.single j 1), by simp, by simpa only [toInt_mulVec]⟩, forall_mem_image.2 (e.surjective.forall.2 fun v z => ?_)⟩
-  replace z := mulVec_ne_zero o z
-  rw [toInt_mulVec] at z ⊢
-  refine ((l _).1 ?_).resolve_left (by simpa using z)
-  rw [pi_eq_sum_univ' v, mulVec_sum]
-  exact sum_mem fun j _ => by rw [mulVec_smul]; exact L.smul_mem _ ((l _).2 (.inr (m.2 ⟨j, rfl⟩)))
-
 variable [IsPrincipalIdealRing (𝓞 (Fld n))]
 
 theorem exists_toInt (m : reframe (join g u) ∈ linearGL n) (o : g.1 = A.map Int.cast) : ∃ M, toInt (coords n).vec M = A := by

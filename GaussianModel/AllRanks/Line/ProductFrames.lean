@@ -85,9 +85,6 @@ theorem Within.mono (h : P.Within M x) (l : ∀ᶠ i in σ.𝒰, M i ≤ M' i) :
 
 variable [Q.Linear] [Q'.Linear]
 
-theorem on_oper (h : IsOper₂ R T) : (On (F.sites ∪ F'.sites)).HasMap (P.oper T) :=
-  (F.exists_tens F' P.disjoint).choose_spec.1 ▸ RankTwoForms.Planes.Acts.hasMap_op _ _ _ fun _ _ => Ordinary.Frame.on_act _ (h.entries.part ..)
-
 theorem oper_congr_on (h : IsOper₂ R T) (e : ∀ᶠ i in σ.𝒰, ∀ g ∈ rect 1 1 (Q i) (Q' i), T i g = S i g) : P.oper T = P.oper S :=
   RankTwoForms.Planes.Acts.op_congr _ _ _ h.entries <| e.mono fun _ e => Matrix.ext fun _ _ => congrArg _ (e _ (tmul_mem_rect (one_dvd _) (one_dvd _) (by simp) (by simp)))
 

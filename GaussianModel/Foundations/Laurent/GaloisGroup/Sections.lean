@@ -23,8 +23,6 @@ theorem exists_preimageOn {v : Frame →[Sym] Label R' U} (h : ∀ a, (v a).In (
 
 theorem map_mul_right_inj {x y : G} {m k} : c.map (· * x) m = c.map (· * y) k ↔ x = y := by simp [map_eq_map]
 
-theorem map_smul_inj [StandardBorelSpace T] {x y : T} {m k} : c.map (· • x) m = c.map (· • y) k ↔ x = y := by simp [map_eq_map]
-
 @[simp] theorem map_act_map {f : U → G} {h : U → T} {m k} : (P.map f m).act (P.map h k) = P.map (fun t => f t • h t) (m.smul k) := by simp [act]
 @[simp] theorem image_act [StandardBorelSpace T] : (c.act s).image φ = (c.image φ).act (s.image φ) := by simp [act]
 @[simp] theorem smul_act [StandardBorelSpace T] : g • c.act s = (g • c).act (g • s) := by simp [act]
@@ -45,20 +43,6 @@ theorem isAct_iff : c.IsAct s s' ↔ c.Commute s ∧ c.act s = s' := ⟨fun h =>
 theorem IsAct.exists_joint [StandardBorelSpace T] (h : c.IsAct s s') :
     ∃ P : Label R (G × T), P.map Prod.fst = c ∧ P.map Prod.snd = s ∧ P.map (fun p => p.1 • p.2) = s' := by
   obtain ⟨P, rfl, rfl⟩ := h.commute.exists_pair; exact ⟨P, rfl, rfl, by simp [← h.eq]⟩
-
-theorem isAct_iff_apply [TopologicalSpace T] [PolishSpace T] [BorelSpace T] [ContinuousSMul G T] : c.IsAct s s' ↔
-    c.Commute s ∧ ∀ A B C, MeasurableSet A → MeasurableSet B → MeasurableSet C → A • B ⊆ C → c A * s B * s' C = c A * s B := by
-  refine ⟨fun h => ⟨h.1, fun A B C a b m l => ?_⟩, fun ⟨h, k⟩ => ⟨h, eq_of_open fun C o => ?_⟩⟩
-  · obtain ⟨P, rfl, rfl, rfl⟩ := h.exists_joint
-    rw [← P.apply_prod a b, map_apply _ m, P.mul (a.prod b) (m.preimage (by fun_prop)), inter_eq_left.2]
-    exact fun p q => l (smul_mem_smul q.1 q.2)
-  obtain ⟨P, rfl, rfl⟩ := h.exists_pair
-  rw [map_act_map, map_apply _ o.measurableSet]
-  refine P.mem_of_local (S := (AddMonoidHom.mulRight (s' C)).eqLocus (.id R)) (isClosed_eq (continuous_mul_const _) continuous_id) fun p m => ?_
-  obtain ⟨A, B, a, b, x, y, l⟩ := isOpen_prod_iff.1 (o.preimage continuous_smul) p.1 p.2 m
-  refine ⟨_, (a.prod b).mem_nhds ⟨x, y⟩, fun D i d => show P D * s' C = P D from ?_⟩
-  rw [← inter_eq_left.2 (i.trans inter_subset_right), ← P.mul d (a.prod b).measurableSet, mul_assoc, P.apply_prod a.measurableSet b.measurableSet,
-    k A B C a.measurableSet b.measurableSet o.measurableSet (smul_subset_iff.2 fun _ x _ y => l (mk_mem_prod x y))]
 
 end Label
 

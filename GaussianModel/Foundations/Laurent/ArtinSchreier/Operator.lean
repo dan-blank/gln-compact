@@ -121,7 +121,4 @@ def label (x : R) : Label R (Cyc p) := invFun op x
 
 theorem op_label (h : x ^ p = x) : op (label x) = x := invFun_eq (exists_op h)
 
-theorem _root_.GaussianFoundations.Laurent.Cover.Solves.op_eq {Y : Cover R (Cyc p)} {u} (s : Y.Solves u) {a b} (h : a ⫫ b) : op (Y a b) = op (u a) - op (u b) := by
-  rw [s h, op_mul (Apart.labels (by apart)), op_inv, sub_eq_add_neg]
-
 end GaussianFoundations.Laurent.Schreier

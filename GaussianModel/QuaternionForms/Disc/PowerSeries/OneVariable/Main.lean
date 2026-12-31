@@ -145,8 +145,6 @@ theorem Colattice.colon (h : Colattice K) (f) : Colattice (RIdeal.colon K f) := 
   refine colattice_of_map (h.rem.comp (.mulLeft f)) (by simp [← mul_assoc]) (fun g m => ?_) fun _ => h.rem_eq_zero.symm
   simpa [(PowerSeries.commute_X_pow f _).left_comm] using tendsto_rem h tendsto_id (f * g ·) m
 
-theorem Colattice.levelClosed (h : Colattice K) : LevelClosed K := let ⟨_, _, _, h⟩ := h; (firm_of_isBasisMod h).levelClosed
-
 end
 
 namespace SeriesSpace.IsKernel
@@ -177,10 +175,6 @@ theorem exists_division (h : T.IsKernel K) : ∃ (f : (𝒪 F)⟦X⟧) (m : ℕ)
         Division (x.hom.series f) (fun i => e (p i)) fun i => e.series (b i) := by
   obtain ⟨f, m, p, b, l, rfl, B⟩ := h.exists_section
   exact ⟨f, m, p, b, l, rfl, rk_basis B, fun E _ _ e x d => by simpa using B.division_at x.hom d⟩
-
-theorem levelClosed (h : T.IsKernel K) {x : Point e} (d : x.depth ≠ 0) : LevelClosed (RIdeal.push x.hom.series K) := by
-  obtain ⟨f, m, p, b, -, rfl, B⟩ := h.exists_section
-  simpa using (firm_of_isBasisMod (B.division_at x.hom d).toIsBasisMod).levelClosed
 
 end SeriesSpace.IsKernel
 end QuaternionForms

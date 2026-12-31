@@ -142,25 +142,6 @@ theorem act_le (a : Y.Acts D E f) (i : ∀ᶠ y in (ray T 0).mean.ae, (f y).latt
   rw [Pi.mul_apply, Bop.lattice_mul]
   exact ⟨(act_mono _ i).trans v, fun m => (act_mono _ i).trans (u.2 m)⟩
 
-theorem nearBuilt (a : Recognised T A k φ) (s : ∀ r > 0, Spanning k φ R {ray T r} atTop)
-    (u : ∀ E ∈ toric n, deg E = 0 → ∃ f ∈ R, ∃ g, Y.Inverse E f g ∧ Off Y.sites f ∧ Off Y.sites g) (t : D ∈ toric n) (d : 0 ≤ deg D) (p : 0 < ε) :
-    NearBuilt T R D (std n b) e c ε := by
-  obtain ⟨E, t', d, X, x, ⟨lo, hi⟩, l⟩ := h.exists_narrow a s d p
-  obtain ⟨f, m, g, i, o, o'⟩ := u _ (sub_mem t t') (by simp [d])
-  have F : Y.Acts E D f := ⟨i.1.1, o⟩
-  have G : Y.Acts D E g := .of_mem i.2.1 o'
-  have int {D f} (t : D ∈ toric n) (i : Y.Integral D f) : ∀ᶠ y in (ray T 0).mean.ae, (f y).lattice ≤ ball 0 := by
-    rw [← Fibre.integral_iff, ← ray_zero T] at i; simpa [height_ray T t 0] using i.vanishes.ae
-  obtain ⟨f₁, f₂⟩ := h.act_le F (int (sub_mem t t') i.1)
-  obtain ⟨g₁, g₂⟩ := h.act_le G (int (neg_mem (sub_mem t t')) i.2)
-  have inv {M N} (m : M ≤ sub (Y.frame D)) (l : (Y.act D E g).act M ≤ N) : M ≤ (Y.act E D f).act N := by
-    grw [← l, ← act_comp, ← F.act_mul G, Y.gauss.act_congr (F.mul G) (.one le_rfl) i.mul, ← inf_eq_right.2 m, ← act_sub, ← act_inf_preact, act_act le_rfl le_rfl]
-  have w : X ≲ above (ray T 0) E 0 ⊓ productValuationModule (ray T 0) E (std n b) e c := hi.within.inf ((above_within ..).mono hi (h.above_le le_rfl))
-  have w' : above (ray T 0) E 0 ⊓ productValuationModule (ray T 0) E (std n b) e c ≲ X := (above_within ..).mono inf_le_left lo
-  refine ⟨_, x.act t (.inr m) F, ⟨inv (Points.above_le _) ((g₁ c).trans lo), (act_mono _ hi).trans (f₁ 0)⟩, le_trans (add_le_add ?_ ?_) l⟩
-  · exact (len_mono_right _ f₂ (w.act _)).trans ((len_act_le _ _ _ w).trans_eq (by rw [inf_comm, len_inf_of_le hi]))
-  exact (len_mono_left (inv (inf_le_left.trans (Points.above_le _)) (le_inf ((act_mono _ inf_le_left).trans (g₁ 0)) g₂)) _ (w'.act _)).trans (len_act_le _ _ _ w')
-
 end IsLabel
 
 end SteinbergForms.Cover.Points

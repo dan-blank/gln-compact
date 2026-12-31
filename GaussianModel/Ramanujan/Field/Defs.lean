@@ -67,9 +67,6 @@ abbrev uprod {I : Type} (𝒰 : Ultrafilter I) (F : I → Fld p) : Fld p := .of 
 
 abbrev upow {I : Type} (F : Fld p) (𝒰 : Ultrafilter I) : Fld p := .of (FieldUltrapower 𝒰 F.L)
 
-theorem le_uprod {I : Type} (𝒰 : Ultrafilter I) {F : Fld p} {G : I → Fld p} (h : ∀ i, F ≤ G i) : F ≤ uprod 𝒰 G :=
-  ⟨(FieldUltraproduct.ultra 𝒰 _).into fun i => (h i).some⟩
-
 theorem le_ultrapower {I : Type} (F : Fld p) (𝒰 : Ultrafilter I) : F ≤ F.upow 𝒰 := ⟨udiag 𝒰 F.L⟩
 
 end Fld

@@ -81,9 +81,6 @@ instance : Ranked r.Quot :=
 theorem excess_proj₂ (X Y : L.Sub ι) : exc (r.proj X) (r.proj Y) = r.rank (X ⊔ Y) - r.rank Y := by
   rw [exc, ← r.proj.map_sup, rk_proj, rk_proj]
 
-theorem dist_proj (X Y : L.Sub ι) : dist (r.proj X) (r.proj Y) = r.rank (X ⊔ Y) - r.rank (X ⊓ Y) := by
-  rw [dist_eq_rk, ← r.proj.map_sup, ← r.proj.map_inf, rk_proj, rk_proj]
-
 theorem exists_quotient :
     ∃ (L' : Lin) (_ : Ranked L') (φ : Hom L L'), φ.Surjective ∧ ∀ {ι : Type} [Finite ι] (X : L.Sub ι), rk (φ X) = r.rank X :=
   ⟨_, _, _, r.proj_surjective, r.rk_proj⟩

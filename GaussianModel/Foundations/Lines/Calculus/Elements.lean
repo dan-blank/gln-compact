@@ -42,9 +42,6 @@ theorem mem_sup_right (h : x ∈ Y) : x ∈ X ⊔ Y := mem_of_le le_sup_right h
 theorem add_mem_sup (h : x ∈ X) (k : y ∈ Y) : x + y ∈ X ⊔ Y := add_mem (mem_sup_left h) (mem_sup_right k)
 theorem mem_sup_iff_sub : x ∈ X ⊔ Y ↔ ∃ y ∈ X, x - y ∈ Y := by simp [mem_sup, ← eq_sub_iff_add_eq']
 theorem eq_zero_of_mem (h : Disjoint X Y) (a : x ∈ X) (b : x ∈ Y) : x = 0 := mem_bot.1 (mem_of_le h.le_bot (mem_inf.2 ⟨a, b⟩))
-theorem disjoint_of_mem (h : ∀ x : ElementGroup L, x ∈ X → x ∈ Y → x = 0) : Disjoint X Y :=
-  disjoint_iff_inf_le.2 (le_of_mem (by simpa using h))
-
 instance (priority := 50) Legs.isModularLattice : IsModularLattice L := ⟨fun {X} Y Z h => le_of_mem fun w m => by
   obtain ⟨m, n⟩ := mem_inf.1 m
   obtain ⟨x, a, b⟩ := mem_sup_iff_sub.1 m
@@ -63,8 +60,6 @@ theorem proj_eq_iff₂ (h : IsCompl C K) : pr h x = y ↔ y ∈ C ∧ x - y ∈ 
 @[simp] theorem sub_proj_mem₂ (h : IsCompl C K) (x) : x - pr h x ∈ K := ((proj_eq_iff₂ h).1 rfl).2
 @[simp] theorem proj_eq_self₂ (h : IsCompl C K) : pr h x = x ↔ x ∈ C := by simp [proj_eq_iff₂]
 @[simp] theorem proj_eq_zero₂ (h : IsCompl C K) : pr h x = 0 ↔ x ∈ K := by simp [proj_eq_iff₂]
-theorem proj_symm (h : IsCompl C K) (x) : pr h.symm x = x - pr h x := by simp [proj_eq_iff₂]
-
 theorem mem_proj' : y ∈ proj C K X ↔ y ∈ C ∧ ∃ x ∈ X, x - y ∈ K := by
   simp only [proj, mem_inf, mem_sup_iff_sub, sub_mem_comm_iff (a := y), and_comm (a := y ∈ C)]
 theorem mem_proj (h : IsCompl C K) : y ∈ proj C K X ↔ ∃ x ∈ X, pr h x = y := by simp only [mem_proj', proj_eq_iff₂]; tauto
@@ -92,9 +87,6 @@ theorem proj_gc (h : IsCompl C K) : GaloisConnection (proj C K) (· ⊓ C ⊔ K)
 theorem proj_eq_bot (h : IsCompl C K) : proj C K X = ⊥ ↔ X ≤ K := by rw [← le_bot_iff, proj_le_iff h]; simp
 theorem proj_sup (h : IsCompl C K) : proj C K (X ⊔ Y) = proj C K X ⊔ proj C K Y := (proj_gc h).l_sup
 theorem proj_iSup (h : IsCompl C K) (X : ι → L) : proj C K (⨆ n, X n) = ⨆ n, proj C K (X n) := (proj_gc h).l_iSup
-theorem le_proj_sup_proj (h : IsCompl C K) : X ≤ proj C K X ⊔ proj K C X := le_of_mem fun x m =>
-  mem_sup_iff_sub.2 ⟨_, projection_mem_proj h m, proj_symm h x ▸ projection_mem_proj h.symm m⟩
-
 theorem proj_le_self_iff (h : IsCompl C K) : proj C K X ≤ X ↔ X ≤ X ⊓ C ⊔ X ⊓ K := by
   rw [proj_le_iff h, inf_comm X K, ← sup_inf_assoc_of_le _ inf_le_left]; simp
 omit Λ [Legs Λ L] in

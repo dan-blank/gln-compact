@@ -202,20 +202,6 @@ theorem Internal.plot_below (hf : Internal f) {J} {p : I.Seq J → X} (h : IsPlo
   exact ⟨_, (a.prodMk ((hf.comp a).clip (indexed_id.map fun i (z : J i × ℕ) => z.2))).isPlot,
     fun j k le => Prod.ext rfl (N.clip_out_of_le le)⟩
 
-theorem InternalSet.forall_lt {P : X → I.N → Prop} (h : InternalSet fun z : X × I.N => P z.1 z.2) (hf : Internal f) :
-    InternalSet fun x => ∀ j < f x, P x j := by
-  refine ⟨fun {_ p} k => ?_⟩
-  obtain ⟨q, hq, e⟩ := hf.plot_below k
-  obtain ⟨Q, s⟩ := h.plot hq
-  obtain ⟨n, t⟩ := hf.indexedN.plot k
-  refine ⟨fun i j => ∀ k < n i j, Q i (j, k), fun j => Iff.trans ?_
-    (((f (p j)).eventually_forall (Q := fun i k => Q i (j i, k))).symm.trans (eventually_congr ((t j).mono fun i e => by rw [e])))⟩
-  exact forall₂_congr fun k lt => by simpa only [e j k lt.le] using s fun i => (j i, k.out i)
-
-theorem InternalSet.exists_lt {P : X → I.N → Prop} (h : InternalSet fun z : X × I.N => P z.1 z.2) (hf : Internal f) :
-    InternalSet fun x => ∃ j < f x, P x j :=
-  (InternalSet.forall_lt (P := (¬P · ·)) h.not hf).not.congr (by simp)
-
 theorem Index.N.induction {P : I.N → Prop} (n : I.N) (zero : P 0) (succ : ∀ j < n, P j → P (j + 1))
     (h : InternalSet P := by fun_prop) : P n := by
   obtain ⟨Q, s⟩ := h.plot ((internal_const n).clip indexed_id).isPlot

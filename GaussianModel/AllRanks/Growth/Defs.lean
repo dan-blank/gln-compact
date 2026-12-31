@@ -42,12 +42,6 @@ abbrev FarRule := Rule (Const L) Pos (Cond n) ι
 def Rule.Gives (Y : FarRule L n ι) (X : (Sht W n).Sub ι) : Prop :=
   ∀ ⦃Ω : Lin⦄ [Tensor Ω] [Complete Ω] ⦃j : SitedFieldEmbedding (Const L) Ω⦄ ⦃T⦄ (h : IsGeneric W j T), h.emb X = Y.val j T
 
-variable (W) in
-theorem Rule.exists_gives (Y : FarRule L n ι) : ∃ X : (Sht W n).Sub ι, Y.Gives X := by
-  obtain ⟨x⟩ : Nonempty (GenericPoint W n) := inferInstance
-  obtain ⟨X, -, e⟩ : x.isGeneric.emb.range (Y.val x.const x.model) := x.isGeneric.range_emb ▸ Y.invariants_val _ _
-  exact ⟨X, fun _ _ _ _ _ h => by rw [← x.isGeneric.sameCounts_emb h X (x.isGeneric.sameCounts h), ← Y.emb_val (x.isGeneric.sameCounts h), ← e]⟩
-
 def Rule.Lipschitz (Y : FarRule L n ι) : Prop := ∀ x ∈ Y.labels, x.2.1.Lipschitz
 
 end Growth
@@ -75,11 +69,6 @@ theorem short_flow (ξ : ℝ) : Short X → Short (flow W n ξ X)
       exact fun x m => let ⟨N, ne, K, h⟩ := l x m; ⟨N, ne, ξ.exp * K, fun u v m => by
         simpa [← mul_sub, mul_assoc] using mul_le_mul_of_nonneg_left (h u v m) ξ.exp_nonneg⟩,
     fun _ _ _ _ _ k => (k.emb_flow X ξ).trans (h _)⟩
-
-theorem short_act {g} (lin : g ∈ linearGL n) : Short X → Short (act W g X)
-  | ⟨Y, l, h⟩ => ⟨Y.relabel (Pos.det g * ·) (Cond.move g), by
-      simp only [Rule.Lipschitz, Rule.relabel_labels, Finset.forall_mem_image]; exact fun x m => (l x m).move g,
-    fun _ _ _ _ _ k => (k.emb_act X lin).trans (h _)⟩
 
 end Sht
 

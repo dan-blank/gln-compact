@@ -34,9 +34,6 @@ theorem corank_le_hull (l : 0 ≤ Λ := by positivity) : exc N J ≤ w.hull Λ N
 
 theorem mul_share_le : Λ * w.share A J ≤ w.hull Λ N A := by simp [← h.eq]
 
-theorem mul_share_quot_le (Λ' : ℝ) : (Λ' - Λ) * (w.share A N - w.share A J) ≤ w.deficit Λ' N A - w.deficit Λ N A := by
-  unfold deficit; linarith [h.tangent Λ']
-
 theorem exc_le_mul_share (i : X ≤ N) : exc X J ≤ Λ * w.share (fun z => A z ⊔ J) X := by
   have := h.cost_minimiser_exc_add_share_le (X ⊔ J)
   rw [share_sup, sup_comm X J, exc_sup_eq_sub_of_le i] at this
@@ -55,9 +52,6 @@ theorem hull_quot (i : X ≤ N) (p : Λ ≤ Λ') (l : 0 ≤ Λ := by positivity)
   refine ((w.hull_le _ _ _ J).trans (by simp)).antisymm (w.le_hull_of_le (fun Y j => ?_) (l.trans p))
   nlinarith [h.exc_le_mul_share (j.trans i), excess_triangle₄ X Y J, w.share_nonneg (A · ⊔ J) Y]
 
-theorem excess_le_hull (i : X ≤ N) (l : 0 ≤ Λ := by positivity) : exc X J ≤ w.hull Λ X A :=
-  h.hull_quot i le_rfl l ▸ w.hull_mono le_rfl le_rfl fun _ => le_sup_left
-
 theorem restrict (lo : J ≤ X) (hi : X ≤ N) : w.IsMinimiser Λ X A J := isMinimiser_of_le lo <| by
   linarith [w.hull_le_add_excess Λ N X A, h.eq, excess_of_ge₂ lo, excess_of_ge₂ hi, excess_of_ge₂ h.le]
 
@@ -72,9 +66,6 @@ theorem split (Λ' : ℝ) (l' : 0 ≤ Λ' := by positivity) (l : 0 ≤ Λ := by 
   obtain p | p := le_total Λ Λ'
   · rw [h.hull_quot le_rfl p]; exact w.hull_le_add_excess ..
   · rw [h.hull_self p fun _ => le_rfl, add_comm]; exact w.hull_le_quot_add N J A
-
-theorem mul_excess_le₅ (i : X ≤ N) (p : Λ ≤ Λ') (l : 0 ≤ Λ := by positivity) : (Λ' - Λ) * exc X J ≤ Λ * w.deficit Λ' X A := by
-  nlinarith [h.exc_le_mul_share i, w.mul_share_quot_le X J A (l.trans p)]
 
 theorem sup_of_le (h' : w'.IsMinimiser Λ' X B J') (i : X ≤ N) (p : Λ * w.share (fun z => A z ⊔ J) J' ≤ Λ' * w'.share (fun z => B z ⊔ J) J')
     (l : 0 ≤ Λ' := by positivity) : w.IsMinimiser Λ N A (J' ⊔ J) := by
@@ -94,11 +85,6 @@ theorem sup (h' : w.IsMinimiser Λ' X A' J') (p : Λ ≤ Λ') (i : X ≤ N) (a :
 theorem inf (h' : w.IsMinimiser Λ' X A' J') (p : Λ ≤ Λ') (i : X ≤ N) (a : ∀ z, A' z ≤ A z) (l : 0 ≤ Λ' := by positivity) : w.IsMinimiser Λ' X A' (J' ⊓ J) :=
   h.inf_of_le h' i (by gcongr; exacts [w.share_nonneg .., a _])
 
-theorem le_of_lt (h' : w.IsMinimiser Λ' X A' J') (p : Λ < Λ') (i : X ≤ N) (a : ∀ z, A' z ≤ A z) (l : 0 ≤ Λ := by positivity) : J' ≤ J := by
-  have u := h.mul_excess_le₅ (h'.le.trans i) p.le
-  grw [w.deficit_mono le_rfl a (l.trans p.le), h'.deficit_self] at u
-  exact excess_eq_zero₂.1 (le_antisymm (by nlinarith) (exc_nonneg ..))
-
 theorem layer (h' : w.IsMinimiser Λ' N A J') (t : ℝ) (z : 0 ≤ t := by positivity) (l : 0 ≤ Λ := by positivity) (l' : 0 ≤ Λ' := by positivity) :
     w.hull t J (fun z => A z ⊔ J') ∈ Set.Icc (min Λ t * w.share (fun z => A z ⊔ J') J) (min Λ' t * w.share (fun z => A z ⊔ J') J) := by
   constructor
@@ -108,16 +94,7 @@ theorem layer (h' : w.IsMinimiser Λ' N A J') (t : ℝ) (z : 0 ≤ t := by posit
   · rw [h'.hull_quot h.le p, min_eq_left p]; exact h'.exc_le_mul_share h.le
   · rw [min_eq_right p]; exact w.hull_le_mul ..
 
-theorem exc_layer_mem_Icc (h' : w.IsMinimiser Λ' N A J') (i : J' ≤ J) : exc J J' ∈ Set.Icc (Λ * (w.share A J - w.share A J')) (Λ' * (w.share A J - w.share A J')) := by
-  constructor <;> linarith [h.cost_minimiser_exc_add_share_le J', h'.cost_minimiser_exc_add_share_le J, excess_of_ge₂ i, excess_of_ge₂ h.le, excess_of_ge₂ h'.le]
-
 end IsMinimiser
-
-theorem hull_le_layers {J : ℕ → K.Sub ι} {δ : ℝ} (h : ∀ i : ℕ, w.IsMinimiser (i * δ) N A (J i)) (m : ℕ) : w.hull (m * δ) N A ≤
-    ∑ i ∈ Finset.range m, i * δ * (w.share A (J i) - w.share A (J (i + 1))) + m * δ * w.share A (J m) + δ * (w.share A (J 0) - w.share A (J m)) := by
-  induction m with
-  | zero => simp
-  | succ m e => have := (h m).tangent ((m + 1) * δ); rw [Finset.sum_range_succ]; push_cast; linarith
 
 theorem _root_.RankTwoForms.supermodular_neg {f : K.Sub ι → ℝ} (N : K.Sub ι) (s : ∀ X Y, f (X ⊔ Y) + f (X ⊓ Y) ≤ f X + f Y) (c : Continuous f := by fun_prop)
     (b : Bdd f := by fun_prop) : Supermodular (· ≤ N) fun X => -f X where
@@ -197,10 +174,6 @@ theorem relations_le_minimiser (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) (l
   refine (w.share_nonneg ..).antisymm' (ge_of_tendsto ((tendsto_const_nhds (x := rk N)).div_atTop tendsto_id) ((eventually_gt_atTop 0).mono fun Λ l => ?_))
   grw [w.relations_le_minimiser Λ N A, id, le_div_iff₀' l, (w.isMinimiser Λ N A).mul_share_le, hull_le_rk]
 
-theorem le_relations : X ≤ w.relations N A ↔ X ≤ N ∧ w.share A X = 0 :=
-  ⟨fun h => ⟨h.trans (w.relations_le ..), (w.share_nonneg ..).antisymm' (by simpa using w.share_le_share A h)⟩, fun ⟨i, h⟩ => le_iInf fun n =>
-    (w.minimiser_eq_self (by simp [deficit, h, w.hull_eq_zero h n.cast_nonneg])).ge.trans (w.minimiser_mono le_rfl i fun z => le_refl (A z))⟩
-
 theorem tendsto_minimiser (N : K.Sub ι) (A : P → K.Sub ι) : Tendsto (w.minimiser · N A) atTop (𝓝 (w.relations N A)) :=
   tendsto_iInf_of_eventually (fun n => (eventually_ge_atTop (n : ℝ)).mono fun _ p => w.minimiser_anti N A p)
     ((eventually_ge_atTop 0).mono fun Λ l => w.relations_le_minimiser Λ N A)
@@ -234,12 +207,6 @@ variable [HasLim A]
 theorem on_minimiser (Λ : ℝ) (n : On S N) (a : ∀ z, On S (A z)) (l : 0 ≤ Λ := by positivity) : On S (w.minimiser Λ N A) := by
   obtain ⟨T, s, c, n, a⟩ := exists_countable_sites n a
   exact On.mono ((on_iff c).2 fun g f => by simp only [w.perm_minimiser g N A l, On.fixed n f, On.fixed (a _) f]) s
-
-theorem on_leastMinimiser (Λ : ℝ) (n : On S N) (a : ∀ z, On S (A z)) (l : 0 ≤ Λ := by positivity) : On S (w.leastMinimiser Λ N A) := by
-  obtain ⟨T, s, c, n, a⟩ := exists_countable_sites n a
-  exact On.mono ((on_iff c).2 fun g f => by simp only [w.perm_leastMinimiser g N A l, On.fixed n f, On.fixed (a _) f]) s
-
-theorem on_relations (n : On S N) (a : ∀ z, On S (A z)) : On S (w.relations N A) := on_iInf fun m : ℕ => w.on_minimiser m n a
 
 end Weight
 end RankTwoForms

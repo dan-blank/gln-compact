@@ -67,13 +67,6 @@ theorem Divides.axes (h : x.Divides y) : (x.axes τ).Divides (y.axes τ) := fun 
 
 abbrev prod : Tuple X ((r + 1) * s + r) := ⟨x.deg + y.deg, fun j => x.val (Axes.pairs j).1 * y.val (Axes.pairs j).2, fun _ => X.mul_mem (x.mem _) (y.mem _) rfl⟩
 
-theorem axes_prod : (x.prod y).axes τ = (x.axes τ).prod (y.axes τ) := by simp only [axes, Forms.Axes.graded, Axes.prod, mul_pow, ← map_mul]; rfl
-
-theorem koszulInexactness_comap_digit_pull (T : (adm τ Y).graded.Mod K) (μ p d h) : (T.comap (Digit.pull τ p) d h).koszulDefect μ (x.axes τ) a = T.koszulDefect μ ((x.pull p).axes τ) (d a) := by
-  rw [koszulDefect, homology_comap _ _ _ _ _ ((x.axes τ).form_mem a)]
-  refine congrArg₂ _ (by simp) (funext fun U => ?_)
-  simpa [Axes.from, sub_eq_iff_eq_add'] using (h a ((x.axes τ).from a U)).symm
-
 end Tuple
 
 variable (X) in
@@ -115,16 +108,6 @@ abbrev sub := (T.arrowHom L (B.rows.place τ) (B.cols.place τ) B.matrices.germ)
 
 def obj : (adm τ X).graded.Mod K := (B.sub L T).mod
 
-theorem length_le : (B.obj L T).length μ a ≤ card B.rows.κ * T.length μ (B.a + a) :=
-  (Sub.length_mod ..).trans_le ((μ.mono_left le_top).trans ((L.times _ (B.rows.place τ)).length_le μ))
-
-theorem len_add {T : (adm τ X).graded.Mod K} (L) (fin : T.length μ (B.a + a) ≠ ⊤) : (B.obj L T).len μ a + (T.rank μ B.legs (B.a + a) (B.b + a) (B.mat <| τ.unit ·)).toReal =
-    (T.times L (B.rows.place τ)).len μ (B.a + a) := by
-  have e := (add_comm ..).trans (μ.range_add_ker (T.arrow L (B.rows.place τ) (B.cols.place τ) (B.a + a) (B.b + a) (B.mat <| τ.unit ·)))
-  rw [length_range μ B.matrices.germ.cast (n := B.legs)] at e
-  have := ENNReal.add_ne_top.1 (e.trans_ne (ne_top_of_le_ne_top (ENNReal.mul_ne_top (by simp) fin) ((L.times _ (B.rows.place τ)).length_le μ)))
-  exact .trans (congrArg (ENNReal.toReal · + _) (Sub.length_mod ..)) ((ENNReal.toReal_add this.1 this.2).symm.trans (congrArg _ e))
-
 variable {T} {φ : S.Hom T} {ψ : T.Hom U}
 
 def map (φ : S.Hom T) : (B.obj L S).Hom (B.obj L T) := (B.sub L T).lift ((((L.times _ (B.rows.place τ)).map φ).twist _).comp (B.sub L S).incl) fun _ m =>
@@ -146,16 +129,6 @@ theorem splits {x : Tuple X r} (split : ∀ j, B.Split c x.deg (x.val j)) (onto 
   refine ⟨⟨_, ?_⟩, map_arrow φ u.cast m⟩
   exact (arrow_arrow u.cast B.matrices.germ.cast m).trans ((arrow_congr (u.comp (B.rows.place τ) B.matrices.germ)
     (.of_forall fun i => by simp [Matrix.sub_mul, e, pow_mul']) m).trans (arrow_zero m))
-
-theorem bound {x : Tuple X r} (split : ∀ j, B.Split c x.deg (x.val j)) {ε} (h : ∀ q : ℤ, |q| ≤ Axes.span r c → T.koszulDefect μ (x.axes τ) (B.a + (a + q • x.deg)) ≤ ε) :
-    (B.obj L T).koszulDefect μ (x.axes τ) a ≤ (Axes.cost r c * card B.rows.κ : ℕ) * ε ∧
-      ∀ {S} (φ : Hom S T), (∀ a, Surjective (φ a)) → μ ⊤ (B.map L φ a).range ≤ (Axes.cost r c * card B.rows.κ : ℕ) * ε := by
-  have : Axes.cost r c * ((T.times L (B.rows.place τ)).twist B.a).defect μ (x.axes τ) ((x.axes τ).near (Axes.span r c) {a}) ≤ (Axes.cost r c * card B.rows.κ : ℕ) * ε := by
-    rw [Nat.cast_mul, mul_assoc]
-    refine mul_le_mul' le_rfl (iSup₂_le ?_)
-    rintro _ ⟨_, rfl, q, l, rfl⟩; exact (koszulDefect_twist ..).trans_le ((T.koszulDefect_times_le μ L _ _).trans (mul_le_mul' le_rfl (h q l)))
-  exact ⟨((B.splits L (φ := .id T) split fun _ => surjective_id).le μ a).2.trans this, fun φ s => (((B.splits L split s).le μ a).1.trans this).trans'
-    (μ.le_of_map ((B.sub L T).incl a) (fun m _ => m.2) fun _ _ ⟨m, e⟩ => ⟨m, Subtype.ext e⟩)⟩
 
 end Subbundle
 end Digit

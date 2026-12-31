@@ -63,8 +63,6 @@ end Roch
 theorem mem_sec_zero : f ∈ Sec 0 ↔ ∃ c, f = fun _ => c :=
   ⟨fun h => ⟨_, funext (liouville fun u => pole_zero.1 (mem_sec.1 h u))⟩, fun ⟨c, e⟩ => e ▸ const_mem_sec c⟩
 
-theorem sec_zero : Sec (0 : M k →₀ ℤ) = 1 := by ext; rw [mem_sec_zero, Submodule.mem_one]; exact exists_congr fun _ => eq_comm
-
 theorem two_torsion_eq : {p : M k | 2 • p = 0} = {0, .mk 0 0 (by simp), .mk 1 0 (by simp), .mk (-1) 0 (by norm_num)} := by
   ext p; cases p using M.cases <;> simp [two_smul_mk]; grind
 

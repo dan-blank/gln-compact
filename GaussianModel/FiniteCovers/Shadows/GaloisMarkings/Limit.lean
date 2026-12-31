@@ -62,9 +62,6 @@ theorem exists_tends {B C : ℝ} (h : ∀ n, (y n).MomentLE B) (k : ∀ n, (y n)
     Γ.Λ.exists_lim (by simpa [GaussianFoundations.Tame] using! s q)
   exact ⟨_, w, t, rfl⟩
 
-theorem tends_const (m) : Γ.Tends (fun _ => m) (Γ.up m) :=
-  ⟨push Γ.δ m, SubspaceLimitRule.tends_const (dense_univ.mono fun t _ => Γ.diag (m t)), rfl⟩
-
 variable {Γ} in
 theorem Tends.norm : Γ.Tends y A → Tendsto (‖y ·‖) 𝒰 (𝓝 ‖A‖) := by rintro ⟨w, t, rfl⟩; rw [(isEmb _).toIsSpec.norm]; exact t.norm
 

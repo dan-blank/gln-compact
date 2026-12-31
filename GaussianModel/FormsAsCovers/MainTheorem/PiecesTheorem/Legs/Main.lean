@@ -19,8 +19,4 @@ theorem exists_square : ∃ c : normOne n, ∀ ⦃ι : Type⦄ [Finite ι] (Y : 
     T.source.𝓚.emb (some false) Y = T.source.𝓚.emb none (h.emb (shift L n c Y)) :=
   (h.exists_translate T.ground.y).imp fun _ e _ _ Y => Cover.Model.Host.Has.same _ _ _ (e Y)
 
-include h in
-theorem mem_square (m : legFunctions _ n X) : (T.source.𝓚.emb none).range (T.source.𝓚.emb (some true) X) :=
-  let ⟨_, e⟩ := T.exists_square h; ⟨_, trivial, (e _).symm.trans (T.emb_toOne m)⟩
-
 end FormsAsCovers.Summit.Total.Core

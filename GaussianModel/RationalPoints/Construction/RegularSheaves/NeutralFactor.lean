@@ -74,11 +74,5 @@ theorem between (h : V.Regular Y Y') (n : V.New F w) (o : On F.sitesᶜ Y) (o' :
   rw [p.euler_eq, p.euler_eq, ← sum_congr (inter_eq_right.2 l) fun _ _ => rfl, ← sum_ite_mem, ← sum_sub_distrib, smul_sum, ← sum_add_distrib]
   exact sum_congr rfl fun i _ => by split <;> module
 
-theorem point (h : V.Regular Y Y') (n : V.New F w) (o : On F.sitesᶜ Y) (o' : On F.sitesᶜ Y') (g : y.General) (s : Smooth φ)
-    (l : mass φ < w) : ∃ χ, n.vars.Exact (Y ⊓ (F.T w).pow ι ⊔ Y' ⊓ (F.value y φ ⊓ F.T w).pow ι) χ ∧
-      n.vars.Exact (Y' ⊓ (F.T w).pow ι) (χ + (mass φ / F.width) • (V.euler Y' - V.euler Y)) := by
-  simpa using h.between (Q := F.T w) (μ := 0) n o o' ⟨y, 0, g, n.vars.fits_zero.1 (mem_insert_self ..), n.pos, by simp, by simp [F.value_zero g.fine]⟩
-    ⟨y, φ, g, s, l, rfl, rfl⟩ inf_le_right
-
 end Regular
 end GaussianFoundations.Points.Construction.Vars

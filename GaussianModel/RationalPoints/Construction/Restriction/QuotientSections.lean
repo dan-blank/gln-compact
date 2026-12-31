@@ -150,30 +150,5 @@ theorem Lifts.eventually_quot_cut {large : Filter (Pole c)} (order : Tendsto Pol
   rw [eg] at m₀ m₁; rw [inner_add_left, real_inner_self_eq_norm_sq] at m₁
   simp only [Fits.quot, Fits.q, sub_add_eq_add_sub a, sub_add_eq_add_sub (a + B.order)]; linarith
 
-theorem Lifts.quot_cut {x v : E} {t : c.spectrum.N} {a b₀ ε : ℝ} (d : V.Lifts (p x) D) (h : ∀ u, V.IsFiniteDegreeSubquotient (p u) Y Y') (e : ∀ u, V.deg (p u) Y = g u)
-    (roch : Tendsto (fun a => d.fits.q Y a (p v) t - d.fits.q Y (a - mass ψ) (p v) (t + c.spectrum.classOf ψ)) atTop
-      (𝓝 (mass ψ * g v + 2 * ⟪g.kappa x v, c.spectrum.classOf ψ⟫ + rk Y * (‖t + c.spectrum.classOf ψ‖ ^ 2 - ‖t‖ ^ 2))))
-    (s : c.spectrum.Divisor ψ) (cb : Continuous b)
-    (ib : Integrable fun z => ψ z * b z) (mean : ∫ z, ψ z * b z = mass ψ * b₀) (i₀ : Integrable fun z => ψ z * g₀ z) (i₁ : Integrable fun z => ψ z * g₁ z)
-    (l₀ : ∀ z : Z, V.h0 (p (Probe.shift z x + v)) Y Y' (a * Z.exp z + 2 * t.eval z + b z) ≤ g₀ z)
-    (l₁ : ∀ z : Z, V.h0 (p (Probe.shift z x + v)) Y Y' ((a - mass ψ) * Z.exp z + 2 * (t + c.spectrum.classOf ψ).eval z - comass ψ + b z) ≤ g₁ z) (pos : 0 < ε) :
-    ∀ᶠ B : Pole c in comap Pole.order atTop, B.Off V Y Y' →
-      (∀ {F w} (n : d.fits.wide.New F w), w = a + B.order + V.ν D → On F.sitesᶜ Y → On F.sitesᶜ Y' → On F.sitesᶜ B.B →
-        n.vars.Fin (update (p v) F t) (F.Γ (B.sheaf (V.ev D Y) (V.ev D Y')) ⊓ (F.T w).pow ι)) →
-      d.fits.quot B Y Y' a (p v) t - d.fits.quot B Y Y' (a - mass ψ) (p v) (t + c.spectrum.classOf ψ) + comass ψ * V.h0 (p x) Y Y' (a - mass ψ) +
-      b₀ * (V.h0 (p x) Y Y' a - V.h0 (p x) Y Y' (a - mass ψ)) ≤ ((∫ z, ψ z * g₀ z) + ∫ z, ψ z * g₁ z) / 2 + ε := by
-  filter_upwards [(eventually_inf_principal (s := {B : Pole c | B.Off V Y Y'})).1 <| d.eventually_quot_cut (tendsto_inf_left tendsto_comap)
-    (mem_inf_of_right (mem_principal_self _)) h e (roch.comp (tendsto_atTop_add_const_left _ a (tendsto_inf_left tendsto_comap))) s cb ib mean i₀ i₁ l₀ l₁ pos,
-    (eventually_gt_atTop (-a - V.ν D)).comap Pole.order] with B k l o fin
-  obtain ⟨S, n, o₁, o₂, o₃⟩ := Site.exists_large ((eventually_on Y).and ((eventually_on Y').and (eventually_on B.B)))
-  exact k o (hasFiniteSectionDegree_of_countable n (by linarith) fun n off => have off := off.subset_compl_right; fin n rfl (On.mono o₁ off) (On.mono o₂ off) (On.mono o₃ off))
-
-theorem Moderate.tendsto_cut {x v : E} {j : σ} {r} (y : V.Moderate (p x) P Y r) (d : V.Lifts (p x) D) (h : ∀ u, V.Fin (p u) Y ∧ V.deg (p u) Y = g u) (ev : p v = P.v j)
-    (μ : ℝ) (t u : c.spectrum.N) : Tendsto (fun a => d.fits.q Y a (p v) t - d.fits.q Y (a - μ) (p v) (t + u)) atTop
-      (𝓝 (μ * g v + 2 * ⟪g.kappa x v, u⟫ + rk Y * (‖t + u‖ ^ 2 - ‖t‖ ^ 2))) := by
-  have twist := y.tendsto_twist d h rfl ev
-  convert ((twist t).sub ((twist (t + u)).comp (tendsto_atTop_add_const_right _ (-μ) tendsto_id))).add (y.tendsto_increment d j μ) using 2 <;>
-    simp only [comp_apply, id, ← ev, (h v).2, inner_add_right, ← sub_eq_add_neg] <;> ring
-
 end Vars
 end GaussianFoundations.Points.Construction

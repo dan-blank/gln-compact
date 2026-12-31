@@ -26,9 +26,6 @@ theorem jet_add (d : Differentiable ℂ f) (e : Differentiable ℂ g) : A.jet H 
 
 theorem jet_smul (d : Differentiable ℂ f) (c : ℂ) : A.jet H (c • f) a = c • A.jet H f a := by rw [jet_eq, map_smul, ((hasTaylor_jet d a).smul c).taylor_eq]
 
-theorem eq_of_jet (d : Differentiable ℂ f) (e : Differentiable ℂ g) (h : A.jet H f a = A.jet H g a) : f = g := by
-  rw [← sub_eq_zero, ← tr_eq_zero (A := A) (H := H) (a := a), map_sub, eq_of_taylor (differentiable_tr d a) (differentiable_tr e a) h, sub_self]
-
 theorem one_mem_integralSections : 1 ∈ integralSections A 0 Λ O := ⟨⟨differentiable_const _, fun a _ => tr_one a⟩, fun _ => by simp⟩
 
 variable (A Λ O a) in

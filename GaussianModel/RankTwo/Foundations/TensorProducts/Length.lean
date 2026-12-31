@@ -20,9 +20,6 @@ theorem tens_le_lead_product (s t : ℝ) (h : Apart G Y := by sites) : (lead s G
 theorem lead_product (l : G ≤ ball s) (l' : Y ≤ ball t) (h : Apart G Y := by sites) : lead (s + t) (G ⊡ Y) = (lead s G).tens (lead t Y) :=
   (le_inf (by grw [product_mono_right l']; simp) (by grw [product_mono_left l]; simp)).antisymm (tens_le_lead_product s t)
 
-theorem fib_product (l : G ≤ ball 0) (l' : Y ≤ ball 0) (h : Apart G Y := by sites) : fib (G ⊡ Y) = (fib G).tens (fib Y) := by
-  simpa using lead_product l l'
-
 theorem lead_lat_product (t : ℝ) (h : Apart (sub X) G := by sites) : lead t (lat X ⊡ G) = (red X).tens (lead t G) :=
   le_antisymm (by rw [lat_product]; simpa [tens] using lead_inf_le t ((sub X).left κ) (G.right ι)) (by simpa using tens_le_lead_product (G := lat X) (Y := G) 0 t)
 
@@ -30,7 +27,6 @@ theorem inf_le_lead_smul (s t : ℝ) (h : Apart I Y := by sites) : lead t Y ⊓ 
   simpa only [smul_eq_product, lead_reindex, ← reindex_unit_tens, reindex_le_reindex] using tens_le_lead_product s t h
 theorem lead_smul (l : I ≤ ball s) (l' : Y ≤ ball t) (h : Apart I Y := by sites) : lead (s + t) (I • Y) = lead t Y ⊓ (lead s I).pow ι := by
   rw [smul_eq_product, lead_reindex, lead_product l l', reindex_unit_tens]
-theorem fib_smul (l : I ≤ ball 0) (l' : Y ≤ ball 0) (h : Apart I Y := by sites) : fib (I • Y) = fib Y ⊓ (fib I).pow ι := by simpa using lead_smul l l'
 theorem lead_lat_smul (t : ℝ) (h : Apart (sub A) Y := by sites) : lead t (lat A • Y) = lead t Y ⊓ (red A).pow ι := by
   rw [smul_eq_product, lead_reindex, lead_lat_product t, reindex_unit_tens]
 theorem lead_smul_lat (t : ℝ) (h : Apart I (sub X) := by sites) : lead t (I • lat X) = red X ⊓ (lead t I).pow ι := by
@@ -47,7 +43,6 @@ scoped macro:max "frk" : term => `(freeRk)
 theorem eq_len (Y : K.Mod ι) : frk Y = len Y (twist 1 Y) := by rw [len_twist_eq_freeRk Y zero_le_one, one_mul]
 
 alias fibreRank_nonneg := freeRk_nonneg
-alias fibreRank_sub := freeRk_sub
 alias fibreRank_twist := freeRk_twist
 alias fibreRank_move := freeRk_move
 alias fibreRank_eq₂ := freeRk_eq
@@ -62,8 +57,6 @@ alias fibreRank_sup_sub := freeRk_sup_sub
 
 theorem frk_eq_zero_iff : frk Y = 0 ↔ ∃ X, Y = sub X :=
   ⟨fun h => ⟨core Y, (sub_core_le Y).antisymm' (span_le_iff.1 (eq_of_le_of_rk_le (core_le_span Y) (sub_eq_zero.1 h).le).ge)⟩, by rintro ⟨X, rfl⟩; simp⟩
-
-theorem fibreRank_sup_add_inf (Y : K.Mod ι) (X : K.Sub ι) : frk (Y ⊔ sub X) + frk (Y ⊓ sub X) = frk Y := by simp [freeRk_sup_add_inf]
 
 @[simp] theorem lat_sup_sub (X B : K.Sub ι) : frk (lat X ⊔ sub B) = exc X B := by rw [fibreRank_sup_sub _ _, span_lat]
 
@@ -178,10 +171,6 @@ theorem len_smul_left (I J : K.Mod Unit) (Y : K.Mod ι) (w : I ≲ J := by withi
 theorem fibreRank_smul (I : K.Mod Unit) (Y : K.Mod ι) (h : Apart I Y := by sites) : frk (I • Y) = frk I * frk Y := by
   rw [smul_eq_product, fibreRank_reindex, fibreRank_product I Y]
 
-theorem len_smul_smul (l : J ≤ I) (l' : Z ≤ Y) (w : I ≲ J := by within) (w' : Y ≲ Z := by within) (h : Apart (I.prod J) (Y.prod Z) := by sites) :
-    len (I • Y) (J • Z) = len I J * frk Y + frk J * len Y Z := by
-  rw [← len_add (smul_le_right l') (smul_le_left l) (w.smul w'), len_smul_left I J Y, len_smul_right J Y Z]
-
 theorem len_smul_smul_le (I J : K.Mod Unit) (Y Z : K.Mod ι) (w : I ≲ J := by within) (w' : Y ≲ Z := by within)
     (h : Apart (I.prod J) (Y.prod Z) := by sites) : len (I • Y) (J • Z) ≤ len I J * frk Y + frk J * len Y Z := by
   grw [len_triangle _ (J • Y) _ (w.smul .rfl) (.smul .rfl w'), len_smul_left I J Y, len_smul_right J Y Z]
@@ -191,8 +180,6 @@ theorem len_mul_right (I J J' : K.Mod Unit) (w : J ≲ J' := by within) (h : Apa
 theorem len_mul_left (I I' J : K.Mod Unit) (w : I ≲ I' := by within) (h : Apart I J := by sites) (h' : Apart I' J := by sites) :
     len (I * J) (I' * J) = len I I' * frk J := len_smul_left I I' J
 theorem fibreRank_mul (I J : K.Mod Unit) (h : Apart I J := by sites) : frk (I * J) = frk I * frk J := fibreRank_smul I J
-theorem len_mul_mul (l : I' ≤ I) (l' : J' ≤ J) (w : I ≲ I' := by within) (w' : J ≲ J' := by within) (h : Apart (I.prod I') (J.prod J') := by sites) :
-    len (I * J) (I' * J') = len I I' * frk J + frk I' * len J J' := len_smul_smul l l'
 theorem len_mul_mul_le (I I' J J' : K.Mod Unit) (w : I ≲ I' := by within) (w' : J ≲ J' := by within) (h : Apart (I.prod I') (J.prod J') := by sites) :
     len (I * J) (I' * J') ≤ len I I' * frk J + frk I' * len J J' := len_smul_smul_le I I' J J'
 
@@ -231,8 +218,5 @@ theorem product_le_product_iff (n : frk G ≠ 0) (h : Apart G Y := by sites) (h'
 
 theorem smul_le_smul_iff_of_fibreRank (n : frk I ≠ 0) (h : Apart I Y := by sites) (h' : Apart I Z := by sites) : I • Y ≤ I • Z ↔ Y ≤ Z := by
   rw [smul_eq_product, smul_eq_product, reindex_le_reindex, product_le_product_iff n]
-
-theorem smul_le_smul_iff_of_fibreRank' (n : frk Y ≠ 0) (h : Apart I Y := by sites) (h' : Apart J Y := by sites) : I • Y ≤ J • Y ↔ I ≤ J := by
-  rw [smul_eq_product', smul_eq_product', reindex_le_reindex, product_le_product_iff n]
 
 end RankTwoForms.ValuedField

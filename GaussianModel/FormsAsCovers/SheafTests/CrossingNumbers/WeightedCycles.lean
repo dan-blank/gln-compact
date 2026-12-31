@@ -55,32 +55,5 @@ theorem res_eq_cycle (dZ : Z ∈ Y.Div) : ∀ᶠ T in Y.rich, ∀ Q a χ t, T.Is
   simp only [cycle, map_sum, LinearMap.sum_apply, Finset.sum_apply, op_mul]
   exact Finset.sum_congr rfl fun x _ => q.res_eq_op ⟨e x, g.nonneg x⟩ (q.additive_op add _) m
 
-theorem cycle_null (flat : X B ∈ Y.null B) : π.cycle w G ∈ Y.null B := by
-  obtain ⟨c, hc, l⟩ := h.main
-  have du : u ∈ Y.Div := g.sum ▸ sum_mem fun x _ => g.div x
-  have d := sub_mem h.div du
-  have z (i j) := π.form_null (i := i) (j := j) (D := B - u) hc fun p _ => l p
-  have mul {D ζ} (x) (n : ζ ∈ Y.null (π.piece x.1 x.2 ⊓ D)) : X (G x) * ζ ∈ Y.null D := by
-    obtain ⟨c, hc, l⟩ := g.below x
-    refine X_mul_mem (null_of_le n (c + 1) fun p s => ?_) (g.div x)
-    simp only [Pi.inf_apply, Pi.abs_apply, lt_min_iff] at s ⊢
-    rw [mul_min_of_nonneg _ _ (by positivity), min_comm]
-    exact min_le_min (by linarith [l p, show 0 ≤ π.piece x.1 x.2 p from π.piece_nonneg x.1 x.2 p]) (by nlinarith)
-  refine null_two u (B - u) (by simp) ?_ (null_mono (D := B - u) (sum_mem fun x _ => mul x (z _ _)) fun _ _ => inf_le_right) du d
-  obtain ⟨c, hc, b⟩ : Below u π.e := g.sum ▸ Finset.sum_induction _ (Below · π.e) (fun _ _ => .add) .zero fun x _ =>
-    (g.below x).trans (.of_le (π.piece_nonneg _ _) (π.piece_le _ _))
-  refine null_cover (fun y : Fin k × Fin k => π.piece y.1 y.2) (fun _ => π.piece_div _ _) c
-    (fun p _ => let ⟨i, j, e⟩ := π.exists_piece p; ⟨(i, j), inf_le_right.trans (le_of_abs_le (e ▸ b p))⟩) (fun y => ?_) hc
-  refine null_mono (D := π.piece y.1 y.2 ⊓ B) ?_ fun p _ => by simp
-  have e₁ := mem_null.1 (null_inf (F := B) (sum_mem (t := .univ) fun x _ => mul x (π.form_congr (w := w) (i' := y.1) (j' := y.2))))
-  have e₂ := mem_null.1 (null_inf (F := B) (X_mul_mem ((abs_of_nonneg (sub_nonneg.2 h.le)).symm ▸ z y.1 y.2) d))
-  have e₃ (s : Finset _) (D) : Y.cls D (∑ x ∈ s, G x) = ∑ x ∈ s, Y.cls D (G x) := by
-    induction s using Finset.cons_induction with
-    | empty => simp
-    | cons x s _ ih => rw [Finset.sum_cons, Finset.sum_cons, cls_add (g.div x) (sum_mem fun x _ => g.div x), ih]
-  have e₄ : Y.cls (π.piece y.1 y.2 ⊓ B) B = 0 := cls_eq_zero.2 (null_mono flat fun _ _ => inf_le_right)
-  simp only [mem_null, cycle, map_sum, map_mul, map_sub, mk_X, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, ← e₃, g.sum, cls_sub h.div du, e₄] at e₁ e₂ ⊢
-  linear_combination e₁ - e₂
-
 end IsSplit
 end FormsAsCovers.Tests.Patch

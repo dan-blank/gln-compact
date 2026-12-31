@@ -15,9 +15,6 @@ abbrev cell (w : σ → ℝ) : Cx 𝔅 := free (𝔅.O w) Unit 0
 
 theorem h_cell (K : Theory 𝔅) (w) : K.h (F ⊠ cell 𝔅 w) = (K.twist 0 w).h F := h_tensor K
 
-theorem Invariant.cell_cell (δ : Invariant 𝔅) (v w) : δ (F ⊠ cell 𝔅 v ⊠ cell 𝔅 w) = δ (F ⊠ cell 𝔅 (v + w)) := by
-  simpa [δ.assoc (F := F), δ.comm (F := F)] using (δ.tensor F).pure' ((pure_free v Unit 0).tensor (pure_free w Unit 0) rfl)
-
 def Flat (K : Theory 𝔅) (F : Cx 𝔅) (c : ℕ) (ρ m : ℝ) : Prop := ∀ j ≠ 0, Int.natAbs j ≤ c → ∀ w : σ → ℝ, (∀ s, |w s| ≤ ρ) → (K.twist j w).h F ≤ m
 
 theorem flat (d : K.Dim N) (p : 0 ≤ m) (h : ∀ j ≠ 0, Int.natAbs j ≤ c + N → ∀ k, Int.natAbs k ≤ 2 * N + 1 → (K.tw j (k * ρ)).h F ≤ m) : Flat K F c ρ (3 ^ N * m) := by

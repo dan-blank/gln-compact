@@ -62,9 +62,6 @@ theorem cost_functional_comp_eq {ψ χ : ℝ → ℝ} (h : Score ψ) (h' : Score
 theorem cost_differenceMean_smul (m : Measurable φ) (h : 0 ≤ s) : cost φ (s • y) (s • z) = cost (fun x => φ (s * x)) y z := by
   rw [smul_eq _ h, smul_eq _ h, cost_functional_comp_eq _ _ _ _ m]; simp [cost, mul_sub]
 
-theorem cost_auxFunctional_shift (m : Measurable φ) : cost φ (y.shift c) (z.shift c) = cost φ y z := by
-  rw [shift, shift, cost_functional_comp_eq _ _ _ _ m]; simp [cost]
-
 theorem cost_differenceMean_zero (m : Measurable φ) : cost φ y 0 = ∫⁻ x, .ofReal (φ x) ∂y.law := by
   rw [← joint_fst y y, lintegral_map (by fun_prop) measurable_fst]; simpa using cost_functional_comp_eq y y .id (.const 0) m
 
@@ -129,7 +126,6 @@ theorem cost_diffMean_mid_le (y y' z z' : Flag α) : 2 * cost φ (mid y y') (mid
 end IsYoung
 
 theorem momentDist_comm (k) : dk k y z = dk k z y := by rw [dk, cost_diffMean_swap]; simp [dk]
-theorem momentDist_self (h : 1 ≤ k) : dk k y y = 0 := by simp [dk, (IsYoung.rpow h).cost_diffMean_self, one_pos.trans_le h]
 theorem Map.IsEmb.dk (h : f.IsEmb) (k) (y z : Flag α) : dk k (y.map f) (z.map f) = dk k y z := by simp only [Flag.dk, h.cost]
 
 theorem Map.IsSpec.momentDist_map_le (h : f.IsSpec) (l : 1 ≤ k) (y z : Flag α) : dk k (y.map f) (z.map f) ≤ dk k y z :=
@@ -138,20 +134,11 @@ theorem Map.IsSpec.momentDist_map_le (h : f.IsSpec) (l : 1 ≤ k) (y z : Flag α
 variable {y z} in
 theorem momentDist_le_iff (h : 0 < k) {C} : dk k y z ≤ C ↔ cost (|·| ^ k) y z ≤ C ^ k := rpow_inv_le_iff h
 
-theorem momentDist_eq_eLpNorm (h : 0 ≤ k) : dk k y z = eLpNorm' (fun p => p.1 - p.2) k (joint y z) := by
-  simp [dk, cost, eLpNorm', Real.enorm_eq_ofReal_abs, ofReal_rpow_of_nonneg (abs_nonneg _) h]
-
 @[simp] theorem momentDist_one : dk 1 y z = .ofReal (dist y z) := by
   rw [dist_def, ofReal_integral_eq_lintegral_ofReal ((memLp_sub y z).integrable one_le_two).abs (.of_forall (by simp))]; simp [dk, cost]
 
 @[simp] theorem momentDist_two : dk 2 y z = .ofReal (d2 y z) := by
   simpa [dk, cost_diffMean_sq, ofReal_pow] using rpow_rpow_inv two_ne_zero (.ofReal (d2 y z))
-
-variable {y z} in
-theorem momentDist_eq_zero (h : 1 ≤ k) : dk k y z = 0 ↔ y = z := by
-  refine ⟨fun e => ?_, fun e => e ▸ momentDist_self y h⟩
-  rw [momentDist_eq_eLpNorm _ _ (by linarith), eLpNorm'_eq_zero_iff (by linarith) (by fun_prop)] at e
-  exact eq_of_ae (e.mono fun _ => sub_eq_zero.1)
 
 theorem momentDist_smul (h : 0 < k) (p : 0 ≤ s) : dk k (s • y) (s • z) = .ofReal s * dk k y z := by
   rw [dk, cost_differenceMean_smul _ _ (by fun_prop) p, ← rpow_rpow_inv h.ne' (.ofReal s), dk, ← mul_rpow_of_nonneg _ _ (by positivity), ofReal_rpow_of_nonneg p h.le]
@@ -191,10 +178,5 @@ variable [CompleteSpace α]
 
 theorem momentDist_add_add_le (h : 1 ≤ k) : dk k (y + y') (z + z') ≤ dk k y z + dk k y' z' := 
   momentDist_le_add h (fun _ _ => excess_add_le ..) fun _ _ => excess_add_le ..
-
-theorem momentDist_add_le (h : 1 ≤ k) : dk k (y + x) (z + x) ≤ dk k y z := by simpa [momentDist_self _ h] using momentDist_add_add_le y x z x h
-
-theorem momentDist_mid_le (h : 1 ≤ k) : 2 * dk k (mid y y') (mid z z') ≤ dk k y z + dk k y' z' := by
-  rw [← ofReal_ofNat, ← momentDist_smul _ _ (by linarith) (by simp), two_smul_mid, two_smul_mid]; exact momentDist_add_add_le _ _ _ _ h
 
 end GaussianFoundations.Flag

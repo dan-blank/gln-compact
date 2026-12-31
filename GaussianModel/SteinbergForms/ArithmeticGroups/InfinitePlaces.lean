@@ -166,7 +166,6 @@ namespace SteinbergForms
 
 variable [Datum]
 
-abbrev realAddr : (NumberField.InfinitePlace F → Mat ℂ) →ₙ+* Addr := Adelic.real D' lams
 abbrev G.real : ArchimedeanGroup →* G := NormOneGroup.real D' lams
 
 end SteinbergForms

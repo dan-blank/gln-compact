@@ -50,10 +50,6 @@ theorem exists_polynomial_coeff (hr : ∀ x ∈ X.supp M, x.dim ≤ r) (g e : X.
     P.coeff r = ((fwdDiff e)^[r] M.euler g : ℤ) / r.factorial ∧ ∀ n : ℤ, M.euler (g + n • e) = P.eval (n : ℚ) :=
   Newton.exists_polynomial (by rw [← Newton.foldr_replicate]; exact hM.fwdDiff_euler _ (by simpa)) g
 
-theorem exists_mvPolynomial (hr : ∀ x ∈ X.supp M, x.dim ≤ r) {ι : Type} [Fintype ι] (g : X.G) (e : ι → X.G) :
-    ∃ P : MvPolynomial ι ℚ, P.totalDegree ≤ r ∧ ∀ n : ι → ℤ, M.euler (g + ∑ j, n j • e j) = P.eval fun j => (n j : ℚ) :=
-  Newton.exists_mvPolynomial (fun l hl => hM.fwdDiff_euler l fun x h => (hr x h).trans_lt hl) _ g e
-
 theorem exists_polynomial (hr : ∀ x ∈ X.supp M, x.dim ≤ r) (g e : X.G) :
     ∃ P : Polynomial ℚ, P.natDegree ≤ r ∧ ∀ n : ℤ, M.euler (g + n • e) = P.eval (n : ℚ) :=
   (hM.exists_polynomial_coeff hr g e).imp fun _ h => ⟨h.1, h.2.2⟩
@@ -103,9 +99,6 @@ theorem fwdDiff_euler_sign (l : List X.G) (hl : ∀ e ∈ l, ∃ n > 0, X.Genera
     rw [show N.euler = K.euler + Q.euler from funext ((ShortExact.of_exact a c b).euler .of_finite), Newton.foldr_add]
     exact ⟨add_nonneg hK.1 hQ.1, fun am ⟨x, h, e⟩ => h.elim (fun h => add_pos_of_pos_of_nonneg (hK.2 am ⟨x, h, e⟩) hQ.1)
       fun h => add_pos_of_nonneg_of_pos hK.1 (hQ.2 am ⟨x, h, e⟩)⟩
-
-theorem fwdDiff_euler_nonneg (l : List X.G) (hl : ∀ e ∈ l, X.Generated e) (hr : ∀ x ∈ X.supp M, x.dim ≤ l.length) (g : X.G) :
-    0 ≤ l.foldr fwdDiff M.euler g := (hM.fwdDiff_euler_sign l (fun e h => ⟨1, one_pos, (hl e h).nsmul 1⟩) hr g).1
 
 theorem fwdDiff_euler_pos (l : List X.G) (hl : ∀ e ∈ l, X.Ample e) (hr : ∀ x ∈ X.supp M, x.dim ≤ l.length)
     (top : ∃ x ∈ X.supp M, x.dim = l.length) (g : X.G) : 0 < l.foldr fwdDiff M.euler g :=

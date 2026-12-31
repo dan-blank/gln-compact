@@ -170,25 +170,5 @@ theorem has_cx (pz : 0 ≤ z.1) (pW : 0 ≤ W.1) (c : IsConvex h.1) (am : IsAmpl
   rw [e.map_form m pz]
   exact isIso_sec.1 (k.unit _ rfl) _
 
-theorem isNear_directImage [Algebra ℚ R] {M Z : GrMod (Y'.all.deg H') (Spaces R)} (u : Z ⟶ M) (v : Z ⟶ coh 0 E) {N : ℕ} (pz : 0 ≤ z.1) (has : (Generic.kind Y z W).Has h (e.cx m ((tw _ R a).obj E)))
-    (unit : ∀ c, (Generic.kind Y' (e.deg m z) (e.deg m W)).Inverts (coh 0 E) c) (k : ∀ n ∈ Icc 1 N, letI c := e.deg m (n • h) + a; letI κ := Generic.kind Y' (e.deg m z) (e.deg m W)
-      (κ.Inverts Z c ∧ κ.Inverts M c) ∧ isoError (u.app c) + isoError (v.app c) + irreg E c ≤ η) :
-    IsNear (Generic.kind Y z W) h N ((e.map m).res (M.twist a)) (e.cx m ((tw _ R a).obj E)) η := by
-  let F := GrMod.twistF (Y'.all.deg H') (Spaces R) a ⋙ GrMod.restrictF _ (e.map m).deg (e.map m).alg (e.map m).alg_mem
-  have inv {M : GrMod (Y'.all.deg H') (Spaces R)} {c} (k : (Generic.kind Y' (e.deg m z) (e.deg m W)).Inverts M (e.deg m c + a)) : (Generic.kind Y z W).Inverts (F.obj M) c := by
-    rintro _ rfl
-    have key {b} (eq : b = e.deg m c + a - e.deg m z) : IsIso (M.act b (e.deg m c + a) ((e.map m).alg ((Y.all.cox H).form z).x)) := by
-      rw [eq, e.map_form m pz]; exact k _ rfl
-    exact (congrArg IsIso ((M.twist a).restrict_act (a := c - z) (b := c) _ _ (e.map m).alg_mem (by rw [sub_sub_cancel]; exact ((Y.all.cox H).form z).mem))).mpr
-      (key (b := e.deg m (c - z) + a) (by rw [map_sub]; abel))
-  have nn (c) := And.intro (isoError_nonneg (u.app c)) (And.intro (isoError_nonneg (v.app c)) (Frame.irreg_nonneg E c))
-  refine ⟨has, NearCommonModule.iso (V := F.obj (coh 0 E)) ((Far.Line.coh_direct _ 0 _).some ≪≫ (GrMod.restrictF _ _ _ (e.map m).alg_mem).mapIso (Rate.Fast.rows_tw 0 a E).some).symm
-    ⟨F.obj Z, F.map u, F.map v, fun n o => ⟨⟨inv (k n o).1.1, inv (k n o).1.2, inv (unit _)⟩, ?_⟩⟩, fun n o => ?_⟩
-  all_goals have l := (k n o).2; obtain ⟨_, _, _⟩ := nn (e.deg m (n • h) + a)
-  · exact ⟨show isoError (u.app (e.deg m (n • h) + a)) ≤ _ by linarith, show isoError (v.app (e.deg m (n • h) + a)) ≤ _ by linarith⟩
-  rw [e.irregularity_directImage, show irreg ((tw _ R a).obj E) (e.deg m (n • h)) = irreg E (e.deg m (n • h) + a) from
-    congrArg₂ (· - ·) (Tests.Mods.row_tw ..) (len_congr ((GrMod.eval _ _ _).mapIso (Rate.Fast.rows_tw 0 a E).some))]
-  linarith
-
 end Proper
 end FormsAsCovers.Summit.Robustness.Link

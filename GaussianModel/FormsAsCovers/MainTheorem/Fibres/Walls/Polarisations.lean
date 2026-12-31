@@ -49,30 +49,4 @@ theorem exists_polar_wall (pos : 0 < δ) (q : ℝ) : ∃ n e, ∃ γ > 0, ∀ᶠ
   have x := mE.1 p; have y := congrFun eq p
   rw [split]; dsimp at x y ⊢; linarith [mul_le_mul_of_nonneg_left (low p) w0.le]
 
-theorem exists_polar_far (pos : 0 < δ) (q : ℝ) : ∃ n e, ∀ᶠ M : ℕ in atTop, ∀ ⦃i W⦄, X.AreWalls f (s i) s W → ∃ K : ℝ, ∀ᶠ L : ℝ in atTop,
-    ∃ Z, 0 ≤ Z ∧ Dominates (δ • U) Z ∧ ∀ᶠ N : ℝ in atTop, ∀ ⦃H⦄ ⦃h F : Deg H⦄ ⦃g : ℕ⦄ ⦃B⦄ ⦃t : Fin r → ℝ⦄ ⦃E⦄,
-      N * exp (-(L / 2)) ≤ g → B ∈ Set.Icc 0 (q * g) → (∀ j, K ≤ t j) → exp (L / 9) ≤ t i → IsConvex E → E ∈ Set.Icc 0 (exp (-(L / 9)) • majorant) →
-      h.1 = U + B • f + N • (∑ j, t j • s j + W L) + E → F.1 = (M * g : ℝ) • f → ∃ m : Z ∈ Deg H, Nonempty (Polar X n e (exp (-(10⁻¹ * L))) h F ⟨Z, m⟩) := by
-  obtain ⟨n, e, γ, γ0, main⟩ := G.exists_polar_wall big maj pos q
-  refine ⟨n, e, main.mono fun M main i W ⟨K, C, _, walls⟩ => ⟨max K 1, ?_⟩⟩
-  have lim := tendsto_exp_atTop.comp (tendsto_id.atTop_div_const (r := (90 : ℝ)) (by simp))
-  filter_upwards [eventually_ge_atTop 0, lim.eventually_ge_atTop C, lim.eventually_ge_atTop γ⁻¹, walls] with L L0 (x : C ≤ exp (L / 90)) (y : γ⁻¹ ≤ exp (L / 90)) ⟨c, mc, wall⟩
-  obtain ⟨Z, Z0, dom, N₀, main⟩ := main _ (exp_pos (-(10⁻¹ * L)))
-  refine ⟨Z, Z0, dom, ?_⟩
-  filter_upwards [eventually_ge_atTop 0, eventually_ge_atTop N₀, (tendsto_id.atTop_mul_const (exp_pos (-(L / 2)))).eventually_ge_atTop N₀]
-    with N N0 a b H h F g B t E fast mB long slow cE mE eq eF
-  have one j := le_of_max_le_right (long j)
-  replace mc : c ∈ Set.Icc 0 t := ⟨(mc · |>.1), fun j => (mc j).2.trans (le_of_max_le_left (long j))⟩
-  have out (t : Fin r → ℝ) : ∑ j, (N • t) j • s j = N • ∑ j, t j • s j := by simp [smul_sum, mul_smul]
-  refine main (t := N • t) (c := N • c) (W := N • W L) (b.trans fast) mB (fun j => a.trans (le_mul_of_one_le_right N0 (one j)))
-    ⟨smul_nonneg N0 mc.1, smul_le_smul_of_nonneg_left mc.2 N0⟩ ?_ cE ⟨mE.1, mE.2.trans (smul_le_smul_of_nonneg_right ?_ fun p => (majorant_pos p).le)⟩ (by rw [eq, out]; module) eF
-  · rw [out, out]
-    refine (wall.smul N0).mono fun p => ?_
-    have u : N * (C * exp (-L)) ≤ g := by grw [← fast, x, ← exp_add]; gcongr; linarith
-    have v : C ≤ exp (-(10⁻¹ * L)) * t i := by grw [← slow, x, ← exp_add]; gcongr; linarith
-    have z : t i * s i p ≤ _ := single_le_sum (f := fun j => t j • s j) (fun j _ => smul_nonneg (zero_le_one.trans (one j)) (G.segment j).1) (mem_univ i) p
-    dsimp; grw [← z]
-    linarith [mul_le_mul_of_nonneg_right u (G.first.1 p), mul_le_mul_of_nonneg_right v (mul_nonneg N0 ((G.segment i).1 p))]
-  grw [← inv_mul_le_iff₀ γ0, y, ← exp_add]; gcongr; linarith
-
 end FormsAsCovers.Summit.Model.IsGrid

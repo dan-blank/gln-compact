@@ -31,8 +31,6 @@ def ofFree : (X.free fun i => s.deg - F.deg i) ⟶ M.twist s.deg :=
 @[simp] theorem toFree_apply (m : M) (i : ι) : F.toFree m i = F.coord i m := rfl
 theorem ofFree_apply (c : ι →₀ X.A) : F.ofFree c = ∑ i, c i • F.vec i := Finsupp.sum_fintype _ _ (by simp)
 @[simp] theorem ofFree_toFree_apply (m : M) : F.ofFree (F.toFree m) = s.val • m := (F.ofFree_apply _).trans (F.sum_coord m)
-theorem toFree_ofFree : F.toFree ≫ F.ofFree = M.mul s := hom_ext F.ofFree_toFree_apply
-
 theorem coord_sum (c : ι → X.A) (i : ι) : F.coord i (∑ j, c j • F.vec j) = s.val * c i := by
   rw [map_sum, Fintype.sum_eq_single i fun j n => by simp [F.coord_ne n.symm]]
   simp [F.coord_self, mul_comm]
@@ -71,48 +69,5 @@ theorem freeRank (hx : s.val ∉ x.ideal) : x.freeRank M = Fintype.card ι := (F
 end Mod.Frame
 
 variable [IsNoetherianRing X.A] [Module.Finite X.A M]
-
-private theorem cover {P : X.Form → Prop} (h : ∀ x ∈ S, ∃ s : X.Form, s.val ∉ x.ideal ∧ P s) :
-    ∃ (n : ℕ) (s : Fin n → X.Form), (∀ i, P (s i)) ∧ ∀ x ∈ S, ∃ i, (s i).val ∉ x.ideal := by
-  obtain ⟨t, ht⟩ := (TopologicalSpace.NoetherianSpace.isCompact S).elim_finite_subcover (fun s : Subtype P => s.1.chart) (fun s => s.1.isOpen_chart)
-    fun x hx => (h x hx).elim fun s e => Set.mem_iUnion.2 ⟨⟨s, e.2⟩, e.1⟩
-  refine ⟨_, fun i => (t.equivFin.symm i).1.1, fun i => (t.equivFin.symm i).1.2, fun x hx => ?_⟩
-  obtain ⟨s, m, n⟩ := Set.mem_iUnion₂.1 (ht hx)
-  exact ⟨t.equivFin ⟨s, m⟩, by simpa using n⟩
-
-theorem FlatOn.eventually_frame (h : X.FlatOn S M) {a : X.G} (ha : X.Ample a) (g : X.G) : ∀ᶠ n : ℕ in atTop, ∀ x ∈ S,
-    ∃ s : X.Form, s.val ∉ x.ideal ∧ ∃ F : M.Frame s (Fin (x.freeRank M)), ∀ i, F.deg i = g + n • a := by
-  obtain ⟨r, d, v, hv, e⟩ := M.exists_generators (S := ⊤) Module.Finite.fg_top
-  filter_upwards [eventually_all.2 fun i => ha.eventually_generated (g - d i)] with n gen x hx
-  choose b hb nb using fun i => gen i x
-  obtain ⟨w, i⟩ := h.exists_isoOn_of_span hx (v := (Subtype.val : M.deg (g + n • a) → M)) fun m =>
-    ⟨∏ i, b i, x.ideal.primeCompl.prod_mem fun i _ => nb i, by
-      refine (Submodule.span_le (p := .comap (LinearMap.lsmul X.A M (∏ i, b i)) (.span X.A (.range (Subtype.val : M.deg _ → M))))).2
-        (Set.range_subset_iff.2 fun i => ?_) (e.ge (Submodule.mem_top (x := m)))
-      obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem b (Finset.mem_univ i)
-      simp only [SetLike.mem_coe, Submodule.mem_comap, LinearMap.lsmul_apply, hc, mul_comm _ c, mul_smul]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨_, M.smul_mem' (hb i) (hv i) (by abel)⟩, rfl⟩)⟩
-  obtain ⟨s, ns, F, e, -⟩ := i.exists_frame (d := fun _ => g + n • a) fun i => (w i).2
-  exact ⟨s, ns, F, congrFun e⟩
-
-theorem FlatOn.exists_frames (h : X.FlatOn S M) : ∃ (n : ℕ) (s : Fin n → X.Form) (r : Fin n → ℕ),
-    (∀ i, Nonempty (M.Frame (s i) (Fin (r i)))) ∧ ∀ x ∈ S, ∃ i, (s i).val ∉ x.ideal := by
-  obtain ⟨n, s, p, c⟩ := cover (S := S) (P := fun s => ∃ r, Nonempty (M.Frame s (Fin r))) fun _ hx => (h.exists_frame hx).imp fun _ e => ⟨e.1, _, e.2⟩
-  choose r p using p
-  exact ⟨n, s, r, p, c⟩
-
-theorem FlatOn.eventually_frames (h : X.FlatOn S M) {r : ℕ} (hr : ∀ x ∈ S, x.freeRank M = r) {a : X.G} (ha : X.Ample a) (g : X.G) :
-    ∀ᶠ n : ℕ in atTop, ∀ g', ∀ᶠ m : ℕ in atTop, ∃ (c : ℕ) (s : Fin c → X.Form) (F : ∀ j, M.Frame (s j) (Fin r)),
-      (∀ j, (s j).deg = g' + m • a) ∧ (∀ j i, (F j).deg i = g + n • a) ∧ ∀ x ∈ S, ∃ j, (s j).val ∉ x.ideal := by
-  filter_upwards [h.eventually_frame ha g] with n p g'
-  obtain ⟨_, s, p, c⟩ := cover (S := S) (P := fun s => ∃ F : M.Frame s (Fin r), ∀ i, F.deg i = g + n • a) fun x hx => hr x hx ▸ p x hx
-  filter_upwards [eventually_all.2 fun i => ha.eventually_generated (g' - (s i).deg)] with m gen
-  obtain ⟨_, t, q, c⟩ := cover (S := S) (P := fun s => s.deg = g' + m • a ∧ ∃ F : M.Frame s (Fin r), ∀ i, F.deg i = g + n • a) fun x hx => by
-    obtain ⟨i, ns⟩ := c x hx
-    obtain ⟨b, hb, nb⟩ := gen i x
-    obtain ⟨F, e⟩ := p i
-    exact ⟨s i * ⟨_, b, hb⟩, x.isPrime.mul_notMem ns nb, by simp only [Form.deg_mul]; abel, F.mul _, e⟩
-  choose d F e using q
-  exact ⟨_, t, F, d, e, c⟩
 
 end RamanujanBound.Variety

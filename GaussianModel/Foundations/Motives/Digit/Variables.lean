@@ -127,37 +127,5 @@ theorem exists_add {h : (I → Fin ℓ) → ZMod (ℓ ^ K.digits.card)} {S : Fin
     · simpa [δ, w, t] using E m⟩
   exact ⟨⟨δ, _, toFinite _, g⟩, g, fun _ => w _ _, fun ω => by simp [offset, δ, e]⟩
 
-theorem unif_lead_ne (F : Finitary x) (d : DependsOn x (↑K.digits)ᶜ) (e : ∀ ω, dist (z ω) ((x + K.offset) ω) ≤ ε) :
-    unif.real {ω | lead ℓ ((x + K.offset) ω) ≠ lead ℓ (z ω)} ≤ 2 * (ℓ * (2 * ε + K.U⁻¹)) := by
-  have p : 0 ≤ ε := dist_nonneg.trans (e 0)
-  have := K.U_pos
-  have : (0 : ℝ) < ℓ := mod_cast NeZero.pos ℓ
-  let m := ⌊2 * ε * K.U⌋₊ + 1
-  let s := ℓ * (m / K.U)
-  have lo : ℓ * (2 * ε) < s := by simp only [s]; gcongr; rw [lt_div_iff₀ K.U_pos]; exact Nat.lt_succ_floor _
-  have hi : s ≤ ℓ * (2 * ε + K.U⁻¹) := by simp only [s, m, Nat.cast_succ]; grw [Nat.floor_le (by positivity)]; simp [field]
-  have q : 0 < s := by positivity
-  let E (j : ℕ) := {ω | ‖ℓ • (x ω + K.offset ω) + ↑(j * s)‖ ≤ ℓ * ε}
-  have f (j : ℕ) := (F.pair ⟨_, K.dependsOn_offset⟩).map fun a => ‖ℓ • (a.1 + a.2) + ↑(j * s)‖ ≤ ℓ * ε
-  have same j : unif.real (E j) = unif.real (E 0) := by
-    obtain ⟨δ, -, w, e⟩ := K.exists_add (h := fun _ => (j * m : ℕ)) (S := ∅) (fun _ _ _ => rfl) (by simp)
-    refine .trans ?_ (unif_real_comp_gate (f 0) δ)
-    simp only [e, d (w _), ZMod.toAddCircle_natCast, E, smul_add, add_assoc, ← AddCircle.coe_nsmul, ← AddCircle.coe_add]
-    congr! 8; simp [s, U]; ring
-  have sum := measureReal_biUnion_finset (μ := unif) (s := .range ⌊s⁻¹⌋₊) (f := E) (fun i a j b n => disjoint_left.2 fun ω u v => by
-    have h := (norm_sub_le _ _).trans (add_le_add u.out v.out)
-    rw [add_sub_add_left_eq_sub, ← AddCircle.coe_sub, UnitAddCircle.norm_eq, abs_le] at h
-    have B {i : ℕ} (a : i ∈ Finset.range ⌊s⁻¹⌋₊) : 0 ≤ i * s ∧ (i + 1) * s ≤ 1 :=
-      ⟨by positivity, (le_div_iff₀ q).1 (by simpa using (Nat.le_floor_iff (by positivity)).1 (Finset.mem_range.1 a))⟩
-    generalize _root_.round (i * s - j * s) = r at h
-    obtain c | c : (i + 1 : ℝ) ≤ j ∨ (j + 1 : ℝ) ≤ i := by norm_cast; omega
-    all_goals obtain o | o | o : (r : ℝ) + 1 ≤ 0 ∨ (r : ℝ) = 0 ∨ (1 : ℝ) ≤ r := by norm_cast; omega
-    all_goals linarith [B a, B b, mul_le_mul_of_nonneg_right c q.le]) fun j _ => (f j).measurableSet
-  replace sum := sum.ge.trans measureReal_le_one
-  simp only [same, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at sum
-  refine (measureReal_mono (s₂ := E 0) fun ω n => ?_).trans ?_
-  · simpa [E] using (not_lt.1 (mt (lead_eq ℓ) n)).trans (mul_le_mul_of_nonneg_left (e ω) this.le)
-  · grw [← hi, ← inv_mul_le_iff₀' q, Nat.lt_floor_add_one s⁻¹]; linarith [measureReal_le_one (μ := unif) (s := E 0)]
-
 end Control
 end GaussianFoundations.Motives

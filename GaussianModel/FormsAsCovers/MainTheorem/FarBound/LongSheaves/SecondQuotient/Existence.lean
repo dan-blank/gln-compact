@@ -85,9 +85,6 @@ def raySpot (𝓓 : Diagonal.Deep B H l) (cv : IsConvex H) (pos : 0 ≤ H) (up :
 variable (t n) in
 def IsOnRay {𝓓 : Diagonal.Deep B H l} (x : Spot 𝓓 K o δ) : Prop := x.s = n • H ∧ x.c = (n • 𝓓.E · |>.1) ∧ t • (o + δ + n) • H ∈ x.degrees t
 
-theorem isOnRay {𝓓 : Diagonal.Deep B H l} (cv pos up small) (le : n ≤ K) (late : X.first ≤ t • (2 * δ) • H) : IsOnRay n t (raySpot (δ := δ) o 𝓓 cv pos up small le) :=
-  ⟨rfl, rfl, (add_le_add_right late _).trans_eq (by simp only [raySpot]; module), le_of_eq (by simp only [raySpot, ZeroMemClass.coe_zero]; module)⟩
-
 def second (f : ScaledKernel κ t) {A : MatrixSequenceModule X} {p} (M : Subquotient₃.Sheet (f.AmbientQuotient A p) X h ⟨A.R⟩) (H : (convex P).Convex) (α : ℝ) (s : ℕ) (Z : A.Sub) (j : Bool) (c : Deg h) : (native f A).Sub :=
   letI R := M.row (c + s • (convex P).polar h); lattice s α f H Z h c ⊓ (cond j R.hi R.lo).comap (Submodule.mkQ _)
 

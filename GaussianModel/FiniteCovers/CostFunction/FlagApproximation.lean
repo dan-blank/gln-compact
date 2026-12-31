@@ -93,9 +93,6 @@ theorem exists_near_steps (one : rk (⊤ : α) = 1) (y : GaussianFoundations.Fla
     · rw [y.comp_apply_top _ fun _ => le_max_of_le_right c]; exact le_top
     · rw [y.comp_apply _ (a := t) (by grind)]; exact up t c
 
-theorem integrableOn_of_isFinite {y : GaussianFoundations.Flag α} (h : y.IsFinite) (f : α → ℝ) (a b : ℝ) : IntegrableOn (fun t => f (y t)) (Icc a b) :=
-  ((⟨y, fun _ => (ordConnected_singleton.preimage_anti y.antitone).measurableSet, h⟩ : SimpleFunc ℝ α).map f).integrable_of_isFiniteMeasure
-
 end
 
 variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (P : Plane L Z) {w : ℕ} {ψ : Z → ℝ} {N N' : Z → L.Sub Unit}

@@ -80,7 +80,6 @@ variable [IsTopologicalAddGroup Q] {f g b : C(Q, ℝ)} {σ τ : Meas Q}
 
 @[simp] theorem shift_apply (x y) (f : C(Q, ℝ)) : shift x f y = f (x + y) := rfl
 @[simp] theorem shift_zero (f : C(Q, ℝ)) : shift 0 f = f := by ext; simp
-theorem shift_cosChar (x θ) (ξ : Dual Q) : shift x (cosCharacter θ ξ) = cosCharacter (θ + ξ x) ξ := by ext; simp [add_assoc]
 @[fun_prop] theorem continuous_shift (f : C(Q, ℝ)) : Continuous fun x => shift x f :=
   ContinuousMap.continuous_of_continuous_uncurry _ (f.continuous.comp continuous_add)
 

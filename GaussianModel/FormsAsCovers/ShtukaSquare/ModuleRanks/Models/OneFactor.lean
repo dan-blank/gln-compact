@@ -126,17 +126,6 @@ theorem smul {𝔾 : Type} [Group 𝔾] [X.Acts 𝔾] (g : ℕ → 𝔾) (m : �
   simpa using h.map (𝓡' := 𝓡') (π' := fun a b s => π a b (g • s)) (fun n => A.above (g⁻¹ n) (auto _)) fun a b s i => by
     simp only [one_mul]; exact ⟨_, m _ s i, inv_smul_smul g s, (X.symmetric 𝔾).1.const g⁻¹ (π ..).2⟩
 
-theorem fastSubsequence (sub : 𝔞 ⊆ 𝓡.all) (count : 𝔞.Countable) : ∀ᶠ j in Steady.fast, ∀ 𝓡' π', IsModel X ν τ 𝓡' π' → Prod.map id (Steady.fastSubsequence j) '' 𝔞 ⊆ 𝓡'.all →
-    ∃ k, Conjugates 𝔞 k (fun a b s => Steady.fastSubsequence j (π a b s).1) fun a b s => (π' a b (Steady.fastSubsequence j s)).1 := by
-  have := count.to_subtype
-  have comm (c : consts X.Lim) : ∀ᶠ j in Steady.fast, Steady.fastSubsequence j c.1 = ((value X).symm (Steady.fastSubsequence j (value X c))).1 := by
-    obtain ⟨z, e⟩ := UltraPower.mk_surjective late (value X c)
-    filter_upwards [Steady.jump_mk fun _ => z, Steady.jump_mk fun _ m => emb K X.F (z m)] with j a b
-    simp only [coe_eq c, coe_value_symm, ← e, Steady.fastSubsequence, UltraPower.map_mk, a, b]
-  filter_upwards [h.comes.fastSubsequence sub count, eventually_countable_forall.2 fun q : ℚ × ℚ × 𝔞 => comm (π q.1 q.2.1 q.2.2.1.2)] with j k comm 𝓡' π' h' mem
-  obtain ⟨k, e⟩ := k _ _ h'.comes mem
-  exact ⟨(units X <| k ·), fun a b s m => (congrArg _ (comm (a, b, ⟨_, m⟩))).trans (conjugates_iff.2 (by simpa using e m))⟩
-
 end IsModel
 
 theorem exists_model (pos : 0 < ν) (pτ : 0 ≤ τ) (small : ν * τ ^ d < 1) (sub : 𝔞 ⊆ (sections X.Lim).all) (count : 𝔞.Countable) :

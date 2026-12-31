@@ -26,9 +26,6 @@ theorem lift_mul (u t) : lift S f (u * Z.real t) = lift S (f <| · - t) u := by
 
 theorem slide_lift (x) : slide x (lift S f) = lift S fun σ => exp (-x / 2) * f (σ + x) := by ext u; rw [slide_apply, h.lift_mul]; simp [lift_apply]
 
-theorem continuous_lift (c : Continuous f) : Continuous (lift S f) :=
-  Continuous.if (p := (· ∈ S)) (fun _ m => (h.1.frontier_eq.le m).elim) (by fun_prop) continuous_const
-
 theorem lift_mem (d : ContDiff ℝ ∞ f) (k : HasCompactSupport f) : lift S f ∈ flowTestFunctions Z :=
   indicator_mem_test_functions (a := fun t => f (-t)) h.1 h.2 (d.comp contDiff_neg) (k.comp_homeomorph (.neg ℝ))
 

@@ -37,8 +37,6 @@ theorem colengths_anti (l : ∀ p ∈ L, ∃ q ∈ L', p ≤ q) : B.colengths N 
   dsimp only [Sections.corank]
   grw [show Γ.sum s L ≤ Γ.sum s L' from Finset.sup_le fun p m => let ⟨q, m, l⟩ := l p m; le_sup_of_le m (Γ.words_mono l.1 l.2 s)]
 
-theorem colength_anti (l : I ≤ J) (e : ε ≤ ε') : B.colength N A J ε' ≤ B.colength N A I ε := colengths_anti x (by simp [l, e])
-
 theorem colengths_super {M M' : Finset (B.κ.Sub Unit × ℝ)} (l : M ⊆ L) (l' : M ⊆ L') (u : ∀ p ∈ M', p ∈ L ∨ p ∈ L') :
     B.colengths N A L + B.colengths N A L' ≤ B.colengths N A M + B.colengths N A M' := by
   classical

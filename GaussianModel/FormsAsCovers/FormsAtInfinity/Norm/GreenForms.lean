@@ -55,12 +55,6 @@ variable {A}
 
 theorem Escapes.mono {W} (h : A.Escapes W U) (le : W ≤ Z) : A.Escapes Z U := ⟨h.1.mono fun p m => m.trans_le (le p), h.2⟩
 
-theorem Vanishes.fades {f} (h : A.Vanishes f) (le : Z ≤ F.z) : A.TendsToConstantAtEscape Z f := fun U u => by
-  have e := (h U (u.mono le)).filter_mono (near_mono le U)
-  obtain ⟨E, -, l, k⟩ := h U (u.mono le)
-  exact ⟨0, tendsto_const_nhds.congr' ((l.and (u.mono le).1).mono fun p m => (k p m.2 m.2 (m.2.trans_le m.1)).symm),
-    flat_zero (e.mono fun p e => by simp [e]), flat_zero (e.mono fun p e => by simp [e])⟩
-
 theorem Converges.mem_points (h : A.Converges U x) (m : x ∈ A.Ω) (u : ∀ᶠ p in U, 0 < Z p) : x ∈ A.points Z :=
   ⟨m, mem_closure_iff_nhds.2 fun N k => let ⟨p, z, y, a, b⟩ := (u.and (h N k)).exists; ⟨y, a, p, z, b⟩⟩
 

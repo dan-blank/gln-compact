@@ -38,22 +38,6 @@ theorem eq_zero_of_lift [Zero E] (h : Invariant 1 f) (e : lift f = 0) : f = 0 :=
 theorem continuous_lift [TopologicalSpace E] (h : Invariant 1 f) (c : Continuous f) : Continuous (lift f) :=
   QuotientGroup.isOpenQuotientMap_mk.continuous_comp_iff.1 (by simp only [Function.comp_def, lift_mk h]; fun_prop)
 
-theorem rot_smul (θ) : rot θ • I = I := by
-  have n : (θ.sin * Complex.I + θ.cos : ℂ) ≠ 0 := by simpa [Complex.exp_mul_I, add_comm] using Complex.exp_ne_zero (θ * .I)
-  ext
-  rw [coe_specialLinearGroup_apply]
-  refine (div_eq_iff n).2 ?_
-  simp
-  linear_combination -Complex.sin θ * Complex.I_sq
-
-theorem lift_rot (h : Invariant 1 f) (θ Λ) : lift f (rot θ • Λ) = lift f Λ := by
-  obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective Λ
-  refine (lift_mk h (_ * g)).trans ?_
-  rw [lift_mk h, mul_inv_rev, mul_smul, inv_smul_eq_iff.2 (rot_smul θ).symm]
-
-theorem lift_lower (h : Invariant 1 f) (g : G) (θ) : lift f (g * lower θ : G) = f (θ +ᵥ (g * quarter)⁻¹ • I) := by
-  rw [← mk_mul_quarter, mul_assoc, show lower θ * quarter = quarter * (upper θ)⁻¹ by entries [], ← mul_assoc, lift_mk h, mul_inv_rev, inv_inv, mul_smul, upper_smul]
-
 theorem dil_smul {r : ℝ} (h : 0 < r) (z : ℍ) : dil r • z = pt (r * z.re) (r * z.im) := by
   ext
   rw [coe_specialLinearGroup_apply, coe_pt (by positivity), ← re_add_im]

@@ -13,8 +13,6 @@ def moveTwist (a : GL (Fin n) 𝔸) (E : Divisor (TwistGroup n) ((Fin n → 𝔸
   .ofContinuous _ (fun x => E (a⁻¹.1 *ᵥ x.1, x.2)) (by simp) (by fun_prop)
     (E.hasCompactSupport_points.comp_homeomorph ((𝔸.mulEquiv a⁻¹).toHomeomorph.prodCongr (.refl _)))
 
-theorem moveTwist_apply (a : GL (Fin n) 𝔸) (E x) : moveTwist a E x = E (a⁻¹.1 *ᵥ x.1, x.2) := rfl
-
 theorem mass_moveTwist (a : GL (Fin n) 𝔸) (E) : (moveTwist a E).mass = absDet a * E.mass := by
   have (E : Divisor (TwistGroup n) ((Fin n → 𝔸) × 𝕋)) : E.mass = ∫ u, ∫ ϑ, E (u, ϑ) :=
     (mass_shift E).trans (integral_prod _ (Continuous.integrable_of_hasCompactSupport (by fun_prop) E.hasCompactSupport_points))

@@ -75,15 +75,6 @@ theorem hasCoeffs_matrix {ι κ : Type*} [Fintype ι] [Fintype κ] {f : X → Ma
   exact ⟨fun h i j => h.map (Matrix.entryLinearMap ℂ V i j), fun h =>
     .congr (.sum fun i _ => .sum fun j _ => (h i j).map (Matrix.singleLinearMap ℂ i j)) fun x => (f x).matrix_eq_sum_single.symm⟩
 
-theorem hasCoeffs_polynomials {f : ℂ → V} : HasCoeffs polynomials f ↔ ∃ D, IsPoly D f := by
-  refine ⟨fun h => ?_, fun ⟨D, h⟩ => h.induction (fun i _ => .single ⟨.X ^ i, by simp⟩) fun _ _ => .add⟩
-  induction h with
-  | zero => simp
-  | single m v => obtain ⟨p, e⟩ := m; exact ⟨_, ((IsPoly.eval p).smul (.const (D := 0) v)).congr (by simp [e])⟩
-  | add _ _ h k => obtain ⟨D, h⟩ := h; obtain ⟨E, k⟩ := k; exact ⟨D + E, (h.mono (by omega)).add (k.mono (by omega))⟩
-
-theorem IsPoly.hasCoeffs {D} {f : ℂ → V} (h : IsPoly D f) : HasCoeffs polynomials f := hasCoeffs_polynomials.2 ⟨D, h⟩
-
 namespace FunctionField
 variable [Hermitian N] [Constants N] (K : FunctionField N 𝓕)
 

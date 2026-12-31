@@ -1,4 +1,5 @@
-import GaussianModel.ArthurParameters.Degeneration.FormalChart.SpecialisationDegree
+import GaussianModel.ArthurParameters.Degeneration.Specialisation.Main
+import GaussianModel.ArthurParameters.Degeneration.ReesDegeneration.SmoothDivisors
 import GaussianModel.ArthurParameters.Chow.Main
 
 set_option backward.isDefEq.respectTransparency false

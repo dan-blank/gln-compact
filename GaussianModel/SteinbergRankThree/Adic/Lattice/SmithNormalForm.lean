@@ -88,10 +88,6 @@ theorem isCompact_le (𝕜 : Coef) (r : ℝ) : IsCompact {c : Cl | c ∈ 𝕜 �
   convert (isCompact_closedBall (0 : V) r).image continuous_subtype_val
   exact Set.ext fun c => ⟨fun h => ⟨⟨c, h.1⟩, mem_closedBall_zero_iff.2 h.2, rfl⟩, fun ⟨c, h, e⟩ => e ▸ ⟨c.2, mem_closedBall_zero_iff.1 h⟩⟩
 
-theorem isCompact_columns (𝕜 : Coef) (a : Matrix m n Cl) : IsCompact (𝕜.columns a : Set (m → Cl)) := by
-  convert (isCompact_pi_infinite fun _ : n => 𝕜.isCompact_le 1).image (f := (a *ᵥ ·)) (by fun_prop)
-  exact Set.ext fun _ => mem_columns
-
 theorem exists_factors [DecidableEq n] (k : ∀ v ∈ M, ∀ u, v u ∈ 𝕜) (o : 𝕜.cube n δ ≤ M) (hδ : δ ∈ 𝕜) (hr : r ∈ 𝕜) (z : δ ≠ 0) (l : ‖δ‖ ≤ ‖r‖) :
     ∃ y t w : Matrix n n Cl, 𝕜.columns y = M ⊓ 𝕜.cube n r ∧ (∀ v ∈ M, ∀ u, ‖(t *ᵥ v) u‖ ≤ 1) ∧ 𝕜.columns t ≤ 𝕜.cube n δ⁻¹ ∧
       𝕜.columns w ≤ 𝕜.cube n r⁻¹ ∧ y * (t + w) = 1 := by
@@ -116,20 +112,5 @@ theorem exists_factors [DecidableEq n] (k : ∀ v ∈ M, ∀ u, v u ∈ 𝕜) (o
   replace s := columns_le_cube.2 s
   refine ⟨y, T - w, w, e, fun v m u => Set.mem_iInter.1 h (⟨v, m⟩, u), columns_le.2 fun u => ?_, s, by simpa⟩
   exact Submodule.sub_mem _ (columns_le.1 b u) (cube_mono (by simp only [norm_inv]; gcongr) (columns_le.1 s u))
-
-theorem mem_sup_cube {x : n → Cl} (k : ∀ v ∈ M, ∀ u, v u ∈ 𝕜) (hx : ∀ u, x u ∈ 𝕜) (hδ : δ ∈ 𝕜) (z : δ ≠ 0)
-    (h : ∀ q ∈ 𝕜.cube n δ⁻¹, (∀ v ∈ M, ‖q ⬝ᵥ v‖ ≤ 1) → ‖q ⬝ᵥ x‖ ≤ 1) : x ∈ M ⊔ 𝕜.cube n δ := by
-  classical
-  obtain ⟨r, l⟩ := NormedField.exists_lt_norm ℚ_[ℓ] (max ‖x‖ ‖δ‖)
-  rw [← norm_algebraMap' Cl r, max_lt_iff] at l
-  obtain ⟨y, t, w, e, p, b, s, one⟩ := exists_factors (M := M ⊔ 𝕜.cube n δ) ((Submodule.forall_mem_sup ..).2 fun a h b h' u => add_mem (k a h u) (h' u).1)
-    le_sup_right hδ (𝕜.algebraMap_mem r) z l.2.le
-  rw [columns_le_cube] at b s
-  refine (e.le (mem_columns.2 ⟨t *ᵥ x + w *ᵥ x, fun u => add_mem ⟨?_, ?_⟩ ⟨?_, ?_⟩, by rw [← add_mulVec, mulVec_mulVec, one, one_mulVec]⟩)).1
-  · exact Entries.mulVec (fun u v => (b u v).1) hx u
-  · exact h _ (b u) fun v m => p v (Submodule.mem_sup_left m) u
-  · exact Entries.mulVec (fun u v => (s u v).1) hx u
-  · refine (Maass.Adic.norm_dotProduct_le (norm_nonneg _) (norm_nonneg _) (fun v => (s u v).2) fun v => (norm_le_pi_norm x v).trans l.1.le).trans ?_
-    rw [norm_inv]; exact inv_mul_le_one
 
 end SteinbergRankThree.Half.Coef

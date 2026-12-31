@@ -92,10 +92,5 @@ theorem finite (t) : ∃ k : ℕ, R.mult σ t = k := Cardinal.lt_aleph0.1 <| not
   obtain ⟨u, f, -⟩ := exists_family (k := k) h (Cardinal.natCast_le_aleph0.trans le)
   exact lt.not_ge (B.family_le h f)
 
-theorem add_le (e : R.mult σ t = k) (e' : R.mult σ.bar (-t) = k') : k + k' ≤ 2 * S.m σ.char t := by
-  obtain ⟨ι, _, n, u, two, f, -⟩ := exists_family_pair h e e'
-  rify at two
-  exact le_of_mul_le_mul_left (a := (weight σ t : ℝ)) (by linarith [B.family_le h f]) (by unfold weight; positivity)
-
 end Bessel
 end GaussianFoundations.Points.UnitaryFlowRepresentation

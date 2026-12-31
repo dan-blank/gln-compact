@@ -11,10 +11,6 @@ variable [Datum]
 theorem mixing_split {K : Type} [NontriviallyNormedField K] [ProperSpace K] (s : Split K) : Mixing ((cocompact _).comap fun a => s.slAt a.1) :=
   mixing (s.sl.prod 1) (s.continuous_sl.prodMk continuous_const) (fun g m => Prod.ext (s.conj_sl g.1 m) (by simp)) (by simpa using s.denseRange)
 
-theorem mixing_lam : Mixing ((cocompact _).comap Prod.snd) :=
-  mixing (.inr ..) (.prodMk_right 1) (fun g m => Prod.ext (by simp) rfl) <|
-    (denseRange_toG.prodMap denseRange_id).mono (Set.range_subset_iff.2 fun p => ⟨(p.1, (toSL p.1)⁻¹ * p.2), by simp [Prod.map]⟩)
-
 variable {l : Filter G} (h : Mixing (l.map (·, 1))) {f : AllPlacesGroup₂ → ℝ} {C : ℝ} (p : Periodic f) (b : Bdd C f)
   (k : ∀ᶠ s in 𝓝 1, ∀ x, f (x * (1, s)) = f x) {ψ : G → ℝ} (i : Integrable ψ)
 include h p b k i

@@ -137,10 +137,6 @@ theorem length_iSup_of_directed {A : J → Submodule (UnitBallSubring₆ K) M} (
 theorem length_iSup_map {A : J → Submodule (UnitBallSubring₆ K) M} (h : Directed (· ≤ ·) A) (f : M →ₗ[UnitBallSubring₆ K] M') : length ((⨆ a, A a).map f) = ⨆ a, length ((A a).map f) := by
   rw [Submodule.map_iSup]; exact length_iSup_of_directed fun a b => (h a b).imp fun _ => .imp Submodule.map_mono Submodule.map_mono
 
-theorem length_le_of_fg {d : ℝ≥0∞} (h : ∀ B ≤ A, B.FG → length B ≤ d) : length A ≤ d := length_le fun _ x m =>
-  (le_length' fun i => Submodule.subset_span (Set.mem_range_self i)).trans
-    (h _ (Submodule.span_le.2 (Set.range_subset_iff.2 m)) (Submodule.fg_span (Set.finite_range x)))
-
 theorem length_map_add (f : M →ₗ[UnitBallSubring₆ K] M') (A) : length (Submodule.map f A) + length (A ⊓ LinearMap.ker f) = length A := by
   have h {A : Submodule (UnitBallSubring₆ K) M} (g : A.FG) : length (A.map f) + length (A ⊓ LinearMap.ker f) = length A := by
     obtain ⟨n, π, rfl⟩ := (Submodule.fg_iff_exists_fin_linearMap _ _).1 g

@@ -130,12 +130,6 @@ theorem scalar_mem {Z : α → Set H} {f} (h : IsScalar Z f) (p : j'.Permutes Z 
   rw [act_scalar h p (e γ), (mem_sections.1 m).2]
   exact congr($((h.commute_only (L.measurable_smul_window γ)).eq) s)
 
-theorem scalar_series {Z : α → Set H} {f} (h : IsScalar Z f) (p : j'.Permutes Z f)
-    (e : ∀ γ : Γ, ∀ᶠ i in σ.𝒰, ∀ z, j'' γ i z = j' γ i z * j γ i z) (d : L.Decays j φ) :
-    L.scalar Z f (L.series j φ) = L.series j'' (L.scalar Z f φ) := by
-  lamination_instances P Γ H
-  simp only [series, Summable.map_tsum d _ h.continuous, act_scalar h p (e _)]
-
 theorem scalar_orbit (h : IsScalar (fun γ : Γ => γ • Z) (j'.orbit f)) (l : Z ⊆ L.window)
     (e : ∀ γ : Γ, ∀ᶠ i in σ.𝒰, ∀ z, j'' γ i z = j' γ i z * j γ i z) (m : s ∈ L.sections j) :
     L.scalar (fun γ : Γ => γ • Z) (j'.orbit f) s = L.series j'' (L.only Z (L.mul f s)) := by

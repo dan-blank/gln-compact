@@ -61,9 +61,6 @@ include h
 theorem mem_iff {a b : Deg H} (e : b - a = p) {v} : z.equiv V e v ∈ K b ↔ v ∈ K a :=
   ⟨fun m => z.back V e v ▸ h (by rw [← neg_sub, e]; exact z.2.2) m, (h (by rw [e]; exact z.2.1) ·)⟩
 
-theorem Rk_eq {a b : Deg H} (m : b - a ∈ principal Y H) : Rk ⊤ (K b) = Rk ⊤ (K a) := m.elim fun z =>
-  (Rk.comap_eq (f := (z.equiv V rfl).toLinearMap) (z.equiv V rfl).surjective ⊤ _).symm.trans (congrArg _ (SetLike.ext fun _ => h.mem_iff z rfl))
-
 variable {a b a' b' : ρ → Deg H}
 
 theorem excess (e : ∀ r, a' r - a r = p) (Z : Submodule Y.flat.Cᵐᵒᵖ (∀ r, V.obj (a r))) : excess K a' (Z.map (z.rows V e).toLinearMap) = excess K a Z :=

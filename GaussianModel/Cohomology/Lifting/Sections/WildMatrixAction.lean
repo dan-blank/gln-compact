@@ -96,10 +96,6 @@ theorem act_up (f : E ⟶ F) : act P F g g' d ∘ₗ up κ P g f = up ι P g' f 
   classical
   exact Up.ext fun j m h => by simp [up_single, act_single j h, act_single j (f.mod.map_mem h), up_row]
 
-theorem up_comp {G : X.Rep R} (f : E ⟶ F) (f' : F ⟶ G) : up κ P g (f ≫ f') = up κ P g f' ∘ₗ up κ P g f := by
-  classical
-  exact Up.ext (by simp [up_single])
-
 theorem up_surjective {f : E ⟶ F} (h : Surjective (f.part g)) : Surjective (up ι P g f) := (Balanced.map_surjective _ h).comp_left
 
 variable [RegularRing R]

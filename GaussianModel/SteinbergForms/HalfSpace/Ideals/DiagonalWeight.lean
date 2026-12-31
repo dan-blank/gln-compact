@@ -60,8 +60,6 @@ theorem spread_le_of_gap (l : gap y z < 1) : spread y z ≤ ℓ ^ 4 := by
   exact Finset.prod_congr rfl fun i u => logForm_eq_of_gap l <| (logForm_le ..).eq_of_not_lt fun k =>
     (Finset.prod_lt_prod₀ (fun _ _ => logForm_pos ..) (fun _ _ => logForm_le ..) ⟨i, u, k⟩).ne h
 
-theorem exists_spread_le_of_gap : ∃ K, ∀ y z : Hs m, gap y z < 1 → spread y z ≤ K := ⟨_, fun _ _ => spread_le_of_gap⟩
-
 theorem _root_.SteinbergForms.Hs.form_sub_le (y z : Hs m) (a) : ‖y.form a - z.form a‖₊ ≤ height y * ‖y.vec - z.vec‖₊ * ‖y.form a‖₊ := by
   rw [mul_right_comm]; grw [← y.le_height_mul_form]
   simp only [Hs.form_apply, ← Finset.sum_sub_distrib, ← smul_sub]

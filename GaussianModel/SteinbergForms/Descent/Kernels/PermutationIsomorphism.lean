@@ -99,10 +99,6 @@ def trans : K.Iso K'' where
   e_move := by simp [e_move]
   sign_move := by simp [sign_move]
 
-theorem act_natural {A E : Cx Ω (Finset I)} (u : A.Hom E) (j) {M : Type} [AddCommGroup M] (x : A.ι × K.κ → M) :
-    ((K'.twist j).actHom u).mat.app (((f.act A).hom j).mat.app x) = ((f.act E).hom j).mat.app (((K.twist j).actHom u).mat.app x) := by
-  simp [Test.actHom]
-
 def cone : (K.cone s C).Iso (K'.cone s C) where
   e := .sumCongr (.prodCongr f.e (.refl _)) f.e
   sign := Sum.elim (f.sign ·.1) f.sign

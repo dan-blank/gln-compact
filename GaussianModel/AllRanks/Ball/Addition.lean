@@ -21,9 +21,6 @@ theorem isClosedEmbedding_eval : IsClosedEmbedding fun (x : X) (h : C(X, ℝ)) =
 theorem continuous_of_forall {Y : Type*} [TopologicalSpace Y] {f : Y → X} (c : ∀ h : C(X, ℝ), Continuous fun y => h (f y)) : Continuous f :=
   isClosedEmbedding_eval.continuous_iff.2 (continuous_pi c)
 
-theorem tendsto_of_forall {Y : Type*} {l : Filter Y} {f : Y → X} (c : ∀ h : C(X, ℝ), Tendsto (fun y => h (f y)) l (𝓝 (h x))) : Tendsto f l (𝓝 x) :=
-  isClosedEmbedding_eval.tendsto_nhds_iff.2 (tendsto_pi_nhds.2 c)
-
 variable (X) in
 theorem exists_monoid : ∃ _ : AddCommMonoid X, (0 : X) = L.zero ∧ (∀ x : X, Continuous (x + ·)) ∧ ∀ a (x : X), pt a + x = L.shift a x := by
   have (x y : X) : (fun h => conv (dirac y) h x) ∈ range fun (x : X) (h : C(X, ℝ)) => h x :=
@@ -113,7 +110,6 @@ def dil (k : ℚˣ) : C(X, ℝ) →L[ℝ] C(X, ℝ) := pull (L.scale k)
 theorem T_T (x y : X) (h) : T x (T y h) = T (x + y) h := by ext; simp only [T_apply]; congr 1; abel
 @[simp] theorem T_zero (h : C(X, ℝ)) : T 0 h = h := by ext; simp
 @[simp] theorem T_one (x : X) : T x 1 = 1 := rfl
-theorem pull_shift (a : A X) : pull (L.shift a) = T (pt a) := by ext; simp
 theorem norm_T_le (x : X) (h) : ‖T x h‖ ≤ ‖h‖ := norm_pull_le ..
 @[simp] theorem conv_dirac (x : X) : conv (dirac x) = T x := ContinuousLinearMap.ext fun h => ext_pt (by simp [conv_pt, add_comm])
 

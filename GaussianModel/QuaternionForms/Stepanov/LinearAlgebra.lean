@@ -6,16 +6,6 @@ open GaussianFoundations.Laurent Set
 
 variable {E ι : Type} [VField E]
 
-theorem exists_left_inverse {A n p : E} {s s' L k : ℝ} (e : A * p = A) (ps : 0 ≤ s) (l : s < s') (h : s < v A) (r : ‖n‖ ≤ 1 - k)
-    (b : lenTo s' (A + n) ≤ L) : ∃ x, (-s' : ℝ) ≤ v x ∧ ‖p - p * x * A‖ ≤ ‖p‖ - k + (L - s * k) / (s' - s) := by
-  obtain ⟨x, S⟩ := exists_splits s' A
-  have a : rks s (A + n) ≤ 1 - k := by linarith [rks_add_le s A n, rks_eq_zero h, rks_le_rank s n]
-  have a : 1 - rks s' (A + n) ≤ (L - s * k) / (s' - s) := by
-    rw [le_div_iff₀' (sub_pos.2 l)]; nlinarith [le_lenTo_sub ps l.le (A + n), mul_le_lenTo s (A + n)]
-  have f := rank_frobenius (x * A) p (1 - x * A)
-  rw [mul_assoc x, e, mul_one_sub, mul_one_sub, S.idem_right, sub_self, norm_zero, S.rank_right, ← mul_assoc] at f
-  exact ⟨x, S.inv, by linarith [rks_add_le s' A n, rks_le_rank s' n]⟩
-
 theorem exists_v_le {κ : Type} [Fintype ι] [Fintype κ] {a c : ι → E} {a' c' : κ → E} {p p' Y : E} {s s' : ℝ} (h : ∀ i, (-s : ℝ) ≤ v (c i))
     (h' : ∀ j, (-s' : ℝ) ≤ v (c' j)) (k : (a', p') ⫫ a) (r : ‖p - ∑ i, c i * a i‖ + ‖p' - ∑ j, c' j * a' j‖ < rks 0 (p * p' * Y)) :
     ∃ i j, v (a i * a' j * Y) ≤ (s + s' : ℝ) := by

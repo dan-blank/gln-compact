@@ -36,19 +36,6 @@ theorem eval_eq_sum {D : ℕ} {P : Polynomial ℝ} (h : P.degree < D) (x) : P.ev
   conv_lhs => rw [Lagrange.eq_interpolate (f := P) (s := range D) Nat.cast_injective.injOn (by simpa)]
   simp [Polynomial.eval_finsetSum]
 
-theorem exists_slow (D) : ∃ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) ∧ ∀ q f M, IsPoly D (D * (q + 1) + 1) f → (∀ t ≤ D * (q + 1) + 1, |f t| ≤ M) → |f 1 - f 0| ≤ M * ε q := by
-  let L (j) : Polynomial ℝ := Lagrange.basis (range D) (↑) j
-  refine ⟨fun q => ∑ j ∈ range D, |(L j).eval (1 / (q + 1 : ℝ)) - (L j).eval 0|,
-    by simpa using tendsto_finsetSum (range D) fun j _ => ((((L j).continuous.tendsto 0).comp tendsto_one_div_add_atTop_nhds_zero_nat).sub_const ((L j).eval 0)).abs,
-    fun q f M ⟨P, deg, eq⟩ le => ?_⟩
-  have key := eval_eq_sum (D := D) (P := P.comp (.C (q + 1 : ℝ) * .X)) (by rwa [Polynomial.degree_comp, Polynomial.degree_C_mul_X (by positivity), mul_one]; rw [Polynomial.degree_C_mul_X (by positivity)]; simp)
-  have := congr($(key (1 / (q + 1))) - $(key 0))
-  simp only [Polynomial.eval_comp, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X, mul_one_div_cancel (q.cast_add_one_ne_zero (R := ℝ)), mul_zero] at this
-  rw [eq 1 (by simp), eq 0 (by simp), Nat.cast_one, Nat.cast_zero, this, ← sum_sub_distrib, mul_sum]
-  refine (abs_sum_le_sum_abs ..).trans (sum_le_sum fun j m => ?_)
-  have l : (q + 1) * j ≤ D * (q + 1) + 1 := by nlinarith [mem_range.1 m]
-  rw [← mul_sub, abs_mul]; gcongr; simpa [eq _ l] using le _ l
-
 variable [LinearOrder σ]
 
 theorem sum_signs {M : Type} [AddCommGroup M] (B : σ → σ → Finset σ → M) (symm : ∀ j l T, B j l T = B l j T) (T : Finset σ) :

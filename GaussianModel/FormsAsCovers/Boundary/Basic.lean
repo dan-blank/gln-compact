@@ -77,8 +77,6 @@ theorem Under.apart (h : Under l' l) (k : Apart a Z l) : ∃ C : ℝ, 0 ≤ C �
 
 theorem Apart.mono (h : Apart a Z l) (le : Z ≤ Z') : Apart a Z' l := fun p => (h p).imp (·.trans (le p)) (.imp fun _ => .imp_right (·.trans (le p)))
 
-theorem Apart.anti (h : Apart a Z l) (le : a' ≤ a) : Apart a' Z l := fun p => (h p).imp_left (le p).trans
-
 def IsLower (Q : Multiset (P → ℝ) → Prop) : Prop := ∀ ⦃l l'⦄, Q l → Under l' l → Q l'
 
 namespace Support

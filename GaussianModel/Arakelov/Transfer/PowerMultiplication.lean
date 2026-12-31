@@ -16,8 +16,6 @@ theorem mem_polyDegreeLTCoeffIn : F ∈ polyDegreeLTCoeffIn Y n ↔ (∀ j ≥ n
 theorem mem_coeffSubspace_top : F ∈ polyDegreeLTCoeffIn (k := k) ⊤ n ↔ F.degree < n := by simp [polyDegreeLTCoeffIn, mem_degreeLT]
 theorem mem_multiples : F ∈ multiples k w g n ↔ F.degree < w ∧ (X - C g) ^ n ∣ F := and_congr (mem_coeffSubspace_top (k := k)) Ideal.mem_span_singleton
 theorem polyDegreeLTCoeffIn_mono (h : Y ≤ Z) (l : n ≤ m) : polyDegreeLTCoeffIn Y n ≤ polyDegreeLTCoeffIn Z m := fun _ e => mem_polyDegreeLTCoeffIn.2 ((mem_polyDegreeLTCoeffIn.1 e).imp (fun e j k => e j (l.trans k)) fun e j => h (e j))
-theorem multiples_anti (l : n ≤ m) : multiples k w g m ≤ multiples k w g n := fun _ e => mem_multiples.2 ((mem_multiples.1 e).imp_right (pow_dvd_pow _ l).trans)
-
 def coeffs (k) [Field k] [Algebra k R] (n : ℕ) : R[X] →ₗ[k] Fin n → R := .pi fun j => (lcoeff R j).restrictScalars k
 
 theorem polyDegreeLTCoeffIn_eq_zero (h : F ∈ polyDegreeLTCoeffIn Y n) (e : coeffs k n F = 0) : F = 0 := Polynomial.ext fun j => (lt_or_ge j n).elim (fun l => congr($e ⟨j, l⟩)) ((mem_polyDegreeLTCoeffIn.1 h).1 j)

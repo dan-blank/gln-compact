@@ -138,16 +138,10 @@ theorem _root_.QuaternionForms.Plain.integrable_rank (ρ : Act R K) (a : R) : In
 theorem isUnit_pad_iff (p : a ⫫ ρ) : IsUnit (ρ.pad a) ↔ ∀ᵐ x ∂ρ.spectrum, x.rank a = 1 := ⟨(ρ.spectrum_spec p).2, fun h =>
   isUnit_pad.2 (by simpa [integral_congr_ae h, measureReal_def, spectrum_univ] using integral_spectrum_le p)⟩
 
-theorem rank_eq_one_of_spectrum (m : x ∈ ρ.spectrum.support) (p : a ⫫ ρ) (u : IsUnit (ρ.pad a)) : x.rank a = 1 :=
-  Measure.support_subset_of_isClosed (isClosed_regular a) ((isUnit_pad_iff p).1 u) m
-
 theorem rank_eq_zero_of_spectrum (m : x ∈ ρ.spectrum.support) (p : a ⫫ ρ) (e : ρ a = 0) : x.rank a = 0 :=
   Measure.support_subset_of_isClosed (isClosed_eq (RankType.continuous_rank a) continuous_const)
     ((integral_eq_zero_iff_of_nonneg (RankType.rank_nonneg · a) (integrable_rank ρ a)).1
       (le_antisymm (by simpa [e] using integral_spectrum_le p) (integral_nonneg (RankType.rank_nonneg · a)))) m
-
-theorem dvd_of_spectrum {y : R →ᵣ K'} (m : y.tp ∈ ρ.spectrum.support) (p : a ⫫ ρ) (q : b ⫫ ρ) {c : R} (r : c ⫫ ρ) (e : ρ a = ρ b * ρ c) : y b ∣ y a :=
-  ⟨y c, by simpa [sub_eq_zero] using rank_eq_zero_of_spectrum m (a := a - b * c) (by apart) (by simp [e])⟩
 
 theorem IsSummandQuotient.spectrum (d : ρ.IsSummandQuotient ρ' ρ'') : ρ.spectrum = ρ'.spectrum + ρ''.spectrum :=
   spectrum_eq regular_add fun a => by simp [spectrum_regular, norm_fitting_eq_add d, ENNReal.ofReal_add]
@@ -171,19 +165,5 @@ theorem Maps.exists_spectrum (m : ρ.Maps τ f) : ∃ ν ≤ ρ.spectrum, ν ≤
     convert rank_mul_le_right (ρ'' 1 * y) f using 2
     linear_combination (norm := noncomm_ring) ρ'' 1 * p + d.quot_mul_sub * u - d.quot.right * (1 - y * f)) r.le
   exact ⟨τ'.spectrum, d.spectrum ▸ Measure.le_add_left s.ge, t.spectrum ▸ Measure.le_add_right le_rfl, r ▸ spectrum_univ _⟩
-
-theorem Maps.spectrum_le_of_injective (m : ρ.Maps τ f) (r : ‖ρ 1‖ ≤ ‖f‖) : ρ.spectrum ≤ τ.spectrum :=
-  let ⟨_, _, t, m, _, e⟩ := Plain.exists_image m; t.spectrum ▸ Measure.le_add_right (m.spectrum_eq r e.le).le
-
-theorem Maps.spectrum_le_of_surjective (m : ρ.Maps τ f) (r : ‖τ 1‖ ≤ ‖f‖) : τ.spectrum ≤ ρ.spectrum := by
-  obtain ⟨ν, p, q, e⟩ := m.exists_spectrum
-  have := isFiniteMeasure_of_le _ p
-  rwa [← Measure.eq_of_le_of_measure_univ_eq q ((q _).antisymm (by rw [e, spectrum_univ]; gcongr))]
-
-theorem Maps.spectrum_exact (m : ρ'.Maps ρ f) (n : ρ.Maps ρ'' h) (e : h * f = 0) (r : ‖ρ' 1‖ ≤ ‖f‖) (r' : ‖ρ'' 1‖ ≤ ‖h‖) (t : ‖ρ 1‖ ≤ ‖f‖ + ‖h‖) :
-    ρ.spectrum = ρ'.spectrum + ρ''.spectrum := by
-  obtain ⟨τ', τ'', d, m, ⟨c, p⟩, q⟩ := Plain.exists_image m
-  rw [← d.add, rank_add (by simp) (by simp) d.sub_mul_quot d.quot_mul_sub] at t
-  rw [d.spectrum, m.spectrum_eq r q.le, (d.maps_quot n (by simp [p, ← mul_assoc, e])).spectrum_eq (by linarith) r']
 
 end QuaternionForms.Act

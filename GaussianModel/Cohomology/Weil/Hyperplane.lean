@@ -36,13 +36,6 @@ theorem restrict_tfae (φ : CorrespondenceSpace T X R) : [mult (logLine f.deg) �
     simp [z]
   tfae_finish
 
-theorem hyperplane_odd {o : ClassSpace T R} (O : IsOrigin o) (u : oddPart X o) :
-    [mult (logLine f.deg) ⊚ u.1 = 0, (graph 𝔦)ᵀ ⊚ u.1 = 0, ∀ w : oddPart X o, (graph 𝔦)ᵀ ⊚ u.1 ⬝ (graph 𝔦)ᵀ ⊚ w.1 = 0].TFAE := by
-  convert restrict_tfae p v tr u.1 using 4
-  simp only [dot_comm ((graph 𝔦)ᵀ ⊚ u.1), comp_dot, transpose_transpose]
-  exact ⟨fun h => congrArg Subtype.val (O.odd_eq_zero (u := appOdd o (graph 𝔦) (appOdd o (graph 𝔦)ᵀ u)) fun w => (dot_comm ..).trans (h w)),
-    fun z _ => by rw [z, map_zero]⟩
-
 theorem hyperplane_even (x : ClassSpace X R) : [logLine f.deg * x = 0, pull 𝔦 x = 0, ∀ y, pull 𝔦 x ⬝ pull 𝔦 y = 0].TFAE := by
   obtain ⟨t, e⟩ : ∃ t : ClassSpace (space k Unit) R, chi t = 1 := ⟨_, chi_chern_space_pow (n := 0) (by simp)⟩
   have zero {Y : Variety k} [Y.Projective] [Y.IsSmooth] (y : ClassSpace Y R) : t ⊠ y = 0 ↔ y = 0 :=

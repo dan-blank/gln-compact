@@ -67,9 +67,6 @@ theorem measure_eq (s : J.Same g g') {S} (m : MeasurableSet S) : μ (g ⁻¹' S)
 theorem ae_iff (s : J.Same g g') {P : E → Prop} (m : MeasurableSet {x | P x}) : (∀ᵐ v ∂μ, P (g v)) ↔ ∀ᵐ v ∂μ', P (g' v) :=
   (s.measure_eq m.compl).congr_left
 
-theorem identDistrib (s : J.Same g g') (m : AEMeasurable g μ) (m' : AEMeasurable g' μ') : ProbabilityTheory.IdentDistrib g g' μ μ' :=
-  ⟨m, m', Measure.ext fun _ k => by rw [Measure.map_apply_of_aemeasurable m k, Measure.map_apply_of_aemeasurable m' k, s.measure_eq k]⟩
-
 theorem exists_of_unique [StandardBorelSpace E] [StandardBorelSpace E'] [Nonempty E'] (s : J.Same g g') {R : Set (E × E')} (m : MeasurableSet R)
     (u : InjOn Prod.fst R) {θ : Ω → E'} (h : ∀ᵐ v ∂μ, (g v, θ v) ∈ R) :
     ∃ Φ : E → E', Measurable Φ ∧ (∀ x ∈ R, Φ x.1 = x.2) ∧ J.Same θ fun v => Φ (g' v) := by

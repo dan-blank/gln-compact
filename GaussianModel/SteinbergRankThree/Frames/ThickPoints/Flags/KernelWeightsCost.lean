@@ -74,9 +74,6 @@ theorem shade_mono (b : K B) (l : A ≤ B) (t : σ ≤ τ) : w.shade σ A ≤ w.
     have h := w.sup_add_inf a b z y
     rw [sup_eq_left.2 m, inf_eq_right.2 m, sup_eq_right.2 l, inf_eq_left.2 l] at h; linarith
 
-theorem const_le_shade (c : k X) (l : X ≤ A) (t : 0 ≤ τ) : X ≤ w.shade τ A := (w.isWeight a).le_flag_of_le (w.source c) le_top t <| by
-  simpa [w.const_left a c, excess_eq_zero₂.2 l] using (w.isWeight a).sup_le (w.source c) ((w.isWeight a).mem ⊤ τ)
-
 theorem shade_le_const (c : k X) (l : A ≤ X) (t : τ < 1) : w.shade τ A ≤ X := by
   have y := w.mem a τ
   have x := w.source c
@@ -99,18 +96,6 @@ theorem integral_excess_weightShade_le (b : K B) : ∫ τ in 0..1, exc (w.shade 
   exact intervalIntegral.integral_mono zero_le_one (integrable (w.monotone a) (w.monotone b) 0 1) ((i s).sub (i b)) fun τ =>
     sub_le_sub_right (rk_mono (sup_le (w.shade_mono a s le_sup_left le_rfl) (w.shade_mono b s le_sup_right le_rfl))) _
 
-theorem shade_perm (g τ) : w.shade τ (perm g A) = perm g (w.shade τ A) := by
-  have h {A : Ω.Sub ι} (a : K A) (g) : perm g (w.shade τ A) ≤ w.shade τ (perm g A) := w.le_shade (K.perm_mem g a) (F.perm_mem g (w.mem a τ)) <| by
-    have y := F.perm_mem g⁻¹ (w.mem (K.perm_mem g a) τ)
-    simpa [← w.perm_eq a y g, w.perm_eq a (w.mem a τ) g] using w.max a y τ
-  exact (h a g).antisymm' (by simpa using (perm g).mono (h (K.perm_mem g a) g⁻¹))
-
-theorem integral_affine {f : ℝ → ℝ} {c d : ℝ} (h : ∀ τ ∈ Set.Ico 0 1, f τ = c + rk (w.shade τ A) * d) : ∫ τ in 0..1, f τ = c + rk A * d := by
-  trans ∫ τ in 0..1, c + rk (w.shade τ A) * d
-  · simp only [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
-    exact setIntegral_congr_fun measurableSet_Ioo fun τ t => h τ ⟨t.1.le, t.2⟩
-  · simp [intervalIntegral.integral_add intervalIntegrable_const ((integrable_rk (w.monotone a) 0 1).mul_const d), w.integral_rk a]
-
 theorem shade_preimage_le {f : Ω.Map κ ι} (c : k f.graph) (τ) : w.shade τ (f.preimage A) ≤ f.preimage (w.shade τ A) := by
   have p := Class.HasMap.preimage (w.kernel c) a
   have y := w.mem p τ
@@ -125,42 +110,6 @@ theorem shade_preimage_le {f : Ω.Map κ ι} (c : k f.graph) (τ) : w.shade τ (
   simp only [w.preimage a c y, w.preimage a c m, f.image_inf_preimage, sup_idem, inf_idem] at i h
   rw [excess_eq_rank_sub_rank_inf₂, exc] at r; linarith
 
-theorem image_shade_le {f : Ω.Map ι κ} (c : k f.graph) (τ) : f.image (w.shade τ A) ≤ w.shade τ (f.image A) :=
-  have b := Class.HasMap.image (w.kernel c) a
-  Lin.Map.image_le_iff.2 ((w.shade_mono a (Class.HasMap.preimage (w.kernel c) b) (f.gc.le_u_l A) le_rfl).trans (w.shade_preimage_le b c τ))
-
-theorem shade_preimage_inf {f : Ω.Map κ ι} {X} (c : k f.graph) (x : k X) (l : A ≤ f.image X) (t : τ ∈ Set.Ico 0 1) :
-    w.shade τ (f.preimage A ⊓ X) = f.preimage (w.shade τ A) ⊓ X := by
-  have p := Class.HasMap.preimage (w.kernel c) a
-  have b := Class.inf _ p (w.kernel x)
-  have r {A} (l : A ≤ f.image X) : rk (f.preimage A ⊓ X) = rk X - rk (f.image X) + rk A * 1 := by
-    have h := IsEnergyMinimisingPair.excess_preimage_eq_excess_image₃ f X A
-    rw [excess_of_ge₂ l, excess_eq_rank_sub_rank_inf₂, inf_comm] at h; linarith
-  refine IsEnergyMinimisingPair.eq_of_integral (X := (w.shade · _)) (Y := fun τ => f.preimage (w.shade τ A) ⊓ X) (w.monotone b)
-    (fun _ _ h => inf_le_inf_right _ (f.preimage_mono (w.monotone a h))) (w.tendsto b τ)
-    (fun τ t => le_inf ((w.shade_mono b p inf_le_left le_rfl).trans (w.shade_preimage_le a c τ)) (w.shade_le_const b x inf_le_right t.2)) ?_ t
-  rw [w.integral_rk b, r l, w.integral_affine a fun τ t => r (w.shade_le_const a (Class.HasMap.image c x) l t.2)]
-
-theorem shade_preimage {f : Ω.Map κ ι} (c : k f.graph) (l : A ≤ f.range) (t : τ ∈ Set.Ico 0 1) : w.shade τ (f.preimage A) = f.preimage (w.shade τ A) := by
-  simpa using w.shade_preimage_inf a c (Class.top _) l t
-
-theorem shade_image {f : Ω.Map ι κ} (c : k f.graph) (l : f.ker ≤ A) (t : τ ∈ Set.Ico 0 1) : w.shade τ (f.image A) = f.image (w.shade τ A) := by
-  have b := Class.HasMap.image (w.kernel c) a
-  have h := w.shade_preimage b c (f.image_mono le_top) t
-  rw [f.preimage_image, sup_eq_left.2 l] at h
-  rw [h, f.image_preimage, inf_eq_right.2 (w.shade_le_const b (Class.HasMap.image c (Class.top _)) (f.image_mono le_top) t.2)]
-
-theorem shade_relImage {Θ : Ω.Sub (ι ⊕ κ)} {X' Z'} (c : k Θ) (i : GraphIso Θ X Z X' Z') (lo : X ≤ A) (hi : A ≤ Z) (t : τ ∈ Set.Ico 0 1) :
-    w.shade τ (Θ.relImage A) = Θ.relImage (w.shade τ A) := by
-  have b := Class.relImage _ (w.kernel c) a
-  have h := w.shade_preimage_inf a (Class.HasMap.ofMat .fst) c (by simpa [i.source]) t
-  have j := w.shade_preimage_inf b (Class.HasMap.ofMat .snd) c (by simpa [i.target] using i.relImage_le) t
-  have s : A.comap .fst ⊓ Θ = (Θ.relImage A).comap .snd ⊓ Θ := le_antisymm (le_inf (map_le_iff.1 le_rfl) inf_le_right) <|
-    le_inf (map_le_iff.1 ((i.relPreimage_relImage A).trans_le (sup_le inf_le_left lo))) inf_le_right
-  simp only [Lin.Map.preimage_ofMat] at h j
-  conv_rhs => rw [relImage, ← h, s, j, inf_comm, map_inf_comap]
-  exact (inf_eq_right.2 (w.shade_le_const b (Class.map _ c) (i.target ▸ i.relImage_le) t.2)).symm
-
 theorem indep {Q : Ω.Sub κ} (i : Indep A Q) (τ) : Indep (w.shade τ A) Q := i.imp fun _ h => ⟨w.on a h.1 τ, h.2⟩
 
 theorem shade_inf_pow (c : k Q) (i : Indep A Q) (t : τ < 1) : w.shade τ (A ⊓ Q.pow ι) = w.shade τ A ⊓ Q.pow ι := by
@@ -171,16 +120,6 @@ theorem shade_inf_pow (c : k Q) (i : Indep A Q) (t : τ < 1) : w.shade τ (A ⊓
   refine IsEnergyMinimisingPair.eq_of_integral (X := (w.shade · _)) (Y := fun τ => w.shade τ A ⊓ Q.pow ι) (w.monotone b) ((w.monotone a).inf monotone_const)
     (w.tendsto b τ) (fun τ t => le_inf (w.shade_mono b a inf_le_left le_rfl) (w.shade_le_const b q inf_le_right t.2)) ?_ ⟨n, t⟩
   simp [w.integral_rk b, w.integral_rk a, rk_inf_pow i, fun τ => rk_inf_pow (w.indep a i τ)]
-
-theorem shade_sup_pow (c : k Q) (i : Indep A Q) (t : 0 ≤ τ) : w.shade τ (A ⊔ Q.pow ι) = w.shade τ A ⊔ Q.pow ι := by
-  have q : k (Q.pow ι) := Class.pow _ c
-  have b := Class.sup _ a (w.kernel q)
-  obtain n | n := le_or_gt 1 τ
-  · simp [w.of_one_le a n, w.of_one_le b n]
-  refine (IsEnergyMinimisingPair.eq_of_integral (X := fun τ => w.shade τ A ⊔ Q.pow ι) ((w.monotone a).sup monotone_const) (w.monotone b)
-    ((w.tendsto a τ).sup_nhds tendsto_const_nhds)
-    (fun τ t => sup_le (w.shade_mono a b le_sup_left le_rfl) (w.const_le_shade b q le_sup_right t.1)) ?_ ⟨t, n⟩).symm
-  rw [w.integral_rk b, rk_sup_pow i, w.integral_affine a fun τ _ => rk_sup_pow (w.indep a i τ)]
 
 end Cost
 

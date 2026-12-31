@@ -73,11 +73,6 @@ theorem Gen.smul (h : L.Gen) (j : ℤ) (l : 0 ≤ j := by omega) : (j • L).Gen
   | base => exact gen_zero.cast
   | succ j _ ih => exact ih.add h
 
-theorem RelGen.smul (h : L.RelGen) (j : ℤ) (l : 0 ≤ j := by omega) : (j • L).RelGen := by
-  induction j, l using Int.leInduction with
-  | base => exact gen_zero.relGen.cast
-  | succ j _ ih => exact ih.add h
-
 theorem one_mem_mul {A B : Submodule k K} (u : Kˣ) (n : ℤ) (a : (u ^ n).1 ∈ A) (b : (u ^ (-n)).1 ∈ B) : 1 ∈ A * B := by
   simpa using Submodule.mul_mem_mul a b
 

@@ -161,8 +161,6 @@ namespace GaussianFoundations.Spec
 open Lin.Sub
 variable {L L' : Lin} [Ranked L] [Ranked L'] {ι κ : Type} [Finite ι] [Finite κ] (x : Spec L L') {X Y : L.Sub ι} {Z : L'.Sub ι}
 
-theorem finsetInf_le {β : Type*} (s : Finset β) (X : β → L.Sub ι) : x (s.inf X) ≤ s.inf fun a => x (X a) :=
-  (x.toPSpec ⊤).finsetInf_le fun _ _ => trivial
 theorem finsetSup_le {β : Type*} (s : Finset β) (X : β → L.Sub ι) : (s.sup fun a => x (X a)) ≤ x (s.sup X) :=
   (x.toPSpec ⊤).finsetSup_le fun _ _ => trivial
 theorem rk_sup_le (X Y : L.Sub ι) : rk (x X ⊔ x Y) ≤ rk (X ⊔ Y) := (x.toPSpec ⊤).rk_sup_le trivial trivial

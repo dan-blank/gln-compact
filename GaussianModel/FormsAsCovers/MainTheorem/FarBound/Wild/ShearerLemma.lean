@@ -59,10 +59,4 @@ theorem eventually_large {P : ℕ → L → Prop} (mod : ∀ a b, dim (a ⊔ b) 
   · have l := key n (k + 1) (n * ε / 2) (n * u) (by positivity) (by linarith [show ((k + 1 : ℕ) : ℝ) ≤ m from mod_cast mem_range.1 o])
     exact sub_le_comm.1 ((lip _).trans (((le_div_iff₀' (by positivity)).2 l).trans_eq (by field)))
 
-theorem exists_large {P : ℕ → L → Prop} (mod : ∀ a b, dim (a ⊔ b) + dim (a ⊓ b) = dim a + dim b) (ends : dim ⊥ = 0 ∧ dim ⊤ = 1)
-    (pos : 0 ≤ f) (zero : f ⊥ = 0) (sub : ∀ a b, f (a ⊔ b) + f (a ⊓ b) ≤ f a + f b) (lip : ∀ a, f ⊤ - f a ≤ 1 - dim a)
-    (made : ∀ n k, P n (covered U n k)) (mem : u ∈ Set.Icc 0 1) (indep : ∀ n a, P n a → dim (a ⊓ U n) = u * dim a) (p : 0 < ε) : ∃ n, u * f ⊤ - ε ≤ f (U n) := by
-  obtain ⟨n, l, o⟩ := ((eventually_large mod ends pos zero sub lip made mem indep p).and (eventually_ne_atTop 0)).exists
-  exact (exists_le_of_sum_le (nonempty_range_iff.2 o) (by rwa [sum_const, card_range, nsmul_eq_mul])).imp fun _ => And.right
-
 end FormsAsCovers.Summit.Far.Wild

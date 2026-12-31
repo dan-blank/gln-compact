@@ -75,20 +75,6 @@ theorem exists_times : ∃ T : Finset ℝ, ∀ f ∈ space R Fr, (∀ t ∈ T, f
     exact z _ (Finset.mem_image₂_of_mem (Finset.mem_Iic.2 x) (Finset.mem_Iic.2 y))) a b
   rwa [mul_one, ← e, ← e, ← Z.real_add] at this
 
-theorem eventually_real (p : 0 < ε) : ∀ᶠ t in 𝓝 0, ∀ f ∈ space R Fr, (∀ s, |s| ≤ 1 → ‖f (Z.real s)‖ ≤ 1) → ‖f (Z.real t) - f 1‖ ≤ ε := by
-  obtain ⟨T, h⟩ := exists_times R c
-  let W := (space R Fr).map (LinearMap.funLeft ℂ ℂ Z.real)
-  have fg : W.FG := Module.Finite.iff_fg.1 <| .of_injective (LinearMap.funLeft ℂ ℂ (Subtype.val : T → ℝ) ∘ₗ W.subtype) <| by
-    rw [injective_iff_map_eq_zero]
-    rintro ⟨_, f, m, rfl⟩ z
-    exact Subtype.ext (funext (h f m fun t k => congrFun z ⟨t, k⟩))
-  obtain ⟨N, e, ce, k⟩ := exists_sample (fun (f : space R Fr) (t : Set.Icc (-1 : ℝ) 1) => f.1 (Z.real t)) (fun f => f.2.1.comp (by fun_prop))
-    (fg.map (LinearMap.funLeft ℂ ℂ Subtype.val)) fun f => ⟨_, ⟨f, f.2, rfl⟩, rfl⟩
-  rw [← map_nhds_subtype_coe_eq_nhds (p := (· ∈ Set.Icc (-1 : ℝ) 1)) (by simp) (Icc_mem_nhds (by simp) one_pos), eventually_map]
-  filter_upwards [eventually_sample ce _ p] with t l f m b
-  have := (l fun n => f (Z.real n)).trans <| mul_le_of_le_one_left p.le <| (pi_norm_le_iff_of_nonneg zero_le_one).2 fun n => b _ (abs_le.2 n.1.2)
-  rwa [← k ⟨f, m⟩, ← k ⟨f, m⟩, Z.real_zero] at this
-
 theorem exists_points (lie : Z.Lie) : ∃ N : Finset Z, ∀ f ∈ space R Fr, (∀ n ∈ N, f n = 0) → ∀ g, Z.pos g = 0 → f g = 0 := by
   obtain ⟨N, sub, h⟩ := Z.isCompact_ker.elim_nhds_subcover (fun n => {g | Z.phase (n⁻¹ * g) ∈ small R Fr (1 / 2)}) fun n _ =>
     (((continuous_const_mul n⁻¹).tendsto' n 1 (by simp)).eventually (eventually_small R c (.id Z) lie one_half_pos)).mono

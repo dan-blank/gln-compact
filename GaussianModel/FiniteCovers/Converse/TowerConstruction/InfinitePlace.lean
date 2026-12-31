@@ -1,4 +1,5 @@
-import GaussianModel.FiniteCovers.Diffusion.AmbientCurves
+import GaussianModel.FiniteCovers.Diffusion.Main
+import GaussianModel.FiniteCovers.InfinitePlace.Main
 
 noncomputable section
 namespace FiniteCoverTheory.Converse.Build

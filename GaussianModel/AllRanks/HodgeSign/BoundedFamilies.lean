@@ -74,9 +74,6 @@ theorem of_zero (hu : Thin R S 0 u) : Thin R S w u := hu.trans zero
 protected theorem max (hu : Thin R S w u) (hv : Thin R S w v) : Thin R S w fun i p => max (u i p) (v i p) :=
   (hu.abs.add hv.abs).le fun i p _ => by rcases max_choice (u i p) (v i p) with h | h <;> simp [h]
 
-protected theorem min (hu : Thin R S w u) (hv : Thin R S w v) : Thin R S w fun i p => min (u i p) (v i p) :=
-  (hu.abs.add hv.abs).le fun i p _ => by rcases min_choice (u i p) (v i p) with h | h <;> simp [h]
-
 theorem union (h : Thin R S w u) (h' : Thin R S' w u) : Thin R (fun i => S i ∪ S' i) w u := by
   obtain ⟨J, ε, a, b, c, d, e⟩ := h
   obtain ⟨J', ε', a', b', c', d', e'⟩ := h'
@@ -115,8 +112,6 @@ end Thin
 
 theorem thin_zero_iff : Thin R S 0 u ↔ NegligibleOn R S u :=
   ⟨fun ⟨_, ε, _, b, _, _, e⟩ => ⟨ε, b, by simpa using e⟩, fun ⟨_, b, e⟩ => .intro (.const 0) b (by simpa using e)⟩
-
-theorem thin_all_zero_iff : Thin R all 0 u ↔ NegligibleSize R u := by simp [thin_zero_iff, NegligibleOn, NegligibleSize, SizeLE]
 
 theorem thin_majorant_iff : Thin R all (fun _ => majorant) u ↔ BoundedSize R u := by
   refine ⟨fun ⟨J, ε, a, b, _, _, e⟩ => ⟨_, a.add b.bounded, fun i p => ?_⟩, fun ⟨_, a, e⟩ => .of_le_mul a fun i p _ => e i p⟩

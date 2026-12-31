@@ -81,12 +81,6 @@ theorem transform_le (d : ContDiff ℝ ∞ W) (c : HasCompactSupport W) (k : ℕ
 theorem integrable_transform (d : ContDiff ℝ ∞ W) (c : HasCompactSupport W) : Integrable (transform W) := by
   simpa [funext transform_eq] using ((thin_lap d c le_rfl (Slow.sum {()} 1 0)).integrable (σ := 0) (by simp)).div_const (2 * π : ℂ)
 
-theorem integral_transform (d : ContDiff ℝ ∞ W) (c : HasCompactSupport W) (x : ℝ) : ∫ ξ, transform W ξ * cexp (-(ξ * x * I)) = W x := by
-  have := vert_lap d.continuous ((fast d.continuous c).exp_mul' (0 : ℝ)).integrable
-    (by simpa using (thin_lap d c le_rfl (Slow.sum {()} 1 0)).integrable (σ := 0) (by simp)) (-x)
-  rw [neg_neg, vert, ← integral_div] at this
-  rw [← this]; congr 1; ext ξ; rw [transform_eq]; push_cast; ring_nf
-
 namespace Series
 
 variable (A : Series S)

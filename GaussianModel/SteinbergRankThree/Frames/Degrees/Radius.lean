@@ -19,10 +19,6 @@ theorem rad_nonneg (p : 0 < κ) (l : 0 ≤ r) : 0 ≤ X.rad k κ r := by
 theorem Over.rad_le (x : X.Over k F) (p : 0 < κ) (l : 0 ≤ r) : X.rad k κ r ≤ r :=
   (X.mean k p).mono .sq l fun _ _ => (div_le_iff₀' p).2 (x.hull_le (by positivity))
 
-theorem Over.rad_mono (x : X.Over k F) (p : 0 < κ) (n : 0 ≤ a) (l : a ≤ r) : X.rad k κ a ≤ X.rad k κ r := by
-  have := x
-  simpa using (X.mean k p).le_sub (s := 0) (by simp) n l fun t ⟨i, _⟩ => by rw [zero_mul, sub_nonneg]; gcongr
-
 theorem Over.rad_le_add (x : X.Over k F) (p : 0 < κ) (n : 0 ≤ a) (l : a ≤ r) : X.rad k κ r ≤ X.rad k κ a + (r - a) := by
   have := (X.mean k p).sub_le (s := 1) (by simp) n l fun t ⟨i, _⟩ => by
     rw [← sub_div, div_le_iff₀ p]; linarith [x.hull_le_add (Λ := κ * a ^ 2) (Λ' := κ * t ^ 2) (by positivity) (by gcongr)]
@@ -46,17 +42,6 @@ theorem hull_sub_mem (X : Sys Ω) (k : SubField Ω) (p : 0 < κ) (z : 0 ≤ a) (
     refine (c.trans_eq' ?_).trans_eq (congrArg _ ?_) <;> simp only [smul_eq_mul] <;> field_simp <;> ring
   exact (mul_le_mul_of_nonneg_left this (by linarith)).trans_eq' (by field_simp; ring)
 
-theorem Over.concaveOn_rad (x : X.Over k F) (p : 0 < κ) : ConcaveOn ℝ (Set.Ici 0) (X.rad k κ) := by
-  refine concaveOn_of_slope_anti_adjacent (convex_Ici 0) fun {a b c} (n : 0 ≤ a) _ l m => ?_
-  obtain ⟨K, -, -, -, h⟩ := exists_minimiser x.source (Λ := κ * b ^ 2) (by positivity)
-  have tangent (t : ℝ) : X.hull k (κ * t ^ 2) / κ - X.hull k (κ * b ^ 2) / κ ≤ K.rank / X.rank * (t ^ 2 - b ^ 2) := by
-    have := x.pos
-    simp only [hull_eq_div]; field_simp
-    linarith [h (κ * t ^ 2) (by positivity)]
-  refine ((div_le_iff₀ (sub_pos.2 m)).2 ((X.mean k p).sub_le (by simp) (n.trans l.le) m.le fun t _ => tangent t)).trans ?_
-  refine (le_div_iff₀ (sub_pos.2 l)).2 (le_of_mul_le_mul_left (a := b + a) ?_ (by linarith))
-  linear_combination tangent a + (X.hull_sub_mem k p n l.le).2
-
 theorem rad_le_of_hull_le (p : 0 < κ) (l : 0 ≤ r) (h : ∀ Λ, 0 ≤ Λ → Λ ≤ κ * r ^ 2 → Y.hull k Λ ≤ X.hull k Λ + ε * Λ) :
     Y.rad k κ r ≤ X.rad k κ r + ε * r :=
   (Y.mean k p).mono ((X.mean k p).add (Mean.sq.mul ε)) l fun t ⟨_, _⟩ => by
@@ -64,18 +49,6 @@ theorem rad_le_of_hull_le (p : 0 < κ) (l : 0 ≤ r) (h : ∀ Λ, 0 ≤ Λ → �
 
 theorem Covers.rad_le (c : Covers k ε X Y) (p : 0 < κ) (l : 0 ≤ r) : Y.rad k κ r ≤ X.rad k κ r + ε * r :=
   rad_le_of_hull_le p l fun _ n _ => c.hull_le n
-
-theorem rad_congr (p : 0 < κ) (h : ∀ Λ, 0 ≤ Λ → X.hull k Λ = Y.hull k Λ) : X.rad k κ r = Y.rad k κ r := by
-  simp only [rad, fun t : ℝ => h (κ * t ^ 2) (by positivity)]
-
-theorem rad_mul_const (h : k.Rich) (x : k X.source) (y : Y.Over k k) (p : 0 < κ) : (X * Y).rad k κ r = X.rad k κ r :=
-  rad_congr p fun _ => hull_mul_const h x y
-
-theorem rad_le_mul (h : k.Rich) (x : k X.source) (y : Y.Over k F) (p : 0 < κ) (l : 0 ≤ r) : X.rad k κ r ≤ (X * Y).rad k κ r := by
-  simpa using rad_le_of_hull_le (ε := 0) p l fun Λ n _ => by simpa using hull_le_mul h x y n
-
-theorem rad_mul_congr (n : k N) (m : k M.source) (p : 0 < κ) (e : N ⊓ A = N ⊓ A') : (sys N A * M).rad k κ r = (sys N A' * M).rad k κ r :=
-  rad_congr p fun _ l => hull_mul_congr n m l e
 
 theorem IsMix.rad {ι : Type*} [Fintype ι] {w : ι → ℝ} {Y : ι → Sys Ω} (m : X.IsMix k w Y) (h : k.Rich) (y : ∀ i, k (Y i).source) (z : 0 < X.rank)
     (p : 0 < κ) (l : 0 ≤ r) : X.rad k κ r = ∑ i, w i * (Y i).rad k κ r := by
@@ -85,11 +58,6 @@ theorem IsMix.rad {ι : Type*} [Fintype ι] {w : ι → ℝ} {Y : ι → Sys Ω}
     | empty => simpa using Mean.sq.mul 0
     | cons i s _ h => simpa only [Finset.sum_cons] using (((Y i).mean k p).mul (w i)).add h
   simp only [(X.mean k p).eq, (s .univ).eq, fun t : ℝ => m.hull h y z (Λ := κ * t ^ 2) (by positivity), Finset.sum_div _ _ κ, mul_div_assoc]
-
-theorem rad_mul_add_quot (c : k C) (n : k N) (m : M.Over k F) (p : 0 < κ) (l : 0 ≤ r) (h : C ≤ N) (A : Ω.Sub Unit) :
-    exc C A * (sys C A * M).rad k κ r + exc N (A ⊔ C) * (sys N (A ⊔ C) * M).rad k κ r ≤ exc N A * (sys N A * M).rad k κ r :=
-  (((mean _ k p).mul _).add ((mean _ k p).mul _)).mono ((mean _ k p).mul _) l fun t _ => by
-    linear_combination κ⁻¹ * hull_mul_add_quot c n m (Λ := κ * t ^ 2) (by positivity) h A
 
 theorem rad_mul_le_add_inf (n : k N) (m : M.Over k F) (p : 0 < κ) (l : 0 ≤ r) (A A' : Ω.Sub Unit) :
     exc N A * (sys N A * M).rad k κ r ≤ exc N A' * (sys N A' * M).rad k κ r + r * exc (N ⊓ A') A := by

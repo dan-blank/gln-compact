@@ -43,10 +43,6 @@ theorem mul_right (h : Fine b x f) (u : Z) : Fine (b - |Z.pos u|) x fun z => f (
   · simp only [mem_preimage, one_mul, mem_Icc, ← abs_le, Z.pos_mul] at m ⊢; linarith [abs_add_le (Z.pos z) (Z.pos u)]
   · simp only [mem_preimage, one_mul] at a b; rw [eq_of_mem_cellOf a, eq_of_mem_cellOf b]
 
-theorem inv (h : Fine b x f) : Fine b x fun z => f z⁻¹ :=
-  of_isFine h.1.inv (h.isFine.inv.mono (fun z m => by simpa [neg_le, and_comm] using m) le_rfl) fun _ _ a _ b =>
-    (eq_of_mem_cellOf (f := f) a).trans (eq_of_mem_cellOf (f := f) b).symm
-
 end Fine
 
 variable (Z) in

@@ -18,13 +18,6 @@ theorem whole_le [Nonempty ι] (a : SubspaceFlag₂ L (ι × Unit)) (F : Subspac
   refine (rootMeanSquare_triangle _ ((F.map (repeats ι)).map (spread (.refl _))) _).trans_eq ?_
   rw [gap_spread, ← this, gap_spread, rootMeanSquare_comm _ a, two_mul]
 
-open scoped BigOperators in
-theorem le_pauli {B : Type} [Fintype B] [DecidableEq B] (two : ∀ x : L.M, x + x = 0 → x = 0) {T} {y : SubspaceFlag₂ L ((B → Bool) × Unit)} (h : IsFar T c y) :
-    c / 2 ≤ (𝔼 g, y.d2 (y.map (Flags.pauli B Unit g)) ^ 2) / Nat.card ((B → Bool) × Unit) := by
-  grw [h.far, displacement_eq, pow_le_pow_left₀ (a := whole y) (measureRootMeanSquare_nonneg _) (whole_le y (average y)) 2, ← Flags.Action.delta_sq_le, Flags.delta_pauli two,
-    Copies.depth, rootMeanSquare_gap, mul_pow, div_pow, sq_sqrt (by positivity)]
-  exact le_of_eq (by ring)
-
 variable [DecidableEq ι] [Nonempty ι]
 
 def single (p : ι × ι) : Mat ι ι := .of fun v k => if k = p.1 then v p.2 else 0

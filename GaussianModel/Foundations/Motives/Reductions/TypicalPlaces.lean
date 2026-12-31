@@ -45,11 +45,6 @@ theorem exists_summable : ∃ c : Nat.Primes → ℝ, 0 ≤ c ∧ Summable c ∧
   rw [← ofReal_measureReal, div_div, mul_comm]
   exact ENNReal.ofReal_le_ofReal ((le_div_iff₀' (by positivity)).2 (by simpa only [lt_sub_iff_add_lt, add_halves] using h p Δ q.le _ e'.le))
 
-theorem eventually_measure_le {ε : ℝ} (q : 0 < ε) : ∀ᶠ Δ in atTop, ∀ p, placesOver D p {v | ∃ Δ' ≥ Δ, η < f v (Δ' * D.ord p v)} ≤ .ofReal ε := by
-  obtain ⟨c, z, s, h⟩ := h.exists_summable D e
-  filter_upwards [eventually_gt_atTop 0, eventually_ge_atTop ((∑' p, c p) / ε)] with Δ k l p
-  exact (h p Δ k).trans (ENNReal.ofReal_le_ofReal ((div_le_iff₀' k).2 ((s.le_tsum p fun _ _ => z _).trans ((div_le_iff₀ q).1 l))))
-
 theorem likely {Δ : ℝ} (q : 0 < Δ) : ∀ᶠ x in likely D, ∀ Δ' ≥ Δ, f x.2 (Δ' * D.ord x.1 x.2) ≤ η := by
   obtain ⟨c, -, s, h⟩ := h.exists_summable D e
   exact Integers.likely_iff.2 (tendsto_nhds_bot_mono' (by simpa using ENNReal.tendsto_ofReal (s.tendsto_cofinite_zero.div_const Δ))
@@ -122,20 +117,5 @@ theorem finsetInf : Follows (s.inf X) fun v a => s.inf (Z · v a) := by
   | cons i s _ ih => simpa only [Finset.inf_cons] using (h i (by simp)).inf (ih fun j m => h j (by simp [m]))
 
 end Follows
-
-theorem tendsto_sup_low {Z : Flow} {A B : Z → L.Sub ι} (a : UniformContinuous A) (b : UniformContinuous B) (ca : SubspaceFamilyCondition A) (cb : SubspaceFamilyCondition B)
-    (θ : Integers.Classes D Z) {h : ℝ} (p : 0 < h) (z) : Tendsto (fun x => let u := z * (θ.cls x)⁻¹
-      rk (A u ⊔ B u) - rk (redAt x.2 (h * depth D x) (A u) ⊔ redAt x.2 (h * depth D x) (B u))) (most D) (𝓝 0) := by
-  have u : UniformContinuous fun z => (A z).prod (B z) := by
-    rw [UniformContinuous, tendsto_uniformity_iff_dist_tendsto_zero] at a b ⊢; simpa using a.add b
-  have c : SubspaceFamilyCondition fun z => (A z).prod (B z) := fun ε e => by
-    obtain ⟨C, h⟩ := ca _ (half_pos e); obtain ⟨C', h'⟩ := cb _ (half_pos e)
-    refine ⟨C + C', fun z => ?_⟩
-    obtain ⟨X, x, d, l⟩ := h z; obtain ⟨Y, y, d', l'⟩ := h' z
-    exact ⟨_, Bdl.prod x y, by rw [dist_prod]; linarith, by linarith [ht_prod x y]⟩
-  refine (zero_div (2 : ℝ) ▸ (Integers.Symmetry.tendsto_loss_low D (K := Lin.Sub.ker (Mat.fst + Mat.snd : Mat (ι ⊕ ι) ι)) u c p (by in_class) θ z).div_const 2).congr' ?_
-  filter_upwards [Integers.most_le_likely (Integers.likely_of_ae (Q := fun x => LiesOver D x.1 x.2) (.of_forall (ae_liesOver D))),
-    Integers.Symmetry.most_depth_pos D] with x (o : LiesOver D x.1 x.2) q
-  rw [o.regular.locLoss_eq (mul_pos p q), ← rk_map_sub_eq]; simp [← Lin.Sub.sup_eq_map]
 
 end GaussianFoundations.Motives

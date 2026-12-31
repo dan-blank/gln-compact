@@ -83,16 +83,6 @@ theorem exists_diagonal (F : Framed Y V pt) {N} (m : N ∈ V.full.frames) (alg :
   simp only [Function.comp] at vol
   linear_combination F.degree * N.unit * ψ.area * vol
 
-theorem kernels_over (F : Framed Y V pt) (k : V.Ground) : F.kernels.Over k pt where
-  exc_eq p := (F.thin_fits (ample_wt p)).mono fun _ f => .of_forall fun _ => F.excess_frame_Z_eq_degree_mul_area f _
-  diagonal {Q} m d ε p := by
-    have alg := F.algebraic (k.subset m)
-    have t := (by fun_prop : Continuous fun t : ℝ => G.vol (t • F.width 1 + Q.width)).tendsto 0
-    filter_upwards [self_mem_nhdsWithin, (t.mono_left nhdsWithin_le_nhds).eventually_lt_const (u := (1 + ε) * G.vol Q.width)
-      (by simpa [G.vol_pos Q.width_pos])] with t p l
-    exact (F.exists_diagonal ⟨Q, k.subset m, .refl Q⟩ alg d.symm (ample_wt p) (by simpa [wt] using l)).mono fun ψ ⟨χ, a, b⟩ =>
-      ⟨_, alg.mixed_le d.symm _ χ, Set.union_comm .. ▸ alg.on_mixed d.symm .., a, b.mono fun _ b => .of_forall fun _ => b _⟩
-
 variable (F : Framed Y V φ.pt) {w : Y.Vertex} (good : w.mean ∈ φ.good) (gen : Tendsto φ.pt w.mean.ae V.generic)
 include good gen
 

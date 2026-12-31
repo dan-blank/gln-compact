@@ -15,8 +15,6 @@ theorem extra_eq (P Q : Var X) : extra P Q = given P.val Q.val := by simp [← e
 
 theorem extra_nonneg (P Q : Var X) : 0 ≤ extra P Q := sub_nonneg.2 (Var.H_mono le_sup_right)
 
-theorem extra_of_le (h : P ≤ Q) : extra P Q = 0 := by simp [extra, h]
-
 theorem extra_le_H (P Q : Var X) : extra P Q ≤ P.H := sub_le_iff_le_add.2 (Var.H_sup_le P Q)
 
 theorem extra_swap (P Q : Var X) : extra P Q = extra Q P + P.H - Q.H := by simp [extra, sup_comm]

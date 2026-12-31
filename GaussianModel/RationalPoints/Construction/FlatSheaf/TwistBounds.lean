@@ -8,8 +8,6 @@ variable {Z : Flow} {S : Spectrum Z} {φ : S.N} {m m' : ℝ}
 theorem HasDisjointDivisors.mono (h : HasDisjointDivisors φ m) (l : m ≤ m') : HasDisjointDivisors φ m' :=
   h.imp fun _ h => ⟨h.1, fun b => let ⟨d, c, x, y⟩ := h.2 b; ⟨d, c, x.trans l, y.trans l⟩⟩
 
-theorem Room.mono (h : Room φ m) (l : m ≤ m') : Room φ m' := ⟨h.1.mono (by linarith), h.2.mono (by linarith)⟩
-theorem Room.neg (h : Room φ m) : Room (-φ) m := ⟨h.2, (neg_neg φ).symm ▸ h.1⟩
 theorem Room.nonneg (h : Room φ m) : 0 ≤ m := let ⟨_, _, k⟩ := h.1; by linarith [(k true).1.profile.mass_nonneg, (k true).2.2.1]
 
 private theorem exists_bound {f : S.N → ℝ} (c : ContinuousAt f 0) (h : ∀ t : ℝ, 0 ≤ t → ∀ x, f (t • x) = t * f x) : ∀ᶠ C in atTop, ∀ x, f x ≤ C * ‖x‖ := by

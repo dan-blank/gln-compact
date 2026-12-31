@@ -228,29 +228,5 @@ theorem isTest_test (g : 𝒯.Good x) (s : 𝒯.Slim ϑ) {j} (wall : 𝒯.Null f
     fun i => by rw [test, mul_assoc]
   rw [mul_right_comm (cut (E i)), mul_comm (cut (E i)), cut_mul_of_le fun _ => min_le_left .., mul_assoc]
 
-omit l in
-theorem label_mul_test (k : 𝒯.Label U θ) (l : 𝒯.Label E w) (l' : 𝒯.Label E w') (g : 𝒯.Good x)
-    (e : ∀ i, ∀ p ∈ 𝒯.good i, 0 < U i p → 0 < E i p → w' i p = θ i p * w i p) (j) :
-    𝒯.Null fun i => cut (U i) * (lab (θ i) * test j (w i) (x i) (E i) - test j (w' i) (x i) (E i)) := by
-  have s := l.isTest.slim
-  have u := k.isTest.slim
-  have low {w} (l : 𝒯.Label E w) := l.of_le (u.min s) (by simp)
-  have a : 𝒯.Null fun i => cut (U i) * cut (E i) * (lab (θ i) * lab (w i) - lab (w' i)) := .of_zero (by tame) fun i p m t => by
-    simp only [Pi.mul_apply, cut]
-    split_ifs with x y <;> simp
-    simp [e i p m (t.2.trans_lt x) (t.2.trans_lt y)]
-  have b {w} (l : 𝒯.Label E w) := (l.exchange_self.mul (.cut u)).sub
-    (((Lives.above u s).mul (l.lives_sub (low l))).null fun i p _ z => z.2 (by rw [min_eq_right (le_of_lt z.1)]))
-  obtain ⟨Q, q, le⟩ := (low l).exists_le
-  have c := (k.null_cut_mul_lab_mul_dvc_sub (low l).goodComplex_label_mul q.abs fun i p m => (le i p m).trans
-    (mul_le_mul (le_abs_self _) (min_le_left ..) ((u.min s).nonneg i p m) (abs_nonneg _))).add
-    ((Null.null_dvc_sub_dvc (𝒯 := 𝒯) (w := fun i p => θ i p * (w i p * min (U i p) (E i p))) (w' := fun i p => w' i p * min (U i p) (E i p)) fun i p m => by
-      obtain z | z := ((u.min s).nonneg i p m).eq_or_lt
-      · simp [← z]
-      rw [e i p m (lt_min_iff.1 z).1 (lt_min_iff.1 z).2, mul_assoc]).mul (.cut u))
-  have d := k.mul_null (b l) fun i p _ t h => by simp [cut_apply (U := U i), h.not_gt]
-  exact ((a.times fun i => theta (dv (x i)) (dv (x i) - dv (E i)) j).add (((((a.times fun i => dv (E i)).sub d).add (b l')).add
-    (c.times fun i => 1 - cut (E i))).times fun i => rest (dv (x i)) (dv (x i) - dv (E i)) j)).congr fun i => by unfold test; ring
-
 end Label
 end GaussianTensorProducts.Theory

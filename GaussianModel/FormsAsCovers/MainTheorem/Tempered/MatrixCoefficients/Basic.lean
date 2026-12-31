@@ -147,11 +147,6 @@ def finiteOrder : Subalgebra ℂ (Module.End ℂ (Weights n)) where
   add_mem' a b N := let ⟨i, a⟩ := a N; let ⟨j, b⟩ := b N; ⟨i + j, fun h => (a (h.mono (by simp))).add (b (h.mono (by simp)))⟩
   mul_mem' a b N := let ⟨i, a⟩ := a N; let ⟨j, b⟩ := b i; ⟨j, fun h => a (b h)⟩
 
-theorem envelope_le : envelope n ≤ finiteOrder σ μ := fun _ m N => ⟨N, (·.left m)⟩
-
 theorem rightAlg_le : rightAlg n ≤ finiteOrder σ μ := Algebra.adjoin_le (by rintro _ ⟨e, a, b, rfl⟩ N; exact ⟨N + 1, (·.right e a b)⟩)
-
-theorem translate_mem (t : GL (Fin n) ℂ) : Capelli.translate t 1 ∈ finiteOrder σ μ := fun N =>
-  ⟨N, fun h => h.translate (t := fun _ => t) isCompact_singleton (Set.singleton_subset_iff.2 t.det_ne_zero) fun _ => rfl⟩
 
 end FormsAsCovers.Summit.Tempered

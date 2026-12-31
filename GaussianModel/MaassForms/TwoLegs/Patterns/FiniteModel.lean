@@ -127,7 +127,6 @@ theorem Gaussian.hasModels (two : Fintype.card A = 2) : HasModels L := by
         near T rfl z ((div_le_iff₀ (by positivity)).2 (by linarith))
     grw [dist_triangle4 _ (V.flag (fun x => q (π x)) 0) (V.flag (fun x => q' (π x)) 0), dist_comm, close u, close u', this]; linarith
 
-theorem hasModels_of_chargedBits (B : Statement.BitPermutationGraphs L) : HasModels L := (nonempty_gaussian_of_chargedBits B).some.hasModels rfl
 theorem hasModels_of_hasReadings [HasReadings L] : HasModels L := nonempty_gaussian_of_hasReadings.some.hasModels rfl
 
 end Maass.Legs.Patterns

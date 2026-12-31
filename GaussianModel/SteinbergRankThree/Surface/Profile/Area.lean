@@ -9,8 +9,6 @@ variable {G : HaarGroup} {I : Type*} {ψ φ χ : Profile G} {g h : G} {c δ ε :
 
 @[simp] theorem about_one (ψ : Profile G) : ψ.about (1 : G) = ψ := by ext; simp
 
-theorem about_sup (ψ φ : Profile G) (g : G) : (ψ ⊔ φ).about g = ψ.about g ⊔ φ.about g := by ext; simp
-
 theorem lower_le_self (ψ : Profile G) (δ) : ψ.lower δ ≤ ψ := le_def.2 (by simp)
 
 @[simp] theorem lower_zero_eq (ψ : Profile G) : ψ.lower 0 = ψ := by ext; simp

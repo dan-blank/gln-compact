@@ -76,13 +76,6 @@ theorem Weighted.tendsto_length (h : T.Spans σ.L fun _ : Unit => a + o) (c : Cv
   ((σ.tendsto_twist h c p0 q0).comp (tendsto_atTop_mono (g := (2 ^ · + 1)) (fun i : ℕ => i.lt_two_pow_self.le.step) tendsto_id)).congr fun i => by
     rw [Function.comp, succ_nsmul', ← add_assoc]; push_cast; rfl
 
-theorem Weighted.length_twist (h : T.Spans σ.L fun _ : Unit => a + o) (h' : T.Spans σ.L fun _ : Unit => b + o) (c c') (p0 : 0 < p) (q0 : 0 < q) (k : ℕ) (e : b = a + k • T.deg (p, q)) :
-    Mx.rk (σ.R b c').P = Mx.rk (σ.R a c).P := by
-  have t := ((σ.tendsto_twist h c p0 q0).comp (tendsto_add_atTop_nat k)).mul (((tendsto_const_div_atTop_nhds_zero_nat (k : ℝ)).const_add 1).pow 2)
-  rw [add_zero, one_pow, _root_.mul_one] at t
-  refine tendsto_nhds_unique_of_eventuallyEq (σ.tendsto_twist h' c' p0 q0) t ((eventually_gt_atTop 0).mono fun n z => ?_)
-  dsimp only [Function.comp]; rw [show a + o + (n + k) • T.deg (p, q) = b + o + n • T.deg (p, q) by rw [e]; module]; push_cast; field_simp
-
 end
 
 variable [NeZero d] {𝔉 : Products.Lat.Frame ι X H} (W : Products.Lat.Stage 𝔉) {μ K Λ : ℝ}

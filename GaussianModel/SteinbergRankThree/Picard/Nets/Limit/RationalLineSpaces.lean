@@ -46,9 +46,6 @@ theorem line_mono (h : ((q : ℕ) • μ).1.Below ((r : ℕ) • ν).1) (s) : (�
   simp only [Pi.mul_apply, Line.weight]
   grw [a, b, mul_comm q, pow_mul, pow_mul, l, mul_pow, c 0 ⟨by simp [coord], fun _ => False.elim⟩, mul_left_comm]
 
-theorem line_congr (h : Line.Like ((q : ℕ) • μ).1 ((r : ℕ) • ν).1) : 𝒮.line μ r = 𝒮.line ν q :=
-  Sheaf.ext (ratio_eq h.1) (funext fun s => (𝒮.line_mono h.1 s).antisymm (𝒮.line_mono h.2 s))
-
 end Scales
 
 variable (τ) (ι)

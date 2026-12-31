@@ -61,31 +61,7 @@ theorem slack_comb_le (a : σ → GaussianInt) :
     rw [zsmul_eq_mul, GaussianInt.intCast_real_norm, ← Complex.sq_norm] at hc
     rw [slack] at l ⊢; rw [canonical_smul (h n j)]; linarith
 
-variable (k L) in
-theorem slack_add_le : ∃ C : ℕ, ∀ P Q : Point k L, Bdl (P line) → Bdl (Q line) → Indep (P line) (Q line) → (P + Q).slack ≤ C * (P.slack + Q.slack) :=
-  (slack_comb_le k L ![1, 1]).imp fun C l P Q p q i => by simpa [(joint_of_indep i).comb_pair] using l ![P, Q] (by simp [p, q]) (on_distinct_sites_pair.2 i)
-
-variable (k L) in
-theorem slack_smul_le (a : GaussianInt) : ∃ C : ℕ, ∀ P : Point k L, Bdl (P line) → (a • P).slack ≤ C * P.slack :=
-  (slack_comb_le k L fun _ : Unit => a).imp fun C l P p => by simpa [comb_unit] using l _ (fun _ => p) Subsingleton.pairwise
-
 variable {P : Point k L}
-
-theorem slack_of_exact (h : P.toL.Exact) : P.slack = 0 := by
-  have mul := (((h.nearExact.comp fun _ : ℕ => ()).map (φ := fun p (_ : Unit) => p) (by fun_prop)).quadratic (H := fun a _ => (a () • P).naive) fun a _ => by
-    rw [LPoint.map_apply _ _ (Subbundle.line.comp _)]; simp [naive, smul_apply, M.row]).2
-  rw [slack, sub_eq_zero]
-  refine tendsto_nhds_unique (tendsto_const_nhds.congr fun r => ?_) (tendsto_tate (h.bdl.mem line))
-  have := isBigO_zero_right_iff.1 (mul (2 ^ r : ℕ) 1) 0
-  simp only [Pi.sub_apply, Pi.smul_apply, Pi.one_apply, smul_eq_mul, mul_one, natCast_smul, one_smul, Zsqrtd.norm_natCast, Pi.zero_apply,
-    sub_eq_zero] at this
-  rw [tate_eq, this]; norm_num [← mul_pow]
-
-theorem exact_iff : P.toL.Exact ↔ Bdl (P line) ∧ P.slack = 0 := ⟨fun h => ⟨h.bdl.mem line, slack_of_exact h⟩, fun h => exact_of_slack h.1 h.2⟩
-
-theorem canonical_of_exact (h : P.toL.Exact) : P.canonical = ht (P pencil) := by
-  obtain ⟨p, z⟩ := exact_iff.1 h
-  rw [slack] at z; linarith [canonical_le_pencil p, pencil_le p]
 
 end Point
 
@@ -140,12 +116,6 @@ theorem tendsto_degree {A : QuotientVectorBundle (σ → M k)} {N} (e : A.cls = 
 end
 
 variable {P Q : I → Point k L}
-
-protected theorem smul (p : Tight l P) (a : GaussianInt) : Tight l fun i => a • P i := by
-  simpa only [comb_unit] using Tight.comb (P := fun i (_ : Unit) => P i) (fun _ => p) (fun _ => Subsingleton.pairwise) fun _ => a
-
-protected theorem add (p : Tight l P) (q : Tight l Q) (d : ∀ i, Indep (P i line) (Q i line)) : Tight l fun i => P i + Q i := by
-  simpa [(joint_of_indep (d _)).comb_pair] using Tight.comb (l := l) (P := fun i => ![P i, Q i]) (by simp [p, q]) (fun i => on_distinct_sites_pair.2 (d i)) ![1, 1]
 
 end Tight
 

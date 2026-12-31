@@ -14,9 +14,6 @@ theorem of_isBundle_of_height_le (b : Bdl X) (h : ht X ≤ R) (e : 0 ≤ ε) : N
 
 theorem mono (h : NearBoundedHeightSubbundle R ε X) (r : R ≤ R') (e : ε ≤ ε') : NearBoundedHeightSubbundle R' ε' X := let ⟨Y, a, b, c⟩ := h; ⟨Y, a, b.trans r, c.trans e⟩
 
-theorem of_dist (h : NearBoundedHeightSubbundle R ε X) (d : dist Y X ≤ ε') : NearBoundedHeightSubbundle R (ε' + ε) Y :=
-  let ⟨X', a, b, c⟩ := h; ⟨X', a, b, (dist_triangle ..).trans (add_le_add d c)⟩
-
 theorem inf (h : NearBoundedHeightSubbundle R ε X) (k : NearBoundedHeightSubbundle R' ε' Y) : NearBoundedHeightSubbundle (R + R') (ε + ε') (X ⊓ Y) :=
   let ⟨_, a, b, c⟩ := h; let ⟨_, a', b', c'⟩ := k
   ⟨_, Class.inf _ a a', (ht_inf_le a a').trans (add_le_add b b'), (dist_inf_inf ..).trans (add_le_add c c')⟩
@@ -29,11 +26,6 @@ theorem finsetInf {s : Finset ι} {X : ι → L.Sub Unit} (h : ∀ i ∈ s, Near
   induction s using Finset.cons_induction with
   | empty => exact of_isBundle_of_height_le (Class.top _) (by simp) (by simp)
   | cons i s n ih => rw [Finset.forall_mem_cons] at h; rw [Finset.card_cons]; simpa [add_mul, add_comm] using h.1.inf (ih h.2)
-
-theorem finsetSup {s : Finset ι} {X : ι → L.Sub Unit} (h : ∀ i ∈ s, NearBoundedHeightSubbundle R ε (X i)) : NearBoundedHeightSubbundle (s.card * R) (s.card * ε) (s.sup X) := by
-  induction s using Finset.cons_induction with
-  | empty => exact of_isBundle_of_height_le (Class.bot _) (by simp) (by simp)
-  | cons i s n ih => rw [Finset.forall_mem_cons] at h; rw [Finset.card_cons]; simpa [add_mul, add_comm] using h.1.sup (ih h.2)
 
 end NearBoundedHeightSubbundle
 

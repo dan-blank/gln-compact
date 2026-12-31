@@ -105,10 +105,6 @@ theorem vanishNear_le (t : X.Form) (ht : t.val ∉ y.ideal) (l : ∀ a ∈ J, t.
 theorem vanishNear_mono (l : J ≤ J') : C.vanishNear M y γ J ≤ C.vanishNear M y γ J' :=
   vanishNear_le 1 y.ideal.one_notMem fun _ h => J'.mul_mem_left _ (l h)
 
-theorem agree_of_vanishNear {n : ℕ} (h : φ - ψ ∈ C.vanishNear M y γ (C.I ^ n)) : C.Agree y n γ φ ψ := fun x z l j le δ e =>
-  sub_eq_zero.1 (Submodule.smul_le (P := ⊥).2 (fun _ h w _ => (Submodule.mem_bot _).2 (Point.smul_germ (Ideal.pow_le_pow_right le h) w))
-    (mem_vanishNear.1 h x z l δ e j))
-
 theorem Piece.exists_vanish_le (T : C.Piece) (y γ) :
     ∃ ε : Γ, ∀ J [X.Homog J], X.zeros J ⊆ T.base → C.vanish M (ε • T) J ≤ C.vanishNear M y γ J := by
   obtain ⟨α, h⟩ : ∃ α, ∀ δ, (y, δ) ∈ T.pts → δ = α := by
@@ -171,30 +167,5 @@ theorem exists_numerator_inf {m m' : M} (hm : m ∈ M.deg g) (hm' : m' ∈ M.deg
 end Covering
 
 end
-
-theorem Covering.exists_denominator' {k : Type} [Field k] {X : Variety k} [X.Projective] {Γ : Type} [Group Γ] (C : X.Covering Γ) (y : X.Point) (n : ℕ)
-    (g : X.G) : ∃ s : X.Form, s.val ∉ y.ideal ∧ ∀ γ (V : Type) [AddCommGroup V] [Module k V], ∀ φ ∈ C.formal (X.const V) g,
-      ∃ m ∈ X.constDeg V (g + s.deg), C.Agree y n γ (s.val • φ) (C.toGerms m) := by
-  refine (C.ideal_induction (P := fun J _ => ∃ s : X.Form, s.val ∉ y.ideal ∧ ∀ γ (V : Type) [AddCommGroup V] [Module k V], ∀ φ ∈ C.formal (X.const V) g,
-    ∃ m ∈ X.constDeg V (s.deg + g), s.val • φ - C.toGerms m ∈ C.vanishNear _ y γ J) (fun J _ T base => ?_) ?_ (C.I ^ n)
-    fun x h => x.isPrime.le_of_pow_le h).imp fun s h => ⟨h.1, fun γ V _ _ φ f => (h.2 γ V φ f).imp fun m h => ⟨add_comm s.deg g ▸ h.1, agree_of_vanishNear h.2⟩⟩
-  · obtain ⟨N, h⟩ := C.exists_clears J g
-    obtain ⟨u, i, hu⟩ := y.exists_form
-    refine ⟨u ^ N, mt (y.isPrime.mem_of_pow_mem _) hu, fun γ V _ _ φ f => ?_⟩
-    obtain ⟨ε, l⟩ := T.exists_vanish_le (M := X.A ⊗[k] V) y γ
-    exact (h (u ^ N) (Ideal.pow_mem_pow i N) (ε • T) (by simpa) V φ f).imp fun _ h => ⟨h.1, l J base h.2⟩
-  · rintro J J' _ _ z z' ⟨s, hs, H⟩ ⟨s', hs', H'⟩
-    obtain ⟨t, ht, w⟩ := y.exists_witness (J ⊔ J')
-    refine ⟨t * (s' * s), y.isPrime.mul_notMem ht (y.isPrime.mul_notMem hs' hs), fun γ V _ _ φ f => ?_⟩
-    obtain ⟨⟨m, hm, v⟩, m', hm', v'⟩ := H γ V φ f, H' γ V φ f
-    have a := Submodule.smul_mem _ s'.val v
-    have b := Submodule.smul_mem _ s.val v'
-    rw [smul_sub (A := C.Germs _), ← mul_smul, ← map_smul] at a b
-    rw [mul_comm] at b
-    rw [Form.deg_mul, add_assoc, Form.val_mul, mul_smul]
-    refine exists_numerator_inf (M := X.const V) flatOn_of_flat (smul_mem_formal (s' * s).mem f rfl) z z' ((X.const V).smul_mem' s'.mem hm (by simp; abel))
-      ((X.const V).smul_mem' s.mem hm' (by simp; abel)) a b t fun n _ u hu h => mem_smul_of_coord fun i => ?_
-    rw [map_smul]
-    exact w u _ hu (by simpa using Submodule.smul_top_le_comap_smul_top _ ((X.constBasis V).coord i) h)
 
 end RamanujanBound.Variety

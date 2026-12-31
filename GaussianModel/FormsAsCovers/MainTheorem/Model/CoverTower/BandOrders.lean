@@ -128,55 +128,5 @@ theorem exists_cofinal (Λ : LanglandsGroupTheory.Labels W (Fld n)) : ∃ D : �
   exact (tendsto_one_div_add_atTop_nhds_zero_nat.eventually (eventually_ball_subset (C.q.2.tendsto' 1 1 (map_one C.q) u))).mono fun k h _ m =>
     (Subgroup.map_eq_bot_iff _).1 (few ((D k).q.1.ker.map C.q.1) (Set.image_subset_iff.2 fun w m => h (near k w m))) m
 
-theorem exists_agreeing (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n)) (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n) (B : Total.Bases n) {m}
-    (uses : ∀ s ∈ 𝓖.sights, s.UsesOnly m) (left : 𝓖.SeesLegs) (right : 𝓗.SeesLegs) {G : Total.Ground L n} (full : G.IsFull) {C D : ℕ → LieCover Λ}
-    (S : Finset (Ideles.Place (Fld n))) (S' : ℕ → Finset (Ideles.Place (Fld n))) (finite : ∀ j, ((C j).q '' {w | (C 0).q w = 1}).Finite) (real : ∀ j, (C j).IsStraight)
-    (real' : ∀ k, (D k).IsStraight) {Q : BandEquationCondition L n} (usual : Q.IsUsual) : ∃ (X₀ : _) (T₀ : Total 𝓖 𝓗 X₀) (A : ∀ j, (C j).TotalSpaceBandData Fr S T₀), T₀.ground = G ∧ T₀.bases = B ∧ (T₀.IsTarget ∧ Total.Regular T₀.base) ∧
-      (∀ j, (C j).Obeys T₀ (A j).bands.order Q ∧ (C j).Serves Fr S T₀ Q) ∧
-      (∀ j, ∃ X : Total.Surface L n, X.F = .of (C j).cover ∧ X.F.field ≤ X₀.F.field) ∧
-      (∀ i j, C i ≤ C j → ∀ p, Agree (C i) (C j) ((A i).bands.order p) ((A j).bands.order p)) ∧
-      ∀ k, ∃ (X : _) (T : Total 𝓖 𝓗 X) (f : T₀.Hom T) (A' : (D k).TotalSpaceBandData Fr (S' k) T),
-        ((D k).Obeys T A'.bands.order Q ∧ (D k).Serves Fr (S' k) T Q) ∧ T.bases = B ∧ T.IsTarget ∧
-        ∀ i, C i ≤ D k → ∀ p : T.Seen, Agree (C i) (D k) ((A i).bands.order (f.below p)) (A'.bands.order p.1) := by
-  obtain ⟨E, asked⟩ := exists_equations 𝓗 abs true frob rank (C := Sum.elim C D) (Sum.forall.2 ⟨real, real'⟩) (Sum.elim (fun _ => S) S') usual
-  obtain ⟨Y, N, dim, le⟩ := exists_finiteDim C finite
-  obtain ⟨X₀, f, field, onto⟩ := Total.Surface.exists_join (E.surface <| .inl ·) (CoverField.moderate_of_finiteDim N dim).some
-    fun j => (congrArg _ (E.field (.inl j))).trans_le (le j)
-  have bound {S X : Total.Surface L n} (f : S.Hom X) {G : Set _} (h : FormsAsCovers.Cover.Model.IsBounded {q : Pair n × _ | (q.1.det, q.2) ∈ G}) (k) :
-      ∃ φ, ∀ q : Pair n × (ℕ → ℝ), (q.1.det, q.2 ∘ f.index) ∈ G → IsFinite q.1.det → |q.2 (f.index k)| ≤ Period.Over.val q φ :=
-    let ⟨φ, l⟩ := h k; ⟨f.wide φ, fun q m fin => (l (f.place q) m fin).trans_eq congr($(f.val_place q) φ)⟩
-  obtain ⟨T₀, ground, bases, target, base⟩ : ∃ T : Total 𝓖 𝓗 X₀, T.ground = G ∧ T.bases = B ∧ T.IsTarget ∧
-      T.base = {r | X₀.RespectsUnitAgreement r.2 ∧ ∀ j, (r.1, r.2 ∘ (f j).index) ∈ E.allowed (.inl j)} := by
-    obtain ⟨K, rfl⟩ := Total.exists_core rank uses 𝓗 X₀ G
-    obtain ⟨T₁, rfl, b, e⟩ := K.exists_total B (Q := (· = {r | X₀.RespectsUnitAgreement r.2 ∧ ∀ j, (r.1, r.2 ∘ (f j).index) ∈ E.allowed (.inl j)})) fun A P _ x r =>
-      ⟨_, rfl, (follows_self K r).eventually_admissible_of_follows.and (eventually_countable_forall.2 fun j => E.full (follows_smaller K r (f j))), fun i => by
-        obtain ⟨j, k, rfl⟩ := onto i
-        exact (bound (f j) (E.bounded _) k).imp fun _ l q m => l q (m.2 j)⟩
-    obtain ⟨T, core, bases, base, reweighted⟩ := T₁.exists_reweighted
-    refine ⟨T, congrArg _ core, bases.trans b, ⟨reweighted, fun _ g K _ _ _ _ r => ?_, Total.hasSquare (core ▸ ⟨full, left, right⟩), Y, N, dim, field⟩, base.trans e⟩
-    rw [base, e]
-    exact (follows_smaller K r g).eventually_admissible_of_follows.and (eventually_countable_forall.2 fun j => E.full (follows_smaller K r ((f j).trans g)))
-  choose A fits obeys using fun j => E.exists_on (T := T₀) (f j) fun _ m => (base.le m).2 j
-  have lies {C : LieCover Λ} {S X} {T : Total 𝓖 𝓗 X} (A : C.TotalSpaceBandData Fr S T) := A.bands.lies fun p => (T.place p).1.det_fixed
-  have regular : Total.Regular T₀.base := fun i => by obtain ⟨j, k, rfl⟩ := onto i; exact (E.regular (.inl j) k).imp fun _ l q m => l _ ((base.le m).2 j)
-  refine ⟨X₀, T₀, A, ground, bases, ⟨target, regular⟩, fun j => obeys j (asked _ (f j)), fun j => ⟨_, E.field (.inl j), (f j).le⟩, fun i j l p =>
-    E.same (i := .inl i) (j := .inl j) l (f i) (f j) (base.le (T₀.mem_base p)).1 (lies (A i)) (lies (A j)) rfl (fits i p) (fits j p), fun k => ?_⟩
-  obtain ⟨Y, M, dim, a, b⟩ := FormsAsCovers.Cover.exists_finiteDim_sup abs N dim (D k).cover (D k).lie
-  obtain ⟨X, g, e, onto⟩ := Total.Surface.exists_join (Nat.rec X₀ fun _ _ => E.surface (.inr k)) (CoverField.moderate_of_finiteDim M dim).some <| by
-    rintro (_ | _); exacts [(congrArg _ field).trans_le a, (congrArg _ (E.field (.inr k))).trans_le b]
-  obtain ⟨K, same⟩ := Total.exists_core rank uses 𝓗 X T₀.ground
-  obtain ⟨T, h, -, -, bases', base', reweighted⟩ := Total.exists_hom (G := {r | X.RespectsUnitAgreement r.2 ∧ ∀ j, (r.1, r.2 ∘ (g (j + 1)).index) ∈ E.allowed (.inr k)}) target.reweighted
-    target.persists (g 0) K same.symm
-    (fun _ _ _ _ r => (follows_self K r).eventually_admissible_of_follows.and (eventually_countable_forall.2 fun j => E.full (k := .inr k) (follows_smaller K r (g (j + 1))))) fun i => by
-      obtain ⟨_ | j, i, rfl⟩ := onto i
-      exacts [(bound (g 0) T₀.bounded i).imp fun _ l q m => l q m.2, (bound (g (j + 1)) (E.bounded (.inr k)) i).imp fun _ l q m => l q (m.1.2 j)]
-  obtain ⟨A', fits', obeys⟩ := E.exists_on (i := .inr k) (T := T) (g 1) fun _ m => (base'.le m).1.2 0
-  refine ⟨X, T, h, A', obeys (asked (.inr k) (g 1)), bases'.trans bases, ⟨reweighted, fun _ s K _ _ _ _ r => ?_, h.hasSquare target.square, Y, M, dim, e⟩, fun i l p =>
-    E.same (i := .inl i) (j := .inr k) l ((f i).trans h.surface) (g 1) (base'.le (T.mem_base p.1)).1.1 (lies (A i)) (lies A') (congrArg (·.1.det) (h.place_below p))
-      (fun fin => by simpa only [h.place_below] using! fits i _ fin) (fits' p.1)⟩
-  rw [base']
-  exact ((follows_smaller K r s).eventually_admissible_of_follows.and (eventually_countable_forall.2 fun j => E.full (k := .inr k) (follows_smaller K r ((g (j + 1)).trans s)))).and
-    (target.persists ((g 0).trans s) K r)
-
 end LieCover
 end FormsAsCovers.Summit

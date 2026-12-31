@@ -161,10 +161,6 @@ theorem near_crossPoint {Λ} {y x : ℕ} (n : (y : ZMod p.1) ≠ x) {m : Member}
   · simp [Member.problem, mul_assoc, crossPoint, rowBasis]
   · simp [Member.problem, crossing, mul_assoc]
 
-theorem near_crossBasis [p.Principal] {Λ} {y x : ℕ} (n : (y : ZMod p.1) ≠ x) {m : Member} (l : m.scale 1 ≤ m.scale 0 * p) :
-    Near 0 (m.problem ⟨crossBasis p Λ y x, p.leg, 1, 0⟩) (m.problem (far p (crossing p Λ y x))) := by
-  rw [crossBasis, toLine_eq, ← far_eq p (crossPoint p Λ y x, 0)]; exact near_crossPoint n l
-
 theorem eventually_crossBasis {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) (m : Member) (θ) (e : 0 < ε) : ∀ᶠ p : RayPrime in cofinite,
     ∀ (Λ) (y x : ℕ), (y : ZMod p.1) ≠ x → Congruent W (power W p θ) ε (m.problem ⟨crossBasis p Λ y x, p.leg, 1, 0⟩) (m.problem (far p (crossing p Λ y x))) := by
   filter_upwards [eventually_toLine W m θ e, eventually_far_le m] with p c l Λ y x n using (c _).congr .refl (near_crossPoint n l).symm

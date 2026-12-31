@@ -59,7 +59,6 @@ def entire : CSubring L where
   const_le _ h _ _ z := z.finite.const_mem h
   smul_mem' g _ h E _ z := z.finite.smul_mem g (h E z)
 
-theorem mem_entire {a : L} : a ∈ entire L ↔ ∀ (E : Type) [OpField E] (z : Special L E), a ∈ z.finite := .rfl
 theorem Special.entire_le (z : Special L E) : entire L ≤ z.finite := fun _ h => h E z
 
 variable (L) in

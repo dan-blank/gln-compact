@@ -80,8 +80,6 @@ theorem boxMap_exact_right (M : X.Mod) [Module.Flat k M] {u : N ⟶ N'} {v : N' 
 variable (M N)
 
 def boxStructureSheafIso : M.box Y.O ≅ (X.fst Y).pull M := tensorCongr (.refl _) (X.snd Y).pullStructureSheafIso ≪≫ tensorRid _
-def oBox : X.O.box N ≅ (X.snd Y).pull N := tensorCongr (X.fst Y).pullStructureSheafIso (.refl _) ≪≫ tensorLid _
-
 def boxTwist (g : X.G) (h : Y.G) : (M.twist g).box (N.twist h) ≅ (M.box N).twist (g, h) :=
   tensorCongr ((X.fst Y).pullTwist M g) ((X.snd Y).pullTwist N h) ≪≫ tensorTwist _ ((X.snd Y).pull N) _ ≪≫
     (twistFunctor _).mapIso (twistTensor ((X.fst Y).pull M) _ _) ≪≫ (M.box N).twistTwist ((X.fst Y).deg g) ((X.snd Y).deg h) _ (Prod.fst_add_snd (g, h))

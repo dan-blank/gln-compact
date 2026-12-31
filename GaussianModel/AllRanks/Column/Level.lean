@@ -29,21 +29,12 @@ theorem finiteGL_adelicColumnGL_congr (h : ∀ v, RamanujanBound.Cusp.comp v γ 
 theorem realGL_adelicColumnGL_eq_one (r : compArch γ = 1) : realGL (adelicColumnGL n γ) = 1 := by rw [realGL_adelicColumnGL, r, map_one]
 theorem adelicColumnGL_infPart (γ : GA j (Fld n)) : adelicColumnGL n (infPart γ) = joinGL (realGL (adelicColumnGL n γ)) 1 := eq_of_realGL_eq_of_finiteGL_eq (by simp [realGL_adelicColumnGL]) (by simp)
 
-theorem adelicColumnGL_finPart (γ : GA j (Fld n)) : adelicColumnGL n (finPart γ) = joinGL 1 (finiteGL (adelicColumnGL n γ)) :=
-  eq_of_realGL_eq_of_finiteGL_eq (by simp [realGL_adelicColumnGL]) (finiteGL_adelicColumnGL_congr (δ := γ) (by simp))
-
 theorem turn_vec (γ : GA j (Fld n)) (Ψ : Test (Fin n × Fin j) E) (u y) :
     turn γ Ψ (𝔸.vec u y) = Ψ (𝔸.vec (.toLp 2 ((realGL (adelicColumnGL n γ))⁻¹.1 *ᵥ u.ofLp)) ((finiteGL (adelicColumnGL n γ))⁻¹.1 *ᵥ y)) := by
   rw [Test.turn_eq, Test.act_apply, mulVec_vec]; rfl
 
-theorem slice_turn (r : compArch γ = 1) (Ψ : Test (Fin n × Fin j) E) (y) : (turn γ Ψ).slice y = Ψ.slice ((finiteGL (adelicColumnGL n γ))⁻¹.1 *ᵥ y) :=
-  SchwartzMap.ext fun u => by rw [Test.slice_apply, turn_vec, realGL_adelicColumnGL_eq_one r, inv_one, Units.val_one, one_mulVec]; rfl
-
 theorem fst_rmul_finite (r : compArch γ = 1) (X : Matrix (Fin n) (Fin j) 𝔸) : (X *ᶠ γ.1).map Prod.fst = X.map Prod.fst := by
   rw [fst_rmul, show γ.1.map arch = 1 from congrArg Units.val r, Restriction.rmul_one]
-
-theorem fst_rmul_apply (X : Matrix (Fin n) κ 𝔸) (A : Matrix κ μ _) (i c) : ((X *ᶠ A) i c).1 = ∑ a, ∑ l, (adeleMulMatrix n (A a c) i l).1 * (X l a).1 := by
-  simp only [rmul_apply, Prod.fst_sum, Prod.fst_mul]
 
 theorem snd_rmul_apply (X : Matrix (Fin n) κ 𝔸) (A : Matrix κ μ _) (i c) : ((X *ᶠ A) i c).2 = ∑ a, ∑ l, (adeleMulMatrix n (A a c) i l).2 * (X l a).2 := by
   simp only [rmul_apply, Prod.snd_sum, Prod.snd_mul]
@@ -97,14 +88,6 @@ theorem hasDen_one : HasDen 1 γ ↔ finiteGL (adelicColumnGL n γ) ∈ integral
 theorem hasDen_archGL (y) : HasDen 1 (archGL y : GA j (Fld n)) := hasDen_one.2 (by simp)
 theorem hasDen_infPart (γ : GA j (Fld n)) : HasDen 1 (infPart γ) := hasDen_one.2 (by simp)
 
-theorem isOpen_hasDen (D) : IsOpen {γ : GA j (Fld n) | HasDen D γ} := isOpen_iff_eventually.2 fun γ h => by
-  have {A : GA j (Fld n) → Matrix (Fin j) (Fin j) _} (k : Continuous A) (h : ∀ a c i l, (adeleMulMatrix n (A γ a c) i l).2 ∈ multiples (D : ℚ)⁻¹) (ne : D ≠ 0) :
-      ∀ᶠ δ in 𝓝 γ, ∀ a c i l, (adeleMulMatrix n (A δ a c) i l).2 ∈ multiples (D : ℚ)⁻¹ := by
-    simp only [eventually_all]
-    exact fun a c i l => (((continuous_adeleMulMatrix n).comp (k.matrix_elem a c)).matrix_elem i l).snd.continuousAt.eventually_mem
-      ((isOpen_multiples (by simpa)).mem_nhds (h a c i l))
-  filter_upwards [this Units.continuous_val h.2 h.1, this Units.continuous_coe_inv h.3 h.1] with δ using .mk h.1
-
 namespace HasDen
 
 theorem one : HasDen 1 (1 : GA j (Fld n)) := hasDen_one.2 (by simp)
@@ -120,10 +103,6 @@ theorem mul (h : HasDen D γ) (k : HasDen D' δ) : HasDen (D * D') (γ * δ) := 
   exact ⟨mul_ne_zero h.1 k.1, this h k, by rw [mul_comm D, _root_.mul_inv_rev]; exact this k.inv h.inv⟩
 
 theorem finPart (h : HasDen D γ) : HasDen D (finPart γ) := by simpa [finPart_eq] using (hasDen_archGL (compArch γ)).inv.mul h
-
-theorem rmul_mem (h : HasDen D γ) {X : Matrix (Fin n) (Fin j) 𝔸} {q : ℚ} (m : ∀ i c, (X i c).2 ∈ multiples q) (i c) :
-    ((X *ᶠ γ.1) i c).2 ∈ multiples ((D : ℚ)⁻¹ * q) := by
-  rw [snd_rmul_apply]; exact sum_mem fun _ _ => sum_mem fun _ _ => mul_mem_multiples (h.2 ..) (m ..)
 
 variable (n j) in
 theorem distorts : ∃ C > 0, ∀ {D} {γ : GA j (Fld n)} {R}, HasDen D γ → (∀ a c, ‖arch (γ.1 a c)‖ ≤ R ∧ ‖arch (γ⁻¹.1 a c)‖ ≤ R) →

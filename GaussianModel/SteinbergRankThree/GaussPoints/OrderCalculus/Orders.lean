@@ -37,15 +37,6 @@ theorem ord_le_ord {c : ℝ} (p : 0 < c) (h : ∀ θ > 0, excMod θ (w.j Y) (w.x
   · grw [← le_ord (mul_pos p q), ← ENNReal.ofReal_mul (by positivity), mul_assoc, inv_mul_cancel_left₀ p.ne', h θ q l]
   · simp [ENNReal.ofReal_eq_zero.2 (mul_nonpos_of_nonneg_of_nonpos q.le (sub_nonpos.2 l))]
 
-theorem ord_le_mul {c η : ℝ} (p : 0 < c) (e : 0 < η) (h : ∀ θ > 0, excMod θ (w.j Y) (w.x A) < r → excMod (c * θ) (w.j Y') (w.x A') + η ≤ r') :
-    w.ord r A Y ≤ .ofReal (r / (c * η)) * w.ord r' A' Y' := ord_le_iff.2 fun θ q => by
-  obtain l | l := lt_or_ge (excMod θ (w.j Y) (w.x A)) r
-  · have n := excMod_nonneg (w.j Y) (w.x A) q.le
-    have := n.trans_lt l
-    grw [← le_ord (mul_pos p q), ← ENNReal.ofReal_mul (by positivity), ← le_sub_iff_add_le'.2 (h θ q l), ← n]
-    exact ENNReal.ofReal_le_ofReal (le_of_eq (by field_simp; ring))
-  · simp [ENNReal.ofReal_eq_zero.2 (mul_nonpos_of_nonneg_of_nonpos q.le (sub_nonpos.2 l))]
-
 theorem ord_mono (h : r + exc Y' Y ≤ r') : w.ord r A Y ≤ w.ord r' A Y' := by
   refine (ord_le_ord (r' := r') (A' := A) (Y' := Y') one_pos fun θ p _ => ?_).trans (by simp)
   have d : exc (w.j Y') (w.j Y) = exc Y' Y := by simp

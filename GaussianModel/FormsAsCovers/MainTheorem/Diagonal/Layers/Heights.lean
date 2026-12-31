@@ -108,8 +108,6 @@ abbrev contacts (A : Set (Label n)) : W.room.Contacts where
     exact ⟨fun h => by simpa only [Real.exp_log p, image_image, back, image_id'] using h.flow l, fun h => by simpa [Real.exp_neg, Real.exp_log p, ne] using h.flow (S.lifts_root ne)⟩
   tens := .tens
 
-theorem poly (m : f ∈ T.tot H) : f ∈ S.poly := W.fractions_le ((T.contacts ∅).tot_poly m)
-
 theorem faint_of_near {ι : Type} [Fintype ι] {f : ι → S.F} {q : ι → S.R} {σ H' η} (h : Low S.toPair A θ ε (range f)) (m : σ ∈ T.tot H) (k : ∀ j, q j ∈ T.tot H')
     (near : ∀ j, ‖UltraPower.diag late (f j) * σ - q j‖ ≤ η) : Faint S A (θ / 4) (ε + Fintype.card ι * η) (range q) := .intro fun κ _ g e => by
   obtain ⟨σ, p, rfl⟩ := T.plain m

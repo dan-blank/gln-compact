@@ -77,17 +77,6 @@ theorem len_quot {p : ∀ a, Module.End Y.Cᵐᵒᵖ (M.obj a)} (e : ∀ a, (p a
   refine congrArg (fun Z => (Rk ⊤ Z).toReal) (SetLike.ext fun v => funext_iff.trans (.trans (forall_congr' fun j => .trans ?_ (SetLike.ext_iff.1 (e (b j)) _).symm) funext_iff.symm))
   rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, LinearMap.sum_apply, map_sum]; exact Eq.congr_left (LinearMap.sum_apply ..)
 
-theorem exists_multiple (h : IsTaut M) (p : 0 < w) : ∃ Q, IsMultiple w M Q ∧ IsTaut Q := by
-  have := h.space
-  obtain ⟨n, l⟩ := exists_nat_ge w
-  have plain := Products.Lat.isPlain_power (Fin n) h.1
-  obtain ⟨Q, m, space, lies⟩ := Over.exists_multiple (plain.isOver · |>.finite) (div_nonneg p.le n.cast_nonneg) (div_le_one_of_le₀ l n.cast_nonneg)
-  replace m : IsMultiple w M Q := fun α β _ _ a b x => by
-    let e {ι : Type} (M : ι → ModuleCat.{0} Y.Cᵐᵒᵖ) : (∀ i, Fin n → M i) ≃ₗ[Y.Cᵐᵒᵖ] Fin n → ∀ i, M i := ⟨⟨⟨Function.swap, fun _ _ => rfl⟩, fun _ _ => rfl⟩, Function.swap, fun _ => rfl, fun _ => rfl⟩
-    rw [m, show blockRank (power M (Fin n)) a b x = len (.piMap fun _ : Fin n => Model.block M a b x) from Yoneda.len_congr (e (M.obj <| a ·)) (e (M.obj <| b ·))
-      fun v => funext₂ fun k j => by simp [e, Model.block, Function.swap], Yoneda.len_piMap, Fin.sum_const, nsmul_eq_mul, ← mul_assoc, div_mul_cancel₀ _ (p.trans_le l).ne']; rfl
-  exact ⟨Q, m, h.of_reach ⟨space, fun a => lies a (plain.isOver a)⟩ m.reach⟩
-
 theorem Lim.Fills.Rk_eq [∀ a, IsLat Y.C (M.obj a)] {V : Wide Y H} {J : Lim M V} {a Z Z'} (h : J.Fills (a := a) Z Z') : (Rk ⊤ Z').toReal = (Rk ⊤ Z).toReal := by
   obtain ⟨p, Q, s, rfl, rfl⟩ := h.exists_ker
   obtain ⟨U, e, t⟩ := J.map (a := fun _ : Unit => a) (b := fun _ : Unit => a) fun _ => p.compLeft _

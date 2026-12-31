@@ -124,9 +124,6 @@ theorem degreeAt_pos (y : Y.Point) : 0 < f.degreeAt y := by
   rw [map_smulₛₗ, fromPush_toPush, LinearMap.map_zero] at e
   exact n ((f.mem_pt s.mem).2 (by simpa using (Ideal.Quotient.eq_zero_iff_mem.1 e : f.ring s.val * 1 ∈ y.ideal)))
 
-theorem number_map {l : List X.G} (e : y.dim ≤ l.length) : y.number (l.map f.deg) = f.degreeAt y * (f.pt y).number l := by
-  rw [degreeAt, ← (f.on_push_Ici y.over).fwdDiff_euler_eq (by rwa [f.dim_pt]), ← (f.same_push_of_over y.over).fwdDiff_euler, map_zero, Point.number]
-
 omit [Y.Projective] in
 private theorem over_tensor (U : Y.Mod) [Module.Finite Y.A U] : (U.tensor y.sheaf).Over y := ⟨inferInstance, fun a h v => by
   induction v using TensorProduct.inductionOn with

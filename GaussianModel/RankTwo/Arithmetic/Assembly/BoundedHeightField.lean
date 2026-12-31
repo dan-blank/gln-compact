@@ -28,9 +28,6 @@ def low : SubField (FieldUltrapower 𝒰 L) := ⟨(lowClass P 𝒰 H).closure, C
 
 variable {P 𝒰 H}
 
-theorem low_le : low P 𝒰 H ≤ P.upow 𝒰 := fun ι _ _ h =>
-  closure_minimal (by rintro _ ⟨Z, _, s, z, _, e⟩; exact ⟨Z, s, fun i => (z i).1, e⟩) ((P.upow 𝒰).closed ι) h
-
 theorem constants_le_low (l : Integers.constants L ≤ P) : (Integers.constants L).upow 𝒰 ≤ low P 𝒰 H := fun _ _ _ ⟨Z, s, z, e⟩ =>
   subset_closure ⟨Z, 0, s, fun i => ⟨l (z i), (z i).1⟩, .of_forall fun i => by simp [(z i).2], e⟩
 

@@ -44,33 +44,4 @@ def part (s : Z → Γ) (γ : Γ) (ψ : Z → ℝ) : Z → ℝ := (s ⁻¹' {γ}
 theorem part_apply [DecidableEq Γ] (γ z) : part s γ ψ z = if s z = γ then ψ z else 0 := by split_ifs with h <;> simp [part, h]
 theorem isOpenProfile_part (c : IsLocallyConstant s) (h : IsOpenProfile ψ) (γ) : IsOpenProfile (part s γ ψ) := isOpenProfile_indicator h (c _)
 
-theorem sum_energy_part (c : IsLocallyConstant s) (a : IsOpenProfile ψ) (b : IsOpenProfile β) (l : ψ ≤ β) (A : Finset Γ) :
-    ∑ γ ∈ A, C.energy (part s γ ψ) ≤ C.energy ψ + ∑ γ ∈ A, C.energy (part s γ β) + .ofReal (mass β * comass β) := by
-  classical
-  by_cases e : C.energy ψ = ∞; · simp [e]
-  by_cases f : ∑ γ ∈ A, C.energy (part s γ β) = ∞; · simp only [f]; simp
-  have mono {φ ψ : Z → ℝ} (a : IsOpenProfile φ) (b : IsOpenProfile ψ) (l : φ ≤ ψ) : mass φ * comass φ ≤ mass ψ * comass ψ :=
-    mul_le_mul (mass_mono a.profile b.profile l) (comass_mono a.profile b.profile l) (comass_nonneg a.profile) (mass_nonneg b.profile)
-  have key (A : Finset Γ) (f : ∀ γ ∈ A, C.energy (part s γ β) ≠ ∞) : (∀ γ ∈ A, C.energy (part s γ ψ) ≠ ∞) ∧
-      ∃ φ, IsOpenProfile φ ∧ C.energy φ ≠ ∞ ∧ φ ≤ β ∧ (∀ z, s z ∉ A → φ z = ψ z) ∧
-        rest C φ + ∑ γ ∈ A, (C.energy (part s γ ψ)).toReal ≤ rest C ψ + ∑ γ ∈ A, (C.energy (part s γ β)).toReal := by
-    induction A using Finset.cons_induction with
-    | empty => exact ⟨by simp, ψ, a, e, l, by simp⟩
-    | cons γ A n ih =>
-      simp only [Finset.forall_mem_cons, Finset.sum_cons] at f ⊢
-      obtain ⟨fin, φ, o, e, le, same, h⟩ := ih f.2
-      have b' := isOpenProfile_part c b γ
-      have m : φ ⊓ part s γ β = part s γ ψ := funext fun z => by
-        by_cases k : s z = γ
-        exacts [by simpa [part_apply, k, same z (k ▸ n)] using l z, by simpa [part_apply, k] using o.nonneg z]
-      obtain ⟨es, ei, k⟩ := m ▸ rest_submodular C o b' e f.1
-      refine ⟨⟨ei, fin⟩, _, o.sup b', es, sup_le le (indicator_le_self' fun z _ => b.nonneg z), fun z k => ?_, ?_⟩
-      · rw [Finset.mem_cons, not_or] at k; simpa [part_apply, k.1, same z k.2] using a.nonneg z
-      · unfold rest at *; linarith [mono (isOpenProfile_part c a γ) b' fun z => indicator_le_indicator (l z)]
-  obtain ⟨fin, φ, o, -, le, -, h⟩ := key A (ENNReal.sum_ne_top.1 f)
-  have n {φ} (o : IsOpenProfile φ) : 0 ≤ mass φ * comass φ := mul_nonneg (mass_nonneg (Z := Z) o.profile) (comass_nonneg o.profile)
-  rw [← ENNReal.toReal_le_toReal (ENNReal.sum_ne_top.2 fin) (by finiteness), ENNReal.toReal_add (by finiteness) (by simp), ENNReal.toReal_add e f,
-    ENNReal.toReal_sum fin, ENNReal.toReal_sum (ENNReal.sum_ne_top.1 f), ENNReal.toReal_ofReal (n b)]
-  unfold rest at h; linarith [mono o b le, n a, (C.energy φ).toReal_nonneg]
-
 end GaussianFoundations.Motives.Trace

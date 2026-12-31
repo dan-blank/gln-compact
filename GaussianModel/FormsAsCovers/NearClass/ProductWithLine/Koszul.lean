@@ -85,19 +85,4 @@ theorem IsParams.pull {L x Q} (h : IsParams X L x) (f : X.Hom Y.toPads e) (l : I
   simp only [map_sum, map_mul, sum_smul, mul_smul, AddChar.map_nsmul_eq_pow, map_pow, u] at this
   exact this
 
-open MulOpposite in
-theorem exact_limΓ {T : Tower K r' P} {Q L : T.Deg} {x : ∀ n, Fin (r + 1) → Cen (T.X n)} (h : ∀ n, ExactMod (x n) (fun a => (T.X n).Γ (Q n + a • L n)) ⊥ 0)
-    {c : Finset (Fin (r + 1)) → T.AmbientModule₃} (m : ∀ S, c S ∈ T.limΓ (Q + #S • L)) (z : d (fun i => Tower.scalar (x · i)) c = 0) :
-    ∃ b : _ → T.AmbientModule₃, (∀ S, b S ∈ T.limΓ (Q + #S • L)) ∧ d (fun i => Tower.scalar (x · i)) b = c := by
-  have ev (c : _ → ∀ n, (T.X n).Amb) S : d (fun i => Tower.scalar (x · i)) (ModuleUltraproduct.mk (Values K) ∘ c) S = ModuleUltraproduct.mk _ fun n => d (x n) (c · n) S := by
-    simp only [Koszul.d_apply, ← Finset.sum_fn, map_sum]
-    exact sum_congr rfl fun i _ => ((ModuleUltraproduct.mk (Values K)).map_zsmul _ fun n => (x n i).1 • c (S.erase i) n).symm
-  choose y m e using m
-  obtain rfl : ModuleUltraproduct.mk _ ∘ y = c := funext e
-  obtain ⟨a, o, k⟩ := ModuleUltraproduct.exists_one_all (V := Values K) (x := fun S n => d (x n) (y · n) S) (X := fun _ _ => ⊥) fun S => by rw [← ev, z]; exact zero_mem _
-  choose b mb w using fun n => h n 0 le_rfl (op (a n) • y · n) (fun S => Submodule.smul_mem _ _ (by rw [zero_add]; exact m S n))
-    fun S => (map_koszul (DistribSMul.toAddMonoidHom (T.X n).Amb (op (a n))) (x := x n) (y := x n) (fun i v => (smul_comm (x n i).1 _ v).symm) (y · n) S).symm.trans (k n S)
-  exact ⟨ModuleUltraproduct.mk _ ∘ fun S => (b · S), fun S => ⟨_, fun n => by simpa only [zero_add] using! mb n S, rfl⟩,
-    funext fun S => (ev ..).trans (.trans (congrArg _ (funext fun n => (sub_eq_zero.1 (w n S)).symm)) (ModuleUltraproduct.mk_smul_one o))⟩
-
 end FormsAsCovers.Tests.Sec

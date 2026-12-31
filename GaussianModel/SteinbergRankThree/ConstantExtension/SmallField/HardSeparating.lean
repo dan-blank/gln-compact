@@ -59,14 +59,8 @@ variable (O : Origin) {Z : GaussianFoundations.Flow} {Θ : Integers.Theta O.L} (
 theorem eventually_separating : ∀ᶠ 𝔽 : SmallField N in atTop, Separating 𝔽.field.toClass :=
   (SmallField.eventually_separating_constants N O.separating).mono fun _ h => separating_of_moved h fun X x => ⟨X, x.1, fun _ _ _ => rfl⟩
 
-theorem eventually_separating_lin : ∀ᶠ 𝔽 : SmallField N in atTop, Separating (⊤ : Class 𝔽.field.lin) :=
-  (O.eventually_separating N).mono fun _ => separating_lin
-
 theorem eventually_strong : ∀ᶠ 𝔽 : SmallField N in atTop, Strong 𝔽.field.lin :=
   (O.eventually_separating N).mono fun 𝔽 h => RankTwoForms.Hybrid.strong_of_separating h 𝔽.rich.packings (halves O.W.rat)
-
-theorem eventually_strong_of_emb : ∀ᶠ 𝔽 : SmallField N in atTop, ∀ {K : Lin} [Tensor K], SitedFieldEmbedding 𝔽.field.lin K → Strong K :=
-  (O.eventually_strong N).mono fun _ h _ _ => h.map
 
 end Origin
 end SteinbergRankThree

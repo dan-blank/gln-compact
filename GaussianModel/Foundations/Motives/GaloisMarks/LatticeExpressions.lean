@@ -35,10 +35,6 @@ theorem sum_mono (h : ∀ i, f i ≤ g i) : t.sum f ≤ t.sum g := by induction 
 theorem sum_nonneg (h : ∀ i, 0 ≤ f i) : 0 ≤ t.sum f := by induction t <;> simp [h] <;> linarith
 theorem sum_div (c : ℝ) : t.sum f / c = t.sum fun i => f i / c := by induction t <;> simp [add_div, *]
 
-open scoped BigOperators in
-theorem expect_sum_le {G : Type*} [Fintype G] {f : G → I → ℝ} {c : ℝ} (h : ∀ i, 𝔼 g, f g i ≤ c) : 𝔼 g, t.sum (f g) ≤ t.size * c := by
-  induction t <;> simp only [sum, size, Finset.expect_add_distrib, one_mul, h] <;> linarith
-
 theorem eval_mono (h : ∀ i, x i ≤ y i) : t.eval x ≤ t.eval y := by induction t <;> simp only [eval, h] <;> gcongr
 @[simp] theorem eval_const (a : α) : t.eval (fun _ => a) = a := by induction t <;> simp [*]
 theorem le_eval {a : α} (h : ∀ i, a ≤ x i) : a ≤ t.eval x := t.eval_const a ▸ t.eval_mono h
@@ -54,30 +50,11 @@ theorem map_eval [BoundedOrder α] {P : α → Prop} (hP : Flag.IsLat P) (h : �
     φ (t.eval x) = t.eval fun i => φ (x i) := by
   induction t <;> simp [eval_mem _ hP h, *]
 
-theorem exc_eval_le_sum [OrderBot α] [RankLattice α] (x y : I → α) : exc (t.eval x) (t.eval y) ≤ t.sum fun i => exc (x i) (y i) := by
-  induction t with
-  | leaf i => rfl
-  | sup s t a b => exact (excess_sup_sup ..).trans (add_le_add a b)
-  | inf s t a b => exact (excess_inf_inf ..).trans (add_le_add a b)
-
 theorem dist_le [OrderBot α] [RankLattice α] (x y : I → α) : dist (t.eval x) (t.eval y) ≤ t.sum fun i => dist (x i) (y i) := by
   induction t with
   | leaf i => rfl
   | sup s t a b => exact (dist_sup_sup ..).trans (add_le_add a b)
   | inf s t a b => exact (dist_inf_inf ..).trans (add_le_add a b)
-
-theorem remark {d : Term I → ℝ} {e : ℝ} (he : 0 ≤ e) (add : ∀ s t, d (sup s t) + d (inf s t) = d s + d t)
-    (leaves : ∀ i, d (leaf i) ≤ e) (lower : ∀ s, s.size ≤ t.size → -(s.size ^ 2 * e) ≤ d s) : d t ≤ t.size ^ 3 * e := by
-  have key (s t : Term I) : s.size ^ 3 * e + t.size ^ 3 * e + (s.size + t.size) ^ 2 * e ≤ (s.size + t.size) ^ 3 * e := by
-    have a := s.one_le_size; have b := t.one_le_size
-    have : s.size + t.size ≤ 3 * (s.size * t.size) := by nlinarith
-    rw [← add_mul, ← add_mul]; gcongr ?_ * e; nlinarith
-  induction t with
-  | leaf i => simpa using leaves i
-  | sup s t a b | inf s t a b =>
-    have x := lower (inf s t) le_rfl; have y := lower (sup s t) le_rfl
-    simp only [size] at *
-    linarith [add s t, key s t, a fun u l => lower u (by linarith [t.size_pos]), b fun u l => lower u (by linarith [s.size_pos])]
 
 @[simp] def sups (f : ℕ → Term I) : ℕ → Term I
   | 0 => f 0

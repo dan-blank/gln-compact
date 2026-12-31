@@ -37,10 +37,6 @@ theorem card_mul_le {G : Finset (Box P n)} {t k T : ℕ} (h : ∀ b ∈ G, b.exp
     finProdFinEquiv.injective (Fin.ext (congrArg (fun d : Jet P T => d.1 j) e))
   exact Prod.ext (Subtype.ext (Box.equiv.injective (funext fun j => congr($(e j).1)))) (Box.equiv.injective (funext fun j => congr($(e j).2)))
 
-theorem mem_disc_nudge (m : z ∈ region P ρ) (l : ρ < s) {b c δ} (h : nndist b c ≤ δ) : nudge z s b ∈ disc (nudge z s c) δ := fun j => by
-  rw [coord_nudge m l, coord_nudge m l, add_sub_add_left_eq_sub, ← mul_sub, ← map_sub, ← PadicInt.coe_sub, nnnorm_ell_pow_mul, ← nndist_eq_nnnorm]
-  exact mul_le_of_le_one_of_le (pow_le_one' (inv_le_one_of_one_le₀ one_lt_ell.le) _) ((nndist_le_pi_nndist b c j).trans h)
-
 theorem isGrid_nudge (m : z ∈ region P ρ) (l : ρ < s) (c) {π : ℤ_[ℓ]} (ne : π ≠ 0) : IsGrid fun b : Box P n => nudge z s (c + fun j => π * b.exp j) := by
   refine ⟨fun j b => coord z j + ℓ ^ s * algebraMap ℚ_[ℓ] Cl (c j + π * b.1 : ℤ_[ℓ]), fun j b b' e => ?_, fun _ _ => coord_nudge m l ..⟩
   simpa [(Fact.out : ℓ.Prime).ne_zero, ne, Fin.val_inj] using e

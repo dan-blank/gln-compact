@@ -140,11 +140,6 @@ theorem exists_rest' (ι : Type) [Fintype ι] : ∃ ρ : Measure (ι → Adele E
     (continuous_pi fun i => (by fun_prop : Continuous (ev v)).comp (continuous_apply i)) fun _ => funext fun _ => ev_adeleAt _
   ⟨ρ, s, z.mono fun _ => congrFun, m⟩
 
-variable (v) in
-theorem exists_rest (ι : Type) [Fintype ι] : ∃ ρ : Measure (ι → Adele E), SigmaFinite ρ ∧ (∀ᵐ y ∂ρ, ∀ i, ev v (y i) = 0) ∧
-    MeasurePreserving (fun p : (ι → Loc v) × (ι → Adele E) => fun i => adeleAt v (p.1 i) + p.2 i) (volume.prod ρ) volume :=
-  let ⟨ρ, s, z, m, _⟩ := exists_rest' v ι; ⟨ρ, s, z, m⟩
-
 theorem exists_factor {ι : Type} [Fintype ι] {G : (ι → Adele E) → ℂ} (inv : ∀ (x : ι → Loc v) y, G (fun i => adeleAt v (x i) + y i) = G y) :
     ∃ z : ℂ, ∀ f : (ι → Loc v) → ℂ, ∫ y, f (fun i => ev v (y i)) * G y = (∫ x, f x) * z := by
   obtain ⟨ρ, _, z, -, e⟩ := exists_rest' v ι

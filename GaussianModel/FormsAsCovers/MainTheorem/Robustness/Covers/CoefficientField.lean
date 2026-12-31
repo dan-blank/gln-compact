@@ -18,15 +18,6 @@ variable {P : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d}
 
 theorem alike_empty {Y : X.Over} {H} (p Q Z : Deg H) (𝓕 J 𝓑 ε) (M : Bool → Y.Mod H) (R) : Alike p Q Z 𝓕 J ∅ 𝓑 ε M R := ⟨nofun, nofun⟩
 
-variable (X) in
-theorem exists_presented_fine {K : ℝ} (K0 : 0 ≤ K) : ∀ᶠ K' : ℝ in atTop, ∀ {ω T η} (s), Tendsto ω (𝓝[>] 0) (𝓝 0) → T ∈ Set.Ioc 0 1 → 0 < η →
-    ∃ c : Numbers, c.K = K ∧ c.T = T ∧ c.η = η ∧ c.s = s ∧ ∀ {Y : X.Over} {H} (g : Degrees X H) {𝒵} {E : Y.Cx H}, Transport.IsFine 𝒵 (K' • g.p) E → Transport.HasModulus g.p ω s E →
-      ∃ M : Y.Mod H, (∀ a, In (c.range d) g.p a → dim M a = E.obj.chi a) ∧ Nonempty (Presented (M := fun _ => M) g c (c.step d) 𝒵 (fun _ => ⊥) Y.flat.flat) := by
-  obtain ⟨K₁, main, l⟩ := ((exists_presented X K0).and (eventually_ge_atTop ((d + 2) * (K + 8)))).exists
-  filter_upwards [exists_deep X (K := K₁) (l.trans' (by positivity))] with K' deep ω T η s lim mem z
-  obtain ⟨c, rfl, a, b, e, main⟩ := main (ω := (s * ω ·)) s (by simpa using lim.const_mul s) mem z
-  exact ⟨c, rfl, a, b, e, fun g _ _ fine mod => (deep g.big (g.ap _) fine mod lim).imp fun M h => ⟨fun a i => h.2.1 a (i.mono g.cp l), main g _ (c.step_spec d).1 fun _ => h.1⟩⟩
-
 variable {Ω : Lin} [World Ω] [Arith Ω] {n : ℕ} [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] {𝔠 : Blur.ModuleRanks.Setup Ω n} {P₀ : Type} [Divisors P₀] {d₀ : ℕ} [NeZero d]
   {X₀ : Summit.Model P₀ d₀} {π : (P₀ → ℝ) →ₗ[ℝ] P → ℝ} {half : Far.Halves.Half X₀ X π} {Q : ℕ → P₀ → ℝ} {H : (convex P).Convex} (R : Robustness.Whole.Rays half Q H)
   (B : half.AveragingModelData 𝔠.M.X Q) {k : ℝ} (z : 0 < k)
@@ -45,8 +36,6 @@ theorem volumes_scene (F : Polarises (2 * frank n - 2) X R.Z) (deep : ∀ E ∈ 
 
 variable (F : Robustness.Whole.Level → Type) [∀ q, OpField (F q)] [∀ q, Algebra ℚ (F q)] (U : Set (X.self.all.Alg H)) (Z : Robustness.Whole.Level → Set (RamanujanBound.Axes.Form (X.self.all.deg H)))
   {N : ℕ} (N0 : 0 < N) {𝓑 : Finset ℕ} (mem : ∀ t ∈ Finset.Icc 1 N, t * R.k ∈ 𝓑)
-
-theorem valued_scene (Y : Robustness.Whole.Level → X.Over) : letI := B.consts; valued (R.scene B F U Z N N0 𝓑 mem) Y = R.scene B (Y · |>.C) U Z N N0 𝓑 mem := rfl
 
 def coefficients (large : ∀ q, 0 < R.scale q) (s : ℝ) : letI := B.consts
     Coefficients (R.scene B F U Z N N0 𝓑 mem) (.range (emb half.B.L (Far.Halves.moved X₀ X half.change).F)) (fun q => ↑((k * R.scale q) • R.Z)) fun b => b.1 / k + s := by

@@ -145,16 +145,6 @@ theorem below (C : Cuts M Q x s) (mem : ∀ t ∈ s, t.val ∈ x.ideal) : ∀ i 
     rintro (_ | i) hi
     exacts [nakayama (C.coherent.coherent_dualCohomology _) mem.1 S.zero, S.subsingleton C.coherent mem.1 (ih C' mem.2 i (by simpa using hi))]
 
-theorem lower (C : Cuts M Q x s) {D : ℕ} (H : ∀ i < D + s.length, Subsingleton (M.DualAt i x)) : ∀ i < D, Subsingleton (Q.DualAt i x) := by
-  induction s generalizing M with
-  | nil => exact fun i hi => (C.nil i).2 (H i hi)
-  | cons t s ih =>
-    obtain ⟨N, S, C'⟩ := C.cons
-    refine ih C' fun i hi => ?_
-    obtain ⟨δ, π, -, E, -⟩ := S.succ i
-    have := H i (Nat.lt_succ_of_lt hi)
-    exact (injective_of_exact E (H _ (Nat.succ_lt_succ hi))).subsingleton
-
 theorem top (C : Cuts M Q x s) (mem : ∀ t ∈ s, t.val ∈ x.ideal) (h₀ : Nontrivial (Q.DualAt 0 x)) (h₁ : Subsingleton (Q.DualAt 1 x)) :
     Subsingleton (M.DualAt (s.length + 1) x) ∧ Nontrivial (M.DualAt s.length x) ∧ IsWeaklyRegular (M.DualAt s.length x) (s.map Form.val) := by
   induction s generalizing M with

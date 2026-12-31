@@ -95,12 +95,6 @@ theorem isNear_of_le (d : h.det ≠ 0) (l : ∀ t, 4 * (((g - h) *ᵥ t) ⬝ᵥ 
   simp only [mulVec_mulVec, mul_nonsing_inv _ d.isUnit, one_mulVec] at this
   linarith
 
-theorem eventually_isNear {h : Mat n} (d : (of h).det ≠ 0) : ∀ᶠ g in 𝓝 h, IsNear k (of h) (of g) := by
-  have : Continuous fun g : Mat n => act k (of g * (of h)⁻¹) :=
-    (LinearMap.continuous_of_finiteDimensional ((act (n := n) k).toLinearMap ∘ₗ (ofLinearEquiv ℝ).toLinearMap)).comp (mulRight (of h)⁻¹).continuous
-  exact ((this.sub continuous_const).norm.tendsto h |>.eventually_le_const (u := 1 / 2) (by simp [mul_nonsing_inv _ d.isUnit, -map_mul])).mono
-    fun g (l : ‖act k (of g * (of h)⁻¹) - 1‖ ≤ 1 / 2) => ⟨d, l⟩
-
 @[simp] theorem near_zero : near r h (0 : 𝓢(Euc (Fin n × Fin k), ℂ)) = 0 := by
   by_cases d : h.det = 0
   · exact near_of_singular _ d

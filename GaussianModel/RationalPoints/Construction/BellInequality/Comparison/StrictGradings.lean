@@ -39,8 +39,6 @@ theorem strict : D.commonGrading₂.Strict :=
   ⟨⟨D.sites, D.probe_over_base⟩, ⟨rfl, D.probe⟩, fun n j => (((D.fills n _).le fun _ => inf_le_inf_right _ (Piece.lo_le_hi _)).2 ⟨j, rfl⟩).1.trans inf_le_left, D.hi_le,
     fun n => ⟨D.part_sup n, fun j x => by simpa only [D.vars₀, D.probe_over_base] using D.part_deg n j x⟩⟩
 
-theorem commonGrading₂_gr (X : W₀.Family ι) : D.commonGrading₂.gr X = D.gr X := rfl
-
 end Degeneration
 
 namespace Refinement

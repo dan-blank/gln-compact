@@ -170,10 +170,6 @@ theorem measurable_gapAt_mk {X : Type} [MeasurableSpace X] {v : X → L.Place} {
     simpa only [Function.comp_def, Function.uncurry_apply_pair] using this.comp ((b.prodMk c).prodMk a)
   exact this (fun B => Y.member (far p (B, z)) m) (fun B => Y.member (far p (B, z')) m) (k z) (k z') _
 
-omit σ H in
-theorem measurable_gapAt {X : Type} [MeasurableSpace X] {v : X → L.Place} {B B' : X → G} (a : Measurable v) (b : Measurable B) (c : Measurable B') (m θ p z z') :
-    Measurable fun x => gapAt Y m θ p (v x) (ofFar p (B x) z) (ofFar p (B' x) z') := measurable_gapAt_mk a (b.mul_const _) (c.mul_const _) m θ p z z'
-
 abbrev Far.ofBasis (F : Far W) (B : F.I → G) : F.Pt := fun i => fromLine (F.p i) (B i)
 
 theorem RandomBasis.value_eq (r : RandomBasis μ) (z : RayPrime → G → G × Motives.Qbar) (a : ∀ p, Measurable fun B => (z p B).1) (c : ∀ p B, (z p 1).2 = (z p B).2)

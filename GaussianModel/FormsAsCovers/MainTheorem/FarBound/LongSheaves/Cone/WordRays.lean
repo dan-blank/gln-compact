@@ -68,8 +68,6 @@ theorem isGraded {sec : V → V → AddSubgroup 𝔽} {F : Λ.Frame sec} {ht : V
 theorem IsGraded.times_le (h : IsGraded A R T) : times φ A G ≤ times φ (A ⊓ R : Subring Φ) (times φ T G) :=
   (Far.times_le.2 fun _ m _ k => mem_times (h.le m) k).trans ((times_closure _ G).trans (Far.times_le.2 fun _ ⟨_, a, _, b, e⟩ _ k => by rw [← e, φ.map_mul]; exact mem_times a (mem_times b k)))
 
-theorem IsGraded.word_le (h : IsGraded A R T) : 𝐰 A G ≤ 𝐰 R (times φ T G) := Gauge.closure_mono _ (h.times_le.trans (Far.times_le.2 fun _ m _ k => mem_times m.2 k))
-
 variable (φ A B G hi lo ε) in
 structure Steady : Prop where
   le : B ≤ A ∧ G ≤ hi
@@ -132,22 +130,5 @@ abbrev shifted (o : ℤ) (k : ℕ) (le : o.natAbs + k ≤ n) : Ray k (deg · - o
 
 variable {P' ι M : Type} [Divisors P'] [Nonempty P] [Fintype ι] [DecidableEq ι] {d' n' k r : ℕ} [NeZero d'] {X' : Summit.Model P' d'} {f : Product ι X X'} {H' : (Summit.convex P').Convex}
   {L : Levels f.lines H H'} [AddCommGroup M] [Module 𝒱.R M] {deg' : V → Deg H} {G : Λ'.Frame fun v w => sectionsOfDegree X H (deg' w - deg' v)} {h : Deg H'} {m η e : ℝ≥0}
-
-omit [Nonempty P] in
-theorem coords_axes (am) : coords (ρ.axes am) = (⟨_, Diagonal.PartialClassEmbedding.fn_central <| ρ.x ·⟩) :=
-  funext fun i => Subtype.ext (congrArg X.self.fn (Tests.Filtration.value_of (g := g) (ρ.mem i)))
-
-theorem IsUnder.sound {σ : Ray n deg (L.fits.mid L.h) F} {ρ : Ray n' deg' (L.fits.mid h) G} (under : IsUnder 0 W W y σ φ k ρ (-(r + 2))) (long : 2 * r + d + 4 ≤ k) (same : σ.x = ρ.x)
-    {S : Sheet M X H 𝒱} {𝒰 ξ} (c : Codes ρ φ W 𝒰 ξ k e (W.hi.map (y false)) (W.hi.map (y true) ⊔ W.hi.map (y false)) S) (am)
-    (fair : ∀ j ∈ Icc 2 (2 * r + 2 : ℤ), koszulHomologyLength₃ (ρ.axes am) S.mod.ground (j • L.fits.mid h) ≤ η ∧ len (S.mod.obj (j • L.fits.mid h)) ≤ m)
-    (dead : ∀ x ∈ L.kill, ActsByAnnihilator L.fits F (actingElements φ W y) {x | W.hi ≤ W.lo.comap (φ x)} x) :
-    IsSound L (L.fits.mid L.h - L.fits.mid h) σ φ W y r (m + 4 * e) (η + rayRowConstant d * (4 * e)) := by
-  have wide : IsAmple (X.self.all.rich H) _ := L.fits.ample (Y := X.self) L.ample
-  refine ⟨under.big, sub_nonneg.2 under.le, dead, σ.axes wide, rfl, fun i => ?_, fun j l => ?_⟩
-  · rw [coords_axes, show (σ.axes wide).h - (L.fits.mid L.h - L.fits.mid h) = L.fits.mid h from sub_sub_cancel .., same]; exact Diagonal.PartialClassEmbedding.fn_mem (ρ.mem i)
-  have key := under.formulaModule_koszulDefect_le_and_len_le (j := r + 2 + j) (𝔸 := ρ.axes am) (𝔹 := σ.axes wide) c rfl rfl (by simp only [coords_axes, same]) (by omega)
-  rw [neg_add_cancel_left, NNReal.coe_zero, mul_zero, add_zero] at key
-  specialize fair (r + 2 + j) (mem_Icc.2 (by omega))
-  exact ⟨key.1.trans (add_le_add_left fair.1 _), key.2.trans (add_le_add_left fair.2 _)⟩
 
 end FormsAsCovers.Summit.Far.Wide

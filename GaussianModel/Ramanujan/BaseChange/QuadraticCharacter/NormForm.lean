@@ -18,8 +18,6 @@ theorem det_times : (times c y).det = form c y := by simp [times, form]; ring
 
 theorem form_times : form c (z ᵥ* times c y) = form c y * form c z := by simp [times, form, vecMul, dotProduct]; ring
 
-theorem form_smul (t : R) : form c (t • z) = t ^ 2 * form c z := by simp [form]; ring
-
 theorem map_form (f : R →+* S) : f (form c z) = form (f c) fun i => f (z i) := by simp [form]
 
 @[fun_prop] theorem continuous_form [TopologicalSpace R] [IsTopologicalRing R] : Continuous (form c) := by unfold form; fun_prop

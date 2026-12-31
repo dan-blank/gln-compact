@@ -43,9 +43,6 @@ variable (X X' : L.Sub ι) (Y Y' : L.Sub κ) (Q Q' : L.Sub Unit)
 @[simp] theorem excess_pow : exc (Q.pow κ) (Q'.pow κ) = Nat.card κ * exc Q Q' := by simp [exc, ← Lin.Sub.pow_sup, mul_sub]
 theorem excess_inter_le_sum [Fintype α] (X Y : α → L.Sub ι) : exc (inter X) (inter Y) ≤ ∑ a, exc (X a) (Y a) := by
   simpa only [inter_eq_inf] using exc_finsetInf_le_sum₂ _ X Y
-theorem excess_tens_le_card : exc (X.tens Y) (X'.tens Y') ≤ Nat.card κ * exc X X' + Nat.card ι * exc Y Y' :=
-  (excess_inf_inf ..).trans (by simp)
-
 @[simp] theorem dist_reindex (e : ι ≃ κ) : dist (X.reindex e) (X'.reindex e) = dist X X' := by simp [dist_eq_excess_add_excess]
 @[simp] theorem dist_prod : dist (X.prod Y) (X'.prod Y') = dist X X' + dist Y Y' := by simp [dist_eq_excess_add_excess]; ring
 @[simp] theorem dist_sigma [Fintype α] {ι : α → Type} [∀ a, Finite (ι a)] (X Y : ∀ a, L.Sub (ι a)) :

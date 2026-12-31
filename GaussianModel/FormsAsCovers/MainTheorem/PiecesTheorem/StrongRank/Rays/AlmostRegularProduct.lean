@@ -21,9 +21,6 @@ open Products.Rough (convex_of convex_add convex_smul shift)
 
 variable {P : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {Y : X.Over} {N : ℕ} {ε : ℝ}
 
-def fewer {H H'} {h : Deg (P := P) H} {p : Deg H'} (s : SmallSlopeLinePolarisation h p N ε) {K} (l : K ≤ N) : SmallSlopeLinePolarisation h p K ε :=
-  { s with short := (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) (breadth_nonneg s.nef)).trans s.short }
-
 def more {H H'} {h e : Deg (P := P) H} {p c : Deg H'} (s : SmallSlopeLinePolarisation h p N ε) (cv : IsConvex c.1) (flat : ∀ x, c.1 x = e.1 x.1) (zero : slopes c = 0) : SmallSlopeLinePolarisation (h + e) (p + c) N ε where
   L := s.L
   polar := s.polar

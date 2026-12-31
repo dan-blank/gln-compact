@@ -202,14 +202,8 @@ include h k
 
 theorem measurable_excess₂ : Measurable fun x => exc (A x) (A' x) := (h.sup k).measurable_rk.sub k.measurable_rk
 
-theorem measurable_dist : Measurable fun x => dist (A x) (A' x) := (h.measurable_excess₂ k).add (k.measurable_excess₂ h)
-
-theorem measurableSet_eq : MeasurableSet {x | A x = A' x} := by simpa [Set.preimage] using h.measurable_dist k (measurableSet_singleton 0)
-
 theorem measurable_excMod (p : 0 < θ := by positivity) : Measurable fun x => excMod θ (A x) (A' x) := by
   simp only [excMod_eq_test _ _ p]; exact ((h.prod k).measurable_test _).sub k.measurable_rk
-
-theorem measurable_distMod (p : 0 < θ := by positivity) : Measurable fun x => distMod θ (A x) (A' x) := (h.measurable_excMod k).add (k.measurable_excMod h)
 
 theorem measurable_excess_red : Measurable fun x => exc (red (A x)) (red (A' x)) := by
   exact measurable_of_tendsto_metrizable (fun n => h.measurable_excMod k (Nat.one_div_pos_of_nat (n := n))) <| tendsto_pi_nhds.2 fun _ =>

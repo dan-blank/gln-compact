@@ -38,14 +38,6 @@ lemma near_iff : Near ε 𝓕 v ↔ ∃ c : (ι → ℤ) → ℝ, ∀ i, |v i - 
 lemma Near.mem {Z : ι → ℤ} (h : Near ε 𝓕 (ofInt ℝ Z)) : ofInt K Z ∈ nearSpan K ε 𝓕 :=
   Submodule.subset_span ⟨Z, h, rfl⟩
 
-lemma mem_nearSpan (hε : 0 ≤ ε) {F : ι → ℤ} (h : F ∈ 𝓕) : ofInt K F ∈ nearSpan K ε 𝓕 := (Near.of_mem hε h).mem
-
-lemma span_le_nearSpan (hε : 0 ≤ ε) : Submodule.span K (ofInt K '' (𝓕 : Set (ι → ℤ))) ≤ nearSpan K ε 𝓕 :=
-  Submodule.span_mono (Set.image_mono fun _ => Near.of_mem hε)
-
-lemma nearSpan_mono (hε : ε ≤ ε') (h𝓕 : 𝓕 ⊆ 𝓕') : nearSpan K ε 𝓕 ≤ nearSpan K ε' 𝓕' :=
-  Submodule.span_mono (Set.image_mono fun _ h => Near.mono h hε h𝓕)
-
 lemma nearSpan_comp (φ : K →+ L) {T : ι → K} (h : T ∈ nearSpan K ε 𝓕) : (fun i => φ (T i)) ∈ nearSpan L ε 𝓕 := by
   induction h using Submodule.span_induction generalizing φ with
   | mem _ h =>
@@ -139,24 +131,6 @@ theorem mem_of_rounds [Finite ι] (hε : 0 < ε) {T : ι → ℚ} (h : Rounds ε
   convert Submodule.smul_mem _ (d⁻¹ : ℚ) (ofInt_mem_of_rounds hε this) using 1
   ext i; simp [hZ, hd]
 
-theorem nearSpan_le_of_rounds [Finite ι] (hε : 0 < ε) (hε' : 0 ≤ ε') (h : ∀ F ∈ 𝓕, Rounds ε' 𝓕' (ofInt ℝ F)) :
-    nearSpan K ε 𝓕 ≤ nearSpan K (3 * (ε + 𝓕.card * ε')) 𝓕' := by
-  refine Submodule.span_le.2 ?_
-  rintro _ ⟨Z, hZ, rfl⟩
-  obtain ⟨c, hc⟩ := near_iff.1 hZ
-  refine ofInt_mem_of_rounds (by positivity) fun μ => ?_
-  obtain ⟨Y, hY⟩ := Rounds.sum (fun F hF => (h F hF).smul (c F)) (Int.fract μ)
-  refine ⟨⌊μ⌋ • Z + Y, ?_⟩
-  convert (((Near.of_small hc).smul (Int.fract μ)).mono (mul_le_of_le_one_left hε.le ?_) subset_rfl).add hY using 1
-  · ext i; simp [-Int.self_sub_floor, Int.fract]; ring
-  · rw [Int.abs_fract]; exact (Int.fract_lt_one μ).le
-
-theorem nearSpan_trans [Fintype ι] [CharZero K] (hε : 0 < ε) (hε' : 0 ≤ ε')
-    (h : ∀ F ∈ 𝓕, ofInt K F ∈ nearSpan K ε' 𝓕') :
-    nearSpan K ε 𝓕 ≤ nearSpan K (3 * (ε + 𝓕.card * (Fintype.card ι * ε'))) 𝓕' :=
-  nearSpan_le_of_rounds hε (by positivity) fun F hF =>
-    rounds_of_mem hε' (ofInt_mem_nearSpan.2 (ofInt_mem_nearSpan.1 (h F hF)))
-
 theorem nearSpan_eq_small (hε : 0 ≤ ε) {m : ℝ} (hm : ∀ F ∈ 𝓕, ∀ i, |(F i : ℝ)| ≤ m) : nearSpan K ε 𝓕 =
     Submodule.span K (ofInt K '' {Z | Near ε 𝓕 (ofInt ℝ Z) ∧ ∀ i, |(Z i : ℝ)| ≤ ε + 𝓕.card * m}) := by
   refine le_antisymm (Submodule.span_le.2 ?_) (Submodule.span_mono (Set.image_mono fun _ h => h.1))
@@ -176,33 +150,6 @@ theorem nearSpan_eq_small (hε : 0 ≤ ε) {m : ℝ} (hm : ∀ F ∈ 𝓕, ∀ i
     linarith [(abs_sub_abs_le_abs_sub _ _).trans (hY i)]
   · have : (1 : ℝ) ≤ 𝓕.card := by exact_mod_cast card_pos.2 ⟨F, hF⟩
     nlinarith [hm F hF i, abs_nonneg (F i : ℝ)]
-
-theorem nearSpan_map [Fintype ι] (hε : 0 ≤ ε) (A : κ → ι → ℤ) {m : ℝ} (hA : ∀ k, ∑ i, |(A k i : ℝ)| ≤ m)
-    {𝓖 : Finset (κ → ℤ)}
-    (h𝓖 : ∀ F ∈ 𝓕, ofInt ℝ (fun k => ∑ i, A k i * F i) ∈ Submodule.span ℝ (ofInt ℝ '' (𝓖 : Set (κ → ℤ))))
-    {T : ι → K} (hT : T ∈ nearSpan K ε 𝓕) : (fun k => ∑ i, A k i * T i) ∈ nearSpan K (m * ε) 𝓖 := by
-  refine (Submodule.span_le (p := (nearSpan K (m * ε) 𝓖).comap
-    (Matrix.mulVecLin (Matrix.of fun k i => (A k i : K))))).2 ?_ hT
-  rintro _ ⟨Z, hZ, rfl⟩
-  obtain ⟨c, hc⟩ := near_iff.1 hZ
-  have : Near (m * ε) 𝓖 (ofInt ℝ fun k => ∑ i, A k i * Z i) := by
-    refine ⟨_, sum_mem fun F hF => Submodule.smul_mem _ (c F) (h𝓖 F hF), fun k => ?_⟩
-    calc _ = |∑ i, A k i * (Z i - ∑ F ∈ 𝓕, c F * F i)| := by
-          congr 1; simp [mul_sub, mul_sum, sum_comm (s := 𝓕), mul_left_comm]
-      _ ≤ ∑ i, |(A k i : ℝ)| * ε := (abs_sum_le_sum_abs _ _).trans
-          (sum_le_sum fun i _ => by rw [abs_mul]; gcongr; exact hc i)
-      _ ≤ _ := by rw [← sum_mul]; gcongr; exact hA k
-  rw [SetLike.mem_coe, Submodule.mem_comap]
-  convert this.mem (K := K) using 1
-  ext; simp [Matrix.mulVec, dotProduct]
-
-theorem nearSpan_reindex (f : κ → ι) {𝓖 : Finset (κ → ℤ)} (h𝓖 : ∀ F ∈ 𝓕, F ∘ f ∈ 𝓖) {T : ι → K}
-    (hT : T ∈ nearSpan K ε 𝓕) : T ∘ f ∈ nearSpan K ε 𝓖 := by
-  refine (Submodule.span_le (p := (nearSpan K ε 𝓖).comap (LinearMap.funLeft K K f))).2 ?_ hT
-  rintro _ ⟨Z, hZ, rfl⟩
-  obtain ⟨c, hc⟩ := near_iff.1 hZ
-  exact Near.mem (Z := Z ∘ f) ⟨_, sum_mem fun F hF => Submodule.smul_mem _ (c F)
-    (Submodule.subset_span ⟨_, h𝓖 F hF, rfl⟩), fun k => by simpa using hc (f k)⟩
 
 theorem nearSpan_tensor {𝓖 : Finset (κ → ℤ)} {𝓗 : Finset (ι × κ → ℤ)} {m m' : ℝ} (hε : 0 ≤ ε) (hε' : 0 ≤ ε')
     (hm : ∀ F ∈ 𝓕, ∀ i, |(F i : ℝ)| ≤ m) (hm' : ∀ G ∈ 𝓖, ∀ k, |(G k : ℝ)| ≤ m')

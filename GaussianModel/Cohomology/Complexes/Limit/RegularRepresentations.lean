@@ -45,19 +45,4 @@ theorem exists_near {ε : ℝ} (p : 0 < ε) : ∃ s : Finset B, ∃ δ > (0 : �
   exact p.not_ge (ge_of_tendsto' (W.tendsto_cl_sub h h' (fun b => tendsto_zero (by simp) {b} fun i m => n i b (by simpa using m))
     (tendsto_zero (by simp) ∅ fun i _ => n' i)) fun i => (far i).le)
 
-theorem exists_round {ε : ℝ} (p : 0 < ε) : ∃ s : Finset B, ∃ δ > (0 : ℝ), ∀ (R S : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] [Ring S] [Algebra k S] [Norm S]
-    [Neumann S] (φ : R →ₐ[k] S) (ρ : B →ₐ[k] S) (t : S), W.Regular ρ t → (∀ b ∈ s, ∃ r, ‖ρ b - φ r‖ ≤ δ) → (∃ r, ‖t - φ r‖ ≤ δ) →
-    ∃ x, ‖W.cl ρ t - ClassSpace.map φ x‖ ≤ ε := by
-  by_contra! z
-  choose R S _ _ _ _ _ _ _ _ φ ρ t h n n' far using fun i : Finset B × ℕ => z i.1 (1 / (i.2 + 1)) Nat.one_div_pos_of_nat
-  choose! a n using n
-  choose u n' using n'
-  obtain ⟨U, le⟩ := exists_ultrafilter_le (atTop ×ˢ atTop : Filter (Finset B × ℕ))
-  obtain ⟨Φ, χ, v, w⟩ := ClassSpace.exists_ultra_factor U φ ρ fun b => ⟨(a · b), (tendsto_zero (by simp) {b} fun i m => n i b (by simpa using m)).mono_left le⟩
-  obtain ⟨r, l⟩ := W.lim_cl U (alg U k) h (σ := Φ.comp χ) w
-  rw [show alg U k t = _ from ((mk_eq_mk U).2 ((tendsto_zero (by simp) ∅ fun i _ => n' i).mono_left le)).trans (v u)] at r l
-  obtain ⟨x, m, -⟩ := (ClassSpace.exists_family X).choose_spec.2 U (alg U k) (W.cl χ (alg U k u))
-  rw [((regular_map Φ).1 r).cl_map] at l
-  exact p.not_ge (ge_of_tendsto' (l.tendsto_sub (m.map φ Φ v)) fun i => (far i _).le)
-
 end GaussianCohomology.Window

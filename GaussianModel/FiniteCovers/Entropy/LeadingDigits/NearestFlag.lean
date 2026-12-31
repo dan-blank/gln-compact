@@ -80,19 +80,6 @@ theorem mono (l : y ≤ y') : c ≤ c' := by
   rw [← e.1, e.2] at s
   exact left_eq_inf.1 (d2_eq_zero.1 (by nlinarith [h.growth (h.off.inf h'.off H.left), h'.growth (h.off.sup h'.off H.left)]))
 
-theorem excess_le (t : ℝ) : excess c 0 t ≤ excess y F t := by
-  obtain ⟨b, n⟩ := exists_nearest C h.on (y ⊔ F.shift t)
-  have l := mean_mono (sup_le (h.mono n le_sup_left) ((self h.on ((factors_off C U).left.const t)).mono n (by simp [add_comm _ F])))
-  have e (y z : L.SubspaceFlag) : excess y z t = (y ⊔ z.shift t).mean - (z.mean + t) := by
-    have := integral_joint_comp y z .id (.add t) fun p => max (p.1 - p.2) 0
-    rw [mean_sup, mean_shift]; simp_all [excess, shift, sub_sub]
-  simpa [e, n.mean_eq, ← const_zero, ← sub_sub] using l
-
-theorem cost_youngFunctional_nearest_le {φ} (Y : IsYoung φ) : cost φ c 0 ≤ cost φ y F := Y.cost_differenceMean_mono (fun t _ => h.excess_le t) fun t _ => by
-  have e (y z : L.SubspaceFlag) : excess z y t = excess y z (-t) + z.mean - y.mean - t := by
-    rw [excess_eq, excess_eq, ← dist_shift _ _ t, dist_comm]; simp; ring
-  rw [e, e y, h.mean_eq, mean_zero]; linarith [h.excess_le (-t)]
-
 theorem aut {τ : Aut L} (o : Off C U (Aut.graph τ)) (o' : Off C U (Aut.graph τ⁻¹)) : Nearest C U F (τ • y) (τ • c) := by
   have m {τ : Aut L} (o : Off C U (Aut.graph τ)) {w : L.SubspaceFlag} (m : w.In (Off C U)) : (τ • w).In (Off C U) :=
     fun t => ⟨In.aut (fun t => (m t).1) o.1 t, In.aut (fun t => (m t).2) o.2 t⟩

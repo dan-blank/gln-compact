@@ -185,16 +185,4 @@ theorem Term.Twists.Good.germ_near {E : Term Y H} {σ : Scaled (Y := Y) (GradedS
   have := unit.1; have : 0 ≤ W.weight i := div_nonneg σ.pos.le (by positivity)
   grw [ENNReal.toReal_mono (Rk_finite _ _) (Rk.mono_left (same i).1), gap h, anti j h, unit.2]; exact le_of_eq (by unfold Term.Twists.weight; field_simp)
 
-set_option maxHeartbeats 1200000 in
-theorem Term.Twists.Good.exists_germ {E : Term Y H} {σ : Scaled (Y := Y) (GradedSubmodules.quot R) N o (l · • E.h)} [IsChain Y (l · • E.h)] {m γ Z model} {W : E.Twists σ m} (G : W.Good K Z γ model)
-    (liftingCondition : IsFed M) (cv : Cv E.h.1) (dense : ∀ a b : Deg H, Cv (b - a - E.h).1 → IsDense V a b) {z z' : Deg H} (start : Cv g.1) (eq : ∀ i, E.g i = g + 2 ^ i • (z + z'))
-    (pencil : ∀ i : ℕ, ∀ u ∈ [z, z'], Cv (2 ^ i • u).1 ∧ ∃ (y : Fin 2 → _) (δ : Deg H), Products.Lat.Divides Y y ↑(2 ^ i • u) δ) (base : ∀ n : ℕ, IsBase (d := d) E.h (n • (z + z')))
-    {μ} (unit : 0 < μ ∧ ∀ i, E.μ i = 4 ^ i * μ) : ∃ (n : ℕ) (x : Fin (n + 1) → Fin (n + 1) → Matrix ρ ρ Y.flat.Fn) (u : Deg H) (S : Set Site), IsSystem (TestsBoundedBy.odd '' S) K (l · • E.h) u x ∧
-      ∀ a : ℕ, ∀ ε > 0, ∀ᶠ j in atTop, ∀ᶠ i in atTop, letI U := germ (TestsBoundedBy.odd '' S) K (l · • E.h) u x 0 (E.g j) (E.g i + a • E.h)
-        Rk U (along T K G.U (G.Z i) a) = 0 ∧ W.weight i * (Rk (along T K G.U (G.Z i) a) U).toReal ≤ ε := by
-  obtain ⟨n, x, u, S, count, sub, lies, near, span, -⟩ := G.system
-  have k : IsSystem (TestsBoundedBy.odd '' S) K (l · • E.h) (T.deg (whole u)) x :=
-    ⟨isWide big taut fills σ, count.image _, fun j i r s => wideSec_mono (le_of_eq (congrArg _ (by dsimp only; abel))) (near j i r s), fun _ _ _ _ => lies_move _ (lies ..)⟩
-  exact ⟨n, x, _, S, k, G.germ_near (S := S) (u := u) (x := x) big taut fills liftingCondition cv dense start eq pencil base unit k sub span⟩
-
 end FormsAsCovers.Summit.Prime.Ends

@@ -19,14 +19,6 @@ variable {P P' ι R : Type} [Divisors P] [Divisors P'] [Nonempty P] [Fintype ι]
 
 local notation "𝐀" => X'.self.all.rich H'
 
-theorem nef_rest (k : f.lines.Fits H H') (e) : k.ends - 2 • k.tip e ∈ (𝐀).nef := by
-  have unit : k.tip (e.1, true) + k.tip (e.1, false) - 2 • k.tip e ∈ (𝐀).nef := by
-    obtain ⟨i, b⟩ := e
-    refine (congrArg Grand.Limit.IsConvex ?_).mp (f.lines.convex_unit (bif b then -1 else 1) i)
-    rw [← k.tip_true_sub_tip_false]; ext p; cases b <;> simp <;> ring
-  rw [Lines.Fits.ends, Fintype.sum_prod_type, ← sum_erase_add _ _ (mem_univ e.1), Fintype.sum_bool, add_sub_assoc]
-  exact add_mem (sum_mem fun _ _ => sum_mem fun _ _ => f.lines.convex_pole _) unit
-
 theorem abs_chi_lines (k : f.lines.Fits H H') (nef : h ∈ (𝐀).nef) {t : ℚ} (pos : (0 : ℝ) ≤ t) (tips : ∀ e, Dom 𝐀 ((c : ℝ) • h) ((t : ℝ) • k.tip e)) (w : ι × Bool → ℤ) (s : Finset ι)
     {x y : ℝ} (l : x + #s * c ≤ y) (dom : Dom 𝐀 (x • h) a) :
     |E.obj.chi (a + ∑ i ∈ s, ∑ b, w (i, b) • (t : ℝ) • k.tip (i, b))| ≤ (∏ i ∈ s, (2 * |(w (i, true) + w (i, false) : ℝ)| + 1)) * (cost d' y * size h E) := by

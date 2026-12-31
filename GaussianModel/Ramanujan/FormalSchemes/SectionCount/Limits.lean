@@ -61,15 +61,6 @@ theorem reg_of_isGermOver (h : ∀ᶠ y in 𝓝 x, 𝔛.IsGermOver n y F) (N : �
   rw [sub_sub_sub_cancel_left] at this
   exact z ▸ MvPowerSeries.nat_le_order (mem_maximalIdeal_pow.1 (mem_nul_iff_slice_mem.1 this i))
 
-theorem exists_sum_on_chart {U : Opens 𝔛.Z} (c : 𝔛.IsChart U) (h : ∀ x ∈ U, 𝔛.IsGermOver n x F) (N : ℕ) : ∃ (s : Finset _) (f : _ → 𝔛.O U),
-    (∀ i, f i ∈ 𝔛.deg U n) ∧ ∀ y (h : y ∈ U), F y - ∑ i ∈ s, C (base k R i) * 𝔛.scalar R (𝔛.series h (f i)) ∈ idealWithCoefficients R (𝔛.idealAt y ^ N) := by
-  have r (x) (i : x ∈ U) := reg_of_isGermOver ((U.2.eventually_mem i).mono h) N
-  obtain ⟨s, v⟩ := eventually_expand (K := (U : Set 𝔛.Z)) r
-  choose f m e using fun i => 𝔛.exists_of_isGermMod c (N := N) fun x j => (r x j).1 i
-  refine ⟨s, f, m, fun y j => ?_⟩
-  simp only [← (scalar_comm ..).eq, ← smul_eq_scalar]
-  simpa [sub_smul] using sub_mem (v y j) (sum_mem (t := s) fun i _ => Submodule.smul_mem_smul (e i y j) (Submodule.mem_top (x := C (base k R i))))
-
 theorem isRow_iff : 𝒱.IsRow n F ↔ ∀ (N : ℕ) x, F ∈ rows 𝒱 (𝔛.idealAt ^ N) n x := by
   refine ⟨fun h N x => reg_of_isGermOver ((𝒱.move_mul x).mono fun y e => ?_) N, fun h x N => ?_⟩
   · exact ((h y).mul (.const (𝒱.move x y)⁻¹.val) (add_zero n)).congr (e.mono fun z e => by simp [twist, ← e, mul_assoc])

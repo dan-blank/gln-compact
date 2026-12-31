@@ -180,22 +180,12 @@ theorem norm_mul_directIntegral (h : u.Integrand b) (m : MeasurableSet V) : ‖u
 
 theorem norm_directIntegral (h : u.Integrand b) : ‖u.directIntegral₂ b‖ = ∫ t, ‖b t‖ ∂u.law := by simpa using h.norm_mul_directIntegral .univ
 
-theorem directIntegral_mem_of_isClosed (h : u.Integrand b) {S : AddSubgroup L} (cl : IsClosed (S : Set L)) (m : ∀ V t, u V * b t ∈ S) : u.directIntegral₂ b ∈ S :=
-  let ⟨s, p, r⟩ := h.exists_approx
-  cl.mem_of_tendsto (h.tendsto p) (.of_forall fun n => S.sum_mem ((s n).forall_mem_range.2 fun t => let ⟨_, e⟩ := r n t; by rw [← e]; exact m _ _))
-
-theorem commute (h : u.Integrand b) (V) : _root_.Commute (u V) (u.directIntegral₂ b) :=
-  let ⟨_, p, _⟩ := h.exists_approx
-  tendsto_nhds_unique ((h.tendsto p).const_mul _) (((h.tendsto p).mul_const _).congr fun n => (Riemann.commute (p.1 n) V).eq.symm)
-
 theorem map_directIntegral (h : u.Integrand b) (φ : L →ₒ E) : φ (u.directIntegral₂ b) = (u.image φ).directIntegral₂ fun t => φ (b t) :=
   ((h.image φ).hasDirectIntegral_iff.1 fun s V m => by simpa only [image_apply, ← map_sub, ← map_mul, φ.rank_map, law_image] using h.hasDirectIntegral_iff.2 rfl s V m).symm
 
 theorem smul_directIntegral (h : u.Integrand b) (g : Sym) : g • u.directIntegral₂ b = (g • u).directIntegral₂ (g • b) :=
   ((h.smul g).hasDirectIntegral_iff.1 fun s V m => by
     simpa only [smul_apply, Pi.smul_apply, ← smul_sub, ← smul_mul', rank_smul, law_smul] using h.hasDirectIntegral_iff.2 rfl s V m).symm
-
-theorem directIntegral_apart (h : u.Integrand b) (p : u ⫫ z) (q : b ⫫ z) : u.directIntegral₂ b ⫫ z := p.of₂ q fun g e f => by rw [h.smul_directIntegral, e, f]
 
 theorem directIntegral_map {f : T → U} {m : Measurable f} {b : U → L} (s : StronglyMeasurable b) (a : b ⫫ u) : (u.map f m).directIntegral₂ b = u.directIntegral₂ fun t => b (f t) := by
   have h : u.Integrand fun t => b (f t) := ⟨s.comp_measurable m, a.of (by simp +contextual [funext_iff])⟩
@@ -210,26 +200,5 @@ end Integrand
 theorem directIntegral_const (h : x ⫫ u) : (u.directIntegral₂ fun _ => x) = x := (integrand_const h).hasDirectIntegral_iff.1 (by simp [HasDirectIntegral])
 
 theorem HasDirectIntegral.eq (s : StronglyMeasurable b) (h : u.HasDirectIntegral b x) : u.directIntegral₂ b = x := HasDirectIntegral.unique s (Classical.epsilon_spec ⟨x, h⟩) h
-
-theorem directIntegral_indicator (m : MeasurableSet V) : u.directIntegral₂ (V.indicator 1) = u V := by
-  refine HasDirectIntegral.eq (stronglyMeasurable_one.indicator m) fun s A a => le_of_eq ?_
-  have k {B} (b : MeasurableSet B) : ‖u A * u B‖ = ∫ t in A, B.indicator 1 t ∂u.law := by
-    rw [integral_indicator_one b, u.mul a b, u.rank (a.inter b), measureReal_restrict_apply b, inter_comm]
-  by_cases h : s ∈ V
-  · rw [indicator_of_mem h, Pi.one_apply, ← neg_sub, ← u.compl m, mul_neg, norm_neg, k m.compl]
-    congr with t; by_cases t ∈ V <;> simp [*]
-  · rw [indicator_of_notMem h, sub_zero, k m]
-    congr with t; by_cases t ∈ V <;> simp [*]
-
-theorem directIntegral_step_eq_sum {ι : Type*} [Fintype ι] {f : T → ι} (m : ∀ i, MeasurableSet (f ⁻¹' {i})) {y : ι → L} (a : y ⫫ u) :
-    (u.directIntegral₂ fun t => y (f t)) = ∑ i, u (f ⁻¹' {i}) * y i := by
-  let s : SimpleFunc T ι := ⟨f, m, toFinite _⟩
-  have h : u.Integrand fun t => y (f t) := ⟨(s.map y).stronglyMeasurable, a.of (by simp +contextual [funext_iff])⟩
-  rw [tendsto_nhds_unique (h.tendsto (s := fun _ => s.map y) ⟨fun _ _ => a.apply _, fun _ => tendsto_const_nhds⟩) tendsto_const_nhds]
-  refine eq_of_fibres (u := u) s fun t V v (e : ∀ r ∈ V, f r = f t) => ?_
-  rw [Riemann.mul_sum (s := s.map y) v fun r l => congrArg y (e r l), Finset.mul_sum, Fintype.sum_eq_single (f t)]
-  · rw [← mul_assoc, u.mul v (m _), inter_eq_left.2 (show V ⊆ f ⁻¹' {f t} from e)]
-  · intro i n
-    rw [← mul_assoc, u.mul v (m _), show V ∩ f ⁻¹' {i} = ∅ by ext; simp; grind]; simp
 
 end GaussianFoundations.Laurent.Label

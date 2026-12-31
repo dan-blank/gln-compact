@@ -121,42 +121,4 @@ theorem Pairing.exists_wild (P : Pairing k R B N) : ∃ (W : Wild k R) (φ : N �
   obtain ⟨W, φ, ψ, a, b, -⟩ := GaussianCohomology.exists_wild P ρ (e ▸ one_pos)
   exact ⟨W, φ, ψ, a, b⟩
 
-theorem Neumann.exists_amalgam₂ (φ : A →ₐ[k] R) (ψ : A →ₐ[k] N) (h : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : Matrix κ ι A), mrank (b.map φ) = mrank (b.map ψ)) :
-    ∃ (M : NeumannAlg k) (f : R →ₐ[k] M) (g : N →ₐ[k] M), ∀ a, f (φ a) = g (ψ a) := by
-  obtain ⟨C, X, ρ, a⟩ := exists_action k R
-  obtain ⟨D, Y, σ, b⟩ := exists_action k N
-  obtain ⟨g, τ, t⟩ := exists_genericMap (ρ.comp φ).toRingHom (σ.comp ψ).toRingHom k (ρ.comp φ).commutes (σ.comp ψ).commutes
-  have := t.isIso fun m => (rank_mat_neumann ρ.toRingHom (m.map φ)).trans (by rw [a, h, ← b]; exact (rank_mat_neumann σ.toRingHom _).symm)
-  let c : End (g.J.obj X) →ₐ[k] End (g.J'.obj Y) := .ofLinearMap (Linear.homCongr k (asIso τ) (asIso τ)).toLinearMap 
-    (show (inv τ ≫ 𝟙 _) ≫ τ = 𝟙 _ by simp) fun (x y : _ ⟶ _) => show (inv τ ≫ y ≫ x) ≫ τ = ((inv τ ≫ y) ≫ τ) ≫ (inv τ ≫ x) ≫ τ by simp
-  let u := c.comp ((mapEndAlg k g.J.toFunctor X).comp ρ)
-  let v := (mapEndAlg k g.J'.toFunctor Y).comp σ
-  let π := FreeAlgebra.lift k (Sum.elim u v)
-  have : Small.{0} π.range := small_of_surjective π.rangeRestrict_surjective
-  have m (o) : Sum.elim u v o ∈ π.range := ⟨FreeAlgebra.ι k o, FreeAlgebra.lift_ι_apply ..⟩
-  obtain ⟨M, χ, -⟩ := exists_neumann (π.range.val.comp (Shrink.algEquiv.{0} k π.range).toAlgHom) (by simp [len_obj g.J'.toFunctor, b])
-  let χ := χ.comp (Shrink.algEquiv.{0} k π.range).symm.toAlgHom
-  exact ⟨M, χ.comp (u.codRestrict _ fun x => m (.inl x)), χ.comp (v.codRestrict _ fun x => m (.inr x)), fun x => congrArg χ (Subtype.ext
-    ((Category.assoc ..).trans ((IsIso.inv_comp_eq τ).2 (t.comm x))))⟩
-
-theorem Neumann.exists_amalgam {I : Type} (N : I → NeumannAlg k) (φ : ∀ i, A →ₐ[k] N i)
-    (h : ∀ (i j) {ι κ : Type} [Fintype ι] [Fintype κ] (b : Matrix κ ι A), mrank (b.map (φ i)) = mrank (b.map (φ j))) :
-    ∃ (M : NeumannAlg k) (ψ : ∀ i, N i →ₐ[k] M), ∀ i j a, ψ i (φ i a) = ψ j (φ j a) := by
-  classical
-  rcases isEmpty_or_nonempty I with _ | ⟨⟨o⟩⟩
-  · let _ := trivialNorm k; have := of_divisionRing k; exact ⟨.of k, isEmptyElim, isEmptyElim⟩
-  have stage (s : Finset I) : ∃ (M : NeumannAlg k) (f : N o →ₐ[k] M), ∀ i ∈ s, ∃ g : N i →ₐ[k] M, ∀ a, g (φ i a) = f (φ o a) := by
-    induction s using Finset.induction with
-    | empty => exact ⟨N o, .id .., by simp⟩
-    | insert i s _ ih =>
-      obtain ⟨M, f, ih⟩ := ih
-      obtain ⟨E, u, v, e⟩ := exists_amalgam₂ (φ i) (f.comp (φ o)) fun b => (h i o b).trans (mrank_map _ f).symm
-      exact ⟨E, v.comp f, (Finset.forall_mem_insert ..).2 ⟨⟨u, e⟩, fun j m => let ⟨g, e⟩ := ih j m; ⟨v.comp g, fun a => congrArg v (e a)⟩⟩⟩
-  choose M f g e using stage
-  let U : Ultrafilter (Finset I) := .of atTop
-  have key (i) {x y : ∀ s, M s} (h : ∀ s, i ∈ s → x s = y s) : Ultra.mk U x = Ultra.mk U y :=
-    Ultra.mk_congr U (Ultrafilter.of_le _ ((eventually_ge_atTop {i}).mono (by simpa using h)))
-  refine ⟨.of (Ultra U fun s => M s), fun i => .ofLinearMap ((Ultra.alg U k).toLinearMap ∘ₗ .pi fun s => if m : i ∈ s then (g s i m).toLinearMap else 0)
-    ((key i ?_).trans (map_one _)) fun x y => (key i ?_).trans (map_mul ..), fun i j a => (key i (y := fun s => f s (φ o a)) ?_).trans (key j ?_)⟩ <;> simp +contextual [e]
-
 end GaussianCohomology

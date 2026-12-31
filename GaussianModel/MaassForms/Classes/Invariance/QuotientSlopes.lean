@@ -94,26 +94,4 @@ theorem isEven {D t η} (n : Bdl N) (h : IsEven N A D t η) : IsEven (ψ N) (ψ 
 
 end Stretches
 
-theorem excess_le_of_slopes {μ} (n : Neutral N) (h : IsSubbundlePair A N) (z : h0 ⊥ A μ ≤ 0) (y : Neutral Y) (y' : Neutral Y') (k : Neutral K) (l : K ≤ N ⊓ Y)
-    {S : Set Site} (a : On S A) (o : On S N) (b : On Sᶜ Y) (b' : On Sᶜ Y') (w) :
-    μ * exc K Y' ≤ (w + μ) * exc K (A ⊔ Y') + h0 A N (-w) * exc Y Y' := by
-  have u : Neutral (Y ⊔ Y') := Class.sup _ y y'
-  have q : IsSubbundlePair Y' (Y ⊔ Y') := ⟨y'.1, u.1, le_sup_right⟩
-  have P := adds_sup_inf ⟨Class.bot _, h.1, bot_le⟩ q (by sites)
-  have Q := adds_sup_inf h q (by sites)
-  have e : exc (K ⊔ Y') (Y' ⊔ A ⊓ (Y ⊔ Y')) = exc K (A ⊔ Y') := by
-    rw [← sup_inf_assoc_of_le _ q.3, excess_eq_rank_sub_rank_inf₂, inf_left_comm, inf_of_le_left (sup_le_sup_right (l.trans inf_le_right) _), inf_comm, ← excess_eq_rank_sub_rank_inf₂]
-    simp [exc, sup_comm, sup_left_comm, sup_assoc]
-  simp only [bot_inf_eq, sup_bot_eq] at P
-  generalize Y' ⊔ A ⊓ (Y ⊔ Y') = Z at *
-  have k : Neutral (K ⊔ Y') := Class.sup _ k y'
-  have p := le_h0 P.isSubbundlePair_tensor (Class.inf _ k.1 P.isSubbundlePair_tensor.2) (le_inf le_sup_right P.isSubbundlePair_tensor.3) inf_le_right μ
-  have q := le_h0 Q.isSubbundlePair_tensor (Class.sup _ k.1 P.isSubbundlePair_tensor.2) le_sup_right
-    (sup_le (sup_le (le_sup_of_le_right (l.trans (inf_le_inf_left _ le_sup_left))) le_sup_left) Q.isSubbundlePair_tensor.3) (-w)
-  rw [(P.alike_left y' u).h0_eq, z.antisymm (h0_nonneg P.1 _)] at p; rw [(Q.alike_left y' u).h0_eq] at q
-  have := ht_sup_add_inf k.1 P.isSubbundlePair_tensor.2
-  have m := excess_eq_rank_sub_rank_inf₂ (K ⊔ Y') Z
-  rw [← e]; simp only [exc] at m ⊢
-  linear_combination p + q + this + k.2 - y'.2 - μ * m
-
 end Maass.Invariance

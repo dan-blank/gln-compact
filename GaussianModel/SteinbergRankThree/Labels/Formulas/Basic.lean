@@ -105,8 +105,6 @@ theorem Within.on_onSpace (h : F.Within S) : On (S ∪ R.sites) (F.onSpace R μ)
   · in_class
 
 @[simp] theorem sites_const (X : K.Sub κ) : (const P X).chart.sites = ∅ := rfl
-theorem within_const {X : K.Sub κ} (h : On S X) : (const P X).Within S := ⟨by simp, Class.comap _ h⟩
-
 theorem eval_const (X : K.Sub κ) (A) : (const P X).expr.eval (.id _) A = X := by
   have {ι : Type} [Finite ι] (Y : K.Sub ι) : (X.comap .snd).relImage Y = X := by
     ext; simp only [mem_relImage, rel_comap_snd]; exact ⟨fun ⟨_, _, h⟩ => h, fun h => ⟨0, zero_mem _, h⟩⟩
@@ -128,9 +126,6 @@ theorem eval_relImage {X : K.Sub (κ ⊕ κ')} (h : On _ X) (A) : (F.relImage h)
 theorem onSpace_relImage {X : K.Sub (κ ⊕ κ')} (h : On _ X) (d : Disjoint R.sites F.chart.sites) :
     (F.relImage h).onSpace R μ = X.relImage (F.onSpace R μ) := by
   rw [onSpace.eq_1 F, dite_eq_left d]; exact (dite_eq_left d).trans (eval_relImage ..)
-
-theorem jets_relImage {X : K.Sub (κ ⊕ κ')} (h : On _ X) (d : Disjoint J.sites F.chart.sites) : (F.relImage h).jets J z = X.relImage (F.jets J z) :=
-  onSpace_relImage h d
 
 @[simp] theorem sites_map (f : Mat κ κ') : (F.map f).chart.sites = F.chart.sites := rfl
 theorem Within.map (w : F.Within S) (f : Mat κ κ') : (F.map f).Within S := w.relImage _ (Class.relOfMat _)
@@ -201,8 +196,6 @@ theorem onSpace_move {g : Equiv.Perm Site} (f : ∀ s ∈ R.sites, g s = s) : (F
         simp [m, this]
     rw [dite_eq_left d, dite_eq_left (k.2 d), ← eval_move, this]; rfl
   · rw [dite_eq_right d, dite_eq_right (mt k.1 d)]; simp
-
-theorem jets_move {g : Equiv.Perm Site} (f : ∀ s ∈ J.sites, g s = s) : (F.move g).jets J z = perm g (F.jets J z) := onSpace_move f
 
 @[simp] theorem sites_comp (h : IsProjection φ) : (F.comp h).chart.sites = F.chart.sites := rfl
 theorem Within.comp (w : F.Within S) (h : IsProjection φ) : (F.comp h).Within S := ⟨w.chart, w.expr⟩

@@ -84,23 +84,17 @@ theorem h0_nonneg (A : Ω.Sub ι) (w) : 0 ≤ v.h0 A w := Roch.h0m_empty v A ▸
 theorem h0_of_nonpos (A : Ω.Sub ι) (h : w ≤ 0) : v.h0 A w = 0 := Roch.h0m_empty v A ▸ Roch.h0m_of_nonpos v ∅ A h
 @[simp] theorem h0_perm (g) (A : Ω.Sub ι) : v.h0 (perm g A) = v.h0 A := by simpa [Roch.h0m_empty] using Roch.h0m_perm v g ∅ A
 theorem h0_const (c : v.const X) (w) : v.h0 X w = max w 0 * rk X := Roch.h0_const v c w
-theorem monotone_h0 (a : v.field A) : Monotone (v.h0 A) := Roch.h0m_empty v A ▸ fun _ _ => Roch.h0m_mono v marking_empty le_rfl le_rfl
 theorem convexOn_h0 (a : v.field A) : ConvexOn ℝ .univ (v.h0 A) := Roch.h0m_empty v A ▸ Roch.convexOn_h0m v marking_empty a
 theorem h0_le_add (a : v.field A) (l : w ≤ w') : v.h0 A w' ≤ v.h0 A w + (w' - w) * rk A := Roch.h0m_empty v A ▸ Roch.h0m_le_add v marking_empty a l
 theorem h0_mono (a : v.field A) (b : v.field B) (l : A ≤ B) (w) : v.h0 A w ≤ v.h0 B w := by
   simpa only [Roch.h0m_empty] using Roch.h0m_mono v marking_empty le_rfl l le_rfl
 theorem h0_sup_inf (a : v.field A) (b : v.field B) (w) : v.h0 A w + v.h0 B w ≤ v.h0 (A ⊔ B) w + v.h0 (A ⊓ B) w := by
   simpa only [Roch.h0m_empty] using Roch.h0m_sup_inf v marking_empty A B w
-theorem h0_exact (a : v.field A) (f : Mat ι κ) (w) : v.h0 A w ≤ v.h0 (A ⊓ ker f) w + v.h0 (A.map f) w := Roch.h0_exact v A f w
 theorem h0_prod {B : Ω.Sub κ} (a : v.field A) (b : v.field B) (w) : v.h0 (A.prod B) w = v.h0 A w + v.h0 B w := Roch.h0_prod v A B w
 theorem h0_inf_pow {Q : Ω.Sub Unit} (a : v.field A) (c : v.const Q) (i : Indep A Q) (w) : v.h0 (A ⊓ Q.pow ι) w = rk Q * v.h0 A w := by
   obtain ⟨T, m, rfl, a, q⟩ := Roch.exists_dom v A Q w
   apply mul_left_cancel₀ T.unit_pos.ne'
   rw [← Roch.rk_Γ v m (by in_class), Roch.Γ_inf_const v m a (by in_class) (by in_class), rk_inf_pow (Roch.indep_Γ v i q), Roch.rk_Γ v m a]; ring
-theorem h0_tens_const {Y : Ω.Sub κ} (a : v.field A) (c : v.const Y) (i : Indep A Y) (w) : v.h0 (A.tens Y) w = rk Y * v.h0 A w := by
-  obtain ⟨T, m, rfl, a, q⟩ := Roch.exists_dom v A Y w
-  apply mul_left_cancel₀ T.unit_pos.ne'
-  rw [← Roch.rk_Γ v m (by in_class), Roch.Γ_tens v m a c i q, rk_tens (Roch.indep_Γ v i q), Roch.rk_Γ v m a]; ring
 theorem h0_le_add_of_excess_le (a : v.field A) (w) (p : 0 < ε) : ∃ δ > 0, ∀ B, v.field B → exc B A ≤ δ → v.h0 B w ≤ v.h0 A w + ε :=
   (Roch.markedH0_le_add_of_excess v marking_empty A w p).imp fun _ => .imp_right fun h B _ => by simpa only [Roch.h0m_empty] using h B
 
@@ -161,11 +155,4 @@ theorem step_le_of_h0 (a : v.field A) (x : v.field X) (l : X ≤ A) (h : v.h0 A 
   rw [step]; exact sInf_le ⟨x, l, (v.h0_mono x a l w).antisymm h⟩
 theorem tendsto_step (a : v.Subbundle₃ A) : Tendsto (v.step A) atTop (𝓝 A) :=
   Roch.stepm_empty v A ▸ Roch.tendsto_stepm v marking_empty a.1 (Roch.h0m_empty v A ▸ a.2)
-theorem tendsto_ht_step (a : v.Subbundle₃ A) : Tendsto (fun w => v.ht (v.step A w)) atTop (𝓝 (v.ht A)) := by
-  refine tendsto_order.2 ⟨fun h l => ?_, fun h l => .of_forall fun w => lt_of_le_of_lt ?_ l⟩
-  · exact ((v.tendsto_step a).eventually ((v.isClosed_ht_le h).compl_mem_nhds fun k => k.2.not_gt l)).mono fun w k => not_le.1 fun l => k ⟨v.subbundle_step a.1 w, l⟩
-  obtain p | p := le_total w 0
-  · nlinarith [v.h0_eq_step a.1 w, v.h0_nonneg A w, v.ht_nonneg a, rk_nonneg (v.step A w)]
-  · nlinarith [v.h0_eq_step a.1 w, v.le_ht a w, rk_mono (v.step_le a.1 w)]
-
 end Maass.Curve.Var

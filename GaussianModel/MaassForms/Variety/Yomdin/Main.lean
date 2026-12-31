@@ -90,17 +90,5 @@ theorem Absorbed.even (h : 𝓕.Absorbed X κ) (p : ∀ n, 0 < κ n) (x : 𝓕.E
   have l0 := Finset.prod_nonneg fun i _ => x.nonneg i
   hullIn_eq x.over p l0 l fun _ s => h.hullIn_le p x.over s (fun _ => x.sub s) le_rfl l l0
 
-theorem Absorbed.even_box [DecidableEq ι] (h : 𝓕.Absorbed X κ) (p : ∀ n, 0 < κ n) (x : 𝓕.Even X a) :
-    ∃ (V : ∀ n, ι → Sys (Ω n)) (t : I → ι → ℝ), (∀ n i, 0 < t n i) ∧
-      (∀ ε > 0, ∀ᶠ n in 𝓕.𝒰, Height.IsBox (𝓕.term n).height (V n) (fun i => t n i * 𝓕.unit n) (ε * 𝓕.unit n) ε) ∧
-      ∀ (s : Finset ι) (Λ : ℝ), ∏ i ∈ sᶜ, a i ≤ Λ → 𝓕.hullIn (fun n => X n * ∏ i ∈ s, V n i) (fun n => κ n * ∏ i ∈ s, t n i) Λ =
-        𝓕.hullIn (fun n => X n * ∏ i ∈ s, V n i) (fun n => κ n * ∏ i ∈ s, t n i) (∏ i ∈ sᶜ, a i) := by
-  obtain ⟨V, t, v, f⟩ := (absorbed_iff x.over p).1 h
-  refine ⟨V, t, v.pos, v.box, fun s Λ l => ?_⟩
-  have l0 := Finset.prod_nonneg (s := sᶜ) fun i _ => x.nonneg i
-  have w := v.axes s
-  exact hullIn_eq (w.mul x.over) (w.unit p) l0 l fun σ σ0 => Flat.hullIn_le (by simpa only [mul_assoc, Finset.prod_mul_prod_compl]) (v.axes sᶜ)
-    (w.mul x.over) (w.unit p) σ0 (fun K k i m => v.tilt_sub x (Finset.mem_compl.1 m) σ0 k) l0 le_rfl l
-
 end
 end Maass.Varieties

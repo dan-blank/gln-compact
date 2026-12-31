@@ -286,11 +286,4 @@ theorem Input.Built.alike {τ} (pν : 0 < ν) (pT : 0 ≤ p.T) (pos : 0 ≤ a) (
   simp only [m, m', ↓reduceIte]
   exact (F.defect B pos (mem m) (mem m') (is t m b) (is t' m' b) _ me i near gu gu' gr gr' h₁ h₂ h₃ h₄ h₅ h₆ h₇).trans (add_le_add le le_rfl)
 
-variable (c X) in
-theorem hasSheets : HasSheets c X := fun m T a w τ δ pT pa pw pδ => by
-  obtain ⟨K, η, pη, h⟩ := exists_plan (c := c) ⟨m, 0, ∅, {a}, T, w, max T (τ + a), δ / 4, ∅⟩ ⟨pT, le_max_left ..⟩ (by simp) (by simpa) pw (by positivity) bot_le Set.finite_empty nofun one_pos
-  refine ⟨K, η, pη, fun 𝓐 => ?_⟩
-  obtain ⟨_, _, _, s, ν, pν, -, h⟩ := h 𝓐
-  obtain ⟨Y⟩ := h 1 one_pos
-  exact ⟨ν, pν, fun _ _ E D j => ⟨_, _, Input.Built.alike (Y := Y) (D := D) (Classical.arbitrary _) pν pT pa (by simp) le_rfl (le_max_right ..) (by positivity) (by dsimp only; linarith) j 1⟩⟩
 end FormsAsCovers.Summit.Robustness.Middle

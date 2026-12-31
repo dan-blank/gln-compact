@@ -11,7 +11,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {ι κ μ : Type} [Finite ι] [Fin
 @[simp] theorem rkMod_inf_ball (θ : ℝ) (M : K.Mod ι) : rkMod θ (M ⊓ ball 0) = rkMod θ M := by simp [rkMod]
 @[simp] theorem rkMod_move (θ g) (M : K.Mod ι) : rkMod θ (move g M) = rkMod θ M := by rw [rkMod, rkMod, ← len_move g (M ⊓ _)]; simp [-len_move]
 theorem rkMod_nonneg (M : K.Mod ι) (h : 0 ≤ θ := by positivity) : 0 ≤ rkMod θ M := div_nonneg (len_nonneg ..) h
-theorem rkMod_sub (X : K.Sub ι) (h : 0 < θ := by positivity) : rkMod θ (sub X) = rk X := by rw [← rk_fibMod _]; simp
 theorem rkMod_lat (X : K.Sub ι) (h : 0 < θ := by positivity) : rkMod θ (lat X) = rk X := by rw [← rk_fibMod _]; simp
 
 theorem rkMod_mono (l : θ ≤ θ') (m : M ≤ N) (h : 0 < θ := by positivity) : rkMod θ M ≤ rkMod θ' N :=
@@ -116,9 +115,6 @@ theorem excMod_mono (l : θ ≤ θ') (h : 0 < θ := by positivity) : excMod θ X
 
 @[gcongr] theorem excMod_le_excMod {W X Y Z : K.Sub ι} (h : 0 < θ) (l : θ ≤ θ') (a : W ≤ Y) (b : Z ≤ X) : excMod θ W X ≤ excMod θ' Y Z :=
   le_trans (by unfold excMod; gcongr <;> within) (excMod_mono Y Z l)
-
-theorem mul_sub_excMod_le (l : θ ≤ θ') (h : 0 < θ := by positivity) : θ * (exc X Y - excMod θ X Y) ≤ θ' * (exc X Y - excMod θ' X Y) := by
-  simpa [excMod_eq_test X Y h, excMod_eq_test X Y (h.trans_le l), exc, ← Lin.Sub.sup_eq_map] using mul_sub_test_le (.fst + .snd) (X.prod Y) l
 
 theorem tendsto_excMod_zero : Tendsto (excMod · X Y) (𝓝[>] 0) (𝓝 (exc (red X) (red Y))) :=
   .congr' (eventually_nhdsWithin_of_forall fun _ h => (excMod_eq_test X Y h).symm)

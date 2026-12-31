@@ -31,19 +31,9 @@ theorem le_terms (Y : L) : Y ≤ G (G.terms Y) := by
 theorem le_of_terms (h : G.terms Y ⊆ s) : Y ≤ G s := (G.le_terms Y).trans (G.mono h)
 theorem terms_subset_iff (h : IsClosed s) : G.terms Y ⊆ s ↔ Y ≤ G s :=
   ⟨G.le_of_terms, fun l _ m => by_contra fun n => m sᶜ h.isOpen_compl n (by simpa)⟩
-theorem terms_subset_closure (h : Y ≤ G s) : G.terms Y ⊆ closure s :=
-  (G.terms_subset_iff isClosed_closure).2 (h.trans (G.mono subset_closure))
 theorem terms_nonempty : (G.terms Y).Nonempty ↔ Y ≠ ⊥ := by
   rw [nonempty_iff_ne_empty, Ne, ← subset_empty_iff, G.terms_subset_iff isClosed_empty, G.empty, le_bot_iff]
 @[gcongr] theorem terms_mono (h : Y ≤ Z) : G.terms Y ⊆ G.terms Z := fun _ k u o m l => k u o m (h.trans l)
-theorem terms_sup (Y Z : L) : G.terms (Y ⊔ Z) = G.terms Y ∪ G.terms Z :=
-  ((G.terms_subset_iff ((G.isClosed_terms Y).union (G.isClosed_terms Z))).2
-    (G.union _ _ ▸ sup_le_sup (G.le_terms Y) (G.le_terms Z))).antisymm (union_subset (G.terms_mono le_sup_left) (G.terms_mono le_sup_right))
-theorem terms_span_subset (T : Set Λ) (K Y : L) (d : Disjoint S T := by legs) : G.terms (span T K Y) ⊆ G.terms Y :=
-  (G.terms_subset_iff (G.isClosed_terms Y)).2 (span_le (le_sup_of_le_left (G.le_terms Y)))
-theorem terms_span (T : Set Λ) (Y : L) (d : Disjoint S T := by legs) : G.terms (span T ⊥ Y) = G.terms Y :=
-  (G.terms_span_subset T ⊥ Y d).antisymm (G.terms_mono (le_span T Y))
-
 structure Maps (f : E → F) (H : Grading L T F) : Prop where
   continuous : Continuous f
   preimage ⦃s : Set F⦄ : MeasurableSet s → G (f ⁻¹' s) = H s
@@ -101,27 +91,9 @@ variable {G H} {d : Disjoint S T}
 theorem prod_μ : (G.prod H d).μ = G.μ.prod H.μ := (G.exists_prod H d).choose_spec.1
 theorem maps_fst : (G.prod H d).Maps Prod.fst G := (G.exists_prod H d).choose_spec.2.1
 theorem maps_snd : (G.prod H d).Maps Prod.snd H := (G.exists_prod H d).choose_spec.2.2
-theorem maps_id : G.Maps id G := ⟨continuous_id, fun _ _ => rfl⟩
 theorem prod_prod (s : Set E) (t : Set F) (hs : MeasurableSet s := by borel) (ht : MeasurableSet t := by borel) :
     G.prod H d (s ×ˢ t) = G s ⊓ H t := by
   rw [Set.prod_eq, Grading.inter _ _ _ (measurable_snd ht), maps_fst.2 hs, maps_snd.2 ht]
-theorem prod_open {s : Set (E × F)} (h : IsOpen s) :
-    G.prod H d s = ⨆ (a) (b) (_ : IsOpen a) (_ : IsOpen b) (_ : a ×ˢ b ⊆ s), G a ⊓ H b := by
-  refine le_antisymm (le_of_nhds _ fun p m => ?_) (iSup₂_le fun a b => iSup₂_le fun _ _ => iSup_le fun l =>
-    (prod_prod a b).ge.trans ((G.prod H d).mono l))
-  obtain ⟨a, b, o, o', m, m', l⟩ := isOpen_prod_iff.1 h p.1 p.2 m
-  exact ⟨a ×ˢ b, mem_nhdsWithin_of_mem_nhds ((o.prod o').mem_nhds ⟨m, m'⟩),
-    le_iSup₂_of_le a b (le_iSup₂_of_le o o' (le_iSup_of_le l (prod_prod a b).le))⟩
-theorem terms_prod (U : Set Λ) (l : S ⊆ U := by legs) (m : Disjoint U T := by legs) (hY : Lies U Y := by legs)
-    (hZ : Lies Uᶜ Z := by legs) : (G.prod H d).terms (Y ⊓ Z) = G.terms Y ×ˢ H.terms Z := by
-  have a := G.isClosed_terms Y
-  have b := H.isClosed_terms Z
-  refine ((terms_subset_iff _ (a.prod b)).2 ((inf_le_inf (G.le_terms Y) (H.le_terms Z)).trans (prod_prod _ _).ge)).antisymm
-    fun p h u o k n => ?_
-  obtain ⟨a, b, o, o', k, k', e⟩ := isOpen_prod_iff.1 o p.1 p.2 k
-  have := n.trans ((G.prod H d).mono (show uᶜ ⊆ Prod.fst ⁻¹' aᶜ ∪ Prod.snd ⁻¹' bᶜ from fun p h => not_and_or.1 fun k => h (e k)))
-  rw [Grading.union, maps_fst.2 o.measurableSet.compl, maps_snd.2 o'.measurableSet.compl, Exact.inf_le_sup_iff U] at this
-  exact this.elim (h.1 a o k) (h.2 b o' k')
 end
 
 namespace Maps

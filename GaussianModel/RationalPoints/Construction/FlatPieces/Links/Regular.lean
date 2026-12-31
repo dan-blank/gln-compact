@@ -246,12 +246,6 @@ theorem rk_bonds_sub : rk (s.bonds π r) - rk (s.dropped π r ⊓ s.bonds π r) 
   simp only [rk_bond, chance, Option.elim', show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, ite_self, prod_ite, bondSet, mem_compl]
   simp; ring
 
-theorem regular_weight : (s.regular k ρ).weight π =
-    if π ∈ ρ.fits then rk (s.h.H π) * (Nat.card s.ι * ∏ a, if a ∈ ρ.left then chance b a.1 else 1 - chance b a.1) else 0 := by
-  rw [RegularFamily.weight, regular_K, regular_K', ← s.rk_bonds_sub π]; split
-  · rw [(On.indep (s.off_bonds ..) (s.on_H π) disjoint_compl_left).rk_inf, (On.indep (s.off_dropped ..) (s.on_H π) disjoint_compl_left).rk_inf]; ring
-  · simp
-
 variable [c.C.toClass.HasScalars k]
 
 theorem binomial : ∀ᶠ p in general (s.Pt k), s.Binomial (s.lines p) := Filter.eventually_all.2 fun π => Filter.eventually_all.2 fun r => by
@@ -264,9 +258,6 @@ theorem binomial : ∀ᶠ p in general (s.Pt k), s.Binomial (s.lines p) := Filte
   rw [u, v] at one le
   rw [← a, ← b, e, f, ← s.rk_bonds_sub π, word_eq, rest_eq, sup_comm, p.rk_sup (b' := s.lineRest k π _) (s.indep_lineWord ..) (i _) (i _) inf_le_right le, p.rk_eq (s.indep_lineWord ..), one]
   ring
-
-theorem weight_eq : ∀ᶠ p in general (s.Pt k), ∀ ρ π, (s.fibre (s.lines p)).weight π ρ = (s.regular k ρ).weight π :=
-  (s.binomial k).mono fun _ h ρ π => by rw [regular_weight, Fibre.weight, h]
 
 end Setup
 end GaussianFoundations.Points.Construction.GaussianMixingBounds

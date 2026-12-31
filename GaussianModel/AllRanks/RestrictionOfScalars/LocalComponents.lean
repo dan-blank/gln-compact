@@ -94,10 +94,6 @@ theorem norm_ev_adeleCoordEquiv (good : ¬p ∣ latticeDenominator n) : (∀ a, 
   · simpa [e, one] using mem_Zhat_iff.1 (latticeDenominator_adeleCoordEquiv (x := adeleInclusion n (0, 𝔸.single p 1) * x) (fun w => by
       by_cases m : ↑p ∈ w.asIdeal <;> simp [ev_adeleInclusion_single, m, h]) a) p
 
-theorem norm_fieldBasis (good : ¬p ∣ latticeDenominator n) (m : ↑p ∈ w.asIdeal) (b) : ‖evF w (algebraMap (Fld n) _ (fieldBasis n b))‖ ≤ 1 :=
-  (norm_ev_adeleCoordEquiv good).1 (fun a => by
-    rw [show adeleCoordEquiv n (algebraMap _ _ (fieldBasis n b)) = _ from (Restriction.adele n).repr_basis b, Pi.single_apply]; split_ifs <;> simp) w m
-
 variable (n) in
 theorem forall_restrictionIndexEquiv {P : Fin n → Prop} : (∀ i, P i) ↔ ∀ i a, P (restrictionIndexEquiv n (i, a)) := (restrictionIndexEquiv n).surjective.forall.trans Prod.forall
 
@@ -111,25 +107,9 @@ theorem norm_ev_adelicCoordinates (good : ¬p ∣ latticeDenominator n) : (∀ i
   simp only [forall_restrictionIndexEquiv n, adelicCoordinates_restrictionIndexEquiv, norm_ev_adeleCoordEquiv good]
 theorem adelicCoordinates_mem_lattice (h : ∀ j, u j ∈ integral (Fld n)) : finite (adelicCoordinates n u) ∈ lattice (Fin n) (latticeDenominator n : ℚ)⁻¹ :=
   mem_lattice.2 fun i => (mem_multiples_inv (latticeDenominator_ne_zero n)).2 (by rw [finite_apply, adelicCoordinates_apply]; exact latticeDenominator_adeleCoordEquiv (h _) _)
-theorem mem_integral_of_adelicCoordinates (h : finite (adelicCoordinates n u) ∈ lattice (Fin n) (latticeDenominator n)) (j) : u j ∈ integral (Fld n) :=
-  mem_integral_of_adeleCoordEquiv fun a => by simpa using mem_lattice.1 h (restrictionIndexEquiv n (j, a))
-
 theorem ev_resMat_eq : (∀ i j, ev p (resMat n A i j).2 = ev p (resMat n B i j).2) ↔ ∀ i j w, ↑p ∈ w.asIdeal → evF w (A i j) = evF w (B i j) := by
   simp only [forall_restrictionIndexEquiv n, resMat_restrictionIndexEquiv]
   exact ⟨fun h i j => ev_adeleCoordEquiv_eq.1 fun a => by simpa using h i a j 0, fun h i a j b => ev_adeleCoordEquiv_eq.2 (fun w m => by rw [map_mul, map_mul, h i j w m]) a⟩
-
-theorem norm_ev_resMat (good : ¬p ∣ latticeDenominator n) : (∀ i j, ‖ev p (resMat n A i j).2‖ ≤ 1) ↔ ∀ i j w, ↑p ∈ w.asIdeal → ‖evF w (A i j)‖ ≤ 1 := by
-  simp only [forall_restrictionIndexEquiv n, resMat_restrictionIndexEquiv]
-  exact ⟨fun h i j => (norm_ev_adeleCoordEquiv good).1 fun a => by simpa using h i a j 0, fun h i a j b => (norm_ev_adeleCoordEquiv good).2 (fun w m => by
-    rw [map_mul, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (h i j w m)).trans (norm_fieldBasis good m b)) a⟩
-
-theorem latticeDenominator_resMat (h : ∀ i j, A i j ∈ integral (Fld n)) : ∀ i j, latticeDenominator n ^ 2 * (resMat n A i j).2 ∈ Zhat := by
-  simp only [forall_restrictionIndexEquiv n, resMat_restrictionIndexEquiv]
-  intro i a j b
-  have m : latticeDenominator n * algebraMap (Fld n) (Adele (Fld n)) (fieldBasis n b) ∈ integral (Fld n) := fun w => by
-    simpa only [map_mul, map_natCast, GaussianFoundations.Ideles.ev_algebraMap] using Restrict.isIntegral_iff.1 (latticeDenominator_basis n b) w
-  have := latticeDenominator_adeleCoordEquiv (mul_mem (h i j) m) a
-  rwa [mul_left_comm, adeleCoordEquiv_nat_mul, ← mul_assoc, ← sq] at this
 
 theorem ev_restrictScalarsGL_eq : GeneralLinearGroup.map (ev p) (finiteGL (resGL n g)) = .map (ev p) (finiteGL (resGL n h)) ↔ ∀ w, ↑p ∈ w.asIdeal → comp w g = comp w h := by
   have := ev_resMat_eq (p := p) (A := g.1) (B := h.1)

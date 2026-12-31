@@ -125,8 +125,6 @@ def group : Subgroup p.symmetries := (H.action p.zone).fixing (square (.of C.cov
 
 theorem mem_group {g} : g ∈ p.group H C ↔ ∀ b, C.Fixed (cond b g.1.1 g.1.2).1 := fixes_iff H (g := g.1)
 
-theorem group_anti (l : ∀ z, D.q z = 1 → C.q z = 1) : p.group H D ≤ p.group H C := fun _ m => (p.mem_group H).2 fun b => ((p.mem_group H).1 m b).imp fun _ h => ⟨h.1, l _ h.2⟩
-
 theorem isClosed_group : IsClosed (p.group H C : Set p.symmetries) := (H.action p.zone).isClosed_fixing _
 
 theorem graph_smul {g} (m : g ∈ p.group H C) (σ) : C.q (p.graph (g • σ)) = C.q (p.graph σ) := by
@@ -148,8 +146,6 @@ theorem fixedBy_above {Ψ : _ → ℝ} (level : p.ψ = Ψ ∘ C.q) {A : CoverFie
   · obtain ⟨x, e⟩ : ∃ x : flow Λ, x.1 = (toCover W).hom u⁻¹ := ⟨⟨_, m⟩, rfl⟩
     rw [← e, padded_of]; exact (padded_of (z false * x * (z true)⁻¹)).trans (by simp [level, one])
   rw [padded_off m, padded_off (by rwa [mul_mem_cancel_right (inv_mem (z _).2), mul_mem_cancel_left (z _).2])]
-
-theorem fixedBy_group {Ψ : _ → ℝ} (level : p.ψ = Ψ ∘ C.q) : (H.action p.zone).fixedBy (p.group H C) = square (.of C.cover) k σ := p.fixedBy_above H level le_rfl
 
 end Weight
 end FormsAsCovers.Summit.Prime

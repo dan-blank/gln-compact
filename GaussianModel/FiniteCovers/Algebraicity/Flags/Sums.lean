@@ -32,8 +32,6 @@ theorem shift_inf (y z : GaussianFoundations.Flag L) (t : ℝ) : (y ⊓ z).shift
   GaussianFoundations.Flag.ext fun u => by simp
 theorem shift_sup (y z : GaussianFoundations.Flag L) (t : ℝ) : (y ⊔ z).shift t = y.shift t ⊔ z.shift t :=
   GaussianFoundations.Flag.ext fun u => by simp
-theorem shift_clip_eq_clip_shift (y : GaussianFoundations.Flag L) (a b t : ℝ) : (clip y a b).shift t = clip (y.shift t) (a + t) (b + t) := by
-  simp only [clip, shift_sup, shift_inf, Flag.shift_const]
 @[gcongr] theorem shift_le_shift {y z : GaussianFoundations.Flag L} (h : y ≤ z) (k : s ≤ t) : y.shift s ≤ z.shift t := by
   intro u
   simp only [Flag.shift_apply]

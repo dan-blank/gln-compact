@@ -76,9 +76,6 @@ theorem size₁ (a : F.IsSheaf) (b : G.IsSheaf) : E.size ≤ F.size + G.size :=
 
 theorem size₂ (a : E.IsSheaf) (b : G.IsSheaf) : F.size ≤ E.size + G.size := (sum_le_sum fun _ _ => (s.total a b _).2.1).trans_eq sum_add_distrib
 
-theorem size₃ (a : E.IsSheaf) (b : F.IsSheaf) : G.size ≤ E.size + F.size :=
-  (sum_le_sum fun _ _ => (s.total a (s.isSheaf₃ a b) _).2.2).trans_eq sum_add_distrib
-
 end Short
 
 theorem additive_chi (g : X.G) : Additive fun E : X.Rep R => E.chi g := fun E F G s x _ z => by

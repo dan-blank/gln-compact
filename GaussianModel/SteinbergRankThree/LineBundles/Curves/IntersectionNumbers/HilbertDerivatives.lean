@@ -210,9 +210,6 @@ theorem form_eq_zero (h : f ∈ quartic c) (e : ∀ a : Cone c, form c o f μ ν
 
 end
 
-theorem quartic_shift (_ : c ∈ M.cones) (h : f ∈ quartic c) {a : M.nef} (m : a.1 ∈ c) : (fun b => f (a + b)) ∈ quartic c :=
-  let ⟨_, h⟩ := mem_quartic.1 h; mem_quartic.2 ⟨_, h.shift ⟨a, m⟩⟩
-
 theorem form_shift (_ : c ∈ M.cones) (h : f ∈ quartic c) {a : M.nef} (m : a.1 ∈ c) (o) : form c o (fun b => f (a + b)) = form c (a + o) f := by
   obtain ⟨p, h⟩ := mem_quartic.1 h
   lift a to Cone c using m

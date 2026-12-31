@@ -287,9 +287,6 @@ theorem gentle_plateauOn (l : ∀ σ ∈ U, |σ.1| + d ≤ R) : Gentle R ((datum
   have : |σ.1 - y.1| < d := (le_max_left ..).trans_lt k
   have := l y m; grind
 
-theorem strip_le_plateauOn (p : 0 < d) : strip ξ ℓ 1 ≤ plateauOn (boxAt ξ ℓ) d :=
-  indicator_le' (fun _ m => (plateauOn_eq_one p m).ge) fun σ _ => plateauOn_nonneg σ
-
 theorem plateauOn_le_strip (l : d ≤ 4⁻¹) : plateauOn (boxAt ξ ℓ) d ≤ strip (ξ - (d, 0)) (volOf (sideOf ℓ + 2 * d)) 1 :=
   fun σ => (rampOn_le σ).trans (indicator_le_indicator_of_subset (thickening_boxAt l) zero_le_one σ)
 

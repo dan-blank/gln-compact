@@ -32,20 +32,13 @@ theorem Tight.of_v (h : ∀ᶠ n in l, s ≤ Mx.v (a n)) (k : Lies .univ a := by
   ext i j; by_cases i = j <;> simp [*]
 
 @[simp] theorem lim_one [DecidableEq ι] : lim Λ (fun _ => (1 : Matrix ι ι _)) = 1 := by simpa using lim_diagonal Λ (ι := ι) fun _ _ => 1
-theorem lim_add (h : Mx.Tight U a) (k : Mx.Tight U a') : lim Λ (fun n => a n + a' n) = lim Λ a + lim Λ a' := Matrix.ext fun i j => Λ.map_add (h i j) (k i j)
 theorem lim_sub (h : Mx.Tight U a) (k : Mx.Tight U a') : lim Λ (fun n => a n - a' n) = lim Λ a - lim Λ a' := Matrix.ext fun i j => Λ.map_sub (h i j) (k i j)
-theorem lim_smul {c : ∀ n, E n} (h : Mx.Tight U a) (k : Tight U c) : lim Λ (fun n => c n • a n) = Λ c • lim Λ a := Matrix.ext fun i j => Λ.map_mul k (h i j)
-theorem lim_copy (g : 𝔖) : lim Λ (fun n => g • a n) = g • lim Λ a := Matrix.ext fun _ _ => Λ.map_smul g _
-
 theorem lim_mul [Fintype κ] (h : Mx.Tight U a) (k : Mx.Tight U b) : lim Λ (fun n => a n * b n) = lim Λ a * lim Λ b :=
   Matrix.ext fun i j => (Λ.map_sum fun m _ => (h i m).mul (k m j)).trans (Finset.sum_congr rfl fun m _ => Λ.map_mul (h i m) (k m j))
 
 theorem le_v_lim {t : EReal} (h : ∀ᶠ n in U, t ≤ Mx.v (a n)) : t ≤ Mx.v (lim Λ a) := le_v.2 fun i j => Λ.le_v (h.mono fun _ h => le_v.1 h i j)
 
 variable [Fintype ι] [Fintype κ]
-
-theorem Tight.of_pole (f : C ≠ ∞) (h : ∀ᶠ n in l, Mx.pole (a n) ≤ C) (k : Lies .univ a := by exact Nominal.lies _) : Mx.Tight l a :=
-  fun i j => .of_pole f (h.mono fun _ => (poleAt_entry_le 0 _ i j).trans) (MatrixLaw.lies_entry k i j)
 
 theorem Tight.lies (h : Mx.Tight l a) : Lies .univ a :=
   (lies_pi.2 fun i => lies_pi.2 fun j => (h i j).lies).of fun _ e => funext fun n => Matrix.ext fun i j => congrFun₃ e i j n
@@ -102,28 +95,6 @@ theorem rk_le (k : ∀ᶠ n in U, rk (a n) ≤ r) : rk (lim Λ a) ≤ r :=
 theorem tendsto_lenTo (s : ℝ) : Tendsto (fun n => Mx.lenTo s (a n)) U (𝓝 (Mx.lenTo s (lim Λ a))) := by
   obtain ⟨c, t, e, f⟩ := h.exists_like Λ
   simp only [f.lenTo, (e _).1.lenTo]; exact ((Λ.lawTo t).tendsto_lenTo s).const_mul _
-
-theorem len_le_liminf : Mx.len (lim Λ a) ≤ liminf (fun n => Mx.len (a n)) U := by
-  obtain ⟨c, t, e, f⟩ := h.exists_like Λ
-  simp only [f.len, (e _).1.len]; grw [ENNReal.liminf_const_mul_of_ne_top (by simp), (Λ.lawTo t).len_le_liminf]
-
-theorem poleAt_le_liminf (s : ℝ) : Mx.poleAt s (lim Λ a) ≤ liminf (fun n => Mx.poleAt s (a n)) U := by
-  obtain ⟨c, t, e, f⟩ := h.exists_like Λ
-  simp only [f.poleAt, (e _).1.poleAt]
-  rw [ENNReal.liminf_const_mul_of_ne_top (by simp)]; exact mul_le_mul_right ((Λ.lawTo t).lintegral_le continuous_id _) _
-
-theorem tendsto_poleAt (k : ∀ᶠ n in U, r ≤ Mx.v (a n)) (s : ℝ) : Tendsto (fun n => Mx.poleAt s (a n)) U (𝓝 (Mx.poleAt s (lim Λ a))) := by
-  obtain ⟨c, t, e, f⟩ := h.exists_like Λ
-  simp only [f.poleAt, (e _).1.poleAt]
-  exact ENNReal.Tendsto.const_mul ((Λ.lawTo t).tendsto_lintegral (s := r) (s' := s) continuous_id (fun _ m => m.2) measurableSet_Iio
-    (k.mono fun n k x p q => (rks_eq_zero_of_le (k.trans (e n).2) (by grind)).le)) (by simp)
-
-theorem tendsto_rk (k : ∀ᶠ n in U, Mx.rks s (a n) = rk (a n)) : Tendsto (fun n => rk (a n)) U (𝓝 (rk (lim Λ a))) := by
-  obtain ⟨c, t, e, f⟩ := h.exists_like Λ
-  simp only [f.rk, (e _).1.rk, (e _).1.rks] at k ⊢
-  by_cases z : (card ι : ℝ) = 0
-  · simp [z, tendsto_const_nhds]
-  · exact ((Λ.lawTo t).tendsto_rank (k.mono fun _ => mul_left_cancel₀ z)).const_mul _
 
 end Tight
 end QuaternionForms.Mx

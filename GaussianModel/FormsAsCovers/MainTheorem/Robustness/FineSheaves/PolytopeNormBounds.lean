@@ -11,27 +11,6 @@ open Fibres.Polytope (smallRankExponent)
 
 variable {P P₀ ι : Type} [Divisors P] {n d d₀ : ℕ} {X : Summit.Model P d} {𝒰 : Ultrafilter ι} {C : ι → Inner.Cover X} {𝒵 : ι → Set (P → ℝ)} {t : Tests C} {a Δ : ℝ}
 
-theorem normed_of_deep {h : Degs C} {c b : ℝ} (k : Deep X 𝒰 t 𝒵 h a) (nef : ∀ i, IsConvex (h i).1) (a0 : 0 ≤ a) (c0 : 0 < c) (le : c * cost d 1 * a ≤ b) :
-    Normed 𝒰 C 𝒵 (c • t) h b := fun h' more ω lim ε ε0 => by
-  have c₁ := cost_twist_constant_pos d 1
-  obtain ⟨δ, δ0, l₁, l₂, l₃⟩ := ((eventually_le_nhds ε0).and ((eventually_le_nhds one_half_pos).and
-    (((continuous_const_mul (c * (cost d 1 * (1 + cost d 1 + 1⁻¹)))).tendsto' 0 0 (by simp)).eventually_le_const ε0))).exists_gt
-  obtain ⟨J, _, u, θ, w, sum, k⟩ := k lim δ δ0
-  refine ⟨J, inferInstance, (c * (cost d 1 * (1 + cost d 1 + 1⁻¹)) * u ·), θ, ⟨fun j => mul_nonneg (by positivity) (w.1 j), w.2, fun j => (w.3 j).trans l₁⟩,
-    by simp only [mul_assoc _ (u _), ← Finset.mul_sum]; grw [sum, l₃], k.mono fun i k Y E f => ?_⟩
-  have dom : Dom (Y.all.rich (C i).H) ((1 : ℝ) • h' i) (h i) := (Dom.of_nef (A := Y.all.rich _) (nef i) (more i)).congr
-  have n : h' i ∈ (Y.all.rich (C i).H).nef := one_smul ℝ (h' i) ▸ dom.nef
-  have last : gauges (h i) u θ E ≤ cost d 1 * (1 + cost d 1 + 1⁻¹) * gauges (h' i) u θ E := by
-    rw [gauges, gauges, Finset.mul_sum]
-    exact Finset.sum_le_sum fun j _ => (mul_le_mul_of_nonneg_left (gauge_change n one_pos dom (w.2 j) (by linarith only [w.3 j, l₂])) (w.1 j)).trans_eq (by rw [one_mul]; ring)
-  replace k := k (f.of_subset fun _ e => e.mono (more i))
-  have s := size_nonneg (h' i) E
-  change |c * value (t i) E| ≤ _
-  dsimp only at k ⊢
-  grw [abs_mul, abs_of_pos c0, k, last, size_le n dom]
-  simp only [gauges, mul_assoc _ (u _), ← Finset.mul_sum]
-  linarith only [mul_le_mul_of_nonneg_right (add_le_add le l₃) s, show 0 ≤ c * cost d 1 * (1 + cost d 1) * δ * size (h' i) E by positivity]
-
 variable [Grand.HasField n] [NeZero n] [Graph.Meets d₀ P₀] {X₀ : Summit.Model P₀ (d₀ + 1)} {χ : P₀ → Grand.Chain n} (h : IsShtukas X₀ χ) (Θ : Thetas n)
   {π : (P₀ → ℝ) → P → ℝ} (f : X₀.Hom X π)
 include h f

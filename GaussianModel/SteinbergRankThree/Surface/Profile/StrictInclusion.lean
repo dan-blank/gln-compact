@@ -73,10 +73,6 @@ theorem exists_lower_area (ψ : Profile G) (e : 0 < ε) : ∃ δ > 0, ψ.area - 
 theorem exists_le_on (c : IsCompact V) (t : ℝ) : ∃ B : Profile G, ∀ g ∈ V, t ≤ B g :=
   let ⟨χ, a, _⟩ := exists_profile c isOpen_univ V.subset_univ; ⟨t • χ, fun g m => by simp [a g m]⟩
 
-theorem exists_margin_profile (ψ A : Profile G) : ∃ B : Profile G, Margin ψ A B :=
-  (exists_le_on (IsCompact.mul ψ.hasCompactSupport A.hasCompactSupport) _).imp fun _ h u v p q =>
-    (add_le_add (ψ.le_peak u) (A.le_peak v)).trans (h _ ⟨u, subset_tsupport _ p.ne', v, subset_tsupport _ q.ne', rfl⟩)
-
 end Maass.Divisor
 
 namespace SteinbergRankThree.Level.Fixes

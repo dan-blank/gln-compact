@@ -131,11 +131,6 @@ theorem exists_point [Finite κ] (k : s.Spans Y t) {𝔪 : Ideal (MvPolynomial �
 
 theorem exists_max (k : s.Analytic Y f) (p : Y.Nonempty) : ∃ y ∈ Y, ∀ z ∈ Y, ‖f z‖₊ ≤ ‖f y‖₊ := let ⟨_, M⟩ := h.exists_model; M.exists_max (M.mem.2 k) p
 
-theorem exists_one [Fintype ι] (k : ∀ i, s.Analytic Y (g i)) (p : 0 < c) (l : ∀ z ∈ Y, ∃ i, c ≤ ‖g i z‖₊) :
-    ∃ u : ι → Pt n → Cl, (∀ i, s.Analytic Y (u i)) ∧ ∀ z ∈ Y, ∑ i, u i z * g i z = 1 := by
-  obtain ⟨_, M⟩ := h.exists_model
-  simpa only [M.mem] using M.exists_one (fun i => M.mem.2 (k i)) p l
-
 end Stage.Affinoid
 
 theorem Affinoid.exists_max (h : Affinoid Y) (k : Analytic Y f) (p : Y.Nonempty) : ∃ y ∈ Y, ∀ z ∈ Y, ‖f z‖₊ ≤ ‖f y‖₊ :=

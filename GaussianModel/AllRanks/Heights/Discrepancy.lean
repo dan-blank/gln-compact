@@ -114,9 +114,6 @@ theorem InvertibleMatrixClass.Size.disc_one_le (h : X.Size s δ) : disc X 1 ≤ 
 
 theorem size_of_disc (h : disc X Y ≤ ε) : (X / Y).Size ε ε := by simpa [InvertibleMatrixClass.Size] using hasSize_tiltHt one_pos h
 
-theorem disc_le_one (X Y : InvertibleMatrixClass L) : disc X Y ≤ 1 :=
-  (tiltHt_le_dist zero_le_one Neutral.bot _).trans (by simp [dist_of_le, InvertibleMatrixClass.graph, rk_bot])
-
 theorem disc_comm (X Y : InvertibleMatrixClass L) : disc X Y = disc Y X := by rw [disc, ← InvertibleMatrixClass.tilt_inv zero_le_one, inv_div, disc]
 
 theorem disc_triangle (X Y Z : InvertibleMatrixClass L) : disc X Z ≤ disc X Y + disc Y Z := InvertibleMatrixClass.tilt_le_add zero_le_one InvertibleMatrixClass.Size.trans
@@ -177,9 +174,6 @@ theorem relDisc_triangle (Y Z : InvertibleMatrixClass L) : relDisc G Z ≤ relDi
 theorem dist_relComp {ι κ μ : Type} [Finite ι] [Finite κ] [Finite μ] {Ω : Lin} [Ranked Ω] (S S' : Ω.Sub (κ ⊕ μ)) (R R' : Ω.Sub (ι ⊕ κ)) :
     dist (S.relComp R) (S'.relComp R') ≤ dist S S' + dist R R' :=
   (dist_map_le ..).trans ((dist_inf_inf ..).trans ((add_le_add (dist_comap_le ..) ((dist_comap_le ..).trans (dist_comap_le ..))).trans_eq (add_comm ..)))
-
-theorem relDisc_comp (X Y : InvertibleMatrixClass L) : relDisc (G.relComp H) (X * Y) ≤ relDisc G X + relDisc H Y := le_ciInf_add_ciInf fun a b => by
-  linarith [Auto.graph_mul a b ▸ relDisc_le (G.relComp H) (a * b) (X * Y), disc_comp a b X Y, dist_relComp a.1.graph G b.1.graph H]
 
 theorem relDisc_symm (Y : InvertibleMatrixClass L) : relDisc G.relSymm Y⁻¹ = relDisc G Y := by
   have key (G : L.Sub (Unit ⊕ Unit)) Y : relDisc G.relSymm Y⁻¹ ≤ relDisc G Y :=

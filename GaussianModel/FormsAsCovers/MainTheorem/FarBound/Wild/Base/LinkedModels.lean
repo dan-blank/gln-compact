@@ -57,16 +57,6 @@ def link [Divisors P'] {X' : Model P' d} {pull} (g : X.Hom X' pull) {c} (e : g.c
     rw [low_mk (⟨X'.k, X'.F, g.change⟩ : X.Over) a] at this
     exact (low_mk X'.self a).symm ▸ this
 
-def linkLine [Divisors P'] {X' : Model P' d} (π : Boxes.Link (surface Y C) X') : Boxes.Link (surface Y C) X'.line :=
-  letI : Consts X'.k X'.line.F := X'.line.consts
-  haveI : HasPoints X'.k X'.line.F := X'.line.points
-  letI e : X'.toLine.Extends (.id X'.k X'.F) (K := X'.k) (.id X'.k X'.line.F) := ⟨X'.toLine.change.hom, X'.toLine.change.const, fun _ => rfl⟩
-  { pull := .funLeft ℝ ℝ Prod.fst ∘ₗ π.pull
-    sup D E := congrArg (· ∘ Prod.fst) (π.sup D E)
-    convex m := Summit.Line.isConvex_fst (π.convex m)
-    j := (widen e).toRingHom.comp π.j
-    sec c m := widen_mem e (π.sec c m) }
-
 theorem Projects.exists_fits [Divisors P'] {X' : Model P' d} {pull g} (k : Projects (P₀ := P) X' pull) (big : X'.IsBig g) :
     ∃ (D₀ : (surface Y C).Offset) (u : ℝ), D₀.Fits (X'.vol <| g + pull ·) u := by
   obtain ⟨u, p, lin, h⟩ := k.exists_rank big
@@ -96,23 +86,5 @@ abbrev Pencils.reference (π : Pencils Y) (vol : X.vol = Tests.volume) {f} (Z : 
   fibre
   mem := sec_mono fast.le π.fast.mem
   inv := ⟨_, sec_mono (by simpa [fast] using Z.fast.2.2.1) π.fast.inv_mem, π.ξ.mul_inv⟩
-
-variable (Y C) in
-abbrev scaledRows (vol : X.vol = Tests.volume) {r : ℝ} (pos : 0 < r) : Boxes.Rows (surface Y C) 2 0 (Boxes.space (scaled (values Y) r) (N := SectionAmbientModule Y) (space Y).φ) :=
-  letI B := bundle Y C vol
-  have e (x : ℝ) : .ofReal (r * x / 2) = .ofReal r * ENNReal.ofReal (1 * x / 2) := by rw [← ENNReal.ofReal_mul pos.le, one_mul, mul_div]
-  ⟨rows Y, r, pos, B.mono, B.keeps, fun m => (e _).trans_le ((mul_le_mul_right (B.large m) _).trans (length_scaled ..).ge),
-    fun m => (length_scaled ..).trans_le ((mul_le_mul_right (B.small m) _).trans (e _).ge), B.skoda, B.axes⟩
-
-theorem lat_eq (vol : X.vol = Tests.volume) {r f} (pos : 0 < r) {Z : Boxes.Cross (surface Y C) f} (T : Z.Thin 0 (scaledRows Y C vol pos).bundle) (a) :
-    (T.lat a a).hi = Z.hi (bundle Y C vol) 0 ∧ (T.lat a a).lo = Z.lo (bundle Y C vol) a a 0 := ⟨T.hi_lat, rfl⟩
-
-open NumberField in
-theorem eventually_link {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 : Grand.Setting L n} {𝓗 : Grand.Setting L (Graph.base n)}
-    {S : Total.Surface L n} [IsPrincipalIdealRing (𝓞 (Fld n))] [Graph.IsGauss (Fld n)] {T : Total 𝓖 𝓗 S} {full : T.IsFull} (A₀ : (chained T full).counted.Atlas) (C) :
-    letI 𝒮 := surface (inside (chained T full).hom A₀) C
-    ∀ᶠ A in T.counted.aligned, ∃ π : Boxes.Link 𝒮 A.model, π.pull = (chained T full).pull ∧ π.j = low A.model.self ∧
-      ∀ g, A.model.IsBig g → ∃ (D₀ : 𝒮.Offset) (u : ℝ), D₀.Fits (A.model.vol <| g + π.pull ·) u :=
-  ((chained T full).eventually_hom A₀).mono fun A ⟨g, e⟩ => ⟨link g e, rfl, rfl, fun _ => (projects (chained T full) full.covers A A₀).exists_fits⟩
 
 end FormsAsCovers.Summit.Far.Wild.Base

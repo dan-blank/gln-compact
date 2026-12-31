@@ -88,26 +88,4 @@ theorem IsLogEdge.saturated (h : IsLogEdge ψ) (m : b.Slide) (e : m.Radial a.lea
   (h.le_inf m e r (fun i g => (r i g).map (size t i * ·)) (v.inf w.toIsWeight) (k.inf l v w) (fun _ _ _ => inf_le_right)
     fun _ _ _ => inf_le_left.trans (mul_assoc ..).ge).trans inf_le_right
 
-theorem saturated_prod {F : Finset α} {a b : α → Map P Δ H Hs Γ G} {ψ : α → Gt → ℝ} (h : ∀ c ∈ F, IsLogEdge (ψ c)) (m : ∀ c, (b c).Slide)
-    (e : ∀ c ∈ F, ∀ d ∈ F, (m c).Radial (a d).leaf ∧ (d ≠ c → (m c).Radial (b d).leaf)) (w : IsMetric μ) (r : ∀ c ∈ F, ∀ i g, (m c).Radial (μ i g))
-    (l : L.Le s μ) (k : L.Le s fun i g z => size t i * (μ i g z * ∏ c ∈ F, logWeight (a c) (b c) (ψ c) i g z)) :
-    L.Le s (μ * ∏ c ∈ F, logWeight (a c) (b c) (ψ c)) := by
-  let W (E : Finset α) (i g z) := μ i g z * ∏ c ∈ E, logWeight (a c) (b c) (ψ c) i g z
-  have v {E} (s : E ⊆ F) : IsWeight (W E) := w.toIsWeight.mul (.prod fun c n => isWeight_logWeight (h c (s n)).1 ..)
-  have u := (IsMetric.size t).toIsWeight.mul (v le_rfl)
-  suffices ∀ E ⊆ F, L.Le s fun i g z => size t i * W F i g z ⊓ W E i g z from (this F le_rfl).trans fun i g z => inf_le_right.trans (by simp [W])
-  intro E n
-  induction E using Finset.cons_induction with
-  | empty => exact (k.inf l u w).trans fun i g z => inf_le_inf_left _ (by simp [W])
-  | cons c E o i =>
-    obtain ⟨p, q⟩ := Finset.cons_subset.1 n
-    have r (i g) : (m c).Radial (W E i g) := (r c p i g).mul fun z y l => Finset.prod_congr rfl fun d x =>
-      (e c p d (q x)).1.logWeight ((e c p d (q x)).2 (ne_of_mem_of_not_mem x o)) _ i g z y l
-    have x (i g z) : W (E.cons c o) i g z = W E i g z * logWeight (a c) (b c) (ψ c) i g z := by simp only [W, Finset.prod_cons]; ring
-    simp only [x]
-    refine ((h c p).le_inf (m c) (e c p c p).1 r (fun i g => (r i g).map (size t i * ·)) (u.inf (v q)) (i q) (fun _ _ _ => inf_le_right)
-      fun i g z => inf_le_left.trans ?_).trans fun _ _ _ => inf_le_inf_right _ inf_le_left
-    simp only [Pi.mul_apply, mul_assoc, ← x]
-    exact mul_le_mul_right (mul_le_mul_right (Finset.prod_le_prod_of_subset_of_le_one n fun _ _ _ => logWeight_le_one ..) _) _
-
 end SteinbergRankThree.Bundles

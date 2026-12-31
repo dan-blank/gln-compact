@@ -39,9 +39,6 @@ theorem G_origin_right (h : y.depth = ∞) : Δ.G P x y = .ofReal P.mass * x.dep
 
 theorem G_origin_left (h : x.depth = ∞) : Δ.G P x y = .ofReal P.adj.mass * y.depth := Δ.G_adj.symm.trans (Δ.G_origin_right h)
 
-theorem green_origin (h : y.depth = ∞) (k : x.depth ≠ ∞) : Δ.green x y = x.depth • haar D :=
-  (tame Δ).ext (tame_of_finite.smul k) fun P => (Δ.G_origin_right h).trans (by simp [P.lintegral_haar, mul_comm])
-
 theorem _root_.QuaternionForms.Green.red_eq : Green.red Δ P = Δ.order P.mass := by
   have o : (Δ.residue.origin (𝒪.ofConst F)).depth = ∞ := Δ.residue.depth_origin
   have i : (Point.id F).depth = 1 := NHom.depth_id
@@ -65,9 +62,6 @@ theorem _root_.QuaternionForms.Green.red_eq : Green.red Δ P = Δ.order P.mass :
   exact (le_of_rk (e ▸ h.toIsBasisMod) ((ENNReal.add_right_inj (by simp)).1 (t.trans (add_zero _).symm))).antisymm le
 
 theorem ker_origin : Δ.ker P (Δ.residue.origin c) = Δ.orderOver c P.mass := by rw [ker_eq_push, red_eq]; rfl
-
-theorem constReduction (P) : ConstReduction (Δ.K P) :=
-  (exists_generator Δ.toPreDisc P (.id F)).imp fun _ h => ⟨by simpa using h.2.symm, fun _ => Δ.residue _⟩
 
 theorem covering [VComplete E] (f : B.Fits C P) (h : .ofReal s ≤ Δ.G C x y) : Δ.ker P y ≤ Δ.ker B x ⊔ deep s :=
   Δ.ker_le_sup_deep_of_vanishes f fun _ k => le_trans (by simp) ((EReal.coe_ennreal_le_coe_ennreal_iff.2 h).trans (Δ.G_le_v k))

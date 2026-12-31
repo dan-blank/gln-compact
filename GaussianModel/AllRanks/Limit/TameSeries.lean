@@ -28,9 +28,6 @@ def SummableTame (u : J → P → 𝕜) : Prop := ∀ (l : 𝕜 →ₗ[ℝ] ℝ)
 
 variable {u : J → P → 𝕜}
 
-theorem BoundedTame.summableTame (h : BoundedTame S u) (hn : NegligibleSize S u) (hS : Counted S) : SummableTame u := fun l k =>
-  let ⟨ε, a, b⟩ := h.negligible hn l k; ⟨ε, a.summable hS, b⟩
-
 theorem SummableTame.each (h : SummableTame u) (j : J) : Tame (u j) := fun l k => let ⟨_, _, b⟩ := h l k; ⟨_, b j⟩
 
 theorem SummableTame.summable (h : SummableTame u) (p : P) : Summable fun j => u j p := by

@@ -12,8 +12,6 @@ theorem hasLogs_primes (e : K →+* Qbar) (w : Nat.Primes →₀ ℝ) :
     HasLogs e (w.sum fun p a => a • Weil.logs ((p : ℕ) : K)) (powers τ w.support (fun p => (p : ℕ)) w) := by
   simpa [Finsupp.sum] using hasLogs_powers (τ := τ) (e := e) w.support (fun p => ((p : ℕ) : K)) w
 
-theorem on_primeProd (W : AllFields τ L) (w) : On ∅ (primeProd W w).1.graph := (hasLogs_primes (Rat.castHom _) w).on_number
-
 theorem bdl_graph_primeProd (W : AllFields τ L) (w) : Bdl (primeProd W w).1.graph := (hasSize_zero.1 (hasLogs_primes (Rat.castHom _) w).hasSize).1
 
 theorem size_zpow (W : AllFields τ L) (c : ℚ) (δ : ℝ) : W.Size (δ • W.size c) fun i => (c : Qbar) ^ rounding τ δ i := by

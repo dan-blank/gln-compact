@@ -17,21 +17,6 @@ variable {P F Ω C ι : Type} [OpField F] [OpField Ω] [OpField C] [Divisors P] 
   {𝒰 : Ultrafilter ι} {m p : ι → ℝ} {τ : ι → Transport.Test H} {y : Fin (d + 1) → Subring.center 𝕐.Ring} {M : GrMod (𝕐.all.deg H) (ModuleCat.{0} Cᵐᵒᵖ)} (c : Coords W R j M)
   {X Y : Generic.Part M} {𝔹 : Axes (𝕐.all.deg H) d}
 
-theorem vol_base (big : 2 < d) (ample : T.Ample L (T.deg 1)) (𝒪 : Order 𝕐.C F) (pos : 0 < a) (free : ∀ b : Deg H, IsConvex b.1 → Model.dim E.M b = a * 𝕏.vol b) (v) (v0 : 0 ≤ v) :
-    𝕏.vol (T.deg v) = 0 := by
-  obtain ⟨_, ⟨A⟩⟩ : ∃ l, Nonempty (T.Sited L 𝒪 (T.deg 1) l) := by simpa using ample.exists_sited 𝒪 le_rfl
-  have line {t : ℝ} (p : 0 ≤ t) : 𝕏.vol (T.deg (t, t)) = t ^ d * 𝕏.vol (T.deg 1) := by
-    rw [← 𝕏.vol_smul (T.isConvex zero_le_one) p, ← Submodule.coe_smul, ← map_smul]; congr 3; ext <;> simp
-  have sign {v} (p : 0 ≤ v) : 0 ≤ 𝕏.vol (T.deg v) := nonneg_of_mul_nonneg_right (free _ (T.isConvex p) ▸ ENNReal.toReal_nonneg) pos
-  have low := sign zero_le_one
-  have zero : 𝕏.vol (T.deg 1) = 0 := low.eq_or_lt'.resolve_right fun lt => not_tendsto_nhds_of_tendsto_atTop (tendsto_atTop_mono' _ ((eventually_ge_atTop 1).mono fun n l => by
-    grw [← map_add, show (1 : ℝ × ℝ) + ((n : ℝ), (n : ℝ)) = (1 + (n : ℝ), 1 + (n : ℝ)) from rfl, free _ (T.isConvex (and_self_iff.2 (by dsimp; positivity))), line (by positivity),
-      le_div_iff₀ (by positivity), ← show (n : ℝ) ^ 3 ≤ (1 + n) ^ d from pow_le_pow_left₀ n.cast_nonneg (by simp) 3 |>.trans (pow_le_pow_right₀ (by simp) big)]
-    linarith only) (tendsto_natCast_atTop_atTop.atTop_mul_const (mul_pos pos lt))) _ (ample.self.tendsto_dim A.1)
-  have p : 0 ≤ v.1 ⊔ v.2 := le_sup_of_le_left v0.1
-  exact le_antisymm (((Model.Effective.of_nonneg (X := 𝕏) (by simpa using T.nonneg (sub_nonneg.2 (show v ≤ (v.1 ⊔ v.2, v.1 ⊔ v.2) from ⟨le_sup_left, le_sup_right⟩)))).vol_le
-    (T.isConvex v0) (T.isConvex (v := (v.1 ⊔ v.2, v.1 ⊔ v.2)) ⟨p, p⟩)).trans (by rw [line p, zero, mul_zero])) (sign v0)
-
 omit [Serves 𝕐.C F] in
 theorem sec_eq_bot (flat : ∀ v ≥ 0, 𝕏.vol (T.deg v) = 0) (cv : IsConvex h.1) (big : 0 < 𝕏.vol h) (v) (t : ℕ) (pos : 0 < t) : 𝕐.all.sec ↑(T.deg v - t • h) = ⊥ :=
   le_bot_iff.1 fun _ m => Or.resolve_right m fun ⟨U, _, near, le, _⟩ => by

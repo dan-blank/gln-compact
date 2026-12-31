@@ -110,9 +110,4 @@ theorem exists_twist_induction (g : G) : ∃ M : ℕ, ∀ (R : Type) [Ring R] [B
   have v := ((space r).twistAdd R (p i k) (m • (space r).h) (p i k + m) (by simp)).app ((𝔸.toSpace.push R).obj E)
   exact ⟨_, v.hom, v.inv, z _ (by have := l ⟨i, k⟩; grind), v.hom_inv_id.trans (((space r).twist R (m • (space r).h)).map_id _).symm⟩
 
-theorem exists_built (g : G) : ∃ M : ℕ, ∀ (R : Type) [Ring R] [BigLength R] (E : 𝔸.Large R),
-    Built (fun F => ∃ n : ℤ, |n| ≤ M ∧ F = ((space r).twist R n).obj ((𝔸.toSpace.push R).obj E)) ((𝔸.toSpace.push R).obj ((𝔸.twist R g).obj E)) :=
-  (𝔸.exists_twist_induction g).imp fun _ h R _ _ E =>
-    h R E 1 _ (fun _ _ _ => .ext) (fun _ _ => .retract) (fun _ => .shift) fun n l => .of ⟨n, l, rfl⟩
-
 end RamanujanBound.Axes

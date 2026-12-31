@@ -196,22 +196,6 @@ theorem line_isTrue [Nonempty β] (z : ∀ j t, IsPart k 𝓔 L 𝒮 𝒯 t (J �
     (fun _ a _ b => (a.sup b).congr fun _ => by simp only [one, Pi.sup_apply, Submodule.map_sup]) fun s m => (column fun _ => move_sec even ((J (Classical.arbitrary β)).few s m)).congr fun _ => ?_
   rw [one, ← map_comp, sub_sub_cancel]; rfl
 
-set_option maxHeartbeats 800000 in
-theorem exists_onto [∀ i, Serves k (S i).Φ] (F : ∀ i, Lifted K k (S i)) (slopes : HasSlopes k S 𝓔 (F · |>.reach)) (const : ∀ a, f (emb K Y.F a) = emb K 𝔽 a)
-    (each : ∀ b i, ulim late (fun n => T.ℓ (i, n) (c.fst.row Q (Γ b) t _) ⊥) ≠ ∞) (V : ∀ b, ((L b).ambient h).Values t) {W : β → _} (based : ∀ b, IsBased k S T 𝓔 ∅ (W b))
-    (le : ∀ b q, W b q ≤ c.fst.row Q (Γ b) t q) (ker : ∀ b, (V b).ker = (L b).action.sub (W b)) (r : ∀ b, Fin n → ((L b).ambient h).Line t)
-    (true : ∀ i, IsTrue k 𝓔 L 𝒮 𝒯 t fun b => (r b i).U.map (.pi (padded (.proj ·) : Fin n → _))) :
-    ∃ C : ∀ b, Realises (S := (F · |>.whole)) c (F · |>.gens) (fractions S 𝓔) (fun q => (F q.1).times (R q) (N q)) T (((((L b).ambient h).whole t).joint (r b)).side false) (V b).map.ker,
-      (∀ i, (Carried 𝒮 (C · |>.U i) ∧ Formed S 𝒯 _ (C · |>.U i)) ∧ ∀ b, IsBased k S T 𝓔 (placed sharedSites) ((C b).U i)) ∧
-        ∀ b, (C b).W = c.fst.row Q (Γ b) t ∧ (C b).nil = W b ∧ (C b).V = sharedSites ∧ ∀ ξ, (L b).action.far ((C b).ι ξ) = ξ.1 := by
-  choose U u stands using true
-  have key (b) := exists_realises h (L := L b) (V := sharedSites) F slopes const (rows b t) (each b) (based b) (le b) (ker b ▸ fun a m => (V b).holds_ker ⟨a, m⟩)
-    (((((L b).ambient h).whole t).joint (r b)).side false) (.refl ..) (fun _ _ => rfl) (fun i => (stands i b).congr (.of_eq (Ambient.coeffs_whole (r b) i)))
-    ((comap_map_eq_of_injective (Submodule.injective_subtype _) (V b).map.ker).symm.trans (congrArg _ (ker b)))
-  choose C x y z eq far using key
-  refine ⟨C, fun i => ?_, fun b => ⟨x b, y b, z b, far b⟩⟩
-  simp only [eq]; exact i.rec ⟨⟨fun _ _ _ _ m l _ k i j => carried t m l _ (k i j), .pi _ (given t)⟩, fun b => ((rows b t).mono bot_le).pi _⟩ fun i => ⟨u i, (stands i · |>.1)⟩
-
 omit rows carried given in
 theorem Carried.takes {N : I × ℕ → Type} [∀ q, AddCommGroup (N q)] [∀ q, Module (R q) (N q)] [∀ q, Module (S q.1).Φ (N q)] {U : β → ∀ q, Submodule (R q) (N q)} (u : Carried 𝒮 U)
     {q : I × ℕ} {M : Type} [AddCommGroup M] [Module (R q) M] (F : Lifted K k (S q.1)) (τ : Times F.whole (R q) (N q) M) (y : ∀ (φ : (S q.1).Φ) ξ, τ.y φ ξ = φ • ξ) {a b s}

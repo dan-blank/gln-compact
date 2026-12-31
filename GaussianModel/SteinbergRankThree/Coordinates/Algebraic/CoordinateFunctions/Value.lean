@@ -50,23 +50,12 @@ theorem value_eq {z : Hs} {ζ} {z' ζ' : Fin 3 → 𝕜.field} (e : ∀ j, (z' j
   simp only [image_univ, Option.range_eq] at k
   simp only [within_eq]; exact congr(($(k X) - $(k ⊥)) / _).symm
 
-theorem value_eq_lower {z : Hs} {ζ} (h : 𝕜.Has z) (k : ∀ j, ζ j ∈ 𝕜) : q.value z ζ = q.valueOver (adic K 𝕜) (lower 𝕜 z.vec) (lower 𝕜 ζ) :=
-  have : ∀ j, z.vec j ∈ 𝕜 | 0 => h 0 | 1 => h 1 | 2 => z.vec_two ▸ one_mem 𝕜
-  q.value_eq (by simp [lower, this]) (by simp [lower, k])
-
-theorem value_zero {z : Hs} (h : 𝕜.Has z) : q.value z 0 = q.valueOver (adic K 𝕜) (lower 𝕜 z.vec) 0 :=
-  (q.value_eq_lower h fun _ => zero_mem _).trans (congrArg _ (funext fun _ => Subtype.ext (by simp [lower])))
-
 theorem on_value (o : q.In (On S)) (z ζ) : On S (q.value z ζ) := by
   obtain ⟨𝕜, z', ζ', e, e'⟩ := exists_columns z ζ
   rw [q.value_eq e e']; exact q.on_valueOver _ (indep_of_coe e) _ o
 
-theorem on_coord (o : q.In (On S)) (g z) : On S (q.coord g z) := on_value _ (o.translate g) z 0
-
 theorem map_value [IsRich K] (j : SitedFieldEmbedding K K') (e : ∀ 𝕜, (adic K 𝕜).map j = adic K' 𝕜) (z ζ) : j (q.value z ζ) = (q.map j).value z ζ := by
   unfold value; rw [q.map_valueOver _ (indep_of_coe (z := z) (by simp [lower, (coefOf_spec z ζ).1])), e]
-
-theorem map_coord [IsRich K] (j : SitedFieldEmbedding K K') (e : ∀ 𝕜, (adic K 𝕜).map j = adic K' 𝕜) (g z) : j (q.coord g z) = (q.map j).coord g z := map_value _ j e z 0
 
 theorem value_units (δ : Dˣ) (z : Hs) (ζ : Fin 3 → Cl) :
     (q.translate (unitAddr δ)).value (unitMat δ • z) ((z.factor (unitMat δ))⁻¹ • ζ) = q.value z ζ := by

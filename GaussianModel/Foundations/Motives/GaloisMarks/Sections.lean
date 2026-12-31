@@ -18,8 +18,6 @@ theorem surplus_sub (y : L.SubspaceFlag) (τ) (p : 0 ≤ c) : c * rk (y (τ + c)
   exact ⟨by simpa using intervalIntegral.integral_mono_on l intervalIntegrable_const i fun _ h => rk_mono (y.step_le h.2),
     by simpa using intervalIntegral.integral_mono_on l i intervalIntegrable_const fun _ h => rk_mono (y.step_le h.1)⟩
 
-theorem trimmed_bot : Trimmed H (⊥ : L.Sub Unit) := ⟨Bdl.bot, fun _ l => by simp [le_bot_iff.1 l]⟩
-
 theorem trimmed_sup (h : Trimmed H X) (k : Trimmed H X') : Trimmed H (X ⊔ X') := ⟨Bdl.sup h.bdl k.bdl, fun {Y} b l => by
   have x := k.ht_sub_ht_inf_le_mul_exc b; have y := h.ht_sub_ht_inf_le_mul_exc (Bdl.sup k.bdl b)
   have u := ht_sup_add_inf k.bdl b; have v := ht_sup_add_inf h.bdl (Bdl.sup k.bdl b)
@@ -159,25 +157,6 @@ theorem exists_clamp (τ) : ∃ σ ∈ Icc (-(3 * A.b)) (3 * A.b), ∀ {Ω ξ : 
   refine ⟨max (-(3 * A.b)) (min τ (3 * A.b)), by grind, fun l f x e g => (((h.pow 5).mono l).markingAverage_lawSupportedIn f g).step_eq ?_⟩
   clear * - this e; grind
 
-theorem one_law (f : Beyond (w ^ 5) ξ) (f' : Beyond (w ^ 5) ξ') (τ) : rk (A.Y ξ 1 (τ + (w : ℝ)⁻¹)) ≤ rk (A.Y ξ' 1 τ) + (w : ℝ)⁻¹ := by
-  obtain ⟨Q, q⟩ := h.exists_isBand
-  obtain ⟨σ, ⟨s, s'⟩, e⟩ := h.exists_clamp τ
-  have p := h.pos; have := h.top_mem; have := h.b_le; have := A.one_le
-  obtain ⟨i, j⟩ := pow_one (w : ℝ) ▸ h.inv_le 1
-  have key {ξ ξ'} (f : Beyond (w ^ 5) ξ) (f' : Beyond (w ^ 5) ξ') (τ) (t : τ ∈ Icc (-(4 * A.b)) (4 * A.b)) :
-      surplus (A.Y ξ 1) τ ≤ surplus (A.Y ξ' 1) τ + 1100 * ((w : ℝ) ^ 4)⁻¹ * w := by
-    have z := h.zeros_top (h.pow 5)
-    have b := Bdl.inf (Stepanov.isSections h.background).bdl (Bdl.inf Bdl.top (q.bdl (w - h.background.top + τ - 0)))
-    have x := trimmed_trim b (w ^ 9 * exp (-A.t)); have y := le_inf_iff.1 (trim_le b (w ^ 9 * exp (-A.t)))
-    linarith [h.le_rk le_rfl f q (z _ _) Neutral.top (by simp) ⟨le_rfl, by positivity⟩ t,
-      h.rk_le (τ := τ) le_rfl f' y.1 (h.deep le_rfl f' q (z _ _) x.bdl y.2 ⟨by linarith [t.1], by linarith [t.2]⟩ (by ring)) (x.ht_le (by positivity))]
-  rw [e le_rfl f _ (by rw [abs_of_pos i]; linarith), ← add_zero τ, e le_rfl f' 0 (by simp), add_zero]
-  have : ((w : ℝ) ^ 4)⁻¹ * w = ((w : ℝ) ^ 3)⁻¹ := by field_simp
-  have k := h.inv_gap 2 3; rw [← inv_pow _ 2] at k
-  refine le_of_mul_le_mul_left ?_ i
-  linarith [key f f' σ ⟨by linarith, by linarith⟩, key f' f (σ + (w : ℝ)⁻¹) ⟨by linarith, by linarith⟩, surplus_sub (A.Y ξ 1) σ i.le,
-    surplus_sub (A.Y ξ' 1) σ i.le, h.inv_le 3]
-
 theorem exists_within (n : Neutral R) (o : On A.C.sites R) (r : w * rk R = w - a) (m : a ∈ Icc (0 : ℝ) (w / 2)) {ξ₀}
     (z : ∀ {Ω ξ : ℝ}, w ^ 5 ≤ Ω → ξ₀ < ξ → A.Zeros w {p | log p < ξ} Ω ξ a R) (τ) :
     ∃ X ≤ R, On (A.C.sites ∪ A.S) X ∧ A.Below w ξ₀ (τ - (w : ℝ)⁻¹) (100 * ((w : ℝ) ^ 4)⁻¹) X ∧
@@ -247,41 +226,6 @@ theorem exists_sections (τ) : ∃ X, On (A.C.sites ∪ A.S) X ∧ A.Below w 0 (
   grw [excess_inf_le_sum₇, ← div_le_iff₀' p] at this
   rw [Fintype.expect_eq_sum_div_card, le_div_iff₀ (by positivity)]
   exact le_trans (le_of_eq (by unfold co; field_simp)) this
-
-theorem exists_more (k : A.IsOrbit p w T) (small : log p ≤ w) (τ) {n : ℕ} (hn : n ≤ (w : ℝ) ^ 2 / 2) : ∃ X, A.Below w (log p) (τ - (w : ℝ)⁻¹) (w : ℝ)⁻¹ X ∧
-    ∀ ξ > log p, Beyond (w ^ 5) ξ → n / w * (rk (A.Y ξ 1 (τ + (w : ℝ)⁻¹)) - (w : ℝ)⁻¹) ≤ w * exc X (T (n / w)) := by
-  have pos := h.pos
-  have z {a Ω ξ : ℝ} (m : a ≤ w) (l : w ^ 5 ≤ Ω) (far : log p < ξ) : A.Zeros w {p | log p < ξ} Ω ξ a (T a) := fun g => by
-    have i := h.fits ((h.pow 5).mono l)
-    refine (Vanishes.of_primes (k.neutral a).1 (A.bundle_strip_kernel _ _ i) {p} (fun _ => (a - (Ω ^ 5)⁻¹ * log p) * exp (ξ - A.t)) fun q e d => ?_).mono (by simpa) ?_
-    · exact Finset.mem_singleton.1 e ▸ k.vanishes.mono fun v k => k ξ g i (sub_pos.1 (pos_of_mul_pos_left d (exp_pos _).le)) m
-    · have := i.thick
-      grw [Finset.sum_singleton, small, ← l]; gcongr; field_simp; linarith [(h.pow 17).big]
-  suffices ∃ X, A.Below w (log p) (τ - (w : ℝ)⁻¹) (n * (100 * ((w : ℝ) ^ 4)⁻¹)) X ∧
-      ∀ ξ > log p, Beyond (w ^ 5) ξ → n / w * (rk (A.Y ξ 1 (τ + (w : ℝ)⁻¹)) - (w : ℝ)⁻¹) ≤ w * exc X (T (n / w)) from
-    this.imp fun X ⟨b, k⟩ => ⟨⟨b.1, fun l f k => (b.le l f k).trans <| by
-      have := (h.fits ((h.pow 5).mono l)).co_pos (G := G)
-      gcongr; grw [hn]; field_simp; linarith [h.big]⟩, k⟩
-  induction n with
-  | zero => exact ⟨⊥, ⟨trimmed_bot, by simp [exc]⟩, by simp [exc]⟩
-  | succ n ih =>
-    push_cast at hn ⊢
-    have m : (n + 1) / (w : ℝ) ≤ w / 2 := by grw [hn]; field_simp; rfl
-    obtain ⟨i, j⟩ := pow_one (w : ℝ) ▸ h.inv_le 1
-    have : 0 ≤ (n / w : ℝ) := by positivity
-    rw [add_div, one_div] at m ⊢
-    obtain ⟨X, b, x⟩ := ih (by linarith)
-    obtain ⟨X', l, -, b', -, x'⟩ := h.exists_within (a := n / w) (k.neutral (n / w)) (k.on _) (by rw [k.rk_eq _ ⟨this, by linarith⟩]; field_simp)
-      ⟨this, by linarith⟩ (z (by linarith)) τ
-    refine ⟨X ⊔ X', ⟨trimmed_sup b.1 b'.1, fun l f k => ?_⟩, fun ξ far f => ?_⟩
-    · grw [Finset.expect_le_expect fun g _ => excess_sup_le₂ X X' _, Finset.expect_add_distrib, b.le l f k, b'.le l f k]; linarith
-    have u := x' ξ far f _ ⟨le_rfl, by linarith⟩ _ (.inl ⟨k.neutral _, z (by linarith) le_rfl far⟩)
-    have v := x ξ far f
-    have le : T (n / w + (w : ℝ)⁻¹) ≤ T (n / w) := k.anti (by linarith)
-    generalize T (n / w + (w : ℝ)⁻¹) = U at *; generalize T (n / w) = V at *
-    have : exc X V + exc X' U ≤ exc (X ⊔ X') U := by
-      grw [excess_mono₃ (le_refl X) (sup_le l le)]; simp [exc, sup_assoc]
-    grw [← this]; linarith
 
 end BoundsData
 end Setup

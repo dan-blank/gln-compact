@@ -213,22 +213,6 @@ theorem CarriesOn.carries_of_ext [S.UniqueFrames] [v.Pointed] {pts} (h : S'.Carr
     (m : ∀ T ∈ S'.frames, e.frame T ∈ v.frames) (dense : ∃ᶠ x in S.generic, x ∈ e.pt '' pts) : v.Carries :=
   ((h.map (e.takes c le_rfl m) e.bound_eq e.nhd_eq).generic dense).carries
 
-omit [IsRich Ω] in
-theorem Var.Carries.enlarges {v' : S'.Var} (h : v.Carries) (e : v.Enlarges v') : v'.Carries := by
-  have c {ι : Type} [Finite ι] {X : Ω.Sub ι} (x : v.const X) : v'.const (e.emb X) := e.emb_const x ▸ e.hom.const x
-  have wd {T} (m : T ∈ v.frames) : (e.hom.frame T).width = T.width := by simpa using e.hom.width_eq m
-  constructor
-  · simpa using h.carriers.map (σ := e.emb) (p := fun _ => v'.pt)
-      ⟨v.const_le, c, e.hom.mem, wd, e.hom.sites_eq, by rintro T _ m rfl ψ; exact ⟨v.field_K m ψ, e.emb_K m ψ⟩⟩ e.bound_eq e.nhd_eq
-  rw [e.frames_eq]
-  rintro _ _ α ⟨T, m, rfl⟩ ⟨T', m', rfl⟩ f z w ε p
-  rw [wd m, wd m'] at w
-  replace f : S.Fits T α := ⟨v.subset m, e.nhd_eq ▸ f.small, by simpa only [e.bound_eq, wd m] using f.wide⟩
-  have pad {T} (m : T ∈ v.frames) : (v.pad T α).map e.emb.toPPoint = v'.pad (e.hom.frame T) α :=
-    (Sys.map_sys _ (v.const_le (v.const_space m)) (v.field_K m α)).trans
-      (congrArg₂ sys ((e.emb_const (v.const_space m)).trans (e.hom.map_space m)) (e.emb_K m α))
-  simpa only [pad m, pad m'] using (h.copies m m' f z w ε p).map e.emb v.const_le c (v.over_pad m f z) (v.over_pad m' (f.of_width_le (v.subset m') w.le) z)
-
 end Variety
 
 theorem OpenHom.carries {H : DimGroup} (f : OpenHom H G) (n : S.nhd ⊆ f.range) {v : S.Var} (h : v.Carries) : (f.var n v).Carries := by

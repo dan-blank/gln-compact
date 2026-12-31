@@ -48,11 +48,6 @@ theorem sh_of_le (h : X ≤ K) : sh K X = 0 := by rw [sh, excess_eq_zero₂.2 h,
 theorem sh_le_add (K X Y : α) : sh K X ≤ sh K Y + exc X Y / cork K := by
   rw [sh, sh, ← add_div, add_comm]; exact div_le_div_of_nonneg_right (excess_triangle₄ ..) (jetCorank_nonneg K)
 
-theorem abs_sh_sub_le (K X Y : α) : |sh K X - sh K Y| ≤ dist X Y / cork K := by
-  have a := div_le_div_of_nonneg_right (excess_le_dist₂ X Y) (jetCorank_nonneg K)
-  have b := div_le_div_of_nonneg_right ((excess_le_dist₂ Y X).trans_eq (dist_comm ..)) (jetCorank_nonneg K)
-  exact abs_sub_le_iff.2 ⟨by linarith [sh_le_add K X Y], by linarith [sh_le_add K Y X]⟩
-
 @[ext] structure Jets (K : α) where
   val : α
   ge : K ≤ val
@@ -208,14 +203,6 @@ theorem glue_sup (N N' : ι → α) : glue s k N ⊔ glue s k N' = glue s k fun 
   have e := Finset.sum_congr (s₁ := s) rfl fun i _ => e i
   simp only [glue_inf, h.rk_glue, Finset.sum_add_distrib] at a e ⊢
   linarith
-
-theorem glue_sup_cell (N : ι → α) {i} (m : i ∈ s) : glue s k N ⊔ k i = N i ⊔ k i := by
-  classical
-  have e (X : α) : glue s k (fun j => if j = i then X else ⊤) = X ⊔ k i :=
-    le_antisymm ((glue_le m).trans (by simp)) (le_glue_iff.2 fun j _ => by split_ifs with e <;> simp [e])
-  have := h.glue_sup N fun j => if j = i then ⊥ else ⊤
-  rw [e, bot_sup_eq] at this
-  rw [this, ← e]; congr 1; ext j; split_ifs with e <;> simp [e]
 
 end Splits
 end FiniteCoverTheory

@@ -45,10 +45,6 @@ theorem mem_unequal (h : Δ.Places Z x a) : σ ∈ unequal D (a i) (a j) ↔ (S.
     div_eq_div_iff (by simp [h.ne_zero]) (by simp [h.ne_zero]), one_mul]
   rfl
 
-theorem green_apply (h : Δ.Places Z x a) {V : Set D} (m : MeasurableSet V) (s : V ⊆ unequal D (a i) (a j)) :
-    Δ.green (x i) (x j) V = ∫⁻ σ in V, Z.density (a i) (a j) σ ∂haar D := by
-  rw [← Measure.restrict_eq_self _ s, h.green, Measure.restrict_eq_self _ s, Shape.measure, withDensity_apply _ m]
-
 theorem G_eq (h : Δ.Places Z x a) (s : support P ⊆ unequal D (a i) (a j)) : Δ.G P (x i) (x j) = ∫⁻ σ, Z.density (a i) (a j) σ ∂P.measure := by
   have t : (support fun σ => ENNReal.ofReal (P σ)) ⊆ _ := (support_comp_subset ENNReal.ofReal_zero P).trans s
   rw [G, ← setLIntegral_eq_of_support_subset t, h.green, setLIntegral_eq_of_support_subset t, Z.lintegral_measure]

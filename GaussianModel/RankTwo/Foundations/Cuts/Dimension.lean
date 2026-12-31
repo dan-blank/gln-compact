@@ -20,16 +20,6 @@ theorem mono (h : X.DimLE w d δ) (a : d ≤ d' := by linarith) (b : δ ≤ δ' 
 theorem hull_le (h : X.DimLE w d δ) (Λ : ℝ) (l : 0 ≤ Λ := by positivity) : X.hull w Λ ≤ d + Λ * δ := by
   obtain ⟨L, i, a, b⟩ := h; grw [i.cost_hull_le_of_isSub₂ w l, a, b]
 
-theorem isSub (h : X.DimLE w d δ) (i : Y.IsSub X) : Y.DimLE w d δ := by
-  obtain ⟨⟨C, N, A, _, l, rfl, rfl⟩, L, k, a, b⟩ := And.intro i h
-  obtain ⟨J, j, rfl⟩ := isSub_iff.1 k
-  exact (dimLE_sampled_excess_share w C J A).mono (by grw [l, excess_of_ge₂ j]; simpa using a) (by simpa using b)
-
-theorem isPart (h : X.DimLE w d δ) (i : Y.IsPart X s) : Y.DimLE w (s * d) (s * δ) := by
-  obtain ⟨⟨p, Q, q, rfl, l⟩, L, j, a, b⟩ := And.intro i h
-  refine isSub ⟨_, j.mul_right Q, ?_, ?_⟩ l <;> simp only [size_mul, rank_mul', q _, w.mul_const]
-  exacts [by linear_combination Q.size * a, by linear_combination Q.size * b]
-
 theorem exists_cutsTo (h : (X * V).DimLE w d η) (t : ℝ) (t0 : 0 ≤ t := by positivity) (p : 0 < V.size := by positivity) :
     ∃ Y s, X.CutsTo w V t η Y s ∧ s * X.size - Y.size ≤ s * ((t + V.size⁻¹) * d) := by
   obtain ⟨L, i, a, b⟩ := h
@@ -104,9 +94,5 @@ theorem SurvivingShareLE.dimLE (h : X.SurvivingShareLE w V t η δ) (k : (X * V)
 theorem SurvivingShareLE.multLE (h : X.SurvivingShareLE w V t η δ) (k : (X * V).MultLE w μ η) (r : V.RankLE w v) (t0 : 0 ≤ t := by positivity)
     (p : 0 < V.size := by positivity) (l : 0 ≤ μ := by positivity) : X.MultLE w ((t + V.size⁻¹) * v * μ) δ := fun Y s i =>
   ((h.isPart i).dimLE (k _ _ (i.mul_right V))).mono (by rw [rank_mul']; linear_combination (t + V.size⁻¹) * μ * r.mean_mul_le Y.rank_nonneg) le_rfl
-
-theorem SurvivingShareLE.le_mean {u : ℝ} (h : X.SurvivingShareLE w V t η δ) (k : (X * V).MultLE w μ η) (r : V.RankLE w v) (c : X.CutsTo w V u η Y s) (le : u ≤ t) (Λ : ℝ)
-    (l : 0 ≤ Λ := by positivity) (m : 0 ≤ μ := by positivity) : Y.hull w Λ ≤ (t - u + V.size⁻¹) * v * μ * w Y.rank + Λ * (s * δ) :=
-  ((h.cutsTo c).multLE (k.isPart (c.isPart.mul_right V)) r (sub_nonneg.2 le) c.size_pos).dimLE.hull_le Λ
 
 end RankTwoForms.Samp

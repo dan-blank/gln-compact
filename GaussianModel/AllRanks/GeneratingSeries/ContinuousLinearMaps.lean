@@ -106,13 +106,6 @@ theorem slide_slide (g g' : GL ι 𝔸) (h h' : GL κ 𝔸) (Ψ : Test (ι × κ
 
 @[simp] theorem slide_one (Ψ : Test (ι × κ) E) : slide 1 1 Ψ = Ψ := ext_mat fun X => by simp
 
-theorem seminorm_slide (g : GL ι 𝔸) (h : GL κ 𝔸) (k : ℕ) : ∃ C ≥ 0, ∀ Ψ : Test (ι × κ) E, (slide g h Ψ).seminorm k ≤ C * Ψ.seminorm k :=
-  let ⟨_, _, d⟩ := Test.LevelSeminormBound.of_unit (Test.twoSidedMulGL g h)
-  ⟨_, pow_nonneg (zero_le_one.trans d.one_le) k, fun Ψ => d.le (by simp [Test.slide_eq]) k⟩
-
-theorem Lin.slide {f : Test (ι × κ) ℂ → Class P} (l : Lin N f) {g h} (level : ∀ {Ψ : Test (ι × κ) ℂ}, Ψ.level ∣ N' → (slide g h Ψ).level ∣ N) :
-    Lin N' fun Ψ => f (slide g h Ψ) := l.comp ⟨fun _ _ => rfl, fun _ _ => rfl⟩ level (seminorm_slide g h)
-
 structure Within (D : ℕ) (γ : GL κ 𝔸) : Prop where
   ne_zero : D ≠ 0
   mem : ∀ i j, (finiteGL γ).1 i j ∈ multiples (D : ℚ)⁻¹

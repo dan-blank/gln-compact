@@ -9,11 +9,6 @@ variable (F : Type) [Field F] [NumberField F]
 
 abbrev Solenoid := 𝔸[F] ⧸ AdeleRing.principalSubgroup (𝓞 F) F
 
-theorem exists_haar : CompactSpace (Solenoid F) ∧ ∃ (_ : MeasurableSpace (Solenoid F)) (_ : BorelSpace (Solenoid F)) (μ : Measure (Solenoid F)),
-    μ.IsAddHaarMeasure ∧ IsProbabilityMeasure μ := by
-  borelize (Solenoid F)
-  exact ⟨inferInstance, _, ‹_›, .addHaarMeasure ⊤, inferInstance, ⟨Measure.addHaarMeasure_self⟩⟩
-
 variable {F} {φ : GL (Fin 2) 𝔸[F] → ℂ}
 
 theorem map_upper {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (x : R) : map f (upperRightHom x) = upperRightHom (f x) := by
@@ -29,9 +24,5 @@ theorem apply_out (x : 𝔸[F]) (g) : φ (upperRightHom (x : Solenoid F).out * g
 theorem continuous_out (c : Continuous φ) (g) : Continuous fun x : Solenoid F => φ (upperRightHom x.out * g) :=
   (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.2
     ((c.comp (continuous_upperRightHom.mul continuous_const)).congr fun x => (apply_out left x g).symm)
-
-theorem integrable_out (c : Continuous φ) [MeasurableSpace (Solenoid F)] [BorelSpace (Solenoid F)] (μ : Measure (Solenoid F))
-    [μ.IsAddHaarMeasure] (g) : Integrable (fun x : Solenoid F => φ (upperRightHom x.out * g)) μ :=
-  (continuous_out left c g).integrable_of_hasCompactSupport (.of_compactSpace _)
 
 end Automorphic.Example

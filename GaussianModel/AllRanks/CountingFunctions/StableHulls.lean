@@ -81,10 +81,6 @@ theorem hull_mono (l : 0 ≤ Λ) (h : Λ ≤ Λ') : 𝓢.hull N Λ ≤ 𝓢.hull
   obtain ⟨_, _, b, -⟩ := 𝓢.exists_reads₂ x x
   rw [← b.eq l, ← b.eq (l.trans h)]; exact hullIn_mono b.systems b.pos l h
 
-theorem hull_le_add (l : 0 ≤ Λ) (h : Λ ≤ Λ') : 𝓢.hull N Λ' ≤ 𝓢.hull N Λ + (Λ' - Λ) := by
-  obtain ⟨_, _, b, -⟩ := 𝓢.exists_reads₂ x x
-  rw [← b.eq l, ← b.eq (l.trans h)]; exact hullIn_le_add b.systems b.pos l h
-
 theorem hull_mul_le (l : 0 ≤ Λ) (t1 : 1 ≤ t) : 𝓢.hull N (t * Λ) ≤ t * 𝓢.hull N Λ := by
   obtain ⟨_, _, b, -⟩ := 𝓢.exists_reads₂ x x
   rw [← b.eq l, ← b.eq (by positivity)]; exact hullIn_mul_le b.systems b.pos l t1
@@ -93,23 +89,6 @@ theorem hull_div_anti (p : 0 < Λ) (l : Λ ≤ Λ') : 𝓢.hull N Λ' / Λ' ≤ 
   have := 𝓢.hull_mul_le x p.le ((one_le_div p).2 l)
   rw [div_mul_cancel₀ _ p.ne'] at this
   rw [div_le_iff₀ (p.trans_le l)]; exact this.trans_eq (by ring)
-
-theorem concaveOn_hull : ConcaveOn ℝ (Set.Ici 0) (𝓢.hull N) :=
-  have ⟨_, _, b, _⟩ := 𝓢.exists_reads₂ x x; (concaveOn_hullIn b.systems b.pos).congr fun _ l => b.eq l
-
-theorem hull_congr (e : ∀ᶠ n in 𝒰, N n = M n) (l : 0 ≤ Λ) : 𝓢.hull N Λ = 𝓢.hull M Λ := by
-  obtain ⟨_, _, b, b'⟩ := 𝓢.exists_reads₂ (M := M) x ((x.and e).mono fun _ h => h.2 ▸ h.1)
-  rw [← b.eq l, ← b'.eq l]; exact hullIn_congr (e.mono fun _ h => by simp [h])
-
-theorem hull_le_of_covers (y : Systems k 𝒰 M) (h : ∀ ε > 0, ∀ᶠ n in 𝒰, Sys.Covers k ε (M n) (N n)) (l : 0 ≤ Λ) : 𝓢.hull N Λ ≤ 𝓢.hull M Λ := by
-  obtain ⟨P, κ, b, b'⟩ := 𝓢.exists_reads₂ x y
-  refine le_of_forall_pos_le_add fun θ p => ?_
-  obtain ⟨ε, ε0, lt⟩ := exists_pos_mul_lt p Λ
-  refine le_of_tendsto_of_tendsto (b.tendsto l) ((b'.tendsto l).add_const θ) ?_
-  filter_upwards [h ε ε0, b.negligible.systems] with n h o
-  have := b.pos n
-  rw [div_add' _ _ _ this.ne', mul_comm (P n), mul_comm (P n)]; gcongr ?_ / _
-  linear_combination h _ o (Λ * κ n) (by positivity) + κ n * lt.le
 
 theorem hull_dyadic (a : ℤ) (l : 0 ≤ Λ) : 𝓢.hull (φ.dyadic N a) ((2 ^ a) ^ d * Λ) = (2 ^ a) ^ d * 𝓢.hull N Λ := by
   have per : Function.Periodic (fun a : ℤ => 𝓢.hull (φ.dyadic N a) ((2 ^ a) ^ d * Λ) / (2 ^ a) ^ d) 1 := fun a => by
@@ -155,11 +134,6 @@ theorem hull_le_mul (x : Systems k 𝒰 N) (y : Systems k 𝒰 M) (l : 0 ≤ Λ)
   rw [← b.eq l, ← b'.eq l, ← mul_assoc]; exact hullIn_le_mul b.systems b.pos 𝓢.rich y l
 
 theorem hull_le_mul_left (x : Systems k 𝒰 N) (y : Systems k 𝒰 M) (l : 0 ≤ Λ) : 𝓢.hull N Λ ≤ 𝓢.hull (M * N) Λ := mul_comm N M ▸ 𝓢.hull_le_mul x y l
-
-theorem hull_mul_le_of_size (x : Systems k 𝒰 N) (y : Systems k 𝒰 M) (t0 : 0 ≤ t) (h : ∀ᶠ n in 𝒰, (M n).size ≤ t * (M n).rank) (l : 0 ≤ Λ) :
-    𝓢.hull (N * M) (t * Λ) ≤ t * 𝓢.hull N Λ := by
-  obtain ⟨_, _, b, b'⟩ := 𝓢.exists_reads₂ x (x.mul y)
-  rw [← b.eq l, ← b'.eq (by positivity), ← mul_assoc]; exact hullIn_mul_le_of_size b.systems b.pos 𝓢.rich y t0 h l
 
 theorem hull_sub_le (x : Systems k 𝒰 N) (s : 0 < σ) (h : ∀ᶠ n in 𝒰, (Y n).IsSub k (N n) ∧ σ * (N n).rank ≤ (Y n).rank) (l : 0 ≤ Λ) (le : Λ ≤ Λ') :
     σ * (𝓢.hull Y Λ' - 𝓢.hull Y Λ) ≤ 𝓢.hull N Λ' - 𝓢.hull N Λ := by

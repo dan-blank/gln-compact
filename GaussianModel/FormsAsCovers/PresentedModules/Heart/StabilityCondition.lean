@@ -77,9 +77,6 @@ variable {d : Divisible 𝔸} (Λ : Angles d) (c : Coeffs) {X : 𝔸.Mod c.R} {�
 
 theorem complete : Shear.IsComplete (Λ.τ c) := (Λ.good c).complete
 
-theorem deform {t a} (h : Shear.IsTest (Λ.τ c) t a) (l : a ∈ Icc 0 (1 / 4)) : ∃ σ : Stability (𝔸.Mod c.R), (∀ X, σ.Z X = (Λ.τ c).Z X + t X) ∧
-    Shear.IsComplete σ ∧ (Λ.τ c).Turns σ.toSlicing id (2 * a) ∧ Shear.Comparable (Λ.τ c) σ 2 := h.exists_deform (Λ.complete c) l
-
 theorem stretch {a : ℝ} (p : 0 < a) : ∃ C, ∀ c, ∃ σ, Shear.IsShear (Λ.τ c) σ (fun X => a * ((Λ.τ c).Z X).im) ∧ Shear.IsComplete σ ∧ Shear.Comparable (Λ.τ c) σ C := by
   obtain ⟨β, o, small, tiny⟩ := ((eventually_le_nhds (half_pos p)).and (eventually_le_nhds (one_half_pos (α := ℝ)))).exists_gt
   simp only [← Shear.proj_top]

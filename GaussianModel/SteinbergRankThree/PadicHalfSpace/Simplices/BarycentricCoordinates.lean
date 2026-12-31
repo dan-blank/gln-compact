@@ -22,16 +22,12 @@ theorem real_pos : (0 : ℝ) < ℓ := one_pos.trans one_lt_real
 
 theorem hat_nonneg (v z) : 0 ≤ hat v z := le_max_left ..
 
-theorem hat_le_one (v z) : hat v z ≤ 1 := max_le zero_le_one (sub_le_self _ (Real.logb_nonneg one_lt_real (one_le_spread ..)))
-
 theorem hat_ne_zero_iff : hat v z ≠ 0 ↔ 0 < hat v z := (hat_nonneg v z).lt_iff_ne'.symm
 
 theorem hat_pos_iff : 0 < hat v z ↔ spread (pt v) z < ℓ := by
   rw [hat, lt_max_iff, or_iff_right (lt_irrefl _), sub_pos, Real.logb_lt_iff_lt_rpow one_lt_real (NNReal.coe_pos.2 (spread_pos ..)), Real.rpow_one]; norm_cast
 
 @[simp] theorem hat_smul (v z) : hat (γ • v) (γ • z) = hat v z := by rw [hat, spread_congr_left (spread_pt_smul ..), spread_smul, hat]
-
-theorem hat_congr (h : spread y z = 1) (v) : hat v y = hat v z := by rw [hat, spread_congr_right h, hat]
 
 theorem hat_pt (u v) : hat u (pt v) = if u = v then 1 else 0 := by
   split_ifs with h
@@ -141,8 +137,6 @@ theorem affine_mul (c m z) : affine (c * m ·) z = c * affine m z := by simp onl
 
 theorem affine_neg (m z) : affine (-m) z = -affine m z := by simpa using! affine_mul (-1) m z
 
-theorem affine_sub (m n z) : affine (m - n) z = affine m z - affine n z := by simp only [sub_eq_add_neg, affine_add, affine_neg]
-
 @[simps] def affineLin : (Vertex → ℝ) →ₗ[ℝ] Hs → ℝ where
   toFun := affine
   map_add' m n := funext (affine_add m n)
@@ -200,13 +194,6 @@ theorem smul_mem_chamber_iff : s⁻¹ • z ∈ chamber ↔ support (hat · z) �
   obtain ⟨k, e⟩ := h n
   rw [corner_eq_smul, smul_left_cancel_iff] at e
   simpa [e] using pt_corner_mem 1 k
-
-theorem spread_eq_one_iff_hat : spread y z = 1 ↔ ∀ v, hat v y = hat v z := by
-  refine ⟨hat_congr, fun h => spread_eq_one.2 fun a => NNReal.eq ?_⟩
-  rcases eq_or_ne a 0 with rfl | n
-  · simp
-  refine Real.logb_injOn_pos one_lt_real (by simpa) (by simpa) ?_
-  rw [coe_nnnorm, coe_nnnorm, ← affine_form a y, ← affine_form a z]; simp only [affine, h]
 
 end Vertex
 end SteinbergRankThree.Half

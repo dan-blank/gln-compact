@@ -80,9 +80,6 @@ def ofUnitary (π : G →* Matrix.unitaryGroup ι ℂ) (c : Continuous π) (i : 
       have : (π g).1 * (π g).1ᴴ = 1 := (π g).2.2
       rw [frobenius_sq, frobenius_sq, Matrix.trace_mul_comm, Matrix.trace_mul_comm xᴴ]; simp [mul_assoc, ← mul_assoc (π g).1, this] }
 
-theorem inner_ofUnitary (π : G →* Matrix.unitaryGroup ι ℂ) (c i g h) :
-    ⟪ofUnitary π c i g, ofUnitary π c i h⟫ = ((π g).1ᴴ * (π h).1).trace.re := rfl
-
 theorem nonempty [IsTopologicalGroup G] [CompactSpace G] [T2Space G] (h : NoSmallSubgroups G) : Nonempty (MatrixGroup G) := by
   obtain ⟨V, v, h⟩ := h
   obtain ⟨n, ρ, c, s, k⟩ := exists_rep v

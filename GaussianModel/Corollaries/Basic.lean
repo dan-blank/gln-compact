@@ -14,14 +14,6 @@ variable (E : Type) [Field E] [NumberField E]
 
 def Forward : Prop := ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n E, FormsAsCovers.Statement.IsCover f
 
-def ConverseForms : Prop := ∀ ⦃L : Lin⦄ [World L] [Integers.Large L] ⦃Θ : Integers.Theta L⦄, Equipped L →
-  ∀ ⦃k : Type⦄ [Field k] [NumberField k] [IsImaginaryQuadratic k] ⦃F : Forms k⦄, F.SatisfiesClassicalTheorems → ∀ ⦃α : Place k → Multiset ℂ⦄, Represents Θ α →
-    ∃ l : Multiset F.Form, (∀ σ ∈ l, Represents Θ (F.α σ)) ∧ ∀ᶠ v in cofinite, α v = l.bind (F.α · v)
-
-def ConverseRational : Prop := ∀ ⦃L : Lin⦄ [World L] [Integers.Large L] ⦃Θ : Integers.Theta L⦄, Equipped L →
-  ∀ ⦃Q : RationalCuspForms⦄ ⦃F : AllForms⦄, AllSatisfyClassicalTheorems Q F → ∀ ⦃α : Place ℚ → Multiset ℂ⦄, Represents Θ α →
-    ∃ l : Multiset Q.Form, (∀ π ∈ l, Represents Θ fun p : Place ℚ => Q.α π (ResidueFieldSize p)) ∧ ∀ᶠ p in cofinite, α p = Q.params l (ResidueFieldSize p)
-
 def Converse : Prop := ∀ ⦃L : Lin⦄ [World L] [Integers.Large L] ⦃Θ : Integers.Theta L⦄, Equipped L → ∀ ⦃α : Place E → Multiset ℂ⦄, Represents Θ α →
   ∃ l : Multiset (CuspFormAnyRank E), ∀ᶠ v in cofinite, α v = l.bind (·.params v)
 

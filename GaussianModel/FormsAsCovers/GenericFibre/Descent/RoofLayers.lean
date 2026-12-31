@@ -10,13 +10,6 @@ variable {C M : Type*} [Category C] [Abelian C] [Category M] [Abelian M] {δ : C
 section
 variable (u : End E) (f : E ⟶ T) (l : ℕ)
 
-theorem comp_orbit_iff {t : X ⟶ E} : t ≫ orbit u f l = 0 ↔ ∀ i ≤ l, t ≫ (u ^ i : End E) ≫ f = 0 := by
-  refine ⟨comp_orbit, fun h => ?_⟩
-  induction l generalizing t with
-  | zero => exact (t ≫= Category.id_comp f).symm.trans (h 0 le_rfl)
-  | succ l ih =>
-    exact comp_orbit_succ.2 ⟨ih fun i _ => h i (by omega), (Category.assoc ..).symm.trans (ih fun i _ => by simpa [pow_succ] using h (i + 1) (by omega))⟩
-
 abbrev kernelOrbitInclusion : kernel (orbit u f (l + 1)) ⟶ kernel (orbit u f l) := kernel.lift _ (kernel.ι _) (comp_orbit_succ.1 (kernel.condition _)).1
 
 abbrev kernelOrbitShift : kernel (orbit u f (l + 1)) ⟶ kernel (orbit u f l) :=
@@ -44,14 +37,6 @@ end
   map_add' a b := (fun a b c d : P ⟶ P => show biprod.map (a + b) (c + d) = biprod.map a c + biprod.map b d by apply biprod.hom_ext <;> simp)
     (a true) (b true) (a false) (b false)
 
-theorem exists_common (add : IsAdditive δ) (q : Floor δ 0 Q) {ι : Type*} (p : ι → (E ⟶ Q)) (s : Finset ι) :
-    ∃ (T : C) (f : E ⟶ T), Floor δ 0 T ∧ ∀ {X} (t : X ⟶ E), t ≫ f = 0 ↔ ∀ i ∈ s, t ≫ p i = 0 := by
-  induction s using Finset.cons_induction with
-  | empty => exact ⟨Q, 0, q, by simp⟩
-  | cons i s _ h =>
-    obtain ⟨T, f, t, h⟩ := h
-    exact ⟨_, biprod.lift (p i) f, (q.ext add (.biprod ..) t).mono, by simp [biprod.ext_to_iff, h]⟩
-
 variable [SemiLength C] [SemiLength M] {K : C ⥤ M} [K.Additive]
 
 structure IsRows (K : C ⥤ M) [K.Additive] (δ : C → ℝ) (A : ℝ) : Prop where
@@ -68,45 +53,7 @@ include h
 
 theorem exact {S : ShortComplex C} (s : S.ShortExact) (f : Floor δ 0 S.X₃) : (S.map K).ShortExact := .mk' (h.right s).1 (h.mono s f) (h.right s).2
 
-theorem mono_kernel (t : Floor δ 0 T) (f : E ⟶ T) : Mono (K.map (kernel.ι f)) :=
-  h.mono (shortExact_cokernel (kernel.ι f)) (t.sub (Abelian.factorThruCoimage f))
-
-theorem rank_kernel (t : Floor δ 0 T) {f : E ⟶ T} {g : E ⟶ Q} (w) : RamanujanBound.rank (K.map (kernel.lift g (kernel.ι f) w)) = len (K.obj (kernel f)) :=
-  have := h.mono_kernel t f
-  @rank_of_mono _ _ _ _ _ _ _ (mono_of_mono_fac ((K.map_comp ..).symm.trans (congrArg K.map (kernel.lift_ι g (kernel.ι f) w))))
-
 theorem copies (t : Floor δ 0 T) (l : ℕ) : Floor δ 0 (copies T l) := (t.copies h.add l).mono
-
-theorem exists_scalars (a : R →+* End E) (sc : IsScalars ξ S) (q : Floor δ 0 Q) (p : E ⟶ Q) (n : ℕ) (pos : 0 < η) : ∃ (T : C) (f : E ⟶ T), Floor δ 0 T ∧
-    (∀ {X} (t : X ⟶ E), (∀ g ∈ S, t ≫ a g ≫ p = 0) → t ≫ f = 0) ∧ (∀ {X} {t : X ⟶ E}, t ≫ f = 0 → t ≫ p = 0) ∧
-    ∀ U : Finset R, ↑U ⊆ S → ∃ (X : ℕ → C) (k : ∀ l, X l ⟶ kernel (orbit (a ξ) f (l + 1))),
-      ∑ l ∈ .range n, (len (K.obj (kernel (orbit (a ξ) f (l + 1)))) - RamanujanBound.rank (K.map (k l))) ≤ η ∧
-        ∀ l, ∀ g ∈ U, (k l ≫ kernel.ι _ ≫ a g) ≫ orbit (a ξ) f l = 0 := by
-  classical
-  choose T f floor mem using exists_common h.add q fun g => a g ≫ p
-  have iff {s l X} {t : X ⟶ E} : t ≫ orbit (a ξ) (f s) l = 0 ↔ ∀ i ≤ l, ∀ g ∈ s, t ≫ a (g * ξ ^ i) ≫ p = 0 := by
-    rw [comp_orbit_iff]
-    exact forall₂_congr fun i _ => by simpa using mem s (t ≫ (a ξ ^ i : End E))
-  let size (s : {s : Finset R // 1 ∈ s ∧ ↑s ⊆ S}) := ∑ l ∈ .range n, len (K.obj (kernel (orbit (a ξ) (f s) (l + 1))))
-  have : Nonempty {s : Finset R // 1 ∈ s ∧ ↑s ⊆ S} := ⟨{1}, by simpa using sc.one⟩
-  obtain ⟨⟨s, one, sub⟩, best⟩ := exists_lt_of_ciInf_lt (lt_add_of_pos_right (iInf size) pos)
-  refine ⟨_, f s, floor s, fun t k => (mem s t).2 fun g m => k g (sub m), fun k => by simpa using (mem s _).1 k 1 one, fun U u => ?_⟩
-  choose! x hx y hy eq using sc.koszul
-  obtain ⟨s', hs⟩ : ∃ s', s' = s ∪ (Finset.image₂ x s U ∪ Finset.image₂ y s U) := ⟨_, rfl⟩
-  have all (l) := iff.1 (kernel.condition (orbit (a ξ) (f s') (l + 1)))
-  refine ⟨_, fun l => kernel.lift _ (kernel.ι (orbit (a ξ) (f s') (l + 1))) (iff.2 fun i k g m => all l i k g (by simp [hs, m])), ?_,
-    fun l g m => iff.2 fun i k g' m' => ?_⟩
-  · simp only [h.rank_kernel (h.copies (floor s') _), Finset.sum_sub_distrib]
-    refine sub_le_iff_le_add'.2 (best.le.trans (add_le_add_left (ciInf_le (f := size) ⟨0, ?_⟩ ⟨s', by simp [hs, one], ?_⟩) _))
-    · rintro _ ⟨s, rfl⟩; exact Finset.sum_nonneg fun _ _ => len_nonneg _
-    simp only [hs, Finset.coe_union, Finset.coe_image₂, Set.union_subset_iff, Set.image2_subset_iff]
-    exact ⟨sub, fun g m g' m' => hx g (sub m) g' (u m'), fun g m g' m' => hy g (sub m) g' (u m')⟩
-  have e : a g ≫ a (g' * ξ ^ i) = (a (x g' g * ξ ^ i)).asHom + (a (y g' g * ξ ^ (i + 1))).asHom := by
-    rw [← End.mul_def, ← map_mul, mul_assoc, ((sc.comm g (u m)).pow_left i).eq, ← mul_assoc, eq g' (sub m') g (u m), add_mul, mul_assoc, ← pow_succ',
-      map_add]
-  rw [kernel.lift_ι_assoc, Category.assoc, reassoc_of% e, Preadditive.add_comp, Preadditive.comp_add]
-  exact (congrArg₂ (· + ·) (all l i (by omega) _ (hs ▸ Finset.mem_union_right _ (Finset.mem_union_left _ (Finset.mem_image₂_of_mem m' m))))
-    (all l _ (by omega) _ (hs ▸ Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_image₂_of_mem m' m))))).trans (add_zero 0)
 
 variable (t : Floor δ 0 T) (u : End E) (f : E ⟶ T)
 include t

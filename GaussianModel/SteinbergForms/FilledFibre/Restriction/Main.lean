@@ -67,7 +67,6 @@ abbrev twigs := B.orders.twigs B.centre
 abbrev fibre := B.twigs.fibre B.V
 abbrev filled := B.twigs.filled B.V
 
-theorem filled_fibre : B.filled.toFibre = B.fibre := rfl
 theorem stationary : B.filled.Stationary := B.twigs.stationary _
 theorem bumps : B.filled.Bumps := B.orders.bumps _ B.centre
 

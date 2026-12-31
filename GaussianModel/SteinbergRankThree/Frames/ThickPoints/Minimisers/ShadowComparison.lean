@@ -94,8 +94,6 @@ def gap (X Y : ℝ → Ω.Sub Unit) : ℝ := ∫ τ in 0..1, exc (X τ) (Y τ)
 
 variable {X Y Z X' Y' : ℝ → Ω.Sub Unit}
 
-theorem gap_nonneg (X Y : ℝ → Ω.Sub Unit) : 0 ≤ gap X Y := intervalIntegral.integral_nonneg zero_le_one fun _ _ => exc_nonneg ..
-
 theorem gap_le {g : ℝ → ℝ} (i : IntervalIntegrable g volume 0 1) (h : ∀ τ ∈ Ioo 0 1, exc (X τ) (Y τ) ≤ g τ) : gap X Y ≤ ∫ τ in 0..1, g τ := by
   simp only [gap, intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
   exact integral_mono_of_nonneg (.of_forall fun _ => exc_nonneg ..) (i.1.mono_set Ioo_subset_Ioc_self) (ae_restrict_of_forall_mem measurableSet_Ioo h)

@@ -29,10 +29,4 @@ def Riemann (Q : RationalCuspForms) (π : Q.Form) : Prop := ∀ s, 0 < meromorph
 
 def Ramanujan (Q : RationalCuspForms) (π : Q.Form) : Prop := ∀ p : ℕ, p.Prime → ∀ z ∈ Q.α π p, ‖z‖ ≤ 1
 
-def Claims : Prop := ∀ (Q : RationalCuspForms) (F : AllForms), AllSatisfyClassicalTheorems Q F → (∀ π, Q.rank π = 3 → RankThreeCuspFormHypotheses Q π) →
-  ∀ (E D : Type) [Field E] [NumberField E] [IsTotallyReal E] [IsGalois ℚ E] [DivisionRing D] [Algebra E D] [Algebra.IsCentral E D],
-    Module.finrank ℚ E = 3 → Module.finrank E D = 9 → ∀ (f : Eigenform E D) (v), IsRational v → f.Steinberg v →
-      ∀ π (χ : ℕ → ℂ), IsCharacter (fun p : Place ℚ => χ (ResidueFieldSize p)) → IsBaseChange (fun p => (Q.α π p).map (χ p * ·)) f.α →
-        Riemann Q π ∧ Ramanujan Q π
-
 end SteinbergRankThree.Full.Statement

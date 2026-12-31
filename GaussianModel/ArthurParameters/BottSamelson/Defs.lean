@@ -25,9 +25,6 @@ def model : (G.tower w k).Model w.length := (G.exists_model w k).choose
 
 abbrev B : Variety k := (G.model w k).X
 
-def divisor (j : Fin w.length) : (G.B w k).Form :=
-  ⟨plain _ _ ((G.tower w k).γ j 1), ⟨_, (G.exists_model w k).choose_spec.1 j j.2⟩, forms_comp _ (entry_mem _ _ 1)⟩
-
 def pluckerForm (l : j ≤ w.length) (S : G.Rows w k j b) : (G.B w k).Form :=
   ⟨plain _ _ (G.hodge w k j b), ⟨_, (G.exists_model w k).choose_spec.2 j l b S⟩, by
     have := forms_comp (plain _ w.length) (G.plucker_mem_forms w k j b S)
@@ -42,15 +39,6 @@ theorem span_plucker (m : Gal R) : Ideal.span (.range fun S => value m (G.plucke
     exact .trans (congrArg det (by ext; simp [mul_apply])) (detRowAlternating.map_sum fun i q => U i q • V q)
   rw [f, det_one] at this
   exact (Ideal.eq_top_iff_one _).2 (Set.mem_of_eq_of_mem this (Ideal.sum_mem _ fun S _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨S, e S⟩)))
-
-theorem exists_plucker_notMem (l : j ≤ w.length) (x : (G.B w k).Point) : ∃ S, (G.pluckerForm w k j b l S).val ∉ x.ideal := by
-  obtain ⟨m, e⟩ := (G.model w k).coords_surjective x.coords
-  by_contra! no
-  exact top_ne_bot ((G.span_plucker w k j b m).symm.trans (Ideal.span_eq_bot.2 (Set.forall_mem_range.2 fun S =>
-    congr(($e).eval (G.pluckerForm w k j b l S).val).trans (Ideal.algebraMap_residueField_eq_zero.2 (no S)))))
-
-theorem generated_hodge (l : j ≤ w.length) : (G.B w k).Generated (plain _ _ (G.hodge w k j b)) := fun x =>
-  have ⟨S, h⟩ := G.exists_plucker_notMem w k j b l x; ⟨(G.pluckerForm w k j b l S).val, (G.pluckerForm w k j b l S).mem, h⟩
 
 variable {G b} in
 theorem IsBasis.le_of_minors {g g' : GL n R⸨X⸩} {N V V' S c} (p : G.IsBasis b g N V) (p' : G.IsBasis b g' N V') (u : IsUnit (V.submatrix S id).det)

@@ -126,8 +126,5 @@ def Acts.emb (h : Λ.Acts φ) : PartialRankEmbedding (Λ.cls P) L' := h.exists_p
 
 theorem Acts.to_emb (h : Λ.Acts φ) (t : Λ.To X Y) (p : ∀ n, P n (X n)) : Λ.To (fun n => φ n (X n)) (h.emb Y) := h.exists_pEmb.choose_spec t p
 
-theorem Acts.on_emb (h : Λ.Acts φ) (t : Λ.To X Y) (p : ∀ n, P n (X n)) {S : Set Site} (o : ∀ n, On S (φ n (X n))) : On S (h.emb Y) :=
-  Λ.on_of_to (h.to_emb t p) o
-
 end Limit.Power
 end GaussianFoundations

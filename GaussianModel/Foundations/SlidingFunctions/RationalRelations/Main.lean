@@ -44,21 +44,6 @@ omit [IntegerFacts] in
 theorem exists_orbit_repr (o : M.IsModuleOfSystem S) (j) : ∃ b : Orbit M, b.i = 0 ∧ ∀ a, (basis S ι).repr a j = a ⬝ᵥ tr S ι b.σ :=
   have ⟨p, σ, g, f, r⟩ := basis_spec j; ⟨⟨⟨p, g.prime⟩, σ, (Links.coefs_good o).2 g, f, 0, 1⟩, rfl, by simpa [Orbit.σ]⟩
 
-theorem finrank_forms [Rationality ℓ] {𝔠} (t : Typed M 𝔠) (one : 𝔠 0 = 1) :
-    Module.rank ℚ (Submodule.span ℚ (range fun b : Orbit M => 𝔠 b.i * tr S ι b.σ)) = Fintype.card (MotiveIndex S ι) := by
-  classical
-  choose o z r using exists_orbit_repr (ι := ι) t.of
-  have i : LinearIndependent ℚ fun j => tr S ι (o j).σ := Fintype.linearIndependent_iff.2 fun q e j => by
-    have := congr(basis S ι j ⬝ᵥ $e)
-    simp only [dotProduct_sum, dotProduct_smul, ← r] at this
-    simpa [Finsupp.single_apply] using this
-  refine .trans (congrArg (fun V : Submodule ℚ _ => Module.rank ℚ V) (Submodule.span_eq_span (range_subset_iff.2 fun b => ?_)
-    (range_subset_iff.2 fun j => Submodule.subset_span ⟨o j, by simp [z, one]⟩))) (rank_eq_card_basis (.span i))
-  choose q e using fun j => t.mul_mem (repr_mem (basis_mem j)) b.i _ (b.frobPow t.of)
-  refine (Submodule.mem_span_range_iff_exists_fun _).2 ⟨q, (dotProductEquiv ℂ _).injective ((basis S ι).ext fun j => ?_)⟩
-  simp only [dotProductEquiv_apply_apply, dotProduct_comm _ (basis S ι j), dotProduct_sum, dotProduct_smul, ← r]
-  simpa [Finsupp.single_apply, dotProduct, mul_left_comm, mul_assoc] using e j
-
 variable {L : Lin} [World L] {R : Digits L ℓ} [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {Z : Flow} (T : Tower D Z) (c : Lead R)
   [Averaging L]
 
@@ -95,15 +80,6 @@ theorem exists_class : ∃ (a : MotiveIndex S ι → ℂ) (E : IntermediateField
   rw [← key]
   exact ⟨by simp [sum_dotProduct], sum_mem fun j _ => mul_mem (IntermediateField.subset_adjoin _ _ ⟨j, rfl⟩)
     (bot_le (α := IntermediateField ℚ ℂ) (basis_mem j _ (b'.frobPow o)))⟩
-
-include o t re im in
-theorem finrank_vectors : Module.rank ℚ (Submodule.span ℚ (range fun b : Orbit M => (tr S ι b.σ, b.pow α))) = Fintype.card (MotiveIndex S ι) := by
-  have := rationality T c box
-  obtain ⟨a, _, _, h⟩ := exists_class ι T c box o t re im
-  refine .trans ?_ ((rank_map_eq (f := LinearMap.id.prod (dotProductBilin ℚ ℚ a)) (fun _ _ => congrArg Prod.fst) _).trans
-    (finrank_forms (typed_one o t) rfl))
-  rw [Submodule.map_span, ← range_comp]
-  exact congrArg (fun f => Module.rank ℚ (Submodule.span ℚ (range f))) (funext fun b => by simp [(h b).1])
 
 theorem tate : Tate T c := ⟨fun {S M α} ι o t re im => by
   obtain ⟨a, E, _, h⟩ := exists_class ι T c box o t re im

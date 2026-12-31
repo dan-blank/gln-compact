@@ -1,4 +1,4 @@
-import GaussianModel.Foundations.Nullstellensatz.MeanField.Example
+import GaussianModel.Foundations.Nullstellensatz.MeanField.Equations
 import GaussianModel.Foundations.Nullstellensatz.MeanField.FlatSpecialisation
 import GaussianModel.Foundations.Nullstellensatz.MeanField.ClosedSystems
 import GaussianModel.Foundations.Nullstellensatz.DeFinetti.Main
@@ -11,11 +11,5 @@ theorem theorem62 : FlatVariationalPrinciple := theorem62_of theorem61
 theorem theorem63 : ExistsFlatSpecialisation := theorem63_of theorem61
 
 theorem theoremA : MaximalRankOfSolutions := theoremA_of theorem62 theorem63
-
-theorem corollary641 : ConsistentSystemHasFlatSolution := corollary641_of theorem63
-
-theorem corollary642 : SolutionOfApproximateSolutions := corollary642_of theorem63
-
-theorem corollary643 : SubspacesOfConstantSums := corollary643_of theorem63
 
 end GaussianFoundations.Nullstellensatz

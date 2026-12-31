@@ -40,10 +40,6 @@ theorem of_greatest {s : Finset α} {φ : α → X → ℝ} (h : ∀ a ∈ s, Is
   · exact IsPiecewiseLinear₃.zero.congr fun x => by simpa using e x
   · exact (IsPiecewiseLinear₃.sup' n h).congr fun x => le_antisymm (by simpa using l x) (by simpa using e x)
 
-theorem of_least {s : Finset α} {φ : α → X → ℝ} (h : ∀ a ∈ s, IsPiecewiseLinear₃ B (φ a)) (l : ∀ x, ∀ a ∈ s, f x ≤ φ a x)
-    (e : ∀ x, ∃ a ∈ s, φ a x ≤ f x) : IsPiecewiseLinear₃ B f := by
-  simpa using (of_greatest (f := fun x => -f x) (fun a m => (h a m).neg) (by simpa) (by simpa)).neg
-
 theorem comp (h : IsPiecewiseLinear₃ B f) (φ : Y → X) {C : Set (Y → ℝ)} (k : ∀ g ∈ B, IsPiecewiseLinear₃ C fun y => g (φ y)) : IsPiecewiseLinear₃ C fun y => f (φ y) := by
   induction h with
   | one => exact .one

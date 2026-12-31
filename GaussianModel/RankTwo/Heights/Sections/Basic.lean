@@ -112,9 +112,6 @@ theorem lat_map_neutral (x : 𝓛.neutral X) (f : Mat ι κ) (u) : lat ((𝓛.em
   have z k : v (.inr k) = 0 := congrFun (by simpa using p.2 : (fun k => v (.inr k)) = 0) k
   simpa [z, Pi.neg_def] using q
 
-theorem embeddedLattice_sup (x : 𝓛.neutral X) (y : 𝓛.neutral Y) (u) : 𝓛.embeddedLattice Z (X ⊔ Y) u = 𝓛.embeddedLattice Z X u ⊔ 𝓛.embeddedLattice Z Y u := by
-  simp only [embeddedLattice, Hom.map_sup, 𝓛.lat_sup_neutral x y, ← sup_sup_distrib_right]
-
 @[gcongr] theorem auxiliary_mono (z : Z ≤ Z') (l : X ≤ Y) (u) : 𝓛.embeddedLattice Z X u ≤ 𝓛.embeddedLattice Z' Y u := by unfold embeddedLattice; gcongr
 
 theorem relImage_relationLattice_le (n : 𝓛.neutral R) (t : R.map .fst = ⊤) (f : R.comap .inr = ⊥) (i : Indep R Z) (u θ) :

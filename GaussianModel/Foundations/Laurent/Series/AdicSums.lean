@@ -93,8 +93,6 @@ theorem Converges.mul_right (c : Converges f) (h : X ∈ Ser.series F) : Converg
 theorem mul_adicSum (c : Converges f) (h : X ∈ series F) : X * adicSum f = ∑ₜ i, X * f i := by simpa using (c.sandwich h (one_mem _)).2.symm
 theorem adicSum_mul (c : Converges f) (h : X ∈ series F) : adicSum f * X = ∑ₜ i, f i * X := by simpa using (c.sandwich (one_mem _) h).2.symm
 theorem Converges.smul (c : Converges f) (s : Scalar (Ser F)) : Converges fun i => s • f i := by simpa only [Algebra.smul_def] using c.mul_left scalar_mem_series
-theorem smul_adicSum (c : Converges f) (s : Scalar (Ser F)) : s • adicSum f = ∑ₜ i, s • f i := by simpa only [Algebra.smul_def] using mul_adicSum c scalar_mem_series
-
 theorem Converges.add (c : Converges f) (d : Converges f') : Converges fun i => f i + f' i :=
   ⟨fun i => add_mem (c.series i) (d.series i), fun a => ((c.small a).and (d.small a)).mono fun _ h => add_mem h.1 h.2⟩
 
@@ -104,9 +102,6 @@ theorem Converges.sub (c : Converges f) (d : Converges f') : Converges fun i => 
 theorem adicSum_add (c : Converges f) (d : Converges f') : ∑ₜ i, (f i + f' i) = adicSum f + adicSum f' :=
   ext (by simp) (by is_series) fun n => by simp [coeff_adicSum, c, d, c.add d, finsum_add_distrib (c.finite n) (d.finite n)]
 
-theorem adicSum_sub (c : Converges f) (d : Converges f') : ∑ₜ i, (f i - f' i) = adicSum f - adicSum f' := by
-  rw [eq_sub_iff_add_eq, ← adicSum_add (c.sub d) d]; simp
-
 @[simp] theorem converges_copy {g : Sym} : (Converges fun i => g • f i) ↔ Converges f := by constructor <;> rintro ⟨⟩ <;> constructor <;> simp_all
 
 @[simp] theorem copy_adicSum (g : Sym) : g • adicSum f = ∑ₜ i, g • f i := by
@@ -114,17 +109,10 @@ theorem adicSum_sub (c : Converges f) (d : Converges f') : ∑ₜ i, (f i - f' i
   · exact (c.map (DistribSMul.toAddMonoidHom _ g) (fun _ => copy_mem_series) fun a => ⟨a, fun _ => Val.copy⟩).2.symm
   · simp [adicSum_of_not_converges, c]
 
-theorem adicSum_apart (h : f ⫫ z) : adicSum f ⫫ z := h.of fun g e => (copy_adicSum g).trans (congrArg adicSum e)
-theorem lies_adicSum [Countable ι] {S} (h : ∀ i, Lies S (f i)) : Lies S (adicSum f) := (lies_pi.2 h).of fun g e => (copy_adicSum g).trans (congrArg adicSum e)
-
 theorem adicSum_equiv (e : κ ≃ ι) (f : ι → Ser F) : ∑ₜ k, f (e k) = adicSum f := by
   by_cases c : Converges f
   · exact ext (by simp) (by simp) fun n => by rw [coeff_adicSum c, coeff_adicSum (c.comp e.injective), ← finsum_comp_equiv e]
   · rw [adicSum_of_not_converges c, adicSum_of_not_converges fun d => c (by simpa using d.comp e.symm.injective)]
-
-theorem adicSum_comp (c : Converges f) {e : κ → ι} (i : Injective e) (z : ∀ i ∉ range e, f i = 0) : ∑ₜ k, f (e k) = adicSum f :=
-  (sums (fun _ => c.series _) fun a => let ⟨s, h⟩ := c.exists_finset a
-    ⟨s.preimage e i.injOn, by simp +contextual [h], by rw [Finset.sum_preimage e s _ f fun i _ => z i]; exact c.sub_sum s h⟩).2
 
 theorem Converges.group (c : Converges f) (π : ι → κ) (S : κ → Finset ι) (e : ∀ i k, i ∈ S k ↔ π i = k) :
     (Converges fun k => ∑ i ∈ S k, f i) ∧ ∑ₜ k, ∑ i ∈ S k, f i = adicSum f := by
@@ -144,9 +132,6 @@ theorem Converges.rows {f : ι × κ → Ser F} (c : Converges f) : (Converges f
   refine ⟨s.image Prod.fst, fun i m => Val.adicSum fun k => h _ (by grind), ?_⟩
   simpa [Finset.sum_product] using sub_mem (c.sub_sum (s.image Prod.fst ×ˢ s.image Prod.snd) fun p m => h p fun n => m (Finset.subset_product n))
     (sum_mem (t := s.image Prod.fst) fun i _ => (c.row i).sub_sum (s.image Prod.snd) fun k m => h _ (by grind))
-
-theorem adicSum_comm {f : ι → κ → Ser F} (c : Converges (uncurry f)) : ∑ₜ i, ∑ₜ k, f i k = ∑ₜ k, ∑ₜ i, f i k :=
-  c.rows.2.trans ((c.comp Prod.swap_injective).rows.2.trans (adicSum_equiv (.prodComm ..) _)).symm
 
 theorem Converges.mul {f' : κ → Ser F} (c : Converges f) (d : Converges f') : Converges fun p : ι × κ => f p.1 * f' p.2 :=
   .of_finset (fun _ => mul_mem (c.series _) (d.series _)) fun a => by

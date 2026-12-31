@@ -60,8 +60,6 @@ theorem inf_comap {R : FunctionSpace K Q' κ} (h : IsSpace S) (t : IsLocal T) (r
   obtain ⟨Y, k⟩ := r.exists_preimage B
   rw [spanned_inf (Y := Y) (by simp [e, k])]; apply isSpace_spanned
 
-theorem inf_ker (h : IsSpace S) (t : IsLocal T) : IsSpace (S ⊓ T.ker) := h.inf_comap t .bot
-
 theorem inf_through_one (h : IsSpace S) (q : Q) (X : K.Sub ι) : IsSpace (S ⊓ through q X) := by
   simpa using h.inf_through (fun _ : Unit => q) fun _ => X
 
@@ -69,30 +67,6 @@ theorem inf_everywhere (h : IsSpace S) (Y : K.Sub ι) : IsSpace (S ⊓ ⨅ q, th
   obtain ⟨n, X, A, rfl⟩ := h.eq_spanned
   obtain ⟨s, k⟩ := exists_rows_mem A Y
   rw [spanned_inf (Y := s.inf fun q => comapC (A q) Y) fun v => by simpa using ⟨k v, fun h q _ => h q⟩]; apply isSpace_spanned
-
-protected theorem iSup {S : α → FunctionSpace K Q ι} (h : ∀ a, IsSpace (S a)) : IsSpace (⨆ a, S a) :=
-  Finset.sup_univ_eq_iSup S ▸ Finset.sup_induction .bot (fun _ a _ => a.sup) fun a _ => h a
-
-theorem exists_blocks {n : α → ℕ} (A : ∀ a, Q → Matrix ι (Fin (n a)) ℂ) : ∃ B : Q → Matrix (α × ι) (Σ a, Fin (n a)) ℂ,
-    (∀ (v : _ → K.M) q, matAct (B q) v = fun p => matAct (A p.1 q) (v ⟨p.1, ·⟩) p.2) ∧
-      ∀ X : ∀ a, K.Sub (Fin (n a)), directSumFunctions (fun a => spanned (A a) (X a)) = spanned B (Lin.Sub.sigma X) := by
-  classical
-  let B (q) : Matrix (α × ι) (Σ a, Fin (n a)) ℂ := .of fun p k => if k.1 = p.1 then A k.1 q p.2 k.2 else 0
-  have e (v : _ → K.M) (q) : matAct (B q) v = fun p => matAct (A p.1 q) (v ⟨p.1, ·⟩) p.2 := by ext; simp [B, Fintype.sum_sigma]
-  refine ⟨B, e, fun X => SetLike.ext fun φ => ?_⟩
-  simp only [mem_directSumFunctions, mem_spanned, e, mem_sigma]
-  refine ⟨fun h => ?_, fun ⟨v, m, k⟩ a => ⟨_, m a, k ▸ rfl⟩⟩
-  choose v m k using h
-  exact ⟨Sigma.uncurry v, m, funext₂ fun q p => congrFun₂ (k p.1) q p.2⟩
-
-protected theorem directSumFunctions {S : α → FunctionSpace K Q ι} (h : ∀ a, IsSpace (S a)) : IsSpace (directSumFunctions S) := by
-  choose n X A e using fun a => (h a).eq_spanned
-  obtain ⟨B, -, k⟩ := exists_blocks (K := K) A
-  exact funext e ▸ k X ▸ isSpace_spanned ..
-
-theorem inf_iInf (h : IsSpace S) {R : α → FunctionSpace K Q ι} (r : ∀ a, IsSpace (S ⊓ R a)) : IsSpace (S ⊓ ⨅ a, R a) :=
-  Finset.inf_univ_eq_iInf R ▸ Finset.inf_induction (p := fun R => IsSpace (S ⊓ R)) (by simpa)
-    (fun _ a _ b => inf_inf_distrib_left S .. ▸ a.inf b) fun a _ => r a
 
 theorem le_through_iff (h : IsSpace S) {q : Q} {X : K.Sub ι} : S ≤ through q X ↔ value S q ≤ X := by
   simp [SetLike.le_def, h.mem_value]
@@ -117,9 +91,6 @@ theorem le_of_values_le {B B' : FunctionSpace K Q ι} {y : α → Q} (i : ∀ φ
 theorem values_mono (h : IsSpace S) (h' : IsSpace S') (l : S ≤ S') (y : α → Q) : values S y ≤ values S' y :=
   h.le_jointly_iff.1 (l.trans (h'.le_jointly_iff.2 le_rfl))
 
-theorem value_sup (h : IsSpace S) (h' : IsSpace S') (q : Q) : value (S ⊔ S') q = value S q ⊔ value S' q :=
-  eq_of_forall_ge_iff fun X => by simp [← le_through_iff, h, h', h.sup h']
-
 theorem values_sup (h : IsSpace S) (h' : IsSpace S') (y : α → Q) : values (S ⊔ S') y = values S y ⊔ values S' y :=
   eq_of_forall_ge_iff fun X => by simp [← le_jointly_iff, h, h', h.sup h']
 
@@ -141,9 +112,6 @@ variable [Ranked K]
 theorem dim_jointly (h : IsSpace S) (y : α → Q) (Y : K.Sub (α × ι)) : dim (S ⊓ jointly y Y) + exc (values S y) Y = dim S := by
   obtain ⟨n, X, A, rfl⟩ := h.eq_spanned
   rw [values_spanned, excess_mapC_eq_excess_comapC, dim_spanned_inf (by simp)]
-
-theorem rk_values_le (h : IsSpace S) (y : α → Q) : rk (values S y) ≤ dim S := by
-  linarith [h.dim_jointly y ⊥, excess_bot₂ (values S y), dim_nonneg (S ⊓ jointly y ⊥)]
 
 theorem dim_mono (h : IsSpace S) (h' : IsSpace S') (l : S ≤ S') : dim S ≤ dim S' := by
   obtain ⟨n, X, A, rfl⟩ := h'.eq_spanned
@@ -176,32 +144,12 @@ theorem dim_through_one (h : IsSpace S) (q : Q) (X : K.Sub ι) : dim (S ⊓ thro
   obtain ⟨n, Y, A, rfl⟩ := h.eq_spanned
   rw [value_spanned, excess_mapC_eq_excess_comapC, dim_spanned_inf (by simp)]
 
-theorem rk_value_le (h : IsSpace S) (q : Q) : rk (value S q) ≤ dim S := by
-  linarith [h.dim_through_one q ⊥, excess_bot₂ (value S q), dim_nonneg (S ⊓ through q ⊥)]
-
 theorem eq_of_dim_le (h : IsSpace S) (h' : IsSpace S') (l : S ≤ S') (d : dim S' ≤ dim S) : S = S' := by
   obtain ⟨n, X, A, rfl⟩ := h'.eq_spanned
   obtain ⟨Y, e⟩ := h.exists_preimage A
   have k := dim_spanned_inf e X
   rw [inf_eq_right.2 l] at k
   rw [← inf_eq_right.2 l, spanned_inf e, inf_eq_left.2 (excess_eq_zero₂.1 (by linarith [exc_nonneg X Y]))]
-
-theorem dim_sup_le (h : IsSpace S) (h' : IsSpace S') : dim (S ⊔ S') ≤ dim S + dim S' := by
-  linarith [h.dim_sup_add_inf h', dim_nonneg (S ⊓ S')]
-
-theorem dim_iSup_le {S : α → FunctionSpace K Q ι} (h : ∀ a, IsSpace (S a)) : dim (⨆ a, S a) ≤ ∑ a, dim (S a) := by
-  suffices ∀ s : Finset α, IsSpace (s.sup S) ∧ dim (s.sup S) ≤ ∑ a ∈ s, dim (S a) from Finset.sup_univ_eq_iSup S ▸ (this _).2
-  refine Finset.cons_induction ⟨.bot, by simp⟩ fun a s _ i => ?_
-  rw [Finset.sup_cons, Finset.sum_cons]
-  exact ⟨(h a).sup i.1, by linarith [(h a).dim_sup_le i.1, i.2]⟩
-
-theorem dim_directSumFunctions {S : α → FunctionSpace K Q ι} (h : ∀ a, IsSpace (S a)) : dim (directSumFunctions S) = ∑ a, dim (S a) := by
-  choose n X A e using fun a => (h a).eq_spanned
-  choose Z z using fun a => IsSpace.bot.exists_preimage (K := K) (A a)
-  obtain ⟨B, b, k⟩ := exists_blocks (K := K) A
-  have : Lin.Sub.sigma X ⊓ .sigma Z = .sigma fun a => X a ⊓ Z a := by ext; simp [forall_and]
-  rw [funext e, k, dim_spanned_eq (Z := .sigma Z) fun v => by simp [b, z, funext_iff]; exact forall_comm]
-  simp [fun a => dim_spanned_eq (z a), excess_eq_rank_sub_rank_inf₂, this]
 
 theorem dim_map_le (h : IsSpace S) (t : IsLocal T) : dim (S.map T) ≤ dim S := by linarith [h.dim_map t, dim_nonneg (S ⊓ T.ker)]
 
@@ -221,10 +169,6 @@ theorem dim_sub_le {R R' : FunctionSpace K Q' κ} (h : IsSpace S) (t : IsLocal T
 theorem dist_values_le (h : IsSpace S) (h' : IsSpace S') (l : S ≤ S') (y : α → Q) : dist (values S y) (values S' y) ≤ dim S' - dim S := by
   rw [dist_eq_excess_add_excess, excess_eq_zero₂.2 (h.values_mono h' l y)]
   linarith [h'.dim_jointly y (values S y), h.dim_mono (h'.inf_jointly y _) (le_inf l (h.le_jointly_iff.2 le_rfl))]
-
-theorem dist_value_le (h : IsSpace S) (h' : IsSpace S') (l : S ≤ S') (q : Q) : dist (value S q) (value S' q) ≤ dim S' - dim S := by
-  rw [dist_eq_excess_add_excess, excess_eq_zero₂.2 (h.value_mono h' l q)]
-  linarith [h'.dim_through_one q (value S q), h.dim_mono (h'.inf_through_one q _) (le_inf l (h.le_through_iff.2 le_rfl))]
 
 variable [Complete K] {B : ℕ → FunctionSpace K Q ι}
 

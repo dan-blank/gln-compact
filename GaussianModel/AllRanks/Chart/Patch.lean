@@ -188,9 +188,6 @@ theorem E_smul {𝕜 : Type} [RCLike 𝕜] [NormedSpace 𝕜 V] (a : 𝕜) (F : 
 theorem E_label {𝕜 : Type} [RCLike 𝕜] [NormedSpace 𝕜 V] (w : Matrix (Fin n) (Fin n) ℝ → 𝕜) (F : Coord n → V) (c) :
     U.E (fun x => w x.g • F x) c = w (U.g c) • U.E F c := (U.E_congr fun _ _ k _ => by rw [k.g_eq]).trans (U.E_smul _ F c)
 
-theorem E_ofReal (F : Coord n → ℝ) (c) : U.E (fun x => (F x : ℂ)) c = (U.E F c : ℝ) := by
-  rw [E, E, ← integral_complex_ofReal]; simp
-
 theorem E_nonneg {F : Coord n → ℝ} (h : ∀ x ∈ U.box, 0 ≤ F x) (c) : 0 ≤ U.E F c :=
   integral_nonneg fun _ => mul_nonneg (U.ω_nonneg _) (h _ (U.coords_mem _))
 

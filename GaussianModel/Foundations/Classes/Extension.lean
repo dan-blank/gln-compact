@@ -80,11 +80,6 @@ theorem of_tendsto {T : Type*} {l : Filter T} [l.NeBot] {B : T → ∀ g, L.Sub 
   tendsto_nhds_unique (((continuous_rk.tendsto _).comp ((tendsto_sigma fun a => s' (g a)).inf_nhds tendsto_const_nhds)).congr fun t => h t g K c)
     ((continuous_rk.tendsto _).comp ((tendsto_sigma fun a => s (g a)).inf_nhds tendsto_const_nhds))
 
-theorem of_dense [TopologicalSpace G] {H : Type*} {e : H → G} {A : G → L.Sub ι} {A' : G → L'.Sub ι} (d : DenseRange e) (c : Continuous A)
-    (c' : Continuous A') (h : SameRanks φ (fun h => A (e h)) fun h => A' (e h)) : SameRanks φ A A' := fun α _ g K k => by
-  refine (DenseRange.piMap fun _ : α => d).induction_on (p := fun g : α → G => rk ((sigma fun a => A' (g a)) ⊓ φ K) = rk ((sigma fun a => A (g a)) ⊓ K))
-    g (isClosed_eq (by fun_prop) (by fun_prop)) fun g => h g K k
-
 theorem comp {H : Type*} (h : SameRanks φ A A') (e : H → G) : SameRanks φ (fun h => A (e h)) fun h => A' (e h) := fun _ _ g => h fun a => e (g a)
 
 theorem rk_eval (h : SameRanks φ A A') (e : Expr C σ κ) : rk (e.eval φ.toPHom A') = rk (e.eval (.id C) A) := by
@@ -112,10 +107,6 @@ def extend : PartialRankEmbedding (C.span A) L' := h.exists_adjoin.choose.closur
 end SameRanks
 
 namespace PartialRankEmbedding
-
-theorem sameRanks (φ : PartialRankEmbedding P L') (l : C ≤ P) (h : ∀ g, P (A g)) : SameRanks (φ.restrict l) A fun g => φ (A g) := fun _ _ g K c => by
-  have s := P.sigma fun a => h (g a)
-  rw [← φ.rk_eq (P.inf s (l c)), φ.map_inf s (l c), φ.map_sigma fun a => h (g a)]; rfl
 
 variable {T : Type*} {l : Filter T}
 
@@ -154,21 +145,9 @@ theorem continuous_span [TopologicalSpace T] (φ : T → PartialRankEmbedding (C
     (h : C.span A X) : Continuous fun t => φ t X :=
   continuous_iff_continuousAt.2 fun t => tendsto_span φ (φ t) (fun X c => (const X c).tendsto t) (fun g => (gen g).tendsto t) h
 
-theorem uniformContinuous_span [UniformSpace T] (φ : T → PartialRankEmbedding (C.span A) L')
-    (const : ∀ {ι : Type} [Finite ι] (X : L.Sub ι), C X → UniformContinuous fun t => φ t X) (gen : ∀ g, UniformContinuous fun t => φ t (A g))
-    (h : C.span A X) : UniformContinuous fun t => φ t X := by
-  simp only [UniformContinuous, tendsto_uniformity_iff_dist_tendsto_zero] at *
-  exact tendsto_dist_span (fun p : T × T => φ p.1) (fun p => φ p.2) const gen h
-
 theorem mem_of_span (φ : PartialRankEmbedding (C.span A) L') {P' : Class L'} (c : P'.Closed) (const : ∀ {ι : Type} [Finite ι] (X : L.Sub ι), C X → P' (φ X))
     (gen : ∀ g, P' (φ (A g))) (h : C.span A X) : P' (φ X) :=
   ((φ.closed_preimage (C.closed_span A) c).span_le.2 ⟨fun _ _ X x => ⟨C.le_span A x, const X x⟩, fun g => ⟨C.span_self A g, gen g⟩⟩ h).2
-
-theorem range_span [Complete L] (φ : PartialRankEmbedding (C.span A) L') : φ.range = (φ.restrict (C.le_span A)).range.span fun g => φ (A g) := by
-  refine le_antisymm ?_ ((φ.closed_range (C.closed_span A)).span_le.2
-    ⟨fun _ _ _ ⟨X, x, e⟩ => ⟨X, C.le_span A x, e⟩, fun g => φ.range_self (C.span_self A g)⟩)
-  rintro _ _ _ ⟨X, x, rfl⟩
-  exact φ.mem_of_span (Class.closed_span _ _) (fun X x => Class.le_span _ _ ⟨X, x, rfl⟩) (Class.span_self _ fun g => φ (A g)) x
 
 end PartialRankEmbedding
 
@@ -177,10 +156,6 @@ variable [Complete L'] {φ : PartialRankEmbedding C L'} {T : Type*} {B : T → �
 
 theorem continuous_extend [TopologicalSpace T] (c : ∀ g, Continuous (B · g)) (x : C.span A X) : Continuous fun t => (h t).extend X :=
   PartialRankEmbedding.continuous_span _ (fun X x => by simp [x, continuous_const]) (by simpa using c) x
-
-theorem uniformContinuous_extend [UniformSpace T] (c : ∀ g, UniformContinuous (B · g)) (x : C.span A X) :
-    UniformContinuous fun t => (h t).extend X :=
-  PartialRankEmbedding.uniformContinuous_span _ (fun X x => by simp [x, uniformContinuous_const]) (by simpa using c) x
 
 end SameRanks
 end GaussianFoundations

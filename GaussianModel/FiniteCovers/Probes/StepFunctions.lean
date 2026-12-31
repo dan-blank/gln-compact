@@ -154,9 +154,6 @@ theorem meanOver_sub (o : IsOpenProfile ψ) {F G : Z → ℝ} (h : Stepwise F) (
     meanOver ψ (fun z => F z - G z) = meanOver ψ F - meanOver ψ G := by
   simp only [meanOver, mul_sub]; rw [integral_sub (h.integrable o.profile.integrable) (k.integrable o.profile.integrable), sub_div]
 
-theorem meanOver_mul (c : ℝ) (F : Z → ℝ) : meanOver ψ (fun z => c * F z) = c * meanOver ψ F := by
-  simp only [meanOver, mul_left_comm _ c, integral_const_mul, mul_div_assoc]
-
 theorem Stepwise.exists_mixture {Ω : Type*} [MeasurableSpace Ω] (h : Stepwise f) (o : IsOpenProfile ψ) (μ : ι → Measure Ω) [∀ i, IsFiniteMeasure (μ i)] :
     ∃ ν : Measure Ω, IsFiniteMeasure ν ∧ (∀ S, ν.real S = meanOver ψ fun z => (μ (f z)).real S) ∧
       ∀ g : Ω → ℝ, (∀ i, Integrable g (μ i)) → Integrable g ν ∧ ∫ x, g x ∂ν = meanOver ψ fun z => ∫ x, g x ∂μ (f z) := by

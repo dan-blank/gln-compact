@@ -197,12 +197,4 @@ theorem Types.mul {Y v} (h : T.Types X r M s d n₂ C η) (y : T.Sized Y v fun _
   have ⟨_, o, a, x, h₁, h₀, k⟩ := h.typed
   ⟨⟨_, o, a.add (.const B), x.mul y e, h₁.mul (x.system' a) y e (l _), h₀.mul (x.system' a) y e (l _), by simp; linarith⟩, le, h.abs_le, h.near⟩
 
-theorem Sized.mean_exp {Y v} {L L' : K.Mod Unit} (y : T.Sized Y v fun _ => B) (d) (l : Lies Y.sitesᶜ L) (l' : Lies Y.sitesᶜ L') (w : L ≋ L') (r : ℝ) :
-    (mean T.𝒰 fun g => |tubeExp (T.S.point T.ρ) (T.V.tube (X.mul Y d)) L L' g / (r * v) - tubeExp (T.S.point T.ρ) (T.V.tube X) L L' g / r|) = 0 := by
-  rw [← y.system.mean_abs_mul _ ((bdd_tubeExp (T.S.point T.ρ) (T.V.tube X) w.1 w.2).div_const (r * v))]
-  refine Weight.congr _ fun g => ?_
-  rw [Place.tube_mul, mul_div, mul_div, mul_comm v, mul_div_mul_right _ _ y.pos.ne', ← y.system.exp_mul (Λ := ball 0) _
-    (fun z => On.compl (T.V.on_tube X z) d.symm) (by simpa using T.V.on_tube Y) (by sites) (.refl _) L L' g]
-  simp
-
 end RankTwoForms.Leaf.Column.Setting

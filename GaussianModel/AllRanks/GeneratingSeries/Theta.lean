@@ -213,24 +213,10 @@ theorem Lin.pull {f : Test (Fin n × Fin k) ℂ → Class P} (h : Lin M f) (d : 
 
 theorem lin_cls_label_mul {U : Chart n (.sym M)} {D : P → ℂ} (s : U.Supports D) : Lin M fun Ψ : Test (Fin n × Fin k) ℂ => cls (lab U Ψ * D) := (lin_Θ s M).pull _ _
 
-theorem bounded_slope {R : ι → ℝ} {M : ι → ℕ} [∀ i, NeZero (M i)] {U : ∀ i, Chart n (.sym (M i))} (hM : Bounded R fun i => (M i : ℝ))
-    (hU : Bounded R fun i => (U i).box.height) {φ : ι → Test (Fin n) ℝ} (b : ∀ l, Bounded R fun i => (φ i).seminorm l) :
-    Bounded R fun i => Θ (U i).box (pullTest (U i).datum (prodTest fun _ : Fin 1 => φ i)) := by
-  obtain ⟨K, A, p, a⟩ := norm_Θ_le n 1
-  have := b (K + 2)
-  refine Bounded.of_le (b := fun i => A * M i ^ K * (U i).box.height ^ (K + 2) * (((M i ^ 2) ^ n) ^ 1 * (2 ^ (K + 2) * (φ i).seminorm (K + 2)))) (by bounded) fun i => ?_
-  have := (U i).box.height_pos
-  grw [a _ (NeZero.ne (M i)) (level_pullTest _ _), seminorm_pull_le, prodTest, Test.toComplex, Test.seminorm_map_le, Test.seminorm_columns_le]
-  simp
-
 variable {U : Chart n (.sym M)} {U' : Chart n (.sym M')}
 
 theorem label_of_mem_integralGL (l : Ψ.level ∣ M) {δ} (h : finiteGL (ratGL δ) ∈ integralGL _) : lab (P := P) U (slide 1 (ratGL δ) Ψ) = lab U Ψ := by
   rw [lab, pull_slide _ l h, theta_slide_rationalGL, lab]
-
-theorem label_slide_of_clean (c : U.datum.Clean) (l : Ψ.level ∣ M) {δ} (l' : (slide 1 (ratGL δ) Ψ).level ∣ M) : lab (P := P) U (slide 1 (ratGL δ) Ψ) = lab U Ψ := by
-  obtain ⟨g, e⟩ := exists_isLift c
-  rw [lab, lab, e.pull l, e.pull l', ← theta_slide_rationalGL _ (slide (leftGL g) 1 Ψ) δ]; simp [slide_slide]
 
 theorem label_eq_of_isSheet (s : U'.IsSheet U) (l : Ψ.level ∣ M) {p : P} (m : chain p ∈ U'.patch) : lab U' Ψ p = lab U Ψ p := by
   rw [lab, pull_sheet s l, value, s.g_eq m, s.box]; rfl

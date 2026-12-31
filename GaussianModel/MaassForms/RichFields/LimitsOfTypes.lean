@@ -118,8 +118,6 @@ def field (x : ∀ t, PPoint F (E t)) : SubField Ω :=
         ⟨X', _, y.2, d, .of_forall fun t => ((x t).dist_le m y.1).trans_lt d⟩⟩
     perm_mem p X y := ⟨F.perm_mem p y.1, by simpa only [PPoint.map_perm _ p y.1] using Tracks.copy y.2 p⟩ }
 
-theorem field_apply {x : ∀ t, PPoint F (E t)} : h.field x X ↔ F X ∧ Tracks l j B A (x · X) X := .rfl
-
 theorem tracks {r : H → Type} [∀ a, Finite (r a)] {C : ∀ a, Ω.Sub (r a)} {x : ∀ t, PPoint (k.adjoin C) (E t)} (e : ∀ t, (x t).Extends (j t))
     (gen : ∀ a, Tracks l j B A (x · (C a)) (C a)) (m : k.adjoin C X) : Tracks l j B A (x · X) X :=
   ((SubField.adjoin_le (F := h.field x)).2

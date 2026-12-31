@@ -146,10 +146,6 @@ theorem mem_zeros (m : x ∈ D.dom) (e : Ratio x D.val r p) (n : p ∉ x.ideal) 
   have : r'.val * p ∈ x.ideal := mem_iff_eval.2 fun w l => by rw [map_mul, ← e' w l, mul_right_comm, e w l, eval_eq_zero l h, zero_mul]
   exact (e'.mem_iff (mt (@l _) no)).1 ((x.isPrime.mem_or_mem this).resolve_right n) v l (mt (v.mem_pt p'.mem).2 no)
 
-theorem pt_mem_zeros (m : v.pt ∈ D.dom) : v.pt ∈ D.zeros ↔ D.val v = 0 := by
-  obtain ⟨r, p, no, -, e⟩ := exists_ratio m le_rfl
-  simp [mem_zeros m e no, v.mem_pt r.mem, ← e v le_rfl, mt (v.mem_pt p.mem).2 no]
-
 theorem _root_.ArthurParameters.Chow.Ratio.comap {f : Map Y X} [f.Linear] {y} (e : Ratio (f.pt y) a r p) : Ratio y (fun v => a (v.map f)) (f.ring r) (f.ring p) :=
   fun v l => e (v.map f) (by simpa using f.pt_mono l)
 

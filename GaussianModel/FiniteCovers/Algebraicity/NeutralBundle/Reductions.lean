@@ -85,8 +85,6 @@ def fibreAt : Reduced W where
 
 instance : Tensor (fibreAt v).lin := { (fibreAt v).sited with rk_tens := Tensor.rk_tens (L := Full v) }
 
-theorem fibreAt_spec (X : W.Sub ι) : (fibreAt v).spec X = toFull v (val v X) := rfl
-
 theorem fibreAt_le {X Y : W.Sub Unit} : (fibreAt v).red X ≤ (fibreAt v).red Y ↔ val v X ≤ val v Y := (toFull v).le_iff
 
 end FiniteCoverTheory.DivisibilityMarkings.Host

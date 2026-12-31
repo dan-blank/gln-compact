@@ -18,10 +18,6 @@ theorem hasRank_rebased {I} [HasLim I] (h : T.Rebased I v b) : (sampledSystem₂
   obtain ⟨_, Φ, ⟨X, σ, _, x, -, -, rfl⟩, iso, e, -⟩ := h.exists_iso
   exact (hasRank_tube x).congr ((Samp.iso_sampled_relImage iso I).rank_eq.trans (funext fun z => by simp [e, exc]))
 
-theorem types_diag {M} (h : T.Types X r M s d n C η) : T.Types X r (fun _ => M false) (fun _ => 0) (fun _ => 0) n C η := by
-  obtain ⟨⟨n, o, t, x, -, m, l⟩, k, a, b⟩ := h
-  exact ⟨⟨n, o, t, x, by simpa, m, l⟩, k, fun g => by simpa using (abs_nonneg _).trans (a g), fun g => by simpa [avg] using (abs_nonneg _).trans (b g)⟩
-
 variable (h : T.Sized V v fun _ => b) (dj : Disjoint X.sites V.sites)
 include h
 

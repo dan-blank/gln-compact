@@ -51,14 +51,6 @@ theorem neighbour_eq_iff (e : (h : Lat) = g) (i : coord g 1 1 ∉ p.asIdeal) :
     neighbour p h = neighbour p g ↔ coord h 1 1 ∉ p.asIdeal ∧ p.abv (slope h - slope g) < 1 := by
   rw [slope, slope, ← keeps_eq_iff_slope p i, ← neighbour_eq_mul_iff p, e, basis_mul_coord]; rfl
 
-theorem one_le_close_iff {a c : Fld} : 1 ≤ close p a c ↔ p.abv (a - c) ≤ (p : ℝ)⁻¹ := by
-  have : (1 / p : ℝ) ≤ 1 := by simpa using Nat.cast_inv_le_one p
-  rw [← padicNorm_lt_one_iff p]; grind [close]
-
-theorem close_eq_two_iff {a c : Fld} : close p a c = 2 ↔ p.abv (a - c) ≤ ((p : ℝ) ^ 2)⁻¹ := by
-  have : (1 / p : ℝ) ≤ 1 := by simpa using Nat.cast_inv_le_one p
-  rw [← padicNorm_lt_iff p, pow_one, ← one_div]; grind [close]
-
 theorem row_eq_disc (i : coord g 1 1 ∉ p.asIdeal) : row p R g = disc p 1 R g (slope g) := by
   ext h
   simp only [mem_row, disc, Finset.mem_filter, pow_one, ← padicNorm_lt_one_iff p]

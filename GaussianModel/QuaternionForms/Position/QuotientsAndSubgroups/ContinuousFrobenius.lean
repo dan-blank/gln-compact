@@ -26,11 +26,6 @@ theorem nonempty_support (y : Pt B) [y.IsAnchored] (h : 0 < s) : (T.gauss V y s)
   have := T.isProbabilityMeasure_gauss V (y := y) h
   nonempty_of_mem Measure.support_mem_ae_of_regular
 
-omit [HasConst B] in
-theorem comap_second (W : Vars d d' Unit) {p : Pt R'} (e : (W.var ()).EqAt (W.old (V.var ())) p) : p.comap (V.second W) = p.comap W.alg := by
-  rw [Pt.comap_eq, Pt.comap_eq W.alg]
-  exact congrArg _ (V.hom_ext (by simp) fun _ a => by simpa using congrArg (·.hom a) e)
-
 theorem exists_vars (c : Const F →ᵣ B) : ∃ (R : Type) (_ : NRing R) (_ : HasConst R) (d : Const F →ᵣ R), Nonempty (Vars c d Unit) :=
   ⟨_, _, (Vars.tensor c).hasConst, _, ⟨.tensor c⟩⟩
 
@@ -133,34 +128,6 @@ theorem exists_generic (V : Vars c d Unit) {y : Pt B} {z : Point c} (p : 0 < s) 
   obtain ⟨q, k, rfl⟩ := (support_gauss _ W V z.hom (W.lift (V.old z).hom fun _ => V.var ()) rfl p).le m
   exact ⟨q, k, Point.ext fun a => by simpa using congrArg (·.hom a) f⟩
 
-theorem mem_support (V : Vars c d Unit) {y : Pt B} [y.IsAnchored] {q : Pt R} (o : q.comap V.alg = y) (p : 0 < s) (t : V.t q = .ofReal s) :
-    q ∈ (Δ.gauss V y s).support := by
-  have := V.hasConst
-  have := (V.var ()).isAnchored (y := q) (by simp [t, p]) (by simp [t])
-  obtain ⟨R', _, _, d', ⟨W⟩⟩ := exists_vars d
-  obtain ⟨r, m, e⟩ := h.exists_generic l n W p t
-  exact (support_gauss _ V W V.alg (V.second W) o p).ge ⟨r, m, (comap_second V W e).trans (of_support _ W p m).1⟩
-
-theorem extension_eq (r : Z.Rigid) (V : Vars c d Unit) {z : Point c} {q q' : Pt R} {a : Fin 2 → ℍ} (o : q.comap V.alg = q'.comap V.alg)
-    (k : Δ.PlacesAt Z ![V.var (), V.old z] q a) (k' : Δ.PlacesAt Z ![V.var (), V.old z] q' a) : q = q' := by
-  have := V.hasConst
-  have := (V.var ()).isAnchored (k.depth_ne_zero 0) (k.depth_ne_top 0)
-  have := z.isAnchored ((depthAt_eq_depthAt_comap V z q').symm.trans_ne (k'.depth_ne_zero 1)) ((depthAt_eq_depthAt_comap V z q').symm.trans_ne (k'.depth_ne_top 1))
-  have p : 0 < (‖a 0‖ ^ 2)⁻¹ := by have := k.ne_zero 0; positivity
-  obtain ⟨R', _, _, d', ⟨W⟩⟩ := exists_vars d
-  obtain ⟨w, m, e'⟩ := (support_gauss _ V W V.alg (V.second W) o p).le (h.mem_support l n V rfl p (k'.depth 0))
-  have e := (of_support _ W p m).1
-  let x := ![W.var (), W.old (V.var ()), W.old (V.old z)]
-  rw [← e, Disc.placesAt_comap] at k
-  rw [← e', Disc.placesAt_comap] at k'
-  replace k : Δ.PlacesAt Z (x ∘ ![1, 2]) w a := k.of_pt (congrArg _ (ConfigurationRing.hom_ext (by simp) (by simp [x])))
-  replace k' : Δ.PlacesAt Z (x ∘ ![0, 2]) w a := k'.of_pt <| congrArg _ <| ConfigurationRing.hom_ext
-    (fun a => by simp only [ConfigurationRing.lift_base, NHom.comp_apply]; rw [← V.alg_const, V.lift_alg]; simp) (by simp [x])
-  obtain ⟨b, f⟩ := h (fun i => (x i).map w.hom) (fun | 0 => k'.depth_ne_zero 0 | 1 => k.depth_ne_zero 0 | 2 => k.depth_ne_zero 1)
-    fun | 0 => k'.depth_ne_top 0 | 1 => k.depth_ne_top 0 | 2 => k.depth_ne_top 1
-  rw [← e, ← e', comap_second V W (h.eq_of_places l n f (i := 0) (j := 1) (one_mem _) _)]
-  simpa using (k'.eq_mul (f.comp ![0, 2]) r 1 0).trans (k.eq_mul (f.comp ![1, 2]) r 1 0).symm
-
 end
 
 theorem green_eq (p : Δ.Places Z x a) (i j) :
@@ -196,24 +163,6 @@ theorem crossing_eq : Δ.crossing = Z.measure 1 1 := by
   rw [← h.green_eq l n h.places_id () (), PreDisc.crossing]
   congr 1; ext σ
   simpa [eq_comm] using ((S.move_injective (h.places_id.depth_ne_top ())).ne_iff (x := 1) (y := σ)).symm
-
-theorem eq_of_rigid_of_placesAt (r : Z.Rigid) {p q : Pt (ConfigurationRing F ι)} (k : Δ.PlacesAt Z (ConfigurationRing.var F) p a) (k' : Δ.PlacesAt Z (ConfigurationRing.var F) q a) : p = q := by
-  have sub {ι κ : Type} {p : Pt (ConfigurationRing F ι)} {a} (k : Δ.PlacesAt Z (ConfigurationRing.var F) p a) (f : κ → ι) :
-      Δ.PlacesAt Z (ConfigurationRing.var F) (p.comap (ConfigurationRing.lift fun i => ConfigurationRing.var F (f i))) (a ∘ f) := Disc.placesAt_comap_lift.2 (k.comp f)
-  suffices ∀ (ι : Type) [Finite ι], ∀ {p q : Pt (ConfigurationRing F ι)} {a}, Δ.PlacesAt Z (ConfigurationRing.var F) p a → Δ.PlacesAt Z (ConfigurationRing.var F) q a → p = q from
-    ConfigurationRing.eq_of_finite fun s => this s (sub k _) (sub k' _)
-  refine Finite.induction_empty_option (fun {ι κ} e ih p q a k k' => ?_) (fun _ _ => ConfigurationRing.eq_of_depth isEmptyElim) fun {ι} _ ih p q a k k' => ?_
-  · have : (ConfigurationRing.lift fun i => ConfigurationRing.var F (e i)).comp (ConfigurationRing.lift fun i => ConfigurationRing.var F (e.symm i)) = .id _ := ConfigurationRing.hom_ext (by simp) (by simp)
-    simpa [this] using congrArg (Pt.comap (ConfigurationRing.lift fun i => ConfigurationRing.var F (e.symm i))) (ih (sub k e) (sub k' e))
-  obtain _ | ⟨⟨i⟩⟩ := isEmpty_or_nonempty ι
-  · exact ConfigurationRing.eq_of_depth fun i => (k.depth i).trans (k'.depth i).symm
-  have e : ![(Vars.option F ι).var (), (Vars.option F ι).old (ConfigurationRing.var F i)] = ConfigurationRing.var F ∘ ![none, some i] :=
-    funext (Fin.forall_fin_two.2 ⟨rfl, Point.ext (by simp)⟩)
-  exact h.extension_eq l n r (.option F ι) (z := ConfigurationRing.var F i) (a := a ∘ ![none, some i]) (ih (sub k some) (sub k' some)) (e ▸ k.comp _) (e ▸ k'.comp _)
-
-theorem pt_eq_iff (r : Z.Rigid) (p : Δ.Places Z x a) {c' : Const F →ᵣ 𝒪 E'} {y : ι → Point c'} (q : Δ.Places Z y b) :
-    (ConfigurationRing.lift x).pt = (ConfigurationRing.lift y).pt ↔ ∃ g : S3, ∀ i, b i = g.1 * a i :=
-  ⟨fun e => p.unique (q.of_pt e) r, fun ⟨g, e⟩ => h.eq_of_rigid_of_placesAt l n r (Disc.placesAt_lift.2 (p.rotate g)) (Disc.placesAt_lift.2 (funext e ▸ q))⟩
 
 end PreDisc.Obeys
 end QuaternionForms

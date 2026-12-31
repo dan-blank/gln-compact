@@ -12,9 +12,6 @@ theorem Certified.mono {G : Set P} {B K K' ϑ Q Q' δ δ' F F' m f} (h : Certifi
   Certified.le ⟨h.1, fun host v n w => (h.2 ⟨fun d => host.1 (d.mono k), fun d => host.2 (d.mono k)⟩ v n w).mono fun _ _ _ e =>
     e.mono (errors_mono (fun _ => le_rfl) (fun _ => .inl) d s)⟩ q
 
-theorem Certified.wider {G : Set P} {B K ϑ Q δ δ' F m f} (h : Certified G B K ϑ Q δ F m f) (d : δ ≤ δ') : Certified G B K ϑ Q δ' F m f :=
-  h.mono (by simpa using IsConvex.zero) le_rfl d le_rfl
-
 structure Machine (G T : Set P) (B K : P → ℝ) (Q δ : ℝ) (F : Set ((P → ℝ) × (P → ℝ))) (X : (P → ℝ) → Cls P) : Prop where
   zero : X (fun _ => 0) = 0
   lives : Certified (G \ T) B K B Q δ F 0 fun W _ => X W

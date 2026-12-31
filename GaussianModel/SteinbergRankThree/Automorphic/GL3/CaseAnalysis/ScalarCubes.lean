@@ -112,16 +112,4 @@ theorem exists_cubic (h : IsChar 1 η) (cube : ∀ g, η g ^ 3 = 1) (k : IsChar 
   rw [map_mul, map_pow, sup_comm]
   exact Subgroup.mul_mem_sup (by simp) (ne k m)
 
-theorem exists_kernel {H : Subgroup G} [H.Normal] (o : IsOpen (H : Set G)) (three : H.index = 3) :
-    ∃ η, IsChar 1 η ∧ (∀ g, η g ^ 3 = 1) ∧ ∀ g, η g = 1 → g ∈ H := by
-  have : H.FiniteIndex := ⟨by omega⟩
-  have := isCyclic_of_prime_card (α := G ⧸ H) three
-  obtain ⟨x, -, out⟩ := SetLike.exists_of_lt (show H < ⊤ from lt_top_iff_ne_top.2 fun e => by simp [e] at three)
-  obtain ⟨η, c, one, ne⟩ := exists_char (QuotientGroup.mk' H) (by simpa using o.mem_nhds H.one_mem) (x := x)
-    (by simpa [_root_.commutator_eq_bot])
-  refine ⟨η, c, fun g => c.map_pow g 3 ▸ one _ ((QuotientGroup.eq_one_iff _).2 (three ▸ H.pow_index_mem g)), fun g e => ?_⟩
-  contrapose! ne
-  obtain ⟨j, k⟩ := mem_powers_of_prime_card (G := G ⧸ H) three (g := g) (g' := x) (by simpa)
-  simpa [c.map_mul, c.map_inv, c.map_pow, e] using one ((g ^ j)⁻¹ * x) (by simpa [inv_mul_eq_one] using k)
-
 end SteinbergRankThree.Full.Cases

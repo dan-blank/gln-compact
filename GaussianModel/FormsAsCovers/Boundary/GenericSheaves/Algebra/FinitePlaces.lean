@@ -45,25 +45,6 @@ abbrev pull {P Q : Type} [Divisors P] [Nonempty Q] (f : Q → P) : Divisors Q wh
     obtain ⟨x, c, k⟩ := a _ (half_pos p)
     exact ⟨x, c, fun q => by linarith [l q, k q, abs_sub_le (u q) (v q) (x (f q))]⟩
 
-theorem chains_pull {n} [HasField n] {P Q : Type} [Divisors P] [Nonempty Q] (f : Q → P) {c : P → Chain n} (h : IsChains c) :
-    letI := pull f; IsChains fun q => c (f q) :=
-  letI := pull f
-  ⟨fun _ => h.fixed _, fun φ => ⟨_, h.unit φ, rfl⟩, h.bound.imp fun _ => .imp fun _ l φ q => l φ (f q)⟩
-
-theorem same_univ (P : Type) [Divisors P] [Nonempty P] :
-    letI := pull (Subtype.val : ↥(Set.univ : Set P) → P); space (Set.univ : Set P) = allPlaces (Set.univ : Set P) := by
-  letI := pull (Subtype.val : ↥(Set.univ : Set P) → P)
-  unfold space allPlaces
-  congr 1
-  ext u
-  constructor
-  · rintro ⟨v, c, rfl⟩ ε p
-    exact ⟨v, c, fun q => by simpa using (mul_pos p (majorant_pos q.1)).le⟩
-  · intro h
-    exact ⟨fun p => u ⟨p, trivial⟩, Divisors.limit_mem fun ε p => (h ε p).imp fun v k => ⟨k.1, fun q => k.2 ⟨q, trivial⟩⟩, rfl⟩
-
 variable {n : ℕ} [HasField n] (P : Type) [PairPlaces n P]
-
-def finitePlaces : Set P := {p | Graph.IsFinite (pair p).chain}
 
 end FormsAsCovers.Boundary.Long

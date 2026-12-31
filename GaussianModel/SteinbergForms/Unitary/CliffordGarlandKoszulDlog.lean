@@ -147,15 +147,4 @@ theorem IsHecke.exactAt (le : p ≤ m) (harm : p = 0 → ∀ x, (∀ k, e k x = 
     have (j : Fin (m + 1)) : c k (d j x) = if j = k then x else 0 := (sub_eq_zero.1 (by rw [← dc cl, top, map_zero])).symm
     simpa [normal, this, one] using mem_walls.1 w k (by simp [one])
 
-theorem IsHecke.exactAt_on {U : Submodule ℝ E} (se : ∀ k, ∀ x ∈ U, e k x ∈ U) (sc : ∀ k, ∀ x ∈ U, c k x ∈ U) (sd : ∀ k, ∀ x ∈ U, d k x ∈ U) (le : p ≤ m)
-    (harm : p = 0 → ∀ x ∈ U, (∀ k, e k x = 0) → x = 0) (short : n ≤ m + 1) : ExactAt (walls q e c d · ⊓ ofDegree c d p ⊓ U) n := by
-  have k := (h.restrict se).exactAt (c := fun k => (c k).restrict (sc k)) (d := fun k => (d k).restrict (sd k))
-    ⟨fun k l => by ext x; exact congr($(cl.cc k l) x), fun k l => by ext x; exact congr($(cl.dd k l) x),
-      fun k l => by ext x; refine congr($(cl.dc k l) x).trans ?_; split <;> rfl⟩
-    (fun _ _ _ => Subtype.ext (ec ..)) (fun _ _ _ => Subtype.ext (ed ..)) le (fun z x k => Subtype.ext (harm z x x.2 fun l => congr($(k l).1))) short
-  have eq (S) (x : U) : x ∈ walls q (fun k => (e k).restrict (se k)) (fun k => (c k).restrict (sc k)) (fun k => (d k).restrict (sd k)) S ⊓
-      ofDegree (fun k => (c k).restrict (sc k)) (fun k => (d k).restrict (sd k)) p ↔ x.1 ∈ walls q e c d S ⊓ ofDegree c d p := by
-    simp [mem_walls, mem_ofDegree, normal, Subtype.ext_iff]
-  exact k.map U.subtype (fun S x m => ⟨(eq S x).1 m, x.2⟩) (fun S _ x m => ⟨⟨x, m.2⟩, (eq S _).2 m.1, rfl⟩) Subtype.val_injective
-
 end SteinbergForms.Unitary

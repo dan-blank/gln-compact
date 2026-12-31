@@ -116,21 +116,6 @@ theorem current_res_exp_theta_pot {D} (t : Nice D.2) (m : D ∈ S.locus.ball 1) 
 
 theorem current_one : current h 1 = ρ 0 := by simpa using current_res_exp_theta_pot h (D := (0, 0)) (.const 0) (ball_mono (const_mem_ball 0) zero_le_one)
 
-theorem current_fubini (i) {p : Polynomial ℝ} (e : ∀ t ∈ Set.Icc (0 : ℚ) 1, ρ (Pi.single i t) = p.eval (t : ℝ)) : current h (fubini i) = p.coeff 1 := by
-  obtain ⟨n, l, deg⟩ := ((eventually_gt_atTop (Module.finrank ℂ (Ext (AmbientAffineSpace S)))).and (eventually_ge_atTop p.natDegree)).exists
-  have n0 : n ≠ 0 := l.ne_bot
-  have eq := congr((n * ($(Lagrange.eq_interpolate (s := range (n + 1)) (f := p.comp (.X * .C (n : ℝ)⁻¹)) Nat.cast_injective.injOn <|
-    Polynomial.degree_le_natDegree.trans_lt (by rw [Polynomial.natDegree_comp, Polynomial.natDegree_mul_C (by simpa)]; norm_cast; simpa))).derivative.eval 0 : ℝ))
-  have sum := congr((n : ℂ) * current h (res $(sum_rate l ((n : ℝ)⁻¹ • fun x : AmbientAffineSpace S => Real.log (∑ j, ‖x ⟨i, j⟩‖ ^ 2) / 2))))
-  refine .trans (by rw [theta_smul]; simp [n0]; rfl) (sum.symm.trans (.trans ?_ (congrArg ofReal (eq.symm.trans (by simp [Polynomial.derivative_comp, n0, ← Polynomial.coeff_zero_eq_eval_zero p.derivative, Polynomial.coeff_derivative])))))
-  simp only [Lagrange.interpolate_apply, map_sum, Polynomial.eval_finsetSum, ofReal_mul, ofReal_sum]
-  refine congrArg _ (sum_congr rfl fun j m => ?_)
-  have m : (j / n : ℚ) ∈ Set.Icc 0 1 := ⟨by positivity, div_le_one_of_le₀ (mod_cast mem_range_succ_iff.1 m) n.cast_nonneg⟩
-  have := current_res_exp_theta_pot h (D := (Pi.single i (j / n), 0)) (.const 0) (degree_mem_ball fun k => by by_cases k = i <;> simp [abs_of_nonneg m.1, m.2, *])
-  rw [e _ m, pot, Fintype.sum_eq_single i (by simp +contextual)] at this
-  rw [← Complex.coe_smul, map_smul, map_smul, smul_smul, ← div_eq_mul_inv]
-  simp at this; simp [this, inv_mul_eq_div]; ring
-
 theorem current_bar (b : a ∈ basic S) : current h a.bar = conj (current h a) := by
   refine (iSup_le (a := LinearMap.eqLocus (current h ∘ₛₗ Form.bar) ((starLinearEquiv ℂ).toLinearMap ∘ₛₗ current h)) fun t a ⟨b, z⟩ => ?_) (basic_le b)
   have z := type_le_charge z

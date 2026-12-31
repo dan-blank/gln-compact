@@ -145,11 +145,7 @@ def along (ζ : V → ℝ) (s : Short ζ) : Gauge Ω where
 
 @[simp] theorem along_apply (s) : 𝔊.along ζ s X = 𝔊.form X ζ := rfl
 
-theorem dom_along {s} (x : 𝔊.Rational X) : (𝔊.along ζ s).Dom X := fun v _ => x v
-
 theorem const_along {s} (x : 𝔊.Dep A X) (z : ∀ v ∈ A, ζ v = 0) : (𝔊.along ζ s).Const X := 𝔊.dep_mono z x
-
-theorem rational_of_const (x : 𝔊.Dep ∅ X) : 𝔊.Rational X := fun _ => 𝔊.finiteHeight_of_dependsOn (𝔊.dep_mono (by simp) x)
 
 variable [DecidableEq V] {v w : V} {s : ℝ}
 
@@ -184,11 +180,6 @@ def plane (v w : V) (s : ℝ) (l : |s| ≤ 1) : Gauge Ω :=
     map_perm g _ x := by simp only [e]; rw [p.map_perm g (𝔊.dom_two e₁ x), m.map_perm g (𝔊.dom_two e₂ x)] }
 
 @[simp] theorem plane_apply (l) : 𝔊.plane v w s l X = pairing (𝔊.form X) v w s := rfl
-
-theorem dom_plane {l} : (𝔊.plane v w s l).Dom X ↔ 𝔊.Bdl v X ∧ 𝔊.Bdl w X := by
-  change (∀ u ∈ ({v, w} : Set V), _) ↔ _; simp
-
-theorem const_plane {l} : (𝔊.plane v w s l).Const = 𝔊.Dep {v, w}ᶜ := rfl
 
 end Geometry
 end Maass.Anchored

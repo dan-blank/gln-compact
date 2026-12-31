@@ -30,7 +30,6 @@ import GaussianModel.MaassForms.Variety.Divisor.Main
 import GaussianModel.MaassForms.Variety.Divisor.Petridis
 import GaussianModel.MaassForms.Variety.Divisor.GeneralSection
 import GaussianModel.MaassForms.Variety.IntersectionForm.ClassPolynomials
-import GaussianModel.MaassForms.Variety.IntersectionForm.Basic
 import GaussianModel.MaassForms.Variety.IntersectionForm.Count
 import GaussianModel.MaassForms.Variety.IntersectionForm.Cycle
 import GaussianModel.MaassForms.Variety.IntersectionForm.Main

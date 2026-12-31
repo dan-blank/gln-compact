@@ -97,11 +97,4 @@ theorem Row.image_window_le {D a} (o : ∀ k, On 𝒜.sitesᶜ (A k)) (o' : ∀ 
     rw [Acts.mem_deep, map_sub, sub_eq_zero, Acts.cut, Acts.jet, Acts.raise, ← (((h' y).oper c (.mul (.X_pow (Q'.short_len a)))).oper c q).eq,
       ← ((match_extension h' e c g).oper c q).eq, hd]
 
-theorem Row.HasJets.image_le [Infinite α] {t t'} (j : x.HasJets A t) (j' : x'.HasJets A t') : ρ.image (x.jets μ A (Nat.card μ)) ≤ x'.jets Unit A 1 := by
-  have n : Nat.card μ ≠ 0 := fun z => have ⟨i⟩ := τ.𝒰.neBot.nonempty; (Q'.pos i).ne (by rw [← e, z, zero_mul])
-  refine le_of_tendsto_of_tendsto ((ρ.continuous_image.tendsto _).comp ((j.tendsto (Nat.cast_nonneg _) le_rfl).comp
-    (tendsto_smul_largeMassFilter (c := Nat.card μ) (by positivity)))) (j'.tendsto zero_le_one (by simp)) ?_
-  filter_upwards [Row.eventually_le_half_mass α 0] with D ⟨z, _, l⟩
-  simpa only [Function.comp, mass_smul, mul_div_assoc] using Row.image_window_le pt e r h h' s j.on j'.on z l
-
 end RankTwoForms.Integers.Orbits

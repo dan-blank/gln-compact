@@ -43,16 +43,12 @@ theorem reduce_surjective : Function.Surjective (𝒳.reduce A) := Ideal.Quotien
 variable {𝒳 A} in
 theorem reduce_eq_zero {f} : 𝒳.reduce A f = 0 ↔ f ∈ 𝒳.idealOver A := Ideal.Quotient.eq_zero_iff_mem
 
-theorem deg_eq (a : 𝒳.ι → ℤ) : (𝒳.var A).deg a = (𝒳.forms A a).map (𝒳.reduce A).toLinearMap := rfl
-
 def system (i : 𝒳.ι) : (𝒳.var A).System (𝒳.target i).Var where
   deg := (Pi.single i 1 : 𝒳.ι → ℤ)
   val j := 𝒳.reduce A (.X ⟨i, j⟩)
   mem j := ⟨_, isWeightedHomogeneous_X A _ (⟨i, j⟩ : 𝒳.Var), rfl⟩
   irr_le := Ideal.map_le_iff_le_comap.2 <| (Ideal.prod_le_inf.trans (Finset.inf_le (Finset.mem_univ i))).trans <| Ideal.span_le.2 <| by
     rintro _ ⟨⟨_, j⟩, rfl, rfl⟩; exact Ideal.le_radical (Ideal.subset_span ⟨j, rfl⟩)
-
-theorem polarises {a : 𝒳.ι → ℤ} (h : ∀ i, 0 < a i) : (𝒳.var A).Polarises a := (polarises_spaces A _ h).cut _
 
 @[irreducible] def formula (i : 𝒳.ι) : Formula (𝒳.map i) := Classical.arbitrary _
 
@@ -62,14 +58,6 @@ def twist {N : Type} [AddCommMonoid N] : (𝒳.ι → N) →+ N where
   map_add' := by simp [Finset.sum_add_distrib]
 
 def subst : 𝒳.Poly A →ₐ[A] MvPolynomial X.Var A := aeval fun s => MvPolynomial.map (Int.castRingHom A) ((𝒳.formula s.1).val s.2)
-
-variable {A} in
-def toRing (V : Variety A) {m} [e : Embedded V (X.blocks m)] : 𝒳.Poly A →ₐ[A] V.A := (aeval (e.system ()).val).comp (𝒳.subst A)
-
-def mark (a : 𝒳.ι → ℝ) : X.Mark :=
-  Finset.univ.toList.map fun i => (.range fun j => MvPolynomial.map (Int.castRingHom Qbar) ((𝒳.formula i).val j), a i)
-
-def problem (F : Type) [One F] (a : 𝒳.ι → ℝ) : Problem X.blocks F Unit := {(fun _ => 𝒳.mark a, 1)}
 
 def Over {K : Type} [Field K] (v : 𝒳.Var → K) (x : X.Var → K) : Prop := v ∈ 𝒳.points K ∧ x ≠ 0 ∧
   ∀ p : MvPolynomial (𝒳.Var ⊕ X.Var) ℤ, (∀ (y : X.points Qbar) (t : 𝒳.ι → Qbar) (c : Qbar),

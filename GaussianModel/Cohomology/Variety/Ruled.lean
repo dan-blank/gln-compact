@@ -45,8 +45,6 @@ instance [X.Projective] : (X.ruled h).Projective := (relProj X h).projective
 instance [X.Projective] [X.IsSmooth] : (X.ruled h).IsSmooth := (isSmooth_iff _).2 fun y =>
   @isSmoothAt_of_under k _ X.A (MvPolynomial (Fin 2) X.A) _ _ _ _ _ _ _ y.ideal y.isPrime (IsSmooth.out.isSmoothAt_comap (proj X h) (y := y) (by simp))
 
-theorem flat_proj : (proj X h).ring.Flat := (RingHom.flat_algebraMap_iff (R := X.A) (S := MvPolynomial (Fin 2) X.A)).2 inferInstance
-
 theorem irr_eq : (X.ruled h).irr = X.irr.map (proj X h).ring * Ideal.span {(u X h).val, (v X h).val} :=
   congrArg (X.irr.map MvPolynomial.C * Ideal.span ·) (show Set.range (MvPolynomial.X (R := X.A) (σ := Fin 2)) = {.X 0, .X 1} by
     ext; simp [Fin.exists_fin_two, eq_comm])
@@ -109,10 +107,6 @@ variable {X h} (D : X.Double h)
 
 abbrev toRuled : Map D.cover (X.ruled h) :=
   Ruled.lift D.proj 0 1 D.w D.cover.one_mem (by rw [add_zero]; exact D.w_mem) fun x _ => Ideal.le_radical (Ideal.mem_span_pair.2 ⟨x, 0, by simp⟩)
-
-theorem toRuled_comp_inv : D.toRuled.comp D.inv = (Ruled.inv D.f_mem).comp D.toRuled :=
-  Ruled.map_ext (Map.ext (RingHom.ext fun _ => by simp) (AddMonoidHom.ext fun _ => congrArg D.toRuled.deg (Ruled.inv_deg D.f_mem _).symm))
-    (congrArg D.toRuled.deg (Ruled.inv_deg D.f_mem _).symm) (by simp) (by simp)
 
 end Double
 end RamanujanBound.Variety

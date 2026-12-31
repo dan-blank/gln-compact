@@ -27,8 +27,6 @@ def kind : A.Kind where
   cl_mem f _ m := ⟨f.isTrue m.1, OfType.map m.2 _ f.cl_act⟩
   proj_mem f _ m := ⟨f.isTrue_proj m.1, OfType.map m.2 _ f.proj_act⟩
 
-theorem mem_kind {B : A.Over} {y} : y ∈ (A.kind v).space B ↔ B.IsTrue y ∧ B.OfType v y := .rfl
-
 namespace Over.Adic
 variable {K : Lin} [Tensor K] [ValuedField K] {ξ : SitedFieldEmbedding A.k K} {B C : A.Over}
 

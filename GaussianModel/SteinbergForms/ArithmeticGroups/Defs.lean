@@ -80,8 +80,6 @@ def atL (i : Fin 2) : SplitPrime D' ℓ := ⟨lam i, embL i, norm_embL i, matL i
 @[simp] theorem atL_mat (i) : (atL i).mat = matL i := rfl
 @[simp] theorem trace_matL (i x) : (matL i x).trace = embL i (baseReducedTrace x) := (atL i).trace_mat x
 @[simp] theorem det_matL (i x) : (matL i x).det = embL i (baseReducedNorm x) := (atL i).det_mat x
-theorem matL_smul (i) (a : F) (x) : matL i (a • x) = embL i a • matL i x := (atL i).mat_smul x a
-
 abbrev LocalSL := Fin 2 → SL(n, ℚ_[ℓ])
 abbrev LocalGL₂ := Fin 2 → GL (Fin n) ℚ_[ℓ]
 

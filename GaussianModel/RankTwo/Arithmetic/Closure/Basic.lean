@@ -155,9 +155,6 @@ variable {C} [C.Has F] {a b : LogLeg → C.G → L.Sub ι} {ε : ℝ}
 theorem sup (h : C.IsFunction F a) (k : C.IsFunction F b) : C.IsFunction F fun t g => a t g ⊔ b t g :=
   (C.functions F).sup (X := ↿a) (Y := ↿b) h k
 
-theorem tens {b : LogLeg → C.G → L.Sub κ} (h : C.IsFunction F a) (k : C.IsFunction F b) : C.IsFunction F fun t g => (a t g).tens (b t g) :=
-  (C.functions F).tens (X := ↿a) (Y := ↿b) h k
-
 theorem pi {a : LogLeg → C.G → α → L.Sub ι} (h : ∀ i, C.IsFunction F (a · · i)) : C.IsFunction F fun t g => .pi (a t g) :=
   (C.functions F).pi (X := fun p => a p.1 p.2) h
 

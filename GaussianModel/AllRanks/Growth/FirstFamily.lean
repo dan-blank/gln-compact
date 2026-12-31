@@ -207,9 +207,6 @@ theorem exists_int [Nonempty I] (h : 𝒞.Good W a ⟨g, α⟩) (a0 : 0 ≤ a) (
 
 end Slides
 
-theorem _root_.Grand.Growth.site_int (g) (α : Fin n → 𝓞 (Fld n)) (t : Fin n → ℤ) : FarPoint.site ⟨g, intDir α⟩ (t ·) = embeddingInAlgebraicClosure₂ n (α ⬝ᵥ (t ·) : 𝓞 (Fld n)) := by
-  simp [FarPoint.site, dotProduct, mul_comm]
-
 variable (n) in
 theorem exists_short : ∃ C : ℝ, 1 ≤ C ∧ ∀ {Y : FarRule L n Unit} {ρ} {𝒞 : Counter Y ρ} {I : Type} [Fintype I] [Nonempty I] {F : Factors I Y.sites} {ξ X g ν α}, Shaped X g →
     F.Slides W 𝒞 ξ g ν → 1 ≤ ν → 𝒞.Good W 2 ⟨g, α⟩ → 18 * n + 11 ≤ 𝒞.slack → ∀ T : Finset (Fin n → ℤ), #T ≤ ν → ∀ Z, ∃ β,

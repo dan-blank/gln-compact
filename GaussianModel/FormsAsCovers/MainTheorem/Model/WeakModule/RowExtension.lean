@@ -34,27 +34,6 @@ theorem exists_glue (h : ∀ n : ℕ, 𝔸.Good M (a + n • 𝔸.h)) (w : Fin (
 
 end
 
-section
-variable {K U V W U' V' W' ι : Type} [OpField K] [AddCommGroup U] [AddCommGroup V] [AddCommGroup W] [AddCommGroup U'] [AddCommGroup V'] [AddCommGroup W']
-  [Module Kᵐᵒᵖ U] [Module Kᵐᵒᵖ V] [Module Kᵐᵒᵖ W] [Module Kᵐᵒᵖ U'] [Module Kᵐᵒᵖ V'] [Module Kᵐᵒᵖ W'] [Fintype ι]
-
-def error (f : U →ₗ[Kᵐᵒᵖ] U') : ℝ≥0∞ := Rk f.ker ⊥ + Rk ⊤ f.range
-
-theorem error_pi (f : U →ₗ[Kᵐᵒᵖ] U') : error (f.compLeft ι) = Fintype.card ι * error f := by
-  rw [error, LinearMap.ker_compLeft, LinearMap.range_compLeft, ← Submodule.pi_univ_bot, ← Submodule.pi_top Set.univ, Rk.pi, Rk.pi]; simp [error, mul_add]
-
-theorem error_ker {i : U →ₗ[Kᵐᵒᵖ] V} {p : V →ₗ[Kᵐᵒᵖ] W} {i' : U' →ₗ[Kᵐᵒᵖ] V'} {p' : V' →ₗ[Kᵐᵒᵖ] W'} (a : Function.Injective i) (a' : Function.Injective i') (e : p.ker ≤ i.range)
-    (e' : ∀ u, p' (i' u) = 0) (f : U →ₗ[Kᵐᵒᵖ] U') (g : V →ₗ[Kᵐᵒᵖ] V') (h : W →ₗ[Kᵐᵒᵖ] W') (x : ∀ u, g (i u) = i' (f u)) (y : ∀ v, h (p v) = p' (g v)) : error f ≤ error g + error h := by
-  rw [error, error, add_assoc]
-  refine add_le_add ((Rk.map_eq a ..).ge.trans (Rk.mono (Submodule.map_le_iff_le_comap.2 fun u (z : _ = _) => by simp [x, z]) bot_le)) ?_
-  rw [← Rk.map_eq a', Submodule.map_top]
-  refine (Rk.triangle _ (i'.range ⊓ g.range) _).trans (add_le_add ((Rk.self_inf ..).trans_le (Rk.mono_left le_top)) (le_add_right ?_))
-  refine (Rk.mono ?_ ?_).trans ((Rk.map_le g ..).trans (Rk.comap_le p ..))
-  · rintro _ ⟨⟨u, k⟩, v, rfl⟩; exact ⟨v, by simp [y, ← k, e'], rfl⟩
-  · rintro _ ⟨v, m, rfl⟩; obtain ⟨u, rfl⟩ := e m; exact ⟨_, ⟨u, rfl⟩, (x u).symm⟩
-
-end
-
 variable {P K ι : Type} [Divisors P] [OpField K] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {n : Deg H → ℕ} {a b c e u : Deg H} {s t : Y.Ring}
 
 local notation "𝐡" => Tests.Space.polar H
@@ -150,10 +129,6 @@ theorem reach_eq (p : IsConvex a.1) (q : IsConvex b.1) (m : s ∈ Y.all.sec ↑(
   rw [← LinearMap.range_comp, show R.val q ∘ₗ R.step m = Mx.lin (R.act a b s) ∘ₗ R.val p from LinearMap.ext (R.val_step p q m), LinearMap.range_comp, range_val, ← Mx.img_mul,
     R.mul p p q (Y.all.one_mem_sub a) m, mul_one, Submodule.map_bot]
 
-theorem embeds [Consts Y.C K] (p : IsConvex a.1) (const : ∀ c, R.act a a (Y.const c) = ev (emb Y.C K (UltraPower.mk late c)) • R.act a a 1) : Embeds R.module (R.val p) :=
-  ⟨by rw [LinearMap.ker_eq_bot.2 (R.val_injective p)]; simp, fun c f => R.mul_eq (Model.Over.const_mem_sub c a) ▸ (R.val_step p p (Model.Over.const_mem_sub c a) f).trans (by
-    rw [const, smul_mulVec]; exact congrArg _ ((R.val_step p p (Y.all.one_mem_sub a) f).symm.trans (R.val_eq ..)))⟩
-
 theorem act_zero (p : IsConvex a.1) (q : IsConvex b.1) : R.act a b 0 = 0 := by simpa using R.add p q (zero_mem _) (zero_mem _)
 
 theorem step_comm {z : Subring.center Y.Ring} (m : s ∈ Y.all.sec ↑(b - a)) (k : z.1 ∈ Y.all.sec ↑(e - b)) (k' : z.1 ∈ Y.all.sec ↑(c - a)) (m' : s ∈ Y.all.sec ↑(e - c)) (f) :
@@ -226,77 +201,11 @@ theorem exists_kernel : ∃ (z : Fin (d + 1) → Subring.center Y.Ring) (m : ∀
   have turn i f := (act i _ _).trans (R.step_comm (Model.Over.mem_shift m 𝐡) _ (Model.Over.mem_step (mem i) _) (Model.Over.mem_shift (Model.Over.mem_shift m 𝐡) 𝐡) f)
   exact (turn j _).trans ((congrArg _ (k i j)).trans (turn i _).symm)
 
-theorem kills {z : Subring.center Y.Ring} (mem : z.1 ∈ Y.all.sec u) (k : ∀ b : Deg H, IsConvex b.1 → ∀ f, R.step (Model.Over.mem_step mem b) f = 0) : ∀ a f, R.step (Model.Over.mem_step mem a) f = 0 :=
-  descend k fun a e f => by
-    obtain ⟨x, m, k⟩ := h.exists_kernel
-    replace e {c} (q : a + 𝐡 + u = c) (m : z.1 ∈ Y.all.sec ↑(c - (a + 𝐡))) f : R.step m f = 0 := by subst q; exact e f
-    exact (k _).1 (funext fun i => (R.step_comm _ _ (m i a) (Model.Over.mem_shift (Model.Over.mem_step mem a) 𝐡) f).trans ((e (add_right_comm ..) ..).trans (map_zero _).symm))
-
 theorem finite : ∀ a, elen (R.module.obj a) ≠ ∞ := descend (fun _ p => (Rk.map_eq (R.val_injective p) ⊤ ⊥).symm.trans_ne (Rk.ne_top _ _)) fun a f => by
   obtain ⟨x, m, k⟩ := h.exists_kernel
   refine ne_top_of_le_ne_top (b := ∑ _ : Fin (d + 1), Rk (⊤ : Submodule Kᵐᵒᵖ (R.Row (a + 𝐡))) ⊥) (ENNReal.sum_ne_top.2 fun _ _ => f) ?_
   rw [← Rk.pi, Submodule.pi_top, Submodule.pi_univ_bot]
   exact (Rk.map_eq (f := .pi fun i => R.step (m i a)) (k a).1 ⊤ ⊥).ge.trans (Rk.mono le_top bot_le)
-
-theorem embeds [Consts Y.C K] (const : ∀ a : Deg H, IsConvex a.1 → ∀ c, R.act a a (Y.const c) = ev (emb Y.C K (UltraPower.mk late c)) • R.act a a 1) :
-    ∀ a, ∃ (n : ℕ) (ι : R.module.obj a →ₗ[Kᵐᵒᵖ] Fin n → K), Function.Injective ι ∧ Embeds R.module ι := by
-  suffices ∀ a, ∃ (n : ℕ) (ι : R.Row a →ₗ[Kᵐᵒᵖ] Fin n → K), Function.Injective ι ∧ ∀ c f, ι (R.step (Model.Over.const_mem_sub c a) f) = ev (emb Y.C K (UltraPower.mk late c)) • ι f from
-    fun a => let ⟨n, ι, i, e⟩ := this a; ⟨n, ι, i, by rw [LinearMap.ker_eq_bot.2 i]; simp, fun c v => R.mul_eq (Model.Over.const_mem_sub c a) ▸ e c v⟩
-  refine descend (fun a p => ⟨_, _, R.val_injective p, fun c f => by
-    rw [R.val_step p, const a p, smul_mulVec, ← R.val_step p p (Y.all.one_mem_sub a), val_eq]; rfl⟩) fun a ⟨n, ι, inj, e⟩ => ?_
-  obtain ⟨x, m, k⟩ := h.exists_kernel
-  refine ⟨(d + 1) * n, .pi fun l => .proj (finProdFinEquiv.symm l).2 ∘ₗ ι ∘ₗ R.step (m (finProdFinEquiv.symm l).1 a), fun f g q => (k a).1 (funext fun i => inj (funext fun j => ?_)),
-    fun c f => funext fun l => congrFun ((congrArg ι (R.step_comm _ _ (m _ a) (Model.Over.const_mem_sub c _) f)).trans (e ..)) _⟩
-  simpa only [LinearMap.pi_apply, Equiv.symm_apply_apply] using! congrFun q (finProdFinEquiv (i, j))
-
-theorem loss_le (m : s ∈ Y.all.sec ↑(b - a)) (k : ℕ) : letI f (k : ℕ) := dim R.module (a + k • 𝐡) + dim R.module (b + k • 𝐡) - 2 * reach R.module (a + k • 𝐡) (b + k • 𝐡) s
-    dim R.module a + dim R.module b - 2 * reach R.module a b s ≤ ((d + 2) ^ 2) ^ k * (f k + f (k + 1)) := by
-  obtain ⟨x, mem, ker⟩ := h.exists_kernel
-  let f a b := dim R.module a + dim R.module b - 2 * reach R.module a b s
-  have pos a b : 0 ≤ f a b := by linarith [reach_le_left (b := b) (s := s) (h.finite a), reach_le_right (a := a) (s := s) (h.finite b)]
-  have val {a b : Deg H} (m : s ∈ Y.all.sec ↑(b - a)) : error (R.step m) = .ofReal (f a b) := by
-    rw [show f a b = (dim R.module a - reach R.module a b s) + (dim R.module b - reach R.module a b s) by ring, ← ker_eq (h.finite a), ← coker_eq (h.finite b),
-      ENNReal.ofReal_add (by simp) (by simp), ENNReal.ofReal_toReal (Rk_row_ne_top (h.finite a) _ _), ENNReal.ofReal_toReal (Rk_row_ne_top (h.finite b) _ _), R.mul_eq m]; rfl
-  have one {a b : Deg H} (m : s ∈ Y.all.sec ↑(b - a)) : f a b ≤ (d + 1) * f (a + 𝐡) (b + 𝐡) + (d + 1) * (d + 1) * f (a + 𝐡 + 𝐡) (b + 𝐡 + 𝐡) := by
-    let p a : (Fin (d + 1) → R.Row (a + 𝐡)) →ₗ[Kᵐᵒᵖ] Fin (d + 1) × Fin (d + 1) → R.Row (a + 𝐡 + 𝐡) := .pi fun l => R.step (mem l.2 _) ∘ₗ .proj l.1 - R.step (mem l.1 _) ∘ₗ .proj l.2
-    have m' := Model.Over.mem_shift m 𝐡; have m'' := Model.Over.mem_shift m' 𝐡
-    have := error_ker (i := .pi fun i => R.step (mem i a)) (i' := .pi fun i => R.step (mem i b)) (p := p a) (p' := p b) (ker a).1 (ker b).1
-      (fun v z => ((ker a).2 v fun i j => sub_eq_zero.1 (congrFun z (i, j))).imp fun _ => funext) (fun u => funext fun l => sub_eq_zero.2 (R.step_comm (mem l.1 b) (mem l.2 _) (mem l.2 b) (mem l.1 _) u))
-      (R.step m) ((R.step m').compLeft _) ((R.step m'').compLeft _) (fun u => funext fun i => (R.step_comm m (mem i b) (mem i a) m' u).symm)
-      fun v => funext fun l => (map_sub (R.step m'') ..).trans (congrArg₂ (· - ·) (R.step_comm m' (mem l.2 _) (mem l.2 _) m'' _) (R.step_comm m' (mem l.1 _) (mem l.1 _) m'' _)).symm
-    have := pos (a + 𝐡) (b + 𝐡); have := pos (a + 𝐡 + 𝐡) (b + 𝐡 + 𝐡)
-    rename error _ ≤ _ => l
-    rw [error_pi, error_pi, val, val, val, ← nsmul_eq_mul, ← nsmul_eq_mul, ← ENNReal.ofReal_nsmul, ← ENNReal.ofReal_nsmul, ← ENNReal.ofReal_add (by positivity) (by positivity),
-      ENNReal.ofReal_le_ofReal_iff (by positivity)] at l
-    simpa using l
-  change f a b ≤ _ * (f _ _ + f _ _)
-  induction k with
-  | zero => simpa using pos _ _
-  | succ k ih =>
-    rw [pow_succ _ k, mul_assoc]
-    refine ih.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
-    simp only [succ_nsmul, ← add_assoc]
-    have := pos (a + k • 𝐡 + 𝐡) (b + k • 𝐡 + 𝐡); have := pos (a + k • 𝐡 + 𝐡 + 𝐡) (b + k • 𝐡 + 𝐡 + 𝐡)
-    grw [one (Model.Over.mem_shift m _), ← sub_nonneg]; ring_nf; positivity
-
-theorem isThick (k : ∀ e : Deg H, IsConvex e.1 → IsThick R.module (e + 𝐡)) (e) : IsThick R.module e := fun ε p => by
-  obtain ⟨n, c⟩ := eventually_atTop.1 ((eventually_convex (e - 𝐡)).mono fun n c => show IsThick R.module (e + n • 𝐡) by convert k _ c using 1; abel)
-  obtain ⟨η, z, small⟩ := exists_pos_mul_lt p (((d + 2) ^ 2) ^ n * 2)
-  filter_upwards [c n le_rfl η z, c _ n.le_succ η z] with θ x y a b s o q m u
-  refine (h.loss_le (q ▸ Model.Over.mem_step m a) n).trans (le_trans ?_ small.le)
-  rw [mul_assoc, two_mul η]; gcongr
-  exacts [x (by simpa using o) (by rw [q, add_right_comm]) m u, y (by simpa using o) (by rw [q, add_right_comm]) m u]
-
-theorem eventually_loss [Algebra ℚ K] (k : IsThick R.module a) (p : IsConvex a.1) (q : IsConvex u.1) {ε : ℝ} (pos : 0 < ε) :
-    ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ s ∈ Y.all.sec ↑(θ • u), IsUnit s → dim R.module a + dim R.module (a + θ • u) - 2 * reach R.module a (a + θ • u) s ≤ ε := by
-  obtain ⟨γ, k, z⟩ := ((k (ε / 3) (by positivity)).and self_mem_nhdsWithin).exists
-  obtain ⟨δ, o, chi⟩ := exists_chi_near (Y.all.cox H).toAmple ⟨_, GradedComplexes.fin_of_good (g := a) fun n => ⟨h.good (Summit.Near.ray_convex p n), h.finite _⟩⟩ a (ε := ε / 3) (by positivity)
-  filter_upwards [eventually_slight u o, eventually_slight u z, self_mem_nhdsWithin] with θ x y (l : 0 < θ) s m unit
-  have near := le_of_abs_le (chi _ x.1 x.2)
-  rw [GradedComplexes.chi_of_good (h.good p), GradedComplexes.chi_of_good (h.good (a := a + θ • u) (Divisors.add_mem p (Divisors.smul_mem l.le q))), ← dim, ← dim] at near
-  obtain ⟨t, n, w⟩ := Y.exists_central y.2
-  linarith [k (s := t * s) (.inl rfl) rfl (by simpa using Y.all.mul n m) (w.mul unit), reach_le_right (a := a) (s := t * s) (h.finite (a + γ • 𝐡)),
-    reach_mul_le (t := t.1) (c := a + γ • 𝐡) (h.finite a) (Model.Over.mem_step m a) (by rwa [add_sub_add_left_eq_sub])]
 
 end IsRegular
 

@@ -111,9 +111,6 @@ theorem len_read (h : IsEquipartitionReading q) : GaussianFoundations.Flag.mean 
 theorem size_read_sq (h : IsEquipartitionReading q) : ‖S.read q‖ ^ 2 = ent q := (S.size_chart_sq h.isChart _).trans (by simp [complete])
 theorem pair_read_whole (h : IsEquipartitionReading q) : GaussianFoundations.Flag.pair (S.read q) (S.whole Ω b) = b * ent q := by
   rw [S.whole_eq_chart h.isChart]; exact (S.pair_chart h.isChart _ _).trans (by simp [complete])
-theorem pair_read_of_le (h : IsEquipartitionReading q) (h' : IsEquipartitionReading q') (le : q' ≤ q) : GaussianFoundations.Flag.pair (S.read q) (S.read q') = ent q := by
-  obtain ⟨r, k, rfl, rfl⟩ := h.exists_chart h' le
-  rw [S.read_eq_chart k, S.read_joint k, S.pair_chart k]; simp [Fin.sum_univ_three]
 theorem move_read (e : Ω ≃ Ω') (h : IsEquipartitionReading q) : S.move e (S.read q) = S.read (q.comap e.symm) := by
   have := Finite.of_equiv _ e; have := e.symm.nonempty
   exact ((congrArg _ (S.read_eq_chart h.isChart 0)).trans (S.move_chart e _ h.isChart)).trans
@@ -138,16 +135,6 @@ variable {X X' : Type} [AddCommGroup X] [Finite X] [AddCommGroup X'] (A B : AddS
 @[simp] theorem len_quot : GaussianFoundations.Flag.mean (S.quot A) = 0 := S.len_read (isReading_leftRel A)
 theorem size_quot_sq : ‖S.quot A‖ ^ 2 = Real.log A.index := (S.size_read_sq (isReading_leftRel A)).trans (ent_leftRel A)
 theorem pair_quot_whole (b : ℝ) : GaussianFoundations.Flag.pair (S.quot A) (S.whole X b) = b * Real.log A.index := (S.pair_read_whole b (isReading_leftRel A)).trans (by rw [ent_leftRel])
-theorem pair_quot : GaussianFoundations.Flag.pair (S.quot A) (S.quot B) = Real.log (A ⊔ B).index := by
-  obtain ⟨ι, _, q, h, s, t, a, b⟩ := Chart.two A B
-  rw [← ent_leftRel, Spaces.quot, Spaces.quot, h.leftRel_sup a b, a, b, S.read_joint h, S.read_joint h, S.pair_chart h,
-    h.ent_joint, Set.inter_indicator_one]
-  rfl
-theorem dist_quot_sq : dist (S.quot A) (S.quot B) ^ 2 = Real.log (A ⊓ B).index - Real.log (A ⊔ B).index := by
-  obtain ⟨ι, _, q, h, s, t, a, b⟩ := Chart.two A B
-  rw [← ent_leftRel, ← ent_leftRel, Spaces.quot, Spaces.quot, h.leftRel_sup a b, leftRel_inf a b, a, b, S.read_joint h,
-    S.read_joint h, S.dist_chart_sq h, h.ent_joint, h.ent_joint, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun k _ => by by_cases m : k ∈ s <;> by_cases n : k ∈ t <;> simp [m, n]
 theorem quot_add_quot : (S.quot A + S.quot B) = (S.quot (A ⊓ B) + S.quot (A ⊔ B)) := by
   obtain ⟨ι, _, q, h, s, t, a, b⟩ := Chart.two A B
   unfold Spaces.quot

@@ -280,8 +280,4 @@ variable (ι d d') in
 theorem eventually_pencils {L : ℕ} (far : d' + 2 ≤ L ∧ (numbers d').b ∈ Icc 1 L) : ∃ C ≥ 0, ∀ᶠ n in atTop, HasPencils ι d d' L n C :=
   let ⟨C, p, h⟩ := eventually_rounds ι d d' far; ⟨C, p, h.mono fun _ => HasRounds.pencils⟩
 
-variable (ι d d') in
-theorem exists_pencils {L : ℕ} (far : d' + 2 ≤ L ∧ (numbers d').b ∈ Icc 1 L) : ∃ n ≥ L, ∃ C ≥ 0, HasPencils ι d d' L n C :=
-  let ⟨C, p, h⟩ := eventually_pencils ι d d' far; let ⟨n, l, h⟩ := ((eventually_ge_atTop L).and h).exists; ⟨n, l, C, p, h⟩
-
 end FormsAsCovers.Summit.Far.Line

@@ -177,31 +177,6 @@ theorem piece {θ : ι → Loc P} (a : 𝒯.Label U w) (h : 𝒯.Slim V) (t : �
     (.apart (x.mul_right a.tame) (y ((Tame.cut h).mul .one)))).sub (.apart (x.mul_right (.cut a.slim)) (y k))).congr fun i => ?_⟩
   conv_rhs => rw [← e]
   simp only [Loc.tensor_eq, map_mul, map_sub, map_one]; ring
-theorem union {U : ∀ i, A i → P → ℝ} (b : Bounded R fun i => (#(s i) : ℝ)) (a : (𝒯.terms s).Label (fun x => U x.1 x.2) fun x => w x.1) :
-    𝒯.Label (fun i p => ∑ a ∈ s i, U i a p) w := by
-  have t := Slim.sum_finset b a.slim
-  have c : Bounded (fun x : Σ i, s i => R x.1) fun x => 2 * (#(s x.1) : ℝ) := ((Bounded.const 2).mul b).comp _
-  have k := a.slim.const_mul c fun _ => by positivity
-  have k' := Slim.posPart (k.good.sub (t.good.comp Sigma.fst)) (k.vertical.sub (t.vertical.comp Sigma.fst))
-  obtain ⟨M, χ, -, le, x, e⟩ := Slim.exists_partition (U := fun i a p => max (2 * #(s i) * U i a p - ∑ a ∈ s i, U i a p) 0) b k'
-  obtain ⟨y, z⟩ := (a.mono k c fun _ _ _ => le_rfl).piece (t.comp Sigma.fst) ((Tame.cut (t.comp Sigma.fst)).mul ((Tame.cut k').mul x)) fun x p r => by
-    have := r.coe_nonneg
-    simp only [Pi.mul_apply, cut]; split_ifs <;> grind
-  have eq (i) : cut (fun p => ∑ a ∈ s i, U i a p) * cut (M i) = cut fun p => ∑ a ∈ s i, U i a p := by
-    obtain z | ne := (s i).eq_empty_or_nonempty
-    · simp [z]
-    refine cut_mul_of_le fun p => ?_
-    obtain ⟨j, m, l⟩ := exists_max_image _ (U i · p) ne
-    have := (sum_le_card_nsmul _ _ _ l).trans_eq (nsmul_eq_mul ..)
-    linarith [le_of_max_le_left (le i j m p)]
-  simp only [e, mul_sum] at eq
-  replace y : 𝒯.Tame fun i => cut (fun p => ∑ a ∈ s i, U i a p) * lab (w i) :=
-    Tame.congr (Tame.sum_finset b (by exact y)) fun i => (sum_mul ..).symm.trans (congrArg (· * _) (eq i))
-  refine ⟨t, fun _ => .lab _, y, ?_⟩
-  have lin {B : Type} {s : Finset B} {θ : B → Loc P} {C} (h : ∑ a ∈ s, θ a = C) (X Y Z : Loc P) :
-      ∑ a ∈ s, ((θ a * X).tensor Y - (θ a).tensor Z) = (C * X).tensor Y - C.tensor Z := by
-    simp only [← h, Loc.tensor_eq, sum_mul, map_sum, sum_sub_distrib]
-  exact Null₂.congr (Null₂.sum_finset b (by exact z (y.comp Sigma.fst))) fun i => lin (eq i) ..
 theorem union₂ (a : 𝒯.Label U w) (b : 𝒯.Label V w) : 𝒯.Label (fun i p => U i p + V i p) w := by
   have t := a.slim.add b.slim
   have four {U} (a : 𝒯.Label U w) := a.mono (a.slim.const_mul (.const 4) (by simp)) (.const 4) fun _ _ _ => le_rfl

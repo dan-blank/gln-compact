@@ -43,20 +43,6 @@ theorem sum_down_up {M : Type*} [AddCommMonoid M] (f : Lat O K n → M) (a b : �
 
 namespace IsEigen
 
-theorem scale_neg_one (h : IsEigen α f) (A : Lat O K n) : f (A.scale (-1)) = (∏ i, α i) • f A := by
-  simpa [heckeValue, esym_top] using h n A
-
-theorem scale_zpow (h : IsEigen α f) (a : ℤ) (A : Lat O K n) : f (A.scale a) = (∏ i, α i) ^ (-a) • f A := by
-  obtain rfl | ne := eq_or_ne f 0
-  · simp
-  have ne : ∏ i, α i ≠ 0 := prod_ne_zero_iff.2 fun i _ => h.ne_zero ne i
-  have step (a : ℤ) : f (A.scale (a - 1)) = (∏ i, α i) ^ (-(a - 1)) • f A ↔ f (A.scale a) = (∏ i, α i) ^ (-a) • f A := by
-    rw [neg_sub, sub_eq_add_neg, sub_eq_add_neg, ← scale_scale, h.scale_neg_one, zpow_one_add₀ ne, mul_smul, smul_right_inj ne]
-  induction a with
-  | zero => simp
-  | succ a ih => exact (step _).1 (by rwa [add_sub_cancel_right])
-  | pred a ih => exact (step _).2 ih
-
 theorem down (h : IsEigen α f) (j : ℕ) (A : Lat O K n) : ∑ B ∈ down j A, f B = heckeValue (residues O) α⁻¹ j • f A := by
   obtain rfl | ne := eq_or_ne f 0
   · simp

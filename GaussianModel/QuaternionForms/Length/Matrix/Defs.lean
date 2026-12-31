@@ -50,8 +50,6 @@ protected structure Splits (s : ℝ) (a : Matrix ι κ E) (b : Matrix κ ι E) :
 structure Like (a : Matrix ι κ E) (c : E) : Prop where
   protected rks (s : ℝ) : Mx.rks s a = Fintype.card ι * QuaternionForms.rks s c
 
-protected def ell (a : Matrix ι κ E) : EReal := (Mx.len a : EReal) - Mx.pole a
-
 protected structure HasMean (a : Matrix ι κ E) : Prop where
   len : Mx.len a ≠ ∞
   pole : Mx.pole a ≠ ∞

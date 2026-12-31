@@ -103,35 +103,10 @@ theorem artinSchreier_add : artinSchreier p (f + f') = artinSchreier p f * artin
   rw [← B.cls_cover, ← Cover.cls_image]
   exact Root.cls_eq ⟨fun a => φ (B a), by simp [← map_smul], fun a => by simpa using congrArg φ (B.eq a)⟩ (by simp +contextual)
 
-theorem exists_scalar_of_frame {x : Frame → R} (s : ∀ (g : Sym) a, g • x a = x (g • a)) (e : ∀ a b, a ⫫ b → x a = x b) :
-    ∃ c : Scalar R, ∀ a, x a = algebraMap _ R c := by
-  have k (a b) : x a = x b := let ⟨c, f⟩ := Frame.exists_fresh (a, b); (e c a (apart_prod.1 f).1).symm.trans (e c b (apart_prod.1 f).2)
-  exact (exists_scalar (x := x default) fun g => (s ..).trans (k ..)).imp fun c q a => (k ..).trans (Eq.symm q)
-
-theorem artinSchreier_eq_one : artinSchreier p f = 1 ↔ ∃ y, y ^ p - y = f := by
-  refine ⟨fun h => ?_, fun ⟨y, e⟩ => ?_⟩
-  · have B := Classical.arbitrary (Root p f)
-    obtain ⟨u, s⟩ := Cover.iso_one_iff.1 (Cover.cls_eq_one.1 (B.cls_cover.trans h))
-    obtain ⟨y, e⟩ := exists_scalar_of_frame (x := fun a => B a - op (u a)) (by simp [smul_sub]) fun a b ab =>
-      sub_eq_sub_iff_sub_eq_sub.1 ((B.op_cover ab).symm.trans (s.op_eq ab))
-    refine ⟨y, (algebraMap _ R).injective ?_⟩
-    rw [← B.eq default, eq_add_of_sub_eq (e _), add_pow_char_of_commute p (Algebra.commute_algebraMap_left ..)]; simp
-  · rw [← Cover.cls_one]; exact (Root.cls_eq ⟨fun _ => algebraMap _ R y, by simp, by simp [← e]⟩ (by simp)).symm
-
 theorem artinSchreier_sub : artinSchreier p (f - f') = artinSchreier p f / artinSchreier p f' := by
   rw [eq_div_iff_mul_eq', ← artinSchreier_add, sub_add_cancel]
 
 @[simp] theorem artinSchreier_zero : artinSchreier p (0 : Scalar R) = 1 := by simpa using artinSchreier_sub (R := R) (f := 0) (f' := 0)
 @[simp] theorem artinSchreier_neg : artinSchreier p (-f) = (artinSchreier p f)⁻¹ := by simpa using artinSchreier_sub (f := 0) (f' := f)
-
-theorem artinSchreier_eq_iff : artinSchreier p f = artinSchreier p f' ↔ f - f' ∈ wp p := by
-  rw [← div_eq_one, ← artinSchreier_sub, artinSchreier_eq_one, mem_wp]
-
-theorem exists_equation {B : Frame → R} (s : ∀ (g : Sym) a, g • B a = B (g • a)) (h : ∀ a b, a ⫫ b → op (Y a b) = B a - B b) :
-    ∃ f, Y.cls = artinSchreier p f ∧ ∀ a, B a ^ p - B a = algebraMap _ R f := by
-  obtain ⟨f, e⟩ := exists_scalar_of_frame (x := fun a => B a ^ p - B a) (by simp [smul_sub, s]) fun a b ab => by
-    have : B a ⫫ B b := (ab.symm.of (by simp +contextual [s])).symm.of (by simp +contextual [s])
-    rw [sub_eq_sub_iff_sub_eq_sub, ← sub_pow_char_of_commute p this.commute, ← h a b ab, op_pow]
-  exact ⟨f, Root.cls_eq ⟨B, s, e⟩ h, e⟩
 
 end GaussianFoundations.Laurent.Schreier

@@ -12,24 +12,6 @@ structure IsBranch (u v R : P → ℝ) (j : ℕ) : Prop where
   le : u + j • v⁺ ≤ R
   ge : ∃ k : ℕ, R ≤ u + j • v⁺ + k • R⁺
 
-def branch (y V v : P → ℝ) (j : ℕ) : P → ℝ := (-y + (2 * j) • v⁺) ⊔ (y - 2 • V)
-
-omit [Divisors P] in
-theorem branch_eq {y V : P → ℝ} {p} (l : y p ≤ V p + j * v⁺ p) : branch y V v j p = -y p + 2 * j * v⁺ p :=
-  (max_eq_left (by simp at l ⊢; linarith)).trans (by simp)
-
-omit [Divisors P] in
-theorem le_branch (y V : P → ℝ) : -V + j • v⁺ ≤ branch y V v j := fun p => le_max_iff.2 (by simp; grind)
-
-theorem isBranch {y V : P → ℝ} (unit : y ∈ units P) (concavity : IsConvex (-V)) (cv : IsConvex v) (l : ∀ p, 0 < V p → y p ≤ V p + j * v⁺ p) : IsBranch (-y) v (branch y V v j) (2 * j) where
-  convex := .max ((Summit.convex P).Convex.add_mem (IsConvex.of_unit (neg_mem unit)) (nsmul_mem (cv.max .zero) _))
-    (((IsConvex.of_unit unit).add (concavity.add concavity)).congr fun _ => by simp; ring)
-  le := le_sup_left
-  ge := ⟨2, fun p => by
-    have := l p; have : 0 ≤ j * v⁺ p := mul_nonneg j.cast_nonneg (posPart_nonneg v p)
-    change max (-y p + (2 * j) • v⁺ p) (y p - 2 • V p) ≤ -y p + (2 * j) • v⁺ p + 2 • max (max (-y p + (2 * j) • v⁺ p) (y p - 2 • V p)) 0
-    simp only [nsmul_eq_mul]; push_cast; grind⟩
-
 def contracted (v R : P → ℝ) (s : ℕ) : (space Y).Sub := ⨆ n : ℕ, row Y (s • v⁺ + n • R⁺)
 
 namespace IsBranch
@@ -72,10 +54,5 @@ def chain : Chain (space Y).N (space Y).G where
           ((add_le_add (add_le_add le_rfl (nsmul_le_nsmul_right ge 1)) le_rfl).trans_eq (by module)))) row_congr
     refine ne_top_of_le_ne_top ((Rk_row Y (h.convex_deg fast s (1 + d))).trans_ne ENNReal.ofReal_ne_top) ((Rk.mono_left this).trans ?_)
     rw [sup_comm, Rk.sup_self]; exact Rk.anti_right bot_le
-
-theorem deep_le (a s : ℕ) : (h.chain slow fast).deep a s ≤ ⨆ n : ℕ, row Y (a • R + (s • v⁺ + n • R⁺)) := by
-  refine (le_of_eq (by simp [Chain.deep, chain])).trans <| (h.map_eq fast (slow.pow a) (s + j * a)).trans_le <| iSup_mono fun n =>
-    row_mono Y ((Summit.convex P).Convex.add_mem (nsmul_mem h.convex a) (h.convex_deg fast s n)) ?_
-  exact le_of_eq_of_le (by module) (add_le_add (nsmul_le_nsmul_right h.le a) le_rfl)
 
 end FormsAsCovers.Summit.Far.Long.IsBranch

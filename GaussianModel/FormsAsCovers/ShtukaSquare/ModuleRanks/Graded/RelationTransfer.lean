@@ -68,10 +68,6 @@ theorem fst_mem {a : ℚ} {s : M.X.Lim} (m : s ∈ Blur.sec M.X.Lim a) : (𝕊).
 theorem snd_mem {a : ℚ} {s : M.X.Lim} (m : s ∈ Blur.sec M.X.Lim a) : (𝕊).snd s ∈ (𝕊).graded.sec (0, a) :=
   show _ ∈ (𝕊).sec ((0 : ℚ), a) by rw [Rat.cast_zero]; exact (Q.mem_sec₁ mem m).2
 
-theorem cross_mem {a b : ℚ} {s s' : M.X.Lim} (m : s ∈ Blur.sec M.X.Lim b) (k : s' ∈ Blur.sec M.X.Lim (a + b)) : (𝕊).snd s * (𝕊).fst s' ∈ (𝕊).graded.sec (a + b, b) := by
-  have := (𝕊).graded.mul_mem (snd_mem m) (fst_mem (a := a + b) (s := s') (by rwa [Rat.cast_add]))
-  rwa [Prod.mk_add_mk, zero_add, add_zero] at this
-
 theorem exists_settled (le : 𝔾 ≤ Label n) (settles : NearlyContainsFixedTheta γ) (g : 𝔾) {η D : ℚ} (pη : 0 < η) (pD : 0 ≤ D) :
     ∃ v : V, v.1 ∈ thetas n ∧ shift M g (HodgeSquare.theta M γ D) * mono M ((η * D - D) • v) ∈ Blur.sec M.X.Lim (η * D : ℚ) := by
   obtain ⟨v, m, rest⟩ := settles η pη

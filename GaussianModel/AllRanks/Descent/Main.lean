@@ -47,23 +47,6 @@ theorem field_le [C.IsLine] (f : C.IsFull) {A : Ω.Sub Unit} (a : v.Subbundle₃
   rw [v.val_tr _ _ ((coord.coordinate m).bdl i).1]
   simpa only [root_shift, ← map_smul, shift_smul, add_zero, smul_add, add_comm _ ((m : ℚ)⁻¹ • u)] using this
 
-include h in
-theorem eq_top_of_values [C.IsLine] (f : C.IsFull) {A : Ω.Sub Unit} (a : v.Subbundle₃ A) (ne : ¬v.const A) {F : SubField (Sht W n)} (c : Sht.consts W n ≤ F)
-    (mem : ∀ᶠ u in cocompact _, ∀ ξ X, e.emb X = v.val (e.pt u) A → F (Sht.flow W n ξ X)) : F = ⊤ := by
-  obtain ⟨N, hN⟩ : ∃ N, N = ⨅ ξ, F.preimage (Sht.flow W n ξ) := ⟨_, rfl⟩
-  have l : Sht.consts W n ≤ N := SitedFieldEmbedding.range_le _ |>.2 fun _ _ X => by simpa [hN] using c (SitedFieldEmbedding.range_self _ X)
-  have rich : N.Rich := ⟨(Sht.packings W n).mono l, (Sht.swaps W n).mono l le_top⟩
-  have := rich.isRich_lin
-  have iff {ι : Type} [Finite ι] {X : (Sht W n).Sub ι} : N X ↔ ∀ ξ, F (Sht.flow W n ξ X) := hN ▸ SubField.iInf_apply
-  obtain ⟨φ, k⟩ := (h.isCoordinate one_pos a).exists_restrict (N := N) (fun m _ _ X x => iff.2 fun ξ => (Sht.flow_flow X ξ _).symm ▸ iff.1 x _) (by
-    rw [farAt_map _ e.injective]
-    filter_upwards [(tendsto_farAt 0).eventually (PointTopology.far_eq_cocompact (G := FarGroup n) (P := Fin n → 𝔸) ▸ mem)] with g z
-    obtain ⟨X, x⟩ := h.exists_val a.1 (g • 0)
-    rw [← map_smul, ← x, SitedFieldEmbedding.invOn_apply]; exact iff.2 fun ξ => z ξ X x)
-  obtain ⟨A', coord, -⟩ := k.exists_areCoordinates f (h.rational 0) (fun _ => h.const _) (((h.flow _).const_iff a.1).not.2 ne)
-  have := (Sht.isGeneric W n).range_emb_le rich l fun w p => by simpa using coord.exists_frame_over (Sht.isGeneric W n).isFull_line f p
-  exact top_unique fun _ _ X _ => Sht.flow_zero X ▸ iff.1 (this (X := X) (by simp)) 0
-
 end Descent.IsOver
 
 variable (W n) in

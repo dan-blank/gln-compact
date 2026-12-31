@@ -99,10 +99,6 @@ variable {I : Type} [Fintype I]
 
 def onChart (δ : I → Dˣ) (g : I → G) : I → Gt := fun a => (toGt (δ a))⁻¹ * G.toGt (g a)
 
-omit [Fintype I] in
-theorem place_onChart (δ : I → Dˣ) (g : I → G) (a z) : place (g a) (unitMat (δ a) • z) = (onChart δ g a)⁻¹ • point z := by
-  simp [place, onChart, point_smul, mul_smul]
-
 theorem isOpenEmbedding_onChart (δ : I → Dˣ) : IsOpenEmbedding (onChart δ) :=
   .piMap fun _ => (Homeomorph.mulLeft _).isOpenEmbedding.comp G.isOpenEmbedding_toGt
 

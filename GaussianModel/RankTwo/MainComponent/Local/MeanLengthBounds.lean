@@ -55,9 +55,6 @@ theorem twist (s) (Y Z : K.Mod Unit) : Shorter (twist s Y) (twist s Z) Y Z := fu
 theorem relImage (R : K.Sub (Unit ⊕ Unit)) (Y Z : K.Mod Unit) : Shorter ((sub R).relImage Y) ((sub R).relImage Z) Y Z :=
   fun t h => ⟨by rw [Hom.map_relImage, twist_sub]; gcongr, len_relImage_le _ _ _ ⟨t, h⟩⟩
 
-theorem relPreimage (R : K.Sub (Unit ⊕ Unit)) (Y Z : K.Mod Unit) : Shorter ((sub R).relPreimage Y) ((sub R).relPreimage Z) Y Z :=
-  fun t h => ⟨by rw [Hom.map_relPreimage, twist_sub]; gcongr, len_relPreimage_le _ _ _ ⟨t, h⟩⟩
-
 end Shorter
 
 abbrev tw (t : ℝ) (Y : J → Ω → K.Mod Unit) : J → Ω → K.Mod Unit := fun j ω => twist t (Y j ω)

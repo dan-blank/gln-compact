@@ -17,8 +17,6 @@ theorem above_anti (l : x ≤ y) : above k X y ≤ above k X x := hull_div_anti 
 
 theorem above_log {Λ : ℝ} (p : 0 < Λ) : above k X (log Λ) = X.hull k Λ / Λ := by rw [above, exp_log p]
 
-theorem level_nonneg : 0 ≤ level k X := Real.sInf_nonneg fun _ h => h.1
-
 theorem ruzsa {m} (h : IsMeter k m) (o : X.Over k ⊤) (v : V.Over k ⊤) (u b : ℝ) {Λ : ℝ} (l : 0 < Λ) :
     m V (exp (b - u) * Λ) / (exp (b - u) * Λ) ≤ m X Λ / Λ + (1 - above k X u + above k (X * V) b) := by
   have := h.ruzsa o v (exp_pos u) (exp_pos b) (div_pos l (exp_pos u))

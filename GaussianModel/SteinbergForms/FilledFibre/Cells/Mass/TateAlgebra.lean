@@ -26,11 +26,6 @@ theorem coord_mem (j) : (fun x => x j) ∈ tate μ := closed.of_mem (Algebra.sub
 
 theorem eval_mem (p : MvPolynomial μ Cl) : (eval · p) ∈ tate μ := eval_mem_alg coord_mem p
 
-theorem tate_near {f} (h : f ∈ tate μ) (p : 0 < ε) : ∃ g : MvPolynomial μ Cl, ∀ x ∈ cube μ, ‖eval x g - f x‖ ≤ ε := by
-  obtain ⟨g, m, k⟩ := closed.near h p
-  obtain ⟨F, e⟩ := exists_of_mem_ring m
-  exact ⟨F, fun x m => e x ▸ k x m⟩
-
 abbrev spec (u : α → S → Cl) (y : S) : MvPolynomial μ (MvPolynomial α Cl) →+* MvPolynomial μ Cl := map (eval (u · y))
 
 theorem eval_spec (y x) (F : MvPolynomial (μ ⊕ α) Cl) : eval x (spec u y (sumAlgEquiv Cl μ α F)) = eval (Sum.elim x (u · y)) F := by

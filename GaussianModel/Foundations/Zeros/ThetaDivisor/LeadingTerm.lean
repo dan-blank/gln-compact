@@ -18,8 +18,6 @@ theorem binom_mul (x n) (c : ℝ) (p : ℕ → ℝ) : (binom x n fun s => c * p 
   | zero => rfl
   | succ n ih => simp only [binom, ih]; ring
 
-theorem binom_zero (x n) : (binom x n fun _ => 0) = 0 := by simpa using binom_mul x n 0 0
-
 theorem binom_choose (x n j) : (binom x n fun s => s.choose j) = n.choose j * x ^ j := by
   induction n generalizing j with
   | zero => cases j <;> simp [binom]

@@ -147,9 +147,5 @@ theorem exists_finite_conjugates (A : Torus V ι) [A.Algebraic] (Λ : Submodule 
   obtain ⟨u, v⟩ := h (τ σ) _ (fun x m => by rw [e, e]; exact congr(toC ($(Function.invFun_eq (f := r) ⟨σ, rfl⟩) ⟨x, m⟩).1).symm) _ (t (r.invFun (r σ)))
   exact u.exists_conjugate (e σ) (T _).bijective fun H a => (c _ H a).trans (v H a)
 
-theorem exists_addr_comm (A : Torus V ι) [A.Algebraic] (Λ : Submodule ℤ V) [Λ.IsLattice ℚ] :
-    ∃ K : Finset Qbar, ∀ σ τ : Qbar →+* Qbar, (∀ x ∈ K, σ x = x) → (∀ x ∈ K, τ x = x) →
-      ∀ (c : A.Conjugate Λ σ A Λ) (d : A.Conjugate Λ τ A Λ) a, c.addr (d.addr a) = d.addr (c.addr a) := (eventually_comm A Λ).exists
-
 end Torus
 end SteinbergForms.Abelian

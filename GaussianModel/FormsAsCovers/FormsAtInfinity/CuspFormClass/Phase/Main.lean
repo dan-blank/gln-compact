@@ -46,19 +46,4 @@ theorem livesOn_inPhasePairs (cov : J.IsCovariant) {m} (uses : ∀ s ∈ J.𝓖.
     (w s ξ e).trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ pos l 2) (b.q'_nonneg.dotProduct_mulVec_nonneg ξ))
   exact ⟨⟨(r.mem p).1, (r.mem p).2 ∘ mono (le_min_iff.1 le).1⟩, h ∘ mono (le_min_iff.1 le).2⟩
 
-theorem exists_places (cov : J.IsCovariant) {m} (uses : ∀ s ∈ J.𝓖.sights, s.UsesOnly m) : ∃ δ₀ : Circle, ∃ ε > 0,
-    LivesOn J.numbers (Pair.val '' inPhasePairs K K' ε δ₀) ∧
-      ∃ (P : Type) (_ : PairPlaces n P), Realises P J.numbers (inPhasePairs K K' ε δ₀) ∧ ∃ F : _ → P → P, IsAction F := by
-  obtain ⟨δ₀, ε, pos, h⟩ := livesOn_inPhasePairs hi two rank rot rot' cov uses
-  replace h := h ε ⟨pos.le, le_rfl⟩
-  obtain ⟨P, I, r, keeps⟩ := exists_keepsWeak J.sized h
-  exact ⟨δ₀, ε, pos, h, P, I, r, exists_isAction cov r keeps (mapsTo_inPhasePairs hi two rot rot')⟩
-
-variable (L) in
-theorem exists_joined_inPhasePairs : ∃ (J : Joined L n) (δ₀ : Circle), ∃ ε > 0, ∃ (P : Type) (_ : PairPlaces n P), Realises P J.numbers (inPhasePairs K K' ε δ₀) := by
-  obtain ⟨𝓖, uses, -⟩ := Setting.exists_usesOnly (L := L) rank (Classical.arbitrary _) (S := ∅) (by simp) Set.countable_empty
-  obtain ⟨J, rfl, -, cov⟩ := exists_covariant 𝓖 (Classical.arbitrary _) rank
-  obtain ⟨δ₀, ε, pos, -, P, I, r, -⟩ := exists_places hi two rank rot rot' cov uses
-  exact ⟨J, δ₀, ε, pos, P, I, r⟩
-
 end FormsAsCovers.Infinity.Phase

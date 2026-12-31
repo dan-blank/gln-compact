@@ -43,9 +43,6 @@ theorem of_bounded (anti : Antitone Y) {a b : ℝ} (ha : Y a = ⊤) (hb : Y b = 
   rw [max_le_iff, neg_le] at h
   simp [tails, top_unique (ha ▸ anti h.1), bot_unique (hb ▸ anti h.2)]
 
-theorem of_exp (anti : Antitone Y) {C c : ℝ} (hc : 0 < c) (h : ∀ᶠ t in atTop, tails Y t ≤ C * Real.exp (-c * t)) : Tame Y :=
-  of_le anti (((Real.summable_pow_mul_exp_neg_nat_mul 1 hc).mul_left C).congr fun _ => by ring) (tendsto_natCast_atTop_atTop.eventually h)
-
 theorem of_sub (anti : Antitone Y) {φ : ℕ → ℝ} (pos : ∀ k, 0 ≤ φ k) (s : Summable φ) (h : ∀ k : ℕ, tails Y (k + 1) ≤ φ k - φ (k + 1)) : Tame Y := by
   refine ⟨anti, (summable_nat_add_iff 1).1 (summable_of_sum_range_le (fun _ => mul_nonneg (by positivity) (tails_nonneg ..)) fun n =>
     le_trans ?_ (s.sum_le_tsum (.range n) fun k _ => pos k))⟩

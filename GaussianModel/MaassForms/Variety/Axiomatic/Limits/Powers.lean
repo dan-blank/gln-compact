@@ -117,21 +117,6 @@ def rulings : NefSum 𝓕 := ∑ i, of (F.even_ruling i).rational
 
 @[simp] theorem toCl_rulings : toCl F.rulings = 𝓕.rulings := by simp [rulings, (F.even_ruling _).cls_axis, Varieties.rulings]
 
-theorem ample (ξ : NefSum 𝓕) {c : ℝ≥0} (p : 0 < c) : F.Ample (ξ + c • F.rulings) := by
-  refine ((F.ample_of_covers one_pos fun t t0 => ?_).smul p).add ξ
-  rw [cube, ← Finset.univ_sum_single fun _ => (1 : ℝ), rulings]
-  have q (i : ι) : (0 : ι → ℝ) ≤ Pi.single i 1 := Pi.single_nonneg.2 zero_le_one
-  generalize_proofs r
-  have n := Finset.univ_nonempty (α := ι)
-  generalize (Finset.univ : Finset ι) = s at n
-  induction n using Finset.Nonempty.cons_induction with
-  | singleton i => simpa using Covers.refl _
-  | cons i s _ _ h =>
-    obtain ⟨_, -, c⟩ := power_add (of (r i)) (∑ i ∈ s, of (r i))
-    rw [Finset.sum_cons, Finset.sum_cons]
-    exact (c t t0).1.trans <| (h.mul_left (NefSum.rational _ t).over).trans <| covers_of_eq <|
-      (F.add (q i) (s.sum_nonneg fun i _ => q i)).mono fun n e => by simp [← e, mul_pow]
-
 end Boxes
 
 namespace Scale
@@ -221,18 +206,6 @@ theorem tendsto_scaled (a : F.Ample ξ) (l : 0 ≤ Λ) : Tendsto (fun k => scale
   have x := (NefSum.rational (θ • ξ) (U.u k)).over
   exact div_le_div_of_nonneg_right (((add _ (U.pos k).le).1.trans (a.mul_left x)).hull_le (ξ.rational _).over (x.mul (F.over _)) ((U.seq 𝓕).mul_pow_card_nonneg_for_price k l))
     (pow_pos (U.pos k) _).le
-
-theorem isLUB_root (a : F.Ample ξ) {r : ℝ} (p : 0 < r) (e : r ^ card ι = 𝓕.vol (toCl ξ)) :
-    IsLUB {x | ∃ (k : J) (α : Type) (s : Finset α) (c L : _), Under (card ι) s c L ∧ x = ∑ j ∈ s, c j * scaled 𝓕 (ξ.power (U.u k)) (U.u k) (L j)} r := by
-  refine ⟨?_, fun b h => ?_⟩
-  · rintro _ ⟨k, α, s, c, L, u, rfl⟩
-    refine (rootLe_scaled (ξ.rational _) (U.pos k) ?_).le Fintype.card_ne_zero p.le e.ge u
-    rw [mul_comm, ← vol_smul]
-    exact (Nef.cls _).vol_mono (ξ.nef.smul (U.pos k).le) (ξ.cls_power_le (U.pos k).le)
-  obtain ⟨d, hd⟩ := Nat.exists_eq_add_one_of_ne_zero (Fintype.card_ne_zero (α := ι))
-  have := le_of_tendsto' ((U.tendsto_scaled a (pow_pos p (d + 1)).le).const_mul (r ^ d)⁻¹) fun k => 
-    h ⟨k, _, {()}, fun _ => (r ^ d)⁻¹, fun _ => r ^ (d + 1), by rw [hd]; exact under_single d p, by simp⟩
-  rwa [← e, hd, min_self, pow_succ, inv_mul_cancel_left₀ (by positivity)] at this
 
 end Scale
 

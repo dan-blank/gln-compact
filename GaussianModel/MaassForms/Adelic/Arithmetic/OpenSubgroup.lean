@@ -10,7 +10,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {M M' B C p : ℕ}
 
 def IsCls (g : G ℓ) (r : Matrix (Fin 2) (Fin 2) ℝ) (m : Matrix (Fin 2) (Fin 2) (Af ℓ)) : Prop := ∃ x : AdelicGLRationalDet ℓ, x.1.1 = pairMat (r, m) ∧ cls x = g
 
-theorem exists_isCls (g : G ℓ) : ∃ r m, IsCls g r m := have ⟨x, e⟩ := cls_surjective g; ⟨x.1.1.map (·.1), x.1.1.map (·.2), x, rfl, e⟩
 theorem isCls_one : IsCls (1 : G ℓ) 1 1 := ⟨1, pairMat.map_one.symm, map_one _⟩
 theorem isCls_real (r) : IsCls (real (ℓ := ℓ) r) r.1 1 := ⟨slToAdelicGL (pairSL (r, 1)), rfl, rfl⟩
 theorem isCls_fin (u : SL(2, Af ℓ)) : IsCls (fin u) 1 u.1 := ⟨slToAdelicGL (pairSL (1, u)), rfl, rfl⟩
@@ -129,11 +128,6 @@ theorem exists_ofSpecialLinear_mul (g : G ℓ) : ∃ s, ∃ γ ∈ Γe ℓ, g = 
   refine ⟨⟨x.1.1 * (rationalToAdelicGL γ).1⁻¹.1, by rw [det_mul, d, ← det_mul, Units.mul_inv, det_one]⟩, rat γ,
     ⟨γ, by simp [stab, γ, a], rfl⟩, .trans (congrArg cls (Subtype.ext (Units.ext ?_))) (cls.map_mul (slToAdelicGL _) _)⟩
   exact (Units.inv_mul_cancel_right ..).symm
-
-theorem dense_Γ : Dense (Γ ℓ : Set (G ℓ)) := fun g => by
-  obtain ⟨s, _, ⟨γ, -, rfl⟩, rfl⟩ := exists_ofSpecialLinear_mul g
-  exact map_mem_closure (f := fun s => ofSL s * rat γ) (by fun_prop) (denseRange_SL s)
-    (forall_mem_range.2 fun δ => ⟨slToRationalGL δ * γ, by rw [map_mul, rat_slToRationalGL, real_mul_fin]; rfl⟩)
 
 @[instance] theorem countable_Γ : Countable (Γ ℓ) :=
   have : Countable (RationalGLUnitDet ℓ) := Function.Injective.countable (β := Fin 2 → Fin 2 → ℚ) (f := fun γ => γ.1.1) fun _ _ h => Subtype.ext (Units.ext h)

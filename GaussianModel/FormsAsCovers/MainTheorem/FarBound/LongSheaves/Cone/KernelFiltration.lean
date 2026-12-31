@@ -25,9 +25,6 @@ theorem envelope_keeps (comm : Commute c f) (a : Γ ≤ Γ'.comap f) (b : K ≤ 
 
 theorem envelope_mono (a : Γ ≤ Γ') (w : W ≤ W') : envelope Γ K W c ≤ envelope Γ' K W' c := envelope_keeps (f := 1) (.one_right _) a le_rfl w
 
-theorem le_envelope (le : V ≤ Γ ⊓ W) : Γ ⊓ (K ⊔ V) ≤ envelope Γ K W c :=
-  le_inf inf_le_left ((inf_sup_assoc_of_le _ (le.trans inf_le_left)).ge.trans (le_sup_of_le_right (sup_le_sup_left (le.trans inf_le_right) _)))
-
 theorem envelope_le (left : ∀ v ∈ Γ, v ∈ Γ' ∧ τ v = v) (right : ∀ v ∈ Γ, π v ∈ Γ' ∧ τ (π v) = c v) (keeps : K ≤ K.comap π) : envelope Γ K W c ≤ K ⊔ Γ' ⊓ W.comap τ := by
   rintro _ ⟨top, m⟩
   obtain ⟨_, ⟨u, a, rfl⟩, _, rest, rfl⟩ := mem_sup.1 m

@@ -15,10 +15,6 @@ open scoped Grand.Volume
 variable {P : Type} [Divisors P] {d n : ℕ} {X : Summit.Model P d} {L : Lin} [World L] [Arith L] [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] {c : Polytopes.Ready L n}
   (D : Data X c) {H : (convex P).Convex} {Z u A : P → ℝ}
 
-theorem shift_fn {g} (m : g ∈ D.labels) (s) : X.self.fn ((D.shift m).ring s) = Diagonal.Seeds.twice (D.label g) (D.slow.self.fn s) :=
-  (sub_eq_zero.1 ((map_sub (UltraPower.mk late) ..).symm.trans ((UltraPower.mk_eq_zero late).2 (tendsto_const_nhds.congr'
-    (Nat.hyperfilter_le_atTop ((D.shift_ring m).mono fun _ e => (sub_eq_zero.2 (e s)).symm)))))).trans (UltraPower.map_mk ..).symm
-
 theorem size_mem : D.footed.size ∈ D.bases := ⟨D.footed.comes_size, 1, one_pos, (one_smul ..).ge⟩
 
 theorem eventually_deg : ∀ᶠ H in Summit.Fibres.polars P, ∀ j, D.π (c.Θ.Q D.χ j) ∈ Deg H ∧ D.hosts.Z.W j ∈ Deg H :=

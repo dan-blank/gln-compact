@@ -8,12 +8,6 @@ variable {k Ω F : Lin} [Tensor k] [Complete k] [Tensor Ω] [Complete Ω] [IsRic
   [Points G P] [MulAction G P'] [Points G P'] {C : Curve k G P} {C' : Curve Ω G P'} {v : C'.Var} {σ : PartialFieldEmb v.const F} {T T' : Frame k G P}
   {α ψ ψ' : Profile G} {f : G}
 
-theorem eventually_isBox (h : 0 < ψ f) : ∀ᶠ α in thin G, ∀ y : P, IsBox ψ (α.about (f • y)) (α.about y) := by
-  filter_upwards [Divisor.thin_isBox (P := P) ψ (half_pos h), thin_le_profile (ψ := (ψ.lower (ψ f / 2)).about f⁻¹) (by simpa)] with α b l y s t i j
-  have := Divisor.le_def.1 (Divisor.about_mono l (f • y)) s
-  rw [Divisor.about_about, inv_smul_smul] at this
-  linarith [b y s t (i.trans_le this) j]
-
 theorem mul_excess_le₂ {S : Set Site} {Q A L B : F.Sub Unit} (q : On S Q) (a : On S A) (l : On Sᶜ L) (b : On Sᶜ B) (h : A ≤ Q) :
     (rk Q - rk A) * exc L B ≤ exc (Q ⊓ L) (A ⊔ B) := by
   have := exc_pow_sup_inf_pow (On.indep_compl q l).symm (On.indep_compl a l).symm (On.indep_compl q b).symm (On.indep_compl a b).symm h

@@ -141,12 +141,6 @@ theorem apart (F : Finitary k) {S : Set Digit} (s : DependsOn k S) (d : DependsO
 
 end VariesOn
 
-theorem variesOn_iff [Fact (1 < ℓ)] (h : Finitary k) : VariesOn N k x ↔
-    0 < N ∧ Finitary x ∧ ∀ a, unif.real {ω | (k ω, x ω) = a} = unif.real {ω | (k ω, x ω + ↑((ℓ : ℝ) ^ N)⁻¹) = a} := by
-  refine ⟨fun ⟨p, f, γ, e⟩ => ⟨p, f, fun a => by simpa only [e] using (unif_real_comp_gate ((h.pair f).map (· = a)) γ).symm⟩, fun ⟨p, f, e⟩ => ⟨p, f, ?_⟩⟩
-  obtain ⟨T, d⟩ := h.pair f
-  exact (exists_gate_of_law_eq d (dependsOn_map d fun a => (a.1, a.2 + ↑((ℓ : ℝ) ^ N)⁻¹)) e).imp fun _ h => by simpa using h.2
-
 namespace Lead
 variable {R : Digits L ℓ} (c : Lead R)
 

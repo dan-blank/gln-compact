@@ -102,10 +102,6 @@ theorem integrable_rk [IsFiniteMeasure μ] (z : Meas v a Z) (hv : Measurable v) 
     Integrable (fun ω => rk (Z ω)) μ :=
   .of_mem_Icc 0 (Nat.card ι) (aemeasurable_rk z hv ha p) (.of_forall fun _ => ⟨rk_nonneg _, rk_le_card _⟩)
 
-theorem integrable_dist [IsFiniteMeasure μ] (z : Meas v a Z) (y : Meas v a Y) (hv : Measurable v) (ha : Measurable a) (p : ∀ᵐ ω ∂μ, 0 < a ω) :
-    Integrable (fun ω => dist (Z ω) (Y ω)) μ := by
-  simp only [dist_eq_rk]; exact (integrable_rk ((Meas v a).sup z y) hv ha p).sub (integrable_rk ((Meas v a).inf z y) hv ha p)
-
 private theorem of_near {Z : ℕ → ∀ ω, (Loc (v ω) (a ω)).Sub ι} (z : ∀ k, Meas v a (Z k))
     (h : Measurable v → Measurable a → ∀ ε > 0, ∃ k : {ω // 0 < a ω} → ℕ, Measurable k ∧ ∀ ω, dist (Y ω.1) (Z (k ω) ω.1) ≤ ε) : Meas v a Y := fun hv ha ε p => by
   choose B n b m d using fun k => z k hv ha _ (half_pos p)
@@ -140,19 +136,6 @@ variable {D : PrimeDivisors L Nat.Primes} {p : Nat.Primes} {Δ : ℝ} {Z Y : ∀
 theorem integrable_rk_over (z : Meas (fun v => v) (fun v => Δ * D.ord p v) Z) (q : 0 < Δ) : Integrable (fun v => rk (Z v)) (Integers.placesOver D p) :=
   integrable_rk z measurable_id ((measurable_order _).const_mul _) ((ae_liesOver D p).mono fun _ h => mul_pos q h.pos)
 
-theorem integrable_dist_over (z : Meas (fun v => v) (fun v => Δ * D.ord p v) Z) (y : Meas (fun v => v) (fun v => Δ * D.ord p v) Y) (q : 0 < Δ) :
-    Integrable (fun v => dist (Z v) (Y v)) (Integers.placesOver D p) :=
-  integrable_dist z y measurable_id ((measurable_order _).const_mul _) ((ae_liesOver D p).mono fun _ h => mul_pos q h.pos)
-
 end Meas
-
-theorem RegularPlace.imAt_sheaf_inf_ideals {v : L.Place} {a b : ℝ} (r : RegularPlace v) (h : IsLayer b 0 a) {V : ι → L.Div} {t : ι → ℝ}
-    (o : ∀ i, HasOrder v (V i) (t i)) (l : ∀ i, t i ≤ b) {X : L.Sub ι} (x : Bdl X) :
-    imAt v a (sheaf X ⊓ ideals V) = layerAt v h (redAt v b X ⊓ box fun i => twistAt v b (t i)) := by
-  rw [← r.layerAt_imAt h, r.imAt_inf_ideals h.pos' o l, imAt_sheaf _ _ x]
-
-theorem Meas.imAt {v : Ω → L.Place} {a} {F : L.Sheaf ι} {P} (h : images P F) : Meas v a fun _ => imAt _ _ F := by
-  obtain ⟨κ, _, X, f, -, x, rfl⟩ := h
-  simpa only [imAt_map, imAt_sheaf _ _ x] using (Meas v a).map (f := f) (Meas.redAt X)
 
 end GaussianFoundations.Motives

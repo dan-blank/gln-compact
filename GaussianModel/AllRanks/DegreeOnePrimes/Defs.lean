@@ -50,7 +50,6 @@ section
 variable {𝔭} (ha : a ∈ 𝔭.ring) (hb : b ∈ 𝔭.ring)
 include ha
 
-theorem residue_neg : 𝔭.residue (-a) = -𝔭.residue a := by simpa only [resHom_eq] using! map_neg 𝔭.resHom ⟨a, ha⟩
 theorem residue_pow (k : ℕ) : 𝔭.residue (a ^ k) = 𝔭.residue a ^ k := by simpa only [resHom_eq] using! map_pow 𝔭.resHom ⟨a, ha⟩ k
 
 theorem residue_eq_zero : 𝔭.residue a = 0 ↔ ‖𝔭.hom a‖ < 1 := by
@@ -63,12 +62,6 @@ theorem residue_sub : 𝔭.residue (a - b) = 𝔭.residue a - 𝔭.residue b := 
 theorem residue_mul : 𝔭.residue (a * b) = 𝔭.residue a * 𝔭.residue b := by simpa only [resHom_eq] using! map_mul 𝔭.resHom ⟨a, ha⟩ ⟨b, hb⟩
 
 end
-
-variable {𝔭} in
-theorem residue_sum {I : Type*} {S : Finset I} {f : I → F} (h : ∀ i ∈ S, f i ∈ 𝔭.ring) : 𝔭.residue (∑ i ∈ S, f i) = ∑ i ∈ S, 𝔭.residue (f i) := by
-  induction S using cons_induction with
-  | empty => simp
-  | cons i S _ k => rw [forall_mem_cons] at h; rw [sum_cons, sum_cons, residue_add h.1 (sum_mem h.2), k h.2]
 
 theorem residue_ne_zero : 𝔭.residue c ≠ 0 ↔ ‖𝔭.hom c‖ = 1 := by
   by_cases h : c ∈ 𝔭.ring
@@ -169,8 +162,6 @@ theorem mem_place {c} : c ∈ 𝔭.place.asIdeal ↔ 𝔭.res c = 0 := .rfl
 
 @[simp] theorem pnorm_place : pnorm 𝔭.place = 𝔭.p :=
   (Nat.card_congr (RingHom.quotientKerEquivOfSurjective (ZMod.ringHom_surjective 𝔭.res)).toEquiv).trans (Nat.card_zmod _)
-
-theorem dvd_norm {c} (h : 𝔭.res c = 0) : ((𝔭.p : ℕ) : ℤ) ∣ Algebra.norm ℤ c := 𝔭.pnorm_place ▸ Ideal.absNorm_dvd_norm_of_mem (𝔭.mem_place.2 h)
 
 end FPrime
 end Grand

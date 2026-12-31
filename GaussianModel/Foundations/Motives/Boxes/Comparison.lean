@@ -129,18 +129,8 @@ theorem avg_wide : Avg D (windowLoads ι ξ) (exp (ξ - t)) fun ω => R.flag (wi
 theorem wideBox_eq : wideBox R S F ι t ξ g N n = average D (windowLoads ι ξ) (exp (ξ - t)) fun ω => R.flag (wideRead S N n (F ω * g⁻¹)) := by
   simp only [wideBox, Marking.avg, ← average_aut (avg_marking F ι t ξ _), act_act_wide]
 
-theorem mean_wideBox : (wideBox R S F ι t ξ g N n).mean = 0 := by
-  rw [wideBox_eq, mean_average (avg_wide ..)]; simp [R.mean_flag (reads_wide ..)]
-
 theorem from_wideBox : R.From (block (S.rank N) true 0 n) (wideBox R S F ι t ξ g N n) := by
   rw [wideBox_eq]; exact R.from_average (avg_wide ..) fun _ => R.from_flag (reads_wide ..) (dependsOn_wideRead _ _ _ _)
-
-theorem norm_wideBox_le : ‖wideBox R S F ι t ξ g N n‖ ≤ √n ∧ (wideBox R S F ι t ξ g N n).height ≤ .ofReal (exp (ξ - t) * √n ^ 2 / 4) := by
-  have h := avg_wide R S F ι t ξ g N n
-  have := (h.integral_le (f := fun ω => ‖R.flag (wideRead S N n (F ω * g⁻¹))‖) (C := √n) (by simp) (.of_forall fun _ => by
-    rw [R.norm_flag (reads_wide ..)]; gcongr; omega)).trans (mul_le_of_le_one_left (sqrt_nonneg _) (degree_windowLoads_le ι ξ))
-  rw [wideBox_eq]
-  exact ⟨h.norm_le.trans this, h.height_le.trans (by gcongr; exact integral_nonneg (by intro; simp))⟩
 
 variable {n} in
 theorem pair_wideBox_low (l : n / 4 ≤ j) : 0 ≤ pair (wideBox R S F ι t ξ g N n) (lowWide R S N j n) := by

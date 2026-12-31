@@ -58,12 +58,6 @@ theorem convexOn_lenShare (M : K.Mod ι) (A : P → K.Sub ι) (m m' : P → ℝ)
     (((Bdd.const a).mul (B x)).add ((Bdd.const b).mul (B y)))
   exact congrArg (fun t => len Y (twist t M ⊔ sub (A z))) (by simp only [smul_eq_mul]; linear_combination -m z * e)
 
-theorem lenShare_vanish_of_share (h : w.share A R = 0) (i : Y ≤ sub R) (v : Y ≲ M := by within) (b : Y ≲ ball 0 := by within)
-    (d : Bdd m := by fun_prop) : w.lenShare (vanish M A m) Y = 0 := by
-  obtain ⟨t, p, l⟩ := (WithinAll.vanish (A := A) d v).exists_pos
-  refine le_antisymm ((w.mono (fun z => len_le_of_sub_le p.le (l z) sub_le_vanish) (bdd_len Y (vanish M A m))).trans ?_) (w.lenShare_nonneg _ _)
-  grw [const_mul, ← share_def, w.share_le_share A (span_le_iff.2 i), h, mul_zero]
-
 theorem lenShare_vanish_inf (y : Y ≤ sub N) (i : M ≤ sub N) (A : P → K.Sub ι) (m) :
     w.lenShare (vanish M (fun z => N ⊓ A z) m) Y = w.lenShare (vanish M A m) Y := w.lenShare_congr fun _ => inf_vanish y i
 
@@ -75,9 +69,6 @@ theorem mul_shareAt (M : K.Mod ι) (A : P → K.Sub ι) (Y) (p : 0 < θ := by po
 
 theorem shareAt_self (θ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 < θ := by positivity) (b : M ≲ ball 0 := by within) :
     w.shareAt θ M A M = w.share A (span M) := by rw [shareAt, w.lenShare_vanish_const M A p.le, mul_div_cancel_left₀ _ p.ne']
-
-theorem shareAt_nonneg (θ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (Y) (p : 0 ≤ θ := by positivity) (v : Y ≲ M := by within) : 0 ≤ w.shareAt θ M A Y :=
-  div_nonneg (w.lenShare_nonneg _ _) p
 
 theorem shareAt_le_share (θ : ℝ) (i : Y ≤ M) (A : P → K.Sub ι) (p : 0 < θ := by positivity) (b : Y ≲ ball 0 := by within) :
     w.shareAt θ M A Y ≤ w.share A (span Y) := (div_le_iff₀' p).2 (w.lenShare_vanish_le i A fun _ => le_rfl)
@@ -93,18 +84,11 @@ theorem shareAt_ball (θ : ℝ) (A : P → K.Sub ι) (X) : w.shareAt θ (ball 0)
 theorem shareAt_lat (θ : ℝ) (i : R ≤ N) (a : ∀ z, A z ≤ N) : w.shareAt θ (lat N) A (lat R) = w fun z => excMod θ R (A z) := by
   rw [shareAt, w.lenShare_vanish_lat (by simpa) a, ← shareAt, shareAt_ball]
 
-theorem le_deep_iff (d : Bdd m := by fun_prop) : Y ≤ w.deep M A m ↔ Y ≤ M ∧ w.lenShare (vanish M A m) Y = 0 := w.le_lenKer_iff
-
 theorem deep_le (M : K.Mod ι) (A : P → K.Sub ι) (m) : w.deep M A m ≤ M := w.lenKer_le _ _
-
-theorem within_deep (M : K.Mod ι) (A : P → K.Sub ι) (m) (d : Bdd m := by fun_prop) : M ≲ w.deep M A m := w.within_lenKer _ _
 
 @[gcongr] theorem deep_mono (i : M ≤ M') (a : ∀ z, A z ≤ A' z) (h : ∀ z, m' z ≤ m z) (d : Bdd m := by fun_prop) : w.deep M A m ≤ w.deep M' A' m' := by
   refine w.le_lenKer ((w.deep_le M A m).trans i) ?_ ((WithinAll.vanish d .rfl).mono fun z => vanish_le_vanish (h z))
   simpa using w.lenShare_mono (fun _ => vanish_mono i a h) le_rfl (.vanish d (w.deep_le M A m).within)
-
-theorem deep_anti (M : K.Mod ι) (A : P → K.Sub ι) (h : ∀ z, m' z ≤ m z) (d : Bdd m := by fun_prop) : w.deep M A m ≤ w.deep M A m' :=
-  w.deep_mono le_rfl (fun _ => le_rfl) h
 
 theorem twist_le_deep (M : K.Mod ι) (A : P → K.Sub ι) (h : ∀ z, m z ≤ t) (p : 0 ≤ t := by positivity) : twist t M ≤ w.deep M A m :=
   w.le_lenKer_of_le (twist_le M p) (fun z => twist_le_vanish (h z)) ⟨t, fun z => twist_le_vanish (h z)⟩
@@ -114,28 +98,8 @@ theorem deep_of_nonpos (M : K.Mod ι) (A : P → K.Sub ι) (h : ∀ z, m z ≤ 0
 
 @[simp] theorem deep_zero (M : K.Mod ι) (A : P → K.Sub ι) : w.deep M A (fun _ => 0) = M := w.deep_of_nonpos M A fun _ => le_rfl
 
-theorem deep_max (M : K.Mod ι) (A : P → K.Sub ι) (m m' : P → ℝ) (d : Bdd m := by fun_prop) (d' : Bdd m' := by fun_prop) :
-    w.deep M A (fun z => max (m z) (m' z)) = w.deep M A m ⊓ w.deep M A m' := by rw [deep, vanish_max, w.lenKer_inf M (vanish M A m) (vanish M A m')]
-
 theorem twist_deep (t) (M : K.Mod ι) (A : P → K.Sub ι) (m : P → ℝ) (d : Bdd m := by fun_prop) : twist t (w.deep M A m) = w.deep (twist t M) A m := by
   simp [deep, w.twist_lenKer t M (vanish M A m)]
-
-theorem twist_inf_deep (M : K.Mod ι) (A : P → K.Sub ι) (m : P → ℝ) (p : 0 ≤ t) (d : Bdd m := by fun_prop) :
-    twist t M ⊓ w.deep M A m = twist t (w.deep M A fun z => m z - t) := by
-  rw [← w.lenKer_of_le (twist_le M p) _, w.twist_deep t M A _]; simp [deep]
-
-theorem twist_deep_le (M : K.Mod ι) (A : P → K.Sub ι) (h : ∀ z, m' z ≤ m z + t) (p : 0 ≤ t := by positivity) (d : Bdd m := by fun_prop) :
-    twist t (w.deep M A m) ≤ w.deep M A m' :=
-  .trans (by simpa using (w.twist_inf_deep M A (fun z => m z + t) p).ge.trans inf_le_right) (w.deep_anti M A h)
-
-theorem inf_le_deep (h : w.share A R = 0) (M : K.Mod ι) (m : P → ℝ) (b : M ≲ ball 0 := by within) (d : Bdd m := by fun_prop) :
-    M ⊓ sub R ≤ w.deep M A m := (w.le_deep_iff).2 ⟨inf_le_left, w.lenShare_vanish_of_share h inf_le_right⟩
-
-theorem move_deep (g) (M : K.Mod ι) (A : P → K.Sub ι) (m : P → ℝ) (d : Bdd m := by fun_prop) :
-    move g (w.deep M A m) = w.deep (move g M) (fun z => perm g (A z)) m := by simp [deep, w.move_lenKer g M (vanish M A m)]
-
-theorem lies_deep [HasLim A] (l : Lies S M) (a : ∀ z, On S (A z)) (m : P → ℝ) (d : Bdd m := by fun_prop) : Lies S (w.deep M A m) :=
-  lies_of_countable (fun _ c l a => w.lies_lenKer c l fun z => Lies.vanish l (a z)) l a
 
 end Weight
 end RankTwoForms

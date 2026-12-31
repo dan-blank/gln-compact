@@ -54,8 +54,6 @@ theorem areThick_of_tame {I : Type} {l : Filter I} {M : I → Y.Mod H} {F : I �
 
 def limitClosureConstantCost (d : ℕ) : ℝ := ((1 + cost d 1) * 2 + 1) * coneLimitCostConstant d (1 + cost d 1)
 
-theorem limitClosureConstantCost_pos (d) : 0 < limitClosureConstantCost d := by have := cost_twist_constant_pos d 1; have := slope_pos d; unfold limitClosureConstantCost coneLimitCostConstant; positivity
-
 set_option maxHeartbeats 800000 in
 theorem exists_limit {F : ℕ → Y.Cx H} (big : X.IsBig H) (am : IsAmple (Y.all.rich H) h) (hκ : κ ∈ Set.Ioc 0 1) (l : d + 1 ≤ K) {w : ℕ → ℝ} (w0 : ∀ n, 0 < w n)
     (light : ∀ n, w n ≤ 1) (zero : Tendsto (fun q => w q.1) tripleUltrafilter.1 (𝓝 0)) (neat : ∀ n, IsNearlyRegularComplex (Y.all.rich H) (defects Y H ∅) ((26 * K) • h) 0 (F n))

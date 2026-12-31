@@ -43,10 +43,6 @@ theorem flag_congr (e : ∀ x y, k x = k y ↔ k' x = k' y) : M.flag k = M.flag 
 
 def hidden : L.SubspaceFlag := G.neg (.ker fun s => (k (M.lens.get s), M.lens.rest s))
 
-variable {k k'} in
-theorem hidden_congr (e : ∀ x y, k x = k y ↔ k' x = k' y) : M.hidden k = M.hidden k' :=
-  congrArg G.neg (Setoid.ext fun _ _ => by simp [Setoid.ker_def, e])
-
 theorem hidden_restrict (l : Lens Ω A) (k : A → α) : (M.restrict l).hidden k = M.hidden fun x => (k (l.get x), l.rest x) :=
   congrArg G.neg (Setoid.ext fun _ _ => by simp [Setoid.ker_def, restrict, rest_trans, and_assoc])
 
@@ -76,8 +72,6 @@ theorem const_neg : (M.neg k).In (C ·) := (M.const_flag k).add (M.const_total _
 theorem const_graph_gate : C (Aut.graph (M.gate γ)) := G.const_gate _
 theorem neutral_flag : (M.flag k).In (Neutral ·) := fun _ => C.neutral (M.const_flag k _)
 theorem neutral_total : (M.total t).In (Neutral ·) := fun _ => C.neutral (M.const_total t _)
-theorem neutral_neg : (M.neg k).In (Neutral ·) := fun _ => C.neutral (M.const_neg k _)
-
 theorem on_flag : (M.flag k).In (On G.sites ·) :=
   let ⟨_, d, _⟩ := M.finitary; fun a => On.mono (M.sited_flag d k a) (Set.image_subset_range ..)
 
@@ -90,8 +84,6 @@ theorem _root_.FiniteCoverTheory.Entropy.Gauss.on_sites_graph_gate (G : Gauss C)
   On.mono (G.on_gate γ.2.choose_spec) (Set.image_subset_range ..)
 
 theorem on_sites_graph_gate₂ : On G.sites (Aut.graph (M.gate γ)) := G.on_sites_graph_gate _
-theorem gate_smul_eq_self_of_on_compl {X : L.Sub Unit} (h : On G.sitesᶜ X) : M.gate γ • X = X := Aut.smul_eq_self (M.on_sites_graph_gate₂ γ) h
-
 theorem smul_flag_eq (γ) : G.gate γ • M.flag k = G.flag (.ker fun s => k (M.lens.get (γ.1.symm s))) := by
   obtain ⟨T, l, rfl⟩ := M.exists_whole
   rw [flag_restrict, whole_flag, G.gate_flag]; exact congrArg _ (Setoid.ext fun _ _ => fib_iff (fun x => k (l.get x)) ..)

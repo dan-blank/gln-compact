@@ -126,29 +126,5 @@ theorem exists_walls {U R z} (a : Fits G U) (b : Fits G R) (e : Fits G z) :
       have := mul_nonneg j.cast_nonneg (G0 p); simp; linarith using 1
     ext p; simp [PosPart.posPart]; grind
 
-theorem exists_hull {s : Set (P → ℝ)} (count : s.Countable) (sub : ∀ u ∈ s, ∃ c : ℝ, Fits (c • G) u) : ∃ base : AddSubgroup (P → ℝ), s ⊆ base ∧
-    (∀ u ∈ base, u⁺ ∈ base) ∧ ∃ B ∈ (convex P).Convex, (∃ c : ℝ, B ∈ Icc 0 (c • G)) ∧ ∀ u ∈ base, ∃ x > (0 : ℝ), (convex P).Dominates (x • B) u := by
-  have := count.to_subtype
-  have each (t : Hecke.Term s) : ∃ c : ℝ, Fits (c • G) fun p => t.eval (·.1 p) := by
-    have minus {u v} : (∃ c : ℝ, Fits (c • G) u) → (∃ c : ℝ, Fits (c • G) v) → ∃ c : ℝ, Fits (c • G) (u - v) := fun ⟨a, h⟩ ⟨b, k⟩ =>
-      ⟨a + b, by simpa [add_smul, sub_eq_add_neg] using h.add (k.smul (-1))⟩
-    have zero : ∃ c : ℝ, Fits (c • G) 0 := ⟨0, 0, ⟨by simp, by simp⟩, by simp⟩
-    induction t with
-    | zero => exact zero
-    | of u => exact sub _ u.2
-    | sub _ _ a b => exact minus a b
-    | sup _ _ a b =>
-      obtain ⟨c, h⟩ := minus a b
-      convert minus b (minus zero ⟨_, smul_smul 3 c G ▸ h.posPart⟩) using 3
-      ext p; dsimp [Hecke.Term.eval]; clear * -; grind
-  have : Nonempty (Hecke.Term s) := ⟨.zero⟩
-  obtain ⟨t, onto⟩ := exists_surjective_nat (Hecke.Term s)
-  choose c fits using each
-  obtain ⟨B, cB, le, dom⟩ := exists_dominatingPolytopeData cG G0 (c := fun j => max (c (t j)) 1) (by simp) fun j => (fits (t j)).mono (smul_le_smul_of_nonneg_right le_sup_left G0)
-  refine ⟨Hecke.lattice fun p (u : s) => u.1 p, fun u m => ⟨.of ⟨u, m⟩, rfl⟩, by rintro _ ⟨t, rfl⟩; exact ⟨t.sup .zero, rfl⟩, B, cB, le, ?_⟩
-  rintro _ ⟨u, rfl⟩
-  obtain ⟨j, rfl⟩ := onto u
-  exact ⟨_, by positivity, dom j⟩
-
 end Boundary
 end FormsAsCovers.Summit

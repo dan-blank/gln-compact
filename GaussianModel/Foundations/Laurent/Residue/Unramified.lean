@@ -90,8 +90,6 @@ theorem iso_subst {s : Scalar (Ser F)} (p : 0 < ord s) : Y.image (subst s) ≋ Y
   · exact Bounded.value_eq ⟨n, d n ▸ fun a b B => Val₂.mono (Val₂.map_C (q a b B)) (by simp)⟩ (by simp [m.series, p])
   · exact Bounded.value_eq ⟨n, d n ▸ fun a b B => Val₂.mono (Val₂.C (q a b B)) le_rfl (by simp)⟩ (by simp [m.series])
 
-theorem iso_expand {n : ℕ} (z : n ≠ 0) : Y.image (expand n) ≋ Y := h.iso_subst m (ord_t_pow_pos z)
-
 protected theorem map (φ : F →ₒ F') : (Y.image (Ser.map φ)).Unramified :=
   (m.map φ).unramified_iff.2 (by simpa using (m.unramified_iff.1 h).image (Ser.map (Ser.map φ)))
 
@@ -99,17 +97,6 @@ theorem prod (k : Z.Unramified) (n : Z.Meromorphic) : (Y.prod Z).Unramified :=
   (m.prod n).unramified_iff.2 (by simpa using (m.unramified_iff.1 h).prod (n.unramified_iff.1 k))
 
 end Unramified
-
-theorem Meromorphic.unramified_map_iff (m : Y.Meromorphic) : (Y.image (Ser.map φ)).Unramified ↔ Y.Unramified := ⟨.of_map, (·.map m φ)⟩
-
-theorem Meromorphic.unramified_iff_iso_one [AlgClosed F'] (m : Y.Meromorphic) (φ : F →ₒ F') : Y.Unramified ↔ Y.image (Ser.map φ) ≋ 1 :=
-  ⟨fun h => (h.map m φ).iso_one (m.map φ), fun h => ⟨_, _, φ, h⟩⟩
-
-theorem Meromorphic.unramified_tfae (m : Y.Meromorphic) :
-    [Y.Unramified, Y.ReachesOrigin, ∃ (E : Type) (_ : OpField E) (k : F →ₒ E), k.IsGalois ∧ Y.image (Ser.map k) ≋ 1].TFAE := by
-  tfae_have 1 ↔ 2 := ⟨(·.reachesOrigin m), (·.unramified m)⟩
-  tfae_have 1 ↔ 3 := ⟨(·.exists_galois m), fun ⟨_, _, k, _, h⟩ => ⟨_, _, k, h⟩⟩
-  tfae_finish
 
 end Cover
 end GaussianFoundations.Laurent

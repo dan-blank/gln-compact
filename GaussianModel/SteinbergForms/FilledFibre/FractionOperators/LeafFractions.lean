@@ -120,10 +120,6 @@ theorem deep_frac (i : Deep 0 v) (h : x.2 ∈ Y → Low φ ((b.rep x).1 • P.le
   by_cases m : x.2 ∈ Y
   exacts [M.frac_eq m v φ ▸ M.fractionConstruction.deep_frac _ i (M.deep_read _ (h m)), M.frac_of_not m v φ ▸ .zero]
 
-theorem small_frac (i : Deep 0 v) (o : c.On (T ∪ Z)ᶜ) (r : (1 - c).rank ≤ η)
-    (h : Low (L.left c φ) ((b.rep x).1 • P.leaves.supp) (P.ball (b.rep x).2 D.outer) t) : Small (t - δ) η (M.frac v x φ) :=
-  ⟨(1 - c) * M.frac v x φ, (M.deep_frac i fun _ => h).of_eq (by rw [← M.mul_frac o]; noncomm_ring), (rank_mul_le_left ..).trans r⟩
-
 theorem near {B : ℝ} {γ} (i : Deep 0 v) (o : φ.On Zᶜ) (cut : L.left e φ = φ) (p : 0 ≤ B)
     (h : Tame b P D Y (-B) φ) (k : Tame b P D Y (-B) M.narrow) (hx : x.2 ∈ Y) (hy : y.2 ∈ Y)
     (s : (L.toG γ * x.1)⁻¹ * y.1 ∈ P.leaves.step) (a : apart y.2 (L.toSL γ • x.2) ≤ ρ) :

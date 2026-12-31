@@ -105,22 +105,6 @@ theorem hull (p : IsPolytope P) (x : Holds 𝓜 X (points P)) (Λ) (l : 0 < Λ) 
   obtain ⟨V, s, -, f, -⟩ := x.sets ⊥
   rw [← h.mult p f Λ l, ← s.tail l, one_mul]
 
-theorem exists_cube {e : Fin d → E} (big : 0 < vol Y (Lower.cube e)) : ∃ Q : Cube 𝓜 d, Holds 𝓜 Q.ruled.W (points (Lower.cube e)) := by
-  choose F f using fun j => h.fill (Toric.isPolytope_seg (e j)) (Toric.seg_nonneg _)
-  have holds : Holds 𝓜 (∏ i ∈ .range d, if o : i < d then F ⟨i, o⟩ else 1) (points (Lower.cube e)) := by
-    simp only [Finset.prod_range, Fin.is_lt, dite_true, Lower.cube, points_sum fun j => Toric.isPolytope_seg (e j)]
-    induction (Finset.univ : Finset (Fin d)) using Finset.cons_induction with
-    | empty => exact .one
-    | cons j s _ h => rw [Finset.prod_cons, Finset.sum_cons]; exact (f j).mul h
-  refine ⟨⟨fun i => if o : i < d then e ⟨i, o⟩ else 0, fun i => if o : i < d then F ⟨i, o⟩ else 1, h.pos, _, big, fun i o => dite_eq_right o.not_gt, fun i => ?_,
-    fun {j Λ} _ l => ?_, _, HullFunction.hyperfilter_le_atTop_nat⟩, holds⟩
-  · split_ifs
-    exacts [f _, by simpa [show seg (0 : E) = 0 by ext; simp [seg]] using Holds.one]
-  obtain rfl | p := l.eq_or_lt
-  · simp; positivity
-  have c := Lower.isPolytope_cube e
-  rw [h.hull (c.nsmul j) (points_nsmul c j ▸ holds.pow j) Λ p, Lower.vol_nsmul Y c, mul_comm]
-
 variable [Unbounded (𝒰 : Filter I)] (p : IsPolytope P) (big : 0 < vol Y P) (w : Holds 𝓜 W (points P))
 include p big w
 
@@ -132,16 +116,6 @@ theorem under (r : IsPolytope R) (x : Holds 𝓜 X (points R)) : 𝓢.Under W X 
   rw [Lower.vol_nsmul Y p, pow_mul, ← mul_pow, h.hull (s.nsmul m) (by rw [points_nsmul s, Toric.points_add r (p.nsmul C), points_nsmul p]; exact (x.mul (w.pow C)).pow m) _ (by positivity),
     Lower.vol_nsmul Y s]
   exact min_lt_of_left_lt ((mul_lt_mul_of_pos_left lt (by positivity)).trans_eq (by push_cast; ring))
-
-theorem exists_inner (z : 0 ≤ P) : ∃ Q : Cube 𝓜 d, 𝓢.Under Q.ruled.W W ∧ 𝓢.meter.HullLe₂ Q.ruled.W (W ^ d) := by
-  obtain ⟨e, mem, pos⟩ := exists_edges Y h.pos p big
-  obtain ⟨Q, q⟩ := h.exists_cube pos
-  refine ⟨Q, h.under (Lower.isPolytope_cube e) pos q p w, q.le (w.pow d) (points_nsmul p d ▸ Toric.points_mono ?_)⟩
-  simpa only [Finset.card_fin, Lower.cube] using Finset.univ.sum_le_card_nsmul (fun j => seg (e j)) P fun j _ G => max_le (mem j G) (z G)
-
-theorem exists_volumes (z : 0 ≤ P) {𝓑} (m : W.1 ∈ 𝓑) (le : 𝓑 ≤ 𝓢.finite W) : Nonempty (Volumes k 𝒰 𝓢.hull W 𝓑 d) :=
-  have ⟨Q, u, l⟩ := h.exists_inner p big w z
-  (Q.exists_volumes m ⟨Cube.Covers.tame u, d, h.pos, l⟩ fun _ x => (le x).imp fun _ => .imp_left u.trans).nonempty
 
 end Polytopes
 end FormsAsCovers.Blur.Long

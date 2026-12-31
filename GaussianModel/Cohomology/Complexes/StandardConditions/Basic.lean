@@ -71,20 +71,11 @@ theorem turns_of_U (h' : T.Standard s τ) {Φ : FiniteComplexes X R → FiniteCo
   exact ⟨fun _ E b => (h'.below_of_U ((t.below (h.turns_U.below b)).of_iso (ObjectProperty.isoMk _ (e E).symm))).mono,
     fun _ E a => upper_obj.1 (h'.upper_of_U ((t.above (h.turns_U.above a)).upper.of_iso (e E).symm)).mono⟩
 
-theorem turns_twist {n : ℤ} (l : |n| ≤ s.v) : σ.Turns σ.toSlicing (FinPart.map (Cx.twist X R (n • S.deg))).obj s.ε :=
-  h.turns_of_U h (s.turns_diagonal R l) fun E => (S.axes.U R).mapIso ((S.toLargeTwist R _).app E.obj) ≪≫ (S.axes.twistU R n).app _
-
 theorem turns_push (h' : T.Standard s τ) (o : T.Over f S) : τ.Turns σ.toSlicing (FinPart.map (Cx.push R f)).obj s.ε :=
   h'.turns_of_U h ((Turns.refl _).mono (by linarith [s.pos])) fun E => (o.pushU R).app E.obj
 
 theorem Z_push (h' : T.Standard s τ) (o : T.Over f S) (E) : σ.Z ((FinPart.map (Cx.push R f)).obj E) = τ.Z E :=
   (h.Z_U _).symm.trans (((s.lines R).additive.iso (ObjectProperty.isoMk _ ((o.pushU R).app E.obj))).trans (h'.Z_U E))
-
-theorem below_of_push (h' : T.Standard s τ) (o : T.Over f S) {E} (b : σ.below θ ((FinPart.map (Cx.push R f)).obj E)) : τ.below (θ + s.ε) E :=
-  (h'.below_of_U ((h.turns_U.below b).of_iso (ObjectProperty.isoMk _ ((o.pushU R).app E.obj)))).mono (by linarith [s.pos])
-
-theorem above_of_push (h' : T.Standard s τ) (o : T.Over f S) {E} (b : σ.above θ ((FinPart.map (Cx.push R f)).obj E)) : τ.above (θ - s.ε) E :=
-  upper_obj.1 ((h'.upper_of_U ((h.turns_U.above b).upper.of_iso ((o.pushU R).app E.obj))).mono (by linarith [s.pos]))
 
 theorem below_of_cohomologyLength_eq_zero (z : ∀ n ≥ s.b₀, ∀ i > j, E.obj.hl (n • S.deg) i = 0) (l : j * π + s.ε ≤ θ := by angles) : σ.below θ E :=
   (h.below_of_U (s.below_of_box (j := j) (fun _ m i l => cohomologyLength_eq_zero_of_mem_box (z · · i l) m) le_rfl)).mono (by linarith [s.pos])
@@ -94,12 +85,6 @@ theorem upper_of_cohomologyLength_eq_zero (z : ∀ n ≥ s.b₀, ∀ i < j, F.hl
 
 theorem between_of_cohomologyLength_eq_zero (z : ∀ n ≥ s.b₀, ∀ i ≠ 0, E.obj.hl (n • S.deg) i = 0) : σ.Between (-s.ε) s.ε E :=
   ⟨upper_obj.1 (h.upper_of_cohomologyLength_eq_zero (j := 0) fun n b i l => z n b i l.ne), h.below_of_cohomologyLength_eq_zero (j := 0) fun n b i l => z n b i l.ne'⟩
-
-theorem below_of_exactAt (z : ∀ i > j, E.obj.ExactAt i) (l : (j + r) * π + s.ε ≤ θ := by angles) : σ.below θ E :=
-  h.below_of_cohomologyLength_eq_zero (j := j + r) fun _ _ _ _ => S.cohomologyLength_eq_zero_of_exactAt (fun i _ _ => z i (by omega)) _
-
-theorem upper_of_exactAt (z : ∀ i < j, F.ExactAt i) (l : θ ≤ j * π - s.ε := by angles) : σ.Upper θ F :=
-  h.upper_of_cohomologyLength_eq_zero (j := j) fun _ _ _ _ => S.cohomologyLength_eq_zero_of_exactAt (fun i _ _ => z i (by omega)) _
 
 theorem cohomologyDim_eq_zero_of_below (b : σ.below θ E) (j : ℤ) (l : θ + s.ε ≤ (j - r) * π) (n : ℤ) : E.obj.hl (n • S.deg) j = 0 :=
   nonpos_iff_eq_zero.1 <| (cohomologyDim_le_U ..).trans_eq <| boxCohomologyVanishesAbove_of_below (c := n) (j := j - 1) (h.turns_U.below b)

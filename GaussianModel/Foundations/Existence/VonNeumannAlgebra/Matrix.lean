@@ -123,9 +123,6 @@ theorem mrank_sub_proj [DecidableEq ι] (h : matrixRangeProjection f * g = g) : 
 theorem mrank_mono (h : matrixRangeProjection f * g = g) : mrank g ≤ mrank f := by classical exact sub_nonneg.1 (mrank_sub_proj h ▸ mrank_nonneg _)
 theorem mrank_mul_le_left (f : Matrix ι κ N) (g : Matrix κ μ N) : mrank (f * g) ≤ mrank f := mrank_mono (by simp [← Matrix.mul_assoc])
 
-theorem mrank_mul_le_right (f : Matrix ι κ N) (g : Matrix κ μ N) : mrank (f * g) ≤ mrank g := by
-  simpa only [← conjTranspose_mul, mrank_star] using mrank_mul_le_left gᴴ fᴴ
-
 theorem mrank_exact [DecidableEq κ] (g : Matrix μ ι N) (f : Matrix ι κ N) : mrank (f * (1 - matrixRangeProjection (g * f)ᴴ)) = mrank f - mrank (g * f) := by
   rw [← mrank_star, conjTranspose_mul, conjTranspose_sub, conjTranspose_one, star_matrixRangeProjection, mrank_sub_proj (by simp [← Matrix.mul_assoc]), mrank_star, mrank_star]
 

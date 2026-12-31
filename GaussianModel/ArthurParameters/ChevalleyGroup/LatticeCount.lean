@@ -69,25 +69,6 @@ theorem ncard_orbit {Γ : Type} [Group Γ] (H K : Subgroup Γ) (g : Γ) :
   · refine congrArg Subgroup.index (Subgroup.ext fun u => .trans ?_ (QuotientGroup.eq.symm.trans eq_comm))
     simp [Subgroup.mem_subgroupOf, mul_assoc]
 
-theorem finite_orbit [D.IsField] {g} (m : g ∈ G.scheme L) : ((fun k => (↑(k * g) : GL n L ⧸ G.hyper D)) '' G.hyper D).Finite := by
-  have bound (X : Matrix n n L) : ∃ k : ℕ, ∀ a b, X a b ∈ D.pow (-k) := by
-    choose j h using D.exists_mem_pow
-    obtain ⟨k, l⟩ := Finite.exists_le fun p : n × n => (j (X p.1 p.2)).natAbs
-    exact ⟨k, fun a b => D.pow_anti (by have := l (a, b); dsimp only at this; omega) (h _)⟩
-  obtain ⟨⟨j, p⟩, k, q⟩ := And.intro (bound g⁻¹.1) (bound g.1)
-  refine Set.finite_of_ncard_ne_zero ?_
-  rw [ncard_orbit]
-  nth_rw 2 [hyper_eq]
-  rw [← Subgroup.relIndex_comap]
-  refine (Subgroup.finiteIndex_of_le (H := ((GeneralLinearGroup.map (Ideal.Quotient.mk (.span {D.t ^ (j + k)}))).comp (G.scheme Δ).subtype).ker) fun u e => ?_).1
-  refine ⟨mul_mem (mul_mem (inv_mem m) (G.map_mem_scheme _ u.2)) m, ?_⟩
-  change G.Fits _ ((g⁻¹ * GeneralLinearGroup.map (algebraMap Δ L) u.1 * g⁻¹⁻¹ : GL n L).1 - 1)
-  rw [conj_sub_one]
-  refine fun a b => sum_mem fun c _ => D.mul_mem (j := k) (sum_mem fun d _ => D.mul_mem (k := (j + k : ℕ)) (p a d) ?_) (q c b) (by simp)
-  have : D.t ^ (j + k) ∣ (u.1.1 - 1) d c := by
-    simpa [← Ideal.Quotient.eq_zero_iff_dvd, sub_eq_zero, one_apply] using congr($(MonoidHom.mem_ker.1 e) d c)
-  simpa [one_apply] using (D.map_mem_iff _).2 this
-
 theorem card_orbit (d : C.IsDominant ν) :
     ((fun u => (↑(u * G.cochar ν D.τ) : GL n L ⧸ G.hyper D)) '' (G.U L C.reg ⊓ G.hyper D : Subgroup _)).ncard =
       Nat.card (Δ ⧸ Ideal.span {D.t}) ^ (2 * ∑ i, ν i).toNat := by

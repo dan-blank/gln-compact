@@ -114,13 +114,4 @@ theorem _root_.SteinbergForms.Filling.Limit.Levels.Orders.typical [IsTopological
     obtain ⟨n, l⟩ := exists_nat_one_div_lt (sub_pos.2 (not_le.1 l))
     exact mem_iUnion_of_mem (a, n) (le_sub_iff_add_le'.1 l.le)
 
-variable (L) in
-theorem _root_.SteinbergForms.Filling.Limit.exists_typical {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (two : 2 ≤ m) (dense : DenseRange L.toSL) (F : Sheets.Fibre P) :
-    ∃ X : Over (L.toG.prod L.toSL).range F, X.filled.Stationary ∧ X.filled.Bumps ∧ X.filled.Irreducible ∧ Atom.Potentials X.filled ∧ X.filled.Typical :=
-  have := L.topGroup; have := L.locallyCompact; have := L.second; have : (m + 1).AtLeastTwo := ⟨two.step⟩
-  let ⟨_, _, h⟩ := Filling.Limit.exists_common two le_rfl L.isOpen_window L.nonempty_window
-  let ⟨X, _, R, _, e⟩ := h.exists_orders Classical.ofNonempty F
-  have : GaussianFoundations.Unbounded _ := ⟨_, Filling.Limit.tendsto_level P X.power.inner⟩
-  ⟨⟨X, (R.twigs e).filled _⟩, (R.twigs e).stationary _, R.bumps _ e, R.irreducible e _ dense, R.potentials _ e, R.typical e _⟩
-
 end SteinbergForms.Filling.Typical

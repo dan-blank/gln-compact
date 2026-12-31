@@ -21,7 +21,6 @@ def IsLinDir (α : Fin n → R) : Prop := ∃ β, linDir n β = α
 theorem linDir_apply (β : Fin (frank n) → R) (i) : linDir n β i = algebraMap (Fld n) R (fieldBasis n ((restrictionIndexEquiv n).symm i).2) * β ((restrictionIndexEquiv n).symm i).1 := rfl
 @[simp] theorem linDir_restrictionIndexEquiv (β : Fin (frank n) → R) (p) : linDir n β (restrictionIndexEquiv n p) = algebraMap (Fld n) R (fieldBasis n p.2) * β p.1 := by simp [linDir_apply]
 @[simp] theorem headDir_linDir (β : Fin (frank n) → R) : headDir n (linDir n β) = β := by ext; simp [headDir]
-theorem linDir_injective : Function.Injective (linDir n (R := R)) := Function.LeftInverse.injective (headDir_linDir n)
 @[simp] theorem isLinDir_linDir (β : Fin (frank n) → R) : IsLinDir n (linDir n β) := ⟨β, rfl⟩
 theorem map_linDir (f : R →ₐ[Fld n] S) (β : Fin (frank n) → R) (i) : f (linDir n β i) = linDir n (fun j => f (β j)) i := by simp [linDir_apply]
 
@@ -85,7 +84,6 @@ theorem exists_latticeDenominator : ∃ D : ℕ, D ≠ 0 ∧ (∀ a, IsIntegral 
 @[irreducible] def latticeDenominator : ℕ := (exists_latticeDenominator n).choose
 
 theorem latticeDenominator_ne_zero : latticeDenominator n ≠ 0 := by unfold latticeDenominator; exact (exists_latticeDenominator n).choose_spec.1
-theorem latticeDenominator_pos : 0 < latticeDenominator n := Nat.pos_of_ne_zero (latticeDenominator_ne_zero n)
 instance latticeDenominator.instNeZero : NeZero (latticeDenominator n) := ⟨latticeDenominator_ne_zero n⟩
 theorem latticeDenominator_basis (a) : IsIntegral ℤ (latticeDenominator n * fieldBasis n a) := by unfold latticeDenominator; exact (exists_latticeDenominator n).choose_spec.2.1 a
 
@@ -93,9 +91,6 @@ variable {n}
 theorem latticeDenominator_repr_mul {x} (h : IsIntegral ℤ x) (a b) : ∃ m : ℤ, m = latticeDenominator n * (fieldBasis n).repr (x * fieldBasis n b) a := by
   unfold latticeDenominator; exact IsIntegrallyClosed.isIntegral_iff.1 ((exists_latticeDenominator n).choose_spec.2.2 a b x h)
 theorem latticeDenominator_repr {x} (h : IsIntegral ℤ x) (a) : ∃ m : ℤ, m = latticeDenominator n * (fieldBasis n).repr x a := by simpa using latticeDenominator_repr_mul h a 0
-theorem latticeDenominator_fieldLinearForm {x} (h : IsIntegral ℤ x) : ∃ m : ℤ, m = latticeDenominator n * fieldLinearForm n x := by simpa only [fieldLinearForm_eq] using latticeDenominator_repr h 0
-theorem latticeDenominator_restrictionCoordinates {x : Fin (frank n) → Fld n} (h : ∀ j, IsIntegral ℤ (x j)) (i) : ∃ m : ℤ, m = latticeDenominator n * restrictionCoordinates n x i := by
-  rw [restrictionCoordinates_apply]; exact latticeDenominator_repr (h _) _
 theorem latticeDenominator_mult {c} (h : IsIntegral ℤ c) (i j) : ∃ m : ℤ, m = latticeDenominator n * mult n c i j := by
   obtain ⟨p, rfl⟩ := (restrictionIndexEquiv n).surjective i
   obtain ⟨q, rfl⟩ := (restrictionIndexEquiv n).surjective j

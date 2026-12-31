@@ -12,8 +12,6 @@ def div : L.Div := (W.wide e).div (some 𝔭.place)
 
 theorem div_nonneg : 0 ≤ 𝔭.div W e := (W.wide e).div_nonneg _
 @[simp] theorem divisorDegree_div : ddeg (𝔭.div W e) = (finrank ℚ F : ℝ)⁻¹ := ((W.wide e).divisorDegree_div _).trans (W.unit_wide e)
-theorem posDiv : PosDiv (𝔭.div W e) := ⟨𝔭.div_nonneg W e, by simp [finrank_pos]⟩
-
 theorem div_inf {𝔭 𝔮 : FPrime F} (h : 𝔭 ≠ 𝔮) : 𝔭.div W e ⊓ 𝔮.div W e = 0 := (W.wide e).div_inf fun k => h (place_injective (Option.some.inj k))
 
 theorem div_le : 𝔭.div W e ≤ W.splitting.div 𝔭.p := by
@@ -57,11 +55,6 @@ theorem congruent (ha : a ∈ 𝔭.ring) (hb : b ∈ 𝔭.ring) (h : 𝔭.residu
 
 theorem fermat (h : c ∈ 𝔭.ring) : Fermat (W.Integral V) 𝔭.p (e c) := by
   simpa only [map_pow] using! congruent z d (pow_mem h 𝔭.p) h (by rw [residue_pow h, ZMod.pow_card])
-
-theorem distinct (ha : a ∈ 𝔭.ring) (hb : b ∈ 𝔭.ring) (h : 𝔭.residue a ≠ 𝔭.residue b) : Distinct (W.Integral V) (e a) (e b) :=
-  ⟨e.injective.ne (ne_of_apply_ne _ h), by
-    rw [← sub_ne_zero, ← residue_sub ha hb, residue_ne_zero] at h
-    simpa using powers z d (c := (a - b)⁻¹) (by rw [mem_ring, map_inv₀, norm_inv, h, inv_one])⟩
 
 end
 

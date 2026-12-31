@@ -75,9 +75,6 @@ theorem coneLE_iff' (h : IsNorm μ) (t : IsTri f g) : ConeLE μ g δ ↔ μ A �
 theorem coneLE_of_isIso (h : IsNorm μ) (f : A ⟶ B) [i : IsIso f] : ConeLE μ f 0 :=
   have ⟨C, g, t⟩ := IsTri.cone f; ⟨C, g, t, (h.zero (t.isIso_left.1 i)).le⟩
 
-theorem isIso_of_coneLE (h : IsNorm μ) (k : ∀ ε > 0, ConeLE μ f ε) : IsIso f :=
-  have ⟨_, _, t⟩ := IsTri.cone f; t.isIso_left.2 (h.isZero (le_of_forall_gt_imp_ge_of_dense fun ε l => (h.coneLE_iff t).1 (k ε l)))
-
 theorem abs_sub_le (h : IsNorm μ) : ConeLE μ f δ → |μ A - μ B| ≤ δ :=
   fun ⟨_, _, t, _⟩ => abs_le.2 ⟨by linarith [h.le_add t.isExt], by linarith [h.le₁ t.isExt]⟩
 
@@ -93,12 +90,6 @@ theorem exists_cones (h : IsNorm μ) (f : A ⟶ B) (g : B ⟶ C) : ∃ P S Q, Is
 
 theorem coneLE_comp (h : IsNorm μ) (a : ConeLE μ f δ) (b : ConeLE μ g ε) : ConeLE μ (f ≫ g) (δ + ε) :=
   have ⟨_, _, _, t, p, s, q⟩ := h.exists_cones f g; s.2 ((h.le_add t).trans (add_le_add (p.1 a) (q.1 b)))
-
-theorem coneLE_left (h : IsNorm μ) (a : ConeLE μ (f ≫ g) δ) (b : ConeLE μ g ε) : ConeLE μ f (δ + ε) :=
-  have ⟨_, _, _, t, p, s, q⟩ := h.exists_cones f g; p.2 ((h.le₁ t).trans (add_le_add (s.1 a) (q.1 b)))
-
-theorem coneLE_right (h : IsNorm μ) (a : ConeLE μ f δ) (b : ConeLE μ (f ≫ g) ε) : ConeLE μ g (δ + ε) :=
-  have ⟨_, _, _, t, p, s, q⟩ := h.exists_cones f g; q.2 ((h.le₃ t).trans (add_le_add (p.1 a) (s.1 b)))
 
 end IsNorm
 

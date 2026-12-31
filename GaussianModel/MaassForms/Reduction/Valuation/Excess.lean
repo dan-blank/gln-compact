@@ -20,9 +20,6 @@ theorem monotone_excAt : Monotone (excessAtDepth₂ v · X Y) := fun _ _ l => su
 
 theorem excess_val_eq : exc (val v X) (val v Y) = rk ((val v (X.prod Y)).map (.fst + .snd)) - rk Y := by simp [exc, Lin.Sub.sup_eq_map]
 
-theorem ae_excAt_zero : ∀ᵐ v : L.Place, excessAtDepth₂ v 0 X Y = exc (val v X) (val v Y) :=
-  (ae_rkAt_zero (.fst + .snd) (X.prod Y)).mono fun v h => by rw [excAt_eq_rkAt, h, excess_val_eq]
-
 theorem tendsto_excAt : Tendsto (excessAtDepth₂ v · X Y) (𝓝[>] 0) (𝓝 (excessAtDepth₂ v 0 X Y)) := by
   simp only [excAt_eq_rkAt, rkAt]
   exact ((((continuousWithinAt_tailOf _ (X.prod Y) v 0).mono Set.Ioi_subset_Ici_self).tendsto).const_sub _).sub_const _

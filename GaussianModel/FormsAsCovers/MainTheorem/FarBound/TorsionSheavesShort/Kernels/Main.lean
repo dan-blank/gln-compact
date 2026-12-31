@@ -31,9 +31,6 @@ theorem comes_wall {x} (m : x ∈ w.l) (s t : ℝ) : R.Comes fun p => C.classes.
   R.comp_mem_base_of_line_multiple C.classes.far.own (fun p => (Exact.place C.k s (x.1 p).1, t * (x.1 p).2)) _ (fun p => ((exists_scale s).choose_spec (C.pr (x.1 p).1)).trans (congrArg (_ • ·) ((h.factor x m).1 p)))
     (.inr ⟨t, ((h.lines _).1 (List.mem_append_left _ (List.mem_map_of_mem m))).imp fun _ e => congrArg (t • ·) e.symm⟩)
 
-theorem takes {x} (m : x ∈ w.l) : ∃ i, ∀ g p, Exact.Takes (fun p => C.pr (x.1 p).1) (Grand.resGL G.n (g i)⁻¹.toGL) p (turn g p) :=
-  (h.factor x m).2.imp fun i e g p => by simp [Exact.Takes, e, Scene.pr, C.T.moves.eq]
-
 theorem size_mem [NeZero d] (sound : IsSound w) : R.size ∈ X.lows (pencils w) := by
   obtain ⟨u, built, low⟩ := R.low
   have zero : X.IsLow (pencils w) 0 := .of_mem (zero_mem _)
@@ -101,18 +98,6 @@ theorem serves_wings [C.HasGrids] (a) : K.wings.Serves (C.wings a) :=
     iterate 4 rw [Option.exists]
     change _ ↔ (·.2) = υ ∨ (·.1.2) = υ ∨ (·.1.1.2) = υ ∨ (·.1.1.1.2) = υ ∨ _; simp [eq_comm]; tauto,
     List.forall_mem_cons.2 ⟨⟨fun _ => rfl, 0, fun _ _ => rfl⟩, List.forall_mem_singleton.2 ⟨fun q => congrArg Prod.fst (C.twin q).same.symm, 1, fun _ _ => rfl⟩⟩⟩
-
-theorem exists_one {ψ} (m : ψ ∈ small.V) : ∃ v, (C.total.chart K.one.ready.B.stage).x (K.one.ready.B.exp v) = C.T.counted.x (C.target.square.full.hom.exp ψ) ∧
-    ∀ p, C.total.val K.one.ready.B.stage p (K.one.ready.B.exp v) = C.T.val p (C.target.square.full.hom.exp ψ) := by
-  obtain ⟨k, S, e, -⟩ := K.one_eq
-  rw [e]; exact ⟨⟨ψ, m⟩, Source.Piece.x .., fun _ => rfl⟩
-
-theorem exists_two {ψ} (m : ψ ∈ small.V) : ∃ v,
-    (C.square.chart K.two.ready.B.stage).x (K.two.ready.B.exp v) = C.target.square.counted.x (C.target.square.fibres.hom.exp ψ) ∧
-      ∀ p, C.square.val K.two.ready.B.stage p (K.two.ready.B.exp v) = C.T.val (Twin.π 0 p) (C.target.square.full.hom.exp ψ) := by
-  obtain ⟨k, S, e, -⟩ := K.two_eq
-  rw [e]; exact ⟨⟨ψ, m⟩, Source.Piece.x .., fun p =>
-    (congrArg (Total.HasSquare.val C.T p) (expMap_expMap (Square.kinds C.𝓖 C.𝓗 C.surface 1) (.at' 0) Total.Core.lower ψ).symm).trans (Total.HasSquare.val_expo_eq_val_proj ..)⟩
 
 end Kernels
 

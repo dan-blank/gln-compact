@@ -36,9 +36,6 @@ def cyc (x : X.Point) : M →ₗ[ℂ] C.Test ρ :=
 omit [X.Projective] in
 theorem mem_codim : t ∈ C.codim ρ j ↔ C.frobenius.pull t = (p ^ j : ℂ) • t := Module.End.mem_eigenspace_iff
 
-omit [X.Projective] in
-theorem cyc_of_notMem (h : x ∉ C.Z) (m : M) : C.cyc ρ x m = 0 := by simp [cyc, gen_of_notMem h]
-
 variable (p) in
 private theorem pow_injective : Injective fun j : ℕ => (p ^ j : ℂ) := fun i j e =>
   Nat.pow_right_injective (Fact.out : p.Prime).two_le (by beta_reduce at e ⊢; exact_mod_cast e)
@@ -48,11 +45,6 @@ variable [C.Smooth]
 theorem chern_mem_codim (g : X.G) (h : t ∈ C.codim ρ j) : chern g t ∈ C.codim ρ (j + 1) := by
   rw [mem_codim, Hom.pull_chern, mem_codim.1 h]
   simp [frobenius, chern_nsmul, smul_smul, pow_succ]
-
-theorem prod_chern_mem_codim (l : List X.G) (h : t ∈ C.codim ρ j) : (l.map chern).prod t ∈ C.codim ρ (j + l.length) := by
-  induction l with
-  | nil => exact h
-  | cons g l ih => exact chern_mem_codim g ih
 
 theorem Hom.pull_mem_codim [D.Smooth] (f : D.Hom C) (h : t ∈ C.codim ρ j) : f.pull t ∈ D.codim ρ j := by
   rw [mem_codim, ← pull_comp, ← show C.frobenius.comp f = f.comp D.frobenius by
@@ -111,9 +103,6 @@ theorem gen_sub_cyc (x : X.Point) (m : M) : C.gen ρ x m - C.cyc ρ x m ∈ C.be
 
 theorem cyc_mem_below (h : x.dim < i) (m : M) : C.cyc ρ x m ∈ C.below ρ i := by
   simpa using sub_mem (gen_mem_below h m) (below_mono h.le (C.gen_sub_cyc (ρ := ρ) x m))
-
-theorem cyc_of_isMax (h : IsMax x) : C.cyc ρ x = C.gen ρ x :=
-  LinearMap.ext fun m => .symm (by simpa [Point.dim_eq_zero.2 h, sub_eq_zero] using C.gen_sub_cyc (ρ := ρ) x m)
 
 theorem below_le_of_cyc {H : Submodule ℂ (C.Test ρ)} (h : ∀ x ∈ C.Z, x.dim < i → ∀ m, C.cyc ρ x m ∈ H) : C.below ρ i ≤ H := by
   induction i using Nat.strong_induction_on with | _ i ih

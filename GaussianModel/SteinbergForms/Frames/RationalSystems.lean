@@ -26,8 +26,6 @@ def push : Sys K →* Sys L where
 
 @[simp] theorem rank_push (X : Sys K) : (push j X).rank = X.rank := by obtain ⟨N, A, rfl⟩ := X.exists_rep; simp
 
-theorem push_comp (i : SitedFieldEmbedding L M) (X) : push (i.comp j) X = push i (push j X) := by obtain ⟨N, A, rfl⟩ := X.exists_rep; simp
-
 theorem push_full (x : X ∈ fullSystems F) (h : ∀ A : K.Sub Unit, F' (j A)) : push j X ∈ fullSystems F' := by
   obtain ⟨A, -, p, rfl⟩ := x
   exact ⟨j A, h A, by simpa [exc] using p, by simp⟩

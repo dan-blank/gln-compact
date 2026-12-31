@@ -18,8 +18,6 @@ def Expansion.comap (θ : Expansion k R' F t) (φ : R →ₒ[k] R') : Expansion 
   ⟨θ.alg.comp (PowerSeries.mapAlgHom φ.alg), (congrArg θ.alg (PowerSeries.map_X _)).trans θ.var, fun e p =>
     .trans (congrArg θ.alg (PowerSeries.ext fun _ => apply_copyAlong φ.toOpHom ..)) (θ.copy e _)⟩
 
-theorem Expansion.comap_comap (θ : Expansion k R'' F t) (ψ : R' →ₒ[k] R'') (φ : R →ₒ[k] R') : (θ.comap ψ).comap φ = θ.comap (ψ.comp φ) := rfl
-
 namespace Family
 variable (𝒱 : Family k t) {𝒳 : Family k t} (θ : Expansion k R F t)
 

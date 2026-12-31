@@ -69,7 +69,6 @@ variable [Sited Ω] (t : FarTest L n) (e : FarFormula L n ι) (j : SitedFieldEmb
 
 theorem RankTest.value_scale (ξ) : (t.scale ξ).value j T = t.value j (T.scale ξ) := t.value_relabel ..
 theorem RankTest.value_act (h) : (t.act h).value j T = t.value j (T.act h) := t.value_relabel ..
-theorem Formula.gap_scale (ξ) : (e.scale ξ).gap j T = e.gap j (T.scale ξ) := e.gap_relabel ..
 theorem Formula.gap_act (h) : (e.act h).gap j T = e.gap j (T.act h) := e.gap_relabel ..
 
 end

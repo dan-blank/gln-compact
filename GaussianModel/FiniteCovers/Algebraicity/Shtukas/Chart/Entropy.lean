@@ -8,10 +8,6 @@ variable {Ω α β : Type} [Finite Ω] [Nonempty Ω]
 
 def condEntropy₂ (q q' : Setoid Ω) : ℝ := ent (q ⊓ q') - ent q'
 
-theorem System.dist_read_le (S : System) {q q' : Setoid Ω} (h : IsEquipartitionReading q) (h' : IsEquipartitionReading q') :
-    dist (S.read q) (S.read q') ≤ 10000 * √(condEntropy₂ q q' + condEntropy₂ q' q) :=
-  (S.dist_read h h').trans_eq <| by rw [condEntropy₂, condEntropy₂, inf_comm q']; congr 2; ring
-
 open Classical Finset in
 theorem condEntropy_le_gibbs [Fintype Ω] (f : Ω → α) (g : Ω → β) (w : α → β → ℝ) (pos : ∀ a b, 0 < w a b) {K : ℝ}
     (sum : ∀ x, ∑ a ∈ image f {y | g y = g x}, w a (g x) ≤ K) :
@@ -103,11 +99,6 @@ theorem condEntropy_le_fano₂ (f : Ω → α) (g : Ω → β) (h : β → α) {
 
 namespace System
 variable (S : System) {f : Ω → α} {g : Ω → β} {m : ℕ}
-
-theorem dist_read_le_sqrt_log (hf : IsEquipartitionReading (Setoid.ker f)) (hg : IsEquipartitionReading (Setoid.ker g))
-    (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m) (few' : ∀ x, (g '' {y | f y = f x}).ncard ≤ m) :
-    dist (S.read (Setoid.ker f)) (S.read (Setoid.ker g)) ≤ 10000 * √(2 * Real.log m) :=
-  (S.dist_read_le hf hg).trans <| by gcongr; linarith [condEntropy_le_log f g few, condEntropy_le_log g f few']
 
 theorem dist_read_le_sqrt_log_of_entropy_eq (hf : IsEquipartitionReading (Setoid.ker f)) (hg : IsEquipartitionReading (Setoid.ker g))
     (e : ent (Setoid.ker f) = ent (Setoid.ker g)) (few : ∀ x, (f '' {y | g y = g x}).ncard ≤ m) :

@@ -39,8 +39,6 @@ abbrev move (φ : W.pairs) : Path 𝓜 where
 
 @[simp] theorem far_move (φ X) : (π.move φ).far X = π.far (𝓜.act φ X) := rfl
 
-theorem far_mono (X) (p : 0 < θ) (l : θ ≤ θ') : π.far X θ ≤ π.far X θ' := excMod_mono _ _ l
-
 theorem far_swap (X) (p : 0 < θ) : excMod θ (π.x X) (π.y X) = π.far X θ := by simp [far, excMod_swap (π.y X) _ p]
 
 end Path

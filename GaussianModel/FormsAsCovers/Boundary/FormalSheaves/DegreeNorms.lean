@@ -11,8 +11,6 @@ theorem eff_nsmul (e : T.Eff u) (k : ℕ) : T.Eff (k • u) := ⟨nsmul_mem e.1 
 theorem mass_third (e : T.Eff u) (M) : T.mass (T.cone u M) ≤ T.mass M + T.mass (T.twist (-u) M) :=
   have ⟨_, x, m, _⟩ := T.rotate (T.ext_cone e M); m ▸ T.mass_ext x
 
-theorem liesOn_zero : T.LiesOn 0 M ↔ T.mass M = 0 := ⟨(·.mass_eq le_rfl), (thick_liesOn 0).zero⟩
-
 variable (T Q) in
 def Gains (x : T.Ring) (a : ℝ) : Prop :=
   0 ≤ a ∧ ∀ c ≥ 0, ∀ χ : T.Ob → ℝ, (∀ M, Q M → |χ M| ≤ c * T.mass M) → ∀ M, Q M → |T.act x χ M| ≤ a * c * T.mass M

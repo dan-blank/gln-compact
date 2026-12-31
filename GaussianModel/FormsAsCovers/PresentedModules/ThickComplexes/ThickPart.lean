@@ -172,15 +172,6 @@ instance : (N.part C).PreservesMonomorphisms := ⟨fun {X Y} f _ => (GrMod.mono_
     rw [← f.comm, rank_comp_mono, ← toRow_map, rank_epi_comp] at this
     linarith [k s m, N.len_row X a]⟩
 
-theorem isThick_part : N.IsThick ((N.part C).obj M) := .of_injective fun a ε p => by
-  obtain ⟨η, q, k⟩ := N.le_rank M a (half_pos p)
-  filter_upwards [Ioo_mem_nhdsGT q] with δ d s m
-  obtain ⟨u, ⟨t, n, -, l⟩, i⟩ := ((N.toRow_gap M (a + δ • h) (half_pos p) ∅).and (Ioo_mem_nhdsGT (sub_pos.2 d.2))).exists
-  have := rank_le_gap (M.act a _ s) (N.toRow M (a + δ • h)) (M.act _ (a + δ • h + u • h) t)
-  rw [← toRow_act, rank_epi_comp (N.toRow M a), M.act_comp (mem_sub m)] at this
-  change len (N.row M a) ≤ rank (N.rowAct M a _ s) + ε
-  linarith [N.len_row M a, k _ (by linarith [i.2]) _ (N.mul m n) (a + δ • h + u • h) (by module)]
-
 variable (C) in
 @[reducible] def thin : GrMod 𝒜 C ⥤ GrMod 𝒜 C where
   obj M := kernel (N.toPart M)
@@ -189,9 +180,6 @@ variable (C) in
   map_comp _ _ := equalizer.hom_ext (by simp)
 
 instance : (N.thin C).Additive := ⟨by intros; apply equalizer.hom_ext; simp⟩
-
-theorem len_thin : len (((N.thin C).obj M).obj a) = len (M.obj a) - N.thickLength M a :=
-  N.len_row M a ▸ eq_sub_of_add_eq ((isAdditive_len.comp (GrMod.eval 𝒜 C a)).of_epi (N.toPart M)).symm
 
 end Narrow
 end FormsAsCovers.Language.Thick

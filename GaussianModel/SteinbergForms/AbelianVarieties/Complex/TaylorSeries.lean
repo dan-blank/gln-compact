@@ -114,9 +114,6 @@ theorem taylor_smul (c : ℂ) (a : Differentiable ℂ f) : taylor (c • f) = c 
 theorem taylor_linear (a : Differentiable ℂ f) (P : Matrix ι κ ℂ) : taylor (fun z => f (P *ᵥ z)) = (Germ.ofMatrix P).pull (taylor f) :=
   ((hasTaylor_taylor a).linear P).taylor_eq
 
-theorem eq_of_taylor (a : Differentiable ℂ f) (b : Differentiable ℂ g) (e : taylor f = taylor g) : f = g :=
-  (hasTaylor_taylor a).unique (e ▸ hasTaylor_taylor b)
-
 theorem dense_ne_zero (h : Differentiable ℂ f) (n : f ≠ 0) : Dense {z | f z ≠ 0} := fun z => by
   rw [mem_closure_iff_frequently]
   refine fun e => n (funext fun w => ?_)

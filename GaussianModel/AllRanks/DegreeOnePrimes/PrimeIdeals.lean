@@ -95,23 +95,8 @@ theorem eventually_place : ∀ᶠ v : Place F in cofinite, (pnorm v).Prime → �
     have := Fact.mk P
     simpa using pow_sub_one_dvd_differentIdeal ℤ (p := .span {(pnorm w : ℤ)}) w.asIdeal 2 (by simp [P.ne_zero]) (by simpa [Ideal.map_span, Ideal.dvd_span_singleton] using m)
 
-theorem one_le_norm_mul {c : 𝓞 F} (z : c ≠ 0) (S : Finset (FPrime F)) : 1 ≤ |(Algebra.norm ℤ c : ℝ)| * ∏ 𝔭 ∈ S, ‖𝔭.hom c‖ := by
-  choose m e h using fun 𝔭 : FPrime F => 𝔭.exists_order z
-  have : ∏ 𝔭 ∈ S, 𝔭.place.asIdeal ^ m 𝔭 ∣ Ideal.span {c} := prod_dvd_of_coprime
-    (fun _ _ _ _ n => (HeightOneSpectrum.isCoprime_of_ne _ _ (place_injective.ne n)).pow) fun 𝔭 _ => Ideal.dvd_span_singleton.2 ((h ..).2 le_rfl)
-  replace := Nat.le_of_dvd (Nat.pos_of_ne_zero (by simpa)) (map_dvd Ideal.absNorm this)
-  simp only [map_prod, map_pow, show ∀ 𝔭 : FPrime F, 𝔭.place.asIdeal.absNorm = _ from pnorm_place, Ideal.absNorm_span_singleton] at this
-  simp only [e, prod_inv_distrib]
-  rw [le_mul_inv_iff₀ (prod_pos fun 𝔭 _ => pow_pos (mod_cast 𝔭.p.2.pos) _), one_mul, ← Int.cast_abs, ← Nat.cast_natAbs]; exact_mod_cast this
-
 theorem norm_le_of_res (h : 𝔭.res a = 0) : ‖𝔭.hom a‖ ≤ ((𝔭.p : ℕ) : ℝ)⁻¹ := by
   simpa using (𝔭.resPow_eq_zero (k := 1) (a := a)).1 (𝔭.mem_place_pow.1 (by rwa [pow_one]))
-
-theorem sum_log_le {c : 𝓞 F} (z : c ≠ 0) {S : Finset (FPrime F)} (h : ∀ 𝔭 ∈ S, 𝔭.res c = 0) : ∑ 𝔭 ∈ S, Real.log (𝔭.p : ℕ) ≤ Real.log |(Algebra.norm ℤ c : ℝ)| := by
-  have pos : (0 : ℝ) < ∏ 𝔭 ∈ S, ((𝔭.p : ℕ) : ℝ) := prod_pos fun 𝔭 _ => mod_cast 𝔭.p.2.pos
-  rw [← Real.log_prod (prod_ne_zero_iff.1 pos.ne')]
-  refine Real.log_le_log pos ((one_le_div pos).1 ((one_le_norm_mul z S).trans ?_))
-  rw [div_eq_mul_inv, ← prod_inv_distrib]; gcongr with 𝔭 m; exact 𝔭.norm_le_of_res (h 𝔭 m)
 
 end FPrime
 

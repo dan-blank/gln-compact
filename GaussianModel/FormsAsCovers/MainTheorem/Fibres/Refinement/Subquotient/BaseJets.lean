@@ -55,14 +55,6 @@ structure Beside where
 
 attribute [instance] Beside.field Beside.consts Beside.points
 
-theorem nonempty_beside (onto : Function.Surjective f'.change.j) : Nonempty (Beside f f' Y.flat) := by
-  obtain ⟨i, -, k⟩ := Prime.exists_inverse _ onto
-  obtain ⟨G, _, _, _, c, e⟩ := exists_change (F := X'.F) ((Y.change.j.comp f.change.j).comp i)
-  let Z : X'.Over := ⟨Y.K, G, c⟩
-  exact ⟨@Beside.mk (Y := Y.flat) (F := Z.flat.F) (field := inferInstance) (consts := Z.flat.consts) (points := Z.flat.points) (change := Z.flat.change)
-    (same := fun a => congrArg (fun x => UltraPower.diag late (UltraPower.diag late (UltraPower.diag late x))) (show c.j (f'.change.j a) = Y.change.j (f.change.j a) by simp [e, k]))
-    (lines := fun H _ => exists_second Z H) ..⟩
-
 namespace Beside
 variable {H f f' Y} (β : Beside f f' Y) (U : ConstantCompositum (toFn H f Y))
 

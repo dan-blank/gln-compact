@@ -104,7 +104,6 @@ theorem perm_fresh (h : z ⫫ T.frames) (i) : T.perm i • z = z := T.perm_fixed
 theorem lies_off {f : ℕ → Frame} : z ⫫ f → Lies {s | ∀ i, s ∉ range (f i)} z
   | ⟨_, l, k⟩ => l.mono fun _ m i r => Frame.lies_iff.1 (k.apply i) r m
 
-theorem shuffle_fresh (h : z ⫫ T.frames) (d : Fin m ↪ Fin n) : T.shuffle d • z = z := (lies_off h).fixed (T.shuffle_spec d).2
 theorem apart_others (h : z ⫫ T.frames) : z ⫫ T.others := (h.symm.of fun _ e => funext fun j => congrFun e (j + 1)).symm
 theorem zero_apart_others : T.frames 0 ⫫ T.others := Frame.apart_pi.2 fun _ => T.frames_apart (by simp)
 theorem apart_others_of_lies (h : Lies (range (T.frames 0)) z) : z ⫫ T.others := (h.of_frame T.zero_apart_others.symm).symm
@@ -150,9 +149,6 @@ theorem exists_lies_frames_zero [Nominal γ] (z : γ) : ∃ g : 𝔖, (∀ s ∈
   by_cases r : s ∈ range T.frame
   · obtain ⟨n, rfl⟩ := r; exact e.1 n
   · exact congrFun (k.fixed (g := h) (by simpa using e.2)) ⟨s, m, r⟩
-
-theorem exists_fixed_lies [Nominal γ] (z : γ) : ∃ g : 𝔖, g • T.frame = T.frame ∧ Lies (range (T.frames 0)) (g • z) :=
-  (T.exists_lies_frames_zero z).imp fun _ h => ⟨T.frame.lies.fixed h.1, h.2⟩
 
 theorem lies_actOver {R : Type} [NRing R] (c : Const F →ᵣ R) : Lies (range T.frame) (T.actOver c) := T.lies.of fun g e => by simp [actOver, e]
 

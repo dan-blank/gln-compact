@@ -157,12 +157,6 @@ theorem exists_spherical : ∃ 𝔪, ¬v.asIdeal ∣ 𝔪 ∧ Eigen f 𝔪 (righ
     e ▸ (eq_or_ne w v).elim (· ▸ i) fun q => o w (by simpa [q] using n)
   exact ⟨𝔪, fun p => b (d v a (c v (by simp) p)), e g rfl⟩
 
-theorem W_unit {u : (v.adicCompletion F)ˣ} (e : ‖u.1‖ = 1) : W φ (diagonalGL (y * atFin v u) 1 * g) = W φ (diagonalGL y 1 * g) := by
-  obtain ⟨𝔪, n, q⟩ := m.exists_spherical a b i
-  simpa only [W_rightBy, rightBy_apply] using q.W_units (arch_atFin u)
-    (fun w => (eq_or_ne w v).elim (by rintro rfl; rwa [ev_atFin]) fun n => by rw [ev_atFin_ne n, norm_one])
-    (fun w d => ev_atFin_ne (by rintro rfl; exact n d) u) y
-
 theorem W_eq_zero (l : 1 < ‖ev v (different F * y).1‖) : W φ (diagonalGL y 1 * g) = 0 := by
   obtain ⟨𝔪, n, q⟩ := m.exists_spherical a b i
   simpa only [W_rightBy, rightBy_apply] using q.W_eq_zero n l

@@ -61,12 +61,6 @@ class DeFinetti : Prop where
     (∀ m, ∃ u : Finset ℕ → RankOneConstantFlag K, Products P s u ∧ ∀ B ⊆ range m, range r ⊆ B → θ * s ^ #B ≤ (img e.toEmb (u B)).meanOn Z) →
       ∃ (A : FlatPair e) (ρ : _), IsStack P s ρ ∧ θ' * s ^ r ≤ A.test P ρ r Z
 
-class GoodPlaces : Prop where
-  out {L Ω : Lin} [World L] [Sheaves L] [Places L] [Large L] [Tensor Ω] [Complete Ω] {Θ : Theta L} {I : Type} {𝒱 : Ultrafilter I}
-    {x : I → PrimePlace L} {red : Point (FieldUltrapower 𝒱 L) Ω} {E : SubField L} (j : SitedFieldEmbedding L Ω) (P : Spins) {Y : (FieldUltrapower 𝒱 L).Sub Unit} :
-    IsRemote Θ x red → Θ.field ≤ E → (∀ Z : L.Sub Unit, j Z = red (udiag 𝒱 L Z)) → low 𝒱 x Y → On (P.sites {0}) Y →
-      NearlyFlat E.incl j P (red Y)
-
 class DegenerationLimit : Prop where
   out {k K L Ω : Lin} [Tensor k] [Complete k] [Tensor K] [Complete K] [Tensor L] [Complete L] [Tensor Ω] [Complete Ω]
     (e : SitedFieldEmbedding K L) (j : SitedFieldEmbedding L Ω) (c : SitedFieldEmbedding k Ω) (b : SitedFieldEmbedding K k) {R : Set Site} : R.Countable → R.Infinite →

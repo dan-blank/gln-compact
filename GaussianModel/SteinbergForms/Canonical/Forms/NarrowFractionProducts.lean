@@ -12,9 +12,6 @@ variable {m : ℕ} {T A R a b : Type} [Ring T] [Ring A] [Ring R] [Filtered T] [F
 namespace Len
 variable (L : Len m T)
 
-theorem row_sum (v) (x : a → T) (y : b → T) : L.row v (Sum.elim x y) ≤ L.row v x + L.row v y := le_trans (by
-  rw [Sum.elim_lam_const_lam_const]; exact L.le_left (.of fun _ _ => 1) (by ext _ (_ | _) <;> simp [Matrix.mul_apply])) (L.blocks _ _ _ _ 0).1
-
 theorem le_entries (v : b → Width) (f : Matrix a b T) : L.len v f ≤ ∑ i, ∑ j, L.row (v j) fun _ : Unit => f i j := by
   classical
   conv_lhs => rw [matrix_eq_sum_single f]

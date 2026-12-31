@@ -86,14 +86,6 @@ theorem exists_small : ∃ (L : Lin) (_ : World L) (_ : IsRich L) (Q : Type) (_ 
 
 open Slopes (marking_empty)
 
-theorem step_tens_le (a : v.field A) (b : v.field B) (i : Indep A B) (s t) : (v.step A s).tens (v.step B t) ≤ v.step (A.tens B) (s + t) := by
-  obtain ⟨S, o, o'⟩ := i
-  simpa only [stepm_empty] using v.markedStep_tens_le marking_empty marking_empty marking_empty nofun a b o o' nofun nofun s t
-theorem ht_tens (a : v.Subbundle₃ A) (b : v.Subbundle₃ B) (i : Indep A B) : v.ht (A.tens B) = rk B * v.ht A + rk A * v.ht B := by
-  obtain ⟨S, o, o'⟩ := i
-  have := ((Slopes.product (v := v) (S := S) (ι := ι) (κ := κ) marking_empty marking_empty marking_empty nofun nofun nofun
-    (by simp [(v.const_iff.1 v.const.top).2])).apply ⟨a, o⟩ ⟨b, o'⟩).2.2
-  simp only [markedHeight_empty] at this; linarith
 theorem exists_subbundle_on {R : Set Site} (a : v.field A) (o : On R A) (p : 0 < ε) : ∃ B, v.Subbundle₃ B ∧ On R B ∧ dist A B < ε := Slopes.exists_bundle_on a o p
 
 theorem Hom.tilt_le [Tensor Ω'] [Complete Ω'] [IsRich Ω'] {C' : Curve Ω' G P'} {v : C.Var} {v' : C'.Var} (ρ : v.Hom v' (.refl G)) [Fintype κ]

@@ -71,14 +71,6 @@ theorem hilbertOn_le_add (n' : V.const N') (d : V.const D) (l : D ≤ A) : V.hil
 theorem hilbertOn_inf_const (q : V.const Q) (d : Indep N Q) (d' : Indep A Q) : V.hilbertOn s (N ⊓ Q) A a = rk Q * V.hilbertOn s N A a := by
   rw [hilbertOn, hilbertOn, mul_sub, ← sectionRankOn_inf_pow (by inside) (by inside) d, ← sectionRankOn_inf_pow (by inside) (by inside) (by apart), Lin.Sub.pow_unit, inf_right_comm]
 
-theorem hilbertOn_le_times (m : V.const M) (y : V.field B) (o : On S N) (o' : On S A) (k : On Sᶜ M) (k' : On Sᶜ B) :
-    exc M B * V.hilbertOn s N A a ≤ V.hilbertOn s (N ⊓ M) (A ⊔ B) a := by
-  obtain ⟨R, c, _, _⟩ := Sys.exists_sites N A
-  obtain ⟨Q, q, _, l, z, -, r⟩ := exists_section (S := R ∩ S) m y (c.mono Set.inter_subset_left) (by apart) (by apart)
-  rw [← r, ← hilbertOn_inf_const n x q (by apart) (by apart)]
-  refine hilbertOn_mono (by inside) x (by inside) (by inside) (by gcongr) ?_
-  rw [kernel_inf_sup (S := R ∩ S) (by apart) (by apart) (by apart) (by apart), inf_comm Q, z]; order
-
 theorem concaveOn_hilbertOn [DecidableEq ι] (h : i ∈ s) (a) : ConcaveOn ℝ (.Ici 0) fun w => V.hilbertOn s N A (update a i w) := by
   obtain ⟨N', A', c, n', x', -, p, e⟩ := exists_sectionRankOn_eq (a := a) (A := N ⊓ A) h n (by inside) inf_le_left
   refine ((((concaveOn_id (convex_Ici 0)).smul (rk_nonneg N')).sub (((V.var i).convexOn_h0 (A := A') (by simpa)).subset (by simp)
@@ -115,13 +107,6 @@ theorem hilbertOn_le_prod (p : 1 ≤ c) (l : ∀ i, a i ≤ c i * b i) : V.hilbe
 theorem hilbertOn_mono_width (l : a ≤ b) : V.hilbertOn s N A a ≤ V.hilbertOn s N A b := by simpa using hilbertOn_le_prod n x (c := 1) le_rfl (by simpa using l ·)
 
 end
-
-theorem hilbertOn_restrict (f : ι' ↪ ι) (s : Finset ι') (n : V.const N) (x : V.fieldOn (.range f) A) :
-    (V.restrict f).hilbertOn s N A (a ∘ f) = V.hilbertOn (s.map f) N A a := congrArg₂ _ (sectionRankOn_restrict f s (by inside)) (sectionRankOn_restrict f s (by inside))
-
-theorem hilbertOn_subset [DecidableEq ι] {r : Finset ι} (l : r ⊆ s) (n : V.const N) (x : V.fieldOn r A) :
-    V.hilbertOn s N A a = room (s \ r) a * V.hilbertOn r N A a := by
-  rw [hilbertOn, hilbertOn, sectionRankOn_subset l (by inside), sectionRankOn_subset l (by inside), ← mul_sub]; congr!
 
 theorem le_hullOn (h : ∀ B, V.fieldOn s B → r ≤ V.hilbertOn s N B a + Λ * exc B A) : r ≤ V.hullOn s N A a Λ :=
   have : Nonempty {B : Ω.Sub Unit // V.fieldOn s B} := ⟨⊤, Class.top _⟩
@@ -198,18 +183,5 @@ theorem hullOn_inf_const (q : V.const Q) (d : Indep N Q) (d' : Indep A Q) : V.hu
   rw [inf_top_eq] at e
   grw [← d.inf_sup (by apart), e, inf_top_eq, h q' k', r, excess_of_ge₂ le_top] at this
   exact (h q k).antisymm (by simp at this; linarith)
-
-theorem hullOn_le_times (m : V.const M) (y : V.field B) (o : On S N) (o' : On S A) (k : On Sᶜ M) (k' : On Sᶜ B) :
-    exc M B * V.hullOn s N A a Λ ≤ V.hullOn s (N ⊓ M) (A ⊔ B) a Λ := by
-  obtain ⟨R, c, _, _⟩ := Sys.exists_sites N A
-  obtain ⟨Q, q, _, le, z, -, r⟩ := exists_section (S := R ∩ S) m y (c.mono Set.inter_subset_left) (by apart) (by apart)
-  rw [← r, ← hullOn_inf_const n l q (by apart) (by apart), hullOn_congr (A' := A ⊔ B) (by inside) l]
-  · exact hullOn_mono (by inside) l (by inside) (by gcongr) le_rfl le_rfl
-  · rw [kernel_inf_sup (S := R ∩ S) (by apart) (by apart) (by apart) (by apart), inf_comm Q, z]; simp [inf_right_comm]
-
-omit l in
-theorem concaveOn_hullOn : ConcaveOn ℝ (.Ici 0) (V.hullOn s N A a) := ⟨convex_Ici 0, fun x (p : 0 ≤ x) y (q : 0 ≤ y) u v hu hv e => le_hullOn fun B b => by
-  simp only [smul_eq_mul]
-  grw [hullOn_le n p b, hullOn_le n q b]; linear_combination V.hilbertOn s N B a * e⟩
 
 end Maass.Product

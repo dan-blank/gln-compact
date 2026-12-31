@@ -53,12 +53,6 @@ theorem cross_ne_zero (d : Differentiable ℂ f) (n : f ≠ 0) : cross y f f ≠
   · exact n (funext fun t => by simpa using congrFun (h _ (.inl rfl) z) (t - y))
   · exact n (funext fun t => by simpa using congrFun (h _ (.inr rfl) z) (t + y))
 
-theorem Pos.exists_sec (p : Pos A H) : ∃ f, Sec A H f ∧ f ≠ 0 := by
-  obtain ⟨L, _⟩ := exists_lattice A
-  obtain ⟨Λ, -, _, a⟩ := p.2.exists_lattice p.1 L
-  obtain ⟨f, m, n⟩ := Torus.exists_theta_ne p.1 a.even 0
-  exact ⟨f, .of a m, fun e => n (congrFun e 0)⟩
-
 variable (A O H) in
 def bdd : Submodule O (Fn ι) where
   carrier := {f | ∀ a, val A H f a ∈ O}

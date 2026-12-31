@@ -29,9 +29,6 @@ theorem obeying (g : ∀ i, 𝒯.good i ⊆ placesOver {q | ¬q ∣ 6 * N}) (k :
 theorem mem_levels (g : ∀ i, 𝒯.good i ⊆ placesOver {q | ¬q ∣ 6 * N}) (ne : N ≠ 0) (k : I) (i) : N ∈ 𝒯.levels (fun _ => chain k) i :=
   ⟨ne, fun p m => by simpa using fibreWeight_eq_zero (over_mono (fun _ => mt (·.mul_left 6)) (g i m))⟩
 
-theorem tau_ne_zero {k : I} {B σ} (o : Obeys (chain k p) (tau p)) : Reaches B (chain k p) σ → tau p σ ≠ 0
-  | ⟨_, _, s, e⟩ => e ▸ (s.duration_pos.trans_le (duration_le o s)).ne'
-
 theorem under (r : 0 < ρ) (r' : ρ ≤ 1 / 8) (s : 𝒯.Slim fun i => strip ρ (α i)) : 𝒯.Under α fun i p => strip ρ (α i) p / 2 := by
   refine ⟨s.div_const (.const _) fun _ => zero_le_two, fun i p _ σ l ne => ?_⟩
   obtain e | e := eq_or_ne (strip ρ (α i) p) 0
@@ -156,23 +153,6 @@ end Theory.IsProduct
 
 variable (v : ∀ k, IsVector N (β k) (F k)) (r : 0 < ρ) (r' : ρ ≤ 1 / 8)
 include v r r'
-
-theorem exists_product (b : Bounded R fun i => exp |α i|) (g : ∀ i, 𝒯.good i ⊆ placesOver {q | ¬q ∣ 6 * N}) : ∃ X, 𝒯.full.IsProduct F ρ α X := by
-  suffices ∀ k, ∃ B x E, 𝒯.full.Weighs (fun _ => chain k) B α x E fun i => cuspWeight (F k) (factorCutoff ρ) (R i) (α i) by
-    choose B x E h using this
-    exact ⟨_, B, x, E, h, rfl⟩
-  intro k
-  have := Factors.neZero P k
-  have o := obeying (𝒯 := 𝒯.full) g k
-  have w := weights (v k) contDiff_factorCutoff (factorCutoff_short r r') b (mem_levels (𝒯 := 𝒯.full) g (v k).level_ne k)
-  obtain ⟨B, bB, -, height⟩ := exists_wide (wide_height w)
-  obtain ⟨Q, bQ, one, ends⟩ := exists_wide (Theory.exists_ends (P := P) (n k) bB)
-  obtain ⟨D, d⟩ := exists_datum (chains P k) (bQ.add (.const 1)) fun i => by linarith [one i]
-  obtain ⟨L, bL, -, ready⟩ := exists_wide (d.ready o)
-  obtain ⟨H, cv, size, near⟩ := d.cvx o.sharp
-  obtain ⟨u, E, -, e⟩ := ends 𝒯.full _ _ α (ready rfl (Theory.hasVerticalGraphs_full (fun i _ m => z_of_over (g i m)) (fun _ => log_big_nonneg _)
-    (by simpa [exp_log (big_pos _)] using bL.big)) ((Theory.Actual.of_convex cv size (.of_size size)).good.near near) bQ fun i => ⟨one_pos.trans_le (one i), le_rfl⟩)
-  exact ⟨B, _, E, e, w, height⟩
 
 theorem flow_mem_core (m : p ∈ placesOver {q | ¬q ∣ 6 * N}) (R a t) : flow t p ∈ core F ρ R a ↔ p ∈ core F ρ R (a + t) := forall_congr' fun k => by
   have := Factors.neZero P k

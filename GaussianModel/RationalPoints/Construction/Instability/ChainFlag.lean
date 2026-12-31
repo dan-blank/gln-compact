@@ -19,11 +19,6 @@ def ofCuts (s : Finset ι) (f : ι → ℝ) (Y : Finset ι → α) (mono : Monot
 theorem isFinite_ofCuts (s : Finset ι) (f) (Y : Finset ι → α) (p q r) : (ofCuts s f Y p q r).IsFinite :=
   (s.powerset.finite_toSet.image Y).subset (range_subset_iff.2 fun _ => ⟨_, Finset.mem_powerset.2 (s.filter_subset _), rfl⟩)
 
-def ofSummands [Fintype ι] (H : ι → α) (top : Finset.univ.sup H = ⊤) (f : ι → ℝ) : Flag α :=
-  ofCuts .univ f (·.sup H) (fun _ _ => Finset.sup_mono) rfl top
-
-theorem ofSummands_apply [Fintype ι] (H : ι → α) (top f u) : ofSummands H top f u = Finset.sup {a | u ≤ f a} H := rfl
-
 variable (d F) in
 def degreeSubLevelRank (u : ℝ) (x : α) : ℝ := tilt (weighted d F) u x - tilt (weighted d F) u (F u)
 

@@ -63,8 +63,6 @@ theorem norm_le_iff {x : ArchOf F} {r : ℝ} : ‖x‖ ≤ r ↔ ∀ v, ‖x v�
 theorem isClosedEmbedding_coe : IsClosedEmbedding fun x : ArchOf F => (x : _ → ℂ) := (AddMonoidHomClass.isometry_of_norm toPi fun _ => rfl).isClosedEmbedding
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → ArchOf F} : Continuous f ↔ ∀ v, Continuous (f · v) :=
   isClosedEmbedding_coe.continuous_iff.trans continuous_pi_iff
-theorem measurable_iff {X : Type*} [MeasurableSpace X] {f : X → ArchOf F} : Measurable f ↔ ∀ v, Measurable (f · v) :=
-  isClosedEmbedding_coe.measurableEmbedding.measurable_comp_iff.symm.trans measurable_pi_iff
 @[fun_prop] theorem continuous_apply : Continuous fun x : ArchOf F => x v := continuous_iff.1 continuous_id v
 @[fun_prop] theorem measurable_apply : Measurable fun x : ArchOf F => x v := (continuous_apply v).measurable
 section

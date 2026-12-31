@@ -109,9 +109,6 @@ theorem span_map [Fintype β] (f : α → β) (B) : span (Q.map f) B = span Q (f
 theorem isCompl_span (A) : IsCompl (span Q A) (span Q Aᶜ) :=
   ⟨Q.disjoint_sup (by simp [Finset.disjoint_left]), codisjoint_iff.2 (by simp [← span_union])⟩
 
-theorem eq_zero_of_mem (h : v ∈ el (span Q A)) (k : v ∈ el (span Q Aᶜ)) : v = 0 := by
-  simpa using le_iff_elements_le.1 (isCompl_span Q A).disjoint.le_bot ⟨h, k⟩
-
 def proj (A : Set α) : Op K := (Op.exists_proj (isCompl_span Q A)).choose
 
 theorem proj_eq_iff {w} : proj Q A v = w ↔ w ∈ el (span Q A) ∧ v - w ∈ el (span Q Aᶜ) := by

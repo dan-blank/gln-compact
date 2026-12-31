@@ -27,25 +27,6 @@ structure IsField : Prop extends IsEigen ρ 𝒰 where
 
 variable {ρ 𝒰 T} {Y : Pads K E} {S : Set Site} {deg : V → Val E → ℝ} {u v w : V} {δ ε : ℝ}
 
-theorem exists_generator {s : Set R} (h : s.Finite) : ∃ z ∈ Submodule.span Rᵐᵒᵖ s, ∀ x ∈ s, z ∣ x := by
-  induction s, h using Set.Finite.induction_on with
-  | empty => exact ⟨0, zero_mem _, by simp⟩
-  | @insert a s _ _ ih =>
-    obtain ⟨z, m, dvd⟩ := ih
-    replace m := Submodule.span_mono (Set.subset_insert a s) m
-    obtain ⟨z', p⟩ := OpField.regular z
-    obtain ⟨b, hb⟩ : ∃ b, b = a - z * (z' * a) := ⟨_, rfl⟩
-    obtain ⟨b', q⟩ := OpField.regular b
-    have mul {x} (y : R) (k : x ∈ Submodule.span Rᵐᵒᵖ (insert a s)) : x * y ∈ Submodule.span Rᵐᵒᵖ (insert a s) := Submodule.smul_mem _ (MulOpposite.op y) k
-    have zero : z * z' * b = 0 := by rw [hb, mul_sub, ← mul_assoc _ z, p, mul_assoc, sub_self]
-    have db : z * z' + b * b' ∣ b := ⟨b, by rw [add_mul, zero, q, zero_add]⟩
-    have dz : z * z' + b * b' ∣ z := by
-      have := dvd_sub (dvd_mul_right _ z) ((db.mul_right b').mul_right z)
-      rwa [add_mul, p, add_sub_cancel_right] at this
-    refine ⟨_, add_mem (mul z' m) (mul b' (hb ▸ sub_mem (Submodule.subset_span (.inl rfl)) (mul _ m) : b ∈ _)),
-      Set.forall_mem_insert.2 ⟨?_, fun x k => dz.trans (dvd x k)⟩⟩
-    exact eq_add_of_sub_eq hb.symm ▸ dvd_add db (dz.mul_right _)
-
 namespace IsField
 
 variable (h : IsField ρ 𝒰 T)
@@ -54,39 +35,6 @@ include h
 theorem lies {x} (o : Lies S x) : Lies S (T x) := o.of fun g e => by rw [← h.smul, e]
 
 def const : K →ₒ R := ⟨T.comp W.const, fun g a => by simp [W.const_smul, h.smul], norm_act _⟩
-
-include W in
-theorem exists_small_common_divisor {ι : Type} [Finite ι] {f : ι → 𝔄} (k : JointImageSmall ρ f ε) (pos : 0 ≤ ε) : ∃ z : R, ‖z‖ ≤ ε ∧ ∀ i, z ∣ T (f i) := by
-  classical
-  obtain _ | n := isEmpty_or_nonempty ι
-  · exact ⟨0, by simpa, by simp⟩
-  have := Fintype.ofFinite ι
-  obtain ⟨E, un, -, d⟩ := W.exists_units ι Set.countable_empty f
-  obtain ⟨o⟩ := n
-  obtain ⟨z, m, dvd⟩ := exists_generator (Set.finite_range fun i => T (f i))
-  obtain ⟨b, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 m
-  refine ⟨_, ?_, Set.forall_mem_range.1 dvd⟩
-  trans Fintype.card ι * ‖T (∑ i, E o i * f i)‖
-  · have := rank_desc_units (un.map ((own R).comp T)) _ (fun k l i => commute_map ((own R).comp T) ((d k l).apply i)) o
-    simp only [← map_mul, ← map_sum] at this
-    rw [← rank_act_self, ← rank_act_self]
-    refine le_of_eq_of_le (congrArg rank ?_) ((RamanujanBound.rank_comp_le_right (biproduct.lift fun i => act (own R) (b i).unop) _).trans this.le)
-    rw [biproduct.lift_desc, map_sum]; exact Finset.sum_congr rfl fun i _ => (act_comp ..).symm
-  obtain ⟨S, s, l⟩ := exists_lies (E, f)
-  obtain ⟨oE, of⟩ := lies_prod.1 l
-  rw [h.norm]
-  refine le_of_tendsto ((tendsto_mean ..).const_mul _) ?_
-  filter_upwards [h.pos, h.le k, h.le (eventually_all.2 fun i => eventually_keeps s (wildOn_of_lies (ρ := ρ) (of.apply i))),
-    h.le (eventually_all.2 fun i => eventually_all.2 fun j => eventually_keeps s (wildOn_of_lies (ρ := ρ) ((oE.apply i).apply j)))] with p big small kf kE
-  obtain ⟨Z, π, r, _, same, comm, rk⟩ := exists_restriction (piece ρ p)
-  have un' : IsUnits fun i j => (⟨_, kE i j⟩ : keeps (piece ρ p)) :=
-    ⟨fun i j k l => Subtype.ext (((un.map ρ).mul i j k l).trans (by split_ifs <;> rfl)), Subtype.ext ((AddSubmonoidClass.coe_finsetSum ..).trans (un.map ρ).sum)⟩
-  have := rank_desc_units (un'.map r) (fun i => r ⟨_, kf i⟩) (fun k l i => 
-    Commute.map (x := (⟨_, kf i⟩ : keeps (piece ρ p))) (y := ⟨_, kE k l⟩) (Subtype.ext (commute_map ρ ((d k l).apply i)).eq) r) o
-  simp only [← map_mul, ← map_sum, rk, AddSubmonoidClass.coe_finsetSum, Subring.coe_mul] at this
-  rw [mean, ← mul_div_assoc, div_le_iff₀ big, ← this, ← RamanujanBound.rank_epi_comp (biproduct.map fun _ : ι => π)]
-  refine le_of_eq_of_le ((congrArg rank ?_).trans (same _)) small
-  ext i; simp only [biproduct.ι_map_assoc, biproduct.ι_desc, biproduct.ι_desc_assoc]; exact comm ⟨_, kf i⟩
 
 variable {W} (M : Letter Y W S deg)
 
@@ -100,9 +48,6 @@ variable {W} (M : Letter Y W S deg)
   lies a o := h.lies (M.lies a o)
 
 variable {M}
-
-theorem acts {s A} (k : M.Acts ρ u v w s A δ ε) (pos : 0 ≤ ε) : (h.secMod M).Acts u v w s (T A) δ ε := fun _ _ α β y a b c d => by
-  simpa using h.exists_small_common_divisor W (k α β y a b c d) pos
 
 end IsField
 

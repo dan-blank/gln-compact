@@ -63,8 +63,6 @@ abbrev comap : Y.Alg where
   deg := 𝒜.comapDeg f
   algebraMap_mem h := Submodule.subset_span ⟨_, 0, _, h, 1, SetLike.one_mem_graded 𝒜.deg, by simp, by simp [Algebra.algebraMap_eq_smul_one]⟩
 
-theorem mod_comap : (𝒜.comap f).mod = f.pull 𝒜.mod := rfl
-
 end Alg
 
 namespace Alg.Action

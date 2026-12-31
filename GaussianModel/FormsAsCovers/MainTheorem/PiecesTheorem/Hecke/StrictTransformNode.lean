@@ -21,9 +21,6 @@ theorem IsLeg.nonneg : IsLeg X z → 0 ≤ z := fun ⟨_, _, e⟩ p => (le_max_l
 variable (X h N z v) in
 def HasWall : Prop := IsLeg X z ∧ ∃ x y w : Deg H, x.1 = z ∧ y.1 = z ⊓ v ∧ w.1 = z - z ⊓ v ∧ Small X h (N • x) ∧ Small X h (N • y) ∧ Small X h (N • w)
 
-variable (d k) in
-def wallCostConstant : ℝ := 2 * ((290 * supportFrameCostConst d ^ 2) ^ (2 * (k + 1)) * (290 * supportFrameCostConst d ^ 2) ^ (2 * (k + 1)))
-
 variable (Z) in
 abbrev ObjectLiesOn (E : Y.Cx H) : Prop := (theory H Y).LiesOn Z (ob E)
 
@@ -58,32 +55,5 @@ theorem HasWall.strict (w : HasWall X h N z v) (l : Z ≤ z) (pv : 0 ≤ v) (sup
     (fun Q o z => null _ o ((killed_liesOn py z).of_le N fun p _ => (nsmul_le_nsmul_right (ey.le.trans inf_le_right p) N).trans_eq (nsmul_eq_mul ..))) angle k on b <| by
       rw [e]; exact Killed.mono (G := k • N • x) (((Y.all.cox H).killed_ord (nsmul_nonneg px k)).1 kill) (nsmul_nonneg px k) (nsmul_le_nsmul_left px k.le_succ)
   exact ⟨Q, a, b, ⟨u, eu, s', c⟩, k⟩
-
-theorem exists_transform (w : HasWall X h N z v) (w' : HasWall X h N z' v) (eZ : z ⊓ z' = Z) (pv : 0 ≤ v) (dZ : Z ∈ (theory H Y).Div) (dG : (Z - v) ⊔ 0 ∈ (theory H Y).Div)
-    (add : (theory H Y).Additive ((theory H Y).LiesOn Z) t) (null : ∀ M, (theory H Y).LiesOn Z M → (theory H Y).LiesOn v M → t M = 0)
-    (b : σ.Between (-(Real.pi / 4)) (1 / 4) E) (kill : (theory H Y).Kills (k • N • Z) (ob E)) : ∃ Q, ObjectLiesOn Z Q ∧ IsShare σ E Q h (supportFrameCostConst d) (wallCostConstant d k) (Y.all.rich H) ∧
-      (theory H Y).Kills (N • ((Z - v) ⊔ 0 + (Z - v) ⊔ 0)) (ob Q) ∧ |t (ob E)| ≤ (k + 1) ^ 2 * |t (ob Q)| := by
-  subst eZ
-  have := Real.pi_le_four
-  have eff {x : Deg H} (p : 0 ≤ x.1) : (theory H Y).Eff x.1 := ⟨(div_theory H Y).ge x.2, p⟩
-  obtain ⟨⟨-, x, -, -, rfl, -⟩, -, x', -, -, rfl, -⟩ := And.intro w w'
-  have supp : IsSupport σ (ObjectLiesOn (x.1 ⊓ x'.1)) := ⟨Cox.on (K := Y.all.cox H) (reg := Y.all.regular H) (R := Y.Cᵐᵒᵖ) _,
-    fun g o => Eq.subst (motive := (theory H Y).LiesOn _) (Cox.twist_eq (K := Y.all.cox H) (reg := Y.all.regular H) (g := g)) ((thick_liesOn _).twist _ o), fun θ o =>
-      ((w.support F N0 (on_left _ o)).1 θ).inf ((w'.support F N0 (on_right _ o)).1 θ) (eff w.1.nonneg) (eff w'.1.nonneg) dZ⟩
-  have killed {u} (l : x.1 ⊓ x'.1 ≤ u) := (theory H Y).kills_mono kill fun p _ => nsmul_le_nsmul_right (nsmul_le_nsmul_right l N) k p
-  have p' : 0 ≤ (k • N • x').1 := nsmul_nonneg (nsmul_nonneg w'.1.nonneg N) k
-  obtain ⟨A, oA, bA, ⟨u, eu, s, kA⟩, iA, sA, lA⟩ := w.strict F N0 inf_le_left pv supp add null (-(5 / 4)) (ψ := -1) (φ := 1 / 4) b.mono
-    (kill.liesOn.of_le (k * N) (by simp [mul_assoc])) (killed inf_le_left) (by norm_num)
-  obtain ⟨Q, oQ, -, ⟨u', eu', -, kQ⟩, -, sQ, lQ⟩ := w'.strict (k := k) F N0 inf_le_right pv supp add null (-(3 / 2)) bA oA (((Y.all.cox H).killed_ord p').2
-    (iA _ (fun _ o => (w'.support F N0 (on_right _ o)).2 x' rfl k) (((Y.all.cox H).killed_ord p').1 (killed inf_le_right)))) (by norm_num)
-  have a : 0 ≤ (N • u).1 := nsmul_nonneg ((sub_nonneg.2 inf_le_left).trans eu.ge) N
-  have a' : 0 ≤ (N • u').1 := nsmul_nonneg ((sub_nonneg.2 inf_le_left).trans eu'.ge) N
-  have e : (N • u).1 ⊓ (N • u').1 = N • ((x.1 ⊓ x'.1 - v) ⊔ 0) := funext fun p => by
-    change min (N • u.1 p) (N • u'.1 p) = N • max (min (x.1 p) (x'.1 p) - v p) 0
-    simp only [nsmul_eq_mul, ← mul_min_of_nonneg _ _ (N.cast_nonneg (α := ℝ)), eu, eu', Pi.inf_apply, Pi.sub_apply]
-    congr 1; clear * -; grind
-  have dead := (theory H Y).kills_inf (eff a) (eff a') (e ▸ nsmul_mem dG N) (((Y.all.cox H).killed_ord a).2 (sQ.kills s kA)) (((Y.all.cox H).killed_ord a').2 kQ)
-  rw [e, two_smul, ← nsmul_add] at dead
-  exact ⟨Q, oQ, sA.trans sQ (by positivity) (by positivity), dead, by grw [lA, lQ, sq, mul_assoc]⟩
 
 end FormsAsCovers.Summit.Hecke

@@ -110,16 +110,6 @@ theorem arg₂_snd (y w : Arg n c) (h : a ⫫ T.frames) : T.arg₂ y w (Configur
 theorem arg₂_swap (y w : Arg n c) (h : u ⫫ T.frames) : T.arg₂ y w ((ConfigurationRing.var F 1).pair (ConfigurationRing.var F 0) u) = T.arg₂ w y u :=
   ConfigurationRing.eq_of_apart ((T.arg₂ y w).comp ((ConfigurationRing.var F 1).pair (ConfigurationRing.var F 0)).toAct) (T.arg₂ w y) (by simp +contextual [arg₂_fst, arg₂_snd]) h
 
-theorem arg₂_apart [Nominal γ] {y w : Arg n c} (h : ∀ j, y = .var j ∨ w = .var j → T.frames j ⫫ z) : T.arg₂ y w ⫫ z := by
-  have k (j) (e) : T.perm (j : Fin n) • T.pair ⫫ z := ((T.lies_perm T.lies_pair j).of_frame (h j e).symm).symm
-  have := T.arg_apart fun j e => h j (.inl e)
-  have := T.arg_apart fun j e => h j (.inr e)
-  unfold arg₂; split
-  · apart
-  · have := k _ (.inr rfl); apart
-  · have := k _ (.inl rfl); split
-    exacts [Act.comp_apart ‹_› NHom.toAct_apart, by apart]
-
 theorem _root_.QuaternionForms.DiscSeries.arg₂_mem {y w : Arg n c} {P : Subring (MvPowerSeries (Fin n) R)} (h : ∀ (y : Arg n c) a, a ⫫ T.frames → a ⫫ z → T.arg y a ∈ P)
     (k : u ⫫ T.frames) (l : u ⫫ z) : T.arg₂ y w u ∈ P :=
   mem_of_apart (P := P.comap (T.arg₂ y w).toRingHom) (by simp +contextual [arg₂_fst, arg₂_snd, h]) (apart_prod.2 ⟨k, l⟩)
@@ -138,17 +128,10 @@ theorem commute_arg₂ (y w y' w' : Arg n c) (h : u ⫫ T.frames) (k : u' ⫫ T.
   exact e.1 (arg₂_mem T (fun y a p q => e.2 (e.1 (arg₂_mem T (fun w b r s =>
     e.2 (commute_arg T _ _ (fun _ _ _ => T.apart_frames r _) (fun _ _ _ => T.apart_frames p _) s.symm)) h q.symm)).symm) k l.symm)
 
-theorem _root_.QuaternionForms.DiscSeries.map_arg₂ (Ψ : MvPowerSeries (Fin n) R →+* MvPowerSeries (Fin m) R') {y w : Arg n c} {y' w' : Arg m c'}
-    (h : ∀ a, a ⫫ T.frames → Ψ (T.arg y a) = T.arg y' a ∧ Ψ (T.arg w a) = T.arg w' a) (k : u ⫫ T.frames) : Ψ (T.arg₂ y w u) = T.arg₂ y' w' u :=
-  ConfigurationRing.eq_of_apart (Ψ.comp (T.arg₂ y w).toRingHom) (T.arg₂ y' w') (by simp +contextual [arg₂_fst, arg₂_snd, h]) k
-
 section
 variable (φ : R →ᵣ R') (q : φ.comp c = c') (y w : Arg n c)
 
 theorem series_arg : φ.series (T.arg y a) = T.arg (y.map φ q) a := by cases y <;> simp [DiscSeries.arg_var, q]
-
-theorem series_arg₂ (h : u ⫫ T.frames) : φ.series (T.arg₂ y w u) = T.arg₂ (y.map φ q) (w.map φ q) u :=
-  map_arg₂ T φ.series.toRingHom (fun _ _ => ⟨T.series_arg .., T.series_arg ..⟩) h
 
 theorem series_subst : φ.series (T.subst i y f) = T.subst i (y.map φ q) f := map_subst T φ.series.toRingHom (φ.series_X i) fun _ => T.series_arg ..
 theorem series_ideal : RIdeal.push φ.series (T.ideal K i y) = T.ideal K i (y.map φ q) := push_ideal T _ fun _ _ => T.series_subst ..
@@ -165,11 +148,6 @@ theorem _root_.QuaternionForms.DiscSeries.rename_any : T.rename d (T.arg y a) = 
   · rw [rename_apply, shuffle_arg]; simp [DiscSeries.arg_var]
   · simp [rename_apply]
 
-theorem rename_arg (h : a ⫫ T.frames) : T.rename d (T.arg y a) = T.arg (y.rename d) a := by rw [rename_any, T.shuffle_fresh h]
-
-theorem rename_arg₂ (h : u ⫫ T.frames) : T.rename d (T.arg₂ y w u) = T.arg₂ (y.rename d) (w.rename d) u :=
-  map_arg₂ T _ (fun _ h => ⟨T.rename_arg d y h, T.rename_arg d w h⟩) h
-
 theorem rename_subst (h : f ⫫ T.others) : T.rename d (T.subst i y f) = T.subst (d i) (y.rename d) f :=
   map_subst T _ (T.rename_X d) fun _ => by rw [rename_any, T.shuffle_perm (Series.coeff_apart h)]
 
@@ -182,9 +160,6 @@ variable (d : Fin m ↪ Fin n) {x : Arg n c} {y w : Arg m (𝒪.ofConst F)} {i :
 
 @[simp] theorem spread_X : T.spread d x (MvPowerSeries.X i) = MvPowerSeries.X (d i) := by simp [spread_apply]
 
-theorem series_spread (φ : R →ᵣ R') (q : φ.comp c = c') (z) : φ.series (T.spread d x z) = T.spread d (x.map φ q) z :=
-  Series.hom_ext (φ.series.toRingHom.comp (T.spread d x)) (T.spread d (x.map φ q)) (by simp [spread_apply, T.series_arg φ q, -Arg.map]) (by simp) (by simp) z
-
 theorem _root_.QuaternionForms.DiscSeries.spread_any (o : ∀ j, x ≠ .var (d j)) (p : y.Plain) (h : ∀ l, x = .var l → T.shuffle d • a ⫫ T.frames l) :
     T.spread d x (T.arg y a) = T.arg (.spread d x y) (T.shuffle d • a) := by
   obtain j | y := y
@@ -192,13 +167,6 @@ theorem _root_.QuaternionForms.DiscSeries.spread_any (o : ∀ j, x ≠ .var (d j
     · simp [DiscSeries.arg_var]
     exact fun l e => Series.inVar_apart (Act.apply_apart ((lies_act T _).of_frame (T.frames_apart (by have := o j; grind))).symm (h l e))
   · cases p; simp [spread_apply]
-
-theorem spread_arg (o : ∀ j, x ≠ .var (d j)) (p : y.Plain) (h : a ⫫ T.frames) : T.spread d x (T.arg y a) = T.arg (.spread d x y) a := by
-  rw [spread_any T d o p] <;> simp only [T.shuffle_fresh h, T.apart_frames h, implies_true]
-
-theorem spread_arg₂ (o : ∀ j, x ≠ .var (d j)) (p : y.Plain) (q : w.Plain) (h : u ⫫ T.frames) :
-    T.spread d x (T.arg₂ y w u) = T.arg₂ (.spread d x y) (.spread d x w) u :=
-  map_arg₂ T _ (fun _ h => ⟨T.spread_arg d o p h, T.spread_arg d o q h⟩) h
 
 theorem spread_subst (o : ∀ j, x ≠ .var (d j)) (p : y.Plain) (h : f ⫫ T.others) : T.spread d x (T.subst i y f) = T.subst (d i) (.spread d x y) f :=
   map_subst T _ (T.spread_X d) fun _ => by

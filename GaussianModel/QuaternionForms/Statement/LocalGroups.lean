@@ -93,20 +93,5 @@ def IsLocalMap (β : Translations L G) (i : K →ₒ L) (P : AddSubgroup ℝ) {W
   ∃ (o : α.Place) (C : o.Completion) (M : C.S.Covering) (w : M.G ≃ₜ* W) (e : L →ₒ M.L), o.HasPeriods P ∧ IsTop M ∧ M.HasMap (u <| w ·) ∧
     (∀ a, e (i a) = M.φ (C.ι a)) ∧ ∀ σ a, M.T σ (e a) = e (β (ι (w σ)) a)
 
-structure Decomposes (β : Translations L (Flow.line × G)) (i : K →ₒ L) (ι : WeilReal →ₜ* Flow.line × G)
-    (j : ∀ p : Nat.Primes, WeilGroup p × S3 →ₜ* Flow.line × G) : Prop where
-  infinity : α.IsLocalMap β i ⊤ (·.1.1) ι
-  prime (p : Nat.Primes) : α.IsLocalMap β i (.zmultiples (Real.log p)) WeilGroup.weilToQuaternion (j p)
-  stabilisers (D : Subgroup (Flow.line × G)) : (D ≠ ⊥ ∧ ∃ (E : Type) (_ : OpField E) (z : Special L E), β.periods z = D) ↔
-    ∃ g, range (g * ι · * g⁻¹) = D ∨ ∃ p, range (g * j p · * g⁻¹) = D
-  factors {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] {π : Representation ℂ G V} : IsUnitaryRep π →
-    let Usual (gamma) (L : Nat.Primes → ℂ → ℂ) := FactorOf WeilReal.Basic (fun w => (π (ι w).2).trace ℂ V) gamma ∧
-      ∀ p : Nat.Primes, FactorOf (WeilGroup.Basic p) (fun w => (π (j p w).2).trace ℂ V) (L p)
-    (∃ gamma L, Usual gamma L) ∧ ∀ gamma L, Usual gamma L → HasEquation gamma L (Module.finrank ℂ π.invariants)
-
-def LocalGroupsTheorem (P : Set Nat.Primes) : Prop := α.LocalGroups ∧
-  ∀ (L G : Type) [CField L] [AlgClosed L] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (β : Translations L (Flow.line × G)) (i),
-    β.Extends α i (.fst _ G) → ∃ ι j, α.Decomposes β i ι j ∧ Injective ι ∧ ∀ p ∈ P, Injective (j p)
-
 end Translations
 end QuaternionForms

@@ -82,24 +82,6 @@ def ChartNet.move (W : ChartNet N Ω c τ) (h : IsMoved c c' τ τ' x) : ChartNe
     grw [k.1, Prod.fst_mul, size_mul, mul_assoc]
   bounded := W.bounded
 
-theorem ChartNet.test_move (W : ChartNet N Ω c τ) (h : IsMoved c c' τ τ' x) (T f) : (W.move h).net.test T (moved x f) = W.net.test T f := by
-  refine funext₃ fun B χ M => tsum_congr fun l => congrArg ((W.chart l).patch.test T · B χ M) (congrArg Classical.epsilon (funext fun w => ?_))
-  have e p : ((W.move h).net.part l * moved x f) (((W.chart l).move h).point p) = (W.net.part l * f) ((W.chart l).point p) := by
-    simp [Atlas.Net.part, net, move, moved, Chart.point_move]
-  exact forall_congr fun p => congrArg (_ → _ = ·) (e p)
-
 variable {Z : P → ℝ} {pr pr' : P → Pair n} [NeZero d]
-
-theorem IsSpecial.test_moved (h : IsSpecial Z N pr) (h' : IsSpecial Z N pr')
-    (m : IsMoved (fun p => (pr p).chain) (fun p => (pr' p).chain) (fun p => graph (pr p).det) (fun p => graph (pr' p).det) x) (w : IsRapid f σ) :
-    ∀ᶠ T in theories P d, ∀ ⦃a χ⦄, T.IsTest (T.LiesOn Z) a χ → ∀ M, T.LiesOn Z M → test pr' T (moved x f) Z χ M = test pr T f Z χ M := h.1.of_inner <| by
-  have W := ChartNet.of h.charts
-  filter_upwards [h.test_eq_net_test rfl W w, h'.test_eq_net_test (Set.ext fun p => by simp [m.1 p]) (W.move m) (w.moved x)] with I e e' a χ t
-  exact I.forall_iff.2 fun M => by rw [e t, e' t, W.test_move]
-
-omit [Divisors P] in
-theorem isMoved_move [Graph.IsGauss (Fld n)] {g h e} (eq : Frame.toGL x.1 = (Subtype.val g)⁻¹) :
-    IsMoved (fun p => (pr p).chain) (fun p => (Pair.move g h e (pr p)).chain) (fun p => graph (pr p).det) (fun p => graph (Pair.move g h e (pr p)).det) x :=
-  ⟨by simp [eq], fun p s => .trans (by simp [eq, position, e]) (Graph.graph_smul (pr p).det_fixed h.2 _)⟩
 
 end FormsAsCovers.Summit.Fibres

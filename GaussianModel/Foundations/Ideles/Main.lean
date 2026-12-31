@@ -123,10 +123,6 @@ variable {S closed zero}
 theorem lie_quotient (n : N ≠ 0) (h : U K N ≤ S) : (quotient S closed zero).Lie :=
   (toQuotient S closed zero).lie n fun _ m => toQuotient_eq_one.2 (h m)
 
-theorem dist_toQuotient_le (c c' : Class K) :
-    dist ((toQuotient S closed zero).map c) ((toQuotient S closed zero).map c') ≤ dist (toFlow K c) (toFlow K c') :=
-  Flow.dist_toQuotient_le (S := inFlow S) (toFlow K c) (toFlow K c')
-
 theorem exists_lift (c : Class K) (z : quotient S closed zero) :
     ∃ c', (toQuotient S closed zero).map c' = z ∧ dist (toFlow K c) (toFlow K c') = dist ((toQuotient S closed zero).map c) z :=
   Flow.exists_lift (S := inFlow S) (toFlow K c) z

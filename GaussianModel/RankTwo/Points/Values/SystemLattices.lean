@@ -102,13 +102,6 @@ protected theorem prod {s : Finset α} {X : α → Sys (Fun K)} {Y : α → Samp
 
 protected theorem pow (e : Q.Evaluates w X Y) (n : ℕ) : Q.Evaluates w (X ^ n) (Y ^ n) := by simpa using Evaluates.prod (s := .range n) fun _ _ => e
 
-theorem exists_evaluates_isSub (e : Q.Evaluates w X Y) (s : X'.IsSub (Fun.const K).range X) : ∃ Y', Q.Evaluates w X' Y' ∧ Y'.IsSub Y := by
-  obtain ⟨N, A, B, _, a, rfl, rfl⟩ := e
-  obtain ⟨_, N', A', ⟨J, -, rfl⟩, l, rfl, e⟩ := s
-  obtain ⟨g, n, rfl⟩ := sys_eq_iff.1 e
-  exact ⟨sampledSystem₂ (perm g J) B, by simpa using evaluates_sys a (perm g J), Samp.isSub_sampled_of_le ((Fun.const K).le_iff.1 (by
-    rw [← n, (Fun.const K).map_perm]; exact (perm g).mono l))⟩
-
 theorem exists_sys_sub (e : Q.Evaluates w X Y) (s : Y'.IsSub Y) : ∃ X', Q.Evaluates w X' Y' ∧ X'.IsSub (Fun.const K).range X := by
   obtain ⟨N, A, B, _, a, rfl, rfl⟩ := e
   obtain ⟨J, l, rfl⟩ := Samp.isSub_iff.1 s
@@ -202,9 +195,6 @@ theorem iso_sub {P : Type} {Y Y' M : Samp K P} (i : Y.Iso M) (s : Y'.IsSub Y) : 
       le_bot_iff.1 (r.kernel ▸ by gcongr; simp), rfl, le_bot_iff.1 (r.slack ▸ by gcongr; simp)⟩
   have (R : K.Sub (Unit ⊕ Unit)) : HasLim fun z => R.relImage (A z) := by unfold relImage; infer_instance
   exact ⟨_, Samp.iso_sampled_relImage r' A, Samp.isSub_iff.2 ⟨_, r.relImage_le, sampled_congr (by simp [e])⟩⟩
-
-theorem exists_isLattice_isSub (s : X'.IsSub (Fun.const K).range X) : ∃ M', Q.IsLattice w X' M' ∧ M'.IsSub M :=
-  let ⟨_, e, i⟩ := l; let ⟨_, e, s⟩ := e.exists_evaluates_isSub s; (iso_sub i s).imp fun _ => .imp_left (⟨_, e, ·⟩)
 
 theorem exists_sys_sub (s : M'.IsSub M) : ∃ X', Q.IsLattice w X' M' ∧ X'.IsSub (Fun.const K).range X :=
   let ⟨_, e, i⟩ := l; let ⟨_, i, s⟩ := iso_sub i.symm s; (e.exists_sys_sub s).imp fun _ => .imp_left (⟨_, ·, i.symm⟩)

@@ -38,9 +38,6 @@ theorem natDegree_binom_le (z : Fin 3 → F) (m k) : (binom z m k).natDegree ≤
 theorem binom₃_mem_below {k : Fin 3 → ℕ} (l : ∀ j, k j < d) : binom₃ z m k ∈ below F d :=
   pure₃_mem_below fun j => lt_of_le_of_lt (Nat.cast_le.2 (natDegree_binom_le ..)) (l j)
 
-theorem truncateBinomials_mem_below : truncateBinomials z m d f ∈ below F d := by
-  rw [truncateBinomials_apply]; exact sum_mem fun k _ => Submodule.smul_mem _ _ (binom₃_mem_below fun j => Nat.lt_ceil.1 (k j).2)
-
 theorem poly_mem_below {m : σ → ℕ} {i} (x : Idx m w i → F) : poly z i x ∈ below F (w * unitDeg m i) :=
   Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (binom₃_mem_below fun j => Nat.lt_ceil.1 (k j).2)
 

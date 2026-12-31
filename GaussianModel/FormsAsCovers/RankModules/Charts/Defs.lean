@@ -33,8 +33,6 @@ inductive Made (S : Subring (End (W.total M))) (G : Set (W.Good M)) : ∀ {B : D
   | closure {A : D} {θ : ℝ} {f : A ⟶ _} {C : W.Good M} : Made S G f → θ < Real.pi / 2 →
     (∀ C' : W.Good M, C ≤ C' ↔ σ.loι θ A ≫ f ≫ biproduct.π _ W.first ≫ (W.T W.first).map C'.p = 0) → Made S G (W.rows C.ι)
 
-def made (S : Subring (End (W.total M))) (G : Set (W.Good M)) : Set (W.Good M) := {C | W.Made S G (W.rows C.ι)}
-
 structure Fits (Φ : Chart (W.total M) L) (K : Kron k ι) (j : SitedFieldEmbedding k L) : Prop where
   p : Φ.op (W.act M (𝟙 (W.T W.first))) = up j K.p
   q : Φ.op (W.act M (𝟙 (W.T W.last))) = up j K.q
@@ -57,13 +55,4 @@ structure Atlas (W : Twists σ J β size) (M : D) (j : SitedFieldEmbedding k L) 
   full_rat {i x} : x ∈ off (K i).ring (K i).spare → ∃ u ∈ rat, (chart i).op u = up j x
   full {i x} : Lies (K i).sitesᶜ x → Lies (K i).spareᶜ x → ∃ u ∈ tools, (chart i).op u = x
 
-namespace Atlas
-variable {W : Twists σ J β size} {M : D} {j : SitedFieldEmbedding k L} (U : Atlas W M j ι)
-
-def Alike [Fintype ι] (η : ℝ) (n i : ℕ) (A A' : W.Good M) : Prop :=
-  ∃ C C' : ℕ → W.Good M, (∀ l, C l ∈ W.made U.tools {A} ∧ C' l ∈ W.made U.tools {A}) ∧
-    Monotone C ∧ Monotone C' ∧ IsZero (C 0).obj ∧ IsZero (C' 0).obj ∧ C n = A ∧ C' n = A' ∧
-    SameGraded (fun x => up j ((U.K i).letter x)) η n (fun l => (U.chart i).sub (W.rows (C l).ι)) fun l => (U.chart i).sub (W.rows (C' l).ι)
-
-end Atlas
 end FormsAsCovers.Labels

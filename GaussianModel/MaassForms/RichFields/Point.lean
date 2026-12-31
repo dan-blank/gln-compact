@@ -190,11 +190,6 @@ theorem map_layer_pow (h : F X) (q : F Q) (q' : F Q') (i : Indep X Q) (i' : Inde
   refine x.eq_of_ge (by in_class) (by rw [← x.map_inf_pow h q i, ← x.map_pow q']; apply x.sup_le <;> in_class) ?_
   rw [rk_layer_pow i i' l, rk_layer_pow (x.indep h q i) (x.indep h q' i') (x.mono q' q l), x.rk_eq h, x.rk_eq q, x.rk_eq q']
 
-theorem map_layer_tens (h : F X) (q : F Y) (q' : F Y') (i : Indep X Y) (i' : Indep X Y') (l : Y' ≤ Y) :
-    x (Y'.right ι ⊔ X.tens Y) = (x Y').right ι ⊔ (x X).tens (x Y) := by
-  refine x.eq_of_ge (by in_class) (by rw [← x.map_tens h q i, ← x.map_right q']; apply x.sup_le <;> in_class) ?_
-  rw [rk_layer_tens i i' l, rk_layer_tens (x.indep h q i) (x.indep h q' i') (x.mono q' q l), x.rk_eq h, x.rk_eq q, x.rk_eq q']
-
 theorem map_sup_inf_pow (h : F X) (h' : F X') (q : F Q) (i : Indep X Q) (i' : Indep X' Q) (l : X' ≤ X) :
     x (X' ⊔ X ⊓ Q.pow ι) = x X' ⊔ x X ⊓ (x Q).pow ι := by
   refine x.eq_of_ge (by in_class) (by rw [← x.map_inf_pow h q i]; apply x.sup_le <;> in_class) ?_
@@ -240,8 +235,6 @@ theorem map_finsetSup {β : Type} {B : β → Ω.Sub Unit} (I : Pairwise fun i j
     x (s.sup B) = s.sup fun i => x (B i) := (x.toPPoint ⊤).map_finsetSup (fun _ => trivial) I s
 theorem map_layer_pow : Indep X Q → Indep X Q' → Q' ≤ Q → x (Q'.pow ι ⊔ X ⊓ Q.pow ι) = (x Q').pow ι ⊔ x X ⊓ (x Q).pow ι :=
   (x.toPPoint ⊤).map_layer_pow trivial trivial trivial
-theorem map_layer_tens : Indep X Y → Indep X Y' → Y' ≤ Y → x (Y'.right ι ⊔ X.tens Y) = (x Y').right ι ⊔ (x X).tens (x Y) :=
-  (x.toPPoint ⊤).map_layer_tens trivial trivial trivial
 theorem map_sup_inf_pow : Indep X Q → Indep X' Q → X' ≤ X → x (X' ⊔ X ⊓ Q.pow ι) = x X' ⊔ x X ⊓ (x Q).pow ι :=
   (x.toPPoint ⊤).map_sup_inf_pow trivial trivial trivial
 theorem map_tens_sup_tens : Indep X Y' → Indep X' Y → Indep X' Y' → X' ≤ X → Y' ≤ Y →

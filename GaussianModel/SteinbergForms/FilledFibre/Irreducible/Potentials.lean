@@ -137,12 +137,4 @@ theorem Orders.potentials : Atom.Potentials ((R.twigs centre).filled V) := by
   exact ⟨congrArg _ e, (d.perm τ).trans_eq (congrArg _ ((neg_neg _).trans (wt x).symm))⟩
 end Levels
 
-variable (L) in
-theorem exists_filled {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (two : 2 ≤ m) (dense : DenseRange L.toSL) (F : Sheets.Fibre P) :
-    ∃ X : Over (L.toG.prod L.toSL).range F, X.filled.Stationary ∧ X.filled.Irreducible ∧ Atom.Potentials X.filled :=
-  have := L.topGroup; have := L.locallyCompact; have := L.second; have : (m + 1).AtLeastTwo := ⟨two.step⟩
-  let ⟨_, _, h⟩ := exists_common two le_rfl L.isOpen_window L.nonempty_window
-  let ⟨X, _, R, _, e⟩ := h.exists_orders Classical.ofNonempty F
-  ⟨⟨X, (R.twigs e).filled _⟩, (R.twigs e).stationary _, R.irreducible e _ dense, R.potentials _ e⟩
-
 end SteinbergForms.Filling.Limit

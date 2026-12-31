@@ -56,13 +56,9 @@ theorem rmul_cols (Y : Matrix _ κ (Adele (Fld n))) (A : Matrix κ μ (Adele (Fl
 theorem rmul_rmul [Fintype μ] (B : Matrix μ ν (Adele (Fld n))) : X *ᶠ A *ᶠ B = X *ᶠ (A * B) := (adele n).rmul_rmul ..
 @[simp] theorem rmul_one [DecidableEq κ] : X *ᶠ (1 : Matrix κ κ _) = X := (adele n).rmul_one X
 @[simp] theorem zero_rmul : (0 : Matrix (Fin n) κ 𝔸) *ᶠ A = 0 := (adele n).zero_rmul A
-theorem add_rmul : (X + X') *ᶠ A = X *ᶠ A + X' *ᶠ A := (adele n).add_rmul ..
-theorem sub_rmul : (X - X') *ᶠ A = X *ᶠ A - X' *ᶠ A := (adele n).sub_rmul ..
-theorem neg_rmul : -X *ᶠ A = -(X *ᶠ A) := (adele n).neg_rmul ..
 theorem rmul_sub : X *ᶠ (A - A') = X *ᶠ A - X *ᶠ A' := (adele n).rmul_sub ..
 theorem rmul_adeleInclusion (A : Matrix κ μ 𝔸) : X *ᶠ A.map (adeleInclusion n) = X * A := (adele n).rmul_lift ..
 theorem rmul_diagonal [DecidableEq κ] (d : κ → _) (i c) : (X *ᶠ diagonal d) i c = (adeleMulMatrix n (d c) * X) i c := scal_eq (n := n) ▸ (adele n).rmul_diagonal ..
-theorem rmul_scalar [DecidableEq κ] (a) : X *ᶠ scalar κ a = adeleMulMatrix n a * X := Matrix.ext (rmul_diagonal X _)
 theorem fst_rmul : (X *ᶠ A).map Prod.fst = (Restriction.arch n).rmul (X.map Prod.fst) (A.map arch) := ((Restriction.hom_arch n).rmul X A).symm
 
 end
@@ -90,11 +86,9 @@ def adelicColumnGL : GA j (Fld n) →* GL (Fin n × Fin j) 𝔸 := (adele n).col
 
 variable (γ : GA j (Fld n))
 
-theorem adelicColumnGL_eq : adelicColumnGL n γ = (adele n).columnGL γ := rfl
 theorem adelicColumnGL_apply (p q) : (adelicColumnGL n γ).1 p q = adeleMulMatrix n (γ⁻¹.1 q.2 p.2) p.1 q.1 := by rw [← scal_eq]; rfl
 theorem inv_adelicColumnGL_apply (p q) : (adelicColumnGL n γ)⁻¹.1 p q = adeleMulMatrix n (γ.1 q.2 p.2) p.1 q.1 := by rw [← map_inv, adelicColumnGL_apply, inv_inv]
 theorem inv_adelicColumnGL_mulVec (x) : (adelicColumnGL n γ)⁻¹.1 *ᵥ x = fun p => (of (fun i c => x (i, c)) *ᶠ γ.1) p.1 p.2 := (adele n).colMat_mulVec γ.1 x
-theorem adelicColumnGL_global (δ : GL (Fin j) (Fld n)) : adelicColumnGL n (global δ) = ratGL ((Restriction.rat n).columnGL δ) := (adele n).hom_rat.columnGL_map δ
 theorem realGL_adelicColumnGL : realGL (adelicColumnGL n γ) = (Restriction.arch n).columnGL (compArch γ) := ((Restriction.hom_arch n).columnGL_map γ).symm
 
 attribute [irreducible] rmul cols adelicColumnGL
@@ -131,11 +125,6 @@ theorem turn_apply (x) : turn γ Ψ x = Ψ.mat (of (fun i c => x (i, c)) *ᶠ γ
 theorem turn_eq : turn γ Ψ = adelicColumnGL n γ • Ψ := ext fun x => congrArg Ψ (inv_adelicColumnGL_mulVec γ x).symm
 theorem turn_turn : turn γ (turn δ Ψ) = turn (γ * δ) Ψ := by simp only [turn_eq, map_mul, mul_smul]
 @[simp] theorem turn_one : turn (1 : GA j (Fld n)) Ψ = Ψ := by rw [turn_eq, map_one, one_smul]
-theorem turn_map (L : E →L[ℝ] E') : turn γ (map L Ψ) = map L (turn γ Ψ) := rfl
-theorem turn_smul {𝕜 : Type} [NormedField 𝕜] [NormedSpace 𝕜 E] [SMulCommClass ℝ 𝕜 E] (c : 𝕜) : turn γ (c • Ψ) = c • turn γ Ψ := rfl
-theorem turn_slide {g} (h : g ∈ linearGL n) : turn γ (slide g 1 Ψ) = slide g 1 (turn γ Ψ) := mat_ext fun X => by simp [mul_rmul h]
-theorem integral_turn : ∫ x, turn γ Ψ x = (detNorm γ ^ frank n)⁻¹ • ∫ x, Ψ x := by rw [turn_eq, integral_act, absDet_adelicColumnGL]
-
 theorem seminorm_turn (k : ℕ) : ∃ C ≥ 0, ∀ Ψ : Test (Fin n × Fin j) E, (turn γ Ψ).seminorm k ≤ C * Ψ.seminorm k :=
   have ⟨_, _, d⟩ := LevelSeminormBound.of_unit (adelicColumnGL n γ)⁻¹
   ⟨_, pow_nonneg (zero_le_one.trans d.one_le) k, fun Ψ => d.le (fun x => by rw [turn_eq, act_apply]) k⟩
@@ -145,9 +134,6 @@ theorem turn_adeleInclusion (γ : GL (Fin j) 𝔸) (Ψ : Test (Fin n × Fin j) E
 
 theorem turn_rat (δ : GL (Fin j) ℚ) (Ψ : Test (Fin n × Fin j) E) : turn (global (.map (algebraMap ℚ (Fld n)) δ)) Ψ = slide 1 (ratGL δ) Ψ :=
   (congrArg (turn · Ψ) (Units.ext (Matrix.ext fun a b => (adeleInclusion_rat n (δ.1 a b)).symm))).trans (turn_adeleInclusion ..)
-
-theorem turn_scalar (a : Idele (Fld n)) (Ψ : Test (Fin n × Fin j) E) : turn (.scalar _ a) Ψ = slide (ideleGL n a) 1 Ψ :=
-  mat_ext fun X => by rw [mat_turn, mat_slide, Units.val_one, Matrix.mul_one, val_ideleGL]; exact congrArg _ (rmul_scalar X a.1)
 
 end Test
 end Grand

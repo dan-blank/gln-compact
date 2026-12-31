@@ -17,7 +17,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n]
 def act (g : GA (frank n) (Fld n)) : Graph.Joint n →+ Graph.Joint n := (DistribSMul.toAddMonoidHom _ (resGL n g)).prodMap (DistribSMul.toAddMonoidHom _ (detGL n g))
 
 @[simp] theorem act_apply (g) (ψ : Graph.Joint n) : act g ψ = (resGL n g • ψ.1, detGL n g • ψ.2) := rfl
-theorem act_one : act (n := n) 1 = .id _ := AddMonoidHom.ext (by simp)
 theorem act_mul (g h : GA (frank n) (Fld n)) : act (g * h) = (act g).comp (act h) := AddMonoidHom.ext (by simp [mul_smul])
 
 variable [NeZero n] {𝓖 𝓖' : Setting L n}
@@ -126,12 +125,5 @@ theorem IsDet.isCovariant (two : 2 ≤ frank n) : (joined 𝓖 𝓗 x y 𝓢 e d
   rw [← AlgHom.comp_apply, ← Chow.map_comp, show (act g).comp (-.inl ..) = (-AddMonoidHom.inl ..).comp (DistribSMul.toAddMonoidHom _ (resGL n g)) from AddMonoidHom.ext (by simp),
     Chow.map_comp, AlgHom.comp_apply, res, res, J.𝓖.num_map two (restrictScalarsGL_mem n g), mul_left_comm] at this
   rwa [mul_right_cancel₀ (mul_ne_zero pos.ne' ne) this]
-
-omit h in
-variable (𝓖 𝓗) in
-theorem _root_.FormsAsCovers.Graph.exists_covariant (two : 2 ≤ frank n) : ∃ J : Joined L n, J.𝓖 = 𝓖 ∧ J.𝓗 = 𝓗 ∧ J.IsCovariant :=
-  have ⟨_, x, y, h⟩ := exists_isDet L n
-  have ⟨_, 𝓢, e, degree⟩ := Graph.JointVariety.exists_stable 𝓖 𝓗 x y
-  ⟨joined 𝓖 𝓗 x y 𝓢 e degree, rfl, rfl, h.isCovariant 𝓢 e degree two⟩
 
 end FormsAsCovers.Powers.Joint

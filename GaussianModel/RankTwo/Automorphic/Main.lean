@@ -34,7 +34,6 @@ theorem riemann_ramanujan_tensors_hasGalois {F : Type} [Field F] [NumberField F]
   exact h f fun i => ⟨g i, normal i, (Finset.dvd_prod_of_mem (fun i => (g i).level) (Finset.mem_univ i)).trans (Ideal.dvd_iff_le.2 le), same i⟩
 
 theorem claims : Claims := fun _ _ _ f => have ⟨h, t, _⟩ := riemann_ramanujan_tensors_hasGalois all fun _ : Fin 1 => f; ⟨(h 0).1, (h 0).2, powers_of_tensors t⟩
-theorem tensors : TensorClaim := fun _ _ _ _ f => (riemann_ramanujan_tensors_hasGalois all f).2.1
 theorem galois : GaloisClaim := fun _ _ _ _ f => (riemann_ramanujan_tensors_hasGalois all f).2.2
 
 end Automorphic

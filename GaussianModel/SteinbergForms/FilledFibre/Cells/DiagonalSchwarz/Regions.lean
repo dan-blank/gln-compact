@@ -64,22 +64,6 @@ theorem Clear.exists_within (h : Clear W Y) : ∃ B ⊇ Y, Clear W B ∧ Fixed B
 theorem slow_log {w : Pt (m + 1) → ℝ≥0} (h : Slow B w) {c} (p : 0 < c) : Slow B fun z => lg (max (w z) c) :=
   h.map (Φ := fun x => lg (max x c)) (Continuous.logb (by fun_prop) fun _ => by positivity)
 
-theorem slow_bound (h : Clear W B) {D} (poles : HasPoles W D) (v : Leaf.Vertex m) (β) : Slow B (v.bound D β) := by
-  have prod {ι : Type} {w : ι → Pt (m + 1) → ℝ≥0} (e : ι →₀ ℝ) (k : ∀ i ∈ e.support, Slow B (w i) ∧ Above B (w i)) : Slow B fun z => e.prod (w · z ^ ·) := by
-    simp only [Finsupp.prod, ← Finset.prod_fn]
-    refine Finset.prod_induction _ (Slow B) (fun _ _ a b => a.map₂ b continuous_mul) (.const 1) fun i m => ?_
-    obtain ⟨s, c, p, l⟩ := k i m
-    exact (s.map (Φ := fun x => max x (c / 2) ^ e i) (continuous_iff_continuousAt.2 fun x =>
-      (NNReal.continuousAt_rpow_const (.inl (by positivity))).comp (f := (max · (c / 2))) (by fun_prop))).congr ((s.gt l (half_lt_self p)).mono fun _ l => by simp [l.le])
-  obtain ⟨c, p, l⟩ := h.2
-  refine (prod D fun i j => ⟨(Slow.finsetSup fun _ _ => (slow_wall h.1 _ _).map (continuous_id.div_const _)).div (slow_wall h.1 _ _)
-    ⟨c, p, (l · · _ (poles.mem i j))⟩, ?_⟩).map₂
-    (prod β fun i _ => ⟨(slow_dist h.1 i.centre).map (continuous_id.max continuous_const), _, negPower_pos _, fun _ _ => le_max_right ..⟩) continuous_mul
-  obtain ⟨⟨R, o, x⟩, e, q, y⟩ := And.intro h.1.tame.base_off.bdd h.1.tame.off
-  have s : Steady {z : Pt (m + 1) | ‖z.base‖ ≤ R ∧ e ≤ ‖Roots.log z.base‖} := ⟨⟨R, o, e, q, fun _ => id⟩, by simp⟩
-  obtain ⟨⟨a, u, A⟩, b, B⟩ := And.intro (above_metric v h.1 i.side) (Runge.exists_wall_le s i.side i.form)
-  exact ⟨a / (b + 1), by positivity, fun z k => div_le_div₀ zero_le (A z k) (p.trans_le (l z k _ (poles.mem i j))) ((B z ⟨x z k, y z k⟩).trans le_self_add)⟩
-
 theorem Shape.tubeAt_congr (h : ‖y - y'‖ ≤ r) : S.tubeAt y z t r = S.tubeAt y' z t r :=
   ext fun _ => and_congr_right' ⟨fun k => by simpa using Local.add_le k h, fun k => by simpa using Local.sub_le k h⟩
 

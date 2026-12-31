@@ -175,15 +175,5 @@ variable {b : ∀ i, Matrix (ι'' i) (ι' i) Qbar} {c : ∀ i, Matrix (ι'' i) (
   (eq : Entries (LocalSize e S (-θ)) fun i => c i - b i * a i)
 include u ha hb eq
 
-theorem mod_eq_comp (k : Entries Adm c) : (F.mod V).op A C c = ((F.loc u).op B C b).comp ((F.loc u).op A B a) := by
-  have hc : Entries (LocalSize e S 0) c := by simpa using (u.weak eq).add (hb.mul ha B.poly)
-  rw [← F.loc_op u A C hc k, Acts.op_comp _ A B C hb ha, ← sub_eq_zero, ← Acts.op_sub _ A C hc (hb.mul ha B.poly), F.loc_eq_zero u A C eq]
-
-theorem range_mod_le (h : Entries Adm b) (k : Entries Adm c) : ((F.mod V).op A C c).range ≤ ((F.mod V).op B C b).range := by
-  rw [F.mod_eq_comp u A B C ha hb eq k, F.loc_op u B C hb h, Lin.Map.range, Lin.Map.image_comp]; exact Lin.Map.image_mono _ le_top
-
-theorem ker_mod_le (h : Entries Adm a) (k : Entries Adm c) : ((F.mod V).op A B a).ker ≤ ((F.mod V).op A C c).ker := by
-  rw [F.mod_eq_comp u A B C ha hb eq k, F.loc_op u A B ha h]; intro; simp +contextual
-
 end Frame
 end RankTwoForms.Planes

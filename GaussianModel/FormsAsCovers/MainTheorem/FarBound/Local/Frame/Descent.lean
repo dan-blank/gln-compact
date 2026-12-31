@@ -117,14 +117,6 @@ def lattices {deg : V → P → ℝ} (c : ∀ v, IsConvex (deg v + D)) : Lattice
 theorem rank_lattices {deg : V → P → ℝ} (c : ∀ v, IsConvex (deg v + D)) (v) : (δ.lattices c).rank v = Rk.real (S.gen (deg v + D)) ⊥ :=
   congrArg ENNReal.toReal ((Rk.closure_left ..).trans (δ.Rk_lat (c v)))
 
-theorem smul_scalar {y : X.self.Fn} {x} (fix : ∀ γ : 𝔖, γ • y = y) (e : S.x y = S.y y) (k : S.ι y = δ.j x) (J) (ξ : δ.U) : ∃ a : Ψ, moveHom J y • ξ = op a • ξ := by
-  obtain ⟨J', off⟩ := exists_avoid ((δ.countable (δ.val ξ)).preimage (even.trans even).injective)
-  have h := δ.y_smul (J := J') (ξ := δ.val ξ) y fun t => off ⟨t, rfl⟩
-  refine ⟨ev (ev (moveHom J' x)), δ.val.injective ?_⟩
-  rw [show ∀ J, moveHom J y = y from fun _ => fix _] at h ⊢
-  simp only [val_op, val_smul, map_ev, moveHom_apply] at h ⊢
-  rwa [map_move _ _ (map_smul δ.j), e, ← k]
-
 theorem smul_basis [Fintype V] {deg : V → P → ℝ} {c : ∀ v, IsConvex (deg v + D)} (b : (δ.lattices c).Basis) {y x} (e : S.x y = S.y y) (k : S.ι y = δ.j x) (p) :
     moveHom b.J y • b.β p = op (ev (ev (moveHom b.J x))) • b.β p := δ.val.injective <| by
   have h := δ.y_smul (ξ := δ.val (b.β p)) y (b.avoid p)

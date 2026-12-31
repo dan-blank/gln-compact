@@ -96,17 +96,6 @@ theorem bary_eq (l : ∫ ω, pair (y ω) (bary μ y) ∂μ ≤ pair b (bary μ y
 theorem mean_bary : (bary μ y).mean = ∫ ω, (y ω).mean ∂μ :=
   le_antisymm (by simpa [integral_neg] using h.le_pair_bary (.const (-1))) (by simpa using h.le_pair_bary (.const 1))
 
-theorem bary_smul (p : 0 ≤ C) : bary μ (fun ω => C • y ω) = C • bary μ y := by
-  apply (h.smul p).bary_eq <;> simp only [pair_smul_left _ _ p, pair_smul_right _ _ p, integral_const_mul, Flag.norm_smul _ p, ← h.norm_bary_sq]
-  exacts [mul_le_mul_of_nonneg_left (h.le_pair_bary _) p, le_of_eq (by ring)]
-
-omit [CompleteSpace α] [IsProbabilityMeasure ν] in
-theorem bary_comp {g : Ω' → Ω} (m : MeasurePreserving g ν μ) : bary ν (fun ω => y (g ω)) = bary μ y := by
-  have e b : ∫ ω, d2 (y ω) b ^ 2 ∂μ = ∫ ω, d2 (y (g ω)) b ^ 2 ∂ν := by
-    have := (h.memLp_d2 (const b)).integrable_sq.1
-    rw [← m.map_eq] at this ⊢; exact integral_map m.aemeasurable this
-  simp only [bary, e]
-
 theorem d2_bary_le_of_lipschitz {z : Ω' → Flag α} (k : Random ν z)
     (l : ∀ g : Flag α → ℝ, g 0 = 0 → (∀ a b, |g a - g b| ≤ d2 a b) → ∫ ω, g (y ω) ∂μ - ∫ ω, g (z ω) ∂ν ≤ C) : d2 (bary μ y) (bary ν z) ≤ C := by
   refine le_trans ?_ (l (fun a => (pair a (bary μ y) - pair a (bary ν z)) / d2 (bary μ y) (bary ν z)) (by simp) fun a b => ?_)
@@ -172,24 +161,5 @@ theorem Random.d2_bary_le_of_le (h : Random μ y) (k : Random μ z) (l : ∀ᵐ 
 
 theorem Random.d2_bary_le_const (h : Random μ y) (l : ∀ᵐ ω ∂μ, d2 (y ω) b ≤ C) : d2 (bary μ y) b ≤ C := by
   simpa using h.d2_bary_le_of_le (.const b) l
-
-theorem Random.height_bary_le {L : Lin} [Ranked L] [Degrees L] [Complete L] {ι : Type} [Finite ι] {y : Ω → Flag (L.Sub ι)} (h : Random μ y) :
-    (bary μ y).height ≤ ∫⁻ ω, (y ω).height ∂μ := h.jensen (lowerSemicontinuous_height.comp Sq.continuous_val) fun _ _ => height_mid_le ..
-
-open ProbabilityTheory in
-theorem d2_bary_interval {y : ℝ → Flag α} (c : ∀ t, Converges y (𝓝 t) (y t)) (b : ∀ t, ‖y t‖ ≤ C) {a : ℝ} (p : 0 < a) (δ : ℝ) :
-    d2 (bary volume[|Icc 0 a] fun t => y (t + δ)) (bary volume[|Icc 0 a] y) ≤ 2 * C * |δ| / a := by
-  have := cond_isProbabilityMeasure_of_finite (μ := volume) (s := Icc 0 a) (by simpa) (by simp)
-  refine (Random.of_le (y := fun t => y (t + δ)) ((continuous_sq c).comp (continuous_add_const δ)).aestronglyMeasurable (memLp_const C)
-    (.of_forall fun _ => b _)).d2_bary_le_of_lipschitz (.of_continuous c (.of_forall b)) fun g z l => ?_
-  have e (F : ℝ → ℝ) : ∫ t, F t ∂volume[|Icc 0 a] = (∫ t in 0..a, F t) / a := by
-    simp [ProbabilityTheory.cond, p.le, integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le, inv_mul_eq_div]
-  have i s t : IntervalIntegrable (fun t => g (y t)) volume s t :=
-    ((LipschitzWith.mk_one (f := fun a : Sq α => g a.1) fun _ _ => l ..).continuous.comp (continuous_sq c)).intervalIntegrable s t
-  have k s : |∫ t in s..s + δ, g (y t)| ≤ C * |δ| := by
-    simpa using intervalIntegral.norm_integral_le_of_norm_le_const (a := s) (b := s + δ) (f := fun t => g (y t))
-      fun t _ => le_trans (by simpa [z] using l (y t) 0) (b t)
-  rw [e, e, ← sub_div, intervalIntegral.integral_comp_add_right fun t => g (y t)]; gcongr
-  linarith [intervalIntegral.integral_interval_sub_interval_comm (i 0 a) (i (0 + δ) (a + δ)) (i _ _), abs_le.1 (k 0), abs_le.1 (k a)]
 
 end GaussianFoundations.Flag

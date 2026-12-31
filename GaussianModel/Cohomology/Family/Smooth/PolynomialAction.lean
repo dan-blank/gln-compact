@@ -65,16 +65,8 @@ structure Lives : Prop where
   mon (m : J →₀ ℕ) : Fixed S (mon E m)
   part (a : ℤ) : Fixed S (inPart E a)
 
-variable (E) in
-theorem eventually_lives [Tame E] : ∀ᶠ S in Site.large, Lives E S := by
-  have s := Tame.countableDualBasis E
-  filter_upwards [s.acts, eventually_countable_forall.2 fun m => eventually_fixed (mon E m) s s,
-    eventually_countable_forall.2 fun a => eventually_fixed (inPart E a) (countableDualBasis ..) s] with S using .mk s
-
 variable (S) in
 def Keeps (u : E ⟶ F) : Prop := Fixed S u.lin
-
-theorem eventually_keeps [Tame E] [Tame F] (u : E ⟶ F) : ∀ᶠ S in Site.large, Keeps S u := eventually_fixed _ (Tame.countableDualBasis E) (Tame.countableDualBasis F)
 
 variable (E) in
 def rmul : Pol R J →+ E →ₗ[R] E := (Finsupp.liftAddHom fun m => .mk' (fun c => mon E m ∘ₗ spect E (j c).1) fun _ _ => by ext; simp).comp

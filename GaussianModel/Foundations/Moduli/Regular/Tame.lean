@@ -14,10 +14,6 @@ def lineEquiv : line ≃ₜ ℝ := ⟨⟨line.pos, line.real, line.real_pos, lin
 
 @[simp] theorem onLine_apply (z) : onLine χ z = χ (line.pos z) := rfl
 @[simp] theorem onLine_zero : onLine 0 = 0 := rfl
-theorem onLine_add : onLine (χ + χ') = onLine χ + onLine χ' := rfl
-theorem onLine_smul : onLine (t • χ) = t • onLine χ := rfl
-theorem onLine_sup : onLine (χ ⊔ χ') = onLine χ ⊔ onLine χ' := rfl
-theorem onLine_inf : onLine (χ ⊓ χ') = onLine χ ⊓ onLine χ' := rfl
 @[simp] theorem onLine_real (φ : line → ℝ) : onLine (fun ξ => φ (line.real ξ)) = φ := rfl
 theorem onLine_shift (τ : ℝ) : onLine (fun ξ => χ (ξ - τ)) = line.shift (line.real τ) (onLine χ) := by ext; simp [Flow.shift, sub_eq_add_neg]
 theorem onLine_adj : onLine (fun ξ => Real.exp (-ξ) * χ (-ξ)) = line.adj (onLine χ) := by ext; simp [adj, Flow.exp, Real.exp_neg]
@@ -26,8 +22,6 @@ theorem integral_onLine (f : line → ℝ) : ∫ z, f z = ∫ ξ, f (line.real �
   line.measurePreserving_pos.integral_comp lineEquiv.measurableEmbedding fun ξ => f (line.real ξ)
 
 theorem mass_onLine : mass (onLine χ) = ∫ ξ, χ ξ := integral_onLine _
-theorem comass_onLine : comass (onLine χ) = ∫ ξ, Real.exp ξ * χ ξ := integral_onLine _
-
 theorem continuous_onLine : Continuous (onLine χ) ↔ Continuous χ := lineEquiv.comp_continuous_iff' (f := χ)
 
 theorem isProfile_onLine : IsProfile (onLine χ) ↔ 0 ≤ χ ∧ Integrable χ ∧ HasCompactSupport χ :=

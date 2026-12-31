@@ -174,7 +174,6 @@ variable {A} {B : Cox n} (f : A.Hom B)
 
 def sum : A.Sum →+* B.Sum := mapRingHom _ f.ring
 @[simp] theorem sum_single (D a) : f.sum (single D a) = single D (f.ring a) := by simp [sum]
-theorem sum_mono [NeZero n] (e) : f.sum (A.scheme.mono e) = B.scheme.mono e := by simp
 theorem sum_mem {s} (h : s ∈ A.form w φ) : f.sum s ∈ B.form w φ := by
   refine Submodule.span_mono ?_ (Submodule.apply_mem_span_image_of_mem_span f.sum.toAddMonoidHom.toRatLinearMap h)
   rintro _ ⟨_, ⟨D, e, a, m, p, d, o, rfl⟩, rfl⟩

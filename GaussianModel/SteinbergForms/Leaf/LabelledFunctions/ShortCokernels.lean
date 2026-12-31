@@ -57,25 +57,6 @@ theorem exists_proj (h : Shrinks x (t * δ)) (p : 0 < t) :
   have := (len_triangle _ _ (ball t) h.2 (x.lattice_within.trans (by simp))).trans (add_le_add h.3 (len_ball_le_lead (Bop.norm_le_one_iff.1 h.1) p.le))
   rw [len_ball_ball p.le, ← r, red.rk_eq] at this; simp at this; unfold Bop.rank; nlinarith
 
-theorem of_proj (h : ‖e‖ ≤ 1) (k : e * e = e) (p : 0 ≤ t) : Shrinks (e + (Bop.power K t).1 * (1 - e)) (t * (1 - e.rank)) := by
-  have tw (y : Bop K) : twist t y.lattice = ((Bop.power K t).1 * y).lattice := by simp [Bop.lattice_mul]
-  have c := ((Bop.on_power (K := K) ∅ t).central e).eq
-  have i := (power (K := K) p).1
-  generalize (Bop.power K t).1 = w at *
-  have add {a b : Bop K} (h : ‖a‖ ≤ 1) (k : ‖b‖ ≤ 1) : ‖a + b‖ ≤ 1 := (IsUltrametricDist.norm_add_le_max ..).trans (max_le h k)
-  have mul {b : Bop K} (k : ‖b‖ ≤ 1) : ‖w * b‖ ≤ 1 := by simpa using norm_mul_le_of_le i k
-  have n : ‖1 - e‖ ≤ 1 := sub_eq_add_neg 1 e ▸ add (by simp) (by simpa)
-  have a : (e + w * (1 - e)) * e = e := by simp [add_mul, mul_assoc, sub_mul, k]
-  have b : (e + w * (1 - e)) * (1 - e) = w * (1 - e) := by rw [mul_one_sub (_ + _), a]; abel
-  have u := add h (mul n)
-  generalize e + w * (1 - e) = x at *
-  have l : twist t (1 - e).lattice ≤ x.lattice := by rw [tw, ← b]; exact Bop.lattice_mul_le x n
-  have m : ball 0 ≤ (1 - e).lattice ⊔ x.lattice := by
-    exact le_of_eq_of_le (by rw [sub_add_cancel, Bop.lattice_one]) ((Bop.lattice_add_le (1 - e) e).trans (sup_le_sup_left (a ▸ Bop.lattice_mul_le x h) _))
-  have v : (1 - e).lattice ⊔ x.lattice ≲ x.lattice := sup_within_iff.2 ⟨⟨t, l⟩, le_rfl.within⟩
-  refine ⟨u, m.trans_within v, (len_mono_left m _ v).trans ?_⟩
-  rw [len_sup, ← Bop.rank_one_sub k]; simpa [Bop.rank, -map_sub] using len_le_mul_rk p l
-
 end Shrinks
 
 end SteinbergForms.Leaf

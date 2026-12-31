@@ -57,9 +57,6 @@ theorem position_dilation [NeZero n] : position (dilation n t * h) = position h 
   rw [dilation, position_join]
   simp [stretch, mul_div_cancel₀, NeZero.ne n, neg_add_eq_sub]
 
-theorem framed_mono {Q'} (f : Framed S Q h) (l : Q ≤ Q') : Framed S Q' h :=
-  ⟨fun i j => (f.1 i j).imp l.trans' l.trans', f.2.imp fun _ d => ⟨d.1, d.2.1.trans l, d.2.2⟩⟩
-
 theorem framed_dilation [NeZero n] (f : Framed S Q h) (t) : Framed S (Real.exp |t| * Q) (dilation n t * h) := by
   have e : (dilation n t * h)⁻¹ = dilation n (-t) * h⁻¹ := by rw [(commute_dilation t h).eq, _root_.mul_inv_rev, dilation_inv]
   have le (t : ℝ) {y : ℝ} (l : |y| ≤ Q) : |Real.exp (t / n) * y| ≤ Real.exp |t| * Q := by

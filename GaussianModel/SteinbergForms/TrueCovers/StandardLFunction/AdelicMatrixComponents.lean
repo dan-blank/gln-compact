@@ -15,8 +15,6 @@ variable [Rank] {v w : Place F} {S : Finset (Place F)}
 
 theorem norm_trace_le {a} (h : a ∈ whole n v) : ‖a.trace‖ ≤ 1 := mem_integers.1 (sum_mem fun i _ => h i i)
 
-theorem isOpen_whole : IsOpen (whole n v : Set (Matrix (Fin n) (Fin n) (v.adicCompletion F))) := IsOpen.matrix (Valued.isOpen_valuationSubring _)
-
 variable (v) in
 def mat : AdelicMatrices →+* Matrix (Fin n) (Fin n) (v.adicCompletion F) := (ev v).mapMatrix
 

@@ -35,21 +35,9 @@ theorem trunc_smul (a : Nef α) (t : 0 ≤ τ) (p : 0 < c) (Y) : 𝓕.trunc (c �
   le_antisymm ((inv_mul_le_iff₀ p).1 (mul_trunc_le (a.smul p.le) (by positivity) (by positivity) (by simp [p.ne']) (by simp [p.ne']) Y))
     (mul_trunc_le a t p.le (.refl _) le_rfl Y)
 
-theorem trunc_le_add_gap (a : Nef α) (t : 0 ≤ τ) (X Y) : 𝓕.trunc α τ Y ≤ 𝓕.trunc α τ X + τ * 𝓕.gap X Y :=
-  sub_le_iff_le_add.1 <| le_trunc fun Z z => by linarith [z.trunc_le a t Y, mul_le_mul_of_nonneg_left (gap_triangle (𝓕 := 𝓕) Z X Y) t]
-
-theorem trunc_le_add (a : Nef α) (t : 0 ≤ τ) (l : τ ≤ τ') (Y) : 𝓕.trunc α τ' Y ≤ 𝓕.trunc α τ Y + (τ' - τ) :=
-  sub_le_iff_le_add.1 <| le_trunc fun Z z => by nlinarith [z.trunc_le a (t.trans l) Y, gap_le_one (𝓕 := 𝓕) Z Y]
-
 theorem Subsheaf.slack_nonneg (y : 𝓕.Subsheaf Y) (a : Nef α) (t : 0 ≤ τ) : 0 ≤ 𝓕.slack α Y τ := by simpa [slack] using y.trunc_le a t Y
 
-theorem slack_le (a : Nef α) (t : 0 ≤ τ) (Y) : 𝓕.slack α Y τ ≤ 𝓕.dot α (𝓕.chern Y) := sub_le_self _ (trunc_nonneg a t Y)
-
 theorem slack_anti (a : Nef α) (t : 0 ≤ τ) (l : τ ≤ τ') (Y) : 𝓕.slack α Y τ' ≤ 𝓕.slack α Y τ := sub_le_sub_left (trunc_mono a t l Y) _
-
-theorem Subsheaf.dot_le_slack (x : 𝓕.Subsheaf X) (a : Nef α) (t : 0 ≤ τ) (Y) :
-    𝓕.dot α (𝓕.chern Y) ≤ 𝓕.dot α (𝓕.chern X) + τ * 𝓕.gap X Y + 𝓕.slack α Y τ := by
-  rw [slack]; linarith [x.trunc_le a t Y]
 
 theorem Nef.total_le_div (b : Nef β) (p : 0 < c) (ample : c • 𝓕.rulings ≼ α) : 𝓕.dot 𝓕.rulings β ≤ 𝓕.dot α β / c :=
   (le_div_iff₀' p).2 (by simpa [dot_comm β] using ample b)
@@ -99,24 +87,12 @@ theorem Subsheaf.slack_arbitrarily_small (y : 𝓕.Subsheaf Y) : Tendsto (𝓕.s
 
 end
 
-theorem Subsheaf.slack_eq_zero (x : 𝓕.Subsheaf X) (a : Nef α) (t : 0 ≤ τ) (h : 𝓕.dot α (𝓕.chern X) + τ * 𝓕.gap X Y = 𝓕.trunc α τ Y) :
-    𝓕.slack α X τ = 0 := le_antisymm (by rw [slack]; linarith [trunc_le_add_gap a t X Y]) (x.slack_nonneg a t)
-
 theorem dot_ruling_succ (i : Fin 2) (ξ : 𝓕.Cl) : 𝓕.dot (𝓕.ruling (i + 1)) ξ = 𝓕.degree i ξ := by
   rw [dot_ruling, show i + 1 + 1 = i by revert i; decide]
 
 theorem Subsheaf.tilt_le_gap (x : 𝓕.Subsheaf X) (y : ∀ᶠ n in 𝓕.𝒰, 𝓕.field n (Y n)) (i) (t : 0 ≤ τ) :
     𝓕.corank Y * 𝓕.tilt (quot Y) i τ ≤ 𝓕.degree i (𝓕.chern X) + τ * 𝓕.gap X Y := by
   grw [tilt_quot_le x.field y i t, x.tilt_le i t]
-
-theorem Subsheaf.slack_ruling_le (y : 𝓕.Subsheaf Y) (i) (t : 0 ≤ τ) :
-    𝓕.slack (𝓕.ruling i) Y τ ≤ 𝓕.degree (i + 1) (𝓕.chern Y) - 𝓕.corank Y * 𝓕.tilt (quot Y) (i + 1) τ := by
-  rw [slack, dot_ruling]
-  exact sub_le_sub_left (le_trunc fun X x => dot_ruling (𝓕 := 𝓕) .. ▸ x.tilt_le_gap y.field _ t) _
-
-theorem Subsheaf.slack_arbitrarily_small_ruling (y : 𝓕.Subsheaf Y) (i) : Tendsto (𝓕.slack (𝓕.ruling i) Y) atTop (𝓝 0) :=
-  squeeze_zero' ((eventually_ge_atTop 0).mono fun _ => y.slack_nonneg (by simp)) ((eventually_ge_atTop 0).mono fun _ => y.slack_ruling_le i)
-    (by simpa using (y.tendsto_tilt (i + 1)).const_sub (𝓕.degree (i + 1) (𝓕.chern Y)))
 
 theorem Subsheaf.slack_le_tail (y : 𝓕.Subsheaf Y) (t : 0 ≤ τ) : 𝓕.slack 𝓕.rulings Y (2 * τ) ≤ 𝓕.corank Y * 𝓕.tail (quot Y) τ := by
   refine sub_le_comm.1 (le_trunc fun X x => ?_)

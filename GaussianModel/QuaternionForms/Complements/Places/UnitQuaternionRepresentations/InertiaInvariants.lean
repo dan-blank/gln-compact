@@ -21,44 +21,6 @@ omit [TopologicalSpace G] in
 theorem trace_withSpin (u n g) : (withSpin π u n g).trace ℂ _ = (π g).trace ℂ V * spinChar n (u g) :=
   (LinearMap.trace_tensorProduct' ..).trans (congrArg _ (trace_spin n _))
 
-omit [TopologicalSpace G] in
-theorem finrank_fixed_le {u : G →* S3} {N : Subgroup G} (l : circle ≤ N.map u) (n : ℕ) :
-    finrank ℂ (Representation.invariants ((withSpin π u n).comp N.subtype)) ≤ finrank ℂ V := by
-  obtain ⟨τ, m, e⟩ := l ⟨.exp 1, rfl⟩
-  have inj : Function.Injective fun k : ℤ => (Circle.exp 1).1 ^ k := fun a b e => by
-    obtain ⟨k, e⟩ := Circle.exp_eq_exp.1 (show Circle.exp (a * 1) = .exp (b * 1) by simp only [Circle.exp_intCast_mul]; exact Circle.ext e)
-    by_contra n
-    exact (irrational_pi.intCast_mul (m := k * 2) (by rintro h; simp_all)).ne_int (a - b) (by push_cast; linarith)
-  generalize Circle.exp 1 = z at e inj
-  let C := equivFinsuppOfBasisRight (M := V) (weights n)
-  have diag (y k) : (weights n).repr (spin n (ofCircle z) y) k = z.1 ^ (n - 2 * k.1 : ℤ) * (weights n).repr y k := congr($((weights n).ext
-    (f₁ := (weights n).coord k ∘ₗ spin n (ofCircle z)) (f₂ := z.1 ^ (n - 2 * k.1 : ℤ) • (weights n).coord k) fun i => by
-      by_cases h : i = k <;> simp [spin_weights, h]) y)
-  have act (x k) : C (withSpin π u n τ x) k = z.1 ^ (n - 2 * k.1 : ℤ) • π τ (C x k) := by
-    induction x with
-    | tmul x y => simp [C, withSpin, e, diag, mul_smul]
-    | add x y a b => simp [a, b]
-  refine LinearMap.finrank_le_finrank_of_injective (f := (∑ k, Finsupp.lapply k ∘ₗ C.toLinearMap) ∘ₗ Submodule.subtype _)
-    ((injective_iff_map_eq_zero _).2 fun x h => Subtype.ext (C.map_eq_zero_iff.1 (Finsupp.ext fun k => ?_)))
-  refine (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero _).1 ((End.eigenspaces_iSupIndep (π τ)).comp (f := fun k : Fin (n + 1) => (z.1 ^ (n - 2 * k.1 : ℤ))⁻¹)
-    fun a b e => by have := inj (inv_injective e); omega) .univ (C x) (fun k _ => ?_) (by simpa using h) k (by simp)
-  exact End.mem_eigenspace_iff.2 ((eq_inv_smul_iff₀ (zpow_ne_zero _ z.coe_ne_zero)).2 ((act x k).symm.trans (congrArg (C · k) (x.2 ⟨τ, m⟩))))
-
-omit [TopologicalSpace G] [FiniteDimensional ℂ V] in
-open Classical in
-theorem finrank_diagonal {ι : Type} [Fintype ι] (b : Basis ι ℂ V) {c : ι → G → ℂ} (e : ∀ i g, π g (b i) = c i g • b i) :
-    finrank ℂ π.invariants = Finset.card {i | ∀ g, c i g = 1} := by
-  rw [← Fintype.card_subtype, ← finrank_span_eq_card (b.linearIndependent.comp (Subtype.val (p := fun i => ∀ g, c i g = 1)) Subtype.val_injective)]
-  refine congrArg (fun U : Submodule ℂ V => finrank ℂ U) (le_antisymm (fun x m => ?_) (Submodule.span_le.2 (Set.range_subset_iff.2 fun i g => by simp [e, i.2])))
-  rw [Set.range_comp, b.mem_span_image]
-  refine fun i n => ⟨⟨i, fun g => mul_left_injective₀ (Finsupp.mem_support_iff.1 n) ?_⟩, rfl⟩
-  simpa [m g] using congr($(b.ext (f₁ := c i g • b.coord i) (f₂ := b.coord i ∘ₗ π g) fun k => by by_cases h : k = i <;> simp [e, h]) x)
-
-omit [TopologicalSpace G] [FiniteDimensional ℂ V] in
-theorem finrank_toInvariants (N : Subgroup G) [N.Normal] : finrank ℂ (π.toInvariants N).invariants = finrank ℂ π.invariants :=
-  LinearEquiv.finrank_eq ⟨⟨⟨fun x => ⟨x.1.1, fun g => congrArg Subtype.val (x.2 g)⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩,
-    fun x => ⟨⟨x.1, fun g => x.2 g⟩, fun g => Subtype.ext (x.2 g)⟩, fun _ => rfl, fun _ => rfl⟩
-
 variable [MeasurableSpace G] [Scaled G]
 
 theorem exists_eq_exp_mul_pos (ψ : G →* Circle) (c : Continuous ψ) (t : ∀ σ, pos σ = 0 → ψ σ = 1) : ∃ β, ∀ σ, ψ σ = .exp (β * pos σ) := by
@@ -91,9 +53,5 @@ theorem exists_waves (u : IsUnitaryRep π) (t : ∀ σ, pos σ = 0 → ∀ x, π
       show inner ℂ y (π σ x) = 0 by rw [← u.inner σ⁻¹, π.inv_self_apply, m _ (st _ k)]) n
   obtain ⟨β, f⟩ := exists_eq_exp_mul_pos (ψ.comp (QuotientGroup.mk' _)) (c.comp continuous_quot_mk) fun σ z => (congrArg ψ ((QuotientGroup.eq_one_iff σ).2 z)).trans ψ.map_one
   exact ne (inner_self_eq_zero.1 (m x (Submodule.subset_span ⟨β, fun σ => (e σ).trans (by rw [show ψ σ = _ from f σ]; simp)⟩)))
-
-theorem exists_waves_fixed (u : IsUnitaryRep π) : ∃ (b : Basis (Fin (finrank ℂ (Representation.invariants (π.comp (inertia G).subtype)))) ℂ _) (β : _ → ℝ),
-    ∀ i σ, π.toInvariants (inertia G) σ (b i) = exp (β i * pos σ * I) • b i :=
-  exists_waves (unitary_sub u) fun σ z x => Subtype.ext (x.2 ⟨σ, z⟩)
 
 end QuaternionForms.Text.Spins

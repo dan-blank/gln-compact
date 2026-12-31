@@ -34,8 +34,6 @@ theorem spread_le {U : (J →₀ ℕ) → Submodule R V} (b : N ≤ U 0) (h : �
 @[simp] theorem spread_zero : spread z N 0 = N := le_antisymm
   (iSup₂_le fun l e => by cases l <;> simp_all) (le_iSup₂_of_le [] rfl (by simp))
 
-theorem spread_mono (l : N ≤ M) : spread z N c ≤ spread z M c := iSup₂_mono fun _ _ => Submodule.map_mono l
-
 theorem smul_mem_spread (m : s ∈ spread z N c) (j k) : z j k • s ∈ spread z N (c + .single j 1) := by
   refine (iSup₂_le ?_ : spread z N c ≤ (spread z N (c + .single j 1)).comap (DistribSMul.toLinearMap R V (z j k))) m
   rintro l rfl _ ⟨s, m, rfl⟩

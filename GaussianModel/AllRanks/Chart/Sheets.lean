@@ -224,15 +224,6 @@ theorem time_le (h : U'.IsSheet U) (c) : U'.time c ≤ U.time c := by
     exact mul_le_mul_of_nonneg_right (sub_le_sub (h.enter_leave ⟨m, s⟩).2 (h.enter_leave ⟨m, s⟩).1) (U.box.nonneg _)
   · exact (h.E_eq m s _).le
 
-theorem E_le (h : U'.IsSheet U) {F : Coord n → ℝ} (p : ∀ x ∈ U.box, 0 ≤ F x) (c) : U'.E F c ≤ U.E F c := by
-  by_cases m : c ∈ U'.patch
-  swap
-  · exact (U'.E_of_notMem m _).trans_le (U.E_nonneg p c)
-  rcases c.z_nonneg.eq_or_lt' with s | s
-  · rw [U.E_sharp s, U'.E_sharp s, h.g_eq m]
-    exact mul_le_mul_of_nonneg_right (h.time_le c) (p _ (h.isSharp ⟨m, s⟩).point_mem)
-  · exact (h.E_eq m s _).le
-
 end IsSheet
 
 variable (U N')

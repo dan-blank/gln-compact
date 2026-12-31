@@ -18,11 +18,6 @@ theorem compressed_of {X E e : Ser F} (i : e * e = e) (h : e ⫫ z) (k : e ⫫ X
   refine (norm_sum_le_of_le _ fun j _ => le_of_eq_of_le ?_ (rank_mul_le_mid (A j) ((X - E) * e) (B j))).trans (by simp)
   simp [← mul_assoc, mul_sub, sub_mul, (a j).2.commute.eq]
 
-theorem Compressed.rk_le {X E : Ser F} (h : Compressed X E z n ε) (r : ℝ) : Ser.rk r X ≤ n * Ser.rk r E + ε := by
-  obtain ⟨A, B, v, l⟩ := h
-  refine (rk_le_add_rank ..).trans (add_le_add ((rk_sum_le ..).trans ?_) l)
-  exact (Finset.sum_le_sum fun i _ => (rk_mul_val (a := r) (v i).2.2.2).trans (rk_val_mul (b := r) (v i).2.2.1)).trans (by simp)
-
 theorem mem_of_compressed {X : Ser F} {w : Label (Ser F) W} {S : AddSubgroup (Ser F)} (cl : IsClosed (S : Set (Ser F)))
     (k : ∀ A A', A ⫫ z → A' ⫫ z → A ∈ Val 0 → A' ∈ Val 0 → ∀ B, A * w B * A' ∈ S) (h : ∀ ε > 0, ∃ n B, Compressed X (w B) z n ε) : X ∈ S :=
   cl.closure_subset <| Metric.mem_closure_iff.2 fun ε p => by

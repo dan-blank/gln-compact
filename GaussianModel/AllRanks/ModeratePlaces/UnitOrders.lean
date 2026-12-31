@@ -134,12 +134,6 @@ theorem order_pow (x : IsBoundedSelfAgreeing h 𝒰 X) (m : ℕ) : ∀ᵐ x ∂S
   | zero => simpa using S.order_one
   | succ m e => filter_upwards [e, S.order_mul (x.pow m) x] with x e f; simp [pow_succ, e, f, add_mul]
 
-theorem order_inv (x : IsBoundedSelfAgreeing h 𝒰 X) : ∀ᵐ x ∂S.μ, S.order (fun i => (X i)⁻¹) x = -S.order X x := by
-  have z : IsBoundedSelfAgreeing h 𝒰 fun i => matrixClass (X i).rep := by simpa
-  filter_upwards [S.ae_within_rep x, S.ae_inverse z.bounded,
-    S.ae_within (a := (fun i => (X i).rep)⁻¹) x.inv (fun i => Auto.inv_mem (x.over i)) (by simpa using x.inv.agree)] with x p q w
-  rw [← w.mean_pure, q.2.val_eq, p.inverse.mean_pure]
-
 theorem lintegral_order_le {M : ℝ≥0∞} (x : IsBoundedSelfAgreeing h 𝒰 X) (w : ∀ b, (h b).matrixSizes.Within 𝒰 X s)
     (m : ∀ f, USize h 𝒰 (Lin.Map.graph f) s 0 → ∫⁻ x, pole ((S.place x).val f) ∂S.μ ≤ M) : ∫⁻ x, ‖S.order X x‖ₑ ∂S.μ ≤ 2 * M := by
   have u : USize h 𝒰 (ultralimitAuto 𝒰 fun i => (X i).rep).graph s 0 := .of_within x.over (by simpa)

@@ -91,9 +91,6 @@ protected theorem atTop_le_cocompact : Posn.atTop ≤ cocompact Posn := Posn.coc
 protected theorem atBot_le_cocompact : Posn.atBot ≤ cocompact Posn := Posn.cocompact_eq ▸ le_sup_left
 instance : (cocompact Posn).NeBot := neBot_of_le Posn.atTop_le_cocompact
 instance : (cocompact Posn).IsCountablyGenerated := Posn.cocompact_eq ▸ inferInstance
-theorem tendsto_abs_cocompact : Tendsto (fun t : Posn => |t.1|) (cocompact Posn) atTop :=
-  cocompact_eq_comap ▸ (tendsto_norm_cocompact_atTop (E := ℝ)).comp tendsto_comap
-
 theorem tendsto_add_atTop (t : Posn) : Tendsto (· + t) Posn.atTop Posn.atTop := Posn.tendsto_atTop.2 (tendsto_atTop_add_const_right _ _ tendsto_fst_atTop)
 theorem tendsto_add_atBot (t : Posn) : Tendsto (· + t) Posn.atBot Posn.atBot := Posn.tendsto_atBot.2 (tendsto_atBot_add_const_right _ _ tendsto_fst_atBot)
 theorem tendsto_add_cocompact (t : Posn) : Tendsto (· + t) (cocompact Posn) (cocompact Posn) := (Homeomorph.addRight t).map_cocompact.le
@@ -114,7 +111,6 @@ theorem volOf_nonneg (n : 0 ≤ a) : 0 ≤ volOf a := by unfold volOf fillOf; po
 theorem volOf_le_mul (n : 0 ≤ a) : volOf a ≤ a * min 1 a ^ datum.d := mul_le_of_le_one_right (by positivity) <| by
   grw [fillOf, min_le_left, Nat.cast_sub rayNum_pos]; simp
 theorem volOf_le (n : 0 ≤ a) : volOf a ≤ a := (volOf_le_mul n).trans (mul_le_of_le_one_right n (pow_le_one₀ (by positivity) (min_le_left ..)))
-theorem volOf_le_pow (n : 0 ≤ a) : volOf a ≤ a ^ (datum.d + 1) := by grw [volOf_le_mul n, min_le_right, pow_succ']
 theorem volOf_lt (n : 0 ≤ a) (l : a < b) : volOf a < volOf b := by
   have := n.trans_lt l; have := rayNum_pos
   simp only [volOf, fillOf, mul_assoc]; exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos l (by gcongr) n (by positivity)
@@ -184,8 +180,6 @@ def turnVol (b : ℝ) : ℝ := min 1 b ^ datum.d * if b ≤ 2⁻¹ then (rayNum 
 theorem turnVol_pos (p : 0 < b) : 0 < turnVol b := by have := rayNum_pos; unfold turnVol; positivity
 theorem turnVol_of_one_le (l : 1 ≤ b) : turnVol b = 1 := by simp [turnVol, l, show ¬b ≤ 2⁻¹ by linarith]
 @[simp] theorem turnVol_two : turnVol 2 = 1 := turnVol_of_one_le one_le_two
-theorem mul_turnVol (l : a ≤ 2⁻¹) : a * turnVol a = volOf a := by rw [volOf_of_le_half l, turnVol, ite_eq_left l, min_eq_right (by linarith)]; ring
-
 theorem mem_positionBox : σ ∈ positionBox ξ a b ↔ ξ.1 < σ.1 ∧ σ.1 < ξ.1 + a ∧ dist σ.2 ξ.2 < b / 2 := and_assoc
 theorem isOpen_positionBox : IsOpen (positionBox ξ a b) := isOpen_Ioo.prod isOpen_ball
 theorem positionBox_eq : positionBox ξ a b = positionBoxOfClasses ξ a b (if b ≤ 2⁻¹ then {ξ.2.2} else .univ) := by
@@ -237,8 +231,6 @@ theorem dist_lt_of_mem_boxAt (m : σ ∈ boxAt ξ ℓ) : dist σ ξ < sideOf ℓ
   replace m := boxAt_subset_positionBox m
   simp only [mem_positionBox, Prod.dist_eq (x := σ), Real.dist_eq, max_lt_iff, abs_lt] at *; grind
 theorem norm_lt_of_mem_boxAt (m : σ ∈ boxAt ξ ℓ) : ‖σ - ξ‖ < sideOf ℓ := dist_eq_norm σ ξ ▸ dist_lt_of_mem_boxAt m
-theorem dist_lt_sideOf (m : σ ∈ boxAt ξ ℓ) (m' : σ' ∈ boxAt ξ ℓ) : dist σ σ' < sideOf ℓ := by
-  linarith [dist_triangle_right σ σ' (ξ + (sideOf ℓ / 2, 0)), mem_ball.1 (boxAt_subset_ball m), mem_ball.1 (boxAt_subset_ball m')]
 theorem cls_eq_of_mem_boxAt (m : σ ∈ boxAt ξ ℓ) (l : sideOf ℓ ≤ 2⁻¹) : σ.2.2 = ξ.2.2 := PositionAngleClass.cls_eq (by linarith [m.2.1])
 theorem boxAt_subset_closedBall : boxAt ξ ℓ ⊆ closedBall ξ (sideOf ℓ) := fun _ m => (dist_lt_of_mem_boxAt m).le
 theorem _root_.Continuous.integrableOn_boxAt {E : Type*} [NormedAddCommGroup E] {f : Posn → E} (c : Continuous f) : IntegrableOn f (boxAt ξ ℓ) :=

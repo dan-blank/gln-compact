@@ -81,11 +81,4 @@ theorem mem_change {x} (m : x ∈ X) : (fun i η => φ (x i η)) ∈ change B φ
   refine eq_of_spread (local_change ψ (local_change φ h)) (local_change _ h) ?_
   rw [span_change ψ (local_change φ h) (span_change φ h e), span_change _ h e, Set.image_image]; rfl
 
-theorem exists_coordinates (X : (lin F B).Sub ι) : ∃ T : Set F, T.Finite ∧ ∀ φ ψ : F →+* D, T.EqOn φ ψ → change B φ X = change B ψ X := by
-  obtain ⟨S, h⟩ := exists_local X
-  obtain ⟨s, e⟩ := IsNoetherian.noetherian ((mod X).comap (spread S))
-  refine ⟨_, s.finite_toSet.biUnion fun v _ => Set.finite_range v, fun φ ψ k => eq_of_spread (local_change φ h) (local_change ψ h) ?_⟩
-  rw [span_change φ h e.symm, span_change ψ h e.symm]
-  exact congrArg _ (Set.image_congr fun v m => funext fun p => k (Set.mem_biUnion m ⟨p, rfl⟩))
-
 end GaussianFoundations.Nullstellensatz.Ordinary

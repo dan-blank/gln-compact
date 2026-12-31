@@ -76,28 +76,6 @@ theorem len_twice {σ : Equiv.Perm Site} (d : Disjoint S (σ '' S)) (m : Lies S 
     all_goals first | sites | within
   · rw [← gens_sup_sub, ← e]; exact (gens_le_fibreRank _ _).trans (by rw [fibreRank_sup_sub (twist u M) a]; simp)
 
-theorem len_le_of_section {R : K.Mod Unit} (l : Lies S Λ) (o : On S c) (z : Lies Sᶜ Z) (n : Lies Sᶜ N) (o' : On Sᶜ a) (b : Λ ≲ ball 0) (b' : Z ≲ ball 0)
-    (y : Y ≤ Λ * Z) (y' : Y ≤ Λ * N ⊔ R) (r : R ≤ Λ * (Z ⊔ N)) (p : 0 ≤ s) :
-    len Y (twist s (Λ * Z) ⊔ sub c) ≤ len R (twist s (Λ * (Z ⊔ N)) ⊔ sub (c ⊔ a)) +
-      exc (span Λ) c * (s * rk (span Z) - len (Z ⊔ N) (N ⊔ twist s (Z ⊔ N) ⊔ sub a)) := by
-  have e : N ⊔ twist s (Z ⊔ N) = N ⊔ twist s Z := by have := twist_le N p; rw [Hom.map_sup]; order
-  have h₁ := len_mul_values (T := Sᶜ) (Z := Λ) (X := Z) (Y := twist s Z) (a := c) (κ := ⊥) (by simpa) (by simpa) z (by sites) (by sites) b (by within)
-  have h₂ := len_mul_values (T := Sᶜ) (Z := Λ) (X := Z) (Y := N ⊔ twist s Z) (a := c) (by simpa) (by simpa) z (by sites) o' b (by within)
-  simp [len_twist_self Z p] at h₁
-  rw [mul_sup_eq, mul_twist] at h₂
-  rw [mul_sup_eq] at r ⊢
-  rw [e, len_sup_of_le (W := N) (le_sup_left.trans le_sup_left), mul_sub, ← h₁, ← h₂]
-  clear h₁ h₂ e
-  generalize Λ * Z = U at *
-  generalize Λ * N = V at *
-  have k : twist s U ⊔ sub c ≤ V ⊔ twist s U ⊔ sub (c ⊔ a) := sup_le_sup le_sup_right (sub.mono le_sup_left)
-  rw [len_eq_of_le_right Y k, len_eq_of_le_right U k, add_sub_cancel_left]
-  refine add_le_add ?_ (len_mono_left (inf_le_inf_right _ y) _)
-  refine (len_mono_left y' _ (by within)).trans ?_
-  rw [sup_comm V R, len_sup_of_le (le_sup_left.trans le_sup_left)]
-  refine len_mono_right _ ?_
-  have := twist_le V p; rw [Hom.map_sup]; order
-
 theorem exists_cancel (k : S.Countable) (l : Lies S Λ) (z : Lies Sᶜ Z) (n : Z ≠ ⊥) (b : Λ ≲ ball 0) (b' : Z ≲ ball 0) (y : Y ≤ Λ * Z) :
     ∃ Y' ≤ Λ, ∀ s c, 0 ≤ s → On S c → rk (span Z) * len Y' (twist s Λ ⊔ sub c) = len Y (twist s (Λ * Z) ⊔ sub c) ∧
       rk (span Z) * len Λ (Y' ⊔ twist s Λ ⊔ sub c) = len (Λ * Z) (Y ⊔ twist s (Λ * Z) ⊔ sub c) := by

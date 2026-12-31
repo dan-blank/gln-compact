@@ -28,10 +28,6 @@ theorem IsModular.constTerm_upper {E : Type} [NormedAddCommGroup E] [NormedSpace
 theorem IsModular.lintegralConstantTerm_ofRow (i : IsModular P) (d : g.det = 1) : lintegralConstantTerm P (ofRow (g.1 1)) = lintegralConstantTerm P g := by
   rw [← i.lintegralConstantTerm_upper, upper_unipotentPart d]
 
-theorem IsModular.constTerm_ofRow {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : GA F → E} (i : IsModular H) (d : g.det = 1) :
-    constTerm H (ofRow (g.1 1)) = constTerm H g := by
-  rw [← i.constTerm_upper, upper_unipotentPart d]
-
 @[fun_prop] theorem measurable_lintegralConstantTerm (m : Measurable P) : Measurable (lintegralConstantTerm P) :=
   .lintegral_prod_right' (f := fun z : GA F × Adele F => P (upperRightHom z.2 * z.1)) (by fun_prop)
 

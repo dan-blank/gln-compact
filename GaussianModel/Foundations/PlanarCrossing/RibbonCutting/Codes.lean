@@ -104,9 +104,4 @@ lemma forall_decode (P : ℕ → Prop) :
     (∀ x ∈ decode W Q a, P x) ↔ ∀ i < Q, IsCode W Q a ∧ i < fld W a 0 → P (fld W a (i + 1)) := by
   simp only [mem_decode]; grind
 
-lemma exists_decode (P : ℕ → Prop) :
-    (∃ x ∈ decode W Q a, P x) ↔ ∃ i < Q, (IsCode W Q a ∧ i < fld W a 0) ∧ P (fld W a (i + 1)) := by
-  simp only [mem_decode]
-  exact ⟨fun ⟨_, ⟨i, a, b, e⟩, c⟩ => ⟨i, a, b, e ▸ c⟩, fun ⟨i, a, b, c⟩ => ⟨_, ⟨i, a, b, rfl⟩, c⟩⟩
-
 end GaussianFoundations.Seed.Narrow

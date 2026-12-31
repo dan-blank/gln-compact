@@ -13,8 +13,6 @@ def box : Set LogLeg := Icc 0 2 ×ˢ Metric.closedBall 0 4⁻¹
 theorem mem_box {ξ : LogLeg} : ξ ∈ box ↔ ξ.1 ∈ Icc 0 2 ∧ ‖ξ.2‖ ≤ 4⁻¹ := by simp [box]
 theorem isCompact_box : IsCompact box := isCompact_Icc.prod (isCompact_closedBall ..)
 @[simp, measurability] theorem measurableSet_box : MeasurableSet box := isCompact_box.isClosed.measurableSet
-theorem norm_le_of_mem_box {ξ} (m : ξ ∈ box) : ‖ξ‖ ≤ 2 := max_le ((abs_of_nonneg m.1.1).trans_le m.1.2) ((mem_box.1 m).2.trans (by norm_num))
-
 theorem cls_eq_zero {u : LegTurn} (l : ‖u‖ < 1) : u.2 = 0 := funext fun i =>
   Int.abs_lt_one_iff.1 ((Int.cast_lt (R := ℝ)).1 (by simpa [Int.norm_eq_abs] using ((norm_le_pi_norm u.2 i).trans (norm_snd_le u)).trans_lt l))
 theorem cls_of_mem_box {ξ} (m : ξ ∈ box) : ξ.2.2 = 0 := cls_eq_zero ((mem_box.1 m).2.trans_lt (by norm_num))
@@ -24,9 +22,6 @@ def turnSize : ℝ := max 1 ‖RayClass.lift‖
 theorem norm_le_turnSize {u : Fin datum.d → ℝ} (l : ‖u‖ ≤ 1) (c : RayClass) : ‖(u, c.lift)‖ ≤ turnSize := max_le_max l (norm_le_pi_norm RayClass.lift c)
 
 theorem cls_eq_lift (p : RayPrime) : p.cls = p.frob.2.2.lift := congr($(p.lift_frob).2.2).symm
-
-theorem norm_turn_le (p : RayPrime) : ‖p.leg.log.2‖ ≤ turnSize := le_of_eq_of_le (by rw [← cls_eq_lift p]) <| norm_le_turnSize (u := p.leg.log.2.1)
-  ((pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => (abs_le.2 (Ico_subset_Icc_self (datum.turn_mem p.out i))).trans (by norm_num)) p.frob.2.2
 
 instance : MeasureSpace Cls := ⟨.count⟩
 instance : (volume : Measure Cls).IsAddHaarMeasure :=
@@ -70,8 +65,6 @@ theorem Sampling.window_mono {t} {S S' : Set (PrimePlace L)} (l : t ≤ P) (u : 
 namespace ArithmeticSynthesis
 
 theorem window_le_one (l : ℓ ≤ 1) : window Θ.primes ℓ s ≤ window Θ.primes 1 s := fun _ => Sampling.window_mono Θ le_rfl (by simpa) fun _ m _ => m
-
-theorem legs_le_one (l : ℓ ≤ 1) : legs Θ ℓ s ≤ legs Θ 1 s := Measure.restrict_mono le_rfl (Measure.prod_mono le_rfl (window_le_one l))
 
 theorem legs_le (T : Set LogLeg) (S : Set (PrimePlace L)) :
     legs Θ ℓ s {y | y.1 - y.2.1.leg.log ∈ T ∧ y.2 ∈ S} ≤ volume (box ∩ T) * window Θ.primes ℓ s S := by

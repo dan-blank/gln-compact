@@ -93,15 +93,9 @@ theorem tendsto_lenTo (h : LawTo l a x) (s : ℝ) : Tendsto (fun i => lenTo s (a
 
 theorem len_le_liminf (h : LawTo l a x) : len x ≤ liminf (fun i => len (a i)) l := h.lintegral_le (f := (1 - ·)) (by fun_prop) _
 
-theorem pole_le_liminf (h : LawTo l a x) : pole x ≤ liminf (fun i => pole (a i)) l := h.lintegral_le continuous_id _
-
 theorem tendsto_pole (h : LawTo l a x) (k : ∀ᶠ i in l, s ≤ v (a i)) : Tendsto (fun i => pole (a i)) l (𝓝 (pole x)) :=
   h.tendsto_lintegral (s := s) (s' := 0) continuous_id (fun _ m => m.2) measurableSet_Iio <|
     k.mono fun i k r p q => (rks_eq_zero_of_le k (by grind)).le
-
-theorem tendsto_len (h : LawTo l a x) (k : ∀ᶠ i in l, rks s (a i) = 1) : Tendsto (fun i => len (a i)) l (𝓝 (len x)) :=
-  h.tendsto_lintegral (s := 0) (s' := s) (f := (1 - ·)) (by fun_prop) (by grind) measurableSet_Ioi <|
-    k.mono fun i k r p q => sub_nonpos.2 (k ▸ rks_mono _ (by grind))
 
 theorem tendsto_rank (h : LawTo l a x) (k : ∀ᶠ i in l, rks s (a i) = ‖a i‖) : Tendsto (fun i => ‖a i‖) l (𝓝 ‖x‖) :=
   tendsto_order.2 ⟨fun _ => h.eventually_lt_rank, fun _ p => ((h.lt ((rks_le_rank s x).trans_lt p)).and k).mono (by grind)⟩
@@ -136,9 +130,6 @@ theorem le_v_iff (h : LawTo l a x) : s ≤ v x ↔ ∀ r < s, Tendsto (fun i => 
 theorem le_v (h : LawTo l a x) {e : EReal} (k : ∀ᶠ i in l, e ≤ v (a i)) : e ≤ v x :=
   Limit.ereal_le fun _ p => h.le_v_iff.2 fun _ q => tendsto_nhds_of_eventually_eq (k.mono fun _ k => rks_eq_zero_of_le (p.trans k) q)
 
-theorem le_v_of_forall (h : LawTo l a x) (k : ∀ r < s, ∀ᶠ i in l, r ≤ v (a i)) : s ≤ v x :=
-  le_v_of_forall_lt fun r p => h.le_v (k r p)
-
 theorem eq_zero_iff (h : LawTo l a x) : x = 0 ↔ ∀ s, Tendsto (fun i => rks s (a i)) l (𝓝 0) :=
   ⟨fun e s => h.le_v_iff.1 (by simp [e]) s (lt_add_one s), fun k => eq_zero_of_forall_le_v fun _ => h.le_v_iff.2 fun r _ => k r⟩
 
@@ -147,12 +138,6 @@ theorem rank_le (h : LawTo l a x) (k : ∀ᶠ i in l, ‖a i‖ ≤ r) : ‖x‖
 
 theorem len_le (h : LawTo l a x) {C : ℝ≥0∞} (k : ∀ᶠ i in l, len (a i) ≤ C) : len x ≤ C :=
   h.len_le_liminf.trans (liminf_le_of_frequently_le' k.frequently)
-
-theorem pole_le (h : LawTo l a x) {C : ℝ≥0∞} (k : ∀ᶠ i in l, pole (a i) ≤ C) : pole x ≤ C :=
-  h.pole_le_liminf.trans (liminf_le_of_frequently_le' k.frequently)
-
-theorem v_nonneg_of_pole (h : LawTo l a x) (k : Tendsto (fun i => pole (a i)) l (𝓝 0)) : 0 ≤ v x :=
-  pole_eq_zero.1 (nonpos_iff_eq_zero.1 (h.pole_le_liminf.trans k.liminf_eq.le))
 
 theorem isUnit_iff (h : LawTo l a x) : IsUnit x ↔ ∀ r < 1, ∃ s, ∀ᶠ i in l, r < rks s (a i) := by
   rw [isUnit_iff_rank]

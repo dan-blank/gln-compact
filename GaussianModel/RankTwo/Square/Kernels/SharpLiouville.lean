@@ -15,7 +15,6 @@ theorem excTo_add_le (l : X' ≤ X) (Y v a) : excessUpToDepth X (X' ⊔ Y) v a +
 def colength (X Y : L.Sub ι) : L.Place → ℝ := locLen (sheaf X ⊔ sheaf Y)
 
 @[simp] theorem colength_nonneg (X Y : L.Sub ι) (v) : 0 ≤ colength X Y v := locLen_nonneg ..
-theorem colength_comm (X Y : L.Sub ι) : colength X Y = colength Y X := congrArg locLen (sup_comm ..)
 @[fun_prop] theorem measurable_colength (X Y : L.Sub ι) : Measurable (colength X Y) := measurable_locLen _
 @[fun_prop] theorem integrable_colength (X Y : L.Sub ι) : Integrable (colength X Y) := integrable_locLen _
 

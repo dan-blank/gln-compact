@@ -135,20 +135,6 @@ theorem exists_between (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) (t : S.Tame M)
     dsimp only
     grw [h.2, add_div, mul_div_cancel_right₀ _ this.ne']
 
-open Classical in
-theorem proposition_16_2_6 (v : V3 S.limit) (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) :
-    Tendsto (fun η => S.hull (fun k => N k * (F k).cube (S.u k * η)) Λ) (𝓝[>] 0) (𝓝 (S.limit.hull (glue N) Λ)) := by
-  refine tendsto_order.2 ⟨fun b lt => eventually_mem_nhdsWithin.mono fun η p => ?_, fun b lt => ?_⟩
-  · obtain ⟨O, -, h⟩ := exists_between (M := 1) F x l ⟨0, by simp⟩ p (half_pos (sub_pos.2 lt))
-    linarith [h.2, (O.isPad (a := fun _ => η) fun _ => p).hull_le x l]
-  rw [← hullOver_univ x l, ← (S.boxes F).stable_eq _ x l] at lt
-  obtain ⟨X, r, h⟩ := Boxes.exists_rational_eventually_of_absorbs (((S.boxes F).tendsto_stable _ x l).eventually_lt_const lt)
-  obtain ⟨M, t, c, -⟩ := exists_tame v r
-  filter_upwards [(((continuous_mul_const (2 : ℝ)).tendsto' 0 0 (by simp)).eventually h).filter_mono nhdsWithin_le_nhds, eventually_mem_nhdsWithin] with η h p
-  have p : 0 < η * 2 := mul_pos p two_pos
-  obtain ⟨O, o, le, -⟩ := exists_between F x l t p one_pos
-  simpa using le.trans_lt (by simpa using h p O (o.covers c r.over))
-
 theorem tendsto_hullAt_limit (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) (p : 0 < η) :
     Tendsto (fun k => (S.term k).hullAt (N k) (fun _ => S.u k * η) (Λ * S.u k ^ card ι) / S.u k ^ card ι) S.𝒱 (𝓝 (S.limit.hullAt (glue N) (fun _ => η) Λ)) := by
   refine (tendsto_limit ((over_limit.1 x).mono fun k x => ?_)).1 (Volume.tendsto_term_hull x (fun _ => p) l)
@@ -162,13 +148,6 @@ theorem le_hull_limit (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) : S.hull N Λ �
   refine ge_of_tendsto ((tendsto_hullAt x l).comp ((continuous_pi fun _ : ι => continuous_id).continuousWithinAt.tendsto_nhdsWithin (x := (0 : ℝ)) (s := .Ioi 0)
     fun _ p _ => p)) (eventually_mem_nhdsWithin.mono fun η p => le_of_tendsto_of_tendsto (tendsto_hull x l) (tendsto_hullAt_limit x l p) ?_)
   exact (over_limit.1 x).mono fun k x => div_le_div_of_nonneg_right (hull_le_hullAt x (fun _ => mul_pos (S.pos k) p) (S.mul_pow_card_nonneg_for_price k l)) (pow_pos (S.pos k) _).le
-
-theorem tendsto_hull_limit (x : S.limit.Over (glue N)) (l : 0 ≤ Λ) :
-    Tendsto (fun η => S.hull (fun k => N k * (F k).cube (S.u k * η)) Λ) (𝓝[>] 0) (𝓝 (S.limit.hull (glue N) Λ)) := by
-  refine tendsto_order.2 ⟨fun b lt => eventually_mem_nhdsWithin.mono fun η p => lt.trans_le (hull_limit_le F x l p), fun b lt => ?_⟩
-  obtain ⟨δ, d, h⟩ := hull_mul_le x l (half_pos (sub_pos.2 lt))
-  filter_upwards [Ioc_mem_nhdsGT d] with η p
-  exact ((le_hull_limit (over_cube F x η) l).trans (h _ ((S.boxes F).rational_cube p.1.le) fun i => ((S.boxes F).deg_cube p.1.le i).trans_le p.2)).trans_lt (by linarith)
 
 end Sequence
 

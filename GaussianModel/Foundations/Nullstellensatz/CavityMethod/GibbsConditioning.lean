@@ -63,9 +63,6 @@ theorem IsCut.meanOn (h : IsCut y X z) (Z : α) : z.meanOn Z = y.meanOn (X ⊓ Z
 
 theorem IsCut.mean (h : IsCut y X z) : z.mean = y.meanOn X := by simpa using h.meanOn ⊤
 
-theorem IsCut.isIn (h : IsCut y X z) {P : α → Prop} (p : IsLat P) (m : y.In P) (x : P X) : z.In P := fun t =>
-  (le_or_gt t 0).elim (fun l => h.mass.top l ▸ p.top) fun l => h.eq l ▸ p.inf (m t) x
-
 def split (X X' Z : α) : α := Z ⊓ X ⊔ Z ⊓ X'
 
 omit [BoundedOrder α] [RankLattice α] in

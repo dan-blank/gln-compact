@@ -13,16 +13,6 @@ variable [Datum] {σ : Scale} {U : σ → Type} [∀ i, Fintype (U i)] [∀ i, D
 
 namespace IsTame
 
-theorem passes (h : IsTame R S c) (R' : Chart U) (d : Disjoint R.sites R'.sites) (d' : Disjoint S R'.sites) {ρ n : ℕ} {z : Fin n → P} {q s}
-    (p : Passes ρ z q s) : ‖∑ a, ordOp K (R.tens R' d) (q a) * c (z a) * ordOp K (R.tens R' d) (s a)‖ ≤ 1 := by
-  simp only [mul_assoc]
-  refine h.spanned R' d z ρ (Λ := fun i => {v | ∀ f ∈ Integral ⊥ (region P ρ), ‖∑ a, (q a i * jetMul (σ.N i) (z a) f ⊗ₖ 1) *ᵥ v a‖ ≤ 1}) d'
-    (.of_forall fun i f m v k g m' => ?_) (.of_ordinary p.right (p.norm_le.mono fun i k w f m => ?_)) _ q (fun a _ => p.left a)
-    (.of_forall fun i v k => by simpa using k 1 (one_mem _))
-  · simpa only [mulVec_mulVec, Matrix.mul_assoc, ← mul_kronecker_mul, Matrix.mul_one, Pi.mul_def, jetMul_mul m'.1 m.1] using k _ (mul_mem m' m)
-  · refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun u => le_of_eq_of_le ?_ (k f m u w)
-    rw [Matrix.sum_apply, Finset.sum_apply]; rfl
-
 theorem of_passes (one : ordOp K R (fun _ => 1) = 1) (o : ∀ z, (c z).On (S ∪ R.sites))
     (h : ∀ {U : σ → Type} [∀ i, Fintype (U i)] [∀ i, DecidableEq (U i)] (R' : Chart U) (d : Disjoint R.sites R'.sites) {ρ n : ℕ} (z : Fin n → P) (q s),
       Disjoint S R'.sites → (∀ a, z a ∈ region P ρ) → Passes ρ z q s →
@@ -53,21 +43,6 @@ theorem of_passes (one : ordOp K R (fun _ => 1) = 1) (o : ∀ z, (c z).On (S ∪
     grw [kroneckerMap_apply, norm_mul, norm_jetMul_integral int (m a), Entries.norm_le (𝕜 := 𝕜) .one, mul_one, b']
   · have := (norm_le_pi_norm _ u).trans (t _ (l g (Integral_anti (region_mono big) int) v m))
     simp only [mulVec_mulVec] at this; rwa [Finset.sum_apply, ← A.sum_coe_sort] at this
-
-theorem apply (h : IsTame R S c) (z : α → P) (ρ : ℕ) {Λ : ∀ i, Set (α → Jet P (σ.N i) → Cl)} {s : α → Bop K}
-    (l : ∀ᶠ i in σ.𝒰, ∀ f ∈ Integral ⊥ (region P ρ), ∀ v ∈ Λ i, (fun a => jetMul (σ.N i) (z a) f *ᵥ v a) ∈ Λ i) (k : Spanned R Λ s) :
-    Spanned R Λ fun a => c (z a) * s a := fun A q o t => by
-  have d : Disjoint R.sites (Chart.unit σ).sites := by simp
-  have e {n} (q : Matrix (Jet P n) (Jet P n) Cl) (v : _ × Unit → Cl) : q ⊗ₖ 1 *ᵥ v = fun p : _ × Unit => (q *ᵥ fun u => v (u, ())) p.1 := by
-    ext; simp [mulVec, dotProduct, Fintype.sum_prod_type]
-  replace k := (k.mono (Λ' := fun i => insert 0 (Λ i)) (by simp)).tens _ d
-  have := flip (h.spanned _ d z ρ (by simp)) k (l.mono fun i l f m v k w => ?_) A
-    (fun a i => q a i ⊗ₖ 1) (fun a m => (o a m).kronecker .one) (t.mono fun i t v k => ?_)
-  · rwa [Finset.sum_congr rfl fun a m => by rw [ordOp_kronecker_one ordMap_unit d (o a m)]] at this
-  · simp only [e]; exact (k ()).imp (fun z => funext fun a => by simp [congrFun z a, ← Pi.zero_def]) (l f m _)
-  · obtain z | k := k ()
-    · simp [e, congrFun z, ← Pi.zero_def]
-    · exact (pi_norm_le_iff_of_nonneg zero_le_one).2 fun u => by simpa [e] using (norm_le_pi_norm _ u.1).trans (t _ k)
 
 theorem const {x : Bop K} (d : Disjoint S R.sites) (o : x.On S) (n : ‖x‖ ≤ 1) : IsTame R S fun _ => x :=
   ⟨by sites, fun _ _ _ _ _ _ _ _ _ k => k.mul_left n (by sites)⟩
@@ -141,10 +116,6 @@ variable {Γ : Type} [Group Γ] [MulAction Γ P] {H : Type} [MulAction Γ H] [Me
   move_cut γ z _ m := by simpa using congr(g • $(L.move_cut γ z m))
   move_mul γ δ z := by simpa using congr(g • $(L.move_mul γ δ z))
   tame γ := by simpa using (L.tame γ).perm g
-
-theorem exists_copy (c : S.Countable) : ∃ g, Disjoint S (L.copy g).sites ∧ Disjoint S (L.copy g).chart.sites := by
-  obtain ⟨g, -, d⟩ := exists_perm_disjoint Set.countable_empty (L.countable.union L.chart.sites.countable_toSet) c (by simp)
-  exact ⟨g, by simpa [Set.image_union] using d⟩
 
 end Labelling
 end SteinbergRankThree

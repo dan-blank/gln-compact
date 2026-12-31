@@ -29,9 +29,6 @@ theorem continuous_transform {p : Local} {Φ} (h : p.IsTest Φ) : Continuous (tr
   continuous_of_dominated (fun _ => (h.continuous.mul (c.comp (by fun_prop))).aestronglyMeasurable) (by simp)
     (h.continuous.integrable_of_hasCompactSupport h.compact).norm (.of_forall fun _ => (c.comp (by fun_prop)).const_mul _)
 
-theorem locallyConstant {v Φ} (h : (prime v).IsTest Φ) : IsLocallyConstant Φ := by
-  simpa [comp_def] using IsLocallyConstant.comp_continuous h.smooth Alg.coords.continuous
-
 theorem exists_period {v Φ} (h : (prime v).IsTest Φ) : ∃ r > 0, ∀ x u, ‖Alg.coords u‖ < r → Φ (x + u) = Φ x := by
   obtain ⟨r, p, k⟩ := lebesgue_number_lemma_of_metric (h.compact.image Alg.coords.continuous) (fun z => IsLocallyConstant.isOpen_fiber h.smooth z)
     fun _ _ => mem_iUnion.2 ⟨_, rfl⟩

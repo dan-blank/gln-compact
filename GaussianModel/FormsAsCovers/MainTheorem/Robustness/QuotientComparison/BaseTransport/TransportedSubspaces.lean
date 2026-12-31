@@ -109,12 +109,6 @@ theorem leak_eventually_rank_map_act_le (big : X.IsBig H) (tw : Termwise (.id _)
     (leak.eventually_le_const (((Rk.map_le ..).trans (h.takes _ mem).le).trans_lt δ0))).exists
   exact (bad q).2 ⟨_, mτ q, _, mσ q, k⟩
 
-omit has cv in
-theorem keeps (tw : Termwise (.id _) R W) {s} (m : s ∈ Y.all.sec ↑(b - a)) (base : Y.fn s ∈ S) : Rk (U.map (Mx.lin (R.act a b s))) V = 0 := by
-  have := h.takes (Y.seq fun _ => s) ⟨_, ⟨nearby_sec (.of_forall fun _ => m), fun _ => base⟩, rfl⟩
-  obtain ⟨u, rfl⟩ := exists_img h.fg.1
-  rw [image, act_seq tw fun _ => m, grow_img, map_img] at this
-  rwa [map_img, ← Rk_grow (fg_img _) h.fg.2, grow_img, Matrix.map_mul]
 end Carries
 
 end FormsAsCovers.Summit.Robustness.Along

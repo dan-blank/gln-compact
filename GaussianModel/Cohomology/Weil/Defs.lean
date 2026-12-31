@@ -23,9 +23,6 @@ instance (Φ : Map X X) : X.Homog Φ.fixIdeal := X.homog_span <| by
 
 def Map.fixed (Φ : Map X X) : Set X.Point := X.zeros Φ.fixIdeal
 
-theorem Map.mem_fixed {Φ : Map X X} {x : X.Point} : x ∈ Φ.fixed ↔ ∀ g, ∀ a ∈ X.deg g, ∀ b ∈ X.deg g, a * Φ.ring b - b * Φ.ring a ∈ x.ideal :=
-  Ideal.span_le.trans ⟨fun h g a ha b hb => h ⟨g, a, ha, b, hb, rfl⟩, fun h _ ⟨g, a, ha, b, hb, e⟩ => e ▸ h g a ha b hb⟩
-
 variable {F : Type} [Field F] [Fintype F] (X₀ : Variety F)
 
 @[simps] def qPowerFrobenius : Map X₀ X₀ where

@@ -120,8 +120,4 @@ theorem eventually_H_eq_bot {h' : X.G} (hh : X.Polarises h) (hh' : X.Ample h') (
   filter_upwards [B.eventually_all.2 fun b _ => hh'.eventually_H_eq_bot (M := X.O) .of_finite (a - b)] with n z M hM
   exact H M hM _ fun b hb => sub_add_eq_add_sub a b (n • h') ▸ z b hb
 
-theorem exists_H_eq_bot (hh : X.Polarises h) (g a : X.G) :
-    ∃ r : ℕ, ∀ M : X.Mod, M.Regular h g → ∀ n ≥ r, ∀ i, (M.H (i + 1)).deg (a + n • h) = ⊥ :=
-  (eventually_atTop.1 (eventually_H_eq_bot hh hh.ample g a)).imp fun _ H M hM n hn => H n hn M hM
-
 end RamanujanBound.Variety.Mod

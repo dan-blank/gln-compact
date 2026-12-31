@@ -131,11 +131,4 @@ theorem exists_group {G : Set (GL (Fin n) 𝔸)} (sub : G ⊆ special n) (count 
   obtain ⟨x, i, k⟩ := dense'.exists_mem_open (l.isCell.isOpen.preimage (continuous_const_mul g⁻¹)) ⟨g, by simp⟩
   exact ⟨⟨x, a₅ ⟨x, i, rfl⟩⟩, k⟩
 
-theorem exists_ready {G : Set (GL (Fin n) 𝔸)} {T : Set (Grand.Test (Fin n) ℝ)} {A : Set (Op (Sht (matrices L) n))} (sub : G ⊆ special n) (g : G.Countable)
-    (t : T.Countable) (a : A.Countable) : ∃ c : Ready L n, G ⊆ c.𝔾 ∧ T ⊆ c.V ∧ A ⊆ c.A := by
-  obtain ⟨𝔾, _, le, all, h⟩ := exists_group L sub g
-  obtain ⟨𝓖, suits, -⟩ := exists_suits (L := L) Blur.Bridge.two_le (le.trans special_le) ∅ Set.countable_empty
-  obtain ⟨c, e, -, k⟩ := h 𝓖 suits t a
-  exact ⟨c, e ▸ all, k⟩
-
 end FormsAsCovers.Summit.Robustness.Polytopes

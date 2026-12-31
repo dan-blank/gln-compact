@@ -88,14 +88,6 @@ theorem Pencil.Gentle.fib_lo (t : P.Gentle σ) (j θ E) : σ.mass (P.fib j (σ.l
   rw [low, σ.mass_iso ((ext_cone (P.x j _)).below₃ (σ.below_lo θ E) u).loIso, low_eq_zero (b.shift (θ := θ + π / 12) (-1)) _ le_rfl] at l
   grw [l, low_le, zero_add]
 
-theorem Pencil.vert_fib (j E) : P.vert σ (P.fib j E) = 0 :=
-  le_antisymm ((P.vert_le σ (j + 1) _).trans (σ.mass_zero ((tri_cone _).isIso_left.1 (P.far (by simp) E))).le) ((P.isSemi σ).nonneg _)
-
-theorem Pencil.Gentle.vert_lo_fib (t : P.Gentle σ) (j θ E) : P.vert σ (σ.lo θ (P.fib j E)) ≤ 0 := by
-  have := P.far (i := j + 1) (j := j) (by simp) E
-  have i : IsIso (σ.loMap θ (P.x (j + 1) (P.fib j E))) := (σ.loFunctor θ).map_isIso _
-  simpa [σ.mass_zero ((tri_cone _).isIso_left.1 i)] using (P.vert_le σ _ _).trans (t.fib_lo (j + 1) θ (P.fib j E))
-
 variable (P σ) in
 structure IsGauge (g : D → ℝ) (w q c : ℝ) : Prop extends IsSemi g where
   one_le : 1 ≤ c

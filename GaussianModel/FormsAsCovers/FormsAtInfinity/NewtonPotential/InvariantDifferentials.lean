@@ -142,9 +142,6 @@ def invs (n : ℕ) : Subalgebra ℂ (Coef n) where
   algebraMap_mem' c e := by
     rw [mul_congr (k := algebraMap ℂ _ (tw e c)) (by simp), AlgHom.commutes]; exact algebraMap_mem _ _
 
-lemma mem_invariants_congr {h k : Coef n} (a : k ∈ invs n) (c : ∀ x ∈ dom n, h x = k x) : h ∈ invs n := fun e => by
-  rw [mul_congr (k := k.bar e) fun x hx => by simp [c x hx]]; exact a e
-
 lemma bar_mem {h : Coef n} (a : h ∈ invs n) : h.bar e ∈ invs n := fun e' => by
   rw [mul_congr (k := h.bar (e' != e)) (by simp)]; exact a _
 

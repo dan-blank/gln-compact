@@ -64,10 +64,6 @@ theorem ideal_le_D {ρ} (w : IsWeight ρ) {t} (l : ∀ᶠ i in σ.𝒰, ∀ g z,
 
 variable (e : J → Edge ι) {α : J → Profile 𝔾} {s t : J → ℝ}
 
-theorem ideal_weight_le (j) {α : Profile 𝔾} : (∀ u, 0 < α u → u ∈ (e j).U ∧ α u ≤ t j) → T.source.sub (T.ideal (weight e t)) ≤ (e j).D T α :=
-  (e j).ideal_le_D T (isWeight_weight e t) (.of_forall fun _ _ _ =>
-    (prod_le_prod_of_subset_of_le_one (subset_univ {j}) fun _ _ _ => pow_le_one' (graphGap_le_one ..) _).trans (by simp))
-
 structure IsFan : Prop where
   injective : Injective fun j => (e j).b
   ne (j k) : (e j).b ≠ (e k).a
@@ -151,48 +147,6 @@ theorem _root_.SteinbergRankThree.Lam.DisjointFramings.iInf_ideal_le (T : Disjoi
   refine a.mono fun _ => le.mono fun i h g _ z _ => ?_
   obtain ⟨k, h⟩ := h g z
   grw [l k (mem_univ k), h, (pow_left_mono _).map_max]
-
-theorem Above.le_ideal (h : Above T e α s) (col : J → κ) (f : ∀ k, IsFan fun j : {j // col j = k} => e j) {p : κ → ℝ} (o : ∀ k, 0 ≤ p k) (one : ∑ k, p k = 1)
-    (pos : ∀ j, 0 ≤ t j) (l : ∀ j, t j < s j * p (col j)) (wide : ∀ a, graphCostWidth * ∑ j, t j < (T a).w) :
-    T.source.space ⊓ ⨅ j, (e j).D T (α j) ≤ T.source.sub (T.ideal (weight e t)) := by
-  classical
-  have this (j) : Tendsto (fun u : ℝ => ⌈t j / u⌉₊ * (u * (1 + u))) (𝓝[>] 0) (𝓝 (t j)) := by
-    convert ((tendsto_nat_ceil_mul_div_atTop (pos j)).comp tendsto_inv_nhdsGT_zero).mul ((tendsto_id.const_add 1).mono_left nhdsWithin_le_nhds) using 2
-      <;> simp [div_eq_mul_inv, mul_assoc]
-  choose x b l using fun j => ((tendsto_id.mul_const _).eventually_const_lt (l j)).exists_lt
-  obtain ⟨u, (q : 0 < u), l, wide⟩ := (eventually_mem_nhdsWithin.and ((eventually_all.2 fun j => (this j).eventually_lt_const (l j)).and
-    (eventually_all.2 fun a => ((tendsto_finsetSum _ fun j _ => this j).const_mul _).eventually_le_const (wide a)))).exists
-  have lt : u < u * (1 + u) := by nlinarith
-  generalize u * (1 + u) = v at *
-  have c : Ideals.IsNefAfterTwistsCost σ (graphCostWidth * ∑ j, ⌈t j / u⌉₊) fun g z => ∏ j, (e j).gap g z ^ ⌈t j / u⌉₊ :=
-    ⟨fun _ _ => prod_le_one fun _ _ => pow_le_one' (graphGap_le_one ..) _, by simp, by
-      simpa only [mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, pow_mul] using IsNef.prod (s := univ) fun j _ => (e j).isNef.pow ⌈t j / u⌉₊⟩
-  refine le_trans ?_ ((T.source.sub_mono (T.iInf_ideal_le (fun k => isWeight_weight (J := {j // col j = k}) (e ·) (x ·)) c q.le lt
-    (by simpa [mul_assoc, sum_mul] using wide) ?_)).trans (Ideals.ideal_mono ?_))
-  · rw [T.source.sub_sections_inf, ← inf_univ_eq_iInf (α := κ)]
-    refine inf_induction (p := (_ ≤ T.source.sub ·)) (by simp) (fun _ a _ b => (le_inf a b).trans (T.source.sub_inf ..).ge) fun k _ => ?_
-    refine (inf_le_inf_left _ (le_iInf_comp _ Subtype.val)).trans (le_ideal_of_isFan ⟨(h.sparse ·), (h.le ·), fun a => (h.wide a).trans_le' ?_⟩ (f k) (b ·))
-    rw [← Fintype.sum_fiberwise col]; gcongr _ * ?_
-    exact single_le_sum (f := fun k => ∑ j : {j // col j = k}, (α j).peak) (fun _ _ => sum_nonneg fun _ _ => Divisor.peak_nonneg _) (mem_univ k)
-  · have this (j) : ∀ᶠ i : σ in σ.𝒰, (⌈t j / u⌉₊ * expo v i : ℕ) ≤ expo (x j) i * p (col j) := by
-      have v := q.trans lt
-      filter_upwards [((tendsto_exponent_div v.le).const_mul _).eventually_lt ((tendsto_exponent_div (pos_of_mul_pos_left ((l j).trans_le' (by positivity)) (o _)).le).mul_const _)
-        (l j)] with i l
-      contrapose! l; push_cast at l; grw [← mul_div_assoc, div_mul_eq_mul_div, id, l]
-    filter_upwards [eventually_all.2 this] with i l g z
-    simpa only [pow_mul, prod_pow, weight] using exists_prod_pow_le col (fun j => graphGap_le_one (e j).a (e j).b (e j).U g z) o one l
-  filter_upwards [eventually_all.2 fun j => scaledExponent_mono ((div_le_iff₀ q).1 (Nat.le_ceil (t j / u))), eventually_all.2 fun j => eventually_exponent_nat_mul ⌈t j / u⌉₊ u] with i a b g z
-  simp only [← prod_pow, ← pow_mul, ← b]
-  exact prod_le_prod fun j _ => pow_le_pow_right_of_le_one' (graphGap_le_one ..) (a j)
-
-theorem Above.le_ideal_mul {e' : J' → Edge ι} {α' s' t'} (h : Above T (Sum.elim e e') (Sum.elim α α') (Sum.elim s s')) (f : IsFan e) {x : ℝ} (o : 0 ≤ x)
-    (one : Fintype.card J' * x ≤ 1) (l : ∀ j, t j ∈ Set.Ico 0 (s j * (1 - Fintype.card J' * x))) (l' : ∀ j, t' j ∈ Set.Ico 0 (s' j * x))
-    (wide : ∀ a, graphCostWidth * (∑ j, t j + ∑ j, t' j) < (T a).w) :
-    T.source.space ⊓ ((⨅ j, (e j).D T (α j)) ⊓ ⨅ j, (e' j).D T (α' j)) ≤ T.source.sub (T.ideal (weight e t * weight e' t')) := by
-  refine le_trans (by simp [iInf_sum]) ((h.le_ideal (t := Sum.elim t t') Sum.getRight? (fun k => ⟨?_, ?_⟩) (p := (·.elim (1 - Fintype.card J' * x) fun _ => x))
-    (Option.rec (sub_nonneg.2 one) fun _ => o) (by simp) (Sum.rec (l · |>.1) (l' · |>.1)) (Sum.rec (l · |>.2) (l' · |>.2)) (by simpa)).trans
-      (Ideals.ideal_mono (by simp [weight]))) <;> rintro ⟨j | j, rfl⟩ ⟨k | k, ⟨⟩⟩
-  exacts [fun e => by cases f.injective e; rfl, fun _ => rfl, f.ne j k, (e' j).ne.symm]
 
 end Edge
 

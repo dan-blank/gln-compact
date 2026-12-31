@@ -45,12 +45,6 @@ theorem exists_cycle (o : V.IsCoherentSupportedIn (X.pointsOfDimLT (m + 1))) :
   · convert add_mem p q using 1
     rw [(isAdditive_ord R).exact f g (.of_finite (Set.subset_univ _)) i e s]; simp; abel
 
-variable (R) in
-theorem exists_divisor {z : X.Point} {s : X.Form} (n : s.val ∉ z.ideal) : ∃ N : X.Mod, N.IsCoherentSupportedIn (X.pointsOfDimLT z.dim) ∧ ord R N = ord R z.sheaf - ord R (z.sheaf.twist (-s.deg)) := by
-  refine ⟨Jacobian.divisor z s, Jacobian.on_quot fun y h => ?_, Jacobian.divisor_eq ((isAdditive_ord R).mono (Set.subset_univ _)) n⟩
-  rw [mem_zeros, sup_le_iff, Ideal.span_singleton_le_iff_mem] at h
-  exact Point.dim_lt (lt_of_le_of_ne (show z ≤ y from h.2) fun e => n (e ▸ h.1))
-
 theorem exists_push (f : Map X Y) [f.Linear] (z : X.Point) (e : (f.pt z).dim = z.dim) :
     ∃ r > (0 : ℕ), push f (ord R z.sheaf) - r • ord R (f.pt z).sheaf ∈ below Y R z.dim := by
   have c := z.over.on.1
@@ -103,13 +97,6 @@ theorem lead_below (h : κ ∈ below W.var R m) : Lead γ m κ 0 := by
 variable {γ} in
 theorem Lead.of_sub (h : Lead γ m κ a) (l : κ' - κ ∈ below W.var R m) : Lead γ m κ' a := by simpa [Lead, smul_sub] using h.add (lead_below γ l)
 
-theorem exists_lead_ord {N : W.var.Mod} (o : N.IsCoherentSupportedIn (W.var.pointsOfDimLT (m + 1))) :
-    ∃ a ∈ AddSubmonoid.closure (cycle γ '' {z ∈ W.var.supp N | z.dim = m}), Lead γ m (ord R N) a := by
-  obtain ⟨s, mem, low⟩ := exists_cycle R o
-  refine ⟨(s.map (cycle γ)).sum, multiset_sum_mem _ (Multiset.forall_mem_map_iff.2 fun z h => AddSubmonoid.subset_closure ⟨z, (mem z).1 h, rfl⟩), .of_sub ?_ low⟩
-  simp only [Lead, Germs.LimCl, Multiset.smul_sum, map_multiset_sum, Multiset.map_map]
-  exact tendsto_multiset_sum _ fun z h => ((mem z).1 h).2 ▸ lead_cycle γ z
-
 theorem push_cycle (f : V ⟶ W) (z) : ∃ r : ℕ, (0 < r ↔ (f.map.pt z).dim = z.dim) ∧ Λ.push f.map (cycle γ z) = r • cycle γ (f.map.pt z) := by
   have {a} (h : Lead γ z.dim (push f.map (ord R z.sheaf)) a) : Λ.push f.map (cycle γ z) = a :=
     ((lead_cycle γ z).push f.map).unique h fun i => by rw [map_smul, smul_smul, div_mul_div_cancel₀ (γ.volAt_ne _ _)]
@@ -119,29 +106,5 @@ theorem push_cycle (f : V ⟶ W) (z) : ∃ r : ℕ, (0 < r ↔ (f.map.pt z).dim 
   obtain ⟨r, p, low⟩ := exists_push (R := R) f.map z e
   refine ⟨r, iff_of_true p e, this (.of_sub ?_ low)⟩
   simpa only [Lead, e, Nat.cast_smul_eq_nsmul, smul_comm r] using (lead_cycle γ (f.map.pt z)).smul (tendsto_const_nhds (x := (r : ℝ)))
-
-theorem mul_ω {X : Factor} (g : W ⟶ obj X) {z : W.var.Point} (e : z.dim = m + 1) :
-    cycle γ z * Λ.pull g.map (ω γ X) ∈ AddSubmonoid.closure (cycle γ '' {x : W.var.Point | x.dim = m}) := by
-  obtain ⟨v, l, -⟩ := z.exists_coords_ne z.ideal.one_notMem
-  obtain ⟨j, n⟩ := exists_value g v
-  let s : W.var.Form := ⟨_, _, form_mem g j⟩
-  replace n : s.val ∉ z.ideal := fun h => n ((v.mem_pt s.mem).1 (l h))
-  obtain ⟨N, o, eq⟩ := exists_divisor R n
-  rw [e] at o
-  obtain ⟨a, mem, lim⟩ := exists_lead_ord γ o
-  refine Set.mem_of_eq_of_mem ?_ (AddSubmonoid.closure_mono (Set.image_mono fun _ => And.right) mem)
-  have one := (lim_ω γ X).pull g.map
-  simp only [map_smul, pull_logLine, show g.map.deg (degree (𝟙 _)) = degree g from rfl] at one
-  have zero : γ.LimCl (fun _ => -logLine (degree g)) (0 : Λ W.var γ) := by simpa [smul_smul, (γ.pos _).ne'] using one.smul (tendsto_inv γ).neg
-  have unit : γ.LimCl (fun _ => ∑ j ∈ .range (W.var.dim + 1), ((j + 1).factorial : ℝ)⁻¹ • (-logLine (degree g)) ^ j) (1 : Λ W.var γ) := by
-    convert tendsto_finsetSum (.range (W.var.dim + 1)) fun j _ => (zero.pow j).smul (tendsto_const_nhds (x := ((j + 1).factorial : ℝ)⁻¹)) using 0
-    simp [Germs.LimCl, Finset.sum_range_succ']
-  refine (mul_one _).symm.trans ((((lead_cycle γ z).mul one).mul unit).unique lim fun i => ?_)
-  rw [smul_mul_smul_comm, smul_mul_assoc, e, pow_succ, ← div_div, div_mul_cancel₀ _ (mod_cast (γ.pos i).ne'), eq, ← twist_ord,
-    twist_eq_sum (n := W.var.dim + 1 + 1) _ (by omega), Finset.sum_range_succ' _ (_ + 1)]
-  congr 1
-  have neg : logLine (-s.deg) = -(logLine (degree g) : ClassSpace W.var R) := by simp [logLine, s]
-  simp only [add_apply, sum_apply, smul_apply, chern_pow_eq_mul, neg]
-  rw [Finset.mul_sum]; simp [pow_succ, mul_comm, mul_left_comm, mul_assoc]
 
 end Arakelov.SubvarietyCycleClass

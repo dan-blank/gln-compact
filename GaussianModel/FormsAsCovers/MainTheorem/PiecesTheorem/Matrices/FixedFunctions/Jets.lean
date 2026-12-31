@@ -77,7 +77,4 @@ theorem norm_le (h : W.Jets D τ y) (k : W.Jets D b z) (p : 0 ≤ D) (m : S.IsMi
 theorem mul_eq (h : W.Jets D τ y) (k : W.Jets D b z) (p : 0 ≤ D) (m : S.IsMirrored x) (o : Lies Rᶜ x) (e : up φ x * τ = b) : x * y = z := by
   simpa [e, sub_eq_zero] using h.norm_le k p m o
 
-theorem eq_self (h : W.Jets D 1 1) (k : W.Jets D b z) (p : 0 ≤ D) (m : S.IsMirrored x) (e : up φ x = b) : x = z := by
-  simpa using h.mul_eq k p m ((up φ).lies_iff.1 (e ▸ k.lies)) (by rwa [mul_one])
-
 end FormsAsCovers.Summit.Prime.Yoneda.Standard.Jets

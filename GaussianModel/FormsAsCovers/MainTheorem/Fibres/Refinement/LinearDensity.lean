@@ -36,18 +36,6 @@ theorem IsLight.isSteady (k : IsLight A 𝓡 U h μ E ν) (am : IsAmple A h) (li
   gcongr
   exact k.loss (sub _ ⟨_, 1, Y.all.one eff, isUnit_one, (ite_eq_left eff).symm⟩) (Axes.Form.mem _) (by positivity) l narrow
 
-open Grand (HasField) in
-theorem _root_.FormsAsCovers.Summit.Fibres.IsRule.eventually_box {n N : ℕ} [HasField n] [NeZero n] [IsPrincipalIdealRing (NumberField.RingOfIntegers (Grand.Fld n))] [NeZero N] {φ ι Z 𝒯 l lines V δ}
-    {B : Period.Boxes (Grand.Fld n) Z ι} {D : Period.Base B _ 𝒯} (rule : IsRule (n := n) (P := P) N d φ D l lines V δ) : ∀ᶠ T in theories P d,
-    ∀ {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {X : Summit.Model P d} {Y : X.Over} {H}, letI 𝕋 := (Y.all.cox H).sheaves (Y.all.regular H) R
-      𝕋 = T → ∀ ⦃M⦄, IsSteady 𝕋 M → ∀ J, ∀ ψ ∈ 𝒯, ∀ s, Period.Window (1 / 16) s ψ →
-        factorTestProduct N φ l (D.special (B.prime J)) s 𝕋 (𝕋.op (points lines) Period.Local.euler) (D.box 𝕋 M J ψ) = ∫ z, ψ z * δ H (Tests.Cox.IsomorphismClass.out M).obj.chi z := by
-  filter_upwards [rule.density]
-  rintro _ dens R _ _ _ X Y H rfl M steady J ψ m s w
-  refine ((dens (H := H) (Submodule.ext fun _ => (Tests.Cox.mem_div _).trans ⟨fun ⟨g, e⟩ => e ▸ g.2, fun m => ⟨⟨_, m⟩, rfl⟩⟩) (Tests.Cox.isTest_chi ..) steady).2.eq J trivial ψ m s w).trans
-    (congrArg (∫ z, ψ z * δ H · z) (funext fun g => (congrArg _ (twist_ord (K := Y.all.cox H) (g := g))).trans ((Period.Local.euler_ob_eq_chi ..).trans ?_)))
-  exact finsum_congr fun j => congrArg (_ * ENNReal.toReal ·) ((cohomologyLength_twist₂ ..).trans (by rw [zero_add]; rfl))
-
 def IsLight.rounded {c : ℝ≥0} {W M} (k : IsLight A 𝓡 U h (μ / c) E ν) (rounds : Rounds W M E (η / c)) (pos : 0 < c) (nef : h ∈ A.nef) (sub : ∀ s ∈ injective Y H, O.hom s ∈ U)
     (rows : ∀ n ∈ Icc 1 (reach d), n • h ∈ W) : Strong.Rounded Y h η (ν · * (2 * μ)) where
   R := R

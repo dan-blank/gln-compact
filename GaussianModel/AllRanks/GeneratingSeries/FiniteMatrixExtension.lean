@@ -52,10 +52,6 @@ theorem extend_one (l : Ψ.level ∣ M) : K.extend U Ψ 1 = K.T U 0 Ψ := by sim
 theorem _root_.Grand.Series.avoid_sheet {U : Chart n (.sym M)} {U' : Chart n (.sym M')} (s : U'.IsSheet U) : avoid (timeOf P U) ≤ avoid (timeOf P U') :=
   avoid_mono fun _ _ e => le_antisymm ((s.time_le _).trans e.le) (U'.time_nonneg _)
 
-variable {U} in
-theorem mul_arch (h : c ∈ avoid (timeOf P U)) (Ψ) : c * K.arch U Ψ = 0 :=
-  (mul_sum ..).trans (sum_eq_zero fun _ m => K.mul_V (avoid_sheet (Chart.mem_sheets.1 m) h) (dvd_mul_left _ _))
-
 variable (d : fieldLevel n ∣ M) (l : Ψ.level ∣ M) (r : compArch γ = 1) (dv : M ∣ M')
 include d l r dv
 

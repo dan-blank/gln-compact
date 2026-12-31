@@ -135,14 +135,6 @@ theorem exists_gains_box [Fintype β] (pos : 0 < vol (U.numbers 𝓢) (∑ b, se
     rw [one_mul, le_div_iff₀' v0, mul_left_comm]
     exact le_of_mul_le_mul_left read (by positivity)
 
-theorem exists_gains (p : IsPolytope P) (pos : 0 < vol (U.numbers 𝓢) P) (late : ∀ ψ, ∀ ε > 0, ∃ x, ∀ h ∈ H, ∀ᶠ n in 𝒰, h.matrixSizes (x / u ψ n) ε ε) :
-    ∃ (A : Ω.Sub Unit) (C c : ℕ), ∀ᶠ A' in 𝓝 A, (sys ⊤ A').Over k ⊤ ∧ ∀ t ≥ (1 : ℝ), ∃ s > (0 : ℝ), ∃ p : ℕ, p * s ≤ c * t ∧ H.Gains d C (φ.flow s (sys ⊤ A') ^ p) t := by
-  obtain ⟨V, -, b⟩ := isPolytope_iff.1 p
-  obtain ⟨A, C, h⟩ := U.exists_gains_box 𝓢 (ψ := fun b : V => b.1) (pos.trans_le (vol_mono _ p (.sum fun _ _ => isPolytope_seg _) fun G =>
-    have ⟨ψ, m, e⟩ := b G
-    e ▸ ((lin_le_seg ψ).trans (Finset.single_le_sum (f := fun b : V => seg b.1) (fun _ _ => seg_nonneg _) (Finset.mem_univ ⟨ψ, m⟩))) G)) fun _ => late _
-  exact ⟨A, C, 2 * Fintype.card V, by exact_mod_cast h⟩
-
 end IsUnits
 
 end Grand.Volume

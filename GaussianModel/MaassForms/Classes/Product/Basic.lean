@@ -145,9 +145,6 @@ variable {i j : ι}
   ⟨V.fieldOn {i, j}ᶜ, (V.axis i).2, (V.axis j).2, (V.generic_fieldOn (by simp)).1, (V.generic_fieldOn (by simp)).1,
     by rw [adjoin_fieldOn]; exact V.generic_fieldOn (by simpa), by rw [adjoin_fieldOn]; exact V.generic_fieldOn (by simpa using h.symm)⟩
 
-theorem surface_in (h : i ≠ j) : (V.surface h).In V i j := ⟨by simp, rfl, rfl⟩
-theorem fibreSurface_in (h : i ≠ j) : (V.fibreSurface h).In V i j {i, j}ᶜ := ⟨rfl, rfl, rfl⟩
-
 end Product
 
 namespace Surface.In

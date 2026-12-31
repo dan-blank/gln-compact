@@ -47,8 +47,6 @@ theorem symm : Matches ε y' y Γ.relSymm where
   preimage := by simpa using h.image
 
 theorem relImage_le (Y) : Γ.relImage Y ≤ y'.lattice := fun _ m => let ⟨_, _, r⟩ := mem_relImage.1 m; (rel_prod.1 (h.le r)).2
-theorem relPreimage_le (Y) : Γ.relPreimage Y ≤ y.lattice := by simpa using h.symm.relImage_le Y
-
 theorem relImage_inf (Y) : Γ.relImage (y.lattice ⊓ Y) = Γ.relImage Y := le_antisymm (relImage_mono le_rfl inf_le_right) fun _ m =>
   let ⟨x, m, r⟩ := mem_relImage.1 m; mem_relImage.2 ⟨x, ⟨(rel_prod.1 (h.le r)).1, m⟩, r⟩
 

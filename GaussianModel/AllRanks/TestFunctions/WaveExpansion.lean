@@ -211,13 +211,6 @@ theorem summable_coeff (φ : Test ι E) (k : ℕ) : Summable fun j : WaveIndex �
   have ⟨_, _, _, h⟩ := coeff_le_weight ι E k
   ((summable_weight ι).mul_left _).of_nonneg_of_le (fun j => by have := j.one_le_size; positivity) (h φ)
 
-variable (ι E) in
-theorem tsum_coeff_le (k : ℕ) : ∃ l, ∃ C > 0, ∀ φ : Test ι E, ∑' j : WaveIndex ι, j.size ^ k * ‖coeff j φ‖ ≤ C * ((φ.level : ℝ) ^ (9 * Fintype.card ι) * φ.seminorm l) := by
-  obtain ⟨l, C, p, h⟩ := coeff_le_weight ι E k
-  have q (j : WaveIndex ι) := inv_pos.2 (one_pos.trans_le j.one_le_weight)
-  exact ⟨l, C * ∑' j : WaveIndex ι, j.weight⁻¹, mul_pos p ((summable_weight ι).tsum_pos (q · |>.le) 0 (q 0)),
-    fun φ => (hasSum_le (h φ) (φ.summable_coeff k).hasSum ((summable_weight ι).hasSum.mul_left _)).trans_eq (mul_right_comm ..)⟩
-
 def smulRight (φ : Test ι ℝ) (e : E) : Test ι E := map (.toSpanSingleton ℝ e) φ
 
 omit [CompleteSpace E] in

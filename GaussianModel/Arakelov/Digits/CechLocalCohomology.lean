@@ -118,8 +118,6 @@ theorem raise_apply (T) : C.raise n c T = (C.z * ∏ j ∈ T, C.x j) ^ n • c T
 
 theorem raise_raise : C.raise n (C.raise m c) = C.raise (m + n) c := by ext; simp [raise_apply, smul_smul, pow_add, mul_comm]
 
-theorem raise_comp {c} : C.raise n (f ∘ c) = f ∘ C.raise n c := by ext; simp [raise_apply]
-
 theorem d_raise : d (C.x · ^ (m + n)) (C.raise n c) = C.raise n (d (C.x · ^ m) c) := by
   ext T
   simp only [d_apply, raise_apply, smul_sum]
@@ -208,9 +206,6 @@ theorem good_twist : C.Good (K <| · + a) g q ↔ C.Good K (g + a) q := by
   have this m : C.level (K <| · + a) g m = C.level K (g + a) m := AddSubgroup.ext fun c => forall_congr' fun T => by dsimp only; rw [iff_iff_eq]; congr 2; abel
   simp only [Good, this]
 
-omit [Fintype σ] in
-theorem good_bot : C.Good (fun _ => (⊥ : AddSubgroup V)) g := fun _ c m _ _ => ⟨0, 0, zero_mem _, by simp [show c = 0 from funext m]⟩
-
 variable [Fintype τ] {s : τ → R} {e : τ → Γ}
 
 theorem Acts.chains (h : C.Acts K) : C.Acts (chains K e) := ⟨fun j _ _ m T => (h.twist _).x j (m T), fun _ _ m T => (h.twist _).z (m T)⟩
@@ -220,39 +215,6 @@ theorem exact (acts : C.Acts K) (good : ∀ T, C.Good K (g + ∑ j ∈ T, e j)) 
   have h : C.Good (chains K e) g := .pi (fun T => good_twist.2 (good T)) (fun _ => acts.twist _) fun _ _ => .rfl
   have k := good_of_resolved (fun _ : Unit => chains K e) (fun _ => kernel (chains K e) (d s)) (fun _ => h) (fun _ => acts.chains) (fun _ => ⟨(), _, o, rfl⟩) ()
   o.onto h (k.mono one_le_two) h (fun _ => inf_le_left) acts.chains (acts.chains.kernel _) ⟨m, z⟩
-
-theorem good_last (acts : C.Acts K) (good : ∀ T ≠ univ, C.Good K (g + ∑ j ∈ T, e j)) (o : C.Onto (d s) (chains K e) (kernel (chains K e) (d s)) g) :
-    C.Good K (g + ∑ j, e j) 1 := by
-  let N (p : ℤ) : Submodule R (Finset τ → V) := .pi {T | #T ≠ p} fun _ => ⊥
-  let M (p a) := chains K e a ⊓ (N p).toAddSubgroup
-  have act (p) : C.Acts (M p) := ⟨fun j _ _ m => ⟨acts.chains.x j m.1, (N p).smul_mem _ m.2⟩,
-    fun _ _ m => ⟨acts.chains.z m.1, (N p).smul_mem _ m.2⟩⟩
-  have fine (p : ℤ) (l : p < Fintype.card τ) : C.Good (M p) g := by
-    refine .pi (K := fun T => if #T = p then (K <| · + ∑ j ∈ T, e j) else fun _ => ⊥) (fun T => ?_) (fun T => ?_) fun a v => forall_and.symm.trans (forall_congr' fun T => ?_)
-    · split; exacts [good_twist.2 (good T (by rintro rfl; simp_all)), good_bot]
-    · split; exacts [acts.twist _, ⟨by simp [Digit.Acts], by simp [Digit.Acts]⟩]
-    · split <;> simp +contextual [*]
-  have shift {T : Finset τ} {j} (m : j ∈ T) : (#(T.erase j) : ℤ) = #T - 1 := by have := card_erase_add_one m; omega
-  have onto (p) : C.Onto (d s) (M (p - 1)) (kernel (M p) (d s)) g := by
-    refine ⟨fun {_ v} m => ⟨⟨(o.mem m.1).1, fun T n => sum_eq_zero fun j k => ?_⟩, d_d ..⟩, fun m t j v k => ?_⟩
-    · rw [show v (T.erase j) = 0 from m.2 _ (by simpa [shift k] using n)]; simp
-    obtain ⟨n, y, hy, e⟩ := o.out m t j v ⟨k.1.1, k.2⟩
-    refine ⟨n, fun T => if #T = p - 1 then y T else 0, ⟨fun T => by dsimp only; split; exacts [hy T, zero_mem _], fun T n => ite_eq_right n⟩, funext fun T => ?_⟩
-    by_cases c : #T = p
-    · exact e ▸ sum_congr rfl fun j k => by simp [shift k, c]
-    · exact (sum_eq_zero fun j k => by simp [shift k, c]).trans (Eq.symm ((N p).smul_mem _ k.1.2 T c))
-  have ker := good_of_resolved (fun p : Set.Iio (Fintype.card τ : ℤ) => M p) (fun p => kernel (M p) (d s)) (fun p => fine p p.2) (fun _ => act _)
-    (fun p => ⟨⟨p - 1, (sub_one_lt p.1).trans (Set.mem_Iio.1 p.2)⟩, _, onto p, rfl⟩) ⟨_, sub_one_lt (Fintype.card τ : ℤ)⟩
-  have o := onto (Fintype.card τ)
-  let f : (Finset τ → V) →ₗ[R] V := .proj univ ∘ₗ d s
-  have card {T : Finset τ} : (#T : ℤ) = Fintype.card τ ↔ T = univ := by simp [card_eq_iff_eq_univ]
-  refine good_twist.1 (Onto.good (f := f) ⟨fun m => (o.mem m).1.1 univ, fun m t j v k => ?_⟩ (fine _ (sub_one_lt _)) ?_ (act _))
-  · obtain ⟨n, y, hy, e⟩ := o.out m t j (Pi.single univ v) ⟨⟨fun T => by by_cases e : T = univ <;> simp [e, k], fun T n => Pi.single_eq_of_ne (mt card.2 n) _⟩,
-      funext fun T => sum_eq_zero fun j _ => by simp [show T.erase j ≠ univ from fun e => by simpa using congr(j ∈ $e)]⟩
-    exact ⟨n, y, hy, by simp [f, e]⟩
-  · convert ker.mono one_le_two using 1
-    ext a v
-    exact and_congr_right fun m => ⟨fun z => funext fun T => (eq_or_ne T univ).elim (· ▸ z) fun n => (o.mem m).1.2 T (mt card.1 n), fun z => congrFun z univ⟩
 
 end Cover
 end Arakelov.Digit

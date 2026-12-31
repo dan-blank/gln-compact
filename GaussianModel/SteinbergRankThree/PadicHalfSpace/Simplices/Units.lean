@@ -85,12 +85,6 @@ theorem exists_hasOrders_logForm : ∃ m, HasOrders (logForm γ) m := by
   choose m h using fun i => exists_hasOrders_form (row_ne_zero γ i)
   exact ⟨_, ((HasOrders.const γ.det_ne_zero).mul (.prod (F := .univ) fun i _ => (h i).inv)).congr fun z => by simp [logForm]⟩
 
-theorem exists_hasOrders_peak : ∃ m, HasOrders (slash 2 γ peak) m := by
-  obtain ⟨δ, e⟩ := exists_bump_eq peak_unit
-  choose m h using exists_hasOrders_logForm
-  refine ⟨_, by is_fn, by is_fn, fun z => .trans ?_ (((h (1 * γ)).mul (h (δ * γ))).nnnorm z)⟩
-  rw [← slash_logForm, ← slash_logForm, slash_mul_slash]; simp only [slash, nnnorm_mul, peak_eq, e, Pi.mul_apply]
-
 theorem exists_canon_eq : ∃ m : Vertex → ℤ, ∀ z, canon z = (ℓ : ℝ≥0) ^ (-affine (m ·) z) := by
   choose m h using exists_hasOrders_logForm
   choose γ e using fun v => exists_logForm_eq (pt v)

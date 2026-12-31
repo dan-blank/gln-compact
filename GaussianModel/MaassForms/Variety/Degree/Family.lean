@@ -194,13 +194,6 @@ theorem Over.tilt_incl (x : 𝓕.Over X) (y : 𝓕.Over Y) (h : ∀ᶠ n in 𝓕
   rw [div_add' _ _ _ (𝓕.unit_pos n).ne', div_le_div_iff_of_pos_right (𝓕.unit_pos n), mul_assoc]
   exact Height.tilt_incl _ (𝓕.term n).rich h x y (𝓕.mul_unit_nonneg_for_price l n)
 
-theorem Over.rational_of_incl (x : 𝓕.Over X)
-    (h : ∀ ε > 0, ∃ Y, 𝓕.Rational Y ∧ (∀ i, 𝓕.deg Y i ≤ a i + ε) ∧ ∀ᶠ n in 𝓕.𝒰, Sys.Incl (𝓕.const n) ε (X n) (Y n)) :
-    𝓕.Rational X ∧ ∀ i, 𝓕.deg X i ≤ a i :=
-  x.rational fun i Λ => le_of_small (fun δ => a i + δ + 3 * δ * Λ) fun δ p => by
-    obtain ⟨Y, y, d, h⟩ := h δ p
-    linarith [x.tilt_incl y.over h i Λ.cast_nonneg, y.tilt_le i Λ, d i]
-
 theorem Incl.tilt_le (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (i) (l : 0 ≤ Λ) : 𝓕.tilt X i Λ ≤ 𝓕.tilt Y i Λ :=
   le_of_small (fun δ => 𝓕.tilt Y i Λ + 3 * δ * Λ) fun δ p => x.tilt_incl y (h δ p) i l
 

@@ -72,7 +72,6 @@ theorem To.neutral (h : Λ.To X Y) (b : ∀ n, Neutral (X n)) : Neutral Y :=
 theorem To.best_of_neutral (h : Λ.To X Y) (b : ∀ n, Neutral (X n)) : Λ.Best X Y :=
   ⟨h, fun n => (b n).1, by simp [(b _).2, (h.neutral b).2]⟩
 
-variable (Λ) in theorem best_top : Λ.Best (ι := ι) (fun _ => ⊤) ⊤ := To.best_of_neutral Λ.to_top (by simp)
 variable (Λ) in theorem best_bot : Λ.Best (ι := ι) (fun _ => ⊥) ⊥ := Λ.to_bot.best_of_neutral (by simp)
 
 private theorem best_aux {Z Z'} (h : Λ.Best X Y) (h' : Λ.Best X' Y') (t : Λ.To Z Y) (t' : Λ.To Z' Y') (b : ∀ n, Bdl (Z n))

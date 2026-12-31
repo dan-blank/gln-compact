@@ -120,14 +120,4 @@ theorem AreDeep.above (q : AreDeep D.𝒰 h 𝒵 𝒱 (Y · |>.all) Q) (mem : �
   fun ε p => (q ε p).mono fun θ k => k.mono fun i k =>
     ⟨⟨k.1.thick, by rintro _ rfl; exact k.1.kill _ ⟨_, (mem i).1, rfl⟩, by rintro _ rfl; exact k.1.unit _ ⟨_, (mem i).2, rfl⟩⟩, k.2⟩
 
-variable {e m} in
-theorem _root_.FormsAsCovers.Summit.Robustness.Link.DeepAbove.reads (q : DeepAbove z D e m B h Q) (kind : ∀ i, D.κ i = Generic.kind Y₀ z (B i)) (pz : 0 ≤ z.1) (pB : ∀ i, 0 ≤ (B i).1) (pos : 0 ≤ η)
-    {a : ∀ i, Deg (H i)} {V : ∀ i, GrMod ((Y i).all.deg (H i)) (ModuleCat.{0} (R i))}
-    (dom : ∀ᶠ i in D.𝒰, IsAmple ((Y i).all.rich _) (h i) ∧ Dom ((Y i).all.rich _) (h i) ((e i).deg (m i) (D.h i)) ∧ Dom ((Y i).all.rich _) (h i) (a i))
-    (near : ∀ᶠ i in D.𝒰, ∃ W T, IsNearIsoOnRows η (V i) (Q i) W T ∧ (∀ c ∈ D.rows i, (e i).deg (m i) c + a i ∈ W ∧ elen ((V i).obj ((e i).deg (m i) c + a i)) ≠ ⊤) ∧
-      ∀ n ∈ Icc 1 (Generic.reach d₀), (e i).deg (m i) (n • D.h i) + a i ∈ T) :
-    D.Reads η (fun i => ((e i).map (m i)).res ((V i).twist (a i))) fun i => D.t ((e i).cx (m i) ((tw _ _ (a i)).obj (Q i))) :=
-  D.reads (q.cx kind pz pB dom) pos (near.mono fun i ⟨_, _, k, x, y⟩ =>
-    ⟨(x · · |>.2), ((k.twist (a i)).direct ((e i).proper (m i)).axes).mono (fun c o => (x c o).1) (Set.forall_mem_image.2 y)⟩)
-
 end FormsAsCovers.Summit.Robustness.Link.Wide

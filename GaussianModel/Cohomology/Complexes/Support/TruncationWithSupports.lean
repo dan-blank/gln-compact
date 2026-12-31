@@ -5,31 +5,6 @@ noncomputable section
 namespace GaussianCohomology.Cut
 open CategoryTheory Limits Function Filter Real RamanujanBound RamanujanBound.Variety Cx
 
-section
-variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-  {σ : Slicing D} {T : D ⥤ D} {θ : ℝ} {A B E : D}
-
-theorem factor_lo (s : T ⟶ 𝟭 D) (r : σ.Raises σ T.obj π) (a : σ.below θ A) (b : σ.above (θ + π) B) (u : T.obj E ⟶ A ⊞ B) (v : A ⊞ B ⟶ E)
-    (e : u ≫ v = s.app E) : ∃ (u : T.obj (σ.lo θ E) ⟶ A) (v : A ⟶ σ.lo θ E), u ≫ v = s.app _ := by
-  have l := r (σ.below_lo θ E)
-  refine ⟨T.map (σ.loι θ E) ≫ u ≫ biprod.fst, a.lift (biprod.inl ≫ v), (σ.isTri θ E).cancel_left (l.perp ((σ.above_hi θ E).shift (θ := θ + π) (-1))) ?_⟩
-  have z : T.map (σ.loι θ E) ≫ u ≫ biprod.fst ≫ biprod.inl = T.map (σ.loι θ E) ≫ u := biprod.hom_ext _ _ (by simp) ((l.perp b le_rfl _).trans (l.perp b le_rfl _).symm)
-  refine .trans ?_ (s.naturality (σ.loι θ E))
-  simp [reassoc_of% z, ← e]
-
-theorem factor_hi (s : T ⟶ 𝟭 D) (r : σ.Raises σ T.obj π) (a : σ.below θ A) (b : σ.above (θ + π) B) (u : T.obj E ⟶ A ⊞ B) (v : A ⊞ B ⟶ E)
-    (e : u ≫ v = s.app E) [T.CommShift ℤ] [T.IsTriangulated] : ∃ (u : T.obj (σ.hi θ E) ⟶ B) (v : B ⟶ σ.hi θ E), u ≫ v = s.app _ := by
-  have l := r (σ.below_lo θ E)
-  have t := (σ.isTri θ E).map T
-  obtain ⟨w, h⟩ := t.desc (u ≫ biprod.snd) (l.perp b le_rfl _)
-  refine ⟨w, biprod.inr ≫ v ≫ σ.hiπ θ E, t.cancel_right ((l.shift (θ := θ) 1).perp (σ.above_hi θ E)) ?_⟩
-  have z : biprod.snd ≫ biprod.inr ≫ v ≫ σ.hiπ θ E = v ≫ σ.hiπ θ E :=
-    biprod.hom_ext' _ _ ((a.perp (σ.above_hi θ E) le_rfl _).trans (a.perp (σ.above_hi θ E) le_rfl _).symm) (by simp)
-  refine .trans ?_ (s.naturality (σ.hiπ θ E)).symm
-  simp [reassoc_of% h, z, ← e]
-
-end
-
 variable {k : Type} [Field k] {X : Variety k} [X.Projective] {R : Type} [Ring R] [Norm R] [Neumann R] [Algebra k R]
   {σ : Slicing (FiniteComplexes X R)} {A B E F : FiniteComplexes X R} {J : Ideal X.A} {a b : ℝ}
 

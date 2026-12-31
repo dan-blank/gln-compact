@@ -62,11 +62,6 @@ theorem isLattice_of (g) : IsLattice (latticeOf v g) := by
     e ▸ (IsUltrametricDist.isOpen_closedBall 0 one_ne_zero).preimage (by fun_prop),
     (IsUltrametricDist.closedBall_openAddSubgroup (Vectors v) one_pos).1.comap g⁻¹.1.mulVecLin.toAddMonoidHom, e.symm⟩
 
-open scoped Pointwise in
-theorem smul_latticeOf {a : v.adicCompletion (Fld n)} (l : ‖a‖ ≤ 1) (g) : a • latticeOf v g ⊆ latticeOf v g := by
-  rintro _ ⟨_, ⟨y, m, rfl⟩, rfl⟩
-  exact ⟨a • y, (norm_smul a y).trans_le ((mul_le_of_le_one_left (norm_nonneg y) l).trans m), mulVec_smul ..⟩
-
 structure IsModel (v' : Place (Fld n)) (Λ : Set (Vectors v)) (s t : ℝ) (φ : Test (Fin n) ℝ) : Prop extends IsTheta φ where
   apply_zero : φ 0 = s
   integral_eq : ∫ x, φ x = t

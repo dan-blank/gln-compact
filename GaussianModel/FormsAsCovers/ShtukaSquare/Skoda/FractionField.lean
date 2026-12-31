@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShtukaSquare.Skoda.Layers
+import GaussianModel.FormsAsCovers.ShtukaSquare.Skoda.FlagCycle
 import GaussianModel.AllRanks.Volume.SystemsNearUnits
 import GaussianModel.AllRanks.Variety.StructureModule
 import GaussianModel.QuaternionForms.Specialisation.Subfield.Field
@@ -209,14 +209,6 @@ theorem Moderate.finite {μ} (h : Φ.Moderate μ) (a : Φ.L) : ∀ᵐ y ∂μ.fs
   obtain ⟨β, σ, ⟨q, m⟩, ⟨r, n⟩, u, d⟩ := Φ.dense a _ (half_pos p)
   exact ⟨β * Ring.inverse σ, (((height_mul_le ..).trans (add_le_add (h _ _ m).1 ((h _ _ n).2 u))).trans_lt (by finiteness)).ne,
     by rw [dist_eq_norm, rank_sub_fraction u]; linarith⟩
-
-theorem Dominates.follows {𝔞 : Filtration 𝓦.toGraded} {b : I → F} (h : Φ.Dominates 𝔞.sec b) (deg : 𝓒.Sub (single b) (𝓦.W 1)) (unit : ∃ σ ∈ 𝔞.sec 1 0, IsUnit σ)
-    (inv : IsUnit b) : Follows 𝓦 𝔞.sec b := by
-  have units {y s} (e : lim y = Φ.j.hom s) (u : IsUnit y) : IsUnit s := (SubAux.isUnit_map Φ.j.hom).1 (e ▸ u.map _)
-  have degs (j t c) (m : c ∈ 𝔞.sec j t) := Counter.Sub.trans m (𝔞.le j t)
-  obtain ⟨s, e⟩ := Φ.mem ⟨1, deg⟩
-  refine Rules.follows Φ.j (fun μ p m k => ?_) Φ.dense (let ⟨σ, m, u⟩ := unit; (Φ.mem ⟨_, degs _ _ σ m⟩).imp fun _ e => ⟨⟨σ, m, e⟩, units e u⟩) (units e inv) e deg degs
-  simpa only [value_eq e] using h μ p m fun j t c m => let ⟨s, e⟩ := Φ.mem ⟨_, degs j t c m⟩; by simpa only [value_eq e] using k j t s ⟨c, m, e⟩
 
 end Functions
 end FormsAsCovers.Blur.Skoda

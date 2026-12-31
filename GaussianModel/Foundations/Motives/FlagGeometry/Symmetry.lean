@@ -24,12 +24,7 @@ theorem aut_add : τ • (y + z) = τ • y + τ • z := (isEmb_aut τ).map_add
 theorem aut_mid : τ • mid y z = mid (τ • y) (τ • z) := (isEmb_aut τ).map_mid y z
 theorem aut_comp {φ} (h : Score φ) : τ • y.comp φ h = (τ • y).comp φ h := map_comp ..
 theorem aut_smul (c : ℝ) : τ • c • y = c • τ • y := map_comp ..
-theorem aut_shift (c) : τ • y.shift c = (τ • y).shift c := map_comp ..
-
 theorem Random.aut {y : Ω → L.SubspaceFlag} (h : Random μ y) (τ : Aut L) : Random μ fun ω => τ • y ω := h.map (isEmb_aut τ).toIsSpec
-
-theorem Random.aut_bary [IsProbabilityMeasure μ] {y : Ω → L.SubspaceFlag} (h : Random μ y) (τ : Aut L) : τ • bary μ y = bary μ fun ω => τ • y ω :=
-  (h.bary_map (isEmb_aut τ)).symm
 
 theorem Converges.aut {ι : Type*} {l : Filter ι} {y : ι → L.SubspaceFlag} {z} (h : Converges y l z) (τ : Aut L) : Converges (fun i => τ • y i) l (τ • z) :=
   h.map (isEmb_aut τ).toIsSpec

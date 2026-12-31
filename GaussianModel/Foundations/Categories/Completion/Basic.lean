@@ -36,9 +36,6 @@ theorem exists_extend (F : Set (Letter C)) (f : Letter C → Site) (i : F.InjOn 
   split_ifs at h with p q q
   exacts [i p q (Prod.ext h k), ((e b.1).2 (.inl ⟨a, p, h⟩)).elim, ((e a.1).2 (.inl ⟨b, q, h.symm⟩)).elim, Prod.ext (e.injective (Subtype.ext h)) k]
 
-theorem exists_away (F : Set (Letter C)) (c : (Prod.fst '' F).Countable) (hA : A.Countable) :
-    ∃ g : Renaming C, (∀ a ∈ F, g a = a) ∧ ∀ a ∉ F, g.site a ∉ A := exists_extend F Prod.fst (fun _ _ _ _ => id) c hA
-
 theorem exists_inverse (g : Renaming C) {F : Set (Letter C)} (c : F.Countable) : ∃ h : Renaming C, ∀ a ∈ F, h (g a) = a := by
   have : Nonempty (Letter C) := ⟨(0 : ℝ), _, .unit⟩
   obtain ⟨v, l⟩ := g.injective.hasLeftInverse
@@ -81,8 +78,6 @@ def uses (F : Set (Letter C)) : Class L where
       fun a h => (List.mem_append.1 (List.mem_dedup.1 h)).elim (p a) (q a)⟩
   map := fun ⟨l, h, p⟩ => ⟨l, (K.inWord l h.1).map h, p⟩
   comap := fun ⟨l, h, p⟩ => ⟨l, (K.inWord l h.1).comap h, p⟩
-
-theorem uses_mono (h : F ⊆ G) : K.uses F ≤ K.uses G := fun _ _ _ ⟨l, k, p⟩ => ⟨l, k, fun a m => h (p a m)⟩
 
 theorem exists_near (Y : L.Sub ι) (p : 0 < ε) : ∃ l X, K.Has l X ∧ dist X Y < ε := by
   obtain ⟨Z, b, d⟩ := (Degrees.dense (L := L)).exists_dist_lt Y (half_pos p)
@@ -133,9 +128,6 @@ theorem has_rename (g : Renaming C) (h : K.Has l Y) : K.Has (l.map g) (K.rename 
 
 theorem has_perm (g : Equiv.Perm Site) (h : K.Has l Y) : K.Has (l.map (Prod.map g id)) (perm g Y) := K.rename_ofPerm g Y ▸ K.has_rename (.ofPerm g) h
 
-theorem uses_rename {g : Renaming C} (h : K.uses F Y) (e : ∀ a ∈ F, g a ∈ G) : K.uses G (K.rename g Y) :=
-  h.elim fun _ h => ⟨_, K.has_rename g h.1, List.forall_mem_map.2 fun a m => e a (h.2 a m)⟩
-
 theorem rename_congr {g g' : Renaming C} (h : (K.uses F).closure Y) (e : ∀ a ∈ F, g a = g' a) : K.rename g Y = K.rename g' Y := by
   refine (Class.closed_equalizer (K.rename g) (K.rename g')).closure_le.2 ?_ h
   rintro ι _ _ ⟨l, ⟨d, X, rfl⟩, p⟩
@@ -177,9 +169,6 @@ theorem rename_congr_on {g g' : Renaming C} (o : On S Y) (e : ∀ a : Letter C, 
   rw [q a (.inr m)]; split_ifs with n
   exacts [e a (p a m ⟨a, .inl n, rfl⟩), rfl]
 
-theorem rename_on {g : Renaming C} (o : On S Y) (e : ∀ a : Letter C, a.1 ∈ S → g a = a) : K.rename g Y = Y := by
-  rw [K.rename_congr_on (g' := .ofPerm 1) o e, rename_ofPerm, perm_one]
-
 theorem rename_le_iff (g : Renaming C) {c : ℝ} : Bdl (K.rename g Y) ∧ ht (K.rename g Y) ≤ c ↔ Bdl Y ∧ ht Y ≤ c := by
   have key g {Y : L.Sub ι} (h : Bdl Y ∧ ht Y ≤ c) : Bdl (K.rename g Y) ∧ ht (K.rename g Y) ≤ c := bdl_and_height_le_of_approximation fun ε p => by
     obtain ⟨l, _, x, near, low⟩ := K.dense h.1 ε p
@@ -196,14 +185,6 @@ theorem rename_le_iff (g : Renaming C) {c : ℝ} : Bdl (K.rename g Y) ∧ ht (K.
 theorem ht_rename (g) (h : Bdl Y) : ht (K.rename g Y) = ht Y := eq_of_forall_ge_iff fun c => by simpa [h] using K.rename_le_iff (Y := Y) (c := c) g
 
 @[simp] theorem neutral_rename (g) : Neutral (K.rename g Y) ↔ Neutral Y := by rw [neutral_iff_le, neutral_iff_le, rename_le_iff]
-
-theorem exists_away (h : K.Has l X) (o : On S Y) (hA : A.Countable) :
-    ∃ g : Equiv.Perm Site, perm g Y = Y ∧ K.uses {a | a.1 ∈ A → a.1 ∈ S ∧ a ∈ l} (perm g X) := by
-  obtain ⟨T, sub, t, e⟩ := o
-  obtain ⟨g, fix, k⟩ := exists_copy t ((countable_sites l).mono Set.sdiff_subset) hA Set.disjoint_sdiff_right
-  refine ⟨g, e g fix, _, K.has_perm g h, List.forall_mem_map.2 fun a m n => ?_⟩
-  by_cases p : a.1 ∈ T
-  exacts [by simpa [Prod.map, fix _ p, m] using sub p, (Set.disjoint_left.1 k n ⟨a.1, ⟨⟨a, m, rfl⟩, p⟩, rfl⟩).elim]
 
 theorem has_chart (s) (h : Spectator W) (X : SumSubobject W ι) : K.Has [(s, ⟨W, h⟩)] (K.chart s h X) := ⟨_, _, rfl⟩
 

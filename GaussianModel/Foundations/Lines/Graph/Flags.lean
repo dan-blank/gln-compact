@@ -46,17 +46,6 @@ theorem total_le_sup (h : Antitone u) (k : Antitone v) (l : a + b ≤ c) : total
 theorem total_div (u v : ℝ → L) (hq : 0 < q) (t) : total (fun s => u (s / q)) (fun s => v (s / q)) t = total u v (t / q) :=
   le_antisymm (iSup_le fun s => le_total_of_eq u v (by ring)) (iSup_le fun s => le_iSup_of_le (s * q) (by
     simp only [sub_div, mul_div_cancel_right₀ _ hq.ne', le_rfl]))
-set_option linter.unusedVariables false in
-theorem iInf_le_total (S : Set Λ) (h : IsFlag u) (k : IsFlag v) (l : b < c) (hu : ∀ s, Lies S (u s) := by legs)
-    (hv : ∀ s, Lies Sᶜ (v s) := by legs) : ⨅ s, u s ⊔ v (c - s) ≤ total u v b := by
-  have p := sub_pos.2 l
-  obtain ⟨n, m⟩ := exists_nat_ge (b / (c - b))
-  have := staircase (X := fun n => v (b - n * (c - b))) (V := fun n => u (n * (c - b)))
-    (fun _ _ l => k.anti (by gcongr)) (fun _ _ l => h.anti (by gcongr)) n
-  rw [k.top (sub_nonpos.2 ((div_le_iff₀ p).1 m)), Nat.cast_zero, zero_mul, h.top le_rfl, top_inf_eq, top_inf_eq] at this
-  refine le_trans (le_iInf₂ fun n _ => iInf_le_of_le ((n + 1 : ℕ) * (c - b)) ?_)
-    (this.ge.trans (iSup₂_le fun n _ => (inf_comm _ _).trans_le (le_total_of_eq u v (by ring))))
-  exact (sup_comm _ _).trans_le (sup_le_sup_right (k.anti (by push_cast; linarith)) _)
 theorem IsFlag.total (h : IsFlag u) (k : IsFlag v) : IsFlag (total u v) :=
   ⟨fun _ _ l => iSup_mono fun _ => inf_le_inf_left _ (k.anti (by linarith)), fun l =>
     top_unique (le_iSup_of_le 0 (by simp [h.top, k.top l]))⟩
@@ -79,10 +68,6 @@ theorem excess_le (h : IsFlag u) (e : ∀ {c}, 0 ≤ c → excess S ⊤ (u c) = 
   rcases le_total 0 κ with k | k
   · exact ofReal_le_ofReal (mul_le_mul_of_nonneg_left (by grind) k)
   · simp [ofReal_of_nonpos (mul_nonpos_of_nonpos_of_nonneg k (sub_nonneg.2 m))]
-theorem le_of_forall_lt (h : IsFlag u) (e : ∀ {c}, 0 ≤ c → excess S ⊤ (u c) = .ofReal (κ * c)) (l : ∀ δ > 0, Y ≤ u (c - δ))
-    (hu : ∀ c, Lies S (u c) := by legs) : Y ≤ u c :=
-  (le_iInf₂ l).trans (le_of_excess_le_fun S (κ * ·) (eventually_nhdsWithin_of_forall fun δ (p : 0 < δ) =>
-    (excess_mono S (iInf₂_le (f := fun δ (_ : δ > 0) => u (c - δ)) δ p) le_rfl).trans (by simpa using h.excess_le e (sub_le_self c p.le))))
 theorem le_of_forall_gt (h : IsFlag u) (e : ∀ {c}, 0 ≤ c → excess S ⊤ (u c) = .ofReal (κ * c)) (l : ∀ δ > 0, u (c + δ) ≤ Y)
     (hu : ∀ c, Lies S (u c) := by legs) : u c ≤ Y := by
   refine le_trans ?_ (iSup₂_le l)
@@ -160,10 +145,6 @@ theorem grading_congr (e : I =ᵐ[volume] J) : A.grading I = A.grading J :=
 @[simp] theorem grading_Ici (s) : A.grading (Ici s) = A.x s := by simp [← A.grading_congr Ioi_ae_eq_Ici]
 theorem le_deg_iff : Y ≤ A.deg t ↔ ∀ p ∈ A.grading.terms Y, p ≤ t :=
   A.grading_Iic t ▸ (A.grading.terms_subset_iff isClosed_Iic).symm
-theorem le_x_iff : Y ≤ A.x s ↔ ∀ p ∈ A.grading.terms Y, s ≤ p :=
-  A.grading_Ici s ▸ (A.grading.terms_subset_iff isClosed_Ici).symm
-theorem iInf_x : ⨅ c, A.x c = ⊥ := by_contra fun n => (A.grading.terms_nonempty.2 n).elim fun p m => by
-  linarith [A.le_x_iff.1 (iInf_le A.x (p + 1)) p m]
 theorem le_deg (h : ∀ δ > 0, Y ≤ A.deg (t + δ)) : Y ≤ A.deg t :=
   A.le_deg_iff.2 fun p m => _root_.le_of_forall_pos_le_add fun δ q => A.le_deg_iff.1 (h δ q) p m
 theorem deg_le (h : ∀ δ > 0, A.deg (t - δ) ≤ Y) : A.deg t ≤ Y :=

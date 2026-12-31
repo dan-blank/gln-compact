@@ -82,13 +82,6 @@ theorem lenHull_add_quot (Λ : ℝ) (i : X ≤ M) (B : P → K.Mod ι) (u : M �
   grw [w.lenHull_le_inf Λ X B J, w.lenHull_le Λ (fun z => B z ⊔ X) (sup_le i j), w.lenShare_quot le_sup_left B, len_eq_of_le_left i J]
   linarith [mul_le_mul_of_nonneg_left (w.lenShare_submodular B X J) l]
 
-theorem len_le_lenShare (Λ : ℝ) (i : Y ≤ M) (z : ∀ z, Z ≤ B z) (v : M ≲ Z := by within) (l : 0 ≤ Λ := by positivity) :
-    len Y Z ≤ len M Z - w.lenHull Λ M B + Λ * w.lenShare B Y := by
-  have u := (WithinAll.const v).mono z
-  have := w.lenHull_le_inf Λ M B (Y ⊔ Z)
-  rw [inf_comm, sup_inf_assoc_of_le _ i, w.lenShare_sup_of_le fun x => inf_le_left.trans (z x)] at this
-  linarith [len_eq_of_le_left i Z]
-
 theorem concaveOn_lenHull (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) : ConcaveOn ℝ (Set.Ici 0) (w.lenHull · M B) :=
   ⟨convex_Ici 0, fun x (p : 0 ≤ x) y (q : 0 ≤ y) a b _ _ e => w.le_lenHull fun J j v => by
     simp only [smul_eq_mul]; grw [w.lenHull_le x B j, w.lenHull_le y B j]; linear_combination len M J * e⟩
@@ -96,10 +89,6 @@ theorem concaveOn_lenHull (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B :=
 theorem mul_lenHull_le (Λ : ℝ) (M : K.Mod ι) (B : P → K.Mod ι) (t1 : t ≤ 1) (t0 : 0 ≤ t := by positivity) (u : M ≲ᵤ B := by within_all)
     (l : 0 ≤ Λ := by positivity) : t * w.lenHull Λ M B ≤ w.lenHull (t * Λ) M B :=
   w.le_lenHull fun J j v => by grw [w.lenHull_le Λ B j]; linarith [mul_le_of_le_one_left (len_nonneg M J) t1]
-
-theorem price_lenHull_le_add_of_le (M : K.Mod ι) (B : P → K.Mod ι) (p : Λ ≤ Λ') (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
-    w.lenHull Λ' M B ≤ w.lenHull Λ M B + (Λ' - Λ) * w.lenShare B M :=
-  w.lenHull_le_lenHull_add (fun J j _ => by linarith [mul_le_mul_of_nonneg_left (w.lenShare_le_lenShare B j) (sub_nonneg.2 p)]) u (l.trans p)
 
 theorem lenHull_of_le_one (M : K.Mod ι) (B : P → K.Mod ι) (o : Λ * w.mass ≤ 1) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
     w.lenHull Λ M B = Λ * w.lenShare B M := (w.lenHull_le_mul Λ M B).antisymm <| w.le_lenHull fun J j v => by
@@ -119,10 +108,6 @@ theorem lengthDeficit_le (h : ∀ J ≤ M, M ≲ J → Λ * w.lenShare (fun z =>
 @[gcongr] theorem lengthDeficit_mono (p : Λ' ≤ Λ) (b : ∀ z, B z ≤ C z) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
     w.lengthDeficit Λ' M C ≤ w.lengthDeficit Λ M B := w.lengthDeficit_le (u := u.mono b) fun J _ v =>
   (mul_le_mul p (w.lenShare_mono (fun z => sup_le_sup_right (b z) J) le_rfl) (w.lenShare_nonneg _ _) l).trans (w.mul_lenShare_quot_le Λ M J B)
-
-theorem lengthDeficit_le_of_le {w' : Weight P} (h : ∀ f, Bdd f → (∀ z, 0 ≤ f z) → Λ' * w' f ≤ Λ * w f) (u : M ≲ᵤ B := by within_all)
-    (l : 0 ≤ Λ := by positivity) : w'.lengthDeficit Λ' M B ≤ w.lengthDeficit Λ M B :=
-  w'.lengthDeficit_le fun J _ v => (h _ (bdd_len M fun z => B z ⊔ J) fun _ => len_nonneg ..).trans (w.mul_lenShare_quot_le Λ M J B)
 
 theorem lengthDeficit_restrict_le (s : Set P) (Λ : ℝ) (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
     (w.restrict s).lengthDeficit Λ M B ≤ w.lengthDeficit Λ M B :=

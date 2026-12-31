@@ -79,8 +79,6 @@ end Converts
 
 irreducible_def toLine (p : RayPrime) : G := dil p.leg⁻¹ * ofAux (exists_converts p).choose
 
-theorem toLine_eq (p : RayPrime) [h : p.Principal] : toLine p = dil p.leg⁻¹ := by simp [toLine_def, (exists_converts p).choose_spec.2 h]
-
 theorem exists_toLine (p) : ∃ ω, Converts p ω ∧ toLine p = dil p.leg⁻¹ * ofAux ω := ⟨_, (exists_converts p).choose_spec.1, toLine_def p⟩
 
 @[simp] theorem randomPoints_lemma2 (p) (g : G) : ((g * toLine p * hop p.leg : G) : Lattices.Lat) = g := let ⟨_, h, e⟩ := exists_toLine p; e ▸ h.randomPoints_lemma1 g

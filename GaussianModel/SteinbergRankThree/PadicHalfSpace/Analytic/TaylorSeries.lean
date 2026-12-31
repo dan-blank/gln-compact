@@ -160,7 +160,6 @@ theorem taylor_inv (a : IsFn 𝕜 f) (h : f z ≠ 0) : taylor z (fun y => (f y)�
 theorem taylor_fun_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y + g y) = taylor z f + taylor z g := a.taylor_add b z
 theorem taylor_fun_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y * g y) = taylor z f * taylor z g := a.taylor_mul b z
 theorem taylor_fun_sub (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y - g y) = taylor z f - taylor z g := a.taylor_sub b z
-theorem taylor_fun_pow (a : IsFn 𝕜 f) (n : ℕ) (z) : taylor z (fun y => f y ^ n) = taylor z f ^ n := a.taylor_pow n z
 theorem taylor_const_mul (a : IsFn 𝕜 f) (c : Cl) (z) : taylor z (fun y => c * f y) = c • taylor z f := a.taylor_smul c z
 
 theorem taylor_sum {s : Finset ι} {f : ι → P → Cl} (h : ∀ i ∈ s, IsFn 𝕜 (f i)) (z) :

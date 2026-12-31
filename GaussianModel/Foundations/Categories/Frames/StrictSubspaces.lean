@@ -17,7 +17,6 @@ variable {n : α → (E ⟶ W)} {X X' : SumSubobject E κ} {Y : SumSubobject W (
 
 theorem mem_spread {y} : y ∈ spread n X ↔ ∃ x ∈ X, (fun p => el (n p.1) (x p.2)) = y := .rfl
 theorem spread_im (f : κ → (A ⟶ E)) : spread n (im f) = im fun p => f p.2 ≫ n p.1 := by ext; simp [mem_spread, mem_im, ev]
-theorem spread_push (u : A ⟶ E) (X : SumSubobject A κ) : spread n (push u X) = spread (fun i => u ≫ n i) X := by ext; simp [mem_spread, mem_push]
 theorem spread_map (f : Mat κ ν) : spread n (X.map f) = (spread n X).map (f.right α) := by ext; simp [mem_spread, Mat.app_natural]
 
 theorem spread_top : spread n ⊤ = (im n).left κ := by
@@ -96,14 +95,6 @@ theorem spread_sim (n : α → (V ⟶ V')) (m : κ → (U ⟶ V)) : spread (fun 
 
 theorem strict_sim (m : κ → (U ⟶ V)) : strict ι V (sim ι m) := ⟨U, m, rfl⟩
 theorem strict_sat : strict ι V X → Sat X ⊤ := fun ⟨U, _, e⟩ => sat_top_of_dgr_eq_zero (Sorts.Sorted.const V) (e ▸ dgr_im_eq_zero (Sorts.Sorted.const U) (Sorts.Sorted.const V) _)
-theorem strict_push (f : V ⟶ V') : strict ι V X → strict ι V' (push (ι.map f) X) := fun ⟨U, m, e⟩ => ⟨U, fun i => m i ≫ f, by simp [← e, sim]⟩
-
-theorem strict_of_push (f : V ⟶ V') [Mono (ι.map f)] : strict ι V' (push (ι.map f) X) → strict ι V X := fun ⟨_, g, e⟩ => by
-  obtain ⟨_, m, t⟩ := (strict ι V).top (ι := κ)
-  obtain ⟨G, m', h⟩ := sim_fibre ι m (fun i => m i ≫ f) g (fun x i => el (ι.map f) (x i)) (by simp [ev])
-  refine ⟨G, m', SetLike.ext fun x => ?_⟩
-  rw [h, t, e]; exact ⟨fun ⟨_, y, k, e⟩ => (funext fun i => el_injective₂ _ (congrFun e i) : y = x) ▸ k, fun k => ⟨trivial, x, k, rfl⟩⟩
-
 theorem exists_cut (n : α → (V ⟶ V')) {Y : SumSubobject _ (α × κ)} : strict ι V' Y → ∃ X, strict ι V X ∧ Cuts (fun i => ι.map (n i)) Y X := fun ⟨_, g, e⟩ => by
   obtain ⟨_, m, t⟩ := (strict ι V).top (ι := κ)
   obtain ⟨G, m', h⟩ := sim_fibre ι m (fun p => m p.2 ≫ n p.1) g (fun x p => el (ι.map (n p.1)) (x p.2)) (by simp [ev])

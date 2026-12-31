@@ -23,9 +23,6 @@ theorem comp_lin (s : W ⟶ A.src) : (O 𝔸 R _).map s ≫ lin 𝔸 d x A = lin
 theorem IsGood.shift (h : IsGood d F) (l : a ≤ d + 𝔸.h) (W) : F.dim (((O 𝔸 R a).obj W)⟦(1 : ℤ)⟧) = 0 :=
   h.low _ fun _ m _ _ => (cohomologyLength_shift_obj ..).trans (cohomologyLength_O_of_ne_zero W (le_add_ρ 𝔸 (l.trans m)) (by omega))
 
-theorem Presents.of_tri {p : _ ⟶ Y} (t : IsTri (lin 𝔸 d x B) p) : Presents d x B p :=
-  ⟨t.zero, fun _ => sub_eq_of_eq_add' (RankFn.exact _ t).symm, fun h => RankFn.onto' _ t (h.shift le_rfl _)⟩
-
 theorem Presents.dim {p : _ ⟶ Y} (h : Presents d x B p) (g : IsGood d F) : corank d x F B = F.dim Y := (h.exact g).trans (h.onto g)
 
 variable [Split R]
@@ -112,18 +109,6 @@ theorem Presents.of_fibre {k : K ⟶ _} {p : _ ⟶ Y} (t : IsTri k p) (h : Reg (
   rw [e] at u
   rw [corank]
   linarith [F.exact t, F.right m (lin 𝔸 d x B)]
-
-theorem Presents.presents_of_hrank {p : _ ⟶ Y} (h : Reg (Cells.ρ 𝔸) d Y.obj) (z : lin 𝔸 d x B ≫ p = 0) (o : hrank p.hom d 0 = Y.obj.hl d 0)
-    (n : Y.obj.hl (d + 𝔸.h) (-1) = 0)
-    (e : ((O 𝔸 R d).obj B.tgt).obj.hl (d + 𝔸.h) 0 ≤ hrank (lin 𝔸 d x B).hom (d + 𝔸.h) 0 + hrank p.hom (d + 𝔸.h) 0) : Presents d x B p := by
-  obtain ⟨K, k, t⟩ := IsTri.cocone p
-  obtain ⟨l, w⟩ := t.lift _ z
-  obtain ⟨_, s⟩ := t.rot
-  refine .of_fibre t h z o (l := l) (𝟙 _) (by simpa) ((hrank_le_tgt ..).antisymm ?_)
-  have := le_self_add.trans (homology_length_cone s (d + 𝔸.h) (-1)).le
-  rw [cohomologyLength_shift_obj, n, add_zero, neg_add_cancel] at this
-  refine (ENNReal.le_of_add_le_add_right (ne_top_of_le_ne_top (cohomologyLength_ne_top₂ Y.2 _ _) (hrank_le_tgt ..)) (this.trans e)).trans ?_
-  exact w ▸ hrank_comp_le_left ..
 
 omit [Split R] in
 theorem size_nonneg (A : Pencil ι (Val R)) : 0 ≤ A.size := add_nonneg (len_nonneg _) (len_nonneg _)

@@ -73,10 +73,6 @@ theorem exists_odd_retraction {X : Spaces Kᵐᵒᵖ} (φ : X ⟶ free K ι) [Mo
 
 variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] (ρ : B →+* K)
 
-variable (𝒜) in
-abbrev ambientMod : GrMod 𝒜 (Spaces Kᵐᵒᵖ) := .mk' (fun _ => free K Unit) (fun _ _ x _ => mat (scalar Unit (ρ x))) (fun _ _ _ _ _ _ => by simp only [map_add])
-  (fun _ _ => by simp only [map_one, mat_one]) fun _ _ _ _ _ _ _ _ => by simp only [map_mul, mat_comp]
-
 structure Presentation (M : GrMod 𝒜 (Spaces Kᵐᵒᵖ)) where
   ι : Type
   [fintype : Fintype ι]
@@ -153,14 +149,5 @@ theorem quot (P : Presentation ρ M) (f : M ⟶ N) [Epi f] : Nonempty (Presentat
   · rw [Category.assoc, Category.assoc, ← reassoc_of% P.act m, f.comm, reassoc_of% r]
 
 end Presentation
-
-theorem Over.presentation {ρ : B →+* K} (const : ∀ c : K, ∃ s ∈ 𝒜 0, ρ s = ev c) {M} (h : Over (ambientMod 𝒜 ρ) M) : Nonempty (Presentation ρ M) := by
-  induction h with
-  | base => exact ⟨Unit, fun _ => 𝟙 _, fun _ => 𝟙 _, fun _ => Category.id_comp _, fun _ => ⟨1, .of_fixed fun g => by ext; simp, (Category.id_comp _).trans mat_one.symm⟩,
-      fun m => (GrMod.mk'_act m).trans ((Category.id_comp _).trans (Category.comp_id _)).symm⟩
-  | twist g _ ih => obtain ⟨P⟩ := ih; exact ⟨P.ι, fun _ => P.i _, fun _ => P.p _, fun _ => P.split _, fun _ => P.lies _, fun m => P.act (by simpa)⟩
-  | sum _ _ p q => exact p.some.sum q.some
-  | sub f _ _ p => exact p.some.sub const f
-  | quot f _ _ p => exact p.some.quot const f
 
 end FormsAsCovers.Rate

@@ -59,8 +59,6 @@ theorem exists_eval (q : R →+* L) {ζ : Fin d → L} {N : Ideal L} (m : ∀ j,
   exact ⟨(φ.liftOfSurjective onto ⟨MvPolynomial.eval₂Hom q ζ, fun _ h => nil.le (eval_mem (Ideal.Quotient.eq_zero_iff_mem.1 h) q m)⟩).comp (Ideal.Quotient.mk _),
     fun f p h => by rw [RingHom.comp_apply, Ideal.Quotient.eq.2 h]; exact φ.liftOfSurjective_comp_apply ..⟩
 
-theorem high_nil : (high 1).map (Ideal.Quotient.mk (high t : Ideal (Series d R))) ^ t = ⊥ := by rw [← Ideal.map_pow]; exact Ideal.map_mk_eq_bot_of_le high_pow
-
 theorem exists_swap (θ : R →+* Series d R) : ∃ σ : Series d R →+* Series d R, ∀ t (f : Series d R) (p : MvPolynomial (Fin d) R), f - p ∈ high t → σ f - p.eval₂Hom θ (-X ·) ∈ high t := by
   let σ (f : Series d R) : Series d R := fun α => coeff α ((f.truncTotal (α.degree + 1)).eval₂Hom θ (-X ·))
   have key {t} {f : Series d R} {p : MvPolynomial (Fin d) R} (h : f - p ∈ high t) : σ f - p.eval₂Hom θ (-X ·) ∈ high t := mem_high.2 fun α l => by

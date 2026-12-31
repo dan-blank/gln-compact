@@ -58,8 +58,6 @@ theorem Mild.add (h : L.Mild a) (k : L.Mild b) : L.Mild (a + b) := by
   · exact ((Mild.ofNat 2).mul k).mono (add_pos h.pos k.pos) (by linarith)
   · exact ((Mild.ofNat 2).mul h).mono (add_pos h.pos k.pos) (by linarith)
 
-theorem mild_log : L.Mild L.P.log := ⟨L.large_P.log.pos, fun n => by simpa using L.large_P.mul_log_pow_le 1 n⟩
-
 theorem Slight.mono (h : L.Slight b) (pos : 0 < a) (le : a ≤ b) : L.Slight a :=
   ⟨pos, h.pow_le.imp fun n k => le_trans (by have := L.P_pos; gcongr) k⟩
 
@@ -67,8 +65,6 @@ theorem Slight.lt_one (h : L.Slight a) : a < 1 := by
   obtain ⟨n, k⟩ := h.pow_le
   by_contra! le
   nlinarith [one_le_pow₀ (n := n) le, L.large_P.ofNat_le 2]
-
-theorem Slight.mild (h : L.Slight a) : L.Mild a := .of_le 1 h.pos (by simpa using h.lt_one.le)
 
 theorem Mild.mul_slight (h : L.Mild a) (k : L.Slight b) : L.Slight (a * b) := by
   obtain ⟨n, le⟩ := k.pow_le

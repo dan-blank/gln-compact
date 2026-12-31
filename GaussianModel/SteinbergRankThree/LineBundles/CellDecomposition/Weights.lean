@@ -92,8 +92,6 @@ variable [Finite I]
     exact AddSubmonoid.closure_mono (insert_subset ⟨F.pencil_mem i, _, _, .pencil i⟩
       (image_subset_iff.2 fun μ n => ⟨F.pull_mem i n, F.exists_net (μ := (F.pull i μ).1) ((F.map i).nef n)⟩))
 
-theorem mem_nef {μ} : μ ∈ F.weights.nef ↔ μ.1.1.Nef ∧ 0 ≤ μ.2 := .rfl
-
 variable {ι : Type*} [Finite ι] {x : ι → Scalars H F.p I} {A : ι → Set (H × P)}
 
 theorem generates_of_nef {c : AddSubmonoid (LinePencilWeight H F.p I)} {ν} {μ : ι → Line.tame H F.p} (h : ∀ a, IsUnitOn (x a) (μ a) (A a)) (k : ∀ z, ∃ a, z ∈ A a)

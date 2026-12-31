@@ -46,22 +46,6 @@ theorem toOne_legs {Z : L.Sub ι} (z : legField L n Z) :
 @[simp] theorem toOne_const (C : (Const L).Sub ι) : toOne L n (Sht.const _ n C) = Sht.const _ _ C := by
   simpa only [Sht.leg₁_const] using (toOne_legs (n := n) (legField_const C)).1
 
-theorem toOne_flow (m : legFunctions _ n X) (t : ℝ) : toOne L n ((Sht.scaling _ n).emb t X) = (Sht.scaling _ _).emb t (toOne L n X) := by
-  obtain ⟨B, x, y, h⟩ := exists_isDet L n
-  exact y.emb.eq_iff.1 ((emb_toOne h (legFunctions_flow m _)).trans ((x.emb_flow X t).trans (by rw [y.emb_flow, emb_toOne h m])))
-
-omit [NeZero n] in
-theorem act_detGL (g : GA (frank n) (Fld n)) (Y : (RankOneShtuka L n).Sub ι) : Sht.act _ (detGL n g) Y = shift L n (QuotientGroup.mk g.det⁻¹) Y := by
-  refine .trans ?_ (shift_mk (n := n) g.det⁻¹ Y).symm
-  rw [← map_inv, detGL_eq, ideleGL_eq, inv_inv]; rfl
-
-theorem toOne_act (m : legFunctions _ n X) (g) : toOne L n (Sht.act _ (resGL n g) X) = Sht.act _ (detGL n g) (toOne L n X) := by
-  obtain ⟨B, x, y, h⟩ := exists_isDet L n
-  have b : IsGeneric (matrices L) x.generic.const y.generic.model := y.generic.isGeneric
-  refine b.emb.eq_iff.1 (((exists_toOne L n).choose_spec x.generic.isGeneric b h (legFunctions_act m _)).trans ?_)
-  rw [IsGeneric.emb_act _ (restrictScalarsGL_mem ..), IsGeneric.emb_act _ (detGL_mem _)]
-  exact ((exists_toOne L n).choose_spec _ _ (IsPair.act h g) m).symm
-
 variable (h : Receives n F)
 
 def toSquare : PartialFieldEmb (legFunctions (matrices L) n) F.Sq := h.emb.compPartialFieldEmb (toOne L n)
@@ -69,9 +53,6 @@ def toSquare : PartialFieldEmb (legFunctions (matrices L) n) F.Sq := h.emb.compP
 theorem toSquare_apply : toSquare h X = h.emb (toOne L n X) := rfl
 
 @[simp] theorem toSquare_const (C : (Const L).Sub ι) : toSquare h (Sht.const _ n C) = F.sqConst C := by simp [toSquare_apply]
-
-theorem toSquare_flow (m : legFunctions _ n X) (t : ℝ) : toSquare h ((Sht.scaling _ n).emb t X) = F.sqScaling.emb t (toSquare h X) := by
-  rw [toSquare_apply, toOne_flow m, h.emb_flow, toSquare_apply]
 
 theorem toSquare_legs {Z : F.lin.Sub ι} (z : legField L n (F.incl Z)) :
     toSquare h (Sht.leg₁ L n (F.incl Z)) = F.leg₁ Z ∧ toSquare h (Sht.leg₂ L n (F.incl Z)) = F.leg₂ Z := by
@@ -83,10 +64,6 @@ theorem legs_mem_range {Z : F.lin.Sub ι} (z : legField L n (F.incl Z)) : (toSqu
 theorem isGaloisExt (G : Weil F) : IsGaloisExt (toSquare h).range ⊤ := G.isGaloisExt fun _ _ _ z => legs_mem_range h (intField_le_legField L n z)
 
 variable [Subsingleton (NumberField.InfinitePlace (Fld n))]
-
-theorem toSquare_act (G : Weil (classField L n)) (m : legFunctions _ n X) (g : GA (frank n) (Fld n)) :
-    toSquare (receives_class L n) (Sht.act _ (resGL n g) X) = G.second (artin G (QuotientGroup.mk g.det⁻¹)) (toSquare (receives_class L n) X) := by
-  rw [toSquare_apply, toOne_act m, act_detGL, emb_shift G, toSquare_apply]
 
 theorem exists_shift_eq (a : SitedFieldEmbedding (Sht (matrices L) n) Ω) (b : SitedFieldEmbedding (RankOneShtuka L n) Ω) (legs : ∀ ⦃ι : Type⦄ [Finite ι] ⦃Z : L.Sub ι⦄, legField L n Z →
     a (Sht.leg₁ L n Z) = b (Sht.leg₁ L _ Z) ∧ a (Sht.leg₂ L n Z) = b (Sht.leg₂ L _ Z)) :

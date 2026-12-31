@@ -31,11 +31,6 @@ variable [Measured L] [Finite ι] {X Y Z : L.Sub ι}
 theorem gap_sup_sup (w : Measured.fin (X ⊔ (Y ⊔ Z)) Z) : gap X (Y ⊔ Z) = gap (X ⊔ Y) Z - gap Y Z := by
   rw [eq_sub_iff_add_eq, ← gap_sup X, ← gap_sup Y, gap_add le_sup_right le_sup_right w, ← sup_assoc, gap_sup]
 
-theorem gap_anti (l : Z ≤ Y) (w : Measured.fin X Z) : gap X Y ≤ gap X Z := by
-  have e (V : L.Sub ι) : (Y.comap (.snd - .fst)).relImage V = V ⊔ Y := by
-    ext x; simp [Lin.Sub.Rel, Lin.Sub.mem_sup, ← eq_sub_iff_add_eq', Pi.sub_def]
-  simpa only [e, sup_eq_right.2 l, gap_sup] using Measured.gap_relImage (Y.comap (.snd - .fst)) w
-
 end
 
 @[reducible] def Rep.comap (R : Rep L 𝒜 σ) (A : Degrees B' J') (φ : B' →+* B) (e : J' → J) (h : ∀ {a b s}, s ∈ A.hom a b → φ s ∈ 𝒜.hom (e a) (e b)) : Rep L A fun a => σ (e a) :=

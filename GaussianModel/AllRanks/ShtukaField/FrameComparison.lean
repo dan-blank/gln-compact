@@ -120,9 +120,6 @@ theorem of_near (h : ∀ s : Finset Λ, ∀ ε > 0, ∃ K₁ K₂ : s → Ω.Sub
   · simpa using (a.ge.trans (.of_dist d)).trans b.le
   · simpa using (b.ge.trans (.of_dist fun l => (dist_comm ..).trans_le (d l))).trans a.le
 
-theorem mix (Q : Partition Ω α) {K : α → Λ → Ω.Sub Unit} (o : ∀ a l, Q.Off (K a l)) (h : ∀ a, Alike (K a) K') : Alike (fun l => Q.mix (K · l)) K' :=
-  ⟨.mix_left Q o (h · |>.le), .mix_right Q o (h · |>.ge)⟩
-
 end Alike
 
 structure Akin (ε : ℝ) (K K' : Λ → Ω.Sub Unit) : Prop where
@@ -188,28 +185,6 @@ theorem solCount_le_of_below [Finite A] (p : σ → A) (C : Ω.Sub σ) {K K' : �
   cases nonempty_fintype A
   simpa [Fintype.sum_fiberwise p fun s => ε * rk (slotOf C s), weightOf, Finset.mul_sum] using this .univ
 
-open Classical in
-theorem solCount_mix [Fintype A] (p : σ → A) (C : Ω.Sub σ) (Q : Partition Ω α) {K : α → σ → Ω.Sub Unit} (o : ∀ a s, Q.Off (K a s)) :
-    solCount p C (fun s => Q.mix (K · s)) = ∑ c : A → α, (∏ a, rk (Q (c a))) * solCount p C fun s => K (c (p s)) s := by
-  let Φ (F : Finset A) (c : A → α) := solCount p C fun s => if p s ∈ F then Q.mix (K · s) else K (c (p s)) s
-  have (F : Finset A) : ∑ c : A → α, (∏ a, rk (Q (c a))) * Φ F c = ∑ c : A → α, (∏ a, rk (Q (c a))) * Φ ∅ c := by
-    induction F using Finset.induction with
-    | empty => rfl
-    | insert a F n ih =>
-      have (c : A → α) : Φ (insert a F) c = ∑ i, rk (Q i) * Φ F (update c a i) := by
-        obtain ⟨D, r, -, e⟩ := exists_one_frame p C (fun s => if p s ∈ F then Q.mix (K · s) else K (c (p s)) s) a
-        have x (s : {s // p s = a}) : p s = a := s.2
-        have b (i) : Φ F (update c a i) = r + solCount (fun _ => ()) D (K i ·) := (e _ fun s x => by simp [x]).trans (by simp [x, n])
-        refine (e _ fun s x => by simp [x]).trans ?_
-        simp [x, b, mul_add, Finset.sum_add_distrib, solCount_one_mix D Q fun i s => o i s]
-      simp only [← ih, this, Finset.mul_sum]
-      conv_rhs => enter [2, c]; rw [← Q.mean_const (_ * _)]
-      simp only [← Fintype.sum_prod_type']
-      refine Fintype.sum_bijective (fun q => (update q.1 a q.2, q.1 a)) (Involutive.bijective fun _ => by simp) _ _ fun q => ?_
-      have : ∏ b ∈ {a}ᶜ, rk (Q (update q.1 a q.2 b)) = ∏ b ∈ {a}ᶜ, rk (Q (q.1 b)) := Finset.prod_congr rfl (by simp +contextual)
-      simp only [Fintype.prod_eq_mul_prod_compl a, this, update_self]; ring
-  simpa [Φ, ← Finset.sum_mul, ← Fintype.prod_sum fun (_ : A) i => rk (Q i)] using this .univ
-
 variable (j : SitedFieldEmbedding k Ω) {T T' : B → Λ → Ω.Sub Unit}
 
 theorem RankTest.value_le_of_below (t : RankTest k B Λ) (h : ∀ a, Below ε (fun s => T (t.kind a) (t.label s)) fun s => T' (t.kind a) (t.label s)) :
@@ -257,21 +232,6 @@ theorem Formula.abs_gap_sub_le (e : Formula k B Λ ι) (z : 0 ≤ ε) (h : ∀ a
 
 theorem invariants_eq_of_alike (h : ∀ b, Alike (T b) (T' b)) : invariants j T = invariants j T' := by
   ext; simp only [invariants_iff, Formula.gap_eq_of_alike j _ h]
-
-theorem invariants_of_closed {A : Type*} {S : Set Site} (c : S.Countable) (kind : A → B) (g : A → Perm Site) {X : Ω.Sub ι} (x : On S X)
-    (off : ∀ a l, On Sᶜ (perm (g a) (T (kind a) l))) (indep : ∀ a b l m, a ≠ b → Indep (perm (g a) (T (kind a) l)) (perm (g b) (T (kind b) m)))
-    (h : ∀ P : Class Ω, P.Closed → (∀ {ι : Type} [Finite ι] (C : k.Sub ι), On S C → P (j C)) → (∀ a l, P (perm (g a) (T (kind a) l))) → P X) :
-    invariants j T X := fun ε p => by
-  obtain ⟨Y, y, d⟩ := Class.closure_iff.1 (h (((On S).image j.toHom).span fun q : A × Λ => perm (g q.1) (T (kind q.1) q.2)) (Class.closed_span _ _)
-    (fun C o => Class.le_span _ _ ⟨C, o, rfl⟩) fun a l => Class.span_self _ (fun q : A × Λ => perm (g q.1) (T (kind q.1) q.2)) (a, l)) ε p
-  obtain ⟨m, f, _, ⟨R, r, rfl⟩, rfl⟩ := Class.adjoin_iff_pi.1 y
-  let u := Setoid.kerLift fun i => (f i).1
-  have := Fintype.ofFinite (Quotient (Setoid.ker fun i => (f i).1))
-  let e : Formula k B Λ ι := ⟨⟨Fin m × Unit, _, fun s => ⟦s.1⟧, fun a => kind (u a), fun s => (f s.1).2⟩, R⟩
-  refine ⟨e, (Formula.gap_eq_of_placed (g := fun a => g (u a)) ⟨fun _ => off .., fun n => indep _ _ _ _ ((Setoid.kerLift_injective _).ne n)⟩ c x r).trans_lt ?_⟩
-  have : e.input T (fun a => g (u a)) = .pi fun i => perm (g (f i).1) (T (kind (f i).1) (f i).2) :=
-    Lin.Sub.ext fun z => mem_directSumSub₂.trans (Iff.trans ⟨fun h a => h (a, ()), fun h s => h s.1⟩ mem_pi.symm)
-  rwa [Formula.eval, this]
 
 theorem swaps_invariants [Complete k] [IsRich k] (T : B → Λ → Ω.Sub Unit) : j.range.Swaps (invariants j T) := by
   intro π R c f ι _ X x ε p

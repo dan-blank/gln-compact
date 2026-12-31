@@ -16,14 +16,6 @@ theorem natDegree_lagrange_lt (z : Fin 3 → F) {m s k} (l : k < ℓ ^ (3 * (m +
   grw [lagrange, Lagrange.basis, natDegree_prod_le, this]
   simpa using card_erase_lt_of_mem (mem_range.2 l)
 
-theorem natDegree_lagrangeInterpolant_lt (z : Fin 3 → F) (m j) : (lagrangeInterpolant z m j).natDegree < ℓ ^ (3 * m) := by
-  refine (natDegree_sum_le_of_forall_le _ _ fun k c => (natDegree_smul_le ..).trans (Nat.le_sub_one_of_lt ?_)).trans_lt (Nat.sub_one_lt (NeZero.ne _))
-  exact natDegree_lagrange_lt z (s := 0) (mem_range.1 c)
-
-theorem map_lagrangeInterpolant {F' : Type} [NontriviallyNormedField F'] [NormedAlgebra ℚ_[ℓ] F'] (φ : F →ₐ[ℚ_[ℓ]] F') (z : Fin 3 → F) (m j) :
-    (lagrangeInterpolant z m j).map (φ : F →+* F') = lagrangeInterpolant (fun j => φ (z j)) m j := by
-  simp [lagrangeInterpolant, lagrange, Lagrange.basis, Lagrange.basisDivisor, Algebra.smul_def, Polynomial.map_sum, Polynomial.map_prod, dot_apply]
-
 private theorem one_lt_ell : (1 : ℝ) < ℓ := Nat.one_lt_cast.2 Datum.prime.out.one_lt
 
 section

@@ -90,11 +90,4 @@ theorem le_solutions' (m : Q.IsMatrix V ρ) (N θ X) (n : 𝒦.Frame N := by amb
   have := m.const; have := m.valid
   (n.price_length_dimension_bound_of_one_le θ).le_solutions ((n.mul_const m.const d).price_length_dimension_bound_of_one_le θ) (f.price_length_dimension_bound_of_one_le θ) m X
 
-theorem solutions_le' (m : Q.IsMatrix V ρ) (N θ X Z) (z : Z ≤ X * Q.source) (r : 1 ≤ ρ := by degs) (n : 𝒦.Frame N := by amb)
-    (f : 𝒦.Frame (N * V) := by amb) (g : V.gen ≤ N.gen := by degs) (t : 1 ≤ θ := by degs) (b : ∀ i, 2 * θ ≤ N.deg i := by amb)
-    (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (o : Lies Q.sitesᶜ X := by sites) :
-    𝒦.gauss (N * Q) θ Z + 𝒦.gauss (N * V) θ (X * Q.source) / ρ ≤ 𝒦.gauss N θ X + 𝒦.gauss (N * V) θ Z + 2 * (𝒦.H ^ 2 * 𝒦.η) :=
-  have := m.const; have := m.valid
-  (n.price_length_dimension_bound_of_one_le θ).solutions_le ((n.mul_const m.const d).price_length_dimension_bound_of_one_le θ) (f.price_length_dimension_bound_of_one_le θ) m X Z z
-
 end RankTwoForms.Lift.Kit

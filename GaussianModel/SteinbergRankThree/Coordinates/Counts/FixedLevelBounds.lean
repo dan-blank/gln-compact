@@ -17,9 +17,6 @@ theorem countAt_nonneg (hw : 0 < w) : 0 ≤ countAt 𝒜 z m w M := by
 theorem countAt_le (hw : 0 < w) : countAt 𝒜 z m w M ≤ w ^ 3 := by
   rw [countAt_eq_portion]; exact mul_le_of_le_one_right (by positivity) (portion_le_one 𝒜)
 
-theorem Mark.cond_mono (e : μ.shift = ν.shift) (l : ∀ u, ν.thick u ≤ max (μ.thick u) 0) {x} (h : μ.cond z m w x) : ν.cond z m w x := by
-  rw [Mark.cond, ← e]; exact Vanishes.mono h fun u p => (le_max_iff.1 (l u)).resolve_right p.not_ge
-
 variable (hz : LinearIndependent ℚ_[ℓ] z)
 include hz
 

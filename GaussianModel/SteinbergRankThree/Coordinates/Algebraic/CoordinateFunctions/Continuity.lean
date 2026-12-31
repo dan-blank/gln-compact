@@ -83,13 +83,6 @@ theorem eventually_dist_value (hg : Continuous g) (hu : Continuous u) (hs : Cont
     simp only [Real.exp_add, Real.exp_neg, Real.exp_log (modulus_pos h)]; ring
   rw [m, m, w, w, gap_scale (Real.exp_pos r)]
 
-theorem equicontinuous_value (hg : Continuous g) (hu : Continuous u) (hs : Continuous s) (ht : Continuous t) :
-    Equicontinuous fun (y : Hs × (Fin 3 → Cl)) x => ((q.pull (g x) (u x)).scale (s x) (t x)).value y.1 y.2 := fun a =>
-  Metric.equicontinuousAt_iff_right.2 fun _ e => (q.eventually_dist_value hg hu hs ht a e).mono fun _ h y => by simpa using h 0 1 y.1 y.2
-
-theorem continuous_value (hg : Continuous g) (hu : Continuous u) (hs : Continuous s) (ht : Continuous t) (z ζ) :
-    Continuous fun x => ((q.pull (g x) (u x)).scale (s x) (t x)).value z ζ := (q.equicontinuous_value hg hu hs ht).continuous (z, ζ)
-
 theorem equicontinuous_scales (hg : Continuous g) (hs : Continuous s) (ht : Continuous t) :
     Equicontinuous fun (y : ℝ × Addrˣ × Hs) x => (((q.translate (g x)).scale (s x) (t x)).scale y.1 y.1).coord y.2.1 y.2.2 := fun a =>
   Metric.equicontinuousAt_iff_right.2 fun _ e => (q.eventually_dist_value hg continuous_zero
@@ -99,18 +92,5 @@ theorem equicontinuous_scales (hg : Continuous g) (hs : Continuous s) (ht : Cont
 theorem equicontinuous_scale (hg : Continuous g) (hs : Continuous s) (ht : Continuous t) :
     Equicontinuous fun (y : Addrˣ × Hs) x => ((q.translate (g x)).scale (s x) (t x)).coord y.1 y.2 := by
   simpa [Function.comp_def] using (q.equicontinuous_scales hg hs ht).comp (0, ·)
-
-theorem eventually_dist_scale (e : 0 < ε) : ∀ᶠ x : Addrˣ × ℝ × ℝ in 𝓝 (1, 0), ∀ s g z,
-    dist ((q.scale (s + x.2.1) (s + x.2.2)).coord (g * x.1) z) ((q.scale s s).coord g z) ≤ ε := by
-  filter_upwards [Metric.equicontinuousAt_iff_right.1 (q.equicontinuous_scales continuous_fst continuous_snd.fst continuous_snd.snd (1, 0)) ε e] with x h s g z
-  rw [dist_comm]; simpa [coord_mul, translate_scale, scale_scale] using (h (s, g, z)).le
-
-theorem eventually_dist_coord (e : 0 < ε) : ∀ᶠ h in 𝓝 1, ∀ g z, dist (q.coord (g * h) z) (q.coord g z) ≤ ε :=
-  (q.eventually_dist_scale e).curry_nhds.mono fun _ h => by simpa using h.self_of_nhds 0
-
-theorem equicontinuous_coord : Equicontinuous fun z g => q.coord g z :=
-  (q.equicontinuous_value continuous_id continuous_zero (continuous_modulus.log fun h => (modulus_pos h).ne').neg continuous_zero).comp (·, 0)
-
-theorem continuous_coord (z) : Continuous fun g => q.coord g z := q.equicontinuous_coord.continuous z
 
 end SteinbergRankThree.Coordinates.Reader

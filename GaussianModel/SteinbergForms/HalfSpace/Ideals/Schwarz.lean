@@ -63,17 +63,4 @@ theorem schwarz_gap : ∃ C ≥ (1 : ℝ≥0), ∀ 𝕜 f (x z : Hs m) t B, IsFn
   · exact (h x z l).2 𝕜 f t B a v fun y e _ => b y (spread_eq_one.2 fun a => (spread_eq_one.1 (h x z l).1 a).symm.trans (spread_eq_one.1 e a))
   · exact le_mul_of_le_of_one_le (b z (spread_self z)) (one_le_pow₀ l)
 
-theorem schwarz_section : ∃ C ≥ (1 : ℝ≥0), ∀ 𝕜 (x : Hs m) (R n t : ℕ) B, ∀ f ∈ Sec 𝕜 (region (Hs m) R) fun z => B * canon z ^ n, ZeroAt x t f →
-    f ∈ Sec 𝕜 (region (Hs m) R) fun z => B * canon z ^ n * (C * gap x z) ^ t :=
-  (schwarz_gap (m := m)).imp fun C ⟨c, h⟩ => ⟨c, fun 𝕜 x R n t B f a v => ⟨a.1, fun z M => h 𝕜 f x z t _ a.1 v fun y e =>
-    canon_congr e ▸ a.2 y (by rwa [mem_region_iff_height, ← height_congr e, ← mem_region_iff_height])⟩⟩
-
-theorem schwarz_graph : ∃ C ≥ (1 : ℝ≥0), ∀ (P : Type) [Leaf P] (𝕜) (φ : P → Hs m) (R n t : ℕ) (B : P → ℝ≥0),
-    ∀ F ∈ Sec 𝕜 (region (P × Hs m) R) fun z => B z.1 * canon z.2 ^ n, (∀ p ∈ region P R, ZeroAt (φ p) t fun z => F (p, z)) →
-    F ∈ Sec 𝕜 (region (P × Hs m) R) fun z => B z.1 * canon z.2 ^ n * (C * gap (φ z.1) z.2) ^ t := by
-  refine (schwarz_section (m := m)).imp fun C ⟨c, h⟩ => ⟨c, fun P _ 𝕜 φ R n t B F a v => ⟨a.1, fun z M => ?_⟩⟩
-  obtain ⟨k, f⟩ := a.1.exists_slice z.1
-  rw [mem_region_prod] at M
-  exact (h k _ R n t (B z.1) _ ⟨f, fun y i => a.2 (z.1, y) (mem_region_prod.2 ⟨M.1, i⟩)⟩ (v _ M.1)).2 _ M.2
-
 end SteinbergForms.Lam

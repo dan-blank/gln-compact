@@ -56,43 +56,5 @@ theorem alike_left (μ : Type) [Finite μ] [Nonempty μ] : Alike T 0 (y.left μ)
   have := (q.source x).1 ⟨_, r⟩
   exact ⟨by rw [times_top, times_lattice, left_lattice, mem_inf, k a.1, Hom.map_packBase]; tauto, fun i => k (a.2 i)⟩
 
-theorem alike_times {Z : K.Sub Unit} (a : y.Lies S) (z : On (T ∪ S)ᶜ Z) (n : 0 < rk Z) : Alike T 0 (y.times Z) y := by
-  obtain ⟨A, l, cA, a⟩ := a.exists_countable
-  obtain ⟨Q, l', cQ, z⟩ := On.exists_countable z
-  obtain ⟨Z', z', r⟩ : ∃ Z' : K.Sub Unit, On (T ∪ A ∪ Q)ᶜ Z' ∧ rk Z = rk Z' :=
-    let ⟨g, _, f⟩ := exists_perm_off (X := (⊤ : K.Sub Unit)) ((cT.union cA).union cQ) (Class.top _) Z; ⟨_, f, by simp⟩
-  obtain ⟨R, f, i, e⟩ : ∃ R, On (T ∪ A)ᶜ R ∧ GraphIso (sub R) ⊥ (sub Z) ⊥ (sub Z') ∧ ∀ x x', (sub R).Rel x x' → (x ∈ (ball 0 : K.Mod Unit) ↔ x' ∈ (ball 0 : K.Mod Unit)) := by
-    obtain ⟨b, f⟩ := exists_basis_off (M := lat Z') (E := Z) (by simpa) (cT.union cA) (by sites) (by sites)
-    exact ⟨b.rel, f, by simpa using b.sub_iso, fun x x' r => ⟨fun m => (b.image.le (mem_relImage.2 ⟨x, m, r⟩)).2, fun m =>
-      (b.down_self.le (mem_relPreimage.2 ⟨x', ⟨by simpa using b.up_le ⊤ (mem_relImage.2 ⟨x, trivial, r⟩), m⟩, r⟩)).2⟩⟩
-  have rel (x x') : (inter fun i : ι => (sub R).comap ((Mat.pull fun _ => i).prod (.pull fun _ => i))).Rel x x' ↔ ∀ i, (sub R).Rel (fun _ => x i) fun _ => x' i :=
-    mem_inter.trans (forall_congr' fun k => rel_comap_prod.trans (by simp [Function.comp_def]))
-  refine ⟨T ∪ A ∪ Q, ⊤, Z', _, by grind, (a.mono (by grind)).times (by sites), a.mono (by grind), Class.top _, z', ?_, by simpa using mul_pos n p, by simp [r],
-    (matches_of_iff _ (inter fun i : ι => (sub R).comap ((Mat.pull fun _ => i).prod (.pull fun _ => i))) (fun x m => ?_) (fun x m => ?_) fun x x' r => ?_).mono (by simp)⟩
-  · exact Class.inf _ (Class.inter _ fun _ => by sites) (by simp only [times_lattice]; sites)
-  · choose v h using fun k => mem_map_fst.1 (i.source.ge (mem_pow.1 m.1.2 k))
-    exact mem_map_fst.2 ⟨(v · ()), (rel ..).2 h⟩
-  · choose v h using fun k => mem_map_snd.1 (i.target.ge (mem_pow.1 m.2 k))
-    exact mem_map_snd.2 ⟨(v · ()), (rel ..).2 h⟩
-  rw [rel] at r
-  have k {Y : K.Mod ι} (l : ValuedField.Lies A Y) : x ∈ Y ↔ x' ∈ Y := by
-    have h {R : K.Sub (Unit ⊕ Unit)} {x x' : ι → _} (f : On (T ∪ A)ᶜ R) (z : ∀ v, (sub R).Rel 0 v → v = 0)
-        (e : ∀ x x', (sub R).Rel x x' → x ∈ (ball 0 : K.Mod Unit) → x' ∈ (ball 0 : K.Mod Unit))
-        (r : ∀ i, (sub R).Rel (fun _ => x i) fun _ => x' i) (m : x ∈ Y) : x' ∈ Y := by
-      have : (lat R).map .fst = lat (R.map .fst) := (lat_map_le ..).antisymm fun x ⟨a, b⟩ =>
-        let ⟨v, r⟩ := mem_map_fst.1 ((sub.map_map ..).le a); mem_map_fst.2 ⟨v, r, (ball_prod 0).le (rel_prod.2 ⟨b, e _ _ r b⟩)⟩
-      obtain ⟨u, m, s⟩ : (fun q => x q.1) ∈ (Y ⊡ lat R).map (Mat.fst.right ι) := by
-        rw [← product_map _, this, product_lat, Hom.map_map]
-        exact ⟨mem_left.2 fun _ => m, mem_right.2 fun i => mem_map_fst.2 ⟨_, r i⟩⟩
-      rw [product_lat] at m
-      convert mem_left.1 m.1 (.inr ()) with i
-      have := (r i).sub (mem_iff_rel.1 (mem_right.1 m.2 i))
-      exact sub_eq_zero.1 (congrFun (z (_ - _) (by convert this; ext; simpa [sub_eq_zero, eq_comm] using congrFun s (i, ()))) ())
-    exact ⟨h f (fun v r => mem_bot.1 (i.slack.le (by simpa [Lin.Sub.Rel] using r))) (fun _ _ r => (e _ _ r).1) r,
-      h (Class.relSymm _ f) (fun v r => mem_bot.1 (i.kernel.le (by simpa [Lin.Sub.Rel] using (show (sub R).Rel v 0 by simpa using r)))) (fun _ _ r => (e _ _ (by simpa using r)).2) (by simpa using r)⟩
-  have h₁ : x ∈ (sub Z).pow ι := mem_pow.2 fun k => i.source.le (mem_map_fst.2 ⟨_, r k⟩)
-  have h₂ : x' ∈ (sub Z').pow ι := mem_pow.2 fun k => i.target.le (mem_map_snd.2 ⟨_, r k⟩)
-  exact ⟨by rw [times_top, times_lattice, times_lattice, mem_inf, mem_inf, k a.1]; tauto, fun i => k (a.2 i)⟩
-
 end FinModule
 end RankTwoForms.Heights

@@ -23,8 +23,6 @@ variable (S ψ) in
 def selfPair : ℝ := ∫ z, ψ z * (2 * |(S.classOf ψ).eval z|)
 
 theorem Balanced.drift_nonneg (h : Balanced S ψ) : 0 ≤ drift ψ := integral_nonneg fun z => mul_nonneg (h.1.2 z) (by positivity)
-theorem Balanced.selfPair_nonneg (h : Balanced S ψ) : 0 ≤ selfPair S ψ := integral_nonneg fun z => mul_nonneg (h.1.2 z) (by positivity)
-
 def FlatSheaf.Near (W : FlatSheaf k U K) (x v : U) (Y' Y : K.Sub ι) (e : ℝ) (ψ : Z → ℝ) : Prop :=
   ∃ (κ : Type) (_ : Finite κ) (X : K.Sub κ), W.Embeds Y' Y X ∧ ∫ z, ψ z * W.form X (Probe.shift z x + v) ≤ e
 

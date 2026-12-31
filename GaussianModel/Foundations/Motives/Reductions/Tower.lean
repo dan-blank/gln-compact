@@ -93,17 +93,6 @@ end Onto
 namespace Tower
 variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {F : Frobenii D} {N : SubField L} {ρ : Acts Z N} (T : Tower F ρ)
 
-theorem eventually_inertia_le_ker : ∀ᶠ p in cofinite, T.inertia p ≤ Z.ker := by
-  obtain ⟨Y, q, -, lie, -, k, -⟩ := Onto.exists_lie (1 : Z →ₜ* Unit) Local.noSmall_discrete
-  exact (T.curve q lie).eventually_good.mono fun p h u m => ((k u).1 ((T.good_iff q lie p).1 h u m)).1
-
-theorem good_subset {q : Onto Z Z'} {q' : Onto Z Z''} (l l') (h : ∀ u, q u = 1 → q' u = 1) : (T.curve q l).good ⊆ (T.curve q' l').good :=
-  fun p m => (T.good_iff ..).2 fun u i => h u ((T.good_iff ..).1 m u i)
-
-theorem energy_comp {q : Onto Z Z'} {q' : Onto Z Z''} (l l') {r : Onto Z' Z''} (e : ∀ z, r (q z) = q' z) {ψ} (o : IsOpenProfile ψ) :
-    (T.curve q l).energy (ψ ∘ r) = (T.curve q' l').energy ψ := by
-  rw [T.energy_curve q l (r.isOpenProfile o), T.energy_curve q' l' o]; simp [comp_def, e]
-
 @[simp] theorem galois_real (t : ℝ) : T.galois (Z.real t) = 1 := by
   simpa using TotallyDisconnectedSpace.eq_of_continuous (fun t => T.galois (Z.real t)) (by fun_prop) t 0
 

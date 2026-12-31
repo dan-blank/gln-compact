@@ -91,8 +91,4 @@ def resize : Sheaves P :=
       obtain ⟨T, e, n, H, C, m, -, k, b⟩ := exists_copy R K same am
       simpa only [k, m, Objects.cost, C] using b _ _ _ (T.layers (n.ge x) (n.ge y) (o.imp fun _ => (k _ _).2)) }
 
-theorem resize_op : (resize R K reg same am).op = (K.sheaves reg R).op := rfl
-
-theorem resize_res : (resize R K reg same am).res = (K.sheaves reg R).res := rfl
-
 end FormsAsCovers.Summit.Hecke

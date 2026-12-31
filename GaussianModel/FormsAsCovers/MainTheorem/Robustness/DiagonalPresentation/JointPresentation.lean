@@ -67,10 +67,6 @@ theorem down_im (h : U ≤ A.Γ ω) (x : consts R) : (V.down U).map (V.const x) 
 
 theorem range_const (x) : (V.const x).range = V.down (A.im x (A.Γ ω)) := by rw [← V.down_im le_rfl, down_top, Submodule.map_top]
 
-theorem down_inf {W} (h : U ≤ W) (k : U' ≤ W) (le : V.ker ⊓ W ≤ U') : V.down U ⊓ V.down U' ≤ V.down (U ⊓ U') := by
-  rintro _ ⟨⟨ξ, a, rfl⟩, ζ, b, e⟩
-  exact ⟨ξ, ⟨a, (U'.sub_mem_iff_left b).1 (le ⟨⟨ξ - ζ, by simp [e], rfl⟩, sub_mem (h a) (k b)⟩)⟩, rfl⟩
-
 theorem len_eq (h : U ≤ A.Γ ω) (k : U' ≤ A.Γ ω) : G (V.down U) (V.down U') = G U (U' ⊔ V.ker) := by
   obtain ⟨U, rfl⟩ := exists_map h; obtain ⟨U', rfl⟩ := exists_map k
   rw [down_map, down_map, ker, ← Submodule.map_sup, G.map_left, G.map_left, Submodule.comap_map_eq, Submodule.comap_map_eq_of_injective (A.Γ ω).injective_subtype]

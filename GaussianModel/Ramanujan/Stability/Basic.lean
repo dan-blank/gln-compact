@@ -39,10 +39,6 @@ theorem Turns.between (h : σ.Turns τ F ε) (k : σ.Between a b E) : τ.Between
 theorem Turns.bounded (h : σ.Turns τ F ε) {ι : Type*} {A : ι → D} : σ.Bounded A → τ.Bounded fun n => F (A n) :=
   fun ⟨_, _, k⟩ => ⟨_, _, fun n => ⟨h.2 (k n).1, h.1 (k n).2⟩⟩
 
-theorem raises_shift (σ : Slicing D) (n : ℤ) : σ.Raises σ (·⟦n⟧) (-(n * π)) := fun _ _ k => k.shift n
-
-theorem lowers_shift (σ : Slicing D) (n : ℤ) : σ.Lowers σ (·⟦n⟧) (n * π) := fun _ _ k => k.shift n
-
 theorem raises_iff_lowers {G : D' → D} (p : ∀ A B, Perp (F A) B ↔ Perp A (G B)) : σ.Raises τ F ε ↔ τ.Lowers σ G ε :=
   ⟨fun h _ _ k => σ.above_iff.2 fun _ l => (p ..).1 ((h l).perp k), fun h _ _ k => τ.below_iff.2 fun _ l => (p ..).2 (k.perp (h l))⟩
 
@@ -51,12 +47,6 @@ theorem Raises.adjoint {F : D ⥤ D'} {G : D' ⥤ D} (h : σ.Raises τ F.obj ε)
 
 theorem Lowers.adjoint {F : D ⥤ D'} {G : D' ⥤ D} (h : τ.Lowers σ G.obj ε) (j : F ⊣ G) : σ.Raises τ F.obj ε :=
   (raises_iff_lowers fun _ _ => Perp.adj_iff j).2 h
-
-theorem Turns.of_raises {e : D ≌ D'} (h : σ.Raises τ e.functor.obj ε) (h' : τ.Raises σ e.inverse.obj ε) : σ.Turns τ e.functor.obj ε :=
-  ⟨h, h'.adjoint e.symm.toAdjunction⟩
-
-theorem Turns.of_lowers {e : D ≌ D'} (h : σ.Lowers τ e.functor.obj ε) (h' : τ.Lowers σ e.inverse.obj ε) : σ.Turns τ e.functor.obj ε :=
-  ⟨h'.adjoint e.toAdjunction, h⟩
 
 theorem Turns.inverse {e : D ≌ D'} (h : σ.Turns τ e.functor.obj ε) : τ.Turns σ e.inverse.obj ε :=
   ⟨h.2.adjoint e.symm.toAdjunction, h.1.adjoint e.toAdjunction⟩
@@ -81,17 +71,6 @@ theorem Lowers.of_thin (x : ∀ ⦃A B C⦄, IsExt A B C → IsExt (F A) (F B) (
 
 theorem Turns.cuts {F : D ⥤ D'} [F.CommShift ℤ] [F.IsTriangulated] (h : σ.Turns τ F.obj 0) (t : σ.Cuts θ A E B) :
     τ.Cuts θ (F.obj A) (F.obj E) (F.obj B) := ⟨t.1.map F, (h.1 t.2).mono, (h.2 t.3).mono⟩
-
-theorem Turns.isCut {F : D ⥤ D'} [F.CommShift ℤ] [F.IsTriangulated] (h : σ.Turns τ F.obj 0) {f : A ⟶ E} {g : E ⟶ B} (t : σ.IsCut θ f g) :
-    τ.IsCut θ (F.map f) (F.map g) := ⟨t.1.map F, (h.1 t.2).mono, (h.2 t.3).mono⟩
-
-theorem _root_.RamanujanBound.Built.isBelow {S : D → Prop} (h : Built S E) (k : ∀ A, S A → σ.below θ A) : σ.below θ E := by
-  induction h with
-  | of h => exact k _ h
-  | zero h => exact .zero h
-  | ext t _ _ p q => exact t.below₂ p q
-  | shift _ p => exact p.shift 1
-  | retract r _ p => exact p.retract r
 
 def rotate (σ : Slicing D) (a : ℝ) : Slicing D where
   below θ := σ.below (θ - a)
@@ -161,8 +140,6 @@ theorem biproduct {ι : Type*} {A : ι → D} [HasBiproduct A] (h : ∀ j, σ.Up
   (pi h).of_iso (biproduct.isoProduct A).symm
 
 end Upper
-
-theorem upper_shift {n : ℤ} : σ.Upper θ (E⟦n⟧) ↔ σ.Upper (θ + n * π) E := ⟨(·.of_shift), (·.shift n)⟩
 
 theorem _root_.RamanujanBound.IsExt.upper₂ (t : IsExt A B C) (h : σ.Upper θ A) (h' : σ.Upper θ C) : σ.Upper θ B := fun X k => t.perp_right (h X k) (h' X k)
 

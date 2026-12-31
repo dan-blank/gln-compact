@@ -120,16 +120,10 @@ theorem germ_comap (f : Mat κ ι) : germ Θ P (fun t => (A t).comap f) = (germ 
 theorem germ_perm (g) : germ Θ P (fun t => perm g (A t)) = perm g (germ Θ P A) :=
   have := a.hasLim fun t => t; (congrArg _ (ultralimit_perm A g)).trans (PartialFieldEmb.map_perm _ g (a.legField_ulim ends))
 
-theorem on_germ {S} (o : ∀ᶠ t in cocompact Posn, On S (A t)) : On S (germ Θ P A) :=
-  have := a.hasLim fun t => t; (SubField.incl _).on_iff.1 (a.incl_germ ▸ on_ultralimit (ends.eventually o))
-
 include b
 
 theorem germ_inf : germ Θ P (fun t => A t ⊓ B t) = germ Θ P A ⊓ germ Θ P B :=
   have := a.hasLim fun t => t; have := b.hasLim fun t => t; (congrArg _ (ultralimit_inf A B)).trans (PHom.map_inf _ (a.legField_ulim ends) (b.legField_ulim ends))
-
-theorem germ_sup : germ Θ P (fun t => A t ⊔ B t) = germ Θ P A ⊔ germ Θ P B :=
-  have := a.hasLim fun t => t; have := b.hasLim fun t => t; (congrArg _ (ultralimit_sup A B)).trans (PHom.map_sup _ (a.legField_ulim ends) (b.legField_ulim ends))
 
 theorem exc_germ_eq_genericExcess : exc (germ Θ P A) (germ Θ P B) = genericExcess A B := (PartialRankEmbedding.exc_apply_apply _ (a.legField_ulim ends) (b.legField_ulim ends)).trans (a.excess_ulim_eq_genericExcess ends b)
 
@@ -180,18 +174,6 @@ def atLegs : SitedFieldEmbedding (FnField Θ P) (FieldUltrapower 𝒰 L) := (Q.e
 
 theorem atLegs_germ (a : Q.IsFn P A) : Q.atLegs l h (germ Θ P A) = ulim 𝒰 fun i => A (τ i) := (Q.exists_atLegs l h).choose_spec a
 
-theorem range_atLegs : (Q.atLegs l h).range = legField Θ P 𝒰 τ := by
-  refine le_antisymm ((SitedFieldEmbedding.range_le _).2 fun _ _ Y => ?_) fun _ _ Y y => ?_
-  · obtain ⟨A, a, -, rfl⟩ := Q.exists_germ Y
-    exact Q.atLegs_germ l h a ▸ a.legField_ulim h
-  · obtain ⟨A, a, -, rfl⟩ := (Q.legField_iff l h).1 y
-    exact Q.atLegs_germ l h a ▸ SitedFieldEmbedding.range_self ..
-
 variable {I' : Type} {𝒰' : Ultrafilter I'} {τ' : I' → Posn} (h' : Tendsto τ' 𝒰' (cocompact Posn))
-
-def moveLegs : PartialFieldEmb (legField Θ P 𝒰 τ) (FieldUltrapower 𝒰' L) := ((Q.atLegs l h).transfer (Q.atLegs l h')).restrict (Q.range_atLegs l h).ge
-
-theorem moveLegs_ultralimit (a : Q.IsFn P A) : Q.moveLegs l h h' (ulim 𝒰 fun i => A (τ i)) = ulim 𝒰' fun i => A (τ' i) := by
-  simp [moveLegs, ← Q.atLegs_germ l h a, ← Q.atLegs_germ l h' a]
 
 end RankTwoForms.Square

@@ -37,9 +37,6 @@ def Like : AddCon (Line P Γ H) where
 theorem like_const (n) : Like (const P Γ H n) 0 :=
   ⟨⟨rfl, _, fun _ _ => (mul_one _).ge⟩, rfl, ((ℓ : ℝ≥0) ^ n)⁻¹, fun _ _ => (inv_mul_cancel₀ (zpow_pos ell_pos n).ne').ge⟩
 
-theorem Below.like_sup (h : ν.Below μ) : Like (μ.sup ν h.factor.symm) μ :=
-  ⟨⟨Eq.refl _, h.le.elim fun C l => ⟨1 ⊔ C, fun g z => by grw [sup_ω, l, max_mul, one_mul]⟩⟩, .of_le (Eq.refl _) fun _ _ => le_sup_left⟩
-
 end Line
 
 variable (ι : Type) [Fintype ι]

@@ -19,9 +19,7 @@ def within : Subring (MvPowerSeries ι K) where
   zero_mem' _ := zero_mem _
   neg_mem' a d := neg_mem (a d)
 
-theorem mem_within : F ∈ within ι S ↔ ∀ d, coeff d F ∈ S := .rfl
 theorem within_mono (l : S ≤ T) : within ι S ≤ within ι T := fun _ h d => l (h d)
-theorem C_within {c} (h : c ∈ S) : C c ∈ within ι S := fun d => by classical rw [coeff_C]; split_ifs <;> simp [h]
 theorem X_within (j : ι) : X j ∈ within ι S := fun d => by classical rw [coeff_X]; split_ifs <;> simp
 theorem smul_within {c} (h : c ∈ S) (m : F ∈ within ι S) : c • F ∈ within ι S := fun d => mul_mem h (m d)
 theorem pull_within [Finite ι] {ψ : Germ κ ι K} (h : ∀ j, ψ j ∈ within κ S) (m : F ∈ within ι S) : ψ.pull F ∈ within κ S := fun e => by
@@ -207,8 +205,6 @@ theorem coeff_le (m : F ∈ bounded ι) {r : ι → ℝ} (p : ∀ j, 0 < r j) (l
 
 theorem coeff_le_sup (m : F ∈ bounded ι) (h : ∀ t, ‖t‖ < 1 → ‖ev F t‖ ≤ B) (d) : ‖coeff d F‖ ≤ B := by
   simpa using coeff_le m (r := 1) (fun _ => one_pos) (fun _ => le_rfl) (fun t l => h t ((pi_norm_lt_iff one_pos).2 l)) d
-
-theorem poly_coeff_le {p : MvPolynomial ι ℂ_[ℓ]} (h : ∀ t, ‖t‖ < 1 → ‖p.eval t‖ ≤ B) (d) : ‖p.coeff d‖ ≤ B := coeff_le_sup (coe_bounded p) (by simpa using h) d
 
 theorem ext_ev (a : F ∈ bounded ι) (b : G ∈ bounded ι) (h : ∀ t, ‖t‖ < 1 → ev F t = ev G t) : F = G :=
   sub_eq_zero.1 (MvPowerSeries.ext fun d => norm_le_zero_iff.1 (coeff_le_sup (sub_mem a b) (fun t l => by simp [ev_sub a b l, h t l]) d))

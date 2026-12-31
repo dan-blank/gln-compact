@@ -72,43 +72,4 @@ theorem exists_sum (h : φ X ∣ X ^ n) (f : k⟦X⟧) : ∃ x : ℕ → k⟦X�
     · rw [mul_sub, ← e, ← Polynomial.eval₂_C_X_eq_coe, eval₂_trunc_eq_sum_range]
       simp [r f, add_mul, sum_add_distrib, mul_sum, mul_assoc, sub_sub]
 
-theorem exists_expansion {V : Type*} [CommRing V] [IsDomain V] [Algebra k V] {π : V} (z : π ≠ 0) (u : ¬IsUnit π)
-    (h : ∀ x, ∃ c, π ∣ x - algebraMap k V c) : ∃ φ : V →ₐ[k] k⟦X⟧, φ π = X ∧ ∀ x, ¬π ∣ x → IsUnit (φ x) := by
-  have A n (x : V) : ∃ P : Polynomial k, π ^ n ∣ x - aeval π P := by
-    induction n with
-    | zero => simp
-    | succ n i =>
-      obtain ⟨P, y, e⟩ := i; obtain ⟨c, w, f⟩ := h y
-      exact ⟨P + .X ^ n * .C c, w, by simp; linear_combination e + π ^ n * f⟩
-  have B n (P : Polynomial k) (d : π ^ n ∣ aeval π P) : X ^ n ∣ (P : k⟦X⟧) := by
-    induction n generalizing P with
-    | zero => simp
-    | succ n i =>
-      have c : P.coeff 0 = 0 := by_contra fun c => u <| isUnit_of_dvd_unit (by
-        have := (dvd_pow_self π n.succ_ne_zero).trans d
-        rwa [← P.X_mul_divX_add, map_add, dvd_add_right (by simp), Polynomial.aeval_C] at this) ((Ne.isUnit c).map (algebraMap k V))
-      obtain ⟨Q, rfl⟩ := Polynomial.X_dvd_iff.2 c
-      simpa [pow_succ'] using mul_dvd_mul_left X (i Q (by simpa [pow_succ', mul_dvd_mul_iff_left z] using d))
-  have E {n x} {P Q : Polynomial k} (p : π ^ n ∣ x - aeval π P) (q : π ^ n ∣ x - aeval π Q) : X ^ n ∣ (P - Q : k⟦X⟧) := by
-    simpa using B n (P - Q) (by simpa using q.sub p)
-  choose P a using A
-  have L (x : V) : ∃ f : k⟦X⟧, ∀ n (Q : Polynomial k), π ^ n ∣ x - aeval π Q → X ^ n ∣ f - (Q : k⟦X⟧) :=
-    (exists_limit (fun n => P n x) fun n => E ((pow_dvd_pow _ n.le_succ).trans (a _ x)) (a n x)).imp fun f l n Q q => by
-      simpa using (l n).add (E (a n x) q)
-  choose φ l using L
-  have b n x := l x n _ (a n x)
-  have U {x f} (Q : ℕ → Polynomial k) (p : ∀ n, π ^ n ∣ x - aeval π (Q n)) (q : ∀ n, X ^ n ∣ f - (Q n : k⟦X⟧)) : φ x = f :=
-    eq_of_dvd fun n => by simpa using (l x n _ (p n)).sub (q n)
-  have K c : φ (algebraMap k V c) = C c := U (fun _ => .C c) (by simp) (by simp)
-  let ψ : V →ₐ[k] k⟦X⟧ := ⟨.mk' ⟨⟨φ, by simpa using K 1⟩, fun x y =>
-    U (fun n => P n x * P n y) (fun n => by simpa using dvd_mul_sub_mul (a n x) (a n y)) fun n => by simpa using dvd_mul_sub_mul (b n x) (b n y)⟩
-    fun x y => U (fun n => P n x + P n y) (fun n => by simpa [sub_add_sub_comm] using (a n x).add (a n y))
-      fun n => by simpa [sub_add_sub_comm] using (b n x).add (b n y), K⟩
-  have e : ψ π = X := U (fun _ => .X) (by simp) (by simp)
-  refine ⟨ψ, e, fun x n => ?_⟩
-  obtain ⟨c, d⟩ := h x
-  have : constantCoeff (ψ x) = c := by simpa [e, X_dvd_iff, sub_eq_zero] using map_dvd ψ d
-  rw [isUnit_iff_constantCoeff, this, isUnit_iff_ne_zero]
-  rintro rfl; simp [n] at d
-
 end GaussianFoundations.Laurent.Power

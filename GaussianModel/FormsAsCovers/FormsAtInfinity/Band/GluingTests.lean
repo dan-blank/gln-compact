@@ -80,14 +80,6 @@ theorem left_zero (z : IsZero A) : t A = 0 := by
 theorem right_zero (z : IsZero A) : t' A = 0 := by
   linarith [h.right (.id_zero A z) (S.zero 0 z) (S.zero 0 z)]
 
-theorem of_left (q : S.Q M) (n) : S.Value t t' δ n (S.μ M) (t M) M :=
-  have z := isZero_zero D
-  ⟨M, 0, .id_zero M z, q, S.zero _ z, by simp [S.norm.eq_zero.2 z], by simpa [h.right_zero z] using mul_nonneg h.nonneg (S.nonneg M)⟩
-
-theorem of_right (q : S.Z n M) : S.Value t t' δ n (S.μ M) (t' M) M :=
-  have z := isZero_zero D
-  ⟨0, M, .zero_id z M, S.left.zero z, q, by simp [S.norm.eq_zero.2 z], by simpa [h.left_zero z] using mul_nonneg h.nonneg (S.nonneg M)⟩
-
 theorem shift (k : S.Value t t' δ n c v M) : S.Value t t' δ n c (-v) (M⟦(1 : ℤ)⟧) := by
   obtain ⟨X, Y, e, x, y, s, d⟩ := k
   refine ⟨_, _, e.shift 1, S.left.shift 1 x, S.shift y, by rwa [S.norm.shift_one, S.norm.shift_one], ?_⟩
@@ -140,14 +132,6 @@ theorem ext (e : IsExt A B C) (x : S.Value t t' δ m a u A) (y : S.Value t t' δ
 
 theorem unique (x : S.Value t t' δ m a u M) (y : S.Value t t' δ n c v M) : |u - v| ≤ 2 * δ * (a + 3 * S.K m * c) :=
   h.of_isZero (h.ext (ext_shift M) x (h.shift y)) (isZero_zero D)
-
-theorem defect (e : IsExt A B C) (x : S.Value t t' δ n a u A) (y : S.Value t t' δ n b v B) (z : S.Value t t' δ k c w C) :
-    |v - (u + w)| ≤ 18 * S.K n ^ 2 * δ * (a + b + c) := by
-  refine (h.unique y (h.ext e x z)).trans ?_
-  have k := S.one_le n
-  have : b + 3 * S.K n * (a + 3 * S.K n * c) ≤ 9 * S.K n ^ 2 * (a + b + c) := by
-    linarith [mul_nonneg (show 0 ≤ 9 * S.K n ^ 2 - 1 by nlinarith) y.nonneg, mul_nonneg (show 0 ≤ 9 * S.K n ^ 2 - 3 * S.K n by nlinarith) x.nonneg]
-  linarith [mul_le_mul_of_nonneg_left this h.nonneg]
 
 end Agree
 

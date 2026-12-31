@@ -19,8 +19,6 @@ def cellwiseNegFlag (B : P.Band) (M : Model G Ω) (c : ℝ) (k : Z → Ω → α
 theorem cellIn_neg (M : Model G Ω) (c : ℝ) (h : Stepwise v) : CellIn P.IsSubspaceOfW fun z => c • M.neg (v z) :=
   ⟨h.comp (c • M.neg ·), fun _ t => (M.constW_neg _ c t).2⟩
 
-theorem cellIn_flag (M : Model G Ω) (c : ℝ) (k : Ω → α) : CellIn P.IsSubspaceOfW fun _ : Z => c • M.flag k := .const fun t => (M.constW_flag _ c t).2
-
 theorem gates_cellwiseNegFlag (g : Perms Z Ω) (h : Stepwise v) : M.gates g • cellwiseNegFlag B M c v = cellwiseNegFlag B M c fun z s => v z ((g.1 z).symm s) := by
   rw [cellwiseNegFlag, gate_smul_cells _ (cellIn_neg M c h)]; exact congrArg _ (funext fun z => (aut_smul ..).trans (congrArg _ (M.gate_smul_neg ..)))
 
@@ -46,9 +44,6 @@ theorem gates_records [AddCommGroup S] (M : Model G (Ω' × S)) (l : Lens Ω' Ω
 namespace Knows
 
 theorem mono (h : Knows N M Y v η) (l : η ≤ η') : Knows N M Y v η' := fun _ _ _ _ M' e _ s f => (h M' e s f).trans l
-
-theorem of_factors (h : Knows N M Y v η) (k : ∀ z, B.ψ z ≠ 0 → (w z).FactorsThrough (v z)) : Knows N M Y w η :=
-  fun _ _ _ _ M' e _ s f => h M' e s fun z n _ _ x => f z n (k z n x)
 
 theorem add (h : Knows N M Y v η) (k : Knows N M Y' v η') : Knows N M (Y + Y') v (η + η') :=
   fun _ _ _ _ M' e _ s f => (moves_add ..).trans (add_le_add (h M' e s f) (k M' e s f))

@@ -111,45 +111,4 @@ theorem _root_.FormsAsCovers.Bound.Flat.Band.IsGeneric.eq {𝔹 : Band Λ} {b v}
     (k : ∀ ⦃V⦄ (W : Flat.Mod Λ V), 𝔹.Depth b W → f (𝔹.weight W) = g (𝔹.weight W)) (c : Continuous f := by fun_prop) (c' : Continuous g := by fun_prop) :
     f v = g v := (h.le f g (fun _ W d => (k W d).le) c c').antisymm (h.le g f (fun _ W d => (k W d).ge) c' c)
 
-theorem exists_sub [Algebra ℚ Λ] (sp : HasSpectators Λ) {𝔹 : Band Λ} {b v w} {s t : ℝ} (p : 𝔹.IsGeneric b v) (q : 𝔹.IsGeneric b w)
-    (le : ∀ a m c, s * gap (v b) a m c ≤ t * gap (w b) a m c) : ∃ (V : Values) (W : Flat.Mod Λ V), W.act (𝔹.y ^ b) = 0 ∧ 𝔹.weight W = t • w - s • v := by
-  choose n a m c e using exists_size sp
-  let ν (v : ℕ → Λ → ℝ) (A) := n A * gap (v b) (a A) (m A) (c A)
-  have cont (A) : Continuous (ν · A) := by simp only [ν, gap]; fun_prop
-  have val {V} {W : Flat.Mod Λ V} (d : 𝔹.Depth b W) (A) : ν (𝔹.weight W) A = size W A := by simp only [ν, d.weight_eq, e]
-  have add {v} (p : 𝔹.IsGeneric b v) : IsAdditive (ν v) := fun S x =>
-    p.eq (ν · _) (fun v => ν v _ + ν v _) (fun _ W d => by simp only [val d]; exact Sheaf.isAdditive_lift _ S x) (cont _) ((cont _).add (cont _))
-  let : SemiLength (Formula (Mat_ (SingleObj Λ))) := ⟨fun A => t * ν w A + -s * ν v A,
-    fun A => by simp only [ν]; linarith [mul_le_mul_of_nonneg_left (le (a A) (m A) (c A)) (n A).cast_nonneg], ((add q).const_mul t).add ((add p).const_mul _)⟩
-  let : Linear ℚ (Mat_ (SingleObj Λ)) :=
-    { homModule M N := (inferInstance : Module ℚ (M.ι → N.ι → Λ))
-      smul_comp _ _ _ k (f : _ → _ → Λ) (g : _ → _ → Λ) := funext₂ fun i l => show ∑ j, g j l * k • f i j = k • ∑ j, g j l * f i j by simp [Finset.smul_sum]
-      comp_smul _ _ _ (f : _ → _ → Λ) k (g : _ → _ → Λ) := funext₂ fun i l => show ∑ j, k • g j l * f i j = k • ∑ j, g j l * f i j by simp [Finset.smul_sum] }
-  let E := Mat_.embedding (SingleObj Λ)
-  let ρ : Λ →+* End (E.obj (SingleObj.star Λ)) := .mk' ((E.mapEnd _).comp (SingleObj.toEnd Λ).toMonoidHom) fun _ _ => E.map_add
-  let ρ' : Λ →+* End ((Formula.of _).obj (E.obj (SingleObj.star Λ))) := (RingHom.mk' ((Formula.of _).mapEnd _) fun _ _ => (Formula.of _).map_add).comp ρ
-  obtain ⟨V, W, rk, zero, -⟩ := Act.exists_modules_rank_act_and_short fun _ : Unit => ⟨_, ρ'⟩
-  have ker {v} (p : 𝔹.IsGeneric b v) (x) : ν v (kernel ((Formula.of _).map (ρ x).asHom)) = v b x := p.eq (ν · _) (· b x) (c := cont _) fun _ W d => by
-    have r (x) : rank ((matrices W).map (ρ x).asHom) = W.dim (W.im x) := by
-      rw [show (matrices W).map (ρ x).asHom = biproduct.map fun _ : PUnit => act W.toAct.ρ x from
-        biproduct.hom_ext' _ _ fun i => biproduct.hom_ext _ _ fun j => by
-          obtain rfl : i = j := rfl
-          simp [matrices_map, mat]; exact ((_ ≫= biproduct.ι_π_self (fun _ : PUnit.{1} => W.toAct.X) i).trans (Category.comp_id _)).symm]
-      exact (by simp [Flat.Mod.rank_toAct] : rank (biproduct.map fun _ : PUnit.{1} => act W.toAct.ρ x) = W.dim (W.im x))
-    rw [val d, size, Sheaf.len_lift_kernel, show 𝟙 _ = (ρ 1).asHom from ρ.map_one.symm, r, r, d.weight_eq]; simp [Flat.Mod.corank]
-  have cork (x) : (W ()).corank x = t * w b x - s * v b x := by
-    have k : t * ν w _ + -s * ν v _ = _ := len_kernel ((Formula.of _).map (ρ x).asHom)
-    have one := rk () 1
-    rw [act_one, rank_id, Flat.Mod.im_one, Flat.Mod.dim_top] at one
-    rw [ker p, ker q] at k
-    rw [Flat.Mod.corank, one, ← Flat.Mod.im, rk]; exact k.symm.trans (by ring)
-  have dim {V} (W : Flat.Mod Λ V) (x) : W.dim (W.im x) = W.corank 0 - W.corank x := by rw [W.corank_zero, Flat.Mod.corank]; ring
-  refine ⟨V, W (), zero _ _ ?_, funext₂ fun k x => ?_⟩
-  · have z {v} (p : 𝔹.IsGeneric b v) := p.eq (· b (𝔹.y ^ b)) (· b 0) fun _ W d => by simp only [d.weight_eq, W.corank_of_zero d.zero, W.corank_zero]
-    rw [← rk, dim, cork, cork, z p, z q, sub_self]
-  · obtain ⟨z, top⟩ := Flat.Mod.exists_top_eq sp (𝔹.y ^ k) x
-    replace top {V} (W : Flat.Mod Λ V) : 𝔹.weight W k x = 2 * W.corank z - W.corank 0 := (top W).trans (by rw [dim, dim, W.corank_one]; ring)
-    have h {v} (p : 𝔹.IsGeneric b v) := p.eq (· k x) (fun v => 2 * v b z - v b 0) fun _ W d => by simp only [top, d.weight_eq]
-    simp only [top, cork, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, h p, h q]; ring
-
 end FormsAsCovers.Bound.Base

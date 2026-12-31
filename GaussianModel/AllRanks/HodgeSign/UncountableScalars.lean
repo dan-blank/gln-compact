@@ -37,10 +37,4 @@ variable [AddCommGroup E] [Module ℚ E] (X : Pads K E)
 theorem Pads.scalar_mem (a : Scalars) : algebraMap Scalars X.Lim a ∈ X.𝒜 0 :=
   Germ.inductionOn a fun a => mem_of_eq_of_mem (s := X.𝒜 0) (emb_mk (F := X.F) (U := late) fun n => algebraMap ℚ K (a n)).symm (X.const_mem _)
 
-theorem Pads.scalar_smul (a : Scalars) (ξ : X.Amb) : algebraMap Scalars X.Lim a • ξ = op (algebraMap Scalars (Values K) a) • ξ := by
-  obtain ⟨z, rfl⟩ := Ambient.mk_surjective K _ _ ξ
-  refine Germ.inductionOn a fun a => ?_
-  refine (X.mk_smul (fun n => algebraMap ℚ X.F (a n)) z).trans (.trans ?_ (Ambient.op_smul (fun q : ℕ × ℕ => algebraMap ℚ K (a q.1)) z).symm)
-  simp only [RingHom.map_rat_algebraMap, Algebra.commutes]; rfl
-
 end Grand.Variety

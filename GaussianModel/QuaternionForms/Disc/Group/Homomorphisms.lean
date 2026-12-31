@@ -65,8 +65,6 @@ variable (J N : Subgroup D) [J.FiniteIndex] [IsClosed (J : Set D)] [N.Normal] [C
 theorem ScaledHom.surjective_quotient : Surjective (quotient N) := QuotientGroup.mk_surjective
 
 theorem ScaledHom.isOpenEmbedding_subtype : IsOpenEmbedding (subtype J) := (J.isOpen_of_isClosed_of_finiteIndex ‹_›).isOpenEmbedding_subtypeVal
-theorem ScaledHom.index_subtype : (subtype J).index = J.relIndex (inertia D) := congrArg (Subgroup.relIndex · _) J.range_subtype
-
 end
 
 namespace ScaledHom
@@ -150,13 +148,6 @@ theorem map_haar_of_isOpenMap (π : ScaledHom D D') (h : IsOpenMap π) :
   have := π.isOpenMap_iff.1 h
   have k := map_haar_subtype (π : D →* D').range
   rwa [← π.toRange.map_haar (π : D →* D').rangeRestrict_surjective, Measure.map_map measurable_subtype_coe π.toRange.measurable] at k
-
-theorem exists_comp_eq {D'' : Type} [Group D''] [TopologicalSpace D''] [MeasurableSpace D''] [Scaled D''] (π : ScaledHom D D')
-    (h : Surjective π) (ρ : ScaledHom D D'') (k : ∀ σ, π σ = 1 → ρ σ = 1) : ∃ φ : ScaledHom D' D'', φ.comp π = ρ := by
-  let φ := (π : D →* D').liftOfSurjective h ⟨(ρ : D →* D''), k⟩
-  have e (σ : D) : φ (π σ) = ρ σ := MonoidHom.liftOfRightInverse_comp_apply (π : D →* D') ..
-  exact ⟨⟨⟨φ, (π.isOpenQuotientMap h).isQuotientMap.continuous_iff.2 (ρ.continuous.congr fun σ => (e σ).symm)⟩,
-    h.forall.2 fun σ => by simp [e]⟩, ext e⟩
 
 end ScaledHom
 end QuaternionForms

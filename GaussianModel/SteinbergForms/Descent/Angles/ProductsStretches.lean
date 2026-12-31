@@ -31,29 +31,7 @@ end Stretch
 universe u
 variable {I : Type} [DecidableEq I] {C : Type u} [Triangles C] {U V : Form I} {t z : ℝ}
 
-theorem stretch_quarter (U : Form I) (p : 0 < t) : (U + const (π / 2 * Complex.I)).stretch ((t⁻¹ : ℝ) * Complex.I) =
-    U.stretch (t * Complex.I) + const (Real.log t⁻¹ + π / 2 * Complex.I) := by
-  have e (θ) : Stretch.ratio ((t⁻¹ : ℝ) * Complex.I) (θ + π / 2) = (t⁻¹ : ℝ) * Stretch.ratio (t * Complex.I) θ := by
-    have := Complex.ofReal_ne_zero.2 p.ne'
-    rw [Stretch.ratio, Stretch.ratio, cos_add_pi_div_two, sin_add_pi_div_two]
-    push_cast [neg_mul, add_mul _ _ Complex.I, Complex.exp_neg, Complex.exp_add, Complex.exp_pi_div_two_mul_I]
-    field_simp; linear_combination -t * Complex.sin θ * Complex.I_sq
-  refine Form.ext rfl (funext fun S => ?_)
-  show _ + _ + (Stretch.ratio _ (U.log S + π / 2 * Complex.I).im).log = _ + (Stretch.ratio _ _).log + (_ + _)
-  rw [show (U.log S + π / 2 * Complex.I).im = (U.log S).im + π / 2 by simp, e, Complex.log_ofReal_mul (by positivity) (Stretch.ratio_ne _ (by simpa)), const_log]
-  ring
-
 variable [Fintype I] (K : Conditions I C)
-
-theorem tendsto_real {u v : Weight I} (s : u.IsStable) (s' : v.IsStable) (J E) :
-    Tendsto (fun t : ℝ => (K.σ ((u.stretch (t * Complex.I)).mul v J)).mass E) (𝓝[>] 0) (𝓝 ((K.σ (u.real.mul v J)).mass E)) := by
-  let w : Weight I := fun S => ((u S).1 * |cos (u S).2|, if cos (u S).2 = 0 then (u S).2 else π * round ((u S).2 / π))
-  have st : ∀ᶠ t : ℝ in 𝓝[>] 0, ((u.stretch (t * Complex.I)).mul v J).IsStable := eventually_nhdsWithin_of_forall fun t p => (s.stretch (by simpa using p)).mul J s'
-  have T : Tendsto (fun t : ℝ => (u.stretch (t * Complex.I)).mul v J) (𝓝[>] 0) (𝓝 (w.mul v J)) := tendsto_pi_nhds.2 fun S =>
-    .prodMk_nhds (.mul_const _ (.const_mul _ ((Continuous.tendsto' (by fun_prop) _ _ (by simp [Complex.norm_exp, -Complex.ofReal_cos])).mono_left
-      nhdsWithin_le_nhds))) ((Stretch.tendsto_angle _).add_const _)
-  rw [← Same.σ_eq K (fun S => by simp +contextual [w, Weight.mul, Weight.real]) (stable_limit st T)]
-  exact tendsto_mass K st T E
 
 theorem Form.IsBlockProduct.cuts (H : V.IsBlockProduct) (S) : (K.at V S).HasCuts := (H.good K S).cuts
 
@@ -85,16 +63,6 @@ theorem pencil_stretch (H : U.IsBlockProduct) (h : V.IsBlockProduct) (d : Disjoi
 
 variable {S : Finset I} {E : C}
 
-theorem at_stretch (d : Disjoint U.coins V.coins) (e : Disjoint S U.coins) (p : 0 < t) :
-    K.σ ((U.weight.stretch (t * Complex.I)).mul (V.on S) U.coins) = K.at (U.stretch (t * Complex.I) + V) S := by
-  rw [Conditions.at, on_add S (by exact d), weight_stretch _ (by simpa), stretch_coins, e.sdiff_eq_left]
-
-theorem mass_real_le (H : U.IsBlockProduct) (h : V.IsBlockProduct) (d : Disjoint U.coins V.coins) (e : Disjoint S U.coins) (p : 0 < t) (E) :
-    (K.σ (U.weight.real.mul (V.on S) U.coins)).mass E ≤ (K.at (U.stretch (t * Complex.I) + V) S).mass E := by
-  obtain ⟨_, _, P⟩ := pencil_stretch K H h d S
-  refine le_of_tendsto (tendsto_real K H.stable (stable_on h.stable S) _ E) ?_
-  filter_upwards [Ioc_mem_nhdsGT p] with r m using at_stretch K d e m.1 ▸ P.mass_mono m.1 m.2 E
-
 structure Steady (U V : Form I) (S : Finset I) (E : C) (z : ℝ) : Prop where
   left : U.IsBlockProduct
   right : V.IsBlockProduct
@@ -103,36 +71,5 @@ structure Steady (U V : Form I) (S : Finset I) (E : C) (z : ℝ) : Prop where
   charge : ∀ t > (0 : ℝ), ((K.σ ((U.weight.stretch (t * Complex.I)).mul (V.on S) U.coins)).Z E).re = z
 
 variable {K}
-
-theorem Steady.le_mass (H : Steady K U V S E z) : z ≤ (K.at (U + V) S).mass E := by
-  grw [← H.charge 1 one_pos, at_stretch K H.disjoint H.corner one_pos, Complex.re_le_norm, norm_Z_le_mass]; simp
-
-theorem Steady.mass_stretch_le (H : Steady K U V S E z) (p : 0 < t) :
-    (K.σ ((U.weight.stretch (t * Complex.I)).mul (V.on S) U.coins)).mass E - z ≤ max 1 (t ^ 2) * ((K.at (U + V) S).mass E - z) := by
-  obtain ⟨a, b, P⟩ := pencil_stretch K H.left H.right H.disjoint S
-  have := sub_nonneg.2 H.le_mass
-  rw [at_stretch K H.disjoint H.corner p]
-  obtain l | l := le_total t 1
-  · grw [← le_max_left]; simpa using P.mass_mono p l E
-  have e (t : ℝ) (p : 0 < t) : (a E).re - t * (b E).im = z := by
-    rw [← H.charge t p, at_stretch K H.disjoint H.corner p, P.Z_eq (by simpa)]; simp [sub_eq_add_neg]
-  grw [← le_max_right, show z = (a E).re by linarith [e 1 one_pos, e 2 two_pos]]
-  simpa using P.mass_sub_le norm_one l E
-
-theorem Steady.mass_real_le (H : Steady K U V S E z) : (K.σ (U.weight.real.mul (V.on S) U.coins)).mass E ≤ (K.at (U + V) S).mass E := by
-  simpa using Angle.mass_real_le K H.left H.right H.disjoint H.corner one_pos E
-
-theorem Form.IsBlockProduct.mass_corner_le (H : V.IsBlockProduct) : ∃ M > 0, ∀ (C : Type u) [Triangles C] (K : Conditions I C) (U S E z), Steady K U V S E z → ∀ t ≥ 1,
-    (K.σ ((U.weight.turn 1 (π / 2)).real.mul (.single S) U.coins)).mass E ≤ M * (z / t + t * ((K.at (U + V) S).mass E - z)) := by
-  refine H.mass_le.{u}.imp fun M ⟨pM, l⟩ => ⟨pM, fun C _ K U S E z H t o => ?_⟩
-  have p : 0 < t := by positivity
-  have q : 0 < (t * Complex.I).im := by simpa
-  have x := mass_real_le K (V := 0) (S := S) (H.left.add (.const (π / 2 * Complex.I)) (by simp)) (.const 0) (by simp) (by simpa using H.corner) (inv_pos.2 p) E
-  rw [add_zero, stretch_quarter U p, at_add_const K ((H.left.good K).stretch q).stable] at x
-  simp [weight_add_const, exp_neg, exp_log p] at x
-  have y := H.mass_stretch_le p
-  rw [at_stretch K H.disjoint H.corner p, max_eq_right (one_le_pow₀ o), sub_le_iff_le_add] at y
-  grw [x, l C K U _ H.left q H.disjoint, y]
-  exact le_of_eq (by field)
 
 end SteinbergForms.Descent.Angle

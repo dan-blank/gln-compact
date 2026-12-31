@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShtukaSquare.Density.Hodge
+import GaussianModel.FormsAsCovers.ShtukaSquare.Density.Tower
 import GaussianModel.FormsAsCovers.ShtukaSquare.Towers.SquareTower
 import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.FiniteRank
 
@@ -84,13 +84,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 :
 def valuations (β : Set (Diagonal.Label n)) : Valuations (Op (ground 𝓖).k.lin) M.X.F S.F :=
   ⟨S.y, S.x, S.isSquare.y_emb, S.isSquare.x_emb, fun _ _ z => ∃ h ∈ β, S.pair.IsContact z h, fun ⟨_, _, c⟩ => c.right⟩
 
-theorem contacts_le (E) [VField E] (y x) : (valuations S β).contacts E y x → shtukaContacts M β E y x := by
-  rintro ⟨z, ⟨h, m, c⟩, rfl, rfl⟩
-  have graph (a : Op (Sht (matrices L) n)) : (toOp _ (emb _ M.X.F a)).graph = HodgeSquare.incl M a.graph := by simp [HodgeSquare.incl]
-  exact ⟨h, m, _, _, c.near, fun a => ⟨(toOp E).injective (Op.graph_inj.1 (by
-    simpa [Contact.graph_value, graph, valuations] using linEmb_graph (z.comp S.y) (emb _ M.X.F (Diagonal.translate h a)))), (toOp E).injective (Op.graph_inj.1 (by
-    simpa [Contact.graph_value, graph, valuations] using linEmb_graph (z.comp S.x) (emb _ M.X.F a)))⟩⟩
-
 theorem vanishes_row {ι : Type} [Fintype ι] {f : ι → S.F} {θ ε : ℝ} (lt : 7 / 8 < θ) (h : ∀ j, S.pair.Vanishes β θ ε (f j)) (t i) :
     (valuations S β).Vanishes (Fintype.card ι * ε) (S.tower.row f t i) := fun E _ z ⟨g, m, c⟩ =>
   thin_span z lt (fun j => h j g m c) (fun a => S.isSquare.y_emb a ▸ c.left _) fun j b m => by
@@ -100,37 +93,8 @@ theorem vanishes_row {ι : Type} [Fintype ι] {f : ι → S.F} {θ ε : ℝ} (lt
 
 variable [NeZero (2 * frank n - 2)] {Θ : ℕ → V} (mem : ∀ i, (Θ i).1 ∈ thetas n)
 
-theorem exists_le_Rk (h : (valuations S β).IsThick M.X.tower) : ∃ μ > 0, ∀ t > (0 : ℚ), μ / 3 * (t : ℝ) ^ (2 * frank n - 2) ≤
-    (Rk (S.tower.Γ (HodgeSquare.deg (1, t))) (⨆ (f) (_ : S.pair.Nearly β 1 0 f) (D), S.tower.im f (HodgeSquare.deg D))).toReal := by
-  obtain ⟨γ, γ0, μ, μ0, h⟩ := h 1 one_pos
-  refine ⟨μ, μ0, fun t t0 => ?_⟩
-  rw [show HodgeSquare.deg (1, t) = real ![1, t] by ext j; fin_cases j <;> simp [HodgeSquare.deg, real]]
-  refine le_Rk_null S.tower ![1, t] (S.pair.Nearly β 1 0) HodgeSquare.deg (by positivity) γ0 fun J _ f near => ?_
-  obtain ⟨ε, ε0, c, d⟩ := ((eventually_lt_nhds (by norm_num : (0 : ℝ) < 1 / 8)).and
-    (((continuous_const_mul (Fintype.card J : ℝ)).tendsto' 0 0 (mul_zero _)).eventually_le_const γ0)).exists_gt
-  refine (eventually_all.2 fun j => (Diagonal.Pair.nearly_mk (P := S.pair)).1 (near j) ε ε0).mono fun k null => (h t t0).mono fun i many a g w nw => ?_
-  refine le_of_eq_of_le (congrArg _ ?_) (many _ w ((Tower.finite_row (X := S.tower) (f · k) a i).image (g • ·))
-    ((vanishes_row S (f := (f · k)) (by linarith) null a i).copy g (by rwa [zero_add])) nw)
-  rw [show S.tower.κ i = M.X.tower.κ i * M.X.tower.κ i from rfl, Nat.cast_mul]; ring
-
 set_option maxHeartbeats 400000 in
 theorem length_square (D) : (S.square mem).length β 1 D =
     (Rk (S.tower.Γ (HodgeSquare.deg D)) (⨆ (f) (_ : S.pair.Nearly β 1 0 f) (D), S.tower.im f (HodgeSquare.deg D))).toReal := Diagonal.Square.length_eq.trans rfl
-
-theorem isThick_square (h : (valuations S β).IsThick M.X.tower) : (S.square mem).IsThick β := by
-  obtain ⟨μ, μ0, h⟩ := exists_le_Rk S h
-  refine ⟨1, one_pos, μ / 3 / 2 ^ (2 * frank n - 2), by positivity, (eventually_ge_atTop 1).mono fun s big => ?_⟩
-  obtain ⟨t, t0, hi, lo⟩ : ∃ t > (0 : ℚ), t ≤ s ∧ s / 2 ≤ t := let ⟨t, a, b⟩ := exists_rat_btwn (half_lt_self (one_pos.trans_le big)); ⟨t, Rat.cast_pos.1 (lt_trans (by positivity) a), b.le, a.le⟩
-  have pos : 0 < μ / 3 * (t : ℝ) ^ (2 * frank n - 2) := by positivity
-  calc _ = μ / 3 * (s / 2) ^ (2 * frank n - 2) := by rw [show (S.square mem).d = 2 * frank n - 2 from rfl, div_pow]; ring
-    _ ≤ μ / 3 * (t : ℝ) ^ (2 * frank n - 2) := by gcongr
-    _ ≤ (S.square mem).length β 1 (1, t) := (h t t0).trans_eq (length_square S mem _).symm
-    _ ≤ (S.square mem).length β 1 (1, s) := Diagonal.Square.length_mono subset_rfl le_rfl (Prod.mk_le_mk.2 ⟨le_rfl, hi⟩)
-
-theorem isThick_of_pairs {γ : V} (theta : γ.1 ∈ thetas n) {ι : Type} [Fintype ι] {ψ : ι → Exponent n} (m : ∀ j, (ψ j).val ∈ V)
-    (gen : (hodgeOrigin M theta).Generates fun j => M.x ⟨_, m j⟩) :
-    ∀ᶠ β in (𝓝 1).smallSets, HasPairs gen.graded (valuations S β).contacts → (S.square mem).IsThick β :=
-  eventually_smallSets.2 <| (exists_cell M theta m gen).imp fun _ h => ⟨h.1, fun _ sub pairs => isThick_square S mem <|
-    h.2 _ (fun E _ y x c => (contacts_le S E y x c).imp fun _ k => ⟨sub k.1, k.2⟩) pairs⟩
 
 end FormsAsCovers.Blur.Dense

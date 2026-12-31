@@ -185,21 +185,6 @@ theorem excess_value_mul (p : (K.scaled u).Rational P) (v : O.variation B u P < 
   rw [excess_inf_right_of_le₂ (inf_le_inf_left _ l), rank] at this
   exact this.trans_eq (by ring)
 
-theorem dist_value_mul (y : T.Serves (X * P)) (p : (K.scaled u).Over P) (v : O.variation B u P < ε) : ∀ᶠ n in hyperfilter ℕ, letI p := T.probe n;
-    ∀ (S : Set Site) (N A M D), sys N A = X n → sys M D = P n → Disjoint p.sites S → On S N → On S A → On (p.sites ∪ S)ᶜ M → On (p.sites ∪ S)ᶜ D →
-      dist (p.value (N ⊓ M) (A ⊔ D)) (p.part ⊓ (N ⊓ M) ⊓ (p.value N A ⊔ D)) ≤ 6 * ε * (T.mass n * (exc N A * exc M D)) := by
-  obtain ⟨θ, lo, hi⟩ := exists_between v
-  have e : 0 < 3 * (ε - θ) := by linarith
-  filter_upwards [x.rational.over, p, x.corank e, x.centreImageRankLeak_value_mul p lo, y.dist_le_centreImageRankLeak e] with n o o' cor leak k S N A M D s s' d on oa om od
-  have ⟨kn, _⟩ := Sys.over_sys.1 (s ▸ o)
-  have ⟨km, fd, r⟩ := Sys.over_sys.1 (s' ▸ o')
-  replace k := k (N ⊓ M) (A ⊔ D) _ (by rw [← sys_mul on oa (by sites) (by sites), s, s']; rfl) (by sites) (by sites) (Probe.value_mul_mem (A := A) _ kn km fd) inf_le_left
-  rw [Probe.corank_mul _ on oa om od, excess_inf_sup_of_on_compl₂ (N' := M) (A' := D) on oa (by sites) (by sites)] at k
-  have := T.small.weight_pos
-  have := T.frame.isPad.unit_pos n
-  linear_combination (norm := (unfold mass; linarith only))
-    k + exc M D * (cor N A s (On.compl on d) (On.compl oa d)).2 + 6 * (O.weight B * T.frame.κ n) * leak S N A M D s s' d on oa om od
-
 end Serves
 
 theorem Line.line (x : T.Line X) : (K.scaled u).Line X := by simpa using (x.counts 0).line

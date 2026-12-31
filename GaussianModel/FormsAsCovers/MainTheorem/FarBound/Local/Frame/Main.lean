@@ -137,55 +137,7 @@ def descent : ℓ.Lowering (Z.pairing S) (degrees B₀) where
       ((UltraPower.mk_surjective _).forall.2 (ℓ.onto.comp_left.forall.2 fun a => ⟨.mk _ a, UltraPower.map_mk ..⟩)) e
     exact ⟨n, u, e, by simpa only [Function.comp, OpHom.rank_map] using l, by simpa only [map_mul (UltraPower.map _ _), map_const] using! h⟩
 
-theorem isTrue {V : Type} [Fintype V] {deg : V → P₀ → ℝ} {c : ∀ v, IsConvex (deg v + D)} (b : ((Z.descent S old).lattices c).Basis) :
-    Rows.IsTrue b.frame fun E => Rk.real ((ℓ.under (Z.pairing S)).gen (E + D)) ⊥ := by
-  have base (x) := (Z.descent S old).smul_basis b (y := twice (emb B₀.Ω X₀.F) x) (x := raise x)
-    (by obtain ⟨x, rfl⟩ := mk₂_surjective x; simp only [OpHom.comp_apply, twice_mk, ← ℓ.emb_base, S.x_base])
-    (by obtain ⟨x, rfl⟩ := mk₂_surjective x; simp only [descent, OpHom.comp_apply, twice_mk, raise_mk, UltraPower.map_mk])
-  exact ⟨fun _ _ _ x => (b.act_base (base x)).1, fun x => (b.act_base (base x)).2, b.lies, fun v => (b.norm_one v).trans (by simp only [Descent.rank_lattices]), b.le_norm, b.norm_le_of_mem_graph⟩
-
-theorem le_norm_scalars {V : Type} [Fintype V] {deg : V → P₀ → ℝ} {c : ∀ v, IsConvex (deg v + D)} (b : ((Z.descent S old).lattices c).Basis) {v w s}
-    (m : s ∈ AddSubmonoid.closure (image2 (fun s x => s * X₀.self.embed (emb B₀.Ω X₀.F x)) (secs X₀ (deg w - deg v)) {x | ∀ γ : 𝔖, γ • x = x})) :
-    ‖s‖ * ‖b.frame.act v v 1‖ ≤ ‖b.frame.act v w s‖ := b.le_norm_of fun ξ k => by
-  refine AddSubmonoid.closure_induction (forall_mem_image2.2 fun s m x fix => ?_) (by rw [map_zero, zero_smul]; exact zero_mem _) (fun _ _ _ _ a b => by rw [map_add, add_smul]; exact add_mem a b) m
-  obtain ⟨a, e⟩ := (Z.descent S old).smul_scalar (y := X₀.self.embed (emb B₀.Ω X₀.F x)) (x := raise (mk₂ fun _ => x)) (fun γ => by rw [← map_smul, ← map_smul, fix])
-    (show twice S.x (twice ℓ.old (mk₂ fun _ => emb B₀.Ω X₀.F x)) = twice S.y (twice ℓ.old (mk₂ fun _ => emb B₀.Ω X₀.F x)) by simp only [twice_mk, ← ℓ.emb_base, S.x_base])
-    (show raise (twice ℓ.old (mk₂ fun _ => emb B₀.Ω X₀.F x)) = _ by simp only [descent, OpHom.comp_apply, twice_mk, raise_mk, UltraPower.map_mk]) b.J ξ
-  rw [map_mul, mul_smul, e]
-  exact Lattices.smul_gen _ (((Z.descent S old).lattices c).move_mem b.J m) (Submodule.smul_mem _ _ k)
-
-theorem norm_sub_base {V : Type} [Fintype V] {deg : V → P₀ → ℝ} {c : ∀ v, IsConvex (deg v + D)} (b : ((Z.descent S old).lattices c).Basis) {v w s t}
-    (m : s ∈ secs X₀ (deg w - deg v)) (k : t ∈ secs X₀ (deg w - deg v)) (x) :
-    ‖b.frame.act v w s - b.frame.act v w t * ev (raise x)‖ ≤ ‖s - t * twice (emb B₀.Ω X₀.F) x‖ * ‖b.frame.act w w 1‖ := by
-  rw [← (Z.isTrue S old b).mul_base, ← map_sub]
-  exact b.norm_le_base ((Z.descent S old).smul_basis b (y := twice (emb B₀.Ω X₀.F) x) (x := raise x)
-    (by obtain ⟨x, rfl⟩ := mk₂_surjective x; simp only [OpHom.comp_apply, twice_mk, ← ℓ.emb_base, S.x_base])
-    (by obtain ⟨x, rfl⟩ := mk₂_surjective x; simp only [descent, OpHom.comp_apply, twice_mk, raise_mk, UltraPower.map_mk])) m k
-
-include old in
-theorem hasFrames (c : IsConvex D) (pos : Rk ((ℓ.under (Z.pairing S)).gen D) ⊥ ≠ 0) : HasFrames B₀ fun E => Rk.real ((ℓ.under (Z.pairing S)).gen (E + D)) ⊥ := by
-  have fin {E} (k : IsConvex E) := (Z.descent S old).finite (Divisors.add_mem k c)
-  have mono {E E'} (l : E ≤ E') : Rk ((ℓ.under (Z.pairing S)).gen E) ⊥ ≤ Rk ((ℓ.under (Z.pairing S)).gen E') ⊥ :=
-    Rk.mono_left (Rk.closure_mono (Submodule.span_mono (image2_subset_right (sections_mono₂ l))))
-  replace pos {E} (k : IsConvex E) (z : 0 ≤ E) := ENNReal.toReal_pos (ne_bot_of_le_ne_bot pos (mono (le_add_of_nonneg_left z))) (fin k)
-  refine ⟨fun k l => ENNReal.toReal_mono (fin k) (mono (add_le_add_left l _)), pos, fun {V _ deg} k ⟨v, z⟩ => ?_⟩
-  obtain ⟨b⟩ := ((Z.descent S old).lattices (deg := deg) fun v => Divisors.add_mem (k v) c).nonempty_basis
-    (Finset.sum_pos' (fun _ _ => ENNReal.toReal_nonneg) ⟨v, Finset.mem_univ v, (pos (k v) z).trans_eq (Descent.rank_lattices ..).symm⟩)
-  exact ⟨_, Z.isTrue S old b⟩
-
 variable (B) in
 abbrev _root_.FormsAsCovers.Summit.Far.BaseLink.refl : BaseLink B B := ⟨.refl X, .id _, fun _ => rfl⟩
-
-theorem carries : (BaseLink.refl B).Carries Z := fun _ _ c p => by 
-  simpa only [show ⇑(OpHom.id X.F) = id from rfl, show ⇑(OpHom.id B.Ω) = id from rfl, image_id, image_id'] using Z.sharp c p
-
-theorem exists_frames (C : (Z.pairing S).Contacts) : ∃ ρ, HasFrames B ρ := by
-  have pos {S : Pairing X} (C : S.Contacts) : ∃ D, IsConvex D ∧ Rk (((BaseLink.refl B).under S).gen D) ⊥ ≠ 0 := by
-    obtain ⟨_, p, t, h⟩ := C.thick
-    have e : ∀ s, (BaseLink.refl B).fn s = s := mk₂_surjective.forall.2 (twice_mk _)
-    refine ⟨_, convex_first X (le_max_right t 0), ((ENNReal.ofReal_pos.2 p).trans_le ((h 1 (C.mono p.le le_rfl C.empty)).trans (Rk.mono ?_ bot_le))).ne'⟩
-    exact Rk.closure_mono (Submodule.span_mono (image2_subset_iff.2 fun s m ξ k => ⟨s, sections_mono₂ (first_mono X (le_max_left ..)) m, ξ, k, congrArg (S.x · • ξ) (e s)⟩))
-  obtain ⟨D, c, h⟩ := pos C
-  exact ⟨_, Z.hasFrames S Z.carries c h⟩
 
 end FormsAsCovers.Summit.Diagonal.Fibration.Seed

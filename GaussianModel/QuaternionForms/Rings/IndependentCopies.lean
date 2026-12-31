@@ -30,9 +30,6 @@ theorem apart_frame_iff {f : Frame} : x ⫫ f ↔ Lies (range f)ᶜ x := apart_c
 
 theorem pi_apart_frame [Countable ι] {f : Frame} {x : ι → α} : x ⫫ f ↔ ∀ i, x i ⫫ f := by simp only [apart_frame_iff, lies_pi]
 
-theorem _root_.GaussianFoundations.Laurent.Frame.isClosed_apart {E : Type} [OpField E] (f : Frame) : IsClosed {a : E | a ⫫ f} := by
-  simp only [apart_frame_iff]; exact isClosed_lying _
-
 theorem _root_.GaussianFoundations.Laurent.Apart.apart_apply_dependent {α : ι → Type*} [∀ i, MulAction 𝔖 (α i)] {x : ∀ i, α i} (h : x ⫫ z) (i) : x i ⫫ z :=
   h.of fun _ e => congrFun e i
 
@@ -68,10 +65,6 @@ macro_rules | `(tactic| apart_step) => `(tactic| with_reducible first
 macro "apart!" : tactic => `(tactic| focus ((try simp only [apart_prod, prod_apart] at *); (try casesm* _ ∧ _); and_intros <;> apart))
 
 theorem exists_cofactor [Nominal A] (d : a ∣ b) (h : a ⫫ z) (k : b ⫫ z) : ∃ c, b = a * c ∧ c ⫫ z :=
-  (h.prod k).exists_fresh d fun g e c i => by
-    simp only [Prod.smul_mk, Prod.mk.injEq] at e; rw [← e.1, ← smul_mul', ← i, e.2]
-
-theorem exists_cofactor_left [Nominal A] (d : ∃ c, b = c * a) (h : a ⫫ z) (k : b ⫫ z) : ∃ c, b = c * a ∧ c ⫫ z :=
   (h.prod k).exists_fresh d fun g e c i => by
     simp only [Prod.smul_mk, Prod.mk.injEq] at e; rw [← e.1, ← smul_mul', ← i, e.2]
 

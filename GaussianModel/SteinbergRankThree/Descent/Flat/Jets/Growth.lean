@@ -22,20 +22,6 @@ theorem exists_le_hull (x : 𝓕.Rational X) (l : d < F.H ⬝ 𝓕.proj X) : ∃
     w ^ 2 - 2 * w * δ ≤ 𝓕.hull P (w ^ 2) → F.H ⬝ 𝓕.proj P ≤ w + δ → w ^ 2 + 2 * w * (d - 4 * δ) ≤ 𝓕.hull (P * X) ((w + R) ^ 2) :=
   (gauge F.v.tower.nef_H F.v.tower.H_dot_H).le_hull x l
 
-theorem exists_le_hullAt (x : 𝓕.Rational X) (l : d < F.H ⬝ 𝓕.proj X) : ∃ R, ∀ᶠ w : ℝ in atTop, w ^ 2 + 2 * w * d ≤ 𝓕.hullAt X w ((w + R) ^ 2) := by
-  obtain ⟨δ, δ0, δ1, small⟩ := ((eventually_le_nhds one_pos).and (eventually_lt_nhds (show 0 < (F.H ⬝ 𝓕.proj X - d) / 5 by linarith))).exists_gt
-  obtain ⟨R, -, h⟩ := exists_le_hull (d := d + 5 * δ) x (by linarith)
-  refine ⟨R, (h.and (eventually_gt_atTop 0)).mono fun w ⟨h, w0⟩ => le_of_not_gt fun lt => ?_⟩
-  have z (n : ℕ) := mul_pos w0 (𝓕.unit_pos n)
-  have := 𝓕.neBot_pads z
-  obtain ⟨p, ⟨o, pos⟩, wide, full, one, own, slow⟩ := ((𝓕.pads_over z).and <|
-    (pads_of_eventually (.of_forall fun n => Pads.Thin.eventually_width F _ (mul_pos δ0 (𝓕.unit_pos n)))).and <| (𝓕.pad_full w0).and <|
-    (Pads.hullIn_pad .one w0).and <| (Pads.hullIn_pad x.over w0).and <| pads_of_eventually (eventually_term_lt x.over.sourced w0 (sq_nonneg _) lt)).exists
-  simp only [Pi.one_apply, mul_one, ← add_mul] at one wide
-  have := (h _ (.of_width wide) δ ⟨δ0.le, δ1⟩ (by linarith [one _ (sq_nonneg w), mul_pos w0 δ0]) (Surface.Var.degree_le_of_width wide)).trans <|
-    (own _ (sq_nonneg _)).ge.trans (le_of_tendsto (tendsto_hullIn (o.mul x.over) pos (sq_nonneg _)) (slow.mono fun _ => le_of_lt))
-  linarith [mul_pos w0 δ0]
-
 theorem le_dot_proj_of_mix {s : ℕ → Set (Sys F.Ω)} (z : 𝓕.Rational Z) (nef : Variety.Nef ξ)
     (mix : ∀ ε > 0, ∀ᶠ n in 𝓕.𝒰, ∃ (ι : Type) (_ : Fintype ι) (p : ι → ℝ) (X : ι → Sys F.Ω), (∀ i, 0 ≤ p i ∧ X i ∈ s n) ∧ ∑ i, p i = 1 ∧
       ∀ M : Sys F.Ω, M.Over F.v.const ⊤ → ∀ Λ ≥ 0, ∑ i, p i * (X i * M).hull F.v.const Λ ≤ (Z n * M).hull F.v.const Λ + ε * Λ)

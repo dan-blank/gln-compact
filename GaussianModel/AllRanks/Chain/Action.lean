@@ -118,10 +118,4 @@ theorem smul_ball (t) :
   rw [h.ball_eq, (h.smul g k).ball_eq, SmoothedBallAction.act_flow, smul_z, SmoothedBallAction.flow_flow, ← add_div]
   exact congrArg FramedBall.ball (FramedBall.ext rfl rfl rfl (AddSubgroup.map_bot _).symm Matrix.map_mul)
 
-theorem smul_total {F : AtomicBall n N → ℝ} (h : F 0 = 0) :
-    (join g k • c).total N F = c.total N fun B => F (B.act g (GeneralLinearGroup.map N.residue k)) := by
-  classical
-  refine .trans ?_ (integral_add_right_eq_self _ (c.G ((join g k)⁻¹ • origin n)))
-  simp [total, act_zero_ball, h, indicator_apply, mem_times_smul, smul_ball]
-
 end Grand.Chain

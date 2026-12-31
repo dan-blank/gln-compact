@@ -69,13 +69,6 @@ structure Walk (τ : Trace A) (j : ℂ) (a : Ω → ℝ) (n : Ω → A) : Prop w
 
 variable {τ : Trace A} {j : ℂ} {a a' : Ω → ℝ} {n n' : Ω → A}
 
-theorem tilt_le (z : ℂ) : ∃ C ≥ 0, ∀ (a : ℝ) (n : A), |a| ≤ 1 / 4 → ‖n‖ ≤ 2 → ‖tilt z a n‖ ≤ C * |a| + ‖n‖ := by
-  obtain ⟨C, c, h⟩ := taylor_one z
-  refine ⟨C * (‖(1 : A)‖ + 2), by positivity, fun a n s b => ?_⟩
-  rw [show tilt z a n = ((1 + a : ℂ) ^ z - 1) • (1 + n) + n by unfold tilt; module]
-  refine (norm_add_le ..).trans (add_le_add ?_ le_rfl)
-  grw [norm_smul, h a s, norm_add_le, b, mul_right_comm]
-
 theorem tilt_linear (z : ℂ) (s : ∀ x, |a x| ≤ 1 / 4) (d : HasSecondFourthMomentBounds M a) (q : M.dom.NormSqMem n) (b : ∀ x, ‖n x‖ ≤ 2) :
     M.null.NormSqMem fun x => tilt z (a x) (n x) - (n x + a x • z • 1) := by
   obtain ⟨C, -, h⟩ := taylor_one z
@@ -124,18 +117,10 @@ theorem variance : (fun x => τ.re (star (n x) * n x) - (j * (1 + j)).re * a x ^
   rw [Real.norm_of_nonneg (r := _ + _) (by positivity), Real.norm_of_nonneg (r := _ + _) (by positivity), Real.norm_eq_abs, ← sq_abs (a x)]
   linarith [show 0 ≤ C * |a x| ^ 2 * ‖n x‖ by positivity]
 
-theorem two_star : M.dom.NormSqMem fun x => star (n x) := w.two.of_le 1 (by simp)
-
 theorem plus : M.null.NormSqMem fun x => tilt (1 + j) (a x) (n x) - (n x + a x • (1 + j) • 1) := tilt_linear _ w.small w.momentBounds w.two w.bounded
-
-theorem minus : M.null.NormSqMem fun x => tilt (-j) (a x) (star (n x)) - (star (n x) + a x • (-j) • 1) :=
-  tilt_linear _ w.small w.momentBounds w.two_star (by simpa using w.bounded)
 
 theorem two_plus : M.dom.NormSqMem fun x => tilt (1 + j) (a x) (n x) :=
   ((sq_of_null w.plus).add (w.two.add (w.momentBounds.two.smul_const _))).congr fun _ => sub_add_cancel ..
-
-theorem two_minus : M.dom.NormSqMem fun x => tilt (-j) (a x) (star (n x)) :=
-  ((sq_of_null w.minus).add (w.two_star.add (w.momentBounds.two.smul_const _))).congr fun _ => sub_add_cancel ..
 
 theorem const (e : a = 0) : M.null.NormSqMem fun x => tilt (-j) (a x) (star (n x)) := by
   obtain ⟨K, -, l⟩ := τ.large
@@ -149,10 +134,6 @@ theorem trace_mul (d : HasSecondFourthMomentBounds M a') (z : ℂ) : (fun x => a
 
 include w'
 
-theorem covariance [FiniteDimensional ℂ A] (h : M.Zero fun x => tilt (-j) (a x) (star (n x)) * tilt (1 + j) (a' x) (n' x)) :
-    M.Zero fun x => (star (n x) + a x • (-j) • 1) * (n' x + a' x • (1 + j) • 1) :=
-  h.congr_mul w.two_minus w'.two_plus w.minus w'.plus
-
 theorem half (e : ∀ x, a x = 2⁻¹ * a' x) (h : M.Zero fun x => (star (n x) + a x • (-j) • 1) * (n' x + a' x • (1 + j) • 1)) :
     M.null.NormSqMem fun x => n x - (2⁻¹ : ℝ) • n' x := by
   obtain ⟨K, -, l⟩ := τ.large
@@ -161,15 +142,6 @@ theorem half (e : ∀ x, a x = 2⁻¹ * a' x) (h : M.Zero fun x => (star (n x) +
   refine M.null.mem (M.null.set.smul_mem K this) (fun _ => sq_nonneg _) fun x => (l _).trans_eq (congrArg (K * ·) ?_)
   have s : τ.map (star (n' x) * n x) = star (τ.map (star (n x) * n' x)) := by rw [← τ.map_star]; simp
   simp [Trace.re_apply, mul_sub, sub_mul, mul_add, add_mul, τ.one, τ.map_star, s, e]; ring
-
-theorem no_jump (h : M.null.NormSqMem fun x => n x - (2⁻¹ : ℝ) • n' x) : HasSecondFourthMomentBounds M n' := by
-  refine ⟨w'.two, h.of_le 20 fun x => ?_⟩
-  set e := n x - (2⁻¹ : ℝ) • n' x with he
-  have : star (n' x) * n' x = (4 : ℝ) • (star e + e + star e * n x + (2⁻¹ : ℝ) • (star (n' x) * e)) := by
-    simp only [he, star_sub, star_smul, star_trivial, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, w.unitary, w'.unitary]; module
-  rw [norm_pow, norm_norm, sq, ← CStarRing.norm_star_mul_self, this]
-  grw [norm_smul, norm_add_le, norm_add_le, norm_add_le, norm_smul, norm_mul_le, norm_mul_le, norm_star, norm_star, w.bounded, w'.bounded]
-  simp; linarith
 
 end Walk
 end GaussianFoundations.Laurent.Clifford

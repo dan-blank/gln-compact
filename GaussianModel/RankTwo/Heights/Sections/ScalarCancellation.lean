@@ -73,24 +73,6 @@ theorem lower_mul (i : Lies (T ∪ c.new)ᶜ I := by sites) (a : Apart I Y := by
     ← Lin.Map.preimage, Lin.Map.preimage_inf, inf_assoc, inf_of_le_right p, ← lower_eq, left_eq_inf]
   exact (lower_mono c l).trans (by rw [lower_sub, c.down_off (by sites)])
 
-section
-variable {c} (h : lower c (ball 0) = ball 0)
-include h
-
-theorem lower_off (y : Lies (T ∪ c.new)ᶜ Y := by sites) : lower c Y = Y := by simpa [h, twist_zero] using lower_mul c (Y := ball 0) y
-
-theorem lower_ball (t) : lower c (ball t) = ball t := lower_off h
-
-theorem lower_le (l : X ≤ Y ⊔ sub Z) (y : Lies (T ∪ c.new)ᶜ Y := by sites) : lower c X ≤ Y := (lower_mono c l).trans (by rw [lower_sup_kernel, lower_off h y])
-
-theorem len_lower_off (w : X ≲ Y ⊔ sub Z := by within) (x : Lies c.newᶜ X := by sites) (y : Lies (T ∪ c.new)ᶜ Y := by sites) :
-    len (lower c X) Y = len X (Y ⊔ sub Z) / (1 - rk Z) := by rw [← len_lower c w x, lower_off h y]
-
-theorem len_off_lower (w : X ≲ Y ⊔ sub Z := by within) (x : Lies (T ∪ c.new)ᶜ X := by sites) (y : Lies c.newᶜ Y := by sites) :
-    len X (lower c Y) = len X (Y ⊔ sub Z) / (1 - rk Z) := by rw [← len_lower c w (by sites) y, lower_off h x]
-
-end
-
 theorem exists_integral_cancel (t : T.Countable) (z : On T Z) (r : rk Z < 1) (v : V.Countable) : ∃ c : Cancel T Z ⊤, Disjoint c.new V ∧ lower c (ball 0) = ball 0 := by
   obtain ⟨c, d⟩ := exists_cancel (E' := Z) (E := ⊤) (lt_top_iff_ne_top.2 fun e => by simp [e] at r) t z (by simp) v
   obtain ⟨b, U, u, d₁, d₂, o⟩ := exists_basis_fresh (M := lower c (ball 0)) (E := (⊤ : K.Sub Unit)) (by simp [freeRk]) (t.union c.countable) v

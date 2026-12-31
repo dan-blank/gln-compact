@@ -193,7 +193,6 @@ def piSplit (a : α) (j : γ ↪ α) (h : Function.Bijective (Sum.elim (fun _ : 
     exact (Piece.part_single a).isProd (separate W d n x) (e ▸ Piece.part_pi (P := fun a => W a n (x a)) j _)
   weight n x := (h.prod_comp fun a => (W a n).weight (x a)).symm.trans ((Fintype.prod_sum_type _).trans (congrArg (· * _) (Fintype.prod_unique _)))
 
-theorem plain_piProd (i : β ↪ α) (j : γ ↪ α) (h) : (piProd W d i j h).Plain := fun n x => by ext; simp [Piece.pi, piProd, h.2.forall]
 theorem plain_piSplit (a : α) (j : γ ↪ α) (h) : (piSplit W d a j h).Plain := fun n x => by ext; simp [Piece.pi, piSplit, h.2.forall]
 
 theorem _root_.GaussianFoundations.Points.Construction.Flat.Product.bijective_compl {α β : Type} (i : β ↪ α) :

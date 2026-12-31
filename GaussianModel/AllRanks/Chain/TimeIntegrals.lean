@@ -55,11 +55,6 @@ theorem mass_nonneg_of_sharp (_s : c.z = 0) (t) (p : ∀ ξ, (∀ u ∈ c.group 
 theorem mass_congr (e : Test.mirror φ = Test.mirror ψ) (t) : c.mass M t φ = c.mass M t ψ :=
   le_antisymm (by simpa using c.mass_nonneg_of_mirror (φ := ψ - φ) M t (by simp [e])) (by simpa using c.mass_nonneg_of_mirror (φ := φ - ψ) M t (by simp [e]))
 
-theorem map_neg_measure (t) : (c.measure M t).map (-·) = c.measure M t := by
-  have z : (-1 : ℚ) ≠ 0 := by simp
-  simpa only [scalarGL_mulVec, neg_one_smul] using (Integrates.map_mulVec (c.integrable M t) (scalarGL z)).ext (c.integrable M t) fun φ =>
-    (integral_map_mulVec _ φ).trans (c.mass_congr M (mirror_of_neg fun x => by rw [scalarGL_smul, shrink_apply z, neg_one_smul]) t)
-
 theorem measurable_mass (φ) : Measurable fun t => c.mass M t φ := by
   convert (measurable_derivWithin_Ioi fun t => c.upto (c.radius M t) φ).indicator (c.isOpen_times M).measurableSet with t
   by_cases h : t ∈ c.times M

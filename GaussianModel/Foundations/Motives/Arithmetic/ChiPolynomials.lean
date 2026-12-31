@@ -40,11 +40,6 @@ theorem root_chi {z : K} (m : z ∈ (S.chi p i).aroots K) : ∃ w : Fin i → K,
   obtain ⟨w, e⟩ := Finset.mem_pow.1 (Multiset.mem_of_mem_nsmul m)
   exact ⟨(w ·), fun a => Multiset.mem_toFinset.1 (w a).2, List.prod_ofFn.symm.trans e⟩
 
-theorem root_chi_angles {z : ℂ} (m : z ∈ (S.chi p i).aroots ℂ) :
-    ∃ w : Fin i → ℂ, (∀ a, w a ∈ S.angles p) ∧ z = (((p : ℝ) ^ S.β : ℝ) : ℂ) ^ i * ∏ a, w a := by
-  obtain ⟨w, k, rfl⟩ := h.root_chi m
-  exact ⟨_, fun a => Multiset.mem_map_of_mem _ (k a), by simp [mul_div_cancel₀, (h.rpow_pos _).ne']⟩
-
 theorem norm_root_chi {z : ℂ} (m : z ∈ (S.chi p i).aroots ℂ) : ‖z‖ = ((p : ℝ) ^ S.β) ^ i := by
   obtain ⟨w, k, rfl⟩ := h.root_chi m
   simp [fun a => h.norm_root _ (k a)]
@@ -79,9 +74,6 @@ theorem sum_chi_term (m : IsFrobMod p σ) (N i) (c : ℚ) : ∑ k ∈ .range ((S
   simp only [term_apply, smul_cls, ← map_zsmul (S.cls N), ← map_sum]
   convert map_zero (S.cls N)
   ext τ; simp [mul_left_comm _ (c : ℚ_[ℓ]), ← Finset.mul_sum, h.sum_chi_f m]
-
-theorem aeval_chi_term (m : IsFrobMod p σ) (N i) (c : ℚ) : aeval (DistribMulAction.toModuleEnd ℤ (S.Coef N) σ) (S.chi p i) (S.term N i c) = 0 := by
-  simp only [aeval_eq_sum_range, ← map_pow, LinearMap.sum_apply]; exact h.sum_chi_term m N i c
 
 end Good
 

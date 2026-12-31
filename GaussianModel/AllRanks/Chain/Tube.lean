@@ -43,12 +43,6 @@ theorem rank_time (S : c.Atomic s) : (c.ball N (c.time N.mod s)).rank = (c.ball 
   · exact (c.rank_of_sharp N h.z_eq_zero S).trans (c.rank_of_sharp (.sym 1) h.z_eq_zero S).symm
   · simp [h.ball_eq]
 
-theorem monotoneOn_rank : MonotoneOn (fun t => (c.ball N t).rank) (c.times N.mod) := fun a A b B l => by
-  obtain h | ⟨_, b, h⟩ := c.sharp_or_blurred; swap
-  · simp [h.ball_eq]
-  simp only [c.ball_of_sharp N h.z_eq_zero, atoms, (c.lineless_group A).rank_eq, (c.lineless_group B).rank_eq]
-  exact Submodule.finrank_mono (realSpan_mono (c.group_mono _ l))
-
 theorem mem_fullTimes : t ∈ c.fullTimes M ↔ ∃ s, c.Inner s ∧ c.time M s = t := by
   refine ⟨fun ⟨T, r, l, e⟩ => ?_, fun ⟨s, ⟨S, a, l, e⟩, E⟩ => ?_⟩
   · have R := c.isLowerSet_times M l.le T

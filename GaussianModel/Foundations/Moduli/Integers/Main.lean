@@ -5,11 +5,6 @@ noncomputable section
 namespace GaussianFoundations.Moduli
 open Filter Topology Galois Set Tripod SmoothCurve GaussianFoundations.Flow Integers SpecZ
 
-theorem integersAreSmooth : IntegersAreSmooth := fun _ _ _ Θ =>
-  have ⟨L, _, _, _, ⟨R⟩⟩ := exists_specZ Θ
-  ⟨L, _, _, _, R.ext, R.smooth, R.keeps.slopes, R.swaps, (SubField.gc _).l_le fun _ _ _ => R.const, R.field_eq,
-    fun t ξ => (R.tr_theta (line.real ξ) t).symm, R.hasChar⟩
-
 variable {L₀ L : Lin} [World L₀] [HasCopies L₀] [World L] [Sheaves L] [Places L] (Θ : Theta L₀) [Tripod.Theory] [Converges] [InfinitelyMany]
 
 structure SpecZ.IsType (T : TripodRankType L₀) : Prop where
@@ -122,23 +117,5 @@ theorem SmoothCurve.IsModuli.integers {c : SmoothCurve L} {M} (h : c.IsModuli M)
     ∃ τ : PartialFieldEmb Θ.field L, Extends τ e ∧ M = c.consts ⊔ τ.range ∧ ∀ t ξ, τ (Θ.A (t + ξ)) = c.flow ξ (τ (Θ.A t)) :=
   have ⟨τ, ext, _, gen, flow⟩ := c.exists_integers Θ e le
   ⟨τ, ext, (c.isModuli_iff.1 h).trans gen, fun t ξ => by simpa [Θ.cover.act_theta] using flow ξ (Θ.mem t)⟩
-
-theorem corollary93 : ConstantsIsomorphismExtends := by
-  intro L L' _ _ _ _ Θ Θ' e onto
-  obtain ⟨K, _, _, _, ⟨R⟩⟩ := exists_specZ Θ'
-  have le : (R.ext.toFieldEmbedding.toPartialFieldEmb (constants L')).range ≤ R.smooth.consts := fun _ _ _ ⟨_, n, e⟩ => e ▸ R.const n
-  have same : (R.ext.toFieldEmbedding.compPartialFieldEmb e).range = (R.ext.toFieldEmbedding.toPartialFieldEmb (constants L')).range := by ext; simp [PartialFieldEmb.range_apply, ← onto]
-  obtain ⟨ρ, ext, range, -, flow⟩ := R.smooth.exists_integers Θ _ (same.trans_le le)
-  obtain ⟨σ, ext', range', -, flow'⟩ := R.smooth.exists_integers Θ' _ le
-  rw [same, ← range'] at range
-  obtain ⟨τ, t⟩ := SpecZ.exists_factor ρ σ range.le
-  have eq {ι : Type} [Finite ι] {X : L.Sub ι} {Y} (m : Θ.field X) (y : Θ'.field Y) (h : ρ X = σ Y) : τ X = Y := (σ.eq_iff (t m).1 y).1 ((t m).2.trans h)
-  have iso : τ.range = Θ'.field := SubField.ext fun _ _ Y =>
-    ⟨fun ⟨_, m, e⟩ => e ▸ (t m).1, fun y => (range.ge ⟨Y, y, rfl⟩).imp fun _ h => ⟨h.1, eq h.1 y h.2⟩⟩
-  refine ⟨τ, fun _ _ X n => ?_, iso, ⟨Θ'.cover.toAbove, fun s ξ => eq (Θ.mem _) (Θ'.cover.act.mem _ (t (Θ.mem s)).1) ?_⟩,
-    fun N N' G G' _ _ _ _ _ _ _ _ _ _ => exists_equiv τ iso (rich Θ.constants_le) (rich Θ'.constants_le)⟩
-  · have n' := onto.le ⟨X, n, rfl⟩
-    exact eq (Θ.constants_le n) (Θ'.constants_le n') ((ext n).trans (ext' n').symm)
-  · rw [flow' ξ (t (Θ.mem s)).1, (t (Θ.mem s)).2, ← flow ξ (Θ.mem s), Θ.cover.act_theta]; rfl
 
 end GaussianFoundations.Moduli

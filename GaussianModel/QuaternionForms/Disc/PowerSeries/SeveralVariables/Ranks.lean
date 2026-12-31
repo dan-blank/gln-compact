@@ -14,10 +14,6 @@ theorem DiscSeries.orderIn_eq {g} (h : img g = T.order s) : T.orderIn c j s = im
 
 namespace SeriesSpace
 
-theorem ideal_orderOver {y : Arg n c} (o : y ≠ .var i) : T.ideal (T.orderOver (𝒪.ofConst F) s) i y = T.orderIn c i s := by
-  obtain ⟨g, _, l, e, -⟩ := T.exists_order_eq s
-  rw [orderIn_eq T e, ← T.subst_const o (T.apart_others_of_lies l), orderOver, ← e, RIdeal.push_img, ideal_img T (NHom.lies _ l)]
-
 theorem push_deep_le (d : i ≠ j) : RIdeal.push (T.subst i (.var j : Arg n c)) (deep s) ≤ T.orderIn c j s := (RIdeal.push_le _).2 fun f m => by
   obtain ⟨g, _, l, e, -⟩ := T.exists_order_eq s
   let _ : UniformSpace R := ⊤

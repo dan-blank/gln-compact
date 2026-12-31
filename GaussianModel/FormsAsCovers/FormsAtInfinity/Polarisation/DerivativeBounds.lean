@@ -55,11 +55,6 @@ theorem subset (h : Reg U k f C) (l : V ⊆ U) : Reg V k f C := by
   | zero => exact fun x m => h x (l m)
   | succ k ih => obtain ⟨a, f', b, c⟩ := h; exact ⟨fun x m => a x (l m), f', fun x m => b x (l m), ih c⟩
 
-theorem pred (h : Reg U (k + 1) f C) : Reg U k f C := by
-  induction k generalizing F with
-  | zero => exact h.1
-  | succ k ih => obtain ⟨a, f', b, c⟩ := h; exact ⟨a, f', b, ih c⟩
-
 theorem congr (h : Reg U k f C) (e : ∀ x, g x = f x) : Reg U k g C := funext e ▸ h
 
 theorem congr_on (h : Reg U k f C) (o : IsOpen U) (e : EqOn g f U) : Reg U k g C := by

@@ -121,10 +121,6 @@ theorem relLength_ne_top (h : IsLat A) (w : Shallow A B) : relLength A B ≠ ⊤
   rw [openLat, deep_latticeInterior, relLength_latticeInterior_left, relLength_latticeInterior_right, ← map_comb, ← map_deep]
   exact ne_top_of_le_ne_top (by rw [deep_cols, relLength_cols .rfl, extLength_eq]; simp) (relLength_map_le ..)
 
-theorem dim_ne_top (h : IsLat A) : dim (.span (Bop K)ᵐᵒᵖ (A : Set M)) ≠ ⊤ := by
-  obtain ⟨B, f, rfl⟩ := h
-  rw [span_latticeInterior]; exact dim_ne_top_of_fg f.span
-
 variable [Nonsingular K M]
 
 protected theorem inf (h : IsLat A) (k : IsLat B) : IsLat (A ⊓ B) := h.inf_comap k .id

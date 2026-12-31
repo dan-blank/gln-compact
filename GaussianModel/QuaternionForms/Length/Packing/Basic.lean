@@ -85,9 +85,6 @@ theorem map_pack {F : Type*} [FunLike F A B] [NonUnitalRingHomClass F A B] (φ :
 theorem proj_mul_pack (i) : P.proj i * pack P Q a = ∑ j, e * a i j * Q.proj j := by
   classical simp [pack, Finset.mul_sum, ← mul_assoc, P.proj_mul_inj]
 
-theorem pack_mul_inj (j) : pack P Q a * Q.inj j = ∑ i, P.inj i * (a i j * e) := by
-  classical simp [pack, Finset.sum_mul, mul_assoc, Q.proj_mul_inj]
-
 theorem proj_pack_inj (i j) : P.proj i * pack P Q a * Q.inj j = e * a i j * e := by
   classical simp [proj_mul_pack, Finset.sum_mul, mul_assoc, Q.proj_mul_inj]
 

@@ -58,25 +58,6 @@ theorem bundle_excess (w : Map W V) (z : ∀ a ∈ J, w.ring (f.ring a) = 0) : W
     (.of_surjective (w.pullLin_surjective (f.toIdeal_surjective J))) ((bundle_ideal (f.comp w) hX z).of_equiv (Mod.equiv (f.pullComp (X.O.sub J) w rfl)))
     (bundle_ideal w hV fun _ h => Ideal.map_le_iff_le_comap (K := RingHom.ker w.ring) |>.2 z h)
 
-theorem isoOn_pull_excess (g : Map W (V.cut (J.map f.ring))) :
-    ∃ u : g.pull (f.excess J (V.cutMap _)) ⟶ f.excess J ((V.cutMap _).comp g), W.IsoOn .univ u.hom := by
-  have z (a) : a ∈ J.map f.ring → (V.cutMap (J.map f.ring)).ring a = 0 := Ideal.Quotient.eq_zero_iff_mem.2
-  generalize V.cutMap (J.map f.ring) = w at z ⊢
-  let e (M : V.Mod) := w.pullComp M g rfl
-  have nat {M N : V.Mod} (u : M ⟶ N) : g.pullMap (w.pullMap u) ≫ (e N).inv = (e M).inv ≫ (w.comp g).pullMap u := by
-    rw [Iso.eq_inv_comp, ← Category.assoc, Iso.comp_inv_eq]
-    exact pull_ext _ fun m => (congrArg (g.pullMap (w.pullMap u)).hom (w.pullComp_toPull M g rfl m)).trans (w.pullComp_toPull N g rfl (u m)).symm
-  let u := g.pullMap (Mod.incl _ (w.pullMap (f.toIdeal J)).hom.ker) ≫ (e _).inv
-  have zero : u ≫ (w.comp g).pullMap (f.toIdeal J) = 0 := by
-    rw [Category.assoc, ← nat]
-    exact g.pull_ext fun x => (congrArg ((e _).inv.hom.comp (g.toPull _)) x.2).trans (map_zero _)
-  have i := (f.isoOn_toExcess hV w z).surj.pull g
-  refine ⟨Mod.lift u _ fun x => congr(($zero).hom x), .of_comp_right ?_ i⟩
-  convert (f.isoOn_toExcess hV (w.comp g) fun a h => by simp [z a h]).comp
-    (.of_bijective (f := (e (Mod.ker (f.fromIdeal J))).inv.hom) (Mod.equiv (e _).symm).bijective) using 1
-  refine LinearMap.ext fun x => Subtype.ext (Eq.trans ?_ congr($(nat (Mod.incl _ (f.fromIdeal J).hom.ker)).hom x))
-  exact congrArg (e _).inv.hom (LinearMap.congr_fun (g.pullLin_comp (f.toExcess J w).hom (Submodule.subtype _)) x).symm
-
 theorem euler_tor (d : V.G) :
     altSum (·.euler d) (f.tor (X.O.quot J)) = (f.excess J (V.cutMap (J.map f.ring))).eulerClass (·.euler d) := altSum_congr fun n => by
   obtain ⟨P, u, v, hu, hv⟩ := f.like_tor_wedge hX hV n

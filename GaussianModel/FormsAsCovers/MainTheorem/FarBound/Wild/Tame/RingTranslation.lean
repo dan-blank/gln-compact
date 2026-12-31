@@ -10,19 +10,6 @@ open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand
 open GaussianFoundations.TestsBoundedBy (even odd spare)
 open Submodule (span)
 
-theorem exists_off {α : Type} [MulAction 𝔖 α] [Nominal α] (x : α) {A : Set Site} (c : A.Countable) (o : A ⊆ range odd) :
-    ∃ g : 𝔖, (∀ s ∈ A, g s = s) ∧ Lies (range fun s => even (even s))ᶜ (spare g • x) := by
-  obtain ⟨T, k, l⟩ := exists_lies x
-  obtain ⟨g, fix, into⟩ := Rate.exists_into odd c (k.preimage even.injective)
-  refine ⟨g, fix, (l.image _).mono ?_⟩
-  rintro _ ⟨t, m, rfl⟩ ⟨s, e⟩
-  obtain ⟨t, rfl⟩ | ⟨t, rfl⟩ := TestsBoundedBy.even_or_odd t
-  · rw [TestsBoundedBy.spare_even] at e
-    refine disjoint_halves.notMem_of_mem_left ⟨s, even.injective e⟩ ?_
-    by_cases a : t ∈ A
-    exacts [(fix t a).symm ▸ o a, (into ⟨t, ⟨m, a⟩, rfl⟩).1]
-  exact disjoint_halves.notMem_of_mem_left ⟨_, e⟩ ⟨t, (TestsBoundedBy.spare_odd ..).symm⟩
-
 theorem spare_fix {α : Type} [MulAction 𝔖 α] {x : α} (l : Lies (range odd) x) (g) : spare g • x = x := l.fixed (forall_mem_range.2 (TestsBoundedBy.spare_odd g))
 
 section
@@ -117,18 +104,6 @@ theorem spare_undo {K : Type} [OpField K] (g : 𝔖) (c : K) : spare g • ev (m
 
 theorem FillsOdd.moved (g : 𝔖) : FillsOdd R a b r → FillsOdd (moved R g⁻¹.toEmbedding (spare g)) a b r :=
   fun ⟨_, v, o, f⟩ => ⟨_, v, o, spare_fix o g ▸ f.moved (spare_undo g)⟩
-
-theorem Shows.exists_odd (h : Shows R S) {ι : Type} [Finite ι] {a b : ι → Deg H} {r : ι → ℝ} (f : ∀ i, ∃ (m : _) (v : Fin m → Fin (n (a i)) → _), FillsBy R v (b i) 0 (r i)) :
-    ∃ R : Matrices Y.all 𝕋.base.C n, Shows R S ∧ ∀ i, FillsOdd R (a i) (b i) (r i) := by
-  choose m v f using f
-  obtain ⟨g, -, l⟩ := exists_off (fun p : Σ i, Fin (m i) × Fin (n (a i)) => v p.1 p.2.1 p.2.2) countable_empty (empty_subset _)
-  obtain ⟨γ, site, -, all⟩ := FormsAsCovers.Blur.ModuleRanks.Models.exists_regroup
-  refine ⟨_, h.moved (even.trans g⁻¹.toEmbedding) (γ * spare g), fun i => ⟨_, _, ?_, (f i).moved fun c => ?_⟩⟩
-  · refine lies_pi.2 fun j => lies_pi.2 fun k => ?_
-    rw [mul_smul]
-    refine ((l.apply ⟨i, j, k⟩).image γ).mono (forall_mem_image.2 fun t o => (TestsBoundedBy.even_or_odd _).resolve_left fun ⟨s, e⟩ => o ⟨s, γ.injective ?_⟩)
-    exact (site s).trans e
-  rw [← move_move', mul_smul, spare_undo]; exact (all c).1
 
 theorem FillsBy.complete {v : Fin m → Fin (n a) → _} (f : FillsBy R v b 0 r) (o : Lies (range TestsBoundedBy.odd) v) (convex : IsConvex (b - a).1) :
     FillsBy R v b ρ (r + ρ * Mx.rk (R.act a a 1)) := ⟨f.1, fun {ι} _ s c m l => by

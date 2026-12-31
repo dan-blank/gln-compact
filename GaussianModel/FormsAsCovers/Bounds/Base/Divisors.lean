@@ -164,10 +164,6 @@ theorem ore {g} (m : g ∈ G) (x : O) : ∃ h ∈ G, ∃ k, x * j h = j g * j k 
   let ⟨h, n, k, e⟩ := l.surj (↑(l.unit g m).unit⁻¹ * x)
   ⟨h, n, k, by simp [← e, ← mul_assoc]⟩
 
-theorem central {y : Λ} (c : ∀ a, Commute y a) (x : O) : Commute (j y) x :=
-  let ⟨g, m, a, e⟩ := l.surj x
-  (l.unit g m).mul_right_cancel (by rw [mul_assoc, e, mul_assoc, (c g).map j, ← mul_assoc, e, (c a).map j])
-
 theorem exists_extend {v : Λ → ℝ} (h : IsCorank v) (gen : ∀ g ∈ G, v g = 0) : ∃ u : O → ℝ, IsCorank u ∧ ∀ a, u (j a) = v a := by
   have same {a c} (e : j a = j c) : v a = v c := by
     obtain ⟨g, m, e⟩ := l.ker e

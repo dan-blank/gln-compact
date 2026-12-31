@@ -153,9 +153,6 @@ theorem realDim_finsetSup_le (s : Finset α) (A : α → Submodule R M) : realDi
 
 theorem realDim_iSup_le [Fintype α] (A : α → Submodule R M) : realDim (⨆ a, A a) ≤ ∑ a, realDim (A a) := Finset.sup_univ_eq_iSup A ▸ realDim_finsetSup_le _ A
 
-theorem realDim_iSup_of_indep [Fintype α] {A : α → Submodule R M} [∀ a, FinDim (A a)] (h : iSupIndep A) : realDim (⨆ a, A a) = ∑ a, realDim (A a) := by
-  simp [realDim, dim_iSup_of_indep h, ENNReal.toReal_sum]
-
 theorem realDim_prod (A : Submodule R M) (B : Submodule R N) [FinDim A] [FinDim B] : realDim (A.prod B) = realDim A + realDim B := by
   simp [realDim, dim_prod, ENNReal.toReal_add]
 
@@ -166,17 +163,8 @@ theorem realDim_top_fun [Finite ι] [FinMod R M] : realDim (⊤ : Submodule R (�
   have := Fintype.ofFinite ι
   rw [← Submodule.pi_top .univ, realDim_pi]; simp
 
-theorem FinDim.of_directed {A : α → Submodule R M} [∀ a, FinDim (A a)] (h : Directed (· ≤ ·) A) {d : ℝ} (l : ∀ a, realDim (A a) ≤ d) : FinDim (⨆ a, A a) :=
-  .of_dim_le ((dim_iSup_of_directed h).trans_le (iSup_le fun a => (ofReal_realDim _).ge.trans (ENNReal.ofReal_le_ofReal (l a))))
-
 theorem realDim_iSup_of_directed {A : α → Submodule R M} [∀ a, FinDim (A a)] (h : Directed (· ≤ ·) A) : realDim (⨆ a, A a) = ⨆ a, realDim (A a) := by
   simp [realDim, dim_iSup_of_directed h, ENNReal.toReal_iSup]
-
-theorem realDim_iSup_le_of_directed [Nonempty α] {A : α → Submodule R M} [∀ a, FinDim (A a)] (h : Directed (· ≤ ·) A) {d : ℝ} (l : ∀ a, realDim (A a) ≤ d) :
-    realDim (⨆ a, A a) ≤ d := (realDim_iSup_of_directed h).trans_le (ciSup_le l)
-
-theorem exists_lt_realDim_of_directed [Nonempty α] {A : α → Submodule R M} [∀ a, FinDim (A a)] (h : Directed (· ≤ ·) A) {d : ℝ} (l : d < realDim (⨆ a, A a)) :
-    ∃ a, d < realDim (A a) := by contrapose! l; exact realDim_iSup_le_of_directed h l
 
 theorem exists_fg_lt_realDim {d : ℝ} (l : d < realDim A) : ∃ B ≤ A, B.FG ∧ d < realDim B := by
   contrapose! l
@@ -218,9 +206,6 @@ theorem realDim_le_add_excess (A B : Submodule R M) [FinDim A] [FinDim B] : real
 theorem excess_map_le (f : M →ₗ[R] N) (A B : Submodule R M) [FinDim (A.map B.mkQ)] : excess (A.map f) (B.map f) ≤ excess A B := by
   rw [← excess_comap]; exact excess_mono le_rfl (Submodule.le_comap_map ..)
 
-theorem excess_comap_le (f : N →ₗ[R] M) (A B : Submodule R M) [FinDim (A.map B.mkQ)] : excess (A.comap f) (B.comap f) ≤ excess A B := by
-  rw [excess_comap]; exact excess_mono (Submodule.map_comap_le ..) le_rfl
-
 theorem excess_inf (A B C : Submodule R M) [FinDim A] : excess A (B ⊓ C) = excess A B + excess (A ⊓ B) C := by
   simp only [excess_eq, inf_assoc, sub_add_sub_cancel]
 
@@ -239,9 +224,6 @@ theorem excess_sup_sup_le (A B C D : Submodule R M) [FinDim A] [FinDim B] : exce
 theorem excess_inf_same_le (A B C : Submodule R M) [FinDim (A.map B.mkQ)] : excess (A ⊓ C) (B ⊓ C) ≤ excess A B :=
   (excess_congr (by simp +contextual)).trans_le (excess_mono inf_le_left le_rfl)
 
-theorem excess_sup_same_le (A B C : Submodule R M) [FinDim (A.map B.mkQ)] : excess (A ⊔ C) (B ⊔ C) ≤ excess A B := by
-  grw [excess_sup_le, excess_of_le le_sup_right, add_zero]; exact excess_mono le_rfl le_sup_left
-
 theorem excess_triangle (A B C : Submodule R M) [FinDim A] [FinDim (B.map C.mkQ)] : excess A C ≤ excess A B + excess B C := by
   grw [excess_mono le_rfl (inf_le_right : B ⊓ C ≤ C), excess_inf]; gcongr; exact inf_le_right
 
@@ -255,24 +237,3 @@ theorem excess_finsetInf_le (A : Submodule R M) [FinDim A] (s : Finset α) (B : 
 
 theorem excess_iInf_le [Fintype α] (A : Submodule R M) [FinDim A] (B : α → Submodule R M) : excess A (⨅ a, B a) ≤ ∑ a, excess A (B a) :=
   Finset.inf_univ_eq_iInf B ▸ excess_finsetInf_le A _ B
-
-theorem excess_iSup_le [Fintype α] (A : α → Submodule R M) (B : Submodule R M) : excess (⨆ a, A a) B ≤ ∑ a, excess (A a) B := by
-  rw [excess, Submodule.map_iSup]; exact realDim_iSup_le _
-
-theorem sum_excess_of_antitone {A : ℕ → Submodule R M} [FinDim (A 0)] (h : Antitone A) (n : ℕ) :
-    ∑ i ∈ .range n, excess (A i) (A (i + 1)) = excess (A 0) (A n) := by
-  induction n with
-  | zero => simp
-  | succ n e => rw [Finset.sum_range_succ, e, excess_add (h n.zero_le) (h n.le_succ)]
-
-theorem sum_excess_of_monotone {A : ℕ → Submodule R M} (h : Monotone A) (n : ℕ) [i : FinDim (A n)] :
-    ∑ i ∈ .range n, excess (A (i + 1)) (A i) = excess (A n) (A 0) := by
-  induction n generalizing i with
-  | zero => simp
-  | succ n e => have := i; have := FinDim.of_le (h (n.le_add_right 1)); rw [Finset.sum_range_succ, e, add_comm, excess_add (h (n.le_add_right 1)) (h n.zero_le)]
-
-theorem exists_excess_lt [Nonempty α] [FinDim A] {B : α → Submodule R M} (h : Directed (· ≤ ·) B) (l : A ≤ ⨆ a, B a) {ε : ℝ} (p : 0 < ε) :
-    ∃ a, excess A (B a) < ε := by
-  refine (exists_lt_realDim_of_directed (A := (A ⊓ B ·)) (d := realDim A - ε) (h.mono_comp _ fun _ _ => inf_le_inf_left A) ?_).imp fun a k => ?_
-  · rw [← h.inf_iSup_eq, inf_of_le_left l]; linarith
-  · linarith [excess_eq A (B a)]

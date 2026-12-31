@@ -110,11 +110,4 @@ theorem exists_large (n : ℕ) [NeZero n] (r : ℝ) : ∃ B : Set (V n), IsCompa
     (by rw [measure_univ_of_isAddLeftInvariant]; exact ENNReal.ofReal_lt_top)
   exact ⟨B, c, (le_max_left ..).trans_lt ((ENNReal.ofReal_lt_iff_lt_toReal (le_max_right ..) c.measure_ne_top).1 l)⟩
 
-theorem exists_third (h : U ∈ 𝓝 0) : ∃ Q ∈ 𝓝 (0 : V n), IsCompact Q ∧ 0 < volume.real Q ∧ Q - Q ⊆ U ∧ ∀ a ∈ Q, ∀ b ∈ Q, ∀ c ∈ Q, a + b + c ∈ U := by
-  obtain ⟨A, a, k⟩ := exists_nhds_zero_quarter h
-  obtain ⟨B, b, l⟩ := exists_nhds_half_neg h
-  obtain ⟨Q, q, s, c⟩ := local_compact_nhds (inter_mem a b)
-  exact ⟨Q, q, c, ENNReal.toReal_pos (Measure.measure_pos_of_mem_nhds _ q).ne' c.measure_ne_top, sub_subset_iff.2 fun x i y j => l _ (s i).2 _ (s j).2,
-    fun x i y j z m => by simpa using k (s i).1 (s j).1 (s m).1 (mem_of_mem_nhds a)⟩
-
 end FormsAsCovers.Blur.Curves

@@ -43,9 +43,6 @@ def agreeing {B : Diagonal.Base X} {c} {S : Pairing X} (𝓢 : S.Scene (B := B) 
 
 def smallRing (B : Fibration X) : Subring X.self.Ring := .closure (Transport.fixed X.self '' {a | (∀ g : 𝔖, g • a = a) ∧ a ∈ range (emb B.Ω X.F)})
 
-theorem fixed_small {B : Fibration X} {s} (m : s ∈ smallRing B) (g : 𝔖) : g • X.self.fn s = X.self.fn s :=
-  RingHom.eqOn_set_closure (f := (MulSemiringAction.toRingHom 𝔖 _ g).comp X.self.fn) (g := X.self.fn) (forall_mem_image.2 fun _ k => fixed_map X.self.embed k.1 g) m
-
 variable [NeZero d]
 
 omit [NeZero d] in
@@ -70,10 +67,5 @@ theorem over_any (T : R.Thin U) (p : 0 < t) (A : MatrixSequenceModule X) {s} (m 
 
 theorem over_limit (T : R.Thin U) (p : 0 < t) {A : Native X} (L : A.Limit) {s} (m : s ∈ smallRing R.ready.B.toFibration) :
     Wide.Over ((T.flowed p).scene L.host) (L.w (termwise X (X.self.fn s))) (acting (Second.native (T.flowed p) L.host) s) := L.y_raise _ ▸ over_any T p L.host m
-
-theorem over_small (T : R.Thin U) (p : 0 < t) {A : Native X} (L : A.Limit) {s} (m : s ∈ smallRing R.ready.B.toFibration) :
-    Wide.Over ((T.flowed p).scene L.host.even) (L.w (termwise X (X.self.fn s))) (acting (Second.native (T.flowed p) L.host.even) s) :=
-  Eq.subst (motive := fun σ => Wide.Over ((T.flowed p).scene L.host.even) σ _) ((congrArg L.host.y (ev_fixed (fixed_map raise (fixed_small m)))).trans (L.y_raise _))
-    (over_any T p L.host.even m)
 
 end FormsAsCovers.Summit.Far.Double

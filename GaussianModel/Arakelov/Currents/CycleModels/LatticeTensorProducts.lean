@@ -93,8 +93,6 @@ theorem const_mem {c : E} (h : Lies U.sites c) : (fun _ => c) ∈ U.ring E := �
 
 theorem lies_entry {S} {e : Matrix κ κ (𝒪 E)} (h : Lies S e) (j k) : Lies S (e j k : E) := 𝒪.lies_coe.2 (h.of fun _ e => congr($e j k))
 
-theorem spans_span {s} (h : s ⊆ (U.ring E : Set (X → E))) : U.Spans (span _ s) := span_mono (Set.subset_inter subset_span h)
-
 theorem Spans.mul_mem (h : U.Spans L) (k : ∀ v ∈ L, v ∈ U.ring E → a * v ∈ M) (m : v ∈ L) : a * v ∈ M := (span_le (p := M.comap (.mulLeft _ a))).2 (fun v h => k v h.1 h.2) (h m)
 
 theorem times_le {N} : U.times V L M ≤ N ↔ ∀ v ∈ L, v ∈ U.ring E → ∀ w ∈ M, w ∈ V.ring E → v * w ∈ N := by simp [times, span_le, Set.mul_subset_iff]
@@ -102,8 +100,6 @@ theorem times_le {N} : U.times V L M ≤ N ↔ ∀ v ∈ L, v ∈ U.ring E → �
 theorem mul_mem_times : v ∈ L → v ∈ U.ring E → w ∈ M → w ∈ V.ring E → v * w ∈ U.times V L M := (times_le.1 le_rfl v · · w)
 
 @[gcongr] theorem times_mono (h : L ≤ L') (k : M ≤ M') : U.times V L M ≤ U.times V L' M' := times_le.2 fun _ a b _ c => mul_mem_times (h a) b (k c)
-
-theorem spans_times : (U ⊔ V).Spans (U.times V L M) := spans_span (Set.mul_subset_iff.2 fun _ h _ k => mul_mem (le_left h.2) (le_right k.2))
 
 theorem mul_mem_left (m : a ∈ U.ring E) (h : ∀ v ∈ L, a * v ∈ L') (i : v ∈ U.times V L M) : a * v ∈ U.times V L' M :=
   (times_le (N := .comap (.mulLeft _ a) (U.times V L' M))).2 (fun v p q w r s => by simpa [mul_assoc] using mul_mem_times (h v p) (mul_mem m q) r s) i

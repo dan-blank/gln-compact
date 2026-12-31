@@ -91,9 +91,6 @@ variable (w : σ → X.G) {g : X.G}
 
 theorem mem_poly {p : MvPolynomial σ X.A} : p ∈ (X.poly w).deg g ↔ ∀ d, p.coeff d ∈ X.deg (g - Finsupp.weight w d) := Submodule.mem_iInf _
 
-theorem monomial_mem {a : X.A} (h : a ∈ X.deg g) (d : σ →₀ ℕ) : MvPolynomial.monomial d a ∈ (X.poly w).deg (g + Finsupp.weight w d : X.G) :=
-  X.monomial_mem_iInf w h d rfl
-
 @[simps] def polyMap : Map (X.poly w) X := ⟨MvPolynomial.C, .id X.G, fun h => X.monomial_mem_iInf w h 0 (by simp), Ideal.le_radical⟩
 
 instance : (X.polyMap w).Linear := ⟨fun _ => rfl⟩
@@ -188,9 +185,6 @@ theorem bijOn_toRestrict (g : G) : Set.BijOn (X.toRestrict e).ring ((X.restrict 
 instance [Algebra.FiniteType k X.A] [AddGroup.FG G] : Algebra.FiniteType k (X.restrict e).A :=
   (X.toRestrict e).finiteType_of_bijOn (X.bijOn_toRestrict e)
 
-abbrev veronese [X.Projective] [AddGroup.FG G] : Variety k :=
-  (X.restrict e).withIrr ((X.restrict e).core (X.irr.comap (X.toRestrict e).ring)) <|
-    have := Projective.noetherian X; (Algebra.FiniteType.isNoetherianRing k (X.restrict e).A).noetherian _
 end
 
 namespace Map

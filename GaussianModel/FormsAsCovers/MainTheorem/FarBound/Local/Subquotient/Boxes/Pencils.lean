@@ -26,17 +26,11 @@ theorem isPencil (m : v ∈ units P) : IsPencil (surface Y ⊤) v⁺ v⁻ := by
   · exact congrArg (Graph.deg <| · * cl D) (sub_eq_zero.1 (by rw [← map_sub, posPart_sub_negPart]; exact Graph.cl_unit m)).symm
   · rw [Tests.Stage.cl_poles_mul m (f := v ⊔ 0) ((Graph.IsDivisor.of_unit m).max .zero) (by simp) |> (show _ → cl v⁺ * cl v⁺ = 0 from id), map_zero]
 
-theorem parts_eq (a : 0 ≤ e) (b : 0 ≤ f) (apart : e ⊓ f = 0) : (f - e)⁺ = f ∧ (f - e)⁻ = e := by
-  constructor <;> ext p <;> have := congrFun apart p <;> have := a p <;> have := b p <;> simp [posPart_def, negPart_def] at * <;> grind
-
 structure Cross.Framed (X : Cross (surface Y ⊤) f) (u v : P → ℝ) (ξ : (Fn Y)ˣ) : Prop where
   fast : IsMonomial Y v ξ
   poles : v⁺ = f
   zeros : v⁻ = X.z
   slow : u⁺ ≤ X.A
-
-theorem scalar_of {X : Cross (surface Y ⊤) f} (h : IsMonomial Y v ξ) (regular : ∃ c : ℕ, v ≤ c • X.A) : X.Scalar (-v) ξ :=
-  ⟨h.central, (neg_neg v).symm ▸ ⟨h.convex, h.mem⟩, ⟨h.inv.convex, h.inv_mem⟩, (neg_neg v).symm ▸ regular⟩
 
 namespace Cross.Framed
 

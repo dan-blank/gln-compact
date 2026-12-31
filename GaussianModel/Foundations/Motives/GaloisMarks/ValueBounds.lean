@@ -8,19 +8,10 @@ open scoped BigOperators
 variable {L : Lin} [World L] [Sheaves L] [Places L] [Locals L] {D : PrimeDivisors L Nat.Primes} {G : Type} [Group G] [Fintype G]
   {w n : ℕ} {a b e d h H ℓ ξ ξ' ξ₀ P M x ε : ℝ} {X : L.Sub Unit} {v : L.Place} {ω : PrimePlace L} {p : Nat.Primes}
 
-theorem exc_redAt_mono₃ (r : RegularPlace v) (p : 0 < a) (l : a ≤ b) (X Y : L.Sub Unit) : exc (redAt v a X) (redAt v a Y) ≤ exc (redAt v b X) (redAt v b Y) := by
-  simpa [r.locDist_eq p, r.locDist_eq (p.trans_le l), dist_eq_two_mul_excess] using Integers.monotone_locDist v X Y l
-
 theorem excess_redAt_aut_smul (r : RegularPlace v) (p : 0 < a) (τ : Aut L) (X Y : L.Sub Unit) :
     exc (redAt v a (τ • X)) (redAt v a (τ • Y)) = exc (redAt v a X) (redAt v a Y) := by
   have := Aut.locDist_smul τ v a X Y
   rw [r.locDist_eq p, r.locDist_eq p] at this; simpa [dist_eq_two_mul_excess] using this
-
-theorem Light.hasTotalLengthLeCost_excess_sub {N : L.Sub Unit} (k : Light H N X) : HasTotalLengthLeCost (H * (1 - rk N)) fun v a => exc X N - exc (redAt v a X) (redAt v a N) :=
-  (Tracks.hasTotalLengthLeCost_dist_of_tracks k).mono le_rfl fun v _ a _ => by simp [exc, dist_of_le ((redAt v a).sup_le X N)]
-
-theorem cost_lengthBound_expect {f : G → L.Place → ℝ → ℝ} (k : ∀ g, HasTotalLengthLeCost H (f g)) : HasTotalLengthLeCost H fun v a => 𝔼 g, f g v a := by
-  simpa [Fintype.expect_eq_sum_div_card, inv_mul_eq_div] using (HasTotalLengthLeCost.sum (s := .univ) fun g _ => k g).const_mul (c := (Fintype.card G : ℝ)⁻¹) (by positivity)
 
 namespace Setup
 variable (A : Setup D G)
@@ -39,12 +30,6 @@ structure IsGrid (d : ℝ) (n : ℕ) (τ : ℕ → ℝ) : Prop where
   long : 4 * A.b ≤ n * d
 
 variable {A}
-
-theorem BoundsData.cost_lengthBound_value_sub_fill (k : A.BoundsData w) (x : Trimmed (w ^ 9 * exp (-A.t)) X) (f : Fits w ℓ H) (l : H ≤ w ^ 2 * ℓ) (p : 0 ≤ ξ) :
-    HasTotalLengthLeCost (w ^ 11 * exp (ξ - A.t)) fun v a => A.value w ξ ℓ H X - A.fill w ξ ℓ H X v a := by
-  have c := f.co_pos (G := G)
-  refine ((cost_lengthBound_expect fun g => A.rk_K ξ g f ▸ (k.light x f l p g).hasTotalLengthLeCost_excess_sub).const_mul (inv_pos.2 c).le).mono (by rw [sub_sub_cancel]; field_simp; rfl) fun v _ a _ => ?_
-  rw [Finset.expect_sub_distrib, inv_mul_eq_div, sub_div]; rfl
 
 variable [Averages L]
 
@@ -98,65 +83,5 @@ theorem IsGrid.gap_le {τ} (i : A.IsGrid d n τ) (m : A.BoundsData M) (far : Bey
   grw [one_mul, Finset.sum_le_sum fun j _ => crossing_step o f p l ξ (τ j) (X j) k, ← Finset.mul_sum] at u
   unfold gap; linarith
 
-namespace Scale
-variable [Stepanov L] (c : A.Scale w e) (m : h ∈ Icc e e⁻¹) (f : Beyond (w ^ 5) ξ)
-include c m
-
-omit [Averages L] [Stepanov L] [Locals L] [Fintype G] in
-theorem const_le (f : Beyond (w ^ 5) P) (k : MeanLE (window D (e ^ 5) P) (x * e ^ 5) fun _ => a) (p : 0 ≤ x) : a ≤ 2 * x := by
-  have u := k.integral_le (integrable_const _)
-  have := c.gap 5 10
-  have v : e ^ 5 / 2 ≤ (window D (e ^ 5) P).real univ := by linarith [c.le.window_mem (c.short m) f]
-  obtain n | n := le_total a 0
-  · linarith
-  · grw [integral_const, smul_eq_mul, ← v] at u; exact le_of_mul_le_mul_left (by linarith) (pow_pos c.pos 5)
-
-include f
-
-theorem mean_leaves (f' : Beyond (w ^ 5) P) (l : ξ₀ ≤ P) (B : Leaves L) {s : ℕ → ℝ} (t : ∀ k, A.Steady w e (B.τ k) (s k))
-    (b : ∀ k, A.Below w ξ₀ (B.τ k - (w : ℝ)⁻¹) (w : ℝ)⁻¹ (B.X k)) (o : ∀ k, On A.S (B.z k)) (E : Term (Kind × ℕ)) (n : E.size ≤ 2) :
-    MeanLE (window D (e ^ 5) P) (14 * e * e ^ 5) fun ω =>
-      𝔼 g, (shares (A.Kb w (e ^ 5) h ξ g) (A.onStrips B w (e ^ 5) h ξ g) E - rk (E.eval (A.atPlace B h ξ g ω))) := by
-  have i (g) : Integrable (fun ω => shares (A.Kb w (e ^ 5) h ξ g) (A.onStrips B w (e ^ 5) h ξ g) E - rk (E.eval (A.atPlace B h ξ g ω))) (window D (e ^ 5) P) :=
-    (integrable_const _).sub (integrable_rk (meas_eval (A.meas_atPlace B h ξ g) E) (c.short m).thick)
-  refine (MeanLE.of (integrable_expect i)).le ?_
-  grw [integral_expect i, Finset.expect_le_expect fun _ _ => le_max_left _ 0, c.far_leaves B m f f' l t b o E (by linarith [c.le.big])]
-  nlinarith [c.gap 0 6]
-
-theorem value_le {τ s} (t : A.Steady w e τ s) (b : A.Below w ξ₀ (τ - (w : ℝ)⁻¹) (w : ℝ)⁻¹ X) :
-    A.value w ξ (e ^ 5 * (1 + e ^ 5)) (h * (1 + e ^ 5)) X ≤ s + 30 * e := by
-  obtain ⟨P, f', l⟩ := ((eventually_beyond (w ^ 5)).and (eventually_ge_atTop ξ₀)).exists
-  have := c.pos
-  suffices A.value w ξ (e ^ 5 * (1 + e ^ 5)) (h * (1 + e ^ 5)) X - (s + e) ≤ 2 * (14 * e) by linarith
-  refine c.const_le m f' ((c.mean_leaves m f f' l ⟨fun _ => τ, fun _ => X, ⊤, 0, fun _ => Neutral.top, by simp⟩ (fun _ => t) (fun _ => b) (fun _ => (On _).top)
-    (.leaf (.upper, 0)) (by simp)).mono le_rfl (.of_forall fun ω => ?_)) (by positivity)
-  simp only [Finset.expect_sub_distrib, shares, Term.eval, onStrips, atPlace, value, exc, Spec.rk_eq, A.rk_K _ _ (c.short m).fits, sub_sub_cancel, ← Finset.expect_div]
-  gcongr
-  exact Finset.expect_le Finset.univ_nonempty fun g _ => (c.rk_mem t (f.mono (by linarith [log_prime_pos ω.1])) _).2
-
-theorem spill_le {τ s : ℕ → ℝ} {X : ℕ → L.Sub Unit} (i : A.IsGrid d n τ) (t : ∀ j, A.Steady w e (τ j) (s j))
-    (b : ∀ j, A.Below w ξ₀ (τ j - (w : ℝ)⁻¹) (w : ℝ)⁻¹ (X j)) (hyp : ∃ᶠ P in atTop, MeanLE (window D (e ^ 5) P) 0 fun ω => A.gap h ξ 1 ω - ε) :
-    2 * (d * ∑ j ∈ .range n, A.spill w ξ (e ^ 5 * (1 + e ^ 5)) (h * (1 + e ^ 5)) (τ j) (X j)) - (ε + 4 * d) ≤ 2 * (28 * (n * d) * e) := by
-  obtain ⟨P, hyp, f', l⟩ := (hyp.and_eventually ((eventually_beyond (w ^ 5)).and (eventually_ge_atTop ξ₀))).exists
-  have := c.pos; have := i.pos; have fit := (c.short m).fits; have := fit.co_pos (G := G)
-  refine c.const_le m f' ((((MeanLE.sum (.range n) fun j => c.mean_leaves m f f' l ⟨τ, X, ⊤, 0, fun _ => Neutral.top, by simp⟩ t b (fun _ => (On _).top)
-    (.sup (.leaf (.upper, j)) (.leaf (.lower, j))) (by norm_num)).mul (c := 2 * d) (by positivity)).add hyp).mono (by simp; linarith)
-    (ae_lies.mono fun ω o => ?_)) (by positivity)
-  have far := f.mono (ξ' := ξ + log ω.1) (by linarith [log_prime_pos ω.1])
-  have u := Finset.expect_le Finset.univ_nonempty fun g _ =>
-    (abs_sub_le_iff.1 (i.flagDist (c.le.pow 5) far f o.regular (thick_pos o (c.short m).thick (ξ - A.t)) (g * A.F ω) (A.F ω)⁻¹)).2
-  rw [← Aut.flagDist_smul (A.γ (A.F ω)), flagDist] at u
-  simp only [A.smul_Y, mul_one, mul_inv_cancel, mul_inv_cancel_right, Finset.expect_sub_distrib, Fintype.expect_const, ← Finset.mul_expect,
-    Finset.expect_sum_comm, Integers.locDist_comm _ _ (A.Y (ξ + log ω.1) _ _)] at u
-  rw [Finset.sum_congr rfl (f := fun j => Finset.expect ..) (g := fun j => A.spill w ξ (e ^ 5 * (1 + e ^ 5)) (h * (1 + e ^ 5)) (τ j) (X j) -
-    𝔼 g, exc (redAt ω.2 (D.thick h (ξ - A.t) ω) (A.Y (ξ + log ω.1) (g * A.F ω) (τ j))) (redAt _ _ (A.Y ξ g (τ j))))]
-  · simp only [Finset.sum_sub_distrib, Setup.gap, flagDist, Nat.cast_one, one_mul, pow_one]; linarith
-  intro j _
-  rw [spill, Finset.expect_div, ← Finset.expect_sub_distrib]; refine Finset.expect_congr rfl fun g _ => ?_
-  simp only [shares, Term.eval, onStrips, atPlace, exc, Spec.rk_eq, ← sup_sup_distrib_right]
-  rw [sup_assoc, sup_comm (A.Y ξ g _), (On.indep (A.on_K ..) (A.on_Y ..) A.disjoint).rk_sup, A.rk_K _ _ fit, sub_sub_cancel, Strips.Kb]
-  generalize co G w _ _ = μ at *; field_simp; ring
-
-end Scale
 end Setup
 end GaussianFoundations.Motives.Marks

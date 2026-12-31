@@ -17,24 +17,6 @@ theorem strict [Strict S M] (d : ℤ) (c : ℂ) : Strict S ((ℂ → M) ⧸ Γ d
     · simpa
     · simpa [sub_eq_zero] using congrFun m z
 
-variable (B) in
-theorem mul_realDim_plane_le (d : ℕ) (a c : ℂ) : d * realDim (plane (Γ 1 a) B) ≤ realDim (plane (Γ d c) B) := by
-  have := h.finDim_plane B
-  obtain ⟨b, p⟩ := exists_notMem_of_countable (countable_periods τ)
-  induction d with
-  | zero => simp
-  | succ d k =>
-    push_cast
-    rw [← realDim_map_add_realDim_inf_ker (.proj 0) (plane (Γ (d + 1) c) B), add_one_mul, add_comm]
-    refine add_le_add ?_ (k.trans (realDim_le_of_injOn (.pi fun y => sigma τ y • .proj y)
-      (fun Φ m => ⟨by rw [← add_zero c]; exact h.plane_mul (sigma_mem τ) m, by simp⟩) fun Φ m e => ?_))
-    · rw [h.realDim_plane_twist_eq B 1 a (c - d * b)]
-      refine realDim_le_of_injOn (sigma τ b ^ d • .proj 0) (fun Φ m => ⟨fun y => sigma τ (y + b) ^ d • Φ y, ?_, by simp⟩) fun Φ m e =>
-        h.plane_eq_zero m (y := fun _ : Unit => 0) Subsingleton.pairwise le_rfl (by simpa [sigma_ne_zero p] using e)
-      simpa [add_comm] using h.plane_mul (Sec.pow (sigma_add_mem τ b) d) m
-    · obtain ⟨y, ap, p⟩ := exists_apart τ (Fin d) (countable_periods τ)
-      exact h.plane_eq_zero m ap (by simp) fun i => by simpa [sigma_ne_zero (p i)] using congrFun e (y i)
-
 variable [Strict S ((ℂ → M) ⧸ B)]
 
 theorem mem_of_forall (m : ∀ z, (Φ · z) ∈ Γ d c) (k : ∀ y, y - a ∉ periods τ → Φ y ∈ B) : Φ a ∈ B := by

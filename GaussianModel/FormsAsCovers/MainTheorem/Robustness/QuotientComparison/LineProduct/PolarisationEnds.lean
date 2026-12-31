@@ -60,39 +60,4 @@ theorem zero_le_hodgeCostConstant : 0 ≤ hodgeCostConstant d := by
   have := cost_twist_constant_pos d ((factors d + 1) * (reach d + 1)); have := (scale d).one_le_C; have := cost_twist_constant_pos d 1; have := localCostSliceConstant_pos (r := d)
   rw [hodgeCostConstant_def, changeCostConstant, imageCostMassFactor, sliceCostConst]; exact le_max_of_le_left (by positivity)
 
-variable (𝒞 U) in
-def Upon (i : ι) (E : ((Y i).all.axes (H i)).Mod (R i)) : Prop := 𝒞 i E ∧ Kills (((Y i).all.cox (H i)).form (U i)) (𝟙 E.obj)
-
-theorem HasNorm.offset (h : HasNorm l (q + Ω) 𝒞 t a) (edge : HasNorm l (q + Ω) (Upon U 𝒞) t Δ) (a0 : 0 ≤ a) (Δ0 : 0 ≤ Δ) (K0 : 0 < K) (cl : ∀ i, IsClass (q i) (𝒞 i) (t i))
-    (dom : ∀ i, letI A := (Y i).all.rich (H i); IsAmple A (q i) ∧ IsConvex (Ω i).1 ∧ Dom A (q i) (W i) ∧ Dom A (q i) (U i) ∧ Dom A (K • q i) (q i + Ω i))
-    (le : ∀ i, (W i - Ω i).1 ∈ Set.Icc 0 (U i).1) : HasNorm l q 𝒞 t (hodgeCostConstant d * (a + Δ * cost d K)) := by
-  intro E deep mem ε p
-  have := zero_le_hodgeCostConstant d
-  have am i := (dom i).1.add (dom i).2.1
-  choose I N s sz using fun i => exists_offset ((Y i).all.cox (H i)) (dom i).2.1 (am i) (le i).1 (le i).2 (dom i).2.2.1 (dom i).2.2.2.1 (E i)
-  replace deep : HasDeepSizeBound l (q + Ω) E := deep.change K0 (.of_forall fun i => ⟨(dom i).1.nef, (dom i).2.2.2.2⟩)
-  filter_upwards [h (deep.under (.of_forall (am · |>.nef)) (.of_forall (s · |>.image_le))) (mem.mono fun i m => (cl i).like (am i) m (s i).image) _ (half_pos p),
-    edge (deep.under (.of_forall (am · |>.nef)) (.of_forall (s · |>.kernel_le))) (mem.mono fun i m => ⟨(cl i).like (am i) m (s i).kernel, (s i).kills⟩) _ (half_pos p), mem] with i x y m
-  grw [(s i).test (t := t i) fun _ _ _ e x y z => (cl i).add e ((cl i).like (am i) m x) ((cl i).like (am i) m y) ((cl i).like (am i) m z), abs_add_le, x, y, Pi.add_apply, sz,
-    (s i).kernel_le.size, size_le (dom i).1.nef (dom i).2.2.2.2]
-  linarith
-
-theorem exists_ends : ∃ C > 0, ∀ K ≥ (0 : ℝ), ∀ a > 0, ∃ Δ > 0, ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {Y : ι → X.Over} {H : ι → _} {R : ι → Type} [∀ i, Ring (R i)]
-    [∀ i, BigLength (R i)] [∀ i, Algebra ℚ (R i)] {l : Filter ι} {q Ω W U U' Z : ∀ i, Deg (H i)} {𝒞 : ∀ i, ((Y i).all.axes (H i)).Mod (R i) → Prop} {t},
-    HasNorm l (q + W + Ω) 𝒞 t a → HasNorm l (q + W + Ω) (Upon U 𝒞) t Δ → HasNorm l (q + W) (Upon U' 𝒞) t Δ → (∀ i, IsClass (q i) (𝒞 i) (t i)) →
-    (∀ i, letI A := (Y i).all.rich (H i); IsAmple A (q i) ∧ (IsConvex (Ω i).1 ∧ IsConvex (W i).1 ∧ IsConvex (K • q i - W i - Ω i).1) ∧ ∀ g ∈ [Z i, U i, U' i], Dom A (q i) g) →
-    (∀ i, (W i - Ω i).1 ∈ Set.Icc 0 (U i).1 ∧ (Z i - W i).1 ∈ Set.Icc 0 (U' i).1) → HasNorm l q 𝒞 t (C * a) := by
-  have c := zero_le_hodgeCostConstant d
-  refine ⟨hodgeCostConstant d * (hodgeCostConstant d * 2 + 1) + 1, by positivity, fun K K0 a a0 => ?_⟩
-  have pos := cost_twist_constant_pos d (K + 1)
-  refine ⟨a / cost d (K + 1), by positivity, fun {P ι} _ X Y H R _ _ _ l q Ω W U U' Z 𝒞 t h x y cl dom le => ?_⟩
-  have := (h.offset (W := W) (K := K + 1) x a0.le (by positivity) (by positivity) (fun i => ⟨fun _ _ _ am e k => (cl i).like am e ⟨k.1, fun _ d => k.2 (d.mono ?_), k.3⟩, (cl i).add⟩)
-    (fun i => ?_) (le · |>.1)).offset (K := K + 1) y (by positivity) (by positivity) (by positivity) cl (fun i => ?_) (le · |>.2)
-  · exact this.mono (by rw [div_mul_cancel₀ _ pos.ne']; linarith)
-  all_goals obtain ⟨am, ⟨cΩ, cW, k⟩, dom⟩ := dom i
-  · simpa using! cW
-  · exact ⟨am.add cW, cΩ, .of_nef cW (by simpa using am.nef), (dom _ (by simp)).mono (by simpa using! cW), .of_nef ((am.add cW).add cΩ).nef
-      (Set.mem_of_eq_of_mem (y := K • q i - W i - Ω i + (K + 1) • W i) (by rw [Pi.add_apply]; module) (((Y i).all.rich (H i)).nef.add_mem k (((Y i).all.rich (H i)).nef.smul_mem (show 0 ≤ K + 1 by positivity) cW)))⟩
-  · exact ⟨am, cW, dom _ (by simp), dom _ (by simp), .of_nef (am.add cW).nef (Set.mem_of_eq_of_mem (y := K • q i - W i - Ω i + Ω i) (by module) (((Y i).all.rich (H i)).nef.add_mem k cΩ))⟩
-
 end FormsAsCovers.Summit.Robustness.Hodge

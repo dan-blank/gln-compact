@@ -38,37 +38,6 @@ structure Trims : Prop where
 theorem band_det_scale (p : Pair n) : band (scale s p).det ψ = band p.det fun σ => ψ (σ - s) := by
   simpa [band, Exact.scale_graph] using (Equiv.addRight s).tsum_eq fun σ => graph p.det σ * ψ (σ - s)
 
-theorem exists_trims (h : IsFamily pr) (cont : Continuous ψ) (compact : HasCompactSupport ψ) (s : ℝ) : ∃ u ∈ units P, (∀ p ∈ sharp pr, 0 < u p → IsFinite (pr p).det) ∧
-    ∀ D ∈ (whole P).Div, 0 ≤ D → (∀ p, IsFinite (pr p).det → D p ≤ max (band (scale s (pr p)).det ψ) 0) → Trims D (D ⊓ (u ⊔ 0)) pr := by
-  replace cont : Continuous fun σ => ψ (σ - s) := by fun_prop
-  replace compact : HasCompactSupport fun σ => ψ (σ - s) := compact.comp_homeomorph (.subRight s)
-  simp only [band_det_scale]
-  generalize (fun σ => ψ (σ - s)) = ψ at cont compact
-  obtain ⟨u, unit, big, finite⟩ := h.dets.exists_cover cont compact
-  replace finite (p) (z : p ∈ sharp pr) := finite p (.inl ((Graph.z_eq_of_fieldAnomaly (pr p).first).trans z))
-  refine ⟨u, unit, finite, fun D div pos le => ?_⟩
-  have nonneg : 0 ≤ D ⊓ (u ⊔ 0) := le_inf pos le_sup_right
-  refine ⟨⟨div, pos⟩, ⟨inf_div div (sup_div (Space.mem_div (unit_convex unit)) (zero_mem _)), nonneg⟩, fun p f => ?_, fun 𝔭 => ?_⟩
-  · rw [Pi.inf_apply, Pi.sup_apply, left_eq_inf]; grw [le p f, big p f]; rfl
-  obtain ⟨C, one, k⟩ := Period.Plain.exists_meet (m := Graph.base n) cont compact 𝔭
-  refine ⟨C, by positivity, fun p => ?_⟩
-  have a : 0 ≤ leg pr 𝔭 p := mul_nonneg (Grand.Chain.zFin_nonneg ..) Graph.GraphBandOrders.step_pos.le
-  have b : 0 ≤ leg' pr 𝔭 p := mul_nonneg (Grand.Chain.zFin_nonneg ..) Graph.GraphBandOrders.step_pos.le
-  replace k : min (leg pr 𝔭 p) (band (pr p).det ψ) ≤ C * leg' pr 𝔭 p := k _ (pr p).det_fixed
-  have low (q : 0 < leg pr 𝔭 p) (l : 0 < u p) := le p (finite p ((isNode_leg h 𝔭).mem p q) l)
-  have facts : 0 ≤ D p ∧ _ := ⟨pos p, And.intro (le_mul_of_one_le_left a one) (mul_nonneg (zero_le_one.trans one) b)⟩
-  simp only [special, Pi.inf_apply, Pi.sup_apply, Pi.zero_apply, mul_min_of_nonneg _ _ (zero_le_one.trans one)]
-  generalize C * leg pr 𝔭 p = x, C * leg' pr 𝔭 p = y, band (pr p).det ψ = B at k low facts
-  generalize leg pr 𝔭 p = z at a k low facts
-  clear * - a k low facts; grind (splits := 30)
-
-omit [IsGauss (Fld n)] in
-theorem max_le_max_band {ε o V} {A : TubeFamily N pr ε} (h : A.IsBand o ψ V) {p} (f : IsFinite (pr p).det) : max (V p) 0 ≤ max (band (pr p).det ψ) 0 := by
-  obtain ⟨M, -, k⟩ := h.strict.order
-  have e : band (pr p).det ψ = _ := ((k p).finite f).tsum_eq
-  simp only [f.1, f.2, Pi.smul_apply, smul_eq_mul] at e
-  exact max_le (by linarith [le_max_left (band (pr p).det ψ) 0, le_max_right (band (pr p).det ψ) 0, (pr p).det.fibreWeight_nonneg N, (pr p).det.fibreWeight_nonneg A.d]) le_sup_right
-
 variable [NeZero N] {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} (fam : IsFamily pr) (rank : 2 ≤ frank n)
 include fam rank
 
@@ -84,16 +53,6 @@ theorem eventually_extends : ∀ᶠ ε in 𝓝[>] 0, ∀ {A : TubeFamily N pr ε
     k A.bases A.tubes A.quarter A.real.close.choose_spec A.real.thom _ splits.1 splits.2, fun j => ⟨r j, fun t m => ?_, eq j⟩⟩
   have v := valid j t (eq j ▸ Multiset.mem_add.2 (.inr m))
   exact ⟨v, fun p z => (((low j t m).choose_spec p).trans_eq (mul_eq_zero_of_right _ z)).antisymm (v.nonneg p)⟩
-
-theorem eventually_suite {k S α} (all : IsFamily (Exact.moved k pr)) (form : Grand.Cusp.IsForm S α φ) (tame : IsTame N φ) :
-    ∃ c : ℝ → ℂ, (∀ s, ‖c s‖ = Real.exp ((frank n - 1) / 2 * -s)) ∧ ∀ᶠ ε in 𝓝[>] 0, ∀ {A : TubeFamily N (Exact.moved k pr) ε} {J : Type} {V F o κ} (S : Suite (J := J) A V F o κ)
-      {a b} {ρ : ℝ → ℝ}, F a = weight N φ (ρ ·) → F b = weight N (Complex.I • φ) (ρ ·) → ∀ s, Extends pr (A.W ∘ place k (-s))
-        ((c s).re • (S.ζ a).pull (place k (-s)) + (c s).im • (S.ζ b).pull (place k (-s))) (weightOf N φ (cutoffAt n ρ s)) (-s) := by
-  choose c norm phase using exists_phase form tame
-  refine ⟨c, norm, (eventually_extends N all rank).mono fun ε h A _ V F o κ S a b ρ x y s => ?_⟩
-  have pulls := Exact.pulls_place (P := P) (k := k) (-s)
-  have one a := (h (S.splits a) (S.valid a) (S.finite a)).pull pulls (isUnits_look ⟨fam.chains.2, fam.chains.3⟩ (Exact.scalar n (-s)))
-  exact phase s (x ▸ one a) (y ▸ one b)
 
 variable (tame : IsTame N φ) (cut : IsCutoff s ρ) (good : ↑N ∉ 𝔭.asIdeal) (h : Extends pr W ζ (weightOf N φ ρ) (-s)) (trim : Trims D U pr) (le : U ≤ W ⊔ 0)
 include tame cut good h trim le

@@ -39,8 +39,6 @@ theorem second_gather (φ) (v : F.V g → X.A) : second φ (F.gather v) = ∑ q,
 include F
 theorem eq_of_cov {a b} (p : a ∈ X.deg g) (q : b ∈ X.deg g) (h : ∀ φ : X.A →ₗ[k] k, φ a = φ b) : a = b := by rw [← F.sum p, ← F.sum q]; simp only [h]
 
-theorem eq_of_second {a b} (p : a ∈ (X.prod X).deg (g, g')) (q : b ∈ (X.prod X).deg (g, g')) (h : ∀ φ, second φ a = second φ b) : a = b := by
-  rw [← turn_turn (f := a), ← F.gather_coords (turn_deg p), show F.coords g' (turn a) = F.coords g' (turn b) from funext fun _ => h _, F.gather_coords (turn_deg q), turn_turn]
 end Frame
 
 theorem second_deg {g g' f} (m : f ∈ (X.prod X).deg (g, g')) (φ) : second φ f ∈ X.deg g := GaussianVarieties.Jets.evalFst_mem φ (turn_deg m)
@@ -111,17 +109,6 @@ variable {S} {n : I → ℕ+} {V W : I → Type} [∀ i, Fintype (V i)] [CardHas
 omit [∀ i, Fintype (V i)] [CardHasFewDigits (n ·) V] in
 theorem maps_spread (ha : ShortDeg (n ·) a) (hb : ShortDeg (n ·) b) (h : Digits₂ (n ·) f) : Maps X n (fun _ => 0) fun i => S.spread (a i) (b i) (f i) :=
   ⟨.of fun _ _ _ => S.F.push_digits _ _ (ha.comp _) (hb.comp _) ((h.seq ..).map _), fun _ _ _ => spread_apply (S := S) .. ▸ SetLike.algebraMap_mem_graded X.deg _⟩
-
-theorem exists_projections (h : IsBundle n K) (j) : ∃ (c : ℕ) (P : ∀ i, Matrix (V i) (V i) X.A), Maps X n (fun i => (n i : ℕ) • c • S.x.deg) P ∧
-    (∀ i α v, S.π α ∘ (v ᵥ* P i) ∈ K i α) ∧ ∀ i g, ∀ v ∈ sec (K i) g, v ᵥ* P i = S.x.val j ^ (c * n i) • v := by
-  classical
-  obtain ⟨r, g, maps, split, ker⟩ := (h.eventually_ker (.const 0)).exists
-  obtain ⟨c, inv⟩ := (split.inverses (e := r • S.x.deg) maps.cast S.irr).exists
-  obtain ⟨H, maps', eq⟩ := inv.out j
-  refine ⟨c, fun i => S.x.val j ^ (c * n i) • 1 - g i * H i, ((Maps.scalar (.power _ (.times c)) fun _ => X.pow_mem (S.x.mem j) (c * n _)).cast).sub (maps.mul maps'), fun i α v => ker i ▸ (Chart.vecMul ..).symm.trans ?_, fun i _ v m => ?_⟩
-  · simp [Matrix.sub_mul, eq]
-  rw [mem_sec, ← ker] at m
-  simp [vecMul_sub, vecMul_smul, ← vecMul_vecMul, (ker_iff (maps.2 i) m.1).1 m.2]
 
 section
 variable (ht : Short (n ·) t) (ha : ShortDeg (n ·) a)

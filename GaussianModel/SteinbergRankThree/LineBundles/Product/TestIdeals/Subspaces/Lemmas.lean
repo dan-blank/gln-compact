@@ -39,12 +39,6 @@ theorem test_single (F) : D.test T {F} = T.source.sub (T.ideal (∏ e ∈ F, D.e
   simp only [DisjointFramings.ideal, Finset.prod_empty, Pi.one_apply, mul_one]
   exact Label.T_eq_sections (.pi fun _ => isMetric_metric _) (.pi fun _ => keeps_metric _)
 
-theorem test_edge (e) (l : ∀ u, graphCostWidth * D.ψ e u ≤ (T (D.parent e)).w ⊓ (T (D.child e)).w) :
-    D.test T {{e}} = T.source.sub (T.label.graphKer (D.parent e) (D.child e) (D.ψ e)) := by
-  obtain ⟨d, h⟩ := D.acyclic
-  rw [test_single, Finset.prod_singleton, ← T.sub_ideal_graphWeight (ne_of_apply_ne d (h e).ne) (D.isEdge e).isEdge l]
-  exact congrArg _ ((D.isEdge e).T_eq _ _ T.label _ T.metric)
-
 variable {D T} in
 theorem Wide.test_sups [DecidableEq κ] (h : D.Wide fun a => (T a).w) : D.test T (𝔉 ⊻ 𝔊) = D.test T 𝔉 ⊓ D.test T 𝔊 := by
   rw [test, ← h.sections_inf]; exact T.source.sub_inf ..

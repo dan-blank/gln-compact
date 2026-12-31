@@ -24,9 +24,4 @@ theorem exists_closed_extension (K : Lin) [Tensor K] [Complete K] [IsRich K] :
   exact ⟨_, _, inferInstance, products_ultrapower C.Ω, (udiag _ _).comp C.j,
     theorem89Closed (hyperfilter ℕ) _ (fun _ => this.out) _ (FieldUltraproduct.ultra _ _) fun _ => Imaginaries.separablyClosed C IsRich.out⟩
 
-theorem exists_closed_hard : ∃ (k : Lin) (_ : Tensor k) (_ : Complete k) (_ : Products k), RamanujanBound.IsHard k ∧ SeparablyClosed k := by
-  obtain ⟨F, _⟩ := RamanujanBound.exists_isHard 2
-  obtain ⟨k, _, _, p, j, c⟩ := exists_closed_extension F.L
-  exact ⟨k, _, _, p, .map j.toEmb, c⟩
-
 end FormsAsCovers.Tuples

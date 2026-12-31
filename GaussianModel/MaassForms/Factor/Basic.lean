@@ -62,9 +62,6 @@ theorem le_of_cells [LocallyFree G P] {E : Divisor G P} (Φ : Divisor G P → �
     rw [Finset.sum_cons, add_comm] at l ⊢
     exact ih.trans ((k i).1 _ _ (k i).2 l)
 
-theorem le_of_small {a b : ℝ} (f : ℝ → ℝ) (h : ∀ η > 0, a ≤ f η) (c : ContinuousAt f 0 := by fun_prop) (e : f 0 = b := by simp) : a ≤ b :=
-  e ▸ ge_of_tendsto (c.tendsto.mono_left (nhdsWithin_le_nhds (s := .Ioi 0))) (eventually_nhdsWithin_of_forall h)
-
 variable [Points G P] {C : Curve Ω G P} {T T' : Frame Ω G P} {u : Ultrafilter Site}
 
 open Sites in
@@ -98,8 +95,6 @@ instance : (late F).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ h =>
   let ⟨w, _, c, h⟩ := eventually_wideFrames_iff.1 h
   let ⟨T, m, e, d⟩ := F.exists_frame w c
   ⟨T, h T m e.ge d⟩
-
-theorem wideFrames_mono (l : F.frames ⊆ F'.frames) : late F ≤ late F' := inf_le_inf_left _ (principal_mono.2 l)
 
 theorem eventually_mem_frames : ∀ᶠ T in late F, T ∈ F.frames := eventually_wideFrames_iff.2 ⟨0, ∅, by simp, fun _ m _ _ => m⟩
 

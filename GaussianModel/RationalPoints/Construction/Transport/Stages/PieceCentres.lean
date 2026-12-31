@@ -40,8 +40,6 @@ abbrev cover (n) : (S.stages n).Cover where
   piece_eq _ := rfl
   weight_eq _ := .inr rfl
 
-theorem form_apply (n j x) : (S.stages n j).form x = (S.near n j).1 x + (S.seat n j.1).centre.1 x := rfl
-
 theorem moments_of {n} {g : Form (Fin 2 → e.ideal)}
     (h : ∀ x, ∑ j : S.J n, S.weight n j.1 * (S.seat n j.1).chain.rank j.2 * (S.near n j).1 x ^ 4 ≤ g x ^ 4) : (S.cover n).Moments g := by
   have key {W : Flat.Stage c (Fin 2 → e.ideal)} (E : W.Cover) (centre : E.M → Form (Fin 2 → e.ideal)) (f : W.J → Form (Fin 2 → e.ideal))

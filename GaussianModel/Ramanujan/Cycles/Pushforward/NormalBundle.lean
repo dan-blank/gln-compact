@@ -39,9 +39,6 @@ theorem twist_neg_congr (h : f.IsDivisor s) (h' : f.IsDivisor s') : (twist (-s.d
 theorem gysin_congr (h : f.IsDivisor s) (h' : f.IsDivisor s') : f.gysin (ρ := ρ) s.deg = f.gysin s'.deg := by
   simp only [gysin, todd, h.twist_neg_congr h']
 
-theorem chern_congr (h : f.IsDivisor s) (h' : f.IsDivisor s') : (chern s.deg : Module.End ℂ (C.Test ρ)) = chern s'.deg := by
-  simp only [chern, todd, h.twist_neg_congr h']
-
 private theorem toPull_mem (f : Map Y X) {V : X.Mod} {g} {v : V} (h : v ∈ V.deg g) : f.toPull V v ∈ (f.pull V).deg (f.deg g) :=
   Submodule.subset_span ⟨0, g, 1, Y.one_mem, v, h, zero_add _, one_smul ..⟩
 

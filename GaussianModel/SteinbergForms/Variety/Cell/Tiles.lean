@@ -27,8 +27,6 @@ theorem cube_about (f : Profile G) (g : G) : cube (f.about g) = (cube f).about g
 
 theorem cube_translate (g : G) (f : Profile G) : cube (g • f) = g • cube f := by ext; simp
 
-theorem cube_star (f : Profile G) : cube f.star = (cube f).star := by ext; simp
-
 theorem box_lower (f : Fin 2 → Profile G) (δ) : (box fun i => (f i).lower δ) = (box f).lower δ := by
   ext; simp only [mem_box, mem_lower, Divisor.lower_apply, Width.Pos, Fin.forall_fin_two]; grind
 

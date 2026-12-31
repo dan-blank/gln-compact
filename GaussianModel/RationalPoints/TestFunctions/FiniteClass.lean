@@ -135,20 +135,6 @@ theorem exists_unit (S : Spectrum Z) (s : Finset ((Z → ℂ) × ℝ)) (c : ∀ 
   rw [σ.hat_sum_rough t fun p => (r p).rough (m _)]
   simp only [(r _).hat_invTransformMulPoly (m _), a, b, ← Finset.smul_sum, Finset.sum_add_distrib, Finset.sum_ite_eq, c']; module
 
-theorem exists_test_one (S : Spectrum Z) [S.Growth] (s : Finset ((Z → ℂ) × ℝ)) (c : ∀ p ∈ s, (star p.1, -p.2) ∈ s) : ∃ f, Test f ∧
-    ∀ σ : URep Z, σ.Irreducible → ∀ t : ℝ, ((σ.char, t) ∈ s → σ.hat (1 / 2 + t * I) f = 1) ∧
-      ((σ.char, t) ∉ s → S.m σ.char t ≠ 0 → σ.hat (1 / 2 + t * I) f = 0) :=
-  let ⟨f, _, t, _, h⟩ := S.exists_unit s c; ⟨f, t (Growth.lie S), h⟩
-
-theorem exists_test_eq (S : Spectrum Z) [S.Growth] (s : Finset ((Z → ℂ) × ℝ)) (c : ∀ p ∈ s, (star p.1, -p.2) ∈ s) (u : Finset Z) (a : Z → ℝ) :
-    ∃ f, Test f ∧ ∀ σ : URep Z, σ.Irreducible → ∀ t : ℝ, ((σ.char, t) ∈ s → σ.hat (1 / 2 + t * I) f = ∑ z ∈ u, a z • σ.twist t z) ∧
-      ((σ.char, t) ∉ s → S.m σ.char t ≠ 0 → σ.hat (1 / 2 + t * I) f = 0) := by
-  obtain ⟨f, h, e⟩ := S.exists_test_one s c
-  have k (z) := (h.shift z).smul (a z / √(Z.exp z))
-  refine ⟨_, .sum (s := u) fun z _ => k z, fun σ i t => ?_⟩
-  simp only [σ.hat_sum_rough t fun z => (k z).rough, σ.hat_smul, σ.hat_shift_rough t h, smul_smul, div_mul_cancel₀ _ (sqrt_exp_pos _).ne']
-  exact ⟨fun m => by simp only [(e σ i t).1 m, one_mul], fun m n => by rw [(e σ i t).2 m n]; simp⟩
-
 theorem exists_finTest_of_mem (lie : Z.Lie) (h : f ∈ flowTestFunctions Z) (pos : 0 < ε) : ∃ g, S.FinTest g ∧ ∀ z, |g z - f z| ≤ ε * decay z := by
   induction h using flowTestFunctions.induction generalizing ε with
   | add _ _ _ _ a b =>

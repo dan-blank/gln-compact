@@ -67,9 +67,6 @@ theorem le_row {Γ} (l : 1 ≤ v) (h : Γ ≤ Q.F n v) : len Γ (Q.V C' {y}) ≤
 theorem inf_le_column {Γ} (l : 1 ≤ n) (h : Γ ≤ Q.F n v) : len (Γ ⊓ Q.V {x} R) (Q.V {x} R') ≤ Q.unit * Q.column v R R' x := by
   simpa using Q.swap.inf_le_row (n := v) (Γ := Γ) R R' x l (by simpa)
 
-theorem le_column {Γ} (l : 1 ≤ n) (h : Γ ≤ Q.F n v) : len Γ (Q.V {x} R') ≤ len Γ (Q.V {x} R) + Q.unit * Q.column v R R' x := by
-  simpa using Q.swap.le_row (n := v) (Γ := Γ) R R' x l (by simpa)
-
 theorem V_le {C C' : Finset α} {R R' : Finset β} (c : C' ⊆ C) (r : R' ⊆ R) : Q.V C R ≤ Q.V C' R' :=
   (inf_mono c).trans (inf_mono_fun fun _ _ => inf_mono r)
 

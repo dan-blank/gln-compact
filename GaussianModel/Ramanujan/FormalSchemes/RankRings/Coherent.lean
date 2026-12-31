@@ -9,10 +9,6 @@ variable (R M) in
 class Coherent : Prop where
   out {A : Submodule R M} : A.FG → FinitePresentation R A
 
-theorem Coherent.finitePresentation [Coherent R M] [Module.Finite R M] : FinitePresentation R M :=
-  have := Coherent.out (Module.Finite.fg_top (R := R) (M := M))
-  .of_equiv topEquiv
-
 instance [Module.Finite R M] [Coherent R N] (f : M →ₗ[R] N) : FinitePresentation R f.range := Coherent.out (fg_range f)
 
 theorem fg_ker [Module.Finite R M] [Coherent R N] (f : M →ₗ[R] N) : f.ker.FG := by
@@ -37,14 +33,7 @@ theorem fg_inf_comap [Coherent R N] (f : M →ₗ[R] N) {A : Submodule R M} {B :
   have h : f x = y := by simpa [add_neg_eq_zero] using h
   exact ⟨x.2, by simp [h]⟩
 
-theorem fg_comap [Module.Finite R M] [Coherent R N] (f : M →ₗ[R] N) {B : Submodule R N} (h : B.FG) : (B.comap f).FG := by
-  simpa using fg_inf_comap f Module.Finite.fg_top h
-
 theorem fg_inf [Coherent R M] {A B : Submodule R M} (a : A.FG) (b : B.FG) : (A ⊓ B).FG := fg_inf_comap .id a b
-
-theorem Coherent.quotient [Coherent R M] {A : Submodule R M} (h : A.FG) : Coherent R (M ⧸ A) := .of_fg_ker fun _ f => by
-  obtain ⟨g, rfl⟩ := projective_lifting_property A.mkQ f A.mkQ_surjective
-  simpa [LinearMap.ker_comp] using fg_comap g h
 
 theorem Coherent.of_exact [Coherent R M] [Coherent R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P} (h : Exact f g) (i : Injective f) : Coherent R N :=
   .of_fg_ker fun _ u => by
@@ -65,9 +54,6 @@ instance [Finite ι] {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Modu
       | cons i s _ ih => rw [Finset.inf_cons, inf_comm]; exact fg_inf_comap _ ih fg_bot
     convert this .univ using 1
     ext; simp [funext_iff]
-
-theorem finite_of_exact [Module.Finite R M] {f : M →ₗ[R] N} {g : N →ₗ[R] P} (h : Exact f g) (r : g.range.FG) : Module.Finite R N :=
-  ⟨fg_of_fg_map_of_fg_inf_ker g (by simpa) (by simp [h.linearMap_ker_eq])⟩
 
 instance instFinitePresentationQuotientSubmoduleOfFiniteSubtypeMem [FinitePresentation R M] (A : Submodule R M) [Module.Finite R A] : FinitePresentation R (M ⧸ A) :=
   finitePresentation_of_surjective A.mkQ A.mkQ_surjective (by simpa using Submodule.FG.of_finite)

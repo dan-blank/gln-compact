@@ -107,6 +107,4 @@ end IsFixed
 
 @[simp] theorem isFixed_fieldMirror₂ : c.fieldMirror.IsFixed ↔ c.IsFixed := ⟨fun h => c.fmirror_fmirror ▸ h.isFixed_fieldMirror, .isFixed_fieldMirror⟩
 
-theorem isFixed_smul {g} (m : g ∈ linearGL n) : (g • c).IsFixed ↔ c.IsFixed := ⟨fun h => inv_smul_smul g c ▸ h.smul (inv_mem m), (·.smul m)⟩
-
 end Grand.Chain

@@ -117,10 +117,4 @@ theorem exists_contacts (h : IsWhole Z ε) (k : Keeps B B' f) (a : Z'.A = (f '' 
 
 end IsWhole
 
-theorem act_id (Z : B.Seed) (S s) : act Z S (.id X.F) s = (Z.pairing S).act ((Z.pairing S).x s) := by
-  obtain ⟨z, rfl⟩ := mk₂_surjective s
-  exact congrArg (fun s => (Z.pairing S).act (twice S.x s)) (twice_mk (.id X.F) z)
-
-theorem rows_id (Z : B.Seed) (S D) : rows Z S (.id X.F) D = (Z.pairing S).gen D := by simp only [rows, act_id]; rfl
-
 end FormsAsCovers.Summit.Far.Regular

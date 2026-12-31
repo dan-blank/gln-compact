@@ -20,8 +20,6 @@ theorem graph_add : y.graph (φ + ψ) = y.graph φ + y.graph ψ := funext fun _ 
 theorem graph_sub : y.graph (φ - ψ) = y.graph φ - y.graph ψ := funext fun _ => mul_sub ..
 theorem graph_smul (h : ℝ) : y.graph (h • φ) = h • y.graph φ := funext fun _ => mul_left_comm ..
 theorem graph_sup : y.graph (φ ⊔ ψ) = y.graph φ ⊔ y.graph ψ := funext fun v => mul_max_of_nonneg _ _ (y.unit_nonneg v)
-theorem graph_inf : y.graph (φ ⊓ ψ) = y.graph φ ⊓ y.graph ψ := funext fun v => mul_min_of_nonneg _ _ (y.unit_nonneg v)
-
 namespace Normal
 variable {y} (n : y.Normal)
 include n
@@ -113,9 +111,6 @@ theorem graph_add (h : IsProfile φ) (h' : IsProfile ψ) : c.graph (φ + ψ) = c
 
 theorem graph_sup (h : IsProfile φ) (h' : IsProfile ψ) : c.graph (φ ⊔ ψ) = c.graph φ ⊔ c.graph ψ := Div.of_eq <| by
   filter_upwards [c.coe_graph h, c.coe_graph h', (c.graph φ).coe_sup (c.graph ψ)] with y e e' k using y.graph_sup ▸ k.trans (e.sup e')
-
-theorem graph_inf (h : IsProfile φ) (h' : IsProfile ψ) : c.graph (φ ⊓ ψ) = c.graph φ ⊓ c.graph ψ := Div.of_eq <| by
-  filter_upwards [c.coe_graph h, c.coe_graph h', (c.graph φ).coe_inf (c.graph ψ)] with y e e' k using y.graph_inf ▸ k.trans (e.inf e')
 
 theorem graph_mono (h : IsProfile φ) (h' : IsProfile ψ) (l : φ ≤ ψ) : c.graph φ ≤ c.graph ψ := by
   rw [← sup_eq_right, ← c.graph_sup h h', sup_eq_right.2 l]

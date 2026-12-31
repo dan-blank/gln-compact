@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Labels.ExactDivision
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.Exhaustion
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.EventualTermOfStage
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.CommonChoices
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.RayChoiceProperties
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Norm.ProfileIntegral

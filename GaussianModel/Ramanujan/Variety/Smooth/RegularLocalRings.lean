@@ -131,11 +131,4 @@ theorem iff_of_flat [IsLocalRing R] [IsNoetherianRing R] [IsLocalRing S] [IsNoet
   rw [← maximalIdeal_height_eq_ringKrullDim] at n ⊢
   exact (Nat.cast_le.2 le).trans (n.trans_le (WithBot.coe_le_coe.2 d))
 
-theorem flat [IsRegularLocalRing R] [IsRegularLocalRing S] [IsLocalHom (algebraMap R S)]
-    (h : ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)) + ringKrullDim R ≤ ringKrullDim S) : Module.Flat R S := by
-  obtain ⟨l, -, e, d⟩ := exists_isWeaklyRegular R
-  exact flat_of_isWeaklyRegular S e <| (isWeaklyRegular_map_algebraMap_iff S S l).1 <|
-    isWeaklyRegular_of_dim (List.forall_mem_map.2 fun a ha => map_nonunit _ a (ofList_le.1 e.le a ha))
-      (by rwa [← Ideal.map_ofList, e, List.length_map, d])
-
 end RamanujanBound.RegularLocal

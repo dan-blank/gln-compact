@@ -19,11 +19,6 @@ theorem energy_shift (h : Test f) (z) : S.energy (Z.shift z f) = Z.exp z * S.ene
   simp only [energy, pair, cls_shift h, star_smul, star_trivial, smul_mul_smul_comm, tr_smul, Real.mul_self_sqrt (Z.exp_pos z).le]
   rw [star_mul, mul_assoc, tr_comm]; simp [mul_assoc, ← map_mul]
 
-theorem eval_shift (h : Test f) (u z) : S.eval (Z.shift u f) z = Z.exp u * S.eval f (z * u⁻¹) := by
-  simp only [eval, cls_shift h, star_smul, star_trivial, smul_mul_assoc, tr_smul]
-  rw [star_mul, mul_assoc, tr_comm, mul_assoc, star_unit, ← map_mul, ← mul_assoc, ← mul_assoc]
-  simp only [sqrt_exp]; simp only [Flow.exp, ← Real.exp_add]; congr 2; simp; ring
-
 theorem energy_eq_traceSq (h : IsBdd f) : S.energy f = traceSq S.τ f := by
   rw [traceSq_eq, energy, pair, tr_star_mul]
   simp only [← normSq_eq_cls h, div_mul_eq_mul_div, tsum_div_const]

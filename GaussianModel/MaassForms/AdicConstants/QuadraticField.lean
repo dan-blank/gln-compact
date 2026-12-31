@@ -20,8 +20,4 @@ instance : NormedAlgebra (quadratic ℓ) ℂ_[ℓ] := ⟨fun c x => norm_mul_le 
 
 variable {ℓ}
 
-theorem mem_quadratic {x : ℂ_[ℓ]} (a b : ℚ) (h : x ^ 2 + a * x + b = 0) : x ∈ quadratic ℓ := by
-  have : x + (a / 2 : ℚ) ∈ quadratic ℓ := IntermediateField.subset_adjoin _ _ ⟨a ^ 2 / 4 - b, by push_cast; linear_combination h⟩
-  simpa using sub_mem this (SubfieldClass.ratCast_mem (quadratic ℓ) (a / 2))
-
 end Maass.Adic

@@ -34,10 +34,6 @@ theorem probability_lt_probability (h : ∀ x, E x → F x) (x) (e : ¬E x) (f :
 variable {E} in
 theorem probability_pos (x) (h : E x) : 0 < pr E := probability_false.ge.trans_lt (probability_lt_probability (by simp) x id h)
 
-theorem probability_not [Nonempty Ω] : pr (¬E ·) = 1 - pr E := by
-  rw [← probability_true (Ω := Ω), pr, pr, pr, ← Finset.expect_sub_distrib]
-  exact Finset.expect_congr rfl fun x _ => by by_cases h : E x <;> simp [h]
-
 theorem probability_or_le : pr (fun x => E x ∨ F x) ≤ pr E + pr F := by
   rw [pr, pr, pr, ← Finset.expect_add_distrib]
   exact Finset.expect_le_expect fun x _ => by split_ifs <;> simp_all
@@ -45,10 +41,6 @@ theorem probability_or_le : pr (fun x => E x ∨ F x) ≤ pr E + pr F := by
 theorem probability_exists_le_sum [Fintype ι] (E : ι → Ω → Prop) : pr (fun x => ∃ i, E i x) ≤ ∑ i, pr (E i) := by
   simp only [pr, ← Finset.expect_sum_comm]
   exact Finset.expect_le_expect fun x _ => by split_ifs <;> simp_all [Finset.Nonempty]
-
-theorem mul_probability_le_expect {f : Ω → ℝ} (h : ∀ x, 0 ≤ f x) (a : ℝ) : a * pr (a ≤ f ·) ≤ 𝔼 x, f x := by
-  rw [pr, Finset.mul_expect]
-  exact Finset.expect_le_expect fun x _ => by split_ifs <;> simp [*]
 
 theorem probability_mul_eq_expect [DecidablePred E] (a : ℝ) : pr E * a = 𝔼 x, if E x then a else 0 := by simp [probability_eq_expect, Finset.expect_mul]
 
@@ -91,10 +83,6 @@ theorem ent_eq : ent (fun x => k (f x)) = ent k := by
   rw [ent, ent, ← h]; congr! 3 with x; exact h.probability_comp_eq (k · = k (f x))
 
 theorem given_eq : given (fun x => k (f x)) (fun x => k' (f x)) = given k k' := congr($(h.ent_eq fun x => (k x, k' x)) - $(h.ent_eq k'))
-theorem info_eq : info (fun x => k (f x)) (fun x => k' (f x)) = info k k' := by rw [info, info, h.ent_eq, h.given_eq]
-theorem gap_eq : gap (fun x => k (f x)) (fun x => k' (f x)) = gap k k' := by rw [gap, gap, h.given_eq, h.given_eq]
-theorem ent_self : ent f = logb 2 (Fintype.card Ω') := (h.ent_eq id).trans ent_id
-
 end Uniform
 
 theorem uniform_iff [Nonempty Ω] {f : Ω → Ω'} : Uniform f ↔ ∀ y, pr (f · = y) = (Fintype.card Ω' : ℝ)⁻¹ := by

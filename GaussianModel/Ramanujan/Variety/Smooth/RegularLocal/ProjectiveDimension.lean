@@ -38,10 +38,6 @@ theorem baseChange_injective (s : Surjective (algebraMap R S)) (e : RingHom.ker 
   obtain ⟨k, rfl⟩ := TensorProduct.mk_surjective R K S s t
   simpa [one_tmul_eq_zero s, e] using h k
 
-theorem mem_sup_smul {m : M} : m ∈ (I ⊔ .span {a}) • (⊤ : Submodule R M) ↔ ∃ v, m - a • v ∈ I • (⊤ : Submodule R M) := by
-  simp only [sup_smul, ideal_span_singleton_smul, mem_sup, mem_smul_pointwise_iff_exists]
-  exact ⟨by rintro ⟨u, h, _, ⟨v, -, rfl⟩, rfl⟩; exact ⟨v, by simpa⟩, fun ⟨v, h⟩ => ⟨_, h, _, ⟨v, trivial, rfl⟩, by simp⟩⟩
-
 section
 variable (i : Injective f) (e : Exact f g) (s : Surjective g)
 include i e s

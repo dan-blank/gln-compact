@@ -105,11 +105,6 @@ theorem unit (f) : (fun p => (chainOf B p).G f) ∈ units B.Place :=
 
 theorem extra (χ) : (fun p : B.Place => Over.extra (T.place p.1).2 χ) ∈ units B.Place := (h.mem 0 χ).imp fun _ e => funext fun p => by simpa using e p.1
 
-theorem nonempty_bands {Z : GaussianFoundations.Flow} {W : GaussianFoundations.Integers.Cover (thetaCode L) Z} {Λ : LanglandsGroupTheory.Labels W (Fld n)} {C : LieCover Λ} {Fr bad} (k : C.IsUnder Fr bad T)
-    (chains : IsChains (chainOf B)) :
-    Nonempty (Summit.Cover.Bands (n := base n) C.R C.labels bad (C.q ∘ Fr) (chainOf B)) :=
-  k (fun p : B.Place => (chainOf B p, (T.place p.1).2)) (fun p => (T.places.mem p.1).1.1) chains h.extra
-
 end IsLow
 
 theorem isChains_link (f : T₀.Hom T) (a b) : IsChains (chainOf (f.link a b).base) := by

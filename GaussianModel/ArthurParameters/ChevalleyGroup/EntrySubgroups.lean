@@ -29,7 +29,6 @@ def order (F : Gauge ι R) : Gauge ι R where
   mul p q _ _ h := by rw [mul_assoc, add_assoc]; exact p _ _ (q _ _ h)
 
 theorem one_mem_order : 1 ∈ F.order 0 := fun _ _ => by simp
-theorem mem_order {c} (h : c ∈ F μ) : c ∈ F.order μ := fun _ _ => F.mul h
 theorem order_acts : F.order.Acts F := fun h => h _ _
 
 def only (p : (ι → ℤ) → Prop) (h : ∀ μ μ', p μ → p μ' → p (μ + μ')) : Gauge ι R where

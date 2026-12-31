@@ -17,8 +17,4 @@ instance IsGauss.onePlace (F : Type) [Field F] [NumberField F] [IsGauss F] : Sub
 
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)]
 
-theorem Joined.equation (J : Joined L n) (two : 2 ≤ frank n) :
-    LivesOn J.numbers (Pair.val '' tropical n) ∧ ∃ (P : Type) (_ : PairPlaces n P), Realises P J.numbers (tropical n) :=
-  J.discard fun P _ => almost_tropical P two
-
 end FormsAsCovers.Graph

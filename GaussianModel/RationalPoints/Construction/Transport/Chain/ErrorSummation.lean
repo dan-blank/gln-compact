@@ -15,8 +15,6 @@ structure Tail (φ : ℝ → ℝ) (δ E : ℝ) : Prop where
 variable {φ φ₀ φ₁ φ₂ : ℝ → ℝ} {δ δ₀ δ₁ δ₂ E E₀ E₁ E₂ ε : ℝ}
 
 theorem Tail.bound_nonneg (h : Tail φ δ E) : 0 ≤ δ := (h.nonneg 0).trans (h.le 0)
-theorem Tail.sum_nonneg (h : Tail φ δ E) : 0 ≤ E := h.up 0 le_rfl
-
 theorem Tail.tendsto (h : Tail φ δ E) (y : ℝ) : Tendsto (fun m : ℕ => φ (y + m)) atTop (𝓝 0) := by
   obtain ⟨n, l⟩ := exists_nat_ge (-y)
   refine (tendsto_add_atTop_iff_nat n).1 ((summable_of_sum_range_le (fun _ => h.nonneg _) fun m => h.up (y := y + n) m (by linarith)).tendsto_atTop_zero.congr fun m => ?_)

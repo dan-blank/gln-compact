@@ -39,8 +39,6 @@ def scalarEquiv : Scalar (Ser F) ≃+* LaurentSeries (Scalar F) := (RingEquiv.of
 
 theorem C_scalar (c : Scalar F) : C.scalar c = ofScalar (single 0 c) := (algebraMap _ (Ser F)).injective (by simp [algebraMap_ofScalar, C_def])
 @[simp] theorem scalarEquiv_C : scalarEquiv (C.scalar c) = single 0 c := by simp [C_scalar]
-theorem ofScalar_single (n) (c : Scalar F) : ofScalar (single n c) = C.scalar c * t F ^ n := by rw [C_scalar, t_zpow, ← map_mul, HahnSeries.single_mul_single]; simp
-
 theorem coeff_scalar (n) (s : Scalar (Ser F)) : coeff n (algebraMap _ (Ser F) s) = algebraMap _ F ((scalarEquiv s).coeff n) := by
   obtain ⟨P, rfl⟩ := ofScalar_surjective s; simp [algebraMap_ofScalar]
 

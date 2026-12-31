@@ -68,19 +68,9 @@ theorem cut_succ {g : ℕ → Perm Site} {n} : cut g J (range (n + 1)) Y = cut g
 
 theorem cut_union [DecidableEq α] : cut g J (s ∪ u) Y = cut g J s (cut g J u Y) := by simp only [cut, inf_union]; ac_rfl
 
-theorem cut_comm {g' : β → Perm Site} {u} : cut g J s (cut g' J' u Y) = cut g' J' u (cut g J s Y) := inf_right_comm ..
-
 theorem cut_inf : cut g J s (Y ⊓ X) = cut g J s Y ⊓ X := inf_right_comm ..
 
-theorem cut_map (e : β ↪ α) (u) : cut g J (u.map e) Y = cut (fun b => g (e b)) J u Y := by simp [cut, Function.comp_def]
-
-theorem cut_inf_cut_le [DecidableEq α] {J₁ J₂ : L.Sub ι} (h₁ : J₁ ≤ J) (h₂ : J₂ ≤ J) : cut g J₁ s Y ⊓ cut g J₂ u Y' ≤ cut g J (s ∪ u) (Y ⊓ Y') := by
-  grw [h₁, h₂]; simp only [cut, inf_union]; exact (inf_inf_inf_comm ..).le
-
 theorem _root_.GaussianFoundations.Class.cut (C : Class L) (y : C Y) (j : ∀ a ∈ s, C (act (g a) J)) : C (RankTwoForms.cut g J s Y) := C.inf y (C.finsetInf j)
-
-theorem _root_.GaussianFoundations.Lax.cut_le (φ : Lax L L') (e : ∀ a, φ (act (g a) J) = act (g a) (φ J)) : φ (cut g J s Y) ≤ cut g (φ J) s (φ Y) :=
-  le_cut_iff.2 ⟨φ.mono RankTwoForms.cut_le, fun a m => e a ▸ φ.mono (cut_le_act m)⟩
 
 theorem _root_.GaussianFoundations.Hom.map_cut (φ : Hom L L') (e : ∀ a, φ (act (g a) J) = act (g a) (φ J)) : φ (cut g J s Y) = cut g (φ J) s (φ Y) := by simp [cut, e]
 
@@ -100,24 +90,6 @@ theorem act_cut (y : act (g a) Y = Y) (m : a ∉ s) : act (g a) (cut g J s Y) = 
 
 theorem cut_insert [DecidableEq α] (y : Supp S Y) (m : a ∉ s) : cut g J (insert a s) Y = act (g a) (cut g J s Y ⊓ J) := by
   rw [Hom.map_inf, h.act_cut j (fixed y (h.fix a)) m, RankTwoForms.cut_insert]
-
-theorem exchange (j' : Supp (S ∪ T) J') (y : Supp S Y) {φ : L.Sub ι → ℝ} {η : ℝ} (inv : ∀ a X, φ (act (g a) X) = φ X)
-    (le : ∀ u v : Finset α, Disjoint u v → #u + #v + 1 = #s → φ (cut g J u (cut g J' v Y) ⊓ J) ≤ φ (cut g J u (cut g J' v Y) ⊓ J') + η) :
-    φ (cut g J s Y) ≤ φ (cut g J' s Y) + #s * η := by
-  classical
-  suffices ∀ u v, Disjoint u v → u ∪ v = s → φ (cut g J u (cut g J' v Y)) ≤ φ (cut g J' s Y) + #u * η by simpa using this s ∅
-  intro u
-  induction u using Finset.induction with
-  | empty => simp
-  | insert a u m ih =>
-    intro v d e
-    obtain ⟨n, d⟩ := disjoint_insert_left.1 d
-    have f := h.act_cut j (h.act_cut j' (fixed y (h.fix a)) n) m
-    have p := le u v d (by rw [← e, card_union_of_disjoint ‹_›, card_insert_of_notMem m]; ring)
-    have q := ih (insert a v) (by simp [m, d]) (by simpa using e)
-    rw [← inv a, ← inv a (_ ⊓ J'), Hom.map_inf, Hom.map_inf, f] at p
-    rw [RankTwoForms.cut_insert, cut_inf] at q
-    rw [RankTwoForms.cut_insert, card_insert_of_notMem m]; push_cast; linarith
 
 end Spare
 end RankTwoForms

@@ -41,15 +41,6 @@ theorem Gap.out {𝒜 : Forms K σ m} {E b c η} (h : 𝒜.Gap E b c η) :
     fun j l k u => h.le j (abs_le.2 (by omega)) k (by omega)⟩
 
 variable (σ m) in
-theorem exists_twist_le [NeZero m] (R : ℝ) : ∃ C ≥ 0, ∀ {K : Lin} [Tensor K] [Complete K] {𝒜 : Forms K σ m} {E b η},
-    𝒜.Gap E b (2 * (m * Fintype.card σ + 1)) η → ∀ w : σ → ℝ, (∀ s, w s ∈ Icc 0 R) → 𝒜.cohomology E b w ≤ C * η := by
-  refine ⟨Theory.spread (m * Fintype.card σ + 1) ⌈R - 0⌉₊, by simp, fun {_ _ _ 𝒜 E b η} h w l => ?_⟩
-  obtain ⟨born, z, h⟩ := h.out
-  obtain ⟨K, e⟩ := 𝒜.base.exists_extends
-  refine e.twist_le born z (fun j u k v => ?_) (l · |>.1) (l · |>.2)
-  rw [zero_add]; exact (e.twist _ born born _ fun _ => k.cast_nonneg).trans_le (h _ (by omega) k v)
-
-variable (σ m) in
 theorem exists_round [NeZero m] (l : ℕ) : ∃ c T : ℕ, ∀ R : ℝ, ∃ C ≥ 0, ∀ {K : Lin} [Tensor K] [Complete K] {𝒜 : Forms K σ m} {E b η}, 𝒜.Gap E b c η →
     ∀ R' : ℝ, ∀ ε > 0, ∃ (A : Cx 𝒜.bundles) (f : A ⟶ E), (∀ i, A.deg i ≤ b + c ∧ ∀ s, -T ≤ 𝒜.width (A.line i) s) ∧ ∀ j ≥ b - l, ∀ w : σ → ℝ, (∀ s, T ≤ w s) →
       ((∀ s, w s ≤ R) → 𝒜.cohomology A j w ≤ C * η + ε) ∧ (j ≤ b → (∀ s, w s ≤ R') → 𝒜.cohomology (cone f) j w ≤ ε) := by

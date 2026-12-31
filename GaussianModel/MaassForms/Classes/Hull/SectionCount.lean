@@ -115,8 +115,6 @@ theorem sectionRankOn_congr (x : V.field A) (e : ∀ i ∈ s, a i = b i) : V.sec
     obtain ⟨T, m, w, o⟩ := V.exists_frame_off i (a i) A
     rw [sectionRankOn_insert h m w x o, sectionRankOn_insert h m (by grind) x o, ih (by inside) (by grind)]
 
-theorem sectionRankOn_update [DecidableEq ι] (h : i ∉ s) (x : V.field A) (w) : V.sectionRankOn s A (update a i w) = V.sectionRankOn s A a := sectionRankOn_congr x (by grind)
-
 section
 open scoped Classical
 
@@ -204,14 +202,6 @@ theorem sectionRankOn_subset {r : Finset ι} (l : r ⊆ s) (x : V.fieldOn r A) :
     rw [Finset.insert_union, sectionRankOn_insert (by grind) m w (by inside) o, Γ_const m (V.fieldOn_mono (by simp [d]) x) o,
       sectionRankOn_inf_pow (by inside) (by inside) (by apart), ih d.2, room_insert h, rk_frame, w]
     field_simp [T.unit_pos.ne']
-
-theorem sectionRankOn_restrict (f : ι' ↪ ι) (s : Finset ι') (x : V.fieldOn (.range f) A) : (V.restrict f).sectionRankOn s A (a ∘ f) = V.sectionRankOn (s.map f) A a := by
-  induction s using Finset.induction generalizing A with
-  | empty => simp
-  | insert i s h ih =>
-    obtain ⟨T, m, w, o⟩ := V.exists_frame_off (f i) (a (f i)) A
-    rw [Finset.map_insert, sectionRankOn_insert (by simpa) m w (by inside) o, ← ih (V.fieldOn_mono Set.sdiff_subset (V.fieldOn_Γ m x o)), ← V.restrict_Γ f m x o]
-    exact sectionRankOn_insert (V := V.restrict f) h m w (by simpa) o
 
 end
 

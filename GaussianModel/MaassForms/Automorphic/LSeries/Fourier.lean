@@ -148,13 +148,6 @@ namespace IsPeriodic
 theorem coeff_shift (h : IsPeriodic f) (t : ℝ) (n : ℤ) (y : ℝ) : coeff (fun z => f (t +ᵥ z)) n y = ex (n * t) * coeff f n y := by
   simpa only [coeff, vadd_pt] using co_shift (h.periodic y) t n
 
-theorem coeff_dilate (h : IsPeriodic f) {d : ℕ} (z : d ≠ 0) (n : ℤ) (p : 0 < y) :
-    coeff (fun z => f (ofComplex (d * z))) n y = if (d : ℤ) ∣ n then coeff f (n / d) (d * y) else 0 := by
-  have := h.continuous
-  refine Eq.trans ?_ (co_dilate (by fun_prop) (h.periodic (d * y)) z n)
-  rw [coeff]; congr 1; ext x; congr 1
-  exact ofComplex_eq_pt (by positivity) (by rw [coe_pt p]; push_cast; ring)
-
 theorem hasSum (h : IsPeriodic f) (s : Summable (coeff f · y)) (x : ℝ) : HasSum (fun n : ℤ => coeff f n y * ex (n * x)) (f (pt x y)) := by
   have := h.continuous
   let F : C(AddCircle (1 : ℝ), ℂ) := ⟨(h.periodic y).lift, continuous_coinduced_dom.2 (show Continuous fun x => f (pt x y) by fun_prop)⟩

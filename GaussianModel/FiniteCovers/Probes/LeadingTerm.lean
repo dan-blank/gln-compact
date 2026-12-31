@@ -187,24 +187,5 @@ theorem leading : ∃ C : ℕ, ∀ ⦃M : Marking P⦄ ⦃w : ℕ⦄ ⦃β : Z �
   grw [← big, f.fibred.rk_top]
   linarith [mul_le_mul_of_nonneg_right m.le (show 0 ≤ (C + 3) * η by positivity), mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ w by linarith) e.le]
 
-theorem leading_pair : ∃ C : ℕ, ∀ ⦃M : Marking P⦄ ⦃w : ℕ⦄ ⦃β : Z → ℝ⦄ ⦃ξ η Q R : ℝ⦄, M.Probed w β ξ η Q R → R * Q ^ C ≤ exp ξ →
-    ∀ ⦃W : ℕ → L.Sub Unit⦄ ⦃n : ℕ⦄, Monotone W → W 0 = ⊥ → W n = ⊤ → (∀ i, P.ConstW (W i)) → ∀ᶠ y in P.c.generic,
-      ∀ ⦃τ : Z → L.SubspaceFlag⦄ (x : ℕ → ℝ) (b ε : ℝ), CellIn P.IsSubspaceOfW τ → (∀ i, |x i| ≤ b) →
-        (∀ᵐ z, β z ≠ 0 → ∑ i ∈ Finset.range n, dist ((τ z).map (induce (W i) (W (i + 1)))) (const (x i)) ≤ ε) →
-        pair (M.on w β) (cellFlag (P.K w) β τ) ≤ ∑ i ∈ Finset.range n, x i * ((M.avg y).meanOn (W (i + 1)) - (M.avg y).meanOn (W i)) +
-          C * b * (w * η + (1 + mass M.ψ) ^ 2 / w) + mass M.ψ * ε := by
-  obtain ⟨C, H⟩ := P.leading
-  refine ⟨C, fun M w β ξ η Q R h far W n mono bot top c => (H h far mono bot top c).mono fun y H τ x b ε t l near => ?_⟩
-  have μ := mass_nonneg M.profile.profile
-  refine (pair_le_graded (W := fun i => jet (P.K w β) (W i)) (n := n) ((jet _).mono'.comp mono) (by simp [bot]) (by simp [top])
-    ((M.on_lawSupportedIn_Icc w β).mono (Icc_subset_Icc_right μ)) _ x).trans (add_le_add ?_ (mul_le_mul_of_nonneg_left ?_ μ))
-  · rw [mul_comm (C : ℝ), mul_assoc]
-    refine le_trans ?_ (add_le_add_right (mul_le_mul_of_nonneg_left H ((abs_nonneg _).trans (l 0))) _)
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_le_sum fun i _ => ?_
-    grw [← sub_le_iff_le_add', ← mul_sub, ← l i, ← abs_mul]; exact le_abs_self _
-  rw [sum_dist_induce h.free.fibred t mono fun i => (c i).2]
-  exact meanOver_le h.free.profile h.probe.pos (t.stepwise.comp fun y => ∑ i ∈ .range n, dist (y.map (induce (W i) (W (i + 1)))) (const (x i))) near
-
 end Plane
 end FiniteCoverTheory

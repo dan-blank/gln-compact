@@ -74,12 +74,4 @@ theorem sits_ripe_of_off_of_lies (off : Off o E) (l : Lies C E) : Sits o C (part
 theorem abs_test_ripe_le_size {h} (ample : IsAmple (F.rich H) h) (pos : 0 ≤ a) (le : ∀ E, Sits o C E → |t E| ≤ a * size h E) (off : Off o E) (l : Lies C E) :
     |t (partAlongDirection E)| ≤ a * cost d 1 * size h E := by grw [le _ (sits_ripe_of_off_of_lies off l), size_along _ _ ample, mul_assoc]
 
-theorem Support.isTest_mul_ripe (D : Support (F.rich H)) (sits : ∀ ⦃E : (F.axes H).Mod R⦄, D.Has E → Off o E ∧ Lies C E) (add : AddsOn o C t) (pos : 0 ≤ a)
-    (le : ∀ E, Sits o C E → |t E| ≤ a * size D.h E) (tiny : huge d * |ε| * (a * cost d 1) ≤ 1) : D.IsTest fun E => ε * t (partAlongDirection E) := by
-  have s {E} (e : D.Has E) := sits_ripe_of_off_of_lies (sits e).1 (sits e).2
-  refine ⟨fun _ _ _ e x y z => by rw [← mul_add, ← add (e.map (along ..)) (s x) (s y) (s z)], fun E e => ?_⟩
-  have := huge_pos (r := d)
-  grw [abs_mul, abs_test_ripe_le_size D.ample pos le (sits e).1 (sits e).2]
-  linarith [mul_le_of_le_one_left (size_nonneg D.h E) tiny]
-
 end FormsAsCovers.Summit.Far.Lift

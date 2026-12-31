@@ -1,7 +1,6 @@
 import GaussianModel.Foundations.ArtinReciprocity.Main
 import GaussianModel.Foundations.Hecke.Equidistribution
 import GaussianModel.Foundations.Hecke.LFunctions.PrimeSums
-import GaussianModel.Foundations.Hecke.AverageLowerBound
 import GaussianModel.Foundations.Hecke.RealZeros
 import GaussianModel.Foundations.Ideles.Main
 
@@ -23,8 +22,6 @@ include W
 theorem riemannHypothesis : Statement.RiemannHypothesis := HeckeCharacters₂.riemannHypothesis W
 
 theorem idelic : Statement.IdelicRiemannHypothesis := HeckeCharacters₂.idelic (riemannHypothesis W)
-
-theorem primeSums : Statement.PrimeSums := Statement.Hecke.primeSums (riemannHypothesis W)
 
 end WeilBound
 end GaussianFoundations

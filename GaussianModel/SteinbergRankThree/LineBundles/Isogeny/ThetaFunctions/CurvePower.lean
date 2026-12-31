@@ -100,6 +100,3 @@ theorem Sec.linear {d : ℤ} {b : ℂ} {f : ℂ → ℂ} (h : f ∈ Sec τ d b) 
   · simp only [lineTwist, Int.cast_sum, Finset.sum_mul _ _ (b + _)]
     congr! 1; simp [vecMulVec, mul_assoc, ← Finset.mul_sum]; ring
   · ext y; simp [mul_add, Finset.sum_add_distrib, Finset.sum_mul, mul_assoc, add_comm]
-
-theorem sigma_linear_mem (τ : ℍ) (v : ι → ℤ) (a : ℂ) : (fun x : ι → ℂ => sigma τ (∑ i, v i * x i + a)) ∈ ThetaFunctionSpace τ (vecMulVec v v) fun i => v i * a := by
-  simpa using Sec.linear (sigma_add_mem τ a) v

@@ -115,22 +115,4 @@ theorem exists_onTube {η : ℝ} (pη : 0 < η) : ∃ (K : Complexify n (frank n
   refine (norm_div ..).trans_le ((div_le_of_le_mul₀ (norm_nonneg _) (exp_nonneg _) weak).trans_eq ?_)
   rw [neg_add, neg_neg, exp_add, exp_log (Patch.rho_pos h.1), one_add_one_eq_two]
 
-theorem exists_duration (P : Type) [PairPlaces n P] {η : ℝ} (pη : 0 < η) : ∃ (D : P → ℝ) (C : ℝ), IsDivisor D ∧
-    ∀ᶠ ε in 𝓝[>] 0, ∀ {p g A B E}, IsGood η (pair p) → Sits (view (pair p).chain 1) ε g A B E → E ≤ D p ∧ D p ≤ E + C * pole p := by
-  have : NeZero (frank n) := ⟨(fieldRank_pos n).ne'⟩
-  have U : IsUnits fun p : P => view (pair p).chain 1 := ⟨(Patch.hasUnits_views P).1.1, (Patch.hasUnits_views P).1.2⟩
-  obtain ⟨K, t, l, M, dual, on⟩ := exists_onTube hi two pη
-  obtain ⟨δ, pδ, on, coords, unique⟩ := (eventually_mem_nhdsWithin.and (on.and
-    ((Deep.exists_coords U (fun i => (dual.ne_zero i).1) fun i => (dual.ne_zero i).2).and (eventually_unique U)))).exists
-  choose! g A B E sits using fun (p : P) (h : IsGood η (pair p) ∧ ∃ g A B E, Sits (view (pair p).chain 1) δ g A B E) => h.2
-  obtain ⟨θ, Y, X, C, h⟩ := coords {p | IsGood η (pair p) ∧ ∃ g A B E, Sits (view (pair p).chain 1) δ g A B E} g A B E sits
-  have top {Y : Fin (frank n) → P → ℝ} (h : ∀ j, IsConvex (Y j)) : IsDivisor (Deep.top Y) := (IsConvex.sup' _ fun j _ => h j).isDivisor
-  refine ⟨_, 2 * (2 * M + 6 * C), (convex_pole.isDivisor.const_mul (2 * M + 6 * C)).sub ((top fun j => (h.convex j).1).add (top fun j => (h.convex j).2)), ?_⟩
-  filter_upwards [Ioc_mem_nhdsGT pδ, Deep.eventually_deep (n := n) (M + 3 * C)] with ε le deep p g' A' B' E' good s
-  have m : IsGood η (pair p) ∧ ∃ g A B E, Sits (view (pair p).chain 1) δ g A B E := ⟨good, _, _, _, _, s.mono le.2⟩
-  obtain ⟨-, rfl⟩ := unique (sits p m) (s.mono le.2)
-  have := abs_le.1 (h.compare (K := M) (fun p m => (on m.1 (sits p m)).1) (p := p) m (deep s)).1
-  simp only [Tube.view_z, pole] at this ⊢
-  constructor <;> linarith [this.1, this.2]
-
 end FormsAsCovers.Infinity.Pole

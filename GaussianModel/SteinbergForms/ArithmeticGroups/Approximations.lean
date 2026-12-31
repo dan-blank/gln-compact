@@ -27,8 +27,6 @@ theorem denseRange_toG : DenseRange P.toG :=
   (Prod.fst_surjective.denseRange.comp (DirectFactor.snd.denseRange P.diag) continuous_fst).mono <| by rintro _ ⟨p, rfl⟩; exact ⟨p.1, (mul_one _).symm⟩
 
 theorem denseRange_toSL : DenseRange P.toSL := Γ.denseRange_of_mat P.denseRange_mat fun _ => rfl
-theorem denseRange_unitMat : DenseRange P.unitMat := denseRange_units P.denseRange_mat
-
 theorem exists_compact_G {V} (h : V ∈ 𝓝 1) : ∃ C, IsCompact C ∧ ∀ g s, ∃ γ, P.toG γ * g ∈ C ∧ P.toSL γ * s ∈ V :=
   have ⟨_, _, k, k', co⟩ := P.cocompact
   exists_compact_of_denseRange P.denseRange_toSL k k' co h

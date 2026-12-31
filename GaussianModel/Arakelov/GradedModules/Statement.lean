@@ -20,20 +20,3 @@ structure Axes.IsIndex (n : ℕ) (c : G →₀ ℝ) (grid : Set G) (K α : ℝ�
     ‖ind T - (ind S + ind U)‖ₑ ≤ α * (S.defect μ x grid + T.defect μ x grid + U.defect μ x grid)
 
 end Arakelov.Graded
-
-namespace Arakelov.Layers
-open Finset
-open QuaternionForms (Gauge)
-open scoped ENNReal
-variable {G A Λ : Type} [AddCommGroup G] [Ring A] [Ring Λ] {𝒜 : Graded G A} {r : ℕ} {T : 𝒜.Mod Λ}
-
-structure IsChain (x : 𝒜.Axes r) (W : Set G) (π : A) (M : ℕ → T.Sub) : Prop where
-  top : ∀ a ∈ W, M 0 a = ⊤
-  antitone : Antitone M
-  regular (j) : (M j).mod.Regular x W
-  map_le (j a) : (M j a).map (T.act a a π) ≤ M (j + 1) a
-
-noncomputable def cokernels (μ : Gauge Λ) (π : A) (M : ℕ → T.Sub) (J : ℕ) (a : G) : ℝ≥0∞ :=
-  ∑ j ∈ range J, μ (M j a) (M (j + 1) a ⊔ (M (j - 1) a).map (T.act a a π))
-
-end Arakelov.Layers

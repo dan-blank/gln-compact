@@ -14,9 +14,6 @@ variable (M : Marking P)
 theorem law_avg : ∀ᶠ y in P.c.generic, (M.avg y).law = M.law :=
   M.eventually_good.mono fun _ g => g.law
 
-theorem avg_in : ∀ᶠ y in P.c.generic, (M.avg y).In fun X => P.Rat X ∧ P.IsSubspaceOfW X ∧ Bdl X :=
-  M.eventually_good.mono fun _ g t => ⟨g.rat t, g.inW t, g.avg_eq ▸ g.lat.isShadow.mem t⟩
-
 instance : IsProbabilityMeasure M.law := by
   obtain ⟨y, g⟩ := M.eventually_good.exists
   exact g.law ▸ isProbabilityMeasure_iff_real.2 (by simp)

@@ -59,9 +59,6 @@ theorem Spaces.rank_eq {V W : Spaces R} (f : V ⟶ W) : RamanujanBound.rank f = 
   congrArg ENNReal.toReal (erank_eq_objectLength (f := (isSpace R).ι.map f) ((isSpace R).ι.map (factorThruImage f)) ((isSpace R).ι.map (image.ι f))
     (by rw [← Functor.map_comp, image.fac])).symm
 
-theorem Spaces.exists_quasi {V W : Spaces R} (f : V ⟶ W) : ∃ g, f ≫ g ≫ f = f :=
-  let ⟨g, h⟩ := GaussianCohomology.exists_quasi f.hom.hom; ⟨ObjectProperty.homMk (ModuleCat.ofHom g), by ext x; exact h x⟩
-
 variable (R) in
 theorem exists_space [FinDim R M] : ∃ (V : Spaces R) (f : M →ₗ[R] V.obj), moduleLength R f.ker = 0 ∧ moduleLength R (V.obj ⧸ f.range) = 0 := by
   obtain ⟨n, f, h⟩ := exists_coordinates R M

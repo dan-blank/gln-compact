@@ -92,9 +92,6 @@ theorem IsFlatComplex.cone (h : IsFlatComplex K) (h' : IsFlatComplex L) (u : K �
   ⟨fun i => projective_add (CochainComplex.mappingCone.id_X u i _ rfl) (h.flat _) (h'.flat _),
     max m n, fun i _ => (CochainComplex.mappingCone.isZero_X_iff u i).2 ⟨a _ (by omega), b _ (by omega)⟩⟩
 
-theorem projective_free (V : Type) [AddCommGroup V] [Module k V] [Module R V] [IsScalarTower k R V] (g : X.G) : Module.Projective X.A (X.freeOn R V g) :=
-  inferInstanceAs (Module.Projective X.A (TensorProduct k X.A V))
-
 theorem IsFlatComplex.single {M : X.Rep R} (h : Module.Projective X.A M) (n : ℤ) : IsFlatComplex ((single _ _ n).obj M) := by
   refine ⟨fun i => ?_, n, fun i l => isZero_single_obj_X _ _ _ _ l.ne'⟩
   obtain rfl | e := eq_or_ne i n

@@ -90,24 +90,15 @@ macro_rules | `(tactic| in_plane) => `(tactic| with_reducible (apply swap_mem_pl
 @[simp] theorem coeff_swap (h : X ∈ plane F) : coeff i (coeff j (Ser.swap X)) = coeff j (coeff i X) := Swap.coeff_flip h
 theorem swap_eq (h : X ∈ plane F) (k : Y ∈ plane F) (e : ∀ i j, coeff j (coeff i X) = coeff i (coeff j Y)) : Ser.swap X = Y := Swap.eq h k e
 theorem swap_mul (h : X ∈ plane F) (k : Y ∈ plane F) : Ser.swap (X * Y) = Ser.swap X * Ser.swap Y := Swap.mul h k
-theorem swap_apart (h : X ∈ plane F) (k : X ⫫ z) : Ser.swap X ⫫ z := Ser.swap.apart h.choose_spec k
 @[simp] theorem swap_swap (h : X ∈ plane F) : Ser.swap (Ser.swap X) = X := swap_eq (by in_plane) h (by simp [h])
 @[simp] theorem eval_swap (h : X ∈ plane F) : eval φ s u (Ser.swap X) = eval φ u s X := Swap.eval_flip h
 theorem swap_mem_val₂_iff (h : X ∈ plane F) : Ser.swap X ∈ Val₂ a b ↔ X ∈ Val₂ b a := ⟨fun k => swap_swap h ▸ Val₂.swap k, Val₂.swap⟩
-theorem swap_eq_zero (h : X ∈ plane F) : Ser.swap X = 0 ↔ X = 0 := ⟨fun e => by rw [← swap_swap h, e, map_zero], by simp +contextual⟩
-
 @[simp] theorem swap_C (h : Z ∈ series F) : Ser.swap (C Z) = map C Z := swap_eq (by in_plane) (by in_plane) fun i j => by by_cases i = 0 <;> simp [*]
 @[simp] theorem swap_map_C (h : Z ∈ series F) : Ser.swap (map C Z) = C Z := by rw [← swap_C h, swap_swap (by in_plane)]
 @[simp] theorem swap_monomial₂ : Ser.swap (monomial₂ i j x) = monomial₂ j i x := swap_eq (by in_plane) (by in_plane) (by simp [and_comm])
 
 @[simp] theorem swap_mulVar (h : Z ∈ series F) : Ser.swap (mulVar Z) = mulVar Z :=
   swap_eq (by in_plane) (by in_plane) fun i j => by simp [coeff_mulVar h]; grind
-
-theorem swap_map (h : X ∈ plane F) : Ser.swap (map (map φ) X) = map (map φ) (Ser.swap X) :=
-  swap_eq (by in_plane) (by in_plane) (by simp [plane_series h, plane_coeff h, plane_series (swap_mem_plane h), plane_coeff (swap_mem_plane h), h])
-
-theorem swap_C_smul {s : Scalar (Ser F)} (h : X ∈ plane F) : Ser.swap (C.scalar s • X) = (map C).scalar s • Ser.swap X := by
-  simp [Algebra.smul_def, swap_mul, h]
 
 theorem swap_map_C_smul {s : Scalar (Ser F)} (h : X ∈ plane F) : Ser.swap ((map C).scalar s • X) = C.scalar s • Ser.swap X := by
   simp [Algebra.smul_def, swap_mul, h]
@@ -136,6 +127,4 @@ theorem rank_le_swap (h : X ∈ plane F) : ‖X‖ ≤ ‖Ser.swap X‖ := le_of
   rwa [rank_coeff_idem s.idem s.image, s.rank_image, Finset.sum_eq_zero fun j o => norm_eq_zero.2 (Val.coeff_eq_zero s.image (by simp_all)), add_zero] at this
 
 @[simp] theorem rank_swap (h : X ∈ plane F) : ‖Ser.swap X‖ = ‖X‖ := (rank_le_swap h).antisymm' (by simpa [h] using rank_le_swap (swap_mem_plane h))
-theorem contracts_swap : (swap (F := F)).Contracts := fun n _ h => (rank_swap ⟨n, h⟩).le
-
 end GaussianFoundations.Laurent.Ser

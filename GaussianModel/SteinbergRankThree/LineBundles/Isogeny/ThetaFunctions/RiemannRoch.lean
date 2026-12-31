@@ -102,24 +102,6 @@ theorem finrank_sec_eq : finrank ℂ (Sec τ d c) = if d = 0 ∧ c ∈ periods �
   · have := finrank_sec (τ := τ) (c := c) l
     simp [l.ne']; omega
 
-theorem Sec.exists_eq_prod {n : ℕ} (h : f ∈ Sec τ n c) (hn : 0 < n) :
-    ∃ (r : ℂ) (a : Fin n → ℂ), ∑ i, a i = -c ∧ ∀ y, f y = r * ∏ i, sigma τ (y - a i) := by
-  induction n, hn using Nat.le_induction generalizing f c with
-  | base =>
-    obtain ⟨a, z⟩ := Sec.exists_zero h one_ne_zero
-    have z : f (-c) = 0 := by
-      by_cases k : c + a ∈ periods τ
-      · exact h.2.eq_zero_of_sub_mem z (by convert neg_mem k using 1; ring)
-      obtain ⟨g, m, e⟩ := Sec.exists_factor h z
-      simp [e, Sec.eq_zero_of_notMem m k]
-    obtain ⟨g, m, e⟩ := Sec.exists_factor h z
-    exact ⟨g 0, fun _ => -c, by simp, fun y => by simp [e, Sec.eq_expUnit m y, mul_comm]⟩
-  | succ n _ ih =>
-    obtain ⟨a, z⟩ := Sec.exists_zero h (by omega)
-    obtain ⟨g, m, e⟩ := Sec.exists_factor h z
-    obtain ⟨r, b, s, k⟩ := ih (Sec.cast m (by simp) rfl)
-    exact ⟨r, Fin.cons a b, by simp [s], fun y => by simp [e, k, Fin.prod_univ_succ, mul_left_comm]⟩
-
 def secBasis₀ (τ : ℍ) (n : ℕ) : Fin n → ℂ → ℂ := fun i =>
   finBasisOfFinrankEq ℂ (Sec τ n 0) (Int.ofNat_inj.1 (finrank_sec (Int.natCast_pos.2 i.pos))) i
 
@@ -138,58 +120,3 @@ theorem secBasis_independent (τ : ℍ) (n : ℕ) (c : ℂ) : LinearIndependent 
 theorem span_secBasis (τ : ℍ) {n : ℕ} (hn : 0 < n) (c : ℂ) : .span ℂ (.range (secBasis τ n c)) = Sec τ n c := by
   refine Submodule.eq_of_le_of_finrank_eq (Submodule.span_le.2 (Set.range_subset_iff.2 (secBasis_mem τ n c))) ?_
   simp [finrank_span_eq_card (secBasis_independent τ n c), finrank_sec_eq, hn.ne']
-
-theorem Sec.exists_coprime (h : f ∈ Sec τ d c) (n : f ≠ 0) (hd : 2 ≤ d') (c' : ℂ) : ∃ g ∈ Sec τ d' c', ∀ y, f y ≠ 0 ∨ g y ≠ 0 :=
-  (Sec.exists_avoid τ hd c' (countable_zeros h.1 n)).imp fun _ k => ⟨k.1, fun y => not_or_of_imp (k.2 y)⟩
-
-theorem exists_pencil (τ : ℍ) (hd : 2 ≤ d) (c : ℂ) : ∃ f ∈ Sec τ d c, ∃ g ∈ Sec τ d c, ∀ y, f y ≠ 0 ∨ g y ≠ 0 :=
-  (Sec.exists_avoid τ hd c (Set.countable_singleton 0)).imp fun _ k => ⟨k.1, Sec.exists_coprime k.1 (Function.ne_iff.2 ⟨0, k.2 0 rfl⟩) hd c⟩
-
-theorem Sec.koszul_exact (hf : f ∈ Sec τ d c) (hg : g ∈ Sec τ d' c') (h : ∀ y, f y ≠ 0 ∨ g y ≠ 0) {u v : ℂ → ℂ}
-    (hu : u ∈ Sec τ (e + d) (b + c)) (hv : v ∈ Sec τ (e + d') (b + c')) (k : ∀ y, u y * g y = v y * f y) :
-    ∃ w ∈ Sec τ e b, ∀ y, u y = w y * f y ∧ v y = w y * g y := by
-  let w y := if f y = 0 then v y / g y else u y / f y
-  have l (y) : u y = w y * f y ∧ v y = w y * g y := by have := h y; have := k y; simp only [w]; grind
-  have key {d c f u y} (hf : f ∈ Sec τ d c) (hu : u ∈ Sec τ (e + d) (b + c)) (l : ∀ y, u y = w y * f y) (n : f y ≠ 0) :
-      DifferentiableAt ℂ w y ∧ ∀ p, w (y + period τ p) = multiplier τ e b p y • w y := by
-    refine ⟨((hu.1 y).div (hf.1 y) n).congr_of_eventuallyEq (((hf.1 y).continuousAt.eventually_ne n).mono fun z m => by simp [l, m]), fun p => ?_⟩
-    have m : f (y + period τ p) ≠ 0 := by simpa [hf.2 p y]
-    simpa [l, m, n] using hu.2.div hf.2 p y
-  have all y := (h y).elim (key hf hu (l · |>.1)) (key hg hv (l · |>.2))
-  exact ⟨w, ⟨fun y => (all y).1, fun p y => (all y).2 p⟩, l⟩
-
-theorem Sec.koszul_onto (hf : f ∈ Sec τ d c) (hg : g ∈ Sec τ d' c') (h : ∀ y, f y ≠ 0 ∨ g y ≠ 0) (he : 0 < e ∨ e = 0 ∧ b ∉ periods τ)
-    {w : ℂ → ℂ} (hw : w ∈ Sec τ (e + d + d') (b + c + c')) :
-    ∃ u ∈ Sec τ (e + d) (b + c), ∃ v ∈ Sec τ (e + d') (b + c'), ∀ y, w y = u y * g y + v y * f y := by
-  by_cases! zf : ∀ y, f y ≠ 0
-  · exact ⟨0, zero_mem _, w / f, Sec.cast ⟨hw.1.div hf.1 zf, hw.2.div hf.2⟩ (by ring) (by ring), by simp [zf]⟩
-  by_cases! zg : ∀ y, g y ≠ 0
-  · exact ⟨w / g, Sec.cast ⟨hw.1.div hg.1 zg, hw.2.div hg.2⟩ (by ring) (by ring), 0, zero_mem _, by simp [zg]⟩
-  obtain ⟨x, zf⟩ := zf
-  obtain ⟨y, zg⟩ := zg
-  have pos {d c f x y} (hf : f ∈ Sec τ d c) (z : f x = 0) (n : f y ≠ 0) : 0 < d := not_le.1 fun l => by
-    rw [Sec.eq_expUnit_of_nonpos hf l] at z n
-    simp at z n; exact n z
-  have p := pos hf zf ((h y).resolve_right (by simpa))
-  have p' := pos hg zg ((h x).resolve_left (by simpa))
-  let times {d c f} (hf : f ∈ Sec τ d c) {e b e' b'} (k : e + d = e') (l : b + c = b') : Sec τ e b →ₗ[ℂ] Sec τ e' b' :=
-    (LinearMap.mulRight ℂ f).restrict fun u m => Sec.cast (Sec.mul m hf) k l
-  let A : Sec τ e b →ₗ[ℂ] _ := (times hf rfl rfl).prod (-times hg rfl rfl)
-  let B : Sec τ (e + d) (b + c) × Sec τ (e + d') (b + c') →ₗ[ℂ] Sec τ (e + d + d') (b + c + c') :=
-    (times hg rfl rfl).coprod (times hf (by ring) (by ring))
-  have le : LinearMap.ker B ≤ LinearMap.range A := fun u m => by
-    obtain ⟨t, k, l⟩ := Sec.koszul_exact hf hg h u.1.2 (neg_mem u.2.2) fun y => by
-      have : u.1.1 y * g y + u.2.1 y * f y = 0 := congrArg (·.1 y) m
-      rw [Pi.neg_apply]; linear_combination this
-    exact ⟨⟨t, k⟩, by ext y; exacts [(l y).1.symm, (neg_eq_iff_eq_neg.1 (l y).2).symm]⟩
-  have top : LinearMap.range B = ⊤ := Submodule.eq_top_of_finrank_eq <| (Submodule.finrank_le _).antisymm <| by
-    have a := (Submodule.finrank_mono le).trans A.finrank_range_le
-    have k := B.finrank_range_add_finrank_ker
-    rw [finrank_sec_eq, ite_eq_right (by grind)] at a
-    rw [finrank_prod] at k
-    have := finrank_sec (τ := τ) (d := e + d) (c := b + c) (by omega)
-    have := finrank_sec (τ := τ) (d := e + d') (c := b + c') (by omega)
-    have := finrank_sec (τ := τ) (d := e + d + d') (c := b + c + c') (by omega)
-    omega
-  obtain ⟨u, k⟩ := LinearMap.range_eq_top.1 top ⟨w, hw⟩
-  exact ⟨_, u.1.2, _, u.2.2, fun y => congrArg (·.1 y) k.symm⟩

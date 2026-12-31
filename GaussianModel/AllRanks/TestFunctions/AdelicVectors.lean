@@ -44,8 +44,6 @@ theorem finite_smul (a : 𝔸) (x : ι → 𝔸) : finite (a • x) = a.2 • fi
 theorem ext_parts (a : real x = real x') (b : finite x = finite x') : x = x' := by rw [← vec_real_finite x, a, b]; rfl
 theorem ratToFinite_injective : Function.Injective (ratToFinite (ι := ι)) := (algebraMap ℚ 𝔸f).injective.comp_left
 theorem rat_injective : Function.Injective (rat (ι := ι)) := (algebraMap ℚ 𝔸).injective.comp_left
-theorem denseRange_ratToFinite : DenseRange (ratToFinite (ι := ι)) := .piMap fun _ => denseRange_algebraMap
-
 @[fun_prop] theorem continuous_real : Continuous (real (ι := ι)) := (PiLp.continuous_toLp 2 _).comp (by fun_prop)
 @[fun_prop] theorem continuous_finite : Continuous (finite (ι := ι)) := continuous_pi fun i => (continuous_apply i).snd
 
@@ -90,9 +88,6 @@ theorem existsUnique_cellPoint (n : q ≠ 0) (h : y ∈ lattice ι q) (M : ℕ) 
 
 theorem mem_of_cellPoint {t : ι → ZMod M} (h : y - cellPoint q t ∈ lattice ι (q * M)) : y ∈ lattice ι q := by
   simpa using add_mem (lattice_le (q := q) M (by simp) h) (cellPoint_mem t)
-
-theorem cellPoint_sub_mem (n : q ≠ 0) [NeZero M] {s t : ι → ZMod M} : cellPoint q s - cellPoint q t ∈ lattice ι (q * M) ↔ s = t :=
-  ⟨(existsUnique_cellPoint n (cellPoint_mem s) M).unique (by simp), by simp +contextual⟩
 
 variable [Fintype ι]
 
@@ -149,9 +144,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem integral_vec (f : (ι → 𝔸) → E) : ∫ x, f x = ∫ p : Euc ι × (ι → 𝔸f), f (vec p.1 p.2) :=
   (measurePreserving_vec.integral_comp (split ι).measurableEmbedding f).symm
-
-theorem integral_slices {f : (ι → 𝔸) → E} (i : Integrable f) : ∫ x, f x = ∫ y, ∫ u, f (vec u y) :=
-  (integral_vec f).trans (integral_prod_symm _ (measurePreserving_vec.integrable_comp_of_integrable i))
 
 theorem integral_parts {𝕜 : Type} [RCLike 𝕜] [NormedSpace 𝕜 E] (g : (ι → 𝔸f) → 𝕜) (f : Euc ι → E) :
     ∫ x, g (finite x) • f (real x) = (∫ y, g y) • ∫ u, f u := by

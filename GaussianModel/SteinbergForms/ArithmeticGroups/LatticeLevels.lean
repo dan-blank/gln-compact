@@ -134,13 +134,6 @@ theorem modulus_unitOf (δ : Bˣ) : modulus (Alg.unitOf (Away S) δ) = (∏ i, �
 theorem finite {C C'} (h : IsCompact C) (h' : IsCompact C') : {a : B | Alg.of (Away S) a ∈ C ∧ (fun i => (Λ.prime i).mat a) ∈ C'}.Finite :=
   (Full.finite (Λ.equiv.toHomeomorph.isCompact_preimage.2 (h.prod h'))).subset fun a m => show Λ.equiv _ ∈ C ×ˢ C' by simpa using m
 
-theorem exists_compact_mat [Nonempty ι] {V : Set (Alg B (Away S))} (h : V ∈ 𝓝 0) :
-    ∃ C, IsCompact C ∧ ∀ u s, ∃ a, Alg.of _ a + u ∈ V ∧ (fun i => (Λ.prime i).mat a) + s ∈ C := by
-  obtain ⟨C, c, k⟩ := Full.exists_compact_away ⟨_, Λ.mem_iff.2 ⟨Classical.arbitrary ι, rfl⟩⟩ h
-  refine ⟨_, c.image (map_continuous Λ.equiv).snd, fun u s => ?_⟩
-  obtain ⟨x, rfl, e⟩ := Λ.exists_full u s
-  exact (k x).imp fun a m => ⟨m.2, _, m.1, funext fun i => by simp [e]⟩
-
 theorem exists_compact_addr {V : Set (ι → Mat ℚ_[p])} (h : V ∈ 𝓝 0) :
     ∃ C, IsCompact C ∧ ∀ u s, ∃ a, Alg.of (Away S) a + u ∈ C ∧ (fun i => (Λ.prime i).mat a) + s ∈ V := by
   obtain ⟨C, c, m⟩ := exists_compact_mem_nhds (0 : Full B)

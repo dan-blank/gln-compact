@@ -42,10 +42,6 @@ variable (ρ : 𝓕.Realisation) (φ : Φ)
         simpa only [Action.mul_apply] using! k.2 ψ s (l.trans (le q χ))⟩⟩
     generates p s l ε e := have ⟨ι, i, B, h⟩ := ρ.generates p s l ε e; ⟨ι, i, 𝓕.act φ⁻¹ B, by simpa [act_flow φ] using h⟩ }
 
-theorem conj_emb (X : Fn.Sub ι) : (ρ.conj φ).emb X = ρ.emb (𝓕.act φ X) := rfl
-
-theorem conj_aut (g) : (ρ.conj φ).aut g = ρ.aut ((𝓕.scaling φ).aut g) := rfl
-
 variable {ρ}
 
 theorem Obeys.conj (h : ρ.Obeys 𝒯) (φ) : (ρ.conj φ).Obeys 𝒯 :=

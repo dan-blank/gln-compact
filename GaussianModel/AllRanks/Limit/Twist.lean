@@ -22,12 +22,6 @@ theorem join_twistIn : join (twistIn n ℝ) (twistIn n Zhat) = twist n := by
 theorem mass_twist (t φ) : (twist n • c).mass M t φ = c.mass M t (twist n • φ) := by
   simpa [join_twistIn] using c.smul_mass M (twistIn n ℝ) (twistIn n Zhat) t φ
 
-theorem mem_group_twist {t x} : x ∈ (twist n • c).group M t ↔ (twist n).1 *ᵥ x ∈ c.group M t := by
-  simpa [join_twistIn] using c.mem_group_smul (t := t) (x := (twist n).1 *ᵥ x) M (twistIn n ℝ) (twistIn n Zhat)
-
-theorem atoms_twist (t) : (twist n • c).atoms N t = (c.atoms N t).map (movePoint (twistIn n ℝ) (twistIn n (ZMod N.size))) := by
-  simpa [join_twistIn] using c.smul_atoms N (twistIn n ℝ) (twistIn n Zhat) t
-
 @[simp] theorem ball_twist (t) : (twist n • c).ball N t = (c.ball N t).twisted := by
   simpa [join_twistIn, AtomicBall.twisted] using c.smul_ball N (twistIn n ℝ) (twistIn n Zhat) t
 
@@ -38,8 +32,6 @@ theorem total_twist (F) : (twist n • c).total N F = c.total N fun B => F B.twi
 @[simp] theorem inTube_twist : (twist n • c).InTube ↔ c.InTube := by simp [InTube]
 
 @[simp] theorem times_fieldMirror : c.fieldMirror.times M = c.mirror.times M := times_twist ..
-
-theorem mass_fieldMirror (t φ) : c.fieldMirror.mass M t φ = c.mirror.mass M t (twist n • φ) := mass_twist ..
 
 @[simp] theorem ball_fieldMirror (t) : c.fieldMirror.ball N t = (c.mirror.ball N t).twisted := ball_twist ..
 
@@ -81,9 +73,6 @@ theorem hodge_twist_cut (χ : AtomicBall n N → ℝ) (φ) : hodge χ φ (twist 
   simp only [hodge_twist_cut, exactCut_twisted, coe_twistS]
 
 @[simp] theorem hodge_fmirror (k a) (φ : 𝓢(Euc (Fin n), ℝ)) : hodge (exactCut N k a) φ c.fieldMirror = hodge (exactCut N k a) (twistS φ) c.mirror := hodge_twist ..
-
-theorem hodge'_eq_fmirror (k) (φ : 𝓢(Euc (Fin n), ℝ)) : hodge' N k φ c = hodge (exactCut N (-k) 0) (twistS φ) c.fieldMirror := by
-  rw [hodge_fmirror, twistS_twistS, hodge']
 
 theorem half_twist_cut (χ : AtomicBall n N → ℝ) {θ : Test (Fin n) ℝ} (f : N.Fits θ) : half χ θ (twist n • c) = half (fun B => χ B.twisted) (twist n • θ) c := by
   have z (θ : Test (Fin n) ℝ) : (0 : AtomicBall n N).mass θ = θ 0 := by

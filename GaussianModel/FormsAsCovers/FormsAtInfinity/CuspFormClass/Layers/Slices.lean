@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.NearClass.Thick.Main
-import GaussianModel.FormsAsCovers.FormsAtInfinity.Band.TateHerbrandQuotient
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Band.DoubleDivisorLifts
 import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.ConeSlices
 
 namespace FormsAsCovers.Infinity.True.Layers

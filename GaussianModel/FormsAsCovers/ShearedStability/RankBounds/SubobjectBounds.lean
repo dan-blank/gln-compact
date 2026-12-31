@@ -40,9 +40,6 @@ theorem Ceil.floor (h : Ceil σ δ c E) (add : TriAdditive δ) : Floor σ δ (c 
 theorem Ceil.of_below (add : TriAdditive δ) (h : σ.below (-(π / 2)) E) : Ceil σ δ 0 E :=
   fun _ _ t => (add.zero ((t.1.below₃ t.2 h).isZero t.3)).le
 
-theorem Floor.of_above (add : TriAdditive δ) (h : σ.above (π / 2) E) : Floor σ δ 0 E :=
-  fun _ _ t => by rw [add.zero (t.2.isZero (t.1.above₁ h t.3)), neg_zero]
-
 variable [IsTriangulated D]
 
 theorem _root_.RamanujanBound.IsExt.sum (t : IsExt A E B) (t' : IsExt A' E' B') : ∃ Y, IsExt (A ⊞ A') (E ⊞ E') Y ∧ IsExt B Y B' := by
@@ -76,16 +73,6 @@ theorem Floor.sub (h : Floor σ δ b Y) (t : IsExt X Y Z) (z : σ.above (-(π / 
 theorem Ceil.quot (h : Ceil σ δ b Y) (t : IsExt X Y Z) (x : σ.below (π / 2) X) : Ceil σ δ b Z := fun _ _ s =>
   have ⟨_, u, v⟩ := t.assoc' s.1; h ⟨v, u.below₂ x s.2, s.3⟩
 
-theorem floor_lo (add : TriAdditive δ) : Floor σ δ b (σ.lo (π / 2) E) ↔ Floor σ δ b E :=
-  ⟨fun h => (h.ext add (σ.isExt _ E) (.of_above add (σ.above_hi ..))).mono, fun h => h.sub (σ.isExt _ E) (σ.above_hi ..).mono⟩
-
-theorem Ceil.of_biprod (add : TriAdditive δ) (h : Ceil σ δ c (X ⊞ Y)) : ∃ b, Ceil σ δ b X ∧ Ceil σ δ (c - b) Y := by
-  have k {A B A' B'} (s : Splits σ A X B) (t : Splits σ A' Y B') : δ B ≤ c - δ B' := by
-    obtain ⟨_, u, v⟩ := s.sum t; linarith [h u, add v]
-  let S := {x | ∃ A B, Splits σ A X B ∧ δ B = x}
-  refine ⟨sSup S, fun A B s => le_csSup ⟨_, fun _ ⟨_, _, s, e⟩ => e ▸ k s (.cut σ 0 Y)⟩ ⟨A, B, s, rfl⟩, fun _ _ t => ?_⟩
-  exact le_sub_comm.1 (csSup_le ⟨_, _, _, .cut σ 0 X, rfl⟩ fun _ ⟨_, _, s, e⟩ => e ▸ k s t)
-
 theorem Ceil.exists_best (add : TriAdditive δ) (h : Ceil σ δ c E) (p : 0 < s) : ∃ A B, Splits σ A E B ∧ Ceil σ δ s A ∧ Floor σ δ s B := by
   let S := {x | ∃ A B, Splits σ A E B ∧ δ B = x}
   obtain ⟨_, ⟨A, B, t, rfl⟩, l⟩ := exists_lt_of_lt_csSup (s := S) ⟨_, _, _, .cut σ 0 E, rfl⟩ (sub_lt_self (sSup S) p)
@@ -116,28 +103,6 @@ theorem Steep.mass_le (h : Steep σ δ β) (add : TriAdditive δ) (l : β ∈ Ic
   linarith [g t, f.sub t.1 t.3 u, h (e.2.between_hi (π / 2 - β)).mono, h.bottom (v.1.between_lo (-(π / 2) + β)).mono add,
     mul_mass_le_rank l (σ.between_slice _ _ E), rank_additive σ t.1, rank_additive σ u.1, heart_rank_nonneg (t.right e.2),
     heart_rank_nonneg (u.left v.1)]
-
-theorem Steep.ceil_mass (h : Steep σ δ β) (t : IsTest σ δ a) (p : 0 ≤ a) (l : β ∈ Ioc 0 1) (E : D) : Ceil σ δ (2 * a / β * σ.mass E) E := by
-  have := l.1; have := l.2; have := pi_gt_three
-  rw [← σ.mass_lo_add_hi (π / 2 - β) E, mul_add]
-  refine Ceil.ext t.1 (σ.isExt (π / 2 - β) E) ?_ fun A B s => ?_
-  · refine (Ceil.ext (c' := 2 * a / β * σ.mass (σ.lo (π / 2 - β) E)) t.1 (σ.isExt (-(π / 2)) _) (.of_below t.1 (σ.below_lo ..)) fun A B s => ?_).mono
-    have e := σ.between_slice (-(π / 2)) (π / 2 - β) E
-    have u := Splits.cut σ (-(π / 2) + β) B
-    have m : β * σ.mass (σ.hi (-(π / 2) + β) B) ≤ 2 * σ.mass (σ.lo (π / 2 - β) E) := by
-      linarith [mul_mass_le_rank (Ioc_subset_Icc_self l) ((s.1.below₃ s.2 e.2).between_hi _), rank_additive σ s.1, rank_additive σ u.1,
-        heart_rank_nonneg (s.left e.1), heart_rank_nonneg (u.left s.3), (isTest_rank σ).le (σ.slice (-(π / 2)) (π / 2 - β) E),
-        σ.mass_hi_le (-(π / 2)) (σ.lo (π / 2 - β) E)]
-    have k : δ B ≤ a * σ.mass (σ.hi (-(π / 2) + β) B) := by
-      linarith [t.1 u.1, t.le (σ.hi (-(π / 2) + β) B), h.ceil t.1 l.1.le (σ.below_lo _ B) (.bot (s.3.lo _))]
-    rw [div_mul_eq_mul_div, le_div_iff₀ l.1]
-    linear_combination β * k + a * m
-  · have k : δ B ≤ a * σ.mass (σ.hi (π / 2 - β) E) := by
-      linarith [t.1 s.1, t.le (σ.hi (π / 2 - β) E), h ⟨s.1.above₁ (σ.above_hi ..) s.3, s.2.mono⟩, mul_nonneg l.1.le (σ.mass_nonneg A)]
-    exact k.trans (mul_le_mul_of_nonneg_right ((le_div_iff₀ l.1).2 (by nlinarith)) (by simp))
-
-theorem Steep.floor_mass (h : Steep σ δ β) (t : IsTest σ δ a) (p : 0 ≤ a) (l : β ∈ Ioc 0 1) (E : D) :
-    Floor σ δ ((2 * a / β + a) * σ.mass E) E := ((h.ceil_mass t p l E).floor t.1).mono (by linarith [t.ge E])
 
 theorem Steep.tilt (h : Steep σ δ β) (l : |s| ≤ β / 2) : Steep σ (fun E => δ E - s * rank σ E) (β / 2) := fun E e => by
   have := abs_nonneg s

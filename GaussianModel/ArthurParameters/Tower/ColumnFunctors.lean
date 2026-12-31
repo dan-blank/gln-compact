@@ -16,9 +16,6 @@ section
 
 variable {F : Type} [AddCommGroup F] [Module B F]
 
-theorem column_mul (f : Matrix ν κ B) (g : Matrix κ ι B) (x : ι → F) : column (f * g) x = column f (column g x) := by
-  ext a; simp only [column, Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, mul_smul]; exact Finset.sum_comm
-
 theorem column_smul {f : Matrix ν ι B} {y : B} (h : ∀ a b, Commute y (f a b)) (x : ι → F) : column f (y • x) = y • column f x := by
   ext a; simp only [column, Pi.smul_apply, Finset.smul_sum, ← mul_smul, (h _ _).eq]
 

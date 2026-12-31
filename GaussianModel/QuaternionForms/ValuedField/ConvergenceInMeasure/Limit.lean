@@ -23,8 +23,6 @@ theorem fatou (h : TendstoM f l a) {F : ℝ → ℝ≥0∞} (c : Continuous F) (
     _ ≤ liminf (fun b => ∫⁻ s, F (rks s (toMeas.symm b)) ∂μ) (𝓝 (toMeas a)) := lintegral_liminf_le fun _ => c.measurable.comp (measurable_rks _)
     _ ≤ liminf (fun b => ∫⁻ s, F (rks s (toMeas.symm b)) ∂μ) (l.map fun i => toMeas (f i)) := liminf_le_liminf_of_le (tendstoM_iff.1 h)
 
-theorem poleAt_sub_comm (s : ℝ) (a b : E) : poleAt s (a - b) = poleAt s (b - a) := by rw [← neg_sub, poleAt_neg]
-
 end Valued.Measure
 
 namespace TendstoM
@@ -67,17 +65,9 @@ theorem tendstoMean (h : TendstoM f l a) (k : ∀ ε > 0, ∃ s, ∀ᶠ i in l, 
   refine ⟨fun i => .ofReal ((s - r) * QuaternionForms.rks s (f i - a)), by simpa using ENNReal.tendsto_ofReal ((h s).const_mul (s - r)), k.mono fun i m => ?_⟩
   grw [poleAt_le_add r s, poleAt_sub_le, m, q, ENNReal.add_halves]
 
-theorem tendstoMean_of_le_v (h : TendstoM f l a) (k : ∀ᶠ i in l, s ≤ v (f i)) : TendstoMean f l a :=
-  h.tendstoMean fun _ _ => ⟨s, k.mono fun _ p => by simp [poleAt_eq_zero.2 p]⟩
-
 end TendstoM
 
 namespace TendstoMean
-
-theorem tendstoM (h : TendstoMean f l a) : TendstoM f l a := fun s => by
-  have t : Tendsto (fun i => ENNReal.ofReal (rks s (f i - a))) l (𝓝 0) :=
-    tendsto_nhds_bot_mono' (h (s + 1)) fun i => by simpa using le_add_self.trans (add_le_poleAt (lt_add_one s).le (f i - a))
-  simpa [comp_def] using (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp t
 
 theorem add (h : TendstoMean f l a) (k : TendstoMean g l b) : TendstoMean (fun i => f i + g i) l (a + b) := fun s => by
   simp only [add_sub_add_comm]
@@ -99,14 +89,6 @@ theorem mul (h : TendstoMean f l a) (k : TendstoMean g l b) (p : pole a ≠ ∞)
   simp only [add_sub_cancel, sub_add_cancel, add_zero] at x y z
   grw [show f i * g i - a * b = a * (g i - b) + (f i - a) * b + (f i - a) * (g i - b) by noncomm_ring, poleAt_add_le, poleAt_add_le, x, y, z, ← m]
   exact le_of_eq (by ring)
-
-theorem poleAt (h : TendstoMean f l a) (s : ℝ) : Tendsto (fun i => poleAt s (f i)) l (𝓝 (poleAt s a)) := by
-  have x := ENNReal.Tendsto.sub (tendsto_const_nhds (x := QuaternionForms.poleAt s a)) (h s) (by simp)
-  have y := (h s).const_add (QuaternionForms.poleAt s a)
-  simp only [tsub_zero, add_zero] at x y
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le x y (fun i => ?_) fun i => ?_
-  · simpa using poleAt_sub_le s (f i) (f i - a)
-  · simpa using poleAt_add_le s a (f i - a)
 
 end TendstoMean
 end QuaternionForms

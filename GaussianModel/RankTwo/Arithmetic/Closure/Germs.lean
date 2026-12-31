@@ -92,10 +92,6 @@ theorem tendsto_dist (k : C.IsFunction F b) :
     Tendsto (fun p : LogLeg × C.G => dist (a p.1 p.2) (b p.1 p.2)) (Filter.comap Prod.fst remote) (𝓝 (dist (C.germ a) (C.germ b))) := by
   simpa only [dist_eq_rk, h.germ_sup k, h.germ_inf k] using (h.sup k).tendsto_rk.sub (h.inf k).tendsto_rk
 
-theorem tendsto_excess₂ (k : C.IsFunction F b) :
-    Tendsto (fun p : LogLeg × C.G => exc (a p.1 p.2) (b p.1 p.2)) (Filter.comap Prod.fst remote) (𝓝 (exc (C.germ a) (C.germ b))) := by
-  simpa only [exc, h.germ_sup k] using (h.sup k).tendsto_rk.sub k.tendsto_rk
-
 theorem eventually_rk (p : 0 < ε) : ∀ᶠ t in remote, ∀ g, |rk (a t g) - rk (C.germ a)| < ε :=
   (eventually_comap.1 (Metric.tendsto_nhds.1 h.tendsto_rk ε p)).mono fun t k g => k (t, g) rfl
 
@@ -184,7 +180,6 @@ def eval : PartialFieldEmb (C.germs C.field) (FieldUltrapower 𝒰 L) where
     rw [C.ultralimit_fn_germ big g h]
     exact rk_ultralimit_eq (h.tendsto_rk.comp (f := fun i => (t i, g i)) (tendsto_comap_iff.2 big))
 
-theorem eval_apply : C.eval big g X = ulim 𝒰 fun i => C.fn X (t i) (g i) := rfl
 theorem eval_germ (h : C.IsFunction F a) : C.eval big g (C.germ a) = ulim 𝒰 fun i => a (t i) (g i) := C.ultralimit_fn_germ big g h
 end
 
@@ -224,8 +219,6 @@ def galExt : GalExt (C.germs Θ.field) (C.germs C.field) C.G where
       · exact ⟨⟨SubField.sup_right (C.far.range_self y), C.far_mem y⟩, by rw [e _ y, C.conj_far _ y]⟩
     simp only [PartialFieldEmb.equalizer_apply] at k
     exact E.fixed_iff.2 ⟨(k 1).1.1, fun γ => (k γ).2.trans (h _)⟩
-
-theorem galExt_germ (γ) (h : C.IsFunction F a) : C.galExt γ (C.germ a) = ulim infinity (a · γ) := C.eval_germ (t := id) infinity_le _ h
 
 theorem eval_galExt {I : Type} {𝒰 : Ultrafilter I} {t : I → LogLeg} (big : Tendsto t 𝒰 remote) (g γ) (x : C.germs C.field X) :
     C.eval big g (C.galExt γ X) = C.eval big (fun i => γ * g i) X := by

@@ -59,8 +59,6 @@ theorem part_eq (T : Oper Ω B (Finset I) J') (j S) :
   · simpa using T.graded (fun _ U => if U = S then 1 else 0) h
   · simp [mem_slice, funext_iff] at h; exact ⟨x, h.1.1, by simpa [funext_iff, eq_comm] using h.2⟩
 
-theorem slice_map (T : Oper Ω B J J') (φ : GaussianFoundations.Hom Ω Ω') (j p) : slice (T.map φ) j p = φ (slice T j p) := by simp [slice]; rfl
-
 abbrev point : FreeIntComplex := ⟨Unit, fun _ => 0, 0, by simp, fun r => (r rfl).elim⟩
 
 variable (Ω J) in

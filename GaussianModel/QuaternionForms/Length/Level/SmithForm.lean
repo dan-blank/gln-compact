@@ -56,95 +56,15 @@ theorem exists_lower [IsLat (𝒪 E) M] (g : Y.FG) (p : 0 ≤ s) :
       _ ≤ _ := by
         grw [le_share_piIdeal, ← mulUniformizer_power, piIdeal_top, ← e, share_triangle _ (mulϖ s (Submodule.map j ⊤)), saturated_bot.share_mulϖ_eq, r.share_eq, ← map_mulϖ, share_map_le]
 
-theorem exists_below (s : ℝ) (a : E) : ∃ c, s ≤ v c ∧ .ofReal ‖a - c‖ ≤ ⨆ r < s, ENNReal.ofReal (rks r a) := by
-  obtain ⟨b, h⟩ := exists_splits s a
-  obtain ⟨c, k⟩ := exists_splits (-s) b
-  refine ⟨a - a * b * a + a * b * c * (b * a), le_v_add h.rest ((le_v_of_le k.inv (by simp)).trans ((v_le_mul_left h.left _).trans (v_le_mul_right h.right _))), ?_⟩
-  grw [show a - (a - a * b * a + a * b * c * (b * a)) = a * (b - b * c * b) * a by noncomm_ring, rank_mul_le_left, rank_mul_le_right, k.rank_rest]
-  refine le_of_tendsto (ENNReal.tendsto_ofReal (((tendsto_rks_right (-s) b).mono_left (nhdsWithin_mono _ Set.Ioi_subset_Ici_self)).const_sub _)) ?_
-  filter_upwards [self_mem_nhdsWithin] with r l
-  refine le_iSup₂_of_le (-r) (neg_lt.1 l) (ENNReal.ofReal_le_ofReal ?_)
-  simpa [rks_idem h.idem_left le_rfl, h.rank_left, h.rank] using rks_mul_le (-r) r a b
-
 end Levels
 
 section
 variable [IsLat (𝒪 E) M]
 
-structure SplitsMap (s : ℝ) (M' M'' : Submodule (𝒪 E)ᵐᵒᵖ M) (N' N'' : Submodule (𝒪 E)ᵐᵒᵖ N) : Prop where
-  source : IsCompl M' M''
-  target : IsCompl N' N''
-  map_le : M'.map f ≤ N'
-  le_map : mulϖ s N' ≤ M'.map f
-  injective : Disjoint M' f.ker
-  rest : M''.map f ≤ mulϖ s N''
-  rk_eq : Rk M' ⊥ = Rk N' ⊥
-  rk_rest : Rk N'' ⊥ = share (mulϖ s ⊤) f.range
-
-theorem exists_splitsMap [IsLat (𝒪 E) N] (p : 0 ≤ s) : ∃ M' M'' N' N'', SplitsMap f s M' M'' N' N'' := by
-  obtain ⟨Z, sat, l, h, r⟩ := exists_lower (fg_range f) p
-  obtain ⟨W, w, -⟩ := sat.exists_isCompl
-  obtain ⟨C, c, -⟩ := Saturated.exists_isCompl (Y := f.ker) (saturated_bot.comap f)
-  replace l := le_inf l (mulϖ_le s Z)
-  replace h : f.range ≤ mulϖ s W ⊔ f.range ⊓ Z := h.trans <| sup_le le_sup_right <| le_trans (b := mulϖ s ⊤)
-    (times_le_iff.2 fun _ m _ k => smul_mem_mulϖ (le_v_of_rks k) m) (by grw [← w.sup_eq_top, mulϖ_sup, l])
-  have e : f.ker ⊔ C ⊓ Z.comap f = Z.comap f := by rw [← sup_inf_assoc_of_le _ f.ker_le_comap, c.symm.sup_eq_top, top_inf_eq]
-  have m : (C ⊓ Z.comap f).map f = f.range ⊓ Z := by rw [← Submodule.map_comap_eq]; simpa [LinearMap.le_ker_iff_map.1 le_rfl] using congrArg (Submodule.map f) e
-  have d : Disjoint (C ⊓ Z.comap f) f.ker := c.disjoint.mono_left inf_le_left
-  refine ⟨C ⊓ Z.comap f, W.comap f, Z, W, .of_eq ?_ (top_unique ?_), w.symm, m.trans_le inf_le_right, l.trans m.ge, d, ?_, ?_, ?_⟩
-  · rw [inf_assoc, ← Submodule.comap_inf, w.symm.inf_eq_bot]; exact c.inf_eq_bot
-  · grw [← m, mulϖ_le, sup_comm, ← Submodule.map_top, Submodule.map_le_iff_le_comap, comap_map_sup] at h; exact h
-  · grw [Submodule.map_comap_eq, h, inf_le_right (b := Z), sup_inf_assoc_of_le _ (mulϖ_le ..), w.symm.inf_eq_bot, sup_bot_eq]
-  · rw [← Rk.add_of_le (inf_le_right (a := f.range) (b := Z)) bot_le, not_not.1 (mt Len_eq_top (Len_ne_top sat.fg l)), ← m, ← Rk.map_add_ker f, d.eq_bot]; simp
-  · rw [← r, ← w.sup_eq_top, ← w.inf_eq_bot, Rk.sup_self, Rk.self_inf]
-
 theorem exists_saturated_mulϖ_le (g : Y.FG) (s : ℝ) : ∃ Z, Saturated Z ∧ mulϖ s Z ≤ Y ∧ Rk ⊤ Z = share (mulϖ s ⊤) Y :=
   (exists_lower g (le_max_right s 0)).imp fun _ => by simp +contextual [mulϖ_max]
 
-theorem exists_saturated_map_le [IsLat (𝒪 E) N] (s : ℝ) : ∃ Z, Saturated Z ∧ Z.map f ≤ mulϖ s ⊤ ∧ Rk ⊤ Z = share f.range (mulϖ s ⊤) := by
-  obtain ⟨n, a, i, j, q, -, e, h⟩ := exists_model f
-  obtain ⟨c, p, r⟩ := exists_below s (a : E)
-  have sat : Saturated ((pw n (gen (a - c : E)).ker).comap i) := (saturated_piIdeal (saturated_bot_field.comap _)).comap i
-  have l : ((pw n (gen (a - c : E)).ker).comap i).map f ≤ mulϖ s ⊤ := Submodule.map_le_iff_le_comap.2 fun x m => by
-    rw [Submodule.mem_comap, h]
-    refine mulϖ_mono le_rfl le_top ((map_mulϖ q).le (mem_map_of_mem (mem_mulϖ_top_pi.2 fun k => p.trans ((v_le_mul_right (i x k).v_nonneg c).trans_eq ?_))))
-    exact congrArg v (Eq.symm (by simpa [sub_mul, sub_eq_zero] using mem_piIdeal.1 m k))
-  refine ⟨_, sat, l, le_antisymm ?_ (by grw [← sat.share_eq, ← l, ← Submodule.map_top, share_map_le])⟩
-  have k : Rk ⊤ (gen (E := E) (a - c : E)).ker = .ofReal ‖a - c‖ := by
-    rw [← Rk.map_bot, map_gen_top, ← Rk_span_field, span_span_of_tower]; simpa [img] using Rk_img (a - c : E)
-  grw [← Submodule.comap_top i, Rk.comap_le, ← piIdeal_top, gauge_piIdeal, k, r, ← share_img_mulϖ, le_share_piIdeal, ← e, ← share_map_le j, map_mulϖ, ← mulUniformizer_power, piIdeal_top]
-  gcongr; exact le_top
-
-theorem mul_share_le_Len_mulϖ (X : Submodule (𝒪 E)ᵐᵒᵖ M) (s t : ℝ) : .ofReal (t - s) * share X (mulϖ s ⊤) ≤ Len X (mulϖ t ⊤) := by
-  obtain p | p := le_total s 0
-  · simp [mulϖ_of_nonpos p, share_eq_zero]
-  obtain q | q := le_total (t - s) 0
-  · simp [ENNReal.ofReal_of_nonpos q]
-  grw [← saturated_bot.share_mulϖ_eq (t - s), mul_share_le_Len]; simpa using (Len_twice (Z := X) (X := ⊤) (Y := ⊥) p q).le
-
-theorem Rk_le_share_add_share (X : Submodule (𝒪 E)ᵐᵒᵖ M) (p : 0 ≤ s) (l : s < t) :
-    Rk (⊤ : Submodule (𝒪 E)ᵐᵒᵖ M) ⊥ ≤ share X (mulϖ t ⊤) + share (mulϖ s ⊤) X := by
-  rw [← saturated_bot.share_eq, ← share_level Module.Finite.fg_top (sub_pos.2 l), sup_bot_eq, ← saturated_bot.share_mulϖ_eq s, add_comm]
-  have := share_eq_zero (Len_mulϖ_mulϖ (X := (⊤ : Submodule (𝒪 E)ᵐᵒᵖ M)) p (sub_pos.2 l).le)
-  rw [add_sub_cancel] at this
-  exact (share_triangle _ (mulϖ t ⊤) _).trans (by rw [this, add_zero]; exact share_triangle ..)
-
-theorem share_add_share_le (X : Submodule (𝒪 E)ᵐᵒᵖ M) (s : ℝ) : share X (mulϖ s ⊤) + share (mulϖ s ⊤) X ≤ Rk (⊤ : Submodule (𝒪 E)ᵐᵒᵖ M) ⊥ := by
-  generalize mulϖ s (⊤ : Submodule (𝒪 E)ᵐᵒᵖ M) = Y
-  refine le_trans ?_ ((share_map_left (.coprod .id .id) (X.prod Y) (X ⊓ Y)).ge.trans share_top_le)
-  refine (share_prod ..).ge.trans ((share_mono le_rfl fun (x, y) ⟨⟨a, b⟩, c, d⟩ => ?_).trans share_self_inf.le)
-  exact ⟨(Y.add_mem_iff_left b).1 d, (X.add_mem_iff_right a).1 c⟩
-
 end
-
-theorem exists_leftInverse_of_rad [IsLat (𝒪 E) M] [IsLat (𝒪 E) N] (h : (rad ⊤).comap f ≤ rad ⊤) : ∃ p : N →ₗ[(𝒪 E)ᵐᵒᵖ] M, ∀ x, p (f x) = x := by
-  have k : Saturated f.ker := saturated_bot.comap f
-  have i : f.ker ≤ ⊥ := nakayama k.fg (by simpa [k.inf_rad] using le_inf le_rfl (f.ker_le_comap.trans h))
-  obtain ⟨Z, sat, l, r : _ ≤ _ ⊔ rad ⊤, -⟩ := exists_lower (fg_range f) le_rfl
-  grw [← Submodule.map_comap_eq, ← Submodule.map_top, Submodule.map_le_iff_le_comap, comap_map_sup, h, sup_comm] at r
-  obtain rfl : Z = f.range := (mulϖ_zero.ge.trans l).antisymm (f.range_le_iff_comap.2 (top_unique (nakayama Module.Finite.fg_top r)))
-  obtain ⟨C, c, -⟩ := sat.exists_isCompl
-  exact ⟨f.linearProjOfIsCompl C (f.ker_eq_bot.1 (bot_unique i)) c.symm, by simp⟩
 
 variable [Module.FinitePresentation (𝒪 E)ᵐᵒᵖ (M ⧸ Y)]
 
@@ -160,14 +80,5 @@ theorem exists_cover (g : X.FG) : ∃ (P : Type) (_ : AddCommGroup P) (_ : Modul
   · simpa using LinearMap.range_comp_le_range ..
   · grw [LinearMap.range_comp, range_subtype, Submodule.map_le_iff_le_comap, comap_map_sup, ← l, c.sup_eq_top]
   · rw [Rk.top_bot_subtype, ← r, ← c.sup_eq_top, ← c.inf_eq_bot, Rk.sup_self, Rk.self_inf]
-
-theorem saturated_of_share_le (h : share ⊤ Y ≤ Rk ⊤ Y) : Saturated Y := by
-  obtain ⟨n, f, o, -⟩ := exists_presentation (E := E) (M := M ⧸ Y) fg_bot
-  obtain ⟨Z, sat, l, r⟩ := exists_saturated_mulϖ_le (fg_comap f fg_bot) 0
-  rw [mulϖ_zero] at l r
-  have k := share_map_left Y.mkQ ⊤ ⊥
-  simp only [Submodule.map_top, range_mkQ, Submodule.comap_bot, ker_mkQ] at k
-  obtain rfl := sat.eq_of_le' l le_top (by rwa [r, ← share_map_left, ← Rk.map_left, Submodule.map_top, f.range_eq_top.2 o, k, Rk.top_bot_quotient]) (by simp)
-  simpa using Gauge.Closed.comap (fun X h => (comap_le_comap_iff_of_surjective o).1 (sat ((Rk.comap_eq o ..).trans h))) Y.mkQ
 
 end QuaternionForms

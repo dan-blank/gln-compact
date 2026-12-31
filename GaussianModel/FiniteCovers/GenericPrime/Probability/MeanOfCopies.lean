@@ -26,9 +26,6 @@ theorem midTree_induction {Q : GaussianFoundations.Flag α → Prop} (m : ∀ {a
 theorem map_midTree (f : GaussianFoundations.Flag α → GaussianFoundations.Flag β) (m : ∀ a b, f (mid a b) = mid (f a) (f b)) : f (midTree y) = midTree fun i => f (y i) :=
   midTree_rel (R := fun _ a b => f a = b) (fun a b => by rw [m, a, b]) fun _ => rfl
 
-theorem dist_midTree_le (h : ∀ i, dist (y i) (y' i) ≤ ε) : dist (midTree y) (midTree y') ≤ ε :=
-  midTree_rel (R := fun _ a b => dist a b ≤ ε) (fun a b => (dist_mid_mid_le ..).trans (by linarith)) h
-
 theorem d2_midTree_le (h : ∀ i, d2 (y i) (y' i) ≤ ε) : d2 (midTree y) (midTree y') ≤ ε :=
   midTree_rel (R := fun _ a b => d2 a b ≤ ε) (fun a b => (d2_mid_mid_le ..).trans (by linarith)) h
 end
@@ -96,17 +93,6 @@ theorem d2_le (M : Model G (Ω × ((Fin k → Bool) → S))) {D : L.SubspaceFlag
     refine ⟨aut_mid τ b b' ▸ i.mid j f.right f.closed_right, MulAction.injective τ ?_⟩
     simp only [aut_mid, aut_add]; rw [f.mid_add (d.on l) i (d.on l) j, mid_self]
 
-theorem neg_add_neg [Fintype A] [Fintype B] (M : Model G (A × B)) (c : A → α) (j : B → β) :
-    (M.restrict .fst).neg c + (M.restrict .snd).neg j = M.neg fun x => (c x.1, j x.2) := by
-  have e {α β : Type} (c : A → α) (j : B → β) := (info_eq _ _).symm.trans (info_fst_snd c j)
-  have m : Modular (fun x : A × B => (c x.1, x.2)) (fun x => (x.1, j x.2)) (fun x => (c x.1, j x.2)) (fun x => (x.1, x.2)) 0 := by
-    refine ⟨?_, ?_, ?_, ?_, by linarith [e c j, e c fun b => b, e (fun a => a) j, e (fun a => a) fun b => b]⟩ <;>
-      exact (given_eq_zero.2 fun x y h => by grind).le
-  have := M.d2_neg_add_neg m
-  rw [M.neg_of_injective (k := fun x => (x.1, x.2)) injective_id, add_zero, Real.sqrt_zero, mul_zero] at this
-  rw [← d2_eq_zero.1 (this.antisymm (d2_nonneg ..)), M.neg_restrict, M.neg_restrict]
-  congr 1 <;> exact M.neg_congr fun x y => by simp [and_comm]
-
 end MeanOfCopies
 
 variable [Fintype Ω] [Fintype S] (M : Model G Ω') (l : Lens Ω' (Ω × ((Fin k → Bool) → S))) (c : Ω → α) (j : S → β)
@@ -117,13 +103,5 @@ theorem dilute_flag :
     rw [Model.norm_flag, Real.sq_sqrt (ent_nonneg _)]
   exact le_of_eq_of_le (congrArg₂ d2 (congrArg _ (funext fun i =>
     ((M.restrict l).flag_add_of_info (info_fst_snd c fun e : _ → S => j (e i))).symm)) rfl) this
-
-theorem dilute_neg (M : Model G (Ω × ((Fin k → Bool) → S))) :
-    d2 (midTree fun i => M.neg fun x => (c x.1, j (x.2 i), (Lens.apply i).rest x.2)) (M.neg fun x => (c x.1, x.2)) ≤ √(given id j / 2 ^ k) := by
-  have := MeanOfCopies.d2_le M (h := given id j) ⟨_, c, .inr rfl⟩ (fun _ => ⟨_, j, .inr rfl⟩) fun _ => by
-    rw [Model.norm_neg, Real.sq_sqrt (given_nonneg ..)]
-  refine le_of_eq_of_le (congrArg₂ d2 (congrArg _ (funext fun i => ?_)) ?_) this
-  · rw [(M.restrict .snd).neg_restrict, MeanOfCopies.neg_add_neg]; rfl
-  · rw [M.neg_restrict]; exact M.neg_congr fun x y => by simp
 
 end FiniteCoverTheory.Generic

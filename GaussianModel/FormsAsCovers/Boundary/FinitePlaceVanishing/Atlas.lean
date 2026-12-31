@@ -37,39 +37,12 @@ theorem exists_cycle_le (Λ : Type) [PseudoMetricSpace Λ] (k : ℕ) (legs : ∀
     ((A.sheaf i).mass_obj_le_pow eτ (by unfold Objects.cost; positivity) cτ (A.mass i) _ (by simpa using ⟨eB, cB⟩))) x.nonneg).trans_eq ?_)
   simp only [price _ const, Objects.cost, const, g, Multiset.card_singleton, Function.comp, smul_eq_mul]; ring
 
-theorem continuous_bump [NeZero n] [NeZero N] {δ : ℝ} (p : 0 < δ) (h : Marked n N) : Continuous fun x : Global.Frame n => Global.bump δ h (span N x) := by
-  refine continuous_iff_continuousAt.2 fun x => ?_
-  obtain ⟨C, le⟩ := bump_lipschitz p h (mark N x)
-  have lim : Tendsto (fun y : Global.Frame n => ‖(x.1⁻¹ * y.1).1 - 1‖) (𝓝 x) (𝓝 0) :=
-    ((Units.continuous_val.comp (continuous_const.mul continuous_fst)).sub continuous_const).norm.tendsto' _ _ (by simp)
-  have same (i j) : ∀ᶠ y : Global.Frame n in 𝓝 x, (x.2.1 i j).1 - (y.2.1 i j).1 ∈ 𝔸.multiples N :=
-    ((𝔸.isOpen_multiples (NeZero.ne _)).preimage (f := fun y : Global.Frame n => (x.2.1 i j).1 - (y.2.1 i j).1) (by fun_prop)).mem_nhds (by simp)
-  refine tendsto_sub_nhds_zero_iff.1 (squeeze_zero_norm' ?_ (mul_zero C ▸ lim.const_mul C))
-  filter_upwards [lim.eventually_le_const (u := 2⁻¹) (by simp), eventually_all.2 fun i => eventually_all.2 (same i)] with y near same
-  have a := le _ 1 near
-  have b := le 1 (x.1⁻¹ * y.1) (by simp)
-  simp only [show (mark N x).1 = x.1 from rfl, mul_inv_cancel_left, mul_one, Units.val_one, norm_sub_rev (1 : Matrix _ _ ℝ)] at a b
-  rw [span, ← (Tests.Cusp.mark_eq (x := (y.1, x.2)) (y := y)).2 ⟨rfl, same⟩]
-  exact abs_sub_le_iff.2 ⟨sub_le_iff_le_add'.2 a, sub_le_iff_le_add'.2 b⟩
-
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {U : Set (GL (Fin n) ℝ)} {τ : P → ℝ → ℝ} {δ ε ρ w : ℝ}
 
 structure Tight (U : Set (GL (Fin n) ℝ)) (ρ : ℝ) : Prop extends NearlyFixesDualBasis U where
   small : ∀ a ∈ U, ‖a.1 - 1‖ ≤ 5⁻¹
   linear : ∀ a ∈ U, ∀ y ∈ frames n, ∀ γ, a = y.1 * intCastGL ℝ γ → (a, 1) ∈ frames n
   spot : ∀ a ∈ U, |Real.log (|a.1.det|)| ≤ ρ
-
-variable (n) in
-theorem exists_tight (p : 0 < ρ) : ∃ r > 0, ∃ U : Set (GL (Fin n) ℝ), Tight U ρ ∧ ∀ g, ‖g.1 - 1‖ ≤ r → U ∈ 𝓝 g := by
-  obtain ⟨r, q, U, s, nhd⟩ := exists_nearlyFixesDualBasis n
-  have a : ∀ᶠ g : GL (Fin n) ℝ in 𝓝 1, ‖g.1 - 1‖ < 5⁻¹ := (Units.continuous_val.sub continuous_const).norm.continuousAt.eventually_lt continuousAt_const (by simp)
-  have b : ∀ᶠ g : GL (Fin n) ℝ in 𝓝 1, |Real.log (|g.1.det|)| < ρ :=
-    (Units.continuous_val.matrix_det.abs.continuousAt.log (by simp)).abs.eventually_lt continuousAt_const (by simpa)
-  obtain ⟨V, m, c, sub⟩ := exists_mem_nhds_isClosed_subset (inter_mem (nhd 1 (by simpa using q.le)) (a.and (eventually_linear.and b)))
-  obtain ⟨r, p, l⟩ := ((Metric.nhds_basis_closedBall (x := (1 : Matrix (Fin n) (Fin n) ℝ))).comap Units.val).mem_iff.1
-    ((Units.isOpenEmbedding_val (R := Matrix (Fin n) (Fin n) ℝ)).nhds_eq_comap 1 |>.ge (eventually_mem_nhds_iff.2 m))
-  exact ⟨r, p, V, ⟨⟨s.1.of_isClosed_subset c fun _ m => (sub m).1, fun _ m => s.2 _ (sub m).1, fun _ m => s.3 _ (sub m).1⟩, fun _ m => (sub m).2.1.le,
-    fun _ m => (sub m).2.2.1, fun _ m => (sub m).2.2.2.le⟩, fun g b => l (mem_closedBall_iff_norm.2 b)⟩
 
 variable [NeZero n] [NeZero N] (K : Atlas (allPlaces P) (frank n) (Flat.Label n) (frames n) (Lattices n N))
 

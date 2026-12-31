@@ -58,11 +58,6 @@ theorem measurable_ofType {β : Type*} [MeasurableSpace β] {φ : M.TypeIndex �
     Style M Z :=
   ⟨κ, fun _ => i, 0, ⟨m, p, b, fun _ => measurable_const, ∅, fun _ _ _ _ => rfl⟩, measurable_const⟩
 
-@[simps! -fullyApplied] def ofSet (S : Set Z) (a : ℝ) (i : M.TypeIndex) (m : MeasurableSet S) (p : 0 ≤ a) (b : ∃ B, ∀ ζ ∈ S, |Z.pos ζ| ≤ B) : Style M Z :=
-  ofStrength (S.indicator fun _ => a) i (measurable_const.indicator m) (indicator_nonneg fun _ _ => p) <| b.elim fun B h =>
-    ⟨max a B, fun ζ => ⟨(indicator_le_self' (fun _ _ => p) ζ).trans (le_max_left ..),
-      fun e => (h ζ (mem_of_indicator_ne_zero e)).trans (le_max_right ..)⟩⟩
-
 @[simps -fullyApplied] def unshift : Style M Z :=
   { A with shift := 0, narrow := { A.narrow with measurable_shift := fun _ => measurable_const, finitary := ⟨∅, fun _ _ _ _ => rfl⟩ } }
 
@@ -128,8 +123,6 @@ variable {A A'}
 theorem join_strength (d : ∀ ζ, A.strength ζ = 0 ∨ A'.strength ζ = 0) : (A.join A').strength = A.strength + A'.strength := by
   ext ζ; by_cases h : A.strength ζ = 0 <;> simp [join_apply, h, (d ζ).resolve_left]
 
-theorem join_shift (h : A.shift = 0) (h' : A'.shift = 0) : (A.join A').shift = 0 := by ext; simp [join_apply, h, h']
-
 section
 variable {L : Lin} [World L] {R : Digits L ℓ} (c : Lead R) (N n : ℕ) (γ : Z → GalQ)
 
@@ -145,9 +138,6 @@ theorem marks_join (d : ∀ ζ, A.strength ζ = 0 ∨ A'.strength ζ = 0) (ζ) :
 
 theorem marks_restrict (S m) : (A.restrict S m).marks c N n γ = S.indicator (A.marks c N n γ) := by
   funext ζ; by_cases h : ζ ∈ S <;> simp [marks, restrict, scale, h]
-
-theorem marks_scale (g m b ζ) : (A.scale g m b).marks c N n γ ζ = g ζ • A.marks c N n γ ζ :=
-  (Flag.smul_smul _ (b.choose_spec ζ).1 (A.nonneg ζ)).symm
 
 end
 

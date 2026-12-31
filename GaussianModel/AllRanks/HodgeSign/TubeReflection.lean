@@ -40,15 +40,6 @@ theorem meanMass_nonneg (B : AtomicBall n N) : 0 ≤ B.meanMass := by
   obtain ⟨j, f, rfl⟩ := B.exists_frame
   rw [meanMass_ball]; positivity
 
-variable (M c) in
-theorem ae_flip {p : ℝ → Prop} (h : ∀ᵐ t, p t) : ∀ᵐ t, t ∈ c.fullTimes M → p (c.flip M t) := by
-  classical
-  have e : (fun t => if p t then 0 else (1 : ℝ)) =ᵐ[volume.restrict (c.mirror.fullTimes M)] 0 := ae_restrict_of_ae (h.mono fun t h => by simp [h])
-  have := (integral_eq_zero_iff_of_nonneg (fun t => mul_nonneg (meanMass_nonneg _) (by positivity))
-    ((c.integrableOn_fullTimes_iff M _).1 ((integrable_zero ..).congr e.symm))).1 ((c.integral_fullTimes M _).symm.trans (integral_eq_zero_of_ae e))
-  filter_upwards [ae_imp_of_ae_restrict this, meanMass_flip M c] with t a b h
-  simpa [left_ne_zero_of_mul_eq_one (b h)] using a h
-
 theorem exists_blurred (h : c.InTube) (s : 0 < c.z) : ∃ b : BlurredBall n n, c.IsSmoothedChain b := by
   obtain ⟨j, b, hb⟩ := c.exists_isBlurred s
   obtain ⟨t, -, r⟩ := (c.inTube_iff (.sym 1)).1 h
@@ -103,17 +94,6 @@ theorem total_full {F : AtomicBall n (.sym M) → ℝ} (hF : ∀ B, B.rank ≠ n
   by_cases f : t ∈ c.fullTimes M
   · simp [f, f.1]
   · simpa [f] using fun a => hF _ (mt (h a) f)
-
-theorem total_mirror (s : c.z = 0) {F F' : AtomicBall n (.sym M) → ℝ} (hF : ∀ B, B.rank ≠ n → F B = 0) (hF' : ∀ B, B.rank ≠ n → F' B = 0)
-    (h : ∀ B B', B.IsSharp → B'.IsSharp → B.rank = n → B'.rank = n → dual B = B' → dual B' = B → F B = B.density * F' B') :
-    c.mirror.total (.sym M) F' = c.total (.sym M) F := by
-  rw [total_full hF, total_full hF', c.integral_fullTimes]
-  rcases (c.fullTimes M).eq_empty_or_nonempty with e | ⟨τ, m⟩
-  · simp [e]
-  refine setIntegral_congr_ae isOpen_fullTimes.measurableSet ?_
-  filter_upwards [ball_flip M s, ae_flip M c (ball_flip M ((c.mirror_z_eq_zero (inTube_of_full m)).2 s))] with t a b f
-  rw [meanMass_sharp (isSharp_of_z s _ _) (rank_of_full f), h _ _ (isSharp_of_z s _ _) (isSharp_flip s f) (rank_of_full f) (rank_of_full (c.flip_mem M f)) (a f)]
-  rw [b f (c.flip_mem M f), c.flip_flip M f, c.mirror_mirror]
 
 variable (M c) in
 theorem density_flip : ∀ᵐ t, t ∈ c.fullTimes M → (c.mirror.ball (.sym M) (c.flip M t)).density = (c.ball (.sym M) t).density⁻¹ := by

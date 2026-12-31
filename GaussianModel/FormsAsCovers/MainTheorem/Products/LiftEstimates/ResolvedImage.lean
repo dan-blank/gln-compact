@@ -26,8 +26,6 @@ variable {N : Y.Mod H} [HasLengths M] [HasLengths N] {U Z : GradedSubmodules M} 
 theorem chains_same {k} (e : ∀ n ≤ k, U.1 (a + n • h) = Z.1 _) (p) : chains (k := k) h U p a = chains h Z p a :=
   congrArg _ (funext fun T => by rw [e _ (card_finset_fin_le T)])
 
-theorem koszulDefect_congr_rows (e : ∀ n ≤ d + 1, U.1 (a + n • 𝔸.h) = Z.1 _) : submoduleKoszulLength 𝔸.cen 𝔸.h U a = submoduleKoszulLength 𝔸.cen 𝔸.h Z a := congrArg _ (chains_same e 0)
-
 theorem tail_same (e : ∀ n ≤ d + 1, U.1 (a + n • 𝔸.h) = Z.1 _) : tail 𝔸.cen 𝔸.h U p a = tail 𝔸.cen 𝔸.h Z p a := by simp only [tail, chains_same e]
 
 theorem tail_twisted {k} {z : Fin k → Subring.center (Y.all.Alg H)} {e : Deg H} : tail z e (twist Z s) p a = tail z e Z p (a + s) := by

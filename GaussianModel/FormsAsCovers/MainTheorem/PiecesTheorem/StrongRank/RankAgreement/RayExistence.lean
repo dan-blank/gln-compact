@@ -41,32 +41,6 @@ theorem IsDeep.onto (h : IsDeep S.toTwin N.Φ) {k l} {U : T.Sited L N.order a k}
   rw [← eq, on_mul c m loc fun _ _ => N.mem_ring.2 (N.isLocal (int ..)), rk_const] at first
   linarith [Mx.rk_mul_le_left (N.on c m (mx V.G e' * w)) (N.on c m u), Mx.rk_mul_le_left (N.on c m Z) (N.on c m (mx U.G e))]
 
-set_option maxHeartbeats 1600000 in
-theorem _root_.FormsAsCovers.Summit.Prime.Term.Piece.exists_isBaseLattice_rk_inner_le [NeZero d] {Z : Products.GradedSubmodules M} {ω h n} (V : Term.Piece N Z ω o h n) (big : X.IsBig H) (pencils : T.HasPencils)
-    (high : Cvx (o - T.deg 1).1) (deep : IsDeep S.toTwin N.Φ) (flat : Generic.IsPencil Y.flat (T.deg ((1 : ℚ), 0)) ∧ Generic.IsPencil Y.flat (T.deg (0, (1 : ℚ)))) :
-    ∃ (E : Y.Sheaf H) (L : Flat fun _ => E.M) (ν : Deg H → ℕ) (R : ∀ a : Deg H, Cvx a.1 → N.Row L (a + o) (ν a)) (π : (Sites.inner R).Map V.inner), Sites.IsBaseLattice R ∧
-      ∀ (c : B.Cell tripleUltrafilter) m {a : Deg H}, Cvx a.1 → Mx.rk (V.inner.on c m a a 1) ≤ Mx.rk ((π.app a).map (c.loc m <| A.ι ·)) := by
-  obtain ⟨-, taut, reg, onto⟩ := V.isBed
-  have gen {a : Deg H} (k : Cvx a.1) : T.Generates (taut.flat big) (a + o) :=
-    pencils.of_taut (v := 1) big taut (isFed reg) _ one_pos one_pos (by rw [add_sub_assoc]; exact k.add high)
-  have R (a : Deg H) (k : Cvx a.1) := (N.nonempty_row (gen k) ((gen k).nonempty_limit _).some).some
-  have : Products.Rough.HasLengths V.bed := (⟨taut.isOver · |>.finite⟩)
-  obtain ⟨π, spec⟩ := Sites.exists_matrices big taut V.taut V.onto R V.R
-  refine ⟨⟨V.bed, taut.1, reg, reg.thick (taut.isOver · |>.finite) fun _ p =>
-    (eventually_mem_nhdsWithin.and ((taut.eventually _ (v := Tests.Space.polar H) H.2 p).mono fun _ => And.left)).exists⟩, _, _, R, π,
-    ⟨⟨fun _ _ => IsIso.id _, fun _ => taut.steady _, taut.thick, id⟩, big, pencils,
-      Ends.IsTied.isThick (N := ⊥) (k := 1) (E := {0}) taut reg (fun a b _ _ l => by specialize l 0 rfl; rw [add_zero, add_zero] at l; simpa using le_self_add.trans l) rfl (by simp)
-        pencils big high (by simpa using high.add (T.isConvex (v := 1) zero_le_one)) one_pos taut (fun a => (Split.dim_top_quot_eq_row (⊥ : Products.GradedSubmodules V.bed) a).symm.trans (one_mul _).symm) R,
-      high, fun k => Nat.ceil_mono ((gen k).limit_eq (R _ k).1.1).le, deep, flat⟩, fun c m a k => ?_⟩
-  obtain ⟨Z, mat, e⟩ := (spec a k).2 k
-  have const {i j : ℕ} (x : Matrix (Fin i) (Fin j) (Up Y.C)) : N.Local (x.map (emb _ (Up F))) := fun _ _ => N.mem_ring.2 (N.isLocal (N.order.const _))
-  have loc := ((const (V.R a k).U).mul (mat.isLocal taut V.taut)).mul (const (R a k).V)
-  have back : (V.R a k).V.map (emb _ (Up F)) * ((V.R a k).U.map (emb _ (Up F)) * Z * (R a k).V.map (emb _ (Up F))) * (R a k).U.map (emb _ (Up F)) = Z := by
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.map_mul, (V.R a k).inv, Matrix.mul_assoc, ← Matrix.map_mul, (R a k).inv]; erw [mat.one_mul taut V.taut, mat.one]
-  refine (Sites.size_eq c m V.R k).trans_le ((deep.onto mat taut V.taut onto c m).trans ?_)
-  rw [← back, on_mul c m ((const _).mul loc) (const _), on_mul c m (const _) loc]
-  exact (Mx.rk_mul_le_left ..).trans ((Mx.rk_mul_le_right ..).trans (congrArg (fun x => Mx.rk (Matrix.map x (c.loc m))) e).ge)
-
 theorem Sites.IsSuited.isReady [NeZero d] {n} {Θ : Strong.Ray Y H n} {E : Y.Sheaf H} {L : Flat fun _ => E.M} {ν : Deg H → ℕ} {R : ∀ a : Deg H, Cvx a.1 → N.Row L (a + o) (ν a)} {j}
     (suit : Sites.IsSuited Θ.z Θ.W Θ.Φ R Θ.β) (c : B.Cell tripleUltrafilter) (reg : (Sites.inner R).genericCone.IsRegular) (based : (Sites.inner R).IsBased j)
     (pole : ((Sites.inner R).allPoles N.splits).Mem (Θ.Φ - Θ.z) Θ.y) :
@@ -103,9 +77,6 @@ theorem _root_.FormsAsCovers.Summit.Prime.Inner.pole_add (R : Inner Y H A) {h} {
   have k : Joins (a + g) (a + g + g) fun _ : ℕ × ℕ × ℕ => y.1 := (j m.2.1).twist m.1
   rw [← one_mul fun _ : ℕ × ℕ × ℕ => w.1, ← R.mul (j mw) (.one (j mw).2), ← e, Matrix.mul_assoc, R.mul (j mw) k,
     R.null (k.mul (j mw)) ((congrArg (fun x : Subring.center Y.Ring => Y.seq fun _ => x.1) zero).trans Y.seq.map_zero), Matrix.mul_zero]⟩
-
-theorem _root_.FormsAsCovers.Summit.Prime.Inner.exists_unit (R : Inner Y H A) {h} {g : Deg H} {y} (m : (R.allPoles h).Mem g y) : ∃ y, IsUnit y ∧ (R.allPoles h).Mem g y :=
-  let ⟨_, mem, zero, unit⟩ := exists_fill m.1 y; ⟨_, unit, R.pole_add m zero mem⟩
 
 theorem Sites.IsSuited.add [NeZero d] {z W Φ Ψ : Deg H} {β} {E : Y.Sheaf H} {L : Flat fun _ => E.M} {ν : Deg H → ℕ} {R : ∀ a : Deg H, Cvx a.1 → N.Row L (a + o) (ν a)}
     (s : Sites.IsSuited z W Φ R β) (k : Cvx Ψ.1 ∧ 0 ≤ Ψ.1) (poles : ∀ x ≥ (0 : ℝ), Sites.HasPole (x • Ψ) R)

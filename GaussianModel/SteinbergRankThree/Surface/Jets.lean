@@ -75,11 +75,6 @@ theorem mem_of_fixed {F : SubField Ω} (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝�
   obtain ⟨α, k, z, e, h⟩ := (h.and_eventually <| U.thin_ne_zero.and <| (S.level_fits u (v.subset m')).and (v.fixed_dist_jets m' u b x p)).exists
   exact ⟨α, _, z, e, F.perm_mem g k, v.jets_mem m' e l (F.perm_mem g k) b, h⟩
 
-theorem fieldAt_iff (u : S.nhd ∈ 𝓝ˢ (U : Set G)) : v.fieldAt U A ↔ v.field A ∧ ∀ g ∈ U, v.act g A = A :=
-  let ⟨_, m, _⟩ := v.exists_frame one_pos
-  ⟨fun a => ⟨v.fieldAt_le_field U a, fun _ g => v.act_of_mem g a⟩,
-    fun a => v.mem_of_fixed m u (v.const_le_fieldAt U) (U.thin_fixes.mono fun _ => v.fieldAt_K m).frequently a.1 a.2⟩
-
 theorem fieldAt_le_of_thin {F : SubField Ω} (m : T ∈ v.frames) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (l : v.const ≤ F)
     (h : ∃ᶠ α in U.thin, F (T.K v.pt α)) : v.fieldAt U ≤ F :=
   fun _ _ _ a => v.mem_of_fixed m u l h (v.fieldAt_le_field U a) fun _ g => v.act_of_mem g a

@@ -52,8 +52,6 @@ protected theorem sup : HasSize X s δ → HasSize Y t ε → HasSize (X ⊔ Y) 
 
 theorem inf_neutral (h : HasSize X s δ) (n : Neutral N) : HasSize (X ⊓ N) s δ := by simpa using h.inf (of_neutral n)
 
-theorem sup_neutral (h : HasSize X s δ) (n : Neutral N) : HasSize (X ⊔ N) s δ := by simpa using h.sup (of_neutral n)
-
 protected theorem prod {Y : L.Sub κ} (h : HasSize X s δ) (k : HasSize Y t ε) : HasSize (X.prod Y) (s + t) (δ + ε) := (h.comap _).inf (k.comap _)
 
 protected theorem reindex (h : HasSize X s δ) (e : ι ≃ κ) : HasSize (X.reindex e) s δ := h.comap _
@@ -78,12 +76,6 @@ protected theorem finsetInf {β : Type*} {A : Finset β} {X : β → L.Sub ι} {
   induction A using Finset.cons_induction with
   | empty => simpa using of_neutral (L := L) (ι := ι) Neutral.top
   | cons a A _ ih => rw [Finset.inf_cons, Finset.sum_cons, Finset.sum_cons]; exact (h a (by simp)).inf (ih fun b m => h b (by simp [m]))
-
-protected theorem finsetSup {β : Type*} {A : Finset β} {X : β → L.Sub ι} {s δ : β → ℝ} (h : ∀ a ∈ A, HasSize (X a) (s a) (δ a)) :
-    HasSize (A.sup X) (∑ a ∈ A, s a) (∑ a ∈ A, δ a) := by
-  induction A using Finset.cons_induction with
-  | empty => simpa using of_neutral (L := L) (ι := ι) Neutral.bot
-  | cons a A _ ih => rw [Finset.sup_cons, Finset.sum_cons, Finset.sum_cons]; exact (h a (by simp)).sup (ih fun b m => h b (by simp [m]))
 
 protected theorem inter [Fintype α] {X : α → L.Sub ι} {s δ : α → ℝ} (h : ∀ a, HasSize (X a) (s a) (δ a)) :
     HasSize (inter X) (∑ a, s a) (∑ a, δ a) := by

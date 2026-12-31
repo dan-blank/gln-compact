@@ -99,36 +99,6 @@ theorem tensor_degree : ∃ α, HasClass 𝓕 (u * u') (W ⊓ W') (Y ⊓ Z) α �
   exact ⟨α, a, le, fun i => (h.approx_tensor h' l l' o o' r r' i).degree_eq a (inf_le_inf l l') fun t n p =>
     (gentle_move p _).tensor (gentle_move p _) p (On.indep_compl (h.on_moves o i t n) (h'.on_moves o' i t n))⟩
 
-theorem sum_degree (g : HasClass 𝓕 u W Y' ξ') (g' : HasClass 𝓕 u' W' Z' η') (m : Y' ≤ Y) (m' : Z' ≤ Z) (p : Lies S W Y') (p' : Lies Sᶜ W' Z') :
-    letI P := HasClass 𝓕 (u * u') (W ⊓ W')
-    ∃ α β γ δ, P (Y' ⊓ Z') α ∧ P (Y' ⊓ Z ⊔ Y ⊓ Z') β ∧ P (Y' ⊓ Z) γ ∧ P (Y ⊓ Z') δ ∧ α + β ≤ γ + δ ∧ ∀ i, 𝓕.degree i (α + β) = 𝓕.degree i (γ + δ) := by
-  have k := m.trans l
-  have k' := m'.trans l'
-  have q : Tendsto (fun n => rk (Y' n) / u n) _ _ := ((r.add h.tendsto).sub g.tendsto).congr fun n => by rw [excess_of_ge₂ (l n), excess_of_ge₂ (k n)]; ring
-  have q' : Tendsto (fun n => rk (Z' n) / u' n) _ _ := ((r'.add h'.tendsto).sub g'.tendsto).congr fun n => by rw [excess_of_ge₂ (l' n), excess_of_ge₂ (k' n)]; ring
-  obtain ⟨_, e, -, e₀⟩ := g.tensor_degree g' k k' p p' q q'
-  obtain ⟨γ, c, -, e₁⟩ := g.tensor_degree h' k l' p o' q r'
-  obtain ⟨δ, d, -, e₂⟩ := h.tensor_degree g' l k' o p' r q'
-  obtain ⟨α, β, a, b, le⟩ := c.submodular d (inf_le_inf k l') (inf_le_inf l k')
-  rw [show Y' ⊓ Z ⊓ (Y ⊓ Z') = Y' ⊓ Z' by order] at a
-  refine ⟨α, β, γ, δ, a, b, c, d, le, fun i => ?_⟩
-  have x := e₁ i ▸ g.approx_tensor h' k l' p o' q r' i
-  have y := e₂ i ▸ h.approx_tensor g' l k' o p' r q' i
-  have z := e.unique a ▸ e₀ i ▸ g.approx_tensor g' k k' p p' q q' i
-  have key (t n) (z : 0 ≤ t * 𝓕.unit n) := (gentle_move z _).sum (gentle_move z _) (gentle_move z _) (gentle_move z _) z
-    (move_mono z (((𝓕.term n).height i).emb.mono (g.field n) (h.field n) (m n))) (move_mono z (((𝓕.term n).height i).emb.mono (g'.field n) (h'.field n) (m' n)))
-    (h.on_moves o i t n) (g.on_moves p i t n) (h'.on_moves o' i t n) (g'.on_moves p' i t n)
-  rw [map_add, map_add, ← eq_sub_iff_add_eq']
-  refine Approx.degree_eq ⟨b.pos, ?_, ((x.height.add y.height).sub z.height).congr' (steep_of_pos fun t n _ _ => ?_)⟩ b (by order) fun t n z => (key t n z).1
-  · refine squeeze_zero' (steep_of_pos fun t n _ _ => by have := b.pos n; positivity) (steep_of_pos fun t n _ _ => ?_)
-      (by simpa only [add_zero] using x.short.add y.short)
-    have := b.pos n
-    dsimp only [Pi.sup_apply]
-    rw [((𝓕.term n).height i).emb.map_sup (c.field n) (d.field n), ← mul_add, ← add_div]
-    gcongr; exact dist_sup_sup ..
-  · dsimp only
-    rw [(key t n (by positivity)).2]; ring
-
 end HasClass
 end
 end Maass.Varieties.Printed.Sheaves

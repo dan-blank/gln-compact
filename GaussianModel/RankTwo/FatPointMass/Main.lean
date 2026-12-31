@@ -13,6 +13,4 @@ theorem HasClusters.hasMass (h : HasClusters S) : S.HasMass := (hasDrop h (hasTo
 
 theorem HasClusters.hasColength (h : HasClusters S) : HasColength S := (hasDrop h (hasTower S)).hasColength S.hasProducts
 
-theorem HasClusters.hasDiagonals (h : HasClusters S) : Descent.HasDiagonals S := S.hasDiagonals h.hasMass h.hasColength
-
 end RankTwoForms.Mass

@@ -145,12 +145,6 @@ theorem twist_cancel (g) : twist n * (twist n * g) = g := by rw [← mul_assoc, 
   fun t => (m.first t).congr fun i => congrArg _ (by
     rw [Crossing.twisted_h, twist_cancel, Crossing.twisted_g, density_twist_mul]; exact (m.farModel_twice i).symm)⟩
 
-theorem model_symm : m.symm.model = m.swap.model.act (twist n) := by
-  funext w l
-  exact congrArg (ulim m.𝒰) (funext fun i => (congr($(twist_inv n ▸ (m.𝕜 i).farModel_act (m.c i).h (m.c i).π (twist n) _) w l)).symm)
-
-theorem model_swap : m.swap.model = m.symm.model.act (twist n) := by rw [model_symm, FarModel.act_act, twist_mul_self, FarModel.act_one]
-
 theorem model_symm_symm : m.symm.symm.model = m.model := by
   funext w l
   simp only [Crossings.model, Crossing.twisted_g, Crossing.twisted_h, Crossing.swap_g, twist_cancel, density_twist_mul]

@@ -45,23 +45,4 @@ theorem uniform : ∃ T' : Set (GL (Fin n) 𝔸), T'.Countable ∧ T' ⊆ specia
   exact ⟨T', c, fun _ m => (Periods.mem_group.1 (sub m)).imp fun _ h => ⟨h.1.1, h.2⟩, fun 𝓖 => (h 𝓖).imp fun _ =>
     And.imp_right fun h _ _ _ _ _ M _ lin det suits l l' => h M lin det suits l l' id (fun _ => rfl) fun g _ => ⟨g, rfl⟩⟩
 
-theorem exists_homogeneous {S : Set (GL (Fin n) 𝔸)} (sub : S ⊆ special n) (s : S.Countable) {T : Set (Test (Fin n) ℝ)} (t : T.Countable)
-    {A : Set (Op (Sht (matrices L) n))} (a : A.Countable) :
-    ∃ (𝔾 : Subgroup (GL (Fin n) 𝔸)) (𝓖 : Setting L n) (V : Submodule ℚ (Test (Fin n) ℝ)) (stable : _) (M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A),
-      Countable 𝔾 ∧ S ⊆ 𝔾 ∧ 𝔾 ≤ special n ∧ Suits 𝓖 𝔾 ∧ T ⊆ V ∧ M.X.geometry.Uniform (ℕ → 𝔾) ((frank n * frank n : ℕ) + 2) := by
-  obtain ⟨S', c, sub', h⟩ := uniform L n
-  let 𝔾 := Subgroup.closure (S ∪ S')
-  have count : Countable 𝔾 := by
-    have := (s.union c).to_subtype
-    simpa only [𝔾, FreeGroup.closure_eq_range] using! (Set.countable_range (FreeGroup.lift (Subtype.val : ↥(S ∪ S') → _))).to_subtype
-  have le : 𝔾 ≤ special n := (Subgroup.closure_le _).2 (Set.union_subset sub sub')
-  have lin := le.trans special_le
-  have det (g) (m : g ∈ 𝔾) := absDet_special g (le m)
-  obtain ⟨𝓖, suits, -⟩ := exists_suits (L := L) two_le lin ∅ Set.countable_empty
-  obtain ⟨T', t', h⟩ := h 𝓖
-  obtain ⟨V, stable, l, ⟨M⟩⟩ := exists_hodgeModel two_le (ground 𝓖) lin det (fun g m => fixes_special g (le m)) suits (t.union t') a
-  obtain ⟨x, y⟩ := Set.union_subset_iff.1 (Subgroup.subset_closure (k := S ∪ S'))
-  rw [Set.union_subset_iff] at l
-  exact ⟨𝔾, 𝓖, V, stable, M, count, x, le, suits, l.1, h M lin det suits l.2 y⟩
-
 end FormsAsCovers.Blur.Bridge

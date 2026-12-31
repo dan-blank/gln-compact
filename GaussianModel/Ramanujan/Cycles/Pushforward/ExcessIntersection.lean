@@ -110,8 +110,6 @@ theorem gysin_pull (t : C.Test ρ) : f.gysin s.deg (f.pull t) = chern s.deg t :=
 theorem pull_gysin (t : D.Test ρ) : f.pull (f.gysin s.deg t) = chern (f.deg s.deg) t :=
   (map_todd _ (h.pull_twist _) _).trans (congrArg (todd _) (h.pull_push t))
 
-theorem pull_chern (g : X.G) (t : C.Test ρ) : f.pull (chern g t) = chern (f.deg g) (f.pull t) := map_chern _ (h.pull_twist g) t
-
 variable [W.Projective] [E.Smooth] (g : C.Hom E) (t : E.Test ρ)
 
 theorem pull_comp : (g.comp f).pull t = f.pull (g.pull t) := by

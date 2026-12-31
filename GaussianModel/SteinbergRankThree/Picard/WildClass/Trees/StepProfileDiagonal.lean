@@ -72,8 +72,6 @@ theorem edge_sup (a : Measurable ψ) (_ : Measurable φ) : edge F F' (ψ ⊔ φ)
 theorem on_edge (ψ) : On (F.source.sites ∪ F'.source.sites) (edge F F' ψ) := (on_iff (F.source.countable.union F'.source.countable)).2 fun _ e =>
   (edge_of_copy (F.isCopy_self fun s m => e s (.inl m)) (F'.isCopy_self fun s m => e s (.inr m)) ψ).symm
 
-theorem edge_copy (g ψ) : edge (F.copy g) (F'.copy g) ψ = perm g (edge F F' ψ) := edge_of_copy (F.isCopy g) (F'.isCopy g) ψ
-
 theorem perm_edge {g a b a' b' : Equiv.Perm Site} (h : ∀ s ∈ F.source.sites, g (a s) = a' s) (k : ∀ s ∈ F'.source.sites, g (b s) = b' s) (ψ) :
     perm g (edge (F.copy a) (F'.copy b) ψ) = edge (F.copy a') (F'.copy b') ψ := (edge_of_copy (F.isCopy_copy h) (F'.isCopy_copy k) ψ).symm
 
@@ -104,8 +102,5 @@ theorem sub_ideal : T.source.sub (T.ideal (graphWeight a b ψ)) = T.source.space
     ← sub_ideal_along T (two (T.disjoint n)) (e := ![a, b]) (by simp [Injective, Fin.forall_fin_two, n, n.symm]) (Fin.forall_fin_two.2 ⟨rfl, rfl⟩)
       ⟨_, by exact Fin.forall_fin_two.2 ⟨by simpa, by simpa⟩, h.needs l 0 1⟩]
   exact congrArg _ (congrArg _ rfl)
-
-theorem sub_graphKer : T.source.sub (T.label.graphKer a b ψ) = T.source.space ⊓ edge (T a) (T b) ψ :=
-  (T.sub_ideal_graphWeight n h fun u => by grw [l]; exact le_inf x.le y.le).symm.trans (sub_ideal T n h l x y)
 
 end SteinbergRankThree.Picard.Wild

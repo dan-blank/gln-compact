@@ -18,41 +18,6 @@ theorem IsFree.map [Module.Finite ℚ E] {x : AddChar E F} (h : IsFree K x) (com
   refine (h.leads comm v k b _ (sum_mem (t := .univ) fun (l : S) _ => Submodule.smul_mem _ (u l) (subset_span ⟨l, low l.2, rfl⟩))).trans_eq ?_
   rw [← i.rank_map]; simp only [smul_eq, map_add, map_mul, map_sum]; rfl
 
-theorem excess_le_diag {V : Set F} (fin : V.Finite) (q : 0 < Λ) : excess K Λ V ∅ ≤ excess (UltraPower K late) Λ (UltraPower.diag late '' V) ∅ := by
-  refine le_excess fun y r z l => le_of_forall_pos_le_add fun ε e => ?_
-  obtain ⟨n, V, -, rfl⟩ := fin.fin_param
-  rw [Submodule.span_empty, bot_sup_eq, ← range_comp] at l
-  obtain ⟨c, big, d⟩ := exists_relations (t := Λ * (r + ε / 2)) (l.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by gcongr; simpa)))
-  obtain ⟨y, rfl⟩ := UltraPower.mk_surjective late y
-  obtain ⟨c, rfl⟩ : ∃ a : Fin n → Fin n → ℕ → K, (Matrix.of fun i j => UltraPower.mk late (a i j)) = c := (UltraPower.mk_surjective late).comp_left.comp_left c
-  choose w d using fun b => (UltraPower.mk_surjective late).exists.1 (d b)
-  have lim b : Tendsto (fun i => ∑ a, V a * emb K F (c a b i) - y i * w b i) late (𝓝 0) := (UltraPower.mk_eq_zero late).1 <| by
-    convert sub_eq_zero.2 (d b) using 1
-    simp only [comb_apply, Matrix.of_apply, comp_apply, smul_eq, MulOpposite.unop_op, emb_mk, ← UltraPower.mk_const, ← map_mul, ← map_sum, ← map_sub]
-    exact congrArg _ (funext fun _ => by simp)
-  obtain ⟨i, big, small⟩ := (((tendsto_rk_mk late c).eventually_const_lt big).and (((UltraPower.tendsto_rank late y).add
-    (tendsto_finsetSum .univ fun b _ => (lim b).norm)).eventually_le_const (u := ‖UltraPower.mk late y‖ + ε / 2) (by simpa))).exists
-  obtain ⟨x, each, sum⟩ := exists_dvd_all .univ fun b : Option (Fin n) => b.elim (y i) fun b => ∑ a, V a * emb K F (c a b i) - y i * w b i
-  have : excess K Λ (range V) ∅ ≤ r + ε / 2 + ‖x‖ := excess_le (by positivity) <|
-    (Rk_le_of_relations fun b => by simpa using (each (some b) (by simp)).add ((each none (by simp)).mul_right (w b i))).trans (ENNReal.ofReal_le_ofReal (sub_le_comm.1 big.le))
-  simp only [Fintype.sum_option, Option.elim] at sum
-  linarith
-
-theorem excess_le_lim {V : Set F} (fin : V.Finite) (q : 0 < Λ) (h : F →ₒ F') (onto : Surjective h) :
-    excess K Λ V ∅ ≤ @excess (UltraPower K late) (UltraPower F' late) _ _ ⟨UltraPower.map late (h.comp (emb K F))⟩ Λ (UltraPower.diag late '' (h '' V)) ∅ := by
-  let _ : Consts K F' := ⟨h.comp (emb K F)⟩
-  obtain ⟨i, e⟩ := exists_lift h (.id F') fun _ => onto _
-  replace e s : i (h s) = s := h.injective (e _)
-  exact le_trans (by simpa [image_image, e] using excess_image_le (Λ := Λ) (.id K) i.toRingHom (fun _ => e _) (h '' V) ∅) (excess_le_diag (fin.image h) q)
-
-theorem exists_isPoints {I : Type} {U : Ultrafilter I} {p : I → F → K} (pts : IsPoints U p) (h : F →ₒ F') (onto : Surjective h) :
-    ∃ q : I → F' → K, @IsPoints K F' _ _ ⟨h.comp (emb K F)⟩ I U q ∧ ∀ ω s, q ω (h s) = p ω s := by
-  let _ : Consts K F' := ⟨h.comp (emb K F)⟩
-  obtain ⟨i, e⟩ := exists_lift h (.id F') fun _ => onto _
-  replace e s : i (h s) = s := h.injective (e _)
-  exact ⟨fun ω s => p ω (i s), ⟨fun a => by simpa only [show i (emb K F' a) = _ from e (emb K F a)] using pts.const a, fun _ _ => by simpa only [map_add] using pts.add _ _,
-    fun _ _ => by simpa only [map_mul] using pts.mul _ _, fun _ _ => by simpa only [map_smul] using pts.smul _ _, fun _ => pts.lies _⟩, by simp [e]⟩
-
 variable {X : Pads K E} {Q : Val E → ℝ}
 
 omit [Module ℚ E'] [Consts K F] in

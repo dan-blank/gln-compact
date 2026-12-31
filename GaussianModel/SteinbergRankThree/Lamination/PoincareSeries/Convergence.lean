@@ -58,9 +58,6 @@ theorem decays_of_le (b : L.Le φ τ) (d : j.Decays τ) : L.Decays j φ := by
 
 theorem Decays.hasSum (h : L.Decays j φ) : HasSum (fun γ : Γ => L.act j γ φ) (L.series j φ) := Summable.hasSum h
 
-theorem Decays.hasSeries (h : L.Decays j φ) : L.HasSeries j φ (L.series j φ) := fun z =>
-  h.hasSum.map (AddMonoidHom.mk' (fun s : L.Fun => s z) fun _ _ => rfl) (Jets.continuous_eval z)
-
 theorem Decays.add (h : L.Decays j φ) (k : L.Decays j ψ) : L.Decays j (φ + ψ) := by simpa [Decays] using Summable.add h k
 
 theorem Decays.smul (h : L.Decays j φ) (a : (Bop K)ᵐᵒᵖ) : L.Decays j (a • φ) := by simpa [Decays] using Summable.const_smul a h

@@ -36,7 +36,6 @@ theorem EntryIdempotentsMem.mono (h : m.EntryIdempotentsMem S) (s : S ⊆ S') : 
 theorem EntryIdempotentsMem.one_mem (h : m.EntryIdempotentsMem S) : 1 ∈ S := (h default default).one_mem
 theorem EntryIdempotentsMem.inv (h : m.EntryIdempotentsMem S) : m⁻¹.EntryIdempotentsMem S := fun a b => (h b a).inv
 theorem EntryIdempotentsMem.push (h : m.EntryIdempotentsMem S) (π : G →ₜ* H) : (m.push π).EntryIdempotentsMem S := fun a b => (h a b).map (m := (map_continuous π).measurable)
-theorem EntryIdempotentsMem.reframe (h : m.EntryIdempotentsMem S) (f f') : (m.reframe f f').EntryIdempotentsMem S := in_of_apart fun _ _ e => by simpa [e] using h _ _
 theorem in_one (h : 1 ∈ A) : (1 : Link R G).EntryIdempotentsMem A := fun _ _ => in_const A.zero_mem h _
 
 theorem in_prod {n : Link R H} (cl : IsClosed (A : Set R)) (h : m.EntryIdempotentsMem S) (k : n.EntryIdempotentsMem S') (p : ∀ x ∈ S, ∀ y ∈ S', x * y ∈ A) : (m.prod n).EntryIdempotentsMem A :=
@@ -98,16 +97,12 @@ theorem Poles.nonneg (h : m.Poles D) : 0 ≤ D := (h default default).nonneg
 theorem Poles.mono (h : m.Poles D) (l : D ≤ D') : m.Poles D' := fun a b => (h a b).mono l
 theorem Poles.inv (h : m.Poles D) : m⁻¹.Poles D := EntryIdempotentsMem.inv h
 theorem Poles.push (h : m.Poles D) (π : G →ₜ* H) : (m.push π).Poles D := EntryIdempotentsMem.push h π
-theorem Poles.reframe (h : m.Poles D) (f f') : (m.reframe f f').Poles D := EntryIdempotentsMem.reframe h f f'
 theorem Poles.prod (h : m.Poles D) (k : m'.Poles D') : (m.prod m').Poles (D + D') := in_prod (isClosed_val _) h k fun _ p _ q => Val.mul_le p q
 theorem Poles.mul (h : l.Poles D) (k : m.Poles D') : (l * m).Poles (D + D') := Link.in_mul (isClosed_val _) h k fun _ p _ q => Val.mul_le p q
 theorem Comp.poles (c : Comp l m n) (h : l.Poles D) (k : m.Poles D') : n.Poles (D + D') := c.eq ▸ h.mul k
 theorem poles_one : (1 : Link (Ser F) G).Poles 0 := fun _ _ => poles_const _
 theorem poles_C (m : Link F G) : (m.image C).Poles 0 := fun _ _ => Label.poles_C _
 theorem poles_zero_iff : m.Poles 0 ↔ ∀ a b B, m a b B ∈ Val 0 := by simp [Poles, Label.poles_zero_iff]
-
-theorem poles_ratio {u v : Frame →[Sym] Label (Ser F) G} (h : ∀ a, (u a).Poles D) (k : ∀ a, (v a).Poles D') : (ratio u v).Poles (D + D') :=
-  in_of_apart fun a b e => ratio_apply (u := u) e ▸ (h a).mul (k b).inv
 
 theorem poles_image_iff (h : Scales φ r) : (m.image φ).Poles D ↔ m.Poles (D / r) := by simp [Poles, Label.poles_image_iff h]
 @[simp] theorem poles_map_iff {φ : F →ₒ F'} : (m.image (Ser.map φ)).Poles D ↔ m.Poles D := by simp [Poles]
@@ -130,7 +125,6 @@ theorem Poles.val (h : Y.Poles D) (a b B) : Y a b B ∈ Val (-D) := h a b B
 theorem Poles.nonneg (h : Y.Poles D) : 0 ≤ D := h.link.nonneg
 theorem Poles.mono (h : Y.Poles D) (l : D ≤ D') : Y.Poles D' := h.link.mono l
 theorem Poles.push (h : Y.Poles D) (π : G →ₜ* H) : (Y.push π).Poles D := h.link.push π
-theorem Poles.reframe (h : Y.Poles D) (f) : (Y.reframe f).Poles D := h.link.reframe f f
 theorem Poles.prod (h : Y.Poles D) (k : Z.Poles D') : (Y.prod Z).Poles (D + D') := h.link.prod k
 theorem Poles.image (h : Y.Poles D) (k : Scales φ r) : (Y.image φ).Poles (r * D) := h.link.image k
 theorem Poles.map (h : Y.Poles D) (φ : F →ₒ F') : (Y.image (Ser.map φ)).Poles D := h.link.map φ
@@ -146,7 +140,6 @@ theorem poles_image_iff (h : Scales φ r) : (Y.image φ).Poles D ↔ Y.Poles (D 
 theorem Meromorphic.series (h : Y.Meromorphic) (a b B) : Y a b B ∈ series F := Link.Meromorphic.series h a b B
 theorem Meromorphic.exists_nat (h : Y.Meromorphic) : ∃ n : ℕ, Y.Poles n := let ⟨D, h⟩ := h; ⟨_, h.mono (Nat.le_ceil D)⟩
 theorem Meromorphic.push (h : Y.Meromorphic) (π : G →ₜ* H) : (Y.push π).Meromorphic := h.imp fun _ h => h.push π
-theorem Meromorphic.reframe (h : Y.Meromorphic) (f) : (Y.reframe f).Meromorphic := h.imp fun _ h => h.reframe f
 theorem Meromorphic.prod : Y.Meromorphic → Z.Meromorphic → (Y.prod Z).Meromorphic := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, h.prod k⟩
 @[simp] theorem meromorphic_one : (1 : Cover (Ser F) G).Meromorphic := ⟨_, poles_one⟩
 @[simp] theorem meromorphic_C (Y : Cover F G) : (Y.image C).Meromorphic := ⟨_, poles_C Y⟩

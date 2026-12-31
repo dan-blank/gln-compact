@@ -67,31 +67,6 @@ variable [OpField F] [NeZero d] [NeZero n] [Consts Y.C F] [Serves Y.C F] {𝕊 :
   (lean : Λ.inner.IsLean 𝓑)
 include c lean
 
-theorem mem_degrees {p : V.inner.Poles N.splits} (poles : ∀ {u y}, (Λ.inner.allPoles N.splits).Mem u y → IsUnit y.1 → (∃ m : ℕ, X.Effective ↑(T.deg (m, m) - u)) → p.Mem u y)
-    (on : Robustness.Link.Wide.OnBase 𝓑 Z) (cZ : Cvx Z.1) {k : ℕ} (le : Z.1 ≤ k • a.Θ.Φ.1) : Z ∈ (p.under (.root Y)).degrees := by
-  obtain ⟨y, ⟨unit, mem⟩, pole⟩ := Sites.exists_root c lean on cZ .zero
-  rw [zero_add] at mem pole
-  obtain ⟨r, eff⟩ := a.suit.base
-  have many (k : ℕ) : X.Effective (k • (r • T.deg 1 - a.Θ.Φ).1) := by induction k with | zero => exact .of_nonneg (by simp) | succ k x => rw [succ_nsmul]; exact x.add eff
-  refine ⟨y, mem, _, poles pole ((unit.map (rooted Y)).map (Subring.subtype _)) ⟨k * r, (many k).mono ?_⟩, rfl⟩
-  rw [show ((↑(k * r), ↑(k * r)) : ℝ × ℝ) = k • r • 1 by simp [Prod.ext_iff], map_nsmul, map_nsmul]
-  exact (smul_sub ..).trans_le (sub_le_sub_left le _)
-
-theorem hasBase {g : Deg H} (cv : Cvx g.1) {𝓩 : Set (Deg H)} {k : ℕ} (each : ∀ Z ∈ 𝓩, Robustness.Link.Wide.OnBase 𝓑 Z ∧ Cvx Z.1 ∧ 0 ≤ Z.1 ∧ Z.1 ≤ k • a.Θ.Φ.1) :
-    ((Λ.inner.under (.root Y)).twist cv).HasBase N.splits (j.comp (CompatibleModelChange.root Y).j) 𝓩 := by
-  have suit := a.suit.suits Λ.regular c a.pole
-  obtain ⟨sound, _, s⟩ := Inner.IsReady.twist_both suit cv
-  obtain ⟨π, same⟩ : ∃ π : (Λ.inner.twist cv).Poles N.splits, π.Mem = (Λ.inner.allPoles N.splits).Mem := letI p := Λ.inner.allPoles N.splits
-    ⟨⟨p.Mem, p.one, p.mul, p.isConvex, p.sec, fun {a u _} k l => by have := p.inv (a := a + g) k (l.add cv); rw [add_right_comm] at this; exact this⟩, rfl⟩
-  replace sound := sound (f := j) ⟨Λ.bed.big, Λ.bed.thick, Λ.based, 1, zero_le_one, fun a k => by
-    rw [one_mul, Inner.length, Sites.rk_one Λ.R k]; exact (Nat.cast_le.2 (Λ.bed.few k)).trans (Nat.ceil_lt_add_one (Mx.rk_nonneg _)).le⟩
-  refine ⟨Y, Λ.inner.twist cv, _, _, _, rooted Y a.Θ.y, π, _, { s with pole := same ▸ suit.pole, unit := same ▸ suit.unit, rest := same ▸ suit.rest },
-    (sound.source N.splits).under (.root Y) sound.based.mem, fun _ => congrArg Mx.rk (Λ.inner.under_one _), fun b v p q => ?_, fun x z => ?_, k, fun Z i => ⟨fun x z => ?_, (each Z i).2.2⟩⟩
-  · exact (Inner.rk_mono Λ.regular (a := b + g) (p.add cv) q).trans (congrArg Λ.inner.length (add_right_comm ..)).le
-  · obtain ⟨_, -, rest⟩ := a.suit.rest ⟨c⟩ x z
-    rw [same, ← sub_add_cancel a.Θ.Φ a.Θ.z, smul_add]; exact ⟨_, Inner.Poles.mul _ rest ((a.suit.unit.1.smul z).mem c)⟩
-  exact same ▸ Sites.exists_pole c Λ.R lean ((each Z i).1.smul z) (Limit.Divisors.smul_mem z (each Z i).2.1)
-
 theorem kills {Ω} (fading : Generic.HasNarrowDenominators X a.Θ.z.1 Ω) (large : ∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) (on : Robustness.Link.Wide.OnBase 𝓑 Z) (cZ : Cvx Z.1) {g : Deg H} (dom : Cvx (Z + g).1) (pos : 0 ≤ g.1)
     {l : ℝ} (le : ∀ p ∈ Ω, (a.Θ.β * (m + 1) : ℕ) * a.Θ.W.1 p ≤ g.1 p + l * a.Θ.z.1 p) ⦃b e : Deg H⦄ (p : Cvx b.1) (q : Cvx e.1) (t) (mem : t ∈ X.self.all.sec ↑(e - b - g)) :
     (Λ.inner.under (.root Y)).on c m b e (fun _ => t) = 0 :=

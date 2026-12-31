@@ -97,10 +97,6 @@ theorem lower_eq (x : Cvx (D - g.h - (c.T / 4) • g.u)) (y : Cvx (c.K • g.p -
 variable (w : Window g c.T)
 include w
 
-theorem closed_lower (D) : Rk.Closed ((S.lower j).row D) := fun Z z => le_inf (Rk.closed_closure _ (bot_unique ((Rk.anti_right inf_le_left).trans z.le))) <|
-  le_iInf₂ fun s k => ((S.side j).shows.closed (ample_of g.ample c.quarter (w.cvx (g.cp.smul (add_nonneg c.K0 zero_le_one))) Y')).comap _
-    (bot_unique ((Rk.anti_right (inf_le_right.trans (iInf₂_le s k))).trans z.le))
-
 theorem upper_le {z : Deg H} (m : z.1 ∈ 𝒵) (pos : 0 ≤ z.1) (small : In 1 g.p z) (D) : S.upper.row D ≤ (S.lower j).row (D + z) := fun v h => by
   refine ⟨S.upper.mono (le_add_of_nonneg_right pos) h, (S.mem_annihilated j).2 fun s k => ?_⟩
   have K0 := c.K0

@@ -67,9 +67,6 @@ theorem exists_volume : ∃ C ≥ (0 : ℝ), ∀ x : Cls P, Nef (SizeLE · 1) x 
 variable (P) in
 def top : ℝ := (exists_volume P).choose
 
-variable (P) in
-theorem top_nonneg : 0 ≤ top P := (exists_volume P).choose_spec.1
-
 def ConvexProductsLe (y : Cls P) (b : ℝ) : Prop := ∀ x, Nef (SizeLE · 1) x → ‖deg (y * x)‖ ≤ b
 
 theorem le_cl (d : IsDivisor D) (s : SizeLE D ε) : ConvexProductsLe (cl D) (top P * ε) := fun x h => (h.norm_le d (.const_mul .majorant ε) s).trans <| by
@@ -141,8 +138,6 @@ theorem divisor : DominatedSizeLE u M → IsDivisor u | ⟨_, H, _, d⟩ => ⟨H
 theorem dom_mono (l : M ≤ K) : DominatedSizeLE u M → DominatedSizeLE u K | ⟨s, H, t, d⟩ => ⟨s.mono l, H, t.mono l, d⟩
 
 theorem dom_mul (z : 0 ≤ a) : DominatedSizeLE u M → DominatedSizeLE (fun p => a * u p) (a * M) | ⟨s, _, t, d⟩ => ⟨s.const_mul z, _, t.const_mul z, d.const_mul z⟩
-
-theorem dom_neg : DominatedSizeLE u M → DominatedSizeLE (fun p => -u p) M | ⟨s, H, t, d⟩ => ⟨s.neg, H, t, d.neg⟩
 
 theorem domLE_max_sub_mul_majorant (z : 0 ≤ ε) : DominatedSizeLE u M → DominatedSizeLE (fun p => max (u p - ε * majorant p) 0) (3 * (M + ε))
   | ⟨s, _, t, d⟩ =>

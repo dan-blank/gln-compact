@@ -92,13 +92,6 @@ theorem scheme_adeles : G.scheme 𝔸[E] = G.points 𝔸[E] := by
 
 instance : G.Generates 𝔸[E] := ⟨G.scheme_adeles⟩
 
-theorem mem_points_adeles {g} : g ∈ G.points 𝔸[E] ↔
-    GeneralLinearGroup.map arch g ∈ G.points _ ∧ ∀ v, GeneralLinearGroup.map (evAt v) g ∈ G.points _ := by
-  refine ⟨fun m => ⟨G.map_mem_points _ m, fun _ => G.map_mem_points _ m⟩, fun h => G.scheme_adeles.le (G.mem_scheme.2 fun P m => ?_)⟩
-  have {S : Type} [CommRing S] (f : 𝔸[E] →+* S) (h : GeneralLinearGroup.map f g ∈ G.points S) : f (ev g.1 P) = f 0 := by
-    rw [map_ev, ← coe_map, G.mem_scheme.1 (G.points_le_scheme h) P m, map_zero]
-  exact Adele.ext (this _ h.1) fun v => this _ (h.2 v)
-
 theorem mem_rational {g} : g ∈ G.rational E ↔ ∀ a b, g.1 a b ∈ (algebraMap E 𝔸[E]).range :=
   G.mem_map_points _ (AdeleRing.algebraMap_injective (𝓞 E) E) g.2
 
@@ -150,15 +143,6 @@ theorem dense_component : Dense (G.component v '' G.rational E) := fun g => by
   have key (α c) : G.x α c ∈ H.topologicalClosure := (v.denseRange_algebraMap E).induction_on c (isClosed_closure.preimage (G.continuous_x α)) fun a =>
     subset_closure ⟨_, ⟨G.mapPoints (algebraMap E _) ⟨_, G.x_mem α a⟩, ⟨_, G.x_mem α a, rfl⟩, rfl⟩, by simp [component, map_x]⟩
   exact closure_subtype.2 (G.points_le (fun _ c => ⟨key _ c, key _ c⟩) g.2)
-
-theorem place_smul_eq {x} {ω : G.Space E} : G.place v x • ω = ω ↔ x = 1 := by
-  refine ⟨fun e => ?_, by simp +contextual⟩
-  induction ω using QuotientGroup.induction_on with | _ g
-  obtain ⟨γ, -, e⟩ := QuotientGroup.eq.1 e.symm
-  obtain rfl : γ = 1 := map_injective' (f := arch.comp (algebraMap E 𝔸[E])) (RingHom.injective _) <|
-    (congrArg (GeneralLinearGroup.map arch) e).trans (by simp [coe_place])
-  have : g⁻¹ * (G.place v x * g) = 1 := Subtype.ext (e.symm.trans (map_one _))
-  simpa [inv_mul_eq_one] using congr(G.component v $this)
 
 end Chevalley
 end ArthurParameters

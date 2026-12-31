@@ -53,11 +53,6 @@ theorem source_likeAt (l : S.frames ⊆ F.frames) (r : ∀ a, F.Rational (x a))
   replace m i := l (m i)
   exact ⟨_, fun i => F'.subset (f.mem (m i)), b ▸ (Mirror.of_hom f r k m d).symm (by simpa only [f.sites_eq (m _)])⟩
 
-theorem target_like (l : S'.frames ⊆ f.frame '' F.frames) : S'.Like S := f.target_likeAt b n l (·.elim) (·.elim)
-
-include f in
-theorem source_like (l : S.frames ⊆ F.frames) : S.Like S' := f.source_likeAt b n l (·.elim) (·.elim)
-
 end Ground.Hom
 
 section
@@ -69,16 +64,10 @@ theorem Ext.target_likeAt (l : S'.frames ⊆ e.frame '' S.frames) (x : A → P) 
 theorem Ext.source_likeAt (x : A → P) : S.LikeAt S' x (e.pt ∘ x) :=
   (e.toHom S.ground).source_likeAt e.bound_eq e.nhd_eq le_rfl (fun _ _ _ _ => trivial) fun _ _ m _ => (e.K_eq m ..).symm
 
-theorem Ext.target_like (l : S'.frames ⊆ e.frame '' S.frames) : S'.Like S := (e.target_likeAt l id).like
-theorem Ext.source_like (e : S.Ext S') : S.Like S' := (e.source_likeAt id).like
-
 variable (S)
 
 theorem full_likeAt (x : A → P) : S.full.LikeAt S x x :=
   ⟨rfl, rfl, fun _ m d => (S.exists_originals m d Set.countable_empty (by simp)).imp fun _ => .imp_right .of_copies⟩
-
-theorem full_like : S.full.Like S := S.full_likeAt _
-theorem like_full : S.Like S.full := (Ext.ofFull S).source_like
 
 end
 

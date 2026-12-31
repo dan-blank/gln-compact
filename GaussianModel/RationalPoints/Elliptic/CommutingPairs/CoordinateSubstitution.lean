@@ -175,9 +175,6 @@ theorem one_mem_of_monomials [Fintype (Idx X)] {I : Ideal A} (h : ∀ a : Idx X 
   obtain ⟨j, -, o⟩ := Ideal.IsPrime.prod_mem_iff.1 (e ▸ l (h a (by simpa using IsForm.prod (s := .univ) fun j _ => f j)))
   exact n j (m.isPrime.mem_of_pow_mem _ o)
 
-theorem one_mem {I : Ideal A} (h : ∀ f, IsForm d f → c.ev d f ∈ I) : 1 ∈ I :=
-  have := Fintype.ofFinite (Idx X); c.one_mem_of_monomials fun _ => h _
-
 theorem one_mem_of_charts {I : Ideal A} {N} (h : ∀ a, c.ev (uniform X N) (fun p => chart a p ^ N) ∈ I) : 1 ∈ I :=
   have := Fintype.ofFinite (Idx X); c.one_mem_of_monomials (d := uniform X N) fun a _ => by simpa [chart_eq, Finset.prod_pow] using h a
 

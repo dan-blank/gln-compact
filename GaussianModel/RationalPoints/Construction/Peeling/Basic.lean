@@ -121,9 +121,6 @@ theorem between (p : D.ApproxSlopeBoundPrice Y δ K) (q : D.ApproxSlopeBoundPric
   linear_combination a + b + c + i + j + D.super x p.mem + D.le_h0 p.mem q.mem (D.inf u q.mem) (le_inf le_sup_right l) inf_le_right s -
     s * e - s * rk_sup_add_inf X Y
 
-theorem h0_neg (p : D.ApproxSlopeBoundPrice Y 0 K) (y : D.C Y') (l : Y ≤ Y') (k : s ≤ -K) : D.h0 Y Y' s ≤ 0 := D.h0_le p.mem y l fun X x a _ => by
-  have := p.le x; rw [dist_comm, dist_of_le a] at this; nlinarith [rk_mono a]
-
 theorem h0_pos (p : D.ApproxSlopeBoundPrice Y' 0 K) (y : D.C Y) (l : Y ≤ Y') (k : K ≤ s) : D.h0 Y Y' s ≤ D.d Y' - D.d Y + s * (rk Y' - rk Y) :=
   D.h0_le y p.mem l fun X x _ a => by have := p.le x; rw [dist_of_le a] at this; nlinarith [rk_mono a]
 

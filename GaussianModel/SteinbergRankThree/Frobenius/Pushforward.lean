@@ -19,9 +19,6 @@ def push : Sys F →* Sys F' where
 
 @[simp] theorem push_sys (N A : F.Sub Unit) : push σ (sys N A) = sys (σ N) (σ A) := sys_image σ N A
 
-theorem push_push (τ : SitedFieldEmbedding F' F'') (X : Sys F) : push τ (push σ X) = push (τ.comp σ) X := by
-  obtain ⟨N, A, rfl⟩ := X.exists_rep; simp
-
 @[simp] theorem push_id (X : Sys F) : push (.id F) X = X := by obtain ⟨N, A, rfl⟩ := X.exists_rep; simp
 
 end

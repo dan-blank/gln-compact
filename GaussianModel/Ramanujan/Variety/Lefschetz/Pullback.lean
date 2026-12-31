@@ -91,9 +91,6 @@ theorem resFormal_approx (F : X.formal M I) (n : ℕ) : ∀ᶠ n' in atTop, ∀ 
 
 variable [X.Homog I]
 
-theorem resFormal_bijective (h : X.zeros J = X.zeros I) : Function.Bijective (X.resFormal M h.le) :=
-  Function.bijective_iff_has_inverse.2 ⟨X.resFormal M h.ge, fun _ => by simp, fun _ => by simp⟩
-
 theorem Mod.resFormal_mem {M : X.Mod} {g : X.G} {F : X.formal M I} (hF : F ∈ M.formalDeg I g) : X.resFormal M h F ∈ M.formalDeg J g :=
   (Map.id X).formal_mem _ _ (fun _ _ h => h) hF
 

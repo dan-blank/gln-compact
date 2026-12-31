@@ -5,12 +5,6 @@ open Finset CategoryTheory Filter
 
 variable {k : Type} [CommRing k] {X : Variety k} {M N P : X.Mod} {g h : X.G} {D : ℕ} {f : M ⟶ N} {f' : N ⟶ P}
 
-theorem deep₁ (E : X.ShortExact f.hom f'.hom) (hN : N.Deep (D + 1) h g) (hP : P.Deep D h g) : M.Deep (D + 1) h g
-  | 0, l, n => E.bot₀ (hN 0 l n)
-  | i + 1, l, n => E.bot₁ (hP i (by omega) n) (hN _ l n)
-
-theorem deep₂ (E : X.ShortExact f.hom f'.hom) (hM : M.Deep D h g) (hP : P.Deep D h g) : N.Deep D h g := fun i l n => E.bot₂ (hM i l n) (hP i l n)
-
 theorem deep₃ (E : X.ShortExact f.hom f'.hom) (hM : M.Deep (D + 1) h g) (hN : N.Deep D h g) : P.Deep D h g :=
   fun i l n => E.bot₃ (hN i l n) (hM _ (by omega) n)
 

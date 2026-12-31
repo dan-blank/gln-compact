@@ -39,18 +39,9 @@ theorem sum (s : Finset I) {a : I → ℝ} {f : I → Ω → ℝ} (h : ∀ i, Me
   | empty => exact ⟨0, by simp⟩
   | cons i s _ ih => simpa using (h i).add ih
 
-theorem expect [Fintype I] [Nonempty I] {f : I → Ω → ℝ} (h : ∀ i, MeanLE μ a (f i)) : MeanLE μ a fun ω => 𝔼 i, f i ω := by
-  simpa [Fintype.expect_eq_sum_div_card] using (sum .univ h).div (Fintype.card I).cast_nonneg
-
 theorem integral_le (h : MeanLE μ a f) (i : Integrable f μ) : ∫ ω, f ω ∂μ ≤ a := let ⟨_, j, x, h⟩ := h; (integral_mono_ae i j h).trans x
 
 end MeanLE
-
-theorem integrable_expect [Fintype I] {f : I → Ω → ℝ} (h : ∀ i, Integrable (f i) μ) : Integrable (fun ω => 𝔼 i, f i ω) μ := by
-  simpa only [Fintype.expect_eq_sum_div_card] using (integrable_finsetSum .univ fun i _ => h i).div_const _
-
-theorem integral_expect [Fintype I] {f : I → Ω → ℝ} (h : ∀ i, Integrable (f i) μ) : ∫ ω, 𝔼 i, f i ω ∂μ = 𝔼 i, ∫ ω, f i ω ∂μ := by
-  simp only [Fintype.expect_eq_sum_div_card, integral_div, integral_finsetSum _ fun i _ => h i]
 
 theorem expect_mul_right [Fintype I] [Group I] (f : I → ℝ) (x : I) : 𝔼 g, f (g * x) = 𝔼 g, f g :=
   Fintype.expect_equiv (.mulRight x) _ _ fun _ => rfl
@@ -77,14 +68,6 @@ theorem integral_window (i : Integrable f (window D ℓ P)) :
     ∫ ω, f ω ∂window D ℓ P = ∑ p ∈ primesIn ℓ P, log p / p * ∫ v, f (p, v) ∂placesOver D p := by
   rw [window_eq_loads] at i ⊢
   rw [integral_loads (weights_nonneg _ _) support_weights.le i]; exact Finset.sum_congr rfl fun p h => by rw [weights_of_mem h]
-
-theorem integral_split (i : ∀ ℓ P, Integrable f (window D ℓ P)) (p : 0 ≤ ℓ) (P) (n : ℕ) :
-    ∫ ω, f ω ∂window D (n * ℓ) P = ∑ k ∈ .range n, ∫ ω, f ω ∂window D ℓ (P + k * ℓ) := by
-  induction n with
-  | zero => simp [integral_window (i ..), show primesIn 0 P = ∅ by ext; simp]
-  | succ n ih =>
-    rw [Finset.sum_range_succ, ← ih, ← integral_add_measure (i ..) (i ..)]
-    simp only [window_eq_loads, Nat.cast_succ, add_one_mul, weights_add (mul_nonneg n.cast_nonneg p) p, loads_add (weights_nonneg _ _) (weights_nonneg _ _)]
 
 theorem ae_lies : ∀ᵐ ω ∂window D ℓ P, LiesOver D ω.1 ω.2 := ae_window fun p _ => ae_liesOver D p
 
@@ -140,49 +123,14 @@ theorem mean_remote (pos : 0 < h) (ξ ℓ) {ε} (e : 0 < ε) : ∀ᶠ P in atTop
 
 end
 
-theorem meas_eval [Locals L] {I : Type*} {a : PrimePlace L → ℝ} {R : ∀ ω : PrimePlace L, I → (Loc ω.2 (a ω)).Sub Unit}
-    (h : ∀ i, Meas Prod.snd a (R · i)) (t : Term I) : Meas Prod.snd a fun ω => t.eval (R ω) := by
-  induction t with
-  | leaf i => exact h i
-  | sup s t a b => exact Families.sup _ a b
-  | inf s t a b => exact Families.inf _ a b
-
-theorem integrable_rk [Locals L] {R : ∀ ω : PrimePlace L, (Loc ω.2 (D.thick h ξ ω)).Sub Unit} (m : Meas Prod.snd (D.thick h ξ) R) (p : 0 < h) :
-    Integrable (fun ω => rk (R ω)) (window D ℓ P) := Meas.integrable_rk m measurable_snd (by fun_prop) (ae_lies.mono fun _ o => thick_pos o p _)
-
 namespace Strips
 variable {G : Type} [Group G] [Fintype G] (A : Strips D G)
-
-omit [Fintype G] in
-theorem measurableSet_F (U : Set G) : MeasurableSet (A.F ⁻¹' U) :=
-  measurableSet_setOfPred.2 (A.marks.measurable (fun g _ => g ∈ U) fun _ => measurable_const)
-
-theorem eventually_colour (p : 0 < ℓ) (g) : ∀ᶠ P in atTop, ℓ / Fintype.card G / 2 ≤ (window D ℓ P).real (A.F ⁻¹' {g}) := by
-  have o := A.isOpenProfile A.t ℓ g zero_le_one
-  obtain ⟨φ, k, m, -⟩ := o.exists_within (ε := ℓ / Fintype.card G / 2) (by positivity)
-  rw [A.mass_eq _ _ _ p.le, one_mul, sub_half] at m
-  filter_upwards [(A.C.equidistributed φ k.continuous k.isOpen.compact).eventually_const_le m, Integers.eventually_primesIn A.C.eventually_good ℓ] with P l good
-  have i := (integrable_const (μ := window D ℓ P) (1 : ℝ)).indicator (A.measurableSet_F {g})
-  rw [← integral_indicator_one (A.measurableSet_F _), integral_window (by exact i)]
-  rw [tsum_eq_sum (s := primesIn ℓ P) fun q n => ?_] at l
-  · refine l.trans (Finset.sum_le_sum fun q hq => mul_le_mul_of_nonneg_left (integral_mono_of_nonneg (.of_forall fun _ => k.isOpen.nonneg _)
-      ((integrable_const 1).indicator (measurable_prodMk_left (A.measurableSet_F {g}))) ((A.col_frob (good q hq)).mono fun v e => ?_)) (weight_pos q).le)
-    classical
-    refine (k.le o _).trans ?_
-    simp only [strip, constIndicatorProfile, indicator_apply]; split_ifs <;> simp_all
-  · suffices ∀ v, φ (A.Z.real (-P) * A.C.frob (q, v)) = 0 by simp [this]
-    refine fun v => le_antisymm ((k.le o _).trans (not_lt.1 fun m => n ?_)) (k.isOpen.nonneg _)
-    replace m := mem_of_constIndicatorProfile_pos m
-    simp [A.C.pos_frob] at m ⊢; constructor <;> linarith [m.1.1, m.1.2]
 
 variable {A} {w : ℕ} {ω : PrimePlace L} {a d ξ' ℓ' h' : ℝ}
 
 variable (A) in
 structure Fine (ω : PrimePlace L) : Prop extends LiesOver D ω.1 ω.2 where
   crosses : A.Crosses ω
-
-theorem ae_fine (g : p ∈ A.C.good) : ∀ᵐ v ∂placesOver D p, A.Fine (p, v) := by
-  filter_upwards [ae_liesOver D p, A.crosses g] with v a b using ⟨a, b⟩
 
 omit [Fintype G] in
 theorem Fine.iterate [Locals L] (o : A.Fine ω) (f : Fits w ℓ h) (p : 0 < d) (l : 2 * d < h) (ξ g) (k : ℕ) :

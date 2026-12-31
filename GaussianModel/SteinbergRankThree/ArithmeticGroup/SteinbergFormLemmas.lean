@@ -105,9 +105,6 @@ theorem isOpen_iwahoriAt : IsOpen (iwahoriAt p : Set (GL (Fin 3) ℚ_[p])) := by
   have c : Continuous (turn p) := (continuous_const.mul continuous_id).mul continuous_const
   rw [iwahoriAt_eq]; exact isOpen_maximalAt.inter ((isOpen_maximalAt.inter (isOpen_maximalAt.preimage c)).preimage c)
 
-theorem isCompact_iwahoriAt : IsCompact (iwahoriAt p : Set (GL (Fin 3) ℚ_[p])) :=
-  isCompact_maximalAt.of_isClosed_subset (Subgroup.isClosed_of_isOpen _ isOpen_iwahoriAt) iwahoriAt_le
-
 theorem conj_rotationAt_mem : (rotationAt p)⁻¹ * k * rotationAt p ∈ iwahoriAt p ↔ k ∈ iwahoriAt p := by
   have e : turn p (turn p (turn p k)) = k := calc
     _ = (rotationAt p ^ 3)⁻¹ * (k * rotationAt p ^ 3) := by simp [turn, pow_succ, mul_assoc]

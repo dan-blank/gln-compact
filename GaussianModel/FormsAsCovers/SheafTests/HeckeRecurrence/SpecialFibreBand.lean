@@ -56,11 +56,6 @@ theorem tsum_link_mem {I : Set ℝ} (c : Convex ℝ I) (m : ∀ s, τ s ≠ 0 �
   obtain rfl | rfl : j = i ∨ j = i + 1 := by norm_cast at this; omega
   all_goals simp
 
-theorem le_tsum_link (p : 0 ≤ z) : min (exp (σ - ℓ / 2) * z) z' ≤ ∑' t, τ t * link ℓ σ t :=
-  Set.mem_Ici.1 <| tsum_link_mem l h (convex_Ici _) fun s o b => by
-    grw [Set.mem_Ici, ← h.le o, b, min_mul_of_nonneg _ _ (exp_nonneg s)]
-    simp [exp_neg, mul_comm _ (exp s)]
-
 theorem tsum_link_eq (p : 0 ≤ z) (lt : z' < exp (σ - ℓ / 2) * z) : ∑' t, τ t * link ℓ σ t = z' :=
   Set.mem_singleton_iff.1 <| tsum_link_mem l h (convex_singleton _) fun s o b => by
     grw [b, ← inv_mul_lt_iff₀ (exp_pos s), ← exp_neg] at lt

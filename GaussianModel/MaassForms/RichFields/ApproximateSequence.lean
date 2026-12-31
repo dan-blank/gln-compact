@@ -84,12 +84,6 @@ theorem ge_of_tendsto [l.NeBot] (k : ∀ δ > 0, ∀ᶠ t in l, P (X t) ∧ e (X
 theorem ge (p : P A) (z : e A ≤ 0) : A ≤ Γ :=
   h.ge_of_tendsto (l := (atTop : Filter ℕ)) (fun _ d => .of_forall fun _ => ⟨p, z.trans_lt d⟩) tendsto_const_nhds
 
-theorem ge_of_near (k : ∀ ε > 0, ∃ X, P X ∧ e X < ε ∧ exc A X < ε) : A ≤ Γ := by
-  refine excess_eq_zero₂.1 (le_antisymm (le_of_forall_pos_le_add fun ε p => ?_) (by simp))
-  obtain ⟨δ, d, c⟩ := h.contains _ (half_pos p)
-  obtain ⟨X, x, a, b⟩ := k _ (lt_min d (half_pos p))
-  linarith [c X x (lt_min_iff.1 a).1, (lt_min_iff.1 b).2, excess_triangle₄ A X Γ]
-
 theorem map₂_le {P' e'} {Γ' : L'.Sub κ} (h' : IsApproxLimit P' e' Γ') {P'' e''} {Γ'' : L''.Sub μ} (h'' : IsApproxLimit P'' e'' Γ'')
     {f : L.Sub ι → L'.Sub κ → L''.Sub μ} (c : Continuous fun p : _ × _ => f p.1 p.2) {C : ℝ} (pos : 0 ≤ C)
     (k : ∀ X Y, P X → P' Y → P'' (f X Y) ∧ e'' (f X Y) ≤ C * (e X + e' Y)) : f Γ Γ' ≤ Γ'' := by
@@ -111,8 +105,6 @@ theorem mono {P' e'} {Γ' : L.Sub ι} (h' : IsApproxLimit P' e' Γ') (k : ∀ X,
   h.map_le h' continuous_id zero_le_one (by simpa using k)
 
 theorem unique (h' : IsApproxLimit P e A) : Γ = A := le_antisymm (h.mono h' (by simp)) (h'.mono h (by simp))
-theorem approxLimit_eq : approxLimit P e = Γ := (h.unique (Classical.epsilon_spec ⟨Γ, h⟩)).symm
-
 theorem semicontinuous {ε : ℝ} (p : 0 < ε) :
     ∃ δ > 0, ∀ {P' e' Γ'}, IsApproxLimit P' e' Γ' → (∀ X, P' X → P X ∧ e X ≤ e' X + δ) → exc Γ' Γ ≤ ε := by
   obtain ⟨δ, d, c⟩ := h.contains ε p

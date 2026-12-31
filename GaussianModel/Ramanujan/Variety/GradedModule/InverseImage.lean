@@ -164,9 +164,6 @@ theorem span_smul_top (M : Type) [AddCommGroup M] [Module X.A M] (I : Ideal X.A)
     rintro _ ⟨_, ⟨a, ha, rfl⟩, _, ⟨m, rfl⟩, rfl⟩
     exact ⟨a • m, Submodule.smul_mem_smul ha trivial, by simp⟩
 
-abbrev pullModIdeal (I : Ideal X.A) [X.Homog I] : f.pull (M.modIdeal I) ≅ (f.pull M).modIdeal (I.map f.ring) :=
-  f.pullQuot M _ _ (f.span_smul_top M I)
-
 variable {M M'} in
 abbrev pullCoker (u : M ⟶ M') : f.pull (coker u) ≅ coker (f.pullMap u) :=
   f.pullQuot M' _ _ (by rw [pullMap_hom, range_pullLin, LinearMap.coe_range, ← Set.range_comp]; rfl)
@@ -196,20 +193,5 @@ def pullTensor : f.pull (M.tensor M') ≅ (f.pull M).tensor (f.pull M') :=
       rw [← LinearMap.comp_apply, ← pullLin_comp]
       obtain rfl | n := eq_or_ne j i <;> simp [LinearMap.proj_comp_single_same, LinearMap.proj_comp_single_ne, *]
     simp [this]
-
-def pullSum (F : ι → X.Mod) : f.pull (sum F) ≅ sum fun i => f.pull (F i) :=
-  f.pullIsoOf (sum F) _ ⟨(DirectSum.map fun i => (f.toPull (F i)).toAddMonoidHom).toAddHom, fun a x => DFinsupp.ext fun i => (f.toPull _).map_smulₛₗ a (x i)⟩
-    (fun _ _ h => mem_sum.2 fun i => f.toPull_mem (mem_sum.1 h i))
-    (fun S h x => by
-      classical
-      refine DirectSum.induction_on x S.zero_mem (fun i => ?_) fun _ _ => add_mem
-      let T := S.comap (DirectSum.lof Y.A ι (fun i => f.Pull (F i)) i)
-      exact Pull.induction f (C := (· ∈ T)) 
-        (fun m => Set.mem_of_eq_of_mem (s := S) (DirectSum.map_of (fun i => (f.toPull (F i)).toAddMonoidHom) i m).symm (h _))
-        (fun _ _ => add_mem) fun b _ => T.smul_mem b) <| by
-    classical
-    refine ⟨DirectSum.toModule Y.A ι _ fun i => f.pullLin (sumIncl F i).hom, fun x =>
-      DirectSum.induction_on x (by simp only [map_zero]) (fun i m => ?_) (by simp +contextual only [map_add, implies_true])⟩
-    exact (congrArg _ (DirectSum.map_of (fun i => (f.toPull (F i)).toAddMonoidHom) i m)).trans (DirectSum.toModule_lof Y.A i _)
 
 end RamanujanBound.Variety.Map

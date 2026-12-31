@@ -128,12 +128,6 @@ theorem value_mul (h : c.Bounded φ) (k : d.Bounded φ) (m : c.Commute d) : (c *
 
 theorem value_inv (h : c.Bounded φ) : c⁻¹.value φ = (c.value φ)⁻¹ := h.value_map
 
-theorem value_comp {ι : R₀ →ₒ R} {u : Label R₀ T} (h : (u.image ι).Bounded φ) : u.value (φ.comp ι) = (u.image ι).value φ :=
-  (bounded_comp.2 h).value_eq fun B _ => (h.apply B).symm
-
-theorem law_value (h : u.Bounded φ) (c : φ.Contracts) : (u.value φ).law = u.law := Measure.ext fun B m => (measureReal_eq_measureReal_iff).1 <| by
-  rw [← Label.rank _ m, ← u.rank m, h.apply, c.rank_idem (h.choose_spec B) (u.idem B)]
-
 theorem eq_of_value (h : u.Bounded φ) (k : u'.Bounded φ) (c : φ.Contracts) (m : u.Commute u') (e : u.value φ = u'.value φ) : u = u' := by
   have key {u u' : Label R T} (h : u.Bounded φ) (k : u'.Bounded φ) (m : u.Commute u') (e : u.value φ = u'.value φ) {B} (b : MeasurableSet B) :
       u B = u B * u' B := by
@@ -190,7 +184,6 @@ theorem label (h : m.Bounded φ) (a b) : (m a b).Bounded φ := h.imp fun _ h => 
 theorem apply (h : m.Bounded φ) (a b B) : (m a b).value φ B = φ (m a b B) := (h.label a b).apply B
 theorem inv (h : m.Bounded φ) : m⁻¹.Bounded φ := h.imp fun _ h => h.inv
 theorem push (h : m.Bounded φ) (π : G →ₜ* H) : (m.push π).Bounded φ := h.imp fun _ h => h.push π
-theorem reframe (h : m.Bounded φ) (f f') : (m.reframe f f').Bounded φ := h.imp fun _ h => h.reframe f f'
 theorem prod : m.Bounded φ → m'.Bounded φ → (m.prod m').Bounded φ := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, in_prod (φ.closed _) h k fun _ p _ q => φ.mul_mem p q⟩
 theorem mul : l.Bounded φ → m.Bounded φ → (l * m).Bounded φ := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, Link.in_mul (φ.closed _) h k fun _ p _ q => φ.mul_mem p q⟩
 theorem value_in {S S'} (h : m.Bounded φ) (k : m.EntryIdempotentsMem S) (p : MapsTo φ S S') : (m.value φ).EntryIdempotentsMem S' := fun a b => (h.label a b).value_in (k a b) p

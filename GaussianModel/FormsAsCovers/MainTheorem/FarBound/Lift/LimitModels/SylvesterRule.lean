@@ -102,21 +102,6 @@ theorem rule_len (X : Words.Ops A V) : (rule f w).len X = ∑ k, (f k).limit.c V
   have e := congrFun (((rule f w).nonempty fun _ : Unit => X).choose_spec (G := Unit) () 0 0) (.image 1)
   rwa [Words.Ops.type_one, wordType_one] at e
 
-open Words (keep) in
-theorem rule_agrees {L : Layout G A B} {m T} (h : ∀ k, f k = f' k ∨ ∀ g ∈ T, L.tag m g ≠ 1 → FreeRing.lift (w k) (L.tag m g) = 0) (X : Words.Ops G V) (p : System G) :
-    (rule f w).type L [m] X (p.subst (keep T)) + (rule f' w).type L [m] X (p.subst (keep (T ∩ {g | L.tag m g = 1}))) =
-      (rule f' w).type L [m] X (p.subst (keep T)) + (rule f w).type L [m] X (p.subst (keep (T ∩ {g | L.tag m g = 1}))) := by
-  have mask {Z : Ops A (Spaces V.R)} (c) (ω : G → (Z ⟶ Z)) (S) : lifted c ω (p.subst (keep S)) = lifted c (S.indicator ω) p := by
-    have e : poly (S.indicator ω) = (poly ω).comp (keep S) := FreeRing.hom_ext fun g => (poly_of _ g).trans (show _ = act (poly ω) (keep S (.of g)) by
-      by_cases m : g ∈ S <;> simp [keep, m])
-    have k : (.of fun (j : Option p.κ) i => j.elim (keep S (p.a i)) (keep S <| p.b · i)) = Matrix.of fun (j : Option p.κ) i => keep S (j.elim (p.a i) (p.b · i)) := by
-      ext (_ | _) <;> rfl
-    unfold lifted typeBy; rw [e, k]; rfl
-  simp only [rule_type, wordType, Finset.sum_apply, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => (h k).elim (fun e => by rw [e]) fun z => ?_
-  rw [mask, mask, mask, mask, add_comm]
-  congr 2 <;> funext g <;> by_cases a : g ∈ T <;> by_cases b : L.tag m g = 1 <;> simp [a, b, z]
-
 def Family.Below (f g : Family A C) : Prop := ∀ V {X Y} (u : X ⟶ Y), f.c V Y - f.c V (cokernel u) ≤ g.c V Y - g.c V (cokernel u)
 
 theorem Family.tendsto_coker (f : Family A C) {X Y : Ops A (Spaces V.R)} (u : X ⟶ Y) :

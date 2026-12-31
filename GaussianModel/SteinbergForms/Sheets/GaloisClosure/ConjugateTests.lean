@@ -109,33 +109,4 @@ theorem exists_sameTests (base : ∀ (ι : Type) [Finite ι] (X : L.Sub ι), Θ.
   let ⟨g, same⟩ := exists_conjugate_sameTests_of_galois G rich (fun _ _ _ => top ▸ trivial) h
   ⟨_, by exact G.fixes g, same⟩
 
-theorem exists_sameTests_of_stable_subfield {Z' : GaussianFoundations.Flow} {N : GaussianFoundations.Integers.Cover Θ Z'} {f} (r : Maass.Legs.Restricts M N f) {i : SitedFieldEmbedding E (LegField M)}
-    {ρ : Galois.Action (Z × Z) E} (eq : ∀ {ι : Type} [Finite ι] (u) (X : E.Sub ι), i (ρ u X) = (legs M).act u (i X))
-    (rich : (((legs M).fst.range ⊔ ((legs M).snd.restrict r.le).range).preimage i).Rich)
-    (h : ∀ T : Test E Λ A, (∀ a, ((legs M).fst.range ⊔ ((legs M).snd.restrict r.le).range) (i (T.mark a))) → T.count j x = T.count j' x') :
-    ∃ g, f g = 1 ∧ HaveSameType (j.comp (ρ (1, g))) j' x x' := by
-  set l := (legs M).fst.range ⊔ ((legs M).snd.restrict r.le).range
-  have : CompactSpace f.ker := isCompact_iff_compactSpace.1 ((isCompact_iff_compactSpace.2 (inferInstanceAs (CompactSpace Z.ker))).of_isClosed_subset
-    (isClosed_singleton.preimage f.continuous) fun g (e : f g = 1) => show Z.pos g = 0 by simp [← r.pos_eq, e])
-  obtain ⟨H, _, _, _, _, _, π, α, c, onto, faithful, act⟩ := (ρ.comp ((MonoidHom.inr Z Z).comp f.ker.subtype) (continuous_const.prodMk continuous_subtype_val)).exists_faithful
-  replace act (g) : α (π g) = ρ (1, g.1) := act g
-  have q := c.isClosedMap.isQuotientMap c onto
-  have : SecondCountableTopology f.ker := Topology.IsInducing.subtypeVal.secondCountableTopology
-  have := (MonoidHom.isOpenQuotientMap_of_isQuotientMap q).secondCountableTopology
-  have low (ι : Type) [Finite ι] (X : L.Sub ι) (m : N.field X) : l ((legs M).snd X) := SubField.sup_right ⟨X, m, rfl⟩
-  have fixed : α.fixed = l.preimage i := by
-    ext ι _ X
-    simp only [Galois.Action.fixed_apply, SubField.preimage_apply]
-    simp only [onto.forall, act, ← i.eq_iff, eq]
-    refine ⟨fun fix => ?_, fun m g => ((show l ≤ agree ((legs M).act (1, g.1)) (.refl ⊤) from sup_le ((PartialFieldEmb.range_le _).2 fun _ _ Y m => by simp [m])
-      ((PartialFieldEmb.range_le _).2 fun _ _ Y m => by simp [r.le m, ← r.act_eq _ m, show f g = 1 from g.2, m])) m).2⟩
-    obtain ⟨_, _, _, _, _, _, _, _, _, G, fixes, -⟩ := exists_galois fun ι _ X m => low ι X (N.le m)
-    have top : (legs M).field ≤ l ⊔ (legs M).snd.range := sup_le_sup_right le_sup_left _
-    refine G.fixed_iff.2 ⟨top (by simp), fun g => (fixes g).elim fun τ k => Eq.trans ?_ (fix ⟨τ, k.eq_one r low⟩)⟩
-    exact (legs M).ext _ _ top le_rfl (fun _ _ Y m => by simp [m, k.act m, k.fix (SubField.sup_left ⟨Y, m, rfl⟩)]) (by simp)
-  obtain ⟨G, e⟩ := faithful.galExt
-  obtain ⟨g, same⟩ := exists_conjugate_sameTests_of_galois G (fixed ▸ rich) (fun _ _ _ => trivial) fun T m => h T fun a => fixed.le (m a)
-  obtain ⟨g, rfl⟩ := onto g
-  exact ⟨g, g.2, by rwa [show (G (π g)).after _ _ = ρ (1, g.1) from SitedFieldEmbedding.ext fun _ _ X => act g ▸ e _ X] at same⟩
-
 end SteinbergForms.Sheets.Closure

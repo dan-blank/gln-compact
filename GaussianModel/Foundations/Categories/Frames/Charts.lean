@@ -34,19 +34,6 @@ theorem pull (u : W' ⟶ W) [IsIso u] : Keeps (c.pull u) :=
 
 theorem neutral (d : dgr X = 0) : Neutral (c X) := ⟨h.bdl X, by simp [h.ht_eq (sat_top_of_dgr_eq_zero c.spec.const d), d]⟩
 
-theorem slopes_eq (s : Sat Y' ⊤) (t : Sat Y ⊤) (q : IsQuot Y' Y E) : GaussianFoundations.slopes (c Y') (c Y) = Statement.slopes E :=
-  have := slopes_finite (bundle_quot s q)
-  GaussianFoundations.slopes_eq (h.isSubbundlePair_of_le q.le) (Rules.slopes_moment (bundle_quot s q)).1 (h.h0_eq s t q)
-
-theorem step_eq {a} (s' : Sat Y' ⊤) (t : Sat X ⊤) (s : Sat Y ⊤) (q : IsQuot Y' X E) (q' : IsQuot X Y E') (ge : ∀ᵐ x ∂Statement.slopes E, a ≤ x)
-    (lt : ∀ᵐ x ∂Statement.slopes E', x < a) : step (c Y') (c Y) a = c X := by
-  have k := h.isSubbundlePair_of_le (q.le.trans q'.le)
-  rw [← h.slopes_eq s' t q, ← slopesGe_iff_ae (h.isSubbundlePair_of_le q.le)] at ge
-  have e := slopes_Ici (h.isSubbundlePair_of_le q'.le) a
-  rw [h.slopes_eq t s q', MeasureTheory.Measure.real, show Statement.slopes E' (.Ici a) = 0 from by simpa [MeasureTheory.ae_iff, Set.Ici] using lt] at e
-  exact (eq_of_le_of_rk_le (ge.le_step k (h.isSubbundlePair_of_le q.le) (le_step k a) (c.mono q'.le))
-    ((rk_mono (step_mono k (h.isSubbundlePair_of_le q'.le) (c.mono q.le) le_rfl a)).trans (sub_eq_zero.1 e.symm).le)).symm
-
 end Keeps
 
 variable [Sheaves L] {G G' : L.Sheaf κ}

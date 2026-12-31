@@ -21,8 +21,6 @@ theorem zpow_smul_mem_disc (j : ℤ) : (ℓ : ℚ) ^ j • a ∈ disc ℓ r ↔ 
   simp only [Pi.smul_apply, smul_eq_mul, Rat.cast_mul, Rat.cast_zpow, Rat.cast_natCast, norm_mul, Padic.norm_p_zpow]
   rw [_root_.zpow_neg, inv_mul_le_iff₀' (by positivity), zpow_add₀ this.ne']
 
-theorem intCast_mem_disc (n : Fin 2 → ℤ) : (fun i => n i : Fin 2 → ℚ) ∈ disc ℓ 0 := fun i => by simpa using Padic.norm_int_le_one (p := ℓ) (n i)
-
 theorem addr_injective : Function.Injective (addr ℓ) := (algebraMap ℚ (𝔸 ℓ)).injective.comp_left
 
 theorem addr_mulVec (γ : GL (Fin 2) ℚ) (a) : addr ℓ (γ.1 *ᵥ a) = rationalAdelicGL (ℓ := ℓ) γ • addr ℓ a := funext (RingHom.map_mulVec (algebraMap ℚ (𝔸 ℓ)) γ.1 a)
@@ -118,10 +116,6 @@ namespace Quadratic
 variable {E : Type} [NormedField E] (F : Quadratic ℓ E)
 include F
 
-theorem norm_ratCast (q : ℚ) : ‖(q : E)‖ = ‖(q : ℚ_[ℓ])‖ := by simpa using F.norm_eq q 0
-theorem norm_prime : ‖(ℓ : E)‖ = (ℓ : ℝ)⁻¹ := by simpa using F.norm_ratCast ℓ
-theorem norm_z : ‖F.z‖ = 1 := by simpa using F.norm_eq 0 1
-
 variable [CharZero E]
 
 theorem norm_pos (a) : ‖F.pos a‖ = max ‖(a 0 : ℚ_[ℓ])‖ ‖(a 1 : ℚ_[ℓ])‖ := F.norm_eq _ _
@@ -138,13 +132,6 @@ theorem exists_norm_pos (h : a ≠ 0) : ∃ r : ℤ, ‖F.pos a‖ = (ℓ : ℝ)
   exact ⟨_, u.antisymm (F.le_norm_pos.2 (F.norm_pos_le.not.1 l.not_ge))⟩
 
 theorem pos_smul (q : ℚ) (a) : F.pos (q • a) = q * F.pos a := by simp [pos_apply]; ring
-
-theorem pos_matrix (a) : F.pos (F.matrix ℚ *ᵥ a) = F.z * F.pos a := by
-  simp [pos_apply, matrix, mulVec, dotProduct]; linear_combination (a 1 : E) * F.root
-
-theorem exists_separated (h : IsCompact K) : ∃ δ > 0, ∀ u a b, u + addr ℓ a ∈ K → u + addr ℓ b ∈ K → a ≠ b → δ ≤ ‖F.pos a - F.pos b‖ :=
-  let ⟨r, h⟩ := (eventually_separated h).exists
-  ⟨_, zpow_pos prime_pos r, fun u a b x y n => le_of_not_ge fun l => n (h u a b x y (F.norm_pos_sub_le.1 l))⟩
 
 end Quadratic
 end Maass.Line

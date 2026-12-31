@@ -13,8 +13,6 @@ protected theorem Lies.product : Lies S F → Lies S G → Lies S (F ⊠ G) := f
 
 theorem Apart.product_left {H : L.Sheaf μ} : Apart F H → Apart G H → Apart (F ⊠ G) H := fun ⟨S, h, k⟩ ⟨T, h', k'⟩ =>
   ⟨S ∪ T, Lies.product (Lies.inl h) (Lies.inr h'), Set.compl_union .. ▸ Lies.inter k k'⟩
-theorem Apart.product_right {H : L.Sheaf μ} (h : Apart H F) (h' : Apart H G) : Apart H (F ⊠ G) := (h.symm.product_left h'.symm).symm
-
 theorem rk_product (h : Apart F G) : rk (sat (F ⊠ G)) = rk (sat F) * rk (sat G) := by rw [sat_product h, rk_tens h.indep]
 
 theorem product_eq_bot (h : Apart F G) : F ⊠ G = ⊥ ↔ F = ⊥ ∨ G = ⊥ := by
@@ -107,13 +105,6 @@ theorem len_product_left (h : Apart F G) (h' : Apart F' G) (s : sat F ≤ sat F'
 
 theorem len_product_right (h : Apart F G) (h' : Apart F G') (s : sat G ≤ sat G') : len (F ⊠ G) (F ⊠ G') = rk (sat F) * len G G' := by
   rw [product_comm, product_comm F, len_reindex, len_product_left h.symm h'.symm s]
-
-theorem product_le_iff_left (h : Apart F G) (h' : Apart F' G) (n : G ≠ ⊥) : F ⊠ G ≤ F' ⊠ G ↔ F ≤ F' := by
-  rw [le_iff_len, le_iff_len (F := F), sat_product h, sat_product h', tens_le_iff_left h.indep h'.indep (by simpa)]
-  exact and_congr_right fun s => by simp [len_product_left h h' s, n]
-
-theorem product_le_iff_right (h : Apart F G) (h' : Apart F G') (n : F ≠ ⊥) : F ⊠ G ≤ F ⊠ G' ↔ G ≤ G' := by
-  rw [product_comm, product_comm F, reindex_le_reindex, product_le_iff_left h.symm h'.symm n]
 
 theorem product_inf_product (h : Apart F G) (h' : Apart F' G) (k : Apart F (sheaf Y)) (k' : Apart F' (sheaf Y)) (l : F' ≤ F) :
     F' ⊠ G ⊓ F ⊠ (G ⊓ sheaf Y) = F' ⊠ (G ⊓ sheaf Y) := by

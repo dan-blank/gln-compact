@@ -201,11 +201,6 @@ theorem isSub_space (k : T.Countable) (l : Lies T x) : c.IsSub T (c.space x) whe
     simpa [smul_mul', l.fixed f]) (by simp)).symm
   keeps m a o v h := keeps_space (Apart.commute ⟨T, l, UltraPower.lies_mk 𝒰 (lies_pi.1 o)⟩) m (mem_img.2 ⟨v (), h, rfl⟩)
 
-theorem space_twist (γ) : (c.twist γ).space x = c.space (B.move 𝒰.map_id γ x) := funext fun m => eq_of_forall_ge_iff fun X => by
-  have s : Function.Surjective (B.conj γ) := fun a => ⟨B.conj γ⁻¹ a, by ext; simp [← B.act_mul, B.act_one]⟩
-  refine space_le.trans (Iff.trans (forall_congr' fun a => imp_congr_left ?_) ((space_le (c := c)).trans s.forall).symm)
-  rw [← norm_eq_zero, ← norm_eq_zero, ← (B.move 𝒰.map_id γ).norm_map']; simp
-
 theorem limit_space (s : B.SplitsAt 𝒰) (x) : limit (c.space (A.ι x)) = (c.act A x).ker := by
   obtain ⟨r, pos, h⟩ := c.exists_below
   have small a : ‖c.op a‖ ≤ r * ‖UltraPower.mk 𝒰 a.1‖ := le_of_tendsto' (tendsto_norm_ultralimitOperator _) fun m => (h m a).1

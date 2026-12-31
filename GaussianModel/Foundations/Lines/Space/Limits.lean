@@ -101,8 +101,6 @@ theorem of_inf_part (f : ι → I) (A : Ω.Sub ι) (X : Ind Ω I) : of f (A ⊓ 
   SetLike.ext fun z => by simp only [mem_inf, mem_of, Lin.Sub.mem_inf, mem_part]; grind
 
 theorem of_part (f : ι → I) (X : Ind Ω I) : of f (X.part f) = X ⊓ of f ⊤ := by rw [inf_comm, ← of_inf_part, top_inf_eq]
-theorem of_inf (h : f.Injective) (A B : Ω.Sub ι) : of f (A ⊓ B) = of f A ⊓ of f B := by rw [← of_inf_part, part_of h]
-
 theorem of_comp (f : κ → I) (g : ι → κ) (A : Ω.Sub ι) : of (f ∘ g) A = of f (A.map (.push g)) :=
   eq_of_forall_ge_iff fun X => by rw [of_le_iff, of_le_iff, part_comp, Lin.Sub.map_le_iff]
 

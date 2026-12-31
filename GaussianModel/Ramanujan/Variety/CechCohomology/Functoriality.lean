@@ -72,8 +72,6 @@ theorem mapH_mem {f : M →ₗ[X.A] N} (hf : f ∈ M.homDeg N e) {c : X.H i M} (
 
 @[simp] theorem mapH_id : mapH (𝟙 M) i = 𝟙 _ := by ext; simp
 theorem mapH_comp (f : M ⟶ N) (g : N ⟶ P) : mapH (f ≫ g) i = mapH f i ≫ mapH g i := by ext; simp [mapH_mapH]
-theorem toH_mapH (f : M ⟶ N) : M.toH ≫ mapH f 0 = f ≫ N.toH := rfl
-
 variable (X i) in
 @[simps] def functorH : X.Mod ⥤ X.Mod where
   obj M := M.H i

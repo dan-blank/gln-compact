@@ -108,13 +108,6 @@ theorem isIso [HasBinaryBiproducts P] (e : ∀ {U V : P} (f : U ⟶ V), rank (F.
   have := h.mono (V := V) fun a b => by rw [rank_subformula, rank_subformula, e, e]
   isIso_of_mono_of_len_le _ (by simpa [len_obj g.J.toFunctor, len_obj g.J'.toFunctor] using (e (𝟙 V)).ge)
 
-theorem of_weakKernels (k : ∀ {N Z : P} (b : N ⟶ Z), ∃ (M : P) (i : M ⟶ N) (w : i ≫ b = 0), ((ShortComplex.mk i b w).map F).Exact)
-    {X : C} {Y : C'} (p : X ⟶ F.obj V) (q : F'.obj V ⟶ Y) (l : ∀ {T : P} (t : T ⟶ V), c ≤ rank (p ≫ cokernel.π (F.map t)) + rank (F'.map t ≫ q)) :
-    c ≤ rank (g.J.map p ≫ g.app V ≫ g.J'.map q) := h p q fun a b => by
-  obtain ⟨M, i, w, e⟩ := k b
-  refine (l (i ≫ a)).trans (add_le_add (Within.corank_le ?_ p) (Within.rank_le (.of_eq (kernel.lift _ (F'.map i) (by simp [← F'.map_comp, w])) (by simp)) q))
-  rw [F.map_comp]; exact within_of_exact e (F.map a)
-
 end Gluing.IsGeneric
 
 end FormsAsCovers.Hall

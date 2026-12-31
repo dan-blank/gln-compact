@@ -1,6 +1,7 @@
 import GaussianModel.FormsAsCovers.Period.PeriodFunction
 import GaussianModel.FormsAsCovers.Period.Places.Main
-import GaussianModel.FormsAsCovers.Correspondence.Hermite.Main
+import GaussianModel.FormsAsCovers.Correspondence.Hermite.Inertia
+import GaussianModel.FormsAsCovers.Correspondence.Hermite.FiniteCover
 
 namespace FormsAsCovers.Period
 

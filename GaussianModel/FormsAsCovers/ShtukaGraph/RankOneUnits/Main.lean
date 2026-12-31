@@ -191,14 +191,5 @@ theorem exists_onLegs (le : N.field ≤ legField L n) : ∃ γ : SitedFieldEmbed
       simpa only [H.density_eq, Function.comp_apply] using Maass.tendsto_rk_ultralimit H.𝒰 fun k => (𝔽).incl X ⊓ frob L (log (Far.density (H.pt k).g)) ((𝔽).incl Y)
   exact ⟨free.lift, fun _ _ X => by rw [(closedFlow L).zero ((𝔽).closure_incl X)]; exact ⟨free.lift_leg₁ X, free.lift_leg₂ X⟩⟩
 
-theorem exists_true_unit (lie : Z.Lie) (rich : (consts R.curve).Rich) (le : N.field ≤ legField L n) (h : Matched R.curve.square θ θ') (b : IsBand N n (θ - θ') f)
-    (prof : HasProfile φ f) : ∃ (γ : SitedFieldEmbedding (𝔽).Sq (Sht (matrices L) n)) (e : ℕ → Eqn R.curve), OnLegs 0 0 γ ∧
-      (∀ i, (e i).IsFor (θ - θ') (1 / (i + 1)) ∧ (e i).degree ≤ Rules.mass θ + 3 ∧ (e i).swap.degree ≤ Rules.comass θ + 3) ∧
-      ∀ S : Sight n (Sht (matrices L) n), S.IsFar → ∀ᶠ p in R.ext.copies, S.Agrees atTop (fun i => InvertibleMatrixClass.emb γ ((e i).matrix p)) φ := by
-  obtain ⟨γ, o⟩ := exists_onLegs le
-  choose e k d using fun i : ℕ => exists_equation lie rich h (Nat.one_div_pos_of_nat (n := i))
-  exact ⟨γ, e, o, fun i => ⟨(k i).isFor, d i⟩, fun S far =>
-    (agrees (s := 0) (t := 0) k tendsto_one_div_add_atTop_nhds_zero_nat lie b le far (by simpa using prof)).mono fun _ h => h γ o⟩
-
 end
 end FormsAsCovers.Graph.Base

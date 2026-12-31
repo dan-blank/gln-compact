@@ -70,11 +70,6 @@ theorem exists_to (h : SharpSeq (hyperfilter ℕ) P) : ∃ P' : Point k L', Λ.T
   obtain ⟨P', rfl⟩ := Point.exists_to t
   exact ⟨P', t⟩
 
-theorem best_pi {P : ℕ → σ → Point k L} {P' : σ → Point k L'} (h : ∀ j, SharpSeq (hyperfilter ℕ) (P · j)) (d : ∀ n, OnDistinctSites (P n))
-    (t : ∀ j, Λ.To (P · j line) (P' j line)) (E : (σ → M k) → Submodule k (ι → k)) : Λ.Best (fun n => pi (P n) E) (pi P' E) :=
-  have := Λ.keepsScalars (k := k); let ⟨w, p, s⟩ := stable_pi h d E
-  (to_pi (fun n => (d n).joint) t E).best_of_stable (fun n => ((d n).joint.pi_in fun j => (h j).1 n).mem E) fun ε e => ⟨w, p.le, by simpa using s ε e⟩
-
 variable (h : SharpSeq (hyperfilter ℕ) P) (t : Λ.To (P · line) (P' line))
 include h t
 

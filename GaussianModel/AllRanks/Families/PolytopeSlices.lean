@@ -64,9 +64,6 @@ theorem le_slice_iff (p : IsPolytope Λ) : m ∈ shadow Λ ∧ Δ ≤ slice Λ m
 theorem slice_add_le (p : IsPolytope Λ) (h : m ∈ shadow Λ) (G : Val E) (w : Val L) : slice Λ m G + w m ≤ Λ (G.coprod w) :=
   (le_slice_iff p).1 ⟨h, le_rfl⟩ G w
 
-theorem slice_mono (p : IsPolytope P) (q : IsPolytope Q) (l : P ≤ Q) (h : m ∈ shadow P) : m ∈ shadow Q ∧ slice P m ≤ slice Q m :=
-  (le_slice_iff q).2 fun G w => (slice_add_le p h G w).trans (l _)
-
 theorem slice_eq (p : IsPolytope Λ) (lo : ∀ G w, Δ G + w m ≤ Λ (.coprod G w)) (hi : ∀ G, ∃ w, Λ (.coprod G w) ≤ Δ G + w m) :
     m ∈ shadow Λ ∧ slice Λ m = Δ :=
   have h := (le_slice_iff p).2 lo

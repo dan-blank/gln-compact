@@ -101,11 +101,6 @@ theorem Yoneda.Sites.exists_matrices (big : X.IsBig H) (h : IsTaut M) (h' : IsTa
     ((Mx.rk_mul_le_left ..).trans (Mx.rk_mul_le_right ..)).antisymm ((congrArg Mx.rk back).ge.trans ((Mx.rk_mul_le_left ..).trans (Mx.rk_mul_le_right ..)))]
   exact ⟨(mat a c).tendsto h h' (R a c).generates, fun c => ⟨_, mat a c, rfl⟩⟩
 
-theorem Yoneda.Sites.exists_map (big : X.IsBig H) (h : IsTaut M) (h' : IsTaut M') (f : M ⟶ M') (R : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L (a + o) (n a))
-    (R' : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L' (a + o) (n' a)) : ∃ φ : (Sites.inner R).Map (Sites.inner R'), ∀ a : Deg H, Limit.IsConvex a.1 →
-    Tendsto (fun k : ℕ => (Rk (f.app (a + o + T.deg (k, k))).hom.range ⊥).toReal / k ^ 2) atTop (𝓝 (Mx.rk (φ.app a))) :=
-  (exists_matrices big h h' f R R').imp fun _ k a c => (k a c).1
-
 section
 variable (R : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L (a + o) (n a)) (R' : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L' (a + o) (n' a))
 
@@ -127,35 +122,6 @@ theorem Yoneda.Sites.Realises.comp {Q : Y.Mod H} {K : Flat fun _ => Q} {k : Deg 
   simp only [Letters.Basis.one, ← (R' a c).inv, Matrix.map_mul (f := emb (Up Y.C) (Up F)), Matrix.mul_assoc]
 
 end
-
-theorem Yoneda.Sites.exists_split {κ : Type} [Fintype κ] {M' : κ → Y.Mod H} {L' : ∀ j, Flat fun _ => M' j} {n' : κ → Deg H → ℕ} (big : X.IsBig H) (h : IsTaut M) (h' : ∀ j, IsTaut (M' j))
-    (p : ∀ j, M ⟶ M' j) (i : ∀ j, M' j ⟶ M) (sum : ∀ a v, ∑ j, (i j).app a ((p j).app a v) = v) (R : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L (a + o) (n a))
-    (R' : ∀ j (a : Deg H), Limit.IsConvex a.1 → N.Row (L' j) (a + o) (n' j a)) : ∃ (π : ∀ j, (Sites.inner R).Map (Sites.inner (R' j))) (ι : ∀ j, (Sites.inner (R' j)).Map (Sites.inner R)),
-      (∀ j, Realises R (R' j) (p j) (π j)) ∧ ∀ a : Deg H, Limit.IsConvex a.1 → ∑ j, (ι j).app a * (π j).app a = (Sites.inner R).act a a 1 := by
-  choose π down using fun j => exists_matrices big h (h' j) (p j) R (R' j)
-  choose ι up using fun j => exists_matrices big (h' j) h (i j) (R' j) R
-  refine ⟨π, ι, fun j a c => (down j a c).2 c, fun a c => ?_⟩
-  choose Z z x using fun j => (down j a c).2 c
-  choose W w y using fun j => (up j a c).2 c
-  have one : ∑ j, W j * Z j = (R a c).1.1.one := by
-    rw [← (R a c).1.1.one_one, ← (R a c).1.1.ext (Z := ∑ j, W j * Z j) fun e m => ?_]
-    · simp only [Matrix.sum_mul, Matrix.mul_assoc, (z _).one]
-    obtain ⟨ξ, g, rfl⟩ := ((R a c).mem m).1
-    have first (j) := g.carries (T := T) (L := L) (L' := L' j) (f := p j) h (h' j)
-    have second (j) := (g.map (p j) (h' j)).carries (T := T) (L := L' j) (L' := L) (f := i j) (h' j) h
-    simp only [Matrix.sum_mulVec, ← Matrix.mulVec_mulVec, (z _).out (first _), (w _).out (second _)]
-    refine (NearSectionPair.sum_G _ fun v x m => ?_).trans ((R a c).fix _).symm
-    simp only [second _ v x m, first _ v x m]
-    obtain ⟨t, e⟩ := L.lim_surjective (PermutationTwist.val _ ((T.plain g).ψ L v x))
-    have k : ∑ j, across (L' j) L (i j) _ (across L (L' j) (p j) _ (L.lim _ t)) = L.lim _ t := by
-      rw [Finset.sum_congr rfl fun j _ => (congrArg _ (across_lim L (L' j) (p j) t)).trans (across_lim (L' j) L (i j) _), ← map_sum]
-      exact congrArg _ (funext fun q => (Finset.sum_apply ..).trans (sum ..))
-    rwa [e] at k
-  have term (j) : ((ι j).app a * (π j).app a).map A.ι = ((R a c).U.map (emb (Up Y.C) (Up F)) * (W j * Z j) * (R a c).V.map (emb (Up Y.C) (Up F))).map N.Φ := by
-    rw [Matrix.map_mul, x, y, ← Matrix.map_mul]; nth_rw 2 [← (w j).one]; simp only [Letters.Basis.one, ← (R' j a c).inv, Matrix.map_mul (f := emb (Up Y.C) (Up F)), Matrix.mul_assoc]
-  refine Matrix.map_injective A.ι.injective ((map_sum A.ι.toRingHom.mapMatrix ..).trans ((Finset.sum_congr rfl fun j _ => term j).trans ((map_sum N.Φ.mapMatrix ..).symm.trans ?_)))
-  beta_reduce; rw [ι_act R (.one c), Row.mat_one, ← Matrix.sum_mul, ← Matrix.mul_sum, one]
-  exact congrArg (Matrix.map · N.Φ) (by simp only [Matrix.map_mul])
 
 theorem Yoneda.Sites.tendsto_blockRank {α β : Type} [Fintype α] [Fintype β] {Ω : Type} [OpField Ω] {φ : F →ₒ Ω} (W : Standard S φ T.reserved) (clears : T.Clears)
     (big : X.IsBig H) (h : IsTaut M) (R : ∀ a : Deg H, Limit.IsConvex a.1 → N.Row L (a + o) (n a))

@@ -108,15 +108,6 @@ theorem rk_K (p : IsProfile ψ) (m : mass ψ ≤ w) : rk (P.K w ψ) = 1 - mass �
 
 theorem K_inf (p : IsProfile φ) (q : IsProfile ψ) (m : mass (φ ⊔ ψ) ≤ w) : P.K w (φ ⊓ ψ) = P.K w φ ⊔ P.K w ψ := (P.F w).K_inf p q (P.le_width n m)
 
-theorem dist_K_le (p : IsProfile φ) (q : IsProfile ψ) : w * dist (P.K w φ) (P.K w ψ) ≤ Z.dist₁ φ ψ := P.width n ▸ (P.F w).dist_K_le p q
-
-theorem K_sup_T (p : IsProfile ψ) (m : mass ψ ≤ x) (l : x ≤ w) : P.K w ψ ⊔ P.T w x = ⊤ := by
-  refine eq_of_le_of_rk_le le_top (le_of_mul_le_mul_left ?_ (Nat.cast_pos.2 n))
-  have a := P.rk_K_T n p l; have b := P.rk_T n l
-  rw [max_eq_left (sub_nonneg.2 m)] at a; rw [max_eq_left ((mass_nonneg p).trans m)] at b
-  simp only [rk_top, Nat.card_unique, Nat.cast_one]
-  linarith [congrArg ((w : ℝ) * ·) (rk_sup_add_inf (P.K w ψ) (P.T w x)), P.mul_rk_K n p (m.trans l)]
-
 theorem rk_van_K (r : P.c.Regular J) (p : IsProfile ψ) (l : x ≤ w) : w * rk (P.van w J ⊓ P.K w ψ ⊓ P.T w x) = max (x - (∫ v, J v) - mass ψ) 0 :=
   P.width n ▸ (P.F w).rk_van_K ⟨J, r⟩ p (P.le_width n l)
 

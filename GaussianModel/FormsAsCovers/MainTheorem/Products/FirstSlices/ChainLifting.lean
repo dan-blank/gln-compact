@@ -47,8 +47,6 @@ theorem sweep (l : b₀ ≤ b) : Copies c (g + b • ray) (sweep (Z b) V ⊔ (K.
 
 theorem follows_add_smul_ray (l : b₀ ≤ b) : Follows c (g + b • ray) (principal N) (principal R ⊔ (K.family E').bot) := add_ray g l ▸ h.follows.add _
 
-theorem sits (t) : Sits t (principal R) (principal (part K (corner c))) := (sits_corner K c π t).mono (Order.Ideal.principal_le_iff.2 h.inside) le_rfl
-
 theorem sits_crown (l : b₀ ≤ b) : Sits (g + b • ray) (swept c (Z b) U) (crown K fun n => c.hom (π n)) :=
   (h.sweep l).sits_of (copies_crown c π (h.sweep l).1.has) (.of_le (sup_le (((sweep_le (Z b) V).trans (span_le _ V)).trans h.le) le_sup_right))
 

@@ -142,18 +142,6 @@ theorem size_rat_inv (c : ℚ) : W.size (c : Qbar)⁻¹ = -W.size c := by
 theorem size_prime (p : Nat.Primes) : W.size (p : ℕ) = Real.log p • (W.infty - W.splitting.div p) := by
   simpa [logs_prime, smul_sub, infty] using W.size_rat (p : ℕ)
 
-theorem size_rat_eq (c : ℚ) {S : Finset Nat.Primes} (h : ∀ p ∉ S, padicValRat p c = 0) :
-    W.size c = log |(c : ℝ)| • W.infty - ∑ p ∈ S, (padicValRat p c * log p) • W.splitting.div p := by
-  classical
-  suffices logs c = .single none (log |(c : ℝ)|) - ∑ p ∈ S, .single (some (ratPrimes p).1) (padicValRat p c * log p) by
-    simp [size_rat, this, infty, -Finsupp.single_mul]
-  ext v : 1
-  obtain _ | v := v
-  · simp [abs_rat]
-  obtain ⟨p, rfl⟩ : ∃ p, (ratPrimes p).1 = v := ⟨Rat.HeightOneSpectrum.primesEquiv v, Equiv.symm_apply_apply ..⟩
-  rw [logs_rat]
-  by_cases m : p ∈ S <;> simp [Finsupp.single_apply, Subtype.val_inj, -Finsupp.single_mul, m, h]
-
 theorem degree_size_nat (n : ℕ) : ddeg (W.size n) = 0 := by
   induction n using Nat.recOnMul with
   | zero | one => simp
@@ -184,14 +172,6 @@ theorem divisor_apply {v} (h : ((W.wide e).div v).1 z ≠ 0) (D) : ((W.wide e).d
   obtain ⟨w, k⟩ := (W.wide e).exists_place z
   obtain rfl : v = w := by_contra fun n => h (by simpa [n] using k (.single v 1))
   exact k D
-
-theorem abs_le_of_logs {y : K} {D : Spot K →₀ ℝ} (h : ∀ v, ((W.wide e).div v).1 z ≠ 0 → v.abs y ≤ exp (D v)) :
-    W.abs z (e y) ≤ exp (((W.wide e).divisor D).1 z) := by
-  obtain ⟨v, k⟩ := (W.wide e).exists_place z
-  rw [abs_le_exp, size_eq, k, k, map_ne_zero]
-  by_cases t : ((W.wide e).div v).1 z = 0
-  · simp [t]
-  · exact fun n => mul_le_mul_of_nonneg_right ((log_le_iff_le_exp (Logs.abs_pos v n)).2 (h v t)) ((W.wide e).div_nonneg v z)
 
 variable {W e z} in
 theorem abs_le_iff {v} (h : ((W.wide e).div v).1 z ≠ 0) {y : K} {c} : W.abs z (e y) ≤ exp c ↔ v.abs y ≤ exp (c / ((W.wide e).div v).1 z) := by
@@ -264,9 +244,5 @@ theorem exists_rat_le (D) : ∃ E, W.rat.divisor E ≤ (W.wide e).divisor D := b
     · change -(_ / (weight u : ℝ) * Finsupp.single u _ u) ≤ _
       simp only [Finsupp.single_eq_same]; field_simp; exact neg_abs_le c
     · rw [Finsupp.single_eq_of_ne n, neg_nonpos]; exact mul_nonneg (by positivity) (Finsupp.single_nonneg.2 (by positivity) _)
-
-theorem size_map {L' : Lin} [World L'] (φ : Ext L L') : (W.map φ).size x = φ.div (W.size x) := by
-  obtain ⟨n, a, -, rfl, -⟩ := exists_pair x 0
-  rw [size_eq, size_eq]; exact Wide.map_divisor ..
 
 end Maass.AllFields

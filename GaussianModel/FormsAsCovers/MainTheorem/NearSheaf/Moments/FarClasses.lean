@@ -22,9 +22,6 @@ structure IsBandOffFiniteFibres (pr : P → Pair n) (V W : P → ℝ) : Prop ext
   concave : IsConvex (-W)
   large (𝔭 : Place (Fld n)) : ∃ c ≥ 0, ∀ p, 0 < special pr 𝔭 p → V p ≤ W p + c * leg pr 𝔭 p
 
-theorem IsStrip.exists_trunk (h : IsStrip pr bad ψ 0 V) (fam : IsFamily pr) (bell : IsBell η ψ) : ∃ u ∈ units P, IsBandOffFiniteFibres pr V (V ⊓ u) :=
-  have ⟨u, m, c, i, l⟩ := h.exists_inner fam bell; ⟨u, m, i, c, fun _ => ⟨0, le_rfl, fun p q => by simpa using l p (finite_of_special q)⟩⟩
-
 theorem IsBandOffFiniteFibres.sub (h : IsBandOffFiniteFibres pr V W) (fam : IsFamily pr) (s : Finset (Place (Fld n))) {c : ℝ} (hc : 0 ≤ c) : IsBandOffFiniteFibres pr V (W - c • ∑ 𝔭 ∈ s, leg pr 𝔭) := by
   have convex : c • ∑ 𝔭 ∈ s, leg pr 𝔭 ∈ (whole P).Convex := (whole P).Convex.smul_mem hc (sum_mem fun 𝔭 _ => (Volume.isLeg fam 𝔭).convex)
   refine ⟨h.mono (sub_mem h.div (Space.mem_div convex)) (le_sup_of_le_left (sub_le_self _ (smul_nonneg hc (Finset.sum_nonneg fun _ _ => leg_nonneg)))),

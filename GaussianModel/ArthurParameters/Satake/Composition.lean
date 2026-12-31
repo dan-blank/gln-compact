@@ -46,8 +46,6 @@ def _root_.ArthurParameters.Satake.homs : Submodule ℂ (Matrix J I (Frac ι)) :
 
 theorem sub (p : IsHom M N d A) (q : IsHom M N d B) : IsHom M N d (A - B) := (homs M N d).sub_mem p q
 
-theorem neg (p : IsHom M N d A) : IsHom M N d (-A) := (homs M N d).neg_mem p
-
 theorem sum {X : Type} {S : Finset X} {A : X → Matrix J I (Frac ι)} (h : ∀ x ∈ S, IsHom M N d (A x)) : IsHom M N d (∑ x ∈ S, A x) := (homs M N d).sum_mem h
 
 theorem mul {B} (p : IsHom N P i B) (q : IsHom M N j A) (e : i + j = d := by omega) : IsHom M P d (B * A) :=
@@ -59,8 +57,6 @@ theorem diagonal {f : I → Frac ι} (h : ∀ {i v}, v ∈ M.L i → (fun x => f
   ⟨fun y x ne => by rw [of_not_not (mt (diagonal_apply_ne f) ne)], fun m => Obj.congr (h m) (by simp [mulVec_diagonal])⟩
 
 theorem one : IsHom M M 0 1 := diagonal (by simp)
-
-theorem right (h : r ∈ forms ι d) : IsHom M M d (.diagonal fun x => M.ep x • r) := diagonal fun m => M.right h m
 
 theorem pow {A} (h : IsHom M M d A) : ∀ n : ℕ, IsHom M M (n * d) (A ^ n)
   | 0 => by simpa using one

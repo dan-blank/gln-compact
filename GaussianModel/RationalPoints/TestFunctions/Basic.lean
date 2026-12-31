@@ -40,12 +40,6 @@ theorem test_lim [l.NeBot] (h : Bounded l F) (t : ∀ z, Tendsto (F · z) l (�
 
 theorem test (h : Bounded (⊤ : Filter Unit) fun _ => f) : Test f := h.test_lim fun _ => tendsto_const_nhds
 
-theorem exists_converges {U : Ultrafilter α} (b : Tests.Bounded U F) (t : ∀ i, Test (F i)) : ∃ f, Converges U F f := by
-  obtain ⟨C, h⟩ := b 0
-  choose f _ e using fun z => (isCompact_Icc (a := -(C * decay z)) (b := C * decay z)).ultrafilter_le_nhds' (U.map (F · z))
-    (h.mono fun _ h => abs_le.1 (h z))
-  exact ⟨f, t, b.test_lim e, b, e⟩
-
 end Tests.Bounded
 
 namespace Test
@@ -69,24 +63,9 @@ theorem translate (h : Test f) (y z : Z) : Test fun x => f (y * x * z) :=
   (h.bounded.translate (y := fun _ => y) (z := fun _ => z) (.of_forall fun _ => le_rfl)).test
 
 protected theorem shift (h : Test f) (z : Z) : Test (Z.shift z f) := by unfold Flow.shift; simpa using h.translate 1 z⁻¹
-protected theorem test_leftShift (h : Test f) (z : Z) : Test (Zeros.leftShift₂ z f) := by unfold Zeros.leftShift₂; simpa using h.translate z⁻¹ 1
 protected theorem adj (h : Test f) : Test (Z.adj f) := h.bounded.adj.test
 protected theorem continuous (h : Test f) : Continuous f := (h.below 1).choose_spec.continuous
 theorem rough (h : Test f) : Rough f := ⟨h.continuous.aestronglyMeasurable, h.exists_below 0⟩
-
-theorem conv_bdd (h : Test f) (k : Zeros.IsBdd g) : Test (Zeros.conv f g) := ⟨fun n => by
-  obtain ⟨C, p, b⟩ := h.exists_below n
-  have i := (k.abs.continuous_mul (continuous_decay.inv₀ fun z => (decay_pos z).ne')).integrable (μ := volume)
-  refine ⟨(∫ y, (decay y)⁻¹ * |g y|) * C, b.conv k.1.aestronglyMeasurable h.continuous (fun x => i.mul_const (C * decay x)) (fun x y => ?_)
-    fun x => by rw [integral_mul_const, ← mul_assoc]; rfl⟩
-  have : decay (x * y⁻¹) ≤ (decay y)⁻¹ * decay x :=
-    (le_inv_mul_iff₀' (decay_pos y)).2 (by simpa using Slowly.decay.le (x * y⁻¹) y)
-  simp only [Pi.smul_apply, smul_eq_mul]
-  grw [this]; exact le_of_eq (by simp; ring)⟩
-
-theorem bdd_conv (h : Test f) (k : Zeros.IsBdd g) : Test (Zeros.conv g f) := by
-  have : Test (Zeros.transpose (Zeros.conv (Zeros.transpose f) _)) := (h.adj.conv_bdd k.transpose).adj
-  simpa [Zeros.transpose_conv] using this
 
 protected theorem comp (h : Test f) {Φ : ℝ → ℝ} (d : ContDiff ℝ ∞ Φ) (z : Φ 0 = 0) : Test (Φ ∘ f) := by
   obtain ⟨d, d'⟩ := contDiff_infty_iff_deriv.1 d
@@ -114,9 +93,6 @@ theorem of_mem (lie : Z.Lie) (h : f ∈ Zeros.flowTestFunctions Z) : Test f := b
 protected theorem integrable (h : Test f) : Integrable f := h.rough.integrable
 theorem integrable_exp (h : Test f) : Integrable fun z => Z.exp z * f z := h.rough.integrable_exp
 
-theorem integrable_mul (h : Test f) (m : AEStronglyMeasurable g) {C : ℝ} (b : ∀ z, |g z| ≤ C * (1 + Z.exp z)) : Integrable fun z => f z * g z :=
-  h.rough.integrable_smul m b
-
 theorem mass_add (h : Test f) (k : Test g) : mass (f + g) = mass f + mass g := integral_add h.integrable k.integrable
 theorem mass_sub (h : Test f) (k : Test g) : mass (f - g) = mass f - mass g := integral_sub h.integrable k.integrable
 
@@ -139,7 +115,6 @@ protected theorem mul (h : Smooth φ) (k : Smooth ψ) : Smooth (φ * ψ) := ⟨h
 protected theorem smul (h : Smooth ψ) {c : ℝ} (p : 0 ≤ c) : Smooth (c • ψ) := ⟨h.1.smul c, smul_nonneg p h.2⟩
 protected theorem sum {s : Finset α} (h : ∀ i ∈ s, Smooth (F i)) : Smooth (∑ i ∈ s, F i) := Finset.sum_induction F Smooth (fun _ _ => .add) .zero h
 protected theorem shift (h : Smooth ψ) (z : Z) : Smooth (Z.shift z ψ) := ⟨h.1.shift z, fun x => h.2 (x * z⁻¹)⟩
-protected theorem smooth_leftShift (h : Smooth ψ) (z : Z) : Smooth (Zeros.leftShift₂ z ψ) := ⟨h.1.test_leftShift z, fun x => h.2 (z⁻¹ * x)⟩
 protected theorem adj (h : Smooth ψ) : Smooth (Z.adj ψ) := ⟨h.1.adj, Zeros.transpose_nonneg h.2⟩
 end Smooth
 

@@ -71,11 +71,6 @@ structure Windows : Prop where
   tendsto {J : Type} [Finite J] (l : J → 𝒞.Letter Unit) {P y} : good P y → ∀ Y, ∃ r, ∀ u,
     Tendsto (fun R => mean R fun t => exc (pi fun j => P.red ((l j).val (fun _ => y) (fun _ => u + t) 0)) Y) atTop (𝓝 r)
 
-def Addition : Prop := ∀ a, ∀ ε > 0, ∃ (n : ℕ) (w : Fin n → RealAddress) (R₀ : ℝ), ∀ P y, good P y →
-  ∃ X : P.L.Res.Sub ((Fin n × Unit ⊕ Fin n × Unit) ⊕ Unit), ∀ R ≥ R₀, ∀ R' ≥ R₀, ∀ u v,
-    let B u := pi fun j => P.red (𝒞.val a y 0 (u + re (w j)))
-    mean R (fun t => mean R' fun t' => dist (P.red (𝒞.val a y 0 (u + t + (v + t')))) (X.relImage ((B (u + t)).prod (B (v + t'))))) ≤ ε
-
 def Fits (R ε : ℝ) (a : 𝒞.A) (y y' : CMPoint) (μ : Addr) : Prop := ∀ u, 𝒞.meanGap P R a y y' (re u) (re u * μ) ≤ ε
 
 def Matching : Prop := ∀ s : Finset 𝒞.A, (∀ a ∈ s, ↑(Addr.lattice 1) ⊆ 𝒞.periods a) → ∀ ε > 0, ∀ᶠ R in atTop, ∀ O ∈ 𝓝 (1 : Addr),

@@ -29,7 +29,6 @@ end
 variable {τ : Scale} {F : Lin} [Tensor F] {ι : Type} [Finite ι] {𝒜 : Line τ F} {𝓕 : Functions 𝒜} {A : Pt → F.Sub ι} {T : Pt → F.Sub Unit} {d : ℕ}
   {δ δ' η : ℝ} {S : Set Site}
 
-theorem arc_add (s t) : arc d (s + t) = arc d s + arc d t := by simp [arc, Angle.spot_add]
 @[simp] theorem arc_zero : arc d 0 = 0 := by simp [arc]
 @[simp] theorem arc_snd (s) : (arc d s).2 = 0 := rfl
 

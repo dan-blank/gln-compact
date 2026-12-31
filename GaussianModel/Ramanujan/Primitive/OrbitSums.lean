@@ -62,10 +62,6 @@ theorem transport (hR : IsReps Γ P R) (hS : IsReps Γ Q S) {s : X → Finset Y}
     simp [smul_smul, this]
   · exact fun x y m m' => (hF _ _ _ (hR.mem m) m').symm
 
-theorem sum_eq (h : IsReps Γ P R) (h' : IsReps Γ P R') (F : X → M) (hF : ∀ (γ : Γ) x, P x → F (γ • x) = F x) :
-    ∑ x ∈ R, F x = ∑ x ∈ R', F x := by
-  simpa using h.transport h' (s := fun x => {x}) (t := fun x => {x}) (by aesop) (by simp) (fun x _ => F x) fun γ x _ p _ => hF γ x p
-
 end IsReps
 
 end RamanujanBound

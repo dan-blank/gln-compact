@@ -46,50 +46,6 @@ theorem koszulHomologyLength_le {M : GrMod 𝒜 (Spaces R)} (K : GradedComplex �
   exact defect_le (o := j) (j := j) (Z := (K.cycles ·)) (H := (K.homology ·)) first second (fun j a _ => ex j a) (fun i m z n l => (h i n).trans_le <|
     ENNReal.ofReal_le_ofReal (single_le_sum (f := f) (fun _ _ => pos _) (mk_mem_product (mem_erase.2 ⟨z, mem_Icc.2 m⟩) (mem_Icc.2 l)))) (.inr (.inr rfl))
 
-namespace IsRowTest
-variable {C : Type*} [Category C] [Abelian C] [Length C] {b : ℕ} {L : ℝ} {u : GrMod 𝒜 C → ℝ} (h : IsRowTest 𝔹 g b L u) {J : Type} [Fintype J] {d : J → G}
-  (rows : ∀ a : ℤ, |a| ≤ b + r' + 5 → ∃ j, d j = deg 𝔹 g a)
-
-variable (u d) in
-def _root_.FormsAsCovers.GenericFibreTheory.Test.onModules (X : Modules 𝒜 d C) : ℝ := u ((ofRows 𝒜 d C).obj (NullSerreQuotient.out X))
-
-include h rows
-
-theorem modules : IsWild (Test.onModules u d) (L * #(Icc (-b : ℤ) b)) := by
-  refine IsWild.neglect (t := fun X => u ((ofRows 𝒜 d C).obj X)) ⟨mul_nonneg h.1 (by positivity), h.super, h.sum,
-    fun f => (h.near ((ofRows 𝒜 d C).map f)).trans ?_⟩
-  rw [mul_assoc, ← nsmul_eq_mul]
-  refine mul_le_mul_of_nonneg_left (sum_le_card_nsmul _ _ _ fun a m => ?_) h.1
-  obtain ⟨j, k⟩ := rows a (by grind)
-  rw [← k]
-  exact (single_le_sum (f := fun j => isoError (((ofRows 𝒜 d C).map f).app (d j))) (by simp) (mem_univ j)).trans_eq
-    ((sum_congr rfl fun _ _ => isoError_app ((ofRows 𝒜 d C).map f) _).trans sum_add_distrib)
-
-theorem exists_test {τ : Stability (𝔸.Mod R)} {β c : ℝ} {size : ℝ → ℕ} {W : Labels.Twists τ J β size} (hc : 0 ≤ c)
-    (back : ∀ X, τ.mass X ≤ c * τ.mass ((W.T W.last).obj X)) (K : 𝔸.Mod R ⥤ GrMod 𝒜 C) [K.IsHomological]
-    (lens : ∀ X a, len ((K.obj X).obj (d a)) = τ.rk 0 ((W.T a).obj X)) (zero : ∀ X, W.Regular X → ∀ a ∈ Icc (-b : ℤ) b, koszulHomologyLength 𝔹 g (K.obj X) a = 0) :
-    ∃ t L, Shear.IsTest τ t L ∧ IsWild (Test.onModules u d) L ∧ ∀ X, W.Regular X → u (K.obj X) = t X := by
-  have wild := h.modules rows
-  generalize L * #(Icc (-b : ℤ) b) = L' at wild
-  have := W.small.1; have := wild.1
-  have len_K (X) : len ((K ⋙ toModules 𝒜 d C).obj X) = ∑ a, τ.rk 0 ((W.T a).obj X) := sum_congr rfl fun a _ => lens X a
-  obtain ⟨t, test, eq⟩ := exists_extension (ν := fun X => u (K.obj X)) (L := L' * (Fintype.card J / β)) back hc (by positivity)
-    (fun {X Y Z} ⟨f, p, t⟩ x z => h.add (T := (ShortComplex.mk f p t.zero).map K) (fun a m => by
-      obtain ⟨j, k⟩ := rows a (by grind)
-      have e {M N : GrMod 𝒜 C} (f : M ⟶ N) : 𝟙 _ ≫ f.app (d j) = (Modules.row 𝒜 d C j).map ((toModules 𝒜 d C).map f) ≫ 𝟙 _ :=
-        (Category.id_comp _).trans ((Category.comp_id _).trans (Bands.row_map d j f)).symm
-      rw [← k]
-      exact ShortComplex.shortExact_of_iso (by exact ShortComplex.isoMk (.refl _) (.refl _) (.refl _) (e (K.map f)) (e (K.map p)))
-        ((shortExact_of_tri len_K t x.1 z).map_of_exact (Modules.row 𝒜 d C j))) fun a m => ⟨zero X x a m, zero Z z a m⟩)
-    fun {X} _ => by
-      have := wild.near (0 : (K ⋙ toModules 𝒜 d C).obj X ⟶ 0)
-      rw [wild.zero (isZero_zero _), sub_zero, isoError_eq, len_zero, RamanujanBound.rank_zero] at this
-      exact this.trans (by linear_combination L' * len_le_mass len_K X)
-  exact ⟨t, _, test.mono (le_max_left _ L'), ⟨le_max_of_le_right this, wild.super, wild.sum, fun f =>
-    (wild.near f).trans (mul_le_mul_of_nonneg_right (le_max_right ..) (isoError_nonneg f))⟩, fun _ r => (eq r).symm⟩
-
-end IsRowTest
-
 variable (finer : ∀ i, ∃ n : ℕ, 𝔸.x i ^ n ∈ Ideal.span (.range 𝔹.x))
 include finer
 

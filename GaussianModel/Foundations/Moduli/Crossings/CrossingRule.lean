@@ -89,8 +89,6 @@ theorem total_apply (m : MeasurableSet S) : c.κTotal S = ∫⁻ v, c.κ v S := 
 theorem total_ne_top {a b : ℝ} (p : 0 < a) (sub : S ⊆ line.pos ⁻¹' Icc a b) : c.κTotal S ≠ ⊤ :=
   ((measure_mono sub).trans_lt (c.crosses_total.finite (line.isCompact_preimage_pos isCompact_Icc) fun m => p.not_ge m.1)).ne
 
-theorem measurableSet_long (Λ) : MeasurableSet (long c Λ) := measurable_κ_apply c (line.measurable_pos measurableSet_Ioo) (.singleton 0)
-
 theorem regular_real (m : MeasurableSet S) (f : c.κTotal S ≠ ⊤) : c.Regular fun v => (c.κ v).real S := by
   simpa only [integral_indicator_one m] using
     c.regular_κ (P := S.indicator 1) (indicator_nonneg (by simp)) ((integrableOn_const f).integrable_indicator m)

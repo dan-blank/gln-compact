@@ -6,11 +6,6 @@ namespace GaussianFoundations
 open Filter Topology Probe RiemannRochFamily
 variable {Z : Flow} {L L' : Lin} [World L] [World L']
 
-def Primes.toAny (π : Primes Z) : AnyPrimes Z := ⟨π.P, π.cls, π.pos_pos, (π.exists_window one_pos).imp fun _ h =>
-  ⟨h.1, (tendsto_real.eventually h.2).frequently.mono fun t ⟨s, near, l⟩ => ⟨s, fun p m => by simpa using (Z.abs_pos_sub_le ..).trans (near p m), l⟩⟩⟩
-
-def Code.toAny {π : Primes Z} (c : Code L π) : AnyCode L π.toAny := { c with rk_eq := (c.rk_eq · 1), le_ht := c.le_ht }
-
 variable {π : AnyPrimes Z}
 
 theorem AnyPrimes.exists_cell (π : AnyPrimes Z) {δ : ℝ} (d : 0 < δ) : ∃ c > 0, ∀ T, ∃ (u : Z) (s : Finset π.P), T ≤ Z.pos u ∧

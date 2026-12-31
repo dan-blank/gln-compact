@@ -91,27 +91,12 @@ theorem map_sup_iff (x : c.Valued Ω) (a : c.Alg X) (b : c.Alg Y) : x (X ⊔ Y) 
   exact ⟨fun e => eq_of_le_of_rk_le (x.inf_le a b) (by rw [e] at h; linarith),
     fun e => (eq_of_le_of_rk_le (x.sup_le a b) (by rw [e] at h; linarith)).symm⟩
 
-theorem IsRegular.map_K_inf [Regularity c] (r : c.IsRegular x) (p : IsProfile φ) (q : IsProfile ψ)
-    (h : ∀ s t, ψ s < φ s → φ t < ψ t → s⁻¹ * t ∉ c.periods x) {k : ℕ} (l : mass (φ ⊔ ψ) ≤ k) :
-    x (c.K k (φ ⊓ ψ)) = x (c.K k φ) ⊔ x (c.K k ψ) := by
-  rw [← (map_sup_iff x (c.alg_K _ _) (c.alg_K _ _)).2 (c.K_sup p q k ▸ r.map_K_sup p q h k)]
-  refine congrArg (x ·) (eq_of_le_of_rk_le (sup_le (c.K_anti (p.inf q) p inf_le_left k) (c.K_anti (p.inf q) q inf_le_right k)) ?_).symm
-  have e {α} (a : IsProfile α) (b : α ≤ φ ⊔ ψ) : rk (c.K k α) = k - mass α :=
-    (c.rk_K a k).trans (max_eq_left (sub_nonneg.2 ((mass_mono a (p.sup q) b).trans l)))
-  have := rk_sup_add_inf (c.K k φ) (c.K k ψ)
-  rw [← c.K_sup p q] at this
-  linarith [e p le_sup_left, e q le_sup_right, e (p.sup q) le_rfl, e (p.inf q) inf_le_sup, mass_sup_add_inf p q]
-
 theorem IsRegular.map_K_sup_leg [Regularity c] (r : c.IsRegular x) {F} (l : c.IsLeg F) (p : IsProfile φ) (q : IsProfile ψ)
     (h : ∀ s t, ψ s < φ s → φ t < ψ t → s⁻¹ * t ∉ c.periods x) : x (F.K (φ ⊔ ψ)) = x (F.K φ) ⊓ x (F.K ψ) := by
   obtain ⟨f, g, e⟩ := l
   have k α : x (F.K α) = perm g (pack (x f.Φ) (x (c.K f.k α))) := by
     rw [e.K, x.map_perm g (f.factor.alg_K α), ← x.map_pack f.const f.packing (c.alg_K _ _) (f.indep (f.off (c.on_K _ _)))]; rfl
   rw [k, k, k, r.map_K_sup p q h, (x.isPacking f.const f.packing).packs.pack_inf, Hom.map_inf]
-
-theorem IsRegular.map_K_inf_leg [Regularity c] (r : c.IsRegular x) {F} (l : c.IsLeg F) (p : IsProfile φ) (q : IsProfile ψ)
-    (h : ∀ s t, ψ s < φ s → φ t < ψ t → s⁻¹ * t ∉ c.periods x) (m : mass (φ ⊔ ψ) ≤ F.width) : x (F.K (φ ⊓ ψ)) = x (F.K φ) ⊔ x (F.K ψ) :=
-  F.K_inf p q m ▸ (map_sup_iff x (F.alg_K _) (F.alg_K _)).2 (F.K_sup p q ▸ r.map_K_sup_leg l p q h)
 
 section
 variable {I : Type} {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Tensor (K i)] (c) (Λ : SitedUltraproduct 𝒰 K Ω) [Λ.Termwise] (x : ∀ i, c.Valued (K i))
@@ -128,8 +113,6 @@ def limit : c.Valued Ω where
   map_map f _ a := by simpa only [PPoint.map_map _ f a] using Λ.lim_map f (c.supported_values x (c.alg_of_const a))
 
 theorem limit_apply (X : L.Sub ι) : c.limit Λ x X = Λ.lim fun i => x i X := rfl
-theorem shift_limit (ξ) : c.shift ξ (c.limit Λ x) = c.limit Λ fun i => c.shift ξ (x i) := rfl
-
 theorem tendsto_excess_limit (a : c.Alg X) (b : c.Alg Y) : Tendsto (fun i => exc (x i X) (x i Y)) 𝒰 (𝓝 (exc (c.limit Λ x X) (c.limit Λ x Y))) :=
   Λ.tendsto_excess₂ (c.supported_values x a) (c.supported_values x b)
 

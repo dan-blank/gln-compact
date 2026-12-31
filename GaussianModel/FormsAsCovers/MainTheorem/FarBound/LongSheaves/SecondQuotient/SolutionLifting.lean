@@ -94,14 +94,6 @@ theorem bounded (cv : IsConvex D) : ∃ m : ℝ≥0, ∀ᶠ i in l, 𝔤 (cover 
   filter_upwards [bound, Below.iff.1 (k.deep.below κ.free cv) 1 one_pos] with i a b
   push_cast [ENNReal.coe_toNNReal (κ.free.finite cv)]; exact b.trans (add_le_add_left (mul_le_mul_right a _) _)
 
-theorem limit_isDeepInProduct [B.deep.NeBot] {𝔅} (spans : B.Spans 𝔅 wide) (f' : ScaledKernel κ' t') (room : HasRoom D H) :
-    IsDeepInProduct (A := (L · |>.host)) l f' fun i => (L i).lim (cover f (A i) D (Z i)) := by
-  refine ⟨fun i => f'.full ((L i).full (full_cover f)), (k.bounded (room.convex k.convex)).imp fun _ h => h.mono fun i => ((L i).gauge_bot _).trans, fun E => ?_⟩
-  obtain ⟨n, maps⟩ := f'.flows.wide E
-  obtain ⟨G, each⟩ := (spans.wide n 1 one_pos).exists
-  exact (k.tendsToZero_hull L room (B.cone.smul_mem zero_le_one G.2)).mono fun i => Gauge.mono_left _ (iSup₂_le fun s m => Submodule.map_le_iff_le_comap.2 fun _ =>
-    LatticeTranslates.mem_spanned ((each _ (maps m)).mem (fun _ => spans.exact) (B.convex G.2) zero_le_one))
-
 variable [∀ i, LosProperty (L i)]
 
 theorem tendsToZero_pure [Fintype J] (cv : IsConvex D) {E : J → P → ℝ} (each : ∀ j, IsConvex (E j)) (x : I → J → X.self.flat.Fn) :

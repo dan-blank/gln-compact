@@ -1,4 +1,4 @@
-import GaussianModel.MaassForms.Variety.IntersectionForm.Basic
+import GaussianModel.MaassForms.Variety.IntersectionForm.Main
 import GaussianModel.MaassForms.Variety.Roof.Gluing
 
 namespace Maass

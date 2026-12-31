@@ -98,29 +98,5 @@ theorem ae_takes (small : IsPart (⊤ : SubField E')) :
     ∀ᵐ z, ∃ ψ : SitedFieldEmbedding Fn b.V.Ω, ψ.comp a = b.emb.comp u ∧ 𝔰.Takes (P.diag.comp 𝔊.const.toSitedFieldEmbedding) (c.fixed P.V o F.pt z) b.V.emb (ψ.comp β) :=
   let ⟨_, _, fine⟩ := h.fine; h.small.eventually_takes small base.adjoin_eq fine (h.ae_rk base)
 
-theorem ae_rational : ∀ᵐ z, ∀ ψ : SitedFieldEmbedding Fn b.V.Ω, ψ.comp a = b.emb.comp u → 𝔰.Takes (P.diag.comp 𝔊.const.toSitedFieldEmbedding) (c.fixed P.V o F.pt z) b.V.emb (ψ.comp β) →
-    ∃ (I : Type) (𝒰 : Ultrafilter I) (x : SitedFieldEmbedding Fn (FieldUltrapower 𝒰 Ek)), Unbounded 𝒰.1 ∧ x.comp a = (udiag 𝒰 Ek).comp u ∧
-      ∀ {ι : Type} [Finite ι] (A : Fn.Sub ι) (X : I → Ek.Sub ι) [HasLim X], x A = ulim 𝒰 X → ∀ θ > 0, Tendsto (fun i => distMod θ (b.emb (X i)) (ψ A)) 𝒰 (𝓝 0) := by
-  obtain ⟨⟨V, s, d, lim⟩, _, _, fine⟩ := And.intro (h.exists_limit base) h.fine
-  obtain ⟨l, dense⟩ := TopologicalSpace.exists_dense_seq (CM.units × ℝ)
-  have := h.small.countable.to_subtype
-  filter_upwards [ae_all_iff.2 fun q : 𝔰.patterns × ℕ => Choice.ae_under h.off h.lines d (fine.mono fun _ => Fine.steady) (p := (q.1.1.push toAddress).map 𝔊.const.toSitedFieldEmbedding)
-    (fine.mono fun _ f => f.regular q.1 ((l q.2).1, (l q.2).2))] with z under ψ same takes
-  obtain ⟨𝒰, x, big, t, const, coord⟩ := lim z
-  obtain ⟨W, -⟩ := RankTwoForms.exists_valuedPow (𝒰 := 𝒰) (K := b.V.Ω) one_pos
-  let G := Closure.agreement (W.point.comp ((b.emb.upow 𝒰).comp x).toPoint) ((W.diag one_pos).comp ψ)
-  have mem {ι : Type} [Finite ι] (A : Fn.Sub ι) : G A ↔ W.point (b.emb.upow 𝒰 (x A)) = W.lim fun _ => ψ A := by rw [← W.diag_apply one_pos]; rfl
-  have top : ⊤ ≤ G := base.adjoin_eq.ge.trans <| SubField.adjoin_le.2 ⟨a.range_le.2 fun _ _ X => (mem _).2 (by rw [const, W.point_ultralimit₂, show ψ (a X) = _ from congr($same X)]; rfl),
-    fun ⟨p, r⟩ => dense.induction_on r ((G.closed _).preimage (β.continuous.comp (𝔰.continuous_coord p))) fun i => (mem _).2 <| by
-      refine (eq_of_le_of_rk_le ?_ (by rw [← W.diag_apply one_pos, W.point.rk_eq]; simp only [Emb.rk_eq, le_rfl])).symm
-      rw [coord, W.point_ultralimit₂, show ψ _ = _ from takes (p, l i), ← excess_eq_zero₂]
-      refine tendsto_nhds_unique (ValuedField.tendsto_excMod_atTop ..) (tendsto_const_nhds.congr' ((eventually_gt_atTop 0).mono fun θ q =>
-        tendsto_nhds_unique ((under (p, i) θ q).comp t) ((W.tendsto_excMod_lim (.of_forall fun _ => one_pos) _ _ q).congr fun w => ?_)))
-      rw [mul_one, (Closure.isScalingEmbedding₂ b.V).excMod_eq _ _ q, mul_one]; rfl⟩
-  refine ⟨_, 𝒰, x, big, SitedFieldEmbedding.ext fun _ _ X => (b.emb.upow 𝒰).eq_iff.1 ((const X).trans (by simp)), fun A X _ e θ q => ?_⟩
-  have := (mem A).1 (top trivial)
-  rw [e, show b.emb.upow 𝒰 (ulim 𝒰 X) = ulim 𝒰 (b.emb <| X ·) by simp, W.point_ultralimit₂] at this
-  simpa [this] using W.tendsto_distMod_lim (.of_forall fun _ => one_pos) (b.emb <| X ·) (fun _ => ψ A) q
-
 end Anchored
 end SteinbergForms.Scope

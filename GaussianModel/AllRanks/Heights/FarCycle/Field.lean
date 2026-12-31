@@ -143,9 +143,6 @@ protected theorem finsetInf {β : Type*} {s : Finset β} {X : β → ℕ → L.S
 
 theorem congr (h : C.Rep X Y) (e : ∀ i, ∀ᶠ k in C.𝒱 i, X k = X' k) : C.Rep X' Y := fun i => (h i).congr (e i)
 
-theorem tendsto_dist (h : C.Rep X Y) (h' : C.Rep X' Y') (i) : Tendsto (fun k => dist (X k) (X' k)) (C.𝒱 i) (𝓝 (dist Y Y')) := by
-  simpa using (h i).tendsto_dist (h' i)
-
 theorem unique [Nonempty ι] (h : C.Rep X Y) (h' : C.Rep X Y') : Y = Y' := by simpa using (h (Classical.arbitrary _)).unique (h' _)
 
 end Rep

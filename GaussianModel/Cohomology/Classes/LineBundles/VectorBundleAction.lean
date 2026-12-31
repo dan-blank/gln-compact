@@ -112,20 +112,7 @@ theorem times_cl (b : X.Bundle V) (s : E.IsSheaf) : times V E.cl = (E.tensor V).
   refine lift_cl ((exists_lift (fun _ _ _ e x _ z => (e.tensor b.flat).cl (x.tensor b) (z.tensor b)) (mul_nonneg c d) fun E e => ?_).imp fun _ => And.right) s
   grw [hC R _ (r R E e), hD R E (e.isSheaf X.ample_pol), mul_assoc]
 
-theorem exists_norm_times_le (b : X.Bundle V) : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R] (x : ClassSpace X R),
-    ‖times V x‖ ≤ C * ‖x‖ := by
-  obtain ⟨n, r⟩ := (eventually_regularFrom_tensor b X.ample_pol 0 0).exists
-  obtain ⟨C, c, hC⟩ := exists_norm_cl_le X.ample_pol (0 + n • X.pol)
-  obtain ⟨D, d, hD⟩ := exists_size_tensor_le b
-  obtain ⟨A, a, hA⟩ := exists_norm_le.{1} X.ample_pol 0 0
-  refine ⟨A * (C * D), by positivity, fun R _ _ _ _ => hA R _ _ _ (by positivity) fun E s e => ?_⟩
-  grw [times_cl b s, hC R _ (r R E e), hD R E s, mul_assoc]
-
 variable (x : ClassSpace X R)
-
-theorem times_add {u : U ⟶ V} {v : V ⟶ W} (s : X.ShortExact u.hom v.hom) (a : X.Bundle U) (b : X.Bundle V) (c : X.Bundle W) :
-    times V x = times U x + times W x := DFunLike.congr_fun (ext_sheaf (T := times U + times W) fun E e => by
-  rw [add_apply, times_cl a e, times_cl b e, times_cl c e, (E.short_tensor s c.flat).cl (e.tensor a) (e.tensor c)]) x
 
 theorem times_of_isoOn (u : V ⟶ W) (i : X.IsoOn .univ u.hom) : times V x = times W x :=
   congr(lift _ $(funext fun E : X.Rep R => (like_of_isoOn (tensorMap (𝟙 E) u) (i.lTensor E)).cl) x)
@@ -134,17 +121,6 @@ theorem times_line (g : X.G) : times (X.O.twist g) x = twist g x := DFunLike.con
   rw [times_cl (V := X.O.twist g) (bundle_of_flat (M := X.A)) e, twist_cl, (like_line E g).cl]) x
 
 theorem times_O : times X.O x = x := by rw [← times_of_isoOn x X.O.twistZero.hom (.of_bijective bijective_id), times_line, twist_zero]
-
-theorem times_twist (b : X.Bundle V) (g : X.G) : times V (twist g x) = twist g (times V x) := by
-  refine DFunLike.congr_fun (ext_sheaf (S := times V ∘L twist g) (T := twist g ∘L times V) fun E e => ?_) x
-  simp only [ContinuousLinearMap.comp_apply, twist_cl, times_cl b e, times_cl b (e.twist g)]
-  exact (like_tensor (E := E.twist g) (F := (E.tensor V).twist g) (E.toMod.twistTensor V g) fun _ _ _ => rfl).cl
-
-theorem times_times (a : X.Bundle V) (b : X.Bundle W) : times W (times V x) = times (V.tensor W) x := by
-  refine DFunLike.congr_fun (ext_sheaf (S := times W ∘L times V) fun E e => ?_) x
-  rw [ContinuousLinearMap.comp_apply, times_cl a e, times_cl b (e.tensor a), times_cl (V := V.tensor W) (a.tensor b) e]
-  exact (like_tensor (E := E.tensor V) (F := E.tensor (V.tensor W)) (E.toMod.tensorAssoc V W) fun _ m _ =>
-    m.inductionOn (fun _ _ => rfl) fun _ _ a b => by simp only [map_add, add_tmul, a, b]).cl
 
 theorem times_ord (b : X.Bundle V) (c : X.Coherent W) : times V (ord R W) = ord R (W.tensor V) := by
   refine (times_cl b (isSheaf_times R c)).trans (like_tensor (E := W.times R R) (F := (W.tensor V).times R R)
@@ -172,26 +148,5 @@ theorem pull_times (f : Map Y X) [f.Linear] [t : f.FiniteTor] (b : X.Bundle V) :
   simp only [ContinuousLinearMap.comp_apply]
   rw [times_cl b s, pull_cl f s (hn R E e).1, times_cl (b.pull f) (hn R E e).2, ← (like_pull_tensor E V f).cl]
   exact pull_cl f (s.tensor b) fun i => Set.univ_disjoint.2 ((Mod.null_iff _).1 (key n E e i (by omega)))
-
-theorem push_times (f : Map Y X) [f.Linear] (b : X.Bundle V) (y : ClassSpace Y R) : push f (times (f.pull V) y) = times V (push f y) := by
-  have b' := b.pull f
-  have := b'.finite
-  obtain ⟨B, hB⟩ := (f.pull V).exists_good_tensor
-  have key (E : Y.Rep R) (s : E.IsSheaf) (r : ∀ b ∈ insert 0 B, E.Regular (f.deg X.pol) b) : push f (times (f.pull V) E.cl) = times V (push f E.cl) := by
-    obtain ⟨s', e⟩ := push_good f s (r 0 (by simp))
-    rw [e, times_cl b s', times_cl b' s, (push_good f (s.tensor b') fun n => hB E.toMod (fun x => .inr (b'.flat x trivial)) _ fun b m => by
-      simpa [add_comm] using r b (by simp [m]) n).2]
-    let i := Mod.tensorComm .. ≪≫ Mod.isoOfBijective _ (f.projection_bijective E.toMod V) ≪≫ f.pushCongr ((f.pull V).tensorComm E.toMod)
-    have hi (m v) : f.fromPush (E.toMod.tensor (f.pull V)) (i.hom (m ⊗ₜ v)) = f.fromPush _ m ⊗ₜ f.toPull V v :=
-      (f.fromPush_pushMap ((f.pull V).tensorComm E.toMod).hom _).trans (congrArg _ (f.fromPush_projection E.toMod V v m))
-    have c (r : R) : ((E.push f).tensor V).op r ≫ i.hom = i.hom ≫ ((E.tensor (f.pull V)).push f).op r := f.push_ext fun x =>
-      x.inductionOn (fun m v => (hi _ v).trans (.trans (congrArg (· ⊗ₜ[Y.A] f.toPull V v) (E.fromPush_act f r m))
-        (((E.tensor (f.pull V)).fromPush_act f r _).trans (congrArg _ (hi m v))).symm)) fun _ _ a b => by simp only [map_add, a, b]
-    exact (like_of_bijective (E := (E.push f).tensor V) (F := (E.tensor (f.pull V)).push f) ⟨i.hom, fun r m => congr($(c r).hom m)⟩ (Mod.equiv i).bijective).symm.cl
-  refine DFunLike.congr_fun (ext_twist (S := push f ∘L times (f.pull V)) (T := times V ∘L push f) Y.ample_pol 0 fun E (s : E.IsSheaf) => ?_) y
-  obtain ⟨h, g, hh, r⟩ := id s
-  filter_upwards [(insert 0 B).eventually_all.2 fun b _ => eventually_regularFrom hh Y.ample_pol (.inl (X.generated_pol.comap f)) g b] with n H
-  rw [(like_H _).cl]
-  exact key _ ((like_H _).isSheaf (s.twist _)) fun b m j => (regularFrom_twist.2 (H b m R E r) j).good
 
 end GaussianCohomology.ClassSpace

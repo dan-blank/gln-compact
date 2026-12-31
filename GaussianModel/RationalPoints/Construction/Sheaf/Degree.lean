@@ -69,9 +69,6 @@ theorem le_h0 (h : V.IsFiniteDegreeSubquotient x Y' Y) (k : V.Fin x X) (l : Y' �
   refine le_of_eq_of_le ?_ (GaussianFoundations.le_h0 (subquotient_eval_lift h) (bundle_eval_of_finite k) (PHom.mono _ h.1.2.1 k.2.1 l) (PHom.mono _ k.2.1 h.2.2.1 l') _)
   rw [PartialRankEmbedding.rk_eq _ k.2.1, PartialRankEmbedding.rk_eq _ h.1.2.1, deg, deg]; ring
 
-theorem deg_prod {X : L.Sub κ} (h : V.Fin x Y) (k : V.Fin x X) : V.deg x (Y.prod X) = V.deg x Y + V.deg x X := by
-  simp only [deg, rk_prod, PHom.map_prod _ (moving_of_finite h) (moving_of_finite k), Degrees.ht_prod (bundle_eval_of_finite h) (bundle_eval_of_finite k)]; ring
-
 theorem deg_pi {κ : Type} [Fintype κ] {Y : κ → L.Sub ι} (h : ∀ j, V.Fin x (Y j)) : V.deg x (pi Y) = ∑ j, V.deg x (Y j) := by
   simp only [deg, rk_pi, PHom.map_pi _ (moving_of_finite <| h ·), ht_pi (bundle_eval_of_finite <| h ·), Finset.sum_sub_distrib, Finset.mul_sum]
 

@@ -63,8 +63,6 @@ theorem interp_nonneg (h : ∀ v, 0 ≤ a v) (z) : 0 ≤ M.interp a z := by simp
 theorem interp_pos (h : ∀ v, 0 ≤ a v) : 0 < M.interp a z ↔ ∃ v, 0 < a v ∧ 0 < M.hat v z :=
   (Finset.sum_pos_iff_of_nonneg fun v _ => mul_nonneg (h v) (M.nonneg v z)).trans (exists_congr fun _ => by rw [and_comm]; simp +contextual)
 
-theorem exists_hat_pos (z) : ∃ v, 0 < M.hat v z := by simpa [M.depth_pos] using M.interp_pos (a := fun _ => 1) (z := z) (by simp)
-
 theorem interp_smul (γ : Γ) (a z) : M.interp a (γ • z) = M.interp (fun v => a (γ • v)) z := by
   simp only [interp_eq_finsum]; rw [← finsum_comp_equiv (MulAction.toPerm γ)]; simp
 

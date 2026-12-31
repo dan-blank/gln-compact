@@ -49,21 +49,4 @@ theorem eventually_big : ∀ᶠ j in atTop, ∃ k ≥ (0 : ℝ), X₀.IsBig (Θ.
     ⟨z.le, Divisors.add_mem (Θ.isHull h.units j).convex (Divisors.smul_mem z.le h.convex_legs), add_nonneg (Θ.Q_nonneg χ j) (smul_nonneg z.le (legs_nonneg χ)),
       (div_pos_iff_of_pos_right (by positivity)).1 l⟩
 
-include f in
-theorem exists_rays [NeZero d] (mem : π (legs χ) ∈ half.cone) : ∀ᶠ j in atTop, ∀ {A : ℕ → P₀ → ℝ}, X₀.ExcessTendstoZero (legs χ) atTop A (fun _ => Θ.Q χ j) → (∀ i, IsConvex (A i)) →
-    ∀ {H : (convex P).Convex} {Z : Deg H} {g : ℕ → Deg H}, X.IsBig H → (∀ i m, π (Θ.Q χ m ⊔ A i) ∈ Deg H) → IsBase half Z →
-    (∀ i, (g i).1 = π (A i) ∧ Transport.IsAmple (X.self.all.rich H) (g i)) → ∀ (k : ℕ) {scale : Level → ℕ}, (∀ i, Tendsto (scale ⟨i, ·⟩) Variety.late atTop) →
-    ∃ R : Rays half (Θ.Q χ) H, R.Z = Z ∧ R.k = k ∧ R.scale = scale ∧ ∀ i, R.h i = g i.1 ∧ (R.ω i).1 = π (Θ.Q χ i.2 ⊔ A i.1) := by
-  filter_upwards [eventually_big h Θ] with j ⟨_, k0, big⟩ A late c H Z g large deg base eq k scale top
-  have mono := f.isPull.monotone
-  have q (m) : IsConvex (Θ.Q χ m) := (Θ.isHull h.units m).convex
-  have r := map_levels ▸ runs
-  refine ⟨⟨Z, base, (g ·.1), fun i => ⟨_, deg i.1 i.2⟩, (eq ·.1 |>.2), large, fun _ => f.isPull.convex (Divisors.sup_mem (q _) (c _)),
-    fun i => ⟨(map_zero π).ge.trans (mono (le_sup_of_le_left (Θ.Q_nonneg χ _))), mono le_sup_left, (eq _).1.trans_le (mono le_sup_right)⟩, fun a one => ?_, k, scale, top⟩, by simp⟩
-  filter_upwards [(r.term.mono_right Nat.hyperfilter_le_atTop).eventually (eventually_below half f late c (q j) h.convex_legs (legs_nonneg χ) mem k0 big one), r.later fun _ => j] with i b l
-  refine ⟨i.2, (Half.Below.of_le ?_).trans ((b.add (.of_le (le_refl (π (Θ.Q χ i.2 - Θ.Q χ j))))).trans (.of_le ?_))⟩ <;> simp only [← map_smul, ← map_add] <;> refine mono fun p => ?_
-  all_goals have : Θ.Q χ j p ≤ Θ.Q χ i.2 p := Θ.Q_mono χ l p
-  · dsimp; grind
-  · dsimp; nlinarith
-
 end FormsAsCovers.Summit.Robustness.Whole

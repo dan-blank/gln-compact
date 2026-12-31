@@ -54,24 +54,4 @@ theorem comp (h : HasMean f c) {a : ℝ} (z : a ≠ 0) (b : ℝ) : HasMean (fun 
 
 end HasMean
 
-theorem exists_zero (k : Continuous f) (z : 0 < T) (h : ∫ x in 0..T, f x = 0) : ∃ t ∈ Icc 0 T, f t = 0 := by
-  have d x := (k.integral_hasStrictDerivAt 0 x).hasDerivAt
-  obtain ⟨t, m, e⟩ := exists_hasDerivAt_eq_zero z (fun x _ => (d x).continuousAt.continuousWithinAt) (by simp [h]) fun x _ => d x
-  exact ⟨t, Ioo_subset_Icc_self m, e⟩
-
-theorem abs_le_derivative (n : ℕ) {f : ℕ → ℝ → ℝ} {B : ℝ} (z : 0 < T) (d : ∀ n t, HasDerivAt (f n) (f (n + 1) t) t)
-    (p : Periodic (f 0) T) (e : ∃ t ∈ Icc 0 T, f 0 t = 0) (b : ∀ t ∈ Icc 0 T, |f n t| ≤ B) : ∀ t ∈ Icc 0 T, |f 0 t| ≤ B * T ^ n := by
-  induction n generalizing f with
-  | zero => simpa using b
-  | succ n ih =>
-    obtain ⟨r, m, q⟩ := exists_hasDerivAt_eq_zero z (fun x _ => (d 0 x).continuousAt.continuousWithinAt) p.eq.symm fun x _ => d 0 x
-    have k := ih (f := fun n => f (n + 1)) (fun n => d _)
-      (fun t => ((d 0 (t + T)).comp_add_const t T).unique (by rw [p.funext]; exact d 0 t)) ⟨r, Ioo_subset_Icc_self m, q⟩ b
-    obtain ⟨s, u, e⟩ := e
-    intro t v
-    have l := (convex_Icc 0 T).norm_image_sub_le_of_norm_hasDerivWithin_le (fun x _ => (d 0 x).hasDerivWithinAt) k u v
-    rw [e, sub_zero] at l
-    rw [pow_succ, ← mul_assoc]
-    exact l.trans (mul_le_mul_of_nonneg_left (by rw [Real.norm_eq_abs]; grind) ((abs_nonneg _).trans (k t v)))
-
 end Maass.Automorphic.Decay

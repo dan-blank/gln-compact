@@ -29,10 +29,6 @@ theorem dist_move_gate_eq_sheared (S : System) (f g : Ω → A) (y z) :
 theorem isChartFlag_gated (h : ∀ v, IsChartFlag W.toSystem (C v)) (f : ℕ × G → Ω → A) (v) :
     IsChartFlag W.toSystem (W.gated C f v) := ((isChartFlag_zero _).oplus (h v)).move _
 
-theorem markedAt_move {Good S} {C : ℕ × G → W.Flag Ω} (h : MarkedAt W.Split Good S C) (e : ℕ → Ω ≃ Ω') :
-    MarkedAt W.Split Good S fun v => W.move (e v.1) (C v) :=
-  ⟨h.good, fun v k => by simp [h.zero v k], fun p γ γ' k => by rw [h.unsplit p γ γ' k]⟩
-
 theorem isMarking_move {C : ℕ × G → W.Flag Ω} (h : IsMarking W.Split C) (e : ℕ → Ω ≃ Ω') :
     IsMarking W.Split fun v => W.move (e v.1) (C v) :=
   ⟨h.supp.imp fun _ z v k => by simp [z v k], fun p γ γ' k => by rw [h.unsplit p γ γ' k]⟩

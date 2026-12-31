@@ -79,17 +79,6 @@ theorem deep_core_near (m : x.2 ∈ Y) (a : φ.Near (P.ball x.2 S.wide) fun _ =>
     Deep (t - (1 - P.err) * P.depth) (c.core * c.read φ) :=
   c.deep_near h m c.proj_core.deep (sub_le_self _ (mul_pos (sub_pos.2 P.err_mem.2) P.depth_pos).le) D.inner_lt.le (fun _ => c.deep_core) a k
 
-theorem exists_map (m : x.2 ∈ Y) (M : L.End) (a : ∀ χ : L.Fun, χ.Analytic (P.ball x.2 S.wide) → (M χ).Analytic (P.ball x.2 S.wide))
-    (b : ∀ χ A t, ∀ V ⊆ P.ball x.2 S.wide, Low χ A V t → Low (M χ) A V (t + s)) : ∃ u, Deep (s - 3 * P.loss) u ∧ ∀ φ t, Tamed P D x.2 t φ →
-      Small (t + s + P.err * P.depth - 5 * P.loss) (2 * n * P.err * μ) (c.read (M φ) - u * c.read φ) := by
-  refine ⟨_, c.proj_core.deep.mul (c.deep_of_ball h m ((b _ _ _ _ (P.ball_mono _ D.outer_le) c.low_lift).of_le (subset_univ _) .rfl le_rfl)),
-    fun φ t k => ⟨(c.jets - c.core) * c.read (M φ), ?_, (rank_mul_le_left ..).trans c.rank_margin⟩⟩
-  obtain ⟨⟨χ, i, e⟩, _⟩ := And.intro k.near P.loss_pos
-  refine (c.deep_core_near h m ⟨_, a _ (i.sub ((c.analytic _).smul (c.read φ))), ?_⟩ (b _ _ _ _ (h.tube_subset m _ D.inner_lt.le)
-    ((c.low_sub h m k).of_le (smul_set_mono P.leaves.core_subset) (h.tube_anti (sub_le_self _ P.loss_pos.le)) le_rfl))).mono.of_eq ?_
-  · rw [← map_sub, sub_sub_sub_cancel_right]; exact (b _ _ _ _ .rfl e).of_le .rfl .rfl
-  simp only [map_sub, map_smul, op_smul_eq_mul, sub_mul, c.jets_read]; noncomm_ring
-
 theorem exists_move (c' : Cell L P D Z μ x') (m : x.2 ∈ Y) (m' : x'.2 ∈ Y) {γ} (f : L.toSL γ ∈ F) (g : (L.toG γ * x.1)⁻¹ * x'.1 ∈ P.leaves.step)
     (w : x.1 • P.leaves.supp ⊆ L.window) (d : apart x'.2 (L.toSL γ • x.2) ≤ S.wide) (b : ‖x'.2.base - x.2.base‖ ≤ D.inner) :
     ∃ u : Bop K, u.On Z ∧ Deep (-(3 * P.loss)) u ∧ ∀ φ t, Tamed P D x.2 t φ → Tamed P D x'.2 t φ →

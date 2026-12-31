@@ -107,7 +107,6 @@ theorem hp_eq (b : ℝ) (A : L.Sub ι) (w : ℝ) :
 theorem le_smoothing (hX : Bdl X) (h : hp b A w ≤ -ht X - |b| * exc X A + w * rk X) : X ≤ smoothing b A w :=
   ((inside ⊤).price A b).le_best ⟨hX, le_top⟩ (sub_nonpos.2 h)
 
-theorem smoothing_mono (b : ℝ) (A : L.Sub ι) : Monotone (smoothing b A) := Super.best_mono _
 theorem tendsto_smoothing_right (b : ℝ) (A : L.Sub ι) (w : ℝ) : Tendsto (smoothing b A) (𝓝[≥] w) (𝓝 (smoothing b A w)) := Super.tendsto_best ..
 
 theorem hp_le_hp_add_mul_exc (b : ℝ) (A A' : L.Sub ι) (w : ℝ) : hp b A w ≤ hp b A' w + |b| * exc A A' :=

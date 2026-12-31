@@ -46,8 +46,6 @@ structure Style where
 
 @[simps] def Style.ofShift (δ : PrimePlace L → UnitAddCircle) (h : IsMarks D δ) : Style D := ⟨fun _ => 1, δ, by simp, .const _, h⟩
 
-@[simps!] def Style.ofPrime (δ : Nat.Primes → ℝ) : Style D := .ofShift (fun ω => δ ω.1) (.of_prime fun p => (δ p : UnitAddCircle))
-
 @[simps!] def Style.plain : Style D := .ofShift (fun _ => 0) (.const _)
 
 namespace Box

@@ -160,10 +160,6 @@ theorem solves_origin (α : Qbar) : F.Solves (F.origin α) fun _ => α := by
     · convert ((isIntegral_intCast n).pow (m + 1)).mul h using 1
       rw [← k i, eq]; simp; ring
 
-theorem origin_mem (α : Qbar) : F.origin α ∈ F.integralSequences := (F.solves_origin α).1
-
-theorem exists_origin (α : Qbar) : ∃ r ∈ F.integralSequences, ∀ i, F.origin α i ^ (F.q i : ℕ) - F.origin α i = α + (F.q i : ℕ) * r i := (F.solves_origin α).exists_eq
-
 theorem q_pos (i) : (0 : ℝ) < (F.q i : ℕ) := by simp
 
 theorem exists_tendsto_angle [F.Principal] (θ : Adele) : ∃ j : F.I → FldInt, Tendsto (fun i => j i * (F.p i).inv) F.𝒰 (𝓝 θ) :=
@@ -181,8 +177,6 @@ theorem natDegree_equation (a J i) : (F.equation a J i).natDegree = (J i).card :
 variable [Countable F.I]
 
 theorem integral_pow (h : a ∈ F.integralSequences) {n : F.scale → ℕ} (s : Short n) : F.Integral fun i => a i.1 ^ n i := ((F.mem_integers_iff_eventually_powers_integral.1 h).and (short_at s)).mono fun _ h => h.1 h.2
-
-theorem integral_const (h : a ∈ F.integralSequences) : F.Integral fun i => a i.1 := by simpa using F.integral_pow h (.const 1)
 
 theorem integral_int {k : F.scale → ℤ} {n : F.scale → ℕ} {B : F.I → ℕ} (s : Short n) (h : ∀ᶠ i in F.scale.𝒰, |k i| ≤ B i.1 ^ n i) : F.Integral fun i => k i :=
   ((short_at s).and (eventually_along.1 h)).mono fun i h => integral_int_at (B := B i) _ h.1 h.2

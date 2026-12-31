@@ -68,6 +68,4 @@ theorem Tower.integerTraces : IntegerTraces := Traces.Congruences.integerTraces 
   let ⟨_, c, B, _⟩ := h ℓ M t (T.mostlyIntegral o t)
   Traces.approximable T c B (p := ⟨p, g.prime⟩) o s g f
 
-theorem Tower.integerFacts : IntegerFacts := (T.integerTraces h).facts
-
 end GaussianFoundations.SlidingFunctions

@@ -146,26 +146,11 @@ abbrev free : Free π.grid where
     rw [vol] at big
     exact bot_unique (ENNReal.le_of_add_le_add_right ENNReal.ofReal_ne_top ((add_le_add le_rfl big).trans (e.ge.trans (zero_add _).ge)))
 
-theorem free_divides : π.free.Divides := π.divides
-
 theorem hasModels : π.free.HasModels (models Y) where
   add := areModels.add
   smul := areModels.smul
   mem m := (areModels.mem (π.convex ..) m).mono fun _ m => π.grid.of_le m (Nat.le_succ _) (Nat.le_succ _)
   null {_ _ v a} _ h := Rk.eq_zero (Submodule.span_singleton_eq_bot.2 (eq_zero_of_models ((h.and (areModels.smul a v)).mono fun _ k => k.2.trans k.1))).le
-
-abbrev zeroBand : Band (ConstantUltraPower Y) (Fn Y) := π.grid.coordinateFibreBand π.x.isUnit
-
-abbrev box (m : ℕ) : Box π.zeroBand := π.free_divides.box _ (π.free.monic.pow m)
-
-theorem exists_twist : ∃ η, η * (π.grid.ξ - 1) = 1 := (isUnit_of_central (fun a => (π.fast.2 a).sub_left (.one_left _)) fun e => by
-  have h := π.free.step 1 0
-  rw [show π.grid.ξ = 1 from sub_eq_zero.1 e, map_one, Module.End.one_eq_id, Submodule.map_id, sup_idem] at h
-  have := π.free.G.triangle (π.free.row 1 2) (π.free.row 1 1) ⊥
-  rw [h, zero_add, π.free.vol, π.free.vol, ENNReal.ofReal_le_ofReal_iff (by simp [π.pos.le])] at this
-  push_cast at this; linarith [π.pos]).exists_left_inv
-
-theorem hasModels_twist {η} (inv : η * (π.grid.ξ - 1) = 1) : (π.free.twist inv).HasModels (models Y) := π.hasModels.twist inv (areModels.mem (π.convex ..))
 
 end Pencils
 end FormsAsCovers.Summit.Far.Wild.Base

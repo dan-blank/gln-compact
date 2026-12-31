@@ -95,8 +95,6 @@ instance : Module ℝ≥0 W.Weight where
   add_smul _ _ _ := Weight.ext (add_smul ..) (add_smul ..) (add_smul ..)
   zero_smul _ := Weight.ext (zero_smul ..) (zero_smul ..) (zero_smul ..)
 
-protected theorem min_comm : min u w = min w u := Weight.ext (sup_comm ..) (inf_comm ..) (sup_comm ..)
-
 def deg : ℝ := W.degree u.sys
 
 @[simp] theorem deg_nonneg : 0 ≤ u.deg := W.degree_nonneg _
@@ -107,8 +105,6 @@ def deg : ℝ := W.degree u.sys
 @[simp] theorem basic_deg (b) : (W.basic b).deg = W.deg (W.sys b) := by simp [deg]
 
 theorem min_deg (h : w.sys ≤ u.sys) : (min u w).deg = u.deg := by simp [deg, h]
-
-theorem min_deg_le : (min u w).deg ≤ u.deg + w.deg := (W.degree_mono (sup_le le_self_add le_add_self)).trans_eq (add_deg u w)
 
 section
 variable (s : Finset I) (u : I → W.Weight)

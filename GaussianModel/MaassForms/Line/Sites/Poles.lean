@@ -33,13 +33,6 @@ theorem IsLevel.poly_of_tendsto (h : IsLevel ℓ σ r) {d : σ → ℕ} (t : Ten
   lift r i to ℕ using p with n
   rw [div_le_iff₀ (by positivity), zpow_mul'] at l; exact_mod_cast l
 
-theorem IsLevel.poly_slots (h : IsLevel ℓ σ r) (D : Div ℓ) : σ.Poly fun i => Fintype.card (Slots (orders (r i) (σ.N i) D)) := by
-  simpa only [card_slots] using h.poly_of_tendsto (tendsto_degree_orders h.tendsto D)
-
-theorem exists_isLevel : ∃ m, IsLevel ℓ σ m := by
-  obtain ⟨m, t, h⟩ := σ.exists_slow fun m => σ.tendsto_N.eventually_ge_atTop (ℓ ^ m)
-  exact ⟨(m ·), tendsto_natCast_atTop_atTop.comp t, Scale.Poly.N.mono h⟩
-
 namespace Poles
 
 def ofDivisor (h : IsLevel ℓ σ r) (D : Div ℓ) : Poles ℓ r D.mass fun i => Slots (orders (r i) (σ.N i) D) where

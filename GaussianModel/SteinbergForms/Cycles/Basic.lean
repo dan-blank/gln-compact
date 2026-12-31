@@ -109,8 +109,6 @@ theorem D_le_null (i) : Y.space ⊓ M.space ⊓ ((M.frame (π i)).translate (g i
 theorem null_id (M : Tuple Ω G P ι) :
     Y.null M id 1 = Y.space ⊓ M.space ⊓ Y.rel ⊔ univ.sup fun i => Y.space ⊓ M.space ⊓ (M.frame i).D (Y.frame i) (Y.cell i) := by simp [null]
 
-theorem number_nonneg : 0 ≤ Y.number M π g := div_nonneg (exc_nonneg ..) (mul_pos Y.unit_pos M.unit_pos).le
-
 variable {Y}
 
 theorem LiesOn.sites (h : Y.LiesOn U) : Y.sites ⊆ U := Y.sites_subset.2 h.frame
@@ -180,9 +178,6 @@ theorem HasPoly.mul_right (h : Y.HasPoly S π g w p) (k : κ → G) : Y.HasPoly 
 
 theorem poly_mul_right (Y : Sheaf Ω G P ι) (π : ι → κ) (g) (h : κ → G) : Y.poly S π (g * h ∘ π) = Y.poly S π g :=
   poly_congr fun _ _ => ⟨fun k => by convert k.mul_right h⁻¹; ext; simp, fun k => k.mul_right h⟩
-
-theorem euler_mul_right (Y : Sheaf Ω G P ι) (π : ι → κ) (g) (h : κ → G) : Y.euler S π (g * h ∘ π) = Y.euler S π g := by
-  rw [euler, poly_mul_right, euler]
 
 theorem HasPoly.reindex (h : Y.HasPoly S π g w p) (e : ι' ≃ ι) (f : κ ≃ κ') : (Y.reindex e).HasPoly S (f ∘ π ∘ e) (g ∘ e) w (p.rename (Prod.map f id)) := fun M m l o => by
   have k := h (M.comap f) (fun _ => m _) (fun _ => l _) ⟨fun i => by simpa using o.frame (e.symm i), by simpa using o.rel⟩

@@ -51,9 +51,6 @@ theorem integrable_haar {c : Z.ker → E} (h : Continuous c) : Integrable c (haa
 theorem integrable_split {f : Z → E} : Integrable (fun p : ℝ × Z.ker => f (Z.real p.1 * p.2)) (volume.prod (haar Z)) ↔ Integrable f :=
   (measurePreserving_split Z).integrable_comp_emb (split Z).measurableEmbedding
 
-theorem lintegral_split {f : Z → ENNReal} (m : Measurable f) : ∫⁻ z, f z = ∫⁻ ξ, ∫⁻ g, f (Z.real ξ * g) ∂haar Z := by
-  rw [← (measurePreserving_split Z).lintegral_comp m]; exact lintegral_prod _ (m.comp (split Z).measurable).aemeasurable
-
 theorem integrable_comp_pos {φ : ℝ → E} (h : Integrable φ) : Integrable fun z => φ (Z.pos z) :=
   Z.measurePreserving_pos.integrable_comp_of_integrable h
 

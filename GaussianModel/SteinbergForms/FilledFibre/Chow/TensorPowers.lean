@@ -16,7 +16,6 @@ def sol (T : J → Bop K) (w : J → ℝ) : K.Mod Unit := inter fun j => (T j).v
 theorem sol_le (T : J → Bop K) (w j) : sol T w ≤ (T j).val.submodulePreimage (ball (w j)) := inter_le _ j
 theorem le_sol {M} : M ≤ sol T w ↔ ∀ j, (T j).val.act M ≤ ball (w j) := by simp [sol, act_le_iff]
 theorem twist_sol (t) (T : J → Bop K) (w) : twist t (sol T w) = sol T (t + w ·) := by simp [sol, ← preact_twist]
-theorem sol_anti (T : J → Bop K) (l : ∀ j, w' j ≤ w j) : sol T w ≤ sol T w' := le_sol.2 fun j => (le_sol.1 le_rfl j).trans (by gcongr; exact l j)
 theorem lies_sol (h : ∀ j, (T j).On Z) (w) : Lies Z (sol T w) := Class.inter _ fun j => Lies.lies_submodulePreimage (Z := ball (w j)) (by sites) (h j)
 @[simp] theorem span_sol (T : J → Bop K) (w) : span (sol T w) = ⊤ := by ext; simp [sol]
 

@@ -66,8 +66,6 @@ theorem exists_sees (h : ∀ᶠ X in 𝓡.frames a b, p X) (c : U.Countable) :
   have v : Frame.Valid ⟨N, κ i⟩ := ⟨n, f.unit_pos i⟩
   exact ⟨_, v, d, h _ (Prod.ext e rfl) v, e ▸ r _ (.refl _), e ▸ s⟩
 
-theorem neBot_frames : (𝓡.frames a b).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ h => (𝓡.exists_sees pa pb h Set.countable_empty).imp fun _ h => h.2.2.1
-
 theorem eventually_mul (pa' : 0 < a') (pb' : 0 < b') (q : Samp K P → ℝ → Prop) (h : ∀ᶠ Z in 𝓡.frames (a + a') (b + b'), q Z.toSample₂ Z.κ) :
     ∀ᶠ X in 𝓡.frames a b, ∀ᶠ T in 𝓡.frames a' b', q (X.toSample₂ * T.toSample₂) T.κ := by
   filter_upwards [tendsto_pair.eventually (eventually_curry_iff.1 ((𝓡.mul pa pb pa' pb').eventually (eventually_copies.1 h))), eventually_valid] with X h x

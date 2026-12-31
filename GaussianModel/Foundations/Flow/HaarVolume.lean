@@ -50,8 +50,6 @@ theorem volume_setOf_pos_mem_Ico (a b : ℝ) : volume {z | a ≤ Z.pos z ∧ Z.p
 theorem volume_pos_mem_Icc (a b : ℝ) : volume {z | a ≤ Z.pos z ∧ Z.pos z ≤ b} = ENNReal.ofReal (b - a) :=
   (Z.volume_preimage_pos measurableSet_Icc).trans Real.volume_Icc
 
-theorem volume_pos_mem_Ico_zero_one : volume {z | 0 ≤ Z.pos z ∧ Z.pos z < 1} = 1 := by simp [volume_setOf_pos_mem_Ico]
-
 theorem eq_smul_volume (μ : Measure Z) [SigmaFinite μ] [IsMulLeftInvariant μ] : μ = μ (Z.pos ⁻¹' Icc 0 1) • volume := by
   have h := haarMeasure_unique μ Z.unitSlab
   exact h

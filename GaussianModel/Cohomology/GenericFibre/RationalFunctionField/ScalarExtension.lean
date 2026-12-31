@@ -137,8 +137,4 @@ variable (k K R) in
 theorem nonempty_ratExt (σ : Type) [Finite σ] [Algebra (MvPolynomial σ k) K] [IsScalarTower k (MvPolynomial σ k) K] [IsFractionRing (MvPolynomial σ k) K] :
     Nonempty (RatExt k K R) := ((IsAdjoinable.mvPolynomial k R σ).fraction fun _ => (IsScalarTower.algebraMap_apply k (MvPolynomial σ k) K _).symm).nonempty
 
-variable (R) in
-theorem nonempty_ratExt_of_laurent (σ : K →+* LaurentSeries k) (e : ∀ c, σ (algebraMap k K c) = HahnSeries.C c) : Nonempty (RatExt k K R) :=
-  ((IsAdjoinable.self k R).laurent.of_injective σ σ.injective e).nonempty
-
 end GaussianCohomology

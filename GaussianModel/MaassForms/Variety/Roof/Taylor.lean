@@ -110,8 +110,6 @@ theorem below_cls {X} (x : 𝓕.Rational X) (h : ∀ i, 𝓕.deg X i ≤ C) : Be
 
 theorem degree_rulings (i) : 𝓕.degree i 𝓕.rulings = 1 := by classical simp [rulings, degree_ruling]
 
-theorem below_rulings : Below 1 𝓕.rulings := ⟨by simp, fun i => (degree_rulings i).le⟩
-
 theorem Below.mono (x : Below s ξ) (l : s ≤ t) : Below t ξ := ⟨x.nef, fun i => (x.le i).trans l⟩
 
 theorem Below.add (x : Below s ξ) (y : Below t η) : Below (s + t) (ξ + η) :=

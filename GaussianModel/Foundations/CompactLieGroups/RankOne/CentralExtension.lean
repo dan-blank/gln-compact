@@ -72,21 +72,4 @@ theorem S3.exists_section : ∃ σ : S3 →* G, Continuous σ ∧ ∀ q, p (σ q
 
 end
 
-theorem SpecialOrthogonalThree.exists_lift (p : G →* SpecialOrthogonalThree) (c : Continuous p) (s : Surjective p) (z : p.ker ≤ center G) :
-    ∃ f : S3 →* G, Continuous f ∧ (∀ q, p (f q) = rot q) ∧ f.range = commutator G := by
-  let H := (p.comp (.fst G S3)).eqLocus (rot.comp (.snd G S3))
-  have : CompactSpace H := isCompact_iff_compactSpace.1 (isClosed_eq c.fst' continuous_rot.snd').isCompact
-  obtain ⟨σ, k, e⟩ := S3.exists_section (.comp (.snd G S3) H.subtype) continuous_subtype_val.snd
-    (fun q => have ⟨g, e⟩ := s (rot q); ⟨⟨(g, q), e⟩, rfl⟩) fun x (h : x.1.2 = 1) => mem_center_iff.2 fun y =>
-      Subtype.ext (Prod.ext (mem_center_iff.1 (z (x.2.trans (by simp [h]))) _) (by simp [h]))
-  let f := (MonoidHom.fst G S3).comp (H.subtype.comp σ)
-  have e (q) : p (f q) = rot q := (σ q).2.trans (congrArg rot (e q))
-  refine ⟨f, k.subtype_val.fst, e, le_antisymm ?_ (commutator_le.2 fun a _ b _ => ?_)⟩
-  · rw [f.range_eq_map, ← S3.perfect, _root_.commutator_def, map_commutator]
-    exact commutator_mono le_top le_top
-  have dec (a) : ∃ q, ∀ x, a * x * a⁻¹ = f q * x * (f q)⁻¹ := (rot_surjective (p a)).imp fun q h x => by
-    simpa [mul_assoc] using congr(f q * $((z (p.eq_iff.1 ((e q).trans h).symm)).comm x) * a⁻¹)
-  obtain ⟨⟨q, hq⟩, r, hr⟩ := And.intro (dec a) (dec b)
-  exact ⟨q * (r * q⁻¹ * r⁻¹), by simp only [commutatorElement_def, hq, map_mul, map_inv, ← hr]; group⟩
-
 end GaussianFoundations.Lie

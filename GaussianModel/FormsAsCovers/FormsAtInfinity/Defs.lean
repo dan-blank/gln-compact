@@ -71,8 +71,6 @@ def D₂ (w : Point n → ExteriorFockSpace (Idx n)) (x : Point n) : ExteriorFoc
 
 def hessian (h : Point n → ℂ) : Point n → ExteriorFockSpace (Idx n) := D₁ (D₂ fun x => h x • exteriorUnit)
 
-def ClosedAt (w : Point n → ExteriorFockSpace (Idx n)) (x : Point n) : Prop := D₁ w x = 0 ∧ D₂ w x = 0
-
 def rescale (c d : ℂ) (x : Point n) : Point n := (x.1, c • x.2.1, d • x.2.2)
 
 def IsUnitScalingInvariant {E : Type*} (h : Point n → E) : Prop :=

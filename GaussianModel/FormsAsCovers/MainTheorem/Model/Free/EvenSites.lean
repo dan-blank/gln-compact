@@ -90,20 +90,6 @@ theorem thin_spread (h : IsPlain M) (c : IsConvex b.1) : thin (spread M) a b ≤
 theorem Kills.spread (h : Kills M D) (p : 0 ≤ D) : Kills (spread M) D := fun a b l => ModuleCat.hom_ext <| LinearMap.ext fun v => (unspread M b).injective <|
   (unspread_mul M (Y.all.one (p.trans (le_sub_iff_add_le'.2 l))) v).trans (by rw [map_one, h a b l]; rfl)
 
-variable (M) in
-def oddHom (m : s ∈ Y.all.sec b) : spread M ⟶ (spread M).twist b :=
-  have k : (od <| s ·) ∈ Y.all.sec b :=
-    let ⟨g, e⟩ := exists_move_on TestsBoundedBy.odd (Set.countable_range s); Set.mem_of_eq_of_mem (funext fun n => e _ ⟨n, rfl⟩) (Y.hasSwaps.copy g m)
-  GrMod.homMk (fun a => (ModuleCat.restrictScalars _).map (mul M a (a + b) (od <| s ·))) fun a c x h => by
-    obtain ⟨t, n, rfl⟩ := exists_of h
-    have up : t ∈ Y.all.sec ↑(c + b - (a + b)) := by rwa [add_sub_add_right_eq_sub]
-    have step (a : Deg H) : (od <| s ·) ∈ Y.all.sec ↑(a + b - a) := by rwa [add_sub_cancel_left]
-    have e := unspread_mul M up
-    rw [Over.mul.eq_def (spread M), add_sub_add_right_eq_sub] at e
-    refine ModuleCat.hom_ext (LinearMap.ext fun v => (congrArg (mul M c (c + b) (od <| s ·)) (unspread_mul M n v)).trans (.trans ?_ (e _).symm))
-    exact (mul_mul (toEven_mem n) (step c) _).trans (.trans (by rw [show (od <| s ·) * Y.toEven t = Y.toEven t * (od <| s ·) from funext fun _ => (commute_evenEmbedding_oddEmbedding ..).symm]; rfl)
-      (mul_mul (step a) (toEven_mem up) _).symm)
-
 @[simps] def Sheaf.spread (E : Y.Sheaf H) : Y.Sheaf H := ⟨Over.spread E.M, E.plain.spread, E.regular.spread, squeeze_zero' (.of_forall fun _ => thin_nonneg ..)
   (eventually_mem_nhdsWithin.mono fun _ p => thin_spread E.plain (Divisors.smul_mem (le_of_lt p) H.2)) E.thick⟩
 

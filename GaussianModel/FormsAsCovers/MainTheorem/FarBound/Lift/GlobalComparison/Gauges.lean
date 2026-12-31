@@ -100,9 +100,6 @@ theorem firm_localRule_type {C e : ℝ} (big : 3 * (Fintype.card K * huge r) ≤
   · linarith [show 0 ≤ Fintype.card K * huge r * (N * η) by positivity]
   exact big.trans' (by positivity)
 
-theorem localRule_preserves_ties (pos : 0 < η) : letI C := 10 * (Fintype.card K * huge r) * (Fintype.card K * huge r + 3)
-    (localRule w P y).PreserveApproximateGraphs (ruleOf Q w) .univ C (C * η) ((localRule w P y).len Z) ((ruleOf Q w).len Z) Z.type Z.type := global_rule_gauges_of_bonds w one_le_huge pos fun k => (x k).bonds_far
-
 end
 
 theorem tied_of_span {L : Layout Γ I Λ} {X Y Z : Words.Ops Γ V} {f g} (v : L.Valid X) (v' : L.Valid Y) (p : Z.IsHom X .univ f) (q : Z.IsHom Y .univ g)
@@ -121,15 +118,6 @@ open GaussianFoundations GaussianFoundations.Laurent Grand.Variety Words
 
 variable {𝕂 Φ : Type} [OpField 𝕂] [OpField Φ] [Consts 𝕂 Φ] [Serves 𝕂 Φ]
 
-theorem simple_localRule {P Q : K → Part A} {y} {𝒰 : K → _} {h : ∀ k, Under u (P k) (Q k) y (𝒰 k)} {D : Degrees 𝕂 Φ} {L : Layout Γ (Lift.Sym A) Λ} {σ : Setup D L} {X : Lat D} {n}
-    (simple : σ.Simple (ruleOf Q w) η c C n X) (big : 3 * (Fintype.card K * huge r) ≤ C) (first : ∀ k, (h k).Holds η (X.ops σ.tame σ.arrow).spaces)
-    (later : ∀ s ⊆ Finset.range n, ∀ m ∈ s, ∀ k, (h k).Holds η (X.ops (σ.rings s).tame fun a => σ.x (L.arr m a)).spaces) : σ.Simple (localRule w P y) (η + C * η) c C n X := by
-  have z := simple.frame.nonneg
-  have le : η ≤ η + C * η := le_add_of_nonneg_right (by positivity)
-  have k := abs_le.1 ((abs_len_sub_le w first).trans (mul_le_mul_of_nonneg_right big z))
-  exact ⟨fun s l => (simple.tight s l).weaken le, simple.frame.weaken le, by linarith only [k.2, simple.le], by linarith only [k.1, simple.lower],
-    fun s l m i => firm_localRule_type w (later s l m i) big z le⟩
-
 theorem valid_levels_ops {D : Degrees 𝕂 Φ} {L : Layout Γ I Λ} (σ : Setup D L) (P : Lat D) (s T) : L.levels.Valid (P.ops (σ.rings s).tame (σ.restrictedSymbolValue s T)) := by
   rw [σ.ops_tame_eq]; exact ((σ.wild_zero (P := P)).cube.valid_word _).mask _
 
@@ -140,9 +128,6 @@ theorem tied_self {L : Layout Γ I Λ} {X : Words.Ops Γ V} (v : L.Valid X) (pos
 def HoldsOnQuotients {D : Degrees 𝕂 Φ} (J : ℕ → Site ↪ Site) (n : ℕ) (p : Lat D → Prop) (P : Lat D) : Prop := p P ∧ ∀ m ∈ Set.Iio n, ∀ ⦃Z⦄ (z : (P.move (J m)).Between Z), p z.quot
 
 theorem HoldsOnQuotients.mono {D : Degrees 𝕂 Φ} {J n p q} {P : Lat D} (h : HoldsOnQuotients J n p P) (l : ∀ P, p P → q P) : HoldsOnQuotients J n q P := ⟨l _ h.1, fun m i _ z => l _ (h.2 m i z)⟩
-
-theorem eventually_holdsOnQuotients {D : Degrees 𝕂 Φ} {𝓕 : Filter (Lat D)} {p} (closed : Lat.Closed 𝓕) (h : ∀ᶠ P in 𝓕, p P) (J n) : ∀ᶠ P in 𝓕, HoldsOnQuotients J n p P :=
-  h.and ((Set.finite_Iio n).eventually_all.2 fun m _ => (closed.move (J m)).eventually (closed.quot h))
 
 variable (𝕂 I Λ) in
 theorem exists_same_gauge (pos : 0 < (c : ℝ)) (C T : ℝ≥0) (k n : ℕ) (y : FreeRing (Words.Sym Γ Φ)) : ∃ E : ℝ≥0, ∀ ⦃D : Degrees 𝕂 Φ⦄ ⦃L : Layout Γ I Λ⦄ ⦃σ τ : Setup D L⦄

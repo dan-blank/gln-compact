@@ -96,7 +96,6 @@ def real (t : ℝ) : Class K := realIdele K t
 
 theorem real_add (s t : ℝ) : real K (s + t) = real K s * real K t := by simp [real, realIdele_add]
 @[simp] theorem real_zero : real K 0 = 1 := by simp [real]
-theorem real_neg (t : ℝ) : real K (-t) = (real K t)⁻¹ := by simp [real, realIdele_neg]
 @[simp] theorem pos_real (t : ℝ) : pos (real K t) = t := by simp [real, pos_mk]
 @[fun_prop] theorem continuous_real : Continuous (real K) := QuotientGroup.continuous_mk.comp continuous_realIdele
 

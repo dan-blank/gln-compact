@@ -44,8 +44,6 @@ end
 
 variable (K K' : Kernel Ω I Λ) (j : Λ → ℤ)
 
-theorem box_mono {j j' i} (l : j ≤ j') (h : K.box j i) : K.box j' i := K.box_move le_rfl (by simpa using l) (by simpa using h)
-
 abbrev twist : Test Ω I :=
   { K.toTest with
     sub := K.sub ⊓ within (K.box j)
@@ -69,8 +67,6 @@ abbrev act (G : Cx Ω (Finset I)) : Family Ω (Finset I) Λ where
   d_move a x p := by simpa [Test.sign] using K.d_move a (fun i => x (p.1, i)) p.2
   move_mem {a _ _ _ _ _} h l m :=
     ⟨mem_right.2 fun i => K.move_mem_twist h l (mem_right.1 m.1 i), mem_inter.2 fun b => by simpa using mem_inter.1 m.2 (K.move a b)⟩
-
-theorem twist_act (G : Cx Ω (Finset I)) : (K.act G).twist j = (K.twist j).act G := rfl
 
 variable (J) in
 abbrev spaces : Family Ω J Λ where

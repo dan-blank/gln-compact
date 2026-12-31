@@ -27,7 +27,6 @@ def generatorLinearMap : Flat n →ₗ[ℂ] Point n where
 
 lemma gen_add : gen (v + w) p = gen v p + gen w p := map_add (generatorLinearMap p) v w
 lemma gen_smul (c : ℂ) : gen (c • v) p = c • gen v p := map_smul (generatorLinearMap p) c v
-lemma gen_neg : gen (-v) p = -gen v p := map_neg (generatorLinearMap p) v
 lemma gen_eq_sum : gen v p = ∑ a, v a • gen (Pi.single a 1) p := by
   conv_lhs => rw [pi_eq_sum_univ' v]
   exact (map_sum (generatorLinearMap p) _ _).trans (sum_congr rfl fun _ _ => gen_smul _ _ _)

@@ -78,28 +78,6 @@ theorem testAt_excess_le_add_depth {θ'} (l : θ ≤ θ') (p : 0 < θ') : (testA
   rw [one_sub_div p.ne', div_mul_eq_mul_div, ← sub_le_iff_le_add', le_div_iff₀ p]
   simp only [Tests.exc, exc, ← Lin.Sub.sup_eq_map] at *; nlinarith
 
-theorem testAt_excess_map_le : (testAt V v).exc θ (X.map f) (Y.map f) ≤ (testAt V v).exc θ X Y + (rk (X.map f) - testAt V v θ f X) := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  induction Y using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h Y y
-  rw [testAt_excess_eq_sheafTest_sub_rk _ _ _ x y, testAt_excess_eq_sheafTest_sub_rk _ _ _ (Bdl.map x) (Bdl.map y), testAt_eq_sheafTest _ _ _ _ x]
-  have a := sheafTest_map_sub_le V v θ f (le_sup_right : sheaf Y ≤ sheaf X ⊔ sheaf Y)
-  have b := sheafTest_sup_sub_le V v θ (map_sheaf_le f y) ((sheaf X).map f)
-  rw [Lin.Sub.map_sup] at a; simp only [sup_comm _ ((sheaf X).map f)] at b
-  linarith [sheafTest_sup_sub_le V v θ (map_sheaf_le f x) (sheaf (Y.map f)), sheafTest_sheaf V v θ y,
-    sheafTest_sheaf V v θ (Bdl.map (f := f) x), sheafTest_sheaf V v θ (Bdl.map (f := f) y)]
-
-theorem testAt_excess_sup_le :
-    (testAt V v).exc θ (X ⊔ Y) Z ≤ (testAt V v).exc θ X Z + (testAt V v).exc θ Y Z + (exc X Y - (testAt V v).exc θ X Y) := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  induction Y using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h Y y
-  induction Z using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h Z z
-  have s : Bdl (X ⊔ Y) := Bdl.sup x y
-  have a := sheafTest_sup_sub_le V v θ (le_sup_right : sheaf Z ≤ sheaf Y ⊔ sheaf Z) (sheaf X)
-  simp only [sup_comm _ (sheaf X), ← sup_assoc] at a
-  simp only [testAt_excess_eq_sheafTest_sub_rk, x, y, z, s, exc]
-  linarith [sheafTest_sup_sub_le V v θ (sup_le (sheaf_mono s le_sup_left) (sheaf_mono s le_sup_right)) (sheaf Z), sheafTest_sheaf V v θ s,
-    sheafTest_sheaf V v θ z]
-
 theorem testAt_dist_eq : (testAt V v).dist θ X Y = 2 * (testAt V v).exc θ X Y + rk Y - rk X := by
   rw [Tests.dist, testAt_excess_swap V v θ X Y]; ring
 
@@ -124,9 +102,6 @@ theorem testAt_dist_eq_locDist : (testAt V v).dist θ X Y = Integers.locDist v (
 @[simp] theorem testAt_excess_le_dist : (testAt V v).exc θ X Y ≤ (testAt V v).dist θ X Y := by simp [Tests.dist]
 @[simp] theorem testAt_excess_swap_le_dist : (testAt V v).exc θ Y X ≤ (testAt V v).dist θ X Y := by simp [Tests.dist]
 
-theorem abs_rk_sub_le_testAt_dist : |rk X - rk Y| ≤ (testAt V v).dist θ X Y := by
-  rw [abs_le, Tests.dist]; constructor <;> linarith [testAt_excess_swap V v θ X Y, testAt_excess_nonneg V v θ X Y, testAt_excess_nonneg V v θ Y X]
-
 variable {X Y} in
 @[simp] theorem testAt_dist_neutral (x : Neutral X) (y : Neutral Y) : (testAt V v).dist θ X Y = dist X Y := by
   simp [Tests.dist, x, y, dist_eq_excess_add_excess]
@@ -146,11 +121,6 @@ theorem monotone_testAt_dist : Monotone ((testAt V v).dist · X Y) := (monotone_
 variable {θ} in
 @[gcongr] theorem testAt_dist_mono {θ'} (h : θ ≤ θ') : (testAt V v).dist θ X Y ≤ (testAt V v).dist θ' X Y := monotone_testAt_dist V v X Y h
 
-variable {θ} in
-theorem testAt_dist_le_add_depth {θ'} (l : θ ≤ θ') (p : 0 < θ') :
-    (testAt V v).dist θ' X Y ≤ (testAt V v).dist θ X Y + (1 - θ / θ') * dist X Y := by
-  simp only [Tests.dist, dist_eq_excess_add_excess]; linarith [testAt_excess_le_add_depth V v X Y l p, testAt_excess_le_add_depth V v Y X l p]
-
 @[simp] theorem testAt_dist_prod (X' Y' : L.Sub κ) :
     (testAt V v).dist θ (X.prod X') (Y.prod Y') = (testAt V v).dist θ X Y + (testAt V v).dist θ X' Y' := by
   simp only [testAt_dist_eq_locDist, Integers.locDist_prod]
@@ -160,17 +130,10 @@ theorem testAt_dist_le_add_depth {θ'} (l : θ ≤ θ') (p : 0 < θ') :
   have := testAt_dist_prod V v θ X Y X' Y'
   simp only [testAt_dist_eq, rk_prod] at this; linarith
 
-theorem testAt_dist_map_le : (testAt V v).dist θ (X.map f) (Y.map f) ≤
-    (testAt V v).dist θ X Y + (rk (X.map f) - testAt V v θ f X) + (rk (Y.map f) - testAt V v θ f Y) := by
-  unfold Tests.dist; linarith [testAt_excess_map_le V v θ f X Y, testAt_excess_map_le V v θ f Y X]
-
 variable {V v θ} [Locals L] (h : 0 ≤ V) (o : 0 < ord V v) (p : 0 < θ) (X Y : L.Sub ι)
 include h o p
 
 theorem testAt_excess_eq_excess_redAt : (testAt V v).exc θ X Y = exc (redAt v (ord V v * θ) X) (redAt v (ord V v * θ) Y) := by
   rw [Tests.exc, testAt_eq_redAt h o p, Lax.map_prod, ← Lin.Sub.sup_eq_map, exc, Spec.rk_eq]
-
-theorem testAt_dist_eq_redAt : (testAt V v).dist θ X Y = dist (redAt v (ord V v * θ) X) (redAt v (ord V v * θ) Y) := by
-  simp only [Tests.dist, testAt_excess_eq_excess_redAt h o p, dist_eq_excess_add_excess]
 
 end RankTwoForms

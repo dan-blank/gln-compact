@@ -30,36 +30,15 @@ theorem mul_excess_floor_le (y : v.const Y) (τ A) : τ * exc Y (v.floor τ A) �
 theorem excess_floor_le_mul (y : v.const Y) (τ A) : exc (v.floor τ A) (Y ⊔ A) ≤ τ * exc (v.floor τ A) Y := by
   simpa [floor_eq, exc, sup_assoc] using (isWeight_excess v.const A).sub_le_mul_excess y ⊤ τ
 
-theorem const_le_floor (y : v.const Y) (l : Y ≤ v.floor τ A ⊔ A) (t : 0 ≤ τ) : Y ≤ v.floor τ A := by
-  rw [floor_eq] at *
-  exact (isWeight_excess v.const A).le_flag_of_le y le_top t (by rw [exc, exc, sup_assoc, sup_eq_right.2 l])
-
 theorem floor_le_const (c : v.const X) (l : A ≤ X) (t : τ < 1) : v.floor τ A ≤ X := v.floor_eq_shade ▸ Cost.shade_le_const _ trivial c l t
-theorem integral_rk_floor (A) : ∫ τ in 0..1, rk (v.floor τ A) = rk A := v.floor_eq_shade ▸ Cost.integral_rk _ trivial
-theorem integral_excess_floor (A) : ∫ τ in 0..1, exc ⊤ (v.floor τ A) = exc ⊤ A := v.floor_eq_shade ▸ Cost.integral_excess_top_weightShade _ trivial
-
-theorem integral_excess_floor_le (y : v.const Y) (A) : ∫ τ in 0..1, exc Y (v.floor τ A) ≤ exc Y A :=
-  v.floor_eq_shade ▸ (excess v.const).integral_excess_le trivial y
-
 theorem integral_excess_floor_floor_le (A B) : ∫ τ in 0..1, exc (v.floor τ A) (v.floor τ B) ≤ exc A B :=
   v.floor_eq_shade ▸ Cost.integral_excess_weightShade_le _ trivial trivial
-
-theorem floor_perm (g τ A) : v.floor τ (perm g A) = perm g (v.floor τ A) := v.floor_eq_shade ▸ Cost.shade_perm _ trivial g τ
 
 theorem floor_preimage_le {f : Ω.Map Unit Unit} (c : v.const f.graph) (τ A) : v.floor τ (f.preimage A) ≤ f.preimage (v.floor τ A) :=
   v.floor_eq_shade ▸ Cost.shade_preimage_le _ trivial c τ
 
-theorem image_floor_le {f : Ω.Map Unit Unit} (c : v.const f.graph) (τ A) : f.image (v.floor τ A) ≤ v.floor τ (f.image A) :=
-  v.floor_eq_shade ▸ Cost.image_shade_le _ trivial c τ
-
-theorem floor_relImage {Θ : Ω.Sub (Unit ⊕ Unit)} {X' Z'} (c : v.const Θ) (i : GraphIso Θ X Z X' Z') (lo : X ≤ A) (hi : A ≤ Z) (t : τ ∈ Set.Ico 0 1) :
-    v.floor τ (Θ.relImage A) = Θ.relImage (v.floor τ A) := v.floor_eq_shade ▸ Cost.shade_relImage _ trivial c i lo hi t
-
 theorem floor_inf (c : v.const Q) (i : Indep A Q) (t : τ < 1) : v.floor τ (A ⊓ Q) = v.floor τ A ⊓ Q := by
   simpa [floor_eq_shade] using (excess v.const).shade_inf_pow trivial c i t
-
-theorem floor_sup (c : v.const Q) (i : Indep A Q) (t : 0 ≤ τ) : v.floor τ (A ⊔ Q) = v.floor τ A ⊔ Q := by
-  simpa [floor_eq_shade] using (excess v.const).shade_sup_pow trivial c i t
 
 variable {v}
 

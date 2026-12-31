@@ -41,14 +41,6 @@ def solution (k : Option (Fin 2)) (j : ℕ) (n : F.ι) (E : (W.Y n).Cx H) : flow
 theorem holds (k j n E) : C.recurrence.Holds ((C.tower.towerLevels.C j).q ∘ C.Fr) (F.solution a S k j n E) :=
   (C.recurrence.solutions _).smul_mem _ ((C.isRule a k j).mem ..)
 
-omit [C.HasGrids] in
-theorem label_shift (τ : F.ι → Transport.Test H) (n E) : S.label (fun n => τ n ∘ₗ shift (F.frame.one.deg n)) n E = (S.add (Dir.one.by 1)).label τ n E := by
-  refine congrArg (τ n · / _) (funext fun g => ?_)
-  have e (c : Point) : F.frame.deg (c + Dir.one.by 1) n = F.frame.one.deg n + F.frame.deg c n := by
-    rw [Products.Lat.Frame.deg_add, Products.Lat.Frame.deg_by, NNRat.cast_one, one_smul]; exact add_comm ..
-  exact congrArg₂ (E.obj.chi · - E.obj.chi ·) ((add_assoc ..).trans (congrArg (g + ·) ((e _).symm.trans (congrArg (F.frame.deg · n) (add_right_comm S.g (S.L.up 1) (Dir.one.by 1))))))
-    ((add_assoc ..).trans (congrArg (g + ·) (e S.g).symm))
-
 end Frame
 
 variable {a} {A : C.FilterPositions} {𝓛 : Set (ℕ → PolarisedTester C.Top)}

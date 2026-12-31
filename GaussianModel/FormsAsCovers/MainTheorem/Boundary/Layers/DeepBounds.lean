@@ -25,23 +25,6 @@ structure Family where
   posPart {u} : u ∈ base → u⁺ ∈ base
   scaled {u} : u ∈ base → ∃ x > (0 : ℝ), ∀ i, (convex P).Dominates (x • (h i).1) (N i • u)
 
-omit [Divisors P] in
-theorem exists_lattice (S : Tests.Space P) {s : Set (P → ℝ)} (count : s.Countable) (sub : s ⊆ S.Div) :
-    ∃ B : AddSubgroup (P → ℝ), s ⊆ B ∧ (B : Set (P → ℝ)).Countable ∧ (B : Set (P → ℝ)) ⊆ S.Div ∧ ∀ u ∈ B, u⁺ ∈ B := by
-  let B : ℕ → Submodule ℤ (P → ℝ) := Nat.rec (.span ℤ s) fun _ B => .span ℤ (B ∪ (·⁺) '' B)
-  have mono : Monotone B := monotone_nat_of_le_succ fun _ _ m => Submodule.subset_span (.inl m)
-  have span {s : Set (P → ℝ)} (h : s.Countable ∧ s ⊆ S.Div) : (Submodule.span ℤ s : Set (P → ℝ)).Countable ∧ (Submodule.span ℤ s : Set (P → ℝ)) ⊆ S.Div := by
-    refine ⟨?_, (Submodule.span_le (p := S.Div.restrictScalars ℤ)).2 h.2⟩
-    have := h.1.to_subtype
-    rw [← Subtype.range_coe (s := s)]; exact countable_coe_iff.1 (inferInstanceAs (Countable (Submodule.span ℤ (range _))))
-  have good (n : ℕ) : (SetLike.coe (B n)).Countable ∧ SetLike.coe (B n) ⊆ SetLike.coe S.Div := by
-    induction n with
-    | zero => exact span ⟨count, sub⟩
-    | succ n h => exact span (s := (B n).carrier ∪ (·⁺) '' (B n).carrier) ⟨h.1.union (h.1.image _), union_subset h.2 (image_subset_iff.2 fun _ m => Tests.Space.sup_div (h.2 m) (zero_mem _))⟩
-  have eq := Submodule.coe_iSup_of_directed B mono.directed_le
-  exact ⟨(iSup B).toAddSubgroup, Submodule.subset_span.trans (le_iSup B 0), (countable_iUnion (good · |>.1)).mono eq.le, eq.le.trans (iUnion_subset (good · |>.2)),
-    fun u m => let ⟨n, m⟩ := mem_iUnion.1 (eq.le m); le_iSup B (n + 1) (Submodule.subset_span (.inr ⟨u, m, rfl⟩))⟩
-
 namespace Family
 variable (F : Family X)
 

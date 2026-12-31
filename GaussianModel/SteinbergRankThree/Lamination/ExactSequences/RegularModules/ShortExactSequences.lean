@@ -69,10 +69,6 @@ theorem Graded.regular (h : Q.Graded M) (i : Q.Intertwines Q' M φ) (k : Q.Regul
     LinearMap.sub_mem_ker_iff.2 ((i.map_kos p o am S).trans (congr_fun ae S)).symm⟩) (by rw [kos_sub, kos_kos (Q.commute o), z, sub_zero])
   exact ⟨g + a, fun S => add_mem (gm S).1 (am S), by rw [kos_add, ge, sub_add_cancel]⟩
 
-theorem Intertwines.le_ker (i : Q.Intertwines Q' M φ) (h : Q.Graded M) (a : Q'.Regular M') (l : (M v).map (φ v) ≤ M' v) (p : 0 ≤ v) (o : v ≤ w)
-    (e : M w ≤ LinearMap.ker (φ w)) : M v ≤ LinearMap.ker (φ v) :=
-  Submodule.map_le_iff_le_comap.1 (Regular.bot.le_of_le a (h.map i) bot_le l p o (Submodule.map_le_iff_le_comap.2 e))
-
 theorem Graded.regular_map_iff (h : Q.Graded M) (i : Q.Intertwines Q' M φ) (k : ∀ v ≥ 0, ∀ x ∈ M v, φ v x = 0 → x = 0) :
     Q'.Regular (fun v => (M v).map (φ v)) ↔ Q.Regular M :=
   have k : Q.Regular fun v => M v ⊓ LinearMap.ker (φ v) := Regular.bot.congr fun v p => (eq_bot_iff.2 fun x m => k v p x m.1 m.2).symm
@@ -115,27 +111,5 @@ namespace Suitable
 variable {M : Finset ε → ℝ → Submodule R V} (h : Q.Suitable M) (A B : Finset ε)
 
 include h
-
-theorem inf_iSup_of_regular (e) (r : Q.Regular fun v => ⨆ b ∈ B, M (insert b (insert e A)) v) (p : 0 ≤ v) :
-    M (insert e A) v ⊓ ⨆ b ∈ B, M (insert b A) v = ⨆ b ∈ B, M (insert b (insert e A)) v := by
-  have l : ⨆ b ∈ B, M (insert b (insert e A)) v ≤ M (insert e A) v := iSup₂_le fun b _ => h.anti _ b v p
-  refine le_antisymm ?_ (le_inf l (iSup₂_mono fun b _ => Finset.insert_comm e b A ▸ h.anti _ e v p))
-  by_cases a : e ∈ A
-  · simp only [Finset.insert_eq_of_mem a, inf_le_right]
-  by_cases! d : ∃ b ∈ B, b ∈ insert e A
-  · obtain ⟨b, m, k⟩ := d
-    exact inf_le_left.trans (le_iSup₂_of_le b m (by rw [Finset.insert_eq_of_mem k]))
-  exact r.saturated (h.regular _) ((h.regular _).graded.inf (.iSup fun _ => .iSup fun _ => (h.regular _).graded)) l inf_le_left p
-    (h.large (Finset.disjoint_right.2 (by grind)) a (by grind))
-
-theorem regular_iSup : Q.Regular fun v => ⨆ b ∈ B, M (insert b A) v := by
-  induction B using Finset.induction_on generalizing A with
-  | empty => simpa using Regular.bot
-  | insert e B _ ih =>
-    simp only [Finset.iSup_insert]
-    exact (h.regular _).sup (ih A) ((ih (insert e A)).congr fun v p => (h.inf_iSup_of_regular A B e (ih _) p).symm)
-
-theorem inf_iSup (e) (p : 0 ≤ v) : M (insert e A) v ⊓ ⨆ b ∈ B, M (insert b A) v = ⨆ b ∈ B, M (insert b (insert e A)) v :=
-  h.inf_iSup_of_regular A B e (h.regular_iSup _ B) p
 
 end SteinbergRankThree.Lam.Scalars.Suitable

@@ -25,13 +25,6 @@ theorem thin_jets (S : Finset (FarHeightComposite L n)) (line : ∀ s ∈ S, IsL
   refine fun a ⟨s, i, no⟩ => mem_iUnion_of_mem ⟨s, i⟩ (not_le.1 fun le => no (((hasSize_tiltHt Λ0 (le.trans (mul_le_mul_of_nonneg_right (large _) m0)))).mono le_rfl ?_))
   exact (div_le_comm₀ z Λ0).1 price
 
-theorem IsLegLineHeight.isFar {s : Sight n (Sht (matrices L) n)} (h : IsLegLineHeight s) : s.IsFar := by
-  induction h with
-  | second => exact .second _
-  | first m => exact .first _ m
-  | flow _ ξ h => exact h.flow ξ
-  | act _ g h => exact h.act g
-
 open FarCycle Real in
 theorem isLine_line {m : ℕ} [Fact (frank n = m + 1)] (C : FarCycle.Base (matrices L) (embeddingInAlgebraicClosure₂ n) (Fin m)) (d i) : IsLine (C.line d i) := .of_forall fun p =>
   (le_mul_of_one_le_right ((C.line d i).side_pos p).le (C.one_le_sum p.unpair.2)).trans ((le_exp_log _).trans (exp_le_exp.2 (le_max_right ..)))
@@ -52,10 +45,6 @@ theorem exists_farData {m : ℕ} [NeZero m] (e : frank n = m + 1) : ∃ D : FarD
     excess d i := (C.intPoint d i).tendsto_excess
     size d i φ := (C.size_line d i φ).mono (mul_le_mul_of_nonneg_right (by rw [inv_inv]; linarith) (apply_nonneg mass φ)) le_rfl
     ample d _ h := C.ample d h (by gcongr; linarith) }, isLine_line C⟩
-
-omit [HasField n] in
-theorem Fits.similar (h : Fits W α₀ α) : Curves.Similar α₀ α :=
-  have ⟨g, e⟩ := h.2; ⟨(𝔸.mulEquiv g).toAddEquiv.toContinuousAddEquiv fun _ => (𝔸.mulEquiv g).toHomeomorph.isOpen_preimage, e⟩
 
 theorem exists_image (α₀ : Profile (FarGroup n)) (g : GL (Fin n) 𝔸) :
     ∃ α : Profile (FarGroup n), α.mass = (absDet g)⁻¹ * α₀.mass ∧ ∀ u, α (shift u) = α₀ (shift (g.1 *ᵥ u)) := by

@@ -106,9 +106,6 @@ theorem exists_psi_ne : ∃ z : Adele F, psi z ≠ 1 := by
   have : 2 * n = 1 := by rify; norm_num [← h]
   omega
 
-theorem psi_unramified : ∀ᶠ v : Place F in cofinite, Whittaker.Unramified psi v :=
-  Whittaker.eventually_unramified continuous_psi psi_algebraMap (exists_psi_ne F)
-
 variable (F) in
 theorem exists_conductor : ∃ D : ℕ, D ≠ 0 ∧ ∀ z : Adele F, (∀ u ∈ cube F 0, psi (u * z) = 1) → D * z ∈ integral F := by
   obtain ⟨D, n, H⟩ := exists_denominator F

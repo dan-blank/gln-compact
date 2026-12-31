@@ -99,19 +99,6 @@ theorem plus_mem (g : G a) (c : IsConvex a.1) (p : 0 < η) (ample : IsConvex (b 
     exact closure_mem k up (isConvex_add (a := a + (b - a - η • 𝐡)) (Divisors.add_mem c ample) p.le (by abel)) (n i) (plus_le k big c z rfl h)
   rw [← ENNReal.ofReal_nsmul, ← ENNReal.ofReal_coe_nnreal]; exact ENNReal.ofReal_le_ofReal (by simp; linarith)
 
-omit k in
-theorem exists_plus (inv : ∀ (a) (g : 𝔖), ∀ v ∈ Z a, TestsBoundedBy.spare g • v ∈ Z a) (a) : ∃ Q : Matrix _ (Fin (A.n a)) F, Mx.img (Q.map od) = A.plus Z a := by
-  have cl a (g : 𝔖) v (m : v ∈ Rk.closure (Z a)) : TestsBoundedBy.spare g • v ∈ Rk.closure (Z a) := by
-    obtain ⟨W, e⟩ := Mx.exists_eq_img (saturated_iff_fg.1 (Rk.closed_closure (Z a)))
-    have turn (g : 𝔖) (W : Matrix (Fin (A.n a)) (Fin (A.n a)) F) u : (g • W) *ᵥ (g • u) = g • (W *ᵥ u) := funext fun _ => by simp [mulVec, dotProduct, Finset.smul_sum]
-    obtain ⟨u, rfl⟩ := ((Rk.closure_mono (X := Z a) (Y := Mx.img ((TestsBoundedBy.spare g)⁻¹ • W)) fun v m => let ⟨u, q⟩ := e.le (Rk.le_closure _ (inv a g v m))
-      ⟨_, (turn (TestsBoundedBy.spare g)⁻¹ W u).trans (inv_smul_eq_iff.2 q)⟩).trans (saturated_iff_fg.2 (Mx.fg_img ((TestsBoundedBy.spare g)⁻¹ • W))).closure_eq.le) m
-    exact e.ge ⟨TestsBoundedBy.spare g • u, by rw [Mx.lin_apply, Mx.lin_apply, ← turn, smul_inv_smul]⟩
-  refine exists_odd_img (Gauge.Closed.iInf fun _ => A.saturated_under Z) fun g v m => (Submodule.mem_iInf _).2 fun n => ?_
-  obtain ⟨⟨u, e⟩, h⟩ := (Submodule.mem_iInf _).1 m n
-  exact ⟨⟨_, (spare_mulVec g (A.odd_one (A.R.one a)) u).trans (congrArg _ e)⟩,
-    (congrArg (· ∈ Rk.closure (Z _)) (spare_mulVec g (A.odd_one (one_mem big (Nat.one_div_pos_of_nat (n := n)) rfl)) v)).mpr (cl _ g _ h)⟩
-
 theorem right_of_plus {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) F} (e : ∀ a : Deg H, IsConvex a.1 → Mx.img (W a) = A.plus Z a) ⦃b : Deg H⦄ (c : IsConvex b.1) (g : G b) :
     ∀ ε > 0, ∃ᶠ θ : ℝ in 𝓝[>] 0, Mx.rk (W (b + θ • 𝐡)) ≤ Mx.rk (W b) + ε := fun ε p => Eventually.frequently <| by
   filter_upwards [eventually_plus k big g c (div_pos p three_pos), self_mem_nhdsWithin] with θ l z

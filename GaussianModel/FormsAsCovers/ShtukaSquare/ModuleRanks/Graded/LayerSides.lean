@@ -14,8 +14,6 @@ open scoped ENNReal NNReal FormsAsCovers.Blur.True
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {Ω Λ W ι κ α : Type} [Ring Λ] [AddCommGroup W] [Module Λ W]
   [Fintype κ] [Fintype Ω] [Fintype ι] [Fintype α] {G : Gauge Λ}
 
-def sectionSiteEmbedding₂ : Site ↪ Site := even.trans spare
-
 variable {𝓖 : Setting L n} {𝔾 : Subgroup (GL (Fin n) 𝔸)} {V : Submodule ℚ (Grand.Test (Fin n) ℝ)} {stable : ∀ (g : 𝔾) (v : V), g.1 • v.1 ∈ V}
   {A₀ : Set (Op (Sht (matrices L) n))} {M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A₀} {Q : HodgeSquare M} [NeZero (2 * frank n - 2)] {γ : ℕ → V}
   {mem : ∀ i, (γ i).1 ∈ thetas n}
@@ -83,72 +81,7 @@ theorem below_flat {m : ℝ≥0} (l : .ofReal (ν false / M.X.tower.v) * G (⊤ 
     biSup_congr fun p m => congrArg (fun c => Submodule.map (const c) ⊤) (model_move (s.model true) s.full berth (s.maps true (Graded.mem_sub (a m) D)))
   rw [e a, e b]; exact s.below (N := .free (const.comp (moveConsts (lift berth))) (s.π true)) ((s.model true).thick_free _ l) a b D
 
-theorem flat_fst_moveHom_eq {a b : ℚ × ℚ} {x : M.X.Lim} (m : (𝕊).fst (moveHom sectionSiteEmbedding₂ x : M.X.Lim) ∈ s.𝓢.sec (b - a)) (y) :
-    s.flat y a b ((𝕊).fst (moveHom sectionSiteEmbedding₂ x : M.X.Lim)) = s.π y (second y a) (second y b) (ev (s.Φ y a b ((𝕊).fst (moveHom sectionSiteEmbedding₂ x : M.X.Lim)))) :=
-  s.flat_off y m (((lies_move sectionSiteEmbedding₂ (Nominal.lies x)).of fun g e => (map_smul (𝕊).fst g _).symm.trans (congrArg _ e)).mono (by rintro _ ⟨u, -, rfl⟩; simp [relationSites, sectionSiteEmbedding₂]))
-
 end Stage
-
-theorem DirectImageDegrees.NearlyGeneratedBy.exists_maps (h : a.NearlyGeneratedBy 𝔪 𝔟 𝔪 r ε) (ey : a.y = false) (eν : a.ν = ν false) (eτ : a.τ = τ false) {𝓡₀ : Graded ℚ M.X.Lim} (count : 𝓡₀.all.Countable)
-    {m : ℝ≥0} (l : .ofReal (ν true / M.X.tower.v) * G (⊤ : Submodule Λ W) ⊥ ≤ m) (shut : ∀ r, IsConstantStable const (U r)) (D : ι → ℚ) (q : ι → κ → M.X.Lim) :
-    ∀ᶠ s in Layer.stages Q mem ν τ, (∀ r i, q r i ∈ s.𝓡.sec (D r) ∧ moveHom relationSites ((𝕊).fst (q r i)) ∈ s.𝓢.sec (D r, 0)) →
-      ∃ (β : Type) (_ : Fintype β) (u : β → ℚ → W →ₗ[Λ] Ω → W), Fintype.card β ≤ r ∧
-        (∀ k t t', ∀ x ∈ 𝓡₀.sec (t' - t), x ∈ s.𝓡.sec (t' - t) → (𝕊).fst (moveHom sectionSiteEmbedding₂ x : M.X.Lim) ∈ s.𝓢.sec ((t', a.t) - (t, a.t)) → ∀ ξ ω,
-          u k t' (const (s.π false (t - a.w) (t' - a.w) (ev (ev (moveHom sectionSiteEmbedding₂ x)))) ξ) ω =
-            (s.box const true ⊥).act (t, a.t) (t', a.t) ((𝕊).fst (moveHom sectionSiteEmbedding₂ x : M.X.Lim)) (u k t ξ ω)) ∧
-        ∀ t ∈ a.𝓣, G (.pi .univ fun ω => s.ideal const (𝔪 ω) ⊤ (t, a.t)) ((⨆ k, Submodule.map (u k t) ⊤) ⊔ .pi .univ fun ω => s.ideal const (𝔟 ω) ⊤ (t, a.t)) ≤ m * ε ∧
-          ∀ k, (rel const (s.π false) D q U (t - a.w)).map (u k t) ≤ .pi .univ fun ω => s.ideal const (𝔪 ω) (s.rows const D q U) (t, a.t) := by
-  obtain ⟨y, _, _, T, w, 𝓣, _, _⟩ := a; subst ey
-  have := count.to_subtype
-  obtain ⟨Z, cZ, lZ⟩ := exists_lies fun p : 𝓡₀.all => p.1.2
-  refine h.stages eν eτ fun {𝓢 Φ} direct cert sub count => ?_
-  obtain ⟨_, -, lies⟩ := direct.lies
-  obtain ⟨β, _, u, card, off, inside, le⟩ := cert.exists_off count ((cZ.image sectionSiteEmbedding₂).image even) fun ω => by
-    simp only [img, ← Set.image_union]
-    refine Set.forall_mem_image.2 fun p m => (lies (S := (Set.range spare)ᶜ) (Graded.mem_sub (by obtain (m | m) | m := m <;> exact m.2) _) (by obtain (m | m) | m := m <;> exact m.1.1)).mono ?_
-    rintro _ (⟨v, n, rfl⟩ | ⟨v, -, rfl⟩) ⟨_, ⟨z, -, rfl⟩, e⟩
-    exacts [n ⟨_, even.injective e⟩, by simp at e]
-  filter_upwards [eventually_serves (Λ := Λ) sub count inside le] with 𝓡 serves s
-  rintro rfl rfl rfl mq
-  obtain ⟨k, lk, conj⟩ := s.mirror
-  let c (D) := (k D).1 * s.flat false D D 1
-  have comm {a b f} (m : f ∈ s.𝓢.sec (b - a)) : c b * s.flat false a b f = s.flat true a b f * c a := by
-    rw [mul_assoc, (s.isRep _).one_mul m, ← mul_assoc, ← conj m, mul_assoc, (s.isRep _).mul_one m]
-  have ideal (𝔞) (Z : ℚ → Submodule Λ W) (t) : ((tensorSubquotient const (s.π false) ⊤ ⊥).ideal (img false (s.Φ false) T (s.cut 𝔞)) Z t).map (const (c (t, T))) =
-      s.ideal const 𝔞 (fun D => (Z D.1).map (const (c D))) (t, T) := by
-    rw [s.ideal_pull _ _ (s.cut_subset _)]
-    exact (congrArg _ (s.ideal_box const false ⊥ ..)).trans (ideal_conj const c (fun p m D => comm (Graded.mem_sub m.2 D)) ..)
-  refine ⟨β, ‹_›, fun k t => .pi fun ω => const (c (t, T)) * const (s.π false (t - w) t (ev (u k ω))), card, fun j t t' x x₀ x₁ x₂ ξ ω => ?_, fun t mt => ⟨?_, fun j => ?_⟩⟩
-  · have rep := (s.model false).isRep.comp (Graded.maps_hom (𝓢 := s.𝓡) (p := id) ev (s.full.move even))
-    have mx : ev (moveHom sectionSiteEmbedding₂ x) ∈ s.𝓡.sec (t' - t) := s.full.move even (s.full.move _ x₁)
-    have mu (t) : u j ω ∈ s.𝓡.sec (t - (t - w)) := by rw [sub_sub_cancel]; exact serves.mem j ω
-    have swap := (rep.mul (a := t - w) (mu t') (by rwa [sub_sub_sub_cancel_right])).symm.trans ((congrArg (fun z => s.π false (t - w) t' (ev z))
-      (((off.apply j).apply ω).apart (lies_move even (lies_move sectionSiteEmbedding₂ (lZ.apply ⟨(t' - t, x), x₀⟩))) disjoint_compl_left).comm.eq).trans (rep.mul mx (mu t)))
-    have one := s.flat_other false (x := moveHom sectionSiteEmbedding₂ x) x₂ (s.full.move _ x₁) rfl
-    rw [show moveHom berth (ev (moveHom sectionSiteEmbedding₂ x)) = ev (ev (moveHom sectionSiteEmbedding₂ x)) by
-      simp only [ev, moveHom_apply, Variety.move_move']; exact congrArg (move · x) (Function.Embedding.ext fun _ => berth_eq (by simp [relationSites, sectionSiteEmbedding₂]))] at one
-    simp only [LinearMap.pi_apply, ← Module.End.mul_apply, ← map_mul, id, show move even (move sectionSiteEmbedding₂ x) = ev (moveHom sectionSiteEmbedding₂ x) from rfl] at swap ⊢
-    refine congrArg (const · ξ) (.trans ?_ (congrArg (· * _) (s.flat_fst_moveHom_eq x₂ true)))
-    rw [mul_assoc (c _), swap, ← mul_assoc, ← mul_assoc (s.flat true ..), ← comm x₂]; erw [one]
-    rw [← mul_assoc (c _), mul_assoc (k _).1 _ (s.flat ..), (s.isRep _).mul_one (s.𝓢.one_mem' _)]; rfl
-  · refine le_trans (G.mono ?_ ?_) ((G.map_le ((const (c (t, T))).compLeft Ω) ..).trans (serves.onto (N := tensorSubquotient const (s.π false) ⊤ ⊥) (s.thick const false l) t mt))
-    · intro ξ x
-      have le (𝔞) : s.ideal const 𝔞 ⊤ (t, T) ≤ s.ideal const 𝔞 (fun D => Submodule.map (const (c D)) ⊤) (t, T) := SubquotientModule₂.ideal_le_iff.2 fun p m ξ _ => by
-        refine Set.mem_of_eq_of_mem ?_ (SubquotientModule₂.mem_ideal (N := .free const (s.flat true)) m rfl ⟨const (k ((t, T) - p.1))⁻¹.1 ξ, trivial, rfl⟩)
-        simp only [← Module.End.mul_apply, ← map_mul, c, conj (s.𝓢.one_mem' _), Units.mul_inv_cancel_right, (s.isRep _).mul_one (Graded.mem_sub m.2 _)]
-      choose η m e using fun ω => (ideal (𝔪 ω) ⊤ t).ge (le _ (x ω trivial))
-      exact ⟨η, fun ω _ => m ω, funext e⟩
-    rw [Submodule.map_sup, Submodule.map_iSup]
-    refine sup_le_sup (iSup_mono fun _ => (Submodule.map_comp ..).ge) ?_
-    rintro _ ⟨ξ, x, rfl⟩ ω -; exact SubquotientModule₂.ideal_mono subset_rfl le_top ((ideal (𝔟 ω) ⊤ t).le ⟨_, x ω trivial, rfl⟩)
-  have o := over_rel (s.model false) s.full shut (mq · · |>.1)
-  rintro _ ⟨ξ, x, rfl⟩ ω -
-  refine SubquotientModule₂.ideal_mono subset_rfl (fun E => ?_) ((ideal (𝔪 ω) (rel const (s.π false) D q U) t).le ⟨_, serves.inside j ω o o.bot t ξ x, rfl⟩)
-  refine Submodule.map_le_iff_le_comap.2 (iSup_le fun r => Submodule.map_le_iff_le_comap.2 fun v x => Submodule.mem_iSup_of_mem r ⟨_, shut r (lk (E - (D r, 0))) v x, ?_⟩)
-  rw [lin_left, ← lin_right]; congr 2; ext1 i
-  have m := Graded.mem_sub (p := ((D r, 0), _)) (mq r i).2 E
-  rw [mul_assoc, ← conj m]
-  exact congrArg _ (s.flat_relationSites false m (by simpa using (mq r i).1) (sub_zero _))
 
 theorem eventually_rows {N t T w₃} {a₃ : ι → DirectImageDegrees Q mem} {B : Ω → Set ((ℚ × ℚ) × (𝕊).R)} {r₃ ε₃ ζ} {D d : ι → ℚ} {q : Ω → ι → κ → M.X.Lim} {σ : ι → α → M.X.Lim}
     {E : ι → ℚ × ℚ} {z : ι → κ → (𝕊).R} {m : ℝ≥0} (near : a.CopiesNearlyGenerated (fun ω => (𝔪 ω).mul (gens (B ω))) 𝔟 𝔪 N r ε) (gen : ∀ r, (a₃ r).CopiesNearlyGenerated 𝔪 𝔟 𝔪 N r₃ ε₃)

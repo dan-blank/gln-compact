@@ -25,15 +25,6 @@ theorem tamed_of_deep {I : Type} {l : Filter I} {H : I → (convex P).Convex} {t
   dsimp only
   grw [this, zero_mul, slim.size]; nlinarith
 
-theorem exists_push (d d' : ℕ) : ∃ C > 0, ∀ {P P' : Type} [Divisors P] [Divisors P'] {X : Summit.Model P d} {X' : Summit.Model P' d'} {pull} (f : X.Hom X' pull)
-    {H : (convex P).Convex} {H'} (dom : pull H.1 ∈ Deg H') {t : Test H} {h} {h' : Deg H'} {κ B ε}, 0 < κ → 0 ≤ B → 0 ≤ ε → IsAmple (X.self.all.rich H) h →
-      IsConvex (h'.1 - pull h.1) → OnTame X t h (min κ 1) B ε → OnTame X' (t ∘ₗ .funLeft ℝ ℝ (f.isPull.deg dom)) h' κ (C * B) (C * ε) := by
-  obtain ⟨C, p, l₁, l₂⟩ := ((eventually_gt_atTop 0).and ((eventually_ge_atTop ((d + 1) * cost d' d)).and
-    (eventually_ge_atTop ((2 + cost d 1) * 2 * ((d + 1) * cost d' d * (1 + cost d' 1)))))).exists
-  refine ⟨C, p, ?_⟩
-  intro P P' _ _ X X' pull f H H' dom t h h' κ B ε κ0 B0 ε0 am le bound
-  exact ((Tamed.push ⟨⟨lt_min κ0 one_pos, min_le_right ..⟩, ⟨B0, ε0⟩, bound⟩ f dom am le).mono (by gcongr) (by gcongr)).onTame
-
 def IsTameFor (e : Extras X f s i) (k : ℕ) (U : P → ℝ) (a K C : ℝ) (t : ℕ → ∀ H : (convex P).Convex, Test H) : Prop :=
   ∀ κ > 0, ∀ ε > 0, ∀ᶠ L : ℕ in atTop, ∀ᶠ H in polars P, X.IsBig H.1 →
     ∀ᶠ x in above H fun N => least f U s i (e.W L) (e.E L) L (a * exp (L / 9)) K N + (N * exp (-(L / 4))) • f,

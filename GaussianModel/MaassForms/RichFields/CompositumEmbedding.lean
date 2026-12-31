@@ -12,9 +12,6 @@ theorem Specialises.le_rk_inf (h : Specialises j A A') (g) {C} (c : k C) : rk (A
   have e {L : Lin} (X Y : L.Sub (s g)) : X.prod X ⊓ Y.prod ⊥ = (X ⊓ Y).prod (⊥ : L.Sub (s g)) := rel_ext (by aesop)
   simpa only [j.map_prod c k.bot, j.map_bot, perm_one, e, rk_prod, rk_bot, add_zero] using h.le_prod 1 1 g g (k.prod c k.bot)
 
-theorem Specialises.eq_const (h : Specialises j A A') {g} (c : k (A g)) : A' g = j (A g) :=
-  eq_of_le_of_rk_le (inf_eq_left.1 (eq_of_le_of_rk_le inf_le_left (by simpa [h.rk_eq] using h.le_rk_inf g c))) (by rw [j.rk_eq c, h.rk_eq])
-
 theorem Specialises.trans' {B : ∀ g, Ω.Sub (s g)} (h : Specialises (.refl k) B A) (h' : Specialises j A A') : Specialises j B A' :=
   h.trans h' fun _ c => ⟨c, rfl⟩
 

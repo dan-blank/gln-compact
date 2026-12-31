@@ -26,8 +26,6 @@ def model (w : ℝ) (S : Finset α) (s : α → Qbar) (ψ : α → ℝ) : L.Sub 
 
 theorem mem_multiples_iff {x} : x ∈ 𝒜.multiples κ w m ↔ x ∈ 𝒜.polys κ w ∧ 𝒜.rem κ m x = 0 := by simp [multiples]
 
-theorem model_le_polys : 𝒜.model w S s ψ ≤ 𝒜.polys Unit w := inf_le_left
-
 theorem model_eq_of_equation {T : Finset β} {s' χ} (e : ∀ i, ∏ t ∈ S, Q.root (s t) (ψ t) i = ∏ t ∈ T, Q.root (s' t) (χ t) i) :
     𝒜.model w S s ψ = 𝒜.model w T s' χ := by
   rw [model, model, show Q.equation S s ψ = Q.equation T s' χ from funext e]
@@ -187,8 +185,6 @@ namespace Frame
 variable [World L] {W : AllFields τ L} (F : Frame W Q) {V : L.Div}
 
 theorem model_move (g) : (F.move g).model w S s ψ = perm g (F.model w S s ψ) := F.map_model _
-theorem model_map [World L'] (φ : Ext L L') : (F.map φ).model w S s ψ = φ (F.model w S s ψ) := F.map_model _
-
 variable [Q.Linear]
 
 theorem on_model : On F.sites (F.model w S s ψ) :=

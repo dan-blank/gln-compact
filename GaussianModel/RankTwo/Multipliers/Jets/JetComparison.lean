@@ -81,6 +81,4 @@ theorem Line.exists_trims (x : T.Line X) (y : T.Line Y) (h : (K.scaled u).Incl X
     y.trim e.2.1 (tendsto_sub_nhds_zero_iff.1 (squeeze_zero_norm' e.2.2.2.2 (t _))), fun δ d => ?_⟩
   filter_upwards [e.2.2.1, (t 54).eventually_le_const d] with n i using i.mono
 
-theorem Line.exists_trim (x : T.Line X) : ∃ G, T.Trim X G := (x.exists_trims x (.refl x.rational.over)).imp fun _ ⟨_, h, _⟩ => h
-
 end RankTwoForms.MovingFatPoint₂

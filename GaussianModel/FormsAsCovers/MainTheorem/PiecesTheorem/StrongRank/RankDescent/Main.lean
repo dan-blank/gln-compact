@@ -120,26 +120,4 @@ theorem exists_descent (d J : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ ⦃
   rw [map_nsmul ((s i).toCircleProduct (T i)).mid, ((s i).mid_eq _).1]
   exact (small i u j (mem_Icc.2 ⟨l.1, l.2.trans (Nat.le_mul_of_pos_left _ three_pos)⟩)).trans (mul_le_mul_of_nonneg_right l₂ m0)
 
-theorem exists_meter (d K : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ ⦃P ι : Type⦄ [Divisors P] ⦃X : Summit.Model P d⦄ ⦃Y : X.Over⦄ (𝒰 : Ultrafilter ι) ⦃H H' : ι → _⦄ (𝕋 : ι → EvenSiteBaseChange Y)
-    ⦃h : ∀ i, Deg (H i)⦄ ⦃p : ∀ i, Deg (H' i)⦄ ⦃ε⦄ ⦃D : ι → _⦄ (s : ∀ i, SmallSlopeLinePolarisation (h i) (p i) N ε) (T : ∀ i, ShiftRepresentation (𝕋 i).base.flat) (am : ∀ i, IsAmple (Y.all.rich (H i)) (h i))
-    (κ : ∀ i, Ranks.Kind (Y.all.deg (H i))) [∀ i, Fact (X.IsBig (H i))] [∀ i, Fact (X.line.IsBig (H' i))], ε ∈ Set.Icc 0 1 → (∀ i, IsAmple (X.line.self.all.rich (H' i)) (p i)) →
-    (∀ᶠ i in 𝒰, (∃ δ > (0 : ℝ), δ • (H' i).1 ≤ (p i).1) ∧ AreSmall X.line.self (D i) ((N : ℝ)⁻¹ • p i)) →
-    ∃ σ : (∀ i, Transport.Test (H' i)) → Ground H 𝕋 → ℝ, (∀ t, Transport.Deep X.line 𝒰 t D p 1 → IsRank 𝒰 (L := fun i => stage (𝕋 i) (am i) (κ i)) N (σ t)) ∧
-      ∀ ⦃M : Ground H 𝕋⦄ ⦃Γ η m⦄, 0 < η → IsUniform 𝒰 h N Γ → (∀ᶠ i in 𝒰, Values.Covers (Γ i) (zeroSlices (D i)) (h i) N η (M i) ∧ ∀ n ∈ Set.Icc 1 N, len ((M i).obj (n • h i)) + η ≤ m) →
-      ∃ Q, (∀ t, Transport.Deep X.line 𝒰 t D p 1 → ∀ᶠ i in 𝒰, |σ t M - Transport.value (t i) (Q i)| ≤ N ^ 2 * (η + ε * m)) ∧ ∃ J ∈ Set.Icc K N, IsTrue 𝒰 (𝕋 := lines 𝕋) p D J (3 * N * m) Q ∧
-        ∀ᶠ i in 𝒰, ∃ M' Γ', IsProduct ((s i).toCircleProduct (T i)) (h i) J (N * η) (N * m) (M i) M' ∧ IsConverted Γ' (p i) (D i) K (J * (N * (η + ε * m))) M' (Q i) := by
-  obtain ⟨J, ranks, J0⟩ := ((exists_ranks (d + 1) K).and (eventually_gt_atTop K)).exists
-  filter_upwards [exists_descent d J, eventually_ge_atTop (J + 1)] with N main l P ι _ X Y 𝒰 H H' 𝕋 h p ε D s T am κ _ _ ⟨ε0, ε1⟩ am' small
-  replace small := small.mono fun i => And.imp_right (small_of_le · (am' i).nef (inv_anti₀ (Nat.cast_pos.2 J0.pos) (Nat.cast_le.2 (Nat.le_of_succ_le l))))
-  obtain ⟨σ, rank, true⟩ := ranks 𝒰 (lines 𝕋) am' (fun _ => kind _ _ ∅) small
-  obtain ⟨down, low, near⟩ := main 𝒰 𝕋 s T am am' κ ε0 (small.mono fun i k => k.1.imp fun δ => .imp_right fun k => by rw [← (s i).polar, ← (s i).mid]; exact fun _ => k _)
-  refine ⟨down ∘ σ, fun t k => (low _ (rank t k)).1, fun M Γ η m pos u cover => ?_⟩
-  obtain ⟨M', Γ', u, near, has⟩ := near pos u ((small.mono fun _ => And.right).and cover)
-  have le : η ≤ m := let ⟨_, k⟩ := cover.exists; (le_add_of_nonneg_left (len_nonneg _)).trans (k.2 1 ⟨le_rfl, by omega⟩)
-  have := pos.trans_le le; have : 0 < N := by omega
-  obtain ⟨Q, x, y, z⟩ := true (m := 3 * N * m) (by positivity) u (has.mono fun i k => ⟨le_rfl, k.1, fun n l => by grw [k.2.1 n l, le, ε1]; linarith⟩)
-  refine ⟨Q, fun t k => (y t k).mono fun i e => (abs_sub_le ..).trans ((add_le_add (near _ (rank t k)) e).trans ?_), J, ⟨J0.le, by omega⟩, x, (has.and z).mono fun i k => ⟨_, _, k.1.2.2, k.2⟩⟩
-  rw [sq, mul_assoc]
-  exact le_trans (by push_cast; nlinarith only [show 0 ≤ N * (ε * m) by positivity]) (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) (by positivity))
-
 end FormsAsCovers.Summit.Prime.StrongRankDescent

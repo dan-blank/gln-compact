@@ -226,11 +226,6 @@ theorem lift (h : Internal f) (φ : I → ℝ → ℝ) (e : ∀ x u, I.IsTameRep
 @[fun_prop] theorem log (h : Exact f) : Internal fun x => (f x).log :=
   (h.indexed.map fun _ => Real.log).internal_of_is fun _ => K.is_log _
 
-theorem inv₀ (h : Internal f) (ne : ∀ x, f x ≠ 0) : Internal fun x => (f x)⁻¹ := h.lift (fun _ a => a⁻¹) fun x _ s => s.inv (ne x)
-
-theorem div₀ (h : Internal f) (k : Internal g) (ne : ∀ x, g x ≠ 0) : Internal fun x => f x / g x :=
-  (h.mul (k.inv₀ ne)).congr fun _ => (div_eq_mul_inv _ _).symm
-
 theorem log₀ (h : Internal f) (pos : ∀ x, 0 < f x) : Internal fun x => (f x).log :=
   h.lift (fun _ => Real.log) fun x _ s => s.log (pos x)
 

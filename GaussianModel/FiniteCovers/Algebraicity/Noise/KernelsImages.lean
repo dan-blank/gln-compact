@@ -366,11 +366,6 @@ theorem dim_ker (Y : φ.State A) (f : A.Hom B) : (Y.pull f ⊥).dim = Y.pair (φ
 theorem dim_map (Y : φ.State A) (f : A.Hom B) : (Y.map f).dim = -Y.flag.pair (φ.quot fun i => (f i).ker) := by
   rw [← D_elements_eq_dim, elements_map, D_map]
 
-theorem sqDist_shear_le_dim (h : Y ≤ b • 1) (hb : 0 ≤ b) (f : A.Hom B) (Z : φ.State B) :
-    ((Y.prod Z).flag.move fun i => gate (f i)).sqDist₂ (Y.prod Z).flag ≤ 2 * b * (((Y.prod Z).map (f.coprod (.id B))).dim - Z.dim) := by
-  rw [← D_elements_eq_dim, elements_map]
-  exact sqDist_move_gate_le (flag_smul_one (φ := φ) hb ▸ le_iff_mor.1 h) hb f Z
-
 theorem mem_of_generic {x : φ.E A}
     (h : ∀ Y : φ.State A, (∀ {B : FinAb I} (f : A.Hom B) (V : φ.State B), f.app x ∈ V → Y.map f ≤ V) → Y ≤ Z) : x ∈ Z := by
   refine Nullity.Def.mem_of_generic (def_state_elements Z) fun X ⟨_, _, Y, g, f, e⟩ k => ?_

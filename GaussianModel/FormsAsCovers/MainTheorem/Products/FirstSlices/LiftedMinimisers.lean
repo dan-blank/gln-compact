@@ -18,9 +18,6 @@ theorem Copies.sup (h : Copies c g I I') (k : Copies c g J J') : Copies c g (I �
 
 theorem copies_bot (p : (K.family E).Has g) : Copies c g (K.family E).bot (K.family E').bot := ⟨.bot p, .bot p, tracks_bot p, .of_le le_sup_right⟩
 
-theorem Copies.gap (h : Copies c g I I') (k : Copies c g J J') : gap g I' J' = gap g I J :=
-  congr($(h.exc k.3 (k.2.bot_le (fine ..))) + $(k.exc h.3 (h.2.bot_le (fine ..))))
-
 theorem Copies.agree_of (h : Copies c g I I') (k : Copies c g J J') (a : Agree g I J) : Agree g I' J' := ⟨h.sits_of k a.1, k.sits_of h a.2⟩
 
 def swept [Fintype κ] (c : Lat.Copy E E') (z : κ → E.Scalar e) (I' : (K.on E').Part) : (K.on E').Part :=

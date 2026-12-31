@@ -144,11 +144,6 @@ variable {P₀ : Type} [Graph.Meets 1 P₀] {X₀ : Summit.Model P₀ 2} {Y : X�
 
 def AreSmallForHalfPolarisation (c : r.Classes U L σ) : Prop := ∀ i, Dom 𝐀 ((U.N : ℝ)⁻¹ • (2⁻¹ : ℝ) • L.h) ((c false).frac i).1.u.g
 
-theorem exists_halved (fine : r.Fine k κ H') (moves : Rate.Moves (X'.self.all.deg H') .univ) : ∃ c : r.Classes U L σ, AreSmallForHalfPolarisation c := by
-  have : 0 < U.N := by have := U.far; omega
-  have c (e) := (fine.classes e (δ := (U.N : ℝ)⁻¹ * 2⁻¹) moves (fun i j _ => σ.isMonomial_roots (r.φ e) i j) L.ample (by positivity)).some
-  exact ⟨fun e => { c e with small := fun j => ((c e).small j).of_le L.ample.nef (mul_le_of_le_one_right (by simp) (by norm_num)) }, fun i => by rw [smul_smul]; exact (c false).small i⟩
-
 variable (r) in
 structure StartsFinite : Prop where
   finite : ∃ C x y, p false = .finite C x y

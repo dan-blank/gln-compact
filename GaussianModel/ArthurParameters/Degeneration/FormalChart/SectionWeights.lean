@@ -175,8 +175,6 @@ variable (T)
 
 def origin : T.Pt := (Pt.generic T).exists_core.choose
 
-theorem origin_core : T.origin.Core := (Pt.generic T).exists_core.choose_spec.2.1
-
 def low : T.B.G →+ ℤ := (Pt.generic T).exists_core.choose_spec.2.2.choose
 
 variable {T}

@@ -90,59 +90,11 @@ theorem eventually_copies (k : ℕ) {U} (u : U ∈ X.sections Q) : ∀ᶠ N in X
     rw [iUnion_fin_add_one_eq_iUnion_succ]
     exact sub (mk_mem_prod (b (g 0)⁻¹ _ (f.image (g 0 • ·)) (by simp only [image_image, inv_smul_smul, image_id', subset_span])) (a (g ·.succ)))
 
-theorem tendsto_insert_one (z : 0 ≤ Q) : Tendsto (insert 1) (X.sections Q) (X.sections Q) :=
-  have one : Tendsto (fun _ => 1) (X.sections Q) (X.sections Q) := fun _ u => mem_map.2 (univ_mem' fun _ => X.one_mem_sections (X.sections_mono z u))
-  (X.tendsto_union.comp (one.prodMk tendsto_id)).congr fun _ => singleton_union
-
-namespace IsUniform
-variable (u : IsUniform X)
-include u
-
-theorem separates (pos : 0 < ε) : ∃ δ > 0, ∃ θ > 0, ∀ D z φ, IsNarrowPolytope X θ D φ → (sections X D z φ).HasDenominators ε δ ∧ (sections X D z φ).Separates ε δ := by
-  obtain ⟨m, small⟩ := exists_nat_one_div_lt pos
-  obtain ⟨θ, θ0, rich⟩ := exists_unit_powers_growth d (half_pos pos)
-  obtain ⟨δ, δ0, lt⟩ := exists_between (show 0 < min (3 ^ (d + 1) * (m + 1 : ℕ) ^ 2 : ℝ)⁻¹ (min 1 (ε / 2)) by positivity)
-  simp only [lt_min_iff] at lt
-  rw [one_div, ← Nat.cast_add_one] at small
-  refine ⟨δ, δ0, θ, θ0, fun D z φ slim => ⟨fun N y le h => ?_, fun V f sub μ one big J => ?_⟩⟩
-  · obtain ⟨σ, ms, big, b, mb, c, sc, h⟩ := exists_denominator (D := 4 • D) u.even (by have := slim.1; fun_prop) (slim.big.mono (le_self_nsmul z (by simp))) (m + 1) N (le.trans_lt lt.1) h
-    exact ⟨σ, ms, by linarith, b, mb, c, by linarith, h⟩
-  refine le_trans (by linarith) ((rich slim f (by simpa using sub) μ (by positivity) J).trans (excess_mono (by grw [lt.2.1, one_mul]) ?_ le_rfl))
-  rintro _ ⟨_, ⟨j, l, rfl⟩, s, m, rfl⟩
-  exact ⟨s, m, _, ⟨j, l, rfl⟩, ((X.commute_unit φ s).pow_left j).symm⟩
-
-theorem hasRay (r : ℕ) (pos : 0 < δ) : ∃ e : ℕ, ∀ D z φ Q, Edges r D → Ring.Absorbs X D → Ring.Absorbs X (D - Q) → ∀ k : ℕ,
-    ∀ᶠ N in X.sections Q, ∀ g : Fin k → 𝔖, (sections X D z φ).HasRay δ e (⋃ i, (g i • ·) '' (diag late '' N)) := by
-  refine (u.rays r pos).imp fun e h D z φ Q edges ab room k => ?_
-  refine (eventually_copies k (((h D edges ab).filter_mono (X.sections_mono (sub_nonneg.1 room.nonneg))).and
-    ((eventually_isMove z φ room pos).and (X.eventually_finite Q)))).mono fun N h g => ?_
-  obtain ⟨⟨μ, one, R, few, narrow⟩, move, f⟩ := h g
-  obtain ⟨W, eq⟩ := Powers.exists_ray_image (K' := UltraPower K late) R (diag late) (by positivity) fun _ f _ => excess_diag_eq f
-  rw [show ⋃ i, (g i • ·) '' (diag late '' N) = diag late '' ⋃ i, (g i • ·) '' N by simp only [image_iUnion, image_image, map_smul]]
-  refine ⟨move, μ, one, W, ?_, eq ▸ isMove_of_narrow narrow⟩
-  rw [eq, ← image_tens, ← image_empty (diag late)]
-  exact (excess_image_le (diag late).toRingHom (diag late).toRingHom (fun a => (emb_mk fun _ => a).symm) ..).trans few
-
-end IsUniform
-
 variable (X) in
 def scaled (φ : E) (n p : ℕ) : Val E → ℝ := (n : ℝ)⁻¹ • (X.H + seg (p • φ))
-
-theorem scaled_nonneg {n p} : 0 ≤ scaled X φ n p := smul_nonneg (by positivity) (add_nonneg X.H_nonneg (Toric.seg_nonneg _))
 
 theorem edges_smul {r} {q : ℚ} (p : 0 ≤ (q : ℝ)) : Edges r D → Edges r ((q : ℝ) • D) := by
   have e (φ : E) : seg (q • φ) = (q : ℝ) • seg φ := by ext G; simp [seg, map_rat_smul, Rat.smul_def, mul_max_of_nonneg _ _ p]
   exact fun ⟨φ, a, b, c⟩ => ⟨(q • φ ·), fun j => by grw [e, a], smul_nonneg p b, by simp only [e, ← Finset.smul_sum]; gcongr⟩
-
-theorem IsUniform.rates (u : IsUniform X) (fibre : X.vol X.H < X.vol (X.H + seg φ)) (pos : 0 < ε) : ∃ δ > 0, ∃ n₀ > 0, ∀ δ' > 0, ∃ e : ℕ, ∀ n ≥ n₀, ∀ p > 0,
-    letI S := sections X (scaled X φ n p) scaled_nonneg (p • φ)
-    S.HasDenominators ε δ ∧ S.Separates ε δ ∧ ∀ Q, Ring.Absorbs X (scaled X φ n p - Q) → ∀ k : ℕ,
-      ∀ᶠ N in X.sections Q, ∀ g : Fin k → 𝔖, S.HasRay δ' e (⋃ i, (g i • ·) '' (diag late '' N)) := by
-  obtain ⟨δ, δ0, θ, θ0, h⟩ := u.separates pos
-  obtain ⟨m, slim⟩ := eventually_atTop.1 (eventually_isNarrowPolytope fibre θ0)
-  obtain ⟨r, edges⟩ := exists_edges X.polytope X.H_nonneg
-  refine ⟨δ, δ0, m + 1, m.succ_pos, fun δ' z => (u.hasRay (r + 1) z).imp fun e ray n l p p0 => ?_⟩
-  have slim := slim n (by omega) p p0
-  exact and_assoc.1 ⟨h _ _ _ slim, fun Q => ray _ _ _ Q (by simpa [scaled] using edges_smul (q := (n : ℚ)⁻¹) (by positivity) (edges.add (edges_seg (p • φ)))) slim.big⟩
 
 end FormsAsCovers.Rate

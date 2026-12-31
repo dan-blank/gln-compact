@@ -98,8 +98,6 @@ theorem FiniteMod.of_smul {n : Type} [Fintype n] {Y Z : Submodule 𝕜.int (n �
   refine Finset.prod_ne_zero_iff.2 fun u _ => idx_ne_zero (ne_zero_of_dvd_ne_zero z ((s fun _ => c).1 ?_ u))
   rw [← sum_smul_col]; exact sum_mem fun w _ => h _ (e ▸ col_mem y w)
 
-theorem ordLen_eq_card (Y Z : Submodule 𝕜.int V) : ordLen Y Z = logb 𝕜.residues (Nat.card (Y ⧸ Z.comap Y.subtype)) := rfl
-
 theorem ordLen_nonneg (Y Z : Submodule 𝕜.int V) : 0 ≤ ordLen Y Z := div_nonneg (log_natCast_nonneg _) (log_natCast_nonneg _)
 
 theorem ordLen_of_le (h : Y ≤ Z) : ordLen Y Z = 0 := by rw [ordLen, AddSubgroup.relIndex_eq_one.2 (by exact h)]; simp

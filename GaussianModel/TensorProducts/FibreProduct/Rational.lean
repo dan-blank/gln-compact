@@ -62,9 +62,6 @@ theorem twist_eq_one : twist n = 1 := Units.ext <| by
   simp [val_twist, one]
 
 theorem fmirror_eq_mirror (c : Chain n) : c.fieldMirror = c.mirror := by rw [c.fmirror_eq, twist_eq_one, one_smul]
-theorem fmirror_test (φ : Test (Fin n) ℝ) : Test.realPartFourierTransform φ = Test.mirror φ := by rw [Test.fmirror_eq, twist_eq_one, one_smul]
-theorem fmirror_exponent (φ : Exponent n) : Exponent.exponentFieldMirror φ = Exponent.mirror φ := Exponent.ext (fmirror_test _)
-
 theorem exists_view (g : GL (Fin n) 𝔸) : ∃ h : GL (Fin n) 𝔸, absDet h = absDet g ∧ ∀ c : Chain n, view c h = g⁻¹ • c := ⟨g * (ratGL (coords n).mat)⁻¹, by simp, by simp [view]⟩
 
 theorem graph_eq [RankOne n] (c : Chain n) : graph c = densityTime c := funext fun σ => by
@@ -130,14 +127,6 @@ theorem dwell_apart (a : densityTime c σ ≠ 0) (b : densityTime c s ≠ 0) (l 
 
 theorem summable_dwell {C : ℝ} (l : ∀ σ, |ψ σ| ≤ C * exp (σ / 2)) : Summable fun σ => densityTime c σ * ψ σ :=
   graph_eq c ▸ FormsAsCovers.Graph.summable_graph (OverRat.isFixed c) l
-
-theorem exists_thetaUnits : ∃ (Φ : ℝ → ℝ) (φ : ℝ → Exponent 1) (C : ℝ), Continuous Φ ∧ (∀ σ, 0 < Φ σ ∧ Φ σ ≤ C * exp (-3 * |σ|)) ∧
-    (∀ k, ∃ C, ∀ t, (φ t).gauge k ≤ C * exp (2 * k * |t|)) ∧
-      ∀ t (c : Chain 1), c.z = 0 → c.mirror.z = 0 → HasSum (fun σ => densityTime c σ * Φ (σ - t)) (c.val (φ t)) := by
-  obtain ⟨M, d⟩ := FormsAsCovers.Graph.GraphBandOrders.decays_profile 1 3
-  exact ⟨_, FormsAsCovers.Graph.thetaUnit 1, M, d.continuous, fun σ => ⟨FormsAsCovers.Graph.GraphBandOrders.profile_pos one_le_two σ, (le_abs_self _).trans (d.abs_le σ)⟩,
-    fun k => (FormsAsCovers.Graph.GraphBandOrders.IsPair.gauge_le _ _ _ k).imp fun _ h _ => h.2 _ _,
-    fun t c a b => graph_eq c ▸ FormsAsCovers.Graph.hasSum_thetaUnit (OverRat.isFixed c) ⟨a, b⟩ t⟩
 
 theorem IsChains.exists_flatBand {c : P → Chain 1} (h : IsChains c) (d : ContDiff ℝ ∞ ψ) (s : HasCompactSupport ψ) :
     ∃ C, ∀ t, ∃ H K : P → ℝ, IsConvex H ∧ IsConvex K ∧ SizeLE H (C * exp (C * |t|)) ∧ SizeLE K (C * exp (C * |t|)) ∧

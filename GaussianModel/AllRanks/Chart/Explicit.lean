@@ -175,50 +175,6 @@ theorem neg (h : Explicit d ξ) : Explicit d (-ξ) := by simpa using h.smul (-1)
 
 theorem star : Explicit d ξ → Explicit d (star ξ) := fun ⟨_, a, b⟩ => ⟨_, a.star, b.mono fun _ => by rw [← star_sub, norm_star]⟩
 
-theorem of_approx {X : ι → Class P} (h : IsPoly d R X) (hR : Counted R) (C : ℕ)
-    (k : ∀ K : ℕ, ∀ᶠ m : ℕ in atTop, ∃ (s : Finset ι) (c : ι → ℂ), (∀ i ∈ s, |R i| ≤ (m : ℝ) ^ C ∧ ‖c i‖ ≤ (m : ℝ) ^ C) ∧
-      (m : ℝ) ^ K * ‖ξ - ∑ i ∈ s, c i • X i‖ ≤ 1) : Explicit d ξ := by
-  obtain ⟨ε, a, -, b⟩ := exists_negligible (R := fun m : ℕ => (m : ℝ)) (Q := fun m ε => ∃ (s : Finset ι) (c : ι → ℂ),
-      (∀ i ∈ s, |R i| ≤ (m : ℝ) ^ C ∧ ‖c i‖ ≤ (m : ℝ) ^ C) ∧ ‖ξ - ∑ i ∈ s, c i • X i‖ ≤ ε) (fun _ _ _ l ⟨s, c, a, b⟩ => ⟨s, c, a, b.trans l⟩) fun K => by
-    obtain ⟨T, k⟩ := eventually_atTop.1 ((k K).and (eventually_ge_atTop 2))
-    refine ⟨max 1 (‖ξ‖ * big T ^ K), fun m => ?_⟩
-    simp only [le_div_iff₀ (pow_pos (big_pos m) K)]
-    rcases le_total T m with l | l
-    · obtain ⟨⟨s, c, a, b⟩, o⟩ := k m l
-      exact ⟨s, c, a, le_max_of_le_left (by rwa [big_eq (by exact_mod_cast o), mul_comm])⟩
-    · have := big_pos m
-      exact ⟨∅, 0, by simp, le_max_of_le_right (by rw [Finset.sum_empty, sub_zero]; gcongr; exact max_le_max le_rfl (by simpa))⟩
-  choose s c u v using b
-  have t := (Bounded.self (R := fun p : Σ m, s m => (p.1 : ℝ))).pow C
-  have w := t.of_abs_le fun p => (u _ _ p.2.2).1
-  exact ⟨_, .sum_finset (X := fun m i => c m i • X i) (hR.bounded_card w) ((h.reindex _ w).smul (t.of_le fun p => (u _ _ p.2.2).2)), a.of_le v⟩
-
-theorem of_hasSum {X : ι → Class P} (h : IsPoly d R X) (hR : Counted R) (C : ℕ)
-    (k : ∀ K : ℕ, ∃ (M : ℝ) (c : ι → ℂ), HasSum (fun i => c i • X i) ξ ∧ ∀ i, ‖c i‖ ≤ M * big (R i) ^ C ∧ big (R i) ^ K * ‖c i • X i‖ ≤ M) :
-    Explicit d ξ := by
-  obtain ⟨D, hD⟩ := id hR
-  refine of_approx h hR (C + 1) fun K => ?_
-  obtain ⟨M, c, a, b⟩ := k (K + 1 + D)
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (max 1 (max M (M * ∑' i, (big (R i) ^ D)⁻¹)))] with m l
-  simp only [max_le_iff] at l
-  have p : (0 : ℝ) < m := by linarith [l.1]
-  obtain ⟨s, hs⟩ := (hR.finite m).exists_finset
-  refine ⟨s, c, fun i e => ?_, ?_⟩
-  · have e : big (R i) ≤ m := (hs i).1 e
-    have := big_pos (R i)
-    exact ⟨((abs_le_big _).trans e).trans (le_self_pow₀ l.1 (by simp)), (b i).1.trans (by rw [pow_succ']; gcongr; exact l.2.1)⟩
-  classical
-  have : ‖ξ - ∑ i ∈ s, c i • X i‖ ≤ M / m ^ (K + 1) * ∑' i, (big (R i) ^ D)⁻¹ := by
-    refine (a.sub (hasSum_subtype_iff_indicator.1 (s.hasSum fun i => c i • X i))).norm_le_of_bounded (hD.hasSum.mul_left _) fun i => ?_
-    have := big_pos (R i)
-    rw [le_mul_inv_iff₀ (by positivity), le_div_iff₀ (by positivity)]
-    refine le_trans ?_ (b i).2
-    by_cases e : i ∈ s
-    · rw [indicator_of_mem (Finset.mem_coe.2 e), sub_self, norm_zero, zero_mul, zero_mul]; positivity
-    · rw [indicator_of_notMem (mt Finset.mem_coe.1 e), sub_zero, mul_comm, mul_comm ‖_‖, ← mul_assoc, pow_add _ _ D]; gcongr; exact le_of_not_ge (mt (hs i).2 e)
-  rw [div_mul_eq_mul_div] at this
-  exact (mul_le_mul_of_nonneg_left (this.trans (div_le_div_of_nonneg_right l.2.2 (by positivity))) (by positivity)).trans_eq (by field_simp; ring)
-
 theorem exists_slow (h : Explicit d ξ) (R : ι → ℝ) : ∃ (S : ι → ℝ) (X : ι → Class P), IsPoly d S X ∧
     (∀ l : ℕ, ∃ M, ∀ i, big (S i) ^ l ≤ M * big (R i)) ∧ Negligible R fun i => ξ - X i := by
   obtain ⟨X, a, b⟩ := h

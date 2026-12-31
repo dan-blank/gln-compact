@@ -117,8 +117,6 @@ theorem supp_mul_le (x y : N) : supp (x * y) ≤ supp x := supp_mono (by simp +c
 @[simp] theorem supp_zero : supp (0 : N) = 0 := supp_proj (.zero _)
 @[simp] theorem supp_one : supp (1 : N) = 1 := supp_proj (.one _)
 @[simp] theorem supp_neg (x : N) : supp (-x) = supp x := supp_congr (by simp)
-theorem supp_smul {a : ℂ} (h : a ≠ 0) (x : N) : supp (a • x) = supp x := supp_congr (by simp [h])
-
 @[simp] theorem supp_mul_star (x : N) : supp (x * star x) = supp x :=
   (supp_mul_le ..).antisymm (supp_mono fun z h => (CStarRing.mul_star_self_eq_zero_iff _).1 (by rw [star_mul, ← mul_assoc, mul_assoc z, h, zero_mul]))
 
@@ -137,8 +135,6 @@ theorem rank_le (x : N) : rank x ≤ tr (1 : N) := tr_mono (isProj_supp x).le_on
 @[simp] theorem rank_zero : rank (0 : N) = 0 := by simp [rank]
 @[simp] theorem rank_one : rank (1 : N) = tr (1 : N) := by simp [rank]
 @[simp] theorem rank_neg (x : N) : rank (-x) = rank x := by simp [rank]
-theorem rank_smul {a : ℂ} (h : a ≠ 0) (x : N) : rank (a • x) = rank x := by simp [rank, supp_smul h]
-theorem rank_sub_rev (x y : N) : rank (x - y) = rank (y - x) := by rw [← rank_neg, neg_sub]
 @[simp] theorem rank_star (x : N) : rank (star x) = rank x := by obtain ⟨v, h⟩ := exists_polar x; rw [rank, rank, ← h.star_mul_self, ← h.mul_star, tr_comm]
 theorem rank_mul_le_left (x y : N) : rank (x * y) ≤ rank x := tr_mono (supp_mul_le x y)
 theorem rank_mul_le_right (x y : N) : rank (x * y) ≤ rank y := by simpa [← star_mul] using rank_mul_le_left (star y) (star x)
@@ -157,13 +153,8 @@ theorem rank_add_le (x y : N) : rank (x + y) ≤ rank x + rank y := by
   rw [add_mul, mul_add, mul_add, this, mul_supp_eq_zero.1 o', supp_mul]; noncomm_ring
 
 theorem rank_sub_le (x y : N) : rank (x - y) ≤ rank x + rank y := by simpa [sub_eq_add_neg] using rank_add_le x (-y)
-theorem rank_triangle (x y z : N) : rank (x - z) ≤ rank (x - y) + rank (y - z) := by simpa using rank_add_le (x - y) (y - z)
-
 theorem rank_sum_le (s : Finset α) (x : α → N) : rank (∑ a ∈ s, x a) ≤ ∑ a ∈ s, rank (x a) :=
   Finset.le_sum_of_subadditive rank rank_zero.le rank_add_le s x
-
-theorem rank_mul_sub_le (x y x' y' : N) : rank (x * y - x' * y') ≤ rank (x - x') + rank (y - y') := by
-  grw [rank_triangle _ (x' * y), ← sub_mul, ← mul_sub, rank_mul_le_left (x - x'), rank_mul_le_right x']
 
 theorem le_rank (x y : N) : tr (1 : N) - ‖1 - x * y‖₂ ^ 2 ≤ rank x := by
   have p := (isProj_supp x).one_sub
@@ -186,8 +177,6 @@ theorem Conv.lt_rank {a : α → N} (t : Conv l a x) (h : c < rank x) : ∀ᶠ i
 
 theorem Conv.rank_le [l.NeBot] {a : α → N} (t : Conv l a x) (h : ∀ᶠ i in l, rank (a i) ≤ c) : rank x ≤ c :=
   not_lt.1 fun k => ((t.lt_rank k).and h).exists.elim fun _ h => h.1.not_ge h.2
-
-theorem isClosed_rank_le (c : ℝ) : IsClosed {x : N | rank x ≤ c} := IsSeqClosed.isClosed fun _ _ m t => (Conv.of_tendsto t).rank_le (.of_forall m)
 
 variable {N' : Type} [TracialVonNeumannAlgebra N'] {F : Type*} [FunLike F N N'] [NonUnitalRingHomClass F N N'] [StarHomClass F N N'] {f : F} (e : ∀ x, τ (f x) = τ x)
 include e

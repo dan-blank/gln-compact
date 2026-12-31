@@ -40,20 +40,4 @@ theorem measure_rescale {y : 𝒪 E →ᵣ 𝒪 E'} (p : 0 < c) (e : ∀ s a, rk
 @[simp] theorem measure_int_comp (j : E →ᵥ E') (ρ : Act R (𝒪 E)) : (j.int.toAct.comp ρ).measure = ρ.measure := by
   rw [measure_rescale one_pos (by simp), show Pt.scale (R := R) 1 = id from funext (by simp), Measure.map_id]
 
-theorem measure_tensor {q : 𝒪 E} (i : q * q = q) (p : q ⫫ ρ) (e : ∀ a, a ⫫ z → τ a = ρ a * q) : τ.measure = ENNReal.ofReal ‖(q : E)‖ • ρ.measure := by
-  obtain ⟨H, k⟩ := exists_envelope p.symm
-  obtain ⟨χ, -, h⟩ := (preserves_img_of_apart k.symm).exists_sub i apart_unit apart_unit
-  replace h (a) (p : a ⫫ (χ, H.χ, q)) : χ a = H.χ a * q := by
-    rw [h (by apart!) (by apart!) (by apart!), (show q ⫫ H.χ a by apart!).comm.eq, mul_assoc, i]
-  rw [H.agrees.measure_eq_map, ← Measure.map_smul _ (by fun_prop), measure_eq_map (ρ := χ) (φ := H.φ) (z := (z, ρ, χ, H.χ, q)) fun a p => by
-    rw [e a (by apart!), h _ (by apart!), H.apply a (by apart!)]]
-  congr 1
-  refine measure_eq_of_len (.smul ENNReal.ofReal_ne_top) (ae_mem_above (z := (χ, H.χ, q)) fun c p => ?_)
-    (Measure.ae_smul_measure (ae_mem_above H.base) _) (χ, H.χ, q) fun a p => ?_
-  · rw [h _ (H.ι.apart p), h 1 one_apart, H.base c (by apart!), mul_assoc]
-  · have t : q ⫫ H.χ.pad a := by apart!
-    have : χ.pad a = q * H.χ.pad a + (1 - q) * 1 := by rw [t.comm.eq, pad, pad, h a p, h 1 one_apart]; noncomm_ring
-    rw [this]; push_cast
-    rw [len_mix (mod_cast i) (by simp) (by apart) (by apart), len_pad (by apart!)]; simp
-
 end QuaternionForms.Act

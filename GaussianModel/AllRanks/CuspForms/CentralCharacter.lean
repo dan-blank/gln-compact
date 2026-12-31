@@ -108,8 +108,4 @@ theorem exists_frequency : ∃ τ : ℝ, ∀ f, IsForm S α f → ∀ t g, f (sc
   rw [scale, e f c, show ω (dilate E t) = _ from h t, ← Complex.ofReal_mul, mul_comm _ t, ← smul_eq_mul t, ← map_smul]
   simp
 
-theorem IsForm.norm_scale (c : IsForm S α f) (t g) : ‖f (scale t * g)‖ = ‖f g‖ := by
-  obtain ⟨ω, e⟩ := exists_character S α
-  simp [scale, e f c]
-
 end Grand.Cusp

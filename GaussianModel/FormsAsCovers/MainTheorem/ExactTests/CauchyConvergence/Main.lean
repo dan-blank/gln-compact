@@ -97,18 +97,6 @@ theorem Class.IsCauchy.mono (x : IsConvex (H' - H)) (y : IsConvex (Z' - Z)) (h :
   have sum : IsConvex (H' + Z' - (H + Z)) := (x.add y).congr fun _ => by dsimp; ring
   (h ε p).imp fun _ h Y _ σ s => ((h Y σ s).and (s.above sum y)).mono fun _ h fit R one u => h.1 fit R one (h.2.1 u)
 
-theorem Class.IsCauchy.exists_settled {B R N ε : ℝ} (h : ζ.IsCauchy V H Z κ m) (exact : ζ.IsExact V H Z κ m B) (cZ : IsConvex Z) (one : 1 ≤ R) (big : 1 ≤ N) (pε : 0 < ε) :
-    ∃ J, ∀ (Y : Type) [Divisors Y] (σ : Y → P × ℝ), Pulls σ → ∀ᶠ T in (whole Y).rich, Fit κ T → R • T.H - H ∘ σ ∈ T.Nef → T.H - N • Z ∘ σ ∈ T.Nef → ∀ i ≥ J,
-      NormOn T (fun _ => True) (rename (· ∘ σ) (ζ.line V i)) ((B * R ^ (m + 1) + ε) / N) ∧
-        ∀ j ≥ J, NormOn T (fun _ => True) (rename (· ∘ σ) (ζ.line V j) - rename (· ∘ σ) (ζ.line V i)) (ε / N) := by
-  refine (h (ε / N / (R + 1) ^ (m + 1)) (by positivity)).imp fun J h Y _ σ s => ?_
-  filter_upwards [h Y σ s, exact Y σ s, eventually_nef (Y := whole Y) (s cZ)] with T h exact nef fit x y i late
-  replace h := h fit (R + 1) (by linarith) (by convert add_mem (add_mem x y) (T.Nef.smul_mem (sub_nonneg.2 big) nef) using 1; ext; dsimp; ring) i late
-  rw [div_mul_cancel₀ _ (by positivity)] at h
-  obtain ⟨j, le, exact⟩ := ((eventually_ge_atTop J).and (exact fit R one x N big y)).exists
-  replace exact : NormOn T (fun _ => True) (rename (· ∘ σ) (ζ.line V j)) (B * R ^ (m + 1) / N) := by rw [Class.line, ← Class.pull_poly, Class.pull_pull]; exact exact
-  exact ⟨by simpa [add_div] using normOn_sub exact (h j le) zero_le_one, h⟩
-
 theorem Stock.isCauchy {q N z W t l F Z τ Z' V' π r Det full} (h : Stock κ m q z V W ζ t l F Z τ Z' V' π) (leaf : Leaf (True.wider F) Z τ V' (W ∘ down) π N m r Det full)
     (computes : True.Computes m leaf.A τ V' (W ∘ down) (point (V ∘ down) coord) leaf.ω ((ζ.pull down).poly (point (V ∘ down) coord))) (wide : (2 : ℝ) • V ∘ down + (2 : ℝ) • F.z ≤ V')
     (frozen : ∀ j, ∃ l ≥ j, True.IsFrozen l V' (W ∘ down) (point (V ∘ down) coord) π (True.Freezes (m := m) leaf.A leaf.ω) ((ζ.pull down).poly (point (V ∘ down) coord) j)) :

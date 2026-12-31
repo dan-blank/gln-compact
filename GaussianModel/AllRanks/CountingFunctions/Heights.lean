@@ -42,22 +42,4 @@ end
 
 variable {I : Type} {𝒰 : Ultrafilter I} {X : I → Sys Ω}
 
-theorem Within.of_within {t : ℝ} (o : Systems k 𝒰 X) (x : ∀ h ∈ H, h.sizes.Within 𝒰 X s) (lt : #H * s < t) (l : 0 ≤ T) : H.Within 𝒰 X T t := by
-  obtain ⟨ε, e, small⟩ := exists_pos_mul_lt (sub_pos.2 lt) (#H * (1 + T))
-  filter_upwards [o, (eventually_all_finset H).2 fun h m => x h m ε e] with n o x using ⟨o, (tilt_le_of_size x l).trans (by linarith)⟩
-
-theorem within_of_forall (x : ∀ T > 0, H.Within 𝒰 X T s) (m : h ∈ H) : h.sizes.Within 𝒰 X s := fun ε e =>
-  have ⟨T, p, big⟩ := ((eventually_gt_atTop 0).and (eventually_ge_atTop (s / ε))).exists
-  Eventually.mono (x T p) fun _ x => (size_of_tilt x.1 p x.2 m).mono (by linarith) ((div_le_comm₀ e p).1 big)
-
-theorem negligible_iff : H.Negligible 𝒰 X ↔ Systems k 𝒰 X ∧ ∀ h ∈ H, h.sizes.Negligible 𝒰 X :=
-  ⟨fun x => ⟨x.systems, fun _ m ε e => Eventually.mono (x ε e) fun _ x => by simpa using size_of_tilt x.1 one_pos x.2 m⟩,
-    fun ⟨o, x⟩ _ p => .of_within o (fun h m => (x h m).within) (by simpa) zero_le_one⟩
-
-theorem bounded_iff : H.Bounded 𝒰 X ↔ Systems k 𝒰 X ∧ ∀ h ∈ H, h.sizes.Bounded 𝒰 X := by
-  refine ⟨fun x => ⟨x.systems, fun _ m => x.imp fun _ x => within_of_forall x m⟩, fun ⟨o, x⟩ => ?_⟩
-  obtain ⟨s, x⟩ := ((eventually_all_finset H).2 fun h m => show ∀ᶠ s in atTop, h.sizes.Within 𝒰 X s from
-    have ⟨s, x⟩ := x h m; (eventually_ge_atTop s).mono fun _ => x.mono).exists
-  exact ⟨_, fun _ p => .of_within o x (lt_add_one _) p.le⟩
-
 end Grand.Count.Sizes

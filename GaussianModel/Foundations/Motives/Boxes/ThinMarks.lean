@@ -61,8 +61,6 @@ variable (B : Box M S) (j n : ℕ) (σ g : GalQ) (δ δ' : UnitAddCircle)
 def digits : Finset Boxes.Digit := (control ℓ B.κ).digits ∪ block (S.rank B.N) false 0 j
 
 @[simp] theorem control_U : (control ℓ B.κ).U = B.U := by simp [Control.U, U]
-theorem one_le_U : 1 ≤ B.U := B.control_U ▸ Control.one_le_U _
-
 theorem disjoint_low : Disjoint (B.digits j : Set Boxes.Digit) (block (S.rank B.N) false j n) :=
   disjoint_left.2 fun i => by cases i <;> simp [digits]; omega
 
@@ -73,9 +71,6 @@ theorem dependsOn_arg : DependsOn (B.arg j σ δ) (B.digits j) := fun x y h => b
 
 theorem arg_add (e h x) : B.arg j σ δ (((coefs S B.N false j).add e h).1 x) = B.arg j σ δ x + value σ (e x).1 := by
   simp [arg, off_control.add, add_right_comm]
-
-theorem shift_arg (c : ℝ) : (control ℓ B.κ).shift (B.arg j σ δ) c = B.arg j σ (δ + c) := funext fun x => by
-  simp only [Control.shift, arg, smul_add, add_assoc, ← AddCircle.coe_nsmul, nsmul_eq_mul, mul_comm]
 
 variable {j n} in
 theorem variesOn_low (h : j ≠ 0) (l : j ≤ n) :
@@ -109,31 +104,11 @@ theorem moment_mark {φ} (Y : IsYoung φ) : ∫⁻ t, .ofReal (φ t) ∂(B.mark 
 
 theorem momentLE_mark : (B.mark j σ δ).MomentLE gauss4 := (B.moment_mark j σ δ isYoung_four).trans (by simp [lintegral_gauss4])
 
-theorem d2_mark_le : d2 (B.mark j σ δ) (B.mark j σ δ') ≤ 2 * B.U ^ 2 * dist δ δ' := by
-  obtain rfl | h := eq_or_ne j 0
-  · simp only [mark, ↓reduceIte, d2_self]; positivity
-  obtain ⟨c, e⟩ := QuotientAddGroup.mk_surjective (δ - δ')
-  have := M.d2_mark_shift (B.variesOn σ δ' h) (c - _root_.round c)
-  rwa [shift_arg, AddCircle.coe_sub, (AddCircle.coe_eq_zero_iff 1 (x := (_root_.round c : ℝ))).2 ⟨_root_.round c, by simp⟩, ← UnitAddCircle.norm_eq, e, sub_zero,
-    add_sub_cancel, ← B.mark_eq _ _ h, ← B.mark_eq _ _ h, control_U, ← dist_eq_norm] at this
-
-theorem d2_mark_le_abs (a b : ℝ) : d2 (B.mark j σ a) (B.mark j σ b) ≤ 2 * B.U ^ 2 * |a - b| :=
-  (B.d2_mark_le ..).trans (by gcongr; rw [dist_eq_norm, ← AddCircle.coe_sub]; exact QuotientAddGroup.norm_mk_le_norm)
-
 theorem gal_mark : B.gal j g • B.mark j σ δ = B.mark j (σ * g⁻¹) δ := by
   unfold mark; split_ifs with h
   · simp
   refine (M.digit_lemma1 (B.variesOn σ δ h) (off_control.act g)).trans (congrArg _ (funext fun x => ?_))
   rw [← map_inv]; simp only [Function.comp, arg, off_control.act, Register.read_act, System.coe_smul_V, value_smul]
-
-theorem push_mark (e : S.V B.N j) : B.push j e • B.mark j σ δ = B.mark j σ (δ + value σ e.1) := by
-  unfold mark; split_ifs with h
-  · simp
-  refine (M.digit_lemma1 (γ := (coefs S B.N false j).push off_control e) (B.variesOn σ δ h) (off_control.push _ e)).trans (congrArg _ (funext fun x => ?_))
-  rw [Register.push_inv, Function.comp, arg_add]; simp [arg, add_assoc]
-
-theorem gal_mul_push (e : S.V B.N j) : B.gal j g * B.push j e = B.push j (g • e) * B.gal j g :=
-  (R.gate.map_mul ..).symm.trans ((congrArg _ (Register.act_mul_push _ off_control g e)).trans (R.gate.map_mul ..))
 
 variable {j g} in
 theorem gal_eq_one (h : g ∈ (S.field B.N j).fixingSubgroup) : B.gal j g = 1 := by simp [gal, act_eq_one h]
@@ -152,7 +127,6 @@ theorem eventually_fits : ∀ᶠ j in atTop, B.Fits j := by
   filter_upwards [eventually_log_ge 1, eventually_log_ge B.N] with j a b; unfold Fits; nlinarith
 
 theorem neutral_low : (B.low j n).In (Neutral ·) := R.neutral_q _
-theorem neutral_negLow : (B.negLow j n).In (Neutral ·) := R.neutral_q _
 @[simp] theorem mean_low : (B.low j n).mean = 0 := R.mean_q _
 theorem from_low : R.From (block (S.rank B.N) false j n) (B.low j n) := R.from_ones _
 @[simp] theorem gal_low : B.gal n g • B.low j n = B.low j n := act_low ..

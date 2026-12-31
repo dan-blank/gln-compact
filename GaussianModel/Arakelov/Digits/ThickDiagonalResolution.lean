@@ -9,47 +9,6 @@ open Finset Filter Matrix RamanujanBound RamanujanBound.Variety TensorProduct
 open MvPowerSeries (C monomial)
 variable {k I R : Type} [CommRing k] [CommRing R] {d N : ℕ} {X : Variety k} {u : I → ℕ}
 
-theorem resolved_const [IsNoetherianRing R] {V : Type} [Fintype V] (K : Submodule R (V → R)) (h : CategoryTheory.HasProjectiveDimensionLE (ModuleCat.of R (_ ⧸ K)) N) :
-    Resolved u N fun _ => K := by
-  classical
-  have tidy {V W : Type} [Fintype V] [Fintype W] (f : (V → R) →ₗ[R] W → R) : Tidy u fun _ => f := by
-    obtain ⟨m, rfl⟩ := LinearMap.toMatrixRight'.symm.surjective f
-    exact .vecMul (a := fun _ => m) (.of fun _ v w => .finite (fun p : V × W => m p.1 p.2) fun j => (v j, w j))
-  induction N generalizing V with
-  | zero =>
-    have := (IsProjective.iff_projective (R := R) (_ ⧸ K)).2 ((CategoryTheory.projective_iff_hasProjectiveDimensionLE_zero _).2 h)
-    obtain ⟨s, e⟩ := K.mkQ.exists_rightInverse_of_surjective K.range_mkQ
-    exact Framed.top.retract (fun _ => .id - s ∘ₗ K.mkQ) (fun _ => .id) (tidy _) .id (fun _ y _ => (Submodule.Quotient.eq K).1 congr($e (K.mkQ y)).symm)
-      fun _ y m => by simp [(Submodule.Quotient.mk_eq_zero K).2 m]
-  | succ N ih =>
-    obtain ⟨r, g, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian K)
-    let f := Fintype.linearCombination R g
-    rw [← Fintype.range_linearCombination] at h
-    have := (LinearMap.shortExact_shortComplexKer f.range.mkQ_surjective).hasProjectiveDimensionLT_X₁ (N + 1) (CategoryTheory.hasProjectiveDimensionLT_of_ge _ 1 _ (by simp)) h
-    exact ⟨fun _ => Fin r, inferInstance, inferInstance, fun _ => f, tidy f, fun _ x => (Fintype.range_linearCombination ..).le ⟨x, rfl⟩,
-      fun _ _ y hy m => have ⟨c, h, e⟩ := Digits.span (fun v => hy.seq id fun _ => v) m; ⟨fun j p => c p j, .of fun φ p => .cases (h · |>.comp φ) p, fun j => ⟨trivial, (e j).symm⟩⟩,
-      ih _ (CategoryTheory.hasProjectiveDimensionLT_of_iso ((LinearEquiv.ofEq _ _ f.range.ker_mkQ).trans f.quotKerEquivRange.symm).toModuleIso _)⟩
-
-theorem regular_of_etale [IsRegularRing k] {f : k →+* R} (h : f.Etale) : IsRegularRing R := by
-  algebraize [f]
-  have := Algebra.FiniteType.isNoetherianRing k R
-  refine isRegularRing_iff.2 fun P _ => ?_
-  let := Localization.AtPrime.algebraOfLiesOver (P.under k) P
-  have := Algebra.EssFiniteType.of_comp k (Localization.AtPrime (P.under k)) (Localization.AtPrime P)
-  exact (RegularLocal.iff_of_flat (R := Localization.AtPrime (P.under k)) _ Algebra.FormallyUnramified.map_maximalIdeal).1 inferInstance
-
-theorem etale_tensor {A B : Type} [CommRing A] [CommRing B] [Algebra k A] [Algebra k B] (R : Type) [CommRing R] [Algebra k R] {f : A →ₐ[k] B} (h : f.toRingHom.Etale) :
-    (Algebra.TensorProduct.map (.id k R) f).toRingHom.Etale := by
-  algebraize [f.toRingHom, (Algebra.TensorProduct.map (.id k R) f).toRingHom]
-  let : Algebra A (R ⊗[k] A) := Algebra.TensorProduct.rightAlgebra
-  let : Algebra B (R ⊗[k] B) := Algebra.TensorProduct.rightAlgebra
-  let : Algebra A (R ⊗[k] B) := ((algebraMap B _).comp f.toRingHom).toAlgebra
-  have : IsScalarTower A B (R ⊗[k] B) := .of_algebraMap_eq' rfl
-  have : IsScalarTower A (R ⊗[k] A) (R ⊗[k] B) := .of_algebraMap_eq' rfl
-  have : IsScalarTower R (R ⊗[k] A) (R ⊗[k] B) := .of_algHom (Algebra.TensorProduct.map (.id R R) f)
-  have : Algebra.IsPushout A B (R ⊗[k] A) (R ⊗[k] B) := (Algebra.IsPushout.comp_iff k A R _).1 inferInstance
-  exact RingHom.Etale.isStableUnderBaseChange A B (R ⊗[k] A) (R ⊗[k] B) h
-
 theorem high_iff {t} {f g : Series d R} (h : f - g ∈ high t) : f ∈ high t ↔ g ∈ high t := by rw [← cut_eq_zero, cut_eq.2 h, cut_eq_zero]
 
 namespace Shift
@@ -118,27 +77,6 @@ theorem square_s : (S.square.s ω).val = left (S.𝒜.s ω.1).val * right (S.�
 
 theorem exists_shift : ∃ T : Shift (S.square.R ω) d, (∀ r, T.θ (S.inl ω r) = ((S.T ω.1).θ r).map (S.inl ω)) ∧ ∀ r, T.θ (S.inr ω r) = C (S.inr ω r) :=
   ((S.T ω.1).exists_tensor (R' := S.R ω.2) (S.T ω.1).linear).imp fun _ h => ⟨fun r => (h r 1).trans (mul_one _), fun r => (h 1 r).trans (by simp; rfl)⟩
-
-theorem exists_resolved : ∃ N, ∀ K : Submodule (S.square.R ω) (Unit → S.square.R ω), Resolved u N fun _ => K := by
-  have := base.domain; have := base.principal
-  have := regular_of_etale (S.𝒜.etale ω.1).choose_spec
-  have := IsRegularRing.of_ringEquiv (MvPolynomial.algebraTensorAlgEquiv (σ := Fin d) k (S.R ω.1)).symm.toRingEquiv
-  have : IsRegularRing (S.square.R ω) := regular_of_etale (etale_tensor (S.R ω.1) (S.𝒜.etale ω.2).choose_spec)
-  obtain ⟨N, f, onto⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 (S.square.chart ω).finite
-  refine ⟨1 + N, fun K => resolved_const K ((ModuleCat.hasProjectiveDimensionLE_iff_forall_primeSpectrum _ _).2 fun p => RegularLocal.hasProjectiveDimensionLE ?_ _)⟩
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height p.1]
-  refine (Ideal.height_le_ringKrullDim_of_ne_top p.2.ne_top).trans ((ringKrullDim_le_of_surjective f.toRingHom onto).trans ?_)
-  simpa using add_le_add_left (Ring.krullDimLE_iff.1 (inferInstance : Ring.KrullDimLE 1 k)) N
-
-theorem square_eq_zero {f a b} (m : f ∈ (X.prod X).deg (a, b)) (h : ∀ ω, S.square.π ω f = 0) : f = 0 := by
-  obtain ⟨N, e⟩ := (eventually_all.2 fun ω => (S.square.chart ω).exists_pow).exists
-  have key {f a b} (m : f ∈ (X.prod X).deg (a, b)) (h : ∀ α, f * right ((S.𝒜.s α).val ^ N) = 0) : f = 0 := by
-    rw [← S.F.gather_coords m, show S.F.coords a f = 0 from funext fun p => S.𝒜.eq_zero (S.F.coords_deg m p) fun α => ((S.𝒜.chart α).unit.pow N).mul_left_eq_zero.1 (by
-      rw [← map_pow, ← map_mul, Frame.coords, ← eval_right, h, map_zero, map_zero])]
-    simp [Frame.gather_eq]
-  refine key m fun β => turn_turn.symm.trans (.trans (congrArg turn (key (turn_deg (mul_deg m (right_deg (X.pow_mem (S.𝒜.s β).mem N)) rfl rfl)) fun α => ?_)) (map_zero _))
-  have := congrArg turn (S.square_s (α, β) ▸ e (α, β) _ f m (h _) : (left _ * right _) ^ N * f = 0)
-  simp at this ⊢; linear_combination this
 
 end Setup
 end Arakelov.Digit

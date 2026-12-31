@@ -68,14 +68,6 @@ theorem Core.pad_eq {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero
     emb k.half.B.Ω (moved X X' k.change).F '' k.half.B.chart.variety.pad D j = k.change.hom '' (emb B.Ω X.F '' B.chart.variety.pad D j) :=
   (congrArg _ (B.chart.pad_map (K := X.k) (K' := X'.k) k.lower.hom D j)).trans (by simp only [image_image]; rfl)
 
-open Diagonal.True Summit.Model in
-theorem Core.exists_common {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 : Grand.Setting L n} [Fintype ι] {B : Diagonal.True.Fibred 𝓖 X Unit}
-    {B' : Diagonal.True.Fibred 𝓖 X' ι} {i π K} (k : Core B B' i π K) (ψ : B.V) (q : ℚ) : ∃ n χ,
-    (X'.line.chart n).x χ ∈ range (emb k.line.half.B.L (moved X X'.line k.line.change).F) ∧ (X'.line.val n · χ) = fun p => X.val B.stage (π p.1) (B.exp ψ) + q * p.2 := by
-  obtain ⟨m, f, maps, val⟩ := k.maps
-  refine ⟨m, (f ψ, q), mem_of_eq_of_mem (y := new X' q * up X' ((X'.chart m).x (f ψ))) (by first | rfl | exact ((Line.rational X'.k X'.F ℚ).commute ..).eq.symm) ?_, funext fun p => by rw [← val]; rfl⟩
-  exact (@emb _ X'.line.F _ _ k.toWider.line.consts).toRingHom.range.mul_mem (k.fibred.new_mem q) (k.fibred.mem_range_emb_large (k.small_le ⟨_, maps.x ψ⟩))
-
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] (c : Polytopes.Ready L n)
   {𝓗 : Grand.Setting L (Graph.base n)} {S : Surface L n} (T : Total c.𝓖 𝓗 S) (full : T.IsFull) (C : full.fibres.base.Small)
   (E : Source.Has.Embedding (W := T.source) (𝓖 := c.𝓖) (T.source.has (some true)) c.M (c.Θ.γ 0))
@@ -170,36 +162,5 @@ theorem eventually_half_cover_condition (far := false) : ∀ᶠ A₀ in T.counte
   convert! sections_systems (X := X') (A := (good.fibred A.places R).chart.map k.lower) (φ := emb k.Small X'.F) (m := m) (f := f) (⟨·, (k.tower _).symm⟩)
     ⟨maps.x, maps.base.congr fun _ => image_comp (emb k.Small X'.F) k.lower.hom _⟩ q using 2
   exact funext fun p => congrArg D (AddMonoidHom.ext fun φ => (val p φ).symm)
-
-set_option maxHeartbeats 3200000 in
-theorem product_line_admits_averaging : ∀ᶠ A₀ in T.counted.models, ∃ (A : T.counted.Atlas) (h : Half A.model A₀.model.line (LinearMap.funLeft ℝ ℝ Prod.fst)) (B : h.AveragingModelData c.M.X (c.Θ.Q 𝔠)),
-    B.hom = (Diagonal.True.old A₀.model).comp E.hom ∧ (|·.2|) ∈ h.cone ∧ Polytopes.legs 𝔠 ∘ Prod.fst ∈ h.cone ∧
-    (∀ U ∈ (rest A₀.places (full.fibres.index ())).cone, U ∘ Prod.fst ∈ h.cone) ∧
-    (∀ U ∈ h.cone, ∀ V ∈ h.cone, U ⊔ V ∈ h.cone) ∧ (∀ (ψ : C.V) (q : ℚ), h.Common fun p => T.counted.val p.1 (full.fibres.hom.exp ψ.1) + q * p.2) ∧
-    (∀ D, IsPolytope D → ∃ Δ, IsPolytope Δ ∧ h.polytope D = fun p => Δ (((T.counted.val p.1).comp full.fibres.hom.exp).comp C.V.subtype.toAddMonoidHom)) ∧
-    (∃ Z : Widths A₀.model, (∀ (good : IsGood (W := T.counted) T.P full.fibres C A₀) R, Z.Absorbs (good.fibred A₀.places R).toFibration) ∧ c.Θ.Q 𝔠 ≤ Z.W ∧
-      ∀ j, B.Z.W j = Z.W j ∘ Prod.fst + A₀.model.line.first ∧ ∃ D, IsPolytope D ∧ Z.W j ∘ Prod.fst = (A₀.model.first + c.Θ.Q 𝔠 j) ∘ Prod.fst + h.polytope D) ∧
-    ∀ᶠ j in atTop, ∀ ⦃U V⦄, A₀.model.AtMost (Polytopes.legs 𝔠) U V → ∀ a > (0 : ℝ), h.Below (U ∘ Prod.fst) (V ∘ Prod.fst + a • c.Θ.Q 𝔠 j ∘ Prod.fst) := by
-  have := c.M.countable
-  have : Countable C.V := have : Module.Finite ℚ C.V := C.chart.finite
-    Finsupp.Countable.of_moduleFinite (R := ℚ)
-  obtain ⟨⟨Δ, q, -, eq⟩, A⟩ := And.intro (exists_legs_polytope full) (nonempty_of_neBot T.counted.models)
-  have log := Real.log_pos one_lt_two
-  filter_upwards [eventually_half_cover_condition (P' := T.P × ℝ) (ι := Unit) c T full C E, eventually_core (W := T.counted) full.fibres (exp_fibre full) C,
-    eventually_isGood (W := T.counted) T.P full.fibres C, eventually_countable_forall.2 fun v : c.V => T.counted.eventually_mem (exps c T E v),
-    eventually_countable_forall.2 fun ψ : C.V => T.counted.eventually_mem (full.fibres.hom.exp ψ.1), eventually_rest (W := T.counted) T.P (exp_fibre full) (val := T.counted.val)
-      (w := Graph.weak) (Divisors.smul_mem log.le (isShtukas T A.some).convex_legs) fun ε p => ⟨Δ, q, fun x => by
-        rw [← eq]; exact (abs_eq_zero.2 (sub_self _)).trans_le (mul_nonneg p.le ((majorant_pos x).le.trans (A.some.model.le_weak x)))⟩] with A₀ hosts core good₀ has base legs
-  obtain ⟨A, hosts, core, good⟩ := (hosts.and (core.and (eventually_isGood (W := T.counted) T.P full.fibres C))).exists
-  obtain ⟨k, e⟩ := core good someSplit C good₀ someSplit
-  replace legs := Kind.fst_mem (inv_smul_smul₀ log.ne' (Polytopes.legs 𝔠) ▸ PointedCone.smul_mem _ (inv_pos.2 log).le (legs A₀.places rfl rfl))
-  obtain ⟨B, hom, rest⟩ := hosts good someSplit k.line A₀.model.toLine (DFunLike.ext _ _ fun a => by rw [Core.line_hom, e, same_hom]; rfl)
-    (fun m ψ ⟨v, i⟩ => (Core.shares e (fun _ _ => rfl) (k := (has v).exists.choose) (mem_of_eq_of_mem i.symm (has v).exists.choose_spec)).line)
-    (fun ψ => Kind.fst_mem (val_mem_rest A₀.places (base ψ).exists.choose_spec (exp_fibre full _))) legs
-  refine ⟨A, k.line.half, B, hom.trans (DFunLike.ext _ _ fun a => (k.line_hom _).trans (by rw [e, same_hom]; rfl)),
-    mem_of_eq_of_mem (funext fun _ => by simp [abs_eq_max_neg]) (Kind.sup_mem (Kind.snd_mem 1) (Kind.snd_mem (-1))), legs, fun _ => Kind.fst_mem,
-    fun _ m _ => Kind.sup_mem m, fun ψ q => ⟨Submodule.add_mem _ (Kind.fst_mem (val_mem_rest A₀.places (base ψ).exists.choose_spec (exp_fibre full _))) (Kind.snd_mem q), ?_⟩,
-    fun D q => ⟨D, q, rfl⟩, rest⟩
-  exact k.exists_common ψ q
 
 end FormsAsCovers.Summit.Far.Halves

@@ -46,8 +46,6 @@ theorem Plane.ae_translates {p} (g : p ∈ P.good) : ∀ᵐ v ∂placesOver P.D 
 
 variable {P} {w : ℕ} {v : L.Place} {a b σ e : ℝ} {φ β : Z → ℝ} {u : Z} {M : Marking P} {m m' : Z → L.SubspaceFlag} {N : Z → L.Sub Unit}
 
-theorem CellIn.trunc (c : CellIn P.IsSubspaceOfW m) (b) : CellIn P.IsSubspaceOfW fun z => FlagTruncation.trunc b (m z) := ⟨c.stepwise.comp _, fun z => (c.isIn z).comp (isLat_class _) _⟩
-
 theorem Marking.on_lawSupportedIn_Icc_of_mass_le (M : Marking P) (l : mass M.ψ ≤ b) (w β) : (M.on w β).LawSupportedIn (Icc (-b) b) :=
   (M.on_lawSupportedIn_Icc w β).mono (Icc_subset_Icc (neg_le_neg l) ((mass_nonneg M.profile.profile).trans l))
 

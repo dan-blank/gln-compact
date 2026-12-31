@@ -42,8 +42,6 @@ structure Std (j : ℕ) (r s L : ℝ) : Prop where
 
 variable {c} {a b r t : ℝ} {x : Fin n → 𝔸} {u : Fin n → ℝ} {i : Fin n}
 
-theorem re_apply : re x i = (x i).1 := rfl
-
 @[fun_prop] theorem continuous_re (i) : Continuous fun x : Fin n → 𝔸 => re x i := (continuous_apply i).fst
 
 theorem re_smul (q : ℚ) : re (q • x) i = q * re x i := Rat.smul_def q (x i).1

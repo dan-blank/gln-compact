@@ -127,12 +127,6 @@ def Langton (ρ : Point F k) (S : Set (F.Sub Unit)) : Prop :=
     (∀ a, Finset.univ.sup (K a) = T ∧ ∑ j, rk (K a j) = rk T) → ∀ η > 0, ∃ Θ : F.Sub (Unit ⊕ Unit), IsPacking Θ ∧
       ∀ X ≤ ρ (turn Θ T), Fintype.card A * (rk T - rk X - η) ≤ ∑ a, ∑ j, exc (ρ (turn Θ (K a j))) X
 
-class FaithfulLattices : Prop where
-  out {G : HaarGroup} {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P]
-    [IsCancelSMul G P] {ρ : Point F k} {C : Curve F G P} {T} (x : P) {𝒰 : Ultrafilter ℕ} {C' : Curve (FieldUltrapower 𝒰 F) G P} :
-      ↑𝒰 ≤ (atTop : Filter ℕ) → Good ρ C → C.IsFull → OneGeneric ρ C → T ∈ C.frames → 1 ≤ T.width → Langton ρ (.range fun ψ : Profile G => T.K (ψ.about x)) →
-        HasLimits C C' → Good (ρ.upow 𝒰) C' → OneGeneric (ρ.upow 𝒰) C' → ∀ w > 0, ∃ T', Faithful (ρ.upow 𝒰) C' T' ∧ T'.width = w
-
 variable (G) in
 def IsFar (𝒰 : Ultrafilter ℕ) (x : ℕ → P) : Prop := ∃ (y : P) (g : ℕ → G), Tendsto g 𝒰 (cocompact G) ∧ ∀ᶠ n in 𝒰, x n = g n • y
 
@@ -160,17 +154,6 @@ structure Reduced (ρ : Point F k) (C : Curve F G P) (𝒰 : Ultrafilter ℕ) wh
     (frame T).K (∑ a, (ψ a).about (pt (x a))) = ulim 𝒰 fun n => ρ (T.K (∑ a, (ψ a).about (x a n)))
 
 attribute [instance] Reduced.action Reduced.points Reduced.free
-
-class ReducedCurves : Prop where
-  out {G : HaarGroup} {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P]
-    [IsCancelSMul G P] {ρ : Point F k} {C : Curve F G P} {𝒰 : Ultrafilter ℕ} : ↑𝒰 ≤ (atTop : Filter ℕ) → Good ρ C →
-      (∀ w > 0, ∃ T, Faithful ρ C T ∧ T.width = w) → Nonempty (Reduced ρ C 𝒰)
-  near {G : HaarGroup} (c : ℝ) {V : Set G} {ι : Type} [Fintype ι] (ψ : ι → Profile G) {w ε : ℝ} : V ∈ 𝓝 1 → 0 < w → 0 < ε →
-    ∃ (m : ℕ) (n : Fin m → ℕ) (φ : ∀ i, Fin (n i) → Profile G), (∀ i, Pairwise fun a b => Disjoint (tsupport (φ i a)) (tsupport (φ i b))) ∧ ∃ δ > 0,
-    ∀ {F k : Lin} [Tensor F] [Complete F] [IsRich F] [Tensor k] [Complete k] [IsRich k] {P : Type} [MulAction G P] [Points G P] [IsCancelSMul G P]
-      {ρ : Point F k} {C : Curve F G P} {T}, Good ρ C → C.bound = c → C.nhd = V → (∀ w > 0, ∃ T, Faithful ρ C T ∧ T.width = w) → T ∈ C.frames →
-      T.width = w → (∀ i x, Interpolates ρ T δ (φ i) fun _ => x) → ∃ T', Faithful ρ C T' ∧ T'.width = w ∧ T'.K 0 = T.K 0 ∧
-        ∀ (s : Finset ι) (x : ι → P), dist (T.K (∑ a ∈ s, (ψ a).about (x a))) (T'.K (∑ a ∈ s, (ψ a).about (x a))) ≤ ε
 
 structure Hecke (C : Curve F G P) (p : ℕ) where
   nb : P → Fin (p + 1) → P

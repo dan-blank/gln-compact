@@ -24,16 +24,11 @@ variable (𝕜 : Residue W p) {Q Q' : Width (deepScale τ p)} {P P' : ℕ → Wi
 
 @[simp] theorem lim_const (X : L.Sub ι) : (𝕜.lim fun _ => X) = 𝕜.emb X := 𝕜.point_udiag X
 
-theorem lim_perm (g) (X : ℕ → L.Sub ι) : (𝕜.lim fun m => perm g (X m)) = perm g (𝕜.lim X) := by simp [lim]
-
 theorem tendsto_rk_lim (X : ℕ → L.Sub ι) : Tendsto (fun m => rk (X m)) (hyperfilter ℕ) (𝓝 (rk (𝕜.lim X))) := by
   rw [lim, Spec.rk_eq]; exact tendsto_rk_ultralimit ..
 
 theorem lim_le_comap {X : ℕ → L.Sub ι} {Y : ℕ → L.Sub κ} (f : Mat ι κ) (h : ∀ m, X m ≤ (Y m).comap f) : 𝕜.lim X ≤ (𝕜.lim Y).comap f :=
   𝕜.point.le_comap (by rw [← ultralimit_comap]; exact ultralimit_mono₄ (.of_forall h))
-
-theorem le_rk_inf {X Y : ℕ → L.Sub ι} {b : ℝ} (h : ∀ᶠ m in atTop, b ≤ rk (X m ⊓ Y m)) : b ≤ rk (𝕜.lim X ⊓ 𝕜.lim Y) :=
-  (ge_of_tendsto (𝕜.tendsto_rk_lim _) (h.filter_mono Nat.hyperfilter_le_atTop)).trans (rk_mono (by rw [lim, ultralimit_inf]; exact 𝕜.point.inf_le ..))
 
 theorem act_congr_null (F : 𝕜.ordinary.Frame Q) {a b} (h : Entries (Moderate τ 𝕜.num) a) (n : Entries (Null τ 𝕜.num) fun i => b i - a i) : F.act b = F.act a := by
   have m := n.mono fun _ h => h.1

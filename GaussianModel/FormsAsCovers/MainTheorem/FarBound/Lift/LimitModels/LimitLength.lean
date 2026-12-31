@@ -177,10 +177,6 @@ theorem tendsto (s : ℝ≥0) (X) : Tendsto (fun W : LimitModel => f.c W.U ((W.o
 variable (V) in
 theorem tendsto_one (X) : Tendsto (fun W : LimitModel => f.c W.U ((W.ops V 1).obj X)) valueSystemUltrafilter (𝓝 (f.limit.c V X)) := by simpa using f.tendsto V 1 X
 
-theorem limit_le (g : Family A C) {x : ℝ} (h : ∀ ⦃U⦄ (F : Carry V U), F.c = 1 → f.c U ((onOps F.J).obj X) ≤ g.c U ((onOps F.J).obj X) + x) :
-    f.limit.c V X ≤ g.limit.c V X + x :=
-  le_of_tendsto_of_tendsto (f.tendsto_one V X) ((g.tendsto_one V X).add_const x) ((eventually_unit V 1).mono fun W => h (W.carry (V, 1)))
-
 theorem tendsto_type (s : ℝ≥0) (ω : G → (X ⟶ X)) (p) :
     Tendsto (fun W : LimitModel => lifted (f.c W.U) ((W.ops V s).map <| ω ·) p) valueSystemUltrafilter (𝓝 (s * lifted (f.limit.c V) ω p)) := by
   have t := tendsto_lifted (f.tendsto V s) ω p

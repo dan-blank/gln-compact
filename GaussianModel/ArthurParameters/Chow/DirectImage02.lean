@@ -137,9 +137,6 @@ theorem lift_congr (m : IsMap S f) (n : IsMap S f₂) (e : ∀ y ∈ S, IsMax y 
 theorem push_congr (m : IsMap S f) (n : IsMap S f₂) (e : ∀ y ∈ S, IsMax y → f y = f₂ y) (o : z ∈ on S) : push f z = push f₂ z := by
   simp [push, m.lift_congr n e o]
 
-theorem gysin_congr (m : IsMap S f) (n : IsMap S f₂) (e : ∀ y ∈ S, IsMax y → f y = f₂ y) (o : z ∈ on S) : gysin D f z = gysin D f₂ z := by
-  simp [gysin, m.lift_congr n e o]
-
 theorem gysin_on (m : IsMap S f) (t : MapsTo f S D.dom) (o : z ∈ on S) : gysin D f z ∈ on (S ∩ f ⁻¹' D.zeros) := by
   rw [gysin]; exact direct_on _ (m.isRoofPresentation_graph.mapsTo_inter _) (m.isRoofPresentation_graph.meet_on t (m.lift_on o))
 

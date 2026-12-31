@@ -115,13 +115,4 @@ theorem eventually_subset_unitsOff {C : Set (GA n E)} (c : IsCompact C) : ∀ᶠ
     (fun g _ => Set.mem_iUnion.2 (eventually_unitsOff g).exists) (Monotone.directed_le fun _ _ => unitsOff_mono)
   exact (eventually_ge_atTop S).mono fun T h => l.trans (unitsOff_mono h)
 
-variable (n E) in
-theorem eventually_global_mul_mem : ∀ᶠ S : Finset (Place E) in atTop, ∀ g : GA n E, ∃ γ, global γ * g ∈ unitsOff n S := by
-  obtain ⟨C, c, red⟩ := reduction n E
-  refine (eventually_subset_unitsOff c).mono fun S l g => ?_
-  obtain ⟨γ, t, -, c, m, rfl⟩ := red g
-  refine ⟨γ⁻¹, ?_⟩
-  rw [map_inv, mul_assoc, inv_mul_cancel_left]
-  exact mul_mem (mem_unitsOff.2 fun p _ => by simp) (l m)
-
 end Grand.Cusp

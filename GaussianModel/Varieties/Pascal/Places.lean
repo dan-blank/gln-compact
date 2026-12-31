@@ -69,20 +69,6 @@ theorem isGood_of {l : Filter (L.Place × Z)} (calm : Lossless l (fun x => val x
   obtain ⟨j, _ | _⟩ := j <;> by_cases h : (s j).1 ∈ u <;> simp only [markOf, z, h, ↓reduceIte]
   exacts [period (j, false), by simp, period (j, true), by simp]
 
-theorem exists_lossless_remote_places : ∃ (I : Type) (f : Filter I) (_ : f.NeBot) (v : I → L.Place), Lossless f (fun i => val (v i)) 𝓕 ∧
-    ∀ i, Remote matrices (v i) ∧ ∃ t > 0, Between matrices (v i) t 2⁻¹ := by
-  classical
-  choose x large v remote band near using fun i : Finset (ℝ × Mark) × ℕ =>
-    ((eventually_ge_atTop (i.2 : ℝ)).and (eventually_place matrices i.1 (Nat.one_div_pos_of_nat (α := ℝ) (n := i.2)))).exists
-  refine ⟨_, atTop ×ˢ atTop, inferInstance, v, lossless_formulas (fun _ => exact_val _) fun α _ l m K k => ?_, fun i => ⟨remote i, band i⟩⟩
-  have lim := ((tendsto_finiteLine matrices (fun a => part (l a) (site (m a).1)) scaleOf (m · |>.2) k).comp
-    (tendsto_atTop_mono large (tendsto_natCast_atTop_atTop.comp (tendsto_snd (f := atTop))))).congr_dist <| squeeze_zero' (.of_forall fun _ => dist_nonneg)
-      (((eventually_all.2 fun a => eventually_ge_atTop {m a}).prod_inl _).mono fun i h => near i _ scaleOf _ k (by simpa using h))
-      (by simpa using ((tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_snd (f := (atTop : Filter (Finset (ℝ × Mark)))))).const_mul (Nat.card α : ℝ))
-  have e v := meet_point (l := l) (A := (lines matrices <| m ·)) (K := K) (point v)
-  simp only [point_apply] at e; simp only [loss, ← e, tendsto_sub_nhds_zero_iff]
-  simpa only [lines, map_along (f := (val _ ·)) (val_perm _ · _), meet_leg, scaleOf_part] using lim
-
 theorem Remote.actsAt {v} (h : Remote matrices v) (O) : ActsAt v O := actsAt_of fun _ 𝔉 _ a _ => h (.act 𝔉 a)
 
 theorem isGood_of_lossless_remote (calm : Lossless f (fun i => val (v i)) 𝓕) (h : ∀ i, Remote matrices (v i) ∧ ∃ t > 0, Between matrices (v i) t 2⁻¹) :
@@ -168,23 +154,5 @@ theorem ae_vanishes (p : Nat.Primes) : ∀ᵐ v, 0 < order (matrices.splitting.d
   rw [show log p • matrices.infty ⊓ log p • matrices.splitting.div p = 0 from Subtype.ext (funext fun z =>
     (mul_min_of_nonneg _ _ (log_prime_pos p).le).symm.trans (mul_eq_zero_of_right _ congr($(matrices.infty_inf_div p).1 z))), image_sup, this] at e
   simpa using e.symm
-
-theorem isGood_frobenius : IsGood germsOf (galOf ·) ((Ground.frobenius ×ˢ ⊤).map fun x : _ × ℕ => (x.1.1.2, x.1.2 ^ x.2)) := by
-  have lift {P : L.Place × Z → Prop} (h : ∀ᶠ x in Ground.frobenius, ∀ j : ℕ, P (x.1.2, x.2 ^ j)) :
-      ∀ᶠ x in (Ground.frobenius ×ˢ ⊤).map fun x : _ × ℕ => (x.1.1.2, x.1.2 ^ x.2), P x := by
-    rw [eventually_map]; filter_upwards [h.prod_inl ⊤] with x h using h x.2
-  refine isGood_of (fun _ _ _ _ a b => tendsto_map' ((lossless_likely a b).comp (tendsto_place.comp tendsto_fst)))
-    (lift (eventually_frobenius.mono fun x h j => ⟨h.2.pow j, one_le_exp (by simp [h.1]; positivity)⟩)) (fun d n => lift ?_) fun ξ ⟨o, t⟩ => lift ?_
-  · have : ∀ᶠ x in likely Θ.primes, d.Coprime x.1 ∧ ActsAt x.2 (away d) ∧ HasValue (val x.2) (num matrices fun i => (x.1.1 ^ τ.N i : ℕ)) 0 := by
-      rw [primes_eq]; refine likely_order_pos.mp (likely_of_ae ((Motives.eventually_primes_iff.2 (eventually_coprime n.bot_lt)).mono fun p co => ?_))
-      exact (withDensity_absolutelyContinuous ..).ae_le (((part_away co).ae_value.and (ae_vanishes p)).mono fun v h pos => ⟨co, actsAt_of (h.1 pos), h.2 pos⟩)
-    filter_upwards [tendsto_place.eventually this] with x h j
-    exact ⟨h.2.1, _, by simpa only [one_mul] using (Grows.pow (τ := τ) x.1.1.2.pos 1).adm, .of_forall fun _ => ⟨pow_pos x.1.1.2.pos _, h.1.symm.pow_left _⟩, h.2.2⟩
-  have : Countable Qbar := Set.countable_univ_iff.1 ((Algebraic.countable ℚ Qbar).mono fun x _ => (AlgebraicClosure.isAlgebraic ℚ).1 x)
-  filter_upwards [eventually_frobenius, eventually_part o.toFinset
-    (Q := fun p _ O v => ∀ (j : ℕ) o', Option.Rel (Raises O p j) o o' → val v (line matrices ξ (o, t)) = val v (line matrices (ξ + j * log p) (o', t))) fun _ _ _ h =>
-      (ae_all_iff.2 fun j : ℕ => ae_all_iff.2 fun o' => eventually_imp_distrib_left.2 fun r => h.ae_val_eq (j := j) o o' r ξ t).mono fun _ h pos j o' r => h j o' r pos]
-    with x ⟨pos, _⟩ ⟨_, O, h, r⟩ j
-  simpa [pos, conj] using (h j (o.map (galOf (x.2 ^ j))) (by cases o; exacts [.none, .some (r _ (by simp) j)])).symm
 
 end GaussianVarieties.Pascal

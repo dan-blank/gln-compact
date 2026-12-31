@@ -170,8 +170,6 @@ structure Plain : Prop where
   free : ∃ (β : Type) (_ : Fintype β) (a : V →ₗ[F] β → F) (b : (β → F) →ₗ[F] V), (∀ v ∈ x.top, b (a v) = v) ∧
     (∀ c v, a (x.act (op c) v) = (a v · * odds c)) ∧ ∀ c r, b (r · * odds c) = x.act (op c) (b r)
 
-theorem Plain.finDim (h : x.Plain) : FinDim F x.top := have : Module.Finite F x.top := .of_fg (h.fg none); inferInstance
-
 theorem Plain.exists_tuple [Nonempty ι] (h : x.Plain) (l : rdim F x.top ≤ Fintype.card ι) : ∃ f, ∀ s, Maps s 0 x ((ofTuple f).pi ι) 0 ∧ Maps s 0 ((ofTuple f).pi ι) x 0 := by
   classical
   obtain ⟨β, _, a, b, ba, la, lb⟩ := h.free

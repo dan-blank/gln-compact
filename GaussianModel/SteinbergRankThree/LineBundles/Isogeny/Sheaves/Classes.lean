@@ -148,14 +148,6 @@ theorem project (h : Algebraic V U) (e : κ → ι) : Algebraic V (U ⊓ ker (.p
     show U.map (.pull e) = image (fun _ => B) U by ext; simp [image_const, b, Function.comp_def]]
   exact ⟨(h.map algebraic_bot a).1, h.image a, fun Z z => by simpa [zero_deg] using h.super_map algebraic_bot a z⟩
 
-private theorem rename (h : Algebraic V U) (e : ι ≃ κ) : Algebraic (V ∘ e.symm) (U.reindex e) ∧ cls (V ∘ e.symm) (U.reindex e) = cls V U := by
-  have := extend (V := V ∘ e.symm) (U := U.reindex e) (U' := U) (e := e)
-  simp only [Function.comp_assoc, e.symm_comp_self, Function.comp_id] at this; exact this h e.injective (by simp [Function.comp_def])
-
-protected theorem reindex (h : Algebraic V U) (e : ι ≃ κ) : Algebraic (V ∘ e.symm) (U.reindex e) := (h.rename e).1
-
-theorem cls_reindex (h : Algebraic V U) (e : ι ≃ κ) : cls (V ∘ e.symm) (U.reindex e) = cls V U := (h.rename e).2
-
 private theorem sum {V : α → ι → Twist τ ν} {U : α → Subsheaf K ν ι} (h : ∀ a, Algebraic (V a) (U a)) :
     Algebraic V.uncurry (pi U) ∧ cls V.uncurry (pi U) = ∑ a, cls (V a) (U a) := by
   classical

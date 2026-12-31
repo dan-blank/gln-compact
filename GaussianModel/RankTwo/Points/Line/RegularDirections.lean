@@ -30,13 +30,6 @@ theorem nonneg (r : Regular W A ε δ z) (p : 0 < ε) : 0 ≤ δ := (abs_nonneg 
 theorem abs_sub_le (r : Regular W A ε δ z) (p : 0 < ε) {t} (l : Tendsto (fun ζ : ℕ => rk (A ζ)) atTop (𝓝 t)) : |rk (A z) - t| ≤ δ :=
   le_of_tendsto (l.const_sub _).abs (r.abs_rk_sub_le p)
 
-theorem rk_inf_le (r : Regular W A ε δ z) (p : 0 < ε) (K) (g : 0 < γ) : ∀ᶠ ζ : ℕ in atTop, rk (A ζ ⊓ K) ≤ rk (A z ⊓ K) + δ + γ := by
-  filter_upwards [r.dist_le p, eventually_exc_le_exc_red W z (mul_pos two_pos p) (A z) K g] with ζ d e
-  generalize (2 * ε) • meet W z ζ = V at d e
-  have a := rk_mono ((red V).inf_le (A ζ) K)
-  grw [rk_le_rk_add_excess (red V (A ζ) ⊓ _) (red V (A z) ⊓ red V K), excess_inf_right_le, excess_le_dist₂, dist_comm] at a
-  simp only [excess_eq_rank_sub_rank_inf₂, Spec.rk_eq] at a e; linarith
-
 theorem const (p : 0 < ε) (K : L.Sub ι) : Regular W (fun _ => K) ε 0 z := (posDiv_meet W z (mul_pos two_pos p)).mono fun _ o => (distAt_self o K).le
 
 theorem perm (r : Regular W A ε δ z) (g) : Regular W (fun z => perm g (A z)) ε δ z := by simpa only [Regular, distAt_perm]

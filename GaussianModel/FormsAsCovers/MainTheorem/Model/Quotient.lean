@@ -44,8 +44,6 @@ def twist (g : Deg H) (c : IsConvex g.1) : Y.Sheaf H where
   regular a k := (Y.all.axes H).good_twist.2 (E.regular (a + g) (Divisors.add_mem k c))
   thick := by simpa only [thin_twist] using E.tendsto_thin (a := 𝐡 + g) (v := 𝐡) (Divisors.add_mem H.2 c) H.2
 
-theorem size_twist (c) : (E.twist g c).size a = E.size (a + g) := rfl
-
 theorem hilbert_twist [NeZero d] (c) : (E.twist g c).hilbert = .shift g E.hilbert :=
   polyFun_ext fun a k => ((E.twist g c).hilbert_eq k).trans (E.hilbert_eq (g := a + g) (Divisors.add_mem k c)).symm
 

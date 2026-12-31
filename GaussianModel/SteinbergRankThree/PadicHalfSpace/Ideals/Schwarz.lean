@@ -81,21 +81,8 @@ theorem schwarz_gap : ∃ C ≥ (1 : ℝ≥0), ∀ 𝕜 f x z t B, IsFn 𝕜 f �
   · exact (h x z l).2 𝕜 f t B a v fun y e _ => b y (spread_eq_one.2 fun a => (spread_eq_one.1 (h x z l).1 a).symm.trans (spread_eq_one.1 e a))
   · exact le_mul_of_le_of_one_le (b z (spread_self z)) (one_le_pow₀ l)
 
-theorem schwarz_section : ∃ C ≥ (1 : ℝ≥0), ∀ 𝕜 x (R n t : ℕ) B, ∀ f ∈ Sec 𝕜 (region Hs R) fun z => B * canon z ^ n, ZeroAt x t f →
-    f ∈ Sec 𝕜 (region Hs R) fun z => B * canon z ^ n * (C * gap x z) ^ t :=
-  schwarz_gap.imp fun C ⟨c, h⟩ => ⟨c, fun 𝕜 x R n t B f a v => ⟨a.1, fun z m => h 𝕜 f x z t _ a.1 v fun y e =>
-    canon_congr e ▸ a.2 y (by rwa [mem_region_iff_height, ← height_congr e, ← mem_region_iff_height])⟩⟩
-
 theorem IsFn.exists_slice {Q : Type} [Leaf Q] {F : P × Q → Cl} (h : IsFn 𝕜 F) (p : P) : ∃ 𝕜', IsFn 𝕜' fun z => F (p, z) :=
   have ⟨k, a, b⟩ := ((Coef.eventually_has p).and (eventually_ge_atTop 𝕜)).exists
   ⟨k, (h.mono b).comp ((isFn_point a).prodMk isFn_id)⟩
-
-theorem schwarz_graph : ∃ C ≥ (1 : ℝ≥0), ∀ (P : Type) [Leaf P] (𝕜) (φ : P → Hs) (R n t : ℕ) (B : P → ℝ≥0),
-    ∀ F ∈ Sec 𝕜 (region (P × Hs) R) fun z => B z.1 * canon z.2 ^ n, (∀ p ∈ region P R, ZeroAt (φ p) t fun z => F (p, z)) →
-    F ∈ Sec 𝕜 (region (P × Hs) R) fun z => B z.1 * canon z.2 ^ n * (C * gap (φ z.1) z.2) ^ t := by
-  refine schwarz_section.imp fun C ⟨c, h⟩ => ⟨c, fun P _ 𝕜 φ R n t B F a v => ⟨a.1, fun z m => ?_⟩⟩
-  obtain ⟨k, f⟩ := a.1.exists_slice z.1
-  rw [mem_region_prod] at m
-  exact (h k _ R n t (B z.1) _ ⟨f, fun y i => a.2 (z.1, y) (mem_region_prod.2 ⟨m.1, i⟩)⟩ (v _ m.1)).2 _ m.2
 
 end SteinbergRankThree.Half

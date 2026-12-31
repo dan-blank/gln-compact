@@ -23,14 +23,6 @@ variable {G B S K Λ : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ri
 theorem ruleOf_bounded (l : Fintype.card K * huge r ≤ C) : (ruleOf P w).Bounded C :=
   ⟨(ruleOf_C P w).trans_le l, fun _ _ z => len_eq_zero P w (LinearMap.ext (z _))⟩
 
-theorem ruleOf_of_linked (p : 0 < η) (link : ∀ k, (P k).Linked η η 𝓐 (P' k) Z.spaces Z'.spaces) : letI C := 10 * (Fintype.card K * huge r) * (Fintype.card K * huge r + 3)
-    (ruleOf P w).PreserveApproximateGraphs (ruleOf P' w) 𝓐 C (C * η) ((ruleOf P w).len Z) ((ruleOf P' w).len Z') Z.type Z'.type := fun _ _ m T L X Y Γ γ s v v' pos a b x y sub tie => by
-  have z := (FormsAsCovers.Bound.Flat.Mod.dim_nonneg ..).trans tie.ker.1
-  have l : γ ≤ γ + s * η := le_add_of_nonneg_right (by positivity)
-  rw [Words.Rule.type_single] at x y
-  rw [mul_left_comm s, ← mul_add]
-  exact tied P P' w link v v' (by positivity) pos pos (by linarith) (by linarith) (a.weaken l) (b.weaken l) (by linarith) (by linarith) sub (tie.mono le_rfl l)
-
 end
 
 variable {K Φ Arr B J I E G ι : Type} [Fintype ι]

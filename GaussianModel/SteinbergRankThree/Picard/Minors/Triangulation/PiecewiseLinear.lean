@@ -29,9 +29,6 @@ protected theorem abs (h : IsPiecewiseLinear f) : IsPiecewiseLinear fun z => |f 
 protected theorem sum (h : ∀ a ∈ S, IsPiecewiseLinear (F a)) : IsPiecewiseLinear fun z => ∑ a ∈ S, F a z :=
   (Finset.sum_induction F IsPiecewiseLinear (fun _ _ => .add) .zero h).congr (by simp)
 
-protected theorem sup' (n : S.Nonempty) (h : ∀ a ∈ S, IsPiecewiseLinear (F a)) : IsPiecewiseLinear fun z => S.sup' n (F · z) :=
-  (Finset.sup'_induction (p := IsPiecewiseLinear) n F (fun _ h _ => h.sup) h).congr (by simp)
-
 protected theorem inf' (n : S.Nonempty) (h : ∀ a ∈ S, IsPiecewiseLinear (F a)) : IsPiecewiseLinear fun z => S.inf' n (F · z) :=
   (Finset.inf'_induction (p := IsPiecewiseLinear) n F (fun _ h _ => h.inf) h).congr (by simp)
 
@@ -44,8 +41,6 @@ protected theorem subst (h : IsPiecewiseLinear f) (φ : Pt ι' → Pt ι) (k : �
   | sup _ _ a b => exact a.sup b
 
 protected theorem comp (h : IsPiecewiseLinear f) (e : ι → ι') : IsPiecewiseLinear fun z => f (z ∘ e) := h.subst _ fun _ _ => .coord ..
-
-theorem comp_smul (h : IsPiecewiseLinear f) (γ : ι → Γ) : IsPiecewiseLinear fun z => f (γ • z) := h.subst _ fun _ _ => .coord ..
 
 theorem exists_rat (h : IsPiecewiseLinear f) (z) : ∃ q : ℚ, f z = q := by
   induction h with
@@ -70,8 +65,6 @@ theorem affine_combination (h : f ∈ affines ι) {c : α → ℝ} {x : α → P
 namespace Mesh
 
 variable (M : Mesh ι)
-
-theorem sum_cell (z) : ∑ x ∈ M.cell z, M.hat x z = 1 := by simpa [M.sum] using (M.finsum_cell z 1).symm
 
 theorem linear_iff : M.Linear f ↔ ∀ z, f z = ∑ x ∈ M.cell z, M.hat x z * f x := by simp only [Linear, finsum_cell]
 
@@ -118,21 +111,9 @@ theorem mul_const (h : M.Linear f) (c : ℝ) : M.Linear fun z => f z * c := (h.m
 
 protected theorem sum (h : ∀ a ∈ S, M.Linear (F a)) : M.Linear fun z => ∑ a ∈ S, F a z := Linear.congr (M.meshLinearFunctions.sum_mem h) (by simp)
 
-theorem of_local (h : ∀ z : Pt ι, ∃ g, M.Linear g ∧ ∀ x : Pt ι, (∀ i u, x i u ≠ 0 → z i u ≠ 0) → f x = g x) : M.Linear f := M.linear_iff.2 fun z => by
-  obtain ⟨g, l, e⟩ := h z
-  rw [e z (by simp), M.linear_iff.1 l]
-  exact Finset.sum_congr rfl fun x m => by rw [e x fun _ _ n => (M.pos_of_hat (M.mem_cell.1 m) n).ne']
-
-protected theorem finsum (h : ∀ a, M.Linear (F a)) (k : ∀ z, (support (F · z)).Finite) : M.Linear fun z => ∑ᶠ a, F a z := M.linear_iff.2 fun z => by
-  simp only [mul_finsum]
-  exact (finsum_congr fun a => M.linear_iff.1 (h a) z).trans (finsum_sum_comm _ _ fun x _ => (k x).subset fun _ => right_ne_zero_of_mul)
-
 theorem eq_zero (h : M.Linear f) (p : ∀ x, 0 ≤ f x) (e : f z = 0) (n : M.hat x z ≠ 0) : f x = 0 :=
   eq_zero_of_ne_zero_of_mul_left_eq_zero n <|
     (Finset.sum_eq_zero_iff_of_nonneg fun x _ => mul_nonneg (M.nonneg x z) (p x)).1 (M.linear_iff.1 h z ▸ e) x (M.mem_cell.2 n)
-
-theorem le_of_sup (h : M.Linear g) (k : M.Linear fun z => f z ⊔ g z) (l : f z ≤ g z) (n : M.hat x z ≠ 0) : f x ≤ g x := by
-  simpa [sub_eq_zero] using (k.sub h).eq_zero (by simp) (by simp [l]) n
 
 end Linear
 

@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.TestHypotheses
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.EventualTermOfStage
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.BaseAtlas
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Norm.ProfileIntegral
 import GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.ChoicesExist
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Boxes.GenericBoxComparison

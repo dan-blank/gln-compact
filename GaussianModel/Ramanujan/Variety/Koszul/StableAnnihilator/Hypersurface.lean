@@ -11,8 +11,6 @@ variable {A B : Type} [CommRing A] [CommRing B] [Algebra A B] {X : Type} {c e f 
 variable (A B X) in
 def reduce : (X →₀ A) →ₗ[A] X →₀ B := mapRange.linearMap (Algebra.linearMap A B)
 
-theorem reduce_apply (x : X →₀ A) (i : X) : reduce A B X x i = algebraMap A B (x i) := rfl
-
 theorem reduce_surjective (hs : Surjective (algebraMap A B)) : Surjective (reduce A B X) :=
   mapRange_surjective _ (map_zero _) hs
 

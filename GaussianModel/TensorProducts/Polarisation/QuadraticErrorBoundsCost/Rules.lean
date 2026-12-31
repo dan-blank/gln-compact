@@ -77,8 +77,6 @@ theorem of_over (h : Normed R u) (o : Over R G u) : Kills R G B u :=
   of_min h (NegligibleOn.of_le o fun _ _ _ => (norm_of_nonneg (by positivity)).trans_le (min_le_right ..))
 
 protected theorem zero : Kills R G B fun _ _ => 0 := of_over (.const .zero) (.of_zero fun _ _ _ => rfl)
-theorem of_unit (m : ∀ i, u i ∈ units P) : Kills R G B u := Kills.zero.of_cl fun i => by simp [cl_unit (m i)]
-
 protected theorem add : Kills R G B u → Kills R G B v → Kills R G B fun i p => u i p + v i p
   | ⟨Z, a, e, o⟩, ⟨Z', a', e', o'⟩ => ⟨_, a.add a', fun i => by rw [cl_add, cl_add, e, e'], (NegligibleOn.add o o').of_le fun i p _ => by
     rw [norm_of_nonneg (by positivity), norm_of_nonneg (by positivity)]

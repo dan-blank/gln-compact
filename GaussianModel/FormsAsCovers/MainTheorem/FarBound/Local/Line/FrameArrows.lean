@@ -35,18 +35,6 @@ theorem move_act {s} (m : s ∈ sec v w) (J) : move (evenMap J) (F.act v w s) = 
 
 variable {sec' : I × V → I × V → AddSubgroup 𝔽} (G : Λ.Frame sec') {M : I → I → 𝔽}
 
-def crossLetter (m : ∀ i j v, M i j ∈ sec' (i, v) (j, v)) : G.ring :=
-  ⟨∑ v, ∑ i, ∑ j, G.act (i, v) (j, v) (M i j), sum_mem fun _ _ => sum_mem fun _ _ => sum_mem fun _ _ => G.mem (m ..)⟩
-
-theorem commute_cross (le : ∀ i v w, sec v w ≤ sec' (i, v) (i, w)) (m : ∀ i j v, M i j ∈ sec' (i, v) (j, v)) {t} (k : t ∈ sec v w) (comm : ∀ i j, Commute (M i j) t) :
-    Commute (crossLetter G m).1 ((sumFrame G le).act v w t) := by
-  classical
-  have mul {u v' s} (m : s ∈ sec' u v') v w t : G.act v w t * G.act u v' s = if v = v' then G.act u w (t * s) else 0 := by
-    split_ifs with e; exacts [e ▸ G.mul _ _ (e ▸ m), G.orth _ _ _ _ e]
-  refine .trans (b := ∑ i, ∑ j, G.act (i, v) (j, w) (M i j * t)) ?_ ?_ <;> rw [sumFrame_act, crossLetter]
-  · simp only [sum_mul]; simp [mul_sum, mul (le _ _ _ k), ite_and]
-  simp only [mul_sum]; simp [sum_mul, mul (m ..), ite_and, (comm ..).eq]
-
 end
 
 variable {P P' ι I E V K Φ : Type} [Divisors P] {d d' n : ℕ} {X : Summit.Model P d} {H : (Summit.convex P).Convex} [OpField K] [OpField Φ] [Consts K Φ] {Λ : Degrees K Φ}
@@ -130,41 +118,6 @@ theorem Levels.Late.isLong {L : Levels f.lines H H'} {z j} (l : L.Late z j) (le 
   refine ⟨by linarith only [floor, (l.breadth i).1, l.two_le], ?_⟩
   rw [pol, map_add, map_smul, L.fits.breadth_ends, smul_eq_mul, f.lines.breadth_eq]
   linarith only [l.slope (i, true), l.slope (i, false), l.two_le, Nat.lt_floor_add_one ((4 ^ j - 2 ^ j : ℝ) / 8)]
-
-theorem exists_longPoints (k : f.lines.Fits H H') {g} (am : Transport.IsAmple (X.self.all.rich H) g) (pos : 0 ≤ g.1) {j : ℕ} (lt : n * (16 * j) < (T : ℕ)) :
-    ∃ (e : Deg H') (s : ℝ), k.mid e = 0 ∧ 0 ≤ e.1 ∧ ∀ᶠ ε : ℝ in nhdsWithin 0 (.Ioi 0), IsLong n k (k.up g + (8 * j : ℝ) • k.ends + ε • e) T (ε * s) := by
-  obtain ⟨a, big⟩ : ∃ a, Transport.IsAmple (X'.self.all.rich H') a := ⟨_, .polar⟩
-  obtain ⟨⟨x, dom⟩, s, s0, slope⟩ := And.intro (Lift.exists_dom am (k.mid a))
-    ((Filter.eventually_ge_atTop (0 : ℝ)).and (Filter.eventually_all.2 fun e => Filter.eventually_ge_atTop (f.lines.slope a e))).exists
-  have tips : k.ends.1 = ∑ e, (k.tip e).1 := Submodule.coe_sum ..
-  obtain ⟨e, eq⟩ : ∃ e, e = a + s • k.ends - k.up (k.mid a) := ⟨_, rfl⟩
-  have mid : k.mid e = 0 := by simp [eq]
-  have e0 : 0 ≤ e.1 := eq ▸ sub_nonneg.2 ((f.lines.prod_le big.nef).trans (add_le_add le_rfl (by
-    rw [Submodule.coe_smul, tips, smul_sum]; exact sum_le_sum fun e _ => smul_le_smul_of_nonneg_right (slope _) le_sup_right)))
-  have wide i : f.lines.breadth i e ∈ Set.Icc 0 (4 * s) := by
-    have : 0 ≤ f.lines.breadth i a := f.lines.width i big.nef
-    rw [eq, map_sub, map_add, LinearMap.map_smul, k.breadth_up, k.breadth_ends, smul_eq_mul]
-    constructor <;> linarith only [this, s0, f.lines.breadth_eq i a, slope (i, true), slope (i, false)]
-  have small (A : ℝ) {y} (p : 0 < y) := (((continuous_mul_const A).tendsto' 0 0 (zero_mul _)).mono_left (nhdsWithin_le_nhds (s := .Ioi 0))).eventually_le_const p
-  refine ⟨e, 4 * s, mid, e0, ?_⟩
-  filter_upwards [self_mem_nhdsWithin, small x one_pos, small (4 * s) one_pos, small (4 * s * n) one_pos] with ε (z : 0 < ε) u v w
-  have breadth i : f.lines.breadth i (k.up g + (8 * j : ℝ) • k.ends + ε • e) = 16 * j + ε * f.lines.breadth i e := by
-    simp only [map_add, LinearMap.map_smul, k.breadth_up, k.breadth_ends, smul_eq_mul]; ring
-  refine ⟨?_, add_nonneg (add_nonneg (fun _ => pos _) (smul_nonneg (by simp) (tips ▸ sum_nonneg fun _ _ => le_sup_right))) (smul_nonneg z.le e0),
-    ⟨by positivity, v.trans (mod_cast T.pos)⟩, ⟨j, by simpa [mid] using smul_nonneg z.le e0, fun i => ?_⟩, fun i => ?_⟩
-  · convert ((big.smul z).add (g := k.up (g - ε • k.mid a)) (f.hom.isPull.convex ((((dom.smul z.le).congr (smul_smul ..) rfl).of_le am.nef u).congr (one_smul ..) rfl).2)).add
-      ((X'.self.all.rich H').nef.smul_mem (r := 8 * j + ε * s) (x := k.ends) (by positivity) k.convex_ends) using 1
-    rw [eq, map_sub, LinearMap.map_smul]; module
-  · rw [breadth]; exact ⟨le_add_of_nonneg_right (mul_nonneg z.le (wide i).1), by grw [(wide i).2]⟩
-  grw [breadth, (wide i).2, ← Nat.add_one_le_of_lt lt]; push_cast; linarith only [w]
-
-theorem ratio_of {s u : X'.self.all.Alg H'} {y} {ξ : Submonoid.center Φ} (cen : y ∈ Subring.center X.self.Fn)
-    (e : X'.self.fn (X'.self.all.value s) = f.pull y * X'.self.fn (X'.self.all.value u)) (base : ∀ v w t, F.act v w (t * y) = F.act v w t * ξ) (v w t t') :
-    F.act v w (t * f.low H' s * t') = ξ * F.act v w (t * f.low H' u * t') := by
-  have fixed : f.lower (f.pull y) = y := let ⟨γ, e⟩ := exists_move_eq even y; (f.lower_ultraPower_map_eq_ev y).trans (e.trans (FormsAsCovers.Near.Lift.fixed_of_central cen γ))
-  have low : f.low H' s = y * f.low H' u := (congrArg f.lower e).trans ((f.lower.map_mul ..).trans (congrArg (· * _) fixed))
-  rw [← Submonoid.mem_center_iff.1 ξ.2, ← base, low, Subring.mem_center_iff.1 cen (_ * t'), ← mul_assoc, Subring.mem_center_iff.1 cen t]
-  simp only [mul_assoc]
 
 variable [NeZero d'] {k : f.lines.Fits H H'} {h : Deg H'} (ρ : Ray n deg (k.mid h) F) {ξ : Lift.Frac (X'.self.all.rich H') → Submonoid.center Φ}
 

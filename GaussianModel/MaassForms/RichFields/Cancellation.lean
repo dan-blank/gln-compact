@@ -197,20 +197,6 @@ theorem pHom_down (φ : PHom P Ω) (h : c.In P) (e : P E') (x : P X) (fix : φ c
 theorem perm_down {g : Perm Site} (f : ∀ s ∈ S ∪ c.new, g s = s) (X : Ω.Sub κ) : perm g (c.down X) = c.down (perm g X) :=
   c.pHom_down ((perm g : Emb Ω Ω).toPHom ⊤) ⟨trivial, trivial⟩ trivial trivial (On.fixed c.on_ψ f) (On.fixed (On.inl c.on_bot) f)
 
-theorem mem_of_down {k : SubField Ω} (h : c.In k.toClass) (e : k E') (x : On c.newᶜ X) (m : k (c.down X)) : k (X ⊓ E.pow κ ⊔ E'.pow κ) := by
-  have o := c.off_new c.on_top; have o' := c.off_new c.on_bot; have s := c.scale
-  have : NeZero c.n := ⟨fun z => by simp [z] at s⟩
-  have z : On c.newᶜ (X ⊓ E.pow κ ⊔ E'.pow κ) := by in_class
-  have lo : E'.pow κ ≤ X ⊓ E.pow κ ⊔ E'.pow κ := le_sup_right
-  have hi : X ⊓ E.pow κ ⊔ E'.pow κ ≤ E.pow κ := sup_le inf_le_right (pow_mono c.le)
-  rw [← c.down_inf_source, down] at m
-  generalize X ⊓ E.pow κ ⊔ E'.pow κ = Z at *
-  refine k.copious.of_inf_pow (On.indep_compl c.on_Q z).symm (fun z => by simp [z] at s) ?_
-  replace m := k.sup (k.pow e) (h.along.image m)
-  rw [Lin.Map.image_preimage, ← sup_inf_assoc_of_le _ ((pow_left ..).ge.trans (left_mono lo)), sup_comm, range_along, ← pow_left, ← left_inf] at m
-  convert k.inf (k.comap (f := .pull Prod.fst) m) (k.pow h.2) using 1
-  rw [show ∀ Z : Ω.Sub κ, (Z.left (Fin c.n)).comap (.pull Prod.fst) = Z from fun _ => by ext; simp, pow_sup, pow_inf]; order
-
 @[simps n new] def transport (φ : PHom P Ω') (g : Perm Site) (h : c.In P) (e' : P E') (e : P E)
     (o : ∀ {ι : Type} [Finite ι] {S} {X : Ω.Sub ι}, P X → On S X → On (g '' S) (φ X)) {F' F : Ω'.Sub Unit} (s : g '' S = T) (f' : φ E' = F') (f : φ E = F) :
     Cancel T F' F where

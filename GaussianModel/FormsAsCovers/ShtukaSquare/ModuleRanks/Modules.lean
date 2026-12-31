@@ -50,9 +50,6 @@ structure IsIdeal (𝓡 : Graded 𝔻 R) (𝔞 : Set (𝔻 × R)) : Prop where
   subset : 𝔞 ⊆ 𝓡.all
   mul {a : 𝔻} {s : R} {p : 𝔻 × R} : s ∈ 𝓡.sec a → p ∈ 𝔞 → ∃ q ∈ 𝔞, ∃ s' ∈ 𝓡.sec (a + p.1 - q.1), s * p.2 = q.2 * s'
 
-theorem isIdeal_scalar (m : s ∈ 𝓡.sec a) (h : ∀ s', Commute s s') : 𝓡.IsIdeal {(a, s)} :=
-  ⟨Set.singleton_subset_iff.2 m, by rintro b s' _ k rfl; exact ⟨_, rfl, s', by simpa, (h s').symm⟩⟩
-
 end Graded
 
 namespace IsRep
@@ -103,9 +100,6 @@ theorem inf (h : N.Stable 𝓡 A) (k : N.Stable 𝓡 B) : N.Stable 𝓡 (A ⊓ B
 theorem iSup {ι : Sort*} {A : ι → 𝔻 → Submodule Λ N.V} (h : ∀ i, N.Stable 𝓡 (A i)) : N.Stable 𝓡 fun t => ⨆ i, A i t := fun a b s m =>
   show _ ≤ (⨆ i, A i b).comap (N.act a b s) from iSup_le fun i _ x => mem_iSup_of_mem i (h i m _ x)
 
-theorem iInf {ι : Sort*} {A : ι → 𝔻 → Submodule Λ N.V} (h : ∀ i, N.Stable 𝓡 (A i)) : N.Stable 𝓡 fun t => ⨅ i, A i t :=
-  fun _ _ _ m _ x => (mem_iInf _).2 fun i => h i m _ ((mem_iInf _).1 x i)
-
 theorem pull (h : N.Stable 𝓡 A) (k : 𝓢.Maps 𝓡 p Φ) : (N.pull p Φ).Stable 𝓢 (A <| p ·) := fun _ _ _ m => h (k.mem m)
 
 end Stable
@@ -127,10 +121,6 @@ theorem cut_prod : (N.prod N').cut 𝔞 = (N.cut 𝔞).prod (N'.cut 𝔞) := by
   exact congrArg (SubquotientModule₂.mk _ _ _) (funext fun t => (congrArg _ (this t)).trans (prod_sup_prod ..))
 
 theorem len_prod : (N.prod N').len G t = N.len G t + N'.len G t := by simp only [len, part, LinearMap.prodMap_map_prod, Gauge.prod]
-
-theorem len_quot_le : (N.quot A).len G t ≤ N.len G t := G.anti_right le_sup_left
-
-theorem len_sub_le (l : A ≤ N.top) : (N.sub A).len G t ≤ N.len G t := G.mono_left (map_mono (l t))
 
 namespace Over
 variable (h : N.Over 𝓡)
@@ -180,9 +170,6 @@ theorem len_add (k : N.Stable 𝓡 A) (l : A ≤ N.top) (t) : (N.sub A).len G t 
   obtain ⟨u, i, v, j, e⟩ := mem_sup.1 y
   rw [← h.eq_of_part x, ← e, map_add, add_comm]
   exact add_mem_sup ⟨v, j, rfl⟩ (h.bot (𝓡.one_mem' t) _ i)
-
-theorem mass_add (k : N.Stable 𝓡 A) (l : A ≤ N.top) (𝓓) : (N.sub A).mass G 𝓓 + (N.quot A).mass G 𝓓 = N.mass G 𝓓 := by
-  simp only [mass, ← Finset.sum_add_distrib, h.len_add k l]
 
 end Over
 
@@ -246,12 +233,8 @@ theorem const_mem_generatedRing {c} (h : c ∈ consts R) : c ∈ (generatedRing 
 
 @[gcongr] theorem generatedRing_mono (h : F ⊆ F') : generatedRing F ≤ generatedRing F' := Graded.closure_mono (Set.union_subset_union_left _ h)
 
-theorem le_generatedRing (h : 𝓡.all ⊆ F) : 𝓡 ≤ generatedRing F := Graded.le_iff.2 (h.trans subset_generatedRing)
-
 theorem generatedRing_le (h : F ⊆ 𝓡.all) (k : ∀ c ∈ consts R, c ∈ 𝓡.sec 0) : generatedRing F ≤ 𝓡 :=
   Graded.closure_le.2 (Set.union_subset h (Set.prod_subset_iff.2 fun _ e => e ▸ k))
-
-theorem generatedRing_le_sections (h : F ⊆ (sections R).all) : generatedRing F ≤ sections R := generatedRing_le h fun _ m => by simpa [sections] using Sections.const_mem m
 
 namespace SubquotientModule₂.Thick
 variable (h : N.Thick 𝓡 G Y 𝒢 m)

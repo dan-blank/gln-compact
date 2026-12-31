@@ -45,10 +45,5 @@ theorem tendsto_harderNarasimhan_h0 (D : ι → K.Div) :
 theorem tendsto_h0 : Tendsto (fun n => h0 (X' n) (X n) (c n * v n) / c n) 𝒰 (𝓝 (h0 Y' Y w)) := by
   simpa only [h0, HarderNarasimhanLattice.h0, Pi.zero_def, map_zero] using Λ.tendsto_harderNarasimhan_h0 h' h l t 0
 
-theorem tendsto_h1 : Tendsto (fun n => h1 (X' n) (X n) (c n * v n) / c n) 𝒰 (𝓝 (h1 Y' Y w)) := by
-  simp only [h1, HarderNarasimhanLattice.h1, hn_zero_h0_eq_h0, deg_zero]
-  refine ((Λ.tendsto_h0 h' h l t).sub ((h.tendsto_ht.neg.sub h'.tendsto_ht.neg).add (t.mul (h.lim.tendsto_rk.sub h'.lim.tendsto_rk)))).congr fun n => ?_
-  have := Λ.pos n; field_simp
-
 end EquivariantLimit
 end GaussianFoundations

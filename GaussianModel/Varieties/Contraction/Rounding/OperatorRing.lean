@@ -125,9 +125,6 @@ abbrev self : G.Mod (L.Ops X)ᵐᵒᵖ (e.bounds L.u) where
   act_scalar m := congrArg (toModuleEnd _ (L.Ops X)) (Ops.ext fun M => by rw [rep_gen M (Bounds.one _) (Entries.scalar m).large, M.act_scalar, rep_op])
   act_shift a h _ := Commute.left_comm (S := L.Ops X) (Ops.ext fun M => by simp only [map_mul, rep_gen M a h.large, rep_op]; exact LinearMap.ext (M.act_shift a h _))
 
-theorem rep_self (x) : rep (L.self X) x = toModuleEnd _ _ x :=
-  Ops.induction x (rep_op _) (fun _ _ => rep_gen _) (fun _ _ a b => by rw [map_add, map_add, a, b]) fun _ _ a b => by rw [map_mul, map_mul, a, b]
-
 inductive Ops.Deg : ℚ → L.Ops X → Prop
   | op (o) : Deg 0 (L.ofOp X o)
   | gen : ∀ {c d k}, Large (L.between X c d) k → Deg (d - c) (L.gen X k)

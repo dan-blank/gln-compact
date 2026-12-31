@@ -14,7 +14,6 @@ variable {K L : Type} [CommRing K] [TopologicalSpace K] [CommRing L] [Topologica
 
 theorem single_injective : Function.Injective s.single := Function.LeftInverse.injective s.mat_single
 theorem single_one : s.single 1 = algebraMap _ _ s.idem := by rw [← map_one s.mat, single_mat, Algebra.algebraMap_eq_smul_one]
-theorem mat_eq_zero {x} : s.mat x = 0 ↔ s.idem • x = 0 := by rw [← single_mat, map_eq_zero_iff _ s.single_injective]
 theorem smul_single (r : (Away S)) (m) : r • s.single m = s.single (s.val r • m) := by rw [Algebra.smul_def, mul_single, mat_algebraMap, Algebra.smul_def]
 
 theorem val_eq_zero {r} : s.val r = 0 ↔ s.idem * r = 0 :=
@@ -36,8 +35,6 @@ theorem mat_gl (m) : s.mat (t.gl m) = 1 := by rw [val_gl, map_add, a.mat_single]
 theorem glAt_gl (m) : s.glAt (t.gl m) = 1 := Units.ext (a.mat_gl m)
 theorem slAt_sl (m) : s.slAt (t.sl m) = 1 := Subtype.ext (a.mat_gl m)
 theorem commute_gl (m n) : Commute (s.gl m) (t.gl n) := t.commute_gl (by simp [a.symm.glAt_gl])
-theorem commute_sl (m n) : Commute (s.sl m) (t.sl n) := Subtype.ext (a.commute_gl m n)
-
 end Apart
 
 end

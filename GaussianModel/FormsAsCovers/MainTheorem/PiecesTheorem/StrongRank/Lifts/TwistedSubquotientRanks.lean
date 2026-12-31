@@ -61,21 +61,8 @@ theorem error_le {A B : ModuleCat.{0} Kᵐᵒᵖ} (f : A ⟶ B) (fin : elen A �
   have : elen A ≤ erank f + .ofReal δ := by rw [elen_eq_top_bot, erank_gauge, gauge_eq, gauge_eq, ← Submodule.map_top, Rk.map_bot]; exact (Rk.triangle ..).trans (add_le_add le_rfl x)
   unfold error; linarith only [y, ENNReal.toReal_le_add this (ne_top_of_le_ne_top fin (imageLength_le_src f)) ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal pos]
 
-theorem rank_range_act_le_of_surjective {s} (m : s ∈ 𝕐.all.deg H (b - a)) (onto : Epi (Q.act a b s)) : Rk (Q.act b c (𝕐.all.of g 1)).hom.range ⊥ ≤ Rk (Q.act a (a + g) (𝕐.all.of g 1)).hom.range ⊥ := by
-  refine le_trans (Rk.mono ?_ (Submodule.map_bot _).le) (Rk.map_le (Q.act (a + g) c s).hom ..)
-  rintro _ ⟨v, rfl⟩
-  obtain ⟨v, rfl⟩ := (ModuleCat.epi_iff_surjective _).1 onto v
-  exact ⟨_, ⟨v, rfl⟩, (act_central (𝕐.all.cen g 1) (Tests.Filtration.of_mem g 1) m rfl v).symm⟩
-
 theorem range_mod {s} (m : s ∈ 𝕐.all.deg H (b - a)) : Rk ((Y.mod X).act a b s).hom.range ⊥ = Rk ((Y.row a).map (Q.act a b s).hom) (X.row b) := by
   rw [← gauge_eq, ← gauge_eq, ← erank_gauge, Generic.Part.act_mod m, Generic.Part.erank_step]
-
-theorem rank_many {s} (m : s ∈ 𝕐.all.deg H π) (onto : ∀ j : ℕ, Epi (Q.act (a + j • π) (a + (j + 1) • π) s)) (j : ℕ) (e : a + j • π = b) :
-    Rk (Q.act b (b + g) (𝕐.all.of g 1)).hom.range ⊥ ≤ Rk (Q.act a (a + g) (𝕐.all.of g 1)).hom.range ⊥ := by
-  subst e
-  induction j with
-  | zero => rw [zero_smul, add_zero]
-  | succ j l => exact (rank_range_act_le_of_surjective (by convert m using 2; module) (onto j)).trans l
 
 theorem Moved.image (k : Moved X Y X' Y' o) (p : IsConvex a.1) (q : IsConvex b.1) {s} (m : s ∈ 𝕐.all.deg H (b - a)) (e : b + o = c) :
     Rk ((Y'.mod X').act a b s).hom.range ⊥ = Rk ((Y.row (a + o)).map (Q.act (a + o) c s).hom) (X.row c) := by
@@ -84,21 +71,6 @@ theorem Moved.image (k : Moved X Y X' Y' o) (p : IsConvex a.1) (q : IsConvex b.1
 theorem casts_less {M κ n k} (c : Casts Q M κ g n η) (le : k ≤ n) (l : η ≤ δ) : Casts Q M κ g k δ :=
   have sub : window κ g k ⊆ window κ g n := fun _ => .imp fun _ => .imp_left (Finset.Icc_subset_Icc_right le ·)
   let ⟨f, small⟩ := c.near; ⟨fun m => c.finite (sub m), f.mono sub, fun j m => (small j (Finset.Icc_subset_Icc_right le m)).trans l⟩
-
-theorem len_casts {M κ n k} (c : Casts Q ((rowModuleFunctor _ _).obj M) κ g n η) (i : k ∈ Finset.Icc 1 n) (pos : 0 ≤ m) (l : Rk (⊤ : Submodule Kᵐᵒᵖ (Q.obj (k • g))) ⊥ ≤ .ofReal m) :
-    len (M.obj (k • g)) ≤ m + η := by
-  obtain ⟨f, small⟩ := c.near
-  specialize small k i
-  rw [error, Transport.Frame.length_gradedPoints_obj, ENNReal.toReal_ofReal (len_nonneg _)] at small; rw [← gauge_eq, ← elen_eq_top_bot] at l
-  linarith! only [small, ENNReal.toReal_le_of_le_ofReal pos l, ENNReal.toReal_mono (c.finite (rung i).2) (imageLength_le_src (f.app (rung i)))]
-
-theorem isRank_units {ι : Type} {𝒰 : Ultrafilter ι} {𝕋 : ι → Summit.Near.EvenSiteBaseChange 𝕐} {h : ι → Deg H} {am : ∀ i, IsAmple (𝕐.all.rich H) (h i)} {n σ} (κ : ι → _)
-    (k : Robustness.Ranks.IsRank 𝒰 (L := fun i => Robustness.Values.stage (𝕋 i) (am i) (bare 𝕐 H)) n σ) : Robustness.Ranks.IsRank 𝒰 (L := fun i => Robustness.Values.stage (𝕋 i) (am i) (κ i)) n σ :=
-  have fit {M} (f : Robustness.Ranks.IsFit 𝒰 (L := fun i => Robustness.Values.stage (𝕋 i) (am i) (κ i)) n M) :
-    Robustness.Ranks.IsFit 𝒰 (L := fun i => Robustness.Values.stage (𝕋 i) (am i) (bare 𝕐 H)) n M := f.imp fun _ l => l.mono fun _ l j m => ⟨(l j m).1, nofun⟩
-  by
-    obtain ⟨a, b, c⟩ := k
-    constructor <;> intros <;> [apply a; apply b; apply c] <;> first | assumption | exact fit ‹_›
 
 set_option maxHeartbeats 800000 in
 theorem casts_onto {G B S R : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] [Ring R] [BigLength R]

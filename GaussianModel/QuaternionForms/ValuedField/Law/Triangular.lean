@@ -7,13 +7,6 @@ open scoped ENNReal
 
 variable {E E' R : Type} [VField E] [VField E'] [NRing R] {a b e f : E} {a' : E'} {s s' r ε : ℝ} {n : ℕ} {ι : Type*}
 
-theorem rks_triangular (i : e * e = e) (h : 0 ≤ v e) (t : (1 - e) * a * e = 0) (k : 0 ≤ v a) : rks 0 (a * e) + rks 0 ((1 - e) * a) ≤ rks 0 a := by
-  lift e to 𝒪 E using h
-  lift a to 𝒪 E using k
-  have := rank_frobenius (red (1 - e)) (red a) (red e)
-  simp only [← map_mul, rank_red] at this
-  simpa [t, add_comm] using this
-
 namespace Valued.LengthLaw
 
 theorem pole_blocks (h : 0 ≤ v e) (k : 0 ≤ v f) (i : e * e = e) (j : f * f = f) (p : e * f = 0) (q : f * e = 0) (o : e + f = 1) (a : E) :

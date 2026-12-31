@@ -104,11 +104,6 @@ theorem bits_factors (l : hi ≤ N') : (fun v : Point s N => bits lo hi (number 
 
 include u
 
-theorem uniform_number : Uniform (number (N := N) a b) := fun g => by
-  obtain ⟨i, u⟩ := u
-  obtain ⟨γ, e⟩ := exists_replace u b N
-  simpa [e] using (uniform_equiv γ _).trans ((Lens.fst.trans (.apply i) : Lens (Point s N) _).uniform g)
-
 theorem info_number : info (number (N := N) a b) Prod.snd = 0 := by
   obtain ⟨i, u⟩ := u
   refine le_antisymm ((info_mono (fun v v' e => ZMod.val_injective _ ?_) fun _ _ e => (Prod.mk.inj e).2).trans
@@ -117,13 +112,5 @@ theorem info_number : info (number (N := N) a b) Prod.snd = 0 := by
 
 theorem ent_bits (l : lo ≤ hi) (l' : hi ≤ N) : ent (fun v : Point s N => bits lo hi (number a b v)) = hi - lo :=
   (bits_uniform u.choose_spec b l l').1
-
-theorem ent_lead (l : h ≤ N) : ent (fun v : Point s N => lead h (number a b v)) = h := by
-  simp [lead_eq_bits, ent_bits u b (N.sub_le h) le_rfl, l]
-
-theorem info_lead (l : h + N' ≤ N) : info (fun v : Point s N => lead h (number a b v)) (lowPart N') = 0 := by
-  simp only [lead_eq_bits]
-  exact le_antisymm ((info_mono (fun _ _ => id) (lowPart_factors (by omega))).trans
-    (bits_uniform u.choose_spec b (N.sub_le h) le_rfl).2.le) (info_nonneg ..)
 
 end FiniteCoverTheory.Converse

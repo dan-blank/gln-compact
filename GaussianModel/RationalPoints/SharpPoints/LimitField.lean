@@ -59,13 +59,6 @@ theorem C_le_neutral : Λ.C ≤ Neutral := Λ.C_le_strict.trans Λ.strict_le
 theorem K_emb (h : c.Alg A) : Λ.K (Λ.emb A) := ⟨_, Λ.to_emb A, fun _ => h⟩
 theorem C_emb (h : c.C A) : Λ.C (Λ.emb A) := ⟨_, Λ.to_emb A, fun _ => h⟩
 theorem K_perm (g) : Λ.K Y → Λ.K (perm g Y) := fun ⟨_, t, h⟩ => ⟨_, Λ.to_perm g t, fun n => c.alg_perm.2 (h n)⟩
-theorem C_perm (g) : Λ.C Y → Λ.C (perm g Y) := fun ⟨_, t, h⟩ => ⟨_, Λ.to_perm g t, fun n => c.const_perm.2 (h n)⟩
-
-theorem ample_C : Λ.C.Ample :=
-  ⟨⟨Λ.closed_cls _, fun g _ => Λ.C_perm g⟩, fun ι _ _ => let ⟨_, p, h⟩ := c.C.ample.packing ι; ⟨_, p.hom Λ.emb.toHom, Λ.C_emb h⟩⟩
-
-theorem ample_K : Λ.K.Ample := ⟨⟨Λ.closed_cls _, fun g _ => Λ.K_perm g⟩, fun ι _ _ => (Λ.ample_C.packing ι).imp fun _ h => ⟨h.1, Λ.C_le_K h.2⟩⟩
-
 structure Optimal (X : ℕ → L.Sub ι) (Y : L'.Sub ι) : Prop extends Λ.Best X Y where
   alg (n) : c.Alg (X n)
 
@@ -81,9 +74,6 @@ theorem tendsto_h0 (w : ℝ) : Tendsto (fun n => h0 ⊥ (X n) w) (hyperfilter �
 
 protected theorem perm (g) : Λ.Optimal (fun n => perm g (X n)) (perm g Y) :=
   ⟨⟨Λ.to_perm g h.lim, by simp [h.bdl], by simpa [ht_perm, h.bdl, h.finiteHeight_of_best] using h.tendsto⟩, by simp [h.alg]⟩
-
-theorem sup (h' : Λ.Optimal X' Y') (l : Y' ≤ Y) : Λ.Optimal (fun n => X n ⊔ X' n) Y :=
-  ⟨h.toBest.sup h'.toBest l, fun n => c.Alg.sup (h.alg n) (h'.alg n)⟩
 
 theorem inf (h' : Λ.Optimal X' Y') (l : Y ≤ Y') : Λ.Optimal (fun n => X n ⊓ X' n) Y :=
   ⟨h.toBest.inf h'.toBest l, fun n => c.Alg.inf (h.alg n) (h'.alg n)⟩

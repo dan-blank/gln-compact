@@ -43,11 +43,6 @@ theorem shade_mem : (shade Ω A).In (Ω ·) := (isShadow_shade Ω A).mem
 
 @[simp] theorem mean_shade : (shade Ω A).mean = A.mean := (isShadow_shade Ω A).mean_eq
 
-theorem pair_le_shade (h : z.In (Ω ·)) : pair A z ≤ pair (shade Ω A) z := (isShadow_shade Ω A).pair_le h
-
-theorem norm_shade_le : ‖shade Ω A‖ ≤ ‖A‖ :=
-  le_of_sq_le_sq (by linarith [(isShadow_shade Ω A).pair_self, d2_sq A (shade Ω A), sq_nonneg (d2 A (shade Ω A))]) (Real.sqrt_nonneg _)
-
 theorem d2_shade_le : d2 (shade Ω A) (shade Ω B) ≤ d2 A B := Raise.d2_shadow_le (isShadow_shade Ω A) (isShadow_shade Ω B)
 
 theorem d2_self_shade_le (h : z.In (Ω ·)) : d2 A (shade Ω A) ≤ d2 A z :=
@@ -57,18 +52,6 @@ theorem shade_eq_self (h : A.In (Ω ·)) : shade Ω A = A := IsShadow.shadowOf_e
 
 theorem shade_lawSupportedIn_Icc (h : A.LawSupportedIn (Icc a b)) : (shade Ω A).LawSupportedIn (Icc a b) :=
   (isShadow_shade Ω A).lawSupportedIn_of_supermodular (isLat_class Ω.toClass) (supermodular_meanOn h)
-
-theorem shade_mono (h : A ≤ B) : shade Ω A ≤ shade Ω B := fun t =>
-  ge_of_tendsto ((shade Ω B).tendsto_lt t) <| eventually_nhdsWithin_of_forall fun s l =>
-    inf_eq_left.1 <| eq_of_le_of_rk_le inf_le_left <| le_of_mul_le_mul_left (a := t - s) (by
-      linarith [(isShadow_shade Ω A).max t (Ω.toClass.inf (shade_mem (A := A) t) (shade_mem (A := B) s)),
-        (isShadow_shade Ω B).max s (Ω.toClass.sup (shade_mem (A := A) t) (shade_mem (A := B) s)),
-        Shadow.meanOn_sub_mono h (inf_le_left (a := shade Ω A t) (b := shade Ω B s)), Shadow.meanOn_add_le B (shade Ω A t) (shade Ω B s),
-        congrArg (s * ·) (rk_sup_add_inf (shade Ω A t) (shade Ω B s))]) (sub_pos.2 l)
-
-theorem shade_shift (c : ℝ) : shade Ω (A.shift c) = (shade Ω A).shift c := ((isShadow_shade Ω A).flag_shift c).shadowOf_eq
-
-theorem shade_smul (h : 0 ≤ c) : shade Ω (c • A) = c • shade Ω A := ((isShadow_shade Ω A).flag_smul (isLat_class Ω.toClass) h).shadowOf_eq
 
 variable (Ω) in
 theorem Raise.converges_shade {z : ℕ → L.SubspaceFlag} (t : Converges z atTop A) : Converges (fun n => shade Ω (z n)) atTop (shade Ω A) :=

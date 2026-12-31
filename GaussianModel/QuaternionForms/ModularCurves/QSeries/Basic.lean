@@ -62,8 +62,6 @@ theorem der_mul (F G : Ser) : der (F * G) = der F * G + F * der G := by
 
 theorem der_C : der (C c) = 0 := by rw [der, tw_C]; simp
 
-theorem der_one : der 1 = 0 := by simpa using der_C (c := 1)
-
 theorem der_eval (P : Polynomial ℂ) (F : Ser) : der (P.eval₂ C F) = P.derivative.eval₂ C F * der F := by
   induction P using Polynomial.induction_on with
   | C a => rw [Polynomial.eval₂_C, der_C]; simp

@@ -66,9 +66,6 @@ theorem pow (j : ℕ) : IsEuler (fun R => (R : ℂ) ^ j • T R) fun R => (R : �
   simp only [LinearMap.smul_apply, LinearMap.add_apply, Forms.smul_apply, Forms.add_apply, ← Complex.coe_smul]
   cases j <;> push_cast <;> match_scalars <;> field_simp <;> ring
 
-theorem dilate {r : ℝ} (q : 0 < r) : IsEuler (fun R => T (r * R)) fun R => T' (r * R) := fun W x R p =>
-  ((h W x _ (mul_pos q p)).scomp R ((hasDerivAt_id' R).const_mul r)).congr_deriv (by rw [smul_smul]; congr 1; field_simp)
-
 end IsEuler
 
 theorem euler_iterate {T : ℕ → ℝ → FormOperator n} (h : ∀ j, IsEuler (T j) (T (j + 1))) (j) : ∀ R > 0, euler^[j] (T 0) R = T j R := by
@@ -79,11 +76,6 @@ theorem euler_iterate {T : ℕ → ℝ → FormOperator n} (h : ∀ j, IsEuler (
 def _root_.FormsAsCovers.Infinity.Newton.Bump.euler (φ : Bump n) : Bump n :=
   ⟨fun v => -(Module.finrank ℝ (Flat n) * φ v + fderiv ℝ φ v v), ((contDiff_const.mul φ.smooth).add ((φ.smooth.fderiv_right (by simp)).clm_apply contDiff_id)).neg,
     (φ.compact.mul_left.add ((φ.compact.fderiv ℝ).mono (f' := fun v => fderiv ℝ φ v v) fun v => mt fun h => by simp [h])).neg⟩
-
-theorem smoothFam_mollify (φ : Bump n) (W) : SmoothFam (mollify φ · W) := fun z m =>
-  (φ.kernel.contDiffAt_integral (F := fun y : (Point n × ℝ) × Flat n => W (shift (y.1.2 • y.2) y.1.1)) (isOpen_dom.preimage continuous_fst) (fun y m => by
-    simpa [Function.comp_def] using (smoothFam_move W 1 (y.1.1, y.1.2 • y.2) m).comp y (f := fun y : (Point n × ℝ) × Flat n => (y.1.1, y.1.2 • y.2)) (by fun_prop))
-      (x := z) m).congr_of_eventuallyEq (((isOpen_dom.preimage continuous_fst).eventually_mem (x := z) m).mono fun _ m => mollify_apply _ _ _ m)
 
 theorem parts_euler (φ : Bump n) {G : Flat n → ExteriorFockSpace (Idx n)} (s : ContDiff ℝ ∞ G) : ∫ v, φ v • fderiv ℝ G v v = ∫ v, φ.euler v • G v := by
   have dG := s.differentiable (by simp)
@@ -118,12 +110,6 @@ theorem isEuler_mollify (φ : Bump n) : IsEuler (mollify φ) (mollify φ.euler) 
   refine d.hasFDerivAt.hasDerivAt.congr_deriv ((eq 1).trans ?_)
   simp only [slope, smul_comm _ R⁻¹, integral_smul]
   exact congrArg _ (parts_euler φ s)
-
-theorem _root_.FormsAsCovers.Infinity.Tail.Soft.smoothFam (s : Soft c T) (W) : SmoothFam (T · W) := by
-  induction s with
-  | mono j φ b => exact fun z m => ((Complex.ofRealCLM.contDiff.contDiffAt.comp z contDiffAt_snd).pow j).smul (smoothFam_mollify φ _ z m)
-  | zero => exact fun _ _ => contDiffAt_const (c := 0)
-  | add _ _ a b => exact fun z m => (a z m).add (b z m)
 
 theorem _root_.FormsAsCovers.Infinity.Tail.Soft.exists_euler (s : Soft c T) : ∃ T', Soft c T' ∧ IsEuler T T' := by
   induction s with

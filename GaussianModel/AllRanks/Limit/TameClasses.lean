@@ -16,9 +16,6 @@ theorem norm_smul_class (c : ℂ) (x : Class P) : ‖c • x‖ = ‖c‖ ^ (roo
   have := Classes.norm_smul_le c⁻¹ (c • x)
   rwa [inv_smul_smul₀ h, norm_inv, Real.inv_rpow (norm_nonneg _), le_inv_mul_iff₀ (by positivity)] at this
 
-theorem norm_smul_pow_root (c : ℂ) (x : Class P) : ‖c • x‖ ^ root P = ‖c‖ * ‖x‖ ^ root P := by
-  rw [norm_smul_class, mul_pow, Real.rpow_inv_natCast_pow (norm_nonneg _) (root_pos P).ne']
-
 instance : PowSMul ℂ (Class P) := ⟨_, inv_root_pos P, Classes.norm_smul_le⟩
 instance : PowSMul ℝ (Class P) := ⟨_, inv_root_pos P, fun c x => by simpa using Classes.norm_smul_le (c : ℂ) x⟩
 
@@ -148,19 +145,6 @@ theorem BoundedTame.negligible_cls_sub {u v : ι → P → 𝕜} (h : BoundedTam
     (hn : NegligibleSize R fun i p => u i p - v i p) : Negligible R fun i => cls (u i) - cls (v i) :=
   ((h.sub h').negligible_cls hn).congr fun i => cls_sub (h.tame i) (h'.tame i)
 
-theorem SummableTame.hasSum_cls {u : J → P → 𝕜} (h : SummableTame u) : HasSum (fun j => cls (u j)) (cls fun p => ∑' j, u j p) := by
-  obtain ⟨k, C, -, hC⟩ := exists_norm_cls_le P
-  have key (l : 𝕜 →ₗ[ℝ] ℝ) : HasSum (fun j => cls fun p => l (u j p)) (cls fun p => l (∑' j, u j p)) := by
-    obtain ⟨M, a, b⟩ := h l k
-    have t := ((tendsto_tsum_compl_atTop_zero M).rpow_const (.inr (inv_root_pos P).le)).const_mul C
-    rw [Real.zero_rpow (inv_root_pos P).ne', mul_zero] at t
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) (fun s => ?_) t)
-    rw [norm_sub_rev, ← cls_sum fun j _ => (h.each j).map l, ← cls_sub (h.tame.map l) (.sum fun j _ => (h.each j).map l)]
-    refine hC _ _ ((TameLE.tsum (fun j : {j // j ∉ s} => b j) (a.subtype _)).congr fun p => ?_)
-    rw [← h.map_tsum, ← (SizeLE.summable (fun j => (b j).sizeLE) (a.mul_left 2) p).sum_add_tsum_subtype_compl s]; ring
-  simp only [h.tame.cls_parts, (h.each _).cls_parts]
-  exact (key RCLike.reLm).add ((key RCLike.imLm).const_smul _)
-
 private theorem exists_parts [Fintype A] [DecidableEq A] : ∃ (l : Bool → 𝕜 →ₗ[ℝ] ℝ) (c : (A → Bool) → ℂ), (∀ b x, ‖l b x‖ ≤ ‖x‖) ∧ (∀ e, ‖c e‖ = 1) ∧
     ∀ u : A → P → 𝕜, (∀ a, Tame (u a)) → ∏ a, cls (u a) = ∑ e, c e • ∏ a, cls fun p => l (e a) (u a p) := by
   refine ⟨fun b => cond b RCLike.reLm RCLike.imLm, fun e => ∏ a, cond (e a) 1 Complex.I, ?_, fun e => ?_, fun u h => ?_⟩
@@ -190,9 +174,6 @@ theorem prod_cls_eq_zero [Fintype A] {u : A → P → 𝕜} (h : ∀ p, ∃ a, u
 
 theorem cls_mul_cls_eq_zero {u v : P → 𝕜} (h : ∀ p, u p = 0 ∨ v p = 0) : cls u * cls v = 0 := by
   simpa using prod_cls_eq_zero (u := ![u, v]) (by simpa using h)
-
-theorem cls_mul_cls_mul_cls_eq_zero {u v w : P → 𝕜} (h : ∀ p, u p = 0 ∨ v p = 0 ∨ w p = 0) : cls u * cls v * cls w = 0 := by
-  simpa [Fin.prod_univ_three] using prod_cls_eq_zero (u := ![u, v, w]) (by simpa [Fin.exists_fin_succ] using h)
 
 theorem cls_mul_congr {D u v : P → 𝕜} (hu : Tame u) (hv : Tame v) (h : ∀ p, D p ≠ 0 → u p = v p) : cls D * cls u = cls D * cls v := by
   rw [← sub_eq_zero, ← mul_sub, ← cls_sub hu hv]

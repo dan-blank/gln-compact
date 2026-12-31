@@ -134,11 +134,6 @@ theorem Vanishes.mul_left (h : Δ.Vanishes P a) (a') : Δ.Vanishes P (a' * a) :=
   rw [← vanishes_smul (g := g), smul_mul', vanishes_iff (mul_apart q p), map_mul]
   exact pair_mem_stab (Δ.isKernel P) (Δ.apart_frames q 0) _ (h g p)
 
-theorem Vanishes.move_right (h : Δ.Vanishes P a) (σ : D) : Δ.Vanishes (P.shift σ) ((ConfigurationRing.var F 0).pair (S.move σ (ConfigurationRing.var F 1)) a) := by
-  obtain ⟨g, p⟩ := exists_apart_copy a Δ.frames
-  rw [← vanishes_smul (g := g), ← map_smul, vanishes_iff (NHom.apart _ p), pair_move _ (Δ.apart_frames p 0), ← ker_id, ← ker_move]
-  exact (vanishes_smul.2 h).mem_ker p (S.move σ (.id F))
-
 theorem Spans.move_right (h : Δ.Spans P a) (σ : D) : Δ.Spans (P.shift σ) ((ConfigurationRing.var F 0).pair (S.move σ (ConfigurationRing.var F 1)) a) := by
   obtain ⟨g, p⟩ := exists_apart_copy a Δ.frames
   rw [← spans_smul (g := g), ← map_smul, spans_iff (NHom.apart _ p), pair_move _ (Δ.apart_frames p 0), ← ker_id, ← ker_move]

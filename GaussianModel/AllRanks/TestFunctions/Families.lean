@@ -64,12 +64,4 @@ instance _root_.Grand.𝔸.locallyCompact_GL [DecidableEq ι] : LocallyCompactSp
   have : LocallyCompactSpace (Matrix ι ι 𝔸) := inferInstanceAs (LocallyCompactSpace (ι → ι → 𝔸))
   inferInstance
 
-theorem continuous_act [DecidableEq ι] {T : Test ι E →ₗ[ℝ] F} (b : ∀ N ≠ 0, BoundedAt T N) (ψ : Test ι E) : Continuous fun g : GL ι 𝔸 => T (g • ψ) := by
-  refine continuous_iff_continuousAt.2 fun g => ?_
-  obtain ⟨K, c, m⟩ := exists_compact_mem_nhds g
-  obtain ⟨N, s⟩ := ψ.steady_act c
-  replace s := s.comp (f := id) (tendsto_principal.2 m)
-  have (x : ι → 𝔸) : Continuous fun g : GL ι 𝔸 => (g • ψ) x := ψ.continuous.comp (Units.continuous_coe_inv.matrix_mulVec (continuous_const (y := x)))
-  exact s.tendsto_apply (ψ := g • ψ) (fun x => (this x).tendsto g) s.level.self_of_nhds (b N s.ne_zero)
-
 end Grand.Test

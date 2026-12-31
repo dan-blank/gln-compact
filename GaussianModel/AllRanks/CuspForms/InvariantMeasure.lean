@@ -49,15 +49,6 @@ theorem integral_vol_dual (left : ∀ γ g, u (global γ * g) = u g) : ∫ g, u 
   (isFundamentalDomain_region.setIntegral_eq fundamental_dual (by rintro ⟨_, γ, rfl⟩ g; exact (congrArg u (map_mul ..)).trans (left (dual γ) _))).trans
     (preserving_dual.setIntegral_preimage_emb embedding_dual u _)
 
-theorem mean_eq (f : GA n E → ℂ) : mean f = ∫ g, (Set.Ioc 0 1).indicator 1 (detPos g) * f g ∂vol n E := by
-  rw [mean, ← integral_indicator (continuous_detPos.measurable measurableSet_Ioc)]
-  simp only [Set.indicator, Set.mem_preimage, ite_mul, Pi.one_apply, one_mul, zero_mul]
-
-theorem integrable_unit : Integrable ((Set.Ioc (0 : ℝ) 1).indicator (1 : ℝ → ℂ)) :=
-  (integrable_indicator_iff measurableSet_Ioc).2 (integrableOn_const (by simp))
-
-theorem integral_unit : ∫ t, (Set.Ioc (0 : ℝ) 1).indicator (1 : ℝ → ℂ) t = 1 := by simp [integral_indicator]
-
 variable [NeZero n]
 
 theorem exists_scale (t : ℝ) : ∃ s, ∀ g : GA n E, detPos (g * scale s) = detPos g + t :=
@@ -82,51 +73,5 @@ theorem map_detPos : ∃ c : NNReal, c ≠ 0 ∧ (vol n E).map detPos = c • vo
 theorem integrable_detPos {χ : ℝ → V} (i : Integrable χ) : Integrable (fun g => χ (detPos g)) (vol n E) := by
   obtain ⟨c, -, e⟩ := map_detPos n E
   exact Integrable.comp_measurable (e ▸ i.smul_measure_nnreal) continuous_detPos.measurable
-
-theorem integral_detPos {χ : ℝ → ℂ} (i : Integrable χ) (c : Continuous f) (b : ∃ C, ∀ g, ‖f g‖ ≤ C) (left : ∀ γ g, f (global γ * g) = f g)
-    (central : ∀ t g, f (scale t * g) = f g) : ∫ g, χ (detPos g) * f g ∂vol n E = (∫ t, χ t) * mean f := by
-  obtain ⟨C, b⟩ := b
-  have swap {χ ψ : ℝ → ℂ} (i : Integrable χ) (j : Integrable ψ) :
-      (∫ t, ψ t) * ∫ g, χ (detPos g) * f g ∂vol n E = ∫ t, ∫ g, χ (detPos g) * f g * ψ (detPos g + t) ∂vol n E := by
-    have := ((MeasurePreserving.id (vol n E)).skew_product (g := fun g t => detPos g + t) (continuous_detPos.measurable.comp measurable_fst |>.add measurable_snd)
-      (.of_forall fun _ => map_add_left_eq_self volume _)).integrable_comp_of_integrable
-      (((integrable_detPos i).mul_bdd c.aestronglyMeasurable (.of_forall b)).mul_prod j)
-    rw [← integral_integral_swap (f := fun g t => χ (detPos g) * f g * ψ (detPos g + t)) this, mul_comm]
-    simp only [integral_const_mul, integral_add_left_eq_self, integral_mul_const]
-  rw [← one_mul (∫ g, _ ∂vol n E), ← integral_unit, mean_eq, swap i integrable_unit, swap integrable_unit i, ← integral_neg_eq_self]
-  refine congrArg _ (funext fun t => ?_)
-  obtain ⟨s, e⟩ := exists_scale (n := n) (E := E) t
-  rw [← integral_vol_mul (by simp [left]) (scale s)]
-  refine congrArg _ (funext fun g => ?_)
-  rw [e, ← commute_scale, central, add_neg_cancel_right]; ring
-
-theorem mean_mul_right (c : Continuous f) (b : ∃ C, ∀ g, ‖f g‖ ≤ C) (left : ∀ γ g, f (global γ * g) = f g)
-    (central : ∀ t g, f (scale t * g) = f g) (h : GA n E) : mean (fun g => f (g * h)) = mean f := by
-  have := integral_detPos (integrable_unit.comp_sub_right (detPos h)) c b left central
-  rw [integral_sub_right_eq_self, integral_unit, one_mul, ← integral_vol_mul (by simp [left]) h] at this
-  simpa only [mean_eq, detPos_mul, add_sub_cancel_right] using this
-
-theorem mean_dual (c : Continuous f) (b : ∃ C, ∀ g, ‖f g‖ ≤ C) (left : ∀ γ g, f (global γ * g) = f g)
-    (central : ∀ t g, f (scale t * g) = f g) : mean (fun g => f (dual g)) = mean f := by
-  have := integral_detPos integrable_unit.comp_neg c b left central
-  rw [integral_neg_eq_self, integral_unit, one_mul, ← integral_vol_dual (by simp [left])] at this
-  simpa only [mean_eq, detPos_dual, neg_neg] using this
-
-theorem mean_mul_conj_ne_zero (c : Continuous f) (b : ∃ C, ∀ g, ‖f g‖ ≤ C) (left : ∀ γ g, f (global γ * g) = f g)
-    (central : ∀ t g, ‖f (scale t * g)‖ = ‖f g‖) (ne : f ≠ 0) : mean (fun g => f g * conj (f g)) ≠ 0 := fun z => by
-  obtain ⟨C, b⟩ := b
-  have b (g) : ‖‖f g‖ ^ 2‖ ≤ C ^ 2 := by rw [norm_pow, norm_norm]; grw [b]
-  simp only [Complex.mul_conj', ← Complex.ofReal_pow] at z
-  have := integral_detPos (χ := fun t => ((1 + t ^ 2)⁻¹ : ℝ)) (f := fun g => (‖f g‖ ^ 2 : ℝ)) integrable_inv_one_add_sq.ofReal (by fun_prop)
-    ⟨_, fun g => (Complex.norm_real _).trans_le (b g)⟩ (by simp [left]) (by simp [central])
-  simp only [z, mul_zero, ← Complex.ofReal_mul, integral_complex_ofReal, Complex.ofReal_eq_zero] at this
-  rw [integral_eq_zero_iff_of_nonneg (fun _ => by positivity)
-    ((integrable_detPos integrable_inv_one_add_sq).mul_bdd (c.norm.fun_pow 2).aestronglyMeasurable (.of_forall b))] at this
-  have : ∀ᵐ g ∂vol n E, f g = 0 := this.mono fun g e => by simpa using (mul_eq_zero.1 e).resolve_left (by positivity)
-  refine ne ((c.ae_eq_iff_eq .haar continuous_const).1 (isFundamentalDomain_region.measure_zero_of_invariant _ ?_
-    ((Measure.restrict_apply' measurableSet_region).symm.trans this)))
-  rintro ⟨_, γ, rfl⟩
-  ext g
-  exact Set.mem_smul_set_iff_inv_smul_mem.trans (Iff.of_eq congr($(left γ⁻¹ g) ≠ 0))
 
 end Grand.Cusp

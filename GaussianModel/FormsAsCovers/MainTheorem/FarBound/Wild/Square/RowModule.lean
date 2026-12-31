@@ -57,24 +57,4 @@ end Loom
 variable {π : (P → ℝ) →ₗ[ℝ] P' → ℝ} {h : Half X X' π} {S : I → Loom X'} {R N A : I × ℕ → Type} [∀ q, Ring (R q)] [∀ q, AddCommGroup (N q)] [∀ q, Module (R q) (N q)]
   [∀ q, Module (UltraPower X'.F tripleUltrafilter) (N q)] [∀ q, SMulCommClass (UltraPower X'.F tripleUltrafilter) (R q) (N q)] [∀ q, AddCommGroup (A q)] [∀ q, Module (R q) (A q)]
 
-theorem Half.IsFreeOverOtherHalf.le_rank_mul_ultralimit [Fintype β] {i : I} (w : h.IsFreeOverOtherHalf (S i)) (T : Robustness.Bridge.Limit R) {mul : ∀ n, (S i).U →+ N (i, n) →ₗ[R (i, n)] A (i, n)}
-    (smul : ∀ n (φ : 𝚽) u ξ, mul n (op φ • u) ξ = mul n u (φ • ξ)) {D V} (cv : IsConvex D) (E : ℕ → β → h.cone) {U : β → ∀ n, Submodule (R (i, n)) (N (i, n))}
-    {Y : ∀ n, Submodule (R (i, n)) (N (i, n))} (fin : ulim late (fun n => T.ℓ (i, n) (Y n) ⊥) ≠ ∞)
-    (near : ∀ a, ∀ b ≥ (0 : ℝ), ulim late (fun n => T.ℓ (i, n) (spreadOff (S · |>.pairing) (placed V) (b • π h.B.Z + E n a) (i, n) (U a n)) (Y n)) = 0) :
-    ulim late (fun n => T.ℓ (i, n) (⨆ a, (S i).off (mul n) (even '' (even '' (even '' V))) (U a n) (π D + E n a)) ⊥) ≤
-      (S i).rank h.cone (π D) * ulim late fun n => T.ℓ (i, n) (Y n) ⊥ := by
-  refine ge_of_tendsto (f := fun ε => ((S i).rank h.cone (π D) + ENNReal.ofReal ε) * _) (x := 𝓝[>] 0) (ENNReal.Tendsto.mul_const (tendsto_nhdsWithin_of_tendsto_nhds
-    ((continuous_const.add ENNReal.continuous_ofReal).tendsto' 0 _ (by simp))) (.inr fin)) (eventually_nhdsWithin_of_forall fun ε p => ?_)
-  obtain ⟨b, z, bases⟩ := w.bases cv p
-  let W (n) := ⨆ a, spreadOff (S · |>.pairing) (placed V) (b • π h.B.Z + E n a) (i, n) (U a n)
-  have le : ulim late (fun n => T.ℓ (i, n) (W n) ⊥) ≤ ulim late fun n => T.ℓ (i, n) (Y n) ⊥ :=
-    (ultralimit_mono (.of_forall fun n => (Gauge.triangle _ _ (Y n) _).trans (add_le_add (Gauge.iSup_le_sum ..) le_rfl))).trans (by simp only [ultralimit_add₂, ultralimit_sum, near _ b z]; simp)
-  grw [← le, ← ultralimit_const_mul (ENNReal.add_ne_top.2 ⟨ne_top_of_le_ne_top (w.finite cv) (Rk.mono_left (Submodule.span_mono (iUnion_mono fun _ => Loom.lat_subset ..))),
-    ENNReal.ofReal_ne_top⟩ : (S i).rank h.cone (π D) + .ofReal ε ≠ ∞)]
-  refine ultralimit_mono (.of_forall fun n => Loom.HasBases.off_le _ bases (Robustness.Bridge.hasRoom_even _) (smul n) _ (fun c off => ?_)
-    fun a φ m off ξ j => Submodule.mem_iSup_of_mem a (subset_span ⟨φ, m, off, ξ, j, rfl⟩))
-  refine iSup_le (a := (W n).comap (DistribSMul.toLinearMap _ _ (emb 𝕂 𝚽 c))) fun a => span_le.2 ?_
-  rintro _ ⟨φ, m, l, ξ, j, rfl⟩
-  exact Submodule.mem_iSup_of_mem a (subset_span ⟨_, (S i).isPlain.wide c m, (lying 𝚽 _).mul_mem ((OpHom.lies_iff _).2 off) l, ξ, j, mul_smul ..⟩)
-
 end FormsAsCovers.Summit.Far.Halves

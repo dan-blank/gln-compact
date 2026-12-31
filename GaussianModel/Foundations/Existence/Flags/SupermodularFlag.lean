@@ -74,32 +74,4 @@ theorem Gain.on {S : Set Site} (c : S.Countable) (k : ∀ g : Equiv.Perm Site, (
 
 end
 
-namespace IsHeight
-variable (h : IsHeight H)
-include h
-
-omit [RankLattice α] h in
-theorem finite_of (l : ∀ A B, H (A ⊔ B) + H (A ⊓ B) ≤ H A + H B) {A B} (p : H A ≠ ⊤) (q : H B ≠ ⊤) : H (A ⊔ B) ≠ ⊤ ∧ H (A ⊓ B) ≠ ⊤ :=
-  ENNReal.add_ne_top.1 (ne_top_of_le_ne_top (by finiteness) (l A B))
-
-theorem isLat : IsLat (H · ≠ ⊤) := ⟨by simp [h.bot], by simp [h.top], fun p q => (finite_of h.add_le p q).2, fun p q => (finite_of h.add_le p q).1⟩
-
-theorem gain (k : C.LawSupportedIn (Icc a b)) (pos : 0 < c) : Gain (H · ≠ ⊤) (fun A => C.meanOn A - c * (H A).toReal) a b := by
-  have m := Nullstellensatz.supermodular_meanOn k
-  have n A : 0 ≤ c * (H A).toReal := by positivity
-  refine ⟨h.isLat, by simp [h.bot], fun {A B} p q => ?_, fun v => ?_, fun {A} _ => ?_, fun {A} _ => ?_⟩
-  · have := ENNReal.toReal_le_add (h.add_le A B) p q
-    rw [ENNReal.toReal_add (h.isLat.sup p q) (h.isLat.inf p q)] at this; linear_combination c * this + m.add_le A B
-  · have e : Continuous fun A => ENNReal.ofReal ((C.meanOn A - v) / c) := ENNReal.continuous_ofReal.comp (by fun_prop)
-    convert (isClosed_le (continuous_const (y := v)) C.continuous_meanOn).inter (h.lower.isClosed_epigraph.preimage (continuous_id.prodMk e)) using 1
-    ext A; have := n A
-    by_cases p : H A = ⊤; · simp [p]
-    by_cases l : v ≤ C.meanOn A
-    · simp [p, l, ENNReal.le_ofReal_iff_toReal_le p (div_nonneg (sub_nonneg.2 l) pos.le), le_div_iff₀' pos, le_sub_comm]
-    · exact iff_of_false (fun x => l (by linarith [x.2])) fun x => l x.1
-  · have := m.le (bot_le (a := A)); simp only [meanOn_bot, rk_bot] at this; linarith [n A]
-  · simp only [h.top, ENNReal.toReal_zero]; linarith [m.ge (le_top (a := A)), n A]
-
-end IsHeight
-
 end GaussianFoundations.Existence.Flags

@@ -38,10 +38,4 @@ theorem vol_box {T : Core 𝓖 𝓗 S} (full : T.IsFull) : 0 < Volume.vol full.s
 
 variable [IsPrincipalIdealRing (𝓞 (Fld n))] [FormsAsCovers.Graph.IsGauss (Fld n)] (T : Total 𝓖 𝓗 S) (full : T.IsFull)
 
-theorem eventually_isBase {Y : Set (Op S.F.lin)} (B : FormsAsCovers.Near.Diagonal.Base S.two Y) : ∀ᶠ A in (T.toBase full).counted.aligned, IsBase (marked (W := (T.toBase full).counted) full.holds) B A := by
-  classical
-  refine ⟨fun _ => Finset.univ.image full.holds.half, (eventually_suits _ B (scales_self (W := (T.toBase full).counted) full.holds)).mono fun A s h => ?_⟩
-  have m (j) := h 0 _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
-  refine ⟨s, ⟨0, m⟩, vol_poles _ m (vol_box full)⟩
-
 end FormsAsCovers.Summit.Prime.Yoneda

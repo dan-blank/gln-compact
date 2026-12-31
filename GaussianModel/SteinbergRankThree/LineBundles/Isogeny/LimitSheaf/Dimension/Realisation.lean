@@ -64,7 +64,6 @@ instance (ι : Type) [Finite ι] : ComplementedLattice (ρ.L.Sub ι) := ρ.hasCo
 
 def sub [Finite ι] (X : Submodule R (ι → M)) : ρ.L.Sub ι := ρ.hom (ofModule X)
 
-theorem sub_mapC [Fintype ι] [Fintype κ] (A : Matrix κ ι ℂ) (X) : ρ.sub (Submodule.map (matLin R A) X) = mapC A (ρ.sub X) := ρ.hom_map A X
 theorem sub_comapC [Fintype ι] [Fintype κ] (A : Matrix κ ι ℂ) (X) : ρ.sub (Submodule.comap (matLin R A) X) = comapC A (ρ.sub X) := ρ.hom_comap A X
 
 variable [Finite ι] [Finite κ] (X Y : Submodule R (ι → M))

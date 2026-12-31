@@ -32,11 +32,6 @@ theorem graphWeight_le_one (a b : ι) (ψ) (i : σ) (g z) : graphWeight a b ψ i
 @[simp] theorem graphWeight_smul (a b : ι) (ψ) (i : σ) (γ : ι → Γ) (g z) : graphWeight a b ψ i (γ • g) (γ • z) = graphWeight a b ψ i g z :=
   finprod_shift_smul (fun u r => r ^ expo (ψ u) i) ..
 
-theorem graphWeight_comm (a b : ι) (ψ : Gt → ℝ) : graphWeight (σ := σ) b a (fun u => ψ u⁻¹) = graphWeight a b ψ := by
-  funext i g z
-  refine finprod_eq_of_bijective _ inv_bijective fun δ => ?_
-  rw [gap_comm, ← gap_smul (unitMat δ)⁻¹]; simp [-gap_smul, shift, mul_assoc]
-
 theorem Sparse.shift {B} (h : Sparse B S) (g g') : (shift g g' ⁻¹' S).Pairwise fun δ ε => ∀ z, B ≤ spread (unitMat δ • z) (unitMat ε • z) := h _ _
 
 theorem Sparse.subsingleton (h : Sparse graphSpread S) (g g' y z) : {δ | Lam.shift g g' δ ∈ S ∧ gap (unitMat δ • y) z ≠ 1}.Subsingleton := by

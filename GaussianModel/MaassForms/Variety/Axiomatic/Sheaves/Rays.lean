@@ -34,17 +34,10 @@ end Divides
 variable (𝓕) in
 def Agree (X Y : ∀ n, Sys (Ω n)) : Prop := Divides 𝓕 X Y ∧ Divides 𝓕 Y X
 
-theorem agree_of_eq (x : 𝓕.Over X) (y : 𝓕.Over Y) (e : 𝓕.Even X' 0) (e' : 𝓕.Even Y' 0) (h : X * X' = Y * Y') : Agree 𝓕 X Y :=
-  ⟨⟨Y', e', h ▸ incl_mul x e.over⟩, X', e, h ▸ incl_mul y e'.over⟩
-
 variable (𝓕) in
 structure Ray (G : ℚ → ∀ n, Sys (Ω n)) : Prop where
   even {t : ℚ} : 0 < t → 𝓕.Even (G t) (𝓕.deg (G t))
   add {s t : ℚ} : 0 < s → 0 < t → Agree 𝓕 (G s * G t) (G (s + t))
-
-variable (𝓕) in
-structure FullRay (G : ℚ → ∀ n, Sys (Ω n)) : Prop extends Ray 𝓕 G where
-  hull {t : ℚ} {Λ} : 0 < t → 0 ≤ Λ → 𝓕.hull (G t) Λ = min (t ^ Fintype.card ι * 𝓕.vol (𝓕.cls (G 1))) Λ
 
 namespace Ray
 variable (g : Ray 𝓕 G)
@@ -65,9 +58,6 @@ theorem pow (p : 0 < t) {m : ℕ} (m0 : 0 < m) : Agree 𝓕 (G t ^ m) (G (m * t)
     have a := g.add (s := m * t) (mul_pos (Nat.cast_pos.2 m0) p) p
     rw [pow_succ, Nat.cast_succ, add_one_mul]
     exact ⟨(h.1.mul r).trans a.1, a.2.trans (h.2.mul r)⟩
-
-theorem divides (p : 0 < s) (l : s < t) : Divides 𝓕 (G s) (G t) := by
-  simpa using (Divides.of_incl (incl_mul (g.even p).over (g.even (sub_pos.2 l)).over)).trans (g.add p (sub_pos.2 l)).1
 
 theorem cls_eq (p : 0 < t) : 𝓕.cls (G t) = (t : ℝ) • 𝓕.cls (G 1) := by
   have key {t} (p : 0 < t) {m : ℕ} (m0 : 0 < m) : 𝓕.cls (G (m * t)) = (m : ℝ) • 𝓕.cls (G t) := by

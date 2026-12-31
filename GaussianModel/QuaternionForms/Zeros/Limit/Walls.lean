@@ -103,29 +103,6 @@ theorem ae_depth_eq (h : ∀ i, Z.Proper y i (n i) (ψ i)) (o : n i = 1) (p : 0 
   have a : Z.depth i x ≤ c := by simpa using w false upperSemicontinuousWithinAt_const (by simp)
   exact a.antisymm (by simpa using w true (Z.continuous_depth i).continuousWithinAt.upperSemicontinuousWithinAt (ne_top_of_le_ne_top (by simp) a))
 
-theorem ae_le_depth (h : ∀ i, Z.Proper y i (n i) (ψ i)) (l : ∀ x ∈ Z.space y, n i * min (Z.depth i x) c ≤ ψ i x) :
-    ∀ᵐ x ∂Z.zeros y ψ, c ≤ Z.depth i x := by
-  classical
-  obtain rfl | p := eq_zero_or_pos c
-  · simp
-  have k : Z.Proper y i 1 _ := isProper_min p
-  have h' := proper_update (fun j _ => h j) k
-  refine (ae_eq_of_ae_le_of_lintegral_le (f := fun x => min (Z.depth i x) c) (g := fun _ => c) (.of_forall fun _ => min_le_right ..)
-    (ne_top_of_le_ne_top (by simp [ENNReal.mul_eq_top]) (lintegral_mono fun _ => min_le_right ..)) aemeasurable_const ?_).mono fun _ => min_eq_right_iff.1
-  have := reciprocity (fun j _ => h j) k (h i)
-  rw [update_eq_self] at this
-  refine le_trans ?_ ((lintegral_mono_ae (f := fun _ => n i * c) ?_).trans this.ge)
-  · rw [lintegral_const, lintegral_const, zeros_univ h, zeros_univ h', Finset.prod_update_of_mem (Finset.mem_univ i),
-      ← Finset.mul_prod_erase _ _ (Finset.mem_univ i), Finset.sdiff_singleton_eq_erase]
-    push_cast; apply le_of_eq; ring
-  · filter_upwards [ae_mem_space, ae_depth_eq (i := i) h' (by simp) p (by simp)] with x s e
-    simpa [e] using l x s
-
-theorem support_zeros (h : ∀ i, Z.Proper y i (n i) (ψ i)) : (Z.zeros y ψ).support ⊆ Z.space y := fun _ m =>
-  ⟨Measure.support_subset_of_isClosed (isClosed_singleton.preimage (Pt.continuous_comap Z.alg)) (ae_mem_space.mono fun _ s => s.1) m, fun i =>
-    let ⟨_, p, l⟩ := (h i).exists_le
-    (ENNReal.coe_pos.2 p).trans_le (Measure.support_subset_of_isClosed (isClosed_le continuous_const (Z.continuous_depth i)) (ae_le_depth h l) m)⟩
-
 theorem gauss_univ (p : ∀ i, 0 < s i) : Z.gauss y s univ = 1 := (zeros_univ fun i => isProper_min (p i)).trans (by simp)
 
 theorem ae_depth_gauss (p : ∀ i, 0 < s i) : ∀ᵐ x ∂Z.gauss y s, ∀ i, Z.depth i x = s i :=

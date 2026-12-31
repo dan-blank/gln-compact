@@ -115,9 +115,4 @@ theorem exists_extension' (F) [OpField F] [Consts K F] [HasPoints K F] (j : K �
       simpa [tail] using Volume.tail_const_le (S := V.image i) (e := j b) pos (Finset.forall_mem_image.2 fun s m t n => by
         rw [Finset.mem_singleton.1 n, ← same]; exact apart_map i (a s m _ (by simp)))
 
-theorem exists_extension (F) [OpField F] [Consts K F] [HasPoints K F] (j : K →ₒ K') : ∃ (G : Type) (_ : OpField G) (_ : Consts K' G) (i : F →ₒ G), HasPoints K' G ∧
-    (∀ a, i (emb K F a) = emb K' G (j a)) ∧ ∀ V : Set F, V.Finite → ∀ Λ > 0, excess K' Λ (i '' V) ∅ = excess K Λ V ∅ :=
-  have ⟨G, _, _, i, a, b, c, _⟩ := exists_extension' F j
-  ⟨G, _, _, i, a.1, b, c⟩
-
 end FormsAsCovers.Powers

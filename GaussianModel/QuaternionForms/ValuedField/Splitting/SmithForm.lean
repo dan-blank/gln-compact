@@ -71,25 +71,6 @@ variable (E) in
 theorem exists_within_apart [Nominal β] (l : s < s') (z : β) : ∃ a : E, Within s s' a ∧ a ⫫ z :=
   let ⟨a, h⟩ := exists_within E l; let ⟨g, k⟩ := exists_apart_copy a z; ⟨_, h.smul g, k⟩
 
-theorem exists_within_rank (a : E) (l : s < s') : ∃ b, Within s s' b ∧ ‖a - b‖ ≤ rks s a + (1 - rks s' a) := by
-  obtain ⟨b, h⟩ := exists_splits s a
-  obtain ⟨c, k, p, -⟩ := exists_splits_rest h s'
-  replace p : (a - a * b * a) * c = a * c := by simp [sub_mul, assoc₃ p]
-  have q := h.rks_rest s'
-  have vd := h.rest
-  generalize a - a * b * a = d at k p q vd
-  obtain ⟨u, w⟩ := exists_within E l
-  obtain ⟨x, vx, ex, xf, rx⟩ := exists_block (IsIdempotentElem.one_sub k.idem_left) (IsIdempotentElem.one_sub k.idem_right) (int_one_sub k.left)
-    (int_one_sub k.right) (by rw [rank_one_sub k.idem_left, rank_one_sub k.idem_right, k.rank_left, k.rank_right]) w.le
-    ((GaussianFoundations.Laurent.rank_le_one _).trans (w.rks_eq_one le_rfl).ge)
-  simp only [one_sub_mul, mul_one_sub, sub_eq_self] at ex xf
-  refine ⟨d * c * d + x, within_iff_rks.2 ⟨le_v_add (vd.trans (v_le_mul_left k.left d)) vx, ?_⟩, ?_⟩
-  · rw [rks_add_of_blocks k.left k.right _ ex _ xf, rx, rank_one_sub k.idem_left, k.rank_left, k.rks_first] <;> simp [← mul_assoc, assoc₃ k.quasi]
-  · have := rank_sylvester (a - (d * c * d + x)) c
-    rw [show (a - (d * c * d + x)) * c = 0 by linear_combination (norm := noncomm_ring) (x - d) * k.quasi - p - xf * c, k.rank, q,
-      max_eq_left l.le, norm_zero] at this
-    linarith
-
 namespace Valued.Basic
 
 theorem exists_chain (a : E) {P : ℝ → E → Prop} (ex : ∀ s, ∃ b, P s b) (quasi : ∀ s b, P s b → b * a * b = b)

@@ -22,9 +22,6 @@ def stepSum (u : Label E T) (a : β → E) (f : SimpleFunc T β) : E := ∑ y �
 namespace stepSum
 variable {f : SimpleFunc T β} {a b : β → E}
 
-theorem eq_sum {F : Finset β} (h : ∀ y, f y ∈ F) : stepSum u a f = ∑ y ∈ F, u (f ⁻¹' {y}) * a y :=
-  Finset.sum_subset (SimpleFunc.forall_mem_range.2 h) fun y _ n => by simp [(f.preimage_eq_empty_iff y).2 n]
-
 theorem map (g : β → β') (a : β' → E) : stepSum u a (f.map g) = stepSum u (a ∘ g) f := by
   classical
   rw [stepSum, SimpleFunc.range_map]
@@ -97,9 +94,6 @@ variable [MetricSpace T] {K : Set T}
 theorem hasBasis_finePartitions : (finePartitions K).HasBasis (0 < ·) fun δ => {f | ∀ y ∈ K, f y ∈ K ∧ dist (f y) y < δ} :=
   hasBasis_biInf_principal' (fun a p b q => ⟨min a b, lt_min p q, fun _ h y m => (h y m).imp_right (by simp +contextual), fun _ h y m => (h y m).imp_right (by simp)⟩) ⟨1, one_pos⟩
 
-theorem eventually_finePartitions {K : Set T} {p : SimpleFunc T T → Prop} :
-    (∀ᶠ f in finePartitions K, p f) ↔ ∃ δ > 0, ∀ f : SimpleFunc T T, (∀ y ∈ K, f y ∈ K ∧ dist (f y) y < δ) → p f := hasBasis_finePartitions.eventually_iff
-
 theorem eventually_fine (p : 0 < ε) : ∀ᶠ f in finePartitions K, ∀ y ∈ K, f y ∈ K ∧ dist (f y) y < ε := hasBasis_finePartitions.mem_of_mem p
 
 instance : (finePartitions K).IsCountablyGenerated :=
@@ -128,13 +122,6 @@ theorem neBot_finePartitions [Nonempty T] {K : Set T} (h : IsCompact K) : (fineP
 theorem integralInMeasure_eq_of_tendstoM (h : IsCompact u.law.support) (k : TendstoM (stepSum u a) (finePartitions u.law.support) c) : directIntegralInMeasure u a = c :=
   have := u.nonempty; have := neBot_finePartitions h
   TendstoM.unique (Classical.epsilon_spec (p := TendstoM (riemannSum u a) _) ⟨c, k⟩) k
-
-theorem integralInMeasure_congr (e : EqOn a b u.law.support) : directIntegralInMeasure u a = directIntegralInMeasure u b := by
-  have k : ∀ᶠ f in finePartitions u.law.support, riemannSum u a f = riemannSum u b f := (eventually_fine one_pos).mono fun f h =>
-    Finset.sum_congr rfl fun x _ => by obtain z | ⟨y, m, rfl⟩ := stepSum.null_or u f x; simp [z]; rw [e (h y m).1]
-  exact congrArg Classical.epsilon (funext fun c => propext ⟨(TendstoM.congr · k), (TendstoM.congr · (EventuallyEq.symm k))⟩)
-
-theorem integralInMeasure_const (h : IsCompact u.law.support) (c : E) : directIntegralInMeasure u (fun _ => c) = c := integralInMeasure_eq_of_tendstoM h (tendstoM_const.congr (by simp [stepSum.const]))
 
 theorem HasDirectIntegralInMeasure.add (h : HasDirectIntegralInMeasure u a) (k : HasDirectIntegralInMeasure u b) : HasDirectIntegralInMeasure u fun y => a y + b y :=
   ⟨h.1, h.2, h.cont.add k.cont, fun y m => (h.apart y m).add (k.apart y m)⟩
@@ -185,40 +172,6 @@ theorem HasDirectIntegralInMeasure.tendsto (h : HasDirectIntegralInMeasure u a) 
   exact stepSum.rks_le_const i fun y m => ⟨(h.apart _ (k y m).1).sub (h.apart _ (k' y m).1),
     l _ (k y m).1 (f.2 y) (k' y m).1 (by linarith [dist_triangle_right (f.1 y) (f.2 y) y, (k y m).2, (k' y m).2])⟩
 
-theorem HasDirectIntegralInMeasure.rks_sub_stepSum (h : HasDirectIntegralInMeasure u a) (i : ∀ V, C ≤ v (u V)) {f : SimpleFunc T β} {b : β → E}
-    (p : ∀ y ∈ u.law.support, b (f y) ⫫ u ∧ rks (s - C) (a y - b (f y)) ≤ ε) : rks s (directIntegralInMeasure u a - stepSum u b f) ≤ ε := by
-  have := h.neBot
-  refine le_of_forall_pos_le_add fun η q => le_of_tendsto ((h.tendsto.sub tendstoM_const).rks s) ?_
-  obtain ⟨δ, q, l⟩ := exists_uniform_rks h.cont h.1 (s - C) q
-  filter_upwards [eventually_fine q] with g k
-  rw [show riemannSum u a g = stepSum u a g from rfl, stepSum.sub]
-  refine stepSum.rks_le_const i fun y m => ⟨(h.apart _ (k y m).1).sub (p y m).1, ?_⟩
-  grw [SimpleFunc.pair_apply, ← sub_add_sub_cancel' (a y), rks_add_le, (p y m).2, l _ (k y m).1 y m (k y m).2]
-
-theorem HasDirectIntegralInMeasure.integralInMeasure_add (h : HasDirectIntegralInMeasure u a) (k : HasDirectIntegralInMeasure u b) : directIntegralInMeasure u (fun y => a y + b y) = directIntegralInMeasure u a + directIntegralInMeasure u b :=
-  integralInMeasure_eq_of_tendstoM h.1 ((h.tendsto.add k.tendsto).congr (by simp [riemannSum, stepSum, mul_add, Finset.sum_add_distrib]))
-
-theorem HasDirectIntegralInMeasure.integralInMeasure_sub (h : HasDirectIntegralInMeasure u a) (k : HasDirectIntegralInMeasure u b) : directIntegralInMeasure u (fun y => a y - b y) = directIntegralInMeasure u a - directIntegralInMeasure u b :=
-  integralInMeasure_eq_of_tendstoM h.1 ((h.tendsto.sub k.tendsto).congr (by simp [riemannSum, stepSum, mul_sub]))
-
-theorem HasDirectIntegralInMeasure.directIntegralInMeasure_mul (h : HasDirectIntegralInMeasure u a) (k : HasDirectIntegralInMeasure u b) : directIntegralInMeasure u (fun y => a y * b y) = directIntegralInMeasure u a * directIntegralInMeasure u b :=
-  integralInMeasure_eq_of_tendstoM h.1 ((h.tendsto.mul k.tendsto).congr ((eventually_fine one_pos).mono fun _ l => stepSum.mul fun y m => h.apart _ (l y m).1))
-
-theorem HasDirectIntegralInMeasure.integralInMeasure_smul (h : HasDirectIntegralInMeasure u a) (g : 𝔖) : directIntegralInMeasure (g • u) (fun y => g • a y) = g • directIntegralInMeasure u a :=
-  integralInMeasure_eq_of_tendstoM h.1 ((h.tendsto.smul g).congr (by simp [riemannSum, stepSum, Finset.smul_sum]))
-
-theorem HasDirectIntegralInMeasure.integralInMeasure_image (h : HasDirectIntegralInMeasure u a) (φ : E →ᵥ E') : directIntegralInMeasure (u.image φ.toOpHom) (fun y => φ (a y)) = φ (directIntegralInMeasure u a) :=
-  integralInMeasure_eq_of_tendstoM h.1 ((h.tendsto.map φ).congr (by simp [riemannSum, stepSum]))
-
-theorem HasDirectIntegralInMeasure.integralInMeasure_conjLabel (h : HasDirectIntegralInMeasure u a) (c : Eˣ) (k : ∀ y ∈ u.law.support, Commute (c : E) (a y)) :
-    directIntegralInMeasure (conjLabel c u) a = c * directIntegralInMeasure u a * ↑c⁻¹ := by
-  refine integralInMeasure_eq_of_tendstoM h.1 (((tendstoM_const.mul h.tendsto).mul tendstoM_const).congr ((eventually_fine one_pos).mono fun f l => ?_))
-  rw [riemannSum, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  obtain z | ⟨y, m, rfl⟩ := stepSum.null_or u f x
-  · simp [z]
-  · simp [mul_assoc, (k _ (l y m).1).units_inv_left.eq]
-
 theorem eventually_riemannSum_mem {A : Subring E} (p : ∀ V, u V ∈ A) (k : ∀ y ∈ u.law.support, a y ∈ A) :
     ∀ᶠ f in finePartitions u.law.support, riemannSum u a f ∈ A :=
   (eventually_fine one_pos).mono fun f l => sum_mem fun x _ => by
@@ -229,9 +182,6 @@ theorem HasDirectIntegralInMeasure.commute (h : HasDirectIntegralInMeasure u a) 
   have := h.neBot
   ((tendstoM_const.mul h.tendsto).congr ((eventually_riemannSum_mem (A := .centralizer {c}) (fun V _ e => e ▸ p V) fun y m _ e => e ▸ k y m).mono
     fun _ h => h c rfl)).unique (h.tendsto.mul tendstoM_const)
-
-theorem HasDirectIntegralInMeasure.commute_label (h : HasDirectIntegralInMeasure u a) (V) : Commute (u V) (directIntegralInMeasure u a) :=
-  h.commute (by simp) fun y m => (Label.apply_apart (h.apart y m).symm).commute
 
 theorem HasDirectIntegralInMeasure.lies (h : HasDirectIntegralInMeasure u a) (p : Lies S u) (k : ∀ y ∈ u.law.support, Lies S (a y)) : Lies S (directIntegralInMeasure u a) :=
   have := h.neBot; h.tendsto.lies (eventually_riemannSum_mem (A := lying E S) (Label.lies_iff.1 p) k)
@@ -248,27 +198,8 @@ theorem HasDirectIntegralInMeasure.rks_eq (h : HasDirectIntegralInMeasure u a) (
   tendsto_nhds_unique_of_eventuallyEq ((tendstoM_const.mul h.tendsto).rks s) (h.tendsto_integral ..)
     ((eventually_fine one_pos).mono fun _ l => stepSum.rks_eq i (fun y m => h.apart _ (l y m).1) m s)
 
-theorem HasDirectIntegralInMeasure.le_v (h : HasDirectIntegralInMeasure u a) (i : ∀ V, 0 ≤ v (u V)) (k : ∀ y ∈ V, y ∈ u.law.support → s ≤ v (a y)) : s ≤ v (u V * directIntegralInMeasure u a) := le_v_iff_rks.2 fun r l => by
-  by_cases m : MeasurableSet V
-  · rw [h.rks_eq i m]
-    exact setIntegral_eq_zero_of_ae_eq_zero (mem_of_superset Measure.support_mem_ae fun y p q => rks_eq_zero_of_le (k y q p) l)
-  · simp [u.junk m]
-
-theorem HasDirectIntegralInMeasure.poleAt_le (h : HasDirectIntegralInMeasure u a) (i : ∀ V, C ≤ v (u V)) (V) (s : ℝ) :
-    poleAt s (u V * directIntegralInMeasure u a) ≤ ∫⁻ y in V, poleAt (s - C) (a y) ∂u.law := by
-  have k := (h.aemeasurable (volume.restrict (Iio (s - C)))).mono_ac (.prod .rfl (Measure.absolutelyContinuous_restrict (s := V)))
-  simp only [poleAt]
-  rw [← lintegral_lintegral_swap k.ennreal_ofReal, ← (measurePreserving_add_right volume C).setLIntegral_comp_preimage_emb
-    (measurableEmbedding_addRight C), preimage_add_const_Iio]
-  refine lintegral_mono fun r => ?_
-  grw [h.rks_le i, ofReal_integral_eq_lintegral_ofReal (h.integrable _).restrict (.of_forall (by simp)), add_sub_cancel_right]
-
 theorem HasDirectIntegralInMeasure.rks_integralInMeasure (h : HasDirectIntegralInMeasure u a) (i : ∀ V, 0 ≤ v (u V)) (s : ℝ) : rks s (directIntegralInMeasure u a) = ∫ y, rks s (a y) ∂u.law := by
   simpa using h.rks_eq i .univ s
-
-theorem HasDirectIntegralInMeasure.poleAt_eq (h : HasDirectIntegralInMeasure u a) (i : ∀ V, 0 ≤ v (u V)) (s : ℝ) : poleAt s (directIntegralInMeasure u a) = ∫⁻ y, poleAt s (a y) ∂u.law := by
-  simp only [poleAt, h.rks_integralInMeasure i, fun r => ofReal_integral_eq_lintegral_ofReal (h.integrable r) (.of_forall (by simp))]
-  exact lintegral_lintegral_swap (h.aemeasurable _).ennreal_ofReal
 
 theorem HasDirectIntegralInMeasure.len_eq (h : HasDirectIntegralInMeasure u a) (i : ∀ V, 0 ≤ v (u V)) : len (directIntegralInMeasure u a) = ∫⁻ y, len (a y) ∂u.law := by
   refine (lintegral_congr fun r => ?_).trans (lintegral_lintegral_swap ((h.aemeasurable _).const_sub 1).ennreal_ofReal)

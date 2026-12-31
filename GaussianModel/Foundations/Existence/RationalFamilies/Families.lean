@@ -120,12 +120,5 @@ namespace FunctionField
 variable (K : FunctionField N 𝓕) [Functions 𝓕]
 
 theorem exists_image {f : X → Matrix ι κ N} (h : HasCoeffs 𝓕 f) : ∃ A, K.HasVal A fun x => image (f x) := K.exists_val h.isRational
-theorem val_span' {f : X → N} (h : HasCoeffs 𝓕 f) : K.HasVal (K.span f) fun x => im (f x) := K.val_ofVal (K.exists_val (.span h))
-theorem val_act' {f : X → N} (h : HasCoeffs 𝓕 f) (A) : K.HasVal (K.act f A) fun x => f x • K.val A x :=
-  K.val_ofVal (K.exists_val ((K.rational A).smul h))
-
-theorem val_graph {φ} (h : φ ∈ 𝓕) : K.HasVal (K.graph φ) fun x => image (fromRows (1 : Matrix Unit Unit N) (φ x • 1)) :=
-  K.val_ofVal (K.exists_image (by simp [hasCoeffs_matrix, HasCoeffs.const, HasCoeffs.single h]))
-
 end FunctionField
 end GaussianFoundations.Existence

@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.HallTheorem.Angles.Regular.Main
+import GaussianModel.FormsAsCovers.HallTheorem.Angles.Regular.ConditionPaths
 import GaussianModel.FormsAsCovers.HallTheorem.Angles.Regular.HilbertComplexes
 import GaussianModel.FormsAsCovers.HallTheorem.Angles.Regular.CentralChargePositivityMoment
 import GaussianModel.AllRanks.Complexes.StabilityConditions
@@ -146,35 +146,5 @@ theorem good_standard (s : Scale r) (v : 1 ≤ s.v) {L : ℚ} (L0 : 0 < L) : ∃
     rw [basis, σ.mass_scale]; grw [← K2, norm_sum_le, mul_assoc, mul_inv_cancel_left₀ N0.ne', Finset.sum_mul]
     exact Finset.sum_le_sum fun n _ => by rw [norm_smul, Real.norm_eq_abs]; grw [chi_le, st.norm_le]; linarith
   · rw [abs_mul, abs_of_pos L0, ← le_inv_mul_iff₀ L0, mul_one]; exact_mod_cast l
-
-theorem test_le_of_regular (s : Scale r) (v : 1 ≤ s.v) (N : ℕ) : ∃ C ≥ 0, ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B]
-    [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {𝔸 : Axes 𝒜 r} (_ : Divisible 𝔸) {R : Type} [Ring R] [Algebra ℚ R] [BigLength R]
-    {σ : Stability (𝔸.Mod R)},
-    Standard s σ → ∀ t : 𝔸.Mod R → ℝ, TriAdditive t → ∀ A ≥ 0, ∀ W ≥ 0, (∀ Y, |t Y| ≤ A * σ.mass Y + W * stray N Y) → ∀ X, |t X| ≤ C * A * σ.mass X := by
-  by_cases moment : 0 < ∑ n, (s.coef n).im * n.1; swap
-  · refine ⟨0, le_rfl, fun {_ _ _} _ _ _ _ _ {_} _ {_} _ _ _ _ _ _ _ t add _ _ _ _ _ X => ?_⟩
-    simp [add.zero (A := X) (FinPart.isZero_iff.2 (Large.isZero_iff.2 fun a j => let ⟨M, e, _⟩ := X.obj.exists_module j
-      by_contra fun n => moment (moment_pos s ⟨M.obj a, (e a ▸ cohomologyLength_ne_top₂ X.2 a j).lt_top⟩ (e a ▸ n))))]
-  have N0 := Shear.sum_re_coef_pos s; have C1 := s.one_le_C
-  obtain ⟨δ, δ0, e, e0, main⟩ := exists_regular r
-  obtain ⟨m, m0, near, far⟩ := ((eventually_gt_atTop 0).and ((Metric.tendsto_nhds.1 ((tendsto_scaled s).comp (tendsto_const_div_atTop_nhds_zero_nat (e : ℝ))) δ δ0).and
-    ((Finset.Icc (-N : ℤ) N).eventually_all.2 fun n _ => ((tendsto_arg (r := r) (s.point - n)).eventually_lt_const one_half_pos).and
-      ((tendsto_arg (r := r) (starRingEnd ℂ (1 + n - s.point))).eventually_lt_const one_half_pos)))).exists
-  obtain ⟨L, L0, eq⟩ : ∃ L > 0, L * e = m := ⟨m / e, by positivity, div_mul_cancel₀ _ e0.ne'⟩
-  rw [Function.comp, show (e / m : ℝ) = (L : ℝ)⁻¹ by rw [← Rat.cast_natCast, ← eq]; push_cast; field_simp] at near
-  obtain ⟨K, K0, good⟩ := good_standard s v L0
-  obtain ⟨C, C0, main⟩ := main _ near (admissible_scaled moment L0) K K0
-  refine ⟨C, C0, fun {_ _ _} _ _ _ _ _ {_} _ {𝔸} d R _ _ _ σ st t add A A0 W W0 bd X => ?_⟩
-  refine (main (d.setting R L0) (σ.scale _ (inv_pos.2 N0)) (good d st)
-    t add (A * ∑ n, (s.coef n).re) (by positivity) 2 (by linarith [pi_lt_four]) (fun _ => ?_) X).trans (by rw [σ.mass_scale]; exact le_of_eq (by field_simp))
-  refine ⟨W * (∑ n ∈ .Icc (-N : ℤ) N, (rowBound r (n - m) + rowBound r (n + m)) * s.C) * ∑ n, (s.coef n).re, by positivity, fun Y _ _ => (bd Y).trans ?_⟩
-  simp only [Stability.mass_comap, σ.mass_scale, ← mul_add, mul_assoc, mul_inv_cancel_left₀ N0.ne']
-  have c (a θ) : σ.Cuts θ _ _ _ := cuts_twist (d.setting R L0) (σ.scale _ (inv_pos.2 N0)) a θ Y
-  have deg : d.deg (L * e) = m • 𝔸.h := by rw [eq, ← d.one, ← map_nsmul, nsmul_one]
-  grw [stray_le (X := Y) st far ((c e _).of_iso (.refl _) (ObjectProperty.isoMk _ (eqToIso (by simp [deg]))) (.refl _))
-    ((c (-e) _).of_iso (.refl _) (ObjectProperty.isoMk _ (eqToIso (by simp [deg]))) (.refl _)), Finset.sum_mul]
-  refine add_le_add le_rfl (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun n _ => ?_) W0)
-  rw [mul_assoc, add_mul]; grw [st.norm_le, st.norm_le]; gcongr
-  exacts [le_add_of_nonneg_right (by simp), le_add_of_nonneg_left (by simp)]
 
 end FormsAsCovers.Hall.Angles.Regular

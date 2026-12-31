@@ -44,11 +44,6 @@ theorem localParabolicDegree_sub_sub_le :
   grw [sub_sub_sub_comm, BusemannPairing.sub_sub_le, (isConeEmbedding_const X).isometry.dist_eq,
     one_mul, mul_comm]
 
-theorem localParabolicDegree_sub_le_norm_mul_dist :
-    localParabolicDegree s z ξ - localParabolicDegree s z η ≤ ‖z‖ * dist ξ η := by
-  simpa only [localParabolicDegree_zero_left, sub_zero, EuclideanCone.norm_def] using
-    localParabolicDegree_sub_sub_le s z 0 ξ η
-
 variable {z z' ξ} in
 theorem inner_le_localParabolicDegree_sub (near : dist z' z ≤ ‖ξ‖)
     (gain : ‖ξ‖ ^ 2 ≤ localParabolicDegree s z' ξ - localParabolicDegree s z ξ) :

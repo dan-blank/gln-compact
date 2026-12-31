@@ -64,40 +64,6 @@ theorem ae_at (g : p ∈ P.good) : ∀ᵐ v ∂placesOver P.D p, P.At p v := by
 theorem _root_.FiniteCoverTheory.redLE_iff {X Y : L.Sub Unit} (n : 0 < a) : ReductionLE v a X Y ↔ excessUpToDepth X Y v a = 0 :=
   ⟨fun (h : _ = _) => by rw [SlidingFunctions.Curves.excTo_eq_locDist X Y v n.le, h]; ring, Crossings.redLE_of_excTo n⟩
 
-namespace At
-variable {P} (t : P.At p v) (o : IsOpenProfile φ) (o' : IsOpenProfile α)
-include t o o'
-
-theorem excTo_eq_zero (x : IsOpenProfile χ) (m : mass χ + mass (φ ⊔ α) < w) (k : ℕ)
-    (l : ∀ z, 0 < α (z * P.θ (p, v) ^ k) → α (z * P.θ (p, v) ^ k) + h / Z.exp z ≤ φ z) :
-    excessUpToDepth (P.K w (χ + φ)) (P.K w (χ + α)) v (h * Real.log p * P.D.ord p v) = 0 := by
-  have pos := mul_pos (Crossings.log_pos p) t.ord_pos
-  obtain z | n := le_or_gt h 0
-  · exact excessUpToDepth_of_nonpos _ _ _ (by nlinarith)
-  have m' : mass (φ ⊔ α) < w := by linarith [mass_nonneg x.profile]
-  have := (redLE_iff (by nlinarith)).1 (t.crossing k o o' (SlidingFunctions.Curves.masses o o' m').1 n l)
-  refine .trans (integral_congr_ae (.of_forall fun a => mul_left_cancel₀ ?_ (t.twist x o o' m m' a))) this
-  exact ((mass_nonneg (o.sup o').profile).trans_lt m').ne'
-
-theorem excAt_eq (m : mass (φ ⊔ α) < w) (s : ∀ (k : ℤ) z, 0 < φ z → α (z * P.θ (p, v) ^ k) = 0) (a) : w * excessAtDepth (P.K w φ) (P.K w α) v a = mass α := by
-  have n : 0 < w := mod_cast (mass_nonneg (o.sup o').profile).trans_lt m
-  have top : val v (P.K w φ) ⊔ val v (P.K w α) = ⊤ := t.toSharpAt.apart o o' m s
-  have : excessAtDepth (P.K w φ) (P.K w α) v a = 1 - rk (P.K w α) :=
-    ((excessAt_le_excess ..).trans (sub_le_sub_right (rk_le_one _) _)).antisymm (.trans (by simp [exc, top]) (excess_val_le_excessAt ..))
-  rw [this]; linarith [P.mul_rk_K n o'.profile (SlidingFunctions.Curves.masses o o' m).2.le]
-
-theorem excAt_eq_of_short (m : mass (φ ⊔ α) < w) (d : ∀ z, 0 < φ z → α z = 0) (s : ∀ z z', 0 < φ z → 0 < α z' → |Z.pos z - Z.pos z'| < Real.log p) (a) :
-    w * excessAtDepth (P.K w φ) (P.K w α) v a = mass α := by
-  refine t.excAt_eq o o' m (fun k z pos => le_antisymm (not_lt.1 fun q => ?_) (o'.nonneg _)) a
-  obtain rfl : k = 0 := by
-    have := s _ _ pos q
-    rw [Z.pos_mul, Z.pos_zpow, P.pos_θ, sub_add_cancel_left, abs_neg, abs_mul, abs_of_pos (Crossings.log_pos p),
-      mul_lt_iff_lt_one_left (Crossings.log_pos p)] at this
-    exact Int.abs_lt_one_iff.1 (mod_cast this)
-  simp [d z pos] at q
-
-end At
-
 theorem mul_excessAt_eq_mass_sub_crossTail (n : 0 < w) (o : IsProfile φ) (o' : IsProfile α) (m : mass (α ⊔ φ) ≤ w) (v a) :
     w * excessAtDepth (P.K w φ) (P.K w α) v a = mass α - P.c.crossTail α φ v a := P.width n ▸ Crossings.excAt_kernel (P.F w) o' o (P.le_width n m) v a
 

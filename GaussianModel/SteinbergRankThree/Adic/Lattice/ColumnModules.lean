@@ -72,9 +72,6 @@ theorem columns_le_cube' (h : c ∈ 𝕜) (z : c ≠ 0) : 𝕜.columns a ≤ �
 
 @[simp] theorem columns_zero : 𝕜.columns (0 : Matrix m n Cl) = ⊥ := bot_unique (columns_le.2 fun _ => rfl)
 
-theorem columns_fromCols (a : Matrix m n Cl) (b : Matrix m l Cl) : 𝕜.columns (fromCols a b) = 𝕜.columns a ⊔ 𝕜.columns b := by
-  rw [columns, columns, columns, ← Submodule.span_union, Sum.range_eq]; rfl
-
 theorem exists_add_of_columns_le {M'} (h : 𝕜.columns a ≤ M ⊔ M') : ∃ b b', 𝕜.columns b ≤ M ∧ 𝕜.columns b' ≤ M' ∧ b + b' = a := by
   choose b hb b' hb' e using fun w => Submodule.mem_sup.1 (columns_le.1 h w)
   exact ⟨(of b)ᵀ, (of b')ᵀ, columns_le.2 hb, columns_le.2 hb', Matrix.ext fun u v => congrFun (e v) u⟩

@@ -138,14 +138,6 @@ theorem degree_sheaf {w : R.M.Point} (o : R.Over w x) : (T c.1).degree y.up (mod
       ((i.mono (Set.subset_univ _)).flatOn_iff.2 (fibre one).1), Mod.euler_congr (Map.pullMap _ u) (i.pull _), (fibre one).2]
   rfl
 
-theorem chi_initial (L : Leads R c) (x : X.Point) : chi ((𝒦.chart c.2).pt y.base) x.sheaf = chi y.base ((T c.1).B.O.quot ((𝒦.chart c.2).initial x)) := by
-  obtain ⟨w, o⟩ := G.out.up x
-  have := L.degree_sheaf core o
-  rw [L.moduleKClass_initial o, Cone.degree_of (Cone.mem_core.1 core) .of_finite] at this
-  have e := Ideal.map_id ((𝒦.chart c.2).initial x)
-  exact (Int.cast_injective this).symm.trans ((Stack.like_pull_quot (T c.1).forget ((𝒦.chart c.2).initial x) ((𝒦.chart c.2).initial x) e.le
-    fun v _ m => ⟨1, v.ideal.one_notMem, Ideal.mul_mem_left _ _ (e.ge m)⟩).symm.apply_eq (Cone.isAdditive_chi _) (.of_finite (Set.subset_univ _))).symm
-
 variable [Fact (ringChar k).Prime]
 
 theorem moduleKClass_core {w : R.M.Point} (o : R.Over w ((𝒦.chart c.2).pt y.base)) : moduleKClass _ (L.map.pull w.sheaf) = KGroup.of _ y.up.sheaf := by

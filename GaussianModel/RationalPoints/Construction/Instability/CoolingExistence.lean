@@ -72,29 +72,6 @@ theorem IsClosedDegree.isGreatest_step [CompleteSpace α] (k : IsClosedDegree C 
   · simp only [tilt]; linarith [k.hn.le_h0 p m.1 m.2.1 m.2.2 (-u)]
   · have := n.2 _ m; simp only [tilt] at this; linarith
 
-theorem IsClosedDegree.exists_greatest_between [CompleteSpace α] (k : IsClosedDegree C d) (cont : Continuous f)
-    (super : ∀ a b, f a + f b ≤ f (a ⊔ b) + f (a ⊓ b)) (bdd : ∃ K, ∀ a, f a ≤ K) (p : HarderNarasimhanLattice.Pair C a b) :
-    ∃ y, IsGreatest (maximisers (fun x => C x ∧ a ≤ x ∧ x ≤ b) fun x => d x + f x) y := by
-  have := (k.add (f := (f · - f ⊥)) (by fun_prop) (fun a b => by linarith [super a b])
-    (let ⟨K, l⟩ := bdd; ⟨K - f ⊥, by simpa⟩) (sub_self _)).isGreatest_step p 0
-  simp only [maximisers, tilt_zero, ← add_sub_assoc, sub_le_sub_iff_right] at this
-  exact ⟨_, this⟩
-
-theorem IsClosedDegree.exists_greatest [CompleteSpace α] (k : IsClosedDegree C d) (cont : Continuous f)
-    (super : ∀ a b, f a + f b ≤ f (a ⊔ b) + f (a ⊓ b)) (bdd : ∃ K, ∀ a, f a ≤ K) : ∃ y, IsGreatest (maximisers C fun x => d x + f x) y := by
-  simpa using k.exists_greatest_between cont super bdd ⟨k.isLat.bot, k.isLat.top, le_top⟩
-
-theorem rk_inf_super (y a b : α) : rk (y ⊓ a) + rk (y ⊓ b) ≤ rk (y ⊓ (a ⊔ b)) + rk (y ⊓ (a ⊓ b)) := by
-  simpa using meanOn_add_le (le_refl (ind y)) a b
-
-theorem dist_submodular (y a b : α) : dist (a ⊔ b) y + dist (a ⊓ b) y ≤ dist a y + dist b y := by
-  simp only [dist_comm _ y, dist_eq_two_mul_excess y, excess_eq_rank_sub_rank_inf₂]; linarith [rk_inf_super y a b, rk_sup_add_inf a b]
-
-theorem IsClosedDegree.exists_greatest_dist [CompleteSpace α] (k : IsClosedDegree C d) (a : α) {t : ℝ} (p : 0 ≤ t) :
-    ∃ y, IsGreatest (maximisers C fun x => d x - t * dist x a) y :=
-  k.exists_greatest (f := fun x => -(t * dist x a)) (by fun_prop) (fun x y => by nlinarith [dist_submodular a x y])
-    ⟨0, fun _ => neg_nonpos.2 (by positivity)⟩
-
 theorem Bounded.eventually (k : Bounded C d a) : ∀ᶠ K in atTop, ∀ x, C x → d x ≤ d a + K * dist x a :=
   let ⟨K, p⟩ := k; (eventually_ge_atTop K).mono fun _ l x m => (p x m).trans (by gcongr)
 

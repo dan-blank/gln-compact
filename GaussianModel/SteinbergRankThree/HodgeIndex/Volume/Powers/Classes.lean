@@ -31,15 +31,6 @@ theorem Family.vol_le_cls {𝓢} {𝓕 : Family V 𝓢} {X : ℕ → Sys Ω} (x 
   simp only [Variety.cls_pow o, norm_smul, Real.norm_natCast, smul_dot, dot_smul] at f
   linear_combination (norm := (apply le_of_eq; field)) f o (by linear_combination (j : ℝ) * b) / (j : ℝ) ^ 2
 
-theorem Variety.eventually_pad_volume (e : 0 < ε) : ∀ᶠ η in atTop, ∀ᶠ p in V.pads η, (1 - ε) * η ^ 2 ≤ V.cls p.1 ⬝ V.cls p.1 := by
-  obtain ⟨B, b⟩ := V.exists_norm_cls_le
-  obtain ⟨C, c⟩ := V.pad_width
-  obtain ⟨j, j0, f⟩ := certified_pads (certified_cls (V := V) zero_le_one e (B * C))
-  filter_upwards [f, eventually_gt_atTop 0] with t f t0
-  filter_upwards [f, c t t0] with p f ⟨c, _⟩
-  simp only [cls_pow (.of_width c), norm_smul, Real.norm_natCast, smul_dot, dot_smul] at f
-  linear_combination (norm := (apply le_of_eq; field)) f (by linear_combination (j : ℝ) * b _ _ c) / (j : ℝ) ^ 2
-
 theorem Variety.IsSharp.pad_volume (sharp : V.IsSharp) {η : ℝ} (n : 0 < η) (e : 0 < ε) :
     ∀ᶠ p in V.pads η, (1 - ε) * η ^ 2 ≤ V.cls p.1 ⬝ V.cls p.1 := by
   obtain ⟨B, b⟩ := V.exists_norm_cls_le

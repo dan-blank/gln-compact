@@ -164,8 +164,4 @@ theorem exists_fixes_sl {x : CM.Special} (h : x.Splits c.𝔭) (o) : ∃ s : Spe
 
 theorem hasDirection_of_splits {x : CM.Special} (h : x.Splits c.𝔭) : c.HasDirection := let ⟨_, _, f⟩ := exists_fixes h; ⟨_, _, f.directs⟩
 
-omit [SteinbergRankThree.Datum] in
-theorem eventually_hasDirection : ∃ N, ∀ [SteinbergRankThree.Datum], N < ℓ → ∀ c : Choice, c.HasDirection := CM.exists_splits.imp fun N h _ l c =>
-  let ⟨_, h⟩ := h {c.𝔭.place} (by simpa [CM.pnorm_place] using ⟨Fact.out, l⟩); hasDirection_of_splits (h _ _ (by simp))
-
 end SteinbergForms.Local.Choice

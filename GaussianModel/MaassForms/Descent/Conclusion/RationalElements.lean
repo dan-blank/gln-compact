@@ -35,8 +35,6 @@ def rationalField : SubField Ω :=
     perm_mem := fun s _ a => ⟨v.field.perm_mem s a.1, fun ε p => (a.2 ε p).mono fun g ⟨X, m, d⟩ =>
       ⟨_, k.perm_mem s m, by rwa [(v.val _).map_perm s a.1, Emb.dist_eq]⟩⟩ }
 
-theorem rationalField_iff : rationalField v k x A ↔ v.field A ∧ ∀ ε > 0, ∀ᶠ g in farAt G x, ∃ X, k X ∧ dist (v.val (g • x) A) X ≤ ε := .rfl
-
 variable {v}
 
 theorem Reads.rationalField {k₀ : Lin} [Tensor k₀] [Complete k₀] {j : SitedFieldEmbedding k₀ Ω} {b} (h : Reads v j x A b) : rationalField v j.range x A :=

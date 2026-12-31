@@ -72,9 +72,6 @@ theorem Lifts.twist {ε} (h : Lifts σ y a c L) (p : 0 ≤ K) (r : σ.Raises σ.
   rw [Category.assoc, ← map_swap, ← map_mulBy, ← e]
   simp only [Functor.map_comp, Category.assoc]
 
-theorem Lifts.of_iso (h : Lifts σ y a c L) (e : L ≅ Y) : Lifts σ y a c Y :=
-  let ⟨L', X, C, i, p, w, q, t, t', k, r⟩ := h; ⟨L', X, C, i, p ≫ e.hom, e.inv ≫ w, q, t.comp_iso _, t'.iso_comp _, by simpa using k, r⟩
-
 theorem exists_pullback {L' N : 𝔸.Mod R} {i : L' ⟶ X} {p : X ⟶ L} (t : IsTri i p) (f : N ⟶ L) :
     ∃ (P : 𝔸.Mod R) (j : L' ⟶ P) (u : P ⟶ N) (x : P ⟶ X), IsTri j u ∧ j ≫ x = i ∧ u ≫ f = x ≫ p := by
   obtain ⟨d, t⟩ := t

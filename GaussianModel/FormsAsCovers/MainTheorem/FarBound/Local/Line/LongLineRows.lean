@@ -21,11 +21,6 @@ section
 variable {G B S R ι : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ} {𝔸 : Axes 𝒜 r}
   [Ring R] [BigLength R] {M M' : GrMod 𝒜 (Spaces R)} {E : 𝔸.Mod R} {k a b : G} {η : ℝ}
 
-theorem isoError_near (u : M ⟶ M') (a b x) : |isoError (M.act a b x) - isoError (M'.act a b x)| ≤ isoError (u.app a) + isoError (u.app b) := by
-  simp only [abs_le, isoError_eq]
-  constructor <;> linarith [congrArg rank (u.comm a b x), rank_sylvester (M.act a b x) (u.app b), rank_sylvester (u.app a) (M'.act a b x),
-    rank_comp_le_left (M.act a b x) (u.app b), rank_comp_le_right (u.app a) (M'.act a b x), rank_le_src (u.app a), rank_le_tgt (u.app a), rank_le_src (u.app b), rank_le_tgt (u.app b)]
-
 theorem isoError_le_outer {U V W Z : Spaces R} (f : U ⟶ V) (g : V ⟶ W) (h : W ⟶ Z) : isoError g ≤ isoError (f ≫ g) + isoError (g ≫ h) := by
   simp only [isoError_eq]; linarith [rank_comp_le_right f g, rank_comp_le_left g h, rank_le_src (f ≫ g), rank_le_tgt (g ≫ h)]
 
@@ -36,10 +31,6 @@ theorem IsNear.row_le (d : Dom A k a) : len ((coh 0 E).obj a) + irreg E a ≤ le
   obtain ⟨Z, u, v, l⟩ := n
   have := l a d
   rw [isoError_eq, isoError_eq] at this; linarith [rank_le_src (v.app a), rank_le_tgt (u.app a)]
-
-theorem IsNear.act_le (p : Dom A k a) (q : Dom A k b) (x) : isoError ((coh 0 E).act a b x) ≤ isoError (M.act a b x) + 2 * η := by
-  obtain ⟨Z, u, v, l⟩ := n
-  linarith [l a p, l b q, le_of_abs_le (isoError_near u a b x), neg_le_of_abs_le (isoError_near v a b x), Frame.irreg_nonneg E a, Frame.irreg_nonneg E b]
 
 theorem IsNear.copy {U : Ultrafilter ι} (L : Power R U) : IsNear (M.map L.J) (L.copy E) k η A := by
   obtain ⟨Z, u, v, l⟩ := n

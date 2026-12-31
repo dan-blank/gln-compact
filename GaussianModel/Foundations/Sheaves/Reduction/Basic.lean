@@ -98,9 +98,6 @@ def redNeutral (V : L.Div) : PartialRankEmbedding (Neutral (L := L)) (Red V) :=
 
 @[simp] theorem redNeutral_apply : redNeutral V X = red V X := rfl
 
-theorem dist_red (h : Neutral X) (h' : Neutral X') : dist (red V X) (red V X') = dist X X' := (redNeutral V).dist_eq h h'
-theorem distAt_neutral (p : PosDiv V) (h : Neutral X) (h' : Neutral X') : distAt V X X' = dist X X' := by rw [distAt_eq p, dist_red h h']
-
 theorem red_comap_of_le (l : Y ≤ map f ⊤) : red V (Y.comap f) = (red V Y).comap f := by
   simpa using (Neutral.keeps Neutral.top V f).inf_comap l
 
@@ -117,9 +114,6 @@ theorem distAt_relImage (p : PosDiv V) (n : Neutral R) (h : X ∈ Set.Icc (R.com
 theorem distAt_comap (p : PosDiv V) (l : Y ≤ map f ⊤) (l' : Y' ≤ map f ⊤) : distAt V (Y.comap f) (Y'.comap f) = distAt V Y Y' := by
   simpa using distAt_relImage (R := (relOfMat f).relSymm) (X := Y) (X' := Y') p (Neutral.relSymm Neutral.relOfMat)
     (by simpa [← relPreimage_bot, ← relPreimage_top]) (by simpa [← relPreimage_bot, ← relPreimage_top])
-
-theorem distAt_map (p : PosDiv V) (l : ker f ≤ X) (l' : ker f ≤ X') : distAt V (X.map f) (X'.map f) = distAt V X X' := by
-  rw [← distAt_comap p (map_mono f le_top) (map_mono f le_top), comap_map, comap_map, sup_eq_left.2 l, sup_eq_left.2 l']
 
 theorem rk_inf_pow_red {Z : (Red V).Sub ι} (h : RedOn V S Z) (h' : On Sᶜ Q) : rk (Z ⊓ (red V Q).pow ι) = rk Z * rk Q := by
   rw [← tens_unit, rk_reindex, rk_tens_red h h']

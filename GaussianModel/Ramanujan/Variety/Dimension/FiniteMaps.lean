@@ -55,9 +55,6 @@ theorem Map.affine_of_polarises (hh : X.Generated h) (p : Y.Polarises (f.deg h))
   ⟨Ideal.map_le_iff_le_comap.2 <| (generated_iff.1 hh).trans <| (Y.irr.radical_isRadical.comap _).radical_le_iff.2 <|
     Ideal.span_le.2 fun _ m => p.mem_radical (f.map_mem m)⟩
 
-theorem Map.finite_of_ample (hh : X.Ample h) (p : Y.Ample (f.deg h)) : f.Finite :=
-  ⟨fun y g => ((hh (f.pt y) 0).and (p y g)).exists.elim fun n c => ⟨n • h, by simpa using c⟩⟩
-
 theorem Ample.comap_finite [f.Finite] (hh : X.Ample h) : Y.Ample (f.deg h) := fun y g => by
   obtain ⟨a, -, ha⟩ := Map.Finite.out (f := f) y g
   exact (hh (f.pt y) (-a)).mono fun n hb => by simpa [add_assoc] using add_mem ha (f.mem_cone hb)
@@ -161,12 +158,6 @@ variable {k : Type} [Field k] {X Y : Variety k} [X.Projective] [Y.Projective] (f
   exact n (e ▸ (f.mem_pt ha).2 m)
 
 theorem Map.eq_of_pt_eq [f.Finite] (l : y ≤ z) (e : f.pt z = f.pt y) : z = y := f.dim_pt_eq_iff.1 (f.dim_pt y) z l e
-
-theorem Map.finite_fibre [f.Finite] (x : X.Point) : (f.pt ⁻¹' {x}).Finite :=
-  (finite_top_dim ((isClosed_Ici (a := x)).preimage f.continuous_pt) fun y l => (f.dim_pt y).ge.trans (Point.dim_anti l)).subset
-    fun y (e : f.pt y = x) => ⟨e.ge, by rw [← e, f.dim_pt]⟩
-
-theorem Map.dim_le_of_finite [f.Finite] : Y.dim ≤ X.dim := dim_le_iff.2 fun y => (f.dim_pt y).ge.trans (Point.dim_le _)
 
 theorem Map.surjective_of_finite [f.Finite] [X.Integral] [Nonempty Y.Point] (h : X.dim ≤ Y.dim) : Surjective f.pt :=
   have ⟨y, e⟩ := Y.exists_dim_eq

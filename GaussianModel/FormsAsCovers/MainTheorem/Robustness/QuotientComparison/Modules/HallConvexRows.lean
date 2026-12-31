@@ -86,16 +86,4 @@ theorem HasModulus.times {H'} (T : PolarisedCircleProduct Y H H') {p : Deg H'} (
   · nlinarith [mul_le_mul_of_nonneg_left y u.1, mul_le_mul_of_nonneg_right w d0, u.2]
   · nlinarith [mul_nonneg m.1.le d0, u'.2]
 
-theorem tame_of_modulus (big : X.IsBig H) (space : ∀ b, IsLat Y.C (M.obj b)) (am : Transport.IsAmple (Y.all.rich H) p) (h : ∀ K, ∃ ω, Tendsto ω (𝓝[>] 0) (𝓝 0) ∧ HasModulus M p K ω)
-    (o : ∀ a, Cvx a → IsOver M a) (g : Transport.IsAmple (Y.all.rich H) a) : tame M a = ⊤ := tame_eq_top big space fun ε z => by
-  obtain ⟨θ, y, k⟩ := exists_narrow am h g (div_pos z four_pos)
-  obtain ⟨g', k, l⟩ := k (-θ) ⟨le_rfl, by linarith⟩ θ ⟨y, le_rfl⟩
-  rw [show a + -θ • 𝐡 = a - θ • 𝐡 by module] at g' k l
-  obtain ⟨δ, δ0, lt⟩ := exists_pos_mul_lt (div_pos z four_pos) (2 * dim M (a - θ • 𝐡))
-  refine ⟨δ, δ0, θ, y, fun s m r => ?_⟩
-  have low := o _ (Weak.isConvex_of_ample g')
-  have := k.le low (Cvx.polar.smul y.le) m
-  rw [sub_add_cancel] at this l
-  rw [loss_eq low.finite (o a g.nef).finite]; nlinarith [dim_nonneg (M := M) (a := a - θ • 𝐡)]
-
 end FormsAsCovers.Summit.Robustness.Link

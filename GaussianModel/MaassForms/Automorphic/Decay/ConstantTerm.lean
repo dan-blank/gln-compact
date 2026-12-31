@@ -123,12 +123,6 @@ end
 
 variable {γ : G ℓ}
 
-theorem exists_period (h : Smooth φ) (g : G ℓ) (m : γ ∈ Γ ℓ) :
-    ∃ T : ℕ, 0 < T ∧ ∀ v, Periodic (fun x : ℝ => value φ v (g * real (upper x) * γ : G ℓ)) T := by
-  obtain ⟨γ, rfl⟩ := m
-  obtain ⟨T, z, p⟩ := horo_periodic h (isCompact_singleton (x := g)) γ
-  exact ⟨T, z, by simpa [horo] using p g rfl 1⟩
-
 theorem constant_eq_zero (h : Smooth φ) (v) (g : G ℓ) (m : γ ∈ Γ ℓ) {T : ℝ}
     (p : Periodic (fun x : ℝ => value φ v (g * real (upper x) * γ : G ℓ)) T) :
     ∫ x in 0..T, value φ v (g * real (upper x) * γ : G ℓ) = 0 := by

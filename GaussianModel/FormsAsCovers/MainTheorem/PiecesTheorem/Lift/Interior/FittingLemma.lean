@@ -109,9 +109,6 @@ theorem bar_ker (l : a ≤ b) : bar (S.ker σ) a b = reach M a (b + σ.e) σ.s :
   rw [Split.bar_eq, ← _root_.mul_one σ.s, ← show S.app one.s a b = Split.equation M a b from LinearMap.ext (S.central 1 one.mem), ← S.ker_mul (σ := one) (add_sub_cancel ..)]
   exact S.row_ker (σ := σ * one) (by simp only [Sect.e_mul, one]; abel)
 
-theorem row_mul_le (h : a + σ.e = b) : row (S.ker (τ * ρ * σ)) a ≤ row (S.ker ρ) b := by
-  rw [row, S.ker_mul h, ex_range]; exact ENNReal.toReal_mono (Rk_row_ne_top (‹HasLengths M› b).1 _ _) (Rk.mono le_top (GradedSubmodules.le_iff.1 S.ker_le b))
-
 theorem parted (comm : Commute ρ σ) (h : a + σ.e = b) (p : row (S.ker (ρ * σ)) a ≤ row (S.ker (ρ * σ * σ)) a + δ) (q : row (S.ker (ρ * σ)) b ≤ row (S.ker (ρ * σ * σ)) a + δ) :
     Parted (S.ker ρ) (S.ker (ρ * σ)) (S.rest ρ σ) b δ := by
   have le := GradedSubmodules.le_iff.1 (comm.eq ▸ S.ker_le : S.ker ρ ≤ S.ker (ρ * σ)) b

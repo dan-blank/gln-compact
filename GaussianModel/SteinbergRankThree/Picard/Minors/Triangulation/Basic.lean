@@ -29,8 +29,6 @@ namespace Pos
 
 theorem nonneg (x : Pos) (u) : 0 ≤ x u := by obtain ⟨z, rfl⟩ := pos_surjective x; exact hat_nonneg ..
 
-theorem le_one (x : Pos) (u) : x u ≤ 1 := by obtain ⟨z, rfl⟩ := pos_surjective x; exact hat_le_one ..
-
 theorem pos_iff {x : Pos} {u} : 0 < x u ↔ x u ≠ 0 := (x.nonneg u).lt_iff_ne'
 
 theorem isSimplex (x : Pos) : IsSimplex (support x) := by
@@ -109,11 +107,6 @@ theorem log_mem_affines (i : ι) (a) : (fun z : Pt ι => (z i).log a) ∈ affine
   rcases eq_or_ne a 0 with rfl | n
   · convert (affines ι).zero_mem; simp [Pos.log]
   · exact Submodule.subset_span ⟨i, a, n, rfl⟩
-
-theorem const_mem_affines [Nonempty ι] (c : ℝ) : (fun _ => c) ∈ affines ι := by
-  convert (affines ι).smul_mem (-c) (log_mem_affines (Classical.arbitrary ι) ((ℓ : ℚ_[ℓ]) • Pi.single 2 1)) with x
-  obtain ⟨z, e⟩ := pos_surjective (x (Classical.arbitrary ι))
-  simp [← e, norm_smul]
 
 theorem smul_mem_affines (h : f ∈ affines ι) (γ : ι → Γ) : (fun z => f (γ • z)) ∈ affines ι := by
   refine (Submodule.span_le (p := (affines ι).comap (.funLeft ℝ ℝ (γ • ·)))).2 ?_ h

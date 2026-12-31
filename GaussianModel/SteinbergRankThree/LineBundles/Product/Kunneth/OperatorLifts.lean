@@ -91,10 +91,6 @@ theorem tens (k : h.Lifts Φ Φ₁) (o : IsOff L₁.allSites t) (u : L₂.only u
 
 theorem isOff (k : h.Lifts Φ Φ₁) (o : IsOff L₂.allSites s) : IsOff L₂.allSites (Φ₁ s) := k.1.sites h.disjoint.subset_compl_right o
 
-theorem tens_snd (k : h.symm.Lifts Φ Φ₂) (o : IsOff L₁.allSites t) (u : L₁.only univ s = s) : Φ (h.tens t s) = h.tens (Φ₂ t) s := h.symm.ext fun y => by
-  rw [k.2 fun z => by rw [h.tens_apply o, ((avoids_self (o _)).commute_cut _).left_comm, ← only_apply, u], h.symm_slice_tens o,
-    h.symm_slice_tens (k.isOff o), map_smul]
-
 end Lifts
 
 theorem lifts_app {A A₁} (o : IsOper A) (o₁ : IsOper A₁)
@@ -102,11 +98,6 @@ theorem lifts_app {A A₁} (o : IsOper A) (o₁ : IsOper A₁)
   ⟨.app o₁, fun _ _ => h.slice_app o o₁ k ..⟩
 
 theorem lifts_mul {f} (m : IsMult f) : h.Lifts (L.mul fun i z => f i (e.leaf.fst z)) (L₁.mul f) := ⟨.app m.isOper, fun _ _ => h.slice_mul m ..⟩
-
-theorem lifts_times {f} (m : IsNearMult f) : h.Lifts (L.times fun i z => f i (e.leaf.fst z)) (L₁.times f) := by
-  obtain ⟨g, m, n⟩ := m
-  rw [times_eq m n, times_eq (m.comp e.leaf.isFn_fst) fun R t => (n R t).mono fun _ n _ m => n _ (e.leaf.mem_region.1 m).1]
-  exact h.lifts_mul m
 
 theorem lifts_only {Z} (m : MeasurableSet Z) : h.Lifts (L.only (e.base.fst ⁻¹' Z)) (L₁.only Z) :=
   ⟨.only Z, fun u _ => Fun.ext fun _ => by simp [only_apply, h.cut_fst m, mul_assoc, u]⟩

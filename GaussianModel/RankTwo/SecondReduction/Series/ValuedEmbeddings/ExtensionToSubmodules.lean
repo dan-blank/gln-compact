@@ -142,8 +142,6 @@ def mods : Class (Data.lin K) := ⟨fun M => SameBallImagePresentation (.id P) M
 
 theorem submoduleClass_mono (l : P ≤ Q) : P.mods ≤ Q.mods := fun _ _ _ ⟨_, _, t, R, r, e⟩ => ⟨_, inferInstance, t, R, l r, e⟩
 
-theorem span_mem_of_submoduleClass : P.mods M → P (ValuedField.span M) := fun ⟨_, _, _, _, r, e, _⟩ => by simp [← e, ballImage]; exact P.relImage r P.top
-
 theorem modules_move_of_perm_invariant {g} (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → P (perm g X)) : P.mods M → P.mods (move g M) :=
   fun ⟨_, _, t, _, r, e, _⟩ => ⟨_, inferInstance, t, _, h r, by simp [← e, ballImage]⟩
 
@@ -179,10 +177,6 @@ theorem sameBallImagePresentation_mod (m : P.mods M) : SameBallImagePresentation
 theorem sameBallImagePresentation_symm_mod (m : P.mods M) : SameBallImagePresentation σ.symm (h.mod M) M :=
   have ⟨_, _, t, _, r, e, e'⟩ := h.sameBallImagePresentation_mod m; ⟨_, inferInstance, t, _, σ.range_self r, e', by rwa [σ.symm_apply_apply r]⟩
 
-theorem mod_mem (m : P.mods M) : σ.range.mods (h.mod M) := (Class.exists_sameBallImagePresentation_iff σ.symm).1 ⟨_, h.sameBallImagePresentation_symm_mod m⟩
-
-theorem symm_mod (m : P.mods M) : h.symm.mod (h.mod M) = M := h.symm.mod_eq (h.sameBallImagePresentation_symm_mod m)
-
 @[simp] theorem mod_le_iff (m : P.mods M) (n : P.mods N) : h.mod M ≤ h.mod N ↔ M ≤ N :=
   ⟨(h.sameBallImagePresentation_symm_mod m).mono (h.sameBallImagePresentation_symm_mod n) h.symm, (h.sameBallImagePresentation_mod m).mono (h.sameBallImagePresentation_mod n) h⟩
 
@@ -192,13 +186,6 @@ theorem symm_mod (m : P.mods M) : h.symm.mod (h.mod M) = M := h.symm.mod_eq (h.s
   exists_congr fun t => by rw [← h.mod_twist t m, h.mod_le_iff (Class.submoduleClass_twist t m) n]
 
 theorem len_mod (m : P.mods M) (n : P.mods N) (w : M ≲ N := by within) : len (h.mod M) (h.mod N) = len M N := (h.sameBallImagePresentation_mod m).len_eq (h.sameBallImagePresentation_mod n) h w
-
-theorem mod_congr {τ : PartialRankEmbedding Q K'} (k : τ.IsValued) (e : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → Q X ∧ τ X = σ X) (m : P.mods M) : k.mod M = h.mod M :=
-  have ⟨_, _, t, _, r, a⟩ := h.sameBallImagePresentation_mod m; k.mod_eq ⟨_, inferInstance, t, _, (e r).1, (e r).2 ▸ a⟩
-
-theorem comp_mod {K'' : Lin} [Tensor K''] [ValuedField K''] {P' : Class K'} {τ : PartialRankEmbedding P' K''} (k : τ.IsValued) (l) (m : P.mods M) :
-    (h.comp k l).mod M = k.mod (h.mod M) :=
-  have ⟨_, _, t, _, r, a⟩ := h.sameBallImagePresentation_mod m; (h.comp k l).mod_eq ⟨_, inferInstance, t, _, r, a.1, (k.mod_eq ⟨_, inferInstance, t, _, l r, a.2, rfl⟩).symm⟩
 
 theorem mod_move_of {g} (e : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → P (perm g X) ∧ σ (perm g X) = perm g (σ X)) (m : P.mods M) :
     h.mod (move g M) = move g (h.mod M) :=

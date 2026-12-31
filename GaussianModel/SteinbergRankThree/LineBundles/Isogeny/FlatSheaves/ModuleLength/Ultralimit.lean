@@ -40,7 +40,5 @@ include h
 
 theorem lim_graphC : (Λ.lim fun i => graphC (L i) A) = graphC K A := by simp [graphC, matGraph, relComp, relSymm, relOfMat, h _]
 
-theorem lim_mapC (X : ∀ i, (L i).Sub ι) : (Λ.lim fun i => mapC A (X i)) = mapC A (Λ.lim X) := by simp [← relImage_graphC, relImage, h.lim_graphC]
-
 theorem lim_comapC (X : ∀ i, (L i).Sub κ) : (Λ.lim fun i => comapC A (X i)) = comapC A (Λ.lim X) := by
   simp [← relPreimage_graphC, relPreimage, relImage, relSymm, h.lim_graphC]

@@ -30,13 +30,6 @@ def IsStableUnderFixedScalars (Q : Inner 𝕏.self H A) (U : Submodule (s.O.𝕋
 
 variable {s m} {Q : Inner 𝕏.self H A} {U V : Submodule (s.O.𝕋 m).base.Cᵐᵒᵖ ((total (s.leaf m)).obj a)}
 
-theorem IsStableUnderFixedScalars.bot : s.IsStableUnderFixedScalars (a := a) m Q ⊥ := by rw [IsStableUnderFixedScalars, Submodule.map_bot]; exact .bot
-
-theorem IsStableUnderFixedScalars.sup (x : s.IsStableUnderFixedScalars m Q U) (y : s.IsStableUnderFixedScalars m Q V) : s.IsStableUnderFixedScalars m Q (U ⊔ V) := by rw [IsStableUnderFixedScalars, Submodule.map_sup]; exact .sup x y
-
-theorem IsStableUnderFixedScalars.iSup {J : Type} [Fintype J] {U : J → _} (x : ∀ j, s.IsStableUnderFixedScalars (a := a) m Q (U j)) : s.IsStableUnderFixedScalars m Q (⨆ j, U j) :=
-  Finset.sup_univ_eq_iSup U ▸ Finset.sup_induction .bot (fun _ x _ => x.sup) fun j _ => x j
-
 section
 variable (site : ∀ l, (s.term l).Q.site = Q.site)
 include site

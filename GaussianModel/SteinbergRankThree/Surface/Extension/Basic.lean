@@ -61,12 +61,6 @@ theorem block_eq {T : ι → Frame Ω G P} (m : ∀ i, T i ∈ S.frames) (ψ x) 
 
 theorem ground_mono (l : F.GroundLe F') : (e.ground F).GroundLe (e.ground F') := ⟨(SubField.gc _).monotone_l l.const, Set.image_mono l.frames⟩
 
-theorem adjoin_ground (F : S.Ground) (x) : (e.ground F).adjoin (e.pt x) = (F.adjoin x).image e.emb :=
-  le_antisymm ((Ground.adjoin_le _).2 ⟨(SubField.gc _).monotone_l (F.const_le_adjoin x),
-      fun _ ⟨_, m, r⟩ ψ => r ▸ ⟨_, F.adjoin_K m x ψ, (e.K_eq (F.subset m) ..).symm⟩⟩) <|
-    (SubField.gc _).l_le <| F.adjoin_le.2 ⟨(SubField.gc _).le_u ((e.ground F).const_le_adjoin _), fun T m ψ =>
-      SubField.preimage_apply.2 (e.K_eq (F.subset m) x ψ ▸ (e.ground F).adjoin_K ⟨T, m, rfl⟩ _ _)⟩
-
 theorem rational_iff : (e.ground F).Rational (e.pt x) ↔ F.Rational x := by
   simp +contextual [Ground.Rational, fun T (m : T ∈ F.frames) => e.K_eq (F.subset m)]
 
@@ -123,13 +117,5 @@ theorem generic_iff : (e.ground F).Generic (e.pt x) ↔ F.Generic x := by
   · simpa [e.block_eq fun i => F.subset (m i)] using h ι T ψ X m c
 
 @[simps toGround pt] def var (v : S.Var) : S'.Var := ⟨e.ground v.toGround, e.pt v.pt, e.generic_iff.2 v.generic⟩
-
-theorem field_var (v : S.Var) : (e.var v).field = v.field.image e.emb := e.adjoin_ground ..
-
-theorem fieldAt_var (v : S.Var) (U : Level G) : (e.var v).fieldAt U = (v.fieldAt U).image e.emb :=
-  le_antisymm ((Var.fieldAt_le _).2 ⟨(SubField.gc _).monotone_l (v.const_le_fieldAt U),
-      fun _ ⟨_, m, r⟩ _ f => r ▸ ⟨_, v.fieldAt_K m f, (e.K_eq (v.subset m) ..).symm⟩⟩) <|
-    (SubField.gc _).l_le <| v.fieldAt_le.2 ⟨(SubField.gc _).le_u ((e.var v).const_le_fieldAt _), fun T m ψ f =>
-      SubField.preimage_apply.2 (e.K_eq (v.subset m) v.pt ψ ▸ (e.var v).fieldAt_K ⟨T, m, rfl⟩ f)⟩
 
 end SteinbergRankThree.Surface.Ext

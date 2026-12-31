@@ -102,8 +102,6 @@ theorem image_ofFibre : image (T.actHom f.ofFibre) n S = kernel (T.actHom f) n S
 theorem actHom_comp_app {M : Type} [AddCommGroup M] (x : A.ι × T.κ → M) :
     (T.actHom (g.comp f)).mat.app x = (T.actHom g).mat.app ((T.actHom f).mat.app x) := by simp [actHom]
 
-theorem sub_act_map (φ : GaussianFoundations.Hom Ω Ω') (E : Cx Ω (Finset I)) : ((T.map φ).act (E.map φ)).sub n S = φ ((T.act E).sub n S) := by simp
-
 theorem act_mem {P : Class Ω} (t : P T.sub) (e : ∀ n, ∀ R ⊆ T.coins, P (E.sub n (S \ T.coins ∪ R))) (n) : P ((T.act E).sub n S) :=
   P.inf (P.right t) (P.inter fun a => P.comap (e _ _ (T.corner_subset a)))
 

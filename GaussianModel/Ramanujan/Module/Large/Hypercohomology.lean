@@ -186,7 +186,6 @@ theorem saturated_three {M} {f : Q.obj K ⟶ Q.obj L} {g : _ ⟶ Q.obj M} (t : I
   exact ⟨isIso₁_of_isIso₂₃ φ u v, isIso₂_of_isIso₁₃ φ u v, isIso₃_of_isIso₁₂ φ u v⟩
 
 theorem saturated₁ (e : S.ShortExact) (h : 𝔸.Saturated S.X₂ a) (h' : 𝔸.Saturated S.X₃ a) : 𝔸.Saturated S.X₁ a := (saturated_three (isTri_Q e)).1 h h'
-theorem saturated₂ (e : S.ShortExact) (h : 𝔸.Saturated S.X₁ a) (h' : 𝔸.Saturated S.X₃ a) : 𝔸.Saturated S.X₂ a := (saturated_three (isTri_Q e)).2.1 h h'
 theorem saturated₃ (e : S.ShortExact) (h : 𝔸.Saturated S.X₁ a) (h' : 𝔸.Saturated S.X₂ a) : 𝔸.Saturated S.X₃ a := (saturated_three (isTri_Q e)).2.2 h h'
 
 open HomologicalComplex (single)

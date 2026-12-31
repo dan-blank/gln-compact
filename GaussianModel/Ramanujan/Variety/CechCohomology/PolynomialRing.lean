@@ -42,14 +42,6 @@ theorem good_of_regular {M : X.Mod} {R : Set X.G} {S : Set X.Form} {t : X.Form} 
     (fun c hc => (exists_toH_eq_pow_smul (Ideal.le_radical irr) c).elim fun n => (key n).2.1 c hc) fun i => eq_bot_iff.2 fun c hc => ?_
   exact (X.null_H M i c _ irr).elim fun n => (key n).2.2 i c hc
 
-theorem H_ne_bot_of_regular {M P : X.Mod} {s : X.Form} (q : M.twist s.deg ⟶ P.twist s.deg) (inj : Injective (M.mul s).hom)
-    (ex : Exact (M.mul s).hom q.hom) (surj : Surjective q.hom) {i : ℕ} {g : X.G} (z : (M.H i).deg (g + s.deg) = ⊥) (h : (M.H i).deg g ≠ ⊥) :
-    ∃ n, i = n + 1 ∧ (P.H n).deg (g + s.deg) ≠ ⊥ := by
-  have E := ShortExact.of_exact inj ex surj
-  obtain _ | i := i
-  · exact (h (E.bot₀ ((M.cohomologyDegreePart_twist ..).trans z))).elim
-  · exact ⟨i, rfl, fun z' => h (E.bot₁ ((P.cohomologyDegreePart_twist ..).trans z') ((M.cohomologyDegreePart_twist ..).trans z))⟩
-
 variable {σ ι : Type} [Fintype ι] [DecidableEq ι] {b : σ → ι}
 
 variable (X b) in
@@ -131,42 +123,6 @@ theorem good_Q (h : ∀ j, -(count b U j : ℤ) < g j) : (V.Q U).Good (V.d g) :=
     rintro _ ⟨a, ha, rfl⟩
     exact (Submodule.Quotient.mk_eq_zero _).2 (V.block_le c.not_gt (V.mem_span ha (by have := h j; omega)))
 
-theorem H_step [DecidableEq σ] (hs : s ∈ U) (z : ((V.Q U).H i).deg (V.d (g + Pi.single (b s) 1)) = ⊥) (h : ((V.Q U).H i).deg (V.d g) ≠ ⊥) :
-    ∃ n, i = n + 1 ∧ ((V.Q (U.erase s)).H n).deg (V.d (g + Pi.single (b s) 1)) ≠ ⊥ := by
-  obtain ⟨q, inj, ex, surj⟩ := V.exact hs
-  rw [map_add] at z ⊢
-  exact H_ne_bot_of_regular (M := V.Q U) (P := V.Q (U.erase s)) (s := V.form s) q inj ex surj z h
-
-theorem H_Q (h : ((V.Q U).H i).deg (V.d g) ≠ ⊥) :
-    ∃ n : ι → ℕ, i = ∑ j, n j ∧ ∀ j, 0 < count b U j ∧ (n j = 0 ∧ 0 ≤ g j ∨ n j + 1 = count b U j ∧ g j ≤ -(count b U j : ℤ)) := by
-  classical
-  induction U using Finset.strongInduction generalizing g i with | _ U ih =>
-  have c (j) : 0 < count b U j := by_contra fun c => h (eq_bot_iff.2 fun x _ => (V.null c).H_eq_zero x)
-  induction g using (measure fun g : ι → ℤ => ∑ j, (-g j).toNat).wf.induction with | _ g ih' =>
-  by_cases! hg : ∀ j, -(count b U j : ℤ) < g j
-  · obtain _ | i := i
-    · refine ⟨0, by simp, fun j => ⟨c j, .inl ⟨rfl, not_lt.1 fun n => h (eq_bot_iff.2 fun x hx => ?_)⟩⟩⟩
-      obtain ⟨_, ⟨a, ha, rfl⟩, rfl⟩ := (V.good_Q hg).exists hx
-      rw [show a = 0 from (V.neg n).le ha, map_zero, map_zero]; rfl
-    · exact (h ((V.good_Q hg).higher i)).elim
-  obtain ⟨j, hg⟩ := hg
-  obtain ⟨s, hs, rfl⟩ := count_pos.1 (c j)
-  have cs := c (b s)
-  by_cases z : ((V.Q U).H i).deg (V.d (g + Pi.single (b s) 1)) = ⊥
-  · obtain ⟨i, rfl, z'⟩ := V.H_step hs z h
-    obtain ⟨n, rfl, hn⟩ := ih _ (erase_ssubset hs) z'
-    refine ⟨n + Pi.single (b s) 1, by simp [sum_add_distrib], fun j => ?_⟩
-    have := And.intro (hn j) (count_erase (b := b) hs j)
-    simp only [Pi.add_apply, Pi.single_apply] at this ⊢
-    split_ifs at this ⊢ <;> subst_vars <;> omega
-  · have lt : ∑ j, (-(g + Pi.single (b s) 1 : ι → ℤ) j).toNat < ∑ j, (-g j).toNat :=
-      sum_lt_sum (fun j _ => by simp only [Pi.add_apply, Pi.single_apply]; split_ifs <;> omega)
-        ⟨b s, mem_univ _, by simp only [Pi.add_apply, Pi.single_eq_same]; omega⟩
-    refine (ih' _ lt z).imp fun n hn => ⟨hn.1, fun j => ?_⟩
-    have := hn.2 j
-    simp only [Pi.add_apply, Pi.single_apply] at this
-    split_ifs at this <;> subst_vars <;> omega
-
 variable [Fintype σ]
 
 theorem bijective : Bijective (X.O.toQuot (Ideal.span (V.x '' {s | s ∉ univ}))).hom :=
@@ -180,15 +136,6 @@ theorem count_univ : count b univ j = Nat.card (b ⁻¹' {j}) := (Nat.subtype_ca
 
 theorem good (h : ∀ j, -(Nat.card (b ⁻¹' {j}) : ℤ) < g j) : X.O.Good (V.d g) :=
   (Mod.good_congr _ V.bijective).2 (V.good_Q (by simpa only [count_univ]))
-
-theorem H_ne_bot (h : (X.O.H i).deg (V.d g) ≠ ⊥) : (∀ j, 0 < Nat.card (b ⁻¹' {j})) ∧
-    (∀ j, 0 ≤ g j ∨ g j ≤ -(Nat.card (b ⁻¹' {j}) : ℤ)) ∧ i = ∑ j with g j < 0, (Nat.card (b ⁻¹' {j}) - 1) := by
-  rw [Ne, ← Submodule.subsingleton_iff_eq_bot, (V.equiv i _).toEquiv.subsingleton_congr, Submodule.subsingleton_iff_eq_bot] at h
-  obtain ⟨n, rfl, hn⟩ := V.H_Q h
-  simp only [count_univ, sum_filter] at hn ⊢
-  refine ⟨fun j => (hn j).1, fun j => ?_, sum_congr rfl fun j _ => ?_⟩ <;> specialize hn j
-  · omega
-  · split_ifs <;> omega
 
 def chi : ℕ → ℤ → ℤ
   | 0, _ => 0
@@ -238,16 +185,6 @@ include hr
 
 theorem euler (g : ι → ℤ) : X.O.euler (V.d g) = ∏ j, Ring.choose (g j + r j) (r j) := by
   simpa only [Mod.euler, Mod.h, ← (V.equiv _ _).finrank_eq, count_univ, hr, chi] using V.euler_Q univ g
-
-theorem h_eq (i : ℕ) (g : ι → ℤ) :
-    X.O.h i (V.d g) = if i = ∑ j with g j < 0, r j then (∏ j, Ring.choose (g j + r j) (r j)).natAbs else 0 := by
-  have z (i) (n : i ≠ ∑ j with g j < 0, r j) : X.O.h i (V.d g) = 0 := by
-    have : (X.O.H i).deg (V.d g) = ⊥ := by_contra fun h => n (by simpa only [hr, Nat.add_sub_cancel] using (V.H_ne_bot h).2.2)
-    rw [Mod.h, this, finrank_bot]
-  split_ifs with e
-  · rw [← V.euler hr, Mod.euler, finsum_eq_single _ i fun j n => by simp [z j (e ▸ n)]]
-    simp [Int.natAbs_mul]
-  · exact z i e
 
 end Variables
 end RamanujanBound.Variety.Shift

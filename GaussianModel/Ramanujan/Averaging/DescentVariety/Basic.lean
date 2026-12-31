@@ -130,37 +130,6 @@ theorem Lies.twist (h : R.Lies G M.el) (b) : R.Lies G (M.twist b).el := by
   · obtain ⟨m, rfl⟩ := (M.mem_deg (FreydMitchellEmbedding C)).1 hm
     exact ⟨_, e g m⟩
 
-theorem Lies.of_shortComplex {S : ShortComplex ((R.stage n).Sheaf C)} (e : S.Exact) (m : Mono S.f) (h : R.Lies G S.X₂.el) (h' : R.Lies G S.X₃.el) :
-    R.Lies G S.X₁.el := h.of_exact h' ((GrMod.mono_iff_mod (FreydMitchellEmbedding C) _).1 m) ((GrMod.exact_iff_mod (FreydMitchellEmbedding C) S).1 e)
-
-theorem Lies.kernel (h : R.Lies G M.el) (h' : R.Lies G N.el) (f : M ⟶ N) : R.Lies G (kernel f).el :=
-  .of_shortComplex (ShortComplex.exact_kernel f) (inferInstanceAs (Mono (kernel.ι f))) h h'
-
-theorem Lies.biproduct {ι : Type} [Finite ι] {M : ι → (R.stage n).Sheaf C} [HasBiproduct M] (h : ∀ i, R.Lies G (M i).el) :
-    R.Lies G (⨁ M).el := by
-  classical
-  have := Fintype.ofFinite ι
-  have sum {N W : (R.stage n).Sheaf C} (f : ι → (N ⟶ W)) (m) : (∑ i, f i).el m = ∑ i, (f i).el m :=
-    map_sum (AddMonoidHom.mk' (fun f : N ⟶ W => f.el m) (by simp)) ..
-  have comp {N W U : (R.stage n).Sheaf C} (f : N ⟶ W) (g : W ⟶ U) (m) : g.el (f.el m) = (f ≫ g).el m := by simp
-  refine (Lies.pi h).of_equiv ⟨.pi fun i => (biproduct.π M i).el.hom, fun m => ∑ i, (biproduct.ι M i).el (m i), fun m => ?_, fun m => funext fun j => ?_⟩
-  · change ∑ i, (biproduct.ι M i).el ((biproduct.π M i).el m) = m
-    simp only [comp, ← sum, biproduct.total]; simp
-  · change (biproduct.π M j).el _ = _
-    simp only [map_sum, comp]
-    rw [Fintype.sum_eq_single j fun i n => by rw [biproduct.ι_π_ne _ n]; simp, biproduct.ι_π_self]; simp
-
-theorem Lies.of_isLimit {J : Type} [SmallCategory J] [FinCategory J] {K : J ⥤ (R.stage n).Sheaf C} {c : Cone K} (l : IsLimit c)
-    (h : ∀ j, R.Lies G (K.obj j).el) : R.Lies G c.pt.el := by
-  have : HasFiniteBiproducts ((R.stage n).Sheaf C) := .of_hasFiniteProducts
-  let Q (f : Σ p : J × J, p.1 ⟶ p.2) := K.obj f.1.2
-  let s : ⨁ K.obj ⟶ ⨁ Q := biproduct.lift fun f => biproduct.π K.obj f.1.1 ≫ K.map f.2
-  let t : ⨁ K.obj ⟶ ⨁ Q := biproduct.lift fun f => biproduct.π K.obj f.1.2
-  exact ((Lies.biproduct h).kernel (.biproduct fun _ => h _) (s - t)).of_iso <| l.conePointUniqueUpToIso <|
-    HasLimitOfHasProductsOfHasEqualizers.buildIsLimit (c₁ := (biproduct.bicone K.obj).toCone) (c₂ := (biproduct.bicone Q).toCone) s t
-      (biproduct.lift_π _) (biproduct.lift_π _) (biproduct.isLimit _) (biproduct.isLimit _)
-      (Preadditive.isLimitForkOfKernelFork (kernelIsKernel (s - t)))
-
 theorem Lies.isIso_lines (h : R.Lies G M.el) (q : (spaces k (Prod.fst : Fin R.s × Fin 2 → _)).Form) (hq : q.val ≠ 0) {a b}
     (m : MvPolynomial.aeval (fun p : Fin R.s × Fin 2 => (R.lines n p.1).val p.2) q.val ∈ (R.stage n).deg (b - a)) :
     IsIso (M.act a b (MvPolynomial.aeval (fun p : Fin R.s × Fin 2 => (R.lines n p.1).val p.2) q.val)) := isIso_act m (h.bijective_lines q hq)
@@ -175,14 +144,6 @@ def restrictionElements : (R.res M).el →ₛₗ[(R.toBase n).ring] M.el :=
 
 variable {M} in
 theorem restrictionElements_of (g m) : R.restrictionElements M ((R.res M).of (FreydMitchellEmbedding C) g m) = M.of (FreydMitchellEmbedding C) ((R.toBase n).deg g) m := GrMod.desc_of ..
-
-theorem bijOn_restrictionElements (g) : Set.BijOn (R.restrictionElements M) ((R.res M).el.deg g) (M.el.deg ((R.toBase n).deg g)) := by
-  refine ⟨fun m hm => ?_, fun m hm m' hm' e => ?_, fun m hm => ?_⟩ <;> obtain ⟨m, rfl⟩ := (GrMod.mem_deg ..).1 hm
-  · rw [restrictionElements_of]; exact M.of_mem ..
-  · obtain ⟨m', rfl⟩ := (GrMod.mem_deg ..).1 hm'
-    rw [restrictionElements_of, restrictionElements_of] at e
-    exact congrArg _ (M.of_injective _ _ e)
-  · exact ⟨_, (R.res M).of_mem (FreydMitchellEmbedding C) (a := g) m, R.restrictionElements_of g m⟩
 
 end
 

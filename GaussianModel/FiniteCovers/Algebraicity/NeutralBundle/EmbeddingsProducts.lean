@@ -19,8 +19,6 @@ theorem on_range (u : Site ↪ Site) (X : W.Sub ι) : On (range u) (move u X) :=
 
 @[simp] theorem move_perm (g : Perm Site) (X : W.Sub ι) : move g.toEmbedding X = perm g X := move_eq (on_univ X) fun _ _ => rfl
 
-theorem move_eq_self (o : On S X) (h : ∀ s ∈ S, u s = s) : move u X = X := (move_eq (g := 1) o fun s m => (h s m).symm).trans (perm_one X)
-
 theorem move_move (u w : Site ↪ Site) (X : W.Sub ι) : move w (move u X) = move (u.trans w) X := by
   obtain ⟨S, c, o⟩ := exists_on X
   obtain ⟨g, a⟩ := Site.exists_extend c u.injective.injOn
@@ -69,13 +67,9 @@ def IsEmb (φ : GaussianFoundations.Flag.Map (W.Sub Unit) (W.Sub Unit)) : Prop :
 def IsProd (φ ψ : GaussianFoundations.Flag.Map (W.Sub Unit) (W.Sub Unit)) : Prop :=
   ∃ (τ : Aut W) (u w : Site ↪ Site), Disjoint (range u) (range w) ∧ (∀ X, φ X = τ • move u X) ∧ ∀ X, ψ X = τ • move w X
 
-theorem isEmb_move (u : Site ↪ Site) : IsEmb (W := W) (.ofEmb (move u)) := ⟨1, u, by simp⟩
-
 theorem isEmb_perm (g : Perm Site) : IsEmb (W := W) (.ofEmb (perm g)) := ⟨1, g.toEmbedding, by simp⟩
 
 theorem isEmb_smul (τ : Aut W) : IsEmb (Aut.toMap τ) := ⟨τ, (1 : Perm Site).toEmbedding, fun X => show τ • X = _ by simp⟩
-
-theorem isEmb_id : IsEmb (W := W) .id := ⟨1, (1 : Perm Site).toEmbedding, by simp⟩
 
 theorem isProd : IsProd (W := W) left right := ⟨1, even, odd, disjoint_halves, by simp [left], by simp [right]⟩
 

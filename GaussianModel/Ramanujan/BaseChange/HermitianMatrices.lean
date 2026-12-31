@@ -27,10 +27,6 @@ theorem map_upper (f : R →+* S) (y : Above n → R) : GeneralLinearGroup.map f
   simp only [GeneralLinearGroup.map_apply, upper_apply]
   split_ifs <;> simp
 
-theorem map_lower (f : R →+* S) (y : Above n → R) : GeneralLinearGroup.map f (lower y) = lower fun p => f (y p) := by
-  ext i j
-  exact congr($(map_upper f y) j i)
-
 theorem map_simple (f : R →+* S) (y : Above n → R) : f (simple y) = simple fun p => f (y p) := map_sum ..
 
 def Regular (X : Matrix (Fin n) (Fin n) R) : Prop := ∀ k (l : k ≤ n), (X.submatrix (Fin.castLE l) (Fin.castLE l)).det ≠ 0

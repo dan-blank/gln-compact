@@ -23,9 +23,6 @@ theorem widen_left_injective (h : j ≤ k) : Function.Injective (((widen h).left
 
 end Mat
 
-theorem Lin.Sub.comap_map_widen (h : j ≤ k) (X : L.Sub (Fin j × ι)) : (X.map ((Mat.widen h).left ι)).comap ((Mat.widen h).left ι) = X := by
-  ext; simp only [mem_comap, mem_map, (Mat.widen_left_injective h).eq_iff, exists_eq_right]
-
 @[simp] theorem rk_map_widen [Ranked L] (h : j ≤ k) (X : L.Sub (Fin j × ι)) : rk (X.map ((Mat.widen h).left ι)) = rk X :=
   rk_map_eq fun _ _ e => Mat.widen_left_injective h (e.trans (map_zero _).symm)
 
@@ -74,11 +71,6 @@ theorem Γ_finsetInf {s : Finset β} {F : β → L.Sheaf ι} (h : ∀ a ∈ s, �
 theorem Γ_inter_comap {κ : α → Type} [∀ a, Finite (κ a)] (f : ∀ a, Mat ι (κ a)) {F : ∀ a, L.Sheaf (κ a)} (h : ∀ a, σ.Dom (F a)) :
     σ.Γ k (inter fun a => (F a).comap (f a)) = inter fun a => (σ.Γ k (F a)).comap ((f a).right (Fin k)) :=
   (σ.Γ_finsetInf fun a _ => Class.comap _ (h a)).trans (by simp only [σ.Γ_comap k _ (h _)]; rfl)
-
-theorem Γ_inter {F : α → L.Sheaf ι} (h : ∀ a, σ.Dom (F a)) : σ.Γ k (inter F) = inter fun a => σ.Γ k (F a) := σ.Γ_finsetInf fun a _ => h a
-
-theorem Γ_reindex (e : ι ≃ κ) (hF : σ.Dom F) : σ.Γ k (F.reindex e) = (σ.Γ k F).reindex (.prodCongr (.refl _) e) := by
-  rw [reindex, σ.Γ_comap k _ hF]; ext; simp [Prod.map]
 
 theorem Γ_prod {G : L.Sheaf κ} (hF : σ.Dom F) (hG : σ.Dom G) :
     σ.Γ k (F.prod G) = ((σ.Γ k F).prod (σ.Γ k G)).reindex (prodSumDistrib ..).symm := by
@@ -139,9 +131,6 @@ theorem rk_map_Γw (f : Mat ι κ) (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ k) :
     rk ((σ.Γw k w F).map (f.right (Fin k))) = H0 ⊥ F w - H0 ⊥ (F ⊓ ker f) w := by
   rw [← σ.rk_Γw hF p l, ← σ.rk_Γw (by in_class) p l, ← rk_exact (f.right (Fin k)) (σ.Γw k w F), Γw, Γw, σ.Γ_inf_ker f hF, inf_right_comm]
   ring
-
-theorem rk_map_Γ (f : Mat ι κ) (hF : σ.Dom F) : rk ((σ.Γ k F).map (f.right (Fin k))) = H0 ⊥ F k - H0 ⊥ (F ⊓ ker f) k := by
-  simpa using σ.rk_map_Γw f hF k.cast_nonneg le_rfl
 
 theorem generation_mod (f : Mat ι κ) {X : L.Sub κ} (h : C X) (o : On σ.sitesᶜ X) (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ w') (l' : w' ≤ k) :
     (w' - w) * exc ((sat F).map f) X - H1 ⊥ F w ≤ exc ((σ.Γw k w' F).map (f.right (Fin k))) ((σ.T k w).left κ ⊔ X.right (Fin k)) := by
@@ -210,8 +199,6 @@ def copy (g : Perm Site) : Sections C A :=
 theorem copy_Γ : (σ.copy g).Γ k F = perm g (σ.Γ k (move g⁻¹ F)) := rfl
 @[simp] theorem copy_Γ_move : (σ.copy g).Γ k (move g F) = perm g (σ.Γ k F) := by simp [copy_Γ]
 theorem copy_Γ_of_fixed (h : Lies S F) (e : ∀ s ∈ S, g s = s) : (σ.copy g).Γ k F = perm g (σ.Γ k F) := by rw [← copy_Γ_move, Lies.fixed h e]
-theorem copy_dom (h : σ.Dom F) : (σ.copy g).Dom (move g F) := C.sheavesOff_move g h
-
 theorem exists_copy (c : S.Countable) : ∃ g, Disjoint (σ.copy g).sites S := (Site.exists_disjoint σ.countable c).imp fun _ h => h.symm
 
 def restrict {B : J → L.Sub Unit} (h : ∀ j, C.regular A (B j)) : Sections C B :=

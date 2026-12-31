@@ -14,7 +14,6 @@ irreducible_def spot (d : ℕ) (s : ℝ) : Angle := spiral d (s / d : ℝ)
 
 theorem spot_add (s t) : spot d (s + t) = spot d s + spot d t := by simp [spot_def, add_div]
 theorem spot_sub (s t) : spot d (s - t) = spot d s - spot d t := by simp [spot_def, sub_div]
-theorem spot_neg (s) : spot d (-s) = -spot d s := by simp [spot_def, neg_div]
 @[simp] theorem spot_zero : spot d 0 = 0 := by simp [spot_def]
 @[simp] theorem spot_self : spot d d = 0 := by by_cases h : d = 0 <;> simp [spot_def, h, AddCircle.coe_period]
 theorem spot_natCast (i : ℕ) : spot d i = i • spot d 1 := by induction i <;> simp [spot_add, succ_nsmul, *]
@@ -22,10 +21,6 @@ theorem spot_natCast (i : ℕ) : spot d i = i • spot d 1 := by induction i <;>
 theorem spot_eq [NeZero d] (i : ℕ) : spot d i = spiral d (ZMod.toAddCircle (i : ZMod d)) := by rw [spot_def, ZMod.toAddCircle_natCast]
 theorem spot_mod (i : ℕ) : spot d (i % d : ℕ) = spot d i := by obtain rfl | _ := eq_zero_or_neZero d; exacts [by simp, by simp [spot_eq]]
 theorem spiral_injective : (spiral d : _ → _).Injective := fun _ _ e => by simpa [spiral] using congr(torus $e ⟨0, fldDeg_pos⟩)
-theorem spot_inj (a : i < d) (b : j < d) : spot d i = spot d j ↔ i = j := by
-  have := NeZero.of_gt a
-  rw [spot_eq, spot_eq, spiral_injective.eq_iff, ZMod.toAddCircle_inj, ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt a, Nat.mod_eq_of_lt b]
-
 theorem side_pos (d) : (0 : ℝ) < side d := by unfold side; positivity
 theorem le_side (d : ℕ) : d ≤ (side d : ℝ) ^ fldDeg := (Real.rpow_inv_natCast_pow d.cast_nonneg fldDeg_pos.ne').ge.trans <| by
   gcongr; simpa [side] using (Nat.lt_floor_add_one _).le

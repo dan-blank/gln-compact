@@ -58,8 +58,6 @@ theorem dim_eq (h : Q.R ≤ M.β t) (k : Y ≤ M.β t) : Q.dim r Y = r.gap Y (Q.
 theorem eventually_dim (Y) : ∀ᶠ t in atTop, Q.dim r Y = r.gap Y (Q.part t) :=
   ((eventually_le_β Q.R).and (eventually_le_β Y)).mono fun _ h => Q.dim_eq r h.1 h.2
 
-theorem dim_nonneg (Y) : 0 ≤ Q.dim r Y := let ⟨_, h⟩ := (Q.eventually_dim r Y).exists; h ▸ r.gap_nonneg _ _
-
 theorem dim_bot : Q.dim r ⊥ = 0 := let ⟨_, h⟩ := (Q.eventually_dim r ⊥).exists; by simp [h]
 
 theorem dim_le_add_gap (Y Z) : Q.dim r Y ≤ Q.dim r Z + r.gap Y Z := by

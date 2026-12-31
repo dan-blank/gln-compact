@@ -48,13 +48,6 @@ theorem like_product_times (V : X.Mod) : (P.product E (V.times S S)).Like ((E.te
   · exact n.inductionOn (fun v s => by simpa [hq, hw] using (key 1 s m v).symm) fun _ _ a b => by simp only [tmul_add, map_add, a, b]
   · exact z.inductionOn (by simp [hq, hw]) fun _ _ a b => by simp only [map_add, a, b]
 
-theorem like_times_tensor (U V : X.Mod) : ((U.tensor V).times R R).Like ((U.times R R).tensor V) :=
-  let e := AlgebraTensorModule.rightComm k X.A X.A U V R
-  like_of_bijective ⟨⟨e.toLinearMap, fun h => Mod.times_induction (M := U.tensor V) h (fun _ h r => Mod.tensor_induction h
-    (fun _ _ _ a _ b c => (U.copies R).tmul_mem V (Mod.tmul_mem_times a r) b c) fun _ _ a b => by rw [add_tmul, map_add]; exact add_mem a b)
-      fun _ _ a b => by rw [map_add]; exact add_mem a b⟩, fun r z => z.inductionOn
-        (fun z _ => z.inductionOn (fun _ _ => rfl) fun _ _ a b => by simp only [add_tmul, map_add, a, b]) fun _ _ a b => by simp only [map_add, a, b]⟩ e.bijective
-
 theorem like_pull_product (f : Map Y X) [f.Linear] : ((P.product E F).pull f).Like (P.product (E.pull f) (F.pull f)) := by
   have e := f.pullTensor_toPull E.toMod F.toMod
   generalize f.pullTensor E.toMod F.toMod = t at e
@@ -80,14 +73,6 @@ variable (F : Y.Rep S)
 
 theorem like_pull_box (f : Map W X) (g : Map W Y) [f.Linear] [g.Linear] : ((P.box E F).pull (f.pair g)).Like (P.product (E.pull f) (F.pull g)) :=
   (P.like_pull_product ..).trans (P.product_congr (like_pull_twice E _ _ (f.fst_pair g)).symm (like_pull_twice F _ _ (f.snd_pair g)).symm)
-
-theorem like_diagonal (F : X.Rep S) : ((P.box E F).pull ((Map.id X).pair (.id X))).Like (P.product E F) :=
-  (P.like_pull_box ..).trans (P.product_congr (like_pull_self E) (like_pull_self F))
-
-theorem like_product_map {R' S' : Type} [Ring R'] [Algebra k R'] [Ring S'] [Algebra k S'] (φ : R' →ₐ[k] R) (ψ : S' →ₐ[k] S) (E : X.Rep R') (F : X.Rep S') :
-    (P.product (E.map φ) (F.map ψ)).Like ((P.comap φ ψ).product E F) :=
-  let ⟨_, B⟩ := P.exists_boxes (E.map φ) (F.map ψ)
-  (P.like_diagonal ..).symm.trans (((B.comap (isMap ..) (isMap ..)).like_box.symm.pull _).trans (like_diagonal ..))
 
 variable {E} {q : Map W (X.prod Y)}
 

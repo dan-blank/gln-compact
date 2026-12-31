@@ -67,9 +67,4 @@ theorem apart_origin {c : F.I → ℤ} (h : ∀ᶠ i in F.𝒰, ¬((F.q i : ℕ)
   (solves_mul_origin c α).apart (solves_mul_origin c β) (by convert mul_mem (F.const_mem (α - β)⁻¹) (F.inv_mem h) using 1; ext; simp [← mul_sub])
     (h.mono fun _ h e => n (mul_left_cancel₀ (Int.cast_ne_zero.2 fun z : c _ = 0 => h (z ▸ dvd_zero _)) e))
 
-theorem apart_multiples {c d : F.I → ℤ} (h : ∀ᶠ i in F.𝒰, ¬((F.q i : ℕ) : ℤ) ∣ c i - d i) {α : Qbar} (n : α ≠ 0) :
-    F.Apart (fun i => c i * F.origin α i) fun i => d i * F.origin α i :=
-  (solves_mul_origin c α).apart (solves_mul_origin d α) (by convert mul_mem (F.const_mem α⁻¹) (F.inv_mem h) using 1; ext; simp [← sub_mul])
-    (h.mono fun _ h e => h (by simp [Int.cast_injective (mul_right_cancel₀ n e)]))
-
 end RankTwoForms.Points.Far

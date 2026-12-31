@@ -35,11 +35,6 @@ theorem plane_eq_bot (h : F.values u = ⊥) (z : s ⬝ᵥ t ≠ 0) {m d : ℤ} (
 
 variable [HasDim S] [Nontrivial ι]
 
-theorem le_realDim_plane₂ [FinMod S M] (h : F.values u = ⊤) (z : s ⬝ᵥ t ≠ 0) (m d : ℕ) (a c : ℂ) :
-    d * ((m - u * (s ⬝ᵥ t : ℤ) ^ 2) * size S M) ≤ realDim (plane (F.Γ true s m a) (F.Γ false t d c)) := by
-  have := (F.flat true (ne_zero_of_dot z).1).finDim m a
-  grw [F.le_realDim_plane_one h z m a c, realDim_plane_comm, (F.flat false (ne_zero_of_dot z).2).mul_realDim_plane_le _ d c c, realDim_plane_comm]
-
 theorem le_realDim_plane_cover [FinMod S M] [Strict S M] (h : F.values u = ⊤) (z : s ⬝ᵥ t ≠ 0) (m : ℕ) {d n : ℕ} (p : 0 < n) (l : d ≤ n ^ 2) (a c : ℂ) :
     (m * d - u * (s ⬝ᵥ t : ℤ) ^ 2 * n ^ 2) * size S M ≤ realDim (plane (F.Γ true s m a) (F.Γ false ((n : ℤ) • t) d c)) := by
   obtain ⟨zs, zt⟩ := ne_zero_of_dot z

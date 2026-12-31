@@ -126,10 +126,6 @@ protected theorem shift (h : S.FinTest f) (z) : S.FinTest (Z.shift z f) := ⟨h.
 protected theorem adj (h : S.FinTest f) : S.FinTest (Z.adj f) := ⟨h.1.adj, by simpa using h.2⟩
 theorem principal (h : S.FinTest f) (e : S.classOf f = 0) : S.Principal f := ⟨h.1, by rw [← h.val_classOf, e, N.val_zero]⟩
 
-theorem pair_eq (h : S.FinTest f) (k : S.FinTest g) : S.pair f g = ⟪S.classOf f, S.classOf g⟫ := by
-  simp [pair, N.inner_eq, N.τ_apply, h.val_classOf, k.val_classOf]
-
-theorem energy_eq (h : S.FinTest f) : S.energy f = ‖S.classOf f‖ ^ 2 := (h.pair_eq h).trans (real_inner_self_eq_norm_sq _)
 theorem eval_eq (h : S.FinTest f) (z) : S.eval f z = (S.classOf f).eval z := by simp [eval, N.eval, N.τ_apply, N.shift_apply, h.val_classOf]
 end FinTest
 

@@ -71,8 +71,6 @@ theorem range_smul {z : Scalars F} (n : z ≠ 0) (a : F.Map ι κ) : (z • a).r
 
 theorem hasMap_smul {P : Class F} {z : Scalars F} {a : F.Map ι κ} (h : P.HasMap (Scalars.val z)) (m : P.HasMap a) : P.HasMap (z • a) := (hasMap_diag h).comp m
 theorem on_smul {S} {a : F.Map ι κ} (m : (On S).HasMap a) : (On S).HasMap (z • a) := hasMap_smul (On.mono z.on_val (by simp)) m
-theorem indep_smul {a : F.Map ι κ} {X : F.Sub μ} (i : Indep a.graph X) : Indep (z • a).graph X := hasMap_smul (P := Apart X) (indep_scalar z X).symm i
-
 @[simp] theorem perm_smul (g) : (perm g).onMap (z • a) = z • (perm g).onMap a := by
   have : (perm g).onMap (Scalars.val z) = Scalars.val z := Lin.Map.graph_injective (by
     obtain ⟨T, l, -, e⟩ := z.on_val; rw [← Hom.map_graph]; exact e g fun _ m => (l m).elim)

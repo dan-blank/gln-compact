@@ -10,16 +10,6 @@ open GaussianFoundations.Integers (primesIn mem_primesIn)
 open GaussianFoundations.Ideles (DegOne pnorm)
 variable (F : Type) [Field F] [NumberField F] {θ : ℝ}
 
-theorem mertens : ∃ C, ∀ x ≥ (1 : ℝ), |∑ 𝔭 ∈ upTo F x, log (𝔭.p : ℕ) / (𝔭.p : ℕ) - log x| ≤ C := by
-  have e (𝔭 : FPrime F) : 𝔭.place.asIdeal.absNorm = _ := 𝔭.pnorm_place
-  obtain ⟨C, -, h⟩ := RankTwoForms.Lattices.PrimeSums.mertens (place_injective (F := F)) ((eventually_cofinite.1 (eventually_place F)).subset fun _ h k => h.2 (k h.1))
-    (S := upTo F) fun _ _ => by rw [e, mem_upTo]
-  exact ⟨C, by simpa only [e] using h⟩
-
-theorem chebyshev {x : ℝ} (z : 0 ≤ x) : ∑ 𝔭 ∈ upTo F x, log (𝔭.p : ℕ) ≤ finrank ℚ F * (log 4 * x) :=
-  (sum_le_rat (T := {q ∈ Ioc 0 ⌊x⌋₊ | q.Prime}) (f := (log ·)) (fun 𝔭 m => by simp [𝔭.p.2, 𝔭.p.2.pos, Nat.le_floor (mem_upTo.1 m)]) fun _ _ => by positivity).trans
-    (mul_le_mul_of_nonneg_left (Chebyshev.theta_le_log4_mul_x z) (by positivity))
-
 variable {F} in
 theorem eventually_window {P : FPrime F → Prop} (h : ∀ᶠ 𝔭 in cofinite, P 𝔭) : ∀ᶠ s in atTop, ∀ θ, ∀ 𝔭 ∈ window F θ s, P 𝔭 :=
   (tendsto_exp_atTop.eventually (eventually_iff.1 h)).mono fun _ h _ 𝔭 m => h 𝔭 ((le_log_iff_exp_le (mod_cast 𝔭.p.2.pos)).1 (mem_window.1 m).1)

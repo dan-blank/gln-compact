@@ -124,8 +124,6 @@ variable {f f' : ∀ i, Matrix (V i) (W i) A} {g : ∀ i, Matrix (U i) (V i) A} 
 theorem mat_congr (h : ∀ᶠ i in τ.𝒰, f i = f' i) : mat l P Q f = mat l P Q f' := flat_congr P Q (h.mono fun _ h => by rw [h])
 theorem mat_add : mat l P Q (fun i => f i + f' i) = mat l P Q f + mat l P Q f' := by simp only [mat, ← flat_add, Matrix.map_add _ (map_add _)]
 @[simp] theorem mat_zero : mat l P Q (fun _ => 0) = (0 : Matrix _ _ (Legs τ A)) := by simpa using mat_add (l := l) P Q (f := fun _ => 0) (f' := fun _ => (0 : Matrix _ _ A))
-theorem mat_neg : mat l P Q (fun i => -f i) = -mat l P Q f := eq_neg_of_add_eq_zero_left (by simp [← mat_add])
-theorem mat_sub : mat l P Q (fun i => f i - f' i) = mat l P Q f - mat l P Q f' := by simp only [sub_eq_add_neg, mat_add, mat_neg]
 theorem mat_mul : mat l O P g * mat l P Q f = mat l O Q fun i => g i * f i :=
   (flat_mul O P Q (g := fun i => (g i).map Rows.scalar) (.of_forall fun _ _ _ => Rows.scalar_on _)).trans (by simp only [mat, Matrix.map_mul])
 theorem mat_shift (e : Site ↪ Site) : (mat l P Q f).map (shift e) = mat (l.trans e) P Q f := by simp [mat, flat_shift, comp_def]

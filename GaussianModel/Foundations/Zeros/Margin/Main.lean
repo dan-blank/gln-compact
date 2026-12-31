@@ -131,10 +131,4 @@ theorem Spectrum.integral_of_thetaNonneg (H : ThetaNonneg S.τ) : S.Integral := 
     (by simp [proj, vecMulVec_mul_vecMulVec, o])) (by rw [mean_star_proj h u e]; simp [add_comm])
   simpa [c, trace_proj n, trace_proj n', one_add_one_eq_two] using this
 
-theorem Spectrum.even_of_thetaNonneg (H : ThetaNonneg S.τ) (h : σ.Irreducible) (real : ∀ z i j, (σ.hom z i j).im = 0) :
-    ∃ n : ℕ, S.m σ.char 0 = 2 * n := by
-  have := h.1
-  simp only [← Complex.conj_eq_iff_im] at real
-  exact even_of_fixed h (U := 1) (by simp) (fun z => by ext; simp [real]) H (by ext; simp [URep.char, Matrix.trace, real]) one_ne_zero (by simp)
-
 end GaussianFoundations.Zeros

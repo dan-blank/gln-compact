@@ -6,8 +6,6 @@ open Finset Filter SlopeInstability Plane FamSheaf
 variable {k : Type} [Field k] [Ground k] [Uncountable k] {L : Lin} [World L] [Module k L.M] [Scalars k L] [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z}
   [c.Spectral] [c.Equipped k] [c.spectrum.Growth] {e : c.spectrum.N} (S : Sheaf k e) {Q : Mixture (Dir e S.I)}
 
-theorem fast (t) : Fam.Fast t S.lo := S.step_empty ▸ tendsto_const_nhds.congr' ((S.R.count_step ∅ t).mono fun _ h => by simp only [h]; ring)
-
 theorem bounded_step (pos : Q.Positive (dirs e _).forms) (s) : ((S.sheaf.probeFibreDegree Q).mix S.ι (vectorsOf Q)).Bounded (S.R.step s) := by
   have := S.charZero
   have h (v : Dir e S.I) : ∃ K ≥ 0, ∀ X, S.vars.AllFin S.probe X →

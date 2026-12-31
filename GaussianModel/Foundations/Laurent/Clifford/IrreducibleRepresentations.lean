@@ -8,29 +8,6 @@ variable {G : Type} [Group G] [TopologicalSpace G]
 instance instInhabited : Inhabited (Irrep G) :=
   ⟨1, 1, continuous_const, by simp, one_pos, fun A _ => ⟨A 0 0, by ext p q; simp [Subsingleton.elim p 0, Subsingleton.elim q 0]⟩⟩
 
-theorem schur_of_irreducible {n : ℕ} (p : 0 < n) (σ : G →* Matrix (Fin n) (Fin n) ℂ)
-    (h : ∀ W : Submodule ℂ (Fin n → ℂ), (∀ g, ∀ v ∈ W, σ g *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) (A) (a : ∀ g, Commute A (σ g)) : ∃ c : ℂ, A = c • 1 := by
-  have := NeZero.of_pos p
-  obtain ⟨c, e⟩ := Module.End.exists_eigenvalue (toLin' A)
-  have := (h (Module.End.eigenspace (toLin' A) c) fun g v m => by
-    rw [Module.End.mem_eigenspace_iff, toLin'_apply] at m ⊢
-    rw [mulVec_mulVec, a g, ← mulVec_mulVec, m, mulVec_smul]).resolve_left e
-  exact ⟨c, ext_iff_mulVec.2 fun v => by simpa [smul_mulVec] using Submodule.eq_top_iff'.1 this v⟩
-
-theorem irreducible (ρ : Irrep G) (W : Submodule ℂ (Fin ρ.dim → ℂ)) (h : ∀ g, ∀ v ∈ W, ρ.hom g *ᵥ v ∈ W) : W = ⊥ ∨ W = ⊤ := by
-  let V : Submodule ℂ (EuclideanSpace ℂ (Fin ρ.dim)) := W.comap (WithLp.linearEquiv 2 ℂ _).toLinearMap
-  obtain ⟨P, e⟩ := EquivLike.surjective (toEuclideanCLM (n := Fin ρ.dim) (𝕜 := ℂ)) V.starProjection
-  have s : star P = P := EquivLike.injective (toEuclideanCLM (n := Fin ρ.dim) (𝕜 := ℂ)) (by rw [map_star, e]; exact isSelfAdjoint_starProjection V)
-  have a (v) : P *ᵥ v = (V.starProjection (.toLp 2 v)).ofLp := by rw [← e]; rfl
-  have m (v) : P *ᵥ v ∈ W := a v ▸ V.starProjection_apply_mem _
-  have f {v} (m : v ∈ W) : P *ᵥ v = v := by rw [a, (V.starProjection_eq_self_iff (v := .toLp 2 v)).2 m]
-  have i (g) : P * (ρ.hom g * P) = ρ.hom g * P := ext_iff_mulVec.2 fun v => by simpa using f (h g _ (m v))
-  obtain ⟨c, rfl⟩ := ρ.schur P fun g => Eq.trans (by simpa [s, ρ.star_eq, mul_assoc] using congrArg star (i g⁻¹).symm) (i g)
-  simp only [smul_mulVec, one_mulVec] at m f
-  by_cases z : c = 0
-  · exact .inl (W.eq_bot_iff.2 fun v k => by simpa [z] using (f k).symm)
-  · exact .inr (W.eq_top_iff'.2 fun v => (W.smul_mem_iff z).1 (m v))
-
 variable {m : Type} [Fintype m] [DecidableEq m]
 
 theorem exists_block {A : Matrix m m ℂ} (h : A.IsHermitian) (n : ∀ c : ℂ, A ≠ c • 1) {v : m → ℂ} (z : v ≠ 0) :
@@ -86,16 +63,5 @@ theorem eq_one [T2Space G] {g : G} (h : ∀ ρ : Irrep G, ρ.hom g = 1) : g = 1 
   by_contra n
   obtain ⟨_, σ, c, u, k⟩ := Galois.exists_rep (compl_singleton_mem_nhds (Ne.symm n))
   exact k g (sub_eq_zero.1 (eq_zero σ c u fun ρ T i => by simp [Matrix.mul_sub, i, h])) rfl
-
-theorem eq_top (N : Subgroup G) [N.Normal] (k : IsClosed (N : Set G)) (h : ∀ ρ : Irrep G, (∀ g ∈ N, ρ.hom g = 1) → ∀ g, ρ.hom g = 1) (g) : g ∈ N :=
-  (QuotientGroup.eq_one_iff g).1 <| eq_one fun ρ => h ⟨_, ρ.hom.comp (QuotientGroup.mk' N), ρ.continuous.comp QuotientGroup.continuous_mk,
-    fun _ => ρ.star_eq _, ρ.dim_pos, fun A a => ρ.schur A (QuotientGroup.mk_surjective.forall.2 a)⟩ (fun g m => by simp [(QuotientGroup.eq_one_iff g).2 m]) g
-
-theorem exists_faithful [T2Space G] [Lie.IsLie G] : ∃ s : Finset (Irrep G), ∀ g, (∀ ρ ∈ s, ρ.hom g = 1) → g = 1 := by
-  obtain ⟨U, n, h⟩ := Lie.IsLie.out (G := G)
-  obtain ⟨s, k⟩ := (isOpen_interior (s := U)).isClosed_compl.isCompact.elim_finite_subcover (fun ρ : Irrep G => {g | ρ.hom g ≠ 1})
-    (fun ρ => isOpen_ne_fun ρ.continuous continuous_const) fun g m => Set.mem_iUnion.2 (not_forall.1 fun a => m (eq_one a ▸ mem_interior_iff_mem_nhds.2 n))
-  have := h (⨅ ρ ∈ s, ρ.hom.ker) fun g m => interior_subset (by_contra fun a => by have := k a; simp at this m; grind)
-  exact ⟨s, by simpa [Subgroup.eq_bot_iff_forall] using this⟩
 
 end GaussianFoundations.Laurent.Irrep

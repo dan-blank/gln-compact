@@ -68,8 +68,6 @@ theorem oper_eq (h : IsOper R T) (h' : IsOper R S) (e : ∀ i j, ∀ r < n, S i 
   rw [← Nat.mod_add_div (v + _) n, e _ _ _ (Nat.mod_lt _ c.pos), coeff_X_pow_mul_expand (Nat.mod_lt _ c.pos)]
   simp only [w, mul_assoc, Nat.add_mul_mod_self_left, Nat.add_mul_div_left _ _ c.pos]
 
-theorem mul_eq (p : IsPoly R f) : 𝒜.mul κ f = ℬ.mul κ fun i => expand _ n (f i) := c.oper_eq (.mul p) (.mul (p.expand n)) fun _ _ _ _ => by simp; ring
-
 theorem rem_eq (q : IsMonic R Q m t) : 𝒜.rem κ m = ℬ.rem κ fun i => expand _ n (m i) :=
   c.oper_eq q.rem (c.isMonic q).rem fun i j _ l => (expand_div_mod l (q.1 i) j).2
 
@@ -127,10 +125,6 @@ theorem finite : Λ.sites.Finite := Λ.sites_frame 1 ▸ (Λ.frame 1).finite
 theorem on_kernel {c} : On Λ.sites ((Λ.frame l).kernel κ v c ε) := Λ.sites_frame l ▸ (Λ.frame l).on_kernel
 
 theorem polys_eq (p : 0 < l) (p' : 0 < n) (z : 0 ≤ v) : (Λ.frame (n * l)).polys κ v = (Λ.frame l).polys κ v := ((Λ.coarser p p').polys_eq z).symm
-
-theorem ht_kernel_le (p : 0 < l) (y : ℚ) (z : 0 ≤ v) (z' : 0 ≤ ε) :
-    ht ((Λ.frame l).kernel κ v y ε) ≤ ε * (v * l * (Real.log (max |y.num| y.den) + Real.log 2)) :=
-  ((Λ.frame l).ht_kernel_le z z').trans (by rw [Λ.scale_width p]; gcongr; exact degree_taylorSize_le y)
 
 theorem distAt_kernel_le [Reductions L] (p : Nat.Primes) (y : ℤ) (pos : 0 < l) (o : PosDiv V) (z : 0 ≤ ε) (z' : 0 ≤ θ) (h : ε ≤ v) (h' : v ≤ Nat.card κ)
     (d : V ≤ (θ * Real.log p) • W.splitting.div p) : distAt V ((Λ.frame l).kernel κ v y ε) ((Λ.frame ((p : ℕ) * l)).kernel κ v y ε) ≤ 2 * (θ / l) :=

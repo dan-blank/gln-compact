@@ -91,8 +91,6 @@ theorem null_smul (h : ∀ y, g y ∈ 𝔞 y) (F : Over 𝔛 R) : g • F ∈ nu
 
 theorem null_mul (h : F ∈ null R 𝔞) (G) : F * G ∈ null R 𝔞 := fun y => mul_mem_nul_right (h y) _
 
-theorem mul_null (h : F ∈ null R 𝔞) (G) : G * F ∈ null R 𝔞 := fun y => mul_mem_nul_left (h y) _
-
 theorem null_mono (h : 𝔞 ≤ 𝔟) : null R 𝔞 ≤ null R 𝔟 := fun _ m y => Submodule.smul_mono_left (h y) (m y)
 
 theorem exists_sub_smul (h : F ∈ null R fun y => 𝔞 y ⊔ .span {g y}) : ∃ G : Over 𝔛 R, F - g • G ∈ null R 𝔞 := by

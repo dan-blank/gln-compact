@@ -163,9 +163,4 @@ theorem tendsto_acts_thin (a : v.field A) : Tendsto (v.acts · A A) G.thin (𝓝
   rw [Real.dist_0_eq_abs, abs_of_nonneg (v.acts_nonneg ..)]
   nlinarith [mul_pos T.unit_pos (Cell.area_pos.2 z)]
 
-variable {v} in
-theorem Vanishes.acts_eq_zero (h : v.Vanishes E Y A) (e : S.IsCell E) : v.acts E Y A = 0 := by
-  obtain ⟨T, m, f, a, y⟩ := v.exists_frame_acts e h.1 Y
-  rw [v.acts_eq m f a y, excess_eq_zero₂.2 (h.le_jets m f a.2), zero_div]
-
 end SteinbergForms.Variety.Var

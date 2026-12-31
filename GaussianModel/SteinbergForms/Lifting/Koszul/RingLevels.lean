@@ -148,12 +148,4 @@ namespace Nets
 open Degrees Grid
 variable {κ Γ : Type} [Fintype κ] [DecidableEq κ] {n H : ℕ} (A : Nets κ n)
 
-omit [Fintype κ] in
-theorem grid_generates {c : Γ → κ → ℕ} (h : ∀ γ k, c γ k + n < H) : A.grid.Generates H c := fun α β d k l s m => by
-  have e : c α + (c β + d - c α) = c β + d := funext fun k => by have := h α k; have := l k; simp; omega
-  dsimp only at m ⊢
-  rw [A.hom_eq (d := c β + d - c α + Pi.single k 1) (by rw [← add_assoc, e, add_assoc])] at m
-  rw [A.hom_eq e]
-  exact A.generates k (fun k => by have := h α k; have := l k; simp; omega) s m
-
 end SteinbergForms.Lifting.Nets

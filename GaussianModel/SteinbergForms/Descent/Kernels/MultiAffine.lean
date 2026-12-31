@@ -137,8 +137,5 @@ theorem eventually_deg (t : ∀ u, Tendsto (fun a => (U a).p u) 𝓕 (𝓝 (T.p 
   refine (T.affine.iff_of_coordinate_steps (Q := fun u' => ∀ᶠ a in 𝓕, T.deg u - T.deg u' = (U a).deg u - (U a).deg u') (fun x l s e n n' => eventually_congr ?_) n n').1 (by simp)
   filter_upwards [eventually_step t e n n', eventually_step (U := fun _ => T) (fun _ => tendsto_const_nhds) e n n']; omega
 
-theorem deg_sub_eq (e : T.p = T'.p) (h : T.p u ≠ 0) (h' : T.p u' ≠ 0) : T.deg u - T.deg u' = T'.deg u - T'.deg u' :=
-  (eventually_deg (U := fun _ : Unit => T') (𝓕 := ⊤) (by simp [e]) h h').exists.choose_spec
-
 end Table
 end SteinbergForms.Descent

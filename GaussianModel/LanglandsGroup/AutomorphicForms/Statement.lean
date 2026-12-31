@@ -47,6 +47,4 @@ inductive IsTensor : (HeightOneSpectrum (𝓞 E) → Multiset ℂ) → Prop
   | sum {α β} : IsTensor α → IsTensor β → IsTensor fun v => α v + β v
   | dual {α} : IsTensor α → IsTensor fun v => (α v).map (·⁻¹)
 
-def TensorProductRiemannHypothesis : Prop := ∀ (E : Type) [Field E] [NumberField E] (α : HeightOneSpectrum (𝓞 E) → Multiset ℂ), IsTensor α → Riemann α
-
 end LanglandsGroupTheory.Statement

@@ -60,21 +60,4 @@ theorem theorem3 (lc : ∀ x, IsLocallyConstant (σ · x)) (sym : ∀ z, γ.IsSy
 
 end
 
-theorem hasseWeil (h : Theorems) : HasseWeil := fun d c S s => by
-  obtain ⟨_, γ, σ, T, -, -, two, three⟩ := h
-  obtain ⟨X, rfl, pts⟩ := Count.exists_points s
-  obtain ⟨-, g, C, -⟩ := exists_counts two X (1 : G →* ℝ) continuous_const
-  have log {p : ℕ} (i : p.Prime) : modulus (.ofAdd (Real.log p), g p) = p := Real.exp_log (Nat.cast_pos.2 i.pos)
-  obtain ⟨N, r, h⟩ := (((Set.finite_Iic (2 * X.d)).eventually_all.2 fun j _ => (three X).2 _ (C.mono fun p h i => ⟨log i, h i⟩) j).and
-    (eventually_forall_ge_atTop.2 (C.and pts))).exists
-  refine ⟨N, fun j p => if j ≤ 2 * X.d then T.spec X j (.ofAdd (Real.log p), g p) else 0, fun j => ?_, fun p l i => ⟨fun j a m => ?_, fun K _ _ m e => ?_⟩⟩
-  · by_cases l : j ≤ 2 * X.d <;> simp only [l, ite_true, ite_false]
-    exacts [⟨_, r j l⟩, ⟨0, fun _ => 1, differentiableOn_const _, by simp, by simp [hasProd_one]⟩]
-  · exact log i ▸ EquivariantWeilCohomology.norm_spec (T := T) (X := X) (by beta_reduce at m; split_ifs at m <;> simp_all)
-  have := Fact.mk i
-  have := Fintype.ofFinite K
-  have := charP_of_card_eq_prime_pow (Fintype.card_eq_nat_card.trans e)
-  rw [← (h p l).2, (h p l).1 i K m e]
-  exact Finset.sum_congr rfl fun j k => by simp only [T.trace_pow, Finset.mem_range_succ_iff.1 k, ite_true, GaussianCohomology.Weil.powerSum]
-
 end GaussianVarieties.Tate

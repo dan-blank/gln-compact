@@ -106,11 +106,4 @@ theorem exists_iso_of_sameRanks {F G : P ⥤ D} [F.Additive] [G.Additive] (h : S
   let ⟨E, T, ⟨e⟩⟩ := exists_iso_of_len _ _ (len_lift_congr h)
   ⟨E, T, ⟨Functor.isoWhiskerRight (Formula.liftIso F).symm _ ≪≫ (Formula.of P).isoWhiskerLeft e ≪≫ Functor.isoWhiskerRight (Formula.liftIso G) _⟩⟩
 
-theorem exists_amalgam_of_sameRanks {F : P ⥤ D} {G : P ⥤ D'} [F.Additive] [G.Additive] (h : SameRanks F G) :
-    ∃ (E : LenCat ℚ) (T : LenFunctor ℚ D E 1) (T' : LenFunctor ℚ D' E 1), Nonempty (F ⋙ T.toFunctor ≅ G ⋙ T'.toFunctor) :=
-  let ⟨_, ⟨I⟩, ⟨J⟩⟩ := exists_common D D'
-  let ⟨E, T, e⟩ := exists_iso_of_sameRanks (F := F ⋙ I.toFunctor) (G := G ⋙ J.toFunctor) fun _ _ f =>
-    (rank_map I.toFunctor _).trans (h f ▸ (rank_map J.toFunctor _).symm)
-  ⟨E, I.trans T, J.trans T, e⟩
-
 end SteinbergForms.Lifting

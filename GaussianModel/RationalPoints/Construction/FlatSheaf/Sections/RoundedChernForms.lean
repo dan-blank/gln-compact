@@ -135,7 +135,5 @@ theorem exists_rounds_moments : ∃ g, W.Rounds 𝒰 g ∧ ∃ g' : Form U, ∀ 
   refine ⟨g, ⟨fun _ p => (all p).mono fun _ => And.left, fun _ p => ?_⟩, g₁, fun _ p => ?_⟩ <;> filter_upwards [all p] with n ⟨_, E, centre, T, t, b, m, k⟩
   exacts [⟨E, by simpa using k 0 (Nat.zero_le _), centre, T, t, (k _ le_rfl).1⟩, ⟨E, by simpa using k 0 (Nat.zero_le _), b, centre, m⟩]
 
-theorem exists_rounds : ∃ g, W.Rounds 𝒰 g := h.exists_rounds_moments.imp fun _ => And.left
-
 end Stages.IsFlat
 end GaussianFoundations.Points.Construction.Flat

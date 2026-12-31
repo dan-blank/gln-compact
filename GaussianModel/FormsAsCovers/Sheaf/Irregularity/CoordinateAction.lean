@@ -35,22 +35,9 @@ variable {𝔸 𝔸'} in
 theorem res_act_x (φ : Hom 𝔸' 𝔸) {a b} (e : b - a = 𝔸'.h) (i) : ((φ.res R).obj M).act a b (𝔸'.x i) = M.act _ _ (𝔸.x i) :=
   (M.restrict_act _ _ φ.mem (e ▸ 𝔸'.mem i)).trans (by rw [φ.ring_x])
 
-theorem sameRay_space : SameRay 𝔸 (space r) M ((𝔸.toSpace.res R).obj M) := by
-  have (d d' : ℤ → G) (h : d = d') : ∃ e : ∀ n, M.obj (d n) ≃ₗ[R] M.obj (d' n), ∀ x a b m, e b (M.act _ _ x m) = M.act _ _ x (e a m) := by
-    subst h; exact ⟨fun _ => .refl .., fun _ _ _ _ => rfl⟩
-  obtain ⟨e, h⟩ := this (· • 𝔸.h) (fun n => (n • (1 : ℤ)) • 𝔸.h) (by simp)
-  exact ⟨e, fun i a b k m => by rw [res_act_x M 𝔸.toSpace (by simpa)]; exact h ..⟩
-
-theorem defect_space [BigLength R] (a : ℤ) :
-    defect (space r) ((𝔸.toSpace.res R).obj M) a (a + 1) (a + 1 + 1) = defect 𝔸 M (a • 𝔸.h) ((a + 1) • 𝔸.h) ((a + 1 + 1) • 𝔸.h) := by
-  have (a : ℤ) := res_act_x M 𝔸.toSpace (a := a) (b := a + 1) (by simp)
-  simp only [defect, kos, this]; rfl
-
 variable {𝔸 𝔸' M N}
 
 namespace SameRay
-
-theorem pad : SameRay 𝔸 𝔸' M N → SameRay (pad 𝔸) (pad 𝔸') M N := fun ⟨e, h⟩ => ⟨e, Fin.cases (by simp) h⟩
 
 theorem cone (h : SameRay 𝔸 𝔸' M N) : SameRay (rayCoords 𝔸).cone.axes (rayCoords 𝔸').cone.axes ((coneF 𝔸 R).obj M) ((coneF 𝔸' R).obj N) := by
   obtain ⟨e, h⟩ := h
@@ -67,29 +54,6 @@ theorem cone (h : SameRay 𝔸 𝔸' M N) : SameRay (rayCoords 𝔸).cone.axes (
   change _ = _ • E m.1
   simp only [map_add, map_nsmul, val_inCone, val_horizon, add_smul, smul_assoc, one_smul]
   exact congrArg (· + _) this
-
-open MvPolynomial in
-theorem nonempty_iso (h : SameRay 𝔸 𝔸' M N) : Nonempty ((𝔸.toSpace.res R).obj M ≅ (𝔸'.toSpace.res R).obj N) := by
-  obtain ⟨e, h⟩ := h
-  let E := totEquiv ((𝔸.toSpace.res R).obj M) ((𝔸'.toSpace.res R).obj N) e
-  have x (i t) : E ((X i : MvPolynomial (Fin (r + 1)) ℤ) • t) = (X i : MvPolynomial (Fin (r + 1)) ℤ) • E t := totEquiv_smul ((space r).mem i) ((space r).mem i)
-    (fun a b k m => by erw [res_act_x M 𝔸.toSpace k i, res_act_x N 𝔸'.toSpace k i]; exact h i a b k m) t
-  have all (p : MvPolynomial (Fin (r + 1)) ℤ) : ∀ t, E (p • t) = p • E t := by
-    induction p using MvPolynomial.induction_on with
-    | C a => simp [Int.cast_smul_eq_zsmul]
-    | add p q a b => simp [add_smul, a, b]
-    | mul_X p i a => simp only [mul_smul, a, x, implies_true]
-  refine ⟨Hom.isoMk' (fun n => (e n).toModuleIso) fun a b p _ => ModuleCat.hom_ext (LinearMap.ext fun m => ?_)⟩
-  have := congrArg (totPart _ b) (all p (Tot.of _ a m))
-  rw [totEquiv_of, totPart_smul_of] at this
-  exact (congrArg (e b) (totPart_smul_of (M := (𝔸.toSpace.res R).obj M) p m).symm).trans this
-
-theorem irreg_eq [BigLength R] [NeZero r] (h : SameRay 𝔸 𝔸' M N) (s : Scale r) : irreg s ((𝔸.of R).obj M) = irreg s ((𝔸'.of R).obj N) := by
-  have e : (𝔸.U R).obj ((𝔸.of R).obj M) ≅ (𝔸'.U R).obj ((𝔸'.of R).obj N) :=
-    (Axes.up r R).mapIso ((𝔸.toSpace.pushOf R).app M ≪≫ ((space r).of R).mapIso h.nonempty_iso.some ≪≫ (𝔸'.toSpace.pushOf R).symm.app N)
-  have : IsTrunc s ((𝔸.of R).obj M) = IsTrunc s ((𝔸'.of R).obj N) := funext fun _ => propext <| exists_congr fun _ =>
-    and_congr_left' ⟨(·.of_iso (.refl _) e (.refl _)), (·.of_iso (.refl _) e.symm (.refl _))⟩
-  rw [irreg, trunc, this]; rfl
 
 end SameRay
 

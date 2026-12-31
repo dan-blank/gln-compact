@@ -102,16 +102,6 @@ theorem IsRing.moved (h : B.IsRing S A) {g : 𝔖} (fix : ∀ t, g (even t) = ev
     · gcongr e * G ?_ ⊥
       exact times_le.2 fun x m v => mem_times (φ := φ) (B.copy g m)
 
-theorem exists_copies (c : S.Countable) (sub : S ⊆ range odd) : ∃ g : ℕ → 𝔖, (∀ n t, g n (even t) = even t) ∧ Pairwise (Disjoint on (g · '' S)) := by
-  obtain ⟨j, -⟩ := exists_sites_embedding (T := ∅) countable_empty
-  choose g _ into using fun n => Grand.Transport.exists_perm_into (O := range fun t => j (n, t)) countable_empty (c.preimage odd.injective)
-    fun k => sites_large (by simpa using k.preimage (f := fun t => j (n, t)) fun _ _ e => by simpa using e)
-  refine ⟨fun n => TestsBoundedBy.halves.permCongr (.sumCongr 1 (g n)), by simp [even], fun a b ne => disjoint_left.2 ?_⟩
-  rintro _ ⟨_, m, rfl⟩ ⟨_, k, e⟩
-  obtain ⟨⟨s, rfl⟩, t, rfl⟩ := And.intro (sub m) (sub k)
-  obtain ⟨⟨u, x⟩, v, y⟩ := And.intro (into a ⟨s, ⟨m, id⟩, rfl⟩).1 (into b ⟨t, ⟨k, id⟩, rfl⟩).1
-  simp [odd, ← x, ← y, ne.symm] at e
-
 theorem IsRing.copies [Serves K Ψ] (h : B.IsRing S A) {g : ℕ → 𝔖} (fix : ∀ n t, g n (even t) = even t) (d : Pairwise (Disjoint on (g · '' S))) (n : ℕ) :
     B.IsRing (⋃ j ≤ n, g j '' S) (⨆ j ≤ n, Degrees.moved (g j) A) := by
   induction n with
@@ -139,17 +129,6 @@ theorem IsDeep.tendsto (h : B.IsDeep l G φ Z) (t : B.IsTame A) : Tendsto (fun i
   refine ENNReal.le_of_add_le_add_right (ne_top_of_le_ne_top (by simp) b) ?_
   grw [(G i).add_of_le le_word bot_le, word, Gauge.closure_left, k, ← small, ← b, ← (G i).add_of_le (le_times (by simpa using B.const c 1)) bot_le]
   exact le_of_eq (by ring)
-
-theorem IsDeep.tendsto_rank [Serves K Ψ] (h : B.IsDeep l G φ Z) (k : B.IsDeep l G φ Z') (le : Z' ≤ Z) (t : B.IsTame A) (m : x ∈ A) :
-    Tendsto (fun i => (G i).real ((word (G i) (φ i) A (Z i)).map (φ i x)) (word (G i) (φ i) A (Z' i)) - ‖x‖ * (G i).real (Z i) (Z' i)) l (𝓝 0) := by
-  have real := ENNReal.tendsto_toReal ENNReal.zero_ne_top
-  obtain ⟨_, bound⟩ := h.bounded
-  refine squeeze_zero_norm' ?_ (by simpa using (real.comp (h.tendsto t)).add (real.comp (k.tendsto t)))
-  filter_upwards [bound, (h.tendsto t).eventually_ne ENNReal.zero_ne_top] with i b ne
-  have fin := ne_top_of_le_ne_top (by simp) b
-  refine (h.full i).abs_rank_le fin (k.full i) (le i) le_word le_word (word_mono le_rfl (le i)) ?_ (fun _ => mem_word m) fun _ => mem_word m
-  rw [← (G i).add_of_le le_word bot_le]
-  finiteness
 
 end Degrees
 

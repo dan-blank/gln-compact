@@ -109,8 +109,6 @@ theorem field_le_overfield_const : v.field ≤ old v.const := v.field_le_of_fits
 
 theorem rich_field : v.field.Rich := v.rich.hasPackingsAndSwaps_of_le_of_le v.const_le v.field_le_overfield_const
 
-theorem fieldAt_rich (U) : (v.fieldAt U).Rich := v.rich.hasPackingsAndSwaps_of_le_of_le (v.const_le_fieldAt U) ((v.fieldAt_le_field U).trans v.field_le_overfield_const)
-
 section
 variable (l : v.toGround.GroundLe F) (g : F.Generic v.pt)
 include l g
@@ -168,29 +166,6 @@ theorem hull_eq {X : Sys Ω} (o : X.Over v.const v.field) {Λ : ℝ} (n : 0 ≤ 
   congrArg (· / _) (v.rawHull_eq l g o.source o.kernel n)
 
 end
-
-theorem generic_symm {y} (h : (v.enlarge v.field v.const_le v.rich_field).Generic y) :
-    ∃ g : v.Generic y, (v.enlarge _ (const_le ⟨_, y, g⟩) (rich_field _)).Generic v.pt := by
-  have g := h.anti (v.le_enlarge ..)
-  refine ⟨g, Ground.generic_iff.2 fun n T ψ X m x z => le_of_forall_pos_le_add fun ε e => ?_⟩
-  have f (i) := (m i).2
-  have m (i) : T i ∈ v.frames := (m i).1
-  obtain ⟨U, u, o, o'⟩ := Site.exists_large ((eventually_on X).and (eventually_on (Frame.block T ψ v.pt)))
-  obtain ⟨R, B, r, d, b, first⟩ := v.toGround.exists_imitation m f u (ε := ε / 4) (by positivity)
-  obtain ⟨R', Y, r', d', c, second⟩ := exists_imitation ⟨_, y, g⟩ (v.le_enlarge ..) h x u (ε := ε / 4) (by positivity)
-  obtain ⟨s, fix, e₁, e₂, o₁, o₂⟩ := exists_freshPerm u ((eventually_excessOver₂ u B Y).and ((eventually_excessOver₂ u Y B).and
-    ((eventually_on_off U r Y).and (eventually_on_off U r' B))))
-  rw [Set.union_eq_right.2 (Disjoint.subset_compl_left ‹_›)] at o₁ o₂
-  have h₀ : exc (Frame.block T ψ z) X ≤ ⨆ z, exc (Frame.block T ψ z) X :=
-    le_ciSup (f := fun z => exc (Frame.block T ψ z) X) ⟨_, Set.forall_mem_range.2 fun _ => (excess_le_rk₂ ..).trans (rk_le_card _)⟩ z
-  have h₁ := (abs_le.1 (first X (On.compl o d))).1
-  have h₂ := (abs_le.1 (second _ (v.const_le (v.const.perm_mem s b)) o₂)).1
-  have h₃ := (abs_le.1 (first _ o₁)).2
-  have h₄ := (abs_le.1 (second _ (v.field_block m ψ) (On.compl o' d'))).2
-  have move {X : Ω.Sub (Fin n × Unit)} (o : On U X) (Y) : exc X (perm s Y) = exc X Y := by rw [← (perm s).excess_hom_eq X Y, On.fixed o fix]
-  rw [← v.generic.excess_block_eq_iSup m f (v.const.perm_mem s c), move o'] at h₃
-  rw [move o] at h₂
-  linarith [excessOver₂_swap u B Y, excess_swap₂ B X, excess_swap₂ (Frame.block T ψ v.pt) X, excess_swap₂ (Frame.block T ψ v.pt) Y]
 
 end Var
 end Surface

@@ -218,12 +218,4 @@ theorem exists_descent (l : s ≤ t) : Nonempty (Descent n s t) := by
   obtain ⟨G⟩ := Descent.galois n (𝕃 := 𝕃) E.val (fun c => ⟨fun m => ⟨⟨c, m⟩, rfl⟩, fun ⟨x, e⟩ => e ▸ x.2⟩) (s.2 + d)
   exact ⟨(Descent.kummer n s.1 s.2 d).some.trans G ⟨le_rfl, l.2⟩ ⟨l.1, le_rfl⟩⟩
 
-theorem Stage.descend (l : s ≤ t) : ∃ (ι : Type) (_ : Fintype ι) (e : ι → Cl) (c : ι → Matrix (Fin n) (Fin n) ℚ_[ℓ]) (C : ℝ≥0), ∀ f ∈ t.fns n, ∃ g : ι → Pt n → Cl,
-    f = ∑ b, e b • (Shtuka.mono (c b) * g b) ∧ ∀ b, g b ∈ s.fns n ∧ (∀ z B, (∀ τ y, s.Conj τ z y → ‖f y‖₊ ≤ B) → ‖g b z‖₊ ≤ C * B) ∧
-      ∀ Y, s.Fixes (· ∈ Y) → t.Analytic Y f → s.Analytic Y (g b) := by
-  obtain ⟨D⟩ := exists_descent n l
-  choose e _ c _ h using D.basis_eq
-  exact ⟨_, D.fintype, e, c, D.C, fun f m => ⟨(D.proj · f), (D.sum_eq m).symm.trans (by simp [h, mul_comm]), fun b =>
-    ⟨D.proj_mem b m, fun z B h => D.proj_le b fun _ _ c => h _ _ c.symm, fun Y k a => D.analytic k a b⟩⟩⟩
-
 end SteinbergForms.Leaf

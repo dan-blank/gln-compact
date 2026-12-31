@@ -38,8 +38,6 @@ theorem Between.level_le (h : z.Between A B) : A.level ≤ 0 := by simpa using l
 
 theorem Between.le_level (h : z.Between A B) : 1 ≤ B.level := by simpa using z.one_le_level.trans (level_mono h.2)
 
-theorem Between.on (h : z.Between A B) (l : B.scale 1 ≤ A) : z.LiesOnComponent B := h.mono l le_rfl
-
 theorem on_top (z : Pair 𝒯) : z.LiesOnComponent z.top :=
   let ⟨_, h⟩ := z.exists_on; between_iff.2 ⟨(scale_le_scale.2 (between_iff.1 h).2).trans (between_iff.1 h).1, le_rfl⟩
 
@@ -60,8 +58,6 @@ theorem finite_on (z : Pair 𝒯) : {B | z.LiesOnComponent B}.Finite := (Finset.
 @[simp] theorem on_smul : (γ • z).LiesOnComponent (γ • B) ↔ z.LiesOnComponent B := by rw [LiesOnComponent, ← sl_smul_scale, between_smul]
 
 theorem smul_between : (γ • z).Between A B ↔ z.Between (γ⁻¹ • A) (γ⁻¹ • B) := by rw [← between_smul (γ := γ⁻¹), inv_smul_smul]
-
-theorem smul_on : (γ • z).LiesOnComponent B ↔ z.LiesOnComponent (γ⁻¹ • B) := by rw [← on_smul (γ := γ⁻¹), inv_smul_smul]
 
 @[simp] theorem top_smul : (γ • z).top = γ • z.top :=
   le_antisymm (between_iff.1 (between_smul.2 z.between)).2 (by simpa using (sl_smul_le (γ := γ)).2 (between_iff.1 (smul_between.1 (γ • z).between)).2)

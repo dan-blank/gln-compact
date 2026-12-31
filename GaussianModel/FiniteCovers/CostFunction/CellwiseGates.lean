@@ -252,8 +252,6 @@ theorem moves_mul : moves (g * h) Y ≤ moves g Y + moves h Y := by
   simpa [moves, mul_smul, add_comm] using dist_triangle (g • h • Y) (g • Y) Y
 theorem moves_gate_smul_eq_conj : moves g (h • Y) = moves (h⁻¹ * g * h) Y := by rw [moves, ← dist_gate_smul h⁻¹]; simp only [moves, mul_smul, inv_smul_smul]
 theorem moves_le_d2 : moves g Y ≤ d2 (g • Y) Y := by simpa [moves] using dist_le_d2 (g • Y) Y
-theorem moves_le_add : moves g Y ≤ moves g Y' + 2 * dist Y Y' := by
-  unfold moves; linarith [dist_triangle4 (g • Y) (g • Y') Y' Y, dist_gate_smul g Y Y', dist_comm Y Y']
 theorem moves_add : moves g (Y + Y') ≤ moves g Y + moves g Y' := by rw [moves, gate_smul_add]; exact GaussianFoundations.Flag.dist_add_add_le ..
 theorem moves_smul {c : ℝ} (p : 0 ≤ c) : moves g (c • Y) = c * moves g Y := by rw [moves, gate_smul_comm]; exact GaussianFoundations.Flag.dist_smul _ _ p
 theorem moves_mid : moves g (mid Y Y') ≤ (moves g Y + moves g Y') / 2 := by rw [moves, gate_smul_midpoint]; exact dist_mid_mid_le ..

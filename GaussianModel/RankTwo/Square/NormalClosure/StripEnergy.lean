@@ -41,11 +41,6 @@ theorem strip_eq_add : strip ξ ℓ h = (positionBoxOfClasses ξ (sideOf ℓ) (s
 
 theorem tame_strip (n : 0 ≤ h) : Q.Tame (strip ξ ℓ h) := by rw [strip_eq_add]; apply Tame.add <;> exact (Q.exists_E_brick.choose_spec.2 _ _ _ _ n).1
 
-theorem exists_E_slabStrip : ∃ C > 0, ∀ (ξ : Posn) a b h, a ≤ 1 → 0 ≤ h → Q.E (slabStrip ξ a b h) ≤ C * exp ξ.1 * h ^ 2 := by
-  refine Q.exists_E_brick.imp fun C ⟨c, k⟩ => ⟨c, fun ξ a b h l n => ?_⟩
-  rw [slabStrip, positionBox_eq]
-  exact ((k _ _ _ _ n).2 l one_pos le_rfl fun _ => by grw [l, min_le_left, ← one_le_rayNum]; simp).trans (by simp)
-
 theorem exists_E_strip_sharp : ∃ C > 0, ∀ (ξ : Posn) {ℓ h}, 0 < ℓ → ℓ ≤ 1 → 0 ≤ h → Q.E (strip ξ ℓ h) ≤ C * exp ξ.1 * h ^ 2 * (ℓ * (1 - log ℓ)) := by
   obtain ⟨C, c, k⟩ := Q.exists_E_brick
   refine ⟨2 * C * (1 + exp 1), by positivity, fun ξ ℓ h p l n => ?_⟩

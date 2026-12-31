@@ -13,10 +13,6 @@ theorem norm_mat_le (X : Mat F) : ‖X‖ ≤ ∑ i, ∑ j, ‖X i j‖ := by
     (Finset.sup_le fun _ => Finset.single_le_sum (f := fun i => ∑ j, ‖X i j‖₊) fun _ _ => zero_le)
   exact_mod_cast NNReal.coe_le_coe.2 this
 
-theorem norm_entry_le (X : Mat F) (i j) : ‖X i j‖ ≤ ‖X‖ :=
-  show ‖X i j‖₊ ≤ ‖X‖₊ from X.linfty_opNNNorm_def ▸ Finset.le_sup_of_le (Finset.mem_univ i)
-    (Finset.single_le_sum (f := fun j => ‖X i j‖₊) (fun _ _ => zero_le) (Finset.mem_univ j))
-
 def ad (h : GA F) (X : Mat F) : Mat F := (map arch h).1 * X * (map arch h⁻¹).1
 
 def stretch (h : GA F) : ℝ := ‖(map arch h).1‖ * ‖(map arch h⁻¹).1‖
@@ -84,12 +80,6 @@ theorem hasDerivAt {c : ℝ → (Mat F)ˣ} {t} {X : Mat F} (d : ∀ i j, HasDeri
   have := (BoundedContinuousFunction.evalCLM ℝ g).hasFDerivAt.comp_hasDerivAt t ((s.hasFDerivAt (c t)).comp_hasDerivAt t d)
   refine (this.congr_of_eventuallyEq (.of_forall (by simp))).congr_deriv ?_
   rw [s.der_eq]; exact congr(fderiv ℝ (orbit φ) 1 $((c t).inv_mul_cancel_left X) _)
-
-theorem iteratedDeriv_eq {c : ℝ → (Mat F)ˣ} {X : Mat F} (d : ∀ t i j, HasDerivAt (fun t => (c t).1 i j) (((c t).1 * X) i j) t) (g n) :
-    iteratedDeriv n (fun t => φ (g * archGL (c t))) = fun t => (der X ^ n) φ (g * archGL (c t)) := by
-  induction n generalizing φ with
-  | zero => simp
-  | succ n ih => rw [iteratedDeriv_succ', funext fun t => (s.hasDerivAt (d t) g).deriv]; exact ih (smooth_der X φ)
 
 theorem der_mem {M : Submodule ℂ (Fn F)} (c : IsClosed (M : Set (Fn F))) (m : ∀ y, rightBy (archGL y) φ ∈ M) (X) : der X φ ∈ M := by
   rw [s.der_eq]

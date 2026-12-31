@@ -81,8 +81,6 @@ theorem twist_image_mul (F F' : Set S.R) : S.twist D '' F * S.twist E '' F' = S.
 
 theorem HasSwaps.affine (h : S.HasSwaps) : (S').HasSwaps := by simpa only [HasSwaps, AddSubgroup.mem_comap, twist_zero] using h
 
-theorem affine_Γ (T) : (S').Γ T = (S.Γ T).map (S.act (S.theta (-T))) := rfl
-
 theorem HasScalars.affine (h : S.HasScalars) : (S').HasScalars := fun D p a pa b pb =>
   S.G.zero_trans ((len_theta ..).trans (h D p a pa b pb)) <| S.G.eq_zero <| by
     simp only [Submodule.map_iSup]

@@ -67,9 +67,6 @@ theorem ext {g a b} (ha : a ∈ G.V.deg g) (hb : b ∈ G.V.deg g) (e : G.ev.ring
 
 variable [Y.Integral]
 
-theorem surjective [Y.Projective] : Surjective G.π.pt := G.π.surjective_of_le fun y => ⟨G.V.generic, le_of_forms fun s m =>
-  y.torsion_le (by simpa using (G.generic (G.π.form s)).1 ((G.π.mem_pt s.mem).1 m))⟩
-
 instance [IsDomain Y.A] : IsDomain G.V.A :=
   have e : G.V.generic.ideal = ⊥ := le_bot_iff.1 <| le_of_forms fun s m =>
     G.eq_zero s.mem (Y.generic_eq_bot.le (Y.generic_ideal.ge ((G.generic s).1 m)))

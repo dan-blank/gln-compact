@@ -26,14 +26,6 @@ protected theorem min {u v : ι → P → ℝ} (h : BoundedSize R u) (h' : Bound
 
 end BoundedSize
 
-theorem negligibleOn_iff : NegligibleOn R S u ↔ Negligible (fun x : Σ i, S i => R x.1) fun x => ‖u x.1 x.2‖ / majorant x.2.1 := by
-  constructor
-  · rintro ⟨ε, a, b⟩
-    exact (a.comp Sigma.fst).of_nonneg (fun _ => div_nonneg (norm_nonneg _) (majorant_pos _).le) fun x => (div_le_iff₀ (majorant_pos _)).2 (b _ _ x.2.2)
-  · intro h
-    obtain ⟨ε, a, -, b⟩ := h.exists_uniform Sigma.fst
-    exact ⟨ε, a, fun i p hp => (div_le_iff₀ (majorant_pos _)).1 ((le_abs_self _).trans (b ⟨i, p, hp⟩))⟩
-
 namespace NegligibleOn
 
 theorem of_pow (h : ∀ K : ℕ, ∃ M, ∀ i, ∀ p ∈ S i, ‖u i p‖ ≤ M / big (R i) ^ K * majorant p) : NegligibleOn R S u :=

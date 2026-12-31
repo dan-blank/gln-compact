@@ -88,16 +88,5 @@ theorem IsTrue.test_eq : ∀ᶠ T in theories P d, ∀ ⦃H a χ M u⦄, T.Div =
     (by rwa [e, map_smul, points_smul test (exp_pos s).le div, smul_smul, ← mul_pow, ← exp_add, neg_add_cancel, exp_zero, one_pow, one_smul])]
   exact (map_smul (lineTest ..) ..).symm
 
-theorem IsTrue.test_eq_class {ζ : Exact.Class P} {m} (valid : ζ.IsValid m)
-    (same : ∀ 𝔭 ∈ S, Near.Computes d (K.V s) (special pr 𝔭) ζ (weightTestProduct N φ K.forms (special pr 𝔭) (cutoffAt n ρ s))) :
-    ∀ᶠ T in theories P d, ∀ ⦃H a χ M⦄, T.Div = Deg H → T.IsTest (fun _ => True) a χ → T.LiesOn G M →
-      K.test d s D H (hilbertOf H χ M) = hilbertTest H d ζ D (derive H (Cox.const d 0) (points K.lines) (hilbertOf H χ M)) := by
-  filter_upwards [h.test_eq meet le good, meet.tendsto valid same le, eventually_theories_of_rich (Near.degree_eq valid meet.div meet.nonneg), eventually_theories_of_rich (Near.exists_glues h.family S),
-    eventually_true, S.eventually_all.2 fun 𝔭 i => (h.lifts (d := d) (good 𝔭 i) s).1.bound] with T eq lim deg glue true bound H a χ M all test on
-  obtain ⟨b, t⟩ := thick_top.exists_op test (points K.lines)
-  obtain ⟨u, g⟩ := glue _ fun 𝔭 i => ((bound 𝔭 i).choose_spec (t.mono (by simp))).1
-  erw [eq all test on g, ← true.const_eq, derive_eq all, hilbertTest_eq all true.const_eq]
-  exact ((lim (t.1.mono (by simp)) (fun _ _ => ⟨_, t.mono (by simp)⟩) g M on).congr (deg thick_top t.1 trivial)).mono_left Nat.hyperfilter_le_atTop
-
 end FactorListData
 end FormsAsCovers.Summit.Fibres

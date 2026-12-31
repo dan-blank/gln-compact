@@ -82,28 +82,4 @@ theorem exists_isCarried (holds : Sites.Holds W R j) {V} (bounded : Sites.IsBoun
   simp only [Finset.mem_univ, iSup_pos, Finset.card_univ, ← mul_assoc] at key
   exact key.imp fun _ => .imp_right fun k => Prime.img_columns (x.map j) ▸ k.mono lt.le
 
-theorem nears_lift [NeZero d] (holds : Sites.Holds W R j) (big : X.IsBig H) (fg : ∀ a, (U.1 a).FG) (ker : ∀ a, (f.app a).hom.ker = U.1 a) {V} (bounded : Sites.IsBounded W R j p V)
-    (le : V ≤ (Mx.lin (onFrames W Z)).ker) (lim : Tendsto (fun n : ℕ => dm (U.1 (a + o + T.deg (n, n))) / n ^ 2) atTop (𝓝 (mass V))) (pos : 0 < ε) :
-    W.Nears (fun _ => (R a p).1.1) (Sites.family T L a o (lift L J U).1) V ε := by
-  have := t.space
-  obtain ⟨V', ⟨𝒵, x, y⟩, close⟩ := exists_isCarried t t' mat holds bounded (div_pos pos three_pos)
-  have small : mass (V'.map (Mx.lin (onFrames W Z))) ≤ ε / 3 := (relLength_map_left _ _ ⊥).trans_le ((relLength_mono₂ le_rfl le).trans close.2)
-  have size (b) : mass (((lift L J U).1 b).comap (.proj () : (Unit → L.mod.obj b) →ₗ[Y.flat.Cᵐᵒᵖ] _)) = dm (U.1 b) := (mass_family _).trans (dim_lift₂ big t fg)
-  have one : Tendsto (fun n : ℕ => (n + 1 : ℝ) / n) atTop (𝓝 1) := by simpa using (tendsto_natCast_div_add_atTop (1 : ℝ)).inv₀ one_ne_zero
-  replace lim : Tendsto (fun n : ℕ => mass (Sites.family T L a o (lift L J U).1 (n, n)) / n ^ 2) atTop (𝓝 (mass V * 1 ^ 2)) :=
-    ((lim.comp (tendsto_add_atTop_nat 1)).mul (one.pow 2)).congr fun n => by
-      rw [size, Function.comp, Nat.cast_succ, div_pow, div_mul_div_cancel₀ (by positivity)]; rfl
-  have diag {g : ℝ × ℝ → ℝ} {r} (k : Tendsto (fun v => g v / area v) atTop (𝓝 r)) : Tendsto (fun n : ℕ => g (n, n) / n ^ 2) atTop (𝓝 r) :=
-    (k.comp (tendsto_atTop_diagonal.comp tendsto_natCast_atTop_atTop)).congr (by simp [area, _root_.sq])
-  have image := diag (y.tendsto holds.clears)
-  refine ⟨𝒵, V', x, close.mono (by linarith), ?_⟩
-  filter_upwards [image.eventually_le_const (u := ε) (by linarith), ((lim.add image).sub (diag (x.tendsto holds.clears))).eventually_le_const (u := ε)
-    (by linarith [le_of_abs_le close.abs_le]), eventually_gt_atTop 0] with n l₁ l₂ n0
-  simp only [← add_div, ← sub_div, div_le_iff₀ (by positivity : (0 : ℝ) < n ^ 2)] at l₁ l₂
-  have : xs (𝒵 (n, n)) (Sites.family T L a o (lift L J U).1 (n, n)) ≤ mass ((𝒵 (n, n)).map (.piMap fun _ => across L L' f _)) :=
-    by
-      refine le_of_le_of_eq ?_ (relLength_map_left (.piMap fun _ : Unit => across L L' f (a + o + T.deg (((n : ℝ), (n : ℝ)) + 1))) (𝒵 (n, n)) ⊥).symm
-      exact relLength_mono₂ le_rfl fun v m => ker_across (J := J) (L' := L') t t' (ker _) (congrFun (LinearMap.mem_ker.1 m) ())
-  exact .of_mass (this.trans l₁) (by linarith only [this, l₂])
-
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement

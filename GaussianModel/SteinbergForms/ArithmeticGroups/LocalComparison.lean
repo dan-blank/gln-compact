@@ -94,7 +94,6 @@ def onX : Split D' Scal ℚ_[p] where
   continuous_mat := (Split.continuous_mat _).comp continuous_agree_symm
   continuous_single := continuous_agree.comp (Split.continuous_single _)
 
-theorem isAt_onX : P.onX.IsAt P.place := P.isAt_split _
 @[simp] theorem onX_otherAlgebraAddr (d) : P.onX.mat (otherAlgebraAddr d) = P.mat d := by simp [onX, otherAlgebraAddr_apply]
 
 @[simp] theorem onX_addr (x) : P.onX.mat (Full.addr x) = P.full.mat x := by

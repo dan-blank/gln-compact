@@ -14,10 +14,6 @@ variable {n k : ℕ} [HasField n] {P ι κ : Type} [Setting n P] {R T : ι → �
 
 theorem Uniformly.evenly (h : Uniformly θ) : Evenly R θ := ⟨_, .const 1, by simpa using! h⟩
 
-theorem Evenly.bounded (h : Evenly R θ) (l) : Bounded R fun i => (θ i).seminorm l :=
-  let ⟨_, b, u⟩ := h
-  (u l).elim fun A => ((Bounded.const A).mul b).of_nonneg fun _ => Test.seminorm_nonneg _ _
-
 theorem Uniformly.fnOf (h : Uniformly θ) (hM : Bounded R fun i => (M i : ℝ)) (lev : ∀ i, (θ i).level ∣ M i) (s) : Evenly R fun i => fnOf s (θ i) := by
   cases s
   · exact h.evenly

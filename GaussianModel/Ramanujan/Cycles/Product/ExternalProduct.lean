@@ -116,15 +116,6 @@ theorem gysin_box_left [f.Onto] (g : X.G) (t) : (f.prod (.id C')).gysin (g, 0) (
 theorem gysin_box_right [f'.Onto] (g : X'.G) (t') : ((Covering.Hom.id C).prod f').gysin (0, g) (β.box t t') = β.box t (f'.gysin g t') :=
   (congrArg (todd _) (by rw [β.push_box, Hom.push_id])).trans (map_todd _ (β.twist_right t g) (f'.push t')).symm
 
-theorem box_mem_below {i j : ℕ} {t : C.Test ρ} {t' : C'.Test ρ'} (h : t ∈ C.below ρ (i + 1)) (h' : t' ∈ C'.below ρ' j) :
-    β.box t t' ∈ (C.prod C').below τ (i + j) := by
-  refine Submodule.map₂_le.1 ?_ t h t' h'
-  rw [below, below, Submodule.map₂_span_span, Submodule.span_le]
-  rintro _ ⟨_, ⟨c, V, o, d, rfl⟩, _, ⟨c', V', o', d', rfl⟩, rfl⟩
-  refine Set.mem_of_eq_of_mem (β.box_of o o') (of_mem_below (β.on_dom o o') fun z m => ?_)
-  have m := (on_box o.self o'.self).2 m
-  linarith [d _ m.1, d' _ m.2, dim_le_pt_prod X X' z]
-
 theorem box_gen [IsAlgClosed k] (x : X.Point) (x' : X'.Point) (m m') :
     β.box (C.gen ρ x m) (C'.gen ρ' x' m') = (C.prod C').gen τ (x.prod x') (β.map m m') := by
   by_cases h : x ∈ C.Z ∧ x' ∈ C'.Z
@@ -152,18 +143,6 @@ theorem box_point [IsGround k] {z : (X.prod X').Point} (h : z ∈ (C.prod C').Z)
 
 variable {Δ Δ' P P' Q : Type} [Group Δ] [Group Δ'] [AddCommGroup P] [Module ℂ P] [AddCommGroup P'] [Module ℂ P'] [AddCommGroup Q] [Module ℂ Q]
   {E : X.Covering Δ} {E' : X'.Covering Δ'} {σ : Representation ℂ Δ P} {σ' : Representation ℂ Δ' P'} {υ : Representation ℂ (Δ × Δ') Q}
-
-theorem recolour_box (γ : External σ σ' υ) (R : LocalSystemAddMap C ρ E σ) (R' : LocalSystemAddMap C' ρ' E' σ') (S : LocalSystemAddMap (C.prod C') τ (E.prod E') υ)
-    (h : ∀ z ∈ (C.prod C').Z, ∀ m m', S.map z (β.map m m') = γ.map (R.map ((X.fst X').pt z) m) (R'.map ((X.snd X').pt z) m')) :
-    recolour S (β.box t t') = γ.box (recolour R t) (recolour R' t') := by
-  induction t using Test.induction with
-  | of c _ V _ _ o =>
-    induction t' using Test.induction with
-    | of c' _ V' _ _ o' =>
-      rw [β.box_of o o', recolour_of _ o, recolour_of _ o', recolour_of _ (β.on_dom o o'), γ.box_of (o.mono R.dom_subset) (o'.mono R'.dom_subset)]
-      exact of_congr (γ.on_dom (o.mono R.dom_subset) (o'.mono R'.dom_subset)) fun z m => h z ((β.on_dom o o').2 m).1 ..
-    | _ => simp only [map_zero, map_add, *]
-  | _ => simp only [map_zero, map_add, LinearMap.add_apply, LinearMap.zero_apply, *]
 
 end External
 end RamanujanBound.Variety

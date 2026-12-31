@@ -1,6 +1,9 @@
 import GaussianModel.SteinbergForms.Crossing.Main
-import GaussianModel.SteinbergForms.Automorphic.Consequences
-import GaussianModel.LanglandsGroup.Models.GL3
+import GaussianModel.SteinbergForms.Automorphic.Main
+import GaussianModel.SteinbergForms.Automorphic.StandardLFunction.Main
+import GaussianModel.Ramanujan.Main
+import GaussianModel.LanglandsGroup.Models.Isogeny
+import GaussianModel.SteinbergRankThree.Congruence.SteinbergForms
 
 namespace SteinbergForms
 open GaussianFoundations
@@ -13,9 +16,5 @@ theorem geometry : Analysis.Geometry := by
   obtain ⟨O, inherits, fin, -⟩ := equipped.exists_isogeny SteinbergRankThree.Isogeny.Tate.parameter_eq
   obtain ⟨φ, form, ne⟩ := Crossing.exists_form _ st
   exact inherits.reaches (LanglandsGroupTheory.reaches_self (form.coefficientIn ne (Filter.Eventually.mono ramanujan fun _ h => (norm_sum_le ..).trans (by simp [h])) fin))
-
-theorem claims : Statement.Claims := Analysis.claims geometry
-
-theorem virtualCovers : Statement.VirtualCovers := Analysis.virtualCovers geometry
 
 end SteinbergForms

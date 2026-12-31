@@ -90,30 +90,4 @@ theorem exists_chambers (h : c ∈ V) (p : Primitive F₀) : ∃ F, Primitive F 
     grw [← single_le_sum T (mem_univ (s.map Prod.fst)), ← (one_le_div (half_pos (ν₀ _))).2 ((ql _).le.trans this), fR j s, RS j]
     linarith [sum_nonneg (s := univ) fun k _ => R₀ j k]
 
-theorem eventually_schwarz (h : c ∈ V) {Y N T} (b : Bounded Y) (n : N ∈ close Y) (near : T ∈ margin (v.over c)) : ∃ F, Primitive F ∧ ∃ C ≥ 0, ∀ᶠ X in L.long v V,
-    ∀ (ν e : Option (Fin 2) → ℝ) (d : Side → ℝ), ∀ l > 0, ∀ t > 0, ∀ δ ≥ 0, (∀ k, 0 < ν k) → (∀ k, 0 < d k) → (∀ k, e k + (C + 2 / ν k) * δ < l * d (c.side k)) →
-    ∀ (τ : Pt (m + 1) → ℝ) (E M : ℝ), (∀ P ⊆ T, Affinoid P → (∃ x ∈ Y, ∀ z ∈ P, (x, z) ∈ N) → (∀ z ∈ P, ∀ k, lg (growth v (c.side k) z) ∈ Set.Icc 0 (ν k)) →
-      NearPsh P τ E ∧ ∀ z ∈ P, τ z ≤ M + ∑ k, e k * lg (growth v (c.side k) z) ∧ (z ∈ (v.over c).piece F 0 ∩ X.tubes d t → τ z ≤ M - δ - l * t)) →
-    ∀ z ∈ Y ∩ (v.over c).piece F 0, τ z ≤ M - δ + 2 * E := by
-  obtain ⟨⟨F₀, p, H⟩, F₁, q, sub⟩ := And.intro ((v.over c).exists_corners b n) near
-  obtain ⟨F, p, dvd, k⟩ := L.exists_chambers v h (Primitive.mul p q)
-  obtain ⟨μ, o, H, sub⟩ := (eventually_mem_nhdsWithin.and <| (H F (dvd_of_mul_right_dvd dvd)).and <|
-    ((Rat.continuous_coe_real.tendsto' 0 0 (by simp)).mono_left nhdsWithin_le_nhds).eventually (sub F (dvd_of_mul_left_dvd dvd))).exists
-  obtain ⟨C, C₀, k⟩ := k μ (mod_cast o)
-  refine ⟨F, p, C, C₀, k.mono fun X k ν e d l l₀ t t₀ δ δ₀ ν₀ d₀ lt τ E M psh z ⟨y, j⟩ => le_of_forall_pos_le_add fun ε ε₀ => ?_⟩
-  obtain ⟨Φ, P, _, cover, k⟩ := k ν e d l l₀ t t₀ δ δ₀ ν₀ d₀ lt
-  obtain ⟨zero, i, j⟩ := cover z j
-  obtain ⟨fence, ⟨Ψ, span, eq⟩, ch⟩ := k i
-  have ⟨ι, _, a, b, u, mon, corner⟩ := ch
-  obtain ⟨s, cover, H⟩ := H ι a b _ u mon
-  obtain ⟨Q, mem, j⟩ := cover ⟨y, j⟩
-  obtain ⟨aff, le, small, har, peak⟩ := H Q mem
-  obtain ⟨⟨φ, psh, near⟩, bd⟩ := psh Q (le.trans (ch.subset.trans sub)) aff small fun z j k =>
-    ⟨by simpa using log_le_log₂ one_pos (one_le_growth (ch.subset (le j)) k), (fence z (le j)).2 k⟩
-  obtain ⟨x, ⟨j', top⟩, l⟩ := peak _ (psh.add (G := -Ψ) (Submodule.span_induction (by rintro _ ⟨g, k, rfl⟩; exact har g k.1 (k.2.subset le)) (.const 0)
-    (fun _ _ _ _ => .add) (fun r _ _ k => k.const_mul r) (neg_mem span))) z j ε ε₀
-  simp only [Pi.neg_apply, ← eq z (le j), ← eq x (le j')] at l
-  have := (abs_le.1 (near z j)).2; have := (abs_le.1 (near x j')).1
-  obtain k | k := corner x (le j') top; exacts [by linarith [k.2, (bd x j').2 k.1], by linarith [(bd x j').1]]
-
 end SteinbergForms.Leaf.Setting

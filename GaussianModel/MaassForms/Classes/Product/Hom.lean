@@ -38,21 +38,6 @@ theorem ht_eq (i) (a : V.field A) : V'.ht (e i) (f.emb A) = c i * V.ht i A := by
 theorem ht_eq_zero {j} (h : j ∉ Set.range e) (a : V.field A) : V'.ht j (f.emb A) = 0 := V'.ht_eq_zero (f.fieldOn a) (by simpa using h)
 theorem finiteHeight_emb_iff (a : V.field A) : V'.FiniteHeight₂ (f.emb A) ↔ V.FiniteHeight₂ A := by
   rw [V'.bdl_iff_forall_var_of_fieldOn (f.fieldOn a), V.finiteHeight_iff₂]; simp [a, f.var_finiteHeight_emb_iff]
-theorem step_eq (i) (a : V.field A) (w) : (V'.var (e i)).step (f.emb A) (c i * w) = f.emb ((V.var i).step A w) := by
-  have := (V.curve i).rich
-  have a₁ := (V.var_field i).ge a
-  have a₂ := (V'.var_field (e i)).ge (f.field a)
-  have s := (V.var_field i).le ((V.var i).subbundle_step a₁ w).1
-  refine eq_of_le_of_rk_le ((V'.var _).step_le_of_h0 a₂ ((V'.var_field _).ge (f.field s)) (f.emb.mono s a ((V.var i).step_le a₁ w)) ?_) ?_
-  · rw [f.h0 i w a, f.h0 i w s, (V.var i).h0_step_of_le a₁ le_rfl]
-  · refine (f.emb.rk_eq s).trans_le (Morphisms.rk_step_le _ a₁ fun t => le_of_mul_le_mul_left ?_ (f.pos i))
-    have b := (V'.var (e i)).subbundle_step a₂ (c i * w)
-    linarith [(V'.var _).h0_eq_step a₂ (c i * w), (V'.var _).le_ht b (c i * (w - t)), f.h0 i w a, f.h0 i (w - t) a,
-      (V'.var _).h0_mono b.1 a₂ ((V'.var _).step_le a₂ _) (c i * (w - t))]
-theorem const_iff [Finite ι] (a : V.field A) : V'.const (f.emb A) ↔ V.const A :=
-  ⟨fun h => V.const_iff.2 ⟨(f.finiteHeight_emb_iff a).1 (V'.finiteHeight_of_const₂ h), fun i => by
-    simpa [f.ht_eq i a, (f.pos i).ne'] using V'.ht_eq_zero (V'.const_le_fieldOn ∅ h) (Set.notMem_empty (e i))⟩, f.const⟩
-
 theorem sys_sys {N A : Ω.Sub Unit} (n : V.field N) (a : V.field A) : f.sys (Maass.sys N A) = Maass.sys (f.emb N) (f.emb A) := Sys.map_sys _ n a
 
 @[simp] theorem sys_one : f.sys 1 = 1 := by rw [Sys.one_def, f.sys_sys (Class.top _) (Class.bot _)]; simp [Sys.one_def]
@@ -84,14 +69,6 @@ theorem fixed_iff (x : X.Over V.const V.field) : V'.Fixed (f.sys X) ↔ V.Fixed 
   have b := f.emb.map_inf (V.const_le x.1) x.2 ▸ f.finiteHeight_emb_iff (Class.inf _ (V.const_le x.1) x.2)
   exact V'.fixed_sys.trans ⟨fun h => ⟨x, b.1 h.2.2.2⟩, fun h => ⟨o.1, o.2.1, o.2.2, b.2 h.2⟩⟩
 theorem fixed (x : V.Fixed X) : V'.Fixed (f.sys X) := (f.fixed_iff x.1).2 x
-theorem degree_eq (i) (x : X.Over V.const V.field) : (V'.var (e i)).degree (f.sys X) = c i * (V.var i).degree X := by
-  have n := V.const_le x.1
-  simp only [Hom.sys, Sys.map, Curve.Var.degree_sys, PartialFieldEmb.toPPoint_apply, ← f.emb.map_inf n x.2, f.emb.exc_apply_apply n x.2]
-  exact (congrArg (· / _) (f.ht_eq i (Class.inf _ n x.2))).trans (mul_div_assoc ..)
-
-theorem degree_eq_zero {j} (h : j ∉ Set.range e) (x : X.Over V.const V.field) : (V'.var j).degree (f.sys X) = 0 :=
-  V'.degree_of_notMem (f.overOn x) (by simpa using h)
-
 @[simps] def copy (d : ι ↪ ι') (s : ι → ℝ) (hd : ∀ i, e i = d i) (hs : ∀ i, c i = s i) : V.Hom V' d s :=
   ⟨f.emb, fun i => hs i ▸ f.pos i, f.const, fun {_ _ _ i} a => hd i ▸ f.mem a, fun i w a => by rw [← hd, ← hs]; exact f.h0 i w a⟩
 
@@ -103,9 +80,6 @@ def comp (g : V'.Hom V'' e' c') (f : V.Hom V' e c) : V.Hom V'' (e.trans e') fun 
   h0 i w a := by rw [mul_assoc, mul_assoc, ← f.h0 i w a]; exact g.h0 _ _ (f.field a)
 
 @[simp] theorem comp_emb (g : V'.Hom V'' e' c') : (g.comp f).emb A = g.emb (f.emb A) := rfl
-
-theorem comp_sys (g : V'.Hom V'' e' c') (x : X.Over V.const V.field) : (g.comp f).sys X = g.sys (f.sys X) :=
-  (g.sys_sys (f.field (V.const_le x.1)) (f.field x.2)).symm
 
 def part {U : Product Ω κ} {U' : Product Ω' κ'} {t : κ ↪ ι} {t' : κ' ↪ ι'} (h : U.IsSubproduct V t) (h' : U'.IsSubproduct V' t') (d : κ ↪ κ') (hd : ∀ a, t' (d a) = e (t a))
     (l : V.const ≤ U.const) (l' : V'.const ≤ U'.const) (m : ∀ ⦃μ : Type⦄ [Finite μ] ⦃A : Ω.Sub μ⦄, U.const A → U'.const (f.emb A)) :
@@ -137,8 +111,6 @@ def IsSubproduct.hom {W : Product Ω ι'} (h : V.IsSubproduct W e) (l : V.const 
 @[simp] theorem IsSubproduct.hom_emb {W : Product Ω ι'} (h : V.IsSubproduct W e) (l) : (h.hom l).emb A = A := rfl
 
 @[simp] theorem IsSubproduct.hom_sys {W : Product Ω ι'} (h : V.IsSubproduct W e) (l) : (h.hom l).sys X = X := X.sys_source
-
-abbrev restrictHom (V : Product Ω ι) (t : κ ↪ ι) : (V.restrict t).Hom V t 1 := (V.restrict_le t).hom le_rfl
 
 abbrev Hom.id (V : Product Ω ι) : V.Hom V (.refl ι) 1 := (IsSubproduct.of_const (W := V) (e := .refl ι) (fun _ => rfl) le_rfl).hom le_rfl
 

@@ -53,12 +53,6 @@ theorem step_move {M} (F : Frame W M) (g b t) : step (F.move g) b t = perm g (st
 
 variable [Sheaves L] [Places L] {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings] {v : L.Place} {s s' : Finset (Option Fld)} {A : Option Fld → ℝ → L.Sub Unit}
 
-theorem isUnitAt_mul : IsUnitAt v U.1 → IsUnitAt v V.1 → IsUnitAt v (U * V).1 := fun ⟨u, h⟩ ⟨w, k⟩ => by
-  have r {f : L.Map Unit Unit} {g : Lin.Map _ Unit Unit} (h : val v f.graph = g.graph) : Reduction.Reduces (val v) f g := ⟨f.graph, by simp [h]⟩
-  refine ⟨u * w, Lin.Sub.ext fun x => ?_⟩
-  rw [← Sum.elim_comp_inl_inr x]
-  exact (((r h).comp (r k)).rel_iff (R := (U * V).1.graph) (by simp) _ _).trans (.trans (by simp) Lin.Map.rel_graph.symm)
-
 variable (Q) in
 def Always (S : Set Site) (P : ∀ M : Width τ, Frame W M → Posn → (L.Map Unit Unit)ˣ → Prop) : Prop :=
   ∀ (M : Width τ) [M.Linear] (F : Frame W M) (T : Set Site), 0 < M.scale → T.Infinite → [S, F.sites, T].Pairwise Disjoint →

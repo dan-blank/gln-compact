@@ -34,13 +34,6 @@ theorem IsLine.exists_completion [Divisible G] (C : Curve k G P) [C.IsLine] (o :
     rw [K, Line.Pt.K, ← ρ.K m u a, h (v.field_K m ψ)]; exact (inv (c _ _ (v.field_K m ψ))).symm
   exact ⟨e'.pt x, fun T m ψ => K T m ψ ▸ c _ _ (v.field_K m ψ), fun _ _ _ => v.eq_val fix K⟩
 
-theorem IsLine.exists_affine [Divisible G] (C : Curve k G P) [C.IsLine] (o : P) :
-    ∃ (A : Type) (_ : AddCommGroup A) (_ : Module ℚ A) (_ : MulAction G A) (_ : Translates G A) (C' : Curve k G A) (e : C.Ext C'),
-      C'.IsLine ∧ C'.IsAffine ∧ C'.IsFull ∧ e.emb = .id k ∧ e.pt o = 0 ∧
-      ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {Q : Type} [MulAction G Q] [Points G Q] {C'' : Curve Ω G Q} [C''.IsLine] (e' : C'.Ext C'') (v : C''.Var),
-        v.const ≤ e'.emb.range → v.Rational (e'.pt 0) → v.HasAllPoints :=
-  let ⟨A, _, _, _, _, C', e, h⟩ := exists_completion C o; ⟨A, _, ‹_›, _, ‹_›, C', e, h.2⟩
-
 theorem IsLine.exists_functionField [Divisible G] (C : Curve k G P) [C.IsLine] (f : C.IsFull) (o : P) :
     ∃ (Ω : Lin) (_ : World Ω) (_ : IsRich Ω) (A : Type) (_ : AddCommGroup A) (_ : Module ℚ A) (_ : MulAction G A) (_ : Translates G A) (Φ : C.FunctionField Ω A),
       Φ.curve.IsLine ∧ Φ.curve.IsAffine ∧ Φ.curve.IsFull ∧ Φ.ext.pt o = 0 ∧ Φ.var.base = 0 ∧ Φ.var.HasAllPoints := by

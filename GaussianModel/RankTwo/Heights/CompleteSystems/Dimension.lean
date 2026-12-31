@@ -68,10 +68,6 @@ theorem convexOn_dim : ConvexOn ℝ (Ici 0) fun θ => θ * 𝓕.dim τ θ := by
   have a := e x p; have b := e (x + t) (by positivity); have c := e (x + t + t) (by positivity)
   simp only [← add_assoc] at b c; linarith
 
-theorem dim_mono (p : 0 < θ) (l : θ ≤ θ') : 𝓕.dim τ θ ≤ 𝓕.dim τ θ' := by
-  have q := p.trans_le l
-  simpa [p.ne', q.ne'] using (𝓕.convexOn_dim v).secant_mono (a := 0) self_mem_Ici p.le q.le p.ne' q.ne' l
-
 theorem le_dim (p : 0 < θ) : τ.a * τ.b - ∫ Λ, density τ.a τ.b τ.k (τ.m Λ) ≤ 𝓕.dim τ θ := by
   obtain ⟨I, 𝒰, _, N, κ, ⟨_, _, _⟩, f, e⟩ := 𝓕.exists_dim_eq v
   have h := OppositeSectionBounds.raise (m' := τ.m + θ) f (add_nonneg v.k p.le) v.m fun _ => le_add_of_nonneg_right p.le

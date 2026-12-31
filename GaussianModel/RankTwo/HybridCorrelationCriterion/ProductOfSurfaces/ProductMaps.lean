@@ -17,9 +17,6 @@ variable (u : ℕ → ℕ) (A : Multi) {B : Multi} {n : ℕ}
 @[irreducible] def init (n) [NeZero n] : Arrow (A.scaled u n) (A.scaled u (n + 1)) (MultiSurfaceFunctions.init n A.k).sysMap _root_.id fun i => (i.1.castSucc, i.2) :=
   (A.morphism_init n).arrow u _ fun _ => rfl
 
-@[irreducible] def front (n) [NeZero n] : Arrow (A.scaled u (n + 1)) ((A.upow (hyperfilter ℕ)).scaled u n) (MultiSurfaceFunctions.front n A.k).sysMap (fun i => (i.1.castSucc, i.2)) _root_.id :=
-  (A.morphism_curryLast n).arrow u _ fun _ => rfl
-
 variable {A}
 
 @[irreducible] def IsSlice.arrow {f : A.Hom B} {j : Fin n} {σ} (h : IsSlice f j σ) (u) : Arrow (A.scaled u n) ((B.S j).V.family.scale u) (Sys.map σ.toPPoint) (j, ·) _root_.id :=

@@ -43,12 +43,6 @@ theorem pol_eq (a : L) : z.pol a = rk ((x (φ a).graph).comap .inr) := by
 
 theorem range_eq (f : a ∈ z.finite) (i : a * a = a) : x (φ a).range = (ψ (z a)).range := ((h.hasValue f).range_eq (by rw [← map_mul, i])).symm
 
-theorem null_eq {ι : Type} [Fintype ι] {p : Matrix ι ι L} (f : ∀ i j, p i j ∈ z.finite) (i : p * p = p) :
-    x (Op.null fun i j => φ (p i j)) = Op.null fun i j => ψ (z (p i j)) :=
-  SpecialPoints.value_null (SpecialPoints.onRing φ z.finite.incl) (SpecialPoints.onRing ψ (z.restrict le_rfl)) (x := x.toSpec)
-    (p := .of fun i j => .mk _ (f i j)) (fun r => h.hasValue r.mem)
-    (Matrix.map_injective (f := z.finite.incl.toRingHom) (fun _ _ => CSubring.Ty.ext) (Matrix.map_mul.trans i))
-
 theorem unique {z' : Special L E} (k : z'.IsPoint φ x ψ) : z = z' :=
   ext_entire fun _ m => SpecialPoints.injective ψ ((h.hasValue (z.entire_le m)).unique (k.hasValue (z'.entire_le m)))
 
@@ -135,20 +129,6 @@ theorem exists_of_point (φ : OpsIn L Λ) (x : Point Λ Ω) (h : ∀ c ∈ const
     exacts [⟨_, (v 0 (zero_mem _)).trans (by simp [n])⟩, ⟨_, v a (z.mem_of_ne_zero n)⟩]
   exact ⟨F, _, z, ψ, .of_entire fun a m => i.eq_iff.1 ((v a (z.entire_le m)).trans (p _).symm), s, c⟩
 
-theorem existsUnique_of_point (φ : OpsIn L Λ) (x : Point Λ Ω) (h : ∀ c ∈ consts L, ∃ b, HasValue x.toSpec (φ c) b) {ψ : OpsIn E Ω} (s : Surjective ψ) :
-    ∃! z : Special L E, z.IsPoint φ x ψ := by
-  obtain ⟨F, _, z, χ, p, -⟩ := exists_of_point φ x h
-  obtain ⟨j, e⟩ : ∃ j : F →+* E, ∀ a, ψ (j a) = χ a :=
-    let e := RingEquiv.ofBijective ψ ⟨SpecialPoints.injective ψ, s⟩; ⟨e.symm.toRingHom.comp χ.toRingHom, fun _ => e.apply_symm_apply _⟩
-  have k : (z.map ⟨j, fun _ _ => SpecialPoints.injective ψ (by simp [e]), fun _ => by rw [← ψ.rank_map, e, χ.rank_map]⟩).IsPoint φ x ψ := by
-    simpa [IsPoint, e] using p
-  exact ⟨_, k, fun _ h => h.unique k⟩
-
 end Special
-
-theorem specialisationsAgree : SpecialisationsAgree := fun L E _ _ =>
-  ⟨.ofBijective (fun z : Special L E => (⟨z.point, fun _ m => ⟨_, z.point_graph (z.finite.const_mem m)⟩⟩ : Specialisation L E))
-    ⟨fun _ _ e => Special.ext_point fun _ _ X => congrArg (fun x : Specialisation L E => x.1 X) e,
-      fun x => (Special.exists_point_eq x.1 x.2).imp fun _ => Subtype.ext⟩, Special.isPoint_point⟩
 
 end QuaternionForms

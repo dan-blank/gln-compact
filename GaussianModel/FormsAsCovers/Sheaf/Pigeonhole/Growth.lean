@@ -75,16 +75,4 @@ theorem exists_bounds (r : ℕ) (e : ℝ → ℕ) : ∃ e' : ℝ → ℕ, ∀ {K
   rw [pow_add, pow_add, ← mul_assoc]; gcongr
   exact (Nat.le_ceil _).trans (mod_cast (Nat.lt_pow_self (by omega)).le)
 
-theorem exists_grows (h : Y.Axioms) (p : IsPolytope H) (ht : 0 < t) (le : t • Y.H ≤ H) : ∃ e, Grows Y H e := by
-  obtain ⟨s, ne, eH⟩ := p
-  have this δ (hδ : 0 < δ) : ∃ e, ∀ᶠ i in late, ∃ μ ≥ 1, ∃ R : Ray K Y.F e μ δ, Narrow Y (δ • H) δ R.prod ∧
-      excess K (2 ^ e * μ) (tens (Y.pad (s.card • H) i) R.prod) ∅ ≤ δ := by
-    obtain ⟨e, C, k⟩ := h.exists_ray (s.card • H) (h.eventually_move 0 (mul_pos hδ ht) hδ) hδ
-    obtain ⟨c, l⟩ := pow_unbounded_of_one_lt C one_lt_two
-    exact ⟨e + c, ((h.tendsto_pad _).eventually k).mono fun i ⟨μ, m, R, u, few⟩ => ⟨μ, m, raise R (by linarith) le_self_add,
-      (Narrow.of_moves u).mono (by simpa [mul_smul] using smul_le_smul_of_nonneg_left le hδ.le) le_rfl,
-      (excess_mono (by gcongr; exact l.le.trans (by gcongr <;> simp)) le_rfl le_rfl).trans few⟩⟩
-  choose! e k using this
-  exact (exists_bounds s.card e).imp fun _ g => g ne h le_rfl eH ht le k
-
 end FormsAsCovers.Sheaf

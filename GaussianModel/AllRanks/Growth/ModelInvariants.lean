@@ -65,10 +65,6 @@ theorem invariants_val : invariants j T (Y.val j T) := fun _ p =>
 theorem val_map (i : SitedFieldEmbedding Ω Ω') : i (Y.val j T) = Y.val (i.comp j) fun b l => i (T b l) :=
   eq_val fun _ _ A => (A.gap_emb j T _ i).trans_le (A.gap_le j T)
 
-variable {j T} in
-theorem emb_val {j' : SitedFieldEmbedding k Ω'} {T'} (h : SameCounts j T j' T') : h.emb (Y.val j T) = Y.val j' T' :=
-  eq_val fun _ _ A => (h.gap_emb (Y.invariants_val j T) _).trans_le (A.gap_le j T)
-
 variable {T} in
 theorem val_of_alike {T'} (h : ∀ b, Alike (T b) (T' b)) : Y.val j T = Y.val j T' :=
   eq_val fun _ _ A => A.gap_eq_of_alike j h _ ▸ A.gap_le j T

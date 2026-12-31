@@ -126,9 +126,6 @@ variable {k : Type} [Field k] [Module k L.M]
 
 instance : Module k (Germs l L).M := inferInstanceAs (Module k (Germ l L.M))
 
-omit [Finite ι] in
-theorem smul_element (a : k) (x : I → ι → L.M) : a • element l x = element l (a • x) := rfl
-
 omit [Finite κ] in
 theorem act_element (f : Matrix κ ι k) (x : I → ι → L.M) : act f (element l x) = element l fun n => act f (x n) := by
   ext a

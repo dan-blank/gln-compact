@@ -37,10 +37,6 @@ theorem Movable.top : Movable A (⊤ : Class Ω) := .of_forall fun _ _ _ _ _ _ =
 theorem Movable.inf {P Q : Class Ω} (p : Movable A P) (q : Movable A Q) : Movable A (P ⊓ Q) :=
   (p.and q).mono fun _ h _ _ _ x o => ⟨h.1 x.1 o, h.2 x.2 o⟩
 
-theorem Movable.of_fix {P : Class Ω} (z : Z.Countable) (d : Disjoint Z A)
-    (h : ∀ g : Equiv.Perm Site, (∀ s ∈ Z, g s = s) → ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, P X → P (perm g X)) : Movable A P :=
-  ⟨Z, z, fun g f _ _ _ _ x _ => h g (fun s m => f s ⟨m, Set.disjoint_left.1 d m⟩) x⟩
-
 theorem Movable.off (z : Z.Countable) : Movable A (On Zᶜ : Class Ω) := ⟨Z, z, fun g f _ _ _ X x o =>
   On.mono (On.inter o (On.image x g)) fun _ ⟨a, s, n, e⟩ m => n (by rwa [g.injective (e.trans (f _ ⟨m, a⟩).symm)])⟩
 
@@ -180,9 +176,6 @@ theorem cls_drop : (C.drop J).cls S X ↔ ∀ k ∉ J, C.fits k X ∧ (k ∉ S �
   · simp [m, fits]
 
 theorem cls_le_drop (J S) : C.cls S ≤ (C.drop J).cls S := fun _ _ _ x => C.cls_drop.2 fun k _ => C.cls_iff.1 x k
-
-theorem drop_map (e : SitedFieldEmbedding Ω Ω') : (C.drop J).map e = (C.map e).drop J := by
-  simp only [map, drop, mk.injEq, true_and]; ext1; split <;> simp [still]
 
 @[simps] def comap {I' : Type} (f : I' ↪ I) : CoinSiteAssignment Ω I' :=
   ⟨fun k => C.sites (f k), fun k => C.spare (f k), fun k => C.μ (f k), fun k => C.swap (f k), fun _ => C.countable _, fun _ => C.disjoint _,

@@ -78,11 +78,6 @@ theorem isKernel_zeros (T : SeriesSpace F) (a : Pt.Anchored K) (l : IsClosed K) 
   convert ENNReal.measurable_toReal.comp (k.comp_continuous (continuous_subtype_val (p := (· ∈ K)))) with y
   exact (integral_eq_lintegral_of_nonneg_ae (.of_forall b.nonneg) b.continuous.aestronglyMeasurable).trans (congrArg _ (e y.2))
 
-theorem baire_extend (l : IsClosed K) {g : K → ℝ≥0∞} (h : Baire g) : ∃ g' : Pt B → ℝ≥0∞, Baire g' ∧ g = g' ∘ Subtype.val := by
-  refine Measurable.exists_eq_measurable_comp (mY := baire (Pt B)) (h.mono (iSup_le fun f => ?_) le_rfl)
-  obtain ⟨f, rfl⟩ := f.exists_restrict_eq l
-  exact ((Baire.of_real f.2).comp (comap_measurable _)).comap_le
-
 variable [y.IsAnchored] [HasConst R] (T : SeriesSpace F) (W : Vars d d' Unit) {f : Pt R' → ℝ≥0∞}
 
 theorem anchored_fibre : Pt.Anchored (Pt.comap V.alg ⁻¹' {y}) := Pt.IsAnchored.out.preimage _
@@ -185,15 +180,6 @@ theorem fubini (h : V.HasMass {y} u m) (k : V.HasMass {y} w n) (b : Baire f) :
   refine congrArg _ ((functional_inner T W q).ext (functional_zeros T (isPot_inner T W h q')) (fun _ ψ a => ⟨?_, t h a.hasMass⟩) k)
   exact (functional_zeros T (isPot_inner T W a.hasMass q)).ext (functional_inner T W q')
     (fun _ χ b => ⟨fubini_proper T W b.1 a.1 q.baire, t b.hasMass a.hasMass⟩) h
-
-theorem exists_baire {w} (k : W.HasMass (V.space y) w n) (b : Baire f) :
-    ∃ g : Pt R → ℝ≥0∞, Baire g ∧ ∀ p ∈ V.space y, ∫⁻ q, f q ∂T.zeros W p w = g p := by
-  have c (j : ℕ) := (V.isCompact_space (y := y) (s := 1 / (j + 1)) (by positivity)).isClosed
-  choose g m e using fun j => baire_extend (c j)
-    ((isKernel_zeros T (anchored_fibre.mono fun _ m => m.1.1) (c j) (k.mono (sep_subset ..))).baire_lintegral b)
-  refine ⟨fun p => limsup (g · p) atTop, Measurable.limsup m, fun p i => .symm ((limsup_congr ?_).trans (limsup_const _))⟩
-  filter_upwards [(ENNReal.tendsto_ofReal tendsto_one_div_add_atTop_nhds_zero_nat).eventually_le_const (u := V.t p) (by simpa using t_pos i)] with j l
-  exact (congrFun (e j) ⟨p, i, fun _ => l⟩).symm
 
 end SeriesSpace
 end QuaternionForms

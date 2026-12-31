@@ -168,14 +168,6 @@ theorem bundle_strip_kernel (ξ g) (f : Fits w ℓ h) : Bdl (A.K w ξ ℓ h g) :
 omit [Fintype G] in
 theorem on_K (w ξ ℓ h g) : On A.C.sites (A.K w ξ ℓ h g) := A.C.on_K ..
 
-theorem ht_K (ξ g) (f : Fits w ℓ h) : ht (A.K w ξ ℓ h g) ≤ 2 * (w + A.Γ * h / ℓ) * exp (ξ - A.t) * co G w ℓ h := by
-  have o := A.isOpenProfile ξ ℓ g f.thick.le
-  have := f.width; have := f.pos
-  obtain ⟨a, b⟩ := A.comass_le ξ g f
-  refine le_of_mul_le_mul_left ?_ f.width
-  grw [K, A.C.ht_K o (A.mass_lt _ _ f) (A.energy_ne_top _ _ f), A.toReal_energy_le ξ g f, ← show 0 ≤ mass _ from integral_nonneg o.nonneg, sub_zero, b]
-  unfold co; apply le_of_eq; field_simp
-
 theorem K_le (ξ g) (f : Fits w ℓ h) (p : 0 ≤ h') (l : h' ≤ h) (a : ξ ≤ ξ') (b : ξ' + ℓ' ≤ ξ + ℓ) : A.K w ξ ℓ h g ≤ A.K w ξ' ℓ' h' g := by
   have o := A.isOpenProfile ξ ℓ g f.thick.le
   refine K_anti _ (A.isOpenProfile _ _ _ p) o (indicator_le' (fun z hz => ?_) fun z _ => o.nonneg z) (A.mass_lt _ _ f)
@@ -195,20 +187,6 @@ theorem crosses {p} (hp : p ∈ A.C.good) : ∀ᵐ v ∂placesOver D p, A.Crosse
     refine le_trans (add_le_add (constIndicatorProfile_le n z) ?_) (l.trans (slab_apply_of_mem ?_).ge)
     · rw [div_le_iff₀ (A.Z.exp_pos z), Flow.exp]; gcongr; linarith
     · simp [c, e, A.C.pos_frob]; constructor <;> linarith
-
-structure IsOrbit (p : Nat.Primes) (w : ℕ) (T : ℝ → L.Sub Unit) : Prop where
-  anti : Antitone T
-  neutral (a) : Neutral (T a)
-  on (a) : On A.C.sites (T a)
-  rk_eq : ∀ a ∈ Icc (0 : ℝ) w, rk (T a) = 1 - a / w
-  vanishes : ∀ᵐ v ∂placesOver D p, ∀ {a ℓ h : ℝ} (ξ g), Fits w ℓ h → h * log p < a → a ≤ w →
-    ReductionLE v ((a - h * log p) * exp (ξ - A.t) * D.ord p v) (T a) (A.K w ξ ℓ h g)
-
-theorem exists_orbit {p} (hp : p ∈ A.C.good) (n : 0 < w) : ∃ T, A.IsOrbit p w T := by
-  have := Finite.of_equiv _ A.equiv.symm
-  obtain ⟨T, a, b, c, d⟩ := A.C.chain p hp w n
-  refine ⟨T, a, fun a => (b a).1, fun a => (b a).2, c, d.mono fun v k a ℓ h ξ g f x y => ?_⟩
-  simpa [stripOf_eq, K] using k a h (ξ - A.t) ℓ (A.equiv.symm g) f.thick ⟨f.pos, f.le⟩ ⟨x, y⟩
 
 theorem apart {p} (hp : p ∈ A.C.good) (f : Fits w ℓ h) {n : ℕ} (l : n * ℓ ≤ log p) (m : h * log p < w) (ξ) : ∀ᵐ v ∂placesOver D p,
     rk ((Finset.range n ×ˢ .univ).inf fun i => Places.val v (A.K w (ξ + i.1 * ℓ) ℓ h i.2)) ≤ 1 - n * (h * ℓ) / w := by

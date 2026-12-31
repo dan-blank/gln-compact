@@ -26,8 +26,6 @@ theorem add (h : Into C η u t v) (k : Into C δ s t v) : Into C (η + δ) (u + 
 theorem mul (h : Into C η u v w) (k : Into C δ s t v) : Into C (η + δ) (u * s) t w :=
   let ⟨a, h⟩ := h; let ⟨b, k⟩ := k; ⟨a * b, ((h.right b).add (k.left (fn C u))).of (by simp only [map_mul]; noncomm_ring)⟩
 
-theorem of_rank (h : Even C) (o : Lies C.Sᶜ s) : Into C ‖s‖ s t v := ⟨0, ((h.low_fn o).right (C.V t)).of (by simp [mul_assoc])⟩
-
 theorem of_most {a b : K} (k : Low C η (fn C u * pad C t * cs C a - pad C v * cs C b)) : Into C (η + (‖C.V t‖ - ‖C.V t * a‖)) u t v :=
   let ⟨d, f⟩ := exists_fill (C.V t) a
   ⟨b * d, ((k.right d).add (.const (fn C u * C.e) (C.V t - C.V t * a * d))).of (by simp only [map_mul, map_sub, pad]; noncomm_ring)⟩
@@ -97,13 +95,6 @@ theorem rank_eq (p : 0 ≤ v) (l : v ≤ 1) : ‖C.V v‖ = v := by rw [h.rank, 
 theorem ne_zero : C.V v ≠ 0 ↔ 0 < v := by simp [← norm_pos_iff, h.rank]
 
 theorem rank_layer (l : v ≤ w) : ‖(1 - C.V v) * C.V w‖ ≤ w - v := by rw [rank_one_sub_mul (C.idem_V v) (h.nested l), h.rank, h.rank]; grind
-
-theorem isPoly (k : Lowers C ε 0 y) : IsPoly C (2 * ε) y 0 := fun w z l => by
-  obtain ⟨N, -, low, big, -⟩ := k
-  replace l : w ≤ 1 := by linarith [h.top]
-  obtain ⟨a, b, n, ea, eb, r⟩ := big w l
-  rw [add_zero]
-  exact (Into.of_most (a := a) (b := b) ((low n).of (by simp only [pad, mul_assoc, ← map_mul, ea, eb]) le_rfl)).mono (by rw [ea, h.rank_eq z l]; linarith)
 
 theorem raises (k : Lowers C ε c y) (e : u * y = 1) (p : 0 ≤ c) (z : 0 ≤ w) (l : w + c ≤ 1) : Into C (6 * ε) u w (w + c) ∧
     ∃ γ γ', Low C (6 * ε) (pad C (w + c) - pad C (max c w) * cs C γ' - fn C u * pad C w * cs C γ) := by

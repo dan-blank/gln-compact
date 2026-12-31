@@ -136,10 +136,4 @@ theorem looksStandard [Fintype B] (x : IsBox L R j o 𝒰 c C X) (agree : ∀ i 
 
 end Settled
 
-theorem latest_of_step {𝓕 : Filter α} (h : ∀ 𝒰 : Ultrafilter α, 𝒰 ≤ 𝓕 → ∃ 𝓖, Settled Φ L R' R'' π j o 𝒰 c C X own n 𝓖)
-    (step : ∀ m < n, Earlier L R' R'' X m n 𝓕 → Latest L R' R'' X m n 𝓕) : ∀ m < n, Latest L R' R'' X m n 𝓕 := fun m => by
-  induction m using Nat.strong_induction_on with | _ m ih => ?_
-  exact fun lt => step m lt fun y => (tendsto_iff_ultrafilter ..).2 fun 𝒰 le =>
-    let ⟨_, h⟩ := h 𝒰 le; h.next lt (h.alike lt.le fun k l y => Tendsto.mono_left (ih k l (l.trans lt) y) le) y
-
 end FormsAsCovers.Summit.Far.Words

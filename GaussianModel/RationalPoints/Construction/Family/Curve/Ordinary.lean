@@ -13,8 +13,6 @@ def Ordinary : Class L := sInf {P | P.HasScalars k}
 
 instance : (Ordinary k L).HasScalars k := ⟨fun a => Class.sInf_apply.2 fun _ h => h.mem a⟩
 
-theorem ordinary_le_class (P : Class L) [h : P.HasScalars k] : Ordinary k L ≤ P := sInf_le h
-
 theorem ordinary_iff_ofSpace {N : L.Sub κ} : Ordinary k L N ↔ ∃ E : Submodule k (κ → k), ofSpace L E = N := by
   refine ⟨fun h => ?_, fun ⟨E, e⟩ => e ▸ Class.ofSpace _ E⟩
   let P : Class L := ⟨fun N => ∃ E : Submodule k _, ofSpace L E = N, ⟨⊤, by simp⟩, fun ⟨E, e⟩ ⟨F, f⟩ => ⟨E ⊓ F, by simp [e, f]⟩,

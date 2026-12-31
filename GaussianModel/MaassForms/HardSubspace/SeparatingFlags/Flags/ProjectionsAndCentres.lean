@@ -17,10 +17,6 @@ theorem IsProj.d2_le (h : IsProj C a p) (k : IsProj C b q) : d2 p q ≤ d2 a b :
 
 theorem IsProj.unique (h : IsProj C a p) (k : IsProj C a q) : p = q := d2_eq_zero.1 (le_antisymm (by simpa using h.d2_le k) (by simp))
 
-theorem IsProj.d2_le_d2 (h : IsProj C a p) (m : C b) : d2 a p ≤ d2 a b := le_of_sq_le_sq (by nlinarith [h.le m]) (by simp)
-
-theorem _root_.Maass.HardSubspace₂.Copies.Nearest.isProj (h : Copies.Nearest P a p) : IsProj (·.In P) a p := ⟨h.mem, h.le⟩
-
 theorem excess_step_le (a b : GaussianFoundations.Flag α) {s t : ℝ} (l : s < t) : exc (a t) (b s) ≤ dist a b / (t - s) := by
   refine (le_div_iff₀' (sub_pos.2 l)).2 <| Integrates.le (f := (Set.Ioc s t).indicator fun _ => exc (a t) (b s))
     ⟨continuous_const.integrableOn_Ioc.integrable_indicator measurableSet_Ioc, by simp [l.le]⟩ (integrates_dist a b) fun u => ?_
@@ -77,12 +73,6 @@ theorem ge (b : GaussianFoundations.Flag α) : ClosedConvex (b ≤ ·) :=
   ⟨fun {x y} u v t => by simpa using IsImage.id.mid (a := b) (b := b) (c := x) (d := y) (w := 0) (by simpa using le_def.1 u) (by simpa using le_def.1 v) t,
     by simpa [le_def] using (IsImage.id.closed 0).preimage (.prodMk_right (Sq.mk b))⟩
 
-theorem closedConvex_lawSupportedIn (u v : ℝ) : ClosedConvex fun a : GaussianFoundations.Flag α => a.LawSupportedIn (.Icc u v) := by
-  convert (ge (const u)).and (le (const v : GaussianFoundations.Flag α)) using 2 with a
-  simp only [lawSupportedIn_Icc_iff, le_def, const_apply]
-  refine and_congr ⟨fun e t => ?_, fun h => by simpa using h u⟩ (forall_congr' fun t => by split_ifs <;> simp_all)
-  split_ifs with l; exacts [e ▸ a.antitone l, bot_le]
-
 end ClosedConvex
 
 variable [Fintype I] [Nonempty I] [Fintype J] [Nonempty J] (y z : I → GaussianFoundations.Flag α)
@@ -100,15 +90,7 @@ private theorem random : Random (PMF.uniformOfFintype I).toMeasure y := .of_fini
 
 theorem centre_le (x) : 𝔼 i, d2 (y i) (centre y) ^ 2 + d2 (centre y) x ^ 2 ≤ 𝔼 i, d2 (y i) x ^ 2 := by simpa only [uniform, centre] using (random y).variance x
 
-theorem le_pair_centre (x) : 𝔼 i, pair (y i) x ≤ pair (centre y) x := by simpa only [uniform, centre] using (random y).le_pair_bary x
-
-theorem mean_centre : (centre y).mean = 𝔼 i, (y i).mean := by simpa only [uniform, centre] using (random y).mean_bary
-
-theorem d2_centre_le : d2 (centre y) (centre z) ≤ 𝔼 i, d2 (y i) (z i) := by simpa only [uniform, centre] using (random y).d2_bary_le (random z)
-
 @[simp] theorem centre_const (a : GaussianFoundations.Flag α) : centre (fun _ : I => a) = a := bary_const a
-
-theorem centre_smul (h : 0 ≤ w) : centre (fun i => w • y i) = w • centre y := (random y).bary_smul h
 
 theorem centre_map {f : Map α β} (e : f.IsEmb) : centre (fun i => (y i).map f) = (centre y).map f := (random y).bary_map e
 
@@ -131,23 +113,8 @@ theorem centre_comp (e : J ≃ I) : centre (fun j => y (e j)) = centre y := by
 
 variable {y z}
 
-theorem centre_le_shift (h : ∀ i, y i ≤ (z i).shift w) : centre y ≤ (centre z).shift w := by
-  exact le_def.2 fun t => (IsImage.id.centre (fun i t => (le_def.1 (h i) t).trans_eq (shift_apply ..)) t).trans_eq (shift_apply ..).symm
-
-theorem centre_mono (h : ∀ i, y i ≤ z i) : centre y ≤ centre z := by simpa using centre_le_shift (y := y) (z := z) (w := 0) (by simpa)
-
 variable {L : Lin} [Ranked L] {ι κ : Type} [Finite ι] [Finite κ]
 
-theorem isImage_map (g : Mat ι κ) : IsImage (Lin.Sub.map (L := L) g) := ⟨excess_map_le₃ g, Lin.Sub.map_sup g⟩
-
-theorem lowers_iff {g : Mat ι κ} {a b} : Copies.Lowers (L := L) g w a b ↔ ∀ t, (a t).map g ≤ b (t - w) := forall_congr' fun _ => map_le_iff.symm
-
 variable [Complete L]
-
-theorem ClosedConvex.lowers (g : Mat ι ι) (w : ℝ) : ClosedConvex fun a : GaussianFoundations.Flag (L.Sub ι) => Copies.Lowers g w a a := by
-  simp only [lowers_iff]; exact ⟨(isImage_map g).mid, ((isImage_map g).closed w).preimage (continuous_id.prodMk continuous_id)⟩
-
-theorem lowers_centre {g : Mat ι κ} {y z : I → _} (h : ∀ i, Copies.Lowers (L := L) g w (y i) (z i)) : Copies.Lowers g w (centre y) (centre z) :=
-  lowers_iff.2 ((isImage_map g).centre fun i => lowers_iff.1 (h i))
 
 end Maass.HardSubspace₂.SeparatingFlags₂.Flags

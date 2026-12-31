@@ -93,9 +93,6 @@ theorem outer_eq (x) : C.outer x = QuaternionForms.move (quarter.trans reorder.t
   change (reorder * regroup⁻¹) • (mk₃ fun _ => regroup • QuaternionForms.move quarter (C.mean x) : C.Y'.C) = _
   rw [← Prime.move_move, move_eq reorder.toEmbedding (g := reorder) (Nominal.lies _) fun _ _ => rfl, mul_smul, smul_mk₃, move_mk₃]; simp
 
-theorem lies_outer {x} (l : Lies (.range odd) x) : Lies (.range odd) (C.outer x) :=
-  C.outer_eq x ▸ (lies_move _ (((UltraPower.diag late).comp (twice _)).lies_iff.2 (C.lies_mean l))).mono (by rintro _ ⟨_, ⟨t, rfl⟩, rfl⟩; simp [reorder_apply])
-
 theorem into_eq (x) : C.into x = QuaternionForms.move (quarter.trans reorder.toEmbedding) (mk₃ fun _ => C.mean (QuaternionForms.move Prime.inward x)) := C.outer_eq _
 
 theorem isCopy_into : IsCopy C.copier.change.j C.into := by

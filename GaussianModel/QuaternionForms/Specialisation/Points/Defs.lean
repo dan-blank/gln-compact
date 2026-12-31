@@ -42,10 +42,4 @@ def HasValue [Ranked Λ] [Ranked Ω] (x : Spec Λ Ω) (a : Op Λ) (b : Op Ω) : 
 def Special.IsPoint [Sited Λ] [Sited Ω] (z : Special L E) (φ : OpsIn L Λ) (x : Galois.Point Λ Ω) (ψ : OpsIn E Ω) : Prop :=
   ∀ a b, HasValue x.toSpec (φ a) b ↔ a ∈ z.finite ∧ ψ (z a) = b
 
-variable (L E) in
-def Specialisation : Type 1 := {x : Galois.Point (lin L) (lin E) // ∀ c ∈ consts L, ∃ b, HasValue x.toSpec (toOp L c) b}
-
-def SpecialisationsAgree : Prop := ∀ (L E : Type) [CField L] [OpField E],
-  ∃ e : Special L E ≃ Specialisation L E, ∀ z : Special L E, z.IsPoint (.of (toOp L)) (e z).1 (.of (toOp E))
-
 end QuaternionForms

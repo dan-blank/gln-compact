@@ -102,14 +102,5 @@ theorem exists_tendsto {T : Type*} (l : Ultrafilter T) (X : T → ∀ a, K.Sub (
     ⟨X n, x.1, x.2, fun c m => (e c m).le⟩) k fun c => ((h c).sub (.const _)).abs
   exact ⟨B, o, a, fun c => sub_eq_zero.1 (abs_nonpos_iff.1 (b c)) ▸ t c⟩
 
-theorem exists_sub (S : Set Site) (p : C → K.Sub κ → Prop) (fin : ∀ s : Finset C, ∃ X, On S X ∧ ∀ c ∈ s, p c X)
-    (h : ∀ c, IsClosedTest fun B : Unit → K.Sub κ => p c (B ()) := by intro; beta_reduce; is_test) : ∃ X, On S X ∧ ∀ c, p c X :=
-  let ⟨B, o, r⟩ := exists_forall (fun _ => S) _ (fun s => let ⟨X, o, r⟩ := fin s; ⟨fun _ => X, fun _ => o, r⟩) h; ⟨B (), o (), r⟩
-
-theorem exists_distMod_le {S : Set Site} {X : ℕ → K.Sub κ} {θ ε : ℕ → ℝ} (p : ∀ n, 0 < θ n) (o : ∀ n, On S (X n))
-    (h : ∀ n, ∀ᶠ m in atTop, distMod (θ n) (X n) (X m) ≤ ε n) : ∃ Y, On S Y ∧ ∀ n, distMod (θ n) (X n) Y ≤ ε n :=
-  exists_sub S (fun n Y => distMod (θ n) (X n) Y ≤ ε n) (fun s => let ⟨m, r⟩ := (s.eventually_all.2 fun n _ => h n).exists; ⟨X m, o m, r⟩)
-    fun n => by have := p n; is_test
-
 end SaturatedField
 end RankTwoForms

@@ -61,21 +61,7 @@ theorem tensor [Module.Finite X.A N] (h : X.ProjDimLE S M n) (h' : X.FlatOn S N)
   projDimLE_of_points fun _ hx => (h'.exists_isoOn hx).elim fun _ i => (i.lTensor M).projDimLE_iff.1 <|
     ((h.mono (by simpa) le_rfl).pow _).of_equiv (finsuppScalarRight X.A X.A M _ ≪≫ₗ Finsupp.linearEquivFunOnFinite ..).symm
 
-theorem generise (h : X.ProjDimLE S M n) (l : ∀ x ∈ T, ∃ y ∈ S, x ≤ y) : X.ProjDimLE T M n := by
-  induction n generalizing M with
-  | succ n ih => rw [succ_iff (Finsupp.linearCombination_id_surjective X.A M)] at h ⊢; exact ih h
-  | zero =>
-    intro x hx
-    obtain ⟨y, hy, l⟩ := l x hx
-    have l : y.ideal.primeCompl ≤ x.ideal.primeCompl := fun _ n m => n (l m)
-    let _ := IsLocalization.localizationAlgebraOfSubmonoidLe y.Ring x.Ring _ _ l
-    have := IsLocalization.localization_isScalarTower_of_submonoid_le y.Ring x.Ring _ _ l
-    have := projDimLE_zero_iff₂.1 ((projDimLE_congr (LocalizedModule.equivTensorProduct _ M)).1 (h y hy))
-    exact projDimLE_zero_iff₂.2 (.of_equiv (AlgebraTensorModule.cancelBaseChange X.A y.Ring x.Ring x.Ring M ≪≫ₗ (LocalizedModule.equivTensorProduct _ M).symm))
-
 end ProjDimLE
-
-theorem Bundle.perfect (h : X.Bundle M) : X.Perfect M := have := h.finite; ⟨this, 0, projDimLE_zero_iff.2 h.flat⟩
 
 namespace Perfect
 
@@ -95,14 +81,8 @@ theorem tensor (h : X.Perfect M) (h' : X.Bundle N) : X.Perfect (M ⊗[X.A] N) :=
 variable (i : X.InjOn .univ f) (e : X.ExactOn .univ f g) (s : X.SurjOn .univ g)
 include i e s
 
-theorem extension [Module.Finite X.A N] (hM : X.Perfect M) (hP : X.Perfect P) : X.Perfect N :=
-  ⟨‹_›, (hM.exists_bound hP).imp fun _ p => .extension i e s p.1 p.2⟩
-
 theorem kernel [Module.Finite X.A M] (hN : X.Perfect N) (hP : X.Perfect P) : X.Perfect M :=
   ⟨‹_›, (hN.exists_bound hP).imp fun n p => .kernel i e s p.1 (p.2.mono le_rfl n.le_succ)⟩
-
-theorem cokernel [Module.Finite X.A P] (hM : X.Perfect M) (hN : X.Perfect N) : X.Perfect P :=
-  (hM.exists_bound hN).elim fun n p => ⟨‹_›, _, .cokernel i e s p.1 (p.2.mono le_rfl n.le_succ)⟩
 
 end Perfect
 
@@ -158,10 +138,6 @@ theorem Point.Equations.projDimLE {x : X.Point} {J : Ideal X.A} {l : List X.Form
   refine (IsoOn.mk (injOn_point.2 ?_) (.of_surjective (Submodule.factor_surjective h.le))).projDimLE_iff.1 (by simpa using x.projDimLE_ofList h.regular)
   rintro ⟨a⟩ z
   exact (h.span a (Ideal.Quotient.eq_zero_iff_mem.1 z)).imp fun _ e => ⟨e.1, Ideal.Quotient.eq_zero_iff_mem.2 e.2⟩
-
-omit [IsNoetherianRing X.A] in
-theorem IsLocalCompleteIntersectionOf.projDimLE {J : Ideal X.A} {c : ℕ} (h : X.IsLocalCompleteIntersectionOf J c) : X.ProjDimLE S (X.A ⧸ J) c :=
-  projDimLE_of_supp <| projDimLE_of_points fun x m => (h x (supp_quot_ring.le m.2)).elim fun _ e => e.2 ▸ e.1.projDimLE
 
 theorem RegularSeq.perfect {l : List X.A} (h : X.RegularSeq X.A l) : X.Perfect (X.A ⧸ Ideal.ofList l) :=
   perfect_of_forall fun x m => ⟨_, x.projDimLE_ofList (h x (supp_quot_ring.le m))⟩

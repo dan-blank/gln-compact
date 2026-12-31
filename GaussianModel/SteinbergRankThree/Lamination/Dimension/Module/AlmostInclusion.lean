@@ -107,11 +107,6 @@ theorem dim_inf_iInf_of_directed [Nonempty α] (f : dim A ≠ ⊤) {B : α → S
   have e (B) : dim (A ⊓ B) = dim A - dim (A.map B.mkQ) := ENNReal.eq_sub_of_add_eq' f ((add_comm ..).trans (dim_quot_add A B))
   simp only [e, dim_quot_iInf A h d, ENNReal.sub_iSup f]
 
-theorem dim_inf_iInf (f : dim A ≠ ⊤) {B : α → Submodule (Bop K)ᵐᵒᵖ M} (h : ∀ a, Full (B a)) :
-    dim (A ⊓ ⨅ a, B a) = ⨅ s : Finset α, dim (A ⊓ ⨅ a ∈ s, B a) := by
-  rw [iInf_eq_iInf_finset B]
-  exact dim_inf_iInf_of_directed f (fun _ => .iInf fun a => .iInf fun _ => h a) (Antitone.directed_ge fun _ _ l => biInf_mono l)
-
 theorem dim_eq_iSup_map (f : α → M →ₗ[(Bop K)ᵐᵒᵖ] Bop K) (h : ∀ x ∈ A, (∀ a, f a x = 0) → x = 0) :
     dim A = ⨆ s : Finset α, dim (A.map (LinearMap.pi fun a : s => f a)) := by
   refine .trans ?_ (iSup_congr fun s : Finset α => dim_map_ker (LinearMap.pi fun a : s => f a) A)

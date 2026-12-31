@@ -45,13 +45,6 @@ variable [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [c.Spectral] [c.Equip
 
 theorem plain_blocks (i) : Plain k J L (Sum.elim R.E (R.bundles s) i) := IsStep.plain (i.rec (fun a => (R.line a).right) (R.isStep_bundles s))
 
-theorem famFin_Γ {n} (b : IsBasis w n) : V.FamFin x (Γ t w (R.step s)) := by
-  rw [step, R.Γ_mix b]; exact R.famFin_mix (fun a => Bare.Γ (R.bare_E a) b.inSystem t) (fun a => Bare.Γ (R.bare_bundles s a) b.inSystem t) x
-
-theorem fin_Γ {n} (b : IsBasis w n) : Fam.Fin v (Γ t w (R.step s)) := by
-  rw [step, mix, R.direct_block.Γ_total b]
-  exact fin_total fun i => (Plain.Γ (R.plain_blocks s i) t b.inSystem).2 v
-
 theorem count_step : ∀ᶠ a : ℕ in atTop, count t (R.step s) a = a * rk (R.step s) + Fam.deg t (R.step s) := by
   have p := R.plain_blocks s
   filter_upwards [eventually_all.2 fun i => Plain.count_eq (p i) t] with a h

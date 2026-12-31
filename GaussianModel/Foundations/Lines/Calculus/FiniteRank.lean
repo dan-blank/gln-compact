@@ -72,9 +72,6 @@ theorem FinRank.mul (h : FinRank S X) (k : FinRank T Y) (d : Disjoint S T := by 
 
 theorem rk_of_rank {a : ℝ} (h : rank S X = .ofReal a) : rk S X = max a 0 := by rw [rk, h, toReal_ofReal']
 theorem realExcess_eq_max_of_excess {a : ℝ} (h : excess S X Y = .ofReal a) : exc S X Y = max a 0 := by rw [exc, h, toReal_ofReal']
-theorem finRank_of_le {a : ℝ} (h : rank S X ≤ .ofReal a) (hX : Lies S X := by legs) : FinRank S X :=
-  ⟨hX, ne_top_of_le_ne_top ofReal_ne_top h⟩
-
 variable (S)
 @[simp] theorem realExcess_bot (X : L) : exc S X ⊥ = rk S X := rfl
 @[simp] theorem rk_bot : rk S (⊥ : L) = 0 := by simp [rk]
@@ -93,15 +90,11 @@ theorem realExcess_eq_zero (hX : FinRank S X := by legs) (hY : Lies S Y := by le
   rw [exc, toReal_eq_zero_iff, or_iff_left (excess_ne_top S X Y), excess_eq_zero S]
 theorem realExcess_pos (hX : FinRank S X := by legs) (hY : Lies S Y := by legs) : 0 < exc S X Y ↔ ¬X ≤ Y :=
   (realExcess_nonneg S X Y).lt_iff_ne'.trans (realExcess_eq_zero S).not
-theorem rk_eq_zero (hX : FinRank S X := by legs) : rk S X = 0 ↔ X = ⊥ := (realExcess_eq_zero S hX lies_bot).trans le_bot_iff
 theorem rk_pos (hX : FinRank S X := by legs) : 0 < rk S X ↔ X ≠ ⊥ := (realExcess_pos S hX lies_bot).trans le_bot_iff.not
 theorem rk_mono (l : X ≤ Y) (hX : Lies S X := by legs) (hY : FinRank S Y := by legs) : rk S X ≤ rk S Y :=
   toReal_mono hY.2 (rank_mono S l)
 theorem realExcess_mono (l : X ≤ X') (m : Y' ≤ Y) (hX : Lies S X := by legs) (hX' : FinRank S X' := by legs) (hY : Lies S Y := by legs)
     (hY' : Lies S Y' := by legs) : exc S X Y ≤ exc S X' Y' := toReal_mono (excess_ne_top S X' Y') (excess_mono S l m)
-theorem realExcess_triangle (X Y Z : L) (hX : FinRank S X := by legs) (hY : FinRank S Y := by legs) (hZ : Lies S Z := by legs) :
-    exc S X Z ≤ exc S X Y + exc S Y Z :=
-  toReal_le_add (excess_triangle S X Y Z) (excess_ne_top S X Y) (excess_ne_top S Y Z)
 theorem rk_sup_add_rk_inf (X Y : L) (hX : FinRank S X := by legs) (hY : FinRank S Y := by legs) :
     rk S (X ⊔ Y) + rk S (X ⊓ Y) = rk S X + rk S Y := by
   unfold rk; rw [← toReal_add hX.2 hY.2, ← toReal_add (hX.sup hY).2 (hX.inf_left hY.1).2, rank_sup_add_rank_inf S X Y]

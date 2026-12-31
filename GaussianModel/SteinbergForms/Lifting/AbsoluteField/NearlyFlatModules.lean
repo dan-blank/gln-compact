@@ -13,7 +13,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {R I C : Type} [Ring R] {t : ℝ} 
 def IntegralOperators.copy (g : Equiv.Perm Site) : IntegralOperators K →+* IntegralOperators K :=
   (MulSemiringAction.toRingHom _ (SteinbergRankThree.Bop K) g).restrict (Absolute.integers ⊤) (Absolute.integers ⊤) fun _ h => ⟨h.1.perm g, trivial⟩
 
-theorem IntegralOperators.val_copy (g) (a : IntegralOperators K) : val (copy g a) = (perm g).onMap (val a) := rfl
 theorem IntegralOperators.graph_copy (g) (a : IntegralOperators K) : (val (copy g a)).graph = perm g (val a).graph := ((perm g).map_graph (f := val a)).symm
 
 theorem excess_of_le₂ {α : Type*} [Lattice α] [OrderBot α] [RankLattice α] {x y : α} (l : y ≤ x) : exc x y = rk x - rk y := by rw [exc, sup_eq_left.2 l]

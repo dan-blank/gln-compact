@@ -20,8 +20,4 @@ theorem tendsto_hull (y : S.V.field Y) (p : 0 < x) (p' : 0 ≤ x') :
     Tendsto (fun b => (1 - rk Y) * (S.V.hull (sys ⊤ Y) (Function.update (fun _ => b) i x) ((x + x') * b) / b - x)) atTop
       (𝓝 (⨅ B : {B // Bdl B}, ht B.1 + x' * exc B.1 ((S.V.height i).emb Y) + x * exc ((S.V.height i).emb Y) B.1)) := S.V.tendsto_hull i y p p'
 
-theorem exists_attains (y : S.V.field Y) (p : 0 < x) (p' : 0 ≤ x') : letI e := (S.V.height i).emb
-    ∃ X, S.V.field X ∧ Bdl (e X) ∧ ∀ B, Bdl B → ht (e X) + x' * exc X Y + x * exc Y X ≤ ht B + x' * exc B (e Y) + x * exc (e Y) B :=
-  (count S.V i y p' p).2.imp fun _ h => ⟨h.1, h.2.1, fun _ b => h.2.2.trans (skewHt_le p' p.le b _)⟩
-
 end RankTwoForms.Surf

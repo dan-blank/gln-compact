@@ -41,8 +41,6 @@ def ground [Finite G] : Ground G where
   neutral_slice h := (neutral_member (fresh Γ _ 0) _).1 <| slice_mem Γ K isClosed_neutral
     (fun _ a _ b t => neutral_flag_add (neutral_dil (sub_nonneg.2 t.2.2) a) (neutral_dil t.2.1 b)) (fun N => (neutral_member N _).2 h) _
 
-theorem split_ground [Finite G] : (ground Γ K).Split = K.Split := rfl
-
 variable {K} in
 def laws [Group G] [Fintype G] (Q : Surface K) (sc : Q.Scaling) (see : Q.Seesaw) (fans : Fan.HasFans (marked Γ K)) : Laws (ground Γ K) where
   toRules := (link Γ K).rules Q sc see fans

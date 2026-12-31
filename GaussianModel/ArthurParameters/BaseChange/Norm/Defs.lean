@@ -13,9 +13,6 @@ open scoped AdeleRing Pointwise
 variable {ι n : Type} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n] {C : Cartan ι} (G : Chevalley C n) {E F H : Type} [Field E] [NumberField E]
   [Field F] [NumberField F]
 
-theorem adeleMap_archIdele (f : E →+* F) (x) : adeleMap f (withArch x 1) = withArch (archMap f x) 1 :=
-  GaussianFoundations.Ideles.Adele.ext (by simp [arch_adeleMap]) fun w => by simp [ev_adeleMap rfl]
-
 theorem adeleMap_dilate (f : E →+* F) (t) : adeleMap f (Arithmetic.dilate E t) = Arithmetic.dilate F t :=
   GaussianFoundations.Ideles.Adele.ext (by simp [-Prod.algebraMap_apply, arch_adeleMap, Arithmetic.dilate, finrank_pos.ne']) fun w => by simp [ev_adeleMap rfl, Arithmetic.dilate]
 

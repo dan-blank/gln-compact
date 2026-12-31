@@ -140,8 +140,6 @@ theorem reduces_oper (h : IsOper (W.Integral V) T) : Reduction.Reduces (red V) (
 
 theorem red_oper (h : IsOper (W.Integral V) T) : red V (F.oper κ κ' T).graph = ((F.mod V).oper κ κ' T).graph := F.red_graph _ _ h.block
 
-theorem redOn_oper (h : IsOper (W.Integral V) T) : (RedOn V F.sites).HasMap ((F.mod V).oper κ κ' T) := F.redOn_op _ _ h.block
-
 theorem reduces_jet (p : Powers (W.Integral V) c) : Reduction.Reduces (red V) (F.jet κ c ε) ((F.mod V).jet κ c ε) := F.reduces_oper (.jet p _)
 
 @[simp] theorem red_polys (z : 0 ≤ v) : red V (F.polys κ v) = (F.mod V).polys κ v := by

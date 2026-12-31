@@ -57,14 +57,6 @@ variable (V x η) in
 def Reads : Prop := ∃ (M : ∀ i, GrMod 𝒜 (Spaces (R i))) (Q : ∀ i, 𝔸.Mod (R i)), IsDeep (L := fun i => D.stage (R i) i) D.𝒰 Q ∧
   ∀ᶠ i in D.𝒰, Casts (V i) ((rowModuleFunctor _ 𝒜).obj (M i)) (D.κ i) (D.h i) (reach r) η ∧ IsNear (D.κ i) (D.h i) (reach r) (M i) (Q i) η ∧ D.t (Q i) = x i
 
-theorem reads {Q : ∀ i, 𝔸.Mod (R i)} (deep : IsDeep (L := fun i => D.stage (R i) i) D.𝒰 Q) (pos : 0 ≤ η)
-    (k : ∀ᶠ i in D.𝒰, (∀ a ∈ D.rows i, elen ((V i).obj a) ≠ ∞) ∧ IsNearIsoOnRows η (V i) (Q i) (D.rows i) ((fun n : ℕ => n • D.h i) '' Icc 1 (reach r))) : D.Reads η V (D.t <| Q ·) := by
-  refine ⟨fun i => coh 0 (Q i), Q, deep, ?_⟩
-  filter_upwards [k, deep.has] with i ⟨fin, g, k⟩ has
-  have zero (a) : isoError ((𝟙 (coh 0 (Q i)) :).app a) ≤ η := (isoError_eq_zero_iff.2 (IsIso.id _)).trans_le pos
-  exact ⟨⟨fin _, g, fun n m => (k _ ⟨n, m, rfl⟩).1⟩, ⟨has, ⟨_, 𝟙 _, 𝟙 _, fun _ _ => ⟨⟨has.inverts _, has.inverts _, has.inverts _⟩, zero _, zero _⟩⟩,
-    fun n m => (k (rung m) ⟨n, m, rfl⟩).2⟩, rfl⟩
-
 theorem exists_reads {N} {M : Weak N D.𝒰 fun i => D.stage (R i) i} (ρ : M.FiniteModuleReading (reach r)) {X Y} (x : M.Steady X) (y : M.Steady Y) (pos : 0 < η) (reg : M.KoszulHomologyLE Y X η) :
     ∃ x, D.Reads (N * η) (R := R) (fun i => (Y i).mod (X i)) x ∧ ∀ (s : ℤˣ), ∀ ε > 0, ∀ᶠ i in D.𝒰, |D.bracket (R := R) s (ρ.mod Y X) - (s : ℤ) * x i| ≤ 3 * reach r ^ 2 * (N * η) + ε :=
   let ⟨Q, deep, near⟩ := ρ.rounds x y pos reg

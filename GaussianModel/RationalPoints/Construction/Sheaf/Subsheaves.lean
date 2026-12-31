@@ -167,7 +167,6 @@ theorem moving_extend (l : V ≤ V') (h : V.Mov X) (o : On (V'.sites \ V.sites)�
   moving_induction_local l h o V'.closed_moving (moving_of_subsheaf <| sh_of_coef ·) (fun m r => moving_of_subsheaf (sh_Γ (l m).1 r)) (.inr ⟨fun _ _ _ => moving_of_rational, fun m => moving_K_inf_T (l m).1⟩)
 
 theorem New.on {w} (n : V.New F w) (o : On F.sitesᶜ X) : On (n.vars.sites \ V.sites)ᶜ X := On.mono o (by rw [n.vars_sites]; grind)
-theorem New.sh {w} (n : V.New F w) (h : V.SubsheafClass X) (o : On F.sitesᶜ X) : n.vars.SubsheafClass X := sh_extend n.le h (n.on o)
 theorem New.moving_new_vars {w} (n : V.New F w) (h : V.Mov X) (o : On F.sitesᶜ X) : n.vars.Mov X := moving_extend n.le h (n.on o)
 
 end Vars

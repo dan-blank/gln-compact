@@ -70,21 +70,6 @@ theorem exists_subalgebra {B : Type} [CStarAlgebra B] (S : StarSubalgebra ℂ B)
     ∃ (N : Type) (_ : CStarAlgebra N) (i : N →⋆ₐ[ℂ] B), Injective i ∧ ∀ x, x ∈ S ↔ ∃ y, i y = x :=
   ⟨S, inferInstance, S.subtype, Subtype.val_injective, fun x => ⟨fun h => ⟨⟨x, h⟩, rfl⟩, fun ⟨y, e⟩ => e ▸ y.2⟩⟩
 
-theorem exists_tracial (S : StarSubalgebra ℂ M) (c : ∀ (a : ℕ → M) x, (∀ n, a n ∈ S) → Conv atTop a x → x ∈ S) :
-    ∃ (N : Type) (_ : TracialVonNeumannAlgebra N) (i : N →⋆ₐ[ℂ] M), (∀ x, τ (i x) = τ x) ∧ ∀ x, x ∈ S ↔ ∃ y, i y = x := by
-  obtain ⟨N, _, i, j, m⟩ := exists_subalgebra S (IsSeqClosed.isClosed fun a x h t => c a x h (.of_tendsto t))
-  let _ := CStarAlgebra.spectralOrder N
-  have _ := CStarAlgebra.spectralOrderedRing N
-  refine ⟨N, { τ := τ ∘ₗ i.toLinearMap, τ_comm x y := ?_, τ_pos := fun h => ?_, ball_complete a B t := ?_ }, i, fun _ => rfl, m⟩
-  · simpa using τ_comm _ _
-  · simpa [map_star] using τ_pos ((map_ne_zero_iff i j).2 h)
-  · obtain ⟨x, t⟩ := TracialVonNeumannAlgebra.ball_complete (fun n => i (a n)) (fun n => (NonUnitalStarAlgHom.norm_apply_le i _).trans (B n)) (by simpa [map_star] using t)
-    obtain ⟨y, rfl⟩ := (m x).1 (c _ x (fun n => (m _).2 ⟨a n, rfl⟩) (conv_iff.2 (tendsto_τ_iff.1 t)))
-    exact ⟨y, by simpa [map_star] using t⟩
-
-theorem injective_of_τ {i : N →⋆ₐ[ℂ] M} (e : ∀ x, τ (i x) = τ x) : Injective i :=
-  (injective_iff_map_eq_zero i).2 fun x h => by rw [← nrm_eq_zero, ← nrm_map e, h, nrm_zero]
-
 variable {A : Type} [Ring A] [StarRing A] [Algebra ℂ A]
 
 theorem exists_factor (π : A →⋆ₐ[ℂ] N) (s : Surjective π) (f : A →⋆ₐ[ℂ] M) (e : ∀ a, τ (f a) = τ (π a)) : ∃ F : N →⋆ₐ[ℂ] M, ∀ a, F (π a) = f a := by

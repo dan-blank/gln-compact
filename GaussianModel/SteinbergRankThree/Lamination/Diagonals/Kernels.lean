@@ -31,9 +31,6 @@ theorem mem_boxKer {F x A} : s ∈ L.boxKer F x A ↔ ∀ (Z : ι → Set G) (y 
 theorem graphKer_anti (l : ψ ≤ φ) : L.graphKer a b φ ≤ L.graphKer a b ψ :=
   fun _ h => mem_graphKer.2 fun δ t Z m k => mem_graphKer.1 h δ t Z m fun g p => (k g p).trans (l _)
 
-theorem full_graphKer (a b ψ) : Full (L.graphKer a b ψ) :=
-  .iInf fun _ => .iInf fun _ => .iInf fun _ => .iInf fun _ => .iInf fun _ => .ker _
-
 theorem full_boxKer (F x A) : Full (L.boxKer F x A) := .iInf fun _ => .iInf fun _ => .iInf fun _ => .iInf fun _ => .ker _
 
 theorem Le.mem_graphKer (l : L.Le s fun i g z => ρ i g z * graphWeight a b ψ i g z) (w : IsWeight ρ) (n : a ≠ b) (h : IsEdge ψ) :

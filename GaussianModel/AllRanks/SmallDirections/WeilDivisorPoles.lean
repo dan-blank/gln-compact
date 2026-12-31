@@ -84,23 +84,6 @@ theorem zpow (c : K) {m : τ → ℤ} (h : Tendsto (fun i => (m i / τ.N i : ℝ
 
 theorem pow (c : K) (h : (Width.N τ).Ratio m t) : Poles e (t • logs c) fun i => e c ^ m i := by simpa using zpow (e := e) c (m := (m ·)) h
 
-theorem monomial {β : Type*} {s : Finset β} {c : β → K} {k : β → τ → ℕ} (p : 0 ≤ D) (l : ∀ a ∈ s, logs (c a) ≤ D) (h : (Width.N τ).Ratio m t)
-    (b : ∀ᶠ i in τ.𝒰, ∑ a ∈ s, k a i ≤ m i) : Poles e (t • D) fun i => ∏ a ∈ s, e (c a) ^ k a i := by
-  have le {v i d} (b : ∑ a ∈ s, k a i ≤ m i) (h : m i / τ.N i * D v ≤ d) : abv v (∏ a ∈ s, c a ^ k a i) ≤ exp (d * τ.N i) := by
-    have : 0 ≤ D v := p v
-    rw [div_mul_eq_mul_div, div_le_iff₀ (mod_cast τ.N_pos i)] at h
-    grw [← h, ← b, exp_nat_mul, ← Finset.prod_pow_eq_pow_sum, map_prod]; simp only [map_pow]
-    gcongr with a n; exact abv_le_exp.2 fun _ => l a n v
-  simp only [← map_pow, ← map_prod]
-  exact ⟨adm_of_le (D := (t + 1) • D) ((b.and (h.eventually_le_const (lt_add_one _))).mono fun i h v => le h.1 (mul_le_mul_of_nonneg_right h.2 (p v))),
-    fun v d l => (b.and ((h.mul_const (D v)).eventually_le_const l)).mono fun i h => ⟨_, rfl, le h.1 h.2⟩⟩
-
-theorem of_int {k : τ → ℤ} (h : ∀ c > t, ∀ᶠ i in τ.𝒰, |(k i : ℝ)| ≤ exp (c * τ.N i)) : Poles e (t • infty K) fun i => k i where
-  adm := .int (h _ (lt_add_one t))
-  le
-    | .inl σ, c, l => (h c (by simpa using l)).mono fun i h => ⟨k i, by simpa⟩
-    | .inr 𝔭, c, l => .of_forall fun i => ⟨k i, by simp, (abv_int_le ..).trans (one_le_exp (by simp at l; positivity))⟩
-
 theorem symm (h : Poles e D x) (fin : ∀ 𝔭, D (.inr 𝔭) ≤ E (.inr 𝔭)) (inf : ∀ σ, D (.inl σ) + D (.inl (ComplexEmbedding.conjugate σ)) ≤ 2 * E (.inl σ)) :
     Poles e E x where
   adm := h.adm
@@ -194,10 +177,6 @@ theorem exists_balanced (h : Entries (Poles e D) a) (p : 0 ≤ D) : ∃ V ≥ 0,
   have k := le inv s.adm
   simp only [inv_smul_smul₀ (z _)] at k
   exact ⟨V, q, d, _, s, k.1.antisymm l.1, l.2.antisymm k.2⟩
-
-theorem ht_ker_le (h : Entries (Poles e D) a) (p : 0 ≤ D) : ht (F.sub A ⊓ (F.op A B a).ker) ≤ Weil.deg D * rk (F.sub B) := by
-  obtain ⟨V, q, d, b, s, k, -⟩ := exists_balanced F A B h p
-  rw [← d, ← k]; exact F.ht_ker_le A B s q
 
 theorem ht_range_le (h : Entries (Poles e D) a) (p : 0 ≤ D) : ht (F.op A B a).range ≤ Weil.deg D * rk (F.sub A) := by
   obtain ⟨V, q, d, b, s, -, k⟩ := exists_balanced F A B h p

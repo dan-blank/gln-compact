@@ -93,16 +93,8 @@ variable [Ranked L]
 
 theorem rk_raise : rk (S.raise Y) = S.size * rk Y + Nat.card ι * rk S.bot := (rk_reindex ..).trans (S.rk_lift Y)
 theorem excess_raise : exc (S.raise Y) (S.raise Z) = S.size * exc Y Z := by simp only [exc, ← raise_sup, rk_raise]; ring
-theorem dist_raise : dist (S.raise Y) (S.raise Z) = S.size * dist Y Z := by simp only [dist_eq_excess_add_excess, excess_raise]; ring
-
 theorem rk_lax : S.size * rk (S.lax X) = rk (X ⊓ S.top.pow ι) - rk (X ⊓ S.bot.pow ι) := by
   have h := rk_sup_add_inf (X ⊓ S.top.pow ι) (S.bot.pow ι)
   rw [← raise_lax, rk_raise, inf_assoc, inf_eq_right.2 ((S.le_raise (ι := ι) ⊤).trans (S.raise_le ⊤)), rk_pow] at h; linarith
-
-theorem size_mul_excess_lax_le : S.size * exc (S.lax X) (S.lax X') ≤ exc X X' := by
-  rw [← excess_raise, raise_lax, raise_lax]; exact (excess_sup_right_le ..).trans (excess_inf_right_le ..)
-
-theorem dist_lax_le : S.size * dist (S.lax X) (S.lax X') ≤ dist X X' := by
-  simp only [dist_eq_excess_add_excess]; linarith [S.size_mul_excess_lax_le X X', S.size_mul_excess_lax_le X' X]
 
 end GaussianFoundations.Subquot

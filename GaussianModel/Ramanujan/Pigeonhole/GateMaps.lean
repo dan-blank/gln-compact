@@ -48,8 +48,6 @@ def img (X : L.Sub ι) : L.Sub κ := h.choose.relImage X
 
 @[simp] theorem mem_img {X y} : y ∈ h.img X ↔ ∃ x ∈ X, f x = y := by simp [img, h.choose_spec.2]
 
-theorem img_mem {X} (l : P ≤ Q) (m : Q X) : Q (h.img X) := Q.relImage (l h.choose_spec.1) m
-
 variable [Ranked L]
 
 theorem rk_img (X) : rk (X ⊓ h.pre ⊥) + rk (h.img X) = rk X := by
@@ -78,8 +76,6 @@ include b
 theorem rk_pre (X) : rk (h.pre X) = rk X := by
   rw [← h.rk_img, show h.pre ⊥ = ⊥ by ext; simp [b.1.eq_iff' h.map_zero], show h.img (h.pre X) = X by ext y; have := b.2 y; simp; grind]
   simp
-
-theorem exc_pre_pre (X Y) : exc (h.pre X) (h.pre Y) = exc X Y := by simp only [excess_eq_rank_sub_rank_inf₂, ← h.pre_inf, h.rk_pre b]
 
 def toMap : Flag.Map (L.Sub κ) (L.Sub ι) :=
   .ofRk h.pre (fun _ _ l _ m => h.mem_pre.2 (l (h.mem_pre.1 m))) (by ext; simp) (h.rk_pre b)

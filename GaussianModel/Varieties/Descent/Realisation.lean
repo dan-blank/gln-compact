@@ -80,7 +80,6 @@ theorem op_mul (f p) : r.op f * r.τ p = r.test (r.co p ∘ₗ f) := by simp [op
 @[simp] theorem op_id : r.op .id = r.top := by simp [op, top]
 @[simp] theorem op_top (f) : r.op f * r.top = r.op f := by simp only [top, Finset.mul_sum, ← mul_assoc, op_mul]; rfl
 @[simp] theorem top_idem : r.top * r.top = r.top := by simpa only [op_id] using r.op_top .id
-theorem slice_mul : r.slice l (y * x) = r.slice (l ∘ₗ .mulLeft Qbar y) x := by simp [slice, mul_assoc]
 theorem lies_test : Lies T (r.test φ) := (lying R T).sum_mem fun p _ => lies_smul _ (r.copies.2 p)
 theorem lies_op (f) : Lies T (r.op f) := (lying R T).sum_mem fun p _ => mul_mem r.lies_test (r.copies.1 p)
 theorem lies_top : Lies T r.top := r.op_id ▸ r.lies_op _

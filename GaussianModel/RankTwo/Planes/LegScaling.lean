@@ -19,9 +19,6 @@ theorem eventually_near_frob {Q : RayPrime → Prop} (H : ∀ᶠ p in cofinite, 
   obtain ⟨p, d⟩ := e z (a.trans le)
   exact ⟨p, by_contra fun n => by linarith [l ⟨p, n, rfl⟩, (abs_lt.1 (show |log p - z.1| < h from (le_max_left ..).trans_lt d)).1], d.le⟩
 
-theorem eventually_near_prime {Q : RayPrime → Prop} (H : ∀ᶠ p in cofinite, Q p) (k : 0 < h) : ∀ᶠ x : ℝ in atTop, ∃ p, Q p ∧ |x - log p| ≤ h :=
-  (eventually_near_frob H k).mono fun x e => (e (x, 0) le_rfl).imp fun _ => And.imp_right fun d => (abs_sub_comm ..).trans_le ((le_max_left ..).trans d)
-
 theorem _root_.RankTwoForms.Leg.le_mul_left (l : (1 : ℝ) ≤ s) : (w : ℝ) ≤ (s * w : Leg) := (le_mul_of_one_le_left w.pos.le l).trans (Leg.coe_mul ..).ge
 
 theorem tendsto_log_leg : Tendsto (fun t : Leg => t.log.1) (atTop.comap Leg.toReal) atTop := tendsto_exp_comp_atTop.1 tendsto_comap

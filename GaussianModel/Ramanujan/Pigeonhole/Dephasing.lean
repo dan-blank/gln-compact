@@ -33,8 +33,6 @@ theorem Splits.prod (h : Splits f X) (k : Splits g X) : Splits (fun i => (f i, g
     convert h {b.1} _ (k {b.2} x m) using 1
     rw [Set.indicator_indicator]; congr 1; ext; simp [Prod.ext_iff]
 
-theorem splits_const (b : β) : Splits (fun _ => b) X := splits_iff_fibres.2 fun c x m => by by_cases h : b = c <;> simp [h, m]
-
 theorem isLat_splits (f : ι → β) : Flag.IsLat (Splits (L := L) f) where
   bot _ _ m := by simp_all
   top _ _ _ := mem_top

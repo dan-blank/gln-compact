@@ -19,9 +19,6 @@ namespace Multiplier
 
 theorem mono (h : Multiplier R S f) (l : ∀ i, S' i ⊆ S i) : Multiplier R S' f := h.imp fun _ h => ⟨h.1, fun i p m => h.2 i p (l i m)⟩
 
-theorem reindex (h : Multiplier R S f) (e : κ → ι) {X : κ → ℝ} (l : Bounded X fun k => R (e k)) : Multiplier X (fun k => S (e k)) fun k => f (e k) :=
-  let ⟨_, a, b⟩ := h; ⟨_, (a.comp e).trans l, fun _ => b _⟩
-
 theorem sub : Multiplier R S f → Multiplier R S g → Multiplier R S fun i p => f i p - g i p :=
   fun ⟨_, a, b⟩ ⟨_, c, d⟩ => ⟨_, a.sub c, fun i p m => congrArg₂ _ (b i p m) (d i p m)⟩
 
@@ -99,9 +96,5 @@ theorem exists_reach : ∃ s : ι → ℝ, Bounded R s ∧ ∀ i, InReach n (N i
 theorem multiplier_half {φ : ι → Test (Fin n) ℝ} (f : ∀ i, (N i).Fits (φ i)) (b : ∀ l, Bounded R fun i => (φ i).seminorm l) :
     Multiplier R (fun i => {p : P | chain p ∈ Omega (N' i) (r i)}) fun i p => half (exactCut (N i) (k i) (a i)) (φ i) (chain p) :=
   let ⟨_, s, h⟩ := exists_reach n hN hN' hr hk ha; ⟨_, (basic_basicCut hN s hk ha).bounded_half P f b, fun i _ m => (h i).1.half_eq ((h i).2 m) _⟩
-
-theorem multiplier_hodge {φ : ι → 𝓢(Euc (Fin n), ℝ)} (b : ∀ l, Bounded R fun i => Schwartz.size l (φ i)) :
-    Multiplier R (fun i => {p : P | chain p ∈ Omega (N' i) (r i)}) fun i p => hodge (exactCut (N i) (k i) (a i)) (φ i) (chain p) :=
-  let ⟨_, s, h⟩ := exists_reach n hN hN' hr hk ha; ⟨_, (basic_basicCut hN s hk ha).bounded_hodge P b, fun i _ m => (h i).1.hodge_eq ((h i).2 m) _⟩
 
 end Grand.Tube

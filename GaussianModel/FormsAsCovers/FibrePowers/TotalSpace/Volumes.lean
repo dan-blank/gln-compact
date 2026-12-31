@@ -11,50 +11,6 @@ open Grand.Toric (points)
 open Grand.Chow (of)
 open scoped Pointwise Grand.Volume
 
-theorem exists_product_formula {E E' : Type} [AddCommGroup E] [AddCommGroup E'] {e d : ℕ} {B : Numbers E' e} {X : Numbers E (e + d)} {Y : Numbers E d} {f : E' →+ E}
-    (base : IsRuzsa X B f) (fibre : IsRuzsa Y X (.id E)) (e0 : 0 < e) (d0 : 0 < d) {A H} (a : IsPolytope A) (a0 : 0 ≤ A) (big : 0 < B.num (of A ^ e)) (h : IsPolytope H)
-    (h0 : 0 ≤ H) (pos : 0 < Y.num (of H ^ d)) (lead : 0 < X.num (Chow.map f (of A ^ e) * of H ^ d))
-    (null : ∀ D Q, IsPolytope D → IsPolytope Q → 0 ≤ D → 0 ≤ Q → Y.num ((Chow.map f (of D) + of Q) ^ d) = Y.num (of Q ^ d)) :
-    ∃ c > 0, ∀ D Q, IsPolytope D → IsPolytope Q →
-      Tendsto (fun t : ℕ => X.num (((t : ℝ) • Chow.map f (of D) + of Q) ^ (e + d)) / t ^ e) atTop (𝓝 (c * Y.num (of Q ^ d) * B.num (of D ^ e))) := by
-  have lim {Q R} := base.tendsto (Q := Q) (R := R) e0 a a0 big
-  have c0 : (0 : ℝ) < (e + d).choose e := mod_cast Nat.choose_pos (by simp)
-  obtain ⟨T, eq⟩ : ∃ T : Chow E →ₗ[ℝ] ℝ, ∀ x, X.num (Chow.map f (of A ^ e) * x) = T x := ⟨X.num ∘ₗ .mulLeft ℝ _, fun _ => rfl⟩
-  have le {P Q} (p : IsPolytope P) (q : IsPolytope Q) (p0 : 0 ≤ P) (q0 : 0 ≤ Q) (z : 0 < T (of P ^ d)) : Y.num (of Q ^ d) ≤ Y.num (of P ^ d) / T (of P ^ d) * T ((of P + of Q) ^ d) := by
-    have u := lim a p a0 p0
-    have v := lim a (p.add q) a0 (add_nonneg p0 q0)
-    rw [eq] at u v
-    refine (ge_of_tendsto (((tendsto_const_nhds (x := Y.num (of P ^ d))).div u (by positivity)).mul v) ?_).trans_eq (by rw [Chow.of_add p.toric q.toric]; field_simp)
-    filter_upwards [u.eventually_const_lt (mul_pos c0 z), eventually_gt_atTop 0] with t l t0
-    have sum : of ((fun G => (t • A) (G.comp f)) + P) = Chow.map f (of (t • A)) + of P := by rw [Chow.of_add ((a.nsmul t).comp f).toric p.toric, Chow.map_of f (a.nsmul t).toric]
-    have := fibre _ Q 0 (((a.nsmul t).comp f).add p) q .zero (add_nonneg (fun _ => nsmul_nonneg a0 t _) p0) q0 le_rfl
-      (sum ▸ (div_pos_iff_of_pos_right (by positivity)).1 l)
-    simp only [sum, Chow.map_id, AlgHom.id_apply, Chow.of_zero, add_zero, null _ P (a.nsmul t) p (nsmul_nonneg a0 t) p0] at this
-    exact this.trans_eq (by simp only [Pi.div_apply, Chow.of_add p.toric q.toric, add_assoc]; field_simp)
-  replace le {P Q} (p : IsPolytope P) (q : IsPolytope Q) (p0 : 0 ≤ P) (q0 : 0 ≤ Q) (z : 0 < T (of P ^ d)) : Y.num (of Q ^ d) * T (of P ^ d) ≤ Y.num (of P ^ d) * T (of Q ^ d) := by
-    have : Continuous fun s : ℝ => T ((s • of P + of Q) ^ d) := by simp only [add_pow, smul_pow, smul_mul_assoc, map_sum, map_smul]; fun_prop
-    refine ge_of_tendsto (((this.tendsto' 0 (T (of Q ^ d)) (by simp)).comp (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))).const_mul _) ((eventually_gt_atTop 0).mono fun t t0 => ?_)
-    have := le p (q.nsmul t) p0 (nsmul_nonneg q0 t) z
-    rw [of_nsmul_real q, show of P + (t : ℝ) • of Q = (t : ℝ) • ((t : ℝ)⁻¹ • of P + of Q) by rw [smul_add, smul_inv_smul₀ (by positivity)]] at this
-    simp only [smul_pow, map_smul, smul_eq_mul, Function.comp] at this ⊢
-    generalize T ((_ + _) ^ d) = w at this ⊢
-    field_simp at this; exact this
-  rw [eq] at lead
-  refine ⟨(e + d).choose e * T (of H ^ d) / (Y.num (of H ^ d) * B.num (of A ^ e)), by positivity, fun D Q p q => ?_⟩
-  obtain ⟨D, p, p0, u⟩ := exists_nonneg_polytope p
-  obtain ⟨Q, q, q0, v⟩ := exists_nonneg_polytope q
-  have same : Y.num (of Q ^ d) * T (of H ^ d) = Y.num (of H ^ d) * T (of Q ^ d) := (le h q h0 q0 lead).antisymm <| by
-    obtain l | l := le_or_gt (T (of Q ^ d)) 0
-    · exact (mul_nonpos_of_nonneg_of_nonpos pos.le l).trans (mul_nonneg (by simpa using num_pow_mul_pow_nonneg Y q q (j := 0) d0) lead.le)
-    · exact le q h q0 h0 l
-  obtain ⟨c, proj⟩ := exists_projection X B f e0 a a0 big base (R := fun _ => Q) fun _ => q
-  simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at proj
-  rw [u, v]
-  convert lim p q p0 q0 using 2
-  · rw [of_nsmul_real p, map_smul]
-  · rw [← eq (of Q ^ d), proj] at same
-    rw [proj]; field_simp; linear_combination B.num (of D ^ e) * same
-
 variable {F Ω : Lin} [Tensor F] [Tensor Ω] [Complete F] [Complete Ω] [Products F] [Products Ω] {k₀ : SubField F} {k : SubField Ω} [Exact k₀] [Exact k]
   {J J' : Type} [Fintype J] [DecidableEq J] [Fintype J'] [DecidableEq J'] {𝓕 : J → Factor} {φ₀ : Flow k₀} {φ : Flow k} {g : J' → J}
   {𝓑 : Compositum (fun b => 𝓕 (g b)) φ₀} {𝓚 : Compositum 𝓕 φ} {R₀ : ∀ b, (𝓕 (g b)).Ruler} {R : ∀ j, (𝓕 j).Ruler}
@@ -156,19 +112,6 @@ theorem isRuzsa (e₀ : 𝓢₀.D = d₀) (e : 𝓢.D = d) : IsRuzsa (𝓚.numbe
   simp only [Volume.vol, Chow.of_add (p.comp _).toric t.toric, Chow.of_add (q.comp _).toric t.toric, Chow.of_add p.toric q.toric] at this
   rw [Chow.map_of _ p.toric, Chow.map_of _ q.toric]
   exact ((div_le_iff₀ (by positivity)).1 this).trans_eq (by field_simp)
-
-theorem num_add_eq (e : 𝓢.D = d) (inside : ∀ A : F.Sub Unit, k (L.σ A)) {P T} (p : IsPolytope P) (t : IsPolytope T) (p0 : 0 ≤ P) (t0 : 0 ≤ T) :
-    (𝓚.numbers 𝓢 e).num ((Chow.map (expMap 𝓕 g) (of P) + of T) ^ d) = (𝓚.numbers 𝓢 e).num (of T ^ d) := by
-  obtain ⟨X, -, x⟩ := L.exists_holds (R₀ := fun b => R (g b)) (Classical.arbitrary _) 𝓢 flow p p0
-  obtain ⟨M, f⟩ := (𝓚.sized 𝓢 (𝓚.isRow R)).exists_fills t t0
-  replace f : Vol.Holds (𝓚.monos 𝓢) M (points T) := by simpa using f 1 one_pos
-  have both := Toric.points_add (p.comp _) t ▸ x.mul f
-  obtain ⟨Λ, l, le⟩ := ((eventually_gt_atTop 0).and (eventually_ge_atTop (Volume.vol (𝓚.numbers 𝓢 e) ((fun G => P (G.comp (expMap 𝓕 g))) + T)))).exists
-  have := 𝓢.le_of_under (.of_zero ((x.systems.and f.systems).mono fun n o C c Λ l => by
-    rw [Pi.mul_apply, mul_rotate, Sys.hull_mul_const 𝓢.rich (o.2.mul c).source ⟨o.1.source, by simpa [famMap_apply, sysMap] using inside _, o.1.pos⟩ l]; simp)) both.systems f.systems l.le
-  grw [𝓚.hull_holds 𝓢 e ((p.comp _).add t) l both, 𝓚.hull_holds 𝓢 e t l f, min_eq_left le, min_le_left] at this
-  rw [Chow.map_of _ p.toric, ← Chow.of_add (p.comp _).toric t.toric]
-  exact (div_left_inj' (by positivity)).1 (this.antisymm (Volume.vol_mono _ t ((p.comp _).add t) (le_add_of_nonneg_left fun _ => p0 _)))
 
 end Link
 end FormsAsCovers.Powers

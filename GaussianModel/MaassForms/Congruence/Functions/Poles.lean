@@ -42,14 +42,6 @@ theorem shift (h : Moves v R E E' δ) (r : v.field R) (d : v.Div A) : Moves v R 
   simp only [mem_relImage, rel_relSymm, v.Γ_sub m r d]
   exact fun ⟨y, a, b⟩ => ⟨y, a, b.1⟩
 
-protected theorem perm (h : Moves v R E E' δ) (g) : Moves v (perm g R) E E' δ := fun η p => by
-  obtain ⟨w, S, c, h⟩ := eventually_wideFrames_iff.1 (h η p)
-  refine eventually_wideFrames_iff.2 ⟨w, g '' S, c.image g, fun T m l d => ?_⟩
-  have e : (T.move g⁻¹).move g = T := by ext : 2 <;> simp
-  have k := h _ (v.move_mem m g⁻¹) l (by simpa using Set.disjoint_image_of_injective g⁻¹.injective d)
-  rw [← (perm g).excess_hom_eq, Hom.map_relImage, Hom.map_relSymm, ← v.Γ_move, e] at k
-  simpa using k
-
 theorem const (c : v.const f.graph) (E) : Moves v f.graph E E 0 := fun η p => by
   filter_upwards [eventually_mem_frames, eventually_on_compl_sites f.graph] with T m o
   refine (excess_eq_zero₂.2 fun x h => ?_).trans_le (by have := T.unit_pos; positivity)
@@ -98,24 +90,6 @@ theorem inv {f g : Ω.Map Unit Unit} (h : Moves v f.graph E E' δ) (a : v.field 
   refine v.Γ_mono T (B := g.graph) ?_ (v.map_Γ_le T (.pull .swap) _ ⟨_, s, by ext (_ | _) <;> simp⟩)
   rw [e, map_le_iff]; intro x m; simpa [relSymm, Lin.Map.mem_graph] using m
 
-theorem ht_ker {f : Ω.Map ι Unit} (h : Moves v f.graph E E' δ) (a : v.field f.graph) (s : Surjective f) :
-    v.Subbundle₃ f.ker ∧ v.ht f.ker ≤ E.mass - E'.mass + δ := by
-  have b : v.field f.ker := Class.HasMap.preimage a (by in_class)
-  suffices ∀ η > 0, v.Subbundle₃ f.ker ∧ v.ht f.ker ≤ E.mass - E'.mass + δ + η from ⟨(this 1 one_pos).1, le_of_forall_pos_le_add fun η p => (this η p).2⟩
-  refine fun η p => v.ht_le b (((tendsto_frameWidth_atTop (F := v.toGround)).atTop_add (tendsto_const_nhds (x := -E.mass))).frequently (Eventually.frequently ?_))
-  filter_upwards [(iff_rk a).1 h η p, eventually_mem_frames, eventually_dom_of_field a, eventually_dom_of_field b, tendsto_frameWidth_atTop.eventually_ge_atTop E'.mass] with T h m a b w
-  have r := f.rk_ker_add_range
-  rw [f.surjective_iff.1 s, rk_top, Nat.card_unique, Nat.cast_one] at r
-  have k : (v.Γ T f.graph ⊓ ((T.K E).pow ι).prod (T.K E')).comap .inl ≤ v.Γ T f.ker ⊓ (T.K E).pow ι := fun x h => by
-    have : x ∈ (T.K E).pow ι := by simpa using h.2.1
-    rw [show f.ker = f.graph.comap .inl by ext; simp [Lin.Map.mem_graph]; rfl, v.Γ_comap m a]
-    exact ⟨⟨h.1, pow_mono (T.K_le E) this⟩, this⟩
-  have i : (v.Γ T f.graph ⊓ ((T.K E).pow ι).prod (T.K E')).map .snd ≤ T.K E' := map_le_iff.2 (inf_le_right.trans inf_le_right)
-  replace k := rk_mono k; replace i := rk_mono i
-  rw [pow_unit, ← rk_map_snd_add, ← r] at h
-  rw [v.rk_Γ_inf m b] at k; rw [T.rk_K_of_le w] at i
-  exact le_of_mul_le_mul_left (by rw [← sub_eq_add_neg]; linarith) T.unit_pos
-
 end Moves
 
 abbrev Signed (P : Type) := (P → ℝ) × ℝ
@@ -140,10 +114,6 @@ theorem mono (h : Pole v f D δ) (d : v.Div A) (e : D + signed A = D') (l : δ �
 
 theorem of_le (h : Pole v f D δ) (l : δ ≤ δ') (e : D = D' := by simp) : Pole v f D' δ' := h.mono v.div_zero (by simpa) l
 
-protected theorem perm (h : Pole v f D δ) (g) (e : f'.graph = perm g f.graph) : Pole v f' D δ :=
-  let ⟨a, E, E', p, q, r, h⟩ := h
-  ⟨show v.field _ from e ▸ v.field.perm_mem g a, E, E', p, q, r, e ▸ h.perm g⟩
-
 theorem comp (k : Pole v g D δ) (h : Pole v f D' δ') : Pole v (g.comp f) (D + D') (δ + δ') := by
   obtain ⟨a, E, E', p, q, rfl, h⟩ := h
   obtain ⟨b, A, A', r, s, rfl, k⟩ := k
@@ -164,16 +134,6 @@ theorem sum {α : Type*} {s : Finset α} {f : α → Ω.Map ι κ} (n : s.Nonemp
 theorem inv {f g : Ω.Map Unit Unit} (h : Pole v f D δ) (e : g.graph = f.graph.relSymm) : Pole v g (-D) (δ + D.2) := by
   obtain ⟨a, E, E', p, q, rfl, h⟩ := h
   exact ⟨show v.field _ from e ▸ v.field.relSymm a, _, _, q, p, by simp, h.inv a e⟩
-
-theorem ht_ker {f : Ω.Map ι Unit} (h : Pole v f D δ) (s : Surjective f) : v.Subbundle₃ f.ker ∧ v.ht f.ker ≤ D.2 + δ := by
-  obtain ⟨a, E, E', -, -, rfl, h⟩ := h
-  exact h.ht_ker a s
-
-theorem finiteHeight_graph_of_pole {f : Ω.Map ι Unit} (h : Pole v f D δ) : v.Subbundle₃ f.graph := by
-  obtain ⟨E, E', p, q, rfl, -⟩ := h.out
-  have a := (h.comp (const (Class.HasMap.ofMat (.fst : Mat (ι ⊕ Unit) ι)))).mono q (D' := signed E) (by simp) le_rfl
-  convert ((a.add ((const (Class.HasMap.ofMat (-.snd))).mono p (by simp) le_rfl)).ht_ker fun y => ⟨Sum.elim 0 (-y), by ext; simp⟩).1
-  ext; simp [Lin.Map.mem_graph, add_neg_eq_zero]
 
 end Pole
 end Maass.Congruence

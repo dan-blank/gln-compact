@@ -119,45 +119,4 @@ theorem portion_le_of_injective (inj : ∀ x, Moderate x → (Null fun i => T i 
   rw [𝒜.ker_eq_bot R inj, t] at this
   exact mul_eq_zero_of_right _ (by simpa using this.symm)
 
-theorem portion_le_of_onto {C : Cond F κ} (hC : IsCond C) (onto : ∀ y, Moderate y → C y → ∃ x, Moderate x ∧ Null fun i => T i (x i) - y i)
-    (pres : ∀ a ∈ s, ∀ x, Moderate x → P a x → Q a fun i => T i (x i)) :
-    p * portion 𝒜 P Y s ≤ q * portion 𝒜 Q Y s + (p - q * share C) := by
-  refine (portion_le_add_share 𝒜 hι hκ hs hP hQ T hT pres).trans (add_le_add le_rfl ?_)
-  obtain z | pos := (add_nonneg hι.nonneg hκ.nonneg).eq_or_lt'
-  · simp [(add_eq_zero_iff_of_nonneg hι.nonneg hκ.nonneg).1 z]
-  classical
-  have h := hι.sum hκ
-  obtain ⟨R, -, t⟩ := 𝒜.exists_chart h.poly (h.nonempty pos) Set.countable_empty
-  have hG := isCond_null.linear (κ := fun i => ι i ⊕ κ i) (fun i => T i ∘ₗ .funLeft F F .inl - .funLeft F F .inr)
-    fun x m => (hT _ (m.comp fun _ => .inl)).sub (m.comp fun _ => .inr)
-  change IsCond fun x : ∀ i, ι i ⊕ κ i → F => Adic.Null fun i => T i (fun u => x i (.inl u)) - fun u => x i (.inr u) at hG
-  have hZ := (isCond_null (E := F) (ι := κ)).pull (κ := fun i => ι i ⊕ κ i) fun _ => .inr
-  have a := 𝒜.ker_le_sup R (S := fun x => C fun i u => x i (.inr u)) hG hZ fun y m c => by
-    obtain ⟨x, mx, n⟩ := onto _ (m.comp _) c
-    exact ⟨fun i => Sum.elim (x i) fun u => y i (.inr u), moderate_sum.2 ⟨mx, m.comp _⟩, n, by simp; exact Null.zero⟩
-  have k₁ := 𝒜.top_comap_inf R (fun _ => .inl) (hG.and hZ)
-  have k₂ := 𝒜.top_comap_inf R (fun _ => .inr) hG
-  have k₃ := 𝒜.ker_comap R (fun _ => .inr) (isCond_null (E := F))
-  have k₄ := 𝒜.ker_comap R (fun _ => .inr) hC
-  have z : Adic.Null fun i (_ : κ i) => (0 : F) := Null.zero
-  rw [𝒜.ker_and R hG hZ, 𝒜.ker_congr (R.comap _) (Q := fun x => Adic.Null fun i => T i (x i)) fun x _ => by
-    simp [show ∀ i, ⇑(Function.Embedding.inl : ι i ↪ ι i ⊕ κ i) = .inl from fun _ => rfl, Sum.inl_injective.extend_apply, z, ← Pi.zero_def]] at k₁
-  rw [𝒜.ker_eq_bot (R.comap _) fun x _ n => by
-    simpa [show ∀ i, ⇑(Function.Embedding.inr : κ i ↪ ι i ⊕ κ i) = .inr from fun _ => rfl, Sum.inr_injective.extend_apply, ← Pi.zero_def] using n.neg] at k₂
-  rw [𝒜.ker_eq_bot (R.comap _) fun _ _ => id] at k₃
-  simp only [Function.Embedding.inr_apply] at k₃ k₄
-  have key {G Z S U V : K.Sub Unit} (a : S ≤ G ⊔ Z) (b : V ⊓ G = ⊥) (c : V ⊓ Z = ⊥) : rk (U ⊓ (G ⊓ Z)) + rk (V ⊓ S) ≤ 1 - rk V := by
-    have x := rk_sup_add_inf (V ⊓ S) Z
-    have y := rk_sup_add_inf V G
-    rw [inf_right_comm, c, bot_inf_eq] at x
-    rw [b] at y
-    have : rk (V ⊔ G) ≤ 1 := (rk_mono le_top).trans (by simp)
-    linarith [rk_sup_add_inf G Z, rk_bot (α := K.Sub Unit), rk_mono (inf_le_right (a := U) (b := G ⊓ Z)),
-      rk_mono (sup_le ((inf_le_right (a := V)).trans a) le_sup_right)]
-  have := key (U := 𝒜.top (R.comap fun _ => .inl)) a k₂ k₃.symm
-  rw [k₁, ← k₄, 𝒜.rk_ker _ hC, 𝒜.rk_ker _ (isCond_null.linear T hT), hι.rk_top 𝒜 h pos, hκ.rk_top 𝒜 h pos, t,
-    show rk (⊤ : K.Sub Unit) = 1 by simp] at this
-  field_simp at this
-  linarith
-
 end SteinbergRankThree.Coordinates

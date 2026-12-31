@@ -30,7 +30,6 @@ theorem above_le_iff : Y.above u ≤ Z ↔ Y ≤ Z + u • 1 := by
 
 theorem le_above_add : Y ≤ Y.above u + u • 1 := above_le_iff.1 le_rfl
 theorem above_le_self : Y.above u ≤ Y := above_le_iff.2 (le_sup_left.trans sup_le_add)
-theorem above_eq_bot : Y.above u = ⊥ ↔ Y ≤ u • 1 := by rw [← le_bot_iff, above_le_iff, bot_add]
 theorem above_nonpos (h : u ≤ 0) : Y.above u = Y := by simpa [smul_nonpos h] using above_add (Y := Y) (u := u)
 @[simp] theorem above_zero : Y.above 0 = Y := above_nonpos le_rfl
 
@@ -186,9 +185,6 @@ theorem IsLayer.smul_le_above_inf_of_isLayer (h : Y.IsLayer (u + b) N) (k : 0 �
 theorem IsLayer.le_of_smul_le (h : Y.IsLayer u' N₁) (k : N.IsSelfPairedStateNoise) (le : u • N ≤ Y) (lt : u' < u) : N ≤ N₁ :=
   (smul_le_smul_iff (sub_pos.2 lt)).1 ((k.smul_le_above_inf_of_selfPaired (by rwa [add_sub_cancel]) h.pos.le).trans h.above_inf_smul_one_le)
 
-theorem IsLayer.le_layer (h : Y.IsLayer u N) (k : Z.IsLayer u' N₁) (le : Y ≤ Z) (lt : u' < u) : N ≤ N₁ :=
-  k.le_of_smul_le h.isSelfPairedNoise (h.smul_le.trans le) lt
-
 theorem IsLayer.map_le {f : A.Hom B} (h : Y'.IsLayer u' N') (k : N.IsSelfPairedStateNoise) (le : (u • N).map f ≤ Y') (lt : u' < u) :
     N.map f ≤ N' := h.le_of_smul_le (k.map f) (map_smul.ge.trans le) lt
 
@@ -214,9 +210,6 @@ theorem isLayer_iff (pos : 0 < u) : Y.IsLayer u N ↔ N.IsSelfPairedStateNoise �
 
 theorem IsLayer.pair_eq (h : Y.IsLayer u N) : Y.pair N = u * N.dim + (Y.above u).dim := ((isLayer_iff h.pos).1 h).2
 
-theorem IsLayer.le_add (h : Y.IsLayer u N) (le : Y ≤ b • 1) : Y ≤ b • N + u • 1 :=
-  above_le_iff.1 ((le_inf le_rfl (above_le_self.trans le)).trans h.above_inf_smul_one_le)
-
 theorem IsLayer.prod (h : Y.IsLayer u N) (k : Y'.IsLayer u N') : (Y.prod Y').IsLayer u (N.prod N') := by
   obtain ⟨b, le⟩ := h.above_le
   obtain ⟨b', le'⟩ := k.above_le
@@ -235,9 +228,6 @@ theorem IsLayer.smul (h : Y.IsLayer u N) (k : 0 < b) : (b • Y).IsLayer (b * u)
 
 theorem IsLayer.shift (h : Y.IsLayer u N) (k : 0 ≤ b) : (Y + b • 1).IsLayer (u + b) N :=
   (isLayer_iff (by linarith [h.pos])).2 ⟨h.2, by rw [shift_pair k, h.pair_eq, shift_above h.pos.le k]; ring⟩
-
-theorem IsLayer.of_shift (h : (Y + b • 1).IsLayer (u + b) N) (pos : 0 < u) (k : 0 ≤ b) : Y.IsLayer u N :=
-  (isLayer_iff pos).2 ⟨h.2, by have := h.pair_eq; rw [shift_pair k, shift_above pos.le k] at this; linarith⟩
 
 theorem IsSelfPairedStateNoise.isLayer (h : N.IsSelfPairedStateNoise) (pos : 0 < u) (le : u ≤ b) : (b • N).IsLayer u N :=
   ⟨pos, h, smul_le_smul le le_rfl, b, above_le_self⟩
@@ -398,86 +388,7 @@ def layer (Y : φ.State A) : I.K → φ.State A := Y.exists_layers.choose
 theorem isLayer_layer (Y : φ.State A) (pos : 0 < u) : Y.IsLayer u (Y.layer u) := Y.exists_layers.choose_spec.1 u pos
 theorem exists_layer (Y : φ.State A) (pos : 0 < u) : ∃ N, Y.IsLayer u N := ⟨_, Y.isLayer_layer pos⟩
 
-theorem internal_layer {T : Type*} [Plots I T] (Y : φ.State A) {u : T → I.K} (h : Exact u) (pos : ∀ x, 0 < u x) :
-    Internal fun x => Y.layer (u x) := by
-  obtain ⟨z, hz⟩ := Y.exists_layers.choose_spec.2
-  refine ⟨fun p => ⟨?_, 1, fun j => by simpa using (Y.isLayer_layer (pos _)).2.le_one⟩⟩
-  obtain ⟨g, e⟩ := h.indexed.plot p
-  exact ⟨fun i j => z i (g i j), fun j => (hz _ (pos _)).congr ((e j).mono fun i => congrArg _)⟩
-
-theorem IsLayer.pair_above_le (h : Y.IsLayer u N) (k : 0 ≤ δ) (Z : φ.State A) :
-    (Y.above u).pair Z ≤ (Y.above (u + δ)).pair Z + δ * N.pair Z := by
-  have := pair_mono (h.above_inf_smul_one_le (b := δ)) (le_refl Z)
-  rw [pair_above_inf_smul_one_eq Y Z h.pos.le k, smul_pair k] at this
-  linarith
-
-theorem IsSelfPairedStateNoise.le_pair_above (h : N.IsSelfPairedStateNoise) (le : (u + δ) • N ≤ Y) (hu : 0 ≤ u) (k : 0 ≤ δ) (Z : φ.State A) :
-    (Y.above (u + δ)).pair Z + δ * N.pair Z ≤ (Y.above u).pair Z := by
-  have := pair_mono (h.smul_le_above_inf_of_selfPaired le hu) (le_refl Z)
-  rw [pair_above_inf_smul_one_eq Y Z hu k, smul_pair k] at this
-  linarith
-
 variable {n : I.N} {L : I.N → φ.State A}
-
-theorem sum_le_pair (pos : 0 ≤ δ) (int : Internal L) (h : ∀ j < n, (L j).IsSelfPairedStateNoise ∧ ((j.val + 1) * δ) • L j ≤ Y) (Z : φ.State A) :
-    δ * (n.sum fun j => (L j).pair Z) ≤ Y.pair Z := by
-  have := n.add_sum_le (fun j => -(Y.above (j.val * δ)).pair Z) (g := fun j => δ * (L j).pair Z) fun j lt => by
-    have := (h j lt).1.le_pair_above (add_one_mul j.val δ ▸ (h j lt).2) (mul_nonneg j.val_nonneg pos) pos Z
-    rw [Index.N.val_add, Index.N.val_one, add_one_mul]
-    linarith
-  rw [n.sum_const_mul δ, Index.N.val_zero, zero_mul, above_zero] at this
-  linarith [(Y.above (n.val * δ)).pair_nonneg Z]
-
-theorem pair_le_sum (pos : 0 ≤ δ) (int : Internal L) (h : ∀ j < n, Y.IsLayer ((j.val + 1) * δ) (L j))
-    (le : Y ≤ ((n.val + 1) * δ) • 1) (Z : φ.State A) : Y.pair Z ≤ δ * (n.sum fun j => (L j).pair Z) + δ * Z.dim := by
-  have := n.le_add_sum (fun j => -(Y.above ((j.val + 1) * δ)).pair Z) (g := fun j => δ * (L j).pair Z) fun j lt => by
-    rw [Index.N.val_add, Index.N.val_one, add_one_mul (j.val + 1)]
-    linarith [(h j lt).pair_above_le pos Z]
-  rw [n.sum_const_mul δ, Index.N.val_zero, zero_add, one_mul, above_eq_bot.2 le, bot_pair] at this
-  linarith [pair_cut Y Z δ, pair_le_of_le_smul_one (inf_le_right (a := Y)) pos Z]
-
-theorem pair_self_le_sum (pos : 0 ≤ δ) (le : Y ≤ (n.val * δ) • 1) :
-    Y.pair Y ≤ 2 * δ * n.sum fun j => (Y.above (j.val * δ)).dim := by
-  have := n.le_add_sum (fun j => -(Y.above (j.val * δ)).pair (Y.above (j.val * δ)))
-      (g := fun j => 2 * δ * (Y.above (j.val * δ)).dim) fun j _ => by
-    rw [Index.N.val_add, Index.N.val_one, add_one_mul, ← above_above (mul_nonneg j.val_nonneg pos) pos]
-    generalize Y.above (j.val * δ) = X
-    rw [pair_self_cut X pos, ← dim_cut X δ]
-    linarith [pair_le_of_le_smul_one (inf_le_right (a := X)) pos (X ⊓ δ • 1), mul_nonneg pos (X ⊓ δ • 1).dim_nonneg]
-  rw [n.sum_const_mul (2 * δ), Index.N.val_zero, zero_mul, above_zero, above_eq_bot.2 le, bot_pair] at this
-  linarith
-
-theorem sum_le_pair_self (Y : φ.State A) (n : I.N) (pos : 0 ≤ δ) :
-    2 * δ * (n.sum fun j => (Y.above (j.val * δ)).dim) ≤ Y.pair Y + 2 * δ * Y.dim := by
-  have := n.add_sum_le (fun j => -((Y.above (j.val * δ)).pair (Y.above (j.val * δ)) + 2 * δ * (Y.above (j.val * δ)).dim))
-      (g := fun j => 2 * δ * (Y.above (j.val * δ)).dim) fun j _ => by
-    rw [Index.N.val_add, Index.N.val_one, add_one_mul, ← above_above (mul_nonneg j.val_nonneg pos) pos]
-    generalize Y.above (j.val * δ) = X
-    linarith [pair_self_cut X pos, (X ⊓ δ • 1).pair_nonneg (X ⊓ δ • 1)]
-  rw [n.sum_const_mul (2 * δ), Index.N.val_zero, zero_mul, above_zero] at this
-  linarith [(Y.above (n.val * δ)).pair_nonneg (Y.above (n.val * δ)), mul_nonneg pos (Y.above (n.val * δ)).dim_nonneg]
-
-theorem le_of_layers (h : ∀ u N, Y.IsLayer u N → ∀ u' < u, u' • N ≤ Z) : Y ≤ Z := by
-  have a0 : 0 ≤ A.size := dim_one (φ := φ) ▸ dim_nonneg 1
-  have key (δ : I.K) (pos : 0 < δ) : Y.dim ≤ (Y ⊓ Z).dim + 2 * δ * A.size := by
-    obtain ⟨b, -, le⟩ := Y.exists_le_smul_one
-    have := (b / δ).ceil.le_add_mul (fun j => ((Y ⊓ Z).above (j.val * δ)).dim - (Y.above (j.val * δ + 2 * δ)).dim) (c := 0)
-      fun j _ => by
-        have j0 := j.val_nonneg
-        obtain ⟨N, l⟩ := Y.exists_layer (u := j.val * δ + 2 * δ) (by positivity)
-        have a := l.pair_above_le pos.le 1
-        have b := l.2.le_pair_above (Y := Y ⊓ Z) (u := j.val * δ) (δ := δ)
-          (le_inf ((smul_le_smul (by linarith) le_rfl).trans l.smul_le) (h _ _ l _ (by linarith))) (by positivity) pos.le 1
-        rw [Index.N.val_add, Index.N.val_one, add_one_mul, add_right_comm _ δ]
-        simp only [pair_one] at a b
-        linarith
-    rw [above_eq_bot.2 (le.trans (smul_le_smul (by linarith [(div_le_iff₀ pos).1 (b / δ).le_ceil]) le_rfl))] at this
-    have far := dim_above_le Y le_rfl (δ := 2 * δ) (by positivity)
-    simp only [Index.N.val_zero, zero_mul, zero_add, above_zero, dim_bot] at this far
-    linarith [((Y ⊓ Z).above ((b / δ).ceil.val * δ)).dim_nonneg]
-  refine inf_eq_left.1 (eq_of_dim_le inf_le_left (le_of_forall_pos_le_add fun ε pos => ?_))
-  obtain ⟨δ, δ0, lt⟩ := exists_pos_mul_lt pos (2 * A.size)
-  linarith [key δ δ0]
 
 end State
 
@@ -565,9 +476,6 @@ theorem red_shift : (Y + b • 1).red r = Y.red r + b • 1 := by
   · refine State.ext ?_
     simp only [flag_red, flag_add, flag_smul_one h]
     rw [Flag.red_add r (by rw [Flag.red_one, Y.isState.pair_red_one]), Flag.red_one]
-
-theorem gap_red_le (Y Z : φ.State A) : (Y.red r).gap (Z.red r) ≤ Y.gap Z := by
-  simpa [gap] using dim_mono (sup_le (red_mono r (le_sup_left (a := Y) (b := Z))) (red_mono r le_sup_right))
 
 theorem IsSelfPairedStateNoise.red (h : N.IsSelfPairedStateNoise) : (N.red r).IsSelfPairedStateNoise :=
   ⟨by simpa using red_mono r h.le_one, by rw [dim_red, ← h.pair_self]; exact Flag.pair_red_self r _⟩

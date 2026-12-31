@@ -11,9 +11,6 @@ variable {k : Type} [Field k] {L : Lin} [World L] {ι κ μ : Type} [Finite ι] 
 
 theorem up_mem (P : Class L) (h : P K) (x : P X) : P (up K X) := by unfold up; in_class
 
-theorem ht_up_le (h : Bdl K) (x : Bdl X) : ht (up K X) ≤ ht X + Nat.card ι * ht K := by
-  grw [up, ht_sup_le (Bdl.map x) (Bdl.left h), ht_map_le _ x, ht_left h]
-
 theorem bundle_of_bundle_pack (p : IsPacking Φ) (n : Bdl Φ) (i : Indep K Φ) (b : Bdl (pack Φ K)) : Bdl K := by
   have u := Bdl.left (κ := Fin w) (Bdl.unpack n b)
   rw [p.packs.unpack_pack] at u

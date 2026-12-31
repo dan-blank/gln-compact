@@ -71,29 +71,6 @@ theorem smul_action {s : X.Form} {z} {v : ℕ → X.A ⊗[k] E.U} (fr : (words E
     ← Category.assoc _ _ r, ← e, ← e', map_app, lim_comp]
   exact congrArg _ (funext fun e => Level.hom_ext fun w => by simpa [hu e _, hu' e _, Level.root_pow, -map_pow] using h e b w)
 
-theorem colour_eq (flat : f.FlatOn .univ) {y : Y.Point} {γ : Γ} (a : T.Around (f.pt y) γ) (base : X.zeros J ⊆ T.base) (ht : t.val ∉ y.ideal) (B : 𝒞)
-    (h : ∀ e (s : X.Form), ∀ v ∈ X.constDeg E.U (p ^ e • s.deg + E.deg),
-      s.val ^ p ^ e • E.e B - C.toGerms v ∈ C.vanish _ T (J.map (X.frobenius p e).ring) → L.ActsAs φ t e s.val v) (m n) :
-    (C.comap f).mapGerms (L.action.comap.eval m) (((E.operators p sm hc).comap f flat).colour B) y n γ = 1 ⊗ₜ (L.map L φ).el m := by
-  by_cases hy : y ∈ (C.comap f).Z
-  swap; · exact germ_subsingleton hy ..
-  obtain ⟨J', _, base', -, u, hu, l⟩ := a.exists_ideal n
-  obtain ⟨N, H⟩ := E.exists_colour p sm hc (T := T) (J := J ⊓ J') fun x h => (x.isPrime.inf_le.1 h).elim (base ·) (base' ·)
-  obtain ⟨s, i, hs⟩ := exists_form (f.pt y).relevant
-  obtain ⟨z, v, fr, mem, k, e⟩ := H (s ^ N) (Ideal.pow_mem_pow i N) B
-  have key := mem_vanish.1 (mapGerms_mem_vanish (L.action.comap.eval m)
-    ((C.arrow f).pull_mem_vanish (Alg.toComap _ f) (U := T.comap f) (fun _ _ => id) e)) y γ (a.comap.mem hy) n
-  have zero : (J ⊓ J').map f.ring ≤ (⊤ : Submodule Y.A (y.Germ ((C.comap f).I ^ n) ⊗[Y.A] (L.sheaf 0).el)).annihilator :=
-    Ideal.map_le_iff_le_comap.2 fun b hb => Submodule.mem_annihilator.2 fun w _ => by
-      rw [← Point.germ_cancel (s := f.form u) (mt (f.mem_pt u.mem).2 hu), smul_zero, ← mul_smul]
-      exact Point.smul_germ (by simpa [Ideal.map_pow] using Ideal.mem_map_of_mem f.ring (l b hb.2)) _
-  rw [Submodule.le_annihilator_iff.1 zero, map_sub, LinearMap.map_smulₛₗ, Arrow.pull_toGerms, map_sub, map_smul] at key
-  rw [← Point.germ_cancel (s := f.form (s ^ N)) (mt (f.mem_pt (s ^ N).mem).2 (mt ((f.pt y).isPrime.mem_of_pow_mem _) hs))]
-  refine (sub_eq_zero.1 key).trans ?_
-  rw [← Point.germ_cancel ht, mapGerms_toGerms, toGerms_apply, ← tmul_smul, ← tmul_smul, ← tmul_smul, Alg.Action.eval_apply, Alg.Action.comap_toComap,
-    L.smul_action φ t fr fun e => h e _ _ (mem e) (vanish_mono le_rfl (Ideal.map_mono inf_le_left) (k e))]
-  rfl
-
 end LeafTransversalData.Levels
 
 end RamanujanBound

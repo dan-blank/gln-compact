@@ -20,7 +20,6 @@ theorem mem_lat {y : ι → E} : y ∈ lat a ↔ ∃ x : κ → E, (∀ j, 0 ≤
   · rintro ⟨c, rfl⟩; exact ⟨fun j => (c j).unop, by simp, by ext; simp [mulVec, dotProduct]⟩
   · rintro ⟨x, h, rfl⟩; exact ⟨fun j => op (.mk _ (h j)), by ext; simp [mulVec, dotProduct]⟩
 
-theorem mem_lat_one [DecidableEq ι] {y : ι → E} : y ∈ lat (1 : Matrix ι ι E) ↔ ∀ i, 0 ≤ v (y i) := by simp [mem_lat]
 theorem fg_lat (a : Matrix ι κ E) : (lat a).FG := Submodule.fg_span (Set.finite_range _)
 
 theorem lat_le_lat : lat b ≤ lat a ↔ ∃ c : Matrix κ μ E, 0 ≤ Mx.v c ∧ b = a * c := by
@@ -47,9 +46,6 @@ theorem lat_mul (a : Matrix ι κ E) (b : Matrix κ μ E) : lat (a * b) = (lat b
 theorem rks_le_of_lat (h : lat b ≤ lat a) (s : ℝ) : Mx.rks s b ≤ Mx.rks s a := by
   obtain ⟨c, p, rfl⟩ := lat_le_lat.1 h
   exact rks_mul_int_le p ..
-
-theorem rks_le_of_img {a : Matrix ι κ (𝒪 E)} {b : Matrix ι μ (𝒪 E)} (h : Mx.img b ≤ Mx.img a) (s : ℝ) : Mx.rks s (val b) ≤ Mx.rks s (val a) :=
-  rks_le_of_lat (lat_val_le.2 h) s
 
 theorem rks_eq_of_lat (h : lat b = lat a) (s : ℝ) : Mx.rks s b = Mx.rks s a := (rks_le_of_lat h.le s).antisymm (rks_le_of_lat h.ge s)
 
@@ -239,17 +235,6 @@ theorem exists_like_ring (h : c.Serves) {a : Matrix ι κ R} (p : a ⫫ z) :
   obtain ⟨b, l⟩ := exists_like_square c (a * γ.map c)
   obtain ⟨g, -, q⟩ := p.exists_copy b
   exact ⟨_, q, fun E _ x => ⟨fun s => by rw [← k.rks, (l E x).rks]; simp⟩⟩
-
-theorem exists_rks_ring (c : K →ᵣ R) (a : Matrix ι κ R) :
-    ∃ (n : ℕ) (b : R), 0 < n ∧ ∀ (E : Type) [VField E] (x : R →ᵣ 𝒪 E) (s), Mx.rks s (val (a.map x)) = n * rks s (x b : E) := by
-  obtain ⟨n, _, _, -⟩ := exists_fits ι κ κ
-  obtain ⟨b, l⟩ := exists_like_square c (pad (Fin (n + 1)) a)
-  exact ⟨n + 1, b, n.succ_pos, fun E _ x s => by simpa only [val, map_pad, rks_pad, Fintype.card_fin] using (l E x).rks s⟩
-
-theorem rks_eq_of_pt (c : K →ᵣ R) {x : R →ᵣ 𝒪 E} {y : R →ᵣ 𝒪 E'} (h : x.pt = y.pt) (a : Matrix ι κ R) (s : ℝ) :
-    Mx.rks s (val (a.map x)) = Mx.rks s (val (a.map y)) := by
-  obtain ⟨n, b, -, l⟩ := exists_rks_ring c a
-  rw [l, l, rks_eq_of_lenTo (x b).v_nonneg (y b).v_nonneg fun s _ => congrArg (Pt.lenTo · s b) h]
 
 theorem exists_like (a : Matrix ι κ E) : ∃ c, Like a c ∧ v c = Mx.v a := by
   classical

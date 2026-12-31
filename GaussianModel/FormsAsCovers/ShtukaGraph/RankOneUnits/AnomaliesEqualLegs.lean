@@ -7,11 +7,6 @@ noncomputable section
 
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] {ε : ℝ} {a : (Fld n)ˣ} {I : Type*} {l : Filter I} {x : I → InvertibleMatrixClass L}
 
-theorem Base.hasSize_frob {ι : Type} [Finite ι] {X : L.Sub ι} {s : ℝ} (m : intClosure L X) (p : 0 < s) (h : HasSize X (ε * s) ε) (t) :
-    HasSize (frob L t X) (2 * ε * (exp t * s)) (2 * ε) :=
-  (hasSize_tiltHt (Λ := exp t * s) (s := 2 * ε * (exp t * s)) (by positivity) (by grw [tiltHt_frob m p.le, h.tiltHt_le p.le]; linarith)).mono le_rfl
-    (le_of_eq (by field))
-
 theorem Base.frequently_nearAt [NeZero n] (rank : frank n = 1) (a : (Fld n)ˣ) (t) (p : 0 < ε) : ∃ᶠ r in atTop, ∃ x : Auto L, legField L n x.1.graph ∧
     NearAt (numAt (matrices L) (embeddingInAlgebraicClosure₂ n) a.1) ε r 0 x ∧ NearAt (numAt (matrices L) (embeddingInAlgebraicClosure₂ n) a.1) ε r t x := by
   obtain ⟨H, C, c, -⟩ := exists_small (matrices L) n

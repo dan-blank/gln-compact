@@ -95,18 +95,6 @@ theorem le_div : ∃ C > (0 : ℝ), ∀ᶠ j in atTop, ∀ δ > (0 : ℝ), ∀ u
 theorem majorant_le : ∃ C > (0 : ℝ), ∀ᶠ j in atTop, X.ExcessTendstoZero (legs c) atTop (fun _ => majorant) fun i => C • Θ.div c j i :=
   (h.le_div Θ).imp fun _ => .imp_right (·.mono fun _ k => by simpa only [one_mul] using k 1 one_pos _ .majorant (by rw [one_smul]; exact le_weak))
 
-include Θ in
-theorem exists_narrow : ∃ C > (0 : ℝ), ∀ δ > (0 : ℝ), ∀ u, IsDivisor u → u ≤ δ • Graph.weak → X.Negligible (legs c) (u - (δ * C) • majorant) := by
-  obtain ⟨C, z, k⟩ := h.le_div Θ
-  obtain ⟨j, k⟩ := k.exists
-  obtain ⟨M, y, le⟩ := (Θ.isHull h.units j (γ := Θ.γ 0)).convex.isDivisor.exists_le
-  refine ⟨C * M, by positivity, fun δ x u a l U big => ?_⟩
-  obtain ⟨i, k⟩ := (k δ x u a l big).exists
-  refine k.mono fun N e => (e.add (.of_convex (.of_unit (Submodule.smul_mem _ (-(δ * C)) (h.units.unit (Θ.γ i - Θ.γ 0)))))).mono fun p => ?_
-  simp only [Θ.div_eq c j i, posPart_def, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.sup_apply, smul_eq_mul]
-  grw [← le_max_left]
-  linarith [mul_le_mul_of_nonneg_left (le_of_abs_le (le p)) (mul_pos x z).le]
-
 theorem volOn_mono : Monotone fun j => volOn (point c) (Θ.Q c j) := fun _ _ l =>
   h.areLegs.volOn_mono (Θ.isHull h.units _).convex (Θ.isHull h.units _).convex (.of_forall (Θ.Q_mono c l))
 

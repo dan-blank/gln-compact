@@ -105,11 +105,6 @@ theorem smul (h : IsForm .univ a b f) (γ : SL(n, F.K)) : IsForm T a b fun m => 
   refine ⟨fun m m' u v _ p x y => h.1 _ _ u v trivial (by simpa) ?_ ?_, fun r _ => h.2 (r.smul γ) (by simp)⟩ <;>
     simpa only [Marked.pair_smul, Marked.x_smul, Marked.y_smul, lower_smul, Lat.frob_smul, Lat.mem_smul, smul_sub, smul_comm _ u, smul_comm _ v, inv_smul_smul]
 
-theorem of_pow {e : ℕ} (h : IsForm T (F.p ^ e * a) (F.p ^ e * b) (f ^ F.p ^ e)) : IsForm T a b f :=
-  have := F.charP_closed k
-  ⟨fun m m' u v t p x y => iterateFrobenius_inj k F.p e ((h.1 m m' u v t p x y).trans (by simp only [iterateFrobenius_def, Pi.pow_apply]; ring)),
-    fun r t => Affine.of_pow _ (e := e) (h.2 r t)⟩
-
 theorem union (h : IsForm T a b f) (h' : IsForm U a b f) (c : Closed T) (d : Closed U) : IsForm (T ∪ U) a b f := by
   refine ⟨fun m m' u v t => t.elim (h.1 m m' u v) (h'.1 m m' u v), fun {S A m} r t => ?_⟩
   have key {T} (h : IsForm T a b f) (c : Closed T) : f ∘ m ∈ (c r.pairs).sub.ring := h.2 (r.sub _) fun _ => And.right
@@ -121,10 +116,6 @@ theorem of_components (h : ∀ B, IsForm {z | z.LiesOnComponent₂ B} a b f) : I
     Affine.of_closed (I := I) (fun B _ => r.pairs.closed (B.scale 1) B) (fun s p => ⟨_, i s p _ (on_top _), on_top _⟩)
       fun B _ => (h B).2 (r.sub (r.pairs.closed (B.scale 1) B)) fun _ => And.right⟩
 
-theorem of_local (w : HasWeight T a b f)
-    (h : ∀ m : Marked F k n, m.pair ∈ T → ∃ g a b a' b', g m ≠ 0 ∧ IsForm T a b g ∧ IsForm T a' b' (g * f)) : IsForm T a b f :=
-  ⟨w, fun r t => Affine.of_local fun s p => let ⟨_, _, _, _, _, n, a, b⟩ := h _ (t s p); ⟨_, a.2 r t, b.2 r t, n⟩⟩
-
 theorem div_mem (h : IsForm T a b f) (h' : IsForm T a b g) {m : S → Marked F k n} (r : A.Pairs fun s => (m s).pair)
     (t : ∀ s ∈ A.pts, (m s).pair ∈ T) (ne : ∀ s ∈ A.pts, g (m s) ≠ 0) : (fun s => f (m s) / g (m s)) ∈ A.ring := A.of_local fun s p => by
   obtain ⟨u, i, m', n, e, r⟩ := r.exists_family p
@@ -133,11 +124,6 @@ theorem div_mem (h : IsForm T a b f) (h' : IsForm T a b g) {m : S → Marked F k
     (mul_mem (h.2 r t') (Affine.inv_mem (h'.2 r t') fun s p => mt (h'.1.eq_zero (t s p.1) (e s)).1 (ne s p.1)))
     fun s p => (div_eq_mul_inv ..).symm.trans (h.1.div_eq h'.1 (t s p.1) (e s))
   exact ⟨_, pow_mem i N, j, pow_ne_zero _ n⟩
-
-theorem closed_zeros (h : IsForm .univ a b f) {m : S → Marked F k n} (r : A.Pairs fun s => (m s).pair) : A.Closed {s | f (m s) = 0} := fun s p z => by
-  obtain ⟨u, i, m', n, e, r⟩ := r.exists_family p
-  obtain ⟨N, j⟩ := h.2 r (by simp)
-  exact ⟨_, j, mul_ne_zero (pow_ne_zero _ n) (mt (h.1.eq_zero trivial (e s)).1 z), fun s _ z => mul_eq_zero_of_right _ ((h.1.eq_zero trivial (e s)).2 z)⟩
 
 end IsForm
 

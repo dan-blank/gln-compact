@@ -42,16 +42,6 @@ theorem Power.inscribed {d₀ : ℕ} {P₀ P' : Type} [Meets d₀ P₀] [MulActi
     (congrArg R.Comes (funext fun p => ?_)).mp (Footed.Comes.sup (R := R) (N.comes S i b) (N.comes S i (-b)))⟩
   exact (congrArg (max _) (by simp only [map_neg])).trans (congrArg abs ((congrArg _ e).trans ((map_sub ..).trans (congrArg _ (T.val ..)))))
 
-theorem single_inscribed {P₀ : Type} [Meets d P₀] [MulAction (Special n) P₀] {W : Counted P₀} {H : W.Fibres c.𝓖 Unit} {χ sym} (T : Whole.IsTotal H χ sym) {A : W.Atlas}
-    (inscribes : A.model.NearlyContainsPolytopes) (even : IsEven H A) {C C' R G Λ j slow later label A₂ A₁ good} :
-    ((single T A).lower (c := c) (C := C) (C' := C') (R := R) (G := G) (Λ := Λ) (A₁ := A₁) j T slow later label A₂ good).IsInscribed :=
-  (single T A).inscribed inscribes even () (fun _ φ => φ.2) ..
-
 variable [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] {𝓗 : Grand.Setting L (Graph.base n)} {S : Total.Surface L n} {T : Total c.𝓖 𝓗 S}
-
-theorem double_inscribed {h : T.HasSquare} {A B} (a : h.Above A B) (inscribes : A.model.NearlyContainsPolytopes) (even : IsEven (W := h.counted) h.fibres B)
-    {C C' R G χ sym Λ j total slow later label A₂ A₁ good} :
-    ((double a).lower (c := c) (C := C) (C' := C') (R := R) (G := G) (χ := χ) (sym := sym) (Λ := Λ) (A₁ := A₁) j total slow later label A₂ good).IsInscribed :=
-  (double a).inscribed inscribes even 0 (fun m φ => ((a.over.hom 0).exp m φ).2) ..
 
 end FormsAsCovers.Summit.Far.Halves

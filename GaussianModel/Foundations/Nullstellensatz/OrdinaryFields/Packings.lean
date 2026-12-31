@@ -22,14 +22,6 @@ theorem IsDense.extend [Complete K] [Complete M] {e : SitedFieldEmbedding L K} (
     fun g _ _ ⟨X, h⟩ => ⟨perm g X, by simp [h]⟩
   exact ⟨(τ.restrict (F := ⊤) fun _ _ X _ => d.mem F.closed (fun X => (h ⟨X, rfl, rfl⟩).1) X).total, fun X => (h ⟨X, rfl, rfl⟩).2⟩
 
-variable (L) in
-theorem exists_completion : ∃ (K : Lin) (_ : Tensor K) (_ : Complete K) (e : SitedFieldEmbedding L K), IsDense e := by
-  obtain ⟨Ω, _, _, ⟨j⟩⟩ := exists_complete L
-  let F := SubField.ofClass (Class.image j.toHom ⊤) fun g _ ⟨X, _, h⟩ => ⟨perm g X, trivial, by simp [← h]⟩
-  obtain ⟨e, h⟩ := F.incl.exists_lift j fun _ _ X => by rw [F.range_incl]; exact subset_closure ⟨X, trivial, rfl⟩
-  exact ⟨_, _, inferInstance, e, fun ι _ => F.incl.isometry.isEmbedding.dense_iff.2 fun X =>
-    closure_mono (by exact fun _ ⟨Y, _, k⟩ => ⟨_, ⟨Y, rfl⟩, (h Y).trans k⟩) (F.incl_mem X)⟩
-
 structure Partial (k : SubField L) (Ψ : L.Sub (ι ⊕ Unit)) (Q R : L.Sub Unit) : Prop where
   mem : k Ψ ∧ k R
   source : Ψ.map .fst = Q.pow ι

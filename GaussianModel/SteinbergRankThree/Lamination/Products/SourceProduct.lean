@@ -97,10 +97,6 @@ theorem sub_ker_pi (m : ∀ a, MeasurableSet (Z a)) (o : ∀ a, IsOper (A a)) :
   sub_ker_of_tensor T d (fun a => (T a).on_only_app _ (o a)) <| by
     rw [Module.End.mul_apply, pi_sec, Apart.app_tensor _ (separate T d) o, Apart.only_tensor _ ((separate T d).app o) m]; rfl
 
-theorem sub_ker_only_univ_app_id_eq_bot (a) : (T a).sub (LinearMap.ker ((L a).only .univ * (L a).app fun _ f => f)) = ⊥ := by
-  rw [← sub_sections_inf, ← (T a).sub_bot, app_id, mul_one]
-  exact congrArg _ (bot_unique fun s h => (mem_sections.1 h.1).1.symm.trans h.2)
-
 theorem sub_ker_prod {F : List ι} (n : F.Nodup) (m : ∀ a ∈ F, MeasurableSet (Z a)) (o : ∀ a ∈ F, IsOper (A a)) :
     (pi T d).sub (LinearMap.ker (F.map fun a => (apart T d).factor a (Z a) (A a)).prod) =
       (pi T d).space ⊓ ⨆ a ∈ F, (T a).sub (LinearMap.ker ((L a).only (Z a) * (L a).app (A a))) := by

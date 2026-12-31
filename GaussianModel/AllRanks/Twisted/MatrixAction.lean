@@ -62,13 +62,9 @@ protected theorem smul_sup : a • (X ⊔ Y) = a • X ⊔ a • Y := (toHom a).
 
 protected theorem smul_pow (Q : Ω.Sub Unit) : a • Q.pow ι = (a • Q).pow ι := (toHom a).map_pow Q
 
-protected theorem smul_prod (Y : Ω.Sub κ) : a • X.prod Y = (a • X).prod (a • Y) := (toHom a).map_prod X Y
-
 theorem smul_finsetInf (s : Finset β) (X : β → Ω.Sub ι) : a • s.inf X = s.inf (a • X ·) := (toHom a).map_finsetInf s X
 
 theorem smul_finsetSup (s : Finset β) (X : β → Ω.Sub ι) : a • s.sup X = s.sup (a • X ·) := (toHom a).map_finsetSup s X
-
-theorem smul_relComp (S : Ω.Sub (κ ⊕ μ)) (R : Ω.Sub (ι ⊕ κ)) : a • S.relComp R = (a • S).relComp (a • R) := (toHom a).map_relComp
 
 @[gcongr] protected theorem smul_mono {X Y : Ω.Sub ι} (h : X ≤ Y) : a • X ≤ a • Y := (toHom a).mono h
 

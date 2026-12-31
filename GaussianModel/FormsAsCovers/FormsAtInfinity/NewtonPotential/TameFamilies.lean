@@ -56,16 +56,6 @@ theorem isWeight : IsWeight N fun x : Point n => ht x.1 := by
   · exact le_abs_self C
   · simp only [d, norm_one, inv_one]; nlinarith [norm_nonneg v, n.cast_nonneg (α := ℝ)]
 
-theorem locally {x : Point n} (hx : x ∈ dom n) : ∃ C, ∀ᶠ y : Point n in 𝓝 x, ht y.1 ≤ C := by
-  let q (y : Point n) : Mat n := times y.1 fun i j => (Matrix.of x.1)⁻¹ i j
-  have e (y) : Matrix.of (q y) = .of y.1 * (Matrix.of x.1)⁻¹ := rfl
-  obtain ⟨L, l, s, c⟩ := local_compact_nhds (Capelli.isOpen_det.mem_nhds (x := q x) (by simp [e, mul_inv hx]))
-  obtain ⟨C, _, c⟩ := m.compact c s
-  refine ⟨C * ht x.1, ?_⟩
-  filter_upwards [(show Continuous q by unfold q times; fun_prop).continuousAt l] with y k
-  convert c _ k _ hx.2
-  exact Matrix.of.injective (by rw [of_times, e, mul_assoc, inv_mul hx, mul_one])
-
 theorem bounded [NeZero n] {ι : Type} {W : ι → Forms n} {r} (s : ∀ i, W i ∈ within n r) {B} (o : B ∈ ops n)
     (b : Thom.Bdd₀ (dom n) (fun a : ι × SL(n, ℂ) => ht fun i j => a.2 i j) fun a => ⇑(B (right a.2 (W a.1)))) (M : ℝ) :
     ∃ C : ℝ, ∀ i, ∀ x ∈ dom n, size x ≤ M → ‖B (W i) x ∅‖ ≤ C * ht x.1 := by

@@ -32,10 +32,6 @@ namespace Inside
 omit P in
 theorem mono (h : Inside η ε X Y) (l : ε ≤ ε') : Inside η ε' X Y := fun _ k => (h _ k).trans l
 
-omit P in
-theorem of_map (φ : E →ᵥ E') (h : Inside η ε (linEmb φ.toOpHom X) (linEmb φ.toOpHom Y)) : Inside η ε X Y := fun Λ k => by
-  simpa using h (φ Λ) ⟨by simpa using k.int, by simpa using (linEmb φ.toOpHom).mono k.le⟩
-
 theorem of_excess_le₂ (h : exc X Y ≤ ε) : Inside η ε X Y := fun _ k => Curves.length_le.trans ((excess_mono₃ k.le le_rfl).trans h)
 
 theorem of_proj (i : e * e = e) (h : length η Y e ≤ ε) : Inside η ε (ran e) Y := fun Λ k => by

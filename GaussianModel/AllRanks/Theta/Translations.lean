@@ -5,23 +5,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Filter Topolog
 variable {Ω L : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] [World L] {G : HaarGroup} {A : Type} [AddCommGroup A] [MulAction G A] [Translates G A]
   [Points G A] {C : Curve Ω G A} [C.IsAffine] {v : C.Var} {y : A}
 
-theorem Theta.exists_shift (r : v.Rational y) : ∃ τ : v.Hom v (.refl G), ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄,
-    (v.const X → τ.emb X = X) ∧ (v.field X → ∀ z, v.val z (τ.emb X) = v.val (z + (v.base - y)) X) := by
-  have maps (T : Frame Ω G A) (z) : (HaarGroup.Level.refl G).Maps id T (z + (v.base - y)) (T.plus (v.base - y)) z := ⟨by simp, by simp⟩
-  have base (T) := add_sub_cancel y v.base ▸ maps T y
-  obtain ⟨τ, c, -, k⟩ := v.exists_hom_of_surjective v (.refl G) HaarGroup.Level.surjective_refl ((SitedFieldEmbedding.id Ω).toPartialFieldEmb _) (fun _ _ _ => id)
-    v.rational_base r fun w => let ⟨T, m, l, o⟩ := v.wide w; ⟨T, ⟨m, o⟩, _, Curve.IsAffine.plus_mem m _, l, base T⟩
-  obtain ⟨T, m, l, o⟩ := v.wide 1
-  obtain ⟨n, k⟩ := k T ⟨m, o⟩ _ (Curve.IsAffine.plus_mem m _) (base T)
-  exact ⟨τ, fun _ _ _ => ⟨c, fun x z => τ.val_eq ((SitedFieldEmbedding.id Ω).toPartialFieldEmb _) (fun _ _ _ x => (c x).symm) ⟨m, o⟩ n (by linarith) k (maps T z) x⟩⟩
-
-theorem General.hasShifts_of_absorbs (H : General v L) {c : A → ℝ} {s : ℝ} (l : H.Le c s)
-    (h : ∀ᶠ y in H.filter, H.Absorbs (· + (v.base - y)) (c y)) : H.HasShifts := ⟨c, s, l, by
-  filter_upwards [h, H.rational] with y a r
-  obtain ⟨τ, k⟩ := Theta.exists_shift r
-  exact ⟨τ, fun _ _ X => ⟨(@k _ _ X).1, fun x => by rw [(@k _ _ X).2 x, add_sub_cancel],
-    fun _ _ x => x.of_absorbs a (τ.field x.1) (.of_forall ((@k _ _ X).2 x.1))⟩⟩⟩
-
 @[simps filter] def Mean.ofWeight {P : Type*} (l : Filter P) (w : P → ℝ) (h : ∃ᶠ y in l, w y ≤ 1) : Mean P where
   Le f s := ∀ ε > 0, ∃ c, ∃ t ≥ 0, c + 2 * t ≤ s + ε ∧ ∀ᶠ y in l, f y ≤ c + t * w y
   filter := l

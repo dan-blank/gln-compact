@@ -62,8 +62,5 @@ theorem lenMod_pack (J) : lenMod J (pack (sheaf Φ) F) = lenMod J F / Nat.card �
   have p : (0 : ℝ) < Nat.card ι := mod_cast Nat.card_pos
   simp only [lenMod, lenTo, h.tail_pack n s, ← integral_div, sub_div, div_self p.ne', Nat.card_unique, Nat.cast_one]
 
-theorem hiddenPart_pack_sheaf : hid (pack (sheaf Φ) F) = hid F / Nat.card ι := by
-  simp only [hid, locLen, h.tail_pack n s, h.corank_pack_sheaf n s, h.height_pack n s, ← sub_div, integral_div]
-
 end IsPacking
 end GaussianFoundations

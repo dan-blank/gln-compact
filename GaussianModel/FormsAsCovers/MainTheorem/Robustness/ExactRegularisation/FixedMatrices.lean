@@ -22,21 +22,6 @@ def HasVertices (L : Compare.Level X pull U) : Prop := 0 ≤ L.Z.1 ∧ IsConvex 
 
 theorem pull_le (h : IsPull pull) {u v} (l : u ≤ v) : pull u ≤ pull v := fun p => by obtain ⟨q, e⟩ | e := h.apply p <;> rw [e, e]; exact l q
 
-theorem hasVertices_of (L : Compare.Level X pull U) (ins : X₀.NearlyContainsPolytopes) (large : ∃ c > (0 : ℝ), majorant ≤ c • L.z.1) : HasVertices f L := by
-  obtain ⟨⟨b, inner⟩, ⟨c, c0, large⟩, C, -, weak⟩ := And.intro (exists_inner ins L.z.2 large) (And.intro large f.weak)
-  rw [HasVertices, L.base]
-  refine ⟨f.isPull.linear.map_zero.ge.trans (pull_le f.isPull fun p => nonneg_of_mul_nonneg_right ((Divisors.majorant_pos p).le.trans (large p)) c0), f.isPull.convex L.z.2, fun ε pos => ?_⟩
-  obtain ⟨k, small⟩ := ((tendsto_one_div_add_atTop_nhds_zero_nat.mul_const (|b| * C)).eventually_le_const (u := ε) (by simpa)).exists
-  obtain ⟨n, _, ⟨s, ne, rfl⟩, le, near⟩ := inner k
-  refine ⟨n, s, ne, fun ψ m p => (le_sup' (X₀.val n p) m).trans (le p), fun p => ?_⟩
-  have w := (Divisors.majorant_pos p).le.trans (X.le_weak p)
-  specialize weak p
-  obtain ⟨q, e⟩ | e := f.isPull.apply p <;> simp only [fun ψ => congrFun (f.val n ψ) p, e] at weak ⊢; swap
-  · exact ne.imp fun _ m => ⟨m, by rw [sub_self]; positivity⟩
-  have w := (Divisors.majorant_pos q).le.trans (X₀.le_weak q)
-  obtain ⟨ψ, m, top⟩ := s.exists_mem_eq_sup' ne (X₀.val n q)
-  exact ⟨ψ, m, top ▸ (near q).trans (by grw [← small]; nth_grw 1 [le_abs_self b]; grw [weak]; linarith only)⟩
-
 variable {f} in
 theorem HasVertices.exists_close {L : Compare.Level X pull U} (h : HasVertices f L) (I : Finset ℝ) {N : ℝ → P → ℝ} (big : ∀ t ∈ I, 0 < t ∧ IsConvex (N t) ∧ 0 < X.vol (N t)) :
     ∃ (n : ℕ) (s : Finset (X₀.E n)) (B : P → ℝ), s.Nonempty ∧ IsConvex B ∧ B ≤ L.Z.1 ∧ (∀ ψ ∈ s, ∀ p, X₀.val n p ψ ≤ L.z.1 p) ∧

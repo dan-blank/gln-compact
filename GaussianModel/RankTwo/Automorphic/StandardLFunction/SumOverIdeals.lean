@@ -49,10 +49,6 @@ theorem exists_ideal_off (h : ∀ v ∉ S, ‖ev v y.1‖ ≤ 1) : ∃ 𝔫, (�
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Idele F → E}
 
-theorem integral_unitsOff_mul (H : Idele F → E) {t} (m : t ∈ unitsOff S) : ∫ y in unitsOff S, H (y * t) = ∫ y in unitsOff S, H y := by
-  rw [← (measurePreserving_mul_right volume t).setIntegral_preimage_emb (MeasurableEquiv.mulRight t).measurableEmbedding H]
-  congr with y; exact (mul_mem_cancel_right m).symm
-
 theorem hasSum_split (i : Integrable H) (s : ∀ y, H y ≠ 0 → ∀ v ∉ S, ‖ev v y.1‖ ≤ 1) :
     HasSum (fun 𝔫 : {𝔫 // 𝔫 ≠ ⊥ ∧ ∀ v ∈ S, ¬v.asIdeal ∣ 𝔫} => ∫ y in unitsOff S, H (y * ideleOf 𝔫.1)) (∫ y, H y) := by
   have : Countable (𝓞 F) := Finsupp.Countable.of_moduleFinite (R := ℤ)

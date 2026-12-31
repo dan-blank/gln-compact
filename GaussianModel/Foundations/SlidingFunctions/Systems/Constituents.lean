@@ -18,8 +18,6 @@ theorem mult_eq_zero : mult H f u = 0 ↔ u ∉ pieces H f := Multiset.count_eq_
 theorem IsChar.kernel_le {K : Type} [Field K] {f : G → K} (h : IsChar H f) (n : f 1 ≠ 0) : kernel f ≤ H :=
   fun g m => by_contra fun o => n (by rw [← m 1, one_mul, h.eq_zero o])
 
-theorem IsIrr.kernel_le (h : IsIrr H u) : kernel u ≤ H := h.isChar.kernel_le h.one_ne_zero
-
 theorem IsChar.eq_zero_of_dim (h : IsChar H f) (e : dim f = 0) : f = 0 := by
   obtain ⟨d, ρ, rfl⟩ := h
   obtain rfl : d = 0 := by simpa using e

@@ -59,40 +59,4 @@ theorem Roots.continuous_centralCharge (R : Roots) (l) : Continuous fun t => cha
   | zero => exact continuous_const (y := charge r 1)
   | succ l ih => simpa only [R.succ] using continuous_step continuous_const (R.continuous l) ih
 
-theorem exists_roots (r : ℕ) : ∃ (R : Roots) (J : ℕ), r ≤ J ∧ (∀ t v, (charge r (R.poly J t) v).re = (charge r (R.poly J 0) v).re) ∧
-    ∀ v, der v = 0 → (charge r (R.poly J 0) v).re = 0 → v = 0 := by
-  obtain ⟨J, big, four⟩ : ∃ J > r, (-I) ^ J = 1 := ⟨4 * (r + 1), by omega, by rw [pow_mul, Even.neg_pow (by decide), I_pow_four, one_pow]⟩
-  have J0 : 0 < J := by omega
-  obtain ⟨ω, root, prod⟩ : ∃ ω : ℕ → ℂ, (∀ l, ω l ^ J = -1) ∧ ∀ x y, ∏ l ∈ range J, (x - ω l * y) = x ^ J + y ^ J := by
-    obtain ⟨α, e⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : ℂ) J0
-    have ζ := isPrimitiveRoot_exp J J0.ne'
-    generalize cexp _ = z at ζ
-    refine ⟨fun l => z ^ l * α, fun l => by rw [mul_pow, pow_right_comm, ζ.pow_eq_one, e]; simp, fun x y => ?_⟩
-    simpa [eval_prod, mul_assoc] using congrArg (eval x) (X_pow_sub_C_eq_prod ζ J0 (α := α * y) (a := -y ^ J) (by simp [mul_pow, e])).symm
-  have one (l) : normSq (ω l) = 1 := by rw [normSq_eq_norm_sq, (pow_eq_one_iff_of_nonneg (norm_nonneg (ω l)) J0.ne').1 (by simp [← norm_pow, root]), one_pow]
-  have pos (t : unitInterval) : (1 + (t : ℂ) ^ J) ≠ 0 := by 
-    rw [← ofReal_pow, ← ofReal_one, ← ofReal_add, ofReal_ne_zero]; have := t.2.1; positivity
-  have ne (l) (t : unitInterval) {u : ℂ} (e : u ^ J = 1) : u - ω l * t ≠ 0 := fun z => pos t (by rw [sub_eq_zero.1 z, mul_pow, root] at e; linear_combination -e)
-  have ne₁ (l t) := ne l t (one_pow J)
-  have ne₂ (l t) := ne l t (u := (-I) ^ 2) (by rw [pow_right_comm, four, one_pow])
-  simp only [even_two.neg_pow, I_sq] at ne₂
-  have im (l) (t : ℝ) : (I * (-1 - ω l * t) / (1 - ω l * t)).im = (t ^ 2 - 1) / normSq (1 - ω l * t) := by
-    rw [div_im, ← sub_div]; congr 1
-    have := one l; simp [normSq_apply] at this ⊢; linear_combination t ^ 2 * this
-  let R : Roots := ⟨fun l t => I * (-1 - ω l * t) / (1 - ω l * t), fun l => .div₀ (by fun_prop) (by fun_prop) (ne₁ l), fun l t => by simp [ne₁, ne₂],
-    fun l t => im l t ▸ div_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 (pow_le_one₀ t.2.1 t.2.2)) (normSq_nonneg _), by simp, fun l => by rw [im]; simp⟩
-  refine ⟨R, J, big.le, fun t v => ?_, fun v d z => ?_⟩
-  · have e : C (1 + (t : ℂ) ^ J) * R.poly J t = (X + C (-I)) ^ J + C ((t : ℂ) ^ J) * (X + C I) ^ J := Polynomial.funext fun x => by
-      simp only [Roots.poly, eval_mul, eval_add, eval_C, eval_X, eval_pow, eval_prod]
-      rw [← mul_pow, ← prod, ← one_pow J, ← prod, ← prod_mul_distrib]
-      exact prod_congr rfl fun l _ => by rw [mul_add, mul_div_cancel₀ _ (ne₁ l t)]; ring
-    simp only [centralCharge_apply, re_sum, re_mul_ofReal, R.poly_zero]
-    refine sum_congr rfl fun k _ => congrArg (· * _) (mul_left_cancel₀ (a := 1 + t.1 ^ J) (mod_cast pos t) ?_)
-    have c : ((X + C I) ^ J).coeff k = conj (((X + C (-I)) ^ J).coeff k) := by rw [coeff_X_add_C_pow, coeff_X_add_C_pow]; simp
-    have := congrArg (fun p => (coeff p k).re) e
-    simp only [coeff_add, coeff_C_mul, c, add_mul, one_mul, add_re, ← ofReal_pow, re_ofReal_mul, conj_re] at this ⊢; exact this
-  · have h (k : Fin r) : v k.succ = 0 := by have := congrFun d k.castSucc; simp [der_apply] at this; exact this
-    rw [R.poly_zero, centralCharge_apply, Fin.sum_univ_succ, coeff_X_add_C_pow] at z
-    exact funext (Fin.cases (by simpa [h, four] using z) h)
-
 end FormsAsCovers.Hall.Angles.Regular

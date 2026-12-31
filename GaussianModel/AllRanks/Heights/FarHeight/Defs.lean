@@ -98,8 +98,6 @@ structure IsOffset (b : ∀ k, H.K k) (c : ℝ) : Prop where
   nonneg : 0 ≤ c
   out : ∀ᶠ k in H.𝒰, b k ∈ (H.dir k).members ∧ house (b k) ≤ exp (c * H.excess k)
 
-theorem isOffset_offset (j) : H.IsOffset (H.offset j) 2 := ⟨zero_le_two, H.offset_mem j⟩
-
 namespace IsOffset
 variable {H} {b b' : ∀ k, H.K k}
 
@@ -121,12 +119,6 @@ theorem posLog_le (h : H.IsOffset b c) : ∀ᶠ k in H.𝒰, b k ∈ (H.dir k).m
   ⟨m.1, (posLog_le_posLog (by linarith [house_nonneg (b k)]) m.2).trans (by simp [posLog_def, mul_nonneg h.1 (H.excess_pos k).le])⟩
 
 end IsOffset
-
-def offsets : AddSubgroup (∀ k, H.K k) where
-  carrier := {b | ∃ c, H.IsOffset b c}
-  zero_mem' := ⟨0, .zero⟩
-  add_mem' := fun ⟨_, h⟩ ⟨_, h'⟩ => ⟨_, h.add h'⟩
-  neg_mem' := fun ⟨_, h⟩ => ⟨_, h.neg⟩
 
 end FarHeight
 end Grand

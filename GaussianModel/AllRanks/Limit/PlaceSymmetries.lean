@@ -26,10 +26,6 @@ theorem _root_.Grand.Limit.class_induction {Q : Class P → Prop} (closed : IsCl
   (Classes.dense P).induction (fun _ hx => Algebra.adjoin_induction (fun _ ⟨u, c, e⟩ => (c.tame.cls_eq.trans e) ▸ convex u c) const
     (fun x y _ _ => add x y) (fun x y _ _ => mul x y) hx) closed x
 
-protected theorem map_star (h : IsPullback f T) (x : Class P) : T (star x) = star (T x) :=
-  class_induction (isClosed_eq (h.continuous.comp continuous_star) h.continuous.star) (fun u c => by simp [h.map_cls c.tame])
-    (by simp [Algebra.algebraMap_eq_smul_one]) (by simp +contextual) (by simp +contextual) x
-
 end IsPullback
 
 variable [HasField n]

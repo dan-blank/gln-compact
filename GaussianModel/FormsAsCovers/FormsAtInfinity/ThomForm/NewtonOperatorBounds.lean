@@ -128,15 +128,6 @@ theorem strong_index (h : U ∈ strong n r w) (j : κ → ι) (c : κ → ℝ) (
   ⟨(((h.1.reindex j).scale c).index id C l).congr fun a x _ => by simp only [e, Forms.smul_apply]; simp,
     h.2.imp fun _ s a => e a ▸ (s _).smul _⟩
 
-theorem weak_index (h : U ∈ weak n r w) (j : κ → ι) (C : ℝ) {w' : κ → ℝ} (l : ∀ a, |w (j a)| ≤ |C| * |w' a|) :
-    (fun a => U (j a)) ∈ weak n (fun a => r (j a)) w' := ⟨h.1.index j C l, h.2.imp fun _ s _ => s _⟩
-
-theorem strong_mono (h : U ∈ strong n r w) (j : κ → ι) (C : ℝ) {w' : κ → ℝ} (l : ∀ a, |w (j a)| ≤ |C| * |w' a|) :
-    (fun a => U (j a)) ∈ strong n (fun a => r (j a)) w' := ⟨h.1.index j C l, h.2.imp fun _ s _ => s _⟩
-
-theorem strong_reindex (h : U ∈ strong n r w) (j : κ → ι) : (fun a => U (j a)) ∈ strong n (fun a => r (j a)) fun a => w (j a) :=
-  strong_mono h j 1 (by simp)
-
 def keeps (n : ℕ) (r w : ι → ℝ) : Subalgebra ℂ (ι → FormOperator n) where
   carrier := {A | (∀ U ∈ strong n r w, (fun i => A i (U i)) ∈ strong n r w) ∧ ∀ U ∈ weak n r w, (fun i => A i (U i)) ∈ weak n r w}
   mul_mem' a b := ⟨fun U u => a.1 _ (b.1 U u), fun U u => a.2 _ (b.2 U u)⟩
@@ -179,8 +170,6 @@ theorem dil_conv {Ω : Type} [MeasurableSpace Ω] (k : Kernel n Ω) (t r : ℝ) 
 
 variable (m : ∀ i, r i ∈ Ioc 0 1)
 include m
-
-theorem strong_le : strong n r w ≤ weak n r w := fun _ u => ⟨u.1.weak fun i => Ioc_subset_Icc_self (m i), u.2⟩
 
 theorem homog_keeps {k} (b : B ∈ diffOps n) (h : B ∈ homog n k) : (fun i => (r i : ℂ) ^ (-k) • B) ∈ keeps n r w := by
   have l (i) := Ioc_subset_Icc_self (m i)

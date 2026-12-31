@@ -67,10 +67,6 @@ theorem Γ_const (c : v.const X) (o : On T.sitesᶜ X) : v.Γ T X = X ⊓ T.spac
   .symm <| eq_of_le_of_rk_le (v.isSection_const m c).le_Γ <| by
     rw [rk_inf_pow (Frame.off_indep_space o), mul_comm]; exact (v.isSection_Γ m (v.dom_const c o)).rk_le m o
 
-theorem Γ_prod {B : Ω.Sub κ} (a : v.dom T A) (b : v.dom T B) : v.Γ T (A.prod B) = (v.Γ T A).prod (v.Γ T B) := by
-  rw [Lin.Sub.prod, v.Γ_inf m (Class.comap _ a) (Class.comap _ b), v.Γ_comap m a, v.Γ_comap m b, ← inf_inf_distrib_right, Lin.Sub.pow_sum]
-  exact inf_eq_left.2 (Lin.Sub.prod_mono (v.Γ_le ..) (v.Γ_le ..))
-
 theorem Γ_finsetInf {I : Type*} (s : Finset I) {A : I → Ω.Sub ι} (a : ∀ i, v.dom T (A i)) :
     v.Γ T (s.inf A) = (s.inf fun i => v.Γ T (A i)) ⊓ T.space.pow ι := by
   induction s using Finset.cons_induction with
@@ -83,11 +79,6 @@ theorem Γ_pi {A : κ → Ω.Sub ι} (a : ∀ k, v.dom T (A k)) : v.Γ T (pi A) 
   have (k) (h : (fun i => x (k, i)) ∈ v.Γ T (A k)) := mem_pow.1 (v.Γ_le T _ h)
   simp only [v.Γ_comap m (a _), Lin.Sub.mem_inf, mem_finsetInf, Lin.Sub.mem_pi, mem_pow, Finset.mem_univ, true_imp_iff, Lin.Sub.mem_comap, Mat.pull_app]
   exact ⟨fun h k => (h.1 k).1, fun h => ⟨fun k => ⟨h k, fun i => this _ (h _) _⟩, fun i => this _ (h _) _⟩⟩
-
-theorem Γ_pow {Q : Ω.Sub Unit} (a : v.dom T Q) : v.Γ T (Q.pow ι) = (v.Γ T Q).pow ι := by
-  refine le_antisymm (fun x h => mem_pow.2 fun i => ?_) (v.isSection_Γ m a).pow.le_Γ
-  have l : Q.pow ι ≤ Q.comap (.pull fun _ => i) := fun _ k => by simpa using mem_pow.1 k i
-  simpa using (Lin.Sub.mem_inf.1 ((v.Γ_comap m a _).le (v.Γ_mono T l h))).1
 
 theorem Γ_K (m' : T' ∈ v.frames) (d : Disjoint T.sites T'.sites) (f : S.Fits T ψ) (f' : S.Fits T' ψ) :
     v.Γ T (T'.K v.pt ψ) = T.D T' ψ := by

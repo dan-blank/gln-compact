@@ -93,9 +93,6 @@ theorem sheet_eq (m : x ∈ X.zeros I) (e : u.pt z = x) (h : γ.1 • u.gen m = 
 @[simp] theorem sheet_smul : u.sheet (γ.1 • z) = γ * u.sheet z :=
   u.sheet_eq (u.pt_mem z) u.pt_smul (by rw [Subgroup.coe_mul, mul_smul, u.sheet_spec _ rfl])
 
-theorem ext_pair (e : u.pt z = u.pt w) (s : u.sheet z = u.sheet w) : z = w := by
-  rw [← u.sheet_spec (u.pt_mem w) e, s, u.sheet_spec _ rfl]
-
 theorem exists_lift (m : x ∈ X.zeros I) (c : IsMax x) (γ : Γ) : ∃ z, u.pt z = x ∧ u.sheet z = γ :=
   let ⟨z, e⟩ := u.range.2 ⟨m, c⟩; ⟨(γ * (u.sheet z)⁻¹).1 • z, u.pt_smul.trans e, by rw [sheet_smul]; simp⟩
 
@@ -155,8 +152,6 @@ theorem piece_inf (l : B.scale 1 ≤ A) (l' : B'.scale 1 ≤ A') : u.piece A B �
 
 theorem piece_mono (l : B'.scale 1 ≤ A') (a : A' ≤ A) (b : B ≤ B') : u.piece A B ≤ u.piece A' B' :=
   fun _ ⟨_, m, h⟩ => ⟨l, m, h.mono a b⟩
-
-theorem exists_component (m : x ∈ X.zeros I) (γ : Γ) : ∃ B, (x, γ) ∈ (u.component B).pts := ⟨_, le_rfl, m, on_top _⟩
 
 instance : u.cover.Small where
   out y γ := by

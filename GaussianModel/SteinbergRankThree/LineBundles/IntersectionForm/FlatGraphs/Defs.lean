@@ -25,8 +25,6 @@ def graphTube (S : Set Gt) : Set (H × P) :=
 open Classical in
 def graphsOf (S : Set Gt) (F : Hs → Hs → ℝ≥0) : H → P → ℝ≥0 := graphProd a b fun u y z => if u ∈ S then F y z else 1
 
-def graphCut (S : Set Gt) (g : H) (z : P) : ℝ := Real.logb ℓ (graphsOf a b S (fun y z => 1 ⊔ ℓ ⊓ ℓ ^ 5 / spread y z) g z)
-
 def logSpread : ℝ≥0 := graphSpread ⊔ ℓ ^ 16
 
 structure IsLogEdge (ψ : Gt → ℝ) : Prop extends IsSimple ψ where

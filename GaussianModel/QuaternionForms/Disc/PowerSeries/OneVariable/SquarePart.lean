@@ -72,10 +72,4 @@ theorem exists_square (j : (𝒪 E)⟦X⟧ →+ κ → 𝒪 E) (h : ∀ f a m, j
   simp only [← e, ← congrFun (m _) i] at this
   simpa [Matrix.mulVec, dotProduct, sub_mul] using this
 
-theorem _root_.QuaternionForms.exists_square_part (j : (𝒪 E)⟦X⟧ →+ κ → 𝒪 E) (h : ∀ f a m, j (f * C a) m = j f m * a)
-    (k : ∀ s, ∀ ε > 0, ∀ᶠ n in atTop, ∀ f m, rks s (j (X ^ n * f) m : E) < ε) :
-    ∃ φ : κ → (Const E)⟦X⟧, ∀ f, ∃ r : κ → 𝒪 E, j f = j (∑ m, (𝒪.ofConst E).series (φ m) * C (r m)) := by
-  refine (exists_square j h fun f m => 𝒪.tendsto_iff.2 fun s => ?_).imp fun φ e f => (e f).imp fun r e => by rw [map_sum_C h]; exact e.symm
-  exact tendsto_order.2 ⟨fun _ l => .of_forall fun _ => l.trans_le (rks_nonneg ..), fun ε p => (k s ε p).mono fun n k => by simpa using k (f n) m⟩
-
 end QuaternionForms.DiscSeries

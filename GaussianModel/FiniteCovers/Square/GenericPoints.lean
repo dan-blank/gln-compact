@@ -42,24 +42,6 @@ theorem Generic.integral {y} (g : P.Generic y) (p : IsProfile φ) : ∫ v, y.gra
 theorem coprime_graph (y : P.c.Point) (d : ∀ z, φ z = 0 ∨ ψ z = 0) : Coprime (y.graph φ) (y.graph ψ) :=
   .of_forall fun v => (d (y.offset v)).imp (mul_eq_zero_of_right _) (mul_eq_zero_of_right _)
 
-theorem eventually_excAt (x : P.Rat X) (y : P.Rat Y) : ∀ᶠ y : P.c.Point in P.c.generic, ∀ᵐ v, 0 < y.unit v → ∀ a, excessAtDepth X Y v a = exc X Y := by
-  let A : Bool → L.Sub Unit := fun b => cond b X Y
-  have m b : (Class.gen A).closure (A b) := subset_closure (Class.gen_self A b)
-  filter_upwards [(inferInstance : PurePlaces P.c).exact_near (Class.gen_le.2 (Bool.forall_bool.2 ⟨P.c.reg_of_alg y, P.c.reg_of_alg x⟩))
-    (Class.isCountable_gen A)] with z h
-  refine .of_forall fun v p a => (excessAt_le_excess ..).antisymm (.trans ?_ (excess_val_le_excessAt ..))
-  obtain ⟨φ, e⟩ := h v (GaussianFoundations.Curve.Point.pure_of_unit p).near
-  rw [← e, ← e]; exact (φ.exc_apply_apply (m true) (m false)).ge
-
-theorem eventually_excMod (x : P.Rat X) (y : P.Rat Y) :
-    ∀ᶠ y : P.c.Point in P.c.generic, ∀ φ, IsProfile φ → excMod (y.graph φ) X Y = mass φ * exc X Y := by
-  filter_upwards [P.eventually_excAt x y, P.eventually_generic] with z h g φ p
-  rw [← g.integral p, ← integral_mul_const]
-  refine integral_congr_ae (h.mono fun v h => ?_)
-  obtain e | q := (z.unit_nonneg v).eq_or_lt
-  · simp [GaussianFoundations.Curve.Point.graph, ← e]
-  · exact Crossings.excTo_of_const (z.graph_nonneg p v) fun _ _ => h q _
-
 theorem fits_adj (a : 0 ≤ α) (b : 0 ≤ φ) (c : 0 ≤ ψ) (h : ∀ z u, 0 < α z → 0 < φ u → α z + φ u / Z.exp z ≤ ψ (z * u)) :
     Fits P.c.square.box ψ α (Z.adj φ) := fun σ ϑ => by
   have e : (Z.exp σ)⁻¹ * Z.adj φ ϑ = φ ϑ⁻¹ / Z.exp (σ * ϑ) := by simp [Flow.adj]; ring
@@ -70,15 +52,5 @@ theorem fits_adj (a : 0 ≤ α) (b : 0 ≤ φ) (c : 0 ≤ ψ) (h : ∀ z u, 0 < 
   obtain z | q := (b ϑ⁻¹).eq_or_lt
   · exact (GraphBoxes.mono (c σ) le_rfl le_rfl).trans ((GraphBoxes.zero (a _) n).trans_le (by simp [← z]))
   exact (GraphBoxes.mono (by simpa only [mul_inv_cancel_right] using h _ _ p q) le_rfl le_rfl).trans (Crossings.binomial P.c _ _ (a _) n).le
-
-theorem eventually_excess_van_le_h1 {F G : Factor P.c.square} (d : Disjoint G.sites F.sites) {γ γ' : Z → ℝ} (a : P.Fin α) (g : P.Fin γ) (g' : P.Fin γ')
-    (h : ∀ z u, 0 < α z → 0 < γ u → α z + γ u / Z.exp z ≤ γ' (z * u)) (m : mass γ < F.width / 2) : ∀ᶠ y in P.c.square.generic,
-      F.width * exc (G.van (P.c.square.graph y γ')) (F.Γ (G.K α) ⊔ F.van (P.c.square.graph y γ)) ≤ h1 ⊥ (G.K α) (F.width / 2) := by
-  have t := Cross.tower d .zero g g.profile g' a (zero_add γ).ge (P.fits_adj a.1.nonneg g.1.nonneg g'.1.nonneg h) m
-  have c := F.const_Γ (G.K α)
-  filter_upwards [F.val_K, G.val_K, P.c.square.eventually_dom (P.c.square.const_alg c), P.c.square.val_const c] with y f k dom e
-  rw [F.K_zero, inf_top_eq] at t
-  rwa [← (f _ g.profile).2, ← (k _ g'.profile).2, ← e, ← PHom.map_sup _ dom (f _ g.profile).1,
-    PartialRankEmbedding.exc_apply_apply _ (k _ g'.profile).1 (Class.sup _ dom (f _ g.profile).1)]
 
 end FiniteCoverTheory.Plane

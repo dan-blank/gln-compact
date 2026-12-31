@@ -35,13 +35,6 @@ theorem exists_solution_off (r : R.Countable) (d : Disjoint T.sites R) {κ : Typ
     conv_rhs => rw [← T.code_smul_sec m]
     simp [(o k z).fixed f]
 
-theorem sub_map_recode (e : T.proj * c * T.proj = c * T.proj) (A : L.Sub) :
-    T.sub ((L.sections j ⊓ A).map (T.recode c)) = (Bop.val c).image (T.sub A) := by
-  have k := T.sub_map T (Φ := .id) T.sec_mem (inf_le_left (b := A))
-  rw [Submodule.map_id, sub_sections_inf] at k
-  rw [T.sub_map T (T.recode_mem _ _) inf_le_left, T.code_recode e T.sec_mem, sub_sections_inf, map_mul]
-  exact (Lin.Map.image_comp _ _ _).trans (congrArg _ k.symm)
-
 theorem sub_comap_recode (e : T.proj * c * T.proj = c * T.proj) (A : L.Sub) :
     T.sub (A.comap (T.recode c)) = T.space ⊓ (Bop.val c).preimage (T.sub A) := by
   rw [T.sub_comap T (T.recode_mem _ _), T.code_recode e T.sec_mem]
@@ -167,11 +160,6 @@ theorem _root_.SteinbergRankThree.Lam.Framing.Lifts.pointJets (h : (T a).Lifts Z
     (m : s ∈ T.label.sections T.cocycle) : T.label.pointJets a Z z t (T.source.recode c s) =
       T.label.pointJets a Z z t (T.label.app (fun i => onFactor (P := fun _ => Hs) a (A i)) s) :=
   h.pointJets_of_slice o r k m (by rw [Cuts.only_app _ (p.onFactor (P := fun _ => Hs) (a := a)), (Label.mem_sections.1 m).1]) fun y => T.apart.slice_app a y p s
-
-theorem _root_.SteinbergRankThree.Lam.Framing.Lifts.pointJets_only (h : (T a).Lifts Z z t ((T a).label.only Z' * (T a).label.app A) c) (k : MeasurableSet Z)
-    (k' : MeasurableSet Z') (p : IsOper A) (m : s ∈ T.label.sections T.cocycle) : T.label.pointJets a Z z t (T.source.recode c s) =
-      T.label.pointJets a Z z t (T.label.only (eval a ⁻¹' Z') (T.label.app (fun i => onFactor (P := fun _ => Hs) a (A i)) s)) :=
-  h.pointJets_of_slice o r k m (by rw [Cuts.only_only .univ (measurable_pi_apply a k'), univ_inter]) (T.slice_factor k' p (Label.mem_sections.1 m).1)
 
 end DisjointFramings
 end SteinbergRankThree.Lam

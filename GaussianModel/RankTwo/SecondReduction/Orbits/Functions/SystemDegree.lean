@@ -63,24 +63,5 @@ variable [Complete F] [IsRich F] (s : Z.Standard) {N : SubField F} (m : Z.Moves 
   continuous_jets m := by
     simp only [← Angle.coe_zero, (h.system _).jetOf_coe, slide_zero, mul_one]; exact continuous_left.comp (h.continuous m)
 
-theorem hasDegrees {n : G → ℝ} {c : ℝ} (p : 0 < c) (l : ∀ᶠ g in Leaf.long, c ≤ r g) (k : ∀ η > 0, ∀ (v : ℕ), ∀ M > 0, ∀ᶠ g in Leaf.long,
-    Z.Bezout (fun θ => A (g * slide θ)) (fun _ => (⊤ : F.Sub (Fin v))) M (r g * (v + n g) + η)) (z : ∀ η > 0, ∀ᶠ g in Leaf.long, 0 ≤ n g + η) :
-    (h.marked s m).HasDegrees n := fun η q v M => by
-  obtain rfl | v0 := v.eq_zero_or_pos
-  · filter_upwards [l, z η q] with g l z b' B (t : Z.Size _ _) _
-    refine bounded_zero (add_nonneg (mul_nonneg (mul_nonneg t.corank_nonneg ?_) (by simpa)) t.2.choose_spec.nonneg)
-    rw [Marked.corank_fn]; exact p.le.trans l
-  obtain ⟨ξ, ξ0, small⟩ := (eventually_small M (half_pos (mul_pos p q))).exists
-  filter_upwards [l, k _ (half_pos (mul_pos p q)) v (v / ξ) (by positivity)] with g l k b' B (t : Z.Size _ _) f
-  have := ((h.system g).taylor (-angle g)).1.hasLim
-  have few : Z.SectionRankLe (along A g) v ξ (r g * (v + n g) + c * η / 2) := fun γ γ0 => by
-    filter_upwards [k.fits ξ0 (div_mul_cancel₀ _ ξ0.ne').ge γ0, eventually_fine v0] with i ⟨Γ, f, r, _⟩ z
-    refine ⟨Γ, (f.weaken fun _ _ => inf_le_left).of_near z (h.system g).off (fun _ _ => ((h.system g).taylor _).1.sections.off _) ?_, by simp [corank_eq]; linarith⟩
-    filter_upwards [(h.system g).eventually_fnOf (-angle g) Adele.cellSize γ0] with a k θ m
-    exact (excess_le_dist₂ ..).trans (k θ (norm_cell m))
-  refine bounded_mono (few.bounded_mul s t f v0 ξ0.le M) ?_
-  rw [Marked.corank_fn, marked_r, mul_assoc]
-  exact add_le_add (mul_le_mul_of_nonneg_left (by nlinarith) t.corank_nonneg) le_rfl
-
 end IsSurface
 end RankTwoForms.Integers.Orbits.Cover

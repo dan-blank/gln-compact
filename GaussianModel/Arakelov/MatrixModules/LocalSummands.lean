@@ -156,8 +156,5 @@ theorem _root_.Arakelov.Graded.Mod.Regular.defect_eq (l : W' ⊆ W) : T.defect �
 
 theorem eq (l : x.near (Axes.span r c) {a} ⊆ W) : I a = J a := le_antisymm (by simpa [reg.defect_eq _ l] using (h.le (.strict Λ) a).1) (h.1 a)
 
-theorem regular (l : x.near (Axes.span r c) W' ⊆ W) : I.mod.Regular x W' := regular_iff.2 fun a m => by
-  simpa only [reg.defect_eq _ ((Axes.near_mono (Set.singleton_subset_iff.2 m) le_rfl).trans l), mul_zero, nonpos_iff_eq_zero] using (h.le (.strict Λ) a).2
-
 end Splits
 end Arakelov.Graded.Mod

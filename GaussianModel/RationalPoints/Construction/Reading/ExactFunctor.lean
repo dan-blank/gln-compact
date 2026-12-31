@@ -104,9 +104,6 @@ theorem ht_subquot (h : y.Invariant G) (h' : y.Invariant G') (l : G ≤ G') (b :
   have := (y.fin H x).mem A; have := h.fin x; have := h'.fin x
   simpa (disch := in_class) only [Form.add_apply, W.form_eq, W.ht_of_neutral (Class.pow _ (h.1 x)), add_zero] using e
 
-theorem ht_sup_add_inf (h : y.Invariant G) (b : Subbundle A) (H x) :
-    W.ht x (y.div H A ⊔ G.pow ι) + W.ht x (y.div H A ⊓ G.pow ι) = W.ht x (y.div H A) := by simpa using h.ht_subquot .top le_top b H x
-
 end Invariant
 end FlatSheafReading
 end GaussianFoundations.Points.Construction

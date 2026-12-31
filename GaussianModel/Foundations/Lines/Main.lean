@@ -17,12 +17,6 @@ theorem Flags.exists_hasGraph_rescale (hp : p.Prime) (c : CharP A.Point p) (c' :
   obtain ⟨q, hq, g⟩ := Line.exists_hasGraph_rescale (A := B) (A' := B') (by decide) (h.saturated h' (d 0 1)) hp
   exact ⟨q, hq, (hasGraph_map E.j IsLine.tripod (IsLine.tripod.rescale hq)).1 ((h.hasGraph_iff (h'.rescaled hq)).1 g)⟩
 
-theorem modelExists : ModelExists := fun k _ => by
-  obtain ⟨Ω, _, _, A, _, P, rich, u, x, m, g⟩ := Example.exists_model (AlgebraicClosure k)
-  obtain ⟨f, -⟩ := exists_ringHom_of_affine P.injective (A.isCoord_id.zero x) (A.isCoord_id.one m)
-    (fun {b c} n z => (affine_iff (P.injective.ne n)).1 ((g b c).imp fun _ h => ⟨h.1.toIsGraph, h.2 z⟩)) fun _ => exists_third_element
-  exact ⟨Ω, _, _, A, ‹_›, rich, u, ⟨f.comp (algebraMap ..)⟩⟩
-
 theorem Flags.hasChar_iff : A.HasChar p ↔ p.Prime ∧ CharP A.Point p := and_congr_right fun hp => by
   refine ⟨fun h => ?_, fun c => hasGraph_of_charP hp c (pow_one _).symm⟩
   obtain ⟨p', n, -, c, e⟩ := h.charP (mod_cast hp.one_lt)

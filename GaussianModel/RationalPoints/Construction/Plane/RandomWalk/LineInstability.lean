@@ -184,7 +184,6 @@ def defect : ℝ := Y.heat c (unit σ) + Y.ν (unit σ) (unit σ) - bracket m (Y
 
 def lossOn (s : I → ℝ) : ℝ := let X := outerProductOnSide σ s s; (Y.heat c X - second (Y.law c) X X) + (Y.heat c X - second Y.base X X) + second Y.err X X
 
-@[fun_prop] theorem tame_bulk : Tame Y.bulk := by unfold bulk; fun_prop
 @[fun_prop] theorem tame_lossOn : Tame (Y.lossOn c σ) := by unfold lossOn; dsimp only; tame
 @[fun_prop] theorem tame_loss : Tame (Y.loss c) := .sum _ (Y.tame_lossOn c)
 

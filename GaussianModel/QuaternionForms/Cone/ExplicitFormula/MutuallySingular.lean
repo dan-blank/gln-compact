@@ -59,14 +59,5 @@ theorem restrict_prime (p : Nat.Primes) {n : ℤ} (ne : n ≠ 0) :
   refine measure_eq_zero_iff_ae_notMem.2 ((h.ae_pos q).mono fun z ⟨m, e⟩ k => d (congrArg _ (eq_of_mul_log (m := m) ne ?_)))
   simpa using e.trans k
 
-theorem restrict_infinity : κ.restrict {z | ∀ (p : Nat.Primes) (n : ℤ), Z.pos z ≠ n * Real.log p} = conjMean (μ none) := by
-  have c := countable_range fun x : Nat.Primes × ℤ => x.2 * Real.log x.1
-  convert h.restrict_eq c.measurableSet.compl (v := none) ?_ using 2
-  · ext; simp [eq_comm]
-  · exact (Measure.restrict_eq_self_of_ae_mem (measure_eq_zero_iff_ae_notMem.1 (h.null_countable c))).symm
-  rintro (_ | q) d
-  · cases d rfl
-  exact measure_eq_zero_iff_ae_notMem.2 ((h.ae_pos q).mono fun z ⟨m, e⟩ k => k ⟨(q, m), by simpa using e⟩)
-
 end Splits
 end QuaternionForms.Cone

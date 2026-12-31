@@ -66,25 +66,10 @@ theorem isHomogeneous [Fintype ι] (h : f ∈ forms b A a) : f.IsHomogeneous (�
   rw [← h k, Finsupp.weight_apply, Finsupp.weight_apply]
   simp [Finsupp.sum, sum_comm (s := univ), Pi.single_apply, ← Nat.cast_sum]
 
-theorem mul_component (h : f ∈ forms b A a) (c g) :
-    f * weightedHomogeneousComponent (hyper <| b ·) c g = weightedHomogeneousComponent (hyper <| b ·) (a + c) (f * g) := by
-  classical
-  induction g using MvPolynomial.induction_on' with
-  | add _ _ p q => simp only [map_add, mul_add, p, q]
-  | monomial d t =>
-    have k := isWeightedHomogeneous_monomial (hyper <| b ·) d t rfl
-    simp [weightedHomogeneousComponent_of_mem k, weightedHomogeneousComponent_of_mem (w := (hyper <| b ·)) (mul_mem h k)]
-
 theorem nonneg (h : f ∈ forms b A a) (n : f ≠ 0) : 0 ≤ a := by
   classical
   obtain ⟨d, k⟩ := exists_coeff_ne_zero n
   rw [← h k, Finsupp.weight_apply]; exact sum_nonneg fun _ _ => nsmul_nonneg (Pi.single_nonneg.2 zero_le_one) _
-
-theorem ne_of_mem_vars (h : f ∈ forms b A a) {i s} (z : a i = 0) (m : s ∈ f.vars) : b s ≠ i := by
-  classical
-  obtain ⟨d, k, m⟩ := (mem_vars_iff_mem_support _).1 m
-  rw [← h (mem_support_iff.1 k), Finsupp.weight_apply, Finsupp.sum, Finset.sum_apply, sum_eq_zero_iff_of_nonneg fun _ _ => by simp [Pi.single_apply]; positivity] at z
-  rintro rfl; exact Finsupp.mem_support_iff.1 m (by simpa using z s m)
 
 theorem det_mem {J : Type} [Fintype J] [DecidableEq J] {M : Matrix J J _} {a : J → _} (h : ∀ i j, M i j ∈ forms b A (a i)) : M.det ∈ forms b A (∑ i, a i) := by
   rw [← M.det_transpose, Matrix.det_apply]
@@ -97,29 +82,6 @@ theorem scale [Fintype ι] [Field K] [Algebra A K] (h : f ∈ forms b A a) {t : 
   simp [e, zpow_add₀, n, prod_mul_distrib, hyper_eq, Pi.single_apply, -mul_ite]; ring
 
 end forms
-
-theorem mem_of_vanishes {k : Type} [Finite σ] [Fintype ι] [Field k] [Field K] [Algebra k K] [IsAlgClosed K] {S : Set (MvPolynomial σ k)}
-    {q : Ideal (MvPolynomial σ k)} [p : q.IsPrime] (l : S ⊆ q) (n : ∀ i, ∃ s, b s = i ∧ X s ∉ q) {f} (h : ∀ v ∈ zeros b K S, aeval v f = 0) : f ∈ q := by
-  choose s e n using n
-  refine (p.mem_or_mem (y := ∏ i, X (s i)) ?_).resolve_right (by simpa [Ideal.IsPrime.prod_mem_iff])
-  rw [← p.radical, ← vanishingIdeal_zeroLocus_eq_radical (K := K)]
-  refine fun v m => by_contra fun z => ?_
-  simp only [map_mul, map_prod, mul_eq_zero, prod_eq_zero_iff, not_or] at z
-  exact z.1 (h v ⟨fun i => ⟨_, e i, fun k => z.2 ⟨i, by simpa⟩⟩, fun f k => m f (l k)⟩)
-
-theorem aeval_of_vanishes {k L : Type} [Finite σ] [Fintype ι] [Field k] [Field K] [Algebra k K] [IsAlgClosed K] [Field L] [Algebra k L]
-    {S : Set (MvPolynomial σ k)} {u} (m : u ∈ zeros b L S) {f : MvPolynomial σ k} (h : ∀ v ∈ zeros b K S, aeval v f = 0) : aeval u f = 0 :=
-  mem_of_vanishes (p := RingHom.ker_isPrime (aeval u)) m.2 (by simpa using m.1) h
-
-theorem scale_mem_zeros [Fintype ι] [Field K] [Algebra A K] {S} (h : ∀ f ∈ S, ∃ a, f ∈ forms b A a) {v} (m : v ∈ zeros b K S) {t : ι → K} (n : ∀ i, t i ≠ 0) :
-    (fun s => t (b s) * v s) ∈ zeros b K S :=
-  ⟨by simpa [n] using m.1, fun f k => by rw [forms.scale (h f k).choose_spec n, m.2 f k, mul_zero]⟩
-
-theorem aeval_int_of_vanishes [Finite σ] [Fintype ι] [Field K] [CharZero K] {S : Set (MvPolynomial σ ℤ)} {u} (m : u ∈ zeros b K S) {f : MvPolynomial σ ℤ}
-    (h : ∀ v ∈ zeros b GaussianVarieties.Qbar S, aeval v f = 0) : aeval u f = 0 := by
-  have := aeval_of_vanishes (b := b) (K := GaussianVarieties.Qbar) (S := map (algebraMap ℤ ℚ) '' S) (u := u) (f := map (algebraMap ℤ ℚ) f)
-  simp only [zeros, Set.forall_mem_image, aeval_map_algebraMap] at this
-  exact this m h
 
 theorem aeval_component [Fintype ι] [Field K] [Infinite K] [Algebra A K] {v : σ → K} (h : ∀ t : ι → Kˣ, aeval (fun s => t (b s) * v s) f = 0) (a) :
     aeval v (weightedHomogeneousComponent (hyper <| b ·) a f) = 0 := by
@@ -160,9 +122,6 @@ theorem valueAt_apply (x i) : valueAt v M x i = ∑ j, aeval v (M i j) * x j := 
   LinearMap.ext fun _ => by ext; simp [valueAt_apply, mul_sum, mul_assoc]
 
 @[simp] theorem valueAt_one [DecidableEq n] : valueAt v (1 : Matrix n n (MvPolynomial σ A)) = .id := by simp [valueAt]
-
-theorem valueAt_mulVec (s : m → MvPolynomial σ A) : valueAt v M (aeval v <| s ·) = (aeval v <| M.mulVec s ·) := by
-  ext; simp [valueAt_apply, Matrix.mulVec, dotProduct]
 
 variable {M} in
 theorem valueAt_scale [Fintype ι] (h : ∀ i j, M i j ∈ forms b A a) {t : ι → K} (z : ∀ i, t i ≠ 0) :

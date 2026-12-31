@@ -28,20 +28,6 @@ namespace IntTerm
 theorem mem (t : IntTerm ι) (K : Class L) {X : L.Sub (Fin 4)} (h : K X) : K (t.eval X) := by
   induction t <;> rw [eval] <;> in_class
 
-theorem exists_exc_eval_le_mul (t : IntTerm ι) : ∃ C : ℕ, ∀ (L : Lin) [Ranked L] (X Y : L.Sub (Fin 4)), exc (t.eval X) (t.eval Y) ≤ C * exc X Y := by
-  induction t with
-  | var => exact ⟨1, by simp⟩
-  | bot => exact ⟨0, by simp⟩
-  | inf s t hs ht =>
-    obtain ⟨⟨a, ha⟩, b, hb⟩ := And.intro hs ht
-    exact ⟨a + b, fun L _ X Y => (excess_inf_inf ..).trans (by simpa [add_mul] using add_le_add (ha L X Y) (hb L X Y))⟩
-  | map f t h => exact h.imp fun C h L _ X Y => (excess_map_le₃ ..).trans (h L X Y)
-  | comap f t h => exact h.imp fun C h L _ X Y => (excess_comap_le₄ ..).trans (h L X Y)
-
-@[fun_prop] theorem continuous [Ranked L] (t : IntTerm ι) : Continuous fun X : L.Sub (Fin 4) => t.eval X := by
-  obtain ⟨C, h⟩ := t.exists_exc_eval_le_mul
-  exact (LipschitzWith.of_dist_le_mul (K := C) fun X Y => by simpa [dist_eq_excess_add_excess, mul_add] using add_le_add (h L X Y) (h L Y X)).continuous
-
 end IntTerm
 
 structure IntRule where

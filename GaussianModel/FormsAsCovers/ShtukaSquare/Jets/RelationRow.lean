@@ -29,8 +29,6 @@ theorem row_graph (f : κ → Ω.Map Unit Unit) : (row fun j => (f j).graph) = (
   simp only [mem_row, Lin.Map.mem_graph, Lin.Map.cotuple_apply, funext_iff, Sum.elim_inl, Sum.elim_inr, Unique.forall_iff]
   exact ⟨fun ⟨y, h, e⟩ => (Finset.sum_congr rfl fun j _ => h j).trans e, fun e => ⟨_, fun _ => rfl, e⟩⟩
 
-theorem map_row (φ : PHom Q Ω') (h : ∀ j, Q (R j)) : φ (row R) = row fun j => φ (R j) := by rw [row, φ.map_map _ (Q.pi h), φ.map_pi h, row]
-
 open Classical in
 noncomputable def entry (j : κ) : Mat (Unit ⊕ Unit) ((κ × Unit) ⊕ Unit) := .prod (.tuple fun i => if i = j then 1 else 0) 1
 
@@ -51,8 +49,6 @@ section
 variable [Ranked Ω] [Ranked Ω']
 
 theorem dist_row (R R' : κ → Ω.Sub (Unit ⊕ Unit)) : dist (row R) (row R') ≤ ∑ j, dist (R j) (R' j) := (dist_map_le ..).trans (dist_pi ..).le
-
-theorem rk_row (R : κ → Ω.Sub (Unit ⊕ Unit)) : rk (row R) ≤ ∑ j, rk (R j) := (rk_map_le ..).trans (rk_pi _).le
 
 theorem dist_spec_row (φ : PSpec Q Ω') {f : κ → Ω.Map Unit Unit} (h : ∀ j, Q (f j).graph) (g : κ → Ω'.Map Unit Unit) :
     dist (row fun j => (g j).graph) (φ (row fun j => (f j).graph)) ≤ 2 * ∑ j, dist (g j).graph (φ (f j).graph) := by

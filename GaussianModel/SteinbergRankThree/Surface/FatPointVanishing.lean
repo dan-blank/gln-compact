@@ -58,11 +58,6 @@ theorem vanishes_jets (m : T ∈ v.frames) (e : S.Fits T E) (f : S.Fits T α) (i
     exact ⟨j, fun C D c l => le_of_tendsto_of_tendsto' ((v.tendsto_jets m e a b t).inf_nhds tendsto_const_nhds)
       (v.tendsto_jets m' c j (fun n => (h n).1) k) fun n => (h n).2 C D c l⟩
 
-theorem level_vanishes_jets (m : T ∈ v.frames) (e : S.Fits T E) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) (f : U.Fixes E.star) (i : E'.Inside E) :
-    ∀ᶠ α in U.thin, ∀ v' : S.Var, T ∈ v'.frames → ∀ {ι : Type} [Finite ι] {A : Ω.Sub ι}, v'.dom T A →
-      v'.Vanishes E' (v'.jets T E A) (v'.jets T α A) := by
-  filter_upwards [S.level_fits u (v.subset m), f.margin_left i] with α f i v' m _ _ _ a using v'.vanishes_jets m e f i a
-
 theorem vanishes_K (m : T ∈ v.frames) (e : S.Fits T E) (f : S.Fits T α) (i : Margin α E' E) : v.Vanishes E' (T.K v.pt E) (T.K v.pt α) := by
   simpa [v.jets_bot m, e, f] using v.vanishes_jets m e f i (A := (⊥ : Ω.Sub Unit)) (Class.bot _)
 

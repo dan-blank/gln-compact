@@ -96,6 +96,4 @@ theorem isValuation (h : ∀ a, a ∈ S.tight) : IsValuation S.val where
       closure_minimal (ofPred_subset_ofPred.2 fun _ => le_of_lt) (S.isClosed_le_val s) d, d⟩ <;>
     · nth_rw 1 [← A]; simp [← B, ← mul_assoc, assoc' q, mul_sub, sub_mul]
 
-theorem isValuation_iff : IsValuation S.val ↔ ∀ a, a ∈ S.tight := ⟨fun h a => S.coe_tight.ge (h.dense a), S.isValuation⟩
-
 end QuaternionForms.Special.Scale

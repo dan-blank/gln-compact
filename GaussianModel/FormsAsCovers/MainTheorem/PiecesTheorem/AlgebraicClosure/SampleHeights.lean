@@ -131,21 +131,6 @@ theorem eventually_small {t : ℚ} {s : ℝ} (z : 0 < t) (one : t ≤ 1) (T0 : 0
   · grw [cost_graph_mul_le_add, cost_graph_mul_le_add, (cost b).const (ku l), (cost b).const (kc l), Op.graph_smul, Cost.perm_eq, light, zero_add, add_zero]
   · rw [Finset.card_fin, nsmul_eq_mul]; linear_combination 28 * γ * T * few
 
-theorem eventually_sample {m : ℕ} (m0 : 0 < m) (g : 0 < γ) (g1 : γ < 1) : ∀ᶠ N : ℕ in atTop, ∀ᶠ i in B.cells.thin, ∀ v ≤ ((m, m) : ℝ × ℝ), ∀ ⦃x⦄,
-    IsSample k ‖B.cells.p i‖ (ofFEmb σ (ofFEmb (F.flows (.log (N + 1)) (.log (N + 1))) (B.cells.pad i ((N + 1 : ℝ)⁻¹ • v)))) x →
-    h.Small (12 * m / γ ^ 2) (28 * γ) x.graph := by
-  filter_upwards [eventually_ge_atTop m, tendsto_natCast_atTop_atTop.eventually_ge_atTop (12 * m / γ ^ 2)] with N big late
-  refine (eventually_small h B (t := m / (N + 1)) (s := .log (N + 1)) (T := 12 * m / γ ^ 2) (by positivity) (div_le_one_of_le₀ (mod_cast big.trans N.le_succ) (by positivity))
-    (by positivity) g g1 ?_).mono fun i small v le x ⟨n, u, c, π, few, const, e⟩ => small ⟨n, u, fun l => π l • ofFEmb σ (𝐜 (B.cells.V ((N + 1 : ℝ)⁻¹ • v))) * c l, π, few,
-      fun l => ⟨(const l).1, ?_⟩, .trans (Finset.sum_congr rfl fun l _ => ?_) e⟩
-  · grw [Real.exp_log (by positivity), mul_div_cancel₀ _ (by positivity), late.trans (le_add_of_nonneg_right zero_le_one)]
-    exact le_of_eq (by push_cast; field_simp; ring)
-  · rw [Op.graph_mul, Op.graph_smul, graph_ofFEmb]
-    obtain ⟨C, -, e⟩ := (Grand.Volume.const_iff F.sqConsts).2 ⟨B.cells.V ((N + 1 : ℝ)⁻¹ • v), rfl⟩
-    exact Class.relComp _ (k.perm_mem _ (e ▸ h.const C)) (const l).2
-  · rw [← mul_assoc, mul_assoc (u l), ← smul_mul', ← map_mul, ← ofFEmb_const (flows_const (.log (N + 1)) (.log (N + 1))), ← map_mul, Near.Cells.pad, mul_assoc (B.cells.e i),
-      ← map_mul 𝐜, B.seed.nested ((smul_le_smul_of_nonneg_left le (by positivity)).trans (by simp [div_eq_inv_mul]))]; rfl
-
 theorem IsGeneric.seqs_iff {J : Type} [Countable J] {𝒮 : Ultrafilter J} [Unbounded (𝒮 : Filter J)] {X : (FieldUltrapower 𝒮 Ω).Sub ι} :
     h.seqs 𝒮 X ↔ ∀ ε > 0, ∃ T, h.Low 𝒮 T ε X := by
   obtain ⟨X, -, rfl⟩ := exists_ultralimit_eq X

@@ -35,10 +35,6 @@ variable {Q W} (N : FrameAndFunctionData Q W) (F : Far W)
 def FrameAndFunctionData.field : SubField F.K :=
   sInf {B | (∀ (ι : Type) [Finite ι] (X : L.Sub ι), N.old X → B (value F fun _ => X)) ∧ ∀ g, B (value F (N.fn g))}
 
-theorem FrameAndFunctionData.field_value_const {X : L.Sub ι} (h : N.old X) : N.field F (value F fun _ => X) := SubField.sInf_apply.2 fun _ m => m.1 ι X h
-
-theorem FrameAndFunctionData.fn_mem (g) : N.field F (value F (N.fn g)) := SubField.sInf_apply.2 fun _ m => m.2 g
-
 variable {F} [Countable F.I] (P : F.Polys) (B : SubField F.K) (c : F.I → ℤ)
 
 def ground : SubField F.K.Res := (Gauss.adjoin P.low.toActs B fun i => intEmb (F.p i.1).gen / c i.1).fibres

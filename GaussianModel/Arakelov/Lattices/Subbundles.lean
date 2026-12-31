@@ -53,8 +53,6 @@ variable (f : (ι → Tame) →ₗ[Tame] κ → Tame)
 theorem bundle_hasMap_mapOf : Bdl.HasMap (mapOf f) := by unfold mapOf; exact (exists_mapOf f).choose_spec.1
 @[simp] theorem mapOf_ev (u) : mapOf f (ev w u) = ev w (f u) := by unfold mapOf; exact (exists_mapOf f).choose_spec.2 u w
 @[simp] theorem mapOf_ofIntMatrix (m : Mat ι κ) : mapOf (ofIntMatrix m) = ofMat m := map_ext (by simp)
-theorem mapOf_comp (g : (κ → Tame) →ₗ[Tame] μ → Tame) : mapOf (g ∘ₗ f) = (mapOf g).comp (mapOf f) := map_ext (by simp)
-
 theorem mapOf_apply [Fintype ι] [DecidableEq ι] (x j) : mapOf f x j = ∑ i, app (f (Pi.single i 1) j).val (x i) := by
   induction x using ev_induction with
   | ev u w => rw [mapOf_ev]; conv_lhs => rw [pi_eq_sum_univ' u]
@@ -155,16 +153,8 @@ theorem vectors_sup (a : Bdl X) (b : Bdl Y) : vectors (X ⊔ Y) = vectors X ⊔ 
 theorem space_map (h : U.FG) : space (U.map f) = (mapOf f).image (space U) := by
   rw [← space_vectors ((bundle_hasMap_mapOf f).image (bundle_space U)), vectors_image _ (bundle_space U), vectors_space h]
 
-theorem space_comap {V} (h : Submodule.FG V) : space (V.comap f) = (mapOf f).preimage (space V) := by
-  rw [← space_vectors ((bundle_hasMap_mapOf f).preimage (bundle_space V)), vectors_preimage, vectors_space h]
-
 theorem space_sup (h : U.FG) (k : V.FG) : space (U ⊔ V) = space U ⊔ space V := by
   rw [← space_vectors (Bdl.sup (bundle_space U) (bundle_space V)), vectors_sup (bundle_space U) (bundle_space V), vectors_space h, vectors_space k]
-
-theorem space_inf (h : U.FG) (k : V.FG) : space (U ⊓ V) = space U ⊓ space V := by
-  rw [← space_vectors (Bdl.inf (bundle_space U) (bundle_space V)), vectors_inf, vectors_space h, vectors_space k]
-
-theorem space_le_iff (h : U.FG) : space U ≤ X ↔ U ≤ vectors X := by rw [← vectors_le_iff (bundle_space U), vectors_space h]
 
 instance : RegularRing Tame := ⟨fun x => by
   obtain ⟨f, e⟩ := exists_section (Bdl.relSymm x.bundle_hasMap_toMap)

@@ -50,8 +50,6 @@ theorem ker_le_box (h : Fits A B) : ker T A ≤ box T B := iInf_le (fun B : {B /
 
 theorem ker_le (A) : ker T A ≤ cell T 0 := (ker_le_box T (B := 0) fun _ h => by simpa using h 0).trans (box_le T _)
 
-theorem ker_anti : Antitone (ker T) := fun _ _ l => le_iInf fun B => ker_le_box T fun u h => (B.2 u h).trans (l u)
-
 theorem on_ker (A) : On (support T) (ker T A) := on_iInf fun _ => (On _).sup ((On _).sup (on_cell ..) (on_cell ..)) (on_cell ..)
 
 @[simp] theorem ker_zero : ker T 0 = cell T 0 := (ker_le T _).antisymm <| le_iInf fun ⟨B, h⟩ => by

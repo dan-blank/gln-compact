@@ -93,9 +93,5 @@ theorem height_eq (h : s.Coordinates u) (hx : s.val ∉ x.ideal) (m : IsMax x) :
   have : (prime hx).asIdeal.IsMaximal := PrimeSpectrum.isMax_iff.1 this
   rw [← h.isChart.isAffine.height_prime hx, Smoothness.height_of_etale h.etale]
 
-theorem eq_dim [X.Integral] (h : s.Coordinates u) (hx : s.val ∉ x.ideal) : d = X.dim := by
-  obtain ⟨y, -, m, hy⟩ := Point.exists_isMax_notMem hx
-  simpa [h.height_eq hy m, Point.dim_eq_zero.2 m] using y.height_eq
-
 end Form.Coordinates
 end RamanujanBound.Variety

@@ -25,9 +25,6 @@ theorem kos_neg : kos q (-f) = -kos q f := map_neg (kosMap q) f
 
 theorem kos_smul (a : R) : kos q (a • f) = a • kos q f := map_smul (kosMap q) a f
 
-theorem kos_sum {κ : Type*} (s : Finset κ) (f : κ → Finset ι → V) : kos q (∑ k ∈ s, f k) = ∑ k ∈ s, kos q (f k) :=
-  map_sum (kosMap q) f s
-
 @[simp] theorem kos_empty : kos q f ∅ = 0 := rfl
 
 @[simp] theorem kos_singleton (c) : kos q f {c} = q c (f ∅) := by simp [kos, filter_singleton]

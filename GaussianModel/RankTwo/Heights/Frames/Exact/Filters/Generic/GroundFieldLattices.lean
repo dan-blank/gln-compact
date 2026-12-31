@@ -70,12 +70,6 @@ theorem tendsto_under_pow {m : α → Member} {k : α → ℕ} {i : Fin 2} (p : 
   filter_upwards [z.eventually_le_const q, s.eventually_le_const q, d.eventually_le_const (lt_add_of_pos_right c (half_pos e))] with n z s d
   exact ((h _ _ z ((div_le_iff₀ ((m n).pos i)).1 s) d).member_pow F).mono (fun j => by simp only [Pi.single_apply]; split_ifs <;> linarith) (by linarith)
 
-theorem tendsto_under_plain {s : α → Multiset Member} (d : ∀ i, Tendsto (fun n => Member.degree (s n) i) l (𝓝 0)) :
-    Tendsto (fun n => Q.plain (s n)) l (under 𝓢 0) := tendsto_of_addsAll fun ε e => by
-  obtain ⟨δ, p, h⟩ := (eventually_raises S e).exists_gt
-  filter_upwards [eventually_all.2 fun i => (d i).eventually_le_const p] with n k
-  simpa using (h _ (.prod k)).plain F
-
 theorem IsAlg.hull_mul_eq (h : IsAlg 𝓢 T) {Z} (x : Q.IsLattice v Z X) (y : Q.IsLattice 𝓢.w Z Y) (m : v ∈ ({𝓢.w, 𝓢.g} : Set _)) (l : 0 ≤ Λ) :
     (T * X).hull v Λ = (T * Y).hull 𝓢.w Λ := by
   obtain ⟨A, -, -, e⟩ := h.exists_evaluates F

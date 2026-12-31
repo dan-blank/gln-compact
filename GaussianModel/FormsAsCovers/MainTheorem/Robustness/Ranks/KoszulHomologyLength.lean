@@ -102,18 +102,6 @@ theorem kos_iso (e : M ≅ N) : kos 𝔸 M c = kos 𝔸 N c := congrFun (Infinit
 
 theorem koszulHomologyLength_eq_of_iso (e : M ≅ N) : koszulHomologyLength₃ 𝔸 M c = koszulHomologyLength₃ 𝔸 N c := congrArg ENNReal.toReal (tsum_congr (congrFun (kos_iso e)))
 
-theorem koszulHomologyLength_le_of_retract (u : M ⟶ N) (v : N ⟶ M') : koszulHomologyLength₃ 𝔸 M c ≤ koszulHomologyLength₃ 𝔸 N c + 2 ^ (r + 1) * ∑ k ∈ range (r + 2), isoError ((u ≫ v).app (c + k • 𝔸.h)) := by
-  have k := (le_abs_self _).trans (abs_koszulHomologyLength_sub_le_sum_isoError (𝔸 := 𝔸) (c := c) (biprod.desc u (kernel.ι v)))
-  have l a : isoError ((biprod.desc u (kernel.ι v)).app a) ≤ isoError ((u ≫ v).app a) := by
-    have h₁ := rank_frobenius ((biprod.inr : _ ⟶ M ⊞ kernel v).app a) ((biprod.desc u (kernel.ι v)).app a) (v.app a)
-    have h₂ := rank_comp_le_right ((biprod.inl : _ ⟶ M ⊞ kernel v).app a) ((biprod.desc u (kernel.ι v) ≫ v).app a)
-    have h₃ : len ((M ⊞ kernel v).obj a) = len (M.obj a) + len ((kernel v).obj a) :=
-      SemiLength.len_add _ ((ShortComplex.Splitting.ofHasBinaryBiproduct M (kernel v)).map (GrMod.eval 𝒜 _ a)).shortExact
-    have h₄ : len (N.obj a) = rank ((kernel.ι v).app a) + rank (v.app a) := len_of_exact ((GrMod.exact_iff _).1 (ShortComplex.exact_kernel v) a)
-    simp only [← GrMod.comp_app, biprod.inr_desc, biprod.inr_desc_assoc, biprod.inl_desc_assoc, kernel.condition, GrMod.zero_app, RamanujanBound.rank_zero] at h₁ h₂
-    rw [isoError_eq, isoError_eq]; linarith [rank_of_mono ((kernel.ι v).app a), rank_le_tgt (v.app a)]
-  grw [defect_biprod, sum_le_sum fun _ _ => l _] at k; linarith [koszulHomologyLength_nonneg₂ (𝔸 := 𝔸) (M := kernel v) (c := c)]
-
 theorem le_step {x y z : ℝ} (l : ENNReal.ofReal x ≤ (r + 1) * .ofReal y + .ofReal z) (p : 0 ≤ y) (q : 0 ≤ z) : x ≤ (r + 1) * y + z :=
   le_add_of_ofReal (by rw [ENNReal.ofReal_mul' p]; exact_mod_cast l) (by positivity) q
 

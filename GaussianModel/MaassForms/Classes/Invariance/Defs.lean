@@ -18,8 +18,6 @@ theorem otherRulings_eq {R : Set ι} (t : Finset ι) (h : ∀ j, j ∈ t ↔ j �
 
 @[simp] theorem otherRulings_univ : 𝓕.otherRulings .univ = 1 := 𝓕.otherRulings_eq ∅ (by simp)
 
-theorem moving_otherRulings (R) : Moving (𝓕.otherRulings R) := .prod fun _ _ => .of (by simp)
-
 end Varieties
 
 namespace Products

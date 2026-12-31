@@ -58,18 +58,6 @@ theorem range_pt_fibre (ha : AlgebraicIndependent k a) : Set.range (F.fibreMap a
   obtain ⟨y, -, e, -⟩ := o.exists_point (x := x) (by simp)
   exact ⟨y, e⟩
 
-private theorem flat_of_field {R : Type} [CommRing R] [IsDomain R] {f : R →+* K} (h : Function.Injective f) : f.Flat := by
-  convert (RingHom.flat_algebraMap_iff.2 (IsLocalization.flat (FractionRing R) (nonZeroDivisors R))).comp
-    (.of_isField (Field.toIsField _) (IsFractionRing.lift h))
-  ext; simp
-
-theorem flatOn_fibre (ha : AlgebraicIndependent k a) {S : Set (F.fibre a).Point} : (F.fibreMap a).FlatOn S := by
-  rw [← F.fibreMap_comp_change (aeval a) (aeval_X a)]
-  refine .comp (S := .univ) (Map.flatOn_of_stalks fun y _ => ?_) (Map.flatOn_of_ring (F.flat_change _ _ (flat_of_field ha))) (Set.mapsTo_univ ..)
-  convert (RingHom.flat_algebraMap_iff.2 (IsLocalization.flat _ ((F.fibreMap X).pt y).ideal.primeCompl)).comp
-    (.of_bijective (F.bijective_localMap y (algebraicIndependent_X ..) fun z => ⟨z, 1, by simp⟩)) using 1
-  exact RingHom.ext fun s => (F.localMap_algebraMap y s).symm
-
 variable (k) in
 structure _root_.RamanujanBound.Variety.IsGeneric (a : ι → K) : Prop where
   independent : AlgebraicIndependent k a
@@ -120,17 +108,6 @@ theorem exists_fraction (m : (F.fibre a).A) : ∃ (u : P.Form) (s : P.A), (∀ y
     refine ⟨u * v, s * v.val + t * u.val, fun y => by rw [Form.val_mul, map_mul]; exact y.isPrime.mul_notMem (hu y) (hv y), ?_⟩
     simp only [Form.val_mul, map_add, map_mul, e, e']
     ring
-
-theorem pt_fibre_le {y z : (F.fibre a).Point} : (F.fibreMap a).pt y ≤ (F.fibreMap a).pt z ↔ y ≤ z := by
-  refine ⟨fun h m hm => ?_, Map.pt_mono _⟩
-  obtain ⟨u, s, n, e⟩ := F.exists_fraction ha m
-  exact (z.isPrime.mem_or_mem (e ▸ (F.mem_pt_fibre z).1 (h ((F.mem_pt_fibre y).2 (e ▸ y.ideal.mul_mem_left _ hm))))).resolve_left (n z)
-
-theorem isLocalization_fibre (y : (F.fibre a).Point) :
-    letI := ((algebraMap _ y.Ring).comp (F.fibreMap a).ring).toAlgebra
-    IsLocalization.AtPrime y.Ring ((F.fibreMap a).pt y).ideal :=
-  letI := ((algebraMap _ y.Ring).comp (F.fibreMap a).ring).toAlgebra
-  IsLocalization.isLocalization_of_algEquiv _ (.ofBijective ⟨F.localMap y, F.localMap_algebraMap y⟩ (F.bijective_localMap y ha.1 ha.exists_mul))
 
 theorem nonempty_ringEquiv (y : (F.fibre a).Point) : Nonempty (((F.fibreMap a).pt y).Ring ≃+* y.Ring) :=
   ⟨.ofBijective _ (F.bijective_localMap y ha.1 ha.exists_mul)⟩

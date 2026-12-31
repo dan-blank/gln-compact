@@ -63,15 +63,8 @@ theorem sum_add (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop
     (n.sum fun j => f j + g j) = n.sum f + n.sum g := by
   simp only [sum, n.range.mean_add hf hg, mul_add]
 
-theorem sum_sub (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) :
-    (n.sum fun j => f j - g j) = n.sum f - n.sum g := by
-  simp only [sum, n.range.mean_sub hf hg, mul_sub]
-
 theorem sum_const_mul (a : I.K) (hf : Internal f := by fun_prop) : (n.sum fun j => a * f j) = a * n.sum f := by
   simp only [sum, n.range.mean_const_mul a hf, mul_left_comm]
-
-theorem sum_mul_const (a : I.K) (hf : Internal f := by fun_prop) : (n.sum fun j => f j * a) = n.sum f * a := by
-  simp only [sum, n.range.mean_mul_const a hf, mul_assoc]
 
 theorem sum_neg (hf : Internal f := by fun_prop) : (n.sum fun j => -f j) = -n.sum f := by
   simp only [sum, n.range.mean_neg hf, mul_neg]
@@ -152,10 +145,6 @@ theorem le_add_mul (h : ∀ j < n, f (j + 1) ≤ f j + c) (hf : Internal f := by
 theorem add_mul_le (h : ∀ j < n, f j + c ≤ f (j + 1)) (hf : Internal f := by fun_prop) : f 0 + n.val * c ≤ f n := by
   simpa using n.add_sum_le f h
 
-theorem sum_le_of_ratio (h : ∀ j < n, f (j + 1) ≤ c * f j) (hf : Internal f := by fun_prop) :
-    (1 - c) * n.sum f ≤ f 0 - f n := by
-  linarith [n.le_add_sum f (g := fun j => (c - 1) * f j) fun j lt => by linarith [h j lt], n.sum_const_mul (c - 1) hf]
-
 theorem exists_small_rise (pos : 0 < n) (hf : Internal f := by fun_prop) :
     ∃ j < n, n.val * (f (j + 1) - f j) ≤ f n - f 0 := by
   obtain ⟨j, m, le⟩ := n.range.exists_le_mean fun j => f (j + 1) - f j
@@ -172,29 +161,6 @@ theorem exists_small_ratio (pos : 0 < n) (hc : 0 < c) (h : ∀ j ≤ n, 0 < f j)
   simp only [min_eq_left s, min_eq_left lt.le, min_self, min_eq_left pos.le] at k
   refine ⟨j, lt, (K.log_le_log_iff (h _ s) (mul_pos hc (h _ lt.le))).1 ?_⟩
   linarith [le_of_mul_le_mul_left (k.trans le) pos, K.log_mul hc (h _ lt.le)]
-
-theorem exists_crossing (pos : 0 < n) (h₀ : f 0 ≤ c) (h₁ : c ≤ f n) (hf : Internal f := by fun_prop) :
-    ∃ j < n, f j ≤ c ∧ c ≤ f (j + 1) := by
-  have real (r : ℕ → ℝ) (c n) : ∃ k ≤ n, r k ≤ max c (r 0) ∧ (k = n ∨ c ≤ r (k + 1)) := by
-    induction n with
-    | zero => simp
-    | succ n h =>
-      obtain ⟨k, le, a, b⟩ := h
-      rcases le_total c (r (n + 1)) with h | h
-      exacts [⟨k, by grind⟩, ⟨n + 1, by simp [h]⟩]
-  obtain ⟨r, e⟩ := n.exists_is hf
-  obtain ⟨j, lt, h⟩ := (n.eventually_exists (Q := fun i k => r i k ≤ max (c.out i) (r i ((0 : I.N).out i)) ∧
-      min (c.out i) (r i (n.out i)) ≤ r i (k + 1))).1 <| by
-    filter_upwards [out_pos pos, out_zero I] with i p z
-    obtain ⟨k, le, a, b⟩ := real (r i) (c.out i) (n.out i - 1)
-    exact ⟨k, by omega, z ▸ a, min_le_iff.2 (b.symm.imp_right fun e => le_of_eq (congrArg _ (by omega)))⟩
-  exact ⟨j, lt, by simpa [h₀] using (e j lt.le).le (c.is_out.max (e 0 pos.le)) (h.mono fun _ => And.left),
-    by simpa [h₁] using (c.is_out.min (e n le_rfl)).le (e _ (add_one_le_iff.2 lt)) ((h.and j.out_succ).mono fun _ k => k.2 ▸ k.1.2)⟩
-
-theorem lt_of_step (h₀ : f 0 < c) (h : ∀ j < n, f j ≤ c → f (j + 1) < c) (hf : Internal f := by fun_prop) : f n < c := by
-  rcases eq_zero_or_pos n with rfl | pos
-  · exact h₀
-  · exact not_le.1 fun k => let ⟨j, lt, a, b⟩ := n.exists_crossing f pos h₀.le k; (h j lt a).not_ge b
 
 end Index.N
 end FiniteCoverTheory.DivisibilityMarkings

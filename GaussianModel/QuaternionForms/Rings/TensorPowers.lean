@@ -157,11 +157,6 @@ theorem smul (p : IsPow a n b) (g : 𝔖) : IsPow a n (g • b) := by
   | zero => simp
   | succ h _ k i => simpa [mul_smul] using i.succ (g * h) (by simpa [mul_smul] using k)
 
-theorem smul_left (p : IsPow a n b) (g : 𝔖) : IsPow (g • a) n b := by
-  induction p with
-  | zero => simp
-  | succ h _ k i => simpa [mul_smul] using i.succ (h * g⁻¹) (by simpa [mul_smul] using k)
-
 theorem map {F : Type*} [FunLike F A B] [MonoidHomClass F A B] [MulActionHomClass F 𝔖 A B] (p : IsPow a n b) (φ : F) : IsPow (φ a) n (φ b) := by
   have e (a : A) (g : 𝔖) (h : g • a = a) : g • φ a = φ a := by rw [← map_smul, h]
   induction p with

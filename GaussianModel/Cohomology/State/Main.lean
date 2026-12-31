@@ -42,6 +42,4 @@ theorem isClosedEmbedding_map : IsClosedEmbedding (map (X := X) φ.alg) := by
 
 theorem map_injective : Function.Injective (map (X := X) φ.alg) := (isClosedEmbedding_map X φ).injective
 
-theorem isClosed_range_map : IsClosed (Set.range (map (X := X) φ.alg)) := (isClosedEmbedding_map X φ).isClosed_range
-
 end GaussianCohomology.ClassSpace

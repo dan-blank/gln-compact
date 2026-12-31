@@ -47,9 +47,6 @@ theorem of_wide_ne (h : wide f X ≠ 0) : ∃ g, f g ≠ 0 ∧ (long * g).1 = X 
 theorem compact_wide [TopologicalSpace R] [IsTopologicalRing R] [T2Space R] (k : HasCompactSupport f) : HasCompactSupport (wide f) :=
   (k.comp_homeomorph (.mulLeft long)).extend_zero Units.continuous_val
 
-theorem coe_torus (t : Fin n → Rˣ) :
-    (Units.map (diagonalRingHom (Fin n) R).toMonoidHom (MulEquiv.piUnits.symm t)).1 = diagonal fun i => (t i).1 := rfl
-
 def point (p : (Twice n → R) × (Fin n → Rˣ)) : GL (Fin n) R :=
   (lower fun i => p.1 (.inr i)) * Units.map (diagonalRingHom (Fin n) R).toMonoidHom (MulEquiv.piUnits.symm p.2) * upper fun i => p.1 (.inl i)
 

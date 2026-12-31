@@ -40,8 +40,6 @@ structure Action (Φ : Matrix m m (Frac ι) → Matrix I I (Frac ι)) : Prop whe
 namespace Action
 variable {Φ : Matrix m m (Frac ι) → Matrix I I (Frac ι)}
 
-theorem self : Action l V b (l.Z V) id := ⟨by simp, fun _ _ => by ext; simp [view, mul_comm], id, fun _ => add_comm ..⟩
-
 theorem left (h : Action l V false M Φ) (keep : ∀ A, Keeps M.toObj M.toObj (Φ A)) (N : Mod C J) : Action l V false (M.tensor N) fun A => M.kron (Φ A) 1 :=
   ⟨fun _ _ => by ext; simp [h.add, add_mul], fun _ _ => by ext; simp [h.smul, view]; ring, fun a => (h.hom a).kron .one, fun A => by
     simp only [Mod.tensor_op, add_mul, mul_add, Obj.kron_mul (keep _), Obj.kron_mul M.keeps, Obj.kron_mul .one, mul_one, one_mul]

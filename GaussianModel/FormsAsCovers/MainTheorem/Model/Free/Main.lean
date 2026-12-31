@@ -68,15 +68,6 @@ theorem coker_succ_le {𝔸 : Axes (Y.all.deg H) d} (φ : M ⟶ N) {g : Deg H} (
     exact e ▸ Submodule.sum_mem_iSup fun i => zsmul_mem (LinearMap.mem_range_self ..) _
   · rintro _ ⟨w, rfl⟩; exact ⟨_, congr($(φ.comm _ _ (𝔸.x i)) w)⟩
 
-theorem coker_add_le (reg : IsRegular N) (φ : M ⟶ N.twist h) {c : ℝ} (p : 0 < c) (k : IsConvex (v - (d * c) • (convex P).polar H + h).1) :
-    Rk ⊤ (φ.app (v + c • (convex P).polar H)).hom.range ≤ (d + 1) * Rk ⊤ (φ.app v).hom.range := by
-  have A := Y.all.rich H
-  have ex := isExactAt_of_good (𝔸 := A.axes p) (Divisors.smul_mem p.le H.2) (fun g c => Language.good_of_noZero (A.noZero p) (A.finer p) (reg g c)) k
-  have cast {a b} (e : a = b) (k : Function.Exact (koszul (A.axes p) N a) (koszul (A.axes p) N a)) : Function.Exact (koszul (A.axes p) N b) (koszul (A.axes p) N b) := by
-    subst e; exact k
-  have := coker_succ_le (𝔸 := A.axes p) (g := v - (d * c) • (convex P).polar H) φ (cast (funext fun _ => add_right_comm ..) ex)
-  rwa [show (A.axes p).h = c • (convex P).polar H from rfl, succ_nsmul, ← add_assoc, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, sub_add_cancel] at this
-
 end Free
 
 namespace Model.Over.Sheaf

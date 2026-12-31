@@ -12,7 +12,6 @@ def ind (B T : L.Sub Unit) (X : L.Sub ι) : L.Sub ι := B.pow ι ⊔ X ⊓ T.pow
 theorem le_ind : B.pow ι ≤ ind B T X := le_sup_left
 theorem ind_le (l : B ≤ T) : ind B T X ≤ T.pow ι := sup_le (pow_mono l) inf_le_right
 theorem ind_eq (b : B.pow ι ≤ X) (t : X ≤ T.pow ι) : ind B T X = X := by simp [ind, b, t]
-theorem ind_mono (l : X ≤ Y) : ind B T X ≤ ind B T Y := by unfold ind; gcongr
 theorem mem_ind {P : Class L} (b : P B) (t : P T) (x : P X) : P (ind B T X) := P.sup (P.pow b) (P.inf x (P.pow t))
 
 variable [Ranked L] [Ranked L'] [Ranked K]

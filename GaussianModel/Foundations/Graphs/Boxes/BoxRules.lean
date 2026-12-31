@@ -28,8 +28,6 @@ theorem Piece.ind (h : Piece A) (ha : 0 ≤ a) : IsProfile (ind A a) := .const h
 theorem Piece.integral (h : Piece A) : ∫ σ, Boxes.ind A a σ = volume.real A * a := integral_indicator_const a h.1
 theorem ind_of_mem {σ} (h : σ ∈ A) : ind A a σ = a := indicator_of_mem h _
 theorem ind_mono (l : a ≤ a') : ind A a ≤ ind A a' := fun _ => indicator_le_indicator l
-theorem smul_ind (h : ℝ) : h • ind A a = ind A (h * a) := by ext σ; by_cases k : σ ∈ A <;> simp [ind, k]
-
 def positionStrip (Z : Flow) (δ : ℝ) : Set Z := {z | -δ ≤ Z.pos z ∧ Z.pos z ≤ δ}
 
 theorem Piece.piece_positionStrip (δ : ℝ) : Piece (positionStrip Z δ) := .of_compact (Z.isCompact_setOf_pos_mem_Icc ..)

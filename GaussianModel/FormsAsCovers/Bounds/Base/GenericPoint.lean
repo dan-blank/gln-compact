@@ -60,14 +60,5 @@ theorem gap_le (two : 2 ≤ b) (p : 𝔹.IsGeneric b v) (q : 𝔹.IsGeneric b w)
 variable [Algebra ℚ Λ] (sp : Hall.HasSpectators Λ) (finite : 𝔹.Z ⊆ {𝔹.y}) (two : 2 ≤ b) (p : 𝔹.IsGeneric b v) (q : 𝔹.IsGeneric b w) (s0 : 0 ≤ s) (t0 : 0 ≤ t)
 include sp finite two p q s0 t0
 
-theorem isGeneric_sub (le : ∀ e, s * v 1 e ≤ t * w 1 e) : 𝔹.IsGeneric b (t • w - s • v) := by
-  obtain ⟨V, W, z, e⟩ := exists_sub sp p q (l.gap_le loc two p q s0 t0 le)
-  refine ⟨subset_closure ⟨V, W, ⟨fun x m => ⟨b, ?_⟩, z⟩, e⟩, fun g m => by simp [p.generic g m, q.generic g m], ?_⟩
-  · rwa [show x = 𝔹.y from finite m, ← map_pow]
-  · simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, p.flat, q.flat]; ring
-
-theorem below (le : ∀ e, s * v 1 e ≤ t * w 1 e) : 𝔹.Below b 0 (s • v) (t • w) := fun f k => by
-  simpa using (k _ (l.isGeneric_sub loc sp finite two p q s0 t0 le)).1
-
 end Localises
 end FormsAsCovers.Bound.Base

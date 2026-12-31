@@ -247,7 +247,6 @@ variable {L}
 theorem test_copy (h q) : L.test q ((L.copy p h).map φ) = p • L.test q φ := rfl
 
 theorem Fun.On.copy_eq (o : φ.On S) (h) (k : ∀ s ∈ S, p s = s) : (L.copy p h).map φ = φ := ext fun q => (o q).fixed (g := p) (by grind)
-theorem Fun.On.copy_congr (o : φ.On S) (h h') (k : ∀ s ∈ S, p s = p' s) : (L.copy p h).map φ = (L.copy p' h').map φ := ext fun q => (o q).congr (g := p) (g' := p') (by grind)
 theorem copy_ofRow (h) : (L.copy p h).map (L.ofRow s f) = L.ofRow s f := (Fun.on_ofRow (S := ∅)).copy_eq h (by simp)
 
 theorem read_copy (h) : L.read s q ((L.copy p h).map φ) = p • L.read s q φ := by

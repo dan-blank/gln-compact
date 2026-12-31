@@ -49,15 +49,6 @@ theorem mem_ideal_pow (c : 𝔛.IsChart U) {f : 𝔛.O U} (m : f ∈ 𝔛.deg U 
   ⟨fun m _ h => 𝔛.series_mem_pow c h m, fun e => 𝔛.mem_of_series c (𝔛.isHomogeneous_pow (𝔛.isHomogeneous_ideal c) N) m
     (by simpa only [Ideal.map_pow, 𝔛.map_ideal_series c])⟩
 
-theorem exists_res_mem (h : x ∈ U) {f : 𝔛.O U} (m : f ∈ 𝔛.deg U n) {N : ℕ} (e : 𝔛.series h f ∈ 𝔛.idealAt x ^ N) :
-    ∃ V, ∃ l : V ≤ U, x ∈ V ∧ ∀ W (l' : W ≤ V), 𝔛.IsChart W → 𝔛.res (l'.trans l) f ∈ 𝔛.ideal W ^ N := by
-  obtain ⟨V, l, c, v⟩ := 𝔛.exists_chart h
-  obtain ⟨s, hs, ne, i⟩ := 𝔛.exists_mul_mem c v (𝔛.isHomogeneous_pow (𝔛.isHomogeneous_ideal c) N) (𝔛.res_mem l m) fun _ =>
-    Ideal.mem_sup_left (by simpa only [Ideal.map_pow, 𝔛.map_ideal_series c, series_res])
-  refine ⟨_, (𝔛.basic_le s).trans l, (𝔛.mem_basic hs).2 ⟨v, ne⟩, fun W l' c' => ?_⟩
-  rw [← Ideal.unit_mul_mem_iff_mem _ ((𝔛.isUnit_res_basic c hs).map (𝔛.res l'))]
-  simpa [Ideal.map_pow, 𝔛.map_ideal _ c c'] using Ideal.mem_map_of_mem (𝔛.res (l'.trans (𝔛.basic_le s))) i
-
 theorem exists_isGerm {f : 𝔛.O U} (m : f ∈ 𝔛.deg U n) : ∃ F, (∀ x ∈ U, 𝔛.IsGerm n x F) ∧ ∀ x (h : x ∈ U), F x = 𝔛.series h f := by
   classical
   exact ⟨fun x => if h : x ∈ U then 𝔛.series h f else 0, fun x u => ⟨U, u, f, m, fun _ h => by simp [h]⟩, fun _ h => by simp [h]⟩

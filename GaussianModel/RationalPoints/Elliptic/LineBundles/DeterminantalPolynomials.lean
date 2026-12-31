@@ -158,9 +158,6 @@ protected theorem smul {R : Type} [DistribSMul R G] (h : Determinantal χ) (c : 
 protected theorem sum {α : Type*} {s : Finset α} {χ : α → Herm σ → G} (h : ∀ a ∈ s, Determinantal (χ a)) : Determinantal fun N => ∑ a ∈ s, χ a N :=
   fun N a => by rw [← Finset.sum_add_distrib, Finset.smul_sum]; exact Finset.sum_congr rfl fun b m => h b m N a
 protected theorem ofReal {χ : Herm σ → ℝ} (h : Determinantal χ) : Determinantal fun N => (χ N : ℂ) := h.map Complex.ofRealHom.toAddMonoidHom
-protected theorem re {χ : Herm σ → ℂ} (h : Determinantal χ) : Determinantal fun N => (χ N).re := h.map Complex.reAddGroupHom
-protected theorem entry (j l : σ) : Determinantal fun N => (N j l : ℂ) := fun _ _ => by simp [two_mul]
-protected theorem minor (j l k m : σ) : Determinantal fun N => (N j l * N k m - N j m * N k l : ℂ) := fun _ _ => by simp; ring
 theorem comp_neg (h : Determinantal χ) : Determinantal fun N => χ (-N) := fun N a => by rw [← h (-N) a]; abel_nf
 theorem comp_add (h : Determinantal χ) (N') : Determinantal fun N => χ (N + N') := fun N a => by rw [← h (N + N') a]; abel_nf
 theorem comp_pull [Finite τ] (h : Determinantal χ) (A : τ → σ → GaussianInt) : Determinantal fun N => χ (pull A N) := fun N a => by
@@ -266,9 +263,6 @@ theorem taylor_of_lt {σ : Type} [Fintype σ] {χ : Herm σ → G} (h : Determin
       ext; simp [along, deriv_char, lin, Finset.mul_sum, Finset.sum_mul]
   simp only [e]; simp [T.map_add_eq_mul, exp N' m l, Finset.mul_sum]
 
-theorem taylor {σ : Type} [Fintype σ] {χ : Herm σ → G} (h : Determinantal χ) (N N' : Herm σ) :
-    χ (N + N') = ∑ q ∈ .range (Fintype.card σ + 1), (q.factorial : ℂ)⁻¹ • (along (G := G) N' ^ q) χ N := h.taylor_of_lt (Nat.lt_succ_self _) N N'
-
 end
 
 theorem _root_.GaussianFoundations.Points.Herm.descend {p : Herm σ → Prop} (diag : ∀ n : ℕ, p (n • 1)) (step : ∀ N a, Effective N → p (N + square a) → p N)
@@ -329,10 +323,6 @@ theorem taylor_of_degreeLe {σ : Type} [Fintype σ] {χ : Herm σ → ℝ} (h : 
     by_contra z
     simp only [t, add_sub_cancel_left, Asymptotics.isLittleO_const_mul_left_iff z] at this
     exact Asymptotics.isLittleO_irrefl ((eventually_ne_atTop 0).mono fun n h => by simp [h]).frequently this
-
-theorem eq_const (h : Determinantal χ) (d : DegreeLe χ 0) (N) : χ N = χ 0 := by
-  have := Fintype.ofFinite σ
-  simpa using h.taylor_of_degreeLe d N
 
 theorem affine (h : Determinantal χ) (d : DegreeLe χ 1) (N N') : χ (N + N') = χ N + χ N' - χ 0 := by
   have := Fintype.ofFinite σ

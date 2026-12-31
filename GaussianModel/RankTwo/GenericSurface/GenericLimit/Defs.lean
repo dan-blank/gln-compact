@@ -49,9 +49,5 @@ structure HasGeneric : Prop extends Y.HasLimits where
   generic_map {α ι κ : Type} [Finite α] (f : ι ↪ κ) (p : α → Perm Site) (x : α → Entry ι) (K) :
     Y.generic p (fun a => ((x a).1.map id f, (x a).2)) K = Y.generic p x K
 
-def HasSamples : Prop := ∀ (α : Type) [Finite α] (p : α → Perm Site) (m : α → Member), ∀ ε > 0, ∃ n > 0, ∃ g : Fin n → G,
-  (∀ i a, Y.least (some (g i), m a) ≤ ε) ∧ ∀ R, ∀ᶠ l in farLegs, ∀ K, ∀ᶠ ζ in atTop, ∀ B, Lattices.size B ≤ R →
-    𝔼 i, |rk (blockOf (Y.member (.ofPoint (g i) l.1 l.2)) p m ⊓ K) - rk (blockOf (Y.member (onLine B l ζ)) p m ⊓ K)| ≤ ε
-
 end Planes.Rules
 end RankTwoForms

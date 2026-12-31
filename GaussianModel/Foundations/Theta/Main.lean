@@ -36,13 +36,6 @@ theorem exists_code_of_level (n : N ≠ 0) : ∃ (L : Lin) (_ : World L) (Z : Fl
   obtain ⟨c, L', _, Λ, Z, q, A, lie, lip, f, -, ker⟩ := exists_code 𝓜 H n (.refl _)
   exact ⟨L', _, Z, q, A, lie, lip, f, ker⟩
 
-variable {K} in
-theorem enough_codes (χ : Ideles.Class K →ₜ* Circle) : ∃ (L : Lin) (_ : World L) (Z : Flow) (q : Onto K Z) (A : Code L (primes q (.refl _))),
-    IsMulCommutative Z ∧ Z.Lie ∧ A.Lipschitz ∧ A.Faithful ∧ (primes q (.refl _)).Independent ∧ ∃ ψ : Z →ₜ* Circle, ∀ u, ψ (q.map u) = χ u := by
-  obtain ⟨N, n, h⟩ := exists_U_le_ker χ
-  obtain ⟨L, _, Z, q, A, lie, lip, f, ker⟩ := exists_code_of_level K n
-  exact ⟨L, _, Z, q, A, q.isMulCommutative, lie, lip, f, independent_primes q _ ker, q.exists_factor χ fun u k => h u (ker u k)⟩
-
 theorem weilBound [CodesGiveWeil] : WeilBound K := weilBound_of_flows fun N n => by
   obtain ⟨L, _, Z, q, A, lie, lip, f, ker⟩ := exists_code_of_level K n
   have := q.isMulCommutative

@@ -31,11 +31,6 @@ theorem exists_norm_push_mul_le (f : Map W X) (g : Map W Y) (h : Map W Z) [f.Lin
 variable (X Y Z)
 theorem exists_norm_app_le : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [OpField R] [Algebra k R] (φ : CorrespondenceSpace X Y R) x, ‖app φ x‖ ≤ C * ‖φ‖ * ‖x‖ := by
   simpa only [app_def, pull_id] using exists_norm_push_mul_le (.id _) (X.fst Y) (X.snd Y)
-theorem exists_norm_comp_le : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [OpField R] [Algebra k R] (ψ : CorrespondenceSpace Y Z R) (φ : CorrespondenceSpace X Y R), ‖ψ ⊚ φ‖ ≤ C * ‖ψ‖ * ‖φ‖ := by
-  simp only [comp_def]; apply exists_norm_push_mul_le
-theorem exists_norm_transpose_le : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [OpField R] [Algebra k R] (φ : CorrespondenceSpace X Y R), ‖φᵀ‖ ≤ C * ‖φ‖ :=
-  (exists_norm_pull_le ((Y.snd X).pair (Y.fst X))).imp fun _ h => ⟨h.1, fun R _ _ φ => transpose_def φ ▸ h.2 R φ⟩
-
 end CorrespondenceSpace
 
 namespace ClassSpace

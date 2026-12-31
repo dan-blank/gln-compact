@@ -49,14 +49,6 @@ end Family
 def LimitsExist : Prop := ∀ (C : ℕ → Type) [∀ n, SmallCategory (C n)] [∀ n, Abelian (C n)] [∀ n, MonoidalCategory (C n)]
   [∀ n, SymmetricCategory (C n)] [∀ n, Numbers (C n)] [∀ n, Statement.Rules (C n)] (ξ : ℕ → ℝ), Nonempty (LimitCategory C ξ)
 
-def LimitsAreCodes : Prop := ∀ (Z : Flow) (F : Family Z) (G : F.RescaledLimit),
-  (∀ π τ, F.IsAnyCode π τ → ∃ τ', G.Λ.TwistsTo (fun _ => τ) τ' ∧ G.family.IsAnyCode π τ') ∧
-    ∀ π τ, IsCode π τ F.A → ∃ τ', G.Λ.TwistsTo (fun _ => τ) τ' ∧ IsCode π τ' G.A ∧
-      (IsLipschitz π τ F.A → IsLipschitz π τ' G.A) ∧ (IsFaithful F.A → IsFaithful G.A)
-
-def CodeHasRescaledLimitWithSections : Prop := ∀ (Z : Flow) (π : AnyPrimes Z) (F : Family Z) (τ : Twists F.C π.P), F.IsAnyCode π τ →
-  ∃ (G : F.RescaledLimit) (H : G.family.RescaledLimit), Nonempty (SectionSpaces H.Λ.strict H.A)
-
 def TheoremB : Prop := ∀ (Z : Flow) [IsMulCommutative Z] (π : Primes Z) (F : Family Z) (τ : Twists F.C π.P),
   Z.Lie → π.Independent → IsCode π τ F.A → IsLipschitz π τ F.A → IsFaithful F.A →
     ∃ (G : F.RescaledLimit) (H : G.family.RescaledLimit) (σ : SectionSpaces H.Λ.strict H.A) (κ : Kernels H.Λ.strict H.A σ.T),

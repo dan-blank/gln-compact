@@ -105,9 +105,6 @@ theorem sup (h : Precode W P A) (k : Precode W P B) : Precode W P fun ξ => A ξ
 theorem finsetInf {J : Type*} {S : Finset J} {A : J → ℝ → L.Sub ι} (h : ∀ a ∈ S, Precode W P (A a)) : Precode W P fun ξ => S.inf (A · ξ) := by
   simpa only [← Finset.inf_apply] using Finset.inf_induction (p := Precode W P) (const Neutral.top) (fun _ a _ => a.inf) h
 
-theorem finsetSup {J : Type*} {S : Finset J} {A : J → ℝ → L.Sub ι} (h : ∀ a ∈ S, Precode W P (A a)) : Precode W P fun ξ => S.sup (A · ξ) := by
-  simpa only [← Finset.sup_apply] using Finset.sup_induction (p := Precode W P) (const Neutral.bot) (fun _ a _ => a.sup) h
-
 theorem inter {A : κ → ℝ → L.Sub ι} (h : ∀ a, Precode W P (A a)) : Precode W P fun ξ => Lin.Sub.inter fun a => A a ξ := by
   have := Fintype.ofFinite κ
   convert finsetInf (S := .univ) fun a _ => h a using 2; ext; simp

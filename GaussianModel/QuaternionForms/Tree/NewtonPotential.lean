@@ -188,15 +188,6 @@ theorem rot_mem (p : 0 < s) (m : σ ∈ Δ.ram s) : Z.rot σ ∈ Z.H := ((h.mem_
 theorem plain_iff : Δ.Plain ↔ Z.H = ⊤ :=
   ⟨fun p => (Z.image_eq_H.2 fun _ m => h.rot_mem one_pos (p.ge m)).symm.trans h.image_inertia, fun e => by ext; simp [h.mem_ram_iff, e]⟩
 
-theorem exists_sheet (t : y.depth = 1) (d : 1 < Δ.overlap x y) (f : Δ.overlap x y ≠ ∞) : ∃ γ, Δ.Sheet ((Z.measure 1 1).restrict (inertia D)) x y γ :=
-  let ⟨γ, k⟩ := exists_isSheetOrPole Δ t d; ⟨γ, h.mixing_eq ▸ k.resolve_left fun e => by simp [e, overlap_self Δ (t.trans_ne one_ne_zero)] at f⟩
-
-theorem sheet_mul (t : y.depth = 1) (p : 1 < s) (d : .ofReal s ≤ Δ.overlap x y) (d' : .ofReal s ≤ Δ.overlap y z)
-    (a : Δ.Sheet ((Z.measure 1 1).restrict (inertia D)) x y γ) (b : Δ.Sheet ((Z.measure 1 1).restrict (inertia D)) y z γ')
-    (k : Δ.Sheet ((Z.measure 1 1).restrict (inertia D)) x z γ'') : γ''⁻¹ * (γ * γ') ∈ Δ.ram s := by
-  rw [← h.mixing_eq] at a b k
-  exact isSheetOrPole_mul Δ (γ := ⟨γ, a.1⟩) (γ' := ⟨γ', b.1⟩) (γ'' := ⟨γ'', k.1⟩) t p d d' (.inr a) (.inr b) (.inr k)
-
 theorem crossing_inertia : Δ.crossing.restrict (inertia D) = ((Z.measure 1 1).restrict (inertia D) + spread Δ.ram (Ioi 1)).restrict {1}ᶜ :=
   h.mixing_eq ▸ Ram.crossing_inertia Δ
 

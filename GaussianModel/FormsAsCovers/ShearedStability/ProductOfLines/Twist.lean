@@ -92,15 +92,6 @@ def stable (z : ℍ) : Stable ((lines r).Large R) where
 
 variable {S} {z : ℍ} {X : (lines r).Large R} {θ : ℝ}
 
-theorem stable_mem : (stable r S z).P X ↔ ∀ a, S.P (rowAt a X) := and_iff_left (by simp)
-
-theorem stable_Z (h : (stable r S z).P X) : (stable r S z).Z X = charge S univ (fun _ => z) X :=
-  (Cond.Z_eq _ h).trans ((isFamily S).Z _ ⟨X, h⟩)
-
-theorem stable_mass (h : (stable r S z).P X) : (stable r S z).mass X ≤ massBound univ (fun _ : Fin r => z) * total S X ∧
-    total S X ≤ massBound univ (fun _ : Fin r => z) * (stable r S z).mass X := by
-  rw [Cond.mass_eq _ h]; exact (isFamily S).mass _ ⟨X, h⟩
-
 theorem below_twist (h : (stable r S z).below θ X) {a : Fin r → ℤ} {v : ℕ} (l : ∀ i, |a i| ≤ v) :
     (stable r S z).below (θ + r * v * (4 / z.im)) (((lines r).twist R a).obj X) := by
   have t := family_twist S a (fun _ => z) fun _ => rfl

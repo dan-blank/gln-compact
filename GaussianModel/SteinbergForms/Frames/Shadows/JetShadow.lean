@@ -100,18 +100,11 @@ theorem le_shade_of_acts (h : v.acts E Y A = 0) (t : 0 ≤ τ) : Y ≤ v.shade E
   (le_sup_left (b := v.shade E τ A)).trans <| v.le_shade e a <| by
     nlinarith [v.acts_sup_le e a Y (v.shade E τ A), rk_mono (le_sup_right (a := Y) (b := v.shade E τ A))]
 
-theorem const_le_shade (c : v.const X) (l : X ≤ A) (t : 0 ≤ τ) : X ≤ v.shade E τ A :=
-  v.le_shade_of_acts e a ((v.acts_const_left e a c).trans (excess_eq_zero₂.2 l)) t
-
 theorem shade_le_const (c : v.const X) (l : A ≤ X) (t : τ < 1) : v.shade E τ A ≤ X := by
   have k := v.acts_sup_add_inf e a (v.const_le c) (v.shade E τ A) X
   simp only [sup_eq_right.2 l, inf_eq_left.2 l, v.acts_const_right e c, excess_sup_self₈, excess_self₃] at k
   refine excess_eq_zero₂.1 (le_antisymm (le_of_mul_le_mul_left ?_ (sub_pos.2 t)) (exc_nonneg ..))
   rw [excess_eq_rank_sub_rank_inf₂] at k ⊢; linarith [v.shade_max e a τ (v.shade E τ A ⊓ X)]
-
-omit a in
-theorem shade_const (c : v.const X) (t : τ ∈ Set.Ico 0 1) : v.shade E τ X = X :=
-  (v.shade_le_const e (v.const_le c) c le_rfl t.2).antisymm (v.const_le_shade e (v.const_le c) c le_rfl t.1)
 
 theorem mul_excess_shade_le₂ (τ Y) : τ * exc Y (v.shade E τ A) ≤ v.acts E Y A := by
   rw [exc]; linarith [v.shade_max e a τ (Y ⊔ v.shade E τ A), v.acts_sup_le e a Y (v.shade E τ A)]
@@ -154,11 +147,6 @@ theorem integral_excess_shade_shade_le (b : v.field B) : ∫ τ in 0..1, exc (v.
   conv_rhs => rw [exc, ← v.integral_rk_shade e s, ← v.integral_rk_shade e b, ← intervalIntegral.integral_sub (i s) (i b)]
   exact intervalIntegral.integral_mono zero_le_one (v.integrable_excess_shade_shade e a b) ((i s).sub (i b)) fun τ =>
     sub_le_sub_right (rk_mono (sup_le (v.shade_mono e a s le_sup_left le_rfl) (v.shade_mono e b s le_sup_right le_rfl))) _
-
-theorem integral_dist_shade_shade (b : v.field B) : ∫ τ in 0..1, dist (v.shade E τ A) (v.shade E τ B) ≤ dist A B := by
-  simp only [dist_eq_excess_add_excess]
-  grw [intervalIntegral.integral_add (v.integrable_excess_shade_shade e a b) (v.integrable_excess_shade_shade e b a), v.integral_excess_shade_shade_le e a b,
-    v.integral_excess_shade_shade_le e b a]
 
 theorem shade_perm (g τ) : v.shade E τ (perm g A) = perm g (v.shade E τ A) := by
   have h {A : Ω.Sub ι} (a : v.field A) (g) : perm g (v.shade E τ A) ≤ v.shade E τ (perm g A) := v.le_shade e (v.field.perm_mem g a) <| by

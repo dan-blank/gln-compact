@@ -80,8 +80,6 @@ theorem mem_cross {Y : Ind Ω J} {z} : z ∈ X.cross Y ↔
 theorem cross_inf_cross (X X' : Ind Ω I) (Y Y' : Ind Ω J) : X.cross Y ⊓ X'.cross Y' = (X ⊓ X').cross (Y ⊓ Y') :=
   SetLike.ext fun z => by simp only [mem_inf, mem_cross, forall_and]; tauto
 
-theorem cross_eq (X : Ind Ω I) (Y : Ind Ω J) : X.cross Y = X.cross ⊤ ⊓ cross ⊤ Y := by simp [cross_inf_cross]
-
 theorem of_cross_of (hf : f.Injective) (hg : g.Injective) (A : Ω.Sub ι) (B : Ω.Sub κ) :
     (of f A).cross (of g B) = of (Prod.map f g) (A.tens B) := by
   have := of_part (Prod.map f g) ((of f A).cross (of g B))

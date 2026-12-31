@@ -18,8 +18,6 @@ theorem eventually_redLoss (o : PosDiv V) : ∀ᶠ g in fresh t.Frames, (red V).
   refine eventually_atFresh (Φ := fun Z => (red V).loss Z (j t.coeff)) _ _ c fun π f Z => ?_
   rw [loss_red_eq o, loss_red_eq o, ← distAt_perm π V Z, ← (perm π).dist_eq Z, On.fixed on f]
 
-theorem redLoss_nonneg (o : PosDiv V) : 0 ≤ t.redLoss j T V := let ⟨_, h⟩ := (t.eventually_redLoss j T o).exists; h ▸ Spec.loss_nonneg ..
-
 theorem sum_redLoss_le (D : PrimeDivisors L P) {S : Finset P} {θ : P → ℝ} (z : ∀ p ∈ S, 0 < θ p) (c : Bdl (j t.coeff)) (b : ∀ s, Bdl (t.kernels T s)) :
     ∑ p ∈ S, θ p * t.redLoss j T (θ p • D.div p) ≤ ∑ s, ht (t.kernels T s) + ht (j t.coeff) := by
   obtain ⟨g, e⟩ := (S.eventually_all.2 fun p m => t.eventually_redLoss j T (Reduction.posDiv_prime D p (z p m))).exists
@@ -51,28 +49,6 @@ theorem alike_lim (𝕜 : Residue W p) {Q : Width (deepScale τ p)} [Q.Linear] (
 theorem le_value (𝕜 : Residue W p) (t : RankTest k B Λ) (j : SitedFieldEmbedding k L) {T : ℕ → B → Λ → L.Sub Unit} {c : ℝ} (h : ∀ m, c ≤ t.value j (T m)) :
     c ≤ t.value (𝕜.emb.comp j) fun b l => 𝕜.lim (T · b l) :=
   (ge_of_tendsto' (t.tendsto_value (hyperfilter ℕ) (fun _ => j) T) h).trans (t.value_le_point (y := 𝕜.point) (j := .ulim _ fun _ => j) (j' := 𝕜.emb.comp j) ⟨fun _ => 𝕜.point_udiag _⟩ _)
-
-theorem exists_value_lt [HasCopies L] {J : Type} [Fintype J] (t : J → RankTest k B Λ) (j : SitedFieldEmbedding k L) {T : J → ℕ → B → Λ → L.Sub Unit} {d : J → ℝ} (z : 0 < θ)
-    (e : 0 < ε) (h : ∀ i m, ∑ s, distAt (θ • W.splitting.div p) ((t i).kernels (T i 0) s) ((t i).kernels (T i m) s) ≤ d i) :
-    ∃ 𝕜 : Residue W p, ∑ i, (t i).value (𝕜.emb.comp j) (fun b l => 𝕜.lim (T i · b l)) <
-      ∑ i, ((t i).value j (T i 0) + (t i).redLoss j (T i 0) (θ • W.splitting.div p) + d i) + ε := by
-  have o : PosDiv (θ • W.splitting.div p) := Reduction.posDiv_prime (primeDivisorsOfAllFields W) p z
-  have (i : J) : ∃ g, (∀ m, rk ((t i).input (T i m) g ⊓ j (t i).coeff) = (t i).value j (T i m) ∧
-      (red (θ • W.splitting.div p)).loss ((t i).input (T i m) g) (j (t i).coeff) = (t i).redLoss j (T i m) (θ • W.splitting.div p)) ∧
-      ∀ 𝕜 : Residue W p, rk (𝕜.lim (fun m => (t i).input (T i m) g) ⊓ 𝕜.lim fun _ => j (t i).coeff) = (t i).value (𝕜.emb.comp j) fun b l => 𝕜.lim (T i · b l) := by
-    obtain ⟨S, c, on, on'⟩ := Site.exists_large ((eventually_on (j (t i).coeff)).and
-      (eventually_countable_forall.2 fun x : ℕ × (t i).Slots => eventually_on ((t i).kernels (T i x.1) x.2)))
-    obtain ⟨g, f, k⟩ := ((eventually_isFresh (c.union c)).and (eventually_countable_forall.2 fun m => ((t i).eventually_value j (T i m)).and ((t i).eventually_redLoss j (T i m) o))).exists
-    refine ⟨g, k, fun 𝕜 => ?_⟩
-    rw [RankTest.value, ← solCount_perm _ _ _ g]
-    refine .trans ?_ ((f.placed _ fun s => 𝕜.point.on (on_ultralimit (.of_forall fun m => on' (m, s)))).solCount_eq (𝕜.emb.on on)).symm
-    simp [lim, Layout.input, spread, directSumSub₂, 𝕜.point_udiag]
-  choose g old new using this
-  simpa only [one_mul, new] using exists_rk_inf_lt (W := W) (p := p) (a := fun _ => 1) (X := fun i m => (t i).input (T i m) (g i)) (Y := fun i _ => j (t i).coeff)
-    (fun _ => zero_le_one) z (lt_add_of_pos_right (∑ i, ((t i).value j (T i 0) + (t i).redLoss j (T i 0) (θ • W.splitting.div p) + d i)) e)
-    (.of_forall fun m => sum_le_sum fun i _ => by
-      have := old i m
-      rw [Spec.loss] at this; linarith [h i m, (t i).value_add_redLoss_le j (T i 0) (T i m) o])
 
 end Residue
 end Grand

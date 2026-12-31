@@ -47,14 +47,6 @@ theorem monotone_expProb (M Y : K.Mod ι) : Monotone (expProb M Y) := fun _ _ =>
 theorem expProb_of_frk_eq_zero (h : frk M = 0) : expProb M Y t = 0 := by simp [expProb, h]
 theorem expProb_eq_one (l : twist t M ≤ Y) (n : frk M ≠ 0) : expProb M Y t = 1 := by simp [expProb, gens_of_le l, n]
 
-theorem expProb_ball (Y : K.Mod ι) (t : ℝ) : expProb (ball 0) Y t = rk (lead t Y) / Nat.card ι := by simp [expProb]
-
-theorem expProb_lat_sup_sub (l : A ≤ N) (y : Y ≤ sub N) (t : ℝ) : expProb (lat N ⊔ sub A) Y t = (rk (lead t (Y ⊔ sub A)) - rk A) / (rk N - rk A) := by
-  rw [expProb, Hom.map_sup, twist_sub, gens_sup_sub, ← gens_twist (-t), twist_twist, neg_add_cancel, twist_zero, gens_lat,
-    inf_of_le_left (by simp [l, y]), lat_sup_sub, excess_of_ge₂ l, lead]; ring
-
-theorem expProb_lat (y : Y ≤ sub N) (t : ℝ) : expProb (lat N) Y t = rk (lead t Y) / rk N := by simpa [rk_bot] using expProb_lat_sup_sub bot_le y t
-
 protected theorem PreservesProductLengths.frk (r : PreservesProductLengths T R M) : frk M = rk (R.map .fst) := by
   rw [eq_len, r.len_twist 1 .rfl (by rw [← r.image]; sites [r.on]), r.preimage, len_lat_ball _ zero_le_one, one_mul]
 
@@ -120,9 +112,6 @@ theorem expLaw_eq {μ : Measure ℝ} [IsFiniteMeasure μ] (h : ∀ t, expProb M 
 
 theorem expLaw_of_frk_eq_zero (h : frk M = 0) (w : Y ≲ M := by within) : expLaw M Y = 0 := expLaw_eq (by simp [expProb_of_frk_eq_zero h])
 
-theorem expLaw_twist (M Y : K.Mod ι) (s : ℝ) (w : Y ≲ M := by within) : expLaw M (twist s Y) = (expLaw M Y).map (· + s) :=
-  expLaw_eq fun t => by rw [map_measureReal_apply (by fun_prop) measurableSet_Iic]; simp [expLaw_Iic M Y _ w]
-
 theorem expLaw_twist_self (n : frk M ≠ 0) (s : ℝ) : expLaw M (twist s M) = .dirac s := expLaw_eq fun t => by
   obtain h | h := lt_or_ge t s
   · rw [expProb_eq_zero le_rfl h]; simp [Measure.real, h]
@@ -164,8 +153,5 @@ theorem twist_len_eq_mean (M Y : K.Mod ι) (m : ℝ) (w : M ≋ Y := by within) 
   simp [len_twist_left_eq_law m M Y, relLaw_eq_expLaw M Y]
 
 theorem vol_eq_mean (M Y : K.Mod ι) (w : M ≋ Y := by within) : vol M Y = frk M * ∫ e, e ∂expLaw M Y := by simp [vol_eq_law M Y, relLaw_eq_expLaw M Y]
-
-theorem len_eq_mean (l : Y ≤ M) (w : M ≲ Y := by within) : len M Y = frk M * ∫ e, e ∂expLaw M Y := by
-  rw [← vol_of_ge l, vol_eq_mean M Y]
 
 end RankTwoForms.ValuedField

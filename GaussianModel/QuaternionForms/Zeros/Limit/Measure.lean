@@ -84,11 +84,6 @@ theorem zeros_univ (h : ∀ i, Z.Proper y i (n i) (ψ i)) : Z.zeros y ψ univ = 
   refine tendsto_nhds_unique ?_ (ENNReal.tendsto_coe.2 (tendsto_finsetProd .univ fun i _ => (A i).tendsto))
   simpa only [lintegral_one, Approx.measure_univ] using Approx.tendsto_zeros A h (.const 1)
 
-theorem zeros_eq_common (h : ∀ i, Z.Proper y i (n i) (ψ i)) {a : ι → R} (k : ∀ i, Z.Monic {y} i (n' i) (a i))
-    (e : ∀ i, ∀ x ∈ Z.space y, x.len (a i) = ψ i x) : Z.zeros y ψ = Z.common y a := by
-  let A i : Z.Approx {y} i (n' i) (ψ i) := ⟨fun _ => a i, fun _ => 1, _, fun _ => k i, by simp, Rises.const.congr fun x m => by simp [e i x m]⟩
-  exact ext_isPot inferInstance inferInstance fun u p => by simp [← Approx.iSup_eq A h (p.mono (subset_univ _)), Approx.measure, A]
-
 theorem lintegral_zeros_mono (h : ∀ i, Z.Proper y i (n i) (ψ i)) (k : ∀ i, Z.Proper y i (n' i) (ψ' i))
     (l : ∀ i, ∀ x ∈ Z.space y, ψ i x ≤ ψ' i x) (p : IsPot (Z.space y) u) : ∫⁻ x, u x ∂Z.zeros y ψ ≤ ∫⁻ x, u x ∂Z.zeros y ψ' := by
   rw [lintegral_zeros h p, lintegral_zeros k p]
@@ -141,37 +136,6 @@ theorem zeros_const_mul (h : ∀ j ≠ i, Z.Proper y j (n j) (ψ j)) (p : Z.Prop
 end
 
 variable [Unique ι] [VComplete E] {ν : Measure (Pt R)} {a b : R} {φ : B →ᵣ 𝒪 E} {γ : Type*} [MulAction 𝔖 γ] [Nominal γ] {z : γ}
-
-variable (z) in
-theorem Monic.exists_length (h : Z.Monic {y} default m a) (e : φ.pt = y) (p : b ⫫ Z.act) :
-    ∃ g : 𝔖, g • a ⫫ z ∧ ∫⁻ x, x.len b ∂Z.common y (fun _ => a) = Z.length φ {b, g • a} := by
-  obtain ⟨g, k⟩ := exists_apart_copy a (z, b, Z.act)
-  simp only [apart_prod] at k
-  have h' : Z.Monic {y} default m (g • a) :=
-    let ⟨ξ, ϖ, c, p, l, e⟩ := h; ⟨g • ξ, g • ϖ, g • c, p.smul g, by simpa using l, by simp [e]⟩
-  refine ⟨g, k.1, ?_⟩
-  rw [← common_smul (n := fun _ => m) (Unique.forall_iff.2 h) fun _ => g,
-    lintegral_len_common (n := fun _ => m) (Unique.forall_iff.2 h') Subsingleton.pairwise (fun _ => k.2.2) (fun _ => k.2.1.symm) p e, range_const]
-
-theorem lintegral_len_zeros_le (h : Z.Proper y default m f) (e : φ.pt = y) (s : ∀ᵐ x ∂ν, x ∈ Z.space y) (p : b ⫫ Z.act)
-    (l : ∀ a, a ⫫ z → Z.length φ {b, a} ≤ ∫⁻ x, x.len a ∂ν) : ∫⁻ x, x.len b ∂Z.zeros y (fun _ => f) ≤ ∫⁻ x, f x ∂ν := by
-  have h' : ∀ i, Z.Proper y i m f := Unique.forall_iff.2 h
-  have A i := (exists_approx (h' i)).some
-  refine (Approx.iSup_eq A h' (.len b)).ge.trans (iSup_le fun k => ?_)
-  obtain ⟨g, q, r⟩ := ((A default).monic k).exists_length z e p
-  grw [Approx.measure, lintegral_smul_measure, Fintype.prod_unique, eq_const_of_unique fun i => (A i).a k, const_def.symm, r, l _ q, ENNReal.smul_def,
-    smul_eq_mul, lintegral_const_mul_le]
-  exact lintegral_mono_ae (s.mono fun x m => by simpa using (A default).rises.le k m)
-
-theorem le_lintegral_len_zeros (h : Z.Proper y default m f) (e : φ.pt = y) (s : ∀ᵐ x ∂ν, x ∈ Z.space y) (p : b ⫫ Z.act)
-    (l : ∀ a, a ⫫ z → ∫⁻ x, x.len a ∂ν ≤ Z.length φ {b, a}) : ∫⁻ x, f x ∂ν ≤ ∫⁻ x, x.len b ∂Z.zeros y fun _ => f := by
-  have h' : ∀ i, Z.Proper y i m f := Unique.forall_iff.2 h
-  have A i := (exists_approx (h' i)).some
-  rw [← Approx.iSup_eq A h' (.len b), (A default).rises.lintegral s (by fun_prop)]
-  refine iSup_mono fun k => ?_
-  obtain ⟨g, q, r⟩ := ((A default).monic k).exists_length z e p
-  grw [Approx.measure, lintegral_smul_measure, Fintype.prod_unique, eq_const_of_unique fun i => (A i).a k, const_def.symm, r, ← l _ q]
-  simp [lintegral_const_mul', ENNReal.smul_def]
 
 end Variety
 end QuaternionForms

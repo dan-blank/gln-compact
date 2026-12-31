@@ -7,15 +7,6 @@ open SteinbergRankThree (Bop)
 open SteinbergRankThree.Bop
 variable [SteinbergRankThree.Datum] {K : Lin} [Tensor K] [ValuedField K] {a b c p U G : Bop K} {θ ε δ η : ℝ} {R S Z : Set Site} {X α : Type} [Fintype α]
 
-theorem len_le_of_kernel {s t : ℝ} (h : ∀ u, Deep 0 u → Deep s (a * u) → Deep t (b * u)) : b.len t ≤ a.len s := by
-  obtain ⟨u, e⟩ := exists_lattice (ball 0 ⊓ (val a).submodulePreimage (ball s))
-  have := deep_iff.1 (h u (deep_iff.2 (e ▸ inf_le_left)) (deep_iff.2 (by rw [lattice_mul, e]; exact act_le_iff.2 inf_le_right)))
-  rw [lattice_mul, act_le_iff, e] at this
-  have x := len_preact a 1 s; have y := len_preact b 1 t
-  rw [mul_one, lattice_one] at x y
-  have w : ball 0 ≲ (val a).submodulePreimage (ball s) := (a.lattice_within_ball s).imp fun t l => act_le_iff.1 (by rwa [act_twist])
-  rw [← x, ← y, ← len_inf _ ((val a).submodulePreimage _)]; exact len_mono_right _ this
-
 theorem len_le_of_rank {s : ℝ} (r : (a - b).rank ≤ η) (x : Deep s a) (y : Deep s b) (l : s ≤ θ := by linarith) : a.len θ ≤ b.len θ + (θ - s) * η := by
   linarith [len_le_add θ a b, (small_of_rank (θ := θ) r).len_le (x.sub y) l]
 

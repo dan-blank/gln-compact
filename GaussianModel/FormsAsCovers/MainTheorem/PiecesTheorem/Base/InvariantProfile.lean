@@ -32,8 +32,6 @@ instance : MulAction G z.Space where
   one_smul σ := Subtype.ext (show _ * _ * _ = _ by simp)
   mul_smul g h σ := Subtype.ext (show _ * _ * _ = _ * (_ * _ * _) * _ by simp [mul_assoc])
 
-theorem val_smul (g : G) (σ : z.Space) : (g • σ).1 = z.π true g * σ.1 * (z.π false g)⁻¹ := rfl
-
 instance : ContinuousSMul G z.Space :=
   ⟨Continuous.subtype_mk ((((z.π true).continuous.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd)).mul ((z.π false).continuous.comp continuous_fst).inv) _⟩
 

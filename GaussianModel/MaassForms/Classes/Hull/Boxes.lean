@@ -58,11 +58,6 @@ theorem IsCell.mono {w δ} (h : V.IsCell i X w δ) (l : δ ≤ ε) : V.IsCell i 
 theorem isBox_of_isCell {E : ι → Sys Ω} (h : ∀ i, V.IsCell i (E i) (a i) ε) (e : 0 ≤ ε) : Height.IsBox V.height E a ε ε :=
   ⟨fun i => (h i).fixed.over, fun i => (h i).even, fun n => even_of_const ((h _).over.mono le_rfl (V.fieldOn_mono (by simpa))) e e⟩
 
-theorem linear_of_isCell {E : ι → Sys Ω} (h : ∀ i, V.IsCell i (E i) (a i) ε) (p : 0 ≤ a) (e : 0 ≤ ε) : V.Linear (∏ i, E i) fun i => a i + ε := by
-  classical
-  rw [← Finset.univ_sum_single fun i => a i + ε]
-  exact .prod fun i _ => (h i).linear (Pi.single_nonneg.2 (add_nonneg (p i) e)) (by simp)
-
 variable (V) in
 theorem exists_box (s : Finset (Sys Ω × ℝ)) (r : Finset (ι → ℝ)) (p : ∀ i, 0 < a i) (e : 0 < ε) :
     ∃ (E : ι → Sys Ω) (κ : ℝ), (∀ i, V.IsCell i (E i) (a i) ε) ∧ 0 < κ ∧ ∀ p ∈ s, p.1.Over V.const V.field → 0 ≤ p.2 →

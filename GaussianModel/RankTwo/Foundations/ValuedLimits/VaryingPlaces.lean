@@ -77,8 +77,6 @@ theorem ae_primePlaces {P : PrimePlace L → Prop} : (∀ᵐ x ∂primePlaces D 
 
 theorem ae_primePlaces_ord_pos : ∀ᵐ x ∂primePlaces D w, 0 < ord (D.div x.1) x.2 := (ae_primePlaces D).2 fun p _ => (placeLaw D p).ae_ord_pos
 
-theorem likely_ord_pos : ∀ᶠ x in likely D, 0 < ord (D.div x.1) x.2 := likely_of_ae (.of_forall fun p => (placeLaw D p).ae_ord_pos)
-
 theorem primePlaces_le {S} (h : ∀ s : Finset RayPrime, (∀ p ∈ s, 0 < w p) → ∑ p ∈ s, w p * (placesOver D p).real {v | (p, v) ∈ S} ≤ c) :
     primePlaces D w S ≤ .ofReal c := by
   rw [primePlaces_apply]

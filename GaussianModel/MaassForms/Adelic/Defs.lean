@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.Adelic.CuspSpace
-import GaussianModel.MaassForms.Adelic.CuspVolume
 
 noncomputable section
 namespace Maass.Adelic

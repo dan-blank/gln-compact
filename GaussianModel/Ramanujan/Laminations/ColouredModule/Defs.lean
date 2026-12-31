@@ -70,9 +70,6 @@ instance : PreservesFiniteLimits L.module := GrMod.preservesFiniteLimits _ fun g
 
 instance : PreservesFiniteColimits L.module := GrMod.preservesFiniteColimits _ fun g => (L.part g).rightExact
 
-theorem isLinear (W) : (L.sheaf.obj W).IsLinear k := fun a b c x => by
-  rw [Algebra.smul_def, mul_comm, act_mul _ _ _ (SetLike.algebraMap_mem_graded X.deg c) (zero_add a), L.act_algebraMap]; simp
-
 theorem isLinear_module (W) : (L.module.obj W).IsLinear k := fun a b c x => by
   rw [Algebra.smul_def, Algebra.commutes, act_mul _ _ _ (SetLike.algebraMap_mem_graded O.deg c) (zero_add a), IsScalarTower.algebraMap_apply k X.A]
   exact (((L.action W).act_algebraMap _).trans (L.act_algebraMap W a c) =≫ _).trans (by simp)

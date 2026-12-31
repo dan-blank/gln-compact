@@ -103,9 +103,6 @@ theorem blockRank_unit (x) : blockRank M (fun _ : Unit => a) (fun _ : Unit => b)
     ← (LinearEquiv.funUnique Unit Kᵐᵒᵖ (M.obj a)).range_comp (M.act a b x).hom]
   congr 3; exact LinearMap.ext fun _ => by simp
 
-theorem blockRank_one : blockRank M (fun _ : Unit => a) (fun _ : Unit => a) (fun _ _ => 1) = (elen (M.obj a)).toReal := by
-  rw [blockRank_unit, M.act_one, ModuleCat.hom_id, LinearMap.range_id]; rfl
-
 variable (M) in
 def fault (g : S.under H) : ℝ := letI a (T : Finset (Fin (d + 1))) := g + #T • (F.axes H).h
   ∑ T, (elen (M.obj (a T))).toReal - 2 * blockRank M a a fun U T => (Koszul.coef (F.axes H).cen U T).1

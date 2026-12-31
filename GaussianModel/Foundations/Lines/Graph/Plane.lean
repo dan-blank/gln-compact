@@ -49,24 +49,8 @@ theorem plane_ext (l : ∀ a b, 0 < a → 0 < b → ((a, b) ∈ V ↔ (a, b) ∈
   le_antisymm (A.plane_mono B h fun a b p q => (l a b p q).1) (A.plane_mono B h fun a b p q => (l a b p q).2)
 theorem plane_congr (e : V =ᵐ[volume] W) : A.plane B h V = A.plane B h W :=
   Grading.congr_ae _ (A.plane_μ B h ▸ Measure.ae_smul_measure (ae_restrict_of_ae e) _)
-theorem plane_interior (c : Convex ℝ V) : A.plane B h (interior V) = A.plane B h V :=
-  A.plane_congr B h (interior_ae_eq_of_null_frontier (c.addHaar_frontier (volume.prod volume)))
-theorem plane_closure (c : Convex ℝ V) : A.plane B h (closure V) = A.plane B h V :=
-  A.plane_congr B h (closure_ae_eq_of_null_frontier (c.addHaar_frontier (volume.prod volume)))
 theorem plane_prod (I J : Set ℝ) (hI : MeasurableSet I := by borel) (hJ : MeasurableSet J := by borel) :
     A.plane B h (I ×ˢ J) = A.grading I ⊓ B.grading J := Grading.prod_prod I J hI hJ
-theorem plane_closedBall (p δ) :
-    A.plane B h (Metric.closedBall p δ) = A.deg (p.1 + δ) ⊓ A.x (p.1 - δ) ⊓ (B.deg (p.2 + δ) ⊓ B.x (p.2 - δ)) := by
-  rw [← closedBall_prod_same, Real.closedBall_eq_Icc, Real.closedBall_eq_Icc, plane_prod _ _ _ _ _, grading_Icc, grading_Icc]
-theorem plane_open (o : IsOpen V) :
-    A.plane B h V = ⨆ (s) (t) (s') (t') (_ : Icc s t ×ˢ Icc s' t' ⊆ V), A.deg t ⊓ A.x s ⊓ (B.deg t' ⊓ B.x s') := by
-  refine le_antisymm (Grading.le_of_nhds _ fun p m => ?_) (iSup₂_le fun _ _ => iSup₂_le fun _ _ => iSup_le fun l => ?_)
-  · obtain ⟨δ, q, l⟩ := Metric.nhds_basis_closedBall.mem_iff.1 (o.mem_nhds m)
-    rw [← closedBall_prod_same, Real.closedBall_eq_Icc, Real.closedBall_eq_Icc] at l
-    exact ⟨_, mem_nhdsWithin_of_mem_nhds (Metric.closedBall_mem_nhds p q),
-      le_iSup₂_of_le _ _ (le_iSup₂_of_le _ _ (le_iSup_of_le l (A.plane_closedBall B h p δ).le))⟩
-  · rw [← grading_Icc, ← grading_Icc, ← A.plane_prod B h _ _]
-    exact Grading.mono _ l
 theorem plane_deg (t) : A.plane B h {p | p.1 < t} = A.deg t := ((A.plane_fst B h).2 measurableSet_Iio).trans (A.grading_Iio t)
 theorem plane_deg' (t) : A.plane B h {p | p.2 < t} = B.deg t := ((A.plane_snd B h).2 measurableSet_Iio).trans (B.grading_Iio t)
 theorem plane_x (s) : A.plane B h {p | s ≤ p.1} = A.x s := ((A.plane_fst B h).2 measurableSet_Ici).trans (A.grading_Ici s)
@@ -192,8 +176,6 @@ theorem hom_iff : A.Hom B Y ↔ (A.plane B h).Respects (fun p => p.1 + p.2) Y :=
 theorem hom_plane (V) : A.Hom B (A.plane B h V) := (A.hom_iff B h).2 (Grading.respects_part _ _ _)
 theorem hom_deg (t) : A.Hom B (A.deg t) := A.plane_deg B h t ▸ A.hom_plane B h _
 theorem hom_x (t) : A.Hom B (A.x t) := A.plane_x B h t ▸ A.hom_plane B h _
-theorem hom_sup (a : A.Hom B Y) (b : A.Hom B Z) : A.Hom B (Y ⊔ Z) :=
-  (A.hom_iff B h).2 (((A.hom_iff B h).1 a).sup ((A.hom_iff B h).1 b))
 theorem hom_inf (a : A.Hom B Y) (b : A.Hom B Z) : A.Hom B (Y ⊓ Z) :=
   (A.hom_iff B h).2 (((A.hom_iff B h).1 a).inf ((A.hom_iff B h).1 b))
 theorem rk_inf_strip (a : A.Hom B Y) (l : s ≤ t) (hY : Lies {i, j} Y := by legs) :

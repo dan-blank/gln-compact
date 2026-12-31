@@ -69,32 +69,6 @@ theorem Bruhat.theta_eq (b : Bruhat Φ) (g : GA F) : ∑' v, Φ (vec v g) = (ino
   rw [Automorphic.vec, ← symplectic_vecMul, symplectic_eq]
   congr; simp [funext_iff, e]
 
-theorem Rapid.theta_le (r : Rapid Φ) {Ω : Set (GA F)} (c : IsCompact Ω) {A B : ℝ} (p : 1 ≤ A) (q : 1 ≤ B) : ∃ C, ∀ x a d, ∀ k ∈ Ω,
-    ∑' v : {v : Fin 2 → F // v ≠ 0}, ‖Φ (vec v.1 (upperRightHom x * diagonalGL a d * k))‖ ≤
-      C * (inorm a ^ (-A) * (1 + (inorm d)⁻¹) + inorm d ^ (-B)) := by
-  obtain ⟨N, n, h⟩ := r.le_envelope c
-  obtain ⟨j, l, ⟨P, _, p⟩, Q, _, q⟩ := ((Filter.eventually_gt_atTop _).and ((sum_envelope_decay F n p).and (sum_envelope_decay F n q))).exists
-  obtain ⟨D, _, s⟩ := sum_envelope_le F n l
-  obtain ⟨C, _, h⟩ := h j
-  refine ⟨C * max (P * D) Q, fun x a d k m => ((r.summable_vec _).norm.subtype (· ≠ 0)).tsum_le_of_sum_le fun S => ?_⟩
-  let T := S.image (·.1 0) ∪ S.image (·.1 1)
-  let f (v : F × F) := envelope N j (a.1 * algebraMap F _ v.1) * envelope N j (algebraMap F _ v.1 * (x * d.1) + d.1 * algebraMap F _ v.2)
-  obtain ⟨_, _⟩ := And.intro (inorm_pos a) (inorm_pos d)
-  trans ∑ v ∈ T.erase 0 ×ˢ T ∪ {0} ×ˢ T.erase 0, C * f v
-  · refine Finset.sum_le_sum_of_injOn (fun v => (v.1 0, v.1 1)) ((finTwoArrowEquiv F).injective.comp Subtype.val_injective).injOn
-      (Finset.image_subset_iff.2 fun v m => ?_) (fun v _ => ?_) fun _ _ _ => mul_nonneg ‹_› (mul_nonneg envelope_nonneg envelope_nonneg)
-    · have : v.1 0 ∈ T ∧ v.1 1 ∈ T ∧ (v.1 0 = 0 → v.1 1 ≠ 0) := ⟨by grind, by grind, by simpa [funext_iff] using v.2⟩
-      grind
-    · grw [Function.comp, vec_mul, h k m]; simp [f, vec_apply, mul_comm]
-  rw [← Finset.mul_sum, Finset.sum_union (by simp [Finset.disjoint_left]; grind), Finset.sum_product, Finset.sum_product, Finset.sum_singleton,
-    mul_assoc, mul_add (max _ _)]
-  gcongr
-  · simp only [f, ← Finset.mul_sum]
-    grw [Finset.sum_le_sum fun _ _ => mul_le_mul_of_nonneg_left (s ..) envelope_nonneg, ← Finset.sum_mul, p _ _ (by simp), ← le_max_left]
-    linarith
-  · simp only [f, ← Finset.mul_sum, map_zero, zero_mul, zero_add]
-    grw [mul_le_of_le_one_left (Finset.sum_nonneg fun _ _ => envelope_nonneg) envelope_le_one, q _ _ (by simp), ← le_max_right]
-
 variable (F) in
 theorem exists_poisson_pair : ∃ Φ Ψ : (Fin 2 → Adele F) → ℂ, Continuous Φ ∧ Continuous Ψ ∧ Integrable Φ ∧ Integrable Ψ ∧ ∫ y, Φ y = Ψ 0 ∧
     ∫ y, Ψ y = Φ 0 ∧ Φ 0 ≠ Ψ 0 ∧ ∀ g : GA F, g.det = 1 → ∃ s, HasSum (fun v => Φ (vec v g)) s ∧ HasSum (fun v => Ψ (vec v g)) s := by

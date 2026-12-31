@@ -122,11 +122,6 @@ theorem jets_map (a : v.dom T A) (f : Mat ι κ) : v.jets T E (A.map f) = (v.jet
   rw [v.jets_comap m e (Class.bot _), excess_inf_of_le₅ (v.jets_le ..), excess_comap_eq, excess_comap_eq, excess_bot₂, v.jets_bot m e, exc] at h
   exact (eq_of_le_of_rk_le (sup_le (map_le_iff.2 (l.trans inf_le_left)) (v.K_le_jets ..)) (by linarith [v.rk_jets m e c])).symm
 
-theorem jets_prod {B : Ω.Sub κ} (a : v.dom T A) (b : v.dom T B) : v.jets T E (A.prod B) = (v.jets T E A).prod (v.jets T E B) := by
-  rw [Lin.Sub.prod, v.jets_inf m e (Class.comap _ a) (Class.comap _ b), v.jets_comap m e a, v.jets_comap m e b, ← inf_inf_distrib_right,
-    Lin.Sub.pow_sum]
-  exact inf_eq_left.2 (Lin.Sub.prod_mono (v.jets_le ..) (v.jets_le ..))
-
 theorem jets_finsetInf {I : Type*} (s : Finset I) {A : I → Ω.Sub ι} (a : ∀ i, v.dom T (A i)) :
     v.jets T E (s.inf A) = (s.inf fun i => v.jets T E (A i)) ⊓ T.space.pow ι := by
   induction s using Finset.cons_induction with

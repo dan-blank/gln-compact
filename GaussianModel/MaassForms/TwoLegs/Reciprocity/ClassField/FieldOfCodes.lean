@@ -150,8 +150,5 @@ theorem isCode_act (m : classField θ X) : θ.IsCode (s.act · X) := isCode_limi
   rwa [fieldOf_ext (ρ u) (s.act u) le_rfl l (fun n => by rw [Acts.const _ _ n, Acts.const _ _ n]) (fun c => by rw [act, s.act_code C.code]) b,
     (s.act u).dist_eq m (l b)]
 
-theorem isCode_iff : θ.IsCode A ↔ ∃ X, classField θ X ∧ A = (s.act · X) :=
-  ⟨fun h => ⟨_, code_mem h 1, by simp [s.act_code h]⟩, fun ⟨_, m, e⟩ => e ▸ s.isCode_act m⟩
-
 end Spread
 end Maass.Legs.ReciprocityClassField.ClassField

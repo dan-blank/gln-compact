@@ -53,15 +53,6 @@ variable [c.spectrum.Growth]
 theorem slope_add_smul (f : Test φ) (g : Test ψ) (s : ℝ) (z) : slope c w (φ + s • ψ) z = (1 - s) * slope c w φ z + s * slope c w (φ + ψ) z := by
   simp only [slope, f.mass_add, f.comass_add, c.spectrum.eval_add f, g, g.smul s, mass_smul, comass_smul, c.spectrum.eval_smul]; ring
 
-theorem integral_slope (f : Test φ) (g : Test ψ) (w) : (Integrable fun z => ψ z * slope c w φ z) ∧
-    ∫ z, ψ z * slope c w φ z = (w - mass φ) * comass ψ + 2 * c.spectrum.pair φ ψ - comass φ * mass ψ := by
-  have e (z) : ψ z * slope c w φ z = (w - mass φ) * (Z.exp z * ψ z) + 2 * (ψ z * c.spectrum.eval φ z) - comass φ * ψ z := by rw [slope]; ring
-  have i := g.integrable_exp.const_mul (w - mass φ)
-  have j := (c.spectrum.integrable_eval f g).const_mul 2
-  have k := g.integrable.const_mul (comass φ)
-  simp only [e, integral_sub (i.fun_add j) k, integral_add i j, integral_const_mul, c.spectrum.integral_eval f g]
-  exact ⟨(i.add j).sub k, rfl⟩
-
 theorem thin_layer (d : c.spectrum.Divisor φ) (room : mass φ < w) (le : w ≤ F.width) (z : Z) (p : 0 < ε) :
     ∃ U ∈ 𝓝 z, ∀ β ρ, Smooth β → HasCompactSupport β → tsupport β ⊆ U → Test ρ → ∀ᶠ t : ℝ in 𝓝[>] 0, Thin ε z (t • β) ∧
       (0 ≤ φ + t • ρ → F.width * h0 (F.K (φ + t • ρ + t • β) ⊓ F.T w) (F.K (φ + t • ρ) ⊓ F.T w) (-slope c w φ z) ≤ ε * mass (t • β)) := by

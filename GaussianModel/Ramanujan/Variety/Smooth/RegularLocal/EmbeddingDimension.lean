@@ -13,18 +13,6 @@ theorem Params.mem (h : Params l) : ∀ a ∈ l, a ∈ maximalIdeal R := by
   | nil => simp
   | snoc _ m _ ih => exact List.forall_mem_append.2 ⟨ih, List.forall_mem_singleton.2 m⟩
 
-theorem params_ofFn {n : ℕ} {v : Fin n → R} (m : ∀ i, v i ∈ maximalIdeal R)
-    (h : ∀ c : Fin n → R, ∑ i, c i * v i ∈ maximalIdeal R ^ 2 → ∀ i, c i ∈ maximalIdeal R) : Params (.ofFn v) := by
-  induction n with
-  | zero => simpa using .nil
-  | succ n ih =>
-    rw [List.ofFn_succ_last]
-    refine .snoc (ih (fun _ => m _) fun c hc i => ?_) (m _) fun e => ?_
-    · simpa using h (Fin.snoc c 0) (by simpa [Fin.sum_univ_castSucc]) i.castSucc
-    obtain ⟨a, ha, b, hb, e⟩ := Submodule.mem_sup.1 e
-    obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun (v := fun i : Fin n => v i.castSucc) (x := a)).1 (by simpa [Ideal.ofList, Set.range] using ha)
-    simpa using h (Fin.snoc c (-1)) (by simpa [Fin.sum_univ_castSucc, ← e]) (.last n)
-
 theorem Params.inf_le (h : Params l) : .ofList l ⊓ maximalIdeal R ^ 2 ≤ maximalIdeal R * .ofList l := by
   induction h with
   | nil => simp

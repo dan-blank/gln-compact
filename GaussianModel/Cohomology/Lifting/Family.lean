@@ -48,8 +48,6 @@ def Hom.special : Map 𝒱.P 𝒳.P := (p.total.comp 𝒱.fromSpecial).toCut _ <
 
 instance : p.special.Linear := ⟨Map.Linear.commutes (f := p.total.comp 𝒱.fromSpecial)⟩
 
-theorem Hom.comp_special : 𝒳.fromSpecial.comp p.special = p.total.comp 𝒱.fromSpecial := rfl
-
 end Family
 
 variable {P V : Variety k}

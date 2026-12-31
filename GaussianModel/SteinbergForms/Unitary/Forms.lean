@@ -30,8 +30,6 @@ theorem exists_vector : ∃ f : A, ∀ φ : Dual ℝ A, algebraMapInv (contractL
 
 def part (n : ℕ) : End ℝ (ExteriorAlgebra ℝ A) := GradedAlgebra.proj (⋀[ℝ]^· A) n
 
-theorem part_mem (n) : part n y ∈ ⋀[ℝ]^n A := (DirectSum.decompose (⋀[ℝ]^· A) y n).2
-
 variable {y} in
 theorem part_of_mem {k} (h : y ∈ ⋀[ℝ]^k A) (n) : part n y = if k = n then y else 0 := by
   split
@@ -42,20 +40,6 @@ theorem part_scalar (n r) : part n (algebraMap ℝ (ExteriorAlgebra ℝ A) r) = 
 
 theorem part_mul (n) : part n (ι ℝ f * y) = if 1 ≤ n then ι ℝ f * part (n - 1) y else 0 :=
   DirectSum.coe_decompose_mul_of_left_mem (⋀[ℝ]^· A) n (by simp)
-
-theorem contract_part : contractLeft φ (part 0 y) = 0 := by induction y using form_induction <;> simp [part_scalar, part_mul, *]
-
-theorem part_contract (n) : part n (contractLeft φ y) = contractLeft φ (part (n + 1) y) := by
-  induction y using form_induction generalizing n with
-  | scalar => simp [part_scalar]
-  | add => simp [*]
-  | mul => cases n <;> simp [contract_mul, part_mul, contract_part, *]
-
-theorem part_map (n) (r : End ℝ A) : part n (ExteriorAlgebra.map r y) = ExteriorAlgebra.map r (part n y) := by
-  induction y using form_induction generalizing n with
-  | scalar => simp only [AlgHom.commutes, part_scalar]
-  | add => simp [*]
-  | mul => cases n <;> simp [part_mul, *]
 
 @[simp] theorem scalar_part : algebraMapInv (part 0 y) = algebraMapInv y := by induction y using form_induction <;> simp [part_scalar, part_mul, *]
 
@@ -89,9 +73,6 @@ theorem rTensor_con (T : N →ₗ[ℝ] N') : T.rTensor _ (con φ x) = con φ (T.
 
 theorem rTensor_comm {T U : End ℝ N} (h : Commute T U) : T.rTensor _ (U.rTensor _ x) = U.rTensor _ (T.rTensor _ x) := by
   simp only [← End.mul_apply, ← LinearMap.rTensor_mul, h.eq]
-
-theorem lTensor_comm {T U T' U' : End ℝ _} (h : ∀ y, T (U y) = U' (T' y)) : T.lTensor N (U.lTensor N x) = U'.lTensor N (T'.lTensor N x) := by
-  induction x using TensorProduct.inductionOn <;> simp [*]
 
 theorem slice_rTensor (μ) (T : N →ₗ[ℝ] N') : slice μ (T.rTensor _ x) = T (slice μ x) := by induction x using TensorProduct.inductionOn <;> simp [*]
 
@@ -160,14 +141,6 @@ theorem wedge_mem_wall (n : t.1 ≠ s.1) (h : x ∈ wall q s e) : wedge (coord t
 
 theorem rTensor_mem_wall {T} (c : Commute (e s.1 s.2) T) (h : x ∈ wall q s e) : T.rTensor _ x ∈ wall q s e :=
   mem_wall.2 (by simpa [rTensor_wedge, rTensor_con, rTensor_comm _ c] using congrArg (T.rTensor _) (mem_wall.1 h))
-
-theorem part_mem_balanced (h : x ∈ balanced q e S) (n) : (part n).lTensor N x ∈ balanced q e S :=
-  mem_balanced'.2 fun s k => by rw [rTensor_lTensor, mem_balanced'.1 h s k]; exact lTensor_comm _ (part_map · _ _)
-
-theorem tmul_mem_wall {F y} (h : e s.1 s.2 F = 0) (k : ι ℝ (coord s) * y = 0) [NeZero m] : F ⊗ₜ y ∈ wall q s e := by
-  have := congrArg (contractLeft (tangent q s)) k
-  rw [contract_mul, map_zero, sub_eq_zero] at this
-  simp [mem_wall, h, ← this, tangent_coord, foot, eq_sub_iff_add_eq, NeZero.ne m]
 
 theorem isContraction (M) : IsContraction M (balanced q e) (con <| evalAt ·) where
   mono := balanced_mono

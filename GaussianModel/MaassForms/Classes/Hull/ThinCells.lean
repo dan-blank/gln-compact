@@ -30,12 +30,6 @@ section
 variable (m : T ∈ V.frames i) (w : 0 < T.width) (p : 0 < a i)
 include m w p
 
-theorem tendsto_hilbertOn_cell (h : i ∈ s) (n : V.const N) (x : V.field A) (o : On T.sitesᶜ N) (o' : On T.sitesᶜ A) :
-    Tendsto (fun α : Profile _ => V.hilbertOn s (N ⊓ T.K 0) (A ⊔ T.K (α.about (V.pt i))) a / (T.unit * α.mass)) (thin _)
-      (𝓝 (V.hilbertOn s N A (a + Pi.single i T.width))) :=
-  tendsto_of_near _ h T.unit_pos (add_pos p w) (fun _ _ _ => hilbertOn_le_prod n x) fun _ q => (thin_transport m w h p q).mono fun _ ⟨_, f, t⟩ =>
-    f.hilbertOn_eq n x o o' ▸ t N _ n o (by inside) le_sup_right
-
 theorem tendsto_hullOn_cell (h : i ∈ s) (n : V.const N) (l : 0 ≤ Λ) (o : On T.sitesᶜ N) (o' : On T.sitesᶜ A) :
     Tendsto (fun α : Profile _ => V.hullOn s (N ⊓ T.K 0) (A ⊔ T.K (α.about (V.pt i))) a Λ / (T.unit * α.mass)) (thin _)
       (𝓝 (V.hullOn s N A (a + Pi.single i T.width) Λ)) := by
@@ -130,17 +124,5 @@ end Hull
 
 variable (m : T ∈ V.frames i) (w : 0 < T.width) (p : 0 < a i) [Fintype ι]
 include m w p
-
-theorem tendsto_hilbert_cell (x : X.Over V.const V.field) :
-    Tendsto (fun α => V.hilbert (X * V.cell i T α) a) (thin _) (𝓝 (V.hilbert X (a + Pi.single i T.width))) := by
-  obtain ⟨N, A, o, o', rfl⟩ := exists_off X T
-  obtain ⟨n, x, -⟩ := Sys.over_sys.1 x
-  rw [hilbert_sys n x]
-  refine ((tendsto_hilbertOn_cell m w p (Finset.mem_univ i) n x o o').div_const _).congr' ?_
-  filter_upwards [(exists_fills m w).choose_spec.2.2] with α ⟨_, _, f⟩
-  rw [cell, sys_mul o o' (by apart) (by apart), hilbert_sys (by inside) (by inside), excess_inf_sup_of_on_compl₂ o o' (by apart) (by apart), f.excess_kernel_about_eq]; ring
-
-theorem tendsto_hull_cell (x : X.Over V.const V.field) (l : 0 ≤ Λ) :
-    Tendsto (fun α => V.hull (X * V.cell i T α) a Λ) (thin _) (𝓝 (V.hull X (a + Pi.single i T.width) Λ)) := (isKernel m w).tendsto_hull p x l
 
 end Maass.Product

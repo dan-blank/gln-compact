@@ -189,9 +189,6 @@ theorem mul (h : Y.Small D f) (k : Y.Small E g) : Y.Small (D + E) (f * g) := fun
 theorem add (h : Y.Small D f) (k : Y.Small D g) : Y.Small D (f + g) := fun _ p => by
   filter_upwards [h _ (half_pos p), k _ (half_pos p), (Maass.Scale.Poly.const 2).le_exp (half_pos p)] with i h k l using (h.add k l).cast
 
-theorem number {z : τ → ℂ} (h : ∀ c > e, ∀ᶠ i in τ.𝒰, ‖z i‖ ≤ exp (c * τ.N i)) : Y.Small (.const e) fun i => algebraMap ℂ A (z i) :=
-  fun ε p => (h (e + ε) (by simpa)).mono fun _ l => (Sec.number l).cast
-
 theorem uniform {s : τ → Set A} (h : ∀ f : τ → A, (∀ᶠ i in τ.𝒰, f i ∈ s i) → Y.Small D f) {ε} (p : 0 < ε) :
     ∀ᶠ i in τ.𝒰, ∀ f ∈ s i, Y.Sec (τ.N i • (D + .const ε)) f := by
   by_contra n

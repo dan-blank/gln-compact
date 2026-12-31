@@ -62,10 +62,6 @@ theorem lintegral_pz_comm (h : IsProper (V.space y) V.t N ψ) (k : IsProper (V.s
   simpa only [update_eq_const_of_subsingleton] using!
     Variety.reciprocity (n := fun _ => N) (ψ := fun _ => ψ) (fun j _ => onVariety T h j) (onVariety T h ()) (onVariety T k ())
 
-theorem exists_pos_ae_pz_le_t (h : IsProper (V.space y) V.t N ψ) : ∃ δ > (0 : ℝ≥0), ∀ᵐ p ∂pz T V y ψ, δ ≤ V.t p := by
-  obtain ⟨δ, p, l⟩ := h.exists_le
-  exact ⟨δ, p, by simpa using Variety.ae_le_depth (n := fun _ => N) (i := ()) (c := δ) (onVariety T h) (by simpa using l)⟩
-
 theorem lintegral_const_add (a : ℝ≥0∞) : ∫⁻ p, a + u p ∂μ = a * μ univ + ∫⁻ p, u p ∂μ := by simp [lintegral_add_left]
 
 theorem Rises.pz (r : Rises (V.space y) f ψ) (h : ∀ k, IsProper (V.space y) V.t N (f k)) (k : IsProper (V.space y) V.t N ψ) (p : IsPot (V.space y) u) :

@@ -20,11 +20,6 @@ theorem inverse_mem_swapHull {a : R} (h : a ∈ swapHull c A) : Ring.inverse a �
 
 theorem scalar_mem_swapHull {a : R} (h : ∀ g : 𝔖, g • a = a) : a ∈ swapHull c A := fun _ _ => by rw [h]; exact (Apart.of_fixed h).comm.symm
 
-theorem isClosed_swapHull (c : k →ᵣ E) (A : Set E) : IsClosed (swapHull c A : Set E) := by
-  change IsClosed {a | ∀ p ∈ swapsOf c A, c p.2 * a = p.1 • a * c p.2}
-  simp only [ofPred_forall]
-  exact isClosed_biInter fun _ _ => isClosed_eq (by fun_prop) (by fun_prop)
-
 namespace IsGeneric
 
 theorem of_hull (h : IsGeneric c A γ) (l : B ⊆ swapHull c A) : IsGeneric c B γ :=

@@ -148,12 +148,6 @@ theorem covol_pos : 0 < (covol Λ).toReal := ENNReal.toReal_pos (covol_ne_zero �
 theorem lintegral_fold {f : G → ℝ≥0∞} (h : Measurable f) : covol Λ * ∫⁻ x, fold Λ f x = ∫⁻ g, f g := by
   simp [← lintegral_quotient Λ h, quotientMeasure_eq_smul]
 
-theorem ae_quotient {P : G ⧸ Λ → Prop} (m : Measurable P) : (∀ᵐ x, P x) ↔ ∀ᵐ g : G, P g := by
-  classical
-  have k : Measurable fun g : G => if P g then (0 : ℝ≥0∞) else 1 := .ite (m.comp QuotientGroup.measurable_coe).setOf measurable_const measurable_const
-  simpa [covol_ne_zero, lintegral_eq_zero_iff k, lintegral_eq_zero_iff (measurable_fold Λ k), EventuallyEq, show ∀ x, fold Λ (fun g : G =>
-    if P g then (0 : ℝ≥0∞) else 1) x = 0 ↔ P x from fun x => by simp [fold, -Subtype.forall]] using congrArg (· = 0) (lintegral_fold Λ k)
-
 theorem integral_fold {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f : G → E} (h : Integrable f) :
     Integrable (fold Λ f) ∧ (covol Λ).toReal • ∫ x, fold Λ f x = ∫ g, f g := by
   obtain ⟨t, d⟩ := exists_transversal Λ

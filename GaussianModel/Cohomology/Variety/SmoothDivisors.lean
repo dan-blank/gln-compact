@@ -100,10 +100,5 @@ theorem notMem_of_pureDim (p : X.PureDim 0) (x : X.Point) : f.val ∉ x.ideal :=
   have ⟨y, l, m⟩ := x.exists_isMin_le
   Point.eq_of_dim_le l (by simp [p y m]) ▸ h.notMem m
 
-theorem pureDim_pred (p : X.PureDim d) : (X.cut (.span {f.val})).PureDim (d - 1) := by
-  cases d with
-  | succ d => exact h.pureDim p
-  | zero => exact fun y => (h.notMem_of_pureDim p _ ((X.range_pt_cut _).le ⟨y, rfl⟩ (Ideal.mem_span_singleton_self _))).elim
-
 end Form.Transversal
 end RamanujanBound.Variety

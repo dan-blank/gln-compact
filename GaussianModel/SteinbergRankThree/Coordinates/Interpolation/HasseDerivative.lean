@@ -61,8 +61,6 @@ theorem mem_below : f ∈ below R d ↔ ∀ n, f.coeff n ≠ 0 → ∀ j, (n j :
 
 theorem below_mono : Monotone (below R) := fun _ _ l _ h => mem_below.2 fun n e j => (mem_below.1 h n e j).trans_le l
 
-theorem below_ceil (d : ℝ) : below R ⌈d⌉₊ = below R d := by ext; simp [mem_below, Nat.lt_ceil]
-
 theorem mem_below_of_degreeOf (h : ∀ j, f.degreeOf j < d) : f ∈ below R d :=
   mem_below.2 fun _ e j => lt_of_le_of_lt (Nat.cast_le.2 (monomial_le_degreeOf j (mem_support_iff.2 e))) (h j)
 

@@ -52,11 +52,4 @@ class Algebraic : Prop where
     (𝒟 : Design k) : HasSurface C z Λ c → 0 < c → (∀ i, Multiplies (Λ i)) → ∃ (b h : ℝ) (m : ℝ → Modulus (𝔾 ℓ)), (∀ t ≥ 0, m t = m 0) ∧
       ∀ t O A, (∀ x ∈ O, ∃ i, ∃ g : AdelicGLRationalDet ℓ, x = pt (cls g) (z i) ∧ A x = 𝒟.value (Λ i) (dilation ℓ t * g)) → HasSections C O A b (h * Real.exp t) (m t)
 
-class Nonconstant : Prop where
-  out {ℓ : ℕ} [Fact ℓ.Prime] {σ : Scale} {E : Type} [NontriviallyNormedField E] [IsUltrametricDist E] [CharZero E] {F : Quadratic ℓ E}
-    {k : Lin} [Tensor k] [Complete k] [IsRich k] {𝒜 : Adic σ E k} {m} {Z : InvariantVertexPoints ℓ} {C : Curve k (𝔾 ℓ) Z.Pt} {I : Type} {z : I → Z} {Λ c i}
-    {K : SubField k} : HasSurface C z Λ c → 0 < c → IsLine F 𝒜 m (Λ i) → Multiplies (Λ i) → K.Rich → Unstable (Λ i) K →
-    Tendsto (fun r => pt (real r) (z i)) (cocompact _) (far (𝔾 ℓ) Z.Pt) →
-      ∃ 𝒟 : Design k, 𝒟.In K ∧ ∀ Y, ¬Tendsto (fun r : SL(2, ℝ) => 𝒟.value (Λ i) (realGL r)) (cocompact _) (𝓝 Y)
-
 end Maass.Modular

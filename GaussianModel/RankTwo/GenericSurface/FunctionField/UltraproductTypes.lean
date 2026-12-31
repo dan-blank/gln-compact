@@ -29,11 +29,4 @@ theorem hasLim_eval (e : Expr k.toClass (fun p : Equiv.Perm Site × G => s p.2) 
   have := PartialFieldEmb.hasLim j e.const
   HasLim.natural₂ (j · e.K) _ Lin.Sub.relImage (by simp)
 
-theorem map_eval (σ : SitedFieldEmbedding Ω (FieldUltraproduct 𝒰 E)) (c : ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), k X → σ X = ulim 𝒰 (j · X)) (h : ∀ g, σ (A g) = ulim 𝒰 (B · g))
-    (e : Expr k.toClass (fun p : Equiv.Perm Site × G => s p.2) ι) :
-    σ (e.eval (.id _) (allCopies A)) = ulim 𝒰 fun i => e.eval (j i).toPHom (allCopies (B i)) := by
-  have := PartialFieldEmb.hasLim j e.const
-  refine .trans ?_ (ultralimit_natural₂ 𝒰 (j · e.K) _ Lin.Sub.relImage (by simp)).2.symm
-  simp [Expr.eval, c _ _ e.const, allCopies, h]
-
 end RankTwoForms.Generic

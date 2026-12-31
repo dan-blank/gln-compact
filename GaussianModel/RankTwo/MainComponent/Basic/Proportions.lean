@@ -57,9 +57,6 @@ def shareOn : ℝ := limUnder (𝒰 : Filter I) fun i => v.lenShare (vanish (N.l
 theorem share_eq : 𝓢.share 𝒰 N Y m = 𝓢.shareOn 𝒰 N Y 𝓢.w fun z => m (𝓢.plane z) := rfl
 theorem gaussShare_eq : 𝓢.gaussShare 𝒰 N Y k = 𝓢.shareOn 𝒰 N Y 𝓢.g fun _ => k := rfl
 
-theorem shareOn_congr (h : ∀ᶠ i in 𝒰, Y i = Z i) : 𝓢.shareOn 𝒰 N Y v f = 𝓢.shareOn 𝒰 N Z v f :=
-  congrArg Filter.lim (map_congr (h.mono fun _ h => by simp only [h]))
-
 theorem shareOn_of_le_twist (l : ∀ i, Y i ≤ twist s (N.lat i)) (h : ∀ z, f z ≤ s) : 𝓢.shareOn 𝒰 N Y v f = 0 := by
   simp only [shareOn, fun i => v.lenShare_eq_zero fun z => (l i).trans (twist_le_vanish (A := N.kernel i) (h z)), zero_div]
   exact tendsto_const_nhds.limUnder_eq
@@ -67,21 +64,12 @@ theorem shareOn_of_le_twist (l : ∀ i, Y i ≤ twist s (N.lat i)) (h : ∀ z, f
 theorem shareOn_twist (l : ∀ i, Y i ≲ N.lat i) (s : ℝ) : 𝓢.shareOn 𝒰 N (fun i => twist s (Y i)) v f = 𝓢.shareOn 𝒰 N Y v fun z => f z - s := by
   simp only [shareOn, fun i => v.lenShare_vanish_twist _ (N.kernel i) f s _ (l i)]
 
-theorem shareOn_max (l : Y ≤ N.lat) : (𝓢.shareOn 𝒰 N Y v fun z => max (f z) 0) = 𝓢.shareOn 𝒰 N Y v f := by
-  simp only [shareOn, fun i => v.lenShare_vanish_max (l i) (N.kernel i) f]
-
-theorem shareOn_sup_twist (h : ∀ z, f z ≤ s) : 𝓢.shareOn 𝒰 N (fun i => Y i ⊔ twist s (N.lat i)) v f = 𝓢.shareOn 𝒰 N Y v f := by
-  simp only [shareOn, fun i => v.lenShare_sup_of_le (fun z => twist_le_vanish (M := N.lat i) (A := N.kernel i) (h z)) (Y i)]
-
 theorem share_of_nonpos (l : Y ≤ N.lat) (h : m ≤ 0) : 𝓢.share 𝒰 N Y m = 0 := shareOn_of_le_twist (s := 0) (fun i => by simpa [twist_zero] using l i) fun _ => h _
 theorem gaussShare_of_nonpos (l : Y ≤ N.lat) (h : k ≤ 0) : 𝓢.gaussShare 𝒰 N Y k = 0 := shareOn_of_le_twist (s := 0) (fun i => by simpa [twist_zero] using l i) fun _ => h
 
 theorem share_twist (l : Y ≤ N.lat) (s : ℝ) : 𝓢.share 𝒰 N (fun i => twist s (Y i)) m = 𝓢.share 𝒰 N Y (m - s) := shareOn_twist (fun i => (l i).within) s
 theorem gaussShare_twist (l : Y ≤ N.lat) (s : ℝ) : 𝓢.gaussShare 𝒰 N (fun i => twist s (Y i)) k = 𝓢.gaussShare 𝒰 N Y (k - s) :=
   shareOn_twist (fun i => (l i).within) s
-
-theorem share_sup_zero (l : Y ≤ N.lat) : 𝓢.share 𝒰 N Y (m ⊔ 0) = 𝓢.share 𝒰 N Y m := shareOn_max l
-theorem gaussShare_max_zero (l : Y ≤ N.lat) : 𝓢.gaussShare 𝒰 N Y (max k 0) = 𝓢.gaussShare 𝒰 N Y k := shareOn_max l
 
 theorem has_zero (l : Y ≤ N.lat) : 𝓢.Has 𝒰 N Y 0 0 := ⟨l, share_of_nonpos l le_rfl, gaussShare_of_nonpos l le_rfl⟩
 
@@ -131,12 +119,6 @@ theorem shareOn_le_iff (l : Y ≤ N.lat) (d : Bdd f := by fun_prop) : 𝓢.share
   exact ⟨fun h ε p => (e.tendsto_shareOn l v f).eventually_le_const (by linarith),
     fun h => le_of_forall_pos_le_add fun ε p => le_of_tendsto (e.tendsto_shareOn l v f) (h ε p)⟩
 
-theorem le_shareOn_iff (l : Y ≤ N.lat) (d : Bdd f := by fun_prop) : c ≤ 𝓢.shareOn 𝒰 N Y v f ↔
-    ∀ ε > 0, ∀ᶠ i in 𝒰, (c - ε) * 𝓢.w (N.familySample i).rank ≤ v.lenShare (vanish (N.lat i) (N.kernel i) f) (Y i) := by
-  simp only [← le_div_iff₀ (e.rank_pos _)]
-  exact ⟨fun h ε p => (e.tendsto_shareOn l v f).eventually_const_le (by linarith),
-    fun h => le_of_forall_sub_le fun ε p => ge_of_tendsto (e.tendsto_shareOn l v f) (h ε p)⟩
-
 theorem shareOn_nonneg (l : Y ≤ N.lat) (d : Bdd f := by fun_prop) : 0 ≤ 𝓢.shareOn 𝒰 N Y v f :=
   ge_of_tendsto' (e.tendsto_shareOn l v f) fun i => div_nonneg (v.lenShare_nonneg _ _ (N.withinAll i (l i) f)) (e.rank_pos i).le
 
@@ -181,9 +163,6 @@ theorem tendsto_share (l : Y ≤ N.lat) (m : Level) : Tendsto (fun i => 𝓢.w.l
 theorem share_le_iff (l : Y ≤ N.lat) : 𝓢.share 𝒰 N Y m ≤ c ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
     𝓢.w.lenShare (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) (Y i) ≤ (c + ε) * 𝓢.w (N.familySample i).rank := e.shareOn_le_iff l
 
-theorem le_share_iff (l : Y ≤ N.lat) : c ≤ 𝓢.share 𝒰 N Y m ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
-    (c - ε) * 𝓢.w (N.familySample i).rank ≤ 𝓢.w.lenShare (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) (Y i) := e.le_shareOn_iff l
-
 theorem share_eq_zero_iff (l : Y ≤ N.lat) : 𝓢.share 𝒰 N Y m = 0 ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
     𝓢.w.lenShare (vanish (N.lat i) (N.kernel i) fun z => m (𝓢.plane z)) (Y i) ≤ ε * 𝓢.w (N.familySample i).rank := e.shareOn_eq_zero_iff l
 
@@ -194,9 +173,6 @@ theorem share_lat (p : 0 ≤ m) : 𝓢.share 𝒰 N N.lat m = ∫ Λ, m Λ := by
 theorem share_mono (j : Y ≤ Z) (l : Z ≤ N.lat) (h : m ≤ m') : 𝓢.share 𝒰 N Y m ≤ 𝓢.share 𝒰 N Z m' := e.shareOn_mono j l fun _ => h _
 
 theorem share_le_integral (l : Y ≤ N.lat) (p : 0 ≤ m) : 𝓢.share 𝒰 N Y m ≤ ∫ Λ, m Λ := (e.share_mono l le_rfl le_rfl).trans (e.share_lat p).le
-
-theorem share_submodular (l : Y ≤ N.lat) (l' : Z ≤ N.lat) (m) : 𝓢.share 𝒰 N (Y ⊔ Z) m + 𝓢.share 𝒰 N (Y ⊓ Z) m ≤ 𝓢.share 𝒰 N Y m + 𝓢.share 𝒰 N Z m :=
-  e.shareOn_submodular l l'
 
 theorem share_sup_le (l : Y ≤ N.lat) (l' : Z ≤ N.lat) (m) : 𝓢.share 𝒰 N (Y ⊔ Z) m ≤ 𝓢.share 𝒰 N Y m + 𝓢.share 𝒰 N Z m := e.shareOn_sup_le l l'
 
@@ -212,9 +188,6 @@ theorem tendsto_gaussShare (l : Y ≤ N.lat) (k : ℝ) : Tendsto (fun i => 𝓢.
 theorem gaussShare_le_iff (l : Y ≤ N.lat) : 𝓢.gaussShare 𝒰 N Y k ≤ c ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
     𝓢.g.lenShare (vanish (N.lat i) (N.kernel i) fun _ => k) (Y i) ≤ (c + ε) * 𝓢.w (N.familySample i).rank := e.shareOn_le_iff l
 
-theorem le_gaussShare_iff (l : Y ≤ N.lat) : c ≤ 𝓢.gaussShare 𝒰 N Y k ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
-    (c - ε) * 𝓢.w (N.familySample i).rank ≤ 𝓢.g.lenShare (vanish (N.lat i) (N.kernel i) fun _ => k) (Y i) := e.le_shareOn_iff l
-
 theorem gaussShare_eq_zero_iff (l : Y ≤ N.lat) : 𝓢.gaussShare 𝒰 N Y k = 0 ↔ ∀ ε > 0, ∀ᶠ i in 𝒰,
     𝓢.g.lenShare (vanish (N.lat i) (N.kernel i) fun _ => k) (Y i) ≤ ε * 𝓢.w (N.familySample i).rank := e.shareOn_eq_zero_iff l
 
@@ -225,9 +198,6 @@ theorem gaussShare_lat (p : 0 ≤ k) : 𝓢.gaussShare 𝒰 N N.lat k = k := by 
 theorem gaussShare_mono (j : Y ≤ Z) (l : Z ≤ N.lat) (h : k ≤ k') : 𝓢.gaussShare 𝒰 N Y k ≤ 𝓢.gaussShare 𝒰 N Z k' := e.shareOn_mono j l fun _ => h
 
 theorem gaussShare_le_self (l : Y ≤ N.lat) (p : 0 ≤ k) : 𝓢.gaussShare 𝒰 N Y k ≤ k := (e.gaussShare_mono l le_rfl le_rfl).trans (e.gaussShare_lat p).le
-
-theorem gaussShare_submodular (l : Y ≤ N.lat) (l' : Z ≤ N.lat) (k) :
-    𝓢.gaussShare 𝒰 N (Y ⊔ Z) k + 𝓢.gaussShare 𝒰 N (Y ⊓ Z) k ≤ 𝓢.gaussShare 𝒰 N Y k + 𝓢.gaussShare 𝒰 N Z k := e.shareOn_submodular l l'
 
 theorem gaussShare_sup_le (l : Y ≤ N.lat) (l' : Z ≤ N.lat) (k) : 𝓢.gaussShare 𝒰 N (Y ⊔ Z) k ≤ 𝓢.gaussShare 𝒰 N Y k + 𝓢.gaussShare 𝒰 N Z k := e.shareOn_sup_le l l'
 

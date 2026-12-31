@@ -104,21 +104,4 @@ theorem exists_unit_powers_growth (pos : 0 < ε) : ∃ θ > 0, ∀ {K E : Type} 
       rw [(X.commute_unit ..).eq, sub_nsmul _ (Finset.mem_range_succ_iff.1 m)]; simp, ← Finset.mul_sum] at lead
   grw [lead, rank_mul_le_right, one_mul]
 
-theorem eventually_isNarrowPolytope (h : X.vol X.H < X.vol (X.H + seg φ)) (pos : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, ∀ p : ℕ, 0 < p → IsNarrowPolytope X ε ((n : ℝ)⁻¹ • (X.H + seg (p • φ))) (p • φ) := by
-  have H := X.polytope
-  filter_upwards [eventually_gt_atTop 0, (tendsto_natCast_atTop_atTop.atTop_mul_const (mul_pos pos (sub_pos.2 h))).eventually_ge_atTop (X.vol (X.H + seg φ))]
-    with n n0 big p p0
-  have scale {D} (p : IsPolytope D) := Ring.vol_smul X p (q := (n : ℚ)⁻¹) (by positivity)
-  push_cast at scale
-  refine ⟨by simpa using (H.add (Toric.isPolytope_seg (p • φ))).ratCast_smul (q := (n : ℚ)⁻¹) (by positivity),
-    ⟨(n : ℝ)⁻¹, by positivity, by gcongr; simpa using Toric.seg_nonneg _⟩, ?_⟩
-  rw [show (n : ℝ)⁻¹ • (X.H + seg (p • φ)) + seg (p • φ) = (n : ℝ)⁻¹ • (X.H + ((n + 1) * p) • seg φ) by rw [Toric.seg_nsmul]; match_scalars <;> field_simp; ring,
-    Toric.seg_nsmul, scale (by fun_prop), scale (by fun_prop), vol_nsmul_seg X H, vol_nsmul_seg X H, mul_left_comm]
-  gcongr _ * ?_
-  have p1 : (1 : ℝ) ≤ p := mod_cast p0
-  push_cast
-  nlinarith [mul_nonneg (sub_nonneg.2 p1) X.vol_pos.le, mul_pos pos X.vol_pos, mul_nonneg p.cast_nonneg (mul_pos pos (sub_pos.2 h)).le,
-    mul_le_mul_of_nonneg_left big p.cast_nonneg]
-
 end FormsAsCovers.Rate

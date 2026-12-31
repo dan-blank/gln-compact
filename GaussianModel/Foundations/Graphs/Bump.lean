@@ -130,9 +130,6 @@ theorem integrableOn_bump (ht : S.t₁ < t) (σ) : IntegrableOn (fun h => max (S
   exact (this.intervalIntegrable (a := 0) (b := H)).1.of_forall_sdiff_eq_zero measurableSet_Ioi fun a m =>
     max_eq_right (sub_nonpos.2 ((S.antitone_s σ (not_le.1 fun l => m.2 ⟨m.1, l⟩).le).trans (e σ)))
 
-theorem ofReal_bump (ht : S.t₁ < t) (σ) : .ofReal (S.bump t σ) = ∫⁻ h in Ioi 0, .ofReal (S.s σ h - t) := by
-  simp [bump, ofReal_integral_eq_lintegral_ofReal (S.integrableOn_bump ht σ) (.of_forall fun _ => le_max_right ..)]
-
 theorem continuous_bump (ht : S.t₁ < t) : Continuous (S.bump t) := by
   obtain ⟨H, -, e⟩ := S.exists_bound ht
   rw [show S.bump t = _ from funext fun σ => S.bump_eq_of_le (e σ)]
@@ -174,15 +171,6 @@ theorem isProfile_bump (ht : S.t₁ < t) : IsProfile (S.bump t) :=
 
 theorem integral_bump_pos (ht : S.t₁ < t) (l : t < S.γ) : 0 < ∫ σ, S.bump t σ :=
   (S.continuous_bump ht).integral_pos_of_hasCompactSupport_nonneg_nonzero (S.isProfile_bump ht).compact (S.bump_nonneg t) (S.bump_one_pos ht l).ne'
-
-theorem integral_q_pos (ht : S.t₁ < t) (l : t < S.γ) : 0 < ∫ σ, S.q t σ := by
-  rw [integral_pos_iff_support_of_nonneg (S.q_nonneg t) (S.isProfile_q ht).integrable, S.support_q ht]
-  exact (isOpen_lt continuous_const (S.continuous_s 0)).measure_pos _ ⟨1, by simpa⟩
-
-theorem integral_bump_le (ht : S.t₁ < t) : ∫ σ, S.bump t σ ≤ S.C₀ := by
-  rw [← ENNReal.ofReal_le_ofReal_iff S.C₀_pos.le, ofReal_integral_eq_lintegral_ofReal (S.isProfile_bump ht).integrable (.of_forall (S.bump_nonneg t))]
-  simp only [S.ofReal_bump ht]
-  exact le_trans (by gcongr) S.lintegral_le
 
 theorem exists_bump {V : Set Z} (hV : V ∈ 𝓝 1) : ∃ t, S.t₁ < t ∧ t < S.γ ∧ tsupport (S.bump t) ⊆ V :=
   let ⟨t, ht, l, h⟩ := S.exists_level hV; ⟨t, ht, l, S.tsupport_bump ht ▸ (S.tsupport_q_subset ht).trans h⟩

@@ -30,10 +30,6 @@ theorem relates_perm (σ : Equiv.Perm I) (h : ∀ x, γ.1 x ∘ σ = x) : Relate
   have h x i : γ.1 x (σ i) = x i := congrFun (h x) i
   exact σ.forall_congr (by simp [h])
 
-theorem exists_gate_comp_perm_eq (σ : Equiv.Perm I) {T : Finset I} (h : ∀ i ∉ T, σ i = i) : ∃ γ : Gate I A, ∀ x, γ.1 x ∘ σ = x :=
-  ⟨⟨σ.arrowCongr (.refl _), T, T.finite_toSet, fun x i m => congrArg x (σ.symm_apply_eq.2 (h i m).symm),
-    fun e i m => e (by_contra fun n => n (by rwa [← h _ n, Equiv.apply_symm_apply]))⟩, fun x => by ext; simp⟩
-
 theorem commute_gates (h : GateOn S γ.1) (h' : GateOn T γ'.1) (d : Disjoint S T) : Commute γ γ' := by
   have k {S T} {γ δ : Equiv.Perm (I → A)} (h : GateOn S γ) (h' : GateOn T δ) (d : Disjoint S T) x i (m : i ∈ S) : γ (δ x) i = δ (γ x) i :=
     (h.reads (fun _ m => h'.writes x _ (d.notMem_of_mem_left m)) m).trans (h'.writes _ _ (d.notMem_of_mem_left m)).symm

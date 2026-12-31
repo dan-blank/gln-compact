@@ -77,9 +77,6 @@ theorem inert_of_mem (h : matL δ ∈ inertSet ℓ) : Inert δ := by
 end Special
 open Special
 
-theorem exists_isOpen_inert : ∃ O : Set (M3 ℚ_[ℓ]), IsOpen O ∧ 1 ∈ closure {m ∈ O | m.det = 1} ∧ ∀ δ, matL δ ∈ O → Inert δ :=
-  ⟨_, isOpen_inertSet, one_mem_closure, fun _ => inert_of_mem⟩
-
 theorem Inert.conj (h : Inert δ) (γ : Dˣ) : Inert (γ * δ * γ⁻¹.1) := by
   refine ⟨fun m => h.1 ?_, fun a c => ?_⟩
   · obtain ⟨a, e⟩ := Algebra.mem_bot.1 m

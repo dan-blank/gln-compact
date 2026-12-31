@@ -9,8 +9,6 @@ variable {N : Type} [TracialVonNeumannAlgebra N] {x y z : N} {α : Type*} {l : F
 theorem tr_def (x : N) : tr x = (τ x).re := rfl
 theorem tr_comm (x y : N) : tr (x * y) = tr (y * x) := congrArg Complex.re (τ_comm x y)
 theorem τ_cycle (x y z : N) : τ (x * y * z) = τ (z * x * y) := by rw [τ_comm, mul_assoc]
-theorem tr_cycle (x y z : N) : tr (x * y * z) = tr (z * x * y) := congrArg Complex.re (τ_cycle x y z)
-
 theorem τ_nonneg (h : 0 ≤ x) : 0 ≤ τ x := by
   obtain ⟨y, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 h
   by_cases e : y = 0
@@ -34,8 +32,6 @@ theorem eq_zero_of_tr (h : 0 ≤ x) (e : tr x ≤ 0) : x = 0 := by
   by_cases k : y = 0
   · simp [k]
   · exact absurd (τ_pos k).1 e.not_gt
-
-theorem eq_of_le_of_tr (h : x ≤ y) (e : tr y ≤ tr x) : x = y := (sub_eq_zero.1 (eq_zero_of_tr (sub_nonneg.2 h) (by simpa))).symm
 
 theorem τ_mul_nonneg (h : 0 ≤ x) (k : 0 ≤ y) : 0 ≤ τ (x * y) := by
   obtain ⟨z, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 h
@@ -106,7 +102,6 @@ theorem nrm_sub_rev (x y : N) : ‖x - y‖₂ = ‖y - x‖₂ := by rw [← nr
 theorem nrm_add_le (x y : N) : ‖x + y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_add_le]
 theorem nrm_sub_le (x y : N) : ‖x - y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_sub_le]
 theorem nrm_triangle (x y z : N) : ‖x - z‖₂ ≤ ‖x - y‖₂ + ‖y - z‖₂ := by simpa using nrm_add_le (x - y) (y - z)
-theorem nrm_sum_le (s : Finset α) (x : α → N) : ‖∑ a ∈ s, x a‖₂ ≤ ∑ a ∈ s, ‖x a‖₂ := by simp [← norm_toL2, norm_sum_le]
 @[fun_prop] theorem continuous_nrm : Continuous (tracialL2Norm : N → ℝ) := by unfold tracialL2Norm; fun_prop
 
 theorem toL2_injective : Function.Injective (toL2 : N → L2 N) := fun x y h => by simpa [dist_toL2, sub_eq_zero] using dist_eq_zero.2 h
@@ -144,20 +139,8 @@ def rmul : N →L[ℂ] L2 N →L[ℂ] L2 N := (exists_extend₂ _ nrm_flip_le).c
 
 @[simp] theorem lmul_toL2 (x y : N) : lmul x (toL2 y) = toL2 (x * y) := (exists_extend₂ (.mul ℂ N) nrm_mul_le).choose_spec.1 x y
 @[simp] theorem rmul_toL2 (x y : N) : rmul x (toL2 y) = toL2 (y * x) := (exists_extend₂ _ nrm_flip_le).choose_spec.1 x y
-theorem norm_lmul_le (x : N) (v) : ‖lmul x v‖ ≤ ‖x‖ * ‖v‖ := (exists_extend₂ (.mul ℂ N) nrm_mul_le).choose_spec.2 x v
-theorem norm_rmul_le (x : N) (v) : ‖rmul x v‖ ≤ ‖x‖ * ‖v‖ := (exists_extend₂ _ nrm_flip_le).choose_spec.2 x v
 @[simp] theorem lmul_one : lmul (1 : N) = 1 := by ext; simp
 @[simp] theorem rmul_one : rmul (1 : N) = 1 := by ext; simp
-theorem lmul_mul (x y : N) : lmul (x * y) = lmul x * lmul y := by ext; simp [mul_assoc]
-theorem rmul_mul (x y : N) : rmul (x * y) = rmul y * rmul x := by ext; simp [mul_assoc]
-
-theorem lmul_rmul (x y : N) (v : L2 N) : lmul x (rmul y v) = rmul y (lmul x v) :=
-  v.induction (isClosed_eq (by fun_prop) (by fun_prop)) (by simp [mul_assoc])
-
-theorem inner_lmul (x : N) (v w : L2 N) : ⟪v, lmul x w⟫_ℂ = ⟪lmul (star x) v, w⟫_ℂ :=
-  denseRange_toL2.induction_on₂ (p := fun v w => ⟪v, lmul x w⟫_ℂ = ⟪lmul (star x) v, w⟫_ℂ) (isClosed_eq (by fun_prop) (by fun_prop))
-    (by simp [inner_toL2, mul_assoc]) v w
-
 theorem inner_rmul (x : N) (v w : L2 N) : ⟪v, rmul x w⟫_ℂ = ⟪rmul (star x) v, w⟫_ℂ :=
   denseRange_toL2.induction_on₂ (p := fun v w => ⟪v, rmul x w⟫_ℂ = ⟪rmul (star x) v, w⟫_ℂ) (isClosed_eq (by fun_prop) (by fun_prop))
     (fun a b => by simp [inner_toL2, ← mul_assoc, τ_cycle _ b x]) v w

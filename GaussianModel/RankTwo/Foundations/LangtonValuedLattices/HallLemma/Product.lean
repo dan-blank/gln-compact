@@ -88,14 +88,6 @@ theorem lenShare_smul_vanish_le (u : Z ≲ N) (v : Y ≲ M) (m s : P → ℝ) (b
 
 variable [HasLim A]
 
-theorem smul_deep_le (i : Z ≤ w.deep N A' s) (M : K.Mod ι) (m : P → ℝ) (b : N ≲ ball 0 := by within) (b' : M ≲ ball 0 := by within) (o : Lies S M := by sites)
-    (n : Lies Sᶜ N := by sites) (z : Lies Sᶜ Z := by sites) (d : Bdd m := by fun_prop) (d' : Bdd s := by fun_prop) :
-    Z • w.deep M A m ≤ w.deep (N • M) (fun z => A z ⊔ (A' z).pow ι) fun z => m z + s z := by
-  obtain ⟨i, e⟩ := w.le_deep_iff.1 i
-  have y := w.lies_deep o a m; have j := w.deep_le M A m
-  exact w.le_lenKer (smul_le_smul_of_apart i j) ((w.lenShare_smul_vanish_le a a' i.within j.within m s).trans
-    (add_nonpos (w.mul_eq_zero e (fun _ => len_nonneg ..) _ (bdd_len ..) (.exc ..)) (w.mul_eq_zero (w.lenShare_lenKer ..) (fun _ => len_nonneg ..) _ (bdd_len ..) (.exc ..))))
-
 theorem mul_lenHull_le_smul (y Λ : ℝ) (i : Y ≤ M) (u : Z ≲ N) (m s : P → ℝ) (b : N ≲ ball 0 := by within) (b' : M ≲ ball 0 := by within) (o : Lies S M := by sites)
     (o' : Lies S Y := by sites) (n : Lies Sᶜ N := by sites) (z : Lies Sᶜ Z := by sites) (d : Bdd m := by fun_prop) (d' : Bdd s := by fun_prop)
     (l : 0 ≤ Λ := by positivity) (p : 0 ≤ y := by positivity) : y * w.lenHull Λ Y (vanish M A m) ≤
@@ -117,15 +109,6 @@ theorem mul_lenHull_le_smul (y Λ : ℝ) (i : Y ≤ M) (u : Z ≲ N) (m s : P �
   rw [span_twist, twist_twist] at h
   have := mul_le_mul (le_posPart (y - exc (span N) (A' z))) (len_mono_left j _ ((WithinAll.vanish (A := A) d i.within).within z)) (len_nonneg ..) (posPart_nonneg _)
   dsimp only [vanish, C] at this ⊢; linarith
-
-theorem mul_len_deep_le (i : Y ≤ M) (j : Z ≤ N) (r : (w fun z => (y - exc (span N) (A' z))⁺) = 0)
-    (e : (w fun z => len (twist (s z) N) (Z ⊔ vanish N A' (fun z => m z + s z) z)) = 0) (b : N ≲ ball 0 := by within) (b' : M ≲ ball 0 := by within)
-    (o : Lies S M := by sites) (o' : Lies S Y := by sites) (n : Lies Sᶜ N := by sites) (z : Lies Sᶜ Z := by sites) (d : Bdd m := by fun_prop)
-    (d' : Bdd s := by fun_prop) (p : 0 ≤ y := by positivity) :
-    y * len Y (w.deep M A m) ≤ len (Z • Y) (w.deep (N • M) (fun z => A z ⊔ (A' z).pow ι) fun z => m z + s z) := by
-  refine le_of_tendsto ((w.tendsto_lenHull i _).const_mul y) ((eventually_ge_atTop 0).mono fun Λ l => (w.mul_lenHull_le_smul a a' y Λ i j.within m s).trans ?_)
-  exact add_le_of_le_of_nonpos (w.lenHull_le_len_lenKer Λ (smul_le_smul_of_apart j i) _) (mul_nonpos_of_nonneg_of_nonpos l (add_nonpos
-    (w.mul_eq_zero r (fun _ => posPart_nonneg _) _ (by fun_prop) (bdd_len ..)) (w.mul_eq_zero e (fun _ => len_nonneg ..) _ (bdd_len_twist ..) (.exc ..))))
 
 theorem mul_hullAt_le_of_le (y θ Λ : ℝ) (u : Z ≲ N) (M : K.Mod ι) (b : N ≲ ball 0 := by within) (b' : M ≲ ball 0 := by within) (o : Lies S M := by sites)
     (n : Lies Sᶜ N := by sites) (z : Lies Sᶜ Z := by sites) (t : 0 < θ := by positivity) (l : 0 ≤ Λ := by positivity) (p : 0 ≤ y := by positivity) :

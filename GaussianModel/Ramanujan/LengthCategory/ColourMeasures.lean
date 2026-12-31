@@ -58,15 +58,10 @@ end
 variable {C : Type*} [Category C] [Abelian C] [SemiLength C] {X : C} {e : 𝔅 → (X ⟶ X)} (h : SetRules e)
 include h
 
-theorem rank_top : rank (e ⊤) = len X := by rw [h.top, rank_id]
-theorem rank_mono (l : A ≤ B) : rank (e A) ≤ rank (e B) := h.of_le l ▸ rank_comp_le_right ..
 theorem rank_compl (B : 𝔅) : rank (e Bᶜ) = len X - rank (e B) := by rw [h.compl, rank_id_sub (h.idem B)]
 
 theorem rank_sup (d : Disjoint A B) : rank (e (A ⊔ B)) = rank (e A) + rank (e B) := by
   rw [h.sup d, rank_add_of_orthogonal (e A) (e B) (h.idem A) (h.disjoint d) (h.disjoint d) (h.idem B)]
-
-theorem rank_sum {s : Finset ι} {B : ι → 𝔅} (d : (s : Set ι).PairwiseDisjoint B) : rank (e (s.sup B)) = ∑ i ∈ s, rank (e (B i)) :=
-  map_sup_of_additive (m := fun B => rank (e B)) h.rank_sup d
 
 theorem rank_sub (A B : 𝔅) : rank (e A - e B) ≤ rank (e (A ∆ B)) := by
   rw [symmDiff_def, h.rank_sup disjoint_sdiff_sdiff]
@@ -92,8 +87,6 @@ theorem mass_sup (d : Disjoint A B) : 𝒞.mass (A ⊔ B) = 𝒞.mass A + 𝒞.m
 theorem mass_sup_le (A B : 𝒞) : 𝒞.mass (A ⊔ B) ≤ 𝒞.mass A + 𝒞.mass B := by
   rw [← sup_sdiff_self, mass_sup disjoint_sdiff_self_right]; gcongr; exact sdiff_le
 
-theorem mass_compl (B : 𝒞) : 𝒞.mass Bᶜ = 1 - 𝒞.mass B := by rw [eq_sub_iff_add_eq, ← mass_sup disjoint_compl_left, compl_sup_eq_top, mass_top]
-
 theorem mass_sum {ι : Type*} {s : Finset ι} {B : ι → 𝒞} (d : (s : Set ι).PairwiseDisjoint B) : 𝒞.mass (s.sup B) = ∑ i ∈ s, 𝒞.mass (B i) :=
   map_sup_of_additive mass_sup d
 
@@ -107,7 +100,6 @@ def orderIso : 𝒞 ≃o 𝒞 := ⟨MulAction.toPerm γ, Set.smul_set_subset_smu
 @[simp] theorem smul_bot : γ • (⊥ : 𝒞) = ⊥ := (𝒞.orderIso γ).map_bot
 theorem smul_inf (A B : 𝒞) : γ • (A ⊓ B) = γ • A ⊓ γ • B := (𝒞.orderIso γ).map_inf A B
 theorem smul_sup (A B : 𝒞) : γ • (A ⊔ B) = γ • A ⊔ γ • B := (𝒞.orderIso γ).map_sup A B
-theorem smul_compl (B : 𝒞) : γ • Bᶜ = (γ • B)ᶜ := Subtype.ext Set.smul_set_compl
 @[simp] theorem disjoint_smul : Disjoint (γ • A) (γ • B) ↔ Disjoint A B := disjoint_map_orderIso_iff (𝒞.orderIso γ)
 
 end Colours

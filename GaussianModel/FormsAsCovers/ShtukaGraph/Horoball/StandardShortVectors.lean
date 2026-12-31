@@ -78,13 +78,6 @@ theorem commute_of (e : ∀ a, (T * B.mat ℝ - B.mat ℝ * T) *ᵥ Pi.single a 
 
 end IsNear
 
-theorem Modular.commute (A : Modular B c) (h : IsNear B g.1) (s : Stays (move c g)) : Commute g.1 (B.mat ℝ) := IsNear.commute_of fun a => by
-  obtain ⟨r, t⟩ := stays_move.1 s
-  have m (v) : g.1 *ᵥ int v ∈ Horoball.ball c r := t.eq.ge (mem_lat.2 ⟨v, rfl⟩)
-  obtain ⟨v, e⟩ := mem_lat.1 (t.eq.le (sub_mem (m (B.mat ℤ *ᵥ Pi.single a 1)) (A.ball t.atomic (m (Pi.single a 1)))))
-  rw [← Blocks.mat_int, int_single, mulVec_mulVec, mulVec_mulVec, ← sub_mulVec] at e
-  exact e ▸ h.tiny (e ▸ h.comm a)
-
 variable (B i) in
 structure Short (R : ℝ) (c : Chain n) (T : Matrix (Fin n) (Fin n) ℝ) (s : ℝ) : Prop extends Modular B c where
   atomic : c.Atomic s

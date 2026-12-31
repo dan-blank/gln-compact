@@ -82,19 +82,6 @@ theorem copies {E : Type} [Fintype E] {P : Class L} {N : L.Sub Unit} {A : E → 
 namespace Conditions
 variable {F : Conditions α} {μ : (α → ℝ) → ℝ} {δ s : ℝ} {N : L.Sub Unit} {A : α → L.Sub Unit}
 
-theorem Weighs.le_rk (w : F.Weighs μ) (N K : L.Sub Unit) (A : α → L.Sub Unit) :
-    Fintype.card F.U * (rk (N ⊓ K) - μ fun a => exc K (A a)) ≤ rk (F.solutions N A) := by
-  let g : Mat F.U (F.E × Unit) := (Mat.pull Prod.fst).comp F.row
-  have a : ((N ⊓ K).pow F.U).map g ≤ Lin.Sub.pi fun _ => K := map_le_iff.2 fun x m => mem_pi.2 fun e => by
-    simpa [g] using app_mem F.row (N := K) (fun u => (mem_pow.1 m u).2) e
-  have b : exc (Lin.Sub.pi fun _ => K) (Lin.Sub.pi fun e => A (F.colour e)) = ∑ e, exc K (A (F.colour e)) := by
-    simp only [excess_eq_rank_sub_rank_inf₂, sum_sub_distrib, ← rk_pi]; congr 2; ext; simp [forall_and]
-  have c := excess_mono₃ a (le_refl (Lin.Sub.pi fun e => A (F.colour e)))
-  rw [b, w fun a => exc K (A a), ← excess_comap_integerMatrix, excess_eq_rank_sub_rank_inf₂, rk_pow, Nat.card_eq_fintype_card] at c
-  have : (N ⊓ K).pow F.U ⊓ (Lin.Sub.pi fun e => A (F.colour e)).comap g ≤ F.solutions N A :=
-    inf_le_inf_right _ fun x m => mem_pow.2 fun u => (mem_pow.1 m u).1
-  linarith [rk_mono this]
-
 def Bound (μ : (α → ℝ) → ℝ) (P : Class L) (N : L.Sub Unit) (A : α → L.Sub Unit) (s : ℝ) : Prop :=
   P N ∧ (∀ a, P (A a)) ∧ ∀ K, P K → K ≤ N → rk K - μ (fun a => exc K (A a)) ≤ s
 

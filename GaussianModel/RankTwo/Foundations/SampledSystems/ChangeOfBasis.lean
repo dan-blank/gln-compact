@@ -128,8 +128,6 @@ theorem rank_eq : X.rank = Y.rank := by obtain ⟨N, N', A, R, _, h, rfl, rfl⟩
 theorem hull_eq (l : 0 ≤ Λ := by positivity) : X.hull w Λ = Y.hull w Λ := by
   obtain ⟨N, N', A, R, _, h, rfl, rfl⟩ := h; simp [l, w.hull_relImage h A (by simp) l]
 
-theorem deficit_eq (l : 0 ≤ Λ := by positivity) : X.deficit w Λ = Y.deficit w Λ := by rw [deficit, h.rank_eq, h.hull_eq w, deficit]
-
 protected theorem map (σ : SitedFieldEmbedding K K') : (X.map σ.toPoint).Iso (Y.map σ.toPoint) := by
   obtain ⟨N, N', A, R, _, h, rfl, rfl⟩ := h
   simpa using iso_sampled_relImage (show GraphIso (σ R) ⊥ (σ N) ⊥ (σ N') by simpa using h.hom σ.toHom) fun z => σ (A z)

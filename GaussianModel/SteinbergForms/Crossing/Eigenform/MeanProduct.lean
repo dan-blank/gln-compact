@@ -10,8 +10,6 @@ variable [Datum] {p : ℕ} [Fact p.Prime] {P : SplitPrime D p} {a : Place F → 
 
 def corr (φ : (Full D)ˣ → ℂ) (h h' : (Full D)ˣ) : ℂ := ∫ x, conj (φ (x.1 * h)) * φ (x.1 * h') ∂prob (NormOneGroup.of (B := D) FullAdeleRing)
 
-theorem conj_correlation_swap : conj (corr φ h h') = corr φ h' h := by simp only [corr, ← integral_conj, map_mul, Complex.conj_conj, mul_comm]
-
 namespace IsForm
 variable (f : IsForm a φ)
 include f

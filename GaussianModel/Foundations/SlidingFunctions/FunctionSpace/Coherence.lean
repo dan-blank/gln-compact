@@ -15,8 +15,6 @@ namespace Tower
 
 def atLevel (N n : ℕ) : ℝ := limUnder atTop fun ξ => ∫ z in unitBand Z ξ, ‖T.narrow c N n A 0 z‖ ^ 2
 
-theorem coh_eq_limUnder : T.coh c N A = limUnder atTop (T.atLevel c A N) := rfl
-
 theorem marked_marks (p : 0 < N) (l : N + M.slack ≤ n) : Marked (A.marks c N n T.galois) :=
   let ⟨_, _, h⟩ := A.exists_isMarking c p l (map_continuous T.galois); h.marked
 

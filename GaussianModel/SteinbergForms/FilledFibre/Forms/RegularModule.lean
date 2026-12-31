@@ -103,8 +103,6 @@ def comap (f : B.Hom A) : B.Action Y S := ⟨ρ.le, ρ.res.comp f.ring, ρ.unit,
 
 def eval : A.Sum →+* Y.Germ := AddMonoidAlgebra.liftNCRingHom ρ.res ρ.unit.toMonoidHom ρ.comm
 @[simp] theorem eval_single (D a) : ρ.eval (.single D a) = ρ.res a * ρ.unit D := AddMonoidAlgebra.liftNC_single ..
-theorem eval_comap (f : B.Hom A) : (ρ.comap f).eval = ρ.eval.comp f.sum := by ext <;> simp [comap]
-
 theorem eval_mem {w φ} (h : s ∈ A.form w φ) : ρ.eval s ∈ Y.sec S (.std n (w ·)) := by
   suffices ∀ q : ℚ, ρ.eval (q • s) ∈ Y.sec S (.std n (w ·)) by simpa using this 1
   induction h using Submodule.span_induction with
@@ -137,7 +135,6 @@ theorem exists_form (h : s ∈ A.scheme.nets.hom a b) :
   ⟨f, i, o, e, (congrArg _ e.symm).trans (Y.actGerm_coe ⟨i.1, o.mono ρ.le⟩)⟩
 
 theorem rep_one (a) : ρ.rep.act a a 1 = Y.act (hodge n a) (hodge n a) 1 := (congrArg _ (map_one ρ.eval)).trans (Y.actGerm_coe (.one le_rfl))
-theorem rep_comap (f : B.Hom A) (a b s) : (ρ.comap f).rep.act a b s = ρ.rep.act a b (f.sum s) := congr(Y.actGerm _ _ ($(ρ.eval_comap f) s))
 theorem integral (h : s ∈ A.scheme.nets.hom a b) : (ρ.rep.act a b s).act (ball 0) ≤ ball 0 := let ⟨_, i, o, _, e⟩ := ρ.exists_form h; e ▸ Y.act_le i (o.mono ρ.le)
 
 theorem stable : ρ.rep.Stable fun a => Y.frame (hodge n a) where
@@ -149,50 +146,6 @@ theorem stable : ρ.rep.Stable fun a => Y.frame (hodge n a) where
 theorem lattice : ρ.rep.Lattice (fun a => Y.frame (hodge n a)) fun a => lat (Y.frame (hodge n a)) :=
   ⟨ρ.stable, ⟨fun h m => ⟨(ρ.stable.map sub).mem h m.1, ρ.integral h ((mem_act _).2 ⟨_, m.2, rfl⟩)⟩, fun m => (ρ.stable.map sub).one m.1⟩, by simp, by simp⟩
 
-theorem homology_cut (θ) (a : Fin 2 → ℕ) (k : Fin 2) : (ρ.lattice.cut θ).mod.homology (fun j => a + Pi.single k j) (A.scheme.nets.x k) = 0 := by
-  let H (j : ℕ) := hodge n (a + Pi.single k j)
-  let e (I : Finset (Fin n)) : Poles n := ∑ i ∈ Iᶜ, Pi.single k (Pi.single i 1)
-  let W (I : Finset (Fin n)) := Divisor.powers (.coord k) (fun _ => 1) Iᶜ
-  have pos (I) : 0 ≤ W I := Divisor.powers_nonneg (fun _ => zero_le_one) _
-  have gap (I) : (e I).gap = H n - W I - H #I := by
-    rw [Poles.gap_apply, show (e I).div = W I by simp [e, W, Divisor.powers], sub_right_comm]
-    simp only [H, hodge, ← map_sub]; congr 2; funext j
-    by_cases h : j = k <;> simp [W, Divisor.powers, h, card_compl, Nat.cast_sub (card_finset_fin_le I)]
-  have m (I) := ρ.unit_mem (e I)
-  have m' (I) := ρ.unit_mem (-e I)
-  simp only [map_neg, gap] at m m'
-  choose u i o r using m
-  choose w j p t using m'
-  have inv (I) : Y.Inverse _ (u I) (w I) := ⟨i I, j I, Filter.Germ.coe_eq.1 (by simp [r, t, ← AddChar.map_add_eq_mul])⟩
-  have acts (I) : Y.Acts (H #I) (H n - W I) (u I) := ⟨(i I).1, (o I).mono ρ.le⟩
-  have one (I) : Y.Acts (H n - W I) (H n) 1 := .one (sub_le_self _ (pos I))
-  have acts' (I) : Y.Acts (H #I) (H n) (u I) := one_mul (u I) ▸ (one I).mul (acts I)
-  have deg (I) : Divisor.deg (H #I) = Divisor.deg (H n - W I) := (sub_eq_zero.1 (by rw [← map_sub, ← gap, Poles.deg_gap])).symm
-  have image (I) : (Y.act (H #I) (H n) (u I)).act (Y.gauss.lattice (H #I)) = Y.gauss.lattice (H n) ⊓ sub (Y.part (H n) (W I)) := by
-    rw [Y.gauss.lattice_inf_part (pos I) (sub_add_cancel ..), Y.height_powers, neg_zero, twist_zero,
-      ← (inv I).act_lattice Y.gauss (deg I) (acts I).2 ((p I).mono ρ.le), ← act_comp, ← (one I).act_mul (acts I), one_mul]
-  refine ρ.lattice.homology_of_cech (A.scheme.nets.isChain a k) (fun I => AddMonoidHom.mk' (Y.app (H #I) (H n) (u I)) (map_add _)) (fun I z m h => ?_) (fun I x m z => ?_) (fun ω m z => ?_) θ
-  · have a := congr(rk (span $(image I)))
-    rw [span_act, Hom.map_inf, Y.gauss.span_lattice, Y.gauss.span_lattice, span_sub, inf_eq_right.2 (Y.part_le _ (pos I)), Frames.part, ← (one I).image_frame,
-      Y.gauss.rk_image_one (sub_le_self _ (pos I)) le_rfl, Y.rk_frame, ← Divisor.volume_congr (deg I), ← Y.rk_frame] at a
-    have b : Y.frame (H #I) ⊓ (Y.act (H #I) (H n) (u I)).ker = ⊥ := by simpa [a] using (Y.act (H #I) (H n) (u I)).rk_exact (Y.frame (H #I))
-    rw [← sub_eq_bot, Hom.map_inf, ← preact_sub, Lax.map_bot] at b
-    exact Lin.Sub.mem_bot.1 (b.le ⟨m.1, (mem_preact _).2 (Lin.Sub.mem_bot.2 h)⟩)
-  · obtain ⟨f, i, o, s, q⟩ := ρ.exists_form ((A.scheme.nets.isChain a k).erase m)
-    have h : Y.Acts (H #(I.erase x)) (H #I) f := ⟨i.1, o.mono ρ.le⟩
-    have := Y.gauss.act_congr ((acts' I).mul h) (acts' (I.erase x)) <| Filter.Germ.coe_eq.1 <| by
-      rw [Filter.Germ.coe_mul, r, r, s]
-      simp [Lifting.Scheme.coord, e, ← AddChar.map_add_eq_mul, m, add_comm]
-    rw [q]; simp [Frames.app, ← this, (acts' I).act_mul h, H]
-  · obtain ⟨η, a, b⟩ := Y.graded.exists_cech (D := H n) (k := k) (e := fun _ => 1) (fun _ => rfl) (fun _ => zero_le_one) (by simp [H, hodge])
-      (fun I => (image I).le ((mem_act _).2 ⟨ω I, (Y.gauss_lattice _).ge (m I), rfl⟩)) z
-    choose y a s using fun I => (mem_act _).1 ((image I).ge (a I))
-    exact ⟨y, fun I => (Y.gauss_lattice _).le (a I), (congrArg cech (funext s)).trans b⟩
-
-theorem defect_cut (W θ) : A.scheme.nets.defect W (ρ.lattice.cut θ).mod = 0 := sum_eq_zero fun a _ => sum_eq_zero fun k _ => ρ.homology_cut θ a k
-
-theorem defect_stable (W) : A.scheme.nets.defect W ρ.stable.mod = 0 :=
-  tendsto_nhds_unique (ρ.lattice.tends.defect W) (tendsto_const_nhds.congr fun θ => by rw [ρ.defect_cut, zero_div])
 end Cox.Action
 
 end SteinbergForms.Filling

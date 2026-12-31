@@ -191,9 +191,4 @@ theorem surjective [AlgClosed R] : Surjective φ := let ⟨τ, e⟩ := h.exists_
 
 end OpHom.IsGalois
 
-theorem OpAction.Over.mem_of_conjugates [IsTopologicalGroup Δ] [CompactSpace Δ] [AlgClosed F] {ρ : OpAction Δ L} (h : ρ.Over φ) {S : Set L}
-    (s : IsOpSubfield S) {i : F →ₒ R} (c : i.SameConstants) (m : ∀ x, φ x ∈ S ↔ x ∈ range i) {x} (k : ∀ d, ρ d x ∈ S) : x ∈ range (φ.comp i) := by
-  obtain ⟨E, _, _, j, _, e, o, -, r⟩ := h.exists_core s c m
-  exact e ▸ o.isGalois.surjective.exists.1 ((r x).2 k)
-
 end GaussianFoundations.Laurent

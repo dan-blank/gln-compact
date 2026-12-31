@@ -55,12 +55,6 @@ theorem exists_chart (card : Fintype.card σ + 1 = frank n) (Z : Cycle n 𝕜 σ
   · simp only [chart, Pi.add_apply, Pi.smul_apply, add_smul (x _), smul_assoc, sum_add_distrib, ← smul_sum]; module
   · simp only [chart, smul_add, smul_sum, smul_smul, mul_div_cancel₀ _ ne, Fintype.sum_option]; module
 
-theorem general_count_lt (card : Fintype.card σ + 1 = frank n) (Z : Cycle n 𝕜 σ) (t) (p : 0 < ε) :
-    ∀ᶠ x in general σ, (Z.point x).count (matrices L) t < leastCount (matrices L) t Z.g + ε :=
-  let ⟨_, ne, h⟩ := exists_chart card Z (directions_count_lt (matrices L) t Z.g p)
-  h.mono fun x => lt_of_eq_of_lt (SameCounts.of_alike _ (fun w => by
-    simpa only [FarModel.scale_zero] using! Growth.alike_smul (W := matrices L) (g := Z.g) (α := chart Z.dir x) ne 0 w) t).symm
-
 theorem stages_side {P : ℝ → Prop} (h : ∀ᶠ X : ℕ in hyperfilter ℕ, P X) : ∀ᶠ S in stages L σ β γ C R, P S.X :=
   ((eventually_map.2 h).comap _).filter_mono (inf_le_left.trans inf_le_left)
 

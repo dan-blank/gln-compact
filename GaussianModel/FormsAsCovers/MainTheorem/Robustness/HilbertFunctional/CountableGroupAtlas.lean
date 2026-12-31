@@ -8,14 +8,6 @@ noncomputable section
 namespace FormsAsCovers.Summit
 open Grand Grand.Limit FormsAsCovers.Graph Filter NumberField
 
-theorem Counted.eventually_faster {P : Type} {d : ℕ} [Meets d P] {W : Counted P} {Φ : W.Atlas → Prop} (h : ∀ᶠ A in W.models, Φ A) :
-    ∀ᶠ A in W.models, ∀ {φ} (mono : StrictMono φ), Φ (A.reindexAtlas mono) := by
-  obtain ⟨S, sub, count, le⟩ := mem_countableGenerate_iff.1 h
-  refine mem_countableGenerate_iff.2 ⟨S, sub, count, fun A k φ mono => le fun s m => ?_⟩
-  specialize k s m
-  obtain ⟨D, rfl⟩ := sub m
-  exact ⟨fun _ ψ i => (k.units _ ψ i).imp fun n => (A.mono (mono.id_le n) ·), fun _ => k.first _, fun l => k.later (mono l)⟩
-
 namespace Total
 open GaussianFoundations (Lin World)
 open FormsAsCovers.Cover.Model
@@ -24,12 +16,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrin
   {𝓗 : Grand.Setting L (Graph.base n)} {S : Surface L n} (T : Total 𝓖 𝓗 S) (A : T.counted.Atlas) {φ : ℕ → ℕ} (mono : StrictMono φ) (g : Special n)
 
 def EventuallyMapsCharts : Prop := ∀ᶠ k in atTop, (T.symmetry g).Maps (A.piece k) ((A.reindexAtlas mono).piece k)
-
-theorem eventually_eventuallyMapsCharts {G : Set (Special n)} (count : G.Countable) : ∀ᶠ A in T.counted.models, ∃ φ, ∃ mono : StrictMono φ, ∀ g ∈ G, T.EventuallyMapsCharts A mono g := by
-  obtain ⟨g, sub⟩ := Set.countable_iff_exists_subset_range.1 count
-  refine (eventually_countable_forall.2 fun j => Counted.eventually_symmetric (W := T.counted) (T.symmetry (g j))).mono fun A h => ?_
-  obtain ⟨φ, mono, k⟩ := extraction_forall_of_eventually fun m => (Set.finite_Iic m).eventually_all.2 fun j _ => h j m
-  exact ⟨φ, mono, fun _ m => (sub m).elim fun j e => e ▸ (eventually_ge_atTop j).mono fun m => k m j⟩
 
 namespace EventuallyMapsCharts
 variable {T A mono g} (h : T.EventuallyMapsCharts A mono g)
@@ -50,8 +36,6 @@ theorem exists_hom : ∃ f : A.model.EventualHom (A.reindexAtlas mono).model (·
     (T.moves.bound g⁻¹).imp fun _ => .imp_right fun l p => (l p).2⟩, Eventually.mono h fun k m => (late k m).1, const⟩
 
 def hom : A.model.EventualHom (A.reindexAtlas mono).model (· ∘ (g⁻¹ • ·)) := h.exists_hom.choose
-
-theorem change_hom : ∀ᶠ k in atTop, h.hom.change k = (T.symmetry g).change := h.exists_hom.choose_spec.1
 
 theorem const_hom : ∀ k a, (h.hom.change k).j a = a := h.exists_hom.choose_spec.2
 

@@ -39,10 +39,6 @@ theorem length_eq (h : ProjAlong X p) (a : E) : length η X a = size η (p * a) 
 theorem length_nonneg : 0 ≤ length η X a := div_nonneg (by simp) P.out.le
 theorem size_nonneg (a : E) : 0 ≤ size η a := length_nonneg
 theorem length_le : length η X a ≤ exc (ran a) X := (div_le_iff₀' P.out).2 (lenQuot_le P.out.le ..)
-theorem length_le_length_add_exc (X Y) (a : E) : length η X a ≤ length η Y a + exc Y X := by
-  have := P.out
-  rw [length, length, div_add' _ _ _ this.ne', mul_comm]; gcongr; exact lenQuot_le_lenQuot_add_mul_exc this.le ..
-
 theorem size_mono (h : ∀ s, rks s a ≤ rks s b) : size η a ≤ size η b := by
   simp only [size_eq]; exact div_le_div_of_nonneg_right (integral_mono (integrableOn_rks a) (integrableOn_rks b) h) P.out.le
 theorem size_mul_le_left (h : 0 ≤ v b) (a : E) : size η (a * b) ≤ size η a := size_mono fun _ => rks_mul_int_le h ..

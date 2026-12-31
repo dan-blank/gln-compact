@@ -13,17 +13,6 @@ variable [Datum] {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ
 
 namespace Theta.Forms
 
-theorem onThinCells_all {ι : Type} [Finite ι] {Q : ι → ℝ → G → Hs → Set G → ℝ → Lam.Label K AffineLeaf Aff AffineTransversal → Prop} (h : ∀ k, OnThinCells (Q k)) :
-    OnThinCells fun s g z Z η L => ∀ k, Q k s g z Z η L := fun c ρ => by
-  choose V v η p B b h using fun k => h k c ρ
-  obtain ⟨e, q, l⟩ := (eventually_all.2 fun k => eventually_le_nhds (p k)).exists_gt
-  exact ⟨_, iInter_mem.2 v, e, q, _, isCompact_iUnion b, fun s ps g x z y Z i m η' j L w k =>
-    h k s ps g x z y Z (i.trans (Set.smul_set_mono (Set.iInter_subset V k))) m η' ⟨j.1, by grw [j.2, l k]⟩ L (Set.iUnion_subset_iff.1 w k)⟩
-
-theorem onThinCells_and {Q Q' : ℝ → G → Hs → Set G → ℝ → Lam.Label K AffineLeaf Aff AffineTransversal → Prop} (h : OnThinCells Q) (k : OnThinCells Q') :
-    OnThinCells fun s g z Z η L => Q s g z Z η L ∧ Q' s g z Z η L := fun c => by
-  simpa using onThinCells_all (Q := ![Q, Q']) (Fin.forall_fin_two.2 ⟨h, k⟩) c
-
 theorem eventually_excess_kernel_le_add {S : Surface K 𝔾 Lam.Point} {T ψ} (f : S.Fits T ψ) (X y) {ε : ℝ} (p : 0 < ε) :
     ∀ᶠ x in S.generic, exc X (T.K y ψ) ≤ exc X (T.K x ψ) + ε := by
   have t := S.tendsto_rk_inf (fun _ : Unit => f.toWide) (pi fun _ => X)

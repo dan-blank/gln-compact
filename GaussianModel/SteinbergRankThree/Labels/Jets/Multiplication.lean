@@ -130,11 +130,6 @@ theorem jetMul_const_mul (c : Cl) (a : IsFn 𝕜 f) : jetMul n z (fun y => c * f
   obtain ⟨_, b⟩ := Jet.exists_const P c
   simp [jetMul_mul b a]
 
-theorem jetMul_pow (a : IsFn 𝕜 f) (k : ℕ) : jetMul n z (fun y => f y ^ k) = jetMul n z f ^ k := by
-  induction k with
-  | zero => simp
-  | succ k h => simp only [pow_succ, jetMul_mul (a.pow k) a, h]
-
 theorem jetMul_sum {s : Finset α} {f : α → P → Cl} (h : ∀ a ∈ s, IsFn 𝕜 (f a)) : jetMul n z (fun y => ∑ a ∈ s, f a y) = ∑ a ∈ s, jetMul n z (f a) := by
   induction s using Finset.cons_induction with
   | empty => simp

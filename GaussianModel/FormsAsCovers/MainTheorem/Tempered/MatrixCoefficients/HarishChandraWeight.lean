@@ -122,30 +122,6 @@ theorem harish_moderate (o : 0 ≤ σ) : ∃ N, IsModerate N (harish (n := n) σ
     (times h g) (mul_one _).symm).trans (mul_le_mul_of_nonneg_right ?_ harish_nonneg)
   rw [pow_mul, ← mul_pow]; gcongr ?_ ^ _; linarith [one_le_pow₀ (n := n + 1) one]
 
-variable (n) in
-theorem exists_harish_cartan (o : 0 ≤ σ) : ∃ C > 0, ∀ a : ℕ → ℝ, (∀ i, 0 < a i) → Antitone a → ∀ U ∈ Matrix.unitaryGroup (Fin n) ℂ, ∀ V ∈ Matrix.unitaryGroup (Fin n) ℂ,
-    ∀ g, of g = U * Matrix.diagonal (fun i : Fin n => (a i : ℂ)) * V →
-      harish σ g ≤ C * shape σ n (∏ j ∈ range ·, a j) ∧ shape σ n (∏ j ∈ range ·, a j) ≤ C * harish σ g := by
-  obtain ⟨K, pK, eK⟩ : ∃ K > (0 : ℝ), K = (1 + n * 1) ^ (2 * n) * n.factorial := ⟨_, by positivity, rfl⟩
-  refine ⟨(K * K) ^ (2 * σ) * (K ^ 2) ^ n, by positivity, fun a pos anti U u V v g e => ?_⟩
-  have p i := prod_pos (s := range i) fun j _ => pos j
-  have b {U : Matrix (Fin n) (Fin n) ℂ} (u : U ∈ Matrix.unitaryGroup _ ℂ) := entry_norm_bound_of_unitary u
-  have key i (le : i ≤ n) : minors i g ≤ K * ∏ j ∈ range i, a j ∧ ∏ j ∈ range i, a j ≤ K * minors i g := by
-    obtain ⟨d, ed⟩ := (of (m := Fin n)).surjective (.diagonal fun i : Fin n => (a i : ℂ))
-    obtain ⟨lo, up⟩ := minors_diagonal pos anti le ed
-    rw [← ed] at e
-    refine ⟨by grw [minors_mul zero_le_one (b u) (b v) e le, up, eK, mul_assoc], lo.trans ((minors_mul (g := g) zero_le_one (b (Unitary.star_mem u)) (b (Unitary.star_mem v))
-      (by simp only [e, ← mul_assoc, u.1]; rw [mul_assoc, v.2]; simp) le).trans (mul_le_mul_of_nonneg_right ?_ minors_nonneg))⟩
-    exact eK ▸ le_mul_of_one_le_right (by positivity) (Nat.one_le_cast.2 n.factorial_pos)
-  exact ⟨shape_le o pK (fun i _ => p i) key, shape_le o pK (fun i l => pos_of_mul_pos_right ((p i).trans_le (key i l).2) pK.le) fun i l => (key i l).symm⟩
-
-theorem shape_eq (pos : ∀ i, 0 < m i) (one : m 0 = 1) : shape σ (k + 2) m =
-    ∏ i ∈ range (k + 1), m (i + 1) ^ (((if i = k / 2 then 2 * σ else 0) + if i = k - k / 2 then 2 * σ else 0) - 2) := by
-  simp only [rpow_sub (pos _), rpow_add (pos _), pow_ite, rpow_zero, prod_div_distrib, prod_mul_distrib, prod_ite_eq', rpow_two, mem_range_succ_iff,
-    k.div_le_self, k.sub_le, ite_true]
-  rw [shape, prod_range_succ', one, one_pow, mul_one, mul_rpow (pos _).le (pos _).le, show (k + 2) / 2 = k / 2 + 1 by omega,
-    show k + 2 - (k / 2 + 1) = k - k / 2 + 1 by omega]
-
 def boundedDeterminantSet (n : ℕ) (M : ℝ) : Set (Mat n) := {g | g ∈ invertibles n ∧ ‖(of g).det‖ ≤ M ∧ ‖(of g).det‖⁻¹ ≤ M}
 
 theorem exists_subset_slab_of_isCompact {S : Set (Mat n)} (c : IsCompact S) (sub : S ⊆ invertibles n) : ∃ M, S ⊆ boundedDeterminantSet n M :=
@@ -166,53 +142,5 @@ theorem exists_isCompact_forall_boundedDeterminantSet [NeZero n] (M : ℝ) : ∃
   refine ⟨⟨of (d (of g).det⁻¹) * of g, by rw [Matrix.det_mul, det, inv_mul_cancel₀ ne]⟩, ⟨_, mem ne a b, ?_⟩, _, mem (inv_ne_zero ne) (by simpa) (by simpa), rfl⟩
   change of (d _) * (of (d _) * of g) = of g
   simp only [← mul_assoc, od, Matrix.diagonal_mul_diagonal]; simp +contextual [ne]
-
-theorem exists_weight_le_mul_on_slab [NeZero n] {w w' : Mat n → ℝ} {N N'} (a : IsModerate N w) (b : IsModerate N' w') (p : 0 ≤ K) (le : ∀ γ : SL(n, ℂ), w (γ · ·) ≤ K * w' (γ · ·)) (M) :
-    ∃ C ≥ 0, ∀ g ∈ boundedDeterminantSet n M, w g ≤ C * w' g := by
-  obtain ⟨S, sub, c, split⟩ := exists_isCompact_forall_boundedDeterminantSet n M
-  obtain ⟨⟨A, pA, a⟩, B, pB, b⟩ := And.intro (a.compact c sub) (b.compact c sub)
-  refine ⟨A * K * B, by positivity, fun g m => ?_⟩
-  obtain ⟨γ, ⟨h, mh, e⟩, h', mh', e'⟩ := split g m
-  nth_rw 1 [← e]; grw [a h mh _ (γ.2.trans_ne one_ne_zero), le, ← e', b h' mh' g m.1]; linarith
-
-theorem Coef.exists_cartan (δ : SL(k + 1, ℂ)) : ∃ a : ℕ → ℝ, (∀ i, 0 < a i) ∧ Antitone a ∧ ∏ i ∈ range (k + 1), a i = 1 ∧
-    ∃ U ∈ Matrix.unitaryGroup _ ℂ, ∃ V ∈ Matrix.unitaryGroup _ ℂ, δ.1 = U * Matrix.diagonal (fun i : Fin (k + 1) => (a i : ℂ)) * V := by
-  obtain ⟨s, p, U, V, eq⟩ : ∃ s : Fin (k + 1) → ℝ, (∀ i, 0 ≤ s i) ∧ ∃ U V : Matrix.unitaryGroup (Fin (k + 1)) ℂ, U.1 * δ.1 * V.1 = .diagonal fun j => (s j : ℂ) :=
-    ⟨QuaternionForms.Text.Examples.singular δ.1, fun _ => Real.sqrt_nonneg _, QuaternionForms.Text.Examples.exists_singular _⟩
-  have one : ∏ i, s i = 1 := by
-    have this (U : Matrix.unitaryGroup (Fin (k + 1)) ℂ) : ‖U.1.det‖ = 1 := CStarRing.norm_of_mem_unitary (Matrix.det_of_mem_unitary U.2)
-    simpa [this, abs_of_nonneg (p _)] using congrArg (fun A : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ => ‖A.det‖) eq.symm
-  obtain ⟨σ, mono⟩ : ∃ σ : Equiv.Perm (Fin (k + 1)), Monotone ((-s) ∘ σ) := ⟨_, Tuple.monotone_sort _⟩
-  have same (i : Fin (k + 1)) : Fin.clamp i k = i := Fin.ext (min_eq_left i.is_le)
-  refine ⟨fun i => s (σ (.clamp i k)), fun _ => (p _).lt_of_ne' (prod_ne_zero_iff.1 (one.trans_ne one_ne_zero) _ (mem_univ _)),
-    fun _ _ l => neg_le_neg_iff.1 (mono (min_le_min_right k l)), by simp only [prod_range, same, Equiv.prod_comp σ s, one],
-    (star U.1).submatrix id σ, ?_, (star V.1).submatrix σ id, ?_, ?_⟩
-  · rw [Matrix.mem_unitaryGroup_iff]; simpa [Matrix.star_eq_conjTranspose] using U.2.1
-  · rw [Matrix.mem_unitaryGroup_iff']; simpa [Matrix.star_eq_conjTranspose] using V.2.2
-  simp only [same]
-  erw [← Matrix.submatrix_diagonal_equiv (fun j => (s j : ℂ)) σ, Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv, ← eq]
-  simp [mul_assoc, ← mul_assoc (star U.1) U.1]
-
-theorem exists_harish_sl (k : ℕ) (o : 0 ≤ σ) (half : σ ≤ 2⁻¹) : ∃ C ≥ 0, ∀ γ : SL(k + 2, ℂ), harish σ (γ · ·) ≤ C * 1 ∧ harish σ (γ · ·) ≤ C * Tail.xi (4 * σ) ((γ · ·), 0, 0) := by
-  let c i := (if i = k / 2 then 2 * σ else 0) + if i = k - k / 2 then 2 * σ else 0
-  have small i : 0 ≤ c i ∧ c i ≤ 2 := by dsimp only [c]; split_ifs <;> constructor <;> linarith
-  obtain ⟨⟨C, pC, le⟩, A, xi⟩ := And.intro (exists_harish_cartan (k + 2) o) (Tail.cartan_le_xi k c small)
-  rw [show ∑ i ∈ range (k + 1), c i = 4 * σ by simp [c, sum_add_distrib, k.div_le_self]; ring] at xi
-  refine ⟨C * max 1 A, by positivity, fun γ => ?_⟩
-  obtain ⟨a, pos, anti, prod, U, u, V, v, e⟩ := Coef.exists_cartan γ
-  replace le := (le a pos anti U u V v (γ · ·) e).1
-  rw [shape_eq (fun _ => prod_pos fun j _ => pos j) (by simp)] at le
-  constructor <;> rw [mul_assoc] <;> refine le.trans (mul_le_mul_of_nonneg_left ?_ pC.le)
-  · refine (prod_le_one₀ (fun _ _ => rpow_nonneg (prod_pos fun j _ => pos j).le _) fun i l => rpow_le_one_of_one_le_of_nonpos ?_ (sub_nonpos.2 (small i).2)).trans (by simp)
-    simpa [prod] using Tail.min_le_prod pos anti (i + 1).zero_le (Nat.succ_le_succ (mem_range_le l))
-  · exact (xi a pos anti prod U u V v ((γ · ·), 0, 0) e).trans (mul_le_mul_of_nonneg_right (le_max_right ..) (Tail.xi_nonneg ..))
-
-theorem harish_bounded (k : ℕ) (o : 0 ≤ σ) (half : σ ≤ 2⁻¹) (M) : ∃ C ≥ 0, ∀ g ∈ boundedDeterminantSet (k + 2) M, harish σ g ≤ C := by
-  obtain ⟨C, p, h⟩ := exists_harish_sl k o half
-  simpa using exists_weight_le_mul_on_slab (harish_moderate o).choose_spec Newton.isModerate_one p (h · |>.1) M
-
-theorem harish_le_xi (k : ℕ) (o : 0 ≤ σ) (half : σ ≤ 2⁻¹) (M) : ∃ C ≥ 0, ∀ g ∈ boundedDeterminantSet (k + 2) M, harish σ g ≤ C * Tail.xi (4 * σ) (g, 0, 0) :=
-  let ⟨_, p, h⟩ := exists_harish_sl k o half
-  exists_weight_le_mul_on_slab (harish_moderate o).choose_spec (Tail.xi_moderate (by positivity)).choose_spec p (h · |>.2) M
 
 end FormsAsCovers.Summit.Tempered

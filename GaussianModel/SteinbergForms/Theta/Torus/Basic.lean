@@ -39,8 +39,6 @@ theorem Basis.equiv (b : y.Basis τ w) (h : 0 < w) {R : Chart _} (f : IsFull W R
   let ⟨_, _, _, _, _, _, ⟨j⟩⟩ := HasAdic.out (W := W)
   .of_map j.toSitedFieldEmbedding (.trans (by rw [show b.ker = y.vanishingCombinations b.sec from rfl, b.monomials.map_config y j γ f]; exact b.adic_equiv h (j.full f) _) (y.map_family W γ j h).symm)
 
-theorem family_ker_property (w a) : Bdl ((y.family W γ w).ker a) := y.family_cases W (P := fun x => Bdl ((x γ).ker a)) w (fun b _ f => f.admissibleCommonKer_property_of_low (b.low a)) (Class.top _)
-
 theorem ker_of_nonpos (w a) (h : ν ≤ 0) : (y.family W γ w).ker (a, ν) = ⊤ :=
   y.family_cases W (P := fun x => (x γ).ker (a, ν) = ⊤) w (fun b _ f => (f.admissibleCommonKer_eq (Rat.castHom _) .zero (.of_forall fun i => (top_unique fun _ _ =>
     y.ideal_anti (mul_nonpos_of_nonpos_of_nonneg h (τ.N i).cast_nonneg) (y.pull_mem_above.1 (mem_above_zero y.weight_pos _))).trans (by simp))).trans (by simp [ker_zero_map])) rfl

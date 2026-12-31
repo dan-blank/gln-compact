@@ -103,8 +103,6 @@ theorem toTest_pull : ∀ a, toTest (pull f a) = (hom f).pull (toTest a) := mk_s
 
 theorem pull_cls (h : X.Bundle E) : pull f (cls E) = cls (f.pull E) := by simpa using pull_mk f (.X ⟨E, h⟩)
 
-theorem pull_line (g : X.G) : pull f (line g) = line (f.deg g) := (pull_cls f bundle_of_flat).trans (cls_iso (f.pullLine g))
-
 theorem pull_comp [(plain Y).Smooth] (g : Map W Y) (a : BundleGrothendieckRing X) : pull g (pull f a) = pull (f.comp g) a :=
   toTest_injective (by simp only [toTest_pull]; exact ((hom f).pull_comp _ (hom g)).symm)
 

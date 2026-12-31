@@ -29,24 +29,6 @@ structure Chain (φ : ℝ) (N Q : D) (Z : ℕ → D) : Prop where
   quot (y : ℕ) : ∃ H, IsExt (Z y) N H ∧ σ.above (φ - π / 2) (P.tw y H) ∧ σ.rk φ (P.tw y H) ≤ σ.rk φ (P.tw y Q)
   step {y z : ℕ} : y ≤ z → ∃ E, IsExt (Z y) (Z z) E ∧ σ.above (φ - π / 2) (P.tw y E) ∧ σ.below (φ - π / 2) (P.tw z E)
 
-theorem exists_chain (t : P.Gentle σ) (f : F ⟶ N) (p : N ⟶ X) (bF : σ.below φ F) (bN : σ.Between (φ - π / 6) φ N) :
-    ∃ Z, Chain σ P φ N (cone f) Z ∧ ∀ y : ℕ, ∃ C, IsExt (Z y) X C ∧
-      σ.mass (P.tw y C) ≤ low σ (φ - π / 2) (P.tw y (cone f)) + σ.mass (P.tw y (cone (f ≫ p))) := by
-  let s (y : ℕ) := σ.toSlicing.comap (P.T y)
-  choose Z i h using fun y => IsTri.cocone (toCone f ≫ (s y).hiπ (φ - π / 2) _)
-  choose u v k e _ using fun y => (tri_cone f).octahedral_cocone ((s y).isTri (φ - π / 2) _) (h y)
-  have cuts (y : ℕ) : σ.Cuts (φ - π / 2) (P.tw y ((s y).lo (φ - π / 2) (cone f))) (P.tw y (cone f)) (P.tw y ((s y).hi (φ - π / 2) (cone f))) :=
-    ⟨((s y).isExt ..).map _, (s y).below_lo .., (s y).above_hi ..⟩
-  refine ⟨Z, ⟨t, bN, fun y => ((k y).isExt.map _).below₂ (t.below_tw y bF) (cuts y).below.mono,
-    fun y => ⟨_, (h y).isExt, (cuts y).above, by simp [σ.rk_cuts (cuts y)]⟩, fun {y z} l => ?_⟩, fun y => ⟨_, ext_cone (i y ≫ p), ?_⟩⟩
-  · have a : (s y).above (φ - π / 2) ((s z).hi (φ - π / 2) (cone f)) := t.above_down (Int.ofNat_le.2 l) (cuts z).above
-    obtain ⟨E, _, w⟩ := IsTri.cocone (a.desc ((s z).hiπ _ _))
-    obtain ⟨_, _, x, -⟩ := (h y).octahedral_cocone w (s := i z) (by simpa using h z)
-    obtain ⟨_, _, x', -⟩ := ((s y).isTri ..).octahedral_cocone w (s := (s z).loι (φ - π / 2) _) (by simpa using (s z).isTri ..)
-    exact ⟨E, x.isExt, w.isExt.above₁ ((s y).above_hi ..) a, (x'.isExt.map _).below₃ (t.up (Int.ofNat_le.2 l) (cuts y).below) (cuts z).below⟩
-  · have x := (ext_comp (f := u y) (g := i y ≫ p) (h := f ≫ p) (by rw [reassoc_of% e y])).iso₁ (k y).coneIso
-    rw [low, σ.mass_iso (cuts y).loIso]; exact σ.isNorm.le₃ (x.map _)
-
 namespace Chain
 variable (h : Chain σ P φ N Q Z)
 include h
@@ -66,14 +48,6 @@ theorem concave (l : y ≤ z) : ρ y + (z - y) * ρ' z ≤ ρ z ∧ ρ z ≤ ρ 
   rw [σ.proj_sub_pi] at hi
   constructor <;> linarith [add (t.map (P.T y)), add (t.map (P.T z)), P.additive_tw add y (Z z), P.additive_tw add z (Z z),
     P.additive_tw add y (Z y), P.additive_tw add z (Z y)]
-
-theorem rise (y : ℕ) : ι y + ι' y ≤ ι (y + 1) := by
-  obtain ⟨E, t, a, b⟩ := h.step (y.le_add_right 1)
-  have add := σ.proj_additive (φ - π / 2)
-  have e := P.additive_tw add (y + 1 : ℕ) (Z y)
-  have e' := P.additive_tw add y (Z y)
-  rw [Nat.cast_add_one (R := ℝ)] at e
-  linarith [add (t.map (P.T (y + 1 : ℕ))), σ.proj_nonneg (θ := φ - π / 2) (E := P.tw (y + 1 : ℕ) E) ⟨((Turns.above h.gentle a).of_iso (P.add rfl E)).mono, b.mono⟩]
 
 theorem start : 0 ≤ ρ 0 ∧ 0 ≤ ι 0 := by
   obtain ⟨H, t, a, -⟩ := h.quot 0

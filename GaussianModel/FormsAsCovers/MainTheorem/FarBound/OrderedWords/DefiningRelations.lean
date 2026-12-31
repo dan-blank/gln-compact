@@ -167,31 +167,6 @@ theorem Link.error_le {R : Link G} (h : ∀ X v w, R.Holds X v w → X.X.act s v
 theorem Defines.of_mem (m : s ∈ polys S) : Defines 𝒜 ℬ S s := fun ε pos => ⟨_, Link.uses_graph m, fun l => by
   rw [bot_unique (Link.error_le (R := .graph s) (by simp)), show Link.push _ ⊤ = ⊤ by ext; simp]; simp [share_bot, excess, pos.le]⟩
 
-theorem Link.Uses.definesAt {R : Link G} (h : R.Uses S) (x : R.ι → FreeRing G) (y : R.κ → FreeRing G) (sub : ∀ i (X : Tuple G), X.X.im (s * R.p i - R.q i - ∑ k, y k * R.c k i) ≤ U X)
-    (small : ∀ l, share (𝒜 l) U ≤ ε ∧ share (ℬ l) U ≤ ε) (total : ∀ l, rank (𝒜 l) (1 - ∑ i, R.p i * x i) + ∑ k, rank (𝒜 l) (∑ i, R.c k i * x i) ≤ ε) : DefinesAt 𝒜 ℬ S s ε := by
-  have le : R.error s ≤ U := Link.error_le <| by
-    rintro X _ _ ⟨v, c, rfl, rfl⟩
-    have zero : ∑ i, ∑ k, X.X.act (y k) (X.X.act (R.c k i) (v i)) = 0 := by rw [Finset.sum_comm]; simp only [← map_sum, ← Tuple.row_apply, c, map_zero, Finset.sum_const_zero]
-    simpa [Tuple.row_apply, zero] using Submodule.sum_mem (U X) (t := .univ) fun i _ => sub i X ⟨v i, rfl⟩
-  refine ⟨R, h, fun l => ⟨(share_mono _ le).trans (small l).1, (share_mono _ le).trans (small l).2, le_trans ?_ (total l)⟩⟩
-  have ker (a) : excess (𝒜 l) ⊤ (Formula.comap ⊥ a) ≤ rank (𝒜 l) a := by
-    have := excess_push (𝒜 l) (graph a).flip (·.X.im a) ⊥
-    rwa [push_flip, push_flip, show Formula.comap (·.X.im a) a = ⊤ from top_unique fun _ v _ => ⟨v, rfl⟩, excess.eq_1 _ _ ⊥, sup_bot_eq, share_bot, sub_zero] at this
-  have meet (V W : Formula G) : excess (𝒜 l) ⊤ (V ⊓ W) ≤ excess (𝒜 l) ⊤ V + excess (𝒜 l) ⊤ W := by
-    linarith [top_inf_eq W ▸ excess_inf (𝒜 l) ⊤ V W, excess_trans (𝒜 l) ⊤ W (V ⊓ W)]
-  have all (t : Finset R.κ) : excess (𝒜 l) ⊤ (t.inf (fun k => Formula.comap ⊥ (∑ i, R.c k i * x i)) ⊓ Formula.comap ⊥ (1 - ∑ i, R.p i * x i)) ≤
-      rank (𝒜 l) (1 - ∑ i, R.p i * x i) + ∑ k ∈ t, rank (𝒜 l) (∑ i, R.c k i * x i) := by
-    induction t using Finset.cons_induction with
-    | empty => simpa using ker _
-    | cons k t _ h =>
-      rw [Finset.inf_cons, Finset.sum_cons, inf_assoc, add_left_comm]
-      exact (meet ..).trans (add_le_add (ker _) h)
-  refine le_trans ?_ (all .univ)
-  simp only [excess, top_sup_eq]
-  refine sub_le_sub_left (share_mono _ fun X v m => (mem_push (R := R.flip) (V := ⊤)).2 ⟨_, Submodule.mem_top, holds_flip.2 ⟨fun i => X.X.act (x i) v, fun k => ?_, ?_, rfl⟩⟩) _
-  · simpa [Tuple.row_apply, Formula.comap] using Finset.inf_le (f := fun k => Formula.comap ⊥ (∑ i, R.c k i * x i)) (Finset.mem_univ k) X m.1
-  · symm; simpa [Tuple.row_apply, Formula.comap, sub_eq_zero] using m.2
-
 theorem eventually_defines {T} (m : s ∈ polys T) : ∀ ε > 0, ∀ᶠ δ in 𝓝 0, ∀ ⦃𝒜 ℬ : L → _⦄, (∀ a ∈ T, DefinesAt 𝒜 ℬ S (.of a) δ) → DefinesAt 𝒜 ℬ S s ε := by
   suffices ∀ s, ∀ ε > 0, ∀ᶠ δ in 𝓝 0, ∀ ⦃𝒜 ℬ : L → _⦄, (∀ a ∈ T, DefinesAt 𝒜 ℬ S (.of a) δ) → DefinesAt 𝒜 ℬ S (FreeRing.map ((↑) : T → G) s) ε by
     obtain ⟨s, rfl⟩ := (Subring.closure_le (t := (FreeRing.map ((↑) : T → G)).range)).2 (Set.image_subset_iff.2 fun a m => ⟨.of ⟨a, m⟩, FreeRing.map_of ..⟩) m

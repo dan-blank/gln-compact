@@ -130,13 +130,6 @@ theorem exists_smear (cont : Continuous ψ) (compact : HasCompactSupport ψ) {N}
   simp only [← abs_mul, sub_add_sub_cancel, mul_sub, one_mul, inv_mul_cancel_left₀ total.ne'] at b
   exact ⟨f, _, fun g z => level g (within z), fin.smul I⁻¹, b.trans (by linarith)⟩
 
-theorem exists_isFinite (h : Integrable e) {ε : ℝ} (p : 0 < ε) : ∃ e', IsFinite e' ∧ ∫ u, |e' u - e u| ≤ ε := by
-  obtain ⟨ψ, compact, near, cont, int⟩ := h.exists_hasCompactSupport_integral_sub_le (half_pos p)
-  obtain ⟨f, c, -, fin, b⟩ := exists_smear cont compact one_ne_zero (half_pos p)
-  have d := integral_abs_add_le (fin.1.sub' int) (int.sub' h)
-  simp only [sub_add_sub_cancel, abs_sub_comm (ψ _)] at d
-  exact ⟨_, fin, d.trans ((add_le_add b near).trans_eq (add_halves ε))⟩
-
 theorem exists_isFinite_symm (cont : Continuous ψ) (compact : HasCompactSupport ψ) (symm : ∀ u, ψ u⁻¹ = ψ u) {N} (ne : N ≠ 0)
     (level : ∀ u, ∀ g ∈ NormOneGroup.level _ _ N, ψ (u * G.toGc g) = ψ u) {ε : ℝ} (p : 0 < ε) : ∃ e, IsFinite e ∧ (∀ u, e u⁻¹ = e u) ∧ ∫ u, |e u - ψ u| ≤ ε ∧
       (∀ u, (∀ a b, ψ (G.toGc (G.real a) * u * G.toGc (G.real b)) = 0) → e u = 0) ∧

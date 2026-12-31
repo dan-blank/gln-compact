@@ -83,8 +83,6 @@ theorem limitBoundedOperator_mul (h : Limited 𝒰 a := by fun_prop) (k : Limite
 theorem limitBoundedOperator_sub (h : Limited 𝒰 a := by fun_prop) (k : Limited 𝒰 b := by fun_prop) : limitBoundedOperator V (fun i => a i - b i) = limitBoundedOperator V a - limitBoundedOperator V b := by
   rw [eq_sub_iff_add_eq, ← limitBoundedOperator_add V]; simp
 
-theorem limitBoundedOperator_neg (h : Limited 𝒰 a := by fun_prop) : limitBoundedOperator V (fun i => -a i) = -limitBoundedOperator V a := by simpa using limitBoundedOperator_sub V (.const 0) h
-
 theorem limitBoundedOperator_sum {α : Type*} (s : Finset α) {a : α → I → Bop K} (h : ∀ j ∈ s, Limited 𝒰 (a j) := by intros; fun_prop) :
     limitBoundedOperator V (fun i => ∑ j ∈ s, a j i) = ∑ j ∈ s, limitBoundedOperator V (a j) :=
   Tends.limitBoundedOperator_eq (by simpa only [map_sum] using Tends.sum s fun j m => (h j m).tends V) (.sum s h)
@@ -103,9 +101,6 @@ theorem norm_limitBoundedOperator_le (l : ∀ᶠ i in 𝒰, ‖a i‖ ≤ r) : �
   by_cases h : Limited 𝒰 a
   · exact Bop.norm_le_of_forall p fun t k => (h.tends V).act_le v.1 (l.mono fun _ l => by rw [mul_one]; exact Bop.norm_le_iff.1 (l.trans k.le))
   · simpa [limitBoundedOperator_of_not V h]
-
-theorem norm_limitBoundedOperator_le_of_tendsto {f : I → ℝ} (t : Tendsto f 𝒰 (𝓝 r)) (l : ∀ᶠ i in 𝒰, ‖a i‖ ≤ f i) : ‖limitBoundedOperator V a‖ ≤ r :=
-  le_of_forall_gt_imp_ge_of_dense fun _ p => norm_limitBoundedOperator_le V (by filter_upwards [l, t.eventually_le_const p] with _ using le_trans)
 
 theorem tendsto_len_limitBoundedOperator (s : ℝ) (h : Limited 𝒰 a := by fun_prop) :
     Tendsto (fun i => len (a i).lattice (ball s)) 𝒰 (𝓝 (len (limitBoundedOperator V a).lattice (ball s))) := by

@@ -50,12 +50,6 @@ theorem LocalWeakLefschetz.free (w : X.O.LocalWeakLefschetz I) {ι : Type} [Fini
   let ⟨_, _, h⟩ := exists_isSum_free X d
   localWeakLefschetz_of_isSum h fun _ => w.twist _
 
-theorem LocalWeakLefschetz.exists_ideal (w : M.LocalWeakLefschetz I) (g : X.G) : ∃ J : Ideal X.A, X.Homog J ∧ Disjoint (X.zeros J) (X.zeros I) ∧
-    ∀ a ∈ J, ∀ F ∈ M.formalDeg I g, ∃ m, a • F = X.toFormal M I m := by
-  obtain ⟨J, l, h, -, d⟩ := exists_ideal_of_closed (isClosed_zeros I) (J := (X.toFormal M I).range.colon (M.formalDeg I g))
-    (by simpa [Submodule.mem_colon, eq_comm, -Subtype.forall] using w g)
-  exact ⟨J, h, d.symm, fun a ha F hF => (Submodule.mem_colon.1 (l ha) F hF).imp fun _ => Eq.symm⟩
-
 theorem LocalWeakLefschetz.of_isoOn {N : X.Mod} (w : M.LocalWeakLefschetz I) (f : M ⟶ N) (h : X.IsoOn (X.zeros I) f.hom) : N.LocalWeakLefschetz I := fun g x z =>
   (w g x z).imp fun _ ⟨hs, e⟩ => ⟨hs, h.mapFormal_bijective.2.forall.2 fun F hF =>
     (e F (h.formalEmbedding.mem_iff.1 hF)).elim fun m e => ⟨f m, by rw [← map_smul, e, mapFormal_toFormal]⟩⟩
@@ -97,15 +91,6 @@ theorem exists_formal_lift (g : X.G) (n : ℕ) : ∃ (n' : ℕ) (h : n ≤ n'), 
   · obtain ⟨v, hv, e⟩ := (w i).2.1 i le_rfl
     exact show (w i).1 ∈ V i from e ▸ mem _ hv
 
-variable (M) in
-theorem weakLef_of_zeros_eq_univ (h : X.zeros I = .univ) : M.LocalWeakLefschetz I := by
-  refine LocalWeakLefschetz.of_zeros_eq (I := ⊥) (fun g x _ => ?_) (by simp [h])
-  have := Coherent.finite_H (M := M.modIdeal (⊥ ^ 1)) .of_finite 0 g
-  refine (x.exists_denominator ((M.modIdeal (⊥ ^ 1)).cohomologyDegreePart 0 g) (X.toH _).range).imp fun s ⟨hs, e⟩ => ⟨hs, fun F hF => ?_⟩
-  refine ((Submodule.Quotient.mk_surjective _).exists.1 (e _ (hF 1) ((X.exists_approx F 1 x).imp fun _ ⟨a, _, b⟩ => ⟨a, _, b.symm⟩))).imp fun m e => ?_
-  refine sub_eq_zero.1 <| formal_eq_zero_of_near fun n y _ => (X.exists_approx _ (n + 1) y).imp fun t ⟨ht, m', a⟩ => ⟨ht, m', ?_, a.mono n.le_succ⟩
-  exact near_mono (by simp) ((a.mono (Nat.le_add_left 1 n)).near (sub_eq_zero.2 e.symm) y)
-
 theorem exists_eq_toFormal {F : X.formal M I} {g : X.G} (hF : F ∈ M.formalDeg I g) {s : X.Form} (h : ∀ n, ∃ m, X.Approx F n s.val m) :
     ∃ m, s.val • F = X.toFormal M I m := by
   choose m a using h
@@ -125,11 +110,6 @@ theorem LocalWeakLefschetz.finite (w : M.LocalWeakLefschetz I) (g : X.G) : Modul
   · exact (injective_iff_map_eq_zero φ).2 fun F h => formal_eq_zero fun x z => (c x z).elim fun i a => ⟨s i, a, congrFun h i⟩
   · rintro _ ⟨F, hF, rfl⟩ i -
     exact (exists_numerator hF (s i).mem (e i F hF)).imp fun _ e => ⟨e.1, e.2.symm⟩
-
-theorem LocalWeakLefschetz.exists_thickening (w : M.LocalWeakLefschetz I) (g : X.G) : ∃ n, ∀ F ∈ M.formalDeg I g, F.1 n = 0 → F = 0 :=
-  have := w.finite g
-  (Lefschetz₂.exists_stable (M.formalDeg I g) (fun n => (.proj n ∘ₗ (X.formal M I).subtype : _ →ₗ[X.A] _).ker.restrictScalars k)
-    fun i j l F (e : F.1 j = 0) => show F.1 i = 0 by rw [← F.2 i j l, e, map_zero]).imp fun _ e F hF h => Subtype.ext (funext (e F hF h))
 
 theorem LocalWeakLefschetz.of_injOn {N : X.Mod} (w : M.LocalWeakLefschetz I) (f : N ⟶ M) (h : X.InjOn (X.zeros I) f.hom) : N.LocalWeakLefschetz I := fun g x z => by
   obtain ⟨s, hs, e⟩ := w g x z
@@ -186,13 +166,6 @@ theorem WeakLefschetz₃.exists_jet (w : X.WeakLefschetz₃ I) (g : X.G) (z : x 
     ∃ n, ∀ F ∈ X.O.formalDeg I g, ∀ a ∉ x.ideal, ∀ m ∈ x.ideal ^ n, X.Approx F n a m → F = 0 := by
   simpa only [smul_eq_mul, Ideal.mul_top] using w.out.exists_jet Lefschetz₂.torsionFree_O g z
 
-theorem exists_formal_of_regular {t m : X.A} (ht : t ∉ X.torsion X.A) (h : ∀ x ∈ X.zeros I, m ∈ x.near (Ideal.span {t})) :
-    ∃! F : X.formal X.A I, t • F = X.toFormal _ I m := by
-  refine existsUnique_of_exists_of_unique ?_ fun _ _ a b => formal_cancel (M := X.O) Lefschetz₂.torsionFree_O ht (a.trans b.symm)
-  simpa only [mapFormal_smul, mapFormal_id, LinearMap.smul_apply, LinearMap.id_apply] using
-    (formalEmbedding_smul (M := X.O) Lefschetz₂.torsionFree_O ht).exists_preimage (G := X.toFormal _ I m) fun n x z =>
-      (h x z).imp fun s e => ⟨e.1, (Ideal.mem_span_singleton.1 e.2).imp fun c e => (approx_toFormal m n s.val).congr (by rw [e]; simp)⟩
-
 theorem weakLef_of_denominator (hZ : (X.zeros I).Nonempty)
     (h : ∀ g, ∃ t ∉ X.torsion X.A, ∀ F ∈ X.O.formalDeg I g, ∃ m, t • F = X.toFormal _ I m) : X.WeakLefschetz₃ I :=
   ⟨hZ, Mod.weakLef_of_denominator Lefschetz₂.torsionFree_O h⟩
@@ -216,10 +189,5 @@ theorem WeakLefschetz₃.coherent (w : X.WeakLefschetz₃ I) {M : X.Mod} (c : X.
   refine (w.out.free d).of_injOn u (.of_null (M.le_of_homog fun g m hg hm => ?_))
   obtain ⟨s, hs, e⟩ := (Mod.injOn_iff u).1 (e _ flat).1 _ rfl m hm
   exact h s (X.generic_ideal ▸ hs) g m hg e
-
-theorem WeakLefschetz₃.mod (w : X.WeakLefschetz₃ I) (M : X.Mod) [Module.Finite X.A M]
-    (h : ∀ a ∉ X.torsion X.A, ∀ m : M, a • m = 0 → m ∈ X.torsion M) : M.LocalWeakLefschetz I := w.coherent .of_finite fun _ hs _ m _ => h _ hs m
-
-theorem weakLef_of_zeros_eq_univ (h : X.zeros I = .univ) : X.WeakLefschetz₃ I := ⟨h ▸ Set.univ_nonempty, X.O.weakLef_of_zeros_eq_univ h⟩
 
 end RamanujanBound.Variety

@@ -388,9 +388,6 @@ theorem inner_eq_zero (x : CenteredFamily X Γ) (x' : CenteredFamily X Δ) (h : 
     ⟪x E, x' D⟫ = 0 :=
   h.independent.inner_eq_zero (x.dependsOnVar h.fst) (x'.dependsOnVar h.snd)
 
-theorem condProj_eq_zero {Z : SampleSpace → α} (x : CenteredFamily X Γ) (hE : Uniform E)
-    (h : Independent E Z) : condProj Z (x E) = 0 := h.condProj_eq_zero (x.dependsOnVar hE)
-
 theorem prod_add_prod : x.prod x' ∔ y.prod y' = (x ∔ y).prod (x' ∔ y') := by
   obtain ⟨E, D, h⟩ := exists_uniform_pair Γ Δ
   refine eq_of_apply_eq (pair E D) ?_

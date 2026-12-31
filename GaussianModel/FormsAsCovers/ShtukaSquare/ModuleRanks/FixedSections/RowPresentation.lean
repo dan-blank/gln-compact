@@ -124,54 +124,7 @@ end Fits
 
 variable (P) (h : N.Over 𝓡) (const : 𝓡.HasConsts)
 
-abbrev present : Presentation R Λ k := ⟨N.Row T, h.rowAct const T, P.deg, P.q, P.mem, fun r =>
-  (((N.top (T - P.deg' r)).map (.pi fun i => N.act (T - P.deg' r) T (P.coeff r i))).comap ((N.part T).subtype.compLeft _)).map ((mkQ _).compLeft _)⟩
-
 variable {P}
-
-theorem IsFixed.present {A ε} (f : P.IsFixed A ε) : (P.present T h const).IsFixed A 1 ε := fun r => by simpa using f r
-
-theorem Fits.present (f : P.Fits π 𝓡₀ 𝓡') (sub : P.coeffs ⊆ 𝓡.all) {ρ} (r : IsRank 𝓡₀ ρ) : ρ ((P.present T h const).sheaf π) = ρ (P.sheaf N π T) := by
-  let B t := (N.bot T ⊔ P.rels N π T t).comap (N.part T).subtype
-  let M : SubquotientModule₂ ℚ R Λ := ⟨N.part T, fun a b s => h.partAct const T (π a b (ev s)), ⊤, B⟩
-  have o := f.sheaf T h const sub
-  have rep := f.rep.comp (Graded.maps_hom (p := id) ev f.mem_ev)
-  have m : M.Over 𝓡₀ := ⟨rep.map (h.partAct const T), SubquotientModule₂.stable_top, fun _ _ _ m _ x => o.bot m _ x⟩
-  have val (t r) (c : consts R) (off : Lies (Set.range fun s => even (odd (even s)))ᶜ c.1) (ξ) :
-      ∑ i, N.act T T (π (t - P.deg r) t (od (P.q r i)) * c).1 (N.act (T - P.deg' r) T (P.coeff r i) ξ) =
-        N.act (T - P.deg' r) T (P.row π t r) (N.act (T - P.deg' r) (T - P.deg' r) c ξ) := by
-    have mem (i) := Graded.mul_mem' (const.mem (π (t - P.deg r) t (od (P.q r i))).2 T) (coeff_mem T sub r i)
-    rw [row, h.map_sum _ mem, LinearMap.sum_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [h.act_act (const.mem (_ * c).2 T) (coeff_mem T sub r i), h.act_act (mem i) (const.mem c.2 _), Subring.coe_mul,
-      (Apart.commute ⟨_, lies_coeff r i, by simpa only [← Set.range_comp] using! off⟩).symm.right_comm]
-  have rel (t) : (P.present T h const).relations π t = (B t).map (mkQ _) := by
-    refine le_antisymm (iSup_le fun r => iSup₂_le fun c off => ?_) (map_le_iff_le_comap.2 ?_)
-    · rintro _ ⟨_, ⟨w, ⟨ξ, x, e⟩, rfl⟩, rfl⟩
-      refine ⟨∑ i, h.partAct const T (π (t - P.deg r) t (od (P.q r i)) * c) (w i), mem_sup_right (mem_iSup_of_mem r ⟨_, h.top (const.mem c.2 _) ξ x, ?_⟩), ?_⟩
-      · rw [← val t r c off, map_sum]; exact Finset.sum_congr rfl fun i _ => congrArg (N.act T T _) (congrFun e i)
-      rw [map_sum, LinearMap.sum_apply]; rfl
-    have : P.rels N π T t ≤ (((P.present T h const).relations π t).comap (mkQ _)).map (N.part T).subtype := iSup_le fun r => by
-      rintro _ ⟨ξ, x, rfl⟩
-      let w i : N.part T := ⟨_, h.mem_part (coeff_mem T sub r i) x⟩
-      have off : Lies (Set.range fun s => even (odd (even s)))ᶜ (1 : consts R).1 := .of_fixed smul_one
-      refine ⟨∑ i, h.partAct const T (π (t - P.deg r) t (od (P.q r i)) * 1) (w i),
-        mem_iSup_of_mem r (mem_iSup_of_mem 1 (mem_iSup_of_mem off ⟨_, ⟨w, ⟨ξ, x, rfl⟩, rfl⟩, by rw [map_sum, LinearMap.sum_apply]; rfl⟩)), ?_⟩
-      rw [map_sum]; exact (val t r 1 off ξ).trans (h.act_one (row_mem T const sub t r) ξ)
-    intro ξ x
-    obtain ⟨b, i, _, j, e⟩ := mem_sup.1 x
-    obtain ⟨η, y, rfl⟩ := this j
-    exact mem_comap.2 (((Submodule.Quotient.eq ((N.bot T).comap (N.part T).subtype) (x := ξ) (y := η)).2
-      (show ξ.1 - η ∈ N.bot T from eq_sub_of_add_eq e ▸ i)).symm.subst (motive := (· ∈ (P.present T h const).relations π t)) y)
-  have o' : ((P.present T h const).sheaf π).Over 𝓡₀ := ⟨rep.map (h.rowAct const T), SubquotientModule₂.stable_top, fun a b s j ξ x => by
-    obtain ⟨ξ, y, rfl⟩ := (rel a).le x; exact (rel b).ge ⟨_, m.bot j ξ y, rfl⟩⟩
-  have eq {M' g} (a : M.IsHom M' 𝓡₀ g) (b : M.Onto M' g) (c : M.Into M' g) : ρ M' = ρ M := (r.onto a b).antisymm (r.iso a b c)
-  refine (eq (M' := (P.present T h const).sheaf π) (g := fun _ => mkQ _) ⟨m, o', fun _ => mem_sup_left trivial, fun _ x => (rel _).ge ⟨_, x, rfl⟩,
-    fun _ _ => (sub_self _).symm.subst (motive := (· ∈ _)) (zero_mem _)⟩ (fun t => by simp [M]) fun t ξ _ x => ?_).trans
-    (eq (M' := P.sheaf N π T) (g := fun _ => (N.part T).subtype) ⟨m, o, fun {_ ξ} _ => mem_sup_left (h.part_le ξ.2), fun _ => id,
-      fun _ _ => (sub_self _).symm.subst (motive := (· ∈ _)) (zero_mem _)⟩ (fun t => ?_) fun _ _ _ => id).symm
-  · exact (comap_map_eq_self (f := mkQ _) (p := B t) (by rw [ker_mkQ]; exact comap_mono le_sup_left)).le ((rel t).le x)
-  rintro _ ⟨ξ, x, rfl⟩; exact mem_sup_left ⟨⟨_, h.mem_part (const.mem (π ..).2 T) x⟩, trivial, rfl⟩
 
 end Stencil
 end FormsAsCovers.Blur.ModuleRanks

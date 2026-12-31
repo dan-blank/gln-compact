@@ -15,7 +15,6 @@ theorem shift_add (e f : ℝ) : shift A s (e + f) = shift A s e * shift A s f :=
 @[simp] theorem shift_mul_term (a : A) (γ : Gam s) (e f : ℝ) :
     shift A s e * term a γ f = term a γ (e + f) := by simp [shift]
 @[simp] theorem loc_one : (loc 1 1 : Gam s) = 1 := rfl
-theorem loc_inv (g h : Equiv.Perm (s → Bool)) : (loc g h)⁻¹ = loc g⁻¹ h⁻¹ := rfl
 @[simp] theorem swap_empty : swap (∅ : Finset s) = 1 := rfl
 
 theorem swap_mul (Z Z' : Finset s) : swap Z * swap Z' = swap (symmDiff Z Z') := by
@@ -157,14 +156,6 @@ theorem full_add {m : Matrix ι κ (Lam A s)} {m' : Matrix ι' κ' (Lam A s)} (h
   obtain ⟨a, ha, e⟩ := full_iff.1 h
   obtain ⟨a', ha', e'⟩ := full_iff.1 h'
   exact full_iff.2 ⟨fromBlocks a 0 0 a', by simp [ha, ha'], by simp [fromBlocks_multiply, e, e']⟩
-
-theorem full_sum [DecidableEq ι'] {m : ι' → Matrix ι κ (Lam A s)} (h : ∀ i, Full (m i)) :
-    Full (blockDiagonal m) := by
-  classical
-  choose a ha e using fun i => full_iff.1 (h i)
-  refine full_iff.2 ⟨blockDiagonal a, fun k i => ?_, ?_⟩
-  · rw [blockDiagonal_apply]; split_ifs <;> simp [ha]
-  · simp only [← blockDiagonal_mul, e]; exact blockDiagonal_one
 
 theorem full_mergeRow (Z : Finset s) (a : ℝ) : Full (mergeRow A Z a) :=
   ⟨.of fun b _ => if b then 0 else 1, by simp, by simp [Matrix.mul_apply, mergeRow], by simp⟩

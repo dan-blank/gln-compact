@@ -31,29 +31,6 @@ variable (R : Z.Row A) (h : D.Wide w)
 variable (E) in
 abbrev tree : NefGradedModule (weights I) (UnitBallSubring₆ K) := (R.sum h {∅}).modulo (R.sum h (E.image ({·})))
 
-theorem hasDim_tree {F : Rooted A} {ψ p} (r : F.Bears ψ p) (l : ∀ b, graphCostWidth * F.load p b < w b)
-    (s : ∀ b ≠ F.root, ∃ e ∈ E, D.parent e = F.up b ∧ D.child e = b ∧ D.ψ e = ψ b) : (R.tree E h).HasDim (2 + 2 * Fintype.card I) := by
-  let L := Label.pi _ R.apart
-  obtain ⟨a, c, -, e⟩ := (Rooted.exists_polynomial K).choose_spec L (h := fun b => F.depth b * ∑ b, |p b|) r (fun _ => by dsimp; positivity) (fun b n => by
-    grw [← Nat.succ_le_of_lt (F.depth_lt n), le_abs_self (p b), single_le_sum (fun b _ => abs_nonneg (p b)) (mem_univ b)]; simp [add_mul])
-    fun b n => let ⟨e, _, _, _, k⟩ := s b n; k ▸ D.isEdge e
-  obtain ⟨x, y, z, e⟩ : ∃ x y z : ℝ, ∀ k : ℕ, F.rank L ψ (R.widen w k) = x + y * k + z * k ^ 2 := by
-    let v b : ℝ := (2 * #{i | R.active i = b} : ℕ)
-    refine ⟨F.lead L ψ * ((∑ b, w b) ^ 2 + ∑ b, a b * w b + c), F.lead L ψ * (2 * (∑ b, w b) * ∑ b, v b + ∑ b, a b * v b),
-      F.lead L ψ * (∑ b, v b) ^ 2, fun k => ?_⟩
-    rw [show R.widen w k = fun b => w b + v b * k from funext fun _ => congrArg _ (Nat.cast_mul ..), e _ fun b => lt_add_of_lt_of_nonneg (l b) (by positivity)]
-    simp only [mul_add (a _), sum_add_distrib, ← mul_assoc (a _), ← sum_mul]; ring
-  intro _ _ _
-  refine R.hasDim_of_le h (𝔉 := E.image ({·})) (n := 2) (C := |x| + |y| + z)
-    ((eventually_ge_atTop 1).mono fun k o => le_trans (sub_le_sub ?_ ?_) ((e k).trans_le ?_))
-  · exact ENNReal.toReal_mono (L.dim_sections_ne_top _) (dim_mono (Finset.sup_le fun _ _ => inf_le_left))
-  · refine ENNReal.toReal_mono (ne_top_of_le_ne_top (L.dim_sections_ne_top _) (dim_mono (Finset.sup_le fun _ _ => inf_le_left))) (dim_mono (iSup₂_le fun b m => ?_))
-    obtain ⟨e, m, u⟩ := s b (F.mem_edges.1 m)
-    exact le_sup_of_le (mem_image_of_mem _ m) (by simp [Rooted.ideal, D.T_mono_eq, u, L])
-  · replace o : (1 : ℝ) ≤ k := mod_cast o
-    have : (k : ℝ) ≤ k ^ 2 := by nlinarith
-    nlinarith [le_abs_self x, le_abs_self y, abs_nonneg x, abs_nonneg y]
-
 variable (D E) in
 def shadow : Set (Tr I (I × Fin 2) × Pt I (I × Fin 2)) := (Map.pull R.active id).pt '' D.tube (I × Fin 2) E
 

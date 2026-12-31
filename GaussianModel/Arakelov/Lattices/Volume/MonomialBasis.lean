@@ -1,5 +1,5 @@
 import GaussianModel.Arakelov.Digits.AdmissibleFrames
-import GaussianModel.Arakelov.IntegralModels.SmoothGenericFibre
+import GaussianModel.Arakelov.IntegralModels.SegreEmbedding
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -50,26 +50,3 @@ theorem exists_monomial_basis {k : Type} [Field k] (X : Variety k) [Standard X] 
     (Subtype.ext (by simpa using! E.sum (E.vec_mem g q))) p, h⟩
 
 end Arakelov.Digit
-
-namespace Arakelov.Statement.Model
-open GaussianVarieties MvPolynomial
-variable {X : Factor} (𝒳 : Model X)
-
-theorem torsion_eq_bot : (𝒳.var Qbar).torsion (𝒳.var Qbar).A = ⊥ := bot_unique fun x h => by
-  obtain ⟨f, rfl⟩ := 𝒳.reduce_surjective Qbar x
-  rw [Submodule.mem_bot, reduce_eq_zero, 𝒳.mem_idealOver]
-  intro v m
-  choose j z using 𝒳.exists_ne m
-  have : 𝒳.reduce Qbar (∏ i, .X ⟨i, j i⟩) ∈ (𝒳.var Qbar).irr := Ideal.mem_map_of_mem _ (Ideal.prod_mem_prod fun i _ => Ideal.subset_span ⟨_, rfl, rfl⟩)
-  obtain ⟨n, e⟩ := h _ this
-  rw [smul_eq_mul, ← map_pow, ← map_mul, reduce_eq_zero, 𝒳.mem_idealOver] at e
-  simpa [Finset.prod_eq_zero_iff, z] using e v m
-
-theorem exists_monomials : ∃ F : Digit.Frame (𝒳.var Qbar) X.d, F.IsBasis ∧ ∀ (g : 𝒳.ι → ℤ) p, ∃ m, monomial m 1 ∈ 𝒳.forms ℤ g ∧ F.vec g p = 𝒳.reduce Qbar (monomial m 1) := by
-  let _ : Digit.Standard (𝒳.var Qbar) := inferInstanceAs (Digit.Standard ((𝒳.space Qbar).cut _))
-  have := 𝒳.isSmooth
-  have := Digit.Base.of_field (𝒳.var Qbar) 𝒳.pureDim 𝒳.torsion_eq_bot
-  obtain ⟨F, b, h⟩ := Digit.exists_monomial_basis (𝒳.var Qbar)
-  exact ⟨F, b, fun g p => have ⟨m, e⟩ := h g p; ⟨m.1, isWeightedHomogeneous_monomial _ _ _ m.2, e⟩⟩
-
-end Arakelov.Statement.Model

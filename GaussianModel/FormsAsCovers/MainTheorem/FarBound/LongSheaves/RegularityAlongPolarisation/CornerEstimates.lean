@@ -20,9 +20,6 @@ theorem onto_part (a : G Y Γ ≤ y) (b : G hi (Y ⊔ lo) ≤ e) : G (Γ ⊓ hi)
   worse (via (via_inf (via_le (le_refl Γ)) (via b (via_sup (via_both (via_le le_rfl) a) (via_le le_rfl))))
     (via_le (by rw [inf_comm, sup_inf_assoc_of_le _ inf_le_right, inf_comm lo]; exact sup_le_sup_right inf_le_left _)))
 
-theorem near_block (a : G Y (Γ ⊓ hi) ≤ y) (b : G hi (Y ⊔ lo) ≤ e) : Wide.Near G (e + y) Y (Y ⊓ (Γ ⊓ lo)) (Γ ⊓ hi) (Γ ⊓ lo) :=
-  ⟨worse a le_add_self, worse (via_le inf_le_right) zero_le, onto_part ((G.anti_right inf_le_left).trans a) b, worse (via_le le_rfl) zero_le⟩
-
 theorem near_parts (k : Wide.Near G e hi lo hi' lo') (le : Γ ≤ Γ') (sub : lo ≤ hi) (onto : G hi (Γ ⊔ lo) ≤ e) : Wide.Near G (3 * e) (Γ ⊓ hi) (Γ ⊓ lo) (Γ' ⊓ hi') (Γ' ⊓ lo') := by
   have more : 0 + e ≤ 3 * e := (le_self_add (b := 2 * e)).trans_eq (by ring)
   replace onto : G hi (Γ ⊓ hi ⊔ lo) ≤ e := by rwa [inf_comm, inf_sup_assoc_of_le _ sub, G.self_inf]
@@ -81,9 +78,6 @@ end
 namespace Numbers
 
 theorem Stands.mono (s : c.Stands L dom y Z U) (le : y ≤ z) : c.Stands L dom z Z U := ⟨s.1, s.2, s.3, worse s.4 le, s.5.le le_rfl le⟩
-
-theorem Stands.sup (s : c.Stands L dom y Z U) (full : L.host.Full V) (k : c.Under L dom z Z V) : c.Stands L dom (y + z) Z (U ⊔ V) :=
-  ⟨s.1, s.2, fun a => Wide.sup_comap (s.3 a) (full a), (Gauge.anti_right _ le_sup_left).trans (worse s.4 le_self_add), s.5.sup k⟩
 
 variable (g : c.Gauges f L dom p y Δ) (low : n ≤ c.b) (mem : D ∈ Set.Icc ((t * (n + 2 * c.θ)) • H.1) ((t * (n + c.δ / 16)) • H.1))
 

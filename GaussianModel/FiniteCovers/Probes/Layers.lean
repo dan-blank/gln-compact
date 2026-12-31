@@ -9,20 +9,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (P : Plane L Z)
 
 namespace Plane
 
-theorem layers : ∃ C : ℕ, ∀ ⦃w : ℕ⦄ ⦃h h' ξ ℓ η Q R : ℝ⦄ ⦃X : L.Sub Unit⦄, ThinStripHypotheses w h h' ξ ℓ η Q → 1 ≤ R → NearBoundedHeightSubbundle R (Q⁻¹ ^ 4) X →
-    P.Mostly (R * Q ^ C) fun p v => ∀ r > (0 : ℕ),
-      letI a := (h - h') * exp ξ * log p * P.D.ord p v
-      sh (P.K w (strip h ξ ℓ)) X ≤ sh (redAt v a (P.K w (strip h' (ξ + r * log p) ℓ))) (redAt v a X) + C * η := by
-  obtain ⟨C, M⟩ := mostly_sh P
-  refine ⟨C + 15, fun w h u ξ ℓ η Q R X T pR ⟨Y, b, l, d⟩ => ?_⟩
-  obtain ⟨q, pη, -⟩ := sizes T
-  refine (M T pR b l).mono (by gcongr <;> linarith) fun p _ => .of_forall fun v H r n => ?_
-  have e₁ := (rk_le_rk_add_excess _ _).trans (add_le_add_right (excess_jet_strip_le P T X Y) _)
-  have e₂ := (rk_le_rk_add_excess _ _).trans (add_le_add_right (excess_jet_redAt_strip_le P T v ((h - u) * exp ξ * log p * P.D.ord p v) (ξ + r * log p) X Y) _)
-  replace H := H r n
-  simp only [rk_jet] at H e₁ e₂
-  push_cast; linarith [cube_mul_le T d, mul_nonneg C.cast_nonneg pη.le]
-
 theorem layers_pair : ∃ C : ℕ, ∀ ⦃w : ℕ⦄ ⦃h h' ξ ℓ η Q R b : ℝ⦄ ⦃y : _root_.Fin 2 → L.SubspaceFlag⦄, ThinStripHypotheses w h h' ξ ℓ η Q → 1 ≤ R → 1 ≤ b →
     (∀ i, (y i).LawSupportedIn (Icc (-b) b)) → (∀ i, ∃ y₀ : L.SubspaceFlag, dist (y i) y₀ ≤ Q⁻¹ ^ 5 ∧ ∀ t, Bdl (y₀ t) ∧ ht (y₀ t) ≤ R) →
     P.Mostly (R * Q ^ C) fun p v => ∀ r > (0 : ℕ),

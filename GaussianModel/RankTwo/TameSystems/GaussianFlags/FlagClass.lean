@@ -10,15 +10,6 @@ section
 variable (s : IsStack V.const x 0 1 X) (b : x.LawSupportedIn (Set.Icc 0 1)) (f : V.Subsheaf X)
 include s b f
 
-theorem IsStack.chern_copySum (c : IsCopySum x d y) (p : 0 < d) (g : IsStack V.const y 0 d G) :
-    V.Subsheaf G ∧ ‖V.family.chern (fun _ => G) - V.family.chern fun _ => X‖ = 0 := by
-  have q : (0 : ℝ) < d := by positivity
-  have h := s.hasClass_copySum b f c p
-  have k := g.hasClass q (c.lawSupportedIn_of_isCopySum b) (h.stack q g).1
-  have e α := (k.integrates α).unique (h.integrates α) fun _ => rfl
-  simp only [map_smul, smul_right_inj q.ne'] at e
-  exact ⟨(h.stack q g).1, NumLe.antisymm (fun α _ => (e α).le) fun α _ => (e α).ge⟩
-
 theorem IsStack.height_gauss_le (r : 0 < ρ) (p : 0 < d) (g : IsGauss V.const x d ρ G) :
     V.Subsheaf G ∧ ∀ α : V.family.Cl, (∀ Y, 0 ≤ height α Y) → 2 * ρ / √d * height α G ≤ height α X := by
   obtain ⟨y, c, g⟩ := g
@@ -107,15 +98,6 @@ theorem IsStack.converges_gauss (e : 0 < ε) : ∀ᶠ ρ : ℝ in atTop, ∀ (u 
   have := (h _ q _ g).2
   rw [k, chern, smul_smul, corank_fixed] at this
   rwa [show ((fun _ => 2 * ρ) / fun n => √(d n) / u n : ℕ → ℝ) n * (1 - rk (G n)) / u n = 2 * ρ / √(d n) * (1 - rk (G n)) by dsimp; field_simp]
-
-theorem IsStack.chern_gauss_scale (e : 0 < ε) : ∀ᶠ ρ : ℝ in atTop, ∀ (u d : ℕ → ℕ) (G : ℕ → Ω.Sub Unit), ∀ Λ > 0,
-    Tendsto (fun n => √(d n) / u n) V.family.𝒰 (𝓝 Λ) → (∀ᶠ n in V.family.𝒰, IsGauss V.const x (d n) ρ (G n)) → letI 𝓖 := V.family.scale u
-      𝓖.Subsheaf G ∧ ‖(2 * ρ / Λ) • 𝓖.chern G - (1 - rk X) • 𝓖.cls fun n => sys ⊤ X ^ u n‖ ≤ ε := by
-  filter_upwards [s.converges_gauss b f e] with ρ h u d G Λ l t g
-  obtain ⟨m, -, h⟩ := h u d G Λ l t g
-  obtain z | z := (rk_le_one X).eq_or_lt
-  · exact ⟨m, by simpa only [z, sub_self, zero_smul] using h 1 0 .one (by simp [chern, z])⟩
-  · exact ⟨m, h _ _ ((family f).rational (by simpa)) (by rw [chern, corank_fixed])⟩
 
 end
 

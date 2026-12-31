@@ -37,8 +37,6 @@ theorem Sm.add (a : Sm H V π f) (b : Sm H V π g) : Sm H V π fun a => f a + g 
 theorem Sm.mul (a : Sm H V π f) (b : Sm H V π g) : Sm H V π fun a => f a * g a := ⟨a.1.mul b.1, fun x m => (a.2 x m).mul (b.2 x m)⟩
 theorem Sm.const (r : ℝ) : Sm H V π fun _ => r := ⟨continuous_const, fun _ _ => smoothAt_const⟩
 
-theorem op_smul_smul (v : Vec) (r : ℝ) (c : ℍ) : v <• (r • c) = r • (v <• c) := by rw [MulOpposite.op_smul, smul_assoc]
-
 theorem Has.add (a : Has G π f u) (b : Has G π g w) : Has G π (fun a => f a + g a) fun a => u a + w a := by
   refine ⟨a.1.add b.1, a.2.add b.2, ?_⟩
   filter_upwards [G.ae_mem, a.eq, b.eq, G.add (fun x => f (π x)) fun x => g (π x)] with x m p q r

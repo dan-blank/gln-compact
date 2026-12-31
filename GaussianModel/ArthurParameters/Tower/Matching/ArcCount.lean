@@ -56,9 +56,6 @@ theorem gives_jet {l m} {ν : Net l} {Δ : Finset Γ} {c N} {J : ν.G → _} (u 
 theorem detects_arcs {N : BimoduleSheaf 𝔏 ℜ} {j j₀ l m s} (W : Network N (b + j₀) l m s) (le : j ≤ j₀) (y)
     (z : ∀ μ g, ap ((arcMap L G (jetHom j W μ g) a).app x) y = 0) : y = 0 := detects_formal W le (L a) (R.δ G x) y z
 
-theorem corners_jet (M : Mean A C D) {N J} (u : N ⟶ J) : ((corners M L G).map u ≫ cornerJet M (arcs L J) G Q).app x =
-    (M.map fun a => (arcMap L G u a).app x) ≫ M.map fun a => ((arcs L J a).jet G Q).app x := Eq.refl _
-
 end
 
 theorem near_parts {n l m j₁ : ℕ} {s w : ℝ} {X : Type} {ρ} (A : Means n C D ρ) (L : (Fin R.s → Fin n) → Lifts π 𝒞 R 𝔏 β b d w C) {N : BimoduleSheaf 𝔏 ℜ}

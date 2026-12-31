@@ -25,8 +25,6 @@ abbrev ColChart.M (c : C.ColChart 𝒞 f D) : Y.Sheaf D := c.S.map (Coloured.for
 def ColChart.IsMap (c c' : C.ColChart 𝒞 f D) (u : c.M ⟶ c'.M) : Prop :=
   ∃ γ : Γ, c'.P.T ≤ γ • c.P.T ∧ c.P.J ≤ c'.P.J ∧ ∀ b, (c.S.obj b).IsMap γ (c'.S.obj b) (u.app b)
 
-theorem ColChart.isMap_id (c : C.ColChart 𝒞 f D) : c.IsMap c (𝟙 _) := ⟨1, by simp, le_rfl, fun _ _ => by simp⟩
-
 variable (C 𝒞 f) in
 structure Atlas (M : Y.Sheaf D) where
   ι : Type

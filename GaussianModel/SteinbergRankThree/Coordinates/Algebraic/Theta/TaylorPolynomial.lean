@@ -54,12 +54,6 @@ theorem boxCoeff_boxPoly (h : IsFn 𝕜 f) (n r z d e) :
   by_cases l : e.degree < r <;> simp [boxCoeff, fibreCoeff_boxPoly h, l]
   exact coeff_taylorPoly n z _ d
 
-theorem boxPoly_eq_iff (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') :
-    boxPoly n r z f = boxPoly n r z f' ↔ ∀ d e, d.degree < n → e.degree < r → boxCoeff z f d e = boxCoeff z f' d e := by
-  refine ⟨fun q d e a b => by simpa [boxCoeff_boxPoly h, boxCoeff_boxPoly k, a, b] using congr(boxCoeff z $q d e), fun q => funext fun y => ?_⟩
-  rw [boxPoly_apply h, boxPoly_apply k]
-  exact Finset.sum_congr rfl fun e m => by rw [(taylorPoly_eq_iff (f' := fibreCoeff e f')).2 (funext fun d => q d.1 e d.2 (mem_exponents.1 m))]
-
 @[simp] theorem fibreCoeff_zero (e) : fibreCoeff e 0 = 0 := fibreCoeff_sum ∅ 0 e
 
 theorem boxPoly_eq_zero (h : IsFn 𝕜 f) : boxPoly n r z f = 0 ↔ ∀ e, e.degree < r → taylorPoly n z (fibreCoeff e f) = 0 :=
@@ -101,12 +95,6 @@ theorem boxPoly_sub_boxPoly (h : IsFn 𝕜 f) (n r z) : boxPoly n r z (f - boxPo
   obtain ⟨𝕜', l, m⟩ := exists_ge_has 𝕜 z
   have a := isLinear_boxPoly m n r
   simp [a.sub (h.mono l) (a.isFn (h.mono l)), boxPoly_boxPoly h]
-
-theorem boxPoly_mul (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') (n r z) : boxPoly n r z (f * boxPoly n r z f') = boxPoly n r z (f * f') := by
-  obtain ⟨𝕜', l, m⟩ := exists_ge_has 𝕜 z
-  have ⟨a, h, k⟩ := And.intro (isLinear_boxPoly m n r) (And.intro (h.mono l) (k.mono l))
-  have := boxPoly_mul_eq_zero (f' := f' - _) h (k.sub (a.isFn k)) (boxPoly_sub_boxPoly k n r z)
-  rwa [mul_sub, a.sub (by exact h.mul k) (by exact h.mul (a.isFn k)), sub_eq_zero, eq_comm] at this
 
 theorem boxPoly_ofLin_eq_zero (h : IsFn 𝕜 f) {γ : Γ} (e : boxPoly n r (γ • z) f = 0) : (boxPoly n r z fun y => f (Aff.ofLin γ • y)) = 0 := by
   refine (boxPoly_eq_zero (h.comp ((LeafAction.isFn (P := AffineLeaf) (Aff.ofLin γ)).mono bot_le))).2 fun d p => ?_
@@ -204,20 +192,5 @@ def boxPolyAt (a : Matrix (Fin 3) (Fin 3) ℚ_[ℓ]) (n r : ℕ) (z : Hs) (f : A
 
 theorem isOper_boxPolyAt (a) (η r : ℝ) (z) : IsOper fun i : σ => boxPolyAt a (expo η i) (expo r i) z :=
   ((isOper_boxPoly η r z).comp (isOper_slide a)).subst (isFn_slide (𝕜 := ⊥) _)
-
-theorem boxPolyAt_mul (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') (a n r z) : boxPolyAt a n r z (f * boxPolyAt a n r z f') = boxPolyAt a n r z (f * f') := by
-  ext1 y
-  simpa [boxPolyAt, Pi.mul_def] using congrFun (boxPoly_mul (h.comp (isFn_slide a)) (k.comp (isFn_slide a)) n r z) (slide (-a) y)
-
-theorem isProjection_boxPolyAt (a) {η r : ℝ} (p : 0 ≤ η) (q : 0 ≤ r) (z) :
-    IsProjection (fun i : σ => boxPolyAt a (expo η i) (expo r i) z) (η ^ 2 / 2 * (r ^ 3 / 6)) := by
-  obtain ⟨-, ⟨R, l⟩, 𝕜, B, _, b, t, h⟩ := isProjection_boxPoly (σ := σ) p q z
-  refine ⟨isOper_boxPolyAt .., (exists_mapsTo_region (isFn_slide (𝕜 := ⊥) a) R).imp fun R' u S => ?_, 𝕜, B, _, fun i u y => b i u (slide (-a) y), t,
-    h.mono fun i ⟨u, v, w⟩ => ⟨?_, fun d => ⟨(v d).1.comp (isFn_slide _), funext fun y => by simp [boxPolyAt, (v d).2]⟩, fun 𝕜 f k => ?_⟩⟩
-  · obtain ⟨S', v⟩ := exists_mapsTo_region (isFn_slide (𝕜 := ⊥) (-a)) S
-    exact (l S').imp fun t h => h.mono fun i h 𝕜 f m y k => h 𝕜 _ ⟨m.1.comp (isFn_slide a), fun y k => m.2 _ (u y k)⟩ _ (v y k)
-  · exact u.map' (LinearMap.funLeft Cl Cl (slide (-a))) (LinearMap.ker_eq_bot.2 (LinearMap.funLeft_injective_of_surjective _ _ _ fun y => ⟨slide a y, by simp⟩))
-  · rw [Set.range_comp' fun (f : AffineLeaf → Cl) y => f (slide (-a) y)]
-    exact Submodule.apply_mem_span_image_of_mem_span (LinearMap.funLeft Cl Cl (slide (-a))) (w 𝕜 _ (k.comp (isFn_slide a)))
 
 end SteinbergRankThree.Coordinates.Theta

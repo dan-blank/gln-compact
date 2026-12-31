@@ -66,19 +66,6 @@ theorem supp_tensor_subset : X.supp (M ⊗[X.A] N) ⊆ X.supp M ∩ X.supp N := 
   exact fun h t => t.inductionOn (fun m n => h.elim (fun h => x.map_killed ((TensorProduct.mk X.A M N).flip n) (h m))
     fun h => x.map_killed (TensorProduct.mk X.A M N m) (h n)) fun _ _ => add_mem
 
-theorem supp_tensor [Module.Finite X.A M] [Module.Finite X.A N] : X.supp (M ⊗[X.A] N) = X.supp M ∩ X.supp N := by
-  refine supp_tensor_subset.antisymm fun x => ?_
-  simp only [supp, Set.mem_inter_iff, Set.mem_preimage, Module.mem_support_iff_nontrivial_residueField_tensorProduct]
-  exact fun ⟨_, _⟩ => (AlgebraTensorModule.distribBaseChange X.A x.toSpec.asIdeal.ResidueField M N).nontrivial
-
-theorem supp_linearMap_subset [Module.Finite X.A M] : X.supp (M →ₗ[X.A] N) ⊆ X.supp M ∩ X.supp N := fun x => by
-  contrapose
-  simp only [Set.mem_inter_iff, not_and_or]
-  refine fun h => notMem_supp.2 fun f => ?_
-  have : x ∉ X.supp f.range := h.elim (mt (supp_subset_of_surjective _ f.surjective_rangeRestrict ·)) (mt (supp_sub _ ·))
-  obtain ⟨a, h, n⟩ := SetLike.not_le_iff_exists.1 (Module.mem_support_iff_of_finite.not.1 this)
-  exact ⟨a, n, LinearMap.ext fun m => congrArg Subtype.val (Module.mem_annihilator.1 h (f.rangeRestrict m))⟩
-
 theorem supp_subset_zeros (h : I ≤ Module.annihilator X.A M) : X.supp M ⊆ X.zeros I :=
   fun _ m => h.trans (Module.annihilator_le_of_mem_support m)
 
@@ -160,17 +147,6 @@ theorem disjoint_chart_supp {s : X.Form} (hs : s.val ∈ X.irr.radical) : Disjoi
 theorem exists_pow_le_annihilator [Module.Finite X.A M] (fg : I.FG) (h : X.supp M ⊆ X.zeros I) :
     ∃ n : ℕ, (I * X.irr) ^ n ≤ Module.annihilator X.A M :=
   Ideal.exists_pow_le_of_le_radical_of_fg (zeros_subset_iff.1 (supp_eq_zeros.ge.trans h)) (fg.mul X.irr_fg)
-
-theorem exists_pow_smul_le_torsion (hM : X.Coherent M) (fg : I.FG) (h : X.supp M ⊆ X.zeros I) : ∃ n : ℕ, I ^ n • ⊤ ≤ X.torsion M := by
-  obtain ⟨S, _, fS, hS⟩ := hM.exists_homog
-  have := Module.Finite.iff_fg.2 fS
-  have : X.Homog S.annihilator := by rw [← Submodule.bot_colon]; infer_instance
-  obtain ⟨n, hn⟩ := Ideal.exists_pow_le_of_le_radical_of_fg
-    ((zeros_subset_iff (I := S.annihilator)).1 (supp_eq_zeros.ge.trans ((supp_sub S).trans h))) (fg.mul X.irr_fg)
-  refine ⟨n, Submodule.smul_le.2 fun b hb m _ a ha => ?_⟩
-  obtain ⟨i, hi⟩ := null_quotient.1 hS m a ha
-  rw [mul_pow] at hn
-  exact ⟨n + i, by rw [← Submodule.mem_annihilator.1 (hn (Ideal.mul_mem_mul hb (Ideal.pow_mem_pow ha n))) _ hi]; module⟩
 
 end Mod
 end RamanujanBound.Variety

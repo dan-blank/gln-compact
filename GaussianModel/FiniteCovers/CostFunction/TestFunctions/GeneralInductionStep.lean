@@ -73,10 +73,6 @@ theorem add (h : Leaks N M X x r η) (k : Leaks N M Y x r η') (s : T.Scale x) (
 theorem smul (h : Leaks N M X x r η) (p : 0 ≤ c) : Leaks N M (c • X) x r (c * η) :=
   fun _ _ _ _ M' e _ s f => (Target.flagDefectAtScaleLeak_const_smul p).trans_le (mul_le_mul_of_nonneg_left (h M' e s f) p)
 
-theorem gate (h : Leaks N M X x r η) {g : Perms Z Ω} (k : ∀ p z s, r p z (g.1 z s) = r p z s) : Leaks N M (M.gates g • X) x r η := by
-  rintro S _ _ _ M' rfl φ s f
-  simpa only [Target.flagDefectAtScaleLeak_gate_eq_conj, mul_assoc, fun p => (commute_records (M := M') (s p).1 fun z s => f p z (k p z s)).eq, inv_mul_cancel_left] using h M' rfl s f
-
 theorem lift [Nonempty Ω'] {M : Model G Ω'} {l : Lens Ω' Ω} (h : Leaks N (M.restrict l) X x r η) : Leaks N M X x (fun p z s => r p z (l.get s)) η := by
   rintro S _ _ _ M' rfl φ s f
   obtain ⟨o⟩ := ‹Nonempty Ω'›

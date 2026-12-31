@@ -19,8 +19,6 @@ def special : k⟦X⟧ ⊗[k] P.A →ₐ[k] P.A :=
 @[simp] theorem special_smul (l : k⟦X⟧) (y : k⟦X⟧ ⊗[k] P.A) : special P (l • y) = l.constantCoeff • special P y := by
   induction y <;> simp [smul_tmul', mul_smul, *]
 
-theorem special_surjective : Function.Surjective (special P) := fun x => ⟨1 ⊗ₜ x, by simp⟩
-
 theorem special_mem (h : y ∈ (P.extend k⟦X⟧).deg g) : special P y ∈ P.deg g := by
   obtain ⟨y, rfl⟩ := h
   induction y with

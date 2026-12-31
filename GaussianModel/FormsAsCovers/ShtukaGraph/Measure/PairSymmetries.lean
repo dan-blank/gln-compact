@@ -33,11 +33,6 @@ theorem eventually_stretches (g : GL (Fin n) 𝔸) : ∀ᶠ R in atTop, Stretche
 
 variable [HasField n]
 
-theorem stretches_fmirror : Stretches 1 (Exponent.exponentFieldMirror (n := n)).toAddMonoidHom :=
-  ⟨le_rfl, fun c φ => ⟨Exponent.exponentFieldMirror φ, by
-    change c.val (Exponent.exponentFieldMirror _) = _
-    rw [← c.fieldMirror_val, ← Chain.fieldMirror_val, c.fmirror_fmirror]⟩, fun k φ => by simpa using Test.sobolev_realPartFourierTransform_le φ.val k⟩
-
 theorem fieldAnomaly_smul {c : Chain n} (h : c.IsFixed) (g : linearGL n) (a) :
     (g.1 • c).fieldAnomaly a = c.fieldAnomaly a ∧ (g.1 • c).fieldMirror.fieldAnomaly a = (absDet g.1)⁻¹ * c.fieldMirror.fieldAnomaly a := by
   have e (φ : Test (Fin n) ℝ) : g.1⁻¹ • (multGL n a)⁻¹ • φ = (multGL n a)⁻¹ • g.1⁻¹ • φ := by

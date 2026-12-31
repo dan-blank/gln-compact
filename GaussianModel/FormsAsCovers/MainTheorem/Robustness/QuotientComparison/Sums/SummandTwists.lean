@@ -82,34 +82,4 @@ theorem exists_twice (M : GrMod (𝕐.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)) (eq
     subst q; exact ⟨Function.surjective_id, fun _ _ => .rfl⟩
   exact ⟨⟨fun a => eqToHom (congrArg M.obj (same a)), fun a b => comm (same a) (same b)⟩, (key <| same ·)⟩
 
-theorem twin_cones (p : Grand.Limit.IsConvex e.1) (q : Grand.Limit.IsConvex o.1) (cv : Cvx u) (eq : u + e = o) {ι : Type} (Z : ι → ∀ b : Deg H, Cvx b → Submodule Kᵐᵒᵖ (Fin (r b) → K))
-    {X : ι → Generic.Part (C.twist p).module} {Y : ι → Generic.Part (C.twist q).module} (x : ∀ i a (c : Cvx a) v, v ∈ (X i).row a ↔ (C.twist p).val c v ∈ Z i _ (c.add p))
-    (y : ∀ i a (c : Cvx a) v, v ∈ (Y i).row a ↔ (C.twist q).val c v ∈ Z i _ (c.add q)) (i j) : Twin u (X i) (X j) (Y i) (Y j) := by
-  obtain ⟨⟨f, k⟩, ⟨g, l⟩, t, m⟩ := And.intro (exists_restrict C p) (And.intro (exists_restrict C q) (exists_twice C.module eq))
-  refine twin_of ((GrMod.twistF _ _ u).map f) (t ≫ g) fun a c => ⟨(k _ (c.add cv)).1, (l a c).1.comp (m a).1, fun v => ?_⟩
-  suffices ∀ i, (f.app (a + u)).hom v ∈ (X i).row _ ↔ (g.app a).hom ((t.app a).hom v) ∈ (Y i).row a from ⟨this i, this j⟩
-  intro i
-  rw [x i _ (c.add cv), y i a c, (k _ _).2, (l _ _).2]
-  have := (m a).2 (fun b v => ∀ c : Cvx b, C.val c v ∈ Z i b c) v
-  exact ⟨fun k => this.2 (fun _ => k) _, fun k => this.1 (fun _ => k) _⟩
-
 end FormsAsCovers.Summit.Prime.StrongRankDescent
-
-namespace FormsAsCovers.Summit.Prime.Inner.Folding.Term
-
-open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Finset Maass Summit.Prime.Strong
-
-variable {B : Ground} {P ν : Type} [Limit.Divisors P] {d N W : ℕ} [NeZero d] [NeZero N] {𝕏 : Model P d} {𝕐 : 𝕏.Over} {H : (convex P).Convex} {A : B.Tame tripleUltrafilter} [Fintype ν] [DecidableEq ν]
-  {𝔸 : ν → Window 𝕐 H d} {R Q : Inner 𝕐 H A} {h : B.SplitsAt tripleUltrafilter} {g : ν → Deg H} {F : Q.Folding fun l : Finset (Fin (d + 1)) × ν => g l.2 + #l.1 • (𝔸 l.2).h} {p : Q.Poles h}
-  {f : 𝕐.C →ₒ B.E} {Θ : Ray 𝕐 H N} [Algebra ℚ (Op A.L)] [∀ (c : B.Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {c : B.Cell tripleUltrafilter}
-
-set_option maxHeartbeats 800000 in
-theorem twin (S : F.Term p R f Θ W) (O : CellChoice f c) (Y X : c.Sub) (m s t : ℕ) :
-    StrongRankDescent.Twin (t • Θ.𝔹.h) ((S.termFromRow s).sub O Y m) ((S.termFromRow s).sub O X m) ((S.termFromRow (s + t)).sub O Y m) ((S.termFromRow (s + t)).sub O X m) := by
-  have key (s) (X : c.Sub) (a : Deg H) (q : Robustness.Covers.Cvx a) v := SetLike.ext_iff.1 ((((S.termFromRow s).onto O m).row_pull (X := (S.termFromRow s).lower O X m) q).trans
-    (congrArg _ ((S.termFromRow s).rowOf_lower O X m q))) v
-  exact StrongRankDescent.twin_cones ((R.cone h c m).map (O.φ m)) (S.termFromRow s).cv (S.termFromRow (s + t)).cv (nef Θ t) (by module)
-    (fun (X : c.Sub) b q => (Robustness.Values.grow (O.φ m) (Rk.closure (Weak.Cone.rowOf (F.parts p X m) q))).comap (Mx.lin (look m R O (S.π.app b))))
-    (X := ((S.termFromRow s).sub O · m)) (Y := ((S.termFromRow (s + t)).sub O · m)) (key s) (key (s + t)) Y X
-
-end FormsAsCovers.Summit.Prime.Inner.Folding.Term

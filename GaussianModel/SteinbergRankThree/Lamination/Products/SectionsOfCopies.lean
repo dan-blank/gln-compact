@@ -24,8 +24,6 @@ theorem exists_part {c : ℝ} (p : 0 < c) (l : c ≤ 1) (k : S.Countable) : ∃ 
   replace r := (Bop.rank_perm g x).trans r
   exact ⟨⟨_, T, c, d.1, o, by rw [← smul_mul', i], by simpa, r ▸ p⟩, r, d.2⟩
 
-theorem rank_cut_shrink (Z) : ((L.shrink e).cut Z).rank = (L.cut Z).rank * e.op.rank := (L.cut_on_allSites Z).rank_mul e.on_op e.disjoint
-
 theorem off_part : L.Off e.op := .of_on e.on_op (e.disjoint.mono_left Set.subset_union_right).symm
 
 theorem only_shrink (Z) : (L.shrink e).only Z = L.only Z * L.left e.op := (L.off_cut Z).left_mul (L.off_part e)
@@ -44,11 +42,6 @@ theorem only_univ_shrink : (L.shrink e).only .univ s = s ↔ L.only .univ s = s 
 theorem mem_sections_shrink : s ∈ (L.shrink e).sections j ↔ s ∈ L.sections j ∧ L.left e.op s = s := by
   rw [mem_sections (L := L.shrink e), mem_sections, only_univ_shrink]
   by_cases h : L.left e.op s = s <;> simp only [h, act_shrink, L.only_shrink e, Module.End.mul_apply, and_true, and_false, false_and]
-
-theorem le_shrink : (L.shrink e).Le s ρ ↔ L.Le s ρ ∧ L.left e.op s = s := by
-  have k (h : L.left e.op s = s) : (∃ 𝕜, (L.shrink e).LeOver 𝕜 s ρ) ↔ ∃ 𝕜, L.LeOver 𝕜 s ρ := by
-    simp only [Cuts.LeOver, mul_assoc, ← (L.off_part e).left_apply, h]
-  exact ⟨fun h => have a := (L.only_univ_shrink e).1 h.1; ⟨⟨a.1, (k a.2).1 h.2⟩, a.2⟩, fun ⟨h, a⟩ => ⟨(L.only_univ_shrink e).2 ⟨h.1, a⟩, (k a).2 h.2⟩⟩
 
 @[simp] theorem copy_window : (L.copy g).window = L.window := rfl
 
@@ -111,10 +104,6 @@ theorem sub_copy {A : L.Sub} {B : (L.copy g).Sub} (h : ∀ s ∈ L.sections j, L
 theorem sub_ker_copy (Z) {A} (h : IsOper A) :
     (T.copy g).sub (LinearMap.ker ((L.copy g).only Z * (L.copy g).app A)) = perm g (T.sub (LinearMap.ker (L.only Z * L.app A))) :=
   T.sub_copy g fun s _ => by simp [L.app_copyFun g h, only_copyFun]
-
-theorem sub_T_copy (ρ) : (T.copy g).sub ((L.copy g).T j ρ) = perm g (T.sub (L.T j ρ)) :=
-  have := (IsFoliation.transversal (P := P) (Γ := Γ) (H := H)).borel
-  T.sub_copy g fun s _ => by simp [Label.T, Cuts.mem_span_le]
 
 end Source
 

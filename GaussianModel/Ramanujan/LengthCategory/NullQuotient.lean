@@ -131,12 +131,6 @@ def natTrans {D : Type*} [Category D] {F G : NullSerreQuotient C ⥤ D} (τ : Q 
 @[simp] theorem natTrans_app {D : Type*} [Category D] {F G : NullSerreQuotient C ⥤ D} (τ : Q C ⋙ F ⟶ Q C ⋙ G) (X : C) :
     (natTrans τ).app ((Q C).obj X) = τ.app X := Localization.Construction.NatTransExtension.app_eq (W := (isNull C).isoModSerre) τ X
 
-def natIso {D : Type*} [Category D] {F G : NullSerreQuotient C ⥤ D} (e : Q C ⋙ F ≅ Q C ⋙ G) : F ≅ G where
-  hom := natTrans e.hom
-  inv := natTrans e.inv
-  hom_inv_id := by ext X; obtain ⟨X, rfl⟩ := obj_surjective X; simpa using e.hom_inv_id_app X
-  inv_hom_id := by ext X; obtain ⟨X, rfl⟩ := obj_surjective X; simpa using e.inv_hom_id_app X
-
 variable {K : Type*} [Ring K] [Linear K C] {D : Type*} [Category D] [Abelian D] [Linear K D] {c : ℝ}
 
 abbrev functor (K : Type*) [Ring K] (C : Type u) [Category.{v} C] [Abelian C] [SemiLength C] [Linear K C] : LenFunctor K C (NullSerreQuotient C) 1 where toFunctor := Q C

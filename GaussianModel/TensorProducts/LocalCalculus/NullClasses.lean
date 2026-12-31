@@ -73,8 +73,6 @@ theorem carry {Φ : ι → Change P} (a : 𝒯.Tame X) (k : 𝒯.Carries 𝒮 Φ
   | sum_finset b _ h => exact .sum_finset b (h (k.comp Sigma.fst))
 protected theorem full (a : 𝒯.Tame X) : 𝒯.full.Tame X := (a.carry carries_full :)
 theorem le (a : 𝒯.Tame X) (l : 𝒯.TheoryLe 𝒮) : 𝒮.Tame X := (a.carry l.carries :)
-protected theorem flow (b : Bounded R fun i => Real.exp |t i|) (a : 𝒯.Tame X) : (𝒯.flow t).Tame fun i => Loc.pull (GaussianTensorProducts.flow (t i)) (X i) :=
-  (a.carry (carries_flow b) :)
 protected theorem conj (a : 𝒯.Tame X) : 𝒯.Tame fun i => Loc.conj (X i) := (a.carry carries_conj :)
 end Tame
 
@@ -138,8 +136,6 @@ theorem carry {Φ : ι → Change P} (a : 𝒯.Lives S X) (k : 𝒯.Carries 𝒮
   | sum_finset b _ h => exact .sum_finset b (h (k.comp Sigma.fst))
 protected theorem full (a : 𝒯.Lives S X) : 𝒯.full.Lives S X := (a.carry carries_full :)
 theorem le (a : 𝒯.Lives S X) (l : 𝒯.TheoryLe 𝒮) : 𝒮.Lives S X := (a.carry l.carries :)
-protected theorem flow (b : Bounded R fun i => Real.exp |t i|) (a : 𝒯.Lives S X) :
-    (𝒯.flow t).Lives (fun i => GaussianTensorProducts.flow (t i) ⁻¹' S i) fun i => Loc.pull (GaussianTensorProducts.flow (t i)) (X i) := (a.carry (carries_flow b) :)
 protected theorem conj (a : 𝒯.Lives S X) : 𝒯.Lives S fun i => Loc.conj (X i) := (a.carry carries_conj :)
 theorem null (a : 𝒯.Lives S X) (h : ∀ i, ∀ p ∈ 𝒯.good i, p ∉ S i) : 𝒯.Null X := .of_lives (a.mono h)
 end Lives

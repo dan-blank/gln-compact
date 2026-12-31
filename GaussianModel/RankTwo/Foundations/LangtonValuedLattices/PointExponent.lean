@@ -60,11 +60,6 @@ theorem vanish_ball : vanish (ball 0) A m z = ball (m z) ⊔ sub (A z) := by sim
 theorem vanish_max : vanish M A (fun z => max (m z) (m' z)) = fun z => vanish M A m z ⊓ vanish M A m' z :=
   funext fun z => Antitone.map_sup (f := fun t => twist t M ⊔ sub (A z)) ((antitone_twist M).sup antitone_const) _ _
 
-theorem vanish_min : vanish M A (fun z => min (m z) (m' z)) = fun z => vanish M A m z ⊔ vanish M A m' z :=
-  funext fun z => Antitone.map_inf (f := fun t => twist t M ⊔ sub (A z)) ((antitone_twist M).sup antitone_const) _ _
-
-theorem vanish_sup_sub (h : ∀ z, C ≤ A z) : vanish (M ⊔ sub C) A m = vanish M A m := by simp [vanish_def, sup_assoc, h]
-
 theorem Lies.vanish (l : Lies S M) (a : On S (A z)) : Lies S (vanish M A m z) := Class.sup _ (lies_twist.2 l) (lies_sub.2 a)
 
 theorem inf_vanish (y : Y ≤ sub N) (i : M ≤ sub N) : Y ⊓ vanish M (fun z => N ⊓ A z) m z = Y ⊓ vanish M A m z := by

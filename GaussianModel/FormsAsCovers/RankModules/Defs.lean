@@ -66,28 +66,5 @@ def Rounds (κ : Γ → L.Sub Unit) (𝒮 : Set Γ) (X : L.Sub Unit) : Prop :=
     exc (img (up j M.p) X) (img (up j M.p) (κ B)) ≤ exc (img (up j M.p) X) (img (up j M.p) (κ C)) + ρ' ∧
     exc (img (up j M.q) (κ B)) (img (up j M.q) X) ≤ ρ'
 
-variable (Γ) in
-structure Subsheaves (size : ℕ) where
-  κ : Γ → L.Sub Unit
-  mono : Monotone κ
-  keeps (C) : Keeps (up j M.q) (κ C)
-  zero : Γ
-  zero_le (C) : zero ≤ C
-  κ_zero : κ zero = ⊥
-  whole : Γ
-  κ_whole : κ whole = ⊤
-  rat : Set Γ
-  whole_mem : whole ∈ rat
-  rounds_rat {X} : Definable (off M.ring M.spare) X → M.Rounds j κ rat (j X)
-  rounds (C) {D} : Definable (off (M.naturalOrOffSiteOperators j) M.spare) D → M.Rounds j κ .univ (κ C ⊓ D)
-  gen : ∃ s : Fin size → Op k, (∀ i, s i ∈ own M.toMod) ∧ ∀ C c, (∀ C', M.tilt j (κ C) ≤ M.tilt j (κ C') + c) →
-    exc (κ C) (Finset.univ.sup fun i => img (up j (s i * M.p)) (κ C)) ≤ size * c
-  cogen : ∃ s : Fin size → Op k, (∀ i, s i ∈ own M.toMod) ∧ ∀ C c, (∀ C', M.tilt j (κ C) ≤ M.tilt j (κ C') + c) →
-    exc (Finset.univ.inf fun i => pre (up j (M.q * s i)) (κ C)) (κ C) ≤ size * c
-
-def Subsheaves.Alike [Fintype ι] {M : Kron k ι} {j : SitedFieldEmbedding k L} {size} (S : M.Subsheaves j Γ size) (η : ℝ) (A A' : Γ) : Prop :=
-  ∃ (n : ℕ) (C C' : ℕ → Γ), Monotone C ∧ Monotone C' ∧ C 0 = S.zero ∧ C' 0 = S.zero ∧ C n = A ∧ C' n = A' ∧
-    SameGraded (fun i => up j (M.letter i)) η n (fun l => S.κ (C l)) fun l => S.κ (C' l)
-
 end Kron
 end FormsAsCovers.Labels

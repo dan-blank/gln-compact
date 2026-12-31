@@ -77,8 +77,6 @@ def AdelicGLRationalDet : Subgroup (GL (Fin 2) (𝔸 ℓ)) where
 variable {ℓ}
 
 theorem mem_rationalGLUnitDet {γ} : γ ∈ RationalGLUnitDet ℓ ↔ ‖(γ.1.det : ℚ_[ℓ])‖ = 1 := .rfl
-theorem mem_ratUnitDetSubgroup_iff {g} : g ∈ AdelicGLRationalDet ℓ ↔ ∃ q : ℚ, ‖(q : ℚ_[ℓ])‖ = 1 ∧ g.1.det = algebraMap ℚ _ q := .rfl
-
 theorem exists_int {q : ℚ} (a : ‖(q : ℚ_[ℓ])‖ ≤ 1) (b : algebraMap ℚ _ q ∈ Zhat ℓ) : ∃ n : ℤ, q = n := by
   refine ⟨q.num, (Rat.coe_int_num_of_den_eq_one (Nat.eq_one_iff_not_exists_prime_dvd.2 fun p h d => ?_)).symm⟩
   have := Fact.mk h

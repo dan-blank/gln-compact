@@ -23,16 +23,8 @@ theorem fieldFourierTransform_turn (γ : GA j (Fld n)) (Ψ : Test (Fin n × Fin 
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun l _ => ?_
   rw [adeleMulMatrix_swap, mul_assoc, ← mul_assoc _ _ (X l a), restrictionCoordinateSign_mul_self, one_mul, mul_assoc]
 
-theorem fieldFourierTransform_slide [CompleteSpace E] [DecidableEq κ] (g : GL (Fin n) 𝔸) (h : GL κ 𝔸) (Ψ : Test (Fin n × κ) E) :
-    fieldFourierTransform (slide g h Ψ) = (absDet g ^ Fintype.card κ * absDet h ^ n)⁻¹ • slide (inverseTransposeOverField g) (dualGL h) (fieldFourierTransform Ψ) := mat_ext fun X => by
-  rw [mat_fieldFourierTransform, transform_slide, Fintype.card_fin]
-  simp only [mat_real_smul, mat_slide, mat_fieldFourierTransform, inverseTransposeOverField_eq, Units.val_mul, ← Matrix.mul_assoc, val_twistIn_mul_self, Matrix.one_mul]
-
 theorem fieldFourierTransform_apply (Ψ : Test (Fin n × κ) E) (x) : fieldFourierTransform Ψ x = transform Ψ fun p => restrictionCoordinateSign n p.1 * x p := by
   simpa [mat, val_twist] using mat_fieldFourierTransform Ψ (of fun i c => x (i, c))
-
-theorem fieldFourierTransform_apply_zero (Ψ : Test (Fin n × κ) E) : fieldFourierTransform Ψ 0 = ∫ x, Ψ x := by
-  simpa [fieldFourierTransform_apply] using! transform_apply_zero Ψ
 
 variable (n κ) in
 theorem levelSeminormBound_signs : LevelSeminormBound (fun (x : Fin n × κ → 𝔸) p => restrictionCoordinateSign n p.1 * x p) 1 1 := by
@@ -47,22 +39,12 @@ theorem levelSeminormBound_signs : LevelSeminormBound (fun (x : Fin n × κ → 
 theorem level_fieldFourierTransform_dvd (Ψ : Test (Fin n × κ) E) : (fieldFourierTransform Ψ).level ∣ Ψ.level :=
   ((levelSeminormBound_signs n κ).dvd (fieldFourierTransform_apply Ψ)).trans (by simpa using level_transform_dvd Ψ)
 
-theorem seminorm_fieldFourierTransform_le (Ψ : Test (Fin n × κ) E) (k) : (fieldFourierTransform Ψ).seminorm k ≤ (transform Ψ).seminorm k := by
-  simpa using (levelSeminormBound_signs n κ).le (fieldFourierTransform_apply Ψ) k
-
 variable (n κ E) in
 theorem gauge_fieldFourierTransform_le (k : ℕ) : ∃ l, ∃ C > 0, ∀ Ψ : Test (Fin n × κ) E, (fieldFourierTransform Ψ).gauge k ≤ C * Ψ.gauge l :=
   have ⟨l, C, p, h⟩ := gauge_transform_le (Fin n × κ) E k
   ⟨l, C, p, fun Ψ => ((levelSeminormBound_signs n κ).gauge_le (fieldFourierTransform_apply Ψ) k).trans (by simpa using h Ψ)⟩
 
 variable [CompleteSpace E]
-
-theorem fieldFourierTransform_fieldFourierTransform (Ψ : Test (Fin n × κ) E) (x) : fieldFourierTransform (fieldFourierTransform Ψ) x = Ψ (-x) := by
-  classical
-  suffices fieldFourierTransform (fieldFourierTransform Ψ) = transform (transform Ψ) by rw [this, transform_transform]
-  refine mat_ext fun X => ?_
-  rw [mat_fieldFourierTransform, fieldFourierTransform_eq, transform_slide]
-  simp [← Matrix.mul_assoc]
 
 theorem fieldFourierTransform_map {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [CompleteSpace E'] (L : E →L[ℂ] E') (Ψ : Test (Fin n × κ) E) :
     fieldFourierTransform (map (L.restrictScalars ℝ) Ψ) = map (L.restrictScalars ℝ) (fieldFourierTransform Ψ) := by

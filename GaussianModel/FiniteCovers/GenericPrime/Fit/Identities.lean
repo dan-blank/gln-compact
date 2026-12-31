@@ -79,22 +79,10 @@ theorem add : Fits P S Δ (5 * (ε + ε')) (A + A') fun ω => F ω + F' ω := by
     rw [exact ω (h.neutral ω) (k.neutral ω)]
     exact (dist_triangle ..).trans (add_le_add le_rfl (dist_add_add_le' ..))
 
-theorem mid : Fits P S Δ (3 * (ε + ε')) (mid A A') fun ω => mid (F ω) (F' ω) :=
-  ((h.add k).smul (c := 2⁻¹) (by simp)).mono (by linarith [h.nonneg, k.nonneg])
-
 theorem dist_le (l : ∀ q ∈ S, ∀ᵐ v ∂placesOver P.D q, dist (F (q, v)) (F' (q, v)) ≤ η) : dist A A' ≤ η + 3 * (ε + ε') := by
   have m := (meanLE_loss P h.nonempty h.pos h.finite k.finite).weaken (ε' := 2 * (ε + ε')) <| (div_le_iff₀ (mul_pos h.pos (weight_pos h.nonempty))).2
     (by linarith [h.height_le, k.height_le, (A ⊓ A').height.toReal_nonneg, (A ⊔ A').height.toReal_nonneg])
   refine ((m.add ((h.congr k.neutral l).near.add k.near)).le h.nonempty fun q _ => (ae_order P h.pos q).mono fun v o => ?_).trans (by linarith)
   linarith [flagDist_triangle v A (F' (q, v)) A' o.2, flagDist_comm v (order P Δ (q, v)) A' (F' (q, v))]
-
-theorem le_dist (l : ∀ q ∈ S, ∀ᵐ v ∂placesOver P.D q, η ≤ dist (F (q, v)) (F' (q, v))) : η ≤ dist A A' + (ε + ε') := by
-  refine ((MeanLE.const (dist A A')).add (h.near.add k.near)).le h.nonempty fun q m => ?_
-  filter_upwards [l q m, ae_order P h.pos q] with v l ⟨r, o⟩
-  have s := isSpec_redMap v (order P Δ (q, v))
-  rw [← s.dist_eq fun s t => redAt_inf (h.neutral _ s) (k.neutral _ t)] at l
-  simp only [r.flagDist_eq o]
-  refine l.trans ((dist_triangle4_left (A.map (redMap v _)) (A'.map (redMap v _)) _ _).trans ?_)
-  exact add_le_add (s.dist_le ..) le_rfl
 
 end FiniteCoverTheory.Generic.Fits

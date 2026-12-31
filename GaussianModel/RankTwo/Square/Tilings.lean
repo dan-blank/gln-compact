@@ -112,9 +112,6 @@ theorem tiling_nat (n : ℕ) : Tiling n 1 fun j : Fin n => ((j : ℝ), 0) := by
     fun ξ j => boxAt_subset (by simp) (by simpa [add_assoc] using b j) (by simpa using le_trans (by simp) (b j)) (by simp), fun ξ j k h => disjoint_boxAt ?_⟩
   simp only [Prod.fst_add, sideOf_one, add_assoc, add_le_add_iff_left]; norm_cast; omega
 
-theorem mem_boxAt_comm : σ ∈ boxAt ξ ℓ ↔ ξ ∈ boxAt (σ - (sideOf ℓ, 0)) ℓ := by
-  simp only [mem_boxAt, Prod.fst_sub, Prod.snd_sub, sub_zero, dist_comm]; grind
-
 theorem add_mem_boxAt_add {σ' ξ' : Posn} (m : σ ∈ boxAt ξ ℓ) (m' : σ' ∈ boxAt ξ' ℓ') : σ + σ' ∈ boxAt (ξ + ξ') (volOf (sideOf ℓ + sideOf ℓ')) := by
   obtain ⟨⟨a, b⟩, c, d⟩ := m; obtain ⟨⟨a', b'⟩, c', d'⟩ := m'
   have k {x y u v : ℝ} (l : |2 * u - x| < x * (2 * x - 1)) (p : 0 ≤ x) (q : 0 < v) (r : v < y) : |2 * (u + v) - (x + y)| < (x + y) * (2 * (x + y) - 1) := by
@@ -124,18 +121,6 @@ theorem add_mem_boxAt_add {σ' ξ' : Posn} (m : σ ∈ boxAt ξ ℓ) (m' : σ' �
   refine ⟨by linarith, by linarith, (dist_add_add_le ..).trans_lt (by linarith), d.elim (fun e => d'.imp (congrArg₂ (· + ·) e) fun l => ?_)
     fun l => .inr (k l (sideOf_nonneg _) (by linarith) (by linarith))⟩
   rw [add_comm (sideOf ℓ), add_comm (σ.1 - _)]; exact k l (sideOf_nonneg _) (by linarith) (by linarith)
-
-theorem integral_boxAt_zero (f : Posn → ℝ) : ∫ σ in boxAt ξ ℓ, f σ = ∫ σ in boxAt 0 ℓ, f (σ + ξ) := by rw [integral_boxAt_add, zero_add]
-
-theorem integrable_sliding {f : Posn → ℝ} (i : Integrable f) : Integrable (fun x : Posn × Posn => f (x.1 + x.2)) ((volume.restrict (boxAt 0 ℓ)).prod volume) :=
-  (measurePreserving_prod_add (volume.restrict (boxAt 0 ℓ)) volume).integrable_comp_of_integrable (i.comp_snd _)
-
-theorem integrable_integral_boxAt {f : Posn → ℝ} (i : Integrable f) : Integrable fun ξ => ∫ σ in boxAt ξ ℓ, f σ :=
-  (integrable_sliding i).integral_prod_right.congr (.of_forall fun _ => (integral_boxAt_zero f).symm)
-
-theorem integral_integral_boxAt {f : Posn → ℝ} (i : Integrable f) (n : 0 ≤ ℓ) : ∫ ξ, ∫ σ in boxAt ξ ℓ, f σ = ℓ * ∫ σ, f σ := by
-  rw [funext fun ξ => integral_boxAt_zero (ξ := ξ) (ℓ := ℓ) f, ← integral_integral_swap (f := fun σ ξ => f (σ + ξ)) (integrable_sliding i)]
-  simp [integral_add_left_eq_self, n]
 
 theorem Posn.exists_net (r : 1 ≤ R) (p : 0 < δ) (l : δ ≤ 1) : ∃ s : Finset Posn, s.card ≤ (5 * R / δ) ^ boxDim ∧ (∀ x ∈ s, |x.1| ≤ R) ∧
     ∀ σ : Posn, |σ.1| ≤ R → ∃ x ∈ s, dist σ x ≤ δ := by

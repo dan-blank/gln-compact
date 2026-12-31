@@ -17,8 +17,4 @@ def Hidden (j : SitedFieldEmbedding K F) (ε : ℝ) (m : RankOneConstantFlag F) 
     (∃ A : Finset ℝ, ν.LawSupportedIn A) → ν.LawSupportedIn (Icc 0 T) → (∀ X : F.Sub Unit, On S X → rk (j Y ⊓ X) ≤ rk Y * rk X + s) →
       (ν + m).meanOn (j Y) ≤ ε + rk Y * ν.mean + T * s
 
-def spinSum (P : Spins) (m : RankOneConstantFlag F) : ℕ → RankOneConstantFlag F
-  | 0 => 0
-  | d + 1 => spinSum P m d + img (P.copy d) m
-
 end FiniteCoverTheory.ApproximateModules

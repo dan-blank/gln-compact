@@ -154,43 +154,5 @@ theorem law_rampDist (a : Λ.Tends y y') (b : Λ.Tends z z') (p : 0 < Δ) :
     .of_forall fun v => (abs_sum_sub_rampDist v _ d k (a.2.mono r) (b.2.mono r)).trans small⟩
   exact .sum fun j _ => ((h.law_rampExcess a.tends b.tends p _).add (h.law_rampExcess b.tends a.tends p _)).const_mul _
 
-private theorem law_response_of_stepwise (a : Λ.Stepwise S y y') (b : Λ.Stepwise S z z') (p : 0 < Δ) :
-    h.joint.Law (fun n v => response v (Δ * order V v) (y n) (z n)) fun v => response v (Δ * order V' v) y' z' := by
-  suffices l : ∀ t, h.joint.Law (fun n v => response v (Δ * order V v) (y n) (ind (z n t))) fun v => response v (Δ * order V' v) y' (ind (z' t)) by
-    obtain ⟨c, t, e⟩ := exists_nodes (insert 0 S)
-    have K {L : Lin} [World L] [Sheaves L] [Places L] (v a y) {z : L.SubspaceFlag} (k : z.LawSupportedIn S) := e (integrates_rampPairing v a y z) fun s t e => by
-      rw [Finset.forall_mem_insert] at e; simp only [k.step_eq e.2, e.1]
-    refine .congr ?_ (.of_forall fun n => .of_forall fun v => K v _ _ (b.1 n)) (.of_forall fun v => K v _ _ b.2)
-    refine .sum fun j _ => ((l _).sub (.of_tendsto ?_)).const_mul _
-    split; exacts [a.tends.mean, tendsto_const_nhds]
-  intro τ
-  obtain ⟨B, q, r⟩ := exists_radius S
-  have n : 0 < 2 * Δ * B := by positivity
-  let t s := Δ * (B - s)
-  have l := h.law_rk_sup (S.disjSum {τ}) (X := Sum.elim (fun s n => y n s) fun s n => z n s) (Y := Sum.elim y' z') (Sum.rec a.step b.step) (Sum.elim t 0) n
-  have e c : 2 * (Δ * c) * B = 2 * Δ * B * c := by ring
-  have inf {L : Lin} [Ranked L] (X Y : L.Sub Unit) := eq_sub_of_add_eq' (rk_sup_add_inf X Y)
-  refine (((((h.law_rk_sup S a.step t n).sub l).const_mul 2).add (.of_tendsto (b.step τ).tendsto_rk)).const_mul B).congr
-    (.of_forall fun k => h.ae_left.2 (.of_forall fun v o => ?_)) (h.ae_right.2 (.of_forall fun v o => ?_))
-  · rw [response_ind_eq_lenIn_ramp v (mul_pos p o) q ((a.1 k).mono r), e, ramp_eq_sup_redAt_inf_twistAt (a.1 k) v q p o, lenIn, inf]
-    simp only [Finset.sup_disjSum, Finset.sup_singleton, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, zero_mul, twistAt_eq_top (mul_pos n o) le_rfl, inf_top_eq, Spec.rk_eq, t]; ring
-  · rw [response_ind_eq_lenIn_ramp v (mul_pos p o) q (a.2.mono r), e, ramp_eq_sup_redAt_inf_twistAt a.2 v q p o, lenIn, inf]
-    simp only [Finset.sup_disjSum, Finset.sup_singleton, Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, zero_mul, twistAt_eq_top (mul_pos n o) le_rfl, inf_top_eq, Spec.rk_eq, t]; ring
-
-theorem law_response_of_tends (a : Λ.Tends y y') (b : Λ.Tends z z') (p : 0 < Δ) :
-    h.joint.Law (fun n v => response v (Δ * order V v) (y n) (z n)) fun v => response v (Δ * order V' v) y' z' := .of_near fun ε e => by
-  obtain ⟨δ, q, lt⟩ := exists_pos_mul_lt e (‖y'‖ + ‖z'‖ + 2)
-  have K {L : Lin} [World L] [Sheaves L] [Places L] (v a) {u w y z : L.SubspaceFlag} (d : d2 u y ≤ min δ 1) (k : d2 w z ≤ min δ 1)
-      (n : ‖y‖ + ‖z‖ ≤ ‖y'‖ + ‖z'‖ + 1) : |response v a u w - response v a y z| ≤ ε := by
-    rw [le_min_iff] at d k
-    have : ‖w‖ ≤ ‖z‖ + 1 := by linarith [abs_le.1 (Flag.abs_norm_sub_le w z)]
-    have := y.norm_nonneg; have := w.norm_nonneg
-    grw [abs_sub_le _ (response v a y w), abs_rampPairing_sub_left, abs_rampPairing_sub_right, rampDist_le_l2Dist, d.1, k.1]; nlinarith
-  obtain ⟨u, u', s, d, d'⟩ := a.exists_round (lt_min q one_pos)
-  obtain ⟨w, w', t, k, k'⟩ := b.exists_round (lt_min q one_pos)
-  obtain ⟨S, s, t⟩ := (s.and t).exists
-  exact ⟨_, _, h.law_response_of_stepwise s t p, (d.and (k.and ((a.norm.add b.norm).eventually_le_const (lt_add_one _)))).mono fun n l =>
-    .of_forall fun v => K v _ l.1 l.2.1 l.2.2, .of_forall fun v => K v _ d' k' (by simp)⟩
-
 end Over
 end GaussianFoundations.Motives.SubspaceLimitRule

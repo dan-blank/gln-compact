@@ -14,9 +14,6 @@ variable {𝒱 : Ultrafilter M} {𝒰 : Ultrafilter I}
 
 theorem eventually_iterated {p : M × I → Prop} : (∀ᶠ i in iterated 𝒱 𝒰, p i) ↔ ∀ᶠ m in 𝒱, ∀ᶠ n in 𝒰, p (m, n) := .rfl
 theorem tendsto_snd_iterated : Tendsto Prod.snd (iterated 𝒱 𝒰 : Filter (M × I)) 𝒰 := fun _ h => eventually_iterated.2 (.of_forall fun _ => h)
-theorem tendsto_fst_iterated : Tendsto Prod.fst (iterated 𝒱 𝒰 : Filter (M × I)) 𝒱 := fun _ h =>
-  eventually_iterated.2 (Eventually.mono h fun _ h => .of_forall fun _ => h)
-
 instance [Unbounded (𝒰 : Filter I)] : Unbounded (iterated 𝒱 𝒰 : Filter (M × I)) := .of_tendsto tendsto_snd_iterated
 
 theorem tendsto_iterated {f : M × I → ℝ} {g : M → ℝ} {a : ℝ} (h : ∀ m, Tendsto (fun n => f (m, n)) 𝒰 (𝓝 (g m))) :

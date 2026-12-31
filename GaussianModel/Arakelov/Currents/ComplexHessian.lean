@@ -27,13 +27,6 @@ theorem levi_eq (a b) : levi u x a b = ∑ j, ∑ l, a j * hess u x j l * conj (
 
 theorem hess_congr (h : u =ᶠ[𝓝 x] w) : hess u x = hess w x := by simp only [hess, levi, h.fderiv.fderiv_eq]
 
-theorem hess_sum {ν : Type} [Fintype ν] {u : ν → (σ → ℂ) → ℝ} (d : ∀ k, ContDiffAt ℝ 2 (u k) x) (c : ν → ℝ) :
-    hess (fun z => ∑ k, c k * u k z) x = ∑ k, (c k : ℂ) • hess (u k) x := by
-  have e : fderiv ℝ (fun z => ∑ k, c k * u k z) =ᶠ[𝓝 x] fun z => ∑ k, c k • fderiv ℝ (u k) z := (eventually_all.2 fun k => (d k).eventually (by simp)).mono fun z d =>
-    (HasFDerivAt.fun_sum fun k _ => ((d k).differentiableAt (by simp)).hasFDerivAt.const_mul _).fderiv
-  have e := e.fderiv_eq.trans (HasFDerivAt.fun_sum fun k _ => ((d k).fderiv_right (m := 1) le_rfl).differentiableAt_one.hasFDerivAt.fun_const_smul (c k)).fderiv
-  ext; simp [hess, levi, e, Matrix.sum_apply, Complex.ext_iff, mul_add, mul_sub, sum_add_distrib]
-
 theorem isHermitian_hess (d : ContDiffAt ℝ 2 u x) : (hess u x).IsHermitian := by
   have s := d.isSymmSndFDerivAt (by simp)
   ext j l; simp [hess, levi, Complex.ext_iff, s (Pi.single l 1), s (I • Pi.single l 1)]
@@ -48,14 +41,6 @@ theorem hess_linear (d : ContDiffAt ℝ 2 u x) (B : Matrix κ σ ℂ) : hess (fu
   ext j k
   refine Eq.trans (by simp [hess, levi, e, L, smul_vecMul]; exact ⟨rfl, rfl⟩) ((levi_eq (u := u) (x := x) (B j) (B k)).trans ?_)
   rw [sum_comm]; simp [mul_apply, sum_mul]
-
-theorem wirtinger_eq {n} {u : (Fin n → ℂ) → ℝ} {x} (d : ContDiffAt ℝ 2 u x) : Matrix.of (fun j l => wirtinger (-I) j (wirtinger I l (u ·)) x) = hess u x := by
-  ext j l
-  have e : wirtinger I l (u ·) =ᶠ[𝓝 x] fun z => fderiv ℝ u z (Pi.single l 1) + I * fderiv ℝ u z (Pi.single l I) := (d.eventually (by simp)).mono fun z d => by
-    simp [wirtinger, show fderiv ℝ (u · : _ → ℂ) z = _ from (ofRealCLM.hasFDerivAt.comp z (d.differentiableAt (by simp)).hasFDerivAt).fderiv]
-  have h b := ofRealCLM.hasFDerivAt.comp x ((d.fderiv_right (m := 1) le_rfl).differentiableAt_one.hasFDerivAt.clm_apply (hasFDerivAt_const b _))
-  rw [of_apply, wirtinger, e.fderiv_eq.trans ((h _).add ((h _).const_mul I)).fderiv]
-  simp [hess, levi, Complex.ext_iff, ← Pi.single_smul, sub_eq_add_neg]
 
 def quadratic (H : Matrix σ σ ℂ) (z : σ → ℂ) : ℝ := (∑ j, ∑ l, z j * H j l * conj (z l)).re
 

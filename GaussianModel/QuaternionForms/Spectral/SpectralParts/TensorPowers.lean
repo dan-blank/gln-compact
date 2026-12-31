@@ -25,13 +25,6 @@ theorem tendsto_meanTo (μ : Measure (Pt R)) [IsFiniteMeasure μ] (h : ∀ n, Is
     (.of_forall fun x => by simpa using tendsto_lenTo_isPow (fun n => ((h n).map x.hom).map (𝒪.incl _)) (by simp) s)
   simpa [abs_of_nonneg] using div_le_of_le_mul₀ n.cast_nonneg o ((x.lenTo_le (by positivity) (p n)).trans_eq (mul_comm n.cast s))
 
-theorem _root_.QuaternionForms.Pt.measure_ext_lenTo [HasConst R] {μ ν : Measure (Pt R)} [μ.Regular] [ν.Regular]
-    (e : ∀ a s, 0 ≤ s → ∫⁻ x, .ofReal (x.lenTo s a) ∂μ = ∫⁻ x, .ofReal (x.lenTo s a) ∂ν) : μ = ν := Pt.measure_ext_min fun a s o =>
-  (ENNReal.toReal_eq_toReal_iff' (lintegral_min_ne_top μ) (lintegral_min_ne_top ν)).1 <|
-    tendsto_nhds_unique (tendsto_meanTo μ (isPow_tensorPower default · a) o.le) <| (tendsto_meanTo ν (isPow_tensorPower default · a) o.le).congr fun n => by
-      rw [integral_eq_lintegral_of_nonneg_ae (.of_forall (by simp)) (by fun_prop), ← e _ _ (by positivity),
-        integral_eq_lintegral_of_nonneg_ae (.of_forall (by simp)) (by fun_prop)]
-
 theorem eventually_le_lenTo [VComplete E] (ρ : Act R (𝒪 E)) (o : 0 ≤ s) (l : r < meanTo ρ.measure a s) :
     ∀ᶠ n : ℕ in atTop, ∃ b, IsPow a n b ∧ b ⫫ ρ ∧ n * r ≤ lenTo (n * s) (ρ.pad b : E) := by
   obtain ⟨A, _, _, χ, φ, ι, e, c, K⟩ := exists_algebra ρ
@@ -123,20 +116,6 @@ theorem Parts.eventually_rks_lt (o : 0 ≤ s) (u : 0 ≤ t) (l : ρ.measure.real
   refine lt_of_mul_lt_mul_left ?_ (mul_pos N (sub_pos.2 g)).le
   linarith [lenTo_sub_le (s := n * s) (by positivity) (le_add_of_nonneg_right u) (ρ.pad (p n) : E),
     mul_nonneg u (rks_nonneg (n * s) (ρ.pad (p n) : E)), lenTo_mono (s := n * r) (ρ.pad (p n) : E) (le_add_of_nonneg_right u)]
-
-theorem Act.tendsto_rks_pow (l : 0 < s) (e : ρ.measure {x | x.len a = .ofReal s} = 0) :
-    Tendsto (fun n : ℕ => rks (n * s) (ρ (p n) : E)) atTop (𝓝 (ρ.measure.real {x | x.len a ≤ .ofReal s})) := by
-  refine tendsto_order.2 ⟨fun c q => ?_, fun c q => by simpa using eventually_rks_lt h k l.le le_rfl q⟩
-  have G : ∀ᶠ r in 𝓝[<] s, 0 ≤ r ∧ r < s := Ico_mem_nhdsLT l
-  obtain ⟨r, L, o, g⟩ := (((tendsto_slope ρ.measure l.le (nhdsLT_le_nhdsNE s) (G.mono fun _ => And.left)
-    ((measure_eq_zero_iff_ae_notMem.1 e).mono fun _ => Not.elim)).eventually_lt_const (sub_lt_sub_left q _)).and G).exists
-  rw [div_lt_iff_of_neg (sub_neg.2 g), real_univ] at L
-  filter_upwards [((Act.tendsto_lenTo_pow h k r).sub (Act.tendsto_lenTo_pow h k s)).eventually_const_lt L,
-    tendsto_natCast_atTop_atTop.eventually_gt_atTop (0 : ℝ)] with n L N
-  rw [← sub_div, lt_div_iff₀ N] at L
-  have A := le_lenTo_sub (s := n * r) (r := n * s) (by positivity) (by gcongr) (ρ.pad (p n) : E)
-  rw [one_sub_rks_pad (by positivity)] at A
-  exact lt_of_mul_lt_mul_left (by linarith) (mul_pos N (sub_pos.2 g)).le
 
 theorem Act.tendsto_rks_pow_const (l : 0 ≤ s) : Tendsto (fun n => rks s (ρ (p n) : E)) atTop (𝓝 (ρ.measure.real {x | x.len a = 0})) := by
   refine tendsto_order.2 ⟨fun c q => .of_forall fun n => ?_, fun c q => by simpa using eventually_rks_lt (c := c) h k le_rfl l (by simpa)⟩

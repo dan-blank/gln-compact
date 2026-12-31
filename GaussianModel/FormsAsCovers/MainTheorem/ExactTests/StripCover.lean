@@ -53,20 +53,12 @@ noncomputable def Class.Purity.lower (h : ζ.Purity z V H Z κ' m) : ζ.Purity z
     lean := h.lean.imp fun _ => .imp_right fun h l Y _ σ s C concavity on => (eventually_lower le (h l Y σ s C concavity on)).mono fun _ h f R a n b c R₀ d e t p dom ε q =>
       (h f R a n b c R₀ d e t p dom ε q).mono fun _ h _ _ _ M x y u => op_raise (f.le le) x _ M ▸ h (isTest_raise.2 x) (isTest_raise.2 y) u }
 
-theorem Class.IsPureLow.lower {Z₀} (h : ζ.IsPureLow z V H Z Z₀ κ' m) : ζ.IsPureLow z V H Z Z₀ κ m := h.imp fun _ => .imp_right fun h l Y _ σ s C concavity on =>
-  (eventually_lower le (h l Y σ s C concavity on)).mono fun _ h f R a n b c R₀ d e t p dom ε q => (h f R a n b c R₀ d e t p dom ε q).mono fun _ h _ _ _ M x y u v =>
-    op_raise (f.le le) x _ M ▸ h (isTest_raise.2 x) (isTest_raise.2 y) u v
-
 theorem Class.IsCauchy.lower (h : ζ.IsCauchy V H Z κ' m) : ζ.IsCauchy V H Z κ m := fun ε p => (h ε p).imp fun _ h Y _ σ s =>
   (eventually_lower le (h Y σ s)).mono fun _ h f R a b i c j d _ _ t M on => by exact op_raise (f.le le) t _ M ▸ h f R a b i c j d (isTest_raise.2 t) on
 
 theorem Class.HasSmallDefect.lower [HasField n] {pr : P → Pair n} (h : ζ.HasSmallDefect pr V H Z κ') : ζ.HasSmallDefect pr V H Z κ := fun R one ε p =>
   (h R one ε p).imp fun _ => .imp_right <| .imp fun _ h => h.mono fun _ h => h.mono fun _ h i Y _ ρ σ e => (eventually_lower le (h i Y ρ σ e)).mono fun _ h f N a b c =>
     (h f N a b c).mono fun _ h χ M t => op_raise (f.le le) t _ M ▸ h χ M (isTest_raise.2 t)
-
-theorem Class.IsSlow.lower [HasField n] {pr : P → Pair n} {u} (h : ζ.IsSlow pr z u V H Z κ') : ζ.IsSlow pr z u V H Z κ := fun R one ε p =>
-  (h R one ε p).imp fun _ => .imp_right <| .imp fun _ h => h.mono fun _ h i => (h i).mono fun _ h Y _ ρ σ r s e => (eventually_lower le (h Y ρ σ r s e)).mono fun _ h f N a b c =>
-    (h f N a b c).mono fun _ h _ _ t M on => op_raise (f.le le) t _ M ▸ h (isTest_raise.2 t) on
 
 theorem Class.HasGraphs.lower [HasField n] {pr : P → Pair n} {g} : ζ.HasGraphs pr z V g H Z κ' m → ζ.HasGraphs pr z V g H Z κ m :=
   .imp fun _ => .imp_right fun h β i => (h β i).imp fun _ h Q low w p l s => (h Q low w p l s).imp (·.lower le) (.imp (·.lower le) (.imp (·.lower le) (.imp (·.lower le)
@@ -80,60 +72,8 @@ theorem exists_anomaly : ∃ f, ∀ c : Chain n, max (c.G f) 0 = c.z := ⟨-(Rea
 
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {pr : P → Pair n}
 
-theorem exists_unit (h : IsFamily pr) : ∃ a ∈ units P, a ⊔ 0 = fun p => (pr p).chain.z := let ⟨f, e⟩ := exists_anomaly n; ⟨_, h.chains.unit f, funext fun _ => e _⟩
-
 variable [NeZero n] [IsGauss (Fld n)] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) {K' : Patch.Complexify (Graph.base n) 1} (rot : K'.rot = Graph.GraphBandOrders.acting (Graph.base n) i)
   {ε : ℝ} {ψ : ℝ → ℝ} {A : TubeFamily N pr ε} (band : A.IsBand o ψ V) (near : ∀ σ, ψ σ ≠ 0 → |σ| ≤ 1 / 5) (one : ψ ≤ 1)
 include hi two rot band near one
-
-theorem TubeFamily.IsBand.graph_mem {p} (z : 0 < (pr p).chain.z) (deep : (pr p).chain.z < V p) :
-    0 < (pr p).det.mirror.z ∧ (pr p).det.mirror.z ≤ 4 * (pr p).det.z ∧ ‖graphOf K' (pr p).det‖ ∈ Icc 4⁻¹ 4 := by
-  have z' := (pr p).chain.mirror.z_nonneg.lt_of_ne' fun e => z.ne' ((band.legs p (z.trans deep)).2 e)
-  have quat := (isQuaternion_det hi two z z').1
-  rw [← (legs_det _).1] at z deep; rw [← (legs_det _).2] at z'
-  obtain ⟨M, -, order⟩ := band.strict.order
-  have low : 8 * (pr p).det.z < depth (pr p).det * ψ (spot (pr p).det) := by
-    have := (abs_le.1 ((order p).2 quat)).2
-    dsimp at this; linarith [(pr p).det.fibreWeight_nonneg N, (pr p).det.fibreWeight_nonneg A.d, mul_nonneg A.nonneg z.le]
-  have small := abs_le.1 (near _ (right_ne_zero_of_mul (low.trans' (by positivity)).ne'))
-  replace low := low.trans_le (mul_le_of_le_one_right (depth_nonneg _) (one _))
-  obtain ⟨b', q, hb', r'⟩ := Phase.base_points hi two rot _ (pr p).det_fixed z z'
-  generalize (pr p).det = c at *
-  obtain ⟨_, b, hb, -, r⟩ := Classical.epsilon_spec (p := fun q : Point 1 => ∃ κ, Polar.HasLabel K' (Tube.view c 1) κ q) ⟨q, _, b', hb', rfl, r'⟩
-  rw [graphOf]; generalize Classical.epsilon (α := Point 1) _ = q at r
-  have len := (length_eq hb r).2; have d := (depth_eq hb r).1
-  rw [Patch.view_one_mirror_z, Tube.view_z] at len
-  rw [Tube.view_z, Tube.view, depth_smul] at d
-  rw [norm_div, norm_pow, Complex.norm_of_nonneg (by positivity)]
-  have pa := norm_nonneg (q.1 0 0); have pb := norm_nonneg (q.2.1 0 * q.2.2 0)
-  generalize ‖q.1 0 0‖ = a, ‖q.2.1 0 * q.2.2 0‖ = b at len d pa pb
-  have big : 9 < a / b := by
-    have := Real.log_le_sub_one_of_pos (show 0 < max (a / b) 1 by positivity)
-    exact (lt_max_iff.1 (show 9 < max (a / b) 1 by nlinarith)).resolve_right (by simp)
-  replace pb := pb.lt_of_ne' (by rintro rfl; norm_num at big)
-  rw [max_eq_left (by linarith)] at d; rw [lt_div_iff₀ pb] at big
-  replace pa : 0 < a := by linarith
-  rw [spot, d, mul_div_cancel_left₀ _ z.ne', Real.exp_neg, Real.exp_log (by positivity), show c.mirror.z / c.z * (1 + (a / b)⁻¹ ^ 2) = (a ^ 2)⁻¹ by rw [← len]; field_simp,
-    Real.log_inv] at small
-  have lo : 4 / 5 ≤ a ^ 2 := by linarith [Real.log_le_sub_one_of_pos (pow_pos pa 2)]
-  have up : a ^ 2 ≤ (4 / 5)⁻¹ := le_inv_of_le_inv₀ (by simp) (by linarith [Real.one_sub_inv_le_log_of_pos (pow_pos pa 2)])
-  rw [← len, mul_div_cancel_left₀ _ z'.ne']
-  refine ⟨z', by grw [← lo, ← sq_nonneg b]; linarith, ?_, ?_⟩
-  · grw [show b ≤ a / 9 by linarith, show a ^ 4 / (a ^ 2 + (a / 9) ^ 2) ^ 5 = (81 / 82) ^ 5 / (a ^ 2) ^ 3 by field_simp; norm_num, up]; norm_num
-  grw [← sq_nonneg b, show a ^ 4 / (a ^ 2 + 0) ^ 5 = 1 / (a ^ 2) ^ 3 by rw [add_zero]; field_simp, ← lo]; norm_num
-
-theorem TubeFamily.IsBand.exists_strip (h : IsFamily pr) (β : ℂ) {w : ℝ} (pos : 0 < w) {l : ℕ} (deep : 1 ≤ l) :
-    ∃ Q, IsStrip (fun p => (pr p).chain.z) V (fun p => graphOf K' (pr p).det) β w l Q ∧ IsBasic (fun p => (pr p).det) 0 (-Q) ∧
-      ∀ p, ‖graphOf K' (pr p).det - β‖ ≤ w / 8 → min (pr p).chain.z (V p - l * (pr p).chain.z) ≤ max (Q p) 0 := by
-  obtain ⟨⟨S, basic, -, le, k⟩, f, e⟩ := And.intro (Exact.exists_strip hi two rot h.dets β pos) (exists_anomaly (Graph.base n))
-  simp only [(legs_det _).1] at le
-  replace k {p} z (on : 0 < V p - l * (pr p).chain.z) :=
-    have g := band.graph_mem hi two rot near one z ((le_mul_of_one_le_left z.le (mod_cast deep)).trans_lt (sub_pos.1 on)); k p g.1 g.2.1
-  replace basic : IsBasic (fun p => (pr p).det) 0 (-fun p => min (S p) (V p - l * (pr p).chain.z)) :=
-    (basic.sup (band.base.basic.add (((IsBasic.unit f).sup .zero).smul l.cast_nonneg))).congr fun p => by simp [e, (legs_det _).1, ← max_neg_neg, neg_add_eq_sub]
-  refine ⟨_, ⟨pos.le, basic.convex h.dets (zero_mem _), fun p => min_le_of_left_le (le p), fun {p} on => ?_⟩, basic, fun p small => (le_or_gt _ 0).elim le_max_of_le_right fun on => ?_⟩
-  all_goals obtain ⟨a, b⟩ := lt_min_iff.1 on
-  · exact ⟨(k (a.trans_le (le p)) b).1 a, sub_pos.1 b⟩
-  rw [(k a b).2 small, (legs_det _).1]; exact le_max_left ..
 
 end FormsAsCovers.Summit.Exact

@@ -49,12 +49,6 @@ theorem exists_bundle_divisorHeight_le (h : HasDiv v x₀ (⇑ψ - ⇑ψ') R s �
   have ⟨_, b, k, d⟩ := (W.hasDiv_iff h.mass_eq).1 h
   ⟨_, W.bdl_iff.2 b, W.divHt_eq h.mass_eq b ▸ k, d⟩
 
-theorem size_nonneg (h : HasDiv v x₀ σ R s δ) : 0 ≤ s := by
-  obtain ⟨W⟩ := nonempty_bridge h.1
-  obtain ⟨ψ, ψ', rfl, e⟩ := h.exists_profiles
-  obtain ⟨B, b, k, -⟩ := (W.hasDiv_iff e).1 h
-  exact (twistHt_nonneg (W.divisorDegree_sub e) b).trans k
-
 theorem _root_.Grand.hasDiv_zero (r₀ : v.Rational x₀) : HasDiv v x₀ 0 R s δ ↔ ∃ B, v.Subbundle₃ B ∧ v.ht B ≤ s ∧ dist B R ≤ δ := by
   have e {B : Ω.Sub (ι ⊕ κ)} (b : v.Subbundle₃ B) : divHt v x₀ 0 0 B = v.ht B := by simp [divHt, marking, Slopes.markedHeight_twist_zero b]
   exact ⟨fun h => have ⟨B, b, h⟩ := (sub_self ⇑(0 : Profile G) ▸ h : HasDiv v x₀ (⇑(0 : Profile G) - ⇑(0 : Profile G)) R s δ).exists_bundle_divisorHeight_le; ⟨B, b, e b ▸ h⟩,

@@ -78,26 +78,4 @@ theorem skoda_steps (c : ∀ i, IsConvex (V i)) (m : ℕ) : letI W := Finset.uni
         ((ih (D := D + V i) (by rw [add_sub_right_comm]; exact Divisors.add_mem room (c i))).trans (iSup_mono' fun f => ⟨Fin.cons i f, by simp [Fin.sum_univ_succ, add_assoc]⟩))))
     all_goals rw [Finset.card_univ]; module
 
-theorem exists_sum [AddCommGroup E] [Module ℚ E] (exp : E →+ X.E n) (φ : ι → E) {c : ℝ} (pos : 0 < c) {s} :
-    letI A := Finset.univ.sup' Finset.univ_nonempty fun i p => X.val n p (exp (φ i))
-    IsConvex (D - c • A) → s ∈ Diagonal.secs X (D + A) → ∃ (κ : Type) (_ : Fintype κ) (a : κ → X.self.Fn) (ψ : κ → E),
-      (∀ k, a k ∈ Diagonal.secs X D ∧ ψ k ∈ convexHull ℚ (.range φ)) ∧ ∑ k, a k * X.self.embed ((X.chart n).x (exp (ψ k))) = s := by
-  set A := Finset.univ.sup' Finset.univ_nonempty fun i p => X.val n p (exp (φ i))
-  intro room m
-  have unit (φ) : IsConvex (X.val n · φ) := Divisors.unit_mem (X.unit n φ)
-  obtain ⟨N, z, large⟩ := ((eventually_gt_atTop 0).and (tendsto_natCast_atTop_atTop.eventually_ge_atTop (Fintype.card ι * (1 + d) / c))).exists
-  have z' : (0 : ℝ) < N := mod_cast z
-  let V (i p) := X.val n p (exp ((N : ℚ)⁻¹ • φ i))
-  have eq : Finset.univ.sup' Finset.univ_nonempty V = (N : ℝ)⁻¹ • A := by ext p; simp [V, A, map_rat_smul, Rat.smul_def, Finset.mul₀_sup' (inv_pos.2 z').le]
-  have steps := skoda_steps (X := X) (D := D) (V := V) (fun _ => unit _) N
-  simp only [eq, ← Nat.cast_smul_eq_nsmul ℝ, smul_inv_smul₀ z'.ne'] at steps
-  have more := Divisors.add_mem room (Divisors.smul_mem (sub_nonneg.2 ((div_le_comm₀ pos z').1 large)) (Finset.sup'_induction _ _ (fun _ a _ => Divisors.sup_mem a) fun i _ => unit _ : IsConvex A))
-  obtain ⟨t, sum⟩ := exists_parts (steps (by convert more using 0; exact iff_of_eq (congrArg IsConvex (by push_cast; module))) m)
-  let ψ (f : Fin N → ι) := ∑ k, (N : ℚ)⁻¹ • φ (f k)
-  obtain ⟨a, mem, e⟩ := exists_terms_sum (D := D) (s := s) (x := fun f => (X.chart n).x (exp (ψ f))) (t := fun f => t f * termwise X (X.self.embed ((X.chart n).x (-exp (ψ f)))))
-    (by simpa only [A, sub_add_cancel] using! Divisors.add_mem ‹IsConvex (D - c • A)› (Divisors.smul_mem pos.le (Finset.sup'_induction _ _ (fun _ a _ => Divisors.sup_mem a) fun i _ => unit _ : IsConvex A)))
-    (fun f => Fibres.Finer.sec_congr (F := X.self.wide) (D' := D) (X.self.wide.mul (t f).2 (monomial_mem (-exp (ψ f)))) (by ext; simp [V, ψ]))
-    (by simpa only [mul_assoc, ← map_mul, ← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one, map_one, mul_one] using! sum)
-  exact ⟨_, inferInstance, a, ψ, fun f => ⟨mem f, (convex_convexHull ..).sum_mem (by simp) (by simp [z.ne']) fun k _ => subset_convexHull _ _ ⟨_, rfl⟩⟩, e⟩
-
 end FormsAsCovers.Summit.Far.Cone

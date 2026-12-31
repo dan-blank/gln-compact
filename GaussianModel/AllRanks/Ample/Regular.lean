@@ -214,9 +214,6 @@ theorem Up.of_subgradient {J : ι → Type} [∀ i, Fintype (J i)] [∀ i, Nonem
   rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.2 ((h2 i y).trans ((L i y).1 ⟨y, rfl⟩))), sub_le_iff_le_add']
   exact (L i y).2 (Set.forall_mem_range.2 fun x => h3 i x y)
 
-theorem Up.regular (h : S.Up w) (hu : S.Regular u) (H : S.Thin fun i x => w i x - u i x) : S.Regular w := by
-  simpa using ((h.add hu.down).mem H).regular.add hu
-
 namespace Mem
 theorem congr (h : S.Mem u) (H : ∀ i x, u i x = v i x) : S.Mem v := funext₂ H ▸ h
 

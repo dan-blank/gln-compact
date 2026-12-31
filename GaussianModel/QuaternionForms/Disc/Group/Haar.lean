@@ -133,8 +133,6 @@ namespace Scaled
 theorem Line.map_pos (h : Line D) : (haar D).map pos = volume := by rw [map_pos_haar, posMeasure, ite_eq_left h]
 theorem Line.measurePreserving (h : Line D) : MeasurePreserving pos (haar D) := ⟨measurable_pos, h.map_pos⟩
 theorem Line.haar_fibre (h : Line D) (a : ℝ) : haar D {σ | pos σ = a} = 0 := h.measurePreserving.preimage_null (measure_singleton a)
-theorem Line.haar_inertia (h : Line D) : haar D (inertia D) = 0 := h.haar_fibre 0
-
 theorem Cyclic.haar_fibre (h : Cyclic D ℓ) (σ : D) : haar D {τ | Scaled.pos τ = Scaled.pos σ} = 1 :=
   (haar_preimage (.singleton (Scaled.pos σ))).trans (by simp [posMeasure, h.not_line])
 

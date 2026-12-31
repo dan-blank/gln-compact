@@ -36,32 +36,6 @@ theorem Persists.congr {b c : Place k → ℝ} (e : b =ᶠ[cofinite] c) : Persis
   have e := window_congr (g := fun v : DegOne k => b v) (h := fun v => c v) compact ((Subtype.val_injective.tendsto_cofinite.eventually e).mono fun _ => congrArg _)
   exact (t cont compact).congr' (e.add (e.comp_tendsto (tendsto_atTop_add_const_right _ y tendsto_id)))⟩
 
-theorem persists_square (P : F.ImaginaryQuadraticCuspFormHypotheses) (t : Tempered (F.α σ)) : Persists fun v => (F.α σ v).sum.re ^ 2 := by
-  obtain ⟨C, le⟩ := t.bounded (.of_forall (P.card_α σ))
-  obtain ⟨τ, -, dual, -⟩ := P.dual σ
-  have one := windows_of_mean (mean_square P t) fun v => norm_mul_le_of_le (le v) ((RCLike.norm_conj _).trans_le (le v))
-  have simple {m : ℝ} (ge : 1 ≤ m + m) (h : Windows (fun v : DegOne k => ((F.α σ v).sum.re ^ 2 : ℝ)) m) : Persists fun v => (F.α σ v).sum.re ^ 2 :=
-    ⟨0, m + m, ge, fun u c k => by simpa only [add_zero, Complex.ofReal_add, add_mul] using (h c k).add (h c k)⟩
-  have square (z : ℂ) : (z.re ^ 2 : ℝ) = 2⁻¹ * (z * conj z) + 4⁻¹ * (z * z + conj (z * z)) := by
-    rw [Complex.ofReal_pow, Complex.re_eq_add_conj, map_mul]; ring
-  obtain h | ⟨s, e⟩ := rankin P t (τ := τ) (t.mono fun v => by simp [dual])
-  · simp only [dual, ← map_multiset_sum, Complex.conj_conj] at h
-    have le v := norm_mul_le_of_le (le v) (le v)
-    exact simple (m := 2⁻¹) (by norm_num) (((one.mul _).add (((windows_of_mean h le).add
-      (windows_of_mean h.star fun v => (RCLike.norm_conj _).trans_le (le v))).mul _)).congr (.of_forall fun v => (square _).symm) (by simp))
-  replace e v : (F.α σ v).sum * (F.α σ v).sum = osc s v * ((F.α σ v).sum * conj (F.α σ v).sum) := by
-    nth_rw 2 [e]; rw [Multiset.sum_map_mul_right, Multiset.map_id', dual, ← map_multiset_sum]; ring
-  replace square v := square (F.α σ v).sum
-  simp only [e, map_mul, ← oscillation_neg₂, Complex.conj_conj, mul_comm (conj _)] at square
-  obtain rfl | ne := eq_or_ne s 0
-  · exact simple (m := 1) (by simp) (one.congr (.of_forall fun v => by simp only [square, neg_zero, oscillation_zero]; ring) rfl)
-  refine ⟨Real.pi / s, 1, le_rfl, fun u c k => ?_⟩
-  convert (((one c k).add ((one c k).comp (tendsto_atTop_add_const_right _ (Real.pi / s) tendsto_id))).const_mul 2⁻¹).add
-    (((one.cancel (τ := s) (y := Real.pi / s) (by simp [mul_div_cancel₀ _ ne]) c k).add
-      (one.cancel (τ := -s) (y := Real.pi / s) (by simp [mul_div_cancel₀ _ ne]) c k)).const_mul 4⁻¹) using 2
-  · simp only [square, window_add k, window_mul, Function.comp, id]; ring
-  · push_cast; ring
-
 variable [IsImaginaryQuadratic k] (h : Equipped L) (K : F.SatisfiesClassicalTheorems) (t : Tempered (F.α σ))
 include h K t
 
@@ -78,13 +52,6 @@ theorem orthogonal_or (r : Represents Θ α) : Mean (fun v => (F.α σ v).sum * 
   induction l using Multiset.induction with
   | empty => simpa using (mean_one (F := k)).mul 0
   | cons τ l ih => exact ((zero τ (by simp)).add (ih fun τ m => zero τ (by simp [m]))).congr (by simp [mul_add]) (add_zero 0)
-
-theorem isSimple_form : IsSimple Θ (F.α σ) := fun β γ p q e => by
-  have zero {β γ} (p : Represents Θ β) (e : ∀ᶠ v in cofinite, γ v ≠ 0 ∧ F.α σ v = β v + (γ : Place k → Multiset ℂ) v) :=
-    (orthogonal_or h K t p).resolve_right fun ⟨_, le⟩ => have ⟨v, le, ne, e⟩ := (le.and e).exists; by simp [e, ne] at le
-  have := (((zero p (e.mono fun _ e => e.2)).add (zero q (e.mono fun _ e => ⟨e.1, e.2.2.trans (add_comm ..)⟩))).add ((mean_square K.1.some t).mul (-1))) 0
-  have := (residue_congr (g' := 0) this (eventually_degOne.2 (e.mono fun v e _ => by simp [e.2.2]; ring)) rfl).nonneg fun _ => le_rfl
-  norm_num at this
 
 theorem uncorrelated (no : ¬Represents Θ (F.α σ)) {L' : Lin} [World L'] {Θ' : GaussianFoundations.Integers.Theta L'}
     (back : ∀ {α : Place k → Multiset ℂ}, Represents Θ' α → Represents Θ α) {b : Place k → ℝ} {B} (le : ∀ v, |b v| ≤ B)

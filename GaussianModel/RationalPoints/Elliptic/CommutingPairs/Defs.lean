@@ -58,7 +58,6 @@ private theorem onto_iff [Ranked L] : (∀ w, ∃ v ∈ P pencil, v 0 = w) ↔ �
     ⟨fun h => by simpa [h] using r, fun h => eq_of_le_of_rk_le le_top (by simpa [h] using r.ge)⟩
   simpa [eq_top_iff, eq_bot_iff, SetLike.le_def, f, funext_iff, (Equiv.funUnique Unit L.M).forall_congr_left, -top_le_iff, -le_bot_iff] using this
 
-theorem exists_coords_of_onto [Ranked L] (s : ∀ w, ∃ v ∈ P pencil, v 0 = w) : ∃ x y, P.HasCoords x y := exists_coords s (onto_iff.1 s)
 theorem exists_coords_of_inj [Ranked L] (i : ∀ v ∈ P pencil, v 0 = 0 → v = 0) : ∃ x y, P.HasCoords x y := exists_coords (onto_iff.2 i) i
 
 namespace HasCoords
@@ -81,12 +80,6 @@ theorem equation (h : P.HasCoords x y) : y ^ 2 = x ^ 3 - x := AddMonoidHom.ext f
 section
 omit [Ground k] [Linear k L]
 
-theorem isGraph_x (h : P.HasCoords x y) : IsGraph ((P line).map (.pull (Sum.elim (fun _ => 0) fun _ => 1))) x := fun v => by
-  simp only [mem_map, h _, exists_exists_eq_and, eq_comm (b := ![_, _, _, _])]; simp [funext_iff, Unique.forall_iff, eq_comm]
-
-theorem isGraph_y (h : P.HasCoords x y) : IsGraph ((P line).map (.pull (Sum.elim (fun _ => 0) fun _ => 3))) y := fun v => by
-  simp only [mem_map, h _, exists_exists_eq_and, eq_comm (b := ![_, _, _, _])]; simp [funext_iff, Unique.forall_iff, eq_comm]
-
 theorem line_mem (h : P.HasCoords x y) (hx : IsGraph X x) (hy : IsGraph Y y) (C : Class L) (cx : C X) (cy : C Y) : C (P line) := by
   obtain ⟨A, m, c⟩ := exists_line hx hy
   exact Lin.Sub.ext (fun v => (m v).trans (h v).symm) ▸ c C cx cy
@@ -102,41 +95,9 @@ variable (L) in
 def const (p : M k) : Point k L := (LPoint.const L p).toPoint
 
 @[simp] theorem const_zero : const L (0 : M k) = 0 := rfl
-theorem mem_const {p : M k} {v} : v ∈ const L p E ↔ v ∈ VPoint.const L.M p E := by rw [← LPoint.toV_const]; rfl
-theorem mem_const_line {p : M k} {v} : v ∈ const L p line ↔ ∃ w, v = fun i => coord p i • w := by
-  rw [mem_const, VPoint.const_apply _ .line, line, mem_ordinary_span]
-
-theorem const_mem (C : Class L) [C.HasScalars k] (p : M k) (E : M k → Submodule k (ι → k)) : C (const L p E) := (LPoint.const_in p).mem E
-
-theorem hasCoords_const {a b : k} (h : (curve k).Nonsingular a b) :
-    (const (k := k) L (.some a b h)).HasCoords (DistribMulAction.toAddMonoidEnd k _ a) (DistribMulAction.toAddMonoidEnd k _ b) := fun v =>
-  mem_const_line.trans <| exists_congr fun w => by
-    change _ ↔ v = ![w, a • w, a • a • w, b • w]
-    simp [coord, funext_iff, Fin.forall_fin_succ, sq, mul_smul]
-
-private theorem const_eq (p : M k) : const L p = (0 : Point k L).toL.point fun _ => p :=
-  toL_injective (by rw [LPoint.toL_point _ (.const p), LPoint.map_eq_const, const, LPoint.toL_toPoint])
-
-theorem const_add (p q : M k) : const L (p + q) = const L p + const L q := by simp only [const_eq]; rw [LPoint.add_point _]
-theorem const_neg (p : M k) : const L (-p) = -const L p := by simp only [const_eq]; rw [LPoint.neg_point _]
-theorem const_smul (a : GaussianInt) (p : M k) : const L (a • p) = a • const L p := by simp only [const_eq]; rw [LPoint.smul_point _ _]
-theorem const_nsmul (a : ℕ) (p : M k) : const L (a • p) = a • const L p := by simp only [const_eq]; rw [LPoint.nsmul_point _ _]
-
-theorem isSum_const [Tensor L] [Siteless k L] (p q : M k) : (const L p).IsSum (const L q) (const L (p + q)) :=
-  const_add (L := L) p q ▸ isSum_add (const_mem (Apart _) p line)
-
 variable {W W' : L.Sub Unit}
 
 private theorem splitsOn_base (c : IsCompl W W') : P.toL.base.SplitsOn W W' := by simp [SplitsOn, c.sup_eq_top]
-
-theorem splitsOn (c : IsCompl W W') (h : (P line).SplitsOn W W') (E : M k → Submodule k (ι → k)) : (P E).SplitsOn W W' :=
-  LPoint.splitsOn (P := P.toL) c (splitsOn_base c) (fun _ => h) E
-
-theorem splitsOn_const (c : IsCompl W W') (p : M k) (E : M k → Submodule k (ι → k)) : (const L p E).SplitsOn W W' := by
-  obtain ⟨e, -, -, s⟩ := exists_window_projection k c
-  refine splitsOn c (s.2 fun x m => ?_) E
-  obtain ⟨w, rfl⟩ := mem_const_line.1 m
-  exact mem_const_line.2 ⟨e w, by simp⟩
 
 theorem exists_window (c : IsCompl W W') (h : (P line).SplitsOn W W') (h' : (Q line).SplitsOn W W') :
     ∃ R : Point k L, ∀ {ι : Type} [Finite ι] (E : M k → Submodule k (ι → k)), R E = P E ⊓ W.pow ι ⊔ Q E ⊓ W'.pow ι := by

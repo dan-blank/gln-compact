@@ -147,8 +147,6 @@ theorem height_add_le : (y + z).height ≤ y.height + z.height := by
   refine ⟨a + a, le_trans ?_ h, by rw [← e, add_comm a]; exact (dist_add_le ..).trans_lt (by rwa [dist_comm])⟩
   rw [add_self, height_smul, ofReal_ofNat, two_mul]; gcongr
 
-theorem height_mid_le : 2 * (mid y z).height ≤ y.height + z.height := by simpa [← two_smul_mid] using height_add_le y z
-
 end
 
 variable {L : Lin} [World L] {ι : Type} [Finite ι]

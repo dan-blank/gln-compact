@@ -90,15 +90,6 @@ theorem AreLinear.sub : AreLinear X l p N 𝒵 θ a → AreLinear X l p N 𝒵 �
   ⟨B + C, fun x m => ((h x m).and (k x m)).mono fun i h => ⟨h.1.1, fun Y R _ _ _ E e => ((h.1.2 e).and (h.2.2 e)).mono fun j h => by
     rw [Pi.sub_apply, map_sub]; exact (abs_sub _ _).trans ((add_le_add h.1 h.2).trans_eq (by ring))⟩⟩
 
-theorem AreLinear.hasDeep (h : AreLinear X l p N 𝒵 θ a) {t : Test H} (k : ∀ F c, (∀ᶠ j in atTop, |derive H (Cox.const d 0) (θ j) F 0| ≤ c) → |t F| ≤ c) :
-    HasDeep X l p 𝒵 (N · • t) a := fun _ _ _ lim _ _ _ _ _ deep mem _ z => by
-  obtain ⟨B, h⟩ := h
-  obtain ⟨ε, z, lt⟩ := exists_pos_mul_lt z |B|
-  obtain ⟨x, thin, m⟩ := ((deep.thin z).and (Ioc_mem_nhdsGT one_half_pos)).exists
-  filter_upwards [lim.eventually (h x m), mem, thin] with i h e thin
-  rw [LinearMap.smul_apply, smul_eq_mul, abs_mul, abs_of_pos h.1]
-  exact ((le_div_iff₀' h.1).1 (k _ _ (h.2 e))).trans (add_le_add le_rfl ((mul_le_mul (le_abs_self B) thin (thin_nonneg ..) (abs_nonneg B)).trans lt.le))
-
 variable {ζ : Class P} {z V : P → ℝ} {U Z : P × ℝ → ℝ} {σ : Q → P × ℝ} {B R : ℝ}
 
 theorem eventually_pole (valid : (ζ.pull (σ · |>.1)).IsValid m) (div : (fun y => V (σ y).1) ∈ (whole Q).Div) (unit : (σ · |>.2) ∈ units Q) : ∀ᶠ H in polars Q,

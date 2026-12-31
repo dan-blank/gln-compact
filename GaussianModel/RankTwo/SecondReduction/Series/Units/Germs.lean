@@ -44,11 +44,6 @@ theorem germ_top : Φ.Germ S (⊤ : (Φ.Star.Red D).Sub ι) fun _ => ⊤ := by s
 theorem germ_ball (n : 0 ≤ a) (l : a ≤ D) : Φ.Germ S (fibMod D (ball a)) fun s => (Φ.deep s.2.1 a s.2.2).pow ι :=
   ⟨_, by rw [limRed, lim_ball Φ n], fun _ => near_ball n l⟩
 
-theorem exists_germ {A : ℕ → Φ.K.Mod ι} (h : ∀ n u, ∃ R, Φ.Analytic S R ∧ R u = A n) (D) : ∃ Z, Φ.Germ S (Φ.limRed D A) Z := by
-  choose R a e using h
-  choose Z z using fun n u => (a n u).exists_near u D
-  exact ⟨fun s => Z s.1 s.2.1 s.2.2, A, rfl, fun n u => e n u ▸ z n u⟩
-
 namespace Germ
 variable (z : Φ.Germ S V Z)
 include z

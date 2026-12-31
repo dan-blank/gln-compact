@@ -1,5 +1,8 @@
 import GaussianModel.QuaternionForms.GlobalCurve.Cover.Defs
-import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Main
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Cover
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Ultrapower
+import GaussianModel.Foundations.Main
 
 noncomputable section
 namespace QuaternionForms.Global.Export
@@ -58,10 +61,6 @@ theorem Basic.op_smul_mem {a : E} : MulOpposite.op a • v ∈ vecs φ Y ↔ (φ
 theorem Basic.le_rk_span (φ : OpsIn E Λ) (v : ι → E) (Y) : .ofReal (exc (col φ v) Y) ≤ Rk (Eᵐᵒᵖ ∙ v) (vecs φ Y) := by
   rw [Rk_span, excess_columnModule]
   exact le_iInf₂ fun a h => ENNReal.ofReal_le_ofReal (sub_le_sub_left (by simpa using rk_mono (op_smul_mem.1 h)) _)
-
-theorem saturated_vecs (φ : OpsIn E Λ) (X : Λ.Sub ι) : Saturated (vecs φ X) := fun _ h v m => by
-  have := (le_rk_span φ v X).trans ((Rk.mono_left ((Submodule.span_singleton_le_iff_mem ..).2 m)).trans h.le)
-  exact col_le.1 (excess_eq_zero₂.1 (le_antisymm (by simpa using this) (by simp)))
 
 namespace Onto
 variable (o : Onto φ F)

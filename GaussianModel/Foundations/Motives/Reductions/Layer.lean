@@ -68,28 +68,14 @@ theorem liftAt_layerAt : liftAt v h (layerAt v h Z) = Z ⊓ (twistAt v a s).pow 
   refine le_antisymm ?_ (sup_le k (le_liftAt ..))
   rw [sup_comm, ← sup_inf_assoc_of_le _ (by gcongr; linarith [h.pos]), sup_comm]; exact le_inf l (liftAt_le ..)
 
-theorem layerAt_comap (f : Mat κ ι) {Z} (k : (twistAt v a (s + b)).pow ι ≤ Z) : layerAt v h (Z.comap f) = (layerAt v h Z).comap f := by
-  refine (Lax.comap_le ..).antisymm ((layerAt_liftAt v h _).ge.trans (Lax.mono _ (map_le_iff.1 ?_)))
-  have l := liftAt_le v h ((layerAt v h Z).comap f)
-  have := (layerAt_le_iff v h (Z' := Z)).1 ((layerAt_map v h f l).trans_le (map_le_iff.2 (layerAt_liftAt ..).le))
-  rwa [sup_eq_left.2 k, inf_eq_left.2 (map_le_iff.2 (l.trans (pow_le_comap _ f)))] at this
-
 theorem dist_liftAt : a * dist (liftAt v h Y) (liftAt v h Y') = b * dist Y Y' := by
   simp only [dist_eq_excess_add_excess, mul_add, ← excess_layerAt₂ v h (liftAt_le v h _) (le_liftAt v h _), layerAt_liftAt]
-
-theorem rk_liftAt : a * rk (liftAt v h Y) = b * rk Y + Nat.card ι * (a - s - b) := by
-  have := rk_layerAt v h (liftAt v h Y); have p := h.pos'
-  rw [layerAt_liftAt, inf_eq_left.2 (liftAt_le ..), inf_eq_right.2 (le_liftAt ..), rk_pow, rk_twistAt v (add_nonneg h.1 h.2.le) h.le] at this
-  rw [this]; field_simp; ring
 
 @[simp] theorem liftAt_le_iff {Y Y' : (Loc v b).Sub ι} : liftAt v h Y ≤ liftAt v h Y' ↔ Y ≤ Y' := by
   simpa [inf_eq_left.2 (liftAt_le v h Y), sup_eq_left.2 (le_liftAt v h Y')] using (layerAt_le_iff v h (Z := liftAt v h Y) (Z' := liftAt v h Y')).symm
 
 @[fun_prop] theorem continuous_liftAt : Continuous (liftAt (ι := ι) v h) :=
   (LipschitzWith.of_dist_le' (K := b / a) fun Y Y' => by rw [div_mul_eq_mul_div, le_div_iff₀' h.pos', dist_liftAt]).continuous
-
-theorem on_layerAt {Z : (Loc v a).Sub ι} (o : On S Z) : On S (layerAt v h Z) :=
-  let ⟨T, s, c, e⟩ := o; ⟨T, s, c, fun g f => by rw [← layerAt_perm, e g f]⟩
 
 def layerMap : Flag.Map ((Loc v a).Sub Unit) ((Loc v b).Sub Unit) :=
   .ofQuot (fun Z => layerAt v h Z) (fun _ _ => (layerAt v h).mono) (by simp) (twistAt v a (s + b)) (twistAt v a s) (div_pos h.pos h.pos') fun Z => by

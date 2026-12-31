@@ -85,7 +85,6 @@ theorem ball_zero : (ball 0 : K.Mod ι) = integers.pow ι := twist_zero _
 @[simp] theorem twist_ball (s t : ℝ) : twist s (ball t : K.Mod ι) = ball (s + t) := twist_twist ..
 @[gcongr] theorem ball_le_ball (h : t ≤ s) : (ball s : K.Mod ι) ≤ ball t := twist_le_twist h le_rfl
 @[simp] theorem span_ball (t : ℝ) : span (ball t : K.Mod ι) = ⊤ := by ext; simp [ball]
-theorem integers_eq : (integers : K.Mod Unit) = ball 0 := by ext; simp [ball]
 @[simp] theorem ball_pow (t : ℝ) : (ball t : K.Mod Unit).pow ι = ball t := by ext; simp [ball]
 theorem mem_ball_iff {x} : x ∈ (ball t : K.Mod ι) ↔ ∀ i, (fun _ => x i) ∈ (ball t : K.Mod Unit) := by rw [← ball_pow (ι := ι), mem_pow]
 @[simp] theorem ball_prod (t : ℝ) : (ball t : K.Mod ι).prod (ball t : K.Mod κ) = ball t := by ext; simp [ball]

@@ -55,7 +55,6 @@ theorem rk_le_thick (r : 0 ∈ X.unmarkedPoints) (m k D) : rk (X.sections m D) �
 
 def val (X : Line 𝓜) (m : ℕ) (α : ℝ) : L.Sub Unit := X.step m 0 ⌊α * m⌋₊
 
-theorem val_mono (X : Line 𝓜) (m) : Monotone (val X m) := fun _ _ _ => Lines.step_mono X m 0 (by gcongr)
 theorem le_val (l : D ≤ α * m) : X.step m 0 D ≤ val X m α := Lines.step_mono X m 0 (Nat.le_floor l)
 
 def count (X : Line 𝓜) (α : ℝ) (m : ℕ) : ℝ := (𝔼 g, rk ((conjLine g X).sections m ⌈α * m⌉₊)) / m

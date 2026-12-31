@@ -125,14 +125,6 @@ end
 variable (h : y.Labelled u g)
 include h
 
-theorem deg_eq {B} (b : MeasurableSet B) {V : QuotientVectorBundle (Fin 2 × σ → M k)} {n : ℕ} {N : Herm (Fin 2 × σ)} (e : V.cls = n * Vect.L k N) (H) (ξ : Fin 2 → ℝ) :
-    W.ht (ξ · • u) (y.div H V.bot ⊓ (g B).pow _) - W.ht (ξ · • u) (y.div H V.top ⊓ (g B).pow _) =
-      n * (∫ m in B, (∑ j, ∑ l, ξ j.1 * ξ l.1 * (N j l : ℂ) * m j.2 l.2).re ∂g.law) / (H : ℝ) ^ 2 :=
-  deg_eq_of_map (f := fun m => m) (c := measurable_id) (by rwa [g.map_id]) h.invariant b e H ξ
-
-theorem eta_top [DecidableEq σ] (j) : y.eta 1 (Pi.single j 1) ⊤ u = ∫ m, (m j j).re ∂g.law := by
-  simpa using (eta_eq_integral h.invariant (measurable_rowHeight (Pi.single j 1)) (by simpa using h.scale _)).2.2 _ .univ
-
 theorem exists_pairing [Complete K] [DecidableEq σ] (j l : σ) {v : Label K Prop} (p : ∀ B, y.Invariant (v B)) (com : v.Commute g) :
     let ht x a := W.ht x (y.point 1 0 a line ⊓ (v {p | p}).pow _)
     ∃ β₁ β₂ : Form (Fin 2 → E), (∀ x (c : GaussianInt), ht x (Pi.single j 1 + Pi.single l c) =

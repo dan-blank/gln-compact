@@ -60,32 +60,4 @@ theorem Saturates.size_sup (h : A.Saturates B) (k : A.Saturates C) (i : A.Satura
     inf_le_left h.flat_sub i.flat_sub t.modulo ρ p w
   linarith [t.size_add ρ p w]
 
-theorem size_cube [DecidableEq ε] {N : Finset ε → Pieces φ} (f : A.Flat) (h : ∀ F, A.Saturates (N F))
-    (d : ∀ F G e, Disjoint F G → e ∉ F → e ∉ G → (N (insert e F) ⊓ G.sup fun i => N (insert i F)) = G.sup fun i => N (insert i (insert e F)))
-    (s : ∀ F G : Finset ε, Disjoint F G → ∀ {a b : M.nef} {δ}, 0 ≤ δ → b - a = M.wt δ →
-      A.obj a ⊓ (G.sup fun i => N (insert i F)).obj b ≤ (G.sup fun i => N (insert i F)).obj a) {F G} (o : Disjoint F G) :
-    A.Saturates (G.sup fun i => N (insert i F)) ∧ ∀ {n} (ρ : State M (UnitBallSubring₆ K) n) {a b : M.nef} {δ}, 0 ≤ δ → b - a = M.wt δ →
-      ∑ E ∈ G.powerset, (-1) ^ E.card * ρ.size ((N (E ∪ F)).mod.quot a b) =
-        ρ.size ((N F).mod.quot a b) - ρ.size ((G.sup fun i => N (insert i F)).mod.quot a b) := by
-  induction G using Finset.induction generalizing F with
-  | empty =>
-    have z : A.Saturates ⊥ := ⟨f, fun _ _ _ _ _ x m _ => ⟨0, by simp, by rw [kos_zero]; exact (funext m).symm⟩, fun _ => bot_le, s F ∅ o⟩
-    refine ⟨z, fun ρ _ _ _ p w => ?_⟩
-    have q := presents_quot (⊥ : Pieces φ) p w
-    have g := z.flat_sub.mod.good p w
-    rw [Finset.powerset_empty, Finset.sum_singleton, Finset.empty_union, Finset.sup_empty, Finset.card_empty]
-    linarith [q.size_add (B := ⊥) q q le_rfl le_rfl ρ g g g]
-  | insert e G n ih =>
-    rw [Finset.disjoint_insert_right] at o
-    obtain ⟨u, x⟩ := ih o.2
-    obtain ⟨v, y⟩ := ih (Finset.disjoint_insert_left.2 ⟨n, o.2⟩)
-    replace s := @s F _ (Finset.disjoint_insert_right.2 o)
-    rw [← d F G e o.2 o.1 n] at v y
-    rw [Finset.sup_insert] at s ⊢
-    have t : A.Saturates _ := ⟨f, (h _).exact.sup u.exact v.exact, sup_le (h _).le u.le, s⟩
-    refine ⟨t, fun ρ a b _ p w => ?_⟩
-    have r E (m : E ∈ G.powerset) : (insert e E).card = E.card + 1 := Finset.card_insert_of_notMem (Finset.notMem_of_mem_powerset_of_notMem m n)
-    simp +contextual only [Finset.sum_powerset_insert n, r, Finset.insert_union_comm, pow_succ, mul_neg_one, neg_mul, Finset.sum_neg_distrib]
-    linarith [x ρ p w, y ρ p w, (h _).size_sup u v t ρ p w]
-
 end SteinbergRankThree.Bundles.Pieces

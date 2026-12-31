@@ -101,12 +101,6 @@ def rank (P : L.Sub Unit) (f : Op k) : ℝ := ⨅ G : Grading (up j '' M.ring) P
 
 def naturalOrOffSiteOperators : Set (Op L) := up j '' M.ring ∪ {a | Lies M.sitesᶜ a}
 
-def SameFactors {ι : Type} [Fintype ι] (a : ι → Op k) (η : ℝ) (P P' : L.Sub Unit) : Prop :=
-  ∃ (T : Set Site) (c : T.Countable) (G : Grading (up j '' (M.pad c).ring) P) (G' : Grading (up j '' (M.pad c).ring) P'),
-    (∀ i, Lies (M.sites ∪ T) (G.e i) ∧ Lies (M.sites ∪ T) (G'.e i)) ∧
-    (∀ l, ∃ D, Definable (M.naturalOrOffSiteOperators j) D ∧ G.step l = P ⊓ D) ∧ (∀ l, ∃ D, Definable (M.naturalOrOffSiteOperators j) D ∧ G'.step l = P' ⊓ D) ∧
-    NearIso η G.total G'.total (fun i => G.gr (up j (a i))) fun i => G'.gr (up j (a i))
-
 end Mod
 
 def product {L : Lin} [Sited L] (g : ℕ → Laurent.Sym) (P : ℕ → L.Sub Unit) (n : ℕ) : L.Sub Unit := (Finset.range n).inf fun i => perm (g i) (P i)

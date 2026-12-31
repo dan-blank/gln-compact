@@ -72,6 +72,4 @@ theorem isModuli_iff : c.IsModuli M ↔ M = c.moduli := by
   have e : M.image j = c.moduli.image j := (h.eq t).trans (c.isModuli_moduli.eq t).symm
   simpa using congrArg (SubField.preimage j) e
 
-theorem existsUnique_moduli : ∃! M, c.IsModuli M := by simp [isModuli_iff]
-
 end GaussianFoundations.Moduli.SmoothCurve

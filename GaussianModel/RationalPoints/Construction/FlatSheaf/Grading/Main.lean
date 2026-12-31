@@ -30,18 +30,4 @@ theorem exists_subquot (h : W.IsWeaklyFlat 𝒰) (Q : Subquot K Unit) (bot : ∀
   obtain ⟨F', g'⟩ := (keeps.isWeaklyFlat_chain_stages Λ'.tendsto_size h).exists_gives sw Λ'
   exact ⟨_, Λ', F', g', t.isSubquot r g' e, rfl, keeps.isWeaklyFlat_chain_stages Λ'.tendsto_size h, fun _ => keeps.isFlat Λ'.tendsto_size⟩
 
-theorem exists_graded (h : W.IsFlat 𝒰 B) (G : M → F.Grading) (𝒱 : Ultrafilter M) : ∃ C : M → W.Chain, (∀ m, (C m).Tends Λ F (G m).step) ∧
-    (W.graded C fun m => (G m).n).IsFlat (iterated 𝒱 𝒰) B ∧ ∃ (K' : Lin) (_ : Ranked K') (_ : Complete K') (_ : Module k K'.M) (_ : Linear k K')
-      (Λ' : (W.graded C fun m => (G m).n).Limit (iterated 𝒱 𝒰) k K') (F' : FlatSheaf k U K') (γ : Graded G 𝒱 F'), Λ'.Gives F' ∧
-        ∀ {ι : Type} [Finite ι] {R : M → ℕ → W.Family ι} {X}, (∀ m l, Λ.To (R m l) (X m l)) → Λ'.To (induced C _ R) (γ.lim X) := by
-  choose C keeps t using fun m => g.exists_tends sw (G m).mono (G m).neutral
-  have flat : (W.graded C fun m => (G m).n).IsFlat (iterated 𝒱 𝒰) B := by
-    refine ⟨(tendsto_iterated fun m => ?_).2 tendsto_const_nhds, h.moments.elim fun q k =>
-      ⟨(1 + (1 : ℝ≥0) : ℝ) • q, fun q d => eventually_iterated.2 (.of_forall fun m => ?_)⟩⟩
-    · simpa [Chain.size_eq, (G m).zero, (G m).last] using ((t m).lim (G m).n).tendsto_excess₂ ((t m).lim 0)
-    · simpa only [ENNReal.coe_one, one_mul] using (keeps m).moments (G m).n 1 k q d
-  obtain ⟨K', _, _, _, _, Λ', F', g'⟩ := flat.isWeaklyFlat_of_isFlat.exists_sheaf k sw
-  obtain ⟨γ, e⟩ := Stages.exists_graded t g'
-  exact ⟨C, t, flat, K', ‹_›, ‹_›, ‹_›, ‹_›, Λ', F', γ, g', e⟩
-
 end GaussianFoundations.Points.Construction.Flat.Stages.Limit.Gives

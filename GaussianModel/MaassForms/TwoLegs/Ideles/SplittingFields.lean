@@ -147,24 +147,4 @@ theorem exists_larger (P : p.Prime) (im : Q.tr ^ 2 < 4 * Q.nm) (sp : SplitsAt Q 
     refine ⟨(j - x) / k, (j - y) / k, by simpa [this], ?_, ?_⟩ <;> dsimp only <;> field_simp
     exacts [by linear_combination -a, by linear_combination b - j * a]
 
-include Q in
-theorem _root_.Maass.Legs.exists_splitsAt [CompleteSpace E] (p : Away ℓ) : ∃ Q : Quadratic ℓ E, Q.tr ^ 2 < 4 * Q.nm ∧ SplitsAt Q p ∧ Generates Q := by
-  have P : ℓ.Prime := Fact.out
-  obtain ⟨Q, im, sp⟩ : ∃ Q : Quadratic ℓ E, Q.tr ^ 2 < 4 * Q.nm ∧ SplitsAt Q p := by
-    obtain ⟨u, v, e⟩ := Nat.isCoprime_iff_coprime.2 ((Nat.coprime_primes P p.2.1).2 p.2.2.symm)
-    have e : (u * ℓ : ZMod p) = 1 := by simpa using congrArg (Int.cast : ℤ → ZMod p) e
-    obtain ⟨n, l⟩ := exists_nat_gt ((Q.tr + ℓ * (u * (1 - Q.tr))) ^ 2 - 4 * (Q.nm - ℓ * u * Q.nm))
-    obtain ⟨Q', a, b⟩ := exists_congruent Q (u * (1 - Q.tr)) (p * n - u * Q.nm)
-    have : (n : ℤ) ≤ ℓ * p * n := mod_cast Nat.le_mul_of_pos_left n (Nat.mul_pos P.pos p.2.1.pos)
-    refine ⟨Q', by rw [a, b]; linarith, 0, 1, zero_ne_one, ?_, ?_⟩
-    · rw [a]; push_cast; linear_combination (Q.tr - 1 : ZMod p) * e
-    · rw [b]; push_cast; rw [ZMod.natCast_self]; linear_combination (Q.nm : ZMod p) * e
-  induction h : (4 * Q.nm - Q.tr ^ 2).toNat using Nat.strong_induction_on generalizing Q with | _ n ih
-  by_cases g : Generates Q
-  · exact ⟨Q, im, sp, g⟩
-  obtain ⟨Q', sp, k, l, e⟩ := exists_larger Q p.2.1 im sp g
-  have pos : 0 < 4 * Q'.nm - Q'.tr ^ 2 := pos_of_mul_pos_right (e ▸ sub_pos.2 im) (sq_nonneg _)
-  have := e ▸ lt_mul_of_one_lt_left pos (one_lt_pow₀ (a := (k : ℤ)) (mod_cast l) two_ne_zero)
-  exact ih _ (by omega) Q' (sub_pos.1 pos) sp rfl
-
 end Maass.Legs.AutomorphicFormDictionary

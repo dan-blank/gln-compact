@@ -1,6 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Rays.BandOfSlope
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Divisors.ConvexLimitDegree
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.RoundTests.DoubleTestSpecialFibre
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.DoubleTest
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.RoundTests.AgreementOneLevel
 
 set_option backward.isDefEq.respectTransparency false

@@ -32,8 +32,6 @@ theorem pull (h : Made m Λ X) (k : Made m Λ Y) (l : f ∈ Λ) : Made m Λ (X �
 
 protected theorem inf (h : Made m Λ X) (k : Made m Λ Y) : Made m Λ (X ⊓ Y) := (h.pull k Λ.one_mem).congr (by simp)
 protected theorem pre (h : Made m Λ X) (l : f ∈ Λ) : Made m Λ (pre X f) := by simpa using top.pull h l
-protected theorem bot : Made m Λ ⊥ := by simpa using top.img (m := m) Λ.zero_mem
-
 protected theorem sup (h : Made m Λ X) (k : Made m Λ Y) : Made m Λ (X ⊔ Y) :=
   (solve 1 Empty.elim (Y := ![X, Y]) (by simp [h, k]) (by simp) (by simp)).congr fun x => by
     simp [mem_solve, Fin.exists_fin_succ_pi, Submodule.mem_sup, and_assoc]

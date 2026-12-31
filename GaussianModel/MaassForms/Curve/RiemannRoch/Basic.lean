@@ -178,8 +178,6 @@ theorem le_marks : S ≤ T.marks M ↔ S ≤ (T.K 0).pow ι ∧ ∀ m ∈ M, S �
 
 theorem marks_le : T.marks M ≤ (T.K 0).pow ι := inf_le_left
 
-theorem marks_le_mark {m} (h : m ∈ M) : T.marks M ≤ T.mark m.1 m.2 := inf_le_right.trans (iInf₂_le m h)
-
 @[simp] theorem marks_empty : T.marks (∅ : Marking Ω G P ι) = (T.K 0).pow ι := by simp [Frame.marks]
 
 theorem marks_anti (h : N ⊆ M) : T.marks M ≤ T.marks N := inf_le_inf_left _ (biInf_mono h)

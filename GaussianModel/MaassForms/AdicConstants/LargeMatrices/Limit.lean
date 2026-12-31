@@ -34,9 +34,6 @@ theorem add (h : Λ.ToMap f g) (h' : Λ.ToMap f' g') : Λ.ToMap (fun n => f n + 
 
 end ToMap
 
-theorem limMap_congr (e : ∀ᶠ n in 𝒰, f n = f' n) : Λ.limMap f = Λ.limMap f' :=
-  congrArg Classical.epsilon (funext fun _ => propext ⟨(ToMap.congr · e), (ToMap.congr · (e.mono fun _ => .symm))⟩)
-
 variable {Λ} in
 theorem To.toMap {G} (t : Λ.To (fun n => (f n).graph) G) : Λ.ToMap f (Λ.limMap f) := Classical.epsilon_spec
   ⟨.ofGraph G ((t.map _).unique (by simpa using Λ.to_top)) ((t.comap _).unique (by simpa using Λ.to_bot)), by simpa [ToMap]⟩
@@ -188,9 +185,6 @@ theorem tendsto_unit_lim : Tendsto (fun n => (W n).unit / c n) 𝒰 (𝓝 (lim �
 theorem to_lim {ι : τ → Type} (R : Chart ι) {a} (m : Adic.Admissible a) :
     Λ.To (fun n => ((W n).act (R.kernel a)).graph) ((lim Λ W h).act (R.kernel a)).graph := (isLimit_lim ..).to_act R m
 
-theorem extends_lim {M : ∀ n, Wide τ F (L n)} (h') {f : K →+* F} (x : ∀ᶠ n in 𝒰, (M n).Extends (W n).toMatrices f) :
-    (lim Λ M h').Extends (lim Λ W h).toMatrices f := fun R _ a => Limit.ToMap.unique (to_lim Λ M h' R (a.map f)) (to_lim Λ W h R a) (x.mono fun _ x => x R a)
-
 end
 
 section
@@ -214,10 +208,6 @@ theorem tendsto_unit_stretch : Tendsto (fun n => (e n : ℝ) * (W n).unit / c n)
 
 theorem to_stretch {ι : τ.stretch 𝒰 e → Type} (R : Chart ι) {a} (m : Adic.Admissible a) :
     Λ.To (fun n => ((W n).act ((R.term n).kernel fun i => a (n, i))).graph) ((stretch Λ e W h).act (R.kernel a)).graph := (isLimit_stretch ..).to_act R m
-
-theorem extends_stretch {M : ∀ n, Wide τ F (L n)} (h') {f : K →+* F} (x : ∀ᶠ n in 𝒰, (M n).Extends (W n).toMatrices f) :
-    (stretch Λ e M h').Extends (stretch Λ e W h).toMatrices f := fun R _ a =>
-  Limit.ToMap.unique (to_stretch Λ e M h' R (a.map f)) (to_stretch Λ e W h R a) ((x.and a.term).mono fun n x => x.1 (R.term n) x.2)
 
 end
 

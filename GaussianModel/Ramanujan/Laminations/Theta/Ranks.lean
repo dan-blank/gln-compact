@@ -165,21 +165,6 @@ theorem eventually_good [E.RegularNear C.Z] : ∀ᶠ a in X.large, ∀ n, (E.sec
     with a h n
   exact (F.dual n).good V E (top _) (by rwa [(F.zero n).1])
 
-theorem tendsto_colour {E : X.Sheaf D} (c : E.Colouring C 𝒞) (V : C.Compact) (B : 𝒞) (f : Map Y X) {D' : ℕ → LenCat K}
-    (T : ∀ n, LenFunctor K D (D' n) (((p : ℝ) ^ n) ^ X.dim)⁻¹) {M : Y.Sheaf D} (u : M ⟶ M) {b : Y.G} (φ : ∀ a, M.obj (b + f.deg a) ≅ (E.sec V.V).obj a)
-    (act : ∀ a a', ∀ x ∈ X.deg (a' - a), M.act _ _ (f.ring x) ≫ (φ a').hom = (φ a).hom ≫ (E.sec V.V).act a a' x)
-    (col : ∀ a, u.app _ ≫ (φ a).hom = (φ a).hom ≫ (c.e V B).app a) (a : X.G) :
-    Tendsto (fun n => (((p : ℝ) ^ n) ^ X.dim)⁻¹ * rank ((c.e ((F.dual n).times V) B).app a)) (hyperfilter ℕ)
-      (𝓝 (rank (((F.theta f T).map u).app (b + f.deg a)))) := by
-  refine (F.tendsto_rank f T u _).congr fun n => ?_
-  rw [termMap, System.rank_map_eq_mul_kerRank, (F.dual n).rank_colour V E c]
-  have (l l' b₁ b₂) (e : b + f.deg l = b₁) (e' : b + f.deg l' = b₂) (m : ∀ i j, ((F.level n 0).system (.id X)).r i j ∈ X.deg (l' - l)) :
-      kerRank (fun i j => M.act b₁ b₂ (((F.level n 0).system f).r i j)) (u.app b₁) =
-        kerRank (fun i j => (E.sec V.V).act l l' (((F.level n 0).system (.id X)).r i j)) ((c.e V B).app l) := by
-    subst e e'; exact kerRank_congr (φ l) (φ l') (fun i j => act _ _ _ (m i j)) (col l)
-  rw [this (a + (F.level n 0).a) (a + ((F.level n 0).a + (F.level n 0).a + (F.level n 0).a)) _ _ (by simp [add_assoc]) (by simp [add_assoc])
-    (((F.level n 0).system (.id X)).mem' a)]
-
 end Frames
 
 end RamanujanBound.Variety

@@ -17,14 +17,6 @@ instance {ι : Type*} (R : ι → Type*) [∀ i, Ring (R i)] [∀ i, RegularRing
 
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-theorem quasi_of_sub {f : M →ₗ[R] N} (g : N →ₗ[R] M)
-    (h : ∃ s : N →ₗ[R] M, ∀ x, (f - f ∘ₗ g ∘ₗ f) (s ((f - f ∘ₗ g ∘ₗ f) x)) = (f - f ∘ₗ g ∘ₗ f) x) : ∃ g : N →ₗ[R] M, ∀ x, f (g (f x)) = f x := by
-  obtain ⟨s, h⟩ := h
-  refine ⟨g + (.id - g ∘ₗ f) ∘ₗ s ∘ₗ (.id - f ∘ₗ g), fun x => ?_⟩
-  have := h x
-  simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply] at this ⊢
-  rw [map_add, map_sub, this]; abel
-
 variable [RegularRing R]
 
 instance : RegularRing Rᵐᵒᵖ := ⟨fun x => let ⟨y, h⟩ := RegularRing.regular x.unop; ⟨.op y, MulOpposite.unop_injective (by simpa [mul_assoc] using h)⟩⟩

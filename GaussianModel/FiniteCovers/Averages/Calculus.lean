@@ -34,8 +34,6 @@ theorem burden_nonneg : 0 ≤ T.burden W z := Finset.sum_nonneg fun i _ => T.tot
 @[simp] theorem weigh_const (c : ℝ) : T.weigh W z (fun _ _ => c) = T.burden W z * c := by simp [weigh, burden, total_mul_const, Finset.sum_mul]
 theorem weigh_const_mul (c : ℝ) : T.weigh W z (fun i ζ => c * f i ζ) = c * T.weigh W z f := by
   simp only [weigh, mul_left_comm _ c, total_const_mul, Finset.mul_sum]
-theorem weigh_add (h : ∀ i, BddReal (f i)) (k : ∀ i, BddReal (g i)) : T.weigh W z (fun i ζ => f i ζ + g i ζ) = T.weigh W z f + T.weigh W z g := by
-  simp only [weigh, mul_add, T.total_add ((W.confined _).mul (h _)) ((W.confined _).mul (k _)), Finset.sum_add_distrib]
 @[fun_prop] theorem bddReal_weigh {α : Type*} [MeasurableSpace α] {z : α → Z} (h : ∀ i, BddReal (f i)) (k : Measurable z) :
     BddReal fun x => T.weigh W (z x) f := bddReal_sum fun i => T.bddReal_total ((W.confined i).mul (h i)) k
 @[fun_prop] theorem bddReal_burden {α : Type*} [MeasurableSpace α] {z : α → Z} (k : Measurable z) : BddReal fun x => T.burden W (z x) :=
@@ -59,9 +57,6 @@ variable {κ κ' : Z → ℝ} {m m' : Z → L.SubspaceFlag} {x y : L.SubspaceFla
 theorem integrable_respond (k : Confined κ) (h : BddFlags m) (z : Z) (y : L.SubspaceFlag) {a : PrimePlace L → ℝ} (j : Measurable a := by fun_prop) :
     Integrable (fun ω => κ (T.θ ω * z⁻¹) * response ω.2 (a ω) (m (T.θ ω * z⁻¹)) y) (weights D) :=
   T.integrable_of_zero z k (by have := k.1; fun_prop) (by simp +contextual)
-theorem respond_add (k : Confined κ) (k' : Confined κ') (h : BddFlags m) (t z y) :
-    T.respond (fun ζ => κ ζ + κ' ζ) m t z y = T.respond κ m t z y + T.respond κ' m t z y := by
-  simp only [respond, add_mul]; exact integral_add (T.integrable_respond k h z y) (T.integrable_respond k' h z y)
 theorem respond_sub (k : Confined κ) (k' : Confined κ') (h : BddFlags m) (t z y) :
     T.respond (fun ζ => κ ζ - κ' ζ) m t z y = T.respond κ m t z y - T.respond κ' m t z y := by
   simp only [respond, sub_mul]; exact integral_sub (T.integrable_respond k h z y) (T.integrable_respond k' h z y)
@@ -92,8 +87,6 @@ theorem respond_aut (τ : Aut L) (t z y) : T.respond κ (fun ζ => τ • m ζ) 
 @[simp] theorem respond_zero (t z) : T.respond κ m t z 0 = 0 := by simp [respond]
 variable (k : Confined κ) (p : ∀ ζ, 0 ≤ κ ζ)
 include k p
-theorem le_respond (h : BddFlags m) (t z y) : T.total (fun ζ => κ ζ * pair (m ζ) y) z ≤ T.respond κ m t z y :=
-  integral_mono (T.integrable_total (k.mul (h.pair (.const y))) z) (T.integrable_respond k h z y) fun _ => mul_le_mul_of_nonneg_left (pair_le_rampPairing ..) (p _)
 theorem respond_four (h : BddFlags m) (h' : BddFlags m') (t z y y') :
     |T.respond κ m t z y - T.respond κ m' t z y - T.respond κ m t z y' + T.respond κ m' t z y'| ≤
       T.total (fun ζ => κ ζ * d2 (m ζ) (m' ζ)) z * d2 y y' := by simpa only [abs_of_nonneg (p _)] using T.respond_four_abs k h h' t z y y'
@@ -141,7 +134,6 @@ variable (t : ℝ) (z : Z)
 
 theorem isAverage : IsAverage (T.gain W m t z) (T.mixed W m t z) := by
   rw [gain_eq T W t z h, mixed_eq T W t z h]; exact MarkedPlaceFamily.isAverage _ (bddFlags_view T W z h)
-theorem bdl_mixedMarking (τ) : Bdl (T.mixed W m t z τ) := by rw [mixed_eq T W t z h]; exact MarkedPlaceFamily.bundle_average _ (bddFlags_view T W z h) τ
 theorem mean_mixed : (T.mixed W m t z).mean = T.weigh W z fun i ζ => (m i ζ).mean := by
   rw [mixed_eq T W t z h, weigh_eq T W t z fun i => (h i).mean, MarkedPlaceFamily.mean_eq _ (bddFlags_view T W z h)]
 theorem gain_four (h' : ∀ i, BddFlags (m' i)) (y y') : |T.gain W m t z y - T.gain W m' t z y - T.gain W m t z y' + T.gain W m' t z y'| ≤
@@ -163,27 +155,16 @@ theorem norm_mixed_le : ‖T.mixed W m t z‖ ≤ T.weigh W z (‖m · ·‖) :=
   rw [mixed_eq T W t z h, weigh_eq T W t z fun i => (h i).norm]; exact MarkedPlaceFamily.norm_le _ (bddFlags_view T W z h)
 theorem height_mixed_le : (T.mixed W m t z).height.toReal ≤ exp (Z.pos z - t) / W.price * T.weigh W z (‖m · ·‖) ^ 2 / 4 := by
   rw [mixed_eq T W t z h, weigh_eq T W t z fun i => (h i).norm]; exact MarkedPlaceFamily.height_le _ (bddFlags_view T W z h)
-theorem lawSupportedIn_mixed {a b : ℝ} (l : ∀ i ∈ W.index, ∀ ζ, W.κ i ζ ≠ 0 → (m i ζ).LawSupportedIn (Icc a b)) :
-    (T.mixed W m t z).LawSupportedIn (Icc (T.burden W z * a) (T.burden W z * b)) := by
-  rw [mixed_eq T W t z h, burden_eq T W t]
-  exact MarkedPlaceFamily.lawSupportedIn_avg _ (bddFlags_view T W z h) (ae_tagged (κ := fun i ω => W.κ i (T.θ ω * z⁻¹)) (by fun_prop) fun i => .of_forall fun _ => l _ i.mem _)
 theorem momentLE_mixed {B : ℝ} (l : ∀ i ζ, (m i ζ).MomentLE B) : (T.mixed W m t z).MomentLE (T.burden W z ^ 4 * B) := by
   rw [mixed_eq T W t z h, burden_eq T W t]; exact MarkedPlaceFamily.momentLE _ (bddFlags_view T W z h) fun _ => l ..
 theorem mixed_aut (τ : Aut L) : T.mixed W (fun i ζ => τ • m i ζ) t z = τ • T.mixed W m t z := by
   rw [mixed_eq T W t z h, mixed_eq T W t z fun i => (h i).aut τ, MarkedPlaceFamily.aut_eq _ (bddFlags_view T W z h)]
-theorem mixed_perm (g) : T.mixed W (fun i ζ => (m i ζ).map (.ofEmb (perm g))) t z = (T.mixed W m t z).map (.ofEmb (perm g)) := by
-  have e := Map.isEmb_ofEmb (ι := Unit) (perm (L := L) g)
-  rw [mixed_eq T W t z h, mixed_eq T W t z fun i => .of_le ((h i).1.map e.d2_le) (fun _ => (e.norm _).le) (h i).norm, MarkedPlaceFamily.perm_eq _ (bddFlags_view T W z h)]
 theorem mixed_smul {c : ℝ} (p : 0 < c) : T.mixed W (fun i ζ => c • m i ζ) t z = c • T.mixed W m (t - log c) z :=
   (T.isAverage W (fun i => (h i).smul (.const c)) t z).unique ((T.isAverage W h _ z).smul p.le (T.gain_smul W p.le ..)) fun y _ => T.gain_smul_marks W p t z y
 theorem on_mixed (o : ∀ i ∈ W.index, ∀ ζ, (m i ζ).In (On S ·)) : (T.mixed W m t z).In (On S ·) := by
   rw [mixed_eq T W t z h]; exact MarkedPlaceFamily.on_of _ (bddFlags_view T W z h) fun x => o _ x.1.mem _
 theorem le_pair_mixed (n : x.In (Neutral ·)) : (T.weigh W z fun i ζ => pair (m i ζ) x) ≤ pair (T.mixed W m t z) x := by
   rw [mixed_eq T W t z h, weigh_eq T W t z fun i => (h i).pair (.const x)]; exact MarkedPlaceFamily.le_pair _ (bddFlags_view T W z h) n
-theorem mixed_flat {C} (c : IsFlatCone C) (k : ∀ i ζ, m i ζ ∈ C) (j : y ∈ C) (e : ∀ x ∈ C, pair y x = T.weigh W z fun i ζ => pair (m i ζ) x) :
-    T.mixed W m t z = y := by
-  rw [mixed_eq T W t z h]
-  exact MarkedPlaceFamily.flat _ (bddFlags_view T W z h) c (fun _ => k ..) j fun x l => (e x l).trans (weigh_eq T W t z fun i => (h i).pair (.const x))
 theorem d2_mixed_add_smul_sq (r : R.In (Neutral ·)) {c : ι → Z → ℝ} (k : ∀ i, BddReal (c i)) (p : ∀ i ζ, 0 ≤ c i ζ) :
     d2 (T.mixed W (fun i ζ => m i ζ + c i ζ • R) t z) (T.mixed W m t z + T.weigh W z c • R) ^ 2 ≤
       2 * T.weigh W z c * (pair (T.mixed W m t z) R - T.weigh W z fun i ζ => pair (m i ζ) R) := by
@@ -271,18 +252,6 @@ theorem mixed_unmarked {p} {Δ η : ℝ} (r : R.In (Neutral ·)) (u : ∀ i ∈ 
     nlinarith [sqrt_pos.2 q]
   · have : 0 ≤ √s * ‖R‖ ^ 2 * (exp (Z.pos z - t) / W.price / Δ) := by have := W.price_pos; positivity
     exact le_of_eq_of_le (by ring) (half_le_self this)
-theorem gain_le_bessel {A : Type} [Fintype A] [DecidableEq A] {j : ι → Z → A} {ϱ} {x : A → L.SubspaceFlag} (n : ∀ i ζ, (m i ζ).In (Neutral ·)) (o : IsOrthogonalStaircase ϱ x)
-    (u : ∀ i a, MeasurableSet {ζ | j i ζ = a}) (f : y.height ≠ ∞) : T.gain W m t z y ≤
-      (√(∑ a, (T.weigh W z fun i ζ => if j i ζ = a then 1 else 0) ^ 2) + T.weigh W z fun i ζ => d2 (m i ζ + ϱ) (x (j i ζ) + ϱ)) * ‖y‖ := by
-  let : MeasurableSpace A := ⊤
-  have J (i) : Measurable (j i) := measurable_to_countable' (u i)
-  have b (a i) : BddReal fun ζ => if j i ζ = a then 1 else 0 := BddReal.comp (f := fun b => if b = a then 1 else 0) ⟨.of_discrete, 1, by grind⟩ (J i)
-  have U (a) : MeasurableSet {x : Tag W.index × PrimePlace L | j x.1.val (T.θ x.2 * z⁻¹) = a} := by
-    simpa using measurableSet_eq_fun (bddReal_view T W z (b a)).1 (measurable_const (a := 1))
-  rw [gain_eq T W t z h, weigh_eq T W t z fun i => ((h i).add (.const ϱ)).d2 (((BddFlags.of_finite x).comp (J i)).add (.const ϱ))]
-  simpa only [weigh_eq T W t z (b _), ← integral_indicator_one (U _), indicator_apply, mem_ofPred_eq, Pi.one_apply] using
-    (mixedMarkingFamily T W t z).bessel (bddFlags_view T W z h) (fun _ => n _ _) o U f
-
 omit h in
 theorem mixed_eq_avg {i} {U : Set Z} (h : BddFlags (m i)) (s : W.index = {i}) (e : W.κ i = U.indicator fun _ => W.price) :
     T.mixed W m t z = W.price • T.avg (U.indicator (m i)) t z := by

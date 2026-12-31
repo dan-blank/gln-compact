@@ -57,9 +57,6 @@ theorem isBasic (f : 𝔛.IsFamily n b) (c : 𝔛.IsChart U) : 𝔛.IsBasic (b U
 
 theorem isChart_inf (f : 𝔛.IsFamily n b) (c : 𝔛.IsChart U) : 𝔛.IsChart (U ⊓ 𝔛.support b) := 𝔛.isChart_of_isBasic c (f.mem c) (f.isBasic c)
 
-theorem support_mul (f : 𝔛.IsFamily e a) (g : 𝔛.IsFamily n b) : 𝔛.support (a * b) = 𝔛.support a ⊓ 𝔛.support b :=
-  SetLike.ext fun x => by simp [f.mem_support, g.mem_support, (f.mul g).mem_support]
-
 theorem support_pow (f : 𝔛.IsFamily e a) {m : ℕ} (h : m ≠ 0) : 𝔛.support (a ^ m) = 𝔛.support a :=
   SetLike.ext fun x => by simp [f.mem_support, (f.pow m).mem_support, h]
 

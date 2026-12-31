@@ -78,10 +78,6 @@ theorem exists_expr_values (a : v.Values A Y) {ε : ℝ} (p : 0 < ε) : ∃ (n :
   let ⟨n, T, ψ, R, m, c, d⟩ := v.exists_expr_fits (v.field_of_values a) univ_mem p
   ⟨n, T, ψ, R, fun i => ⟨(m i).1, (m i).2.1⟩, c, d, (v.tendsto_dist a (v.values_relImage c (v.values_block (m · |>.1) ψ))).eventually_lt_const d⟩
 
-theorem values_mono {F : S.Ground} (l : v.toGround.GroundFieldLe F) (g : F.Generic v.pt) (a : v.Values A Y) : Values ⟨F, _, g⟩ A Y := .of_near fun _ p =>
-  let ⟨_, _, ψ, _, m, c, d⟩ := v.exists_expr_values a p
-  ⟨_, _, values_relImage ⟨F, _, g⟩ (l.const c) (values_block ⟨F, _, g⟩ (fun i => l.frames (m i).1) ψ), d⟩
-
 theorem values_act (a : v.Values A Y) (g : G) : v.Values (v.act g A) fun y => Y (g • y) := .of_near fun _ p => by
   obtain ⟨n, T, ψ, R, m, c, d, near⟩ := v.exists_expr_values a p
   have m (i) := (m i).1

@@ -37,9 +37,6 @@ include v
 theorem seed_leaf (k) (z : b ≠ 0) : seed μ k b V ∈ leafForms n d :=
   Capelli.Q_leaf μ k d (extend b V) ⟨(Capelli.extend_slides z v.leaf.1).leaf, Capelli.extend_degree v.leaf.2⟩
 
-theorem seed_within (k) : ∃ r, ∀ b ≠ 0, seed μ k b V ∈ Newton.within n r :=
-  let ⟨_, w⟩ := v.within; ⟨_, fun b z => diffOps_within (ops_le (Capelli.Q_mem μ k)) (extend b V) (extend_within w z)⟩
-
 variable [NeZero n] (m : IsModerate N ht) (c : IsCompact L) (z : ∀ b ∈ L, b ≠ 0)
 include m c z
 
@@ -51,31 +48,6 @@ theorem ready (k) : Ready ht k fun b : L => seed μ k b V := by
   have o := Capelli.Q_source (fun _ b _ w => tame_op w b) t (fun b => Capelli.extend_slides (z b b.2) v.leaf.1)
     (fun b => Capelli.eigen_special (Capelli.extend_special (z b b.2)) v.eigen) k
   exact ⟨tame_op t (Capelli.Q_mem μ k), o.1, o.2⟩
-
-theorem ready_sub (x : Convex ℝ L) (k) :
-    Ready ht k fun a : L × L => ((‖a.1.1 - a.2.1‖⁻¹ : ℝ) : ℂ) • (seed μ k a.1 V - seed μ k a.2 V) := by
-  obtain ⟨r, w⟩ := v.within
-  have e (γ : SL(n, ℂ)) (b) : right γ (extend b V) = extend b (right γ V) := congr($((Capelli.right_extend γ b).eq) V)
-  have t := m.tame (W := fun a : L × L => ((‖a.1.1 - a.2.1‖⁻¹ : ℝ) : ℂ) • (extend a.1 V - extend a.2 V))
-    (fun a => Submodule.smul_mem _ _ (sub_mem (extend_within w (z _ a.1.2)) (extend_within w (z _ a.2.2))))
-    ((((Capelli.bdd_extend_sub (W := fun a : (L × L) × SL(n, ℂ) => right a.2 V) (v.bdd.reindex Prod.snd) c x z
-      (fun a => a.1.1.2) fun a => a.1.2.2).scale fun a => ‖a.1.1.1 - a.1.2.1‖⁻¹).index id 1 fun a => by
-        rw [id, ← mul_assoc, abs_mul]; gcongr; exact inv_mul_le_one).congr fun a x _ => by
-          simp only [map_smul, map_sub, e, Forms.smul_apply]; exact Complex.coe_smul _ _)
-  have s (b : L) := Capelli.extend_slides (z b b.2) v.leaf.1
-  have g (b : L) := Capelli.eigen_special (Capelli.extend_special (z b b.2)) v.eigen
-  have l {A B : Forms n} (a : Slides A) (b : Slides B) (c : ℂ) : Slides (c • (A - B)) :=
-    ⟨isLeafForm_iff.2 (Submodule.smul_mem _ c (sub_mem (isLeafForm_iff.1 a.leaf) (isLeafForm_iff.1 b.leaf))),
-      fun x hx t => by simp only [Forms.smul_apply, Forms.sub_apply, a.period x hx, b.period x hx],
-      fun x hx t h => by
-        simp only [Forms.smul_apply, Forms.sub_apply]; rw [smul_comm, smul_sub, a.lattice x hx t h, b.lattice x hx t h],
-      fun x hx e => by
-        simp only [Forms.smul_apply, Forms.sub_apply, map_smul, smul_comm _ c, ← smul_sum]
-        simp [smul_sub, a.contract x hx e, b.contract x hx e]⟩
-  have o := Capelli.Q_source (fun _ b _ w => tame_op w b) t (fun a => l (s a.1) (s a.2) _)
-    (fun a => Submodule.smul_mem _ _ (sub_mem (g a.1) (g a.2))) k
-  convert Ready.mk (tame_op t (Capelli.Q_mem μ k)) o.1 o.2 using 2
-  simp only [each_apply, map_smul, map_sub, seed, Module.End.mul_apply]
 
 end IsInput
 
@@ -107,20 +79,6 @@ lemma norm_weighted_coeff_eq (κ) (l : Fin d → Bool × Period n) (W : Forms n)
 def Decays (ht : Mat n → ℝ) (d κ : ℕ) (F : ι → Point n → ExteriorFockSpace (Idx n)) : Prop :=
   ∀ (l : Fin d → Bool × Period n) (M : ℝ), ∃ C : ℝ, ∀ i, ∀ x ∈ dom n, size x ≤ M →
     (1 + ∑ j, ‖βC j x‖ ^ 2) ^ κ * ‖coeffAt x l (F i x)‖ ≤ C * ht x.1
-
-theorem ready_closure (n N d r κ : ℕ) : ∀ᶠ k in atTop, ∀ {ht : Mat n → ℝ}, IsModerate N ht → ∀ {ι : Type} {W : ι → Forms n},
-    Ready ht k W → Decays ht d κ (fun i => closure (W i)) ∧ ∀ i, ContDiffOn ℝ r (closure (W i)) (dom n) ∧
-      (∀ x ∈ dom n, ClosedAt (closure (W i)) x) ∧ ∀ x, Tendsto (fun j => Z j (W i) x) atTop (𝓝 (closure (W i) x)) := by
-  filter_upwards [closure_closed (n := n) N r, eventually_all.2 fun l : Fin d → Bool × Period n => converges (probe_mem_ops κ l) N 1]
-    with k c p ht m ι W w
-  replace c := c m.isWeight (fun _ => m.locally) W w.d₁ w.d₂
-  refine ⟨fun l M => ((p l m.isWeight W w.d₁ w.d₂).bounded (probe_mem_ops κ l) m.isWeight w.tame M).imp fun C h i x hx s => ?_,
-    fun i => ⟨(c i).1, fun x hx => ((c i).2 x hx).2, fun x => ?_⟩⟩
-  · exact le_of_tendsto' ((((coeffAt x l).continuous.tendsto _).comp ((c i).2 x hx).1).norm.const_mul _)
-      fun j => (norm_weighted_coeff_eq κ l _ x).symm.trans_le (h j i x hx s)
-  by_cases hx : x ∈ dom n
-  · exact ((c i).2 x hx).1
-  · simp [closure, Forms.apply_of_notMem _ hx]
 
 variable {U : ℕ → Forms n} {F : Point n → ExteriorFockSpace (Idx n)} (t : ∀ x, Tendsto (fun j => U j x) atTop (𝓝 (F x)))
 include t

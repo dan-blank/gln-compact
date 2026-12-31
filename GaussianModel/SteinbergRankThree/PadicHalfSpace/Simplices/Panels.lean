@@ -142,11 +142,5 @@ theorem finsum_chambers {V : Type*} [AddCommMonoid V] (s) (m : Vertex → V) :
     ∑ᶠ w ∈ {w | IsChamber (corner s 2) (corner s 0) w}, m w = ∑ i, m (corner (s * side i) 1) := by
   rw [chambers_eq, finsum_mem_range (corner_side_injective s), finsum_eq_sum_of_fintype]
 
-theorem ncard_chambers (h : IsSimplex {u, v}) (n : u ≠ v) : {w | IsChamber u v w}.ncard = ℓ + 1 := by
-  refine h.edge_induction_on_standard_panel (p := fun u v => {w | IsChamber u v w}.ncard = ℓ + 1) (fun u v => by simp [isChamber_comm (u := u)]) (fun s => ?_) n
-  rw [chambers_eq, ncard_range_of_injective (corner_side_injective s)]; simp
-
-theorem finite_chambers (u v) : {w | IsChamber u v w}.Finite := (finite_star v).subset fun _ h => IsChamber.isSimplex_pair (.rotate h)
-
 end Vertex
 end SteinbergRankThree.Half

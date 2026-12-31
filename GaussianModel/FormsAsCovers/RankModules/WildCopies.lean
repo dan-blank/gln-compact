@@ -95,54 +95,5 @@ theorem frequently {g : Laurent.Sym} (c : R.Countable) (f : ∀ s ∈ R, g s = s
   (hasBasis_iInf_principal_finite _).frequently_iff.2 fun _ t => (h.swaps t.toFinset c f).imp fun _ q =>
     ⟨Set.mem_iInter₂.2 fun p m => q.2 p (t.mem_toFinset.2 m), q.1⟩
 
-theorem exists_sited : ∃ (N : Lin) (_ : Sited N) (i : SitedFieldEmbedding k N) (e : Emb N V) (Q : N.Sub Unit),
-    (∀ {ι : Type} [Finite ι] (X : k.Sub ι), e (i X) = j X) ∧ On S Q ∧ (∀ g, e (perm g Q) = P g) ∧ i.range.Swaps ⊤ ∧
-    ∀ {ι : Type} [Finite ι] {X : N.Sub ι} {T} {a : Op k}, On T X → Lies Tᶜ a → ∀ v ∈ X, (fun n => a.map i.toHom (v n)) ∈ X := by
-  let C : Class V := ⟨fun X => ∃ x, FormulaCopies j P x ∧ x 1 = X, ⟨_, .top, rfl⟩, fun ⟨_, a, p⟩ ⟨_, b, q⟩ => ⟨_, a.inf b, congrArg₂ _ p q⟩,
-    fun ⟨_, a, p⟩ => ⟨_, a.map _, congrArg _ p⟩, fun ⟨_, a, p⟩ => ⟨_, a.comap _, congrArg _ p⟩⟩
-  have key {ι : Type} [Finite ι] g (X : C.lin.Sub ι) : ∃ Y : C.lin.Sub ι, ∀ {x}, FormulaCopies j P x → x 1 = C.incl X → C.incl Y = x g := by
-    obtain ⟨x, n, e⟩ := C.incl_mem X
-    refine ⟨C.toLin (x g) ⟨_, n.copy g, rfl⟩, fun m q => ?_⟩
-    obtain ⟨θ, -, a, b⟩ := ((h.frequently Set.countable_empty (by simp)).and_eventually ((n.turns g 1).and (m.turns g 1))).exists
-    rw [q, ← e, a] at b; exact b
-  choose p eq using @key
-  have name {ι : Type} [Finite ι] (X : C.lin.Sub ι) : FormulaCopies j P (fun g => C.incl (p g X)) ∧ C.incl (p 1 X) = C.incl X := by
-    obtain ⟨x, n, e⟩ := C.incl_mem X
-    simp only [eq _ X n e]; exact ⟨n, e⟩
-  have swap {ι : Type} [Finite ι] (X : C.lin.Sub ι) {g : Laurent.Sym} {R : Set Site} (c : R.Countable) (f : ∀ s ∈ R, g s = s) :
-      ∃ θ : (Op k)ˣ, Lies Rᶜ θ.1 ∧ turnEmb (isUnit j θ) (C.incl X) = C.incl (p g X) := by
-    simpa only [(name X).2, mul_one] using ((h.frequently c f).and_eventually ((name X).1.turns g 1)).exists
-  let s : Sited C.lin := {
-    perm g := ⟨.mk' (p g) (fun X Y => C.incl_eq_iff.1 (eq g _ ((name X).1.inf (name Y).1) (congrArg₂ _ (name X).2 (name Y).2)))
-      (fun f X => C.incl_eq_iff.1 (eq g _ ((name X).1.map f) (congrArg _ (name X).2)))
-      fun f X => C.incl_eq_iff.1 (eq g _ ((name X).1.comap f) (congrArg _ (name X).2)), fun X => by
-        obtain ⟨θ, -, e⟩ := swap X (g := g) Set.countable_empty (by simp)
-        exact (C.rk_incl (p g X)).symm.trans (by rw [← e, Emb.rk_eq, C.rk_incl])⟩
-    perm_one X := C.incl_eq_iff.1 (name X).2
-    perm_mul g b X := C.incl_eq_iff.1 (eq g (p b X) ((name X).1.copy b) rfl).symm
-    exists_fixed X := (name X).1.sites.imp fun _ q => ⟨q.1, fun g f => C.incl_eq_iff.1 ((q.2.1 g 1 f).trans (name X).2)⟩ }
-  have one {ι : Type} [Finite ι] (X : k.Sub ι) : j (perm 1 X) = j X := by simp
-  let i : SitedFieldEmbedding k C.lin := ⟨⟨.mk' (fun X => C.toLin (j X) ⟨_, named_perm_subspace X, one X⟩) (fun X Y => C.incl_eq_iff.1 (j.map_inf X Y))
-    (fun f X => C.incl_eq_iff.1 (j.map_map f X)) fun f X => C.incl_eq_iff.1 (j.map_comap f X), fun X => (C.rk_incl _).symm.trans (j.rk_eq X)⟩,
-    fun g X => C.incl_eq_iff.1 (eq g (C.toLin (j X) ⟨_, named_perm_subspace X, one X⟩) (named_perm_subspace X) (one X)).symm⟩
-  have same (a : Op k) (v : C.lin.M) : a.map i.toHom v = a.map j.toHom v :=
-    (mem_graph (x := Sum.elim (fun _ => v) fun _ => a.map j.toHom v)).1 <| by
-      rw [Op.graph_map]; show _ ∈ j a.graph; rw [← Op.graph_map]; exact (mem_graph (L := V)).2 rfl
-  let Q := C.toLin _ ⟨_, h.named, rfl⟩
-  refine ⟨_, s, i, C.emb, Q, fun _ => rfl, ⟨S, le_rfl, h.countable, fun g f => C.incl_eq_iff.1 ((eq g Q h.named rfl).trans (h.congr (h := 1) f))⟩,
-    fun g => eq g Q h.named rfl, fun g R c f ι _ X _ ε pos => ?_, ?_⟩
-  · obtain ⟨θ, l, e⟩ := swap X c f
-    refine ⟨(θ.1.map i.toHom).graph, by simp, by simpa using Op.lies_iff.1 l, Op.isPacking_graph.2 (isUnit i.toEmb θ), (dist_le_zero.2 ?_).trans_lt pos⟩
-    replace e := (Op.turn_eq_iff (isUnit j θ)).1 e
-    simp only [Op.turn_eq_iff (isUnit i.toEmb θ), same]; exact e
-  · rintro ι _ X T a ⟨U, sub, cU, fix⟩ l
-    obtain ⟨W, cW, -, keeps⟩ := (name X).1.sites
-    obtain ⟨A, out, cA, l⟩ := l.exists_countable
-    obtain ⟨b, d⟩ := Site.exists_disjoint cA (cU.union cW)
-    obtain ⟨g, u, v⟩ := Site.exists_glue₂ cU cA 1 b (by grind) (by simpa using d.mono_left Set.subset_union_left)
-    have := keeps g⁻¹ _ ((l.image g).mono (by rw [Set.image_congr v]; grind))
-    rw [inv_smul_smul, show p g⁻¹ X = X from fix _ fun s m => Equiv.Perm.inv_eq_iff_eq.2 (u s m).symm] at this
-    simp only [same]; exact this
-
 end Copies
 end FormsAsCovers.Labels

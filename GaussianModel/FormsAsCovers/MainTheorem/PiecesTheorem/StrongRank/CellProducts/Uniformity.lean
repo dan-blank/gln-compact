@@ -188,12 +188,6 @@ theorem Source.isUniform (S : R.Source h f L) {𝒰 : Ultrafilter ℕ} {p : ℕ 
       R.length (x • p m + θ • p m) ≤ R.length (x • p m) + ω ∧ L O.V.cell m (x • p m) (θ • p m) ω) : IsUniform 𝒰 p N (bed O h ⟨L, fun _ => S⟩) :=
   ⟨V, fun ω z => (S.isFirm O h am size deep ω z).mono fun _ k => k.mono fun _ k x i => (k x i).imp_right Weak.StrongHallCondition.hall⟩
 
-theorem isUniform (S : R.IsSound f) {𝒰 : Ultrafilter ℕ} {p : ℕ → Deg H} {N : ℕ} {V : ℝ} (am : ∀ m, ample H (p m) ∧ ∃ δ > (0 : ℝ), δ • H.1 ≤ p m)
-    (size : ∀ᶠ m in 𝒰, ∀ x ∈ Icc (1 / 2 : ℝ) N, R.length (x • p m) ≤ V)
-    (deep : ∀ ω > 0, ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ᶠ m in 𝒰, ∀ x ∈ Icc (1 / 2 : ℝ) N,
-      R.length (x • p m + θ • p m) ≤ R.length (x • p m) + ω ∧ R.Loses O.V.cell m (x • p m) (θ • p m) ω) : IsUniform 𝒰 p N (bed O h (S : R.IsFed f)) :=
-  (S.source h).isUniform O h am size deep
-
 end Inner
 
 end FormsAsCovers.Summit.Prime

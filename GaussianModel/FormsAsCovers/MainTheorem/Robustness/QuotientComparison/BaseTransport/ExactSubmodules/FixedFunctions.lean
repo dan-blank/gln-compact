@@ -148,10 +148,6 @@ variable {B : Ground} {A : B.Tame tripleUltrafilter} (h : Host A S.toTwin) (p : 
 
 def Host.value (x : F) : B.E := QuaternionForms.move p.site (h.ψ (Bunch.incl x))
 
-omit [Serves Y.C F] in
-theorem Host.lies_value {x : F} {U} (l : Lies (p.site ⁻¹' U) x) : Lies U (h.value p x) :=
-  (lies_move p.site ((h.ψ.comp Bunch.incl).lies_iff.2 l)).mono (Set.image_preimage_subset ..)
-
 theorem Host.obeys {n : Deg H → ℕ} (R : ∀ a : Deg H, Cvx a.1 → (h.sites p).Row L (a + o) (n a)) (slender : ∀ a, Weak.ample H a → IsSlender (a + o) (T.deg 1) M) (plain : IsPlain M)
     (big : X.IsBig H) : Robustness.Along.Obeys (Sites.inner R) T.ι (h.value p) (𝓟 (S.fixedElements T.reserved)) := fun a b am cv ε z => by
   have ca := Weak.isConvex_of_ample am; have cb : Cvx b.1 := add_sub_cancel a b ▸ ca.add cv

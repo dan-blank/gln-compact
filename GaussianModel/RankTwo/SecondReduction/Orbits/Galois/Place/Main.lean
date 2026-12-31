@@ -25,12 +25,6 @@ theorem op (k : Entries Adm a) : φ (𝒜.op A B a).graph = (ℬ.op A B a).graph
 
 theorem oper [Q.Linear] {T} (k : IsOper Adm T) : φ (𝒜.oper κ κ' T).graph = (ℬ.oper κ κ' T).graph := h.op _ _ k.block
 
-theorem coarser {Q' n} {𝒜' : Acts Q' Adm L} {ℬ'} (k : Carries φ 𝒜' ℬ') (c : 𝒜.Coarser 𝒜' n) : ℬ.Coarser ℬ' n := by
-  refine ⟨c.width, fun a e => Lin.Map.graph_injective ?_⟩
-  rw [h e, c.act_eq a e, k (e.of_entries (c.width.mono fun i w u v => ?_))]
-  rw [Matrix.of_apply]; split
-  exacts [.inr ⟨⟨_, Nat.div_lt_of_lt_mul (u.2.trans_eq w)⟩, ⟨_, Nat.div_lt_of_lt_mul (v.2.trans_eq w)⟩, rfl⟩, .inl rfl]
-
 theorem range_le (k : Entries Adm a) : (ℬ.op A B a).range ≤ φ (𝒜.op A B a).range := by
   simp only [Lin.Map.range, Lin.Map.image, relImage_top, ← h.op A B k]; exact Lax.map_le ..
 
@@ -56,20 +50,10 @@ theorem polys (v) : φ (𝒜.polys κ v) = ℬ.polys κ v := h.range _ _ (IsOper
 
 theorem kernel (v c ε) : φ (𝒜.kernel κ v c ε) = ℬ.kernel κ v c ε := h.range_inf_ker _ _ _ (IsOper.jet .zero _).block (IsOper.jet (.adm c) _).block
 
-theorem multiples {m t} (k : IsMonic Adm Q m t) (v) : φ (𝒜.multiples κ v m) = ℬ.multiples κ v m :=
-  h.range_inf_ker _ _ _ (IsOper.jet .zero _).block k.rem.block
-
 end Carries
 end
 
 variable [World L] [Sheaves L] [Places L] {W : AllFields τ L} {p : RayPrime} {v : L.Place}
-
-theorem exists_isPlace [HasCopies L] (o : 0 < ord (power W p 1) v) : ∃ (K : Lin) (_ : Tensor K) (_ : ValuedField K) (x : GaussianFoundations.Galois.Point L K),
-    IsPlace W p v x ∧ ∀ s, scalarGraph s = x (Adic.Scalars.val ((Numbers.power W p one_pos).toFun s)).graph := by
-  obtain ⟨A, s, -⟩ := ValuedLimit.exists_of_places (hyperfilter ℕ) (fun _ => L) (θ := fun _ => 1) (fun _ => Numbers.power W p one_pos) (fun _ => v)
-    (.of_forall fun _ => ⟨o, one_pos⟩)
-  refine ⟨A.K, _, inferInstance, A.point.comp (udiag _ L).toPoint, fun _ _ _ _ θ f X z => tendsto_nhds_unique (A.tendsto_test f (fun _ => X) z) (by simp), ?_⟩
-  simpa only [mul_one] using! s
 
 namespace IsPlace
 variable [Tensor K] [ValuedField K] {x : GaussianFoundations.Galois.Point L K} (h : IsPlace W p v x) (o : 0 < ord (power W p 1) v)

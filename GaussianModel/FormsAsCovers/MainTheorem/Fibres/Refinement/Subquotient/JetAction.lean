@@ -45,24 +45,4 @@ theorem FibreRefinement.Slant.twist {H : (convex P₀).Convex} {Φ z z' : Deg H}
   ⟨h.isConvex pos, add_nonneg pos.2.2 (mul_nonneg h.nonneg pos.1), h.legs, fun w m l => let ⟨p, k⟩ := h.scaled (w * u.1) (m + w * u.2.2) (l.trans_eq (by unfold degree; ring))
     ⟨p - w * u.2.1, fun t z => (k t z).mono fun _ => le_of_eq (by simp [twists, -mul_eq_mul_left_iff]; ring)⟩⟩
 
-section
-open GaussianFoundations.Galois Powers FormsAsCovers.Near.Diagonal
-
-variable {L : Lin} [World L] [Arith L] {F : CoverField L} [Closed.IsCover F] {𝓣 : F.Two} {G : Set (Op F.lin)} {P₁ : Type} [FormsAsCovers.Graph.Meets 1 P₁] {W : Counted P₁} {H : Marked F W}
-  {B : FormsAsCovers.Near.Diagonal.Base 𝓣 G} {A : W.Atlas} {π π'} {f : A.model.Lower X₀ π} {f' : A.model.Lower X π'} {β : Beside f f' Y₀} {U : ConstantCompositum (toFn H f Y₀)} {h : IsBase H B A}
-  {Λ : (thin U.change B).Layout} {K : (convex P₀).Convex} {K' : (convex P).Convex} (dom : ∀ v, π (poles H v) ∈ Deg K) {dom' : ∀ v, π' (poles H v) ∈ Deg K'}
-
-set_option maxHeartbeats 800000 in
-theorem Stage.exists_subquotient [NeZero d] (S : Stage (β.finerBaseComparison h Λ dom')) {E : Y₀.Sheaf K} (tidy : E.IsTidy (CategoryTheory.CategoryStruct.id E.M)) (big : X₀.IsBig K)
-    {flat : Model.Over.Flat fun _ => E.M} {C : Prime.Ground} {D : C.Tame tripleUltrafilter} {N : Sites (h.baseComparison₂ U Λ dom) D} {k : Deg K → ℕ} {a}
-    {R : ∀ a : Deg K, IsConvex a.1 → N.Row flat (a + (h.baseComparison₂ U Λ dom).deg 1) (k a)} {x : Fin (k a) → _} : letI T := h.baseComparison₂ U Λ dom
-    ∀ (g : Sites.Germ (T := T) (S.R.plane S.even) R x), Plane.HasPencils (T := T) (S.R.plane S.even) → T.Clears →
-      ∃ V₀ : Set Site, V₀.Countable ∧ ∀ V ⊇ V₀, ∀ (count : V.Countable) (J : Site ↪ Site), .range J ⊆ Vᶜ →
-        ∃ Q : Subquotient flat (J.trans T.free) (nearSec (FibreRefinement.left Y₀ (J.trans T.free)) (jetRing U.ι S.σ S.R) ((Deg K).subtype ∘ₗ T.deg)),
-          Q.N = g.span count ∧ Q.K = T.generic ⊥ ∧ Q.IsTrue a (T.deg 1) T (jetRing U.ι S.σ S.R) (genericSpanFlaw (Sites.inner R) V x) := fun g pencils clears =>
-  FibreRefinement.exists_subquotient g pencils clears (fun _ c => (h.hasPencils U Λ dom).ample tidy big flat (by rwa [add_sub_cancel_right]))
-    (isFit (h.hasPencils U Λ dom) pencils N.order (isLeg_deg_fst_and_snd h U Λ dom) tidy big) ((h.baseComparison₂ U Λ dom).isConvex zero_le_one) fun y m =>
-      (S.commutes U.ι y m).imp fun _ k => ⟨k.1, k.2.mono fun _ c => { c with }⟩
-
-end
 end FormsAsCovers.Summit.Fibres.Finer

@@ -66,9 +66,6 @@ theorem add : Moves 𝒮 Y x → Moves 𝒮 Y y → Moves 𝒮 Y fun i => x i + 
 
 end Moves
 
-theorem idle_of_abs_le_negligible_mul_majorant {δ : ι → ℝ} (d : Negligible R δ) (l : ∀ i, ∀ p ∈ 𝒮.good i, |w i p| ≤ δ i * majorant p) : 𝒮.IsNegligibleAtGoodPlaces w :=
-  Below.idle ⟨fun _ => 0, δ, .const _, d, by simpa using l⟩ IsNegligibleAtGoodPlaces.zero
-
 theorem exists_le (h : 𝒮.Below w V) : ∃ Q δ : ι → ℝ, Bounded R Q ∧ Negligible R δ ∧ (∀ i, 0 < Q i) ∧ (∀ i, 0 ≤ δ i) ∧
     ∀ i, ∀ p ∈ 𝒮.good i, |w i p| ≤ Q i * |V i p| + δ i * majorant p :=
   let ⟨_, _, q, d, l⟩ := h

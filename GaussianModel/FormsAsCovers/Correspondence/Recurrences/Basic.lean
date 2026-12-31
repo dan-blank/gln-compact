@@ -96,9 +96,6 @@ def solutions : Submodule ℝ (Z → ℝ) := ⟨⟨⟨{f | R.Holds Fr f}, Holds.
 theorem span_eq : Submodule.span ℝ {f | R.Holds Fr f} = R.solutions Fr := (R.solutions Fr).span_eq
 end Recurrence
 
-theorem Weights.recovers_comp {w : Weights} (π : Z.Hom Y) {f : Y → ℝ} : w.Recovers (f ∘ π) ↔ w.Recovers f := by
-  simp [Weights.Recovers, π.surjective.forall]
-
 theorem Weights.Recovers.integral_far {w : Weights} {f φ : Z → ℝ} (h : w.Recovers f) (c : Continuous f) (d : Continuous φ)
     (k : HasCompactSupport φ) (L : ℝ) : ∫ z, w.far L φ z * f z = ∫ z, φ z * f z := by
   have i (u : Z) : Integrable fun z => φ z * f (z * u) := Continuous.integrable_of_hasCompactSupport (by fun_prop) k.mul_right
@@ -116,8 +113,6 @@ def lipschitzCompactSupport : Submodule ℝ (Z → ℝ) where
   zero_mem' := ⟨⟨0, .const 0⟩, .zero⟩
   add_mem' := fun ⟨⟨_, a⟩, b⟩ ⟨⟨_, c⟩, d⟩ => ⟨⟨_, a.add c⟩, b.add d⟩
   smul_mem' := fun c _ ⟨⟨_, a⟩, b⟩ => ⟨⟨_, (lipschitzWith_smul c).comp a⟩, b.mul_left (f := fun _ => c)⟩
-
-theorem mem_lipschitzCompactSupport {φ : Z → ℝ} : φ ∈ lipschitzCompactSupport Z ↔ (∃ K, LipschitzWith K φ) ∧ HasCompactSupport φ := .rfl
 
 namespace lipschitzCompactSupport
 variable {φ : Z → ℝ} (h : φ ∈ lipschitzCompactSupport Z)

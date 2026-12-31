@@ -20,10 +20,6 @@ theorem mono (t : Tight w A B e) (l : e ≤ e') : Tight w A B e' := ⟨t.least.m
 
 theorem last (t : Tight w A B e) : Least w A B B (2 * e) := ⟨t.le, le_rfl, fun _ a b => by linarith [t.top, t.least.le a b]⟩
 
-theorem of_least (x : Least w A B X e) (y : Least (w.add h) A B Y e) (l : X ≤ Y) (p : 0 ≤ h) : Tight w X Y (h * (len Y - len X) + e) :=
-  ⟨⟨le_rfl, l, fun _ a b => by nlinarith [x.le (x.left.trans a) (b.trans y.right), len_mono l]⟩, by
-    have := y.le x.left x.right; simp only [Weight.val_add] at this; linarith⟩
-
 end Tight
 
 structure Close (A A' : L) (ζ : ℝ) : Prop where
@@ -33,8 +29,6 @@ structure Close (A A' : L) (ζ : ℝ) : Prop where
   wide : wide A' ≤ wide A + ζ
 
 def Weight.norm (w : Weight) : ℝ := w.m + w.s + |w.l|
-
-theorem Weight.norm_nonneg (w : Weight) : 0 ≤ w.norm := add_nonneg (add_nonneg w.m_nonneg w.s_nonneg) (abs_nonneg _)
 
 theorem Close.val (c : Close A A' ζ) (w : Weight) : |w.val A' - w.val A| ≤ w.norm * ζ := by
   have k {x y : ℝ} (a : x ≤ y) (b : y ≤ x + ζ) (t : ℝ) := abs_le.1 (show |t * (y - x)| ≤ |t| * ζ by rw [abs_mul, abs_of_nonneg (sub_nonneg.2 a)]; gcongr; linarith)
@@ -50,15 +44,6 @@ theorem Close.sup (c : Close A A' ζ) (l : A ≤ N) : Close N (A' ⊔ N) ζ :=
 theorem Tight.trim (t : Tight w A' B' e) (a : Close A A' ζ) (b : Close B B' ζ) (l : A ≤ B) : Tight w A B (e + 2 * (w.norm * ζ)) :=
   ⟨⟨le_rfl, l, fun _ x y => by linarith [t.least.le le_sup_left (sup_le t.le (y.trans b.le)), abs_le.1 (a.val w), abs_le.1 ((a.sup x).val w)]⟩,
     by linarith [t.top, abs_le.1 (a.val w), abs_le.1 (b.val w)]⟩
-
-theorem Least.partialSups {X : ℕ → L} {k : ℕ} (x : ∀ i ≤ k, Least (w.add (i * h)) A B (X i) e) (p : 0 ≤ h) :
-    Least (w.add (k * h)) A B (partialSups X k) ((k + 1) * e) := by
-  induction k with
-  | zero => simpa using x 0 le_rfl
-  | succ k ih =>
-    have y := ih fun i l => x i (by omega)
-    rw [partialSups_add_one]
-    exact ((x _ le_rfl).sup (y.low.weight (w' := w.add _) le_rfl le_rfl (by simp; nlinarith)) y.right).mono (by push_cast; linarith)
 
 structure IsGeneral (S : L → L') : Prop where
   mono : Monotone S
@@ -96,15 +81,5 @@ theorem IsGeneral.wide_le (s : IsGeneral S) (w : ∀ X, wide X = len (S X)) (sum
     linarith [f.le θ B Z', last.least.le (az.trans le_sup_right) (sup_le (le B) zb), len_mono (sup_le (le Y) zy), mul_nonneg i.cast_nonneg ep,
       mul_le_mul_of_nonneg_left (show len B - len (B ⊓ f.comap Z') ≤ ζ by linarith [f.len_eq B Z']) κp,
       mul_le_mul_of_nonneg_right ik (show 0 ≤ len B - len Y + 3 * e by linarith [len_mono l])]
-
-theorem IsSpan.val_le {δ U u v : ℝ} (s : IsSpan S) (t : Tight θ A X e) (cap : Low (θ.add U) (S A) (S X) e') (Up : 0 ≤ U) (δp : 0 < δ) (ep : 0 < e) (small : 3 * e ≤ δ * u)
-    (gen : ∀ ⦃N⦄, A ≤ N → N ≤ X → len X - len N ≤ u → len (S X) - len (S N) ≤ v) : θ.val (S X) - θ.val (S A) ≤ δ * (len (S X) - len (S A)) + U * v + e + e' := by
-  obtain ⟨N, n, low⟩ := exists_low (fun _ : Unit => s) (θ.add δ) t.le ep
-  have a := n.le t.le le_rfl
-  have b := (low ()).le le_rfl (s.mono n.left)
-  have c := cap.le (s.mono n.left) (s.mono n.right)
-  simp only [Weight.val_add] at a b c
-  have := gen n.left n.right (le_of_mul_le_mul_left (by linarith [t.last.le n.left n.right]) δp)
-  nlinarith [len_mono (s.mono n.right)]
 
 end FormsAsCovers.Summit.Products

@@ -28,9 +28,6 @@ theorem log_absNorm_pos (𝔭 : HeightOneSpectrum (𝓞 K)) : 0 < log 𝔭.asIde
 
 @[simp] theorem degree_powerAt : ddeg (powerAt W e 𝔭 θ) = θ * log 𝔭.asIdeal.absNorm / Module.finrank ℚ K := by rw [powerAt, map_smul, Wide.divisorDegree_div, W.unit_wide]; rfl
 @[simp] theorem powerAt_zero : powerAt W e 𝔭 0 = 0 := by simp [powerAt]
-theorem smul_powerAt : a • powerAt W e 𝔭 θ = powerAt W e 𝔭 (a * θ) := by rw [powerAt, powerAt, smul_smul, mul_assoc]
-theorem powerAt_add : powerAt W e 𝔭 (θ + θ') = powerAt W e 𝔭 θ + powerAt W e 𝔭 θ' := by simp only [powerAt, add_mul, add_smul]
-
 @[gcongr] theorem powerAt_mono (l : θ ≤ θ') : powerAt W e 𝔭 θ ≤ powerAt W e 𝔭 θ' :=
   smul_le_smul_of_nonneg_right (mul_le_mul_of_nonneg_right l (log_absNorm_pos 𝔭).le) ((W.wide e).div_nonneg _)
 
@@ -46,12 +43,6 @@ theorem div_le_part : (W.wide e).div (some 𝔭) ≤ W.part e (some 𝔭) :=
 
 theorem part_le_under (f : F →+* K) : W.part e (some 𝔭) ≤ W.part (e.comp f) (some (Motives.Fields.NumberFieldEmbedding.under f 𝔭)) :=
   (single_le_sum (fun v _ => W.part_nonneg e v) ((mem_placesAbove₂ f (v := some 𝔭)).2 rfl)).trans_eq (W.sum_part ..)
-
-theorem div_le_under (f : F →+* K) : (W.wide e).div (some 𝔭) ≤ (W.wide (e.comp f)).div (some (Motives.Fields.NumberFieldEmbedding.under f 𝔭)) := by
-  let _ := f.toAlgebra
-  have : 𝔭.asIdeal.LiesOver (Motives.Fields.NumberFieldEmbedding.under f 𝔭).asIdeal := ⟨rfl⟩
-  exact le_of_smul_le_smul_left ((part_le_under f).trans (smul_le_smul_of_nonneg_right (Nat.cast_le.2 (Nat.le_of_dvd (Nat.cast_pos.1 (weight_cast_pos (some 𝔭)))
-    ⟨_, Motives.Fields.NumberFieldEmbedding.weight_tower (Motives.Fields.NumberFieldEmbedding.under f 𝔭) 𝔭⟩)) ((W.wide _).div_nonneg _))) (weight_cast_pos (some 𝔭))
 
 theorem part_le_splitting {r : Nat.Primes} (m : (r.1 : 𝓞 K) ∈ 𝔭.asIdeal) : W.part e (some 𝔭) ≤ W.splitting.div r :=
   (part_le_under (Rat.castHom K)).trans_eq (by rw [Motives.Fields.NumberFieldEmbedding.under_rat.2 m, W.part_rat]; rfl)
@@ -92,7 +83,6 @@ end
 @[simp] theorem divisorDegree_power : ddeg (power W p θ) = θ * log p / fldDeg := by rw [power, map_smul, Wide.divisorDegree_div, W.unit_wide]; rfl
 @[simp] theorem power_zero : power W p 0 = 0 := by simp [power]
 theorem smul_power : a • power W p θ = power W p (a * θ) := by rw [power, power, smul_smul, mul_assoc]
-theorem power_add : power W p (θ + θ') = power W p θ + power W p θ' := by simp only [power, add_mul, add_smul]
 @[gcongr] theorem power_mono (l : θ ≤ θ') : power W p θ ≤ power W p θ' := by simp only [power_eq_powerAt, powerAt_mono l]
 theorem power_nonneg (l : 0 ≤ θ) : 0 ≤ power W p θ := power_zero.ge.trans (power_mono l)
 

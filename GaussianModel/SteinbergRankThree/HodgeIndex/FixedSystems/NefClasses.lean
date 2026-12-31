@@ -63,9 +63,6 @@ theorem Nef.add (x : Nef α) (y : Nef β) : Nef (α + β) := by
   simpa [cls_mul (x.pow _) (y.pow _), cls_pow, x, y, smul_smul, div_eq_inv_mul] using
     (nef_cls (V := V) (X ^ ⌊s * n⌋₊ * Y ^ ⌊t * n⌋₊)).smul (inv_nonneg.2 n.cast_nonneg)
 
-theorem nef_sum {ι : Type*} {s : Finset ι} {f : ι → V.Cl} (n : ∀ a ∈ s, Nef (f a)) : Nef (∑ a ∈ s, f a) :=
-  s.sum_induction _ _ (fun _ _ => .add) nef_zero n
-
 theorem nef_axis : Nef (axis : V.Cl) := let ⟨X, _, p, e⟩ := axis_eq (V := V); e ▸ (nef_cls X).smul p.le
 
 theorem Nef.dot_le (x : Nef α) (l : a ≤ b) : α ⬝ a ≤ α ⬝ b :=
@@ -108,38 +105,5 @@ theorem exists_norm_le_dot (t : Timelike h) : ∃ C > 0, ∀ ξ : V.Cl, Nef ξ �
   refine abs_norm ξ ▸ abs_le_of_sq_le_sq ?_ (by positivity)
   rw [mul_pow, Real.sq_sqrt (by positivity)]
   linarith [k ξ, mul_nonneg p.le (mul_nonneg t.pos.le (n.dot_nonneg n))]
-
-theorem exists_nef_le (t : Timelike h) : ∃ ξ, Nef ξ ∧ ξ ≤ h ∧ h ⬝ h ≤ ξ ⬝ ξ ∧ ξ ⬝ h = ξ ⬝ ξ := by
-  have := Fact.mk t
-  have p := t.pos
-  let K := {x : Prim h | Nef (h + Prim.val x)}
-  have mem {α} (n : Nef α) (d : 0 < h ⬝ α) : ∃ x ∈ K, Prim.val x = (h ⬝ h / (h ⬝ α)) • α - h := by
-    have e : Prim.val (Prim.proj h ((h ⬝ h / (h ⬝ α)) • α)) = (h ⬝ h / (h ⬝ α)) • α - h := by rw [Prim.val_proj]; simp [d.ne', p.ne']
-    exact ⟨_, by simpa only [K, Set.mem_ofPred, e, add_sub_cancel] using n.smul (div_pos p d).le, e⟩
-  have d : 0 < h ⬝ axis := dot_comm axis h ▸ t.forward
-  have c : Convex ℝ K := fun x m y n s t p q e => by
-    show Nef _
-    convert (Nef.smul m p).add (Nef.smul n q) using 1
-    simp only [map_add, map_smul, eq_sub_of_add_eq e]; module
-  obtain ⟨x, n, min⟩ := exists_norm_eq_iInf_of_complete_convex ((mem nef_axis d).imp fun _ => And.left)
-    (isClosed_nef.preimage (by fun_prop : Continuous fun x : Prim h => h + Prim.val x)).isComplete c 0
-  replace min := (norm_eq_iInf_iff_real_inner_le_zero c n).1 min
-  obtain ⟨ξ, n, deg, l⟩ : ∃ ξ, Nef ξ ∧ h ⬝ ξ = h ⬝ h ∧ ∀ α, Nef α → h ⬝ h * (ξ ⬝ α) ≤ ξ ⬝ ξ * (h ⬝ α) := by
-    refine ⟨_, n, by simp, fun α m => ?_⟩
-    obtain ⟨C, z, k⟩ := exists_norm_le_dot t
-    obtain d | d := le_or_gt (h ⬝ α) 0
-    · simp [norm_le_zero_iff.1 ((k α m).trans (mul_nonpos_of_nonneg_of_nonpos z.le d))]
-    obtain ⟨y, m, e⟩ := mem m d
-    have := mul_nonpos_of_nonneg_of_nonpos d.le (min y m)
-    simp only [Prim.inner_eq, map_sub, map_zero, e, sub_dot, dot_sub, dot_smul, zero_dot, add_dot, dot_add, dot_comm (Prim.val x) h,
-      Prim.dot_val] at this ⊢
-    field_simp at this; linarith
-  obtain ⟨C, z, k⟩ := exists_norm_le_dot (timelike_axis (E := V.Cl))
-  have ne : ξ ≠ 0 := fun e => by simp [← deg, e] at p
-  have q : 0 < ξ ⬝ ξ := pos_of_mul_pos_left ((mul_pos p (dot_comm axis ξ ▸
-    pos_of_mul_pos_right ((norm_pos_iff.2 ne).trans_le (k ξ n)) z.le)).trans_le (l _ nef_axis)) d.le
-  refine ⟨(h ⬝ h / (ξ ⬝ ξ)) • ξ, n.smul (by positivity), fun X => ?_, ?_, by simp [dot_comm ξ h, deg, q.ne']⟩
-  · rw [smul_dot, div_mul_eq_mul_div, div_le_iff₀' q]; exact l _ (nef_cls X)
-  · simpa [q.ne', div_mul_eq_mul_div, le_div_iff₀ q, deg, sq] using t.index ξ
 
 end SteinbergRankThree.Hodge.Variety

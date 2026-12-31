@@ -24,11 +24,6 @@ theorem isClosed_mem_valAt (X : Ser (Ser F)) : IsClosed {p : ℝ × ℝ | X ∈ 
 namespace ValAt
 
 theorem integral (h : X ∈ ValAt r a) : X ∈ Val 0 := h.1
-theorem coeff_mem (h : X ∈ ValAt r a) (n : ℤ) : coeff n X ∈ Val (a - r * n) := h.2 n
-
-theorem of_coeff (h : X ∈ Val c) (p : 0 ≤ c) (k : ∀ n : ℤ, c ≤ n → coeff n X ∈ Val (a - r * n)) : X ∈ ValAt r a :=
-  ⟨Val.mono h p, fun n => (lt_or_ge (n : ℝ) c).elim (fun l => by simp [Val.coeff_eq_zero h l]) (k n)⟩
-
 theorem tail (h : X ∈ ValAt r a) (k : X ∈ Val c) (l : r ≤ s) : X ∈ ValAt s (a + (s - r) * c) :=
   ⟨h.1, fun n => (lt_or_ge (n : ℝ) c).elim (fun l => by simp [Val.coeff_eq_zero k l]) fun _ => Val.mono (h.2 n) (by nlinarith)⟩
 
@@ -73,19 +68,6 @@ protected theorem subst {u} (h : X ∈ ValAt r a) (p : 0 < ord u) (k : algebraMa
 
 theorem of_gt (h : ∀ s > r, X ∈ ValAt s a) : X ∈ ValAt r a :=
   ((isClosed_mem_valAt X).preimage (f := (·, a)) (by fun_prop)).closure_subset_iff.2 (show Ioi r ⊆ _ from h) (by simp : r ∈ closure (Ioi r))
-
-theorem concave {θ : ℝ} (h : X ∈ ValAt r a) (k : X ∈ ValAt s b) (p : 0 ≤ θ) (q : θ ≤ 1) : X ∈ ValAt (θ * r + (1 - θ) * s) (θ * a + (1 - θ) * b) :=
-  ⟨h.1, fun n => (le_total (a - r * n) (b - s * n)).elim (fun _ => Val.mono (k.2 n) (by nlinarith)) fun _ => Val.mono (h.2 n) (by nlinarith)⟩
-
-theorem eventually_notMem (h : X ∉ ValAt r a) : ∀ᶠ s in 𝓝 r, X ∉ ValAt s a :=
-  ((isClosed_mem_valAt X).preimage (f := (·, a)) (by fun_prop)).isOpen_compl.mem_nhds h
-
-theorem eventually_mem (h : X ∈ ValAt r a) (k : X ∈ ValAt 0 c) (p : 0 < r) (l : b < a) : ∀ᶠ s in 𝓝 r, X ∈ ValAt s b := by
-  have : ∀ᶠ s in 𝓝 r, b < s / r * a + (1 - s / r) * c := continuousAt_const.eventually_lt (by fun_prop) (by simpa [p.ne'])
-  filter_upwards [this, eventually_gt_nhds p] with s e q
-  obtain o | o := le_total r s
-  · exact mono (mono_radius h o) l.le
-  · simpa [p.ne'] using mono (concave h k (div_pos q p).le ((div_le_one p).2 o)) e.le
 
 end ValAt
 

@@ -85,11 +85,6 @@ theorem _root_.Grand.Line.Family.kernelAtInfinity_toFrame (𝓕 : Line.Family C)
 variable (m : T ∈ C.frames)
 include m
 
-theorem kernelAtInfty_translate (g e) : C.KernelAtInfinity (T.translate g) e = C.KernelAtInfinity T e := by
-  obtain ⟨x, -, h⟩ := exists_infinite_pt (Values.exists_big C).some
-  obtain ⟨ψ, a⟩ := exists_profile_mass G (le_max_right e 0)
-  rw [← kernelAtInfty_max, ← a, ← h _ (C.translate_mem m g), x.K_translate m, h T m, Divisor.mass_translate, a, kernelAtInfty_max]
-
 omit m [C.IsAdditive] in
 theorem _root_.Grand.Line.Pt.actual_injective (b : Values.Big C) : Function.Injective (Line.Pt.actual b) := fun x y e =>
   let ⟨T, m, l⟩ := C.unbounded 1; Descent.Separation.eq_of_kernels (T := T) (one_pos.trans_le l) fun ψ => by rw [← Line.Pt.actual_K (b := b) m, e, Line.Pt.actual_K m]

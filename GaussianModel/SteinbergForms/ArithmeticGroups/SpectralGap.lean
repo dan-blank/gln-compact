@@ -18,19 +18,6 @@ def Gap : Prop := ∀ ε > 0, ∃ S : Finset α, ∀ f g : X → ℝ, Periodic d
 
 variable {d ι}
 
-theorem Gap.sets (h : Gap d ι) {δ : ℝ} (pos : 0 < δ) : ∃ S : Finset α, ∀ Z Z', MeasurableSet Z → MeasurableSet Z' → Periodic d (· ∈ Z') →
-    δ ≤ (prob d).real Z → δ ≤ (prob d).real Z' → ∃ s ∈ S, δ ^ 2 / 2 ≤ (prob d).real {x ∈ Z | x * ι s ∈ Z'} := by
-  obtain ⟨S, h⟩ := h (δ ^ 2 / 2) (by positivity)
-  refine ⟨S, fun Z Z' a b p u v => ?_⟩
-  have le (Z : Set X) x : |Z.indicator (1 : X → ℝ) x| ≤ 1 := (norm_indicator_le_norm_self (1 : X → ℝ) x).trans_eq norm_one
-  refine (h (Z'.indicator 1) (Z.indicator 1) (fun γ x => ?_) (measurable_one.indicator b) (measurable_one.indicator a) (le _) (le _)).imp fun s e => ⟨e.1, ?_⟩
-  · exact Set.indicator_const_eq_indicator_const (p γ x).to_iff
-  have k x : Z'.indicator 1 (x * ι s) * Z.indicator 1 x = {x ∈ Z | x * ι s ∈ Z'}.indicator (1 : X → ℝ) x := by
-    classical simp [Set.indicator_apply, ite_and]
-  have c : MeasurableSet {x ∈ Z | x * ι s ∈ Z'} := a.inter (measurable_mul_const _ b)
-  simp only [k, integral_indicator_one, a, b, c] at e
-  nlinarith [(abs_le.1 e.2).1]
-
 end IsLattice
 
 private theorem infinite_place (K : Type) [Field K] [NumberField K] : Infinite (Place K) := by

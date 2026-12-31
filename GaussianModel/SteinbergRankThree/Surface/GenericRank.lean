@@ -161,26 +161,5 @@ theorem exists_tendsto_eval (w : ∀ a, S.Wide (T (e.g a)) (ψ (e.g a))) (X) :
   obtain ⟨R, -, h⟩ := exists_relation e
   simp only [h]; exact S.exists_tendsto_relImage w R X
 
-theorem abs_eval (w : ∀ a, S.Wide (T (e.g a)) (ψ (e.g a))) : ∃ C, ∀ T₀ ∈ S.frames, (∀ a, Disjoint T₀.sites (T (e.g a)).sites) → On T₀.sitesᶜ e.K →
-    ∀ X r, On T₀.sitesᶜ X → Tendsto (fun x => exc (e.eval (.id k) fun i => (T i).K x (ψ i)) X) S.generic (𝓝 r) →
-      |exc ((e.eval (.id k) fun i => T₀.D (T i) (ψ i)) ⊓ T₀.space.pow κ) X / rk T₀.space - r| ≤ C / T₀.width := by
-  obtain ⟨R, o, h⟩ := exists_relation e
-  simp only [h]; exact (S.abs_relImage w).imp fun C h T₀ m d k X r => h T₀ m d R X r (o k)
-
-variable (T ψ) in
-theorem _root_.SteinbergRankThree.Frame.thin_eval_le {δ : ℝ} (p : 0 < δ) : ∀ᶠ α in thin G, ∀ T₀ : Frame Ω G P, (∀ a, Disjoint T₀.sites (T (e.g a)).sites) →
-    On T₀.sitesᶜ e.K → ∀ x, (e.eval (.id k) fun i => T₀.D (T i) (ψ i)) ≤ (e.eval (.id k) fun i => (T i).K x ((ψ i).lower δ)) ⊔ (T₀.K x α).pow κ := by
-  obtain ⟨R, o, h⟩ := exists_relation e
-  simp only [h]
-  exact (eventually_all.2 fun a => thin_inGraphs (ψ (e.g a)) p).mono fun α i T₀ d k => T₀.relImage_diagonals_le d i (o k)
-
-variable (T ψ) in
-theorem _root_.SteinbergRankThree.Frame.eventually_dist_eval_lower {ε : ℝ} (p : 0 < ε) :
-    ∀ᶠ δ in 𝓝 (0 : ℝ), ∀ x, dist (e.eval (.id k) fun i => (T i).K x ((ψ i).lower δ)) (e.eval (.id k) fun i => (T i).K x (ψ i)) ≤ ε := by
-  obtain ⟨R, -, h⟩ := exists_relation e
-  simp only [h]
-  exact (Frame.eventually_dist_block_lower (fun a => T (e.g a)) (fun a => ψ (e.g a)) p).mono fun δ l x =>
-    (dist_relImage ..).trans (by rw [dist_self, zero_add]; exact l x)
-
 end
 end SteinbergRankThree.Surface

@@ -156,8 +156,6 @@ variable {𝒜 : Line τ F} {𝓕 : Functions 𝒜} {K : Lin} [Tensor K] [Valued
 
 theorem prime : V.p.1.Prime := V.p.2
 
-theorem abs_gen : V.abs (intEmb V.p.gen) < 1 := V.abs_ideal _ V.p.gen_mem
-
 theorem abs_emb (x : Fld) : V.abs (datum.emb x) = V.p.abv x := by
   obtain ⟨c, -, e⟩ := V.p.eq_abv_rpow_of_mem (w := V.abs.comp datum.emb.injective) (fun x y => (congrArg V.abs (datum.emb.map_add x y)).trans_le (V.ultra ..)) V.abs_ideal
   have h : V.abs (datum.emb V.p.1) = _ := e V.p.1

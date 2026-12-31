@@ -84,11 +84,6 @@ theorem near (h : Pulled k B q ε A) (l : dist A' A ≤ δ) : Pulled k B q (δ +
 theorem of_dist (l : dist C B ≤ ε) : Pulled k B 1 ε C :=
   ⟨Unit, inferInstance, 1, ⊤, by simp, k.top, .top_left, le_top, by simp, by simpa⟩
 
-theorem copy (h : Pulled k B q ε A) (g) : Pulled k (perm g B) q ε (perm g A) := by
-  obtain ⟨κ, _, f, Q, a, b, c, d, e, n⟩ := h
-  exact ⟨κ, ‹_›, (perm g).onMap f, perm g Q, by rw [Class.HasMap, graph_perm]; exact k.perm_mem g a, by simpa, c.perm g, by simpa using (perm g).mono d, by simpa,
-    by rw [← (perm g).dist_eq] at n; simpa [-Emb.dist_eq] using n⟩
-
 theorem inf (h : Pulled k B q ε A) (h' : Pulled k B q' δ A') : Pulled k B (q + q') (ε + δ) (A ⊓ A') := by
   obtain ⟨κ, _, f, Q, a, b, c, d, e, n⟩ := h
   obtain ⟨κ', _, f', Q', a', b', c', d', e', n'⟩ := h'
@@ -204,23 +199,6 @@ theorem rk_eq (h : IsPower B j A) : rk A = rk B ^ j := by
 theorem «exists» (B : Ω.Sub Unit) : ∀ j, ∃ A, IsPower B j A
   | 0 => ⟨_, .zero⟩
   | j + 1 => have ⟨A, h⟩ := «exists» B j; have ⟨g, i⟩ := exists_indep A B; ⟨_, h.succ g i⟩
-
-theorem pulled (h : IsPower B j A) (rich : k.Rich) (b : old k B) (l : rk B < 1) (e : 0 < ε) : Pulled k B ((1 - rk A) / (1 - rk B)) ε A := by
-  induction h generalizing ε with
-  | zero => exact ⟨Unit, inferInstance, 0, ⊥, by simp, k.bot, .bot_left, by simp, by simp, by
-      rw [show (0 : Ω.Map Unit Unit).preimage _ = ⊤ by ext; simp]; simpa using e.le⟩
-  | @succ j A g h i ih =>
-    obtain ⟨U, S, -, cS, ds, u, s⟩ := i.exists_countable
-    obtain ⟨C, m, o, c⟩ := rich.exists_isCompl_off (h.mem b) cS (by sites)
-    have r := rk_add_of_isCompl c
-    have iC : Indep C (perm g B) := by sites
-    convert (ih (half_pos e)).inf ((Pulled.sup_const rich m iC).trans rich (.swap rich b g (half_pos e)) |>.mono le_rfl (δ := ε / 2) ?_) using 1
-    · simp at r; rw [i.rk_inf, Emb.rk_eq, ← r]; field_simp [show rk A + rk C - rk B ≠ 0 by linarith]; grind
-    · ring
-    · have := inf_sup_pow i iC
-      simp only [c.inf_eq_bot, pow_one_copy, bot_sup_eq] at this
-      conv_lhs => rw [this, ← inf_assoc, inf_sup_self]
-    · nlinarith [rk_nonneg C]
 
 end IsPower
 end Maass.Anchored

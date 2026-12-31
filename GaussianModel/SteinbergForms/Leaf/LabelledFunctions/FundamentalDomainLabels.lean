@@ -186,10 +186,6 @@ theorem commute_cut (a) : Commute (L.cut k Z) (ordOp K L.chart a) := on_cut.comm
 theorem cut_inter (a : MeasurableSet Z) (b : MeasurableSet Z') : L.cut k (Z ∩ Z') = L.cut k Z * L.cut k Z' := by
   rw [cut, preimage_inter, inter_inter_distrib_left]; exact L.label.isCut.inter (measurable_dom.inter (L.measurable_leaf a)) (measurable_dom.inter (L.measurable_leaf b))
 
-theorem cut_union (a : MeasurableSet Z) (b : MeasurableSet Z') (d : Disjoint Z Z') : L.cut k (Z ∪ Z') = L.cut k Z + L.cut k Z' := by
-  rw [cut, preimage_union, inter_union_distrib_left]
-  exact L.label.isCut.union (measurable_dom.inter (L.measurable_leaf a)) (measurable_dom.inter (L.measurable_leaf b)) ((d.preimage _).mono inter_subset_right inter_subset_right)
-
 theorem cut_part (m : MeasurableSet Z) : L.cut k univ * L.part Z = L.cut k Z := cut_univ (L := L) ▸ (L.label.isCut.inter measurable_dom (L.measurable_leaf m)).symm
 
 theorem part_cut (m : MeasurableSet Z) : L.part Z * L.cut k univ = L.cut k Z := by

@@ -135,27 +135,9 @@ end MatrixLaw
 
 variable (x : 𝒪 E →ᵣ 𝒪 E') (φ : E →ᵥ E') (j : K →ᵣ 𝒪 E) {X Y : Submodule (𝒪 E)ᵐᵒᵖ (ι → 𝒪 E)}
 
-theorem val_map_int (a : Matrix ι κ (𝒪 E)) : val (a.map φ.int) = (val a).map φ := rfl
-
 theorem exists_like_map (a : Matrix ι κ (𝒪 E)) : ∃ c : 𝒪 E, Like (val a) c ∧ Like (val (a.map x)) (x c) :=
   let ⟨c, _, h⟩ := exists_like_ring (VField.serves E) (a := a) (z := (1 : E)) Apart.one.symm
   ⟨c, h E (.id _), h _ x⟩
-
-theorem rks_depth (h : x.depth = .ofReal t) (p : 0 < t) (s : ℝ) (a : Matrix ι κ (𝒪 E)) : Mx.rks s (val (a.map x)) = Mx.rks (s / t) (val a) := by
-  obtain ⟨c, k, l⟩ := exists_like_map x a
-  rw [k.rks, l.rks, x.rks_depth h p]
-
-theorem rks_depth_top (h : x.depth = ∞) (p : 0 ≤ s) (a : Matrix ι κ (𝒪 E)) : Mx.rks s (val (a.map x)) = Mx.rks 0 (val a) := by
-  obtain ⟨c, k, l⟩ := exists_like_map x a
-  rw [k.rks, l.rks, x.rks_depth_top h p]
-
-theorem rks_depth_zero (h : x.depth = 0) (p : 0 ≤ s) (a : Matrix ι κ (𝒪 E)) : Mx.rks s (val (a.map x)) = rk a := by
-  obtain ⟨c, k, l⟩ := exists_like_map x a
-  rw [← rk_val, k.rk, l.rks, x.rks_depth_zero h p]
-
-theorem len_depth (h : x.depth ≠ 0) (a : Matrix ι κ (𝒪 E)) : Mx.len (val (a.map x)) = x.depth * Mx.len (val a) := by
-  obtain ⟨c, k, l⟩ := exists_like_map x a
-  rw [k.len, l.len, x.len_depth (.inl h), mul_left_comm]
 
 theorem lenTo_depth (h : x.depth = .ofReal t) (p : 0 < t) (s : ℝ) (a : Matrix ι κ (𝒪 E)) : Mx.lenTo s (val (a.map x)) = t * Mx.lenTo (s / t) (val a) := by
   obtain ⟨c, k, l⟩ := exists_like_map x a
@@ -166,57 +148,13 @@ theorem share_push (h : x.depth = .ofReal t) (p : 0 < t) : share (push x X) (pus
 theorem push_mulϖ_le (h : x.depth = .ofReal t) (p : 0 < t) : push x (mulϖ s X) ≤ mulϖ (t * s) (push x X) := (scales_depth h p).mulϖ_le
 theorem Len_mulϖ_push (h : x.depth = .ofReal t) (p : 0 < t) : Len (mulϖ (t * s) (push x X)) (push x (mulϖ s X)) = 0 := (scales_depth h p).Len_mulϖ
 
-theorem push_mulϖ [HasPure E] (h : x.depth = .ofReal t) (p : 0 < t) : push x (mulϖ s X) = mulϖ (t * s) (push x X) := by
-  refine (push_mulϖ_le x h p).antisymm ?_
-  rw [push_parts x X, mulϖ_iSup]
-  exact iSup_le fun Z => (closed_of_fg (push_fg x (fg_mulϖ Z.2.1 s)) (Len_mulϖ_push x h p)).trans (by grw [Z.2.2])
-
-theorem push_le_push (h : x.depth = .ofReal t) (p : 0 < t) (c : Len.Closed Y) : push x X ≤ push x Y ↔ X ≤ Y :=
-  ⟨fun l => c (by simpa [Len_push x h p, p.not_ge] using Len.eq_zero l), push_mono x⟩
-
 @[simp] theorem Len_push_int : Len (push φ.int X) (push φ.int Y) = Len X Y := by simpa using Len_push φ.int (by simp) one_pos
 @[simp] theorem share_push_int : share (push φ.int X) (push φ.int Y) = share X Y := share_push φ.int (by simp) one_pos
-
-theorem lat_map_le {a : Matrix ι κ E} {b : Matrix ι μ E} : lat (b.map φ) ≤ lat (a.map φ) ↔ lat b ≤ lat a := by
-  simp only [lat_le_lat]
-  refine ⟨fun ⟨c, p, e⟩ => ?_, fun ⟨c, p, e⟩ => ⟨c.map φ, by rwa [v_map], by rw [e, hom_mul]⟩⟩
-  obtain ⟨q, i, -, -, l⟩ := exists_quasi_int a
-  refine ⟨q * b, ?_, Matrix.map_injective (f := φ) φ.toOpHom.injective ?_⟩
-  · rw [← v_map φ, hom_mul, e, ← Matrix.mul_assoc, ← hom_mul]; exact v_mul_nonneg (by rwa [v_map]) p
-  · simp only [hom_mul, e, ← Matrix.mul_assoc]; simp only [← hom_mul, i]
 
 theorem Len_push_copy (g : 𝔖) : Len (push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) X) (push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) Y) = Len X Y := by
   simp [(scales_copy g).Len_push]
 
 theorem share_push_copy (g : 𝔖) :
     share (push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) X) (push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) Y) = share X Y := (scales_copy g).share_push
-
-theorem push_mulϖ_copy (g : 𝔖) :
-    push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) (mulϖ s X) = mulϖ s (push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) X) := by
-  refine le_antisymm (by simpa using (scales_copy g).mulϖ_le) (Submodule.span_le.2 ?_)
-  rintro _ ⟨c, l, y, m, rfl⟩
-  have : push (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g) X ≤ X.comap (semi (MulSemiringAction.toRingHom 𝔖 (𝒪 E) g⁻¹)) :=
-    (MatrixLaw.push_gc _).l_le fun x m => by simpa [semi]
-  exact Submodule.subset_span ⟨_, smul_mem_mulϖ (c := g⁻¹ • c) (by simpa) (Submodule.mem_comap.1 (this m)), by ext; simp [semi]⟩
-
-theorem rks_field (a : Matrix ι κ K) (p : 0 ≤ s) : Mx.rks s (val (a.map j)) = rk a := by
-  obtain ⟨q, i, -⟩ := Mx.regular a
-  rw [rks_of_regular (q := val (q.map j)) (le_trans (by simpa) (v_val _)) (by simp only [← val_mul, ← hom_mul, i]), rk_val, rk_map (by simp)]
-
-theorem MatrixLaw.Rk_parts (X Y : Submodule Kᵐᵒᵖ (ι → K)) : Rk X Y = ⨅ Z : Parts Y, Rk X Z.1 := by
-  rw [← Rk.iSup_right (directed_parts Y) (i := Classical.arbitrary _) (by simp), iSup_parts]
-
-theorem Len_push_field (X Y : Submodule Kᵐᵒᵖ (ι → K)) (s : ℝ) : Len (push j X) (mulϖ s ⊤ ⊔ push j Y) = .ofReal s * Rk X Y := by
-  refine Len_of_fg (fun X Y _ => Rk_parts X Y) (fun X Y f g => ?_) X Y
-  have h {Y : Submodule Kᵐᵒᵖ (ι → K)} (g : Y.FG) : Len ⊤ (mulϖ s ⊤ ⊔ push j Y) = .ofReal s * Rk ⊤ Y := by
-    rw [(saturated_push j (saturated_iff_fg.2 g)).1.Len_level Module.Finite.fg_top, ← push_top j, Mx.Rk_push (by simp)]
-  have := Len.sup_left (push j X) ⊤ (mulϖ s ⊤ ⊔ push j Y)
-  rw [sup_top_eq, sup_left_comm, ← push_sup, h g, h (f.sup g), ← sup_top_eq X, Rk.sup_left, sup_top_eq, mul_add] at this
-  exact (ENNReal.add_left_inj (by finiteness)).1 this.symm
-
-theorem share_push_field (X Y : Submodule Kᵐᵒᵖ (ι → K)) : share (push j X) (push j Y) = Rk X Y := by
-  refine le_antisymm ?_ ((Mx.Rk_push (by simp) ..).ge.trans Rk_le_share)
-  rw [Rk_parts]
-  exact le_iInf fun Z => (share_mono le_rfl (push_mono j Z.2.2)).trans (by rw [(saturated_push j (saturated_iff_fg.2 Z.2.1)).1.share_eq, Mx.Rk_push (by simp)])
 
 end QuaternionForms.Mx

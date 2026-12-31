@@ -24,9 +24,6 @@ theorem ht_pack_of_le (h : Bdl X) (l : X ≤ Q.pow ι) : ht (pack Ψ X) = ht X :
 
 theorem ht_unpack (h : Bdl Y) : ht (unpack Ψ Y) = ht Y := by rw [← p.ht_pack_of_le n (Bdl.unpack n.1 h) (p.unpack_le Y), p.pack_unpack]
 
-theorem alike_unpack (h : IsSubbundlePair Y' Y) : Alike Y' Y (unpack Ψ Y') (unpack Ψ Y) 1 := by
-  simpa [p.pack_unpack] using (p.scales n ⟨Bdl.unpack n.1 h.1, Bdl.unpack n.1 h.2, unpack_mono h.3⟩ (p.unpack_le Y)).symm one_ne_zero
-
 variable [Nonempty ι]
 
 theorem ht_pack (h : Bdl X) (i : Indep X Q) : ht (pack Ψ X) = rk Q * ht X := by
@@ -65,10 +62,6 @@ variable [Nonempty κ] {X X' : L.Sub (κ × ι)}
 theorem ht_packAlong (h : Bdl X) (i : Indep X Φ := by indep) : ht (pack (packAlong κ Φ) X) = ht X / Nat.card ι := by
   have := p.nonempty
   rw [(p.along κ).ht_pack (Neutral.packAlong n) h i.base, p.rk_base, inv_mul_eq_div]
-
-theorem alike_along (h : IsSubbundlePair X' X) (i' : Indep X' Φ := by indep) (i : Indep X Φ := by indep) :
-    Alike X' X (pack (packAlong κ Φ) X') (pack (packAlong κ Φ) X) (Nat.card ι)⁻¹ :=
-  have := p.nonempty; p.rk_base ▸ (p.along κ).alike (Neutral.packAlong n) h i'.base i.base
 
 end IsPacking
 end GaussianFoundations

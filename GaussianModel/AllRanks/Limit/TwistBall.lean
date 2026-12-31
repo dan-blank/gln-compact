@@ -13,8 +13,6 @@ variable (n) in
 def twistE : Euc (Fin n) ≃ₗᵢ[ℝ] Euc (Fin n) :=
   ⟨.ofInvolutive (realMap (twist n).1).toLinearMap fun u => by ext i; simp [realMap_twist, ← mul_assoc], norm_realMap_twist n⟩
 
-theorem twistE_eq (u) : twistE n u = realMap (twist n).1 u := rfl
-
 theorem twistE_apply (u i) : twistE n u i = restrictionCoordinateSign n i * u i := realMap_twist n u i
 
 theorem twistE_eq_mulVec (u : Euc (Fin n)) : twistE n u = WithLp.toLp 2 ((twistIn n ℝ).1 *ᵥ u) := by ext i; rw [twistE_apply, twistIn_mulVec]
@@ -27,8 +25,6 @@ def twistS : 𝓢(Euc (Fin n), E) →L[ℝ] 𝓢(Euc (Fin n), E) := SchwartzMap.
 
 theorem coe_twistS (φ : 𝓢(Euc (Fin n), E)) : ⇑(twistS φ) = fun u => φ (twistE n u) := rfl
 
-theorem twistS_apply_zero (φ : 𝓢(Euc (Fin n), E)) : twistS φ 0 = φ 0 := by simp
-
 @[simp] theorem twistS_twistS (φ : 𝓢(Euc (Fin n), E)) : twistS (twistS φ) = φ := by ext; simp
 
 @[simp] theorem size_twistS (k) (φ : 𝓢(Euc (Fin n), E)) : Schwartz.size k (twistS φ) = Schwartz.size k φ :=
@@ -36,10 +32,6 @@ theorem twistS_apply_zero (φ : 𝓢(Euc (Fin n), E)) : twistS φ 0 = φ 0 := by
     rw [show ⇑(twistS φ) = φ ∘ twistE n from rfl, LinearIsometryEquiv.norm_iteratedFDeriv_comp_right, ← (twistE n).norm_map u]
     exact Schwartz.size_le_iff.1 le_rfl j l _
   (h φ).antisymm (by simpa using h (twistS φ))
-
-theorem Test.slice_twist_zero (θ : Test (Fin n) E) : (twist n • θ).slice 0 = twistS (θ.slice 0) := by
-  ext u
-  rw [slice_apply, twist_apply, Chain.mulVec_vec, mulVec_zero]; rfl
 
 theorem Window.Fits.twist {θ : Test (Fin n) E} (h : N.Fits θ) : N.Fits ⇑(twist n • θ) where
   support e := (finite_twist_mem n).1 (h.support (by rwa [Test.twist_apply] at e))

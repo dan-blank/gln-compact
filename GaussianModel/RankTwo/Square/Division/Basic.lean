@@ -46,12 +46,6 @@ def count (w : ℝ) : ℝ := F.width * rk (F.marked s φ A w)
 
 theorem marked_mono : Monotone (F.marked s φ A) := fun _ _ l => inf_le_inf_right _ (Lin.Sub.pow_mono (F.raw.T_mono l))
 
-theorem marked_inf_T (l : u ≤ w) : F.marked s φ A w ⊓ (F.T u).pow ι = F.marked s φ A u := by
-  have : (F.T u).pow ι ≤ (F.T w).pow ι := Lin.Sub.pow_mono (F.raw.T_mono l)
-  unfold marked; order
-
-theorem count_nonneg : 0 ≤ F.count s φ A w := mul_nonneg F.raw.width_pos.le (rk_nonneg _)
-
 theorem count_mono : Monotone (F.count s φ A) := fun _ _ l => mul_le_mul_of_nonneg_left (rk_mono (F.marked_mono l)) F.raw.width_pos.le
 
 theorem count_of_nonpos (l : w ≤ 0) : F.count s φ A w = 0 := by simp [count, marked, T, F.raw.T_of_nonpos l]

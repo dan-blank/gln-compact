@@ -66,9 +66,6 @@ theorem h0_le (H : SlopesLe 0 X' X a) (w : ℝ) : h0 Z' Z w ≤ (rk X - rk X') *
 
 theorem h0_le_add (a w : ℝ) : h0 Z' Z w ≤ (rk X - rk X') * h0 Y' Y (a + w) + h0 X' X (-a) * (rk Y - rk Y') := HarderNarasimhanLattice.Adds.h0_le_add p a w
 
-theorem h0_le_split (H : SlopesLe 0 X' X b) (a w : ℝ) :
-    h0 Z' Z w ≤ (rk X - rk X') * h0 Y' Y (a + w) + (slopes X' X).real (.Ioi a) * h0 Y' Y (b + w) := HarderNarasimhanLattice.Adds.h0_le_split p H a w
-
 theorem alike_right (n' : Neutral X') (n : Neutral X) : Alike Y' Y Z' Z (rk X - rk X') :=
   p.alike_of_constant (slopesLe_neutral n' X) (slopesGe_neutral n X')
 theorem alike_left (n' : Neutral Y') (n : Neutral Y) : Alike X' X Z' Z (rk Y - rk Y') := p.symm.alike_right n' n
@@ -165,8 +162,6 @@ theorem step_inf_pow (h : IsSubbundlePair X' X) (n : Neutral Q) (a : ℝ) (i' : 
     step (X' ⊓ Q.pow ι) (X ⊓ Q.pow ι) a = step X' X a ⊓ Q.pow ι := by
   simp only [← tens_unit, step_reindex (h.tens (.refl n.1)), step_tens h n a]
 
-theorem step_left (h : IsSubbundlePair X' X) (a : ℝ) : step (X'.left κ) (X.left κ) a = (step X' X a).left κ := by
-  simpa using step_tens (κ := κ) h Neutral.top a
 theorem step_right (h : IsSubbundlePair X' X) (a : ℝ) : step (X'.right κ) (X.right κ) a = (step X' X a).right κ :=
   have := Fintype.ofFinite κ; step_pi (fun _ => h) a
 theorem step_pow (h : IsSubbundlePair Q' Q) (a : ℝ) : step (Q'.pow κ) (Q.pow κ) a = (step Q' Q a).pow κ := by

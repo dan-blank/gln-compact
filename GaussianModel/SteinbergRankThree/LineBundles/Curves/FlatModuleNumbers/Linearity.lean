@@ -102,17 +102,6 @@ theorem State.QuotientLengthDegreeLT.next {ρ : State M R e} (d : ρ.QuotientLen
 theorem State.QuotientLengthDegreeLT.size_eq_zero {ρ : State M R e} (d : ρ.QuotientLengthDegreeLT T 0) (p : 0 ≤ δ) (w : b - a = M.wt δ) : ρ.size (T.quot a b) = 0 := by
   simpa [State.diff] using d 0 le_rfl 0 p w
 
-theorem Factor.next_sum (F : Factor M C) {e : ι → ℕ} (ρ : ∀ i, State M R (e i)) {T : ι → NefGradedModule M R} (t : ∀ i, (T i).Flat) (c : ι → ℝ) (o : ι → M.nef)
-    (h : ∀ {a b : M.nef} {δ}, 0 ≤ δ → b - a = M.wt δ → ∑ i, c i * (ρ i).size ((T i).quot (a + o i) (b + o i)) = 0) (p : 0 ≤ δ) (w : b - a = M.wt δ) :
-    ∑ i, c i * (F.next (ρ i)).size ((T i).quot (a + o i) (b + o i)) = 0 := by
-  have s (i) := step_next F (ρ i) (t i)
-  obtain ⟨W, u, k⟩ := Step.sum s c fun i => (o i).2
-  have := (Cocycle.sum (fun i => (s i).new.move (o i)) c).ext F F (mild C) .zero u p fun η p a ε x _ f n _ => ?_
-  · simpa [size_twist _ (t _) p w] using congrFun this a
-  have z := eq_of_quot ((Cocycle.sum (fun i => (s i).old.move (o i)) c).poly f.nonneg) (zero_mem _) ε fun a b w => by
-    simpa [size_twist _ (t _) f.nonneg w] using h f.nonneg w
-  simpa only [z, map_zero, Pi.zero_apply] using k p f n
-
 theorem Factor.sum_next (F : Factor M C) {C' : ι → Coefficients} {F' : ∀ i, Factor M (C' i)} {z : ι → C.X → C.T → ℝ} (l : ∀ i, F.Like (F' i) (z i))
     (c : ι → ℝ) {v : C.T → ℝ} (h : ∀ x t, ∑ i, c i * z i x t = v t) (ρ : State M R e) (t : T.Flat) (p : 0 ≤ δ) (w : b - a = M.wt δ) :
     ∑ i, c i * ((F' i).next ρ).size (T.quot a b) = ∑ t, v t * central (fun o => ρ.size (T.quot (a + o) (b + o))) F.base (F.curve t) := by

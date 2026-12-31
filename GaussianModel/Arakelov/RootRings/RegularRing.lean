@@ -112,15 +112,6 @@ theorem short_floor (q : ℚ≥0) : Short τ.N fun i => ⌊(q * τ.N i : ℚ)⌋
 
 def power (m : Var 𝓧 → ℚ≥0) (i : τ) : 𝓧.X.A := ∏ s, var s ^ ⌊(m s * τ.N i : ℚ)⌋₊
 
-variable (𝓧) in
-def toForms : Roots 𝓧 →+* Legs τ 𝓧.X.A := liftNCRingHom (Legs.const.comp (Pi.constRingHom ..))
-  ⟨⟨fun m => .const (power m.toAdd), (Legs.const_congr (by simp [power])).trans (map_one _)⟩, fun m n => .trans (Legs.const_congr <| by
-    filter_upwards [eventually_all.2 fun s => (eventually_floor (m.toAdd s + n.toAdd s)).and ((eventually_floor (m.toAdd s)).and (eventually_floor (n.toAdd s)))] with i h
-    simp only [power, Pi.mul_apply, ← prod_mul_distrib, ← pow_add]
-    exact prod_congr rfl fun s _ => congrArg _ (Nat.cast_injective ((h s).1.trans (by simp [h, add_mul])))) (map_mul ..)⟩ fun _ _ => Legs.commute_const ..
-
-theorem toForms_single : toForms 𝓧 (single m f) = .const (f * power m ·) := (liftNCRingHom_single ..).trans (map_mul Legs.const ..).symm
-
 theorem Fits.val {g} (h : Fits a m g) : ∀ᶠ i in τ.𝒰, g + ∑ s, ⌊(m s * τ.N i : ℚ)⌋₊ • hyper (t.standard.block s) = 𝓧.D.val a i := by
   filter_upwards [eventually_all.2 (t.val a), eventually_all.2 (eventually_floor <| m ·)] with i p q
   refine t.standard.degree.injective (funext fun k => Int.cast_injective (α := ℚ) (.trans (b := t.standard.degree g k + weight m k * τ.N i) ?_ ?_))
@@ -132,18 +123,11 @@ theorem Fits.mem {g} (h : Fits a m g) (k : f ∈ 𝓧.X.deg g) : 𝓧.C.deg a (f
   ⟨((Digits.const f).mul (.finset_prod fun s _ => .power _ (short_floor _))).admissible .refl,
     h.val.mono fun _ e => 𝓧.X.mul_mem k (SetLike.prod_mem_graded _ _ _ fun s _ => SetLike.pow_mem_graded _ (var_mem s)) e⟩
 
-variable (𝓧) in
-def into (S) : graded 𝓧 →ᵍ 𝓧.C.graded S := ⟨toForms 𝓧, fun h => forms_induction h (by simp) (by simp +contextual [add_mem]) fun _ _ p _ k =>
-  toForms_single (𝓧 := 𝓧) ▸ Legs.const_mem (p.mem k)⟩
-
 def root (k : Block 𝓧) (ε : ℚ≥0) (s : Var 𝓧) : Roots 𝓧 := bif t.moving k then single (Pi.single s ε) 1 else single 0 (var s)
 
 structure IsStep (k : Block 𝓧) (ε : ℚ≥0) (u : 𝓧.G) : Prop where
   eq : t.rate u = Pi.single k (ε : ℚ)
   one : t.moving k = false → ε = 1
-
-theorem exists_step (h : t.moving k = false → ε = 1) : ∃ u, IsStep k ε u :=
-  ((t.range _).2 fun l m => by by_cases e : l = k; exacts [⟨1, by simp [e, h (e ▸ m)]⟩, ⟨0, by simp [e]⟩]).imp fun _ => (⟨·, h⟩)
 
 namespace IsStep
 variable {u : 𝓧.G} (h : IsStep k ε u)
@@ -153,11 +137,6 @@ theorem mem {s} (e : t.standard.block s = k) : root k ε s ∈ (graded 𝓧).deg
   cases m : t.moving k <;> simp only [root, m, cond]
   · exact single_mem ((Fits.piece (g := hyper k) ⟨by simp, by simp; grind, by simp [h.1, h.2 m, Pi.single_apply]⟩).ge (e ▸ var_mem s))
   exact single_mem ((Fits.piece (g := 0) ⟨by grind, by simp, by simp [h.1, e]⟩).ge 𝓧.X.one_mem)
-
-theorem toForms (s) : toForms 𝓧 (root k ε s) = .const fun i => var s ^ ⌊(ε * (bif t.moving k then τ.N i else 1 : ℕ) : ℚ)⌋₊ := by
-  cases m : t.moving k <;> simp only [root, m, cond, toForms_single, power]
-  · simp [h.2 m]
-  congr 1; ext; rw [Fintype.prod_eq_single s] <;> simp +contextual
 
 theorem val : ∀ᶠ i in τ.𝒰, 𝓧.D.val u i = ⌊(ε * (bif t.moving k then τ.N i else 1 : ℕ) : ℚ)⌋₊ • hyper k := by
   filter_upwards [eventually_all.2 (t.val u), eventually_floor ε] with i p q
@@ -199,42 +178,6 @@ theorem exact (pos : bif t.moving k then 0 ≤ t.rate a k else 0 < t.rate a k) {
   refine (exists_le_of_sum_le (f := fun _ => (ε : ℚ)) (g := fun j => m (t.pick k j)) univ_nonempty ?_).imp fun _ h => NNRat.cast_le.1 h.2
   exact le_trans (by simpa) ((w.symm.trans weight_apply).le.trans ((sum_le_sum_of_subset_of_nonneg (fun s i => by simpa using t.all e (mem_filter.1 i).2)
     (by intros; positivity)).trans (sum_image_le_of_nonneg (g := t.pick k) (by intros; positivity))))
-
-theorem solves (e : t.moving k) (pos : 0 < t.rate a k) : 𝓧.C.Solves (fun j i => var (t.pick k j) ^ ⌊(ε * τ.N i : ℚ)⌋₊) (a + #· • u) := by
-  let := t.standard
-  obtain ⟨m, H⟩ := (eventually_comes (b := t.standard.block) t.standard.reduce.toRingHom {k} (s := (.X <| t.pick k ·)) (d := fun _ => Pi.single k 1)
-    (fun j => by simpa [t.block] using MvPolynomial.isWeightedHomogeneous_X Qbar (fun s => Pi.single (M := fun _ => ℤ) (t.standard.block s) 1) (t.pick k j)) (by simp)
-    ((prod_singleton ..).trans_le (le_trans (le_sup_of_le_left (Ideal.span_mono (by rintro _ ⟨s, i, rfl⟩; exact (t.all e i).imp fun _ => congrArg MvPolynomial.X))) Ideal.le_radical))).exists
-  intro V _ c mem z
-  let d (U : Finset (Fin (t.n k))) (i : τ) := 𝓧.D.val a i + #U • ⌊(ε * τ.N i : ℚ)⌋₊ • hyper k
-  have deg (U) : ∀ᶠ i in τ.𝒰, 𝓧.D.val (a + #U • u) i = d U i := by
-    suffices ∀ n : ℕ, ∀ᶠ i in τ.𝒰, 𝓧.D.val (a + n • u) i = 𝓧.D.val a i + n • 𝓧.D.val u i from ((this #U).and h.val).mono fun i h => by simp only [h, e, d, cond]
-    intro n; induction n with
-    | zero => simp
-    | succ n p => filter_upwards [p, 𝓧.D.add (a + n • u) u] with i p q using by rw [succ_nsmul, ← add_assoc, q, p, succ_nsmul, add_assoc]
-  choose G dig sub using fun U => Admissible.uniform (fun i => Set.finite_range (c i · U)) fun x e => (mem U _ e).1
-  let I := {p : Σ i, V i // m ≤ t.standard.degree (𝓧.D.val a p.1) k ∧ (∀ U, c _ p.2 U ∈ G U p.1 ∧ c _ p.2 U ∈ 𝓧.X.deg (d U p.1)) ∧
-    Koszul.d (fun j => var (t.pick k j) ^ ⌊(ε * τ.N p.1 : ℚ)⌋₊) (c _ p.2) = 0}
-  have iff (U f) : Comes (τ.N ·.1.1) t.standard.block t.standard.reduce.toRingHom (fun p : I => t.standard.degree (𝓧.D.val a p.1.1) + ∑ _ ∈ U, ⌊(ε * τ.N p.1.1 : ℚ)⌋₊ • Pi.single k 1) f ↔
-      Digits (τ.N ·.1.1) f ∧ ∀ p, f p ∈ 𝓧.X.deg (d U p.1.1) := by rw [← Standard.comes_iff]; simp [d]
-  obtain ⟨x, p, q⟩ := H I (τ.N ·.1.1) (fun _ p => ⌊(ε * τ.N p.1.1 : ℚ)⌋₊) (t.standard.degree <| 𝓧.D.val a ·.1.1) (c _ ·.1.2)
-    (fun _ => (short_floor ε).comp _) (by simpa using fun p : I => p.2.1)
-    (fun U => (iff ..).2 ⟨(dig U).seq (J := I) (·.1.1) (·.2.2.1 U |>.1), (·.2.2.1 U |>.2)⟩) (·.2.2.2)
-  simp only [iff] at p
-  have good : ∀ᶠ i in τ.𝒰, ∀ v, ∃ p : I, p.1 = ⟨i, v⟩ := by
-    filter_upwards [z, t.val a k, (tendsto_natCast_atTop_atTop.comp τ.tendsto_N).const_mul_atTop pos |>.eventually_ge_atTop m, eventually_all.2 deg, eventually_all.2 sub,
-      eventually_all.2 fun U => eventually_forall (a := (c · · U)) (p := fun i x => x ∈ 𝓧.X.deg (𝓧.D.val (a + #U • u) i)) fun _ e => (mem U _ e).2] with i z l r a b c v
-    exact ⟨⟨⟨i, v⟩, by qify; simpa [l, e] using r, fun U => ⟨b U ⟨v, rfl⟩, a U ▸ c U v⟩, z v⟩, rfl⟩
-  refine ⟨fun i v => extend Subtype.val x 0 ⟨i, v⟩, fun U y s => ?_, good.mono fun i h v => ?_⟩
-  · have : ∀ᶠ i in τ.𝒰, ∃ p : I, p.1.1 = i ∧ x p U = y i := (good.and s).mono fun i ⟨h, v, e⟩ => (h v).imp fun p k =>
-      ⟨congrArg Sigma.fst k, by simpa only [← k, Subtype.val_injective.extend_apply] using e⟩
-    obtain ⟨S, C, cost⟩ := (p U).1
-    refine ⟨⟨fun i => if HasGeneratedWeightLeCost S (y i) (C ^ (τ.N i + 1)) then y i else 0, ⟨S, C, ?_⟩, this.mono ?_⟩, (this.and (deg U)).mono ?_⟩
-    · rintro i _ rfl; beta_reduce; split_ifs with h; exacts [h, .le .zero (by simp)]
-    · rintro _ ⟨j, rfl, e⟩; simp [cost j _ e.symm]
-    rintro _ ⟨⟨j, rfl, e⟩, k⟩; exact k ▸ e ▸ (p U).2 j
-  obtain ⟨⟨_, m⟩, rfl⟩ := h v
-  exact (congrArg _ (Subtype.val_injective.extend_apply x 0 ⟨_, m⟩)).trans (q ⟨_, m⟩)
 
 end IsStep
 end Arakelov.Round.Toric

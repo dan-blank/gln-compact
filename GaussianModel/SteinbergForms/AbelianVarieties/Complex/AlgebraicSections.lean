@@ -271,10 +271,5 @@ theorem Ample.exists_linear [DecidableEq ι] (a : A.Ample Λ H) (i) :
   · rw [← coeff_zero_eq_constantCoeff_apply, coeff_descend]; simp [jet, constantCoeff_taylor m.1, z]
   · simp [coeff_descend, jet, (hasTaylor_taylor m.1).coeff_single, d, Pi.single_apply, apply_ite l.1, e]
 
-theorem Ample.exists_immersion [DecidableEq ι] (a : A.Ample Λ H) : ∃ k : ℕ, 0 < k ∧ ∃ F : ι → V → MvPowerSeries ι Qbar,
-    (∀ i, F i ∈ A.Θ Λ (k • H) ∧ constantCoeff (F i 0) = 0) ∧ jacobian (F · 0) = 1 := by
-  choose F m z d using a.exists_linear
-  exact ⟨2, two_pos, F, fun i => ⟨m i, z i⟩, Matrix.ext d⟩
-
 end Torus
 end SteinbergForms.Abelian

@@ -1,6 +1,5 @@
 import GaussianModel.Arakelov.FlagBundles.ChernRoots
 import GaussianModel.Arakelov.CycleClasses.SubvarietyClass
-import GaussianModel.Cohomology.Variety.Main
 import GaussianModel.Cohomology.Variety.Components
 
 set_option backward.isDefEq.respectTransparency false

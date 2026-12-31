@@ -192,15 +192,6 @@ theorem share_eq (x : ℂ_[ℓ]) (p γ) : share x p γ = logb ℓ (max 1 (ℓ * 
 
 theorem share_nonneg (x : ℂ_[ℓ]) (p γ) : 0 ≤ share x p γ := share_eq x p γ ▸ logb_nonneg one_lt_ell (le_max_left ..)
 theorem share_of_notMem (h : x ∉ 𝔥 ℓ) : share x p γ = 0 := by simp [share_eq, im_eq_zero h]
-theorem Tree.rat_notMem (q : ℚ) : (q : ℂ_[ℓ]) ∉ 𝔥 ℓ := by simpa [mem_𝔥] using im_le (q : ℂ_[ℓ]) q
-
-theorem lap_logLin (h : a ≠ 0 ∨ b ≠ 0) (p γ) : lap (logLin a b) p γ = (ℓ - 1) / 2 + share (-b / a) p γ := by
-  rw [lap_logLin_area h, share_eq]
-  obtain rfl | n := eq_or_ne a 0
-  · simp [area, im_eq_zero (z := (0 : ℂ_[ℓ])) (by simpa using rat_notMem (ℓ := ℓ) 0)]
-  have : lin p γ a b = ‖a‖ * lin p γ 1 (-(-b / a)) := by rw [← lin_const_mul]; congr 1 <;> field_simp
-  rw [this, area]; congr 3; field_simp
-
 theorem share_mul (h : δ ∈ K ℓ p) : share x p (γ * δ) = share x p γ := by simp only [share_eq, lin_mul_of_mem h]
 
 theorem share_smul_mul : share (γ • x) p (γ * δ) = share x p δ := by
@@ -244,15 +235,6 @@ theorem share_edge (e : ‖x‖ = im x) (h : ‖x‖ ∈ Icc (1 : ℝ) ℓ) (p �
     grw [← C, R]; linarith
   · grw [← D, ← ell_le m, R]; linarith
 
-open Classical in
-theorem share_above (m : z ∈ above ℓ p) : share (γ • z) q δ = if p = q ∧ γ⁻¹ * δ ∈ K ℓ p then 1 else 0 := by
-  have l := one_lt_ell (ℓ := ℓ)
-  rw [← share_smul_mul (γ := γ⁻¹), inv_smul_smul, share_edge (m.1.trans m.2.symm), m.1]
-  · cases p <;> cases q <;> simp [logb_self_eq_one l]
-  · rw [m.1]; cases p <;> simp [l.le]
-
-theorem share_smul (m : z ∈ above ℓ p) : share (γ • z) p γ = 1 := by simp [share_above m]
-
 theorem exists_smul_edge (h : x ∈ 𝔥 ℓ) : ∃ γ : RationalGLUnitDet ℓ, ‖γ • x‖ = im (γ • x) ∧ ‖γ • x‖ ∈ Icc (1 : ℝ) ℓ := by
   have l := one_lt_ell (ℓ := ℓ)
   obtain ⟨n, a, b⟩ := exists_mem_Ico_zpow (mem_𝔥.1 h) (one_lt_pow₀ l two_ne_zero)
@@ -270,11 +252,5 @@ open Classical in
 theorem exists_share (h : x ∈ 𝔥 ℓ) : ∃ δ, ∑ p, share x p δ = 1 ∧ ∀ p γ, share x p γ = if δ⁻¹ * γ ∈ K ℓ p then share x p δ else 0 := by
   obtain ⟨δ, e, m⟩ := exists_smul_edge h
   exact ⟨δ⁻¹, by simp [← share_smul_mul (γ := δ) (x := x), share_edge e m]⟩
-
-theorem mem_K_of_share (h : share x p γ ≠ 0) (h' : share x p δ ≠ 0) : γ⁻¹ * δ ∈ K ℓ p := by
-  classical
-  obtain ⟨ε, -, e⟩ := exists_share (not_not.1 (mt share_of_notMem h))
-  rw [e, ite_ne_right_iff] at h h'
-  simpa [mul_assoc] using mul_mem (inv_mem h.1) h'.1
 
 end Maass.Lamination

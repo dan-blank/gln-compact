@@ -116,9 +116,6 @@ theorem jetCostShareBelow_le_size (t : τ ∈ Set.Icc 0 1) : v.jetCostShareBelow
   grw [jetCostShareBelow, minExcessBelowCost_le e x.1 x.2 t ⊥, v.acts_bot e x.2, excess_bot₂, Sys.size]
   exact le_of_eq (by ring)
 
-theorem jetCostShareBelow_le_one (t : τ ∈ Set.Icc 0 1) : v.jetCostShareBelow E τ X ≤ 1 :=
-  (div_le_one x.3).2 (by simpa [v.acts_const_left e x.2 x.1, Sys.rank] using minExcessBelowCost_le e x.1 x.2 t X.source)
-
 theorem cost_jetEnt_eq_integral_jetShareBelow : v.jetEnt E X = ∫ τ in 0..1, v.jetCostShareBelow E τ X / τ := by
   refine intervalIntegral.integral_congr_Ioo_of_le zero_le_one fun τ t => ?_
   have p := t.1

@@ -78,10 +78,6 @@ theorem tendsto_rk (m : MeasurableSet B) (z : l.law (frontier B) = 0) :
     Tendsto (fun n => (W n).sum fun j => (W n j).size * B.indicator 1 (g n j)) 𝒰 (𝓝 (l.law.real B)) :=
   l.rk_eq m ▸ (h B m z).tendsto_rk.congr (W.rk_select _)
 
-theorem unique (h' : Λ.Labels g l') : l = l' := by
-  have key B (b : B ∈ Label.cells (l.law + l'.law)) : l B = l' B := (h B b.1 (add_eq_zero.1 b.2).1).unique (h' B b.1 (add_eq_zero.1 b.2).2)
-  exact Label.ext_of_generators (Label.generate_cells _) fun B b => ⟨key B b, key _ ((Label.isSetAlgebra_cells _).compl_mem b)⟩
-
 section
 variable (m : ∀ᶠ n in 𝒰, (W n).sum (fun j => (W n j).size * ‖g n j‖ ^ 4) ≤ C) {f : Chern → ℝ}
 include m
@@ -104,14 +100,6 @@ protected theorem tendsto (c : Continuous f) (b : ∀ r, |f r| ≤ A * (1 + ‖r
 
 protected theorem memLp : MemLp id 2 l.law :=
   (memLp_two_iff_integrable_sq_norm aestronglyMeasurable_id).2 (h.integrable m (A := 1) (by fun_prop) (by simp))
-
-theorem integral_four_le : ∫ r, ‖r‖ ^ 4 ∂l.law ≤ C := by
-  have b (n : ℕ) (x : Chern) : |min (‖x‖ ^ 4) n| ≤ n * (1 + ‖x‖ ^ 2) :=
-    (abs_of_nonneg (by positivity)).trans_le (min_le_of_right_le (le_mul_of_one_le_right (by simp) (by simp)))
-  refine le_of_tendsto' (integral_tendsto_of_tendsto_of_monotone (fun n => h.integrable m (by fun_prop) (b n)) (h.integrable_four m)
-    (.of_forall fun _ => monotone_const.min Nat.mono_cast) (.of_forall fun _ => ?_)) fun n => le_of_tendsto (h.tendsto m (by fun_prop) (b n)) ?_
-  · exact tendsto_const_nhds.congr' ((tendsto_natCast_atTop_atTop.eventually_ge_atTop _).mono fun _ h => (min_eq_left h).symm)
-  · exact m.mono fun n => ((W n).sum_le fun j => mul_le_mul_of_nonneg_left (min_le_left ..) (Piece.size_nonneg _)).trans
 
 end
 

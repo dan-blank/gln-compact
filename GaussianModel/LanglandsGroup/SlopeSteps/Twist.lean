@@ -95,9 +95,5 @@ theorem scales (packings : (F ⊓ constants L).HasPackings) : Scales j.toPartial
   rwa [map_pack j.toPartialRankEmbedding a y, map_pack j.toPartialRankEmbedding a y', (isPacking_map j.toPartialRankEmbedding a p).h0_pack ⟨K.isBundle_map₂ a n.1, (K.ht_eq a n.1).trans n.2⟩ (K.isSubquotient_map y' y h),
     p.h0_pack n h, div_left_inj' (Nat.cast_ne_zero.2 Nat.card_pos.ne')] at e
 
-theorem step_eq (packings : (F ⊓ constants L).HasPackings) {Y' Y : L.Sub ι} (y' : F Y') (y : F Y) (h : IsSubbundlePair Y' Y) (a : ℝ) :
-    step (j Y') (j Y) a = j (step Y' Y a) := by
-  simpa using (K.scales packings).step_eq y' y h K.steps one_pos a
-
 end KeepsBounds
 end LanglandsGroupTheory.Steps

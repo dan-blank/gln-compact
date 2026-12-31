@@ -95,10 +95,7 @@ theorem mem_sup : x ∈ Y ⊔ Y' ↔ ∃ y ∈ Y, ∃ z ∈ Y', y + z = x := M.m
 theorem app_mem_map (f : A.Hom B) (h : x ∈ Y) : f.app x ∈ Y.map f := mem_map.2 ⟨x, h, rfl⟩
 theorem map_le_iff : Y.map f ≤ Z ↔ ∀ x ∈ Y, f.app x ∈ Z := by simp [le_iff]
 @[gcongr] theorem map_mono (h : Y ≤ Y') : Y.map f ≤ Y'.map f := map_le_iff.2 fun _ m => app_mem_map f (h m)
-theorem map_map (g : B.Hom C) : (Y.map f).map g = Y.map (g.comp f) := by ext; simp
 @[simp] theorem map_id : Y.map (.id A) = Y := by ext; simp
-theorem map_congr (h : ∀ᶠ i in I.𝒰, ∀ a, f i a = g i a) : Y.map f = Y.map g := by ext; simp [Hom.app_congr h]
-
 end FinModel.Noise
 
 namespace Internal
@@ -236,10 +233,6 @@ def HasFamilies.selfPairedStateNoiseOfObj (h : S.HasFamilies) (Y : S.Obj A) : h.
 namespace HasFamilies
 variable (h : S.HasFamilies)
 
-theorem mem_modelSubobject_prod_for_noise {Y : S.Obj A} {Z : S.Obj B} {x} :
-    x ∈ h.selfPairedStateNoiseOfObj (S.prod Y Z) ↔ (Hom.fst A B).app x ∈ h.selfPairedStateNoiseOfObj Y ∧ (Hom.snd A B).app x ∈ h.selfPairedStateNoiseOfObj Z := mem_sub_prod
-theorem noise_map_modelSubobject_le {f : A.Hom B} {Y Z} (k : S.Mor f Y Z) : (h.selfPairedStateNoiseOfObj Y).map f ≤ h.selfPairedStateNoiseOfObj Z :=
-  FinModel.Noise.map_le_iff.2 fun _ => app_mem_sub k
 theorem noise_dim_modelSubobject_eq_null (k) (Y : S.Obj A) : h.model.dim k (h.selfPairedStateNoiseOfObj Y) = S.null k Y fun _ => ⊤ := dim_sub k Y
 theorem dim_ker (k) (Y : S.Obj A) (f : A.Hom B) : h.model.dim k ((h.selfPairedStateNoiseOfObj Y).pull f ⊥) = S.null k Y fun i => (f i).ker :=
   Nullity.dim_ker k Y f

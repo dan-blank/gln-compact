@@ -116,11 +116,6 @@ theorem radial_le {D : SubField (RankOneShtuka L n)}
   have b : z ∈ (absolute L).overLeg (base n) := Weil.mem_overLeg.2 fun _ _ _ m => by simpa using fix (legs m).2
   exact (h.pair_emb X a z).trans (second_bar (g := y⁻¹ * z) rad (mul_mem (inv_mem a) b))
 
-variable (L n) in
-theorem radial_eq : radial L n = (Sht.leg₁ L (base n)).range ⊔ (Sht.leg₂ L (base n)).range :=
-  (radial_le fun _ _ _ m => ⟨SubField.sup_left (PartialFieldEmb.range_self _ m), SubField.sup_right (PartialFieldEmb.range_self _ m)⟩).antisymm
-    (sup_le ((PartialFieldEmb.range_le _).2 fun _ _ _ => radial_leg₁) ((PartialFieldEmb.range_le _).2 fun _ _ _ => radial_leg₂))
-
 namespace Receives
 variable (h : Receives n F) (G : Weil F)
 
@@ -135,19 +130,6 @@ theorem exists_translate {B : Shtuka.Base} (x : B.Point L (base n)) :
     ∃ c : normOne n, ∀ {ι : Type} [Finite ι] (X : Lin.Sub _ ι), x.emb X = toPow (le_bar F) B.far (h.emb (shift L n c X)) := by
   obtain ⟨g, mem, e⟩ := (receives_bar L n).exists_point (absolute L) x
   exact ((receives_bar L n).exists_class _ mem).imp fun c eq _ _ X => by rw [e, eq, ← h.sqMap_emb _ _ (le_bar F), toPow_sqMap]
-
-theorem exists_exact (B : Shtuka.Base) : ∃ x : B.Point L (base n), ∀ {ι : Type} [Finite ι] (X : Lin.Sub _ ι), x.emb X = toPow (le_bar F) B.far (h.emb X) := by
-  obtain ⟨⟨c, pos⟩, e⟩ := h.exists_translate (rankOne L n B)
-  obtain ⟨z, rfl⟩ := QuotientGroup.mk_surjective c
-  let x : B.Point L (base n) := ⟨fun i => onePoint ((ideleGL _ z)⁻¹ * standard n B i),
-    (tendsto_onePoint _ rfl).comp ((tendsto_mul_distant (inv_mem (ideleGL_mem ..))).comp tendsto_standard), by
-      simp only [← map_inv, density_mul, Real.log_mul (density_pos _).ne' (density_pos _).ne', log_density_ideleGL]
-      simp [density_standard, mem_normOne.1 pos]⟩
-  refine ⟨x, fun X => ?_⟩
-  specialize e (Sht.act _ (ideleGL _ z) X)
-  rw [shift_mk, Sht.act_inv_act] at e
-  rw [← e, ← ((Kbar L).incl.upow _).eq_iff, x.incl_emb, Shtuka.Base.Point.incl_emb]
-  exact ((Shtuka.hasValues_val X).emb_eq x.generic).trans ((Shtuka.hasValues_val X).emb_act (rankOne L n B).generic (ideleGL_mem ..)).symm
 
 theorem exists_diag (g : G.Z.ker) (X : (RankOneShtuka L n).Sub ι) : ∃ Y, h.emb Y = G.pair g g (h.emb X) := by
   obtain ⟨f, onto, pos, res⟩ := G.exists_restrict (absolute L) (le_bar F)

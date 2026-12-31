@@ -14,7 +14,6 @@ abbrev unitaryFactor₂ : URep Z := .ofKer π.ρ π.unitary
 
 theorem phase_eq : π.phase = π.unitaryFactor₂.hom := rfl
 theorem char_eq (z) : π.unitaryFactor₂.char z = (π.phase z).trace := rfl
-theorem matrix_eq (z) : π.matrix z = Complex.exp (π.t * Z.pos z * I) • π.unitaryFactor₂.hom z := rfl
 theorem trace_matrix (z) : (π.matrix z).trace = Complex.exp (π.t * Z.pos z * I) * π.unitaryFactor₂.char z := Matrix.trace_smul ..
 
 theorem irreducible_unitaryRep : π.unitaryFactor₂.Irreducible := ⟨⟨0, π.pos⟩, fun A h => π.irreducible A fun g => by simpa using h g⟩

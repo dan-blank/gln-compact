@@ -102,8 +102,6 @@ instance : (relations : (poly r).Mod C ⥤ _).Additive := ⟨fun {_ Q u v} => sh
 
 abbrev syzygy : (poly r).Mod C ⥤ (poly r).Mod C := relations ⋙ shift 1
 
-theorem syzygy_obj (P : (poly r).Mod C) : syzygy.obj P = (shift 1).obj (kernel (counit P)) := rfl
-
 end
 
 abbrev diff (P : (poly r).Mod C) (b j : ℕ) := up (fun i => P.act b (b + 1) (X i)) j
@@ -164,8 +162,5 @@ theorem cycles_free (b j) : cycles ((free r).obj L) (b + 1) (j + 1) = rank (diff
 theorem defect_free [NeZero r] (w) : defect w ((free r).obj L) = 0 := sum_eq_zero fun a _ => (Mod.homology_eq ..).trans <| sum_eq_zero fun
   | 0, _ => (gap_zero ..).trans (cycles_free_zero ..)
   | _ + 1, _ => (gap_succ ..).trans (sub_eq_zero.2 (cycles_free ..))
-
-theorem defect_shift_free [NeZero r] (k w) : defect w ((shift k).obj ((free r).obj L)) = 0 := by
-  linarith [defect_add k w ((free r).obj L), defect_free (r := r) L k, defect_free (r := r) L (k + w)]
 
 end SteinbergForms.Lifting.poly

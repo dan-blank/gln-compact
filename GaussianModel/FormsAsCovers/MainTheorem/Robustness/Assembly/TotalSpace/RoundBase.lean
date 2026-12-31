@@ -14,10 +14,6 @@ open scoped Grand.Volume
 variable {P : Type} [Divisors P] {d n : ℕ} {X : Summit.Model P d} {L : Lin} [World L] [Arith L] [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] {c : Polytopes.Ready L n}
   (D : Data X c) {H : (convex P).Convex} {Z u A : P → ℝ}
 
-theorem shift_fn {g} (m : g ∈ D.labels) (s) : X.self.fn ((D.shift m).ring s) = Diagonal.Seeds.twice (D.label g) (D.slow.self.fn s) :=
-  (sub_eq_zero.1 ((map_sub (UltraPower.mk late) ..).symm.trans ((UltraPower.mk_eq_zero late).2 (tendsto_const_nhds.congr'
-    (Nat.hyperfilter_le_atTop ((D.shift_ring m).mono fun _ e => (sub_eq_zero.2 (e s)).symm)))))).trans (UltraPower.map_mk ..).symm
-
 theorem size_mem : D.footed.size ∈ D.bases := ⟨D.footed.comes_size, 1, one_pos, (one_smul ..).ge⟩
 
 theorem eventually_deg : ∀ᶠ H in Summit.Fibres.polars P, ∀ j, D.π (c.Θ.Q D.χ j) ∈ Deg H ∧ D.hosts.Z.W j ∈ Deg H :=
@@ -85,28 +81,5 @@ theorem hasOrder : Order X D.fibration.e Z := fun A cv => by
   refine ⟨(v + 1) * N ^ D.fibration.e, fun T l => le_trans ?_ (((div_le_iff₀ (by positivity)).1 (h (N * T) (by nlinarith)).1).trans_eq (by ring))⟩
   exact Summit.Free.vol_mono (X := X) (Divisors.add_mem cv (Divisors.smul_mem (by positivity) m.1.convex)) (Divisors.add_mem cv (Divisors.smul_mem (by positivity) m.1.convex))
     (add_le_add le_rfl (smul_le_smul_of_nonneg_right (by nlinarith) (nonneg m)))
-
-theorem eventually_empty (cv : IsConvex A) {x : ℝ} (neg : x < 0) : ∀ᶠ N : ℝ in atTop, X.self.secs (A + (x * N) • Z.1) = ⊥ := by
-  have r : IsConvex (A ⊔ X.first) := Divisors.sup_mem cv X.isConvex_first
-  obtain ⟨K, a, z⟩ := exists_deg r m.1.convex
-  have : NeZero D.fibration.e := ⟨D.dim.2⟩
-  have pos := (polarises (Z := ⟨_, z⟩) m).vol_pos (a := ⟨_, a⟩) r le_sup_right
-  refine (eventually_sections_eq_bot (X := X) (e := 0) (k := 2 * frank n - 2) (a := 0) (r := ⟨_, a⟩) (Z := ⟨_, z⟩) (b := 1) (by rw [zero_add]; exact D.dim.1) m.1.convex r (Divisors.unit_mem (zero_mem _)) (hasOrder m)
-    (by simpa using hasOrder m) (D.dim.1.symm ▸ order_pull (π := id) (.refl X) (Divisors.add_mem r m.1.convex)) ⟨_, half_pos pos, ?_⟩ (.inr neg)).mono fun N e =>
-      bot_unique ((Summit.Model.Over.IsCleared.sections_le_of_le (by simp)).trans e.le)
-  exact Tendsto.eventually_const_le (half_lt_self pos) (by simpa using (polarises (Z := ⟨_, z⟩) m).tendsto (a := ⟨_, a⟩) r one_pos 0)
-
-theorem eventually_grows (deg : ∀ j, D.π (c.Θ.Q D.χ j) ∈ Deg H) (first : X.first ∈ Deg H) : ∀ᶠ j in atTop, ∃ U, IsConvex U ∧ X.vol U < X.vol (U + D.π (c.Θ.Q D.χ j)) :=
-  D.eventually_below.mono fun j h => by
-  obtain ⟨C, z, l⟩ := h.1 X.isConvex_first
-  have cv : Cvx (⟨_, deg j⟩ : Deg H) := D.half.pull (D.hosts.convex j)
-  have c0 : Cvx (0 : Deg H) := Divisors.unit_mem (zero_mem _)
-  have pos := ((polarises m).vol_pos (a := ⟨_, first⟩) X.isConvex_first le_rfl).trans_le ((polarises m).vol_mono (b := C • ⟨_, deg j⟩)
-    (fun t p => let ⟨E, i, h⟩ := l t p; (deep m E i).imp fun _ => .imp_right fun k => (h.add k).mono (le_of_eq (by push_cast; module))) X.isConvex_first (cv.smul z.le))
-  rw [(polarises m).vol_smul cv z] at pos
-  have zero := eq_zero_of_mul_eq_self_left (one_lt_pow₀ one_lt_two (NeZero.ne _)).ne' (((polarises m).vol_smul c0 two_pos).symm.trans (congrArg _ (smul_zero _)))
-  obtain ⟨N, lt, N0⟩ := ((((polarises m).tendsto c0 one_pos 0).eventually_lt ((polarises m).tendsto cv one_pos 0)
-    (by simpa [zero] using pos_of_mul_pos_right pos (by positivity))).and (eventually_gt_atTop 0)).exists
-  exact ⟨N • Z.1, Divisors.smul_mem N0.le m.1.convex, by simpa [add_comm] using (div_lt_div_iff_of_pos_right (by positivity)).1 lt⟩
 
 end FormsAsCovers.Summit.Robustness.Whole.Data

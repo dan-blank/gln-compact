@@ -150,8 +150,6 @@ structure Cutter where
 theorem Cutter.commute {q D' z' J'} (x : Cutter W p D z J) (y : Cutter W q D' z' J') (apart : Set.range J' ⊆ (Set.range J)ᶜ) : Commute x.τ y.τ :=
   funext fun n => Sect.ext (add_comm ..) (funext fun k => Apart.commute ⟨_, x.lies n k, (y.lies n k).mono apart⟩)
 
-theorem Sect.s_pow (σ : Sect Y H) (l : ℕ) : (σ ^ l).s = σ.s ^ l := map_pow (⟨⟨Sect.s, rfl⟩, fun _ _ => rfl⟩ : Sect Y H →* _) ..
-
 theorem exists_constantOfNorm [NeZero d] {L : Type} [Fintype L] (J) {Q u : ι → Deg H} {e : L → ι → Deg H} {N R : ℕ} {g : Bool → _} (soft : IsSoft S) (sum : ∀ n, F.deg p n = Q n + ∑ j, e j n)
     (lines : ∀ j n, Ends.IsPencil (W.Y n) (e j n)) (tiny : F.Tiny ν) (cv : ∀ n, Cvx (ν n).1) (m0 : 0 < m) (N0 : 0 < N) (R0 : 0 < R) (short : ∀ k, Short S (g k) m)
     (room : ∀ k, (N + 1) • p ≤ g k)

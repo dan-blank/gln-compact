@@ -30,8 +30,6 @@ variable (α : HeightOneSpectrum (𝓞 F) → Multiset ℂ) (d a : ℕ)
 
 def polynomial (v : HeightOneSpectrum (𝓞 F)) : ℂ[X] := ((α v).map fun z => X - C ((√(v.asIdeal.absNorm : ℝ) : ℂ) ^ a * z)).prod
 
-def FromFiniteGroup : Prop := ∃ G : Subgroup (GL (Fin d) ℂ), Finite G ∧ ∀ᶠ v in cofinite, ∃ g ∈ G, g.1.charpoly = polynomial α 0 v
-
 def IsWeil : Prop := ∃ E : Subfield ℂ, NumberField E ∧ ∀ᶠ v in cofinite, (∀ i, (polynomial α a v).coeff i ∈ E) ∧
   ∀ z ∈ (polynomial α a v).roots, IsIntegral ℤ z ∧ ∀ z' ∈ (minpoly ℚ z).aroots ℂ, ‖z'‖ = √(v.asIdeal.absNorm : ℝ) ^ a
 

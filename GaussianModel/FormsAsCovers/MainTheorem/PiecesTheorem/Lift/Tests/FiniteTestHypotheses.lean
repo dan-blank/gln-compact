@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Conclusion.GenericHypotheses
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Tests.FullNorm
 
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
@@ -43,24 +42,6 @@ theorem doubles_out {X : Summit.Model P d} {Y : X.Over} {H} {z : Deg H} {R : Typ
   obtain ⟨_, -, e⟩ := k
   have same : ob (IsomorphismClass.out (ob E)) = ob E := Quotient.out_eq _
   rw [e E x y, e _ (x.out cz pz) (by rwa [same]), same]
-
-variable (d) in
-theorem eventually_norm (Φ : PullbackFormula Z pr f σ) : ∀ᶠ H in polars P, ∀ {X : Summit.Model P d} (Y : X.Over) {z W p : Deg H} (ξ β), W.1 = Z → Grand.Limit.IsConvex z.1 → 0 ≤ z.1 → SeesOnly Y z (sharp pr) →
-    IsAmple (Y.all.rich H) p → ∃ B ≥ 0, ∀ {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {χ τ}, (theoryOf H R Y).IsTest (Lives Z Y z) β χ → Generic.Doubles Y z Φ.1 ξ χ τ →
-      ∀ {h E}, h - p ∈ (Y.all.rich H).nef → First.IsNil h (kind Y z W) ((Y.all.cox H).form W) E → |τ E| ≤ B * size h E := by
-  refine (First.isTest_double d Φ).mono fun H all X Y z W p ξ β e cz pz sees am => ?_
-  obtain ⟨B, all⟩ := all Y cz pz sees ξ
-  obtain ⟨K, dom, K0⟩ := ((am.eventually (Y.all.axes H).h).and (eventually_ge_atTop 0)).exists
-  have := cost_twist_constant_pos d K
-  refine ⟨|B * β| * cost d K, by positivity, fun {R} _ _ _ χ τ test sums h E le nil => ?_⟩
-  have ample := Split.ample_of am le
-  obtain ⟨x, y⟩ := nil.lives ample (e ▸ Φ.eff.2)
-  subst e
-  have k := ((all test).2 τ sums).3 (M := ob E) ⟨x.out cz pz, y⟩
-  beta_reduce at k
-  rw [doubles_out sums cz pz x y, show (theoryOf H R Y).mass (ob E) = ‖E‖ from Tests.Cox.mass_isoClass, ← size_polar] at k
-  rw [mul_assoc]
-  exact k.trans (mul_le_mul (le_abs_self _) (size_le ample.nef (dom.mono (nef_of ((Y.all.rich H).nef.smul_mem K0 le))) E) (size_nonneg ..) (abs_nonneg _))
 
 variable (d) in
 noncomputable def firstNorm (B D ε : ℝ) : ℝ := B ⊔ (∑ n : Fin (d + 1), |((numbers d).z n).re / huge d| * (B * cost d (n + (numbers d).o)) + |ε / huge d| * D)

@@ -135,7 +135,6 @@ instance : Mul (Shape F Γ) := ⟨Quotient.map₂ Term.tens fun _ _ a _ _ b => �
 variable {U V : Finset (Term F Γ)}
 
 theorem shape_le : shape U ≤ shape V ↔ Fits U V := .rfl
-theorem shape_tens : shape (Term.tens U V) = shape U * shape V := rfl
 @[simp] theorem shape_smul (g : 𝔖) : shape (g • U) = shape U := Quotient.sound (fits_smul g U)
 
 theorem Sep.shape_mul (h : Sep (U : Set (Term F Γ)) V) : shape (U * V) = shape U * shape V :=

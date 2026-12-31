@@ -141,10 +141,6 @@ theorem slide_slide : slide (-c) (slide c X) = X := by
     simpa using sub_mem (w s j) this
   exact DFunLike.congr_fun (hom_ext (φ := (slide (-c)).comp (slide c)) (ψ := .id _) (by simpa using DFunLike.congr_fun this) (by simp)) X
 
-theorem slide_map : slide c (map (map φ) X) = map (map φ) (slide c X) :=
-  DFunLike.congr_fun (hom_ext (φ := (slide c).comp (map (map φ))) (ψ := (map (map φ)).comp (slide c))
-    (fun Z => by simpa [point, dilate, map_subst] using congrArg (fun ψ : Ser F →ₒ _ => dilate ((c : ℤ) : Scalar (Ser F')) (ψ Z)) (shift_comp_map φ)) (by simp)) X
-
 theorem rank_shear (h : X ∈ Val₂ a 0) : ‖Ser.swap (slide c (Ser.swap X))‖ = ‖X‖ := by
   rw [rank_swap (Val₂.plane (slide_mem (Val₂.swap h))), OpHom.rank_map, rank_swap (Val₂.plane h)]
 
@@ -174,9 +170,6 @@ theorem shear_C (h : Z ∈ series F) : shear c (C Z) = C Z := by
 
 theorem shear_map_C (h : Z ∈ Val 0) : shear 1 (map C Z) = shift Z := by simp [shear_apply, Val.series h, point, dilate, swap_shift h]
 
-theorem shear_map (h : X ∈ Val₂ a 0) : shear c (map (map φ) X) = map (map φ) (shear c X) := by
-  rw [shear_apply, swap_map (Val₂.plane h), slide_map, swap_map (Val₂.plane (slide_mem (Val₂.swap h))), shear_apply]
-
 variable (F) in
 theorem exists_both : (∃ ψ, PartialHom.IsLocalizationExtension ψ (shear 1) (t (Ser F)) (C.scalar (t F) + t (Ser F))) ∧
     ∃ ψ, PartialHom.IsLocalizationExtension ψ (shear (-1)) (C.scalar (t F) + t (Ser F)) (t (Ser F)) := by
@@ -199,9 +192,6 @@ def ofShift : PartialHom (Ser (Ser F)) (Ser (Ser F)) := (exists_both F).2.choose
 
 theorem isLocalizationExtension_toShift : toShift.IsLocalizationExtension (shear 1) (t (Ser F)) (C.scalar (t F) + t (Ser F)) := (exists_both F).1.choose_spec
 theorem isLocalizationExtension_ofShift : ofShift.IsLocalizationExtension (shear (-1)) (C.scalar (t F) + t (Ser F)) (t (Ser F)) := (exists_both F).2.choose_spec
-theorem contracts_toShift : (toShift (F := F)).Contracts := isLocalizationExtension_toShift.contracts
-theorem contracts_ofShift : (ofShift (F := F)).Contracts := isLocalizationExtension_ofShift.contracts
-
 @[simp] theorem dom_toShift : (toShift (F := F)).dom n = Val₂ (-n) (-n) := AddSubgroup.ext fun _ => isLocalizationExtension_toShift.mem.trans
   ⟨fun h => by simpa using Val₂.zpow_smul (n := -n) h, fun h => by simpa using Val₂.zpow_smul (n := n) h⟩
 
@@ -209,8 +199,6 @@ theorem mem_dom_ofShift : X ∈ ofShift.dom n ↔ (C.scalar (t F) + t (Ser F)) ^
 
 theorem toShift_mem (h : X ∈ Val₂ (-n) (-n)) : toShift X ∈ ofShift.dom n := (isLocalizationExtension_toShift.inverse isLocalizationExtension_ofShift (shear_shear 1) (by simpa)).1
 theorem ofShift_mem (h : X ∈ ofShift.dom n) : ofShift X ∈ Val₂ (-n) (-n) := by simpa using (isLocalizationExtension_ofShift.inverse isLocalizationExtension_toShift (shear_shear (-1)) h).1
-theorem toShift_ofShift (h : X ∈ ofShift.dom n) : toShift (ofShift X) = X := (isLocalizationExtension_ofShift.inverse isLocalizationExtension_toShift (shear_shear (-1)) h).2
-
 @[simp] theorem ofShift_toShift (h : X ∈ plane F) : ofShift (toShift X) = X :=
   let ⟨n, k⟩ := h; (isLocalizationExtension_toShift.inverse (n := n) isLocalizationExtension_ofShift (shear_shear 1) (by simpa)).2
 
@@ -229,10 +217,6 @@ theorem shift_mem_dom_ofShift (h : Z ∈ Val (-n)) : shift Z ∈ ofShift.dom n :
 
 @[simp] theorem map_mem_dom_ofShift : map (map φ) X ∈ ofShift.dom n ↔ X ∈ ofShift.dom n := by
   rw [mem_dom_ofShift, mem_dom_ofShift, ← map_mem_val₂_iff (φ := φ), hom_smul]; simp
-
-theorem ofShift_map (h : X ∈ ofShift.dom n) : ofShift (map (map φ) X) = map (map φ) (ofShift X) :=
-  (isLocalizationExtension_ofShift.eq_iff (isLocalizationExtension_ofShift.mem.1 (map_mem_dom_ofShift.2 h))).2 <| by
-    simpa [isLocalizationExtension_ofShift.eq h] using shear_map (c := -1) (φ := φ) (mem_dom_ofShift.1 h)
 
 end Ser
 end GaussianFoundations.Laurent

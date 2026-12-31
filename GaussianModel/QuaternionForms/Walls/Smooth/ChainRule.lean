@@ -72,13 +72,6 @@ theorem chain_on [Fintype κ] [DecidableEq κ] {h : κ → X → ℝ} {Φ : (κ 
   replace g x i := ((g x i).filter_mono nhds_le_boxes).self_of_nhds
   simpa only [fun a => mul_eq_mul fun x i => (s (g x i) a).eq_of_nhds, fun a b => mul_eq_mul fun x i => (s (s (g x i) b) a).eq_of_nhds] using k
 
-theorem mul_congr (a : SmoothOn H g (tsupport φ)) (b : SmoothOn H k (tsupport φ)) (e : ∀ x ∈ tsupport φ, f =ᶠ[boxes H x] g) :
-    I φ (.mul f k ::ₘ c) = I φ (.mul g k ::ₘ c) := by
-  simpa using (chain_linear (f := f) C t ![g] 1 0 (by simpa) (by simpa using! e)).1 k b
-
-theorem hess_congr (a : SmoothOn H g (tsupport φ)) (e : ∀ x ∈ tsupport φ, f =ᶠ[boxes H x] g) : I φ (.hess f ::ₘ c) = I φ (.hess g ::ₘ c) := by
-  simpa using (chain_linear (f := f) C t ![g] 1 0 (by simpa) (by simpa using! e)).2
-
 theorem mul_const (b : SmoothOn H k (tsupport φ)) : I φ (.mul (fun _ => r) k ::ₘ c) = 0 := by
   simpa using (chain_linear (f := fun _ => r) C t ![] 1 r (by simp) (by simp)).1 k b
 
@@ -98,16 +91,6 @@ theorem mul_sum {s : Finset κ} {f : κ → X → ℝ} (a : ∀ i ∈ s, SmoothO
   simpa only [← s.sum_coe_sort, one_mul] using
     (chain_linear (f := ∑ i : s, f i) C t (fun i : s => f i) (fun _ => 1) 0 (fun i => a i i.2) (by simp)).1 k d
 
-theorem mul_mul (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) (d : SmoothOn H k (tsupport φ)) :
-    I φ (.mul (f * g) k ::ₘ c) = I (φ * f) (.mul g k ::ₘ c) + I (φ * g) (.mul f k ::ₘ c) := by
-  simpa [partialDeriv_mul_bool, add_comm, Pi.mul_def] using
-    (C.chain (h := (cond · f g)) (Φ := fun y => y true * y false) t (Bool.rec b a) (by fun_prop) fun _ _ => .rfl).1 k d
-
-theorem mul_comp {Φ : ℝ → ℝ} {O} (a : SmoothOn H f (tsupport φ)) (d : SmoothOn H k (tsupport φ)) (o : IsOpen O) (p : ContDiffOn ℝ ∞ Φ O)
-    (m : ∀ x ∈ tsupport φ, ∀ᶠ y in boxes H x, f y ∈ O) : I φ (.mul (Φ ∘ f) k ::ₘ c) = I (φ * deriv Φ ∘ f) (.mul f k ::ₘ c) := by
-  simpa [partialDeriv_unit_eq_deriv] using! (C.chain_on (f := Φ ∘ f) (Φ := fun y => Φ (y ())) t (fun _ => a) (o.preimage (continuous_apply ()))
-    (p.comp (by fun_prop) fun _ => id) (by simpa using m)).1 k d
-
 theorem sq_sub (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) :
     I φ (.sq (f - g) ::ₘ c) = I φ (.sq f ::ₘ c) - 2 * I φ (.mul f g ::ₘ c) + I φ (.sq g ::ₘ c) := by
   have d : SmoothOn H (f - g) (tsupport φ) := fun x i => (a x i).sub (b x i)
@@ -120,11 +103,6 @@ theorem hess_add (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ
 
 theorem hess_smul (a : SmoothOn H f (tsupport φ)) : I φ (.hess (r • f) ::ₘ c) = r * I φ (.hess f ::ₘ c) := by
   simpa using (chain_linear (f := r • f) C t ![f] ![r] 0 (by simpa) (by simp)).2
-
-theorem hess_sum {s : Finset κ} {f : κ → X → ℝ} (a : ∀ i ∈ s, SmoothOn H (f i) (tsupport φ)) :
-    I φ (.hess (∑ i ∈ s, f i) ::ₘ c) = ∑ i ∈ s, I φ (.hess (f i) ::ₘ c) := by
-  simpa only [← s.sum_coe_sort, one_mul] using
-    (chain_linear (f := ∑ i : s, f i) C t (fun i : s => f i) (fun _ => 1) 0 (fun i => a i i.2) (by simp)).2
 
 theorem hess_mul (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) :
     I φ (.hess (f * g) ::ₘ c) = I (φ * f) (.hess g ::ₘ c) + I (φ * g) (.hess f ::ₘ c) + 2 * I φ (.mul f g ::ₘ c) := by

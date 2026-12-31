@@ -23,31 +23,6 @@ theorem exists_halves (a : A.Countable) (b : B.Countable) (π : 𝔖) (h : ∀ x
       (lies_pi.2 fun x => by rw [Pi.smul_apply, ← f x x.2]; exact lies_move _ (Nominal.lies _)) (by simp [disjoint_left, GaussianFoundations.TestsBoundedBy.even, GaussianFoundations.TestsBoundedBy.odd])
   exact ⟨g, fun x m => (congrFun p ⟨x, m⟩).trans (by rw [mul_smul, inv_smul_smul]; exact (e x m).symm), fun x m => (congrFun q ⟨x, m⟩).trans (f x m).symm⟩
 
-theorem excess_copy_mul (a : A.Countable) (b : B.Countable) (π : 𝔖) (h : ∀ x ∈ A, Lies Sᶜ (π • x)) (k : ∀ x ∈ B, Lies S x) :
-    excess K Λ ((π • ·) '' A * B) ∅ = excess K Λ (tens A B) ∅ := by
-  obtain ⟨g, p, q⟩ := exists_halves a b π h k
-  rw [← excess_copy g, image_empty, tens, ← image_congr p, ← image_congr q, ← image_image (g • ·) (π • ·)]
-  exact congrArg (excess K Λ · ∅) (image_mul (MulDistribMulAction.toMonoidHom F g))
-
-theorem excess_mul (a : A.Countable) (b : B.Countable) (h : ∀ x ∈ A, Lies Sᶜ x) (k : ∀ x ∈ B, Lies S x) : excess K Λ (A * B) ∅ = excess K Λ (tens A B) ∅ := by
-  simpa using excess_copy_mul (K := K) (Λ := Λ) a b 1 (by simpa using h) k
-
-theorem excess_copy_tens (a : A.Countable) (b : B.Countable) (π : 𝔖) : excess K Λ (tens ((π • ·) '' A) B) ∅ = excess K Λ (tens A B) ∅ := by
-  obtain ⟨S, c, k⟩ := exists_lies_all b
-  have := a.to_subtype
-  obtain ⟨g, h⟩ := exists_copy_off (π • (Subtype.val : A → F)) c
-  rw [← excess_copy_mul (a.image (π • ·)) b g (forall_mem_image.2 fun x m => h.apply ⟨x, m⟩) k,
-    ← excess_copy_mul a b (g * π) (fun x m => mul_smul g π x ▸ h.apply ⟨x, m⟩) k]
-  simp only [image_image, mul_smul]
-
-theorem excess_tens_card {k : ℕ} (c : A.encard ≤ k) (z : 0 ≤ Λ) : excess K (Λ * k) (tens A B) ∅ ≤ excess K Λ B ∅ := le_excess fun y r p h => by
-  have : Rk (span Kᵐᵒᵖ A) (ideal K 0) ≤ .ofReal (k * 1) := by
-    lift A to Finset F using finite_of_encard_le_coe c
-    refine (Rk.mono_left (X' := ⨆ a : A, Kᵐᵒᵖ ∙ a.1) (span_le.2 fun a m => Submodule.mem_iSup_of_mem ⟨a, m⟩ (subset_span rfl))).trans ?_
-    exact (Rk.iSup_le_sum ..).trans ((Finset.sum_le_sum fun _ _ => Rk_span_le ..).trans (by simpa using c))
-  have := excess_tens_le_of p zero_le_one k.cast_nonneg h this
-  rw [excess_comm] at this; simpa using this
-
 variable [Serves K F]
 
 theorem exists_sample_le (a : A.Finite) {X : Submodule Kᵐᵒᵖ F} (l : X ≤ span Kᵐᵒᵖ A) (h : Rk (span Kᵐᵒᵖ A) X ≤ .ofReal r) (z : 0 ≤ r) (p : 0 < η) :
@@ -141,34 +116,5 @@ theorem hasSpectator (r0 : 0 < r) (p : 0 < η) (k : ℕ) (z : Z.Finite) (h : Rk 
       rw [Submodule.map_span] at this; rwa [Submodule.span_union, sup_assoc, singleton_mul]
     exact ⟨T ∪ {f}, (encard_union_le ..).trans (add_le_add card (encard_singleton f).le), fun x n => n.elim (mem x) (by rintro rfl; exact ⟨m, l⟩),
       by rwa [union_mul, union_assoc]⟩
-
-theorem exists_spectator (c' : S'.Countable) (sub : S ⊆ S'ᶜ) (off' : ∀ x ∈ O, Lies S'ᶜ x) (p : 0 < Λ) (q : 0 < V) (many : 1 - γ ≤ excess K Λ A ∅) (few : excess K V (tens A O) ∅ < γ) :
-    ∃ T ⊆ (span Kᵐᵒᵖ O : Set F), ∃ σ ∈ span Kᵐᵒᵖ A, ∃ w, T.encard ≤ ⌈V / Λ⌉₊ ∧ 1 - 3 * γ ≤ ‖σ‖ ∧ ‖w‖ ≤ 2 * γ ∧ (∀ f ∈ T, Lies (S ∪ S')ᶜ f) ∧ Lies S'ᶜ σ ∧ Lies S'ᶜ w ∧
-      ∀ x ∈ O, σ * x ∈ span Kᵐᵒᵖ (T * A) ⊔ ideal K w := by
-  have z : 0 < γ := excess_nonneg.trans_lt few
-  rw [← empty_tens (T := ∅), excess_comm, empty_tens, ← excess_mul o.countable a.countable off on] at few
-  obtain ⟨y, r, r0, h, lt⟩ := exists_of_excess_lt few
-  obtain ⟨T, card, mem, cover⟩ := hasSpectator (K := K) (y := y) a o c on off (mul_pos p z) z ⌈V / Λ⌉₊ finite_empty <| h.trans_lt <| by
-    rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity), ← mul_assoc]
-    exact mul_lt_mul' ((div_le_iff₀ p).1 (Nat.le_ceil _)) (by linarith [norm_nonneg y]) r0 (by positivity)
-  obtain ⟨σ, i, -, large, w, nw, cover⟩ := cover ∅ countable_empty
-  have := (finite_of_encard_le_coe card).to_subtype
-  obtain ⟨g, fix, away⟩ := (lies_prod.2 ⟨(lies_sites c).mono sub, (lies_val o.countable).2 off'⟩).exists_copy c' (Nominal.lies (σ, w, (Subtype.val : T → F)))
-  have fS s (m : s ∈ S) : g s = s := congr($fix.1 ⟨s, m⟩)
-  have fO x (m : x ∈ O) : g • x = x := congr($fix.2 ⟨x, m⟩)
-  have eO : (g • ·) '' O = O := (image_congr fO).trans (image_id O)
-  have eA : (g • ·) '' A = A := (image_congr fun x m => (on x m).fixed fS).trans (image_id A)
-  simp only [Prod.smul_mk, lies_prod] at away
-  refine ⟨(g • ·) '' T, image_subset_iff.2 fun f m => eO ▸ copy_mem_span g (mem f m).1, g • σ, eA ▸ copy_mem_span g i, g • w, (encard_image_le ..).trans card, ?_, ?_,
-    forall_mem_image.2 fun f m => (((mem f m).2.image g).inter (away.2.2.apply ⟨f, m⟩)).mono ?_, away.1, away.2.1, fun x m => ?_⟩
-  · rw [← mul_add] at large
-    rw [show ‖g • σ‖ = ‖σ‖ by simp]; linarith [excess_le (by positivity) large]
-  · rw [show ‖g • w‖ = ‖w‖ by simp]; linarith
-  · rintro _ ⟨⟨s, n, rfl⟩, k⟩ (m | m)
-    exacts [n (g.injective (fS _ m) ▸ m), k m]
-  obtain ⟨b, n, _, ⟨u, rfl⟩, e⟩ := Submodule.mem_sup.1 (cover x m)
-  rw [← fO x m, ← smul_mul', ← e, smul_add, smul_mul']
-  refine Submodule.add_mem_sup ?_ (dvd_mul_right ..)
-  rw [← eA]; exact Submodule.span_mono (image_mul (MulDistribMulAction.toMonoidHom F g)).le (copy_mem_span g (union_empty (T * A) ▸ n))
 
 end FormsAsCovers.Blur.Dense

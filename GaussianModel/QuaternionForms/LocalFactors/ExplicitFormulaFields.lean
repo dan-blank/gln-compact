@@ -95,58 +95,5 @@ theorem injective [AlgClosed L] {T : Largest C} (f : Embedding β i T) {v} (h : 
     obtain ⟨-, -, -, one⟩ := k _ (T.localisation X) _ _ T.obeys T.bot
     exact one σ (f.eq_one e _) rot
 
-theorem theoremC {P : Set Nat.Primes} (spin : ∀ p ∈ P, α.HasSpin p) : α.LocalGroupsTheorem P := by
-  refine ⟨H.localGroups, fun L G _ _ _ _ _ _ β i x => ?_⟩
-  obtain ⟨κ, A⟩ := α.arithmetic
-  choose o h using A.exists_place
-  have C (v : Spot) := (A.nonempty_completion (o v)).some
-  obtain ⟨T₀, w₀, im, u₀⟩ := exists_largest_infinity (C none) H.infinity (h none)
-  obtain ⟨T, rfl⟩ : ∃ T : ∀ v, Largest (C v), T none = T₀ := ⟨Option.rec T₀ fun p => (H.largest _ (h p)).some, rfl⟩
-  choose w rot u using fun p : Nat.Primes => H.exists_product (T p) (h p)
-  have f (v : Spot) := (x.nonempty_embedding (T v)).some
-  let ι (v : Spot) : (T v).M.G →ₜ* _ := ⟨(f v).ι, (f v).continuous x⟩
-  have map (v : Spot) {W : Type} [Group W] [TopologicalSpace W] (w : (T v).M.G ≃ₜ* W) (u) (e : ∀ σ, u (w σ) = (T v).Y.u σ) :
-      α.IsLocalMap β i v.periods u ((ι v).comp w.symm) :=
-    ⟨_, C v, _, w, (f v).e, h v, (T v).top, ⟨_, _, (T v).obeys, (T v).bot, e⟩, (f v).base, fun σ a =>
-      ((f v).equivariant σ a).trans (congrArg (fun σ => (f v).e (β ((f v).ι σ) a)) (w.symm_apply_apply σ).symm)⟩
-  have stab (v : Spot) {W : Type} [Group W] [TopologicalSpace W] (w : (T v).M.G ≃ₜ* W) (g) :
-      range (g * (ι v).comp (w.symm : W →ₜ* _) · * g⁻¹) = β.periods (β.shift g ((f v).place x)) :=
-    (w.symm.surjective.range_comp (g * (f v).ι · * g⁻¹)).trans ((f v).periods_shift x g).symm
-  refine ⟨_, _, ⟨map none w₀ _ u₀, fun p => map p (w p) _ (u p), fun D => ?_, fun {V} _ _ _ π un => ?_⟩,
-    (H.injective (f none) (h _) H.infinity).comp w₀.symm.injective, fun p m => (H.injective (f p) (h _) (spin p m)).comp (w p).symm.injective⟩
-  · simp only [stab, SetLike.coe_set_eq]
-    refine Iff.trans ?_ (exists_congr fun g => Option.exists (p := fun v => β.periods (β.shift g ((f v).place x)) = D))
-    refine ⟨fun ⟨n, E, _, z, e⟩ => ?_, fun ⟨g, v, e⟩ => ⟨fun z => ?_, _, _, _, e⟩⟩
-    · have := A.closed
-      obtain ⟨o', k⟩ := A.curve.some.exists_place (x.periods_restrict (e ▸ n))
-      obtain ⟨v, a⟩ := o'.exists_spot
-      obtain ⟨t, rfl⟩ := A.conjugate (h v) a
-      obtain ⟨g, c⟩ := x.exists_conj ((f v).restrict_place x) ((congrArg Special.finite k.symm).trans (Special.finite_map ..))
-      exact ⟨g, v, c.symm.trans e⟩
-    obtain ⟨σ, p⟩ := Scaled.exists_pos (D := (T v).M.G)
-    have : (f v).ι σ = 1 := by simpa [e, z] using ((f v).periods_shift x g).ge ⟨σ, rfl⟩
-    rw [← (T v).M.π.pos_map, ← Cocompact.pos_coe, ← (f v).fst, this] at p; simp at p
-  have pull {W : Type} [Group W] [TopologicalSpace W] (j : W →ₜ* Flow.line × G) : IsUnitaryRep (π.comp ((MonoidHom.snd _ _).comp j.1)) :=
-    ⟨fun _ => un.norm _, fun y => (un.continuous y).comp j.2.snd⟩
-  have deg (p : Nat.Primes) (σ) : pos σ = WeilGroup.deg (w p σ).1 * Real.log p := by
-    have := congrArg (Real.log ‖·‖) (u p σ)
-    simp [WeilGroup.weilToQuaternion, norm_smul, Real.log_rpow (x := p) (mod_cast p.2.pos)] at this; linarith
-  refine ⟨?_, fun gamma M ⟨a, b⟩ => ?_⟩
-  · choose θ e using fun p : Nat.Primes => (Spot.cyclic ((T p).holds (eventually_image _ (h p))).1).exists_frobenius
-    choose M b using fun p : Nat.Primes => Factors.exists_prime (pull ((ι p).comp (w p).symm)) (θ := (w p (θ p)).1)
-      (Int.cast_eq_one.1 ((mul_eq_right₀ (log_prime_pos p).ne').1 ((deg p _).symm.trans (e p))))
-    exact (Factors.exists_real (pull (W := WeilReal) ((ι none).comp w₀.symm))).imp fun _ a => ⟨M, a, b⟩
-  obtain ⟨Z, q, l, ρ, char, dim⟩ := x.exists_rep un
-  obtain ⟨κ, B⟩ := Integral.out l.X
-  obtain ⟨c, t⟩ := B.crossing.choose_spec.exists_terms ρ
-  have m (v : Spot) := (T v).localisation l.X
-  have S := B.splits (fun v => (m v).above.isOver.2 (h v)) fun v => (m v).B
-  have eq (v : Spot) {W : Type} [Group W] [TopologicalSpace W] (w : (T v).M.G ≃ₜ* W) (σ) : ρ.char ((m v).r σ) = (π ((f v).ι (w.symm (w σ))).2).trace ℂ V := by
-    obtain ⟨g, -, e⟩ := (f v).level l (m v)
-    rw [w.symm_apply_apply, ← char, e, ρ.char_comm, inv_mul_cancel_left]
-  obtain ⟨r, e, k⟩ := Factors.hasEquation (M := M) t (Factors.arch_real t S B.full (T none).bot ((m none).local (h _) (T _).obeys) u₀ im a (eq none w₀))
-    fun p s z => Factors.factor_prime t S B.full (T p).bot ((m p).local (h _) (T _).obeys) (w p) (rot p) (deg p) (b p) (eq p (w p)) (by linarith)
-  exact Nat.cast_injective (e.symm.trans dim) ▸ k
-
 end Hypothesis
 end QuaternionForms.Translations

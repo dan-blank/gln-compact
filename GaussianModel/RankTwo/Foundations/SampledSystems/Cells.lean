@@ -14,14 +14,7 @@ variable {K : Lin} [Ranked K] {P ι : Type} {α : Type*} [Finite ι] (w v : Weig
 theorem share_uniform [Fintype P] : (uniform P).share A J = (∑ z, exc J (A z)) / Fintype.card P := uniform_apply _
 
 @[simp] theorem hull_scale (h) : (w.scale c h).hull Λ N A = w.hull (Λ * c) N A := by simp [hull, mul_assoc]
-theorem hull_normalize : w.normalize.hull Λ N A = w.hull (Λ / w.mass) N A := hull_scale ..
-theorem hull_cond (s : Set P) : (w.cond s).hull Λ N A = (w.restrict s).hull (Λ / w.prob s) N A := by rw [cond, hull_normalize, mass_restrict]
 @[simp] theorem zero_hull : (0 : Weight P).hull Λ N A = 0 := by simpa [hull] using (0 : Weight P).hull_zero N A
-
-theorem mean_hull_le_bind (u : Weight α) [u.IsMean] (v : α → Weight P) [∀ a, (v a).IsMean] (m) (l : 0 ≤ Λ := by positivity) :
-    (u fun a => (v a).hull Λ N A) ≤ (u.bind v m).hull Λ N A := le_hull _ fun J =>
-  have : Bdd fun a => (v a).share A J := bdd_apply' v (by fun_prop)
-  (u.mono (fun a => (v a).hull_le Λ N A J) (.of_mem fun a => ⟨(v a).hull_nonneg N A, hull_le_rk ..⟩)).trans (by simp [share])
 
 variable {w v Λ N A A' J}
 
@@ -34,12 +27,6 @@ theorem deficit_le_of_le (h : w ≤ v) (N : K.Sub ι) (A : P → K.Sub ι) (l : 
   obtain ⟨u, rfl⟩ := exists_add_of_le h
   have : (w + u).hull Λ N A ≤ w.hull Λ N A + Λ * u.share A N := hull_le_hull_add _ fun J i => by grw [share_add, mul_add, u.share_le_share A i]
   simp only [deficit, share_add]; linarith
-
-theorem hull_le_add_mass (h : w ≤ v) (r : ∀ z, exc N (A z) ≤ c) (l : 0 ≤ Λ := by positivity) : v.hull Λ N A ≤ w.hull Λ N A + Λ * ((v.mass - w.mass) * c) :=
-  v.hull_le_hull_add fun J i => by rw [← mul_add]; gcongr; exact apply_le_add h fun z => (excess_mono₃ i le_rfl).trans (r z)
-
-theorem minimiser_le_of_le [Complete K] (h : w ≤ v) (N : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : v.minimiser Λ N A ≤ w.minimiser Λ N A :=
-  le_sup_left.trans ((w.isMinimiser Λ N A).sup_of_le (v.isMinimiser Λ N A) le_rfl (by grw [share_le_of_le h])).le_minimiser
 
 variable (w v)
 

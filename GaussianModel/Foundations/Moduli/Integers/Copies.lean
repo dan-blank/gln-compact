@@ -148,8 +148,6 @@ theorem eventually_packings : ∀ᶠ a in R.ext.copies, (R.part a).HasPackings :
 
 abbrev copy : PartialFieldEmb (R.part a) L := back R.ext a (R.part_le a)
 
-theorem copy_apply : R.copy a X = R.ext (a X) := rfl
-
 theorem copy_flow (ξ) (m : R.part a X) : R.part a (R.smooth.flow ξ X) ∧ R.copy a (R.smooth.flow ξ X) = R.smooth.flow ξ (R.copy a X) := by
   obtain ⟨x, -, m, h⟩ := (R.part_apply a).1 m
   refine ⟨(R.part_apply a).2 ⟨R.curve.alg_tr _ x, (h _).1, (h _).2 ▸ Θ.cover.act.mem _ m, fun u => ?_⟩, (congrArg (R.ext ·) (h _).2).trans (R.flow_ext m ξ).symm⟩

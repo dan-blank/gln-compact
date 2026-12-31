@@ -67,7 +67,6 @@ theorem val_σ (s : S →ₐ[𝔖.k] 𝔖.k) (x : 𝔖.W₀ S) : 𝔖.val s (σ 
   simp only [val, σL, IsFractionRing.map, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, IsLocalization.map_eq]
   exact congrArg _ (map_σ ..)
 theorem ϖL_ne_zero : 𝔖.ϖL ≠ 0 := (IsFractionRing.injective (𝔖.F.W 𝔖.k) 𝔖.L).ne isRegular_ϖ.ne_zero |>.trans_eq (map_zero _)
-theorem map₁_φ (x : 𝔖.W₀ S) : 𝔖.map₁ a ((𝔖.step₀ S).φ x) = (𝔖.step₀ S').φ (𝔖.map₀ a x) := by ext; simp
 theorem map₀_φ (x : 𝔖.W₁ S) : 𝔖.map₀ a ((𝔖.step₁ S).φ x) = (𝔖.step₁ S').φ (𝔖.map₁ a x) := by ext; simp
 
 theorem φ_φ (x : 𝔖.W₀ S) : (𝔖.step₁ S).φ ((𝔖.step₀ S).φ x) = σ x := by

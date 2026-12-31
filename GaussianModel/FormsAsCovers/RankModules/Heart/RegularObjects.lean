@@ -74,23 +74,6 @@ theorem mass_le (h : W.Regular E) : β ^ 3 * σ.mass E ≤ 3 * Shear.rank σ E +
 
 end Regular
 
-theorem mass_le_neg_tilt (a : σ.above (-(π / 2)) E) (b : σ.below (-(π / 2)) ((W.T W.last).obj E)) (hl : 1 / 4 ≤ l) :
-    2 * margin β * σ.mass E ≤ -W.tilt l E := by
-  obtain ⟨p, s⟩ := W.small
-  have := two_le_pi
-  have c := W.below_of_twist b
-  have h : InHeart σ E := ⟨a, c.mono⟩
-  have t := σ.cuts (-(π / 2) + β) E
-  have k := arith (t := -Shear.rank σ ((W.T W.last).obj (σ.hi (-(π / 2) + β) E))) W.small (W.steep_bottom (a.between_lo _))
-    (by simpa only [mul_neg, abs_neg] using W.abs_rank_twist W.last (σ.hi (-(π / 2) + β) E))
-    (mass_le_of_middle (c.between_hi (-(π / 2) + β)).mono W.small) (rank_nonneg_of_heart (Between.lo h (-(π / 2) + β)))
-  rw [add_comm, ← σ.mass_cuts t, add_comm (Shear.rank σ _), ← rank_additive σ t.1, ← neg_add_rev, ← rank_additive σ (t.1.map (W.T W.last))] at k
-  have n := σ.proj_nonneg (θ := 0 - π) ⟨(W.above_last a).mono, b.mono⟩
-  rw [σ.proj_sub_pi, ← rank_eq_proj] at n
-  have m : 0 ≤ β ^ 3 * σ.mass E := by have := σ.mass_nonneg E; positivity
-  unfold margin tilt
-  linarith [mul_le_of_le_one_left n (show β ^ 2 ≤ 1 by nlinarith), mul_le_mul_of_nonneg_right hl (rank_nonneg_of_heart h), mul_le_mul_of_nonneg_right s m]
-
 namespace Good
 open ZeroObject
 variable {B C : W.Good M}
@@ -102,8 +85,6 @@ def zero (h : W.Regular M) : W.Good M := ⟨(0 : 0 ⟶ M), 𝟙 M, .zero_id (isZ
 def whole (h : W.Regular M) : W.Good M := ⟨𝟙 M, (0 : M ⟶ 0), .id_zero M (isZero_zero D), h.below, .zero (Functor.map_isZero _ (isZero_zero D))⟩
 
 theorem zero_le (h : W.Regular M) (C : W.Good M) : zero h ≤ C := ⟨0, zero_comp⟩
-
-theorem le_whole (h : W.Regular M) (C : W.Good M) : C ≤ whole h := ⟨C.ι, Category.comp_id _⟩
 
 theorem regular (C : W.Good M) (h : W.Regular M) : W.Regular C.obj := h.sub C.tri.isExt C.below (W.above_of_twist C.above)
 
@@ -127,14 +108,6 @@ theorem exists_closure {f : A ⟶ M} {g : M ⟶ B} (t : IsTri f g) (h : σ.below
   · obtain ⟨w, e⟩ := o.desc (s ≫ C.p) (by simpa using e)
     exact e.symm.trans (by simp [(Perp.map_iff (W.T W.last)).1 (b.perp C.above) w])
   · rw [Functor.map_comp, Category.assoc, (σ.rankFn 0).onto_comp (Hall.Angles.rank_of_below (o.map (W.T W.last)) b)]
-
-variable (W) in
-theorem exists_good {f : A ⟶ M} {g : M ⟶ B} (t : IsTri f g) (a : InHeart σ A) (b : InHeart σ B) : ∃ (C : W.Good M) (N : D),
-    f ≫ C.p = 0 ∧ IsExt A C.obj N ∧ InHeart σ N ∧ ∀ l ≥ 1 / 4, W.tilt l C.obj + 2 * margin β * σ.mass N ≤ W.tilt l A := by
-  obtain ⟨C, N, least, e, e', n, -⟩ := W.exists_closure t a.below
-  have h := e'.above₁ b.above (W.above_of_twist C.above)
-  exact ⟨C, N, (least C).1 le_rfl, e, ⟨h, (W.below_of_twist n).mono (by linarith [two_le_pi])⟩,
-    fun l hl => by linarith [mass_le_neg_tilt h n hl, W.tilt_additive l e]⟩
 
 end Twists
 end FormsAsCovers.Labels

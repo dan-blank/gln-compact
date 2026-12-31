@@ -134,8 +134,6 @@ theorem inner_eq : ⟪x, y⟫ = τ (star x * y) := rfl
 theorem norm_sq : ‖x‖ ^ 2 = τ (star x * x) := (real_inner_self_eq_norm_sq x).symm
 @[simp] theorem inner_star : ⟪star x, star y⟫ = ⟪x, y⟫ := by rw [real_inner_comm y, inner_eq, inner_eq, star_star, τ_comm]
 theorem inner_mul_left : ⟪x * y, w⟫ = ⟪y, star x * w⟫ := by simp only [inner_eq, star_mul, mul_assoc]
-theorem inner_mul_right : ⟪x * y, w⟫ = ⟪x, w * star y⟫ := by rw [inner_eq, inner_eq, star_mul, mul_assoc, τ_comm, mul_assoc]
-
 instance : NormedStarGroup S.N := ⟨fun x => by simp only [norm_eq_sqrt_real_inner, inner_star, le_rfl]⟩
 
 theorem hasSum_norm_sq : HasSum (fun π : S.Zero => π.m / 2 * ‖x.val π‖ ^ 2) (‖x‖ ^ 2) :=
@@ -178,13 +176,6 @@ theorem rot_rot : rot u (rot z x) = rot (z * u) x := ext (by simp [mul_assoc])
 theorem mul_rot : x * rot z y = rot z (x * y) := ext (by simp [mul_assoc])
 theorem rot_mul_star : rot z x * star y = x * star (rot z⁻¹ y) := ext (by simp [mul_assoc])
 @[simp] theorem rot_mul_star_rot : rot z x * star (rot z y) = x * star y := by simp [rot_mul_star, rot_rot]
-
-theorem commute_unit_real (t : ℝ) (a : S.Mat) : Commute (S.unit (Z.real t)) a :=
-  funext fun π => by simp [unit_apply, URep.twist_apply, URep.real]
-
-theorem rot_real_mul (t : ℝ) : rot (Z.real t) x * y = rot (Z.real t) (x * y) := ext (by simp [mul_assoc, (commute_unit_real t y.val).eq])
-theorem star_rot_real (t : ℝ) : star (rot (Z.real t) x) = rot (Z.real (-t)) (star x) :=
-  ext (by simp [← Z.real_neg, (commute_unit_real (-t) (star x.val)).eq])
 
 def shift : S.N →L[ℝ] S.N := √(Z.exp z) • ((rot z : S.N ≃ₗᵢ[ℝ] S.N) : S.N →L[ℝ] S.N)
 

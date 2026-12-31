@@ -127,21 +127,4 @@ instance : Statement.Rules (Formal (TameSeq C ξ)) where
 
 end Build
 
-open Build CategoryTheory Limits Bridge in
-theorem limitsExist : LimitsExist := fun C _ _ _ _ _ _ ξ => ⟨{
-  D := Formal (TameSeq C ξ)
-  lim := free
-  bundle _ := bundle_free (.refl _)
-  exact _ _ := Short.exact
-  tendsto_rank := to_image
-  tendsto_h₀ E w := by rw [h₀.eq_1 (free.obj E), slopes_free (.refl _)]; exact to_h₀ E w
-  exists_iso := exists_free
-  exists_epi M := ⟨_, M.gen, inferInstance⟩
-  recover {F Y} b := by
-    obtain ⟨Q, q, g, l, z⟩ := exists_embedding (cokernel.π Y.arrow)
-    obtain ⟨K, I, k, e, m, h, t, rfl⟩ := Build.factor q
-    have := mono_of_ker (b _ z); have := t.mono
-    refine ⟨K, I, k, e, h, (img_eq_ker (isShortExact_iff.1 h.exact).2.2).trans (ext_elems fun a => ?_)⟩
-    rw [← cokernel_eq_zero (X := Y), ← el_eq_zero_iff g, ← elementMap_comp₂, l]; simp }⟩
-
 end GaussianFoundations.Cat

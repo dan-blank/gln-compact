@@ -98,20 +98,5 @@ structure IsAdelic {U cauchy} (J : Total 𝓖 𝓗 ((𝓜.sqFactor 𝓣).adjoin 
   acts : ∃ σ, Acts J σ
   lifts (g) : ∃ γ σ, Lifts J g γ σ
 
-theorem exists_count [Subsingleton (InfinitePlace (Fld n))] (rank : 2 ≤ frank n) (two : Imitates (.mk0 (2 : Fld n) two_ne_zero) atTop fun i => InvertibleMatrixClass.emb F.incl (𝓣.x i))
-    (U cauchy) : ∃ (B : _) (x : Shtuka.Base.Point L n B) (y : _) (C : (has 𝓖 𝓗 𝓜 two (u := u) x y U cauchy).Count), IsAdelic C.total := by
-  obtain ⟨B, x, y, a, b, det⟩ := exists_rational L n
-  obtain ⟨Γ, _, _, _, _, _, ⟨E⟩⟩ : IsGaloisExt (intField L) (Kbar L).field := (closedFlow L).isClosure.1
-  have h := has 𝓖 𝓗 𝓜 two x y U cauchy
-  obtain ⟨C⟩ : Nonempty h.Count := inferInstance
-  refine ⟨B, x, y, C, fun _ _ X m => (Over.toField_legs x m).imp (h.same (some true) none) (h.same (some true) none), ⟨_, acts E det rank C fun g => ?_⟩, fun g => ?_⟩
-  · refine CoverField.ext_legs ((act (special E det g)).comp (h.compositum.emb none)) _ (fun _ _ _ => act_leg₁ _ (h.incl_emb none) rfl)
-      fun _ _ X => act_leg₂ _ (h.incl_emb none) ?_
-    rw [val_special, absDet_special, Real.log_one, Prod.snd_one, inv_one, E.one_apply (F.closure_incl X)]
-    exact ((closedFlow L).zero (F.closure_incl X)).symm
-  obtain ⟨γ, m⟩ := exists_fixing E a b det g
-  exact ⟨E γ⁻¹, act ⟨_, m⟩, ⟨E.mem _, E.fixes _⟩, fun A => ⟨act (⟨_, m⟩ : symmetries E x y)⁻¹ A, (act_mul ..).symm.trans (by rw [mul_inv_cancel, act_one])⟩, act_left _ h,
-    act_right _ h, fun _ => act_leg₁ _ (h.incl_emb none) rfl, act_leg₂ ⟨_, m⟩ (h.incl_emb none)⟩
-
 end
 end FormsAsCovers.Cover.Model

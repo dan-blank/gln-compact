@@ -26,11 +26,6 @@ theorem le_v_kronecker (h : s ≤ Mx.v a) (k : r ≤ Mx.v b) : (s + r : ℝ) ≤
 
 theorem MatrixLaw.one_apart [DecidableEq ι] [Nominal β] : (1 : Matrix ι ι E) ⫫ z := Apart.of_fixed fun _ => smul_one _
 
-theorem poleAt_kronecker_le (s r : ℝ) : Mx.poleAt (s + r) (a ⊗ₖ b) ≤ card ι' * Mx.poleAt s a + card κ * Mx.poleAt r b := by
-  classical
-  have := poleAt_mul_le s r (a ⊗ₖ (1 : Matrix ι' ι' E)) ((1 : Matrix κ κ E) ⊗ₖ b)
-  rwa [← kronecker_mul a b (MatrixLaw.one_apart (E := E) (ι := ι') (z := (1 : Matrix κ κ E))), Matrix.mul_one, Matrix.one_mul, poleAt_kronecker_one, poleAt_one_kronecker] at this
-
 theorem Like.copy {c : E} (h : Like a c) (g : 𝔖) : Like a (g • c) := ⟨by simp [h.rks]⟩
 
 theorem exists_like_apart [Nominal β] (a : Matrix ι κ E) (z : β) : ∃ c, Like a c ∧ v c = Mx.v a ∧ c ⫫ z :=
@@ -127,41 +122,5 @@ theorem Like.smul {c e : E} (h : Like a c) (p : e ⫫ a) (q : e ⫫ c) : Like (e
   have := ((like_diagonal (ι := Unit) e).kronecker h (scalar_apart p) q).rks s
   rw [← rks_submatrix (Equiv.punitProd _).symm (Equiv.punitProd _).symm] at this
   exact this.trans (by simp)⟩
-
-theorem rks_idem_smul (h : e ⫫ a) (i : e * e = e) (k : 0 ≤ v e) (s : ℝ) : Mx.rks s (e • a) = ‖e‖ * Mx.rks s a := by
-  obtain ⟨c, l, -, p⟩ := exists_like_apart a e
-  rw [(l.smul h p.symm).rks, l.rks, rks_idem_mul p.symm i k, mul_left_comm]
-
-theorem poleAt_idem_smul (h : e ⫫ a) (i : e * e = e) (k : 0 ≤ v e) (s : ℝ) : Mx.poleAt s (e • a) = .ofReal ‖e‖ * Mx.poleAt s a := by
-  simp [Mx.poleAt, rks_idem_smul h i k, MeasureTheory.lintegral_const_mul']
-
-theorem mul_le_rks_kronecker (h : a ⫫ b) (s r : ℝ) : Mx.rks s a * Mx.rks r b ≤ Mx.rks (s + r) (a ⊗ₖ b) := by
-  obtain ⟨c, d, p, k, l, -⟩ := exists_like_pair h
-  grw [k.rks, l.rks, (k.kronecker l h p).rks, ← mul_le_rks_mul p]; simp [mul_mul_mul_comm]
-
-theorem len_kronecker (h : a ⫫ b) (p : 0 ≤ Mx.v a) (q : 0 ≤ Mx.v b) : Mx.len (a ⊗ₖ b) = card ι' * Mx.len a + card ι * Mx.len b := by
-  obtain ⟨c, d, r, k, l, e, f⟩ := exists_like_pair h
-  rw [k.len, l.len, (k.kronecker l h r).len, QuaternionForms.len_mul (e ▸ p) (f ▸ q), Fintype.card_prod]; push_cast; ring
-
-theorem rks_kronecker_idem {e : Matrix μ μ E} (h : a ⫫ e) (i : e * e = e) (k : 0 ≤ Mx.v e) (s : ℝ) : Mx.rks s (a ⊗ₖ e) = rk e * Mx.rks s a := by
-  classical
-  cases isEmpty_or_nonempty μ
-  · simp [Subsingleton.elim e 0]
-  obtain ⟨c, l, -, p⟩ := exists_like_apart a (toOp e)
-  rw [(l.kronecker (like_toOp e) h p).rks, l.rks, p.commute.eq, rks_idem_mul p.symm (by rw [← _root_.map_mul, i]) (by rwa [v_toOp]), rk_toOp, Fintype.card_prod]
-  push_cast; ring
-
-theorem rks_row_kronecker [DecidableEq ι] [DecidableEq ι'] (h : a ⫫ b) (s : ℝ) : card ι * card ι' -
-    Mx.rks s (fromCols (a ⊗ₖ (1 : Matrix ι' ι' E)) ((1 : Matrix ι ι E) ⊗ₖ b)) = (card ι - Mx.rks s a) * (card ι' - Mx.rks s b) := by
-  obtain ⟨c, d, p, k, l, -, m⟩ := exists_kronecker h
-  obtain ⟨e, r⟩ := exists_isRow c d
-  rw [k.rks, l.rks, (m e r).rks, Fintype.card_prod]; push_cast; linear_combination (card ι * card ι' : ℝ) * r.rks_eq p s
-
-theorem rks_row_diagonal [DecidableEq ι] {c : E} (h : a ⫫ c) (s : ℝ) :
-    card ι - Mx.rks s (fromCols a (diagonal fun _ => c)) = (card ι - Mx.rks s a) * (1 - rks s c) := by
-  have := rks_row_kronecker (scalar_apart (ι := Unit) h.symm).symm s
-  rw [← rks_submatrix (Equiv.prodPUnit _).symm (.sumCongr (Equiv.prodPUnit _).symm (Equiv.prodPUnit _).symm)] at this
-  convert this using 3 <;> try simp
-  ext i (j | j) <;> simp [diagonal_apply, one_apply]
 
 end QuaternionForms.Mx

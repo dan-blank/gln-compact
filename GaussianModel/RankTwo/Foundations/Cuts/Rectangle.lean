@@ -4,29 +4,6 @@ namespace RankTwoForms.Samp
 open GaussianFoundations GaussianFoundations.Galois Maass
 variable {K : Lin} [Tensor K] [Complete K] [IsRich K] {P : Type} {X Y V V' : Samp K P} {w : Weight P} {a b s x v v' μ ε γ θ C : ℝ}
 
-theorem SurvivingShareLE.generates {η : ℝ} (d : X.SurvivingShareLE w V a η (γ * (x * w.mass))) (mult : (X * V).MultLE w μ η) (kx : X.RankLE w x) (kv : V.RankLE w v)
-    (low : (1 - γ) * (a * v * μ) * (x * w.mass) ≤ X.hull w (a * v * μ)) (fine : V.size⁻¹ ≤ γ * a) (c : X.CutsTo w V ((1 - θ) * a) η Y s)
-    (k : s * X.size - Y.size ≤ s * ((1 - θ + γ) * (a * v * μ) * (x * w.mass))) (a0 : 0 < a := by positivity) (x0 : 0 < x := by positivity)
-    (v0 : 0 < v := by positivity) (μ0 : 0 < μ := by positivity) (θ0 : 0 < θ := by positivity) (γ0 : 0 ≤ γ := by positivity) :
-    Y.Generates w (s * x) (4 * γ / θ) := by
-  have := c.pos; have := w.mass_nonneg; have := Y.mean_rank_nonneg w
-  have ky := c.isPart.rankLE kx
-  refine ky.generates (le_of_mul_le_mul_left (a := a * v * μ * θ) ?_ (by positivity))
-  have e : 4 * γ / θ * θ = 4 * γ := by field_simp
-  linear_combination d.le_mean mult kv c (by nlinarith) (a * v * μ) + c.isPart.hull_le_add w (a * v * μ) + k + s * low + v * μ * w Y.rank * fine +
-    γ * a * v * μ * ky.mean_le - a * v * μ * s * x * w.mass * e
-
-theorem SurvivingShareLE.hasCut (d : X.SurvivingShareLE w V a (ε * (x * v * w.mass)) (γ * (x * w.mass))) (mult : (X * V).MultLE w μ (ε * (x * v * w.mass))) (kx : X.RankLE w x)
-    (kv : V.HasRank w v) (low : (1 - γ) * (a * v * μ) * (x * w.mass) ≤ X.hull w (a * v * μ)) (fine : V.size⁻¹ ≤ γ * a) (le : ε ≤ γ) (θ1 : θ ≤ 1)
-    (p : 0 < V.size := by positivity) (a0 : 0 < a := by positivity) (x0 : 0 < x := by positivity) (v0 : 0 < v := by positivity)
-    (μ0 : 0 < μ := by positivity) (θ0 : 0 < θ := by positivity) (γ0 : 0 ≤ γ := by positivity) : X.HasCut w V ((1 - θ) * a) x (4 * γ / θ) := by
-  have := sub_nonneg.2 θ1; have := w.mass_nonneg
-  obtain ⟨Y, s, c, k⟩ := mult.dimLE.exists_cutsTo ((1 - θ) * a)
-  have := c.pos
-  have e : ε ≤ 4 * γ / θ := by grw [le, θ1]; linarith
-  refine ⟨kx, Y, s, c.mono le_rfl (by rw [kv.mean_eq]; linear_combination x * v * w.mass * e), d.generates mult kx kv.le low fine c ?_⟩
-  grw [k, (kx.mul kv.le).mean_le, fine]; linarith
-
 theorem hasDoubleCut_of_rectangle (d : ∀ η ≥ ε, (X * V').SurvivingShareLE w V a (η * (x * v' * v * w.mass)) (C * η * (x * v' * w.mass)))
     (d' : ∀ η ≥ ε, (X * V).SurvivingShareLE w V' b (η * (x * v * v' * w.mass)) (C * η * (x * v * w.mass)))
     (mult : (X * V * V').MultLE w μ (ε * (x * v * v' * w.mass))) (kx : X.RankLE w x) (kv : V.HasRank w v) (kv' : V'.HasRank w v')

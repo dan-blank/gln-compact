@@ -115,11 +115,6 @@ abbrev restrict : Model Q d where
     exact near v b fun p => abs_le.2 ⟨by linarith [h.le a b (half_pos o).le (fun q => neg_le_sub_iff_le_add.1 (abs_le.1 (l q)).1) p],
       by linarith [h.le b a (half_pos o).le (fun q => sub_le_iff_le_add'.1 (abs_le.1 (l q)).2) p]⟩
 
-theorem vol_restrict (c : IsConvex u) : (X.restrict h).vol (u ∘ j) = X.vol u := congrArg X.vol (h.ext_comp c)
-
-def toRestrict : X.Hom (X.restrict h) (· ∘ j) := ⟨⟨fun q => .inl ⟨j q, fun _ => rfl⟩, (h.pulls ·)⟩, .id .., fun _ => .id _,
-  fun n => ⟨fun _ => rfl, (X.chart n).axioms.narrow.congr fun _ => (Set.image_id _).symm⟩, fun _ _ => rfl, 1, one_pos, fun _ => (one_mul _).ge⟩
-
 variable {X}
 
 theorem NearlyContainsPolytopes.restrict (k : X.NearlyContainsPolytopes) : (X.restrict h).NearlyContainsPolytopes := fun _ c ε z => by
@@ -133,14 +128,6 @@ abbrev Hom.restrict {pull} (f : X₀.Hom X pull) {ρ : Q → P₀} (e : ∀ u q,
   maps := f.maps
   val n φ := funext fun q => (congrFun (f.val n φ) (j q)).trans (e ..)
   weak := f.weak.imp fun _ => .imp_right fun l q => (e X₀.weak q).ge.trans (l (j q))
-
-abbrev Hom.corestrict {i : Q₀ → P₀} {ρ : P → Q₀} (f : X₀.Hom X (· ∘ i ∘ ρ)) (k : AreDense i X₀.weak) : (X₀.restrict k).Hom X (· ∘ ρ) where
-  isPull := ⟨fun q => .inl ⟨ρ q, fun _ => rfl⟩, fun c => let ⟨_, a, e⟩ := (k.convex_iff _).1 c; e ▸ f.isPull.convex a⟩
-  change := f.change
-  exp := f.exp
-  maps := f.maps
-  val := f.val
-  weak := f.weak
 
 end Model
 end FormsAsCovers.Summit

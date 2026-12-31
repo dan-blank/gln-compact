@@ -13,12 +13,6 @@ theorem exists_smooth_le (ψ : Profile (𝔾 ℓ)) {δ : ℝ} (h : 0 < δ) : ∃
     (by rintro rfl; simp at n) le_rfl h (by rintro _ ⟨u, m, rfl⟩; exact l m)
   exact ⟨χ, a, b⟩
 
-theorem exists_smooth_ofLevel {ψ : Profile (𝔾 ℓ)} (l : OfLevel M ψ) (z : M ≠ 0) {δ : ℝ} (h : 0 < δ) :
-    ∃ χ : Profile (𝔾 ℓ), Smooth χ ∧ OfLevel M χ ∧ ψ.lower δ ≤ χ ∧ χ ≤ ψ := by
-  obtain ⟨χ, a, b, c⟩ := exists_smooth_of ψ isCompact_level (Subgroup.map_le_range ..) z V_le_U h fun w m g => by
-    rw [l.mul_right w m, sub_self, abs_zero]; positivity
-  exact ⟨χ, a, b rfl l, c⟩
-
 theorem exists_smooth_bump {K O : Set (G ℓ)} (c : IsCompact K) (o : IsOpen O) (l : K ⊆ O) :
     ∃ χ : Profile (𝔾 ℓ), Smooth χ ∧ (∀ g, χ g ≤ 1) ∧ (∀ g ∈ K, χ g = 1) ∧ tsupport χ ⊆ O := by
   obtain ⟨f, e, c, l, n⟩ := exists_continuousMap_one_of_isCompact_subset_isOpen c o l

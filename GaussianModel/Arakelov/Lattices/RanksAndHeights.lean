@@ -95,15 +95,7 @@ theorem rank_vectors (a : Bdl A) (b : Bdl B) : rank (vectors A) (vectors B) = .o
       ext; simp [mapOf_apply, funext_iff, exists_unit_fun, Unique.forall_iff]; rfl
     exact le_antisymm (iInf₂_le_of_le _ ((m _).2 (this.trans k).le) (by rw [← k, ← this]; rfl)) (le_iInf₂ fun a h => by gcongr; exact rk_mono ((m a).1 h))
 
-theorem rank_eq_rk {U : Submodule Tame (ι → Tame)} (h : U.FG) : rank U ⊥ = .ofReal (rk (space U)) := by
-  simpa [vectors_space h] using rank_vectors (bundle_space U) Bdl.bot
 end
-
-theorem rank_range [Fintype ι] [Fintype κ] (A : Matrix ι κ Tame) : rank A.vecMulLinear.range ⊥ = .ofReal (mrank (A.map Tame.val)) := by
-  classical
-  have : Pascal.matrixMap (A.map Tame.val) = mapOf A.vecMulLinear := by ext; simp [mapOf_apply]; rfl
-  rw [rank_eq_rk (fg_range _), ← Submodule.map_top, space_map _ Module.Finite.fg_top, space_top, Pascal.mrank_eq_ker, this, ← Nat.card_eq_fintype_card,
-    ← (mapOf A.vecMulLinear).rk_ker_add_range, add_sub_cancel_left]
 
 variable [Fintype ι] [Finite κ] {A B : L.Sub ι} {X Y : Submodule Tame (J →₀ Tame)} {e : ι ↪ J}
 
@@ -124,7 +116,6 @@ theorem emb_coords {u : J →₀ Tame} (h : ∀ j, (∀ i, e i ≠ j) → u j = 
 
 def block (e : ι ↪ J) (A : L.Sub ι) : Submodule Tame (J →₀ Tame) := (vectors A).map (emb e)
 
-theorem fg_block (a : Bdl A) : (block e A).FG := (fg_vectors a).map _
 @[simp] theorem block_bot : block e ⊥ = ⊥ := by simp [block]
 @[gcongr] theorem block_mono (h : A ≤ B) : block e A ≤ block e B := map_mono (vectors_mono h)
 theorem block_inf : block e A ⊓ block e B = block e (A ⊓ B) := by simp [block, Submodule.map_inf _ coords_emb.injective]
@@ -176,27 +167,6 @@ theorem height_submodule_nonneg (X : Submodule Tame (J →₀ Tame)) : 0 ≤ hgt
     obtain ⟨s, ⟨A, a, rfl⟩, B, b, rfl⟩ := ((eventually_block h).and (eventually_block k)).exists
     simpa [block_inf, block_sup, a, b, Bdl.inf a b, Bdl.sup a b, add_comm] using ht_sup_add_inf a b
 
-abbrev mass (U' U : Submodule Tame (J →₀ Tame)) : ℝ≥0∞ := height.mass U' U
-
 abbrev degree (U' U : Submodule Tame (J →₀ Tame)) : ℝ := height.deg U' U
-
-theorem least_block (h : IsSubbundlePair A B) : height.least (block e B) (block e A) = ht A - h0 A B 0 := by
-  obtain ⟨a, b, l⟩ := id h
-  refine le_antisymm (le_sub_comm.1 (h0_le h fun C c p q => ?_)) (Height.Part.le_least ⟨fg_block a, block_mono l⟩ fun Y y k => ?_)
-  · have := Height.Part.least_le (η := height) ⟨fg_block (e := e) c, block_mono q⟩ (block_mono p)
-    simp only [height_toFun, height_block c] at this; linarith
-  · obtain ⟨C, c, q, rfl⟩ := exists_block y.1 y.2
-    simp only [height_toFun, height_block c]; linarith [le_h0 h c ((block_le_iff a).1 k) q 0]
-
-theorem h0_block (h : IsSubbundlePair A B) : height.h0 (block e A) (block e B) = .ofReal (h0 A B 0) := by
-  rw [Height.h0_coherent (fg_block h.1) (block_mono h.3), least_block h]; simp [h.1]
-
-theorem h1_block (h : IsSubbundlePair A B) : height.h1 (block e A) (block e B) = .ofReal (h1 A B 0) := by
-  rw [Height.h1_coherent (fg_block h.1) (fg_block h.2) (block_mono h.3), least_block h, height_toFun, height_block h.2]
-  congr 1; linarith [h0_sub_h1 A B 0]
-
-theorem mass_block (h : IsSubbundlePair A B) : mass (block e A) (block e B) = .ofReal (∫ x, |x| ∂slopes A B) := by
-  rw [mass, Height.mass, h0_block h, h1_block h, ← ENNReal.ofReal_add (h0_nonneg h 0) (h1_nonneg h 0), h0_eq_integral h, h1_eq_integral h]
-  simp only [add_zero, sub_zero, ← MeasureTheory.integral_add (integrable_slopes h).pos_part (integrable_slopes h).neg_part, max_zero_add_max_neg_zero_eq_abs_self]
 
 end Arakelov.Lattice

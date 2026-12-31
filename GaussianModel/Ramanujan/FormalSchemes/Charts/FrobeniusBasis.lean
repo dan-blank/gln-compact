@@ -99,30 +99,6 @@ theorem pow (h : IsPBasis p y) (j : ℕ) : IsPBasis (p ^ j) y := by
     congr! 2
     ring
 
-include k in
-theorem localization (h : IsPBasis p y) (M : Submonoid R) (S : Type*) [CommRing S] [Algebra R S] [IsLocalization M S] :
-    IsPBasis p fun i => algebraMap R S (y i) := by
-  let _ := ((algebraMap R S).comp (algebraMap k R)).toAlgebra
-  obtain ⟨F, hF⟩ := Chart.exists_frobenius k p S
-  refine ⟨fun a b e => ?_, fun a => ?_⟩
-  · obtain ⟨s, hs⟩ := IsLocalization.exist_integer_multiples_of_finite M (a - b)
-    choose c hc using hs
-    obtain ⟨t, e⟩ := (IsLocalization.map_eq_zero_iff M S (∑ α, c α ^ p * ∏ i, y i ^ (α i : ℕ))).1 <| by
-      simp only [hF] at e
-      simp [hc, hF, Algebra.smul_def, mul_assoc, ← Finset.mul_sum, sub_mul, e]
-    have := h.eq_zero (c := fun α => t * c α) <| by
-      simp only [mul_pow, mul_assoc, ← Finset.mul_sum]
-      rw [← pow_sub_one_mul hp.out.ne_zero, mul_assoc, e, mul_zero]
-    ext α
-    have := (IsLocalization.map_eq_zero_iff M S _).2 ⟨t, congrFun this α⟩
-    rw [hc, Algebra.smul_def, (IsLocalization.map_units S s).mul_right_eq_zero] at this
-    exact sub_eq_zero.1 this
-  · obtain ⟨⟨r, s⟩, e⟩ := IsLocalization.surj M a
-    obtain ⟨c, hc⟩ := h.2 (r * s ^ (p - 1))
-    refine ⟨fun α => IsLocalization.mk' S (c α) s, ((IsLocalization.map_units S s).pow p).mul_left_cancel ?_⟩
-    simp only [Finset.mul_sum, ← mul_assoc, ← mul_pow, IsLocalization.mk'_spec']
-    simpa [← e, mul_assoc, mul_pow_sub_one hp.out.ne_zero, mul_comm _ a] using congrArg (algebraMap R S) hc
-
 open MvPolynomial in
 theorem exists_ringHom (h : IsPBasis p y) {F : R →+* R} (hF : ∀ a, a ^ p = F a) (f : R →+* S) (z : Fin d → S) (hz : ∀ i, f (y i) = z i ^ p) :
     ∃ g : R →+* S, (∀ a, g (a ^ p) = f a) ∧ ∀ i, g (y i) = z i := by

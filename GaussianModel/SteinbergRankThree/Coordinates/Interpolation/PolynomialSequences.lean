@@ -157,11 +157,6 @@ theorem tame_shifted (d : OfDegree m w f) (t : Tame z m f) (l : ∀ᶠ i in σ.�
   filter_upwards [t, l] with i t l
   rwa [size_shifted fun j => (norm_le_pi_norm _ j).trans (l.trans (le_abs_self r))]
 
-theorem faint_shifted (d : OfDegree m w f) (t : Faint z m f) (l : ∀ᶠ i in σ.𝒰, ‖v i‖ ≤ r) : Faint z m fun i => shifted (v i) (f i) := by
-  refine (h.faint_iff P (d.shifted v) (abs_nonneg r)).2 fun C => ?_
-  filter_upwards [(h.faint_iff P d (abs_nonneg r)).1 t C, l] with i t l
-  rwa [size_shifted fun j => (norm_le_pi_norm _ j).trans (l.trans (le_abs_self r))]
-
 theorem moderate_polyInverse (t : Tame z m f) (w) : Moderate fun i => polyInverse z m w i (f i) := by
   refine Moderate.mono t 1 ?_
   filter_upwards [eventually_norm_polyInverse_le F P B w one_pos] with i l r _ b k

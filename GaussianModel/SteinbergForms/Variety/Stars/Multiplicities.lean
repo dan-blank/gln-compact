@@ -11,10 +11,6 @@ def slack (w p : Width) : ℝ := 2 * G.vol (w + 2 * p) - G.vol (w - p) - G.vol w
 theorem slack_mul (t w p) : G.slack (t * w) (t * p) = G.vol t * G.slack w p := by
   simp only [slack, mul_left_comm 2 t, ← mul_add, ← mul_sub t, vol_mul]; ring
 
-theorem slack_mono (z : 0 ≤ p) (l : p ≤ q) (k : q ≤ w) : G.slack w p ≤ G.slack w q := by
-  have a : G.vol (w + 2 * p) ≤ G.vol (w + 2 * q) := G.vol_mono (add_nonneg (z.trans (l.trans k)) (mul_nonneg zero_le_two z)) (by rw [two_mul, two_mul]; gcongr)
-  unfold slack; linarith [G.vol_mono (sub_nonneg.2 k) (sub_le_sub_left l w)]
-
 @[fun_prop] theorem continuous_slack (w) : Continuous (G.slack w) := by unfold slack; fun_prop
 
 end SteinbergForms.DimGroup

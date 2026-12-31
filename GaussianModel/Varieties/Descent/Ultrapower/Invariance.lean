@@ -19,12 +19,6 @@ theorem mem_rational_sat (h : x ∈ γ.rational X) : Λ.cast γ γ.sat x ∈ γ.
   rational_le (A := (γ.sat.rational X).comap (Λ.cast γ γ.sat).toLinearMap)
     (fun _ _ _ _ _ _ r k => (congrArg (· ∈ γ.sat.rational X) (k.cl_map X γ.toSat)).mp (((γ.toSat.isCycle_map _).2 k).mem_rational X (r.1.image _))) h
 
-variable (X) in
-theorem rational_of_var (h : γ.rational (S.var Qbar) = ⊤) : γ.rational X = ⊤ := eq_top_iff.2 fun x _ => by
-  have := rational_le (A := (γ.rational X).comap (Λ.pull ((S.embedded Qbar).transport e)).toLinearMap) (fun _ _ _ W _ _ r k => by
-    simpa [← k.cl_reindex (isMap_transport X (S.var Qbar)), reindex_refl] using k.mem_rational X r.1) (h.ge (Submodule.mem_top (x := Λ.pull (e.transport (S.embedded Qbar)) x)))
-  simpa [e.transport_comp] using this
-
 variable (γ X) in
 theorem one_mem_rational : 1 ∈ γ.rational X :=
   (cutsOut_empty X γ).cl_eq (limCl_top X γ) ▸ IsCycle.mem_rational X (cutsOut_empty X γ).isCycle (by simp)

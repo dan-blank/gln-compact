@@ -95,9 +95,6 @@ attribute [instance] Prime.prime
 
 def Prime.S (x : Prime W) : W.pairs := ⟨_, x.mem⟩
 
-def Prime.Unipotent (x : Prime W) (φ : W.pairs) : Prop :=
-  ∃ (a b : ℤ_[x.p]) (g : GL (Fin 3) ℚ_[x.p]), g.1 = !![1, 0, 0; a.1, 1, 0; b.1, 0, 1] ∧ φ.1 = (1, x.s.gl g)
-
 structure Valuation (x : Prime W) where
   L : Lin
   [tensorL : Tensor L]

@@ -72,18 +72,7 @@ theorem eq (h : u.Lim a x) (k : u.Lim b y) (e : ∀ᶠ n in U, a n = b n) : x = 
   (h.eq_iff k).2 (tendsto_const_nhds.congr' (e.mono fun n e => by simp [e]))
 
 theorem unique (h : u.Lim a x) (k : u.Lim a y) : x = y := h.eq k (by simp)
-theorem lim_eq (h : u.Lim a x) : u.lim a = x := h.bounded.elim fun _ k => (u.lim_spec k).unique h
-
-theorem of_near (h : u.Lim a x) (B : ∀ n, ‖b n‖ ≤ c) (t : Tendsto (fun n => ‖a n - b n‖₂) U (𝓝 0)) : u.Lim b x :=
-  (h.eq_iff (u.lim_spec B)).2 t ▸ u.lim_spec B
-
 theorem congr (h : u.Lim a x) (e : ∀ n, a n = b n) : u.Lim b x := funext e ▸ h
-theorem eq_const_iff (h : u.Lim a x) {z : N} : x = u.j z ↔ Conv U a z := (h.eq_iff (const z)).trans conv_iff.symm
-theorem of_conv {z : N} (t : Conv U a z) (B : ∀ n, ‖a n‖ ≤ c) : u.Lim a (u.j z) := (u.lim_spec B).eq_const_iff.2 t ▸ u.lim_spec B
-
-theorem tendsto_smul (h : u.Lim a x) {r : ℕ → ℂ} {s : ℂ} (t : Tendsto r U (𝓝 s)) (B : ∀ n, ‖r n‖ ≤ c) : u.Lim (fun n => r n • a n) (s • x) := by
-  simpa using (of_conv (.of_tendsto (t.smul_const (1 : N))) (c := c) (by simpa [norm_smul] using B)).mul h
-
 theorem isSelfAdjoint (h : u.Lim a x) (e : ∀ᶠ n in U, IsSelfAdjoint (a n)) : IsSelfAdjoint x := h.star.eq h e
 theorem commute (h : u.Lim a x) (k : u.Lim b y) (e : ∀ᶠ n in U, Commute (a n) (b n)) : Commute x y := (h.mul k).eq (k.mul h) e
 
@@ -122,15 +111,6 @@ protected theorem cfc (h : u.Lim a x) (s : ∀ n, IsSelfAdjoint (a n)) (f : ℝ 
   have s : IsSelfAdjoint a := BoundedContinuousFunction.ext s
   exact ⟨cfc f a, funext (cfc_apply s k), u.limit.map_cfc f a k.continuousOn (map_continuous _) s (s.map _)⟩
 
-theorem cfc_on (h : u.Lim a x) (lo : ∀ n, algebraMap ℝ N p ≤ a n) (hi : ∀ n, a n ≤ algebraMap ℝ N q) {f : ℝ → ℝ} (k : ContinuousOn f (.Icc p q)) :
-    u.Lim (fun n => cfc f (a n)) (cfc f x) := by
-  have s {N : Type} [TracialVonNeumannAlgebra N] {x : N} (lo : algebraMap ℝ N p ≤ x) : IsSelfAdjoint x := .of_ge lo (.algebraMap _ (.all p))
-  obtain ⟨g, e⟩ := ContinuousMap.exists_restrict_eq isClosed_Icc ⟨_, k.domRestrict⟩
-  have e {N : Type} [TracialVonNeumannAlgebra N] {x : N} (lo : algebraMap ℝ N p ≤ x) (hi : x ≤ algebraMap ℝ N q) : cfc g x = cfc f x := cfc_congr fun t m =>
-    congr($e ⟨t, (algebraMap_le_iff_le_spectrum (s lo)).1 lo t m, (le_algebraMap_iff_spectrum_le (s lo)).1 hi t m⟩)
-  rw [← e ((real p).le h (.of_forall lo)) (h.le (real q) (.of_forall hi))]
-  exact (h.cfc (fun n => s (lo n)) g).congr fun n => e (lo n) (hi n)
-
 theorem exp (h : u.Lim a x) : u.Lim (fun n => NormedSpace.exp (a n)) (NormedSpace.exp x) := by
   obtain ⟨a, rfl, rfl⟩ := h
   have e {M : Type} [CStarAlgebra M] (f : (ℕ →ᵇ N) →⋆ₐ[ℂ] M) : f (NormedSpace.exp a) = NormedSpace.exp (f a) :=
@@ -138,14 +118,6 @@ theorem exp (h : u.Lim a x) : u.Lim (fun n => NormedSpace.exp (a n)) (NormedSpac
   exact ⟨_, funext fun n => e (term n), e _⟩
 
 end Lim
-
-theorem exists_conv (h : ∀ s : ℕ → ℕ, (∀ n, n ≤ s n) → u.Lim (fun n => a (s n)) x) : ∃ z, Conv atTop a z ∧ x = u.j z := by
-  have k : u.Lim a x := h id fun _ => le_rfl
-  obtain ⟨c, B⟩ := k.bounded
-  refine (Existence.exists_conv B (Metric.cauchySeq_iff'.2 fun ε p => ?_)).imp fun z t => ⟨t, k.eq_const_iff.2 (t.mono_left u.le_atTop)⟩
-  by_contra! n
-  choose s l d using n
-  exact p.not_ge (ge_of_tendsto' (((h s l).eq_iff k).1 rfl) (by simpa [dist_toL2] using d))
 
 end Ultrapower
 end GaussianFoundations.Existence

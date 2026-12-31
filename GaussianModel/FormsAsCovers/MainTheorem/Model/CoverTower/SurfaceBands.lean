@@ -179,10 +179,4 @@ theorem exists_isGoodFor_of_follows {more : Set (Z → ℝ)} (some : more.Counta
   exact ⟨-u, neg_mem m, -s, by linarith [le_of_abs_le near], fun p z => by
     have := (l p z).1; simp only [map_neg] at this; exact (neg_le.1 this).trans_eq' (by dsimp; ring)⟩
 
-theorem exists_good_of_follows : ∃ X : Total.Surface L n, X.F = .of N ∧ ∀ ⦃P : Type⦄ ⦃𝓛 : Filter P⦄ [CountableInterFilter 𝓛] ⦃x⦄, Hartogs.Follows 𝓗 X 𝓛 x →
-    ∃ G, IsGood R S Fr G ∧ (∀ᶠ p in 𝓛, ((x p).1.det, (x p).2) ∈ G) ∧ FormsAsCovers.Cover.Model.IsBounded {q : Pair n × _ | (q.1.det, q.2) ∈ G} := by
-  obtain ⟨𝓜, 𝓣, imitates, _, u, -, -, h⟩ := exists_isGoodFor_of_follows R S le group even rich lie two 𝓗 Set.countable_empty
-  obtain ⟨p, U, cauchy, steady, h⟩ := h.exists
-  exact ⟨⟨_, 𝓜, 𝓣, imitates, u p, U, cauchy, steady⟩, rfl, fun _ _ _ _ r => (h r).imp fun _ => .imp (fun h _ _ y a b c => (h y a b c).nonempty) (.imp_right And.left)⟩
-
 end FormsAsCovers.Summit.Cover

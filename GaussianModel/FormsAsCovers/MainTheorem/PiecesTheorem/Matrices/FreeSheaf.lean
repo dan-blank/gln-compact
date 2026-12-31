@@ -86,11 +86,6 @@ theorem ψ_letter (m : x ∈ S.O (v - (s.δ, s.δ))) : (s.letter l).ψ L v x = P
   (Letter.val_ψ L _ (s.low m)).trans <| (s.π_letter l (S.Θ_mem (s.low m))).trans <|
     (s.sends_low (S.Θ_mem m)).eq_one s.good (le_add_of_nonneg_left (T.nonneg (zero_le_one.trans l))) (s.sends l (S.Θ_mem (s.low m)))
 
-theorem val_smul (m : x ∈ S.O (v - (s.δ, s.δ))) (c : Up Y.C) : s.val L v (op c • x) = op c • s.val L v x := by
-  have k {b} (e : T.deg (s.δ, s.δ) + T.deg (v - (s.δ, s.δ)) = b) : T.π L s.ξ b (S.Θ (op c • x)) = op (S.γ • c) • T.π L s.ξ b (S.Θ x) := by
-    subst e; rw [S.Θ_smul m, T.π_smul L s.good (S.Θ_mem m)]
-  exact k (by rw [map_sub, add_sub_cancel])
-
 end Seed
 
 variable (L) in

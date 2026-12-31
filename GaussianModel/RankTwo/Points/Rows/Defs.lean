@@ -51,7 +51,6 @@ theorem farLine_eq (g) : farLine p g = (g * dil p.leg⁻¹ : G) := by rw [farLin
 @[simp] theorem farShift_eq (α) : farShift p α = 0 := by simp [farShift]
 @[simp] theorem farMat_eq (α) : farMat p α = dil p.leg⁻¹ := by simp [farMat, map_leg_inv_eq_dil]
 @[simp] theorem farDir_eq (α) : farDir p α = α := by simp [farDir]
-theorem onFar_eq (A : G → Qbar → X) (g) : onFar p A g = A (g * dil p.leg⁻¹) := funext fun _ => by simp [onFar]
 theorem ofLine_eq (B z) : ofLine p B z = (B * dil p.leg, z) := by simp [ofLine, map_leg_inv_eq_dil, dil_inv]
 
 end

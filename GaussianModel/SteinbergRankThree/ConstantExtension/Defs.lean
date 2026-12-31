@@ -25,10 +25,5 @@ attribute [simp] act_const
 def Over [Tensor K] (𝓔 : Enlargement N k K) {F : SubField L} (e : PartialFieldEmb F k) : Prop :=
   ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : L.Sub ι⦄, Neutral X → e X = 𝓔.base X
 
-structure ExtendsHeights [World K] (𝓔 : Enlargement N k K) : Prop where
-  const_le : 𝓔.const.range ≤ constants K
-  bdl_iff {ι : Type} [Finite ι] {X : L.Sub ι} : N.field X → (Bdl (𝓔.old X) ↔ Bdl X)
-  ht_eq {ι : Type} [Finite ι] {X : L.Sub ι} : N.field X → Bdl X → ht (𝓔.old X) = ht X
-
 end Enlargement
 end SteinbergRankThree.Constants

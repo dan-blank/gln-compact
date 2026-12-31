@@ -108,8 +108,6 @@ theorem add (h : V.Degree H n W) (h' : V.Degree H n' W') : V.Degree H (n + n') f
     rw [vol_prod _ _ _ _ (by within [m.comm i j, m.comm j i]) (by within [m'.comm i j, m'.comm j i]), x, y, mul_add]
     simp only [← mul_assoc, mul_div_cancel₀ _ o.ne']; grind only [abs_le]
 
-theorem add_const (h : V.Degree H n W) (c : α → ℝ) : V.Degree H n fun i z => W i z + c i := by simpa using h.add (const c)
-
 theorem sum {s : Finset α'} {n : α' → ℝ} {W : α' → α → Pt → ℝ} (h : ∀ k ∈ s, V.Degree H (n k) (W k)) :
     V.Degree H (∑ k ∈ s, n k) fun i z => ∑ k ∈ s, W k i z := by
   induction s using Finset.cons_induction with

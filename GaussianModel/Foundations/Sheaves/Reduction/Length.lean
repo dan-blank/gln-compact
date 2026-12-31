@@ -149,10 +149,6 @@ theorem le_mul_distAt_add (h : 0 ≤ V) (h' : 0 ≤ V') :
   rw [mul_distAt X Y h, mul_distAt X Y h', mul_distAt X Y (add_nonneg h h'), map_add]
   linarith [le_lenAt_add (.fst + .snd) (X.prod Y) h h']
 
-theorem mul_distAt_add (h : V ⊓ V' = 0) : ddeg (V + V') * distAt (V + V') X Y = ddeg V * distAt V X Y + ddeg V' * distAt V' X Y := by
-  obtain ⟨p, q⟩ := le_inf_iff.1 h.ge
-  rw [mul_distAt X Y p, mul_distAt X Y q, mul_distAt X Y (add_nonneg p q), map_add, lenAt_add _ _ h]; ring
-
 theorem mul_distAt_sum {s : Finset β} {V : β → L.Div} (p : ∀ a ∈ s, 0 ≤ V a) (h : (s : Set β).Pairwise fun a b => V a ⊓ V b = 0) :
     ddeg (∑ a ∈ s, V a) * distAt (∑ a ∈ s, V a) X Y = ∑ a ∈ s, ddeg (V a) * distAt (V a) X Y := by
   rw [mul_distAt X Y (Finset.sum_nonneg p), Finset.sum_congr rfl fun a m => mul_distAt X Y (p a m), lenAt_sum _ _ p h]

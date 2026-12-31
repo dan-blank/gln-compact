@@ -13,8 +13,6 @@ def torus : (Fin n → Kˣ) →* GL (Fin n) K := (Units.map (diagonalRingHom (Fi
 
 def homothety : Kˣ →* GL (Fin n) K := Units.map (algebraMap K (Mat K)).toMonoidHom
 
-theorem homothety_comm (c : Kˣ) (g) : Commute (homothety c) g := Units.ext (Algebra.commutes c.1 g.1)
-
 def corner (ϖ : Kˣ) (j i : Fin n) : Kˣ := if i < j then ϖ else 1
 
 variable [IsUltrametricDist K] (ϖ : Kˣ)

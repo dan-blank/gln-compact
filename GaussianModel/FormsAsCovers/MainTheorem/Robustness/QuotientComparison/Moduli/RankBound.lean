@@ -22,25 +22,4 @@ theorem rank_le {s} (k : Γ.R.Kernels a v r) (c : Cvx v) (m : s ∈ Y.all.sec v)
   grw [Γ.R.add (mem_step m a) (mem_step o a), Mx.rk_add_le, ← Γ.R.mul' (fun h _ => h) (const_mem_sub c a) (mem_step n a), Mx.rk_mul_le_right, const] at this
   linarith [mul_le_mul_of_nonneg_right l (Γ.R.dim_nonneg a)]
 
-theorem isStout {R : ℝ} {M : RamanujanBound.GrMod (Y.all.deg H) (ModuleCat.{0} 𝕋.base.Cᵐᵒᵖ)} (fin : IsSlim M) {ι} {ω : ℝ → ℝ} (of : Γ.R.IsRowMatrixModel M ι) (am : Weak.ample H p)
-    (h : ∀ θ ∈ Ioc 0 1, ∀ a v : Deg H, Cvx (a - p) → Cvx (R • p - (a + v)) → Cvx v → Cvx (θ • p - v) → Γ.R.Kernels a v (ω θ) ∧ Γ.R.dim (a + v) ≤ Γ.R.dim a + ω θ ∧ θ * Γ.R.dim a ≤ ω θ) :
-    IsStout M p R (5 * ω ·) := fun θ i a b s low high cv narrow m full => by
-  obtain ⟨v, rfl⟩ := add_left_surjective a b
-  beta_reduce at *
-  have ca : Cvx a := (low.add (.of (Weak.isConvex_of_ample am))).congr
-  obtain ⟨_, _⟩ := And.intro (fin ca) (fin (show Cvx (a + v) from (ca.add cv).congr))
-  have ga := Γ.good (add_sub_cancel p a ▸ (Weak.ample H).add am low)
-  have gb : Γ.G (a + v) := Γ.G.add ga (show Cvx v from cv.congr)
-  have reach {a b s} (p : Γ.G a) (q : Γ.G b) (m : s ∈ Y.all.sec ↑(b - a)) : dm (hit M a b s).range = Mx.rk (Γ.R.act a b s) :=
-    (congrArg ENNReal.toReal ((of.shows p).rank (f := hit M a b s) (of.shows q).ker (Γ.R.mul_one m) (of.comm p q m))).trans (ENNReal.toReal_ofReal (Mx.rk_nonneg _))
-  have size {a} (p : Γ.G a) : dm (⊤ : Submodule 𝕋.base.Cᵐᵒᵖ (M.obj a)) = Γ.R.dim a :=
-    .trans (congrArg dm (LinearMap.range_eq_top.2 fun v => ⟨v, by simp [hit, Tests.Filtration.of_one, M.act_one]⟩).symm) (reach p p (Γ.R.one a))
-  obtain ⟨ker, grow, small⟩ := h θ i a v low high cv.congr narrow.congr
-  have le := Γ.rank_le ker cv.congr (s := s) (by rwa [add_sub_cancel_left] at m)
-  have sum := Products.Rough.dim_map_eq_sub_dim_inf_ker (hit M a (a + v) s) ⊤
-  rw [Submodule.map_top, top_inf_eq] at sum
-  rw [Exact.off, ← Rk.ofReal_real, ← Rk.ofReal_real (Rk.ne_top ⊤ (hit M a (a + v) s).range), ← ENNReal.ofReal_add (by exact ENNReal.toReal_nonneg) (by exact ENNReal.toReal_nonneg)]
-  refine ENNReal.ofReal_le_ofReal (show dm _ + ex _ _ ≤ _ from ?_)
-  linarith only [le, sum, grow, small, size ga, size gb, reach ga gb m, Products.Rough.ex_of_le (le_top (a := (hit M a (a + v) s).range)), mul_le_mul_of_nonneg_left full (Γ.R.dim_nonneg a)]
-
 end FormsAsCovers.Summit.Robustness.Values.Bed

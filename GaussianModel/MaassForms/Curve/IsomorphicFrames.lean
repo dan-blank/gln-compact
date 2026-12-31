@@ -238,10 +238,6 @@ theorem excess_inf_diagonal_div_unit_eq_of_copy (p : LatPoly f) (q : LatPoly g) 
   obtain ⟨_, a, e⟩ := latPoly_boxes (Ω := Ω) s
   simpa only [e] using h.excess_kernel_inf_div_unit_eq_of_copy h' d d' (p.inf a) q
 
-theorem excess_box_div_unit (A B ψ ψ') :
-    exc (U.box U' A B) (U.D U' ψ ⊔ U.D U' ψ') / (U.unit * U'.unit) = exc (T.box T' A B) (T.D T' ψ ⊔ T.D T' ψ') / (T.unit * T'.unit) := by
-  simpa only [box] using h.excess_sup_diagonal_div_unit_eq_of_copy h' d d' ((LatPoly.var (A, 0)).sup (.var (0, B))) ψ ψ'
-
 end
 
 theorem compatible {C : Curve Ω G P} {U U' : Frame Ω G P} (h : T.IsCopy U) (h' : T'.IsCopy U') (m : T ∈ C.frames) (m' : T' ∈ C.frames)

@@ -119,9 +119,6 @@ theorem rich_of_small_le₂ {k : SubField (FieldUltraproduct 𝒰 K)} (l : H.sma
 omit [Unbounded (𝒰 : Filter I)] in
 theorem bounded_heights_rich : (H.bounded 𝒰 w).Rich := H.rich_of_small_le₂ (w := w) (iInf_mono fun _ _ _ _ m => small_le_bounded m)
 
-theorem algClosedIn_small (pos : ∀ a i, 0 < w a i) : AlgClosedIn (H.small 𝒰 w) ⊤ := fun _ _ _ _ x =>
-  SubField.iInf_apply.2 fun a => algClosedIn_smallHeights (H.swaps a) (pos a) trivial (x.map (H.rich_of_small_le₂ le_rfl) _ (iInf_le _ a))
-
 theorem algClosedIn_bounded (pos : ∀ a i, 0 < w a i) : AlgClosedIn (H.bounded 𝒰 w) ⊤ := fun _ _ _ _ x =>
   SubField.iInf_apply.2 fun a => algClosedIn_boundedHeights (H.swaps a) (pos a) trivial (x.map H.bounded_heights_rich _ (iInf_le _ a))
 

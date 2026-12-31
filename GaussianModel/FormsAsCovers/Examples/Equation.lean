@@ -73,53 +73,9 @@ theorem exists_square' : ∃ R : GL (Fin n) ℝ, |R.1.det| = 1 ∧ Base.IsSquare
 
 variable [NeZero n]
 
-theorem link {φ : Exponent n} {f : ℝ → ℝ} (p : Base.HasProfile φ f) : ∃ ψ : Exponent n, Base.HasProfile ψ f ∧
-    ∀ c : Chain n, c.IsFixed → IsFinite c → HasSum (fun σ => graph c σ * f σ) (c.val ψ) := by
-  obtain ⟨h, F, G, -, k, -, e⟩ := p
-  obtain ⟨R, det, sq, turns⟩ := exists_square' n
-  obtain ⟨g, m, d⟩ : ∃ g ∈ linearGL n, absDet g = absDet h := by
-    have := Far.density_shrink (n := n) (rpow_pos_of_pos (absDet_pos h) (n⁻¹ : ℝ))
-    rw [rpow_inv_natCast_pow (absDet_pos h).le (NeZero.ne n), Far.density, ← map_inv] at this
-    exact ⟨_, inv_mem (Far.shrink_mem _), this⟩
-  let χ : Exponent n := ⟨Test.cell F 0 1, by simpa [Test.cell_apply] using k.zero, by simpa [Test.cell_apply, k.zero'] using congrArg (· 0) k.pair.mirror⟩
-  refine ⟨(g * (ratGL (coords n).mat * Chain.join R 1)) • χ, ⟨_, F, G, sq.mul m, k, rfl, fun σ => ?_⟩, fun c fix z => ?_⟩
-  · rw [e, map_mul, map_mul, absDet_rationalGL, one_mul, Chain.join, absDet_joinGL _ ⟨1, rfl⟩, det, mul_one, d]
-  have eq : (Chain.join R 1)⁻¹ • view (g⁻¹ • c) 1 = (g * (ratGL (coords n).mat * Chain.join R 1))⁻¹ • c := by simp only [view, smul_smul]; congr 1; group
-  obtain ⟨a, b⟩ := turns _ (fix.smul (inv_mem m))
-  have := a.hasSum b (by
-    rw [eq]; refine ⟨(smul_z ..).trans z.1, ?_⟩
-    rw [Chain.z, mirror_anomaly _ two_ne_zero]
-    have := z.2; rw [Chain.z] at this
-    revert this; simp [mul_nonneg_iff_of_pos_left (absDet_pos _), -map_mul]) k.pair k.zero k.zero'
-  rw [← inv_inv (g * _), ← Chain.smul_val, ← eq]
-  refine ((Equiv.addRight (position g⁻¹)).hasSum_iff.2 this).congr_fun fun σ => ?_
-  simp only [Function.comp_apply, Equiv.coe_addRight]
-  congr 1
-  · rw [← densityTime_join R 1, smul_inv_smul, det, log_one, sub_zero]; exact (graph_smul fix (inv_mem m) σ).symm
-  rw [e, position, map_inv, log_inv, neg_neg, d]
-  exact tsum_congr fun v => k.radial _ _ (by simp [GraphBandOrders.node, norm_smul])
-
 end
 
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers Grand Base Powers Powers.Bands Filter Real NumberField
 open scoped ContDiff
-
-theorem exists_hasSum_graph_mul (L : Lin) [World L] [Arith L] (n : ℕ) [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [RankOne n] [Graph.IsGauss (Fld n)]
-    {a : ℝ → ℝ} (d : ContDiff ℝ ∞ a) (k : HasCompactSupport a) {ε : ℝ} (p : 0 < ε) (T : Finset (Sight n (Sht (matrices L) n))) (far : ∀ S ∈ T, S.IsFar) :
-    ∃ (Z : GaussianFoundations.Flow) (N : Integers.Cover (thetaCode L) Z) (L' : Lin) (_ : World L') (_ : Sheaves L') (_ : Places L') (R : Integers.Realisation N L')
-      (θ : Z → ℝ) (f : ℝ → ℝ) (φ : Exponent n) (γ : SitedFieldEmbedding (CoverField.of N).Sq (Sht (matrices L) n)) (e : ℕ → Eqn R.curve) (q : Copy L' L),
-      N.field = legField L n ∧ IsBand N n θ f ∧ (∀ σ, |f σ - ∫ t, GraphBandOrders.profile n t * a (σ - t)| ≤ ε * exp (σ / 2)) ∧ OnLegs 0 0 γ ∧
-      (∀ i : ℕ, (e i).IsFor θ (1 / (i + 1))) ∧ (∀ S ∈ T, S.Agrees atTop (fun i => InvertibleMatrixClass.emb γ ((e i).matrix q)) φ) ∧
-      ∀ c : Chain n, c.IsFixed → IsFinite c → HasSum (fun σ => graph c σ * f σ) (c.val φ) := by
-  obtain ⟨Z, N, lie, -, eq⟩ := exists_legCover L n
-  obtain ⟨L', _, _, _, R, rich⟩ := Bands.exists_realisation_rich N
-  obtain ⟨θ, θ', φ, f, m, prof, shape, near⟩ := exists_matched_profile eq.ge R d k p
-  obtain ⟨φ, prof, sum⟩ := link prof
-  have x := m.1.null; have y := m.2.1.null
-  have b : IsBand N n (θ - θ') f := ⟨eq.ge, x.continuous.sub y.continuous, ⟨x.integrable.sub y.integrable, by
-    convert x.integrable_adj.sub y.integrable_adj using 1; ext u; simp [Flow.adj, mul_sub]⟩, shape⟩
-  obtain ⟨γ, e, o, is, ag⟩ := exists_true_unit lie rich eq.le m b prof
-  obtain ⟨q, h⟩ := ((eventually_all_finset T).2 fun S m => ag S (far S m)).exists
-  exact ⟨Z, N, L', _, _, _, R, _, f, φ, γ, e, q, eq, b, near, o, fun i => (is i).1, h, sum⟩
 
 end FormsAsCovers.Graph.GraphEquationExamples

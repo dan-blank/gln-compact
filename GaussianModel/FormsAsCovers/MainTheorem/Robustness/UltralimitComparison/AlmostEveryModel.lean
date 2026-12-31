@@ -23,11 +23,6 @@ theorem pad_graded : ∀ᶠ i in late, ∀ t, ∀ s ∈ M.X.tower.pad t i, ∃ v
   obtain ⟨p, -, e⟩ := sub ⟨b, mb, rfl⟩
   exact ⟨v + ι p.1, g⁻¹ • p.2, by rw [← inv_smul_eq_iff.2 e, smul_mul', (M.scalar _).2, map_smul, AddChar.map_add_eq_mul, mul_assoc]⟩
 
-theorem _root_.FormsAsCovers.Summit.Source.Fibres.exists_has (H : W.Fibres 𝓖 ι) (i) :
-    ∃ h : W.Has 𝓖.factor, h.hom = .ofFEmb (H.emb i) ∧ ∀ ψ, ∀ j ≠ H.index i, h.exp ψ j = 0 :=
-  Eq.subst (motive := fun p : Σ 𝓕 : Powers.Factor, SitedFieldEmbedding 𝓕.F W.Ω => ∃ h : W.Has p.1, h.hom = .ofFEmb p.2 ∧ ∀ ψ, ∀ j ≠ H.index i, h.exp ψ j = 0) (H.eq i)
-    ⟨W.has _, rfl, fun _ _ ne => Pi.single_eq_of_ne (M := fun j => (W.𝓕 j).E) ne _⟩
-
 set_option maxHeartbeats 800000 in
 theorem pad_hull [Fintype ι] {H : W.Fibres 𝓖 ι} {C A} (S : Split H C A) {o : ι} (same : h.hom = .ofFEmb (H.emb o)) (inj : Function.Injective (S.π <| h.exp <| E.exp ·))
     {N : Set M.X.F} (fin : N.Finite) (graded : ∀ s ∈ N, ∃ v a, M.x v * emb 𝕊 M.X.F a = s) {Λ : ℝ} (pos : 0 < Λ) :

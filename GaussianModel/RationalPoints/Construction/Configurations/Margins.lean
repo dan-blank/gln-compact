@@ -26,13 +26,6 @@ theorem exists_spare (h : g.Room s) : ∃ ε > 0, g.Spare s fun _ => ε := by
   obtain ⟨ε, p, e⟩ := (s.eventually_all.2 fun i a => eventually_lt_nhds (lt_sub_iff_add_lt'.2 (l i a))).exists_gt (a := 0)
   exact ⟨ε, p, d, m, k, fun i a => lt_sub_iff_add_lt'.1 (e i a)⟩
 
-theorem room_of_disjoint {u u' : I → I → Z → ℝ} (d : ∀ i j, S.Divisor (g.ψ i j)) (adj : ∀ i j, Z.adj (u i j + u' i j) = u j i + u' j i)
-    (h : ∀ i j, Smooth (u i j) ∧ S.Principal (g.ψ i j + u i j)) (h' : ∀ i j, Smooth (u' i j) ∧ S.Principal (g.ψ i j + u' i j))
-    (disjoint : ∀ i j z, u i j z = 0 ∨ u' i j z = 0) (l : ∀ i ∈ s, ∑ j ∈ s, (mass (g.ψ i j) + mass (u i j + u' i j)) < g.w i) : g.Room s :=
-  ⟨fun i _ j _ => d i j, fun i j => mass (u i j + u' i j), fun i _ j _ => ⟨_, ((h i j).1.add (h' i j).1).profile, le_rfl, by simp only [← adj i j, Rules.mass_adj, le_rfl],
-    fun z => (disjoint i j z).elim (⟨_, (h i j).1, le_add_of_nonneg_right (h' i j).1.2, ·, (h i j).2⟩)
-      (⟨_, (h' i j).1, le_add_of_nonneg_left (h i j).1.2, ·, (h' i j).2⟩)⟩, by simpa using l⟩
-
 theorem Spare.extend (h : g.Spare s δ) (d : ∀ i ∈ s, S.Divisor (x i)) (m : ∀ i ∈ s, S.Margin (x i) (δ i) (b i)) (l : ∑ i ∈ s, b i < a) :
     (g.extend s x a).Room s.insertNone := by
   obtain ⟨e, n, k, r⟩ := h

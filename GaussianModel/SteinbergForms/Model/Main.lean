@@ -45,8 +45,6 @@ theorem subset : X.nhd ⊆ τ.hom.range := τ.Λ.like.nhd_eq ▸ τ.small
 theorem like : 𝓜.S.Like (τ.hom.variety X τ.subset) := τ.comes.like.trans (τ.hom.variety_like _ _ τ.Λ.like)
 theorem rules : (τ.hom.var τ.small τ.Λ.v).HasRules (Lam.rate / (m + 1)) := τ.obeys.rules _ _ (𝔾c.range_twisted _)
 
-theorem hom_finite {g : LeafGroup} (h : realFactor.proj g = 1) : τ.hom g = LeafGroup.toTranslationGroup g := congrArg LeafGroup.toTranslationGroup (realFactor.extend_eq_self _ h)
-
 end Model.IsLimitOfLamination
 
 namespace Scope

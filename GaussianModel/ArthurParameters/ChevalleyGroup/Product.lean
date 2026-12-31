@@ -81,18 +81,11 @@ def pair : GL n R × GL n' R →* GL (n ⊕ n') R :=
 theorem pair_injective : Function.Injective (pair : GL n R × GL n' R → _) := fun g h e => by
   simpa [Prod.ext_iff, Units.ext_iff] using congr(($e).1)
 
-theorem map_pair (f : R →+* S) (g : GL n R × GL n' R) :
-    GeneralLinearGroup.map f (pair g) = pair (GeneralLinearGroup.map f g.1, GeneralLinearGroup.map f g.2) :=
-  Units.ext (by simp [coe_map, fromBlocks_map])
-
 theorem continuous_pair [TopologicalSpace R] [IsTopologicalRing R] : Continuous (pair : GL n R × GL n' R → _) :=
   Continuous.of_coeHom_comp (.matrix_fromBlocks (by fun_prop) continuous_const continuous_const (by fun_prop))
 
 theorem times_cochar (ν) (z : Rˣ) : (G.times G').cochar ν z = pair (G.cochar (ν ∘ .inl) z, G'.cochar (ν ∘ .inr) z) :=
   Units.ext (by simp [coe_cochar, times, dotProduct])
-
-theorem times_torus (z : _ → Rˣ) : (G.times G').torus z = pair (G.torus (z ∘ .inl), G'.torus (z ∘ .inr)) :=
-  Units.ext (by simp [coe_torus, times, char])
 
 theorem times_points : (G.times G').points R = ((G.points R).prod (G'.points R)).map pair := by
   have l (i) (c : R) : pair (G.x (C.simple i) c, 1) = (G.times G').x (simple _ (.inl i)) c ∧ pair (G.x (-C.simple i) c, 1) = (G.times G').x (-simple _ (.inl i)) c := by

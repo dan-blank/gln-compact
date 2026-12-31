@@ -161,12 +161,6 @@ theorem lift_scalarMap (Y : S.lin.Sub ι) : S.lift (Y.scalarMap₂ f) = (S.lift 
   have := S.lift_induce ((S.lift Y).scalarMap₂ (kroneckerOneRight α f))
   rwa [S.induce_scalarMap f (by simp), induce_lift, inf_eq_left.2 (scalarMap_le_iff_le_scalarComap.2 ((S.lift_le Y).trans (right_le_scalarComap ..)))] at this
 
-theorem induce_kcomap {X : L.Sub (κ × α)} (h : S.bot.right κ ≤ X) : S.induce (X.scalarComap (kroneckerOneRight α f)) = (S.induce X).scalarComap f := by
-  ext x
-  obtain ⟨t, rfl⟩ := S.cls_surjective x
-  rw [mem_scalarComap, ← cls_act, cls_mem_induce, cls_mem_induce, sup_eq_left.2 h, sup_eq_left.2 ((right_le_scalarComap ..).trans (scalarComap_mono _ h)),
-    flat_act, mem_scalarComap]
-
 theorem induce_le_scalarComap {f : Matrix κ ι k} {X : L.Sub (ι × α)} {X'} (h : X ≤ scalarComap (kroneckerOneRight α f) X') : S.induce X ≤ (S.induce X').scalarComap f := by
   rintro _ ⟨t, m, rfl⟩
   exact S.mem_induce.2 ⟨act f t, S.flat_act f t ▸ h m, S.cls_act f t⟩
@@ -184,8 +178,5 @@ theorem raise_kcomap (Y : S.lin.Sub κ) : S.raise (Y.scalarComap f) = (S.raise Y
   left_unit_inj (by rw [left_raise, lift_kcomap, left_inf, ← scalarComap_kroneckerOneRight, ← raise_top, left_raise, left_raise, lift_top])
 theorem lax_scalarMap {X : L.Sub ι} (h : X ≤ S.top.pow ι) : S.lax (X.scalarMap₂ f) = (S.lax X).scalarMap₂ f := by
   rw [lax_apply, lax_apply, ← scalarMap_left_kroneckerOneRight, induce_scalarMap]; rw [← lift_top, ← left_raise, raise_top]; gcongr
-theorem lax_kcomap {X : L.Sub κ} (h : S.bot.pow κ ≤ X) : S.lax (X.scalarComap f) = (S.lax X).scalarComap f := by
-  rw [lax_apply, lax_apply, ← scalarComap_kroneckerOneRight, induce_kcomap]; rw [← lift_bot, ← left_raise, raise_bot]; gcongr
-
 end Subquot
 end GaussianFoundations

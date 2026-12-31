@@ -62,8 +62,6 @@ theorem continuous_poly (P) : Continuous fun X : Matrix n n R => ev X P := by
 theorem isClosed_zeros : IsClosed {X : Matrix n n R | ∀ P ∈ G.ideal, ev X P = 0} := by
   convert isClosed_biInter fun P (_ : P ∈ G.ideal) => isClosed_eq (continuous_poly (R := R) P) (continuous_const (y := 0)); ext; simp
 
-theorem isClosed_scheme : IsClosed (G.scheme R : Set (GL n R)) := G.isClosed_zeros.preimage Units.continuous_val
-
 variable [G.Generates R]
 
 theorem isClosedEmbedding_points : IsClosedEmbedding fun g : G.points R => g.1.1 := by

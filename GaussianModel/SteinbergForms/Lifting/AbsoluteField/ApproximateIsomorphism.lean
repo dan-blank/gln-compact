@@ -65,13 +65,6 @@ theorem inf {Z : K.Sub Unit} (z : On U Z) (o : On Uᶜ φ.graph ∧ On Uᶜ ψ.g
 
 theorem image_le : φ.image X ≤ Y := let ⟨_, _, _, _, h⟩ := h; image_le_iff.2 fun v p => mem_preimage.2 (h.2.1 v p)
 
-theorem error : rk X + rk Y - 2 * rk (φ.image X) ≤ 2 * ε := by
-  have l := h.image_le
-  obtain ⟨A, B, a, b, h⟩ := h
-  have p : rk A ≤ rk (φ.image X) := (rk_mono fun v p => mem_image.2 ⟨_, mem_image.2 ⟨v, h.1 p, rfl⟩, (h.2.2.1 v p).2⟩).trans (Lin.Map.rk_image_le ..)
-  have q : exc Y (φ.image X) ≤ exc Y B := excess_mono₃ le_rfl fun v p => mem_image.2 ⟨_, (h.2.2.2 v p).imp_left (h.1 ·)⟩
-  linarith [excess_of_le₂ l, excess_of_le₂ h.1]
-
 end Close
 
 section
@@ -103,23 +96,6 @@ theorem Alike.stable (h : Alike S R R' X Y) : R'.Stable Y := by
     ⟨_, (Rep.stable_iff.1 N.stable).1 a b t x (mem_image.2 ⟨v, p, rfl⟩), rfl⟩))), fun a => k fun N φ c _ v p => by
       have : N.R.act a a 1 v = v := by simpa [sub_eq_zero] using (Rep.stable_iff.1 N.stable).2 a p
       simp [← c (A.degrees.one_mem a) p, this]⟩
-
-theorem tends_alike {X : I → ∀ a, K.Sub (σ a)} {Y : I → ∀ a, K.Sub (τ a)} (h : ∀ i, Alike S R R' (X i) (Y i)) (r : R.IsAdic S) (r' : R'.IsAdic S) {ν W}
-    {Φ : Nets.Functional S ν W} (long : Φ.IsLong) (k : Piece.Tends Φ l (fun i => ⟨r, (h i).symm.stable⟩) x) : Piece.Tends Φ l (fun i => ⟨r', (h i).stable⟩) x := by
-  choose N a b using fun p : I × Finset (κ → ℕ) × ℕ => h p.1 p.2.1 (1 / (p.2.2 + 1)) (by positivity)
-  have like {M : I → Piece K S} (h : ∀ p, Nears (M p.1).R (M p.1).V (N p) p.2.1 (1 / (p.2.2 + 1))) : Piece.Like (l ×ˢ atTop ×ˢ atTop) (fun _ => 1) N (M ·.1) := by
-    choose φ c m le using h
-    refine Piece.like_of_hom (fun p => ⟨φ p, c p, m p⟩) fun a => (Asymptotics.isLittleO_one_iff ℝ).2 <| squeeze_zero' (.of_forall fun p => ?_)
-      ((((eventually_ge_atTop {a}).prod_inl _).prod_inr _).mono fun p m => le p a (m (by simp))) (tendsto_one_div_add_atTop_nhds_zero_nat.comp tendsto_snd.snd)
-    have : rk ((φ p a).image ((N p).V a)) ≤ rk ((N p).V a) := Lin.Map.rk_image_le ..
-    dsimp only [Piece.Hom.error]; linarith [rk_mono (m p a)]
-  replace like := (@like (fun i => ⟨r', (h i).stable⟩) b).symm.trans (@like (fun i => ⟨r, (h i).symm.stable⟩) a)
-  have down {f : I → ℝ} {x} : Tendsto (fun p : I × Finset (κ → ℕ) × ℕ => f p.1) (l ×ˢ atTop ×ˢ atTop) x ↔ Tendsto f l x := by
-    conv_rhs => rw [← map_fst_prod l ((atTop : Filter (Finset (κ → ℕ))) ×ˢ (atTop : Filter ℕ))]
-    rfl
-  exact ⟨fun W => down.1 (by simpa using ((Asymptotics.isLittleO_one_iff ℝ).1 (like.defect W)).add (down.2 (k.1 W))), down.1 (by
-    simpa using ((Asymptotics.isLittleO_one_iff ℝ).1 (like.number (F := fun _ => Φ) (fun W => (Asymptotics.isLittleO_one_iff ℝ).2 (down.2 (k.1 W))) fun _ => long)).add
-      (down.2 k.2))⟩
 
 end
 end SteinbergForms.Lifting.Field

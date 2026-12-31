@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Comparison.LatticeQuotients
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Fractions.LeftFraction
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankDescent.AlmostRegularity
 
 set_option backward.isDefEq.respectTransparency false
@@ -129,32 +128,7 @@ theorem exists_kos_tiny (k r : ℕ) : ∃ n : ℕ, ∀ {P K : Type} [Divisors P]
   rw [hit, add_sub_cancel_left] at this
   exact (Link.kos_single Rk (of ..)).trans (le_mul_of_one_le_of_le le_add_self this)
 
-variable (M p) in
-def IsStout (R : ℝ) (ω : ℝ → ℝ) : Prop := ∀ θ ∈ Set.Ioc 0 1, ∀ ⦃a b : Deg H⦄ ⦃s⦄, Cvx (a - p) → Cvx (R • p - b) → Cvx (b - a) → Cvx (θ • p - (b - a)) → s ∈ Y.all.sec ↑(b - a) → 1 - θ ≤ ‖Y.fn s‖ →
-  off Rk (hit M a b s) ≤ .ofReal (ω θ)
-
 variable (X) {ω : ℝ → ℝ} {R ε : ℝ} (lim : Tendsto ω (𝓝[>] 0) (𝓝 0)) (R0 : 0 ≤ R) (z : 0 < ε)
 include lim R0 z
-
-omit [OpField K] in
-theorem eventually_rank_range_sectionAction_le : ∀ᶠ ζ in 𝓝 0, ∀ θ₀ ≤ ζ, ∀ {K : Type} [OpField K] {Y : X.Over} {H} {p a b : Deg H} {t} {M : GrMod (Y.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)}, X.IsBig H →
-    Transport.IsAmple (Y.all.rich H) p → IsStout M p R (ω <| max · θ₀) → Cvx (a - p - p) → Cvx (R • p - a) → Cvx (R • p - b) → t ∈ Y.all.sec ↑(b - a) → ‖Y.fn t‖ ≤ ζ → Rk (hit M a b t).range ⊥ ≤ .ofReal ε := by
-  obtain ⟨θ, small, m⟩ := ((lim.eventually_le_const z).and (Ioc_mem_nhdsGT one_pos)).exists
-  have θ0 := m.1
-  filter_upwards [eventually_le_nhds (show 0 < θ ^ d * θ / (R + θ) ^ d by positivity), eventually_le_nhds θ0] with ζ le less θ₀ low K _ Y H p a b t M big am h x x' y i rank
-  have c : Cvx p := am.nef
-  have pos := Covers.vol_pos big am
-  obtain ⟨w, j, unit⟩ := Y.exists_central (((x.add c).add c).add y)
-  have mem : w.1 * t ∈ Y.all.sec ↑(R • p) := by convert Y.all.mul j i using 2; simp; module
-  obtain ⟨τ, mτ, _, -, large, e⟩ := Summit.Free.exists_fraction (s := w.1 * t) (g := 0) (c.smul θ0.le) (c.smul θ0.le) (Covers.vol_pos big (am.smul θ0)) θ0.le (by
-    grw [map_zero, Submodule.map_zero, Summit.Free.Rk_map_le (c.smul R0) (c.smul θ0.le) mem, ← Submodule.coe_add, ← add_smul, Submodule.coe_smul, Submodule.coe_smul, X.vol_smul c (by positivity),
-      X.vol_smul c θ0.le, map_mul, rank_mul_le_right, rank, le]
-    exact ENNReal.ofReal_le_ofReal (le_of_eq (by field_simp)))
-  rw [zero_mul, mul_assoc, unit.mul_right_eq_zero] at e
-  rw [← sub_sub_cancel a (θ • p)] at mτ
-  have onto := le_add_self.trans (h θ m (x.add (c.smul (sub_nonneg.2 m.2))).congr x' (c.smul θ0.le).congr Cvx.zero.congr mτ large)
-  rw [← Submodule.map_top, Rk.map_left]
-  refine (Rk.anti_right ?_).trans (onto.trans (ENNReal.ofReal_le_ofReal ((congrArg ω (max_eq_left (low.trans less))).trans_le small)))
-  rintro _ ⟨v, rfl⟩; exact (sectionAction_sectionAction mτ i v).trans (by rw [e]; simpa using sectionAction_sum (M := M) (b := b) (s := Empty.elim) nofun v)
 
 end FormsAsCovers.Summit.Robustness.Compare

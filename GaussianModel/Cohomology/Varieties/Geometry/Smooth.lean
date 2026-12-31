@@ -22,20 +22,8 @@ variable [X.Graded]
 theorem smooth_iff : X.Smooth ↔ X.var.IsSmooth := ⟨fun h => ⟨fun x _ => @Smooth.smooth _ _ _ h _ x.isPrime (X.isPoint_iff.2 x.relevant)⟩,
   fun h => ⟨Graded.finite, Graded.homogeneous, fun _ _ p => h.out.isSmoothAt (X.isPoint_iff.1 p) bot_le⟩⟩
 
-theorem pure_iff : X.IsPureDimensional d ↔ X.var.PureDim d := by
-  have key (x : X.var.Point) {P} (e : x.ideal = P) : ringKrullDim (X.var.A ⧸ P) = (d + Fintype.card X.ι : ℕ) ↔ x.dim = d := by
-    rw [← e, x.ringKrullDim_quot, Nat.cast_inj, show Module.finrank ℤ X.var.G = _ from Module.finrank_finsupp_self ℤ (ι := X.ι), add_left_inj]
-  simp only [IsPureDimensional, minimalPrimes_eq_minimals]
-  refine ⟨fun h x m => (key x rfl).1 (h _ ⟨x.isPrime, fun P _ l => ?_⟩ (X.isPoint_iff.2 x.relevant)), fun h P ⟨_, m⟩ p => ?_⟩
-  · exact le_trans (m (b := .of P fun a => x.relevant (a.trans l)) (X.var.core_le.trans l)) X.var.core_le
-  · let x : X.var.Point := .of P (X.isPoint_iff.1 p)
-    exact (key x (X.var.core_le.antisymm (m x.isPrime X.var.core_le))).2 (h x fun y l => X.var.core_le.trans (m y.isPrime (le_trans l X.var.core_le)))
-
 theorem Model.smooth_iff [V.Projective] (m : X.Model V) : X.Smooth ↔ V.IsSmooth :=
   X.smooth_iff.trans ⟨isSmooth_of_inverse m.hom_inv m.inv_hom, isSmooth_of_inverse m.inv_hom m.hom_inv⟩
-
-theorem Model.pure_iff (m : X.Model V) : X.IsPureDimensional d ↔ V.PureDim d :=
-  X.pure_iff.trans ⟨pureDim_of_inverse m.hom_inv m.inv_hom, pureDim_of_inverse m.inv_hom m.hom_inv⟩
 
 end
 

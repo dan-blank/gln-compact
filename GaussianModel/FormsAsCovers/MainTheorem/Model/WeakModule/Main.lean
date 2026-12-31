@@ -32,10 +32,6 @@ instance : Nonempty (Conversion Y F) := let ⟨𝕋, f, e⟩ := exists_copier (e
 class Conversion.Fits (C : Conversion Y F) (A : Action G (emb Y.C F)) : Prop where
   out {a : Deg H} {ε : ℝ} : G a → 0 < ε → ∃ᶠ θ in 𝓝[>] 0, (A.map C.isCopy).Generates (Over.lower a θ) (θ • 𝐡) ε
 
-theorem exists_conversion [HasPoints Y.C F] : ∃ C : Conversion Y F, IsMean C.change.j C.mean ∧ ∀ {H : (convex P).Convex} {G : Degrees H} (A : Action G (emb Y.C F)), C.Fits A :=
-  let ⟨𝕋, _, t⟩ := exists_isMean Y F
-  ⟨⟨𝕋, _, t.1⟩, t, fun {H _} A => ⟨fun g p => (((A.lower g p).and eventually_mem_nhdsWithin).mono fun _ h => A.generates t h.1.2 (Divisors.smul_mem (le_of_lt h.2) H.2)).frequently⟩⟩
-
 namespace Conversion
 variable (C : Conversion Y F) (A : Action G (emb Y.C F)) [C.Fits A] (big : X.IsBig H)
 
@@ -149,22 +145,11 @@ variable (A : Action (H := H) ⊤ (emb Y.C F)) [C.Fits A] (big : X.IsBig H)
 
 abbrev matrices : Matrices C.Y'.all C.Y'.C A.n := (C.rows A big).matrices
 
-theorem isPlain : IsPlain (Y := C.Y') (C.matrices A big).module := ⟨fun _ => IsLat.of_fg (Mx.fg_img _), fun a => ⟨_, Submodule.subtype _, ((C.matrices A big).of_module.shows a).ker, fun c v => by
-  rw [← (C.matrices A big).of_module.comm (const_mem_sub c a), show (C.matrices A big).act a a _ = _ from C.const A big c, smul_mulVec]
-  exact congrArg _ (((C.matrices A big).of_module.shows a).fix v)⟩⟩
-
 variable {A} in
 theorem piece [NeZero d] {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) F} (o : ∀ a i j, Lies (range odd) (W a i j))
     (h : IsPiece A.R.matrices (Mx.img <| W ·)) : IsPiece (C.matrices A big) fun a => Mx.img ((W a).map C.values) := by
   simp only [fun a => C.map_odd (o a)]
   exact ((C.ready A).isPiece big (h.map C.mean) fun a i j => C.lies_mean (o a i j)).map (MulSemiringAction.toRingHom 𝔖 C.Y'.C regroup)
-
-theorem isRegular [NeZero d] (h : ∀ g : Deg H, IsConvex g.1 → (Y.all.axes H).Good A.R.matrices.module g) : Over.IsRegular (Y := C.Y') (C.matrices A big).module := by
-  have one a : ∀ v ∈ Mx.img (A.R.act a a 1), A.R.act a a 1 *ᵥ v = v := by rintro _ ⟨v, rfl⟩; simp [A.R.mul_one (A.R.one a)]
-  have mem (a b : Deg H) s (m : s ∈ Y.all.sec ↑(b - a)) v (_ : v ∈ Mx.img (A.R.act a a 1)) : A.R.act a b s *ᵥ v ∈ Mx.img (A.R.act b b 1) :=
-    ⟨A.R.act a b s *ᵥ v, by simp [A.R.one_mul m]⟩
-  have := C.piece big (fun a => A.odd_one (A.R.one a)) ⟨⟨fun _ => one _ _, fun _ _ m => mem _ _ _ m _⟩, (exactOn_iff (R := A.R.matrices) one mem).2 h⟩
-  exact (isPiece_iff _).1 (by simpa only [C.one A big le_rfl] using this)
 
 end Conversion
 

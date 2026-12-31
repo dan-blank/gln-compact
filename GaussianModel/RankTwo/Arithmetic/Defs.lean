@@ -1,4 +1,3 @@
-import GaussianModel.MaassForms.Defs.Representation
 import GaussianModel.RankTwo.Arithmetic.PositionBoxes
 
 noncomputable section

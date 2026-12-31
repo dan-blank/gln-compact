@@ -68,9 +68,6 @@ theorem emb (h : Same T U R X Y) (φ ψ : Emb Ω Ω') {T' U' : I → Frame Ω' G
 
 theorem mono (h : Same T U R X Y) (s : R ⊆ R') : Same T U R' X Y := h.emb (.id Ω) (.id Ω) (by simp) (by simp) fun o => ⟨rfl, On.mono o s⟩
 
-theorem fEmb (h : Same T U R X Y) (j : SitedFieldEmbedding Ω Ω') : Same (fun i => (T i).map j) (fun i => (U i).map j) R (j X) (j Y) :=
-  h.emb j.toEmb j.toEmb (by simp) (by simp) fun o => ⟨rfl, j.on o⟩
-
 theorem move (h : Same T U R X Y) {g : Equiv.Perm Site} (f : ∀ s ∈ R, g s = s) : Same T (fun i => (U i).move g) R X (perm g Y) :=
   h.emb (.id Ω) (perm g) (by simp) (by simp) fun o => ⟨On.fixed o f, o⟩
 

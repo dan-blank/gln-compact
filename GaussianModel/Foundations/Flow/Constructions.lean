@@ -226,9 +226,6 @@ variable {Z S closed le}
 @[simp] theorem toQuotient_eq_one {z : Z} : Z.toQuotient S closed le z = 1 ↔ z ∈ S := QuotientGroup.eq_one_iff z
 theorem toQuotient_eq {z z' : Z} : Z.toQuotient S closed le z = Z.toQuotient S closed le z' ↔ z⁻¹ * z' ∈ S := QuotientGroup.eq
 
-theorem dist_toQuotient_le (z z' : Z) : dist (Z.toQuotient S closed le z) (Z.toQuotient S closed le z') ≤ dist z z' :=
-  (infDist_le_dist_of_mem (x := z⁻¹ * z') S.one_mem).trans (by rw [← dist_mul_left z, dist_comm]; simp)
-
 theorem exists_lift (z : Z) (c : Z.quotient S closed le) :
     ∃ z', Z.toQuotient S closed le z' = c ∧ dist z z' = dist (Z.toQuotient S closed le z) c := by
   obtain ⟨y, rfl⟩ := (Z.toQuotient S closed le).surjective c

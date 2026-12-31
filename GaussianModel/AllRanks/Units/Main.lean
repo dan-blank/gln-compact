@@ -77,11 +77,6 @@ namespace Sight.IsFar
 variable (far : s.IsFar)
 include far
 
-theorem neutral_const (X : (Const L).Sub ι) : Neutral (s.emb (Sht.const _ n X)) := by
-  induction far with
-  | second H | first H => simpa using H.neutral_coeff X
-  | flow _ _ h | act _ _ h => simpa using h
-
 theorem disc_mult (a : (Fld n)ˣ) (σ : Exponent n) : disc (s.ρ (multGL n a • σ.val)) (s.ρ σ) = 0 := by
   refine (disc_nonneg ..).antisymm' (le_of_forall_pos_le_add fun ε p => ?_)
   obtain ⟨u, h⟩ := HasFarUnits.out σ _ (half_pos p) {s, s.act (multGL n a)} (Set.pair_subset far (far.act ⟨_, multGL_mem a⟩)) (by simp)
@@ -89,10 +84,6 @@ theorem disc_mult (a : (Fld n)ˣ) (σ : Exponent n) : disc (s.ρ (multGL n a •
   rw [gap_comp, show Sht.act (matrices L) (multGL n a) = .id _ from SitedFieldEmbedding.ext fun _ _ X => Sht.act_multGL X a, InvertibleMatrixClass.emb_id, Operator.act_apply] at k
   grw [disc_triangle _ (InvertibleMatrixClass.emb s.emb u), disc_comm, zero_add, ← add_halves ε]
   exact add_le_add k (h s (by simp))
-
-theorem gap_mult (u) (a : (Fld n)ˣ) (σ : Exponent n) : s.gap u (multGL n a • σ.val) = s.gap u σ :=
-  le_antisymm ((disc_triangle _ (s.ρ σ) _).trans (add_le_of_nonpos_right ((disc_comm ..).trans (far.disc_mult a σ)).le))
-    ((disc_triangle ..).trans (add_le_of_nonpos_right (far.disc_mult a σ).le))
 
 theorem hasSize_flow (ξ : ℝ) (X : (Sht (matrices L) n).Sub ι) : HasSize (s.emb (Sht.flow _ n ξ X)) (ξ.exp * t) δ ↔ HasSize (s.emb X) t δ := by
   induction far generalizing X with

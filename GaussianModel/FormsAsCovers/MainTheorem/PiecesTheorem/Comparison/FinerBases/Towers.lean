@@ -55,11 +55,6 @@ def Upper.of {F} {T : Total X.𝓖 X.𝓗 F} (g : X.T.Hom T) (target : T.IsTarge
 
 variable {S : Finset (GaussianFoundations.Ideles.Place (Fld G.n))} {tower : Tower X S} (h : tower.Rises (Prime.AreTied X.L G.n))
 
-def Tower.Rises.upper : Upper X := .of (.refl X.T) X.target h.own
-
-theorem Tower.Rises.upper_D : h.upper.D = tower.towerLevels.C := rfl
-theorem Tower.Rises.upper_T : h.upper.T = X.T := rfl
-
 include h in
 theorem Tower.Rises.exists_cofinal_seq_finer_bases : ∃ U : ℕ → Upper X, ∀ C : LieCover X.Λ, ∀ᶠ k in atTop, C.cover.field ≤ (U k).surface.F.field := by
   obtain ⟨C, -, cofinal⟩ := LieCover.exists_cofinal X.Λ

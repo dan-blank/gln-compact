@@ -69,49 +69,4 @@ def places {k} (l : k ≤ 2 ^ N) : Fin k ⊕ Fin (2 ^ N) ↪ Fin (2 ^ (N + 1)) :
 
 end
 
-theorem hasSeparatingFlags [Tensor L] [Complete L] [IsAddTorsionFree L.M] {k : SubField L} (packs : k.HasPackings) (h : NoExpanders k.toClass) :
-    HasSeparatingFlags k.toClass := by
-  obtain ⟨c, p, h⟩ := exists_regular h
-  obtain ⟨A, q, hA⟩ : ∃ A > (0 : ℝ), A * c = 16 * 44000 ^ 2 := ⟨_, by positivity, div_mul_cancel₀ _ p.ne'⟩
-  obtain ⟨j₀, large⟩ := eventually_atTop.1 <| (eventually_ge_atTop 1).and <|
-    (tendsto_pow_const_div_const_pow_of_one_lt 1 Real.one_lt_sqrt_two).eventually_le_const (show 0 < c / 640 by positivity)
-  refine ⟨max (4 * A / c) (max (10000 / A) 2), by positivity, j₀, fun ⟨N, J, n, g⟩ l inj => ?_⟩
-  dsimp only at l inj ⊢
-  choose f u using fun j => exists_undoes L (inj j)
-  obtain ⟨z, m, b, s, far, r, low⟩ := h (N + 1) J fun j b => if l : n j ≤ 2 ^ N then onBits (places l) (if b then f j else g j) else 1
-  have root : √(2 ^ N) = √2 ^ N := (Real.sqrt_eq_iff_eq_sq (by positivity) (by positivity)).2 (by rw [pow_right_comm]; simp)
-  have K : 0 < A * √2 ^ N := by positivity
-  obtain ⟨y, m, sc, e⟩ := exists_pack packs (Y := front (lastBitsEmbedding N) ((A * √2 ^ N)⁻¹ • cut (A * √2 ^ N) z))
-    (fun t => k.toClass.reindex (k.toClass.left (k.toClass.reindex (k.toClass.left
-      ((GaussianFoundations.Flag.In.comp m (GaussianFoundations.Flag.isLat_class k.toClass) _).smul (GaussianFoundations.Flag.isLat_class k.toClass) _ t))))) (((lawSupportedIn_inv_smul_cut K z).map _).map _)
-  replace e {κ : Type} [Finite κ] {g : Mat (κ × _) _} (h : Injects L g) := (e h).trans (c := moves (front (lastBitsEmbedding N) (cut (A * √2 ^ N) z)) h / (A * √2 ^ N)) <| by
-    simp only [moves, front, GaussianFoundations.Flag.map_smul, rootMeanSquare_gap, GaussianFoundations.Flag.d2_smul _ _ (inv_pos.2 K).le]; ring
-  refine ⟨y, m, sc, ?_, fun j => ⟨(y.map (repeats _)).map (u j).injects.map, fun _ => rfl, ?_⟩⟩
-  · have := r.fourth b le_rfl
-    rw [show block 0 (2 ^ (N + 1)) = (univ : Set (Fin (2 ^ (N + 1)))) by ext; simp, ex_univ] at this
-    have near : measureRootMeanSquare (gap z (cut (A * √2 ^ N) z)) ≤ c / 8 * √2 ^ N :=
-      (rms_gap_cut_le_of_fourth_moment b ((fourth_le_gap s b).trans (mul_le_mul_of_nonneg_left this (by positivity))) K).trans_eq <| by
-        rw [div_eq_iff K.ne', pow_succ _ N]; linear_combination (√2 ^ N) ^ 2 * (44000 ^ 2 * Real.sq_sqrt zero_le_two - hA / 8)
-    have i : Injects L (.pull (Prod.swap : Bits (2 ^ N) × _ → _)) := (unimodular_swap L.M).1
-    replace e := e i
-    rw [rootMeanSquare_gap, moves_swap] at e; refine le_of_le_of_eq ?_ e.symm
-    grw [← le_max_left, le_div_iff₀ K, show (4 * A / c)⁻¹ * (A * √2 ^ N) = c / 4 * √2 ^ N by field_simp]
-    linarith [r.le_disp_range_add_of_regular far, disp_le_add_rms_gap z (cut (A * √2 ^ N) z) (range (lastBitsEmbedding N)), (div_le_iff₀ (by positivity)).1 (large N l).2,
-      (Nat.one_le_cast (α := ℝ)).2 (large N l).1]
-  have lg : 0 ≤ Real.log (2 * J) := mod_cast Real.log_natCast_nonneg (2 * J)
-  rw [show (2 ^ (n j + 2 ^ N) : ℝ) = Nat.card (Bits (n j) × Bits (2 ^ N)) by simp [pow_add], ← rootMeanSquare_gap]
-  grw [← le_max_right]
-  by_cases! o : n j ≤ 2 ^ N
-  · have a := moves_le (s := lastBitsEmbedding N) (e := places o) (y := z) (w := 3 * Real.log (2 * J)) (fun _ => rfl) (u j) (by simpa [o] using low j false) (by simpa [o] using low j true)
-    rw [show (range fun b => places o (.inl b)) = block 0 (n j) from (Fin.range_castLE (by omega : n j ≤ 2 ^ (N + 1))).trans (by ext; simp)] at a
-    have : moves (front (lastBitsEmbedding N) (cut (A * √2 ^ N) z)) (u j).injects ≤ moves (front (lastBitsEmbedding N) z) (u j).injects := by
-      simp only [moves, front, cut, GaussianFoundations.Flag.map_comp]; exact rms_gap_cut_cut_le ..
-    grw [e, this, a, r.disp_block_le_sqrt o, ← le_max_left, root, ← div_div, div_mul_eq_mul_div]; gcongr ?_ / _ / _; linarith
-  · have close {ι : Type} [Finite ι] {a b : SubspaceFlag₂ L ι} (u : a.LawSupportedIn (Icc (-1) 1)) (v : b.LawSupportedIn (Icc (-1) 1)) t : a t ≤ b (t - 2) := by
-      rw [GaussianFoundations.Flag.lawSupportedIn_Icc_iff] at u v
-      obtain l | l := le_or_gt t 1
-      exacts [le_top.trans (v.1.ge.trans (b.antitone (by linarith))), by simp [u.2 t l]]
-    refine (Close.rms_gap_le fun t => ⟨close (sc.map _) ((sc.map _).map _) t, close ((sc.map _).map _) (sc.map _) t⟩).trans ?_
-    grw [← le_max_right, ← lg, add_zero, le_div_iff₀ (by positivity)]; gcongr; exact mod_cast o.le
-
 end Maass.HardSubspace₂.SeparatingFlags₂.Flags

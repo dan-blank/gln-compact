@@ -48,8 +48,6 @@ theorem grows_whole : Grows (whole c) := fun r R p l => by
 
 theorem height_mirror (a) : height a c.mirror = height a c := by simp only [height, h.divisor_mirror, mirror_term]
 
-theorem height_same {c'} (e : Same c c') (a) : height a c' = height a c := by simp only [height, h.divisor_same e]
-
 end IsProper
 
 structure HasHeight (a : ℕ) (c : Chain n) : Prop extends IsProper c where

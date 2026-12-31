@@ -25,28 +25,8 @@ theorem le_ideal (z : 0 ≤ V) (l : V ≤ power W p θ) : V ≤ (θ * log p) •
   rw [divisorDegree_power, le_div_iff₀ (mod_cast fldDeg_pos), zero_mul] at this
   simpa only [powerAt, p.absNorm_ideal] using l.trans (power_le_powerAt (nonneg_of_mul_nonneg_left this (log_prime_pos p)))
 
-theorem le_splitting (z : 0 ≤ V) (l : V ≤ power W p θ) : V ≤ (θ * log p) • W.splitting.div p.rat := by
-  have := divisor_degree_nonneg (z.trans l)
-  rw [divisorDegree_power, le_div_iff₀ (mod_cast fldDeg_pos), zero_mul] at this
-  exact l.trans (power_le (nonneg_of_mul_nonneg_left this (log_prime_pos p)))
-
 variable (z : 0 ≤ V) (l : V ≤ power W p θ)
 include z l
-
-theorem infty_inf_power : W.infty ⊓ V = 0 := AllFields.infty_inf_of_le_prime z (le_splitting z l)
-
-theorem integral_of_padic {y : τ → Fld} (a : Adm fun i => datum.emb (y i)) (h : ∀ᶠ i in τ.𝒰, ‖p.toPadic (y i)‖ ≤ 1) : W.Integral V fun i => datum.emb (y i) :=
-  AllFields.integral_of_abs _ a (S := {p.ideal}) (d := fun _ => θ * log p) z (by simpa using le_ideal z l) fun _ m c o =>
-    h.mono fun i h => by rw [Finset.mem_singleton.1 m, abs_ray]; exact h.trans (one_le_exp (by positivity))
-
-theorem vanishes_of_padic {y : τ → Fld} (a : Adm fun i => datum.emb (y i)) (r : (Width.N τ).Ratio n θ) (h : ∀ᶠ i in τ.𝒰, ‖p.toPadic (y i)‖ ≤ (p : ℝ)⁻¹ ^ n i) :
-    W.Vanishes V fun i => datum.emb (y i) :=
-  AllFields.vanishes_of_abs _ a (S := {p.ideal}) (d := fun _ => θ * log p) z (by simpa using le_ideal z l) fun _ m c o => by
-    filter_upwards [h, eventually_pow_le (x := (p : ℝ)⁻¹) (t := -log p) r (by positivity) (by rw [exp_neg, exp_log (prime_pos p)]) (by simpa using o)] with i h k
-    rw [Finset.mem_singleton.1 m, abs_ray]; exact h.trans k
-
-theorem vanishes_pow {y : Fld} (r : (Width.N τ).Ratio n θ) (h : ‖p.toPadic y‖ ≤ (p : ℝ)⁻¹) : W.Vanishes V fun i => datum.emb y ^ n i := by
-  simpa using vanishes_of_padic z l (y := (y ^ n ·)) (by simpa using Adm.pow _ (.of_ratio r)) r (.of_forall fun i => by rw [map_pow, norm_pow]; gcongr)
 
 theorem Powers.of_padic {y : Fld} (h : ‖p.toPadic y‖ ≤ 1) : Powers (W.Integral V) (datum.emb y) := .of_abs _ z (le_ideal z l) ((abs_ray p y).trans_le h)
 

@@ -17,8 +17,6 @@ theorem binTail_succ (p m k) : binTail p (m + 1) (k + 1) = (1 - p) * binTail p m
 
 theorem binTail_eq_zero (p) (h : m < k) : binTail p m k = 0 := by fun_induction binTail p m k <;> simp_all [Nat.le_of_lt]
 theorem binTail_one (p m) : binTail p m 1 = 1 - (1 - p) ^ m := by induction m <;> simp [binTail_succ, *]; ring
-theorem binTail_self (p m) : binTail p m m = p ^ m := by induction m <;> simp [binTail_succ, binTail_eq_zero, pow_succ', *]
-
 theorem binTail_sub (p m k) : binTail p m k - binTail p m (k + 1) = m.choose k * p ^ k * (1 - p) ^ (m - k) := by
   induction m generalizing k with
   | zero => cases k <;> simp
@@ -53,20 +51,6 @@ theorem sum_binTail (p m) : ∑ r ∈ range m, binTail p m (r + 1) = m * p := by
   | succ m ih =>
     simp only [binTail_succ, sum_add_distrib, ← mul_sum]
     rw [sum_range_succ, sum_range_succ', ih]; simp [binTail_eq_zero]; ring
-
-theorem sum_choose_mul_eq_binTail (p : ℝ) (m k : ℕ) :
-    ∑ i ∈ Icc (k + 1) (m + 1), (m + 1).choose i * i * p ^ (i - 1) * (1 - p) ^ (m + 1 - i) = (m + 1) * binTail p m k := by
-  rw [binTail_eq_sum, mul_sum, ← map_add_right_Icc, sum_map]
-  refine sum_congr rfl fun i _ => ?_
-  have : ((m + 1).choose (i + 1) : ℝ) * (i + 1) = (m + 1) * m.choose i := mod_cast (Nat.add_one_mul_choose_eq m i).symm
-  simp [this, mul_assoc]
-
-theorem sum_choose_mul_pow_le (hp : 0 ≤ p) (ht : 1 ≤ t) (m k : ℕ) : ∑ i ∈ Icc k m, m.choose i * p ^ i ≤ exp (t * p * m) / t ^ k := by
-  rw [le_div_iff₀ (by positivity), sum_mul, mul_comm _ (m : ℝ), exp_nat_mul]
-  calc _ ≤ ∑ i ∈ Icc k m, m.choose i * p ^ i * t ^ i := by gcongr with i h; exact (mem_Icc.1 h).1
-    _ ≤ ∑ i ∈ range (m + 1), m.choose i * p ^ i * t ^ i := sum_le_sum_of_subset_of_nonneg (by grind) (by intros; positivity)
-    _ = (t * p + 1) ^ m := by rw [add_pow]; congr! 1; ring
-    _ ≤ _ := by gcongr; exact add_one_le_exp _
 
 variable (h0 : 0 ≤ p) (h1 : p ≤ 1)
 include h0 h1
@@ -148,21 +132,5 @@ theorem eventually_sum_min_binTail (hε : 0 < ε) : ∀ᶠ j : ℕ in atTop, ∀
   · exact (min_le_left ..).trans (by nlinarith)
   · have := binTail_hoeffding h0 h1 hε.le (m := j) (k := r + 1) (by push_cast; linarith)
     exact (min_le_right ..).trans (by nlinarith)
-
-theorem eventually_sum_binTail (hε : 0 < ε) : ∀ᶠ j : ℕ in atTop, ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
-    ∑ r ∈ range j with j * p < (r : ℕ) + 1, binTail p j (r + 1) ≤ ε * j := by
-  have hδ : 0 < ε / 3 := by positivity
-  filter_upwards [(tendsto_hoeffding hδ).eventually_le_const hδ,
-    (tendsto_natCast_atTop_atTop.const_mul_atTop hδ).eventually_ge_atTop 1] with j hj big p h0 h1
-  let I := Ico ⌊j * p⌋₊ (⌊j * p⌋₊ + ⌈ε / 3 * j⌉₊)
-  have : #{r ∈ range j | r ∈ I} ≤ ε / 3 * j + 1 :=
-    le_trans (Nat.cast_le.2 ((card_le_card fun r h => (mem_filter.1 h).2).trans (by simp [I]))) (Nat.ceil_lt_add_one (by positivity)).le
-  rw [sum_filter]
-  calc _ ≤ ∑ r ∈ range j, ((if r ∈ I then 1 else 0) + ε / 3) := sum_le_sum fun r _ => ?_
-    _ ≤ _ := by rw [sum_add_distrib, sum_boole, sum_const, card_range, nsmul_eq_mul]; linarith
-  split_ifs with l m <;> try linarith [binTail_le_one h0 h1 j (r + 1)]
-  have f : ⌊j * p⌋₊ < r + 1 := (Nat.floor_lt (by positivity)).2 (by simpa)
-  have : (⌊j * p⌋₊ + ⌈ε / 3 * j⌉₊ : ℝ) ≤ r := by rw [mem_Ico] at m; exact_mod_cast (by omega)
-  linarith [binTail_hoeffding h0 h1 hδ.le (m := j) (k := r + 1) (by push_cast; linarith [Nat.lt_floor_add_one (j * p), Nat.le_ceil (ε / 3 * j)])]
 
 end GaussianFoundations

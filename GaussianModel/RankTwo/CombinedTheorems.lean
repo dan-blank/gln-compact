@@ -1,10 +1,9 @@
 import Reciprocity.AllWeights.Assembly.MainTheorems.AllTheorems
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.SemistablePlaces
 import Results.Fronts.TransfersAndConsequences
-import Reciprocity.FontaineMazur.Conclusions.EveryField
-import Results.Clauses.MainTheorems
+import Reciprocity.FontaineMazur.Conclusions.Parameters
+import Results.Clauses.IntegralRepresentations.Main
 import Results.Clauses.SecondPart
-import Results.Clauses.RankinSelbergFromTransfers
 import Results.Clauses.AbelianVarieties.Assembly.Main
 import Results.Clauses.AbelianVarieties.Assembly.MainFromFaltings
 import Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems
@@ -16,11 +15,6 @@ namespace Collection.Top
 
 theorem transfers : GeneralLinearForms.AdelicTransferComparison.Transfers := ReciprocityAllWeights.transfers
 
-theorem combined_result : GeneralLinearForms.MainTheorems₃.Result := Collection.AutomorphicMainTheorems.result_of_transfers transfers
-
-theorem everything : GeneralLinearForms.MainTheorems₃.Extras ∧ GeneralLinearForms.MainTheorems₃.Varieties ∧ GeneralLinearForms.Reciprocity.AlmostEverywhere :=
-  Collection.AutomorphicMainTheorems.everything transfers
-
 theorem reciprocity : ReciprocityAllWeights.GaloisAwayFromEll.Reciprocity ∧ ReciprocityAllWeights.CorrespondenceIsUnique ∧ ReciprocityAllWeights.GaloisAwayFromEll.AwayFromEll ∧
     ReciprocityAllWeights.GaloisConjugates.AlgebraicFormsAreArithmetic ∧ ReciprocityAllWeights.LocalGlobalCompatibility.Untwisted ∧ ReciprocityAllWeights.LocalGlobalCompatibility.GoodPlaces :=
   ReciprocityAllWeights.MainTheorems₅.reciprocity.2 (Collection.AutomorphicMainTheorems.reciprocity_existence_of_transfers transfers)
@@ -30,10 +24,6 @@ theorem semistablePlaces : ReciprocityAllWeights.LocalGlobalCompatibility.ForMat
 
 theorem langlandsGroup : AutomorphicRepresentationsGL.IsRecs AutomorphicRepresentationsGL.rec' ∧ (∃ D : LocalLanglandsTheory.Datum, D.IsLanglands ∧ LocalLanglandsTheory.Compatibility D ∧ LocalLanglandsTheory.Correspondence D) ∧ LocalLanglandsTheory.Consequences :=
   ⟨LocalLanglandsTheory.localGlobal.1, LocalLanglandsTheory.ofClaim (GeneralLinearForms.Langlands.completedLFunctionComparison_of_transfers transfers)⟩
-
-theorem langlandsGroup_tied : AutomorphicRepresentationsGL.IsRecs AutomorphicRepresentationsGL.rec' ∧
-    ∃ D : LocalLanglandsTheory.Datum, D.IsLanglands ∧ GeneralLinearForms.Langlands.LocalParameterCompatibility D ∧ LocalLanglandsTheory.Compatibility D ∧ LocalLanglandsTheory.Correspondence D :=
-  ⟨LocalLanglandsTheory.localGlobal.1, (GeneralLinearForms.Langlands.tied transfers).imp fun D h => ⟨h.1, h.2, (LocalLanglandsTheory.localGlobal.2 D h.1).1, (LocalLanglandsTheory.localGlobal.2 D h.1).2.1⟩⟩
 
 theorem abelianVarieties : MainClauses.AbelianCuspForms.Faltings → MainClauses.AbelianCuspForms.TheoremB 2 → MainClauses.AbelianCuspForms.CorrespondenceAllNumberFields :=
   MainClauses.AbelianCuspForms.theorem1_of_faltings MainClauses.AbelianCuspForms.fromFermatFiles transfers

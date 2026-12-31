@@ -233,12 +233,6 @@ theorem pull_smul (s : Laurent.Sym) (h : f ∈ opsIn 𝒰 N) : σ.pull (s • f)
     (by simp [← smul_of, ← q])).2 (((hasGraph_iff u q).1 (σ.hasGraph h e)).of_le fun i y => ?_))
   simp [ratio_smul, (σ.emb y).map_perm s (h i)]
 
-theorem pull_const {c : ℕ → Bop K} (h : ∀ i, N (X i)) (e : ulim 𝒰 X = f.graph) {Z : ℕ → K.Sub _} (k : ∀ i y, σ.emb y (X i) = Z i)
-    (q : ulim 𝒰 (fun i => (Bop.val (c i)).graph) = ulim 𝒰 Z) : σ.pull f = const Y 𝒰 c := by
-  refine val_injective ((σ.hasGraph h e).unique (Rand.hasGraph_mk.2 ⟨?_⟩))
-  simp only [k]
-  exact ((joint_fst 𝒰 _ fun i => dist (Bop.val (c i)).graph (Z i)).trans (ultrafilterLimitMean_eq (ultralimit_eq_iff.1 q))).le
-
 theorem move_pull {Γ : Type} [Group Γ] (T : Y.Toric Γ) {u : ℕ → _} {𝓕 : Set _} (le : Y.gauss.mean ∈ 𝓕) (t : ∀ i, Y.gauss.mean.map (T.move (u i)) ∈ 𝓕)
     (h : ∀ i, N (X i)) (k : ∀ i, N (Z i)) (e : ulim 𝒰 X = f.graph) (e' : ulim 𝒰 Z = g.graph) (near : ∀ i, Approx Y 𝓕 (σ.emb · (X i)))
     (eq : ∀ i, ∀ᶠ y in Y.gauss.mean.ae, σ.emb (T.move (u i) y) (X i) = σ.emb y (Z i)) : move T u (σ.pull f) = σ.pull g := by

@@ -21,8 +21,6 @@ theorem det_low (e : γ ∈ even) : γ 0 0 * γ 1 1 - γ 0 1 * (auxMu * γ.low) 
 theorem exists_of_det {a b c d : FldInt} (h : a * d - b * (auxMu * c) = 1) : ∃ γ ∈ even, γ.mat = !![a, b; auxMu * c, d] ∧ γ.low = c := by
   obtain ⟨δ, e⟩ : ∃ δ : SL(2, FldInt), δ.1 = !![a, b; auxMu * c, d] := ⟨⟨_, by simpa⟩, rfl⟩
   exact ⟨of δ (by simp [e]), by simp [e, low_eq]⟩
-theorem ofInt_even (e : γ ∈ even) (i j) : ofInt γ i j = γ i j := by simp [ofInt_apply, leg, e]
-
 end IntMat
 open IntMat (even)
 
@@ -35,7 +33,6 @@ def gamma (N : Ideal FldInt) : Subgroup IntMat where
 abbrev Γm (N : Ideal FldInt) : Subgroup G := (gamma N).map ofInt
 
 theorem mem_gamma : γ ∈ gamma N ↔ γ ∈ even ∧ γ 0 0 - 1 ∈ N ∧ γ 0 1 ∈ N ∧ γ.low ∈ N ∧ γ 1 1 - 1 ∈ N := .rfl
-theorem gamma_le_even : gamma N ≤ even := fun _ h => h.1
 @[simp] theorem upper_mem_gamma {n} : .upper n ∈ gamma N ↔ n ∈ N := by simp [mem_gamma]
 @[simp] theorem slide_mem_gamma {n} : .slide n ∈ gamma N ↔ n ∈ N := by simp [mem_gamma]
 
@@ -79,21 +76,7 @@ theorem index_gamma_le (N) [NeZero N] : (gamma N).index ≤ 2 * N.absNorm ^ 4 :=
   have := N.finiteQuotientOfFreeOfNeBot (NeZero.ne N)
   (Nat.card_le_card_of_surjective _ (exists_gamma_cosets N).choose_spec).trans_eq (by simp [Nat.card_fun]; rfl)
 theorem gamma_mono : Monotone gamma := fun _ _ l _ ⟨e, a, b, c, d⟩ => ⟨e, l a, l b, l c, l d⟩
-theorem gamma_le (d : M ∣ N) : gamma N ≤ gamma M := gamma_mono (Ideal.le_of_dvd d)
 theorem gamma_top : gamma ⊤ = even := by ext; simp [mem_gamma]
 theorem Γm_le (N) : Γm N ≤ Γ := range_ofInt ▸ Subgroup.map_le_range ..
-
-theorem exists_unit_val (k) : ∃ a b : FldInt, a * b = 1 ∧ (Leg.unit (k, 0)).val = a ∧ (Leg.unit (k, 0))⁻¹.val = b := by
-  obtain ⟨u, e⟩ := Leg.exists_unit k
-  exact ⟨u, ↑u⁻¹, u.mul_inv, e, left_inv_eq_right_inv (Leg.val_inv_mul _) (by rw [e, ← map_mul, u.mul_inv, map_one])⟩
-theorem conj_unit_mem (k) {N γ} (m : γ ∈ Γm N) : (dil (.unit (k, 0)))⁻¹ * γ * dil (.unit (k, 0)) ∈ Γm N := by
-  obtain ⟨γ, m, rfl⟩ := m
-  obtain ⟨a, b, e, x, y⟩ := exists_unit_val k
-  obtain ⟨δ, f, d, l⟩ := IntMat.exists_of_det (a := γ 0 0) (b := γ 0 1 * b) (c := a * γ.low) (d := γ 1 1)
-    (by linear_combination IntMat.det_low m.1 - γ 0 1 * auxMu * γ.low * e)
-  refine ⟨δ, mem_gamma.2 (by simp [d, f, l, mem_gamma.1 m, Ideal.mul_mem_left, Ideal.mul_mem_right]), ?_⟩
-  apply ext_entries <;> rw [conj_dil] <;> simp [d, x, y, IntMat.ofInt_even, f, m.1, γ.corner_eq]; ring
-theorem dil_unit_sq (k) : dil (.unit (k, 0) * .unit (k, 0)) ∈ Γ := by
-  simpa [show (Leg.unit (k, 0) * .unit (k, 0)).cls = 0 from funext fun _ => by simp [Leg.cls, Leg.unit]] using carries_unit (k, 0) 0
 
 end RankTwoForms.Lattices

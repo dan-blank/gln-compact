@@ -60,10 +60,6 @@ theorem count_rename {J : Type*} (μ : J → Mark F K) (a : J → D) (s : Set J)
     count 𝒜 z w ((fun j => ⟨(μ j).shift + site z (matL (a j)), fun u => (μ j).thick (u + addr (a j)), (μ j).sub⟩) '' s) = count 𝒜 z w (μ '' s) := by
   simp only [count, countAt_eq_portion, portion_image, Mark.cond_rename (isLevel_stdLevel σ)]
 
-theorem count_insert_rename (a : D) :
-    count 𝒜 z w (insert ⟨ζ + site z (matL a), fun u => A (u + addr a), Y⟩ M) = count 𝒜 z w (insert ⟨ζ, A, Y⟩ M) := by
-  simp only [count, countAt, sol_insert, Set.forall_mem_insert, kernel_rename 𝒜 _ (isLevel_stdLevel σ)]
-
 theorem count_perm (g : Equiv.Perm Site) : count 𝒜 z w ((fun μ => ⟨μ.shift, μ.thick, perm g μ.sub⟩) '' M) = count 𝒜 z w M := by
   simp only [count, countAt_eq_portion, portion_image]; exact congrArg _ (portion_perm 𝒜 g)
 

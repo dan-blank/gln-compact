@@ -74,32 +74,6 @@ theorem nonempty_gaussian_of_hasReadings [HasReadings L] : Nonempty (Gaussian L 
       map_measureReal_apply (by fun_prop) measurableSet_Ici, Set.preimage_mul_const_Ici₀ _ p, mul_div_cancel_right₀ _ p.ne', tail]
   · simp [ofCharts, @ones_union _ _ _ (fun a b => Classical.propDecidable (a = b)) p.disjoint, R.q_add]
 
-theorem nonempty_gaussian_of_chargedBits (B : Statement.BitPermutationGraphs L) : Nonempty (Gaussian L Site Bool) := by
-  obtain ⟨B⟩ := exists_bits B
-  obtain ⟨B, κ, ⟨pos, -⟩, rate⟩ := B.exists_rate
-  have c T := (B.centred_value T).smul (√κ)⁻¹
-  refine ⟨B.lists pos rate, .refl _, fun T t => by simpa using! (c T).lies t, fun T => (c T).neutral,
-    fun t => tendsto_iff_seq_tendsto.2 fun T big => ?_, ?_⟩
-  · rw [tendsto_comap_iff] at big
-    have := nullSingletonClass_gaussianReal (μ := 0) one_ne_zero
-    have h := ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto' (L := atTop) (μ := ⟨gaussianReal 0 1, inferInstance⟩)
-      (μs := fun n => ⟨_, isProbability ((√(κ * #(T n)))⁻¹ • B.value (T n))⟩) (E := .Ici t)
-      (ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.2 fun f => Bits.gaussian pos rate big ‖f‖ f.continuous fun x =>
-        (f.norm_coe_le_norm x).trans (le_mul_of_one_le_right (norm_nonneg _) (by simp [sq_nonneg]))) (by simp)
-    refine ((ENNReal.tendsto_toReal (measure_ne_top (gaussianReal 0 1) _)).comp h).congr' ((big.eventually_gt_atTop 0).mono fun n (p : 0 < #(T n)) =>
-      (law_Ici _ t).trans ?_)
-    show _ = rk (((√κ)⁻¹ • B.value (T n)) _)
-    rw [Flag.smul_apply _ (by positivity), Flag.smul_apply _ (by positivity), Real.sqrt_mul pos.le]; congr 2; field_simp
-  · have r {k} (p : 0 < k) := rate.comp (tendsto_long (I := Site) p)
-    have h := (((r four_pos).sub ((r one_pos).div_const 4)).sub ((r three_pos).mul_const (3 / 4))).sqrt.const_mul (√κ)⁻¹
-    rw [show κ - κ / 4 - κ * (3 / 4) = 0 by ring, Real.sqrt_zero, mul_zero] at h
-    refine squeeze_zero (fun _ => div_nonneg (d2_nonneg ..) (Real.sqrt_nonneg _)) (fun p => ?_) h
-    rw [Subsingleton.elim (fun a b : Site => Classical.propDecidable (a = b)) inferInstance]
-    simp only [Bits.lists]
-    grw [← Flag.smul_add _ _ (by positivity), d2_smul _ _ (by positivity), d2_comm, Real.le_sqrt_of_sq_le (B.d2_add_value p.disjoint),
-      card_union_of_disjoint p.disjoint, mul_div_assoc, ← Real.sqrt_div' _ (Nat.cast_nonneg _), p.card]
-    refine le_of_eq ?_; congr 2; simp; ring_nf
-
 namespace Gaussian
 variable (V : Gaussian L I A)
 

@@ -99,8 +99,4 @@ theorem exists_ranks (d K : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ ⦃P 
   exact (main (𝕋 := 𝕋) (σ := τ) f (M := M) (small.mono fun _ => And.left) pos uniform (cover.mono fun _ => And.right)).imp fun Q => .imp_right <| .imp (fun k t deep =>
     eq t deep ▸ k (rank t deep) (cover.mono fun _ => And.left) (rows t deep)) And.left
 
-theorem hasRanks (d : ℕ) [NeZero d] : ∀ᶠ N in atTop, HasRanks d N := (exists_ranks d 0).mono fun _ main _ _ _ _ _ 𝒰 _ 𝕋 _ am κ _ big small =>
-  have _ i := Fact.mk (big i)
-  (main 𝒰 𝕋 am κ small).imp fun _ => .imp_right fun k _ _ _ _ _ p u c => (k p u c).imp fun _ => .imp_right And.left
-
 end FormsAsCovers.Summit.Robustness.Values

@@ -46,9 +46,4 @@ def point : PolyFun G := .mk 1 fun _ => ⟨1, by ext; simp [fwdDiff]⟩
 
 @[simp] theorem point_apply (g : G) : point g = 1 := rfl
 
-def Interpolates (K : Type) {F K' : Type} [OpField K] [OpField F] [OpField K'] [Consts K F] (ρ : F →+* K') (S : Set Site) : Prop :=
-  ∀ {κ : Type} [Fintype κ] (V : κ → F) {n : ℕ}, 0 < n → ∃ q : κ → K, (∀ Λ > 0, excess K Λ (range V) ∅ ≤ ((n : ℝ)⁻¹ + Λ⁻¹) * ∑ a, ‖q a‖) ∧
-    ∀ g : Fin n → 𝔖, (∀ k t, g k (even t) = even t) → Pairwise (Disjoint on fun k => g k '' S) → ∀ x : κ → K',
-      (∀ k, ∑ a, g k • ρ (V a * emb K F (q a)) * x a = 0) → ∀ a, ρ (emb K F (q a)) * x a = 0
-
 end FormsAsCovers.Near.Lift

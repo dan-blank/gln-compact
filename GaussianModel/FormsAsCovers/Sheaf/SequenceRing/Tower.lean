@@ -63,9 +63,6 @@ theorem absorbs_one (i) : Ring.Absorbs (T.Y i) (T.deg i (T.H + T.f)) := by simpa
 theorem mem_Pos : a ∈ T.Pos ↔ ∃ q > (0 : ℚ), T.Nef (a - q • (T.H + T.f)) := ⟨fun h => (eventually_mem_nhdsWithin.and h).exists, fun ⟨_, p, h⟩ =>
   Eventually.mono (Ioo_mem_nhdsGT p) fun _ l => (h.add (T.nef_one.smul (sub_nonneg.2 l.2.le))).congr⟩
 
-theorem nef_of_pos (h : a ∈ T.Pos) : T.Nef a := let ⟨_, p, h⟩ := T.mem_Pos.1 h; (h.add (T.nef_one.smul p.le)).congr
-theorem add_mem_Pos (h : a ∈ T.Pos) (k : T.Nef b) : a + b ∈ T.Pos := let ⟨q, p, h⟩ := T.mem_Pos.1 h; T.mem_Pos.2 ⟨q, p, (h.add k).congr⟩
-
 theorem smul_h_mem_Pos {J} (j : 0 < J) (p : 0 < q) : q • T.h J ∈ T.Pos :=
   T.mem_Pos.2 ⟨q * (J : ℚ)⁻¹, by positivity, (T.nef_H.smul (mul_nonneg p.le (sub_nonneg.2 (Nat.cast_inv_le_one J)))).congr⟩
 

@@ -146,9 +146,6 @@ theorem frequently_inside (P : Profile D) : ∃ᶠ Q in 𝓝 P, Q ⋐ P := frequ
 theorem frequently_outside (P : Profile D) : ∃ᶠ Q in 𝓝 P, P ⋐ Q := frequently_iff.2 fun h => let ⟨_, B, a, b, k⟩ := exists_interval h; ⟨B, k B (a.trans b).le le_rfl, b⟩
 theorem Inside.exists_between (h : P ⋐ Q) : ∃ A, P ⋐ A ∧ A ⋐ Q := (P.frequently_outside.and_eventually h.eventually_left).exists
 
-theorem Inside.exists_smul (h : P ⋐ Q) : ∃ c > (1 : ℝ), c • P ⋐ Q :=
-  ((tendsto_smul one_pos tendsto_id (tendsto_const_nhds (x := P))).eventually (Inside.eventually_left (by simpa))).exists_gt
-
 theorem FitsInside.exists_room (h : FitsInside B C P) : ∃ B' C' P', B ⋐ B' ∧ C ⋐ C' ∧ P' ⋐ P ∧ FitsInside B' C' P' := by
   obtain ⟨B', b, h⟩ := (B.frequently_outside.and_eventually h.eventually.curry_nhds).exists
   obtain ⟨C', c, h⟩ := (C.frequently_outside.and_eventually h.curry_nhds).exists
@@ -165,11 +162,6 @@ theorem exists_seq_inside (P : Profile D) :
     ∃ A : ℕ → Profile D, Monotone A ∧ (∀ n, A n ⋐ A (n + 1)) ∧ (∀ n, A n ⋐ P) ∧ Tendsto A atTop (𝓝 P) :=
   let ⟨A, h⟩ := exists_chain P.frequently_inside fun _ => Inside.eventually_right
   ⟨A, monotone_nat_of_le_succ fun n => (h.1 n).le, h⟩
-
-theorem exists_seq_outside (h : P ⋐ Q) :
-    ∃ A : ℕ → Profile D, Antitone A ∧ (∀ n, A (n + 1) ⋐ A n) ∧ (∀ n, P ⋐ A n) ∧ (∀ n, A n ⋐ Q) ∧ Tendsto A atTop (𝓝 P) :=
-  let ⟨A, a, b, t⟩ := exists_chain (r := fun A B => B ⋐ A) (P.frequently_outside.and_eventually h.eventually_left) fun _ k => k.1.eventually_left
-  ⟨A, antitone_nat_of_succ_le fun n => (a n).le, a, fun n => (b n).1, fun n => (b n).2, t⟩
 
 theorem exists_mass_inside (P : Profile D) (h : a < P.mass) : ∃ Q, Q ⋐ P ∧ a < Q.mass :=
   (P.frequently_inside.and_eventually ((continuous_mass.tendsto P).eventually_const_lt h)).exists

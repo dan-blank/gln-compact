@@ -56,10 +56,6 @@ theorem map_eq_of_le (f : G →* G) (c : Continuous f) (i : Injective f) (k : Is
   have k' : IsClosed (S.map f : Set G) := c.isClosedMap _ k
   exact h.eq_or_lt.elim id fun l => Subgroup.map_injective i (ih _ ⟨k', k, l⟩ k' (Subgroup.map_mono h))
 
-theorem conj_mem_iff (k : IsClosed (S : Set G)) {g : G} (h : ∀ s ∈ S, g * s * g⁻¹ ∈ S) {s : G} : g * s * g⁻¹ ∈ S ↔ s ∈ S := by
-  nth_rw 1 [← map_eq_of_le (MulAut.conj g).toMonoidHom (IsTopologicalGroup.continuous_conj g) (MulEquiv.injective _) k (Subgroup.map_le_iff_le_comap.2 h)]
-  exact mem_map_iff_mem (f := (MulAut.conj g).toMonoidHom) (MulEquiv.injective _)
-
 theorem IsLie.of_surjective {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H] (f : G →* H) (c : Continuous f)
     (s : Surjective f) : IsLie H := by
   have := s.compactSpace c
@@ -71,27 +67,5 @@ theorem IsLie.of_surjective {H : Type} [Group H] [TopologicalSpace H] [IsTopolog
 
 instance IsLie.quotient [S.Normal] [T2Space (G ⧸ S)] : IsLie (G ⧸ S) :=
   .of_surjective (QuotientGroup.mk' S) QuotientGroup.continuous_mk (QuotientGroup.mk'_surjective S)
-
-variable (G) in
-theorem exists_finset_dense : ∃ s : Finset G, Dense (Subgroup.closure (s : Set G) : Set G) := by
-  obtain ⟨b, e⟩ := Module.Finite.fg_top (R := ℝ) (M := Alg G)
-  let s := image2 (fun (t : ℝ) (X : Alg G) => Exp (t • X)) {√2, 1} b
-  let T := (Subgroup.closure s).topologicalClosure
-  have k : IsClosed (T : Set G) := isClosed_closure
-  have : ⊤ ≤ (subAlg T).toSubmodule := e ▸ Submodule.span_le.2 fun X x => (mem_subAlg k).2 <| by
-    refine (dense_addSubgroupClosure_pair_iff.2 ((div_one √2).symm ▸ irrational_sqrt_two)).induction (fun t m => ?_)
-      (k.preimage (f := fun t : ℝ => Exp (t • X)) (by fun_prop))
-    induction m using AddSubgroup.closure_induction with
-    | mem t m => exact le_topologicalClosure _ (Subgroup.subset_closure ⟨t, m, X, x, rfl⟩)
-    | zero => simp
-    | add _ _ _ _ a b => rw [Exp_add_smul]; exact mul_mem a b
-    | neg => simpa
-  have := T.quotient_finite_of_isOpen (isOpen_of_Exp_mem fun X => Exp_mem k (this trivial))
-  obtain ⟨u, e⟩ := ((Finite.image2 _ (toFinite _) b.finite_toSet : s.Finite).union (finite_range fun x : G ⧸ T => x.out)).exists_finset_coe
-  refine ⟨u, fun g => show g ∈ (Subgroup.closure (u : Set G)).topologicalClosure from ?_⟩
-  obtain ⟨t, h⟩ := QuotientGroup.mk_out_eq_mul T g
-  rw [e]
-  exact (mul_mem_cancel_right (topologicalClosure_mono (Subgroup.closure_mono subset_union_left) t.2)).1
-    (le_topologicalClosure _ (Subgroup.subset_closure (.inr ⟨_, h⟩)))
 
 end GaussianFoundations.Lie

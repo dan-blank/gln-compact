@@ -27,13 +27,4 @@ class Lists : Prop where
     ExistsAdmissibleModel K fun L _ => Nonempty (NearCube (Neutral : Class L) n C ε) ∧
       ∀ r ∈ R, ∃ y : GaussianFoundations.Flag (L.Sub (Bits r.n)), (∀ t, Neutral (y t)) ∧ r.Fits c (b r) ε y
 
-class Category : Prop where
-  out : ∃ (L : Lin) (_ : World L) (_ : AllFields .factorial L), (Neutral : Class L).HasSwaps ∧ Nonempty (GaussianFoundations.Statement.BitPermutationGraphs L) ∧
-    NoExpanders (Neutral : Class L)
-
-def HasSeparatingFlags (P : Class L) : Prop := ∃ C > (0 : ℝ), ∃ j₀ : ℕ, ∀ r : Request, j₀ ≤ r.level → (∀ j, Function.Injective ((r.g j).app (M := ℤ))) →
-  ∃ y : GaussianFoundations.Flag (L.Sub (Bits (2 ^ r.level))), (∀ t, P (y t)) ∧ y.LawSupportedIn (Set.Icc (-1) 1) ∧ C⁻¹ ≤ displacement y unimodular_swap ∧
-    ∀ j, ∃ z : GaussianFoundations.Flag (L.Sub _), (∀ t, z t = ((y t).right _).map (r.g j)) ∧
-      (y.map (repeats _)).d2 z / √(2 ^ (r.k j + 2 ^ r.level)) ≤ C * (√(r.k j) + Real.log (2 * r.J)) / √(2 ^ r.level)
-
 end Maass.HardSubspace₂.SeparatingFlags₂

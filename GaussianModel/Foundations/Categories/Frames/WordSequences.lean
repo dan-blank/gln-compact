@@ -63,15 +63,6 @@ theorem pad (h' : Converges Ω c' d') (p : Pad Λ.strict U V)
     (e : ∀ᶠ n in hyperfilter ℕ, ∀ X : SumSubobject _ κ, c n (push (p.u.hom n) (up (p.P.obj n) X)) = c' n X) (Y : SumSubobject _ κ) : d (p Y) = d' Y :=
   (Λ.exists_sumTo Y).elim fun _ t => ((h.to_pad p t).congr (e.mono fun _ e => e _)).unique (h' t)
 
-theorem exists_pad (h' : Converges Ω c' d') (l : ∀ᶠ n in hyperfilter ℕ, (c' n).ExtendsBySpectator (c n)) :
-    ∃ p : Pad Λ.strict U V, ∀ {κ : Type} [Finite κ] (Y : SumSubobject _ κ), d (p Y) = d' Y := by
-  have key n : ∃ (P : C) (u : P ⊗ U.obj n ⟶ V.obj n), Spectator P ∧
-      ((c' n).ExtendsBySpectator (c n) → IsIso u ∧ ∀ {κ : Type} [Finite κ] (X : SumSubobject _ κ), c n (push u (up P X)) = c' n X) := by
-    obtain ⟨P, u, s, k⟩ | z := em ((c' n).ExtendsBySpectator (c n))
-    exacts [⟨P, u, s, fun _ => k⟩, ⟨_, 0, .unit, (absurd · z)⟩]
-  choose P u s k using key
-  exact ⟨{ spec := spec_strict Λ (V := seq s) s, u := ⟨u⟩, iso := iso_strict Λ (l.mono fun n l => (k n l).1) }, h.pad h' _ (l.mono fun n l => (k n l).2)⟩
-
 theorem exists_strict (k : ∀ n, Keeps (c n)) {X} {Z : L'.Sub κ} (t : Ω.To X Z) (e : ∀ᶠ n in hyperfilter ℕ, Neutral (X n) ∧ ∃ Y, c n Y = X n) :
     ∃ Y, Frames.strict Λ.strict V Y ∧ d Y = Z := by
   have key n : ∃ Y, dgr Y = 0 ∧ ((Neutral (X n) ∧ ∃ Y, c n Y = X n) → c n Y = X n) := by
@@ -97,17 +88,6 @@ def long : Filter (Words C) := .ofCountableInter {p | ∃ s : ℕ → List (Lett
 
 instance : CountableInterFilter (long (C := C)) := countableInter_ofCountableInter ..
 
-theorem long_subset (s : ℕ → List (Letter C)) : ∀ᶠ t : Words C in long, ∀ᶠ n in hyperfilter ℕ, s n ⊆ t n := ⟨s, fun _ => id⟩
-
-theorem exists_long {p : Words C → Prop} (s : ℕ → List (Letter C)) : (∀ᶠ t in long, p t) → ∃ t, p t ∧ ∀ n, s n ⊆ t n := fun ⟨s', h⟩ => by
-  choose t d a b using fun n => Bridge.Cocone.exists_union (s n) (s' n)
-  exact ⟨fun n => ⟨t n, d n⟩, h _ (.of_forall b), a⟩
-
-theorem long_separable {α : Type} [MetricSpace α] {s : Set α} {p : Words C → Set α} (h : TopologicalSpace.IsSeparable s) (c : ∀ t, IsClosed (p t))
-    (e : ∀ x ∈ s, ∀ᶠ t in long, x ∈ p t) : ∀ᶠ t in long, s ⊆ p t :=
-  let ⟨_, l, k, d⟩ := h.exists_countable_dense_subset
-  ((eventually_countable_ball k).2 fun x m => e x (l m)).mono fun t h => d.trans (closure_minimal h (c t))
-
 variable (K : Completion C L) (t : Words C)
 
 abbrev Words.obj := seq fun n => spectator_word (U := factor C) (·.2.2) (t n)
@@ -121,13 +101,6 @@ def Words.constants : Class L' := Ω.cls fun n => Neutral ⊓ K.inWord _ (t n).2
 
 variable {Ω K} {Y : L'.Sub κ}
 
-theorem long_constants (s : K.Saturated) : Ω.Strict Y → ∀ᶠ t : Words C in long, t.constants Ω K Y := fun ⟨X, l, h⟩ => by
-  choose w X' k z d using fun n : ℕ => s (h n) (1 / (n + 1)) (by positivity)
-  have l := l.congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun n => (d n).le) (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left Nat.hyperfilter_le_atTop))
-  classical
-  refine (long_subset w).mono fun t e => ⟨fun n => if w n ⊆ t n then X' n else ⊥, l.congr (e.mono (by simp +contextual)), fun n => ?_⟩
-  dsimp only; split_ifs with m; exacts [⟨z n, K.has_mono (k n) (t n).2 m⟩, Class.bot _]
-
 theorem Words.exists_eq {X} {a : ℝ} (l : Ω.To X Y)
     (h : ∀ ε > 0, ∀ᶠ n in hyperfilter ℕ, ∃ Z, K.Has (t n).1 Z ∧ dist Z (X n) ≤ ε ∧ ht Z / (ξ n).exp ≤ a) : ∃ Z, t.chart Λ Ω K Z = Y := by
   obtain ⟨Z, e, k, z, d⟩ := Ω.diagonal (fun n => ⟨⊤, (K.inWord _ (t n).2).top⟩) h
@@ -135,28 +108,5 @@ theorem Words.exists_eq {X} {a : ℝ} (l : Ω.To X Y)
   obtain ⟨Y', -, l', -⟩ := Λ.exists_lim (F := t.obj.tame ξ) (X := Z) (c := -a) <| .of_tendsto tendsto_const_nhds <| d.mono fun n h => by
     rw [← r, K.ht_eq _ _ (s n), neg_div] at h; exact neg_le.1 h.2
   exact ⟨Y', ((t.converges Λ Ω K l').congr (.of_forall r)).unique (l.congr_dist (squeeze_zero' (by simp) (d.mono fun _ => And.left) z))⟩
-
-theorem eventually_long_chart_surjOn {s : Set (L'.Sub κ)} (h : TopologicalSpace.IsSeparable s) : ∀ᶠ t : Words C in long, ∀ Y ∈ s, Bdl Y → ∃ Z, t.chart Λ Ω K Z = Y := by
-  have key (a : ℕ) : ∀ᶠ t : Words C in long, {Y ∈ s | Bdl Y ∧ ht Y < a} ⊆ closure {Y | (∃ Z, t.chart Λ Ω K Z = Y) ∧ ht Y < a} := by
-    refine long_separable (h.mono fun _ => And.left) (fun _ => isClosed_closure) fun Y ⟨_, b, l⟩ => ?_
-    obtain ⟨X, b⟩ := Ω.exists_best b
-    choose w Z k d e using fun n : ℕ => K.dense (b.bdl n) (min (1 / (n + 1)) (ξ n).exp) (by positivity)
-    refine (long_subset w).mono fun t m => subset_closure ⟨t.exists_eq Λ (a := a + 1) b.lim fun ε p => ?_, l⟩
-    filter_upwards [m, b.tendsto_ht.eventually_le_const l, Nat.hyperfilter_le_atTop (tendsto_one_div_add_atTop_nhds_zero_nat.eventually_le_const p)] with n m l p
-    exact ⟨Z n, K.has_mono (k n) (t n).2 m, (d n).le.trans (min_le_of_left_le p), by grw [e n, min_le_right, add_div, l, div_self_le_one]⟩
-  refine (eventually_countable_forall.2 key).mono fun t h Y m b => ?_
-  obtain ⟨⟨a, l⟩, X, x⟩ := And.intro (exists_nat_gt (ht Y)) (Ω.exists_to Y)
-  refine t.exists_eq Λ (a := a) x fun ε p => ?_
-  obtain ⟨_, ⟨⟨Z, rfl⟩, l⟩, d⟩ := Metric.mem_closure_iff.1 (h a ⟨m, b, l⟩) ε p
-  obtain ⟨Z, s, e⟩ := exists_sat_eq (t.chart Λ Ω K) Z
-  obtain ⟨X', b⟩ := Λ.exists_best s
-  have b := e ▸ (t.converges Λ Ω K).best (fun _ => keeps_word ..) b
-  filter_upwards [b.tendsto_ht.eventually_le_const l, (x.tendsto_dist b.lim).eventually_le_const d] with n l d
-  exact ⟨_, ⟨_, _, rfl⟩, (dist_comm ..).trans_le d, l⟩
-
-theorem long_closure {s : Set (L'.Sub κ)} (h : TopologicalSpace.IsSeparable s) : ∀ᶠ t : Words C in long, s ⊆ closure (.range (t.chart Λ Ω K ·)) :=
-  long_separable h (fun _ => isClosed_closure) fun Y _ =>
-    let ⟨X, b, l⟩ := mem_closure_iff_seq_limit.1 (Degrees.dense Y)
-    (eventually_long_chart_surjOn Λ (Set.countable_range X).isSeparable).mono fun _ h => mem_closure_of_tendsto l (.of_forall fun n => h _ ⟨n, rfl⟩ (b n))
 
 end GaussianFoundations.Cat.Frames

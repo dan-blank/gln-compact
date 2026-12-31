@@ -57,8 +57,6 @@ def cls : Class L where
     rw [← comap_sup_pow i]
     exact (excess_comap_le₄ ..).trans (by nlinarith)
 
-theorem cls_apply {X : L.Sub ι} : J.cls X ↔ ∀ ε > 0, ∀ᶠ K in 𝒦, HasSections K ε X := .rfl
-
 theorem neutral_le : Neutral ≤ J.cls := fun ι _ X n ε e => J.rk_lt.mono fun K lt =>
   ⟨X, n, by linarith, by rw [excess_eq_zero₂.2 le_sup_left]; exact mul_nonneg e.le (sub_pos.2 lt).le⟩
 

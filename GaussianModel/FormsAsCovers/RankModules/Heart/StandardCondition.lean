@@ -61,30 +61,4 @@ variable [Module ℝ G] (A : Ample 𝔸) {g : G}
       exact ⟨nil_tw.1 (nil_congr (shiftShiftNeg _ (1 : ℤ)) ((c i).shift (-1) (nil_of_scalar (e i) u))),
         fun j h => nil_tw.1 ((c j).ext₂ t.isExt.inv ((c j).shift _ (nil_tw.2 h)) (nil_tw.2 h))⟩
 
-theorem exists_fits [NeZero r] (s : Scale r) {n : ℕ} (l : r ≤ n) (l' : n + r < s.v) : ∃ β steps, ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R]
-    (σ : Stability (𝔸.Mod R)), Standard s σ → (perfect R A (nsmul_mem A.mem n)).Fits σ β steps := by
-  obtain ⟨-, -, β, ⟨p, b⟩, strict⟩ : ∃ a ≥ (0 : ℝ), ∃ β ∈ Ioc (0 : ℝ) (1 / 2), ∀ (R : Type) [Ring R] [BigLength R] (σ : Stability (𝔸.Mod R)),
-      Standard s σ → Strict σ (fun E => Shear.rank σ ((tw 𝔸 R (n • 𝔸.h)).obj E)) β :=
-    let ⟨a, o, β, m, h⟩ := exists_strict 𝔸 s l l'; ⟨a, o, β, m, fun R _ _ σ k => (h R σ k).2⟩
-  have := s.one_le_C
-  have one : 1 ≤ n := (NeZero.pos r).trans_le l
-  let K : ℝ := s.C * (2 * n) ^ Tests.Mods.twistCostConstant r * s.C
-  have k : 0 < K := by positivity
-  choose! steps pos slow using fun w p => exists_steps (w := w) r K p
-  refine ⟨min β K⁻¹, steps, fun R _ _ _ σ h => ?_⟩
-  have := s.le; have := pi_gt_three
-  have down {m : ℕ} (b : m ≤ s.v) : σ.Raises σ.toSlicing (tw 𝔸 R (-(m • 𝔸.h))).obj s.ε :=
-    (show (-m : ℤ) • 𝔸.h = -(m • 𝔸.h) by simp) ▸ (h.turns_twist (n := -m) (by simpa)).1
-  have positive : (perfect R A (nsmul_mem A.mem n)).Positive σ := fun a _ _ p =>
-    A.below (Raises.mono (one_nsmul 𝔸.h ▸ down (m := 1) (by omega) : σ.Raises _ (tw 𝔸 R (-𝔸.h)).obj s.ε)) (A.nef.smul_mem p (nsmul_mem A.mem n))
-  have mild : σ.Raises σ.toSlicing (tw 𝔸 R ((-1 : ℝ) • n • 𝔸.h)).obj 1 := by rw [neg_one_smul]; exact (down (by omega)).mono
-  have mass (a : ℝ) (m : a ∈ Icc 0 1) E : σ.mass ((tw 𝔸 R (a • n • 𝔸.h)).obj E) ≤ K * σ.mass E := by
-    have nef := nsmul_mem A.mem n
-    grw [h.mass_le, Tests.Mods.norm_tw_le A one (add_mem nef (A.nef.smul_mem m.1 nef))
-      (by simpa only [sub_smul, one_smul] using A.nef.smul_mem (sub_nonneg.2 m.2) nef) (.refl _), h.norm_le E]
-    exact le_of_eq (by ring)
-  exact ⟨positive, ⟨by positivity, min_le_of_left_le b⟩, mild, fun p => ⟨pos _ p, slow _ p _ positive mild mass⟩,
-    fun m E => (mul_le_mul_of_nonneg_right (min_le_right ..) (σ.mass_nonneg _)).trans ((inv_mul_le_iff₀ k).2 (mass _ m E)),
-    by simpa only [perfect_T, one_smul] using ((strict R σ h).steep b).mono (min_le_left β K⁻¹)⟩
-
 end FormsAsCovers.Labels

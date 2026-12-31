@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.WeakModuleSubquotients
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Rounding.RayToBall
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Splitting.SubquotientRounding
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Splitting.NearlyRegularInterior
+import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.DirectSumPolynomials
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.GradedModule
 
 set_option backward.isDefEq.respectTransparency false

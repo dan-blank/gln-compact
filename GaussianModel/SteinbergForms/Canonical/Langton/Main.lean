@@ -70,8 +70,6 @@ def value (F : Cx 𝔅) (x : Fin 2 → ℝ) : ℝ := Y.number (Y.L.twist 0 x) (Y
 
 abbrev image (h : F ⟶ G) := Abelian.image ((Y.M (Y.L.twist 0 (c.d 0))).map (Y.emb.map h))
 
-theorem image_ranks (h : F ⟶ G) : (Y.image h).ranks = Y.ranks Y.L (Y.emb.map h) := by rw [Y.ranks_image _ _ _ _ (Abelian.image.fac _), map_zero, twist_zero]
-
 theorem number_tensor (L F Z) : Y.number L (F ⊠ Z) = Y.number (L.tensor Z) F := congrArg _ (funext fun m => by rw [ranks, ← tensor_id, Theory.right_comm]; rfl)
 
 theorem value_cell (t x) : Y.value (F ⊠ cell 𝔅 t) x = Y.value F (x + t) := by

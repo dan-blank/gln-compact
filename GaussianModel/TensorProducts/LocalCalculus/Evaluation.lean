@@ -8,16 +8,6 @@ open Grand.Limit Finset
 variable {I P : Type} {n : I → ℕ} [Fintype I] [Setting I n P] {ι κ J : Type} {R : ι → ℝ} {𝒯 𝒮 : Theory R P} {X Y : ι → Loc P} {A B V V' W W' ϑ : ι → P → ℝ}
   {e y : ι → Cls P} {G S : ι → Set P}
 
-theorem Supp.err (h : Supp R B y) (z : NegligibleOn R G B) : Err R G B y := by
-  induction h with
-  | negl h => exact .negl h
-  | @cl _ R _ _ a u =>
-    obtain ⟨Q, δ, b, d, l⟩ := id u
-    exact .idle a u (Theory.Below.idle (𝒯 := (⟨G, 0, 0⟩ : Theory R P)) ⟨Q, δ, b, d, fun i p _ => l i p⟩ z)
-  | add _ _ a b => exact (a z).add (b z)
-  | mul _ b a => exact (a z).mul b
-  | sum_finset b _ a => exact .sum_finset b (a (z.comp _))
-
 theorem Err.mul_supp (h : Err R G A e) (k : Supp R B y) : Err R G B fun i => e i * y i :=
   (h.inter k).mono ⟨1, 0, .const _, .zero, fun i p => by simp [abs_of_nonneg (le_min (abs_nonneg (A i p)) (abs_nonneg (B i p)))]⟩
 

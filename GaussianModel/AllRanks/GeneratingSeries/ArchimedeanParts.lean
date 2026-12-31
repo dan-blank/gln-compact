@@ -27,8 +27,6 @@ def Z (Ψ : Test (Fin n × Fin (k + 1)) ℂ) : Class P := cls (z : P → ℝ) * 
 theorem supports : U.Supports (K.D U) := (K.parts dvd_rfl U).whole
 theorem lin_T (a) : Lin M (K.T U a) := (K.multi U a).lin
 theorem lin_V : Lin M (K.V U) := (K.lin_T U 0).sub ((lin_cls_label_mul (K.supports U)).mul_right _)
-theorem lin_Z : Lin M (K.Z U) := ((lin_cls_label_mul (K.supports U)).mul_right _).mul_left _
-
 theorem T_prod {φ : Fin (k + 1) → Test (Fin n) ℝ} (l : ∀ i, (φ i).level ∣ M) (a) : K.T U a (prodTest φ) = K.poly U a φ := (K.multi U a).extension_prod l
 
 theorem V_prod {φ : Fin (k + 1) → Test (Fin n) ℝ} (l : ∀ i, (φ i).level ∣ M) :

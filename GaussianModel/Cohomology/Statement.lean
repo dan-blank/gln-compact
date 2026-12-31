@@ -211,28 +211,9 @@ structure Motive where
   X : Variety k
   e : A (X ⊠ X) R
 
-variable (R X) in
-abbrev motive : Motive k R := ⟨X, push (Y := X) (Sum.elim id id) (Pres.line 0 ![]).cls⟩
-
 abbrev Motive.tensor (M N : Motive k R) : Motive k R := ⟨M.X ⊠ N.X, mul (pull (Sum.map .inl .inl) M.e) (pull (Sum.map .inr .inr) N.e)⟩
 
-def Motive.IsSum (M : Motive k R) {n : ℕ} (N : Fin n → Motive k R) : Prop :=
-  ∃ (f : ∀ i, A ((N i).X ⊠ M.X) R) (g : ∀ i, A (M.X ⊠ (N i).X) R),
-    (∀ i, comp (f i) (g i) = (N i).e) ∧ (∀ i j, i ≠ j → comp (f i) (g j) = 0) ∧ ∑ i, comp (g i) (f i) = M.e
-
 abbrev curve (W : WeierstrassCurve k) : Variety k := .of (.span {W.toProjective.polynomial})
-
-variable (R) in
-abbrev 𝔥 (W : WeierstrassCurve k) : Motive k R :=
-  let o : A (curve W) R := (Pres.line 0 ![.X ((), 0), .X ((), 2)]).cls
-  ⟨curve W, (motive R (curve W)).e - pull Sum.inl o - pull Sum.inr o⟩
-
-def MotivesAreFinite : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (W : WeierstrassCurve k) [W.IsElliptic],
-  Hard R → Closed k R →
-    (∀ X : Variety k, X.Smooth → ∃ (n : ℕ) (N : Fin n → _), (∀ i, N i = motive R (.point k) ∨ N i = 𝔥 R W) ∧ (motive R X).IsSum N) ∧
-    (∃ j : ℍ →ₗ[ℝ] A (curve W ⊠ curve W) R, Injective j ∧ j 1 = (𝔥 R W).e ∧ (∀ p q, j (p * q) = comp (j q) (j p)) ∧
-      ∀ x, comp (j 1) (comp x (j 1)) ∈ Set.range j) ∧
-    ((𝔥 R W).tensor (𝔥 R W)).IsSum fun _ : Fin 4 => motive R (.point k)
 
 def Rigidity : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (X : Variety k), Hard R → Closed k R → X.Smooth →
   FiniteDimensional ℝ (A X R) ∧ ∀ (L : Type) [RealField L] [Algebra k L] (φ : R →ₐ[k] L), IsExtension φ → Bijective (extend (X := X) φ)
@@ -240,10 +221,6 @@ def Rigidity : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Al
 def Descent : Prop := ∀ (k R L : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] [RealField L] [Algebra k L] (φ : R →ₐ[k] L)
   (Γ : Galois φ) (X : Variety k), Hard R → X.Smooth → Injective (extend (X := X) φ) ∧
     ∀ x : A X L, Continuous (fun g => extend (Γ.act g) x) ∧ (x ∈ Set.range (extend φ) ↔ ∀ g, extend (Γ.act g) x = x)
-
-def HodgeRiemann : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (X : Variety k) (d n : ℕ) (x : A X R),
-  Hard R → X.Smooth → X.IsPureDimensional d → (ω ^ (n + 1)) x = 0 →
-    (Odd (d - n : ℤ) → dot x ((ω ^ n) x) = 0) ∧ ∀ m : ℤ, d - n = 2 * m → 0 ≤ (-1) ^ m * dot x ((ω ^ n) x)
 
 def Rules : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (X : Variety k), Hard R → X.Smooth →
   (∀ S : Set ℝ, S.Infinite → Dense {x : A X R | ∃ M N : Pres X R, M.IsBundle ∧ N.IsBundle ∧ M.HasCoefficientsSupportedOn S ∧ N.HasCoefficientsSupportedOn S ∧ x = M.cls - N.cls}) ∧
@@ -255,10 +232,6 @@ def Rules : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algeb
     ∀ (L : Type) [RealField L] [Algebra k L] (φ : R →ₐ[k] L) (M : Pres X R), IsExtension φ → M.IsBundle →
       (M.map φ f).IsBundle ∧ change φ f M.cls = (M.map φ f).cls) ∧
   ∀ x : A X R, (∀ y, dot x y = 0) → x = 0
-
-def FieldsExist : Prop := ∀ (k : Type) [Field k], (∃ (R : Type) (_ : RealField R) (_ : Algebra k R), Hard R) ∧
-  ∀ (R : Type) [RealField R] [Algebra k R], Hard R →
-    ∃ (L : Type) (_ : RealField L) (_ : Algebra k L) (φ : R →ₐ[k] L), Nonempty (Galois φ) ∧ Closed k L ∧ Hard L
 
 def Examples : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R], Hard R →
   (∀ X Y : Variety k, X.Smooth → Y.Smooth → (X ⊠ Y).Smooth) ∧

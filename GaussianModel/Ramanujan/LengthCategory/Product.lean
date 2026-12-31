@@ -153,12 +153,5 @@ def rescale : LenCat K :=
 def toRescale : LenFunctor K C (C.rescale w hw) w :=
   ⟨𝟭 C, ⟨rfl⟩, ⟨fun _ _ => rfl⟩, (LenFunctor.id K C).leftExact, (LenFunctor.id K C).rightExact, ⟨fun _ => rfl⟩⟩
 
-def fromRescale : LenFunctor K (C.rescale w hw) C w⁻¹ :=
-  ⟨𝟭 C, ⟨rfl⟩, ⟨fun _ _ => rfl⟩, (LenFunctor.id K C).leftExact, (LenFunctor.id K C).rightExact,
-    ⟨fun _ => (inv_mul_cancel_left₀ hw.ne' _).symm⟩⟩
-
-theorem toRescale_comp : (C.toRescale w hw).toFunctor ⋙ (C.fromRescale w hw).toFunctor = 𝟭 C := rfl
-theorem fromRescale_comp : (C.fromRescale w hw).toFunctor ⋙ (C.toRescale w hw).toFunctor = 𝟭 _ := rfl
-
 end LenCat
 end RamanujanBound

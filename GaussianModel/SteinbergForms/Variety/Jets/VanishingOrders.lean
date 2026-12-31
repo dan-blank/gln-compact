@@ -60,9 +60,6 @@ structure Vanishes (E : Cell G) (Y A : Ω.Sub ι) : Prop where
   field : v.field A
   eventually : ∀ᶠ T in v.fresh, v.VanishesIn T E Y A
 
-theorem vanishes_zero (a : v.field A) : v.Vanishes 0 Y A :=
-  ⟨a, .of_forall fun T _ _ _ l => inf_le_right.trans ((Lin.Sub.pow_mono (T.K_anti _ (Cell.sub_eq_zero.1 (le_zero.1 l)))).trans (v.K_le_jets ..))⟩
-
 theorem vanishes_of_le (c : v.const Y) (a : v.field A) (l : Y ≤ A) : v.Vanishes E Y A := by
   refine ⟨a, ?_⟩
   filter_upwards [v.fresh_mem, v.fresh_off Y, v.fresh_dom a] with T m y a C D e _

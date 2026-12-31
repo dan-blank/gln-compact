@@ -62,38 +62,4 @@ omit [Complete Ω'] in
 theorem hasPackings_range (σ : PartialFieldEmb K Ω') (h : K.HasPackings) : σ.range.HasPackings :=
   ((SubField.HasPackings.of_image K.incl (k := ⊤) (h.mono K.range_incl.ge)).image σ.toSitedFieldEmbedding).mono fun _ _ _ ⟨X, _, e⟩ => ⟨_, K.incl_mem X, e⟩
 
-theorem exists_equiv {G G' : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [Group G']
-    [TopologicalSpace G'] [IsTopologicalGroup G'] [CompactSpace G'] [T2Space G'] (τ : PartialFieldEmb K Ω') (e : τ.range = K') (r : K.Rich) (r' : K'.Rich)
-    (cl : IsClosure K N) (cl' : IsClosure K' N') (E : GalExt K N G) (E' : GalExt K' N' G') :
-    ∃ (ρ : PartialFieldEmb N Ω') (f : G ≃ₜ* G'), (∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, K X → ρ X = τ X) ∧ ρ.range = N' ∧
-      ∀ g (ι : Type) [Finite ι] (X : Ω.Sub ι), N X → E' (f g) (ρ X) = ρ (E g X) := by
-  subst e
-  obtain ⟨ρ, into, ext⟩ := cl'.embeds cl.1 r τ le_rfl
-  obtain ⟨ρ', into', ext'⟩ := cl.embeds cl'.1 r' (inverse τ) (by rintro _ _ _ ⟨_, ⟨X, m, rfl⟩, rfl⟩; rwa [inverse_apply τ m])
-  have onto := cl.1.le_range ρ ρ' (by rintro _ _ _ ⟨X, m, rfl⟩; exact (into m).2) into' fun _ _ X m => by rw [ext m, ext' ⟨X, m, rfl⟩, inverse_apply τ m]
-  let R g g' := ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), N X → E' g' (ρ X) = ρ (E g X)
-  have ex g : ∃ g', R g g' := by
-    obtain ⟨i, h⟩ := exists_factor ((SitedFieldEmbedding.id Ω').toPartialFieldEmb N') ρ (by rintro _ _ _ ⟨X, m, rfl⟩; exact onto m)
-    have inv {ι : Type} [Finite ι] {X : Ω.Sub ι} (m : N X) : i (ρ X) = X := (ρ.eq_iff (h (into m).2).1 m).1 (h (into m).2).2
-    refine (E'.conjugate ((SitedFieldEmbedding.id Ω').toPartialFieldEmb _) ((ρ.comp (E g) fun _ _ _ => E.mem g).comp i fun _ _ _ m => (h m).1) ?_).imp
-      fun g' h ι _ X m => by simpa [inv m] using (h (into m).2).symm
-    rintro ι _ _ ⟨X, m, rfl⟩
-    simp [← ext m, inv (E.le m), (E.fixed_iff.1 m).2]
-  have unique {g a b} (h : R g a) (h' : R g b) : a = b := mul_inv_eq_one.1 <| E'.faithful _ fun ι _ Y y => by
-    obtain ⟨X, m, rfl⟩ := onto y
-    rw [E'.mul_apply _ _ y, h ι X m, ← h' ι X m, ← E'.mul_apply _ _ y, mul_inv_cancel, E'.one_apply y]
-  choose f hf using ex
-  let F : G →* G' := .mk' f fun a b => unique (hf _) fun ι _ X m => by
-    rw [E'.mul_apply _ _ (into m).2, hf a ι X m, hf b ι _ (E.mem a m), E.mul_apply _ _ m]
-  have bij : Function.Bijective F := by
-    refine ⟨(injective_iff_map_eq_one F).2 fun g (e : f g = 1) => E.faithful g fun ι _ X m => (ρ.eq_iff (E.mem g m) m).1 ?_, fun g' => ?_⟩
-    · rw [← hf g ι X m, e, E'.one_apply (into m).2]
-    refine (E.conjugate ρ ((E' g').comp ρ fun _ _ _ m => (into m).2) fun ι _ X m => ?_).imp fun g h => unique (hf g) fun _ _ _ m => h m
-    exact (E'.fixed_iff.1 ⟨X, m, (ext m).symm⟩).2 g'
-  have cont : Continuous f := continuous_of_isClosed_graph <| isClosed_of_closure_subset fun x h => unique (hf _) fun ι _ X m =>
-    (isClosed_eq (E'.continuous (into m).2).snd' (ρ.continuous (E.mem · m) (E.continuous m)).fst').closure_subset_iff.2
-      (by rintro ⟨g, _⟩ ⟨⟩; exact hf g ι X m) h
-  exact ⟨ρ, ⟨.ofBijective F bij, cont, (cont.homeoOfEquivCompactToT2 (f := .ofBijective F bij)).symm.continuous⟩, fun _ _ _ m => ext m,
-    onto.antisymm' (by rintro _ _ _ ⟨X, m, rfl⟩; exact (into m).2), hf⟩
-
 end GaussianFoundations.Moduli.SpecZ

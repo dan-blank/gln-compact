@@ -70,9 +70,6 @@ theorem krull (s : ι → X.Form) (h : x ≤ z) (hs : ∀ i, (s i).val ∈ z.ide
     obtain ⟨w, c, d, m', l'⟩ := krull_one (s i) b (hs i)
     exact ⟨w, a.trans c, d, (Finset.forall_mem_cons ..).2 ⟨m', fun j h => c (m j h)⟩, by rw [Finset.card_cons]; omega⟩
 
-theorem ringKrullDim_quot (x : X.Point) : ringKrullDim (X.A ⧸ x.ideal) = (x.dim + Module.finrank ℤ X.G : ℕ) := by
-  rw [Dim.ringKrullDim_quotient_eq_transcendenceDegree k, x.coheight_eq_dim_and_transcendenceDegree_eq.2]
-
 theorem trdeg_residueField (x : X.Point) : Algebra.trdeg k x.ideal.ResidueField = (x.dim + Module.finrank ℤ X.G : ℕ) := by
   rw [Dim.trdeg_residueField, Dim.trdeg_eq, x.coheight_eq_dim_and_transcendenceDegree_eq.2]
 

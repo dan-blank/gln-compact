@@ -102,37 +102,4 @@ theorem exists_mild (K0 : 0 < K) : ∃ C > 0, ∀ {Y : X.Over} {c h k u v g}, Ar
 
 variable [NeZero d]
 
-set_option maxHeartbeats 800000 in
-theorem HasNorm.compare {𝒯} (norm : HasNorm X 𝒯 U ∅ b a) (a0 : 0 < a) (nb : IsConvex b.1) (r0 : 0 < r) (K0 : 0 < K) {κ μ ε : ℝ} (κ0 : 0 < κ) (μ0 : 0 ≤ μ) (lim : Tendsto ω (𝓝[>] 0) (𝓝 0))
-    (η0 : 0 ≤ η) (ε0 : 0 < ε) : ∀ᶠ N : ℝ in atTop, ∀ {Y : X.Over} {c h k u v l o} {Q : Y.Cx H} {w} {A B : ℕ}, AreLegs Y K c h k u v → IsConvex (h - r • (polar H + N • b)).1 → IsConvex (h.1 - U) →
-      0 < w → IsThick Q → Products.Rough.IsTame k κ (μ * w) Q → N ≤ A → N ≤ B → h + A • u + B • v = l → l ≠ 0 → Dom (Y.all.rich H) (K • l) o →
-      ∀ {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {E : (Y.all.axes H).Mod R} {V W}, (∀ θ ∈ Ioc 0 1, gaugeOf l θ E ≤ ω θ * (A * B * w)) →
-        Reads l V E (η * (A * B * w)) → Reads l W ((tw _ _ (c + o)).obj Q) (η * (A * B * w)) → SameRanks l V W →
-          ∀ τ ∈ 𝒯 l, |τ E.obj.chi - τ (Products.Rough.shift (c + o) Q.obj.chi)| ≤ (a * Generic.Scale.slack d * η + ε) * (A * B * w) := by
-  obtain ⟨C, C0, mild⟩ := exists_mild X H K0
-  have cK := cost_twist_constant_pos d K
-  have slow : Tendsto (fun θ : ℝ => cost d K * C * μ * ((θ * K) ^ κ + 2 * θ)) (𝓝[>] 0) (𝓝 0) :=
-    have := Real.continuous_rpow_const κ0.le; (Continuous.tendsto' (by fun_prop) 0 0 (by simp [κ0.ne'])).mono_left nhdsWithin_le_nhds
-  filter_upwards [eventually_gt_atTop 0, norm.pair a0 nb r0 lim η0 ε0 slow (2 * (cost d K * C * μ)) ⌈2 * K⌉₊] with N N0 pair Y c h k u v l o Q w A B legs rest has w0 thick tame lA lB eq ne far
-  have A0 := N0.trans_le lA; have B0 := N0.trans_le lB
-  have ng := nef_round (Y := Y) nb r0 N0.le
-  have step : l - h ∈ (Y.all.rich H).nef := mem_of_eq_of_mem (by rw [← eq]; abel) (add_mem (nsmul_mem legs.1.1 A) (nsmul_mem legs.2.1 B))
-  obtain ⟨sz, mild⟩ := eq ▸ mild legs ng rest Q (A := A) (B := B) (mod_cast A0) (mod_cast B0)
-  generalize r • (polar H + N • b) = g at *
-  replace rest : l - g ∈ (Y.all.rich H).nef := sub_add_sub_cancel l h g ▸ add_mem step (by exact rest)
-  have nef := sub_add_cancel l g ▸ add_mem rest ng
-  have e : (tw _ _ o).obj ((tw _ _ c).obj Q) ≅ (tw _ _ (c + o)).obj Q := twAdd (by abel) Q
-  have bounded : size k Q ≤ μ * w := by simpa using (le_add_of_nonneg_left (thin_nonneg ..)).trans (tame 1 (by simp))
-  rw [← show _ = Products.Rough.shift (c + o) Q.obj.chi from funext (Frame.chi_shift Q (c + o))]
-  refine @pair Y l _ _ (by positivity) ne (sub_add_sub_cancel l.1 h.1 U ▸ Divisors.add_mem (u := (l - h).1) step has) rest (thick_iff.2 ((thick.twist (c + o)).tendsto nef)) ?_ fun n big => ?_
-  · grw [← (isSize_size l).iso e, size_tw nef far, sz, bounded, ← sub_nonneg]; ring_nf; positivity
-  replace big := Nat.ceil_le.1 big
-  have n0 : (0 : ℝ) < n := by linarith only [big, K0]
-  obtain ⟨z, inj, mem, le⟩ := mild n big
-  refine ⟨z, inj, mem, ?_⟩
-  grw [← (isSize_thin ..).iso e, ← (isSize_loss ..).iso e, thin_tw nef far, loss_tw nef far, ← mul_add, le,
-    show thinOf k ((n : ℝ)⁻¹ * K) Q ≤ _ from (le_add_of_nonneg_right (mul_nonneg (by positivity) (size_nonneg ..))).trans
-      (tame _ ⟨by positivity, inv_mul_le_one_of_le₀ (by linarith only [big, K0]) n.cast_nonneg⟩), bounded, inv_anti₀ N0 lA, inv_anti₀ N0 lB]
-  linarith only
-
 end FormsAsCovers.Summit.Strong

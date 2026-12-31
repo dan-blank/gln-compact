@@ -17,7 +17,6 @@ theorem dim_congr (e : M ≃ₗ[R] N) : dim R M = dim R N := (dim_le_of_injectiv
   dim_def.trans (iSup_eq_zero.2 fun _ => cost_dimIncrements_eq_zero fun _ _ => Subsingleton.elim ..)
 
 theorem dim_submodule_le (A : Submodule R M) : dim R A ≤ dim R M := dim_le_of_injective _ A.injective_subtype
-theorem dim_quotient_le (A : Submodule R M) : dim R (M ⧸ A) ≤ dim R M := dim_le_of_surjective _ A.mkQ_surjective
 @[simp] theorem dim_top : dim R (⊤ : Submodule R M) = dim R M := dim_congr topEquiv
 theorem dim_mono {A B : Submodule R M} (h : A ≤ B) : dim R A ≤ dim R B := dim_le_of_injective _ (inclusion_injective h)
 
@@ -33,14 +32,9 @@ theorem dim_map_add (f : M →ₗ[R] N) (A : Submodule R M) : dim R (A.map f) + 
 theorem dim_map_le (f : M →ₗ[R] N) (A : Submodule R M) : dim R (A.map f) ≤ dim R A := le_self_add.trans (dim_map_add f A).le
 theorem dim_range_le (f : M →ₗ[R] N) : dim R f.range ≤ dim R M := dim_le_of_surjective _ f.surjective_rangeRestrict
 
-theorem dim_le_of_exact {f : M →ₗ[R] N} {g : N →ₗ[R] P} (h : g.ker ≤ f.range) : dim R N ≤ dim R M + dim R P := by
-  rw [← dim_range_add_ker g, add_comm]; exact add_le_add ((dim_mono h).trans (dim_range_le f)) (dim_submodule_le _)
-
 theorem dim_sup_add_inf (A B : Submodule R M) : dim R ↥(A ⊔ B) + dim R ↥(A ⊓ B) = dim R A + dim R B := by
   rw [← dim_map_add B.mkQ (A ⊔ B), ← dim_map_add B.mkQ A, ker_mkQ, Submodule.map_sup, mkQ_map_self, sup_bot_eq,
     inf_of_le_right (le_sup_right : B ≤ A ⊔ B), add_right_comm]
-
-theorem dim_sup_le (A B : Submodule R M) : dim R ↥(A ⊔ B) ≤ dim R A + dim R B := le_self_add.trans (dim_sup_add_inf A B).le
 
 @[simp] theorem dim_prod : dim R (M × N) = dim R M + dim R N := dim_of_exact Exact.inl_snd LinearMap.inl_injective LinearMap.snd_surjective
 
@@ -54,14 +48,6 @@ theorem dim_sup_le (A B : Submodule R M) : dim R ↥(A ⊔ B) ≤ dim R A + dim 
 
 theorem dim_eq_iSup_fg (A : Submodule R M) : dim R A = ⨆ (B : Submodule R M) (_ : B.FG) (_ : B ≤ A), dim R B :=
   le_antisymm (dim_le_iff.2 fun l h => le_iSup₂_of_le _ (fg_listSpan₂ l) (le_iSup_of_le h (dim_listSpan_eq_totalDimensionIncrement l).ge)) (iSup₂_le fun _ _ => iSup_le dim_mono)
-
-theorem dim_iSup {A : ι → Submodule R M} (h : Directed (· ≤ ·) A) : dim R ↥(⨆ i, A i) = ⨆ i, dim R (A i) := by
-  cases isEmpty_or_nonempty ι
-  · rw [iSup_of_empty A]; simp
-  refine le_antisymm (dim_le_iff.2 fun l s => ?_) (iSup_le fun i => dim_mono (le_iSup A i))
-  obtain ⟨_, ⟨i, rfl⟩, le⟩ := (isCompactElement_iff_le_of_directed_sSup_le _).1 ((fg_iff_compact _).1 (fg_listSpan₂ (R := R) l))
-    _ (Set.range_nonempty A) h.directedOn_range s
-  exact le_iSup_of_le i ((dim_listSpan_eq_totalDimensionIncrement l).ge.trans (dim_mono le))
 
 theorem dim_span_singleton (a : R) : dim R (R ∙ a) = .ofReal (rk a) := by
   obtain ⟨b, h⟩ := RankRing.regular a
@@ -109,19 +95,6 @@ theorem dim_of_basis (b : Basis ι R M) : dim R M = ENat.card ι * dim R R := by
   have := b.linearIndependent.comp _ (Fin.valEmbedding (n := n).trans (Infinite.natEmbedding ι)).injective
   simpa using dim_le_of_injective _ this.fintypeLinearCombination_injective
 
-theorem eq_of_le_of_dim_le [Coherent R M] {A B : Submodule R M} (a : A.FG) (l : A ≤ B) (h : dim R B ≤ dim R A) : A = B := by
-  have := Module.Finite.of_fg a
-  have := Coherent.quotient a
-  rw [← dim_map_add A.mkQ B, ker_mkQ, inf_of_le_right l] at h
-  have := (ENNReal.add_le_add_iff_right dim_ne_top).1 (h.trans (zero_add _).ge)
-  rw [nonpos_iff_eq_zero, dim_eq_zero_iff, subsingleton_iff_eq_bot, ← LinearMap.le_ker_iff_map, ker_mkQ] at this
-  exact l.antisymm this
-
-theorem injective_of_dim_le [FinitePresentation R M] (f : M →ₗ[R] N) (h : dim R M ≤ dim R f.range) : Injective f := by
-  rw [← dim_range_add_ker f] at h
-  have := (ENNReal.add_le_add_iff_left dim_ne_top).1 (h.trans (add_zero _).ge)
-  rwa [nonpos_iff_eq_zero, dim_eq_zero_iff, subsingleton_iff_eq_bot, LinearMap.ker_eq_bot] at this
-
 theorem isRank_range {A : Type*} [Ring A] [FinitePresentation R M] (ρ : A → M →ₗ[R] M) (add : ∀ a b x, ρ (a + b) x = ρ a x + ρ b x)
     (mul : ∀ a b x, ρ b (ρ a x) = ρ (a * b) x) (i : ∀ a, ρ a = 0 → a = 0) : IsRank fun a => (dim R (ρ a).range).toReal where
   pos n := toReal_pos (fun h => n (i _ (by rwa [dim_eq_zero_iff, subsingleton_iff_eq_bot, LinearMap.range_eq_bot] at h))) dim_ne_top
@@ -140,16 +113,6 @@ theorem isRank_range {A : Type*} [Ring A] [FinitePresentation R M] (ρ : A → M
 noncomputable def mrank (w : Matrix ι κ R) : ℝ := (dim R (span R (.range w.row))).toReal
 
 theorem mrank_eq [Fintype ι] (w : Matrix ι κ R) : mrank w = (dim R w.vecMulLinear.range).toReal := by rw [range_vecMulLinear, mrank]
-
-theorem mrank_mul_le_left {μ : Type*} [Finite ι] [Fintype κ] (v : Matrix ι κ R) (w : Matrix κ μ R) : mrank (v * w) ≤ mrank v := by
-  have := Fintype.ofFinite ι
-  rw [mrank_eq, mrank_eq]
-  exact toReal_mono dim_ne_top <|
-    (dim_map_le w.vecMulLinear _).trans' (dim_mono fun _ ⟨x, e⟩ => ⟨_, ⟨x, rfl⟩, (Matrix.vecMul_vecMul ..).trans e⟩)
-
-theorem mrank_mul_le_right {μ : Type*} [Fintype κ] (v : Matrix ι κ R) (w : Matrix κ μ R) : mrank (v * w) ≤ mrank w := by
-  rw [mrank_eq w]
-  exact toReal_mono dim_ne_top (dim_mono (span_le.2 fun _ ⟨i, e⟩ => ⟨v i, e⟩))
 
 noncomputable instance [Fintype ι] [DecidableEq ι] : RankRing (Matrix ι ι R) where
   rk := mrank

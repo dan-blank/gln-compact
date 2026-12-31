@@ -31,9 +31,6 @@ theorem size_direct (h) : Transport.size h ((direct f k).obj E) = Transport.size
 def directModel {K} (i : E.obj ≅ (𝔸.Q R).obj K) : ((direct f k).obj E).obj ≅ (𝔸'.Q R).obj ((((pulledHom f k).res R).mapHomologicalComplex _).obj K) :=
   ((pulledHom f k).model R).on ((Same.model (pulledAxes f k)).on i)
 
-def directOf {M} (i : E.obj ≅ (𝔸.of R).obj M) : ((direct f k).obj E).obj ≅ (𝔸'.of R).obj (M.restrict f.deg f.ring f.mem) :=
-  ((pulledHom f k).push R).mapIso ((Same.model (pulledAxes f k)).on i) ≪≫ ((pulledHom f k).pushOf R).app M
-
 open Language.Thick (coh) in
 theorem coh_direct (j) : Nonempty (coh j ((direct f k).obj E) ≅ (coh j E).restrict f.deg f.ring f.mem) := by
   obtain ⟨K, i, u, v⟩ := Same.exists_model (pulledAxes f k) E.obj
@@ -49,9 +46,6 @@ theorem coh_direct (j) : Nonempty (coh j ((direct f k).obj E) ≅ (coh j E).rest
   first
   | exact (CommSq.vert_comp ⟨e₁.hom.comm a b x⟩ (.vert_comp ⟨c⟩ ⟨e₃.hom.comm ..⟩)).w
   | exact (CommSq.horiz_comp ⟨(e₁.hom.comm a b x).symm⟩ (.horiz_comp ⟨c.symm⟩ ⟨(e₃.hom.comm ..).symm⟩)).w
-
-theorem twist_direct [Module ℝ G'] (g) : (ob ((direct f k).obj E)).twist g = ob ((direct f k).obj ((Mods.tw (f.deg g)).obj E)) :=
-  (Period.Local.twist_image g).trans (ob_eq_ob_iff_nonempty_iso.2 ⟨(Period.Local.image _).mapIso (switchTw ..)⟩)
 
 variable {E} {y : Form 𝒜'} {z : Form 𝒜} (deg : f.deg y.g = z.g) (ring : f.ring y.x = z.x)
 include deg ring

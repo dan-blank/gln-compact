@@ -104,23 +104,6 @@ instance : CountableInterFilter (polarisations Q) := inferInstanceAs (CountableI
 
 theorem eventually_deg (c : IsConvex u) : ∀ᶠ L in polarisations Q, u ∈ Deg L := CountableGenerateSets.basic ⟨u, c, rfl⟩
 
-theorem exists_tiny {Φ : _ → Prop} (h : ∀ᶠ L in polarisations Q, Φ L) {η : ℝ} (pos : 0 < η) :
-    ∃ H₀ : Q → ℝ, IsConvex H₀ ∧ H₀ ∈ Set.Icc 0 (η • majorant) ∧ ∀ L : (convex Q).Convex, ∀ c > (0 : ℝ), IsConvex (L.1 - c • H₀) → Φ L := by
-  obtain ⟨S, sub, count, k⟩ := mem_countableGenerate_iff.1 h
-  choose! u cu e using sub
-  obtain ⟨U, cU, dom⟩ := Tests.exists_dominates (count.image u) (Set.forall_mem_image.2 cu)
-  obtain ⟨M, le⟩ := Divisors.exists_le cU
-  obtain ⟨t, pt, small⟩ := exists_pos_mul_lt pos (2 * |M|)
-  have more : IsConvex (|M| • majorant : Q → ℝ) := Divisors.smul_mem (abs_nonneg M) Divisors.majorant_mem
-  replace le p := abs_le.1 ((le p).trans (mul_le_mul_of_nonneg_right (le_abs_self M) (majorant_pos p).le))
-  refine ⟨t • (U + |M| • majorant), Divisors.smul_mem pt.le (Divisors.add_mem cU more), ⟨fun p => ?_, fun p => ?_⟩, fun L c pc above => k fun s m => e m ▸ ?_⟩
-  · dsimp; nlinarith [le p]
-  · dsimp; nlinarith [le p, majorant_pos p]
-  obtain ⟨a, pa, dom⟩ := dom _ ⟨s, m, rfl⟩
-  have sub : (a / (c * t)) • L.1 - @u s ∈ (convex Q).Convex :=
-    ((above.const_mul (by positivity : 0 ≤ a / (c * t))).add (dom.add (more.const_mul pa.le))).congr fun p => by dsimp; field_simp; ring
-  exact ⟨_, add_mem ((convex Q).Convex.smul_mem (by positivity) L.2) (cu m), sub⟩
-
 def modelConstantsCost (d : ℕ) [NeZero d] : TheoryConstantsCost := (exists_fit_thickSheaves d 0).choose
 
 open Classical in
@@ -131,8 +114,6 @@ theorem direction_nonneg : 0 ≤ (direction L).1 := by unfold direction; split; 
 abbrev theory (Y : X.Over) (L : (convex Q).Convex) : Sheaves Q := thickSheaves Y.Cᵐᵒᵖ (Y.all.cox L) (Y.all.regular L) (direction L)
 
 variable {Y : X.Over}
-
-abbrev object {E : Y.Cx L} (h : Model.Over.IsThickComplex E) : (theory Y L).Ob := thickObject _ (h.along direction_nonneg)
 
 theorem isTest_euler : (theory Y L).IsTest (fun _ => True) 1 fun M => (Cox.IsomorphismClass.out M.1).obj.chi 0 :=
   have t := Cox.isTest_chi (R := Y.Cᵐᵒᵖ) (Y.all.cox L) (Y.all.regular L) fun _ => True
@@ -152,85 +133,6 @@ theorem eventually_true {Φ : _ → Prop} (h : ∀ᶠ T in (whole Q).rich, Fit (
   rw [show direction L = ⟨_, big⟩ by simp [direction, big]]
   exact (Divisors.exists_le c).imp fun M h p => (le p).trans (le_of_abs_le (h p))
 
-def Class.IsExactAt (ζ : Class P) (V : P → ℝ) (H Z : P × ℝ → ℝ) (σ : Q → P × ℝ) (d m : ℕ) [NeZero d] (B : ℝ) (L : (convex Q).Convex) : Prop :=
-  ∀ {X : Model Q d} (Y : X.Over), ∀ R ≥ (1 : ℝ), IsConvex (R • L.1 - H ∘ σ) → ∀ N ≥ (1 : ℝ), IsConvex (L.1 - N • Z ∘ σ) →
-    (ζ.pull (σ · |>.1)).HasNorm (theory Y L) (point (V ∘ Prod.fst) Prod.snd ∘ σ) (B * R ^ (m + 1) / N)
-
-variable (H Z σ δ R N) in
-structure Affords (L : Q → ℝ) : Prop where
-  large : ∀ θ ∈ ({1, δ} : Set ℝ), IsConvex (R • L - H ∘ thin θ ∘ σ) ∧ IsConvex (L - (θ * N) • Z ∘ thin θ ∘ σ)
-  line : IsConvex (L - N • Near.Line.pt ∘ σ)
-
-def Class.IsThinAt (ζ : Class P) (V : P → ℝ) (H Z : P × ℝ → ℝ) (σ : Q → P × ℝ) (d : ℕ) [NeZero d] (δ R ε A B N₀ : ℝ) (L : (convex Q).Convex) : Prop :=
-  ∀ {X : Model Q d} (Y : X.Over), ∀ N ≥ N₀, Affords H Z σ δ R N L.1 →
-    letI T := theory Y L
-    letI t (θ : ℝ) (j : ℕ) := (θ * N) • (ζ.pull (σ · |>.1)).poly (point (V ∘ Prod.fst) Prod.snd ∘ thin θ ∘ σ) j
-    ∀ᶠ j in atTop, ∀ χ, T.IsTest (fun _ => True) 1 χ → ∀ M, T.LiesOn ((δ • V ∘ Prod.fst - Near.Line.pt) ∘ σ) M →
-      |T.op (t 1 j - t δ j) χ M| ≤ ε * T.mass M + B * T.mass (T.cone (A • Near.Line.pt ∘ σ) M)
-
 theorem convex_pt : IsConvex (Near.Line.pt (P := P)) := Divisors.sup_mem (Divisors.unit_mem Infinity.True.unit_snd) (Divisors.unit_mem (zero_mem _))
 
-section
-variable (s : Pulls σ) (cH : IsConvex H) (cZ : IsConvex Z)
-include s cH cZ
-
-theorem exists_affords (pδ : 0 ≤ δ) (pR : 0 < R) (pN : 0 ≤ N) :
-    letI U := R⁻¹ • (H ∘ thin 1 ∘ σ + H ∘ thin δ ∘ σ) + N • (Z ∘ thin 1 ∘ σ + δ • Z ∘ thin δ ∘ σ + Near.Line.pt ∘ σ)
-    IsConvex U ∧ ∀ H₀, IsConvex H₀ → Affords H Z σ δ R N (H₀ + U) := by
-  have a θ := ((pulls_thin θ).comp s cH).const_mul (inv_pos.2 pR).le
-  have b := ((pulls_thin 1).comp s cZ).const_mul pN
-  have c := ((pulls_thin δ).comp s cZ).const_mul (mul_nonneg pδ pN)
-  have e := (s convex_pt).const_mul pN
-  refine ⟨(((a 1).add (a δ)).add ((b.add c).add e)).congr fun _ => by dsimp; ring, fun H₀ h => ?_⟩
-  have f := h.add ((a 1).add (a δ)); have g := h.add ((b.add c).add e)
-  refine ⟨Set.forall_mem_insert.2 ⟨⟨((g.add (a δ)).const_mul pR.le).congr ?_, (f.add (c.add e)).congr ?_⟩,
-    forall_eq.2 ⟨((g.add (a 1)).const_mul pR.le).congr ?_, (f.add (b.add e)).congr ?_⟩⟩, (f.add (b.add c)).congr ?_⟩
-  all_goals intro p; dsimp; grind
-
-theorem Class.IsExact.true (h : ζ.IsExact V H Z κ m B) (le : modelConstantsCost d ≤ κ) : ∀ᶠ L in polarisations Q, ζ.IsExactAt V H Z σ d m B L :=
-  (eventually_true (h.lower le Q σ s)).mono fun _ k _ Y R a b N c e =>
-    k Y R a (sub_mem_nef (zero_le_one.trans a) (s cH) b) N c (polar_sub_mem (Divisors.smul_mem (zero_le_one.trans c) (s cZ)) e)
-
-theorem Class.IsThin.true (h : ζ.IsThin V H Z κ) (le : modelConstantsCost d ≤ κ) (o : δ ∈ Set.Ioc 0 1) (one : 1 ≤ R) {ε} (pos : 0 < ε) :
-    ∃ A > 0, ∃ B N₀, ∀ᶠ L in polarisations Q, ζ.IsThinAt V H Z σ d δ R ε A B N₀ L := by
-  obtain ⟨A, pA, B, N₀, h⟩ := h.lower le δ o R one ε pos
-  refine ⟨A, pA, B, max N₀ 1, (eventually_true (h Q σ s)).mono fun L k _ Y N big f => ?_⟩
-  have pN : 0 < N := one_pos.trans_le (le_of_max_le_right big)
-  have p := (inv_pos.2 pN).le
-  have sub := sub_mem_nef (Y := Y) (L := L) p (s convex_pt) ((f.line.const_mul p).congr fun _ => by dsimp; field_simp)
-  refine k Y N (le_of_max_le_left big) (fun θ m => ⟨sub_mem_nef (zero_le_one.trans one) ((pulls_thin θ).comp s cH) (f.large θ m).1,
-    polar_sub_mem (Divisors.smul_mem (mul_nonneg (by rcases m with rfl | rfl; exacts [zero_le_one, o.1.le]) pN.le) ((pulls_thin θ).comp s cZ)) (f.large θ m).2⟩) ⟨?_, sub⟩
-  exact add_mem ((theory Y L).Nef.smul_mem p (theory Y L).nef) (Y.all.nef_of_dom Y.Cᵐᵒᵖ p (s convex_pt) ((Y.all.mem_nef L).1 sub).1)
-
-end
-
-namespace Suite
-open NumberField Grand
-variable {n N o k : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] {J : Type} {pr : P → Graph.Pair n} {ε : ℝ} {F : J → Tests.Global.Lattices n N → ℝ}
-
-theorem exists_true [Countable J] {A : TubeFamily N pr ε} (S : Suite A V F o κ) (le : modelConstantsCost d ≤ κ) (s : Pulls σ) {Δ : Set ℝ} (count : Δ.Countable) (sub : Δ ⊆ .Ioc 0 1) {η : ℝ} (pos : 0 < η) :
-    ∃ H₀ : Q → ℝ, IsConvex H₀ ∧ H₀ ∈ Set.Icc 0 (η • majorant) ∧
-      letI above := {L : (Summit.convex Q).Convex | ∃ c > (0 : ℝ), IsConvex (L.1 - c • H₀)}
-      (∀ L ∈ above, ∀ {X : Model Q d} (Y : X.Over), Fit (modelConstantsCost d) (theory Y L)) ∧ ∀ a, (∀ L ∈ above, (S.ζ a).IsExactAt V S.H S.Z σ d (frank n - 1) S.B L) ∧
-        ∀ δ ∈ Δ, ∀ R e : ℕ, ∃ A > 0, ∃ B N₀, ∀ L ∈ above, (S.ζ a).IsThinAt V S.H S.Z σ d δ (R + 1) (e + 1)⁻¹ A B N₀ L := by
-  have cZ : IsConvex S.Z := (S.dominates _ (.inl rfl)).convex
-  have := count.to_subtype
-  choose C pC B N₀ h using fun i : J × Δ × ℕ × ℕ =>
-    (S.thin i.1).true s S.convex cZ le (sub i.2.1.2) (R := i.2.2.1 + 1) (by simp) (ε := (i.2.2.2 + 1 : ℝ)⁻¹) (by positivity)
-  obtain ⟨H₀, c, small, k⟩ := exists_tiny ((eventually_true (d := d) (.of_forall fun _ => id)).and
-    ((eventually_countable_forall.2 fun a => (S.exact a).true s S.convex cZ le).and (eventually_countable_forall.2 h))) pos
-  exact ⟨H₀, c, small, fun L ⟨c, p, l⟩ => (k L c p l).1, fun a => ⟨fun L ⟨c, p, l⟩ => (k L c p l).2.1 a,
-    fun δ m R e => ⟨_, pC (a, ⟨δ, m⟩, R, e), _, _, fun L ⟨c, p, l⟩ => (k L c p l).2.2 (a, ⟨δ, m⟩, R, e)⟩⟩⟩
-
-theorem exists_common {A : TubeFamily N (moved k pr) ε} {V} (S : Suite A V F o κ) {I : Type} (l : I → ℝ) {w : I → ℝ} (pos : ∀ i, 0 < w i) (sum : Summable fun i => (w i)⁻¹) :
-    ∃ U : P × ℝ → ℝ, IsConvex U ∧ ∀ i, IsConvex ((w i * Real.exp |l i| ^ k) • U - S.H ∘ Prod.map (place k (l i)) id) := by
-  obtain ⟨M, le⟩ := S.exists_size
-  obtain ⟨U, c, h⟩ := Infinity.Polar.eventually_weights (S := fun i => (|M| + 1) * Real.exp |l i| ^ k) (fun i => (pulls_place (l i)).map S.convex) (fun i x => (le (l i) x.1 x.2).trans <| by
-    have := majorant_pos x.1
-    have one := le_mul_of_one_le_left (abs_nonneg x.2) (one_le_pow₀ (n := k) (Real.one_le_exp (abs_nonneg (l i))))
-    change _ ≤ _ * (majorant x.1 + |x.2|)
-    rw [mul_assoc]; gcongr; exacts [by linarith [le_abs_self M], by linarith]) (fun _ => by positivity) pos sum
-  exact ⟨(|M| + 1) • U, c.const_mul (by positivity), fun i => (h U (by simpa using! IsConvex.of_unit (zero_mem _)) i).congr fun _ => by dsimp; ring⟩
-
-end Suite
 end FormsAsCovers.Summit.Exact

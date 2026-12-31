@@ -38,14 +38,6 @@ def Rules.turned : Rules W where
     rw [turnEmb_apply, turnEmb_apply, turn_eq_relImage, turn_eq_relImage, distAt_relImage m.toPosDiv n (this _) (this _)]
     exact Y.dist_congruent m h
 
-variable {Y} in
-theorem Rules.Moves.turned (h : Y.Moves) : (Y.turned n k c o).Moves := by
-  obtain ⟨d, p, h⟩ := h
-  refine ⟨d, p, fun ε e => ?_⟩
-  obtain ⟨B, B', s, w, l, a, b, far⟩ := h ε e
-  refine ⟨B, B', s, w, l, a, b, ?_⟩
-  simpa only [Rules.turned, Emb.dist_eq]
-
 theorem Rules.exists_dense : ∃ (I : Type) (_ : Countable I) (X : I → L.Sub Unit), ∀ P : Problem, Y.val P ∈ closure (Set.range X) := by
   have : Countable Motives.Qbar := Set.countable_univ_iff.1 ((Algebraic.countable ℚ _).mono fun x _ => (AlgebraicClosure.isAlgebraic ℚ).1 x)
   obtain ⟨u, d⟩ := TopologicalSpace.exists_dense_seq (G × Leg × Leg)

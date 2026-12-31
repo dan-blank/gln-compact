@@ -190,13 +190,6 @@ theorem exists_le_card : ∃ K : Set (G ℓ), IsCompact K ∧ ∀ g : G ℓ, ∃
 end AdelicHaarMeasure
 open AdelicHaarMeasure
 
-theorem alt_mul_le (h : IsCompact K) : ∃ c, ∀ k ∈ K, ∀ g, alt (k * g) ≤ c * alt g := by
-  obtain ⟨L, l, a⟩ := exists_le_card (ℓ := ℓ)
-  refine (exists_card_le ((h.inv.mul l).mul h) 0).imp fun c b k m g => ?_
-  obtain ⟨⟨s, a, a'⟩, t, b, b'⟩ := And.intro (a (k * g)) (b g g)
-  refine a.trans (le_trans (Nat.cast_le.2 (Finset.card_le_card_of_injOn _ (fun γ n => b' γ γ.2 ?_) Subtype.val_injective.injOn)) b)
-  exact ⟨_, mul_mem_mul (inv_mem_inv.2 m) (a' γ n), k, m, by group⟩
-
 theorem card_le_alt (h : IsCompact K) (n) : ∃ c, ∀ g g',
     {γ ∈ Γv ℓ n | g * γ * g'⁻¹ ∈ K}.Finite ∧ {γ ∈ Γv ℓ n | g * γ * g'⁻¹ ∈ K}.ncard ≤ c * alt g := by
   refine (exists_card_le h n).imp fun c h g g' => ?_

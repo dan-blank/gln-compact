@@ -32,12 +32,4 @@ theorem exists_complex_frames (hi : i * i = -1) (e : n = k + k) : ∃ K : Comple
   rw [← rot] at h ⊢
   rw [← h.units_of_val.mul_inv_cancel, multGL_eq]; congr 1; simp [mul_assoc]
 
-theorem exists_labels [NeZero k] (hi : i * i = -1) (e : n = k + k) : ∃ K : Complexify n k, ∀ {P : Type} [Divisors P] (c : P → Chain n),
-    (HasUnits fun p => FormsAsCovers.Tube.view (c p) 1) → (∀ p, (c p).IsFixed ∧ (c p).IsPlanar) → ∃ L : Labels k P, (∀ p, L.z p = (c p).z) ∧
-      ∀ p x, detAt x ≠ 0 → ((∃ κ, L.At κ p x) ↔ ∃ κ, HasLabel K (FormsAsCovers.Tube.view (c p) 1) κ x) := by
-  refine (exists_complex_frames hi e).imp fun K cx P _ c hc h => ?_
-  replace cx (p) := cx _ (h p).1 (h p).2
-  exact ⟨labels K hc cx, fun p => Chain.smul_z .., fun p x ne => ⟨fun ⟨_, l⟩ => ⟨_, l⟩,
-    fun ⟨_, l⟩ => ⟨⟨l.isUnit.unit, l.commute (by simpa using cx p 1 (.one_left _)) ne⟩, l⟩⟩⟩
-
 end FormsAsCovers.Infinity.Polar

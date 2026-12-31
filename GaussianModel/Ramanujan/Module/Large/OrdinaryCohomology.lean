@@ -96,12 +96,6 @@ theorem good_iff : 𝔸.Good N (d g) ↔ M.Good g := by
 
 variable [BigLength R]
 
-theorem cohomologyLength_eq_zero_of_deg_eq_bot (h : (M.H i).deg g = ⊥) : ((𝔸.of R).obj N).hl (d g) i = 0 := (Large.cohomologyLength_Qh_obj ..).trans (elength_zero ((E.isZero_iff g i).2 h))
-
-theorem cohomologyLength_of_saturated (h : X.SaturatedOn .univ M) : ((𝔸.of R).obj N).hl (d g) 0 = elen (N.obj (d g)) :=
-  have := E.isIso_of_saturated g h
-  Large.cohomologyLength_of_zero_eq_elen ..
-
 theorem cohomologyLength_of_good_degree (h : M.Good g) (j) : ((𝔸.of R).obj N).hl (d g) j = if j = 0 then elen (N.obj (d g)) else 0 := Large.cohomologyLength_of_good₂ ((E.good_iff g).2 h) j
 
 end Axes.Affine.Elements

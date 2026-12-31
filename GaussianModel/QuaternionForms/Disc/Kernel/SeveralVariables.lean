@@ -96,12 +96,4 @@ theorem binomial_mid (f : B.Fits C P) (h : i ≠ j) {y : Arg n c} (o : y ≠ .va
     exact this.1 (k m)
   simpa [spread_𝒦 Δ h o o' _ 0, spread_𝒦 Δ h o o' _ 1] using RIdeal.push_mono (Δ.spread (Embedding.embFinTwo h) y) this
 
-theorem level_adj : SLen ⊤ (Δ.K P.adj ⊔ Δ.orderOver (𝒪.ofConst F) s ⊔ deep r) = SLen ⊤ (Δ.K P ⊔ Δ.orderOver (𝒪.ofConst F) r ⊔ deep s) := by
-  have k (i j : Fin 2) (d : i ≠ j) (P r s) : SLen ⊤ (Δ.K P ⊔ Δ.orderOver (𝒪.ofConst F) r ⊔ deep s) =
-      SRk ⊤ (Δ.𝒦 i P (.var j : Arg 2 (.id _)) ⊔ Δ.orderIn (.id _) i r ⊔ Δ.orderIn (.id _) j s) := by
-    rw [← Δ.rk_subst (Δ.isKernel P).colattice le_sup_left d, RIdeal.push_sup, ← (Δ.isKernel P).ideal_eq_push, ← (Δ.isKernel_orderOver r).ideal_eq_push,
-      Δ.ideal_orderOver (by simpa using d.symm)]
-    simp [𝒦]
-  rw [k 1 0 (by simp) P.adj, k 0 1 (by simp) P, Δ.𝒦_adj (P := P) (by simp), sup_right_comm]
-
 end QuaternionForms.PreDisc

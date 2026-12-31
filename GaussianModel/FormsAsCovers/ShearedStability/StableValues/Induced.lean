@@ -75,15 +75,6 @@ theorem milnor_iff [Sized V] {σ : Slicing (FinPart V)} : σ.Milnor ↔ ∀ a b,
 
 namespace Stable
 
-def ofSpacious [Sized V] {σ : Stability (FinPart V)} (h : σ.Spacious) : Stable V where
-  P := isFin V
-  σ := σ
-  converges a b := by
-    obtain ⟨C, -, l⟩ := h.norm_le
-    obtain ⟨C', l'⟩ := h.mass_le
-    refine (milnor_iff.1 h.milnor a b).of_le (C := C) (C' := C') (fun _ h => h.1.fst) (by simp) (by simp) fun X m => ?_
-    rw [Cond.mass_eq _ m]; exact ⟨l ⟨X, m⟩, l' ⟨X, m⟩⟩
-
 def restrict (S : Stable V) (T : Cond V) {η C : ℝ} (closed : ∀ X, S.P X → IsInConeClosure S.mass T.P X → T.P X)
     (below : ∀ θ X, T.below θ X → S.below (θ + η) X) (above : ∀ θ X, T.above θ X → S.above (θ - η) X)
     (l : ∀ X, T.P X → S.mass X ≤ C * T.mass X ∧ T.mass X ≤ C * S.mass X) : Stable V where

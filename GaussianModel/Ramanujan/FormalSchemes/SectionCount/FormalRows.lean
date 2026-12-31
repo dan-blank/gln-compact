@@ -34,9 +34,6 @@ theorem eventually_deep (n : ℤ) : ∀ᶠ N in atTop, Deep 𝒱 n N :=
   let ⟨B, h⟩ := exists_acyclic 𝒱
   (eventually_ge_atTop ((𝔛.c + 1) * (n + B).toNat)).mono fun _ a α b => h _ (by have := (le_degree (a.trans b)).trans (degree_le_dg_le_sup_weight_mul α).1; omega)
 
-theorem eventually_deep_zero : ∀ᶠ n in atBot, Deep 𝒱 n 0 :=
-  let ⟨B, h⟩ := exists_acyclic 𝒱; (eventually_le_atBot (-B : ℤ)).mono fun _ _ _ _ => h _ (by omega)
-
 variable {𝒱}
 
 theorem mem_formal : F ∈ formal 𝒱 n ↔ 𝒱.IsRow n F := by

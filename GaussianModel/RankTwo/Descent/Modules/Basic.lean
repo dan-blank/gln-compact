@@ -13,8 +13,6 @@ variable {J J' : k.Sub ι} {A B : Ω.Sub ι} {C : S.const.lin.Sub ι}
 
 theorem mono_left (h : M.Takes J A δ) (l : J' ≤ J) : M.Takes J' A δ := M.mono h l (M.off h) (by simp)
 
-theorem mono_right (h : M.Takes J A δ) (l : A ≤ B) (o : On Y.sitesᶜ B) : M.Takes J B δ := M.mono h le_rfl o (by simp [excess_eq_zero₂.2 l])
-
 theorem mono_err (h : M.Takes J A δ) (l : δ ≤ δ') : M.Takes J A δ' := M.mono h le_rfl (M.off h) (by simpa)
 
 theorem of_const (c : On Y.sitesᶜ C) (o : On Y.sitesᶜ A) : M.Takes (Y.source.pow ι ⊓ f C) A (exc (S.const.incl C) A) :=
@@ -25,21 +23,11 @@ theorem of_le (l : J ≤ Y.source.pow ι) (o : On Y.sitesᶜ A) : M.Takes J A (N
 
 theorem bot (o : On Y.sitesᶜ A) : M.Takes ⊥ A 0 := M.mono (M.const (Class.bot _)) bot_le o (by simp [excess_eq_zero₂.2])
 
-theorem sup_sup (h : M.Takes J A δ) (h' : M.Takes J' B δ') : M.Takes (J ⊔ J') (A ⊔ B) (δ + δ') :=
-  have o := Class.sup _ (M.off h) (M.off h')
-  M.sup (M.mono_right h le_sup_left o) (M.mono_right h' le_sup_right o)
-
 theorem inf_inf (h : M.Takes J A δ) (h' : M.Takes J' B δ') : M.Takes (J ⊓ J') (A ⊓ B) (δ + δ') :=
   M.inf (M.mono_left h inf_le_left) (M.mono_left h' inf_le_right)
 
 theorem inf_const (h : M.Takes J A δ) (c : On Y.sitesᶜ C) : M.Takes (J ⊓ f C) (A ⊓ S.const.incl C) δ := by
   simpa [← inf_assoc, inf_of_le_left (M.le h)] using M.inf_inf h (M.const c)
-
-theorem finsetSup {s : Finset α} {J : α → k.Sub ι} {δ : α → ℝ} (o : On Y.sitesᶜ A) (h : ∀ a ∈ s, M.Takes (J a) A (δ a)) :
-    M.Takes (s.sup J) A (∑ a ∈ s, δ a) := by
-  induction s using Finset.cons_induction with
-  | empty => exact M.bot o
-  | cons a s _ ih => rw [Finset.sup_cons, Finset.sum_cons]; exact M.sup (h a (by simp)) (ih fun a m => h a (by simp [m]))
 
 theorem finsetInf {s : Finset α} {A : α → Ω.Sub ι} {δ : α → ℝ} (l : J ≤ Y.source.pow ι) (h : ∀ a ∈ s, M.Takes J (A a) (δ a)) :
     M.Takes J (s.inf A) (∑ a ∈ s, δ a) := by
@@ -60,9 +48,6 @@ theorem pi {α : Type} [Fintype α] {J : α → k.Sub ι} {A : α → Ω.Sub ι}
 
 theorem relImage {R : k.Sub (ι ⊕ κ)} {P} (r : M.Takes R P δ') (h : M.Takes J A δ) : M.Takes (R.relImage J) (P.relImage A) (δ + δ') :=
   M.map .snd (M.mono_left (M.inf_inf (M.comap .fst h) r) (le_inf (le_inf (inf_le_of_right_le (M.le r)) inf_le_left) inf_le_right))
-
-theorem relPreimage {R : k.Sub (κ ⊕ ι)} {P} (r : M.Takes R P δ') (h : M.Takes J A δ) : M.Takes (R.relPreimage J) (P.relPreimage A) (δ + δ') :=
-  M.map .fst (M.mono_left (M.inf_inf (M.comap .snd h) r) (le_inf (le_inf (inf_le_of_right_le (M.le r)) inf_le_left) inf_le_right))
 
 theorem relImage_const {R : S.const.lin.Sub (ι ⊕ κ)} (h : M.Takes J A δ) (o : On Y.sitesᶜ R) :
     M.Takes (Y.source.pow κ ⊓ (f R).relImage J) ((S.const.incl R).relImage A) δ := by

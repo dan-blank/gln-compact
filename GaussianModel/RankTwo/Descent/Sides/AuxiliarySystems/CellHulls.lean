@@ -114,13 +114,6 @@ theorem eventually_sum_hull_le_cube {B h} (p : ∀ i, 0 ≤ Λ i) (v : (family S
   rw [Sys.rank_mul, rank_sysOver] at le
   grw [le, k, b]; exact le_of_eq (by ring)
 
-theorem eventually_sum_hull_le {h} (p : ∀ i, 0 ≤ Λ i) (t' : τ < τ') (price : ∑ i, volume.real (U i) * Λ i ≤ C)
-    (lt : (S.surf.map f).V.hull X (fun _ => τ') (∑ i, volume.real (U i) * Λ i) + e < h) :
-    ∀ᶠ q in l, 0 < q.1.rank → 0 < q.2 → ∀ M, Q.IsLattice Q.w (X * sysOver S f q.1) M →
-      ∑ i, (M.map red).hull (Q.above (U i)) (q.2 * Λ i) ≤ q.2 * (X.rank * q.1.rank) * h := by
-  obtain ⟨B, v⟩ := (S.surf.map f).V.exists_cube t
-  exact Q.eventually_sum_hull_le_cube u d k t x deg p v price (lt.trans_le' (add_le_add_left (Variety.cube_le_hull x.isOver v t' (sum_nonneg fun i _ => mul_nonneg (by positivity) (p i))) _))
-
 variable {m : ℝ} (p : ∀ i, 0 ≤ μ i) (mean : ∑ i, volume.real (U i) * μ i = m)
 include p mean
 
@@ -142,29 +135,6 @@ theorem eventually_bogomolov (c1 : 1 ≤ c) (p' : ∀ i, 0 ≤ Λ i) (le : ∑ i
   have : ∑ i, q.2 * μ i * (volume.real (U i) * (X.rank * q.1.rank)) = q.2 * (X.rank * q.1.rank) * m := by rw [← mean, mul_sum]; congr! 1; ring
   simp only [deficit_above lat.fibreRank (u _), sum_sub_distrib, Sys.rank_mul, rank_sysOver, this, mean, ← e1] at h ⊢
   linear_combination c * h + h' r κ M lat + q.2 * (X.rank * q.1.rank) * b
-
-theorem le_padVol (price : m ≤ C) (h : ∃ᶠ q in l, 0 < q.1.rank ∧ 0 < q.2 ∧ ∃ M, Q.IsLattice Q.w (X * sysOver S f q.1) M ∧
-    ∑ i, (M.map red).deficit (Q.above (U i)) (q.2 * μ i) ≤ q.2 * (X.rank * q.1.rank) * δ) : m ≤ (S.surf.map f).padVol X τ + 2 * (δ + e) := by
-  refine le_of_forall_pos_lt_add fun ε ε0 => not_le.1 fun le => ?_
-  obtain ⟨q, ⟨r, κ, M, lat, h⟩, b⟩ := (h.and_eventually (Q.eventually_bogomolov u d k t x deg p mean (δ := -δ - ε / 4) le_rfl p (by simp [mean]) (by simpa) (by linarith))).exists
-  have := b r κ M lat
-  simp only [sub_self, sum_const_zero] at this
-  linarith [mul_pos (mul_pos κ (mul_pos x.isOver.pos r)) ε0]
-
-theorem eventually_sharp (c1 : 1 ≤ c) (price : c ^ 2 * m ≤ C) (lt : ((S.surf.map f).padVol X τ - m) / 2 + e < δ) :
-    ∀ᶠ q in l, 0 < q.1.rank → 0 < q.2 → ∀ M ε, Q.IsLattice Q.w (X * sysOver S f q.1) M →
-      ∑ i, (M.map red).deficit (Q.above (U i)) (q.2 * μ i) ≤ q.2 * (X.rank * q.1.rank) * ε → ∀ i,
-        (M.map red).hull (Q.above (U i)) (q.2 * (c ^ 2 * μ i)) ≤ q.2 * (X.rank * q.1.rank) * (volume.real (U i) * μ i + (c + 1) * (ε + δ)) ∧
-        (1 < c → 0 < μ i → (M.map red).MultLE (Q.above (U i)) (q.2 * (c ^ 2 * μ i)) (X.rank * q.1.rank * ((ε + δ) / ((c - 1) * μ i)))) := by
-  filter_upwards [Q.eventually_bogomolov u d k t x deg p mean (Λ := fun i => c ^ 2 * μ i) c1 (fun i => mul_nonneg (sq_nonneg c) (p i))
-    (by simp [← mean, mul_sum, mul_left_comm]) price lt] with q h r κ M ε lat le i
-  have h := (single_le_sum (fun j _ => sub_nonneg.2 (Samp.hull_mono _ _ (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left (p j) (one_le_pow₀ c1)) κ.le))) (mem_univ i)).trans (h r κ M lat)
-  grw [le] at h
-  refine ⟨?_, fun c1 m0 => Samp.multLE_of_hull (Λ := q.2 * μ i) ?_ (by gcongr; exact lt_mul_of_one_lt_left m0 (one_lt_pow₀ c1 two_ne_zero))⟩
-  · have := (M.map red).deficit_nonneg (Q.above (U i)) (q.2 * μ i)
-    rw [deficit_above lat.fibreRank (u i), Sys.rank_mul, rank_sysOver] at this; linarith
-  · have := sub_pos.2 c1
-    rw [← sub_le_iff_le_add']; refine h.trans_eq ?_; field_simp; ring
 
 end
 end Quadrics

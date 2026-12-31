@@ -10,8 +10,6 @@ variable {s N : ℕ} {α : Type*}
 
 def bits (lo hi : ℕ) (x : ZMod (2 ^ N)) : ℕ := x.val % 2 ^ hi / 2 ^ lo
 
-theorem lead_eq_bits (h : ℕ) (x : ZMod (2 ^ N)) : lead h x = bits (N - h) N x := by rw [bits, Nat.mod_eq_of_lt x.val_lt, lead]
-
 def lowPart (N' : ℕ) (v : Point s N) : (Fin s → ℕ) × (Fin s → ZMod (2 ^ N)) := (fun j => (v.1 j).val % 2 ^ N', v.2)
 
 def Cong (c : ℕ) (a a' : Fin s → ℤ_[2]) : Prop := ∀ j, (a j).toZModPow c = (a' j).toZModPow c

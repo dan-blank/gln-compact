@@ -23,8 +23,6 @@ theorem typical {A : Carrier I} {Y : T.gen.Noise A} {H} (h : T.Ht ξ Y H) (le : 
 theorem typical_zero (L : MarkedPrimeParameters I X) {A : Carrier I} {Y : T.gen.Noise A} {H} (h : T.Ht 0 Y H) :
     T.Typical (.window L.P) (-I.logU) Y (T.hat Y) := typical h (by linarith [four_mul_logU_lt L, I.large_logU.pos])
 
-theorem ker_le : T.piece L.B w ξ u ≤ T.gen.β w := by simpa using T.piece_le L.B w ξ u
-
 theorem ker_mono (hw : w ≤ w') (hξ : ξ' ≤ ξ) (hu : 0 < u) (hu' : 0 < u') (h : ξ - ξ' < (u' / u).log) :
     T.piece L.B w ξ u ≤ T.piece L.B w' ξ' u' := by
   obtain ⟨c, pos, e⟩ := K.exists_log_eq (a := ξ' - ξ) (b := u' / u) (by rw [abs_of_nonpos] <;> linarith)

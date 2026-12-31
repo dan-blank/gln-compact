@@ -189,8 +189,5 @@ end Short
 theorem fine_zero : (⟨S.act, ⊥, by simp⟩ : Right s M).Fine k b T :=
   ⟨fun _ _ z m _ => ⟨0, by simp, funext fun U => by simpa [eq_comm] using m U⟩, fun _ _ _ _ z m _ => ⟨0, by simp, funext fun U => by simpa [eq_comm] using m U⟩⟩
 
-theorem Fine.iso (u : S.Fine k b T) {p} (h : S.Hom S₃ p) (inj : ∀ g ≥ b, ∀ v ∈ S.deg g, p v = 0 → v = 0) (onto : ∀ g ≥ b, S₃.deg g ≤ (S.deg g).map p) :
-    S₃.Fine k b T := Short.quot (S := S) (S₁ := ⟨S.act, ⊥, by simp⟩) (i := .id) ⟨⟨by simp, fun _ _ => rfl⟩, h, by simp, by simp, fun g l v m => ⟨v, inj g l v m.1 m.2, rfl⟩, onto⟩ (S.fine_zero) u
-
 end Right
 end Arakelov.Theta.Core

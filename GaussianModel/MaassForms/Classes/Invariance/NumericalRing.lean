@@ -29,10 +29,6 @@ theorem num_eq_iff : 𝓕.num c = 𝓕.num c' ↔ ∀ d, 𝓕.inter (c * d) = �
 
 theorem inter_congr_num (h : 𝓕.num c = 𝓕.num c') : 𝓕.inter c = 𝓕.inter c' := by simpa using num_eq_iff.1 h 1
 
-theorem vol_congr_num (h : 𝓕.num ξ = 𝓕.num η) : 𝓕.vol ξ = 𝓕.vol η := congrArg (· / _) (inter_congr_num (by simp [h]))
-
-theorem degree_congr_num (h : 𝓕.num ξ = 𝓕.num η) (i) : 𝓕.degree i ξ = 𝓕.degree i η := num_eq_iff.1 h _
-
 variable (𝓕) in
 theorem exists_number : ∃ f : 𝓕.Num →ₗ[ℝ] ℝ, ∀ c, f (𝓕.num c) = 𝓕.inter c :=
   let ⟨g, h⟩ := 𝓕.num.toLinearMap.exists_rightInverse_of_surjective (LinearMap.range_eq_top.2 𝓕.num_surjective)
@@ -82,27 +78,15 @@ theorem Num.mul_le_mul_moving (h : x ≤ y) (m : Moving c) : x * 𝓕.num c ≤ 
 
 @[gcongr] theorem number_mono (h : x ≤ y) : 𝓕.number x ≤ 𝓕.number y := by simpa using h 1 .one
 
-theorem inter_le_of_num (h : 𝓕.num c ≤ 𝓕.num c') : 𝓕.inter c ≤ 𝓕.inter c' := by simpa only [number_num] using number_mono h
-
-theorem Num.le_of_forall_le_add (z : 𝓕.Num) (h : ∀ ε > (0 : ℝ), x ≤ y + ε • z) : x ≤ y := fun d m => by
-  refine ge_of_tendsto (x := 𝓝[>] (0 : ℝ)) (f := fun ε => 𝓕.number (y * 𝓕.num d) + ε * 𝓕.number (z * 𝓕.num d))
-    ((Continuous.tendsto' (by fun_prop) _ _ (by simp)).mono_left nhdsWithin_le_nhds) (eventually_mem_nhdsWithin.mono fun ε p => ?_)
-  simpa [add_mul] using h ε p d m
-
 theorem num_pow_le (a : Moving c) (b : Moving c') (h : 𝓕.num c ≤ 𝓕.num c') : ∀ m : ℕ, 𝓕.num (c ^ m) ≤ 𝓕.num (c' ^ m)
   | 0 => by simp
   | m + 1 => by
     rw [pow_succ, pow_succ', map_mul, map_mul]
     exact (Num.mul_le_mul_moving (num_pow_le a b h m) a).trans (mul_comm (G := 𝓕.Num) .. ▸ Num.mul_le_mul_moving h (b.pow m))
 
-theorem vol_le_of_num (a : Nef ξ) (b : Nef η) (h : 𝓕.num ξ ≤ 𝓕.num η) : 𝓕.vol ξ ≤ 𝓕.vol η :=
-  div_le_div_of_nonneg_right (inter_le_of_num (num_pow_le (.of a) (.of b) h _)) (by positivity)
-
 variable [∀ n, Complete (Ω n)] [Nonempty ι]
 
 theorem num_mono (h : ξ ≤ η) : 𝓕.num ξ ≤ 𝓕.num η := by
   simpa using num_nonneg_iff.2 fun _ => inter_mul_nonneg (sub_nonneg.2 h)
-
-theorem Moving.num_nonneg (m : Moving c) : 0 ≤ 𝓕.num c := num_nonneg_iff.2 fun _ k => (m.mul k).inter_nonneg
 
 end Maass.Varieties

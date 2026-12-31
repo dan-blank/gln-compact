@@ -156,8 +156,6 @@ variable {B : I → ι → ℝ} {S : I → ι → Set P} {X Y : I → ι → P �
 variable (J X Y) in
 def corners (i : ι) : Cls P := ∏ j ∈ J, (-cl (X j i) * cl (Y j i)) ^ (n j - 1)
 
-theorem bdd_corners (a : ∀ j, Normed R (X j)) (b : ∀ j, Normed R (Y j)) : Bdd R (corners X Y J) := .prod fun j _ => ((Bdd.cl (a j)).neg.mul (.cl (b j))).pow _
-
 theorem Mono.bdd : Mono {H | IsConvex H} k T → Bdd R fun _ => T | ⟨_, c, e⟩ => e ▸ .prod fun a _ => .cl (.const (c a).out.isDivisor)
 
 variable (bN : Bounded R N) (b : ∀ j, Bounded R (B j)) (t : ∀ j, Times R (B j) (above N) (S j) (X j) (Y j) j) (nef : Mono {H | IsConvex H} k T)

@@ -462,16 +462,5 @@ theorem internal_ray {T : Type*} [Plots I T] {α : T → ∀ i, A i} {w : T → 
 @[fun_prop] theorem internal_ray_width {T : Type*} [Plots I T] (α : ∀ i, A i) {w : T → I.K} (k : Internal w) :
     Internal fun x => φ.ray α (w x) := internal_ray (indexed_const α) k
 
-theorem State.receives_sum {J : I → Type} [∀ i, Fintype (J i)] (few : I.Tame fun i => Fintype.card (J i))
-    {α : ∀ i, J i → A i} {w : ∀ i, J i → ℝ} (h : ∀ j : ∀ i, Option (J i), ∃ v,
-      I.IsTameRepresentative (fun i => (j i).elim 0 (w i)) v ∧ φ.ray (fun i => (j i).elim 0 (α i)) v ≤ Y) :
-    Y.Receives fun i => {x | ∃ n : J i → ℤ, (∀ j, |n j| ≤ Real.exp (w i j * I.U i)) ∧ x = ∑ j, n j • α i j} := by
-  refine (Receives.sum (T := fun i => (.univ : Finset (Option (J i)))) (by simpa using few.add (I.tame_const 1))
-    (s := fun i j => mults (j.elim 0 (α i)) (Real.exp (j.elim 0 (w i) * I.U i))) fun j _ => ?_).mono le_rfl (.of_forall fun i => ?_)
-  · obtain ⟨v, is, le⟩ := h j
-    exact (spans_mults (is.congr (.of_forall fun i => (mul_div_cancel_right₀ _ (I.U_pos i).ne').symm)) _).1 le
-  · rw [← sum_mults, Fintype.sum_option]
-    exact Set.subset_add_right _ (zero_mem_mults (Real.exp_pos _).le)
-
 end Fibre
 end FiniteCoverTheory.DivisibilityMarkings

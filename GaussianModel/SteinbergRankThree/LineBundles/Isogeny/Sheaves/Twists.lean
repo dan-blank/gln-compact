@@ -22,12 +22,6 @@ theorem ray_neg : ray f s (-y) = -ray f s y := eq_neg_of_add_eq_zero_left (by si
 
 theorem ray_sub : ray f s (y - z) = ray f s y - ray f s z := by simp [sub_eq_add_neg, ray_add, ray_neg]
 
-theorem ray_add_left : ray f (s + t) y = ray f s y + ray f t y := by ext; simp [ray_apply, ite_add_ite, add_mul]
-
-theorem ray_neg_left : ray f (-s) y = -ray f s y := eq_neg_of_add_eq_zero_left (by simp [← ray_add_left])
-
-theorem ray_sub_left : ray f (s - t) y = ray f s y - ray f t y := by simp [sub_eq_add_neg, ray_add_left, ray_neg_left]
-
 theorem ray_smul_left : ray f (k • s) y = ray f s (k * y) := by ext; simp [ray_apply, mul_assoc, mul_left_comm]
 
 namespace Twist
@@ -103,21 +97,14 @@ theorem pair_comm : t ⬝ᵥ T.M f *ᵥ s = s ⬝ᵥ T.M f *ᵥ t := by rw [dotP
 theorem deg_add_right : T.deg f (s + t) = T.deg f s + 2 * (s ⬝ᵥ T.M f *ᵥ t) + T.deg f t := by
   simp [deg, mulVec_add, T.pair_comm f s t]; ring
 
-theorem deg_sub_right : T.deg f (s - t) = T.deg f s - 2 * (s ⬝ᵥ T.M f *ᵥ t) + T.deg f t := by
-  simp [deg, mulVec_sub, T.pair_comm f s t]; ring
-
 theorem par_smul_right : T.par f (k • s) x = k * T.par f s x := by simp [par, lineTwist, Finset.mul_sum, mul_assoc]
 
 theorem par_add_right : T.par f (s + t) x = T.par f s x + T.par f t x := by simp [par, lineTwist, add_mul, Finset.sum_add_distrib]
-
-theorem par_sub_right : T.par f (s - t) x = T.par f s x - T.par f t x := by simp [par, lineTwist, sub_mul]
 
 theorem par_add_ray : T.par f s (x + ray f t y) = T.par f s x + (s ⬝ᵥ T.M f *ᵥ t : ℤ) * y := by
   simp [par, lineTwist, dotProduct, mulVec, mul_add, Finset.sum_add_distrib, Finset.sum_mul, mul_assoc]; ring
 
 theorem par_shift : T.par f s (x + ray f s y) = T.par f s x + T.deg f s * y := par_add_ray ..
-
-theorem par_add_ray_of_ne {f f' : Bool} (n : f ≠ f') : T.par f s (x + ray f' t y) = T.par f s x := by simp [par, n]
 
 @[fun_prop] theorem differentiable_par {x : P → Point ν} (h : Differentiable ℂ x) : Differentiable ℂ fun p => T.par f s (x p) := by
   unfold par lineTwist; fun_prop
@@ -174,8 +161,6 @@ theorem add_comp (T T' : Twist τ ν') (φ : Affine ν ν') : (T + T').comp φ =
   ext1 <;> funext f
   · simp [M_comp, Matrix.mul_add, Matrix.add_mul]
   · exact funext fun _ => par_add ..
-
-theorem sub_comp (T T' : Twist τ ν') (φ : Affine ν ν') : (T - T').comp φ = T.comp φ - T'.comp φ := eq_sub_of_add_eq (by simp [← add_comp])
 
 namespace Has
 variable {T T' : Twist τ ν} {g g' : Point ν → ℂ}

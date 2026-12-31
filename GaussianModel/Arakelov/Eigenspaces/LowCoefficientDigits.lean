@@ -50,33 +50,6 @@ theorem slow_coeff {f g : MvPowerSeries σ A} (hf : IsTame f) (hg : IsTame g) (o
 
 open Polynomial
 
-def shifted (c : Qbar) (n s p q : ℕ) : Qbar := c⁻¹ ^ s * (X ^ (s + p) %ₘ (X - C c) ^ n).coeff q
-
-theorem shifted_eq {c : Qbar} (ne : c ≠ 0) (n s p q : ℕ) : shifted c n s p q = (∑ e : Fin n, (s + p).choose e * (e.1.choose q * (-1 : Qbar) ^ (e - q))) * (c ^ p * c⁻¹ ^ q) := by
-  have : X ^ (s + p) %ₘ (X - C c) ^ n = ∑ e ∈ .range n, (c ^ (s + p - e) * (s + p).choose e) • (X - C c) ^ e := by
-    refine (modByMonic_eq_of_dvd_sub (monic_pow ..) ?_).trans ((modByMonic_eq_self_iff (monic_pow ..)).2 ?_)
-    · rw [← map_dvd_iff (algEquivAevalXAddC c)]; simp +contextual [X_pow_dvd_iff, coeff_X_add_C_pow]
-    · simpa using mem_degreeLT.1 ((degreeLT Qbar n).sum_smul_mem (t := .range n) _ (f := ((X - C c) ^ ·)) (by simp [mem_degreeLT]))
-  rw [shifted, this, finsetSum_coeff, Finset.sum_range, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [coeff_smul, sub_eq_add_neg X, ← C_neg, coeff_X_add_C_pow, neg_pow, smul_eq_mul]
-  obtain a | a := lt_or_ge (s + p) e; · simp [Nat.choose_eq_zero_of_lt a]
-  obtain b | b := lt_or_ge e.1 q; · simp [Nat.choose_eq_zero_of_lt b]
-  simp only [pow_sub₀ c ne a, pow_sub₀ c ne b, inv_pow, pow_add]; field_simp
-
-theorem slow_shifted {c : Qbar} (ne : c ≠ 0) : Slow (I := Σ n, ℕ × Fin n × Fin n) (·.1) (fun p => p.2.1 + p.2.2.1) fun p => shifted c p.1 p.2.1 p.2.2.1 p.2.2.2 := by
-  have : Slow (I := ℕ × ℕ) (·.1) (·.2) fun p => (p.2.choose p.1 : Qbar) := by
-    have k := slow_coeff (σ := Unit) (A := Qbar) (g := (.X + 1 : PowerSeries Qbar)) (tame ..).one_mem ((tame ..).add_mem (isTame_monomial (.single () 1) 1) (one_mem _)) (by simp [PowerSeries.X])
-    simp only [← coeff_X_add_one_pow, ← coeff_coe]; push_cast; simp only [one_mul] at k
-    exact k.comp (Prod.map (.single ()) id) (by simpa using .refl) fun _ => le_rfl
-  simp only [shifted_eq ne]
-  let I := Σ n, ℕ × Fin n × Fin n
-  have s : Arakelov.Short (I := Σ p : I, Fin p.1) (·.1.1) (·.2) := Short.refl.mono (·.2.2.le)
-  have a := (this.comp (fun p : Σ p : I, Fin p.1 => (p.2, p.1.2.1 + p.1.2.2.1)) s fun _ => le_rfl).mul
-    ((Digits.natCast ((s.pow 2).mono fun p => Nat.choose_le_two_pow _ p.1.2.2.2)).mul (.power (-1) (s.mono fun p => Nat.sub_le _ p.1.2.2.2)))
-  have b := Slow.sum (n := fun p : I => p.1) (w := fun p => p.2.1 + p.2.2.1) (x := fun p e => (p.2.1 + p.2.2.1).choose e * (e.choose p.2.2.2 * (-1 : Qbar) ^ (e - p.2.2.2))) a
-  exact b.mul (.mul (.power c (Short.refl.mono fun p : I => p.2.2.1.2.le)) (.power c⁻¹ (Short.refl.mono fun p : I => p.2.2.2.2.le)))
-
 open Setting Ground
 variable [Ground]
 

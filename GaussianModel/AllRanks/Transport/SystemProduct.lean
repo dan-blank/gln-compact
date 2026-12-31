@@ -46,9 +46,6 @@ theorem mem_spread (h : f ∈ S) (m : x ∈ X) : (fun i => ρ f i (x i)) ∈ spr
 @[gcongr] theorem spread_mono (h : S ⊆ S') (l : X ≤ Y) : spread ρ S X ≤ spread ρ S' Y :=
   spread_le_iff.2 fun _ m _ k => mem_spread (h m) (l k)
 
-theorem spread_union : spread ρ (S ∪ S') X = spread ρ S X ⊔ spread ρ S' X :=
-  eq_of_forall_ge_iff fun _ => by simp [spread_le_iff, or_imp, forall_and]
-
 theorem spread_image (u : Ψ → Φ) (S : Set Ψ) : spread ρ (u '' S) X = spread (fun f => ρ (u f)) S X :=
   eq_of_forall_ge_iff fun _ => by simp [spread_le_iff]
 
@@ -69,9 +66,6 @@ theorem on_spread (h : ∀ f ∈ S, ∀ i, Lies T (ρ f i)) (o : On T X) : On T 
   on_iSup fun f => (On T).relImage (on_diag (h f f.2)) o
 
 variable [Monoid Φ] {π : ι → Φ →* Op L}
-
-theorem le_spread (h : 1 ∈ S) : X ≤ spread (fun f i => π i f) S X := fun x m => by
-  simpa using mem_spread (ρ := fun f i => π i f) h m
 
 theorem spread_mul : spread (fun f i => π i f) (S * S') X = spread (fun f i => π i f) S (spread (fun f i => π i f) S' X) := by
   refine le_antisymm (spread_le_iff.2 ?_) (spread_le_iff.2 fun f h => ?_)

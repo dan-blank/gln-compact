@@ -58,10 +58,6 @@ theorem shift_mk (z : Idele (Fld (base n))) (X : Lin.Sub _ ι) : shift L n z X =
 
 theorem shift_comm (c d) (X : Lin.Sub _ ι) : shift L n c (shift L n d X) = shift L n d (shift L n c X) := by rw [← Action.mul_apply, mul_comm, Action.mul_apply]
 
-theorem shift_flow (c t) (X : Lin.Sub _ ι) : shift L n c (Sht.flow _ _ t X) = Sht.flow _ _ t (shift L n c X) := by
-  obtain ⟨c, rfl⟩ := QuotientGroup.mk_surjective c
-  rw [shift_mk, shift_mk, Sht.act_flow]
-
 theorem shift_leg₁ (c) {Z : L.Sub ι} (m : legField L (base n) Z) : shift L n c (Sht.leg₁ L _ Z) = Sht.leg₁ L _ Z := by
   obtain ⟨c, rfl⟩ := QuotientGroup.mk_surjective c
   rw [shift_mk, Sht.act_leg₁ m]
@@ -74,8 +70,6 @@ variable (L n) in
 def radial : SubField (RankOneShtuka L n) := ((shift L n).restrict (normOne n)).fixed
 
 theorem radial_iff {X : Lin.Sub _ ι} : radial L n X ↔ ∀ c, Ideles.pos c = 0 → shift L n c X = X := by simp [radial]
-
-theorem radial_shift {X : Lin.Sub _ ι} (h : radial L n X) (c) : radial L n (shift L n c X) := radial_iff.2 fun d e => by rw [shift_comm, radial_iff.1 h d e]
 
 theorem radial_leg₁ {Z : L.Sub ι} (m : legField L (base n) Z) : radial L n (Sht.leg₁ L _ Z) := radial_iff.2 fun c _ => shift_leg₁ c m
 

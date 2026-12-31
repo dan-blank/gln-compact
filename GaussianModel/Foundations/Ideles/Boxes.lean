@@ -36,10 +36,6 @@ theorem box_level (m : z ∈ cube K 1) (h : u ∈ level K N) : box (u * x) z = b
     (by simpa using site_sub_site (z' := z) (ε := 0) m k (sub_one_of_level h) (by simp [small])) (mem_box.1 k)
   exact subset_antisymm (by simpa using key (u * x) u⁻¹ (inv_mem h)) (key x u h)
 
-theorem IsTest.site_level (t : IsTest N y) (m : z ∈ cube K 1) (h : u ∈ Ideles.level K N) (k : a ∈ box x z) : y (site (u * x) z a) = y (site x z a) :=
-  t.level _ (mem_box.1 k) _ (mem_box.1 (by rwa [box_level m h]))
-    (by simpa using site_sub_site (z' := z) (ε := 0) m k (sub_one_of_level h) (by simp [small]))
-
 theorem ncard_sites (P : Adele K → Prop) [DecidablePred fun a => P (site x z a)] :
     (site x z ⁻¹' {s ∈ cube K 1 | P s}).ncard = {a ∈ box x z | P (site x z a)}.card := by
   rw [← ncard_coe_finset]; simp [mem_box]
@@ -122,9 +118,5 @@ theorem IsTest.card_exceptions (t : IsTest N y) : ∃ C > 0, ∀ δ > 0, δ ≤ 
   refine le_of_mul_le_mul_left ?_ pos
   grw [mul_left_comm, ← (big z).1, le, Nat.cast_add, mul_add, f₁, f₂]
   field_simp; rfl
-
-theorem archIdele_mul_sub_one {y : (mixedEmbedding.mixedSpace K)ˣ} (h : ‖y.1 - 1‖ ≤ δ) (m : u ∈ level K N) :
-    (archIdele y * u).1 - 1 ∈ small K N δ := by
-  rw [mem_level] at m; exact ⟨by simpa [m.1] using h, fun v => by simpa using (m.2 v).2⟩
 
 end GaussianFoundations.Ideles

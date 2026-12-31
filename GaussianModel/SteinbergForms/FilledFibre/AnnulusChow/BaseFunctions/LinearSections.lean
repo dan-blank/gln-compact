@@ -37,9 +37,6 @@ def kerOf (A : κ → ι → K.Sub (Unit ⊕ Unit)) : K.Sub ι :=
   ((Finset.univ.inf fun p : κ × ι => (A p.1 p.2).comap (.pull (Sum.elim (fun _ => Sum.inl p.2) fun _ => Sum.inr p))) ⊓
     (⊥ : K.Sub κ).comap (∑ v, .pull fun u => Sum.inr (u, v))).map .fst
 
-omit [SteinbergRankThree.Datum] in
-theorem map_kerOf (φ : SitedFieldEmbedding K K') (A : κ → ι → K.Sub (Unit ⊕ Unit)) : φ (kerOf A) = kerOf (φ <| A · ·) := by simp [kerOf]
-
 theorem ker_toMap [ValuedField K] (A : Matrix κ ι (Bop K)) : (toMap A).ker = kerOf fun u v => (val (A u v)).graph := by
   have g (a : Bop K) (z) : z ∈ (val a).graph ↔ val a (fun _ => z (.inl ())) () = z (.inr ()) := by
     rw [← Sum.elim_comp_inl_inr z]; exact (show (val a).graph.Rel (z ∘ .inl) (z ∘ .inr) ↔ _ by simp [funext_iff, Function.comp_def, Unique.forall_iff])

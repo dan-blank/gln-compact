@@ -64,21 +64,6 @@ theorem Onto.comp (h : Onto σ b c u) (k : Onto σ b d v) : Onto σ b (c + d) (u
 
 theorem onto_of_below (t : IsTri u v) (h : σ.below (b + π) A) : Onto σ b 0 v := (onto_iff' t).2 (excess_below σ h).le
 
-theorem excess_middle {h : K ⟶ H} {q : H ⟶ Q} {r : Q ⟶ C} (l : b + π ≤ a) (epi : Onto σ b 0 h) (t : IsTri q r) (mono : σ.above (a + π / 8 - π) C)
-    (zero : ∃ (P : D) (u : P ⟶ σ.lo a K), u ≫ σ.loι a K ≫ h ≫ q = 0 ∧ Onto σ b c u) :
-    excess σ b H ≤ (2 * margin + 1) * c + 2 * σ.mass (σ.hi a K) := by
-  obtain ⟨P, u, z, o⟩ := zero
-  have e : excess σ a P ≤ c := by
-    have := excess_ext σ (a - π) (ext_cone u).rot.rot
-    rw [excess_below σ ((σ.below_lo a K).shift 1), excess_shift, sub_add_cancel, add_zero] at this
-    exact this.trans ((excess_anti σ (by linarith) _).trans o)
-  have m := (mass_hi_le_excess σ le_rfl P).trans (mul_le_mul_of_nonneg_left e margin_pos.le)
-  have all := ((onto_iff (σ.isTri (a + π / 8) P)).2 (excess_le σ b _)).comp (o.comp (((onto_iff (σ.isTri a K)).2 (excess_le σ b _)).comp epi))
-  have z : σ.loι (a + π / 8) P ≫ u ≫ σ.loι a K ≫ h = 0 := t.cancel_left ((σ.below_lo ..).perp (mono.shift (θ := a + π / 8) (-1))) (by simp [z])
-  rw [z] at all
-  obtain ⟨s, e⟩ := (tri_cone (0 : σ.lo (a + π / 8) P ⟶ H)).desc (𝟙 H) zero_comp
-  exact (excess_retract σ b ⟨_, s, e⟩).trans (all.trans (by linarith))
-
 theorem exists_cross {A' C' : D} {u' : A' ⟶ B} {v' : B ⟶ C'} (t : IsTri u v) (t' : IsTri u' v') :
     ∃ (O : D) (p : C ⟶ O) (p' : C' ⟶ O), IsTri (u' ≫ v) p ∧ IsTri (u ≫ v') p' := by
   have s : IsTri (biprod.inr : A' ⟶ A ⊞ A') biprod.fst := (IsTri.biprod A' A).of_iso (.refl _) (biprod.braiding ..) (.refl _) (by ext <;> simp)

@@ -61,11 +61,6 @@ instance : Linear k (.product L) where
 @[simp] theorem family_scalar (a : k) : (family fun n => scalar (L n) a) = scalar _ a := isGraph_smul_iff.1 (isGraph_family a)
 instance (n : I) : (term (L := L) n).KeepsScalars k := Hom.keepsScalars _ fun a => by rw [← family_scalar, term_family]
 
-theorem Lin.Sub.scalarMap_family (f : Matrix κ ι k) (X : ∀ n, (L n).Sub ι) : (family X).scalarMap₂ f = family fun n => (X n).scalarMap₂ f := by
-  rw [← family_term (scalarMap₂ ..)]; simp only [Hom.map_scalarMap, term_family]
-theorem Lin.Sub.scalarComap_family (f : Matrix κ ι k) (X : ∀ n, (L n).Sub κ) : (family X).scalarComap f = family fun n => (X n).scalarComap f := by
-  rw [← family_term (scalarComap ..)]; simp only [Hom.map_kcomap, term_family]
-
 namespace Families
 variable (P : Families L)
 
@@ -75,10 +70,6 @@ instance : (⊤ : Families L).toClass.HasScalars k := ⟨fun _ => trivial⟩
 variable [P.toClass.HasScalars k] {f : Matrix κ ι k}
 
 protected theorem scalar (a : k) : P fun n => scalar (L n) a := by simpa using P.toClass.scalar a
-protected theorem sequence_closed_scalarMap {X : ∀ n, (L n).Sub ι} (h : P X) : P fun n => (X n).scalarMap₂ f := by simpa using P.toClass.kmap (f := f) (X := family X) (by simpa)
-protected theorem sequence_closed_scalarComap {X : ∀ n, (L n).Sub κ} (h : P X) : P fun n => (X n).scalarComap f := by
-  simpa using P.toClass.kcomap (f := f) (Y := family X) (by simpa)
-
 end Families
 
 variable [∀ n, Ranked (L n)] [Ranked L']

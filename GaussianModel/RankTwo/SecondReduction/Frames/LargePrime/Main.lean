@@ -1,5 +1,6 @@
 import GaussianModel.RankTwo.SecondReduction.Frames.LargePrime.BoundedFrames
-import GaussianModel.RankTwo.SecondReduction.Frames.Main
+import GaussianModel.RankTwo.SecondReduction.Frames.FramesAtLargePrime
+import GaussianModel.RankTwo.SecondReduction.LeafDensity.Rows.Main
 import GaussianModel.RankTwo.Points.RandomPoints.HaarLaw
 import GaussianModel.RankTwo.SecondReduction.LeafDensity.Main
 

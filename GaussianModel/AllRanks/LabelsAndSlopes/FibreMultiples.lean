@@ -81,33 +81,6 @@ theorem HasSharp.density_close (hs : U.HasSharp) (hs' : U'.HasSharp) (m : c ∈ 
   have := Coord.density_pos m'.proper.posDef
   constructor <;> linarith [Box.density_le m'.mem (hs'.mem m'.mem), Box.density_le (hs'.mem m'.mem) m'.mem, a.1, a.2]
 
-variable (P 𝕜 U U') in
-theorem ball_eq_or : (∀ c, U.IsSharp c → U'.IsSharp c → U'.ball c = U.ball c) ∨
-    ∀ {D D' : P → 𝕜}, U.Supports D → U'.Supports D' → cls (z : P → ℝ) * cls D * cls D' = 0 := by
-  refine or_iff_not_imp_left.2 fun ne D D' hD hD' => ?_
-  by_cases hs : U.HasSharp
-  swap; · rw [z_mul_of_blurred hD hs, zero_mul]
-  by_cases hs' : U'.HasSharp
-  swap; · rw [mul_right_comm, z_mul_of_blurred hD' hs', zero_mul]
-  refine ((livesOn_cls z).mul_cls D).mul_eq_zero fun p hp => hD'.eq_zero <| not_not.1 fun m => ne fun c s s' => ?_
-  obtain ⟨t, x, m⟩ := U'.mem_patch m
-  obtain ⟨a, b⟩ := hs.density_close hs' (U.mem_patch (mt hD.eq_zero hp.2)) ((chain p).z_nonneg.lt_of_ne' hp.1) m
-  rw [m.ball] at a b
-  obtain ⟨a₁, b₁⟩ := density_near m.mem
-  obtain ⟨a₂, b₂⟩ := density_near s'.point_mem
-  refine s'.meets_enter.ball.symm.trans ((s.meets_enter.ball_eq s.z_eq s'.meets_enter.time ?_ ?_).trans s.meets_enter.ball) <;>
-    rw [s'.meets_enter.ball] <;> linarith
-
-theorem z_mul_label (hD : U.Supports D) (hD' : U'.Supports D') (hw : U.IsLabel w) (hw' : U'.IsLabel w')
-    (e : ∀ p, U.IsSharp (chain p) → U'.IsSharp (chain p) → U'.ball (chain p) = U.ball (chain p) → w' p = w p) :
-    cls (z : P → ℝ) * cls D * cls (fun p => w' p * D' p) = cls (z : P → ℝ) * cls (fun p => w p * D p) * cls D' := by
-  obtain h | h := ball_eq_or P 𝕜 U U'
-  swap; · rw [h hD (hw'.mul hD'), h (hw.mul hD) hD']
-  refine z_slope hD hw (hw'.mul hD').tame hD'.tame (.of_zero fun p s => ?_)
-  by_cases ne : D' p = 0; · simp [ne]
-  have s' := isSharp_of_ne hD' ne s.z_eq
-  rw [e p s s' (h _ s s'), sub_self]
-
 theorem z_mul_total_far (hD : U.Supports D) {W : AtomicBall n N → ℝ} {R : ℝ} (b : ∀ B, |W B| ≤ 1) (height : ∀ B, W B ≠ 0 → B.HeightLE R)
     (far : ∀ B : AtomicBall n N, B.density ≤ 103 / 100 * U.density ∧ U.density ≤ 103 / 100 * B.density → W B = 0) :
     cls (z : P → ℝ) * cls D * cls (fun p : P => (chain p).total N W) = 0 := by

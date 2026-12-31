@@ -130,14 +130,6 @@ theorem exists_between (h : IsPot K u) (k : IsClosed K) {f : Pt R → ℝ≥0∞
 theorem _root_.QuaternionForms.Potential.upper {u : Pt R → ℝ} (h : ContinuousOn u K) : UpperSemicontinuousOn (fun x => ENNReal.ofReal (u x)) K :=
   (ENNReal.continuous_ofReal.comp_continuousOn h).upperSemicontinuousOn
 
-theorem isContinuousPotential_of_continuousOn {u : Pt R → ℝ} (h : IsPot K fun x => .ofReal (u x)) (k : IsClosed K) (n : ContinuousOn u K) (p : ∀ x ∈ K, 0 ≤ u x) : IsContinuousPotential K u := by
-  intro ε q
-  obtain ⟨w, b, l⟩ := h.exists_between k (upper n) q fun x _ => ENNReal.lt_add_right (by simp) (by simpa)
-  refine ⟨w, b, fun x m => ?_⟩
-  have := l x m
-  simp only [← ENNReal.ofReal_add (p x m) q.le, ENNReal.ofReal_lt_ofReal_iff'] at this
-  exact abs_le.2 ⟨by linarith, by linarith⟩
-
 protected theorem iSup {u : ℕ → Pt R → ℝ≥0∞} (k : IsClosed K) (h : ∀ n, IsPot K (u n)) (m : ∀ x ∈ K, Monotone (u · x)) :
     IsPot K fun x => ⨆ n, u n x := by
   intro ε p

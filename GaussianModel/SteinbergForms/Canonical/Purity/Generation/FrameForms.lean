@@ -120,9 +120,6 @@ structure Form (w : ℝ) (f : Y.Pt → Bop K) : Prop where
   integral : Y.gauss.Integral (level s n w) f
   off : Off Y.sites f
 
-theorem size_mul (p : 0 ≤ t) (k) : size Y s (t * k) = t ^ (2 * (n - 1)) * size Y s k := by
-  simp only [size, Y.rk_frame]; rw [level_eq, level_eq, mul_smul, Filling.Divisor.volume_smul p]; ring
-
 theorem size_pos (p : 0 < t) : 0 < size Y s t := Y.rk_frame_pos fun k => by simpa [Scales.div] using mul_pos (s.pos k) p
 
 end

@@ -32,14 +32,6 @@ variable (W : Pieces L J) (h : W.StageInClass K)
 @[simps] def move : Pieces L J :=
   ⟨fun j => φ.toFun (W.lo j), fun j => φ.toFun (W.hi j), W.weight, fun j => r * W.shift j, fun j => φ.isSubbundlePair_toFun (h j).1 (h j).2 (W.subq j), W.nonneg⟩
 
-theorem bot_move (j) : (W.move φ h).bot j = φ.toFun (W.bot j : L.Sub ι) := (φ.map_pow (h j).1).symm
-theorem top_move (j) : (W.move φ h).top j = φ.toFun (W.top j : L.Sub ι) := (φ.map_pow (h j).2).symm
-
-variable {W} in
-theorem Has.move (x : W.Has (On S) X) (k : ∀ j, K (X j)) : (W.move φ h).Has (On (g '' S)) fun j => φ.toFun (X j) :=
-  ⟨fun j => (W.bot_move φ h j).trans_le (φ.mono (h.has_bot.3 j) (k j) (x.1 j)),
-    fun j => (φ.mono (k j) (h.has_top.3 j) (x.2 j)).trans (W.top_move φ h j).ge, fun j => φ.on (x.3 j)⟩
-
 variable [Fintype J]
 
 @[simp] theorem size_move : (W.move φ h).size = W.size := by simp [size, Pieces.exc, h _]

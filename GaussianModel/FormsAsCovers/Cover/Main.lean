@@ -1,6 +1,8 @@
 import GaussianModel.FormsAsCovers.Cover.Base.Main
 import GaussianModel.FormsAsCovers.Cover.Base.LieCoverLabels
-import GaussianModel.FormsAsCovers.Cover.Model.Main
+import GaussianModel.FormsAsCovers.Cover.Model.DegreeInvariance
+import GaussianModel.FormsAsCovers.Cover.Model.SectionAlgebra.Main
+import GaussianModel.FormsAsCovers.Period.Divisors.Main
 import GaussianModel.FormsAsCovers.Period.Local.Main
 import GaussianModel.FormsAsCovers.Period.Local.DisjointFibres
 
@@ -50,17 +52,6 @@ structure Shtukas (𝓖 : Grand.Setting L n) (𝓗 : Grand.Setting L (base n)) (
 attribute [instance] Shtukas.meets Shtukas.action
 
 variable {𝓖 : Grand.Setting L n} {𝓗 : Grand.Setting L (base n)} {R : Realisation M L'} {Γ : LanglandsGroupTheory.Labels M (Fld n)} {S : Finset (Place (Fld n))}
-
-theorem exists_model (le : legField L (base n) ≤ M.field) (group : Γ.group = Graph.Base.fixing le) (rich : (Powers.Bands.consts R.curve).Rich) (lie : Y.Lie)
-    (rank : 2 ≤ frank n) {Q : _ → _ → Set _} (generic : ∀ E u, AreEquations R E u → Q E u ∈ R.ext.copies) :
-    ∃ X : Shtukas 𝓖 𝓗 R Γ S, X.copy ∈ Q X.divisor X.unit := by
-  obtain ⟨⟨𝓜⟩, 𝓣, two⟩ := And.intro (CoverField.moderate_of_lie M lie) (CoverField.exists_two (F := .of M) n (Graph.Base.legField_base (L := L) (n := n) ▸ le))
-  obtain ⟨E, u, eqs, h⟩ := exists_true R le group rich lie rank 𝓖 𝓗 𝓜 𝓣 S
-  obtain ⟨p, ⟨U, cauchy, h⟩, m⟩ := (h.and (generic E u eqs)).exists
-  obtain ⟨J, adelic, σ, model⟩ := Model.exists_total 𝓖 𝓗 rank 𝓜 two U cauchy
-  obtain ⟨G, P, _, x, places, A, 𝒯, ⟨count, good, enough⟩, few, supply, D, true⟩ := h J adelic.legs
-  obtain ⟨_, moves, sections⟩ := model.places places fun q m p e => show (p.det, q.2) ∈ G from e ▸ m
-  exact ⟨⟨𝓜, 𝓣, E, u, eqs, p, U, cauchy, J, adelic, σ, model.1, P, x, ⟨_, places⟩, moves, sections, A, 𝒯, ⟨count, few⟩, good, supply, enough, D, true⟩, m⟩
 
 namespace Shtukas
 variable (X : Shtukas 𝓖 𝓗 R Γ S)
@@ -128,20 +119,5 @@ theorem main (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.o
   exact (sol res lie (group_eq_fixing (n := base n) abs (isTrue_base true) res).1 R (recurrence (n := n) α ramanujan) loc <|
     (Subtype.val_injective.tendsto_cofinite.eventually (S.eventually_cofinite_notMem.and satake)).mono fun v k =>
       recurs _ _ (rules.2 v k.1 (angles _ k.1) k.2)).imp_right (.imp fun f => .imp_left (density f))
-
-theorem exists_cover (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n)) (rank : 2 ≤ frank n) (M : GaussianFoundations.Integers.Cover (thetaCode L) Y) (lie : Y.Lie) :
-    ∃ (Y' : Flow) (M' : GaussianFoundations.Integers.Cover (thetaCode L) Y') (Γ : LanglandsGroupTheory.Labels M' (Fld n)) (q : flow Λ →ₜ* flow Γ) (L' : Lin) (_ : GaussianFoundations.World L') (_ : GaussianFoundations.Sheaves L')
-      (_ : GaussianFoundations.Places L') (R : Realisation M' L'), Fast.IsRestriction q ∧ Y'.Lie ∧ M.field ≤ M'.field ∧ ∀ 𝓖 𝓗 S, Nonempty (Shtukas 𝓖 𝓗 R Γ S) := by
-  obtain ⟨Y', M', Γ, q, res, lie, le⟩ := exists_restriction abs Λ M lie
-  obtain ⟨⟨L', _, _, _, R, rich⟩, leg, group⟩ := And.intro (Powers.Bands.exists_realisation_rich M') (group_eq_fixing (n := base n) abs (isTrue_base true) res)
-  exact ⟨Y', M', Γ, q, L', _, _, _, R, res, lie, le, fun _ _ _ => (exists_model (n := n) leg group rich lie rank (Q := fun _ _ => .univ) fun _ _ _ => univ_mem).nonempty⟩
-
-variable (n) in
-theorem exists_labels : ∃ (L : Lin) (_ : GaussianFoundations.World L) (_ : Arith L) (Z : Flow) (W : GaussianFoundations.Integers.Cover (thetaCode L) Z) (Λ : LanglandsGroupTheory.Labels W (Fld n)) (Fr : _),
-    LanglandsGroupTheory.IsAbsolute W ∧ Λ.IsTrue (Fast.ordinary L n) ∧ AreFrobenius Λ Fr ∧ Nonempty (Grand.Setting L n) ∧ Nonempty (Grand.Setting L (base n)) := by
-  obtain ⟨L, _, _, h⟩ := Fast.exists_arith_classFields
-  obtain ⟨Z, W, abs⟩ := LanglandsGroupTheory.CountablyMany.exists_absolute (thetaCode L)
-  obtain ⟨Λ, ord⟩ := Fast.exists_isOrdinary abs (h n)
-  exact ⟨L, _, _, Z, W, Λ, _, abs, ord.2, (exists_frobenius Λ).choose_spec, inferInstance, inferInstance⟩
 
 end FormsAsCovers.Cover

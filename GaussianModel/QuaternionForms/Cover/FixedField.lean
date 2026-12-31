@@ -75,13 +75,6 @@ namespace Scaling.Covers
 variable (c : S'.Covers S φ π)
 include c
 
-theorem fixed_of_dense [VComplete F] {S'' : Scaling N D'} {j : L →ᵥ N} (d : j.Dense) (e : ∀ σ a, S'' σ (j a) = j (S' σ a)) {x : N}
-    (f : ∀ g, π g = 1 → S'' g x = x) : ∃ a, j (φ a) = x :=
-  c.exists_pure.choose_spec.fixed c.galois d (T := fun g => S'' (g : D')⁻¹) (fun g => by simpa [expo] using Covering.scales S'' (g : D')⁻¹) (fun _ => e _) fun _ => f _ (by simp)
-
-theorem constResidue [VComplete F] [AlgClosed (Const F)] (r : ConstResidue F) : ConstResidue L :=
-  c.exists_pure.choose_spec.constResidue c.galois r fun _ => c.mem_consts
-
 abbrev hatMap : Hat F →ᵥ Hat L := Hat.map φ fun _ => c.map_const
 
 theorem hat_map (σ a) : S'.hat σ (c.hatMap a) = c.hatMap (S.hat (π σ) a) :=

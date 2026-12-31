@@ -28,15 +28,4 @@ theorem const_iff (C : (RankTwoForms.Fun K.k).Sub Unit) : K.S.V.const C ↔ ∃ 
   obtain ⟨N, n, rfl⟩ := σ.field.1 (K.S.V.le c)
   exact ⟨N, (σ.const n).1 c, rfl⟩
 
-theorem hull_image (x : X.Over V.const V.field) (Λ : ℝ) : (image σ X).hull K.S.V.const Λ = X.hull V.const Λ := Sys.hull_map _ V.le (const_iff σ) x Λ
-
-theorem exists_image (Y : Sys (RankTwoForms.Fun K.k)) : ∃ X : Sys Ω, X.Over V.const V.field ∧ (Y.Over K.S.V.const K.S.V.field → image σ X = Y) := by
-  by_cases y : Y.Over K.S.V.const K.S.V.field
-  · obtain ⟨N, A, rfl⟩ := Y.exists_rep
-    obtain ⟨c, f, p⟩ := Sys.over_sys.1 y
-    obtain ⟨N, n, rfl⟩ := (const_iff σ N).1 c
-    obtain ⟨A, a, rfl⟩ := σ.field.1 f
-    exact ⟨sys N A, Sys.over_sys.2 ⟨n, a, σ.emb.exc_apply_apply (V.le n) a ▸ p⟩, fun _ => Sys.map_sys _ (V.le n) a⟩
-  · exact ⟨1, V.width_over V.width_one, fun h => (y h).elim⟩
-
 end SteinbergRankThree.Descent.Pads

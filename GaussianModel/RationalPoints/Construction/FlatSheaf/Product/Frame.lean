@@ -55,8 +55,6 @@ def toProd : (prod f₁ f₂ W₁ W₂ d).Prod W₁ W₂ f₁ f₂ :=
     ⟨Vars.le_union_left e, Vars.le_union_right e, rfl, axes_disjoint e, fun _ => rfl, fun _ => rfl, le_rfl,
       sup_le_sup inf_le_left inf_le_right, left_eq_sup.2 (prod f₁ f₂ W₁ W₂ d n j).lo_le_hi⟩, fun _ _ => rfl⟩
 
-theorem plain_toProd : (toProd f₁ f₂ W₁ W₂ d).Plain := fun _ _ => rfl
-
 end Stages
 
 namespace Stages.Prod

@@ -49,12 +49,6 @@ theorem Family.exists_common {α : β → Type*} [∀ i, MulAction 𝔖 (α i)] 
   obtain ⟨g, f, l⟩ := Family.exists_sites x c countable_empty (by simp)
   exact ⟨g, fun i => k.fixed (f i), l.mono (subset_univ _)⟩
 
-theorem Family.exists_common_apart {α : β → Type*} [∀ i, MulAction 𝔖 (α i)] [∀ i, Nominal (α i)] (x : ∀ i, α i) (h : z ⫫ w) :
-    ∃ g : β → 𝔖, (∀ i, g i • z = z) ∧ (fun i => g i • x i) ⫫ w := by
-  obtain ⟨T, d, ⟨S, s, c, k⟩, o⟩ := h.exists_countable
-  obtain ⟨g, f, l⟩ := Family.exists_sites x c d s
-  exact ⟨g, fun i => k _ (f i), .symm ⟨T, o, l⟩⟩
-
 namespace Tight
 
 theorem of_tendsto (h : Tendsto (fun i => rks s (a i)) l (𝓝 0)) (k : Lies univ a := by exact Nominal.lies _) : Tight l a :=
@@ -64,13 +58,6 @@ theorem of_eventually (h : ∀ᶠ i in l, s ≤ v (a i)) (k : Lies univ a := by 
   of_tendsto (tendsto_nhds_of_eventually_eq (h.mono fun _ h => rks_eq_zero_of_le h (sub_one_lt s))) k
 
 theorem of_v (h : ∀ i, s ≤ v (a i)) (k : Lies univ a := by exact Nominal.lies _) : Tight l a := of_eventually (.of_forall h) k
-
-theorem of_pole {C : ℝ≥0∞} (f : C ≠ ∞) (h : ∀ᶠ i in l, pole (a i) ≤ C) (k : Lies univ a := by exact Nominal.lies _) : Tight l a := by
-  refine ⟨k, fun ε p => ⟨-((C.toReal + 1) / ε), h.mono fun i h => ?_⟩⟩
-  have q : 0 < (C.toReal + 1) / ε := by positivity
-  have := (ENNReal.ofReal_le_iff_le_toReal f).1 (le_add_self.trans ((add_le_poleAt (neg_nonpos.2 q.le) (a i)).trans h))
-  refine lt_of_mul_lt_mul_left ?_ q.le
-  rw [div_mul_cancel₀ _ p.ne']; linarith
 
 theorem of_rks_le (t : Tight l a') (h : ∀ s < 0, ∀ᶠ i in l, rks s (a i) ≤ rks s (a' i)) (k : Lies univ a := by exact Nominal.lies _) :
     Tight l a := by

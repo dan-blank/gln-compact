@@ -131,9 +131,4 @@ theorem exists_areRanks (d : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ {P �
   rw [Nat.card_Icc, add_tsub_cancel_right, nsmul_eq_mul]
   linarith only [mul_le_mul_of_nonneg_right l₁ pos.le, mul_le_mul_of_nonneg_right le (mul_nonneg mem.1 this)]
 
-theorem eventually_areRanks (d : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {Y : X.Over} {𝒰 : Ultrafilter ι} (C : ι → TrueCover Y)
-    {v W : ∀ i, Deg (C i).H}, (∀ i, X.IsBig (C i).H) → IsRooted (𝕋 := (C · |>.𝕋)) 𝒰 v W (fun i => (C i).Γ.sp (C i).Rel) → Under 𝒰 v (C · |>.p) →
-    ∃ σ, Fine.AreRanks 𝒰 (C · |>.cover) (fun i => {(W i).1}) N σ :=
-  (exists_areRanks d).mono fun _ k _ _ _ _ _ _ C _ _ x y z => (k C x y z).imp fun _ => And.left
-
 end FormsAsCovers.Summit.Robustness.Values

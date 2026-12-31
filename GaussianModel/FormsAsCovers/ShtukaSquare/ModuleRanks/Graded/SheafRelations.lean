@@ -47,23 +47,6 @@ theorem HasConsts.move (h : HasConsts 𝓡) (J) {a s} (m : s ∈ 𝓡.sec a) : m
   have := 𝓡.mul_mem (𝓡.mul_mem (h _ θ.1.2) m) (h _ θ⁻¹.1.2)
   rwa [k (), mul_assoc, ← Subring.coe_mul, Units.mul_inv, Subring.coe_one, mul_one, zero_add, add_zero, ← e] at this
 
-theorem isLow_iSup [Finite ι] {N : SubquotientModule₂ ℚ R Λ} {A : ι → ℚ → Submodule Λ N.V} {Z} (o : N.Over 𝓡) (h : ∀ i, IsLow Y 𝓡 G Z (N.mod (A i) ⊥)) : IsLow Y 𝓡 G Z (N.mod (fun t => ⨆ i, A i t) ⊥) := by
-  have := Fintype.ofFinite ι
-  choose 𝒢 m sub h using h
-  have st (i) : N.Stable 𝓡 (A i) := (h i).top
-  refine ⟨Finset.univ.biUnion 𝒢, ∑ i, m i, fun g k => (Finset.mem_biUnion.1 k).elim fun i k => sub i g k.2, o.mod (SubquotientModule₂.Stable.iSup st) SubquotientModule₂.stable_bot, ?_⟩
-  intro Ω _ Gen Rel t mem
-  let X (F : Set (ℚ × (Ω → R))) (i) : Submodule Λ (Ω → N.V) := ⨆ p ∈ F, (A i (t - p.1)).map (.pi fun ω => N.act (t - p.1) t (p.2 ω))
-  have e (F) : (N.mod (fun t => ⨆ i, A i t) ⊥).span F t = ⨆ i, X F i := by
-    simp only [X, SubquotientModule₂.span, Submodule.map_iSup]
-    exact (iSup_congr fun _ => iSup_comm).trans iSup_comm
-  rw [e Gen, e Rel, ENNReal.ofNNReal_finsetSum, Finset.sum_mul]
-  dsimp only
-  refine (G.iSup_le_sum (X Gen) _).trans (Finset.sum_le_sum fun i k => ?_)
-  refine le_trans ?_ (((h i).le t mem).trans (mul_le_mul_right (Finset.sum_le_sum_of_subset (Finset.subset_biUnion_of_mem 𝒢 k)) _))
-  dsimp only
-  exact G.anti_right (sup_le_sup_right (le_iSup (X Rel) i) _)
-
 theorem IsLow.twist {N : SubquotientModule₂ ℚ R Λ} {Z Z' : Set ℚ} (e : ℚ) (l : ∀ g ∈ Z, g + e ∈ Z') : IsLow Y 𝓡 G Z N → IsLow Y 𝓡 G Z' (N.twist e) :=
   fun ⟨_, _, k, h⟩ => ⟨_, _, Finset.forall_mem_image.2 fun g m => l g (k g m), h.twist e⟩
 
@@ -94,9 +77,6 @@ include full
 
 theorem model_ev (m : s ∈ 𝓡.sec (b - a)) : Lies unshared (π a b (ev s)).1 :=
   model_off h (full.move even m) ((Grand.Variety.lies_ev s).mono (by rintro _ ⟨u, rfl⟩; simp))
-
-theorem lies_unshared_odd_odd (m : s ∈ 𝓡.sec (b - a)) : Lies unshared (π a b (od (od s))).1 :=
-  model_off h (full.move odd (full.move odd m)) ((lies_move odd (Grand.Variety.lies_range_odd_oddEmbedding s)).mono (by rintro _ ⟨_, ⟨u, rfl⟩, rfl⟩; simp))
 
 theorem model_move (J) (m : s ∈ 𝓡.sec (b - a)) : π a b (moveHom J s) = moveConsts (lift J) (π a b s) := by
   obtain ⟨T, -, lies⟩ := h.lies
@@ -136,14 +116,6 @@ include shut mem
 theorem over_rel : (tensorSubquotient const π ⊤ (rel const π D q U)).Over 𝓡 := (over_modl_const_top_bot h full).mod SubquotientModule₂.stable_top <| .iSup fun r => by
   rintro a b s m _ ⟨w, x, rfl⟩; exact ⟨_, shut r (model_ev h full (by simpa using m)) w x, (lin_comm h full (mem r) m w).symm⟩
 
-theorem low_rel [Finite ι] (fin : ∀ r, G (U r) ⊥ ≠ ∞) : IsLow X.geometry.toSpace 𝓡 G (.range D) (tensorSubquotient const π (rel const π D q U) ⊥) := by
-  refine isLow_iSup (over_modl_const_top_bot h full) fun r => ?_
-  obtain ⟨𝒢, m, sub, thick⟩ := IsLow.twist (Z := {0}) (Z' := .range D) (D r) (by simp)
-    ⟨_, _, by simp, thick_onU h full (shut r) (J := even) (by simp) (ENNReal.coe_toNNReal (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (fin r))).ge⟩
-  refine ⟨𝒢, m, sub, SubquotientModule₂.Covers.thick thick ⟨fun t => lin const fun i => π (t - D r) t (od (q r i)), ⟨thick.1, (over_modl_const_top_bot h full).mod ?_ SubquotientModule₂.stable_bot,
-    fun m => mem_sup_left ⟨_, m, rfl⟩, fun _ m => (congrArg _ m).trans (map_zero _), fun m _ => sub_eq_zero.2 (lin_comm h full (mem r) m _).symm⟩, fun _ => G.eq_zero le_sup_left⟩⟩
-  rintro a b s m _ ⟨w, x, rfl⟩; exact ⟨_, shut r (model_ev h full (by simpa using m)) w x, (lin_comm h full (mem r) m w).symm⟩
-
 end
 
 theorem coker_onU (h : IsModel X ν τ 𝓡 π) (full : HasConsts 𝓡) {U : Submodule Λ (κ → W)} (shut : IsConstantStable const U) {m : ℝ≥0} (l : .ofReal (ν / X.tower.v) * G U ⊥ ≤ m) {𝔞}
@@ -169,80 +141,7 @@ theorem rel_narrow [Fintype ι] (h : IsModel X ν τ 𝓡 π) (full : HasConsts 
   refine mem_iSup_of_mem r ⟨w, x, .trans (congrArg (lin const · w) (funext fun i => ?_)) (lin_right ..)⟩
   rw [← h.isRep.mul (j i) (by simpa only [sub_sub_cancel] using full.move _ (mN r)), moveHom_odd, map_mul, sub_sub]; rfl
 
-theorem rank_le_of (rank : IsRank 𝓡₀ ρ) (le : 𝓡₀ ≤ 𝓡) (shut : ∀ r, IsConstantStable const (U r)) {A A'} (o : (tensorSubquotient const π A (rel const π D q U)).Over 𝓡)
-    (o' : (tensorSubquotient const π' A' (rel const π' D q' U)).Over 𝓡) (k k' : ℚ → consts X.Lim) (off : ∀ t, Lies unshared (k' t).1)
-    (comm : ∀ a b, ∀ s ∈ 𝓡.sec (b - a), k b * π a b (ev s) = π' a b (ev s) * k a)
-    (rows : ∀ t r i, k t * π (t - D r) t (od (q r i)) = π' (t - D r) t (od (q' r i)) * k' (t - D r)) (into : ∀ t, ∀ ξ ∈ A t, const (k t) ξ ∈ A' t)
-    (onto : ∀ t, ∀ ξ ∈ A' t, ∃ η ∈ A t, const (k t) η = const (π' t t 1) ξ) : ρ (tensorSubquotient const π' A' (rel const π' D q' U)) ≤ ρ (tensorSubquotient const π A (rel const π D q U)) := by
-  refine (rank.mono le).onto (f := (const <| k ·)) ⟨o, o', fun m => mem_sup_left (into _ _ m), fun {t _} _ m => ?_, fun m _ => ?_⟩ fun t => ?_
-  · refine (iSup_le fun r => map_le_iff_le_comap.2 fun w x => mem_iSup_of_mem r ⟨_, shut r (off (t - D r)) w x, ?_⟩ : rel const π D q U t ≤ (rel const π' D q' U t).comap (const (k t))) m
-    rw [lin_left, ← lin_right]; simp only [rows]
-  · simp only [← Module.End.mul_apply, ← map_mul, comm _ _ _ m, sub_self, zero_mem]
-  · rintro _ ⟨ξ, x, rfl⟩; exact mem_sup_left (by simpa using onto t ξ x)
-
 variable (rank : IsRank 𝓡₀ ρ) (le : 𝓡₀ ≤ 𝓡) (full : HasConsts 𝓡) (shut : ∀ r, IsConstantStable const (U r)) (mem : ∀ r i, q r i ∈ 𝓡.sec (D r))
 include rank le full shut mem
-
-theorem exists_corner (h : IsModel X ν τ 𝓡 π) (fin : ρ (tensorSubquotient const π ⊤ (rel const π D q U)) ≠ ∞) {x : ℝ} (i : x ∈ Set.Ioc 0 1) :
-    ∃ π', IsModel X (x * ν) τ 𝓡 π' ∧ ρ (tensorSubquotient const π' ⊤ (rel const π' D q U)) = .ofReal x * ρ (tensorSubquotient const π ⊤ (rel const π D q U)) := by
-  obtain ⟨T, count, corner⟩ := h.corner; obtain ⟨T', count', lies⟩ := h.lies
-  obtain ⟨j, off⟩ := exists_sites_embedding (count.union count')
-  let J := (Function.Embedding.sectR 0 Site).trans j
-  let φ := (moveConsts J).comp (value X).symm.toRingHom
-  have on (c) : Lies (T ∪ T')ᶜ (φ c).1 := (lies_move J (Nominal.lies _)).mono (by rintro _ ⟨u, -, rfl⟩; exact off _)
-  have comm (c) {a b s} (m : s ∈ 𝓡.sec (b - a)) : Commute (moveConsts odd (φ c)) (π a b s) := Subtype.ext <| Apart.comm <| (lies_move odd (on c)).apart (lies m (Nominal.lies s)) <|
-    Set.disjoint_left.2 (by rintro _ ⟨u, n, rfl⟩; simpa using fun k => n (.inr k))
-  have mq (t r i) : od (q r i) ∈ 𝓡.sec (t - (t - D r)) := by simpa using! full.move odd (mem r i)
-  obtain ⟨p, idem, norm⟩ := exists_idempotent (R := UltraPower K late) i.1.le i.2
-  have norm' : ‖(φ p).1‖ = x := (Diagonal.norm_ringHom ((consts X.Lim).subtype.comp φ) p).trans norm
-  have h' := (corner (φ p) (moveConsts odd (φ p)) (by rw [← map_mul, idem]) (fun e => by simp [e, i.1.ne] at norm') ((on p).mono (by simp)) rfl).1
-  have o := over_rel h full shut mem; have o' := over_rel h' full shut mem
-  have ends (c) : const (moveConsts odd (φ c)) ∈ (tensorSubquotient const π ⊤ (rel const π D q U)).ends 𝓡 := ⟨fun a b s m => (comm c (full.move even m)).map const, fun t ξ => ⟨id, fun m =>
-    (iSup_le fun r => map_le_iff_le_comap.2 fun w x => mem_iSup_of_mem r ⟨_, shut r (c := moveConsts odd (φ c)) (lies_odd _) w x, by rw [lin_left, ← lin_right]; simp only [(comm c (mq t r _)).eq]⟩ :
-      rel const π D q U t ≤ (rel const π D q U t).comap (const (moveConsts odd (φ c)))) m⟩⟩
-  refine ⟨_, norm' ▸ h', .trans ?_ (norm ▸ (rank.mono le).corner o fin (const.comp ((moveConsts odd).comp φ)) ends p)⟩
-  replace idem : moveConsts odd (φ p) * moveConsts odd (φ p) = moveConsts odd (φ p) := by rw [← map_mul, ← map_mul, idem]
-  replace o := o.sub (o.top.map (ends p)); replace comm := @comm p
-  have off : Lies unshared (moveConsts odd (φ p)).1 := lies_odd _
-  simp only [RingHom.comp_apply]; generalize moveConsts odd (φ p) = e at idem o o' comm off
-  have one {a b s} (m : s ∈ 𝓡.sec (b - a)) : e * π a b s = e * π a b s * e := by rw [mul_assoc, ← (comm m).eq, ← mul_assoc, idem]
-  have two {a b s} (m : s ∈ 𝓡.sec (b - a)) : e * (e * π a b s) = π a b s * e := by rw [← mul_assoc, idem, (comm m).eq]
-  refine (rank_le_of rank le shut o o' (fun _ => e) (fun _ => e) (fun _ => off) (fun _ _ _ m => one (full.move even m)) (fun _ _ _ => one (mq ..)) (fun _ _ _ => trivial) fun t ξ _ => ?_).antisymm
-    (rank_le_of rank le shut o' o (fun _ => e) (fun _ => e) (fun _ => off) (fun _ _ _ m => two (full.move even m)) (fun _ _ _ => two (mq ..)) (fun _ ξ _ => ⟨ξ, trivial, rfl⟩) ?_)
-  · exact ⟨_, ⟨const (π t t 1) ξ, trivial, rfl⟩, by simp only [← Module.End.mul_apply, ← map_mul, ← mul_assoc, idem]⟩
-  · rintro t _ ⟨ξ, -, rfl⟩; exact ⟨const (π t t 1) ξ, trivial, by simp only [← Module.End.mul_apply, ← map_mul, (comm (𝓡.one_mem' t)).eq]⟩
-
-theorem rank_scale (h : IsModel X ν τ 𝓡 π) (h' : IsModel X ν' τ' 𝓡 π') (l : τ ≤ τ') (fin : ρ (tensorSubquotient const π ⊤ (rel const π D q U)) ≠ ∞)
-    (fin' : ρ (tensorSubquotient const π' ⊤ (rel const π' D q U)) ≠ ∞) : .ofReal ν' * ρ (tensorSubquotient const π ⊤ (rel const π D q U)) ≤ .ofReal ν * ρ (tensorSubquotient const π' ⊤ (rel const π' D q U)) := by
-  have p : 0 < ν := h.comes.pos; have p' : 0 < ν' := h'.comes.pos
-  obtain ⟨α, a, ea⟩ := exists_corner rank le full shut mem h fin (x := ν' / (ν + ν')) ⟨by positivity, (div_le_one (by positivity)).2 (by linarith)⟩
-  obtain ⟨β, b, eb⟩ := exists_corner rank le full shut mem h' fin' (x := ν / (ν + ν')) ⟨by positivity, (div_le_one (by positivity)).2 (by linarith)⟩
-  rw [div_mul_comm] at b
-  obtain ⟨k, e⟩ := (b.truncate l).unique a
-  let c (t) : consts X.Lim := if t ≤ τ then moveConsts odd (k t) else 0
-  have comm {s t f} (m : f ∈ 𝓡.sec (t - s)) : c t * β s t f = α s t f * c s := by
-    have := e (a := s) (b := t) (s := f) m
-    obtain x | x := le_or_gt t τ; swap; simp [c, x.not_ge, a.zero m (.inr x)]
-    simp only [x, ↓reduceIte] at this
-    obtain y | y := le_or_gt s τ
-    · simp only [c, x, y, ↓reduceIte]; exact Subtype.ext this
-    · simp only [c, x, y.not_ge, ↓reduceIte, mul_zero]; exact Subtype.ext (this.trans (by simp [a.zero m (.inl y)]))
-  have := rank_le_of rank le shut (over_rel b full shut mem) (over_rel a full shut mem) c c
-    (fun t => by simp only [c]; split_ifs; exacts [lies_odd _, .of_fixed smul_zero]) (fun _ _ _ m => comm (full.move even m))
-    (fun _ r i => comm (by simpa using! full.move odd (mem r i))) (fun _ _ _ => trivial) fun t ξ _ => ⟨const (moveConsts odd (k t)⁻¹.1 * α t t 1) ξ, trivial, by
-      obtain x | x := le_or_gt t τ; swap; simp [a.zero (𝓡.one_mem' t) (.inr x)]
-      simp only [c, x, ↓reduceIte, ← Module.End.mul_apply, ← map_mul, ← mul_assoc, Units.mul_inv, map_one, one_mul]⟩
-  replace := mul_le_mul_right this (.ofReal (ν + ν'))
-  rwa [ea, eb, ← mul_assoc, ← mul_assoc, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), mul_div_cancel₀ _ (by positivity), mul_div_cancel₀ _ (by positivity)] at this
-
-theorem rank_left (h : IsModel X ν τ 𝓡 π) (θ : (consts X.Lim)ˣ) :
-    ρ (tensorSubquotient const π ⊤ (rel const π D (fun r i => od θ.1.1 * q r i) U)) ≤ ρ (tensorSubquotient const π ⊤ (rel const π D q U)) := by
-  have c (c : consts X.Lim) (t) : od (od c.1) ∈ 𝓡.sec (t - t) := by simpa using! full.move odd (full.move odd (full _ c.2))
-  refine rank_le_of rank le shut (over_rel h full shut mem) (over_rel h full shut fun r i => by simpa using! 𝓡.mul_mem (full.move odd (full _ θ.1.2)) (mem r i))
-    (fun t => π t t (od (od θ.1.1))) 1 (fun _ => .of_fixed smul_one) (fun a b s m => ?_) (fun t r i => ?_) (fun _ _ _ => trivial) fun t ξ _ => ⟨const (π t t (od (od θ⁻¹.1.1))) ξ, trivial, ?_⟩
-  · have k : ev s ∈ _ := full.move even m
-    rw [← h.isRep.mul (c ..) k, ← h.isRep.mul k (c ..), (commute_evenEmbedding_oddEmbedding ..).eq]
-  · rw [← h.isRep.mul (c ..) (by simpa using! full.move odd (mem r i)), map_mul]; exact (mul_one _).symm
-  · rw [← Module.End.mul_apply, ← map_mul, ← h.isRep.mul (c ..) (c ..), ← map_mul, ← map_mul, ← Subring.coe_mul]; simp
 
 end FormsAsCovers.Blur.ModuleRanks.Layer

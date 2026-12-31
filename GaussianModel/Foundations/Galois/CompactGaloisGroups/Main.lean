@@ -99,34 +99,4 @@ theorem exists_action {Ω : Lin} [Tensor Ω] [Complete Ω] (σ : G → SitedFiel
 
 end Example
 
-variable (G) in
-theorem every_group_occurs [CompactSpace G] [T2Space G] :
-    ∃ (L : Lin) (_ : Tensor L) (_ : Complete L) (ρ : Action G L), ρ.Faithful ∧ ρ.fixed.Rich := by
-  borelize G
-  let μ : Measure G := .inv (.haarMeasure ⊤)
-  have : IsProbabilityMeasure μ := ⟨by simpa [μ, Measure.inv_apply] using Measure.haarMeasure_self (G := G) (K₀ := ⊤)⟩
-  have mp (g : G) := measurePreserving_mul_right μ g⁻¹
-  obtain ⟨Ω, _, _, σ, k, u, packs, swaps, fixed, shift, d⟩ := Example.exists_field μ mp
-  obtain ⟨F, ρ, e, mem⟩ := Example.exists_action σ
-  have l : k ≤ ρ.fixed.image F.incl := fun ι _ X x => by
-    have f g : σ g X = X := fixed g x
-    obtain ⟨Y, rfl⟩ := F.exists_incl (mem (f 1) (by simp [f]) (by simp [f, continuous_const]))
-    exact ⟨Y, ρ.fixed_apply.2 fun g => F.incl.eq_iff.1 (by rw [e, f]), rfl⟩
-  refine ⟨F.lin, inferInstance, inferInstance, ρ, fun g h => ?_, .of_image F.incl ⟨packs.mono l, swaps.mono l le_top⟩⟩
-  by_contra n
-  obtain ⟨V, V', o, o', a, b, dis⟩ := t2_separation n
-  have m := o.measurableSet
-  have c : Continuous (σ · (u V)) := continuous_iff_continuousAt.2 fun g => tendsto_iff_dist_tendsto_zero.2 <| by
-    let f : C(G, C(G, G)) := ContinuousMap.curry ⟨fun p : G × G => p.2 * p.1⁻¹, by fun_prop⟩
-    simp only [shift _ _ m, d _ _ ((mp _).measurable m) ((mp _).measurable m)]
-    have := tendsto_measure_symmDiff_preimage_nhds_zero (μ := μ) (ν := μ) (f := f) (g := f g) (f.continuous.tendsto g)
-      (.of_forall mp) (mp g) m.nullMeasurableSet (measure_ne_top μ V)
-    exact ((ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp this :)
-  obtain ⟨Y, y⟩ := F.exists_incl <| mem (by simp [shift _ _ m])
-    (fun g h => by rw [shift _ _ m, shift _ _ m, shift _ _ ((mp g).measurable m)]; simp [Set.preimage, mul_assoc]) c
-  have z := d _ _ m ((mp g).measurable m)
-  rw [← shift _ _ m, ← y, ← e, h, dist_self, eq_comm, measureReal_eq_zero_iff] at z
-  exact (o.inter (o'.preimage (continuous_mul_const g⁻¹))).measure_ne_zero μ ⟨g, a, by simpa⟩
-    (measure_mono_null (fun x i => .inl ⟨i.1, Set.disjoint_right.1 dis i.2⟩) z)
-
 end GaussianFoundations.Galois

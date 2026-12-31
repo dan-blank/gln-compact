@@ -68,8 +68,6 @@ end Gauge.IsBoundedOnFrames
 
 variable (v)
 
-theorem dom_move (a : v.dom T A) (g) : v.dom (T.move g) (perm g A) := ⟨v.field.perm_mem g a.1, by simpa [Equiv.image_compl] using On.image a.2 g⟩
-
 def degreeGauge (w : ℝ) : v.Gauge where
   frames := {T | T ∈ v.frames ∧ w ≤ T.width}
   move_mem m g := ⟨v.move_mem m.1 g, m.2⟩

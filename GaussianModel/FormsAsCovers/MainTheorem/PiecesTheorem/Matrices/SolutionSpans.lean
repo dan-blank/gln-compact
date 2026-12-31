@@ -77,56 +77,6 @@ abbrev left (a : Ω) : Ω →ₗ[Ωᵐᵒᵖ] Ω := DistribSMul.toLinearMap _ _ 
 namespace Mirror
 variable [Zero E] {val : E → Ω} (A : Mirror K val) (Z : α → α → E) (o : α) {ι : Type} {u : E} (one : val u = 1)
 
-theorem tendsto_finite (t : γ → E) : Tendsto (fun n : ℕ => mass (⨆ g, (solve (A.act n <| Z · ·) o).map (A.act n (t g))) / n ^ 2) atTop
-    (𝓝 (mass (⨆ g, (solve (left <| val <| Z · ·) o).map (left (val (t g)))))) := by
-  have e {α β : Type} [Fintype α] [Fintype β] (x : α → β → Ω) : len (blocks (left <| x · ·)) = Mx.rk (.of x) :=
-    congrArg len (LinearMap.ext fun _ => funext fun _ => blocks_apply ..)
-  simp only [← len_stack (A.act _) (A.zero.2 _), sub_div]
-  rw [← len_stack (left <| val ·) (LinearMap.ext (by simp [A.zero.1])), e, e]; exact (A.ranks _).sub (A.ranks _)
-
 include one
-
-theorem tendsto_map (t : γ → E) (s : ∀ n, γ → A.V n →ₗ[Kᵐᵒᵖ] A.V n) (h : ∀ n g, A.act n u ∘ₗ s n g = A.act n (t g)) :
-    Tendsto (fun n : ℕ => mass (⨆ g, (solve (A.act n <| Z · ·) o).map (s n g)) / n ^ 2) atTop (𝓝 (mass (⨆ g, (solve (left <| val <| Z · ·) o).map (left (val (t g)))))) := by
-  have a := A.tendsto_finite Z o t
-  simp only [← h, Submodule.map_comp, ← Submodule.map_iSup] at a
-  have b := a.add (A.size.sub (A.ranks fun _ _ : Unit => u))
-  rw [Mx.rk_unit, of_apply, one, rkOf_field, norm_one, sub_self, add_zero] at b
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le a b (fun n => ?_) fun n => ?_ <;> simp only [← sub_div, ← add_div] <;> gcongr
-  · exact (le_add_of_nonneg_right ENNReal.toReal_nonneg).trans (mass_map ..).le
-  have k : len (blocks fun _ _ : Unit => A.act n u) ≤ len (A.act n u) := ENNReal.toReal_mono (Rk_ne_top (Submodule.fg_range _) _) <|
-    le_trans (Rk.mono (by rintro _ ⟨x, rfl⟩; exact ⟨_, ⟨x (), rfl⟩, funext (by simp [blocks_apply])⟩) (Submodule.map_bot _).le) (Rk.map_le (LinearMap.pi fun _ : Unit => .id) ..)
-  unfold mass; linarith [(len_map (A.act n u) (X := ⨆ g, (solve (A.act n <| Z · ·) o).map (s n g)) bot_le bot_le).2]
-
-theorem tendsto_span (t : ι → E) (s : ∀ n, ι → A.V n →ₗ[Kᵐᵒᵖ] A.V n) (h : ∀ n g, A.act n u ∘ₗ s n g = A.act n (t g))
-    (double : ∀ n > 0, ∃ (x : Fin 2 × Fin 2 → A.V n →ₗ[Kᵐᵒᵖ] A.V (2 * n)) (y : _ → A.W n →ₗ[Kᵐᵒᵖ] A.W (2 * n)), ⨆ j, (x j).range = ⊤ ∧
-      ∀ j v, (∀ e, A.act _ e (x j v) = y j (A.act n e v)) ∧ ∀ g, s _ g (x j v) = x j (s n g v)) :
-    Tendsto (fun n : ℕ => mass (⨆ g, (solve (A.act n <| Z · ·) o).map (s n g)) / n ^ 2) atTop (𝓝 (mass (⨆ g, (solve (left <| val <| Z · ·) o).map (left (val (t g)))))) := by
-  have lim (F : Finset ι) := A.tendsto_map Z o one (fun g : F => t g) (s · ·) (h · ·)
-  refine tendsto_order.2 ⟨fun r l => ?_, fun r l => ?_⟩
-  · obtain ⟨F, l⟩ := exists_finite _ l
-    exact ((lim F).eventually_const_lt l).mono fun n k => k.trans_le (div_le_div_of_nonneg_right (mass_mono (iSup_le fun g => le_iSup_of_le g.1 le_rfl)) (sq_nonneg _))
-  filter_upwards [eventually_gt_atTop 0, A.size.eventually_lt_const (lt_add_of_pos_right _ (sub_pos.2 l))] with n pos small
-  refine lt_of_le_of_lt (b := mass (⊤ : Submodule Kᵐᵒᵖ (A.V n)) / n ^ 2 - 1 + mass (⨆ g, (solve (left <| val <| Z · ·) o).map (left (val (t g))))) (not_lt.1 fun l => ?_) (by linarith)
-  obtain ⟨F, l⟩ := exists_finite _ ((lt_div_iff₀ (by positivity)).1 l)
-  let X (n) := ⨆ g : F, (solve (A.act n <| Z · ·) o).map (s n g)
-  let c (n) := mass (⊤ : Submodule Kᵐᵒᵖ (A.V n)) / n ^ 2 - mass (X n) / n ^ 2
-  have step {n} (p : 0 < n) : c (2 * n) ≤ c n := by
-    obtain ⟨x, y, e, comm⟩ := double n p
-    have k : Rk ⊤ (X (2 * n)) ≤ 4 * Rk ⊤ (X n) := by
-      rw [← e]
-      refine (Rk.iSup_le_sum _ _).trans ((Finset.sum_le_sum fun j _ => le_trans (Rk.mono (Submodule.map_top _).ge ?_) (Rk.map_le _ _ (X n))).trans (by simp))
-      refine (Submodule.map_iSup ..).trans_le (iSup_mono fun g => ?_)
-      rintro _ ⟨_, ⟨_, m, rfl⟩, rfl⟩
-      obtain ⟨v, z, rfl⟩ := mem_solve.1 m
-      exact ⟨_, mem_solve.2 ⟨(x j <| v ·), fun a => by simp only [(comm ..).1, ← map_sum, z, map_zero], rfl⟩, (comm ..).2 _⟩
-    replace k := ENNReal.toReal_mono (ENNReal.mul_ne_top (by simp) (Rk_finite _ _)) k
-    simp only [c, ← sub_div, mass_sub le_top]; grw [k]; exact le_of_eq (by simp; ring)
-  have k := le_of_tendsto' (b := c n) ((A.size.sub (lim F)).comp ((tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const' pos)) fun k => show c (2 ^ k * n) ≤ _ by
-    induction k with
-    | zero => rw [pow_zero, one_mul]
-    | succ k ih => rw [pow_succ', mul_assoc]; exact (step (by positivity)).trans ih
-  rw [← lt_div_iff₀ (by positivity)] at l
-  linarith [mass_mono (iSup_le fun g : F => le_iSup (fun g => (solve (left <| val <| Z · ·) o).map (left (val (t g)))) g.1)]
 
 end FormsAsCovers.Summit.Prime.Yoneda.Mirror

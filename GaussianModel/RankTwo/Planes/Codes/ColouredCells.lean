@@ -23,8 +23,6 @@ theorem exists_colour [Letters.Clear n] (c) : ∃ a ∈ P.pts, colour k a = c :=
   obtain ⟨a, h⟩ := colour_surjective k (u • c)
   exact ⟨_, m a, by rw [colour_smul, h, smul_smul, map_pow, e, one_smul]⟩
 
-theorem place_eq (Z a) : Letters.place Z k a = (lat Z a, colour k a) := rfl
-
 theorem tendsto_class {C : Type} [AddCommGroup C] [Fintype C] [DecidableEq C] (χ : Pt →+ C) (onto : Function.Surjective χ) (lo : Axis → ℝ) (len : ℝ) (c) :
     Tendsto (fun N : ℕ => (({a ∈ points P N lo len | χ a = c} : Finset _).card / N ^ 2 : ℝ))
       atTop (𝓝 (max len 0 ^ (2 * fldDeg) * archNorm P.area.val.1 / Fintype.card C)) := by

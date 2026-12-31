@@ -86,10 +86,6 @@ theorem parts_tiny {f} (h : f ∈ S.coords) : ⟨_, h.1⟩ ∈ S.tiny 𝔉 ∧ �
     fun h => ⟨fun k => (h k).mono fun _ x p => (Complex.abs_re_le_norm _).trans (x p), fun k => (h k).mono fun _ x p => (Complex.abs_im_le_norm _).trans (x p)⟩⟩
 
 theorem co_eq_zero {f} (h : f ∈ S.coords) : S.co f = 0 ↔ S.Tiny f := by rw [co_eq h, ComplexifiedQuotient.eq_zero_iff]; exact parts_tiny h
-theorem scalar_one : S.scalar 1 = 1 := (scalar_eq (.const 1)).trans (map_one _)
-theorem scalar_mul {b} (s : Slow S.l b) (t : Slow S.l c) : S.scalar (b * c) = S.scalar b * S.scalar c := by
-  rw [scalar_eq s, scalar_eq t, ← map_mul]; exact (scalar_eq (s.mul t)).trans (of_congr fun _ _ => congrArg _ (map_mul ..))
-
 theorem cl_smul (s : Slow S.l c) (h : u ∈ moderate P S.l) : S.cl (fun i => c i • u i) = S.scalar c * S.cl u := by
   rw [scalar_eq s, cl_eq h, cl_eq (moderate_smul s h), ← map_mul]
   exact of_congr fun i _ => (Space.cls_smul _ (moderate_div h i)).trans (by simp [var])

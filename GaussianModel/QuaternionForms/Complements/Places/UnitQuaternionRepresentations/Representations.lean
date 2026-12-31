@@ -69,8 +69,6 @@ def coordinates : (Fin (n + 1) → ℂ) ≃ₗ[ℂ] Tensors n := .ofBijective
 
 def weights : Basis (Fin (n + 1)) ℂ (Tensors n) := (Pi.basisFun ℂ _).map (coordinates n)
 
-theorem finrank_spin : finrank ℂ (Tensors n) = n + 1 := by simpa using finrank_eq_card_basis (weights n)
-
 theorem spin_weights (z : Circle) (k) : spin n (ofCircle z) (weights n k) = z.1 ^ (n - 2 * k.1 : ℤ) • weights n k := by
   have w (f) : (weights n k).1 f = if count n f = k then 1 else 0 := by rw [← Pi.single_apply, ← Pi.basisFun_apply ℂ]; rfl
   ext f
@@ -136,11 +134,5 @@ theorem spinDim_eq : (spinDim n H : ℝ) = spinCoeff H n 1 := by
   refine ofReal_injective (.trans ?_ (trace_spinFixed n H 1))
   rw [map_one, LinearMap.trace_one]
   exact congrArg (fun U : Submodule ℂ (Tensors n) => (finrank ℂ U : ℂ)) (le_antisymm (fun x m g => m ⟨g.1.1, g.2⟩) fun x m g => m ⟨⟨g.1, H.le_normalizer g.2⟩, g.2⟩)
-
-theorem hasSum_trace {D : Type} [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] (Y : Shape D) {σ : D} (p : 0 < pos σ) :
-    HasSum (fun n : ℕ => Real.exp (-(n / 2) * pos σ) • (spinFixed n Y.H ⟨Y.rot σ, Y.rot_mem_normalizer σ⟩).trace ℂ _) (Y.density 1 1 σ).toReal := by
-  rw [Y.density_one_one]
-  refine (hasSum_ofReal.2 (hasSum_newton Y.H (Factors.radius_lt p) _)).congr_fun fun n => ?_
-  rw [trace_spinFixed, ← Real.exp_nat_mul]; simp; left; ring_nf
 
 end QuaternionForms.Text.Spins

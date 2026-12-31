@@ -95,9 +95,6 @@ theorem i_smul (p : M k) : (⟨0, 1⟩ : GaussianInt) • p = turn p := sqrtd_sm
 theorem coord_neg (p : M k) : coord (-p) = ![coord p 0, coord p 1, coord p 2, -coord p 3] := by cases p using M.cases <;> simp
 theorem coord_turn (p : M k) : coord (turn p) = ![coord p 0, -coord p 1, coord p 2, Ground.i * coord p 3] := by cases p using M.cases <;> simp
 
-theorem mem_line_neg {p : M k} {v} : v ∈ line (-p) ↔ ![v 0, v 1, v 2, -v 3] ∈ line p := by
-  simp [line, Submodule.mem_span_singleton, coord_neg, funext_iff, Fin.forall_fin_succ, neg_eq_iff_eq_neg]
-
 theorem mem_line_turn {p : M k} {v} : v ∈ line p ↔ ![v 0, -v 1, v 2, (Ground.i : k) * v 3] ∈ line (turn p) := by
   have i : (Ground.i : k) ≠ 0 := by have := Ground.i_sq (k := k); grind
   simp [line, Submodule.mem_span_singleton, coord_turn, funext_iff, Fin.forall_fin_succ, mul_left_comm _ (Ground.i : k), i]
@@ -106,9 +103,6 @@ theorem pencil_turn (p : M k) : pencil (turn p) = k ∙ ![pen p 0, -pen p 1] := 
   cases p using M.cases
   · rw [← Submodule.span_neg]; simp [pencil]
   · simp [pencil]
-
-theorem mem_pencil_turn {p : M k} {v} : v ∈ pencil (turn p) ↔ ![v 0, -v 1] ∈ pencil p := by
-  rw [pencil_turn]; simp [pencil, Submodule.mem_span_singleton, funext_iff, neg_eq_iff_eq_neg]
 
 variable [Fintype α]
 
@@ -136,9 +130,6 @@ theorem sum_row (s : Finset β) (a : β → α → GaussianInt) : row (∑ b ∈
 
 theorem row_rows [Fintype β] (c : β → GaussianInt) (A : Matrix β α GaussianInt) : row c (rows A p) = row (A.vecMul c) p := by
   rw [Matrix.vecMul_eq_sum, sum_row]; simp only [smul_row]; rfl
-
-theorem rows_rows [Fintype β] (B : Matrix γ β GaussianInt) (A : Matrix β α GaussianInt) : rows B (rows A p) = rows (B * A) p :=
-  funext fun _ => row_rows ..
 
 end M
 end GaussianFoundations.Points

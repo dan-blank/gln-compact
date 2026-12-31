@@ -54,9 +54,6 @@ theorem Chain.flip {T} {y : F.V g → (Fin l → F.V a) → F.V b → k} (h : F.
 theorem Ker.flip {T} {f : (Fin l → F.V a) → _} (h : F.Ker T g b f) : F.Ker (T ∘ Fin.rev) b g fun z => turn (f (z ∘ Fin.rev)) :=
   ⟨fun _ => turn_deg (h.1 _), by simpa only [double_turn] using h.2.flip⟩
 
-theorem ker_flip {T} {f : (Fin l → F.V a) → _} : (F.Ker (T ∘ Fin.rev) b g fun z => turn (f (z ∘ Fin.rev))) ↔ F.Ker T g b f :=
-  ⟨fun h => by simpa [Function.comp_def] using h.flip, .flip⟩
-
 theorem Chain.exists {T} {y : F.V g → (Fin l → F.V a) → F.V b → k} (h : F.Chain T y) : ∃ f, F.Ker T g b f ∧ ∀ p z q, F.double g b (f z) p q = y p z q := by
   have norm {T g b} {y : F.V g → (Fin l → F.V a) → F.V b → k} (h : F.Chain T y) (u z) : ∃ f ∈ X.deg b, ∀ q, F.cov b q f = y u z q := by
     cases l
@@ -135,12 +132,6 @@ structure Ample (t c : ℕ) : Prop where
     0 ≤ e.degree a → S.Positive (fun n : ℕ+ => S.omega (s * n) ((n : ℕ) • (a + c • S.x.deg)) (E n)) (c • S.x.deg)
 
 variable (S) in
-theorem exists_ample (t) : ∃ c, S.Ample t c := by
-  obtain ⟨m, top⟩ := S.exactFamilyAt_top
-  obtain ⟨c, x, y, z⟩ := ((S.eventually_big t _).and ((eventually_le S.pos 0 m).and ((Set.finite_Iic t).eventually_all.2 fun s _ => S.eventually_positive s))).exists
-  exact ⟨c, x, fun h => ⟨.top, fun j p => top _ _ p fun i => by have := y i; have := h i; have := S.nonneg j i; simp at *; linarith⟩, z⟩
-
-variable (S) in
 abbrev leg (c : ℕ) := c • S.x.deg + c • S.x.deg
 
 variable (S) in
@@ -197,11 +188,6 @@ theorem sec (hb : S.Big t b) {n : ℕ+} {v} : v ∈ Digit.sec (S.towers g c T n)
     obtain ⟨v, m, eq⟩ := (h.lin le hg hb (y := S.F.coord _ fun z => S.F.coords _ (f z.1) z.2)).2 ker.2
     rwa [← S.F.form_coord _ fun z : _ × _ => S.F.coords_deg (ker.1 z.1) z.2, ← eq, S.F.form_coord _ (mem_sec.1 m).1]
 
-theorem ker_iff (hb : S.Big t b) {n : ℕ+} {f : _ → _} (m : ∀ z, f z ∈ (X.prod X).deg ((n : ℕ) • g, (n : ℕ) • b)) :
-    S.F.Ker (T · * n) ((n : ℕ) • g) ((n : ℕ) • b) f ↔ (fun z => S.F.coords _ (f z.1) z.2) ∈ Digit.sec (S.towers g c T n) ((n : ℕ) • b) :=
-  .trans ⟨fun k => ⟨f, k, rfl⟩, fun ⟨f', k, e⟩ => by
-    convert k; ext z; rw [← S.F.gather_coords (m z), ← S.F.gather_coords (k.1 z)]; exact congrArg _ (funext fun p => (congrFun e (z, p)).symm)⟩ (h.sec le hg hb).symm
-
 end Ample
 
 theorem size_leg (S : Setup d X) (g) : ∃ C, ∀ n : ℕ+, card (S.F.V ((n : ℕ) • g)) ≤ C * n ^ d :=
@@ -210,54 +196,6 @@ theorem size_leg (S : Setup d X) (g) : ∃ C, ∀ n : ℕ+, card (S.F.V ((n : �
 
 theorem size_legs (S : Setup d X) (g l) : ∃ C, ∀ n : ℕ+, card (Fin l → S.F.V ((n : ℕ) • g)) ≤ C * n ^ (l * d) :=
   have ⟨C, le⟩ := S.size_leg g; ⟨C ^ l, fun n => by simpa [pow_mul', mul_pow] using Nat.pow_le_pow_left (le n) l⟩
-
-set_option maxHeartbeats 600000 in
-variable (S) in
-theorem exists_combination : ∃ (t : ℕ) (κ : Fin (t + 1) → ℝ), ∀ c, S.Ample t c → ∀ (l : ℕ) g, ∀ᶠ m : ℕ in atTop, ∀ b, ∀ᶠ ν in S.counts b,
-    ∑ T : Fin (l + 1) → _, (∏ j, κ (T j)) * ν.val (l * d + d) (fun n => ⟨S.towers (g + m • S.x.deg) c (T ·) n, (n : ℕ) • b⟩) = ν.line (b + l • S.leg c + (g + m • S.x.deg)) := by
-  obtain ⟨D, slopes⟩ := S.exists_slopes
-  obtain ⟨κ, zero, lead⟩ : ∃ κ : Fin (D + 2) → ℝ, ∑ t, κ t = 0 ∧ ∀ L f, f 0 = 0 → Lead d D (D + 1) (L / d.factorial) f → ∑ t, κ t * f t = -L := by
-    obtain ⟨κ, eq⟩ := exists_weights d D
-    refine ⟨Fin.cons (∑ t : Fin (D + 1), d.factorial * κ (t + 1)) fun t => -(d.factorial * κ (t + 1)), by simp, fun L f z h => ?_⟩
-    have := eq _ f h
-    rw [← Ico_add_one_right_eq_Icc, sum_Ico_eq_sum_range, sum_range, eq_div_iff (by positivity)] at this
-    rw [Fin.sum_univ_succ, ← this]; simp [z, sum_mul, add_comm 1, mul_rotate (d.factorial : ℝ)]
-  refine ⟨D + 1, κ, fun c h l g => ?_⟩
-  filter_upwards [(Set.finite_Iic l).eventually_all.2 fun j _ => slopes 0 0 (D + 1) (j • S.leg c + g), eventually_le S.pos (g - S.leg c) 0] with m slope high b
-  replace high : S.High c (g + m • S.x.deg) := by rwa [sub_add_eq_add_sub] at high
-  simp only [add_assoc _ g, zero_smul, smul_zero, add_zero, Set.mem_Iic] at slope
-  generalize g + m • S.x.deg = g at *
-  have path (ν : S.Count) : Path ν.l (fun n => n) id := .of_forall fun _ => rfl
-  have small (ν : S.Count) (l) := Small.prod ⟨(S.size_legs (S.leg c) l).imp fun _ => .of_forall⟩ ((path ν).small (S := S) (.smul .refl g))
-  have pos {l} (T : Fin (l + 1) → Fin (D + 2)) := h.positive (T · |>.is_le) high
-  have thin (ν : S.Count) (a b) : ν.thick 0 a b = 0 := sub_eq_zero.2 (congrArg _ (funext fun n => congrArg (Obj.mk · _) (funext fun _ => Submodule.ext fun _ => forall_congr' fun γ => absurd γ.2 (by simp))))
-  induction l generalizing b with
-  | zero =>
-    filter_upwards [slope 0 le_rfl b b (by simp), eventually_all.2 fun t : Fin (D + 2) => jets_eq (n := fun n => n) (.times t) (.smul .refl g) (h.large high t.is_le).smul .refl,
-      eventually_all.2 fun T : Fin 1 → _ => count_equiv (fun _ => start ..) (pos T).1 (h.full high (T 0).is_le).1 .refl fun _ _ _ => .rfl] with ν x y z
-    replace y (t : Fin (D + 2)) : ν.thick t g b = _ := y t id (path ν)
-    have := lead _ _ (thin ..) x
-    simp only [zero_smul, zero_add, y, mul_sub, sum_sub_distrib, ← sum_mul, zero, zero_mul, zero_sub, neg_inj] at this
-    rw [zero_smul, add_zero, ← this]
-    exact Fintype.sum_equiv (.funUnique (Fin 1) _) _ _ fun T => congrArg₂ _ (by simp) ((@z T _ id (path ν) (small ν 0)).trans (by simp))
-  | succ l ih =>
-    have one (t : Fin (D + 2)) (T : Fin (l + 1) → Fin (D + 2)) := (count_equiv (b := b) (fun _ => step ..) (pos (Fin.cons t T)).1 (h.omega t t.is_le (pos T) (S.nonneg c)).1 .refl
-      fun _ _ _ => .rfl).and (Rule.add ((pos T).onto (h.big.mono le_rfl t.is_le (by rw [sub_self, map_zero]))) Maps.one.cast (bundle_const (.smul .refl _) ((pos T).framed c))
-        (bundle_near (.times t) (.smul .refl _) (h.large high_leg t.is_le).smul .bot) (bundle_near (.times t) (.smul .refl _) (h.large high_leg t.is_le).smul (pos T).1) .refl .refl).holds
-    filter_upwards [eventually_all.2 fun t => eventually_all.2 (one t), slope _ le_rfl b b (by simp),
-      eventually_all.2 fun t : Fin (D + 2) => (tendsto_comp (h.large high_leg t.is_le) le_rfl).eventually (ih _ fun j k => slope j (k.trans l.le_succ))] with ν x z y
-    let Γ (T : Fin (l + 1) → Fin (D + 2)) := ν.at (l * d + d + d) id (fun n : ℕ+ => S.𝒜.const (S.lin ((n : ℕ) • S.leg c) (S.towers g c (T ·) n))) fun n => (n : ℕ) • b
-    trans ∑ t, κ t * (∑ T, (∏ j, κ (T j)) * Γ T - ν.thick t ((l + 1) • S.leg c + g) b)
-    swap; · simp only [mul_sub, sum_sub_distrib, ← sum_mul, zero, lead _ _ (thin ..) z]; simp [add_assoc]
-    rw [← (Fin.consEquiv fun _ => Fin (D + 2)).sum_comp, Fintype.sum_prod_type, succ_nsmul']
-    refine sum_congr rfl fun t _ => ?_
-    rw [show ∀ a, ν.thick t a b = (ν.comp t b).line a from fun _ => by simp [Count.thick, Count.jets, Count.line, Count.comp], ← y t, ← sum_sub_distrib, mul_sum]
-    refine sum_congr rfl fun T _ => ?_
-    rw [← mul_sub, ← mul_assoc]
-    refine congrArg₂ _ (Fin.prod_univ_succ _) ((@(x t T).1 _ id (path ν) (small ν _)).trans ?_)
-    have s := (small ν l).prod ((path ν).small (S := S) (.smul .refl (S.leg c)))
-    refine .trans ?_ ((sub_sub_cancel (Γ T) _).symm.trans (congrArg (Γ T - ·) ((x t T).2 _ id (path ν) s s)))
-    rw [add_one_mul]; congr; ext; simp [omega]
 
 end Setup
 end Arakelov.Digit

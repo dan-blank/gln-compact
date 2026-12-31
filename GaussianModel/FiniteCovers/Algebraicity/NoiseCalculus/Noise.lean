@@ -67,8 +67,6 @@ theorem map_sup : (Y ⊔ Y').map f = Y.map f ⊔ Y'.map f :=
     exact Hom.app_add f a b ▸ add_mem_sup (app_mem_map f ha) (app_mem_map f hb)) (sup_le (map_mono le_sup_left) (map_mono le_sup_right))
 theorem smul_sup : N • (Y ⊔ Y') = N • Y ⊔ N • Y' := map_sup
 theorem map_smul : (N • Y).map f = N • Y.map f := ext (by simp)
-theorem map_add_le (g : A.Hom B) : Y.map (f + g) ≤ Y.map f ⊔ Y.map g :=
-  map_le_iff.2 fun x m => Hom.add_app f g x ▸ add_mem_sup (app_mem_map f m) (app_mem_map g m)
 theorem map_coprod (f : A.Hom C) (g : B.Hom C) : (Y.prod Z).map (f.coprod g) = Y.map f ⊔ Z.map g := by
   rw [prod, map_sup, map_map, map_map]
   congr 1 <;> exact map_congr (by simp)
@@ -220,20 +218,6 @@ theorem smul_eq_zero {x : M.E A} (hN : N ≠ 0) : N • x = 0 ↔ x = 0 := by
   simpa [β_nonpos (M := M) (neg_nonpos.2 N.size_nonneg)] using this
 theorem mem_smul_β (hN : N ≠ 0) : x ∈ N • M.β (w - N.size) ↔ x ∈ M.β w ∧ ∃ y, x = N • y :=
   mem_smul.trans ⟨fun ⟨y, m, e⟩ => ⟨e ▸ smul_mem m (by simp), y, e.symm⟩, fun ⟨m, y, e⟩ => ⟨y, cancel hN (e ▸ m), e.symm⟩⟩
-
-theorem β_le_smul_sup_smul (h : IsCoprime u N) (k : u.size + N.size ≤ w) (hu : w ≤ t + u.size) (hN : w ≤ t' + N.size) :
-    M.β w ≤ u • M.β t ⊔ N • M.β t' := fun x m => by
-  obtain ⟨a, b, e, -, hb⟩ := Z.bezout_one h
-  have split : x = u • a • x + N • b • x := by linear_combination (norm := module) -e • x
-  by_cases z : u = 0
-  · rw [split, z, _root_.zero_smul, zero_add]
-    have : N.size ≤ 0 := by simpa using Z.size_le_of_dvd (Dvd.intro_left b (by simpa [z] using e)) one_ne_zero
-    exact mem_sup_right (smul_mem_smul N (smul_mem m (by rw [z, Z.size_zero] at hb; linarith)))
-  obtain ⟨y, -, r, hr, d⟩ := divide z (smul_mem (N := b) m le_rfl)
-  have e : u • (a • x + N • y) = x - N • r := by linear_combination (norm := module) -split - N • d
-  have := cancel z (e ▸ sub_mem m (smul_mem hr k))
-  rw [eq_add_of_sub_eq e.symm]
-  exact add_mem_sup (smul_mem_smul u (β_mono (by linarith) this)) (smul_mem_smul N (β_mono (by linarith) hr))
 
 theorem mem_box_iff {w : A.Widths} {x : M.E A} : x ∈ M.box w t ↔ ∀ j, Hom.proj A j x ∈ M.β (w.val j + t) := M.mem_box
 

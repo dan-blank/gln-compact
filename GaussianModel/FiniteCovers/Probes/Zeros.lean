@@ -13,26 +13,6 @@ include rate
 
 namespace Plane
 
-theorem zeros_reduced : ∃ C : ℕ, ∀ ⦃M : Marking P⦄ ⦃w : ℕ⦄ ⦃β : Z → ℝ⦄ ⦃ξ η Q R H b ε : ℝ⦄ ⦃τ : GaussianFoundations.Flag (Jets (P.K w β))⦄ (g : PrimePlace L → ℝ) (S : Finset Nat.Primes),
-    M.Probed w β ξ η Q R → M.SeparatedStripHypotheses β ξ η Q H → R * Q ^ C ≤ exp ξ → 0 < b → P.TruncatedHeightBoundPrice w β b ε τ →
-    (∀ p ∈ S, Integrable (fun v => g (p, v)) (placesOver P.D p)) → (∀ p ∉ S, ∀ v, g (p, v) = 0) → ↑S ⊆ P.good →
-    (∀ p ∈ P.good, ∀ᵐ v ∂placesOver P.D p, ∀ h ∈ Icc 0 H, (∀ z, β z ≠ 0 → M.Marked (z * (P.θ (p, v))⁻¹) → M.ψ (z * (P.θ (p, v))⁻¹) = h) →
-      ∃ Δ ≥ h * exp ξ * (log p / p), letI red := redJets v (Δ * P.D.ord p v) (P.K w β)
-        g (p, v) ≤ h * ((τ.map red).meanOn (red (jet _ (cellwise (P.K w) β (M.seen (P.θ (p, v)))))) - τ.mean)) →
-    ∑ p ∈ S, log p / p * ∫ v, g (p, v) ∂placesOver P.D p ≤ pair (M.on w β) τ + C * w * (b * η + ε) := by
-  refine (exists_upper rate).imp fun C K M w β ξ η Q R H b ε τ g S pr c high b0 price i zero good le => ?_
-  obtain ⟨T, h, h', gT, m, U⟩ := K pr c high b0 price
-  have pick (a : ℝ) (F : ℝ → Prop) : ∃ Δ ≥ a, (∃ Δ ≥ a, F Δ) → F Δ := (em (∃ Δ ≥ a, F Δ)).elim (fun ⟨Δ, l, f⟩ => ⟨Δ, l, fun _ => f⟩) fun n => ⟨a, le_rfl, n.elim⟩
-  choose Δ deep spec using pick
-  have V : Upper P.D T (fun p v => g (p, v)) _ := (U _ fun _ _ => deep _ _).mono le_rfl fun p k => (le p (gT k)).mono fun v l =>
-    spec _ _ (l (h p) (Ioc_subset_Icc_self (m.thick p k)) fun z n a => (m.marked (P.pos_θ (p, v)) n a).2)
-  refine (Finset.sum_subset Finset.subset_union_right fun p _ n => by simp [zero p n]).trans_le ((V.extend (Finset.subset_union_left (s₂ := S)) fun p k n => ?_).sum_le fun p _ => ?_)
-  · filter_upwards [le p (good ((Finset.mem_union.1 k).resolve_left n))] with v l
-    obtain ⟨_, -, l⟩ := l 0 ⟨le_rfl, c.thick.1⟩ fun z e a => (n (m.marked (P.pos_θ (p, v)) e a).1).elim
-    rwa [zero_mul] at l
-  by_cases n : p ∈ S
-  exacts [i p n, by simp [zero p n]]
-
 theorem zeros_unreduced : ∃ C : ℕ, ∀ ⦃M : Marking P⦄ ⦃w β ξ η Q R H b ε τ⦄, M.Probed w β ξ η Q R → M.SeparatedStripHypotheses β ξ η Q H → R * Q ^ C ≤ exp ξ → 0 < b →
     P.TruncatedHeightBoundPrice w β b ε τ → ∃ T h h', ↑T ⊆ P.good ∧ Meets M w β η H T h h' ∧
       Upper P.D T (fun p v => h p * (τ.meanOn (marks M w β (P.θ (p, v))) - τ.mean)) (pair (M.on w β) τ + C * w * (b * η + ε)) := by

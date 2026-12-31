@@ -88,17 +88,6 @@ structure Moves (g : 𝔽 →ₒ 𝔽) (ρ : P → P) : Prop where
 variable (X) in
 theorem moves_id : Moves (.id 𝔽) id := ⟨id, id, fun _ m => ⟨_, m, rfl⟩⟩
 
-theorem moves_twice {φ ψ : X.F →ₒ X.F} {ρ : P → P} (inv : ∀ a, φ (ψ a) = a) (h : ∀ D, IsConvex D → IsConvex (D ∘ ρ) ∧
-    Tendsto (φ '' ·) (X.systems D) (X.systems (D ∘ ρ)) ∧ Tendsto (ψ '' ·) (X.systems (D ∘ ρ)) (X.systems D)) : Moves (X := X) (Seeds.twice φ) ρ := by
-  have terms (φ : X.F →ₒ X.F) (z) : Seeds.twice φ (mk₂ z) = mk₂ (φ <| z ·) := by simp [Seeds.twice, mk₂_apply]
-  have one {φ : X.F →ₒ X.F} {D U s} (c : IsConvex D) (u : IsConvex U) (k : Tendsto (φ '' ·) (X.systems D) (X.systems U)) (m : s ∈ secs X D) : Seeds.twice φ s ∈ secs X U := by
-    obtain ⟨z, rfl⟩ := exists_terms s
-    exact terms φ z ▸ (mk_mem_secs_iff_tendsto u).2 ((k.comp ((mk_mem_secs_iff_tendsto c).1 m)).congr fun _ => Set.image_singleton)
-  refine ⟨(h _ · |>.1), fun {D s} m => ?_, fun {D s} c m => ⟨_, one (h D c).1 c (h D c).2.2 m, (exists_terms s).elim fun z e => e ▸ by erw [terms, terms]; simp only [inv]⟩⟩
-  obtain zero | ⟨V, c, l, k⟩ := m
-  · rw [(map_eq_zero_iff _ (termwise X).injective).1 zero, map_zero]; exact zero_mem _
-  exact sections_mono₂ (fun p => l (ρ p)) (one c (h V c).1 (h V c).2.1 (.inr ⟨V, c, le_rfl, k⟩))
-
 namespace Moves
 
 variable {g : X.self.Fn →ₒ X.self.Fn} {ρ : P → P} (h : Moves g ρ)

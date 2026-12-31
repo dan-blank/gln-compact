@@ -33,11 +33,6 @@ theorem hull_flow (p : 0 < t) (X : Sys Ω) (Λ : ℝ) : (φ.flow t X).hull k Λ 
     (fun K => ⟨⟨φ.emb t⁻¹ K.1, φ.emb_mem (inv_pos.2 p) K.2⟩, ?_⟩) fun K => by simp only [e]).symm
   simp [← φ.emb_mul p (inv_pos.2 p), p.ne', φ.emb_one]
 
-theorem isSub_flow (p : 0 < t) (s : Y.IsSub k X) : (φ.flow t Y).IsSub k (φ.flow t X) := by
-  obtain ⟨C, N, A, m, l, rfl, rfl⟩ := s
-  simp only [flow_sys]
-  exact Sys.isSub_sys (φ.emb_mem p m) ((φ.emb t).toLax.mono l) _
-
 theorem covers_flow (p : 0 < t) (h : Sys.Covers k ε X Y) : Sys.Covers k ε (φ.flow t X) (φ.flow t Y) := fun M m Λ l => by
   rw [← φ.flow_flow_inv p M, ← map_mul, ← map_mul, φ.hull_flow p, φ.hull_flow p]
   exact h _ (φ.over_flow (inv_pos.2 p) m) Λ l

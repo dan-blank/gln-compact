@@ -23,10 +23,6 @@ omit [Ground k] in
 theorem _root_.GaussianFoundations.Points.IsForm.near (h : IsForm d f) (n : f p ≠ 0) : ∀ᶠ q in near p, f q ≠ 0 := CountableGenerateSets.basic ⟨d, f, h, n, rfl⟩
 
 omit [Ground k] in
-theorem le_general {l : Filter X} [CountableInterFilter l] (h : ∀ {d f p}, IsForm d f → f p ≠ 0 → ∀ᶠ q in l, f q ≠ 0) : l ≤ general X :=
-  le_countableGenerate_iff_of_countableInterFilter.2 fun _ ⟨_, _, a, ⟨_, n⟩, e⟩ => e ▸ h a n
-
-omit [Ground k] in
 theorem le_near {l : Filter X} [CountableInterFilter l] (h : ∀ {d f}, IsForm d f → f p ≠ 0 → ∀ᶠ q in l, f q ≠ 0) : l ≤ near p :=
   le_countableGenerate_iff_of_countableInterFilter.2 fun _ ⟨_, _, a, n, e⟩ => e ▸ h a n
 
@@ -79,10 +75,6 @@ theorem general_le_cofinite : general (M k) ≤ cofinite := le_cofinite_iff_even
 instance instCountableInterFilterCocountable_gaussianModel_3 : CountableInterFilter (cocountable : Filter β) := ⟨fun S c h => by
   rw [mem_cocountable, Set.sInter_eq_biInter, Set.compl_iInter₂]; exact c.biUnion fun s m => mem_cocountable.1 (h s m)⟩
 
-theorem general_curve : general (M k) = cocountable :=
-  le_antisymm (fun _ h => by simpa using general_notMem (mem_cocountable.1 h)) <|
-    le_general fun h n => mem_cocountable.2 (Set.Finite.countable (h.eventually_ne_zero n))
-
 theorem zDense_of_frequently {P : X → Prop} (h : ∃ᶠ q in general X, P q) : ZDense {q | P q} := fun _ _ a z _ =>
   by_contra fun n => (h.and_eventually (a.general n)).exists.elim fun q h => h.2 (z q h.1)
 
@@ -127,12 +119,6 @@ theorem _root_.Filter.Eventually.slide {P : X → Prop} (h : ∀ᶠ q in general
 theorem _root_.GaussianFoundations.Points.Morphism.general [Uncountable k] (h : Morphism φ) (s : Surjective φ) : Tendsto φ (general X') (general X) :=
   fun _ m => let ⟨p, a⟩ := (Eventually.slide m).exists; (s p).elim (a h)
 
-theorem general_fst [Uncountable k] : Tendsto Prod.fst (general (X × X')) (general X) :=
-  have := Variety.nonempty X'; Morphism.general (by fun_prop) Prod.fst_surjective
-
-theorem general_snd [Uncountable k] : Tendsto Prod.snd (general (X × X')) (general X') :=
-  have := Variety.nonempty X; Morphism.general (by fun_prop) Prod.snd_surjective
-
 theorem _root_.Filter.Eventually.fubini [Uncountable k] {P : X × X' → Prop} (h : ∀ᶠ q in general (X × X'), P q) :
     ∀ᶠ p in general X, ∀ᶠ q in general X', P (p, q) := by
   obtain ⟨⟨p, q⟩, h⟩ := h.slide.slide.exists
@@ -165,17 +151,11 @@ namespace RegularAt
 @[fun_prop] protected theorem pow (h : RegularAt f p) (n : ℕ) : RegularAt (fun q => f q ^ n) p := by
   simpa using RegularAt.prod (.range n) fun _ _ => h
 
-@[fun_prop] protected theorem ite (c : Prop) [Decidable c] (h : RegularAt f p) (h' : RegularAt g p) : RegularAt (fun q => if c then f q else g q) p := by
-  by_cases e : c <;> simpa [e]
-
 theorem of_forms (a : IsForm d f) (b : IsForm d g) (n : g p ≠ 0) : RegularAt (fun q => f q / g q) p :=
   ⟨_, _, b.mul b, mul_ne_zero n n, (a.mul b).congr fun q => by by_cases g q = 0 <;> [simp [*]; field_simp]⟩
 
 @[fun_prop] protected theorem inv (h : RegularAt f p) (z : f p ≠ 0) : RegularAt (fun q => (f q)⁻¹) p :=
   let ⟨_, _, a, n, b⟩ := h; ⟨_, _, b.mul b, by simp [*], (a.mul b).congr fun q => by by_cases f q = 0 <;> [simp [*]; field_simp]⟩
-
-@[fun_prop] protected theorem div (h : RegularAt f p) (h' : RegularAt g p) (z : g p ≠ 0) : RegularAt (fun q => f q / g q) p := by
-  simpa [div_eq_mul_inv] using h.mul (h'.inv z)
 
 protected theorem comp (h : RegularAt f (φ z)) (m : Morphism φ) : RegularAt (fun q => f (φ q)) z :=
   let ⟨_, _, a, n, b⟩ := h; let ⟨_, _, n', a, b⟩ := m.exists_forms z a b; ⟨_, _, a, mul_ne_zero n' n, b.congr fun _ => by ring⟩
@@ -183,9 +163,6 @@ protected theorem comp (h : RegularAt f (φ z)) (m : Morphism φ) : RegularAt (f
 protected theorem near (h : RegularAt f p) : ∀ᶠ q in near p, RegularAt f q := let ⟨_, _, a, n, b⟩ := h; (a.near n).mono fun _ n => ⟨_, _, a, n, b⟩
 
 protected theorem general (h : RegularAt f p) : ∀ᶠ q in general X, RegularAt f q := h.near.general_of_near
-
-theorem ne_zero (h : RegularAt f p) (z : f p ≠ 0) : ∀ᶠ q in near p, f q ≠ 0 :=
-  let ⟨_, _, _, n, b⟩ := h; (b.near (mul_ne_zero n z)).mono fun _ => right_ne_zero_of_mul
 
 theorem exists_common [Finite β] {f : β → X → k} (h : ∀ i, RegularAt (f i) p) : ∃ d b, IsForm d b ∧ b p ≠ 0 ∧ ∀ i, IsForm d fun q => b q * f i q := by
   classical

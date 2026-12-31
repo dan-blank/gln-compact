@@ -25,24 +25,17 @@ theorem adjoin_const (h : k X) : k.adjoin A X := k.le_adjoin A h
 @[simp] theorem adjoin_self (k : SubField Ω) (A : ∀ g, Ω.Sub (s g)) (g) : k.adjoin A (A g) := (adjoin_le.1 le_rfl).2 g
 @[simp] theorem bot_adjoin : (⊥ : SubField Ω).adjoin A = gen A := bot_sup_eq _
 @[gcongr] theorem adjoin_mono (l : k ≤ F) : k.adjoin A ≤ F.adjoin A := sup_le_sup_right l _
-theorem adjoin_eq_self : k.adjoin A = k ↔ ∀ g, k (A g) := sup_eq_left.trans gen_le
 theorem sup_adjoin : F ⊔ k.adjoin A = (F ⊔ k).adjoin A := (sup_assoc ..).symm
 
 section
 variable {t : H → Type} [∀ h, Finite (t h)] {B : ∀ h, Ω.Sub (t h)}
 
 theorem adjoin_le_adjoin (h : ∀ g, k.adjoin B (A g)) : k.adjoin A ≤ k.adjoin B := adjoin_le.2 ⟨k.le_adjoin B, h⟩
-theorem adjoin_adjoin : (k.adjoin A).adjoin B = k.adjoin A ⊔ k.adjoin B := by rw [sup_adjoin, sup_eq_left.2 (k.le_adjoin A)]
-theorem adjoin_comm : (k.adjoin A).adjoin B = (k.adjoin B).adjoin A := sup_right_comm ..
-
 end
 
 theorem adjoin_comp_le (e : H → G) : (k.adjoin fun h => A (e h)) ≤ k.adjoin A := adjoin_le_adjoin fun _ => k.adjoin_self A _
 theorem adjoin_comp {e : H → G} (o : e.Surjective) : (k.adjoin fun h => A (e h)) = k.adjoin A :=
   (adjoin_comp_le e).antisymm (adjoin_le_adjoin (o.forall.2 (k.adjoin_self fun h => A (e h))))
-
-theorem adjoin_sum (A : G → Ω.Sub ι) (B : H → Ω.Sub ι) : k.adjoin (Sum.elim A B) = (k.adjoin A).adjoin B :=
-  eq_of_forall_ge_iff fun _ => by simp [adjoin_le, and_assoc]
 
 theorem adjoin_dense [TopologicalSpace G] {e : H → G} {A : G → Ω.Sub ι} (d : DenseRange e) (c : Continuous A) :
     (k.adjoin fun h => A (e h)) = k.adjoin A :=
@@ -93,30 +86,10 @@ theorem iSup_directed {I : Sort*} [Nonempty I] {F : I → SubField Ω} (d : Dire
   simp only [Class.iSup_apply (P := fun i => (F i).toClass) d, ← exists_and_right]
   exact forall₂_congr fun _ _ => exists_comm
 
-theorem iSup_countable {F : G → SubField Ω} (h : (⨆ g, F g) X) : ∃ S : Set G, S.Countable ∧ (⨆ g : S, F g) X := by
-  rw [iSup_toClass] at h
-  exact (Class.exists_countable h).imp fun S h => ⟨h.1, by rw [iSup_toClass, iSup_subtype]; exact h.2⟩
-
-theorem iSup_finset {F : G → SubField Ω} (h : (⨆ g, F g) X) {ε : ℝ} (pos : 0 < ε) : ∃ (S : Finset G) (Y : _), (⨆ g ∈ S, F g) Y ∧ dist X Y < ε :=
-  (iSup_directed (F := fun S : Finset G => ⨆ g ∈ S, F g) (Monotone.directed_le fun _ _ l => biSup_mono l)).1 (iSup_eq_iSup_finset F ▸ h) ε pos
-
-theorem adjoin_finset (h : k.adjoin A X) {ε : ℝ} (pos : 0 < ε) : ∃ (S : Finset G) (Y : _), k.adjoin (fun g : S => A g) Y ∧ dist X Y < ε := by
-  let F (S : Finset G) := k.adjoin fun g : S => A g
-  have m {S g} (h : g ∈ S) : F S (A g) := k.adjoin_self (fun g : S => A g) ⟨g, h⟩
-  have d : Monotone F := fun S T l => adjoin_le.2 ⟨k.le_adjoin _, fun g => m (Finset.mem_of_subset l g.2)⟩
-  have l : k.adjoin A ≤ ⨆ S, F S := adjoin_le.2 ⟨(k.le_adjoin _).trans (le_iSup F ∅), fun g => mem_iSup _ (m (Finset.mem_singleton_self g))⟩
-  exact (iSup_directed d.directed_le).1 (l h) ε pos
-
 theorem adjoin_countable (h : k.adjoin A X) : ∃ S : Set G, S.Countable ∧ k.adjoin (fun g : S => A g) X := by
   obtain ⟨S, c, m⟩ := Class.span_countable (adjoin_iff_span.1 h)
   exact ⟨Prod.snd '' S, c.image _, (SubField.closed _).span_le.2
     ⟨k.le_adjoin _, fun p => perm_mem _ _ (k.adjoin_self (fun g : Prod.snd '' S => A g) ⟨p.1.2, p.1, p.2, rfl⟩)⟩ m⟩
-
-theorem adjoin_countable_const (h : k.adjoin A X) :
-    ∃ (I : Type) (_ : Countable I) (n : I → ℕ) (C : ∀ i, Ω.Sub (Fin (n i))), (∀ i, k (C i)) ∧ (gen C).adjoin A X := by
-  obtain ⟨D, l, c, m⟩ := Class.span_isCountable (adjoin_iff_span.1 h)
-  refine ⟨D.Members, c.members, (·.1), (·.2.1), fun i => l i.2.2, adjoin_iff_span.2 (Class.span_mono ?_ m)⟩
-  exact D.gen_members.ge.trans (Class.gen_le.2 (gen_self fun X : D.Members => X.2.1))
 
 theorem gen_members (F : SubField Ω) : (gen fun X : F.Members => X.2.1) = F :=
   le_antisymm (gen_le.2 (·.2.2)) (F.toClass.gen_members.ge.trans (Class.gen_le.2 (gen_self fun X : F.Members => X.2.1)))
@@ -124,7 +97,6 @@ theorem gen_members (F : SubField Ω) : (gen fun X : F.Members => X.2.1) = F :=
 variable [Complete Ω] (j : SitedFieldEmbedding Ω Ω')
 
 theorem image_sup : (k ⊔ F).image j = k.image j ⊔ F.image j := (gc j).l_sup
-theorem image_iSup {I : Sort*} (F : I → SubField Ω) : (⨆ i, F i).image j = ⨆ i, (F i).image j := (gc j).l_iSup
 theorem image_adjoin : (k.adjoin A).image j = (k.image j).adjoin fun g => j (A g) :=
   eq_of_forall_ge_iff fun _ => by simp [adjoin_le, gc j _ _]
 
@@ -176,18 +148,6 @@ theorem ext_sup (σ τ : PartialFieldEmb (k ⊔ F) Ω') (left : ∀ {ι : Type} 
     (right : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), F X → σ X = τ X) (h : (k ⊔ F) X) : σ X = τ X :=
   (equalizer_apply.1 (SubField.mono (sup_le (fun _ _ X x => by simp [sup_left x, left X x]) fun _ _ X x => by simp [sup_right x, right X x]) h)).2
 
-theorem tendsto_dist_adjoin (σ τ : T → PartialFieldEmb (k.adjoin A) Ω')
-    (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → Tendsto (fun t => dist (σ t X) (τ t X)) l (𝓝 0))
-    (gen : ∀ g, Tendsto (fun t => dist (σ t (A g)) (τ t (A g))) l (𝓝 0)) (h : k.adjoin A X) :
-    Tendsto (fun t => dist (σ t X) (τ t X)) l (𝓝 0) :=
-  (asymptotic_apply.1 (adjoin_le.2 ⟨fun _ _ X x => by simp [adjoin_const x, const X x], by simpa⟩ h)).2
-
-theorem tendsto_adjoin (σ : T → PartialFieldEmb (k.adjoin A) Ω') (τ : PartialFieldEmb (k.adjoin A) Ω')
-    (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → Tendsto (fun t => σ t X) l (𝓝 (τ X)))
-    (gen : ∀ g, Tendsto (fun t => σ t (A g)) l (𝓝 (τ (A g)))) (h : k.adjoin A X) : Tendsto (fun t => σ t X) l (𝓝 (τ X)) :=
-  tendsto_iff_dist_tendsto_zero.2 (tendsto_dist_adjoin σ (fun _ => τ) (fun X x => tendsto_iff_dist_tendsto_zero.1 (const X x))
-    (fun g => tendsto_iff_dist_tendsto_zero.1 (gen g)) h)
-
 theorem continuous_adjoin [TopologicalSpace T] (σ : T → PartialFieldEmb (k.adjoin A) Ω')
     (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → Continuous fun t => σ t X) (gen : ∀ g, Continuous fun t => σ t (A g))
     (h : k.adjoin A X) : Continuous fun t => σ t X :=
@@ -203,10 +163,6 @@ theorem range_self (h : F X) : σ.range (σ X) := ⟨X, h, rfl⟩
 theorem range_le {M : SubField Ω'} : σ.range ≤ M ↔ ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, F X → M (σ X) :=
   ⟨fun h _ _ _ x => h (σ.range_self x), fun h _ _ _ ⟨_, x, e⟩ => e ▸ h x⟩
 @[simp] theorem range_refl : (refl F).range = F := by ext; simp [range_apply]
-
-theorem range_adjoin (σ : PartialFieldEmb (k.adjoin A) Ω') : σ.range = (σ.restrict (k.le_adjoin A)).range.adjoin fun g => σ (A g) :=
-  le_antisymm (σ.range_le.2 fun _ _ _ => σ.mem_of_adjoin (fun X x => adjoin_const ⟨X, x, rfl⟩) (adjoin_self _ fun g => σ (A g)))
-    (adjoin_le.2 ⟨(range_le _).2 fun _ _ _ x => σ.range_self (adjoin_const x), fun _ => σ.range_self (k.adjoin_self A _)⟩)
 
 def symm : PartialFieldEmb σ.range Ω := ⟨σ.toPartialRankEmbedding.symm, by
   rintro _ _ g _ ⟨X, x, rfl⟩

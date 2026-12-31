@@ -230,28 +230,6 @@ theorem limit_of_regular_of_faintJet (h : A.WeakAtlasBound y₀) (m : ℕ) : ∀
   exact (limit_of_regular_of_dims h m).mono fun _ l _ _ _ _ _ p r i f g a b =>
     l p r i f g (k (by simpa using p) a) (k (fun j g => mul_nonneg (scale_pos j).le (p g)) b)
 
-theorem IsDiagonal.jetLE {f T ω} (d : IsDiagonal ht κ f T ω) (h : A.WeakAtlasBound y₀) (p : ∀ g, 0 < ht g) (fix : ∀ γ ∈ A.Γ, Fixes γ f) (M) :
-    ∃ C ≥ 0, ∀ x ∈ A.Ω, ∀ y ∈ A.Ω, Same A.Γ x y → ∀ Q δ, Scene (A.short y) y Q δ → size y ≤ M →
-      A.JetLE x (n - 1) (ω x - tubeJet T f x) (C * Q ^ (8 * n + 2 * (n - 1) + 2) * (ht y.1 / bulk y ^ κ * δ)) := by
-  obtain ⟨w, reg, fa, fb⟩ := d.limit
-  obtain ⟨C, C0, l⟩ := fa.jetLE (A := A) (fun _ g => by simpa using (p g).le) M
-  refine ⟨C + 1, by positivity, fun x hx y hy same Q δ s g => ?_⟩
-  obtain ⟨k, frame⟩ := h.frame
-  obtain ⟨b, scene⟩ := exists_scene n k
-  replace scene {x} (o : x ∈ A.Ω) : ∃ Q δ, Scene (A.short x) x Q δ := by
-    obtain ⟨R, r⟩ := exists_bounds ⟨(A.ne o).1, (A.ne o).2.2⟩ (A.ne o).2.1
-    exact (frame R x o r).elim fun _ fr => ⟨_, _, (scene r fr (two_pos.trans_le r.two)).2
-      ((norm_snd_le x.2).trans ((norm_snd_le x).trans (r.norm.trans (le_self_pow₀ (one_le_two.trans r.two) three_ne_zero))))⟩
-  obtain ⟨D, -, tail⟩ := fb.jetLE (A := A) (fun j g => (mul_pos (scale_pos j) (p g)).le) (size x)
-  obtain ⟨R, ε, t⟩ := scene hx
-  obtain ⟨j, small⟩ := (((tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2⁻¹ : ℝ)) (by norm_num) (by norm_num)).mul_const
-    (D * R ^ (8 * n + 2 * (n - 1) + 2) * (ht x.1 / bulk x ^ κ * ε))).eventually_le_const (u := Q ^ (8 * n + 2 * (n - 1) + 2) * (ht y.1 / bulk y ^ κ * δ))
-    (by have := s.one; have := s.small; have := p y.1; have := one_le_bulk y; rw [zero_mul]; positivity)).exists
-  obtain ⟨l₀, l₁, l₂, l₃⟩ := l j y Q δ s g
-  refine ((tail j x R ε t le_rfl).add (Atlas.Small.same (u := w j) ⟨l₀, l₁, l₂, l₃⟩ same (reg j).leaf (fun γ m => fixedBy_of ((reg j).fixed γ (fix γ m)))
-    (Norm.exists_global (A.isOpen.mem_nhds hy) fun x o => have ⟨_, _, s⟩ := scene o; (reg j).smooth x s.mem s.pos)).jetLE).congr (by simp) ?_
-  simp only [scale, Pi.one_apply, one_mul, mul_div_assoc]; linarith
-
 theorem diagonal_limit (h : A.WeakAtlasBound y₀) : ∀ᶠ a in atTop, ∀ {ht : Mat n → ℝ} {f Z T ω}, (∀ g, 0 ≤ ht g) → Reduces A.Γ ht a → Inside A y₀ Z →
     (∀ γ ∈ A.Γ, Fixes γ f) → IsDiagonal ht a f T ω → A.Limit Z (n - 1) (ω - tubeJet T f) :=
   (limit_of_regular_of_faintJet h (n - 1)).mono fun _ k _ _ _ _ _ p r i f d => d.limit.elim fun _ w => k p r i f w.1 w.2.1 w.2.2

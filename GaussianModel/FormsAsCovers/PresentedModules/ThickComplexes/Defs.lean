@@ -34,11 +34,4 @@ variable [DecidableEq G] [AddSubgroupClass S B] [GradedRing 𝒜] {r : ℕ} (�
 variable (h) in
 def Factors : Prop := ∀ᶠ δ : ℝ in 𝓝[>] 0, ∃ (n : ℕ) (y : Fin n → Subring.center B), (∀ i, (y i).1 ∈ 𝒜 (δ • h)) ∧ ∀ j, 𝔸.x j ∈ Ideal.span (.range fun i => (y i).1)
 
-structure IsRowTestOn (P : GrMod 𝒜 C → Prop) (L : ℝ) (t : GrMod 𝒜 C → ℝ) : Prop where
-  nonneg : 0 ≤ L
-  super {X Y Z : GrMod 𝒜 C} : P Y → Short X Y Z → t X + t Z ≤ t Y
-  sub {X Y Z : GrMod 𝒜 C} : P Y → Short X Y Z → t Y ≤ t X + t Z + L * ∑ a ∈ Icc (-b : ℤ) b, (koszulHomologyLength 𝔸 g X a + koszulHomologyLength 𝔸 g Z a)
-  sum {X Y : GrMod 𝒜 C} : P X → P Y → t (X ⊞ Y) = t X + t Y
-  near {X Y : GrMod 𝒜 C} (f : X ⟶ Y) : P X → P Y → |t X - t Y| ≤ L * ∑ a ∈ Icc (-b : ℤ) b, isoError (f.app (deg 𝔸 g a))
-
 end FormsAsCovers.Language.Thick

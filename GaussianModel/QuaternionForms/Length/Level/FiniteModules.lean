@@ -17,7 +17,6 @@ def pw (n : ℕ) (I : RIdeal (𝒪 E)) : Submodule (𝒪 E)ᵐᵒᵖ (Fin n → 
 @[simp] theorem mem_piIdeal {x} : x ∈ pw n I ↔ ∀ i, x i ∈ I := by simp [pw]
 theorem piIdeal_top : pw n (⊤ : RIdeal (𝒪 E)) = ⊤ := by ext; simp
 theorem piIdeal_mono (h : I ≤ J) : pw n I ≤ pw n J := Submodule.pi_mono fun _ _ => h
-theorem piIdeal_inf : pw n I ⊓ pw n J = pw n (I ⊓ J) := by ext; simp [forall_and]
 theorem piIdeal_sup : pw n I ⊔ pw n J = pw n (I ⊔ J) := by simp only [pw, ← iSup_map_single, Submodule.map_sup, iSup_sup_eq]
 theorem mulUniformizer_power : mulϖ s (pw n I) = pw n (mulϖ s I) := by simp only [pw, ← iSup_map_single, mulϖ_iSup, map_mulϖ]
 theorem gauge_piIdeal (G : Gauge (𝒪 E)ᵐᵒᵖ) : G (pw n I) (pw n J) = n * G I J := by simp [pw]
@@ -203,22 +202,5 @@ theorem tendsto_Len_level (X) : Tendsto (fun s => Len X (mulϖ s ⊤ ⊔ Y)) atT
 
 theorem iInf_level : ⨅ s : ℝ, mulϖ s ⊤ ⊔ Y = Y :=
   le_antisymm (closed_of_quotient (le_zero_iff.1 (le_of_tendsto' (tendsto_Len_level _) fun s => (Len.eq_zero (iInf_le _ s)).le))) (by simp)
-
-theorem tendsto_Len_mulϖ (h : Len X Y ≠ ∞) : Tendsto (fun s => Len (mulϖ s X) Y) atTop (𝓝 0) := by
-  have k Z (g : Z.FG) (l : Z ≤ X) : Tendsto (fun s => Len (mulϖ s Z) Y) atTop (𝓝 0) := by
-    induction Z, g using fg_induction with
-    | singleton x =>
-      obtain ⟨a, e⟩ := exists_comap_gen Y x
-      have n := Len.ne_top_of_le h l le_rfl
-      rw [gauge_span, e, Len_top_img] at n
-      have := ENNReal.Tendsto.sub tendsto_const_nhds (tendsto_lenTo (a : E)) (.inl n)
-      refine (tsub_self (len (a : E)) ▸ this).congr fun s => ENNReal.sub_eq_of_eq_add_rev (by simp) ?_
-      rw [← map_gen_top, ← map_mulϖ, Len.map_left, e, ← Len_top_mulϖ_sup_img, ← Len.sup_self (mulϖ ..), Len.add_of_le le_top le_sup_right, Len_top_img]
-    | sup _ _ _ _ a b =>
-      simp only [mulϖ_sup, sup_le_iff] at l ⊢; exact tendsto_nhds_bot_mono' (by simpa using (a l.1).add (b l.2)) fun _ => Len.sup_le_add ..
-  refine ENNReal.tendsto_nhds_zero.2 fun ε p => ?_
-  obtain ⟨Z, l, g, n⟩ := Len.exists_fg_near h (ENNReal.half_pos p.ne').ne'
-  filter_upwards [ENNReal.tendsto_nhds_zero.1 (k Z g l) _ (ENNReal.half_pos p.ne')] with s m
-  grw [Len.triangle _ (mulϖ s (Z ⊔ Y)), Len_mulϖ_le, mulϖ_sup, mulϖ_le s Y, Len.sup_self, m, n, ENNReal.add_halves]
 
 end QuaternionForms

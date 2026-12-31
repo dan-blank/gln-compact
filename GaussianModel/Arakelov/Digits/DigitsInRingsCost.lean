@@ -167,8 +167,6 @@ theorem sums (h : DigitsOn u F) (k : DigitsOn u G) {n} (few : HasFewDigits u n) 
 
 theorem seq (h : DigitsOn u F) (e : J → I) {f : J → R} (m : ∀ j, f j ∈ F (e j)) : Digits (u <| e ·) f := (h.comp e).mono (by simpa)
 
-theorem of_seq (h : Digits (I := Σ i, F i) (u ·.1) (·.2.1)) : DigitsOn u F := have ⟨S, C, h⟩ := h; ⟨S, C, fun i f m => h ⟨i, f, m⟩ f rfl⟩
-
 end DigitsOn
 
 theorem digits₁_iff {f : ∀ i, V i → R} : Digits₁ u f ↔ Digits (I := Σ i, V i) (u ·.1) fun p => f p.1 p.2 := by simp [Digits₁, Digits, DigitsOn, Sigma.forall]

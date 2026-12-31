@@ -18,8 +18,6 @@ local notation "𝔷′" => fun p => Chain.z (Chain.mirror (Pair.det (Prod.fst (
 
 def bandClass (s : ℝ) : T.P → ℝ := exp (-s) • 𝔷 + 𝔷′
 
-theorem antitone_bandClass : Antitone T.bandClass := fun _ _ l p => by have := (T.place p).1.det.z_nonneg; dsimp [bandClass]; gcongr
-
 variable {T} in
 theorem pseudo_of_numbers {C s : ℝ} {G} (h : HasNumbers 𝔷 𝔷′ (C * exp (-s)) C G) (pos : 0 < C) (A : T.counted.Atlas) : A.model.Pseudo ((4 * C) • T.bandClass s - G) :=
   (T.arePencils.pseudo (X := A.model) rfl h (by positivity) pos).mono (le_of_eq (by rw [bandClass, smul_add, smul_smul, mul_assoc]))
@@ -39,18 +37,6 @@ theorem eventually_numbers : ∀ᶠ o in atTop, ∀ {Q : Type} [Divisors Q] {c :
     (mul_le_mul_of_nonneg_right (show M ≤ |M| + 1 by linarith [le_abs_self M]) (by positivity)), abs_mul, Real.abs_exp]
   dsimp; linarith
 
-theorem eventually_pseudo : ∀ᶠ o in atTop, ∀ {k} {Z : Positions T.P k → ℝ}, IsBase o (moved k (T.place · |>.1) · |>.det) 0 Z → ∃ C > (0 : ℝ), ∀ s,
-    letI W := exp (-s) • Z ∘ Exact.place k (-s)
-    (∀ A : T.counted.Atlas, A.model.Pseudo ((4 * C) • T.bandClass s - W)) ∧ (IsConvex Z → 0 ≤ Z → HasNumbers 𝔷 𝔷′ (C * exp (-s)) C W) := by
-  filter_upwards [T.eventually_numbers] with o h k Z base
-  obtain ⟨M, C, pos, h⟩ := h base
-  refine ⟨C, pos, fun s => ?_⟩
-  obtain ⟨m, num, l⟩ := h s
-  have le : exp (-s) • Z ∘ Exact.place k (-s) ≤ m := fun p =>
-    (mul_le_mul_of_nonneg_left (le_abs_self _) (exp_pos _).le).trans ((l (Exact.place k (-s) p) p rfl).trans_eq (by simp))
-  exact ⟨fun A => (pseudo_of_numbers num pos A).mono (sub_le_sub_left le _), fun c z =>
-    T.arePencils.of_le num ((Exact.pulls_place _ c).const_mul (exp_pos _).le) (fun _ => mul_nonneg (exp_pos _).le (z _)) le⟩
-
 theorem eventually_isWall : ∀ᶠ o in atTop, ∀ {k} {Z : Positions T.P k × ℝ → ℝ}, IsBase o (fun x : _ × ℝ => (moved k (T.place · |>.1) x.1).det) Prod.snd Z →
     IsConvex Z → 0 ≤ Z → ∃ K : ℝ, ∃ C > (0 : ℝ), ∀ (A : T.counted.Atlas) s, ∃ t ∈ Set.Icc 0 K,
       A.model.line.IsWall (C • T.bandClass s ∘ Prod.fst) (t • FormsAsCovers.Near.Line.pt) fun x => exp (-s) * Z (Exact.place k (-s) x.1, exp s * x.2) := by
@@ -61,10 +47,5 @@ theorem eventually_isWall : ∀ᶠ o in atTop, ∀ {k} {Z : Positions T.P k × �
   refine (pseudo_of_numbers num pos A).exists_wall ?_ (fun _ => mul_nonneg (exp_pos _).le (z _)) fun x => ?_
   · exact .const_mul ((Exact.pulls_thin (exp s)⁻¹ ((Exact.pulls_place (-s)).map c)).congr (by simp [Exact.thin])) (exp_pos _).le
   exact (mul_le_mul_of_nonneg_left (le_abs_self _) (exp_pos _).le).trans ((l (Exact.place k (-s) x.1, _) x.1 rfl).trans_eq (by simp [Real.exp_neg]))
-
-theorem isWall_abs {C s : ℝ} {u} (h : Summit.Cover.IsSized (fun p => (T.place p).1.det) (C * exp (-s)) C u) (pos : 0 < C) (A : T.counted.Atlas) :
-    A.model.IsWall ((4 * C) • T.bandClass s) 0 |u| :=
-  have c : IsConvex |u| := Divisors.sup_mem (Divisors.unit_mem h.mem) (Divisors.unit_mem (neg_mem h.mem))
-  .of_le c (abs_nonneg u) (pseudo_of_numbers (T.arePencils.numbers ⟨c, abs_nonneg u, h.le.imp fun _ => .imp_right fun l p => (l p).trans_eq (add_assoc ..)⟩ (by positivity)) pos A)
 
 end FormsAsCovers.Summit.Total

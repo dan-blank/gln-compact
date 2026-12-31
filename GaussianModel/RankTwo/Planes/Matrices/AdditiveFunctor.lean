@@ -148,9 +148,6 @@ theorem op_mem_right (h : Entries R a) {Y : L.Sub μ} (s : 𝒜.Stable Y) {x} (m
   intro k'; rw [← Finset.sum_fn]
   exact sum_mem fun k _ => s _ (h.part A B k' k) _ (m k)
 
-theorem op_mem_left (h : Entries R a) {Y : L.Sub μ} (s : 𝒜.Stable Y) {x} (m : x ∈ Y.left κ) : (𝒜.op A B a).right μ x ∈ Y.left κ' := by
-  simpa using 𝒜.op_mem_right A B h s (x := fun p => x p.swap) (by simpa using m)
-
 theorem op_mem_pow (h : Entries R a) {Y : L.Sub Unit} (s : 𝒜.Stable Y) {x} (m : x ∈ Y.pow κ) : 𝒜.op A B a x ∈ Y.pow κ' := by
   simpa using 𝒜.op_mem_right A B h s (x := fun p => x p.1) (by simpa using m)
 
@@ -193,16 +190,6 @@ theorem op_copies [Fintype α] [Fintype β] (a) :
   ext x k; simp only [Lin.Map.matrix_apply, op_apply, Fintype.sum_prod_type]
   exact Finset.sum_congr rfl fun _ _ => same 𝒜 (by simp [part, Prod.ext_iff, Fintype.sum_prod_type, ite_and])
 
-theorem op_zsmul (h : Entries R a) (n : ℤ) : (𝒜.op A B fun i => (n : Qbar) • a i) = n • 𝒜.op A B a := by
-  simpa using map_zsmul (AddMonoidHom.mk' (fun n : ℤ => 𝒜.op A B fun i => (n : Qbar) • a i) fun m n => by
-    simpa [add_smul] using 𝒜.op_add A B (h.smul (RingClosed.int m)) (h.smul (RingClosed.int n))) n 1
-
-theorem op_kronecker [Fintype α] [Fintype β] (h : Entries R a) (f : Mat α β) (x p) :
-    𝒜.op (A.copies α) (B.copies β) (fun i => (Matrix.of fun l k => (f.row l k : Qbar)) ⊗ₖ a i) x p = f.app (fun k => 𝒜.op A B a (fun j => x (k, j)) p.2) p.1 := by
-  simp only [op_copies, Lin.Map.matrix_apply, Mat.app, AddMonoidHom.coe_mk, ZeroHom.coe_mk, Finsupp.linearCombination_apply]
-  rw [Finsupp.sum_fintype _ _ (by simp)]
-  exact Finset.sum_congr rfl fun k _ => congrArg (· (fun j => x (k, j)) p.2) (𝒜.op_zsmul A B h (f.row p.1 k))
-
 theorem op_right [Fintype α] [DecidableEq α] : 𝒜.op (A.copies α) (B.copies α) (fun i => 1 ⊗ₖ a i) = (𝒜.op A B a).right α := by
   have (l k : α) i : (1 ⊗ₖ a i).submatrix (l, ·) (k, ·) = if l = k then a i else 0 := by ext; split <;> simp [*]
   ext x p
@@ -237,25 +224,6 @@ theorem op_right [Fintype α] [DecidableEq α] : 𝒜.op (A.copies α) (B.copies
     ext; simp only [part, of_apply, Space.whole_emb, id, ite_and]; split <;> simp [*, one_apply]
   refine top_unique fun x _ => (𝒜.mem_sub _).2 (funext fun l => ?_)
   rw [op_apply, Fintype.sum_eq_single l fun k n => by simp [this, n.symm]]; simp [this, act_one]
-
-section
-variable (e : ∀ i, ι'' i → ι i) (j : ∀ᶠ i in τ.𝒰, Function.Injective (e i))
-
-theorem op_inclusion [∀ i, DecidableEq (ι i)] [∀ i, DecidableEq (ι'' i)] :
-    𝒜.op (A.comap e j) A (fun i => (1 : Matrix (ι i) (ι i) Qbar).submatrix id (e i)) = 𝒜.op (A.comap e j) (A.comap e j) fun _ => 1 := by
-  have (i : τ) : A.mat i * (1 : Matrix (ι i) (ι i) Qbar).submatrix (id : ι i → ι i) (e i) = (A.comap e j).mat i := by
-    ext; simp [mul_apply, one_apply]; rfl
-  simp only [op, this, Matrix.mul_one]
-
-theorem sub_comap_le : 𝒜.sub (A.comap e j) ≤ 𝒜.sub A := by
-  classical rw [sub_eq, ← op_inclusion]; exact 𝒜.range_le_sub _ _ (Entries.one.submatrix ..)
-
-theorem op_restrict (h : Entries R a) {x} (m : x ∈ 𝒜.sub (A.comap e j)) : 𝒜.op A B a x = 𝒜.op (A.comap e j) B (fun i => (a i).submatrix id (e i)) x := by
-  classical
-  conv_lhs => rw [← (𝒜.mem_sub _).1 m, ← op_inclusion, op_op _ _ _ _ h (Entries.one.submatrix ..)]
-  congr! 3; ext; simp [mul_apply, one_apply]
-
-end
 
 theorem rk_sub_le [Ranked L] (l : ∀ᶠ i in τ.𝒰, card (ι i) ≤ card (ι' i)) : rk (𝒜.sub A) ≤ rk (𝒜.sub B) := by
   classical

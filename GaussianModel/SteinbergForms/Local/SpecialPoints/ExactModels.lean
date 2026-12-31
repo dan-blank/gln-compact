@@ -9,8 +9,6 @@ variable {k K : Lin} [Tensor K] {ι A : Type} (T : Test k ι A)
 
 abbrev lower (η : ℝ) : Test k ι A := { T with order a := T.order a - η }
 
-theorem lower_config (η) (x : ι → Family K A) : (T.lower η).config x = T.config (Local.lower η x) := rfl
-
 end SteinbergForms.Theta.Test
 
 namespace SteinbergForms.Local.Sections

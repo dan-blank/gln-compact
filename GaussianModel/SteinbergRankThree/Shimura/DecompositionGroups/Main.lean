@@ -27,8 +27,4 @@ theorem Weil.eventually_isEuler (fields : RayClassTheory.HasNumberFields Θ) : �
   let ⟨M, t⟩ := fields
   (Maass.Legs.eventually_le_covers M).mono fun _ le W => W.isEuler t le
 
-theorem Weil.eventually_isLocal (fields : RayClassTheory.HasNumberFields Θ) : ∀ᶠ N in Maass.Legs.covers Θ, ∀ W : Weil N.1,
-    (∀ (F : Type) [Field F] [NumberField F] (i : F →+* Qbar), ∃ div, (W.artin i).IsTrue N.2 div) → W.IsLocal N.2 :=
-  (eventually_isEuler fields).mono fun _ h W t => (h W t).isLocal
-
 end SteinbergRankThree

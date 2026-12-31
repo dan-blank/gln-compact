@@ -103,8 +103,6 @@ def bounded : SubField (FieldUltrapower 𝒰 Ω) where
     obtain ⟨Y, y, d⟩ := Metric.mem_closure_iff.1 m _ (half_pos p)
     exact (y _ (half_pos p)).imp fun _ a => (a.move n ((dist_comm ..).trans_le d.le)).mono le_rfl (by simp)
 
-theorem bounded_apply : bounded h 𝒰 X ↔ ∀ δ > 0, ∃ s, USize h 𝒰 X s δ := .rfl
-
 theorem USize.bounded (x : USize h 𝒰 X s 0) : bounded h 𝒰 X := fun _ p => ⟨s, x.mono le_rfl p.le⟩
 
 theorem bounded_le : bounded h 𝒰 ≤ F.upow 𝒰 := fun _ _ _ x => (x 1 one_pos).choose_spec.mem

@@ -25,24 +25,6 @@ theorem le_ht_of_pow {L : Lin} [World L] {K' K : L.Sub Unit} {c d : ℝ} (h : �
 
 variable {L : Lin} [World L] [Sheaves L] [Places L] {ι : Type} [Finite ι] {Θ : Integers.Theta L} {Q : Square Θ} {η w : ℝ} {φ : Posn → ℝ} {U : L.Sub ι}
 
-theorem Factor.colength_le [Q.Kernels] (F : Q.Factor) (f : Q.Tame φ) (u : Bdl U) (l : w ≤ F.width) :
-    ∫ v, colength U ((F.K φ ⊓ F.T w).pow ι) v ≤ ht U + comass φ * exc ((F.K φ ⊓ F.T w).pow ι) U + Nat.card ι * (Q.E φ / F.width) := by
-  have k : Bdl ((F.K φ ⊓ F.T w).pow ι) := Bdl.pow (F.bundle_kernel_inf_truncation f w)
-  have h : ht (F.K φ ⊓ F.T w) - comass φ * rk (F.K φ ⊓ F.T w) ≤ Q.E φ / F.width :=
-    (le_div_iff₀ F.width_pos).2 (by have := F.ht_K_T_le f l; rw [← F.rk_K_T_max f.profile l] at this; linarith)
-  have := integral_colength_le u k
-  rw [ht_pow (F.bundle_kernel_inf_truncation f w)] at this
-  rw [excess_eq_rank_sub_rank_inf₂, inf_comm _ U, rk_pow]
-  linarith [Kernels.comass_le_ht F f.profile (Bdl.inf u k) (inf_le_right.trans (pow_mono inf_le_left)), ht_nonneg (Bdl.sup u k),
-    mul_le_mul_of_nonneg_left h (Nat.card ι).cast_nonneg]
-
-theorem Factor.stepanov [Q.Kernels] (F : Q.Factor) (f : Q.Tame φ) (u : Bdl U) (l : w ≤ F.width) {J : L.Place → ℝ} (i : Integrable J) (p : 0 ≤ᵐ[volume] J) :
-    (∫ v, J v) * exc U ((F.K φ ⊓ F.T w).pow ι) - excMod J U ((F.K φ ⊓ F.T w).pow ι) ≤
-      ht U + comass φ * exc ((F.K φ ⊓ F.T w).pow ι) U + Nat.card ι * (Q.E φ / F.width) := by
-  rw [← integral_mul_const, excMod, ← integral_sub (i.mul_const _) (integrable_excessUpToDepth _ _ i)]
-  refine (integral_mono_ae ((i.mul_const _).sub (integrable_excessUpToDepth _ _ i)) (integrable_colength ..) ?_).trans (F.colength_le f u l)
-  filter_upwards [ae_le_excTo u (Bdl.pow (F.bundle_kernel_inf_truncation f w)), p] with v h p using sub_le_comm.1 (h _ p)
-
 variable (Q) in
 theorem poles (e : 0 < η) : ∃ δ > 0, ∀ (ι : Type) [Finite ι] (F : Q.Factor) (t : Posn) (ℓ h : ℝ) (U B : L.Sub ι), 0 < ℓ → ℓ ≤ δ → 0 < h → h ≤ δ * ℓ * F.width →
     Bdl U → Bdl B → On F.sitesᶜ B → F.width * (ht (B ⊔ (F.K (strip t ℓ h)).pow ι) - ht (U ⊔ (B ⊔ (F.K (strip t ℓ h)).pow ι))) ≤

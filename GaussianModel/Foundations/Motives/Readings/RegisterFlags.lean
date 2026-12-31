@@ -98,23 +98,14 @@ theorem From.fix [Infinite I] {T : Finset I} (h : R.From S y) (g : GateOn T γ.1
 
 variable (R)
 
-theorem from_q {c : I →₀ ℝ} (h : ∀ i ∉ S, c i = 0) : R.From S (R.q c) := (R.of_q h).from
 theorem from_ones (T : Finset I) : R.From T (R.q (ones T)) := (R.of_ones T).from
 theorem from_neg_ones (T : Finset I) : R.From T (R.q (-ones T)) := (R.of_neg_ones T).from
 theorem from_flag [Fact (1 < ℓ)] (h : Reads k n) (d : DependsOn k S) : R.From S (R.flag k) := (R.of_flag h d).from
-
-theorem From.on_site [Infinite I] {R : Readings L ℓ I} (h : R.From S y) : y.In (On (range R.site) ·) := fun t => by
-  simpa using (h t univ (subset_univ _) infinite_univ).on (τ := 1) fun _ ⟨γ, c, _, _, e⟩ => by simpa [← e] using R.on_site γ c
 
 end Charts
 
 namespace Readings
 variable (R : Readings L ℓ I)
-
-theorem factors_made (d : Disjoint S T) : Factors (R.Made S) (R.Made T) :=
-  have ⟨τ, U, a, b⟩ := R.split S
-  ⟨R.isLat_made S, R.isLat_made T, R.closed_made S, R.closed_made T, fun x y => by
-    simpa only [← Aut.smul_inf, Aut.rk_smul] using (factors_on disjoint_compl_right).rk_inf (x.on a) ((y.mono d.subset_compl_left).on b)⟩
 
 variable [Infinite I] {S T : Finset I} (d : Disjoint (S : Set I) T)
 include d

@@ -36,14 +36,6 @@ def code (G : L₁.Gens j₁ ρ₁) (r : L.Fun) (k : G.Idx) : L₂.Fun := h.symm
 theorem code_apply {G : L₁.Gens j₁ ρ₁} (d : Disjoint G.sites L₂.allSites) (r k w) : h.code G r k w = ∑ m, G.inv k m * r (e.leaf.pair (G.pt m) w) :=
   h.symm.mix_apply (fun _ => (G.on_inv ..).mono d.subset_compl_right) ..
 
-variable (e) in
-theorem _root_.SteinbergRankThree.Lam.Factors.isNefApproximable_product (f₁ : IsNefApproximable j₁ ρ₁) (f₂ : IsNefApproximable j₂ ρ₂) : IsNefApproximable (e.cocycle j₁ j₂) (e.weight ρ₁ ρ₂) :=
-  have := X.transversal.borel; have := X₁.transversal.borel; have := X₂.transversal.borel
-  IsNefApproximable.mul (fun δ p => let ⟨_, n, k, c⟩ := f₁ δ p
-      ⟨_, n.comp e.continuous_fst e.continuous_fst.measurable e.leaf.isFn_fst, k.comap _ _ e.base_fst_smul, c.comp e.base.fst e.leaf.fst⟩)
-    fun δ p => let ⟨_, n, k, c⟩ := f₂ δ p
-      ⟨_, n.comp e.continuous_snd e.continuous_snd.measurable e.leaf.isFn_snd, k.comap _ _ e.base_snd_smul, c.comp e.base.snd e.leaf.snd⟩
-
 theorem exists_test (n₁ : ∀ R g, NefSeq 𝕜 (region P₁ R) (ρ₁ · g)) (n₂ : ∀ R g, NefSeq 𝕜 (region P₂ R) (ρ₂ · g)) (w : IsWeight (e.weight ρ₁ ρ₂))
     (T₁ : L₁.Test 𝕜 ρ₁) (T₂ : L₂.Test 𝕜 ρ₂) : ∃ T : L.Test 𝕜 (e.weight ρ₁ ρ₂), ∀ r, T.form r = T₁.form (h.mix T₂.points T₂.coef id r) := by
   have := X.transversal.borel; have := X₁.transversal.borel; have := X₂.transversal.borel
@@ -157,9 +149,6 @@ theorem mem_T (f : IsNefApproximable j₁ ρ₁) (w : IsNearWeight ρ₂) :
   have := dilate_neg_mem_lat.2 (left_mem_lat ⟨_, G.on_inv k m, d⟩ l b)
   rw [map_smul, smul_smul, ← op_mul, ← dilate_add] at this
   exact mem_T_iff_dilate.2 ⟨_, this⟩
-
-theorem mem_T_of_slices (f : IsNefApproximable j₁ ρ₁) (w : IsNearWeight ρ₂) (u : L₂.T j₂ ρ₂ = L₂.sections j₂) (m : r ∈ L.sections (e.cocycle j₁ j₂))
-    (k : ∀ w, h.slice w r ∈ L₁.T j₁ ρ₁) : r ∈ L.T (e.cocycle j₁ j₂) (e.weight ρ₁ ρ₂) := (h.mem_T f w).2 ⟨k, u ▸ (h.mem_sections.1 m).2⟩
 
 theorem kunneth (f₁ : IsNefApproximable j₁ ρ₁) (f₂ : IsNefApproximable j₂ ρ₂) [Finite α] {t : α → L₂.Fun} (o : ∀ k, IsOff L₁.allSites (t k)) (g : openLat K t = L₂.lat j₂ ρ₂) :
     L.lat (e.cocycle j₁ j₂) (e.weight ρ₁ ρ₂) = ⨆ k, (L₁.lat j₁ ρ₁).map ((h.tens (t k)).restrictScalars _) := by

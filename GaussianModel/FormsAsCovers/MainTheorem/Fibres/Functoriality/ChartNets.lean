@@ -144,8 +144,6 @@ def of (K : Charts Ω c τ N) : ChartNet N Ω c τ where
   cover := ⟨2, two_pos, K.exists_bumps.choose_spec.2⟩
   bounded := K.net_bounded
 
-theorem test_of (K : Charts Ω c τ N) : (of K).net.test = K.net.test := rfl
-
 end ChartNet
 
 variable {Ω' : Set Q} {ρ : Q → P}

@@ -45,8 +45,6 @@ theorem anchor_le (b : Box n) : (∀ t, (anchor b *ᵥ t) ⬝ᵥ (anchor b *ᵥ 
     exact e ▸ (sharp_bounds (Box.heightLE m).1 q q').2
   · simp [anchor, h, b.height_pos, dot_nonneg]
 
-theorem abs_anchor_le (b : Box n) (i j) : |anchor b i j| ≤ 2 * b.height := abs_le_of_gram (Box.heightLE b.center_mem).one_le (anchor_le b).1 i j
-
 theorem mulRight_anchor_le (b : Box n) : ‖mulRight (anchor b)⁻¹‖ ≤ n * (2 * b.height) :=
   norm_mulRight_le (Box.heightLE b.center_mem).pos.le (abs_le_of_gram (Box.heightLE b.center_mem).one_le (anchor_le b).2)
 

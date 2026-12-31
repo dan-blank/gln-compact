@@ -66,10 +66,6 @@ theorem zero : 0 ≤ a → 0 ≤ b → Nef a b (0 : Corr C C') := Spaces.nef_zer
 theorem add : Nef a b γ → Nef a' b' γ' → Nef (a + a') (b + b') (γ + γ') := Spaces.nef_add
 theorem smul : Nef a b γ → 0 ≤ t → Nef (t * a) (t * b) (t • γ) := Spaces.nef_smul
 theorem adj : Nef a b γ → Nef b a γᵀ := Spaces.nef_adj
-theorem left_nonneg (h : Nef a b γ) : 0 ≤ a := (Spaces.nef_bounds h).1
-theorem right_nonneg (h : Nef a b γ) : 0 ≤ b := h.adj.left_nonneg
-theorem sq_le (h : Nef a b γ) : ‖γ‖ ^ 2 ≤ a * b := (Spaces.nef_bounds h).2
-
 theorem mono (h : Nef a b γ) (l : a ≤ a') (l' : b ≤ b') : Nef a' b' γ := by
   simpa using h.add (zero (sub_nonneg.2 l) (sub_nonneg.2 l'))
 
@@ -96,12 +92,6 @@ theorem smul (h : IsTrue γ) (t : ℝ) : IsTrue (t • γ) := by
 end IsTrue
 
 def Effective (a b : ℝ) (γ : Corr C C') : Prop := ∀ ⦃a' b' γ'⦄, Nef a' b' γ' → 2 * ⟪γ, γ'⟫ ≤ a * b' + a' * b
-
-theorem Effective.of_sq_le (ha : 0 ≤ a) (hb : 0 ≤ b) (h : ‖γ‖ ^ 2 ≤ a * b) : Effective a b γ := fun a' b' γ' n => by
-  have := n.left_nonneg; have := n.right_nonneg
-  have m := mul_le_mul h n.sq_le (sq_nonneg _) (by positivity)
-  have := abs_le_of_sq_le_sq' (a := 2 * (‖γ‖ * ‖γ'‖)) (b := a * b' + a' * b) (by nlinarith [sq_nonneg (a * b' - a' * b)]) (by positivity)
-  linarith [this.2, real_inner_le_norm γ γ']
 
 end Corr
 end
@@ -142,12 +132,6 @@ theorem inner_mul_right (h : IsTrue ρ) (γ : Corr C₁ C₂) (η : Corr C₁ C�
 theorem mul_add (h : IsTrue γ) (ρ ρ' : Corr C₂ C₃) : γ * (ρ + ρ') = γ * ρ + γ * ρ' :=
   ext_inner_right ℝ fun _ => by simp only [inner_add_left, h.inner_mul_left]
 
-theorem add_mul (h : IsTrue ρ) (γ γ' : Corr C₁ C₂) : (γ + γ') * ρ = γ * ρ + γ' * ρ :=
-  ext_inner_right ℝ fun _ => by simp only [inner_add_left, h.inner_mul_right]
-
-theorem mul_sub (h : IsTrue γ) (ρ ρ' : Corr C₂ C₃) : γ * (ρ - ρ') = γ * ρ - γ * ρ' :=
-  ext_inner_right ℝ fun _ => by simp only [inner_sub_left, h.inner_mul_left]
-
 theorem sub_mul (h : IsTrue ρ) (γ γ' : Corr C₁ C₂) : (γ - γ') * ρ = γ * ρ - γ' * ρ :=
   ext_inner_right ℝ fun _ => by simp only [inner_sub_left, h.inner_mul_right]
 
@@ -179,22 +163,11 @@ theorem Nef.mul {c : ℝ} (h : Nef a b γ) (h' : Nef b' c ρ) (t : IsTrue γ ∨
 
 namespace IsTrue
 
-theorem add_mul' (h : IsTrue γ) (h' : IsTrue γ') (ρ : Corr C₂ C₃) : (γ + γ') * ρ = γ * ρ + γ' * ρ := Correspondences.add_mul ρ h h'
-
-theorem mul_add' (h : IsTrue ρ) (h' : IsTrue ρ') (γ : Corr C₁ C₂) : γ * (ρ + ρ') = γ * ρ + γ * ρ' :=
-  Corr.adj.injective (by simp [h.adj.add_mul' h'.adj])
-
 theorem mul_nef (h : IsTrue γ) (n : Nef a b ρ) : IsTrue (γ * ρ) := by
   obtain ⟨c, p, m⟩ := id h
   exact ⟨max _ _, (p.mul n (.inl h)).mono le_sup_left le_sup_right, by simpa using (m.mul n (.inl h.neg)).mono le_sup_left le_sup_right⟩
 
 theorem mul (h : IsTrue γ) : IsTrue ρ → IsTrue (γ * ρ) := fun ⟨_, n, _⟩ => h.mul_nef n
-
-theorem mul_assoc (h : IsTrue γ) (h' : IsTrue ρ) (η : Corr C₃ C₄) : γ * ρ * η = γ * (ρ * η) := Correspondences.mul_assoc h (.inl h')
-theorem mul_assoc₁₃ (h : IsTrue γ) (h' : IsTrue η) (ρ : Corr C₂ C₃) : γ * ρ * η = γ * (ρ * η) := Correspondences.mul_assoc h (.inr h')
-
-theorem mul_assoc₂₃ (h : IsTrue ρ) (h' : IsTrue η) (γ : Corr C₁ C₂) : γ * ρ * η = γ * (ρ * η) :=
-  Corr.adj.injective (by simp [h'.adj.mul_assoc h.adj])
 
 def mulLeft (h : IsTrue γ) : Corr C₂ C₃ →L[ℝ] Corr C₁ C₃ :=
   .ofIsClosedGraph (g := ⟨⟨(γ * ·), h.mul_add⟩, by simp⟩) <| by

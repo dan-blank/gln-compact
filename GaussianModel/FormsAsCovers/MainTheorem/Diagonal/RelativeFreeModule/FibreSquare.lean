@@ -66,38 +66,4 @@ variable [IsPrincipalIdealRing (𝓞 (Fld n))] [FormsAsCovers.Graph.IsGauss (Fld
   {S : Total.Surface L n} {T : Total 𝓖 𝓗 S} (layered : Layered 𝓖) (gen : Powers.HasGenerators S.F.consts)
 include layered gen
 
-theorem total_flow_over_base (full : T.IsFull) : ∃ Γ₀ : Set (Special n), Γ₀.Countable ∧ ∀ᶠ A₀ in (T.toBase full).counted.models, ∀ Γ ⊇ Γ₀, Γ.Countable → ∀ᶠ A in T.counted.models,
-    ∃ h : Ready 𝓖 A.model Γ (fun g p => (g ())⁻¹ • p) fun g => (T.symmetry (g ())).change.hom,
-      ∀ f : A₀.model.Hom A.model (T.toBase full).pull, f.change = (T.toBase full).hom.change → h.Φ.Footing f := by
-  obtain ⟨⟨C⟩, Γ₀, count, ready⟩ := And.intro (nonempty_small gen full) (true_total layered gen full)
-  refine ⟨Γ₀, count, ?_⟩
-  filter_upwards [Counted.eventually_flow_over_base (P' := T.P) (W := T.counted) (W₀ := (T.toBase full).counted) full.fibres (T.toBase full).hom rfl C] with A₀ flow_over_base Γ l c
-  filter_upwards [ready Γ l c C] with A ⟨h, good, S, a, b⟩
-  exact ⟨h, fun f e => flow_over_base (Y := A.places) good S h.Φ f a b (congrArg (·.hom) e) fun ψ => (Counted.Base.descends_unit (B := T.toBase full) ψ).pull_eq.symm⟩
-
-omit layered gen in
-theorem square_over (k : T.HasSquare) (A₀ : (T.toBase k.full).counted.Atlas) : ∀ᶠ B in k.counted.aligned, ∀ ⦃A⦄ (above : k.Above A B),
-    ∃ f : A₀.model.Hom above.model ((T.toBase k.full).pull · ∘ Twin.π 0), f.change.hom = k.fibres.hom.change.hom ∧
-      ∀ ψ, (above.places.val · (k.fibres.hom.exp ψ)) = (T.toBase k.full).pull ((T.toBase k.full).counted.val · ψ) ∘ Twin.π 0 := by
-  obtain ⟨_, f, -⟩ := ((T.toBase k.full).eventually_hom A₀).exists
-  have exp (ψ) : k.fibres.hom.exp ψ = Square.expo 𝓖 𝓗 S (u := 1) 0 (k.full.hom.exp ψ) :=
-    (expMap_expMap (Square.kinds 𝓖 𝓗 S 1) (.at' 0) Total.Core.lower ψ).symm
-  have val (ψ) : (Total.HasSquare.val T · (k.fibres.hom.exp ψ)) = (T.toBase k.full).pull ((T.toBase k.full).counted.val · ψ) ∘ Twin.π 0 := funext fun p =>
-    (congrArg _ (exp ψ)).trans ((Total.HasSquare.val_expo_eq_val_proj ..).trans (congrFun (Counted.Base.descends_unit (B := T.toBase k.full) ψ).pull_eq.symm _))
-  filter_upwards [A₀.eventually_maps (W' := k.counted) k.fibres.hom] with B maps A above
-  obtain ⟨⟨a, p, first⟩, b, q, second⟩ := And.intro f.weak (above.over.hom 0).weak
-  exact ⟨⟨⟨fun _ => f.isPull.apply _, fun c => (above.over.hom 0).isPull.convex (f.isPull.convex c)⟩, k.fibres.hom.change, (maps · |>.exp), (maps · |>.chart), fun _ ψ => val ψ.1,
-    a * b, mul_pos p q, fun x => (first _).trans ((mul_le_mul_of_nonneg_left (second x) p.le).trans (mul_assoc ..).ge)⟩, rfl, val⟩
-
-theorem square_flow_over_base (k : T.HasSquare) : ∃ Γ₀ : Set (Special n), Γ₀.Countable ∧ ∀ᶠ A₀ in (T.toBase k.full).counted.models, ∀ Γ ⊇ Γ₀, Γ.Countable →
-    ∀ᶠ B in k.counted.models, ∀ ⦃A⦄ (above : k.Above A B), ∃ h : Ready 𝓖 above.model Γ (Total.turn ·⁻¹) (k.symmetry · |>.change.hom),
-      ∀ {pull} (f : A₀.model.Hom above.model pull), f.change.hom = k.fibres.hom.change.hom →
-        (∀ ψ, (above.places.val · (k.fibres.hom.exp ψ)) = pull ((T.toBase k.full).counted.val · ψ)) → h.Φ.Footing f := by
-  obtain ⟨⟨C⟩, Γ₀, count, ready⟩ := And.intro (nonempty_small gen k.full) (true_square layered gen k)
-  refine ⟨Γ₀, count, ?_⟩
-  filter_upwards [Counted.eventually_flow_over_base (P' := Twin T.under) (W := k.counted) (W₀ := (T.toBase k.full).counted) k.fibres k.fibres.hom rfl C] with A₀ flow_over_base Γ l c
-  filter_upwards [ready Γ l c C] with B ready A above
-  obtain ⟨h, good, S, a, b⟩ := ready above
-  exact ⟨h, fun f => flow_over_base (Y := above.places) good S h.Φ f a b⟩
-
 end FormsAsCovers.Summit.Diagonal.True

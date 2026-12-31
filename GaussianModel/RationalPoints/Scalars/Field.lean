@@ -100,15 +100,7 @@ theorem Linear.restrict [Linear K L] : Linear k L :=
   ⟨fun a => by simpa only [e] using Linear.graph (L := L) (j a), fun a X _ h => by simpa only [Pi.smul_def, e] using X.smul_mem (j a) h⟩
 theorem Scalars.restrict [World L] [Scalars K L] : Scalars k L := ⟨fun a => by simpa only [e] using Scalars.graph (L := L) (j a)⟩
 
-omit [Finite ι] [Finite κ] in
-theorem act_restrict (f : Matrix κ ι k) (x : ι → L.M) : act (f.map j) x = act f x := by ext; simp [act, e]
-
 variable [Linear k L] [Linear K L]
-
-theorem scalar_restrict (a : k) : scalar L (j a) = scalar L a := by ext; simp [e]
-theorem scalarMap_matrix_map (f : Matrix κ ι k) (X : L.Sub ι) : X.scalarMap₂ (f.map j) = X.scalarMap₂ f := by ext; simp [act_restrict j e]
-theorem kcomap_restrict (f : Matrix κ ι k) (X : L.Sub κ) : X.scalarComap (f.map j) = X.scalarComap f := by ext; simp [act_restrict j e]
-theorem hasScalars_restrict (P : Class L) [P.HasScalars K] : P.HasScalars k := ⟨fun a => scalar_restrict j e a ▸ P.scalar (j a)⟩
 
 end Points
 end GaussianFoundations

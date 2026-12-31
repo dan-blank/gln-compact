@@ -30,11 +30,6 @@ theorem mem_torus (ne : J.Nonempty) {t} (m : t ∈ level n J) {d} (e : t.1 = .di
   have l (i) : ‖d i‖₊ ≤ 1 := NNReal.coe_le_one.1 (by simpa [e] using m.1 j k i i)
   exact ⟨d, fun i => congrArg NNReal.toReal ((Finset.prod_eq_one_iff_of_le_one (s := .univ) fun i _ => l i).1 (by simpa [e] using congr(‖$(t.2)‖₊)) i (by simp)), e⟩
 
-theorem torus_le {t} (m : t ∈ torus) : t ∈ level n J := by
-  have {t} (m : t ∈ torus) : t ∈ keeps n J := fun j _ i l => by obtain ⟨d, u, e⟩ := m; by_cases h : i = l <;> simp [e, h, u]
-  refine ⟨this m, m.elim fun d h => this ⟨_, fun i => ?_, (congrArg _ h.2).trans (Matrix.adjugate_diagonal d)⟩⟩
-  simp [h.1]
-
 theorem isCompact_level (ne : J.Nonempty) : IsCompact (level n J : Set SL(n, ℚ_[ℓ])) := ne.elim fun j m =>
   (Matrix.SpecialLinearGroup.isClosedEmbedding_val.isCompact_preimage (isCompact_univ_pi fun i : Fin n => isCompact_univ_pi fun l : Fin n =>
     isCompact_closedBall (0 : ℚ_[ℓ]) (‖step j l‖ / ‖step j i‖))).of_isClosed_subset ((level n J).isClosed_of_isOpen isOpen_level) fun _ h i _ l _ =>

@@ -80,8 +80,6 @@ def hullMap : (M →ₛₗ[σ] N) →ₗ[B] Hull M s →ₛₗ[σ] Hull N t wher
   map_add' _ _ := LinearMap.ext fun _ => by ext; simp
   map_smul' _ _ := LinearMap.ext fun _ => by ext; simp
 
-theorem hullMap_apply (x : Hull M s) (j : ι) : hullMap h u x j = awayMap (h j) u (x j) := rfl
-
 @[simp] theorem hullMap_toHull (m : M) : hullMap h u (toHull M s m) = toHull N t (u m) := funext fun _ => awayMap_toAway ..
 
 def nextMap : (M →ₛₗ[σ] N) →ₗ[B] Next M s →ₛₗ[σ] Next N t where

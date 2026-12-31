@@ -104,9 +104,6 @@ theorem exists_divisor {S w w'} {H f : Point n → ℝ} (z : M ≠ 0) (d : LeafD
   exact ⟨_, (((cu.dominatedSizeLE_of_sizeLE su).sub (cv.dominatedSizeLE_of_sizeLE sv)).const_mul 2⁻¹).mono (by simpa using c R R2), fun p x ⟨_, o, k⟩ i => by
     simp only [eu _ _ _ o k i, ev _ _ _ o k i]; ring⟩
 
-theorem exists_domLE_z : ∃ C : ℕ, ∀ R ≥ (2 : ℝ), DominatedSizeLE L.z (R ^ C) :=
-  let ⟨S, s⟩ := L.convex_z.exists_size; (pol fun _ => S).imp fun _ h R b => (L.convex_z.dominatedSizeLE_of_sizeLE s).mono (h R b)
-
 variable [NeZero n]
 
 theorem exists_cutoff : ∃ ε δ : ℝ, 0 < δ ∧ δ ≤ ε ∧ ∃ M₀ ≠ 0, ∀ f : Invariants n → ℝ, ContDiff ℝ 2 f → HasCompactSupport f →

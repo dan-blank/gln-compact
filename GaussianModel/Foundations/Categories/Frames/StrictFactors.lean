@@ -53,9 +53,6 @@ theorem of_apply (e : V ⟶ A) [IsIso (ι.map e)] : of (ι := ι) e X = push (ι
   simp only [apply_eq, up_im, push_im]; refine (im_eq_im ((λ_ E).inv ≫ ε ι ▷ E) fun i => ?_).symm
   simp [← whisker_exchange_assoc]
 
-theorem beside_of (e : V ⟶ A) [IsIso (ι.map e)] (X : SumSubobject (ι.obj (V ⊗ T)) κ) : (of (ι := ι) e).beside T X = push (ι.map (e ▷ T)) X := by
-  rw [← of_apply]; exact congr X (𝟙 _) (by simp)
-
 theorem beside_trans (X : SumSubobject (ι.obj (V ⊗ T)) κ) : (p.trans q).beside T X = q.beside T (p.beside T X) := by
   rw [← trans_apply (p.beside T)]; exact congr X (𝟙 _) (by dsimp; monoidal)
 

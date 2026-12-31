@@ -122,10 +122,6 @@ theorem isPad (O : Base F) (p : ∀ i, 0 < a i) : 𝓕.IsPad (O.sys * F.sys a) O
   have q (i) := (p i).le
   ⟨p, O.pos, O.box q, by simpa using O.mult p (Finset.prod_nonneg (s := .univ) fun i _ => q i), by simpa using O.takes_one.absorbed_pad q⟩
 
-theorem Takes.castelnuovo (h : O.Takes N) (x : 𝓕.Rational X) (s : 0 < σ) (full : 𝓕.hullIn X O.κ c = c)
-    (sub : ∀ᶠ n in 𝓕.𝒰, (X n).IsSub (𝓕.const n) ((O.sys * N) n) ∧ σ * ((O.sys * N) n).rank ≤ (X n).rank) : c ≤ ∏ i, 𝓕.deg X i :=
-  (h.absorbed.sub O.pos (O.even.over.mul h.over) s sub).castelnuovo O.pos x full
-
 theorem Takes.law_le (h : 𝓕.Absorbed (O.sys * F.cube t * Z) O.κ) (z : 𝓕.Rational Z) (d : ∀ i, 𝓕.deg Z i ≤ C) (l : 0 ≤ Λ) (s : 0 < σ) (p : 0 < t) :
     O.law Z Λ t ≤ (1 + C / σ / t) ^ card ι + σ * Λ := by
   have c := (deg_nonneg Z Classical.ofNonempty).trans (d _)
@@ -148,29 +144,6 @@ theorem Absorbs.covers (h : O.Absorbs X) (c : 𝓕.Covers X Y) (y : 𝓕.Over Y)
 theorem Absorbs.left (h : O.Absorbs (X * Y)) (x : 𝓕.Over X) (y : 𝓕.Over Y) : O.Absorbs X := h.covers (covers_mul x y) x
 
 theorem Absorbs.right (h : O.Absorbs (X * Y)) (x : 𝓕.Over X) (y : 𝓕.Over Y) : O.Absorbs Y := (mul_comm X Y ▸ h).left y x
-
-theorem Absorbs.piece (h : O.Absorbs X) (q : 𝓕.Over Q) (s : 0 < σ) (p : ∀ᶠ n in 𝓕.𝒰, IsPiece (𝓕.const n) (Q n) (X n) ∧ σ * (X n).rank ≤ (Q n).rank) :
-    O.Absorbs Q := by
-  have x := h.takes.over
-  have step {M} (m : O.Takes M) (h : O.Takes (M * X)) : O.Takes (M * Q) := O.takes_of_le (m.over.mul q) fun Λ l ε e => by
-    filter_upwards [((m.tendsto l).add (((h.tendsto l).sub (m.tendsto l)).div_const σ)).eventually_lt_const (u := 1 + ε) (by simp [e]),
-      eventually_gt_atTop 0] with t lt t0
-    have o := (O.over fun _ => t).mul m.over
-    have lim {Y} (y : 𝓕.Over Y) := (tendsto_hullIn ((O.over fun _ => t).mul y) O.pos (Λ := Λ * t ^ card ι) (by positivity)).div_const (t ^ card ι)
-    refine lt.trans_le' (le_of_tendsto_of_tendsto (lim (m.over.mul q)) ((lim m.over).add (((lim h.over).sub (lim m.over)).div_const σ)) ?_)
-    filter_upwards [p, x, q, o] with n p x q o
-    have k := O.pos n
-    have l : 0 ≤ Λ * t ^ card ι * O.κ n := by positivity
-    have r := (𝓕.term n).rich
-    have h := (mul_le_mul_of_nonneg_right p.2 (sub_nonneg.2 (Sys.hull_le_mul r o.source q l))).trans (p.1.le r x o l)
-    rw [mul_comm σ, mul_assoc (X n).rank, mul_le_mul_iff_right₀ x.pos, ← le_div_iff₀' s] at h
-    simp only [Pi.mul_apply, mul_assoc] at h ⊢
-    linear_combination h / O.κ n / t ^ card ι
-  have all (l j : ℕ) : O.Takes (X ^ j * Q ^ l) := by
-    induction l generalizing j with
-    | zero => simpa using h j
-    | succ l ih => simpa only [pow_succ, mul_assoc] using step (ih j) (by simpa only [pow_succ, mul_right_comm] using ih (j + 1))
-  exact fun l => by simpa using all l 0
 
 end Base
 

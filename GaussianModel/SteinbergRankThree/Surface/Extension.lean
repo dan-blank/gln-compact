@@ -21,9 +21,6 @@ def Connected (F : S.Ground) : Prop := IsConnected F.frames
 
 theorem connected_of_eq (h : F.frames = S.frames) : F.Connected := by rw [Connected, h]; exact S.connected
 
-theorem connected_of_copies [IsRich Ω] (h : ∀ T ∈ S.frames, ∃ U ∈ F.frames, T.IsCopy U) : F.Connected := fun n =>
-  (S.connected n).imp fun _ H w p => have ⟨T, m, e, z⟩ := H w p; have ⟨U, m, c⟩ := h T m; ⟨U, m, c.width.trans e, fun x => c.K_eq_bot (z x)⟩
-
 theorem Connected.mono {F' : S.Ground} (c : F.Connected) (l : F.frames ⊆ F'.frames) : F'.Connected := fun n =>
   (c n).imp fun _ H w p => (H w p).imp fun _ => And.imp_left (l ·)
 

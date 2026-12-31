@@ -255,23 +255,4 @@ theorem exists_koszul_power [LinearOrder σ] (J : Ideal X.A) [X.Homog J] {s : σ
     (fun T => congrFun (key T) _ |>.mp (hc T)) (by simpa [eq])
   exact ⟨x, fun T => congrFun (key T) _ |>.mpr (p T), by simpa [eq] using q⟩
 
-theorem eventually_blowUp (J : Ideal X.A) [X.Homog J] : ∀ᶠ m : ℕ in atTop, ∀ w, (∀ a, m ≤ e.degree w a) → ∃ (r t₀ : ℕ) (y : Fin r → X.A), (∀ j, y j ∈ X.deg w ∧ y j ∈ J) ∧
-    ∀ (I : Type) (u t n : I → ℕ) (g : I → X.G) (c : I → Finset (Fin r) → X.A),
-      let P (c : I → Finset (Fin r) → X.A) := ∀ T, InPower u J (fun i => g i + (t i + #T * n i) • w) (fun i => t i + #T * n i) (c · T)
-      ShortDeg u g → Short u t → Short u n → (∀ i, t₀ ≤ t i ∧ 0 ≤ e.degree (g i)) → P c → (∀ i, Koszul.d (y · ^ n i) (c i) = 0) →
-        ∃ b, P b ∧ ∀ i, Koszul.d (y · ^ n i) (b i) = c i := by
-  have := base.principal
-  refine (eventually_rees J).mono fun m H w l => ?_
-  obtain ⟨r, y, mem, iff⟩ := H w l
-  obtain ⟨t₀, H⟩ := (eventually_comes (b := blocks (Fin r) X) (s := fun j => .X (.inr j)) (d := fun _ : Fin r => Pi.single (.inr ()) 1) (rees y).toRingHom {.inr ()}
-    (fun j => isWeightedHomogeneous_X k _ (Sum.inr j)) (by simp)
-    (le_trans (le_sup_of_le_left (by rw [prod_singleton]; exact Ideal.span_mono (by simp [Set.subset_def]))) Ideal.le_radical)).exists
-  refine ⟨r, t₀, y, mem, fun I u t n g c hg ht hn big hc z => ?_⟩
-  have key (T : Finset (Fin r)) : InPower u J (fun i => g i + (t i + #T * n i) • w) (fun i => t i + #T * n i) =
-      Comes u (blocks _ X) (rees y) fun i => both (g i) (t i) + ∑ _j ∈ T, n i • Pi.single (.inr ()) 1 := by
-    rw [iff (hg.add (.smul (ht.add (hn.mul _)) w)) (ht.add (hn.mul _)) (by simp [big])]
-    congr; ext i (a | a) <;> simp [both]
-  obtain ⟨x, p, q⟩ := H I u (fun _ => n) (fun i => both (g i) (t i)) c (fun _ => hn) (by simp [both, big]) (fun T => congrFun (key T) _ |>.mp (hc T)) (by simpa [rees])
-  exact ⟨x, fun T => congrFun (key T) _ |>.mpr (p T), by simpa [rees] using q⟩
-
 end Arakelov.Digit

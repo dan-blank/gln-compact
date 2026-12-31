@@ -65,12 +65,6 @@ theorem limMod_lat (X : ∀ i, (K i).Sub ι) : V.limMod (fun i => lat (X i)) = l
 
 theorem limMod_bot : V.limMod (fun i => (⊥ : (K i).Mod ι)) = ⊥ := by simpa using V.limMod_lat p fun _ => (⊥ : Lin.Sub _ ι)
 
-theorem exists_limMod {Y : V.K.Mod ι} (l : Y ≤ ball 0) : ∃ M, (∀ i, M i ≤ ball 0) ∧ V.limMod M = Y := by
-  obtain ⟨R, rfl⟩ := exists_image Y
-  obtain ⟨X, -, rfl⟩ := V.exists_lim R
-  have b (i) := map_le_ball .snd (lat_le_ball (X i))
-  exact ⟨_, b, by rw [V.limMod_eq p (.of_forall fun i => inf_eq_left.2 (b i)), lat_map_snd, inf_eq_left.2 l]⟩
-
 theorem limMod_map (f : Mat ι κ) (l : ∀ᶠ i in 𝒰, M i ≤ ball 0) : V.limMod (fun i => (M i).map f) = (V.limMod M).map f := by
   obtain ⟨X, x, a⟩ := V.exists_lat_map M
   rw [a, Lin.Sub.map_map]
@@ -144,11 +138,5 @@ theorem limMod_comap (f : Mat κ ι) (h : ∀ᶠ i in 𝒰, ball (s * θ i) ≤ 
   · exact V.limMod_congr p (by simp [e])
   · filter_upwards [h, p] with i h p
     rw [← ball_prod]; exact Lin.Sub.prod_mono (ball_le_ball (by positivity)) ((ball_le_ball (by gcongr; simp)).trans h)
-
-omit p in
-theorem _root_.RankTwoForms.ValuedPow.mod_diag {L : Lin} [Tensor L] [ValuedField L] {c} (V : ValuedPow 𝒰 c L) (q : 0 < c) (M : L.Mod ι) :
-    (V.isScalingEmbedding₂ q).mod (M ⊓ ball 0) = ValuedProd.limMod V fun _ => M := by
-  obtain ⟨R, rfl⟩ := exists_image M
-  rw [limMod_eq V (.of_forall fun _ => q) (.of_forall fun _ => (lat_map_snd R).symm), ← lat_map_snd]; simp [ValuedPow.diag_apply]
 
 end RankTwoForms.ValuedProd

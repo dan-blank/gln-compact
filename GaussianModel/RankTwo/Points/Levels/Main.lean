@@ -27,9 +27,6 @@ def ColumnsFromRows (F : Far W) (X : Sys Ω) : Prop := ∀ ⦃f V a⦄, F.Embeds
 variable {Θ : Integers.Theta L} [Reciprocal Θ Y.toRules] [SmallExcess Y.toRules] (same : ∀ p, Θ.primes.div p = W.primes.div p)
 include same
 
-theorem typical_columns {X : Sys Ω} (hX : X.Over S.const ⊤) : ∀ᶠ F in typicalFar W, ColumnsFromRows Λ R F X :=
-  (typical_reflects Λ R same X).mono fun _ h _ _ _ emb gen => h.columnRule hX emb gen
-
 theorem typical_columns_prod : ∀ᶠ F in typicalFar W, ∀ s, ColumnsFromRows Λ R F (S.prod s) :=
   (typical_reflects_prod Λ R same).mono fun _ h s _ _ _ emb gen => (h s).columnRule (S.over_prod s) emb gen
 

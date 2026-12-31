@@ -15,17 +15,6 @@ open Grand.Limit (Divisors IsConvex)
 open Words (length)
 open scoped NNReal ENNReal
 
-theorem Wide.settled_hull {P I : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {B : Diagonal.Base X} {l : Filter I} {A : I → Diagonal.Native X} (L : ∀ i, (A i).Limit) {V : ∀ i, (A i).Sub}
-    {D : I → P → ℝ} {m : ℝ≥0} (cv : ∀ i, IsConvex (D i)) (deep : ∀ E ∈ B.cone, 0 ≤ E ∧ ∀ x > (0 : ℝ), ∀ᶠ i in l, E ≤ x • D i)
-    (size : ∀ᶠ i in l, Grand.ParametrisedFamilies.gauge _ ((L i).hull (V i) (D i + D i)) ⊥ ≤ m) : Double.Settled B l L fun i => (L i).hull (V i) (D i) := by
-  have small {E} (k : E ∈ B.cone) : ∀ᶠ i in l, Grand.ParametrisedFamilies.gauge _ ((L i).hull (V i) (D i + E)) ⊥ ≤ m := (size.and ((deep E k).2 1 one_pos)).mono fun _ h =>
-    (Gauge.mono_left _ (Diagonal.LatticeTranslates.spanned_mono (add_le_add le_rfl (h.2.trans_eq (one_smul ..))))).trans h.1
-  refine ⟨fun i c => Diagonal.LatticeTranslates.spanned_keeps (by rw [sub_self]; exact Diagonal.wild_const c), ⟨m, by simpa using small (zero_mem _)⟩, fun {E} k =>
-    ⟨fun i => (L i).hull (V i) (D i + E), ENNReal.tendsto_nhds_zero.2 fun ε pos => ?_, fun _ _ m => Diagonal.LatticeTranslates.spanned_keeps (by rwa [add_sub_cancel_left])⟩⟩
-  have lim := ENNReal.Tendsto.mul_const (ENNReal.tendsto_ofReal ((tendsto_id (x := 𝓝 (0 : ℝ))).const_mul (2 * d : ℝ))) (.inr (ENNReal.coe_ne_top (r := m)))
-  obtain ⟨x, x0, le⟩ := (lim.eventually_le_const (by simpa using pos)).exists_gt
-  filter_upwards [small k, (deep E k).2 x x0] with i a b using (Slow.spanned_gap (L i) (cv i) x0 ⟨le_add_of_nonneg_right (deep E k).1, add_le_add le_rfl b⟩ a).trans le
-
 namespace End.Stairs
 open Wild.Base (surface Fn ConstantUltraPower)
 variable {P Ω₀ J α V 𝔽 : Type} [Graph.Meets 1 P] [AddCommGroup Ω₀] [Module ℚ Ω₀] {Ω : Submodule ℚ Ω₀} {X : Summit.Model P 2} {T : Far.Steady.Strip Ω} {τ : Far.Torus Ω₀ X} {Y : X.Over}

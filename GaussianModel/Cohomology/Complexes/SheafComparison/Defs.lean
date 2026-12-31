@@ -42,8 +42,6 @@ namespace Degrees
 theorem mono (h : E.Degrees b I) (l : b ≤ b' := by omega) (s : ∀ j ∈ I, j ∈ J := by grind) : E.Degrees b' J :=
   fun t m j n => h t (l.trans m) j (mt (s j) n)
 
-theorem of_iso (h : E.Degrees b J) (e : E ≅ F) : F.Degrees b J := fun t l j n => (cohomologyLength_congr e ..).symm.trans (h t l j n)
-
 theorem zero (h : IsZero E) : E.Degrees b J := fun _ _ _ _ => Cx.isZero_iff.1 h ..
 
 theorem shift (h : E.Degrees b I) (n : ℤ) (s : ∀ j, j + n ∈ I → j ∈ J := by grind) : Degrees (E⟦n⟧) b J :=

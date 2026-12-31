@@ -21,8 +21,6 @@ theorem entries_int [AllIntegers R] (a : ∀ i, Matrix (ι' i) (ι i) ℤ) : Ent
 variable (𝓜) in
 def Killed (d : σ → ℤ) : Prop := ∀ ⦃Q⦄ (F : 𝓜.Frame Q), F.Kills fun i => d i
 
-theorem killed_zero [RingClosed R] : Killed 𝓜 0 := fun _ F => ⟨by simpa using SumClosed.zero, by simp⟩
-
 theorem oper_unit [RingClosed R] (𝒜 : Acts Q R k) (T) : 𝒜.oper Unit Unit T = 𝒜.act (operMatrix Q Q T) := by
   refine Lin.Map.ext fun x => funext fun _ => ?_
   have e i (p : Fin (Q i)) u : ((), p) = (Space.monomials Q Unit).emb i u ↔ u = p.cast (by simp) := by

@@ -19,8 +19,6 @@ theorem sect_one {δ : H → P → ℝ} (h : IsVertical Γ δ) (l) : f.sect (.on
 
 theorem sect_const (n) : f.sect (.const P Γ H n) = .const P' Γ' H' n := by unfold sect Sect.const; congr 1; exact f.line_vert (.intCast n)
 
-theorem sect_mul (s t : Sect P Γ H) : f.sect (s.mul t) = (f.sect s).mul (f.sect t) := rfl
-
 variable [LeafAction P Γ] {p : Polarisation P Γ} {p' : Polarisation P' Γ'} (h : (f.line (p.line H)).Tame p') (e : J → I)
 
 def gen : Gen H p → Gen H' p' := Sum.map (fun c => let s := f.sect (Gen.sect (.inl c))

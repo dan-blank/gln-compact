@@ -33,16 +33,6 @@ theorem Arms.exists_near (pos : ∀ ω, Z.pos (θ ω) = Real.log ω.1) (e : Equi
 variable (D) in
 def Spreads (θ : PrimePlace L → Z) : Prop := ∀ Q ∈ most D, ∀ V ∈ 𝓝 1, ∀ᶠ t in atTop, ∀ z, Z.pos z = t → ∃ ω ∈ Q, z⁻¹ * θ ω ∈ V
 
-theorem Equidistributed.spreads (e : Equidistributed D θ) (pos : ∀ ω, Z.pos (θ ω) = Real.log ω.1) : Spreads D θ := fun Q q V v => by
-  obtain ⟨ε, p, b⟩ := Metric.mem_nhds_iff.1 v
-  obtain ⟨s, -, fin, net⟩ := Z.isCompact_ker.finite_cover_balls (half_pos p)
-  filter_upwards [fin.eventually_all.2 fun g _ => Arms.exists_near pos e q Metric.isOpen_ball (Metric.mem_ball_self (x := g) (half_pos p))]
-  rintro _ h z rfl
-  obtain ⟨g, m, d⟩ := mem_iUnion₂.1 (net (Z.pos_phase z))
-  refine (h g m).imp fun ω => .imp_right fun l => b ?_
-  rw [Metric.mem_ball, ← dist_mul_left (Z.phase z), mul_one]; nth_rw 1 [Z.phase_apply]; rw [mul_assoc, mul_inv_cancel_left]
-  linarith [dist_triangle_right (Z.real (-Z.pos z) * θ ω) (Z.phase z) g, l.out, d.out]
-
 theorem Spreads.near (s : Spreads D θ) (h : ∀ᶠ ω in most D, Q ω) {U : Set Z} (o : IsOpen U) {u} (m : u ∈ U) :
     ∀ᶠ t in atTop, ∃ ω, Q ω ∧ Z.real (-t) * θ ω ∈ U :=
   ((tendsto_atTop_add_const_right _ (Z.pos u) tendsto_id).eventually (s _ h _ ((o.preimage (continuous_const_mul u)).mem_nhds (by simpa)))).mono
@@ -61,13 +51,6 @@ structure CurveInverseLimit (F : Frobenii D) {N : SubField L} (ρ : Acts Z N) wh
 
 variable {F : Frobenii D} {N : SubField L} {ρ : Acts Z N} {X : L.Sub Unit} {ε : ℝ}
 
-def Tower.toCurveInverseLimit (T : Tower F ρ) : CurveInverseLimit F ρ :=
-  { T with
-    spreads := T.equidistributed.spreads T.pos_frob
-    curves v := let ⟨Z', q, lie, k⟩ := Integers.exists_lie_hom v
-      ⟨Z', .ofHom q, (T.curve (.ofHom q) lie).1, k, .of_forall fun _ => .of_forall fun _ => T.frob_curve ..⟩
-    galois_frob u := .of_forall fun p => (T.galois_frob p).mono fun _ e => by simpa [e] using mem_of_mem_nhds u }
-
 omit [Sheaves L] [Places L] in
 theorem Arms.near_fixed (ρ : Acts Z N) (q : Onto Z Z') (n : N X) (h : ∀ u, q u = 1 → dist X (ρ u X) ≤ ε) :
     ∃ Y, N Y ∧ dist X Y ≤ 2 * ε ∧ ∀ u, q u = 1 → ρ u Y = Y := by
@@ -81,10 +64,6 @@ theorem Arms.near_fixed (ρ : Acts Z N) (q : Onto Z Z') (n : N X) (h : ∀ u, q 
 
 namespace CurveInverseLimit
 variable (T : CurveInverseLimit F ρ)
-
-theorem map_frob {G : Type*} [Group G] (γ : GalQ →* G) (c : IsLocallyConstant γ) :
-    ∀ᶠ p in cofinite, ∀ᵐ v ∂placesOver D p, γ (T.galois (T.frob (p, v))) = γ (F (p, v)) := by
-  simpa only [mem_preimage, mem_singleton_iff, map_div, div_eq_one] using T.galois_frob ((c {1}).mem_nhds γ.map_one)
 
 theorem orbit [Stepanov L] (n : N X) (hε : 0 < ε) : ∃ h > 0, ∀ᶠ p in cofinite,
     placesOver D p {v | ∃ k : ℕ, ε < locDist v (h * Real.log p * D.ord p v) X (ρ (T.frob (p, v) ^ k) X)} ≤ .ofReal ε := by

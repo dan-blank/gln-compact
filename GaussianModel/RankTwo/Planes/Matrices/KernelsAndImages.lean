@@ -33,26 +33,12 @@ theorem range_eq_ker (h : Entries R a) (h' : Entries R b) (e : ∀ᶠ i in τ.�
   have z : ∀ᶠ i in τ.𝒰, b i * a i = 0 := e.mono fun i e => ext_iff_mulVec.2 fun x => by simpa using e.le ⟨x, rfl⟩
   simp [𝒜.op_mem A B h, 𝒜.op_op A B C h' h, 𝒜.op_congr A C (h'.mul h B.poly) z]
 
-theorem range_eq_sub (h : Entries R a) (e : ∀ᶠ i in τ.𝒰, Function.Surjective (a i).mulVec) : (𝒜.op A B a).range = 𝒜.sub B := by
-  rw [𝒜.range_eq_ker A B B h .zero (e.mono fun i e => by simpa using! LinearMap.range_eq_top.2 (show Function.Surjective (a i).mulVecLin from e))]
-  ext; simp
-
 theorem ker_eq_bot (h : Entries R a) (e : ∀ᶠ i in τ.𝒰, Function.Injective (a i).mulVec) : 𝒜.sub A ⊓ (𝒜.op A B a).ker = ⊥ := by
   rw [← 𝒜.range_eq_ker A A B .zero h (e.mono fun i e => by simpa using! (LinearMap.ker_eq_bot.2 (show Function.Injective (a i).mulVecLin from e)).symm)]
   simp
 
 theorem eq_zero_of_op (h : Entries R a) (e : ∀ᶠ i in τ.𝒰, Function.Injective (a i).mulVec) {x} (m : x ∈ 𝒜.sub A) (z : 𝒜.op A B a x = 0) : x = 0 :=
   Lin.Sub.mem_bot.1 ((𝒜.ker_eq_bot A B h e).le (by simp [m, z]))
-
-theorem rk_image (h : Entries R a) (e : ∀ᶠ i in τ.𝒰, Function.Injective (a i).mulVec) {X} (l : X ≤ 𝒜.sub A) : rk ((𝒜.op A B a).image X) = rk X := by
-  simpa [le_bot_iff.1 ((inf_le_inf_right _ l).trans_eq (𝒜.ker_eq_bot A B h e))] using (𝒜.op A B a).rk_exact X
-
-theorem ker_le_ker (h : Entries R a) (h' : Entries R c) (e : ∀ᶠ i in τ.𝒰, ∀ x, a i *ᵥ x = 0 → c i *ᵥ x = 0) :
-    𝒜.sub A ⊓ (𝒜.op A B a).ker ≤ (𝒜.op A C c).ker := by
-  have k := ratio_mono (𝒜.ratio_ker A B h) (𝒜.ratio_ker A (B.sum C) (h.fromRows h'))
-    (e.mono fun i e => Submodule.finrank_mono fun x (m : a i *ᵥ x = 0) => by simp [m, e x m])
-  rw [𝒜.op_fromRows A B C h h', show ((𝒜.op A B a).pair (𝒜.op A C c)).ker = (𝒜.op A B a).ker ⊓ (𝒜.op A C c).ker by ext; simp [funext_iff], ← inf_assoc] at k
-  exact inf_eq_left.1 (eq_of_le_of_rk_le inf_le_left k)
 
 theorem range_le_range (h : Entries R c) (h' : Entries R b) (e : ∀ᶠ i in τ.𝒰, LinearMap.range (c i).mulVecLin ≤ LinearMap.range (b i).mulVecLin) :
     (𝒜.op A C c).range ≤ (𝒜.op B C b).range := by

@@ -20,8 +20,6 @@ theorem ev_adeleMap_eq_iff {w : Place F} {x y} : ev w (adeleMap₃ f x) = ev w (
   obtain ⟨e, n, (h : ∀ x, _ = ‖ev (primeUnder f w) x‖ ^ e)⟩ := exists_norm_ev_adeleMap_eq_pow f w
   simpa [n, sub_eq_zero] using congrArg (· = 0) (h (x - y))
 
-theorem ev_adeleMap_eq_zero {w : Place F} {x} : ev w (adeleMap₃ f x) = 0 ↔ ev (primeUnder f w) x = 0 := by simpa only [map_zero] using ev_adeleMap_eq_iff f (w := w) (x := x) (y := 0)
-
 theorem arch_adeleMap_eq_zero {x} (h : arch x = 0) : arch (adeleMap₃ f x) = 0 :=
   (Maass.Legs.ReciprocityClassField.ClassField.arch_adeleMap₃ f (h.trans (map_zero _).symm)).trans (map_zero _)
 
@@ -62,9 +60,6 @@ theorem adeleCoords_symm (u) : (adeleCoords b).symm u = ∑ i, adeleMap₃ (alge
 theorem adeleCoords_both (a i) : adeleCoords b (both F a) i = both K (b.repr a.1 i, b.repr a.2 i) := (exists_adeleCoords b).choose_spec.2 a i
 
 @[fun_prop] theorem continuous_adeleCoords : Continuous (adeleCoords b) := (adeleCoords b).continuous
-
-theorem isHomeomorph_sum_adeleMap : IsHomeomorph fun u : ι → Adele K => ∑ i, adeleMap₃ (algebraMap K F) (u i) * algebraMap F _ (b i) := by
-  simp only [← adeleCoords_symm]; exact (adeleCoords b).symm.toHomeomorph.isHomeomorph
 
 theorem sum_adeleCoords (x) : ∑ i, adeleMap₃ (algebraMap K F) (adeleCoords b x i) * algebraMap F _ (b i) = x := by
   rw [← adeleCoords_symm, ContinuousAddEquiv.symm_apply_apply]

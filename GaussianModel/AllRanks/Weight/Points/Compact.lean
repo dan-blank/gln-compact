@@ -15,8 +15,6 @@ variable (Λ : Lim U K L) (x : ∀ i, F.VPoint (K i))
 
 @[simps hom] def lim : F.VPoint L := ⟨Λ.emb (x · |>.hom), (limPoint Λ).comp (.ulim U (x · |>.pt)), by simp⟩
 
-theorem lim_pt (B : F.K.Sub ι) : (lim Λ x).pt B = limPoint Λ (Maass.ulim U fun i => (x i).pt B) := rfl
-
 theorem tendsto_lim : Tendsto (fun i => (x i).space) U (𝓝 (lim Λ x).space) :=
   Space.tendsto_iff.2 fun s B a => tendsto_lenQuot_lim Λ (.image (x · |>.hom) a) (fun i => (x i).pt B) s
 

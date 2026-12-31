@@ -31,45 +31,6 @@ theorem Reduces.polar [NeZero n] {Γ a} {ht : Capelli.Mat n → ℝ} (h : Reduce
 
 include e c
 
-theorem exists_global {γ : SL(n, ℂ)} (m : γ ∈ congruence n N) : ∃ δ, (archGL (ι γ))⁻¹ * global δ ∈ principal n N E := by
-  have := isEmpty_real (E := E)
-  obtain ⟨A, a⟩ := m
-  obtain ⟨U, u⟩ := (isUnit_iff_isUnit_det (1 + N • A)).2 (Polar.det_complex.1 (a ▸ γ.2) ▸ isUnit_one)
-  let Φ : GL (Fin n) GaussianInt →* GL (Fin n) E := GeneralLinearGroup.map ((algebraMap _ E).comp j)
-  have entry (U i k) : global (Φ U) i k = algebraMap E _ (j (U i k)) := rfl
-  have near (v : Place E) (U : GL (Fin n) GaussianInt) (A) (u : U.1 = 1 + N • A) : Near N (comp v (global (Φ U))) := fun i k => by
-    have : ((global (Φ U)).1 - 1) i k = N * algebraMap E _ (j (A i k)) := by
-      rw [Matrix.sub_apply, entry, u, Matrix.add_apply, Matrix.smul_apply]; by_cases h : i = k <;> simp [one_apply, h]
-    rw [comp_sub_one, this, map_mul, map_natCast, norm_mul]
-    exact mul_le_of_le_one_right (norm_nonneg _) (algebraMap_mem_integral (j (A i k)) v)
-  refine ⟨Φ U, mem_principal.2 ⟨?_, fun v => ?_⟩⟩
-  · rw [map_mul, map_inv, compArch_archGL, inv_mul_eq_one]
-    refine Units.ext (Matrix.ext fun i k => Prod.ext (Subsingleton.elim ..) (funext fun w => ?_))
-    change _ = (arch (global (Φ U) i k)).2 w
-    rw [e, entry, arch_algebraMap, c, u]; exact congrFun₂ a i k
-  · simp only [map_mul, map_inv, comp_archGL, inv_one, one_mul]
-    refine ⟨near v U A u, by simpa only [map_inv] using near v U⁻¹ (-(U⁻¹.1 * A)) (by
-      rw [smul_neg, eq_add_neg_iff_add_eq, ← mul_smul_comm, ← mul_one_add, ← u, U.inv_mul])⟩
-
-theorem exists_fixes {φ : GA n E → ℂ} {f} (z : N ≠ 0) (left : ∀ δ g, φ (global δ * g) = φ g) (level : ∀ k ∈ principal n N E, ∀ g, φ (g * k) = φ g)
-    (fin : compArch x = 1) (o : IsOrbit ι φ x f) : ∃ M ≠ 0, ∀ L, M ∣ L → ∀ γ ∈ congruence n L, Fixes γ f := by
-  obtain ⟨M, ne, s⟩ := exists_principal_subset (((show Continuous fun k => x⁻¹ * k * x by fun_prop).tendsto' 1 1 (by simp)).eventually
-    (eventually_principal (n := n) (E := E) z))
-  refine ⟨M, ne, fun L d γ m g => ?_⟩
-  by_cases h : (of g).det = 0
-  · rw [f.eq_zero h, f.eq_zero (g := Newton.times g _) ((Newton.detAt_right γ (g, 0)).trans h)]
-  obtain ⟨δ, k⟩ := exists_global e j c m
-  have t := s (principal_le d k)
-  have a := (mem_principal.1 k).1
-  obtain ⟨κ, q⟩ : ∃ κ, (archGL (ι γ))⁻¹ * global δ = κ := ⟨_, rfl⟩
-  rw [q] at t a
-  simp only [Set.mem_ofPred_eq, map_mul, map_inv, a, fin, inv_one, one_mul, map_one] at t
-  let G := GeneralLinearGroup.mkOfDetNeZero _ h
-  refine (o (G * γ)).trans (.trans ?_ (o G).symm)
-  rw [← left δ, ← level _ t (x * archGL (ι G⁻¹)), inv_mul_eq_iff_eq_mul.1 q, (commute_archGL a _).eq, mul_assoc x, (commute_archGL (mem_principal.1 t).1 _).eq,
-    mul_assoc κ, (commute_archGL fin _).left_comm]
-  simp [mul_assoc]
-
 theorem reduces_height [NeZero n] (z : N ≠ 0) (fin : compArch x = 1) (a) : Reduces (congruence n N) (fun g => (heightOn ι x g)⁻¹ ^ (n * a)) a := by
   have := isEmpty_real (E := E)
   have pos (g) := one_pos.trans_le (Newton.one_le_heightOn ι x g)

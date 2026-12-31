@@ -62,9 +62,6 @@ theorem exists_lifts (Λ : π.Lamination 𝒞 F) (lef : P.WeakLefschetz₃ π.I)
 
 variable (p)
 
-theorem isClass_meet (Λ : π.Lamination 𝒞 F) (lef : P.WeakLefschetz₃ π.I) {z : P.Point} (hz : z ∈ π.Z) (φ : (𝒞 → ℝ) →ₗ[ℝ] ℝ) :
-    π.IsClass fun x V A => φ (meet p π z x V A) := (isWeight_rootEuler Λ lef).isClass hz φ
-
 theorem exists_meet_le (z x : P.Point) (V : P.Mod) : ∃ b, ∀ φ, IsSmall φ → ∀ A : 𝒞, |φ (meet p π z x V A)| ≤ b * 𝒞.mass A :=
   ⟨_, fun _ s => s.overlap_le _⟩
 

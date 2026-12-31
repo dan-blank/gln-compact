@@ -230,9 +230,5 @@ theorem shift_unique {v w : 𝔖.Dir → S} {n n'} {h : 𝔖.Gauge S} (e : h •
       exact key π (fun _ => Ideal.Quotient.eq_zero_iff_mem.1) (eq_of_Φ e (Φ_eq_one (small_quotient l).1 a b)).2
   exact eq_of_Φ e (by simp [eq_one (eq_of_tiny a) (eq_of_tiny b)])
 
-theorem smul_injective (x : 𝔖.Display S) : Function.Injective fun h : 𝔖.Gauge S => h • x := fun g h e =>
-  inv_mul_eq_one.1 (shift_unique (x := x) (v := 0) (w := 0) (n := by simp) (n' := by simp)
-    (by rw [shift_eq_self _ 0 _ fun _ => rfl, mul_smul, inv_smul_eq_iff]; exact e.symm)).2
-
 end Display
 end ArthurParameters.Ambient.Setup

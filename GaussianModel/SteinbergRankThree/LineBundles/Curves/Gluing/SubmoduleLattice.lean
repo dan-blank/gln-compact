@@ -36,9 +36,6 @@ instance : BoundedOrder P.Sub where
 
 variable (u : P ⟶ Q) (A B : P.Sub) (a : M.nef)
 
-variable {A B} in
-theorem le_def : A ≤ B ↔ ∀ a, A.obj a ≤ B.obj a := .rfl
-
 @[simp] theorem sup_obj : (A ⊔ B).obj a = A.obj a ⊔ B.obj a := rfl
 @[simp] theorem inf_obj : (A ⊓ B).obj a = A.obj a ⊓ B.obj a := rfl
 @[simp] theorem top_obj : (⊤ : P.Sub).obj a = ⊤ := rfl
@@ -57,8 +54,6 @@ theorem gc : GaloisConnection (map u) (comap u) := fun _ _ => forall_congr' fun 
 theorem map_comp (v : Q ⟶ N) : A.map (u ≫ v) = (A.map u).map v := Sub.ext (funext fun _ => Submodule.map_comp ..)
 
 theorem map_comap (A : Q.Sub) : (A.comap u).map u = map u ⊤ ⊓ A := by ext1; ext1; simp [Submodule.map_comap_eq]
-
-theorem comap_map : (A.map u).comap u = A ⊔ comap u ⊥ := by ext1; ext1; simp [Submodule.comap_map_eq]
 
 end Sub
 end SteinbergRankThree.Bundles.Curves.NefGradedModule

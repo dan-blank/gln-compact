@@ -100,12 +100,6 @@ theorem injOn_lTensor_of_coker (h : X.FlatOn S P) (i : X.InjOn S f) (e : X.Exact
 theorem injOn_rTensor_of_coker (h : X.FlatOn S P) (i : X.InjOn S f) (e : X.ExactOn S f g) (s : X.SurjOn S g) : X.InjOn S (f.rTensor Q) :=
   (injOn_lTensor_iff Q).1 (h.injOn_lTensor_of_coker i e s)
 
-theorem regularSeq {l : List X.A} (h : X.FlatOn (X.zeros (.ofList l)) M) (r : X.RegularSeq X.A l) : X.RegularSeq M l := fun x hx => by
-  have := h x hx
-  have r := (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff x.Ring x.Ring l).2 (r x hx)
-  exact (RingTheory.Sequence.isWeaklyRegular_map_algebraMap_iff x.Ring ..).1
-    (((TensorProduct.rid x.Ring (x.Stalk M)).isWeaklyRegular_congr _).1 r.isWeaklyRegular_lTensor)
-
 theorem flat_prime {M : X.Mod} (h : X.FlatOn S M) (q : Ideal X.A) [q.IsPrime] (n : ¬ X.irr ≤ q) (m : Point.of q n ∈ S) :
     Module.Flat (Localization.AtPrime q) (LocalizedModule q.primeCompl M) :=
   flatAt_iff.1 <| flatAt_of_rel fun _ _ _ e =>

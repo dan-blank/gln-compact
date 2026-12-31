@@ -21,12 +21,6 @@ instance normal_component : (connectedComponentOfOne G).Normal := ⟨fun n m g =
 theorem component_eq_top : connectedComponentOfOne G = ⊤ ↔ ConnectedSpace G :=
   coe_eq_univ.symm.trans ⟨fun h => connectedSpace_iff_connectedComponent.2 ⟨1, h⟩, fun _ => PreconnectedSpace.connectedComponent_eq_univ 1⟩
 
-theorem isSemisimple_iff [ConnectedSpace G] : IsSemisimple G ↔ Finite (center G) :=
-  (centerCongr ((MulEquiv.subgroupCongr (component_eq_top.2 ‹_›)).trans topEquiv)).toEquiv.finite_iff
-
-theorem isSemisimple_of_center [ConnectedSpace G] (h : center G = ⊥) : IsSemisimple G := isSemisimple_iff.2 (h ▸ inferInstance)
-theorem isSemisimple_of_finite [Finite G] : IsSemisimple G := Subtype.finite
-
 variable [T2Space G]
 
 theorem IsSimple.center_eq_bot (h : IsSimple G) : center G = ⊥ := (h.normal _ inferInstance inferInstance).resolve_right fun e =>
@@ -34,13 +28,6 @@ theorem IsSimple.center_eq_bot (h : IsSimple G) : center G = ⊥ := (h.normal _ 
   n (mem_center_iff.1 (e ▸ mem_top b) a)
 
 variable [CompactSpace G] [IsLie G]
-
-theorem IsSimple.finite_or_connected (h : IsSimple G) : Finite G ∨ ConnectedSpace G :=
-  (h.normal _ normal_component isClosed_connectedComponent).imp
-    (fun e => QuotientGroup.quotientBot.toEquiv.finite_iff.1 (e ▸ finite_components)) component_eq_top.1
-
-theorem IsSimple.isSemisimple (h : IsSimple G) : IsSemisimple G :=
-  h.finite_or_connected.elim (fun _ => isSemisimple_of_finite) fun _ => isSemisimple_of_center h.center_eq_bot
 
 theorem Ad_eq_of_orthogonal {N : Subgroup G} [h : N.Normal] (k : IsClosed (N : Set G)) {n : G} (m : n ∈ N) {X : Alg G}
     (x : X ∈ (subAlg N).toSubmoduleᗮ) : Ad n X = X := by
@@ -134,8 +121,6 @@ variable (G)
 
 instance connected_quotient {G : Type*} [Group G] [TopologicalSpace G] [ConnectedSpace G] (N : Subgroup G) : ConnectedSpace (G ⧸ N) :=
   QuotientGroup.mk_surjective.connectedSpace QuotientGroup.continuous_mk
-
-theorem isSemisimple_quotient_center : IsSemisimple (G ⧸ center G) := isSemisimple_of_center (center_quotient_center G)
 
 theorem quotient_center_prod_simple : ∃ (ι : Type) (_ : Finite ι) (S : ι → SimpleGrp), Nonempty (G ⧸ center G ≃ₜ* ∀ i, (S i).G) :=
   exists_prod_simple (center_quotient_center G)

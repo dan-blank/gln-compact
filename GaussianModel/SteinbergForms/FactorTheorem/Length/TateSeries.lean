@@ -98,13 +98,6 @@ theorem Inner.sep (h : Inner Y Z) {t : P → ι → Cl} (fn : ∀ i, IsFn 𝕜 (
     ⟨inZ z m fun f m => k f (.inl m), ((pi_norm_le_iff_of_nonneg px.le).2 fun i => by simpa [div_le_one px] using k _ (.inr ⟨i, rfl⟩)).trans hi.le⟩⟩ <;> rintro f (k | ⟨i, rfl⟩)
   exacts [(fnF f k).mono l₁, ((fn i).mono l₀).div (isFn_const hx), le_max_of_le_left ((inY z m.1).2 f k), le_max_of_le_right (by grw [norm_div, norm_le_pi_norm, m.2])]
 
-theorem inner_disc (w : walls (P := P) = ∅) (z : P) {r s : ℝ≥0} (l : r < s) : Inner (disc z r) (disc z s) := by
-  obtain ⟨𝕜, k⟩ := (Coef.eventually_has z).exists
-  obtain ⟨R, b⟩ := pow_unbounded_of_one_lt (max r (height z)) one_lt_ell
-  refine (Inner.sep (Y := region P R) (Z := univ) (t := (coord · - coord z)) ⟨R, ⊥, ∅, 0, by simp⟩ (fun i => (isFn_coord i).sub (isFn_const (k i))) r.2 l).mono
-    (fun y d => ⟨⟨fun i => ?_, by simp [w]⟩, pi_nnnorm_le_iff.2 d⟩) fun y m => pi_nnnorm_le_iff.1 m.2
-  simpa using (nnnorm_add_le_of_le (le_max_of_le_left (d i)) (le_max_of_le_right (coord_le_height z i))).trans b.le
-
 theorem Inner.exists_finite (h : Inner Y Z) {x : P → ι → Cl} {𝕜₀} (fn : ∀ i, IsFn 𝕜₀ (x · i)) (proper : ∀ z ∈ Z, ‖x z‖ ≤ 1 → z ∈ Y) :
     ∃ (𝕜 : Coef) (A : Subalgebra 𝕜.int (P → Cl)) (e : Finset (P → Cl)), 𝕜₀ ≤ 𝕜 ∧ IsModel {z ∈ Z | ‖x z‖ ≤ 1} A ∧ (∀ f ∈ e, f ∈ Integral 𝕜 {z ∈ Z | ‖x z‖ ≤ 1}) ∧
       ∀ f ∈ Integral 𝕜 {z ∈ Z | ‖x z‖ ≤ 1}, ∃ G : e → MvPowerSeries ι 𝕜.int, ∀ z ∈ Z, ‖x z‖ < 1 → f z = ∑ i, tate (x z) (G i) * i.1 z := by

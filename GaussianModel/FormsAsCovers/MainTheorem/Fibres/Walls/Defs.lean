@@ -80,9 +80,6 @@ namespace AreWalls
 theorem of_base {C : ℝ} (p : 0 ≤ C) (h : ∀ᶠ L in atTop, X.IsWall (C • (Real.exp (-L) • f + a)) 0 (W L)) : X.AreWalls f a s W :=
   ⟨0, C, p, h.mono fun _ k => ⟨0, by simp, by simpa only [Pi.zero_apply, zero_smul, Finset.sum_const_zero]⟩⟩
 
-theorem of_line {K C : ℝ} (j) (p : 0 ≤ C) (h : ∀ L, ∃ t ∈ Set.Icc 0 K, X.IsWall (C • (Real.exp (-L) • f + a)) (t • s j) (W L)) : X.AreWalls f a s W :=
-  ⟨K, C, p, .of_forall fun L => let ⟨t, m, k⟩ := h L; ⟨fun i => if i = j then t else 0, by grind, by simpa [-smul_add]⟩⟩
-
 theorem zero : X.AreWalls f a s 0 := of_base le_rfl (.of_forall fun _ => .of_le .zero le_rfl (.of_nonneg (by simp)))
 
 theorem add : X.AreWalls f a s W → X.AreWalls f a s W' → X.AreWalls f a s (W + W')

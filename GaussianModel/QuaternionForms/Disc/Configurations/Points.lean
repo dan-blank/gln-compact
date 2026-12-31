@@ -57,10 +57,6 @@ theorem eqAt_scale (h : 0 < s) : x.EqAt y (p.scale s) ↔ x.EqAt y p := by
   refine ⟨fun e => ?_, k h p⟩
   simpa [Pt.scale_scale (inv_pos.2 h) h, h.ne'] using k (inv_pos.2 h) _ e
 
-theorem isClosed_eqAt : IsClosed {p | x.EqAt y p} := by
-  simp only [eqAt_iff, ofPred_forall]
-  exact isClosed_iInter fun a => Pt.isClosed_hom_eq _ _
-
 end Point
 
 namespace Scaling

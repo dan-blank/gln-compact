@@ -140,16 +140,6 @@ theorem exists_galExt : ∃ E' : GalExt (square F k σ) (k ⊔ σ.range) (G × G
 
 omit E
 
-theorem isClosure (closed : IsClosure k k) (F : CoverField L) : IsClosure (square F k σ) (k ⊔ σ.range) := by
-  obtain ⟨G, _, _, _, _, _, ⟨E⟩⟩ := (closedFlow L).isClosure.1.of_le (Integers.rich (Grand.thetaCode L).constants_le) F.int_le F.le_closure
-  obtain ⟨D, -⟩ := h.exists_galExt E
-  exact ⟨⟨G × G, _, _, inferInstance, inferInstance, inferInstance, ⟨D⟩⟩, fun _ _ _ j _ g =>
-    ((h.closed closed).image j).galois_le g ((h.restrict F).sup_property_of_left.image j) ((SubField.gc j).monotone_l (square_le ..))⟩
-
-theorem separablyClosed (closed : Nullstellensatz.SeparablyClosed k.lin) : Nullstellensatz.SeparablyClosed (k ⊔ σ.range).lin :=
-  Remote.separablyClosed (Remote.isClosure_lin (h.closed (by
-    simpa only [k.range_incl] using Nullstellensatz.Imaginaries.isClosure_range h.rich.isRich_lin.out closed k.incl)) h.sup_property_of_left)
-
 end IsGeneric
 
 end FormsAsCovers.Summit.Closed

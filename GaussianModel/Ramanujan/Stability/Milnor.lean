@@ -92,8 +92,6 @@ def coneSize (f : A ⟶ B) : ℝ≥0∞ := esize (IsTri.cone f).choose
 
 theorem IsTri.coneSize (t : IsTri f g) : coneSize f = esize C := esize_iso ((IsTri.cone f).choose_spec.choose_spec.cone_unique t).choose
 
-theorem IsTri.coneSize' (t : IsTri f g) : RamanujanBound.coneSize g = esize A := by rw [t.rot.choose_spec.coneSize, esize_shift]
-
 theorem isFin_iff_of_coneSize (h : coneSize f < ∞) : isFin D A ↔ isFin D B :=
   have t := (IsTri.cone f).choose_spec.choose_spec.isExt
   ⟨(t.fin₂ · h), (t.fin₁ · h)⟩

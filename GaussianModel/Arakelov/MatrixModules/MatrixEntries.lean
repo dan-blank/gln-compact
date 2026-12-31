@@ -19,17 +19,9 @@ theorem congr (h : Entries P f) (e : ∀ᶠ i in τ.𝒰, f i = f' i) : Entries 
 theorem submatrix (h : Entries P f) (u : ∀ i, V' i → V i) (v : ∀ i, W' i → W i) : Entries P fun i => (f i).submatrix (u i) (v i) :=
   fun _ k => h _ (k.mono fun _ ⟨_, _, e⟩ => ⟨_, _, e⟩)
 theorem transpose (h : Entries P f) : Entries P fun i => (f i).transpose := fun _ k => h _ (k.mono fun _ ⟨_, _, e⟩ => ⟨_, _, e⟩)
-theorem iff_each : Entries P f ↔ Each P fun i (p : V i × W i) => f i p.1 p.2 := by simp [Entries, Each]
-
 theorem cases {ι : Type} [Finite ι] {V W : ι → τ → Type} {f : ∀ j i, Matrix (V j i) (W j i) A} (h : ∀ j, Entries P (f j))
     (e : ∀ i u v, ∃ j u' v', f j i u' v' = g i u v) : Entries P g := fun _ k =>
   (Ultrafilter.eventually_exists_iff.1 (k.mono fun i ⟨u, v, k⟩ => k ▸ e i u v)).elim (h · _)
-
-theorem fromCols {g : ∀ i, Matrix (V i) (W' i) A} (h : Entries P f) (k : Entries P g) : Entries P fun i => (f i).fromCols (g i) := fun _ e =>
-  (Ultrafilter.eventually_or.1 (e.mono fun _ => by rintro ⟨u, v | v, e⟩; exacts [.inl ⟨u, v, e⟩, .inr ⟨u, v, e⟩])).elim (h _) (k _)
-
-theorem fromRows {g : ∀ i, Matrix (V' i) (W i) A} (h : Entries P f) (k : Entries P g) : Entries P fun i => (f i).fromRows (g i) := by
-  simpa [Matrix.transpose_fromCols] using (h.transpose.fromCols k.transpose).transpose
 
 theorem map₂ [SumClosed R] {U' : τ → Type} {m : ∀ i, Matrix (U i) (U' i) A} (h : Entries P f) (k : Entries Q g) (φ : A → A → A)
     (c : ∀ {x y}, P x → Q y → R fun i => φ (x i) (y i)) (e : ∀ i u v, ∃ a b c d, φ (f i a b) (g i c d) = m i u v) : Entries R m := fun y n => by
@@ -97,10 +89,6 @@ theorem single_elim (p q : Λ → n) (p' q' : Λ' → n) : (single (Sum.elim p p
     simp only [single, b, h, true_and, ← a]; congr
   · simp only [single, b, h]; simp
 
-theorem shift_equiv (e : Λ' ≃ Λ) (p q : Λ → n) : shift e.toEmbedding (single (p ∘ e) (q ∘ e) : Rows _ A) = single p q := ext fun x => by
-  have : extend e (q ∘ e) x = q := e.surjective.injective_comp_right (extend_comp e.injective ..)
-  rw [shift_single]; simp [single, this, e.surjective.injective_comp_right.eq_iff]
-
 def ofMatrix {α : Type} [Fintype α] [DecidableEq α] : Matrix α α A ≃+* Rows α A where
   toFun f := ⟨fun x => Finsupp.equivFunOnFinite.symm (f x)⟩
   invFun f := .of (f.row ·)
@@ -118,11 +106,6 @@ end Rows
 
 namespace Place
 variable [∀ i, Fintype (V i)] [∀ i, Fintype (W i)] [∀ i, Fintype (V' i)] [∀ i, Fintype (W' i)] (P : Place Λ V) (Q : Place Λ W) (P' : Place Λ' V') (Q' : Place Λ' W')
-
-abbrev reindex (e : Λ' ≃ Λ) : Place Λ' V := ⟨P.κ, P.block, (P.conf · · ∘ e), P.inj.mono fun _ h _ _ a b => h _ _ a (e.surjective.injective_comp_right b)⟩
-
-theorem flat_reindex (e : Λ' ≃ Λ) (l) (f : ∀ i, Matrix (V i) (W i) (Stage A i)) : flat (e.toEmbedding.trans l) (P.reindex e) (Q.reindex e) f = flat l P Q f := by
-  simp only [flat, stage, unit, ← Rows.shift_shift, Rows.shift_equiv]
 
 theorem flat_flat (l : Λ ⊕ Λ' ↪ Site) (f : ∀ i, Matrix (V i × V' i) (W i × W' i) (Stage A i)) (k n) : flat l (P.prod P') (Q.prod Q') f k n =
     flat (.trans .inl l) P Q (fun i => .of fun v w => stage (.trans .inr l) P' Q' i ((f i).submatrix (v, ·) (w, ·)) k.2 n.2) k.1 n.1 := mk_congr fun i => by

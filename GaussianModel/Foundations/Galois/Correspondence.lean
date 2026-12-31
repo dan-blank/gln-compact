@@ -31,33 +31,7 @@ theorem theorem_B_unique {M : Lin} [Tensor M] [Complete M] {i : SitedFieldEmbedd
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (ρ : Action G L) (f : ρ.Faithful)
 include f
 
-theorem theorem_D_unique (β β' : Action (Multiplicative ℝ) L) (agree : ∀ t (ι : Type) [Finite ι] (X : L.Sub ι), ρ.fixed X → β' t X = β t X)
-    (c : ∀ {ι : Type} [Finite ι] (t g) (X : L.Sub ι), β t (ρ g X) = ρ g (β t X))
-    (c' : ∀ {ι : Type} [Finite ι] (t g) (X : L.Sub ι), β' t (ρ g X) = ρ g (β' t X)) :
-    ∃ z : Multiplicative ℝ →* G, Continuous z ∧ z.range ≤ .center G ∧ ∀ {ι : Type} [Finite ι] (t) (X : L.Sub ι), β' t X = β t (ρ (z t) X) := by
-  choose z e using fun t => ρ.conjugate (β t).toPoint (β' t).toPoint (agree t)
-  simp only [SitedFieldEmbedding.toPoint_apply] at e
-  obtain ⟨E, q⟩ := f.galExt
-  refine ⟨.mk' z fun s t => f.eq fun ι _ X => (β (s * t)).eq_iff.1 ?_, E.continuous_of fun ι _ X _ => ?_, ?_, fun t => e t⟩
-  · rw [← e, β'.mul_apply]; simp only [e, Action.mul_apply, c]
-  · exact ((continuous_prod_of_continuous_lipschitzWith (fun p : L.Sub ι × _ => β p.2 p.1) 1 β.continuous fun g => (β g).isometry.lipschitzWith).comp
-      ((β'.continuous X).prodMk continuous_inv)).congr (by simp [q, e])
-  · rintro _ ⟨t, rfl⟩
-    exact Subgroup.mem_center_iff.2 fun g => f.eq fun ι _ X => by simpa [e, ← c, Action.mul_apply] using c' t g X
-
 variable [T2Space G]
-
-theorem theorem_A_quotient {H : Subgroup G} (c : IsClosed (H : Set G)) [H.Normal] : Nonempty (GalExt ρ.fixed (ρ.fixedBy H) (G ⧸ H)) := by
-  obtain ⟨E, e⟩ := f.galExt
-  obtain ⟨F, E', m, -⟩ := E.quotient (QuotientGroup.mk' H) QuotientGroup.continuous_mk (QuotientGroup.mk'_surjective H)
-  obtain rfl : F = ρ.fixedBy H := by ext; simp [m, e]
-  exact ⟨E'⟩
-
-theorem theorem_A_normal {H : Subgroup G} (c : IsClosed (H : Set G)) : IsGaloisExt ρ.fixed (ρ.fixedBy H) ↔ H.Normal := by
-  refine ⟨fun ⟨_, _, _, _, _, _, ⟨E⟩⟩ => ⟨fun n m g => (ρ.fixing_fixedBy f c).le fun ι _ X x => ?_⟩, fun _ => (theorem_A_quotient ρ f c).some.isGaloisExt⟩
-  obtain ⟨a, e⟩ := E.conjugate ((SitedFieldEmbedding.id L).toPartialFieldEmb _) ((ρ g).toPartialFieldEmb _) fun _ _ _ x => ρ.fixed_apply.1 x g
-  replace e : ρ g X = E a X := e x
-  rw [ρ.mul_apply, ρ.mul_apply, ρ.fixedBy_apply.1 (e ▸ E.mem a x) n m, ρ.inv_apply_apply]
 
 theorem generated_by_lie {F : SubField L} (h : ∀ N (H : Type) [Group H] [MetricSpace H] [IsTopologicalGroup H] [CompactSpace H],
     NoSmallSubgroups H → GalExt ρ.fixed N H → N ≤ F) : F = ⊤ := top_unique fun ι _ X _ => F.closed.of_dist fun ε e0 => by
@@ -75,11 +49,6 @@ include rich
 theorem theorem_A : BijOn (fun H : Subgroup G => ρ.fixedBy H) {H | IsClosed (H : Set G)} {F | ρ.fixed ≤ F} :=
   InvOn.bijOn (f' := ρ.fixing) ⟨fun _ => ρ.fixing_fixedBy f, fun _ => ρ.fixedBy_fixing f rich⟩
     (fun _ _ _ _ _ x => ρ.fixedBy_apply.2 fun g _ => ρ.fixed_apply.1 x g) fun F _ => ρ.isClosed_fixing F
-
-theorem theorem_D {i : SitedFieldEmbedding K L} (fix : ρ.fixed = i.range) (α : Action (Multiplicative ℝ) K) :
-    ∃ β : Action (Multiplicative ℝ) L, (∀ {ι : Type} [Finite ι] (t) (X : K.Sub ι), β t (i X) = i (α t X)) ∧
-      (∀ {ι : Type} [Finite ι] (t g) (X : L.Sub ι), β t (ρ g X) = ρ g (β t X)) ∧ ∀ t F, ρ.fixed ≤ F → F ≤ F.preimage (β t) :=
-  (ρ.exists_flow f rich fix α).imp fun _ ⟨e, c⟩ => ⟨e, c, fun t _ l => ρ.preserves f rich l _ (c t)⟩
 
 theorem krasner (lie : NoSmallSubgroups G) : ∃ δ > 0, ∃ (κ : Type) (_ : Finite κ) (C : L.Sub κ), ρ.fixed C ∧
     ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] (σ τ : SitedFieldEmbedding L Ω) (F : SubField Ω), dist (τ C) (σ C) ≤ δ → ρ.fixed ≤ F.preimage σ → τ.range ≤ F → σ.range ≤ F := by

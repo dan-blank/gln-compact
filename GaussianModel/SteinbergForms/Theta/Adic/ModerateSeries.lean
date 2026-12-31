@@ -122,9 +122,6 @@ omit [Fintype ι] in
 theorem grows_one : 1 ∈ grows num 𝕜 ρ 0 := grows_monomial (by simpa using disc_one)
 
 omit [Fintype ι] in
-theorem grows_smul {c} (a : c ∈ disc num 𝕜 m) (b : f ∈ grows num 𝕜 ρ n) : c • f ∈ grows num 𝕜 ρ (m + n) := fun d => add_assoc m n _ ▸ disc_mul a (b d)
-
-omit [Fintype ι] in
 theorem grows_prod {s : Multiset (MvPowerSeries ι Qbar)} (h : ∀ f ∈ s, f ∈ grows num 𝕜 ρ n) : s.prod ∈ grows num 𝕜 ρ (s.card * n) := by
   induction s using Multiset.induction with
   | empty => simpa using grows_one

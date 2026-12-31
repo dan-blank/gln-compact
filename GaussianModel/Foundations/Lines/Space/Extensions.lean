@@ -7,22 +7,6 @@ namespace GaussianFoundations.Lines
 open Galois Function
 variable {Ω Ω' Ω'' : Lin} [Tensor Ω] [Complete Ω] [Tensor Ω'] [Complete Ω'] [Tensor Ω''] [Complete Ω''] {E F : Space Ω} (j : SitedFieldEmbedding Ω Ω')
 
-variable (E) in
-theorem Space.Sub.elements : ∃ (M : Type) (_ : AddCommGroup M) (e : BoundedLatticeHom E.Sub (AddSubgroup M)), Injective e := by
-  obtain ⟨M, _, u, i⟩ := Ind.elements Ω E.I
-  let f (Z : E.Sub) := (u Z.1).addSubgroupOf (u E.top)
-  have m {X Y} (h : X ≤ Y) := OrderHomClass.mono u h
-  let q := QuotientAddGroup.mk' (f ⊥)
-  have s := QuotientAddGroup.mk'_surjective (f ⊥)
-  have c (Z) : ((f Z).map q).comap q = f Z := AddSubgroup.comap_map_eq_self (by rw [QuotientAddGroup.ker_mk']; exact fun _ h => m Z.2.1 h)
-  refine ⟨_, _, ⟨⟨⟨fun Z => (f Z).map q, fun X Y => ?_⟩, fun X Y => AddSubgroup.comap_injective s ?_⟩, ?_, QuotientAddGroup.map_mk'_self _⟩,
-    fun X Y e => ext (i ?_)⟩
-  · rw [← AddSubgroup.map_sup, ← AddSubgroup.addSubgroupOf_sup (m X.2.2) (m Y.2.2), ← SupHomClass.map_sup]; rfl
-  · rw [AddSubgroup.comap_inf, c, c, c]; exact congrArg (AddSubgroup.addSubgroupOf · _) (InfHomClass.map_inf u X.1 Y.1)
-  · exact (congrArg _ (AddSubgroup.addSubgroupOf_self _)).trans (AddSubgroup.map_top_of_surjective _ s)
-  · have := AddSubgroup.addSubgroupOf_inj.1 ((c X).symm.trans ((congrArg _ e).trans (c Y)))
-    rwa [inf_eq_left.2 (m X.2.2), inf_eq_left.2 (m Y.2.2)] at this
-
 theorem Space.isFlag_iff {α β : Type*} [CompleteLattice α] [CompleteLattice β] (f : α → β) (l : ∀ {a b}, f a ≤ f b ↔ a ≤ b) (t : f ⊤ = ⊤)
     {u : ℝ → α} : IsFlag (fun c => f (u c)) ↔ IsFlag u :=
   ⟨fun h => ⟨fun _ _ k => l.1 (h.anti k), fun k => top_unique (l.1 (le_top.trans (h.top k).ge))⟩,

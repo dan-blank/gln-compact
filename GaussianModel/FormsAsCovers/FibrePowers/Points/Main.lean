@@ -61,48 +61,12 @@ abbrev total : Compositum (factors u 𝓕 𝓖) P.top.flow := compositum (P.part
 
 def fibre : Compositum (factors u 𝓕 𝓖) P.baseFlow := ⟨(P.total Q sees).emb, fun j _ _ _ m => P.consts_le ((P.total Q sees).const j m), (P.total Q sees).flow⟩
 
-theorem total_inl (j) (X : (𝓕 j).F.Sub ι) : (P.total Q sees).emb (.inl j) X = P.emb ((compositum Q).emb j X) := rfl
-
 variable [Fintype J] [DecidableEq J] (two : ∀ j, (𝓕 j).d = 2)
-
-theorem cast_dim : (u * (2 * frank n - 2) : ℕ) = (u * (2 * frank n - 2) : ℝ) := by
-  have := fieldRank_pos n
-  rw [Nat.cast_mul, Nat.cast_sub (by omega)]; simp
 
 include two
 
-theorem sum_dim : ∑ j, ((factors u 𝓕 𝓖 j).d - 2 : ℝ) = (u * (2 * frank n - 2) : ℕ) := by rw [cast_dim, Fintype.sum_sum_type]; simp [factors, two, mul_sub]
-
-theorem hasBase (i : J) : (P.total Q sees).HasBase (.inl i) (u * (2 * frank n - 2)) :=
-  Compositum.hasBase (P.parts Q sees · |>.legs) _ (by rw [Finset.sum_erase _ (by simp [two]), sum_dim two])
-
 variable {P Q sees} (h : P.Independent)
 include h
-
-omit two in
-theorem Independent.exists_run : ∃ N : tame (P.parts Q sees · |>.sharp), ∃ q > 1, letI X a := (P.total Q sees).prod fun j => (factors u 𝓕 𝓖 j).φ.run (N.1 j) q a
-    Fast P.top.consts X (((2 + u * (2 * frank n - 2) : ℕ) - 1 / 2) * q.log) ∧ Fast P.emb.range X (((u * (2 * frank n - 2) : ℕ) - 1 / 2) * q.log) := by
-  obtain ⟨V, v, q, q1, fast⟩ := h
-  refine ⟨⟨fun | .inl _ => 1 | .inr _ => V, fun | .inl j => (Q j).sharp.one | .inr _ => v⟩, q, q1, ?_⟩
-  simp only [Nat.cast_add, cast_dim, Compositum.prod_apply, Fintype.prod_sum_type]
-  simpa only [Scaling.run, map_one, Finset.prod_const_one, one_mul] using! fast
-
-theorem Independent.dim_total [Nonempty J] {R} (𝓢 : (P.total Q sees).smallness.Stable late ((P.total Q sees).ruler R)) : 𝓢.D = (2 + u * (2 * frank n - 2) : ℕ) :=
-  let ⟨N, _, q1, fast, _⟩ := h.exists_run (Q := Q) (sees := sees)
-  Base.dim_eq_of_near 𝓢 (le_dim_of_fast _ 𝓢 N q1 fast) ((Compositum.dim_le_total (P.parts Q sees · |>.legs) 𝓢).trans (by rw [sum_dim two]; simp))
-
-theorem Independent.dim_fibre [Nonempty J] {R} (𝓢 : (P.fibre Q sees).smallness.Stable late ((P.fibre Q sees).ruler R)) : 𝓢.D = (u * (2 * frank n - 2) : ℕ) := by
-  obtain ⟨N, q, q1, -, fast⟩ := h.exists_run (Q := Q) (sees := sees)
-  refine Base.dim_eq_of_near 𝓢 (le_dim_of_fast _ 𝓢 N q1 fast) ((Compositum.dim_le_fibre (P.parts Q sees · |>.legs) 𝓢 fun i => ?_).trans (sum_dim two).le)
-  obtain ⟨M, l, e⟩ := (P.parts Q sees (.inl Classical.ofNonempty)).legs
-  have pos : 0 < (P.top.legs i).rank := by rw [← e, rank_sysMap]; exact (l.size i).choose_spec.over.pos
-  refine ⟨?_, ?_, pos⟩ <;> simp only [legs, sysMap_sys, Sys.source_mem_sys, Sys.kernel_mem_sys, ← P.one] <;> exact SitedFieldEmbedding.range_self ..
-
-theorem Independent.exists_models [Nonempty J] (pos : 0 < u * (2 * frank n - 2)) {R} (𝓢₀ : (P.total Q sees).smallness.Stable late ((P.total Q sees).ruler R))
-    (𝓢 : (P.fibre Q sees).smallness.Stable late ((P.fibre Q sees).ruler R)) (s : Finset (∀ j, (factors u 𝓕 𝓖 j).E)) :
-    (∃ M : (P.total Q sees).Model (Compositum.numbers _ 𝓢₀ (h.dim_total two 𝓢₀)), ↑s ⊆ Set.range M.f) ∧
-      ∃ M : (P.fibre Q sees).Model (Compositum.numbers _ 𝓢 (h.dim_fibre two 𝓢)), ↑s ⊆ Set.range M.f :=
-  ⟨Compositum.exists_model _ 𝓢₀ _ (by omega) s, Compositum.exists_model _ 𝓢 _ pos s⟩
 
 end Power
 end Ground
@@ -181,14 +145,8 @@ def squarePart : (cover n F).Part (𝓜.sqFactor 𝓣) where
 
 abbrev surfaceFactors : Bool → Factor := fun | true => 𝓜.sqFactor 𝓣 | false => 𝓗.factor
 
-theorem surface_two (j) : (surfaceFactors 𝓗 𝓜 𝓣 j).d = 2 := by cases j <;> rfl
-
 variable {𝓗} (sees : 𝓗.SeesLegs)
 
 def surface : ∀ j, (cover n F).Part (surfaceFactors 𝓗 𝓜 𝓣 j) | true => squarePart 𝓜 𝓣 | false => (cover n F).onePart sees
-
-theorem dim_surface {R} (𝓢 : (Ground.compositum (surface 𝓜 𝓣 sees)).smallness.Stable late ((Ground.compositum (surface 𝓜 𝓣 sees)).ruler R)) : 𝓢.D = (2 : ℕ) :=
-  le_antisymm ((Compositum.dim_le_total (surface 𝓜 𝓣 sees · |>.legs) 𝓢).trans (by simp only [surface_two]; simp))
-    (Shtuka.le_dim (surface 𝓜 𝓣 sees · |>.sharp) 𝓢 false (by rintro _ ⟨C, -, rfl⟩; exact ⟨_, ⟨C, trivial, rfl⟩, rfl⟩))
 
 end FormsAsCovers.Powers.Points

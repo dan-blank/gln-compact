@@ -91,9 +91,6 @@ theorem K_le_K' (p : 0 ≤ u) (k : u ≤ h) (l : h ≤ A.R) (z) : A.K h z ≤ A.
 
 theorem uniformContinuous_K (p : 0 ≤ h) (l : h ≤ A.R) : UniformContinuous (A.K h) :=
   A.C.uniformContinuous_K (A.open_outer.smul p) (by simpa using A.fits l 1)
-theorem uniformContinuous_K' (p : 0 ≤ h) (l : h ≤ A.R) : UniformContinuous (A.K' h) :=
-  A.C.uniformContinuous_K (A.open_inner.smul p) (by simpa using A.fits' l 1)
-
 private theorem ht_cell (o : IsOpenProfile ψ) (s : ∀ z, ψ z ≤ A.outer z) (e : A.C.energy ψ ≤ .ofReal (A.R * mass ψ * exp (-A.t))) (p : 0 < h) (l : h ≤ A.R)
     (z) (f : mass (Z.shift z (h • ψ)) < A.w) :
     Bdl (A.C.K A.w (Z.shift z (h • ψ))) ∧ ht (A.C.K A.w (Z.shift z (h • ψ))) ≤ A.R ^ 3 * exp (Z.pos z - A.t) * (h * (mass ψ / A.w)) := by
@@ -118,9 +115,6 @@ theorem ht_K (p : 0 ≤ h) (l : h ≤ A.R) (z) : Bdl (A.K h z) ∧ ht (A.K h z) 
   obtain rfl | p := p.eq_or_lt
   · simp
   · exact A.ht_cell A.open_outer (fun _ => le_rfl) A.energy_outer p l z (A.fits l z)
-
-theorem ht_K' (p : 0 < h) (l : h ≤ A.R) (z) : Bdl (A.K' h z) ∧ ht (A.K' h z) ≤ A.R ^ 3 * exp (Z.pos z - A.t) * (h * A.μ') :=
-  A.ht_cell A.open_inner A.inner_le A.energy_inner p l z (A.fits' l z)
 
 structure At (ω : PrimePlace L) : Prop extends LiesOver D ω.1 ω.2 where
   sharp : A.C.SharpAt ω.1 ω.2

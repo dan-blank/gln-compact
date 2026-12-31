@@ -79,10 +79,4 @@ theorem Leads.rdim_le_sum_of_leads (h : Leads ht c A B) [FinDim R A] [∀ i, Fin
         (ih _ (inf_le_left.trans l) fun w m j n => (eq_or_ne j i).elim (· ▸ m.2) fun e => z w m.1 j (by simp [e, n]))
   exact all _ A le_rfl (by simp)
 
-theorem Tri.rank_le {f : (N → V) →ₗ[R] N → V'} (t : Tri ht .proj .proj f f₀) (B : N → Submodule R V) [∀ i, FinDim R (B i)] :
-    ∑ i, rdim R ((B i).map f₀) ≤ rdim R ((pi .univ B).map f) := by
-  have e := realModuleDim_inf_ker_add_map f (pi .univ B)
-  simp only [rdim_submodule_pi_eq_sum, ← fun i => realModuleDim_inf_ker_add_map f₀ (B i), Finset.sum_add_distrib] at e
-  linarith [(Leads.ker (A := pi .univ B) (B := B) (fun _ m i _ => m i trivial) t).rdim_le_sum_of_leads fun _ => funext]
-
 end GaussianVarieties.Heart

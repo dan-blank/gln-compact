@@ -113,10 +113,6 @@ instance (g) : (twist 𝒜 g).Additive := ⟨rfl⟩
 def mul (V : Free 𝒜) (x : B) (a b : G) (h : x ∈ 𝒜 (b - a)) : (twist 𝒜 a).obj V ⟶ (twist 𝒜 b).obj V :=
   homMk (fun j i => if j = i then x else 0) fun j i => by by_cases e : j = i <;> simp [e, h]
 
-theorem mul_comm (f : V ⟶ W) {x : B} {a b : G} (h : x ∈ 𝒜 (b - a)) (c : ∀ j i, Commute x (mat f j i)) :
-    (twist 𝒜 a).map f ≫ W.mul x a b h = V.mul x a b h ≫ (twist 𝒜 b).map f := by
-  ext j i; simp [mat_comp, mul, (c j i).eq]
-
 variable {C D : Type*} [Category C] [Preadditive C] [HasFiniteBiproducts C] [Category D] [Preadditive D] [HasFiniteBiproducts D]
 
 @[reducible] def val (M : GrMod 𝒜 C) : Free 𝒜 ⥤ C where
@@ -134,19 +130,9 @@ variable {C D : Type*} [Category C] [Preadditive C] [HasFiniteBiproducts C] [Cat
 
 instance (M : GrMod 𝒜 C) : (val M).Additive := ⟨by intros; ext; simp⟩
 
-theorem val_twist (M : GrMod 𝒜 C) (g : G) : val (M.twist g) = twist 𝒜 g ⋙ val M := rfl
-
 @[simps] def valNat {M N : GrMod 𝒜 C} (u : M ⟶ N) : val M ⟶ val N where
   app V := biproduct.map fun _ => u.app _
   naturality _ _ f := by ext; simp [u.comm]
-
-def valIso (M : GrMod 𝒜 C) (T : C ⥤ D) [T.Additive] : val M ⋙ T ≅ val (M.map T) := .symm <|
-  NatIso.ofComponents (fun V => (T.mapBiproduct fun i => M.obj (V.deg i)).symm) fun {V W} f => by
-    rw [Iso.symm_hom, Iso.comp_inv_eq]
-    refine biproduct.hom_ext _ _ fun j => biproduct.hom_ext' _ _ fun i => ?_
-    simp only [Iso.symm_hom, Functor.mapBiproduct_hom, Functor.mapBiproduct_inv, Category.assoc]
-    erw [biproduct.lift_π, biproduct.ι_desc_assoc, biproduct.ι_desc_assoc]
-    simp [← T.map_comp]
 
 end Free
 
@@ -174,8 +160,5 @@ abbrev central (M : GrMod 𝒜 C) (ψ : RingMap 𝒜 𝒯) (c : ∀ x y, Commute
   both M (.id B) (fun _ _ => id) ψ c
 
 instance instHasFiniteBiproductsGrMod {C : Type*} [Category C] [Abelian C] : HasFiniteBiproducts (GrMod 𝒯 C) := Abelian.hasFiniteBiproducts
-
-def rowIso {C : Type*} [Category C] [Abelian C] [HasFiniteBiproducts C] (M : GrMod 𝒜 C) (ψ : RingMap 𝒜 𝒯) (c) (s : G') :
-    Free.val (central M ψ c) ⋙ GrMod.eval 𝒯 C s ≅ Free.twist 𝒜 (ψ.deg s) ⋙ Free.val M := Free.valIso (central M ψ c) (GrMod.eval 𝒯 C s)
 
 end FormsAsCovers.Sheaf

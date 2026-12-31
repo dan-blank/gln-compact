@@ -1,7 +1,6 @@
 import GaussianModel.RankTwo.Descent.Classes.Order
 import GaussianModel.RankTwo.Descent.Frames.AuxiliarySystemProducts
 import GaussianModel.RankTwo.Algebraicity.Gauss.StableLoads
-import GaussianModel.RankTwo.TameSystems.Perturbation.TameSubsheaves
 
 noncomputable section
 namespace RankTwoForms.Falls

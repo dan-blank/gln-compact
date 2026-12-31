@@ -67,19 +67,6 @@ def IsSpecialTest (φ : RamanujanBound.Cusp.GA (frank n) (Grand.Fld n) → ℂ) 
   ∃ a χ, T.IsTest (fun _ => True) a χ ∧ ∀ 𝔭 : Place (Grand.Fld n), ↑N ∉ 𝔭.asIdeal → ∀ i (Q : (Y.all.axes H).Mod R), (D.κ i).Has (D.h i) Q →
     T.LiesOn (Summit.Cover.special c 𝔭) (Tests.Cox.ob Q) → D.t Q = x⁻¹ * weightTestProduct N φ l (Summit.Cover.special c 𝔭) ρ T χ (Tests.Cox.ob Q)
 
-variable (d) in
-theorem eventually_special {Z pr φ ρ s} (Φ : Summit.Generic.PullbackFormula (P := P) Z pr (weightOf (n := n) N φ ρ) s) (family : Infinity.True.IsFamily pr) (rank : 2 ≤ frank n) : ∀ᶠ H in polars P,
-    ∀ {X : Summit.Model P d} {Y : X.Over} (D : Summit.Generic.Scale ℕ (Y.all.rich H)), IsTrueTest Φ D → IsSpecialTest N φ [(pr, 1)] ρ (pr · |>.det) D := by
-  filter_upwards [eventually_countable_forall.2 fun 𝔭 : {𝔭 : Place (Grand.Fld n) // ↑N ∉ 𝔭.asIdeal} => Φ.sums_special d (isSpecial family rank 𝔭.2)] with H sums
-  rintro X Y D ⟨z, B, ξ, t, l, rfl, cz, z0, sees, kinds, all⟩
-  refine ⟨l, fun R _ _ _ => ?_⟩
-  obtain ⟨⟨a, test⟩, sum, value⟩ := all R
-  refine ⟨a, _, test, fun 𝔭 good i Q has on => ?_⟩
-  obtain ⟨b, e⟩ := kinds i
-  rw [e] at has
-  rw [value, sums ⟨𝔭, good⟩ cz z0 sees sum (Summit.Generic.isAway_of (D.ample i) has) (Summit.Generic.liesOn_of has Φ.eff.2) on]
-  simp only [weightTestProduct, List.foldr, one_smul]; rfl
-
 variable {L : GaussianFoundations.Lin} [GaussianFoundations.World L] [Grand.Arith L] {Z : GaussianFoundations.Flow} {V : GaussianFoundations.Integers.Cover (Grand.thetaCode L) Z} {Λ : LanglandsGroupTheory.Labels V (Grand.Fld n)}
   {Fr : GaussianFoundations.Ideles.DegOne (Grand.Fld n) → flow Λ} {α : Place (Grand.Fld n) → Fin (frank n) → ℂ} {φ : RamanujanBound.Cusp.GA (frank n) (Grand.Fld n) → ℂ}
 

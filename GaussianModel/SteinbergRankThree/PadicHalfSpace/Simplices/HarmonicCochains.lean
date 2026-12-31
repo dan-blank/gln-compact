@@ -76,18 +76,5 @@ theorem IsChamber.exists_cochain_eq (h : IsChamber u v w) :
   · have q := h.exists_corner.resolve_left p
     exact ⟨q.choose, -1, by simp [cochain, p, q]⟩
 
-theorem exists_affine_cochain {f : GL (Fin 3) ℚ_[ℓ] → ℝ} (h : IsHarmonic f) (u v) :
-    ∃ φ ∈ Submodule.span ℝ {φ : Hs → ℝ | ∃ θ m, HasOrders θ m ∧ φ = fun z => Real.logb ℓ ‖θ z‖},
-      ∀ z, 0 < hat u z → 0 < hat v z → affine (cochain f u v) z = φ z := by
-  by_cases! c : ∀ w, ¬IsChamber u v w
-  · exact ⟨0, zero_mem _, by simp [affine, cochain_of_not, c]⟩
-  obtain ⟨w, c⟩ := c
-  obtain ⟨d, m, e⟩ := exists_span_divisors c.isSimplex_pair c.2.1 (cochain f u v) (cochain_of_not _ (·.2.2.1 rfl)) (cochain_of_not _ (·.2.2.2 rfl))
-    (finsum_mem_cochain h u v)
-  refine ⟨affineLin d, (Submodule.span_le (p := .comap affineLin (.span ℝ _))).2 ?_ m,
-    fun z a b => affine_congr fun w n => (e w (isSimplex_iff_hat.2 ⟨z, by simp [a, b, hat_ne_zero_iff.1 n]⟩)).symm⟩
-  rintro _ ⟨d, ⟨θ, o⟩, rfl⟩
-  exact Submodule.subset_span ⟨_, _, o.inv, by ext; simp [o.logb]⟩
-
 end Vertex
 end SteinbergRankThree.Half

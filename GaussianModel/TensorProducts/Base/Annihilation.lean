@@ -17,9 +17,6 @@ theorem Base.below_min (l : 𝒯.Below W ϑ) (z : ∀ i, ∀ p ∈ 𝒯.good i, 
   · grw [← le_max_right, ← abs_nonneg (δ i)]; simp
   · grw [l i p g, ← le_max_left, ← le_abs_self (δ i), abs_of_nonneg z]
 
-theorem Base.evals_cut (h : Evals R 𝒯.good B X W y) (x : 𝒯.IsTest ϑ X) (l : 𝒯.Below W ϑ) : Evals R 𝒯.good B (fun i => cut (ϑ i) * X i) W y :=
-  h.null x.slim (Null.zero.congr fun i => by rw [mul_sub, ← mul_assoc, cut_mul_self, sub_self]) l x.tame.step
-
 namespace Evals
 variable (h : Evals R 𝒯.good B X W y) (x : 𝒯.IsTest ϑ X) (l : 𝒯.Below W ϑ) (g : 𝒯.Good W) (o : Over R 𝒯.good B)
 include h x l g o
@@ -29,24 +26,11 @@ theorem negligible_of_null_mul (gu : 𝒯.Good u) (k : 𝒯.Null fun i => cut (f
   ((h.divisor_mul₃ b e).unique (((IsTest.dv x.slim gu).mul x).evals_zero l g ((Slim.abs g (l.trans x.slim.vertical)).min x.slim)
     (k.congr fun i => by rw [cut_min]; ring) (Base.below_min l x.slim.nonneg))).negligible_of_error_of_over o |>.congr fun _ => sub_zero _
 
-theorem negligible_of_null₂ (gu : 𝒯.Good u) (k : 𝒯.Null fun i => cut (fun p => |W i p|) * dv (u i)) (b : Normed R v) (e : 𝒯.Near u v) :
-    IsNegligibleClass R fun i => cl (v i) * y i := h.negligible_of_null_mul x l g o gu (k.mul x.tame) b e
-
 variable (r : 𝒯.HasVerticalGraphs L)
 include r
 
-theorem negligible_primeFibre_mul (b : Bounded R fun i => (q i : ℝ)) (k : ∀ i, q i ≠ 0) : IsNegligibleClass R fun i => cl (zp (q i)) * y i :=
-  h.negligible_of_null₂ x l g o (r.actual_fibreAt b k).good ((r.null_dv_zp b k).mul_left (.cut (.abs g (l.trans x.slim.vertical)))) (r.actual_fibreAt b k).normed .refl
-
 variable (fin : ∀ i, ∀ p ∈ 𝒯.good i, W i p ≠ 0 → z' p = 0)
 include fin
-
-theorem negligible_second_primeFibre_mul (b : Bounded R fun i => (q i : ℝ)) (k : ∀ i, q i ≠ 0) : IsNegligibleClass R fun i => cl (zp' (q i)) * y i :=
-  h.negligible_of_null₂ x l g o (r.actual_zp' b k).good (r.null_zp' b k (.abs g (l.trans x.slim.vertical)) fun i p m z => fin i p m (abs_ne_zero.1 z))
-    (r.actual_zp' b k).normed .refl
-
-theorem negligible_of_near_strip (pos : 0 < ρ) (le : ∀ i, |α i| + 2 * ρ ≤ L i) (b : Normed R v) (e : 𝒯.Near (fun i => strip ρ (α i)) v) : IsNegligibleClass R fun i => cl (v i) * y i :=
-  h.negligible_of_null₂ x l g o (r.slim_strip_of_le pos le).good (r.null_strip pos le (.abs g (l.trans x.slim.vertical)) fun i p m z => fin i p m (abs_ne_zero.1 z)) b e
 
 end Evals
 
@@ -90,10 +74,6 @@ end Fit
 theorem slim_abs_of_good (g : 𝒯.full.Good V) : 𝒯.full.Slim fun i p => |V i p| := .abs g g.size
 
 namespace Carried
-
-theorem of_cut (x : 𝒯.full.IsTest (fun i p => ϑ i p / 2) X) (l : 𝒯.full.Lives T fun i => cut (fun p => ϑ i p / 2) * X i) :
-    Carried 𝒯 ϑ T fun i => cut (fun p => ϑ i p / 2) * X i :=
-  ⟨x.congr_null (Null.zero.congr fun i => by rw [mul_sub, ← mul_assoc, cut_mul_self, sub_self]), l⟩
 
 variable (x : Carried 𝒯 ϑ T X)
 include x

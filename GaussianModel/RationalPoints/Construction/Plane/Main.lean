@@ -10,11 +10,6 @@ variable {Z : Flow} {S : Spectrum Z} {π : S.Zero} {e : S.N} {Ω : Type*} {I α 
   (minimal : N.Minimal π e) {w : ℕ → Mixture Ω} (h : HasBoundedMoments M w)
 include minimal h
 
-theorem HasBoundedMoments.exists_flat : ∃ D > 0, ∃ W : ℕ → Mixture (View M), IsFlat W D ∧ IsFlat (fun n => Mixture.map View.split (W n)) 0 ∧
-    ∀ n, ∃ k ≥ n, ∀ p ∈ (W n).support, p.ω ∈ (w k).support ∧ ∀ i j, ∃ q : ℚ, p.L i j = q :=
-  let ⟨D, pos, W, g, s⟩ := Limit.exists_good minimal h
-  ⟨D, pos, W, g.isFlat minimal, g.split.isFlat minimal, fun n => (s n).imp fun _ k => ⟨k.1, fun p m => ⟨k.2 p m, g.rational n p m⟩⟩⟩
-
 theorem HasBoundedMoments.exists_flat_bounded_for {Q : ∀ ω, Matrix (I ω) (Fin 2) ℝ → Mixture (Dir e (I ω))} (positive : ∀ ω L, (Q ω L).Positive (dirs e _).forms) :
     ∃ D > 0, ∃ W : ℕ → Mixture (View M), IsFlat W D ∧ IsFlat (fun n => Mixture.map View.split (W n)) 0 ∧
       ∀ n, ∃ k ≥ n, ∀ p ∈ (W n).support, p.ω ∈ (w k).support ∧ (∀ i j, ∃ q : ℚ, p.L i j = q) ∧

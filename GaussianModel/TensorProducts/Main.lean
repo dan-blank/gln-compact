@@ -15,10 +15,4 @@ theorem geometry : Zeros.Geometry := fun I _ _ n f two => by
 
 theorem riemannHypothesis : Statement.RiemannHypothesis := geometry.weak.riemannHypothesis
 
-theorem primeSums : Statement.PrimeSums := geometry.primeSums
-
-theorem smallRanks : Statement.SmallRanks := geometry.smallRanks
-
-theorem symmetricPowers : Statement.SymmetricPowers := geometry.weak.symmetricPowers
-
 end GaussianTensorProducts.Main

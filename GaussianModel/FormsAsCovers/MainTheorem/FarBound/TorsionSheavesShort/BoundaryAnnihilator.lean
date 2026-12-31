@@ -8,12 +8,6 @@ open Grand.Limit (Divisors IsConvex)
 
 variable {P P₀ J ι : Type} [Divisors P] [Divisors P₀] {d d₀ : ℕ} {X : Summit.Model P d} {X₀ : Summit.Model P₀ d₀} {H A : P → ℝ} {ϰ : ℝ}
 
-theorem Line.Lines.isSlowKiller [Fintype ι] [DecidableEq ι] (f : Line.Lines ι X₀ X) {B : Diagonal.Base X} (poles : ∀ e, Line.pole f.υ e ∈ B.cone) (cv : IsConvex A)
-    (le : H ∈ Set.Icc 0 A) (pos : 0 ≤ ϰ) (small : IsConvex (H - ϰ • A ∘ f.zero ∘ f.fst)) : Subquotient₃.IsAnnihilatorBelowPolarisation B H (ϰ • H) (ϰ • A ∘ f.zero ∘ f.fst) :=
-  ⟨smul_nonneg pos fun p => le.1.trans le.2 (f.zero (f.fst p)), small, ⟨ϰ • ∑ e, |f.slope A e| • Line.pole f.υ e, B.cone.smul_mem pos (sum_mem fun e _ => B.cone.smul_mem (abs_nonneg _) (poles e))⟩,
-    smul_nonneg pos (Finset.sum_nonneg fun _ _ => smul_nonneg (abs_nonneg _) le_sup_right), (smul_le_smul_of_nonneg_left (le.2.trans ((f.le_prod cv).trans
-      (add_le_add le_rfl (Finset.sum_le_sum fun _ _ => smul_le_smul_of_nonneg_right (le_abs_self _) le_sup_right)))) pos).trans_eq (smul_add ..)⟩
-
 theorem Boxes.IsFree.lattice_sub [NeZero d] {A : Native X} {Γ ρ} (h : Boxes.IsFree A Γ ρ) (L : A.Limit) {a u O D : P → ℝ} {Z} {g : J → P → ℝ} (up : ∀ j, 0 ≤ g j) (cv : IsConvex H)
     (small : IsConvex (H - u)) (room : IsConvex (a - (d + 1) • H)) (kills : Γ (a - u) ≤ Z) (late : IsConvex (D + O - d • (H - u))) :
     L.lattice g O (Γ a) (Γ a) (D - u) ≤ L.lattice g O (Γ a) Z D := by

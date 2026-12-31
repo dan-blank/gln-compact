@@ -109,11 +109,4 @@ theorem crossing_number (sharp : ∀ p, p ∈ S ↔ pole p = 0) (trop : ∀ p �
   rw [← hA, ← Complex.ofReal_pow, Complex.re_ofReal_mul] at this
   linear_combination -factor (frank n - 1) * (e₁ l _ _ _ counts + e₂ l _ _ _ counts + κ * (step v / fdeg n) * this)
 
-open GaussianFoundations in
-theorem exists_places {L : Lin} [World L] [Arith L] (J : FormsAsCovers.Graph.Joined L n) (two : 2 ≤ frank n) : ∃ (P : Type) (_ : PairPlaces n P),
-    FormsAsCovers.Graph.Realises P J.numbers (FormsAsCovers.Graph.tropical n) ∧ HasNumbers P (J.𝓖.shtukas two).numbers ∧
-    Nonempty (Charts {p : P | pole p = 0} (fun p => (pair p).chain) (fun p => graph (pair p).det) N) := by
-  obtain ⟨-, P, _, h⟩ := J.equation two
-  exact ⟨P, _, h, hasNumbers_joined h two, (exists_charts (isUnits_pair P) two (fun p _ => (pair p).fixed) (fun _ => id) (fun p _ => h.mem p) one_pos).nonempty⟩
-
 end FormsAsCovers.Near.Cross

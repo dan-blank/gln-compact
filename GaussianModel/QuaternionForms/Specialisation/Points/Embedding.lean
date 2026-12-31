@@ -57,10 +57,6 @@ theorem exists_lift (φ : OpsIn L Λ) (σ : SitedFieldEmbedding Λ Ω') (i : Sit
 
 end
 
-theorem value_tens [Tensor Λ] [Tensor Ω] (x : Point Λ Ω) {κ : Type} [Finite κ] {S} {X : Λ.Sub ι} {Y : Λ.Sub κ} (h : On S X) (k : On Sᶜ Y) :
-    x (X.tens Y) = (x X).tens (x Y) :=
-  eq_of_le_of_rk_le (by simpa [tens] using x.inf_le (X.left κ) (Y.right ι)) (by simp [Tensor.rk_tens h k, Tensor.rk_tens (x.on h) (x.on k)])
-
 variable (Λ) in
 theorem exists_complete [Tensor Λ] : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω), Nonempty (SitedFieldEmbedding Λ Ω) :=
   let ⟨K, _, U, _⟩ := Ultra.exists_tensor (Filter.hyperfilter ℕ) fun _ => Λ

@@ -76,11 +76,6 @@ theorem sheared_quot {H : AddSubgroup A} {H' : AddSubgroup B} {g : A →+ B} (le
 
 variable (Y Y' : ℕ → S.Flag Ω) (Z : ℕ → S.Flag A) (n : ℕ)
 
-theorem pi_congr {Y Y' : ℕ → S.Flag Ω} {n} (h : ∀ j < n, Y j = Y' j) : S.pi Y n = S.pi Y' n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pi, pi, h n n.lt_succ_self, ih fun j k => h j (by omega)]
-
 @[simp] theorem pi_zero : S.pi (fun _ => (0 : S.Flag Ω)) n = 0 := by induction n <;> simp [pi, *]
 
 @[simp] theorem pi_whole (b : ℝ) : S.pi (fun _ => S.whole Ω b) n = S.whole _ b := by
@@ -93,25 +88,10 @@ theorem pi_congr {Y Y' : ℕ → S.Flag Ω} {n} (h : ∀ j < n, Y j = Y' j) : S.
 theorem len_pi : GaussianFoundations.Flag.mean (S.pi Y n) = ∑ j ∈ .range n, GaussianFoundations.Flag.mean (Y j) := by
   induction n <;> simp [pi, Finset.sum_range_succ_comm, *]
 
-theorem dil_pi (t : ℝ) : ((t : ℝ) • S.pi Y n) = S.pi (fun j => ((t : ℝ) • Y j)) n := by
-  induction n with
-  | zero => simp [pi]
-  | succ n ih => rw [pi, pi, ← move_dil, dil_oplus, ih]
-
 theorem dist_pi_le : dist (S.pi Y n) (S.pi Y' n) ≤ ∑ j ∈ .range n, dist (Y j) (Y' j) := by
   induction n with
   | zero => simp [pi]
   | succ n ih => grw [pi, pi, dist_move, dist_oplus_le, ih, Finset.sum_range_succ_comm]
-
-theorem move_pi (e : ℕ → Ω ≃ Γ) :
-    S.move (.piCongrRight fun j : Fin n => e j) (S.pi Y n) = S.pi (fun j => S.move (e j) (Y j)) n := by
-  induction n with
-  | zero => simp [pi]
-  | succ n ih =>
-    rw [pi, pi, ← ih, ← move_oplus, move_move, move_move]
-    congr 1
-    ext x j
-    induction j using Fin.lastCases <;> simp
 
 variable (h : S.Exact)
 include h
@@ -142,11 +122,6 @@ theorem sheared_comp_le (g : A →+ B) (w : S.Flag B) :
   change _ ≤ _ + 2 * S.sheared g z w at a
   linarith
 
-theorem pi_add_pi : (S.pi Y n + S.pi Y' n) = S.pi (fun j => (Y j + Y' j)) n := by
-  induction n with
-  | zero => simp [pi]
-  | succ n ih => rw [pi, pi, pi, ← move_add₂, S.oplus_add_oplus₂ _ _ _ _ h, ih]
-
 theorem pair_pi : GaussianFoundations.Flag.pair (S.pi Y n) (S.pi Y' n) - GaussianFoundations.Flag.mean (S.pi Y n) * GaussianFoundations.Flag.mean (S.pi Y' n) =
     ∑ j ∈ .range n, (GaussianFoundations.Flag.pair (Y j) (Y' j) - GaussianFoundations.Flag.mean (Y j) * GaussianFoundations.Flag.mean (Y' j)) := by
   induction n with
@@ -154,17 +129,6 @@ theorem pair_pi : GaussianFoundations.Flag.pair (S.pi Y n) (S.pi Y' n) - Gaussia
   | succ n ih =>
     simp only [pi, pair_move, len_move, len_oplus, S.pair_oplus _ _ _ _ h, Finset.sum_range_succ, ← ih]
     ring
-
-theorem pi_oplus (W : ℕ → S.Flag Γ) : S.move (.arrowProdEquivProdArrow (Fin n) (fun _ => Ω) fun _ => Γ)
-    (S.pi (fun j => S.oplus (Y j) (W j)) n) = S.oplus (S.pi Y n) (S.pi W n) := by
-  induction n with
-  | zero => simp [pi]
-  | succ n ih =>
-    rw [pi, pi, pi, ← move_oplus, ← S.oplus_oplus_comm (Y n) (W n) h, ← ih]
-    conv_rhs => rw [← S.move_refl (S.oplus (Y n) (W n)), ← move_oplus]
-    simp only [move_move]
-    congr 1
-    ext x j <;> induction j using Fin.lastCases <;> simp
 
 theorem sheared_eval (j : Fin n) : S.sheared (fun x => f (x j)) (S.pi Y n) z = S.sheared f (Y j) z := by
   induction n with
@@ -188,10 +152,5 @@ theorem sheared_pi_le (f : Ω → Fin n → A) : S.sheared f y (S.pi Z n) ≤ �
     simp only [Prod.mk_add_mk, zero_add, add_zero] at b
     rw [Fin.sum_univ_castSucc]
     exact a.trans_le b
-
-theorem flag_pi {T : System} (r : S.Hom T) : r.flag (S.pi Y n) = T.pi (fun j => r.flag (Y j)) n := by
-  induction n with
-  | zero => simp [pi]
-  | succ n ih => rw [pi, pi, r.flag_move, r.flag_oplus _ _ h, ih]
 
 end FiniteCoverTheory.Shtuka₂.System

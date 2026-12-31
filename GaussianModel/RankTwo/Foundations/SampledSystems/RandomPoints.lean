@@ -100,39 +100,6 @@ theorem hull_le_mean_sample (pos : 0 < n) (l : 0 ≤ Λ := by positivity) :
   have : 1 + m ^ 2 * t ^ 2 ≤ 3 * m * t := by nlinarith
   exact le_of_mul_le_mul_left (by grw [k m, this]; linarith) p
 
-theorem mean_abs_hull_sample_le (pos : 0 < n) (l : 0 ≤ Λ := by positivity) :
-    (w.pow n fun y => |(uniform _).hull Λ N (fun i => A (y i)) - w.hull Λ N A|) ≤ (3 * √Λ + Λ) * rk N / √n := by
-  suffices w.hull Λ N A + ((w.pow n fun y => |(uniform _).hull Λ N (fun i => A (y i)) - w.hull Λ N A|) - (3 * √Λ + Λ) * rk N / √n) / 2 ≤ w.hull Λ N A by linarith
-  refine w.le_hull_of_le fun J i => ?_
-  let f z := exc J (A z)
-  have a (y : Fin n → P) : |(uniform (Fin n)).hull Λ N (fun i => A (y i)) - w.hull Λ N A| ≤ Λ / n * |∑ i, f (y i) - n * w f| + (exc N J + Λ * w f - w.hull Λ N A) +
-      (exc N J + Λ / n * ∑ i, f (y i) - (uniform (Fin n)).hull Λ N fun i => A (y i)) := by
-    have a : _ ≤ exc N J + Λ / n * ∑ i, f (y i) := ((uniform (Fin n)).hull_le Λ N (fun i => A (y i)) J).trans_eq (by rw [share_uniform, Fintype.card_fin]; ring)
-    have b : _ ≤ exc N J + Λ * w f := w.hull_le Λ N A J
-    have c : Λ / n * ∑ i, f (y i) - Λ * w f ≤ Λ / n * |∑ i, f (y i) - n * w f| := by grw [← le_abs_self]; apply le_of_eq; field_simp
-    have d : Λ * w f - Λ / n * ∑ i, f (y i) ≤ Λ / n * |∑ i, f (y i) - n * w f| := by grw [← neg_le_abs]; apply le_of_eq; field_simp; ring
-    rw [_root_.abs_le]; constructor <;> linarith
-  have b : (w.pow n fun y => |∑ i, f (y i) - n * w f|) ≤ √n * rk N := by
-    have v : w.var f ≤ rk N ^ 2 := w.le_const fun z => by
-      have m z : f z ∈ Set.Icc 0 (rk N) := ⟨exc_nonneg .., (excess_le_rk₂ ..).trans (rk_mono i)⟩
-      exact sq_le_sq' (by linarith [(m z).1, (w.mem_Icc m).2]) (by linarith [(m z).2, (w.mem_Icc m).1])
-    grw [← pow_sum, (w.pow n).abs_sub_le_sqrt_var _, var_pow_sum, v, Real.sqrt_mul n.cast_nonneg, Real.sqrt_sq (rk_nonneg N)]
-  have m := (w.pow n).mono a
-  simp only [map_add, map_sub, const_mul, const, IsMean.mass_eq, one_mul, pow_sum] at m
-  have e : Λ / n * (√n * rk N) + 3 * √(Λ / n) * rk N = (3 * √Λ + Λ) * rk N / √n := by rw [Real.sqrt_div l]; field_simp; rw [Real.sq_sqrt n.cast_nonneg]; ring
-  grw [b, show Λ / n * (n * w f) = Λ * w f by field_simp] at m
-  change _ ≤ _ + Λ * w f
-  linarith [w.hull_le_mean_sample N A pos l]
-
-theorem prob_hull_sample_le (e : 0 < ε) (pos : 0 < n) (l : 0 ≤ Λ := by positivity) :
-    (w.pow n).prob {y | ε ≤ |(uniform _).hull Λ N (fun i => A (y i)) - w.hull Λ N A|} ≤ (3 * √Λ + Λ) * rk N / √n / ε := by
-  grw [(w.pow n).prob_ge_le (fun _ => abs_nonneg _) e, w.mean_abs_hull_sample_le N A pos]
-
-theorem tendsto_prob_hull_sample (e : 0 < ε) (l : 0 ≤ Λ := by positivity) :
-    Tendsto (fun n => (w.pow n).prob {y | ε ≤ |(uniform _).hull Λ N (fun i => A (y i)) - w.hull Λ N A|}) atTop (𝓝 0) :=
-  squeeze_zero' (.of_forall (by simp)) ((eventually_gt_atTop 0).mono fun _ p => w.prob_hull_sample_le N A e p)
-    (by simpa using (tendsto_const_nhds.div_atTop (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)).div_const ε)
-
 theorem exists_hull_sample {p : P → Prop} (h : ∀ᶠ z in w.ae, p z) (pos : 0 < n) (e : 3 * √(Λ / n) * rk N < ε) (l : 0 ≤ Λ := by positivity) :
     ∃ y : Fin n → P, (∀ i, p (y i)) ∧ w.hull Λ N A - ε < (uniform _).hull Λ N fun i => A (y i) :=
   ((w.ae_pow h).and_frequently ((w.pow n).frequently_const_lt (by linarith [w.hull_le_mean_sample N A pos l]))).exists

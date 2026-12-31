@@ -27,22 +27,6 @@ theorem exists_mass_le {U : Set (Z → ℝ)} (inf : InfClosed U) (h : ∀ u ∈ 
     · exact inf_le_right.trans (le_add_of_nonneg_of_le (r.1 z) (by simp [cut, i]))
   · rw [r.mass_add s, q.mass_sub (q.cut n).profile, mass, integral_indicator_const _ k.measurableSet, smul_eq_mul]; linarith
 
-theorem Axis.h0_K_T (F : Axis c) (h : IsOpenProfile ψ) (l : w ≤ F.width) (t : ℝ) : F.width * h0 ⊥ (F.K ψ ⊓ F.T w) t = c.square.V ψ w t :=
-  F.K_eq h.profile ▸ F.factor.h0_K_T h l t
-
-theorem Axis.h0_Γ_K (F : Axis c) (h : c.square.Fin ψ) (o : F.Off B) (b : Bdl B) (l : w ≤ F.width) (w' : ℝ) :
-    F.width * h0 ⊥ (F.Γ B ⊓ (F.K ψ ⊓ F.T w).pow ι) w' = ∫ x, c.square.V ψ (x + w) w' ∂slopes ⊥ B := by
-  obtain ⟨S, n, s⟩ := exists_on B
-  obtain ⟨G, l', d⟩ := Axis.exists_wide c (F.countable.union n) w'
-  rw [Set.disjoint_union_left] at d
-  have o' := On.compl s d.2.symm
-  have e := Axis.h0_swap d.1 h.1.isOpen F.ideal_top o ⟨o.1, o'⟩ l l'
-  have k : Bdl (G.K (Z.adj ψ) ⊓ G.T w') := G.K_eq h.adj.profile ▸ (G.factor.bundle_kernel_inf_truncation h.adj l').1
-  have i : Indep B (G.K (Z.adj ψ) ⊓ G.T w') := (On.indep_compl (by in_class) o').symm
-  have q := (adds_pow_sub (isSubbundlePair_bot b) k (.of_apart (Class.prod _ (Class.bot _) i.apart))).h0_eq w
-  rw [top_inf_eq, sub_zero] at e; rw [bot_inf_eq] at q
-  simp only [e, q, ← integral_const_mul, G.h0_K_T h.1.adj l', c.square.V_adj h.1]
-
 variable [c.Spectral] [c.spectrum.Growth]
 
 variable (c) in
@@ -139,10 +123,5 @@ theorem h0_K (s : Smooth ψ) (m : c.spectrum.Margin ψ a a') (r : mass ψ + a < 
   linarith [F.h0_add_ht s m r.le r' l, F.ht_K s (by linarith [m.nonneg.1]) l]
 
 end Axis
-
-theorem Smooth.square_V (s : Smooth ψ) (k : HasCompactSupport ψ) (m : c.spectrum.Margin ψ a a') (r : mass ψ + a < w) (r' : comass ψ + a' ≤ t) :
-    c.square.V ψ w t = (w - mass ψ) * (t - comass ψ) - c.spectrum.energy ψ := by
-  obtain ⟨F, l, -⟩ := Axis.exists_wide c Set.countable_empty w
-  rw [← F.h0_K_T (s.square_fin c k).1.1 l, F.h0_K s m r r' l]
 
 end GaussianFoundations.Points

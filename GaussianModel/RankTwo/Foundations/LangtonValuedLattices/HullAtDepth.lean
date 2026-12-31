@@ -66,12 +66,6 @@ theorem convexOn_lenHull (Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (b : M �
     have := w.lengthDeficit_add_le Λ M A p (le_add_of_nonneg_right q) q
     simp (disch := first | assumption | positivity) only [lengthDeficit, lenShare_vanish_const] at this; linarith
 
-theorem lenHull_add_le (Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 ≤ θ) (q : 0 ≤ s) (b : M ≲ ball 0 := by within) (l : 0 ≤ Λ := by positivity) :
-    w.lenHull Λ M (vanish M A fun _ => θ) + w.lenHull Λ M (vanish M A fun _ => s) ≤ w.lenHull Λ M (vanish M A fun _ => θ + s) := by
-  have := w.lengthDeficit_add_le Λ M A le_rfl p q
-  simp (disch := first | assumption | positivity) only [lengthDeficit, lenShare_vanish_const, zero_add] at this
-  linarith [w.lenHull_vanish_zero Λ (le_refl M) A]
-
 theorem mul_hullAt (θ Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 < θ := by positivity) :
     θ * w.hullAt θ Λ M A = w.lenHull Λ M (vanish M A fun _ => θ) := mul_div_cancel₀ _ p.ne'
 
@@ -91,12 +85,6 @@ theorem deficitAt_eq (θ Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 < 
 theorem deficitAt_anti (h : s ≤ θ) (Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 < s := by positivity) (b : M ≲ ball 0 := by within)
     (l : 0 ≤ Λ := by positivity) : w.deficitAt θ Λ M A ≤ w.deficitAt s Λ M A := by
   grw [w.deficitAt_eq θ Λ M A (p.trans_le h), w.deficitAt_eq s Λ M A, w.hullAt_mono h (le_refl Λ) M A]
-
-theorem deficitAt_mono (θ : ℝ) (k : Λ' ≤ Λ) (M : K.Mod ι) (a : ∀ z, A z ≤ A' z) (p : 0 ≤ θ := by positivity) (l : 0 ≤ Λ := by positivity) :
-    w.deficitAt θ Λ' M A' ≤ w.deficitAt θ Λ M A := div_le_div_of_nonneg_right (w.lengthDeficit_mono k fun _ => vanish_mono le_rfl a fun _ => le_rfl) p
-
-theorem deficitAt_restrict_le (U : Set P) (θ Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 ≤ θ := by positivity) (l : 0 ≤ Λ := by positivity) :
-    (w.restrict U).deficitAt θ Λ M A ≤ w.deficitAt θ Λ M A := div_le_div_of_nonneg_right (w.lengthDeficit_restrict_le U Λ M _) p
 
 theorem deficitAt_nonneg (θ Λ : ℝ) (M : K.Mod ι) (A : P → K.Sub ι) (p : 0 ≤ θ := by positivity) (l : 0 ≤ Λ := by positivity) :
     0 ≤ w.deficitAt θ Λ M A := div_nonneg (w.lengthDeficit_nonneg _ _ _) p

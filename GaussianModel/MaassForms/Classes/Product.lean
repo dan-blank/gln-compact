@@ -51,8 +51,6 @@ def Generic.var (h : x.Generic E) : C.out.Var := ⟨h.ground, x.pt, h.generic⟩
 @[simp] theorem Generic.var_frames (h : x.Generic E) : h.var.frames = x.frames E := rfl
 @[simp] theorem Generic.var_field (h : x.Generic E) : h.var.field = x.adjoin E := rfl
 
-theorem generic_of_var (v : C.out.Var) : (⟨v.base, v.pt⟩ : Axis C).Generic v.const := ⟨⟨v.rich, v.wide⟩, v.generic⟩
-
 end Axis
 
 variable (Ω ι) in

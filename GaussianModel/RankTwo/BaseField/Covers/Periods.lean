@@ -10,9 +10,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {ι : Type} [Finite ι] {Z :
 theorem Remote.ae_regular (D : PrimeDivisors L RayPrime) (p) : ∀ᵐ v ∂placesOver D p, RegularPlace v ∧ 0 < order (D.div p) v := by
   filter_upwards [ae_order_pos D p, (placesOver_ac D p).ae_le (ae_hasOrder (D.div_nonneg p))] with v a b using ⟨HasOrder.regular b a, a⟩
 
-theorem Remote.most_regular (D : PrimeDivisors L RayPrime) : ∀ᶠ x in most D, RegularPlace x.2 ∧ 0 < order (D.div x.1) x.2 :=
-  most_le_likely (likely_of_ae (.of_forall (ae_regular D)))
-
 def Unramified (D : PrimeDivisors L RayPrime) (F : SubField L) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] ⦃X Y : L.Sub ι⦄, F X → F Y →
   Tendsto (fun x : PrimePlace L => dist (val x.2 X) (val x.2 Y)) (likely D) (𝓝 (dist X Y))
 

@@ -86,9 +86,6 @@ theorem isGraph_of_nat (h : i ≠ j) (l : ∀ c (t : ℕ), 0 < c → c < (t : �
   refine inf_le_of_right_le ((monotone_total _ T'.mono m.2.le).trans ((realExcess_eq_zero {i, j}).1 (le_antisymm ?_ (realExcess_nonneg _ _ _))))
   rw [T.excess_total T' h (T.hom_graph T' h c) (T.graph_le T' c) p.le (T.lies_graph T' c), max_eq_left (by linarith)]
   exact sub_nonpos.2 (l c n p m.1)
-theorem isGraph_of_rank (h : i ≠ j) (l : ∀ c t, 0 < c → c < t →
-    T.unit * T'.unit * ((t - c) ^ 2 / 2) ≤ rk {i, j} (T.graph T' c ⊓ total T.deg T'.deg t)) : IsGraph T T' (T.graph T') :=
-  T.isGraph_of_nat T' h (l · ·)
 theorem isGraph_of_strips (h : i ≠ j) (l : ∀ c s t, 0 < c → 0 ≤ s → s < t →
     rk {i, j} (T.strip T'.1 s t) ≤ rk {i, j} (total T.m T'.m c ⊓ T.strip T'.1 (c + s) (c + t))) : IsGraph T T' (T.graph T') := by
   refine T.isGraph_of_nat T' h fun c t p q => ?_

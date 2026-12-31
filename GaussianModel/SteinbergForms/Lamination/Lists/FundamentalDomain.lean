@@ -98,10 +98,6 @@ variable {I : Type} [Fintype I]
 
 def onChart (δ : I → D'ˣ) (g : I → LeafGroup) : I → Gd := fun a => (toTranslationGroup (δ a))⁻¹ * LeafGroup.toTranslationGroup (g a)
 
-omit [Fintype I] in
-theorem place_onChart (δ : I → D'ˣ) (g : I → LeafGroup) (a z) : place (g a) (unitMat (δ a) • z) = (onChart δ g a)⁻¹ • point z := by
-  simp [place, onChart, point_smul, mul_smul]
-
 theorem isOpenEmbedding_onChart (δ : I → D'ˣ) : IsOpenEmbedding (onChart δ) :=
   .piMap fun a => (Homeomorph.mulLeft (toTranslationGroup (δ a))⁻¹).isOpenEmbedding.comp LeafGroup.isOpenEmbedding_groupInclusion
 

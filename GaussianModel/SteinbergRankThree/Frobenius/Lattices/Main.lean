@@ -40,10 +40,6 @@ def calculus : Calculus x.unif η.Metric (C := Cone 𝒞.V.Cl) 𝒞.H where
       simp only [Unif.scale_of_mem i, one_mul, ← h.2, mul_pow] at this ⊢
       exact this.imp (fun a w _ => a w _) fun a w _ => a w _⟩
 
-theorem calculus_cls (X : η.Metric) : η.calculus.cls X = (graded 𝒞 x).cls X.base := rfl
-
-theorem calculus_act : η.calculus.act = (graded 𝒞 x).act := rfl
-
 theorem calculus_enters : η.calculus.Enters = Metric.Enters := rfl
 
 end

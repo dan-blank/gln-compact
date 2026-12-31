@@ -24,14 +24,6 @@ structure IsFlag (p : ℝ → N) : Prop where
   le {s t} : s ≤ t → p s * p t = p t
   bounded : ∃ b, p (-b) = 1 ∧ p b = 0
 
-omit [Norm N] in
-theorem isFlag_levels {H : α → N} (h : CompleteOrthogonalIdempotents H) (f) : IsFlag (levels H f) := by
-  obtain ⟨b, l⟩ := (eventually_all.2 fun a => (eventually_gt_atTop (f a)).and (eventually_ge_atTop (-f a))).exists
-  refine ⟨fun {s t} l => ?_, b, by simp [levels, neg_le.1 (l _).2, h.complete], by simp [levels, (l _).1.not_ge]⟩
-  classical
-  simp only [levels, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun a m => by simp [Finset.sum_mul, h.mul_eq, l.trans (Finset.mem_filter.1 m).2]
-
 variable [Ring N'] (φ : N →+* N')
 
 omit [Norm N] in

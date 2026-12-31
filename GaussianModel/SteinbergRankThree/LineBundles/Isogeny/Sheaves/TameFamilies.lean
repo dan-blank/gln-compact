@@ -143,10 +143,6 @@ theorem curry {U : P × Q → K.Sub ι} (h : Tame K (P × Q) U) : ∀ᶠ x in ge
   obtain ⟨n, l⟩ := exists_nat_one_div_lt p
   exact ⟨_, (f n).comp (φ := (x, ·)) (by fun_prop), d.mono fun _ d => (d n).trans l.le⟩
 
-theorem along {v : Q → P} (h : Tame K P U) (d : Differentiable ℂ v) : ∀ᶠ x in generic P, Tame K Q fun z => U (x + v z) :=
-  have t := comp (φ := fun z : P × Q => z.1 + v z.2) h (by fun_prop) fun x => ⟨(x - v 0, 0), by simp⟩
-  (curry t :)
-
 theorem exists_rk (h : Tame K P U) : ∃ r, ∀ᶠ x in generic P, rk (U x) = r := by
   obtain ⟨V, f, d⟩ := exists_seq h
   choose r e using fun n => (f n).exists_rk

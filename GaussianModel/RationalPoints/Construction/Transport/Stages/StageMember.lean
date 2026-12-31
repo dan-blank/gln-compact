@@ -79,9 +79,6 @@ theorem rk_packed (o : On sites N) : rk (s.packed N) = rk N / s.bulk := by
 theorem excess_packed (o : On sites N) (o' : On sites N') : exc (s.packed N) (s.packed N') = exc N N' / s.bulk := by
   rw [excess_eq_rank_sub_rank_inf₂, ← packed_inf, rk_packed o, rk_packed (Class.inf _ o o'), excess_eq_rank_sub_rank_inf₂, sub_div]
 
-theorem dist_packed (o : On sites N) (o' : On sites N') : dist (s.packed N) (s.packed N') = dist N N' / s.bulk := by
-  simp only [dist_eq_excess_add_excess, excess_packed o o', excess_packed o' o, add_div]
-
 theorem deg_packed {x} (h : s.ω.vars.Fin x N) (o : On sites N) : s.ω.vars.deg x (s.packed N) = s.ω.vars.deg x N / s.bulk := by
   rcases isEmpty_or_nonempty F with _ | _
   · have {κ : Type} [IsEmpty κ] (X : L.Sub κ) : s.ω.vars.deg x X = 0 := by

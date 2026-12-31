@@ -15,24 +15,11 @@ variable {Y : X.Over} {H : (convex P).Convex} {h h' q : Deg H} {R : Type} [Ring 
 
 noncomputable def gaugeOf (h : Deg H) (θ : ℝ) (E : (Y.all.axes H).Mod R) : ℝ := thinOf h θ E + θ * size h E
 
-structure IsClass (q : Deg H) (𝒞 : (Y.all.axes H).Mod R → Prop) (t : (Y.all.axes H).Mod R → ℝ) : Prop where
-  like ⦃h E F⦄ : IsAmple (Y.all.rich H) h → 𝒞 E → Like (Y.all.rich H) h q F E → 𝒞 F
-  add ⦃A B C⦄ : IsExt A B C → 𝒞 A → 𝒞 B → 𝒞 C → t B = t A + t C
-
 theorem eventually_dominates (am : IsAmple (Y.all.rich H) h) (n : h' ∈ (Y.all.rich H).nef) : ∀ᶠ K : ℝ in atTop, Dom (Y.all.rich H) (K • h) h' := by
   obtain ⟨⟨k, l⟩, c, z, m⟩ := And.intro (Tests.Space.eventually_convex (-h')).exists am
   refine (eventually_ge_atTop (k / c)).mono fun K => .of_le am.nef (.of_nef n ?_)
   convert add_mem ((Y.all.rich H).nef.smul_mem (show 0 ≤ k / c by positivity) m) (show k • (Y.all.axes H).h + -h' ∈ (Y.all.rich H).nef from l) using 1
   rw [smul_sub, smul_smul, div_mul_cancel₀ _ z.ne']; module
-
-theorem isClass_kind {κ : Ranks.Kind (Y.all.deg H)} (am : IsAmple (Y.all.rich H) h) (s : κ.Small (Y.all.rich H) q) (add : κ.IsAdditive h t) : IsClass q (κ.Has h) t :=
-  ⟨fun _ _ _ am' e ⟨⟨_, u⟩, k, v⟩ =>
-    let ⟨_, one, x, y⟩ := ((eventually_ge_atTop 1).and ((eventually_dominates am' am.nef).and (eventually_dominates am am'.nef))).exists
-    Like.has ⟨⟨_, u.change am'.nef am.nef one x y⟩, k, v⟩ am.nef s e, add⟩
-
-theorem isClass_value {κ : Ranks.Kind (Y.all.deg H)} (am : IsAmple (Y.all.rich H) h) (s : κ.Small (Y.all.rich H) q) (τ : Test H) :
-    IsClass q (κ.Has h) fun E : (Y.all.axes H).Mod R => τ E.obj.chi :=
-  isClass_kind am s fun _ _ _ e _ _ _ => (congrArg τ (funext fun a => chi_additive _ _ a e)).trans (map_add τ ..)
 
 end
 
@@ -82,16 +69,6 @@ theorem change (z : 0 < K) (dom : ∀ᶠ i in l, IsConvex (h i).1 ∧ Dom ((Y i)
 end HasDeepSizeBound
 
 namespace HasNorm
-
-theorem of_gauge (k : ∀ ε > 0, ∃ Λ, ∀ᶠ θ in 𝓝[>] 0, ∀ᶠ i in l, ∀ E, 𝒞 i E → |t i E| ≤ (a + ε) * size (h i) E + Λ * gaugeOf (h i) θ E) : HasNorm l h 𝒞 t a := by
-  intro E deep mem ε z
-  obtain ⟨x, bdd, (pos : 0 < x)⟩ := ((deep _ (half_pos z)).and eventually_mem_nhdsWithin).exists
-  obtain ⟨Λ, k⟩ := k x pos
-  obtain ⟨δ, y, lt⟩ := exists_pos_mul_lt (half_pos z) |Λ|
-  obtain ⟨θ, k, small, (θ0 : 0 < θ)⟩ := (k.and ((deep δ y).and eventually_mem_nhdsWithin)).exists
-  filter_upwards [k, small, bdd, mem] with i k small bdd mem
-  rw [gaugeOf] at bdd
-  linarith [k _ mem, mul_le_mul (le_abs_self Λ) small (add_nonneg (thin_nonneg ..) (mul_nonneg θ0.le (size_nonneg ..))) (abs_nonneg _), show 0 ≤ thinOf (h i) x (E i) from thin_nonneg ..]
 
 theorem mono (k : HasNorm l h 𝒞 t a) (le : a ≤ b) : HasNorm l h 𝒞 t b := fun _ deep mem ε z =>
   (k deep mem ε z).mono fun _ x => x.trans (add_le_add_left (mul_le_mul_of_nonneg_right le (size_nonneg ..)) _)

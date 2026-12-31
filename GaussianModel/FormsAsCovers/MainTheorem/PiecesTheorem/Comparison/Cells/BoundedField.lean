@@ -28,11 +28,6 @@ abbrev ClosureSquareData.inner : (M.ground z count apart).Tame tripleUltrafilter
 
 omit [IsCover F] in
 set_option backward.isDefEq.respectTransparency false in
-theorem ClosureSquareData.inner_mem (x) : (M.inner F' z count apart).ι x ∈ Set.range (M.tame z count apart).ι :=
-  ⟨ofFEmb (SubField.inclusion ((𝐠).inner_le F' tripleUltrafilter)) x, congrArg (toUltra tripleUltrafilter) (Op.graph_inj.1 (by simp))⟩
-
-omit [IsCover F] in
-set_option backward.isDefEq.respectTransparency false in
 theorem ClosureSquareData.inner_spec : letI σ : SitedFieldEmbedding (M.inner F' z count apart).L (M.tame z count apart).L := SubField.inclusion ((𝐠).inner_le F' tripleUltrafilter)
     (∀ x, (M.tame z count apart).ι (ofFEmb σ x) = (M.inner F' z count apart).ι x) ∧ (∀ Z : (M.tame z count apart).L.Sub Unit, (𝐠).inner F' tripleUltrafilter (((𝐠).whole tripleUltrafilter).incl Z) → σ.range Z) ∧
       ∀ u : I → (M.ground z count apart).E, (∀ q, u q ∈ (M.ground z count apart).consts) → UltraPower.mk tripleUltrafilter u ∈ Set.range (M.inner F' z count apart).ι :=

@@ -99,9 +99,6 @@ namespace IsPure
 variable {S} [NeZero d] (h : S.IsPure) {Y : X.Over} {j : UltraPower X.F tripleUltrafilter →ₒ Y.flat.Fn} {s : ι → X.self.Fn} {c : ι → Y.flat.C} {v : J → S.U}
 include h
 
-theorem stays : S.Stays := fun _ _ same _ _ _ _ _ _ _ _ cv mem unit odd _ =>
-  (h.out ⟨same, ⟨_, cv, mem⟩, unit⟩ disjoint_halves fun l => (odd l).imp fun _ => And.right).Rk_le
-
 theorem odd (k : IsCombination Y j s c) (m : ∀ l, ∃ a, ∃ u ∈ S.gens, S.x (od (od a)) • u = v l) :
     Large.Reflects j.toRingHom (fun i l => S.x (od (ev (s i))) • v l) (fun i => emb _ _ (ev (ev (od (ev (c i)))))) v := by
   have eq {F : Type} [OpField F] (A) (a : F) : moveHom (.trans A TestsBoundedBy.odd) a = od (moveHom A a) := (move_move' ..).symm

@@ -84,29 +84,4 @@ end Leg
 theorem isDiv_earlyHalf (h : HasUnits S.chain) (f : ∀ p, (S.chain p).IsFixed) (hw : 0 < w) (φ) : S.IsDiv (earlyHalf S.chain w φ) :=
   eq_sub_of_add_eq (earlyHalf_add_mirrorHalf (c := S.chain) (w := w) φ) ▸ .sub (.of_divisor (.of_unit (h.unit φ))) ((Leg.second h f hw).isDiv _)
 
-theorem Halves.of_apart (h : HasUnits S.chain) (f : ∀ p, (S.chain p).IsFixed) (hw : 0 < w)
-    (apart : ∀ {x v : AdelicVector n}, (fun a => GaussianFoundations.Ideles.arch (x a)) ≠ 0 → x ⬝ᵥ v ∉ Set.range (algebraMap (Fld n) _) →
-      ∃ φ g, IsBump φ v ∧ IsBump g x ∧ S.Null {earlyHalf S.chain w φ, mirrorHalf S.chain w g}) :
-    Halves S (earlyHalf S.chain w) (mirrorHalf S.chain w) where
-  apart := apart
-  unit g := by
-    convert h.unit (Test.realPartFourierTransform g) using 1
-    rw [← earlyHalf_add_mirrorHalf (w := w), Test.fmirror_fmirror_eq]
-    exact congrArg _ (funext fun p => Chain.upto_congr _ (by simp) _)
-  even φ := funext fun p => Chain.upto_congr _ (Chain.mirror_of_neg (by simp)) _
-  nonneg o z := ⟨fun p => (MeasureTheory.integral_nonneg o).trans_eq (Chain.upto_of_zero _ z _).symm, fun _ => half_nonneg _ o z⟩
-  dom {N} z := by
-    have : NeZero N := ⟨z⟩
-    obtain ⟨H, k, D⟩ := (Leg.second h f hw).exists_dom N
-    obtain ⟨l, C, _, K⟩ := Test.gauge_realPartFourierTransform_le n k
-    have o : 0 < C * N ^ l := by positivity
-    refine ⟨0 + (C * N ^ l) • H, l, fun φ d le => ?_⟩
-    convert (Support.Dom.of_dominates (S := S) (u := fun p => (S.chain p).G φ) (IsConvex.zero.dominates_unit (h.unit φ)) (by simpa using .zero)).add
-      ((D ((C * N ^ l)⁻¹ • Test.realPartFourierTransform φ) ((Test.level_smul_dvd ..).trans (φ.level_realPartFourierTransform_dvd.trans d)) 
-      fun v => (Test.le_seminorm ((C * N ^ l)⁻¹ • Test.realPartFourierTransform φ) k v).trans ?_).smul
-      ((abs_neg _).trans (abs_of_pos o)).le) using 1
-    · rw [← earlyHalf_add_mirrorHalf (w := w), map_smul, neg_smul, smul_inv_smul₀ o.ne', add_neg_cancel_right]
-    · rw [Test.seminorm_smul, norm_inv, Real.norm_of_nonneg o.le, inv_mul_le_one₀ o]
-      grw [Test.seminorm_le_gauge, K, Test.gauge_le d z le, mul_one]
-
 end FormsAsCovers.Boundary

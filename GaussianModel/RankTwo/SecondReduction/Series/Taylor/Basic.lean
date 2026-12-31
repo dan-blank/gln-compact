@@ -71,7 +71,6 @@ theorem baseSubspaceEmb_apply : Φ.baseSubspaceEmb X = Φ.old X := rfl
 theorem baseResidueEmb_apply : Φ.baseResidueEmb X = red (Φ.old X) := rfl
 
 theorem auxiliaryOperator_top : Φ.old (⊤ : L.Sub ι) = ⊤ := by simp
-theorem baseSubspace_bot : Φ.old (⊥ : L.Sub ι) = ⊥ := by simp
 @[simp] theorem baseSubspace_inf : Φ.old (X ⊓ Y) = Φ.old X ⊓ Φ.old Y := by simp [← baseSubspaceEmb_apply]
 @[simp] theorem baseSubspace_sup : Φ.old (X ⊔ Y) = Φ.old X ⊔ Φ.old Y := by simp [← baseSubspaceEmb_apply]
 @[simp] theorem compatible_with_map : Φ.old (X.map f) = (Φ.old X).map f := by simp [← baseSubspaceEmb_apply]
@@ -88,9 +87,6 @@ theorem on_baseSubspace (o : On S X) : On S (Φ.old X) := Φ.baseSubspaceEmb.on 
 
 theorem red_eq_red_const_map : red (Φ.old (X.map f)) = (red (Φ.old X)).map f := by simp only [← baseResidueEmb_apply]; simp
 
-theorem test_compatible (p : 0 < θ := by positivity) : test θ f (Φ.old X) = rk (X.map f) :=
-  le_antisymm (by grw [test_le_rk_map f _ p, ← compatible_with_map, rk_baseSubspace]) (by grw [← rk_map_red_le_test f _ p, ← red_eq_red_const_map, red.rk_eq, rk_baseSubspace])
-
 theorem lat_embed_map : lat (Φ.old (X.map f)) = (lat (Φ.old X)).map f := by
   refine (eq_of_le_of_lead_le (by simpa using lat_map_le f (Φ.old X)) fun t => ?_).symm
   rcases le_or_gt 0 t with h | h
@@ -99,11 +95,6 @@ theorem lat_embed_map : lat (Φ.old (X.map f)) = (lat (Φ.old X)).map f := by
 
 theorem lat_embed_sup : lat (Φ.old (X ⊔ Y)) = lat (Φ.old X) ⊔ lat (Φ.old Y) := by
   rw [Lin.Sub.sup_eq_map, lat_embed_map, baseSubspace_prod, lat_prod, ← Lin.Sub.sup_eq_map]
-
-theorem len_baseSubspace (p : 0 ≤ θ) : len (lat (Φ.old X)) (sub (Φ.old Y) ⊔ ball θ) = θ * exc X Y := by
-  rcases p.eq_or_lt with rfl | p
-  · rw [zero_mul]; exact len_of_le (le_sup_of_le_right (lat_le_ball _))
-  · rw [← mul_excMod _ _ p, Φ.excMod_baseSubspace X Y p]
 
 end
 
@@ -121,8 +112,6 @@ include a
 theorem rk_far (u) : rk (Φ.far A u) = grk A := have := Φ.hasLim a u; Φ.limit.rk_lim_eq (a.tendsto_rk.comp (Φ.tendsto_leg u))
 
 theorem on_far (o : ∀ t, On S (A t)) (u) : On S (Φ.far A u) := have := Φ.hasLim a u; Φ.limit.on_lim (.of_forall fun _ => o _)
-
-theorem far_perm (g u) : Φ.far (fun t => perm g (A t)) u = perm g (Φ.far A u) := have := Φ.hasLim a u; Φ.limit.lim_perm ..
 
 theorem far_prod (c : Q.IsFn P' C) (u) : Φ.far (fun t => (A t).prod (C t)) u = (Φ.far A u).prod (Φ.far C u) :=
   have := Φ.hasLim a u; have := Φ.hasLim c u; Φ.limit.lim_prod ..

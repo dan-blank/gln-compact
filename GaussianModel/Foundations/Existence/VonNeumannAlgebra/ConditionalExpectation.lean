@@ -9,12 +9,6 @@ variable {N : Type} [TracialVonNeumannAlgebra N] {x y z : N} {c : ℝ} {B : Star
 theorem IsPolar.norm_le {v} (h : IsPolar x v) : ‖v‖ ≤ 1 := by
   rw [← sq_le_one_iff₀ (norm_nonneg _), sq, ← CStarRing.norm_star_mul_self]; exact h.isProj'.norm_le
 
-theorem nonneg_of_τ (h : ∀ y, 0 ≤ y → 0 ≤ τ (y * x)) : 0 ≤ x := by
-  refine nonneg_of_tr (ext_τ fun z => ?_) fun y p => (h y p).1
-  have : τ ∘ₗ LinearMap.mulRight ℂ (star x) = τ ∘ₗ LinearMap.mulRight ℂ x := LinearMap.ext_on CStarAlgebra.span_nonneg fun y (p : 0 ≤ y) => by
-    simpa [← τ_star, p.star_eq, τ_comm (star x)] using (h y p).star_eq
-  exact LinearMap.congr_fun this z
-
 class IsVonNeumannSubalgebra (B : StarSubalgebra ℂ N) : Prop where
   mem {a : ℕ → N} {x} : Conv atTop a x → (∀ n, a n ∈ B) → x ∈ B
 
@@ -83,26 +77,6 @@ theorem exists_bounded {v : L2 N} (p : 0 ≤ c) (h : ∀ x, ‖rmul x v‖ ≤ c
   rw [← rmul_toL2, ← star_star y, ← inner_rmul]
   grw [norm_inner_le_norm, h, norm_toL2]; simp [mul_left_comm]
 
-theorem exists_density_of_bound (φ : N →ₗ[ℂ] ℂ) (p : 0 ≤ c) (h : ∀ x y, ‖φ (x * y)‖ ≤ c * (‖x‖₂ * ‖y‖₂)) : ∃ a, ‖a‖ ≤ c ∧ ∀ y, φ y = τ (a * y) := by
-  obtain ⟨F, e⟩ := exists_extend φ (c := c * ‖(1 : N)‖₂) fun y => by simpa [mul_assoc] using h 1 y
-  obtain ⟨a, -, n, k⟩ := exists_bounded_mem (B := ⊤) (v := (InnerProductSpace.toDual ℂ _).symm F) p (by simpa using denseRange_toL2 _)
-    fun x _ y _ => by rw [norm_inner_symm, InnerProductSpace.toDual_symm_apply, e]; exact h x y
-  exact ⟨star a, by simpa, fun y => by rw [← inner_toL2, k, InnerProductSpace.toDual_symm_apply, e]⟩
-
-theorem exists_density (φ : N →ₗ[ℂ] ℂ) (h : ∀ y, 0 ≤ y → 0 ≤ φ y) (k : ∀ y, 0 ≤ y → φ y ≤ τ (x * y)) : ∃ a, 0 ≤ a ∧ a ≤ x ∧ ∀ y, φ y = τ (a * y) := by
-  have b (y : N) : ‖φ (star y * y)‖ ≤ ‖x‖ * ‖y‖₂ ^ 2 := by
-    have := nrm_nonneg y
-    grw [CStarAlgebra.norm_le_norm_of_le_of_nonneg (k _ (star_mul_self_nonneg y)) (h _ (star_mul_self_nonneg y)), ← mul_assoc, norm_τ_mul_le,
-      nrm_mul_le, nrm_star, sq, mul_assoc]
-  obtain ⟨a, -, e⟩ := exists_density_of_bound φ (norm_nonneg x) fun y z => by
-    let f : N →ₚ[ℂ] ℂ := .mk₀ φ h
-    have : ‖φ (star (star y) * z)‖ ≤ √(φ (star (star y) * star y)).re * √(φ (star z * z)).re :=
-      norm_inner_le_norm (𝕜 := ℂ) (f.toPreGNS (star y)) (f.toPreGNS z)
-    grw [Complex.re_le_norm, Complex.re_le_norm, b, b] at this
-    simpa [mul_mul_mul_comm] using this
-  exact ⟨a, nonneg_of_τ fun y p => by rw [τ_comm, ← e]; exact h y p,
-    sub_nonneg.1 (nonneg_of_τ fun y p => by simpa [mul_sub, e, τ_comm y] using k y p), e⟩
-
 variable (B) [IsVonNeumannSubalgebra B]
 
 theorem exists_expect (x : N) : ∃ a ∈ B, ‖a‖ ≤ ‖x‖ ∧ ∀ z ∈ B, τ (z * a) = τ (z * x) := by
@@ -134,7 +108,6 @@ variable {B}
 theorem τ_mul_expect (m : z ∈ B) (x : N) : τ (z * expect B x) = τ (z * x) := ((exists_expectation B).choose_spec x).2.2 z m
 theorem τ_expect_mul (m : z ∈ B) (x : N) : τ (expect B x * z) = τ (x * z) := by rw [τ_comm, τ_mul_expect m, τ_comm]
 theorem tr_mul_expect (m : z ∈ B) (x : N) : tr (z * expect B x) = tr (z * x) := congrArg Complex.re (τ_mul_expect m x)
-theorem tr_expect_mul (m : z ∈ B) (x : N) : tr (expect B x * z) = tr (x * z) := congrArg Complex.re (τ_expect_mul m x)
 @[simp] theorem τ_expect (x : N) : τ (expect B x) = τ x := by simpa using τ_mul_expect (one_mem B) x
 @[simp] theorem tr_expect (x : N) : tr (expect B x) = tr x := by simp [tr_def]
 theorem expect_eq (m : y ∈ B) (h : ∀ z ∈ B, τ (z * x) = τ (z * y)) : expect B x = y := ext_mem (by simp) m fun z k => by rw [τ_mul_expect k, h z k]
@@ -142,14 +115,8 @@ theorem expect_of_mem (m : x ∈ B) : expect B x = x := expect_eq m fun _ _ => r
 @[simp] theorem expect_one : expect B 1 = 1 := expect_of_mem (one_mem B)
 @[simp] theorem expect_algebraMap (r : ℝ) : expect B (algebraMap ℝ N r) = algebraMap ℝ N r := by simp [Algebra.algebraMap_eq_smul_one]
 
-theorem expect_mul_left (m : y ∈ B) (x : N) : expect B (y * x) = y * expect B x :=
-  expect_eq (mul_mem m (by simp)) fun z k => by simp only [← mul_assoc, τ_mul_expect (mul_mem k m)]
-
 theorem expect_star (x : N) : expect B (star x) = star (expect B x) :=
   expect_eq (star_mem (by simp)) fun z k => star_injective (by simp [← τ_star, τ_expect_mul (star_mem k)])
-
-theorem expect_mul_right (m : y ∈ B) (x : N) : expect B (x * y) = expect B x * y :=
-  star_injective (by simp only [← expect_star, star_mul, expect_mul_left (star_mem m)])
 
 theorem expect_nonneg (p : 0 ≤ x) : 0 ≤ expect B x := by
   have s : IsSelfAdjoint (expect B x) := by rw [IsSelfAdjoint, ← expect_star, p.star_eq]
@@ -161,15 +128,6 @@ theorem expect_nonneg (p : 0 ≤ x) : 0 ≤ expect B x := by
   simpa [mul_sub] using this
 
 @[gcongr] theorem expect_mono (h : x ≤ y) : expect B x ≤ expect B y := by simpa using expect_nonneg (B := B) (sub_nonneg.2 h)
-
-theorem nrm_sub_expect (x : N) : ‖x - expect B x‖₂ ^ 2 = ‖x‖₂ ^ 2 - ‖expect B x‖₂ ^ 2 := by
-  simp [nrm_sq, mul_sub, sub_mul, ← tr_mul_expect (star_mem (expect_mem B x)) x, ← tr_expect_mul (expect_mem B x) (star x), expect_star]
-
-theorem nrm_expect_le (x : N) : ‖expect B x‖₂ ≤ ‖x‖₂ :=
-  (sq_le_sq₀ (by simp) (by simp)).1 (by linarith [nrm_sub_expect (B := B) x, sq_nonneg ‖x - expect B x‖₂])
-
-protected theorem Conv.expect {α : Type*} {l : Filter α} {a : α → N} (t : Conv l a x) : Conv l (fun i => expect B (a i)) (expect B x) :=
-  conv_iff.2 (squeeze_zero (by simp) (fun i => by rw [← map_sub]; exact nrm_expect_le _) (conv_iff.1 t))
 
 theorem expect_expect {B' : StarSubalgebra ℂ N} [IsVonNeumannSubalgebra B'] (l : B ≤ B') (x : N) : expect B (expect B' x) = expect B x :=
   expect_eq (by simp) fun z m => by rw [τ_mul_expect m, τ_mul_expect (l m)]

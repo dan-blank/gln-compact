@@ -17,8 +17,6 @@ theorem mat_ext {A B : ((ι → R) → R) → Matrix m n R} (h : ∀ a b, ∀ᶠ
 variable (A A' : ι → Matrix m n R) (B : ι → Matrix n p R)
 
 theorem mat_const (A : Matrix m n R) : ∀ᶠ L in limits R U, mat L (fun _ => A) = A := mat_ext fun _ _ => const ..
-theorem mat_add : ∀ᶠ L in limits R U, (mat L fun i => A i + A' i) = mat L A + mat L A' := mat_ext fun _ _ => add ..
-theorem mat_sub : ∀ᶠ L in limits R U, (mat L fun i => A i - A' i) = mat L A - mat L A' := mat_ext fun _ _ => sub ..
 theorem mat_mul : ∀ᶠ L in limits R U, (mat L fun i => A i * B i) = mat L A * mat L B :=
   mat_ext fun _ _ => by simp only [mat_apply, Matrix.mul_apply]; exact eq_of_eventually (.of_forall fun _ => rfl)
 
@@ -80,31 +78,6 @@ theorem rep_apply (x) : ∀ᶠ L in limits R U, rep U L ρ x = L (ρ · x) := by
   rw [eq] at h e
   rw [rep, dite_eq_left h]; exact (LinearMap.congr_fun h.choose_spec x).trans e
 
-theorem map_rep (A : Matrix m n E) : ∀ᶠ L in limits R U, A.map (rep U L ρ) = mat L fun i => A.map (ρ i) := mat_ext fun _ _ => rep_apply ..
-
-theorem tendsto_rep (A : Matrix m n E) : ∀ᶠ L in limits R U, Tendsto (fun i => mrank (A.map (ρ i))) U (𝓝 (mrank (A.map (rep U L ρ)))) := by
-  filter_upwards [map_rep U ρ A, tendsto_mrank U fun i => A.map (ρ i)] with L e h; rwa [e]
-
-theorem rep_const (σ : E →ₐ[k] R) : ∀ᶠ L in limits R U, rep U L (fun _ => σ) = σ :=
-  have b := Module.finBasis k E
-  (eventually_all.2 fun i => (rep_apply U (fun _ => σ) (b i)).and (const U (σ (b i)))).mono fun _ h =>
-    AlgHom.toLinearMap_injective (b.ext fun i => (h i).1.trans (h i).2)
-
 variable {U ρ}
-
-theorem rep_lies {S} (h : ∀ᶠ i in U, ∀ x, Lies S (ρ i x)) : ∀ᶠ L in limits R U, ∀ x, Lies S (rep U L ρ x) := by
-  have b := Module.finBasis k E
-  filter_upwards [eventually_all.2 fun i => (rep_apply U ρ (b i)).and (lies (h.mono fun _ h => h (b i)))] with L h x
-  rw [← b.sum_repr x, map_sum]
-  refine (lying R S).sum_mem fun i _ => ?_
-  rw [map_smul, (h i).1, Algebra.smul_def]; exact mul_mem (RamanujanBound.lies_algebraMap _) (h i).2
-
-theorem rep_commute {σ : ι → E' →ₐ[k] R} (h : ∀ᶠ i in U, ∀ x y, Commute (ρ i x) (σ i y)) :
-    ∀ᶠ L in limits R U, ∀ x y, Commute (rep U L ρ x) (rep U L σ y) := by
-  have b := Module.finBasis k E; have c := Module.finBasis k E'
-  filter_upwards [eventually_all.2 fun i => rep_apply U ρ (b i), eventually_all.2 fun j => rep_apply U σ (c j),
-    eventually_all.2 fun i => eventually_all.2 fun j => commute (h.mono fun _ h => h (b i) (c j))] with L u v h x y
-  rw [← b.sum_repr x, ← c.sum_repr y]; simp only [map_sum, map_smul, u, v]
-  exact .sum_left _ _ _ fun i _ => .sum_right _ _ _ fun j _ => ((h i j).smul_left _).smul_right _
 
 end GaussianCohomology.Limit

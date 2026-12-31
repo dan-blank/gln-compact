@@ -77,8 +77,6 @@ theorem cut_of_ge (l : Λ.N.pow ι ≤ X) : Λ.cut X = X ⊓ Λ.M.pow ι := sup_
 
 theorem cut_prod : Λ.cut (X.prod Y) = (Λ.cut X).prod (Λ.cut Y) := by simp only [cut, pow_sum, Lin.Sub.prod_inf, Lin.Sub.prod_sup]
 
-theorem cut_perm {g} (m : perm g Λ.M = Λ.M) (n : perm g Λ.N = Λ.N) : Λ.cut (perm g X) = perm g (Λ.cut X) := by simp [cut, m, n]
-
 theorem expr_le (f : Mat ι κ) (k : Mat ι μ) : expr Λ.N (Λ.cut X) f k ≤ Λ.M.pow κ :=
   sup_le (map_le_iff.2 (inf_le_left.trans ((Λ.cut_le X).trans (pow_le_comap ..)))) Λ.pow_le
 

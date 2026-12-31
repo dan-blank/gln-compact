@@ -29,10 +29,6 @@ def totalSides : Sides ι (ι × Fin 2) := fun p => piForm (fun i => width n (q 
 
 def betaSides : Sides ι (ι × Fin 2) := fun p => if ∀ i, p i then piForm (fun i => width n (q i)) fun i => beta n (q i) else 0
 
-theorem betaSides_two (q : Fin 2 → ℕ) [∀ i, NeZero (q i)] (φ) :
-    betaSides n q (fun _ => true) φ = beta n (q 0) fun a => beta n (q 1) fun b => φ (inc 0 a + inc 1 b) := by
-  simpa [betaSides] using piForm_two _ (fun i => beta_mem n (q i)) φ
-
 theorem sum_totalSides (p : ι → Bool) (φ) : ∑ b : ι → Bool, (∏ i, if b i then 1 else -1) * totalSides n q (fun i => b i && p i) φ = betaSides n q p φ := by
   simp only [totalSides, piForm_apply, mul_sum, ← mul_assoc, ← prod_mul_distrib]
   rw [sum_comm]
@@ -186,13 +182,6 @@ variable {n q} in
 abbrev step {W} {C D : LenCat ℚ} {Φ : TorsCat (parts fun i => γ (f i)) C ⥤ D} [Φ.Additive] (t : IsTower (totalSides n fun i => q (f i)) W Φ) :
     Splitting.Step n W (pi.push (κ := Fin 2) f) (pi.push g) f g := ⟨pi.splitting (fun i => (γ i).parts) h.1, Φ, t⟩
 
-theorem after_le : ∀ V, ∃ W : ℕ, ∀ {Y : ι → Scheme n} (γ : ∀ i, (Y i).Cut (q i)) (x : Stage) {C} [x.Has C] (N : TorsCat (parts γ) C),
-    Nets.size _ V (after γ h x N) ≤ W * (prod Y).size W N.obj ∧ Nets.defect _ V (after γ h x N) ≤ W * (prod Y).defect W N.obj := fun V => by
-  obtain ⟨a, s⟩ := Splitting.Step.exists_size n (exists_tower n fun i => q (f i)).choose (pi.push (κ := Fin 2) f) (pi.push g) f g V
-  obtain ⟨b, d⟩ := Splitting.Step.exists_defect n (exists_tower n fun i => q (f i)).choose (pi.push (κ := Fin 2) f) (pi.push g) f g V
-  exact ⟨a + b, fun γ x C _ N => ⟨(s (step γ h (isTower _ x C)) N).trans (size_le le_self_add _), .trans
-    (le_add_of_nonneg_right (sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (defect_nonneg ..))) ((d (step γ h (isTower _ x C)) N).trans (defect_le le_add_self _))⟩⟩
-
 theorem fubini : ∃ W : ℕ, ∀ {Y : ι → Scheme n} (γ : ∀ i, (Y i).Cut (q i)) {C : LenCat ℚ} (N : TorsCat (parts γ) C), ∀ δ > 0, ∀ᶠ x in Stage.late,
     |total (fun i => γ (g i)) (after γ h x N).ranks - total γ N.obj.ranks| ≤ W * (prod Y).defect W N.obj + δ := by
   obtain ⟨V, o, l⟩ := ((piSides_le (fun i => width n (q (g i))) fun i p => standard n (q (g i)) + if p then beta n (q (g i)) else 0).and
@@ -209,16 +198,6 @@ theorem fubini : ∃ W : ℕ, ∀ {Y : ι → Scheme n} (γ : ∀ i, (Y i).Cut (
   · rw [extend_eq (N.2.map (x.emb C))]
     exact le_of_eq_of_le (congrArg (|total (fun i => γ (g i)) · - _|)
       (Mod.ranks_congr ((Mod.mapFunctor _ (tower' (fun i => γ (f i)) x)).mapIso ((s x).s.curryIso N (x.emb C)))).symm)
-
-theorem total_reindex (h : Bijective f) : ∃ W : ℕ, ∀ {Y : ι → Scheme n} (γ : ∀ i, (Y i).Cut (q i)) {C : LenCat ℚ} {N : (prod Y).Mod C}, Tors (parts γ) N →
-    |total (fun i => γ (f i)) (((pi.hom (fun i => (Y i).nets) h.1).res 0).obj N).ranks - total γ N.ranks| ≤ W * (prod Y).defect W N := by
-  obtain ⟨V, c⟩ := Functional.comap ι₁ (ι₁ × Fin 2) n (totalBound n fun i => q (f i)) ι (ι × Fin 2) n 1 (pi.push f)
-  refine (Functional.unique.{0} ι (ι × Fin 2) n (V + totalBound n q)).imp fun W u Y γ C N t => ?_
-  obtain ⟨G, -, e⟩ := c (total fun i => γ (f i)) (S' := parts γ) (pi.hom (fun i => (Y i).nets) h.1) f fun _ => pi.hom_keeps (fun i => (Y i).nets) h.1 _
-  refine le_of_eq_of_le (congrArg (|· - _|) (e N.ranks).symm) (u ⟨G, G.smul, fun C =>
-    (congrArg (Valid _ · _ _) (funext fun p => LinearMap.ext fun φ => ?_)).mpr ((G.valid' C).mono le_self_add)⟩ ((total γ).mono le_add_self) t)
-  refine (piForm_split (f := f) (g := Empty.elim) _ _ φ ⟨h.1.sumElim nofun nofun, .of_comp (g := Sum.inl) h.2⟩).trans ?_
-  simp only [piForm_empty, map_zero, zero_add]; rfl
 
 theorem total_empty [IsEmpty ι] {C : LenCat ℚ} (N : (prod Y).Mod C) : total γ N.ranks = len (N.obj 0) := by
   simpa [totalSides, piForm_empty, defect, sub_eq_zero] using (total γ).valid.side (N := N) (p := isEmptyElim) isEmptyElim isEmptyElim

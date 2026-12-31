@@ -28,8 +28,6 @@ theorem turn_plain (t : IsTurn k) : Plain k :=
 theorem turn_modulus (t : IsTurn k) : modulus k = 1 := by
   obtain ⟨δ, g, rfl⟩ := mem_Gt.1 (mem_tilde_iff_nrd.2 (t.norm.imp fun _ => And.left)); simp
 
-theorem turn_mem (t : IsTurn k) : Full.toAddr k ∈ ExtendedGroup := mem_tilde_iff_nrd.2 (t.norm.imp fun _ e => by simp [Full.toAddr, e.1])
-
 open Classical in
 def address (k : (Full D)ˣ) : Gd := if h : Full.toAddr k ∈ ExtendedGroup then Gd.mk ⟨_, h⟩ else 1
 

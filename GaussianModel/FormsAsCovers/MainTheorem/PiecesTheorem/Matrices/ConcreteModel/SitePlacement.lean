@@ -184,14 +184,4 @@ def rows (a : Deg H) (c : Grand.Limit.IsConvex a.1) : N.Row L (a + T.deg 1) ⌈T
   have g := h.generates (a := a + T.deg 1) (v := 1) tidy big L one_pos one_pos (by rwa [add_sub_cancel_right])
   (N.nonempty_row g (g.nonempty_ceil (c.add (T.isConvex zero_le_one)) _).some).some
 
-theorem isThick_rows : (inner (N.rows tidy big L h)).IsThick := by
-  have one := T.isConvex zero_le_one
-  refine isThick _ (r := fun a => T.rank E (a + T.deg 1)) (fun a c => (N.rows tidy big L h a c).generates.rk_eq (c.add one) _) (fun _ => rfl) (fun e c ε p => ?_)
-    fun e c _ => eventually_onto tidy L (sub_add_cancel e _ ▸ c.add one)
-  have k (n : ℕ) := eventually_close (e := e + T.deg 1 + n • T.deg 1) tidy ((c.add one).add (map_nsmul T.deg n 1 ▸ T.isConvex (nsmul_nonneg zero_le_one n))) (half_pos p)
-  filter_upwards [(Set.finite_Iic 2).eventually_all.2 fun n _ => k n] with θ k a b side eq _
-  replace k (n l) := abs_le.1 (k n l (a + T.deg 1 + n • T.deg 1) (b + T.deg 1 + n • T.deg 1) (side.imp (congrArg (· + _ + _)) (congrArg (· + _ + _))) (by rw [eq]; abel)).1
-  have := k 0 (by simp); have := k 1 (by simp); have := k 2 (by simp)
-  unfold NearSectionPair.rank; rw [abs_le]; constructor <;> linarith
-
 end FormsAsCovers.Summit.Prime.Yoneda.Sites

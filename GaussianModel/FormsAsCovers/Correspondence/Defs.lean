@@ -17,8 +17,4 @@ structure Belongs (Θ : Integers.Theta L) {Z : Flow} (Fr : DegOne F → Z) : Pro
 
 def Uncorrelated (Θ : Integers.Theta L) (b : Place F → ℝ) : Prop := ∀ ⦃Z : Flow⦄ ⦃Fr : DegOne F → Z⦄, Belongs Θ Fr → Spreads Fr b 0
 
-def NearlyConstant (Θ : Integers.Theta L) (b : Place F → ℝ) : Prop := ∀ R, ∃ (Z : Flow) (Fr : DegOne F → Z) (φ : Z → ℝ) (𝒰 : Filter ℝ),
-  Belongs Θ Fr ∧ Continuous φ ∧ HasCompactSupport φ ∧ 0 ≤ φ ∧ ∫ z, φ z = 1 ∧ 𝒰.NeBot ∧ 𝒰 ≤ atTop ∧
-    ∀ σ, |Z.pos σ| ≤ R → ∃ c, ∀ᶠ x in 𝒰, mean Fr (fun v => (b v - c) ^ 2) (Z.shift (Z.real x) (Z.shift σ φ)) ≤ 1 / 4
-
 end FormsAsCovers.Close

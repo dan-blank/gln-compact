@@ -69,14 +69,6 @@ variable (𝒱)
 
 def twist (g : I → C.G) : SitedFieldEmbedding (C.Seqs 𝒱) (C.Seqs 𝒱) := .uprod 𝒱 fun y => C.galExt.action (g y)
 
-theorem twist_mul (g h : I → C.G) : C.twist 𝒱 (g * h) = (C.twist 𝒱 h).comp (C.twist 𝒱 g) :=
-  SitedFieldEmbedding.ext_ultralimit fun _ _ _ _ => by simp [twist, Action.mul_apply]
-
-variable {𝒱} in
-theorem exists_dist (X Y : (C.Seqs 𝒱).Sub ι) : ∃ D : I → C(C.G, ℝ), ∀ g, Tendsto (fun y => D y (g y)) 𝒱 (𝓝 (dist (C.twist 𝒱 g X) Y)) := by
-  obtain ⟨⟨X, _, rfl⟩, Y, _, rfl⟩ := And.intro (exists_ultralimit_eq X) (exists_ultralimit_eq Y)
-  exact ⟨fun y => ⟨_, (C.galExt.action.continuous (X y)).dist (continuous_const (y := Y y))⟩, fun g => by rw [twist, SitedFieldEmbedding.uprod_ultralimit]; exact tendsto_dist_ultralimit ..⟩
-
 variable {𝒴 : I → Ultrafilter J} {σ : I × J → LogLeg} (big : ∀ y, Tendsto (σ ⟨y, ·⟩) (𝒴 y) remote)
 
 def iteratedEvalEmbedding : SitedFieldEmbedding (C.Seqs 𝒱) (FieldUltrapower (uiter 𝒱 𝒴) L) := (FieldUltraproduct.flatten 𝒱 𝒴 fun _ _ => L).comp (.uprod 𝒱 fun y => (C.eval (big y) 1).toSitedFieldEmbedding)
@@ -93,9 +85,5 @@ theorem IsSeq.iteratedEvalEmbedding_seq (h : C.IsSeq a) : C.iteratedEvalEmbeddin
   have := h.hasLim_germ; have := h.hasLim Prod.fst σ fun _ => 1
   simp only [Closure.iteratedEvalEmbedding, seq, SitedFieldEmbedding.comp_apply, SitedFieldEmbedding.uprod_ultralimit, PartialFieldEmb.toFEmb_apply, SubField.incl_toLin (h.isFunction _).mem, C.eval_germ _ _ (h.isFunction _)]
   exact FieldUltraproduct.flatten_ultralimit (M := fun _ _ => L) fun y z => a y (σ (y, z)) 1
-
-theorem germ_value_mem_field_ultrapower (X : (C.Seqs 𝒱).Sub ι) : C.field.upow _ (C.iteratedEvalEmbedding 𝒱 big X) :=
-  let ⟨_, h, m, e⟩ := C.exists_seq X
-  ⟨_, h.hasLim Prod.fst σ fun _ => 1, fun _ => m .., e ▸ (h.iteratedEvalEmbedding_seq big).symm⟩
 
 end RankTwoForms.Arithmetic.Closure

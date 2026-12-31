@@ -130,7 +130,6 @@ abbrev cox (c : S.Countable) : Cox n where
       Subtype.ext (.trans (by simpa using ((Germ.coe_eq.2 s).trans (map_sum (Germ.coeRingHom Y.large) b .univ)).symm) e)
     exact sum_mem fun i _ => Submodule.mem_iSup_of_mem i (m i)
 
-def coxInclusionHom (c : S.Countable) (d : T.Countable) (l : S ⊆ T) : (Y.cox d).Hom (Y.cox c) := ⟨Subring.inclusion (Y.germs_anti l), (Y.sec_anti l ·)⟩
 end Fibre
 
 end SteinbergForms.Filling

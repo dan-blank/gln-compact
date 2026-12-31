@@ -69,8 +69,6 @@ theorem comp_flagOf {φ} (s : Score φ) : (flagOf u f).comp φ s = flagOf u fun 
 
 theorem smul_flagOf {c : ℝ} (p : 0 ≤ c) : c • flagOf u f = flagOf u fun t => c * f t := by rw [smul_eq _ p, comp_flagOf u h]
 
-theorem shift_flagOf (c : ℝ) : (flagOf u f).shift c = flagOf u fun t => f t + c := comp_flagOf u h _
-
 include k
 
 theorem joint_flagOf : joint (flagOf u f) (flagOf u g) = u.law.map fun t => (f t, g t) := joint_eq_map _ _ (h.1.prodMk k.1) fun s t => by
@@ -81,19 +79,12 @@ theorem integral_joint_flagOf (F : ℝ × ℝ → ℝ) (m : Measurable F := by f
     ∫ p, F p ∂joint (flagOf u f) (flagOf u g) = ∫ t, F (f t, g t) ∂u.law := by
   rw [joint_flagOf u h k, integral_map (h.1.prodMk k.1).aemeasurable m.aestronglyMeasurable]
 
-theorem pair_flagOf : pair (flagOf u f) (flagOf u g) = ∫ t, f t * g t ∂u.law := integral_joint_flagOf u h k _
-
-theorem dist_flagOf : dist (flagOf u f) (flagOf u g) = ∫ t, |f t - g t| ∂u.law := integral_joint_flagOf u h k fun p => |p.1 - p.2|
-
 theorem d2_flagOf : d2 (flagOf u f) (flagOf u g) = √(∫ t, (f t - g t) ^ 2 ∂u.law) := by rw [d2, integral_joint_flagOf u h k _]
 
 theorem flagOf_le_iff : flagOf u f ≤ flagOf u g ↔ ∀ᵐ t ∂u.law, f t ≤ g t := by
   rw [le_iff_ae, joint_flagOf u h k, ae_map_iff (h.1.prodMk k.1).aemeasurable (measurableSet_le measurable_fst measurable_snd)]
 
 theorem flagOf_mono (l : ∀ t, f t ≤ g t) : flagOf u f ≤ flagOf u g := (flagOf_le_iff u h k).2 (.of_forall l)
-
-theorem flagOf_eq_iff : flagOf u f = flagOf u g ↔ f =ᵐ[u.law] g := by
-  simp only [le_antisymm_iff, flagOf_le_iff u h k, flagOf_le_iff u k h, Filter.EventuallyEq, Filter.eventually_and]
 
 theorem flagOf_add [Complete L] : flagOf u f + flagOf u g = flagOf u fun t => f t + g t := by
   refine add_eq (fun a b => ?_) ?_

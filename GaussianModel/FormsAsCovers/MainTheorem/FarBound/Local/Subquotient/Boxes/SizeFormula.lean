@@ -116,10 +116,4 @@ theorem exists_mem_base_cone_of_core_le {w : Fibres.FactorWithLines C.pr C.total
   obtain ⟨x, x0, l⟩ := all (.inl j)
   exact ⟨_, mul_pos ν0 x0, isConvex_congr (isConvex_add₂ (R.map.base.convex big) (isConvex_smul (R.map.base.convex l) ν)) (by dsimp only [D, Sum.elim_inl]; module)⟩
 
-theorem σ_eq [C.HasGrids] {K : Kernels C small} (B : Bases A K) : ((∀ a, B.shortWing.σ ∘ K.shortWing.along.fst = (C.shortWing a).σ) ∧ ∀ a, B.singleFactorScalars.σ ∘ K.doubleLineProduct.along.fst = (C.oneFactorWithLines a).σ) ∧
-    (∀ a, B.shortWings.σ ∘ K.shortWings.along.fst = (C.shortWings a).σ) ∧ ∀ a, B.wings.σ ∘ K.wings.along.fst = (C.wings a).σ := ⟨⟨fun _ => rfl, fun _ => rfl⟩, fun _ => rfl, fun _ => rfl⟩
-
-theorem size_eq {σ} (e : S.σ ∘ R.along.fst = σ) (p) : R.size p = (C.T.tameBase C.target.square.full).size (σ p) + ∑ i, |R.along.υ i p| :=
-  e ▸ (S.size p).trans (congrArg (· + _) (congrFun (Counted.Base.descends_size (B := C.chained)).pull_eq _))
-
 end FormsAsCovers.Summit.Far.Seeded.Stands

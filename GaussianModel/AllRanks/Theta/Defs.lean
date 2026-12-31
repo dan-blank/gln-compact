@@ -40,16 +40,6 @@ theorem eventually_near (p : 0 < ε) : ∃ n, ∀ i ≥ n, ∀ j ≥ n, H.Size (
   have ⟨n, k⟩ := eventually_atTop_prod_self'.1 (h.cauchy _ (half_pos p))
   ⟨n, fun i a j b => add_halves ε ▸ size_mul_inv (k i a n le_rfl) (k j b n le_rfl)⟩
 
-theorem eventually_about (k : H.HasShifts) (l : s < t) : ∃ c m, H.Le c m ∧ ∀ ε > 0, ∀ᶠ j in atTop, ∀ᶠ y in H.filter, ∃ (τ : v.Hom v (.refl G)) (F : Auto Ω),
-    F.1.graph = τ.emb (Θ j).1.graph ∧ HasDiv v y σ F.1.graph ε ε ∧ H.Size F.1.graph (c y * t) (c y * ε) := by
-  obtain ⟨c, m, le, k⟩ := k
-  refine ⟨c, m, le, fun ε p => ?_⟩
-  filter_upwards [h.divisor ε p, h.eventually_size l p] with j d z
-  filter_upwards [k, H.rational] with y ⟨τ, k⟩ r
-  refine ⟨τ, Auto.map τ.emb.toPHom (Θ j), ?_⟩
-  rw [Auto.graph_map _ d.1]
-  exact ⟨rfl, d.2.hom_refl ⟨r, fun A a => ((@k _ _ A).2.1 a).trans ((@k _ _ _).1 (v.const_val v.rational_base a)).symm⟩ d.1, (@k _ _ _).2.2 z⟩
-
 end IsTheta
 end General
 end Grand

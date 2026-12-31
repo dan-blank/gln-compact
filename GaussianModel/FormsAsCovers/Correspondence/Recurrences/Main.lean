@@ -45,17 +45,6 @@ theorem exists_weights : ∃ w : Weights, ∀ f, R.Holds Fr f → w.Recovers f :
     rw [Fin.val_rev, Nat.cast_sub j.2]; push_cast; ring
   · simp
 
-theorem exists_lift (π : Z.Hom Y) (lie : Y.Lie) {ε : ℝ} (pos : 0 < ε) : ∀ᶠ y in 𝓝 1, ∃ η, π η = y ∧
-    ∀ f σ, R.Holds Fr f → (∀ z, |Z.pos z - Z.pos σ| ≤ 1 → |f z| ≤ 1) → |f (η * σ) - f σ| ≤ ε := by
-  filter_upwards [eventually_small R c π lie (half_pos pos), (Y.continuous_pos.tendsto' 1 0 Y.pos_one).eventually (eventually_real R c (half_pos pos))]
-    with y ⟨η, s, e⟩ r
-  refine ⟨Z.real (Y.pos y) * η, by simp [e], fun f σ h b => ?_⟩
-  have x := r _ (right_mem (holds_iff.1 h) (η * σ)) fun t l => by simpa using b _ (by simpa [s.1])
-  have y := s.2 _ (right_mem (holds_iff.1 h) σ) 1 fun g p => by simpa using b _ (by simp [p])
-  have := norm_add_le_of_le x y
-  simp only [one_mul, mul_one, sub_add_sub_cancel, add_halves, ← mul_assoc] at this
-  exact_mod_cast this
-
 theorem exists_profile (lie : Z.Lie) {U : Set Z} (n : U ∈ 𝓝 1) : ∃ φ : Z → ℝ, (∃ K, LipschitzWith K φ) ∧ HasCompactSupport φ ∧ tsupport φ ⊆ U ∧
     ∫ z, φ z = 1 ∧ ∀ f σ, R.Holds Fr f → ∫ z, Z.shift σ φ z * f z = f σ := by
   have := R.finiteDimensional_solutions c lie
@@ -92,23 +81,4 @@ theorem exists_density (lie : Z.Lie) {t : (Z → ℝ) → ℝ} (m : IsMeasure t)
     mem_span_of_iInf_ker_le_ker fun ψ z => have : B ψ = 0 := b.ext ((Submodule.mem_iInf _).1 z); m.eq_zero ψ.2 fun _ k => congr($this ⟨_, holds k⟩)
   exact ⟨g, g.2, fun ψ k => congr($e.symm ⟨ψ, k⟩)⟩
 
-theorem exists_continuous (lie : Z.Lie) {f : Z → ℝ} (i : LocallyIntegrable f)
-    (h : ∀ᶠ v in cofinite, {θ | IsConj (Fr v) θ} ⊆ closure {θ | ∀ᵐ σ, ((R.h v).sum fun j c => c * f (θ ^ j * σ)) = 0}) :
-    ∃ g, R.Holds Fr g ∧ f =ᵐ[volume] g := by
-  have m : IsMeasure fun ψ => ∫ z, ψ z * f z := ⟨fun φ a ψ b => by simp [add_mul, integral_add (lipschitzCompactSupport.integrable a i) (lipschitzCompactSupport.integrable b i)],
-    by simp [mul_assoc, integral_const_mul], fun K k => ⟨∫ z in K, ‖f z‖, fun ψ _ s b => by
-      rw [← setIntegral_eq_integral_of_forall_compl_eq_zero (s := K) fun z n => by simp [image_eq_zero_of_notMem_tsupport (mt (@s z) n)]]
-      exact norm_integral_le_of_norm_le (f := fun z => ψ z * f z) (i.integrableOn_isCompact k).norm
-        (.of_forall fun z => (norm_mul ..).trans_le (mul_le_of_le_one_left (norm_nonneg _) (b z)))⟩⟩
-  obtain ⟨g, k, e⟩ := R.exists_density c lie m <| h.mono fun v s => s.trans <| closure_mono fun θ z ψ m => by
-    have e (x : Z) : ∫ z, ψ (x⁻¹ * z) * f z = ∫ z, ψ z * f (x * z) := by rw [← integral_mul_left_eq_self _ x]; simp
-    have j (x : Z) : Integrable fun z => ψ z * f (x * z) := by simpa using (lipschitzCompactSupport.integrable (lipschitzCompactSupport.left m x⁻¹) i).comp_mul_left x
-    simp only [e, Polynomial.sum, ← integral_complex_ofReal, ← integral_const_mul]
-    rw [← integral_finsetSum]
-    · refine integral_eq_zero_of_ae (Eventually.mono z fun σ (e : ∑ _ ∈ _, _ = _) => ?_)
-      simp only [Complex.ofReal_mul, mul_left_comm _ (ψ σ : ℂ), ← Finset.mul_sum]
-      exact mul_eq_zero_of_right _ e
-    · exact fun _ _ => (j _).ofReal.const_mul _
-  refine ⟨g, k, (lipschitzCompactSupport.ae_eq_zero (i.sub k.1.locallyIntegrable) fun φ m => ?_).mono fun _ => sub_eq_zero.1⟩
-  simp [mul_sub, integral_sub (lipschitzCompactSupport.integrable m i) (lipschitzCompactSupport.integrable m k.1.locallyIntegrable), e φ m]
 end FormsAsCovers.Close.Recurrence

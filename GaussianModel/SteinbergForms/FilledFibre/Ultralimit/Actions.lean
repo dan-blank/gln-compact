@@ -136,10 +136,6 @@ protected theorem add (h : Z.Acts P a D E u v) (k : Z.Acts P b D E u v') : Z.Act
   let ⟨_, n, _, m, w, t, h⟩ := h.both k
   ⟨_, inter_mem n m, w, t, fun x m => by have := (h x m).1.add (h x m).2; simp only [← add_mul] at this; exact this⟩
 
-theorem add_right (h : Z.Acts P a D E u v) (k : Z.Acts P a D E u' v') : Z.Acts P a D E (u + u') (v + v') :=
-  let ⟨_, n, _, m, w, t, h⟩ := h.both k
-  ⟨_, inter_mem n m, w, t, fun x m => by simpa only [add_mul, mul_add] using (h x m).1.add (h x m).2⟩
-
 protected theorem mul (h : Z.Acts P a E F v v') (k : Z.Acts P b D E u v) (l : ∀ x ∈ P, Limited 𝒰 fun i => a i (x i))
     (o : ∀ i x, (a i x).On Z.sitesᶜ) : Z.Acts P (a * b) D F u v' := by
   obtain ⟨_, n, _, m, w, t, h⟩ := k.both h

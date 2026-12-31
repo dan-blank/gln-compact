@@ -25,8 +25,6 @@ theorem IsShort.shift (s : IsShort ψ) (u : Z) : IsShort (Z.shift u ψ) := s.eli
 namespace Curve
 variable (C : Curve D Z)
 
-theorem one_class [C.OneClass] : ∀ p ∈ C.good, ∃ g, ∀ᵐ v ∂placesOver D p, IsConj g (C.frob (p, v)) := OneClass.out
-
 theorem K_zero (p : 0 < w) : C.K w 0 = ⊤ := eq_of_le_of_rk_le le_top (by simp [C.rk_K .zero (by simpa using p)])
 
 theorem K_anti (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (m : mass ψ < w) (l : φ ≤ ψ) : C.K w ψ ≤ C.K w φ := by
@@ -40,18 +38,6 @@ theorem K_inf (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (m : mass (φ ⊔ �
   rw [← C.K_sup o o' m, C.rk_K (o.sup o') m, C.rk_K o a, C.rk_K o' b] at this
   rw [C.rk_K (o.inf o') (M (o.inf o') inf_le_sup)]
   linear_combination -this - Rules.mass_sup_add_inf o.profile o'.profile / w
-
-theorem isOpenProfile_sup {β : Type*} {s : Finset β} {ψ : β → Z → ℝ} (o : ∀ i ∈ s, IsOpenProfile (ψ i)) (n : s.Nonempty) :
-    IsOpenProfile (s.sup' n ψ) := Finset.sup'_induction n ψ (fun _ a _ b => a.sup b) o
-
-theorem K_sup' {β : Type*} {s : Finset β} {ψ : β → Z → ℝ} (o : ∀ i ∈ s, IsOpenProfile (ψ i)) (n : s.Nonempty) (m : mass (s.sup' n ψ) < w) :
-    C.K w (s.sup' n ψ) = s.inf fun i => C.K w (ψ i) := by
-  induction n using Finset.Nonempty.cons_induction with
-  | singleton => simp
-  | cons i s _ n ih =>
-    rw [Finset.forall_mem_cons] at o; rw [Finset.sup'_cons n] at m ⊢
-    have k := isOpenProfile_sup o.2 n
-    rw [C.K_sup o.1 k m, ih o.2 ((mass_mono k.profile (o.1.sup k).profile le_sup_right).trans_lt m), Finset.inf_cons]
 
 theorem dist_K_of_le (o : IsOpenProfile φ) (o' : IsOpenProfile ψ) (m : mass ψ < w) (l : φ ≤ ψ) :
     dist (C.K w ψ) (C.K w φ) = (mass ψ - mass φ) / w := by
@@ -164,12 +150,6 @@ theorem crossing_shift {p} (good : p ∈ C.good) : ∀ᵐ v ∂placesOver D p, �
       · simp at q
   · simp only [Flow.shift, γ, thick_apply o']; split_ifs with q
     exacts [le_add_of_nonneg_right (div_nonneg (by positivity) (Z.exp_pos _).le), not_lt.1 q]
-
-theorem crossing_pow {p} (good : p ∈ C.good) : ∀ᵐ v ∂placesOver D p, ∀ (k w : ℕ) (ψ α : Z → ℝ), IsOpenProfile ψ → IsOpenProfile α → IsShort α → mass ψ < w →
-    ∀ h > 0, (∀ z, 0 < α (z * C.frob (p, v) ^ k) → α (z * C.frob (p, v) ^ k) + 2 * h / Z.exp z ≤ ψ z) →
-      ReductionLE v (h * Real.log p * D.ord p v) (C.K w ψ) (C.K w α) :=
-  (C.crossing_shift good).mono fun v H k w ψ α o o' s m h pos l => by
-    simpa [Flow.shift_shift] using H k w ψ _ o (o'.shift (C.frob (p, v) ^ k)⁻¹) (s.shift _) m h pos (by simpa [Flow.shift] using l)
 
 end Curve
 end GaussianFoundations.Motives

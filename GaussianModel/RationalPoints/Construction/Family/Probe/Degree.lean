@@ -26,8 +26,6 @@ theorem Fam.exists_on (Y : (Fam X L).Sub ι) : ∃ S : Set Site, S.Countable ∧
 
 variable [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [c.C.toClass.HasScalars k] [c.Spectral] {F : Axis c}
 
-def _root_.GaussianFoundations.Points.Axis.famΓ (F : Axis c) (Y : (Fam X L).Sub ι) : (Fam X L).Sub ι := of fun p => F.Γ (Y.fibre p)
-
 namespace Vars
 variable (V : Vars c) (x : Axis c → c.spectrum.N)
 
@@ -49,18 +47,12 @@ theorem famFin_bot : V.FamFin x (⊥ : (Fam X L).Sub ι) := famFin_iff.2 ⟨Clas
 theorem FamFin.inf (h : V.FamFin x Y) (h' : V.FamFin x Y') : V.FamFin x (Y ⊓ Y') := famFin_iff.2 ⟨Class.inf _ h.fin h'.fin, inf_le_left.trans h.le⟩
 theorem FamFin.sup (h : V.FamFin x Y) (h' : V.FamFin x Y') : V.FamFin x (Y ⊔ Y') := famFin_iff.2 ⟨Class.sup _ h.fin h'.fin, sup_le h.le h'.le⟩
 
-theorem FamFin.eventually_isFiniteDegreeSubquotient (h' : V.FamFin x Y') (h : V.FamFin x Y) (l : Y' ≤ Y) : ∀ᶠ p in general X, V.IsFiniteDegreeSubquotient x (Y'.fibre p) (Y.fibre p) := by
-  filter_upwards [h', h, le_iff.1 l] with p h' h l using ⟨h'.1, h.1, l, h.2⟩
-
 theorem FamFin.pull {φ : X' → X} (s m) (h : V.FamFin x Y) : V.FamFin x (pull φ s m Y) := by
   filter_upwards [(m.general s).eventually h, fibre_pull Y s m] with p h e using e ▸ h
 
 @[simp] theorem famDeg_const (N : L.Sub ι) : V.famDeg x (const X N) = V.deg x N := common_eq ((fibre_const X N).mono fun _ e => by rw [e])
 
 variable [c.spectrum.Growth]
-
-theorem _root_.GaussianFoundations.Points.Axis.fibre_famΓ (o : F.Off.fam X Y) (b : (Bdl : Class L).fam X Y) :
-    ∀ᶠ p in general X, (F.famΓ Y).fibre p = F.Γ (Y.fibre p) := fibre_of ((isFamily Y).Γ o b)
 
 private theorem family_ev (h : (V.Fin x).fam X Y) : IsFamily fun p => V.ev (V.lift x) (Y.fibre p) :=
   (isFamily Y).pemb (Eventually.mono h fun _ h => moving_of_subsheaf h.1) _
@@ -112,24 +104,12 @@ theorem famDeg_super (h : (V.Fin x).fam X Y) (h' : (V.Fin x).fam X Y') :
     fibre_inf Y Y'] with p h h' a b c d e f
   rw [← a, ← b, ← c, ← d, e, f]; exact deg_super h h'
 
-theorem famDeg_prod {Y' : (Fam X L).Sub κ} (h : (V.Fin x).fam X Y) (h' : (V.Fin x).fam X Y') :
-    V.famDeg x (Y.prod Y') = V.famDeg x Y + V.famDeg x Y' := common_eq <| by
-  filter_upwards [h, h', deg_general h, deg_general h', fibre_prod Y Y'] with p h h' a b e; rw [e, deg_prod h h', a, b]
-
-theorem famDeg_pi {κ : Type} [Fintype κ] {Y : κ → (Fam X L).Sub ι} (h : ∀ j, (V.Fin x).fam X (Y j)) :
-    V.famDeg x (pi Y) = ∑ j, V.famDeg x (Y j) := common_eq <| by
-  filter_upwards [eventually_all.2 h, eventually_all.2 fun j => deg_general (h j), fibre_pi Y] with p h a e; simp only [e, deg_pi h, a]
-
 theorem famDeg_kfibre {Y' : (Fam X L).Sub κ} (f : Matrix κ ι k) (h : (V.Fin x).fam X Y) (h' : (V.Fin x).fam X Y') :
     V.famDeg x Y + V.famDeg x Y' ≤ V.famDeg x (Y ⊓ Y'.scalarComap f) + V.famDeg x (Y.scalarMap₂ f ⊔ Y') := eventually_const (f := general X).1 <| by
   filter_upwards [h, h', deg_general h, deg_general h', deg_general (Class.inf _ h (Class.kcomap _ (f := f) h')),
     deg_general (Class.sup _ (Class.kmap _ (f := f) h) h'), fibre_sup (Y.scalarMap₂ f) Y', fibre_inf Y (Y'.scalarComap f), eventually_fibre_scalarMap_eq Y f,
     fibre_kcomap Y' f] with p h h' a b c d e₁ e₂ e₃ e₄
   rw [← a, ← b, ← c, ← d, e₁, e₂, e₃, e₄]; simpa using deg_fibre (V.Coef.hasMap_ofMatrix f) h h'
-
-theorem famDeg_eq_mul {V' : Vars c} {v} {Y' : (Fam X L).Sub κ} {r : ℝ} (h : (V.Fin x).fam X Y)
-    (e : ∀ᶠ p in general X, V'.deg v (Y'.fibre p) = r * V.deg x (Y.fibre p)) : V'.famDeg v Y' = r * V.famDeg x Y := common_eq <| by
-  filter_upwards [e, deg_general h] with p e d; rw [e, d]
 
 theorem le_famDeg_iff {t : ℝ} : (V.Fin x).fam X Y ∧ t ≤ V.famDeg x Y ↔ ∀ᶠ p in general X, V.Fin x (Y.fibre p) ∧ t ≤ V.deg x (Y.fibre p) := by
   rw [eventually_and]

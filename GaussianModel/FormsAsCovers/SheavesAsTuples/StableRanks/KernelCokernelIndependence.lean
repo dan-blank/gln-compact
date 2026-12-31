@@ -132,11 +132,5 @@ theorem rank_col_and_row : let r := (M.rank j P f * rk P' + rk P * M'.rank j P' 
     rw [norm_row u' (fun _ _ => by simpa only [compl_compl, OpHom.lies_iff] using lE ..) lx lx', half] at p
     have q := q _ (row_bounds c d); simp only [Real.dist_eq, abs_le] at p q ⊢; constructor <;> linarith
 
-theorem rank_col : N.rank j (P ⊓ P') (E false false * f + E true false * f') =
-    (M.rank j P f * rk P' + rk P * M'.rank j P' f' - M.rank j P f * M'.rank j P' f') / 2 := (h.rank_col_and_row h' e s s' m m' l l' u one o a a').1
-
-theorem rank_row : N.rank j (P ⊓ P') (E false false * f + E false true * f') =
-    (M.rank j P f * rk P' + rk P * M'.rank j P' f' - M.rank j P f * M'.rank j P' f') / 2 := (h.rank_col_and_row h' e s s' m m' l l' u one o a a').2
-
 end Mod.IsSub
 end FormsAsCovers.Tuples

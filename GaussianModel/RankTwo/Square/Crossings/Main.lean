@@ -90,6 +90,4 @@ instance crossings : Q.Crossings := by
 
 theorem onOrbit {p v} : 0 < Q.unit (p, v) → Q.OnOrbit p v (Q.unit (p, v)) := (Q.exists_unit p).choose_spec.2.2.2 v
 
-theorem ae_unit (p : RayPrime) : ∀ᵐ v, Q.unit (p, v) = log p * Q.orbitOrd p v := (Q.exists_unit p).choose_spec.2.2.1.symm
-
 end RankTwoForms.Square

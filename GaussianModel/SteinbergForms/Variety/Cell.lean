@@ -34,14 +34,7 @@ theorem app_scale (t : Width) (ψ : Cell G) : τ.app (t • ψ) = t • τ.app �
 
 theorem app_smul (c : ℝ) (ψ : Cell G) : τ.app (c • ψ) = c • τ.app ψ := app_scale ..
 
-theorem app_sub (ψ φ : Cell G) : τ.app (ψ - φ) = τ.app ψ - τ.app φ := by
-  have e (ψ : Cell G) : τ.app ψ = τ.scale • ψ.comap τ.aut.symm.toHomeomorph 1 Width.pos_one := by
-    ext; rw [mem_scale, Cell.mem_comap, mul_one, and_iff_right τ.scale_pos]; rfl
-  rw [e, e, e, ← scale_sub τ.scale_pos]; congr 1; ext; simp [Cell.mem_sub]
-
 theorem app_star (ψ : Cell G) : τ.app ψ.star = (τ.app ψ).star := by ext; simp
-
-theorem inside_app (i : φ.Inside ψ) : (τ.app φ).Inside (τ.app ψ) := i.comap ..
 
 theorem app_translate (g : G) (ψ : Cell G) : τ.app (g • ψ) = τ.aut g • τ.app ψ := by ext; simp
 

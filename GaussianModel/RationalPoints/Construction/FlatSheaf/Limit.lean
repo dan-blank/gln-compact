@@ -124,10 +124,6 @@ protected theorem reindex (h : Λ.To X Y) (e : ι ≃ κ) : Λ.To (fun n j => (X
 
 protected theorem left (h : Λ.To X Y) : Λ.To (fun n j => (X n j).left κ) (Y.left κ) := by simpa only [left_eq_right] using h.right.reindex _
 
-protected theorem prod {X' : W.Family κ} {Y'} (h : Λ.To X Y) (h' : Λ.To X' Y') : Λ.To (fun n j => (X n j).prod (X' n j)) (Y.prod Y') :=
-  ((h.comap .fst).inf (h'.comap .snd)).of_eq fun n j => by
-    rw [← inf_inf_distrib_right]; exact inf_eq_left.2 ((h.has.prod h'.has).has n j).le_top
-
 end To
 
 variable (Λ) (Λ' : W'.Limit 𝒰' k K')

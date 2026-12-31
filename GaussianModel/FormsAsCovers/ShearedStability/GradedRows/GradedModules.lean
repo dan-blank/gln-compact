@@ -226,7 +226,5 @@ instance : BigLength (Paths 𝒜 R) where
     ext v
     exact ⟨by rintro ⟨_, ⟨u, rfl⟩, rfl⟩; exact ⟨piecePi 𝒜 R a N u, rfl⟩, by rintro ⟨u, rfl⟩; exact ⟨_, ⟨(piecePi 𝒜 R a N).symm u, rfl⟩, rfl⟩⟩
 
-theorem elen_eq_tsum (N : ModuleCat.{0} (Paths 𝒜 R)) : elen N = ∑' a, elen (((split 𝒜 R).obj N).obj a) := rfl
-
 end Paths
 end FormsAsCovers.Shear

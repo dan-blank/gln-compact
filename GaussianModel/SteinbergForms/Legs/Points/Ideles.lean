@@ -109,12 +109,6 @@ theorem idele_mem_fits (s u) : std.idele u ∈ fits s := .inr fun w i j h =>
   ext_both (K := M) (f := fun z => realMat (adele (ofM (B := D)).toRingHom z) w i j) (g := fun _ => 0) (fun a b => by simp [adele_both, mats_ofM, h])
     (Continuous.matrix_elem (by fun_prop) i j) continuous_const u.1
 
-theorem realMat_idele {u : Idele x.K} (h : arch u.1 = 1) : realMat (x.idele u).1 = 1 := by
-  simpa [val_idele] using realMat_adele_congr x.incl (h.trans (map_one arch).symm)
-
-theorem fin_idele {u : Idele x.K} {v} (k) (h : ∀ w, SteinbergRankThree.primeUnder (algebraMap F x.K) w = v → ev w u.1 = 1) : Addr.fin v k (x.idele u).1 = 1 := by
-  simpa [val_idele] using fin_adele_congr x.incl k (z := 1) (y := u.1) (by simpa using h)
-
 theorem eventually_integral : ∀ᶠ v : Ideles.Place F in cofinite, ∀ h z, (∀ w, SteinbergRankThree.primeUnder (algebraMap F x.K) w = v → ‖ev w z‖ ≤ 1) →
     ‖Alg.coords (Addr.fin v h (adele x.incl.toRingHom z))‖ ≤ 1 := by
   obtain ⟨N, o, b⟩ := exists_smul_adele x.incl

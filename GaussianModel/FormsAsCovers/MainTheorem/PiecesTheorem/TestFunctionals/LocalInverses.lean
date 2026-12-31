@@ -17,74 +17,8 @@ local notation "𝐡" => Tests.Space.polar H
 section
 local notation "𝐬" => size c m R
 
-theorem hasValue (h : T.IsMonomial φ x) (loc : QuaternionForms.move T.free x ∈ N.ring) : HasValue c m R x (c.loc m (N.Φ (QuaternionForms.move T.free x))) := fun _ _ _ _ k p q e => Matrix.ext fun i j =>
-  (Matrix.mul_diagonal ..).trans (((N.splits.loc c m).map_mul ⟨_, N.splits.mem_ring.2 ((inner R).isLocal p i j)⟩ ⟨_, N.splits.mem_ring.2 (N.mem_ring.1 loc)⟩).symm.trans
-    (congrArg (c.loc m) (congrFun₂ (act_mirrored R k p q h.mirrored e) i j)))
-
 variable [∀ a, Module.Finite Y.Cᵐᵒᵖ (M.obj a)] (reg : IsRegular M) (base : Grand.Limit.IsConvex o.1) (big : X.IsBig H) (thick : (inner R).IsThick)
 include reg base big thick
-
-set_option maxHeartbeats 400000 in
-theorem size_value (h : IsPoles f φ) {u} (val : HasValue c m R x u) (mono : T.IsMonomial φ x) (k : Grand.Limit.IsConvex (a - f).1) : 𝐬 (a + f) (a + f) ≤ 𝐬 a (a + f) := by
-  have p : Grand.Limit.IsConvex a.1 := sub_add_cancel a f ▸ k.add h.isConvex
-  obtain ⟨j, jx⟩ := h.joins Y p
-  obtain ⟨w, l⟩ := size_le c m R reg (h.divides Y) (by rw [one_smul, add_sub_right_comm]; exact k.add base) h.isConvex rfl p
-  refine le_of_forall_pos_le_add fun ε z => ?_
-  obtain ⟨θ, q, low, high⟩ := (eventually_mem_nhdsWithin.and ((eventually_thick c m R thick p (half_pos z)).and (eventually_thick c m R thick j.2 (half_pos z)))).exists
-  obtain ⟨σ, β, s, t, eq⟩ := mono.exists_ratio big q
-  obtain ⟨⟨s, -, onto⟩, ⟨s', inj, -⟩, t, -⟩ := And.intro (low s.1 s.2) (And.intro (high s.1 s.2) (low t.1 t.2))
-  have i := (h.joins Y s.2).1
-  rw [add_right_comm] at i
-  have each : ∀ k, ∃ y : Matrix (Fin ((inner R).n (a + θ • 𝐡))) (Fin ((inner R).n a)) (Op (c.Λ m).L),
-      (inner R).on c m (a + θ • 𝐡) (a + f + θ • 𝐡) 1 * y = (inner R).on c m (a + f) (a + f + θ • 𝐡) σ * (inner R).on c m a (a + f) fun _ => unit Y (![0, φ] k) :=
-    Fin.forall_fin_two.2 ⟨⟨_, (Inner.on_mul _ N.splits c m s i).trans (.trans (by simp) ((Inner.on_mul _ N.splits c m j s').symm.trans (by simp; rfl)))⟩,
-      (inner R).on c m a (a + θ • 𝐡) β * Matrix.diagonal fun _ : Fin ((inner R).n a) => u, by
-        rw [← Matrix.mul_assoc, Inner.on_mul _ N.splits c m t i, val (by
-          rw [add_assoc, add_sub_cancel_left]; exact h.isConvex.add ((convex P).Convex.smul_mem (le_of_lt q) H.2)) (i.mul t) (s'.mul jx) (by simpa only [mul_one, one_mul] using eq)]
-        exact (Inner.on_mul _ N.splits c m jx s').symm⟩
-  choose y each using each
-  have last := rk_frobenius ((inner R).on c m (a + f) (a + f + θ • 𝐡) σ) ((inner R).on c m (a + f) (a + f) 1) (∑ j, (inner R).on c m a (a + f) (fun _ => unit Y (![0, φ] j)) * w j)
-  rw [Inner.on_mul _ N.splits c m (.one j.2) s', mul_one] at last
-  simp only [Matrix.mul_sum, ← Matrix.mul_assoc, ← each, fun k => Inner.on_mul (inner R) N.splits c m (s := fun _ => unit Y (![0, φ] k))
-    ⟨p, j.2, fun _ => (add_sub_cancel_left a f).symm ▸ (h.divides Y).mem k⟩ (.one j.2), one_mul] at last
-  simp only [Matrix.mul_assoc, ← Matrix.mul_sum] at last
-  grw [Mx.rk_mul_le_left] at last
-  have x := (rk_trans c m R s i).2.2; have y := (rk_trans c m R j s').1
-  simp only [one_mul, mul_one] at x y; unfold size at *; linarith
-
-theorem exists_inverse_of_local (h : IsPoles f φ) (mono : ∀ t : ℚ, ∃ x, T.IsMonomial (t • φ) x ∧ QuaternionForms.move T.free x ∈ N.ring) (p : Grand.Limit.IsConvex a.1) :
-    ∃ w : Matrix (Fin ((inner R).n a)) (Fin ((inner R).n (a + f))) (Op (c.Λ m).L),
-      w * (inner R).on c m a (a + f) 1 = (inner R).on c m a a 1 ∧ (inner R).on c m a (a + f) 1 * w = (inner R).on c m (a + f) (a + f) 1 := by
-  have j := (h.joins Y p).1
-  suffices k : ∀ ε > 0, 𝐬 (a + f) (a + f) = 𝐬 a a ∧ 𝐬 a a ≤ 𝐬 a (a + f) + ε from
-    have l := le_of_forall_pos_le_add (k · · |>.2)
-    exists_inverse_of_rk (by rw [Inner.on_mul _ N.splits c m (.one p) j, mul_one]) (by rw [Inner.on_mul _ N.splits c m j (.one j.2), mul_one]) l ((k 1 one_pos).1.trans_le l)
-  intro ε z
-  obtain ⟨⟨θ, pos, near⟩, r, -, dom⟩ := And.intro (eventually_mem_nhdsWithin.and (eventually_thick c m R thick p z)).exists f.2
-  obtain ⟨k, many⟩ := exists_lt_nsmul (show 0 < θ from pos) r
-  obtain ⟨g, root, rfl, small⟩ : ∃ g, IsPoles g ((k + 1 : ℚ)⁻¹ • φ) ∧ (k + 1) • g = f ∧ Grand.Limit.IsConvex (θ • 𝐡 - g).1 :=
-    ⟨(k + 1 : ℝ)⁻¹ • f, funext fun p => by rw [Submodule.coe_smul, h]; simp [Val.map_rat, mul_max_of_nonneg _ _ (show 0 ≤ (k + 1 : ℝ)⁻¹ by positivity)],
-      by rw [← Nat.cast_smul_eq_nsmul ℝ, Nat.cast_succ, smul_inv_smul₀ (by positivity)], by
-        rw [show θ • 𝐡 - (k + 1 : ℝ)⁻¹ • f = (k + 1 : ℝ)⁻¹ • (r • 𝐡 - f + ((k + 1) * θ - r) • 𝐡) by match_scalars <;> field_simp; ring]
-        exact (convex P).Convex.smul_mem (by positivity) (add_mem dom ((convex P).Convex.smul_mem (by rw [nsmul_eq_mul] at many; linarith [show 0 < θ from pos]) H.2))⟩
-  obtain ⟨x, mono, loc⟩ := mono (k + 1)⁻¹
-  have step {a : Deg H} (p : Grand.Limit.IsConvex a.1) := size_value (a := a + g) c m R reg base big thick root (hasValue c m R mono loc) mono (by rwa [add_sub_cancel_right])
-  have same {a : Deg H} (p : Grand.Limit.IsConvex a.1) : 𝐬 (a + g) (a + g) = 𝐬 a a := by
-    have q := (root.joins Y p).1.2
-    linarith [step p, (size_trans c m R (.one q) (root.joins Y q).1).1, size_pencil c m R reg base (root.divides Y) root.isConvex p, size_mono c m R reg base root p]
-  have all (k : ℕ) : Joins a (a + k • g) (1 : I → Y.Ring) ∧ 𝐬 (a + k • g + g) (a + k • g + g) = 𝐬 a a ∧ 𝐬 a a ≤ 𝐬 a (a + k • g + g) + ε := by
-    induction k with
-    | zero =>
-      obtain ⟨s, mem, u, -⟩ := Free.exists_scalar Y small
-      have i := (root.joins Y p).1
-      have t : Joins (a + g) (a + θ • 𝐡) fun _ : I => s := ⟨i.2, p.add ((convex P).Convex.smul_mem (le_of_lt pos) H.2), fun _ => by rwa [add_sub_add_left_eq_sub]⟩
-      rw [zero_smul, add_zero]
-      exact ⟨.one p, same p, (near (add_sub_cancel_left a (θ • 𝐡) ▸ (t.mul i).mem) (by rw [mul_one, ← steady_apply]; exact u.map _)).2.1.trans (add_le_add (rk_trans c m R i t).1 le_rfl)⟩
-    | succ k ih =>
-      have i := mul_one (1 : I → Y.Ring) ▸ (root.joins Y ih.1.2).1.mul ih.1
-      rw [succ_nsmul, ← add_assoc]
-      exact ⟨i, (same i.2).trans ih.2.1, by linarith [step ih.1.2, same i.2, (size_trans c m R i (root.joins Y i.2).1).2.2, ih.2.2]⟩
-  rw [succ_nsmul, ← add_assoc]; exact (all k).2
 
 end
 

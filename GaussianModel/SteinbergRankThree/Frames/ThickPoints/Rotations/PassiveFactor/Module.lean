@@ -26,12 +26,6 @@ theorem subset_last (T : DisjointFramings K (Fin 4)) : (T 3).source.sites ⊆ ((
 
 theorem isPassiveFactor_space (T : DisjointFramings K (Fin 4)) : IsPassiveFactor T (T 3).source.space := ⟨On.mono (T 3).source.on_space (subset_last T), le_rfl⟩
 
-theorem passive_mono (l : Y ≤ Z) : T.passive Y ≤ T.passive Z := fun _ m => mem_passive.2 fun z => (mem_passive.1 m z).imp_right (·.trans l)
-
-theorem full_passive (T : DisjointFramings K (Fin 4)) (Z) : Lam.Full (T.passive Z) :=
-  .iInf fun _ => .comap (.inf (Label.full_sections ..) (.comap (fun _ h a m => mem_opsIn.2
-    ((le_opSpan m).trans ((opSpan_le_opSpan.2 h).trans (opSpan_le_iff.2 fun _ => mem_opsIn.1)))) _)) _
-
 theorem sections_le_passive (T : DisjointFramings K (Fin 4)) : T.label.sections T.cocycle ≤ T.passive (T 3).source.space := fun _ m => mem_passive.2 fun z =>
   have k := T.apart.mem_sections.1 m 3 z; ⟨k, (Bop.range_le_idem_iff (T 3).source.proj_mul_proj).2 ((T 3).source.proj_mul_code k)⟩
 

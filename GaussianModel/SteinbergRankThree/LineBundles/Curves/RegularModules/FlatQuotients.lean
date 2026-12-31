@@ -103,30 +103,5 @@ theorem shift (h : T.Flat) (c) : (T.shift c).Flat := by
   exact ⟨strict_iff.1 (@Regular.shift _ _ _ _ (discrete R) h.strict c), fun p e => h.injective p (by simpa),
     fun p e => l p e ▸ ((h.good p e).shift c).finite 0, fun p e k => by rw [Grows, l p e]; exact ((h.good p e).shift c).grows k⟩
 
-theorem good_of_surjective (q : Q.Flat) (v : Q ⟶ N) (s : ∀ a, Surjective (v.app a)) (r : N.Regular) (k : N.Supported M.unit) : N.Good := by
-  have ⟨n, z⟩ := k
-  have p := nsmul_nonneg M.unit_nonneg n
-  obtain ⟨a, b, e⟩ := exists_sub_eq (M.wt (n • M.unit))
-  have o : 1 ∈ M.sec (b - a) := e ▸ M.one_mem_wt p
-  obtain ⟨C, l⟩ := r.length_le b
-  replace l (c) : N.length c ≤ C * (Q.quot a b).length c := by
-    have k : (Q.lower a b).obj c ≤ LinearMap.ker (v.app (b + c)) := by
-      rw [lower_eq o]; rintro _ ⟨x, rfl⟩
-      rw [LinearMap.mem_ker, v.comm (by simpa), z _ _ (by simpa using e)]; rfl
-    have := len_map_le (Submodule.liftQ _ _ k) ⊤
-    rw [Submodule.map_top, Submodule.range_liftQ, LinearMap.range_eq_top.2 (s _)] at this
-    exact (l c).trans (by gcongr; exact this)
-  refine ⟨r, fun c => ne_top_of_le_ne_top (ENNReal.mul_ne_top (by simp) ((q.good p e).finite c)) (l c), k, fun k c μ m => ?_⟩
-  obtain ⟨D, h⟩ := q.grows p e k c μ m
-  exact ⟨C * D, h.mono fun k h => (l _).trans (by rw [mul_assoc, ENNReal.ofReal_mul C.cast_nonneg, ENNReal.ofReal_natCast]; gcongr)⟩
-
-theorem good_of_exact (p : P.Flat) (q : Q.Flat) {u : P ⟶ Q} {v : Q ⟶ N} (i : ∀ a, Injective (u.app a)) (x : ∀ a, Function.Exact (u.app a) (v.app a))
-    (s : ∀ a, Surjective (v.app a)) (o : 0 ≤ δ) (k : N.Supported δ) : N.Good :=
-  have r : Strict N := have p := p.strict; have q := q.strict; letI := discrete R; (IsShortExact.of i x s).regular_right p q
-  q.good_of_surjective v s r.regular (r.supported o k)
-
-theorem good_coker (p : P.Flat) (q : Q.Flat) (u : P ⟶ Q) (i : ∀ a, Injective (u.app a)) (o : 0 ≤ δ) (k : u.range.quot.Supported δ) :
-    u.range.quot.Good := p.good_of_exact q (v := u.range.mkQ) i (fun _ => LinearMap.exact_map_mkQ_range _) (fun _ => Submodule.mkQ_surjective _) o k
-
 end NefGradedModule.Flat
 end SteinbergRankThree.Bundles.Curves

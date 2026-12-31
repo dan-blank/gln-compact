@@ -23,8 +23,6 @@ theorem isSheaf (p : e.Positive E) : E.IsSheaf := (p.regularFrom (generated_unit
 
 theorem twist (p : e.Positive E) (a : X.Generated g) : e.Positive (E.twist g) := fun v => Rep.fine_twist.2 (p.fine ((generated_unit X v).add a))
 
-theorem like (p : e.Positive E) (l : E.Like E') : e.Positive E' := fun v => l.fine (p v)
-
 end Embedded.Positive
 
 namespace Class

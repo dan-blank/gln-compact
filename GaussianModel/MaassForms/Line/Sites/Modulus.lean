@@ -114,25 +114,8 @@ theorem modulus_of_det {q : ℚ} (e : g.1.det = algebraMap ℚ _ q) : modulus g 
 variable {g} in
 theorem modulus_of_det_one (e : g.1.det = 1) : modulus g = 1 := (modulus_of_det (e.trans (map_one _).symm)).trans (by simp)
 
-variable {g} in
-theorem modulus_of_natCast {n : ℕ} (e : g.1 = n) : modulus g = ‖(n : ℚ_[ℓ])‖⁻¹ ^ 2 :=
-  (modulus_of_det (q := n ^ 2) (by rw [e, map_pow, map_natCast, ← diagonal_natCast]; simp)).trans (by simp)
-
-variable {g} in
-theorem modulus_of_prime (e : g.1 = ℓ) : modulus g = ℓ ^ 2 := by simp [modulus_of_natCast e]
-variable {g} in
-theorem modulus_of_away {p : Away ℓ} (e : g.1 = p.1) : modulus g = 1 := by
-  simp [modulus_of_natCast e, Padic.norm_natCast_eq_one_iff.2 ((Nat.coprime_primes Fact.out p.2.1).2 p.2.2.symm)]
-
 theorem modulus_ratGL (γ : GL (Fin 2) ℚ) : modulus (rationalAdelicGL (ℓ := ℓ) γ) = ‖(γ.1.det : ℚ_[ℓ])‖⁻¹ := modulus_of_det (RingHom.map_det ..).symm
-theorem modulus_ratUnitDetSubgroup_eq_one (g : AdelicGLRationalDet ℓ) : modulus g.1 = 1 := let ⟨_, h, e⟩ := g.2; by rw [modulus_of_det e, h, inv_one]
 theorem modulus_realGL (t : GL (Fin 2) ℝ) : modulus (realGL (ℓ := ℓ) t) = |t.1.det| := by simp [modulus_eq]
-
-theorem modulus_finGL {M} {u : GL (Fin 2) (Af ℓ)} (m : u ∈ DiagonalModLevelUnits ℓ M) : modulus (finiteAdelicGL u) = 1 := by
-  have {u} (m : u ∈ DiagonalModLevelUnits ℓ M) : (finiteAdelicGL u).1.det.2 ∈ Zhat ℓ := by
-    obtain ⟨a, b, c, d⟩ := m.1
-    rw [coe_finiteAdelicGL, det_pairMat, det_fin_two u.1]; exact sub_mem (mul_mem a d) (mul_mem (box_le_Zhat b) (box_le_Zhat c))
-  rw [modulus_of_integral (this m) (map_inv finiteAdelicGL u ▸ this (inv_mem m))]; simp
 
 @[simp] theorem mass_pull (D : Div ℓ) : (pull g D).mass = D.mass / modulus g := by simp only [mass_div, pull_apply, integral_comp_smul]
 @[simp] theorem mass_pullProfile (α : Profile (Shift ℓ)) : (pullProfile g α).mass = α.mass / modulus g := mass_pull g α

@@ -139,11 +139,6 @@ theorem tame_of_compactMod (sm : IsSmooth φ) {H : Subgroup (G k n)} (cpt : Comp
   obtain ⟨c, one, hc⟩ := inv u hu
   exact le_max_of_le_left (by simpa [mul_assoc, derivs_left_eq hc, one] using hA _ (Set.mul_mem_mul mem (show x⁻¹ * g ∈ U from hx)))
 
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.norm_sub_le (h : IsSmooth φ) {X : Lie n} {g : G k n} {t : ℝ}
-    (le : ∀ s ∈ Set.uIcc 0 t, ‖derivs [X] φ (g * flow X s)‖ ≤ A) : ‖φ (g * flow X t) - φ g‖ ≤ A * |t| := by
-  simpa using (convex_uIcc 0 t).norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun s _ => (h.hasDerivAt X g s).hasDerivWithinAt) le Set.left_mem_uIcc Set.right_mem_uIcc
-
 open scoped Matrix.Norms.Operator
 set_option backward.isDefEq.respectTransparency false
 

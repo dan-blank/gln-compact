@@ -75,15 +75,6 @@ variable {a b : X.self.Fn}
 
 theorem of_mem (m : a ∈ allDegreeSections X) : IsTight a := fun _ p _ _ => ⟨1, one_mem _, (lying 𝔽 _).one_mem, a, m, by simp [p.le]⟩
 
-theorem of_cleared (h : ∀ ε > 0, ∃ D, IsConvex D ∧ 0 ≤ D ∧ X.self.IsCleared ε D D {a}) : IsTight a := fun ε p T t => by
-  obtain ⟨D, c, z, h⟩ := h _ (half_pos p)
-  obtain ⟨σ, m, off, w, n, h⟩ := h.exists_unit c z c (countable_singleton a) t
-  exact ⟨σ, ⟨D, c, m⟩, off, (h a rfl).imp fun b h => ⟨⟨D, c, h.1⟩, by linarith [norm_le_of_dvd h.2]⟩⟩
-
-theorem of_systems {a : X.F} (h : ∀ ε > 0, ∃ D, IsConvex D ∧ X.IsSystem ε D {a}) : IsTight (X.self.embed a) := of_cleared fun ε p =>
-  let ⟨_, c, _, h⟩ := h ε p; have big := X.isBig_first.smul p
-  ⟨_, Divisors.sup_mem big.1 (Divisors.add_mem c big.1), le_sup_of_le_left big.2, image_singleton ▸ h.weaken le_rfl le_sup_left le_sup_right⟩
-
 theorem copy (h : IsTight a) (γ : 𝔖) : IsTight (γ • a) := fun ε p _ t => let ⟨σ, m, off, b, n, l⟩ := h ε p _ (t.preimage γ.injective)
   ⟨.map (MulDistribMulAction.toMonoidHom _ γ) σ, copy_mem_allDegreeSections γ m, lies_smul_iff.2 off, _, copy_mem_allDegreeSections γ n, by simpa [smul_sub] using (rank_smul γ _).trans_le l⟩
 

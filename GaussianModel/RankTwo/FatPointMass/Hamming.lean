@@ -50,11 +50,6 @@ theorem hamming_eq {g : ℕ → Perm Site} (c : Copies S T g) (n : On T N) (z : 
   obtain ⟨g, T, c, -, m, z, a⟩ := exists_copies_three N Z A
   simp [hamming_eq c m z a, ← sys_pow_card c m a]
 
-theorem hamming_isSub {k : SubField Ω} (h : k N) (h' : k Z) (A n r) : (hamming N Z A n r).IsSub k (sys N A ^ n) := by
-  obtain ⟨g, T, c, -, m, z, a⟩ := exists_copies_three N Z A
-  exact ⟨_, _, _, k.inf (Class.finsetInf _ fun _ _ => k.perm_mem _ h) (Class.atLeast _ fun _ _ => k.perm_mem _ h'), inf_le_left, (hamming_eq c m z a n r).symm,
-    by simp [← sys_pow_card c m a]⟩
-
 @[simp] theorem hamming_perm (p) (N Z A : Ω.Sub Unit) (n r) : hamming (perm p N) (perm p Z) (perm p A) n r = hamming N Z A n r := by
   obtain ⟨g, T, c, -, m, z, a⟩ := exists_copies_three N Z A
   have c' : Copies ∅ (p '' T) fun i => g i * p⁻¹ := ⟨by simp, by simp, by simpa [Set.image_image] using c.pairwise⟩

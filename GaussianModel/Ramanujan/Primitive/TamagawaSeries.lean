@@ -45,12 +45,6 @@ theorem IsGeneric.eq_zero_of_recurrence (h : IsGeneric q α) (hq : 1 < q) {c : �
   · simp [h.ne_zero, hq.ne_bot, Nat.ne_zero_of_lt hq]
   · simpa [cyclicValue, mul_assoc, ← mul_sum, sub_eq_zero, hq.ne', heckeSeries, Pi.smul_def] using congr(φ $(e l))
 
-theorem exists_recurrence_of_not_isGeneric (h : ¬IsGeneric q α) (hq : 1 < q) :
-    ∃ c : ℕ → ℂ, c (n - 1) = 1 ∧ ∀ l, ∑ j ∈ range n, cyclicValue q α (j + 1 + l) * c j = 0 := by
-  obtain ⟨i, j, e⟩ : ∃ i j, α i = q * α j := by simpa [IsGeneric] using h
-  obtain ⟨c, c1, e⟩ := exists_recurrence ((cancel_iff hq j i).2 e)
-  exact ⟨c, c1, fun l => by simp only [cyclicValue, mul_assoc, ← mul_sum, heckeSeries, e, mul_zero]⟩
-
 namespace Lat
 
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [IsDomain O] [IsDiscreteValuationRing O] [IsFractionRing O K]
@@ -83,12 +77,6 @@ theorem sum_below_prod (f : Lat O K n → V) (x : ℂ) (N : ℕ) (A : Lat O K n)
 
 theorem dual_mem_below : B.dual ∈ below a A.dual ↔ B ∈ above a A := by
   simp only [mem_below, mem_above, dual_le_dual, level_dual]; grind
-
-theorem gens_dual (h : B ≤ A) : gens A.dual B.dual = gens B A := by
-  have : A.dual ⊔ B.dual.scale 1 = (B.scale (-1) ⊓ A).dual := eq_of_forall_ge_iff fun C => by
-    rw [← C.dual_dual, ← neg_neg (1 : ℤ), ← dual_scale, sup_le_iff]
-    simp only [dual_le_dual, neg_neg, le_inf_iff, and_comm]
-  rw [← Int.natCast_inj, gens_eq (dual_le_dual.2 h), gens_eq' h, this, level_dual, level_dual]; ring
 
 namespace IsEigen
 
@@ -131,12 +119,6 @@ theorem cyclicBelow (h : IsEigen α f) (ne : a ≠ 0) (A : Lat O K n) : ∑ B �
 theorem above (h : IsEigen α f) (N : ℕ) (A : Lat O K n) : ∑ B ∈ above N A, f B = (heckeSeries (residues O) α 0).coeff N • f A := by
   refine .trans ?_ ((h.dual.below N A.dual).trans (by simp))
   exact sum_equiv dualEquiv (fun B => dual_mem_below.symm) (by simp)
-
-theorem cyclicAbove (h : IsEigen α f) (ne : a ≠ 0) (A : Lat O K n) : ∑ B ∈ cyclicAbove a A, f B = cyclicValue (residues O) α a • f A := by
-  refine .trans ?_ ((h.dual.cyclicBelow ne A.dual).trans (by simp))
-  refine sum_equiv dualEquiv (fun B => ?_) (by simp)
-  simp only [Lat.cyclicAbove, Lat.cyclicBelow, mem_filter, dualEquiv_apply, dual_mem_below]
-  exact and_congr_right fun m => by rw [gens_dual (mem_above.1 m).1]
 
 end IsEigen
 

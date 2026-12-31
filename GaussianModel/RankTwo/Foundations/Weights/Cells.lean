@@ -26,9 +26,6 @@ theorem restrict_biUnion (h : (u : Set α).PairwiseDisjoint s) : w.restrict (⋃
 theorem prob_biUnion (h : (u : Set α).PairwiseDisjoint s) : w.prob (⋃ k ∈ u, s k) = ∑ k ∈ u, w.prob (s k) := by
   simpa using congrArg mass (w.restrict_biUnion h)
 
-theorem sum_restrict_le (h : (u : Set α).PairwiseDisjoint s) : ∑ k ∈ u, w.restrict (s k) ≤ w := w.restrict_biUnion h ▸ w.restrict_le _
-theorem sum_prob_le (h : (u : Set α).PairwiseDisjoint s) : ∑ k ∈ u, w.prob (s k) ≤ w.mass := w.prob_biUnion h ▸ w.prob_le_mass _
-
 theorem le_sum_restrict (h : ∀ z, ∃ k ∈ u, z ∈ s k) : w ≤ ∑ k ∈ u, w.restrict (s k) := fun f b p => by
   simp only [sum_apply, restrict_apply, ← map_sum]
   refine w.mono fun z => ?_
@@ -47,10 +44,6 @@ theorem apply_comp (f : α → ℝ) : (w fun z => f (c z)) = ∑ k, w.prob {z | 
 theorem apply_fintype (v : Weight α) (f : α → ℝ) : v f = ∑ k, v.prob {k} * f k := v.apply_comp id f
 
 theorem comm (v : Weight α) (f : P → α → ℝ) : (w fun z => v (f z)) = v fun k => w (f · k) := by simp only [v.apply_fintype, map_sum, const_mul]
-
-theorem prob_light_le {δ : ℝ} (d : 0 ≤ δ) : w.prob {z | w.prob {y | c y = c z} ≤ δ} ≤ Fintype.card α * δ := by
-  rw [← mul_one (w.prob _), ← ite_const, w.apply_comp c fun k => if w.prob {y | c y = k} ≤ δ then 1 else 0, ← nsmul_eq_mul]
-  exact Finset.sum_le_card_nsmul _ _ _ fun k _ => by split <;> simpa
 
 end Weight
 end RankTwoForms

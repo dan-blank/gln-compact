@@ -162,9 +162,6 @@ theorem of_change {t : E → E'} (c : IsChange (.id X) (φ : Λ →+* N) E E' t)
 
 theorem induced (c : IsMap φ E E' u) (g : X.G) : IsInduced (c.part g) := c.change.induced g
 
-theorem of_parts (act : ∀ r m, u (E.act r m) = E'.act (φ r) (u m)) (H : ∀ g, IsInduced (semiPart φ E E' u act g)) : IsMap φ E E' u :=
-  ⟨(IsChange.of_parts (X.changes_id φ) u.hom fun g => ⟨_, (H g).induces, fun _ => rfl⟩).induces⟩
-
 theorem hom_ext (c : IsMap φ E E' u) {p q : E' ⟶ F'} (e : ∀ m, p (u m) = q (u m)) : p = q := c.change.hom_ext e
 
 theorem exists_lift (c : IsMap φ E E' u) (F' : X.Rep N) (p : E.toMod ⟶ F'.toMod) (act : ∀ r m, p (E.act r m) = F'.act (φ r) (p m)) :

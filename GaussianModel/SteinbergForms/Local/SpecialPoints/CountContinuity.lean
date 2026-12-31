@@ -105,8 +105,5 @@ theorem continuous_genericCount : Continuous fun q => C.genericCount (T.vary q) 
 theorem continuous_reorder : Continuous fun ν => C.genericCount (T.reorder ν) :=
   ((C.continuous_genericCount T).comp (.prodMk_right (T.param 0).1)).congr fun ν => by simp only [Function.comp, Test.vary, Test.param, Real.exp_log (T.degree_pos _)]
 
-theorem continuous_cmCount (x g) : Continuous fun q => C.cmCount x g (T.vary q) := continuous_iff_continuousAt.2 fun q => Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun _ e =>
-  (C.countAt_vary T q e).mono fun _ h => le_of_tendsto' ((C.tendsto_cmCount x g _).dist (C.tendsto_cmCount x g _)) fun _ => h ..
-
 end TrueCover
 end SteinbergForms

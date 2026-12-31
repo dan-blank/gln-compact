@@ -26,9 +26,6 @@ theorem bddReal_height_avg (h : Marked m) (t) : BddReal fun z => (T.avg m t z).h
 @[simp] theorem avg_zero (t z) : T.avg (fun _ => 0) t z = 0 :=
   Flag.norm_eq_zero.1 (le_antisymm (by simpa using T.norm_avg_le .zero t z) (by simp))
 
-theorem avg_congr (h : Marked m) (h' : Marked m') (t z) (e : ∀ᵐ ω ∂weights D, m (T.θ ω * z⁻¹) = m' (T.θ ω * z⁻¹)) : T.avg m t z = T.avg m' t z :=
-  d2_eq_zero.1 (le_antisymm ((T.d2_avg_le h h' t z).trans_eq (integral_eq_zero_of_ae (e.mono fun _ e => by simp [e]))) (by simp))
-
 theorem avg_const (k : Confined κ) (p : ∀ ζ, 0 ≤ κ ζ) (n : y.In (Neutral ·)) (t z) : T.avg (fun ζ => κ ζ • y) t z = T.total κ z • y := by
   have h := k.marked (.const y)
   have q := T.total_nonneg p z
@@ -44,10 +41,6 @@ theorem d2_avg_unit (h : Marked m) (t t' z) : d2 (T.avg m t z) (T.avg m t' z) �
 theorem mean_d2_avg_le (h : Marked m) (h' : Marked m') (t ξ) : ∫ z in unitBand Z ξ, d2 (T.avg m t z) (T.avg m' t z) ≤ 4 * ∫ ζ, d2 (m ζ) (m' ζ) :=
   (integral_mono (BddReal.integrable (by fun_prop)) (BddReal.integrable (by fun_prop)) (T.d2_avg_le h h' t)).trans
     (T.mean_total_le (h.d2 h').integrable_volume (h.d2 h').measurable (by simp) ξ)
-
-theorem two_mul_resp_le (h : Marked m) (t z) (f : y.height ≠ ∞) :
-    2 * (T.resp m t z y - y.height.toReal / exp (Z.pos z - t)) - ‖y‖ ^ 2 ≤ ‖T.avg m t z‖ ^ 2 - d2 (T.avg m t z) y ^ 2 := by
-  linarith [T.resp_le h t z f, d2_sq (T.avg m t z) y]
 
 theorem avg_further (h : Marked m) (h' : Marked m') (t z) (d : ∀ ζ, m ζ = 0 ∨ m' ζ = 0) :
     ‖T.avg (fun ζ => m ζ + m' ζ) t z‖ ^ 2 - ‖T.avg m t z‖ ^ 2 - 2 * T.resp m' t z (T.avg m t z) ∈ Icc 0 (T.total (‖m' ·‖) z ^ 2) := by

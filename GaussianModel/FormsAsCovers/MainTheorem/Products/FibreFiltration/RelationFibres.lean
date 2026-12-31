@@ -14,8 +14,6 @@ theorem _root_.FormsAsCovers.Summit.Products.System.excess_solve_le_sum {n} {α 
     xs ((s.solve N A i₀).1 g) ((s.solve N' A' i₀).1 g) ≤ ∑ i, xs ((N i).1 (g + s.a i)) ((N' i).1 _) + ∑ j, xs ((A j).1 (g + s.b j)) ((A' j).1 _) := by
   rw [← relLength_pi₂, ← relLength_pi₂]; exact ENNReal.toReal_le_add (by rw [Gauge.pi, Gauge.pi]; exact System.gauge_solve Rk) (Rk_finite _ _) (Rk_finite _ _)
 
-theorem exists_unit (W : Stage F) (t) : ∃ z : W.Scalar t, ∀ n, IsUnit (z.1 n).1 := let ⟨x, h⟩ := W.exists_central (F.convex_deg t); ⟨⟨x.z, x.mem⟩, h⟩
-
 theorem over_small (l : L.f < g .fast) (Ker : W.Sub) : L.Over g (L.small Ker) := ⟨l, fun _ => L.fibre_mono bot_le _⟩
 
 theorem big_succ_le (N : ℕ → W.Sub) : L.big K (k + 1) N ≤ L.big K k N := fun n b v m => by

@@ -98,10 +98,6 @@ theorem value_sup (f : y.Fine) (p : Profile φ) (q : Profile ψ) : F.value y (φ
   tendsto_nhds_unique (e.tendsto (p.sup q)) (((e.tendsto p).inf_nhds (e.tendsto q)).congr fun n => by
     rw [cut_sup, F.van_graph_sup f (p.cut n) (q.cut n), Hom.map_inf])
 
-theorem copy_value (f : y.Fine) (p : Profile φ) (g) : (F.copy g).value y φ = perm g (F.value y φ) :=
-  tendsto_nhds_unique (((F.copy g).extends_value f).tendsto p)
-    ((((perm g).continuous.tendsto _).comp ((F.extends_value f).tendsto p)).congr fun _ => (perm_mul ..).symm)
-
 theorem ideal_van (D) : F.Ideal (F.factor.van D) (c.square.degree D) := subset_closure ⟨D, rfl⟩
 theorem ideal_top : F.Ideal ⊤ 0 := by simpa using F.ideal_van 0
 theorem ideal_value (f : y.Fine) (p : Profile φ) : F.Ideal (F.value y φ) (mass φ) :=

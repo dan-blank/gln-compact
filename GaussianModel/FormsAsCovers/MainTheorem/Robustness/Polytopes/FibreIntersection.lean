@@ -14,8 +14,6 @@ def volOn (w : Graph.Cycle P) (A : P → ℝ) : ℝ := deg (w * cl A ^ (d - 1)) 
 
 theorem volOn_smul (t : ℝ) : volOn w (t • A) = t ^ (d - 1) * volOn w A := by simp [volOn, smul_pow, mul_div_assoc]
 
-theorem volOn_unit (h : u ∈ units P) : volOn w (A + u) = volOn w A := by simp [volOn, cl_unit h]
-
 theorem isDivisor_excess (a : IsDivisor A) (b : IsDivisor B) : IsDivisor (A - B)⁺ := (a.sub b).max .zero
 
 theorem volOn_sup (a : IsDivisor A) (b : IsDivisor B) : volOn w (A ⊔ B + U) = volOn w (B + U) +

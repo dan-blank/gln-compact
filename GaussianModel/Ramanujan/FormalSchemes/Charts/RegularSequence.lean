@@ -106,19 +106,6 @@ theorem IsFiniteMap.isParameters (h : 𝔛.IsFiniteMap e x) (c : 𝔛.IsChart U)
   have nb := hb.mem_support.1 w
   exact Finset.mem_image₂.2 ⟨_, hA y t fibre, _, hB y t fibre, by rw [← this, mul_pow, pow_mul']; field_simp⟩
 
-theorem mem_of_t_mul (c : 𝔛.IsChart U) {j : Fin 𝔛.c} {n : ℤ} {f : 𝔛.O U} (m : f ∈ 𝔛.deg U n)
-    (h : 𝔛.t U j * f ∈ Ideal.span (𝔛.t U '' Set.Iio j)) : f ∈ Ideal.span (𝔛.t U '' Set.Iio j) := by
-  refine 𝔛.mem_of_series c (𝔛.isHomogeneous_span c _) m fun z u => ?_
-  obtain ⟨e, x, hx⟩ := 𝔛.exists_finiteMap
-  obtain ⟨w, P⟩ : ∃ w : Fin 𝔛.r → _, IsParameters (Sum.elim (𝔛.tAt z) w) := ⟨_, hx.isParameters c u (hx.covers z).choose_spec⟩
-  have P : IsParameters (Sum.elim (𝔛.series u ∘ 𝔛.t U) w) := ⟨P.card, by
-    simp only [← P.radical, Set.Sum.elim_range, Ideal.span_union]
-    rw [Set.range_comp, ← Ideal.map_span, ← ideal, 𝔛.map_ideal_series c u, idealAt]⟩
-  have := P.mem_of_mul (s := .inl '' Set.Iio j) (j := .inl j) (f := 𝔛.series u f) (by simp)
-  have h := Ideal.mem_map_of_mem (𝔛.series u) h
-  simp only [Ideal.map_span, Set.image_image, map_mul] at this h ⊢
-  exact this h
-
 end Space
 
 end RamanujanBound.Formal

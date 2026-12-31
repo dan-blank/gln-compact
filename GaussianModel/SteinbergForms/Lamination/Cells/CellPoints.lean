@@ -58,13 +58,6 @@ theorem cellPoints_eq (u : Gd) (z S g) : cellPoints (u • point z) S g = (unitM
   ext; simp only [cellPoints, smul_smul_point_eq_place]
   exact ⟨fun ⟨_, m, δ, a, b⟩ => ⟨δ, by rwa [a] at m, b⟩, fun ⟨δ, m, b⟩ => ⟨_, m, δ, rfl, b⟩⟩
 
-theorem exists_smul_point_region : ∃ R, ∀ x : Point, ∃ u : Gd, ∃ z ∈ region Hs₂ R, u • point z = x := by
-  obtain ⟨R, h⟩ := IsLamination.cocompact (P := Hs₂) (Γ := Γ) (H := LeafGroup) isOpen_univ univ_nonempty
-  refine ⟨R, fun x => ?_⟩
-  obtain ⟨g, z, rfl⟩ := exists_place x
-  obtain ⟨γ, -, m⟩ := h g z
-  exact ⟨_, _, m, place_smul γ g z⟩
-
 theorem finite_units (c : IsCompact S) (R) : {δ : D'ˣ | toTranslationGroup δ ∈ S ∧ ∃ z ∈ region Hs₂ R, unitMat δ • z ∈ region Hs₂ R}.Finite := by
   refine c.induction_on (by simp) (fun _ _ l f => f.subset fun _ m => ⟨l m.1, m.2⟩)
     (fun _ _ a b => (a.union b).subset fun _ m => m.1.imp (⟨·, m.2⟩) (⟨·, m.2⟩)) fun u _ => ?_
@@ -77,27 +70,6 @@ theorem finite_units (c : IsCompact S) (R) : {δ : D'ˣ | toTranslationGroup δ 
   obtain ⟨γ, d, rfl⟩ := exists_gamma (δ := β⁻¹ * δ) (g := h) (by simp [← e])
   exact ⟨γ, ⟨⟨1, .inl rfl, .inr (by simpa [smul_G])⟩, z, region_mono le_sup_left a,
     region_mono le_sup_right (by simpa [smul_eq_unitMat, d, mul_smul] using r b)⟩, by simp [d]⟩
-
-theorem finite_reps (x : Point) (c : IsCompact S) {C : Set LeafGroup} (k : IsCompact C) (R) :
-    {p : Gd × Hs₂ | p.1 • x = point p.2 ∧ p.2 ∈ region Hs₂ R ∧ ∃ g ∈ C, onLeaf p.1 g ∈ S}.Finite := by
-  obtain ⟨u, z, rfl⟩ := exists_smul_point x
-  obtain ⟨R', r⟩ := exists_region z
-  refine ((finite_units (((k.image LeafGroup.isOpenEmbedding_groupInclusion.continuous).mul c).mul (isCompact_singleton (x := u))) (R ⊔ R')).image
-    fun δ => (toTranslationGroup δ * u⁻¹, unitMat δ • z)).subset ?_
-  rintro ⟨v, y⟩ ⟨e, m, g, a, b⟩
-  obtain ⟨δ, rfl, rfl⟩ := (smul_smul_point_eq_place (v := v) (g := 1) (z' := y)).1 (by simpa [place] using e)
-  exact ⟨δ, ⟨⟨_, ⟨_, ⟨g, a, rfl⟩, _, b, rfl⟩, u, rfl, by simp [onLeaf]⟩, z, region_mono le_sup_right r, region_mono le_sup_left m⟩, by simp⟩
-
-theorem mem_cellPoints : z ∈ cellPoints x S g ↔ ∃ u : Gd, u • x = point z ∧ onLeaf u g ∈ S :=
-  ⟨fun ⟨u, m, e⟩ => ⟨LeafGroup.toTranslationGroup g * u, by simp [mul_smul, e, place], by simpa [onLeaf]⟩, fun ⟨_, e, m⟩ => ⟨_, m, onLeaf_smul e g⟩⟩
-
-theorem finite_cellPoints (x) (c : IsCompact S) {C : Set LeafGroup} (k : IsCompact C) (R) : {z ∈ region Hs₂ R | ∃ g ∈ C, z ∈ cellPoints x S g}.Finite :=
-  ((finite_reps x c k R).image Prod.snd).subset fun z ⟨r, g, a, b⟩ => let ⟨u, e, m⟩ := mem_cellPoints.1 b; ⟨(u, z), ⟨e, r, g, a, m⟩, rfl⟩
-
-theorem eventually_has_cellPoints (x) : ∀ᶠ 𝕜 : Coef in atTop, ∀ S g, ∀ z ∈ cellPoints x S g, 𝕜.Has z := by
-  obtain ⟨u, z, rfl⟩ := exists_smul_point x
-  filter_upwards [Coef.eventually_has z] with 𝕜 h S g
-  rw [cellPoints_eq]; exact forall_mem_image.2 fun δ _ => (isFn_pair_smul isFn_id _).has h
 
 namespace Sparse
 

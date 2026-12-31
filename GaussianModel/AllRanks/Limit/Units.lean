@@ -34,14 +34,6 @@ theorem boundedTame [Module ℝ V] {u : ι → P → V} (h : IsSymmetry f) (t : 
 theorem boundedSize {u : ι → P → V} (h : IsSymmetry f) (t : BoundedSize R u) : BoundedSize R fun i p => u i (f p) :=
   let ⟨C, _, a⟩ := h.exists_le; let ⟨_, b, c⟩ := t; ⟨_, (Bounded.const C).mul b, fun i => (c i).comp a⟩
 
-theorem negligibleSize {u : ι → P → V} (h : IsSymmetry f) (t : NegligibleSize R u) : NegligibleSize R fun i p => u i (f p) :=
-  let ⟨C, _, a⟩ := h.exists_le; let ⟨_, b, c⟩ := t; ⟨_, (Bounded.const C).mul_negligible b, fun i => (c i).comp a⟩
-
-theorem negligibleOn {u : ι → P → V} {S : ι → Set P} (h : IsSymmetry f) (t : NegligibleOn R S u) :
-    NegligibleOn R (fun i => f ⁻¹' S i) fun i p => u i (f p) :=
-  let ⟨C, _, a⟩ := h.exists_le; let ⟨_, b, pos, c⟩ := t.exists_pos
-  ⟨_, b.mul_bounded (.const C), fun i p hp => (c i _ hp).trans ((mul_le_mul_of_nonneg_left (a p) (pos i).le).trans (mul_assoc ..).ge)⟩
-
 end IsSymmetry
 
 section Places
@@ -54,10 +46,6 @@ theorem tame_G (φ : Test (Fin n) ℝ) : Tame fun p : P => (chain p).G φ := (is
 
 theorem boundedTame_G {φ : ι → Test (Fin n) ℝ} (h : Bounded R fun i => (φ i).gauge (order P)) : BoundedTame R fun i (p : P) => (chain p).G (φ i) :=
   .of_convex (fun _ => isConvex_G _) ⟨_, h, fun _ => sizeLE_G _⟩
-
-theorem sizeContinuousOn_G [TopologicalSpace T] {φ : T → Test (Fin n) ℝ} {K : Set T}
-    (h : ∀ t ∈ K, Tendsto (fun t' => (φ t' - φ t).gauge (order P)) (𝓝[K] t) (𝓝 0)) : SizeContinuousOn (fun t (p : P) => (chain p).G (φ t)) K :=
-  fun t ht _ hε => ((h t ht).eventually_le_const hε).mono fun _ e => ((sizeLE_G _).mono e).congr fun _ => map_sub ..
 
 theorem IsFiniteMax.convex {H : P → ℝ} (h : IsFiniteMax H) : IsConvex H := let ⟨_, hs, e⟩ := h; e ▸ IsConvex.sup' hs fun φ _ => isConvex_G φ.val
 

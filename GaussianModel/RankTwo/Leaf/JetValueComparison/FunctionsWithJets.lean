@@ -69,8 +69,6 @@ variable (X Y : Sys 𝓛)
 
 @[fun_prop] theorem isFn : 𝓛.Fn X.fn := (𝓛.jets_size X.jets).fn
 
-theorem size_nonneg : 0 ≤ X.size := 𝓛.nonneg (𝓛.jets_size X.jets)
-
 theorem off : Off 𝒜 X.fn := 𝓛.jets_off X.jets
 
 @[fun_prop] theorem continuous (m) : Continuous (X.jet m) := isometry_up.comp_continuous_iff.1 (𝓛.jets_continuous X.jets m)

@@ -53,10 +53,6 @@ instance embedded : Embedded E (curve.blocks false) :=
       change Ideal.map (Cubic.res _) (∏ _ : Unit, Ideal.span (X '' .univ)) = _
       simp [Ideal.map_span, ← Set.range_comp, e, Function.comp_def, renameEquiv]; rfl }
 
-def origin (R : Type) [GaussianFoundations.Laurent.OpField R] [Algebra Qbar R] : ClassSpace E R := ClassSpace.ord R (Cubic.origin weierstrass).sheaf
-
-theorem isOrigin (R : Type) [GaussianFoundations.Laurent.OpField R] [Algebra Qbar R] : IsOrigin (origin R) := Cubic.isOrigin R _
-
 theorem polynomial_eq : weierstrass.toProjective.polynomial = X 1 ^ 2 * X 2 - (X 0 ^ 3 - X 0 * X 2 ^ 2) := by
   simp [weierstrass, WeierstrassCurve.Projective.polynomial, ← sub_eq_add_neg]
 

@@ -105,10 +105,6 @@ theorem alike_near {Y : X.Over} {H} {p Q Z : Deg H} {J 𝓣 𝓑 ε} {M : Bool �
       ((Transport.ground Y).toRingHom.comp (moveHom J)) (f - a) * Y.fn σ by rw [map_sub, sub_mul]; exact (sub_sub_sub_cancel_left ..).symm]
     exact (norm_sub_le ..).trans ((add_le_add r.near ((rank_mul_le_left ..).trans ((norm_hom ..).trans_le near.2))).trans (add_halves θ).le)⟩
 
-theorem alike_large {Y : X.Over} {H} {p Q Z : Deg H} {J 𝓣 𝓑 ε} {M : Bool → Y.Mod H} {R} (B : Diagonal.Fibration X) (cp : Cvx p) (cZ : Cvx Z) (z : 0 ≤ Z.1)
-    (h : Alike p Q Z (fun e => nearIn (.range (emb B.Ω X.F)) (e • Z.1)) J 𝓣 𝓑 ε M R) : Alike p Q Z (fun e => nearIn (.range (emb B.L X.F)) (e • Z.1)) J 𝓣 𝓑 ε M R :=
-  alike_near (eventually_small B) cp cZ z h
-
 end
 
 set_option maxHeartbeats 800000 in

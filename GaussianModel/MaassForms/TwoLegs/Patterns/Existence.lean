@@ -112,9 +112,6 @@ theorem HasPatterns.map (h : HasPatterns L) (φ : SitedFieldEmbedding L L') (n :
   obtain ⟨Y, y, h⟩ := h u v w
   exact ⟨φ Y, n Y y, by simpa only [← φ.map_inf, φ.rk_eq]⟩
 
-theorem hasPatterns_of_chargedBits (B : Statement.BitPermutationGraphs L) (φ : Emb L L') (n : ∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) : HasPatterns L' :=
-  ((Patterns.hasModels_of_chargedBits B).map φ n).hasPatterns
-
 theorem hasPatterns_of_hasReadings [Motives.HasReadings L] (φ : Emb L L') (n : ∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) : HasPatterns L' :=
   (Patterns.hasModels_of_hasReadings.map φ n).hasPatterns
 

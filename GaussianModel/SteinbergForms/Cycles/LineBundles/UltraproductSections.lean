@@ -310,9 +310,6 @@ theorem Γ_preimage {f : X.Big.Map μ κ} (c : X.const f.graph) (q : On R.sites�
     mem_pow.2 (Sum.rec (mem_pow.1 m) (mem_pow.1 (Lin.Map.image_le_iff.1 (image_pow_le (On.indep_compl R.on_space q).symm) m |> Lin.Map.mem_preimage.1)) ·)
   simpa [n, R.inf_le_Γ q c ⟨Lin.Map.rel_graph.2 rfl, n⟩] using congr(Sum.elim x (f x) ∈ $e)
 
-theorem map_Γ_le (f : Mat κ μ) : (R.Γ A).map f ≤ R.Γ (A.map f) :=
-  map_le_iff.2 ((R.sections_mono (map_le_iff.1 le_rfl)).trans ((R.Γ_comap (Class.map _ ho) f).trans_le inf_le_left))
-
 end
 
 theorem eventually_jets (o : ∀ i, On R.sitesᶜ (a i)) (c : ∀ i, (X.vars i).const (z i)) (l : ulim X.𝒰 z ≤ R.Γ (ulim X.𝒰 a)) :

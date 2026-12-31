@@ -49,13 +49,6 @@ variable (X) in
 theorem exists_norm_mul_le : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [OpField R] [Algebra k R] (x y : ClassSpace X R), ‖x * y‖ ≤ C * ‖x‖ * ‖y‖ :=
   let ⟨C, C0, h⟩ := exists_norm_cap_le (.id X); ⟨C, C0, fun R _ _ x y => act_id x y ▸ h R R R _ x y⟩
 
-variable (X) in
-theorem eventually_mul_cl : ∀ᶠ d in atTop, ∀ (R : Type) [OpField R] [Algebra k R] (E F : X.Rep R), E.Syzygy d → F.IsSheaf →
-    ((Pairing.sites k R).product E F).IsSheaf ∧ E.cl * F.cl = ((Pairing.sites k R).product E F).cl := by
-  filter_upwards [eventually_cap_cl (.id X)] with d h R _ _ E F s t
-  have l := (Pairing.sites k R).product_congr (Pairing.like_pull_self E) (.refl F)
-  exact (h R R R _ E F s t).imp l.isSheaf fun e => (act_id ..).symm.trans (e.trans l.cl)
-
 theorem twist_mul (g : X.G) (x y : ClassSpace X R) : twist g x * y = twist g (x * y) := by rw [← act_id, ← act_id, twist_cap]; rfl
 theorem mul_twist (g : X.G) (x y : ClassSpace X R) : x * twist g y = twist g (x * y) := by rw [← act_id, ← act_id, cap_twist]
 theorem twist_eq_mul (g : X.G) (x : ClassSpace X R) : twist g x = twist g 1 * x := by rw [twist_mul, one_mul]

@@ -7,7 +7,8 @@ import GaussianModel.Foundations.MovingDivisors.Main
 import GaussianModel.Foundations.Fibres.Main
 import GaussianModel.Foundations.Graphs.Main
 import GaussianModel.Foundations.Hecke.Main
-import GaussianModel.Foundations.CategoriesAndStructures.Example
+import GaussianModel.Foundations.CategoriesAndStructures.Constants
+import GaussianModel.Foundations.CategoriesAndStructures.CategoryOfStructure.Code
 
 namespace GaussianFoundations
 

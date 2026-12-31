@@ -25,9 +25,6 @@ theorem fib_sup (h : Y ≤ ball 0) (Z : K.Mod ι) : fib (Y ⊔ Z) = fib Y ⊔ fi
 
 theorem fib_sup' (Y : K.Mod ι) (h : Z ≤ ball 0) : fib (Y ⊔ Z) = fib Y ⊔ fib Z := by rw [sup_comm, fib_sup h, sup_comm]
 
-theorem fib_finsetSup {F : Finset β} {Y : β → K.Mod ι} (h : ∀ a ∈ F, Y a ≤ ball 0) : fib (F.sup Y) = F.sup fun a => fib (Y a) := by
-  induction F using Finset.cons_induction <;> simp_all [fib_sup]
-
 theorem fib_sup_of_le (Y : K.Mod ι) (l : Z ≤ ball t) (h : 0 < t) : fib (Y ⊔ Z) = fib Y := by
   simp [fib_sup' Y (l.trans (ball_le_ball h.le)), fib_eq_bot l h]
 
@@ -57,16 +54,6 @@ theorem red_sup_of_disjoint' (h : Disjoint (red A) (red B)) : red (A ⊔ B) = re
 theorem red_inf_of_codisjoint' (h : Codisjoint (red A) (red B)) : red (A ⊓ B) = red A ⊓ red B :=
   red.map_inf_iff.2 (red.map_sup_of_rk (by simpa [h.eq_top] using rk_le_card _))
 
-theorem fib_inf (h : red (span Y ⊔ span Z) ≤ fib Y ⊔ fib Z) : fib (Y ⊓ Z) = fib Y ⊓ fib Z := by
-  obtain ⟨A, a, e⟩ := exists_lat_le Y
-  obtain ⟨B, b, e'⟩ := exists_lat_le Z
-  refine (fib.inf_le Y Z).antisymm ?_
-  rw [← e, ← e'] at h ⊢
-  rw [← red.map_inf_iff.2 ((red.sup_le A B).antisymm' ((red.mono (by simpa using span.mono (sup_le_sup a b))).trans h))]
-  exact red_le_fib (by rw [lat_inf]; gcongr)
-
-theorem fib_inf_of_codisjoint (h : Codisjoint (fib Y) (fib Z)) : fib (Y ⊓ Z) = fib Y ⊓ fib Z := fib_inf (by simp [h.eq_top])
-
 theorem le_sup_twist_of_le (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (s : ℝ) : Y ≤ Z ⊔ twist s Y := by
   obtain ⟨n, hn⟩ := Archimedean.arch s h
   refine le_trans ?_ (sup_le_sup_left (antitone_twist Y hn) Z); clear hn
@@ -75,9 +62,6 @@ theorem le_sup_twist_of_le (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (s : ℝ) : Y
   | succ n ih =>
     refine ih.trans (sup_le le_sup_left (((twist _).mono l).trans ?_))
     simp only [Hom.map_sup, twist_twist, succ_nsmul]; exact sup_le_sup_right (twist_le _ (by positivity)) _
-
-theorem nakayama_of_within (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (w : Y ≲ Z := by within) : Y ≤ Z :=
-  let ⟨s, w⟩ := w; (le_sup_twist_of_le l h s).trans (sup_le le_rfl w)
 
 theorem nakayama' (l : Y ≤ Z ⊔ twist t Y) (h : 0 < t) (c : ∀ C, sub C ≤ Y → sub C ≤ Z) : Y ≤ Z := by
   obtain ⟨R, rfl⟩ := exists_image Y
@@ -116,8 +100,6 @@ theorem rk_lead_le (t : ℝ) (Y : K.Mod ι) : rk (lead t Y) ≤ rk (span Y) := b
 theorem lead_le_of_le_sup_ball (l : Y ≤ Z ⊔ ball s) (h : t < s) : lead t Y ≤ lead t Z := by simpa [h] using lead_mono (le_refl t) l
 theorem lead_sup_le (t : ℝ) (Y Z : K.Mod ι) : lead t Y ⊔ lead t Z ≤ lead t (Y ⊔ Z) := by simpa only [lead, Hom.map_sup] using fib.sup_le ..
 theorem lead_inf_le (t : ℝ) (Y Z : K.Mod ι) : lead t (Y ⊓ Z) ≤ lead t Y ⊓ lead t Z := by simpa only [lead, Hom.map_inf] using fib.inf_le ..
-theorem lead_map_le (t : ℝ) (f : Mat ι κ) (Y : K.Mod ι) : (lead t Y).map f ≤ lead t (Y.map f) := by simpa [lead] using fib.map_le ..
-theorem lead_comap_le (t : ℝ) (f : Mat κ ι) (Y : K.Mod ι) : lead t (Y.comap f) ≤ (lead t Y).comap f := by simpa [lead] using fib.comap_le ..
 theorem lead_sup (h : Y ≤ ball t) (Z : K.Mod ι) : lead t (Y ⊔ Z) = lead t Y ⊔ lead t Z := by simp [lead, fib_sup, twist_le_iff, h]
 theorem lead_map (f : Mat ι κ) (h : Y ≤ ball t) : lead t (Y.map f) = (lead t Y).map f := by simp [lead, fib_map, twist_le_iff, h]
 @[simp] theorem lead_prod (t : ℝ) (Y : K.Mod ι) (Z : K.Mod κ) : lead t (Y.prod Z) = (lead t Y).prod (lead t Z) := by simp [lead]

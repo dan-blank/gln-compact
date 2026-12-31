@@ -143,16 +143,4 @@ theorem torFree_of_class (P : Ideal R → Prop)
   · exact t.of_regular S m le
   · exact fun u hu => (ih _ (lt_of_le_not_ge (fun _ => Ideal.mul_mem_right a I) le) q).eq_zero (t _ ((lTensor_inclusion _ u).trans hu))
 
-theorem flat_of_torFree [IsLocalRing R] [IsLocalHom (algebraMap R S)] (h : TorFree N (maximalIdeal R)) : Module.Flat R N := by
-  refine Module.Flat.iff_lTensor_injective'.2 fun I => (torFree_of_class S (fun _ => True) (fun I _ => ?_) trivial).injective
-  obtain rfl | n := eq_or_ne I ⊤
-  · exact .inl torFree_top
-  obtain rfl | lt := (le_maximalIdeal n).eq_or_lt
-  · exact .inl h
-  obtain ⟨a, m, n⟩ := SetLike.exists_of_lt lt
-  exact .inr ⟨a, n, map_nonunit _ a m, trivial, trivial⟩
-
-theorem flat_of_isWeaklyRegular [IsLocalRing R] [IsLocalHom (algebraMap R S)] (e : .ofList l = maximalIdeal R) (h : IsWeaklyRegular N l) :
-    Module.Flat R N := flat_of_torFree S (e ▸ torFree_ofList h)
-
 end RamanujanBound.RegularLocal

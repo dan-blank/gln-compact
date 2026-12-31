@@ -6,29 +6,6 @@ open GaussianFoundations.Laurent Function PowerSeries Series
 
 variable {B : Type} [Ring B] {γ : Type*} [MulAction 𝔖 γ] {z : γ} {m : ℕ}
 
-theorem division_linear {p β : B} (i : p * p = p) (l : p * β = β) (r : β * p = β) (c : Contracts (β * ·)) :
-    Division (C (1 - p - β) + C p * X) (fun _ : Unit => p) fun _ => C p := by
-  obtain ⟨ev, I, one, lin, x, -, ker⟩ := Contracts.exists_ideal (B := B) (T := DistribSMul.toLinearMap Bᵐᵒᵖ B β) c p
-  replace x (f) : ev (X * f) = β * ev f := x f
-  have const (b) : ev (C b) = p * b := by simpa [one] using lin 1 b
-  have idem (f) : p * ev f = ev f := by rw [← tail_zero f, tail_eq 0]; simp [x, const, mul_add, ← mul_assoc, i, l]
-  have span (f) : f - ∑ _ : Unit, C p * C (ev f) ∈ I := by simp [ker, lin, const, i, idem]
-  have k : IsBasisMod C I (fun _ : Unit => p) fun _ => C p :=
-    ⟨fun _ => i, by simp [← map_mul, i], fun f => ⟨_, span f⟩, by simp +contextual [ker, lin, const, i]⟩
-  have e (b) : (C (1 - p - β) + C p * X) * C b = C (b - p * b - β * b) + X * C (p * b) := by simp [add_mul, sub_mul, (commute_X (C p)).eq, mul_assoc]
-  obtain rfl : I = img (C (1 - p - β) + C p * X) := by
-    refine (k.le_of_hasSums (hasSums_img _) (mem_img.2 ⟨C (1 - p), ?_⟩) fun _ => mem_img.2 ⟨C p, ?_⟩).antisymm ?_
-    · rw [e]; simp [k.rem_eq (span _), one, ← map_mul, mul_sub, i, r]
-    · rw [e]; simp [k.rem_eq (span _), x, const, ← map_mul, i, r, l, neg_add_eq_sub]
-    · simp [ker, one, const, (commute_X (C p)).eq, x, i, l, r]
-  refine ⟨k, regular_of_const fun f z => ?_⟩
-  have k (n) := congrArg (coeff n) z
-  simp only [add_mul, map_add, mul_assoc, coeff_C_mul, map_zero] at k
-  have u := Contracts.eq_zero (T := .mulLeft β) c (q := fun n => p * coeff n f) (fun n => by
-    simpa [mul_add, ← mul_assoc, mul_sub, i, l, r, neg_add_eq_sub, sub_eq_zero] using congrArg (p * ·) (k (n + 1))) 0
-  have w := k 0
-  rw [← r] at w; simpa [-coeff_zero_eq_constantCoeff, coeff_zero_X_mul, sub_mul, mul_assoc, u] using w
-
 theorem Series.coeff_basis {F : ℕ → B} (z : ∀ i ≥ m, F i = 0) (r : Fin m → B) (n) :
     coeff n (∑ i : Fin m, monomial i (F i) * C (r i)) = F n * if h : n < m then r ⟨n, h⟩ else 0 := by
   simp only [map_sum, coeff_mul_C, coeff_monomial]

@@ -39,8 +39,6 @@ variable (S : Members Ω)
 
 def member (m : Member) : Ω.Sub Unit := S.act m S.coord
 
-theorem mirror_fixed (g) : S.mirror (S.fixed g) = S.fixed (g * fricke) := S.mirror_fixedOn g 0
-
 def value (g : G) (m : Member) (e : Cls := 0) : Ω.Sub Unit := S.act m (S.fixed (m.g * g * dil (m.leg 0 / m.leg 1)) (e + (m.leg 0 / m.leg 1).cls))
 
 def sys (m : Member) : Sys Ω := Maass.sys ⊤ (S.member m)

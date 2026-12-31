@@ -104,10 +104,6 @@ theorem add_mem_points (a : φ ∈ points P) (b : ψ ∈ points Q) : φ + ψ ∈
 
 theorem _root_.Grand.IsPolytope.nonempty (p : IsPolytope P) : (points P).Nonempty := (p.exists_vertex 0).imp fun _ h => h.2
 
-theorem _root_.Grand.IsPolytope.le_of_points (p : IsPolytope P) (h : points P ⊆ points Q) : P ≤ Q := fun G =>
-  have ⟨_, e, m⟩ := p.exists_vertex G
-  e ▸ h m G
-
 variable [Module ℚ E]
 
 theorem farkas (s : Finset ι) (a : ι → E) (b : E) (h : ∀ x : E →ₗ[ℚ] ℚ, (∀ i ∈ s, 0 ≤ x (a i)) → 0 ≤ x b) :

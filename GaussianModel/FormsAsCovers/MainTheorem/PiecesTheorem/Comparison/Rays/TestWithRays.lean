@@ -48,12 +48,8 @@ variable {𝕊 P} (δ : LocalTestData 𝕊 P)
 
 def pull : (𝕊.base.Place → ℝ) →ₗ[ℝ] P → ℝ := .funLeft ℝ ℝ δ.place ∘ₗ 𝕊.base.pull
 
-theorem pull_convex ⦃u⦄ (c : IsConvex u) : IsConvex (δ.pull u) := δ.convex (𝕊.base.isPull.convex c)
-
 theorem above : IsAbove (n := Graph.base G.n) (chainOf (Far.Wild.Base.chained 𝕊.T 𝕊.target.square.full)) (δ.pr · |>.det) (δ.pull ∘ₗ lowering 𝕊.target.square.full) :=
   funext δ.det ▸ isAbove_over _ δ.unit
-
-theorem chains : Graph.IsChains (chainOf 𝕊.base) := 𝕊.base_chains
 
 instance (priority := high) plains : HasPlainBands (δ.pr · |>.det) :=
   have k : Follows (𝕊.det δ.o) (δ.pr · |>.det) (.funLeft ℝ ℝ δ.place ∘ₗ 𝕊.cut δ.o : _ →ₗ[ℝ] _) := by rw [funext δ.det]; exact (𝕊.follows_cut δ.o).comp (follows_comp δ.place)

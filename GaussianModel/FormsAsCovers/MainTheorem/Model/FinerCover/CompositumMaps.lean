@@ -44,14 +44,6 @@ theorem small_of_maps (h : Compositum.Maps σ W.𝓚 W'.𝓚 e) : Tendsto (Forms
     convert same (x.central.copy g) using 1
     exacts [funext₂ fun m n => (map_smul (OpHom.ofFEmb σ) ..).symm, rfl]
 
-theorem Hom.change_comm {a b : ℕ} {U : Source a} {V : Source b} (f : W.Hom U) (f' : U.Hom W') (g : W.Hom V) (g' : V.Hom W')
-    (emb : ∀ X : W.Ω.Sub (Unit ⊕ Unit), f'.emb (f.emb X) = g'.emb (g.emb X)) (exp : ∀ ψ, f'.exp (f.exp ψ) = g'.exp (g.exp ψ)) :
-    f'.change.hom.comp f.change.hom = g'.change.hom.comp g.change.hom := GaussianFoundations.Laurent.Generates.ext W.scalars.generates <| by
-  rintro (x | ψ)
-  · simp only [Sum.elim_inl, OpHom.comp_apply, change_emb]
-    exact congrArg _ (Op.graph_inj.1 (by simp only [Laurent.graph_ofFEmb, emb]))
-  · simp only [Sum.elim_inr, OpHom.comp_apply, change_x, exp]
-
 end Source
 
 variable {L : Lin} [World L] [Arith L] {n u N : ℕ} [HasField n] [NeZero n] {ι : Type} [Finite ι]
@@ -85,21 +77,11 @@ def source (same : T₀.ground = T.ground) : T₀.source.Hom T.source := .ofMaps
     obtain ⟨_, _, _, C⟩ := T
     cases same; exact fun A m => ⟨A, m, rfl⟩
 
-theorem source_emb (same : T₀.ground = T.ground) : (∀ X : Lin.Sub _ ι, (f.source same).emb (T₀.variety.left X) = T.variety.left X) ∧
-    ∀ X : Lin.Sub _ ι, (f.source same).emb (T₀.variety.right X) = T.variety.right X := by
-  obtain ⟨_, _, G, C₀⟩ := T₀
-  obtain ⟨_, _, _, C⟩ := T
-  cases same; exact ⟨fun _ => rfl, fun _ => rfl⟩
-
 variable (𝓖 𝓗) in
 def expPower (u : ℕ) : (∀ j, (kinds 𝓖 𝓗 S₀ u j).E) →+ ∀ j, (kinds 𝓖 𝓗 S u j).E := .mk' (fun v j => f.onFactor 𝓖 𝓗 j.1 (v j)) fun _ _ => funext fun _ => map_add ..
 
 theorem expPower_single (j : Index u) (ψ) : f.expPower 𝓖 𝓗 u (Pi.single j ψ) = Pi.single j (f.onFactor 𝓖 𝓗 j.1 ψ) :=
   funext (Pi.apply_single (fun j : Index u => f.onFactor 𝓖 𝓗 j.1) (fun _ => map_zero _) j ψ)
-
-theorem expPower_expo_eq_expo_exp (i ψ) : f.expPower 𝓖 𝓗 u (expo 𝓖 𝓗 S₀ i ψ) = expo 𝓖 𝓗 S i (f.exp 𝓖 𝓗 ψ) := by
-  rw [← Finset.univ_sum_single ψ]; simp only [map_sum]
-  exact Finset.sum_congr rfl fun b _ => by rw [Square.copyExponentMap_single, expPower_single, exp_single, Square.copyExponentMap_single]
 
 def power (same : T₀.ground = T.ground) (a : T₀.IsFull) (b : T.IsFull) (e : N = 2 + (u + 1) * (2 * frank n - 2)) : (Square.small a e).Hom (Square.small b e) :=
   .ofMaps (σ := Ground.castPower same u) (e := f.expPower 𝓖 𝓗 u) (by
@@ -116,12 +98,6 @@ def power (same : T₀.ground = T.ground) (a : T₀.IsFull) (b : T.IsFull) (e : 
     obtain ⟨_, _, G, C₀⟩ := T₀
     obtain ⟨_, _, _, C⟩ := T
     cases same; exact fun A m => ⟨A, m, rfl⟩
-
-theorem power_emb (same : T₀.ground = T.ground) (a b) (e : N = 2 + (u + 1) * (2 * frank n - 2)) (i) (X : Lin.Sub _ ι) :
-    (f.power same a b e).emb ((Square.homSmall a e i).emb X) = (Square.homSmall b e i).emb ((f.source same).emb X) := by
-  obtain ⟨_, _, G, C₀⟩ := T₀
-  obtain ⟨_, _, _, C⟩ := T
-  cases same; rfl
 
 end Total.Surface.Hom
 end FormsAsCovers.Summit

@@ -29,14 +29,6 @@ theorem sum_factors_le (h : Factors D div) : ∀ᶠ p : Nat.Primes in cofinite, 
   refine Finset.sum_le_sum fun 𝔭 m => le_trans ?_ (le_mul_of_one_le_left n (logb_pnorm_mem m).1)
   split; exacts [k _ ‹_›, n]
 
-theorem factors_map [World L'] (h : Factors D div) (φ : WeakExt L L') : Factors (φ.primes D) (φ.div <| div ·) where
-  nonneg 𝔭 := by simpa [h.nonneg] using φ.div_sup 0 (div 𝔭)
-  divisorDegree_div 𝔭 := (φ.divisorDegree_div _).trans (h.divisorDegree_div 𝔭)
-  div_inf n := by rw [← φ.div_inf, h.div_inf n, map_zero]
-  sum := h.eventually_ddeg_abs_sub_eq_zero.mono fun p e => by
-    rw [finsum_cond_eq_sum_of_cond_iff _ fun _ => (mem_primesAbove (p := p)).symm, ← e, ← φ.divisorDegree_div]
-    simp only [abs, φ.div_sup, map_neg, map_sub, map_sum, map_smul, φ.primes_div]
-
 variable [Sheaves L] [Places L] {θ : Classes D Y}
 
 theorem distAt_le_chance (h : Factors D div) : ∀ᶠ p : Nat.Primes in cofinite, ∀ 𝔭, pnorm 𝔭 = p → ∀ (X X' : L.Sub ι), ∀ t > 0, ∀ η ≥ 0,
@@ -138,13 +130,6 @@ theorem isCode {A} (a : IsLipschitz q div A) : θ.IsCode A := by
   · simpa [deg, Flow.exp, Real.exp_add, Real.exp_neg, Real.exp_log (prime_pos p), div_eq_mul_inv, mul_assoc] using
       ((k p m).2 𝔭 (mem_primesAbove_of_eq deg) (deg ▸ p.2) (c * (q.map (primeClass 𝔭))⁻¹) 1 le_rfl).trans l.le
   · grw [← Finset.sum_mul, sum_primesIn_le]; linarith
-
-theorem isCode_map [World L'] [Sheaves L'] [Places L'] (φ : Ext L L') {D'} {θ' : Classes D' Y} (o' : GivesPrimeIdealClasses q (φ.div <| div ·) θ') (h : θ.IsCode A) :
-    θ'.IsCode fun c => φ (A c) := by
-  refine ⟨φ.isometry.uniformContinuous.comp h.uniformContinuous, fun ε e => (h.cheap ε e).imp fun C k c => ?_, o'.crosses_iff.2 ?_⟩
-  · obtain ⟨X, b, d, l⟩ := k c
-    exact ⟨φ X, φ.bdl_iff.2 b, (φ.dist_eq ..).trans_le d, (φ.ht_eq b).trans_le l⟩
-  · simpa only [MeanRule, ← map_smul, φ.distAt_eq] using o.crosses_iff.1 h.crosses
 
 theorem isCode_quotient {q' : Onto F Y'} {f : Y →ₜ* Y'} (e : ∀ c, f (q.map c) = q'.map c) {A} (a : IsLipschitz q' div A) : θ.IsCode fun c => A (f c) := by
   obtain ⟨θ', o'⟩ := exists_primeIdealClasses_of_factors q' o.factors

@@ -86,8 +86,6 @@ theorem HasBoundedDistortion.smul (h : HasBoundedDistortion z B) {c : F} (n : c 
 
 theorem rowBall_mono : Monotone levelSubgroup₈ := fun _ _ l _ h => le_trans h (pow_le_pow_right₀ one_lt_prime.le l)
 
-theorem matricesWithRowsInSubgroup_mono : Monotone matricesWithRowsInSubgroup := fun _ _ l _ h j => rowBall_mono l (h j)
-
 theorem eventually_mem_matricesWithRowsInSubgroup (a) : ∀ᶠ m in atTop, a ∈ matricesWithRowsInSubgroup m :=
   eventually_all.2 fun _ => (tendsto_pow_atTop_atTop_of_one_lt one_lt_prime).eventually_ge_atTop _
 

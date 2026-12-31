@@ -1,7 +1,8 @@
 import GaussianModel.FormsAsCovers.Period.Satake
 import GaussianModel.FormsAsCovers.Period.Summands
 import GaussianModel.FormsAsCovers.Period.CountableProfiles
-import GaussianModel.FormsAsCovers.Period.Uniform
+import GaussianModel.FormsAsCovers.Period.Cover
+import GaussianModel.FormsAsCovers.Period.GenericModules.Main
 import GaussianModel.FormsAsCovers.Period.Places.OrdinaryPrimes
 
 namespace FormsAsCovers.Period
@@ -59,17 +60,6 @@ theorem LiesOver.rules [Countable 𝒯] (count : A.Countable) (good : ∀ J ∈ 
   refine ⟨loc sum (tests l) M thick, fun 𝔭 o angles satake => ⟨_, Polynomial.supp_subset_range (Nat.lt_succ_of_le (natDegree_heckePoly _)), fun L => ?_⟩⟩
   exact rel (t := fun 𝔭 s => K.net.test T.2 (weightAt N φ 1 s) (D.special 𝔭 ∘ Subtype.val) χ) l sum
     (fun s => by simpa only [weightAt, same] using bound ⟨_, s, rfl⟩ 𝔭 o l) (dec 𝔭 o satake angles (l.isTest.choose_spec.mono fun _ _ => trivial) L) M thick
-
-theorem LiesOver.any_fibre {J ψ s U c} (j : J ∈ A) (good : B.prime J ∉ S) (m : ψ ∈ 𝒯) (w : Window (1 / 16) s ψ) (u : U ∈ (total P).Div)
-    (adm : K.atlas.Admits (weightAt N φ 1 s).support (U ∘ Subtype.val) c) (le : ∀ p : Ω, 0 < D.fibre J p → D.band ψ p ≤ U p) :
-    ∀ᶠ T in (total P).rich ×ˢ (space Ω).rich, ∀ ⦃ρ χ χ₀ M f d τ⦄, D.Localises Subtype.val T.1 T.2 ρ χ χ₀ → HasDensity A 𝒯 (1 / 16) (D.test φ K ρ χ M) f →
-      D.IsFibreTest Subtype.val K.net (weightAt N φ 1 s) ψ U T.1 χ₀ d τ → τ (T.1.cone (D.band ψ) M) = d * ∫ σ, ψ σ * f σ := by
-  obtain ⟨_, _, b⟩ := K.net_bounded
-  filter_upwards [D.isFibreTest_cone K.net total_comp supply b (h.hasTest K tame good 1 s) m u adm le,
-    ((D.fibre_eq (f := weightAt N φ 1 s) K.net total_lift total_comp m u).and (Space.eventually_div (D.band_mem_div m))).prod_inl _,
-    (Space.eventually_div (D.fibre_div J)).prod_inl _] with T one e div ρ χ χ₀ M f d τ l k t
-  have eff : T.1.Eff _ := ⟨e.2, D.band_nonneg supply m⟩
-  rw [e.1 t (one l) (Sheaves.liesOn_cone eff M), ← k.eq J j ψ m s w, test, box, T.1.cone_comm eff ⟨div, D.fibre_nonneg J⟩]
 
 end Base
 

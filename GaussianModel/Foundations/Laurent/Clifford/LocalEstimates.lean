@@ -68,17 +68,6 @@ theorem traceless (z : Subgroup.center G = ⊥) (ρ : Irrep G) : ∃ C ≥ 0, �
     simpa [Function.comp_def, trace_diff z, e] using (((trace ρ).map.toContinuousLinearMap.isBigO_comp _ _).trans
       (remainder_isBigO ρ.continuous)).comp_tendsto ((continuous_const_mul g⁻¹).tendsto' g 1 (by simp))
 
-theorem exists_remainder (ρ : Irrep G) : ∃ (s : Finset (Irrep G)) (C : ℝ), ∀ g, ‖ρ.hom g - 1 - diff ρ.hom (Log g)‖ ≤ C * ‖∑ σ ∈ s, ‖σ.hom g - 1‖ ^ 2‖ := by
-  classical
-  obtain ⟨s, h⟩ := Irrep.exists_faithful (G := G)
-  have c (σ : Irrep G) : Continuous fun g => σ.hom g - 1 := σ.continuous.sub continuous_const
-  refine ⟨insert ρ s, (bound_of_local ((c ρ).fun_sub ((diff ρ.hom).continuous.comp' continuous_Log))
-    (continuous_finsetSum _ fun σ _ => (c σ).norm.fun_pow 2) fun g e => ?_).imp fun _ => And.right⟩
-  obtain rfl := h g fun σ m => by
-    simpa [sub_eq_zero] using (Finset.sum_eq_zero_iff_of_nonneg fun _ _ => sq_nonneg _).1 e σ (Finset.mem_insert_of_mem m)
-  exact (remainder_isBigO ρ.continuous).trans (.of_norm_le fun g => by
-    simpa using Finset.single_le_sum (f := fun σ : Irrep G => ‖σ.hom g - 1‖ ^ 2) (fun _ _ => sq_nonneg _) (s.mem_insert_self ρ))
-
 theorem eq_zero_of_diff {X : Alg G} (h : ∀ ρ : Irrep G, diff ρ.hom X = 0) : X = 0 :=
   eq_of_Exp_eq fun t => by simpa using Irrep.eq_one fun ρ => (diff_eq_zero ρ.continuous).1 (h ρ) t
 

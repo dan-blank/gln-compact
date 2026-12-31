@@ -96,17 +96,5 @@ theorem Covers.hullIn_le (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over 
   grw [h.hull_le (by positivity), ← lt]
   exact le_of_eq (by field)
 
-theorem HasShare.hullIn_sub_le [Complete Ω] (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (p : ∀ᶠ n in 𝓕.𝒰, 0 < κ n) (l : 0 ≤ Λ) (o : Λ ≤ Λ') :
-    σ * (𝓕.hullIn K κ Λ' - 𝓕.hullIn K κ Λ) ≤ 𝓕.hullIn X κ Λ' - 𝓕.hullIn X κ Λ := by
-  refine le_of_tendsto_of_tendsto (h.share.mul ((h.sourced.tendsto_hullIn p (l.trans o)).sub (h.sourced.tendsto_hullIn p l)))
-    ((tendsto_hullIn x p (l.trans o)).sub (tendsto_hullIn x p l)) ?_
-  filter_upwards [x, h.sub, p] with n x k p
-  have u := mul_pos p (𝓕.sq_unit_pos n)
-  generalize κ n * 𝓕.unit n ^ 2 = κ at u ⊢
-  have := x.pos
-  have h := k.unnormalisedHull_sub_le x.source (mul_nonneg u.le l) (mul_le_mul_of_nonneg_left o u.le)
-  simp only [x.raw_eq_rank_mul_hull, ← Sys.rank_mul_hull k.source (mul_nonneg u.le l), ← Sys.rank_mul_hull k.source (mul_nonneg u.le (l.trans o))] at h
-  linear_combination (norm := (apply le_of_eq; field)) h / ((X n).rank * κ)
-
 end Family
 end SteinbergRankThree.Hodge

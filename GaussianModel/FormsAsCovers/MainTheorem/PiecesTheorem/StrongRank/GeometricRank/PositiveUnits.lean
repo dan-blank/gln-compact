@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.RayContainsDivisor
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.AdditionalUnits
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankAgreement.TermRays
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Tower.BaseIsCover
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.BaseAtlas
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.FinerCovers.InvariantShapes
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.FinerBases.SameConstants

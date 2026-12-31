@@ -122,17 +122,4 @@ theorem bijective_dilation (b : Bijective ϖ) : Bijective (dilation κ 𝒥 ϖ) 
     (Lin.Map.isUnit_iff.1 (codilation_mul_dilation r c ▸ (Lin.Map.isUnit_iff.2 (bijective_each (κ := κ) b)).pow (Nat.card κ))).1
   ⟨i, (Lin.Map.injective_iff_surjective _ rfl).1 i⟩
 
-theorem dilation_mem {M : Submonoid (L.Map κ κ)} (h : ∀ j, carry κ 𝒥 j * each κ ϖ + (1 - carry κ 𝒥 j) ∈ M) :
-    (shear κ 𝒥 ∈ M → dilation κ 𝒥 ϖ ∈ M) ∧ (inverseShear κ 𝒥 ∈ M → codilation κ 𝒥 ϖ ∈ M) := by
-  let N : AddSubmonoid (ℕ → ℕ) := ⟨⟨{n | ∑ j ∈ range (Nat.card κ + 1), carry κ 𝒥 j * each κ ϖ ^ n j ∈ M}, fun a b => by
-    have := M.mul_mem a b
-    rw [sum_mul_sum_orthogonal orthogonal_carry fun _ k => (c k).pow_left _] at this; simpa [pow_add] using this⟩, by simp [sum_carry r]⟩
-  have k (n : ℕ → ℕ) : n ∈ N := by
-    refine (congrArg (· ∈ M) (sum_congr rfl fun j m => ?_)).mp <| N.sum_mem (t := range (Nat.card κ + 1)) fun j m =>
-      N.nsmul_mem (x := Pi.single j 1) ((congrArg (· ∈ M) ?_).mp (h j)) (n j)
-    · congr 2; simp [Pi.single_apply, -mem_range, m]
-    · rw [← sum_carry (𝒥 := 𝒥) r, ← sum_erase_eq_sub m, ← add_sum_erase _ _ m]
-      exact congrArg₂ _ (by simp) (sum_congr rfl (by simp +contextual))
-  exact ⟨fun s => mul_mem s (k _), mul_mem (k _)⟩
-
 end RankTwoForms.Integers.Gauss

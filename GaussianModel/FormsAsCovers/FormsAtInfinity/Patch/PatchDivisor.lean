@@ -84,9 +84,6 @@ theorem cast_single (i : Fin n) : (fun k => ((Pi.single i 1 : Fin n → ℚ) k :
 theorem lattice_nat_le {y : Fin n → 𝔸f} (h : y ∈ lattice (Fin n) M) : y ∈ lattice (Fin n) 1 :=
   lattice_le_one h
 
-theorem ratF_single_mem (i : Fin n) : ratToFinite (Pi.single i 1) ∈ lattice (Fin n) 1 :=
-  mem_lattice_one.2 fun k => by by_cases e : k = i <;> simp [e]
-
 theorem trace_eq (b : BlurredBall n j) : b.q.trace = ∑ i, b.quad (Pi.single i 1) := by simp [trace, BallForms.quad]
 
 theorem trace_pos (h : c.IsSmoothedChain b) : 0 < b.q.trace := by

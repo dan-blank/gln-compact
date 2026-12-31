@@ -60,9 +60,6 @@ theorem Valued.Measure.mnorm_eq (a : E) : distInMeasureFromZero a = size a := le
 @[simp] theorem distInMeasureFromZero_smul (g : 𝔖) : distInMeasureFromZero (g • a) = distInMeasureFromZero a := by simp [mnorm_eq, size]
 @[simp] theorem ValuedFieldHom.distInMeasureFromZero_map (φ : E →ᵥ E') : distInMeasureFromZero (φ a) = distInMeasureFromZero a := by simp [mnorm_eq, size]
 
-theorem distInMeasureFromZero_add_le (a b : E) : distInMeasureFromZero (a + b) ≤ distInMeasureFromZero a + distInMeasureFromZero b :=
-  (dist_triangle _ (toMeas b) _).trans_eq (by rw [dist_toMeas, add_sub_cancel_right]; rfl)
-
 theorem distInMeasureFromZero_le_rank (a : E) : distInMeasureFromZero a ≤ ‖a‖ := mnorm_eq a ▸ size_le.2 fun n => (rks_div_le n a).trans (rks_le_rank ..)
 
 theorem distInMeasureFromZero_le_of_rks {b : E'} (h : ∀ s, 0 ≤ s → rks s a ≤ rks s b) : distInMeasureFromZero a ≤ distInMeasureFromZero b := by
@@ -192,15 +189,5 @@ instance Meas.complete [VComplete E] : CompleteSpace (Meas E) := vComplete_iff.1
 
 theorem exists_tendstoM [VComplete E] [l.NeBot] (h : TendstoM (fun p : α × α => f p.1 - f p.2) (l ×ˢ l) 0) : ∃ a, TendstoM f l a :=
   let ⟨a, t⟩ := CompleteSpace.complete (cauchy_toMeas.2 h); ⟨toMeas.symm a, tendstoM_iff.2 t⟩
-
-theorem exists_tendstoM_of_summable [VComplete E] {f : ℕ → E} (h : ∀ s, Summable fun n => rks s (f (n + 1) - f n)) : ∃ a, TendstoM f atTop a := by
-  refine VComplete.out f fun s => squeeze_zero (by simp) ?_ (cauchySeq_iff_tendsto_dist_atTop_0.1 (h s).hasSum.tendsto_sum_nat.cauchySeq)
-  rintro ⟨m, n⟩
-  simp only [sub_zero]
-  wlog k : n ≤ m
-  · rw [rks_sub_comm, dist_comm]
-    exact this h s n m (by omega)
-  rw [← Finset.sum_Ico_sub f k, Real.dist_eq, ← Finset.sum_Ico_eq_sub _ k]
-  exact (rks_sum_le ..).trans (le_abs_self _)
 
 end QuaternionForms

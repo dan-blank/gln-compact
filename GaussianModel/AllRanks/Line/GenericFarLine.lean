@@ -119,17 +119,4 @@ theorem frame_K (E) : (h.frame w).K E = T w (E.divisorProfile, w) := by
 
 end IsGeneric
 
-theorem FarSites.exists_ext [Countable I] [IsRich L] (r d) {j : SitedFieldEmbedding (Const L) (FieldUltrapower 𝒰 L)} (h : IsGeneric W j fun w l => ulim 𝒰 fun i => (x i).model W w l) :
-    ∃ e : h.line.Ext ((offsets τ x b (𝒰 := 𝒰) r d).line (fun _ => W.ordinary) fun i => Far.density_pos (x i).g), e.emb = .id _ ∧ (∀ u, e.pt u = (u, 0)) ∧
-      ∀ w, (e.frame (h.frame w)).K = ((offsets τ x b r d).frame (fun i => ((levels W).frame (w * Far.density (x i).g)).ordinary) w.2).K := by
-  have m (w : Pos) := (offsets τ x b r d).frame_mem (fun i => ((levels W).frame (w * Far.density (x i).g)).ordinary) w.2 (fun i => Far.density_pos (x i).g)
-    fun i => (levels W).scale_width (mul_pos w.2 (Far.density_pos _))
-  have K (w : Pos) (E : Divisor (FarGroup n) (Fin n → 𝔸)) : ((offsets τ x b r d).frame (fun i => ((levels W).frame (w * Far.density (x i).g)).ordinary) w.2).K
-      (E.push _ noOffset_injective) = (h.frame w).K E := by
-    rw [h.frame_K, frame_K]
-    exact congrArg (ulim 𝒰) (funext fun i => by rw [FarPoint.model, ← model_noOffset x b r d i _ w E.divisorProfile w w.2, E.divisor_profile_div]; rfl)
-  obtain ⟨e, a, c⟩ := Curve.exists_ext_of_wide (C := h.line) _ noOffset_injective (isFull _ _ _) fun v =>
-    have p := lt_max_of_lt_right (b := v) one_pos; ⟨_, h.frame_mem ⟨_, p⟩, by simp, _, m ⟨_, p⟩, by simp, K ⟨_, p⟩⟩
-  exact ⟨e, a, fun u => by rw [c]; rfl, fun w => Line.ext_frame_K e (h.frame_mem w) (m w) 0 fun ψ => by rw [a, c, ← K, Divisor.push_about]; rfl⟩
-
 end Grand

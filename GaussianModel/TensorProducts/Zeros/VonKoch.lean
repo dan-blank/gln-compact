@@ -53,12 +53,6 @@ theorem sums_eq : sums a = smoothed a (step 0 ·) := by ext; simp [smoothed_step
 
 theorem sums_one (t) : sums 1 t = cheb t := by simp [sums, cheb, Chebyshev.theta_eq_sum_primesLE]
 
-theorem smoothed_sub (h : ∀ u < α, g u = 0) (k : ∀ u < β, g' u = 0) (t) : smoothed a (fun u => g u - g' u) t = smoothed a g t - smoothed a g' t := by
-  simp only [smoothed, mul_sub, (hasSum_cut _ h t).summable.tsum_sub (hasSum_cut _ k t).summable]
-
-theorem smoothed_shift (h t : ℝ) : smoothed a (fun u => g (u + h)) t = exp h * smoothed a g (t + h) := by
-  simp only [smoothed, ← mul_assoc, ← Complex.ofReal_mul, ← exp_add, sub_add_eq_add_sub]; simp
-
 theorem norm_smoothed_le (l : ∀ p, ‖a p‖ ≤ A) {B' : ℝ} (h : ∀ u, ‖g u‖ ≤ B * step α u - B' * step β u) (t) :
     ‖smoothed a g t‖ ≤ A * (B * (exp (-α) * cheb (t - α)) - B' * (exp (-β) * cheb (t - β))) := by
   have s (α) := hasSum_step (fun p : ℕ => log p) α t
@@ -106,25 +100,6 @@ theorem small_hecke (ψ : Hecke ℚ) (h : ∀ s, ψ.IsPower s → s = 0) : sums 
 theorem small_cheb : (fun t => ((cheb t - 1 : ℝ) : ℂ)) ∈ small := by
   convert small_hecke 1 fun s h => h.unique Hecke.isPower_one using 1
   ext; simp [Hecke.isPower_one, Hecke.one_χ (place _).ne_bot, ← sums_one, Pi.one_def]
-
-theorem tendsto_cheb : Tendsto cheb atTop (𝓝 1) :=
-  tendsto_iff_norm_sub_tendsto_zero.2 (by simpa only [Complex.norm_real, norm_zero] using (tendsto_of_small small_cheb).norm)
-
-theorem sums_slow (l : ∀ p, ‖a p‖ ≤ A) : sums a ∈ slow := by
-  have z (α) : ∀ u < α, (step α u : ℂ) = 0 := fun u h => by simp [step, h]
-  have b (t) := sums_eq ▸ norm_smoothed_le_const l (B := 1) (fun u => by unfold step; split_ifs <;> simp) (z 0) t
-  refine ⟨.of_bound _ (.of_forall fun t => by simpa using b t), ?_⟩
-  have x {φ : ℝ → ℝ} (c : Continuous φ) (e : φ 0 = 0) : Tendsto (fun x : ℝ × ℝ => exp (-φ x.1) * cheb (x.2 - φ x.1)) (𝓝 0 ×ˢ atTop) (𝓝 1) := by
-    have := ((c.tendsto' _ _ e).comp (tendsto_fst (g := (atTop : Filter ℝ)))).neg
-    simpa [sub_eq_add_neg] using this.rexp.mul (tendsto_cheb.comp (tendsto_snd.atTop_add this))
-  have u : Tendsto (fun x : ℝ × ℝ => smoothed a (fun u => step (-x.1) u - step 0 u) x.2) (𝓝 0 ×ˢ atTop) (𝓝 0) :=
-    squeeze_zero_norm (fun x => norm_smoothed_le l (B := 1) (B' := 1) (α := -|x.1|) (β := |x.1|) (fun u => by
-      rw [← Complex.ofReal_sub, Complex.norm_real, norm_eq_abs]; unfold step; grind) _)
-      (by simpa using ((x (φ := (-|·|)) (by fun_prop) (by simp)).sub (x continuous_abs abs_zero)).const_mul A)
-  have v : Tendsto (fun x : ℝ × ℝ => (1 - exp x.1 : ℂ) * sums a (x.2 + x.1)) (𝓝 0 ×ˢ atTop) (𝓝 0) :=
-    ((Continuous.tendsto' (f := fun h => (1 - exp h : ℂ)) (by fun_prop) 0 0 (by simp)).comp tendsto_fst).zero_mul_isBoundedUnder_le
-      (isBoundedUnder_of ⟨_, fun _ => b _⟩)
-  exact (add_zero (0 : ℂ) ▸ u.add v).congr fun x => by simp [smoothed_sub (z _) (z _), smoothed_step]; ring
 
 def regular : Submodule ℂ (ℕ → ℂ) := (trigonometricPolynomials₃ ⊔ small).comap sums
 

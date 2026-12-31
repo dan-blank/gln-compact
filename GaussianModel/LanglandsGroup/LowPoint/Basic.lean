@@ -13,9 +13,6 @@ theorem bump_zero : IsBump (0 : Z → ℝ) := ⟨le_rfl, continuous_const, .zero
 theorem bump_add (h : IsBump φ) (k : IsBump ψ) : IsBump (φ + ψ) :=
   ⟨add_nonneg h.nonneg k.nonneg, h.continuous.add k.continuous, h.compact.add k.compact⟩
 
-theorem bump_sub (h : IsBump φ) (k : IsBump ψ) (l : φ ≤ ψ) : IsBump (ψ - φ) :=
-  ⟨sub_nonneg.2 l, k.continuous.sub h.continuous, k.compact.sub h.compact⟩
-
 theorem bump_sup (h : IsBump φ) (k : IsBump ψ) : IsBump (φ ⊔ ψ) :=
   ⟨le_sup_of_le_left h.nonneg, h.continuous.sup k.continuous, h.compact.sup k.compact⟩
 

@@ -25,12 +25,6 @@ theorem relations_smul {Γ : 𝔻 → Submodule Λ V} {b P} {s : R} {D D' ξ} (h
   rintro _ ⟨ξ, m, rfl⟩
   exact Submodule.mem_iSup_of_mem l ⟨_, add_sub_assoc D .. ▸ h m, by simp [← mul_smul, (commute_evenEmbedding_oddEmbedding ..).eq]⟩
 
-theorem span_even (Γ : 𝔻 → Submodule Λ V) (b : ι → 𝔻) (P : ι → R) {α β : Type} (A : α → 𝔻 × (Ω → R)) (A' : β → 𝔻 × (Ω → R)) (D) :
-    (⨆ i, (Γ (D - (A i).1)).map (column Λ V (ev <| (A i).2 ·))) ⊔ ⨆ i, (relations Γ b P (D - (A' i).1)).map (column Λ V (ev <| (A' i).2 ·)) =
-      ⨆ k : α ⊕ β × ι, (Γ (D - (k.elim A (A' ·.1)).1 - k.elim (fun _ => 0) (b ·.2))).map (column Λ V fun ω => ev ((k.elim A (A' ·.1)).2 ω) * od (k.elim (fun _ => 1) (P ·.2))) := by
-  simp only [iSup_sum, iSup_prod, relations, Submodule.map_iSup, ← Submodule.map_comp]
-  exact congrArg₂ _ (by simp) (iSup_congr fun _ => iSup_congr fun _ => congrArg (Submodule.map · _) (by ext; simp [mul_smul]))
-
 end
 
 variable {R ι Ω : Type} [OpField R] {𝒮 : ℝ × ℝ → AddSubgroup R} {D : ℝ × ℝ} {f : R}

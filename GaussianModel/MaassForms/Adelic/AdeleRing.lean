@@ -102,8 +102,6 @@ theorem isCompact_Zhat : IsCompact (Zhat ℓ : Set (Af ℓ)) := range_ofInt ▸ 
 
 theorem coe_box (h : M ≠ 0) : (box ℓ M : Set (Af ℓ)) = Homeomorph.smulOfNeZero M⁻¹ (inv_ne_zero h) ⁻¹' Zhat ℓ := Set.ext fun _ => mem_box_iff h
 theorem isOpen_box (h : M ≠ 0) : IsOpen (box ℓ M : Set (Af ℓ)) := by rw [coe_box h, Homeomorph.isOpen_preimage]; exact isOpen_Zhat
-theorem isCompact_box (h : M ≠ 0) : IsCompact (box ℓ M : Set (Af ℓ)) := by rw [coe_box h, Homeomorph.isCompact_preimage]; exact isCompact_Zhat
-
 theorem exists_small [Fact ℓ.Prime] (s : Finset (Away ℓ)) (ε : Away ℓ → ℝ) (h : ∀ p, 0 < ε p) :
     ∃ n : ℕ, ¬ℓ ∣ n ∧ (∀ p ∈ s, ‖(n : ℚ_[p])‖ < ε p) ∧ ∀ p ∉ s, ‖(n : ℚ_[p])‖ = 1 := by
   induction s using Finset.induction with

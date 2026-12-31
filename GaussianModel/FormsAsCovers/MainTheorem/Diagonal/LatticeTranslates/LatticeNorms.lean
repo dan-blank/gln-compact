@@ -65,23 +65,4 @@ def IsFull.test (full : IsFull X t m) (large : IsLarge q.1) : PartialClassEmbedd
 theorem IsFull.plain (full : IsFull X t m) (large : IsLarge q.1) : (full.test large).IsPlain :=
   ⟨value_of (X.self.all.one large.nonneg), fun _ p => value_of (X.self.all.one (smul_nonneg p.le large.nonneg))⟩
 
-theorem IsFull.differs {ρ s} {n : SameDegrees H h id} (old : IsFull X t n) (new : IsFull X (s⁻¹ • (t.mapDomain (relabel ρ) - t)) m) (x y) (ne : s ≠ 0)
-    (stable : ∀ a : Deg H, a.1 ∘ ρ ∈ Deg H) (mean : q.1 = (2⁻¹ : ℝ) • h.1 + (2⁻¹ : ℝ) • h.1 ∘ ρ) : Differs (old.test x) ρ s (new.test y) := by
-  refine ⟨mean, ⟨new.plain y, rfl⟩, fun χ => ?_⟩
-  have sum {h} (t : Deg (P := P) h →₀ ℝ) (f : _ → ℝ) : t.sum (fun a t => t * f a) = Finsupp.linearCombination ℝ f t := rfl
-  simp only [sum, test, Finsupp.linearCombination_mapDomain, map_smul, map_sub, smul_eq_mul, mul_inv_cancel_left₀ ne, Function.comp_def (g := relabel ρ), relabel, stable, dite_true]
-  rfl
-
-theorem hasDeepNorm {I κ : Type} {l : Filter I} {H q : I → (convex P).Convex} {t : ∀ i, Deg (H i) →₀ ℝ} {m : ∀ i, SameDegrees (H i) (q i) id} (full : ∀ i, IsFull X (t i) (m i))
-    (large : ∀ i, IsLarge (q i).1) {p : ∀ i, Deg (H i)} (e : ∀ i, (p i).1 = (q i).1) {z : ∀ i, κ → Deg (q i)} (pos : ∀ i k, 0 ≤ (z i k).1) {a}
-    (k : HasDeep X l p (fun i => .range (z i · |>.1)) (fun i => ∑ g ∈ (t i).support, t i g • .proj g) a) : HasDeepNorm X l (fun i => (full i).test (large i)) z a := by
-  intro 𝒰 le R _ _ _ Q deep ε pε
-  have eq (i) : (Shift.refl X.self).deg (m i) (p i) = (convex P).polar (q i) := Subtype.ext (e i)
-  refine (k (s := id) le R (E := fun i => ((Shift.refl X.self).cx (m i)).obj (Q i)) (fun ε p => (deep ε p).mono fun θ h => h.mono fun i h => h.2.trans' ?_)
-    ((deep 1 one_pos).exists.choose_spec.mono fun i h => Shift.belongs_directImage _ _ (Z' := .range (z i · |>.1))
-      ⟨h.1.1, fun _ ⟨g, ⟨y, k⟩, e⟩ => h.1.2 _ ⟨g, ⟨y, Subtype.ext k⟩, e⟩, nofun⟩ (Set.forall_mem_range.2 fun y => ⟨pos i y, y, rfl⟩)) ε pε).mono fun i h => ?_
-  · exact add_le_add ((Shift.thinOf_cx_le ..).trans (congrArg (Robustness.Hodge.thinOf · θ _) (eq i)).le) (by rw [Shift.size_directImage]; exact (congrArg (θ * size · _) (eq i)).le)
-  rw [Shift.size_directImage] at h
-  exact le_of_eq_of_le (congrArg _ ((value_mapDomain_eq_value_cx ..).trans (by simp [PartialClassEmbedding.value]))) (h.trans (congrArg (a * size · _ + ε) (eq i)).le)
-
 end FormsAsCovers.Summit.Diagonal.LatticeTranslates

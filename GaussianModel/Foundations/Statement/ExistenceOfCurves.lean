@@ -51,7 +51,4 @@ structure Frobenii.EnoughCurves : Prop where
     (∀ ε > 0, ∃ (Z' : Flow) (q : Onto Z Z') (y : Z' → L.Sub Unit), Z'.Lie ∧ IsCode D (q ∘ θ) y ∧ ∀ z, dist (x z) (y (q z)) ≤ ε) ∧
     ∀ (Z' : Flow) (q : Onto Z Z'), Z'.Lie → ∃ c ∈ 𝒞 Z', ∀ ε > 0, HoldsForMostPlaces D fun ω => dist (c.frob ω) (q (θ ω)) ≤ ε
 
-def System.HasCurve (S : System ℓ r) : Prop := ∃ (Z : Flow) (c : Curve D Z), Z.Lie ∧ c.HasAngles S ∧
-  ((∀ Z, ∀ c ∈ 𝒞 Z, c.OneClass) → c.OneClass ∧ c.HasTraces S) ∧ ((∀ Z, ∀ c ∈ 𝒞 Z, c.HasLFunctions) → c.HasLFunctions ∧ S.ObeysRiemann)
-
 end GaussianFoundations.Motives

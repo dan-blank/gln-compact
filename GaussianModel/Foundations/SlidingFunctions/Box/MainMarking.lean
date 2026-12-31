@@ -137,10 +137,6 @@ theorem ae_cell : ∀ᵐ ζ, ∀ᶠ ζ' in 𝓝 ζ, ∀ i, ζ' ∈ B.cell γ i �
   refine and_congr ?_ ⟨not_imp_not.1 d, c⟩
   simp only [mem_Ioo, lt_abs, abs_lt] at a b ⊢; clear * - a b; grind
 
-theorem ae_continuousAt_cell (i) : ∀ᵐ ζ, ContinuousAt ((B.cell γ i).indicator (B.strength γ)) ζ := by
-  classical
-  exact (B.ae_cell γ).mono fun ζ h => tendsto_nhds_of_eventually_eq (h.mono fun _ h => by rw [indicator_strength]; simp [indicator_apply, h])
-
 theorem ae_strength : ∀ᵐ ζ, ∀ᶠ ζ' in 𝓝 ζ, B.strength γ ζ' = B.strength γ ζ := by
   classical
   exact (B.ae_cell γ).mono fun ζ h => h.mono fun _ h => by simp [strength_eq, indicator_apply, h]

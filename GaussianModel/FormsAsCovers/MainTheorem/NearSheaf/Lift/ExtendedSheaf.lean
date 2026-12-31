@@ -43,9 +43,6 @@ theorem smul_mem_row (m : s ∈ Z.model.all.sec ↑(b - a)) (h : ξ ∈ Z.row N 
 
 theorem isUnit_of (m : s ∈ Z.model.all.sec D) (u : IsUnit s) : IsUnit (Z.of m) := isUnit_iff_rank.2 ((norm_eq _).trans (isUnit_iff_rank.1 (u.map Z.model.fn)))
 
-theorem commute_center (t : Subring.center Z.model.Ring) (m) (s) : Commute (Z.hom s) (Z.hom ⟨t, m⟩) :=
-  Commute.map (Subtype.ext (Subring.mem_center_iff.1 t.2 s)) Z.hom
-
 theorem commute_of {x : 𝕊.L} (o : Lies (.range TestsBoundedBy.odd) x) (c : ∀ a, Commute x (𝕊.σ a)) (m : s ∈ Z.model.all.sec D) : Commute (twice _ x) (Z.of m) := by
   have ratio {y u : Z.model.C} (i : IsUnit u) (p : Commute (twice _ x) u) (q : Commute (twice _ x) (y * u)) : Commute (twice _ x) y := by
     obtain ⟨u, rfl⟩ := i; simpa only [Units.mul_inv_cancel_right] using q.mul_right p.units_inv_right
@@ -81,30 +78,6 @@ theorem acyclic (g : Nef H) : Acyclic (Z.model.all.axes H) Z.value fun k => (up 
   obtain ⟨x, c, e⟩ := exists_chart_eq Z.model H
   replace e i : Z.value ((Z.model.all.axes H).x i) = Z.of (Z.model.mem_of_isChart c i) := congrArg Z.hom (Subtype.ext (e i))
   exact (congrArg (IsExact (up N) · (frame Y H).h) (funext e)).mpr (Z.isExact N big (h := (frame Y H).h) c) g
-
-theorem mem_up_of_scalars (k : ℕ) {g : Nef H}
-    (h : ∀ (t : Subring.center Z.model.Ring) (m : t.1 ∈ Z.model.all.sec (k • H.1)), Z.of m • ξ ∈ up N (g + k • (frame Y H).h)) : ξ ∈ up N g := by
-  induction k generalizing g ξ with
-  | zero =>
-    have := h 1 (Z.model.all.one (zero_smul ..).ge)
-    rwa [show Z.of _ = 1 from map_one Z.hom, one_smul, zero_smul, add_zero] at this
-  | succ k ih =>
-    obtain ⟨x, c, e⟩ := exists_chart_eq Z.model H
-    replace e i : Z.value ((Z.model.all.axes H).x i) = Z.of (Z.model.mem_of_isChart c i) := congrArg Z.hom (Subtype.ext (e i))
-    obtain ⟨b, m, eq⟩ := Z.acyclic big N g (kos (Z.model.all.axes H) Z.value fun T => if T = ∅ then ξ else 0) (fun T => Submodule.sum_mem _ fun i m => zsmul_mem (by
-      dsimp only; split; swap; simp
-      rw [← Finset.card_erase_add_one m, ‹T.erase i = ∅›, e]
-      refine ih fun t n => ?_
-      rw [smul_smul, ← map_mul, add_assoc, ← add_smul, add_comm _ k]
-      exact h (t * x i) (succ_nsmul H.1 k ▸ Z.model.all.mul n (Z.model.mem_of_isChart c i))) _) (FormsAsCovers.Near.Lift.kos_kos _)
-    replace eq i : Z.of (Z.model.mem_of_isChart c i) • b ∅ = Z.of (Z.model.mem_of_isChart c i) • ξ := by
-      simpa [FormsAsCovers.Near.Lift.kos_apply, Koszul.sign, e] using congrFun eq {i}
-    obtain ⟨z, n, u⟩ := Z.model.exists_central (nsmul_mem H.2 (d + 1))
-    obtain ⟨w, p, sum⟩ := exists_sum_chart c (Model.Near.zero (X := X)).convex (Z.model.sec_le (zero_add _).ge n)
-    have : Z.of n = ∑ i, Z.of (p i) * Z.of (Z.model.mem_of_isChart c i) := by
-      simp only [(commute_center (x _) ..).eq]; simp only [← map_mul, ← map_sum]; exact congrArg Z.hom (Subtype.ext (by simpa using sum.symm))
-    have : b ∅ = ξ := (isUnit_of n u).smul_bijective.1 (by simp only [this, Finset.sum_smul, mul_smul, eq])
-    simpa [this] using m ∅
 
 omit big
 
@@ -146,8 +119,6 @@ def sheaf : Z.model.Sheaf H := ⟨Z.module N, Z.isPlain N, Z.isRegular big N,
 theorem size_sheaf (c : IsConvex a.1) : (Z.sheaf big N).size a = N.chi a := .trans (congrArg ENNReal.toReal ((Rk.top_bot_subtype (Z.row N a)).trans
   ((congrArg (Rk · ⊥) (Z.row_eq big N ⟨a, c⟩)).trans (sees N _).choose_spec.rank))) (N.rank ⟨a, c⟩)
 
-theorem hilbert_sheaf [NeZero d] : (Z.sheaf big N).hilbert = N.chi := Model.polyFun_ext fun _ c => ((Z.sheaf big N).hilbert_eq c).trans (Z.size_sheaf big N c)
-
 variable {N}
 
 omit big in
@@ -162,39 +133,8 @@ def map (f : FormsAsCovers.Near.Lift.Arrow (𝕊.ambient H)) : Z.module f.src �
     fun _ _ _ m => ModuleCat.hom_ext <| LinearMap.ext fun v => Subtype.ext <|
       (congrArg (twice _ f.x • ·) (Z.coe_act _ m v)).trans ((comm (value_mem m) v.1).trans (Z.coe_act f.tgt m ⟨twice _ f.x • v.1, _⟩).symm)
 
-theorem Rk_map (f : FormsAsCovers.Near.Lift.Arrow (𝕊.ambient H)) (g : Nef H) : Rk ((Z.map f).app g).hom.range ⊥ = Rk ((f.src.sec g).map (times f.x)) ⊥ := by
-  rw [← ((sees f.tgt g).choose_spec.mono (Submodule.map_le_iff_le_comap (f := times f.x).2 (f.maps g))).rank, map_up, ← up, ← Z.row_eq big]
-  refine (Rk.map_eq (f := (Z.row f.tgt g).subtype) Subtype.val_injective ..).symm.trans (congrArg₂ (Rk · ·) (le_antisymm ?_ ?_) (Submodule.map_bot _))
-  · rintro _ ⟨_, ⟨v, rfl⟩, rfl⟩; exact ⟨v.1, v.2, rfl⟩
-  · rintro _ ⟨v, m, rfl⟩; exact ⟨_, ⟨⟨v, m⟩, rfl⟩, rfl⟩
-
 variable (le : ∀ g, N'.sec g ≤ N.sec g)
 
 def incl : (Z.sheaf big N').M ⟶ (Z.sheaf big N).M := Z.map ⟨N', N, 1, lies_one, fun _ => .one_left _, fun g ξ m => (one_smul 𝕊.L ξ).symm ▸ le g m⟩
-
-theorem coe_incl (v) : ((Z.incl big le).app a v).1 = v.1 := (congrArg (· • v.1) (map_one (twice 𝕊.L))).trans (one_smul ..)
-
-theorem injective_incl (a) : Function.Injective ((Z.incl big le).app a) := fun v w e => Subtype.ext ((Z.coe_incl big le v).symm.trans (e ▸ Z.coe_incl big le w))
-
-abbrev cone : Z.model.Sheaf H := quot (Z.incl big le) (Z.injective_incl big le)
-
-theorem hilbert_cone [NeZero d] : (Z.cone big le).hilbert = N.chi - N'.chi := by rw [hilbert_quot, hilbert_sheaf, hilbert_sheaf]
-
-theorem thin_cone {v : Deg H} (p : IsConvex a.1) (q : IsConvex v.1) :
-    Model.Over.thin (Z.cone big le).M a v ≤ (N.chi (a + v) - N.chi a) + (N'.chi (a + v) - N'.chi a) := by
-  simpa only [size_sheaf _ _ _ p, size_sheaf (a := a + v) _ _ _ (Divisors.add_mem p q)] using
-    thin_quot (a := a) _ (Z.injective_incl big le) (Z.isTorsionFree N) q
-
-theorem kills_cone (h : ∀ g g' : Nef H, g.1.1 + D ≤ g'.1.1 → N.sec g ≤ N'.sec g') : Model.Over.Kills (Z.cone big le).M D := fun a b l => by
-  by_cases m : 1 ∈ Z.model.all.sec ↑(b - a); swap
-  · exact (congrArg _ (dite_eq_right m)).trans (map_zero _)
-  refine ModuleCat.hom_ext (Submodule.quot_hom_ext _ _ _ fun v => (app_act (toQuotient (Z.incl big le)) a b _ v).symm.trans
-    ((Submodule.Quotient.mk_eq_zero _).2 ⟨⟨v.1, mem_row.2 fun g s n => ?_⟩, Subtype.ext ((Z.coe_incl big le _).trans
-      ((Z.coe_mul N m v).trans ((congrArg (· • v.1) (map_one Z.hom)).trans (one_smul ..))).symm)⟩))
-  obtain ⟨k, p, q⟩ := (((frame Y H).eventually_nef a).and ((frame Y H).eventually_nef b)).exists
-  refine Z.mem_up_of_scalars big N' k fun t m => ?_
-  rw [smul_smul, ← commute_center t, mul_smul]
-  exact smul_mem_up (g := ⟨_, q⟩) (g' := g + k • (frame Y H).h) big N' s n (le_of_eq (show b.1 + k • H.1 + (g.1.1 - b.1) = g.1.1 + k • H.1 by abel))
-    (Semi.up_mono _ (h ⟨_, p⟩ _ ((add_right_comm ..).trans_le (add_le_add l le_rfl))) (mem_row.1 v.2 _ _ (by rw [add_sub_cancel_left]; exact m)))
 
 end FormsAsCovers.Summit.Near.Extension

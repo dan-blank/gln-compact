@@ -14,10 +14,6 @@ open scoped ContDiff
 
 variable {n k N d : ℕ} [HasField n] {P Q : Type} {pr : P → Pair n} {S : Set P} {φ : P → Q} {c : Q → Chain (base n)} {ε M₁ : ℝ} {ψ χ : ℝ → ℝ} {V W τ : Q → ℝ}
 
-theorem IsSlender.shrink {At At' : P → Point k → Prop} {z τ V V' W y₀ η} (h : IsSlender At z τ V W y₀ η) (a : ∀ p x, At' p x → detAt x ≠ 0 → At p x) (l : V' ≤ V) :
-    IsSlender At' z τ V' W y₀ η :=
-  ⟨l.trans h.le, h.depth, h.wide.imp fun _ h p x m ne => h p x (a p x m ne) ne, h.near.imp fun _ h p x m ne s pos => h p x (a p x m ne) ne s (pos.trans_le (l p))⟩
-
 variable [Divisors P] [Divisors Q]
 
 theorem exists_base_labels [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) (h : IsChains c) :

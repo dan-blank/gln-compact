@@ -116,21 +116,4 @@ theorem Covering.Compatible.degree_prod_chern_gen {B : Type*} [AddCommGroup B] [
   exact c.degree_prod_chern (x.over.on_dom (mem_dom_spread h m))
     (fun y s => by rw [← c.eq_of_le (mem_dom_spread h m) (x.over.on.supp s), spread_self h]) fun _ s => (Point.dim_anti (x.over.on.supp s)).trans e
 
-theorem number_space {σ : Type} [Finite σ] {x : (space k σ).Point} (h : IsBot x) : x.number (.replicate (Nat.card σ - 1) (1 : ℤ)) = 1 := by
-  have : Nonempty σ := not_isEmpty_iff.1 fun _ => x.relevant <| by
-    change (∏ _ : Unit, Ideal.span (MvPolynomial.X '' .univ) : Ideal (MvPolynomial σ k)) ≤ _
-    rw [Set.eq_empty_of_isEmpty (.univ : Set σ)]; simp
-  have z : x.ideal ≤ ⊥ := h (@Point.mk _ _ (space k σ) ⊥ (Ideal.isPrime_bot (α := MvPolynomial σ k)) inferInstance fun l => x.relevant (l.trans bot_le))
-  have e := Mod.euler_congr ((space k σ).O.toQuot x.ideal)
-    (.of_bijective ⟨LinearMap.ker_eq_bot.1 ((Submodule.ker_mkQ _).trans (le_bot_iff.1 z)), Submodule.mkQ_surjective _⟩)
-  have D (a : ℤ) (j r : ℕ) : (List.replicate j (1 : ℤ)).foldr fwdDiff (fun n => Ring.choose (n + a) (r + j)) = fun n => Ring.choose (n + a) r := by
-    induction j generalizing r with
-    | zero => rfl
-    | succ j ih =>
-      rw [List.replicate_succ, List.foldr_cons, ← add_assoc, add_right_comm, ih]
-      ext n
-      simp [fwdDiff, add_right_comm n 1, Ring.choose_succ_succ]
-  rw [Point.number, ← e, funext (space_euler (k := k) (Nat.sub_add_cancel (Nat.card_pos (α := σ))).symm)]
-  simpa using congrFun (D (Nat.card σ - 1 : ℕ) (Nat.card σ - 1) 0) 0
-
 end RamanujanBound.Variety

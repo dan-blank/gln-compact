@@ -29,8 +29,6 @@ theorem E_neg_simple (i) : G.E (-C.simple i) = G.f i := by rw [E_neg, triple_sim
 theorem homog_E : Homog G.wt α.wt (G.E α) := (G.isTriple α).e.int
 theorem wt_E (a b) : G.E α a b ≠ 0 → G.wt a - G.wt b = α.wt := G.homog_E α a b
 theorem divided_E : Divided (G.E α) := (G.triple α).divided
-theorem lie_E : G.E α * G.E (-α) - G.E (-α) * G.E α = diagonal (G.wt · ⬝ᵥ α.co) := by rw [E_neg, E, Triple.lie, (G.isTriple α).h]
-
 theorem x_eq (c : R) : G.x α c = (G.triple α).x c := Triple.sl_upper _ c
 theorem coe_x (c : R) : (G.x α c).1 = exp (G.E α) c := by rw [x_eq]; rfl
 theorem x_add (c d : R) : G.x α (c + d) = G.x α c * G.x α d := by simp [x, SL2.upper_add]

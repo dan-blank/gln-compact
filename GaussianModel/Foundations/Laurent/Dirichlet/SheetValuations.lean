@@ -47,15 +47,8 @@ theorem mul_of_subset (u : MeasurableSet U) (h : B ⊆ U) : P B * P U = P B := b
   by_cases b : MeasurableSet B
   exacts [by rw [P.mul b u, inter_eq_left.2 h], by simp [P.junk b]]
 
-theorem val_of_subset (p : P B ∈ Val d) (u : MeasurableSet U) (h : B ⊆ U) (v : s.mul (P U) X ∈ Val r) : s.mul (P B) X ∈ Val (d + r) := by
-  simpa only [← s.assoc, s.eq_mul (P.commute_apply ..), mul_of_subset u h] using s.val p v le_rfl
-
 def Above (s : Side) (P : Label (Ser F) T) (X : Ser F) (f : T → ℝ) (e : ℝ) : Prop :=
   ∀ ⦃B r⦄, (∀ t ∈ B, r ≤ f t) → s.mul (P B) X ∈ Val (r - e)
-
-theorem above_one (p : P.Poles d) : Above s P 1 (fun _ => 0) d := fun B r h => by
-  obtain rfl | ⟨t, m⟩ := B.eq_empty_or_nonempty
-  exacts [by simp, s.val (p B) Val.one (by linarith [h t m])]
 
 namespace Above
 variable (h : Above s P X f e)
@@ -67,8 +60,6 @@ theorem mono (l : ∀ t, f' t - e' ≤ f t - e) : Above s P X f' e' := fun B r k
 theorem val (l : ∀ t, r ≤ f t) : X ∈ Val (r - e) := by simpa using h (B := univ) fun t _ => l t
 
 theorem mul (v : Z ∈ Val (-d)) : Above s P (s.mul X Z) f (e + d) := fun _ _ k => s.assoc _ X Z ▸ s.val (h k) v
-
-theorem copy (g : Sym) : Above s (g • P) (g • X) f e := fun _ _ k => by simpa using Val.copy (g := g) (h k)
 
 theorem image {φ : Ser F →ₒ Ser F'} (c : Scales φ d) : Above s (P.image φ) (φ X) (d * f ·) (d * e) := fun B r k => by
   simpa [mul_sub, mul_div_cancel₀, c.pos.ne'] using c.val (h fun t m => (div_le_iff₀' c.pos).2 (k t m))
@@ -86,20 +77,6 @@ theorem val_of_local (s : Side) (h : ∀ t ∈ B, ∀ᶠ A in (𝓝 t).smallSets
   have c : Continuous fun Z => s.mul X' (s.mul Z X) := by cases s <;> dsimp <;> fun_prop
   exact P.mem_of_local (S := (Val r).comap φ) ((isClosed_val r).preimage c) fun t m =>
     (eventually_smallSets.1 (h t m)).imp fun N k => ⟨k.1, fun A l => k.2 A (l.trans inter_subset_right)⟩
-
-theorem above_of_local (p : P.Poles d) (h : ∀ t, ∃ U, IsOpen U ∧ t ∈ U ∧ s.mul (P U) X ∈ Val (f t - e)) : Above s P X f (e + d) := fun B r k => by
-  refine s.one_mul (s.mul (P B) X) ▸ val_of_local s fun t m => ?_
-  obtain ⟨U, o, u, v⟩ := h t
-  filter_upwards [eventually_smallSets_subset.2 (o.mem_nhds u)] with A l _
-  exact (s.one_mul (s.mul (P A) X)).symm ▸ Val.mono (val_of_subset (p A) o.measurableSet l v) (by linarith [k t m])
-
-theorem Above.pairing (h : Above s P X f e) (k : Above s.flip P X' f' e') (c : Continuous f) (l : ∀ t, r + e + e' ≤ f t + f' t) :
-    s.mul X' X ∈ Val r := val_of_lt fun ε p => by
-  suffices s.mul X' (s.mul (P univ) X) ∈ Val (r - ε) by simpa
-  refine val_of_local s fun t _ => ?_
-  filter_upwards [eventually_smallSets_forall.2 ((c.tendsto t).eventually (eventually_abs_sub_lt _ (half_pos p)))] with A a _
-  rw [← P.idem, ← s.eq_mul rfl, s.assoc, ← s.assoc, ← s.flip_mul _ X']
-  exact s.val (k (r := r + e + e' - f t - ε / 2) (by grind)) (h (r := f t - ε / 2) (by grind))
 
 theorem Above.glue {Q : Label (Ser F) W} {P' : Label (Ser F) T'} {f' : T' → ℝ} {g m g' m' S} (h : Above s P X f e) (k : Above s P' X' f' e')
     (c : Continuous f) (c' : Measurable f') (q : Q.map g m = P) (q' : Q.map g' m' = P') (a : X ⫫ P') (v : Q S ∈ Val (-d))
@@ -161,15 +138,6 @@ theorem above {f f' k : G → ℝ} {d₁ d₂ d₃} (h : Above s m X f e) (h' : 
 theorem commute : Commute (l A) (m B) ∧ Commute (l A) (m' B') ∧ Commute (n A') (m B) ∧ Commute (n A') (m' B') ∧ Commute (m B) (m' B') := by
   obtain ⟨P, rfl, rfl, rfl, rfl⟩ := q
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> apply commute_map
-
-theorem absorb (o : IsOpen A') (w : ∀ x ∈ A, ∀ g ∈ B', ∀ y, x * g * y ∈ B → y ∈ A') : m B * (l A * n A') * m' B' = m B * l A * m' B' := by
-  by_cases ma : MeasurableSet A; swap; · simp [l.junk ma]
-  by_cases mb' : MeasurableSet B'; swap; · simp [m'.junk mb']
-  by_cases mb : MeasurableSet B; swap; · simp [m.junk mb]
-  have := o.measurableSet
-  obtain ⟨P, rfl, rfl, rfl, rfl⟩ := q
-  simp (disch := measurability) only [map_apply, P.mul]
-  congr 1; ext p; grind
 
 end Square
 end GaussianFoundations.Laurent.Dirichlet

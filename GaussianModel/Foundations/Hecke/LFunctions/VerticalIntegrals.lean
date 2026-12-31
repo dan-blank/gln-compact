@@ -137,28 +137,6 @@ theorem Mild.thin (h : Mild f) (a b : ℝ) : Thin (fun s => cexp (s ^ 2) * f s) 
   refine .of_sq (.mul (by fun_prop) h.1.differentiableOn) 0 0 (C := |C|) fun s m => ?_
   exact le_trans (by simpa [mul_assoc] using k s m) ((le_abs_self C).trans (le_mul_of_one_le_right (abs_nonneg _) (by simp)))
 
-def verticalIntegrand (f : ℂ → ℂ) : ℝ → ℂ := vert (fun s => exp (s ^ 2) * f s) 0
-
-theorem Mild.verticalIntegrand_eq_vert (h : Mild f) (σ y) : verticalIntegrand f y = vert (fun s => cexp (s ^ 2) * f s) σ y :=
-  (le_total 0 σ).elim ((h.thin _ _).shift · y) fun l => ((h.thin _ _).shift l y).symm
-
-theorem Mild.hasDerivAt_damp_of_mild (h : Mild f) (y : ℝ) : HasDerivAt (verticalIntegrand f) (verticalIntegrand (fun s => s * f s) y) y := by
-  have := h.1.continuous
-  have F : Fast fun t : ℝ => cexp ((t * I) ^ 2) * f (t * I) := ⟨by fun_prop, fun A =>
-    (h.gauss_le 0 0 A).imp fun C k t => by simpa using k (t * I)⟩
-  convert (F.hasDerivAt (μ := volume) (I • ofRealCLM.toLinearMap) univ y).comp_ofReal.div_const (2 * π : ℂ) using 1
-  · ext y; simp [verticalIntegrand, vert]; congr; ext; ring_nf
-  · simp [verticalIntegrand, vert]; congr; ext; ring_nf
-
-theorem Mild.fast_damp_of_mild (h : Mild f) : Fast (verticalIntegrand f) := by
-  refine ⟨continuous_iff_continuousAt.2 fun y => (h.hasDerivAt_damp_of_mild y).continuousAt, fun A => ?_⟩
-  choose C k using norm_vert_le fun s => cexp (s ^ 2) * f s
-  simp only [← h.verticalIntegrand_eq_vert] at k
-  refine ⟨max (C A) (C (-A)), fun y => ?_⟩
-  obtain l | l := le_total y 0
-  · exact (k A y).trans (by rw [Real.norm_of_nonpos l, neg_mul_neg]; gcongr; simp)
-  · exact (k (-A) y).trans (by rw [Real.norm_of_nonneg l]; gcongr; simp)
-
 theorem Mild.residue (h : Mild f) {ρ : ℂ} (lt : ρ.re < 2) :
     ∃ C, ∀ y ≥ (0 : ℝ), ‖(ρ + 1) * (vert (fun s => cexp (s ^ 2) * f s / (s - ρ)) 2 y - cexp (ρ ^ 2) * f ρ * cexp (ρ * y))‖ ≤ C := by
   let Q (s) := cexp (s ^ 2) * (f s * (s - -1))

@@ -29,14 +29,6 @@ structure _root_.FormsAsCovers.Summit.Far.Line.Widths.IsWide (W : Widths ι d d'
   rounds : ∃ e ≥ 0, HasRounds ι d d' W.M W.N e
   big : huge d' ≤ W.N
 
-variable (ι d d') in
-theorem _root_.FormsAsCovers.Summit.Far.Line.Widths.exists_isWide (n : ℕ) : ∃ W : Widths ι d d', W.IsWide ∧ n ≤ W.N := by
-  have := (numbers d').wide
-  obtain ⟨⟨e, e0, rounds⟩, a, a1, lands⟩ := And.intro (eventually_rounds ι d d' (L := (numbers d').N + 1) (by rw [Finset.mem_Icc]; omega)) (eventually_lands ι d d')
-  obtain ⟨N, rounds, lands, big⟩ := (rounds.and (lands.and (eventually_gt_atTop ((numbers d').N + ⌈huge d'⌉₊ + n)))).exists
-  obtain ⟨z, le⟩ := exists_sizes d d' (Fintype.card ι) N
-  exact ⟨⟨_, N, z, ⟨e, e0, rounds.pencils⟩, ⟨a, a1, lands⟩, Nat.lt_succ_self _, by omega, .inl le⟩, ⟨⟨e, e0, rounds⟩, Nat.ceil_le.1 (show _ ≤ N by omega)⟩, show _ ≤ N by omega⟩
-
 variable {dim : ℕ} {D₀ : (surface Y ⊤).Excess} (T : ℕ → Cone.Stage (surface Y ⊤) dim D₀)
 
 structure Node.Stages : Prop where

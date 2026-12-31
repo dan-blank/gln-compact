@@ -29,20 +29,6 @@ theorem rk_inf_K [Fintype κ] (m : T ∈ v.frames) {y : κ → PPoint v.field Ω
     rk (σ (T.K 0) ⊓ Finset.univ.inf fun k => y k (T.K ((ψ k).about v.pt))) = T.unit * max (T.width - ∑ k, (ψ k).mass) 0 :=
   Remainder.rk_meet m e (d.mono fun _ _ h g g' p p' s => h g g' p p' (v.moves_of_same s))
 
-theorem moves_of_dist (m : T ∈ v.frames) (e : y.Extends σ) (e' : y'.Extends σ) {ψ : Profile G} (l : 2 * ψ.mass ≤ T.width)
-    (h : dist (y (T.K (ψ.about v.pt))) (y' (T.K (ψ.about v.pt))) < 2 * T.unit * ψ.mass) : ∃ g g', 0 < ψ g ∧ 0 < ψ g' ∧ v.Moves (g'⁻¹ * g) y y' := by
-  by_contra! n
-  exact h.ne (Remainder.dist_of_away m e e' l fun g g' p p' s => n g g' p p' (v.moves_of_same s))
-
-theorem exists_separating : ∃ B : Ω.Sub Unit, v.Subbundle₃ B ∧ ∀ V ∈ 𝓝 (1 : G), ∃ δ > 0, ∀ {Ω' : Lin} [Tensor Ω'] (σ : PartialFieldEmb v.const Ω') (y y' : PPoint v.field Ω'),
-    y.Extends σ → y'.Extends σ → dist (y B) (y' B) ≤ δ → ∃ g ∈ V, v.Moves g y y' := by
-  refine (Remainder.exists_separating v).imp fun B ⟨b, h⟩ => ⟨b, fun V n => ?_⟩
-  obtain ⟨U, u, a⟩ := v.exists_away n
-  obtain ⟨ψ, s, δ, p, h⟩ := h U u
-  refine ⟨_, half_pos p, fun σ y y' e e' d => ?_⟩
-  by_contra! n
-  linarith [h σ y y' e e' (a ψ s y y' n)]
-
 theorem card_special (a : v.field A) (b : v.field B) {V : Set G} (n : V ∈ 𝓝 1) (p : 0 < ε) : ∃ N, ∀ {Ω' : Lin} [Tensor Ω'] (σ : PartialFieldEmb v.const Ω')
     (y : Fin N → PPoint v.field Ω'), (∀ k, (y k).Extends σ) → (Pairwise fun a b => ∀ g ∈ V, ¬v.Moves g (y a) (y b)) →
       ∃ k, exc A B - ε < exc (y k A) (y k B) := by

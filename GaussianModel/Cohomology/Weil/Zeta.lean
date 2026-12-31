@@ -1,6 +1,8 @@
 import GaussianModel.Cohomology.Field.HardClosedExistence
 import GaussianModel.Cohomology.Variety.Bertini
-import GaussianModel.Cohomology.Weil.Main
+import GaussianModel.Cohomology.Weil.Cohomology
+import GaussianModel.Cohomology.Weil.Nilpotent
+import GaussianModel.Cohomology.Weil.Transversal
 import GaussianModel.Cohomology.Weil.RationalPoints
 import GaussianModel.Cohomology.Weil.Spectrum
 

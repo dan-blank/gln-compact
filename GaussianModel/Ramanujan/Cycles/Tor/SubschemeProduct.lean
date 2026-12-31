@@ -60,30 +60,4 @@ theorem Covering.Hom.pull_recolour {C' : X.Covering Γ'} {D' : Y.Covering Γ'} {
     rw [recolour_of R' ((f.finOn_tor o).each n)]
     exact (of_congr (fin.each n) fun y m => h y (((f.finOn_tor o).each n).supp m).1 _).symm
 
-namespace Internal
-variable (β : Internal ρ ρ' τ) (f : D.Hom C) [f.Onto]
-
-theorem push_mul (h : ∀ y, y ∈ D.dom ρ (c ∘ f.pt)) (t : C.Test ρ') :
-    β.mul (f.push (D.of ρ (c ∘ f.pt) Y.O)) t = f.push (recolour (β.along D (c ∘ f.pt) fun y _ => h y) (f.pull t)) := by
-  have O : Y.O.IsCoherentSupportedIn (D.dom ρ (c ∘ f.pt)) := .of_finite fun y _ => h y
-  induction t using Test.induction with
-  | zero => simp only [map_zero]
-  | add _ _ a b => simp only [map_add, a, b]
-  | of c' _ V _ _ o =>
-    have fin := f.finOn_tor o
-    rw [f.push_of O, ← β.mul_comm, β.flip.mul_of o (f.on_direct O), f.pull_of o, map_altSum _ (fin.zero (isAdditive_of ..)),
-      map_altSum f.push (fin.zero ((isAdditive_of ..).map _))]
-    refine altSum_congr fun n => ?_
-    rw [recolour_of _ (fin.each n), (Tor.like_direct f.toMap V n).apply_eq (isAdditive_of ..) ((β.flip.finOn_tor o (f.on_direct O)).each n)]
-    exact (f.push_of (c := fun x => β.map (c x) (c' x)) ((fin.each n).mono fun y m => β.inter_dom ⟨h y, m⟩)).symm
-
-theorem gen_mul {z : X.Point} (hz : z ∈ C.Z) (e : RingHom.ker f.ring = z.ideal) (m : M) (R : LocalSystemAddMap D ρ' D τ)
-    (hR : ∀ y m', R.map y m' = β.map (C.spread ρ z m (f.pt y)) m') (t : C.Test ρ') : β.mul (C.gen ρ z m) t = f.push (recolour R (f.pull t)) := by
-  have h (y) : y ∈ D.dom ρ (C.spread ρ z m ∘ f.pt) :=
-    f.preimage_dom (isUpperSet_dom (Point.le_def.2 (e.ge.trans (Map.Onto.ker_le f.toMap y))) (mem_dom_spread hz m))
-  obtain rfl : R = β.along D _ fun y _ => h y := by cases R; unfold along; congr; ext y m'; exact hR y m'
-  rw [← β.push_mul f h, gen_eq_of hz, ← f.push_quot (J := ⊥) e.symm fun y _ => h y,
-    (isAdditive_of ..).of_bijective (V := Y.O) (.of_finite fun y _ => h y) (Y.O.toQuot (⊥ : Ideal Y.A)) (Submodule.quotEquivOfEqBot _ rfl).symm.bijective]
-
-end Internal
 end RamanujanBound.Variety

@@ -25,21 +25,6 @@ end
 
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n]
 
-variable (n) in
-theorem exists_receives [Subsingleton (InfinitePlace (Fld n))] {Z : GaussianFoundations.Flow} (N : GaussianFoundations.Integers.Cover (thetaCode L) Z) (lie : Z.Lie) :
-    ∃ (Y : GaussianFoundations.Flow) (M : GaussianFoundations.Integers.Cover (thetaCode L) Y) (S : Surface L n), S.F = .of M ∧ M.field = (Cover.ClassField.classField L n).field ⊔ N.field ∧
-      Cover.ClassField.Receives n S.F ∧ ∀ χ, S.factor.isUnits.Agrees (0, χ) 1 := by
-  obtain ⟨_, M, e, -, h, ⟨𝓜⟩, -⟩ := Cover.ClassField.exists_base n N lie
-  obtain ⟨𝓣, two⟩ := CoverField.exists_two (F := .of M) n (Graph.Base.legField_base (L := L) (n := n) ▸ h.leg_le)
-  have small {h} (m : h ∈ (𝓜.sqFactor 𝓣).H) {I : Type} (l : Filter I) : h.matrixSizes.Agree l 1 1 := fun ε e => .of_forall fun _ => by
-    simpa using (((𝓜.sqFactor 𝓣).isUnits.agrees_one h m).trans ((𝓜.sqFactor 𝓣).isUnits.agrees_one h m).symm ε e).exists
-  have U : Volume.IsUnits (CoverField.of M).sqScaling (CoverField.of M).sqSizes Variety.late (1 : (ℕ →₀ ℝ) → _) :=
-    ⟨fun m _ => ⟨0, fun ε e => by simpa using small m (hyperfilter ℕ).toFilter ε e⟩, fun m _ _ => by simpa using! small m (hyperfilter ℕ).toFilter,
-      fun m _ _ _ => by simpa using! small m (hyperfilter ℕ).toFilter⟩
-  have one (χ) : ((𝓜.sqFactor 𝓣).adjoin U fun _ m _ => small m _).isUnits.Agrees (0, χ) 1 := fun h m => by simpa using! 𝓣.isUnits_sq.agrees_one h m
-  exact ⟨_, M, ⟨_, 𝓜, 𝓣, two, 1, U, fun _ m _ => small m _, fun i => ⟨0, le_rfl, fun t _ h m => by
-    simpa [Grand.Sizes.Agree, Grand.Sizes.Within] using! (one (.single i t) h m).symm⟩⟩, rfl, e, h, one⟩
-
 variable {𝓖 : Grand.Setting L n} {𝓗 : Grand.Setting L (Graph.base n)} {S : Surface L n}
 
 theorem Core.IsFull.range_eq [Subsingleton (InfinitePlace (Fld n))] {T : Core 𝓖 𝓗 S} (full : T.IsFull) (h : Cover.ClassField.Receives n S.F) {ι : Type} [Finite ι]

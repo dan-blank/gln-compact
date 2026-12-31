@@ -12,19 +12,6 @@ theorem Sum.swaps_of_exact {Ω : Lin} [Tensor Ω] [Complete Ω] (k : SubField Ω
   obtain ⟨θ, m, u, o, e⟩ := Exact.exchanges (k := k) {⟨X⟩} (by simp) (by simp) g R c f
   exact ⟨_, m, Op.lies_iff.1 o, Op.isPacking_graph.2 u, (dist_eq_zero.2 (e _ rfl)).trans_lt p⟩
 
-theorem jointHeights_factor (𝓕 : Factor) (pos : ∀ i, 0 < w i) : jointHeights 𝒰 𝓕.H w = separateHeights 𝒰 𝓕.H w :=
-  jointHeights_eq 𝓕.upLow 𝓕.stable.rich 𝓕.stable.scales pos
-
 variable {L : Lin} [World L] [Grand.Arith L] {F : CoverField L}
-
-theorem jointHeights_square (𝓜 : F.Moderate) (pos : ∀ i, 0 < w i) : jointHeights 𝒰 F.sqSizes w = separateHeights 𝒰 F.sqSizes w :=
-  jointHeights_eq 𝓜.sq_upLow (Exact.rich _) F.sqScales pos
-
-omit [Unbounded (𝒰 : Filter I)] in
-theorem jointHeights_sqSizes_rich : (jointHeights 𝒰 F.sqSizes w).Rich := jointHeights_rich_of_hasPackings Exact.packings (Sum.swaps_of_exact _)
-
-theorem algClosedIn_square (𝓜 : F.Moderate) (pos : ∀ i, 0 < w i) : AlgClosedIn (jointHeights 𝒰 F.sqSizes w) ⊤ :=
-  have s : (Neutral : Class (Cover.ConstantUltralimit L)).HasSwaps := (Cover.constantModelUltralimit L).hasSwaps fun _ => Integers.Large.swaps
-  algClosedIn_jointHeights 𝓜.sq_upLow (Exact.rich _) F.sqScales pos (Sum.swaps_of_exact _) (F.forall_sqSizes.2 ⟨s, s⟩)
 
 end FormsAsCovers.Tuples

@@ -274,8 +274,5 @@ theorem Small.prod {J : Type} {X X' : J → ι → Loc P} (k : σ.Small W) (h : 
   | empty => exact k.refl (.one σ.isCuttingDivisor_theta)
   | cons j s _ ih => simpa only [prod_cons] using (h j).mul ih
 
-theorem Eqv.of_mul {x} {l : 𝒯.Lives S fun i => cut (ϑ i) * T i} (h : (σ.mul x l).Eqv W X X') (k : σ.Small W) : σ.Eqv W (fun i => T i * X i) fun i => T i * X' i :=
-  ⟨x.mul h.1, x.mul h.2, fun y => ((h.val y).of_mul k).congr (fun _ => by ring) fun _ => rfl⟩
-
 end Site
 end GaussianTensorProducts.Cross

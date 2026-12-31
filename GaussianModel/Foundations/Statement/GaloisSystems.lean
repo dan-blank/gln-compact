@@ -43,13 +43,5 @@ def angles (p : ℕ) : Multiset ℂ := ((S.χ p).aroots ℂ).map (· / (((p : �
 
 def trace (p k : ℕ) : ℂ := ((S.angles p).map (· ^ k)).sum
 
-def HasSplitPrimesWithAnglesNearOne : Prop := ∀ E : IntermediateField ℚ Qbar, FiniteDimensional ℚ E → ∀ ε > 0, ∀ ι > 0, ∃ c > 0, ∀ᶠ ξ in atTop,
-  c ≤ ∑ᶠ p ∈ {p : ℕ | S.Good p ∧ Real.log p ∈ Set.Ioo ξ (ξ + ι) ∧ (∀ σ, IsFrobenius p σ → σ ∈ E.fixingSubgroup) ∧
-    ∀ z ∈ S.angles p, dist z 1 < ε}, Real.log p / p
-
-def ObeysRiemann : Prop := ∃ m > 0, ∃ f : ℂ → ℂ, MeromorphicOn f {s | 0 < s.re} ∧
-  (∀ s : ℂ, 1 < s.re → HasProd (fun p : {p // S.Good p} => ((S.angles p).map fun z => 1 - z * (p.1 : ℂ) ^ (-s)).prod⁻¹ ^ (m : ℕ)) (f s)) ∧
-  ∀ s : ℂ, 0 < s.re → s.re ≠ 1 / 2 → s ≠ 1 → AnalyticAt ℂ f s ∧ f s ≠ 0
-
 end System
 end GaussianFoundations.Motives

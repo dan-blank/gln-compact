@@ -108,7 +108,6 @@ def full : Surface Ω G P where
 
 @[simp] theorem full_bound : S.full.bound = S.bound := rfl
 @[simp] theorem full_nhd : S.full.nhd = S.nhd := rfl
-theorem mem_full : U ∈ S.full.frames ↔ ∃ T ∈ S.frames, T.IsCopy U := .rfl
 theorem subset_full : S.frames ⊆ S.full.frames := fun T m => ⟨T, m, .refl T⟩
 
 theorem exists_full : ∃ S' : Surface Ω G P, S'.bound = S.bound ∧ S'.nhd = S.nhd ∧ S'.frames = {T' | ∃ T ∈ S.frames, T.IsCopy T'} :=

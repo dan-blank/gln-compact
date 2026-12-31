@@ -15,12 +15,6 @@ instance regular_mix [MeasurableSpace X] (μ : Measure X) (κ : X → Measure Y)
   · next h => exact h.choose_spec.1
   · infer_instance
 
-theorem isKernel_dirac {f : X → Y} (c : Continuous f) : IsKernel fun x => Measure.dirac (f x) :=
-  ⟨fun _ => regular_dirac _, ⟨1, by simp⟩, fun d => by simpa using d.baire.comp_continuous c⟩
-
-theorem isKernel_const (ν : Measure Y) [ν.Regular] : IsKernel fun _ : X => ν :=
-  ⟨fun _ => ‹_›, ⟨(ν univ).toNNReal, by simp⟩, fun _ => measurable_const⟩
-
 omit [T2Space Y] in
 theorem Baire.exists_rising {f : Y → ℝ} (c : Continuous f) : ∃ u : ℕ → Y → ℝ, (∀ n, Continuous (u n)) ∧ 0 ≤ u ∧ Monotone u ∧
     ∀ μ : Measure Y, μ {y | 0 < f y} = ⨆ n, ∫⁻ y, .ofReal (u n y) ∂μ := by
@@ -139,11 +133,6 @@ theorem ae_mix_of_isClosed (k : IsKernel κ) {V : Set Y} (c : IsClosed V) (h : �
   obtain ⟨W, m, i, j⟩ := Baire.exists_between d c.isOpen_compl l
   exact measure_mono_null i <| measure_eq_zero_iff_ae_notMem.2 <| (k.ae_mix_iff μ m.compl).2 <| h.mono fun _ h => h.mono fun _ p q => j q p
 
-theorem map_mix (k : IsKernel κ) {f : Y → Z} (c : Continuous f) : (mix μ κ).map f = mix μ fun x => (κ x).map f :=
-  have := regular_map (μ := mix μ κ) c
-  measure_ext_of_continuous fun u d => by
-    simp only [(k.map c).integral_mix μ d, integral_map c.aemeasurable d.aestronglyMeasurable]; exact k.integral_mix μ (d.comp c)
-
 end
 
 protected theorem mix (k : IsKernel κ) (e : IsKernel η) : IsKernel fun x => mix (κ x) η := by
@@ -157,11 +146,6 @@ protected theorem mix (k : IsKernel κ) (e : IsKernel η) : IsKernel fun x => mi
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 
-theorem mix_mix (k : IsKernel κ) (e : IsKernel η) : mix (mix μ κ) η = mix μ fun x => mix (κ x) η := by
-  have := k.regular
-  refine measure_ext_of_baire fun V m => ?_
-  simp only [e.mix_apply _ m, (k.mix e).mix_apply μ m, k.lintegral_mix μ (e.baire_apply m)]
-
 theorem mix_map (e : IsKernel η) {f : X → Y} (m : Measurable f) : mix (μ.map f) η = mix μ fun x => η (f x) := by
   have i (u : Z → ℝ) (c : Continuous u) : ∫ z, u z ∂mix (μ.map f) η = ∫ x, ∫ z, u z ∂η (f x) ∂μ := by
     rw [e.integral_mix _ c, integral_map m.aemeasurable (e.baire c).borel.aestronglyMeasurable]
@@ -169,10 +153,6 @@ theorem mix_map (e : IsKernel η) {f : X → Y} (m : Measurable f) : mix (μ.map
   rw [i u c, mix]; split
   · next h => exact (h.choose_spec.2 u c).symm
   · next h => exact (h ⟨_, inferInstance, i⟩).elim
-
-theorem mix_dirac (k : IsKernel κ) (x : X) : mix (.dirac x) κ = κ x :=
-  have := k.regular x
-  measure_ext_of_continuous fun u c => by rw [k.integral_mix _ c, integral_dirac' _ _ (k.baire c).borel.stronglyMeasurable]
 
 end IsKernel
 end QuaternionForms

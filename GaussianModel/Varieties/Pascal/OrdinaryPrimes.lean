@@ -110,18 +110,6 @@ theorem ht_line_le (m) : ∀ᶠ C in atTop, ∀ ξ, ht (line W ξ m) ≤ C * exp
 
 variable [Sheaves L] [Places L]
 
-theorem Part.ae_val_eq (h : Part W p V O) (o o' : Option Qbar) (r : Option.Rel (Raises O p j) o o') (ξ t) :
-    ∀ᵐ v, 0 < order V v → val v (line W ξ (o, t)) = val v (line W (ξ + j * log p) (o', t)) := by
-  have pos : 0 < log p := log_pos (mod_cast p.2.one_lt)
-  have le := le_of_tendsto_of_tendsto (tendsto_distAt h.nonneg (line W ξ (o, t)) (line W (ξ + j * log p) (o', t)))
-    (tendsto_nhdsWithin_of_tendsto_nhds (Continuous.tendsto' (f := fun θ => ddeg V * (2 * (θ / log p / exp ξ))) (by fun_prop) 0 0 (by simp))) <|
-    eventually_mem_nhdsWithin.mono fun θ (z : 0 < θ) => mul_le_mul_of_nonneg_left (by simpa [pos.ne'] using h.distAt_le (θ := θ / log p / exp ξ) o o' r (by positivity) ξ t) h.pos.le
-  generalize line W ξ (o, t) = X, line W (ξ + j * log p) (o', t) = Y at le ⊢
-  have z v : 0 ≤ order V v * dist (val v X) (val v Y) := mul_nonneg (order_nonneg ..) dist_nonneg
-  filter_upwards [(integral_eq_zero_iff_of_nonneg z ((integrable_order V).mul_bdd (c := dist X Y) (Continuous.aestronglyMeasurable (by fun_prop))
-    (.of_forall fun v => by simpa using (val v).dist_le X Y))).1 (le.antisymm (integral_nonneg z))] with v e pos
-  simpa [pos.ne'] using e
-
 theorem Part.ae_value (h : Part W p V O) : ∀ᵐ v, 0 < order V v →
     ∀ ⦃Q⦄ (F : Frame W Q) ⦃a⦄, Entries Adm a → (∀ᶠ i in τ.𝒰, ∀ r s, a i r s ∈ O) → ∃ u, HasValue (val v) (F.act a) u := by
   filter_upwards [ae_tail_zero (Sheaf.ideal V), law_ideal h.nonneg] with v zero tail pos Q F a adm mem

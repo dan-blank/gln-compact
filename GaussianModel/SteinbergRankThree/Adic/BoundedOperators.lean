@@ -232,7 +232,4 @@ theorem isClosed_rank_le (r : ℝ) : IsClosed {a : Bop K | a.rank ≤ r} := isCl
   obtain ⟨b, h, l⟩ := exists_of_mem_closure m (t + 1)
   grw [lead_le_of_le_sup_ball l (lt_add_one t), rk_lead_le, span_lattice]; exact h
 
-theorem isClosed_lattice_le (M : K.Mod Unit) : IsClosed {a : Bop K | a.lattice ≤ M} := isClosed_of_closure_subset fun a m =>
-  le_of_forall_le_sup_ball (fun t => let ⟨_, h, l⟩ := exists_of_mem_closure m t; l.trans (sup_le_sup_right h _)) a.lattice_within
-
 end SteinbergRankThree.Bop

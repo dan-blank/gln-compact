@@ -61,11 +61,6 @@ theorem eventually_absorbs {x : ℕ → InvertibleMatrixClass F.Sq} {χ} (h : �
     ∀ᶠ A in (T.toBase full).counted.aligned, Absorbs (T.marking full le 𝓣) A (T.equation full χ) x :=
   ⟨fun _ => {T.equation full χ}, (eventually_matrices (T.mono_equation full le 𝓣 h)).mono fun _ k m => have m := m 0 _ (Finset.mem_singleton_self _); ⟨0, m, k 0 m⟩⟩
 
-theorem eventually_inverse {x : ℕ → InvertibleMatrixClass F.Sq} {χ} (h : ∀ H ∈ S.F.sqSizes, H.matrixSizes.Agree Variety.late (InvertibleMatrixClass.emb (sqMap le) <| x ·) (S.unit χ)) :
-    ∀ᶠ A in (T.toBase full).counted.aligned, Absorbs (T.marking full le 𝓣) A (T.equation full (-χ)) x⁻¹ := T.eventually_absorbs full le 𝓣 fun H m => by
-  have k : S.isUnits.Agrees χ fun i => Auto.hom (sqMap le).toHom (x i).rep := fun H m => by simpa only [← InvertibleMatrixClass.emb_matrixClass, InvertibleMatrixClass.matrixClass_rep] using h H m
-  simpa only [Pi.inv_apply, ← map_inv, ← InvertibleMatrixClass.emb_matrixClass, matrixClass_inv, InvertibleMatrixClass.matrixClass_rep] using k.inv H m
-
 theorem val_square (r χ) (p : (T.toBase full).Place) :
     (T.toBase full).counted.val p (Pi.single none (r, χ)) = -((T.place p.1).1.chain.val (legs n r) + extra (T.place p.1).2 χ) := by
   refine (congrArg (T.val p.1) (expMap_single (𝓕 := Over.factors 𝓖 𝓗 S.factor) (g := lower) none (r, χ))).trans ((map_neg (Over.val _) _).trans (congrArg _ ?_))
@@ -100,36 +95,5 @@ theorem divisor_spec {χ} {a b : ℝ} (a0 : 0 ≤ a) (b0 : 0 ≤ b) (eff : ∀ p
   simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   linear_combination T.poles_marking full le 𝓣 (scale L * a, scale L * b) p - k p +
     (a * (T.place p.1).1.det.z + b * (T.place p.1).1.det.mirror.z) * FormsAsCovers.Near.Diagonal.scale_mul_log L
-
-open Model Grand.Variety in
-theorem _root_.FormsAsCovers.Summit.LieCover.Obeys.totalSpace_comparison {Z : GaussianFoundations.Flow} {W : Integers.Cover (thetaCode L) Z} {Λ : LanglandsGroupTheory.Labels W (Fld n)} {C : LieCover Λ} {τ} (obeys : C.Obeys T τ (IsTied L n))
-    {L₂ : Lin} [World L₂] [GaussianFoundations.Sheaves L₂] [GaussianFoundations.Places L₂] (R : Integers.Realisation (absolute L) L₂) :
-    ∃ (le : _) (𝓣 : (CoverField.of C.cover).Two) (V : _) (B : FormsAsCovers.Near.Diagonal.Base 𝓣 V) (c : ℝ), letI H := T.marking full le 𝓣
-    ∀ ⦃Ω : Lin⦄ [Tensor Ω] [Complete Ω] [Products Ω] ⦃k : SubField Ω⦄ [Volume.Exact k] ⦃σ⦄ (hosts : ContainsCurveConstants R k σ), 0 < c ∧
-    ∀ ⦃G : Type⦄ [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (z : Zone (Weil L) G) ⦃ψ⦄ (m : ℕ) (φ : C(z.Space, ℝ)), Profile ψ → 0 < ∫ y, ψ y →
-      c • lifted C.labels ψ ≤ (m + 1 : ℝ) • z.ψ → (∀ u, c * lifted C.labels ψ u.1 = (m + 1) * z.ψ u.1 * φ u) → ∃ N : (hosts.banded z).Rep Ω, N.IsBox m φ ∧
-    ∀ ε > 0, ∃ χ a b, Summit.Cover.IsTight (fun p => (T.place p).1.det) τ ψ ε (fun p => extra (T.place p).2 χ) a b ∧
-      letI D (p : (T.toBase full).Place) := extra (T.place p.1).2 χ + (a * (T.place p.1).1.det.z + b * (T.place p.1).1.det.mirror.z); letI θ := (scale L * a, scale L * b)
-      Yoneda.poles H θ - D ∈ Limit.units _ ∧ ∀ᶠ A in (T.toBase full).counted.aligned, ∃ h : IsBase H B A,
-    ∀ {P : Type} [Limit.Divisors P] {d} {X : Model P d} {pull} {f : A.model.Lower X pull} {Y : X.Over} (U : ConstantCompositum (toFn H f Y)) (_ : Order Y.C U.F) {j}
-      (guest : IsLegSwappedEmbedding U.change k σ 1 j) {K : (convex (T.toBase full).Place).Convex} (dom : ∀ v, Yoneda.poles H v ∈ Deg K), A.model.IsBig K →
-    ∀ {E : (f.under Y).Sheaf K} {r}, E.IsTidy (CategoryTheory.CategoryStruct.id E.M) → HasSectionRanks E r → (∀ {v}, 0 ≤ v → r * A.model.vol (Yoneda.poles H v) = area v) →
-    ∀ (flat : Model.Over.Flat fun _ => E.M) {y : Subring.center (f.under Y).Ring}, IsUnit y → y.1 ∈ (f.under Y).all.sec (Yoneda.poles H θ - D) →
-    ∀ u ≥ 0, ∃ M : ℕ, ∀ m ≥ M, ∀ s : ℝ, M ≤ s → ∀ᶠ p in atTop,
-      (h.lowDegrees dom).Follows (Y := f.under Y) flat (guest.boxed N.ρ) U.ι y θ m u (p, s) (p * (scale L * ∫ y, ψ y)) (p * (3 * scale L * ε)) := by
-  obtain ⟨le, s, ⟨𝓣, V, B, fixes, ties⟩, near, -⟩ := obeys
-  obtain ⟨c, ties⟩ := ties R
-  refine ⟨le, 𝓣, V, B, c, fun Ω _ _ _ k _ σ hosts => ⟨(ties hosts).1, fun G _ _ _ z ψ m φ prof pos top same => ?_⟩⟩
-  obtain ⟨N, box, bal, kills⟩ := ((ties hosts).2 z).box m φ prof pos top same
-  refine ⟨N, box, fun ε e => ?_⟩
-  obtain ⟨x, χ, a, b, mem, agree, tight⟩ := near ψ prof ε e
-  obtain ⟨θ0, low, unit⟩ := T.divisor_spec full le 𝓣 tight.1 tight.2.1 tight.2.2.1
-  refine ⟨χ, a, b, tight, unit, ((T.eventually_marked full le 𝓣 B).and (T.eventually_absorbs full le 𝓣 agree)).mono fun A ⟨h, absorbs⟩ => ⟨h, ?_⟩⟩
-  intro P _ d X pull f Y U 𝒪 j guest K dom big E r tidy fair size flat y inv sec u u0
-  have s := FormsAsCovers.Near.Diagonal.scale_pos (L := L)
-  have small : |scale L * b - scale L * ∫ y, ψ y| ≤ scale L * ε := by rw [← mul_sub, abs_mul, abs_of_pos s]; gcongr; exact tight.2.2.2.1
-  have := NearSectionPair.IsBoxed.exists_follows (h.isBoxed fixes bal (mul_pos s pos) (kills _ mem le_rfl) (scales_self _) absorbs U 𝒪 guest dom big tidy fair size flat inv sec θ0 low
-    Classical.ofNonempty) u0    (ε := 3 * scale L * ε - 2 * |scale L * b - scale L * ∫ y, ψ y|) (by linarith [mul_pos s e])
-  rwa [Pi.one_apply, Rat.cast_one, div_one, add_sub_cancel] at this
 
 end FormsAsCovers.Summit.Total

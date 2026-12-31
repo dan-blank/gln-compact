@@ -52,42 +52,13 @@ theorem between (k : Slopes σ δ a b E) (l : c < a) : τ.Between (arctan c) (ar
     rw [h.proj_arctan, mul_pos_iff_of_pos_left (cos_arctan_pos b)] at p
     linarith [k.quot (τ.isExt (arctan b) E) (h.heart.1 (e.lo _)) (h.heart.1 (e.hi _))]
 
-theorem mass_le_of_slopes (k : Slopes σ δ (-b) b E) (p : 0 ≤ b) : τ.mass E ≤ (1 + b) * rank σ E := by
-  refine (h.mass_le (b := (b * rank σ E - δ E) / 2) k.1 fun A B t x y => ?_).trans (by linarith)
-  rw [rank_additive σ t, h.isTest.1 t]; linarith [k.sub t x y, k.quot t x y]
-
 end IsShear
 
 abbrev piece (τ : Stability D) (l ω : ℝ) (E : D) : D := τ.slice (arctan (l - ω)) (arctan l) E
 
-namespace IsShear
-variable (h : IsShear σ τ δ)
-include h
-
-theorem slopes_piece (l ω : ℝ) (E : D) : Slopes σ δ (l - ω) l (piece τ l ω E) := h.slopes (τ.between_slice ..)
-
-theorem mass_piece {l : ℝ} (k : IsShear σ ρ fun E => (δ E - l * rank σ E) / ω) (p : 0 < ω) (E : D) :
-    ρ.mass (piece τ l ω E) ≤ 2 * rank σ (piece τ l ω E) :=
-  (k.mass_le_of_slopes (b := 1) (((h.slopes_piece l ω E).affine l p).mono (by simp [p.ne']) (by simp)) zero_le_one).trans (by norm_num)
-
-theorem sum_piece (k : Slopes σ δ a b E) (p : 0 < ω) {n : ℕ} (l : b ≤ a + n * ω) {ζ : D → ℝ} (add : TriAdditive ζ) :
-    ζ E = ∑ j ∈ .range (n + 1), ζ (piece τ (a + j * ω) ω E) := by
-  have e := h.between (k.mono le_rfl l) (sub_lt_self a p)
-  rw [← add.iso e.2.loIso]
-  have z := add.zero (isZero_lo.2 e.1)
-  have step l := add (τ.cuts_lo (arctan_strictMono.monotone (sub_le_self l p.le)) E).1
-  clear e l
-  induction n with
-  | zero => rw [step]; simp [z]
-  | succ n ih => rw [step, Finset.sum_range_succ, ← ih]; congr 4; push_cast; ring
-
-end IsShear
-
 def Strict (σ : Stability D) (δ : D → ℝ) (β : ℝ) : Prop := ∀ ⦃E⦄, σ.Between (-(π / 4)) (π / 2 + β) E → β * σ.mass E ≤ δ E
 
 namespace Strict
-
-theorem steep (h : Strict σ δ β) (l : β ≤ 1 / 2) : Steep σ δ β := fun _ b => have := pi_gt_three; h b.mono
 
 theorem add (h : Strict σ δ β) (p : 0 ≤ β) {t : D → ℝ} (k : IsTest σ t (β / 2)) : Strict σ (fun E => δ E + t E) (β / 2) :=
   fun E b => by linarith [h (E := E) b.mono, k.ge E]

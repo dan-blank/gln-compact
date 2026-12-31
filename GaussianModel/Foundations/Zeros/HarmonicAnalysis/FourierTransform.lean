@@ -51,9 +51,6 @@ theorem hat_add (a : IsBdd A) (b : IsBdd B) : σ.hat s (A + B) = σ.hat s A + σ
 
 theorem hat_sub (a : IsBdd A) (b : IsBdd B) : σ.hat s (A - B) = σ.hat s A - σ.hat s B := by simp [sub_eq_add_neg, σ.hat_add s a b.neg]
 
-theorem hat_sum {κ : Type*} {S : Finset κ} {F : κ → Z → ℝ} (h : ∀ k ∈ S, IsBdd (F k)) : σ.hat s (∑ k ∈ S, F k) = ∑ k ∈ S, σ.hat s (F k) := by
-  ext i j; simpa [hat_apply, Finset.sum_mul, Matrix.sum_apply] using integral_finsetSum S fun k m => σ.integrable_hat s (h k m) i j
-
 theorem hat_transpose (A) : σ.hat s (transpose A) = (σ.hat (1 - conj s) A)ᴴ := by
   ext i j
   rw [hat_apply, ← integral_inv_eq_self, Matrix.conjTranspose_apply, hat_apply, Complex.star_def, ← integral_conj]
@@ -62,9 +59,6 @@ theorem hat_transpose (A) : σ.hat s (transpose A) = (σ.hat (1 - conj s) A)ᴴ 
 
 theorem hat_transpose' (A) : σ.hat (1 / 2 + t * I) (transpose A) = (σ.hat (1 / 2 + t * I) A)ᴴ := by
   rw [hat_transpose]; congr 2; simp [map_ofNat]; ring
-
-theorem hat_bar (A) : σ.bar.hat s A = (σ.hat (conj s) A).map conj := by
-  ext; rw [hat_apply]; simp [hat_apply, ← integral_conj, ← Complex.exp_conj]
 
 theorem hat_shift (a : IsBdd A) (z : Z) : σ.hat s (shift z A) = Complex.exp (s * Z.pos z) • (σ.hat s A * σ.hom z) := by
   ext i j
@@ -91,10 +85,6 @@ theorem hat_eq_integral (a : IsBdd A) : σ.hat s A = ∫ z, A z • Complex.exp 
   ext i j
   refine .trans ?_ ((Matrix.entryLinearMap ℂ ℂ i j).toContinuousLinearMap.integral_comp_comm (a.integrable_smul (by fun_prop)))
   exact integral_congr_ae (.of_forall fun _ => (mul_assoc ..).trans Complex.real_smul.symm)
-
-theorem norm_hat_apply_le (a : IsBdd A) (i j) : ‖σ.hat (1 / 2 + t * I) A i j‖ ≤ halfMass A :=
-  norm_integral_le_of_norm_le (a.abs.continuous_mul (by fun_prop)).integrable <| .of_forall fun z =>
-    (norm_mul_le_of_le le_rfl (σ.norm_entry_le z i j)).trans (by simp [Complex.norm_exp, mul_comm, div_eq_mul_inv])
 
 theorem continuous_hat (a : IsBdd A) : Continuous fun t : ℝ => σ.hat (1 / 2 + t * I) A := continuous_matrix fun i j =>
   continuous_of_dominated (fun _ => (σ.integrable_hat _ a i j).1) (fun _ => .of_forall fun _ => by simp [Complex.norm_exp])
@@ -165,11 +155,6 @@ theorem normSq_transpose : normSq χ t (transpose A) = normSq χ t A := by
 theorem normSq_shift (z : Z) : normSq χ t (shift z A) = Z.exp z * normSq χ t A := by
   rw [← normSq_transpose h t (a.shift z), transpose_shift, normSq_smul, normSq_leftShift₂, normSq_transpose h t a, Z.exp_inv]; field_simp
 
-theorem normSq_le : normSq χ t A ≤ (‖χ 1‖ * halfMass A) ^ 2 := by
-  obtain ⟨σ, -, rfl⟩ := h
-  rw [σ.normSq_eq_sum t a]
-  exact (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (norm_nonneg _) (σ.norm_hat_apply_le t a i j) 2).trans_eq (by simp; ring)
-
 include b
 
 theorem trace_add : trace χ t (A + B) = trace χ t A + trace χ t B := by
@@ -191,9 +176,6 @@ theorem normSq_add : normSq χ t (A + B) = normSq χ t A + normSq χ t B + 2 * (
 
 theorem sqrt_normSq_add_le : √(normSq χ t (A + B)) ≤ √(normSq χ t A) + √(normSq χ t B) := by
   obtain ⟨σ, -, rfl⟩ := h; simp [σ.normSq_eq, σ.hat_add, a, b, a.add b, norm_add_le]
-
-theorem normSq_conv_le : normSq χ t (conv A B) ≤ normSq χ t A * normSq χ t B := by
-  obtain ⟨σ, -, rfl⟩ := h; simp only [σ.normSq_eq, σ.hat_conv, a, b, a.conv b, ← mul_pow]; gcongr; exact norm_mul_le ..
 
 theorem normSq_conv_le_right : normSq χ t (conv A B) ≤ halfMass A ^ 2 * normSq χ t B := by
   obtain ⟨σ, -, rfl⟩ := h; simp only [σ.normSq_eq, σ.hat_conv, a, b, a.conv b, ← mul_pow]; gcongr; exact σ.norm_hat_mul_le t a _

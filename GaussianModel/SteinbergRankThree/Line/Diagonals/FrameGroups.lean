@@ -17,7 +17,6 @@ variable (T T' : Frame k (Shift v) (Away v)) {α : Profile (Shift v)}
 @[simp] theorem toDiv_smul (g D) : F.toDiv (F.ofShift g • D) = g • F.toDiv D := by ext; simp [← map_inv]
 theorem lift_sub (D) : F.lift (T.sub D) = (F.lift T).sub (F.toDiv.symm D) := by apply Frame.ext <;> simp [funext_iff]
 theorem lift_translate (g) : F.lift (T.translate g) = (F.lift T).translate (F.ofShift g) := by apply Frame.ext <;> simp [funext_iff]
-theorem lift_move (g) : F.lift (T.move g) = (F.lift T).move g := rfl
 theorem lift_box (A B) : (F.lift T).box (F.lift T') A B = T.box T' (F.toDiv A) (F.toDiv B) := rfl
 
 theorem about_extend_apply (f : F.Circle) (x y : Away v) : (extend f α).about x y = α (shift (y - f • x)) := by

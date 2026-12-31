@@ -106,21 +106,4 @@ theorem Leads.trans [Consts G G'] [Consts F G'] {v : E → Γ} {w : E' → Γ'} 
   grw [h k.2 b a i, h' k.1 _ _ j]
   simp [tower, mul_add, mul_assoc]
 
-theorem exists_total {k B Y : Type} [OpField k] [OpField B] [OpField Y] [Consts k Y] [Consts F Y] [HasPoints k Y] [Consts G' B] [Module ℚ E] [Module.Finite ℚ E]
-    [Module ℚ E'] [Module.Finite ℚ E'] (j : k →ₒ G') {x : AddChar E Y} {y : AddChar E' B} (a : IsFree F x) (b : IsFree G' y) (cx : ∀ k s, Commute (x k) s)
-    (cy : ∀ k s, Commute (y k) s) : ∃ (T : Type) (_ : OpField T) (_ : Consts B T) (i : Y →ₒ T),
-      (HasPoints B T ∧ ∃ (I : Type) (U : Ultrafilter I) (p : I → T → B), IsPoints U p ∧ ∀ ω s, p ω (i s) ∈ range ((emb G' B).comp j)) ∧
-      (∀ a, i (emb k Y a) = emb B T (emb G' B (j a))) ∧
-      (∀ V : Set Y, V.Finite → ∀ Λ > 0, excess B Λ (i '' V) ∅ = excess k Λ V ∅) ∧ @IsFree F T (E' × E) _ _ ⟨i.comp (emb F Y)⟩ fun p => emb B T (y p.1) * i (x p.2) := by
-  obtain ⟨T, _, _, i, pts, const, same, lead⟩ := exists_extension' Y ((emb G' B).comp j)
-  obtain ⟨v, inj⟩ := exists_order E
-  obtain ⟨w, inj'⟩ := exists_order E'
-  let _ : Consts Y T := ⟨i⟩
-  let _ : Consts F T := ⟨i.comp (emb F Y)⟩
-  refine ⟨T, _, _, i, pts, const, same, Leads.isFree ((a.leads cx v).trans (w := w) (y := (emb B T <| y ·)) (fun φ c z m => ?_) (fun _ => rfl) inj')
-    (toLex.injective.comp (inj'.prodMap inj))⟩
-  obtain ⟨S, low, u, rfl⟩ := (Submodule.mem_span_image_iff_exists_fun _).1 m
-  exact lead .univ (fun l : S => y l) (y φ) (fun u c => (j.rank_map c).ge.trans <| b.leads cy w φ _ _ <| sum_mem fun l _ =>
-    Submodule.smul_mem _ (op (j (u l))) (subset_span ⟨l, low l.2, rfl⟩)) (fun l => (u l).unop) c
-
 end FormsAsCovers.Powers

@@ -96,12 +96,6 @@ def IsAffine.primes (h : s.IsAffine) : {x : X.Point // s.val ∉ x.ideal} ≃o P
 
 @[simp] theorem IsAffine.primes_apply (h : s.IsAffine) (x : {x : X.Point // s.val ∉ x.ideal}) : h.primes x = prime x.2 := rfl
 
-theorem comap_prime {k' : Type} [CommRing k'] {Y : Variety k'} (f : Map Y X) {y : Y.Point} (hy : (f.form s).val ∉ y.ideal) :
-    (prime hy).comap (f.onChart s) = prime (mt (f.mem_pt s.mem).1 hy) := by
-  refine PrimeSpectrum.ext (Ideal.ext fun z => ?_)
-  obtain ⟨n, a, ha, rfl⟩ := s.exists_frac z
-  rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, f.onChart_frac s ha, frac_mem_prime _ ha, frac_mem_prime _ (by simpa using f.map_mem ha), f.mem_pt ha]
-
 theorem isLocalization_ratios {B : Type} [CommRing B] [Algebra X.A B] [Algebra k B] [IsScalarTower k X.A B] (u : IsUnit (algebraMap X.A B s.val))
     (N : Submonoid s.Chart) (unit : ∀ z ∈ N, IsUnit (s.chartTo u z))
     (den : ∀ b : X.Form, IsUnit (algebraMap X.A B b.val) → ∃ (n : ℕ) (c : X.A), c * b.val ∈ X.deg (n • s.deg) ∧ s.frac n (c * b.val) ∈ N)

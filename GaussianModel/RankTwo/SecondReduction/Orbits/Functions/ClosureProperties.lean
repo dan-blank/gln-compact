@@ -102,12 +102,6 @@ theorem map (h : Z.Inside b A c H) (f : Mat ι κ) : Z.Inside b (fun z => (A z).
   exact ⟨_, _, a.map f, add_zero η ▸ a.inf (.const _) (fun _ _ => h.off _) fun _ _ => o,
     by rw [right_comap, right_bot]; linarith [rk_exact (f.right _) Γ], Lin.Sub.map_mono _ l, (excess_map_le₃ ..).trans e⟩
 
-omit [Infinite 𝔸] [Zero 𝔸] in
-theorem _root_.RankTwoForms.Integers.Orbits.Cover.Steady.of_near (h : Steady A) (t : ∀ η > 0, ∀ᶠ z in most 𝔸, dist (A z) (B z) ≤ η) : Steady B := fun η q => by
-  filter_upwards [h (η / 3) (by positivity)] with δ h
-  filter_upwards [h, eventually_most.1 (t (η / 3) (by positivity))] with a h t θ θ' n
-  linarith [h θ θ' n, t θ, t θ', dist_triangle4 (B (θ, a)) (A (θ, a)) (A (θ', a)) (B (θ', a)), dist_comm (B (θ, a)) (A (θ, a))]
-
 theorem of_le (b0 : 0 ≤ b) (o : ∀ z, On 𝒜.sitesᶜ (A z)) (s : Steady A) (t : ∀ η > 0, ∀ᶠ z in most 𝔸, rk (A z) ≤ ρ + η)
     (h : ∀ v > (0 : ℕ), ∀ η > 0, ∀ᶠ i in grid, ∃ Γ, Z.Fits i η Γ (fun θ a => A (θ, a)) ∧ v * ρ ≤ rk Γ + b + η ∧ Γ ≤ H v i.1 ∧ exc (H v i.1) Γ ≤ c v + η) :
     Z.Inside b A c H := by
@@ -122,14 +116,6 @@ theorem _root_.RankTwoForms.Integers.Orbits.Cover.Fits.of_near {v : ℕ} {i : �
   filter_upwards [h, n] with a h n
   have := (Z.excess_cond_le_mul_avg (a := a) (o · a) (o' · a) z.1 z.2.1.le z.2.2).trans (mul_le_mul_of_nonneg_left (avg_le z.1 n) z.2.1.le)
   exact (excess_triangle₄ ..).trans ((add_le_add h this).trans_eq (by ring))
-
-theorem of_near (h : Z.Inside b A c H) (o : ∀ z, On 𝒜.sitesᶜ (B z)) (t : ∀ η > 0, ∀ᶠ z in most 𝔸, dist (A z) (B z) ≤ η) : Z.Inside b B c H := by
-  refine of_le (ρ := rankOf A) h.1 o (h.steady.of_near t) (fun η q => ?_) fun v p η q => ?_
-  · filter_upwards [t _ (half_pos q), h.tendsto.eventually_le_const (lt_add_of_pos_right _ (half_pos q))] with z _ _
-    linarith [neg_le_of_abs_le (abs_rk_sub_le (A z) (B z))]
-  filter_upwards [h.out v p _ (half_pos q), eventually_fine p] with i ⟨Γ, f, r, l, e⟩ z
-  exact ⟨Γ, add_halves η ▸ f.of_near z (fun _ _ => h.off _) (fun _ _ => o _)
-    ((eventually_most.1 (t _ (half_pos q))).mono fun _ h _ _ => (excess_le_dist₂ ..).trans (h _)), by linarith, l, by linarith⟩
 
 end Inside
 
@@ -167,9 +153,6 @@ theorem map (f : Mat ι κ) : Z.Sections b A → Z.Sections b fun z => (A z).map
 theorem comap (f : Mat κ ι) (h : Z.Sections b A) : Z.Sections b fun z => (A z).comap f := by
   simpa only [comap_eq_map, add_zero] using
     (((h.map .inr).sup (const (X := Lin.Sub.map .inl ⊤) (by in_class))).inf (const (Class.relOfMat _ (f := f)))).map .fst
-
-theorem of_near : Z.Sections b A → (∀ z, On 𝒜.sitesᶜ (B z)) → (∀ η > 0, ∀ᶠ z in most 𝔸, dist (A z) (B z) ≤ η) → Z.Sections b B
-  | ⟨_, _, h⟩, o, t => ⟨_, _, h.of_near o t⟩
 
 end Sections
 end RankTwoForms.Integers.Orbits.Cover

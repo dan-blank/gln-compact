@@ -98,16 +98,6 @@ variable (N : Integers.Cover (thetaCode L) Z) (𝓣 : (CoverField.of N).Two) {T 
 
 abbrev withPowers (𝓣 : F.Two) (Y : Set (Op F.lin)) := Y ∪ .range fun x : ℚ × ℕ => (power 𝓣 x.1 x.2).1
 
-theorem exists_cells {Y} (c : Y.Countable) (t : T.Countable) : ∃ C : Cells (Op (CoverField.of N).consts.lin) (Op (CoverField.of N).lin) ℝ,
-    Disjoint T (both C) ∧ C.Symmetric ∧ C.ShareGeRelativeRank ∧ IsLeg (.id _) (withPowers 𝓣 Y) C := by
-  obtain ⟨σ, d⟩ := exists_siteDoubling_disjoint t
-  obtain ⟨X, x, h⟩ := exists_holds (Y := withPowers 𝓣 Y) σ (c.union (Set.countable_range _))
-  obtain ⟨P⟩ := nonempty_polys N 𝓣 σ x
-  obtain ⟨O⟩ := (P.valid_on (a := .id _)).nonempty (k := (CoverField.of N).consts) P.const.V
-  have := P.isLeg O 𝓣 (fun _ _ _ => id) (P.shareGeRelativeRankOn_and_even O (τ := fun j => (CoverField.of N).flow j) (fun _ _ => rfl) (by rintro j _ _ _ ⟨C, -, rfl⟩; exact CoverField.flow_const ..)).2
-    h fun d i => .inr ⟨(d, i), rfl⟩
-  exact ⟨O.cells, d, this.seed.symmetric, this.seed.rich, this⟩
-
 structure Base (𝓣 : F.Two) (Y : Set (Op F.lin)) where
   {σ₁ σ₂ : SiteDoubling}
   {X₁ X₂ : Set (Op F.lin)}
@@ -135,8 +125,6 @@ theorem first : IsLeg F.leg₁ (withPowers 𝓣 Y) B.O₁.cells :=
 
 theorem second : IsLeg F.leg₂ (withPowers 𝓣 Y) B.O₂.cells :=
   B.P₂.isLeg _ 𝓣 const_leg₂ (B.P₂.shareGeRelativeRankOn_and_even B.O₂ (by simp) (flows_const 0 ·)).2 B.holds₂ fun d i => .inr ⟨(d, i), rfl⟩
-
-theorem flows_first (t i) : ofFEmb (F.flows 0 t) (B.O₁.e i) = B.O₁.e i := B.O₁.fixed _ (by simp) (by simp)
 
 theorem flows_second (t i) : ofFEmb (F.flows t 0) (B.O₂.e i) = B.O₂.e i := B.O₂.fixed _ (by simp) (by simp)
 

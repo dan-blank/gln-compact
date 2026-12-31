@@ -32,21 +32,6 @@ theorem eventually_avoids {δ ε y : ℝ} (h : ∀ 𝔭 ∈ S, ∀ j : ℤ, δ �
   rw [sub_mul] at this
   grind only [abs, max_def]
 
-theorem not_persists (h : ∀ δ > 0, ∀ y : Fin 2 → ℝ, |y 0| ≤ 1 / 2 → (∀ i, ∀ 𝔭 ∈ S, ∀ j : ℤ, δ ≤ |y i - j * Real.log (pnorm 𝔭)|) → ∃ (w : Weights) (Φ : ℝ → ℝ), Continuous Φ ∧
-    HasCompactSupport Φ ∧ ∫ t, Φ t = 1 ∧ ∃ᶠ L : ℕ in atTop, ∀ i, ∑ j, w.c L j * meanAt b Φ (y i + ↑((j.1 + 1) * L)) ≤ 1 / 3) : ¬Persists b := by
-  rintro ⟨r, m, one, t⟩
-  obtain ⟨y, out, near⟩ := ((Set.countable_range fun x : S × ℤ × Fin 2 => x.2.1 * Real.log (pnorm x.1.1) - x.2.2 * r).dense_compl ℝ).exists_between one_half_pos
-  obtain ⟨δ, pos, far⟩ := Eventually.exists_gt (a := 0) <| eventually_all.2 fun i : Fin 2 => S.eventually_all.2 fun 𝔭 k =>
-    (eventually_le_nhds (norm_pos_iff.2 (show ((y + i * r : ℝ) : AddCircle (Real.log (pnorm 𝔭))) ≠ 0 from fun z =>
-      let ⟨j, e⟩ := (AddCircle.coe_eq_zero_iff _).1 z; out ⟨(⟨𝔭, k⟩, j, i), by rw [zsmul_eq_mul] at e; simp [e]⟩)))
-  obtain ⟨w, Φ, c, k, total, h⟩ := h δ pos (y + · * r) (by simpa [abs_of_pos near.1] using near.2.le) fun i 𝔭 m j => (far i 𝔭 m).trans (le_of_eq_of_le (by simp [← zsmul_eq_mul, AddCircle.coe_period])
-    (QuotientAddGroup.norm_mk_le_norm (S := .zmultiples (Real.log (pnorm 𝔭))) (m := y + i * r - j * Real.log (pnorm 𝔭))))
-  have t := ((Complex.continuous_re.tendsto _).comp (t (u := (Φ ·)) (by fun_prop) (k.comp_left Complex.ofReal_zero))).comp (tendsto_atTop_add_const_left _ y tendsto_id)
-  have := le_of_tendsto_of_frequently ((w.tendsto t).comp tendsto_natCast_atTop_atTop) <| h.mono fun L l =>
-    le_of_eq_of_le (by simp [Near.window_real, mul_add, Finset.sum_add_distrib, add_right_comm y r]) (add_le_add (l 0) (l 1))
-  rw [integral_complex_ofReal, total] at this
-  norm_num at this; linarith
-
 theorem exists_cap (pos : 0 ≤ b) {Φ : ℝ → ℝ} (c : Continuous Φ) (k : HasCompactSupport Φ) : ∃ B : ℝ → ℝ, Continuous B ∧ HasCompactSupport B ∧
     ∀ ε > 0, ∃ δ > 0, ∀ x y, |x - y| < δ → |meanAt b Φ x - meanAt b Φ y| ≤ ε * meanAt b B x := by
   obtain ⟨R, pR, out⟩ := k.exists_pos_le_norm

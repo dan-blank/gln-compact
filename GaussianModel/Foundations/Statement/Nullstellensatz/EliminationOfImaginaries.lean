@@ -46,13 +46,4 @@ inductive SingletonIndex (m : ℕ) : ℕ → Type
 def Family.only {m : ℕ} (X : Ω.Sub (Fin m)) : Family (SingletonIndex m) Ω
   | _, .mk => X
 
-def CompactConjugatesOfFlatElement : Prop := ∀ (K : Lin) [Tensor K] [Complete K], Rich K → ∀ (C : Closure K) (E : Extension C.Ω) (m) (X : E.Ω.Sub (Fin m)),
-  Flat (E.j.comp C.j) (.only X) → (∀ E' : Extension K, IsCompact {Y | typeOver E'.j (.only Y) = typeOver (E.j.comp C.j) (.only X)}) →
-    ∀ E' : Extension C.Ω, {Y | typeOver E'.j (.only Y) = typeOver E.j (.only X)}.Subsingleton
-
-def ImaginariesHypothesesNonvacuous : Prop := ∃ (K : Lin) (_ : Tensor K) (_ : Complete K) (C : Closure K) (E : Extension C.Ω) (m : _) (X X' : E.Ω.Sub (Fin m)) (D : _),
-  let τ := typeOver (E.j.comp C.j) (.only X)
-  Rich K ∧ Flat (E.j.comp C.j) (.only X) ∧ (∀ E' : Extension K, IsCompact {Y | typeOver E'.j (.only Y) = τ}) ∧ IsCompactInvariant τ D ∧
-    typeOver (E.j.comp C.j) (.only X') = τ ∧ onPair D (E.j.comp C.j) (.only X) (.only X') ≠ 0
-
 end GaussianFoundations.Nullstellensatz

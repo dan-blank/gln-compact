@@ -200,13 +200,6 @@ theorem pairHull_mono (a : y.1.Valid) (b : y.2.Valid) (l : Y ≤ y.1.lat) (v M) 
   simp only [pairHull, mulHull_eq_tensHull a.toValid l d]
   gcongr; exact h.hull_mono _ _ (by gcongr)
 
-theorem pairHull_nonneg (a : y.1.Valid) (b : y.2.Valid) (l : Y ≤ y.1.lat) (v M) (p : 0 ≤ Λ := by positivity) (q : 0 ≤ x := by positivity)
-    (d : Bdd e := by fun_prop) : 0 ≤ pairHull y Y v e M x Λ := by
-  obtain ⟨S, -, h⟩ := exists_layer a.toValid l e
-  have := a.rank_pos; have := b.rank_pos; have := b.κ_pos
-  rw [pairHull, mulHull_eq_tensHull a.toValid l d]
-  exact div_nonneg (h.hull_nonneg _ _ _) (by positivity)
-
 theorem pairHull_one_le (a : y.1.Valid) (b : y.2.Valid) (l : Y ≤ y.1.lat) (r : ∀ z, M.rank z = x) (p : 0 ≤ Λ := by positivity) (q : 0 < x := by positivity)
     (d : Bdd e := by fun_prop) : pairHull y Y v e 1 1 Λ ≤ pairHull y Y v e M x Λ := by
   obtain ⟨S, -, h⟩ := exists_layer a.toValid l e

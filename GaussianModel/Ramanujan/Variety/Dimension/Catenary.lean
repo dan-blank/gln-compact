@@ -117,11 +117,6 @@ theorem td_quotient_of_isMax (P : PrimeSpectrum A) (h : IsMax P) : td k (A ⧸ P
   have := finite_of_finite_type_of_isJacobsonRing k (A ⧸ P.asIdeal)
   simp [td, trdeg_eq_zero]
 
-theorem ringKrullDim_quotient_eq_transcendenceDegree (P : Ideal A) [h : P.IsPrime] : ringKrullDim (A ⧸ P) = td k (A ⧸ P) := by
-  obtain ⟨n, hn, e⟩ := coheight_of_grade (strictAnti_td_quotient k) (td_quotient_of_covBy k) (td_quotient_of_isMax k) ⟨P, h⟩
-  rw [ringKrullDim_quotient, show td k (A ⧸ P) = n from e]
-  exact (Order.coheight_eq_krullDim_Ici (⟨P, h⟩ : PrimeSpectrum A)).symm.trans (by rw [hn]; rfl)
-
 omit [FiniteType k A] in
 theorem trdeg_residueField (P : Ideal A) [P.IsPrime] : trdeg k P.ResidueField = trdeg k (A ⧸ P) := by
   have := IsLocalization.isAlgebraic P.ResidueField (nonZeroDivisors (A ⧸ P))

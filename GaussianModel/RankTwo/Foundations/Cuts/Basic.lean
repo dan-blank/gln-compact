@@ -195,8 +195,6 @@ theorem of_isPart (h : Y.HasCut w V t (s * x) ε) (i : Y.IsPart X s) (k : X.Rank
   obtain ⟨-, Z, s', c, g⟩ := h
   exact ⟨k, Z, _, c.of_isPart i, by convert g using 1; ring⟩
 
-theorem of_isSub (h : Y.HasCut w V t x ε) (i : Y.IsSub X) (k : X.RankLE w x) : X.HasCut w V t x ε := of_isPart (by simpa) i.isPart k
-
 protected theorem mul (h : X.HasCut w V t x ε) (h' : X'.HasCut w V t' x' ε') : (X * X').HasCut w V (t + t') (x * x') (ε + ε') := by
   have ⟨⟨_, a, _, _⟩, _, a', _, _⟩ := And.intro h.generates h'.generates
   have := V.mean_rank_nonneg w
@@ -224,9 +222,6 @@ end HasCut
 theorem HasCut.hasDoubleCut (h : X.HasCut w V t x ε) (p : 0 < V'.size := by positivity) : X.HasDoubleCut w V V' t 0 x ε :=
   let ⟨k, Y, s, c, g⟩ := h; ⟨k, Y, s, c, g.hasCut⟩
 
-theorem HasCut.hasDoubleCut' (h : X.HasCut w V' t' x ε) (p : 0 < V.size := by positivity) : X.HasDoubleCut w V V' 0 t' x ε :=
-  ⟨h.1, X, 1, (IsPart.refl X).cutsTo p (mul_nonneg (mul_nonneg h.generates.nonneg h.generates.pos.le) (V.mean_rank_nonneg w)), by simpa⟩
-
 namespace HasDoubleCut
 
 theorem left (h : X.HasDoubleCut w V V' t t' x ε) : X.HasCut w V t x ε := let ⟨k, Y, s, c, g⟩ := h; ⟨k, Y, s, c, g.generates⟩
@@ -237,10 +232,6 @@ theorem mono (h : X.HasDoubleCut w V V' t t' x ε) (l : u ≤ t) (l' : u' ≤ t'
   have := h.left.generates.pos; have := V.mean_rank_nonneg w
   obtain ⟨k, Y, s, c, g⟩ := h
   exact ⟨k, Y, s, c.mono l (by gcongr), g.mono l' m⟩
-
-theorem of_isPart (h : Y.HasDoubleCut w V V' t t' (s * x) ε) (i : Y.IsPart X s) (k : X.RankLE w x) : X.HasDoubleCut w V V' t t' x ε := by
-  obtain ⟨-, Z, s', c, g⟩ := h
-  exact ⟨k, Z, _, c.of_isPart i, by convert g using 1; ring⟩
 
 protected theorem mul (h : X.HasDoubleCut w V V' t t' x ε) (h' : X'.HasDoubleCut w V V' u u' x' ε') :
     (X * X').HasDoubleCut w V V' (t + u) (t' + u') (x * x') (ε + ε') := by
@@ -254,9 +245,6 @@ theorem mul_right (h : X.HasDoubleCut w V V' t t' x ε) (z : Z.HasRank w r) (p :
   simpa using h.mul ((z.generates.hasCut h.left.size_pos).hasDoubleCut h.right.size_pos)
 
 end HasDoubleCut
-
-theorem HasCut.mul_double (h : X.HasCut w V t x ε) (h' : X'.HasCut w V' t' x' ε') : (X * X').HasDoubleCut w V V' t t' (x * x') (ε + ε') := by
-  simpa using (h.hasDoubleCut h'.size_pos).mul (h'.hasDoubleCut' h.size_pos)
 
 namespace SurvivingShareLE
 

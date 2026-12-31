@@ -45,8 +45,6 @@ def IsCauchy (x : ∀ n, M.M (Ω × P n)) : Prop := ∀ ε > 0, ∃ (B : Spare) 
 def Complete : Prop := ∀ {Ω : Type} [Finite Ω] [Nonempty Ω] {P : ℕ → Type} [∀ n, Finite (P n)] [∀ n, Nonempty (P n)]
   {x : ∀ n, M.M (Ω × P n)}, M.IsCauchy x → ∃ y, M.Tends x y
 
-theorem far_nonneg (x : M.M (Ω × A)) (y : M.M (Ω × B)) : 0 ≤ M.far x y := dist_nonneg
-
 theorem off_nonneg (x : M.M (Ω × A)) (y : M.M Ω) : 0 ≤ M.off x y := dist_nonneg
 
 variable [Finite Ω] [Nonempty Ω] [Finite Γ] [Nonempty Γ] [Finite A] [Nonempty A] [Finite B] [Nonempty B] [Finite A']
@@ -66,11 +64,6 @@ theorem far_triangle (w : M.M (Ω × A')) : M.far x w ≤ M.far x z + M.far z w 
     M.far_eq z w (snd : Lens _ (A × B × A')).right]
   exact dist_triangle ..
 
-theorem far_lift (l : Lens Ω Γ) (a : Lens A A') (b : Lens B B') :
-    M.far (M.lift (l.prod a) x) (M.lift (l.prod b) z) = M.far x z := by
-  rw [M.far_eq x z (l.prod (a.prod b)), far, M.lift_lift, M.lift_lift]
-  congr 2 <;> ext <;> simp
-
 theorem far_right (b : Lens B B') : M.far x (M.lift b.right z) = M.far x z := by
   rw [M.far_eq x z b.right.right, far, M.lift_lift]
   congr 2; ext <;> simp
@@ -86,23 +79,8 @@ theorem off_right (a : Lens A A') : M.off (M.lift a.right x) y = M.off x y := by
 theorem far_fst : M.far x (M.lift fst y : M.M (Ω × B)) = M.off x y := by
   rw [← M.off_right x y (fst : Lens A (A × B)), far, M.lift_lift]; rfl
 
-theorem off_fst : M.off (M.lift fst y : M.M (Ω × A)) y' = dist y y' := M.dist_lift ..
-
-theorem off_eq_far : M.off (M.lift (fst.prod .refl) z) x = M.far z x := (M.far_eq z x
-  (of ⟨fun g => ((g.1, g.2.2), g.2.1), fun g => (g.1.1, g.2, g.1.2), fun _ => rfl, fun _ => rfl⟩)).symm
-
-theorem far_le : M.far x z ≤ M.off x y + M.off z y := by
-  simpa only [M.far_comm (M.lift fst y), far_fst] using M.far_triangle x (M.lift fst y : M.M (Ω × Unit)) z
-
 theorem off_le : M.off x y ≤ M.far x z + M.off z y := by
   simpa only [far_fst] using M.far_triangle x z (M.lift fst y : M.M (Ω × Unit))
-
-theorem dist_le : dist y y' ≤ M.off x y + M.off x y' := (M.dist_lift fst y y').ge.trans (dist_triangle_left ..)
-
-theorem off_le_dist : M.off x y' ≤ M.off x y + dist y y' := M.dist_lift (fst : Lens Ω (Ω × A)) y y' ▸ dist_triangle ..
-
-theorem far_le_dist (z' : M.M (Ω × B)) : M.far x z' ≤ M.far x z + dist z z' :=
-  M.dist_lift (snd : Lens B (A × B)).right z z' ▸ dist_triangle ..
 
 end
 
@@ -127,9 +105,6 @@ theorem Tends.dist (h : M.Tends x y) (k : M.Tends x' y') : Tendsto (fun n => dis
     (fun n => M.dist_lift (fst : Lens Ω (Ω × P n)) y y' ▸ dist_dist_dist_le ..) (h.add k)
 
 theorem Tends.unique (h : M.Tends x y) (k : M.Tends x y') : y = y' := by simpa using h.dist k
-
-theorem Tends.cauchy (h : M.Tends x y) : M.IsCauchy x := fun _ p =>
-  ⟨⟨Unit⟩, M.lift fst y, by simpa only [far_fst] using Tendsto.eventually_lt_const p h⟩
 
 theorem isCauchy_of_le {e : ℕ → ℝ} (h : Tendsto e atTop (𝓝 0)) (le : ∀ᶠ k in atTop, ∀ᶠ n in atTop, M.far (x n) (x k) ≤ e n + e k) :
     M.IsCauchy x := fun ε p => by

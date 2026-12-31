@@ -61,8 +61,6 @@ theorem map (f : Mat ι κ) : Φ.Into F ψ ε (fun u => (R u).map f) (Z.map f) :
 theorem prod (v : Φ.Into F ψ ε' T V) : Φ.Into F ψ (ε + ε') (fun u => (R u).prod (T u)) (Z.prod V) := by
   simpa only [prod_eq_sup] using (z.map .inl).sup (v.map .inr)
 
-theorem copy (g) : Φ.Into (F.copy g) ψ ε (fun u => move g (R u)) (perm g Z) := by simpa only [Into, outside_copy] using z
-
 theorem near (r : Φ.Family F.sitesᶜ R) (r' : ∀ u, Lies F.sitesᶜ (R' u)) (d : 0 ≤ δ)
     (h : ∀ u, ψ u ≠ 0 → len (R u) (R' u ⊔ ball (Φ.depth ψ u)) ≤ δ * (Φ.unit * exp u.1)) : Φ.Into F ψ (ε + δ) R' Z := by
   filter_upwards [z, eventually_isProfileOfMassLeWidth F] with α k a u
@@ -89,11 +87,6 @@ theorem excess_le_totalMod (z' : Φ.IsTaylor F ψ ε' R' Z') (r : Φ.Family F.si
     F.width * exc Z (Z' ⊔ (F.K ψ).pow ι) ≤ Φ.totalMod ψ R R' + extent ψ * (ε + ε') + ε' := by
   have h := (z.sup z'.toInto).width_mul_excess_le_total_add (r.sup r') p
   rw [r.total_sup r' p, Taylor.excess_sup_eq_add₃] at h; linarith [z'.full]
-
-theorem excess_le_of_isTaylor (z' : Φ.IsTaylor F ψ ε' R Z') (r : Φ.Family F.sitesᶜ R) (p : Profile ψ) :
-    F.width * exc Z (Z' ⊔ (F.K ψ).pow ι) ≤ extent ψ * (ε + ε') + ε' := by
-  have h (u) : len (R u) (R u ⊔ ball (Φ.depth ψ u)) = 0 := len_of_le le_sup_left
-  simpa [totalMod, h] using z.excess_le_totalMod z' r r p
 
 end Into
 
@@ -130,14 +123,6 @@ theorem copy (g) : Φ.IsTaylor (F.copy g) ψ ε (fun u => move g (R u)) (perm g 
 
 theorem sup_K (p : Profile ψ) (c : Continuous ψ) (e : ε < η) : Φ.IsTaylor F ψ η R (Z ⊔ (F.K ψ).pow ι) :=
   ⟨z.toInto.sup_K p c e, by simpa [exc] using (z.mono e.le).full⟩
-
-theorem width_mul_excess_sup_pow_le_integral (r : Φ.Family F.sitesᶜ R) (p : Profile ψ) (e : (extent ψ + 1) * ε < η) : ∀ᶠ α in shortThinStrips, ∀ (U : L.Sub ι) (g : Posn → ℝ), Integrable g →
-    (∀ u, Φ.outside F ψ α U (R u) u ≤ g u) → F.width * exc U (Z ⊔ (F.K ψ).pow ι) ≤ (∫ u, g u) + η := by
-  filter_upwards [z.into, eventually_isProfileOfMassLeWidth F, Φ.width_mul_excess_pow_le_integral (ι := ι) F p (sub_pos.2 e)] with α h a k U g i b
-  obtain ⟨f, j, e, m⟩ := Taylor.exists_majorant p z.nonneg
-  have l := k (U ⊔ Z) _ ((i.add j).add (r.integrable p)) fun u => by
-    grw [Φ.outside_le_add a (r.lies u) (Class.bot _) (r.le u), bot_sup_eq, Φ.outside_sup_le a, b, m u _ (fun n => (Φ.outside_of_zero n.le).le) fun _ => h u]; rfl
-  rw [integral_add' (i.add j) (r.integrable p), integral_add' i j, Taylor.excess_sup_eq_add₃, ← total] at l; linarith [z.full]
 
 theorem totalMod_map_le (v : Φ.Into F ψ ε' T V) (r : Φ.Family F.sitesᶜ R) (t : Φ.Family F.sitesᶜ T) (p : Profile ψ) (c : Continuous ψ) (f : Mat ι κ) :
     Φ.totalMod ψ (fun u => (R u).map f) T ≤ F.width * exc (Z.map f) (V ⊔ (F.K ψ).pow κ) + extent ψ * (ε + ε') + ε := by

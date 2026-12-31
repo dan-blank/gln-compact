@@ -16,10 +16,6 @@ theorem deficit_eq : deficit w ω J X = ∑ j ∈ range J, ((w.add ((j + 1 : ℕ
   | zero => simp [deficit]
   | succ J ih => rw [sum_range_succ, ← ih]; simp [deficit, sum_range_succ]; ring
 
-theorem deficit_le (h : ∀ j < J, (w.add (j * ω)).val (X j) ≤ (w.add (j * ω)).val (X (j + 1)) + τ) : deficit w ω J X ≤ ω * (len (X J) - len (X 0)) + J * τ := by
-  rw [deficit_eq, ← sum_range_sub (len <| X ·), mul_sum, show J * τ = ∑ _ ∈ range J, τ by simp, ← sum_add_distrib]
-  exact sum_le_sum fun j m => by have := h j (mem_range.1 m); simp only [Weight.val_add] at *; push_cast; linarith
-
 theorem least_of_low (p : 0 ≤ ω) (mono : Monotone X) (low : ∀ j ≤ J, Low (w.add (j * ω)) (X 0) (X j) τ) {j} (l : j ≤ J) :
     Least (w.add (j * ω)) (X 0) (X J) (X j) (deficit w ω J X + (J + 1) * τ) := by
   let d (j : ℕ) := (w.add ((j + 1 : ℕ) * ω)).val (X j) - (w.add ((j + 1 : ℕ) * ω)).val (X (j + 1)) + τ
@@ -37,18 +33,6 @@ theorem least_of_low (p : 0 ≤ ω) (mono : Monotone X) (low : ∀ j ≤ J, Low 
   · have := sum_le_sum_of_subset_of_nonneg (f := d) (s := Ico j J) (t := range J) (fun _ m => mem_range.2 (mem_Ico.1 m).2) fun i m _ => pos i (mem_range.1 m)
     conv_rhs at this => rw [sum_add_distrib, ← deficit_eq, sum_const, card_range, nsmul_eq_mul]
     linarith
-
-theorem least_of_embed {ι : Type*} {A' B' Y' : L'} {η : ℝ} (f : ι → Map L L') (s : Finset ι) (h : Least w A' B' Y' e) (low : Low w A Y τ) (a : A ≤ Y) (b : Y ≤ B)
-    (keeps : ∀ i, (f i).map Y ≤ Y') (top : ∀ i, (f i).map B ≤ B') (kernel : ∀ N, Y ≤ N → N ≤ B → (∀ i ∈ s, (f i).map N ≤ Y') → w.val Y ≤ w.val N + η) :
-    Least w A B Y (#s * e + η + τ) := by
-  classical
-  induction s using Finset.induction_on generalizing η with
-  | empty => exact ⟨a, b, fun N x y => by rw [card_empty, Nat.cast_zero]; linarith [low x, kernel (Y ⊔ N) le_sup_left (sup_le b y) (by simp)]⟩
-  | insert i s n ih =>
-    refine (ih (η := e + η) fun N x y z => ?_).mono (by rw [card_insert_of_notMem n]; push_cast; linarith)
-    linarith [(f i).le w N Y', h.le (Y := (f i).map N ⊔ Y') (h.left.trans le_sup_right) (sup_le (((f i).gc.monotone_l y).trans (top i)) h.right),
-      kernel (N ⊓ (f i).comap Y') (le_inf x ((f i).gc.le_u (keeps i))) (inf_le_left.trans y)
-        ((forall_mem_insert ..).2 ⟨(f i).gc.l_le inf_le_right, fun j m => ((f j).gc.monotone_l inf_le_left).trans (z j m)⟩)]
 
 theorem val_map (f : Map L L') {A' : L'} (base : f.map A ≤ A') (p : φ B - φ A ≤ φ (f.map B ⊔ A') - φ A') (q : len B - len A ≤ len (f.map B ⊔ A') - len A')
     (a : A ≤ Y) (b : Y ≤ B) : φ (f.map Y ⊔ A') - φ A' = φ Y - φ A ∧ len (f.map Y ⊔ A') - len A' = len Y - len A := by

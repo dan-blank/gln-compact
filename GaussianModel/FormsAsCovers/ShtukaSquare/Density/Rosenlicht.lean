@@ -9,21 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology Set
 section lattice
 variable {α H : Type*} [Lattice α] [BoundedOrder α] [RankLattice α]
 
-theorem exists_greedy [Nonempty H] (N : α) (Y : H → α) {b c : ℝ} (b0 : 0 ≤ b) (h : ∀ Z ≤ N, exc N Z < c → ∃ γ, b ≤ exc Z (Y γ)) :
-    ∀ J : ℕ, ∃ γ : Fin J → H, min c (J * b) ≤ exc N (Finset.univ.inf fun j => Y (γ j))
-  | 0 => ⟨Fin.elim0, by simp⟩
-  | J + 1 => by
-    obtain ⟨γ, l⟩ := exists_greedy N Y b0 h J
-    set Z := Finset.univ.inf fun j => Y (γ j)
-    have le (δ) : (Finset.univ.inf fun j => Y ((Fin.cons δ γ : Fin (J + 1) → H) j)) ≤ Z ⊓ Y δ :=
-      le_inf (Finset.le_inf fun j _ => Finset.inf_le_of_le (Finset.mem_univ j.succ) (by simp)) (Finset.inf_le_of_le (Finset.mem_univ 0) (by simp))
-    obtain big | small := le_or_gt c (exc N Z)
-    · exact ⟨_, min_le_of_left_le (big.trans (excess_mono₃ le_rfl ((le (Classical.arbitrary H)).trans inf_le_left)))⟩
-    obtain ⟨δ, d⟩ := h (N ⊓ Z) inf_le_left (by simpa [excess_eq_rank_sub_rank_inf₂] using small)
-    refine ⟨_, min_le_of_right_le (le_trans ?_ (excess_mono₃ le_rfl (le δ)))⟩
-    replace l := (min_le_iff.1 l).resolve_left small.not_ge
-    simp only [excess_eq_rank_sub_rank_inf₂, inf_assoc] at d l ⊢; push_cast; linarith
-
 variable [Group H] [MulAction H α] {f c c' : α → ℝ} {K B : ℝ}
 
 variable (H) in
@@ -128,12 +113,6 @@ theorem rawHull_le (n : 𝒜.field N) (l : 0 ≤ Λ) {A Z : Ω.Sub ι} {b : ℝ}
     simp [smul]
   · conv_lhs => rw [← smul_inv_smul γ A]
     simp [smul]
-
-theorem exists_points (n : 𝒜.field N) (l : 0 ≤ Λ) {A : Ω.Sub ι} {b : ℝ} (b0 : 0 ≤ b) (J : ℕ) (h : (J + Λ) * b ≤ rawHull 𝒜.field Λ N A) :
-    ∃ γ : Fin J → H, J * b ≤ exc N (Finset.univ.inf fun j => 𝒜.σ (γ j) A) := by
-  simpa using exists_greedy N (𝒜.σ · A) (c := J * b) b0 (fun Z _ lt => by
-    by_contra! k
-    linarith [𝒜.rawHull_le n l fun γ => (k γ).le]) J
 
 end Action
 end FormsAsCovers.Blur.Dense

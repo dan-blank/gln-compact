@@ -69,10 +69,6 @@ theorem Ext.exists_frame [C'.IsAdditive] (e : C.Ext C') (f : C.IsFull) {U o} (u 
   obtain ⟨X, -, x⟩ := h ψ
   rw [a.K, ← x]; exact congrArg (e.emb ·) ((e.emb.toPartialFieldEmb ⊤).symm_apply_apply (X := X) trivial).symm
 
-theorem Ext.isLine_of [C'.IsLine] (e : C.Ext C') (b : C.bound = C'.bound) : C.IsLine := have o : P := (Points.nonempty G).some
-  .transfer (C := C') (x := e.emb.invOn.toPPoint) (o := e.pt o) (o' := o) (b.trans IsAdditive.bound_eq)
-    (fun _ _ h => C'.smul_injective (e.pt o) (by simpa using congrArg e.pt h)) (e.wide_inv o)
-
 instance [C.IsLine] : C.full.IsLine := (Ext.ofFull C).isLine rfl
 instance [C.IsLine] (j : SitedFieldEmbedding k k') : (C.map j).IsLine := (Ext.ofMap C j).isLine rfl
 instance [C.IsLine] (b : Origin C) : b.C'.IsLine := b.e.isLine b.bound_eq
@@ -84,19 +80,6 @@ theorem kernelAtInfty_restrict [C.IsAdditive] (i : P' →[G] P) (h) (m : T ∈ C
   have o : P' := (Points.nonempty G).some
   (IsAdditive.transfer (C := C) (C' := C.restrict i h) IsAdditive.bound_eq ((C.restrict i h).smul_injective o) fun w =>
     (C.unbounded w).imp fun T m => ⟨m.1, m.2, _, ⟨T, m.1, rfl⟩, valueAt_restrict i h T o⟩).2 T m _ ⟨T, m, rfl⟩ (valueAt_restrict i h T o) e
-
-theorem exists_ext_of_wide {C' : Curve k G P'} (i : P →[G] P') (h) (f : C'.IsFull)
-    (wide : ∀ w, ∃ T ∈ C.frames, w ≤ T.width ∧ ∃ U ∈ C'.frames, U.width = T.width ∧ ∀ E : Divisor G P, U.K (E.push i h) = T.K E) :
-    ∃ e : C.Ext C', e.emb = .id k ∧ e.pt = i := by
-  have key (T) (m : T ∈ C.frames) : ∃ U ∈ C'.frames, U.restrict i h = T := by
-    obtain ⟨V, v, l, U, u, w, K⟩ := wide T.width
-    obtain ⟨E, e⟩ : ∃ E, (V.sub E).width = T.width := let ⟨_, e⟩ := exists_sub_width V l (Points.nonempty G).some; ⟨_, e⟩
-    obtain ⟨U, ⟨V, v, c⟩, r⟩ := C'.exists_extend i h (C'.sub_mem u (E.push i h))
-      ((C.isCopy (C.sub_mem v E) m e.symm).relabel (U' := T) id rfl (by simpa [w] using e.symm) (by simp [← K]) fun _ => rfl)
-    exact ⟨U, f V v U c, r⟩
-  have := (C'.unbounded 0).nonempty
-  choose! U u r using key
-  exact ⟨⟨.id k, i, h, U, u _, r _⟩, rfl, rfl⟩
 
 theorem Var.Hom.infty_eq {G' : HaarGroup} {P' : Type} [MulAction G' P'] [Points G' P'] {C' : Curve k' G' P'} [C.IsAdditive] [C'.IsAdditive] {v : C.Var} {v' : C'.Var}
     {l : G.Level G'} (ρ : v.Hom v' l) {Y : k.Sub ι} (y : v.field Y) : v'.infty (ρ.emb Y) = ρ.emb (v.infty Y) := by

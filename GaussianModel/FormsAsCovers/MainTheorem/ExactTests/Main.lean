@@ -177,14 +177,6 @@ theorem exists_band_classes (h : IsFamily pr) {K t l} (bases : IsBases i K t l) 
   rintro _ (rfl | rfl | rfl)
   exacts [dom _ (.inl rfl), dom _ (.inr (.inl rfl)), dom _ (.inr (.inr rfl))]
 
-include hi two rank e in
-theorem eventually_suite (h : IsFamily pr) (o : ℕ) : ∀ᶠ N in atTop, ∀ [NeZero N] {J : Type} [Fintype J] [Nonempty J] {μ : J → _} {φ : J → _},
-    (∀ a, IsSmoothCusp ι N (μ a) (φ a) ∧ IsAllowed ι (μ a) (φ a)) → ∃ t l, ∀ᶠ ε in 𝓝[>] 0, ∃ A : TubeFamily N pr ε, (A.t = t ∧ A.l = l) ∧
-      ∀ᶠ η in 𝓝[>] 0, ∀ {ψ ρ}, AreBandCutoffProfiles η ψ ρ → ∃ V, A.IsBand o ψ V ∧ ∀ κ, Nonempty (Suite A V (fun a => weight N (φ a) (ρ ·)) o κ) :=
-  let ⟨_, _, t, l, hi, bases, same⟩ := True.Tubes.exists_bases hi two e
-  (exists_band_classes hi two rank e h bases same o).choose_spec.2.mono fun _ k _ _ _ _ _ _ form => ⟨t, l, (k form).mono fun _ => .imp fun _ => .imp (.imp_right And.left) fun k =>
-    k.mono fun _ k _ _ pro => (k pro).imp fun _ => .imp_right fun k κ => (k κ).nonempty⟩
-
 variable (pr k) in
 abbrev moved (q : Positions P k) : Pair n := scale q.1 (pr q.2)
 
@@ -198,20 +190,7 @@ variable [NeZero N] {A : TubeFamily N (moved k pr) ε} {V : Positions P k → �
 
 omit [IsGauss (Fld n)]
 
-theorem exact_at (a) : ((S.ζ a).pull (place k L)).IsExact (V ∘ place k L) (S.H ∘ Prod.map (place k L) id) (S.Z ∘ Prod.map (place k L) id) κ (frank n - 1) S.B :=
-  (S.exact a).pull (pulls_place L)
-
 theorem exists_size : ∃ M, ∀ L p υ, |S.H (place k L p, υ)| ≤ M * (Real.exp |L| ^ k * majorant p + |υ|) := (Divisors.exists_le S.convex).imp fun _ h _ _ _ => h _
 
 end Suite
-include hi two rank e in
-theorem exists_suite (h : IsFamily pr) {K t l} (bases : IsBases i K t l) (same : True.Tubes.Matches K ι) (o : ℕ) :
-    ∃ N₀ ≠ 0, ∀ᶠ N in atTop, ∀ [NeZero N] {J : Type} [Fintype J] [Nonempty J] {μ : J → _} {φ : J → _},
-      (∀ a, IsSmoothCusp ι N (μ a) (φ a) ∧ IsAllowed ι (μ a) (φ a)) → ∀ᶠ ε in 𝓝[>] 0, ∃ A : TubeFamily N pr ε, (A.t = t ∧ A.l = l ∧ A.K = K) ∧
-        ∀ᶠ η in 𝓝[>] 0, ∀ {ψ ρ}, AreBandCutoffProfiles η ψ ρ → ∃ V, A.IsBand o ψ V ∧ ∀ κ, ∃ S : Suite A V (fun a => weight N (φ a) (ρ ·)) o κ,
-          ∀ a, N₀ ∣ N → ∀ K', A.HasAlignedArguments K' →
-            (S.ζ a).HasGraphs pr (fun p => (pr p).chain.z) V (fun p => graphOf K' (pr p).det) S.H S.Z κ (frank n - 1) :=
-  (exists_band_classes hi two rank e h bases same o).imp fun _ => .imp_right fun k => k.mono fun _ k _ _ _ _ _ _ form => (k form).mono fun _ => .imp fun _ => .imp_right fun k =>
-    k.mono fun _ k _ _ pro => (k pro).imp fun _ => .imp_right fun k κ => (k κ).imp fun _ k a x => (k a x).2
-
 end FormsAsCovers.Summit.Exact

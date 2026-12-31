@@ -18,8 +18,6 @@ def balls (d : ι → ℝ) : K.Mod ι := inter fun k => (ball (d k)).comap (.pul
 
 theorem balls_anti {e : ι → ℝ} (h : ∀ k, d k ≤ e k) : (balls e : K.Mod ι) ≤ balls d := fun _ m => mem_balls.2 fun k => ball_le_ball (h k) (mem_balls.1 m k)
 
-theorem balls_elim (e : κ → ℝ) : (balls (Sum.elim d e) : K.Mod _) = (balls d).prod (balls e) := by ext; simp
-
 theorem exists_ball_le (d : κ → ℝ) (f : Mat ι κ) : ∃ θ > 0, (ball θ : K.Mod ι) ≤ (balls d).comap f :=
   ((eventually_gt_atTop 0).and (eventually_all.2 fun k => eventually_ge_atTop (d k))).exists.imp fun θ h =>
     ⟨h.1, (ball_le_comap f θ).trans (comap_mono f (balls_const.ge.trans (balls_anti h.2)))⟩
@@ -99,16 +97,6 @@ theorem Tests.ker (h : V.Tests X) (g : Mat ι κ) : V.Tests fun z => X z ⊓ Lin
   V.limit (fun _ => h.len ..) fun z => (tendsto_lenTest_ker (X z) g f d).comp tendsto_natCast_atTop_atTop
 
 end Functions
-
-theorem len_lat_le (X Y : K.Sub ι) (p : 0 < θ) : len (lat X) (lat Y ⊔ ball θ) ≤ θ * exc X Y := by
-  grw [← reducedExcess_le_excess (θ := θ), mul_excMod]
-  rw [← len_inf_of_le (Z := sub Y ⊔ ball θ) (lat_le_ball X), sup_comm (sub Y), sup_inf_assoc_of_le _ (ball_le_ball p.le), sup_comm]; rfl
-
-theorem continuous_lenTest (f : Mat ι κ) (d) : Continuous fun X : K.Sub ι => lenTest f d X := by
-  obtain ⟨θ, p, z⟩ := exists_ball_le (K := K) d f
-  refine (LipschitzWith.of_le_add_mul' θ fun X Y => ?_).continuous
-  grw [← excess_le_dist₂, ← len_lat_le X Y p, add_comm, lenTest, lenTest, ← len_sup_of_le (Y := lat Y) z]
-  exact len_triangle _ _ _
 
 theorem prod_map_prod {L : Lin} {μ ν : Type} [Finite μ] [Finite ν] (f : Mat ι μ) (g : Mat κ ν) (X : L.Sub ι) (Y : L.Sub κ) :
     (X.prod Y).map (f.prod g) = (X.map f).prod (Y.map g) := Lin.Sub.ext fun x => by

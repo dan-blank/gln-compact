@@ -134,11 +134,6 @@ theorem exists_dim_sections (f s n) {c : Point ν → ℂ} (hc : Differentiable 
     ∃ r, ∀ᶠ x in generic (Point ν), dim (sections V U f s x n (c x)) = r :=
   (isTameFunctionFamily_sections V U f s n differentiable_id Function.surjective_id hc).exists_dim fun _ => ⟨_, lineSections.le_all⟩
 
-theorem tame_values {P : Type} [NormedAddCommGroup P] [NormedSpace ℂ P] [FiniteDimensional ℂ P] (f s n) {x : P → Point ν} {c : P → ℂ} {y : α → P → ℂ}
-    (hx : Differentiable ℂ x) (onto : x.Surjective) (hc : Differentiable ℂ c) (hy : ∀ a, Differentiable ℂ (y a)) :
-    Tame K P fun p => values (sections V U f s (x p) n (c p)) (y · p) :=
-  (isTameFunctionFamily_sections V U f s n hx onto hc).tame hy
-
 variable {V U}
 
 theorem bddAbove_degrees (f s) : BddAbove {δ | DegreeGe V U f s δ} :=

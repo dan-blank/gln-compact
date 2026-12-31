@@ -90,11 +90,6 @@ theorem eventually_full_all (k : Option (Fin 2)) (y) : ∀ᶠ H in polars C.Top,
   filter_upwards [round, eventually_all.2 fun i => polars_mem (Tests.Space.mem_div (Y := convex C.Top) ((C.lifting_place i).pulls cU))] with H full mem
   exact (eventually_all.2 fun i => (Transport.IsAmple.polar (A := C.top.self.all.rich H)).eventually ⟨_, mem i⟩).mono fun r dom => ⟨c, c0, full _ (List.forall_mem_map.2 fun i _ => by rw [one_smul]; exact (dom i).2)⟩
 
-theorem eventually_vanishes_all (k : Option (Fin 2)) (y) {i} (e : k.getD i = i) {z : C.T.P → ℝ} (c : IsConvex z) (pos : 0 ≤ z) :
-    ∀ᶠ H in polars C.Top, C.top.IsBig H.1 → ∀ ⦃b : Deg H⦄, b.1 = C.poles → HasNorm C.top (C.allDensities a k y H) 0 {z ∘ C.place i} b 0 :=
-  (((C.fades_allDensities a k y e c).hasNorm C.hasTheta_top C.poles_nonneg ((C.lifting_place 0).pulls C.convex_poles)
-    (Tests.Space.mem_div ((C.lifting_place i).pulls c)) (pos <| C.place i ·)).and (C.eventually_full_all a k y)).mono fun H h big => h.1 big (C.grows_all a k y H) h.2
-
 set_option maxHeartbeats 1000000 in
 theorem exists_strong_all (k : Option (Fin 2)) (y : ℝ) {K : ℝ} (one : 1 ≤ K) : ∃ c ≥ 0, ∀ Q : Fin 2 → C.T.P → ℝ,
     (∀ i, k.getD i = i → ∃ U, Polytope.Exceeds C.total (C.fast + ∑ j, ![C.slow] j) majorant U (K • Q i)) →

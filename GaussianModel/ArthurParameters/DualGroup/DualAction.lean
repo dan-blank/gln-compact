@@ -150,7 +150,4 @@ theorem eq_zero_of_form (faithful : ∀ i, V.e i ≠ 0) {x} (h : ∀ y, form A V
     simpa [vecMul, dotProduct] using this
   simp
 
-theorem act_injective (faithful : ∀ i, V.e i ≠ 0) : Function.Injective (act A V) :=
-  (injective_iff_map_eq_zero _).2 fun x z => eq_zero_of_form A faithful (by simp [form_apply, z])
-
 end ArthurParameters.DualLieAlgebra

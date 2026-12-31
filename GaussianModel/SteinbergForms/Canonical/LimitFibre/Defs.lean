@@ -84,6 +84,4 @@ variable {L Z} {q W : ℕ} [NeZero q] {c : ℝ} {S : Set Site} (F : L.Far Z q W 
 abbrev Far.wide : L.Wide (L.side Z) S q W c 1 := ⟨F.A, F.parts, F.φ.codRestrict _ F.germ,
   fun h => by simpa [Divisor.hodge] using F.mem_hom 0 h, by simpa using F.unit, ⟨_, F.pos, F.power⟩, F.number, F.side⟩
 
-theorem Far.wide_res {C : RamanujanBound.LenCat ℚ} (N : (L.widths S).Mod C) : F.wide.res N = F.res N := by unfold Fibre.Wide.res Gauge.res; congr! 1; simp
-
 end SteinbergForms.Canonical.Sequence.Limit

@@ -109,8 +109,6 @@ theorem space_mono {x y : Op A.L} (l : x.ker ≤ y.ker) : c.space (A.ι x) ≤ c
 theorem part_ker (x : Op A.L) : c.part x.ker = c.space (A.ι x) :=
   have e := (ker_surjective x.ker).choose_spec; le_antisymm (c.space_mono e.le) (c.space_mono e.ge)
 
-theorem part_mono : Monotone (c.part (A := A)) := ker_surjective.forall₂.2 fun x y l => by simpa only [part_ker] using c.space_mono l
-
 theorem limit_part (s : B.SplitsAt 𝒮) (Y) : limit (c.part Y) = c.emb A Y := by
   obtain ⟨x, rfl⟩ := ker_surjective Y; rw [part_ker, limit_space A s, ← map_emb, Op.ker_map]
 

@@ -1,4 +1,5 @@
-import GaussianModel.Foundations.Categories.Frames.IncreasingConstants
+import GaussianModel.Foundations.Categories.Frames.WordSequences
+import GaussianModel.Foundations.Categories.Frames.DirectSums
 
 noncomputable section
 namespace GaussianFoundations.Cat.Frames
@@ -83,15 +84,5 @@ def atlas (thin : Thin K t σ) : Atlas σ (t.chart Λ Ω K) where
     refine ⟨seq s, spec_strict Λ s, d, ⟨_, _, o', q⟩, h.left q e _, fun k => q.exists_strict (fun n => (o' n).keeps) (t' k) ?_⟩
     filter_upwards [Nat.hyperfilter_le_atTop (eventually_gt_atTop k)] with n l
     exact ⟨z k n, (o' n).has (has k n) fun a m => mem n a (List.mem_flatMap.2 ⟨k, List.mem_range.2 l, m⟩) (sub k n a m)⟩
-
-theorem reg_of_to (thin : Thin K t σ) (v : ∀ n, Spectator (V.obj n)) {X} {Y : SumSubobject _ κ} {Z} (x : Λ.SumTo (F := V.tame ξ) X Y)
-    (z : Ω.To (fun n => K.chart s (v n) (X n)) Z) (r : Ω.constants.regular A Z) : (atlas Λ thin).Reg V Y := by
-  obtain ⟨s', a, b⟩ := exists_fresh _ σ.countable fun n => (t n).1
-  obtain ⟨d, f, h⟩ := exists_single Λ Ω K t v a b
-  have e : d (Pad.right (t.chart Λ Ω K).spec Y) = perm (.swap s s') Z :=
-    ((h.to_pad (V := V ⊗ t.obj) (.right (t.chart Λ Ω K).spec) x).congr (X' := fun n => K.chart s' (v n) (X n))
-      (.of_forall fun n => single_side K ((t n).2.cons (b n ⟨_, v n⟩)) (X n))).unique (by simpa using Ω.to_perm (.swap s s') z)
-  rw [(Atlas.Frame.mk (𝒜 := atlas Λ thin) (.of (𝟙 V)) f).reg, Pad.chart_apply, Pad.beside_right, Pad.of_apply, Λ.strict.map_id, push_id, e]
-  exact Constants.regular_perm _ r
 
 end GaussianFoundations.Cat.Frames

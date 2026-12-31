@@ -14,17 +14,6 @@ theorem gap_iSup_null {ι κ : Type} [Finite κ] {𝒰 : Ultrafilter ι} {R V : 
   rw [← sup_univ_eq_iSup]
   exact sup_induction (p := (gap 𝒰 · Y = 0)) (gap_eq_zero bot_le) (fun A a B b => by simpa [a, b] using gap_sup_le (𝒰 := 𝒰) A Y B) fun k _ => h k
 
-theorem gap_moved {ι α : Type} {κ : α → Type} [Finite α] [∀ a, Fintype (κ a)] {𝒰 : Ultrafilter ι} {r} {L : ι → Ranks.Stage r} [∀ i, Gauged (L i).c.R] {V : ι → Type}
-    [∀ i, AddCommGroup (V i)] [∀ i, Module (L i).c.R (V i)] {φ : ∀ i, (L i).B →+* Module.End (L i).c.R (V i)} {A : Subs φ} {Y} {a b : α → ∀ i, (L i).G} {D D' : ∀ i, (L i).G}
-    (u : ∀ j, κ j → ∀ i, Module.End (L i).c.R (V i)) (null : ∀ j l, gap 𝒰 (fun i => ((A i).row (D i)).map (u j l i)) Y = 0)
-    (split : ∀ j, ∀ᶠ i in 𝒰, ∀ x ∈ (L i).𝒜 (D' i - b j i), ∃ y : κ j → _, (∀ l, y l ∈ (L i).𝒜 (D i - a j i)) ∧ ∑ l, u j l i * φ i (y l) = φ i x) :
-    gap 𝒰 (fun i => ((A i).moved (.range fun j => (a j i, b j i))).row (D' i)) Y = 0 := by
-  refine bot_unique ((gap_iSup_null fun l : Σ j, κ j => null l.1 l.2).le.trans' (limsup_le_limsup ((eventually_all.2 split).mono fun i split => QuaternionForms.Gauge.mono_left _ <|
-    iSup₂_le (Set.forall_mem_range.2 fun j => iSup₂_le fun x m => Submodule.map_le_iff_le_comap.2 fun ξ v => ?_))))
-  obtain ⟨y, mem, e⟩ := split j x m
-  rw [Submodule.mem_comap, ← e, iSup_apply, LinearMap.sum_apply]
-  exact sum_mem fun l _ => Submodule.mem_iSup_of_mem ⟨j, l⟩ (Submodule.mem_map_of_mem ((A i).stable (mem l) v))
-
 theorem Sub.le_of_one {G B S R V : Type} [AddCommGroup G] [Ring B] [SetLike S B] {𝒜 : G → S} [Ring R] [AddCommGroup V] [Module R V] {φ : B →+* Module.End R V} (A : Sub 𝒜 φ)
     {a b x} (m : x ∈ 𝒜 (b - a)) (e : φ x = 1) : A.row a ≤ A.row b := fun _ v => by simpa [e] using A.stable m v
 

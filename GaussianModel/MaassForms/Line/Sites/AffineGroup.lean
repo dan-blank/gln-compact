@@ -109,9 +109,6 @@ def conjAffine (t : F.ideles) : F.Affine ≃ₜ* F.Affine :=
 
 @[simp] theorem conjAffine_affine (t) : F.conjAffine t (F.affine (c, f)) = F.affine (t.1 • c, f) := rfl
 
-theorem conjAffine_smul (t g) : F.conjAffine t g • t.1 • x = t.1 • g • x := by
-  obtain ⟨c, f, rfl⟩ := exists_affine g; simp [f.idele_smul_comm t.2]
-
 variable (F) in
 def toDiv : Divisor F.Affine (Plane ℓ) ≃+o Div ℓ where
   toFun D := ⟨D, D.nonneg, fun x => by simpa only [comp_def, ofShift_smul] using (D.continuous_orbit x).comp isOpenEmbedding_ofShift.continuous,
@@ -162,17 +159,10 @@ theorem sum_extend_slice {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : 
   · rw [Measure.volume_eq_prod, integral_prod_mul fun c => α (shift c), integral_indicator_one (.singleton f)]
     exact (congrArg (_ * ·) (count_real_singleton f)).trans (mul_one _)
 
-theorem mass_eq_sum_slice {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : ψ.mass = ∑ f ∈ s, (slice ψ f).mass := by
-  simpa using congrArg Divisor.mass (sum_extend_slice ψ h).symm
-
 @[simp] theorem about_extend : F.toDiv ((extend f α).about x) = α.about (f • x) := Divisor.ext fun y => by
   rw [Line.about_apply, coe_toDiv, Divisor.about_apply, finsum_cond_eq_sum_of_cond_iff (extend f α) (p := (· • x = y)) (t := {F.affine (y - f • x, f)})]; · simp
   intro g; obtain ⟨c, f', rfl⟩ := exists_affine g
   simp +contextual [eq_sub_iff_add_eq]
-
-theorem about_affine {s : Finset F.Circle} (h : support (slice ψ) ⊆ s) : ψ.about x y = ∑ f ∈ s, ψ (F.affine (y - f • x, f)) := by
-  conv_lhs => rw [← sum_extend_slice ψ h, Divisor.about_sum, Divisor.sum_apply]
-  exact Finset.sum_congr rfl fun f _ => by rw [← coe_toDiv, about_extend]; simp
 
 theorem map_extend_thin : map (extend 1) (thin (Shift ℓ)) = thin F.Affine := by
   refine le_antisymm (fun s m => ?_) fun s m => ?_ <;> obtain ⟨V, n, δ, d, h⟩ := eventually_thin.1 m

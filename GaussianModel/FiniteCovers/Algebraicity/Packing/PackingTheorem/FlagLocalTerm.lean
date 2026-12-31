@@ -32,8 +32,6 @@ namespace Fresh
 variable (h : Fresh P j)
 include h
 
-theorem rk_eq (e) : rk (j e) = rk (⊤ : L) * rk e := by simpa using h.indep e h.lat.top
-
 theorem inf_sup (b : P B) (e e') : B ⊓ j e ⊔ B ⊓ j e' = B ⊓ j (e ⊔ e') := by
   have := rk_sup_add_inf (B ⊓ j e) (B ⊓ j e')
   rw [← inf_inf_distrib_left, ← h.inf] at this

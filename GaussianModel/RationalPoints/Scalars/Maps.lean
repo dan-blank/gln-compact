@@ -65,10 +65,6 @@ theorem Lax.keepsScalars_of_entries (φ : Lax L L') (h : ∀ {ι κ : Type} [Fin
     entries L' f ⊓ (φ X).comap .fst ≤ φ (entries L f ⊓ X.comap .fst)) : φ.KeepsScalars k :=
   φ.keepsScalars_of_scalarMap_le fun f X => by rw [scalarMap_eq_map_entries, scalarMap_eq_map_entries]; exact (map_mono _ (h f X)).trans (φ.map_le ..)
 
-theorem Lax.keepsScalars_of_comp (χ : Lax L' L'') (φ : Hom L L') (ψ : Lax L L'') [φ.KeepsScalars k] [ψ.KeepsScalars k] (s : φ.Surjective)
-    (e : ∀ {ι : Type} [Finite ι] (X : L.Sub ι), χ (φ X) = ψ X) : χ.KeepsScalars k :=
-  χ.keepsScalars_of_scalarMap_le fun f X => by obtain ⟨X, rfl⟩ := s X; rw [← φ.map_scalarMap, e, e]; exact ψ.scalarMap_map_le ..
-
 @[simp] theorem Hom.onMap_ofScalar (φ : Hom L L') [φ.KeepsScalars k] (a : k) : φ.onMap (.ofScalar a) = .ofScalar a :=
   Lin.Map.graph_injective (by rw [← φ.map_graph, Lin.Map.graph_ofScalar]; simp)
 

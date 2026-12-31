@@ -46,9 +46,6 @@ theorem tendsto_shrink : Tendsto (shrink n) atTop (recedingFilter n) := by
   refine tendsto_recedingFilter₂ (.congr' ((eventually_ne_atTop 0).mono fun _ h => (realGL_shrink h).symm) ?_) (by simp)
   simpa using (tendsto_inv_atTop_zero (𝕜 := ℝ)).smul_const (1 : Matrix (Fin n) (Fin n) ℝ)
 
-theorem tendsto_shrink_mul (g : GL (Fin n) 𝔸) : Tendsto (fun X => shrink n X * g) atTop (recedingFilter n) :=
-  ((tendsto_mul_recedingFilter g).comp tendsto_shrink).congr fun X => (shrink_comm X g).symm
-
 instance : (recedingFilter n).NeBot := tendsto_shrink.neBot
 
 theorem _root_.Filter.Eventually.recedingFilter_rat {P : GL (Fin n) 𝔸 → Prop} (h : ∀ᶠ g in recedingFilter n, P g) : ∀ᶠ g in recedingFilter n, ∀ γ, P (g * ratGL γ) :=

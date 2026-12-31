@@ -15,11 +15,6 @@ variable [Datum] {S : Finset (Place E)} {v : Place E} (ι : Splitting v D) (f : 
 
 theorem mat_eq_iff : mat ι x = mat ι y ↔ part (.inl v) x = part (.inl v) y := (equiv ι).symm.injective.eq_iff
 
-theorem ext_mat (i : parts (placesWithInfinite f.S) x = parts _ y) (o : ∀ v h, mat (f.ι v h) x = mat (f.ι v h) y) : x = y :=
-  ext_parts _ (congrFun i) fun
-    | .inl v, h => (mat_eq_iff _).1 (o v (by simpa using h))
-    | .inr w, h => (h (inr_mem w)).elim
-
 theorem mat_join (h : v ∉ S) (y) : mat ι (join (placesWithInfinite S) y) = 0 := by
   rw [← map_zero (mat ι), mat_eq_iff, part_join_out (by simpa), map_zero]
 

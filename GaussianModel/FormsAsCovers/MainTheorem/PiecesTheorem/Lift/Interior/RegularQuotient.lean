@@ -102,20 +102,4 @@ theorem exists_isRegular_surjective_of_isTaut {V : Y.Mod H} (h : IsTaut M) (reg 
   refine ⟨⟨_, (B * R'.act a a 1).map φ *ᵥ v, rfl⟩, Subtype.ext (show (A a).map φ *ᵥ ((R.map φ).act a a 1 *ᵥ _) = (R'.map φ).act a a 1 *ᵥ v from ?_)⟩
   simp only [mulVec_mulVec, Matrices.map_act, ← Matrix.map_mul, ← Matrix.mul_assoc, this, Matrix.one_mul]
 
-open Yoneda Topology in
-theorem Face.exists_isThick_rk_eq_rank {F : Type} [OpField F] [Consts Y.C F] [Serves Y.C F] [NeZero d] {E : Yoneda.Exchange Y.C F} {T : NearSectionPair H E} {B : Ground} {A : B.Tame tripleUltrafilter} {Z : Sites T A} {U : GradedSubmodules M}
-    {W : Y.Mod H} (q : Face o U Z) (pencils : T.HasPencils) (c : Cvx (o - T.deg 1).1) (taut : IsTaut W) (reg : IsRegular W) (g : W ⟶ M) (onto : ∀ a, Function.Surjective (g.app a))
-    [HasLengths M] : ∃ (r : Face o (⊥ : GradedSubmodules W) Z) (π : r.inner.Map q.inner), IsRegular r.Q ∧ r.inner.IsThick ∧
-      ∀ a : Deg H, Cvx a.1 → Mx.rk (π.app a) = rank q.inner a a := by
-  have gen {a : Deg H} (k : Cvx a.1) : T.Generates (taut.flat q.big) (a + o) := pencils.of_taut (v := 1) q.big taut (isFed reg) _ one_pos one_pos (convex_add k c)
-  have R (a : Deg H) (k : Cvx a.1) := (Z.nonempty_row (gen k) ((gen k).nonempty_limit _).some).some
-  have : HasLengths W := (⟨taut.isOver · |>.finite⟩)
-  have cv : Cvx o.1 := convex_add c (T.isConvex (v := 1) zero_le_one)
-  obtain ⟨π, lim⟩ := Sites.exists_map q.big taut q.taut (g ≫ q.π) R q.R
-  refine ⟨⟨q.big, q.clears, q.standard, W, taut, 𝟙 _, fun _ => Function.surjective_id, fun _ => rfl, _, _, R, fun _ => rfl⟩, π, reg,
-    Ends.IsTied.isThick (N := ⊥) (k := 1) (E := {0}) taut reg (fun a b _ _ l => by specialize l 0 rfl; rw [add_zero, add_zero] at l; simpa using le_self_add.trans l) rfl (by simp)
-      pencils q.big c (by simpa) one_pos taut (fun a => (Split.dim_top_quot_eq_row (⊥ : GradedSubmodules W) a).symm.trans (one_mul _).symm) R,
-    fun a k => tendsto_nhds_unique (lim a k) ((q.tendsto_bar k k le_rfl).congr fun i => ?_)⟩
-  rw [← q.reach_eq, reach_one, (LinearMap.range_eq_top (f := ((g ≫ q.π).app _).hom)).2 ((q.onto _).comp (onto _))]; rfl
-
 end FormsAsCovers.Summit.Prime.Interior

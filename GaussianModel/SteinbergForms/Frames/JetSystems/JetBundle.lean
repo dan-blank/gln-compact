@@ -26,12 +26,6 @@ theorem IsJetSys.exists_isJets (h : v.IsJetSys E (sys N A) Y) (e : S.IsCell E) (
   refine ⟨perm g⁻¹ B, ?_, by rw [← sys_perm g N]; simp⟩
   simpa only [← perm_mul, inv_mul_cancel, perm_one] using j.perm e (v.field.perm_mem g (Class.inf _ (v.const_le n) a)) g⁻¹
 
-theorem into_mul_quotient (q : v.const Q) (z : Q ≠ ⊤) (X : Sys Ω) : Into v.const 0 (X * sys ⊤ Q) X := by
-  obtain ⟨C, c, i⟩ := v.rich.exists_isCompl (v.field_le_overfield_const (v.const_le q))
-  refine (into_mul_const_right c fun h => z (by simpa [h] using i.sup_eq_top)).1 (SteinbergRankThree.Into.mul_left ?_ X)
-  exact into_sys (hasMap_projAlong i.symm c q) (by simp [image_projAlong]) (by rw [← i.sup_eq_top, sup_comm, excess_sup_self₈, excess_eq_rank_sub_rank_inf₂, i.symm.inf_eq_bot]; simp)
-    (by simp)
-
 theorem into_jets_mul_pad (m : T ∈ v.frames) (f' : S.Fits T E') (g : S.Fits T α) (c : S.IsCell α.star) (e : S.IsCell E) (i : Margin α E E')
     (l : E ≤ E') (small : α.area ≤ E.area) (lt : 2 * (E'.area / E.area - 1) < ε) (z : Z.Over v.const v.field) (hZ : v.IsJetSys α.star Z Z')
     (hY : v.IsJetSys E (Z * v.pad T α) Y) : Into v.const ε (v.bundle T E Z') Y := by

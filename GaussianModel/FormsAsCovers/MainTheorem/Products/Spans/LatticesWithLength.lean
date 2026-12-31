@@ -26,11 +26,8 @@ theorem ex_inf (x y z : L) : ex x (y ⊓ z) = ex x y + ex (x ⊓ y) z := by simp
 theorem ex_le_sup (x y z : L) : ex x z ≤ ex x (y ⊔ z) + ex y z := ex_sup x y z ▸ ex_mono le_sup_left le_rfl
 theorem ex_triangle (x y z : L) : ex x z ≤ ex x y + ex y z := (ex_le_sup x y z).trans (add_le_add (ex_mono le_rfl le_sup_left) le_rfl)
 theorem ex_sup_le (x y z : L) : ex (x ⊔ y) z ≤ ex x z + ex y z := ex_sup x y z ▸ add_le_add (ex_mono le_rfl le_sup_right) le_rfl
-theorem ex_sup_sup (x x' y y' : L) : ex (x ⊔ x') (y ⊔ y') ≤ ex x y + ex x' y' := (ex_sup_le ..).trans (add_le_add (ex_mono le_rfl le_sup_left) (ex_mono le_rfl le_sup_right))
 theorem ex_inf_le (x y z : L) : ex x (y ⊓ z) ≤ ex x y + ex x z := ex_inf x y z ▸ add_le_add le_rfl (ex_mono inf_le_left le_rfl)
 theorem ex_near (x x' y y' : L) : ex x y ≤ ex x' y' + ex x x' + ex y' y := by linarith [ex_triangle x x' y, ex_triangle x' y' y]
-theorem size_le (x y : L) : size x ≤ size y + ex x y := by simpa [ex] using Sized.mono le_sup_left
-
 def Within (x y : L) : Prop := ex x y ≤ 0
 scoped infix:50 " ≲ " => Within
 def Alike (x y : L) : Prop := x ≲ y ∧ y ≲ x

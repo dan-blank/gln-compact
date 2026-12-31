@@ -27,7 +27,6 @@ theorem TestOn.tests_of_testOn_tsupport {H c} (t : TestOn (tsupport φ) ψ) (a :
 
 variable [BorelSpace X] [T2Space X]
 
-theorem testOn_zero : TestOn S 0 := ⟨isTest_zero, by simp⟩
 theorem TestOn.add (t : TestOn S φ) (u : TestOn S ψ) : TestOn S (φ + ψ) := ⟨t.1.add u.1, (tsupport_add _ _).trans (union_subset t.2 u.2)⟩
 theorem TestOn.smul (t : TestOn S φ) (r : ℝ) : TestOn S (r • φ) := ⟨t.1.smul, (tsupport_smul_subset_right (fun _ => r) φ).trans t.2⟩
 theorem TestOn.diff (t : TestOn S φ) (u : TestOn S ψ) : TestOn S (φ - ψ) := by simpa [sub_eq_add_neg] using t.add (u.smul (-1))
@@ -108,13 +107,6 @@ theorem nonneg_of_density (m : IsMeasureOn L S) (n : IsMeasureOn L' S) (t : Test
     (h : ∀ x ∈ S, ∀ ε > 0, ∀ᶠ ψ in small S x, 0 ≤ ψ → -ε * L' ψ ≤ L ψ) : 0 ≤ L φ := by
   have l : Tendsto (fun ε : ℝ => -ε * L' φ) (𝓝[>] 0) (𝓝 0) := (Continuous.tendsto' (by fun_prop) 0 0 (by simp)).mono_left nhdsWithin_le_nhds
   exact le_of_tendsto l (eventually_nhdsWithin_of_forall fun ε e => le_of_local (measure_const_mul n (-ε)) m t p fun x hx => h x hx ε e)
-
-theorem eq_zero_of_density (m : IsMeasureOn L S) (n : IsMeasureOn L' S) (t : TestOn S φ)
-    (h : ∀ x ∈ S, ∀ ε > 0, ∀ᶠ ψ in small S x, 0 ≤ ψ → |L ψ| ≤ ε * L' ψ) : L φ = 0 := by
-  refine eq_of_nonneg m .zero t fun ψ u p => ?_
-  have a := nonneg_of_density m n u p fun x hx ε e => (h x hx ε e).mono fun _ a b => by linarith [abs_le.1 (a b)]
-  have b := nonneg_of_density (measure_const_mul m (-1)) n u p fun x hx ε e => (h x hx ε e).mono fun _ a b => by linarith [abs_le.1 (a b)]
-  linarith
 
 def Negligible (S : Set X) (D : X → (X → ℝ) → ℝ) : Prop :=
   ∃ N, IsMeasureOn N S ∧ ∀ x ∈ S, ∀ ε > 0, ∀ᶠ ψ in small S x, 0 ≤ ψ → |D x ψ| ≤ ε * N ψ

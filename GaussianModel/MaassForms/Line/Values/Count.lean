@@ -19,9 +19,6 @@ theorem sol_range [Fintype J] (E : J → Divisor G P) (Y : J → k.Sub Unit) :
 
 theorem sol_map (j : SitedFieldEmbedding k k') : sol (T.map j) (Prod.map id (j ·) '' M) = j (sol T M) := by simp only [sol, iInf_image]; simp
 
-theorem on_sol (o : MarksOn R M) : On (T.sites ∪ R) (sol T M) :=
-  (On _).inf (On.inl (T.on_K _)) (on_iInf fun m => on_iInf fun h => (On _).sup (On.inl (T.on_K _)) (On.inr (o m h)))
-
 theorem exists_marksOn (M : Problem k G P) [Finite M] : ∃ R : Set Site, R.Countable ∧ MarksOn R M :=
   (exists_on_family fun m : M => m.1.2).imp fun _ h => ⟨h.1, fun m k => h.2 ⟨m, k⟩⟩
 
@@ -106,10 +103,6 @@ theorem excess_of_mem (h : (E, Y) ∈ M) : excess C M D E Y = 0 := by rw [excess
   obtain ⟨T, m, rfl, o⟩ := exists_frame C M D
   simp [excess_eq_zero m o]
 
-theorem excess_le_mass : excess C M D E Y ≤ E.mass := by
-  have := excess_le_add (C := C) (M := M) (D := D) (E := 0) (E' := E) (Y := ⊤) (Y' := Y)
-  simpa using this
-
 theorem excess_mono (e : E' ≤ E) (y : Y ≤ Y') : excess C M D E' Y' ≤ excess C M D E Y :=
   (excess_le_add (E := E) (Y := Y)).trans (by simp [tsub_eq_zero_of_le e, excess_eq_zero₂.2 y])
 
@@ -136,14 +129,6 @@ theorem count_le_add [Fintype J] (E E' : J → Divisor G P) (Y Y' : J → k.Sub 
   refine a.trans (add_le_add le_rfl (Finset.sum_le_sum fun j _ => (excess_le_add (E := E j) (Y := Y j)).trans ?_))
   rw [excess_of_mem (mem_range_self j), zero_add]
 
-theorem count_of_le [Fintype J] {E : J → Divisor G P} (Y : J → k.Sub Unit) (d : Pairwise fun i j => Disjoint (E i) (E j)) (w : ∑ j, (E j).mass ≤ D) :
-    count C (range fun j => (E j, Y j)) D = D - ∑ j, (E j).mass * (1 - rk (Y j)) := by
-  obtain ⟨T, m, rfl, o⟩ := exists_frame C (range fun j => (E j, Y j)) D
-  have a := excess_disjoint_marks_eq_sum T (A := Y) (d.set_pairwise _) w (Class.top _) fun j _ => marksOn_range.1 o j
-  simp only [excess_eq_rank_sub_rank_inf₂, inf_top_eq, top_inf_eq, ← sol_range, rk_sol m o, mul_assoc, ← Finset.mul_sum, rk_top, Nat.card_unique, Nat.cast_one,
-    rk_space T ((Finset.sum_nonneg fun _ _ => Divisor.mass_nonneg _).trans w)] at a
-  exact mul_left_cancel₀ T.unit_pos.ne' (by linarith)
-
 theorem sol_sub (o : MarksOn T.sitesᶜ M) (f : ∀ m ∈ M, Disjoint E m.1) : sol (T.sub E) M = sol T M ⊓ T.K E := by
   refine eq_of_forall_le_iff fun X => ?_
   have e m (h : m ∈ M) : T.K (E + m.1) ⊔ m.2 = (T.K E ⊔ m.2) ⊓ (T.K m.1 ⊔ m.2) := by
@@ -162,33 +147,5 @@ theorem excess_bot (f : ∀ m ∈ M, Disjoint E m.1) : excess C M D E ⊥ = coun
   obtain ⟨T, m, rfl, o⟩ := exists_frame C M D
   refine mul_left_cancel₀ T.unit_pos.ne' ?_
   rw [← excess_solutionSpace m o (Class.bot _), sup_bot_eq, excess_eq_rank_sub_rank_inf₂, ← sol_sub o f, rk_sol m o, rk_sol (C.sub_mem m E) o, mul_sub]; rfl
-
-theorem excess_le_excess (h : N ⊆ M) (l : D ≤ D') : excess C M D E Y ≤ excess C N D' E Y := by
-  obtain ⟨T, m, rfl, o⟩ := exists_frame C (insert (E, Y) M) D'
-  obtain ⟨y, o⟩ := marksOn_insert.1 o
-  obtain ⟨A, e, d, f⟩ := exists_free M E (sub_nonneg.2 l)
-  have a := excess_solutionSpace (E := E) (C.sub_mem m A) o y
-  simp only [Frame.sub_width, e, sub_sub_cancel, sol_sub o f, Frame.sub_K, T.K_add d, Frame.sub_unit] at a
-  rw [← mul_le_mul_iff_right₀ T.unit_pos, ← a, ← excess_solutionSpace m (fun n k => o n (h k)) y,
-    inf_sup_indep (On.indep_compl (T.on_K _) y) (On.indep_compl (T.on_K _) y)]
-  refine (excess_inf_le₂ ..).trans ?_
-  rw [excess_eq_zero₂.2 (le_sup_of_le_left inf_le_right), zero_add]
-  exact excess_mono₃ (inf_le_left.trans (le_sol.2 ⟨sol_le, fun n k => sol_le_mark (h k)⟩)) le_rfl
-
-theorem count_sub_mem (l : D ≤ D') : count C M D' - count C M D ∈ Icc 0 (D' - D) := by
-  obtain ⟨E, e, -, f⟩ := exists_free M 0 (sub_nonneg.2 l)
-  have : excess C M D' E ⊥ ∈ Icc 0 E.mass := ⟨excess_nonneg, excess_le_mass⟩
-  rwa [excess_bot f, e, sub_sub_cancel] at this
-
-theorem monotone_count : Monotone (count C M) := fun _ _ l => sub_nonneg.1 (count_sub_mem l).1
-
-theorem lipschitz_count : LipschitzWith 1 (count C M) := .of_le_add fun D D' => by
-  obtain l | l := le_total D D'
-  · exact le_add_of_le_of_nonneg (monotone_count l) dist_nonneg
-  · linarith [(count_sub_mem (C := C) (M := M) l).2, le_abs_self (D - D'), Real.dist_eq D D']
-
-theorem count_sub_le {c : ℝ} (h : 0 ≤ c) (l : D ≤ D') : count C M D - count C M (D - c) ≤ count C M D' - count C M (D' - c) := by
-  obtain ⟨E, rfl, -, f⟩ := exists_free M 0 h
-  rw [← excess_bot f, ← excess_bot f]; exact excess_le_excess subset_rfl l
 
 end Maass.Line

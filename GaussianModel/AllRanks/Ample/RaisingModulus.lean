@@ -63,8 +63,6 @@ def order (T : AddSubgroup (N'.Cell n)) : ℝ := Nat.card {a // a ∈ T ∧ h.ce
 
 theorem one_le_order (T : AddSubgroup (N'.Cell n)) : 1 ≤ h.order T := Nat.one_le_cast.2 (Nat.card_pos_iff.2 ⟨⟨0, by simp⟩, inferInstance⟩)
 
-theorem order_le (T : AddSubgroup (N'.Cell n)) : h.order T ≤ N'.size ^ n := (Nat.cast_le.2 (Finite.card_subtype_le _)).trans (by simp)
-
 theorem theta (F : N.Point n → ℝ → ℝ) : f.ball.theta (fun x => F (x.1, h.cell x.2)) = h.order f.tors * (h.frame f).ball.theta F := by
   let e : (h.atom f).ker ≃ {a // a ∈ f.tors ∧ h.cell a = 0} := ⟨fun a => ⟨a.1.2, a.1.2.2, congrArg (·.2.1) (AddMonoidHom.mem_ker.1 a.2)⟩,
     fun a => ⟨(0, ⟨a, a.2.1⟩), Prod.ext rfl (Subtype.ext a.2.2)⟩, fun a => Subtype.ext (Prod.ext (congrArg (·.1) (AddMonoidHom.mem_ker.1 a.2)).symm rfl), fun _ => rfl⟩

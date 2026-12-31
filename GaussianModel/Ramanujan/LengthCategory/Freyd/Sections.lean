@@ -45,27 +45,6 @@ theorem isIso (h : IsSections ν F Ψ) (f : X ⟶ Y) [IsIso (F.map f)] : IsIso (
 
 variable [HasZeroMorphisms P] [F.PreservesZeroMorphisms] [Φ.PreservesZeroMorphisms] [Ψ.PreservesZeroMorphisms]
 
-theorem len_homology (h : IsSections ν F Φ) (S : ShortComplex P) (p : NuPositive ν (F.obj S.X₁)) :
-    len (S.map Φ).homology = nuPlus ν (S.map F).homology + nuMinus ν (kernel (F.map S.f)) := by
-  have a : _ = len (Φ.obj S.X₂) - rank (Φ.map S.f) - rank (Φ.map S.g) := RamanujanBound.len_homology (S.map Φ)
-  have b : _ = ν (F.obj S.X₂) - ν (image (F.map S.f)) - ν (image (F.map S.g)) := h.euler.additive.homology (S.map F)
-  have c : _ = nuMinus ν (kernel (F.map S.g)) := h.euler.minus_homology (S.map F) p
-  rw [nuMinus, nuMinus, h.euler.additive.kernel] at c
-  linarith [h.rank_of_positive S.f p, h.rank_map S.g, h.len_obj S.X₂]
-
-theorem len_homology' (h : IsSections ν F Φ) {ι : Type*} {s : ComplexShape ι} (L : HomologicalComplex P s) {i j : ι} (r : s.Rel i j)
-    (p : NuPositive ν (F.obj (L.X i))) (q : NuPositive ν (F.obj (L.X (s.prev i)))) :
-    len (((Φ.mapHomologicalComplex s).obj L).homology j) =
-      nuPlus ν (((F.mapHomologicalComplex s).obj L).homology j) + nuMinus ν (((F.mapHomologicalComplex s).obj L).homology i) := by
-  refine (h.len_homology (L.sc j) (by rwa [← s.prev_eq' r] at p)).trans <| congrArg _ <|
-    Eq.trans ?_ (h.euler.minus_homology ((L.sc i).map F) q).symm
-  exact congrArg₂ (fun a b => nuMinus ν (kernel (F.map (L.d a b)))) (s.prev_eq' r) (s.next_eq' r).symm
-
-theorem len_cohomology (h : IsSections ν F Φ) (L : CochainComplex P ℤ) (p : ∀ j, NuPositive ν (F.obj (L.X j))) (j : ℤ) :
-    len (((Φ.mapHomologicalComplex _).obj L).homology j) =
-      nuPlus ν (((F.mapHomologicalComplex _).obj L).homology j) + nuMinus ν (((F.mapHomologicalComplex _).obj L).homology (j - 1)) :=
-  h.len_homology' L (by simp) (p _) (p _)
-
 theorem exact (h : IsSections ν F Ψ) {S : ShortComplex P} (e : (S.map F).Exact) [m : Mono (F.map S.f)] : (S.map Ψ).Exact := by
   have : Mono (S.map F).f := m
   have := h.mono S.f
@@ -122,15 +101,6 @@ theorem rank_sections {X Y : C} (f : X ⟶ Y) : rank (h.sections.map f) = nuPlus
   rw [← h.len_sections, ← h.len_sections, len_congr (PreservesKernel.iso _ f), len_kernel, sub_sub_cancel]
 
 theorem isSections (F : P ⥤ C) : IsSections ν F (F ⋙ h.sections) := ⟨h, fun _ => h.rank_sections _⟩
-theorem isSections_id : IsSections ν (𝟭 C) h.sections := ⟨h, h.rank_sections⟩
-
-theorem len_homology (S : ShortComplex C) (p : NuPositive ν S.X₁) :
-    len (S.map h.sections).homology = nuPlus ν S.homology + nuMinus ν (kernel S.f) := h.isSections_id.len_homology S p
-
-theorem len_cohomology (L : CochainComplex C ℤ) (p : ∀ j, NuPositive ν (L.X j)) (j : ℤ) :
-    len (((h.sections.mapHomologicalComplex _).obj L).homology j) = nuPlus ν (L.homology j) + nuMinus ν (L.homology (j - 1)) :=
-  h.isSections_id.len_cohomology L p j
-
 include h in
 theorem exists_sections (K : Type) [Field K] [Linear K C] [Preadditive P] [Linear K P] [EssentiallySmall.{0} P] (F : P ⥤ C) [F.Additive]
     [F.Linear K] : ∃ (D : LenCat K) (Φ : P ⥤ D), Φ.Additive ∧ Φ.Linear K ∧ IsSections ν F Φ :=

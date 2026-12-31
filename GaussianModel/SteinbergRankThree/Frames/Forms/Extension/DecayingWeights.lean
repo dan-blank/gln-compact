@@ -28,9 +28,6 @@ theorem distant_image {V} (h : Sparse graphSpread V) {g g'} (m : shift g g' 1 �
   grw [map_one, one_smul, exists_spread_le_of_gap.choose_spec _ _ l] at this
   simp at this
 
-theorem distant_toGt {V} (h : Sparse graphSpread V) (m : 1 ∈ V) : Distant (unitMat '' {δ | δ ≠ 1 ∧ toGt δ ∈ V}) := by
-  simpa [shift] using distant_image h (g := 1) (g' := 1) (by simpa [shift])
-
 theorem exists_distant : ∃ V ∈ 𝓝 (1 : Gt), ∀ g₀ : G, ∃ S, Distant S ∧
     ∀ g g' δ, G.toGt (g₀⁻¹ * g) ∈ V → G.toGt (g₀⁻¹ * g') ∈ V → shift g g' δ ∈ V → δ ≠ 1 → unitMat δ ∈ S := by
   obtain ⟨U, u, s⟩ := (eventually_sparse graphSpread).exists_mem_of_smallSets

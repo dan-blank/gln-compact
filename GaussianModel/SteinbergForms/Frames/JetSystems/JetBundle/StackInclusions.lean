@@ -68,16 +68,6 @@ theorem exists_acts_stack {u : Label Ω ℝ} {R : Set Site} (w : u.IsUniform) (k
   rw [excess_of_ge₂ (y.trans (j.le_const e a n le)), excess_of_ge₂ le]
   linarith [mul_le_mul_of_nonneg_left tail pos.le, congr(ρ * $sum), congr($(mul_inv_cancel₀ pos.ne') * rk N)]
 
-theorem acts_stack_le {u : Label Ω ℝ} {R : Set Site} (w : u.IsUniform) (k : u.In v.const.toClass) (r : R.Countable) (oU : u.In (On R))
-    (oA : On Rᶜ A) (e : S.IsCell E) (e' : S.IsCell E') (c : S.IsCell α) (i : Cell.Margin E α E') (l : E ≤ E') (a : v.field A) (n : v.const N) (le : A ≤ N)
-    (lt : E'.area / E.area < ρ) : v.acts α (v.stack E u A) (v.stack E u A) ≤ (ρ - 1) * exc N A := by
-  obtain ⟨Y, y, z, h⟩ := v.exists_acts_stack w k r oU oA e e' c i l a n le lt
-  have j := v.isJets_stack e a w k (oU.off oA)
-  have b := j.field e a
-  rw [excess_of_ge₂ (y.trans (j.le_const e a n le))] at h
-  grw [v.acts_le_add c b b _ Y, z, excess_self₃, excess_of_ge₂ y, j.rk_eq e a]
-  linarith [excess_of_ge₂ le]
-
 theorem exists_isJets_pad {u : Label Ω ℝ} {R U : Set Site} (w : u.IsUniform) (k : u.In v.const.toClass) (r : (R ∪ U).Countable) (oU : u.In (On R))
     (d : Disjoint T.sites U) (d₁ : Disjoint (T.sites ∪ U) R) (m : T ∈ v.frames) (f : S.Fits T E') (g : S.Fits T α) (c : S.IsCell α.star)
     (e : S.IsCell E) (i : Margin α E E') (small : α.area ≤ E.area) (a : v.field A) (n : v.const N) (l : A ≤ N) (oA : On U A) (oN : On U N) :

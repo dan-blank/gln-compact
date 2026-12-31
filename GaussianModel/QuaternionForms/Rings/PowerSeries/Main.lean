@@ -144,9 +144,6 @@ instance [ρ.Unital] : (ρ.subst e).Unital := ⟨by simp [subst_one]⟩
 @[simp] theorem smul_subst : g • ρ.subst e = (g • ρ).subst e := by ext f n; simp [smul_apply, subst_apply, Series.coeff_subst, Finset.smul_sum]
 theorem subst_apart (h : ρ ⫫ z) : ρ.subst e ⫫ z := h.of (by simp +contextual)
 
-theorem subst_rename {υ : Type} [Finite υ] (d : υ ↪ σ) (f : MvPowerSeries υ A) : ρ.subst e (Series.rename d f) = ρ.subst (d.trans e) f :=
-  Series.hom_ext ((ρ.subst e).comp (renameHom d).toAct) (ρ.subst (d.trans e)) (by simp) (by simp) (by simp) f
-
 end
 
 def series (ρ : Act A B) : Act (MvPowerSeries σ A) (MvPowerSeries σ B) where
@@ -169,7 +166,6 @@ variable (ρ : Act A B)
 @[simp] theorem series_X₁ [ρ.Unital] : ρ.series PowerSeries.X = PowerSeries.X := series_X _ _
 theorem series_one : ρ.series (σ := σ) 1 = C (ρ 1) := ρ.series_C (a := 1)
 instance [ρ.Unital] : (ρ.series (σ := σ)).Unital := ⟨by simp [series_one]⟩
-theorem series_apply [ρ.Unital] : ρ.series f = map ρ.toRingHom f := rfl
 @[simp] theorem smul_series : g • ρ.series (σ := σ) = (g • ρ).series := rfl
 theorem series_apart (h : ρ ⫫ z) : ρ.series (σ := σ) ⫫ z := h.of (by simp +contextual)
 

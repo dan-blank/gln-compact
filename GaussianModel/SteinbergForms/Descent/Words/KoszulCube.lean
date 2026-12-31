@@ -22,8 +22,6 @@ theorem pattern_free (n : k ∉ l) : w ∈ pattern (k :: l) (k :: f) ↔ (∃ v 
   obtain s | ⟨v, rfl, s⟩ := sublist_cons_iff.1 r
   exacts [.inr ⟨s, by grind⟩, .inl ⟨v, ⟨s, by grind⟩, rfl⟩]
 
-theorem convex_pattern : Convex (pattern l f) := fun _ _ _ a b r s => ⟨s.trans a.1, fun k m n => r.subset (b.2 k m n)⟩
-
 def push {M : Type} [Zero M] (k : I) (x : List I → M) : List I → M
   | [] => 0
   | a :: w => if a = k then x w else 0

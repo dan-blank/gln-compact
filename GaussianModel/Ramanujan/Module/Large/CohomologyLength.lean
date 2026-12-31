@@ -30,7 +30,6 @@ theorem hrank_le_src (f : E ⟶ F) (a j) : hrank f a j ≤ E.hl a j := RankFn.mo
 theorem hrank_le_tgt (f : E ⟶ F) (a j) : hrank f a j ≤ F.hl a j := RankFn.mono _ ⟨f, 𝟙 _, by simp⟩
 @[simp] theorem hrank_zero (a j) : hrank (0 : E ⟶ F) a j = 0 := RankFn.zero _
 @[simp] theorem hrank_neg (f : E ⟶ F) (a j) : hrank (-f) a j = hrank f a j := RankFn.congr _ (Arrow.isoMk' _ _ (.refl _) (-.refl _))
-theorem hrank_add_le (f g : E ⟶ F) (a j) : hrank (f + g) a j ≤ hrank f a j + hrank g a j := RankFn.add_le ..
 theorem hrank_sum_le {ι : Type*} (s : Finset ι) (f : ι → (E ⟶ F)) (a j) : hrank (∑ i ∈ s, f i) a j ≤ ∑ i ∈ s, hrank (f i) a j := RankFn.sum_le ..
 @[simp] theorem hrank_iso_comp (f : E ⟶ F) [IsIso f] (g : F ⟶ K) (a j) : hrank (f ≫ g) a j = hrank g a j := RankFn.iso_comp ..
 @[simp] theorem hrank_comp_iso (f : E ⟶ F) (g : F ⟶ K) [IsIso g] (a j) : hrank (f ≫ g) a j = hrank f a j := RankFn.comp_iso ..

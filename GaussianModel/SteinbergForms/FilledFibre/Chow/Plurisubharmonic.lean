@@ -30,9 +30,6 @@ theorem eventually_pow {k : ℝ} (p : 0 < k) (q : 0 < ε) (a : ℝ) : ∀ᶠ i :
   rw [← Real.rpow_mul_natCast Lengths.ell_pos.le, small, small, Real.rpow_le_rpow_left_iff ell_gt, Real.rpow_le_rpow_left_iff ell_gt]
   constructor <;> linarith [abs_le.1 b]
 
-theorem dies_one_iff {n : Type} [Fintype n] [DecidableEq n] {v : n → Cl} {i : σ} : ApproxAnnihilates (1 : Matrix n n Cl) (small t i) v ↔ ‖v‖ ≤ small t i := by
-  simp [approxAnnihilates_iff (small_gt t i).le]
-
 open Classical in
 def omitRows (E : ∀ i, Finset (μ i)) (a : ∀ i, Matrix (μ i) (κ i) Cl) (i : σ) : Matrix (μ i) (κ i) Cl := .of fun u => if u ∈ E i then 0 else a i u
 

@@ -71,13 +71,6 @@ theorem commute (k : ∀ᶠ i in U, Commute (a i) (b i)) : Commute (Λ a) (Λ b)
   rw [commute_iff_eq, ← Λ.map_mul t u, ← Λ.map_mul u t]
   exact Λ.congr k (t.mul u).lies (u.mul t).lies
 
-theorem map_inverse (h : Tight U a) (k : Tight U fun i => Ring.inverse (a i)) (u : ∀ᶠ i in U, IsUnit (a i)) :
-    IsUnit (Λ a) ∧ Λ (fun i => Ring.inverse (a i)) = Ring.inverse (Λ a) := by
-  have e : Λ a * Λ (fun i => Ring.inverse (a i)) = 1 := by
-    rw [← Λ.map_mul h k, ← Λ.map_one]
-    exact Λ.congr (u.mono fun _ => Ring.mul_inverse_cancel _) (h.mul k).lies (Tight.one (l := U)).lies
-  exact ⟨.of_mul_eq_one _ e, (Ring.inverse_unit (.mkOfMulEqOne _ _ e)).symm⟩
-
 theorem tight_of_isUnit (u : IsUnit (Λ a)) : Tight U a ∧ Tight U fun i => Ring.inverse (a i) := by
   have t : Tight U a := by_contra fun n => u.ne_zero (Λ.junk n)
   refine ⟨t, Family.lies_of t.lies (by simp +contextual), fun ε p => ?_⟩
@@ -129,12 +122,7 @@ variable {ρ : ∀ i, Act A (𝒪 (E i))}
 
 @[simp] theorem coe_act {h} (c : A) : (Λ.act ρ h c : F) = Λ fun i => ρ i c := rfl
 theorem _root_.QuaternionForms.Tight.act (h : Lies univ ρ) (c : A) : Tight l fun i => (ρ i c : E i) := Limit.tight_act h c
-theorem lawTo_act {h} (c : A) : LawTo U (fun i => (ρ i c : E i)) (Λ.act ρ h c : F) := Λ.lawTo (.act h c)
-
 theorem act_apart {h} (k : ρ ⫫ z) : Λ.act ρ h ⫫ z :=
-  k.of fun g e => Act.smul_eq_iff.2 fun a => by ext; simp [fun i => Act.smul_eq_iff.1 (congrFun e i)]
-
-theorem lies_act {h} {S : Set Site} (k : Lies S ρ) : Lies S (Λ.act ρ h) :=
   k.of fun g e => Act.smul_eq_iff.2 fun a => by ext; simp [fun i => Act.smul_eq_iff.1 (congrFun e i)]
 
 instance unital_act {h} [∀ i, (ρ i).Unital] : (Λ.act ρ h).Unital := ⟨by ext; simp⟩

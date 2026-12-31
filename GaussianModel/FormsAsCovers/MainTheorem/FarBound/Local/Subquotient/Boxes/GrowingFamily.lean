@@ -69,11 +69,6 @@ theorem Bounded.kernel (h : B.Bounded M) (θ0 : 0 ≤ θ) {k : ℝ} (one : 1 ≤
   grw [(length V).triangle _ (T.row (B.a j - B.κ + θ • (B.a j - B.κ))), h.gap θ0 le_rfl,
     B.kernel j (isConvex_smul (B.room j).less θ) pos (by rw [map_sub, map_nsmul, ← add_sub_assoc]; exact inf_le_narrow one pos (le j)), zero_add]
 
-variable (B) in
-theorem length_le (j) : length V (B.top j) (B.bot j) ≤ length V B.blocks.lat.hi B.blocks.lat.lo + length V (.pi .univ B.top ⊓ B.blocks.lat.lo) (.pi .univ B.bot) := by
-  grw [hi_lat, Gauge.sup_self, ← Gauge.inf_right, ← (length V).anti_right (X := .pi .univ B.top) (inf_le_right (a := B.blocks.lat.lo)), Gauge.pi]
-  exact Finset.single_le_sum_of_canonicallyOrdered (f := fun j => length V (B.top j) (B.bot j)) (Finset.mem_univ j)
-
 end BoxBlockData
 
 section

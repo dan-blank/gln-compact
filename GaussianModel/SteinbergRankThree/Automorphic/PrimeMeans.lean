@@ -195,15 +195,6 @@ theorem tendsto_integral₀ [CompleteSpace V] {φ : ℝ → V} (l : 0 ≤ b) (c 
       (Real.log (pnorm v) / pnorm v * g v) • φ (Real.log (pnorm v) / Real.log Q)) atTop (𝓝 (m • ∫ x in 0..b, φ x)) :=
   (h.tendsto_integral pos le_rfl l c).congr fun Q => by rw [filter_true_of_mem fun v _ => (Real.rpow_zero Q).trans_lt (one_lt_two.trans_le (two_le_pnorm v))]
 
-theorem tendsto_div [CompleteSpace V] {φ : ℝ → V} (p : 0 < a) (l : a ≤ b) (c : ContinuousOn φ (Set.Icc a b)) :
-    Tendsto (fun Q : ℝ => ∑ v ∈ primes F (Q ^ b) with Q ^ a < pnorm v, (g v / pnorm v) • φ (Real.log (pnorm v) / Real.log Q)) atTop
-      (𝓝 (m • ∫ x in a..b, x⁻¹ • φ x)) := by
-  refine (h.tendsto_integral pos p.le l ((continuousOn_id.inv₀ fun x i => (p.trans_le i.1).ne').smul c)).congr' ?_
-  filter_upwards [eventually_gt_atTop 1] with Q o
-  refine smul_sum.trans (sum_congr rfl fun v _ => ?_)
-  have := Real.log_pos o; have := Real.log_pos (one_lt_two.trans_le (two_le_pnorm v))
-  simp only [Pi.smul_apply', Pi.inv_apply, id, smul_smul]; congr 1; field_simp
-
 theorem sum_le : ∃ C > 0, ∀ x ≥ 1, mertensSum g x ≤ C * Real.log x := by
   obtain ⟨y, k⟩ := eventually_atTop.1 (((hasMean_iff.1 h).eventually_le_const (lt_add_one m)).and (eventually_gt_atTop 1))
   have nn x : 0 ≤ mertensSum g x := sum_nonneg fun v _ => mul_nonneg (weight_pos v).le (pos v)
@@ -260,16 +251,6 @@ theorem sum_div_pnorm_near {g : Place F → ℝ} {m a b ε C : ℝ} (p : 0 < a) 
   rw [abel, Real.log_div q.ne' p.ne', abs_le, div_eq_mul_inv (2 * C)]
   constructor <;> linarith
 
-theorem HasMean.sum_div_le {g : Place F → ℝ} {m} (h : HasMean g m) (pos : ∀ v, 0 ≤ g v) : ∃ C > 0, ∀ y x : ℝ, 1 < y → y ≤ x →
-    ∑ v ∈ primes F x with y < pnorm v, g v / pnorm v ≤ C * (2 + Real.log (Real.log x / Real.log y)) := by
-  obtain ⟨C, p, k⟩ := h.sum_le pos
-  refine ⟨C, p, fun y x o l => ?_⟩
-  have := sum_div_pnorm_near (g := g) (m := 0) (ε := C) (C := 0) (Real.log_pos o) (Real.log_le_log (by positivity) l) fun u i => by
-    rw [zero_mul, sub_zero, abs_of_nonneg (a := mertensSum ..) (sum_nonneg fun v _ => mul_nonneg (weight_pos v).le (pos v))]
-    simpa using k _ (Real.one_le_exp ((Real.log_pos o).le.trans i.1))
-  rw [Real.exp_log (by linarith), Real.exp_log (by linarith)] at this
-  simpa using le_of_abs_le this
-
 theorem sum_div_pnorm_loglog {g : Place F → ℝ} {m ε C : ℝ} (h : ∀ᶠ x in atTop, |mertensSum g x - m * Real.log x| ≤ ε * Real.log x + C) :
     ∃ D, ∀ᶠ x in atTop, |∑ v ∈ primes F x, g v / pnorm v - m * Real.log (Real.log x)| ≤ ε * Real.log (Real.log x) + D := by
   obtain ⟨a, p, k⟩ := (atTop_basis' 1).eventually_iff.1 (Real.tendsto_exp_atTop.eventually h)
@@ -283,12 +264,6 @@ theorem sum_div_pnorm_loglog {g : Place F → ℝ} {m ε C : ℝ} (h : ∀ᶠ x 
   rw [← sum_filter_add_sum_filter_not (primes F x) fun v => Real.exp a < pnorm v,
     show {v ∈ primes F x | ¬Real.exp a < pnorm v} = primes F (Real.exp a) by ext; simp only [mem_filter, mem_primes]; grind]
   grind
-
-variable (F) in
-theorem mertens_second : ∃ C, ∀ᶠ x in atTop, |∑ v ∈ primes F x, (pnorm v : ℝ)⁻¹ - Real.log (Real.log x)| ≤ C := by
-  obtain ⟨C, -, h⟩ := mertens_first F
-  simpa using sum_div_pnorm_loglog (g := fun _ : Place F => 1) (m := 1) (ε := 0) (C := C)
-    ((eventually_ge_atTop 1).mono fun x l => by simpa [mertensSum] using h x l)
 
 theorem HasMean.loglog {g : Place F → ℝ} {m ε : ℝ} (h : HasMean g m) (p : 0 < ε) :
     ∀ᶠ x in atTop, |∑ v ∈ primes F x, g v / pnorm v - m * Real.log (Real.log x)| ≤ ε * Real.log (Real.log x) := by

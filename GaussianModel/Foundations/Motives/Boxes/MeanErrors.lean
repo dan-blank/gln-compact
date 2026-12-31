@@ -20,20 +20,6 @@ theorem withError_add (h : WithError D p a Q) (h' : WithError D p b Q') (l : a +
   obtain ⟨η, i, m, e⟩ := h; obtain ⟨η', i', m', e'⟩ := h'
   exact ⟨fun v => η v + η' v, i.add i', by rw [integral_add i i']; linarith, by filter_upwards [e, e'] with v using k _ _ _⟩
 
-theorem withError_both (h : WithError D p a Q) (h' : WithError D p b Q') : WithError D p (a + b) fun v η => ∃ x y, η = x + y ∧ Q v x ∧ Q' v y :=
-  withError_add h h' le_rfl fun _ x y h k => ⟨x, y, rfl, h, k⟩
-
-theorem fails_le {A B C : L.Place → Prop} (l : 0 ≤ ε) (h : placesOver D p {v | ¬A v} ≤ .ofReal (ε / 2)) (h' : placesOver D p {v | ¬B v} ≤ .ofReal (ε / 2))
-    (k : ∀ v, A v → B v → C v) : placesOver D p {v | ¬C v} ≤ .ofReal ε := by
-  grw [show {v | ¬C v} ⊆ {v | ¬A v} ∪ {v | ¬B v} by grind, measure_union_le, h, h', ← ENNReal.ofReal_add (by positivity) (by positivity), add_halves]
-
-theorem withError_markov {T : L.Place → Prop} (h : WithError D p (a * b) Q) (pos : 0 < a) (k : ∀ᵐ v ∂placesOver D p, ∀ η, Q v η → 0 ≤ η ∧ (η ≤ a → T v)) :
-    placesOver D p {v | ¬T v} ≤ .ofReal b := by
-  obtain ⟨η, i, m, e⟩ := h
-  have := (mul_meas_ge_le_integral_of_nonneg (by filter_upwards [e, k] with v e k using (k _ e).1) i a).trans m
-  grw [← le_of_mul_le_mul_left this pos, ofReal_measureReal]
-  exact measure_mono_ae (by filter_upwards [e, k] with v e k n using le_of_not_ge (mt (k _ e).2 n))
-
 theorem integral_window_le {f : PrimePlace L → ℝ} (i : Integrable f (window D 1 P)) (h : ∀ p ∈ primesIn 1 P, WithError D p ε fun v η => f (p, v) ≤ η) :
     ∫ ω, f ω ∂window D 1 P ≤ (window D 1 P).real univ * ε := by
   rw [Marks.window_eq_loads] at i ⊢

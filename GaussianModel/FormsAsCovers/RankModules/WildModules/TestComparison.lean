@@ -85,40 +85,5 @@ theorem tendsto_growth {P V Z} (w : M.IsWild j P) (o : On Δ.sitesᶜ P) (lim : 
 
 variable {Δ}
 
-theorem Side.wild_pull (s : Δ.Side M n) (i l) : M.IsWild j (s.P ⊓ (Δ.Q i).raise (s.term i l)) := by
-  have w {Z} (o : On Δ.sites Z) : M.IsWild j Z := .value acts (On.compl o (Δ.disjoint.mono_left sub))
-  rw [s.pull_eq]
-  simpa [Subquot.raise_lax] using s.wild.inf (.inf (.value acts (s.value i)) (((s.wild_step l).inf (w (Δ.on_top i))).sup (w (Δ.on_bot i))))
-
-theorem Side.eventually_le [Finite ι] (s s' : Δ.Side M n) (h : M.HasStableTests j d t γ η α) (m : d ∈ M.ring) (l : Lies (M.sites ∪ M.spare) d)
-    (pos : 0 < rk s.Z) (ep : 0 ≤ η) (lt : η' < η * rk s.Z) {Θ} (rel : Relates (n := n) (fun x => up Δ.emb (M.letter x)) η' s.step s'.step Θ)
-    (reg : ∑ l ∈ .range n, irregularity (up Δ.emb d) (s.step l) (s.step (l + 1)) ≤ η')
-    (reg' : ∑ l ∈ .range n, irregularity (up Δ.emb d) (s'.step l) (s'.step (l + 1)) ≤ η') :
-    ∀ᶠ i in Δ.𝒰, ∀ g : Laurent.Sym, (∀ s ∈ M.sites ∪ M.spare, g s = s) → t (perm g (s'.P ⊓ (Δ.Q i).bot)) (perm g (s'.P ⊓ (Δ.Q i).raise (s'.V i))) ≤
-      t (perm g (s.P ⊓ (Δ.Q i).bot)) (perm g (s.P ⊓ (Δ.Q i).raise (s.V i))) + α * ((Δ.Q i).size * max (rk (s.V i)) (rk (s'.V i))) := by
-  obtain ⟨c, lo, hi⟩ := exists_between lt
-  have z := Δ.Λ.tendsto_rk s.V
-  rw [s.lim, Emb.rk_eq] at z
-  have late (s : Δ.Side M n) (reg : ∑ l ∈ .range n, irregularity (up Δ.emb d) (s.step l) (s.step (l + 1)) ≤ η') :=
-    (tendsto_finsetSum (.range n) fun l _ => tendsto_irregularity Δ.Λ (Δ.graph_lim d) (s.term · l) (s.term · (l + 1))).eventually_le_const (u := c)
-      (by simpa only [← s.e_step, irregularity_map] using reg.trans_lt lo)
-  replace rel := rel.map Δ.e
-  simp only [Side.e_step] at rel
-  filter_upwards [z.eventually_const_lt pos, (z.const_mul η).eventually_const_le hi, late s reg, late s' reg',
-    rel.eventually Δ.Λ (fun _ => Δ.graph_lim _) s.term_mono s'.term_mono lo] with i pos hi reg reg' ⟨_, rel⟩ g f
-  have p := (Δ.Q i).size_pos
-  have small : (Δ.Q i).size * c ≤ η * ((Δ.Q i).size * max (rk (s.V i)) (rk (s'.V i))) := by grw [hi, ← le_max_left, mul_left_comm]
-  have size (s : Δ.Side M n) {r} (l : rk (s.V i) ≤ r) :
-      rk (s.P ⊓ (Δ.Q i).raise (s.term i n)) - rk (s.P ⊓ (Δ.Q i).raise (s.term i 0)) ≤ (Δ.Q i).size * r := by
-    simp only [s.pull_eq, Piece.rk_pull]; simpa [s.zero, s.last, p] using (rk_mono inf_le_right).trans l
-  have irr (s : Δ.Side M n) x y := (Δ.induces acts sub l i).irregularity (s.wild.keeps m l) (s.term_le i x) (s.term_le i y)
-  have mono (s : Δ.Side M n) : Monotone fun l => s.P ⊓ (Δ.Q i).raise (s.term i l) := fun _ _ l => inf_le_inf_left _ ((Δ.Q i).raise_le_iff.2 (s.term_mono i l))
-  have := (h.moved l f).robust (by positivity) (mono s) (mono s') (s.wild_pull acts sub i) (s'.wild_pull acts sub i) (size s (le_max_left ..))
-    (size s' (le_max_right ..)) (by simp only [irr]; grw [← Finset.mul_sum, reg, small]) (by simp only [irr]; grw [← Finset.mul_sum, reg', small])
-    (Piece.relates rel (fun x => Δ.induces acts sub (M.letter_lies x) i) (fun x => s.wild.keeps (M.letter_mem x) (M.letter_lies x))
-      (fun x => s'.wild.keeps (M.letter_mem x) (M.letter_lies x)) (s.term_le i) (s'.term_le i) small)
-  simp only [Side.pull_eq] at this
-  simpa [Side.zero, Side.last] using this
-
 end Degeneration
 end FormsAsCovers.Labels

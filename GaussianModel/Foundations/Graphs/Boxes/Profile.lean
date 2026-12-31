@@ -36,8 +36,6 @@ theorem dist₁_nonneg : 0 ≤ Z.dist₁ φ ψ := integral_nonneg fun _ => abs_n
 @[simp] theorem dist₁_self : Z.dist₁ φ φ = 0 := by simp [dist₁]
 theorem dist₁_comm (φ ψ : Z → ℝ) : Z.dist₁ φ ψ = Z.dist₁ ψ φ := by simp [dist₁, abs_sub_comm]
 @[simp] theorem dist₁_shift (u : Z) : Z.dist₁ (Z.shift u φ) (Z.shift u ψ) = Z.dist₁ φ ψ := integral_shift (φ := fun σ => |φ σ - ψ σ|) u
-theorem dist₁_smul (h : ℝ) : Z.dist₁ (h • φ) (h • ψ) = |h| * Z.dist₁ φ ψ := by simp [dist₁, ← mul_sub, integral_const_mul]
-
 theorem dist₁_triangle (hφ : Integrable φ) (hψ : Integrable ψ) (hχ : Integrable χ) : Z.dist₁ φ χ ≤ Z.dist₁ φ ψ + Z.dist₁ ψ χ :=
   (integral_mono (hφ.sub hχ).abs ((hφ.sub hψ).abs.add (hψ.sub hχ).abs) fun _ => abs_sub_le ..).trans_eq
     (integral_add (hφ.sub hψ).abs (hψ.sub hχ).abs)

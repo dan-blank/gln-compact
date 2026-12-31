@@ -28,19 +28,6 @@ theorem poles_flow (H : Marked F W) {ρ : Fin 2 → ℚ} (pos : ∀ j, 0 ≤ ρ 
   simp only [poles, Marked.flow, map_rat_smul, Rat.smul_def, mul_assoc, mul_max_of_nonneg _ _ (Rat.cast_nonneg (K := ℝ) |>.2 (pos _)), mul_zero]
 
 set_option maxHeartbeats 800000 in
-include z count apart inf in
-theorem Floor.exists_pencils (halves : HasHalves Φ.flowed Φ.B A) (big : A.model.IsBig K) (low : ∀ v, poles Φ.flowed v ∈ Deg K) :
-    ∃ (Ω : Type) (_ : OpField Ω) (φ : Φ.U.F →ₒ Ω) (W : Yoneda.Plane Φ.Λ.exchange φ Φ.baseComparison₃.reserved), W.HasPencils := by
-  have k := Φ.base.lowPencils Φ.U Φ.Λ low
-  have base : 0 < A.model.vol ((Φ.base.baseComparison Φ.U Φ.Λ low).deg 1) := Φ.base.big
-  obtain ⟨E, g, a, tidy⟩ := exists_tidy (Free.sheaf (f.under Y) (inv_pos.2 base) K)
-  obtain ⟨flat⟩ : Nonempty (Flat fun _ => E.M) := nonempty_flat big (fun a => (ENNReal.exists_nat_gt (E.plain.isOver a).finite).imp fun _ l _ => l.le) tidy.thick
-  obtain ⟨line, even⟩ := k.isLine flat big base tidy ((Yoneda.hasSectionRanks_sheaf _ (inv_pos.2 base) K).of_iso g a.iso) fun p => by
-    rw [k.vol_eq rfl (Yoneda.hasSectionRanks_sheaf (f.under Y) one_pos K) p]; field_simp
-  obtain ⟨R⟩ := line.nonempty_trivial (Φ.sites z count apart inf).order
-  exact ⟨_, _, _, R.plane even, Φ.base.plane_hasPencils Φ.U Φ.Λ Φ.dom low halves R even⟩
-
-set_option maxHeartbeats 800000 in
 theorem Floor.hasAdmissiblePoles_of_unit_pole (V : Piece (Φ.sites z count apart inf) Z ω o h n) (c) (halves : HasHalves Φ.flowed Φ.B A) (big : A.model.IsBig K) (low : ∀ v, poles Φ.flowed v ∈ Deg K) (three : 2 < d)
     (cv : Limit.IsConvex h.1) (pos : 0 < X.vol h) (high : Limit.IsConvex (o - Φ.baseComparison₃.deg 1).1) (liftingCondition : IsFed M) (unit : (Sites.poles c V.R).Mem (Φ.baseComparison₃.deg 1) 1)
     {p : V.inner.Poles (Φ.sites z count apart inf).splits} (le : ∀ {u y}, (Sites.basePoles (R := V.R) c).Mem u y → p.Mem u y)

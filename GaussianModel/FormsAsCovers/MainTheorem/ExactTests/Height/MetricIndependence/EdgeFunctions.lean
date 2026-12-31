@@ -90,8 +90,6 @@ theorem smooth_comp {φ : ℝ → ℝ} {K} (d : ContDiffOn ℝ (⊤ : ℕ∞) φ
     (Complex.reCLM.hasFDerivAt.comp_hasDerivAt _ (e x q).2)
   exact ⟨rfl, this.ofReal_comp⟩
 
-theorem good_timed : (fun x : I × unitInterval => f x.2 x.1) ∈ good S.timed Ω := let ⟨_, _, p, e⟩ := h; mem_good p.1 (e · · |>.1)
-
 omit h in
 theorem coords_at {u} (m : u ∈ S.timed.coords) (t) : (fun i => u (i, t)) ∈ S.coords := ⟨reals_comap m.1 (·, t), reals_comap m.2 (·, t)⟩
 

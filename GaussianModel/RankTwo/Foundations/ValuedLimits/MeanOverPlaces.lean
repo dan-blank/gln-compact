@@ -78,19 +78,6 @@ theorem measure_le_dist_le (e : 0 < ε) : m.real {v | ε ≤ (testAt V v).dist �
   rw [le_div_iff₀' e, ← h.integral_dist p]
   exact mul_meas_ge_le_integral_of_nonneg (.of_forall fun _ => testAt_dist_nonneg ..) (integrable_testAt_dist ..) ε
 
-theorem measure_lt_dist_le (e : 0 < ε) : m.real {v | ε < (testAt V v).dist θ X Y} ≤ distAt (θ • V) X Y / ε :=
-  have := h.isProbability; (h.measure_le_dist_le p X Y e).trans' (measureReal_mono fun _ l => le_of_lt (α := ℝ) l)
-
-theorem distAt_le (e : 0 ≤ ε) : distAt (θ • V) X Y ≤ ε + m.real {v | ε < (testAt V v).dist θ X Y} * dist X Y := by
-  have := h.isProbability
-  have s : MeasurableSet {v | ε < (testAt V v).dist θ X Y} :=
-    measurableSet_lt measurable_const (measurable_testAt_dist V X Y measurable_id measurable_const)
-  have i := (integrable_const (μ := m) (dist X Y)).indicator s
-  rw [← h.integral_dist p]
-  refine (integral_mono (integrable_testAt_dist ..) ((integrable_const ε).add i) fun v => ?_).trans_eq (by
-    simp [integral_add (integrable_const ε) i, integral_indicator s])
-  by_cases l : ε < (testAt V v).dist θ X Y <;> simp [l] <;> linarith [testAt_dist_le V v θ X Y]
-
 theorem integral_dist_le {θ'} (l : θ' ≤ θ) : ∫ v, (testAt V v).dist θ' X Y ∂m ≤ distAt (θ • V) X Y :=
   have := h.isProbability
   (integral_mono (integrable_testAt_dist ..) (integrable_testAt_dist ..) fun _ => testAt_dist_mono _ _ _ _ l).trans_eq (h.integral_dist p X Y)

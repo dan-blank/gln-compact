@@ -47,9 +47,6 @@ def Ample (Q : Herm (Fin 2)) : Prop := ∃ m : ℕ, Effective (m • Q - 1)
 
 theorem Ample.one : Ample 1 := ⟨1, by simpa using .zero⟩
 
-theorem Ample.pos (h : Ample Q) (i) : 0 < (Q i i).re := h.elim fun m e => by
-  have := diag_nonneg e i; simp at this; exact pos_of_mul_pos_right (one_pos.trans_le this) (by simp)
-
 variable (k) in
 theorem Ample.onto (h : Ample Q) (R) : ∀ᶠ n : ℕ in atTop, Onto k (n • Q + R) := by
   obtain ⟨m, e⟩ := h

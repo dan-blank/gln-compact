@@ -31,8 +31,6 @@ variable (V : DegreeData α X) (γ : E) (p : Module.Dual ℝ E)
     obtain ⟨ε, q, l⟩ := exists_pos_mul_lt p |X.ev x γ|
     simp only [map_sub, map_smul, smul_eq_mul]; linarith [(key ε q).2 x]
 
-theorem untwist_fin {a} : (V.untwist γ).Fin a ↔ V.Fin a := .rfl
-
 theorem untwist_along : (V.untwist γ).along p = tilt (V.along p) (p γ) := by ext; simp [along, tilt, mul_comm]
 
 def untwistChi (χ : D → D → ℝ) (x v : D) : ℝ := χ x v + rk (⊤ : α) * X.ch x v γ -

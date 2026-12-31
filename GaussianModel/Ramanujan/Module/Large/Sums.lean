@@ -135,19 +135,4 @@ instance {𝔸' : Axes 𝒜' r} (φ : Hom 𝔸' 𝔸) (ι : Type) : PreservesCol
   have := preserves_derive (𝔸 := 𝔸) (𝔸' := 𝔸') (ι := ι) (φ.res R) ⟨⟨fun h => ⟨GrMod.isColimit fun a => isColimitOfPreserves (GrMod.eval 𝒜 _ (φ.deg a)) h⟩⟩⟩
   preservesColimitsOfShape_of_natIso (φ.pushIso R).symm
 
-namespace Large
-
-theorem cohomologyLength_coprod_le {ι : Type} (E : ι → 𝔸.Large R) (a j) : hl (∐ E) a j ≤ ∑' i, (E i).hl a j :=
-  ((cohomologyLength_congr₂ (Sigma.mapIso (fun i => (E i).complexIso) ≪≫ (PreservesCoproduct.iso (𝔸.Q R) _).symm) a j).trans (cohomologyLength_Qh_obj ..)).trans_le <|
-    (objectLength_cofan_le (isColimitOfHasCoproductOfPreservesColimit (𝔸.ComplexHypercohomology R a j) _)).trans
-      (ENNReal.tsum_le_tsum fun i => ((cohomologyLength_congr₂ (E i).complexIso a j).trans (cohomologyLength_Qh_obj ..)).ge)
-
-theorem cohomologyLength_prod_le (E : ℕ → 𝔸.Large R) (a j) : hl (∏ᶜ E) a j ≤ ∑' i, (E i).hl a j := by
-  choose K h e using fun n => (E n).exists_saturated
-  have := 𝔸.preservesLimit_Q R K h
-  have := 𝔸.preservesLimit_HC R K h a j
-  exact ((cohomologyLength_congr₂ (Pi.mapIso (fun i => (e i).some) ≪≫ (PreservesProduct.iso (𝔸.Q R) K).symm) a j).trans (cohomologyLength_Qh_obj ..)).trans_le <|
-    (objectLength_fan_le (isLimitOfHasProductOfPreservesLimit (𝔸.ComplexHypercohomology R a j) K)).trans (ENNReal.tsum_le_tsum fun i => ((cohomologyLength_congr₂ (e i).some a j).trans (cohomologyLength_Qh_obj ..)).ge)
-
-end Large
 end RamanujanBound.Axes

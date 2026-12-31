@@ -79,43 +79,8 @@ theorem exists_isProj [Q.Linear] {b : Fld} {x c : ℝ} (int : p.abv b ≤ 1) (z 
 
 end
 
-@[reducible] def Huge.ultraResidueField {J : Type} [Countable J] {𝒰 : Ultrafilter J} {q : J → RayPrime} {v : J → L.Place} {K : Lin} [Tensor K] [ValuedField K]
-    (x : Galois.Point (FieldUltrapower 𝒰 L) K) (big : Tendsto (fun j => (q j : ℕ)) 𝒰 atTop) (o : ∀ᶠ j in 𝒰, 0 < ord (power W (q j) 1) (v j))
-    (tests : ∀ (f : Mat (Unit ⊕ Unit) Unit) (X : J → L.Sub _), ∀ θ > 0, Tendsto (fun j => testAt (power W (q j) 1) (v j) θ f (X j)) 𝒰 (𝓝 (test θ f (x (ulim 𝒰 X))))) :
-    Huge K.Res W where
-  J; 𝒰; q
-  tendsto_q := big
-  point := ValuedField.red.comp x
-  exists_value F a h d := by
-    obtain ⟨Γ, e⟩ : ∃ Γ, x (ulim 𝒰 fun j => (act W (F j).chart (a j)).graph) = Γ := ⟨_, rfl⟩
-    have r : rk (ValuedField.red Γ) = 1 := by simp [← e]
-    have t : (ValuedField.red Γ).map .fst = ⊤ := eq_of_le_of_rk_le le_top <| ge_of_tendsto (tendsto_test_zero ..) <| eventually_nhdsWithin_of_forall fun θ p =>
-      le_of_forall_pos_le_add fun ε z => ge_of_tendsto ((e ▸ tests _ _ θ p).add_const ε) <| (o.and (d _ (neg_lt_zero.2 (mul_pos z p)))).mono fun j k => by
-        simpa using le_testAt (F j) k.1 (h j) (by simpa using k.2) z.le p
-    exact ⟨.ofGraph _ t (by simpa [t, r] using rk_map_fst_add (ValuedField.red Γ)), by rw [Lin.Map.graph_ofGraph, ← e]; rfl⟩
-  value_zero F a θ h p d := by
-    suffices ∀ Γ : K.Res.Sub (Unit ⊕ Unit), rk Γ = 1 → rk (Γ.map .snd) ≤ 0 → Γ = (0 : K.Res.Map Unit Unit).graph from this _ (by simp) <|
-      (rk_map_red_le_test _ _ p).trans (le_of_tendsto (tests _ _ θ p) ((o.and d).mono fun j k => testAt_le (F j) k.1 (h j) k.2 p))
-    exact fun Γ r z => eq_of_le_of_rk_le (fun y m => Lin.Map.mem_graph.2 (by
-      simpa [eq_comm] using Lin.Sub.map_le_iff.1 (eq_of_le_of_rk_le bot_le (z.trans rk_bot.ge)).ge m)) (by simp [r])
-
 variable (F : Far W) [Countable F.I]
 
-abbrev Huge.ofFar : Huge F.limit.K.Res W := .ultraResidueField F.limit.point F.tendsto (Grid.Action.ord_pos F) fun f X _ => F.limit.tendsto_test f X
-
-theorem Huge.ofFar_lim {ι : Type} [Finite ι] (X : F.I → L.Sub ι) : (Huge.ofFar F).lim X = ValuedField.red (F.limit.lim X) := rfl
-
 variable {I : Type} [Countable I] {𝒱 : Ultrafilter I} (V : ValuedPow 𝒱 1 F.limit.K)
-
-abbrev Huge.ofPow : Huge V.K.Res W :=
-  .ultraResidueField (q := fun j : I × F.I => F.p j.2) (v := fun j => F.v j.2)
-    (V.point.comp ((F.limit.point.upow 𝒱).comp (FieldUltraproduct.iterate 𝒱 (fun _ => F.𝒰) fun _ _ => L).toPoint))
-    (tendsto_atTop.2 fun n => eventually_uiter.2 (.of_forall fun _ => F.tendsto.eventually_ge_atTop n))
-    (eventually_uiter.2 (.of_forall fun _ => Grid.Action.ord_pos F)) fun f X θ p =>
-    tendsto_nhds.2 fun U o m => eventually_uiter.2 <| ((V.tendsto_test f (fun n => F.limit.lim fun i => X (n, i)) p).eventually (o.mem_nhds (by simpa using! m))).mono
-      fun n k => F.limit.tendsto_test f (fun i => X (n, i)) p (o.mem_nhds (by simpa using! k))
-
-theorem Huge.ofPow_lim {ι : Type} [Finite ι] (X : I × F.I → L.Sub ι) :
-    (Huge.ofPow F V).lim X = ValuedField.red (V.lim fun n => F.limit.lim fun i => X (n, i)) := by simp [Huge.lim, ValuedLimit.lim]
 
 end RankTwoForms.Integers.Frobenius

@@ -199,9 +199,6 @@ theorem isSmall (one : 1 ≤ N) (le : N ≤ z.N + z.L) : (L.stage R n).κ.Small 
     rw [← smul_sub]; exact PointedCone.smul_mem _ (by positivity) (Set.mem_of_eq_of_mem (add_sub_cancel_left ..) (PointedCone.smul_mem _ (by simp) L.fits.convex_ends))),
       fun _ => False.elim⟩ one le
 
-theorem exists_isTestExtension_of_bounds (h : L.Bounds R t B) : ∃ σ, IsTestValue (L.stage R n) z.N (L.norm B n) t σ := z.worth rfl (l.isSmall z.pos.1 le_self_add)
-  (fun _ _ _ e x y w => h.add e (has_iff.1 x) (has_iff.1 y) (has_iff.1 w)) h.norm_nonneg fun _ q => h.abs_le (has_iff.1 q)
-
 theorem two_le : (2 : ℝ) ≤ 2 ^ n ∧ (2 * 2 ^ n : ℝ) ≤ 4 ^ n :=
   have p := le_self_pow₀ (one_le_two (α := ℝ)) l.pos
   ⟨p, (mul_le_mul_of_nonneg_right p (by simp)).trans_eq (by rw [← mul_pow]; norm_num)⟩

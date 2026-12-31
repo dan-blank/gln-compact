@@ -154,10 +154,6 @@ theorem ae_tendsto_tail (F : L.Sheaf ι) : ∀ᵐ v : L.Place, Tendsto (tail F v
 theorem ae_lt_quantile_iff (F : L.Sheaf ι) : ∀ᵐ v : L.Place, ∀ t > sheafCorank F, ∀ a ≥ 0, a < quantile F t v ↔ t < tail F v a := by
   filter_upwards [ae_tendsto_tail F] with v h t ht a ha using lt_quantile_iff (h.eventually_le_const ht).exists ha
 
-theorem ae_antitoneOn_quantile (F : L.Sheaf ι) : ∀ᵐ v : L.Place, AntitoneOn (quantile F · v) (Ioi (sheafCorank F)) := by
-  filter_upwards [ae_lt_quantile_iff F] with v h s hs t _ l
-  exact quantile_le (by simp) ((not_lt.1 fun k => lt_irrefl _ ((h s hs _ (quantile_nonneg F s v)).2 k)).trans l)
-
 @[fun_prop] theorem _root_.Measurable.quantile {α : Type*} [MeasurableSpace α] {v : α → L.Place} {t : α → ℝ} (ht : Measurable t)
     (hv : Measurable v) : Measurable fun x => quantile F (t x) (v x) := by
   refine measurable_of_Ioi fun a => ?_

@@ -33,8 +33,6 @@ theorem mono (e : ε ≤ δ) (l : a ≤ b) : v.Within δ b X := let ⟨Y, w, c�
 theorem of_covers (y : Y.Over v.const v.field) (k : Sys.Covers v.const δ X Y) : v.Within (ε + δ) a Y :=
   let ⟨Z, w, c⟩ := h.covers; ⟨y, Z, w, c.trans k⟩
 
-theorem of_into (y : Y.Over v.const v.field) (k : Into v.const δ Y X) : v.Within (ε + δ) a Y := h.of_covers y (k.covers v.rich y h.over)
-
 theorem mul (k : v.Within δ b Y) : v.Within (ε + δ) (a + b) (X * Y) :=
   let ⟨_, w, c⟩ := h.covers; let ⟨_, w', c'⟩ := k.covers; ⟨h.over.mul k.over, _, w.mul w', c.mul c' w'.over h.over⟩
 

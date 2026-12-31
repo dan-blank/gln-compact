@@ -34,9 +34,6 @@ theorem v_eq (h : IsRow a b d) : v d = min (v a) (v b) := by
   obtain ⟨x, y, p, q, rfl⟩ := h.span
   exact le_v_add (min_le_of_left_le (v_le_mul_right p a)) (min_le_of_right_le (v_le_mul_right q b))
 
-theorem rks_unique (h : IsRow a b d) (k : IsRow a b d') (s : ℝ) : rks s d = rks s d' :=
-  ((h.divides k.left k.right).rks_le s).antisymm ((k.divides h.left h.right).rks_le s)
-
 theorem rks_le_add (h : IsRow a b d) (s : ℝ) : rks s d ≤ rks s a + rks s b :=
   let ⟨_, _, p, q, e⟩ := h.span; e ▸ (rks_add_le ..).trans (add_le_add (rks_mul_int_le p ..) (rks_mul_int_le q ..))
 

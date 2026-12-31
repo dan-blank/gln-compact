@@ -89,11 +89,6 @@ theorem moves_leg (e : π i = i') (a : E i = F) (a' : E i' = F) :
     (leg E i a).Moves π (fun i => congrArg Space.I (h i)) (leg E i' a').toPlace := by
   subst e; exact ⟨Set.image_singleton, fun p => (cast_cast ..).symm, fun s => by simp [leg, Place.single]⟩
 
-theorem Chart.moves_tens {S' T'} {c : Chart E S F} {d : Chart E T G} {c' : Chart E S' F} {d' : Chart E T' G} {h}
-    (a : c.Moves π h c'.toPlace) (b : d.Moves π h d'.toPlace) (n n') : (c.tens d n).Moves π h (c'.tens d' n').toPlace := by
-  refine ⟨by rw [Set.image_union, a.legs, b.legs], fun p => Prod.ext (a.get p) (b.get p), fun s => ?_⟩
-  obtain ⟨s | s, rfl⟩ := halves.surjective s <;> simp [tens, Place.prod, a.sites, b.sites]
-
 variable (E) in
 theorem exists_relabel : ∃ e : Relabel Λ (Model E), e.leg = π ∧
     ∀ {S T F} {c : Chart E S F} {d : Chart E T F}, c.Moves π (fun i => congrArg Space.I (h i)) d.toPlace → ∀ X, e.map (c X) = d X := by
@@ -110,9 +105,6 @@ def relabel : Relabel Λ (Model E) := (exists_relabel E π h).choose
 theorem relabel_leg (e : π i = i') (a : E i = F) (a' : E i' = F) (X) : (relabel E π h).map (leg E i a X) = leg E i' a' X :=
   (exists_relabel E π h).choose_spec.2 (moves_leg π h e a a') X
 
-theorem relabel_pair (e : π i = i') (e' : π j = j') (a : E i = F) (b : E j = G) (a' : E i' = F) (b' : E j' = G) (n n' X) :
-    (relabel E π h).map ((leg E i a).pair (leg E j b) n X) = (leg E i' a').pair (leg E j' b') n' X :=
-  (exists_relabel E π h).choose_spec.2 (Chart.moves_tens π (moves_leg π h e a a') (moves_leg π h e' b b') _ _) X
 end
 
 section

@@ -110,8 +110,6 @@ theorem norm_dilRe_le (n : ℕ) (v) : ‖dilRe n v‖ ≤ ‖v‖ / 2 ^ n := (pi
 theorem norm_dilRe_anti (h : i ≤ j) (v) : ‖dilRe j v‖ ≤ ‖dilRe i v‖ := by
   obtain ⟨n, rfl⟩ := Int.le.dest h
   rw [add_comm, ← dilRe_dilRe]; exact (norm_dilRe_le ..).trans (div_le_self (norm_nonneg _) (one_le_pow₀ one_le_two))
-theorem size_mul_dil_anti (h : i ≤ j) (u) : size (u * (dil ^ j).1.1) ≤ size (u * (dil ^ i).1.1) := by
-  simpa only [size_eq, realPart₂_mul_dil] using norm_dilRe_anti h _
 theorem eventually_dilRe_le (r : ℝ) {ε : ℝ} (e : 0 < ε) : ∀ᶠ k in atTop, ∀ v, ‖v‖ ≤ r → ‖dilRe k v‖ ≤ ε := by
   obtain ⟨n, h⟩ := pow_unbounded_of_one_lt (r / ε) one_lt_two
   filter_upwards [eventually_ge_atTop (n : ℤ)] with k l v b
@@ -124,9 +122,6 @@ theorem isCompact_shell : IsCompact shell := (isCompact_closedBall 0 1).of_isClo
   ((isClosed_le continuous_norm continuous_const).and (isClosed_le continuous_const (by fun_prop))) fun _ h => mem_closedBall_zero_iff.2 h.1
 theorem zero_notMem_shell : 0 ∉ shell := by simp [mem_shell]
 @[simp] theorem neg_mem_shell : -v ∈ shell ↔ v ∈ shell := by simp [mem_shell]
-theorem exists_le_norm_shell : ∃ c > 0, ∀ v ∈ shell, c ≤ ‖v‖ := by
-  obtain ⟨C, p, h⟩ := (dilRe (-1)).bound
-  exact ⟨1 / C, by positivity, fun v m => (div_le_iff₀' p).2 ((mem_shell.1 m).2.trans (h v))⟩
 theorem exists_mem_shell_between (a : 1 < ‖dilRe i v‖) (b : ‖dilRe j v‖ ≤ 1) : ∃ k, i < k ∧ k ≤ j ∧ dilRe k v ∈ shell := by
   have l {k} (h : ‖dilRe k v‖ ≤ 1) : i < k := not_le.1 fun l => a.not_ge ((norm_dilRe_anti l v).trans h)
   obtain ⟨k, h, m⟩ := Int.exists_least_of_bdd (P := fun k => ‖dilRe k v‖ ≤ 1) ⟨i, fun _ h => (l h).le⟩ ⟨j, b⟩

@@ -97,8 +97,4 @@ theorem Mapped.exists_framed {𝒰 : Ultrafilter ℕ} [Unbounded (𝒰 : Filter 
   obtain ⟨σ, c, p, e⟩ := F.diagonal
   exact ⟨⟨erg, Φ, triv⟩, F, fun a l => ⟨_, e a ▸ fun k => mul_nonneg (p k).le (l _), inv.1 a⟩, inv⟩
 
-theorem Mapped.nonempty_framed [V.Smooth] : Nonempty (Framed Y V φ.pt) :=
-  have ⟨_, h⟩ := v.exists_isForms (𝒰 := hyperfilter ℕ) Nat.hyperfilter_le_atTop
-  (φ.exists_framed erg flags dim all dense ne h).choose_spec.nonempty
-
 end SteinbergForms.Cover

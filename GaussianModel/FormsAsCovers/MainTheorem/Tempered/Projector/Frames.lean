@@ -16,53 +16,7 @@ variable {A : Type*} [Ring A] [Algebra ℂ A] {L : Matrix (Fin n) (Fin n) A} {u 
 
 def form (L : Fin n → Fin n → A) (u w : Fin n → ℂ) : A := ∑ a, ∑ b, (u a * w b) • L a b
 
-theorem isGL_between (g : HasGLCommutators L) (h : u * v = 1) : HasGLCommutators (between u v L) := fun a b c d => by
-  have g (a b c d) : br (L a b) (L c d) = _ := g a b c d
-  have s (c : ℂ) (x y : A) : br x (c • y) = c • br x y := by simp [br, smul_sub]
-  have this (u w u' w') : br (form L u w) (form L u' w') = (u ⬝ᵥ w') • form L u' w - (u' ⬝ᵥ w) • form L u w' := by
-    have this (a b) : br (L a b) (form L u' w') = w' a • ∑ c, u' c • L c b - u' b • ∑ d, w' d • L a d := by
-      simp [form, commutator_sum_right, s, g, smul_sub, smul_sum, smul_smul, mul_comm]
-    change br (∑ a, ∑ b, (u a * w b) • L a b) _ = _
-    simp only [sum_bracket, smul_bracket₂, this, smul_sub, sum_sub_distrib]
-    rw [sum_comm (f := fun a b => _ • u' b • _)]; simp only [dotProduct, sum_smul]
-    congr 1 <;> refine sum_congr rfl fun _ _ => ?_ <;> simp only [form, smul_sum]
-    on_goal 1 => rw [sum_comm]
-    all_goals exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by module
-  refine (this ..).trans ?_
-  change (u * v) a d • between u v L c b - (u * v) c b • between u v L a d = _
-  simp [h, one_apply]
-
-theorem between_eq : between u v L = u.map (algebraMap ℂ A) * L * v.map (algebraMap ℂ A) := by
-  ext; simp only [between, of_apply, Matrix.mul_apply, map_apply, ← Algebra.commutes, ← Algebra.smul_def, smul_sum, smul_smul]; rw [sum_comm]; simp only [mul_comm]
-
-theorem trace_between (h : u * v = 1) : ∑ i, between u v L i i = ∑ i, L i i := by
-  have this (a b) : ∑ i, u i a * v b i = (1 : Mat n) b a := by simp [← mul_eq_one_comm.1 h, Matrix.mul_apply, mul_comm]
-  simp only [between, of_apply]; rw [sum_comm]; exact sum_congr rfl fun _ _ => sum_comm.trans (by simp [← sum_smul, this, one_apply])
-
-theorem casimir_between_of_mul_eq_one (h : u * v = 1) : cas (between u v L) = cas L := by
-  have : between u v L * between u v L = between u v (L * L) := by
-    simp only [between_eq, Matrix.mul_assoc]; rw [← Matrix.mul_assoc (v.map _), ← Matrix.map_mul, mul_eq_one_comm.1 h]; simp
-  exact congr(∑ i, $this i i).trans (trace_between h)
-
-theorem between_less (h : u * v = 1) (z : A) : between u v (less L z) = less (between u v L) z := by
-  ext i j
-  have : ∑ a, u i a * v a j = (1 : Mat n) i j := congr($h i j)
-  simp [between, less, smul_sub, ← sum_smul, this, one_apply]
-
-theorem trace_traceless (L : Fin (k + 2) → Fin (k + 2) → A) : ∑ i, traceless L i i = 0 := by
-  simp only [traceless, less_apply, ite_true, sum_sub_distrib, sum_const, card_fin, ← Nat.cast_smul_eq_nsmul ℂ, smul_inv_smul₀ (NeZero.ne ((k + 2 : ℕ) : ℂ))]; exact sub_self _
-
-theorem casimir_traceless_eq (L : Fin (k + 2) → Fin (k + 2) → A) : cas (traceless L) = cas (.of fun i j => L j i) - ((k + 2 : ℕ) : ℂ)⁻¹ • ((∑ i, L i i) * ∑ i, L i i) := by
-  have this (z : A) : cas (less (.of L) z) = cas (.of fun i j => L j i) - z * ∑ i, L i i - (∑ i, less (.of L) z i i) * z := by
-    conv_rhs => rw [cas, sum_comm]
-    simp [cas, less, mul_sub, sub_mul, mul_sum, sum_mul, mul_assoc]
-  rw [traceless, this, ← traceless, trace_traceless]; simp
-
 end
-
-theorem left_right (e) (a b c d : Fin n) : Commute (rightD e a b) (leftFormDerivation false c d) :=
-  .symm <| commute_traceless (fun a b => .symm <| commute_traceless (fun c d => by
-    cases e; exacts [commutator_eq_zero_iff_commute.1 ((weyl false).mem_invariants.1 ((weyl false).within.L c d) ..), (central_R (by simp) ..).L ..]) ..) ..
 
 theorem rightD_comm {B : FormOperator n} (h : B ∈ special n) (e a b) : Commute (rightD e a b) B := by
   convert ((weyl e).commute_right (fun k l ne => (mem_special.1 h e k l ne).symm) b a).symm using 1
@@ -89,8 +43,6 @@ theorem rows_cols (i j) : rows a i ⬝ᵥ cols a j = if i = j then 1 else 0 := b
   cases i using Fin.cases <;> cases j using Fin.cases
   exacts [tau_p a.nat.mem, a.adapted.tau (Fin.succ_ne_zero _), a.adapted.p (Fin.succ_ne_zero _), a.adapted.orth ..]
 
-theorem cols_rows : cols a * (rows a)ᵀ = 1 := Matrix.ext fun i j => (dotProduct_comm ..).trans ((rows_cols a j i).trans (by simp [one_apply, eq_comm]))
-
 theorem lat_mul : lat a * lat' a = 1 := Matrix.ext fun i j => by
   change (scale a i)⁻¹ • rows a i ᵥ* gm a.x ⬝ᵥ scale a j • (gm a.x)⁻¹ *ᵥ cols a j = _
   rw [smul_dotProduct, dotProduct_smul, dotProduct_mulVec, vecMul_vecMul, gm_inv a.nat.mem, vecMul_one, rows_cols]
@@ -99,11 +51,6 @@ theorem lat_mul : lat a * lat' a = 1 := Matrix.ext fun i j => by
 theorem gm_eq : (cols a)ᵀ * pair a.l (a.l : ℂ)⁻¹ * lat a = gm a.x := by
   have : pair a.l (a.l : ℂ)⁻¹ * lat a = rows a * gm a.x := Matrix.ext fun i j => (diagonal_mul ..).trans (mul_inv_cancel_left₀ (scale_ne a i) _)
   rw [Matrix.mul_assoc, this, ← Matrix.mul_assoc, mul_eq_one_comm.1 (Matrix.ext (rows_cols a) : rows a * (cols a)ᵀ = 1), Matrix.one_mul]
-
-theorem beta_cols (i : Fin k) : beta a.x ⬝ᵥ cols a i.succ.succ = 0 := by
-  obtain ⟨c, e⟩ := a.adapted.beta
-  change _ ⬝ᵥ a.b i.succ.succ = 0
-  simp [e, a.adapted.tau, a.adapted.orth, i.succ_succ_ne_one.symm]
 
 theorem bd_cols (j) : Bd fun a : Datum k H => cols a j := j.cases (Datum.bd sym_p) fun _ => Datum.bd (Datum.sym_b _)
 

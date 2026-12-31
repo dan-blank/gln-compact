@@ -148,13 +148,4 @@ end Mild
 theorem exists_mild : ∃ U, Mild U ∧ norms U = ⊤ ∧ ∀ h ∈ U, P.full.glAt h ∈ narrow p :=
   ((mild_level.graft P le_rfl narrow_le).exists_onto P).imp fun _ => .imp_right <| .imp_right fun le h m => let ⟨_, m, e⟩ := le h m; e ▸ m.2
 
-theorem exists_wide (pos : N ≠ 0) : ∃ U : Wide, U.P.full.Integral ∧ ‖(N : ℚ_[U.p])‖ = 1 := by
-  obtain ⟨r, large⟩ := ((eventually_cofinite.1 Fibres.eventually_splitPrime).image pnorm).bddAbove
-  obtain ⟨⟨v, prime⟩, lt, -⟩ := Takagi.exists_prime mild_level.isOpen_norms 1 (r ⊔ N)
-  have := Fact.mk prime
-  obtain ⟨P, -, int⟩ := (not_not.1 fun bad => (sup_lt_iff.1 lt).1.not_ge (large ⟨v, bad, rfl⟩)) _ rfl
-  obtain ⟨U, u, top, le⟩ := exists_mild P
-  exact ⟨⟨U ⊓ CM.units, inf_le_right, u.level, u.finiteIndex, fun _ => top.ge trivial, fun r m => u.real m.1 r, _, P, fun m => (le _ m.1).elim fun c i => ⟨c.1, i⟩⟩,
-    int, Padic.norm_natCast_eq_one_iff.2 (Nat.coprime_of_lt_prime pos (sup_lt_iff.1 lt).2 prime)⟩
-
 end SteinbergForms.Definite.Tests

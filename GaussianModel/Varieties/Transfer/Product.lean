@@ -61,8 +61,6 @@ variable {l : Ultrafilter I} {Ω Ω' : I → Type} [∀ i, Fintype (Ω i)] [∀ 
 def comap (𝒜 : Action B Λ l Ω) (φ : ∀ i, Matrix (Ω' i) (Ω' i) 𝒪 →+* Matrix (Ω i) (Ω i) B) : Action 𝒪 Λ l Ω' :=
   ⟨𝒜.act.comp (.pi fun i => (φ i).comp (Pi.evalRingHom _ i)), fun h => 𝒜.congr (h.mono fun i => congrArg (φ i))⟩
 
-theorem comap_act (𝒜 : Action B Λ l Ω) (φ : ∀ i, Matrix (Ω' i) (Ω' i) 𝒪 →+* _) (a) : (𝒜.comap φ).act a = 𝒜.act fun i => φ i (a i) := rfl
-
 theorem product [Norm Λ] [Neumann Λ] {Θ : I → V → Type} [∀ i k, Fintype (Θ i k)] [∀ i k, DecidableEq (Θ i k)] (𝒜 : Action B Λ l fun i => Ω i × ∀ k, Θ i k) {f : J → α → Λ}
     (comm : ∀ a j p, Commute (𝒜.act a) (f j p)) {n c : V → I → ℕ} {vol : V → I → ℝ} {κ : V → ℝ} {θ s ρ : ℝ} {y : ∀ k i, J → Matrix (Θ i k) (Θ i k) B}
     {q : ∀ k i, J → Matrix (Fin (c k i)) (Fin (c k i)) B} {p : J → Matrix Φ Φ B} {Q : ∀ i, J → Matrix (Ω i) (Ω i) B} (hθ : 0 ≤ θ) (hs : 0 ≤ s) (hκ : ∀ k, 0 < κ k) (hρ : 0 < ρ)

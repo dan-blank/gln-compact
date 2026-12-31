@@ -18,8 +18,6 @@ namespace Cond
 theorem below.shift {S : Cond V} {X : V} {a θ : ℝ} (h : S.below a X) (n : ℤ) (l : a ≤ θ + n * π := by angles) : S.below θ (X⟦n⟧) :=
   below.of_iso ⟨_, h.snd.shift n l⟩ ((S.P.ι.commShiftIso n).app ⟨X, h.fst⟩)
 
-theorem below.perp {S : Cond V} {X Y : V} {θ : ℝ} (h : S.below θ X) (k : S.above θ Y) : Perp X Y := (Perp.map_iff S.P.ι).2 (h.snd.perp k.snd)
-
 variable [IsTriangulated V] (S : Cond V)
 
 theorem sum (ι : Type) [Fintype ι] : ∀ F : ι → V, (∀ i, S.P (F i)) →
@@ -36,32 +34,6 @@ theorem sum (ι : Type) [Fintype ι] : ∀ F : ι → V, (∀ i, S.P (F i)) →
     obtain ⟨p, z, m⟩ := k _ fun i => h (some i)
     rw [Fintype.sum_option, Fintype.sum_option, ← z]
     exact ⟨mem₂ _ t (h _) p, S.Z_add t (h _) p, by linarith [S.mass_le₂ t (h _) p]⟩
-
-theorem retract {A B : V} (r : Retract A B) (h : S.P B) : S.P A := by
-  obtain ⟨b, -, k⟩ := S.σ.exists_between ⟨B, h⟩
-  have far (n : ℕ) : ∃ X K K', IsExt X A K ∧ S.P X ∧ S.below (b - n * π) K' ∧ Nonempty (Retract K K') := by
-    induction n with
-    | zero => exact ⟨0, A, B, .zero_id (isZero_zero _) _, S.P.prop_zero, .mono ⟨h, k.2⟩, ⟨r⟩⟩
-    | succ n ih =>
-      obtain ⟨X, K, K', t, p, l, ⟨r⟩⟩ := ih
-      obtain ⟨C, ⟨e⟩⟩ := exists_biprod_of_retract r
-      obtain ⟨W, u, v⟩ := t.assoc' ((IsExt.biprod C K).iso₂ (biprod.braiding .. ≪≫ e.symm)).rot
-      exact ⟨W, _, _, v, mem₂ _ u p l.fst, l.shift 1, ⟨Retract.map ⟨biprod.inr ≫ e.inv, e.hom ≫ biprod.snd, by simp⟩ _⟩⟩
-  obtain ⟨n, l⟩ := exists_nat_ge ((2 * b + π) / π)
-  rw [div_le_iff₀ pi_pos] at l
-  obtain ⟨X, K, K', t, p, low, ⟨s⟩⟩ := far n
-  obtain ⟨f, g, t⟩ := t.inv
-  have up : S.above (-b) B := ⟨h, k.1⟩
-  replace low : S.below (-b) (K'⟦(-1 : ℤ)⟧) := low.shift _
-  have c := (S.σ.isTri (-b) ⟨X, p⟩).map S.P.ι
-  have lo : S.below (-b) _ := ⟨_, S.σ.below_lo (-b) ⟨X, p⟩⟩
-  have hi : S.above (-b) _ := ⟨_, S.σ.above_hi (-b) ⟨X, p⟩⟩
-  obtain ⟨u, hu⟩ := c.desc g ((lo.perp up).retract_right r _)
-  obtain ⟨v, hv⟩ := t.desc (S.P.ι.map (S.σ.hiπ (-b) ⟨X, p⟩)) ((low.perp hi).retract_left (s.map _) _)
-  refine S.P.prop_of_iso ⟨u, v, c.cancel_right ((lo.shift 1).perp hi) ?_,
-    t.cancel_right ((((low.shift 1).perp up).retract_left ((s.map _).map _)).retract_right r) ?_⟩ hi.fst
-  · exact ((Category.assoc ..).symm.trans ((hu =≫ v).trans hv)).trans (Category.comp_id _).symm
-  · exact ((Category.assoc ..).symm.trans ((hv =≫ u).trans hu)).trans (Category.comp_id _).symm
 
 end Cond
 end FormsAsCovers.Shear

@@ -58,14 +58,8 @@ theorem relImage_relPreimage_le {L : Lin} (R : L.Sub (ι ⊕ κ)) (Y : L.Sub κ)
   obtain ⟨z, m, s⟩ := mem_relPreimage.1 m
   exact mem_sup.2 ⟨z, m, y - z, mem_relImage.2 ⟨_, by simp, r.sub s⟩, by simp⟩
 
-theorem relPreimage_relImage_le {L : Lin} (R : L.Sub (ι ⊕ κ)) (Y : L.Sub ι) : R.relPreimage (R.relImage Y) ≤ Y ⊔ R.relPreimage ⊥ := by
-  simpa using relImage_relPreimage_le R.relSymm Y
-
 theorem inf_relPreimage_le {L : Lin} (R : L.Sub (ι ⊕ κ)) (X : L.Sub ι) (Y) : X ⊓ R.relPreimage Y ≤ R.relPreimage (R.relImage X ⊓ Y) := fun x ⟨m, h⟩ =>
   let ⟨y, n, r⟩ := mem_relPreimage.1 h; mem_relPreimage.2 ⟨y, ⟨mem_relImage.2 ⟨x, m, r⟩, n⟩, r⟩
-
-theorem inf_relImage_le {L : Lin} (R : L.Sub (ι ⊕ κ)) (X : L.Sub ι) (Y) : Y ⊓ R.relImage X ≤ R.relImage (R.relPreimage Y ⊓ X) := by
-  simpa using inf_relPreimage_le R.relSymm Y X
 
 namespace Nearly
 
@@ -180,21 +174,6 @@ theorem lenLe {r} (h : Nearly d e Y Z) (l : Y ≤ X) (k : twist θ X ≤ Z) (g :
   refine ⟨by within, ?_⟩
   rw [len_eq_of_le_left (twist_le Y h.depth) Z, sup_comm]
   linarith [mul_le_mul_of_nonneg_left h.gens_le p, mul_le_mul_of_nonneg_left ((gens_mono l (le_refl Z)).trans g) h.depth]
-
-theorem nearly_inf_pow {S : Set Site} {U : K.Sub Unit} (h : Nearly d e Y Z) (y : Lies S Y) (z : Lies S Z) (u : On Sᶜ U) :
-    Nearly d (rk U * e) (Y ⊓ (sub U).pow ι) (Z ⊓ (sub U).pow ι) := by
-  obtain ⟨p, V, r, l⟩ := h
-  obtain ⟨T, i, c, o⟩ := Lies.exists_countable ((Lies S).prod y z)
-  obtain ⟨Q, i', c', u⟩ := On.exists_countable u
-  obtain ⟨g, R, f, -, -, q, v⟩ := exists_perm_fresh c c' V
-  have ⟨y', z'⟩ := Lies.summands o
-  replace l : twist d Y ≤ Z ⊔ sub (perm g V) := by simpa [Lies.fixed y' f, Lies.fixed z' f] using (move g).mono l
-  have r : rk (perm g V) ≤ e := by simpa
-  generalize perm g V = V' at v l r
-  refine ⟨p, V' ⊓ U.pow ι, by rw [rk_inf_pow (by sites), mul_comm]; gcongr; exact rk_nonneg U, ?_⟩
-  have := smul_le_right (I := lat U) l
-  rw [smul_sup_eq, smul_twist, lat_smul, lat_smul, lat_smul] at this
-  simpa using this
 
 end Nearly
 

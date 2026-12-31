@@ -120,11 +120,6 @@ instance : Alike Γ Γ 1 := ⟨by simp⟩
 instance {c} [h : Alike Γ W c] : Dominates Γ W :=
   ⟨|c|, abs_nonneg c, fun A => (len_lift_eq h.out A).trans_le (mul_le_mul_of_nonneg_right (le_abs_self c) (len_nonneg _))⟩
 
-variable {Γ} in
-theorem Dominates.of_retract {W : P ⥤ C} [W.Additive] (h : Retract W Γ) : Dominates Γ W := ⟨1, zero_le_one, fun A =>
-  have : Mono ((liftNat h.i).app A) := mono_of_mono_fac (f := (liftNat h.r).app A) (h := 𝟙 _) (by rw [← NatTrans.comp_app, ← liftNat_comp]; simp)
-  (len_le_of_mono ((liftNat h.i).app A)).trans (one_mul _).ge⟩
-
 variable {Γ W} in
 theorem Dominates.trans {E : Type*} [Category E] [Abelian E] [SemiLength E] {W' : P ⥤ E} [W'.Additive] :
     Dominates Γ W → Dominates W W' → Dominates Γ W' :=
@@ -157,10 +152,6 @@ instance {c} [h : Alike Γ W c] : Scales (terms 𝒰 Γ W) c :=
   ⟨fun X => tendsto_nhds_unique (tendsto_terms 𝒰 Γ W X) ((X.tendsto_len.const_mul c).congr fun _ => (len_lift_eq h.out _).symm)⟩
 
 example {c} [Alike Γ W c] : Scales (eval 𝒰 Γ W) c := inferInstance
-
-def evalOf : of 𝒰 Γ ⋙ eval 𝒰 Γ W ≅ W ⋙ const D 𝒰 :=
-  NatIso.ofComponents (fun V => (const D 𝒰).mapIso ((Formula.liftIso W).app V)) fun f =>
-    (Functor.isoWhiskerRight (Formula.liftIso W) (const D 𝒰)).hom.naturality f
 
 variable {W} {W' W'' : P ⥤ D} [W'.Additive] [W''.Additive] [Dominates Γ W'] [Dominates Γ W'']
 
@@ -209,9 +200,6 @@ variable {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D] {𝔸 :
 
 theorem Regular.map (h : Regular 𝔸 M g) (T : C ⥤ D) [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] : Regular 𝔸 (M.map T) g :=
   fun R _ U _ _ _ => have := comp_preservesFiniteLimits T U; have := comp_preservesFiniteColimits T U; h R (T ⋙ U)
-
-theorem Regular.of_faithful {R : Type} [Ring R] (U : C ⥤ ModuleCat.{0} R) [U.Additive] [U.Faithful] [PreservesFiniteLimits U] [PreservesFiniteColimits U]
-    (h : ∀ n : ℕ, 𝔸.Good (M.map U) (g + n • 𝔸.h)) : Regular 𝔸 M g := fun _ _ U' _ _ _ => Grand.good_transfer h U'
 
 end
 

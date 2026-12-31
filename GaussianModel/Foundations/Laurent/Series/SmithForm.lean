@@ -143,28 +143,12 @@ theorem exists_compress_rk {n : ℕ} (h : X ⫫ z) (l : 1 ≤ n * rk a X) : ∃ 
   exact ⟨A, (Y * B ·), by simpa only [mul_assoc] using e, p.apply, fun i => k.mul (q.apply i), u,
     fun i => mul_assoc X Y _ ▸ Val.mul_left s.image (v i), fun i => Val.mul_right s.inverse (v i)⟩
 
-theorem exists_compress_rk' {n : ℕ} (h : X ⫫ z) (l : 1 ≤ n * rk a X) : ∃ A B : Fin n → Ser F, ∑ i, A i * X * B i = 1 ∧ (∀ i, A i ⫫ z) ∧ (∀ i, B i ⫫ z) ∧
-    (∀ i, A i * X ∈ Val 0) ∧ (∀ i, B i ∈ Val 0) ∧ ∀ i, A i ∈ Val (1 - ⌈a⌉) := by
-  obtain ⟨Y, k, s⟩ := exists_smith_apart a h
-  obtain ⟨A, B, e, p, q, u, v⟩ := exists_compress_idem s.idem' s.coimage (k.mul h) (s.rank_coimage ▸ l)
-  exact ⟨(A · * Y), B, by simpa only [mul_assoc] using e, fun i => (p.apply i).mul k, q.apply,
-    fun i => (mul_assoc _ Y X).symm ▸ Val.mul_left (u i) s.coimage, v, fun i => Val.mul_left (u i) s.inverse⟩
-
 theorem exists_compress {n : ℕ} (h : X ⫫ z) (l : 1 < n * ‖X‖) : ∃ A B : Fin n → Ser F, ∑ i, A i * X * B i = 1 ∧ (∀ i, A i ⫫ z) ∧ (∀ i, B i ⫫ z) ∧
     (∀ i, A i ∈ Val 0) ∧ (∀ i, X * B i ∈ Val 0) ∧ ∀ i, B i ∈ series F :=
   let ⟨_, l⟩ := (((tendsto_rk_atTop X).const_mul _).eventually_const_le l).exists
   let ⟨A, B, e, p, q, u, v, w⟩ := exists_compress_rk h l; ⟨A, B, e, p, q, u, v, fun i => Val.series (w i)⟩
 
-theorem exists_compress' {n : ℕ} (h : X ⫫ z) (l : 1 < n * ‖X‖) : ∃ A B : Fin n → Ser F, ∑ i, A i * X * B i = 1 ∧ (∀ i, A i ⫫ z) ∧ (∀ i, B i ⫫ z) ∧
-    (∀ i, A i * X ∈ Val 0) ∧ (∀ i, B i ∈ Val 0) ∧ ∀ i, A i ∈ series F :=
-  let ⟨_, l⟩ := (((tendsto_rk_atTop X).const_mul _).eventually_const_le l).exists
-  let ⟨A, B, e, p, q, u, v, w⟩ := exists_compress_rk' h l; ⟨A, B, e, p, q, u, v, fun i => Val.series (w i)⟩
-
 theorem exists_mul_rk (h : X ∉ Val a) : ∃ n : ℕ, 1 ≤ n * rk a X := by simpa using Archimedean.arch 1 (rk_pos.2 h)
-
-theorem exists_compress_integral (h : X ⫫ z) (k : X ∉ Val 1) : ∃ (n : ℕ) (A B : Fin n → Ser F), ∑ i, A i * X * B i = 1 ∧ (∀ i, A i ⫫ z) ∧ (∀ i, B i ⫫ z) ∧
-    (∀ i, A i ∈ Val 0) ∧ (∀ i, X * B i ∈ Val 0) ∧ ∀ i, B i ∈ Val 0 :=
-  (exists_mul_rk k).imp fun _ l => by simpa using exists_compress_rk h l
 
 theorem rk_mul_rk_le (h : X ⫫ Y) (a b : ℝ) : rk a X * rk b Y ≤ rk (a + b) (X * Y) := by
   obtain ⟨A, p, s⟩ := exists_smith_apart a h

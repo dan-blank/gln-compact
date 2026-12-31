@@ -167,9 +167,4 @@ theorem exists_signed_of_tendsto (pos : 0 < N) (powers : HasPowers Y) (steady : 
   simp only [scale, smul_mul_assoc, map_smul, smul_eq_mul, Complex.re_ofReal_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (pow_pos o _).le, inv_pow, Nat.add_sub_cancel]
   exact le_of_eq (by field_simp; ring)
 
-attribute [local instance] FormsAsCovers.Graph.Measure.Model.Limits.ring FormsAsCovers.Graph.Measure.Model.Limits.algebra in
-theorem exists_signed (Λ : M.Limits) (pos : 0 < N) (powers : HasPowers Y) (steady : IsSteady Y) {deg : Cls P →ₗ[ℂ] ℂ}
-    (h : ∀ {j} {u : Fin j → P → ℝ}, (∀ i, IsDivisor (u i)) → deg (∏ i, cl (u i)) = Λ.deg (∏ i, Λ.cl (u i))) : ∃ c, Signed N c deg :=
-  exists_signed_of_tendsto (M := M) pos powers steady fun n => h (fun i => (n i).1) ▸ (Λ.tendsto n).ofReal
-
 end GaussianTensorProducts

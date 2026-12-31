@@ -139,10 +139,6 @@ theorem Bears.integrableOn (h : U.Bears W) (k : ContinuousOn F {x | x ∈ U.box}
   · simp [z]
   · exact norm_mul_le_of_le le_rfl ((exists_meets (mem_times_of_pos s ..) z).elim (b t))
 
-theorem Bears.weightedDivisor_add (h : U.Bears W) (k : ContinuousOn F {x | x ∈ U.box}) (k' : ContinuousOn G {x | x ∈ U.box}) (c) :
-    U.weightedDivisor (fun x => F x + G x) W c = U.weightedDivisor F W c + U.weightedDivisor G W c := by
-  simp only [weightedDivisor_eq_integral, mul_add, add_mul, integral_add (h.integrableOn k c) (h.integrableOn k' c)]
-
 theorem Bears.weightedDivisor_sub (h : U.Bears W) (h' : U.Bears W') (k : ContinuousOn F {x | x ∈ U.box}) (a c) :
     U.weightedDivisor F (fun B => a * W B - W' B) c = a * U.weightedDivisor F W c - U.weightedDivisor F W' c := by
   simp only [weightedDivisor_eq_integral, mul_sub, mul_left_comm _ a, integral_sub ((h.integrableOn k c).const_mul a) (h'.integrableOn k c), integral_const_mul]

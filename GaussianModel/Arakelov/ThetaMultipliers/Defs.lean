@@ -192,8 +192,6 @@ def hom {T U : 𝒜.Mod Λ} (φ : T.Hom U) : (H.mod T).Hom (H.mod U) :=
     · exact (congrArg (φ _ <| · i) (H.act_eq T h m e)).trans (hom_mat ..)
     · exact (hom_mat ..).symm.trans (congrArg (φ _ <| · i) e)
 
-theorem hom_apply {T U : 𝒜.Mod Λ} (φ : T.Hom U) (m : image K ρ T a) (i) : Subtype.val (H.hom φ a m) i = φ _ (m.1 i) := rfl
-
 structure IsHereditary (c n : ℕ) : Prop where
   regular : H.graded.self.Regular H.axes {a | a - c • x.unit ∈ x.cone}
   exact (m : ℕ) (e : G) : e + n • x.unit ∈ x.cone → e + m • x.unit - c • x.unit ∈ x.cone →

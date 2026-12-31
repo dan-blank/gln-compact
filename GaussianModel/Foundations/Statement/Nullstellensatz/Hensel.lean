@@ -62,17 +62,6 @@ structure Closure (K : Lin) [Tensor K] [Complete K] extends Extension K where
 
 attribute [instance] Closure.group Closure.topology Closure.topologicalGroup Closure.compact Closure.t2
 
-def GaloisGroupOfUltraproduct : Prop := ∀ {I : Type} (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (K : I → Lin) [∀ i, Tensor (K i)] [∀ i, Complete (K i)],
-  (∀ i, Rich (K i)) → ∀ (C : ∀ i, Closure (K i)) (L Ω : Lin) [Tensor L] [Complete L] [Tensor Ω] [Complete Ω]
-    (Λ : SitedUltraproduct 𝒰 K L) [Λ.Termwise] (Λ' : SitedUltraproduct 𝒰 (fun i => (C i).Ω) Ω) [Λ'.Termwise] (D : Closure L),
-    ∃ (τ : SitedFieldEmbedding D.Ω Ω) (a : (∀ i, (C i).Γ) →* D.Γ),
-      (∀ (ι : Type) [Finite ι] (X : ∀ i, (K i).Sub ι), Families.supported K X → τ (D.j (Λ.lim X)) = Λ'.lim fun i => (C i).j (X i)) ∧
-      (∀ γ (ι : Type) [Finite ι] (Y : D.Ω.Sub ι) X, Families.supported _ X → τ Y = Λ'.lim X →
-        τ (D.ρ (a γ) Y) = Λ'.lim fun i => (C i).ρ (γ i) (X i)) ∧ DenseRange a ∧
-      ∀ (G : Type) [Group G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G], NoSmallSubgroups G →
-        (∀ φ : D.Γ →ₜ* G, ∃ ψ : ∀ i, (C i).Γ →ₜ* G, ∀ γ, Tendsto (fun i => ψ i (γ i)) 𝒰 (𝓝 (φ (a γ)))) ∧
-        ∀ ψ : ∀ i, (C i).Γ →ₜ* G, ∃ φ : D.Γ →ₜ* G, ∀ γ, Tendsto (fun i => ψ i (γ i)) 𝒰 (𝓝 (φ (a γ)))
-
 def UltraproductSeparablyClosed : Prop := ∀ {I : Type} (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (K : I → Lin) [∀ i, Tensor (K i)]
   [∀ i, Complete (K i)], (∀ i, Rich (K i)) → ∀ (L : Lin) [Tensor L] [Complete L] (Λ : SitedUltraproduct 𝒰 K L) [Λ.Termwise],
     (∀ i, SeparablyClosed (K i)) → SeparablyClosed L

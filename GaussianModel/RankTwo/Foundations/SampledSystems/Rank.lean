@@ -29,11 +29,6 @@ theorem surplus_sub_shortfall : X.surplus w x - X.shortfall w x = w X.rank - w.m
 theorem surplus_add_shortfall : X.surplus w x + X.shortfall w x = w fun z => |X.rank z - x| := by
   rw [surplus, shortfall, ← w.map_add]; exact w.congr fun z => by rw [← neg_sub _ x, posPart_neg, posPart_add_negPart]
 
-theorem surplus_mul_le (p : 0 ≤ x := by positivity) : (X * Y).surplus w (x * y) ≤ X.surplus w x * Y.size + x * Y.surplus w y := by
-  simp only [surplus, ← w.mul_const, ← w.const_mul, ← w.map_add, rank_mul]
-  refine w.mono fun z => sup_le ?_ (by have := Y.size_nonneg; positivity)
-  nlinarith [mul_le_mul (le_posPart (X.rank z - x)) (Y.rank_le_size z) (Y.rank_nonneg z) (posPart_nonneg _), le_posPart (Y.rank z - y)]
-
 theorem shortfall_mul_le (p : 0 ≤ x := by positivity) (q : 0 ≤ y := by positivity) : (X * Y).shortfall w (x * y) ≤ X.shortfall w x * y + x * Y.shortfall w y := by
   simp only [shortfall, ← w.mul_const, ← w.const_mul, ← w.map_add, rank_mul]
   refine w.mono fun z => sup_le ?_ (by positivity)
@@ -64,10 +59,6 @@ theorem RankLE.mean_le (h : X.RankLE w x) : w X.rank ≤ w.mass * x := by linari
 theorem RankGE.le_mean (h : X.RankGE w x) : w.mass * x ≤ w X.rank := by linarith [X.surplus_sub_shortfall w x, X.surplus_nonneg w x, Eq.le h]
 theorem HasRank.mean_eq (h : X.HasRank w x) : w X.rank = w.mass * x := h.le.mean_le.antisymm h.ge.le_mean
 theorem RankLE.shortfall_eq (h : X.RankLE w x) : X.shortfall w x = w.mass * x - w X.rank := by linarith [X.surplus_sub_shortfall w x, Eq.le h, Eq.ge h]
-theorem RankGE.surplus_eq (h : X.RankGE w x) : X.surplus w x = w X.rank - w.mass * x := by linarith [X.surplus_sub_shortfall w x, Eq.le h, Eq.ge h]
-theorem RankLE.hasRank (h : X.RankLE w x) (m : w.mass * x ≤ w X.rank) : X.HasRank w x := ⟨h, h.shortfall_eq.trans (by linarith [h.mean_le])⟩
-theorem RankGE.hasRank (h : X.RankGE w x) (m : w X.rank ≤ w.mass * x) : X.HasRank w x := ⟨h.surplus_eq.trans (by linarith [h.le_mean]), h⟩
-
 theorem RankLE.of_le {Y : Samp K' P} {v : Weight P} (h : X.RankLE w x) (r : ∀ z, Y.rank z ≤ X.rank z) (p : x ≤ y := by rfl) (a : v.ae ≤ w.ae := by rfl) : Y.RankLE v y :=
   rankLE_iff.2 fun ε e => ((rankLE_iff.1 h ε e).filter_mono a).mono fun z _ => by linarith [r z]
 

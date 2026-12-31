@@ -42,8 +42,6 @@ def primeIndependentActs {K : Lin} (𝒜 : Acts (widthAlong F.𝒰 F.q (fun _ =>
   act_add h k := 𝒜.act_add (F.entries_integral_snd h) (F.entries_integral_snd k)
   act_mul h k := 𝒜.act_mul (F.entries_integral_snd h) (F.entries_integral_snd k)
 
-theorem primeIndependentActs_oper {K : Lin} (𝒜 : Acts (widthAlong F.𝒰 F.q (fun _ => Q) hQ) F.Integral K) (T) : (primeIndependentActs 𝒜).oper κ κ' T = 𝒜.oper κ κ' fun i => T i.2 := rfl
-
 def old (𝒜 : Ordinary (widthAlong F.𝒰 F.q (fun _ => Q) hQ) F.Integral F.K) : Ordinary Q Adm F.K :=
   ⟨primeIndependentActs 𝒜.toActs, primeIndependentActs 𝒜.res, 𝒜.sites, 𝒜.countable, fun h => 𝒜.on_act (F.entries_integral_snd h), fun h => 𝒜.red_act (F.entries_integral_snd h)⟩
 

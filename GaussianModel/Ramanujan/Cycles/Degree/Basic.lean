@@ -46,9 +46,6 @@ theorem prod_chern_mem_below (l : List X.G) (h : t ∈ C.below ρ (j + l.length)
   | nil => exact h
   | cons g l ih => exact chern_mem_below g (ih (by rwa [add_right_comm]))
 
-theorem chern_pow_mem_below (g : X.G) {n : ℕ} (h : t ∈ C.below ρ (j + n)) : (chern g ^ n : Module.End ℂ _) t ∈ C.below ρ j := by
-  simpa using prod_chern_mem_below (t := t) (j := j) (.replicate n g) (by simpa)
-
 theorem prod_chern_sub_mem (l : List X.G) (h : t ∈ C.below ρ (j + 1 + l.length)) :
     (l.map chern).prod t - (l.map fun g => (twist g - 1 : Module.End ℂ (C.Test ρ))).prod t ∈ C.below ρ j := by
   induction l generalizing j with

@@ -7,8 +7,6 @@ variable {N L ι : Type} [CompleteLattice L] [Legs (N × Fin 8) L] {r r' r'' : N
   {k l : Fin 8} {P : Set (N × Fin 8)} {D : ℝ → L} {Y : L} {c u v w : ℝ}
 
 theorem unit_pos (A : Line L r) : 0 < A.unit := A.unit_eq 0 ▸ (A.tripod 0).unit_pos
-theorem diag_comm (A : Line L r) (h : k ≠ l) : A.diag k l = A.diag l k := (A.isGraph h).unique (A.isGraph h.symm).symm
-
 instance : Zero A.Point := ⟨fun k => (A.tripod k).x, fun k => (A.tripod k).flag_x, fun k => (A.tripod k).lies_x,
   fun k _ _ => A.unit_eq k ▸ (A.tripod k).corank_x _, fun h => (A.isGraph h).box_x⟩
 instance : One A.Point := ⟨fun k => (A.tripod k).m, fun k => (A.tripod k).flag_m, fun k => (A.tripod k).lies_m,
@@ -39,13 +37,6 @@ theorem step_ne_top (h : 0 < c) : a.step k c ≠ ⊤ := (a.uniform k).ne_top h
 
 theorem excess_step (h : 0 ≤ u) (l : u ≤ v) : excess {(r, k)} (a.step k u) (a.step k v) = .ofReal (A.unit * (v - u)) :=
   (a.flag k).excess_eq (a.corank k) h l
-
-theorem iSup_step (c : ℝ) : ⨆ ε > 0, a.step k (c + ε) = a.step k c :=
-  le_antisymm (iSup₂_le fun _ _ => (a.flag k).anti (by linarith))
-    ((a.flag k).le_of_forall_gt (a.corank k) (le_iSup₂ (f := fun ε _ => a.step k (c + ε))))
-
-theorem iInf_step (c : ℝ) : ⨅ ε > 0, a.step k (c - ε) = a.step k c :=
-  le_antisymm ((a.flag k).le_of_forall_lt (a.corank k) iInf₂_le) (le_iInf₂ fun _ _ => (a.flag k).anti (by linarith))
 
 theorem step_injective : Function.Injective fun a : A.Point => a.step k := fun a b (e : a.step k = b.step k) =>
   Point.ext <| funext fun l => by

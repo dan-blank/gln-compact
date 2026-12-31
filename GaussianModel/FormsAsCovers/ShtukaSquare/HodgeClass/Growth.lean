@@ -95,9 +95,6 @@ theorem Grows.of_line (i : Integrates μ) (l : HasRealLine H ∨ IsRational μ �
   rw [one_smul, ← measure_union (disjoint_left.2 fun x u v => b (by simpa using sub_mem u.2 v.2)) (measurableSet_box ..)]
   exact measure_mono (union_subset (fun x u => ⟨by simpa using u.1, by simpa using sub_mem (s u.2) a⟩) fun x u => ⟨u.1, s u.2⟩)
 
-theorem Grows.of_realLine (i : Integrates μ) {u : Euc (Fin n)} (z : u ≠ 0) (e : ∀ a : ℝ, μ.map (vec (a • u) 0 + ·) = μ) : Grows μ :=
-  .of_line (H := (AddMonoidHom.mk' (fun a : ℝ => vec (a • u) 0) fun a b => by simp [add_smul, ← vec_add]).range) i (.inl ⟨u, z, fun a => ⟨a, rfl⟩⟩) fun _ ⟨a, k⟩ => k ▸ e a
-
 theorem Grows.of_group (i : Integrates μ) (k : IsClosed (H : Set (Fin n → 𝔸))) (a : ∀ᵐ x ∂μ, x ∈ H) (e : ∀ u ∈ H, μ.map (u + ·) = μ) :
     Grows (μ.restrict {x | real x ≠ 0}) := .of_double (fun φ => (i φ).restrict) fun r p => by
   have := i.finite

@@ -185,11 +185,4 @@ variable (n) in
 theorem exists_period_scale (z : r ≠ 0) : ∃ C > 0, ∀ (c : Chain n) {r'} (s), r' ≠ 0 → period c r' (c.fwd.scale r s) ≤ C * period c r' s :=
   (exists_scale_le n z).imp fun _ h => ⟨h.1, fun c _ s z' => by rw [period, scale_comm c z' z]; exact h.2 ..⟩
 
-theorem period_eq (z : r ≠ 0) (s) : period c r s = |c.upto s (shrink r (standardBump n) - standardBump n) - c.anomaly r| := by
-  rw [map_sub, upto_shrink _ z, isPositiveDefiniteBump_box_one.zero, period, bumpMass, bumpMass]; ring_nf
-
-theorem tendsto_period (z : r ≠ 0) : Tendsto (period c r) atBot (𝓝 |c.anomaly r|) := by
-  rw [funext (period_eq c z)]
-  simpa only [zero_sub, abs_neg] using ((c.tendsto_upto_atBot (φ := shrink r (standardBump n) - standardBump n) (by simp [shrink_apply z])).sub_const (c.anomaly r)).abs
-
 end FormsAsCovers.Boundary.Bars

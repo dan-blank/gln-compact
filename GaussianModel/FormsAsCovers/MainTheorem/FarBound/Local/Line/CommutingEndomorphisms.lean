@@ -121,9 +121,6 @@ theorem polyMod_act_toPolys {g x} (m : x ∈ F.deg H g) (a b) : (polyMod M e).ac
   obtain ⟨s, n, rfl⟩ := exists_of m
   rw [Map.alg_of _ n]; exact (polyMod_act M e n 1 a b).trans (by rw [e.map_one]; exact Category.id_comp _)
 
-def polyIso : (toPolys σ F H).res (polyMod M e) ≅ M := Hom.isoMk' (fun _ => .refl _) fun a b _ m =>
-  (Category.comp_id _).trans (((polyMod M e).restrict_act _ _ (toPolys σ F H).alg_mem m).trans ((polyMod_act_toPolys M e m a b).trans (Category.id_comp _).symm))
-
 end
 
 variable [MulSemiringAction Sym A]

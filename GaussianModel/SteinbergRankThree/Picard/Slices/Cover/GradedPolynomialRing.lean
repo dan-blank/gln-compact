@@ -19,9 +19,6 @@ omit [Fintype κ]
 
 variable {N : Nets κ S} (X : N.Cover) {a : κ → ℕ} {k l : X.ι → ℕ} {s : S}
 
-theorem comp_injective : Function.Injective fun a : κ → ℕ => a ∘ X.π :=
-  Function.Surjective.injective_comp_right fun j => (X.exists_zero j).imp fun _ => And.left
-
 theorem y_mem (c) : X.y c ∈ N.sec (Pi.single (X.line c) 1) := by
   obtain e | ⟨j, i, rfl⟩ := X.y_cases c
   · exact e ▸ zero_mem _

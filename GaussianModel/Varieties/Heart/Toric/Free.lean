@@ -139,9 +139,6 @@ def fromFree (v : ι → M.V) (h : ∀ i, v i ∈ M.P.deg (-a)) : free R r ι a 
 
 theorem fromFree_const (v : ι → M.V) (h) (c : ι → R) : lin (fromFree (a := a) v h) (c · ⊗ₜ 1) = ∑ i, c i • v i := by simp [fromFree]
 
-theorem const_mem (c : ι → R) : (c · ⊗ₜ 1) ∈ (free R r ι a).P.deg (-a) := fun _ _ =>
-  tmul_mem_baseChange_of_mem _ (by simpa using MvPolynomial.isWeightedHomogeneous_one ..)
-
 theorem single_mem [DecidableEq ι] (i : ι) (e : b + a = 0 := by omega) : Pi.single i 1 ∈ (free R r ι a).P.deg b := fun j _ => by
   change _ ∈ (freeRankOneAxial R r).deg (b + a)
   rw [e, Pi.single_apply]; split; exacts [(toric R r).one_mem, zero_mem _]

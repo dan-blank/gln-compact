@@ -148,14 +148,6 @@ theorem eventually_raise (d m : ℕ) : ∀ᶠ C : ℕ in atTop, ∀ {P K : Type}
     exact (defect_raise_degree_le (s := am.axes.cen) am.axes.mem le l s).trans (add_le_add (f am.axes rfl) le_rfl)
   grw [← show ((N * (1 + 2 ^ (d + 1)) : ℕ) : ℝ) ≤ C from mod_cast big]; push_cast; linarith
 
-theorem ex_span_le (deg : ∀ i, (s i).1 ∈ Y.all.deg H e) (U : GradedSubmodules M) (a) :
-    ex ⊤ (U.1 (a + k • e) ⊔ ⨆ i, (M.act (a + (k - 1) • e) _ (s i)).hom.range) ≤ submoduleKoszulLength s e (whole U) a := by
-  have := top_le deg (whole U) a ((⨆ i, (M.act (a + (k - 1) • e) _ (s i)).hom.range).map (U.1 _).mkQ)
-  rw [sum_eq_zero fun i _ => ?_, add_zero] at this
-  · rwa [← comap_map_mkQ, ← ex_map, Submodule.map_top, range_mkQ]
-  refine (congrArg ENNReal.toReal (Rk.eq_zero ((mkQ_surjective _).forall.2 fun v _ => ?_))).trans ENNReal.toReal_zero
-  exact ⟨_, mem_iSup_of_mem i ⟨v, rfl⟩, rfl⟩
-
 def IsKnown (U : GradedSubmodules M) (z w a : Deg H) (δ : ℝ) : Prop := Onto U (4 • w) a δ ∧ ∃ x, Splits U z w x δ ∧ a ∈ around z w x
 
 structure HasSmallDefect (U : GradedSubmodules M) (z w a : Deg H) (δ : ℝ) : Prop where
@@ -171,10 +163,6 @@ theorem HasSmallDefect.known (c : HasSmallDefect U z w a δ) : IsKnown U z w a �
 theorem HasSmallDefect.compl (c : HasSmallDefect U z w a δ) : row (𝐉 ⊔ 𝐍) a ≤ δ + δ ∧ ex ((𝐉 ⊓ 𝐍).1 a) (U.1 a) ≤ δ + δ := let ⟨o, _, s, m⟩ := c.known; s.compl m o c.2
 
 theorem HasSmallDefect.nonneg (c : HasSmallDefect U z w a δ) : 0 ≤ δ := by linarith [c.compl.1, ex_nonneg ⊤ ((𝐉 ⊔ 𝐍).1 a)]
-
-theorem Splits.loss_le (h : Splits U z w x δ) (m : a ∈ around z w x) (n : b ∈ around z w x) (l : a ≤ b) (p : Onto U (4 • w) a δ) (q : Onto U (4 • w) b δ) :
-    loss 𝐉 a b ≤ 4 * δ := by
-  rw [loss]; linarith [h.through m p, h.through n q, bar_mono 𝐉 m.1 l n.2]
 
 theorem IsFlat.parts (f : IsFlat (whole U) p a δ) (c : ∀ n ≤ d + 1, HasSmallDefect U z w (a + n • p) δ) :
     IsFlat (whole 𝐉) p a ((1 + 2 ^ (d + 3)) * δ) ∧ IsFlat (whole 𝐍) p a ((1 + 2 ^ (d + 3)) * δ) := by
@@ -197,19 +185,6 @@ theorem eventually_round (d : ℕ) : ∀ᶠ C : ℕ in atTop, ∀ {P K : Type} [
     simp only [add_smul, ← add_assoc, natCast_zsmul] at l u f
     exact ⟨_, u, (f.parts fun n k => (l n k).2.2.1).1.mono (by linarith), fun n k => by rw [miss_whole]; linarith [(l n k).2.2.2]⟩
   grw [← show ((N * (4 + 2 ^ (d + 3)) : ℕ) : ℝ) ≤ C from mod_cast big]; push_cast; linarith
-
-theorem HasSmallDefect.into_outer (c : HasSmallDefect U z w a δ) : Into 𝐍 w a (3 * δ) := by
-  obtain ⟨-, i, x, ⟨p, q, l, -⟩, m, n⟩ := c
-  have b (a) : row 𝐍 a = row U a - bar U (a - (3 • z + 2 • w)) a := by rw [row, row, bar, outer_apply, ex_of_le le_top, ex_of_le le_top, ex_eq' _ (U.1 a)]; ring
-  have c : row 𝐍 (a + w) - bar 𝐍 a (a + w) ≤ row U (a + w) - bar U a (a + w) := by
-    rw [row, row, bar, bar, ex_of_le le_top, ex_of_le le_top, ex_eq' _ (U.1 _), ex_eq' _ ((𝐍).1 _)]
-    linarith [dim_submodule_mono (sup_le_sup_left (le_outer U (e := 3 • z + 2 • w) (a + w)) (equation M a (a + w)).range)]
-  have := bar_mono U (a := a) (c := a + w) (e := a + 4 • w) le_rfl (by places [q]) (by places [q])
-  have := bar_mono U (a := a + w - (3 • z + 2 • w)) (c := a) (e := a + w) le_rfl (by places [p, q]) (by places [q])
-  have := i.le (a := a + w - (3 • z + 2 • w)) (c := a + 2 • w) (by places [p, q]) (by places [q]) (by places [q])
-  have := bar_mono U (a := a + w - (3 • z + 2 • w)) (b := x - 2 • z - w) (c := x - z + w) (e := a + 2 • w) (by places [n]) (by places [p, q]) (by places [m])
-  have := bar_mono U (a := x - 4 • z - 3 • w) (b := a - (3 • z + 2 • w)) (c := a) (e := x + 4 • z + 3 • w) (by places [m]) (by places [p, q]) (by places [n, p, q])
-  unfold Into at *; linarith [b a, b (a + w)]
 
 theorem Onto.mono (o : Onto U w a δ) (l : U ≤ A) : Onto A w a δ := by
   unfold Onto row bar at *

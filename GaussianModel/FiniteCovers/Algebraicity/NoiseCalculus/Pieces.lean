@@ -82,12 +82,6 @@ theorem piece_eq_box (h : M.down < u) : T.piece M t ξ u = T.gen.box M.width t :
   nlinarith [T.height_eq M t ξ u, T.height_nonneg M t ξ u, T.le_h0 M (ξ := ξ) u le_rfl (.box _ t)]
 
 variable {u} in
-theorem piece_eq_bot (h : u < -M.up) : T.piece M t ξ u = ⊥ := .symm <| T.eq_of_dim_le bot_le <| by
-  have := T.gain_le_add M ξ (T.piece M t ξ u) ⊥
-  simp only [T.gain_bot, Rank.gap_bot, Rank.bot_gap, Rank.dim_bot] at this ⊢
-  nlinarith [T.height_eq M t ξ u, T.height_nonneg M t ξ u, T.h0_nonneg M t u]
-
-variable {u} in
 theorem h0_eq_gain (h : M.down < u) : T.h0 M t u = T.gain M ξ (T.gen.box M.width t) + u * T.rk.dim (T.gen.box M.width t) := by
   have := T.height_nonneg M t ξ u
   rw [height_eq, T.piece_eq_box M t ξ h] at this

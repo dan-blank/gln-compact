@@ -24,9 +24,6 @@ variable {A small} {φ : Exponent (Graph.base G.n)}
 
 theorem mem_smalls : φ ∈ smalls A small ↔ C.exponent φ ∈ reached A ∧ C.exponent φ ∈ small.V := .rfl
 
-theorem root_mem_smalls (m : φ ∈ smalls A small) (k : ℕ) : (k : ℝ)⁻¹ • φ ∈ smalls A small :=
-  show _ ∈ reached A ⊓ small.V from (map_inv_natCast_smul C.exponent ℝ ℚ k φ).symm ▸ Submodule.smul_mem _ _ m
-
 variable (A small) in
 abbrev linearExponents : Submodule ℚ (reached A) := small.V.comap (reached A).subtype
 
@@ -42,8 +39,6 @@ variable (R : Seeded C.o ι C.𝓖 X' X turn c) {t : ℚ} (p : 0 < t) {H : (Summ
 
 abbrev frame : R.Φ₀.degrees.Frame fun v w => sectionsOfDegree X H (centred n g w - centred n g v) :=
   (R.flow p).frame (rayFrame (D := D) (localFrame b.frame R.Φ₀.le_degrees)) Subquotient₃.Flow.centred_smul fun c => ⟨c, 1, fun x m => (one_mul x).symm ▸ m⟩
-
-theorem isLinear : IsLinear R.B₀.toFibration (R.frame p b).act := .flow p ((R.seed.isTrue _ (R.along.carries R.seed₀) b).isLinear _) _ _
 
 variable (A small) in
 structure Stands where
@@ -70,21 +65,9 @@ theorem isHard : RamanujanBound.IsHard (lin (Wild.Base.ConstantUltraPower S.upon
 
 variable (π : Pencils S.upon.base)
 
-theorem exists_ray (cv : IsConvex g.1) (pos : 0 ≤ g.1) (high : ∀ i, ∃ A, IsConvex A ∧ 0 ≤ A ∧ D i + O = A + (d + 1) • (t : ℝ) • g.1) :
-    ∃ ρ : Ray n (centred n g) g (S.upon.frame π (R.frame p b)), ∀ j : ℤ, |j| ≤ n → (ρ.row j).1 = j + n :=
-  let ⟨ρ, h⟩ := Subquotient₃.Flow.exists_true_ray (ℓ := R.along.baseLink) R.isRegular b R.Φ₀.le_degrees (R.flow p) (Λ' := R.Φ₀.degrees)
-    (fun c => ⟨c, 1, fun x m => (one_mul x).symm ▸ m⟩) cv pos high
-  ⟨S.upon.ray π ρ, h⟩
-
 variable [NeZero d] [DecidableEq ι]
 
-abbrev scalars : Scalars R.along.toProduct (reached A) (S.upon.frame π (R.frame p b)).act := have := nonempty_places X; S.upon.scalars π (R.isLinear p b) _
-
-theorem ord_eq (m : C.exponent φ ∈ reached A) : (S.scalars p b π).ord ⟨_, m⟩ = fun q => (c q).val φ := funext fun q => S.chain q ▸ congrFun (pull_exponent m) _
-
 example : Countable (reached A) := inferInstance
-
-theorem ord_ofSmall (φ : smalls A small) : (S.scalars p b π).ord (ofSmall φ).1 = Wild.orders c φ.1 := S.ord_eq p b π φ.2.1
 
 end Stands
 

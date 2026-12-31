@@ -40,10 +40,6 @@ theorem on_numPow (c δ) : On ∅ (numPow W c δ).1.graph := (hasLogs_powSeq (Ra
 
 theorem bounded_numPow_graph (c δ) : Bdl (numPow W c δ).1.graph := (hasSize_zero.1 (hasLogs_powSeq (Rat.castHom _) c δ).hasSize).1
 
-theorem numPow_mul (h : c ≠ 0) (k : d ≠ 0) (δ) : numPow W (c * d) δ = numPow W c δ * numPow W d δ := by
-  rw [numPow, numPow, numPow, ← (hasLogs_powSeq (Rat.castHom _) c δ).number_mul (hasLogs_powSeq _ d δ)]
-  exact congrArg (number W) (by ext; simp [powSeq, h, k, mul_zpow])
-
 theorem numPow_add (c δ ε) : numPow W c (δ + ε) = numPow W c δ * numPow W c ε :=
   have h := hasLogs_powSeq (τ := τ) (Rat.castHom _) c
   ((h _).number_congr ((h δ).mul (h ε)) ((rounding_add δ ε).mono fun i e => by unfold powSeq; split <;> simp [zpow_add₀, *])).trans ((h δ).number_mul (h ε))

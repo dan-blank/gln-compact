@@ -73,20 +73,6 @@ def FiniteDegrees : Prop := ∀ s, (∃ b, F.grids.RowBound ((F.sample R f).plai
 variable {F R f} (h : F.FiniteDegrees R f)
 include h
 
-theorem FiniteDegrees.block [Finite α] (p : α → Equiv.Perm Site) (m : α → Member) (C) (o : 0 < θ) :
-    F.IsPlanar fun z => excMod θ C (blockOf (F.value Y.toRules z) p m) := by
-  have := Fintype.ofFinite α
-  have i (m) : HasLim (F.value Y.toRules · m) := .of_on Y.countable fun _ => F.on_member ..
-  have fin {G : Component.Grids F.K F.w} (h : ∀ s, ∃ b, G.RowBound ((F.sample R f).plain s) b) :
-      FiniteDeg G (fun z => blockOf (F.value Y.toRules z) p m) (ball 0) := FiniteDeg.sigma (A := fun a z => perm (p a) (F.value Y.toRules z (m a))) fun a => by
-    obtain ⟨b, h⟩ := h {m a}
-    refine finiteDeg_of_rowBound (b := b) ?_
-    convert h
-    simp only [Sample.plain, Multiset.map_singleton, Multiset.prod_singleton]
-    exact (sample_eq_iff.2 ⟨p a, by simp, by simp⟩).symm
-  have : HasLim fun z => blockOf (F.value Y.toRules z) p m := by unfold blockOf; infer_instance
-  exact F.isPlanar_excMod Y.toRules m (fun z z' => by simp [blockOf, dist_sigma]) (fin fun s => (h s).1) (fin fun s => (h s).2) C o
-
 theorem FiniteDegrees.share (s) (J : Samp F.K.Res F.Pt) (i : J.IsSub (((F.sample R f).plain s).map red)) : F.IsPlanar fun z => 2 ^ s.card * J.rank z := by
   obtain ⟨k, u, v⟩ : ∃ (k : _) (u : Fin k → Member), univ.val.map u = s := ⟨_, s.toList.get, by rw [Fin.univ_val_map, List.ofFn_get, s.coe_toList]⟩
   have e : (sampledSystem₂ ⊤ fun z => Stable.prodKer S u (F.value Y.toRules z)) = (F.sample R f).plain s := by

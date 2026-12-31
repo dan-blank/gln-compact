@@ -48,36 +48,5 @@ theorem scalarlike (𝓖 : Setting L n) (ψ) : IsBoundedSelfAgreeing (listed (he
   have a := (𝓖.agrees m ψ).mono_left Nat.hyperfilter_le_atTop
   exact s.agree_of_gap a a
 
-variable (L n) in
-theorem ae_single : ∀ᶠ s in atTop, ∀ (𝓖 : Setting L n) (S : ModeratePlaces (listed (heights 𝓖.sights)) (hyperfilter ℕ)) (t : Set (Exponent n)), t.Countable →
-    ∀ᵐ x ∂S.μ, ∃ c : Chain n, c.IsFixed ∧ Limit.Build.HasOrder s c ∧ ((∃ m, ∀ h ∈ 𝓖.sights, h.UsesOnly m) → c.IsPlanar) ∧
-      ∀ σ ∈ t, (S.place x).Finite (ultralimitAuto _ fun i => (𝓖.u σ i).rep) ∧
-        QuaternionForms.Within (c.val σ) (c.val σ) ((S.place x).val (ultralimitAuto _ fun i => (𝓖.u σ i).rep)) := by
-  obtain ⟨j, size⟩ : ∃ j, ∀ s : FarHeightComposite L n, ∃ C, ∀ φ, (s.ρ φ).Size (C * φ.gauge j) 0 := by
-    obtain ⟨j, D, q, k⟩ := Test.cheb_le_gauge n
-    refine ⟨n + 1 + j, fun s => ?_⟩
-    obtain ⟨C, p, h⟩ := s.ρ.bound
-    refine ⟨C * D, fun φ => (h φ).mono ?_ le_rfl⟩
-    grw [Test.chebNorm, k, ← φ.le_gauge (le_refl (n + 1 + j)) le_add_self, Test.gauge]; exact le_of_eq (by ring)
-  filter_upwards [Export.exists_majorant n j] with s h 𝓖 S t count
-  obtain ⟨φ, sum, under⟩ := h 1 le_rfl
-  replace size : ∀ s ∈ heights 𝓖.sights, ∀ᶠ B : ℝ in atTop, ∀ ψ, s.matrixSizes.Within (hyperfilter ℕ) (𝓖.u ψ) (B * ψ.gauge j) := forall_heights.2 fun s m => by
-    obtain ⟨C, w⟩ := size s
-    exact (eventually_ge_atTop C).mono fun B l ψ ε e => Nat.hyperfilter_le_atTop <|
-      (𝓖.tracks ψ).within m (fun _ => (w _).mono (mul_le_mul_of_nonneg_right l (Test.gauge_nonneg ..)) le_rfl) ε e
-  obtain ⟨B, w⟩ := ((eventually_all_finset _).2 size).exists
-  obtain ⟨C, -, le⟩ := S.lintegral_order
-  have fin : ∀ᵐ x ∂S.μ, ∑' i, ‖S.order (𝓖.u (φ i)) x‖ₑ < ⊤ := ae_lt_top (by fun_prop) <| by
-    rw [lintegral_tsum fun _ => by fun_prop]
-    exact ne_top_of_le_ne_top ((sum.mul_left B).mul_left C).tsum_ofReal_ne_top (ENNReal.tsum_le_tsum fun i => le _ _ (𝓖.scalarlike _) fun b => w _ (listed_mem b) _)
-  have chains {t : Set (Exponent n)} (count : t.Countable) :
-      ∀ᵐ x ∂S.μ, ∃ c : Chain n, c.IsFixed ∧ ((∃ m, ∀ h ∈ 𝓖.sights, h.UsesOnly m) → c.IsPlanar) ∧ ∀ σ ∈ t, c.val σ = S.order (𝓖.u σ) x := by
-    by_cases h : ∃ m, ∀ h ∈ 𝓖.sights, h.UsesOnly m
-    · exact (Value.hasPlanar 𝓖 h.choose_spec S t count).mono fun _ ⟨c, f, p, e⟩ => ⟨c, f, fun _ => p, e⟩
-    · exact (Value.hasChains 𝓖 S t count).mono fun _ ⟨c, f, e⟩ => ⟨c, f, (absurd · h), e⟩
-  filter_upwards [fin, chains (count.union (Set.countable_range φ)), (ae_ball_iff count).2 fun σ _ =>
-    (S.ae_finite (IsBoundedSelfAgreeing.bounded (a := fun i => (𝓖.u σ i).rep) (by simpa using 𝓖.scalarlike σ))).and (S.ae_within_rep (𝓖.scalarlike σ))] with x fin ⟨c, f, p, e⟩ w
-  exact ⟨c, f, (under (Summable.hasSum ((tsum_enorm_ne_top_iff_summable_norm.1 fin.ne).congr fun i => by rw [e _ (.inr ⟨i, rfl⟩)]; rfl))).1, p,
-    fun σ m => e σ (.inl m) ▸ w σ m⟩
 end Setting
 end Grand

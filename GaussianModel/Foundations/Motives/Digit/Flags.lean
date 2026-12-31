@@ -26,8 +26,4 @@ def cut (φ : (Fin n → Bool) × Fin u ↪ I) (x : (I → Fin ℓ) → UnitAddC
 
 end Digit
 
-variable {R} in
-def Lead.IsPrinted (M : Lead R) : Prop := ∀ x (S : Finset I), IsVariable x → DependsOn x S → ∀ ε > 0, ∀ᶠ a : ℕ × ℕ in atTop,
-  ∀ φ : (Fin a.1 → Bool) × Fin a.2 ↪ I, Disjoint S (Digit.held φ) → d2 (Digit.cut R φ x) (M.c x) ≤ ε
-
 end GaussianFoundations.Motives

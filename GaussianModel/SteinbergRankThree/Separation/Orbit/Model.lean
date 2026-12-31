@@ -19,7 +19,4 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type} [MulAction 
 
 theorem ComesFrom.ideals (c : 𝓜.ComesFrom N) (h : S.Ideals) : 𝓜.S.Ideals := h.full.of_hom c.hom 𝓜.frames_eq.ge
 
-theorem ComesFrom.modelHasUniformTests_of_comesFrom (c : 𝓜.ComesFrom N) (h : Frame.HasUniformTests S.frames (Set.range G.toGt) (Set.range N.cm)) : 𝓜.ModelHasUniformTests :=
-  (h.full.of_hom c.hom 𝓜.rational fun y T m ψ => by rw [c.hom_emb (𝓜.rational y T m ψ), c.emb_K (𝓜.v.subset m), c.pt_cm]).anti 𝓜.frames_eq.ge le_rfl
-
 end SteinbergRankThree.Model

@@ -154,29 +154,6 @@ theorem tendsTo_sorted (h : ∀ m, Separate (fun i => move (g i) I) m) (l : shea
     (tendsto_lenMod_level h l (by simpa using tendsto_margin.const_add t))
     (by simpa using (z.mul_const (height I)).const_add (∫ v, quantile I t v)) fun m => height_level_le h m _ l h1
 
-theorem tendsTo_level (h : ∀ m, Separate (fun i => move (g i) I) m) (l : sheafCorank I < t) (h1 : t ≤ 1) {u : ℕ → ℝ} (e : Tendsto u atTop (𝓝 t))
-    (c : ContinuousWithinAt (fun s => ∫ v, quantile I s v) (Iio t) t) : TendsTo (fun m => level I g m ⌊u m * m⌋₊) (quantile I t) := by
-  have z {s} (a : sheafCorank I < s) (b : s < t) := tendsto_mul_binTail ((sheafCorank_nonneg I).trans a.le) (b.le.trans h1)
-    (((tendsto_margin.const_add s).eventually_lt e (by simpa)).mono fun _ => le_of_lt)
-  obtain ⟨s, a, b⟩ := exists_between l
-  have x := squeeze_zero (by simp) (fun m => cork_level_le_mul_binTail h m _ a (b.le.trans h1)) (z a b)
-  have y := tendsto_lenMod_level h l e
-  refine ⟨integrable_quantile l, .of_forall (by simp), x, y, tendsto_order.2 ⟨fun r p => ?_, fun r p => ?_⟩⟩
-  · filter_upwards [(((x.const_sub 1).mul_const (∫ v, quantile I t v)).sub y).eventually_const_lt (u := r) (by simpa)] with m q
-    rw [sheafCorank_unit] at q; linarith [add_le_height (integrable_quantile l) (level I g m ⌊u m * m⌋₊), hiddenDegree_nonneg (level I g m ⌊u m * m⌋₊)]
-  obtain ⟨s, p, a, b⟩ := ((c.eventually_lt_const p).and (Ioo_mem_nhdsLT l)).exists
-  exact ((((z a b).mul_const (height I)).const_add (∫ v, quantile I s v)).eventually_lt_const (by simpa)).mono
-    fun m => (height_level_le h m _ a (b.le.trans h1)).trans_lt
-
-theorem countable_not_tendsTo (h : ∀ m, Separate (fun i => move (g i) I) m) :
-    {t ∈ Ioo (sheafCorank I) 1 | ¬TendsTo (fun m => sorted (fun i => move (g i) I) m ⌈(1 - t) * m⌉₊) (quantile I t)}.Countable := by
-  have a : AntitoneOn (fun s => ∫ v, quantile I s v) (Ioi (sheafCorank I)) := fun s a t b l =>
-    integral_mono_ae (integrable_quantile b) (integrable_quantile a) ((ae_antitoneOn_quantile I).mono fun v h => h a b l)
-  apply a.countable_not_continuousWithinAt.mono
-  refine fun t ⟨m, n⟩ => ⟨m.1, fun c => n ?_⟩
-  simp only [ceil_eq ((sheafCorank_nonneg I).trans m.1.le)]
-  exact tendsTo_level h m.1 m.2.le tendsto_const_nhds (c.continuousAt (Ioi_mem_nhds m.1)).continuousWithinAt
-
 theorem regularLaws {α : Type} (C : Constants L) (A : α → L.Sub Unit) : C.RegularLaws A where
   zero := ⟨_, by simp, top_zero⟩
   add := fun ⟨I, r, h⟩ ⟨I', r', h'⟩ => by

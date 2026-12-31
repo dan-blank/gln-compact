@@ -30,15 +30,4 @@ theorem CellChoice.exists_shared [∀ (c : B.Cell tripleUltrafilter) m, Algebra 
   obtain ⟨E, laws, k⟩ := Classical.epsilon_spec (p := q O.𝕋) ⟨μ.τ, μ.E, ⟨μ.rank, μ.small, μ.close⟩, k⟩
   exact ⟨⟨_, laws.rank, E, laws.small, laws.close⟩, rfl, k⟩
 
-theorem Strong.Shuts.onto {K : Type} [OpField K] {Θ : Strong.Ray 𝕐 H N} {W : RamanujanBound.GrMod (𝕐.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)} {Z : Generic.Part W} (k : Strong.Shuts Θ.pole Z)
-    (inv : Θ.pole.Inverts W) {b g : Deg H} (pos : 0 ≤ g.1) (le : g.1 ≤ Θ.z.1) (cv : Cvx (b - g).1) : Z.row b ≤ (Z.row _).map (W.act (b - g) b (𝕐.all.of g 1)).hom := by
-  have val := value_of (g := g) (𝕐.all.one pos)
-  obtain ⟨t, mem, e⟩ := Θ.pole.exists_inv 1
-  rw [pow_one] at e; rw [one_smul] at mem
-  let y : RamanujanBound.Axes.Form (𝕐.all.deg H) := ⟨g, 𝕐.all.of g 1, of_mem .., fun x => (Subring.mem_center_iff.1 (𝕐.all.cen g 1).2 x).symm⟩
-  have unit : Θ.pole.Divides y := ⟨val ▸ one_mem _, t * Θ.y, (congrArg (t * Θ.y ∈ Θ.pole.away.sec ·.1) (show -Θ.Φ + (Θ.Φ - g) = -g by abel)).mp
-    (Θ.pole.away.mul mem (Θ.pole.le (𝕐.sec_le (sub_le_sub_left le _) Θ.mem.2))), by rwa [val, one_mul]⟩
-  have := inv.steady_lift (κ := ⟨∅, ∅, {y}⟩) (fun _ e => e ▸ unit) Z k (y := y) rfl (a := b - g) cv
-  rw [show b - g + y.g = b from sub_add_cancel ..] at this; exact this.ge
-
 end FormsAsCovers.Summit.Prime

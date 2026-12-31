@@ -97,10 +97,6 @@ theorem d2_le_of_rare_carry (h : IsVariable N x) (h' : IsVariable N x') (rare : 
   grw [d2_triangle _ ((√N)⁻¹ • R.flag fun ω => lead (ℓ ^ N) (x' ω)), c.d2_le_of_lead h (R.d2_lead_le h h' rare), d2_comm, c.near h', s]
   apply le_of_eq; field_simp; ring
 
-theorem d2_le_of_carry (h : IsVariable N x) (h' : IsVariable N x') (e : ∀ ω, dist (x ω) (x' ω) ≤ ℓ ^ a / ℓ ^ N) :
-    d2 (c.flag N x) (c.flag N x') ≤ 2 * (c.C + √(a + 3)) / √N := by
-  simpa using c.d2_le_of_rare_carry (ε := 0) (a := a) h h' (by simp [(e _).not_gt])
-
 theorem d2_le_of_rare (h : IsVariable N x) (h' : IsVariable N x') {E : Set (State ℓ)} (rare : unif.real E ≤ ε)
     (e : ∀ ω ∉ E, dist (x ω) (x' ω) ≤ ((ℓ : ℝ) ^ N)⁻¹) : d2 (c.flag N x) (c.flag N x') ≤ 2 * √ε + (2 * c.C + 4) / √N := by
   grw [c.d2_le_of_rare_carry (a := 0) h h' (le_trans (measureReal_mono fun ω => by simpa using mt (e ω)) rare),

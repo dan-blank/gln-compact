@@ -13,9 +13,6 @@ open Fintype (card)
 variable {F R κ α ν : Type} [OpField F] [Algebra Qbar F] [OpField R] [Algebra Qbar R] [Fintype κ] [Fintype α] [Fintype ν] [DecidableEq κ] [DecidableEq α] {S T : Blocks} {γ : Germs F R}
 
 variable (γ) in
-theorem dim_all (W : Problem S F α) (a) : γ.all.dim (W.map γ.emb) a = γ.dim W a := γ.toAll.dim_map ..
-
-variable (γ) in
 theorem defect_all (W : Problem S F α) (a) : γ.all.defect (W.map γ.emb) a = γ.defect W a := γ.toAll.defect_map ..
 
 theorem tendsto_twist {P : ℕ → Problem T R α} {W : Problem T F α} (fin : ∀ i, (P i).Finite)

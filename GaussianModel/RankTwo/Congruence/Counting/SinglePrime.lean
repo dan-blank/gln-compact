@@ -21,12 +21,6 @@ theorem Count.hullAt_le_sum (w : Weight P) (cell : P → ι) (M : K.Mod Unit) (A
   gcongr _ + _ * ?_
   exact sum_le_sum fun i m => Weight.lenShare_le_lenShare _ _ (inf_le_of_right_le (inf_le m)) (by within_all [(j i).le])
 
-theorem Count.exists_flat {x : ℝ} (b : M ≲ ball 0) (l : 0 ≤ κ) (h : ∀ᶠ θ in atTop, x ≤ w.hullAt θ κ M A + η) : ∃ J ≤ M, M ≲ J ∧
-    (∀ θ > 0, x ≤ w.hullAt θ κ J A + η) ∧ ∀ S : Set Site, S.Countable → Lies S M → (∀ z, On S (A z)) → Lies S J := by
-  obtain ⟨θ, p, h⟩ := ((eventually_gt_atTop 0).and h).exists
-  obtain ⟨J, a, b, f, o⟩ := w.exists_flat θ κ M A
-  exact ⟨J, a, ⟨θ, b⟩, fun s q => by linarith [f s q], o⟩
-
 namespace Counts
 variable (c : Counts w cell Λ B r κ M A δ η) (r0 : 0 < r) (κ0 : 0 < κ)
 include c r0 κ0

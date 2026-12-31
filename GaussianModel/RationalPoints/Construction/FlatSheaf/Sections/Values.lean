@@ -23,7 +23,6 @@ namespace Has
 variable (h : σ.Has A) (n : ℕ)
 include h
 
-protected theorem value_has_scalarMap (f : Matrix κ ι k) : σ.Has (A.scalarMap₂ f ⊔ σ.P.bot) := ⟨h.1.piece_has_scalarMap f, Class.sup _ (Class.kmap _ h.2) σ.has_bot.2⟩
 protected theorem value_has_scalarComap (f : Matrix ι κ k) : σ.Has (A.scalarComap f ⊓ σ.P.top) := ⟨h.1.piece_has_scalarComap f, Class.inf _ (Class.kcomap _ h.2) σ.has_top.2⟩
 
 theorem val_eq : σ.val n A = (σ.tr n σ.P.lo ⊔ σ.residue n).pow ι ⊓ σ.tr n A := by
@@ -104,9 +103,6 @@ theorem values_sup (r : σ.Room s) : (σ.values s fun k => X k ⊔ Y k) = σ.val
 theorem excess_values_eq_unit_mul_sum (r : σ.Room s) : exc (σ.values s X) (σ.values s Y) = σ.unit * ∑ k ∈ s, exc (X k) (Y k) := by
   rw [excess_eq_rank_sub_rank_inf₂, ← values_inf h h', rk_values h r, rk_values (fun k => (h k).inf (h' k)) r]
   simp only [σ.P.excess_eq_piece_rk_sub, Finset.sum_sub_distrib]; ring
-theorem dist_values (r : σ.Room s) : dist (σ.values s X) (σ.values s Y) = σ.unit * ∑ k ∈ s, dist (X k) (Y k) := by
-  simp only [dist_eq_excess_add_excess, excess_values_eq_unit_mul_sum h h' r, excess_values_eq_unit_mul_sum h' h r, Finset.sum_add_distrib, mul_add]
-
 theorem values_inf_part (l : t ⊆ s) : σ.values s X ⊓ σ.values t Y = σ.values s fun k => if k ∈ t then X k ⊓ Y k else X k := by
   rw [values_eq h, values_eq h', values_eq fun k => by split; exacts [(h k).inf (h' k), h k]]
   ext x
@@ -127,17 +123,6 @@ theorem values_sup_part (r : σ.Room s) (l : t ⊆ s) : σ.values s X ⊔ σ.val
   simp only [Finset.sum_sub_distrib] at b
   linear_combination rk_values u (r.mono l) + σ.unit * b - a
 
-omit h' in
-theorem values_scalarMap_sup_bot (r : σ.Room s) (f : Matrix κ ι k) : (σ.values s fun k => (X k).scalarMap₂ f ⊔ σ.P.bot) = (σ.values s X).scalarMap₂ f ⊔ σ.Φ s σ.P.bot := by
-  have u n := (h n).value_has_scalarMap f
-  have e {A B C : L.Sub ι} (l : A ≤ C) : exc A (B ⊓ C) = exc A B := by rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]; congr 2; order
-  refine (eq_of_le_of_rk_le (sup_le (scalarMap_le_iff_le_scalarComap.2 ?_) (values_mono (fun _ => σ.has_bot) u fun _ _ => le_sup_right)) (le_of_eq ?_)).symm
-  · exact (values_mono h (fun n => (u n).value_has_scalarComap f) fun n _ => le_inf (scalarMap_le_iff_le_scalarComap.1 le_sup_left) (h n).le_top).trans ((values_kcomap u f).trans_le inf_le_left)
-  have a := excess_values_eq_unit_mul_sum h (fun _ => σ.has_bot.value_has_scalarComap f) r
-  rw [values_kcomap (fun _ => σ.has_bot) f, e (values_mono h (fun _ => σ.has_top) fun n _ => (h n).le_top)] at a
-  simp only [e (h _).le_top, ← excess_scalarMap_eq_excess_scalarComap] at a
-  rw [rk_values u r]; exact (eq_add_of_sub_eq' a).symm
-
 variable {v : U} (q : ∀ k, σ.P.vars.IsFiniteDegreeSubquotient (σ.P.probe v) (X k) (Y k)) (r : σ.Room s) (φ : c.spectrum.N)
 include q r
 
@@ -156,8 +141,5 @@ theorem deg_values : σ.vars.deg (Function.update (σ.P.probe v) σ.F φ) (σ.va
 
 theorem h1_values (a) : σ.vars.h1 (Function.update (σ.P.probe v) σ.F φ) (σ.values s X) (σ.values s Y) a =
     σ.unit * ∑ k ∈ s, σ.P.vars.h1 (σ.P.probe v) (X k) (Y k) a := (splits_values h h' q r φ).h1_eq a
-
-theorem slopes_values : σ.vars.slopes (Function.update (σ.P.probe v) σ.F φ) (σ.values s X) (σ.values s Y) =
-    ENNReal.ofReal σ.unit • ∑ k ∈ s, σ.P.vars.slopes (σ.P.probe v) (X k) (Y k) := (splits_values h h' q r φ).slopes_eq
 
 end GaussianFoundations.Points.Construction.Flat.Spot

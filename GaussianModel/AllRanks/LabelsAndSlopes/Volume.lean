@@ -12,18 +12,9 @@ abbrev Square (n : ℕ) := Fin n → Fin n → ℝ
 
 variable {n M : ℕ} [NeZero M] {P 𝕜 ι : Type} [RCLike 𝕜] {N : Window} (U : Chart n N) {y : Square n}
 
-theorem continuous_sharp : Continuous fun y : Square n => Coord.mk (of y) 0 0 :=
-  (Chart.sharpLinear ∘ₗ (ofLinearEquiv ℝ).toLinearMap).continuous_of_finiteDimensional
-
 def lattices : Set (Square n) := {y | .mk (of y) 0 0 ∈ U.box}
 
-theorem isCompact_lattices : IsCompact (lattices U) :=
-  (U.box.isCompact.image (f := fun x => of.symm x.g) Coord.continuous_g).of_isClosed_subset (U.box.isCompact.isClosed.preimage continuous_sharp)
-    fun y h => ⟨_, h, by simp⟩
-
 variable {U}
-
-theorem mem_lattices (h : U.box.ω (.mk (of y) 0 0) ≠ 0) : y ∈ lattices U := Box.mem_of_ne _ (valid_mk _) h
 
 variable [HasField n] [Setting n P]
 

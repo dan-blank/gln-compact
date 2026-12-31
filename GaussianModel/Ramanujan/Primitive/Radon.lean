@@ -12,8 +12,6 @@ variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [IsDomain O] [IsDiscr
 
 theorem mem_down_iff : W ∈ down j A ↔ A.scale 1 ≤ W ∧ W ≤ A ∧ W.level = A.level - j := mem_between
 
-theorem down_nonempty (h : j ≤ n) (A : Lat O K n) : (down j A).Nonempty := card_pos.1 (card_down_eq_qBinom.trans_gt (qBinom_pos _ h))
-
 def boundary (D : Lat O K n → Lat O K n → M) (a b : ℂ) (W A : Lat O K n) : M :=
   a • ∑ B ∈ down 1 A with W ≤ B, D B A + b • ∑ A' ∈ up 1 A with A'.scale 1 ≤ W, D A A'
 

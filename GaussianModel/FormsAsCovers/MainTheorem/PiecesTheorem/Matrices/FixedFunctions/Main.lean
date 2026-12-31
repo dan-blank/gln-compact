@@ -26,11 +26,6 @@ theorem eventually_slow (big : 0 < X.vol (T.deg 1)) {D} (c : Grand.Limit.IsConve
     {J : Site ↪ Site} (off : Disjoint (.range J) T.reserved) : ∀ᶠ ℓ in slow, S.IsMirrored (QuaternionForms.move J (mk₃ fun q => x (ℓ q))) :=
   S.eventually_still fun _ p => (R.eventually_isNear h big c p).imp fun _ k η p => (t.eventually (k η p)).mono fun l k => k (x l) (m l) rfl J off
 
-theorem jets_eq {D : ℝ} {y : Y.flat.Fn} {z : Up F} (j : R.Jets (D, D) (Free.act L · · y) z) (w : y ∈ Y.wideSec (T.deg (D, D))) (off : Lies T.reservedᶜ y) (m : S.IsMirrored x) (e : up T.ι x = y) : x = z := by
-  have one := (R.jets_one j.1).standard h (Y.wide.one (T.nonneg j.1)) (.of_fixed smul_one)
-  have two := j.standard h w off
-  exact one.eq_self two j.1.1 m e
-
 end NearSectionPair.Trivial
 
 theorem rk_error_le {K E : Type} [OpField K] [OpField E] (φ : K →+* E) (e : ∀ x, ‖φ x‖ = ‖x‖) {k l} (U : Matrix (Fin l) (Fin l) K) (V : Matrix (Fin k) (Fin k) K)
@@ -53,13 +48,5 @@ theorem act_mirrored (c : Grand.Limit.IsConvex (b - a).1) (p : Joins a b s) (q :
   refine sub_eq_zero.1 (Mx.rk_eq_zero.1 (le_antisymm ((rk_error R p q x).trans ?_) (Mx.rk_nonneg _)))
   rw [sec_mirrored _ _ (by rwa [add_sub_add_right_eq_sub]) (p.isFree ..) (q.isFree T o) m (lies_off T.off_free x), sub_self, Mx.rk_zero]
   rw [map_move _ Y.seq seq_smul, map_move _ Y.seq seq_smul, map_move _ (up T.ι) (OpHom.map_smul' _), ← e]; exact ((moveHom T.free).map_mul ..).symm
-
-theorem exists_act_le (cont : ∀ a, IsContinuous L a) (k : Grand.Limit.IsConvex a.1) (l : Grand.Limit.IsConvex b.1) (c : Grand.Limit.IsConvex (b - a).1) (p : 0 < ε) :
-    ∃ ρ > 0, ∀ D, ∃ η > 0, ∀ ⦃x s t⦄, Joins a b s → Joins a b t → S.IsNear D ρ η (QuaternionForms.move T.free x) → ‖Y.seq s * up T.ι x - Y.seq t‖ ≤ η →
-      Mx.rk (op (N.Φ (QuaternionForms.move T.free x)) • ((inner R).act a b s).map A.ι - ((inner R).act a b t).map A.ι) ≤ ε := by
-  obtain ⟨ρ, z, h⟩ := exists_sec_le (R a k).1 (R b l).1 (by rwa [add_sub_add_right_eq_sub]) (fun _ _ => cont _) p
-  refine ⟨ρ, z, fun D => (h D).imp fun η => .imp_right fun h x s t p q m e => (rk_error R p q x).trans (h (p.isFree ..) (q.isFree ..) m (lies_off T.off_free x) ?_)⟩
-  rw [map_move _ Y.seq seq_smul, map_move _ Y.seq seq_smul, map_move _ (up T.ι) (OpHom.map_smul' _)]
-  rwa [← norm_hom (moveHom T.free), map_sub, map_mul] at e
 
 end FormsAsCovers.Summit.Prime.Yoneda.Sites

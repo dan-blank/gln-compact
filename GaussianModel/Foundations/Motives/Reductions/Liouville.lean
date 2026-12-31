@@ -118,9 +118,6 @@ theorem cost_lengthBound_imAt_sub_imAt (l : F ≤ G) (s : sat G ≤ sat F) : Has
 theorem cost_lengthBound_sat_sub_imAt (F : L.Sheaf ι) : HasTotalLengthLeCost (height F - ht (sat F)) fun v a => rk (sat F) - rk (imAt v a F) := by
   simpa using cost_lengthBound_imAt_sub_imAt (le_sheaf_sat F) (by simp)
 
-theorem cost_lengthBound_excess_imAt (s : sat F ≤ sat G) : HasTotalLengthLeCost (len F G) fun v a => exc (imAt v a F) (imAt v a G) := by
-  simpa [exc, len] using cost_lengthBound_imAt_sub_imAt (le_sup_right (a := F) (b := G)) (by simpa)
-
 theorem cost_lengthBound_map (f : Mat ι κ) (x : Bdl X) : HasTotalLengthLeCost (ht X - ht (X ⊓ ker f) - ht (X.map f)) fun v a => rk (X.map f) - rk ((redAt v a X).map f) := by
   simpa [x, height_map_sheaf] using cost_lengthBound_sat_sub_imAt ((sheaf X).map f)
 

@@ -61,23 +61,4 @@ abbrev towerLevels {X : Total.Surface L n} {T : Total 𝓖 𝓗 X} {C : ℕ → 
     change h.map ((C j).q w * (GaussianFoundations.Flow.real _ t)⁻¹) = (C i).q w * (GaussianFoundations.Flow.real _ t)⁻¹
     simp only [← real i t, ← real j t, ← map_inv, ← map_mul, h.map_q]
 
-include abs true in
-variable (𝓗) in
-theorem exists_towerLevels (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n) (B : Total.Bases n) {m} (uses : ∀ s ∈ 𝓖.sights, s.UsesOnly m) (left : 𝓖.SeesLegs) (right : 𝓗.SeesLegs)
-    {G : Total.Ground L n} (full : G.IsFull) (S : Finset (Ideles.Place (Fld n))) (R : Recurrence (Fld n)) {Q : BandEquationCondition L n} (usual : Q.IsUsual) :
-    ∃ (X₀ : _) (T₀ : Total 𝓖 𝓗 X₀) (A : Fibres.TowerBands Fr S fun p => (T₀.place p).1), T₀.ground = G ∧ T₀.bases = B ∧ (T₀.IsTarget ∧ Total.Regular T₀.base) ∧
-      (∀ j, (A.C j).Obeys T₀ (A.X j).order Q ∧ (A.C j).Serves Fr S T₀ Q) ∧
-      (∀ j, ∃ X : Total.Surface L n, X.F = .of (A.C j).cover ∧ X.F.field ≤ X₀.F.field) ∧
-      (∀ i, ∀ᶠ j in atTop, A.C i ≤ A.C j) ∧ (∀ i j, A.C i ≤ A.C j → ∀ p, Agree (A.C i) (A.C j) ((A.X i).order p) ((A.X j).order p)) ∧
-      (∀ D : LieCover Λ, ∀ᶠ j in atTop, ∀ f, R.Holds (D.q ∘ Fr) f → ∃ g, R.Holds ((A.C j).q ∘ Fr) g ∧ f ∘ D.q = g ∘ (A.C j).q) ∧
-      ∀ (C : LieCover Λ) (j : ℕ), ∃ (D : LieCover Λ) (X : _) (T : Total 𝓖 𝓗 X) (f : T₀.Hom T) (A' : D.TotalSpaceBandData Fr S T),
-        (D.Obeys T A'.bands.order Q ∧ D.Serves Fr S T Q) ∧ C ≤ D ∧ A.C j ≤ D ∧ D.IsStraight ∧ T.bases = B ∧
-        T.IsTarget ∧ ∀ i, A.C i ≤ D → ∀ p : T.Seen, Agree (A.C i) D ((A.X i).order (f.below p)) (A'.bands.order p.1) := by
-  obtain ⟨⟨C, finite, real, nested, all⟩, D, straight, cofinal⟩ := And.intro (Fibres.exists_covers frob R) (exists_cofinal Λ)
-  obtain ⟨X₀, T₀, A, ground, bases, target, obeys, under, agree, finer⟩ := exists_agreeing abs true frob rank B uses left right full S (fun _ => S) finite real straight usual
-  refine ⟨X₀, T₀, towerLevels abs true A real nested agree, ground, bases, target, obeys, under, nested, agree, all, fun E j => ?_⟩
-  obtain ⟨k, a, b⟩ := ((cofinal E).and (cofinal (C j))).exists
-  obtain ⟨X, T, f, A', obeys, h⟩ := finer k
-  exact ⟨D k, X, T, f, A', obeys, a, b, straight k, h⟩
-
 end FormsAsCovers.Summit.LieCover

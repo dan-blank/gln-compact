@@ -20,9 +20,6 @@ variable (R) in
 def Spans : Prop := ∀ (c : B.Cell tripleUltrafilter) (m) ⦃a g b : Deg H⦄, Nef g → Nef (a - d • g) → a + g = b → ∃ z : Fin (d + 1) → 𝕐.Ring, (∀ j, z j ∈ 𝕐.all.sec g) ∧
   ∃ w : _ → Matrix (Fin (R.n a)) (Fin (R.n a) × Fin (d + 1)) (Op (c.Λ m).L), Mx.rk (R.on c m b b 1) ≤ Mx.rk (∑ j, R.on c m a b (fun _ => z j) * w j)
 
-theorem spans_of {𝓑} (k : R.IsLean 𝓑) : Spans R := fun c m _ g _ p q e => let ⟨z, divides, _⟩ := Prime.exists_rooted (Y := 𝕐) p
-  ⟨(z ·), divides.mem, k.onto c m (δ := d • g) divides q p e (q.add (p.times d)).of⟩
-
 theorem Spans.twist (k : Spans R) (cv : Nef e) : Spans (R.twist cv) := fun c m a _ _ p q eq => k c m (a := a + e) p (q.add cv).of (by rw [← eq]; module)
 
 variable (R h) in

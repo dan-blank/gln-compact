@@ -36,33 +36,13 @@ theorem toMatrix_injective : Function.Injective (toMatrix (d := d) (d' := d')) :
 @[simp] theorem ofMatrix_toMatrix [Finite κ] (u : X.free d ⟶ X.free d') : ofMatrix d d' (toMatrix u) (toMatrix_mem u) = u :=
   toMatrix_injective (toMatrix_ofMatrix ..)
 
-theorem apply_eq_sum [Fintype ι] (u : X.free d ⟶ X.free d') (x : ι →₀ X.A) (j : κ) : u.hom x j = ∑ i, toMatrix u j i * x i := by
-  conv_lhs => rw [← Finsupp.univ_sum_single x, map_sum, Finsupp.finsetSum_apply]
-  exact Finset.sum_congr rfl fun i _ => by rw [← Finsupp.smul_single_one, map_smul, mul_comm]; rfl
-
 @[simp] theorem toMatrix_id [DecidableEq ι] : toMatrix (𝟙 (X.free d)) = 1 := by ext; simp [toMatrix, Finsupp.single_apply, Matrix.one_apply, eq_comm]
-
-theorem toMatrix_comp [Fintype κ] {σ : Type} {e : σ → X.G} (u : X.free d ⟶ X.free d') (v : X.free d' ⟶ X.free e) :
-    toMatrix (u ≫ v) = toMatrix v * toMatrix u := Matrix.ext fun j _ => apply_eq_sum v _ j
 
 @[simps!] def freeIsoPi [Finite ι] (d : ι → X.G) : X.free d ≅ pi fun i => X.O.twist (d i) :=
   isoOf _ _ (Finsupp.linearEquivFunOnFinite X.A X.A ι) fun _ _ h => mem_pi.2 (mem_free.1 h)
 
 @[simps!] def freeIsoSum [DecidableEq ι] (d : ι → X.G) : X.free d ≅ sum fun i => X.O.twist (d i) :=
   isoOf _ _ (finsuppLEquivDirectSum X.A X.A ι) fun _ _ h => mem_sum.2 (mem_free.1 h)
-
-@[simps!] def freeTwist (d : ι → X.G) (g : X.G) : (X.free d).twist g ≅ X.free fun i => d i + g :=
-  isoOf _ _ (.refl _ _) fun l x h => mem_free.2 fun i => X.O.mem_of_eq ((mem_free (d := d) (g := l + g)).1 h i) (by abel)
-
-@[simps!] def freeCongr (e : ι ≃ κ) (h : ∀ i, d' (e i) = d i) : X.free d ≅ X.free d' :=
-  isoOf _ _ (Finsupp.domLCongr e) fun _ _ m => mem_free.2 fun j => by simpa [← h] using mem_free.1 m (e.symm j)
-
-@[simps!] def freeSum (d : ι → X.G) (d' : κ → X.G) : X.free (Sum.elim d d') ≅ (X.free d).prod (X.free d') :=
-  isoOf _ _ (Finsupp.sumFinsuppLEquivProdFinsupp X.A) fun _ _ h =>
-    ⟨mem_free.2 fun i => mem_free.1 h (.inl i), mem_free.2 fun i => mem_free.1 h (.inr i)⟩
-
-@[simps!] def freeUnique [Unique ι] (d : ι → X.G) : X.free d ≅ X.O.twist (d default) :=
-  isoOf _ _ (Finsupp.uniqueLinearEquiv X.A X.A default) fun _ _ h => mem_free.1 h default
 
 theorem exists_free (M : X.Mod) : ∃ (ι : Type) (d : ι → X.G) (u : X.free d ⟶ M), Surjective u.hom :=
   ⟨Σ g, M.deg g, _, M.freeDesc (-·.1) (·.2) fun i => by simp, (surjective_iff _).2 fun g m hm => ⟨.single ⟨g, m, hm⟩ 1, by simp⟩⟩

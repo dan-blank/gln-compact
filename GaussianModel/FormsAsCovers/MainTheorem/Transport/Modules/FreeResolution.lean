@@ -110,9 +110,6 @@ variable [Module ℝ G] {A : Rich 𝔸}
 
 theorem IsExact.mono (e : IsExact A h M) (l : h - g ∈ A.nef) : IsExact A g M := fun _ p => (e p).imp fun _ k => ⟨k.1, k.2.1, fun _ u v => k.2.2 (u.mono l) (v.mono l)⟩
 
-theorem IsExact.of_good (good : ∀ a, h + a ∈ A.nef → 𝔸.Good M a) : IsExact A h M := fun _ p => ⟨p.axes, rfl, Same.left, fun a d _ =>
-  (show a + 0 • p.axes.h = a by simp) ▸ good_iff_exact.1 (fun n => good_of_noZero (𝔸 := 𝔸) Same.left Same.right (good _ (add_assoc h .. ▸ add_mem d.1 (nsmul_mem p.nef n)))) 0⟩
-
 variable [BigLength R]
 
 theorem isFin_of_range {X : 𝔸.Large R} (am : IsAmple A h) (fin : ∀ a, Dom A h a → finiteSupportSum (X.hl a) < ⊤) : isFin _ X := by

@@ -134,11 +134,6 @@ theorem Product.lower_ultraPower_map_eq_ev (a) : f.lower (UltraPower.map late (U
   obtain ⟨s, e⟩ := UltraPower.mk_surjective late (UltraPower.map late (UltraPower.map late f.hom.change.hom) a)
   exact (byTerms X.self).injective (e ▸ (f.shiftOf_ring X.self s).symm.trans ((Classical.arbitrary (Moving f (shifts ι X.self) 1)).ring_eq_byTerms_ev e))
 
-theorem Product.lower_unit (w) : ∃ c, f.lower (X'.self.fn (f.unit w)) = X.self.embed (emb X.k X.F c) := (exists_slide w).imp fun _ e =>
-  have M : Moving f (shifts ι X.self) 1 := Classical.arbitrary _
-  (byTerms X.self).injective <| (M.ring_eq rfl _).symm.trans <| (ringOf_mk M.ψ M.norm fun _ _ => f.x w).trans <|
-    .trans (congrArg _ (funext fun _ => (M.new w).trans ((congrArg₂ _ (e X.self) (map_one _)).trans (mul_one _)))) (byTerms_mk₂ X.self fun _ => _).symm
-
 theorem Product.lower_mem {D s} (m : s ∈ X'.self.all.sec D) : f.lower (X'.self.fn s) ∈ Diagonal.secs X (D ∘ f.lines.zero) :=
   Diagonal.mem_sections_iff_termwise.2 (mem_of_eq_of_mem (f.shiftOf_ring X.self s).symm ((f.shiftOf X.self).mem m))
 

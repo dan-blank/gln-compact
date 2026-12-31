@@ -129,9 +129,6 @@ theorem excess_kernel_le₂ (hz : LinearIndependent ℚ_[ℓ] z) (hm : IsLevel m
   grw [← l, excess_inf_le₂, excess_self₃, kernel_le_top, excess_of_ge₂ (ker_le_top ..), rk_ker _ _ c, ← r]
   apply le_of_eq; field_simp; ring
 
-theorem kernel_rename (hm : IsLevel m) (a : D) : (kernel 𝒜 z R (ζ + site z (matL a)) fun u => A (u + addr a)) = kernel 𝒜 z R ζ A :=
-  congrArg (𝒜.ker R) (Mark.cond_rename (K := K) (Y := ⊥) hm a)
-
 theorem le_sol : S ≤ sol 𝒜 z R M ↔ S ≤ 𝒜.top R ∧ ∀ μ ∈ M, S ≤ kernel 𝒜 z R μ.shift μ.thick ⊔ μ.sub := by simp [sol]
 theorem sol_le_top : sol 𝒜 z R M ≤ 𝒜.top R := inf_le_left
 theorem sol_le_mark (h : μ ∈ M) : sol 𝒜 z R M ≤ kernel 𝒜 z R μ.shift μ.thick ⊔ μ.sub := ((le_sol 𝒜 R).1 le_rfl).2 μ h

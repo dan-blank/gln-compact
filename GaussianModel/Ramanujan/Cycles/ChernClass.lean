@@ -68,9 +68,6 @@ variable (C ρ) in
 theorem chern_neg (g : X.G) : (chern (-g) : Module.End ℂ (C.Test ρ)) = -chern g := (chernHom C ρ).map_neg g
 theorem chern_sub (g h : X.G) : (chern (g - h) : Module.End ℂ (C.Test ρ)) = chern g - chern h := (chernHom C ρ).map_sub g h
 
-theorem chern_sum {ι : Type*} (s : Finset ι) (g : ι → X.G) : (chern (∑ i ∈ s, g i) : Module.End ℂ (C.Test ρ)) = ∑ i ∈ s, chern (g i) :=
-  map_sum (chernHom C ρ) g s
-
 theorem chern_nsmul (n : ℕ) (g : X.G) : (chern (n • g) : Module.End ℂ (C.Test ρ)) = (n : ℂ) • chern g :=
   (map_nsmul (chernHom C ρ) n g).trans (Nat.cast_smul_eq_nsmul ..).symm
 

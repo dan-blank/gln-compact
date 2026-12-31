@@ -69,14 +69,6 @@ theorem proj_rep {k} (m : k ∈ I) (x) : proj π I (π k x) = proj π I x :=
 theorem proj_proj_of_le (le : J ≤ I) (x) : proj π I (proj π J x) = proj π I x :=
   ext_inner_right ℂ fun y => by rw [inner_proj, inner_proj, proj_eq_self.2 fun k m => proj_mem π I y k (le m), inner_proj]
 
-theorem proj_eq_mean {S : Type} [Fintype S] [Nonempty S] (k : S → Γ) (m : ∀ s, k s ∈ I) {x}
-    (h : ∀ γ ∈ I, ∃ σ : S → S, σ.Injective ∧ ∀ s, π γ (π (k s) x) = π (k (σ s)) x) : proj π I x = (Fintype.card S : ℂ)⁻¹ • ∑ s, π (k s) x := by
-  have : ∑ s, π (k s) x ∈ fixed π I := fun γ mem => by
-    obtain ⟨σ, inj, e⟩ := h γ mem
-    simpa only [map_sum, e] using (Finite.injective_iff_bijective.1 inj).sum_comp fun s => π (k s) x
-  rw [← proj_eq_self.2 this]
-  simp [proj_rep (m _), ← Nat.cast_smul_eq_nsmul ℂ]
-
 def joint {J : Type} (T : J → H →L[ℂ] H) : Set (J → ℂ) := {z | ∀ s : Finset J, ∀ ε > 0, ∃ x, x ≠ 0 ∧ ∀ j ∈ s, ‖T j x - z j • x‖ < ε * ‖x‖}
 
 end ArthurParameters.Change

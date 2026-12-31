@@ -69,9 +69,6 @@ theorem h_le₁ (i : ℕ) (d : X.G) : M.h (i + 1) d ≤ P.h i d + N.h (i + 1) d 
 theorem h_le₂ (i : ℕ) (d : X.G) : N.h i d ≤ M.h i d + P.h i d :=
   Mod.finrank_le (Mod.mapH f i) (Mod.mapH g i) (E.exact₂ i) ((E.coherent₁ hN).finite_H ..) ((E.coherent₃ hN).finite_H ..)
 
-theorem h_le₃ (i : ℕ) (d : X.G) : P.h i d ≤ N.h i d + M.h (i + 1) d :=
-  Mod.finrank_le (Mod.mapH g i) (E.delta i) (E.exact₃ i) (hN.finite_H ..) ((E.coherent₁ hN).finite_H ..)
-
 theorem euler (d : X.G) : N.euler d = M.euler d + P.euler d := by
   obtain ⟨r, hr⟩ := X.exists_H_eq_zero
   have z (L : X.Mod) : ∀ i ≥ r, (L.H i).deg d = ⊥ := fun i l => eq_bot_iff.2 fun c _ => hr L i l c
@@ -101,12 +98,6 @@ theorem Mod.euler_pi [Fintype ι] {L : ι → X.Mod} (hL : ∀ j, X.Coherent (L 
   have z (L : X.Mod) : ∀ i ≥ r, (L.H i).deg d = ⊥ := fun i l => eq_bot_iff.2 fun c _ => hr L i l c
   simp only [euler_eq_sum (z _), h_pi hL, Nat.cast_sum, Finset.mul_sum]
   exact Finset.sum_comm
-
-theorem Mod.euler_prod (hM : X.Coherent M) (hN : X.Coherent N) (d : X.G) : (M.prod N).euler d = M.euler d + N.euler d :=
-  ShortExact.euler (f := inl M N) (g := snd M N) (.of_exact LinearMap.inl_injective .inl_snd LinearMap.snd_surjective) (hM.prod hN) d
-
-theorem Mod.euler_sub (hM : X.Coherent M) (S : Submodule X.A M) [M.Homog S] (d : X.G) : M.euler d = (M.sub S).euler d + (M.quot S).euler d :=
-  ShortExact.euler (f := M.incl S) (g := M.toQuot S) (.sub S) hM d
 
 theorem Mod.IsSlice.euler {s : X.Form} {q : N.twist s.deg ⟶ P} (S : N.IsSlice s q) (hN : X.Coherent N) : fwdDiff s.deg N.euler = P.euler :=
   funext fun d => by rw [fwdDiff, ← euler_twist, S.short.euler hN, add_sub_cancel_left]

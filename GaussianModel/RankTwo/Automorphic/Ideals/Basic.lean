@@ -202,10 +202,6 @@ theorem euler_without_insert [DecidableEq (Place F)] (one : ∀ v, c v 0 = 1) (h
     euler (without (insert v S) c) 𝔫 = if v.asIdeal ∣ 𝔫 then 0 else euler (without S c) 𝔫 := by
   simp only [euler_without one h, forall_mem_insert]; grind
 
-theorem euler_without_pow_mul [DecidableEq (Place F)] (one : ∀ v, c v 0 = 1) (s : v ∉ S) (h : ¬v.asIdeal ∣ 𝔫) (k : ℕ) :
-    euler (without S c) (v.asIdeal ^ k * 𝔫) = c v k * euler (without (insert v S) c) 𝔫 := by
-  rw [euler_pow_mul (without_zero one) h, without_of_notMem s, euler_without_insert one (ne_bot_of_not_dvd h), ite_eq_right h]
-
 def dilate (𝔯 : Ideal (𝓞 F)) (a : Ideal (𝓞 F) → ℂ) : Ideal (𝓞 F) → ℂ := Function.extend (𝔯 * ·) a 0
 
 theorem dilate_mul (h : 𝔯 ≠ ⊥) (a : Ideal (𝓞 F) → ℂ) (𝔫) : dilate 𝔯 a (𝔯 * 𝔫) = a 𝔫 := (mul_right_injective₀ h).extend_apply ..
@@ -255,14 +251,6 @@ theorem coeff_prime (h : v ∉ S) : coeff f S v.asIdeal = f.α v + f.β v := by 
 
 theorem coeff_eq_zero (h : 𝔫 ≠ ⊥) (s : v ∈ S) (d : v.asIdeal ∣ 𝔫) : coeff f S 𝔫 = 0 := by
   rw [coeff_eq, euler_without (fun _ => sym_zero) h, ite_eq_right (· v s d)]
-
-theorem coeff_insert [DecidableEq (Place F)] (s : v ∉ S) (h : 𝔫 ≠ ⊥) : coeff f (insert v S) 𝔫 =
-    coeff f S 𝔫 - (f.α v + f.β v) * dilate v.asIdeal (coeff f S) 𝔫 + f.α v * f.β v * dilate v.asIdeal (dilate v.asIdeal (coeff f S)) 𝔫 :=
-  euler_without_eq (c := fun v => sym (f.α v) (f.β v)) (fun _ => sym_zero) s rfl h
-
-theorem coeff_pow_mul [DecidableEq (Place F)] (s : v ∉ S) (h : ¬v.asIdeal ∣ 𝔫) (k : ℕ) :
-    coeff f S (v.asIdeal ^ k * 𝔫) = sym (f.α v) (f.β v) k * coeff f (insert v S) 𝔫 :=
-  euler_without_pow_mul (c := fun v => sym (f.α v) (f.β v)) (fun _ => sym_zero) s h k
 
 theorem eventually_not_dvd (h : 𝔫 ≠ ⊥) : ∀ᶠ v : Place F in .cofinite, ¬v.asIdeal ∣ 𝔫 := (Ideal.finite_factors h).eventually_cofinite_notMem
 

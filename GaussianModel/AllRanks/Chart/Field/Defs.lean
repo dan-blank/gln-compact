@@ -86,19 +86,6 @@ theorem commute_g (f : c.IsFixed) (m : c ∈ U.patch) (a) : Commute (U.g c * (U.
   obtain ⟨ρ, o, h, -⟩ := exists_action m f
   rw [m.g_eq]; exact (linear_iff (h.mul_frame d)).1 o.g a
 
-theorem Meets.hermitian (m : U.Meets c t x) (f : c.IsFixed) : ∃ w : NumberField.InfinitePlace (Fld n), ∀ a,
-    (∀ v, quad x.q ((U.frameIn ℝ).1 *ᵥ multIn n ℝ a *ᵥ v) = w a ^ 2 * quad x.q ((U.frameIn ℝ).1 *ᵥ v)) ∧
-    multIn n ℝ a * x.q' * (multIn n ℝ a)ᵀ = w a ^ 2 • x.q' :=
-  have ⟨_, o, h, _⟩ := exists_action m f
-  o.forms.imp fun _ k a => (k a).imp_left fun k v => by rw [h.frame_mulVec d, k]
-
-theorem exists_mult_atoms (f : c.IsFixed) (m : c ∈ U.patch) {a} {A : Matrix (Fin n) (Fin n) ℤ} (e : A.map Int.cast = mult n a) :
-    ∃ B : Matrix (Fin n) (Fin n) ℤ, B.map Int.cast * U.frame.1 = U.frame.1 * mult n a ∧
-      ∀ p ∈ U.datum.atoms, (B *ᵥ p.1, A.map Int.cast *ᵥ p.2) ∈ U.datum.atoms :=
-  have ⟨_, _, m⟩ := m
-  have ⟨_, _, h, _⟩ := exists_action m f
-  (h.stable e).imp fun _ => And.imp_left fun e => by rw [e, h.mul_frame d]
-
 theorem exists_linear_ev (f : c.IsFixed) (m : c ∈ U.patch) : (∀ a ∈ U.datum.tors, ∃ k : ℕ, c.leg ^ k • a = 0) ∧
     ∃ K : Matrix (Fin n) (Fin n) Zhat, K.map (Window.sym M).residue = U.datum.cell ∧
       ∀ (p : ℕ) [Fact p.Prime], p ≠ c.leg → ∀ a, Commute ((K.map Zhat.subtype * (U.frameIn 𝔸f).1).map (ev p)) (multIn n ℚ_[p] a) := by
@@ -130,23 +117,6 @@ theorem IsSheet.exists_linear (s : U'.IsSheet U) (f : c.IsFixed) (m : c ∈ U'.p
     U'.datum = .clean (.map N'.residue l) ∧ GeneralLinearGroup.map Zhat.subtype l * U.frameIn 𝔸f ∈ linearIn n 𝔸f :=
   have ⟨_, l, _, h, e, lin⟩ := s.exists_action d f m
   ⟨l, e, mem_linearIn.2 ((linear_iff (h.mul_frame d)).1 lin)⟩
-
-theorem IsSheet.frame_eq (s : U'.IsSheet U) (f : c.IsFixed) (m : c ∈ U'.patch) : U'.frame = U.frame := by
-  obtain ⟨ρ, _, h', h, -⟩ := s.exists_action d f m
-  rw [h.frame_eq d, h'.frame_eq (d.trans s.divides.mod), s.box]
-
-theorem frame_unique {g : GL (Fin n) ℝ} {l : GL (Fin n) Zhat} {β : GL (Fin n) ℚ} (m : .mk g.1 0 0 ∈ U.box)
-    (e : U.datum = .clean (.map (Window.sym M).residue l)) (h : Chain.join g l * ratGL β ∈ linearGL n) :
-    β⁻¹ * U.frame ∈ linearIn n ℚ ∧ Chain.join g l * ratGL U.frame ∈ linearGL n := by
-  obtain ⟨ρ, conj⟩ := exists_conj (mult n) β
-  have lin {R : Type} [CommRing R] [Algebra ℚ R] (f : 𝔸 →+* R) : Linear ρ ((Chain.join g l).1.map f) := (linear_iff conj).2 <| by
-    rw [Subsingleton.elim (algebraMap ℚ R) (f.comp (algebraMap ℚ 𝔸)), RingHom.coe_comp, ← Matrix.map_map, ← Matrix.map_mul]
-    exact mem_linearIn.1 (map_mem_linearIn f h)
-  have k : HasAction U ρ := ⟨⟨_, m, (lin (.fst ℝ 𝔸f)).over⟩, by rw [e]; exact Linear.stable (lin (.snd ℝ 𝔸f)), e ▸ pure_clean _⟩
-  have q : β⁻¹ * U.frame ∈ linearIn n ℚ := mem_linearIn.2 fun a => by
-    rw [multIn_rat]; exact (SemiconjBy.units_inv_symm_left (conj a).symm).mul_left (k.mul_frame d a).symm
-  have : ratGL (β⁻¹ * U.frame) ∈ linearGL n := map_mem_linearIn _ q
-  exact ⟨q, by simpa only [map_mul, map_inv, mul_assoc, mul_inv_cancel_left] using mul_mem h this⟩
 
 end Chart
 end

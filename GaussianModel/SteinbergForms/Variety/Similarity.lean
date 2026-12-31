@@ -63,6 +63,4 @@ theorem Ext.source_likeAt (x : A → P) : S.LikeAt S' x (e.pt ∘ x) :=
 
 theorem Ext.source_like (e : S.Ext S') : S.Like S' := (e.source_likeAt id).like
 
-theorem like_full (S : Variety Ω G P) : S.Like S.full := (Ext.ofFull S).source_like
-
 end SteinbergForms.Variety

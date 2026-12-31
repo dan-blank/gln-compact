@@ -54,13 +54,6 @@ protected theorem sum {I : Type*} {t : Finset I} {f : I → (Fin n → 𝔸) →
     Spread (fun x => ∑ i ∈ t, f i x) (∑ i ∈ t, c i) := fun _ s m x p b => by
   simp only [mul_sum]; rw [sum_comm]; exact sum_le_sum fun i k => h i k s m x p b
 
-theorem of_tendsto {I : Type*} {l : Filter I} [l.NeBot] {F : I → (Fin n → 𝔸) → ℝ} {C : I → ℝ} (h : ∀ᶠ i in l, Spread (F i) (C i))
-    (t : ∀ x, Tendsto (F · x) l (𝓝 (f x))) (u : Tendsto C l (𝓝 c)) : Spread f c := fun _ s m x p b =>
-  le_of_tendsto_of_tendsto (tendsto_finsetSum s fun a _ => (t (x a)).const_mul (m a)) u (h.mono fun _ h => h s m x p b)
-
-theorem of_hasSum {I : Type*} {F : I → (Fin n → 𝔸) → ℝ} {C : I → ℝ} (h : ∀ i, Spread (F i) (C i)) (t : ∀ x, HasSum (F · x) (f x)) (u : HasSum C c) :
-    Spread f c := of_tendsto (l := atTop) (.of_forall fun s : Finset I => .sum (t := s) fun i _ => h i) t u
-
 theorem comp_neg (h : Spread f c) : Spread (fun x => f (-x)) c := fun _ s m x p b => h s m (-x ·) p (by convert b using 7; exact neg_mem_box)
 
 protected theorem box (r : 1 ≤ R) (z : N ≠ 0) : Spread ((box n R N).indicator 1) ((R * N) ^ n) := fun _ s m x _ b => by

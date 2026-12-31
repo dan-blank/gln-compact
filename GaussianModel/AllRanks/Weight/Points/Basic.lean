@@ -94,13 +94,10 @@ theorem space_eq_iff {z : F.VPoint E} (i : z.hom = .id E) : x.space = z.space �
 
 def K (T : Maass.Frame F.K G F.P) (ψ : Profile G) : (lin E').Sub Unit := x.pt (T.K (ψ.about F.var.pt))
 
-theorem K_zero : x.K T 0 = x.pt (T.K 0) := by simp [K]
 theorem K_anti (l : ψ ≤ φ) : x.K T φ ≤ x.K T ψ := x.pt.mono (by gcongr)
 theorem K_le (ψ) : x.K T ψ ≤ x.pt (T.K 0) := x.pt.mono (T.K_le _)
 theorem on_K (ψ) : On T.sites (x.K T ψ) := x.pt.on (T.on_K _)
 theorem rk_K (ψ) : rk (x.K T ψ) = T.unit * max (T.width - ψ.mass) 0 := by simp [K, T.rk_K]
-theorem K_move (g ψ) : x.K (T.move g) ψ = perm g (x.K T ψ) := by simp [K]
-
 end VPoint
 
 @[simps] def cell {T : Maass.Frame F.K G F.P} (m : T ∈ F.var.frames) {ψ : Profile G} (p : 0 < ψ.mass) (l : ψ.mass ≤ T.width) : F.System :=

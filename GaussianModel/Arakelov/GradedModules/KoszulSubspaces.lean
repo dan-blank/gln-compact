@@ -107,8 +107,6 @@ variable {δ : C → G} {deg : G → Submodule Λ M} {φ : C →* Module.End Λ 
 
 theorem commute (s t) : Commute (φ s) (φ t) := (Commute.all ..).map φ
 
-theorem mem_strand {w : σ → G} : c ∈ strand deg w g ↔ ∀ U, c U ∈ deg (g + ∑ j ∈ U, w j) := by simp
-
 variable (φ) in
 @[simps] def diag (t : Finset σ → C) : Module.End Λ (Finset σ → M) := ⟨⟨fun c U => φ (t U) (c U), by simp [funext_iff]⟩, by simp [funext_iff]⟩
 

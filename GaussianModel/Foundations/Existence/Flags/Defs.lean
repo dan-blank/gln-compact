@@ -14,9 +14,6 @@ def Bdd (y : Flag α) : Prop := ∃ a b, y.LawSupportedIn (Icc a b)
 
 def flagExp (y : Flag α) : Flag α := y.comp _ (Nullstellensatz.Shadow.score_exp_min_sub (Classical.epsilon fun b => y.LawSupportedIn (Iic b)) 0)
 
-def flagLog (y : Flag α) : Flag α :=
-  y.comp _ (Nullstellensatz.Shadow.score_log_max (Real.exp_pos (Classical.epsilon fun a => y.LawSupportedIn (Ici (Real.exp a)))))
-
 variable (α) in
 @[ext] structure Op where
   toFun : α → α
@@ -93,8 +90,6 @@ structure IsHeight (H : α → ℝ≥0∞) : Prop where
   lower : LowerSemicontinuous H
 
 def layer (H : α → ℝ≥0∞) (y : Flag α) : ℝ≥0∞ := ∫⁻ s in Ioi 0, H (y s)
-
-def OnGrid (δ : ℝ) (y : Flag α) : Prop := y.LawSupportedIn (range fun n : ℕ => n * δ)
 
 variable [MeasurableSpace Ω]
 

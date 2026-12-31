@@ -178,14 +178,8 @@ theorem expProb_smul_sup (n : frk N ≠ 0) (t : ℝ) (g : I ≲ N := by within) 
     expProb (N • M) (I • Y ⊔ N • Z) t = expProb M Z t + ∫ s, (expProb M (twist s Y ⊔ Z) t - expProb M Z t) ∂expLaw N I := by
   simp only [smul_eq_product, ← reindex_sup, expProb_reindex, expProb_product_sup n t g y z h]
 
-theorem expProb_smul (t : ℝ) (g : I ≲ N := by within) (y : Y ≲ M := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
-    expProb (N • M) (I • Y) t = ∫ s, expProb M Y (t - s) ∂expLaw N I := by simp only [smul_eq_product, expProb_reindex, expProb_product t g y h]
-
 theorem expLaw_smul (g : I ≲ N := by within) (y : Y ≲ M := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
     expLaw (N • M) (I • Y) = expLaw N I ∗ expLaw M Y := by simp only [smul_eq_product, expLaw_reindex, expLaw_product g y h]
-
-theorem expLaw_mul (g : I ≲ N := by within) (y : J ≲ N' := by within) (h : Apart (N.prod I) (N'.prod J) := by sites) :
-    expLaw (N * N') (I * J) = expLaw N I ∗ expLaw N' J := expLaw_smul
 
 theorem expProb_min (n : frk N ≠ 0) (m : frk M ≠ 0) (t : ℝ) (g : I ≲ N := by within) (y : Y ≲ M := by within) (h : Apart (N.prod I) (M.prod Y) := by sites) :
     expProb (N • M) (I • M ⊔ N • Y) t = 1 - (1 - expProb N I t) * (1 - expProb M Y t) := by

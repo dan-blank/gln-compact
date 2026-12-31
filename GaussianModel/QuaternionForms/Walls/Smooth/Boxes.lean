@@ -61,9 +61,6 @@ theorem isRegion_concaveAt : IsRegion H {x | ConcaveAt H f x} := fun x ⟨K, m, 
 theorem isRegion_smoothAt : IsRegion H {x | SmoothAt H u x} := fun x ⟨n, h, Φ, d, a, e⟩ => by
   filter_upwards [isRegion_interior x e, eventually_all.2 fun i => isRegion_affineAt x (a i)] with y e a using ⟨n, h, Φ, d, a, e⟩
 
-theorem isRegion_preimage {t : κ → X → ℝ≥0∞} {O} (m : ∀ a, t a ∈ H) (k : ∀ a, Continuous (t a)) (o : IsOpen O) : IsRegion H {x | (t · x) ∈ O} :=
-  fun _ i => tendsto_pi_nhds.2 (fun a => tendsto_coord (m a) (k a)) (o.mem_nhds i)
-
 @[simp] theorem isRegion_univ : IsRegion H univ := fun _ _ => univ_mem
 theorem IsRegion.isOpen (o : IsRegion H U) : IsOpen U := isOpen_iff_mem_nhds.2 fun x m => nhds_le_boxes (o x m)
 theorem IsRegion.inter (o : IsRegion H U) (p : IsRegion H V) : IsRegion H (U ∩ V) := fun x m => inter_mem (o x m.1) (p x m.2)

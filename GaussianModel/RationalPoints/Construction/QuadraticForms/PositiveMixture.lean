@@ -13,7 +13,6 @@ theorem dirac_add_le (x v : E) : IsSummandOf (forms E) (dirac (x + v)) ((2 : ℝ
   ⟨dirac (x - v), agree_iff.2 fun g => by simp [g.parallelogram]⟩
 
 theorem dirac_smul (c : ℝ) (x : E) : Agree (forms E) (dirac (c • x)) (‖c‖₊ ^ 2 • dirac x) := agree_iff.2 (by simp)
-theorem dirac_neg (x : E) : Agree (forms E) (dirac (-x)) (dirac x) := agree_iff.2 (by simp)
 theorem dirac_rot (z : Z) (x : E) : Agree (forms E) (dirac (rot z x)) (dirac x) := agree_iff.2 (by simp)
 
 def range (P : Mixture E) : Submodule ℝ E where

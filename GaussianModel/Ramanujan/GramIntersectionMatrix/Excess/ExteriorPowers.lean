@@ -148,8 +148,5 @@ theorem wedge_zero (E : X.Mod) : l (E.wedge 0) = l X.O := (hl.of_bijective (onAl
 
 theorem eulerClass_zero (h : X.BundleOfRank E 0) : E.eulerClass l = l X.O := by simp [hl.eulerClass_eq_sum h one_pos, hl.wedge_zero]
 
-theorem eulerClass_pull (f : Map X Y) (E : Y.Mod) [Module.Finite Y.A E] : (f.pull E).eulerClass l = E.eulerClass fun V => l (f.pull V) :=
-  altSum_congr fun i => (hl.of_bijective (onAll _) (f.pullWedge E i).hom (Mod.equiv (f.pullWedge E i)).bijective).symm
-
 end IsAdditive
 end RamanujanBound.Variety

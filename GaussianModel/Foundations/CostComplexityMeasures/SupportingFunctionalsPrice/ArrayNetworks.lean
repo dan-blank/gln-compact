@@ -69,12 +69,6 @@ lemma contr_pushforwardWeight (f : P → α → β) (m : P → α → ℤ) (G : 
   unfold pushforwardWeight
   simp only [contr_comp m (fun p a c => ind (f p a = c)), contr_ind]
 
-lemma contr_mul (m : P → α → ℤ) (n : P → β → ℤ) (G : (P → α) → ℤ) (H : (P → β) → ℤ) :
-    contr (fun p (c : α × β) => m p c.1 * n p c.2)
-      (fun y => (G fun p => (y p).1) * H fun p => (y p).2) = contr m G * contr n H := by
-  simp only [contr, sum_mul_sum, ← Fintype.sum_prod_type', prod_mul_distrib]
-  exact Fintype.sum_equiv (Equiv.arrowProdEquivProdArrow _ _ _) _ _ fun y => by simp; ring
-
 lemma mass_prod (m : P → α → ℤ) : mass (fun y : P → α => ∏ p, m p (y p)) = ∏ p, mass (m p) := by
   simp [mass, Fintype.prod_sum, abs_prod]
 
@@ -105,9 +99,6 @@ lemma Res.trans (H : Res b f g) (H' : Res b' g h) (hb : 0 ≤ b') : Res (b * b')
   refine ⟨fun p a c => ∑ d, M p a d * N p d c, fun p a => (mass_comp (hN p)).trans ?_, fun x => ?_⟩
   · gcongr; exact hM p a
   · rw [contr_comp (fun p => M p (x p)), e, funext e']
-
-lemma res_pull (u : P → α → β) (g : (P → β) → ℤ) : Res 1 (fun x => g fun p => u p (x p)) g :=
-  ⟨fun p a c => ind (u p a = c), fun _ _ => (mass_ind _).le, fun _ => (contr_ind _ _).symm⟩
 
 lemma res_of_le {T R : Rel P} (H : T.st ≤ R.st) : Res 1 T.val R.val := by
   obtain ⟨m, u, H⟩ := H

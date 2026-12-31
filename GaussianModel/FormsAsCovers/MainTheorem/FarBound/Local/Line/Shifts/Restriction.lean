@@ -45,9 +45,6 @@ variable {φ : X'.self.all.Map Y.wide H H}
 theorem Restricts.hl {F} (h : Restricts (R := R) φ F) (Q a j) : (F Q).obj.hl a j = Q.obj.hl (φ.deg a) j := by
   rw [Robustness.Ranks.cohomologyLength_eq, Robustness.Ranks.cohomologyLength_eq]; exact congrArg _ (len_congr ((GrMod.eval _ _ a).mapIso (h.rows j Q).some))
 
-theorem restricts_direct (p : φ.IsProper) : Restricts (R := R) φ (direct p.axes) :=
-  ⟨direct_ext _, coh_direct _, by rintro _ _ ⟨_, _, _, c⟩ (rfl : _ = φ.deg _) (rfl : _ = φ.alg _); exact kills_direct p.axes c⟩
-
 set_option maxHeartbeats 800000 in
 variable (R H) in
 theorem Moving.exists_restricts {f : Product ι X X'} {Z} (M : Moving (Y := f.hom.under Y) f Z (f.powerOn Y .univ)) :

@@ -43,12 +43,6 @@ theorem ae_comap (m : Mat κ ι) (a : bounded h 𝒰 X) : ∀ᵐ x ∂S.μ, (S.p
   filter_upwards [S.ae_inf b c, S.ae_map .fst (Class.inf _ b c)] with x p q
   rw [e, q, p, PSpec.map_comap_snd _ a, PSpec.map_relOfMat, ← e]
 
-theorem ae_relImage {R : (FieldUltrapower 𝒰 Ω).Sub (ι ⊕ κ)} (r : bounded h 𝒰 R) (a : bounded h 𝒰 X) :
-    ∀ᵐ x ∂S.μ, (S.place x).point (R.relImage X) = ((S.place x).point R).relImage ((S.place x).point X) := by
-  have b : bounded h 𝒰 (X.comap (.fst : Mat (ι ⊕ κ) ι)) := Class.comap _ a
-  filter_upwards [S.ae_inf b r, S.ae_map .snd (Class.inf _ b r)] with x p q
-  rw [relImage, q, p, PSpec.map_comap_fst _ a, relImage]
-
 theorem ae_finite (a : bounded h 𝒰 f.graph) : ∀ᵐ x ∂S.μ, (S.place x).Finite f := by
   filter_upwards [S.ae_map .fst a, S.ae_comap .inr a] with x p q
   obtain ⟨b, e⟩ := (Op.exists_graph (Γ := (S.place x).point f.graph)).2 ⟨by simp [← p], by simp [← q]⟩
@@ -74,26 +68,5 @@ theorem markov (p : 0 < ε) : ∃ δ > 0, ∃ C > 0, ∀ f s t, USize h 𝒰 (Li
   · exact le_trans (by gcongr; linarith) (le_trimPole q.le _)
   · grw [m f s a, ← ENNReal.ofReal_div_of_pos o]
     exact ENNReal.ofReal_le_ofReal (le_of_eq (by field_simp))
-
-theorem ae_frequently {f : ℕ → (FieldUltrapower 𝒰 Ω).Map Unit Unit} {s : ℕ → ℝ} (q : ∀ n, 0 < s n)
-    (a : ∀ δ > 0, ∀ᶠ n in atTop, USize h 𝒰 (f n).graph (s n) δ) (p : 0 < ε) :
-    ∀ᵐ x ∂S.μ, ∃ C > 0, ∃ᶠ n in atTop, rks (-(C * s n)) ((S.place x).val (f n)) < ε := by
-  obtain ⟨δ, d, C, c, m⟩ := S.mod (half_pos p)
-  set u := fun n x => trimPole (ε / 2) ((S.place x).val (f n)) * (ENNReal.ofReal (s n))⁻¹
-  have w (n) : Measurable (u n) := ((S.lawMeasurable _).trimPole _).mul_const _
-  have b : ∫⁻ x, liminf (u · x) atTop ∂S.μ ≤ .ofReal C := (lintegral_liminf_le w).trans <| liminf_le_of_frequently_le' <|
-    ((a δ d).mono fun n a => by
-      rw [lintegral_mul_const _ ((S.lawMeasurable _).trimPole _)]
-      exact ENNReal.div_le_of_le_mul ((m _ _ a).trans (ENNReal.ofReal_mul c.le).le)).frequently
-  filter_upwards [ae_lt_top (.liminf w) (ne_top_of_le_ne_top ENNReal.ofReal_ne_top b)] with x l
-  obtain ⟨N, l⟩ := ENNReal.exists_nat_gt l.ne
-  refine ⟨(N + 1) / (ε / 2), by positivity, (frequently_lt_of_liminf_lt (h := l)).mono fun n l => not_le.1 fun e => l.not_ge ?_⟩
-  have := q n
-  refine (ENNReal.le_div_iff_mul_le (.inl (by simpa)) (.inl (by simp))).2 (le_trans ?_ (le_trimPole (t := (N + 1) / (ε / 2) * s n) (by positivity) _))
-  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by simp)]
-  refine ENNReal.ofReal_le_ofReal ?_
-  grw [← e]
-  field_simp
-  linarith
 
 end Grand.ModeratePlaces

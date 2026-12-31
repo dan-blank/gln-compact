@@ -81,12 +81,4 @@ theorem mild_within {T : ℝ → FormOperator n} (t : T ∈ mild n) : ∃ C : �
       grw [norm_smul, b a z, Real.norm_eq_abs] at l
       rw [yAt_shift _ hx]; linarith
 
-theorem made_within {B : FormOperator n} (b : B ∈ made n) {W r} (w : W ∈ within n r) : ∃ s, B W ∈ within n s := by
-  have e {W : Forms n} : W ∈ ⨆ r, within n r ↔ ∃ r, W ∈ within n r :=
-    Submodule.mem_iSup_of_directed _ (Monotone.directed_le fun _ _ => within_mono)
-  have k {T : ℝ → FormOperator n} (t : T ∈ mild n) (R) : ∀ W ∈ ⨆ r, within n r, T R W ∈ ⨆ r, within n r := fun W w =>
-    let ⟨r, w⟩ := e.1 w; let ⟨_, c⟩ := mild_within t; e.2 ⟨_, c R r W w⟩
-  exact e.1 (made_keeps (k (IsMild.op (mul_mem d₁_mem d₂_mem)).mem 0) (k K₀_mild)
-    (fun R => by simpa using k (sub_mem (one_mem _) step_mild) R) b W (e.2 ⟨r, w⟩))
-
 end FormsAsCovers.Infinity.Newton

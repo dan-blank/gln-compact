@@ -68,10 +68,6 @@ theorem img_statePower (h : IsWeight ρ) (j : SitedFieldEmbedding L K) (d) : img
   | zero => simp
   | succ d ih => rw [statePower_succ, statePower_succ, img_times (P.isWeight_statePower h d) (h.map _), ih]; congr 1; ext1; simp
 
-theorem statePower_mono (h : IsWeight ρ) (h' : IsWeight ρ') (l : ρ ≤ ρ') : ∀ d, P.statePower ρ d ≤ P.statePower ρ' d
-  | 0 => le_rfl
-  | d + 1 => times_mono (P.isWeight_statePower h d) (h.map _) (P.isWeight_statePower h' d) (h'.map _) (statePower_mono h h' l d) (Flag.map_mono _ l)
-
 theorem inf_le_statePower (h : IsWeight ρ) {a : ℕ → ℝ} (a0 : ∀ n, 0 ≤ a n) (d) :
     ((Finset.range d).inf fun n => P.copy n (ρ (a n))) ≤ P.statePower ρ d (∏ n ∈ .range d, a n) := by
   induction d with

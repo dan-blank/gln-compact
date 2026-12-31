@@ -31,9 +31,6 @@ theorem le_cut : N.B ≤ (C.cut N u a).B := fun _ => le_sup_left.trans (le_hull 
 theorem IsMod.size_anti (h : C.IsMod N) (e : N'.A = N.A) (l : N.B ≤ N'.B) (w) : N'.size w ≤ N.size w :=
   ENNReal.toReal_mono (dim_map_ne_top (h.finite w) _) (quot_mono (e.le w) (l w))
 
-theorem twice_mono {s t} (l : s ⊆ t) : (C.twice N v x s).B ≤ (C.twice N v x t).B :=
-  fun _ => hull_mono (sup_le_sup_left (biSup_mono fun _ m => Finset.product_subset_product_left l m) _)
-
 theorem twice_insert [DecidableEq I] {i s} (n : i ∉ s) : C.twice N v x (insert i s) = C.cut (C.cut (C.twice N v x s) (v i) (x i 0)) (v i) (x i 1) := by
   rw [twice, show insert i s ×ˢ Finset.range 2 = insert (i, 1) (insert (i, 0) (s ×ˢ .range 2)) by ext ⟨_, _⟩; grind, cuts_cons (by simp [n]),
     cuts_cons (by simp [n])]; rfl

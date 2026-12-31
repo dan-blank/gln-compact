@@ -12,19 +12,6 @@ open FormsAsCovers.Close (flow)
 variable {𝕃 : Lin} [World 𝕃] [Arith 𝕃] {n₀ : ℕ} [HasField n₀] [NeZero n₀] [IsPrincipalIdealRing (NumberField.RingOfIntegers (Fld n₀))] [FormsAsCovers.Graph.IsGauss (Fld n₀)] {Z : GaussianFoundations.Flow}
   {𝓦 : Integers.Cover (thetaCode 𝕃) Z} {Λ : LanglandsGroupTheory.Labels 𝓦 (Fld n₀)}
 
-variable (Λ) in
-theorem Weight.exists_flat {ψ : ℝ → ℝ} (cont : Continuous ψ) {u τ : ℝ} (pos : 0 < ψ u) (τ0 : 0 < τ) : ∃ r ∈ Set.Icc (ψ u) (2 * ψ u), ∃ U ∈ 𝓝 u, ∀ w : Weight Λ,
-    (flow Λ).pos '' tsupport w.ψ ⊆ U → ∃ ρ : C(w.zone.Space, ℝ), (∀ v, ψ (GaussianFoundations.Flow.pos _ (w.graph v)) = r * ρ v) ∧ ∀ v, |ρ v| ≤ 1 ∧ |ρ v - 1| ≤ τ := by
-  obtain ⟨e, e0, lt⟩ := exists_between (lt_min pos (half_pos (mul_pos τ0 pos)))
-  rw [lt_min_iff] at lt
-  have r0 := add_pos pos e0
-  refine ⟨ψ u + e, ⟨by linarith, by linarith⟩, _, (cont.tendsto u).eventually (eventually_abs_sub_lt _ e0), fun w sub =>
-    ⟨⟨_, (cont.comp ((show Continuous (flow Λ).pos by fun_prop).comp w.graph.2)).div_const (ψ u + e)⟩, fun v => (mul_div_cancel₀ _ r0.ne').symm, fun v => ?_⟩⟩
-  have near := abs_lt.1 (show |ψ ((flow Λ).pos (w.graph v)) - ψ u| < e from sub ⟨_, w.graph_mem (isClosed_tsupport w.ψ) (fun _ h => subset_tsupport _ h) v, rfl⟩)
-  change |ψ ((flow Λ).pos (w.graph v)) / _| ≤ 1 ∧ |ψ ((flow Λ).pos (w.graph v)) / _ - 1| ≤ τ
-  simp only [div_sub_one r0.ne', abs_div, abs_of_pos r0, div_le_iff₀ r0, abs_le]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith only [near, lt, e0, mul_pos τ0 e0]
-
 namespace Term
 
 variable {d : ℕ} [NeZero d]

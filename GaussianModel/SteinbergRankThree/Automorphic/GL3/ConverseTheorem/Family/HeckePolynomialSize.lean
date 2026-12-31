@@ -89,9 +89,6 @@ protected theorem mul (h : HasDegreeLE y b) (h' : HasDegreeLE y' B) : HasDegreeL
   obtain ⟨a, ha₁, a', ha', rfl⟩ := Finset.mem_add.1 (support_mul _ _ ha)
   simpa using add_le_add (h a ha₁) (h' a' ha')
 
-theorem eq_zero (h : HasDegreeLE y B) (hy : y < 0) : B = 0 :=
-  support_eq_empty.1 (Finset.eq_empty_of_forall_notMem fun a ha => by linarith [h a ha, monomialDegree_nonneg a])
-
 theorem mass_aeval_le (h : HasDegreeLE y B) {c : ℝ} (hc : 0 ≤ c) {f : Power k → Poly k}
     (hf : ∀ x ∈ B.vars, mass (f x) ≤ exp (c * deg x)) : mass (aeval f B) ≤ mass B * exp (c * y) := by
   rw [aeval_def, eval₂_eq, mass.eq_1 B, Finset.sum_mul]

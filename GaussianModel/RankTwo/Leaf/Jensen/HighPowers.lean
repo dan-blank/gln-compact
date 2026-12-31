@@ -138,23 +138,5 @@ protected theorem min (a b : α' → α) : V.Degree H n fun i z => min (W (a i) 
   simp only [x, Sum.elim_inl, Sum.elim_inr, Function.comp] at *
   rw [abs_le]; constructor <;> linarith [min_comm (W (a (e i)) z) (W (a (e j)) z)]
 
-protected theorem iInf [Finite γ] [Nonempty γ] (e : α' → γ → α) : V.Degree H n fun i z => ⨅ k, W (e i k) z := by
-  have := Fintype.ofFinite γ
-  suffices ∀ (s : Finset γ) (o : s.Nonempty), V.Degree H n fun (e : γ → α) z => s.inf' o fun k => W (e k) z by
-    simpa only [inf'_univ_eq_ciInf] using (this univ univ_nonempty).comp e
-  intro s o
-  induction o using Finset.Nonempty.cons_induction with
-  | singleton k => exact h.comp fun e : γ → α => e k
-  | cons k s _ o ih => simpa [inf'_cons o] using ih.min (fun e _ => e k) id
-
-protected theorem inf' (s : α' → Finset α) (o : ∀ i, (s i).Nonempty) : V.Degree H n fun i z => (s i).inf' (o i) (W · z) := by
-  classical
-  have key {β : Type} [Finite β] (e : β → α') : V.Degree H n fun i z => (s (e i)).inf' (o _) (W · z) := by
-    let f (i) (k : Option (Σ j, s (e j))) := k.elim (o (e i)).choose fun k => if k.1 = i then k.2.1 else (o (e i)).choose
-    convert h.iInf f using 3 with i z
-    exact le_antisymm (le_ciInf fun k => inf'_le _ (by have := (o (e i)).choose_spec; cases k <;> simp only [f] <;> grind))
-      (le_inf' _ _ fun k m => (Finite.ciInf_le _ (some ⟨i, k, m⟩)).trans (by simp [f]))
-  exact ⟨fun i j => (key ![i, j]).regular 0 1, fun e => (key e).approx id⟩
-
 end Place.Degree
 end RankTwoForms.Leaf

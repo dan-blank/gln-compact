@@ -205,15 +205,4 @@ theorem exists_packed (r : k.Rich) (i : k ≤ F) (n' : k N') (n : k N) (a : F A)
     simp [mul_div_assoc]
   exact ⟨_, _, h n' (o 0), h n (o 1), Sys.isSub_sys (k.pack m n') (by gcongr) _⟩
 
-theorem le_rawHull_pow (r : k.Rich) (l : 0 ≤ Λ) (kn : k N) (kp : k P) (n : On S N) (a : On S A) (p : On Sᶜ P) (b : On Sᶜ B) :
-    rawHull k Λ N A * exc P B ≤ rawHull k Λ (N ⊓ P.pow ι) (A ⊔ B.pow ι) := by
-  obtain z | z := (exc_nonneg P B).eq_or_lt
-  · simpa [← z] using unnormalisedHull_nonneg l
-  obtain ⟨-, X, -, x, -⟩ := exists_packed (F := ⊤) (A := A) r le_top kn kn trivial le_rfl
-  have o : (sys P B).Over k ⊤ := ⟨by simpa, trivial, by simpa⟩
-  have e := x.hull .one l
-  rw [Sys.one_def, rawWith_eq n a (Class.top _) (Class.bot _), ← Sys.one_def] at e
-  grw [← le_div_iff₀ z, ← rawWith_eq n a p b, x.hull o l, ← Sys.hull_le_mul r x.source o l]
-  exacts [by simpa using e.le, exc_nonneg ..]
-
 end SteinbergRankThree.Hodge

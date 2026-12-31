@@ -22,9 +22,6 @@ theorem Tame.pow (s : I.Tame f) (n : ℕ) : I.Tame fun i => f i ^ n := (s.is.pow
 theorem Tame.max (s : I.Tame f) (t : I.Tame g) : I.Tame fun i => max (f i) (g i) :=
   (s.abs.add t.abs).of_le <| .of_forall fun _ => abs_max_le_max_abs_abs.trans (by simp)
 
-theorem Tame.min (s : I.Tame f) (t : I.Tame g) : I.Tame fun i => min (f i) (g i) :=
-  (s.abs.add t.abs).of_le <| .of_forall fun _ => abs_min_le_max_abs_abs.trans (by simp)
-
 theorem Tame.floor (s : I.Tame f) : I.Tame fun i => ⌊f i⌋₊ := s.mono <| .of_forall fun i => by
   simpa using (Nat.cast_le.2 (Nat.floor_mono (le_abs_self (f i)))).trans (Nat.floor_le (abs_nonneg _))
 
@@ -34,10 +31,6 @@ theorem Tame.ceil (s : I.Tame f) : I.Tame fun i => ⌈f i⌉₊ := (s.floor.add 
 theorem tame_log_U (I : Index) : I.Tame fun i => Real.log (I.U i) := fun c hc => by
   filter_upwards [I.tendsto.eventually (isLittleO_log_rpow_atTop hc).eventuallyLE] with i h
   simpa [abs_of_pos (Real.rpow_pos_of_pos (I.U_pos i) c)] using h
-
-theorem not_tame_rpow (I : Index) {c : ℝ} (hc : 0 < c) : ¬I.Tame fun i => I.U i ^ c := fun h => by
-  obtain ⟨i, a, b⟩ := ((h _ (half_pos hc)).and (I.tendsto.eventually_gt_atTop 1)).exists
-  exact (le_of_abs_le a).not_gt (Real.rpow_lt_rpow_of_exponent_lt b (half_lt_self hc))
 
 theorem Tiny.of_le (t : I.Tiny g) (le : ∀ᶠ i in I.𝒰, |f i| ≤ g i) : I.Tiny f :=
   t.mono (le.mono fun _ h => h.trans (le_abs_self _))
@@ -204,8 +197,6 @@ theorem out_of_nat {n : I → ℕ} (s : I.IsTameRepresentative (fun i => n i) a)
 
 theorem out_zero (I : Index) : ∀ᶠ i in I.𝒰, (0 : I.K).out i = 0 := by simpa using out_of_nat (I.is_natCast 0)
 theorem out_one (I : Index) : ∀ᶠ i in I.𝒰, (1 : I.K).out i = 1 := by simpa using out_of_nat (I.is_natCast 1)
-theorem out_natCast (I : Index) (n : ℕ) : ∀ᶠ i in I.𝒰, (n : I.K).out i = n := out_of_nat (I.is_natCast n)
-
 theorem out_add (a b : I.K) : ∀ᶠ i in I.𝒰, (a + b).out i = a.out i + b.out i :=
   (Germ.coe_eq (g := a.out + b.out)).1 (by simp only [Germ.coe_add, coe_out, map_add])
 
@@ -339,14 +330,10 @@ theorem sqrt_nonneg (a : I.K) : 0 ≤ a.sqrt := I.is_zero.le a.is_out.sqrt (by s
 theorem sq_sqrt (h : 0 ≤ a) : a.sqrt ^ 2 = a :=
   (a.is_out.sqrt.pow 2).unique a.is_out ((out_nonneg h).mono fun _ => Real.sq_sqrt)
 
-theorem sqrt_sq (h : 0 ≤ a) : (a ^ 2).sqrt = a := (sq_eq_sq₀ (sqrt_nonneg _) h).1 (sq_sqrt (sq_nonneg a))
 theorem sqrt_pos (h : 0 < a) : 0 < a.sqrt := by nlinarith [sq_sqrt h.le, a.sqrt_nonneg]
 
 @[gcongr] theorem sqrt_le_sqrt (h : a ≤ b) : a.sqrt ≤ b.sqrt :=
   a.is_out.sqrt.le b.is_out.sqrt ((le_iff_out.1 h).mono fun _ => Real.sqrt_le_sqrt)
-
-theorem sqrt_mul (h : 0 ≤ a) (b : I.K) : (a * b).sqrt = a.sqrt * b.sqrt :=
-  (a.is_out.mul b.is_out).sqrt.unique (a.is_out.sqrt.mul b.is_out.sqrt) ((out_nonneg h).mono fun _ k => Real.sqrt_mul k _)
 
 theorem exists_root (h : 0 ≤ a) {n : ℕ} (hn : n ≠ 0) : ∃ b ≥ 0, b ^ n = a := by
   have e := (out_nonneg h).mono fun i k => Real.rpow_inv_natCast_pow k hn

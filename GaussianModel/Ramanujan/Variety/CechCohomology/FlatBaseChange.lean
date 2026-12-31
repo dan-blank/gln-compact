@@ -18,23 +18,6 @@ def cohomologyBaseChange : f.Pull (X.H i M) →ₗ[Y.A] Y.H i (f.Pull M) := f.de
 
 @[simp] theorem cohomologyBaseChange_toPull (c : X.H i M) : f.cohomologyBaseChange i M (f.toPull _ c) = f.mapH i (f.toPull M) c := f.descLin_toPull ..
 
-theorem cohomologyBaseChange_bijective (flat : f.ring.Flat) (hf : X.irr.map f.ring ≤ Y.irr.radical) : Bijective (f.cohomologyBaseChange i M) := by
-  let := f.ring.toAlgebra
-  have : Module.Flat X.A Y.A := flat
-  let v (L : Type) [AddCommGroup L] [Module X.A L] : L ⊗[X.A] Y.A →ₛₗ[f.ring] f.Pull L :=
-    ⟨(TensorProduct.comm X.A L Y.A).toAddHom, fun a x => ((TensorProduct.comm X.A L Y.A).map_smul a x).trans (algebraMap_smul Y.A a _).symm⟩
-  have b (L : Type) [AddCommGroup L] [Module X.A L] : Bijective (v L) := (TensorProduct.comm X.A L Y.A).bijective
-  have e (L : Type) [AddCommGroup L] [Module X.A L] (m : L) (b : Y.A) : v L (m ⊗ₜ b) = b • f.toPull L m := tmul_eq_smul_one_tmul b m
-  clear_value v
-  rw [← Bijective.of_comp_iff _ (b _)]
-  convert (f.mapH_bijective hf _ (b M) i).comp (X.tensorH M i X.A Y.A).bijective using 1
-  ext x
-  dsimp only [Function.comp_apply]
-  induction x with
-  | add x y h h' => simp only [map_add, h, h']
-  | tmul c x =>
-    rw [tensorH_apply, toTensorH_tmul, f.mapH_natural (f.toPull M) _ _ (x • .id) fun m => e M m x]
-    simp [e]
 end
 
 variable [Algebra k K] [f.Linear]
@@ -112,9 +95,6 @@ theorem eq_bot (h : M.deg g = ⊥) : N.deg (f.deg g) = ⊥ := by
   rw [← Submodule.subsingleton_iff_eq_bot] at h ⊢
   exact (E.part g).symm.toEquiv.subsingleton
 
-theorem eq_bot_iff [Module.FaithfullyFlat k K] : N.deg (f.deg g) = ⊥ ↔ M.deg g = ⊥ := by
-  simp only [← Submodule.subsingleton_iff_eq_bot, ← (E.part g).toEquiv.subsingleton_congr, Module.FaithfullyFlat.subsingleton_tensorProduct_iff_right]
-
 theorem bijective_toH_part_iff_lTensor [Module.Flat k K] : Bijective (N.toH.part (f.deg g)) ↔ Bijective ((M.toH.part g).lTensor K) := by
   rw [← Bijective.of_comp_iff _ (E.part g).bijective, ← ((E.H 0).part g).bijective.of_comp_iff' ((M.toH.part g).lTensor K)]
   refine iff_of_eq (congrArg _ (funext fun x => ?_))
@@ -126,10 +106,6 @@ theorem bijective_toH_part_iff_lTensor [Module.Flat k K] : Bijective (N.toH.part
 theorem good [Module.Flat k K] (h : M.Good g) : N.Good (f.deg g) :=
   Mod.good_iff_part.2 ⟨E.bijective_toH_part_iff_lTensor.2 ((LinearEquiv.ofBijective _ (Mod.good_iff_part.1 h).1).lTensor K).bijective,
     fun i => (E.H _).eq_bot (h.higher i)⟩
-
-theorem good_iff [Module.FaithfullyFlat k K] : N.Good (f.deg g) ↔ M.Good g := by
-  simp only [Mod.good_iff_part, E.bijective_toH_part_iff_lTensor, Module.FaithfullyFlat.lTensor_bijective_iff_bijective]
-  exact and_congr_right' (forall_congr' fun i => (E.H _).eq_bot_iff)
 
 omit E
 variable {k K : Type} [Field k] [Field K] [Algebra k K] {X : Variety k} {Y : Variety K} {f : Map Y X} [f.Linear] {M : X.Mod} {N : Y.Mod}
@@ -177,9 +153,6 @@ def extendH (M : Type) [AddCommGroup M] [Module X.A M] : K ⊗[k] X.H i M ≃ₗ
     have : IsScalarTower k X.A M := .of_algebraMap_smul fun _ _ => rfl
     Map.scalars_mapH_bijective _ _ Ideal.le_radical (scalars_toPull K M) i
 
-theorem extendH_tmul (M : Type) [AddCommGroup M] [Module X.A M] (a : K) (c : X.H i M) :
-    X.extendH K i M (a ⊗ₜ c) = a • (X.extendMap K).mapH i ((X.extendMap K).toPull M) c := rfl
-
 namespace Mod
 variable (M : X.Mod) (g : X.G)
 
@@ -192,9 +165,6 @@ variable {M g} in
 theorem Good.extend (h : M.Good g) : ((X.extendMap K).pull M).Good g := (M.extends_pull K).good h
 
 variable {k : Type} [Field k] {X : Variety k} (K : Type) [Field K] [Algebra k K] (M : X.Mod)
-
-theorem h_extend (i : ℕ) (g : X.G) : ((X.extendMap K).pull M).h i g = M.h i g := (M.extends_pull K).h_eq i g
-theorem euler_extend (g : X.G) : ((X.extendMap K).pull M).euler g = M.euler g := (M.extends_pull K).euler g
 
 end Mod
 end RamanujanBound.Variety

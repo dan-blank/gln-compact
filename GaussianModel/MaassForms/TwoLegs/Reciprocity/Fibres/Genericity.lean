@@ -146,18 +146,4 @@ theorem generic {X : L.Sub ι} (a : c.Alg X) : ∀ᶠ D in parts c, HasGenericTy
       (c.tr u).dist_eq a (c.alg_of_expr (b n)), dist_comm, d]; simp
   exact ((h n).2 ξ ξ' same Y).imp fun r t => ⟨near ξ t.1, near ξ' t.2⟩
 
-variable (c) in
-theorem exists_part {P : Class L} (n : P.IsCountable) (l : P ≤ c.Alg) : ∃ y : c.Point, y.Fine ∧ P ≤ y.Dom ∧ ∀ ⦃ι : Type⦄ [Finite ι] ⦃X Y : L.Sub ι⦄, P X → c.C Y →
-    Tendsto (fun u => exc (y (c.tr u X)) Y) (Frozen.far Z) (𝓝 (exc X Y)) := by
-  obtain ⟨y, h, fine⟩ := (eventually_parts.1 (eventually_countable_forall.2 fun k : ℕ => (eventually_countable_ball (n (Fin k))).2 fun X m =>
-    (parts_mem (l m)).and (generic (l m)))).1.and Curve.fine |>.exists
-  have dom : P ≤ y.Dom := fun ι _ X m => by simpa using Class.reindex _ (e := (Finite.equivFin ι).symm) (h _ _ (P.reindex (e := Finite.equivFin ι) m)).1
-  refine ⟨y, fine, dom, fun ι _ X Y m const => ?_⟩
-  let e := Finite.equivFin ι
-  obtain ⟨r, t, t'⟩ := (h _ _ (P.reindex (e := e) m)).2 (.ofPEmb y.emb le_rfl fun g X _ => y.map_perm g X) (.ofPEmb (.id _) le_rfl fun _ _ _ => rfl)
-    (fun _ _ _ => y.map_const) (Y.reindex e)
-  simp only [GaussianFoundations.PPoint.ofPEmb_apply, (c.tr _).map_reindex e (l m), y.emb.map_reindex e (y.dom_tr _ (dom m)), excess_reindex] at t t'
-  rwa [tendsto_nhds_unique t' ((tendsto_const_nhds (x := exc X Y)).congr fun u => ?_)] at t
-  rw [← (c.tr u).exc_apply_apply (l m) (c.alg_of_const const), c.tr_const const]; exact (excess_reindex ..).symm
-
 end Maass.Legs.ReciprocityClassField.Fibres

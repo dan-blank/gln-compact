@@ -77,11 +77,7 @@ def lift (Ψ : Test (Fin n × Fin j) ℂ) (Y : Mat (frank n) j (Fld n)) : ℂ :=
 variable (Ψ : Test (Fin n × Fin j) ℂ)
 
 theorem lift_apply (Y) : lift Ψ Y = Ψ.mat (cols n Y) := rfl
-theorem mat_eq_lift : Ψ.mat = fun X => lift Ψ ((cols n).symm X) := by simp [lift]
-theorem lift_injective : Function.Injective (lift (n := n) (j := j)) := fun _ _ h => Test.mat_ext fun _ => by simp only [mat_eq_lift, h]
 theorem lift_turn (γ : GA j (Fld n)) (Y) : lift (turn γ Ψ) Y = lift Ψ (Y * γ.1) := by simp [lift, rmul_cols]
-theorem lift_slide (g) (Y) : lift (slide (resGL n g) 1 Ψ) Y = lift Ψ (g.1 * Y) := by simp [lift, restrictScalarsGL_mul_cols]
-theorem integral_lift : ∫ y : Fin (frank n) × Fin j → Adele (Fld n), lift Ψ (of y.curry) = ∫ x, Ψ x := integral_cols Ψ.mat
 @[fun_prop] theorem continuous_lift : Continuous (lift Ψ) := Ψ.continuous.comp (continuous_pi fun _ => continuous_cols.matrix_elem ..)
 
 variable {Ψ} in

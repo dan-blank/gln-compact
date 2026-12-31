@@ -113,8 +113,6 @@ theorem covers [Complete Ω] (r : k.Rich) (x : X.Over k F) (y : Y.Over k F') : C
 
 end Incl
 
-theorem incl_mul_const (X : Sys Ω) (q : k Q) (z : Q ≠ ⊥) : Incl k 0 X (X * sys Q ⊥) := (Incl.refl ..).of_mul_const q z
-
 variable [Complete Ω]
 
 theorem covers_mul (r : k.Rich) (x : X.Over k F) (y : Y.Over k F') : Covers k 0 (X * Y) X := fun M m Λ l => by

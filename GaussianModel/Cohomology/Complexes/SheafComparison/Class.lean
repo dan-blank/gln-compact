@@ -128,15 +128,6 @@ theorem chi_cl (f : isFin _ E) (g : X.G) : ClassSpace.chi (ClassSpace.twist g E.
         simp [cohomologyDim_of_sheaf s, M.dimH_of_width (i := j) (by simpa using m)]
 
 variable (X) in
-theorem exists_lift.{u} : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [Ring R] [Norm R] [Neumann R] [Algebra k R] (B : Type u) [NormedAddCommGroup B] [NormedSpace ℝ B]
-    [CompleteSpace B] (ν : Cx X R → B), Additive ν → ∀ c ≥ (0 : ℝ), (∀ E, isFin _ E → ‖ν E‖ ≤ c * (esize E).toReal) →
-      ∃ T : ClassSpace X R →L[ℝ] B, (∀ x, ‖T x‖ ≤ c * C * ‖x‖) ∧ ∀ E, isFin _ E → T (Derived.cl E) = ν E := by
-  refine (exists_esize_of_le X).imp fun C ⟨p, h⟩ => ⟨p, fun R _ _ _ _ B _ _ _ ν a c q l => ?_⟩
-  refine (ClassSpace.exists_lift (μ := fun M => ν ((of X R).obj M)) (fun _ _ _ s e _ g => a (isExt_of_short s) (isFin_of e) (isFin_of g)) (mul_nonneg q p)
-    fun M r => by have s := r.isSheaf X.ample_pol; grw [l _ (isFin_of s), (h R M s).1, mul_assoc]).imp fun T ⟨b, e⟩ => ⟨b, fun E f => ?_⟩
-  exact Additive.unique (ν := fun E => T E.cl) (fun _ _ _ t e g => by simp only [t.cl e g, map_add]) a (fun M s => by rw [cl_of s, e M s]) f
-
-variable (X) in
 theorem exists_norm_cl_le_of_degrees (b m : ℕ) : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [Ring R] [Norm R] [Neumann R] [Algebra k R] (E : Cx X R), isFin _ E →
     E.Degrees b (Icc (-m) 0) → ‖E.cl‖ ≤ C * (esize E).toReal := by
   induction m generalizing b with

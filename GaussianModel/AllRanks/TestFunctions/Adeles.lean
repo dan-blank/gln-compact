@@ -38,14 +38,12 @@ def divisible : Filter ℕ where
   sets_of_superset := fun ⟨N, n, h⟩ l => ⟨N, n, fun M m d => l (h M m d)⟩
   inter_sets := fun ⟨N, n, h⟩ ⟨N', n', h'⟩ => ⟨N * N', mul_ne_zero n n', fun M m d => ⟨h M m (dvd_of_mul_right_dvd d), h' M m (dvd_of_mul_left_dvd d)⟩⟩
 
-theorem eventually_divisible {P : ℕ → Prop} : (∀ᶠ M in divisible, P M) ↔ ∃ N ≠ 0, ∀ M ≠ 0, N ∣ M → P M := Iff.rfl
 theorem divisible_ne_zero : ∀ᶠ M in divisible, M ≠ 0 := ⟨1, one_ne_zero, fun _ m _ => m⟩
 theorem divisible_dvd {N : ℕ} (n : N ≠ 0) : ∀ᶠ M in divisible, N ∣ M := ⟨N, n, fun _ _ d => d⟩
 instance : divisible.NeBot := forall_mem_nonempty_iff_neBot.1 fun _ ⟨N, n, h⟩ => ⟨N, h N n dvd_rfl⟩
 
 def toFinite : 𝔸f ≃+* FiniteAdeleRing (𝓞 ℚ) ℚ := model.equiv
 
-theorem continuous_toFinite : Continuous toFinite := model.continuous
 theorem continuous_toFinite_symm : Continuous toFinite.symm := model.continuous_symm
 
 def toMixed : ℝ ≃+* mixedEmbedding.mixedSpace ℚ := .ofBijective (algebraMap ℝ _) <|

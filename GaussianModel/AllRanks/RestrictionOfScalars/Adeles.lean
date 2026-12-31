@@ -36,7 +36,6 @@ theorem adeleCoordEquiv_algebraMap (c) : adeleCoordEquiv n (algebraMap (Fld n) _
 theorem adeleInclusion_rat (q : ℚ) : adeleInclusion n (algebraMap ℚ 𝔸 q) = algebraMap (Fld n) _ q := (adele n).lift_rat q
 
 def adelicLinearForm₂ : Adele (Fld n) →+ 𝔸 := (adele n).form
-theorem adelicLinearForm₂_apply (x) : adelicLinearForm₂ n x = adeleCoordEquiv n x 0 := rfl
 @[fun_prop] theorem continuous_adelicLinearForm₂ : Continuous (adelicLinearForm₂ n) := (continuous_apply 0).comp (adeleCoordEquiv n).continuous
 theorem adelicLinearForm₂_adeleInclusion_mul (r x) : adelicLinearForm₂ n (adeleInclusion n r * x) = r * adelicLinearForm₂ n x := (adele n).form_lift_mul r x
 theorem adelicLinearForm₂_algebraMap (c) : adelicLinearForm₂ n (algebraMap (Fld n) _ c) = algebraMap ℚ 𝔸 (fieldLinearForm n c) := (adele n).form_emb c
@@ -51,7 +50,6 @@ theorem adelicCoordinates_symm_apply (u i) : (adelicCoordinates n).symm u i = �
 @[fun_prop] theorem continuous_adelicCoordinates₃ : Continuous (adelicCoordinates n) := (adelicCoordinates n).continuous
 @[fun_prop] theorem continuous_adelicCoordinates_symm : Continuous (adelicCoordinates n).symm := (adelicCoordinates n).symm.continuous
 theorem adelicCoordinates_smul (r x) : adelicCoordinates n (adeleInclusion n r • x) = r • adelicCoordinates n x := (adele n).vec_smul r x
-theorem adelicCoordinates_symm_smul (r : 𝔸) (u) : (adelicCoordinates n).symm (r • u) = adeleInclusion n r • (adelicCoordinates n).symm u := (adele n).vec_symm_smul r u
 theorem adelicCoordinates_rat (t : Fin (frank n) → Fld n) : adelicCoordinates n (fun i => algebraMap (Fld n) _ (t i)) = rat (restrictionCoordinates n t) := (adele n).vec_emb t
 theorem adelicCoordinates_symm_rat (t) : (adelicCoordinates n).symm (rat t) = fun i => algebraMap (Fld n) _ ((restrictionCoordinates n).symm t i) :=
   (adelicCoordinates n).injective (by simp [adelicCoordinates_rat])
@@ -61,17 +59,13 @@ def resMat : Matrix (Fin (frank n)) (Fin (frank n)) (Adele (Fld n)) →+* Matrix
 def resGL : GA (frank n) (Fld n) →* GL (Fin n) 𝔸 := (adele n).gl
 
 theorem resMat_eq : resMat n = (adele n).mat := rfl
-theorem restrictScalarsGL_eq : resGL n = (adele n).gl := rfl
 theorem val_restrictScalarsGL (g) : (resGL n g).1 = resMat n g.1 := rfl
 theorem resMat_adelicCoordinates (A x) : resMat n A *ᵥ adelicCoordinates n x = adelicCoordinates n (A *ᵥ x) := (adele n).mat_vec A x
 theorem restrictScalarsGL_adelicCoordinates (g x) : (resGL n g).1 *ᵥ adelicCoordinates n x = adelicCoordinates n (g.1 *ᵥ x) := resMat_adelicCoordinates n g.1 x
 theorem resMat_restrictionIndexEquiv (A p q) : resMat n A (restrictionIndexEquiv n p) (restrictionIndexEquiv n q) = adeleCoordEquiv n (A p.1 q.1 * algebraMap (Fld n) _ (fieldBasis n q.2)) p.2 := (adele n).mat_restrictionIndexEquiv A p q
 theorem resMat_injective : Function.Injective (resMat n) := (adele n).mat_injective
 theorem restrictScalarsGL_injective : Function.Injective (resGL n) := (adele n).gl_injective
-theorem resMat_comm (A c) : resMat n A * multIn n 𝔸 c = multIn n 𝔸 c * resMat n A := (adele n).mat_comm A c
 theorem restrictScalarsGL_mem (g) : resGL n g ∈ linearGL n := (adele n).gl_mem g
-variable {n} in
-theorem exists_resMat {M} (h : ∀ c, M * multIn n 𝔸 c = multIn n 𝔸 c * M) : ∃ A, resMat n A = M := ⟨_, (adele n).mat_restrictScalarsLeftInverse h⟩
 variable {n} in
 theorem exists_restrictScalarsGL_eq {g} (h : g ∈ linearGL n) : ∃ A, resGL n A = g := (adele n).exists_gl h
 theorem range_restrictScalarsGL : (resGL n).range = linearGL n := le_antisymm (by rintro _ ⟨g, rfl⟩; exact restrictScalarsGL_mem n g) fun _ => exists_restrictScalarsGL_eq
@@ -159,19 +153,10 @@ def resMatR : Matrix (Fin (frank n)) (Fin (frank n)) (mixedSpace (Fld n)) →+* 
 def restrictScalarsReal : GL (Fin (frank n)) (mixedSpace (Fld n)) →* GL (Fin n) ℝ := (Restriction.arch n).gl
 
 theorem realVectorCoords_eq (x) : realVectorCoords n x = (Restriction.arch n).vec x := rfl
-theorem val_restrictScalarsReal (g) : (restrictScalarsReal n g).1 = resMatR n g.1 := rfl
 theorem real_adelicCoordinates (x) : real (adelicCoordinates n x) = WithLp.toLp 2 (realVectorCoords n fun i => arch (x i)) := congrArg (WithLp.toLp 2) ((Restriction.hom_arch n).vec x).symm
-theorem realVectorCoords_rat (t : Fin (frank n) → Fld n) : realVectorCoords n (fun i => mixedEmbedding _ (t i)) = fun i => (restrictionCoordinates n t i : ℝ) := (Restriction.arch n).vec_emb t
 theorem resMatR_realVectorCoords (A x) : resMatR n A *ᵥ realVectorCoords n x = realVectorCoords n (A *ᵥ x) := (Restriction.arch n).mat_vec A x
-theorem multIn_realVectorCoords (c x) : multIn n ℝ c *ᵥ realVectorCoords n x = realVectorCoords n fun i => mixedEmbedding _ c * x i := by
-  rw [← (Restriction.arch n).mat_emb]; exact (resMatR_realVectorCoords n _ x).trans (congrArg _ (funext (mulVec_diagonal _ _)))
-theorem resMat_real (A) : (resMat n A).map Prod.fst = resMatR n (A.map arch) := ((Restriction.hom_arch n).mat A).symm
 theorem realGL_restrictScalarsGL (g) : realGL (resGL n g) = restrictScalarsReal n (compArch g) := ((Restriction.hom_arch n).gl g).symm
 theorem restrictScalarsReal_injective : Function.Injective (restrictScalarsReal n) := (Restriction.arch n).gl_injective
-theorem restrictScalarsReal_mem (g) : restrictScalarsReal n g ∈ linearIn n ℝ := (Restriction.arch n).gl_mem g
-variable {n} in
-theorem exists_restrictScalarsReal_eq {g} (h : g ∈ linearIn n ℝ) : ∃ A, restrictScalarsReal n A = g := (Restriction.arch n).exists_gl h
-
 attribute [irreducible] adelicLinearForm₂ adelicCoordinates resMat resGL resEquiv adeleMulMatrix ideleGL realVectorCoords
 
 variable {n}

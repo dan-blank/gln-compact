@@ -22,11 +22,6 @@ theorem isScalar_slice (along : ∀ l, (s.term l).IsAlong 𝓑 Z) (p : Weak.ampl
   split; exacts [Term.isScalar_clean m (s.outlet l) (s.le l) (s.low l) (s.high l) (𝒯 l) p T,
     Term.isScalar m (s.outlet l) (s.le l) (s.high l) (Weak.isConvex_of_ample p) T]
 
-theorem IsStableUnderFixedScalars.spread {V x y} {r : ∀ l, (s.leaf m l).Row ((x : _ → _) l) ((y : _ → _) l) 0} (k : s.IsStableUnderFixedScalars m Q (relation r V)) (along : ∀ l, (s.term l).IsAlong 𝓑 Z) {b : Deg H}
-    (p : Weak.ample H b) (q : Cvx (a - b).1) : s.IsStableUnderFixedScalars m Q (Pairs.spread 𝒯 Sum.isLeft V r b (a - b) a) :=
-  have am : Weak.ample H a := add_sub_cancel b a ▸ (Weak.ample H).add p q
-  Robustness.Along.IsScalar.spread (s.stem m along) 𝒯 Sum.isLeft (Weak.isConvex_of_ample p) q (k.map site along .zero (Weak.isConvex_of_ample am)) (isScalar_slice site along am .univ _)
-
 set_option maxHeartbeats 400000 in
 theorem exists_baseSurjectionDatum_summands [Countable I] (splits : B.SplitsAt 𝒰) (big : 𝕏.IsBig H) (consts : ∀ x, f x ∈ B.consts) (inv : s.Inverts m 𝒯) {O : Robustness.Compare.Order 𝕏 H}
     (taken : O.taken = Q.site ⁻¹' B.sites) (am : Weak.ample H O.p) {pull S 𝓒} {low : 𝕏₀.Lower 𝕏 pull} (base : Robustness.Along.IsBase (Y := 𝕏.self) O.Z low S 𝓒)

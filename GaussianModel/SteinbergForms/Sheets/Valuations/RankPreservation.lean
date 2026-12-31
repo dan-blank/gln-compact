@@ -64,15 +64,4 @@ theorem map (f : 𝔊.Hom 𝔊') : 𝔊'.Typical N φ :=
   ⟨h.pos, by simpa using t.hasFrobenius h.frobenius, h.contracts, fun f _ => t.rk_map f⟩
 end Typical
 
-theorem Typical.isFrob [Sheaves O.L] [Places O.L] {N : GaussianFoundations.Integers.Cover O.codes.Θ Z} (h : 𝔊.Typical N φ) {F : Type} [Field F] [NumberField F] {i}
-    {𝔭 : Ideles.Place F} {Λ : LanglandsGroupTheory.Labels N F} {p : Nat.Primes} {Q} (e : ℓ = p.1) (one : (Ideles.pnorm 𝔭).Prime) (m : φ ∈ frobeniusAt N i Q p 𝔭)
-    (q : ∀ x, Q x → ∀ 𝔭, Maass.Legs.Selects O.codes.Θ.primes (RayClassTheory.primeDiv O.W i) x.1 x.2 𝔭 →
-      ∀ θ ∈ N.act.periods x.2, Z.pos θ = Real.log x.1 → ∃ u : Λ.group, u = θ ^ LanglandsGroupTheory.primeDegree 𝔭 ∧ Λ.IsFrob 𝔭 u) : ∃ m, Λ.IsFrob 𝔭 ⟨φ, m⟩ := by
-  have d : LanglandsGroupTheory.primeDegree 𝔭 = 1 := ArithmeticFunction.cardFactors_apply_prime one
-  obtain ⟨_, _, -, s, -⟩ := closure_nonempty_iff.1 ⟨_, m⟩
-  obtain ⟨u, c, rfl⟩ := closure_minimal (t := Subtype.val '' {u : Λ.group | LanglandsGroupTheory.toClassFlow (Λ.cls u) = LanglandsGroupTheory.toClassFlow ↑(Ideles.primeClass 𝔭)})
-    (by rintro z ⟨v, a, s, per, pos⟩; exact (q _ a 𝔭 s z per pos).imp fun u k => ⟨congrArg _ k.2.cls, by simpa [d] using k.1⟩)
-    ((Λ.group.isClosed_of_isOpen Λ.isOpen).isClosedMap_subtype_val _ (isClosed_eq (LanglandsGroupTheory.toClassFlow.comp Λ.cls).continuous continuous_const)) m
-  exact ⟨u.2, LanglandsGroupTheory.injective_toClassFlow c, p, u, s.mem, ⟨e ▸ h.pos, _, _, _, h.frobenius.period, e ▸ h.pos ▸ h.frobenius.length⟩, by simp [d]⟩
-
 end SteinbergForms.GroundField

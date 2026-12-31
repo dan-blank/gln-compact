@@ -12,21 +12,6 @@ open OpHom (ofFEmb)
 
 local notation "I" => ℕ × ℕ × ℕ
 
-theorem Host.kills_and_misses {F P : Type} [OpField F] [Divisors P] {d n m : ℕ} [NeZero d] {X : Model P d} {Y : X.Over} {H : (convex P).Convex} [Consts Y.C F] [Serves Y.C F]
-    {S : Exchange Y.C F} {T : NearSectionPair H S} {B : Ground} {A : B.Tame tripleUltrafilter} (h : Host A S.toTwin) (p : Placing B T) {E : Y.Sheaf H} (tidy : E.IsTidy (CategoryTheory.CategoryStruct.id E.M))
-    (big : X.IsBig H) (L : Flat fun _ => E.M) (pencils : T.HasPencils) {Z a : Deg H} {ζ : X.E n} (band : IsPoles Z ζ) {x} (mats : T.AreMatrices ζ x)
-    (deep : ∀ ε > 0, ∀ᶠ l in late, ∃ t ∈ B.ring, letI g := placed h.ψ p.J (QuaternionForms.move T.free (x l)) * t; g ∈ B.ring ∧ 1 - ε ≤ B.depth m g ∧ B.depth m t ≤ ε)
-    (c : B.Cell tripleUltrafilter) (k : Grand.Limit.IsConvex a.1) :
-    letI R := Sites.inner ((h.sites p).rows tidy big L pencils)
-    R.on c m a (a + Z) 1 = 0 ∧ ∀ ⦃f : Deg H⦄ ⦃φ : X.E n⦄, IsPoles f φ → (∀ v, X.val n v φ ≤ 0 ∨ X.val n v ζ ≤ 0) → (∀ t : ℚ, ∃ x, T.AreMatrices (t • φ) x) →
-      ∃ w : Matrix (Fin (R.n a)) (Fin (R.n (a + f))) (Op (c.Λ m).L), w * R.on c m a (a + f) 1 = R.on c m a a 1 ∧ R.on c m a (a + f) 1 * w = R.on c m (a + f) (a + f) 1 := by
-  have := E.plain.space
-  have kills (a : Deg H) (k : Grand.Limit.IsConvex a.1) := Sites.HasPoles.on_eq_zero (a := a) (b := a + Z)
-    (mats.hasPoles (N := h.sites p) (ψ := fun x => placed h.ψ p.J (QuaternionForms.move T.free x)) (fun _ => (limHom_move ..).trans (limHom_mk ..)) deep
-      (by rw [add_sub_cancel_left, band]; exact fun _ => le_max_left ..) c) _ ((h.sites p).isThick_rows tidy big L pencils) big (by simpa using band.isConvex) (band.joins Y k).1
-  exact ⟨kills a k, fun f φ poles miss roots => Sites.exists_inverse_of_miss c m _ E.regular (T.isConvex zero_le_one) big ((h.sites p).isThick_rows tidy big L pencils) band kills poles miss
-    (fun t => let ⟨_, h⟩ := roots t; let ⟨_, _, h⟩ := h (.of_forall fun _ => trivial); ⟨_, h⟩) k⟩
-
 variable {L : Lin} [World L] [Arith L] {F : CoverField L} {𝓣 : F.Two} {G : Set (Op F.lin)} {P P' : Type} {d d' : ℕ} [FormsAsCovers.Graph.Meets d P] [Divisors P'] {W : Counted P}
   (H : Marked F W) (B : Diagonal.Base 𝓣 G) {ψ : W.E} {u : ℕ → Op F.Sq}
 
@@ -34,15 +19,6 @@ structure HasMatrices (A : W.Atlas) (ψ : W.E) (u : ℕ → Op F.Sq) : Prop wher
   isUnit (i : ℕ) : IsUnit (u i)
   fixes (i : ℕ) : Fixes B (u i)
   tendsto (n : ℕ) : ψ ∈ (A.piece n).V → ∀ Y : A.model.Over, Tendsto (fun i => Y.embed (Y.change.hom (H.hom (u i)))) late (Y.nearby (W.val · ψ))
-
-theorem exists_matrices (onto : ∀ A : W.Ω.Sub (Unit ⊕ Unit), ∃ X, H.emb X = A) (ψ) : ∃ u : ℕ → Op F.Sq, (∀ i, IsUnit (u i)) ∧ W.monos.Mono ψ (ofFEmb H.emb <| u ·) := by
-  obtain ⟨a, m⟩ := W.monos.exists_mono ψ
-  have inj {X Y : F.Sq.Sub Unit} (e : H.emb X = H.emb Y) : X = Y := le_antisymm (by simpa using e.le) (by simpa using e.ge)
-  choose u e using fun i => show ∃ u, ofFEmb H.emb u = a i by
-    obtain ⟨⟨X, e⟩, p, q⟩ := And.intro (onto (a i).graph) (Op.exists_graph.1 ⟨a i, rfl⟩)
-    obtain ⟨u, rfl⟩ := (Op.exists_graph (Γ := X)).2 ⟨inj (by simpa [← e] using p), inj (by simpa [← e] using q)⟩
-    exact ⟨u, Op.graph_inj.1 (by simpa)⟩
-  exact ⟨u, fun i => isUnit_iff_rank.2 (by rw [← (ofFEmb H.emb).rank_map, e]; exact isUnit_iff_rank.1 (Pi.isUnit_iff.1 (isUnit_iff_exists.2 ((W.monos.inv m).imp fun _ => And.right)) i)), by simpa only [e]⟩
 
 theorem eventually_hasMatrices [Closed.IsCover F] (unit : ∀ i, IsUnit (u i)) (m : W.monos.Mono ψ (ofFEmb H.emb <| u ·)) : ∀ᶠ B in large 𝓣, ∀ᶠ A in W.models, HasMatrices H B.2 A ψ u := by
   filter_upwards [eventually_countable_forall.2 fun i => eventually_fixes 𝓣 (u i)] with B h

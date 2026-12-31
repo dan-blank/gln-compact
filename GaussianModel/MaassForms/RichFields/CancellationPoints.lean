@@ -37,16 +37,4 @@ theorem fixes_down {y : PPoint F Ω} (fix : y.Fixes k) (x : F X) (o : On c.new�
 
 end
 
-theorem excess_down_twice_eq_div_mul (d : Cancel T G' G) (h : Disjoint (S ∪ c.new) (T ∪ d.new)) {Y : Ω.Sub κ} (x : On c.newᶜ X) (x' : On d.newᶜ X)
-    (y : On c.newᶜ Y) (y' : On d.newᶜ Y) (l : Y ≤ G.pow κ) : exc (c.down (d.down X)) (c.down (d.down Y)) =
-      exc ((X ⊔ G'.pow κ) ⊓ E.pow κ ⊓ G.pow κ) (Y ⊔ E'.pow κ ⊔ G'.pow κ) / ((rk E - rk E') * (rk G - rk G')) := by
-  have e : On (T ∪ d.new)ᶜ E := On.compl (On.inl c.on_top) h.symm
-  have e' : On (T ∪ d.new)ᶜ E' := On.compl (On.inl c.on_bot) h.symm
-  have : On d.newᶜ E := On.mono e (by simp)
-  have : On d.newᶜ E' := On.mono e' (by simp)
-  have := d.off_new d.on_bot
-  have s := Set.union_subset_iff.1 (Set.disjoint_union_left.1 h).2.subset_compl_left
-  rw [c.excess_down (d.on_down_of_subset x s.1 s.2) (d.on_down_of_subset y s.1 s.2), ← d.down_sup_off y' ((On _).pow e') l, ← d.down_sup_kernel X,
-    ← d.down_inf_off ((On _).pow e) le_sup_right, d.excess_down (by in_class) (by in_class), div_div, mul_comm]
-
 end Maass.Cancel

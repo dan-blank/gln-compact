@@ -21,8 +21,6 @@ variable [IsRich Ω]
 theorem fixes (y) : (v.val y).Fixes v.const := (Values.isVal v y).1
 theorem val_const (y) (c : v.const X) : v.val y X = X := (v.fixes y).eq c
 theorem val_K (y) (m : T ∈ v.frames) (ψ : Profile G) : v.val y (T.K (ψ.about v.pt)) = T.K (ψ.about y) := (Values.isVal v y).2 T m ψ
-theorem val_K_add (y) (m : T ∈ v.frames) (d : v.Div E) (ψ : Profile G) : v.val y (T.K (E + ψ.about v.pt)) = T.K (E + ψ.about y) :=
-  v.val_K y (Ground.sub_mem m d) ψ
 theorem eq_val {p : PPoint v.field Ω} (f : p.Fixes v.const) (h : ∀ T ∈ v.frames, ∀ ψ : Profile G, p (T.K (ψ.about v.pt)) = T.K (ψ.about y))
     (a : v.field A) : p A = v.val y A := Values.IsVal.eq ⟨f, h⟩ a
 theorem val_pt (a : v.field A) : v.val v.pt A = A := Values.val_pt v a
@@ -61,17 +59,10 @@ theorem dist_inf_mark_sections_le (m : T ∈ v.frames) (a : v.dom T A) (p : 0 < 
     (s : Set P).PairwiseDisjoint α.about → (s.card * α.mass : ℝ) ∈ Set.Icc M M' →
       dist ((T.K 0).pow ι ⊓ s.inf fun y => T.mark (α.about y) (v.val y A)) (v.Γ T A) ≤ ε := Values.dist_solutions_sections_le v m a p
 
-theorem le_Γ_of_val (m : T ∈ v.frames) (a : v.dom T A) (l : S ≤ (T.K 0).pow ι)
-    (h : ∀ η > 0, ∃ᶠ α in thin G, ∃ᶠ y in far G P, T.jets (α.about y) S (v.val y A) ≤ η * α.mass) : S ≤ v.Γ T A := Values.le_Γ_of_val v m a l h
-
 def genericExcess₂ (A X : Ω.Sub ι) : ℝ := ⨆ y, exc (v.val y A) X
 
 theorem tendsto_farExc (a : v.field A) (X) : Tendsto (fun y => exc (v.val y A) X) (far G P) (𝓝 (v.genericExcess₂ A X)) := Values.tendsto_farExc v a X
 theorem excess_le_genericExcess (a : v.field A) (X y) : exc (v.val y A) X ≤ v.genericExcess₂ A X := have := a; Values.excess_le_supremumExcess v A X y
-theorem genericExcess_sub_excess_mem (m : T ∈ v.frames) (p : 0 ≤ T.width) (a : v.Subbundle₃ A) (o : On T.sitesᶜ A) (o' : On T.sitesᶜ X) :
-    T.width * v.genericExcess₂ A X - exc (v.Γ T A) X / T.unit ∈ Set.Icc 0 (v.ht A) := Values.supremumExcess_sub_excess_mem v m p a o o'
-theorem sum_farExc (a : v.Subbundle₃ A) (p : 0 < ε) : ∀ᶠ α in thin G, ∀ s : Finset P, (s : Set P).PairwiseDisjoint α.about → ∀ X,
-    α.mass * ∑ y ∈ s, (v.genericExcess₂ A X - exc (v.val y A) X - ε) ≤ v.ht A := Values.sum_farExc v a p
 theorem exists_sample (a : v.field A) (p : 0 < ε) {q : P → Prop} (h : ∃ᶠ y in far G P, q y) : ∃ s : Finset P, s.Nonempty ∧ (∀ y ∈ s, q y) ∧
     ∀ X, v.genericExcess₂ A X - ε ≤ (∑ y ∈ s, exc (v.val y A) X) / s.card := Values.exists_sample v a p h
 
@@ -101,8 +92,6 @@ theorem exists_of_family {l : Filter P} [l.NeBot] (le : l ≤ far G P) {A : P �
     (s : ∃ᶠ w in atTop, ∀ η > 0, ∃ T ∈ v.frames, ∃ S, T.width = w ∧ Disjoint T.sites R ∧ v.const S ∧ S ≤ (T.K 0).pow ι ∧
       w * r - h - η ≤ rk S / T.unit ∧ ∃ᶠ β in thin G, ∀ᶠ y in l, T.jets (β.about y) S (A y) ≤ η * β.mass) :
     ∃ B, v.Subbundle₃ B ∧ v.ht B ≤ h ∧ On R B ∧ Tendsto (fun y => dist (v.val y B) (A y)) l (𝓝 0) := Values.exists_of_family v le c a s
-
-theorem smul_pt {g : G} (h : g • v.pt = v.pt) (y : P) : g • y = y := Values.smul_pt v h y
 
 end Var
 

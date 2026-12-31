@@ -28,53 +28,12 @@ theorem h0_le_add {t : Tilt α} {f g : α → L.Sub ι} (h : t.All fun Z => dist
 variable [Complete L]
 
 protected theorem bundle_tilt_step (s) : Bdl (t.step D s) := (t.hn D).step_mem (isSubbundlePair_bot Bdl.top) s
-protected theorem step_anti : Antitone (t.step D) := (t.hn D).step_anti (isSubbundlePair_bot Bdl.top)
 protected theorem h0_step (s) : t.h0 D (-s) = t.deg D (t.step D s) - s * rk (t.step D s) := by simpa using (t.hn D).h0_step (isSubbundlePair_bot Bdl.top) s
-theorem law_Ici (s) : (t.law D).real (.Ici s) = rk (t.step D s) := by simpa using (t.hn D).law_Ici (isSubbundlePair_bot Bdl.top) s
-
-theorem tendsto_rk_step (s) : Tendsto (fun s => rk (t.step D s)) (𝓝[<] s) (𝓝 (rk (t.step D s))) :=
-  ((t.hn D).tendsto_step (isSubbundlePair_bot Bdl.top) s).mono_left (nhdsWithin_mono _ Set.Iio_subset_Iic_self)
-
 theorem deg_le_step (x : Bdl X) (s) : t.deg D X - s * rk X ≤ t.deg D (t.step D s) - s * rk (t.step D s) := by
   linarith [t.le_h0 D x (-s), t.h0_step D s]
 
 protected theorem le_step (x : Bdl X) (h : t.deg D (t.step D s) - s * rk (t.step D s) ≤ t.deg D X - s * rk X) : X ≤ t.step D s :=
   (t.hn D).le_step_of_max (isSubbundlePair_bot Bdl.top) x bot_le le_top (by simpa [t.h0_step] using h)
-
-theorem dist_step_le (x : Bdl X) (h : t.h0 D (-s) ≤ t.deg D X - s * rk X + ε) {η} (p : 0 < η) :
-    dist X (t.step D s) ≤ rk (t.step D (s - η)) - rk (t.step D (s + η)) + 2 * (ε / η) := by
-  have b := t.bundle_tilt_step D
-  have lo : exc X (t.step D (s - η)) ≤ ε / η := by
-    rw [le_div_iff₀ p, exc]
-    linear_combination h + (t.hn D).supermodular x (b (s - η)) + t.le_h0 D (Bdl.inf x (b (s - η))) (-s) +
-      t.deg_le_step D (Bdl.sup x (b (s - η))) (s - η) + s * rk_sup_add_inf X (t.step D (s - η))
-  have hi : exc (t.step D (s + η)) X ≤ ε / η := by
-    rw [le_div_iff₀ p, excess_eq_rank_sub_rank_inf₂]
-    linear_combination h + (t.hn D).supermodular (b (s + η)) x + t.le_h0 D (Bdl.sup (b (s + η)) x) (-s) +
-      t.deg_le_step D (Bdl.inf (b (s + η)) x) (s + η) + s * rk_sup_add_inf (t.step D (s + η)) X
-  linarith [dist_eq_excess_add_excess X (t.step D s), excess_triangle₄ X (t.step D (s - η)) (t.step D s), excess_triangle₄ (t.step D s) (t.step D (s + η)) X,
-    excess_of_ge₂ (t.step_anti D (sub_le_self s p.le)), excess_of_ge₂ (t.step_anti D (le_add_of_nonneg_right (a := s) p.le))]
-
-theorem tendsto_of_nearly {σ : Type*} {l : Filter σ} {f : σ → L.Sub ι → L.Sub ι} {X : σ → L.Sub ι} (h : t.All fun Z => Tendsto (f · Z) l (𝓝 Z))
-    (c : ContinuousAt (fun s => rk (t.step D s)) s) (b : ∀ n, Bdl (X n))
-    (m : ∀ ε > 0, ∀ᶠ n in l, (t.map (f n)).h0 D (-s) ≤ (t.map (f n)).deg D (X n) - s * rk (X n) + ε) : Tendsto X l (𝓝 (t.step D s)) := by
-  refine Metric.tendsto_nhds.2 fun ε e => ?_
-  have k : Tendsto (fun η => rk (t.step D (s - η)) - rk (t.step D (s + η))) (𝓝 0) (𝓝 0) := by
-    simpa using (c.tendsto.comp ((continuous_sub_left s).tendsto' 0 s (by simp))).sub (c.tendsto.comp ((continuous_const_add s).tendsto' 0 s (by simp)))
-  obtain ⟨η, p, k⟩ := (k.eventually_lt_const (half_pos e)).exists_gt
-  obtain ⟨δ, q, r⟩ := exists_pos_mul_lt (half_pos e) (2 * (2 * t.weight + 1) / η)
-  filter_upwards [m δ q, (h.imp fun Z h => (Metric.tendsto_nhds.1 h δ q).mono fun _ => le_of_lt).eventually] with n m h
-  have u := h0_le_add D (f := fun Z => Z) (h.imp fun _ => (dist_comm ..).trans_le) (-s)
-  have v := le_of_abs_le (abs_deg_sub_le D (t := t) (f := f n) (g := fun Z => Z) (ε := δ) (by simpa) (le_top (a := X n)))
-  rw [map_id] at u v
-  exact (t.dist_step_le D (b n) (ε := (2 * t.weight + 1) * δ) (by linarith) p).trans_lt (by linear_combination k + r)
-
-theorem ae_continuousAt : ∀ᵐ s, ContinuousAt (fun s => rk (t.step D s)) s :=
-  ((rk_strictMono.monotone.comp_antitone (t.step_anti D)).countable_not_continuousAt.ae_notMem _).mono fun _ => not_not.1
-
-protected theorem tendsto_step : ∀ᵐ s, ∀ {σ : Type} {l : Filter σ} {f : σ → L.Sub ι → L.Sub ι}, (t.All fun Z => Tendsto (f · Z) l (𝓝 Z)) →
-    Tendsto (fun n => (t.map (f n)).step D s) l (𝓝 (t.step D s)) := (t.ae_continuousAt D).mono fun s c _ l f h =>
-  t.tendsto_of_nearly D h c (fun _ => Tilt.bundle_tilt_step ..) fun ε e => by simp [Tilt.h0_step, e.le]
 
 theorem exists_step_near (Z : L.Sub ι) (e : 0 < ε) : ∃ a s, dist ((cons a Z nil).step 0 s) Z < ε := by
   obtain ⟨X, x, d⟩ := Metric.mem_closure_iff.1 (Degrees.dense Z) ε e
@@ -115,17 +74,6 @@ theorem All.splits (h : t.All c.Splits) (s) : c.Splits (t.step D s) ∧
   rw [c.rk_sup] at a; rw [show c.part Y = Y from inf_eq_left.2 l] at a k
   linear_combination a + k - s * r
 
-theorem excess_part_step_le {t : Tilt α} {f g : α → L.Sub ι} (h : (t.map f).All c.Splits) (k : (t.map g).All c.Splits)
-    (d : t.All fun Z => dist (c.part (f Z)) (c.part (g Z)) ≤ ε) (s s') :
-    (s - s') * exc (c.part ((t.map f).step D s)) (c.part ((t.map g).step D s')) ≤ 2 * t.weight * ε := by
-  have x := c.bundle_part ((t.map f).bundle_tilt_step D s); have y := c.bundle_part ((t.map g).bundle_tilt_step D s')
-  have p := (h.splits D s).2; have q := (k.splits D s').2
-  have l : c.part ((t.map f).step D s) ≤ _ := inf_le_right; have l' : c.part ((t.map g).step D s') ≤ _ := inf_le_right
-  generalize c.part ((t.map f).step D s) = X, c.part ((t.map g).step D s') = Y at *
-  rw [excess_eq_rank_sub_rank_inf₂]
-  linear_combination p _ (Bdl.inf x y) (inf_le_left.trans l) + q _ (Bdl.sup x y) (sup_le l l') + ((t.map f).hn D).supermodular x y +
-    le_of_abs_le (abs_deg_sub_le D d (sup_le l l')) + neg_le_of_abs_le (abs_deg_sub_le D d l') + s' * rk_sup_add_inf X Y
-
 end
 
 variable [Sited L] [Degrees L] [Invariant L] [Complete L] (t : Tilt (L.Sub ι)) (D : ι → L.Div)
@@ -133,8 +81,6 @@ variable [Sited L] [Degrees L] [Invariant L] [Complete L] (t : Tilt (L.Sub ι)) 
 theorem harderNarasimhan_step_perm (p : IsSubbundlePair X Y) (g s) : ((t.map (perm g ·)).hn D).step (perm g X) (perm g Y) s = perm g ((t.hn D).step X Y s) :=
   (HarderNarasimhanLattice.Scales.of_surjective (φ := (perm g ·)) p zero_le_one (fun Z z l l' => by simp [z, l, l', p.1, Tilt.deg, deg_perm, ← Hom.map_inf])
     fun Z z l l' => ⟨perm g⁻¹ Z, by simpa, (perm g).le_iff.1 (by simpa), (perm g).le_iff.1 (by simpa), by simp⟩).step_eq s
-
-protected theorem step_perm (g s) : (t.map (perm g ·)).step D s = perm g (t.step D s) := by simpa using t.harderNarasimhan_step_perm D (isSubbundlePair_bot Bdl.top) g s
 
 variable {t} {S : Set Site} (h : t.All (On S).Mem)
 include h

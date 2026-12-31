@@ -57,8 +57,6 @@ variable {A : W.Atlas} {X : Model P' d'} {pull : (P → ℝ) → P' → ℝ} (f 
 def toFn : Change (Op F.sqConsts.lin) (Op F.Sq) Y.C Y.Fn :=
   ((((Change.ofOnto H.consts H.hom H.hom_const H.onto).trans f.change).trans Y.change).trans (.ultra _ _ late)).trans (.ultra _ _ late)
 
-theorem toFn_hom (s) : (toFn H f Y).hom s = Y.embed (Y.change.hom (f.change.hom (H.hom s))) := rfl
-
 theorem vol_poles {n} (m : ∀ j, H.half j ∈ (A.piece n).V) (h : 0 < Volume.vol W.numbers fun G => max (G (H.half 0)) 0 + max (G (H.half 1)) 0) : 0 < A.model.vol (poles H 1) := by
   have q := isPolytope_poles H m zero_le_one zero_le_one
   refine h.trans_eq (.symm (.trans (congrArg A.model.vol (by ext; simp [poles])) ((A.model.vol_eq (n := n) q).symm.trans (((A.piece n).chart.vol_eq q).trans ?_))))

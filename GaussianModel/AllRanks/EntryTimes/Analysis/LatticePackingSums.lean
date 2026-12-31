@@ -24,12 +24,6 @@ theorem card_le_of_apart {x : F} (hd : finrank ℝ F ≤ d) (hε : 0 < ε) (hρ 
   rw [show (ρ + ε / 2) / (ε / 2) = 2 * ρ / ε + 1 by field_simp] at h
   exact h.trans (pow_le_pow_right₀ (le_add_of_nonneg_left (by positivity)) hd)
 
-theorem card_le_of_apart_mem {W : Submodule ℝ F} (hd : finrank ℝ W ≤ d) (hε : 0 < ε) (hρ : 0 ≤ ρ) (mem : ∀ i ∈ s, p i ∈ W)
-    (apart : (s : Set ι).Pairwise fun i j => ε ≤ ‖p i - p j‖) (near : ∀ i ∈ s, ‖p i‖ ≤ ρ) :
-    (#s : ℝ) ≤ (2 * ρ / ε + 1) ^ d := by
-  simpa using card_le_of_apart (s := s.attach) (p := fun i => (⟨p i, mem i i.2⟩ : W)) (x := 0) hd hε hρ
-    (fun i _ j _ h => apart i.2 j.2 (Subtype.coe_ne_coe.2 h)) fun i _ => by simpa using near i i.2
-
 theorem sum_inv_sq_le (t : Finset ℕ) : ∑ k ∈ t, (((k : ℝ) + 1) ^ 2)⁻¹ ≤ 2 := by
   obtain ⟨m, hm⟩ := t.exists_nat_subset_range
   refine (sum_le_sum_of_subset_of_nonneg hm fun _ _ _ => by positivity).trans ?_

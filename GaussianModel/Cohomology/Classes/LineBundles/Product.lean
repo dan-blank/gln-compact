@@ -59,7 +59,4 @@ theorem ord_mul_ord (c : X.Coherent V) (c' : X.Coherent W) : ord R V * ord R W =
   rw [projDimLE_zero_iff] at p
   exact ⟨(RightExact.acyclic_of_flatOn p (Set.mapsTo_univ ..)).null, (mul_comm ..).trans ((ord_mul_bundle c' ⟨m, p⟩).trans (ord_congr (W.tensorComm M)))⟩
 
-theorem mul_chern (g : X.G) (x y : ClassSpace X R) : x * chern g y = chern g (x * y) := comm_chern (mulL X R x) (mul_twist g x) y
-theorem chern_mul (g : X.G) (x y : ClassSpace X R) : chern g x * y = chern g (x * y) := by rw [mul_comm, mul_chern, mul_comm]
-
 end GaussianCohomology.ClassSpace

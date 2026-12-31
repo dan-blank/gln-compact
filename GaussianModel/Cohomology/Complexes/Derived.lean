@@ -208,10 +208,6 @@ def deriveMap (τ : Φ ⟶ Ψ) : derive P P' Φ ⟶ derive P P' Ψ := natTrans
   ⟨fun K => (Q P').map ((τ.mapHomologicalComplex _).app K), fun _ _ f => by
     rw [Functor.comp_map, Functor.comp_map, derive_map, derive_map]; exact (whiskerRight (τ.mapHomologicalComplex _) (Q P')).naturality f⟩
 
-variable {Φ Ψ} in
-def deriveIso (e : Φ ≅ Ψ) : derive P P' Φ ≅ derive P P' Ψ :=
-  NatIso.ofComponents (fun E => (Q P').mapIso ((NatIso.mapHomologicalComplex e _).app E.cx)) fun f => (deriveMap P P' e.hom).naturality f
-
 def deriveId {Θ : A ⥤ A} [Θ.Additive] [Derives P P Θ] (e : Θ ≅ 𝟭 _) : derive P P Θ ≅ 𝟭 _ :=
   natIso <| NatIso.ofComponents (fun K => (Q P).mapIso ((NatIso.mapHomologicalComplex e _).app K)) fun f => by
     rw [Functor.comp_map, derive_map]; exact (whiskerRight (e.hom.mapHomologicalComplex _) (Q P)).naturality f
@@ -231,8 +227,6 @@ instance (k : Type*) [CommRing k] [CategoryTheory.Linear k A] [CategoryTheory.Li
 variable {P}
 
 def ExactAt (E : Derived P) (j : ℤ) : Prop := P (E.cx.homology j)
-
-theorem exactAt_Q : ((Q P).obj K).ExactAt j ↔ P (K.homology j) := .rfl
 
 theorem isZero_iff_exactAt : IsZero E ↔ ∀ j, E.ExactAt j := isZero_Q_iff (K := E.cx)
 

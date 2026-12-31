@@ -32,8 +32,6 @@ theorem star_theta {z} (h : ContDiffAt ℝ ∞ u (star z)) : pull star (theta u)
 theorem flip_gen (t : Nice u) : Hodge.flip (gen f u) = gen (f ∘ star) ((-1 : ℝ) • u ∘ star) := map_gen _ ((isMap_star S).pull_res.trans (res_congr (by simp [fn_apply])))
   ((isMap_star S).pull_res.trans (res_congr fun x m => by rw [theta_smul]; simpa using star_theta (t.smooth ((isMap_star S).maps x m).1)))
 
-theorem gen_charge (t : Nice u) : gen f u ∈ charge S 0 := res_mul_exp_theta_mem_neutralForms fun _ => t.smooth
-
 theorem eq_zero_of_closed_type_of_volumes {J : Type} [Finite J] {n : ℕ} (F : J → AmbientAffineSpace S → AmbientAffineSpace S) (ψ : J → Form S →ₐ[ℂ] Form S) (s : J → ℝ) (r : J → ℕ+) (nice : ∀ j {u}, Nice u → Nice (u ∘ F j))
     (keeps : ∀ j, ∀ a ∈ closed S, ψ j a ∈ closed S) (gens : ∀ j {f u}, Nice u → ψ j (gen f (s j • u)) = gen (f ∘ F j) (u ∘ F j)) (ℓ : Form S →ₗ[ℂ] ℂ)
     (h : ∀ a (p : S.locus.Probe) (P : J → S.locus.Probe), ∑ k, p.c k = 0 → (∀ j k, (0, p.u k ∘ F j) ∈ S.locus.ball 1) → (∀ j v, (P j).sum v = ∑ k, p.c k * v (0, fun x => (r j : ℝ)⁻¹ * p.u k (F j x))) →

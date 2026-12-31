@@ -17,11 +17,6 @@ theorem regular_coarse {t} (h : Regular (t * q) g N x) (p : 0 < t) : Regular q g
   have := h (t * a) (t * k) (by positivity) (by nlinarith only [l, p]) (t * u) (by gcongr)
   rwa [← t.mul_zero, grid_mul p, Nat.cast_mul, Nat.cast_mul, mul_div_mul_left _ _ (by positivity)] at this
 
-theorem side_lt {σ} (h : side d σ 0 + σ < q) : letI N := width d σ q; side d σ N + σ < q ∧ start d σ N + N + 1 < q := by
-  have k := Nat.findGreatest_spec (P := (side d σ · + σ < q)) q.zero_le h
-  have := Nat.le_mul_of_pos_left (n := lead d σ (width d σ q)) (width d σ q + 1) (by have := (Rough.Remote.exists_quotient d).choose_spec.1; rw [lead]; omega)
-  exact ⟨k, by rw [← width, side] at k; have := start.eq_1 d σ (width d σ q); omega⟩
-
 theorem side_self {σ} (h : side d σ 0 + σ < q) : side d σ σ + σ < q ∧ start d σ σ + σ < q := by simp only [side] at h ⊢; omega
 
 def Site.quotientTestSlope (S : Site W) (w : Lat.Point) (Z : W.Sub) (K : ℕ) (τ : ι → Transport.Test H) : ℝ := (test τ w (S.g + S.L.up K) (⊤ : W.Sub) - test τ w (S.g + S.L.up K) Z) / K

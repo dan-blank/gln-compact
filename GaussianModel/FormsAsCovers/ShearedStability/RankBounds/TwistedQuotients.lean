@@ -40,14 +40,6 @@ theorem Steps.map (h : Steps σ β Q F T) {σ' : Stability D'} (Φ : D ⥤ D') [
   | nil z => exact .nil (Φ.map_isZero z)
   | cons _ u v b e k => exact k.cons (u.map Φ) (v.map Φ) (t.between b).mono (Φ.mapIso e ≪≫ Φ.mapBiprod ..)
 
-theorem Steps.exists_class (h : Steps σ β Q F T) :
-    ∃ N, σ.Between (-(π / 2) - β) (-(π / 2)) N ∧ ∀ ζ : D → ℝ, TriAdditive ζ → ζ Q = ζ F + ζ N + ζ T := by
-  induction h with
-  | nil z => exact ⟨0, .zero (isZero_zero _), fun ζ a => by simp [a.zero z, a.zero (isZero_zero _)]⟩
-  | cons _ u v b e k =>
-    obtain ⟨N, n, k⟩ := k
-    exact ⟨_, n.biprod b, fun ζ a => by rw [a.iso e, a.biprod, a.biprod]; linarith [k ζ a, a u, a v]⟩
-
 theorem isTri_biprod_map {A' B' X' : D} {f : A ⟶ B} {g : B ⟶ X} {f' : A' ⟶ B'} {g' : B' ⟶ X'} (t : IsTri f g) (t' : IsTri f' g') :
     IsTri (biprod.map f f') (biprod.map g g') := by
   let e (A : Bool → D) : ∐ A ≅ A true ⊞ A false :=
@@ -71,13 +63,6 @@ def IsSection.biprodIso {up : D ⥤ D} [up.Additive] {z : ∀ E, E ⟶ up.obj E}
 
 variable [IsTriangulated D]
 
-theorem Steps.ceil (h : Steps σ β Q F T) (add : TriAdditive δ) (f : Ceil σ δ c F) (t : Ceil σ δ c' T) : Ceil σ δ (c + c') Q := by
-  induction h generalizing c c' with
-  | nil z => exact t.mono (by linarith [f (.bot (.zero z)), add.zero z])
-  | cons _ u v b e k =>
-    obtain ⟨x, p, q⟩ := (f.of_iso e).of_biprod add
-    exact (k p (q.ext add u (.ext add v (.of_below add b.2) t))).mono
-
 namespace Curve
 variable (L : Curve D)
 
@@ -96,39 +81,6 @@ def total (σ : Stability D) (Q : D) : ℕ → D
   | l + 1 => total σ Q l ⊞ L.stage σ Q l
 
 variable {L} {z : ∀ E, E ⟶ L.up.obj E}
-
-theorem exists_translates (h : IsSlope σ δ β C) (hx : σ.mass (cone (L.x E)) ≤ κ) (c : End E) (q : E ⟶ B)
-    (keeps : ∀ {W} (w u : W ⟶ E) {s}, w ≫ L.x E = u ≫ c ≫ L.y E → RankLE σ (u ≫ q) s → RankLE σ (w ≫ q) (s + κ')) (n : ℕ) (α : A ⟶ E) {s t : ℝ}
-    (a : σ.below (π / 2) A) (k : Ceil σ δ t A) (r : RankLE σ (α ≫ q) s) :
-    ∃ (A' : D) (α' : A' ⟶ E), σ.below (π / 2) A' ∧ Ceil σ δ (2 ^ n * (t + 2 * C * κ) - 2 * C * κ) A' ∧ RankLE σ (α' ≫ q) (2 ^ n * (s + κ') - κ') ∧
-      ∀ {Q} (p : E ⟶ Q), α' ≫ p = 0 → α ≫ p = 0 ∧ ∀ i ≤ n, RankLE σ (α ≫ (c ^ i : End E) ≫ p ≫ L.toStage σ Q n) (n * κ) := by
-  induction n generalizing A s t with
-  | zero =>
-    refine ⟨A, α, a, k.mono, r.mono, fun p e => ⟨e, fun i l => (RankLE.zero ?_).mono (by simp)⟩⟩
-    rw [Nat.le_zero.1 l, pow_zero, End.one_def, Category.id_comp, reassoc_of% e, zero_comp]
-  | succ n ih =>
-    obtain ⟨W, v, u⟩ := IsTri.cocone (α ≫ c ≫ L.y E ≫ toCone (L.x E))
-    obtain ⟨w, e⟩ := (tri_cone (L.x E)).lift ((σ.loι (π / 2) W ≫ v ≫ α) ≫ c ≫ L.y E) (by simp [u.zero])
-    have k' := h.ceil_lo u.isExt.inv a ((h.ceil _).ext h.additive u.isExt.inv k)
-    rw [σ.mass_shift] at k'
-    obtain ⟨A', α', a', k', r', H⟩ := ih (biprod.desc α w) (s := 2 * s + κ') (t := 2 * t + 2 * C * κ) (a.biprod (σ.below_lo ..))
-      ((k.ext h.additive (.biprod ..) k').mono (by linarith [h.mul_le hx]))
-      (((r.pre biprod.fst).add ((keeps _ _ e ((r.pre (σ.loι (π / 2) W ≫ v)).congr (by simp))).pre biprod.snd)).congr (by ext <;> simp)).mono
-    refine ⟨A', α', a', k'.mono (le_of_eq (by ring)), r'.mono (le_of_eq (by ring)), fun {Q} p z => ?_⟩
-    obtain ⟨z, H⟩ := H p z
-    replace z : α ≫ p = 0 := by simpa using biprod.inl ≫= z
-    have := (σ.mass_nonneg _).trans hx
-    refine ⟨z, ?_⟩
-    rintro (_ | i) l
-    · exact (RankLE.zero (by rw [pow_zero, End.one_def, Category.id_comp, reassoc_of% z, zero_comp])).mono (by positivity)
-    have : RankLE σ (σ.loι (π / 2) W ≫ v ≫ α ≫ (c ^ (i + 1) : End E) ≫ p ≫ L.toStage σ Q (n + 1)) (n * κ) := by
-      refine (((H i (by omega)).pre biprod.inr).comp (L.x _ ≫ L.next σ Q n)).congr ?_
-      have x := L.section_x.comm ((c ^ i : End E) ≫ p ≫ L.toStage σ Q n) =≫ L.next σ Q n
-      have y := L.section_y.comm ((c ^ i : End E) ≫ p ≫ L.toStage σ Q n) =≫ L.next σ Q n
-      rw [pow_succ, End.mul_def, toStage]
-      simp only [Category.assoc, biprod.inr_desc_assoc] at x y e ⊢
-      rw [x, y, reassoc_of% e]
-    exact ((this.of_pre (σ.isTri ..) (σ.rk_of_above (σ.above_hi (π / 2) W)).le).of_pre u ((σ.rk_le_mass ..).trans hx)).mono (by angles)
 
 variable (t : σ.Turns σ.toSlicing L.up.obj β)
 include t
@@ -174,22 +126,6 @@ theorem exists_stage (l : ℕ) : ∃ (X' E' : D) (f : E ⟶ E') (j : X' ⟶ E') 
       fun z s => (σ.mass_iso (s.fibre E').some).trans (same z s)⟩
     · rw [Category.assoc, ← reassoc_of% L.section_y.comm g, reassoc_of% e, toStage]
     · push_cast; linarith [σ.isNorm.le_add (ext_comp (f := f) (g := L.y E') rfl), same _ L.section_y]
-
-theorem exists_fibre (s : IsSection L.up z) (hz : σ.mass (cone (z E)) ≤ κ) (l : ℕ) : ∃ K G, IsExt K ((cone (z (L.total σ Q l)))⟦(-1 : ℤ)⟧) G ∧
-    σ.mass K ≤ l * κ ∧ σ.below (π / 2) G ∧ Ceil σ δ (2 * (2 ^ l - 1) * c) G := by
-  induction l with
-  | zero =>
-    have o := (ext_cone (z 0)).rot.isZero (L.up.map_isZero (isZero_zero _)) (Functor.map_isZero _ (isZero_zero _))
-    exact ⟨_, _, .id_zero _ o, by simp [total, σ.mass_zero o], .zero o, (Ceil.of_below h.additive (.zero o)).mono⟩
-  | succ l ih =>
-    obtain ⟨K, G, v, m, b, k'⟩ := ih
-    obtain ⟨X', E', -, j, g, u, -, x, k, -, same⟩ := exists_stage t h u x k hy l
-    obtain ⟨f, -, n⟩ := nine (tri_cone (z E')) (tri_cone (z (L.stage σ Q l))) (s.comm g).symm
-    replace n := ((n.of_iso u.coneIso' (u.map L.up).coneIso' (.refl _)).shift (-1)).of_iso (shiftShiftNeg _ (1 : ℤ)) (shiftShiftNeg _ (1 : ℤ)) (.refl _)
-    obtain ⟨G', v, w⟩ := v.sum ((ext_cone f).shift (-1))
-    refine ⟨_, G', v.iso₂ (s.biprodIso ..).symm, ?_, w.below₂ b (n.below₃ x (below_up t h.le_one x)),
-      (k'.ext h.additive w ((ceil_up t h x k).quot n x)).mono (le_of_eq (by ring))⟩
-    rw [σ.mass_biprod, σ.mass_shift, same z s]; angles
 
 end Curve
 end FormsAsCovers.Shear

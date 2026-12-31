@@ -23,17 +23,6 @@ namespace Products
 variable {I : Type} {Ω Ω' : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] [∀ n, Tensor (Ω' n)] [∀ n, Complete (Ω' n)] {ι ι' κ α : Type}
   [Fintype ι] [Fintype ι'] [Fintype κ] {𝓥 : Products Ω ι} {𝓦 : Products Ω' ι'} {e : ι ↪ ι'} {s a : ι → ℝ} {X Y : ∀ n, Sys (Ω n)} {R : Set ι} {i : ι}
 
-theorem From.tilt_eq (h : 𝓥.From R X) (m : i ∉ R) (Λ : ℕ) : 𝓥.out.tilt X i Λ = 0 := by
-  refine (𝓥.out.lim_congr (Eventually.mono h fun n x => div_eq_zero_iff.2 (.inl ?_))).trans (Varieties.lim_const _ 0)
-  have a := Class.inf _ ((𝓥.term n).const_le_fieldOn R x.source) x.kernel
-  have f := (𝓥.term n).fieldOn_le R a; have v := (𝓥.term n).isVar i
-  have z := mul_nonneg Λ.cast_nonneg (𝓥.unit_pos n).le
-  refine (Height.tilt_nonneg _ _ z).antisymm' (div_nonpos_of_nonpos_of_nonneg ?_ x.pos.le)
-  exact (tiltHt_le_ht z ((v.bdl_iff f).2 ((𝓥.term n).var_bdl_of_notMem a m))).trans_eq ((v.ht_eq f).trans ((𝓥.term n).ht_eq_zero a m))
-
-theorem From.cls_mem_off (h : 𝓥.From R X) (m : i ∉ R) : 𝓥.out.cls X ∈ 𝓥.out.off i :=
-  have : Nonempty ι := ⟨i⟩; Varieties.cls_mem_off (by simp [Varieties.deg, h.tilt_eq m])
-
 private theorem moves (o : 𝓥.out.Over X) : (𝓥.out.Rational X ∧ ∀ i, 𝓥.out.deg X i ≤ a i) ↔ ∀ i, ∀ ε > 0, ∀ᶠ n in 𝓥.𝒰, ∃ B, ((𝓥.term n).var i).Subbundle₃ B ∧
     dist B ((X n).source ⊓ (X n).kernel) ≤ ε * (X n).rank ∧ (𝓥.term n).ht i B ≤ (a i + ε) * 𝓥.unit n * (X n).rank := by
   simpa [Sys.rank] using 𝓥.rational_iff_moves (N := fun n => (X n).source) (A := fun n => (X n).kernel) (a := a) (by simpa)
@@ -41,8 +30,6 @@ private theorem moves (o : 𝓥.out.Over X) : (𝓥.out.Rational X ∧ ∀ i, �
 namespace Hom
 variable (f : 𝓥.Hom 𝓦 e s)
 include f
-
-theorem slow_eq : 𝓦.out.slow = 𝓥.out.slow := by simp [Varieties.slow, f.filter_eq]
 
 theorem eventually {p : I → Prop} (h : ∀ᶠ n in 𝓥.𝒰, p n) : ∀ᶠ n in 𝓦.𝒰, p n := f.filter_eq ▸ h
 
@@ -63,11 +50,6 @@ theorem sys_pows (x : 𝓥.out.Over X) (k : I → ℕ) : ∀ᶠ n in 𝓦.𝒰, 
   f.eventually (by filter_upwards [x] with n x using (f.term n).sys_pow x _)
 
 theorem over_sys (x : 𝓥.out.Over X) : 𝓦.out.Over (f.sys X) := f.eventually (Eventually.mono x fun n => (f.term n).over_sys)
-
-theorem from_sys (x : 𝓥.From R X) : 𝓦.From (e '' R) (f.sys X) := f.eventually (Eventually.mono x fun n => (f.term n).overOn)
-
-theorem deg_eq_zero {j} (x : 𝓥.out.Over X) (h : j ∉ Set.range e) : 𝓦.out.deg (f.sys X) j = 0 := by
-  simp [Varieties.deg, (f.from_sys (R := .univ) x).tilt_eq (i := j) (by simpa using h)]
 
 theorem rational (x : 𝓥.out.Rational X) : 𝓦.out.Rational (f.sys X) := by
   refine ((𝓦.rational_iff_moves (a := extend e (s * 𝓥.out.deg X) 0) (f.over_sys x.over)).2 fun j ε p => f.eventually ?_).1
@@ -128,26 +110,10 @@ theorem cls_mul (x : 𝓥.out.Rational X) (y : 𝓥.out.Rational Y) : 𝓦.out.c
 theorem cls_pow (x : 𝓥.out.Rational X) (m : ℕ) : 𝓦.out.cls (f.sys (X ^ m)) = (m : ℝ) • 𝓦.out.cls (f.sys X) :=
   (cls_congr (f.sys_pows x.over fun _ => m)).trans (Varieties.cls_pow (f.rational x) m)
 
-theorem cls_box (x : 𝓥.out.Box X a) : 𝓦.out.cls (f.sys X) = ∑ i, (s i * a i) • 𝓦.out.ruling (e i) :=
-  (f.box x).cls_eq.trans (Fintype.sum_of_injective e e.injective _ _ (fun j m => by simp [extend_apply' _ _ _ m]) (by simp [e.injective.extend_apply])).symm
-
-theorem up_cls (x : 𝓥.out.Rational X) : ∀ᶠ k in 𝓥.out.slow, 𝓦.out.up k (𝓦.out.cls (f.sys X)) = (𝓦.out.scale k).cls (f.sys fun n => X n ^ k n) :=
-  f.slow_eq ▸ (Varieties.up_cls (f.rational x)).mono fun k h => h.trans (cls_congr (𝓕 := 𝓦.out.scale k) (f.sys_pows x.over k)).symm
-
 end Hom
 
 variable (𝓥) in
 abbrev overOthers (t : κ ↪ ι) : Products Ω κ := 𝓥.on fun n => (𝓥.term n).fibre t
-
-theorem over_overOthers (t : κ ↪ ι) (x : 𝓥.out.Over X) : (𝓥.overOthers t).out.Over X :=
-  Eventually.mono x fun n x => x.mono (Product.const_le_fieldOn ..) ((𝓥.term n).fibre_field t).ge
-
-theorem rational_overOthers (t : κ ↪ ι) (x : 𝓥.out.Rational X) : (𝓥.overOthers t).out.Rational X :=
-  ((moves (a := fun i => 𝓥.out.deg X (t i)) (over_overOthers t x.over)).2 fun i ε p =>
-    ((moves x.over).1 ⟨x, fun _ => le_rfl⟩ (t i) ε p).mono fun n h => by simp only [Product.ht, ← (𝓥.term n).fibre_var t i] at h; exact h).1
-
-theorem incl_overOthers (t : κ ↪ ι) (h : 𝓥.out.Incl X Y) : (𝓥.overOthers t).out.Incl X Y := fun ε p =>
-  (h ε p).mono fun _ ⟨Q, N, A, M, B, q, h⟩ => ⟨Q, N, A, M, B, Product.const_le_fieldOn _ _ q, h⟩
 
 end Products
 end Maass

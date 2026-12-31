@@ -55,38 +55,4 @@ theorem rawHull_down (r : k.Rich) {c : Cancel S E' E} (h : c.In k.toClass) (e : 
     unnormalisedHull_inf_const r l n h.2 o o' (by simpa), eq_div_iff c.pos.ne']
   linear_combination rawHull k Λ N A * c.scale
 
-theorem Within.exists_shrink (h : Within P (sys ⊤ A * Q)) (r : k.Rich) (p : k P.source) (q : Q.Over k k) :
-    ∃ K, k K ∧ exc K A * Q.rank = P.rank ∧ ∀ M : Sys Ω, M.Over k ⊤ → ∀ Λ, 0 ≤ Λ → (sys K A * M).hull k Λ = (P * M).hull k Λ := by
-  obtain ⟨R, cR, a⟩ := exists_on A
-  obtain ⟨E, G, S, cS, d, oE, oG, rfl⟩ := Q.exists_off cR
-  obtain ⟨kE, kG, pos⟩ := Sys.over_sys.1 q
-  rw [sys_mul_of_disjoint d (by simp) a oE oG, top_inf_eq] at h
-  obtain ⟨K, B, le, e, rfl⟩ := h.exists_eq
-  replace p : k K := by obtain ⟨g, n, -⟩ := Sys.exists_perm K B; simpa [n] using p
-  replace e : K ⊓ B = K ⊓ (A ⊔ E ⊓ G) := by
-    rw [e, ← inf_eq_left.2 le, inf_assoc, inf_assoc, ← top_inf_eq E, kernel_inf_sup (S := R) (by simp) a (by sites) (by sites),
-      kernel_inf_sup (S := R) (by simp) a (by sites) (by sites)]
-    simp
-  obtain ⟨T, cT, oK, oB⟩ := Sys.exists_sites K B
-  have kI := k.inf kE kG
-  obtain ⟨c, m, new⟩ := r.exists_cancel (le_baseConstantPart (k := k) kI) kE (inf_le_left.lt_of_ne fun h => by simp [excess_eq_rank_sub_rank_inf₂, h] at pos) cS (by sites) oE (cR.union cT)
-  have dA : c.down (A ⊔ E ⊓ G) = A := by simpa using (c.down_sup_kernel A).trans (c.down_off (by sites))
-  have rank : exc (c.down K) A = exc K B / (rk E - rk (E ⊓ G)) := by
-    conv_lhs => rw [← dA, c.excess_down (by sites) (by sites)]
-    simp [inf_eq_left.2 le, excess_eq_rank_sub_rank_inf₂, e]
-  have := c.pos
-  refine ⟨c.down K, m.down kI p, by simp only [Sys.rank_sys, rank, excess_eq_rank_sub_rank_inf₂ E]; field_simp, fun M o Λ l => ?_⟩
-  obtain ⟨N', A', U, -, dU, n', a', rfl⟩ := M.exists_off (((cR.union cS).union cT).union c.countable)
-  have kN := (Sys.over_sys.1 o).1
-  have dK : c.down (K ⊓ N') = c.down K ⊓ N' := by
-    rw [← c.down_sup_kernel K, ← c.down_inf_off (by sites) le_sup_right, ← c.down_sup_kernel, eq_comm, ← c.down_sup_kernel, pow_unit,
-      Indep.sup_inf (by sites) (by sites), sup_assoc, sup_eq_right.2 (inf_le_left : E ⊓ G ⊓ N' ≤ _)]
-  have dB : c.down (A ⊔ E ⊓ G ⊔ A') = A ⊔ A' := by
-    simpa [sup_right_comm] using (c.down_sup_kernel (A ⊔ A')).trans (c.down_off (by sites))
-  rw [sys_mul (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), sys_mul (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), Sys.hull_sys, Sys.hull_sys,
-    excess_inf_sup_of_on_compl₂ (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), excess_inf_sup_of_on_compl₂ (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), ← dK, ← dB,
-    rawHull_down r m kI l (k.inf p kN) (inf_le_of_left_le le) (le_sup_of_le_left le_sup_right) (by sites) (by sites), rank,
-    unnormalisedHull_congr (A' := B ⊔ A') (k.inf p kN) l]
-  · field_simp
-  rw [kernel_inf_sup (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), kernel_inf_sup (S := Uᶜ) (by sites) (by sites) (by simpa) (by simpa), e]
 end Maass.Ladder.Compact

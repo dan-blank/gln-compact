@@ -33,10 +33,6 @@ theorem Weights.Hom.next (f : M'.Hom M) {ρ' : State M' R e'} {ρ : State M R e}
   rw [one_smul]
   exact eq_of_quot (u.old.poly p) (v.old.poly p) δ fun a b w => by simp only [(stands_quot t p w).eq]; exact h p w
 
-theorem State.size_quot_comap (ρ : State M' R e) (f : M'.Hom M) (t : T.Flat) (o : M.nef) {a b : M'.nef} {δ} (p : 0 ≤ δ) (w : b - a = M'.wt δ) :
-    ρ.size ((T.quot (o + f.up a) (o + f.up b)).comap f) = ρ.size (((T.shift o).comap f).quot a b) :=
-  ρ.size_congr ((t.good (f.nonneg p) (f.up_sub w o)).comap f) (((t.shift o).comap f).good p w) (quot_comap T f (one_mem_sub p w) o).some.symm
-
 theorem Factor.next_comm (F : Factor M C) (F' : Factor M C') (ρ : State M R e) (t : T.Flat) (p : 0 ≤ δ) (h : b - a = M.wt δ) :
     (F.next (F'.next ρ)).size (T.quot a b) = (F'.next (F.next ρ)).size (T.quot a b) := by
   rw [size_quot _ t p h, size_quot _ t p h, (step_next F' ρ t).comm (step_next F _ t) (step_next F ρ t) (step_next F' _ t) p]

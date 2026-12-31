@@ -35,8 +35,6 @@ theorem hull_le_mul (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) : w.hull Λ N
 
 @[simp] theorem deficit_nonneg (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) : 0 ≤ w.deficit Λ N A := sub_nonneg.2 (w.hull_le_mul ..)
 
-theorem deficit_le_mul (N : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.deficit Λ N A ≤ Λ * w.share A N := sub_le_self _ (w.hull_nonneg N A)
-
 @[fun_prop] theorem _root_.RankTwoForms.Bdd.hull {T : Type*} (Λ : ℝ) (N : T → K.Sub ι) (A : T → P → K.Sub ι) : Bdd fun t => w.hull Λ (N t) (A t) := by
   obtain ⟨C, h⟩ : Bdd fun p : T × K.Sub ι => exc (N p.1) p.2 + Λ * w.share (A p.1) p.2 := by fun_prop
   exact .of_mem fun t => ⟨w.le_hull fun J => (_root_.abs_le.1 (h (t, J))).1, (w.hull_le_rk ..).trans (rk_mono le_top)⟩
@@ -157,16 +155,5 @@ theorem hull_inf_add_quot (N X : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ :=
 
 theorem hull_add_quot (h : X ≤ N) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ X A + w.hull Λ N (fun z => A z ⊔ X) ≤ w.hull Λ N A := by
   simpa only [inf_eq_right.2 h] using w.hull_inf_add_quot N X A l
-
-theorem hull_sup_relations (h : w.share A X = 0) (N : K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ (N ⊔ X) A = w.hull Λ N A :=
-  ((w.hull_sup_le N X A).trans (by simp [w.hull_eq_zero h l])).antisymm (w.hull_mono_left A le_rfl le_sup_left)
-
-theorem hull_quot_relations (h : w.share A X = 0) (N : K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ N (fun z => A z ⊔ X) = w.hull Λ N A :=
-  (w.hull_mono le_rfl le_rfl fun _ => le_sup_left).antisymm (by simpa [h] using w.hull_le_quot_add N X A l)
-
-theorem sum_hull_pieces {J : ℕ → K.Sub ι} {m : ℕ} (h : ∀ i < m, J (i + 1) ≤ J i) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    ∑ i ∈ range m, w.hull Λ (J i) (fun z => A z ⊔ J (i + 1)) ≤ w.hull Λ (J 0) A - w.hull Λ (J m) A := by
-  rw [← sum_range_sub' fun i => w.hull Λ (J i) A]
-  exact sum_le_sum fun i p => le_sub_iff_add_le'.2 (w.hull_add_quot (h i (mem_range.1 p)) A)
 
 end RankTwoForms.Weight

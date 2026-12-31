@@ -123,8 +123,6 @@ theorem common_univ [y.IsAnchored] (h : ∀ i, Z.Monic {y} i (n i) (a i)) : Z.co
   rw [← common_copies g, common_eq c, ← ENNReal.ofReal_coe_nnreal, ← r.rank]
   simp [Act.measure_univ, e 1]
 
-theorem common_smul [y.IsAnchored] (_h : ∀ i, Z.Monic {y} i (n i) (a i)) (g : ι → 𝔖) : Z.common y (fun i => g i • a i) = Z.common y a := common_copies g
-
 theorem lintegral_len_common [y.IsAnchored] [VComplete E] (h : ∀ i, Z.Monic {y} i (n i) (a i)) (p : Pairwise fun i j => a i ⫫ a j) (q : ∀ i, a i ⫫ Z.act)
     (r : ∀ i, b ⫫ a i) (s : b ⫫ Z.act) {φ : B →ᵣ 𝒪 E} (e : φ.pt = y) : ∫⁻ x, x.len b ∂Z.common y a = Z.length φ (insert b (range a)) := by
   have := Z.hasConst_base

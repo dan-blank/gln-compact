@@ -33,19 +33,11 @@ theorem slash_mul (n γ δ) (f : Hs m → Cl) : slash n (γ * δ) f = slash n δ
 
 @[simp] theorem slash_zero (n) (γ : GL (Fin (m + 1)) ℚ_[ℓ]) : slash n γ 0 = 0 := (slashLin n γ).map_zero
 theorem slash_add (n γ) (f g : Hs m → Cl) : slash n γ (f + g) = slash n γ f + slash n γ g := (slashLin n γ).map_add f g
-theorem slash_sub (n γ) (f g : Hs m → Cl) : slash n γ (f - g) = slash n γ f - slash n γ g := map_sub (slashLin n γ) f g
-theorem slash_neg (n γ) (f : Hs m → Cl) : slash n γ (-f) = -slash n γ f := map_neg (slashLin n γ) f
-theorem slash_sum {α : Type*} (n γ) (s : Finset α) (f : α → Hs m → Cl) : slash n γ (∑ i ∈ s, f i) = ∑ i ∈ s, slash n γ (f i) := map_sum (slashLin n γ) f s
 theorem slash_smul {R : Type*} [SMul R Cl] [SMulCommClass R Cl Cl] (n γ) (c : R) (f : Hs m → Cl) : slash n γ (c • f) = c • slash n γ f :=
   funext fun _ => mul_smul_comm ..
 
 @[simp] theorem zero_slash (f) : slash 0 γ f = fun z => f (γ • z) := by ext; simp [slash]
 theorem slash_mul_slash (M n γ) (f g : Hs m → Cl) : slash M γ f * slash n γ g = slash (M + n) γ (f * g) := by ext; simp only [slash, Pi.mul_apply]; ring
-theorem slash_pow (n γ) (f : Hs m → Cl) (k) : slash n γ f ^ k = slash (n * k) γ (f ^ k) := by ext; simp only [slash, Pi.pow_apply, mul_pow, pow_mul]
-theorem prod_slash {α : Type*} (n : α → ℕ) (γ) (s : Finset α) (f : α → Hs m → Cl) :
-    ∏ i ∈ s, slash (n i) γ (f i) = slash (∑ i ∈ s, n i) γ (∏ i ∈ s, f i) := by
-  ext; simp only [slash, Finset.prod_apply, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
-
 theorem slash_logForm (δ) : slash 1 γ (logForm δ) = logForm (δ * γ) := by
   ext z
   have := factor_ne_zero γ z
@@ -109,8 +101,6 @@ theorem entry_le_height (γ : SL(m + 1, ℚ_[ℓ])) (z : Hs m) (i j) : ‖γ i j
   have h : ‖z.form (γ i)‖₊ ≤ height (γ • z) * ‖z.factor γ.toGL‖₊ :=
     (div_le_iff₀ (factor_pos _ z)).1 (nnnorm_vec_smul γ.toGL z i ▸ vec_le_height (γ.toGL • z) i)
   grw [nnnorm_le_pi_nnnorm (γ i) j, z.le_height_mul_form (γ i), h, factor_le_height, ← mul_assoc, sq]
-
-theorem exists_entry_le : ∃ C : ℕ, ∀ (γ : SL(m + 1, ℚ_[ℓ])) (z : Hs m) (i j), ‖γ i j‖₊ ≤ (height z * height (γ • z)) ^ C := ⟨2, entry_le_height⟩
 
 theorem exists_isCompact (R) : ∃ S : Set SL(m + 1, ℚ_[ℓ]), IsCompact S ∧ ∀ γ, ∀ z ∈ region (Hs m) R, γ • z ∈ region (Hs m) R → γ ∈ S := by
   refine ⟨_, Matrix.SpecialLinearGroup.isClosedEmbedding_val.isCompact_preimage

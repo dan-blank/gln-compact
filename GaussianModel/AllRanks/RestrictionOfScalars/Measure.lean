@@ -24,10 +24,6 @@ theorem Restrict.measurePreserving_of_rat {F ι κ : Type} [Field F] [NumberFiel
 
 theorem measurePreserving_adelicCoordinates : MeasurePreserving (adelicCoordinates n) := Restrict.measurePreserving_of_rat _ (restrictionCoordinates n).toEquiv (adelicCoordinates_rat n)
 
-theorem measurePreserving_adeleCoordEquiv : MeasurePreserving (adeleCoordEquiv n) :=
-  (Restrict.measurePreserving_of_rat (ι := Unit) (.trans ⟨AddEquiv.funUnique Unit _, continuous_apply _, continuous_pi fun _ => continuous_id⟩ (adeleCoordEquiv n))
-    ((Equiv.funUnique Unit _).trans (fieldBasis n).equivFun.toEquiv) fun t => adeleCoordEquiv_algebraMap n (t ())).comp (volume_preserving_funUnique Unit _).symm
-
 theorem integral_adelicCoordinates {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : (Fin n → 𝔸) → E) : ∫ x, f (adelicCoordinates n x) = ∫ u, f u :=
   (measurePreserving_adelicCoordinates n).integral_comp (adelicCoordinates n).toHomeomorph.measurableEmbedding f
 

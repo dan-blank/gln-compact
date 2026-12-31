@@ -209,11 +209,6 @@ theorem Hom.map_mem_null {ℬ : ToricAlg E'} {f : E →+ E'} (φ : 𝒜.Hom ℬ 
   obtain ⟨X, e, h⟩ := ((eventually_cls_res p).and (mk_mem_nullAt.1 h)).exists
   simpa [e, null] using map_mem_nullAt φ h
 
-theorem Hom.map_mem_nullOn {ℬ : ToricAlg E'} {f : E →+ E'} (φ : 𝒜.Hom ℬ f) (h : ζ ∈ 𝒜.nullOn D) : Chow.map f ζ ∈ ℬ.nullOn fun v => D (v.comp f) := by
-  obtain ⟨p, rfl⟩ := Chow.mk_surjective ζ
-  obtain ⟨X, e, h⟩ := ((eventually_cls_res p).and (mk_mem_nullAt.1 h)).exists
-  simpa [e, nullOn] using map_mem_nullAt φ h
-
 namespace Sheaf
 variable {R : Type} [Ring R] [BigLength R] (S : 𝒜.Sheaf R) (X : Fan E)
 

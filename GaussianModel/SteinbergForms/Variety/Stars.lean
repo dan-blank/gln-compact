@@ -26,11 +26,4 @@ theorem le_hull_pad (m : T ∈ v.frames) (e : 0 < ε) :
 theorem width_pad' {ψ} (m : T ∈ v.frames) (f : S.Fits T ψ) (z : ψ ≠ 0) : v.HasWidth (v.pad T ψ) (3 * T.width) :=
   (width_pad m f z).mono (by grw [two_mul, f.wide]; exact le_of_eq (by ring))
 
-def pads (η : Width) : Filter (Sys Ω × ℝ) := ⨆ (T ∈ v.frames) (_ : T.width = η), G.thin.map fun α => (v.pad T α, 1 / α.area)
-
-variable {v} in
-theorem eventually_pads {Q : Sys Ω × ℝ → Prop} :
-    (∀ᶠ p in v.pads η, Q p) ↔ ∀ T ∈ v.frames, T.width = η → ∀ᶠ α in G.thin, Q (v.pad T α, 1 / α.area) := by
-  simp only [pads, eventually_iSup, eventually_map]
-
 end SteinbergForms.Variety.Var

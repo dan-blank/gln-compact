@@ -96,22 +96,11 @@ theorem integrable_measure (P : Profile D) {f : D → E} (h : ContinuousOn f (ts
 theorem lintegral_shift (P : Profile D) (τ : D) (f : D → ℝ≥0∞) : ∫⁻ σ, f σ ∂(P.shift τ).measure = ∫⁻ σ, f (σ * τ) ∂P.measure := by
   rw [lintegral_measure, lintegral_measure, ← lintegral_mul_right_eq_self _ τ]; simp
 
-theorem integral_shift (P : Profile D) (τ : D) (f : D → E) : ∫ σ, f σ ∂(P.shift τ).measure = ∫ σ, f (σ * τ) ∂P.measure := by
-  rw [integral_measure, integral_measure, ← integral_mul_right_eq_self _ τ]; simp
-
 theorem measure_shift (P : Profile D) (τ : D) : (P.shift τ).measure = P.measure.map (· * τ) :=
   Measure.ext_of_lintegral _ fun f h => by rw [lintegral_map h (by fun_prop), lintegral_shift]
 
-theorem measure_sharp (P : Profile D) (τ : D) : (P.sharp τ).measure = ENNReal.ofReal (expo τ) • P.measure.map (τ⁻¹ * ·) :=
-  Measure.ext_of_lintegral _ fun f h => by
-    rw [lintegral_smul_measure, lintegral_map h (by fun_prop), lintegral_measure, lintegral_measure, ← lintegral_mul_left_eq_self _ τ⁻¹]
-    simp [ENNReal.ofReal_mul, mul_assoc, lintegral_const_mul']
-
 theorem lintegral_adj (P : Profile D) (f : D → ℝ≥0∞) : ∫⁻ σ, f σ ∂P.adj.measure = ∫⁻ σ, .ofReal (expo σ) * f σ⁻¹ ∂P.measure := by
   rw [lintegral_measure, lintegral_measure, ← lintegral_inv_eq_self]; simp [ENNReal.ofReal_mul, mul_assoc, mul_left_comm]
-
-theorem integral_adj (P : Profile D) (f : D → E) : ∫ σ, f σ ∂P.adj.measure = ∫ σ, expo σ • f σ⁻¹ ∂P.measure := by
-  rw [integral_measure, integral_measure, ← integral_inv_eq_self]; simp [smul_smul, mul_comm]
 
 theorem map_measure_comap (P : Profile D) {π : ScaledHom D' D} (h : Surjective π) : (P.comap π).measure.map π = P.measure :=
   Measure.ext_of_lintegral _ fun f k => by

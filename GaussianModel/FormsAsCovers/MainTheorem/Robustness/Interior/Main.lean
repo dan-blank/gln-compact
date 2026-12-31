@@ -15,12 +15,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {𝒰 : Ult
 theorem Within.abs₀ (w : Within 𝒰 C B (-x) x D) : Slight 𝒰 C fun i => |(D i).1 - (B i).1| - x • (C i).e.1 := by
   simpa using Within.abs (a := 0) (x := x) (B := B) (D := D) (𝒰 := 𝒰) (by simpa)
 
-theorem IsTest.isDeepTest {Z t} (test : IsTest 𝒰 C Z h t) (am : ∀ i, IsAmple (C i).A (h i)) : Ranks.IsDeepTest 𝒰 (L := fun i => (C i).stage (Z i) (am i)) t := by
-  refine ⟨test.add.mono fun i add _ _ _ e x y z => add e ((member_iff (am i)).1 x) ((member_iff (am i)).1 y) ((member_iff (am i)).1 z), fun Q deep ε pos => ?_⟩
-  obtain ⟨_, mem⟩ := (deep 1 one_pos).exists
-  filter_upwards [test.norm (E := Q) (fun ε p => (deep ε p).mono fun _ k => k.mono fun _ => And.right) (mem.mono fun i k => (member_iff (am i)).1 k.1) ε pos] with i l
-  rwa [one_mul] at l
-
 theorem IsNearby.based : IsNearby 𝒰 C x h → ∃ B, Based 𝒰 C x 1 2 B h
   | ⟨_, B, m, w⟩ => ⟨B, based_of_slight m w.1 zero_le_one one_le_two (by simpa using w.abs₀)⟩
 

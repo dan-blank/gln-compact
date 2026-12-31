@@ -43,25 +43,11 @@ theorem primeSum_eventuallyEq (e : g =ᶠ[degOne F] h) (ℓ) : (primeSum ℓ · 
 
 theorem primeSum_add : primeSum ℓ P (fun v => g v + h v) = primeSum ℓ P g + primeSum ℓ P h := by simp [primeSum_eq, sum_add_distrib]
 
-theorem primeSum_neg : primeSum ℓ P (fun v => -g v) = -primeSum ℓ P g := by simp [primeSum_eq]
-
-theorem primeSum_sub : primeSum ℓ P (fun v => g v - h v) = primeSum ℓ P g - primeSum ℓ P h := by simp [primeSum_eq, smul_sub]
-
-theorem primeSum_sum {ι : Type} (s : Finset ι) (g : ι → Place F → E) : primeSum ℓ P (fun v => ∑ i ∈ s, g i v) = ∑ i ∈ s, primeSum ℓ P (g i) := by
-  simp only [primeSum_eq, smul_sum]; exact sum_comm
-
 theorem primeSum_map (L : E →ₗ[ℝ] E') : primeSum ℓ P (fun v => L (g v)) = L (primeSum ℓ P g) := by simp [primeSum_eq]
-
-theorem primeSum_const (x : E) : primeSum ℓ P (fun _ : Place F => x) = primeSum ℓ P (fun _ : Place F => (1 : ℝ)) • x := by simp [primeSum_eq, sum_smul]
 
 theorem primeSum_split (h : 0 ≤ ℓ) (h' : 0 ≤ ℓ') : primeSum (ℓ + ℓ') P g = primeSum ℓ P g + primeSum ℓ' (P + ℓ) g := by
   rw [primeSum_eq, ← sum_filter_add_sum_filter_not _ fun v => Real.log (pnorm v) < P + ℓ, primeSum_eq, primeSum_eq]
   congr 2 <;> ext v <;> simp only [mem_filter, mem_primeWindow] <;> grind
-
-theorem primeSum_range (h : 0 ≤ ℓ) (n : ℕ) : primeSum (n * ℓ) P g = ∑ i ∈ range n, primeSum ℓ (P + i * ℓ) g := by
-  induction n with
-  | zero => simp [primeSum]
-  | succ n ih => rw [sum_range_succ, ← ih, ← primeSum_split (by positivity) h, Nat.cast_succ, add_one_mul]
 
 end Linear
 
@@ -71,11 +57,7 @@ theorem primeSum_const_mul {A : Type} [Ring A] [Algebra ℝ A] (c : A) (g : Plac
 theorem primeSum_mul_const {A : Type} [Ring A] [Algebra ℝ A] (c : A) (g : Place F → A) : primeSum ℓ P (fun v => g v * c) = primeSum ℓ P g * c :=
   primeSum_map (.mulRight ℝ c)
 
-theorem primeSum_ofReal (g : Place F → ℝ) : primeSum ℓ P (fun v => (g v : ℂ)) = (primeSum ℓ P g : ℝ) := primeSum_map Complex.ofRealCLM.1
-
 theorem primeSum_re (g : Place F → ℂ) : primeSum ℓ P (fun v => (g v).re) = (primeSum ℓ P g).re := primeSum_map Complex.reLm
-
-theorem primeSum_conj (g : Place F → ℂ) : primeSum ℓ P (fun v => conj (g v)) = conj (primeSum ℓ P g) := primeSum_map Complex.conjAe.toLinearMap
 
 section Order
 variable {g h : Place F → ℝ}
@@ -85,30 +67,7 @@ theorem primeSum_le (le : ∀ v ∈ primeWindow F ℓ P, g v ≤ h v) : primeSum
 
 @[gcongr] theorem primeSum_mono (le : ∀ v, g v ≤ h v) : primeSum ℓ P g ≤ primeSum ℓ P h := primeSum_le fun v _ => le v
 
-theorem primeSum_eventuallyLE (le : ∀ᶠ v in degOne F, g v ≤ h v) (ℓ) : ∀ᶠ P in atTop, primeSum ℓ P g ≤ primeSum ℓ P h :=
-  (eventually_primeWindow le).mono fun _ k => primeSum_le (k ℓ)
-
 theorem primeSum_nonneg (le : ∀ v, 0 ≤ g v) : 0 ≤ primeSum ℓ P g := primeSum_zero.ge.trans (primeSum_mono le)
-
-theorem primeSum_subset (le : ∀ v, 0 ≤ g v) (l : P' ≤ P) (u : P + ℓ ≤ P' + ℓ') : primeSum ℓ P g ≤ primeSum ℓ' P' g := by
-  rw [primeSum_eq, primeSum_eq]
-  exact sum_le_sum_of_subset_of_nonneg (fun v => by simp only [mem_primeWindow]; grind) fun v _ _ => mul_nonneg (weight_pos v).le (le v)
-
-theorem norm_primeSum_le {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Place F → E) : ‖primeSum ℓ P g‖ ≤ primeSum ℓ P (‖g ·‖) :=
-  norm_sum_le_of_le _ fun v _ => (norm_smul_of_nonneg (weight_pos v).le _).le
-
-theorem primeSum_mul_sq_le (g h : Place F → ℝ) : primeSum ℓ P (fun v => g v * h v) ^ 2 ≤ primeSum ℓ P (g · ^ 2) * primeSum ℓ P (h · ^ 2) :=
-  sum_sq_le_sum_mul_sum_of_sq_le_mul _ (fun v _ => mul_nonneg (weight_pos v).le (sq_nonneg _)) (fun v _ => mul_nonneg (weight_pos v).le (sq_nonneg _))
-    fun v _ => le_of_eq (by simp only [smul_eq_mul]; ring)
-
-theorem norm_primeSum_mul_le {𝕜 : Type} [RCLike 𝕜] (g h : Place F → 𝕜) :
-    ‖primeSum ℓ P fun v => g v * h v‖ ≤ √(primeSum ℓ P (‖g ·‖ ^ 2)) * √(primeSum ℓ P (‖h ·‖ ^ 2)) := by
-  grw [norm_primeSum_le, ← Real.sqrt_mul (primeSum_nonneg fun _ => sq_nonneg _)]
-  simpa only [norm_mul] using Real.le_sqrt_of_sq_le (primeSum_mul_sq_le (‖g ·‖) (‖h ·‖))
-
-theorem norm_primeSum_mul_conj_le (g h : Place F → ℂ) :
-    ‖primeSum ℓ P fun v => g v * conj (h v)‖ ≤ √(primeSum ℓ P (‖g ·‖ ^ 2)) * √(primeSum ℓ P (‖h ·‖ ^ 2)) := by
-  simpa using norm_primeSum_mul_le g (conj <| h ·)
 
 end Order
 
@@ -144,10 +103,6 @@ theorem tendsto_primeSum_one (h : 0 ≤ ℓ) : Tendsto (fun P => primeSum ℓ P 
   · nlinarith [primeSum_nonneg (F := F) (ℓ := ℓ) (P := P) fun _ => zero_le_one]
   have w := primeMass_mono F (s := .Ioc P (P + ℓ - δ)) (t := .Ico P (P + ℓ)) (by grind) bddAbove_Ico
   rw [primeSum_one]; nlinarith [(abs_le.1 (a (P + ℓ - δ) (by linarith))).1]
-
-theorem primeSum_one_le : ∃ C > 0, ∀ ℓ ≥ 0, ∀ P, primeSum ℓ P (fun _ : Place F => (1 : ℝ)) ≤ C * (ℓ + 1) :=
-  (GaussianFoundations.HeckeCharacters₂.chebyshev F).imp fun C ⟨p, b⟩ => ⟨p, fun ℓ l P => by
-    grw [primeSum_one, primeMass_mono F Set.Ico_subset_Icc_self bddAbove_Icc, b _ _ (by simpa), add_sub_cancel_left]⟩
 
 instance : (degOne F).NeBot := ⟨fun e => by
   obtain ⟨P, a, b⟩ := (((tendsto_primeSum_one F zero_le_one).eventually_ne one_ne_zero).and
@@ -207,21 +162,6 @@ theorem mem_above : w ∈ above E v ↔ below F w = v ∧ pnorm w = pnorm v := b
 
 variable {M : Type} [AddCommGroup M] [Module ℝ M]
 
-variable (F) in
-theorem primeSum_above (g : Place E → M) : primeSum ℓ P g = primeSum ℓ P fun v : Place F => ∑ w ∈ above E v, g w := by
-  classical
-  rw [primeSum_eq, primeSum_eq, ← sum_fiberwise_of_maps_to (g := below F) (t := primeWindow F ℓ P) fun w m => by
-    rw [mem_primeWindow] at m ⊢; rwa [pnorm_below F m.1]]
-  refine sum_congr rfl fun v m => ?_
-  rw [smul_sum]
-  refine sum_congr (Finset.ext fun w => ?_) fun w k => by rw [(mem_above.1 k).2]
-  simp only [mem_filter, mem_above, mem_primeWindow] at m ⊢
-  exact ⟨fun h => ⟨h.2, h.2 ▸ (pnorm_below F h.1.1).symm⟩, fun h => ⟨h.2 ▸ m, h.1⟩⟩
-
-variable (E) in
-theorem primeSum_below (g : Place F → M) : primeSum ℓ P (fun w : Place E => g (below F w)) = primeSum ℓ P fun v => #(above E v) • g v :=
-  (primeSum_above F _).trans (primeSum_congr fun _ _ => sum_eq_card_nsmul fun _ m => congrArg g (mem_above.1 m).1)
-
 variable (F E) in
 theorem card_above [IsGalois F E] : ∀ᶠ v : Place F in cofinite, #(above E v) = 0 ∨ #(above E v) = Module.finrank F E := by
   let _ := FractionRing.liftAlgebra (𝓞 F) (FractionRing (𝓞 E))
@@ -239,13 +179,5 @@ theorem card_above [IsGalois F E] : ∀ᶠ v : Place F in cofinite, #(above E v)
   refine ⟨⟨𝔭, p, Ideal.ne_bot_of_liesOver_of_ne_bot (below F w).ne_bot 𝔭⟩, mem_above.2 ⟨IsDedekindDomain.HeightOneSpectrum.ext o.over.symm, ?_⟩, rfl⟩
   rw [pnorm, ← Ideal.absNorm_pow_inertiaDeg (below F w).asIdeal 𝔭, ← Ideal.inertiaDegIn_eq_inertiaDeg (below F w).asIdeal 𝔭 Gal(E/F),
     Ideal.inertiaDegIn_eq_inertiaDeg _ w.asIdeal Gal(E/F), f, pow_one]
-
-variable (F E) in
-theorem primeSum_below_galois [IsGalois F E] : ∀ᶠ P in atTop, ∀ ℓ (g : Place F → M), primeSum ℓ P (fun w : Place E => g (below F w)) =
-    Module.finrank F E • primeSum ℓ P fun v => if (above E v).Nonempty then g v else 0 := by
-  filter_upwards [eventually_primeWindow ((card_above F E).filter_mono degOne_le)] with P h ℓ g
-  rw [primeSum_below]
-  refine (primeSum_congr fun v m => ?_).trans (primeSum_map (Module.finrank F E • .id))
-  obtain e | e := h ℓ v m <;> simp [← card_pos, e, Module.finrank_pos]
 
 end Automorphic

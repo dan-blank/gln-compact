@@ -83,8 +83,6 @@ theorem between {w : ι → X → ℝ} (h : Ord R e u) (h' : Ord R e v) (H : ∀
 
 theorem max (h : Ord R e u) (h' : Ord R e v) : Ord R e fun i x => max (u i x) (v i x) := (h.abs.add h'.abs).le fun i x => by grind
 
-theorem min (h : Ord R e u) (h' : Ord R e v) : Ord R e fun i x => min (u i x) (v i x) := (h.abs.add h'.abs).le fun i x => by grind
-
 theorem trans (h : Ord R e u) (h' : Ord R e' e) : Ord R e' u :=
   let ⟨b, hb, h1, H⟩ := (h.and h').out
   of_le h'.nonneg (hb.mul hb) fun i x => by have := h1 i; grw [(H i).1 x, le_abs_self (e i x), (H i).2 x, mul_assoc]

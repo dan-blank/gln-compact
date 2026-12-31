@@ -56,12 +56,6 @@ theorem step' (v A) : σ (insert v A) ≤ b • σ A ∧ Within c (σ (insert v 
 theorem within (A j) : Within (c ^ j) (σ (range j ∪ A)) (σ A) := by
   simpa using Within.pow (f := fun j => σ (range j ∪ A)) (fun j => by simpa only [range_add_one, insert_union] using (h.step' ..).2) j
 
-theorem le_pow (A j) : σ (range j ∪ A) ≤ b ^ j • σ A := by
-  have := h.one_le.1
-  induction j with
-  | zero => simp
-  | succ j ih => rw [pow_succ', range_add_one, insert_union]; exact le_smul_trans (by positivity) (by positivity) (h.step' ..).1 ih
-
 theorem pos (A) : Pos (σ A) := by
   induction A using Finset.induction with
   | empty =>

@@ -20,30 +20,6 @@ theorem Base.of_field [Field k] (X : Variety k) [X.Projective] [X.IsSmooth] (h :
 
 variable [CommRing k] {X : Variety k}
 
-theorem Base.of_domain [IsDomain k] [IsPrincipalIdealRing k] (K : Type) [Field K] [NumberField K] [Algebra k K] [IsFractionRing k K] (X : Variety k) [X.Projective] [X.IsSmooth]
-    [IsDomain X.A] [Module.IsTorsionFree k X.A] [Nonempty X.Point] : ∃ d, Base X d := by
-  obtain ⟨z⟩ := ‹Nonempty X.Point›
-  let η : X.Point := { z with ideal := ⊥, isPrime := inferInstance, homog := inferInstance, relevant := fun l => z.relevant (l.trans bot_le) }
-  refine ⟨finrank η.Local Ω[η.Local⁄k], .inr (.of_ringEquiv K _ (FractionRing.algEquiv k K).symm), ?_, fun z => ?_⟩
-  · obtain ⟨a, m, n⟩ := SetLike.not_le_iff_exists.1 η.relevant
-    exact eq_bot_iff.2 fun b h => have ⟨_, e⟩ := h a m; (mul_eq_zero.1 e).resolve_left (pow_ne_zero _ n)
-  obtain ⟨s, d, y, n, c⟩ := z.exists_coordinates (smoothAt z)
-  have ne : s.val ∉ η.ideal := fun m => n (bot_le (a := z.ideal) m)
-  let P := MvPolynomial (Fin d) k
-  let := (aeval (R := k) fun i => s.frac 1 (y i)).toRingHom.toAlgebra
-  let := (η.germ ne).toAlgebra
-  let φ := (η.germ ne).comp (aeval (R := k) fun i => s.frac 1 (y i))
-  let := φ.toRingHom.toAlgebra
-  have : Algebra.Etale P s.Chart := c.etale
-  have := c.isChart.isAffine.isLocalization ne
-  have : IsScalarTower k P η.Local := .of_algHom φ
-  have : IsScalarTower P s.Chart η.Local := .of_algebraMap_eq fun _ => rfl
-  have : Algebra.FormallyEtale s.Chart η.Local := .of_isLocalization (Form.prime ne).asIdeal.primeCompl
-  have : Algebra.FormallyEtale P η.Local := .comp _ s.Chart _
-  rw [finrank_eq_card_basis (((KaehlerDifferential.mvPolynomialBasis k (Fin d)).baseChange η.Local).map (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale k P η.Local)),
-    Fintype.card_fin]
-  exact ⟨s, y, n, c⟩
-
 namespace Standard
 variable [e : Standard X] {g : X.G}
 

@@ -68,9 +68,6 @@ theorem abs_acts_sub_le (b : v.field B) (Y Z) : |v.acts E Y A - v.acts E Z B| �
   rw [abs_le, dist_eq_excess_add_excess, dist_eq_excess_add_excess]; constructor <;> linarith [v.acts_le_add e a b Y Z, v.acts_le_add e b a Z Y, exc_nonneg Y Z, exc_nonneg Z Y,
     exc_nonneg A B, exc_nonneg B A]
 
-theorem continuous_acts : Continuous (v.acts E · A) :=
-  (LipschitzWith.mk_one fun Y Z => by simpa [Real.dist_eq] using v.abs_acts_sub_le e a a Y Z).continuous
-
 theorem acts_sup_add_inf (b : v.field B) (Y Z) : v.acts E (Y ⊔ Z) (A ⊔ B) + v.acts E (Y ⊓ Z) (A ⊓ B) ≤ v.acts E Y A + v.acts E Z B := by
   obtain ⟨U, D, oA, oB, y, z⟩ := v.exists_jetEmb_off e A B Y Z
   simp (disch := in_class) only [D.acts_eq, exc]
@@ -96,12 +93,6 @@ theorem acts_bot : v.acts E ⊥ A = 0 := by simp [v.acts_const_left e a (Class.b
 theorem acts_le_rk (Y) : v.acts E Y A ≤ rk Y := by simpa [v.acts_bot e a] using v.acts_le_add e a a Y ⊥
 
 theorem acts_le_excess (c : v.const Z) (l : Y ≤ Z) : v.acts E Y A ≤ exc Z A := v.acts_const_left e a c ▸ v.acts_mono e a a l le_rfl
-
-theorem abs_acts_sub_excess_le (Y) : |v.acts E Y A - exc Y A| ≤ v.acts E A A := by
-  obtain ⟨U, D, oA, -, y, -⟩ := v.exists_jetEmb_off e A A Y Y
-  rw [D.acts_eq a oA y, D.acts_eq a oA oA, abs_le]
-  have r : rk (D.emb A) = _ := D.emb.rk_eq ⟨a, oA⟩
-  constructor <;> linarith [excess_triangle₄ Y A (D.emb A), excess_triangle₄ Y (D.emb A) A, excess_swap₂ A (D.emb A)]
 
 theorem acts_perm (g Y) : v.acts E (perm g Y) (perm g A) = v.acts E Y A := by
   obtain ⟨T, m, f, d, y⟩ := (v.fresh_mem.and <| (v.fresh_fits e.1).and <| (v.fresh_dom a).and (v.fresh_off Y)).exists
@@ -155,10 +146,5 @@ theorem acts_preimage {f : Ω.Map κ ι} (c : v.const f.graph) (Y) : v.acts E Y 
 
 theorem acts_comap (f : Mat κ ι) (Y) : v.acts E Y (A.comap f) = v.acts E (Y.map f) A := by
   simpa using v.acts_preimage e a (Class.HasMap.ofMat f) Y
-
-theorem acts_prod {B : Ω.Sub κ} (b : v.field B) (Y Z) : v.acts E (Y.prod Z) (A.prod B) = v.acts E Y A + v.acts E Z B := by
-  obtain ⟨U, D, oA, oB, y, z⟩ := v.exists_jetEmb_off e A B Y Z
-  simp (disch := in_class) only [D.acts_eq]
-  rw [D.emb.map_prod ⟨a, oA⟩ ⟨b, oB⟩, excess_prod₂]
 
 end SteinbergForms.Variety.Var

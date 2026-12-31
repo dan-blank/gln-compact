@@ -34,12 +34,7 @@ variable {φ} in
 theorem row_eq {w} (m : φ ∈ width _ w) : row c π φ = ∑ n ∈ .range w, π n * c (φ n) :=
   Finsupp.sum_of_support_subset φ (fun n k => Finset.mem_range.2 (m k)) (fun n x => π n * c x) (by simp)
 
-theorem copy_row (g : 𝔖) : g • row c π φ = row c (g • π) (g • φ) := by
-  induction φ using Finsupp.induction_linear <;> simp [*]
-
 theorem mul_row (r : B) : r * row c π φ = row c (r * π ·) φ := by simp [row_apply, Finsupp.mul_sum, mul_assoc]
-
-theorem map_row (f : B →ᵣ B') : f (row c π φ) = row (f.comp c) (fun n => f (π n)) φ := by simp [row_apply, map_finsuppSum]
 
 theorem row_left (x : Const L) : row c π (x • φ) = row c (π · * c x) φ := by
   induction φ using Finsupp.induction_linear <;> simp [*, mul_assoc, -Finsupp.single_mul]

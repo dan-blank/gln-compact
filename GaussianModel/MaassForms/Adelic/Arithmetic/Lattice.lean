@@ -125,18 +125,6 @@ theorem algebraMap_ratio {g γ} {x : AdelicGLRationalDet ℓ} (h : g * rat γ * 
 theorem continuous_trace_ratio : Continuous fun x : AdelicGLRationalDet ℓ => x.1.1.trace ^ 2 * x.1⁻¹.1.det :=
   ((Units.continuous_val.matrix_trace.pow 2).mul Units.continuous_coe_inv.matrix_det).comp continuous_subtype_val
 
-theorem finite_rat_mem_compact {K : Set (𝔸 ℓ)} (h : IsCompact K) : {q : ℚ | ‖(q : ℚ_[ℓ])‖ ≤ 1 ∧ algebraMap ℚ _ q ∈ K}.Finite := by
-  obtain ⟨V, n, k⟩ := exists_nhds_half_neg (eventually_eq_zero (ℓ := ℓ))
-  refine h.induction_on (by simp) (fun _ _ l f => f.subset fun _ => .imp_right (@l _)) (fun _ _ a b => (a.union b).subset fun _ => and_or_left.1)
-    fun x _ => ⟨_, mem_nhdsWithin_of_mem_nhds ((continuous_sub_right x).tendsto' x 0 (sub_self x) n), Set.Subsingleton.finite fun q a r b => ?_⟩
-  exact sub_eq_zero.1 (k _ a.2 _ b.2 _ (by push_cast; exact (PadicInt.subring ℓ).sub_mem a.1 b.1) (by rw [map_sub, sub_sub_sub_cancel_right]))
-
-theorem finite_ratio {K : Set (G ℓ)} (h : IsCompact K) : (ratio '' {γ | ‖(ratio γ : ℚ_[ℓ])‖ ≤ 1 ∧ ∃ g, g * rat γ * g⁻¹ ∈ K}).Finite := by
-  obtain ⟨K', c, l⟩ := exists_compact_lift h
-  refine (finite_rat_mem_compact (c.image continuous_trace_ratio)).subset (forall_mem_image.2 fun γ ⟨a, g, b⟩ => ?_)
-  obtain ⟨x, m, e⟩ := l b
-  exact ⟨a, x, m, (algebraMap_ratio e.symm).symm⟩
-
 theorem eventually_ratio : ∀ᶠ u : G ℓ in 𝓝 1, ∀ g γ, ‖(ratio γ : ℚ_[ℓ])‖ ≤ 1 → g * rat γ * g⁻¹ = u → ratio γ = 4 := by
   rw [← (cls (ℓ := ℓ)).map_one, ← isOpenQuotientMap_cls.map_nhds_eq, eventually_map]
   filter_upwards [(tendsto_sub_nhds_zero_iff.2 ((continuous_trace_ratio (ℓ := ℓ)).tendsto' 1 4 (by norm_num))).eventually eventually_eq_zero] with x h g γ a e

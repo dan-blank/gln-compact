@@ -142,8 +142,6 @@ theorem form_smul' (r : ℚ) (a b) : A.form H a (r • b) = r * A.form H a b := 
 theorem smul_form (r : ℚ) (a b) : A.form (r • H) a b = r * A.form H a b := by simp [Torus.form, herm, smul_mulVec, Rat.smul_def]
 theorem add_form (a b) : A.form (H + H') a b = A.form H a b + A.form H' a b := by simp [Torus.form, herm, add_mulVec]
 theorem form_nsmul (r : ℕ) (a b) : A.form H (r • a) b = r * A.form H a b := by simpa [Nat.cast_smul_eq_nsmul] using form_smul r a b
-theorem form_nsmul' (r : ℕ) (a b) : A.form H a (r • b) = r * A.form H a b := by simpa [Nat.cast_smul_eq_nsmul] using form_smul' r a b
-
 theorem tr_comm (h : H.IsHermitian) (a b f) : tr A H a (tr A H b f) = root (A.form H b a) • tr A H b (tr A H a f) := by
   have := form_swap (A := A) h a b
   rw [Torus.form, Torus.form] at this

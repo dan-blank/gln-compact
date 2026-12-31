@@ -161,13 +161,6 @@ def part (e : 𝐊) (i : ρ) : Submodule 𝐊ᵐᵒᵖ ((R.cone h c m).Row (deg 
 
 def span (e : 𝐊) (b : Deg H) : Submodule 𝐊ᵐᵒᵖ ((R.cone h c m).Row b) := ⨆ (i) (s) (k : s ∈ Y.all.sec ↑(b - deg i)), (F.part h c m e i).map ((R.cone h c m).step k)
 
-theorem span_mono {e f : 𝐊} (l : f ∣ e) (b) : F.span h c m e b ≤ F.span h c m f b :=
-  iSup_mono fun _ => iSup₂_mono fun _ _ => Submodule.map_mono (Submodule.comap_mono fun _ n => QuaternionForms.mem_img.2 ((map_dvd od l).trans (QuaternionForms.mem_img.1 n)))
-
-theorem step_span (e : 𝐊) (k : s ∈ Y.all.sec ↑(b - a)) : F.span h c m e a ≤ (F.span h c m e b).comap ((R.cone h c m).step k) :=
-  iSup_le fun i => iSup₂_le fun _ l => Submodule.map_le_iff_le_comap.2 fun v n =>
-    Submodule.mem_iSup_of_mem i <| Submodule.mem_iSup_of_mem _ <| Submodule.mem_iSup_of_mem (Y.all.mul_mem_sub l k) ⟨v, n, (Weak.Cone.step_step ..).symm⟩
-
 theorem pi_span {e : 𝐊} (k : ∀ s, od e ∣ R.hide (F.on h c m s) * od e) : Submodule.pi .univ (F.span h c m e <| deg ·) = (QuaternionForms.img (od e)).comap (F.equiv h c m).toLinearMap := by
   have key i j {s} (l : s ∈ Y.all.sec ↑(deg i - deg j)) v (n : F.equiv h c m v ∈ QuaternionForms.img (od e)) : F.equiv h c m (Pi.single i ((R.cone h c m).step l (v j))) ∈ QuaternionForms.img (od e) := by
     have mem a b : Matrix.single i j s a b ∈ Y.all.sec ↑(deg a - deg b) := by rw [single_apply]; split_ifs with e; exacts [e.1 ▸ e.2 ▸ l, zero_mem _]

@@ -36,9 +36,6 @@ theorem epi_of_surjective {f : M ⟶ N} (h : Surjective (map f)) : Epi f :=
   (GrMod.epi_iff f).2 fun a => (ModuleCat.epi_iff_surjective _).2 fun n =>
     let ⟨t, e⟩ := h (of N a n); ⟨part M a t, by simp [← part_map, e]⟩
 
-theorem mono_of_injective {f : M ⟶ N} (h : Injective (map f)) : Mono f :=
-  ⟨fun u v e => map_ext fun t => h (by simpa using congr(map $e t))⟩
-
 theorem exact_of_le {S : ShortComplex (GrMod 𝒜 (ModuleCat.{0} R))} (h : ∀ t, map S.g t = 0 → ∃ s, map S.f s = t) : S.Exact :=
   (GrMod.exact_iff S).2 fun a => (ShortComplex.moduleCat_exact_iff _).2 fun (n : S.X₂.obj a) (z : S.g.app a n = 0) =>
     let ⟨t, e⟩ := h (of _ a n) (by simpa); ⟨part _ a t, show S.f.app a _ = n by simp [← part_map, e]⟩

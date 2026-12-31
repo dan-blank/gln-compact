@@ -72,9 +72,6 @@ variable (x : FarPoint n) (𝒜 : Acts Q R Ω) {l l' : Cond n}
 
 theorem site_add (s t) : x.site (s + t) = x.site s + x.site t := by simp [site, add_mul, Finset.sum_add_distrib]
 theorem site_sub (s t) : x.site (s - t) = x.site s - x.site t := by simp [site, sub_mul]
-theorem site_smul (a : ℚ) (t) : x.site (a • t) = a * x.site t := by simp [site, Finset.mul_sum, mul_assoc]
-theorem site_int (g) (α : Fin n → ℤ) (t) : site ⟨g, (α ·)⟩ t = ((α ·) ⬝ᵥ t : ℚ) := by simp [site, dotProduct, mul_comm]
-
 variable (R) in
 def Integral (ψ : ContinuousProfile n) : Prop := ∀ t ∈ vectors x.g ψ, Powers R (x.site t)
 
@@ -131,10 +128,6 @@ theorem akin_shift {l : I → Cond n} {s v} (z : 0 < w) (p : Powers R (x.site s)
   (x.alike_translate 𝒜 p h).symm.trans_akin <| .of_dist fun i => (x.dist_frame_le 𝒜 (l := (l i).shift _) (l' := (l i).shift v) z
     (fun t m => by simpa [site_add] using (h i (t + s) (by simpa using m)).sub p) (h' i)).trans (by simpa [div_le_iff₀ z] using d i)
 
-theorem akin_scale [Q'.Linear] {𝓜 : Ordinary R Ω} (F : 𝓜.Frame Q) (F' : 𝓜.Frame Q') (z : 0 < Q.scale) (z' : 0 < Q'.scale) {l : I → Cond n}
-    (h : ∀ i, x.Integral R (l i).1) : Akin (2 * |Q.scale.log - Q'.scale.log|) (fun i => x.frame F.toActs w (l i)) fun i => x.frame F'.toActs w (l i) :=
-  F.akin_model F' z z' _ _ h
-
 end FarPoint
 
 variable [World L] (W : AllFields τ L)
@@ -158,14 +151,6 @@ theorem FarPoint.akin_model_scale (x : FarPoint n) (ξ η : ℝ) (w : Pos) : Aki
   have := mul_pos w.2 (density_pos x.g)
   rw [model_scale, model_scale]
   exact (akin_levels W (mul_pos ξ.exp_pos this) (mul_pos η.exp_pos this) ..).mono (by simp [Real.log_mul (Real.exp_ne_zero _) this.ne'])
-
-theorem FarPoint.alike_frame [Q.Linear] (x : FarPoint n) {W : AllFields τ L} (F : W.ordinary.Frame Q) {w : Pos} (e : Q.scale = w * density x.g) :
-    Alike (x.frame F.toActs w) (x.model W w) := by
-  have p := mul_pos w.2 (density_pos x.g)
-  have s := (levels W).scale_width p
-  have := x.akin_scale (w := w) F ((levels W).frame (w * density x.g)).ordinary (e ▸ p) (s.symm ▸ p) (l := id) (by simp)
-  rw [e, s, sub_self, abs_zero, mul_zero] at this
-  exact ⟨this.le, this.ge⟩
 
 theorem Far.eventually_akin_shift [Finite I] (l : I → Cond n) (z : 0 < w) (p : 0 < ε) : ∀ᶠ g in recedingFilter n, ∀ (α v) {Q : Width τ} [Q.Linear] (𝒜 : Acts Q Adm L),
     Akin ε (fun i => FarPoint.frame ⟨g, α⟩ 𝒜 w (l i)) fun i => FarPoint.frame ⟨g, α⟩ 𝒜 w ((l i).shift v) := by

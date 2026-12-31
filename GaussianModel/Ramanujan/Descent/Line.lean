@@ -68,8 +68,6 @@ theorem avoids_lo (θ : ℝ) (h : IsIso (L.x E)) : IsIso (L.x (σ.lo θ E)) :=
   L.isIso_iff.2 ((L.below_fib (σ.below_lo θ E)).isZero ((ext_comp rfl).above₁
     ((ext_comp (L.comm (σ.loι θ E))).above₂ a (.zero (L.isIso_iff.1 h))) ((L.turns.above a).of_iso (coneMap ..).symm)))
 
-theorem avoids_hi (θ : ℝ) (h : IsIso (L.x E)) : IsIso (L.x (σ.hi θ E)) := L.avoids (σ.isExt θ E) (L.avoids_lo θ h) h
-
 theorem avoids_biprod (h : IsIso (L.x A)) (k : IsIso (L.x B)) : IsIso (L.x (A ⊞ B)) := by
   refine ⟨L.up.map biprod.fst ≫ inv (L.x A) ≫ biprod.inl + L.up.map biprod.snd ≫ inv (L.x B) ≫ biprod.inr, ?_, ?_⟩
   · simp [← reassoc_of% L.comm]

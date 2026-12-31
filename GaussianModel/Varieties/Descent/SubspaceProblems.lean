@@ -54,7 +54,6 @@ variable {γ} {C C' : ℕ} {b : S.ι → ℝ} {b' : S'.ι → ℝ} {D D' Y : Sub
   {mark : S.Mark → Submodule (UltraPower R γ.filter) (UltraPower R γ.filter)} {mark' : S'.Mark → Submodule (UltraPower R γ.filter) (UltraPower R γ.filter)} (h : Port γ T C b D mark)
 include h
 
-theorem countable : T.Countable := by obtain ⟨M, -, rfl, -⟩ := h; exact M.countable
 theorem finite : Module.Finite 𝕌 D ∧ ∀ c, Module.Finite 𝕌 (mark c) := by obtain ⟨M, -, -, -, rfl, rfl⟩ := h; exact ⟨inferInstance, inferInstance⟩
 theorem lies : Lies T D ∧ ∀ c, Lies T (mark c) := by obtain ⟨M, -, rfl, -, rfl, rfl⟩ := h; exact ⟨(M.lies_deg _).apply _, (M.lies_mark _).apply⟩
 

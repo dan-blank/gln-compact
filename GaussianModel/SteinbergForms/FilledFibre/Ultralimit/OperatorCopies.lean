@@ -47,9 +47,6 @@ theorem magnus_tends_limitOperator (h : Limited 𝒰 x) : Tends V (fun i => (β.
 theorem magnus_limitOperator_eq_of_tends {b a} (h : Limited 𝒰 x) (t : Tends V a b) (r : ∀ᶠ i in 𝒰, ∀ u, β.up i (rep _ (x i) (α.down i u)) = a i u) : α.magnusAuxiliaryRingMap V β x = b :=
   (α.magnus_tends_limitOperator V β h).unique t (r.mono fun _ r => Lin.Map.ext r)
 
-theorem magnus_limitOperator_add (h : Limited 𝒰 x) (j : Limited 𝒰 y) : α.magnusAuxiliaryRingMap V β (x + y) = α.magnusAuxiliaryRingMap V β x + α.magnusAuxiliaryRingMap V β y :=
-  α.magnus_limitOperator_eq_of_tends V β (h.add j) ((α.magnus_tends_limitOperator V β h).add (α.magnus_tends_limitOperator V β j)) (by simp)
-
 theorem magnus_limitOperator_sub (h : Limited 𝒰 x) (j : Limited 𝒰 y) : α.magnusAuxiliaryRingMap V β (x - y) = α.magnusAuxiliaryRingMap V β x - α.magnusAuxiliaryRingMap V β y :=
   α.magnus_limitOperator_eq_of_tends V β (h.sub j) ((α.magnus_tends_limitOperator V β h).sub (α.magnus_tends_limitOperator V β j)) (by simp)
 

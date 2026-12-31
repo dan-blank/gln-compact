@@ -108,8 +108,6 @@ instance : (fine (E := E)).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ ⟨_, 
 
 theorem eventually_mem (h : IsToric D) : ∀ᶠ X : Fan E in fine, D ∈ X.G := h.exists_dominates.imp fun _ d => ⟨d.1, fun X m => X.mem_of_dominates m d.2⟩
 
-theorem eventually_fine {p : Fan E → Prop} : (∀ᶠ X in fine, p X) ↔ ∃ H, IsPolytope H ∧ ∀ X, H ∈ X.G → p X := .rfl
-
 attribute [irreducible] fine
 
 variable (𝒜 : ToricAlg E) (G : AddSubgroup (Val E → ℝ))

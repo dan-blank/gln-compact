@@ -22,12 +22,6 @@ variable (C : X.Covering Γ)
 
 abbrev arrow (f : Map Y X) : (C.comap f).Arrow C := ⟨f, .id _, 1, (pow_one _).trans_le (Ideal.mul_le_inf.trans inf_le_left), fun _ _ => rfl⟩
 
-abbrev arrowFst (C' : X.Covering Δ) : (C.inf C').Arrow C :=
-  ⟨.id X, .fst .., 1, (pow_one _).trans_le (Ideal.mul_le_inf.trans (inf_le_left.trans ((Ideal.map_id _).trans_le le_sup_left))), by simp⟩
-
-abbrev arrowSnd (C' : X.Covering Δ) : (C.inf C').Arrow C' :=
-  ⟨.id X, .snd .., 1, (pow_one _).trans_le (Ideal.mul_le_inf.trans (inf_le_left.trans ((Ideal.map_id _).trans_le le_sup_right))), by simp⟩
-
 namespace Arrow
 
 variable {C} {D : Y.Covering Δ} (f : D.Arrow C) (y : Y.Point) (n : ℕ)
@@ -95,12 +89,6 @@ theorem pull_mem {M : X.Mod} {M' : Y.Mod} {l : M →ₛₗ[f.ring] M'} (hl : ∀
   refine ⟨f.form s, mt (f.mem_pt s.mem).2 hs, l m, by simpa using hl _ m hm, fun x z a i b δ d => ?_⟩
   rw [← pull_toGerms, Map.form_val, ← LinearMap.map_smulₛₗ]
   exact congrArg (f.pullAt x i l) (e _ (f.mem_Z z) (f.pt_mono a) _ (Nat.mul_le_mul_left _ b) _ (by rw [← d, map_mul, f.move_eq z a]))
-
-theorem pull_mem_vanish {T : C.Piece} {U : D.Piece} (h : ∀ y δ, (y, δ) ∈ U.pts → (f.pt y, f.group δ) ∈ T.pts) {J φ} (v : φ ∈ C.vanish M T J) :
-    f.pull l φ ∈ D.vanish M' U (J.map f.ring) := mem_vanish.2 fun y δ p n =>
-  (Submodule.smul_le (P := (J.map f.ring • ⊤ : Submodule Y.A _).comap (f.pullAt y n l))).2
-    (fun a ha z _ => by rw [Submodule.mem_comap, LinearMap.map_smulₛₗ]; exact Submodule.smul_mem_smul (Ideal.mem_map_of_mem _ ha) trivial)
-    (mem_vanish.1 v _ _ (h y δ p) _)
 
 end Arrow
 

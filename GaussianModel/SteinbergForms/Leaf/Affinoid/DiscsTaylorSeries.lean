@@ -55,8 +55,6 @@ namespace Shtuka
 
 theorem log_move : (z.move p x).log = cone p (z.coord p + x) := by ext; simp [move, Shtuka.log]
 
-theorem move_zero (h : z.log p.1 p.2 ≠ 0) : z.move p 0 = z := by simp [move, cone_coord h]
-
 theorem nnnorm_pivot (h : ‖x‖₊ < ‖z.log p.1 p.2‖₊) (i) : ‖z.log p.1 p.2 + x i‖₊ = ‖z.log p.1 p.2‖₊ := eq_right (by simpa using (nnnorm_le_pi_nnnorm x i).trans_lt h)
 
 theorem coord_move (h : ‖x‖₊ < ‖z.log p.1 p.2‖₊) : (z.move p x).coord p = z.coord p + x := by
@@ -78,9 +76,6 @@ theorem cone_sub_le (h : ‖x‖₊ < ‖z.log p.1 p.2‖₊) (i j) : ‖cone p 
 end Shtuka
 
 @[simp] theorem taylor_const (c : Cl) : taylor p z (fun _ => c) = .C c := taylor_eq (.of_forall fun _ => SteinbergRankThree.Half.sums_C c)
-
-theorem taylor_coord (h : z.log p.1 p.2 ≠ 0) (i) : taylor p z (·.coord p i) = .C (z.coord p i) + .X i :=
-  taylor_eq ((eventually_nnnorm_lt (nnnorm_pos.2 h)).mono fun _ l => Shtuka.coord_move l ▸ (SteinbergRankThree.Half.sums_C _).add (SteinbergRankThree.Half.sums_X i))
 
 theorem Stage.apply_mem (m : f ∈ s.fns n) (h : ∀ q, zeta s.2 q z ∈ s.1) : f z ∈ s.1 :=
   have : IsGalois s.1.field Cl := .tower_top_of_isGalois ℚ_[ℓ] ..
@@ -150,27 +145,9 @@ theorem sums (l : ‖x‖₊ ≤ r) : Sums (taylor p z f) x (f (z.move p x)) := 
 theorem cauchy : (∀ x, ‖x‖₊ ≤ r → ‖f (z.move p x)‖₊ ≤ B) ↔ ∀ α, ‖coeff α (taylor p z f)‖₊ * r ^ α.degree ≤ B :=
   ⟨coeff_le fun _ => d.sums a, fun h _ l => le_of_sums (d.sums a l) l h⟩
 
-theorem three_circles {r' B' : ℝ≥0} {e : ℝ} (l : r' ≤ r) (m : e ∈ Set.Icc 0 1) (b : ∀ x, ‖x‖₊ ≤ r → ‖f (z.move p x)‖₊ ≤ B)
-    (c : ∀ x, ‖x‖₊ ≤ r' → ‖f (z.move p x)‖₊ ≤ B') (h : ‖x‖₊ ≤ r ^ (1 - e) * r' ^ e) : ‖f (z.move p x)‖₊ ≤ B ^ (1 - e) * B' ^ e := by
-  have E (x : ℝ≥0) : x ^ (1 - e) * x ^ e = x := by simp [← NNReal.rpow_add']
-  have := m.1; have := sub_nonneg.2 m.2
-  refine le_of_sums (d.sums a (by grw [h, l, E])) h fun α => ?_
-  grw [← (d.cauchy a).1 b α, ← coeff_le (fun _ m => d.sums a (m.trans l)) c α, NNReal.mul_rpow, NNReal.mul_rpow, mul_mul_mul_comm, E, mul_pow]
-  simp only [← NNReal.rpow_natCast, ← NNReal.rpow_mul, mul_comm, le_rfl]
-
 theorem coeff_mem (h : ∀ q, zeta s.2 q z ∈ s.1) (α) : coeff α (taylor p z f) ∈ s.1 :=
   let ⟨N, l⟩ := NNReal.exists_pow_lt_of_lt_one d.pos inv_ell_lt
   ((d.mono le_rfl le_rfl (pow_pos inv_ell_pos N) l.le).series a (pow_mem (natCast_mem _ ℓ) N) (by simp) h).1 α
-
-theorem constantCoeff : (taylor p z f).constantCoeff = f z := by
-  simpa [Shtuka.move_zero (nnnorm_pos.1 d.lt.pos)] using (hasSum_single 0 fun α o => by
-    simpa [Finset.prod_eq_zero_iff, Finsupp.ext_iff] using Or.inr (a := coeff α (taylor p z f) = 0) o).unique (d.sums a (x := 0) (by simp))
-
-theorem taylor_add (b : s.Analytic Y g) : taylor p z (f + g) = taylor p z f + taylor p z g :=
-  taylor_eq ((eventually_nnnorm_lt d.pos).mono fun _ l => (d.sums a l.le).add (d.sums b l.le))
-
-theorem taylor_mul (b : s.Analytic Y g) : taylor p z (f * g) = taylor p z f * taylor p z g :=
-  taylor_eq ((eventually_nnnorm_lt d.pos).mono fun _ l => (d.sums a l.le).mul (d.sums b l.le))
 
 end IsDisc
 
@@ -219,43 +196,5 @@ theorem Affinoid.eventually_isDisc (h : Affinoid Y) (k : ℕ) {c : ℝ≥0} (o :
   refine { D z m p l with mem := fun x u => ?_ }
   rw [Set.mem_ofPred_eq, eq_right ((a z m p l x u).trans_lt (inv_ell_lt.trans_le m.1))]
   exact ⟨m.1, fun g i => (le_iff ((b g i z m p l x u).trans m.1)).2 (m.2 g i)⟩
-
-theorem Stage.Analytic.coeff_taylor (a : s.Analytic Y f) (h : Affinoid Y) {c : ℝ≥0} (o : 0 < c) (α) :
-    s.Analytic {z ∈ Y | c ≤ ‖z.log p.1 p.2‖₊} fun z => coeff α (taylor p z f) := .of_near fun ε e => by
-  classical
-  set V := {z ∈ Y | c ≤ ‖z.log p.1 p.2‖₊}
-  have C {f} (m : f ∈ s.ring V) (α : Fin (2 * n - 1) →₀ ℕ) : (fun z => coeff α (.C (f z))) ∈ s.ring V := by
-    by_cases e : α = 0 <;> simp only [MvPowerSeries.coeff_C, e, ↓reduceIte]; exacts [m, zero_mem (s.ring V)]
-  let A : Subalgebra s.1.int (Pt n × (Fin (2 * n - 1) → Cl) → Cl) :=
-    { carrier := {f | ∃ F : Pt n → _, (∀ α, (fun z => coeff α (F z)) ∈ s.ring V) ∧ ∀ z x, Sums (F z) x (f (z, x))}
-      algebraMap_mem' c := ⟨_, C (const_hull c.2.1), fun _ _ => SteinbergRankThree.Half.sums_C _⟩
-      add_mem' := fun ⟨F, a, h⟩ ⟨G, b, k⟩ => ⟨F + G, fun α => (s.ring V).add_mem (a α) (b α), fun z x => (h z x).add (k z x)⟩
-      mul_mem' := fun ⟨F, a, h⟩ ⟨G, b, k⟩ => ⟨F * G, fun α => near_congr (sum_mem (t := Finset.HasAntidiagonal.antidiagonal α) fun p _ => mul_mem (a p.1) (b p.2))
-        (by simp [MvPowerSeries.coeff_mul]), fun z x => (h z x).mul (k z x)⟩ }
-  have D := (h.eventually_isDisc s.2 o).and (Ioo_mem_nhdsGT o)
-  obtain ⟨R, E, P, -⟩ := D.exists
-  obtain ⟨g, i, d, j, k⟩ := a _ (mul_pos e (pow_pos P α.degree))
-  obtain ⟨r, ⟨D, q, l⟩, M⟩ := (D.and (h.1.inside.eventually_move o j inv_ell_pos)).exists
-  let Z := V ×ˢ {x : Fin (2 * n - 1) → Cl | ‖x‖₊ ≤ r}
-  have L {f} (a : s.Analytic V f) : (fun u => f u.1) ∈ hull Z A :=
-    let ⟨_, b⟩ := a.exists_le; mem_near (le_frac ⟨_, C a.mem, fun _ _ => SteinbergRankThree.Half.sums_C _⟩) (mem_bdd fun u m => b u.1 m.1)
-  have X (i) : (fun u => u.2 i) ∈ hull Z A := mem_near (le_frac ⟨fun _ => .X i, fun α => const_hull (by rw [MvPowerSeries.coeff_X]; split <;> simp),
-    fun _ _ => SteinbergRankThree.Half.sums_X i⟩) (mem_bdd fun _ m => pi_nnnorm_le_iff.1 m.2 i)
-  have I {f g} {c ε : ℝ≥0} (a : s.Analytic V f) (i : g ∈ hull Z A) (o : ε < c) (l : ∀ z ∈ V, c ≤ ‖f z‖₊) (k : ∀ u ∈ Z, ‖g u - f u.1‖₊ ≤ ε) : g⁻¹ ∈ hull Z A := by
-    have a := L (a.inv o.pos l)
-    have n (z m) := ne_of_le o.pos (l z m)
-    refine near_congr (mul_mem a (inv_near (mul_mem i a) ((div_lt_one o.pos).2 o) fun u m => ?_)) fun u m => by simp [n _ m.1]
-    grw [Pi.mul_apply, Pi.inv_apply, ← div_eq_mul_inv, one_sub_div (n _ m.1), nnnorm_div, flip_le (k u m)]
-    exact div_le_div_of_nonneg_left zero_le o.pos (l _ m.1)
-  have log (i j) := (h.1.analytic_log s i j).subset (V := V) (Set.sep_subset ..)
-  have Q {g} := IsDisc.poly_mem (g := g) (Z := Z) (z := Prod.fst) (x := Prod.snd) (fun _ m => ⟨D _ m.1.1 p m.1.2, m.2⟩) X (fun i j => L (log i j))
-    (fun i => I (log p.1 p.2) ((hull Z A).add_mem (L (log p.1 p.2)) (X i)) l (fun _ => And.right) fun _ m => by simpa using pi_nnnorm_le_iff.1 m.2 i) fun _ m => L (.of_polys m)
-  obtain ⟨G, m, b⟩ := (mul_mem (Q i) (I (.of_polys j) (Q j) inv_ell_lt (fun z m => (k z m.1).1) fun _ m => M _ m.1.1 p m.1.2 _ m.2)).2 _ (mul_pos e (pow_pos q α.degree))
-  obtain ⟨F, m, S⟩ := frac_le (le_refl A) ⟨_, C (const_hull (c := (ℓ : Cl)⁻¹) (by simp)), fun _ _ => SteinbergRankThree.Half.sums_C _⟩ m
-  have u := (Analytic.of_polys i).mul ((Analytic.of_polys j).inv one_pos fun z m => (k z m).1)
-  refine ⟨_, mem_ring.1 (m α), fun z m => tri (b := coeff α (taylor p z (g * d⁻¹))) (le_of_mul_le_mul_right ?_ (pow_pos P α.degree)) (le_of_mul_le_mul_right ?_ (pow_pos q α.degree))⟩
-  · have E := E z m.1 p m.2
-    exact coeff_le (fun _ l => sums_sub (E.sums a l) (E.sums u l)) (fun x l => (k _ (E.mem x l)).2) α
-  · exact coeff_le (fun x l => sums_sub ((D z m.1 p m.2).sums u l) (S z x)) (fun x l => b (z, x) ⟨m, l⟩) α
 
 end SteinbergForms.Leaf

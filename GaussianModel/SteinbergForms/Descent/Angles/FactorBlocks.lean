@@ -136,35 +136,4 @@ theorem eventually_turns {f g : ℝ → ℂ} (c : ContinuousAt f 0) (d : Continu
   filter_upwards [(d.sub c).norm.eventually_lt_const (u := δ) (by simpa [x, y]),
     (Complex.continuous_im.continuousAt.comp d).eventually_const_lt (u := 0) (by simp [y])] with γ u v m using T _ _ (l γ m) v u
 
-theorem moves_step (p : 0 < η) (small : 4 * η < π) : ∀ᶠ γ in 𝓝[>] 0, ∀ {I : Type} [DecidableEq I] [Fintype I] {C : Type u} [Triangles C] (K : Conditions I C) {h s n}
-    (c : (Fin h × Fin s) × Fin n ↪ I) (P S),
-    (∀ k ∉ P, Moves (K.at (vertex c γ (insert k P) univ) S) (K.at (vertex c γ P univ) S) (-(4 * η)) (4 * η)) ∧
-      ∀ T, ∀ b ∉ T, Moves (K.at (vertex c γ P (insert b T)) S) (K.at (vertex c γ P T) S) (-η) η := by
-  have arg {f : ℝ → ℂ} (c : Continuous f) (z : f 0 = 2⁻¹) : ∀ᶠ γ in 𝓝[>] 0, |(f γ).arg| < η / 2 := nhdsWithin_le_nhds <|
-    ((Complex.continuousAt_arg (.inl (by simp [z]))).comp' c.continuousAt).abs.eventually_lt_const (by simpa [z, Complex.arg_inv, pi_ne_zero.symm])
-  have lo (γ : ℝ) (p : 0 < γ) : 1 ≤ (Complex.I - γ / bias γ).im := by simpa using (im_div_nonpos (τ := bias γ) ⟨p, p.le⟩).1
-  filter_upwards [self_mem_nhdsWithin, arg continuous_bias bias_zero, arg (f := (1 - bias ·)) (by fun_prop) (by norm_num),
-    eventually_turns (g := fun γ => Complex.I - γ / (bias γ - 1)) (by fun_prop (disch := simp)) (by fun_prop (disch := norm_num)) (by simp) (by simp) lo p,
-    eventually_turns (by fun_prop (disch := simp)) continuousAt_const (by simp) rfl lo p,
-    eventually_turns (g := fun γ => Complex.I - γ) continuousAt_const (by fun_prop) rfl (by simp) (by simp) p] with γ (q : 0 < γ) u v T₁ T₂ T₃
-  intro I _ _ C _ K h s n c P S
-  have ok {J : Finset I} (k) (_ : k ∈ J) : 0 < (bias γ).im ∧ 0 ≤ γ := ⟨q, q.le⟩
-  obtain ⟨_, _⟩ := abs_lt.1 u
-  obtain ⟨_, _⟩ := abs_lt.1 v
-  refine ⟨fun k nk => ?_, fun T b nb => ?_⟩
-  · obtain ⟨G, H, sub, d, x, y⟩ := exists_rest c P (κ := fun _ => Complex.I) q (by simp) k.1.1
-    obtain ⟨_, _, L⟩ := (H.good K).pencil ok d S
-    have nP : c k ∉ P.map c := by simpa
-    have x := x Complex.I
-    rw [Function.update_eq_self] at x
-    simp only [vertex_eq, mem_univ, ↓reduceIte, x, y k rfl]
-    exact (((mass_le_mass_heavy_insert (x := -(2 * η)) (y := 2 * η) ok one_pos (H.good K) (by simp [d, notMem_mono sub nP]) (notMem_mono (part_subset ..) nP)
-      (fun _ q => (H.add (.heavy ok q) d).good K) (T₁.mono (by linarith) (by linarith)) (by linarith) (by linarith) (by linarith) S).2.1.trans
-        (rot_moves _ _)).trans (L.moves T₂)).mono (by rw [Complex.log_im]; linarith) (by rw [Complex.log_im]; linarith)
-  · obtain ⟨G, H, -, d, x, -⟩ := exists_rest c P (κ := fun b => if b ∈ T then Complex.I else Complex.I - γ) q (fun _ => by split <;> simp) b
-    obtain ⟨_, _, L⟩ := (H.good K).pencil ok d S
-    have := L.moves T₃
-    simp only [← x, vertex_eq] at this ⊢
-    convert this <;> grind
-
 end SteinbergForms.Descent.Angle

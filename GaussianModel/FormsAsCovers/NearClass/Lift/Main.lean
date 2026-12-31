@@ -105,8 +105,4 @@ theorem Ranks.lifting (h : Ranks 𝕍 β ν ℛ) (pos : 0 < ν point) : Nonempty
 
 variable [NeZero r] [FineAxes 𝔸] {s : Scale r}
 
-variable (𝕍) in
-theorem IsSlight.lifting (h : IsSlight 𝔽 s ν) (b₀ : s.b₀ = 0) (pos : 0 < ν point) : Nonempty (Lifting 𝕍 (s.b₁.toNat • 𝔽.h) ν ∅) :=
-  Ranks.lifting (fun _ _ _ _ _ C => let ⟨_, E, k⟩ := exists_has 𝕍 C; ⟨_, (h.nonempty_range b₀ E).some, fun i => ⟨k i, by simp⟩⟩) pos
-
 end FormsAsCovers.Near.Lift

@@ -51,10 +51,6 @@ theorem small_smul {u} (s : A.Small x m u c) (g : ContDiff ℝ ∞ u) (f : Unifo
 
 theorem same_self : Same A.Γ x x := ⟨1, one_mem _, 1, 1, by simp, by simp [Norm.translate, rescale]⟩
 
-theorem eventually_same (s : Same A.Γ x y) (e : ∀ᶠ y in 𝓝 y, good y) : ∀ᶠ x in 𝓝 x, ∃ y, Same A.Γ x y ∧ good y := by
-  obtain ⟨γ, m, s, t, u, rfl⟩ := s
-  filter_upwards [(Norm.translateRescaleCLM γ.1 s t).continuous.tendsto x e] with z k using ⟨_, ⟨γ, m, s, t, u, rfl⟩, k⟩
-
 structure Spotted (A : Norm.Atlas n F) (good : Point n → Prop) (K : ℝ) (Φ : Point n → ℝ) : Prop where
   same (x y : Point n) : Same A.Γ x y → Φ y = Φ x
   label : ∀ x ∈ A.Ω, ∃ y, Same A.Γ x y ∧ (Φ =ᶠ[𝓝 y] 0 ∨ good y ∧ ‖y.2.1‖ = 1 ∧ Mild Φ y K)

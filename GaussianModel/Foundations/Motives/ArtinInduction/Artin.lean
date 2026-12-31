@@ -135,17 +135,4 @@ theorem mem_span (φ : C(G, ℂ)) (comm : ∀ x y, φ (x * y) = φ (y * x)) (cyc
 end Characters
 end
 
-theorem Cyclic.isRationalCharacter {φ : G → ℂ} (cyc : Cyclic φ) (cont : Continuous φ) (comm : ∀ x y, φ (x * y) = φ (y * x)) : IsRationalCharacter φ := by
-  borelize G
-  have := metrizable (G := G)
-  obtain ⟨μ, _, _⟩ := Galois.exists_haar G
-  obtain ⟨I, χ, h⟩ := exists_characters μ
-  refine Submodule.span_mono ?_ (cyc.mem_span (by rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩; exact h.cyclic i)
-    (Submodule.apply_mem_span_image_of_mem_span (ContinuousMap.coeFnLinearMap ℂ) (h.mem_span ⟨φ, cont⟩ comm cyc)))
-  rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
-  obtain ⟨ι, _, _, π, c, -, -, e⟩ := h.rep i
-  have f := Fintype.equivFin ι
-  exact ⟨Fintype.card ι, ⟨(Matrix.reindexAlgEquiv ℂ ℂ f).toMulEquiv.toMonoidHom.comp π, c.matrix_reindex f f⟩,
-    funext fun g => (e g).trans (f.symm.sum_comp fun i => π g i i).symm⟩
-
 end GaussianFoundations.Motives.Induction

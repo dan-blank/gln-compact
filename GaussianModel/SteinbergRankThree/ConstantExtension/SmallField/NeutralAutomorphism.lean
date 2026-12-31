@@ -74,9 +74,6 @@ theorem deg_turn (D : ι → L.Div) (b : Bdl X) : deg D (turn T X) = deg D X := 
 
 theorem ht_turn (b : Bdl X) : ht (turn T X) = ht X := by simpa using deg_turn p n 0 b
 
-theorem neutral_turn_iff : Neutral (turn T X) ↔ Neutral X :=
-  ⟨fun h => have b := (bundle_neutralAut_iff p n).1 h.1; ⟨b, (ht_turn p n b).symm.trans h.2⟩, Neutral.turn n⟩
-
 theorem vol_turn (D : ι → L.Div) : ∀ X : L.Sub ι, vol D (turn T X) = vol D X :=
   eq_of_eq_on_bundle₂ (fun X b => by simpa [deg, ht_turn p n b] using deg_turn p n D b) ((Degrees.continuous_vol D).comp (turnEmb p).isometry.continuous)
 
@@ -84,8 +81,5 @@ theorem lenAt_turn (V : L.Div) (f : Mat ι κ) (X : L.Sub ι) : lenAt V f (turn 
 
 theorem distAt_turn (V : L.Div) (X Y : L.Sub ι) : distAt V (turn T X) (turn T Y) = distAt V X Y := by
   rw [distAt, ← turn_prod p, lenAt_turn p n, rk_turn p, rk_turn p, distAt]
-
-theorem lenDist_turn (V : L.Div) (X Y : L.Sub ι) : Probe.lenDist V (turn T X) (turn T Y) = Probe.lenDist V X Y := by
-  simp only [Probe.lenDist, distAt_turn p n]
 
 end SteinbergRankThree.Constants.Small

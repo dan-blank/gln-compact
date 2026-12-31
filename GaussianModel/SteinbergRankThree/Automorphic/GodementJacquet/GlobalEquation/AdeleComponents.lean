@@ -16,7 +16,6 @@ def val : ∀ p : Spot, Adele E →ₐ[E] (loc p).K
       show (arch (algebraMap E _ a)).1 _ = _
       rw [arch_algebraMap]; rfl
 
-theorem val_inl (v z) : val (.inl v) z = ev v z := rfl
 theorem val_inr (w z) : val (.inr w) z = (arch z).1 ⟨w, IsTotallyReal.isReal w⟩ := rfl
 
 @[fun_prop] theorem continuous_val (p) : Continuous fun z : Adele E => (val p z : (loc p).K) := by

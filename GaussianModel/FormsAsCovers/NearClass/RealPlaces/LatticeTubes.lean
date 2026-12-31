@@ -68,25 +68,6 @@ theorem IsQuarter.mono {N d M M'} (h : IsQuarter pr N d M u) (l : M' ≤ M) : Is
 
 variable [IsGauss (Fld n)] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2)
 
-include two in
-theorem exists_quarter (U : IsUnits fun p => (pr p).chain) (V : IsChains fun p => (pr p).det) (N d : ℕ) [NeZero N] [NeZero d] {M₁} (pM₁ : 0 ≤ M₁)
-    (smooth : ContDiff ℝ ∞ ψ) (near : ∀ σ, ψ σ ≠ 0 → |σ| ≤ 1 / 5) (one : ψ ≤ 1) : ∃ (B W : P → ℝ) (M : ℝ), B.FactorsThrough (pr · |>.det) ∧
-      (∀ p, IsOrder (pr p).det ψ M (B p)) ∧
-      (∀ p, 4 * W p = B p - M * (pr p).chain.mirror.z - (M + M₁) * (pr p).chain.z - (pr p).chain.zp N - (pr p).chain.zp d) ∧
-      IsConvex (-W) ∧ IsQuarter pr N d M₁ W := by
-  obtain ⟨M, pM, band⟩ := ((eventually_ge_atTop 0).and (Pole.exists_convex_equation_isOrder (n := base n) two V smooth.neg
-    (HasCompactSupport.of_support_subset_isCompact isCompact_Icc fun σ m => abs_le.1 (near σ m)).neg)).exists
-  obtain ⟨H, convex, -, base, order⟩ := band 0
-  replace order (p) : IsOrder (pr p).det ψ M (-H p) := by simpa using (order p).mul (-1)
-  have cz : IsConvex fun p : P => (pr p).chain.mirror.z := (((IsConvex.of_unit (neg_mem (U.unit _))).max .zero).const_mul (inv_pos.2 (log_pos one_lt_two)).le).congr
-    fun p => by rw [Chain.z, Chain.anomaly, Chain.mirror_G, div_eq_inv_mul]; rfl
-  refine ⟨(-H ·), fun p => (-H p - M * (pr p).chain.mirror.z - (M + M₁) * (pr p).chain.z - (pr p).chain.zp N - (pr p).chain.zp d) / 4, M,
-    fun _ _ e => congrArg Neg.neg (base e), order, fun p => by ring,
-    (((((convex.add (cz.const_mul pM)).add ((convex_z U).const_mul (add_nonneg pM pM₁))).add (U.isConvex_zp₂ N)).add (U.isConvex_zp₂ d)).const_mul
-      (show (0 : ℝ) ≤ 4⁻¹ by simp)).congr fun p => by dsimp; ring, fun p => (order p).isUnder (pr p).det_fixed (fun σ => ?_) ?_⟩
-  · split_ifs with l; exacts [one σ, (not_not.1 (mt (near σ) l)).le]
-  simp only [legs_det]; linarith
-
 include hi two in
 theorem IsBases.onTube {K t l} (bases : IsBases i K t l) {η : ℝ} (pη : 0 < η) : ∃ C : ℝ,
     ∀ᶠ ε in 𝓝[>] 0, ∀ {p : Pair n} {g A B E}, IsGood η p → Sits (view p.chain 1) ε g A B E →

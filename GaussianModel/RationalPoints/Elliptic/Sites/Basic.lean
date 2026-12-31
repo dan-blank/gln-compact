@@ -40,10 +40,6 @@ variable {W A} {K : Class L}
 
 theorem mem [K.HasScalars k] (b : K W) (h : ∀ j, K (A j)) : K (Φ.eval W A) := by unfold eval; in_class
 
-theorem pHom_eval (φ : PHom K L') [s : φ.KeepsScalars k] (b : K W) (h : ∀ j, K (A j)) : φ (Φ.eval W A) = Φ.eval (φ W) fun j => φ (A j) := by
-  have := s.hasScalars
-  simp (disch := (intros; in_class)) [eval]
-
 end Formula
 
 namespace LPoint

@@ -67,8 +67,6 @@ def stab (μ : Dual I) : Subgroup I where
   mul_mem' a b φ := by rw [← rightTranslate_rightTranslate₁₅, a, b]
   inv_mem' {τ} a φ := by simpa using (a (rt τ⁻¹ φ)).symm
 
-theorem mem_stab : τ ∈ stab μ ↔ ∀ φ, μ (rt τ φ) = μ φ := .rfl
-
 theorem isClosed_stab (μ : Dual I) : IsClosed (stab μ : Set I) := by
   change IsClosed {τ | ∀ φ, _}; rw [ofPred_forall]
   exact isClosed_iInter fun φ => isClosed_eq (μ.continuous.comp (continuous_rightTranslate φ)) continuous_const

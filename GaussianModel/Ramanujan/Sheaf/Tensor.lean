@@ -28,13 +28,6 @@ theorem tmul_of_ne {v : V} (hv : v ∈ V.deg g) (n : g + a ≠ b) : E.tmul V a b
 @[reassoc] theorem act_tmul' {v : V} (hv : v ∈ V.deg (c - b)) (x : X.A) : E.act a b x ≫ E.tmul V b c v = E.tmul V a c (x • v) :=
   ((E.bilin V c).smul' hv (sub_add_cancel ..) a x).symm
 
-theorem tmul_proj (v : V) : E.tmul V a b (V.proj (b - a) v) = E.tmul V a b v := by
-  induction v using V.induction with
-  | add v w hv hw => simp [hv, hw]
-  | mem g v hv =>
-    rw [V.proj_eq_ite hv]; split_ifs with e
-    exacts [rfl, by rw [map_zero, E.tmul_of_ne hv (mt eq_sub_of_add_eq e)]]
-
 variable {E} in
 theorem tensor_ext {f f' : E.tensorObj V b ⟶ W} (h : ∀ a, ∀ v ∈ V.deg (b - a), E.tmul V a b v ≫ f = E.tmul V a b v ≫ f') : f = f' :=
   (E.universal V b).ext h

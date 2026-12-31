@@ -73,20 +73,7 @@ theorem baire_rks (s : ℝ) (a : R) : Baire fun x : Pt R => rks s (x a) := by
 theorem baire_rank (a : R) : Baire fun x : Pt R => ‖x a‖ :=
   let := baire (Pt R); measurable_of_tendsto_metrizable' atTop (baire_rks · a) (tendsto_pi_nhds.2 fun x => tendsto_rks_atTop (x a))
 
-theorem baire_v (a : R) : Baire fun x : Pt R => v (x a) := by
-  let := baire (Pt R)
-  refine measurable_of_Ici fun t => ?_
-  convert MeasurableSet.iInter fun q : ℚ => .iInter fun _ : ((q : ℝ) : EReal) < t => baire_rks q a (measurableSet_singleton 0) using 1
-  ext x
-  simp only [mem_iInter, mem_preimage, mem_Ici]
-  refine ⟨fun h q l => rks_eq_zero (l.trans_le h), fun h => le_of_not_gt fun l => ?_⟩
-  obtain ⟨q, i, j⟩ := EReal.exists_rat_btwn_of_lt l
-  exact i.not_ge (le_v_of_rks (h q j))
-
 @[fun_prop] theorem measurable_len (a : R) : Measurable fun x : Pt R => x.len a := (baire_len a).borel
-
-theorem tendsto_pt {y : α → R →ᵣ 𝒪 E} {y₀ : R →ᵣ 𝒪 E} {l : Filter α} (h : ∀ a, TendstoM (fun i => (y i a : E)) l (y₀ a)) :
-    Tendsto (fun i => (y i).pt) l (𝓝 y₀.pt) := tendsto_iff.2 fun s a => (h a).lenTo s
 
 variable {ι : 𝒪 E →ᵣ R} {K K' : Set (Pt R)}
 
@@ -104,8 +91,6 @@ theorem pt_mem_above {y : R →ᵣ 𝒪 E'} : y.pt ∈ above ι ↔ ∃ j : E �
 
 theorem exists_ground (h : x ∈ above ι) : ∃ j : E →ᵥ x.Field, x.hom.comp ι = j.int := pt_mem_above.1 (by simpa)
 theorem len_of_above (h : x ∈ above ι) (c : 𝒪 E) : x.len (ι c) = QuaternionForms.len (c : E) := by rw [← len_comap, show x.comap ι = _ from h]; simp
-theorem v_of_above (h : x ∈ above ι) (c : 𝒪 E) : v (x (ι c)) = v (c : E) := by rw [← v_comap, show x.comap ι = _ from h]; simp
-
 theorem within_of_above (h : x ∈ above ι) {c : 𝒪 E} : Within s s' (x (ι c)) ↔ Within s s' (c : E) := by
   rw [← within_comap, show x.comap ι = _ from h]; simp
 

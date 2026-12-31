@@ -22,8 +22,6 @@ def integralSeries₃ (𝕜 : Coef) : Subalgebra 𝕜.int (MvPowerSeries ι Cl) 
     classical
     rw [MvPowerSeries.algebraMap_apply, coeff_C]; split_ifs; exacts [c.2, zero_mem _]
 
-theorem mem_integralSeries {f} : f ∈ integralSeries₃ ι 𝕜 ↔ ∀ d, coeff d f ∈ 𝕜.int := .rfl
-
 variable [Fintype ι] [Fintype κ]
 
 variable (𝕜) in

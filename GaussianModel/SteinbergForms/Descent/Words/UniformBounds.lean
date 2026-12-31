@@ -117,8 +117,5 @@ theorem finsetSup {s : Finset α} {X : α → ι → Ω.Sub n} (h : ∀ a ∈ s,
 theorem image (h : Under u X Y) (f : ι → Ω.Map n m) : Under u (fun i => (f i).image (X i)) fun i => (f i).image (Y i) :=
   Small.mono h fun _ => Lin.Map.excess_image_le₄ ..
 
-theorem le_preimage {f : ι → Ω.Map n m} {Y : ι → Ω.Sub m} (h : Under u (fun i => (f i).image (X i)) Y) : Under u X fun i => (f i).preimage (Y i) :=
-  Small.mono h fun i => (excess_mono₃ ((f i).gc.le_u_l _) le_rfl).trans (Lin.Map.excess_preimage_le₄ ..)
-
 end Under
 end SteinbergForms.ModuleWords

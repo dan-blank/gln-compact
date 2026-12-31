@@ -19,11 +19,6 @@ theorem RegularAlong.projDimLE_of_height (h : X.RegularAlong I) {n : ℕ} (d : �
 theorem RegularAlong.perfect [IsNoetherianRing X.A] [Module.Finite X.A M] (h : X.RegularAlong I) (s : X.supp M ⊆ X.zeros I) : X.Perfect M :=
   perfect_of_forall fun x hx => ⟨embeddingDimension x.Ring, by rintro x rfl; have := h x (s hx); exact hasProjectiveDimensionLE (dim_eq _).le _⟩
 
-theorem RegularAlong.exists_projDimLE [FiniteRingKrullDim X.A] (h : X.RegularAlong I) :
-    ∃ n, ∀ (M : Type) [AddCommGroup M] [Module X.A M], X.ProjDimLE (X.zeros I) M n :=
-  ⟨(LTSeries.longestOf (PrimeSpectrum X.A)).length, fun _ _ _ => h.projDimLE_of_height fun x _ => WithBot.coe_le_coe.1 <|
-    (Ideal.height_le_ringKrullDim_of_ne_top x.isPrime.ne_top).trans Order.krullDim_eq_length_of_finiteDimensionalOrder.le⟩
-
 theorem Point.regular_of_le (h : IsRegularLocalRing y.Ring) (l : x ≤ y) : IsRegularLocalRing x.Ring := atPrime_of_le h l
 
 theorem RegularAlong.mono (h : X.RegularAlong I) (l : X.zeros J ⊆ X.zeros I) : X.RegularAlong J := fun x hx => h x (l hx)
@@ -31,26 +26,6 @@ theorem RegularAlong.mono (h : X.RegularAlong I) (l : X.zeros J ⊆ X.zeros I) :
 theorem RegularAlong.isDomain (h : X.RegularAlong I) (hy : y ∈ X.zeros I) (l : x ≤ y) : IsDomain x.Ring :=
   have := Point.regular_of_le (h y hy) l
   RegularLocal.isDomain _
-
-private theorem ker_le (l : x ≤ y) : RingHom.ker (algebraMap X.A y.Ring) ≤ x.ideal := fun a ha => by
-  obtain ⟨b, e⟩ := (IsLocalization.map_eq_zero_iff y.ideal.primeCompl y.Ring a).1 ha
-  exact (x.isPrime.mem_or_mem_of_mul_eq_zero e).resolve_left fun m => b.2 (l m)
-
-theorem RegularAlong.exists_least (h : X.RegularAlong I) (hy : y ∈ X.zeros I) : ∃ x, IsLeast (Set.Iic y) x :=
-  have := h.isDomain hy le_rfl
-  have := RingHom.ker_isPrime (algebraMap X.A y.Ring)
-  ⟨.of (RingHom.ker (algebraMap X.A y.Ring)) fun l => y.relevant (l.trans (ker_le le_rfl)), core_le.trans (ker_le le_rfl),
-    fun _ l => core_le.trans (ker_le l)⟩
-
-theorem RegularAlong.isLeast_of_mem_associatedPoints (h : X.RegularAlong I) (hy : y ∈ X.zeros I) (hx : x ∈ X.ass X.A) (l : x ≤ y) : IsLeast (Set.Iic y) x := by
-  have := h.isDomain hy le_rfl
-  obtain ⟨-, m, e⟩ := hx
-  refine ⟨l, fun z hz a ha => ker_le hz ?_⟩
-  obtain ⟨n, hn⟩ := e.le ha
-  have : a ^ n * m = 0 := by simpa using hn
-  refine (RingHom.ker_isPrime _).mem_of_pow_mem n (((RingHom.ker_isPrime _).mem_or_mem_of_mul_eq_zero this).resolve_right fun m0 => ?_)
-  obtain ⟨b, hb⟩ := (IsLocalization.map_eq_zero_iff y.ideal.primeCompl y.Ring m).1 m0
-  exact b.2 (l (e.ge (Ideal.le_radical (by simpa))))
 
 theorem RegularAlong.integral [IsNoetherianRing X.A] [ConnectedSpace X.Point] (h : X.RegularAlong ⊥) : X.Integral :=
   .of_connected fun x => h.isDomain (y := x) (X.mem_zeros.2 bot_le) le_rfl
@@ -139,13 +114,6 @@ variable [X.Integral]
 theorem RegularAlong.regularSeq_of_dim {l : List X.Form} (h : X.RegularAlong (.ofList (l.map Form.val)))
     (c : ∀ x ∈ X.zeros (.ofList (l.map Form.val)), x.dim + l.length ≤ X.dim) : X.RegularSeq X.A (l.map Form.val) :=
   h.regularSeq fun x hx => (Nat.cast_le.2 (Nat.le_sub_of_add_le' (c x hx))).trans x.height_eq.ge
-
-theorem RegularAlong.flatAt {ι : Type} [Fintype ι] {F : X.Family ι} {c : ι → k} (h : X.RegularAlong (F.ideal c))
-    (d : ∀ x ∈ X.zeros (F.ideal c), x.dim + Fintype.card ι ≤ X.dim) : F.FlatAt X.A c := fun l n m => by
-  have s : X.zeros (.ofList ((l.map (F.form c)).map Form.val)) ⊆ X.zeros (F.ideal c) := fun _ =>
-    (Ideal.span_mono (Set.range_subset_iff.2 fun i => List.mem_map_of_mem (List.mem_map_of_mem (m i)))).trans
-  have := (h.mono s).regularSeq_of_dim fun x hx => le_trans (by simpa using n.length_le_card) (d x (s hx))
-  rwa [List.map_map] at this
 
 theorem RegularAlong.flatOn {k' : Type} [Field k'] {Y : Variety k'} [Y.Projective] [Y.Integral] (h : X.RegularAlong I) (f : Map X Y)
     (hY : ∀ x ∈ X.zeros I, IsRegularLocalRing (f.pt x).Ring)

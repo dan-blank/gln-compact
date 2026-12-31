@@ -60,14 +60,6 @@ variable {i j l l' : Fin n}
 theorem series_mem_iff (h : T.IsKernel K) (d : i ≠ j) {z} : e.series z ∈ T.ideal K i (.var j : Arg n e) ↔ z ∈ T.ideal K i (.var j : Arg n (.id _)) :=
   (carries_series d).mem_iff h
 
-theorem series_mem_sup_iff (h : T.IsKernel K) (k : T.IsKernel K') (d : i ≠ j) (o : l ≠ i) (o' : l' ≠ j) (t : l' ≠ i) {z} :
-    e.series z ∈ T.ideal K i (.var l : Arg n e) ⊔ T.ideal K' j (.var l' : Arg n e) ↔
-      z ∈ T.ideal K i (.var l : Arg n (.id _)) ⊔ T.ideal K' j (.var l' : Arg n (.id _)) :=
-  (carries_series o.symm).mem_sup_iff (carries_series o'.symm) h k (by simp [*]) (by simp [*])
-
-theorem spread_mem_iff (h : T.IsKernel K) (d : Fin m ↪ Fin n) (r : ∀ j, l ≠ d j) {i : Fin m} {y : Arg m (𝒪.ofConst F)} (p : y.Plain) (o : y ≠ .var i) {z} :
-    T.spread d (.var l : Arg n e) z ∈ T.ideal K (d i) (.spread d (.var l : Arg n e) y) ↔ z ∈ T.ideal K i y := (carries_spread d r p o).mem_iff h
-
 theorem spread_mem_sup_iff (h : T.IsKernel K) (k : T.IsKernel K') (d : Fin m ↪ Fin n) (r : ∀ j, l ≠ d j) {i j : Fin m} (ne : i ≠ j)
     {y w : Arg m (𝒪.ofConst F)} (p : y.Plain) (q : w.Plain) (o : y ≠ .var i) (o' : w ≠ .var j) (t : w ≠ .var i) {z} :
     T.spread d (.var l : Arg n e) z ∈ T.ideal K (d i) (.spread d (.var l : Arg n e) y) ⊔ T.ideal K' (d j) (.spread d (.var l : Arg n e) w) ↔

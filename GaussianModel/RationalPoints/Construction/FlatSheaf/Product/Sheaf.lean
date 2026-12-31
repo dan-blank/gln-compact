@@ -18,8 +18,6 @@ include a
 
 theorem congr (e : ∀ s ∈ W₁.sites, g s = h s) : Λ₁.Factors Λ h π φ := fun _ _ _ _ t => (a t).of_eq fun n j => by rw [On.congr (t.has.on ..) e]
 
-theorem unique (b : Λ₁.Factors Λ g π φ') (Y : K₁.Sub ι) : φ Y = φ' Y := let ⟨_, t⟩ := Λ₁.exists_to Y; (a t).unique (b t)
-
 theorem comp {ρ ψ χ} (b : Λ.Factors Λ₂ h ρ ψ) (d : Λ₁.Factors Λ₂ (h * g) (fun n j => π n (ρ n j)) χ) (l : ∀ n j, (W₂ n j).hi ≤ perm h (W n (ρ n j)).hi)
     (Y : K₁.Sub ι) : ψ (φ Y) = χ Y := by
   obtain ⟨X, t⟩ := Λ₁.exists_to Y

@@ -26,29 +26,6 @@ theorem moves_compl {α : Type} [Fintype α] [DecidableEq α] (f : Finset α →
 theorem card_picked_le (pick : Fin h → Fin n) : #(unselectedIndices (s := s) pick)ᶜ ≤ h * s := by
   simpa using card_le_card_of_injOn (s := (unselectedIndices (s := s) pick)ᶜ) (t := univ) Prod.fst (by simp) fun a p b q _ => by simp [unselectedIndices] at p q; grind
 
-theorem moves_vertex (h s : ℕ) (p : 0 < η) : ∀ᶠ γ in 𝓝[>] 0, ∀ (I : Type) [DecidableEq I] [Fintype I] (n) (c : (Fin h × Fin s) × Fin n ↪ I),
-    ∃ M > 0, ∀ (C : Type u) [Triangles C] (K : Conditions I C) (pick T S θ E),
-      (K.at (vertex c γ (unselectedIndices pick) T) S).above (θ + η) E ≤ M * (K.at (factor c γ) S).above θ E ∧
-        (K.at (vertex c γ (unselectedIndices pick) T) S).below (θ - η) E ≤ M * (K.at (factor c γ) S).below θ E := by
-  obtain ⟨δ, q, small⟩ := exists_pos_mul_lt (lt_min (half_pos p) pi_pos) (4 * (h * s) + h + 4)
-  obtain ⟨_, _⟩ := lt_min_iff.1 small
-  have : 0 ≤ (4 * (h * s) + h) * δ := by positivity
-  obtain ⟨k, _, uni⟩ := exists_uniform.{u} (half_pos p)
-  filter_upwards [moves_step.{u} q (by linarith), self_mem_nhdsWithin] with γ m pγ I _ _ n c
-  have H := isHeavy_vertex_of_pos c univ univ pγ
-  obtain ⟨M, _, l⟩ := H.total_le.{u}
-  obtain ⟨N, _, hN⟩ := ((eventually_gt_atTop 0).and
-    (eventually_all.2 fun P => eventually_all.2 fun T => eventually_ge_atTop (spread (vertex c γ P T) (factor c γ)))).exists
-  refine ⟨k * (N * M), by positivity, fun C _ K pick T S θ E => ?_⟩
-  have x := moves_compl (fun P => K.at (vertex c γ P univ) S) (fun P => (m K c P S).1) (unselectedIndices pick)
-  have y := moves_compl (fun T => K.at (vertex c γ (unselectedIndices pick) T) S) (m K c _ S).2 T
-  have : #(unselectedIndices (s := s) pick)ᶜ * (4 * δ) + #Tᶜ * δ ≤ η / 2 := by grw [card_picked_le, card_le_univ]; simp; linarith
-  rw [← add_halves η]
-  refine uni (H.cuts K S) (x.trans y).mono (by positivity) (fun E => ?_) θ E
-  have := (K.at (factor c γ) S).mass_nonneg E
-  have := spread_pos (vertex c γ (unselectedIndices pick) T) (factor c γ)
-  grw [mass_le_spread K (F := factor c γ) (isHeavy_vertex_of_pos c _ T pγ).stable (by simp), l, hN, mul_assoc]
-
 theorem sum_defect_le (h s : ℕ) (p : 0 < γ) : ∃ M > 0, ∀ (I : Type) [DecidableEq I] [Fintype I] (n) (c : (Fin h × Fin s) × Fin n ↪ I)
     (C : Type u) [Triangles C] (K : Conditions I C) (i : Fin h → Fin s) (S₀) (S : (Fin h → Fin n) → Finset I) (E),
     (∀ pick, ∀ k ∉ univ.map c, k ∈ S pick ↔ k ∈ S₀) →

@@ -129,8 +129,6 @@ theorem pow {A : K.Sub Unit} {a} (h : K.HasVal A a) : K.HasVal (A.pow κ) fun x 
 theorem tens {B : K.Sub κ} {b} (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A.tens B) fun x => (a x).tens (b x) := h.left.inf h'.right
 
 theorem rk_eq (h : K.HasVal A a) : ∀ᵍ x, rk (a x) = rk A := by filter_upwards [h, K.rk_val A] with x e r using e ▸ r
-theorem exc_eq_of_hasVal (h : K.HasVal A a) (h' : K.HasVal B b) : ∀ᵍ x, exc (a x) (b x) = exc A B := by
-  filter_upwards [h, h', K.excess_val₂ A B] with x e e' r using e ▸ e' ▸ r
 theorem dist_eq (h : K.HasVal A a) (h' : K.HasVal B b) : ∀ᵍ x, dist (a x) (b x) = dist A B := by
   filter_upwards [h, h', K.dist_val A B] with x e e' r using e ▸ e' ▸ r
 theorem le_iff (h : K.HasVal A a) (h' : K.HasVal B b) : A ≤ B ↔ ∀ᵍ x, a x ≤ b x :=
@@ -141,19 +139,9 @@ theorem eq_iff (h : K.HasVal A a) (h' : K.HasVal B b) : A = B ↔ ∀ᵍ x, a x 
 theorem rk_of_frequently (h : K.HasVal A a) {p : ℝ → Prop} (f : ∃ᶠ x in cocountable, p (rk (a x))) : p (rk A) :=
   let ⟨_, m, e⟩ := (f.and_eventually h.rk_eq).exists; e ▸ m
 
-theorem le_of_frequently (h : K.HasVal A a) (h' : K.HasVal B b) (f : ∃ᶠ x in cocountable, a x ≤ b x) : A ≤ B :=
-  let ⟨_, m, e⟩ := (f.and_eventually (h.exc_eq_of_hasVal h')).exists; excess_eq_zero₂.1 (e ▸ excess_eq_zero₂.2 m)
-
-theorem eq_of_frequently (h : K.HasVal A a) (h' : K.HasVal B b) (f : ∃ᶠ x in cocountable, a x = b x) : A = B :=
-  (h.le_of_frequently h' (f.mono fun _ e => e.le)).antisymm (h'.le_of_frequently h (f.mono fun _ e => e.ge))
-
 end HasVal
 
 variable {A B : K.Sub ι}
-
-theorem isCompl_iff : IsCompl A B ↔ ∀ᵍ x, IsCompl (K.val A x) (K.val B x) := by
-  simp only [_root_.isCompl_iff, disjoint_iff, codisjoint_iff, eventually_and]
-  rw [((K.hasVal A).inf (K.hasVal B)).eq_iff .bot, ((K.hasVal A).sup (K.hasVal B)).eq_iff .top]
 
 theorem val_on (h : On S A) : ∀ᵍ x, On S (K.val A x) := by
   have := Fintype.ofFinite ι
@@ -168,21 +156,6 @@ theorem on_iff : On S A ↔ ∀ᵍ x, On S (K.val A x) := by
   obtain ⟨T, c, o⟩ := exists_on A
   refine ⟨S ∩ T, Set.inter_subset_left, c.mono Set.inter_subset_right, fun g f => K.eq_iff.2 ?_⟩
   filter_upwards [h, K.val_on o, K.val_perm g A] with x a b e using e.trans (On.fixed (On.inter a b) f)
-
-theorem tendsto_val [Countable β] {l : Filter β} {A : β → K.Sub ι} (h : Tendsto A l (𝓝 B)) :
-    ∀ᵍ x, Tendsto (fun n => K.val (A n) x) l (𝓝 (K.val B x)) := by
-  filter_upwards [eventually_countable_forall.2 fun n => K.dist_val (A n) B] with x e
-  rw [tendsto_iff_dist_tendsto_zero] at h ⊢; simpa only [e]
-
-theorem exists_val_of_approx {l : Filter X} [l.NeBot] [CountableInterFilter l] (le : l ≤ cocountable) {a : X → (k N).Sub ι}
-    (h : ∀ ε > 0, ∃ A, ∀ᶠ x in l, dist (K.val A x) (a x) ≤ ε) : ∃ A, ∀ᶠ x in l, K.val A x = a x := by
-  choose A d using fun n : ℕ => h (1 / (n + 1)) (by positivity)
-  have t : ∀ᶠ x in l, Tendsto (fun n => K.val (A n) x) atTop (𝓝 (a x)) := (eventually_countable_forall.2 d).mono fun x d =>
-    tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (by simp) d tendsto_one_div_add_atTop_nhds_zero_nat)
-  obtain ⟨x, c, e⟩ := (t.and (le (eventually_countable_forall.2 fun p : ℕ × ℕ => K.dist_val (A p.1) (A p.2)))).exists
-  obtain ⟨B, lim⟩ := cauchySeq_tendsto_of_complete (u := A)
-    (cauchySeq_iff_tendsto_dist_atTop_0.2 ((cauchySeq_iff_tendsto_dist_atTop_0.1 c.cauchySeq).congr e))
-  exact ⟨B, by filter_upwards [t, le (K.tendsto_val lim)] with x a b using tendsto_nhds_unique b a⟩
 
 end FunctionField
 end GaussianFoundations.Existence

@@ -169,14 +169,6 @@ variable [IsChain Y deg] {H₀ : W.Holds 𝓣} {e₀ : (toFn H f Y).j = (toFn (m
 
 variable (wide : ∀ i j (s : ℕ × ℕ × ℕ → Y.Ring), (∀ q, s q ∈ Y.all.sec ↑(deg i + (h.baseComparison₂ U Λ dom).deg 1 - deg j)) → Y.seq s ∈ Y.wideSec ↑(deg i + (h.baseComparison₂ U Λ dom).deg 1 - deg j))
 
-theorem constant_level {c} (l : Lies (h.outer U Λ dom (M := M) z count apart inf)ᶜᶜ c) : (𝐍).constant c ∈ Sites.level Γ.1 Φ 0 := by
-  obtain ⟨u, l, e⟩ := exists_outer (E := E) l
-  choose c k using fun q => UltraPower.mk_surjective late (u q)
-  refine mem_level Φ Γ ?_ l e
-  rw [show poles (marked H₀) (↑(0 : ℕ), ↑(0 : ℕ)) = 0 from funext (by simp [poles])]
-  exact (Model.Over.nearby_sec (Y := f.under Y) (l := tripleUltrafilter.1) (.of_forall fun q => (f.under Y).const_mem_sec (c q))).congr fun q =>
-    ((Model.Over.fn_const ..).trans (congrArg _ (k q))).trans ((U.along _ e₀).const _).symm
-
 def HasConstants {Ω' : Type} [OpField Ω'] {ψ : U.F →ₒ Ω'} (Γ : Standard Λ.exchange ψ (h.baseComparison₂ U Λ dom).reserved) : Prop :=
   ∀ ⦃c⦄, Lies (h.outer U Λ dom (M := M) z count apart inf)ᶜᶜ c → (𝐍).constant c ∈ Sites.level Γ Φ 0
 

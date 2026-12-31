@@ -97,14 +97,6 @@ abbrev bare : Kernel Ω I' Λ :=
 
 @[simp] theorem h_bare [Ranked Ω] : (K.bare I').h = K.h := rfl
 
-theorem h_test_bare [Ranked Ω] (c : K.coins = ∅) (f : I ↪ I') (σ : I' → Form Ω Λ) (d : l.Nodup) (G : Cx Ω (Finset I')) {S₀ : Finset I'}
-    (h : ∀ k ∈ l, f k ∉ S₀) (j n) : ((((K.bare I').test σ (l.map f)).act G).twist j).h n S₀ =
-      (((K.test (σ ∘ f) l).act (G.comap (·.map f ∪ S₀) fun _ _ l => Finset.union_subset_union_left (Finset.map_subset_map.2 l))).twist j).h n ∅ := by
-  have e (a) : K.corner a = ∅ := by simpa [c] using K.corner_subset a
-  refine ((match_test (R := fun S S' => S' = S.map f ∪ S₀) ?_ f σ d (by simp [c]) ?_).some.h_eq (by simp) j n).symm
-  · exact ⟨1, 1, by simp, by simp, by simp [Test.sign], by simp, fun r => by simp [r, c, e]⟩
-  · rintro k m S _ rfl; simp [Finset.erase_union_distrib, h k m]
-
 variable (G) (S : Finset I)
 
 abbrev const (Λ) (E : Cx Ω J) (S : J) : Kernel Ω I Λ :=

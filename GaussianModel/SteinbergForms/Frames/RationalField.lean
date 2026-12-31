@@ -57,13 +57,4 @@ end Functions
 variable {Ω Ω' : Lin} [Tensor Ω] [Complete Ω] [Tensor Ω'] [Complete Ω'] {P P' : Type} [MulAction G P] [MulAction G P'] {S : Variety Ω G P}
   {S' : Variety Ω' G P'}
 
-structure Variety.Var.Enlarges (v : S.Var) (v' : S'.Var) where
-  hom : v.toGround.Hom v'.toGround
-  emb : PartialFieldEmb v.field Ω'
-  bound_eq : S'.bound = S.bound
-  nhd_eq : S'.nhd = S.nhd
-  frames_eq : v'.frames = hom.frame '' v.frames
-  emb_const {ι : Type} [Finite ι] {X : Ω.Sub ι} : v.const X → emb X = hom.emb X
-  emb_K {T} : T ∈ v.frames → ∀ ψ, emb (T.K v.pt ψ) = (hom.frame T).K v'.pt ψ
-
 end SteinbergForms

@@ -59,13 +59,4 @@ theorem Pairs.eq_of_closed (c : S.Countable) (c' : S'.Countable) (apart : Disjoi
   rw [(On.indep o (j.on oZ') apart).rk_inf, Emb.rk_eq, dom'.rk_eq] at l
   linarith [(x.inf d' x').eq d', (On.indep o o' apart).rk_inf]
 
-theorem theorem_B (e : IsCompl I K) (c : S.Countable) (c' : S'.Countable) (apart : Disjoint S S') (o : On S X) (o' : On S' X')
-    (x : X ≤ X ⊓ j I ⊔ X ⊓ j K) (x' : X' ≤ X' ⊓ j I ⊔ X' ⊓ j K) (oZ : On S Z) (oZ' : On S' Z') (dom : Dominates j W X Z) (dom' : Dominates j W' X' Z')
-    (w : W ⊆ S) (w' : W' ⊆ S') (oI : On (W ∪ W')ᶜ I) (oK : On (W ∪ W')ᶜ K) : rk (X ⊓ X' ⊓ j I) = rk (Z ⊓ Z' ⊓ I) := by
-  have d := e.inf_eq_bot
-  rw [← split_iff d] at x x'
-  have top : Split I K ⊤ := by simpa [Split, d, e.sup_eq_top] using (rk_sup_add_inf I K).le
-  have z' : Split I K Z' := dom'.meets.split (by sites) (by sites) x'
-  rw [eq_of_closed rich closed c c' apart d top o o' x x' oZ' dom' w', dom.pair_eq d x z' oZ'] <;> sites
-
 end FormsAsCovers.Tuples

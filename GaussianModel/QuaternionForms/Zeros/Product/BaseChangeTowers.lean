@@ -151,12 +151,6 @@ theorem exists_baseChange (Z : Variety B R ι) [HasConst B'] (φ : B →ᵣ B') 
     ∃ (R' : Type) (_ : NRing R') (P : Variety B' R' ι') (π : Z.Hom P), π.base = φ ∧ π.line = e.toEmbedding :=
   let ⟨P, π, _, b, _, l⟩ := exists_base Z φ e; ⟨_, _, P, π, b, l⟩
 
-theorem exists_tower (Y : Variety B R₁ κ) (Z : Variety B R ι) :
-    ∃ (R' : Type) (_ : NRing R') (W : Variety R R' κ) (P : Variety B R' (κ ⊕ ι)) (τ : Y.Hom W) (σ : Y.Hom P) (π : Z.Hom P),
-      Z.IsTower W P (.refl _) ∧ σ.Indep π ∧ τ.base = Z.alg ∧ τ.line = .refl κ ∧
-        σ.base = .id B ∧ σ.ring = τ.ring ∧ σ.line = .inl ∧ π.base = .id B ∧ π.ring = W.alg ∧ π.line = .inr :=
-  let ⟨_, _, W, P, τ, σ, π, h, _⟩ := exists_pair Z Y (.id B); ⟨_, _, W, P, τ, σ, π, h⟩
-
 theorem exists_product [Fintype J] {S I : J → Type} [∀ j, NRing (S j)] [∀ j, Fintype (I j)] [HasConst B] (Z : ∀ j, Variety B (S j) (I j))
     (e : (Σ j, I j) ≃ ι) :
     ∃ (R : Type) (_ : NRing R) (P : Variety B R ι) (π : ∀ j, (Z j).Hom P), IsProduct π ∧ (∀ j, (π j).base = .id B) ∧

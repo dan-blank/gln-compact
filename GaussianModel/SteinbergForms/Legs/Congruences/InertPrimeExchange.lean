@@ -59,9 +59,6 @@ theorem exists_inertField : ∃ K, ∀ᶠ P in large, let Q : QPlace := { P with
 
 def inertField : Finset Qbar := exists_inertField.choose
 
-theorem eventually_inert : ∀ᶠ P in large, ∀ φ, P.Frobenius 1 φ → (∀ σ : M →+* Qbar, φ.comp σ = σ.comp (IsCMField.complexConj M : M →+* M)) →
-    ∀ s s', Nonempty (Inert s s' { P with K := inertField }) := exists_inertField.choose_spec.mono fun _ h => h.2.2
-
 open Classical in
 structure Exchange {P : QPlace} (I : Inert s s' P) (t ε : ℝ) (y x : Problem D Ix α) : Prop where
   torus : y.A = point s

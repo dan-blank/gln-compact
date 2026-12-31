@@ -16,16 +16,6 @@ theorem Onto.piece_le (h : Onto univ 0 X.type Y.type) (u a) : Y.type (.image u) 
   have := h ((System.image 1).inf (.image (u * a)) u)
   rw [System.subst_univ, e, e] at this; linarith
 
-theorem Rule.onto_exact (R : Rule A B) {Y Z : Ops G V} (x : L.Valid X) (y : L.Valid Y) (z : L.Valid Z) {f g} (a : X.IsHom Y univ f) (b : Y.IsHom Z univ g)
-    (e : Function.Exact f g) (o : Function.Surjective g) (l) : Onto univ (R.type L l Z (.image 1)) (R.type L l X) (R.type L l Y) := by
-  have key {W : Fin 3 → Ops G V} (v : ∀ i, L.Valid (W i)) {f g} (a : (W 0).IsHom (W 1) univ f) (b : (W 1).IsHom (W 2) univ g) (e : Function.Exact f g) (o : Function.Surjective g) :
-      Onto univ (R.type L l (W 2) (.image 1)) (R.type L l (W 0)) (R.type L l (W 1)) := by
-    obtain ⟨s, h⟩ := R.exists_runs l W v
-    simp only [h.type_eq (v _), Ops.type_one]
-    refine (h.isHom (v _) (v _) a).onto.weaken (le_of_eq ?_)
-    simpa [LinearMap.range_eq_top.2 (s.onto b.mono o), (s.exact a.mono b.mono e o).linearMap_ker_eq] using (Mod.dim_map (s.map 1 2 g) ⊤).symm
-  exact key (W := ![X, Y, Z]) (Fin.cases x (Fin.cases y (Fin.cases z nofun))) a b e o
-
 theorem Layout.IsType.add {t t'} (h : L.IsType t) (k : L.IsType t') : L.IsType (t + t') := by
   obtain ⟨⟨⟨_, P⟩, v, rfl⟩, ⟨_, Q⟩, w, rfl⟩ := And.intro h k
   obtain ⟨_, X, Y, -, x, y, -⟩ := P.exists_hom Q (η := P.space.len) fun p => le_add_of_nonneg_of_le (Q.space.dim_nonneg _) (P.space.dim_le _)

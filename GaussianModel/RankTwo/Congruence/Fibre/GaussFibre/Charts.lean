@@ -100,8 +100,6 @@ theorem excess_kernel (z) : exc (red c.E) (c.kernel A z) = exc (span M) (A z) :=
 
 theorem fibre_self [HasLim A] : c.fibre A M = (c.plain A).map red := by rw [plain, Samp.map_sampled_of_le _ (c.ker_le A), fibre, leads_self, kernel_eq]
 
-theorem rank_fibre [HasLim A] (z) : (c.fibre A M).rank z = exc (span M) (A z) := by simp [fibre, excess_kernel]
-
 variable {w A} in
 theorem steady (h : w.SteadyUnderRelations A) : w.SteadyUnderRelations (c.ker A) := by
   have := (h.relImage c.φ.graph.relSymm).inf c.E
@@ -198,11 +196,5 @@ theorem ker_mul (z) : (mul o o').ker (fun z => A z ⊔ B z) z = c.E ⊓ d.E ⊓ 
   rw [ker, ker, ker, inf_inf_sup o.E (by sites) o'.E (by sites)]
   change _ ⊓ (c.φ.comp d.φ).preimage _ = _
   rw [Lin.Map.preimage_comp, preimage_sup_right c.φ (A z) (B z), sup_comm, preimage_sup_right d.φ (B z) (c.φ.preimage (A z)), sup_comm, mul_E]
-
-theorem plain_mul [HasLim A] [HasLim B] : (mul o o').plain (fun z => A z ⊔ B z) = c.plain A * d.plain B := by
-  rw [plain, plain, plain, sampledSystem_mul o.E (o.ker <| a ·) o'.E (o'.ker <| b ·), funext (ker_mul o o' a b), mul_E, sampled_inf_kernel]
-
-theorem fibre_mul [HasLim A] [HasLim B] : (mul o o').fibre (fun z => A z ⊔ B z) (M * C) = c.fibre A M * d.fibre B C := by
-  simp [fibre_self, plain_mul o o' a b]
 
 end RankTwoForms.Congruence.Fibre.Chart

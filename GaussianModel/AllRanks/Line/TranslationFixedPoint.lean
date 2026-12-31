@@ -38,10 +38,6 @@ theorem extends_inftyIn : (v.inftyIn σ).Extends σ := ⟨v.const_le, fun c => c
 
 variable {v}
 
-theorem isInfty_iff (e : p.Extends σ) : v.IsInfty p ↔ ∀ T ∈ v.frames, ∀ ψ : Profile G, p (T.K (ψ.about v.pt)) = σ (C.KernelAtInfinity T ψ.mass) :=
-  ⟨fun h T m ψ => by rw [h _ _ (v.field_K m ψ), v.infty_K m, e.eq (Ground.const_kernelAtInfty m _)], fun h _ _ _ y =>
-    (v.eq_of_frames e v.extends_inftyIn (fun T m ψ => (h T m ψ).trans (congrArg (σ ·) (v.infty_K m ψ).symm)) y).trans (e.eq (v.const_infty y)).symm⟩
-
 theorem IsInfty.tr (h : v.IsInfty p) (g : G) (y : v.field Y) : p (v.tr g Y) = p Y := by rw [h _ _ (v.field_tr g y), v.infty_tr g y, h _ _ y]
 
 theorem rk_inf_kernelAtInfty (x : p.Extends σ) (n : ¬v.IsInfty p) (m : T ∈ v.frames) (ψ : Profile G) (z : 0 ≤ e) :

@@ -40,8 +40,6 @@ def field : Subfield ℂ where
   neg_mem' a h := by simp [a h]
   inv_mem' _ a h := by simp [a h]
 
-theorem mem_field {w} : w ∈ B.field ↔ (B.M * B.M ≠ -1 → w.im = 0) := .rfl
-
 instance : ProperSpace B.field := .of_isClosed (s := (B.field : Set ℂ)) (isClosed_imp isOpen_const (isClosed_eq Complex.continuous_im continuous_const))
 
 def ofReal : ℝ →+* B.field := Complex.ofRealHom.codRestrict _ fun _ _ => rfl

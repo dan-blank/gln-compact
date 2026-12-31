@@ -1,4 +1,4 @@
-import GaussianModel.Foundations.Moduli.Matrices.Volume
+import Mathlib
 
 noncomputable section
 namespace GaussianFoundations.Moduli.Matrices
@@ -10,48 +10,13 @@ abbrev HilbertSchmidtOperators := PiLp 2 fun _ : Fin (finrank ℝ E) => E
 
 def op : HilbertSchmidtOperators E ≃ₗ[ℝ] E →L[ℝ] E := WithLp.linearEquiv .. ≪≫ₗ (stdOrthonormalBasis ℝ E).toBasis.constr ℝ ≪≫ₗ LinearMap.toContinuousLinearMap
 
-theorem op_basis (K : HilbertSchmidtOperators E) (i) : op K (stdOrthonormalBasis ℝ E i) = K i := by simp [op]
-
 def pr (U : Submodule ℝ E) : HilbertSchmidtOperators E := .toLp 2 fun i => U.starProjection (stdOrthonormalBasis ℝ E i)
 
 @[simp] theorem orthProj_bot : pr (⊥ : Submodule ℝ E) = 0 := by ext; simp [pr]
 
-theorem inner_orthProj {U : Submodule ℝ E} {n} (b : OrthonormalBasis (Fin n) ℝ U) {K : HilbertSchmidtOperators E} {T : E →L[ℝ] E}
-    (h : ∀ i, T (stdOrthonormalBasis ℝ E i) = K i) : ⟪pr U, K⟫ = ∑ j, ⟪(b j : E), T (b j)⟫ := by
-  simp only [PiLp.inner_apply, pr, ← h, starProjection_apply, b.orthogonalProjectionOnto_apply_eq_sum, coe_sum, sum_inner]
-  rw [Finset.sum_comm]; congr! 1 with j
-  conv_rhs => arg 3; rw [← (stdOrthonormalBasis ℝ E).sum_repr' (b j)]
-  simp [inner_sum, inner_smul_left, inner_smul_right, real_inner_comm (b j : E)]
-
-theorem inner_orthProj_of_le {U V : Submodule ℝ E} (h : U ≤ V) : ⟪pr U, pr V⟫ = finrank ℝ U := by
-  have n (j) : ‖(stdOrthonormalBasis ℝ U j : E)‖ = 1 := (stdOrthonormalBasis ℝ U).norm_eq_one j
-  rw [inner_orthProj (stdOrthonormalBasis ℝ U) (T := V.starProjection) fun _ => rfl]
-  simp [fun x : U => starProjection_eq_self_iff.2 (h x.2), n]
-
-theorem finrank_inf_le_inner (U V : Submodule ℝ E) : finrank ℝ ↥(U ⊓ V) ≤ ⟪pr U, pr V⟫ := by
-  have e (W : Submodule ℝ E) : ⟪pr U, pr W⟫ = ∑ j, ‖W.starProjection (stdOrthonormalBasis ℝ U j)‖ ^ 2 := by
-    rw [inner_orthProj (stdOrthonormalBasis ℝ U) (T := W.starProjection) fun _ => rfl]
-    congr! 1; rw [real_inner_comm]; exact W.re_inner_starProjection_eq_normSq _
-  rw [← inner_orthProj_of_le inf_le_left, real_inner_comm, e, e]
-  gcongr
-  rw [← starProjection_comp_starProjection_of_le inf_le_right]
-  exact norm_starProjection_apply_le ..
-
 def projectionForForm (U : Submodule ℝ E) (g : E ≃ₗ[ℝ] E) : HilbertSchmidtOperators E := pr (U.map g.toLinearMap)
 
 @[simp] theorem projectionAt_bot : projectionForForm (⊥ : Submodule ℝ E) = 0 := by ext1; simp [projectionForForm]
-
-theorem inner_projectionAt {U V : Submodule ℝ E} (h : U ≤ V ∨ V ≤ U) (g) : ⟪projectionForForm U g, projectionForForm V g⟫ = finrank ℝ ↥(U ⊓ V) := by
-  obtain h | h := h
-  · rw [inf_eq_left.2 h, projectionForForm, projectionForForm, inner_orthProj_of_le (map_mono h), g.finrank_map_eq]
-  · rw [inf_eq_right.2 h, real_inner_comm, projectionForForm, projectionForForm, inner_orthProj_of_le (map_mono h), g.finrank_map_eq]
-
-theorem finrank_inf_le_inner_projectionAt (U V : Submodule ℝ E) (g) : finrank ℝ ↥(U ⊓ V) ≤ ⟪projectionForForm U g, projectionForForm V g⟫ := by
-  rw [← g.finrank_map_eq, Submodule.map_inf _ g.injective]; exact finrank_inf_le_inner ..
-
-theorem norm_projectionAt_le (U : Submodule ℝ E) (g) : ‖projectionForForm U g‖ ≤ √(finrank ℝ E) := by
-  refine Real.le_sqrt_of_sq_le ?_
-  rw [← real_inner_self_eq_norm_sq, inner_projectionAt (.inl le_rfl)]; exact_mod_cast finrank_le _
 
 variable (E) in
 def gradients : PointedCone ℝ ((E ≃ₗ[ℝ] E) → HilbertSchmidtOperators E) where
@@ -64,17 +29,6 @@ def gradients : PointedCone ℝ ((E ≃ₗ[ℝ] E) → HilbertSchmidtOperators E
   smul_mem' := fun ⟨c, p⟩ M ⟨f, B, C, H⟩ => ⟨fun g => c * f g, c * B, c * C, fun g => by
     simp only [Nonneg.mk_smul, Pi.smul_apply, norm_smul_of_nonneg p, real_inner_smul_left]
     exact ⟨mul_nonneg p (H g).1, by grw [(H g).2.1], fun h K e s => by grw [(H g).2.2 h K e s]; linarith⟩⟩
-
-theorem defect_mem (A B : Submodule ℝ E) : projectionForForm A + projectionForForm B - projectionForForm (A ⊔ B) - projectionForForm (A ⊓ B) ∈ gradients E := by
-  obtain ⟨C, hC⟩ := logVol_submodular A B
-  refine ⟨fun g => logVol A g + logVol B g + C - logVol (A ⊔ B) g - logVol (A ⊓ B) g, _, 76 * finrank ℝ E, fun g => ⟨by linarith [hC g],
-    norm_sub_le_of_le (norm_sub_le_of_le (norm_add_le_of_le (norm_projectionAt_le ..) (norm_projectionAt_le ..)) (norm_projectionAt_le ..)) (norm_projectionAt_le ..), fun h K e s => ?_⟩⟩
-  have (U : Submodule ℝ E) : |logVol (U.map g.toLinearMap) h - 2 * ⟪projectionForForm U g, K⟫| ≤ finrank ℝ E * (19 * ‖op K‖ ^ 2) := by
-    obtain ⟨b, hb⟩ := logVol_near (U.map g.toLinearMap) e s
-    rwa [projectionForForm, inner_orthProj b (op_basis K)]
-  simp only [abs_le] at this
-  simp only [logVol_trans, Pi.add_apply, Pi.sub_apply, inner_add_left, inner_sub_left]
-  linarith [this A, this B, this (A ⊔ B), this (A ⊓ B)]
 
 theorem exists_small {M} (m : M ∈ gradients E) {ε : ℝ} (p : 0 < ε) : ∃ g, ‖M g‖ < ε := by
   obtain ⟨f, B, C, H⟩ := m

@@ -136,30 +136,11 @@ theorem normal (H : Subgroup S3) [H.Normal] : H = ⊥ ∨ H = Subgroup.center S3
 
 @[simp] theorem re_hopf (a : ℍ) : (hopf a).re = 0 := by simp [hopf]; ring
 @[simp] theorem norm_hopf (a : ℍ) : ‖hopf a‖ = ‖a‖ ^ 2 := by simp [hopf, sq]
-theorem hopf_smul (r : ℝ) (a : ℍ) : hopf (r • a) = r ^ 2 • hopf a := by simp [hopf, smul_smul, sq]
 theorem hopf_mul (a b : ℍ) : hopf (a * b) = a * hopf b * star a := by simp [hopf, mul_assoc]
 theorem hopf_coe (q : S3) : hopf q.1 = (q * I * q⁻¹).1 := by simp [hopf, inv_eq]
 
 theorem hopf_mul_J (a : ℍ) : hopf (a * J.1) = -hopf a := by rw [hopf_mul, hopf_coe, conj_eq_neg.2 ⟨rfl, rfl⟩]; simp [hopf]
 
 @[fun_prop] theorem continuous_hopf : Continuous hopf := by unfold hopf; fun_prop
-
-theorem exists_hopf (h : b.re = 0) : ∃ a, hopf a = b := by
-  obtain rfl | n := eq_or_ne b 0; · exact ⟨0, by simp [hopf]⟩
-  obtain ⟨u, e⟩ := exists_polar b
-  obtain ⟨g, k⟩ := GaussianFoundations.Lie.S3.conj_of_re (a := I) (b := u) (.symm (by rw [e] at h; simpa [n] using h))
-  exact ⟨√‖b‖ • g.1, by rw [hopf_smul, hopf_coe, k, Real.sq_sqrt (norm_nonneg _), ← e]⟩
-
-theorem hopf_eq_iff : hopf a = hopf b ↔ ∃ h ∈ circle, a = b * h.1 := by
-  refine ⟨fun e => ?_, by rintro ⟨h, m, rfl⟩; rw [hopf_mul, hopf_coe, mem_circle'.1 m, hopf]⟩
-  have k : ‖a‖ = ‖b‖ := by simpa using congr(‖$e‖)
-  obtain rfl | n := eq_or_ne b 0; · exact ⟨1, one_mem _, by simpa using k⟩
-  obtain ⟨h, rfl⟩ : ∃ h : S3, a = b * h.1 := ⟨⟨b⁻¹ * a, by simp [k, n]⟩, by simp [n]⟩
-  rw [hopf_mul, hopf_coe, hopf] at e
-  exact ⟨h, mem_circle'.2 (Subtype.ext (mul_left_cancel₀ n (mul_right_cancel₀ (star_ne_zero.2 n) e))), rfl⟩
-
-theorem hopf_eq_or_iff : hopf a = hopf b ∨ hopf a = -hopf b ↔ ∃ h ∈ pin, a = b * h.1 := by
-  simp only [← hopf_mul_J, hopf_eq_iff, mem_pin_iff_or, or_and_right, exists_or]
-  exact or_congr_right ((Equiv.mulLeft J).exists_congr fun h => by simp [mul_assoc])
 
 end QuaternionForms.Spin

@@ -57,9 +57,6 @@ theorem coef_val (μ : X.Mon D) : X.coef μ.1 x = (x · μ) := by rw [coef, dite
 
 theorem coef_eq_zero (h : ¬pencilDegree μ ≤ D ∘ X.π) : X.coef μ x = 0 := by rw [coef, dite_eq_right h]; rfl
 
-theorem coef_ext (h : ∀ μ, X.coef μ x = X.coef μ y) : x = y := by
-  ext i μ; exact congrFun ((coef_val μ).symm.trans ((h μ.1).trans (coef_val μ))) i
-
 theorem coef_term (h : pencilDegree μ ≤ D ∘ X.π) : X.coef ν (X.term D μ v) = if ν = μ then v else 0 := by
   by_cases l : pencilDegree ν ≤ D ∘ X.π
   · refine (coef_val ⟨ν, l⟩).trans (funext fun i => ?_); exact (ite_apply (ν = μ) v 0 i).symm

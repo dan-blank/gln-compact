@@ -8,9 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 variable {E k k' : Lin} [Tensor E] [Tensor k] [Tensor k'] {I ι α : Type} [Countable I] {𝒰 : Ultrafilter I} [Finite ι] {R : Set Site} {ε : ℝ}
   {l : Filter ((FieldUltrapower 𝒰 E).Sub Unit)} {F : SubField (FieldUltrapower 𝒰 E)} {f : SitedFieldEmbedding E k}
 
-theorem ultrapower_ultrapower_of_comp_eq {f' : SitedFieldEmbedding E k'} {σ : SitedFieldEmbedding k k'} (e : σ.comp f = f') (Y : (FieldUltrapower 𝒰 E).Sub ι) : σ.upow 𝒰 (f.upow 𝒰 Y) = f'.upow 𝒰 Y := by
-  obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y; simp [← e]
-
 structure Flats (l : Filter ((FieldUltrapower 𝒰 E).Sub Unit)) : Prop where
   flat {ε : ℝ} : 0 < ε → ∀ᶠ A in l, Flat ε A
   off {R : Set Site} : R.Countable → ∀ᶠ A in l, On Rᶜ A

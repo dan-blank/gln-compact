@@ -45,8 +45,6 @@ theorem Sharp.weaken (h : k.Sharp η A g) (l : η ≤ η') (s : A' ⊆ A) : k.Sh
 theorem Silent.weaken (h : k.Silent η A g) (l : η ≤ η') (s : A' ⊆ A) : k.Silent η' A' g :=
   ⟨h.sharp.weaken l s, le_trans (Nat.cast_le.2 (ncard_le_ncard (image_mono s) (toFinite _))) (h.few.trans (exp_le_exp.2 l))⟩
 
-theorem Audible.weaken {u} (h : k.Audible η u g) (l : η ≤ η') : k.Audible η' u g := ⟨h.sharp.weaken l subset_rfl, h.injective⟩
-
 theorem Full.weaken (h : k.Full n η) (l : η ≤ η') : k.Full n η' := fun x c m y => (h x c m y).trans (by gcongr)
 
 def none : ReadingData := { ι := Empty, B := 1, pos := one_pos, β := Empty.elim }

@@ -100,9 +100,4 @@ def Rig.Bounds (ρ : Rig w s) (mid : P → P) (β : Budget P) (c : Pick w) (W : 
     IsConvex ((β.A : ℝ) • (β.U.1 + (ρ.b.U + ρ.b.U ∘ mid)) + B + ν • L'.1 - H.1) ∧ IsConvex ((β.A : ℝ) • ρ.b.Z + ν • B - Z.1) ∧
       ∃ x > (0 : ℝ), ∀ E : Sequence X H.1 Z.1 (x • W⁺) D β.K, ∀ ε > 0, ∃ i, |E.value (ρ.lineTestList c) β.o i| ≤ a + ε
 
-def HasSequences : Prop := ∃ β : Budget P,
-  letI Holds (s : ℚ) (D : Set (P → ℝ)) (a : ℝ) := ∀ (ρ : Rig w s) (c : Pick w) ⦃x⦄, ρ.IsTrue x →
-    ρ.Bounds mid β c (x.core ⊓ x.inner (ρ.lineTestList c)) D (β.c * (a + error (ρ.lineTestList c).length x))
-  (∀ s, ∀ a > 0, Holds s {majorant ∘ mid} a) ∧ ∀ᶠ s : ℚ in atTop, Holds s ∅ (s ^ β.e * primeClassSize w s)
-
 end FormsAsCovers.Summit.Far.Short

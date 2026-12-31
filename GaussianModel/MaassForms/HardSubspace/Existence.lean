@@ -28,17 +28,4 @@ theorem Separating.stretch {L L' : Lin} [World L] [World L'] {𝒰 e} (Λ : Mode
     rw [moved, moved, tendsto_nhds_unique ((Λ.to_map g (t.right _)).tendsto_excess₂ (t.right _)) tendsto_const_nhds]
   exact ⟨Y, t.neutral fun _ => x, by simpa only [this] using h⟩
 
-theorem exists_model_hardSubspaces [HasSeparatingModel] : ∃ (τ : Scale) (L : Lin) (_ : World L) (_ : Integers.Large L) (W : AllFields τ L) (Θ : Integers.Theta L),
-    Legs.HasPatterns L ∧ (∀ p, Θ.primes.div p = W.splitting.div p) ∧ HardSubspaces (constants L) := by
-  obtain ⟨L, _, W, swaps, readings, sep, B, C, kurt⟩ := HasSeparatingModel.out
-  obtain ⟨b, h⟩ := W.exists_theta swaps ⟨C, Motives.Fields.NumberFieldEmbedding.hasCharges B kurt⟩
-  obtain ⟨L₀, _, ⟨Λ⟩⟩ := HasLimits.out (hyperfilter ℕ) (fun _ => L) (fun n => b n) Nat.hyperfilter_le_atTop (by simp)
-  obtain ⟨Θ, e, -⟩ := h Λ fun _ => dvd_rfl
-  obtain ⟨L₁, _, φ, -, large⟩ := largeExtensions.exists_large L₀ Θ.primes (Λ.hasSwaps_neutral fun _ => swaps)
-  have := Motives.ChargedBitReadingsExist.limit Λ.toEquivariantLimit fun _ => readings
-  refine ⟨_, L₁, _, large, (AllFields.stretch Λ fun _ => W).map φ, Θ.map φ.weak, Legs.hasPatterns_of_hasReadings φ.toEmb fun _ => φ.neutral_iff.2,
-    fun p => congrArg (fun D => φ.div (D.div p)) e.symm, ?_⟩
-  have hard : HardSubspaces (constants L₀) := Separating.hardSubspaces (sep.stretch Λ) (hasPackings le_rfl) (halves (AllFields.stretch Λ fun _ => W).rat)
-  exact hard.map (φ.toFieldEmbedding.comp (constants L₀).incl) fun _ _ X => φ.neutral_iff.2 ((constants L₀).incl_mem X)
-
 end Maass.HardSubspace₂

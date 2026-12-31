@@ -95,9 +95,6 @@ theorem exact (x : Stable _ X) (y : Stable _ Y) :
 
 def HasExpectedLiftRank (t : Place 𝕍 F) : Prop := (moduleLength H.R' (h.Z H t)).toReal = (moduleLength R M.V).toReal * t.z
 
-theorem fair_of_injective_on_sec {t : Place 𝕍 F} (inj : ∀ ξ ∈ t.N.sec β, ∑ i ∈ F, t.π i * ξ i = 0 → ξ = 0) (e : t.z = ν t.N.chi) : h.HasExpectedLiftRank H t :=
-  (H.len_im _ _ (t.N.rowOn_inj inj)).trans (e ▸ ν.map_smul ..)
-
 theorem stable (t : Place 𝕍 F) (c : ∀ x, Commute (M.φ x) f.1) : ∀ v ∈ h.Z H t, h.op H f v ∈ h.Z H t :=
   have k x v : f.1 (M.φ x v) = M.φ x (f.1 v) := congr($(c x) v).symm
   H.map_mem (h.pt .top) (h.sh t) (h.sh t) (f := top f) (t.N.hom 𝕍 M M f.1 k) (rowOn_compLeft M M f.1 k t.π)

@@ -95,23 +95,6 @@ theorem exists_up {a b : ℤ} {a' b' : Fin r → ℤ} (h : ∀ i, a' i = a - r +
   exact (((j.app E).comm a b x).trans (_ ≫= GrMod.restrict_act _ _ (lines r).toSpace.mem (((lines r).toSpace.coindObj E).twist 1)
     (by rwa [add_sub_add_right_eq_sub] at m))).symm
 
-theorem corank_up (G : RankFn ((lines r).Mod R)) (d : ℤ) :
-    corank d .X (G.comap (FinPart.map (up r R))) = corank (fun _ => d - r + 1) (fun i => psi r (.X i)) G :=
-  have ⟨e, e', i, j, h⟩ := exists_up R (a := d) (b := d + (space r).h) (b' := (fun _ : Fin r => d - r + 1) + (lines r).h) (fun _ => rfl) fun _ => by simp; ring
-  corank_comap G _ e e' i j fun i => h _ (by rw [add_sub_cancel_left]; exact (space r).mem i)
-
-theorem fits_up {G : RankFn ((lines r).Mod R)} (h : Fits G) : Fits (G.comap (FinPart.map (up r R))) := by
-  refine ⟨fun Y z => (G.comap_dim ..).trans (h.low _ fun b l j m => ?_), fun a W l j m => ?_⟩
-  · have := Cells.spread (Y := ((up r R).obj Y.obj)⟦(-1 : ℤ)⟧) (d := 1) (fun b u v j p => ?_) b (by simpa) (j + 1) (by omega)
-    · simpa using this
-    rw [cohomologyLength_shift₂, hl, ← CategoryTheory.Functor.map_id, hrank_up_eq_sum (e := b) _ (Lines.mem_box.2 fun i => ?_) 0 _ (by simp)]
-    · exact Finset.sum_eq_zero fun b _ => z _ (by simpa using b.mem.1) _ (by omega)
-    · have a := u i; have b := v i; simp at a b; omega
-  obtain ⟨e, -, _, -⟩ := exists_up (r := r) R (a := a) (b := a) (fun _ => rfl) fun _ => rfl
-  rw [G.comap_dim]
-  exact (G.dim_iso (((FinPart.map (up r R)).commShiftIso j).app _ ≪≫ (shiftFunctor _ j).mapIso (asIso (e.app W)).symm)).trans
-    (h.free _ W (fun _ => show _ ≤ (0 : ℤ) by have := NeZero.pos r; omega) j m)
-
 end
 
 theorem point_right (s : Scale r) (h : -s.b₀ ≤ s.v) : r * (Lines.low s.point + π) ≤ 1 / 2 := by
@@ -142,18 +125,5 @@ variable (F : Type) [GaussianFoundations.Laurent.OpField F] [Algebra ℚ F] [IsH
   [∀ j, BigLength (R j)] [∀ j, Split (R j)] [∀ j, Acts F (Val (R j))] (s : Scale r) (h : -s.b₀ ≤ s.v) {θ : ℝ} (l : |θ| ≤ 1) {d : ℤ} (neg : d < 0)
 
 include h l neg
-
-theorem explicit_up : (∀ j, Fits (((s.lines (R j)).rankFn θ).comap (FinPart.map (up r (R j))))) ∧
-    Explicit F fun j => corank d .X (((s.lines (R j)).rankFn θ).comap (FinPart.map (up r (R j)))) := by
-  rw [abs_le] at l
-  obtain ⟨f, e⟩ := explicit_stab F R (r := r) (z := s.point) (θ := θ) (by linarith [point_right s h, pi_gt_three, l.1]) (by linarith [pi_gt_three, l.2])
-  simp only [corank_up]
-  exact ⟨fun j => fits_up (f j), e _ (fun _ => by have := NeZero.pos r; simp; omega) _ fun i => psi_X i ▸ elementary_mem ..⟩
-
-theorem explicit_twist {n : ℤ} (p : 0 ≤ n) :
-    (∀ j, IsGood d ((((s.lines (R j)).rankFn θ).comap (FinPart.map (up r (R j)))).comap (FinPart.map ((space r).twist (R j) n)))) ∧
-    Explicit F fun j => corank d .X ((((s.lines (R j)).rankFn θ).comap (FinPart.map (up r (R j)))).comap (FinPart.map ((space r).twist (R j) n))) := by
-  obtain ⟨f, e⟩ := explicit_up F R s h l (d := d - n) (by omega)
-  exact ⟨fun j => ((f j).twist p).isGood neg, by simpa only [corank_twist] using e⟩
 
 end FormsAsCovers.Hall.Angles.OnLines

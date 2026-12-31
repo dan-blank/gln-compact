@@ -54,8 +54,6 @@ theorem dil_joint : Bdd (univ ×ˢ dom n) w fun i (z : ℝ × Point n) => Thom.d
 variable (m : ∀ i, t i ∈ Icc 0 1)
 include m
 
-theorem bdd_dilates : Bdd (dom n) w fun i => Thom.dil (t i) (W i) := h.dil_joint.slice isOpen_dom isCompact_Icc (subset_univ _) m
-
 theorem dil_sub : Bdd (dom n) (fun i => t i * w i) fun i x => Thom.dil (t i) (W i) x - Thom.dil 0 (W i) x := h.dil_joint.difference isOpen_dom m
 
 end FormsAsCovers.Infinity.Thom.Bdd

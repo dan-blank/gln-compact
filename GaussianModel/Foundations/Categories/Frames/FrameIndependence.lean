@@ -95,56 +95,11 @@ def Reg (V : S) : Class (lin (ι.obj V)) where
 
 theorem Frame.reg (h : 𝒜.Frame c) : 𝒜.Reg V X ↔ C.regular A (c (Pad.right t.spec X)) := ⟨fun r => r c h, fun r _ k => (h.carries k).regular r⟩
 
-theorem reg_strict (s : strict ι V X) : 𝒜.Reg V X := fun _ h => C.regular_const (h.const (Pad.strict _ s))
-theorem reg_pad (p : Pad ι V V') (r : 𝒜.Reg V X) : 𝒜.Reg V' (p X) := fun _ h => p.beside_right t.spec X ▸ r _ (h.pull p)
-
-theorem regular_tensor (m : ν → (U ⟶ V')) (v : Spectator (ι.obj V)) (v' : Spectator (ι.obj V')) :
-    𝒜.Reg _ (subobjectTensor ι X (sim ι m)) ↔ 𝒜.Reg V X ∨ rnk (sim ι m) = 0 := by
-  obtain ⟨c, h⟩ := 𝒜.exists_frame v
-  obtain ⟨d, k, e⟩ := h.extend v v'
-  have r : rnk (sim ι m) = rk (d (Pad.right t.spec (Pad.left v (sim ι m)))) := by simp
-  have l : (sim ι fun i => V ◁ m i) = Pad.left v (sim ι m) := by simp [Pad.apply_sim]
-  simp only [k.reg, h.reg, subobjectTensor_sim v', l, r, rk_eq_zero, Lin.Sub.tens, Hom.map_inf, Lax.map_left, Lax.map_right, (e X).1]
-  refine ⟨fun r => or_iff_not_imp_right.2 fun n => C.ample_regular.of_tens ((e X).2 _) n r, ?_⟩
-  rintro (r | z)
-  · exact Class.tens _ r (reg_strict (Pad.strict _ (strict_sim m)) d k)
-  · convert (C.regular A).bot (ι := κ × ν); ext x; simp +contextual [z, funext_iff]
-
-theorem reg_closed (v : Spectator (ι.obj V))
-    (H : ∀ ε > 0, ∃ (Q : S) (Y : SumSubobject _ (κ × Unit)), Spectator (ι.obj Q) ∧ 𝒜.Reg (V ⊗ Q) Y ∧ rnk (Y ⊔ subobjectTensor ι X ⊤) - rnk (Y ⊓ subobjectTensor ι X ⊤) < ε) :
-    𝒜.Reg V X := fun c h => by
-  suffices r : C.regular A ((c (Pad.right t.spec X)).left Unit) by convert Class.reindex _ (e := .prodPUnit κ) r; ext; simp
-  refine (C.closed_regular _).closure_subset (Metric.mem_closure_iff.2 fun ε p => ?_)
-  obtain ⟨Q, Y, s, r, l⟩ := H ε p
-  obtain ⟨d, k, e⟩ := h.extend v s
-  have a : subobjectTensor ι X (⊤ : SumSubobject (ι.obj Q) Unit) = (Pad.right s X).left Unit := by
-    rw [← im_epi (ι.map (𝟙 Q)), ← sim, subobjectTensor_sim s, sim, im_epi]; ext; simp
-  refine ⟨_, r d k, ?_⟩
-  rwa [← (e X).1, ← Lax.map_left, ← Lax.map_left, ← a, dist_comm, dist_eq_rk, ← Pad.chart_apply, ← Pad.chart_apply, ← Hom.map_sup, ← Hom.map_inf,
-    Chart.rk_eq, Chart.rk_eq]
-
 variable (𝒜) in
 structure Sec (F : SumSubobject (ι.obj V) κ) (Y : ∀ k, SumSubobject (ι.obj (V ⊗ B)) (Fin k × κ)) : Prop where
   spec : Spectator (ι.obj V)
   strict (k) : strict ι _ (Y k)
   reads {c : Chart L (ι.obj (V ⊗ B))} : 𝒜.Frame c → Reads σ c (Pad.right t.spec F) Y
-
-theorem exists_sec (f : Mat κ ν) (v : Spectator (ι.obj V)) (r : 𝒜.Reg V X) (x : Sat X ⊤) :
-    ∃ (Q : S) (s : Spectator (ι.obj Q)) (Y : _), 𝒜.Sec (Pad.right s (X.map f)) Y := by
-  obtain ⟨_, p, c, m⟩ := 𝒜.enough v
-  have g := σ.Dom.map (f := f) (σ.dom_sheaf (r _ (.mk p m)) ((Frame.mk p m).off X))
-  obtain ⟨Q, s, d, k, rfl, h⟩ := 𝒜.sections m g
-  choose Y y e using h
-  let q := p.trans (.left s)
-  let u := (β_ V q.P).hom ≫ q.u
-  have a : Pad.of (ι := ι) u (Pad.right q.spec X) = Pad.left s (p X) := by
-    rw [← p.trans_apply, Pad.of_apply, ι.map_comp, ← push_push, Pad.braid_right, Pad.apply_eq, q.apply_eq]; simp
-  refine ⟨_, q.spec, fun k => push (inv (ι.map (u ▷ B))) (Y k), spec_tensor v q.spec, fun k => strict_of_push (u ▷ B) (by simpa using y k),
-    fun h => ((Frame.mk (.of u) k).carries h).reads ?_⟩
-  simp only [Hom.map_map]
-  refine ⟨_, .mk f (Pad.sat _ (Pad.sat _ x)), ?_⟩
-  simp only [Pad.chart_apply, Pad.beside_right, a] at g e ⊢
-  exact ⟨g, fun k => by rw [← e, Pad.beside_of]; simp⟩
 
 end Atlas
 end GaussianFoundations.Cat.Frames

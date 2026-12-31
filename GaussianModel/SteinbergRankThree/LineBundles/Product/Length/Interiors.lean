@@ -140,9 +140,6 @@ theorem mem_latticeInterior_cols_ball [Fintype ι] {v : ι → Bop K} : v ∈ op
 theorem mem_openLat [Fintype ι] {v : ι → M} : x ∈ openLat K v ↔ ∃ c : ι → Bop K, (∀ i, ‖c i‖ < 1) ∧ ∑ i, op (c i) • v i = x := by
   simp only [openLat, ← map_comb, ← map_latticeInterior, Submodule.mem_map, mem_latticeInterior_cols_ball, comb_apply]
 
-theorem openSpan_eq (a : Bop K) : openSpan a = opn (.span _ {a}) := by
-  ext; rw [← Set.range_const (ι := Unit), ← openLat, mem_openLat, mem_openSpan, (Equiv.funUnique Unit _).exists_congr_left]; simp
-
 @[simp] theorem span_latticeInterior (A : Submodule (UnitBallSubring₆ K) M) : Submodule.span (Bop K)ᵐᵒᵖ (opn A : Set M) = .span _ A :=
   (Submodule.span_mono (submoduleInterior_le A)).antisymm (Submodule.span_le.2 fun _ m => mem_span_iff_deep.2 ⟨_, deep_le_iff.1 (deep_le_latticeInterior one_pos) m⟩)
 
@@ -160,8 +157,6 @@ theorem relLength_latticeInterior_self (A : Submodule (UnitBallSubring₆ K) M) 
 
 @[simp] theorem realRelLength_latticeInterior_right (A B : Submodule (UnitBallSubring₆ K) M) : rlen A (opn B) = rlen A B := by simp [rlen]
 
-theorem relLength_openSpan (a b : Bop K) : relLength (openSpan a) (openSpan b) = extendedLength a.lattice b.lattice := by simp [openSpan_eq, relLength_span]
-
 theorem Shallow.of_le (h : A ≤ B) : Shallow A B := ⟨0, by simpa⟩
 
 theorem Shallow.trans : Shallow A B → Shallow B C → Shallow A C := fun ⟨t, h⟩ ⟨s, k⟩ => ⟨s + t, deep_deep s t A ▸ (deep_mono le_rfl h).trans k⟩
@@ -174,8 +169,6 @@ protected theorem Shallow.inf : Shallow A B → Shallow A C → Shallow A (B ⊓
 
 theorem shallow_map {f : M →ₗ[UnitBallSubring₆ K] M'} {B} : Shallow (A.map f) B ↔ Shallow A (B.comap f) := by
   simp only [Shallow, ← map_deep, Submodule.map_le_iff_le_comap]
-
-theorem shallow_latticeInterior (A : Submodule (UnitBallSubring₆ K) M) : Shallow A (opn A) := ⟨1, deep_le_latticeInterior one_pos⟩
 
 theorem Shallow.relLength_ne_top (w : Shallow A B) (f : relLength A (deep 1 A) ≠ ⊤) : relLength A B ≠ ⊤ := by
   obtain ⟨t, w⟩ := w

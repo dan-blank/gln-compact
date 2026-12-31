@@ -60,11 +60,6 @@ theorem canonical_push (e : ∀ {X : L.Sub (Fin 4)}, K X → Bdl X → ht (φ X)
   refine Tendsto.limUnder_eq (((tendsto_tate h).const_mul c).congr fun r => ?_)
   rw [tateHeightQuotient, tateHeightQuotient, push_apply φ m, e (mem m _) (mem h _)]; ring
 
-theorem canonical_push_le (e : ∀ {X : L.Sub (Fin 4)}, K X → Bdl X → Bdl (φ X) ∧ ht (φ X) ≤ c * ht X) : (P.push φ).canonical ≤ c * P.canonical := by
-  have := s.hasScalars
-  refine le_of_tendsto_of_tendsto' (tendsto_tate (push_apply (E := line) φ m ▸ (e m h).1)) ((tendsto_tate h).const_mul c) fun r => ?_
-  grw [tateHeightQuotient, tateHeightQuotient, push_apply φ m, (e (mem m _) (mem h _)).2]; simp only [mul_div_assoc, le_refl]
-
 theorem _root_.GaussianFoundations.Points.ScalesHeights.bundle_push_line (d : ScalesHeights φ c) : Bdl (P.push φ line) := push_apply (E := line) φ m ▸ d.mapIsBundle m h
 
 theorem _root_.GaussianFoundations.Points.ScalesHeights.naive (d : ScalesHeights φ c) : (P.push φ).naive = c * P.naive := by
@@ -81,8 +76,6 @@ theorem canonical_copy (h : Bdl (P line)) (g) : (P.copy g).canonical = P.canonic
   (canonical_push (c := 1) (φ := (perm g).toPHom ⊤) trivial h fun _ h => by simp [ht_perm g h]).trans (one_mul _)
 
 theorem naive_copy (h : Bdl (P line)) (g) : (P.copy g).naive = P.naive := by simp [naive, ht_perm g h]
-
-theorem slack_copy (h : Bdl (P line)) (g) : (P.copy g).slack = P.slack := by rw [slack, slack, naive_copy h, canonical_copy h]
 
 end Point
 end GaussianFoundations.Points

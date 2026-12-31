@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Polytope.NarrowSubquotients
-import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Square.FineSheaves.Defs
+import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.ThreeReductions
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -109,10 +109,6 @@ theorem IsCone.cellular {Y : Factor} {c Φ Ψ} (C : IsCone S e E) (h : IsSub E (
   refine Nat.eq_of_mul_eq_mul_right (Nat.sub_pos_of_lt (by simpa using Finite.one_lt_card (α := K))) ((ncard_cone Y).symm.trans ?_)
   rw [(b K).antisymm (a K), (all K).ncard (d K), k K, ← geom_sum_mul_of_one_le Nat.card_pos]; simp [mul_assoc]
 
-theorem Cellular.segre (h : Cellular X) (r) : Cellular (segre X (space r)) :=
-  have l {σ : Type} {S : Set (MvPolynomial σ ℤ)} : Linear S S 1 .X .X := ⟨one_ne_zero, isHomogeneous_X _, by unfold ev; simp +contextual⟩
-  (isCone_segre r).cellular (r := r) (by simpa using IsSub.top (X := X) (J := (space r).Var)) l l h
-
 theorem IsSub.exists_lines (h : IsSub E (r + 1)) : ∃ (Y : Factor) (π : Morphism Y X) (w : _), Function.Surjective π ∧ Free (ent w) ∧ (∀ y, w y ∈ E (π y)) ∧ (Cellular X → Cellular Y) ∧
     ∀ {W} (g : Morphism W X) v, Free (ent v) → (∀ t, v t ∈ E (g t)) → ∃ f : Morphism W Y, ∀ t, π (f t) = g t ∧ (Qbar ∙ w (f t)) = Qbar ∙ v t := by
   obtain ⟨I, _, Q, ker⟩ := h.exists_ker

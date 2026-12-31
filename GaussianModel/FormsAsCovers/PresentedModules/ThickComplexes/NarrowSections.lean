@@ -91,28 +91,6 @@ def narrow (unit : ∀ {U}, U ∈ Y.Convex → ∃ s ∈ F.sec U, IsUnit s) : Na
     exact ⟨_, Filtration.of_mem 0 θ, _, Filtration.of_mem 0 θ', ⟨_, ⟨swaps.copy γ m, u.map (MulSemiringAction.toRingHom _ A γ)⟩, q⟩,
       fun x i => q ▸ k x _ _ (swaps.copy γ m) (l.mono (Set.compl_subset_compl.2 (Set.subset_biUnion_of_mem (u := S) i)))⟩
 
-open Transport ModuleCat.Algebra in
-theorem hasFree (unit) (zero : F.X = 0) {Λ M : Type} [Ring Λ] [Algebra ℚ Λ] [AddCommGroup M] [Module Λ M] [Module A M] [SMulCommClass A Λ M] (W : F.Mod Λ M)
-    (ℓ : QuaternionForms.Gauge Λ) (fin : ∀ g : Y.under H, length W ℓ g ≠ ⊤) :
-    (narrow H swaps comm unit).HasFree {g | g.1 ∈ Y.Convex} fun g => (length W ℓ g).toReal := by
-  have len (a : Y.under H) : Transport.size ℓ ((W.graded H).obj a) = length W ℓ a := (ℓ.top_bot_quotient (W.multiples a)).trans (ℓ.top_comap_subtype ..)
-  obtain ⟨ι, _, mem⟩ : ∃ (ι : Type) (_ : Infinite ι), ∀ a, modest ℓ ι ((W.graded H).obj a) := ⟨ℕ ⊕ Σ a : Y.under H, W.Part a, inferInstance, fun a =>
-    ⟨len a ▸ fin a, Cardinal.mk_le_of_injective (f := fun x => .inr ⟨a, x⟩) fun _ _ => by simp⟩⟩
-  obtain ⟨C, ⟨Φ⟩⟩ := exists_lenCat ℚ (modest ℓ ι).FullSubcategory
-  let E := Transport.inside (modest ℓ ι) (W.graded H) mem
-  have good {g} h := good_transfer (M := E) (U := (modest ℓ ι).ι) (W.good (g := g) h) (Φ.toFunctor ⋙ C.enlarge.F)
-  refine ⟨C.enlarge.R, inferInstance, inferInstance, inferInstance, E.map (Φ.toFunctor ⋙ C.enlarge.F), fun δ s m a => ?_, fun g h =>
-    ⟨by simpa only [zero_smul, add_zero] using good h 0, (C.enlarge.elen_obj _).trans (congrArg _ ?_)⟩⟩
-  · suffices Mono ((W.graded H).act a (a + δ • (F.axes H).h) s) by
-      have : Mono (E.act a (a + δ • (F.axes H).h) s) := (modest ℓ ι).ι.mono_of_mono_map this
-      exact (Φ.toFunctor ⋙ C.enlarge.F).map_mono _
-    obtain ⟨s, ⟨m, u⟩, rfl⟩ := m
-    refine (ModuleCat.mono_iff_injective _).2 ((injective_iff_map_eq_zero _).2 ((Submodule.Quotient.mk_surjective _).forall.2 fun v z => ?_))
-    obtain ⟨w, -, e⟩ := (Submodule.Quotient.mk_eq_zero _).1 ((W.graded_act m (add_sub_cancel_left a _) v).symm.trans z)
-    exact congrArg Submodule.Quotient.mk (Subtype.ext (u.smul_eq_zero.1 (e.symm.trans (zero ▸ zero_smul A w))) : v = 0)
-  dsimp only; rw [← len]
-  exact (len_obj Φ.toFunctor _).trans (one_mul _)
-
 variable {K : Type} [OpField K] [Algebra ℚ K] (T : Tower K d P) (H : T.space.Convex)
 
 omit [Algebra ℚ K] in
@@ -125,13 +103,6 @@ omit [Algebra ℚ K] in
 theorem commute_tower {S} {a b : T.Ring} (p : Lies S a) (q : Lies Sᶜ b) : Commute a b :=
   funext fun i => Apart.commute ⟨S, p.of fun _ h => congrFun h i, q.of fun _ h => congrFun h i⟩
 
-def ofTower : Narrow (T.whole.deg H) (T.whole.axes H).h := narrow H (hasSwaps_whole T) (commute_tower T) (exists_unit T)
-
-theorem hasThick_tower : (ofTower T H).HasThickComplex {g | g.1 ∈ T.space.Convex} fun g => T.vol g := by
-  obtain ⟨R, _, a, _, M, mono, k⟩ : (ofTower T H).HasFree _ _ := hasFree H (hasSwaps_whole T) (commute_tower T) (exists_unit T) rfl T.wholeMod QuaternionForms.Rk fun g =>
-    length_ne_top (nsmul_mem H.2 _) (eventually_under g).exists.choose_spec
-  exact Narrow.HasFree.thick (T.whole.cox H).toAmple ⟨R, _, a, _, M, mono, fun g m => (k g m).imp_right (·.trans (congrArg _ (length_eq m)))⟩
-
 instance : MulSemiringAction Laurent.Sym (ℕ → T.Ring) where
   toMulAction := Pi.mulAction _
   smul_zero γ := funext fun _ => smul_zero (A := T.Ring) γ
@@ -139,34 +110,6 @@ instance : MulSemiringAction Laurent.Sym (ℕ → T.Ring) where
   smul_one γ := funext fun _ => smul_one γ
   smul_mul γ a b := funext fun i => smul_mul' γ (a i) (b i)
 
-theorem hasSwaps_large : HasSwaps (large ℕ T) := fun γ s => by
-  choose θ a θ' b p q using fun i => hasSwaps_whole T γ (s i)
-  exact ⟨θ, fun i _ => a i, θ', fun i _ => b i, funext p, funext q⟩
-
-omit [Algebra ℚ K] in
-theorem commute_large {S} {a b : ℕ → T.Ring} (p : Lies S a) (q : Lies Sᶜ b) : Commute a b :=
-  funext fun i => commute_tower T (p.of fun _ h => congrFun h i) (q.of fun _ h => congrFun h i)
-
-theorem exists_unit_large {U} (m : U ∈ (T.space.family ℕ).Convex) : ∃ s ∈ (large ℕ T).sec U, IsUnit s := by
-  choose s m u using fun i => exists_unit T (m i)
-  exact ⟨s, fun i _ => m i, Pi.isUnit_iff.2 u⟩
-
 variable (H : (T.space.family ℕ).Convex)
-
-def ofLarge : Narrow ((large ℕ T).deg H) ((large ℕ T).axes H).h := narrow H (hasSwaps_large T) (commute_large T) (exists_unit_large T)
-
-theorem hasThick_large (𝒰 : Ultrafilter ℕ) : ∃ f, (ofLarge T H).HasThickComplex {g | g.1 ∈ (T.space.family ℕ).Convex} f ∧ ∀ g, g.1 ∈ (T.space.family ℕ).Convex →
-    Tendsto (fun i => T.vol (g.1.curry i) / T.vol (H.1.curry i)) 𝒰 (𝓝 (f g)) := by
-  choose! f lim using fun (g : Space.under H) (m : g.1 ∈ (T.space.family ℕ).Convex) => exists_volume 𝒰 m H.2 (eventually_under g).exists.choose_spec
-  refine ⟨f, Narrow.HasFree.thick ((large ℕ T).cox H).toAmple (.limit (f := fun i g => (length T.wholeMod QuaternionForms.Rk (g.1.curry i)).toReal) (fun i => ?_)
-    (fun _ m n => (T.space.family ℕ).Convex.add_mem m (nsmul_mem H.2 n)) (w := fun i => (T.vol (H.1.curry i))⁻¹)
-    (fun i => inv_nonneg.2 (Tower.vol_nonneg (H.2 i).choose_spec)) fun g m => (lim g m).congr fun i => by
-      rw [length_eq (U := g.1.curry i) (m i), inv_mul_eq_div]), lim⟩
-  let _ : Module (ℕ → T.Ring) T.AmbientModule₃ := .compHom _ (Pi.evalRingHom (fun _ => T.Ring) i)
-  have : SMulCommClass (ℕ → T.Ring) (Tower.Coeff K) T.AmbientModule₃ := ⟨fun s => smul_comm (s i)⟩
-  exact hasFree (F := large ℕ T) (M := T.AmbientModule₃) H (hasSwaps_large T) (commute_large T) (exists_unit_large T) rfl
-    ⟨fun D => T.wholeMod.N (D.curry i), fun s v => T.wholeMod.smul (s i trivial) v,
-    by rintro _ _ _ ⟨x, c, rfl⟩ q; exact T.wholeMod.exact (c i) (q i)⟩ QuaternionForms.Rk fun g =>
-      (eventually_under g).exists.elim fun k h => length_ne_top (nsmul_mem (H.2 i) k) (h i)
 
 end FormsAsCovers.Language.Thick

@@ -147,8 +147,6 @@ def leg (y : Roots ℂ_[ℓ]) : Valuation Curve ℝ≥0 := (exists_isLeg y).choo
 private theorem leg_spec (y : Roots ℂ_[ℓ]) : ∃ z, IsLeg z y.leg ∧ (y ≠ 0 → z = y) ∧ (y = 0 → z = unity) := (exists_isLeg y).choose_spec
 attribute [irreducible] leg
 theorem isLeg (h : y ≠ 0) : IsLeg y y.leg := by obtain ⟨z, a, b⟩ := y.leg_spec; rwa [b.1 h] at a
-theorem leg_at_zero : leg 0 = leg unity := by obtain ⟨z, a, b⟩ := leg_spec 0; exact (b.2 rfl ▸ a).unique (isLeg unity_ne_zero)
-
 theorem leg_unity_eq : leg unity f = ‖f.theta‖₊ :=
   congr($((isLeg unity_ne_zero).unique (w' := NormedField.valuation.comap theta.toRingHom) ⟨⟨by simp, by simpa using theta_le⟩, by simp⟩) f)
 theorem leg_unity (x : Roots K) : leg unity (fn x) = ‖log x‖₊ := by ext; simp [leg_unity_eq]

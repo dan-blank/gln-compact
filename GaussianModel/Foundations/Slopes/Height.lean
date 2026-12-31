@@ -109,10 +109,6 @@ theorem ht_comap_le (f : Mat κ ι) (h : Bdl X) : ht (X.comap f) ≤ ht X := by
   have := ht_fibre f Bdl.top h
   rw [top_inf_eq, ht_top] at this; linarith [ht_nonneg (X := map f ⊤ ⊔ X) (by in_class)]
 
-theorem ht_comap_eq {f : Mat κ ι} (h : Bdl X) (e : X ≤ map f ⊤) : ht (X.comap f) = ht X := by
-  refine le_antisymm (ht_comap_le f h) (le_of_eq_of_le ?_ (ht_map_le f (Bdl.comap h)))
-  rw [← top_inf_eq (X.comap f), map_inf_comap, inf_eq_right.2 e]
-
 theorem ht_finsetInf_le {β : Type*} {s : Finset β} {X : β → L.Sub ι} (h : ∀ a ∈ s, Bdl (X a)) : ht (s.inf X) ≤ ∑ a ∈ s, ht (X a) := by
   induction s using Finset.cons_induction with
   | empty => simp

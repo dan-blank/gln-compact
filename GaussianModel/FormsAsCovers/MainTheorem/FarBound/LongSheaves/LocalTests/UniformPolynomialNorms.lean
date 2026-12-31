@@ -160,16 +160,6 @@ theorem isFat {c R' : ℝ} (one : 1 ≤ c) (middle : IsConvex (R • b.U - fun p
   change b.V p - max (υ p) 0 ≤ c * (c⁻¹ * V (ρ p) - max (c⁻¹ * υ p) 0)
   simp [mul_sub, mul_max_of_nonneg _ _ c0.le, c0.ne', h.V]
 
-theorem converges : h.factorPolynomialData.Converges := by
-  obtain ⟨A, k⟩ := s.lean.1.cauchy
-  have R1 := h.one_le
-  refine ⟨A * R ^ (m + 1), fun ε ε0 => ?_⟩
-  obtain ⟨π, k⟩ := k (ε / R ^ (m + 1)) (by positivity)
-  replace k := ((k P _ (h.pulls.line h.unit)).and (eventually_nef (Y := whole P) h.polar)).mono fun T k fit u => k.1 fit R R1 (nef_trans (zero_le_one.trans R1) u k.2)
-  rw [div_mul_cancel₀ _ (by positivity)] at k
-  exact ⟨rename (· ∘ 𝛔) π, k.mono fun T k fit u => .of_forall fun _ _ _ t _ _ => (k fit u).1 t trivial,
-    k.mono fun T k fit u => (k fit u).2.mono fun j k _ _ t _ on => by have := k t (h.z ▸ on.2); rwa [map_sub] at this⟩
-
 open NumberField in
 theorem faint [IsPrincipalIdealRing (𝓞 (Grand.Fld n))] [NeZero n] {N η c ε} {A : Exact.TubeFamily N pr η} {f} (ext : s.ζ.Extends (fun p => (pr p).chain.z) (Exact.patch (A.patches f)))
     (family : Infinity.True.IsFamily pr) (ez : z = fun p => (pr p).chain.z) (le : (2 : ℝ) • V ≤ A.W) (one : (1 : ℝ) ≤ c) (ε0 : 0 < ε) :
@@ -196,26 +186,6 @@ theorem eventually_walls {ρ : P → Q} {υ} (pulls : Pulls ρ) (unit : υ ∈ u
     (eventually_ge_atTop R).mono fun _ l => (IsConvex.add h (IsConvex.const_mul U.2 (sub_nonneg.2 l))).congr fun _ => by dsimp [thin]; ring
 
 end Source
-
-theorem exists_common_band {J : Type} [Fintype J] (s : J → Source d m pr z V graph B) {ρ : J → P → Q} {υ : J → P → ℝ} (b : Band P) (big : B ≤ b.B)
-    (each : ∀ j, Pulls (ρ j) ∧ υ j ∈ units P ∧ b.z = z ∘ ρ j ∧ b.V = V ∘ ρ j ∧ b.graph = graph ∘ ρ j) :
-    letI Z := b.Z + ∑ j, fun p => (s j).Z (ρ j p, υ j p) + max (υ j p) 0
-    letI U := b.U + Z + ∑ j, fun p => (s j).H (ρ j p, υ j p) + (s j).H (ρ j p, 0)
-    ∃ convex, IsConvex (Z - b.Z) ∧ IsConvex (U - b.U - Z) ∧
-      ∀ j, (s j).Serves { b with U := U, Z := Z, convex } (ρ j) (υ j) 1 ∧ IsConvex ((1 : ℝ) • U - fun p => (s j).H (ρ j p, 0)) := by
-  classical
-  choose pulls unit ez eV eg using each
-  choose cH cZ using (s · |>.convex)
-  have sum {f : J → P → ℝ} (c : ∀ j, IsConvex (f j)) : IsConvex (∑ j, f j) ∧ ∀ i, IsConvex (∑ j, f j - f i) :=
-    ⟨(whole P).Convex.sum_mem fun j _ => c j, fun i => Finset.sum_erase_eq_sub (f := f) (Finset.mem_univ i) ▸ (whole P).Convex.sum_mem fun j _ => c j⟩
-  have pt j := (IsConvex.of_unit (unit j)).max .zero
-  have h j := (pulls j).line (unit j) (cH j); have h₀ j := (pulls j).line (zero_mem _) (cH j); have k j := (pulls j).line (unit j) (cZ j)
-  have x := sum (f := fun j p => (s j).Z (ρ j p, υ j p) + max (υ j p) 0) fun j => (k j).add (pt j)
-  have y := sum (f := fun j p => (s j).H (ρ j p, υ j p) + (s j).H (ρ j p, 0)) fun j => (h j).add (h₀ j)
-  exact ⟨⟨(b.convex.1.add (b.convex.2.add x.1)).add y.1, b.convex.2.add x.1⟩, by simpa using x.1, y.1.congr fun _ => by dsimp; ring, fun j =>
-    ⟨⟨pulls j, unit j, ez j, eV j, eg j, le_rfl, by simpa, ((((b.convex.1.add b.convex.2).add (x.2 j)).add (y.2 j)).add ((pt j).add (h₀ j))).congr fun _ => by dsimp; ring,
-      ((b.convex.2.add (x.2 j)).add (pt j)).congr fun _ => by dsimp; ring, ((b.convex.2.add (x.2 j)).add (k j)).congr fun _ => by dsimp; ring⟩,
-      (((b.convex.1.add (b.convex.2.add x.1)).add (y.2 j)).add (h j)).congr fun _ => by dsimp; ring⟩⟩
 
 variable (d) in
 def pointNorm : ℝ := 2 ^ (Sheaves.price_exists_degreeNormBound_eq_pow (modelConstantsCost d).C).choose
@@ -270,9 +240,6 @@ theorem isFat_spare (long : IsConvex (b.Z - υ ⊔ 0)) (low : IsConvex (b.U - b.
   · linarith [(h fit N one long (Sheaves.thick_liesOn C) t).le on, mul_nonneg (mul_nonneg ε0.le s.2) (T.mass_nonneg M)]
   have := t.2; have := T.mass_nonneg M
   simp [spare]; positivity
-
-theorem converges_spare (long : IsConvex (b.Z - υ ⊔ 0)) (low : IsConvex (b.U - b.Z)) : (spare unit big long).Converges :=
-  (isFat_spare unit big long low 1).global.imp fun _ h _ p => ⟨_, h, by simpa [spare, Pi.zero_def] using faint_zero p.le⟩
 
 omit unit big in
 theorem exact_eq {X : Summit.Model P d} (F : Layers.Family X) {z V B} {k : List (Layers.Factor d m z V B)} {l : List (P → ℝ)} {L : List (LinePolynomialData d b)}

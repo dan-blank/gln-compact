@@ -35,18 +35,11 @@ theorem size_cut : size h (cut y X) ≤ (1 + cost r 1) * size h X := size_cut' n
 
 theorem loss_cut {g s} : loss h g s (cut y X) ≤ (1 + cost r 1) * loss h g s X := loss_cut' nef (by simpa)
 
-theorem under_cut : Under A h (1 + cost r 1) (cut y X) X := ⟨by have := cost_twist_constant_pos r 1; positivity, fun
-  | _, .size => size_cut nef d
-  | _, .loss _ _ _ _ => by dsimp only; grw [size_cut nef d, loss_cut nef d]; linarith⟩
-
-
 end
 
 def bandTailCostConstant (r d : ℕ) [NeZero r] : ℝ := cost r (reach r + 1 + 1 + 1) * (1 + cost r 1) ^ 2 * (128 * (d + 1))
 
 theorem bandTailCostConstant_pos {d} : 0 < bandTailCostConstant r d := by have := cost_twist_constant_pos r 1; have := cost_twist_constant_pos r (reach r + 1 + 1 + 1); unfold bandTailCostConstant; positivity
-
-def bandCostConstant (r : ℕ) [NeZero r] : ℝ := splitCostConstant r * ((1 + cost r 1) * (1 + cost r 1))
 
 variable {P P' A' k ι : Type} {K : Cox 𝔸 P} [Divisors P'] [Ring A'] {d : ℕ} {F : Tests.Filtration (convex P') d A'} {w w' : P' → ℝ} {O : Over 𝒜} {z z' h : G}
   {α : Acts F w w' O K z z'} {A : Rich (O.axes 𝔸)} {𝓡 : Set (Form O.deg)} [Field k] [NumberField k] {Y : GaussianFoundations.Flow} {𝓑 : Period.Boxes k Y ι} {𝒯 : AddSubmonoid (Y → ℝ)}

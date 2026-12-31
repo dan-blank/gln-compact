@@ -21,8 +21,6 @@ variable {L} {φ ψ : L.Fun} {Z : Set G} {s t : Stage} {A B A' : σ → Set (Pt 
 theorem ofRow_add (h : IsRow s f) (k : IsRow s g) : L.ofRow s (f + g) = L.ofRow s f + L.ofRow s g := by simp [ofRow, labelledRow_add h k]
 theorem ofRow_sub (h : IsRow s f) (k : IsRow s g) : L.ofRow s (f - g) = L.ofRow s f - L.ofRow s g := by simp [eq_sub_iff_add_eq, ← ofRow_add (h.sub k) k]
 @[simp] theorem ofRow_zero : L.ofRow s 0 = 0 := by simp [ofRow]
-theorem ofRow_congr (e : ∀ᶠ i in σ.𝒰, f i = g i) : L.ofRow s f = L.ofRow s g := by rw [ofRow, ofRow, auxiliaryMap_congr e]
-
 theorem ofRow_sum {α : Type*} (T : Finset α) {f : α → L.Row} (h : ∀ j, IsRow s (f j)) : L.ofRow s (∑ j ∈ T, f j) = ∑ j ∈ T, L.ofRow s (f j) := by
   simp only [ofRow, ofRow_sum₂ T h, Finset.smul_sum]
 
@@ -66,8 +64,6 @@ theorem span_le (k : ∀ f, IsRow s f → (∀ᶠ i in σ.𝒰, ∀ u, f i u ∈
 
 theorem only_mem (h : φ ∈ L.span s A) (m : MeasurableSet Z) : L.only Z φ ∈ L.span s A :=
   map_mem _ h fun _ a b => only_ofRow (L := L) m ▸ smul_mem (ofRow_mem a b) norm_cut
-
-theorem left_mem (h : φ ∈ L.span s A) (o : c.On L.sitesᶜ) (k : ‖c‖ ≤ 1) : L.left c φ ∈ L.span s A := map_mem _ h fun _ a b => left_ofRow o ▸ smul_mem (ofRow_mem a b) k
 
 theorem mul_mem_span (h : φ ∈ L.span s A) (r : IsRow s fun i (_ : Unit) => F i) : L.mul F φ ∈ L.span s fun i => (F i * ·) '' A i :=
   map_mem _ h fun _ a b => mul_ofRow r a ▸ ofRow_mem ((r.comp fun _ _ => ()).mul a) (b.mono fun _ h u => ⟨_, h u, rfl⟩)

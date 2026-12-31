@@ -102,13 +102,6 @@ def rowPush (φ : Axes.Hom 𝔸' 𝔸) {a : G'} {b : G} (h : φ.deg a = b) (E : 
   obtain ⟨K, s, ⟨e⟩⟩ := E.exists_saturated
   exact h ▸ ⟨rowIso ((φ.model R).on e) (φ.saturated_res_iff.2 (s _)) ≪≫ (rowIso e (s (φ.deg a))).symm⟩
 
-def rowUp [NeZero r] {e : Fin r → ℤ} (he : e ∈ box r 0) (X : (space r).Large R) :
-    (row (lines r) R e).obj ((up r R).obj X) ≅ ⨁ fun b : Symmetric.Descent e => (row (space r) R b.deg).obj X :=
-  have i : (Symmetric.down R e).obj ((up r R).obj X) ≅ ⨁ fun b : Symmetric.Descent e => ((space r).twist R b.deg).obj X := by
-    unfold up; exact (Symmetric.componentsIso R he).app X
-  (rowTwist (zero_add e) _).symm ≪≫ (rowPush (lines r).toSpace (map_zero _) _).symm ≪≫ (row _ R 0).mapIso i ≪≫ (row _ R 0).mapBiproduct _ ≪≫
-    biproduct.mapIso fun b : Symmetric.Descent e => rowTwist (zero_add b.deg) X
-
 open Box Signs
 
 instance instDerivesForallFinOfNatNatIntMvPolynomialProdSubmoduleForallLinesCompGrModLinesDegModuleCatEvalFunctorPoly (a : Fin r → ℤ) : Derives (lines 0) (lines r) (GrMod.eval _ _ 0 ⋙ (poly a).functor (ModuleCat.{0} R)) :=

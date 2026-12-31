@@ -22,16 +22,6 @@ theorem lat_cut : lat (cut g A s N) = cut g (sub A) s (lat N) := by rw [lat, lat
 
 theorem cut_within (w : Y ≲ Z := by within) : cut g J s Y ≲ Z := by have : cut g J s Y ≤ Y := cut_le; within
 
-theorem lead_cut_le (t : ℝ) : lead t (cut g J s Y) ≤ cut g (lead t J) s (lead t Y) := by
-  rw [lead, twist_cut]; exact fib.cut_le fun _ => fib_move ..
-
-theorem fib_cut_le : fib (cut g J s Y) ≤ cut g (fib J) s (fib Y) := by simpa using lead_cut_le (g := g) (J := J) (s := s) (Y := Y) 0
-
-theorem lead_cut_generic (t : ℝ) (l : J ≤ sub A) : lead t (cut g J s Y) ≤ cut g (red A) s (lead t Y) := by grw [lead_cut_le, l, lead_sub]
-
-theorem lead_cut_shallow (l : J ≤ sub A ⊔ ball Θ) (h : t < Θ) : lead t (cut g J s Y) ≤ cut g (red A) s (lead t Y) := by
-  grw [lead_cut_le, lead_le_of_le_sup_ball l h, lead_sub]
-
 theorem lies_cut (h : Copies S T g) (j : Lies (S ∪ T) J := by sites) (y : Lies U Y := by sites) (i : S ⊆ U := by sites)
     (k : ∀ a ∈ s, g a '' T ⊆ U := by sites) : Lies U (cut g J s Y) := supp_cut h j y i k
 
@@ -74,10 +64,6 @@ theorem len_cut_anti (i : u ⊆ s) (z : ∀ a, Lies (g a '' T)ᶜ Z) (r : ∀ a,
   refine len_mono_left ?_ _ (cut_within v)
   nth_rw 1 [cut_inf, ← sdiff_union_of_subset i, cut_union]; gcongr
 
-theorem len_rate_le (s : Finset α) (w : Y ⊓ sub M ≲ J := by within) : len (cut g J s Y ⊓ sub M) J ≤ rk M ^ #s * len (Y ⊓ sub M) J := by
-  simpa using h.len_cut_anti m j y l (empty_subset s) (fun a => lies_sub.2 (On.compl m (h.apart a).symm))
-    (fun a => Lies.compl j ((h.shared a).union_left (h.apart a)).symm) w
-
 include r
 
 theorem len_cut_insert_eq [DecidableEq α] (n : a ∉ s) (w : Y ≲ R := by within) :
@@ -87,27 +73,6 @@ theorem len_cut_insert_eq [DecidableEq α] (n : a ∉ s) (w : Y ≲ R := by with
   rw [Moves.act_eq_move, len_move, ← len_inf_apart ⟨T, lies_sub.2 m, h.lies_off j y s⟩ ⟨T, lies_sub.2 m, Lies.compl r h.disjoint.symm⟩ v,
     len_eq_of_le_left (inf_le_inf_left (cut g J s Y) l) R]
   ring
-
-theorem len_cut_insert [DecidableEq α] (k : R ⊓ sub M ≤ J) (n : a ∉ s) (w : Y ≲ R := by within) :
-    len (cut g J (insert a s) Y) R = rk M * len (cut g J s Y) R - len (cut g J s Y ⊓ sub M) J := by
-  rw [h.len_cut_insert_eq m j y r l n w, len_congr_right (Z := J) (X := _ ⊓ sub M)]
-  rw [inf_comm, sup_inf_assoc_of_le _ (inf_le_inf_left _ l), inf_assoc, inf_of_le_right l, sup_eq_left, inf_left_comm]; gcongr
-
-theorem le_len_cut (k : R ⊓ sub M ≤ J) (p : 0 < rk M) (s : Finset α) (w : Y ≲ R := by within) :
-    rk M ^ #s * (len Y R - #s / rk M * len (Y ⊓ sub M) J) ≤ len (cut g J s Y) R := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a s n ih =>
-    grw [h.len_cut_insert m j y r l k n w, ← ih, h.len_rate_le m j y l s (w.imp fun t i => by simp only [Hom.map_inf, twist_sub]; grw [i, k]), card_insert_of_notMem n]
-    apply le_of_eq; push_cast; field_simp; ring
-
-omit h in
-theorem len_cut_range {g : ℕ → Perm Site} (h : Spare S T g) (k : R ⊓ sub M ≤ J) (p : 0 < rk M) (n : ℕ) (w : Y ≲ R := by within) :
-    len (cut g J (range n) Y) R / rk M ^ n = len Y R - ∑ i ∈ range n, len (cut g J (range i) Y ⊓ sub M) J / rk M ^ (i + 1) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [sum_range_succ, ← _root_.sub_sub, ← ih, range_add_one, h.len_cut_insert m j y r l k (by simp) w]; field_simp; ring
 
 theorem newton_len (p : 0 < rk M) (s : Finset α) (w : Y ≲ R := by within) :
     len (cut g J s Y) R + #s / rk M * len (cut g J s Y ⊓ sub M) (J ⊔ R) ≤ rk M ^ #s * len Y R := by

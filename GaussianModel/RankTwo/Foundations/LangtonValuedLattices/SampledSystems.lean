@@ -104,9 +104,5 @@ theorem exists_flat_of_tendsto (t : ∀ Λ ≥ 0, Tendsto (X.hullAt w · Λ) atT
   obtain ⟨a, m, o, h⟩ := f.2 Λ l
   linarith [k a m, (y.2 s q a (f.1 a m)).2 m, Y.hullAt_mono w le_rfl o q (f.1 a m)]
 
-theorem Steady.exists_flat_of_tendsto (h : X.Steady w) (t : ∀ Λ ≥ 0, Tendsto (X.hullAt w · Λ) atTop (𝓝 (X.hull w Λ))) (e : 0 < ε) :
-    ∃ Y, X.Iso Y ∧ ∀ Λ ≥ 0, X.hull w Λ - ε ≤ (Y.map red).hull w Λ :=
-  (Samp.exists_flat_of_tendsto t e).imp fun _ k => ⟨k.1, fun Λ l => (h.iso k.1).le_hull_fibre (k.2 Λ l)⟩
-
 end Samp
 end RankTwoForms

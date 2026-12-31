@@ -170,8 +170,4 @@ theorem span_gate_smul : X.span p (g • N).1 (g • N').1 = X.span p N.1 N'.1 :
   simp only [h, ← e.sup, e.rk_eq]
 theorem share_gate_smul : X.share p (g • N).1 = X.share p N.1 := X.span_gate_smul m ..
 theorem beyond_gate_smul : X.beyond p (g • N).1 (g • N').1 = X.beyond p N.1 N'.1 := by rw [beyond, X.span_gate_smul m, X.share_gate_smul m, beyond]
-theorem share_const {N : L.Sub Unit} (w : P.IsSubspaceOfW N) : X.share p (N ⊔ B.K) = rk N :=
-  (X.share_eq ..).trans <| integral_eq_const <| (X.ae_at m).mono fun _ t => by
-    rw [← B.fibred.cellwise_const, t.rk_hat_cellwise (.const _) fun _ => w, meanOver_const X.mass_mem.1]
-
 end FiniteCoverTheory.Plane.Band.Crossing

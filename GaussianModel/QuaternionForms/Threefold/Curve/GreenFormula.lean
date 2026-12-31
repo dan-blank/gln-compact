@@ -102,40 +102,5 @@ theorem green (c : Y.IsCurve) (k : IsCompact K) (s : K ⊆ U) (a : SmoothOn H f 
   rw [← integrable_congr E, ← integrable_congr E', ← integral_congr_ae E, ← integral_congr_ae E']
   exact green_inside G c (i.mono fun _ m => m.1) fun _ m => (i.3 m).2.2
 
-theorem green' (c : Y.IsCurve) (k : IsCompact K) (o : IsRegion H Kᶜ) (s : K ⊆ U) (a : SmoothOn H f K) (b : SmoothOn H g K)
-    (z : ∀ᵐ x ∂G.μ, x ∉ K → f x = 0) : ∫ x, herm (G.d f x) (G.d g x) ∂G.μ = (-∫ x in K, g x * G.Δ f x ∂G.μ : ℝ) := by
-  obtain ⟨ψ, p, e⟩ := exists_bump k fun x m => isRegion_pair Y f g x ⟨s m, a x m, b x m⟩
-  have i := (Inside.of_bump p).mul (g := g) fun _ m => m.2.2
-  obtain ⟨-, j, h⟩ := green_inside (g := f) G c (i.mono fun _ m => m.1) fun _ m => (i.3 m).2.1
-  have one (x) (m : x ∈ K) : (ψ * g) x = g x := by simp [((e x m).filter_mono nhds_le_boxes).eq_of_nhds]
-  have E : ∀ᵐ x ∂G.μ, starL (herm (G.d f x) (G.d g x)) = herm (G.d (ψ * g) x) (G.d f x) := by
-    filter_upwards [z, d_eq_zero G c f, G.d_eq_of_eq c (ψ * g) g] with x z u d
-    by_cases m : x ∈ K
-    exacts [by simp [d (i.1 x) (b x m) (one x m)], by simp [u (z m)]]
-  suffices ∫ x in Kᶜ, (ψ * g) x * G.Δ f x ∂G.μ = 0 by
-    refine star_injective ((starL.integral_comp_comm (G.green c k s a b z).1).symm.trans ?_)
-    rw [integral_congr_ae E, h, ← integral_add_compl k.measurableSet j, this, add_zero, Quaternion.star_coe,
-      setIntegral_congr_fun k.measurableSet fun x m => congrArg (· * _) (one x m)]
-  obtain ⟨L, l, cover⟩ := exists_compacts G.μ k.measurableSet.compl
-  choose χ q e using fun n => exists_bump (isCompact_accumulate (fun n => (l n).1) n) fun x m => o x (iUnion₂_subset (fun n _ => (l n).2) m)
-  have Z (n x) (m : x ∈ K) : χ n x = 0 := image_eq_zero_of_notMem_tsupport fun h => (q n).tsupport_subset h m
-  rw [← integral_indicator k.measurableSet.compl]
-  refine tendsto_nhds_unique (tendsto_integral_of_dominated_convergence (F := fun n x => χ n x * ((ψ * g) x * G.Δ f x)) _
-    (fun n => (q n).isTest.measurable.aestronglyMeasurable.mul j.1) (j.norm.const_mul 1)
-    (fun n => .of_forall fun x => norm_mul_le_of_le ((abs_of_nonneg ((q n).mem x).1).trans_le ((q n).mem x).2) le_rfl)
-    (cover.mono fun x h => tendsto_nhds_of_eventually_eq ?_)) (tendsto_const_nhds.congr fun n => ?_)
-  · by_cases m : x ∈ K
-    · simp [m, Z]
-    obtain ⟨N, h⟩ := h m
-    filter_upwards [eventually_ge_atTop N] with n l
-    simp [m, ((e n x (mem_accumulate.2 ⟨N, l, h⟩)).filter_mono nhds_le_boxes).eq_of_nhds]
-  · have i := i.mul fun x _ => (q n).smooth x
-    have := (green_real (g := f) G c (i.mono fun _ m => m.1) fun _ m => (i.3 m).2.1).2
-    rw [integral_eq_zero_of_ae] at this
-    · simpa only [Pi.mul_apply, mul_comm _ (χ n _), mul_assoc] using (zero_eq_neg.1 this).symm
-    filter_upwards [z, d_eq_zero G c f, d_eq_zero G c (ψ * g * χ n)] with x z u v
-    by_cases m : x ∈ K
-    exacts [by simp [v, Z n x m], by simp [u (z m)]]
-
 end Cut.Gradient
 end QuaternionForms.Walls

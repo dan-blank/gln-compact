@@ -96,11 +96,6 @@ theorem exists_int (l : α.Linear π') (i : ∀ d ∈ Λ, π' d ∈ lev μ 0) : 
 theorem mul_eq_one [DecidableEq κ] {N : Matrix μ κ _} {M : Matrix κ μ _} (a : ∀ d, N *ᵥ π d = π' d) (b : ∀ d, M *ᵥ π' d = π d) : M * N = 1 :=
   h.ext fun d => show _ *ᵥ π d = _ *ᵥ π d by rw [← Matrix.mulVec_mulVec, a, b, Matrix.one_mulVec]
 
-theorem card_eq (h' : α.Framed Λ' π') : card κ = card μ := by
-  classical
-  obtain ⟨N, a⟩ := h.exists_mat h'.linear; obtain ⟨M, b⟩ := h'.exists_mat h.linear
-  exact Matrix.square_of_invertible M N (h.mul_eq_one a b) (h'.mul_eq_one b a)
-
 end Framed
 
 theorem exists_stable : ∃ Λ : Submodule ℤ V, Λ.IsLattice ℚ ∧ ∀ x, IsIntegral ℤ x → ∀ a ∈ Λ, α.act x a ∈ Λ := by

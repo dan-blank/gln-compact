@@ -110,8 +110,6 @@ theorem size_inv_mul_le : size (z⁻¹ * w) ≤ 2 * ‖emb w - emb z‖ := by
   rw [size_inv_mul, two_mul]
   exact add_le_add (norm_fst_le (emb w - emb z)) (le_trans (by simp [emb]) (norm_snd_le (emb w - emb z)))
 
-theorem size_le : size z ≤ 2 * ‖emb z‖ := by simpa using size_inv_mul_le 1 z
-
 theorem norm_emb_mul : ‖emb (z * w) - emb z - emb w‖ ≤ size z * size w := by
   refine max_le (by simpa [emb] using mul_nonneg (size_nonneg z) (size_nonneg w))
     (le_trans (le_of_eq ?_) (norm_mul_le_of_le (norm_le_size z) (norm_le_size w)))

@@ -59,35 +59,6 @@ theorem exists_net {C : Set (Roots ℂ_[ℓ])} (k : IsCompact (closure C)) (e : 
     Set.mem_iUnion.2 ⟨⟨f, by simpa using b⟩, Set.mem_biUnion i a⟩) (Antitone.directed_le fun _ _ l => by gcongr)
   exact ⟨f, f.2, fun y i => by simpa [dist_eq_norm] using! h (subset_closure i)⟩
 
-theorem exists_enlarge (A : Leaf.Annulus) {ε : ℝ} (p : 0 < ε) : ∃ (B : Leaf.Annulus) (μ : ℚ), (μ : ℝ) ∈ Set.Ioo 0 ε ∧ ∀ t, B.set t = A.set (t - μ) := by
-  classical
-  have d : (0 : ℝ) < A.depth := by exact_mod_cast A.pos
-  obtain ⟨C, c, h⟩ := exists_compact_graphs (r := max (pw (A.depth / 2)) ‖A.centre‖) (max_lt (by norm_cast; simpa using A.pos) A.centre.norm_lt_one)
-  obtain ⟨δ, q, off⟩ := A.off
-  have : ∀ᶠ t in 𝓝 0, ∀ y ∈ C ∩ closure {y | Roots.log y = 0}, y ∉ A.set t := by
-    refine (c.inter_right isClosed_closure).eventually_forall_of_forall_eventually fun y m => ?_
-    have w : Continuous pw := continuous_iff_continuousAt.2 fun _ => tendsto_const_nhds.nnrpow tendsto_id (.inl (by simpa [pw] using pw_ne_zero 1))
-    have : IsClosed {x : ℝ × _ | x.2 ∈ A.set x.1} := by
-      simp only [Leaf.Annulus.set, Set.mem_ofPred]; simp only [Set.ofPred_and, Set.ofPred_forall]
-      exact (isClosed_le (by fun_prop) (by fun_prop)).inter (isClosed_biInter fun _ _ => isClosed_le (by fun_prop) (by fun_prop))
-    refine this.isOpen_compl.mem_nhds fun i => ?_
-    have : ∀ᶠ x in 𝓝 y, δ ≤ ‖Roots.log x‖ := by
-      filter_upwards [(IsUltrametricDist.isOpen_closedBall A.centre (r := pw A.depth) (by simp)).mem_nhds (mem_closedBall_iff_norm.2 (by
-        simpa [← NNReal.coe_le_coe] using i.1)), A.holes.eventually_all.2 fun h m => (IsUltrametricDist.isClosed_ball h.1 (pw h.2)).isOpen_compl.mem_nhds
-          (x := y) (by simpa [← NNReal.coe_le_coe, dist_eq_norm] using i.2 h m)] with x u v
-      exact off x (mem_closedBall_iff_norm.1 u) fun h m => not_lt.1 fun l => v h m (mem_ball_iff_norm.2 l)
-    obtain ⟨x, z, l⟩ := ((mem_closure_iff_frequently.1 m.2).and_eventually this).exists
-    rw [z, norm_zero] at l; exact q.not_ge l
-  obtain ⟨η, e, k⟩ := Metric.eventually_nhds_iff.1 this
-  obtain ⟨μ, u, v⟩ := exists_rat_btwn (lt_min p (lt_min e (half_pos d)))
-  simp only [lt_min_iff] at v
-  have s (t : ℝ) (y) : (‖y - A.centre‖₊ ≤ pw ((A.depth - μ : ℚ) + t) ∧ ∀ h ∈ A.holes.image fun h => (h.1, h.2 + μ), pw (h.2 - t) ≤ ‖y - h.1‖₊) ↔
-      y ∈ A.set (t - μ) := by simp only [Leaf.Annulus.set, Set.mem_ofPred, Finset.forall_mem_image]; push_cast; ring_nf
-  refine ⟨⟨A.centre, A.depth - μ, A.holes.image fun h : Disc => (h.1, h.2 + μ), by rify; linarith, off_graphs fun y a b z => ?_⟩, μ, ⟨u, v.1⟩, fun t => Set.ext (s t)⟩
-  exact k (y := 0 - μ) (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith) y ⟨h y z (sub_add_cancel y A.centre ▸
-    (IsUltrametricDist.norm_add_le_max ..).trans (max_le_max_right _ (NNReal.coe_le_coe.2 (a.trans (negPower_anti (by push_cast; linarith)))))), subset_closure z⟩
-    ((s 0 y).1 (by simpa only [add_zero, sub_zero] using ⟨a, b⟩))
-
 structure Disc.Inside (d : Disc) (A : Leaf.Annulus) : Prop where
   depth : A.depth < d.2
   centre : ‖d.1 - A.centre‖₊ < pw A.depth

@@ -28,17 +28,4 @@ theorem IsGeneric.of_change (c : Change (Op F.sqConsts.lin) (Op F.Sq) K E) : IsG
   obtain ⟨b, big, le⟩ := c.shadow a {x} ε p
   exact ⟨_, (const_iff _).2 ⟨b, rfl⟩, by simpa using big, by rw [OpHom.ofFEmb_toFEmb, OpHom.comp_apply, ← map_mul, OpHom.rank_map]; exact le x (by simp)⟩
 
-variable (F) in
-theorem exists_closed : ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (_ : Products Ω) (k : SubField Ω) (σ : SitedFieldEmbedding F.Sq Ω), Exact k ∧ IsGeneric k σ ∧ IsClosure k k := by
-  have := (Exact.rich F.sqConsts).isRich_lin
-  obtain ⟨k, _, _, _, j, closed⟩ := Tuples.exists_closed_extension F.sqConsts.lin
-  obtain ⟨E, _, _, _, c, -⟩ := exists_change (F := Op F.Sq) (OpHom.ofFEmb j)
-  refine ⟨_, _, inferInstance, inferInstance, _, _, inferInstance, .of_change c, ?_⟩
-  suffices e : (emb (Op k) E).toLin.range = ((toOp E).comp (emb (Op k) E)).toSitedFieldEmbedding.range from
-    e ▸ Nullstellensatz.Imaginaries.isClosure_range Products.out.rich closed _
-  refine (OpHom.range_toLin_le _ fun a => (SitedFieldEmbedding.range_apply _).2 ⟨_, OpHom.toFEmb_graph _ a⟩).antisymm ((SitedFieldEmbedding.range_le _).2 fun _ _ X => ?_)
-  refine (SitedFieldEmbedding.range_apply _).2 ⟨(toOp (Op k)).toSitedFieldEmbedding X, ?_⟩
-  rw [← SitedFieldEmbedding.comp_apply, OpHom.toLin, ← OpHom.toFEmb_comp]
-  exact congrArg (OpHom.toSitedFieldEmbedding · X) (DFunLike.ext _ _ fun a => congrArg (fun a => toOp E (emb (Op k) E a)) (ofOp_toOp a))
-
 end FormsAsCovers.Summit.Closed

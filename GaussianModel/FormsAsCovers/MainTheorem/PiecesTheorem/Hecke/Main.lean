@@ -24,18 +24,6 @@ theorem isTest_zero {T : Sheaves P} {Q} (p : 0 ≤ a) : T.IsTest Q a 0 := ⟨fun
 
 variable [Divisors P] {d n N : ℕ} [NeZero d] {X : Summit.Model P d} {B : (convex P).Convex} {Φ Θ : Operator P}
 
-theorem isTest_euler (H) (Y : X.Over) : (theory H Y).IsTest ((theory H Y).LiesOn Z) 1 euler := (Y.all.cox H).isTest_chi (R := Y.Cᵐᵒᵖ) (Y.all.regular H) _
-
-theorem VanishesFarAlongLeg.dead {Ω V} (h : VanishesFarAlongLeg d Z U Φ) (node : IsNode Ω Z) (st : Stage X B V Z υ F L) (near : Nears X B V Z U υ F L) : Φ ∈ dead X B Z (υ :: L) := by
-  obtain ⟨⟨c, gives⟩, r, zero, one⟩ := And.intro h.1 ((tendsto_natCast_atTop_atTop.eventually h.2).and (eventually_ge_atTop 1)).exists
-  refine mem_vanishing_of_multiple (st.lines · · |>.2.2) ?_ ?_
-  · filter_upwards [c.exists_norm X node, polars_true X gives] with H norm g Y
-    have k := (norm 1 one_pos).choose_spec.2 (Y := Y) (h := Space.polar H) .polar (by simpa using (nefs H).zero_mem) ((sized_euler _).mono fun _ _ => trivial)
-      (g Y (isTest_euler H Y))
-    exact ⟨_, k.1, k.2, fun m => (k.le m).trans_eq (congrArg _ (Transport.size_polar _))⟩
-  filter_upwards [Class.always node st near ((gives.and zero).mono fun _ k _ _ t => ⟨_, k.1 t, k.2 t⟩) one, polars_true X gives] with H k g big b e r p
-  exact (k big e r p).mono fun _ k c p n _ lim ε q => (k c p n lim ε q).mono fun _ k _ a Y _ _ _ F f m l _ s b z => k a F f m l s b z _ (g Y (isTest_euler H Y))
-
 theorem Fills.const_mul [HasField n] {c : P → Chain n} {S} (h : Fills c S U) (p : 0 < a) : Fills c S (a * U ·) := by
   classical
   obtain ⟨M, h⟩ := h
@@ -52,13 +40,7 @@ def IsProduct (Z : P → ℝ) (Θ : Operator P) : Prop := ∃ (ι : Type) (_ : C
   ∀ᶠ H in polars P, (∃ a, ∀ Y : X.Over, (theory H Y).IsTest ((theory H Y).LiesOn Z) a (Θ _ euler)) ∧
     ∀ ε > 0, ∃ i, ∀ Y : X.Over, (theory H Y).IsTest ((theory H Y).LiesOn Z) ε (Θ _ euler - Ψ i _ euler)
 
-theorem isProduct_id (z : Z ∈ (convex P).Div) : IsProduct X Z fun _ => id := ⟨Unit, inferInstance, _, fun _ => ⟨isClass_id z, isLocal_id⟩,
-  .of_forall fun H => ⟨⟨1, isTest_euler H⟩, fun _ p => ⟨(), fun _ => by rw [sub_self]; exact isTest_zero p.le⟩⟩⟩
-
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] [IsGauss (Fld n)] {pr : P → Pair n} {G : Good n N} {f : Lattices n N → ℝ} {σ : ℝ}
-
-variable (G) in
-abbrev equation : Exponent (Graph.base n) := Graph.anomalyExponent (n := Graph.base n) G.b
 
 variable (h : IsFamily pr) (rank : 2 ≤ frank n)
 include h rank
@@ -108,48 +90,5 @@ theorem IsProduct.test (k : IsProduct X 𝐒 Θ) (w : IsShort f σ) : IsProduct 
   obtain ⟨m, k⟩ := ((k a).2 ε p).exists
   obtain ⟨i, near⟩ := near (1 / (m + 1)) (by positivity)
   exact ⟨(m, i), fun Y => k Y (t Y) (near Y)⟩
-
-set_option maxHeartbeats 1000000 in
-variable (G) in
-theorem exists_hecke_combination_vanishing (unit : υ ∈ units P) (o : ℕ) {A : Set ℝ} (count : A.Countable) :
-    ∃ B₀, Exact.IsBase o (fun p => (pr p).det) υ B₀ ∧ ∃ S : Set (Exponent (Graph.base n)), S.Countable ∧ ∀ {d} [NeZero d] {X : Summit.Model P d} {B L},
-      Ready X B (fun p => (pr p).det) υ (fun p => (pr p).det.z) L S (equation G).exponentFieldMirror → B₀ ∈ Deg B →
-      ∀ σ ∈ A, ∀ ⦃f Θ⦄, IsShort f σ → IsProduct X 𝐒 Θ → (fun T χ => combination pr G f T (Θ T χ)) ∈ dead X B 𝐒 (υ :: L) := by
-  have s := isSpecial h rank G.not_mem
-  have := count.to_subtype
-  refine (exists_stage (Z := 𝐒) (Φ := Graph.IsFinite) (F := fun x : A × Option ℕ => guide G (x.2.map fun j : ℕ => x.1 + j * Real.log G.v.asIdeal.absNorm)) h.dets unit o
-    (equation G) (equation G).exponentFieldMirror (fun k => ?_) fun p => ?_).imp fun B₀ => .imp_right <| .imp fun S => .imp_right ?_
-  · rintro ⟨σ, _ | j⟩
-    · simpa only [Graph.val_anomalyExponent, Option.map_none, guide] using fills_unit k _ (Graph.anomalyExponent G.b)
-    · exact (fills_band_of_contDiff k Tests.Hecke.contDiff_link (Tests.Hecke.hasCompactSupport_link G.le_step) fun _ => Tests.Hecke.link_nonneg G.le_step).const_mul (by positivity)
-  · rw [Graph.val_anomalyExponent, Graph.val_fmirror_anomalyExponent]
-    exact congr(min $((Period.Local.zeros_fieldAnomaly G (pr p).det_fixed).1) $((Period.Local.zeros_fieldAnomaly G (pr p).det_fixed.isFixed_fieldMirror).1))
-  rintro stage d _ X B L ready mB σ mσ f Θ w ⟨ι, _, Ψ, good, near⟩
-  obtain ⟨V, st, nears⟩ := stage ready mB <| funext fun p => (s.1.nonneg p).eq_or_lt.elim (fun e => (congrArg _ e.symm).trans (min_eq_right (Chain.z_nonneg _)))
-    fun q => (congrArg (min · _) ((Graph.z_eq_of_fieldAnomaly (pr p).first).trans (s.1.mem p q))).trans (min_eq_left q.le)
-  refine mem_vanishing_of_approx (Ψ := fun (x : ℕ × ι) T χ => combination pr G (trim f (1 / (x.1 + 1))) T (Ψ x.2 T χ)) (st.lines · · |>.2.2) (fun x => ?_) ?_
-  · refine (Submodule.span_le (p := (dead X B 𝐒 (υ :: L)).comap (after (Ψ x.2)))).2 ?_ (combination_mem (d := d) (ε := 1 / (x.1 + 1)) G h rank w (by positivity))
-    rintro Φ ⟨j, k⟩
-    have key := (k.comp (good x.2).1 (good x.2).2).dead s.1 st ∘ nears (⟨σ, mσ⟩, j) _
-    rw [SetLike.mem_coe, Submodule.mem_comap]
-    refine key fun p q => ?_
-    have pl := places h rank
-    have e := congrFun (on_legs h rank G).2.2 ⟨p, s.1.mem p q⟩
-    suffices ∀ x, up (guideOn pr G x) p = guide G x (pr p).det ∧ 𝐒 p ≤ guide G x (pr p).det from
-      let ⟨_, k⟩ := (G.progression pl (q.trans_eq e)).support
-      ⟨Graph.isFinite_of_graph (pr p).det_fixed ((k _).2 ⟨0, rfl⟩), (this _).1, (this _).2.trans (this _).1.ge⟩
-    rintro (_ | x)
-    · exact ⟨congrFun (on_up (guide_none (pr := pr) G ▸ Space.mem_div (G.flat pl).1.1)) ⟨p, s.1.mem p q⟩, e.trans_le (inf_le_left.trans ((pr p).first _).ge)⟩
-    refine ⟨congrFun (on_up ((space _).Div.smul_mem _ (G.linked_div pl h.dets x))) ⟨p, s.1.mem p q⟩,
-      e.trans_le (le_trans ?_ (mul_le_mul_of_nonneg_left (G.le_linked pl x ⟨p, s.1.mem p q⟩) (by positivity)))⟩
-    rw [mul_min_of_nonneg _ _ (by positivity), ← mul_assoc]
-    exact min_le_min (le_mul_of_one_le_left ((G.nonneg pl).1 _) (by simp [add_mul, Real.exp_nonneg])) (le_mul_of_one_le_left ((G.nonneg pl).2 _) (by simp [Real.exp_nonneg]))
-  filter_upwards [near, eventually_all.2 fun j : Fin (frank n + 1) => near_test X G h rank w j] with H ⟨⟨a, t⟩, near⟩ k ε p
-  obtain ⟨η, p, le⟩ := exists_pos_mul_lt p (∑ j : Fin (frank n + 1), |G.coeff j|)
-  obtain ⟨m, k⟩ := (eventually_all.2 fun j => (k j a).2 η p).exists
-  obtain ⟨i, near⟩ := near (1 / (m + 1)) (by positivity)
-  refine ⟨(m, i), fun Y => .of_le ?_ le.le⟩
-  simp only [combination, Finset.sum_apply, Pi.smul_apply, ← Finset.sum_sub_distrib, ← smul_sub, Finset.sum_mul]
-  exact Finset.sum_hom_rel (r := fun a t => (theory H Y).IsTest ((theory H Y).LiesOn 𝐒) a t) (isTest_zero le_rfl) fun j _ _ => ((k j Y (t Y) (near Y)).smul _).add
 
 end FormsAsCovers.Summit.Hecke

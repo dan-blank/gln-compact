@@ -114,36 +114,6 @@ theorem Level.div {δ M r c : ℝ} {f : V n → ℝ} (h : Level B Q δ M (c * r)
 variable (α₀ : Profile (FarGroup n)) {ε : ℝ} (pε : 0 < ε) (cU : IsCompact U)
 include pε cU
 
-theorem uniform_schwarz : ∃ C, ∀ B, IsCompact B → ∃ K, IsCompact K ∧ ∀ α, IsThin α₀ U α →
-    ∀ (E : Type) [VField E] W (J : Jets E α W) c, IsChainOf J.line c → ∀ η > 0, ∀ u, Collides c K (C * η) u →
-      TranslateVolumeLe B (C * W) {a | ¬Inside η (ε * J.unit) (J.K (a + u)) (J.K a)} := by
-  obtain ⟨δ, q, le, half⟩ : ∃ δ > 0, δ ≤ ε / 6 ∧ δ ≤ 1 / 4 := ⟨_, by positivity, min_le_left .., min_le_right ..⟩
-  obtain ⟨C, pC, shapes⟩ := exists_small_shapes α₀ q half
-  refine ⟨max (32 * C ^ 2 / δ) (2 * C * (32 * C / δ + 1)), fun B b => ?_⟩
-  obtain ⟨K, cK, sub, gauge, room⟩ := exists_room (b.add (isCompact_sub cU cU))
-  refine ⟨K, cK, fun α thin E _ W J c ⟨L, _, _, j, F, _, _, e, z, fr, he, green⟩ η pη u ⟨s, f, stab, sparse, long⟩ => ?_⟩
-  have p := J.pos
-  obtain ⟨S, small⟩ := shapes U α thin p
-  replace sub : B + S.Q - (B + S.Q) ⊆ K := by grw [small]; exact sub
-  have : Fact (0 < η) := ⟨pη⟩
-  obtain ⟨d⟩ := exists_disc (X := F.Space) (τ := max (32 * C ^ 2 / δ) (2 * C * (32 * C / δ + 1)) * η) cK gauge room (by unfold Curves.Sparse at sparse; rwa [green] at sparse) (by positivity)
-  obtain ⟨E', _, y, ey⟩ := d.e.exists_point
-  have t := fr _ J.mem
-  have few := schwarz (η := η) t p S (by rw [e.width_eq J.mem, J.width]; exact J.wide) q (by linarith) d ey sub pC (by grw [← le_max_left]; apply le_of_eq; field)
-  simp only [e.width_eq J.mem, e.unit_eq J.mem, J.width, origin_K z J.mem t he] at few
-  have pW := J.width_pos
-  refine (few.union (few.shift u) (by positivity) (by positivity)).mono le_rfl (by grw [← le_max_right]; linarith) fun a bad => not_and_or.1 fun ⟨one, two⟩ => bad fun Λ l => ?_
-  have int : 0 ≤ v (j Λ) := by simpa using l.int
-  have same : (plus y (a + u)).space = (plus y a).space := by
-    rw [plus_space, plus_space, ey]
-    exact (congrArg (· + d.e) ((Ball.tor (X := F.Space)).map_add a u)).trans ((add_assoc ..).trans (congrArg _ (d.period (green ▸ long) (green ▸ stab))))
-  replace same := congrArg (·.lenQuot η ((e.frame J.frame).K (α.about F.var.pt)) (.mk _ int) / η) same
-  simp only [VPoint.lenQuot_space, plus_pt t] at same
-  have a₁ := same.ge.trans (two (y.hom (j Λ)) ⟨by simpa using l.int, by simpa using! (linEmb y.hom.toOpHom).mono ((linEmb j.toOpHom).mono l.le)⟩)
-  have a₂ := (one.symm (by rw [← origin_K z J.mem t he]; simp [VPoint.rk_K])).le (Λ := y.hom (j Λ)) (by simpa using l.int)
-  rw [length_map, length_map] at a₂
-  exact (a₂.trans (add_le_add a₁ le_rfl)).trans (by rw [← Jets.unit]; nlinarith [J.unit_pos])
-
 set_option maxHeartbeats 600000 in
 theorem uniform_liouville (cQ : IsCompact Q) (vol : 0 < volume.real Q) : ∃ C > 0, ∀ W B, IsCompact B → ∀ᶠ p in deep n, ∀ α, IsThin α₀ U α →
     ∀ (E : Type) [VField E] (J : Jets E α W), IsChainOf J.line p.1 → Even J p.2 ε (C * W) B Q ∧

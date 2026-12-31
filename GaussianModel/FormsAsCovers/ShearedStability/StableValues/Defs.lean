@@ -90,20 +90,8 @@ theorem mass_shift (h : S.P X) (n : ℤ) : S.mass (X⟦n⟧) = S.mass X := by
 
 theorem norm_Z_le (X : V) : ‖S.Z X‖ ≤ S.mass X := by unfold Z mass; split <;> simp [S.σ.norm_Z_le]
 
-theorem mass_le₁ (t : IsExt X Y W) (y : S.P Y) (w : S.P W) : S.mass X ≤ S.mass Y + S.mass W := by
-  rw [S.mass_eq y, S.mass_eq w, S.mass_eq (mem₁ _ t y w)]; exact S.σ.isNorm.le₁ (S.isExt t ..)
-
 theorem mass_le₂ (t : IsExt X Y W) (x : S.P X) (w : S.P W) : S.mass Y ≤ S.mass X + S.mass W := by
   rw [S.mass_eq x, S.mass_eq w, S.mass_eq (mem₂ _ t x w)]; exact S.σ.isNorm.le_add (S.isExt t ..)
-
-theorem mass_le₃ (t : IsExt X Y W) (x : S.P X) (y : S.P Y) : S.mass W ≤ S.mass X + S.mass Y := by
-  rw [S.mass_eq x, S.mass_eq y, S.mass_eq (mem₃ _ t x y)]; exact S.σ.isNorm.le₃ (S.isExt t ..)
-
-theorem mass_retract (r : Retract X Y) (y : S.P Y) : S.mass X ≤ S.mass Y := by
-  by_cases x : S.P X
-  · rw [S.mass_eq x, S.mass_eq y]
-    exact S.σ.mass_retract ⟨ObjectProperty.homMk r.i, ObjectProperty.homMk r.r, ObjectProperty.hom_ext _ r.retract⟩
-  · simp [S.mass_of_not x]
 
 end Cond
 

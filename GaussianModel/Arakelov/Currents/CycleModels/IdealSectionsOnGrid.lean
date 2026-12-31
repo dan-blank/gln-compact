@@ -45,9 +45,6 @@ variable {Q}
 theorem Holds.mem {f} (h : Q.Holds J a f) (x) : .ofMatrix Q.legs (Q.table f x) ∈ Legs.sized Moderate Q.sample.legs :=
   Legs.ofMatrix_mem _ fun _ e => h.imp fun _ h => (h.and e).mono fun _ ⟨h, _, k, e⟩ => e ▸ (h k).2.2 _
 
-theorem Sees.comap (h : Q.Sees) {π : X' → X} (s : Surjective π) : (Q.comap π).Sees := fun a =>
-  let ⟨κ, f, x, h⟩ := h a; ⟨κ, f, surjInv s ∘ x, by simpa only [Nodes, comp_apply, surjInv_eq] using h⟩
-
 theorem Nodes.exists_forms {κ : Type} [Fintype κ] {x : κ → X} (h : Q.Nodes a x) (J : τ → Ideal A) : ∃ g : κ → ∀ i, Q.Idx i → A,
     ∀ ε > 0, ∀ᶠ i in τ.𝒰, (∀ k j, g k i j ∈ J i ∧ g k i j ∈ Y.deg (τ.N i • a) ∧ ∀ v, ‖Y.ev v (g k i j)‖ ≤ Real.exp (ε * τ.N i)) ∧
       ∀ f ∈ J i, f ∈ Y.deg (τ.N i • a) → ∑ k, ∑ j, Y.ev (Q.pt (x k) i j) f • g k i j = f := by

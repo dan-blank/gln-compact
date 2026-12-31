@@ -104,12 +104,6 @@ abbrev pull (P : Presentation R Λ k) : Presentation R Λ k :=
 
 abbrev model (π : ℚ → ℚ → R → consts R) (a b : ℚ) (s : R) : consts R := σ.onConsts.symm (π (a / σ.c) (b / σ.c) (σ.hom s))
 
-theorem turn_sheaf (P : Presentation R Λ k) (π) : σ.turn (P.sheaf π) = (σ.pull P).sheaf (σ.model π) := by
-  refine congrArg₂ (SubquotientModule₂.mk P.W · ⊤ ·) (by funext a b s; simp [map_ev]) (funext fun t => iSup_congr fun r => ?_)
-  rw [← σ.onConsts.surjective.iSup_comp]
-  refine iSup_congr fun c => iSup_congr_Prop (OpHom.lies_iff σ.hom) fun _ => ?_
-  simp [map_oddEmbedding, σ.right, sub_div, σ.pos.ne']
-
 end Symmetry
 
 namespace Presentation
@@ -121,17 +115,6 @@ abbrev cut : Presentation R Λ (k + 1) :=
     q := Fin.cons (fun _ => θ) fun r => Fin.cons 0 (P.q r)
     mem := Fin.cases (fun _ => mem) fun r => Fin.cases (zero_mem _) (P.mem r)
     rel := Fin.cons ⊤ fun r => (P.rel r).map (.pi (Fin.cons 0 .proj)) }
-
-theorem cut_sheaf (scalar : ev θ = od θ) (π) : (P.sheaf π).cut {(a, θ)} = (P.cut mem).sheaf π := by
-  refine congrArg (SubquotientModule₂.mk P.W _ ⊤) (funext fun t => ?_)
-  rw [Pi.sup_apply, SubquotientModule₂.ideal_singleton, sup_comm]
-  refine .symm (((finSuccEquiv k).symm.iSup_comp.symm.trans (iSup_option _)).trans (congrArg₂ _ (le_antisymm ?_ ?_) (iSup_congr fun r => iSup_congr fun c => iSup_congr fun _ => ?_)))
-  · refine iSup₂_le fun c _ => map_le_iff_le_comap.2 fun w _ => ?_
-    rw [mem_comap, LinearMap.sum_apply]; exact sum_mem fun i _ => ⟨P.const c (w i), trivial, by simp [scalar]⟩
-  · rintro _ ⟨w, -, rfl⟩
-    refine mem_iSup_of_mem 1 (mem_iSup_of_mem ⟨∅, by simp⟩ ⟨Fin.cons w 0, trivial, by simp [Fin.sum_univ_succ, scalar]⟩)
-  simp only [finSuccEquiv_symm_some, Fin.cons_succ, ← map_comp]
-  exact congrArg (map · _) (LinearMap.ext fun w => by simp [Fin.sum_univ_succ])
 
 variable {P} {A : Set R} {Θ Θ' : ℝ → R} {ε ε' : ℝ}
 

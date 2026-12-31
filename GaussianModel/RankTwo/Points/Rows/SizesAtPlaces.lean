@@ -41,11 +41,6 @@ theorem size_emb (x : Fld) : (W.size (datum.emb x)).1 z = Real.log ‖p.toPadic 
 theorem size_emb_nonpos (h : ‖p.toPadic x‖ ≤ 1) : (W.size (datum.emb x)).1 z ≤ 0 := (size_emb n x).trans_le <|
   mul_nonpos_of_nonpos_of_nonneg (div_nonpos_of_nonpos_of_nonneg (Real.log_nonpos (norm_nonneg _) h) (log_prime_pos p).le) (power_one_nonneg (W := W) z)
 
-theorem size_gen : (W.size (intEmb p.gen)).1 z = -(power W p 1).1 z := (size_emb n p.gen).trans (by simp [neg_div_self (log_prime_pos p).ne'])
-
-theorem size_gen_inv : (W.size (intEmb p.gen)⁻¹).1 z = (power W p 1).1 z := by
-  simpa [div_self (log_prime_pos p).ne'] using! size_emb n (p.gen : Fld)⁻¹
-
 theorem size_prime : (W.size (p : ℕ)).1 z = -(power W p 1).1 z := by simpa [neg_div_self (log_prime_pos p).ne'] using size_emb n (p : ℕ)
 
 theorem size_prime_inv : (W.size ((p : ℕ) : Qbar)⁻¹).1 z = (power W p 1).1 z := by
@@ -68,8 +63,6 @@ theorem powers_gen_div : Powers (IntegralAtPrime W p) (intEmb p.gen / (p : ℕ))
 
 theorem powers_div_gen : Powers (IntegralAtPrime W p) ((p : ℕ) / intEmb p.gen) := by
   simpa using! powers_emb (W := W) (p := p) (x := (p : ℕ) / p.gen) (by simp [p.2.ne_zero])
-
-theorem powers_mu_inv : Powers (IntegralAtPrime W p) (intEmb auxMu)⁻¹ := powers_intEmb_inv p.mu_notMem
 
 theorem intEmb_ne_zero (h : u ∉ p.asIdeal) : intEmb u ≠ 0 := fun e => h (by simp_all [intEmb])
 

@@ -13,13 +13,6 @@ open scoped Matrix
 
 local notation "I" => ℕ × ℕ × ℕ
 
-theorem leak_rank_kernel_comp_le_add {C : Type*} [Category C] [Abelian C] [SemiLength C] {U V W : C} (f : U ⟶ V) (g : U ⟶ W) {τ : U ⟶ U} (l : len U ≤ rank τ) :
-    rank (kernel.ι f ≫ g) ≤ rank (kernel.ι f ≫ τ ≫ g) + rank (kernel.ι f ≫ τ ≫ f) := by
-  let j := kernel.lift f (kernel.ι (kernel.ι f ≫ τ ≫ f) ≫ kernel.ι f ≫ τ) (by simp)
-  have a := rank_frobenius j (𝟙 _) (kernel.ι f ≫ g); have b := rank_frobenius (kernel.ι (kernel.ι f ≫ τ ≫ f) ≫ kernel.ι f) (𝟙 _) τ; have c := rank_comp_le_left j (kernel.ι f)
-  simp only [j, Category.comp_id, Category.id_comp, kernel.lift_ι_assoc, kernel.lift_ι, Category.assoc, rank_id] at a b c
-  linarith [rank_of_mono (kernel.ι (kernel.ι f ≫ τ ≫ f) ≫ kernel.ι f), len_kernel (kernel.ι f ≫ τ ≫ f), rank_comp_le_right (kernel.ι (kernel.ι f ≫ τ ≫ f)) (kernel.ι f ≫ τ ≫ g)]
-
 theorem fill_le {C : Type*} [Category C] [Abelian C] [SemiLength C] {T U V W Z : C} {τ : T ⟶ T} {s : T ⟶ U} {g : U ⟶ W} {σ : W ⟶ Z} {f : T ⟶ V} {e p x} (fix : f ≫ e = f)
     (l : RamanujanBound.rank (((τ ≫ s) ≫ g) ≫ σ - f ≫ p) ≤ x) : rank (e ≫ p) ≤ rank (s ≫ g) + (rank e - rank f) + x := by
   have := rank_frobenius f e p
@@ -132,22 +125,6 @@ theorem terms_mem {D Q} {s : Y.Ring} (q : X.Near D Q) (m : ∀ n, s n ∈ (Y.var
 
 theorem right_mem {D s τ} (m : s ∈ Y.all.sec D) (z : τ ∈ Y.all.sec 0) : s * τ ∈ Y.all.sec D := add_zero D ▸ Y.all.mul m z
 
-def kernelCommutationDefectLeak {R : Type} [Ring R] [BigLength R] {Γ : GrMod (Y.all.deg H) (Spaces R)} {U V} (f : Γ.obj a ⟶ U) (g : Γ.obj b ⟶ V) (s : Y.Ring) : ℝ :=
-  rank (kernel.ι f ≫ Γ.act a b (Y.all.of (b - a) s) ≫ g)
-
-theorem leak_commutationDefect_le_mul_add {R : Type} [Ring R] [BigLength R] {Γ : GrMod (Y.all.deg H) (Spaces R)} {U V s τ} (f : Γ.obj a ⟶ U) (g : Γ.obj b ⟶ V) (m : s ∈ Y.all.sec ↑(b - a))
-    (z : τ ∈ Y.all.sec ↑(a - a)) (l : rank (Γ.act a a (Y.all.of (a - a) τ)) = len (Γ.obj a)) : kernelCommutationDefectLeak f g s ≤ kernelCommutationDefectLeak f g (s * τ) + kernelCommutationDefectLeak f f τ := by
-  simpa only [kernelCommutationDefectLeak, ← Tests.Filtration.act_of Γ z m, Category.assoc] using leak_rank_kernel_comp_le_add f _ l.ge
-
-theorem leak_commutationDefect_zero {R : Type} [Ring R] [BigLength R] {Γ : GrMod (Y.all.deg H) (Spaces R)} {U V} (f : Γ.obj a ⟶ U) (g : Γ.obj b ⟶ V) : kernelCommutationDefectLeak f g 0 = 0 := by
-  simp [kernelCommutationDefectLeak, show Y.all.of (b - a) 0 = 0 by simpa using Tests.Filtration.of_add (F := Y.all) (g := b - a) (zero_mem _) (zero_mem _)]
-
-theorem leak_exists_sec_rank_eq_commutationDefect {M : Y.Mod H} (k : Rate.Fast.HasRows M) {U V} (f : ((toSpaces.obj ⟨M, k⟩).twist u).obj a ⟶ U) (g : ((toSpaces.obj ⟨M, k⟩).twist u).obj b ⟶ V) (x) :
-    ∃ s ∈ Y.all.sec ↑(b - a), rank (kernel.ι f ≫ GrMod.act _ a b x ≫ g) = kernelCommutationDefectLeak f g s := by
-  obtain ⟨s, m, e⟩ := exists_part (a + u) (b + u) x
-  rw [add_sub_add_right_eq_sub] at m e
-  exact ⟨s, m, congrArg (fun x => rank (kernel.ι f ≫ spMap (k _) (k _) (ModuleCat.Hom.hom x) ≫ g)) (e M)⟩
-
 theorem rank_unit {s} (m : s ∈ 𝕋.base.flat.all.sec ↑(b - a)) (i : IsUnit (𝕋.base.flat.fn s)) :
     rank ((free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) s)) = len ((free 𝕋 u pos).obj a) := by
   rw [act_eq, rank_spMap, Rk.range_left]
@@ -235,15 +212,6 @@ theorem onto (zero : 0 ∈ 𝒞) : len (S.obj (0 + o)) ≤ rank (F.hom 0) + 8 * 
 
 include ma mb
 
-theorem kill (l : a.1 ≤ b.1) :
-    rank ((free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) 1) ≫ F.hom b) ≤ rank (S.act (a + o) (b + o + u) (Y.all.of (b - a + u) 1)) + 6 * η := by
-  have m : 1 ∈ Y.all.sec ↑(b - a + u) := Y.all.one (add_nonneg (sub_nonneg.2 l) big.nonneg)
-  have c := F.comm k big ρ0 η0 first rest ma mb (𝕋.base.flat.all.one (sub_nonneg.2 l)) ratio_one (.of_forall fun _ => ⟨Y.all.one big.nonneg, List.forall_mem_singleton.2 m⟩)
-  refine (cancel k rest mb (good_one big ρ0) (by rw [Category.assoc, F.hom_proj mb])).trans ?_
-  grw [← sub_add_cancel (_ ≫ mx _) (F.hom a ≫ mx _), RamanujanBound.rank_add_le, c, rank_comp_le_right, rank_const]
-  rw [← gap_eq (o := o)] at m ⊢
-  rw [← k.rk m]; simp only [combine, List.map_singleton, List.sum_singleton, map_one, MulOpposite.op_one, one_smul]; linarith
-
 theorem blocks {x : α → β → _} {y : α → β → _} {r : ℝ} (m : ∀ i j, x i j ∈ 𝕋.base.flat.all.sec ↑(b - a) ∧ IsScalar (x i j) (y i j))
     (l : ∀ᶠ n in late, (∀ i j, (y i j n).1 ∈ Y.all.sec ↑(b - a + u)) ∧ r ≤ blockMatrixRank fun i j => S.act (a + o) (b + o + u) (Y.all.of (b - a + u) (y i j n))) :
     r ≤ blockMatrixRank (fun i j => (free 𝕋 u pos).act a b (𝕋.base.flat.all.of (b - a) (x i j)) ≫ F.hom b) +
@@ -272,37 +240,6 @@ theorem unit {r} (convex : IsConvex (b - a).1) (fills : FillsOdd R (a + o) (b + 
   rw [mul_assoc, ← Tests.Filtration.act_of _ (by rw [sub_self]; exact right_mem (terms_mem near t) z) m] at le
   have fro := fill_le (F.hom_proj ma) le
   rw [rank_const, k.rk_one] at fro; linarith
-
-theorem slow {D Q x} (near : X.Near D Q) (l : D ≤ (b - a).1) (m : s ∈ 𝕋.base.flat.all.sec D) (slow : 𝕋.IsSlow Q x) (e : 𝕋.base.flat.fn s = mk₃ x) :
-    kernelCommutationDefectLeak (F.hom a) (F.hom b) s ≤ 6 * η := by
-  obtain ⟨c, ratio, sec⟩ := exists_ratio large wide near l slow e
-  refine (cancel k rest mb (τ := c.τ) ((sec.mono fun _ => And.left).and ((tendsto_mk₃ _).eventually_const_le (by
-    rw [← seq_apply, isUnit_iff_rank.1 c.unit]; linarith))) (by rw [Category.assoc, Category.assoc, F.hom_proj mb])).trans ?_
-  have := (rank_comp_le_right (kernel.ι (F.hom a)) _).trans (F.comm k big ρ0 η0 first rest ma mb (sec_le _ l m) ratio sec)
-  rw [Preadditive.comp_sub, kernel.condition_assoc, zero_comp, sub_zero, ← Category.assoc] at this; exact (add_le_add this le_rfl).trans_eq (by ring)
-
-theorem stable (s) : rank (kernel.ι (F.hom a) ≫ (free 𝕋 u pos).act a b s ≫ F.hom b) ≤ 24 * η := by
-  have ratio {b : Deg H} {s τ} (m : s ∈ 𝕋.base.flat.all.sec ↑(b - a)) (z : τ ∈ 𝕋.base.flat.all.sec 0) (i : IsUnit (𝕋.base.flat.fn τ)) :=
-    have z : τ ∈ 𝕋.base.flat.all.sec ↑(a - a) := by rwa [sub_self]
-    leak_commutationDefect_le_mul_add (F.hom a) (F.hom b) m z (rank_unit z i)
-  have mid {b D Q s} (mb : b ∈ 𝒞) (q : X.Near D Q) (l : D ≤ (b - a).1) (m : ∀ n, s n ∈ (𝕋.base.flat.variety n).𝒜 (Q n)) : kernelCommutationDefectLeak (F.hom a) (F.hom b) s ≤ 6 * η + 6 * η := by
-    obtain ⟨τ, _, _, z, i, x, y, e, e'⟩ := 𝕋.exists_slow m
-    exact (ratio (sec_le _ l (terms_mem q m)) z (i.map _)).trans (add_le_add (F.slow k big ρ0 η0 first rest ma mb large wide q l (right_mem (terms_mem q m) z) x e)
-      (F.slow k big ρ0 η0 first rest ma ma large wide .zero (by simp) z y e'))
-  obtain ⟨s, m, e⟩ := leak_exists_sec_rank_eq_commutationDefect _ (F.hom a) (F.hom b) s
-  obtain rfl | ⟨D, Q, q, l, i⟩ := id m
-  · exact (e.trans (leak_commutationDefect_zero ..)).trans_le (by positivity)
-  obtain ⟨N, τ, near, t, st, i⟩ := exists_narrow_terms (Y := 𝕋.base.flat) q ((Tests.Tower.mem_sec q).2 i)
-  exact e.trans_le ((ratio m (terms_mem near t) i).trans ((add_le_add (mid mb (Model.Near.add q near) (by rwa [add_zero]) st) (mid ma near (by simp) t)).trans_eq (by ring)))
-
-omit ma mb in
-theorem isCover (zero : 0 ∈ 𝒞) : IsCover S (free 𝕋 u pos) u o 𝒞 η (FillsOdd R) F.hom where
-  le m := by rw [← k.rk_one, ← rank_const, ← F.hom_proj m]; exact rank_comp_le_right ..
-  onto := F.onto k big ρ0 η0 first rest zero
-  stable a b := F.stable k big ρ0 η0 first rest a b large wide
-  kill := F.kill k big ρ0 η0 first rest
-  blocks a b := F.blocks k big ρ0 η0 first rest a b
-  unit a b := F.unit k big ρ0 η0 first rest a b large wide
 
 end Maps
 

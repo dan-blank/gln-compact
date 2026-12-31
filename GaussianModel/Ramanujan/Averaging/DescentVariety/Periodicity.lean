@@ -129,11 +129,6 @@ theorem Lies.period_add (h : R.Lies G M) (g b) : h.period ((R.toBase n).deg g + 
   change h.period (R.π.deg g + b, (0 + l : ℤ)) = _
   rw [period_mk, period_mk, zero_add, map_add, map_add, retract_deg, add_sub_add_left_eq_sub]
 
-theorem Lies.period_deg (h : R.Lies G M) (g m) : h.period ((R.toBase n).deg g) m = m := by
-  change h.period (R.π.deg g, (0 : ℤ)) m = _
-  rw [period_mk, retract_deg, sub_self, (R.exists_lines G).choose_spec.1]
-  rfl
-
 theorem Lies.period_mem {M : (R.stage n).Mod} (h : R.Lies G M) {b c c'} (e : c' + b = c + (R.toBase n).deg (R.δ G b)) {m : M} :
     h.period b m ∈ M.deg c' ↔ m ∈ M.deg c := by
   obtain ⟨ι, s, t, a, d, eq⟩ := R.period_spec G b
@@ -190,18 +185,6 @@ def Lies.resTwist (b) : R.res (M.twist b) ≅ (R.res M).twist (R.δ G b) :=
     GrMod.homMk (E := R.res (M.twist b)) (F := (R.res M).twist (R.δ G b)) (fun g => (h.periodIso (e g)).hom) fun a c x hx => by
       rw [GrMod.restrict_act _ _ _ _ hx]
       exact (h.act_periodIso (e a) (e c) hx (by rw [map_sub]; abel)).trans (congrArg _ (GrMod.restrict_act _ _ (fun _ _ => (R.toBase n).map_mem) M (by simpa using hx)).symm)
-
-theorem Lies.periodIso_deg : h.periodIso (R.δ_deg G g) = .refl _ := Iso.ext <| of_ext M fun m => by
-  rw [of_periodIso, period_deg, Iso.refl_hom, CategoryTheory.Functor.map_id]; rfl
-
-theorem Lies.map_periodIso (e : R.δ G b = g) : F.map (h.periodIso e).hom = ((h.map F).periodIso e).hom := by
-  obtain ⟨ι, s, t, a, d, eq⟩ := R.period_spec G b
-  refine of_ext (M.map F) fun m => (h.map F).saturated.cancel a fun i => ?_
-  have d : (t i).deg + b = (s i).deg + (R.toBase n).deg g := by rw [d, e]; abel
-  have : (h.periodIso e).hom ≫ M.act _ ((s i).deg + (R.toBase n).deg g) (s i).val = M.act _ _ (t i).val := of_ext M fun m => by
-    rw [Functor.map_comp, ModuleCat.comp_apply, ← M.smul_of _ (s i).mem rfl, of_periodIso, eq, M.smul_of _ (t i).mem d]
-  rw [of_periodIso, eq, GrMod.smul_of _ _ (s i).mem rfl, GrMod.smul_of _ _ (t i).mem d, GrMod.map_act, GrMod.map_act, ← this]
-  simp only [Functor.map_comp, ModuleCat.comp_apply]
 
 end
 

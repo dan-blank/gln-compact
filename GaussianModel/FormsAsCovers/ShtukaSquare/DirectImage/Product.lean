@@ -140,8 +140,4 @@ theorem above_map (l : Tendsto p U W) (l' : Tendsto p' U W) {φ : F →ₒ F} {�
 
 end IsSquare
 
-variable (K F₁) in
-theorem exists_isSquare [HasPoints K F₁] : ∃ (F : Type) (_ : OpField F) (_ : Consts K F) (_ : Consts F₁ F) (y : F₁ →ₒ F), HasPoints K F ∧ IsSquare K y :=
-  let ⟨F, _, _, _, y, p, a, b, c⟩ := exists_product K F₁ F₁; ⟨F, _, _, _, y, p, a, b, c⟩
-
 end FormsAsCovers.Blur.True

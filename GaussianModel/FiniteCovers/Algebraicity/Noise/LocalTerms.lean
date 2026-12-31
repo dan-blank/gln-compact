@@ -136,7 +136,6 @@ theorem smul_term (h : 0 ≤ a) : (a • Y).term v δ m = a * Y.term v δ m := F
 @[simp] theorem term_bot : Y.term v δ ⊥ = 0 := Flag.term_zero
 @[simp] theorem bot_term : term ⊥ v δ m = 0 := Flag.zero_term
 @[simp] theorem term_prod : (Y.prod Y').term v δ (m.prod m') = Y.term v δ m + Y'.term v δ m' := Flag.term_oplus
-theorem pair_le_term : Y.pair m ≤ Y.term v δ m := Flag.pair_le_term
 theorem Neutral.term_eq (h : Y.Neutral) (k : m.Neutral) : Y.term v δ m = Y.pair m := h.1.term_eq k.1
 theorem term_anti : Antitone fun δ => Y.term v δ m := Flag.term_anti
 
@@ -187,15 +186,6 @@ theorem term_split (le : Y.map f ≤ Y') (h : m.Neutral) (k : m'.Neutral) :
 
 theorem term_mono (h : m.Neutral) (k : n.Neutral) (le : m ≤ n) : Y.term v δ m ≤ Y.term v δ n := by
   simpa [le] using term_split (Y := ⊥) (Y' := Y) (f := .id A) (v := v) (δ := δ) (by simp) k h
-
-theorem term_nonneg (h : m.Neutral) : 0 ≤ Y.term v δ m := term_bot.ge.trans (term_mono neutral_bot h bot_le)
-
-theorem term_supermodular (h : m.Neutral) (k : n.Neutral) (le : m ≤ n) (le' : Y ≤ Z) :
-    Y.term v δ n + Z.term v δ m ≤ Y.term v δ m + Z.term v δ n := by
-  simpa [le] using term_split (Y := Y) (Y' := Z) (f := .id A) (v := v) (δ := δ) (by simpa) k h
-
-theorem mono_term (h : m.Neutral) (le : Y ≤ Z) : Y.term v δ m ≤ Z.term v δ m := by
-  simpa using term_supermodular (v := v) (δ := δ) neutral_bot h bot_le le
 
 end Fibre.State
 end FiniteCoverTheory.DivisibilityMarkings

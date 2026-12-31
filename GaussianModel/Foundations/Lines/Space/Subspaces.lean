@@ -207,10 +207,6 @@ theorem inr_iSup {σ : Sort*} (Y : σ → F.Sub) : ((⨆ a, Y a).inr : (E.sum F)
 theorem exists_inl {Z : (E.sum F).Sub} (h : Z ≤ inl ⊤) : ∃ X, inl X = Z :=
   (exists_aux E.le Z.2.1 ((le_iff.1 h).trans (val_inl _).le)).imp fun X e => ext ((val_inl X).trans e)
 
-theorem exists_inr {Z : (E.sum F).Sub} (h : Z ≤ inr ⊤) : ∃ Y, inr Y = Z :=
-  (exists_aux F.le ((sup_comm ..).trans_le Z.2.1) ((le_iff.1 h).trans ((val_inr _).trans (sup_comm ..)).le)).imp
-    fun Y e => ext ((val_inr Y).trans ((sup_comm ..).trans e))
-
 theorem isCompl_inl_inr : IsCompl (inl ⊤ : (E.sum F).Sub) (inr ⊤) := by
   refine .of_le ?_ (le_iff.2 ?_)
   · obtain ⟨X, e⟩ := exists_inl (inf_le_left (b := inr (⊤ : F.Sub)) (a := inl (⊤ : E.Sub)))

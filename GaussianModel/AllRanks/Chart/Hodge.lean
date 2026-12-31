@@ -86,11 +86,6 @@ theorem hodge'_narrow : ∃ J J', Pol J ∧ Pol J' ∧ ∀ {M} [NeZero M] {R K :
   have := h' (h s e m).1 (h s e m).2.1 (h s e m).2.2.1 u v
   rwa [HodgeSignConclusion.half_mirror (inTube_of_mem m) _ (Test.level_cell_dvd _ (zero_mem _) dvd_rfl), neg_neg, Chain.mirror_mirror] at this
 
-theorem hodge'_sharp (m : c.InTube) (s : c.z = 0) (N k) (φ : Euc (Fin n) → ℝ) {β : Euc (Fin n) → ℝ} (o : β 0 = 1) : hodge' N k φ c = φ 0 * hodge' N k β c := by
-  simp only [hodge', hodge, ← total_mul]
-  exact total_congr (by simp [zeroMass_sharp isSharp_zero, o, mul_comm]) fun t _ => by
-    simp [zeroMass_sharp (isSharp_of_z ((c.mirror_z_eq_zero m).2 s) N t), o, mul_comm]
-
 theorem hodge'_sub {p : P} (m : (chain p).InTube) (k k') (φ : 𝓢(Euc (Fin n), ℝ)) : hodge' (.sym M) k φ (chain p) - hodge' (.sym M) k' φ (chain p) =
     (chain p).total (.sym M) fun B => (exactCut _ k' 0 B - exactCut _ k 0 B) * B.dualMass φ := by
   have v (k) := converges_exact_hodge (p := mirrored p) (by simpa) (.sym M) k 0 φ

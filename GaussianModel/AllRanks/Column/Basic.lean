@@ -12,8 +12,6 @@ theorem scal_eq (a) : e.scal a = e.mat (scalar _ a) := rfl
 theorem scal_vec (a x) : e.scal a *ᵥ e.vec x = e.vec (a • x) := (e.mat_vec ..).trans (congrArg _ (funext fun _ => mulVec_diagonal ..))
 theorem scal_lift (r) : e.scal (e.lift r) = scalar _ r := e.mat_lift r
 theorem scal_emb [Algebra ℚ R] (c) : e.scal (e.emb c) = multIn n R c := e.mat_emb c
-theorem scal_comm (a b) : e.scal a * e.scal b = e.scal b * e.scal a := by rw [← map_mul, ← map_mul, mul_comm]
-
 theorem transpose_scal [Algebra ℚ R] (a) : (e.scal a)ᵀ = (twistIn n R).1 * e.scal a * (twistIn n R).1 := by
   have := congrArg transpose (e.mat_transpose (scalar _ a))
   rwa [show (scalar _ a)ᵀ = scalar _ a from diagonal_transpose _, transpose_mul, transpose_mul, transpose_twistIn, transpose_transpose, ← mul_assoc] at this
@@ -26,7 +24,6 @@ def cols : Matrix (Fin (frank n)) κ S ≃+ Matrix (Fin n) κ R where
   map_add' Y Z := Matrix.ext fun i c => congrFun (e.vec.map_add (Y · c) (Z · c)) i
 
 theorem cols_apply (Y : Matrix (Fin (frank n)) κ S) (i c) : e.cols Y i c = e.vec (Y · c) i := rfl
-theorem cols_symm_apply (X : Matrix (Fin n) κ R) (i c) : e.cols.symm X i c = e.vec.symm (X · c) i := rfl
 theorem mat_cols (A) (Y : Matrix (Fin (frank n)) κ S) : e.mat A * e.cols Y = e.cols (A * Y) := Matrix.ext fun i c => congrFun (e.mat_vec A (Y · c)) i
 
 theorem Hom.cols {e : Restriction n R S} {e' : Restriction n R' S'} {f g} (h : Hom e e' f g) (Y : Matrix (Fin (frank n)) κ S) :
@@ -53,9 +50,6 @@ theorem rmul_rmul [Fintype μ] (B : Matrix μ ν S) : e.rmul (e.rmul X A) B = e.
 @[simp] theorem zero_rmul : e.rmul (0 : Matrix (Fin n) κ R) A = 0 := by simp [rmul]
 @[simp] theorem rmul_zero : e.rmul X (0 : Matrix κ μ S) = 0 := by simp [rmul]
 theorem add_rmul : e.rmul (X + X') A = e.rmul X A + e.rmul X' A := by simp [rmul, Matrix.add_mul]
-theorem sub_rmul : e.rmul (X - X') A = e.rmul X A - e.rmul X' A := by simp [rmul, Matrix.sub_mul]
-theorem neg_rmul : e.rmul (-X) A = -e.rmul X A := by simp [rmul]
-theorem rmul_add : e.rmul X (A + A') = e.rmul X A + e.rmul X A' := by simp [rmul, Matrix.mul_add]
 theorem rmul_sub : e.rmul X (A - A') = e.rmul X A - e.rmul X A' := by simp [rmul, Matrix.mul_sub]
 
 theorem rmul_lift (A : Matrix κ μ R) : e.rmul X (A.map e.lift) = X * A := by
@@ -70,8 +64,6 @@ theorem mul_rmul [Algebra ℚ R] {M} (h : ∀ c, M * multIn n R c = multIn n R c
 
 theorem rmul_diagonal [DecidableEq κ] (d : κ → S) (i c) : e.rmul X (diagonal d) i c = (e.scal (d c) * X) i c := by
   rw [rmul_apply, Finset.sum_eq_single c] <;> simp +contextual [mul_apply]
-
-theorem rmul_scalar [DecidableEq κ] (a : S) : e.rmul X (scalar κ a) = e.scal a * X := Matrix.ext (e.rmul_diagonal X _)
 
 theorem Hom.rmul {e : Restriction n R S} {e' : Restriction n R' S'} {f g} (h : Hom e e' f g) (X : Matrix (Fin n) κ R) (A : Matrix κ μ S) :
     e'.rmul (X.map f) (A.map g) = (e.rmul X A).map f := by
@@ -93,9 +85,6 @@ theorem colMat_one : e.colMat (1 : Matrix κ κ S) = 1 := ext_iff_mulVec.2 fun x
 def columnGL : GL κ S →* GL (Fin n × κ) R := .mk'
   (fun γ => ⟨e.colMat γ⁻¹.1, e.colMat γ.1, by rw [← colMat_mul, γ.mul_inv, colMat_one], by rw [← colMat_mul, γ.inv_mul, colMat_one]⟩)
   fun γ δ => Units.ext (e.colMat_mul δ⁻¹.1 γ⁻¹.1)
-
-theorem val_columnGL (γ : GL κ S) : (e.columnGL γ).1 = e.colMat γ⁻¹.1 := rfl
-theorem val_inv_columnGL (γ : GL κ S) : (e.columnGL γ)⁻¹.1 = e.colMat γ.1 := rfl
 
 theorem Hom.columnGL_map {e : Restriction n R S} {e' : Restriction n R' S'} {f g} (h : Hom e e' f g) (γ : GL κ S) :
     e'.columnGL (GeneralLinearGroup.map g γ) = GeneralLinearGroup.map f (e.columnGL γ) := Units.ext (Matrix.ext fun p q => congrFun₂ (h.scal (γ⁻¹.1 q.2 p.2)) p.1 q.1)

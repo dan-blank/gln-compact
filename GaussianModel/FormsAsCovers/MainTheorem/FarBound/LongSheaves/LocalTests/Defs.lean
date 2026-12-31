@@ -38,8 +38,6 @@ structure Holds (Ω : Set P) (C : P → ℝ) : Prop where
   concave : IsConvex (-C)
   on ⦃p⦄ : 0 < C p → C p ≤ b.z p ∧ p ∈ Ω
 
-def depths : Set (P → ℝ) := .range fun l : ℕ => b.V - (l : ℝ) • b.z
-
 end Band
 
 structure LinePolynomialData (b : Band P) where

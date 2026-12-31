@@ -24,8 +24,6 @@ include h
 theorem le (a : x' ≤ x ⊔ y) (b : y' ≤ x ⊓ y) : d x' + d y' ≤ d x + d y := h.add x y ▸ add_le_add (h.mono a) (h.mono b)
 theorem abs_le (x y) : |d x - d y| ≤ gap d x y := by
   unfold gap; rw [_root_.abs_le]; constructor <;> linarith [h.mono (le_sup_left (a := x) (b := y)), h.mono (le_sup_right (a := x) (b := y))]
-theorem nonneg : 0 ≤ gap d x y := (abs_nonneg _).trans (h.abs_le x y)
-theorem gap_le (a : x ≤ z) (b : y ≤ z) : gap d x y ≤ 2 * d z - d x - d y := by unfold gap; linarith [h.mono (sup_le a b)]
 theorem triangle (x y z) : gap d x z ≤ gap d x y + gap d y z := by
   unfold gap; linarith [h.le (x := x ⊔ y) (y := y ⊔ z) (x' := x ⊔ z) (y' := y) (by order) (by order)]
 theorem sup (x y x' y') : gap d (x ⊔ y) (x' ⊔ y') ≤ gap d x x' + gap d y y' := by

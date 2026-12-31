@@ -87,45 +87,6 @@ structure Splits (z w x : Deg H) (δ : ℝ) : Prop where
   left : bar U (x - 2 • z - w) (x - z + w) ≤ bar U (x - 4 • z - 3 • w) (x + 4 • z + 3 • w) + δ
   right : bar U (x + z - w) (x + 2 • z + w) ≤ bar U (x - 4 • z - 3 • w) (x + 4 • z + 3 • w) + δ
 
-theorem eventually_splits (N : ℕ) {μ : ℝ} (pos : 0 < μ) : ∀ᶠ T : ℕ in atTop, ∀ {P K : Type} [Divisors P] [OpField K] {d : ℕ} {X : Summit.Model P d} {Y : X.Over} {H}
-    {M : GrMod (Y.all.deg H) (ModuleCat.{0} Kᵐᵒᵖ)} [HasLengths M] (U : GradedSubmodules M) (Γ : Finset (Deg H)) {y z w : Deg H} {m δ : ℝ}, #Γ ≤ N → 0 ≤ z → y ≤ z → T • (z - y) ≤ w → 0 ≤ m →
-    (∀ a ∈ Γ, ∀ n ≤ T, row U (a + n • y) ≤ m ∧ Onto U (4 • w) (a + n • y) δ ∧ Into U (4 • w) (a + n • y) δ) →
-      ∃ t l : ℕ, 0 < l ∧ 4 * l ≤ t ∧ t + 4 * l ≤ T ∧ ∀ a ∈ Γ, Splits U (l • z) w (a + t • z) (μ * m + 2 * δ) := by
-  filter_upwards [eventually_flat 8 (by norm_num) (show 0 < μ / (N + 1) by positivity)] with T h P K _ _ d X Y H M _ U Γ y z w m δ few z0 yz big m0 good
-  have w0 : 0 ≤ w := (nsmul_nonneg (sub_nonneg.2 yz) T).trans big
-  have le (a : Deg H) {i j : ℕ} (l : i ≤ j) : a + i • z ≤ a + j • z := by gcongr
-  have near (a : Deg H) {n : ℕ} (l : n ≤ T) : a + n • z - w ≤ a + n • y ∧ a + n • y ≤ a + n • z :=
-    ⟨sub_le_comm.2 (by rw [add_sub_add_left_eq_sub, ← nsmul_sub]; exact (nsmul_le_nsmul_left (sub_nonneg.2 yz) l).trans big), by gcongr⟩
-  have wide {a b : Deg H} (l : a ≤ b) : a - w ≤ b + w := (sub_le_self _ w0).trans (le_add_of_le_of_nonneg l w0)
-  obtain ⟨t, l, l0, lt, flat⟩ := h (fun t l => ∑ a ∈ Γ, bar U (a + t • z - w) (a + (t + l) • z + w)) ((N + 1) * m) fun t l k => ⟨sum_nonneg fun _ _ => ex_nonneg ..,
-    (sum_le_sum fun a p => (bar_mono U (near a (n := t) (by omega)).1 le_rfl (le_add_of_le_of_nonneg ((near a (by omega)).2.trans (le a (by omega))) w0)).trans
-      ((bar_le_right ..).trans (good a p t (by omega)).1)).trans (by rw [sum_const, nsmul_eq_mul]; gcongr; exact_mod_cast few.trans N.le_succ)⟩
-  refine ⟨t + 4 * l, l, l0, by omega, by omega, fun a p => ?_⟩
-  have nn (a i) (k : i ∈ range 8) : 0 ≤ bar U (a + (t + i * l) • z - w) (a + (t + i * l + l) • z + w) - bar U (a + t • z - w) (a + (t + 8 * l) • z + w) :=
-    sub_nonneg.2 (bar_mono U (sub_le_sub_right (le a (by omega)) w) (wide (le a (by omega))) (add_le_add (le a (by nlinarith [Finset.mem_range.1 k])) le_rfl))
-  simp only [← sum_sub_distrib, ← mul_assoc, div_mul_cancel₀ μ (Nat.cast_add_one_ne_zero N)] at flat
-  have one (i) (k : i ∈ range 8) := (single_le_sum (fun a _ => nn a i k) p).trans ((single_le_sum (fun i k => sum_nonneg fun a _ => nn a i k) k).trans flat)
-  have f₂ := one 2 (by simp)
-  have f₅ := one 5 (by simp)
-  obtain ⟨⟨-, g₀, -⟩, a₀, b₀⟩ := And.intro (good a p t (by omega)) (near a (n := t) (by omega))
-  obtain ⟨⟨-, -, g₈⟩, a₈, b₈⟩ := And.intro (good a p _ lt) (near a lt)
-  have v0 : 0 ≤ l • z := nsmul_nonneg z0 l
-  obtain ⟨x, ex⟩ : ∃ x, x = a + (t + 4 * l) • z := ⟨_, rfl⟩
-  obtain ⟨v, ev⟩ : ∃ v, v = l • z := ⟨_, rfl⟩
-  simp only [← ex, ← ev, show a + t • z = x - 4 • v by subst_vars; module, show a + (t + 2 * l) • z = x - 2 • v by subst_vars; module,
-    show a + (t + 2 * l + l) • z = x - v by subst_vars; module, show a + (t + 5 * l) • z = x + v by subst_vars; module,
-    show a + (t + 5 * l + l) • z = x + 2 • v by subst_vars; module, show a + (t + 8 * l) • z = x + 4 • v by subst_vars; module] at f₂ f₅ a₀ b₀ a₈ b₈ v0 ⊢
-  generalize a + t • y = r at g₀ a₀ b₀
-  generalize a + (t + 8 * l) • y = s at g₈ a₈ b₈
-  clear ex ev one nn flat le good h near wide
-  have l₀ : x - 4 • v - w ≤ s := by places [a₈, v0]
-  have := bar_mono U (a := x - 4 • v - w) (e := x + 4 • v + w) le_rfl l₀ (by places [b₈, w0])
-  have := g₈.le (c := x + 4 • v + 3 • w) l₀ (by places [b₈, w0]) (by places [a₈])
-  have l₁ : r ≤ x + 4 • v + 3 • w := by places [b₀, v0, w0]
-  have := bar_mono U a₀ l₁ le_rfl
-  have := g₀.le (a := x - 4 • v - 3 • w) (by places [b₀, w0]) (by places [a₀, w0]) l₁
-  exact ⟨v0, w0, by linarith, by linarith⟩
-
 def around (z w x : Deg H) : Set (Deg H) := .Icc (x - z - w) (x + z + w)
 
 namespace Splits
@@ -146,11 +107,6 @@ theorem row_le (m : a ∈ around z w x) (o : Onto U (4 • w) a η) : row 𝐉 a
   have := o.le (a := a - 2 • w) (c := a + (3 • z + 2 • w)) (by places [q]) (by places [q]) (by places [p, q])
   have := bar_mono U (a := a - 2 • w) (b := x + z - w) (c := x + 2 • z + w) (e := a + (3 • z + 2 • w)) (by places [m.2]) (by places [p, q]) (by places [m.1])
   rw [row_inner]; linarith
-
-theorem through (m : a ∈ around z w x) (o : Onto U (4 • w) a η) : row 𝐉 a ≤ bar 𝐉 (x - z - w) (x + z + w) + (δ + η) := by
-  have l := m.1.trans m.2
-  grw [h.row_le m o, h.le_bar ⟨le_rfl, l⟩ ⟨l, le_rfl⟩ l]
-  exact add_le_add (bar_mono _ (by obtain ⟨p, q, -, -⟩ := h; places [p, q]) l le_rfl) le_rfl
 
 theorem compl (m : a ∈ around z w x) (o : Onto U (4 • w) a η) (i : Into U (4 • w) a η) : row (𝐉 ⊔ 𝐍) a ≤ δ + η ∧ ex ((𝐉 ⊓ 𝐍).1 a) (U.1 a) ≤ δ + η := by
   have s := h.le_bar m m le_rfl

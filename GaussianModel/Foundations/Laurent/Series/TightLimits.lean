@@ -130,10 +130,7 @@ def limitHom : tight F U →+* Ser (UltraPower F U) :=
 
 @[simp] theorem mem_tight : X ∈ tight F U ↔ Tight U X := .rfl
 @[simp] theorem limitHom_apply (X : tight F U) : limitHom U X = limit U X.1 := rfl
-theorem limit_neg (h : Tight U X) : limit U (fun i => -X i) = -limit U X := map_neg (limitHom U) ⟨X, h⟩
 theorem Tight.pow (h : Tight U X) (n : ℕ) : Tight U fun i => X i ^ n := (tight F U).pow_mem h n
-theorem limit_pow (h : Tight U X) (n : ℕ) : limit U (fun i => X i ^ n) = limit U X ^ n := map_pow (limitHom U) ⟨X, h⟩ n
-
 theorem Tight.sum {s : Finset α} {X : α → ι → Ser F} (h : ∀ j ∈ s, Tight U (X j)) : Tight U fun i => ∑ j ∈ s, X j i := by
   simpa [Finset.sum_fn] using (tight F U).sum_mem h
 
@@ -154,9 +151,6 @@ protected theorem Val.limit (h : ∀ᶠ i in U, X i ∈ Val a) : limit U X ∈ V
 theorem rank_limit_le (l : ∀ᶠ i in U, ‖X i‖ ≤ r) : ‖limit U X‖ ≤ r :=
   le_of_tendsto' (tendsto_rk_atTop _) fun _ => rk_limit_le (l.mono fun _ => (rk_le_rank ..).trans)
 
-theorem Tight.tendsto_rank_idem (h : Tight U X) (e : ∀ i, X i * X i = X i) : Tendsto (fun i => ‖X i‖) U (𝓝 ‖limit U X‖) := by
-  simpa [rk_idem, e, ← limit_mul h h] using h.tendsto_rk 1
-
 theorem limit_eq_zero_iff (h : Tight U X) : limit U X = 0 ↔ ∀ a, Tendsto (fun i => rk a (X i)) U (𝓝 0) := by
   simp only [← limit_mem_val_iff h]; exact ⟨by simp +contextual, fun k => eq_zero_of_val fun _ => k _⟩
 
@@ -176,13 +170,6 @@ theorem coeff_limit (h : ∀ᶠ i in U, X i ∈ Val a) (n) : coeff n (limit U X)
 
 theorem limit_eq_of_coeff (h : ∀ᶠ i in U, X i ∈ Val a) (k : Y ∈ series _) (e : ∀ n, (UltraPower.mk U fun i => coeff n (X i)) = coeff n Y) : limit U X = Y :=
   ext (Val.series (Val.limit h)) k fun n => (coeff_limit h n).trans (e n)
-
-theorem exists_limit_eq (h : Y ∈ Val a) : ∃ X : ι → Ser F, (∀ i, X i ∈ Val a) ∧ limit U X = Y := by
-  choose x e using fun n => UltraPower.mk_surjective U (coeff n Y)
-  have m (i) : mk ⌈a⌉ (x · i) ∈ Val a := val_ceil (F := F) a ▸ mk_mem_val
-  refine ⟨_, m, limit_eq_of_coeff (.of_forall m) (Val.series h) fun n => ?_⟩
-  by_cases l : ⌈a⌉ ≤ n
-  exacts [by simp [l, e], by simp [l, Val.coeff_eq_zero h (Int.lt_ceil.1 (not_le.1 l))]]
 
 @[simp] theorem limit_C (x : ι → F) : limit U (fun i => C (x i)) = C (UltraPower.mk U x) :=
   limit_eq_of_coeff (.of_forall fun _ => Val.C) C_mem_series fun n => by by_cases n = 0 <;> simp [*]
@@ -205,9 +192,6 @@ theorem limit_smul (h : Tight U X) (s : Scalar (Ser F)) : limit U (fun i => s �
     have b : value F U (g • P) = g • value F U P := (congrArg of (HahnSeries.ext (funext fun _ => (UltraPower.smul_mk ..).symm))).trans (of_smul g _)
     exact ⟨g • P, by simpa only [a, b, ← smul_sub, rank_smul]⟩
   · rw [limit_of_not_tight h, limit_of_not_tight fun k => h (by simpa using k.copy g⁻¹), smul_zero]
-
-theorem limit_apart (h : X ⫫ z) : limit U X ⫫ z := h.of fun g e => (copy_limit ..).trans (congrArg _ e)
-theorem lies_limit {S} (h : ∀ i, Lies S (X i)) : Lies S (limit U X) := (lies_pi.2 h).of fun g e => (copy_limit ..).trans (congrArg _ e)
 
 theorem limit_natural {f : κ → ι} (hf : Tendsto f V U) (φ : κ → Ser F →ₒ Ser F') (ψ : Ser (UltraPower F U) →ₒ Ser (UltraPower F' V)) [q : Adic ψ]
     (p : ∀ a, ∃ b, ∀ᶠ k in V, ∀ X ∈ Val b, φ k X ∈ Val a)
@@ -252,30 +236,5 @@ theorem Tight.comp (h : Tight U X) {f : κ → ι} (hf : Tendsto f V U) : Tight 
 
 theorem limit_map (h : Tight U X) (φ : F →ₒ F') : limit U (fun i => map φ (X i)) = map (UltraPower.map U φ) (limit U X) :=
   (limit_natural tendsto_id (fun _ => map φ) _ (fun a => ⟨a, by simp⟩) (by simp [limit_smul, Tight.smul]) h).2
-
-theorem limit_comp (h : Tight U X) {f : κ → ι} (hf : Tendsto f V U) : limit V (fun k => X (f k)) = map (UltraPower.reindex f hf) (limit U X) :=
-  (limit_natural hf (fun _ => .id _) _ (fun a => ⟨a, by simp⟩) (by simp [limit_smul, Tight.smul]) h).2
-
-theorem limit_subst_of_limit {s : ι → Scalar (Ser F)} {u : Scalar (Ser (UltraPower F U))} (p : 0 < ord u) (o : ∀ i, ord (s i) = ord u)
-    (e : limit U (fun i => algebraMap _ (Ser F) (s i)) = algebraMap _ _ u) (h : Tight U X) :
-    Tight U (fun i => subst (s i) (X i)) ∧ limit U (fun i => subst (s i) (X i)) = subst u (limit U X) := by
-  have q (i) : 0 < ord (s i) := (o i).symm ▸ p
-  have v (n : ℤ) : Tight U fun i => algebraMap _ (Ser F) (s i ^ n) := .of_val (a := n * ord u) fun i => Val.mono Val.scalar (by simp [o])
-  have w (n : ℤ) : limit U (fun i => algebraMap _ (Ser F) (s i ^ n)) = algebraMap _ _ (u ^ n) := by
-    have k (n : ℕ) : limit U (fun i => algebraMap _ (Ser F) (s i ^ (n : ℤ))) = algebraMap _ _ (u ^ (n : ℤ)) := by simpa [e] using limit_pow (v 1) n
-    obtain ⟨n, rfl | rfl⟩ := n.eq_nat_or_neg
-    · exact k n
-    refine left_inv_eq_right_inv (a := algebraMap _ _ (u ^ (n : ℤ))) ?_ ?_
-    · rw [← k, ← limit_mul (v _) (v _)]; simp only [← map_mul, zpow_neg_mul_zpow_self _ (ne_zero_of_ord (q _))]; simp
-    · rw [← map_mul, mul_comm, zpow_neg_mul_zpow_self _ (ne_zero_of_ord p), map_one]
-  refine limit_natural tendsto_id (fun i => subst (s i)) _ (fun a => ⟨a / ord u, by simp [o, p]⟩) (fun n x => ?_) h
-  simp only [hom_smul, map_zpow₀, subst_t, p, q, subst_C, id]
-  simp only [Algebra.smul_def, limit_mul (v n) (.C x), w, limit_C, (v n).mul (.C x), and_self]
-
-theorem limit_subst (h : Tight U X) (s) : limit U (fun i => subst s (X i)) = subst ((map (diag U)).scalar s) (limit U X) := by
-  by_cases p : 0 < ord s
-  exacts [(limit_subst_of_limit (by simpa) (by simp) (by simp) h).2, by rw [subst_of_not_ord_pos p, subst_of_not_ord_pos (by rwa [ord_map])]; rfl]
-
-theorem limit_expand (h : Tight U X) (n) : limit U (fun i => expand n (X i)) = expand n (limit U X) := by simp [expand, limit_subst h]
 
 end GaussianFoundations.Laurent.Ser

@@ -80,18 +80,6 @@ theorem join_le {N : Submodule 𝕜.int A} (h : ∀ a, ∀ b ∈ B, mon T a * b 
   rw [← Subalgebra.mul_toSubmodule, adjoin_eq_span_mon]
   exact mul_le.2 fun _ m b n => (span_le (p := N.comap (.mulRight _ b))).2 (Set.range_subset_iff.2 (h · b n)) m
 
-theorem smul_join_le (h : ∀ i, (ℓ : A) ^ C i * T i ∈ B) {M : ι → ℕ} (pos : ∀ i, 0 < M i) :
-    (ℓ : 𝕜.int) ^ (∑ i, C i * M i) • (join B T).E.toSubmodule ≤ (join B fun i => T i ^ M i).E.toSubmodule :=
-  map_le_iff_le_comap.2 <| join_le fun a b m => by
-    change (ℓ : 𝕜.int) ^ (∑ i, C i * M i) • (mon T a * b) ∈ (join B fun i => T i ^ M i).E
-    rw [ell_smul, ← mul_assoc, ← Finset.prod_pow_eq_pow_sum, mon, ← Finset.prod_mul_distrib]
-    refine mul_mem (prod_mem fun i _ => ?_) (Algebra.mem_sup_right m)
-    obtain ⟨d, e⟩ := exists_add_of_le ((a i).mod_lt (pos i)).le
-    convert mul_mem (pow_mem (mem_join (B := B) (T := fun i => T i ^ M i) i) (a i / M i))
-      (Algebra.mem_sup_right (mul_mem (pow_mem (h i) (a i % M i)) (pow_mem (natCast_mem B ℓ) (C i * d)))) using 1
-    conv_lhs => rw [e]; rhs; rw [← (a i).div_add_mod (M i)]
-    ring
-
 theorem exists_steps [IsNoetherianRing B] {t : ι → B} (h : ∀ i, (t i : A) = ℓ ^ C i * T i) :
     ∃ c : ℕ, ∀ (W : Type) [CommRing W] (f : B →+* W) (M : ι → ℕ) (s : ι → W) (w : ι → ℝ) (D : ℕ) (r : ℝ), (∀ i, 0 < w i) → (∀ i, 0 < M i) →
       (∀ i, ℓ ^ (C i * M i) * s i = f (t i) ^ M i) → (ℓ : W) ^ D = 0 → (∀ a : ι →₀ ℕ, r ≤ a.weight w → ∏ i, f (t i) ^ (a i % M i) * s i ^ (a i / M i) = 0) →

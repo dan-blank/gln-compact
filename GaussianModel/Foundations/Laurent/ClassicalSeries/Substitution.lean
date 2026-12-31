@@ -15,7 +15,6 @@ def var : k⸨X⸩ := HahnSeries.single 1 1
 
 @[simp high] theorem coe_X : ((X : k⟦X⟧) : k⸨X⸩) = var k := PowerSeries.coe_X
 @[simp high] theorem coe_C (c : k) : ((C c : k⟦X⟧) : k⸨X⸩) = algebraMap k _ c := rfl
-theorem algebraMap_eq (c : k) : algebraMap k k⸨X⸩ c = HahnSeries.single 0 c := PowerSeries.coe_C c
 @[simp] theorem var_ne_zero : var k ≠ 0 := by simp [var]
 @[simp] theorem order_var : (var k).order = 1 := HahnSeries.order_single one_ne_zero
 theorem coe_inj {g : k⟦X⟧} : (f : k⸨X⸩) = g ↔ f = g := HahnSeries.ofPowerSeries_injective.eq_iff
@@ -128,10 +127,5 @@ def root (n : ℕ) : Subst k := if h : n = 0 then 1 else (exists_eq (x := var k 
 
 @[simp] theorem root_var (z : n ≠ 0) : root k n (var k) = var k ^ n := by rw [root, dif_neg z]; exact Exists.choose_spec (p := fun τ : Subst k => τ _ = _) _
 @[simp] theorem deg_root (z : n ≠ 0) : (root k n).deg = n := by simp [deg, z]
-theorem root_pow (z : n ≠ 0) : root k (n ^ m) = root k n ^ m := by
-  induction m with
-  | zero => ext1; simp
-  | succ m i => rw [pow_succ (root k n), ← i]; ext1; simp [z, pow_succ, pow_mul]
-
 end Subst
 end GaussianFoundations.Laurent

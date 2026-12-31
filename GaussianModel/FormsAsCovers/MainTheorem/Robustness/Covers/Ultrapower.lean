@@ -67,8 +67,6 @@ theorem map_comp (f : V →ₗ[Kᵐᵒᵖ] W) (g : W →ₗ[Kᵐᵒᵖ] U) : map
 theorem map_id : map (.id : V →ₗ[Kᵐᵒᵖ] V) = .id := hom_ext (by simp)
 theorem map_add (f g : V →ₗ[Kᵐᵒᵖ] W) : map (f + g) = map f + map g := hom_ext fun _ => by simp [← _root_.map_add, Pi.add_def]
 
-@[simps!] def onEnd : Module.End Kᵐᵒᵖ V →+* Module.End (Next K)ᵐᵒᵖ (Power K V) := .mk' ⟨⟨map, map_id⟩, fun f g => map_comp g f⟩ map_add
-
 def lim (A : Submodule Kᵐᵒᵖ V) : Submodule (Next K)ᵐᵒᵖ (Power K V) := (map A.subtype).range
 
 variable {A B : Submodule Kᵐᵒᵖ V}
@@ -84,14 +82,6 @@ theorem lim_le {C} (h : ∀ v, (∀ q, v q ∈ A) → mk K v ∈ C) : lim A ≤ 
 
 @[simp] theorem lim_bot : lim (⊥ : Submodule Kᵐᵒᵖ V) = ⊥ := bot_unique (lim_le fun v m => (congrArg (mk K) (funext m : v = 0)).trans (map_zero _))
 @[simp] theorem lim_top : lim (⊤ : Submodule Kᵐᵒᵖ V) = ⊤ := Submodule.eq_top_iff'.2 (mk_surjective.forall.2 fun _ => mk_mem fun _ => trivial)
-
-theorem lim_map (f : V →ₗ[Kᵐᵒᵖ] W) : lim (A.map f) = (lim A).map (map f) := le_antisymm (lim_le fun w m => by
-  choose v i e using m; exact ⟨_, mk_mem i, by simp [e]⟩) (Submodule.map_le_iff_le_comap.2 (lim_le fun v m => by
-  simpa using mk_mem (A := A.map f) (Submodule.mem_map_of_mem <| m ·)))
-
-theorem lim_sup : lim (A ⊔ B) = lim A ⊔ lim B := le_antisymm (lim_le fun w m => by
-  choose a i b j e using fun q => Submodule.mem_sup.1 (m q)
-  exact Submodule.mem_sup.2 ⟨_, mk_mem i, _, mk_mem j, by simp [← _root_.map_add, Pi.add_def, e]⟩) (sup_le (lim_mono le_sup_left) (lim_mono le_sup_right))
 
 theorem lim_span [Fintype α] (v : α → V) : lim (span Kᵐᵒᵖ (.range v)) = span _ (.range fun a => mk K fun _ => v a) := by
   refine le_antisymm (lim_le fun w m => ?_) (Submodule.span_le.2 (Set.range_subset_iff.2 fun a => mk_mem fun _ => Submodule.subset_span ⟨a, rfl⟩))
@@ -125,11 +115,6 @@ theorem Rk_lim_bot (fg : A.FG) : Rk (lim A) ⊥ = Rk A ⊥ := by
   rw [Submodule.map_bot, ← eq, Rk_map_span, Rk_map_span]
   simp only [k]
   exact ENNReal.ofReal_le_ofReal (Mx.rk_map (φ := ψ) (norm_hom ψ) _).ge
-
-theorem Rk_lim (a : A.FG) (b : B.FG) : Rk (lim A) (lim B) = Rk A B := by
-  have := Rk_lim_bot (b.sup a)
-  rw [lim_sup, Rk.sup_left, Rk.sup_left, Rk_lim_bot b, sup_bot_eq, sup_bot_eq] at this
-  exact (ENNReal.add_right_inj (Rk_ne_top b ⊥)).1 this
 
 end Power
 end FormsAsCovers.Summit.Robustness.Covers

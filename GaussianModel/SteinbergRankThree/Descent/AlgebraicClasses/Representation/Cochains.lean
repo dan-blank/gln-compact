@@ -97,9 +97,4 @@ structure Occurs (v : Gt → Lp ℝ 2 Γ.prob) : Prop where
   inner_vector (a g : Gt) (c h) : ⟪v (a * g⁻¹), vector f c (g * h)⟫_ℝ = ⟪v a, vector f c h⟫_ℝ
   mem : v 1 ∈ (Submodule.span ℝ {x | ∃ c h, vector f c h = x}).topologicalClosure
 
-theorem occurs_vector (c) : Occurs f fun g => vector f c g.1⁻¹ where
-  inner_mul a b g := by simpa using inner_vector f g⁻¹.2 c c a.1⁻¹ b.1⁻¹
-  inner_vector a g d h := by simpa using inner_vector f g.2 c d a.1⁻¹ h
-  mem := subset_closure (Submodule.subset_span ⟨_, _, rfl⟩)
-
 end SteinbergRankThree.Descent.Representation

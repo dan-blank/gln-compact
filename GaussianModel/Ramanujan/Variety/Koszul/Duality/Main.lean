@@ -42,38 +42,8 @@ theorem Coherent.exists_deep (hM : X.Coherent M) (hh : X.Ample h) (hx : ∀ x �
   exact d M fun i hi n c hc a ha => mem.1 (Submodule.mem_finsetInf.1 ha ⟨i, hi⟩ (Finset.mem_univ _)) (r + n) (r.le_add_right n) c <| by
     rwa [add_smul, ← sub_sub]
 
-theorem Duality.cuts_modIdeal (hM : X.Coherent M) {s : List X.Form} {I : Ideal X.A} [X.Homog I] (hI : I = .ofList (s.map Form.val))
-    (h : RingTheory.Sequence.IsWeaklyRegular (x.Stalk M) (s.map Form.val)) : Cuts M (M.modIdeal I) x s :=
-  ⟨hM, h, _, (M.toQuot _).shifts, Submodule.mkQ_surjective _, fun _ ht => (Submodule.mkQ_surjective _).forall.2 fun _ =>
-    (Submodule.Quotient.mk_eq_zero _).2 (Submodule.smul_mem_smul (hI ▸ Ideal.subset_span (List.mem_map_of_mem ht)) trivial),
-    fun m z => ⟨1, x.ideal.one_notMem, by rw [one_smul, ← hI]; exact (Submodule.Quotient.mk_eq_zero _).1 z⟩⟩
-
-theorem Coherent.deepAt_of_regular (hM : X.Coherent M) (s : List X.Form) (mem : ∀ t ∈ s, t.val ∈ x.ideal)
-    (h : RingTheory.Sequence.IsWeaklyRegular (x.Stalk M) (s.map Form.val)) : M.DeepAt s.length x :=
-  have : X.Homog (.ofList (s.map Form.val)) := X.homog_span (List.forall_mem_map.2 fun t _ => ⟨_, t.mem⟩)
-  hM.deepAt_iff.2 ((Duality.cuts_modIdeal hM rfl h).below mem)
-
 theorem deepAt_O [IsRegularLocalRing x.Ring] (h : ringKrullDim x.Ring = D) : X.O.DeepAt D x := by
   obtain ⟨s, rfl, E, C⟩ := Duality.exists_cuts h
   exact C.coherent.deepAt_iff.2 (C.below E.mem)
-
-theorem Coherent.deepAt_of_flat (hM : X.Coherent M) [Module.Flat x.Ring (x.Stalk M)] (h : X.O.DeepAt D x) : M.DeepAt D x := by
-  obtain ⟨S, _, fg, null⟩ := hM.exists_homog
-  have := Module.Finite.iff_fg.2 fg
-  have iso {T} : X.IsoOn T (M.incl S).hom := isoOn_subtype.2 (by simp [null.supp_eq])
-  obtain ⟨s, hs, ⟨F⟩⟩ := (iso.flatOn_iff.2 (show X.FlatOn {x} M by rintro _ rfl; assumption)).exists_frame rfl
-  intro e he g i hi
-  choose t ht z using fun j => h e he (g + (s.deg - F.deg j)) i hi
-  refine ⟨(∏ j, t j) * s, x.isPrime.mul_notMem (by simpa [Ideal.IsPrime.prod_mem_iff]) hs, (eventually_all.2 z).mono fun n z c hc => ?_⟩
-  obtain ⟨c, mem, rfl⟩ := Mod.exists_preimage (Mod.mapH (M.incl S) i) hc ((Mod.mapH_bijective iso i).2 c)
-  have sum : LinearMap.lsmul X.A S s.val = ∑ j, .toSpanSingleton X.A S (F.vec j) ∘ₗ F.coord j := LinearMap.ext fun m => by simp [F.sum_coord]
-  rw [← map_smul, Form.val_mul, mul_smul, ← mapH_lsmul s.val, sum, mapH_sum, LinearMap.sum_apply, Finset.smul_sum, Finset.sum_eq_zero, map_zero]
-  intro j hj
-  rw [← mapH_mapH, ← map_smul, Form.val_prod, ← Finset.prod_erase_mul _ _ hj, mul_smul,
-    z j _ (sub_add_eq_add_sub g _ _ ▸ Mod.mapH_mem (F.coord_mem j) mem), smul_zero, map_zero]
-
-theorem Coherent.deepAt_modIdeal (hM : X.Coherent M) (s : List X.Form) {I : Ideal X.A} [X.Homog I] (hI : I = .ofList (s.map Form.val))
-    (h : RingTheory.Sequence.IsWeaklyRegular (x.Stalk M) (s.map Form.val)) (d : M.DeepAt (D + s.length) x) : (M.modIdeal I).DeepAt D x :=
-  (deepAt_iff (M := M.modIdeal I) (hM.quot _)).2 ((Duality.cuts_modIdeal hM hI h).lower (hM.deepAt_iff.1 d))
 
 end RamanujanBound.Variety

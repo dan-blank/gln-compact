@@ -81,10 +81,5 @@ theorem twist_add (g h : X.G) : (twist (g + h) : Module.End ℂ (KGroup X S)) = 
 
 theorem twist_twist (g h : X.G) (t : KGroup X S) : twist g (twist h t) = twist (g + h) t := by rw [twist_add]; rfl
 
-theorem twist_comm (g h : X.G) (t : KGroup X S) : twist g (twist h t) = twist h (twist g t) := by rw [twist_twist, twist_twist, add_comm]
-
-theorem twist_nsmul (n : ℕ) (g : X.G) : (twist (n • g) : Module.End ℂ (KGroup X S)) = twist g ^ n := by
-  induction n <;> simp [succ_nsmul, twist_add, pow_succ, *]
-
 end KGroup
 end ArthurParameters.Cut

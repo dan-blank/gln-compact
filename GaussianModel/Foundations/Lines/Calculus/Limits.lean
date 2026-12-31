@@ -15,42 +15,6 @@ theorem inf_iSup_finset (X : L) (Y : α → L) : X ⊓ ⨆ n, Y n = ⨆ s : Fins
   rw [← inf_iSup_directed X (Monotone.directed_le fun _ _ => Finset.sup_mono), iSup_eq_iSup_finset]
   simp only [Finset.sup_eq_iSup]
 
-theorem inf_indep₂ (d : Disjoint C K) (a : X ≤ C) (b : Y ≤ C) (a' : X' ≤ K) (b' : Y' ≤ K) :
-    (X ⊔ X') ⊓ (Y ⊔ Y') = X ⊓ Y ⊔ X' ⊓ Y' := by
-  refine le_antisymm (le_of_mem fun z m => ?_) (by order)
-  simp only [mem_inf, mem_sup_iff_sub] at m ⊢
-  obtain ⟨⟨x, p, q⟩, y, r, s⟩ := m
-  obtain rfl := sub_eq_zero.1 (eq_zero_of_mem d (sub_mem (mem_of_le a p) (mem_of_le b r))
-    (by simpa using sub_mem (mem_of_le b' s) (mem_of_le a' q)))
-  exact ⟨x, ⟨p, r⟩, q, s⟩
-
-theorem inf_indep {B X Y : α → L} (h : iSupIndep B) (l : ∀ n, X n ≤ B n) (m : ∀ n, Y n ≤ B n) :
-    (⨆ n, X n) ⊓ ⨆ n, Y n = ⨆ n, X n ⊓ Y n := by
-  classical
-  have k (s : Finset α) : s.sup X ⊓ s.sup Y ≤ ⨆ n, X n ⊓ Y n := by
-    induction s using Finset.induction with
-    | empty => simp
-    | insert a s n ih =>
-      rw [Finset.sup_insert, Finset.sup_insert, inf_indep₂ (s.sup_eq_iSup B ▸ h.disjoint_biSup (y := s) n) (l a) (m a)
-        (Finset.sup_mono_fun fun n _ => l n) (Finset.sup_mono_fun fun n _ => m n)]
-      exact sup_le (le_iSup_of_le a le_rfl) ih
-  refine le_antisymm ?_ (iSup_le fun n => inf_le_inf (le_iSup X n) (le_iSup Y n))
-  rw [inf_iSup_finset]; refine iSup_le fun s => ?_
-  rw [inf_comm, inf_iSup_finset]
-  exact iSup_le fun t => le_trans (by simp only [Finset.sup_union]; order) (k (s ∪ t))
-
-theorem staircase {X V : ℕ → L} (hX : Monotone X) (hV : Antitone V) (n : ℕ) :
-    ⨆ k ≤ n, X k ⊓ V k = X n ⊓ V 0 ⊓ ⨅ k < n, X k ⊔ V (k + 1) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Nat.iSup_le_succ, ih, Nat.iInf_lt_succ, inf_assoc]
-    have a : V (n + 1) ≤ V 0 ⊓ ⨅ k < n, X k ⊔ V (k + 1) :=
-      le_inf (hV (by omega)) (le_iInf₂ fun k _ => le_sup_of_le_right (hV (by omega)))
-    rw [inf_comm (X n), inf_sup_assoc_of_le _ (inf_le_right.trans a), inf_comm (X (n + 1)) (V (n + 1)),
-      ← sup_inf_assoc_of_le _ (hX n.le_succ)]
-    simp only [Nat.succ_eq_add_one]; ac_rfl
-
 variable (S)
 
 theorem directedOn_finRank (X : L) : DirectedOn (· ≤ ·) {F | FinRank S F ∧ F ≤ X} :=
@@ -116,12 +80,6 @@ theorem excess_iInf_left {X : ι → L} (d : Directed (· ≥ ·) X) (m : ι) (f
   refine le_trans ?_ (add_le_of_nonpos_left z)
   rw [ENNReal.iInf_add]; exact iInf_mono fun n => excess_triangle S _ _ _
 
-theorem iInf_sup_directed {X : ι → L} (d : Directed (· ≥ ·) X) (m : ι) (f : FinRank S (X m) := by legs)
-    (hX : ∀ n, Lies S (X n) := by legs) (hY : Lies S Y := by legs) : (⨅ n, X n) ⊔ Y = ⨅ n, X n ⊔ Y := by
-  refine le_antisymm (le_iInf fun n => sup_le_sup_right (iInf_le X n) Y) ((excess_eq_zero S).1 (nonpos_iff_eq_zero.1 ?_))
-  rw [← excess_of_le S (le_sup_left : ⨅ n, X n ≤ _ ⊔ Y), excess_iInf_left S d m]
-  exact le_iInf fun n => (excess_mono S (iInf_le_of_le n (sup_le_sup_left le_sup_right _)) le_rfl).trans (excess_sup_self S).le
-
 theorem exists_excess_lt [Nonempty ι] {Y : ι → L} (d : Directed (· ≤ ·) Y) (l : X ≤ ⨆ n, Y n) {ε : ℝ≥0∞} (p : 0 < ε)
     (hX : FinRank S X := by legs) (hY : ∀ n, Lies S (Y n) := by legs) : ∃ n, excess S X (Y n) < ε := by
   rwa [← iInf_lt_iff, ← excess_iSup_right S d (Classical.arbitrary ι), excess_of_le S l]
@@ -130,33 +88,5 @@ theorem excess_iSup_le (X : α → L) (Y : L) (hX : ∀ n, Lies S (X n) := by le
     excess S (⨆ n, X n) Y ≤ ∑' n, excess S (X n) Y := by
   rw [iSup_eq_iSup_finset, excess_iSup_left S (Monotone.directed_le fun _ _ l => biSup_mono l)]
   exact iSup_le fun s => (excess_biSup_le S s X Y).trans (ENNReal.sum_le_tsum s)
-
-theorem excess_iInf_le (X : L) (Y : α → L) (hX : Lies S X := by legs) (hY : ∀ n, Lies S (Y n) := by legs) :
-    excess S X (⨅ n, Y n) ≤ ∑' n, excess S X (Y n) := by
-  rw [iInf_eq_iInf_finset, excess_iInf_right S (Antitone.directed_ge fun _ _ l => biInf_mono l)]
-  exact iSup_le fun s => (excess_biInf_le S s X Y).trans (ENNReal.sum_le_tsum s)
-
-theorem excess_indep₂ (d : Disjoint C K) (a : X ≤ C) (b : Y ≤ C) (a' : X' ≤ K) (b' : Y' ≤ K) (hX : Lies S X := by legs)
-    (hY : Lies S Y := by legs) (hX' : Lies S X' := by legs) (hY' : Lies S Y' := by legs) :
-    excess S (X ⊔ X') (Y ⊔ Y') = excess S X Y + excess S X' Y' := by
-  have p := inf_indep₂ d a b bot_le b'
-  have q := inf_indep₂ d.symm a' b' bot_le (sup_le b a)
-  simp only [sup_bot_eq, bot_inf_eq] at p q
-  rw [excess_split' S _ le_sup_left, add_comm, ← excess_self_inf S, p, excess_self_inf S, ← excess_self_inf S hX' hY', ← q,
-    excess_self_inf S, ← excess_sup_self S hX', ← excess_sup_self S (hX.sup hX')]
-  congr 2 <;> order
-
-theorem excess_indep {s : Finset α} {B X Y : α → L} (h : s.SupIndep B) (l : ∀ n ∈ s, X n ≤ B n) (m : ∀ n ∈ s, Y n ≤ B n)
-    (hX : ∀ n ∈ s, Lies S (X n) := by legs) (hY : ∀ n ∈ s, Lies S (Y n) := by legs) :
-    excess S (⨆ n ∈ s, X n) (⨆ n ∈ s, Y n) = ∑ n ∈ s, excess S (X n) (Y n) := by
-  classical
-  simp only [← Finset.sup_eq_iSup]
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a s n ih =>
-    rw [Finset.forall_mem_insert] at l m hX hY
-    obtain ⟨_, hX⟩ := hX; obtain ⟨_, hY⟩ := hY
-    rw [Finset.sup_insert, Finset.sup_insert, Finset.sum_insert n, ← ih (h.subset (s.subset_insert a)) l.2 m.2 hX hY]
-    exact excess_indep₂ S (h (s.subset_insert a) (by simp) n) l.1 m.1 (Finset.sup_mono_fun l.2) (Finset.sup_mono_fun m.2)
 
 end GaussianFoundations.Lines

@@ -178,10 +178,6 @@ theorem thick_long (big : X.IsBig H) (plain : IsPlain M) {I : Type} {l : Filter 
     abs_of_pos pos, le, min_le_right]
   linear_combination lt
 
-theorem kills_long {D : P × ℝ → ℝ} (p : 0 ≤ D) (h : Kills M (D ⟨·, 0⟩)) : Kills (T.long M) D := fun a b l => ModuleCat.hom_ext <| LinearMap.ext fun v => T.incl_injective <| by
-  have z : 0 ≤ (b - a).1 := sub_nonneg.2 ((le_add_of_nonneg_right p).trans l)
-  rw [T.incl_mul (Y.line.all.one z) (Y.all.one fun _ => z _) (by simp only [map_one]), h _ _ fun _ => l _]; rfl
-
 end PolarisedCircleProduct
 
 end

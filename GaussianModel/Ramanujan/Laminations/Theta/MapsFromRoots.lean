@@ -75,9 +75,6 @@ theorem solves (h : f.IsRoot Q N g b φ) : F.Solves f fun v => φ (F.vec v) := f
 variable (S : N.Glues fun i => f.ring (F.s i))
 include S
 
-theorem root_ext (h : f.IsRoot Q N g b φ) (h' : f.IsRoot Q N g b' ψ) (e : ∀ v, φ (F.vec v) = ψ (F.vec v)) : φ = ψ :=
-  AddMonoidHom.ext fun x => S.ext fun i => by simp only [← h.expand (F.frame i), ← h'.expand (F.frame i), fun α => e (i, α)]
-
 theorem exists_root {m : ι × κ → N} (h : F.Solves f m) (hm : ∀ v, m v ∈ N.deg (b + f.deg F.a)) :
     ∃ φ, f.IsRoot Q N g b φ ∧ ∀ v, φ (F.vec v) = m v := by
   let ψ (i) : X.A →+ N := .mk' (fun x => ∑ α, f.ring ((F.frame i).θ α x) • m (i, α)) (by simp [add_smul, Finset.sum_add_distrib])

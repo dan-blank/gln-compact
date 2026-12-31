@@ -115,11 +115,9 @@ instance {N : Null F} : Weak shift N.ser.ser N.ser := by unfold shift; infer_ins
 @[simp] theorem shift_C : shift (C x) = C (C x) := by simp [shift]
 @[simp] theorem shift_C_scalar (c : Scalar F) : shift.scalar (C.scalar c) = C.scalar (C.scalar c) := by simp [shift]
 @[simp] theorem shift_t : shift.scalar (t F) = C.scalar (t F) + t (Ser F) := by simp [shift, mul_add]
-theorem dilate_comp_shift : (dilate (t F)).comp shift = taylor := weak_ext (Null.discrete F).ser.ser (by simp) (by simp [mul_add])
 theorem shift_comp_map (φ : F →ₒ F') : shift.comp (map φ) = (map (map φ)).comp shift := weak_ext (Null.discrete F').ser.ser (by simp) (by simp)
 protected theorem ValAt.shift (h : X ∈ Val a) : shift X ∈ ValAt 1 a := (rotate_mem_valAt_iff (by simp)).2 (by simpa using ValAt.taylor h)
 
-theorem deforms_groupLaw : Deforms groupLaw (.id (Ser F)) := deforms_shift.subst _
 instance {N : Null F} : Weak groupLaw N.ser.ser N.ser := by unfold groupLaw; infer_instance
 @[simp] theorem groupLaw_C : groupLaw (C x) = C (C x) := by simp [groupLaw]
 @[simp] theorem groupLaw_C_scalar (c : Scalar F) : groupLaw.scalar (C.scalar c) = C.scalar (C.scalar c) := by simp [groupLaw]
@@ -139,8 +137,6 @@ theorem coeff_under (h : X ∈ series F) : Ser.coeff i (Ser.coeff j (under φ X)
   rw [d.under_eq_swap h, coeff_swap (Val₂.plane (d.map_mem _ X v)), coeff_map φ h]
 
 theorem under_C : under φ (C x) = map C (φ x) := by simp [d.under_eq_swap, Val.series (d.val x)]
-theorem under_C_scalar (c) : (under φ).scalar (C.scalar c) = (map C).scalar (φ.scalar c) := by simp [scalar_eq_iff, d.under_C]
-
 theorem under_t : (under φ).scalar (t F) = C.scalar (t F') := by
   simpa [scalar_eq_iff, d.under_eq_swap] using swap_map_C (scalar_mem_series (s := t F'))
 
@@ -155,14 +151,5 @@ end Deforms
 
 instance {N : Null F} : Weak (under taylor) N.ser.ser.ser N.ser.ser := deforms_taylor.weak_under
 instance {N : Null F} : Weak (under shift) N.ser.ser.ser N.ser.ser := deforms_shift.weak_under
-
-theorem ValAt.coeff_under_taylor {X : Ser (Ser F)} {r} (h : X ∈ ValAt r a) : coeff j (under taylor X) ∈ ValAt r a :=
-  ⟨(deforms_taylor.under_mem h.1).2 j, fun i => by rw [deforms_taylor.coeff_under (Val.series h.1)]; exact (Val₂.taylor (h.2 i)).2 j⟩
-
-theorem under_comp_taylor : (under taylor).comp taylor = (map taylor).comp (taylor (F := F)) := weak_ext (Null.discrete F).ser.ser.ser
-  (by simp [deforms_taylor.under_C]) (by simp [deforms_taylor.under_C_scalar, deforms_taylor.under_t, mul_right_comm])
-
-theorem groupLaw_comp_taylor : groupLaw.comp taylor = (map taylor).comp (taylor (F := F)) :=
-  weak_ext (Null.discrete F).ser.ser.ser (by simp) (by simp [mul_assoc])
 
 end GaussianFoundations.Laurent.Ser

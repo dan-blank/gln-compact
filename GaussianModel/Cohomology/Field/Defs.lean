@@ -41,16 +41,11 @@ def toClosure : R →ₒ[k] AlgClosure R := ⟨AlgClosure.emb R, fun _ => rfl⟩
 variable (k) in
 def galois (g : AbsGal R) : AlgClosure R →ₒ[k] AlgClosure R := ⟨AlgClosure.action R g, fun _ => (AlgClosure.galois R).fixes g _⟩
 
-theorem toClosure_apply (x : R) : toClosure k R x = AlgClosure.emb R x := rfl
-theorem galois_apply (g : AbsGal R) (x) : galois k g x = AlgClosure.action R g x := rfl
 @[simp] theorem galois_one : galois k (1 : AbsGal R) = .id k _ := Emb.ext (AlgClosure.action R).one_apply
 theorem galois_mul (g h : AbsGal R) : galois k (g * h) = (galois k g).comp (galois k h) := Emb.ext ((AlgClosure.action R).mul_apply g h)
 @[simp] theorem galois_toClosure (g : AbsGal R) (x) : galois k g (toClosure k R x) = toClosure k R x := (AlgClosure.galois R).fixes g x
 @[simp] theorem galois_comp_toClosure (g : AbsGal R) : (galois k g).comp (toClosure k R) = toClosure k R := Emb.ext (galois_toClosure g)
 @[fun_prop] theorem continuous_galois (x : AlgClosure R) : Continuous fun g => galois k g x := (AlgClosure.action R).continuous x
-theorem mem_range_toClosure {x} : x ∈ Set.range (toClosure k R) ↔ ∀ g, galois k g x = x := (AlgClosure.galois R).mem_range
-theorem toClosure_surjective [AlgClosed R] : Function.Surjective (toClosure k R) := (AlgClosure.galois R).isGalois.surjective
-
 namespace Emb
 variable (φ : R →ₒ[k] R')
 
@@ -62,8 +57,6 @@ def closure : AlgClosure R →ₒ[k] AlgClosure R' := ((toClosure k R').comp φ)
 @[simp] theorem closure_comp : φ.closure.comp (toClosure k R) = (toClosure k R').comp φ := ((toClosure k R').comp φ).exists_lift.choose_spec
 @[simp] theorem closure_toClosure (x) : φ.closure (toClosure k R x) = toClosure k R' (φ x) := DFunLike.congr_fun φ.closure_comp x
 
-theorem exists_galois {σ τ : AlgClosure R →ₒ[k] R'} (e : τ.comp (toClosure k R) = σ.comp (toClosure k R)) : ∃ g, τ = σ.comp (galois k g) :=
-  let ⟨g, h⟩ := (AlgClosure.galois R).conjugate σ.toOpHom τ.toOpHom (congrArg toOpHom e); ⟨g, Emb.ext fun x => (DFunLike.congr_fun h x :)⟩
 end Emb
 
 variable {ι : Type} [Countable ι] (U : Ultrafilter ι)
@@ -79,7 +72,6 @@ def toUltraPower : R →ₒ[k] UltraPower R U := ⟨UltraPower.diag U, fun _ => 
 variable (k R) in
 def ultraMk : (ι → R) →ₐ[k] UltraPower R U := ⟨UltraPower.mk U, fun _ => rfl⟩
 
-theorem toUltraPower_apply (x : R) : toUltraPower k R U x = UltraPower.diag U x := rfl
 theorem ultraMk_apply (x : ι → R) : ultraMk k R U x = UltraPower.mk U x := rfl
 @[simp] theorem ultraMk_const (x : R) : ultraMk k R U (fun _ => x) = toUltraPower k R U x := rfl
 

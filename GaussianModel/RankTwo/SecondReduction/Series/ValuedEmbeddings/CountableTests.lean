@@ -84,10 +84,6 @@ theorem BlockTest.Agree.exists_isValued (h : Agree A A' fun _ => id) (tw : Twist
       have ⟨g, f, e⟩ := tw t p.le; ⟨_, _, _, _, f, gen g, e⟩
   exact ⟨σ.restrict (SubField.gen_le.2 fun g => (e (gen g)).1), v.restrict _, fun g => (e (gen g)).2⟩
 
-theorem exists_isValued (tw : Twists A) (h : ∀ ⦃α : Type⦄ [Finite α] (p : α → Perm Site) (g : α → G) (n) (f : Mat _ (Fin n)), ∀ θ > 0,
-    test θ f (blockOf A' p g) = test θ f (blockOf A p g)) : ∃ σ : PartialFieldEmb (.gen A) K', σ.IsValued ∧ ∀ g, σ (A g) = A' g :=
-  BlockTest.Agree.exists_isValued (fun _ T θ p => h (α := T) _ _ _ _ θ (mod_cast p)) tw
-
 theorem exists_valued_emb_of_countable_copies {S : G → Set Site} (f : ∀ g, (S g).Finite) {R : Set Site} (c : R.Countable) : ∃ p : G → ℕ ⊕ Bool → Perm Site,
     ∀ {K K' : Lin} [Tensor K] [ValuedField K] [Tensor K'] [ValuedField K'] {s : G → Type} [∀ g, Finite (s g)] {A : ∀ g, K.Sub (s g)} {A' : ∀ g, K'.Sub (s g)},
       (∀ g, On (S g) (A g)) → (∀ g, On R (A' g)) → Twists A → BlockTest.Agree A A' p → ∃ σ : PartialFieldEmb (.gen A) K', σ.IsValued ∧ ∀ g, σ (A g) = A' g := by

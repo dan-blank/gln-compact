@@ -193,13 +193,6 @@ theorem v_eq (o : ρ.Over φ) (τ : L →ₒ E) (τ' : L →ₒ E') (h : ∀ x, 
     (fun g k => f g fun x => ψ.injective (by simpa [σ', q] using k (ψ x))) (by simpa [q] using h') (ψ a)
   exact l.antisymm' (by simpa [q, ← e] using this)
 
-theorem rks_eq (o : ρ.Over φ) (τ : L →ₒ E) (τ' : L →ₒ E') (h : ∀ x, v (τ (φ x)) = v x) (h' : ∀ x, v (τ' (φ x)) = v x) (s : ℝ) (a : L) :
-    rks s (τ a) = rks s (τ' a) := by
-  obtain ⟨K, _, ψ, k, onto, e⟩ := Extend.exists_image o.constants τ h
-  obtain ⟨χ, p, q⟩ := ψ.exists_inverse onto
-  simp only [OpHom.ext_iff, OpHom.comp_apply, OpHom.id_apply] at p q
-  rw [← e, k.rks_map, ← ValuedFieldHom.rks_map ⟨τ'.comp χ, fun x => by simp [← o.v_eq τ τ' h h', ← e, p]⟩]; simp [q]
-
 theorem mul_v_eq (o : ρ.Over φ) (τ : L →ₒ E) (τ' : L →ₒ E') (p : 0 < t) (p' : 0 < t') (h : ∀ x, v (τ (φ x)) = t * v x)
     (h' : ∀ x, v (τ' (φ x)) = t' * v x) (a : L) : t' * v (τ a) = t * v (τ' a) := by
   have k := o.v_eq ((Rescale.of t⁻¹).comp τ) ((Rescale.of t'⁻¹).comp τ') (Scales.toRescale (φ := τ.comp φ) ⟨p, h⟩).v_map
@@ -209,17 +202,7 @@ theorem mul_v_eq (o : ρ.Over φ) (τ : L →ₒ E) (τ' : L →ₒ E') (p : 0 <
   simp only [Rescale.out_of, inv_inv, OpHom.comp_apply] at e e' k
   rw [e, e', k, mul_left_comm]
 
-theorem rks_mul_eq (o : ρ.Over φ) (τ : L →ₒ E) (τ' : L →ₒ E') (p : 0 < t) (p' : 0 < t') (h : ∀ x, v (τ (φ x)) = t * v x)
-    (h' : ∀ x, v (τ' (φ x)) = t' * v x) (s : ℝ) (a : L) : rks (t * s) (τ a) = rks (t' * s) (τ' a) := by
-  simpa [(Rescale.scales E (inv_pos.2 p)).rks_map, (Rescale.scales E' (inv_pos.2 p')).rks_map, mul_comm s] using
-    o.rks_eq ((Rescale.of t⁻¹).comp τ) ((Rescale.of t'⁻¹).comp τ') (Scales.toRescale (φ := τ.comp φ) ⟨p, h⟩).v_map
-      (Scales.toRescale (φ := τ'.comp φ) ⟨p', h'⟩).v_map s a
-
 end
-
-theorem valuation_unique [CField L] {ρ : OpAction Δ L} {φ : F →ₒ L} [VComplete F] (o : ρ.Over φ) {w w' : L → EReal} (h : IsValuation w)
-    (h' : IsValuation w') (e : ∀ x, w (φ x) = v x) (e' : ∀ x, w' (φ x) = v x) : w = w' :=
-  funext (@v_eq F L L L Δ _ ⟨w, h⟩ ⟨w', h'⟩ _ _ _ _ _ _ ρ φ o (.id L) (.id L) e e')
 
 theorem v_apply [VComplete F] [VField L] {ρ : OpAction Δ L} {φ : F →ᵥ L} (o : ρ.Over φ.toOpHom) (d : Δ) (a : L) : v (ρ d a) = v a :=
   o.v_eq (ρ d) (.id L) (fun x => by rw [o.fixes]; simp) (by simp) a

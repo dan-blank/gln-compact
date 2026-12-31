@@ -76,21 +76,4 @@ theorem Mod.exists_embedding (M : X.Mod) [Module.Finite X.A M] :
   choose a ha using fun i => (Submodule.mem_span_range_iff_exists_fun X.A).1 (top.ge (Submodule.mem_top (x := c i)))
   exact ⟨t, ht, ∑ i, (∑ j, a i j • Finsupp.lapply (R := X.A) (M := X.A) j).smulRight (v i), fun m => by simp [← e, ← ha]⟩
 
-theorem Mod.exists_coresolution (M : X.Mod) [Module.Finite X.A M] :
-    ∃ (n : ℕ → ℕ) (d : ∀ i, Fin (n i) → X.G) (u : M ⟶ X.free (d 0)) (v : ∀ i, X.free (d i) ⟶ X.free (d (i + 1))),
-      (∀ m, v 0 (u m) = 0) ∧ (∀ i m, v (i + 1) (v i m) = 0) ∧ ∀ S, X.FlatOn S M → X.InjOn S u.hom ∧ X.ExactOn S u.hom (v 0).hom ∧
-        X.FlatOn S (Mod.coker u) ∧ ∀ i, X.ExactOn S (v i).hom (v (i + 1)).hom ∧ X.FlatOn S (Mod.coker (v i)) := by
-  choose n d u h using fun N : {N : X.Mod // Module.Finite X.A N} => have := N.2; N.1.exists_embedding
-  let C : ℕ → {N : X.Mod // Module.Finite X.A N} := fun i => i.rec ⟨M, ‹_›⟩ fun _ N => ⟨Mod.coker (u N), inferInstance⟩
-  let q (i) : X.free (d (C i)) ⟶ (C (i + 1)).1 := Mod.toQuot _ (u (C i)).hom.range
-  have ex (i) : Function.Exact (u (C i)).hom (q i).hom := LinearMap.exact_map_mkQ_range _
-  have su (i) : Function.Surjective (q i).hom := Submodule.mkQ_surjective _
-  refine ⟨fun i => n (C i), fun i => d (C i), u (C 0), fun i => q i ≫ u (C (i + 1)),
-    fun m => congr(u _ $((ex 0).apply_apply_eq_zero m)).trans (map_zero _),
-    fun i m => congr(u _ $((ex (i + 1)).apply_apply_eq_zero (q i m))).trans (map_zero _), fun S hS => ?_⟩
-  have fl (i : ℕ) : X.FlatOn S (C i).1 := i.rec hS fun i p => (h (C i) S p).2
-  have e (i) := (h _ S (fl (i + 1))).1.exactOn_comp.2 (.of_exact (ex i))
-  exact ⟨(h _ S (fl 0)).1, e 0, fl 1, fun i => ⟨(SurjOn.of_surjective (su i)).exactOn_comp.2 (e (i + 1)),
-    (((SurjOn.of_surjective (su i)).exactOn_comp.2 (.of_exact (ex (i + 1)))).flatOn_coker_iff (.of_surjective (su (i + 1)))).2 (fl (i + 2))⟩⟩
-
 end RamanujanBound.Variety

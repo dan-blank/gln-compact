@@ -52,8 +52,6 @@ def act (f : P → Cl) : P → Cl := fun z => j γ i z * f (γ⁻¹ • z)
 
 theorem act_mul (f) : j.act (γ * δ) i f = j.act γ i (j.act δ i f) := by ext; simp [act, j.mul, mul_smul, mul_assoc]
 
-theorem mul_act (f f') : (j * j').act γ i (f * f') = j.act γ i f * j'.act γ i f' := funext fun _ => mul_mul_mul_comm ..
-
 def Same : Prop := ∀ γ, ∀ᶠ i : σ in σ.𝒰, j γ i = j' γ i
 
 section
@@ -132,9 +130,6 @@ protected theorem prod {s : Finset α} {j : α → Cocycle σ P Γ} {ρ : α →
 
 protected theorem comap (h : j.Keeps ρ) {u : Γ' →* Γ} {φ : Q → P} (k e) {v : H' → H} (d : ∀ γ g, v (γ • g) = u γ • v g) :
     (j.comap u φ k e).Keeps fun i g z => ρ i (v g) (φ z) := fun γ => (h (u γ)).mono fun i h g z => by simp [d, e, h]
-
-theorem apply_smul (h : j.Keeps ρ) (γ : Γ) : ∀ᶠ i : σ in σ.𝒰, ∀ g z, ρ i (γ • g) (γ • z) = ‖j γ i (γ • z)‖₊ * ρ i g z :=
-  (h γ).mono fun i h g z => by simp [← h (γ • g)]
 
 end Keeps
 

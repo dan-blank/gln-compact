@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.QuantitativeTransport.OrdinaryComplexes.UniformStability
+import GaussianModel.FormsAsCovers.QuantitativeTransport.OrdinaryComplexes.SmallTwists
 import GaussianModel.FormsAsCovers.PresentedModules.Heart.TwistClass
 
 set_option backward.isDefEq.respectTransparency false
@@ -42,33 +42,5 @@ theorem exists_brief (d : Divisible 𝔸) {ξ : ℚ} {N} (V : Short.Brief (centr
     exact (coneCongr (f := ((onMod 𝔸 R).map x.hom).app X) (f' := ((onMod 𝔸 R).map (i.inv ≫ x.hom ≫ j.hom)).app Y)
       (Functor.mapIso _ e ≪≫ ((onMod 𝔸 R).mapIso i).app Y) (Functor.mapIso _ e ≪≫ ((onMod 𝔸 R).mapIso j).app Y)
       (by simpa [-NatTrans.naturality, -NatTrans.naturality_assoc] using (((onMod 𝔸 R).map x.hom).naturality_assoc e.hom (((onMod 𝔸 R).map j.hom).app Y)).symm)).symm
-
-theorem nonempty_frame [NeZero r] (l : Levels 𝔸) : Nonempty (Frame l.divisible) := by
-  obtain ⟨C, τ, good, size, narrow, computes⟩ := Short.exists_uniform l
-  let σ (c : Coeffs) : Stability (𝔸.Mod c.R) := (τ c).rotate (2 * (r + 1) * π)
-  have mass (c X) : (σ c).mass X = (τ c).mass X := congrFun (Stability.mass_rotate _) X
-  suffices key : ∀ {θ ε : ℝ} {ξ : ℚ}, |θ| < π / 2 → 0 < ε → 0 < ξ → ∃ (V : Ordinary 𝒜) (w : ℝ), 0 < w ∧ V.length = 4 * (r + 1) ∧
-      V.IsIn (l.divisible.deg '' Set.Icc 0 ξ) ∧ ∀ (c : Coeffs) (X : 𝔸.Mod c.R) (J : Finset ℤ),
-        ∑ n ∈ J, |w * ((V.apply X).obj.hl 0 n).toReal - (σ c).rk θ (X⟦n - middle r⟧)| ≤ ε * (σ c).mass X by
-    refine ⟨⟨σ, fun c => ?_, ⟨max C 1, by positivity, fun c X => mass c X ▸ ?_⟩, fun ξ p => (narrow ξ p).imp fun K h c X k => ⟨(h c X k).1.mono, (h c X k).2.mono⟩,
-      fun θ m ε pos => ?_⟩, fun c _ _ _ m p q => let ⟨V, w, a, b, s, h⟩ := key m p q; ⟨V, w, a, b, s, h c⟩⟩
-    · have g := good_rotate (good c) (2 * (r + 1) * π)
-      rwa [Complex.exp_eq_one_iff.2 ⟨r + 1, by push_cast; ring⟩, one_smul] at g
-    · exact ⟨(size c X).1.trans (mul_le_mul_of_nonneg_right (le_max_left ..) (FinPart.isNorm.nonneg X)),
-        (size c X).2.trans (mul_le_mul_of_nonneg_right (le_max_left ..) (Stability.mass_nonneg ..))⟩
-    obtain ⟨V, w, a, -, s, h⟩ := key m pos one_pos
-    have sub := Set.image_mono (f := l.divisible.deg) (show Set.Icc (0 : ℚ) 1 ⊆ _ from Set.Icc_subset_Ici_self)
-    exact ⟨V, ⟨w, a.le⟩, fun x m => ⟨fun i => sub ((s x m).1 i), fun i => sub ((s x m).2 i)⟩, h⟩
-  intro θ ε ξ m pos ξ0
-  obtain ⟨V, N, p, h⟩ := computes θ m ε pos ξ (mod_cast ξ0)
-  obtain ⟨W, len, degrees, iso⟩ := exists_brief l.divisible V
-  refine ⟨W, N⁻¹, inv_pos.2 p, len, degrees, fun c X J => ?_⟩
-  rw [mass]
-  refine le_of_eq_of_le (Finset.sum_congr rfl fun n _ => ?_) (h c X J)
-  have e : h₀ ((action l.divisible c.R).apply V (X⟦n⟧)) = h₀ ((W.apply X)⟦n⟧) := congrArg ENNReal.toReal (Large.cohomologyLength_congr₂ ((isFin _).ι.mapIso
-    (((action l.divisible c.R).shift V X n).some ≪≫ (shiftFunctor _ n).mapIso (iso c.R X X (.refl _)).some)) 0 0)
-  beta_reduce
-  rw [← h₀_shift, ← e, div_eq_inv_mul, show θ + n * π = θ - 2 * (r + 1) * π + (n - middle r : ℤ) * π by simp only [middle]; push_cast; ring, ← Stability.rk_shift,
-    ← rk_rotate (τ c)]
 
 end FormsAsCovers.Rate.Fast

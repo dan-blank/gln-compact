@@ -34,40 +34,7 @@ theorem IsBaseLattice.eventually_cover_rows_regular (sound : IsSound a₀ f H) (
   refine nearlyRegular_of_gap_le (fin.lattice k.pos.le ((sound.room (by linarith)).convex H.2) H) fun n m => le_of_eq_of_le (congrArg₂ (fun a b => gap 𝔤 _ _ (cover f _ a _) (cover f _ b _)) ?_ ?_) (small n m)
   exacts [show _ + t • (n • H.1 - H.1) = _ by module, show _ + t • n • H.1 = _ by module]
 
-omit [NeZero d] in
-theorem IsBaseLattice.tendsToZero_cover (deep : IsDeepInProduct l f Z') (le : Z ≤ Z') (near : TendsToZero l fun i => 𝔤 (Z' i) (Z i)) (cv : IsConvex D) :
-    TendsToZero l fun i => 𝔤 (cover f (A i) D (Z' i)) (cover f (A i) D (Z i)) := ENNReal.tendsto_nhds_zero.2 fun ε pos => by
-  have half := ENNReal.half_pos pos.ne'
-  filter_upwards [Tendsto.eventually_le_const half (near.mul _ (κ.free.finite cv)), Below.iff.1 (deep.below κ.free cv) _ half, k.deep.finite κ.free cv] with i gap size fin
-  refine ENNReal.le_of_add_le_add_right fin ((Gauge.add_of_le _ (cover_mono f le_rfl (le i)) bot_le).trans_le (size.trans ?_))
-  refine (add_le_add_left ((mul_le_mul_right (Gauge.triangle 𝔤 _ (Z i) ⊥) _).trans ((mul_add ..).trans_le (add_le_add gap (le_cover (f := f) (k.full i) le_rfl)))) _).trans_eq ?_
-  rw [add_right_comm, ENNReal.add_halves]; rfl
-
-theorem IsBaseLattice.margin (more : IsBaseLattice H.1 l f Z') (base : ∀ i, E i ∈ B.cone) (keeps : ∀ i, ∀ s ∈ secs X (E i), Z i ≤ (Z' i).comap ((A i).y (raise s)))
-    (near : TendsToZero l fun i => 𝔤 (Z' i) (Z i)) (room : HasRoom D H.1) (pos : 0 < ε) :
-    ∀ᶠ δ : ℝ in 𝓝[>] 0, ∀ᶠ i in l, 𝔤 (cover f (A i) (D + t • δ • (H.1 + E i)) (Z i)) (cover f (A i) D (Z i)) ≤ ε := by
-  have half := ENNReal.half_pos pos.ne'; have cv := room.convex H.2
-  obtain ⟨θ, small, p, -⟩ := ((more.deep.margin H.2 k.large room half).and (room.eventually H.2)).exists
-  have large := large_smul (half_pos p) k.large; have low := isConvex_add₂ cv (isConvex_smul H.2 (θ / 2)); have top := isConvex_add₂ (isConvex_smul H.2 (θ / 2)) low
-  filter_upwards [Ioo_mem_nhdsGT one_pos, Ioo_mem_nhdsGT (div_pos (half_pos p) k.pos)] with δ a b
-  filter_upwards [small top (rank_mono (le_of_eq (by module))), k.finite, Tendsto.eventually_le_const half
-    (k.tendsToZero_cover more.deep (fun i v m => by simpa using keeps i 1 (one_mem_secs_of_nonneg (k.nonneg (base i))) m) near cv)] with i z fin last
-  refine (Gauge.triangle ..).trans ((add_le_add (z ((Gauge.mono_left _ (sup_le_sup (cover_mono f ?_ le_rfl) (cover_mono f (le_add_of_nonneg_right large.nonneg) le_rfl))).trans
-    (trade_le f k.shares low (B.cone.smul_mem k.pos.le (base i)) large (k.full i) (more.full i) (keeps i) (fin top)))
-      (le_cover (more.full i) (sub_le_self _ (smul_nonneg p.le k.large.nonneg)))) last).trans_eq (ENNReal.add_halves _))
-  rw [smul_smul, smul_add, ← add_assoc, add_comm (t • E i)]
-  exact add_le_add (add_le_add_right (smul_le_smul_of_nonneg_right ((lt_div_iff₀' k.pos).1 b.2).le k.large.nonneg) _)
-    (smul_le_smul_of_nonneg_right (mul_le_of_le_one_right k.pos.le a.2.le) (k.nonneg (base i)))
-
 end
-
-theorem IsBaseLattice.tendsToZero_spot {A : I → MatrixSequenceModule X} {W : ∀ i, (P → ℝ) → (A i).Sub} {F : I → P → ℝ} (k : IsBaseLattice H.1 l f fun i => W i (c • H.1 + F i)) (hull : ∀ i, IsHull (A i) (W i)) (pos : 0 < c)
-    (base : ∀ i, F i ∈ B.cone) (room : HasRoom D H.1) (m : U ∈ B.cone) : TendsToZero l fun i => 𝔤 (cover f (A i) (D + U) (W i (c • H.1 + F i))) (cover f (A i) (D + t • F i) (W i (c • H.1))) := by
-  refine (TendsToZero.add (ENNReal.tendsto_nhds_zero.2 fun ε ε0 => ?_) (tendsToZero_trade H.2 k.large room hull k.shares k.pos (fun _ => hasRoom pos) (fun i => ⟨base i, k.nonneg (base i)⟩) k.deep).2).mono
-    fun i => Gauge.triangle ..
-  obtain ⟨θ, small, p, -⟩ := ((k.deep.eventually_gap H.2 k.large room k.shares k.full ε0).and (room.eventually H.2)).exists
-  have up := smul_nonneg p.le k.large.nonneg
-  exact (small U m (k.nonneg m)).mono fun i => (Gauge.mono _ (cover_mono f (add_le_add_left (le_add_of_nonneg_right up) _) le_rfl) (cover_mono f (sub_le_self _ up) le_rfl)).trans
 
 variable (f H α s) in
 abbrev lattice {A : MatrixSequenceModule X} (Z : A.Sub) (h : (convex P).Convex) (a : Deg h) := cover f A (t • (α • H.1 + s • h.1) + t • a.1) Z

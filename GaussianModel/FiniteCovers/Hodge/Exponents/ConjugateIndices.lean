@@ -1,4 +1,4 @@
-import GaussianModel.FiniteCovers.Statement.HodgeExponents
+import Mathlib.NumberTheory.NumberField.CMField
 import GaussianModel.FiniteCovers.Assembly.CuspForms
 import GaussianModel.FiniteCovers.Assembly.Reciprocity
 import GaussianModel.FiniteCovers.CuspForms.InfinitesimalCharacter
@@ -16,33 +16,6 @@ open scoped Classical ComplexConjugate
 
 variable {F : Type} [Field F] [NumberField F] {f : RankTwoForms.Statement.Eigenform F} {s t μ : (F →+* ℂ) → ℂ} {η : Class F →ₜ* Circle} {τ : F →+* ℂ}
 
-def leg (τ : F →+* ℂ) (z : ℂ) := Statement.atEmbedding τ (2 / (InfinitePlace.mk τ).mult * z)
-
-theorem embAt_leg (σ τ : F →+* ℂ) (z) : embAt σ (leg τ z) = (if σ = τ then z else 0) + if σ = conjugate τ then conj z else 0 := by
-  have : ((InfinitePlace.mk τ).mult : ℂ) ≠ 0 := Nat.cast_ne_zero.2 InfinitePlace.mult_ne_zero
-  simp only [leg, embAt_atEmbedding, map_mul, map_div₀, map_natCast, map_ofNat]
-  split_ifs <;> field_simp <;> ring
-
-theorem sum_leg (μ : _ → ℂ) (τ : F →+* ℂ) (z) : ∑ σ, μ σ * embAt σ (leg τ z) = μ τ * z + μ (conjugate τ) * conj z := by
-  simp [embAt_leg, mul_add, Finset.sum_add_distrib]
-
-theorem leg_conj (τ : F →+* ℂ) (z) : leg (conjugate τ) z = leg τ (conj z) := embAt_ext fun σ => by simp [embAt_leg, add_comm]
-
-theorem localAdele_exp (τ : F →+* ℂ) (z) : localAdele τ (unitExp z) = (archIdele (expUnit (leg τ z))).1 := by
-  have e (x) : Statement.infiniteAdele (F := F) x = GaussianFoundations.Ideles.withArch x 0 := rfl
-  refine GaussianFoundations.Ideles.Adele.ext (embAt_ext fun σ => ?_) (by simp [localAdele, e])
-  simp only [localAdele, e, map_add, map_one, GaussianFoundations.Ideles.arch_withArch, GaussianFoundations.Ideles.arch_archIdele, embAt_expUnit, embAt_leg, embAt_atEmbedding,
-    InfinitePlace.mult, InfinitePlace.isReal_mk_iff, ComplexEmbedding.isReal_iff]
-  split_ifs <;> first | (exfalso; grind) | (simp [unitExp, Complex.exp_add]; try ring)
-
-theorem type_leg (h : HasType η μ) (τ z) : η (archIdele (expUnit (leg τ z))) = unitaryExpCharacter (μ τ) z := by
-  have re (z) : (μ τ * z + μ (conjugate τ) * conj z).re = 0 :=
-    Real.exp_eq_one_iff _ |>.1 (by rw [← Complex.norm_exp, ← sum_leg, ← h, Circle.norm_coe])
-  have : μ (conjugate τ) = -conj (μ τ) := by
-    have a := re 1; have b := re .I
-    apply Complex.ext <;> simp at a b ⊢ <;> linarith
-  rw [h, sum_leg, this, unitaryExpCharacter, map_mul]; ring_nf
-
 variable {L : Lin} [World L] [GaussianFoundations.Integers.Large L] {Θ : GaussianFoundations.Integers.Theta L} {Z : Flow} {N : GaussianFoundations.Integers.Cover Θ Z} {Λ : Labels N F}
   {ι : QuaternionForms.WeilReal →ₜ* Z} {m : Z ⧸ Λ.group → ℂ} {d : ℕ} {g : Z}
 
@@ -51,17 +24,6 @@ structure Usual : Prop where
   equipped : LanglandsGroupTheory.Equipped L
   absolute : LanglandsGroupTheory.IsAbsolute N
   inf : IsInfinite N ι
-
-theorem roots_one (A : Matrix (Fin 1) (Fin 1) ℂ) : A.charpoly.roots = {A.trace} := by
-  obtain ⟨x, e⟩ := Multiset.card_eq_one.1 (show A.charpoly.roots.card = 1 by simp [IsAlgClosed.card_roots_eq_natDegree])
-  simp [Matrix.trace_eq_sum_roots_charpoly, e]
-
-theorem exists_unitary {G : Type} [Group G] [TopologicalSpace G] {φ : G → ℂ} :
-    Automorphic.IsChar d φ → ∃ ρ : G →ₜ* Matrix.unitaryGroup (Fin d) ℂ, ∀ x, (ρ x).1.trace = φ x :=
-  fun ⟨ρ, c, u, e⟩ => ⟨⟨ρ.codRestrict _ u, c.subtype_mk _⟩, e⟩
-
-theorem eq_atCoset {u} {x : Λ.group} : x.1 = g * ι (toWeil u) * g⁻¹ ↔ x = atCoset Λ ι g⁻¹ u := by
-  rw [Subtype.ext_iff, show (atCoset Λ ι g⁻¹ u).1 = g⁻¹⁻¹ * _ * _ from rfl, inv_inv]
 
 namespace Usual
 variable (U : Usual N ι)
@@ -115,31 +77,6 @@ variable (Λ) in
 def label := (U.exists_label Λ).choose
 
 theorem label_spec : HasCover Λ ι η μ m → ∀ c, m c = -μ (U.label Λ c) := (U.exists_label Λ).choose_spec
-
-theorem trace_eq {χ : Join.Unitary Λ.group 1} (e : HasEigenvalues Λ χ fun v => {(η (primeClass v) : ℂ)}) (g : Z) (z) :
-    (χ (atCoset Λ ι g (unitExp z))).1.trace = (η (archIdele (expUnit (leg (U.label Λ g) z))) : ℂ)⁻¹ := by
-  obtain ⟨μ, type⟩ := exists_type η
-  obtain ⟨m, cover⟩ := U.cover Λ type
-  obtain ⟨ψ, c, w, k⟩ := cover.2
-  obtain ⟨ρ, tr⟩ := exists_unitary c
-  rw [Join.trace_eq e (ρ' := ρ) (k.mono fun v k u f => by rw [roots_one, tr, k u f]), tr, w, type_leg type]
-  simp [waves_apply, U.label_spec cover, unitaryExpCharacter, ← Complex.exp_neg, neg_add_eq_sub]
-
-theorem hasLabel_iff : HasLabel Λ ι g τ ↔ U.label Λ ↑g⁻¹ = τ := by
-  constructor
-  · intro h
-    obtain ⟨η, μ, type, -, inj⟩ := exists_separating F
-    obtain ⟨d, χ, e⟩ := ((Join.represents_character U.equipped Θ η).absolute U.absolute).2 Λ
-    obtain rfl : d = 1 := Join.dimension_eq e (by simp)
-    refine inj (exponentialCharacter_injective (funext fun z => inv_injective ?_))
-    rw [← type_leg type, ← type_leg type, ← U.trace_eq e]
-    exact h η χ e _ _ _ (eq_atCoset.2 rfl) (localAdele_exp τ z).symm
-  · rintro rfl η χ e u x y a b
-    obtain ⟨z, rfl⟩ := unitExp_surjective u
-    rw [eq_atCoset.1 a, U.trace_eq e, Units.ext (b.trans (localAdele_exp ..))]
-
-variable (Λ) in
-theorem exists_hasLabel (τ) : ∃ g, HasLabel Λ ι g τ := ⟨((U.label Λ).symm τ).out⁻¹, U.hasLabel_iff.2 (by simp)⟩
 
 theorem parameters (h : ∀ σ, HasExponents f.φ σ (s σ) (t σ)) {ρ : Join.Unitary Λ.group d} (e : HasEigenvalues Λ ρ (satake f)) (g : Z) (z) :
     (ρ (atCoset Λ ι g (unitExp z))).1.trace = unitaryExpCharacter (-s (U.label Λ g)) z + unitaryExpCharacter (-t (U.label Λ g)) z := by

@@ -78,13 +78,5 @@ theorem exists_diagonal_larger {f} (r : Maass.Legs.Restricts N' N f) (𝓔 : Enl
     exact h _ _ o
   exact ⟨g, _, z, d, fun _ => lim _⟩
 
-theorem exists_diagonal (𝓔 : Enlargement N k E) {ξ : PartialFieldEmb N.field k} (first : ∀ ⦃ι : Type⦄ [Finite ι] ⦃A : L.Sub ι⦄, N.field A → e A = j (ξ A))
-    {x : ∀ i, SitedFieldEmbedding E (P i).V.K} (const : ∀ i, (x i).comp 𝓔.const = (P i).diag.comp j)
-    (second : ∀ i (ι : Type) [Finite ι] (A : L.Sub ι), N.field A → x i (𝓔.old A) = s.leg (F i) A) (V : ValuedProd 𝒰 (fun i => (P i).V.K) M) :
-    ∃ y : SitedFieldEmbedding E V.K, IsDiagonal 𝓔 ξ y ∧ ∀ {ι : Type} [Finite ι] (X : E.Sub ι), y X = V.lim fun i => x i X := by
-  obtain ⟨g, y, (rfl : g = 1), d, e⟩ := s.exists_diagonal_larger big circle (f := .id Z) ⟨le_rfl, Function.surjective_id, fun _ => rfl, fun _ _ _ => rfl⟩ 𝓔 first
-    (fun _ => .id) const second V
-  exact ⟨y, d, by simpa [𝓔.act.one_apply] using @e⟩
-
 end Sheet
 end SteinbergForms.Sheets

@@ -111,9 +111,6 @@ theorem exists_along_on {S : Set Site} (s : S.Countable) {R} (r : R.Countable) (
   conv_rhs => rw [← On.fixed a e, ← Hom.map_graph]
   simp [-Hom.map_graph]
 
-theorem len_ball_le (M : K.Mod a) (p : 0 ≤ t) : len (ball 0) (M ⊔ ball t) ≤ t * (Nat.card a - rk (fib M)) := by
-  simpa using len_sup_twist_le (ball 0) M p
-
 theorem len_sub_le (M Z : K.Mod a) (A B : K.Sub a) (p : 0 ≤ t) (l : twist t M ≤ Z) : len M (Z ⊔ sub A) ≤ len M (Z ⊔ sub B) + t * exc B A := by
   have w : M ≲ Z := ⟨t, l⟩
   have h := len_mono_right M (show Z ⊔ sub B ≤ Z ⊔ sub A ⊔ sub B by order)

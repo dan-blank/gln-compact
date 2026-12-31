@@ -91,12 +91,4 @@ theorem joined (h : ∀ i, (𝒴.Y i).Joined (Z i) E κ (M i)) (pκ : 0 < κ) (p
   L.joined_of h pκ p int fun _ d => L.gauss.length_eq_zero (t := θ) ((d.and (Fibre.low_coe.1 low)).mono fun x h =>
     Bop.deep_iff.1 (Deep.mul h.1 h.2 (by cases L.side Z x <;> simp [p.2]))) _
 
-theorem length_lt (h : ∀ i, (𝒴.Y i).Joined (Z i) E κ (M i)) (pκ : 0 < κ) (mass : 0 < L.gauss.mean.prob {x | L.side Z x}) {u : Bool → _}
-    (int : ∀ p, L.Integral (.std n fun _ => κ / 4) (u p)) (low : ∀ p, L.Low (if L.side Z · = p then 1 else 0) (u p)) : L.gauss.length 0 1 (u true + u false) < 1 := by
-  have := L.gauss.mean.mono_ae (f := fun x => lenIn 0 1 ((u true + u false) x) + if L.side Z x then 1 / 4 else 0) (g := fun _ => 1) <| by
-    filter_upwards [L.joined h pκ ⟨one_pos, le_rfl⟩ (by simpa using int false) (low false), Fibre.low_coe.1 (low true)] with x a b
-    have : Deep (if L.side Z x then 1 / 4 else 0) (u true x + u false x) := (Deep.mono b (by split <;> norm_num)).add (a.mono (by split <;> norm_num))
-    grw [lenIn, Pi.add_apply, len_mono_left (inf_le_of_left_le (Bop.deep_iff.1 this)) _]; split <;> norm_num [len_ball_ball]
-  simp [Weight.ite_const] at this; exact lt_of_lt_of_le (lt_add_of_pos_right _ (by positivity)) this
-
 end SteinbergForms.Canonical.Sequence.Limit

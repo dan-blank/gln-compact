@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.RoundTests.DoubleTestSpecialFibre
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.Main
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.DoubleTest
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.SingleCell.LinearDensityLimit
 
 set_option backward.isDefEq.respectTransparency false

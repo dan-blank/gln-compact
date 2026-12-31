@@ -35,7 +35,6 @@ theorem continuous_twistAt (p : 0 < a) : Continuous (twistAt v a) :=
   (LipschitzWith.of_dist_le' (K := a⁻¹) fun s t => (dist_twistAt_le p s t).trans_eq (div_eq_inv_mul ..)).continuous
 
 theorem on_redAt (h : On S X) : On S (redAt v a X) := let ⟨T, s, c, e⟩ := h; ⟨T, s, c, fun g f => by simp [e g f]⟩
-theorem on_imAt (h : Lies S F) : On S (imAt v a F) := let ⟨T, s, c, e⟩ := h; ⟨T, s, c, fun g f => by simp [e g f]⟩
 @[simp] theorem on_twistAt : On S (twistAt v a t) := ⟨∅, by simp⟩
 
 theorem rk_inf_pow_redAt {Z : (Loc v a).Sub ι} (z : On S Z) (q : On Sᶜ Q) : rk (Z ⊓ (redAt v a Q).pow ι) = rk Z * rk Q := by
@@ -58,23 +57,12 @@ theorem redAt_sup_iff : redAt v a (X ⊔ X') = redAt v a X ⊔ redAt v a X' ↔ 
   refine ⟨fun e => eq_of_le_of_rk_le (Lax.inf_le ..) ?_, fun e => (eq_of_le_of_rk_le (Lax.sup_le ..) ?_).symm⟩ <;>
     rw [← e] at k <;> simp only [Spec.rk_eq] at k ⊢ <;> linarith
 
-theorem redAt_tens (h : Indep X Y) : redAt v a (X.tens Y) = (redAt v a X).tens (redAt v a Y) := by
-  obtain ⟨S, x, y⟩ := id h
-  exact eq_of_le_of_rk_le ((Lax.inf_le ..).trans_eq (by simp [tens])) (by simp [rk_tens_redAt (on_redAt x) y, rk_tens h])
-
 theorem redAt_inf_pow (h : Indep X Q) : redAt v a (X ⊓ Q.pow ι) = redAt v a X ⊓ (redAt v a Q).pow ι := by
   obtain ⟨S, x, y⟩ := id h
   exact eq_of_le_of_rk_le ((Lax.inf_le ..).trans_eq (by simp)) (by simp [rk_inf_pow_redAt (on_redAt x) y, rk_inf_pow h])
 
 theorem redAt_inf_indep (h : Indep R Q) : redAt v a (R ⊓ Q) = redAt v a R ⊓ redAt v a Q := by simpa using redAt_inf_pow (v := v) (a := a) h
 theorem redAt_sup_indep (h : Indep R Q) : redAt v a (R ⊔ Q) = redAt v a R ⊔ redAt v a Q := redAt_sup_iff.2 (redAt_inf_indep h)
-
-theorem sup_inf_redAt {Z Z' : (Loc v a).Sub Unit} (z : On S Z) (z' : On S Z') (q : On Sᶜ Q) :
-    (Z ⊔ Z') ⊓ redAt v a Q = Z ⊓ redAt v a Q ⊔ Z' ⊓ redAt v a Q := by
-  refine (eq_of_le_of_rk_le (by order) ?_).symm
-  have := rk_sup_add_inf (Z ⊓ redAt v a Q) (Z' ⊓ redAt v a Q)
-  rw [← inf_inf_distrib_right, rk_inf_redAt ((On S).inf z z') q, rk_inf_redAt z q, rk_inf_redAt z' q] at this
-  rw [rk_inf_redAt ((On S).sup z z') q]; linear_combination rk Q * rk_sup_add_inf Z Z' - this
 
 theorem inf_sup_redAt {Z Z' : (Loc v a).Sub Unit} (z : On S Z) (z' : On S Z') (q : On Sᶜ Q) :
     Z ⊓ Z' ⊔ redAt v a Q = (Z ⊔ redAt v a Q) ⊓ (Z' ⊔ redAt v a Q) := by

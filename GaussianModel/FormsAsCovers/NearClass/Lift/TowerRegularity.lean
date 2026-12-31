@@ -95,22 +95,5 @@ def source [NeZero d] (p : 0 ≤ H.1) : Source (frame T H) X.σ X.S where
     exact (congrArg (Rk · ⊥ |>.toReal) (Tower.Γ_eq u)).trans ((congrArg _ (Tower.Rk_limΓ u)).trans (ENNReal.toReal_ofReal (Tower.vol_nonneg u)))
   seen g := ⟨_, (X.sees_Γ g).choose_spec.seen⟩
 
-theorem thick_lift {β ν ℛ} (Y : Lifting X.ambient β ν ℛ) : IsThick (Y.j.comp X.j) (Y.T.comp X.ambient.toOwnSubring) homes := by
-  have le : {home} ⊆ homes := singleton_subset_iff.2 (.inl rfl)
-  have lies {Z} {s : T.Ring} (o : ∀ n, Lies Z (s n)) : Lies ({home} ∪ even '' Z) (Y.T (X.ambient.toOwnSubring s)) :=
-    Y.like.lies _ ((X.thick.lies o).mono (union_subset_union_left _ X.thick.subset))
-  refine ⟨countable_odd_index_set, odd_index_set_subset_range_odd, fun a => ?_, fun {g f} p q s => ?_, fun o => (lies o).mono (union_subset_union_left _ le), fun v _ l => ?_⟩
-  · have e : X.ambient.own.subtype (X.ambient.toOwnSubring fun _ => emb _ _ a) = _ := X.thick.const a
-    exact (Y.like.const _ (e ▸ (Variety.lies_ev _).mono disjoint_halves.subset_compl_right)).trans ((congrArg _ e).trans (Variety.map_ev ..))
-  · obtain ⟨f', p', q'⟩ := Grand.Lift.exists_even g
-    refine ((lies fun _ => Nominal.lies _).congr ?_).trans (Y.like.smul _ (X.ambient.toOwnSubring (g • s)) (forall_mem_range.1 q')
-      (X.thick.smul p' (fun _ m => q' _ (X.thick.subset m)) s))
-    rintro t (rfl | ⟨t, -, rfl⟩); exacts [(q _ (le rfl)).trans (q' _ ⟨_, rfl⟩).symm, (p t).trans (p' t).symm]
-  refine (Diffuse.like (y := X.ambient.toOwnSubring _) (X.thick.diffuse v l) Y.like X.thick.countable X.thick.subset (X.thick.lies_even _) fun c o => ?_).mono le
-  replace o := o.mono disjoint_halves.subset_compl_right
-  exact ⟨fun b _ e f _ far => ((lies_move e o).apart (Grand.Lift.lies_range f b)
-    (disjoint_left.2 <| by rintro _ ⟨t, m, rfl⟩ ⟨u, q⟩; exact far t m u q.symm)).commute,
-    o.mono subset_union_right⟩
-
 end Embedded
 end FormsAsCovers.Near.Lift

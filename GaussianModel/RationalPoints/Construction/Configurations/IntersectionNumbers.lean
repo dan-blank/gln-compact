@@ -59,7 +59,6 @@ theorem chi_comm : g.chi s x v = g.chi s v x := der₂_comm ..
 section
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [ShiftRightModule S E] [FiniteDimensional ℝ E] (f : ShiftEquivariantMap E (I → S.N)) (x v : E)
 
-theorem kappa_degree : (Form.comap f (g.degree s)).kappa x v = g.mixed s (f x) (f v) := ext_inner_right ℝ (by simp [Form.inner_kappa, inner_mixed])
 theorem kappa_chern : (Form.comap f (g.chern s)).kappa x v = g.kappa s (f x) (f v) := ext_inner_right ℝ (by simp [Form.inner_kappa, inner_kappa])
 
 theorem error_eq : g.error s (f x) (f v) = g.chi s (f x) (f v) / g.rank s - (Form.comap f (g.chern s)).ch x v := by

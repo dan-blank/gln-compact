@@ -1,7 +1,6 @@
 import GaussianModel.RankTwo.MainComponent.Curve.MaximumPrinciple
 import GaussianModel.RankTwo.MainComponent.Curve.LayerBound
 import GaussianModel.RankTwo.MainComponent.Curve.Sharpness
-import GaussianModel.RankTwo.MainComponent.Curve.ExactExponents
 
 noncomputable section
 namespace RankTwoForms.Component
@@ -33,37 +32,6 @@ theorem dim_sup_le_gaussShare (y : 𝓢.Has 𝒰 N Y m 0) (j : 𝓢.Has 𝒰 N J
   · rw [integral_add (m.integrable_comp fun x => ∫ τ in 0..x + d, (τ + b - k)⁺) (integrable_const _)]; simp
 
 variable [Unbounded (𝒰 : Filter I)]
-
-theorem le_gaussShare (l : Y ≤ N.lat) (p : 0 ≤ k) (big : 𝓢.LengthLe 𝒰 κ N (fun i => twist k (N.lat i)) Y 0) (t : ℝ) : t - k ≤ 𝓢.gaussShare 𝒰 N Y t := by
-  have n := h.sized
-  let Z := N.lat ⊓ fun i => twist (-k) (Y i)
-  have z : Z ≤ N.lat := inf_le_left
-  have near : 𝓢.LengthLe 𝒰 κ N N.lat Z 0 := ((big.twist (-k)).mono (Z := N.lat) (by simp) le_rfl).of_len_le fun i w => ⟨.inf .rfl w, (len_inf ..).le⟩
-  have s := n.gaussShare_mono (𝒰 := 𝒰) (Y := fun i => twist k (Z i)) (fun i => twist_le_iff.2 inf_le_right) l (le_refl t)
-  rw [gaussShare_twist z] at s
-  suffices ∀ t ∈ Set.Ioc 0 b, t ≤ 𝓢.gaussShare 𝒰 N Z t by
-    refine le_trans ?_ s
-    obtain q | q := le_or_gt (t - k) 0
-    · exact q.trans (n.gaussShare_nonneg z _)
-    have pos := lt_min q h.flat.snd_pos
-    refine (one_le_div q).1 (((one_le_div pos).2 (this _ ⟨pos, min_le_right ..⟩)).trans <|
-      le_of_tendsto_of_tendsto' ((n.tendsto_gaussShare z _).div_const _) ((n.tendsto_gaussShare z _).div_const _) fun i => ?_)
-    simp only [div_right_comm _ (𝓢.w _)]
-    exact div_le_div_of_nonneg_right (𝓢.g.shareAt_mono (min_le_left ..) le_rfl (z i) _ pos) (n.rank_pos i).le
-  refine fun t ⟨q, i⟩ => le_of_mul_le_mul_left ?_ h.flat.fst_pos
-  by_contra! lt
-  obtain ⟨d, d₀, small⟩ := exists_pos_of_lt (f := fun d => (a + d) * (d + b - t + 𝓢.gaussShare 𝒰 N Z t)) (c := a * b) (by linarith)
-  have j : 𝓢.Has 𝒰 N _ 0 t := has_twist_lat q.le (fun _ => q.le) le_rfl
-  have one := h.dim_sup_le_gaussShare (has_zero z) j q.le le_rfl d₀.le (t := d) (by simp)
-  have two := n.dim_le_add_length (sup_le z j.le) (near.mono le_rfl le_sup_left) d 0
-  have three := (integral_slice (monotone_line (b - t)) d₀.le).2
-  rw [h.flat.dim_const d₀.le d₀.le] at two
-  rw [posPart_of_nonneg (by linarith)] at three
-  simp [add_sub_assoc] at one three
-  linarith [mul_le_mul_of_nonneg_left three (add_pos h.flat.fst_pos d₀).le, mul_lt_mul_of_pos_left small d₀]
-
-theorem gaussShare_largest (j : 𝓢.IsLargest 𝒰 κ N J m k) (p : 0 ≤ k) (top : m ≤ k) (l : k ≤ t) : 𝓢.gaussShare 𝒰 N J t = t - k :=
-  le_antisymm (by simpa [j.gauss, l] using h.flat.gaussShare_le_add (𝒰 := 𝒰) j.le t k) (h.le_gaussShare j.le p (j.ge (has_twist_lat p top le_rfl)) t)
 
 end Surface.IsFrame
 

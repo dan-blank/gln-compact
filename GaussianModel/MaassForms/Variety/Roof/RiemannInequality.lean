@@ -94,31 +94,6 @@ theorem surplus_of_moving (x : 𝓕.Rational X) (y : 𝓕.Rational Y) (p : 0 < c
   have : d * (c - a) * (ε / 2) ^ (d - 1) ≤ d * (c - a) * (ε / 2 + t * a) ^ (d - 1) := by gcongr; exact le_add_of_nonneg_right (by positivity)
   linear_combination d2 + this + d * c * u + (d : ℝ) * h ξ n
 
-theorem reaches_diskant (x : 𝓕.Rational X) (y : 𝓕.Rational Y) (n : Nef η) (cx : 𝓕.cls X = T • η) (l : 𝓕.cls Y ≤ η) (t0 : 0 ≤ T) (t1 : T < 1)
-    (h : power η - power (𝓕.cls Y) < (1 - T) ^ d * power η) (pos : 0 < ε) : Reaches 𝓕 ε X Y := by
-  obtain ⟨e, e0, room⟩ := exists_between (sub_pos.2 h)
-  obtain ⟨δ, d0, d1, small⟩ : ∃ δ > 0, δ < ε ∧ d * T * along (η + δ • 𝓕.rulings) η + δ < d * T * power η + e :=
-    exists_small ((small_lt pos).and (small_lt (by simpa [along_self]) (((continuous_along ..).const_mul _).add continuous_id)))
-  have p0 := power_nonneg n
-  have gap := sub_pos.2 t1
-  have nef := n.add (𝓕.nef_rulings.smul d0.le)
-  refine one_mul Y ▸ ((flow (φ := fun t => power (𝓕.cls Y) - power η + ((1 - t * T) ^ d * power η - t * e)) y x .one
-    (fun t => (((((hasDerivAt_mul_const T).const_sub 1).fun_pow _).mul_const _).fun_sub (hasDerivAt_mul_const e)).const_add _) (by fun_prop)
-    (fun t m => ?_) (by simp) (mul_pos gap d0) fun t m => ?_).mono (by nlinarith) le_rfl).reaches x.over
-  all_goals have lo : 1 - T ≤ 1 - t * T := by grw [m.2, one_mul]
-  · linear_combination room + power η * pow_le_pow_left₀ gap.le lo d + e * m.2
-  have z := gap.le.trans lo
-  have le : 𝓕.cls Y + t • (𝓕.cls 1 - 𝓕.cls X) + ((1 - T) * δ) • 𝓕.rulings ≤ (1 - t * T) • (η + δ • 𝓕.rulings) :=
-    (add_le_add (add_le_add l le_rfl) (smul_rulings_le (mul_le_mul_of_nonneg_right lo d0.le))).trans_eq (by rw [cls_one, cx]; module)
-  filter_upwards [(nef.smul z).up, n.up, lift_along ((1 - t * T) • (η + δ • 𝓕.rulings)) η, up_mono le] with k a b eq l ξ x l' _
-  have u := along_mono x a (l'.trans l) b
-  have v := mul_le_mul_of_nonneg_right (pow_le_one₀ (n := d - 1) z (sub_le_self _ (mul_nonneg m.1 t0)))
-    (sub_nonneg.2 (along_mono n nef (le_add_of_nonneg_right (𝓕.nef_rulings.smul d0.le).nonneg) n))
-  rw [eq, along_smul] at u
-  rw [along_self] at v
-  simp only [cls_one, cx, zero_sub, map_neg, map_smul, smul_eq_mul]
-  linear_combination d * T * (u + v) + small + δ * t0
-
 theorem sqrt_le_along (two : d = 2) (p : 0 ≤ 𝓕.inter (ξ * 𝓕.rulings)) (q : 0 ≤ 𝓕.inter (ξ * ξ)) (n : Nef η) :
     √(𝓕.inter (ξ * ξ)) * √(power η) ≤ along η ξ := by
   have hodge := hodge (c := 1) 𝓕.nef_rulings 0 ∅ (by simp)

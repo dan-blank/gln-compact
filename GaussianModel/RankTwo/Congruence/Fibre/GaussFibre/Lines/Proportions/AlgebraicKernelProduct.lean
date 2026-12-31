@@ -105,11 +105,4 @@ theorem algebraic_sup (a : F.Algebraic F.typicalPt A d) (b : F.Algebraic F.typic
     simpa only [pow_unit] using! F.limit.lim_sup_pow disjoint_compl_right (.of_forall fun i => ox i _ (farDir (F.p i) (z i).2)) (.of_forall fun i => oy i _ (farDir (F.p i) (z i).2))]
   grw [dist_sup_sup]; linarith [h.1, h.2]
 
-theorem algebraic_of_plain {Ω : Lin} [Tensor Ω] [Complete Ω] {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {f s} (h : sampledSystem₂ ⊤ A = (F.sample R f).plain s) :
-    F.Algebraic F.typicalPt A ((1 / 2) ^ s.card * Member.degree s 0) ∧ ∀ z, rk (A z) = 1 - (1 / 2) ^ s.card := by
-  have a := F.algebraic_plain F.typicalPt R f s; rw [← h] at a
-  refine ⟨by simpa only [top_inf_eq] using Far.algebraic_samp_kernel_iff.1 a, fun z => ?_⟩
-  have r : (sampledSystem₂ ⊤ A).rank z = (1 / 2) ^ s.card := h ▸ Sample.rank_plain (F.sample R f) ..
-  rw [← r]; simp [exc]
-
 end RankTwoForms.Congruence.Fibre.Lines

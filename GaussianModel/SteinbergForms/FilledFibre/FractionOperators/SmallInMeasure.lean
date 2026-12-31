@@ -209,9 +209,6 @@ theorem tensor (h : Small t ε a) (k : Deep s c) (n : S.Countable) (o : a.On S�
 
 end Small
 
-theorem small_of_len (l : a.len t ≤ (t - θ) * ε) (p : θ < t := by linarith) : Small θ ε a :=
-  (small_count θ a).mono le_rfl (le_of_mul_le_mul_left ((a.mul_count_le p.le).trans l) (sub_pos.2 p))
-
 theorem exists_small_of_count (l : a.count t < ε) : ∃ θ > t, Small θ ε a :=
   let ⟨θ, c, p⟩ := (((tendsto_rk_lead a.lattice t).eventually_lt_const l).and self_mem_nhdsWithin).exists; ⟨θ, p, (small_count θ a).mono le_rfl c.le⟩
 

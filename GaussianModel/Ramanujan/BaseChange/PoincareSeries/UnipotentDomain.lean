@@ -17,8 +17,6 @@ variable [NumberField E]
 
 theorem global_upper (γ : Above n → E) : global (upper γ) = upper (rat γ) := map_upper ..
 
-theorem global_lower (γ : Above n → E) : global (lower γ) = lower (rat γ) := map_lower ..
-
 theorem rat_unipotentMul (γ δ : Above n → E) : rat (umul γ δ) = umul (rat γ) (rat δ) := map_unipotentMul γ δ (algebraMap E _)
 
 theorem rat_unipotentInv (γ : Above n → E) : rat (uinv γ) = uinv (rat γ) := map_unipotentInv γ (algebraMap E _)
@@ -120,18 +118,9 @@ theorem integral_cell_tsum_left (i : Integrable f) : ∫ y, ∑' γ, f (umul (ra
   rw [integral_tsum (fun γ => ?_) ((tsum_lintegral_cell_left (‖f ·‖ₑ)).trans_ne i.2.ne), tsum_integral_cell_left i]
   rw [cell_eq]; exact (i.1.comp_measurePreserving (measurePreserving_unipotentMul_left _)).restrict
 
-theorem integral_cell_tsum_right (i : Integrable f) : ∫ y, ∑' γ, f (umul y (rat γ)) ∂cell E (Above n) = ∫ y, f y := by
-  have := countable E
-  rw [integral_tsum (fun γ => ?_) ((tsum_lintegral_cell_right (‖f ·‖ₑ)).trans_ne i.2.ne), tsum_integral_cell_right i]
-  rw [cell_eq]; exact (i.1.comp_measurePreserving (measurePreserving_unipotentMul_right _)).restrict
-
 theorem integral_cell_unipotentMul_right (p : ∀ γ y, f (umul (rat γ) y) = f y) (z) : ∫ y, f (umul y z) ∂cell E (Above n) = ∫ y, f y ∂cell E (Above n) := by
   rw [cell_eq, ← (measurePreserving_unipotentMul_right z).setIntegral_preimage_emb (unipotentMulRight z).measurableEmbedding f]
   exact tile_left.setIntegral_eq (fundamental_left z) fun γ y => (congrArg f (unipotentMul_assoc ..)).trans (p γ _)
-
-theorem integral_cell_unipotentMul_left (p : ∀ γ y, f (umul y (rat γ)) = f y) (z) : ∫ y, f (umul z y) ∂cell E (Above n) = ∫ y, f y ∂cell E (Above n) := by
-  rw [cell_eq, ← (measurePreserving_unipotentMul_left z).setIntegral_preimage_emb (unipotentMulLeft z).measurableEmbedding f]
-  exact tile_right.setIntegral_eq (fundamental_right z) fun γ y => (congrArg f (unipotentMul_assoc ..)).symm.trans (p γ.unop _)
 
 theorem integral_cell_unipotentInv (p : ∀ γ y, f (umul (rat γ) y) = f y) : ∫ y, f (uinv y) ∂cell E (Above n) = ∫ y, f y ∂cell E (Above n) := by
   have d : IsFundamentalDomain (Uni n E) (uinv ⁻¹' tile n E) := .mk' (continuous_unipotentInv.measurable measurable_tile).nullMeasurableSet fun y =>

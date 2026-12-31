@@ -54,7 +54,6 @@ section
 variable (P : Val K) (R : ℝ) (a : 𝒞.A) (y y' y'' : CMPoint) (u u' u'' v v' : Addr)
 
 theorem gap_nonneg : 0 ≤ 𝒞.gap P a y y' u u' := dist_nonneg
-theorem gap_le_one : 𝒞.gap P a y y' u u' ≤ 1 := dist_unit_le ..
 theorem abs_gap_le : |𝒞.gap P a y y' u u'| ≤ 1 := abs_dist.trans_le (dist_unit_le ..)
 @[simp] theorem gap_self : 𝒞.gap P a y y u u = 0 := dist_self _
 theorem gap_comm : 𝒞.gap P a y y' u u' = 𝒞.gap P a y' y u' u := dist_comm ..
@@ -66,7 +65,6 @@ theorem abs_gap_sub_le : |𝒞.gap P a y y' u u' - 𝒞.gap P a y y' v v'| ≤ �
 
 theorem meanGap_nonneg : 0 ≤ 𝒞.meanGap P R a y y' u u' := mean_nonneg fun _ => dist_nonneg
 theorem abs_meanGap_le : |𝒞.meanGap P R a y y' u u'| ≤ 1 := abs_mean_le fun _ _ => abs_gap_le ..
-theorem meanGap_le_one : 𝒞.meanGap P R a y y' u u' ≤ 1 := le_of_abs_le (abs_meanGap_le ..)
 @[simp] theorem meanGap_self : 𝒞.meanGap P R a y y u u = 0 := by simp [meanGap]
 @[simp] theorem meanGap_zero : 𝒞.meanGap P 0 a y y' u u' = 𝒞.gap P a y y' u u' := by simp [meanGap]
 theorem meanGap_comm : 𝒞.meanGap P R a y y' u u' = 𝒞.meanGap P R a y' y u' u := mean_congr fun _ _ => gap_comm ..
@@ -103,17 +101,8 @@ variable {𝒞}
 namespace Gauge
 variable [Finite J] (P : Val K) (Γ : 𝒞.Gauge ι J) (y : ι → CMPoint) {Y Y' : Addr → P.L.Res.Sub (J × Unit)}
 
-theorem result_nonneg (Y u) : 0 ≤ Γ.result P y Y u := mean_nonneg fun _ => mean_nonneg fun _ => exc_nonneg ..
-theorem abs_result_le (Y u) : |Γ.result P y Y u| ≤ Nat.card J := abs_mean_le fun _ _ => abs_mean_le fun _ _ => (abs_excess_le_natCard ..).trans (by simp)
 @[fun_prop] theorem continuous_result {u : T → ι → Addr} (h : Continuous Y) (a : Continuous u) : Continuous fun t => Γ.result P y Y (u t) := by
   unfold result; fun_prop
-
-theorem abs_result_sub_le {u u' : ι → Addr} {δ : ℝ} (h : Continuous Y) (h' : Continuous Y')
-    (a : ∀ j t v, dist (P.red ((Γ.letter j).val y (u · + re t) (re v))) (P.red ((Γ.letter j).val y (u' · + re t) (re v))) ≤ ε)
-    (b : ∀ v, dist (Y (re v)) (Y' (re v)) ≤ δ) : |Γ.result P y Y u - Γ.result P y Y' u'| ≤ Nat.card J * ε + δ := by
-  have := Fintype.ofFinite J
-  refine abs_mean_sub_le fun t _ => abs_mean_sub_le fun v _ => ?_
-  grw [abs_excess_sub_excess_le, b, dist_pi, Finset.sum_le_sum fun j _ => a j t v]; simp
 
 end Gauge
 end Coords

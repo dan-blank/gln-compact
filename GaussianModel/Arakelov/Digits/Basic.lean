@@ -133,9 +133,6 @@ theorem sum {s : Finset α} {a : α → ∀ i, Matrix (V i) (W i) R} (h : ∀ p,
 theorem fromCols {b : ∀ i, Matrix (V i) (W' i) R} (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => (a i).fromCols (b i) :=
   (h.union k).mono fun _ _ ⟨v, w, e⟩ => by cases w; exacts [.inl ⟨v, _, e⟩, .inr ⟨v, _, e⟩]
 
-theorem fromRows {b : ∀ i, Matrix (V' i) (W i) R} (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => (a i).fromRows (b i) :=
-  (h.union k).mono fun _ _ ⟨v, w, e⟩ => by cases v; exacts [.inl ⟨_, w, e⟩, .inr ⟨_, w, e⟩]
-
 theorem blocks [Finite α] {a : α → ∀ i, Matrix (V i) (W i) R} (h : ∀ p, Digits₂ u (a p)) {b : ∀ i, Matrix (V' i) (W' i) R}
     (e : ∀ i v' w', ∃ p v w, a p i v w = b i v' w') : Digits₂ u b := (DigitsOn.iUnion h).mono fun i _ ⟨v, w, k⟩ => Set.mem_iUnion.2 (k ▸ e i v w)
 

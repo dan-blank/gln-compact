@@ -227,9 +227,4 @@ theorem Within.mean_mem (h : Within s s' a) : mean a ∈ Icc s s' := by
   rw [h.mean_eq, ← area]
   constructor <;> linarith [area_nonneg h.le_bound a, area_le_sub h.le_bound a]
 
-theorem within_of_ell_le (h : s ≤ v a) (k : ell a ≤ s) : Within s s a := by
-  have := EReal.coe_le_coe_iff.1 ((sub_poleAt_le (pole_ne_top h) (s + 1)).trans k)
-  rw [toReal_poleAt (pole_ne_top h) (lt_add_one s).le, poleAt_eq_zero.2 h, ENNReal.toReal_zero] at this
-  exact within_iff_rks.2 ⟨h, rks_eq_one_of_area (lt_add_one s) (by linarith)⟩
-
 end QuaternionForms

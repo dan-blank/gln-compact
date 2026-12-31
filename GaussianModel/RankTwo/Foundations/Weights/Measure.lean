@@ -34,10 +34,6 @@ theorem prob_ofMeasure_le (s : Set P) : (ofMeasure μ).prob s ≤ μ.real s :=
 
 theorem ae_ofMeasure_le : (ofMeasure μ).ae ≤ MeasureTheory.ae μ := fun _ m => (prob_ofMeasure_le _).trans_eq (congrArg ENNReal.toReal m)
 
-theorem ofMeasure_congr {g : P → ℝ} (h : f =ᵐ[μ] g) : ofMeasure μ f = ofMeasure μ g := by
-  have e : (fun z => f z - g z) =ᵐ[μ] 0 := h.mono fun _ => sub_eq_zero.2
-  rw [← sub_eq_zero, ← map_sub, ofMeasure_apply ((integrable_zero ..).congr e.symm), integral_eq_zero_of_ae e]
-
 end
 
 variable {I : Type*} {P : I → Type*} [∀ i, MeasurableSpace (P i)] (𝒰 : Ultrafilter I) (μ : ∀ i, Measure (P i)) [∀ i, IsProbabilityMeasure (μ i)]
@@ -51,9 +47,6 @@ theorem ae_loeb_le : (loeb 𝒰 μ).ae ≤ typical 𝒰 μ := fun S h => le_of_f
     (le_of_tendsto (tendsto_prob_ulim_eventually 𝒰 _ fun i z => z ∈ B i) (b.mono fun _ => (prob_ofMeasure_le _).trans))
 
 variable {𝒰 μ}
-
-theorem loeb_mono (h : ∀ᶠ x in typical 𝒰 μ, F x ≤ G x) (a : Bdd F := by fun_prop) (b : Bdd G := by fun_prop) : loeb 𝒰 μ F ≤ loeb 𝒰 μ G :=
-  mono_ae _ (ae_loeb_le 𝒰 μ h)
 
 theorem loeb_congr (h : ∀ᶠ x in typical 𝒰 μ, F x = G x) (a : Bdd F := by fun_prop) (b : Bdd G := by fun_prop) : loeb 𝒰 μ F = loeb 𝒰 μ G :=
   congr_ae _ (ae_loeb_le 𝒰 μ h)

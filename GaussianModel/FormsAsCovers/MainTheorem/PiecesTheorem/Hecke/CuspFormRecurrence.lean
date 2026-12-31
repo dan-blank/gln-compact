@@ -10,8 +10,6 @@ open Grand.Limit (Divisors units)
 open FormsAsCovers.Graph (Pair IsGauss)
 open FormsAsCovers.Infinity.True (IsFamily)
 
-theorem mem_after {P} {D : Submodule ℝ (Operator P)} {Φ Θ} : Φ ∈ D.comap (after Θ) ↔ (fun T χ => Φ T (Θ T χ)) ∈ D := .rfl
-
 theorem real_recurrence {M : Type*} [AddCommGroup M] [Module ℝ M] {k : ℕ} {β : Fin k → ℂ} {g : Polynomial ℝ} (A : ℕ → ℂ →ₗ[ℝ] M)
     (h : ∀ m z, ∑ i : Fin (k + 1), A (k - i + m) ((-1) ^ i.1 * RamanujanBound.esym β i * z) = 0) (dvd : ∏ i, (.X - .C (β i)) ∣ g.map Complex.ofRealHom) :
     ∑ e ∈ g.support, g.coeff e • A e 1 = 0 := by
@@ -72,20 +70,5 @@ theorem IsLadder.mem {D : Submodule ℝ (Operator P)} (l : IsLadder G φ σ f g)
   refine .trans (congrArg _ ?_) ((A _).map_smul ..)
   simp only [scale, ← Complex.ofReal_pow, ← e, Good.coeff, RamanujanBound.heckeValue, Complex.real_smul]
   push_cast; ring
-
-set_option maxHeartbeats 800000 in
-variable (G) in
-theorem exists_recurs {υ : P → ℝ} (unit : υ ∈ units P) (o : ℕ) {A : Set ℝ} (count : A.Countable) :
-    ∃ B₀, Exact.IsBase o (fun p => (pr p).det) υ B₀ ∧ ∃ S : Set (Exponent (Graph.base n)), S.Countable ∧ ∀ {d} [NeZero d] {X : Summit.Model P d} {B L},
-      Ready X B (fun p => (pr p).det) υ (fun p => (pr p).det.z) L S (equation G).exponentFieldMirror → B₀ ∈ Deg B →
-      ∀ σ ∈ A, ∀ ⦃f g Θ⦄, IsLadder G φ σ f g → IsProduct X 𝐒 Θ → ∀ j : ℤ,
-        (fun T χ => (∑ e ∈ g.support, g.coeff e • fun T => test pr T (f (j + e)) 𝐒 : Operator P) T (Θ T χ)) ∈ dead X B 𝐒 (υ :: L) := by
-  obtain ⟨B₀, base, S, count, k⟩ := exists_hecke_combination_vanishing G h rank unit o (count.image2 Set.countable_univ fun σ (j : ℤ) => σ - j * 𝐥)
-  refine ⟨B₀, base, S, count, fun {d _ X B L} ready mB σ m f g Θ l p j => mem_after.1 ?_⟩
-  refine l.mem (d := d) h rank tame (fun j _ w => mem_after.2 (k ready mB _ ⟨σ, m, j, trivial, rfl⟩ w p)) (fun Φ z => mem_after.2 ?_) j
-  obtain ⟨_, _, _, -, p⟩ := p
-  refine mem_vanishing_of_approx (Ψ := fun _ : Unit => 0) ready.points (fun _ => zero_mem _) ?_
-  filter_upwards [p, polars_true X z] with H ⟨⟨_, t⟩, _⟩ z ε e
-  exact ⟨(), fun Y => isTest_congr (isTest_zero e.le) fun M m => (sub_zero _).trans (z Y (t Y) M m)⟩
 
 end FormsAsCovers.Summit.Hecke

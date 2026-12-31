@@ -61,19 +61,6 @@ structure NearlyFixesDualBasis (U : Set (GL (Fin n) ℝ)) : Prop where
   inv : ∀ g ∈ U, ∀ i, ‖WithLp.toLp 2 (g⁻¹.1ᵀ *ᵥ ι (cov n i)) - ι (cov n i)‖ < 4⁻¹
   near : ∀ g ∈ U, ∀ i, ∀ u ∈ Metric.closedBall (ι (cov n i)) 4⁻¹, ‖WithLp.toLp 2 (g.1ᵀ *ᵥ u) - ι (cov n i)‖ < 1
 
-variable (n) in
-theorem exists_nearlyFixesDualBasis : ∃ r > 0, ∃ U : Set (GL (Fin n) ℝ), NearlyFixesDualBasis U ∧ ∀ g, ‖g.1 - 1‖ ≤ r → U ∈ 𝓝 g := by
-  have a (i) : ∀ᶠ g : GL (Fin n) ℝ in 𝓝 1, ‖WithLp.toLp 2 (g⁻¹.1ᵀ *ᵥ ι (cov n i)) - ι (cov n i)‖ < 4⁻¹ :=
-    (Continuous.continuousAt (by fun_prop)).eventually_lt continuousAt_const (by simp)
-  have b (i) : ∀ᶠ g : GL (Fin n) ℝ in 𝓝 1, ∀ u ∈ Metric.closedBall (ι (cov n i)) 4⁻¹, ‖WithLp.toLp 2 (g.1ᵀ *ᵥ u) - ι (cov n i)‖ < 1 :=
-    (isCompact_closedBall ..).eventually_forall_of_forall_eventually fun u m => (Continuous.continuousAt (by fun_prop)).eventually_lt continuousAt_const
-      (by simpa using (mem_closedBall_iff_norm.1 m).trans_lt (by norm_num))
-  have : LocallyCompactSpace (Matrix (Fin n) (Fin n) ℝ) := inferInstanceAs (LocallyCompactSpace (_ → _ → _))
-  obtain ⟨U, m, sub, c⟩ := local_compact_nhds ((eventually_all.2 a).and (eventually_all.2 b))
-  obtain ⟨r, p, l⟩ := ((Metric.nhds_basis_closedBall (x := (1 : Matrix (Fin n) (Fin n) ℝ))).comap Units.val).mem_iff.1
-    ((Units.isOpenEmbedding_val (R := Matrix (Fin n) (Fin n) ℝ)).nhds_eq_comap 1 |>.ge (eventually_mem_nhds_iff.2 m))
-  exact ⟨r, p, U, ⟨c, fun _ m => (sub m).1, fun _ m => (sub m).2⟩, fun g b => l (mem_closedBall_iff_norm.2 b)⟩
-
 def room (h : Global.Frame n) (i : Fin (frank n)) : Set (Fin n → 𝔸) :=
   {x | finite ((turn h).1 *ᵥ x) ∈ lattice (Fin n) 1 ∧ ‖real ((turn h).1 *ᵥ x) - ι (cov n i)‖ < 4⁻¹}
 

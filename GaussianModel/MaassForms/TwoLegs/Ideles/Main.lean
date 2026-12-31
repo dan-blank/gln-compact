@@ -110,20 +110,4 @@ theorem exists_cyclotomic : ∃ C : Cyclotomic ℓ Z, ∀ (Q : Quadratic ℓ E) 
     exact ⟨Transfer.cyclotomic χ, fun Q F _ _ D A => let ⟨_, k⟩ := exists_gives A D settings; k.eq settings h ▸ k.isAction⟩
   · exact ⟨Transfer.cyclotomic 1, fun Q F _ _ D A => let ⟨_, k⟩ := exists_gives A D settings; (h ⟨_, _, _, _, _, _, _, k⟩).elim⟩
 
-theorem iSup_group {ι : Type*} {Q : ι → Quadratic ℓ E} {F : ι → Type} [∀ i, Field (F i)] [∀ i, NumberField (F i)] (D : ∀ i, AutomorphicFormDictionary (Q i) (F i))
-    (A : ∀ i, Artin (F i) N ℓ) (h : ∀ p : Away ℓ, ∃ i, SplitsAt (Q i) p) : ⨆ i, ((D i).rel (A i)).map (.fst _ _) = ⊤ := by
-  simp only [AutomorphicFormDictionary.map_rel, Subgroup.eq_top_iff']
-  intro w
-  obtain ⟨i, -⟩ := h (Classical.arbitrary _)
-  have le := le_iSup fun i => (A i).group
-  obtain ⟨t, p, z, n, fr, m⟩ := (dense_frob N settings (w := w) (((isClopen_group (A i)).isOpen.preimage (continuous_const_mul w⁻¹)).mem_nhds (by simp))
-    (eventually_ne_atTop ℓ)).exists
-  obtain ⟨j, sp⟩ := h ⟨p, fr.prime, n⟩
-  obtain ⟨v, fin, u, k, c⟩ := fr.period
-  obtain ⟨g, rfl⟩ := isConj_iff.1 c
-  have e : Z.pos u = Real.log p := by simpa using fr.pos
-  obtain ⟨_, -, _, -, r⟩ := SplitFrobenius.out (A j) (.place N v) (D j).finrank fr.prime ((D j).splits fr.prime sp)
-    ((CoverPoint.place N v).hasLength fr.prime k e fin) k e
-  exact inv_mem_iff.1 ((Subgroup.mul_mem_cancel_right _ (mul_mem (le j ((conj_mem_group _).2 ((A j).mem_group.2 ⟨_, r⟩))) (le j (real_mem_group ..)))).1 (le i m))
-
 end Maass.Legs

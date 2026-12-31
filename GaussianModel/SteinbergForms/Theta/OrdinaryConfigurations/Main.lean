@@ -115,10 +115,6 @@ theorem admissibleCommonKer_eq (j : F →+* Qbar) {a : ∀ i, Matrix (ι i) (ι 
     admissibleCommonKer W γ R U = ((W.wide (γ.comp j)).act (R.kernel a)).ker :=
   let ⟨_, _, _, _, _, _, ⟨E⟩⟩ := HasAdic.out (W := W); E.eq_iff.1 ((AdicEmb.map_admissibleCommonKer E f (adm_map j h) e).trans (AdicEmb.map_ker E f j h).symm)
 
-theorem admissibleCommonKer_property_of_low (h : Low U) : Bdl (admissibleCommonKer W γ R U) := by
-  obtain ⟨_, ⟨F, _, _, j, b, k, u⟩, v⟩ := h
-  rw [admissibleCommonKer_eq f j k ((u.and v).mono fun _ h => h.1 ▸ h.2)]; exact Class.HasMap.preimage (Wide.bdl_graph _ R k) Bdl.bot
-
 theorem tendsto_rk (h : Low U) : Tendsto (fun i => (finrank Qbar (U i) / card (ι i) : ℝ)) τ.𝒰 (𝓝 (rk (admissibleCommonKer W γ R U))) := by
   obtain ⟨_, K, _, _, _, _, ⟨E⟩⟩ := HasAdic.out (W := W)
   obtain ⟨a, h, e⟩ := h

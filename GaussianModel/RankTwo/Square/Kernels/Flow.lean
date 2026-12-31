@@ -43,8 +43,6 @@ private theorem bdl_tr_and_ht_tr (t : Posn) (m : Θ.field X) (b : Bdl X) : Bdl (
 
 theorem bundle_transport (t) (m : Θ.field X) (b : Bdl X) : Bdl (Θ.tr t X) := (Θ.bdl_tr_and_ht_tr t m b).1
 theorem ht_tr (t : Posn) (m : Θ.field X) (b : Bdl X) : ht (Θ.tr t X) = exp t.1 * ht X := (Θ.bdl_tr_and_ht_tr t m b).2
-theorem bdl_flow_iff (m : Θ.field X) : Bdl (Θ.tr t X) ↔ Bdl X := ⟨fun b => Θ.tr_neg_tr t m ▸ Θ.bundle_transport _ (Θ.tr_mem t m) b, Θ.bundle_transport t m⟩
-
 end RankTwoForms.Integers.Theta
 
 namespace RankTwoForms.Square

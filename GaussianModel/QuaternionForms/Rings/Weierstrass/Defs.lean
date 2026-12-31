@@ -60,10 +60,6 @@ variable {M N F : Type*} [Monoid M] [Monoid N] [Fintype σ] {γ : Type*} [MulAct
 theorem map_lprod [FunLike F M N] [MonoidHomClass F M N] (φ : F) (f : σ → M) : φ (orderedProd₂ f) = orderedProd₂ fun i => φ (f i) := by
   simp [orderedProd₂, map_list_prod, comp_def]
 
-theorem orderedProd₂_eq_noncommProd (f : σ → M) (c) : orderedProd₂ f = Finset.univ.noncommProd f c := by
-  classical
-  simpa [orderedProd₂] using (Finset.noncommProd_toFinset Finset.univ.toList f (by simpa using c) (Finset.nodup_toList _)).symm
-
 theorem orderedProd₂_apart [MulSemiringAction 𝔖 B] [Nominal γ] {f : σ → B} (h : ∀ i, f i ⫫ z) : orderedProd₂ f ⫫ z := list_prod_apart (by simpa)
 
 end

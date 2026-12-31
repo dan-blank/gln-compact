@@ -91,8 +91,6 @@ theorem Killed.of_mono (h : Killed τ Z) (f : Y ⟶ Z) [Mono f] : Killed τ Y :=
 theorem Killed.of_epi (h : Killed τ Y) (f : Y ⟶ Z) [Epi f] : Killed τ Z := fun i => app_of_epi f (h i)
 theorem Nilp.of_mono (h : Nilp τ Z) (f : Y ⟶ Z) [Mono f] : Nilp τ Y := fun i => (h i).imp fun _ => app_of_mono f
 theorem Nilp.of_epi (h : Nilp τ Y) (f : Y ⟶ Z) [Epi f] : Nilp τ Z := fun i => (h i).imp fun _ => app_of_epi f
-theorem Killed.nilp (h : Killed τ Y) : Nilp τ Y := fun i => ⟨1, by simpa using h i⟩
-
 end
 
 variable {ι : Type*} {τ : ι → CatCenter C}

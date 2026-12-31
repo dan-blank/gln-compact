@@ -99,33 +99,6 @@ theorem liouville : ∃ C : ℕ, ∀ X ≥ (1 : ℝ), ∀ c : Index E → ℤ, c
 
 end Chars
 
-theorem norm_conj_le : ∃ C : ℝ, ∀ g ∈ E, ∀ σ : ℂ →+* ℂ, ‖σ (g : ℝ)‖ ≤ exp (height E g + C) := by
-  refine ⟨log (∑ i, house (integralBasis E i)), fun g h σ => ?_⟩
-  obtain ⟨c, e, l⟩ := exists_coords h
-  have : ‖σ g‖ ≤ ‖σ (den g * g : ℝ)‖ := by simpa using le_mul_of_one_le_left (norm_nonneg (σ g)) (Nat.one_le_cast.2 (den_pos h))
-  grw [this, e, exp_add, ← le_exp_log, Finset.mul_sum, Complex.ofReal_sum, map_sum, norm_sum_le]
-  gcongr with i
-  rw [Complex.ofReal_mul, map_mul, norm_mul]
-  gcongr
-  exacts [by simpa using l i, norm_embedding_le_house _ (σ.comp (Complex.ofRealHom.comp E.subtype))]
-
-theorem height_le : ∃ C : ℝ, ∀ g ∈ E, ∀ H ≥ (0 : ℝ), (∀ σ : ℂ →+* ℂ, ‖σ (g : ℝ)‖ ≤ exp H) → height E g ≤ log (den g) + H + C := by
-  let e := (canonicalEmbedding.latticeBasis E).equivFunL.toContinuousLinearMap
-  refine ⟨‖e‖, fun g h H p l => ?_⟩
-  have small : ‖canonicalEmbedding E ⟨g, h⟩‖ ≤ exp H := (canonicalEmbedding.norm_le_iff _ _).2 fun φ => by
-    let f := (Complex.ofRealHom.comp E.subtype).rangeRestrictFieldEquiv
-    have := NumberField.of_ringEquiv _ _ f
-    obtain ⟨τ, t⟩ := GaussianFoundations.SlidingFunctions.Relations.exists_automorphism (φ.comp f.symm.toRingHom)
-    have : τ g = φ ⟨g, h⟩ := (t (f ⟨g, h⟩)).trans (by simp)
-    exact this ▸ l τ
-  rw [← exp_le_exp, add_assoc, exp_add, exp_log (mod_cast den_pos h)]
-  refine exp_height_le h (one_le_exp (by positivity)) fun i => ?_
-  refine le_trans (le_of_eq ?_) (((norm_le_pi_norm _ i).trans (e.le_opNorm_of_le small)).trans ?_)
-  · simp [e, canonicalEmbedding.integralBasis_repr_apply]
-  · rw [exp_add, mul_comm]
-    gcongr
-    linarith [add_one_le_exp ‖e‖]
-
 def Low (H : ℝ) (V : Set ℝ) : Prop := ∃ D : ℕ, 0 < D ∧ log D ≤ H ∧ ∀ g ∈ V, g ∈ E ∧ den g ∣ D ∧ height E g ≤ H
 
 theorem low_finset {V : Finset ℝ} {H H' : ℝ} (h : ∀ g ∈ V, g ∈ E ∧ height E g ≤ H) (l : V.card * H ≤ H') : Low E H' V := by

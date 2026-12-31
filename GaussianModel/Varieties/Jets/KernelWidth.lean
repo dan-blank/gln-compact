@@ -23,8 +23,6 @@ theorem axes₂_val (z : Size S) (j) : ∃ p q, (z.axes₂ X).val j = 𝔶 ((z.a
   simp only [axes_val, a, b, mon, map_prod, map_pow]
   refine (Fintype.prod_sum_type _).trans ((mul_comm ..).trans (congrArg₂ _ ?_ ?_)) <;> exact prod_congr rfl fun i _ => congrArg (· ^ _) (MvPolynomial.aeval_X ..)
 
-theorem axes₂_deg (z : Size S) : (z.axes₂ X).deg = (e.unit z.u, e.unit z.u) := rfl
-
 omit e in
 theorem outer_injective : Injective (outer X X).deg := fun g h q => by
   rw [outer_deg, outer_deg] at q

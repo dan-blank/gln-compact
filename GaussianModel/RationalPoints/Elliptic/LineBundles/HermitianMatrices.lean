@@ -191,29 +191,6 @@ theorem eventually_effective (N : Herm σ) : ∀ᶠ n : ℕ in Filter.atTop, Eff
   obtain ⟨n, rfl⟩ := exists_add_of_le l
   convert h.add (Effective.one.nsmul n) using 1; module
 
-variable (σ) in
-theorem exists_effective : ∃ C : ℕ, ∀ (N : Herm σ) (r : ℕ), (∀ j l, ‖(N j l : ℂ)‖ ≤ r) → ∀ n ≥ r * C, Effective (n • 1 + N) := by
-  classical
-  have := Fintype.ofFinite σ
-  have key (B : Herm σ) : ∃ C : ℕ, ∀ (r : ℕ) (z : ℤ), |(z : ℝ)| ≤ r → Effective ((r * C) • 1 + z • B) := by
-    obtain ⟨C, h, h'⟩ := ((eventually_effective B).and (eventually_effective (-B))).exists
-    refine ⟨C, fun r z l => ?_⟩
-    obtain ⟨m, rfl | rfl⟩ := z.eq_nat_or_neg <;> obtain ⟨s, rfl⟩ := exists_add_of_le (show m ≤ r by simpa using l)
-    · convert (h.nsmul m).add (Effective.one.nsmul (s * C)) using 1; module
-    · convert (h'.nsmul m).add (Effective.one.nsmul (s * C)) using 1; module
-  choose C key using key
-  refine ⟨∑ j, C (square (Pi.single j 1)) + ∑ j, ∑ l, (C (cell j l 1) + C (cell j l ⟨0, 1⟩)), fun N r b n l => ?_⟩
-  obtain ⟨s, rfl⟩ := exists_add_of_le l
-  obtain ⟨c, z, e⟩ := N.exists_cells
-  have b' (j l) : ‖(c j l : ℂ)‖ ≤ r := by obtain z | z := z j l <;> simp [z, b]
-  have d := Effective.sum (s := .univ) fun j _ => key (square (Pi.single j 1)) r (N j j).re (by simpa using (Complex.abs_re_le_norm _).trans (b j j))
-  have o := Effective.sum (s := .univ) fun j _ => Effective.sum (s := .univ) fun l _ =>
-    (key (cell j l 1) r (c j l).re (by simpa using (Complex.abs_re_le_norm _).trans (b' j l))).add
-      (key (cell j l ⟨0, 1⟩) r (c j l).im (by simpa using (Complex.abs_im_le_norm _).trans (b' j l)))
-  convert (d.add o).add (Effective.one.nsmul s) using 1
-  conv_lhs => rw [e]
-  simp only [diag_eq, cell_eq _ _ (c _ _), Finset.sum_add_distrib, mul_add, Finset.mul_sum, add_smul, Finset.sum_smul]; abel
-
 theorem exists_matrix {σ : Type} [Fintype σ] (d : Herm σ →+ ℝ) :
     ∃ H : Matrix σ σ ℂ, H.IsHermitian ∧ ∀ N, (d N : ℂ) = ∑ j, ∑ l, (N j l : ℂ) * H j l := by
   classical

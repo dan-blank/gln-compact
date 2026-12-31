@@ -30,15 +30,6 @@ theorem law_Iic (a : E) (s : ℝ) : law a (Iic (s : EReal)) = .ofReal (rks s a) 
 theorem Valued.LengthLaw.law_Ioi (a : E) (s : ℝ) : law a (Ioi (s : EReal)) = .ofReal (1 - rks s a) := by
   rw [← compl_Iic, prob_compl_eq_one_sub measurableSet_Iic, law_Iic, ENNReal.ofReal_sub _ (rks_nonneg ..), ENNReal.ofReal_one]
 
-theorem law_top (a : E) : law a {⊤} = .ofReal (1 - ‖a‖) := by
-  have := tendsto_measure_iInter_atTop (μ := law a) (s := fun s : ℝ => Ioi (s : EReal)) (fun _ => nullMeasurableSet_Ioi)
-    (antitone_Ioi.comp_monotone EReal.coe_strictMono.monotone) ⟨0, measure_ne_top _ _⟩
-  rw [show ⋂ s : ℝ, Ioi (s : EReal) = {⊤} by ext; simp [EReal.eq_top_iff_forall_lt]] at this
-  exact tendsto_nhds_unique (this.congr (law_Ioi a)) (ENNReal.tendsto_ofReal ((tendsto_rks_atTop a).const_sub 1))
-
-theorem ae_ne_bot_law (a : E) : ∀ᵐ e ∂law a, e ≠ ⊥ := by
-  simpa [ae_iff] using ge_of_tendsto' (ENNReal.tendsto_ofReal (tendsto_rks_atBot a)) fun s => law_Iic a s ▸ measure_mono (s := {⊥}) (by simp)
-
 theorem le_v_iff_law {t : EReal} : t ≤ v a ↔ ∀ᵐ e ∂law a, t ≤ e := by
   refine ⟨fun h => ?_, fun h => EReal.ge_of_forall_gt_iff_ge.1 fun s l => le_v_of_rks (le_antisymm ?_ (rks_nonneg ..))⟩
   · have k : ∀ᵐ e ∂law a, ∀ q : ℚ, (q : ℝ) < t → e ∉ Iic ((q : ℝ) : EReal) :=
@@ -55,23 +46,11 @@ theorem within_iff_law : Within s s' a ↔ ∀ᵐ e ∂law a, e ∈ Icc (s : ERe
 theorem law_eq_iff : law a = law a' ↔ ∀ s, rks s a = rks s a' :=
   ⟨fun h s => by simpa [h, law_Iic, eq_comm] using law_Iic a s, fun h => by simp only [law, h]⟩
 
-theorem len_eq_lintegral (a : E) : len a = ∫⁻ e, e.toENNReal ∂law a := by
-  simp only [len, ← law_Ioi]
-  refine (lintegral_measure (law a) (P := fun r e => r < e) (measurableSet_lt (by fun_prop) (by fun_prop)) measurableSet_Ioi).trans
-    (lintegral_congr fun e => ?_)
-  induction e <;> simp [Iio_def, Iio_inter_Ioi]
-
 theorem poleAt_eq_lintegral (s : ℝ) (a : E) : poleAt s a = ∫⁻ e, ((s : EReal) - e).toENNReal ∂law a := by
   simp only [poleAt, ← law_Iic]
   refine (lintegral_measure (law a) (P := fun r e => e ≤ r) (measurableSet_le (by fun_prop) (by fun_prop)) measurableSet_Iio).trans
     (lintegral_congr fun e => ?_)
   induction e <;> simp [Ici_def, Ici_inter_Iio, ← EReal.coe_sub]
-
-theorem lenTo_eq_lintegral (s : ℝ) (a : E) : .ofReal (lenTo s a) = ∫⁻ e, min e.toENNReal (.ofReal s) ∂law a := by
-  simp only [ofReal_lenTo, ← law_Ioi, ← setLIntegral_congr Ioo_ae_eq_Ioc]
-  refine (lintegral_measure (law a) (P := fun r e => r < e) (measurableSet_lt (by fun_prop) (by fun_prop)) measurableSet_Ioo).trans
-    (lintegral_congr fun e => ?_)
-  induction e <;> simp [Iio_def, Iio_inter_Ioo]
 
 @[simp] theorem law_smul (g : 𝔖) : law (g • a) = law a := by simp [law_eq_iff]
 @[simp] theorem ValuedFieldHom.law_map (φ : E →ᵥ E') : law (φ a) = law a := by simp [law_eq_iff]

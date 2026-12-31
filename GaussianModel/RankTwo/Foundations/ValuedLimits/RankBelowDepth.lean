@@ -79,9 +79,6 @@ theorem r_split {P : L.Map ι ι} {Q : L.Map κ κ} (p : pol ϖ.val P ≤ 0) (q 
     ϖ.r s a = ϖ.r s (a.comp P) + ϖ.r s (a.comp (1 - P)) :=
   pol_split p q i fun u => by simp [smul_def, apply_diag (indep_scalar ..), c]
 
-theorem r_right : ϖ.r s (a.right μ) = Nat.card μ * ϖ.r s a := by
-  have := Fintype.ofFinite μ; rw [r, ← right_smul, Lin.Map.right, pol_pi]; simp [r]
-
 variable {s}
 
 theorem hasValue_zero (h : ϖ.r s a ≤ 0) (p : 0 < s) : HasValue ϖ.val a 0 := by

@@ -79,7 +79,5 @@ def needs (𝓡 : Graded ℚ R) : Set (ℚ × R) := Prod.map id ev '' 𝓡.all �
 abbrev sheaf : SubquotientModule₂ ℚ R Λ := (N.pull (fun _ => T) fun a b s => (π a b (ev s)).1).quot fun t =>
   ⨆ r, (N.top (T - P.deg' r)).map (N.act (T - P.deg' r) T (∑ i, (π (t - P.deg r) t (od (P.q r i))).1 * P.coeff r i))
 
-def IsFixed (A : Set R) (ε : ℝ) : Prop := ∀ r, ∃ w : ℚ, 0 ≤ w ∧ w ≤ ε ∧ ∃ σ ∈ sec R w, IsUnit σ ∧ ∀ i, ∃ a ∈ A, ‖ev a * od σ - P.q r i‖ ≤ ε
-
 end Stencil
 end FormsAsCovers.Blur.ModuleRanks

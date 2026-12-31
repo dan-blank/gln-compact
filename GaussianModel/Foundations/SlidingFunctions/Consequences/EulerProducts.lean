@@ -55,9 +55,6 @@ theorem factorsOver_mem (b : ∀ 𝔭 ∈ good, ∀ z ∈ α 𝔭, ‖z‖ ≤ 1
   convert prod_mem (t := (finite_over good h).toFinset) fun 𝔭 m => eulerFactor_mem (b 𝔭 ((Finite.mem_toFinset _).1 m).1)
   ext; rw [Finset.prod_apply]; exact finprod_mem_eq_finite_toFinset_prod _ _
 
-theorem factorAt_mem {a : ℝ → ℂ} {d : ℝ} (b : ∀ ξ, ‖a ξ‖ ≤ d) (h : p.Prime) : factorAt a p ∈ units := fun _ l =>
-  ⟨(Zeros.LFun.differentiableOn_loc (b := fun j => a (j * Real.log p)) h fun _ _ => b _).cexp.analyticAt ((Zeros.LFun.isOpen_re 0).mem_nhds l), exp_ne_zero _⟩
-
 theorem multipliable_euler (b : ∀ 𝔭 ∈ good, (α 𝔭).card ≤ d ∧ ∀ z ∈ α 𝔭, ‖z‖ ≤ 1) (l : 1 < s.re) : Multipliable fun 𝔭 : good => eulerFactor α 𝔭 s := by
   refine (Summable.hasSum (f := fun 𝔭 : good => -((α 𝔭).map fun z => log (1 - z * (normOf 𝔭.1 : ℂ) ^ (-s))).sum) ?_).cexp.multipliable.congr fun 𝔭 => ?_
   · refine ((((Statement.Hecke.summable_ideals k l).comp_injective (i := fun 𝔭 : good => 𝔭.1.asIdeal)

@@ -86,17 +86,10 @@ theorem lim_eq_of_tendsto (h : Tendsto (fun i => dist (X i) (Y i)) 𝒰 (𝓝 0)
 theorem lim_le_comap {f : Mat ι κ} (h : ∀ᶠ i in 𝒰, X i ≤ (Z i).comap f) : V.lim X ≤ (V.lim Z).comap f :=
   (V.lim_mono h).trans (V.lim_comap_le Z f)
 
-theorem map_lim_le_lim {f : Mat ι κ} (h : ∀ᶠ i in 𝒰, (X i).map f ≤ Z i) : (V.lim X).map f ≤ V.lim Z :=
-  (V.map_lim_le X f).trans (V.lim_mono h)
-
 theorem on_lim (h : ∀ᶠ i in 𝒰, On S (X i)) : On S (V.lim X) := V.point.on (on_ultralimit h)
 
 theorem indep_lim {T} (d : Disjoint S T) (x : ∀ᶠ i in 𝒰, On S (X i)) (z : ∀ᶠ i in 𝒰, On T (Z i)) : Indep (V.lim X) (V.lim Z) :=
   ⟨S, V.on_lim x, On.mono (V.on_lim z) d.subset_compl_left⟩
-
-theorem lim_tens {T} (d : Disjoint S T) (x : ∀ᶠ i in 𝒰, On S (X i)) (z : ∀ᶠ i in 𝒰, On T (Z i)) :
-    V.lim (fun i => (X i).tens (Z i)) = (V.lim X).tens (V.lim Z) := by
-  rw [lim, ultralimit_tens]; exact V.point.map_tens ⟨S, on_ultralimit x, On.mono (on_ultralimit z) d.subset_compl_left⟩
 
 theorem lim_inf_pow {T} (d : Disjoint S T) (x : ∀ᶠ i in 𝒰, On S (X i)) (q : ∀ᶠ i in 𝒰, On T (Q i)) :
     V.lim (fun i => X i ⊓ (Q i).pow ι) = V.lim X ⊓ (V.lim Q).pow ι := by

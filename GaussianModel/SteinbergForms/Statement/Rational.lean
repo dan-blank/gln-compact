@@ -65,6 +65,4 @@ structure OverRationals : Prop where
   galois {π} (w : ℕ) : HasSteinbergPrime Q π → (∀ m ∈ Q.μ π, ∃ k : ℤ, m = w / 2 + k) →
     ∃ a, FiniteCoverTheory.Statement.IsWeil (parameters Q π) a ∧ FiniteCoverTheory.Statement.IsCompatible (parameters Q π) (Q.rank π) a
 
-def ConditionalRationalSteinbergTheorem : Prop := ∀ (Q : RationalCuspForms) (A : AllForms), AllSatisfyClassicalTheorems Q A → Transfer → OverRationals Q
-
 end SteinbergForms.Statement

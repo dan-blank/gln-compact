@@ -46,7 +46,6 @@ def lenAt (L L' : K.Mod ι) (z : Pt) : ℝ := len L (L' ⊔ sub (V.emb (A z)))
 def expAt (M M' : K.Mod ι) (z : Pt) : ℝ := vol (M' ⊔ sub (V.emb (A z))) (M ⊔ sub (V.emb (A z)))
 
 theorem expAt_eq (M M' : K.Mod ι) : V.expAt A M M' = fun z => V.lenAt A M' M z - V.lenAt A M M' z := funext fun _ => vol_sup_sub ..
-theorem length_eq_value (L L' : K.Mod ι) : V.length A P L L' = value P (V.lenAt A L L') := rfl
 theorem exponent_eq_value (M M' : K.Mod ι) : V.exponent A P M M' = value P (V.expAt A M M') := by ext; rw [expAt_eq, value_sub]; rfl
 
 @[simp] theorem expAt_self (M : K.Mod ι) (z) : V.expAt A M M z = 0 := vol_self _
@@ -54,9 +53,6 @@ theorem expAt_swap (M M' : K.Mod ι) (z) : V.expAt A M' M z = -V.expAt A M M' z 
 
 theorem expAt_add (L M M' : K.Mod ι) (z) (w : L ≋ M := by within) (w' : M ≋ M' := by within) :
     V.expAt A L M z + V.expAt A M M' z = V.expAt A L M' z := (add_comm ..).trans (vol_add_vol ..)
-
-theorem expAt_mono (l : L ≤ M) (l' : M' ≤ L') (z) (w : M ≲ M' := by within) (w' : L' ≲ L := by within) : V.expAt A M M' z ≤ V.expAt A L L' z :=
-  vol_mono (sup_le_sup_right l' _) (sup_le_sup_right l _)
 
 theorem expAt_twist (t : ℝ) (M M' : K.Mod ι) (z) (w : M ≋ M' := by within) (b : M' ≲ ball 0 := by within) :
     V.expAt A (twist t M) M' z = V.expAt A M M' z + t * exc (span M') (V.emb (A z)) := by
@@ -78,14 +74,6 @@ theorem length_of_le (l : L ≤ L') (θ) : V.length A P L L' θ = 0 := by simp [
 theorem length_mono (l : L ≤ M) (l' : M' ≤ L') (θ) (w : M ≲ M' := by within) : V.length A P L L' θ ≤ V.length A P M M' θ :=
   le_of_tendsto_of_tendsto' (V.tendsto_length A P L L' θ) (V.tendsto_length A P M M' θ) fun _ => by gcongr
 
-theorem length_triangle (L M M' : K.Mod ι) (θ) (w : L ≲ M := by within) (w' : M ≲ M' := by within) :
-    V.length A P L M' θ ≤ V.length A P L M θ + V.length A P M M' θ :=
-  le_of_tendsto_of_tendsto' (V.tendsto_length A P L M' θ) ((V.tendsto_length A P L M θ).add (V.tendsto_length A P M M' θ)) fun z => by
-    generalize V.emb (A _) = X; simpa [len_sup_of_le] using len_triangle L (M ⊔ sub X) (M' ⊔ sub X)
-
-theorem length_twist (t : ℝ) (L L' : K.Mod ι) (θ) (w : L ≲ L' := by within) : V.length A P (twist t L) (twist t L') θ = V.length A P L L' θ :=
-  Weight.congr _ fun z => by generalize V.emb (A _) = X; simpa using len_twist t L (L' ⊔ sub X)
-
 theorem length_rotate (L L' : K.Mod ι) (φ θ) : V.length (fun z => A (z + (φ, 0))) P L L' θ = V.length A P L L' (θ + φ) := value_rotate (V.lenAt A L L') ..
 
 @[simp] theorem exponent_self (M : K.Mod ι) (θ) : V.exponent A P M M θ = 0 := sub_self _
@@ -98,9 +86,6 @@ theorem exponent_add (L M M' : K.Mod ι) (θ) (w : L ≋ M := by within) (w' : M
 
 theorem exponent_mono (l : L ≤ M) (l' : M' ≤ L') (θ) (w : M ≲ M' := by within) (w' : L' ≲ L := by within) :
     V.exponent A P M M' θ ≤ V.exponent A P L L' θ := sub_le_sub (V.length_mono A P l' l θ) (V.length_mono A P l l' θ)
-
-theorem exponent_rotate (M M' : K.Mod ι) (φ θ) : V.exponent (fun z => A (z + (φ, 0))) P M M' θ = V.exponent A P M M' (θ + φ) := by
-  simp only [exponent, length_rotate]
 
 variable {A P} {B : Pt → F.Sub ι}
 
@@ -135,13 +120,6 @@ theorem continuous_length (L L' : K.Mod ι) (w : L ≲ L' := by within) : Contin
 
 theorem continuous_exponent (M M' : K.Mod ι) (w : M ≋ M' := by within) : Continuous (V.exponent A P M M') :=
   (V.continuous_length h g M' M).sub (V.continuous_length h g M M')
-
-theorem length_affine {k : FldInt} (n : k ≠ 0) (x : Pt) (L L' : K.Mod ι) (θ) (w : L ≲ L' := by within) :
-    V.length (fun z => A (dilate k z + x)) P L L' θ = V.length A (P.map (dilate k · + x)) L L' (k • θ) := (V.regular_lenAt h L L').value_affine g n x θ
-
-theorem exponent_affine {k : FldInt} (n : k ≠ 0) (x : Pt) (M M' : K.Mod ι) (θ) (w : M ≋ M' := by within) :
-    V.exponent (fun z => A (dilate k z + x)) P M M' θ = V.exponent A (P.map (dilate k · + x)) M M' (k • θ) := by
-  rw [exponent, V.length_affine h g n x M M' θ, V.length_affine h g n x M' M θ]; rfl
 
 theorem exponent_twist (t : ℝ) (M M' : K.Mod ι) (θ) (w : M ≋ ball 0 := by within) (w' : M' ≋ ball 0 := by within) :
     V.exponent A P (twist t M) M' θ = V.exponent A P M M' θ + t * target A :=

@@ -45,8 +45,6 @@ theorem IsNear.parts (n : IsNear M E k η A) :
     ∃ (Z : GrMod 𝒜 (Spaces R)) (u : Z ⟶ M) (v : Z ⟶ coh 0 E), ∀ c, Dom A k c → isoError (u.app c) ≤ η ∧ isoError (v.app c) ≤ η ∧ irreg E c ≤ η :=
   let ⟨Z, u, v, b⟩ := n; ⟨Z, u, v, fun c d => by and_intros <;> linarith [b c d, isoError_nonneg (u.app c), isoError_nonneg (v.app c), Frame.irreg_nonneg E c]⟩
 
-theorem IsNear.nonneg (n : IsNear M E k η A) (nef : k ∈ A.nef) : 0 ≤ η := let ⟨_, _, _, b⟩ := n.parts; (isoError_nonneg _).trans (b 0 (.zero nef)).1
-
 theorem IsNear.koszulDefect_le_of_isNear (n : IsNear M E k η A) (𝔹 : Axes 𝒜 r) [Same 𝔸 𝔹] (d : ∀ j < r + 2, Dom A k (c + j • 𝔹.h)) : koszulHomologyLength₃ 𝔹 M c ≤ 3 * 2 ^ (r + 1) * (r + 2) * η := by
   obtain ⟨Z, u, v, b⟩ := n.parts
   have sum {f : ℕ → ℝ} (l : ∀ j < r + 2, f j ≤ η) : 2 ^ (r + 1) * ∑ j ∈ range (r + 2), f j ≤ 2 ^ (r + 1) * ((r + 2) * η) := by
@@ -126,34 +124,6 @@ theorem term_commute {g x} (m : x ∈ X.self.all.deg H g) (c : ∀ y, Commute x 
   rw [← of_value m, Map.alg_of _ (value_mem m)]
   exact (Subring.mem_center_iff.1 (X.self.wide.cen _ ⟨_, Diagonal.PartialClassEmbedding.central_map (Diagonal.termwise X) (Diagonal.PartialClassEmbedding.fn_central ⟨_, Frame.value_central c⟩)⟩).2 y).symm
 
-structure RoundsWide (h : Deg H) (K N : ℕ) (η : ℝ) (W : WideMod X.self H R) (Q : (X.self.wide.axes H).Mod R) : Prop where
-  near : IsNear W Q ((K : ℝ) • h) η (X.self.wide.rich H)
-  thick : Tendsto (fun θ : ℝ => loss h (θ • h) (X.self.wide.of (θ • h) 1) Q) (𝓝[>] 0) (𝓝 0)
-  kill (y : Form (X.self.wide.deg H)) : Dom (X.self.wide.rich H) h ((N : ℝ) • y.g) → (∀ a b, W.act a b y.x = 0) → Grand.GradedComplexes.Kills y (𝟙 Q.obj)
-
-theorem exists_roundsWide (d K : ℕ) [NeZero d] : ∃ N : ℕ, ∀ {P R : Type} [Divisors P] [Ring R] [Algebra ℚ R] [BigLength R] {X : Summit.Model P d} {H} {h : Deg H}
-    {W : WideMod X.self H R} {E m η}, IsAmple (X.self.all.rich H) h → IsNear ((termMap X H).res W) E ((N + d + 1 : ℝ) • h) η (X.self.all.rich H) →
-    (∀ c, Dom (X.self.all.rich H) ((N : ℝ) • h) c → len (W.obj c) ≤ m) →
-    (∀ ε > 0, ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ c, Dom (X.self.all.rich H) ((N : ℝ) • h) c → isoError (W.act c (c + θ • h) (X.self.wide.of (θ • h) 1)) ≤ ε) →
-    ∃ Q, RoundsWide h K N (N * (3 * 2 ^ (d + 1) * (d + 2) * η)) W Q := by
-  refine (exists_near d K).imp fun N near P R _ _ _ _ X H h W E m η am n size thick => ?_
-  obtain ⟨𝔸, _, rfl⟩ : ∃ 𝔸, Same (X.self.all.axes H) 𝔸 ∧ 𝔸.h = h := ⟨am.axes, inferInstance, rfl⟩
-  have wide : IsAmple (X.self.wide.rich H) 𝔸.h := am
-  have comm i := term_commute (𝔸.mem i) (𝔸.central i)
-  let 𝔹 := wide.axesOf (fun i => (termMap X H).alg (𝔸.x i)) (fun i => (termMap X H).alg_mem _ _ (𝔸.mem i)) comm
-  have : Same (X.self.wide.axes H) 𝔹 := IsAmple.same (𝔸' := 𝔹) wide fun j => Summit.Model.pow_mem_trans (termAxes X H).central ((X.self.wide.axes H).central j) ((termAxes X H).noZero j) fun i =>
-    (Same.left (𝔸 := X.self.all.axes H) (𝔸' := 𝔸) i).imp fun _ m => by
-      have := Ideal.mem_map_of_mem (termMap X H).alg m
-      rwa [Ideal.map_span, ← Set.range_comp, RingHom.map_pow] at this
-  obtain ⟨Q, q, kill, loss⟩ := near ⟨⟨X.self.wide.rich H, ⟨R⟩⟩, wideMoves X.self H, 𝔸.h, wide, ∅, ∅, ∅⟩ 𝔹 W (m := m) rfl fun c dom => ⟨size c dom,
-    (flaw_eq_flaw_restrict (𝔹 := 𝔸) _ (termMap X H).alg_mem rfl fun _ => rfl).trans_le (n.koszulDefect_le_of_isNear 𝔸 fun j l =>
-      (Dom.add (A := X.self.all.rich H) dom (.of_abs am.nef (j.abs_cast.trans_le (Nat.cast_le.2 (Nat.le_of_lt_succ l))))).congr)⟩
-  refine ⟨Q, q, Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε p => ?_, kill⟩
-  obtain ⟨δ, z, l⟩ := exists_pos_mul_lt p (cost d K * N)
-  filter_upwards [thick δ z, Icc_mem_nhdsGT one_pos, nhdsWithin_le_nhds
-    (((by fun_prop : Continuous fun θ => cost d K * (N * (δ + θ * m))).tendsto' 0 _ (by ring)).eventually_le_const l)] with θ k mem l
-  rw [mem_closedBall_zero_iff, Real.norm_of_nonneg (loss_nonneg ..)]; exact (loss θ mem _ δ k).trans l
-
 namespace Restricts
 omit [NeZero d]
 variable {ρ : X.self.Ring →+* X.self.flat.Fn} {mem} {F} (r : Restricts (R := R) (Y := X.self) (H := H) ⟨.id _, ρ, mem⟩ F) {Q : (X.self.wide.axes H).Mod R} {h g : Deg H}
@@ -181,9 +151,6 @@ theorem near {W η} (n : IsNear W Q h η (X.self.wide.rich H)) : IsNear (Map.res
   have : IsIso (i.inv.app c) := ((GrMod.eval _ _ c).mapIso i).isIso_inv
   refine add_le_add (add_le_add le_rfl ((isoError_comp_le _ (i.inv.app c)).trans_eq ?_)) (by simp only [irreg, r.row_eq, r.len_eq, le_rfl])
   rw [isoError_of_isIso (i.inv.app c), add_zero]; rfl
-
-theorem thick {K N η W} (q : RoundsWide h K N η W Q) (p : 0 ≤ h.1) : Tendsto (fun θ : ℝ => thin (equations _ H) h (θ • h) (F Q)) (𝓝[>] 0) (𝓝 0) :=
-  q.thick.congr' (eventually_mem_nhdsWithin.mono fun θ (z : 0 < θ) => ((thin_equations (g := θ • h) (smul_nonneg z.le p)).trans (r.loss_eq (smul_nonneg z.le p))).symm)
 
 end Restricts
 

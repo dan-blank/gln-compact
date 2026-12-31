@@ -200,11 +200,6 @@ theorem profileInner_add_left (h : ∀ k, ((a + b) k).IsCompactlySupported) :
   have integrable {c k} (le : c ≤ (a + b) k) := ((h k).of_le le).integrable_mul (v k)
   simp [profileInner, logInner, add_mul, integral_add, integrable, Finset.sum_add_distrib]
 
-theorem profileInner_add_add (h : ∀ k, ((a + b) k).IsCompactlySupported) :
-    profileInner (a + b) (a + b) = profileInner a a + profileInner b b + 2 * profileInner a b := by
-  simp only [profileInner_add_left h, profileInner_comm _ (a + b), profileInner_comm b a]
-  ring
-
 theorem profileInner_sum_right {ι : Type*} {S : Finset ι} {b : ι → κ → DigitProfile}
     (ha : ∀ k, (a k).IsCompactlySupported) :
     profileInner a (∑ i ∈ S, b i) = ∑ i ∈ S, profileInner a (b i) :=

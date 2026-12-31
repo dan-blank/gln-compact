@@ -28,14 +28,6 @@ variable {L : Lin} [Module k L.M] [Linear k L] [Ranked L]
 namespace Formula
 variable (Φ : Formula k ι σ) {A B : σ → L.Sub (Fin 4)} {c : ℝ}
 
-theorem exc_eval_le_card_mul (W) (h : ∀ j, exc (A j) (B j) ≤ c) : exc (Φ.eval W A) (Φ.eval W B) ≤ Nat.card Φ.β * c := by
-  have := Fintype.ofFinite Φ.β
-  grw [eval, eval, excess_scalarMap_le, excess_inf_inf, excess_scalarComap_le, excess_pi₂, h]; simp
-
-theorem dist_le (W) (h : ∀ j, dist (A j) (B j) ≤ c) : dist (Φ.eval W A) (Φ.eval W B) ≤ Nat.card Φ.β * c := by
-  have := Fintype.ofFinite Φ.β
-  grw [eval, eval, dist_scalarMap_le, dist_inf_inf, dist_kcomap_le, dist_pi, h]; simp
-
 theorem ht_le [Degrees L] [(Neutral : Class L).HasScalars k] (b : ∀ j, Bdl (A j)) (h : ∀ j, ht (A j) ≤ c) : ht (Φ.eval ⊤ A) ≤ Nat.card Φ.β * c := by
   have := Fintype.ofFinite Φ.β
   rw [eval, inf_eq_right.2 (by simp)]
@@ -50,27 +42,11 @@ end Formula
 
 variable [Ground k]
 
-theorem LPoint.exists_tendsto {T : Type*} {l : Filter T} [l.NeBot] (P : T → LPoint X L) {W} {A : Idx X → L.Sub (Fin 4)}
-    (w : Tendsto (fun n => (P n).base) l (𝓝 W)) (h : ∀ j, Tendsto (fun n => (P n).lines j) l (𝓝 (A j))) :
-    ∃ Q : LPoint X L, Q.base = W ∧ ∀ j, Q.lines j = A j :=
-  exists_of_rel P (fun U V => Tendsto U l (𝓝 V)) tendsto_nhds_unique (fun _ _ => tendsto_const_nhds)
-    (fun f _ _ _ _ a b => a.inf_nhds (((continuous_scalarComap f).tendsto _).comp b)) (fun f _ _ => ((continuous_scalarMap f).tendsto _).comp)
-    (fun ι _ => ((show Continuous (Lin.Sub.pow (L := L) ι) by fun_prop).tendsto _).comp w) h fun Φ => Φ.tendsto w h
-
 namespace Point
-
-theorem isClosed_lines : IsClosed (Set.range fun P : Point k L => P line) := IsSeqClosed.isClosed fun A B m t => by
-  choose P e using m
-  obtain ⟨Q, b, l⟩ := LPoint.exists_tendsto (fun n => (P n).toL) (tendsto_const_nhds (x := ⊤)) fun _ => t.congr fun n => (e n).symm
-  have : Q.Full := ⟨b⟩
-  exact ⟨Q.toPoint, l ()⟩
 
 theorem tendsto {T : Type*} {l : Filter T} {P : T → Point k L} {Q : Point k L} (h : Tendsto (P · line) l (𝓝 (Q line)))
     (E : M k → Submodule k (ι → k)) : Tendsto (P · E) l (𝓝 (Q E)) := by
   simpa only [← eq_eval] using (formula E).tendsto (tendsto_const_nhds (x := ⊤)) fun _ => h
-
-theorem exists_dist_le (E : M k → Submodule k (ι → k)) : ∃ C ≥ (0 : ℝ), ∀ P Q : Point k L, dist (P E) (Q E) ≤ C * dist (P line) (Q line) :=
-  ⟨_, Nat.cast_nonneg _, fun P Q => by rw [P.eq_eval E, Q.eq_eval E]; exact (formula E).dist_le _ fun _ => le_rfl⟩
 
 variable [Degrees L] [(Neutral : Class L).HasScalars k]
 
@@ -87,7 +63,6 @@ omit [(Neutral : Class L).HasScalars k] in
 theorem over_iff : P.Over K ↔ K (P line) ∧ Bdl (P line) := ⟨fun h => ⟨h.mem _, h.bdl⟩, fun h => ⟨mem h.1, h.2⟩⟩
 
 theorem Over.smul {A : Type} [SMul A (M k)] (h : P.Over K) (a : A) : (a • P).Over K := ⟨fun _ => smul_mem a (h.mem _), smul_mem a h.bdl⟩
-theorem Over.neg (h : P.Over K) : (-P).Over K := ⟨fun _ => neg_mem (h.mem _), neg_mem h.bdl⟩
 theorem over_zero : (0 : Point k L).Over K := ⟨fun _ => zero_mem, zero_mem⟩
 theorem Over.add (p : P.Over K) (q : Q.Over K) (h : Joint ![P, Q]) : (P + Q).Over K := ⟨fun _ => h.add_mem (p.mem _) (q.mem _), h.add_mem p.bdl q.bdl⟩
 theorem Joint.comb_over [Fintype σ] {P : σ → Point k L} (h : Joint P) (o : ∀ j, (P j).Over K) (a) : (comb a P).Over K :=
@@ -129,41 +104,8 @@ theorem exists_to {A} (h : Λ.To (P · line) A) : ∃ P' : Point k L', P' line =
 variable (Λ P) in
 def lim : Point k L' := ofLine k (Λ.lim (P · line))
 
-theorem lim_eq (h : Λ.To (P · line) (P' line)) : lim Λ P = P' := by simp [lim, h.lim_eq]
-theorem lim_line {A} (h : Λ.To (P · line) A) : lim Λ P line = A := by obtain ⟨P', rfl⟩ := exists_to h; rw [lim_eq h]
-
 theorem to_apply (h : Λ.To (P · line) (P' line)) (E : M k → Submodule k (ι → k)) : Λ.To (P · E) (P' E) :=
   LPoint.to_apply (P := fun n => (P n).toL) (Q := P'.toL) Λ.to_top (fun _ => h) E
-
-theorem to_smul (h : Λ.To (P · line) (P' line)) (a : GaussianInt) : Λ.To (fun n => (a • P n) line) ((a • P') line) := by
-  simpa only [smul_apply _ _ .line] using to_apply h _
-
-theorem to_nsmul (h : Λ.To (P · line) (P' line)) (a : ℕ) : Λ.To (fun n => (a • P n) line) ((a • P') line) := by
-  simpa only [natCast_smul] using to_smul h a
-
-section
-variable {P : ∀ n, σ → Point k (L n)} {P' : σ → Point k L'}
-
-theorem joint_of_to [Finite σ] (J : ∀ n, Joint (P n)) (h : ∀ j, Λ.To (P · j line) (P' j line)) : Joint P' := by
-  obtain ⟨R, b, l⟩ := LPoint.exists_to (Λ := Λ) (fun n => pi (P n)) (W := ⊤) (A := fun j => P' j line) (by simpa using Λ.to_top)
-    fun j => (h j).congr (.of_forall fun n => ((J n).pi_apply j .line).symm)
-  have : R.Full := ⟨b⟩
-  obtain rfl : (fun j => R.point (· j)) = P' := funext fun j => ext ((R.point_line).trans (l j))
-  exact R.joint_point fun _ => by fun_prop
-
-theorem to_pi [Finite σ] (J : ∀ n, Joint (P n)) (h : ∀ j, Λ.To (P · j line) (P' j line)) (E : (σ → M k) → Submodule k (ι → k)) :
-    Λ.To (fun n => pi (P n) E) (pi P' E) := by
-  simpa only [(J _).pi_eq_eval, (joint_of_to J h).pi_eq_eval] using (formula E).to_eval Λ.to_top h
-
-theorem to_comb [Fintype σ] (J : ∀ n, Joint (P n)) (h : ∀ j, Λ.To (P · j line) (P' j line)) (a) : Λ.To (fun n => comb a (P n) line) (comb a P' line) := by
-  simpa only [comb_apply _ _ .line] using to_pi J h _
-
-end
-
-theorem to_add (J : ∀ n, Joint ![P n, Q n]) (p : Λ.To (P · line) (P' line)) (q : Λ.To (Q · line) (Q' line)) :
-    Λ.To (fun n => (P n + Q n) line) ((P' + Q') line) := by
-  have h : ∀ j, Λ.To (fun n => ![P n, Q n] j line) (![P', Q'] j line) := Fin.forall_fin_two.2 ⟨p, q⟩
-  simpa only [(J _).comb_pair, (joint_of_to J h).comb_pair, one_smul] using to_comb J h ![1, 1]
 
 end Point
 end GaussianFoundations.Points

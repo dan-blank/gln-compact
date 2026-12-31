@@ -79,31 +79,6 @@ variable (n) in
 def deep : Filter (Chain n × ℝ) := .generate {s | ∃ K, ∃ (φ : Ball.CompactlySupportedFunctions n) (ε : ℝ), IsCompact K ∧ φ.Nonneg ∧ Test.IsTest φ ∧ 0 < ε ∧
   s = {p | 0 < p.2 ∧ TranslateEnergyLe p.1 K φ (ε * p.2)}}
 
-def Collides (c : Chain n) (K : Set (V n)) (τ : ℝ) (u : V n) : Prop := ∃ e f, u ∈ c.fwd.stab e ∧ Sparse c K f ∧ τ ≤ (c.fwd.green e f).real {0}
-
 variable (α₀ : Profile (FarGroup n)) (U : Set (V n))
-
-def SchwarzClaim : Prop := ∀ δ > 0, ∃ C, ∀ α, Similar α₀ α → ∀ B, IsCompact B → ∃ K, IsCompact K ∧
-  ∀ (E : Type) [VField E] W (J : Jets E α W) c, IsChainOf J.line c → ∀ η > 0, ∀ u, Collides c K (C * η) u →
-    TranslateVolumeLe B (C * W) {a | ¬Inside η (δ * J.unit) (J.K (a + u)) (J.K a)}
-
-def LiouvilleClaim : Prop := ∀ δ > 0, ∃ C > 0, ∀ α, Similar α₀ α → ∀ W B, IsCompact B → ∀ᶠ p in deep n,
-  ∀ (E : Type) [VField E] (J : Jets E α W), IsChainOf J.line p.1 → J.Even p.2 δ (C * W) B ∧
-    ∀ J' : Jets E α W, J'.line = J.line → Disjoint J.frame.sites J'.frame.sites → J.Even₂ J' p.2 δ (C * W) B
-
-def BoundaryClaim : Prop := ∀ W, ∃ (B : Set (V n)) (k : ℕ) (C : ℝ), IsCompact B ∧ ∀ α α', Similar α₀ α → Similar α₀ α' →
-  ∃ K, IsCompact K ∧ ∃ s ∈ deep n, ∀ S, IsCompact S → ∃ s' ∈ deep n,
-    ∀ (E : Type) [VField E] (J : Jets E α W) (J' : Jets E α' W) c c' η, IsChainOf J.line c → IsChainOf J'.line c' → (c, η) ∈ s → (c', η) ∈ s' →
-    ∀ ν ν', Far B (1 / 50) ν → Far B (1 / 50) ν' → J.Sound η (1 / 50) ν → J'.Sound η (1 / 50) ν' →
-    ∀ u ∈ S, (∀ j ∈ Ioo 0 k, j • u ∉ U) → ∀ Λ z z', J.Large J' η 2⁻¹ Λ →
-      (∀ a ∈ B, ∀ j < k, J.Small J' η (1 / 50) U Λ (z + a + j • u) (z' + a + j • u)) → ¬Collides c K (C * η) u
-
-def LabelsClaim : Prop := ∃ C > 0, ∃ U₀ ∈ 𝓝 (0 : V n), ∀ W ≥ 1, ∃ δ > 0, ∃ B, IsCompact B ∧
-  ∀ g h : V n →+ V n, g ≠ .id _ → (∀ a ∈ B, g a - a ∈ U₀ ∧ h (g a) - a ∈ U₀) → ∃ A : Finset (V n),
-    ∀ α α', Similar α₀ α → Similar α₀ α' → ∃ s ∈ deep n,
-    ∀ (E : Type) [VField E] (J : Jets E α W) (J' : Jets E α' W) c c' η, IsChainOf J.line c → IsChainOf J'.line c' → (c, η) ∈ s → (c', η) ∈ s →
-    ∀ ν ν', Far B δ ν → Far B δ ν' → J.Sound η δ ν → J'.Sound η δ ν' →
-    ∀ r Λ Λ' z z', C * W * r ^ 2 ≤ 1 → J.Large J' η r Λ → J.Large J' η r Λ' →
-      ¬∀ a ∈ A, J.Small J' η δ U Λ (z + h (g a)) (z' + a) ∧ J.Small J' η δ U Λ' (z + h a) (z' + a)
 
 end FormsAsCovers.Blur.Curves

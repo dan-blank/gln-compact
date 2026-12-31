@@ -29,9 +29,6 @@ end Forms
 
 abbrev AllForms := ∀ (k : Type) [Field k] [NumberField k] [IsImaginaryQuadratic k], Forms k
 
-def ObeysRiemann (a : ℝ) (Λ : ℂ → ℂ) : Prop :=
-  Meromorphic Λ ∧ ∀ s, (meromorphicOrderAt Λ s < 0 → s = a ∨ s = a + 1) ∧ (0 < meromorphicOrderAt Λ s → s.re = a + 1 / 2)
-
 namespace RationalCuspForms
 variable (Q : RationalCuspForms)
 

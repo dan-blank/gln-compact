@@ -63,12 +63,6 @@ theorem add (hg : X.Ample g) (hh : X.Ample h) : X.Ample (g + h) :=
 theorem nsmul (hh : X.Ample h) {n : ℕ} (hn : n ≠ 0) : X.Ample (n • h) :=
   fun x g => ((tendsto_id.atTop_mul_const' (Nat.pos_of_ne_zero hn)).eventually (hh x g)).mono fun m h => by simpa [mul_smul] using h
 
-theorem of_nsmul {n : ℕ} (hh : X.Ample (n • h)) (hn : n ≠ 0) : X.Ample h := fun x g => by
-  filter_upwards [(Nat.tendsto_div_const_atTop hn).eventually (eventually_all.2 fun i : Fin n => hh x (g + i.1 • h))] with m H
-  convert H ⟨m % n, Nat.mod_lt _ (by omega)⟩ using 1
-  conv_lhs => rw [← Nat.div_add_mod m n]
-  module
-
 theorem eventually (hh : X.Ample h) (g : X.G) : ∀ᶠ n : ℕ in atTop, X.Ample (g + n • h) :=
   (hh.eventually_generated (g - h)).mono fun n H => by convert hh.add_generated H using 1; abel
 
@@ -118,13 +112,7 @@ end Ample
 theorem Polarises.nsmul (hh : X.Polarises h) {n : ℕ} (hn : n ≠ 0) : X.Polarises (n • h) :=
   ⟨hh.ample.nsmul hn, fun {m _} p ha => hh.irrelevant (n := m * n) (by positivity) (by rwa [mul_smul])⟩
 
-theorem Polarises.of_nsmul {n : ℕ} (hh : X.Polarises (n • h)) (hn : n ≠ 0) : X.Polarises h :=
-  ⟨hh.ample.of_nsmul hn, fun p ha => Ideal.mem_radical_of_pow_mem (m := n) (hh.irrelevant p (by rw [smul_comm]; exact X.pow_mem ha n))⟩
-
 theorem Polarises.mem_radical (hh : X.Polarises h) {a : X.A} (ha : a ∈ X.deg h) : a ∈ X.irr.radical := hh.irrelevant one_pos (by simpa)
-
-theorem Polarises.radical_span (hh : X.Polarises h) (hg : X.Generated h) : (Ideal.span (X.deg h : Set X.A)).radical = X.irr.radical :=
-  (Ideal.radical_le_radical_iff.2 (Ideal.span_le.2 fun _ => hh.mem_radical)).antisymm (Ideal.radical_le_radical_iff.2 (generated_iff.1 hg))
 
 variable (X) in
 theorem exists_ample [X.Projective] : ∃ h, X.Ample h := Projective.exists_polarises.imp fun _ h => h.ample

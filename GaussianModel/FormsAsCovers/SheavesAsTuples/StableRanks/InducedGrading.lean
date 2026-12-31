@@ -18,8 +18,6 @@ theorem cost_norm_gr_eq_of_mem (m : u ∈ A) : ‖G.gr u‖ = cost u G.step G.n 
 theorem rk_mul_pow_le (g : ∀ l, Keeps γ (G.step l)) (m : u ∈ A) (l : G.n ≤ n) : rk (img ((γ * u) ^ n) P) ≤ ‖G.gr u‖ := by
   simpa [G.cost_norm_gr_eq_of_mem m, G.step_of_le] using exc_img_pow_le g (G.keeps_step m) l
 
-theorem rk_pow_le (m : u ∈ A) (l : G.n ≤ n) : rk (img (u ^ n) P) ≤ ‖G.gr u‖ := by simpa using G.rk_mul_pow_le (fun _ => .one) m l
-
 def moved (g : Laurent.Sym) {B : Set (Op L)} {Q : L.Sub Unit} (e : perm g P = Q) (h : ∀ l, ∀ b ∈ B, Keeps b (perm g (G.step l))) : Grading B Q where
   n := G.n
   e i := g • G.e i

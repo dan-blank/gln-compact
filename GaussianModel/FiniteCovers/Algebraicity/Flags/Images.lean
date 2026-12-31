@@ -46,9 +46,6 @@ variable {L M N : Type*} [Lattice L] [BoundedOrder L] [RankLattice L] [Lattice M
 
 def copy (g : Map L M) (f : L → M) (e : ⇑g = f) : Map L M := ⟨f, e ▸ g.mono', e ▸ g.bot', e ▸ g.top', e ▸ g.bound'⟩
 theorem copy_eq (g : Map L M) (f e) : g.copy f e = g := DFunLike.coe_injective e.symm
-theorem isSpec_ofRk (f : L → M) (a b c) : (ofRk f a b c).IsSpec := ⟨c⟩
-theorem isEmb_ofRk (f : L → M) (a b c) (inf : ∀ X Y, f (X ⊓ Y) = f X ⊓ f Y) : (ofRk f a b c).IsEmb := ⟨⟨c⟩, inf⟩
-
 namespace IsSpec
 theorem comp (k : g.IsSpec) (h : f.IsSpec) : (g.comp f).IsSpec :=
   ⟨fun a => (k.1 (f a)).trans (h.1 a)⟩

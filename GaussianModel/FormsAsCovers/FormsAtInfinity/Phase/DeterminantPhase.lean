@@ -26,17 +26,6 @@ theorem base_points (c : Chain (base n)) (fixed : c.IsFixed) (pos : 0 < c.z) (po
 
 include rank rot
 
-theorem almost_modulus : ∃ r > 0, ∀ (P : Type) [PairPlaces n P], (∀ p : P, (pair p).chain.IsPlanar) →
-    ∀ᶠ p in almost P, Labels K K' r (pair p) fun w w' => ‖w'‖ = ‖w‖ := by
-  refine (almost_determinant rank K K' (base_points hi two rot')).imp fun _ => .imp_right fun H P _ planar =>
-    (H P fun p => Boundary.Leaf.isComplex_view hi rot (pair p).fixed (planar p) (one_mem _)).mono fun p H b b' x q hb r near hb' r' => ?_
-  have e := r.length hb
-  have e' := r'.length hb'
-  rw [Tube.view_z, view_one_mirror_z, ← Chain.fieldMirror_z] at e e'
-  rw [z_eq_of_fieldAnomaly (pair p).first, z_eq_of_fieldAnomaly (pair p).second, ← e, ← H b x q hb r near ⟨b', hb', r'⟩] at e'
-  generalize detAt x = w at e'
-  simpa [detAt, detSigma, ← Complex.sq_norm, dotProduct, mul_comm] using e'
-
 theorem almost_labels {r₀ : ℝ} (pr₀ : 0 < r₀) : ∃ r > 0, ∀ (P : Type) [PairPlaces n P],
     (∀ p : P, (pair p).chain.IsPlanar ∧ Labels K K' r₀ (pair p) fun w w' => ‖w'‖ = ‖w‖) → ∀ δ₀ : Circle, HasPhase P K K' δ₀ →
       ∀ᶠ p in almost P, Labels K K' r (pair p) fun w w' => w ^ 4 = δ₀ * w' ^ 4 := by
@@ -80,21 +69,5 @@ theorem almost_labels {r₀ : ℝ} (pr₀ : 0 < r₀) : ∃ r > 0, ∀ (P : Type
   obtain ⟨m, e⟩ := given p a (by linarith)
   rw [← same p m b, ← e]
   exact H m (by rw [e]; linarith)
-
-open GaussianFoundations in
-theorem phase_joined {L : Lin} [World L] [Arith L] [NeZero n] (J : Joined L n) {m} (uses : ∀ s ∈ J.𝓖.sights, s.UsesOnly m) :
-    ∃ r > 0, ∃ S ⊆ planar n, ∃ (P : Type) (_ : PairPlaces n P), Realises P J.numbers S ∧ Hodge P ∧ ∀ δ₀ : Circle, HasPhase P K K' δ₀ →
-      ∀ᶠ p in almost P, Labels K K' r (pair p) fun w w' => w ^ 4 = δ₀ * w' ^ 4 := by
-  obtain ⟨-, P₀, _, h₀⟩ := J.equation_planar rank uses
-  obtain ⟨r₀, pr₀, modulus⟩ := almost_modulus hi two rank rot rot'
-  obtain ⟨r, pr, main⟩ := almost_labels hi two rank rot rot' pr₀
-  obtain ⟨S, mem⟩ : ∃ S : Set (Pair n), ∀ p, p ∈ S ↔ p ∈ planar n ∧ Labels K K' r₀ p fun w w' => ‖w'‖ = ‖w‖ :=
-    ⟨{p ∈ planar n | Labels K K' r₀ p fun w w' => ‖w'‖ = ‖w‖}, fun _ => Iff.rfl⟩
-  have full : ∀ᶠ p in almost P₀, pair p ∈ S := by
-    filter_upwards [modulus P₀ fun p => (h₀.mem p).2] with p l using (mem _).2 ⟨h₀.mem p, l⟩
-  obtain ⟨P, I, h⟩ := J.sized.exists_places (h₀.lives full)
-  refine ⟨r, pr, S, fun p m => ((mem p).1 m).1, P, I, h, hodge_joined h, main P fun p => ?_⟩
-  obtain ⟨a, b⟩ := (mem _).1 (h.mem p)
-  exact ⟨a.2, b⟩
 
 end FormsAsCovers.Infinity.Phase

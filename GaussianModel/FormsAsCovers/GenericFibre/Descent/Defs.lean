@@ -16,12 +16,6 @@ structure IsWild (t : M → ℝ) (L : ℝ) : Prop where
   sum (X Y : M) : t (X ⊞ Y) = t X + t Y
   near {X Y : M} (f : X ⟶ Y) : |t X - t Y| ≤ L * isoError f
 
-structure IsScalars {R : Type*} [Ring R] (ξ : R) (S : Set R) : Prop where
-  unit : IsUnit ξ
-  one : 1 ∈ S
-  comm : ∀ f ∈ S, Commute ξ f
-  koszul : ∀ f ∈ S, ∀ g ∈ S, ∃ a ∈ S, ∃ b ∈ S, f * g = a + b * ξ
-
 def Separated {R : Type*} [Ring R] (n : ℕ) (Λ : Bool → R) : Prop :=
   ∃ (N : ℤ) (k : ℕ → ℤ), N ≠ 0 ∧ ∀ s, ∑ j ∈ .range (n + 1), k j • Λ s ^ j = cond s (N : R) 0
 

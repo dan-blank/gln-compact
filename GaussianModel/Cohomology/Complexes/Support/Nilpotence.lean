@@ -91,11 +91,6 @@ theorem ann_of_congr (u : M ⟶ N) (h : (negligible X R).isoModSerre u) : ann (�
 theorem annAt_Q (K : CochainComplex (X.Rep R) ℤ) (j : ℤ) : annAt ((Q X R).obj K) j = ann (𝟙 ((of X R).obj (K.homology j))) :=
   (ann_of_congr _ (isoModSerre_toCohomology K j)).symm
 
-theorem mem_annAt_Q (h : ∀ m : K.homology j, s.val • m ∈ X.torsion (K.homology j)) : s.val ∈ annAt ((Q X R).obj K) j :=
-  annAt_Q K j ▸ mem_ann.2 (kills_of_torsion h)
-
-theorem annAt_congr (e : E ≅ F) (j : ℤ) : annAt E j = annAt F j := ann_congr ((H X R j ⋙ of X R).mapIso e)
-
 theorem annAt_shift (E : Cx X R) (n j : ℤ) : annAt (E⟦n⟧) j = annAt E (j + n) := ann_congr ((of X R).mapIso ((HShift X R n j _ (add_comm ..)).app E))
 
 theorem annAt₁₂ (t : IsExt A B C) (h : C.ExactAt (j - 1)) (h' : C.ExactAt j) : annAt A j = annAt B j := by

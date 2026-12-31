@@ -159,10 +159,6 @@ theorem tendsto_plus (g : ample H a) : Tendsto (fun θ : ℝ => dm (U (a + θ �
   constructor <;> linarith only [p, up, dim_submodule_mono (le_plus k (Summit.Model.isConvex_add c z.le rfl)), h₁, h₂, dim_map_eq_sub_dim_inf_ker f (A.plus U a), dim_map_eq_sub_dim_inf_ker f (A.whole a), low 1 one isUnit_one,
     dim_submodule_mono (inf_le_inf_right f.ker (plus_le (U := U))), show dm (A.whole a) = A.R.dim a from rfl]
 
-theorem tendsto_cl (k' : A.R.Keeps V) (l : V ≤ U) (g : ample H a) : Tendsto (fun θ : ℝ => ex (U (a + θ • 𝐡)) (V _)) (𝓝[>] 0) (𝓝 (ex (A.cl U a) (A.cl V a))) := by
-  rw [ex_of_le (cl_mono l), cl, cl, dim_grow_of_fg _ fg_plus, dim_grow_of_fg _ fg_plus]
-  exact ((tendsto_plus k g).sub (tendsto_plus k' g)).congr fun _ => (ex_of_le (l _)).symm
-
 theorem keeps_cl : A.rows.Keeps (A.cl U) ∧ A.wide.Keeps (A.cl U) := by
   choose W e using fun a => Mx.exists_eq_img (fg_plus (U := U) (a := a))
   have piece := A.keeps_moved (W := W) (funext e ▸ keeps_plus k)
@@ -251,10 +247,6 @@ theorem coker_le (g : ample H a) : ex (B.cl (f.map U) a) ((A.cl U a).map (f.lin 
   unfold cl at *; linarith only [this, l]
 
 end Pick
-
-theorem keeps_both {V : B.Fam} (k : A.R.Keeps U) (k' : B.R.Keeps V) : (A.sum B).R.Keeps fun a => both (U a) (V a) :=
-  ⟨fun c m => split.injective ((split_blk ..).trans (Prod.ext (k.one c m.1) (k'.one c m.2))),
-    fun p q m n => show split (blk _ _ *ᵥ _) ∈ (U _).prod (V _) by rw [split_blk]; exact ⟨k.mem p q m n.1, k'.mem p q m n.2⟩⟩
 
 theorem cl_both {V : B.Fam} : (A.sum B).cl (fun a => both (U a) (V a)) a = both (A.cl U a) (B.cl V a) := by
   refine (congrArg _ (Submodule.ext fun v => ?_)).trans (grow_both ..)

@@ -67,11 +67,6 @@ theorem Part.union {p Φ C p' Φ' C'} {u : Map P Q} {u' : Map P' Q} (h : Part F 
     simp +contextual [prod_union d, e, e', h.test, h'.test]
   · simp +contextual only [sum_union d, e, e', h.forms, h'.forms, map_finsetSum, map_comap]
 
-theorem Part.empty [HasConst B] : ∃ P p, Part F ∅ P p 1 0 ∧ P.I 1 0 = 1 := by
-  obtain ⟨Q, r, h, d, -⟩ := exists_prod (Empty.elim : _ → Var y)
-  exact ⟨Q, fun _ _ => Classical.arbitrary _, ⟨d, ⟨fun j m => (notMem_empty j m).elim, by simp, by simp⟩, rfl, rfl,
-    tests_zero_iff_isTest.2 (h.isTest (fun j => (r j).point) (φ := 0) nofun).1⟩, h.inter_prod (fun j => (r j).point) (φ := 0) (c := 0) nofun⟩
-
 variable [Fintype J]
 
 variable (F) in

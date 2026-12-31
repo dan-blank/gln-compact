@@ -59,9 +59,6 @@ theorem share_sup_le (l : Y ≲ X.lat) (j : J ≲ X.lat) (b : Bdd f := by fun_pr
 
 theorem mean_rank [w.IsMean] : w.share X.kernel (span X.lat) = X.rank := by simp [Weight.share, x.rank_eq]
 
-theorem share_lat [w.IsMean] (p : 0 ≤ δ) : X.share w (fun _ => δ) X.lat = δ := by
-  rw [share, w.lenShare_vanish_const _ _ p x.bounded, x.mean_rank w, mul_div_cancel_right₀ _ x.pos.ne']
-
 theorem hull_le (j : J ≲ X.lat) (v : Y ≲ J) (p : 0 ≤ Λ) (b : Bdd f := by fun_prop) : X.hull w f Λ Y ≤ len Y J / X.rank + Λ * X.share w f J := by
   have := x.pos
   grw [← x.share_mono w (inf_le_right (a := Y)) j, hull, w.lenHull_le_inf Λ Y _ J, share, add_div, mul_div_assoc]

@@ -114,7 +114,6 @@ variable [Finite Ω'] [Nonempty Ω']
 variable (Ω Ω') in
 theorem embed_inl : (S.inlFlagMap (Ω := Ω) Ω').IsEmb := by
   rw [inlFlagMap, GaussianFoundations.Flag.Map.copy_eq]; exact (S.exists_inl Ω Ω').choose_spec.1
-theorem inrFlagMap_eq : S.inrFlagMap (Ω := Ω) Ω' = (S.mapM (.prodComm _ _)).comp (S.inlFlagMap Ω') := rfl
 theorem flagImage_inl (y : S.Flag Ω) : FiniteCoverTheory.Flags.flagImage₂ (S.inl Ω') y = GaussianFoundations.Flag.map y (S.inlFlagMap Ω') := FiniteCoverTheory.Flags.flagImage_eq_map y (S.inlFlagMap Ω')
 theorem flagImage_inr (y : S.Flag Ω) : FiniteCoverTheory.Flags.flagImage₂ (S.inr Ω') y = GaussianFoundations.Flag.map y (S.inrFlagMap Ω') := FiniteCoverTheory.Flags.flagImage_eq_map y (S.inrFlagMap Ω')
 theorem oplus_eq_map (y : S.Flag Ω) (y' : S.Flag Ω') : S.oplus y y' = GaussianFoundations.Flag.map y (S.inlFlagMap Ω') + GaussianFoundations.Flag.map y' (S.inrFlagMap Ω) := by

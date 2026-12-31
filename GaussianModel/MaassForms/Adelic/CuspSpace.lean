@@ -51,9 +51,6 @@ theorem mem_harmonic {f : L2 ℓ} : f ∈ harmonic ℓ ↔ ∀ odd, ∀ᵐ g : G
     filter_upwards [h odd, ae_all_iff.2 fun i => v _ (rat_adjacentEdgeMatrix_mem odd i)] with g a b
     simp only [around, b, ← sum_inner, a, inner_zero_left]
 
-theorem H.integral_eq_zero (v : H ℓ) : ∫ x, v.toLp x = 0 := by
-  rw [← (integral_around false ((Lp.memLp _).integrable one_le_two)).2]
-  exact integral_eq_zero_of_ae (ae_out _ (mem_harmonic.1 (H.range_toLp.le ⟨v, rfl⟩) false))
 theorem H.secondCountable : SecondCountableTopology (H ℓ) :=
   have : Fact ((2 : ENNReal) ≠ ⊤) := ⟨by simp⟩
   (H.toLp (ℓ := ℓ)).isometry.isEmbedding.secondCountableTopology

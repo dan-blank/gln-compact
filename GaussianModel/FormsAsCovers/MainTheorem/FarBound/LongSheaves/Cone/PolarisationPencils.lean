@@ -60,8 +60,6 @@ def Widens.ray : Ray n (centred n (g + A)) (g + A) h.frame :=
     le := fun v => Diagonal.sections_mono₂ (by rw [← sub_smul, ← sub_smul]; exact zsmul_le_zsmul_left pos (by have := h.row n (by simp); rw [Fin.val_last]; omega))
     mem := fun i => by simpa using X.self.all.mul (ρ.mem i) (X.self.all.one h.nonneg) }
 
-theorem Widens.list_eq : h.ray.list = ρ.list := rfl
-
 include h in
 theorem Widens.list_subset [Nonempty P] (am : IsAmple (X.self.all.rich H) g) (big : IsAmple (X.self.all.rich H) (g + A)) (W') : ρ.list ⊆ ring F Fin.val W' :=
   fun _ m => mem_of_rises (ρ.list_subset am m) (rises_of_mem (h.ray.list_subset big m))
@@ -111,14 +109,5 @@ include charts good p long m0
 theorem AreCharts.exists_rounds : ∃ Q, ρ.Rounds T m (C * (δ / (T : ℕ) * m + η)) φ W 𝒰 ξ L Q ∧ IsInside 𝒦 𝒰 ξ 𝓓 Q :=
   (p ρ long (𝒰 := 𝒰) (ξ := ξ) good.word m0 good.generic ⟨fun m => good.sends _ (charts.base m).1, fun m => (charts.base m).2⟩ fun c m => charts.small _ (.inl ⟨c, m, rfl⟩)).imp
     fun _ q => ⟨q, q.inv, fun y m => q.kill good.word (charts.small y (.inr m)) (free_kill ((charts.dead y m).act good ρ)), fun m z => q.nil m (good.kills _ z)⟩
-
-theorem AreCharts.weighs (far : (numbers d').N < L) {parts : κ → Lift.Worlds.Part 𝐀} (w : κ → B → ℤ) {a : ℕ → ℝ} (same : ∀ i, (parts i).D.h = h) (sub : ∀ i, (parts i).D.charts ⊆ 𝒰)
-    (has : ∀ Q, IsInside (R := 𝒱.R) 𝒦 𝒰 ξ 𝓓 Q → ∀ i, (parts i).D.Has Q)
-    (sum : ∀ {V Q}, (∀ i, (parts i).D.Has Q) → ∑ i, ((Lift.charge h Q).re + (parts i).t V Q) = ∑ j ∈ Ico 1 L, a j * Q.obj.chi (j • h)) :
-    Weighs (pencilLiftConstant κ d' L a * (C * (δ / (T : ℕ) * m + η))) ((∑ j ∈ Ico 1 L, a j * ρ.weight T j) * m) (ρ.weight T 1 * m) parts w (W.ops (φ <| ρ.arrow T ξ ·)) := by
-  obtain ⟨Q, q, inside⟩ := charts.exists_rounds good p long m0
-  simp only [sum_mul, mul_assoc (a _)]
-  exact weighs_of w (x := (ρ.weight T · * m)) same sub sum far (has Q inside) (spaces_ops W (φ <| ρ.arrow T ξ ·) ▸ q.carries.some) fun j m =>
-    ⟨le_of_add_le_of_nonneg_left (q.reg j m) (kerLen_nonneg ..), by simpa only [Ray.weight, mul_assoc] using q.len j (Ico_subset_Icc_self m)⟩
 
 end FormsAsCovers.Summit.Far.Wide

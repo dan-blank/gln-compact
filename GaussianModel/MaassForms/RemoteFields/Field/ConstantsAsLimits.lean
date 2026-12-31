@@ -30,10 +30,6 @@ theorem mem : low 𝒱 x (ulim 𝒱 fun i => B (win (x i))) := SubField.sInf_app
 
 end IsLow
 
-theorem constants_le_low : (constants L).image (udiag 𝒱 L) ≤ low 𝒱 x := by
-  rintro ι _ _ ⟨X, n, rfl⟩
-  simpa using (IsLow.of_neutral (𝒱 := 𝒱) (x := x) fun _ => n).mem
-
 theorem isClosed_range_ultralimit_window : IsClosed (Set.range fun B : ℕ → L.Sub ι => ulim 𝒱 fun i => B (win (x i))) := by
   let 𝒰 := 𝒱.map fun i => win (x i)
   have d (B C : ℕ → L.Sub ι) : dist (ulim 𝒱 fun i => B (win (x i))) (ulim 𝒱 fun i => C (win (x i))) = dist (ulim 𝒰 B) (ulim 𝒰 C) :=
@@ -71,10 +67,5 @@ theorem low_iff {Y : (FieldUltrapower 𝒱 L).Sub ι} : low 𝒱 x Y ↔ ∃ B, 
   · rintro _ _ _ _ f _ ⟨B, b, rfl⟩; exact ⟨_, b.map f, ultralimit_map₂ _ f⟩
   · rintro _ _ _ _ f _ ⟨B, b, rfl⟩; exact ⟨_, b.comap f, ultralimit_comap _ f⟩
   · rintro _ _ g _ ⟨B, b, rfl⟩; exact ⟨_, b.perm g, ultralimit_perm _ g⟩
-
-theorem exists_small_of_low {Y : (FieldUltrapower 𝒱 L).Sub ι} (m : low 𝒱 x Y) :
-    ∃ X : I → L.Sub ι, HasLim X ∧ (∀ i, Bdl (X i)) ∧ Tendsto (fun i => ht (X i)) 𝒱 (𝓝 0) ∧ ulim 𝒱 X = Y :=
-  have ⟨B, b, e⟩ := (low_iff w).1 m
-  ⟨_, hasLim_window x B, fun _ => b.bdl _, b.tendsto, e⟩
 
 end Maass.Remote

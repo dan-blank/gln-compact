@@ -48,7 +48,6 @@ def pair : Mor X →+ Mor X →+ Pic X :=
 
 theorem pair_eq : pair φ ψ = quad (φ + ψ) - quad φ - quad ψ := rfl
 theorem quad_add : quad (φ + ψ) = quad φ + quad ψ + pair φ ψ := by simp only [pair_eq]; abel
-theorem pair_comm : pair φ ψ = pair ψ φ := by simp only [pair_eq]; rw [add_comm]; abel
 @[simp] theorem quad_neg : quad (-φ) = quad φ := by rw [← neg_one_smul GaussianInt φ, quad_smul]; simp
 theorem quad_sub : quad (φ - ψ) = quad φ + quad ψ - pair φ ψ := by simp [sub_eq_add_neg, quad_add]
 

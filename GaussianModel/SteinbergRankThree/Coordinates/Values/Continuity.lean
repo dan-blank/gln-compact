@@ -78,12 +78,6 @@ theorem eventually_dist_value (e : 0 < ε) : ∀ᶠ x : Addrˣ × Addr × ℝ ×
   filter_upwards [p.eventually_near (half_pos e)] with x h g u s t z ζ
   simpa only [pull_scale, pull_pull, scale_scale, mul_div_cancel₀ ε two_ne_zero] using ((h.pull g u).scale s t).dist_value z ζ
 
-theorem eventually_dist_coord (e : 0 < ε) : ∀ᶠ h in 𝓝 1, ∀ g z, dist (p.coord (g * h) z) (p.coord g z) ≤ ε := by
-  have c : Continuous fun h => Real.log (modulus h) := continuous_modulus.log fun h => (modulus_pos h).ne'
-  have t : Tendsto (fun h => (h, (0 : Addr), -Real.log (modulus h), (0 : ℝ))) (𝓝 1) (𝓝 (1, 0)) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
-  filter_upwards [t.eventually (p.eventually_near (half_pos e))] with h k g z
-  rw [coord_mul]; exact (((k.pull g 0).scale _ 0).dist_value z 0).trans (by linarith)
-
 variable {X : Type*} [TopologicalSpace X] {g : X → Addrˣ} {u : X → Addr} {s t : X → ℝ}
 
 theorem equicontinuous_value (hg : Continuous g) (hu : Continuous u) (hs : Continuous s) (ht : Continuous t) :
@@ -100,7 +94,5 @@ theorem continuous_value (hg : Continuous g) (hu : Continuous u) (hs : Continuou
 
 theorem equicontinuous_coord : Equicontinuous fun z g => p.coord g z :=
   (p.equicontinuous_value continuous_id continuous_zero (continuous_modulus.log fun h => (modulus_pos h).ne').neg continuous_zero).comp (·, 0)
-
-theorem continuous_coord (z) : Continuous fun g => p.coord g z := p.equicontinuous_coord.continuous z
 
 end SteinbergRankThree.Coordinates.Pattern

@@ -93,10 +93,6 @@ variable {ι : Type} [Fintype ι] (P Γ H : ι → Type) [∀ a, Leaf (P a)] [�
 def eval (a : ι) (N : Net (P a) (Γ a) (H a)) : Net (∀ a, P a) (∀ a, Γ a) (∀ a, H a) :=
   N.comap (Pi.evalMonoidHom Γ a) (· a) (isFn_apply a) (fun _ _ => rfl) (· a) (continuous_apply a) (measurable_pi_apply a) fun _ _ => rfl
 
-theorem cocycle_eval (a N w) : (eval P Γ H a N).cocycle (σ := σ) w = .eval P Γ a (N.cocycle w) := rfl
-
-theorem weight_eval (a N w) (i : σ) (g z) : (eval P Γ H a N).weight w i g z = N.weight w i (g a) (z a) := rfl
-
 end Net
 
 variable [Fintype κ]

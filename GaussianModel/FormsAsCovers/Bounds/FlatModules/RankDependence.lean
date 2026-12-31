@@ -31,11 +31,6 @@ theorem Short.map {A B Q : Act Λ D} (h : A.Short B Q) (F : D ⥤ E) [F.Additive
   ⟨F.map f, F.map g, _, e.map_of_exact F, fun a => by simp only [act_mapAction, ← F.map_comp, p],
     fun a => by simp only [act_mapAction, ← F.map_comp, q]⟩
 
-theorem Short.iso {A B Q Q' : Act Λ D} (h : A.Short B Q) (τ : Q.X ⟶ Q'.X) [IsIso τ] (c : ∀ a, act Q.ρ a ≫ τ = τ ≫ act Q'.ρ a) : A.Short B Q' :=
-  let ⟨f, g, w, e, p, q⟩ := h
-  ⟨f, g ≫ τ, by simp [reassoc_of% w], ShortComplex.shortExact_of_iso (S₁ := .mk f g w) (ShortComplex.isoMk (.refl A.X) (.refl B.X) (asIso τ)) e, p,
-    by simp [reassoc_of% q, c]⟩
-
 theorem exists_copies.{u, v} {D : Type u} [Category.{v} D] [Abelian D] [SemiLength D] [Linear ℚ D] {I J : Type} {X : I → D}
     (φ : J → Σ i j, X i ⟶ X j) :
     ∃ (C : LenCat ℚ) (Y : I → C) (R : ∀ {i j}, (X i ⟶ X j) → (Y i ⟶ Y j) → Prop), (∀ x, ∃ u, R (φ x).2.2 u) ∧ (∀ i, R (𝟙 (X i)) (𝟙 _)) ∧
@@ -61,40 +56,6 @@ theorem exists_copies.{u, v} {D : Type u} [Category.{v} D] [Abelian D] [SemiLeng
   · rintro i j _ _ _ _ ⟨p, rfl, rfl⟩ ⟨q, rfl, rfl⟩; exact ⟨_, F.map_sub, G.map_sub⟩
   · rintro i j _ _ ⟨p, rfl, rfl⟩; exact same p
 
-theorem exists_modules_rank_act_and_short [SemiLength D] [Linear ℚ D] {I : Type} (A : I → Act Λ D) : ∃ (V : Values) (W : I → Mod Λ V),
-    (∀ i a, (W i).dim ((W i).im a) = rank (act (A i).ρ a)) ∧ (∀ i a, rank (act (A i).ρ a) = 0 → (W i).act a = 0) ∧
-      ∀ i j k, (A i).Short (A j) (A k) → (W i).Short (W j) (W k) := by
-  choose f g w e p q using fun x : {x : I × I × I // (A x.1).Short (A x.2.1) (A x.2.2)} => x.2
-  obtain ⟨C, Y, R, all, one, comp, sub, rk⟩ := exists_copies (X := fun i => (A i).X)
-    (Sum.elim (fun x : I × Λ => ⟨_, _, act (A x.1).ρ x.2⟩) (Sum.elim (fun x => ⟨_, _, f x⟩) fun x => ⟨_, _, g x⟩))
-  have eq {i j} {f g : (A i).X ⟶ (A j).X} {u v} (a : R f u) (b : R g v) (h : f = g) : u = v :=
-    sub_eq_zero.1 (rank_eq_zero_iff.1 (by simpa [h] using rk (sub a b)))
-  choose o ho using show ∀ i a, ∃ u : Y i ⟶ Y i, R (act (A i).ρ a) u from fun i a => all (.inl (i, a))
-  let E := C.enlarge
-  let σ (i) : Λ →+* End (Y i) := .mk' ⟨⟨o i, eq (ho ..) (one i) (act_one _)⟩, fun a b => eq (ho ..) (comp (ho i b) (ho i a)) (act_comp ..).symm⟩
-    fun a b => sub_eq_iff_eq_add.1 (eq (sub (ho i (a + b)) (ho i b)) (ho i a) (by simp))
-  refine ⟨⟨E.R⟩, fun i => ⟨E.F.obj (Y i), (E.elen_obj _).trans_ne ENNReal.ofReal_ne_top,
-    (ModuleCat.endRingEquiv _).toRingHom.comp (mapAction (σ i) E.F)⟩, fun i a => ?_, fun i a z => ?_, fun i j k h => ?_⟩
-  · change (erank (E.F.map (o i a))).toReal = _
-    rw [E.erank_map, ENNReal.toReal_ofReal (rank_nonneg _), rk (ho i a)]
-  · change (E.F.map (o i a)).hom = 0
-    rw [rank_eq_zero_iff.1 ((rk (ho i a)).trans z), E.F.map_zero]; rfl
-  obtain ⟨u : Y i ⟶ Y j, hu : R (f ⟨(i, j, k), h⟩) u⟩ := all (.inr (.inl ⟨(i, j, k), h⟩))
-  obtain ⟨v : Y j ⟶ Y k, hv : R (g ⟨(i, j, k), h⟩) v⟩ := all (.inr (.inr ⟨(i, j, k), h⟩))
-  replace e := e ⟨(i, j, k), h⟩
-  have : Mono (f ⟨(i, j, k), h⟩) := e.mono_f
-  have : Epi (g ⟨(i, j, k), h⟩) := e.epi_g
-  have len (i) : RamanujanBound.len (Y i) = RamanujanBound.len (A i).X := by simpa using rk (one i)
-  have t : (ShortComplex.mk u v (rank_eq_zero_iff.1 (by simpa [w] using rk (comp hu hv)))).ShortExact := .mk'
-    (by simpa only [exact_iff_len, rk hu, rk hv, len] using len_of_exact e.exact) (by simpa only [mono_iff_rank, rk hu, len] using rank_of_mono (f ⟨(i, j, k), h⟩))
-    (by simpa only [epi_iff_rank, rk hv, len] using rank_of_epi (g ⟨(i, j, k), h⟩))
-  replace t := t.map_of_exact E.F
-  have comm {i j} {f : (A i).X ⟶ (A j).X} {u} (r : R f u) {a} (h : act (A i).ρ a ≫ f = f ≫ act (A j).ρ a) :
-      E.F.map (o i a) ≫ E.F.map u = E.F.map u ≫ E.F.map (o j a) := by
-    rw [← Functor.map_comp, ← Functor.map_comp, eq (comp (ho i a) r) (comp r (ho j a)) h]
-  exact ⟨_, _, t.moduleCat_injective_f, (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1 t.exact, t.moduleCat_surjective_g,
-    fun a x => congr($(comm hu (p _ a)) x), fun a x => congr($(comm hv (q _ a)) x)⟩
-
 end Act
 
 namespace Mod
@@ -106,12 +67,6 @@ def toAct (W : Mod Λ V) : Act Λ (BigLength.finite V.R).FullSubcategory where
          map_zero' := by rw [map_zero]; rfl, map_add' _ _ := by rw [map_add]; rfl }
 
 theorem rank_toAct (a) : rank (Hall.act W.toAct.ρ a) = W.dim (W.im a) := BigLength.rank_eq _
-
-theorem Short.toAct (h : K.Short X Q) : K.toAct.Short X.toAct Q.toAct := by
-  obtain ⟨f, g, i, e, s, p, q⟩ := h
-  refine ⟨ObjectProperty.homMk (ModuleCat.ofHom f), ObjectProperty.homMk (ModuleCat.ofHom g), ?_,
-    ShortExact.reflects_shortExact_of_faithful (BigLength.finite V'.R).ι (ModuleCat.shortComplex_shortExact _ e i s), fun a => ?_, fun a => ?_⟩ <;> ext x
-  exacts [e.apply_apply_eq_zero x, p a x, q a x]
 
 structure Like (X : Mod Λ V') (W : Mod Λ V) : Prop where
   corank : X.corank = W.corank

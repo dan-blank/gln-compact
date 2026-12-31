@@ -59,13 +59,6 @@ theorem maps_of_into (h : Into k ε (sys N A) (sys N' A')) (r : k.Rich) (x : (sy
   simpa only [E.mix_const (off.off_compl n), E.mix_const (off.off_compl a), E.mix_const (off.off_compl n'), E.mix_const (off.off_compl a'),
     E.mean_const] using Maps.mix mem piece
 
-theorem isMix_self (h : k.HasPackings) (X : Sys Ω) {p : I → ℝ} (z : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1) : X.IsMix k p fun _ => X := by
-  obtain ⟨N, A, rfl⟩ := X.exists_rep
-  obtain ⟨S, c, n, a⟩ := Sys.exists_sites N A
-  obtain ⟨Q, e, q, o⟩ := h.exists_partition z one c
-  exact ⟨Q, fun _ => N, fun _ => A, q, by rw [Q.mix_const (o.off_compl n), Q.mix_const (o.off_compl a)],
-    fun i => ⟨o.off_compl n, o.off_compl a, rfl, by rw [e]⟩⟩
-
 end Including
 
 namespace Into
@@ -101,16 +94,6 @@ theorem mix {p ε : I → ℝ} {X' Y' : I → Sys Ω} (r : k.Rich) (s : k.Swaps 
       (by rw [u, eq, ← t', ← Sys.rank_sys, e']; simp [mul_comm]) (by linarith)
   · rw [← sum_mul]
     simp [add_mul, sum_add_distrib, ← mul_sum, one, mul_comm (ε _)]
-
-theorem mix_right {p ε : I → ℝ} {Y' : I → Sys Ω} (r : k.Rich) (s : k.Swaps F) (m : Y.IsMix k p Y')
-    (x : X.Over k F) (y : ∀ i, (Y' i).Over k F) (h : ∀ i, Into k (ε i) X (Y' i)) (l : ∑ i, p i * ε i < δ) : Into k δ X Y :=
-  have z := (m.over le_baseConstantPart fun i => over_definedOver_of_rich_of_swaps r s (y i)).pos
-  mix r s (isMix_self r.packings X (m.nonneg z) (m.sum_eq z)) m (fun _ => x) y h l
-
-theorem mix_left {p ε : I → ℝ} {X' : I → Sys Ω} (r : k.Rich) (s : k.Swaps F) (m : X.IsMix k p X')
-    (x : ∀ i, (X' i).Over k F) (y : Y.Over k F) (h : ∀ i, Into k (ε i) (X' i) Y) (l : ∑ i, p i * ε i < δ) : Into k δ X Y :=
-  have z := (m.over le_baseConstantPart fun i => over_definedOver_of_rich_of_swaps r s (x i)).pos
-  mix r s m (isMix_self r.packings Y (m.nonneg z) (m.sum_eq z)) x (fun _ => y) h l
 
 theorem exists_map (h : Into k ε (sys N A) (sys N' A')) (r : k.Rich) (s : k.Swaps F) (x : (sys N A).Over k F) (y : (sys N' A').Over k F)
     (e : exc N A = exc N' A') (l : ε < δ) {R : Set Site} (c : R.Countable) (o : On Rᶜ N ∧ On Rᶜ A ∧ On Rᶜ N' ∧ On Rᶜ A') :

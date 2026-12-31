@@ -9,8 +9,6 @@ variable {L E E' : Type} [CField L] [OpField E] [OpField E'] {a b p q r s γ ρ 
 
 def Place.res : z.finite.Ty →ᵣ E := z.restrict le_rfl
 
-theorem Place.apply_coe (a : z.finite.Ty) : z a = res z a := rfl
-
 @[simp] protected theorem map_zero : z 0 = 0 := map_zero (res z)
 
 @[simp] protected theorem map_neg (a : L) : z (-a) = -z a := by
@@ -130,9 +128,6 @@ theorem pol_add_le (a b : L) : z.pol (a + b) ≤ z.pol a + z.pol b :=
 
 theorem pol_mul_le (a b : L) : z.pol (a * b) ≤ z.pol a + z.pol b := le_pol_add z fun _ m _ n => (z.pol_le (mul_mem m n) _).trans (rank_mul_sub_le ..)
 
-theorem abs_pol_sub_le (a b : L) : |z.pol a - z.pol b| ≤ ‖a - b‖ := by
-  simpa [dist_eq_norm, pol] using (Metric.lipschitz_infDist_pt (z.finite : Set L)).dist_le_mul a b
-
 @[fun_prop] theorem continuous_pol : Continuous z.pol := Metric.continuous_infDist_pt _
 
 theorem Place.exists_idem (h : q ∈ z.finite) (k : a * q ∈ z.finite) : ∃ p ∈ z.finite, p * p = p ∧ a * p ∈ z.finite ∧ ‖1 - p‖ = 1 - ‖z q‖ := by
@@ -150,15 +145,6 @@ theorem pol_of_right (hq : q ∈ z.finite) (hp : p ∈ z.finite) (hr : r ∈ z.f
   calc 1 = ‖z ((r + s * b) * q + s * (p - b * q))‖ := by rw [show _ + _ = (1 : L) by rw [← c]; noncomm_ring]; simp
     _ = ‖z (r + s * b) * z q + z (s * (p - b * q))‖ := by take_values
     _ ≤ _ := by grw [norm_add_le, rank_mul_le_right, z.rank_le (s * _), rank_mul_le_right, ← e, ← sub_mul, rank_mul_le_left]
-
-theorem pol_of_left (hq : q ∈ z.finite) (hp : p ∈ z.finite) (hr : r ∈ z.finite) (hs : s ∈ z.finite) (e : q * a = p) (c : q * r + p * s = 1) :
-    z.pol a = 1 - ‖z q‖ := by
-  refine le_antisymm ?_ (le_pol z fun b m => sub_le_iff_le_add'.2 ?_)
-  · obtain ⟨b, m, i, -, k⟩ := z.exists_quasi hq
-    grw [z.pol_le (mul_mem m hp), ← e, ← mul_assoc, ← one_sub_mul, rank_mul_le_left, rank_one_sub (by rw [← mul_assoc, i]), rank_mul_quasi i, k]
-  calc 1 = ‖z (q * (r + b * s) + (p - q * b) * s)‖ := by rw [show _ + _ = (1 : L) by rw [← c]; noncomm_ring]; simp
-    _ = ‖z q * z (r + b * s) + z ((p - q * b) * s)‖ := by take_values
-    _ ≤ _ := by grw [norm_add_le, rank_mul_le_left, z.rank_le (_ * s), rank_mul_le_left, ← e, ← mul_sub, rank_mul_le_right]
 
 theorem Place.exists_graph (a : L) : ∃ γ ∈ z.finite, ∃ ρ ∈ z.finite, a * ρ = 1 + γ * ρ ∧ z.pol a = 1 - ‖z ρ‖ :=
   let ⟨γ, ρ, e, _⟩ := exists_resolvent z.resolves a
@@ -185,17 +171,6 @@ theorem exists_idem_pol (a : L) : ∃ p ∈ z.finite, p * p = p ∧ a * p ∈ z.
   obtain ⟨γ, _, ρ, m, e, r⟩ := exists_graph z a
   exact r ▸ exists_idem z m (by rw [e]; member)
 
-theorem pol_inverse (h : a ∈ z.finite) (u : IsUnit a) : z.pol (Ring.inverse a) = 1 - ‖z a‖ :=
-  pol_resolvent z (zero_mem _) h (by simp [Ring.inverse_mul_cancel a u])
-
-theorem pol_add_pol_le (i : a * b = 1) : z.pol a + z.pol b ≤ 1 := by
-  obtain ⟨γ, _, ρ, m, e, r⟩ := exists_graph z a
-  have l := pol_le_right z (a := b) (q := 1 + γ * ρ) (by member) (by rwa [← e, ← mul_assoc, mul_eq_one_symm i, one_mul])
-  take_values at l
-  have := norm_sub_le (1 + z γ * z ρ) (z γ * z ρ)
-  simp only [add_sub_cancel_right, norm_one] at this
-  linarith [rank_mul_le_right (z γ) (z ρ)]
-
 theorem Place.le_pol_of_vanishes (h : z.Vanishes q) (k : a * q ∈ z.finite) : ‖z (a * q)‖ ≤ z.pol a := le_pol z fun b m => by
   simpa [sub_mul, z.map_sub k (h.mul_left m).1, (h.mul_left m).2] using (z.rank_le _).trans (rank_mul_le_left (a - b) q)
 
@@ -211,22 +186,6 @@ theorem Place.exists_vanishes (h : a ⫫ w) : ∃ q, (z.Vanishes q ∧ a * q ∈
 
 theorem Place.rank_tensor (h : a ⫫ b) (m : a ∈ z.finite) (n : b ∈ z.finite) : ‖z (a * b)‖ = ‖z a‖ * ‖z b‖ := by
   rw [z.map_mul m n, (z.apart (z.apart h.symm).symm).rank_mul]
-
-theorem le_pol_tensor (h : a ⫫ b) : z.pol a * z.pol b ≤ z.pol (a * b) := by
-  obtain ⟨p, ⟨o, m, e⟩, k⟩ := exists_vanishes z h
-  obtain ⟨q, ⟨o', n, e'⟩, k'⟩ := exists_vanishes z (h.prod k).symm
-  rw [← e, ← e', ← rank_tensor z (by apart!) m n, k.comm.mul_mul_mul_comm]
-  exact le_pol_of_vanishes z (o.mul_right o'.1) (k.comm.mul_mul_mul_comm a q ▸ mul_mem m n)
-
-theorem pol_tensor_le (h : a ⫫ b) : z.pol (a * b) ≤ 1 - (1 - z.pol a) * (1 - z.pol b) := by
-  have ex {a : L} {w : L × L} (h : a ⫫ w) : ∃ q, (q ∈ z.finite ∧ a * q ∈ z.finite ∧ ‖z q‖ = 1 - z.pol a) ∧ q ⫫ w :=
-    let ⟨γ, _, ρ, m, e, r⟩ := exists_graph z a
-    h.exists_fresh ⟨ρ, m, by rw [e]; member, by simp [r]⟩ fun g e q k => by rw [← e, ← smul_mul']; simpa [-smul_mul'] using k
-  obtain ⟨p, ⟨o, m, e⟩, k⟩ := ex (h.symm.prod h.symm).symm
-  replace k := (apart_prod.1 k).1
-  obtain ⟨q, ⟨o', n, e'⟩, k'⟩ := ex (h.prod k).symm
-  rw [← e, ← e', ← rank_tensor z (apart_prod.1 k').2.symm o o']
-  exact pol_le_right z (mul_mem o o') (k.comm.mul_mul_mul_comm a q ▸ mul_mem m n)
 
 theorem pol_tensor_idem (h : a ⫫ p) (f : p ∈ z.finite) (i : p * p = p) : z.pol (a * p) = z.pol a * ‖p‖ := by
   apply le_antisymm

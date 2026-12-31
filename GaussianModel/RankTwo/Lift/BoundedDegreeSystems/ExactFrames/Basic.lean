@@ -51,15 +51,6 @@ theorem hulls (h : N.Hulls w γ 𝒰 κ a b H ε) : N'.Hulls w γ 𝒰 κ a b H 
   lower k o t l v := by simpa only [c.symm.share_eq l, c.symm.colen_eq] using h.lower k o t (c.symm.le l) (c.symm.within v)
   upper u k o m := (h.upper u k o m).elim fun _ ⟨l, v, h⟩ => ⟨_, c.le l, c.within v, by simpa only [c.share_eq l, c.colen_eq] using h⟩
 
-theorem counts (h : N.Counts w γ 𝒰 κ a b H ε) : N'.Counts w γ 𝒰 κ a b H ε := by
-  obtain ⟨R, p, q⟩ := h.generic
-  have e (w : Weight P) : w.share N'.kernel (perm g (span N.source ⊓ R)) ≤ w.share N.kernel R := by
-    rw [← w.share_inf_kernel (((perm g).mono inf_le_left).trans c.span_eq.le)]
-    simp only [← c.kernel]
-    exact ((w.share_emb _ _ _).trans (w.share_inf_kernel inf_le_left _)).trans_le (w.share_le_share _ inf_le_right)
-  refine ⟨c.hulls h.toHulls, perm g (span N.source ⊓ R), ?_, by grw [e, e, q, c.rank]⟩
-  simpa [← c.span_eq, ← c.rank] using p
-
 theorem maximum (h : N.Maximum w γ 𝒰 H ε) : N'.Maximum w γ 𝒰 H ε := fun U u t k X l => by
   simpa only [c.symm.share_eq l] using h U u t k _ (c.symm.le l)
 

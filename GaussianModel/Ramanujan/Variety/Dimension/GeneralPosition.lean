@@ -103,21 +103,4 @@ theorem Generated.exists_system (hg : X.Generated g) (l : X.dim < d) : ∃ S : X
   obtain ⟨s, hs, H⟩ := exists_forms_of_free isClosed_univ (fun x _ => x.dim_le.trans_lt l) fun x _ => hg x
   exact ⟨⟨g, s, hs, (irr_le_radical_span fun i => ⟨_, _, hs i⟩).2 (H · trivial)⟩, rfl⟩
 
-theorem exists_regularSeq (M : ι → X.Mod) [∀ j, Module.Finite X.A (M j)] {e : Fin d → X.G} (V : Fin d → Submodule k X.A)
-    (hV : ∀ i, V i ≤ X.deg (e i)) (H : ∀ i (x : X.Point), ∃ a ∈ V i, a ∉ x.ideal) :
-    ∃ s : Fin d → X.A, (∀ i, s i ∈ V i) ∧ ∀ j n, X.RegularSeq (M j) ((List.ofFn s).take n) := by
-  induction d with
-  | zero => exact ⟨0, nofun, fun _ _ => by simpa using .nil⟩
-  | succ d ih =>
-    obtain ⟨s, hs, r⟩ := ih (V ·.castSucc) (fun _ => hV _) fun _ => H _
-    have : X.Homog (.ofList (List.ofFn s)) := X.homog_span (List.forall_mem_ofFn_iff.2 fun i => ⟨_, hV _ (hs i)⟩)
-    obtain ⟨a, ha, av⟩ := exists_avoid (Set.finite_iUnion fun j => X.finite_associatedPoints_of_finite ((M j).modIdeal (.ofList (List.ofFn s)))) fun x _ => H (.last d) x
-    refine ⟨Fin.snoc s a, Fin.lastCases (by simpa) (by simpa), fun j n => ?_⟩
-    simp only [List.ofFn_succ', Fin.snoc_castSucc, Fin.snoc_last, List.concat_eq_append]
-    obtain l | l := le_or_gt n d
-    · rw [List.take_append_of_le_length (by simpa)]; exact r j n
-    rw [List.take_of_length_le (by simpa)]
-    exact .append (List.take_length (l := List.ofFn s) ▸ r j _)
-      (regularSeq_singleton.2 (((M j).modIdeal _).injOn_smul_iff.2 fun _ _ y m _ => av y (Set.mem_iUnion_of_mem j m)))
-
 end RamanujanBound.Variety

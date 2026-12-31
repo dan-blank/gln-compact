@@ -104,19 +104,6 @@ theorem locVol_add (c : ℝ) : locVol v (fun i => t i + c) X = locVol v t X + c 
   simp only [locVol_eq _ (by positivity) fun i => (m i).1]
   rw [← (perm g).rk_eq (redAt v _ X ⊓ _), Hom.map_inf]; simp
 
-theorem locVol_prod (u : κ → ℝ) (Y : L.Sub κ) : locVol v (Sum.elim t u) (X.prod Y) = locVol v t X + locVol v u Y := by
-  obtain ⟨N, p, m⟩ := Local.exists_range (Sum.elim t u) 0
-  have q : 0 < 2 * N := by positivity
-  rw [locVol_eq _ q fun i => (m i).1, locVol_eq (t := t) _ q fun i => (m (.inl i)).1, locVol_eq (t := u) _ q fun i => (m (.inr i)).1,
-    show (redAt v (2 * N) (X.prod Y) ⊓ box fun i => twistAt v _ (N - Sum.elim t u i)) =
-      (redAt v _ X ⊓ box fun i => twistAt v _ (N - t i)).prod (redAt v _ Y ⊓ box fun i => twistAt v _ (N - u i)) by ext; simp; tauto, rk_prod, rk_prod]
-  ring
-
-theorem monotone_locVol : Monotone (locVol v · X) := fun t t' l => by
-  obtain ⟨N, p, m⟩ := Local.exists_range t t'
-  have q : 0 < 2 * N := by positivity
-  dsimp only; rw [locVol_eq _ q fun i => (m i).1, locVol_eq _ q fun i => (m i).2]; gcongr with i; exact l i
-
 theorem dist_locVol_le [Fintype κ] (t t' : κ → ℝ) (X : L.Sub κ) : dist (locVol v t X) (locVol v t' X) ≤ ∑ i, |t i - t' i| := by
   obtain ⟨N, p, m⟩ := Local.exists_range t t'
   have q : 0 < 2 * N := by positivity
@@ -125,8 +112,6 @@ theorem dist_locVol_le [Fintype κ] (t t' : κ → ℝ) (X : L.Sub κ) : dist (l
   refine (abs_rk_sub_le ..).trans ((dist_inf_inf ..).trans ?_)
   rw [dist_self, zero_add, Local.dist_box]; gcongr with i
   exact (dist_twistAt_le q ..).trans_eq (by rw [sub_sub_sub_cancel_left, abs_sub_comm])
-
-theorem abs_locVol_le [Fintype κ] (t : κ → ℝ) (X : L.Sub κ) : |locVol v t X| ≤ ∑ i, |t i| := by simpa using dist_locVol_le v t (fun _ => 0) X
 
 theorem dist_locVol_le_dist {t : ι → ℝ} (z : 0 ≤ N) (m : ∀ i, |t i| ≤ N) (Y : L.Sub ι) : dist (locVol v t X) (locVol v t Y) ≤ 3 * N * dist X Y := by
   obtain rfl | p := z.eq_or_lt
@@ -184,45 +169,5 @@ theorem RegularPlace.continuousAt_locVol (r : RegularPlace v) (t : ι → ℝ) (
   rw [← piecewise_same {v | RegularPlace v} fun v => locVol v t X]
   exact ContinuousOn.measurable_piecewise (fun v r => (RegularPlace.continuousAt_locVol r t X).continuousWithinAt)
     (continuousOn_const.congr fun v (r : ¬RegularPlace v) => dite_eq_right r) isOpen_regularPlace.measurableSet
-
-theorem integrable_locVol {μ : Measure L.Place} {t : ι → L.Place → ℝ} (m : ∀ i, Measurable (t i)) (h : ∀ i, Integrable (t i) μ) :
-    Integrable (fun v => locVol v (t · v) X) μ :=
-  have := Fintype.ofFinite ι
-  (integrable_finsetSum Finset.univ fun i _ => (h i).abs).mono' (measurable_locVol X measurable_id (measurable_pi_iff.2 m)).aestronglyMeasurable
-    (.of_forall fun v => abs_locVol_le v _ X)
-
-theorem integrable_locVol_order (V : ι → L.Div) : Integrable fun v => locVol v (fun i => -order (V i) v) X :=
-  integrable_locVol X (t := fun i v => -order (V i) v) (fun i => (measurable_order (V i)).neg) fun i => (integrable_order (V i)).fun_neg
-
-theorem integral_locVol {V : ι → L.Div} (h : ∀ i, 0 ≤ V i) : ∫ v, locVol v (fun i => -order (V i) v) X = vol (fun i => -V i) X := by
-  have := Fintype.ofFinite ι
-  obtain ⟨U, u, l⟩ : ∃ U : L.Div, 0 ≤ U ∧ ∀ i, V i ≤ U := ⟨∑ i, V i, Finset.sum_nonneg fun i _ => h i, fun i => Finset.single_le_sum (fun i _ => h i) (by simp)⟩
-  have o := (ae_hasOrder u).and (ae_all_iff.2 fun i => ae_hasOrder (h i))
-  revert X; refine isBundle_induction (isClosed_eq ?_ (continuous_vol _)) fun X x => ?_
-  · exact continuous_of_dominated (F := fun X v => locVol v (fun i => -order (V i) v) X) (fun X => (integrable_locVol_order X V).1)
-      (fun X => .of_forall fun v => (Real.norm_eq_abs _).trans_le (abs_locVol_le v _ X))
-      (integrable_finsetSum _ fun i _ => (integrable_order (V i)).fun_neg.abs) (.of_forall fun v => continuous_locVol v _)
-  have k : (ideal U).pow ι ≤ ideals V := by rw [← ideals_const]; exact ideals_anti l
-  rw [integral_congr_ae (g := fun v => lenTo (sheaf X ⊓ ideals V) v (order U v) - order U v * rk X),
-    integral_sub (integrable_lenTo _ (integrable_order U)) ((integrable_order U).mul_const _), ← lenMod, lenMod_order u, integral_mul_const, integral_order u,
-    len_eq, inf_assoc, inf_eq_right.2 k, height_inf_ideal u x, height_inf_ideals h x, deg]
-  · ring
-  filter_upwards [o] with v ⟨o, o'⟩
-  obtain e | p := o.2.eq_or_lt
-  · simp [← e, fun i => le_antisymm (e ▸ (o' i).le o (l i)) (o' i).2]
-  · exact (o.regular p).locVol_eq p o' (fun i => (o' i).le o (l i)) x
-
-theorem integral_locVol_placesOver (D : PrimeDivisors L Nat.Primes) (p) (Δ : ι → ℝ) :
-    ∫ v, locVol v (fun i => Δ i * D.ord p v) X / D.ord p v ∂placesOver D p = vol (fun i => Δ i • D.div p) X := by
-  obtain ⟨N, _, m⟩ := Local.exists_range Δ Δ
-  have := Degrees.vol_add (fun i => -((N - Δ i) • D.div p)) (N • D.div p) X
-  rw [← integral_locVol X fun i => smul_div_nonneg (m i).1.1 (D.div_nonneg p), ← ddeg, map_smul, ← integral_order (D.div_nonneg p), ← integral_smul,
-    ← integral_const_mul, ← integral_add (integrable_locVol_order X _)
-      (by exact ((integrable_order _).smul N).const_mul _)] at this
-  rw [Integers.integral_placesOver]
-  refine .trans (integral_congr_ae ?_) (this.symm.trans (congrArg (vol · X) (funext fun i => by module)))
-  filter_upwards [ae_all_iff.2 fun i => order_smul (D.div_nonneg p) (m i).1.1] with v e
-  rw [mul_comm (rk X), ← locVol_add]; simp only [e]
-  by_cases z : order (D.div p) v = 0 <;> simp [PrimeDivisors.ord, z, sub_mul, mul_div_cancel₀]
 
 end GaussianFoundations.Motives

@@ -33,7 +33,4 @@ abbrev scaled (V : Bound.Flat.Values) (r : ℝ) : Bound.Flat.Values where
       elength_le_iSup_quot M N a z := by simpa only [ENNReal.mul_iSup] using mul_le_mul_right (V.big.elength_le_iSup_quot M N a z) _
       elength_limOne_le M f := by simpa only [ENNReal.tsum_mul_left] using mul_le_mul_right (V.big.elength_limOne_le M f) _ }
 
-variable {Y} in
-theorem length_scaled (r) (Z W : Submodule (Coeff Y) (SectionAmbientModule Y)) : Words.length (scaled (values Y) r) Z W = .ofReal r * Rk Z W := congrArg (_ * ·) (length_eq Y Z W)
-
 end FormsAsCovers.Summit.Far.Wild.Base

@@ -89,18 +89,6 @@ theorem hullOver_tail (x : 𝓕.Over X) (k : ∀ᶠ n in 𝓕.𝒰, (K n).IsSub 
   simp only [(t.mul x).raw_eq_rank_mul_hull, ← Sys.rank_mul_hull k.source (mul_nonneg l u.le), ← Sys.rank_mul_hull k.source (mul_nonneg (l.trans l') u.le), Sys.rank_mul] at h
   linear_combination (norm := (apply le_of_eq; field)) h / ((T.sys n).rank * (X n).rank * T.unit s n)
 
-theorem hullOver_move (x : 𝓕.Over fun n => sys (N n) (A n)) (y : 𝓕.Over fun n => sys (N n) (A' n))
-    (move : ∀ᶠ n in 𝓕.𝒰, dist (N n ⊓ A n) (N n ⊓ A' n) ≤ θ * exc (N n) (A n)) (l : 0 ≤ Λ) :
-    |𝓕.hullOver s (fun n => sys (N n) (A' n)) Λ - 𝓕.hullOver s (fun n => sys (N n) (A n)) Λ| ≤ 2 * θ * Λ := by
-  have t {X} (x : 𝓕.Over X) := tendsto_curry_hullOver s x (.of_forall fun _ => l) tendsto_const_nhds
-  refine le_of_tendsto ((t y).sub (t x)).abs (eventually_curry_iff.2 (.of_forall fun T => ?_))
-  filter_upwards [x, move, T.over] with n x m t
-  have u := T.unit_pos s n
-  have ⟨k, _, r⟩ := Sys.over_sys.1 x
-  simp only [mul_comm (T.sys n), ← sub_div, abs_div, abs_of_pos u, div_le_iff₀ u]
-  refine le_of_mul_le_mul_left ?_ r
-  linear_combination abs_hull_sub_le (A := A n) (A' := A' n) k t (mul_nonneg l u.le) + Λ * T.unit s n * (m + dist_nonneg.trans m)
-
 theorem hullOver_mix {α : Type} [Fintype α] {Y : α → ∀ n, Sys (Ω n)} {p : I → α → ℝ} {q : α → ℝ} (y : ∀ j, 𝓕.Over (Y j))
     (h : ∀ᶠ n in 𝓕.𝒰, (X n).IsMix (𝓕.const n) (p n) (Y · n)) (t : Tendsto p 𝓕.𝒰 (𝓝 q)) (l : 0 ≤ Λ) :
     𝓕.hullOver s X Λ = ∑ j, q j * 𝓕.hullOver s (Y j) Λ := by

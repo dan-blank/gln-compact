@@ -36,8 +36,6 @@ theorem ex_of_le (l : X ≤ Y) : ex v d X Y = 0 := le_antisymm (excess_eq_zero�
 
 theorem ex_mono_left (l : X ≤ X') : ex v d X Y ≤ ex v d X' Y := by simpa [ex_of_le l] using ex_triangle v d X X' Y
 
-theorem ex_mono_right (l : Y' ≤ Y) : ex v d X Y ≤ ex v d X Y' := by simpa [ex_of_le l] using ex_triangle v d X Y' Y
-
 def FiniteAt (v : L.Place) (X Y : L.Sub Unit) : Prop := ∀ ε > 0, ∃ b, exc X Y - excessAtDepth X Y v b ≤ ε
 
 theorem FiniteAt.of_near (h : ∀ ε > 0, ∃ X' Y', dist X X' < ε ∧ dist Y Y' < ε ∧ FiniteAt v X' Y') : FiniteAt v X Y := fun ε ε0 => by

@@ -78,9 +78,6 @@ protected theorem Lives.integ (a : 𝒯.Lives S fun i => GaussianTensorProducts.
   refine (((Lives.divisorCondition (s.good (b.comp e)) (s.vertical (b.comp e))).mul h.lives).mono fun i p m h => by_contra fun k => h.1 ?_).congr fun _ => (s.integ_eq ..).symm
   exact norm_le_zero_iff.1 ((s.norm_integral_le i p ⟨le_max_right .., le_rfl⟩).trans (by simpa using l i p m h.2 k))
 
-protected theorem Tame.integ (a : 𝒯.Tame fun i => GaussianTensorProducts.cut (U i) * X i) (b : 𝒯.Slim U) : 𝒯.Tame fun i => integ (GaussianTensorProducts.cut (U i) * X i) :=
-  ((Lives.of_tame (S := fun _ => .univ) a (by simp)).integ b).tame
-
 protected theorem Null.integ (a : 𝒯.Null fun i => cut (U i) * X i) (b : 𝒯.Slim U) : 𝒯.Null fun i => integ (cut (U i) * X i) := by
   refine Null.congr (terms_of_null a b _ (Closed.comap (C := fun _ e => (𝒯.comp e).Null) ⟨.add, fun _ b a => by exact .sum_finset b a⟩
     fun i => integ.toAddMonoidHom.comp (.mulLeft (cut (U i)))) ?_) (by simp [← mul_assoc])

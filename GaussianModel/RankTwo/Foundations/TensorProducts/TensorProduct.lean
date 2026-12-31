@@ -178,9 +178,6 @@ theorem map_product (f : Mat ι μ) (h : Apart Y Z := by sites) : Y.map f ⊡ Z 
 theorem comap_product (f : Mat μ ι) (h : Apart Y Z := by sites) : Y.comap f ⊡ Z = (sub (span Z)).right μ ⊓ (Y ⊡ Z).comap (f.left κ) := by
   simp only [product_comm _ Z, product_comap f h.symm]; ext; simp
 
-theorem reindex_product (Y : K.Mod ι) (Z : K.Mod κ) (e : ι ≃ μ) : Y.reindex e ⊡ Z = (Y ⊡ Z).reindex (.prodCongr e (.refl κ)) := by
-  simp only [product_comm _ Z, product_reindex, reindex_reindex]; rfl
-
 @[simp] theorem span_product (Y : K.Mod ι) (Z : K.Mod κ) : span (Y ⊡ Z) = (span Y).tens (span Z) := by
   by_cases h : Apart Y Z
   · obtain ⟨R, r, rfl⟩ := h.symm.exists_image
@@ -199,9 +196,6 @@ protected theorem Within.product (w : Y ≲ Y') (w' : Z ≲ Z') (h : Apart Y Z :
 
 theorem product_inf_ker (f : Mat κ μ) (h : Apart Y Z := by sites) : Y ⊡ (Z ⊓ Lin.Sub.ker f) = Y ⊡ Z ⊓ Lin.Sub.ker (f.right ι) := by
   rw [product_inf, product_comap f, product_bot, ← inf_assoc, inf_of_le_left (product_le_left_span Y Z)]
-theorem inf_ker_product (f : Mat ι μ) (h : Apart Y Z := by sites) : (Y ⊓ Lin.Sub.ker f) ⊡ Z = Y ⊡ Z ⊓ Lin.Sub.ker (f.left κ) := by
-  simp only [product_comm _ Z, product_inf_ker f h.symm]; ext; simp [funext_iff, forall_comm (α := κ)]
-
 theorem product_lat {X : K.Sub κ} (h : Apart Y (sub X) := by sites) : Y ⊡ lat X = Y.tens (sub X) := by
   have := left_mono (κ := κ) (le_sub_span Y)
   rw [lat, product_inf]; simp [tens]; order

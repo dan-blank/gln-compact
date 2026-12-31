@@ -69,16 +69,6 @@ theorem fills_le {x : Fin (k + 1) → Subring.center (Y.all.Alg H)} (G : Product
   have less (i : Fin (k + 1)) : Rk ⊤ (G.1 (a + #(univ.erase i) • h)) = Rk ⊤ (G.1 (a + k • h)) := congrArg (fun n : ℕ => Rk ⊤ (G.1 (a + n • h))) (by simp)
   exact (congrArg (fun n : ℕ => Rk ⊤ (G.1 (a + n • h))) (card_fin _)).ge.trans (key.trans_eq (by simp [less]))
 
-theorem relation_le [Fintype ι] [DecidableEq ι] {𝕋 : Summit.Near.EvenSiteBaseChange Y} {χ} {T : ι → Pairs.Leaf H 𝕋 χ} {x y w : ι → 𝕋.base.C} (r : ∀ l, (T l).Row (x l) (y l) a) (r' : ∀ l, (T l).Row (x l) (y l) b) {R s}
-    (k : ∀ l v t, ((r l).down.mulVec ((T l).val a v) = (r l).col.mulVec fun _ => t) → (r' l).down.mulVec ((T l).val b (hit (T l).V a b s v)) = (r' l).col.mulVec fun _ => w l * t) :
-    Rk ((Pairs.relation r R).map (hit (Pairs.total T) a b s)) (Pairs.relation r' R) ≤ Rk (R.map (Mx.lin (.diagonal w))) R := by
-  rw [Rk.map_left, Rk.map_left, ← Rk.self_inf R]
-  refine (Rk.anti_right (Y' := Pairs.relation r (R ⊓ R.comap (Mx.lin (.diagonal w)))) fun v m => ?_).trans ((Rk.comap_le ..).trans (Rk.map_le ..))
-  obtain ⟨t, m, e⟩ := (Pairs.mem_relation r).1 m
-  refine (Pairs.mem_relation r').2 ⟨_, m.2, fun l => ?_⟩
-  rw [hit, Pairs.pi_act (Tests.Filtration.of_mem ..), Generic.Part.act_sub _ (Tests.Filtration.of_mem ..), Mx.lin_apply, Matrix.mulVec_diagonal]
-  exact k l _ _ (e l)
-
 end FormsAsCovers.Summit.Robustness.Compare
 
 namespace FormsAsCovers.Summit.Prime.Inner.Folding.Term
@@ -97,31 +87,6 @@ variable {B : Ground} {P ν : Type} [Limit.Divisors P] {d N W m : ℕ} [NeZero d
   {S : F.Term p R f Θ W} (O : CellChoice f c) (x : S.tuple.IsTrue c X) (y : S.tuple.IsTrue c Y)
 
 local notation "𝐝" i:max => g (Prod.snd i) + #(Prod.fst i) • Window.h (𝔸 (Prod.snd i))
-
-theorem exists_lying {u : Deg H} {y y' : Subring.center 𝕐.Ring} {i j : Finset (Fin (d + 1)) × ν} {b v : Deg H} {s} (q : Cvx a.1) (r : Cvx b.1) (k : p.Mem u y) (n : p.Mem v y') (e : a + S.o = 𝐝 i + u) (e' : b + S.o = 𝐝 j + v)
-    (mem : s ∈ 𝕐.all.deg H (b - a)) {T} (on : Lies T (𝕐.all.value s)) : ∃ M : Matrix Unit Unit (Op A.L), Lies (B.rows ∪ Q.site '' T) (M () ()) ∧ M () () ∈ F.ops p ∧
-      ∀ {c} (O : CellChoice f c) m w t, S.down m O q w = look m Q O (Q.act (𝐝 i) (a + S.o) (fun _ => y) * F.col i) *ᵥ t →
-      S.down m O r ((((S.weak O).V m).act a b s).hom w) = look m Q O (Q.act (𝐝 j) (b + S.o) (fun _ => y') * F.col j) *ᵥ look m Q O M *ᵥ t := by
-  have x : Joins (𝐝 i) (a + S.o) (fun _ => y.1) := e ▸ Poles.joins k (F.isConvex i); have x' : Joins (𝐝 j) (b + S.o) (fun _ => y'.1) := e' ▸ Poles.joins n (F.isConvex j)
-  have o := Joins.twist (s := fun _ => 𝕐.all.value s) ⟨q, r, fun _ => Tests.Filtration.value_mem mem⟩ S.cv
-  obtain ⟨M, f, eq⟩ : ∃ M, p.Fraction (𝐝 i) (𝐝 j) M ∧ Q.act (𝐝 j) (b + S.o) (fun _ => y') * M = Q.act _ _ ((fun _ => 𝕐.all.value s) * fun _ => y.1) := by
-    have := o.mul x; rw [e'] at this ⊢; exact Poles.exists_fraction n (F.isConvex j) this
-  have lies : Lies (B.rows ∪ Q.site '' T) M := by
-    have whole := lies_mul (lies_pi.2 fun i => lies_pi.2 (Summit.Prime.Lift.lies_act (R := Q) o (lies_pi.2 fun _ => on) i)) ((lies_scalar y x).mono Set.subset_union_left)
-    rw [Q.mul x o] at whole
-    obtain ⟨U, sub, count, fix⟩ := lies_prod.2
-      ⟨whole, (lies_prod.2 ⟨lies_scalar (Q := Q) y' x', lies_scalar (Q := Q) 1 (.one (F.isConvex j))⟩).mono Set.subset_union_left⟩
-    obtain ⟨V, -, inv, -⟩ := e'.symm ▸ p.inv n (F.isConvex j)
-    have unique {M : Matrix (Fin (Q.n (𝐝 j))) (Fin (Q.n (𝐝 i))) (Op A.L)} (k : Q.act (𝐝 j) (𝐝 j) 1 * M = M) : V * (Q.act (𝐝 j) (b + S.o) (fun _ => y') * M) = M := by rw [← Matrix.mul_assoc, inv, k]
-    refine ⟨U, sub, count, fun γ k => ?_⟩
-    obtain ⟨f₁, f₂, f₃⟩ := (Prod.ext_iff.1 (fix γ k)).imp_right Prod.ext_iff.1
-    exact (unique ((congrArg (· * γ • M) f₃).symm.trans ((copy_mul ..).symm.trans (congrArg _ f.one)))).symm.trans
-      ((congrArg (V * ·) ((congrArg (· * γ • M) f₂).symm.trans ((copy_mul ..).symm.trans ((congrArg _ eq).trans (f₁.trans eq.symm))))).trans (unique f.one))
-  refine ⟨F.row j * M * F.col i, ((lies_mul (lies_mul ((F.lies_row j).mono Set.subset_union_left) lies) ((F.lies_col i).mono Set.subset_union_left)).apply ()).apply (),
-    .inr ⟨j, i, M, f, rfl⟩, fun O m w t val => ((S.onto O m).val_act q r mem w).trans ((congrArg (look m Q O (Q.act _ _ _) *ᵥ ·) val).trans ?_)⟩
-  rw [mulVec_mulVec, mulVec_mulVec, ← look_mul (act_mem (h := h) o) (mul_mem (act_mem x) (F.col_mem i)), ← look_mul (mul_mem (act_mem x') (F.col_mem j)) (mul_mem (mul_mem (F.row_mem j) f.1) (F.col_mem i)),
-    ← Matrix.mul_assoc, Q.mul x o, ← eq]
-  simp only [Matrix.mul_assoc]; rw [← Matrix.mul_assoc (F.col j), F.col_row, ← Matrix.mul_assoc (Q.act (𝐝 j) (𝐝 j) 1), f.one]
 
 include x y
 

@@ -50,17 +50,6 @@ end
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [NeZero (2 * frank n - 2)] {c : Blur.ModuleRanks.Setup L n} {Λ : Type} [Ring Λ] {G G' : Gauge Λ} {k l l' j : ℕ}
   {X : Scheme c.R k l} {A : Ambient c.R Λ} {T a a' b t w τ : ℚ} {𝓓 𝓑 : Finset ℚ} {η δ : ℝ} {m : ℝ≥0}
 
-theorem exists_net (a : Op (Sht (matrices L) n)) {K : Set (Diagonal.Label n)} (compact : IsCompact K) (p : 0 < η) : ∃ 𝓐 : Finset (Op (Sht (matrices L) n)),
-    ∀ g : c.𝔾, g.1 ∈ Subtype.val '' K → ∃ a₀ ∈ 𝓐, ‖c.act g (c.Q.pair.fam a) - show c.R from c.Q.pair.fam a₀‖ ≤ η := by
-  classical
-  obtain ⟨s, -, cover⟩ := compact.elim_nhds_subcover _ fun x _ => Diagonal.eventually_translate x a p
-  refine ⟨s.image (Diagonal.translate · a), fun g ⟨x, m, e⟩ => ?_⟩
-  obtain ⟨y, m, near⟩ := mem_iUnion₂.1 (cover m)
-  have : c.act g (c.Q.pair.fam a) = c.Q.pair.fam (Diagonal.translate x a) := (UltraPower.map_diag ..).trans
-    (congrArg _ ((congrArg _ (c.Q.fixed_eq _)).trans ((c.M.hom_emb ..).trans (by rw [← e]; exact (c.Q.fixed_eq _).symm))))
-  exact ⟨_, Finset.mem_image_of_mem _ m, le_of_eq_of_le ((congrArg (‖· - _‖) this).trans ((congrArg norm (map_sub c.Q.pair.fam ..).symm).trans
-    ((Variety.norm_hom ..).trans (norm_sub_rev ..)))) near⟩
-
 variable (X T τ) in
 structure Scheme.In (μ : ScaledLengthModel c.M.X) : Prop where
   top : τ ≤ μ.τ

@@ -52,8 +52,6 @@ def move (g : Equiv.Perm Site) : Retraction e (g '' R) :=
       simpa only [perm_mul, perm_perm_inv] using this
     fixes x := by rw [← e.map_perm, s.fixes (o x), perm_perm_inv] }
 
-theorem move_apply (g) : s.move g X = perm g (s (perm g⁻¹ X)) := rfl
-
 variable {I : Type} (𝒰 : Ultrafilter I) {F F' : I → Lin} [∀ i, Tensor (F i)] [∀ i, Tensor (F' i)] [∀ i, Complete (F i)] [∀ i, Complete (F' i)]
   {σ : ∀ i, SitedFieldEmbedding (F' i) (F i)}
 

@@ -27,8 +27,6 @@ noncomputable def weight : Width ≃o (Fin 2 → ℝ) where
   right_inv w := by simp [mul_div_cancel₀, (σ.pos _).ne']
   map_rel_iff' := σ.swap.forall_congr fun k => mul_le_mul_iff_right₀ (σ.pos k)
 
-theorem weight_apply (w k) : weight σ w k = σ.scale k * w (σ.swap k) := rfl
-
 theorem div_eq (w) : σ.div w = std n (weight σ w) := rfl
 
 theorem weight_add (v w) : weight σ (v + w) = weight σ v + weight σ w := funext fun _ => mul_add ..

@@ -20,15 +20,4 @@ theorem Perfect.closure : Perfect F p → Perfect (AlgClosure F) p := .of_integr
 theorem Perfect.op : Perfect F p → Perfect (Op (lin F)) p :=
   .of_integral ((toOp F).scalar.isIntegral_of_surjective fun s => ⟨(ofOp F).scalar s, Subtype.ext (toOp_ofOp _)⟩)
 
-theorem Perfect.ultra (U : Ultrafilter ι) : Perfect F p → Perfect (UltraPower F U) p := fun {..} =>
-  { perfect := perfect_of_sequences (UltraPower.mkScalar_surjective U) }
-
-theorem exists_perfect (h : p = 0 ∨ p.Prime) : ∃ (F : Type) (_ : OpField F), Perfect F p := by
-  obtain ⟨K, _, _⟩ : ∃ (K : Type) (_ : Field K), CharP K p := by
-    obtain rfl | h := h
-    exacts [⟨ℚ, inferInstance, inferInstance⟩, have := Fact.mk h; ⟨ZMod p, inferInstance, inferInstance⟩]
-  exact ⟨Matrices (AlgebraicClosure K), _, {
-    perfect := perfect_of_sequences ofNumbers_surjective
-    char := ((ofNumbers.comp (Pi.constRingHom ℕ _)).charP_iff_charP p).1 inferInstance }⟩
-
 end GaussianFoundations.Laurent.Example

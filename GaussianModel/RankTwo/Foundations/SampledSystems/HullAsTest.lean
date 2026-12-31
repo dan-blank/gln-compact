@@ -64,35 +64,4 @@ theorem mean_hullTest_le (w : Weight P) [w.IsMean] {n : ℕ} (pos : 0 < n) {G : 
     (w.pow n fun y => hullTest G N fun i => A (y i)) ≤ w.hull (n / rk G) N A :=
   ((w.pow n).mono fun y => hullTest_le m (fun i => a (y i)) g).trans (by simpa using w.mean_hull_sample_le N A _ pos)
 
-namespace Weight
-
-theorem tendsto_hull_ultraproduct {I : Type} (𝒰 : Ultrafilter I) {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, Complete (K i)] {P : I → Type} (w : ∀ i, Weight (P i)) [∀ i, (w i).IsMean]
-    {N : ∀ i, (K i).Sub ι} {A : ∀ i, P i → (K i).Sub ι} (c : R.Countable) (n : ∀ i, On R (N i)) (a : ∀ i z, On R (A i z)) (l : 0 ≤ Λ := by positivity) :
-    Tendsto (fun i => (w i).hull Λ (N i) (A i)) 𝒰 (𝓝 ((Weight.ulim 𝒰 w).hull Λ (ulim 𝒰 N) fun z => ulim 𝒰 fun i => A i (z i))) := by
-  have := HasLim.of_on c n
-  have t (J : ∀ i, (K i).Sub ι) [HasLim J] := (tendsto_exc_ultralimit 𝒰 N J).add <| .const_mul Λ <| tendsto_ultralimit₃ w (f := fun i z => exc (J i) (A i z))
-    (F := fun z => exc (ulim 𝒰 J) (ulim 𝒰 fun i => A i (z i))) fun z => have := HasLim.of_on c fun i => a i (z i); tendsto_exc_ultralimit 𝒰 J _
-  refine tendsto_order.2 ⟨fun b h => ?_, fun b h => ?_⟩
-  · have := HasLim.of_on c fun i => have := HasLim.of_on c (a i); (w i).on_minimiser Λ (n i) (a i)
-    exact ((t fun i => (w i).minimiser Λ (N i) (A i)).eventually_const_lt (h.trans_le (hull_le ..))).mono fun i h => h.trans_eq ((w i).isMinimiser Λ _ _).eq
-  · obtain ⟨J, -, h⟩ := exists_lt_of_hull_lt _ h
-    obtain ⟨J, _, rfl⟩ := Maass.exists_ultralimit_eq J
-    exact ((t J).eventually_lt_const h).mono fun i => (hull_le ..).trans_lt
-
-variable [Tensor K'] (w : Weight P) {A : P → K.Sub ι} {B : K'.Sub ι}
-
-theorem hull_eq_rawHull (σ : SitedFieldEmbedding K K') (h : ∀ J, w.share A J = exc (σ J) B) (Λ : ℝ) (N : K.Sub ι) : w.hull Λ N A = rawHull σ.range Λ (σ N) B :=
-  Function.Surjective.iInf_congr (fun J => ⟨σ J, σ.range_self J⟩) (fun ⟨_, J, _, e⟩ => ⟨J, Subtype.ext e⟩) (by simp [h])
-
-theorem hull_eq_rawHull_of_tendsto [w.IsMean] (σ : SitedFieldEmbedding K K') (h : ∀ J, Tendsto (fun z => exc J (A z)) w.ae (𝓝 (exc (σ J) B))) (Λ : ℝ) (N : K.Sub ι) :
-    w.hull Λ N A = rawHull σ.range Λ (σ N) B := w.hull_eq_rawHull σ (fun J => (w.eq_of_tendsto (h J)).trans (by simp)) Λ N
-
-omit [Complete K] in
-theorem hull_values_le [w.IsMean] {k F : SubField K'} {σ : PartialFieldEmb k K} {x : P → Maass.PPoint F K} (ext : ∀ z, (x z).Extends σ) {N : K'.Sub ι} (n : k N) (b : F B)
-    (l : 0 ≤ Λ := by positivity) : w.hull Λ (σ N) (fun z => x z B) ≤ rawHull k Λ N B := le_rawHull fun J j => by
-  grw [w.hull_le _ _ _ (σ J), σ.exc_apply_apply n j]
-  gcongr
-  exact w.le_const fun z => (ext z).eq j ▸ (x z).exc_value_le₂ ((ext z).le j) b
-
-end Weight
 end RankTwoForms

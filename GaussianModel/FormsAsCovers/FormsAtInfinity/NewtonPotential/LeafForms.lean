@@ -194,10 +194,8 @@ lemma op {B : FormOperator n} {l} {m} (h : IsDegree k W) (b : B ∈ double.scale
 
 theorem d₁ (h : IsDegree k W) : IsDegree (k + 1) (d₁ W) := h.op double.d₁ (pow_succ' _ _).symm
 theorem d₂ (h : IsDegree k W) : IsDegree (k + 1) (d₂ W) := h.op double.d₂ (pow_succ' _ _).symm
-theorem K₀ (h : IsDegree (k + 2) W) (R) : IsDegree k (K₀ R W) := h.op (double.K₀ R) (by simp only [double]; ring)
 theorem K (h : IsDegree (k + 2) W) (R) : IsDegree k (K R W) := h.op (double.K R) (by simp only [double]; ring)
 theorem S (h : IsDegree (k + 2) W) (R) : IsDegree k (S R W) := h.op (double.S R) (by simp only [double]; ring)
-theorem hat (h : IsDegree k W) (R) : IsDegree k (hat (Newton.K₀ R) W) := h.op (double.hat (double.K₀ R)) (one_mul _)
 theorem P (h : IsDegree k W) (R) : IsDegree k (P R W) := h.op (double.P R) (one_mul _)
 theorem Z (h : IsDegree k W) (j) : IsDegree k (Z j W) := h.op (double.Z j) (one_mul _)
 

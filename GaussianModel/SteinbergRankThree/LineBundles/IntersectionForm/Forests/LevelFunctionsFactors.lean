@@ -13,8 +13,6 @@ variable {b : Map P Δ H Hs Γ G}
 namespace Map.Slide.Level
 variable {m : b.Slide} {f : P → α} {f' : P → β}
 
-protected theorem radial (h : m.Level f) : m.Radial f := fun z y l => h z y (spread_of_logGap l)
-
 protected theorem const (c : α) : m.Level fun _ => c := fun _ _ _ => rfl
 
 protected theorem map (h : m.Level f) (F : α → β) : m.Level fun z => F (f z) := fun z y l => congrArg F (h z y l)
@@ -100,9 +98,5 @@ variable [TatePeriod] (B)
     change height (update z.x b y c) ≤ C ↔ height (z.x c) ≤ C
     obtain rfl | n := eq_or_ne c b
     exacts [by simp [← height_congr l], by simp [n]]
-
-theorem isForest_xBranch {a b : κ → A} (n : ∀ c, a c ≠ b c) {ψ : κ → Gt → ℝ} (h : ∀ c, IsLogEdge (ψ c)) (i : Injective b)
-    (l : ∀ c k, a k = b c → d c < d k) : IsForest (fun c => xBranch B (n c) (h c)) d :=
-  fun c k n o z y => by simp [xBranch, i.ne n, mt (l c k) o.not_gt]
 
 end SteinbergRankThree.Bundles

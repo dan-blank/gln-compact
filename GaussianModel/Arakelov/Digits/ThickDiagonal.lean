@@ -37,13 +37,6 @@ abbrev π := S.𝒜.π α
 @[simp] theorem jet_left (a) : S.jet α (left a) = (S.T α).θ (S.π α a) := by rw [jet]; exact Algebra.TensorProduct.productMap_left_apply ..
 @[simp] theorem jet_right (a) : S.jet α (right a) = C (S.π α a) := by rw [jet]; exact Algebra.TensorProduct.productMap_right_apply ..
 
-theorem admits_jet {f : I → (X.prod X).A} (h : Digits u f) : Admits u (S.jet α <| f ·) := by
-  obtain ⟨V, a, b, few, p, q, e⟩ := h.tensor (k := k) (A := X.A) (B := X.A)
-  have := CardHasFewDigits.mk few
-  have eq (i) : f i = ∑ v, left (a i v) * right (b i v) := (e i).trans (sum_congr rfl fun _ _ => .symm ((Algebra.TensorProduct.tmul_mul_tmul ..).trans (by simp)))
-  simp only [eq, map_sum, map_mul, jet_left, jet_right]
-  exact .sum (((S.T α).digits ((digits₁_iff.1 p).map _)).mul (.C ((digits₁_iff.1 q).map _)))
-
 theorem jet_high (h : f ∈ diagonal X ^ t) : S.jet α f ∈ high t :=
   high_pow (Ideal.le_comap_pow (S.jet α) t (Ideal.pow_right_mono (diagonal_le (by simp [mem_high_one, Shift.const, mul_comm])) t h))
 

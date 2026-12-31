@@ -1,6 +1,6 @@
 import GaussianModel.MaassForms.Lamination.Tree.ModularCurvePoints
 import GaussianModel.MaassForms.Lamination.Tree.FixedPoints
-import GaussianModel.MaassForms.Adelic.CuspVolume
+import GaussianModel.MaassForms.Adelic.HaarMeasure
 import GaussianModel.MaassForms.Curve.Divisor
 noncomputable section
 namespace Maass.Lamination
@@ -151,44 +151,5 @@ theorem exists_flat (E : Divisor (𝔾 ℓ) Z.Pt) :
       (.trans ?_ (finsum_mem_add_distrib' (Tree.finite_kern ..) (Tree.finite_kern ..)).symm)
     refine congrArg₂ _ ((Tree.flat_about _ a p g).trans ?_) (h p g)
     split_ifs with k <;> simp [kern, k]
-
-theorem flat_le (E : Divisor (𝔾 ℓ) Z.Pt) : ∃ B, ∀ p g, flat E p g ≤ B := by
-  obtain ⟨χ, -, e⟩ := exists_flat E
-  refine (eventually_all (l := atTop)).2 (fun p => ?_) |>.exists
-  have c := (χ p).hasCompactSupport
-  obtain ⟨Y, y⟩ := Tree.alt_le_mul_Γv c p
-  obtain ⟨N, n⟩ := card_le_alt c p.toInt
-  obtain ⟨B, b⟩ := (χ p).exists_apply_le
-  filter_upwards [eventually_ge_atTop 0, eventually_ge_atTop (|N| * Y * B)] with A z l g
-  obtain ⟨f, n⟩ := n g 1
-  rw [e, kern, finsum_mem_eq_sum_of_subset (t := f.toFinset) _ (fun t m => f.mem_toFinset.2 ⟨m.1, subset_tsupport _ m.2⟩) fun t m => (f.mem_toFinset.1 m).1]
-  obtain k | ⟨t, m⟩ := f.toFinset.eq_empty_or_nonempty
-  · rwa [k]
-  replace m := f.mem_toFinset.1 m
-  have a : alt g ≤ Y := by simpa using y _ m.2 _ (inv_mem m.1)
-  have := ((χ p).nonneg 1).trans (b 1)
-  have := one_le_alt g
-  grw [Finset.sum_le_card_nsmul _ _ B fun _ _ => b _, nsmul_eq_mul, ← ncard_eq_toFinset_card _ f, n, le_abs_self N, a, l]
-
-theorem exists_about (ψ : Profile (𝔾 ℓ)) (g g' : G ℓ) (y x : Z) : ∃ S : Finset (RationalGLUnitDet ℓ), InjOn rat (S : Set (RationalGLUnitDet ℓ)) ∧ (∀ γ ∈ S, γ • x = y) ∧
-    (y = x → 1 ∈ S) ∧ ∀ φ : Profile (𝔾 ℓ), Function.support φ ⊆ tsupport ψ → φ.about (pt g' x) (pt g y) = ∑ γ ∈ S, φ (g * rat γ * g'⁻¹) := by
-  classical
-  have c := IsCompact.insert ψ.hasCompactSupport (g * g'⁻¹)
-  have f := finite_smul_eq (G := 𝔾 ℓ) c (pt g' x) (pt g y)
-  have (u : G ℓ) (m : u ∈ f.toFinset) : ∃ γ, γ • x = y ∧ g * rat γ * g'⁻¹ = u ∧ (u = g * g'⁻¹ ∧ y = x → γ = 1) := by
-    by_cases h : u = g * g'⁻¹ ∧ y = x
-    exacts [⟨1, by simp [h]⟩, (Tree.smul_pt_eq.1 (f.mem_toFinset.1 m).2).imp fun _ k => ⟨k.1, k.2, h.elim⟩]
-  choose! σ a b o using this
-  have i : InjOn (rat ∘ σ) f.toFinset := fun u m v n (e : rat _ = rat _) => by rw [← b u m, e, b v n]
-  refine ⟨f.toFinset.image σ, Finset.coe_image (f := σ) ▸ i.image_of_comp, Finset.forall_mem_image.2 a, fun e => ?_, fun φ h => ?_⟩
-  · have m : g * g'⁻¹ ∈ f.toFinset := by simp [e]
-    exact Finset.mem_image.2 ⟨_, m, o _ m ⟨rfl, e⟩⟩
-  rw [Divisor.about_eq_sum c (h.trans (subset_insert ..)), Finset.sum_image i.of_comp]
-  exact Finset.sum_congr rfl fun u m => by rw [b u m]
-
-def Triangular (u : G ℓ) : Prop := ∃ (g : G ℓ) (γ : RationalGLUnitDet ℓ), g * rat γ * g⁻¹ = u ∧ IsSquare (γ.1.1.trace ^ 2 - 4 * γ.1.1.det)
-
-theorem bounded_fixed {C : Set (G ℓ)} (c : IsCompact C) (h : ∀ u ∈ C, ¬Triangular u) : ∀ᶠ x in far (𝔾 ℓ) Z.Pt, ∀ u ∈ C, u • x ≠ x :=
-  (eventually_free c).mono fun _ k u m e => h u m ⟨1, 1, by simp [k u m e], by norm_num⟩
 
 end Maass.Lamination

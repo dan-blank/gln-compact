@@ -31,9 +31,6 @@ theorem Point.injective_iff : Injective (x.stalkMap f) ↔ ∀ m, f m = 0 → �
 theorem Point.surjective_iff : Surjective (x.stalkMap f) ↔ ∀ n, ∃ a ∉ x.ideal, ∃ m, f m = a • n := by
   simp only [Surjective, x.forall_stalk, x.mk_mem_range, forall_const]
 
-theorem Point.stalkMap_eq_zero : x.stalkMap f = 0 ↔ ∀ m, ∃ a ∉ x.ideal, a • f m = 0 := by
-  simp only [LinearMap.ext_iff, x.forall_stalk, LocalizedModule.map_mk, LinearMap.zero_apply, x.mk_eq_zero, forall_const, x.mem_killed]
-
 theorem Point.exact_iff_killed : Exact (x.stalkMap f) (x.stalkMap g) ↔ ∀ n, g n ∈ x.killed P ↔ ∃ a ∉ x.ideal, ∃ m, f m = a • n := by
   simp only [Exact, Set.mem_range, x.forall_stalk, LocalizedModule.map_mk, x.mk_eq_zero, x.mk_mem_range, forall_const]
 
@@ -128,11 +125,6 @@ theorem isoOn_mkQ {K : Submodule X.A M} : X.IsoOn S K.mkQ ↔ Disjoint S (X.supp
 namespace ExactOn
 theorem mono (h : X.ExactOn S f g) (l : T ⊆ S) : X.ExactOn T f g := fun x hx => h x (l hx)
 theorem of_exact (h : Exact f g) : X.ExactOn S f g := fun _ _ => LocalizedModule.map_exact _ _ _ h
-
-theorem generise (h : X.ExactOn S f g) (l : ∀ x ∈ T, ∃ y ∈ S, x ≤ y) : X.ExactOn T f g := fun x hx => by
-  obtain ⟨y, hy, l⟩ := l x hx
-  obtain ⟨a, b⟩ := y.exact_iff.1 (h y hy)
-  exact x.exact_iff.2 ⟨fun m => (a m).imp fun _ => .imp_left (mt (l ·)), fun n e => (b n e).imp fun _ => .imp_left (mt (l ·))⟩
 
 theorem supp (h : X.ExactOn S f g) : S ∩ X.supp N ⊆ X.supp M ∪ X.supp P := fun x m => by
   by_contra n

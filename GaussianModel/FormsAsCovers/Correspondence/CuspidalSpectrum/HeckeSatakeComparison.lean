@@ -56,17 +56,4 @@ theorem hecke_eq (u : Fixed (congruence n {v} 0) φ) : hecke v j φ g = ∑ A �
     obtain ⟨b, m, e⟩ := Classical.epsilon_spec (p := (· ∈ a • congruence n {v} 0)) ⟨a * 1, 1, (Cong k n _ _).one_mem, rfl⟩
     exact (u b m _).symm.trans (congrArg φ ((mul_assoc ..).trans (congrArg _ e)))
 
-theorem params_eq [NeZero n] (s : HasSatake v (fun g => φ (toG g)) α) (ne : φ ≠ 0) {β : Multiset ℂ} (card : β.card = n)
-    (h : ∀ j, hecke v j φ = heckeValue n v j β • φ) : β = Finset.univ.val.map α := by
-  obtain ⟨g, ne⟩ := Function.ne_iff.1 ne
-  have := sum_eigen (u := (latFun v (fun g => φ (toG g)) · (ofG g))) (B := std _ _ n) (e := RamanujanBound.heckeValue v.asIdeal.absNorm α)
-    (t := (heckeValue n v · β)) (by simpa [RamanujanBound.Cusp.latFun_std s.1] using ne)
-    (fun j A => by simpa [RamanujanBound.Cusp.residues_eq] using congrFun (RamanujanBound.Cusp.sum_down s j A) (ofG g)) fun j A => by
-      refine .trans ?_ ((hecke_eq (fixed s.1)).symm.trans (congrFun (h j) _))
-      refine (Finset.sum_equiv (MulAction.toPerm A.rep) (fun B => ?_) fun B _ => ?_).symm
-      · rw [← smul_mem_sublattices_iff A.rep, RamanujanBound.Lat.rep_smul]; rfl
-      · rw [← map_mul]; exact (RamanujanBound.Cusp.latFun_smul s.1 ..).symm
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one.2 (NeZero.pos n)
-  exact eq_of_inverse (GaussianFoundations.Ideles.one_lt_pnorm v).ne_bot card this
-
 end FormsAsCovers.Close.Spectrum

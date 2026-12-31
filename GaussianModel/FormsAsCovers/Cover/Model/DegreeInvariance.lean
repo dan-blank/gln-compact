@@ -98,8 +98,5 @@ theorem Acts.exists_moves' {σ} (a : Acts J σ) (h : ArePlaces S J x) (stable : 
   exact ⟨act, e, fun g => ⟨_, pos g, (eq g · |>.2)⟩, @convex, fun g _ s _ => deg_comp (F := F g) (by have := fieldRank_pos n; omega)
     (pos g) (eq g · |>.2.2) (@convex g) (deg_poly h.computes (h.mem_units · |>.1) (a.numbers g⁻¹) fun p => by rw [e, val_shift]) s⟩
 
-theorem Acts.exists_moves {σ} (a : Acts J σ) (h : ArePlaces S J x) (stable : ∀ q ∈ S, ∀ p : Pair n, p.det = q.1.det → (p, q.2) ∈ S) :
-    ∃ _ : MulAction (Special n) P, Moves x := a.exists_moves' h fun q m _ => stable q m _ (shift_det ..)
-
 end
 end FormsAsCovers.Cover.Model

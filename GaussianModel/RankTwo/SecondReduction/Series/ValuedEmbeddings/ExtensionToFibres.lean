@@ -129,8 +129,6 @@ def res : PartialRankEmbedding P.fibres K'.Res := h.exists_res.choose
 
 theorem fib_mod (m : P.mods M) : fib (h.mod M) = h.res (fib M) := h.exists_res.choose_spec m
 
-theorem lead_mod (t : ℝ) (m : P.mods M) : lead t (h.mod M) = h.res (lead t M) := by rw [lead, ← h.mod_twist _ m, h.fib_mod (Class.submoduleClass_twist _ m), lead]
-
 @[simp] theorem res_red (x : P X) : h.res (Data.red X) = Data.red (σ X) := by rw [← fib_sub, ← h.fib_mod (Class.submoduleClass_sub x), h.mod_sub x, fib_sub]
 
 theorem res_mem {P' : Class K'} (l : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → P' (σ X)) (y : P.fibres Y) : P'.fibres (h.res Y) :=
@@ -141,12 +139,6 @@ theorem range_res : h.res.range = σ.range.fibres := le_antisymm (by rintro _ _ 
 
 theorem res_congr {τ : PartialRankEmbedding Q K'} (k : τ.IsValued) (e : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → Q X ∧ τ X = σ X) : P.fibres Y → k.res Y = h.res Y :=
   ext_fibres (k.res.restrict (Class.fibres_mono fun _ _ _ x => (e x).1)) h.res fun _ _ _ x => by simp [x, e x]
-
-theorem comp_res {K'' : Lin} [Tensor K''] [ValuedField K''] {P' : Class K'} {τ : PartialRankEmbedding P' K''} (k : τ.IsValued) (l) :
-    P.fibres Y → (h.comp k l).res Y = k.res (h.res Y) := ext_fibres _ (k.res.comp h.res fun _ _ _ => h.res_mem l) fun _ _ _ x => by simp [x, l x]
-
-theorem symm_res : P.fibres Y → h.symm.res (h.res Y) = Y :=
-  ext_fibres (h.symm.res.comp h.res fun _ _ _ => h.res_mem fun _ _ _ => σ.range_self) (.id _) fun _ _ _ x => by simp [x]
 
 theorem res_perm (e : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : K.Sub ι⦄, P X → P (perm g X) ∧ σ (perm g X) = perm g (σ X)) :
     P.fibres Y → h.res (perm g Y) = perm g (h.res Y) :=

@@ -139,24 +139,6 @@ namespace Disc
 
 variable [VComplete F] (Δ : Disc S)
 
-theorem eventually_eqn_jetOp (h : P ⋐ A) (k : A ⋐ Q) : ∀ᶠ β in Profile.thin (1 : D), ∃ (q : Const F) (b φ : (Const F)⟦X⟧) (n : ℕ)
-    (ψ : Fin n → (Const F)⟦X⟧) (d : Fin n → 𝒪 F) (H : IsConstBasis (Δ.K β) (fun _ : Unit => q) fun _ => b) (f : Pair F),
-      Δ.IsEqn P Q f ∧ q ⫫ f ∧ ‖q‖ = β.mass ∧ ConfigurationRing.base F _ q * f = jetOp H φ ψ d () ∧ jetVector φ ψ d ∈ Δ.K A ∧ (∀ l, Δ.residue.red (d l) = 0) ∧
-        ∀ χ ∈ RIdeal.push Δ.residue.red.series (Δ.K A), H.rem ((𝒪.ofConst F).series φ) () ∣ H.rem ((𝒪.ofConst F).series χ) () := by
-  filter_upwards [eventually_good Δ h k] with β ⟨q, b, φ, n, ψ, d, H, f, ⟨g, G⟩, p, r, e, m, o, sq⟩
-  refine ⟨q, b, φ, n, ψ, d, H, f, isEqn_smul.1 G.isEqn, p, r, e, m, o, fun χ m => ?_⟩
-  obtain ⟨u, e, -⟩ := (Δ.isKernel A).exists_img
-  rw [← e, RIdeal.push_img, mem_img] at m
-  obtain ⟨t, rfl⟩ := m
-  obtain ⟨r, m⟩ := sq _ (e ▸ mul_mem_img u ((𝒪.ofConst F).series t))
-  exact ⟨r, (congrFun (H.rem_congr (by simpa [atOrigin_apply] using m)) ()).trans (H.rem_mul ..)⟩
-
-theorem eventually_eqn (h : P ⋐ A) (k : A ⋐ Q) : ∀ᶠ β in Profile.thin (1 : D), ∃ f, f ⫫ Δ.frames ∧ Δ.IsEqn P Q f ∧ ∀ a : Pair F, a ⫫ Δ.frames → a ⫫ f →
-    SLen ⊤ (img (Δ.pair f) ⊔ img (Δ.pair a)) = ∫⁻ σ, len ((S.move σ (.id F)).pair (.id F) a : F) ∂(β.mass⁻¹ • β.adj.conv A).measure := by
-  filter_upwards [eventually_good Δ h k] with β ⟨_, _, _, _, _, _, _, _, ⟨_, G⟩, _⟩
-  obtain ⟨g, e, p⟩ := G.fresh.exists_away Δ.frames
-  exact ⟨_, p, (G.smul e).isEqn, (G.smul e).len_eq⟩
-
 theorem exists_eqn [Nominal γ] (h : P ⋐ Q) (z : γ) : ∃ f, f ⫫ z ∧ Δ.IsEqn P Q f := let ⟨_, f, p, G⟩ := exists_good Δ h z; ⟨f, p, G.isEqn⟩
 
 theorem _root_.QuaternionForms.Equations.colattice_of_spans (h : Δ.Spans P a) (k : a ⫫ Δ.frames) : Colattice (img (Δ.pair a)) := by

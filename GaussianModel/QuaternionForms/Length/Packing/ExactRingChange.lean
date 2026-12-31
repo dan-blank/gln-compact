@@ -57,11 +57,6 @@ theorem push_inf (I J : RIdeal A) : (I ⊓ J).push φ = I.push φ ⊓ J.push φ 
   obtain ⟨b, n, y, rfl⟩ := exists_of_mem_push ((push_colon flat J a).ge q)
   simpa [mul_assoc] using RIdeal.mul_mem (RIdeal.mem_push (I := I ⊓ J) φ ⟨RIdeal.mul_mem m b, n⟩) y
 
-theorem gauge_push (h : ∀ a, G' ⊤ (img (φ a)) = G ⊤ (img a)) (f : I.FG) (g : J.FG) : G' (I.push φ) (J.push φ) = G I J := by
-  obtain ⟨a, rfl⟩ := exists_eq_img f
-  obtain ⟨b, e⟩ := exists_eq_img (I := J.colon a) (fg_comap (DistribSMul.toLinearMap Aᵐᵒᵖ A a) g)
-  rw [RIdeal.push_img, G.img_left, G'.img_left, ← push_colon flat, e, RIdeal.push_img, h]
-
 namespace Mx
 
 theorem push_inf (X Y : Submodule Aᵐᵒᵖ (ι → A)) : push φ (X ⊓ Y) = push φ X ⊓ push φ Y := by

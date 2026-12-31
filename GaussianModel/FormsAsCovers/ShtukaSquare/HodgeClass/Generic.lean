@@ -145,8 +145,5 @@ theorem G_eq (φ : Test (Fin n) ℝ) : c.G φ = omega c * φ 0 + omega c.mirror 
 
 theorem val_eq (φ : Exponent n) : c.val φ = divisor c φ.val := by simp [h.G_eq, φ.apply_zero, φ.integral_eq]
 
-theorem omega_smul (g : GL (Fin n) 𝔸) : omega (g • c) = omega c - c.G (g⁻¹ • origin n - origin n) := by
-  rw [omega, period_act, h.proper.period_eq (h.anomaly _)]; simp
-
 end IsGeneric
 end FormsAsCovers.Blur.Hodge

@@ -55,15 +55,6 @@ theorem exists_chains (l : ∀ k, Lies (S k) (I k)) (d : Pairwise fun a b => Dis
   exact ⟨⟨(d n).mono inter_subset_left inter_subset_left, fun _ => (o _).symm.mono_right inter_subset_right⟩,
     fun _ => ⟨(o _).mono_left inter_subset_right, fun _ => p.pairwise (by simp [n])⟩⟩
 
-theorem eq_of_tail_le {G : L.Sheaf Unit} {v : L.Place} {μ ν : Measure ℝ≥0∞} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
-    (h : ∀ a, tail (F ⊔ G) v a ≤ μ.real (Ioi (.ofReal a))) (k : ∀ a, tail (F ⊓ G) v a ≤ ν.real (Ioi (.ofReal a)))
-    (e : ∀ a, μ.real (Ioi (.ofReal a)) + ν.real (Ioi (.ofReal a)) = tail F v a + tail G v a) : law (F ⊔ G) v = μ ∧ law (F ⊓ G) v = ν := by
-  have t := (tail_add_eq_iff v).2 fun a => (lenTo_sup_add_inf F G v a).antisymm <| by
-    simp only [lenTo, ← integral_add (integrableOn_sub_tail ..) (integrableOn_sub_tail ..)]
-    exact integral_mono ((integrableOn_sub_tail ..).add (integrableOn_sub_tail ..)) ((integrableOn_sub_tail ..).add (integrableOn_sub_tail ..))
-      fun a => by dsimp only; linarith [h a, k a, e a]
-  constructor <;> exact ext_of_real_Ioi (by simp) fun a _ => show tail _ v a = _ by linarith [h a, k a, e a, t a]
-
 namespace Formula
 variable (h : Formula I s F φ)
 include h
@@ -187,55 +178,6 @@ theorem tail_le (v : L.Place) (a) : tail F v a ≤ ((Measure.pi fun k => law (I 
   exact mem_iUnion_of_mem (Finset.univ.image fun k => ⟨r k, (z k trivial).2⟩) ⟨r, fun k => Finset.mem_image_of_mem Subtype.val
     (Finset.mem_image_of_mem (fun k => (⟨r k, _⟩ : D)) (Finset.mem_univ k)), fun k => (z k trivial).1, le_of_lt o⟩
 
-theorem law_eq (v : L.Place) : law F v = (Measure.pi fun k => law (I k) v).map φ := by
-  let μ := Measure.pi fun k => law (I k) v
-  have two {s F G φ ψ} (h : Formula I s F φ) (k : Formula I s G ψ) (a : law F v = μ.map φ) (b : law G v = μ.map ψ) :=
-    have i {F φ} (h : Formula I s F φ) : IsProbabilityMeasure (μ.map φ) := ⟨by simp [Measure.map_apply h.continuous.measurable]⟩
-    have := i (h.sup k)
-    have := i (h.inf k)
-    eq_of_tail_le (fun x => (h.sup k).tail_le l d v x) (fun x => (h.inf k).tail_le l d v x) fun x => by
-      simp only [tail, a, b, map_measureReal_apply, h.continuous.measurable, k.continuous.measurable, (h.sup k).continuous.measurable,
-        (h.inf k).continuous.measurable, measurableSet_Ioi]
-      rw [← measureReal_union_add_inter (μ := μ) (s := φ ⁻¹' _) (k.continuous.measurable measurableSet_Ioi), add_comm]
-      congr 2 <;> ext <;> simp
-  induction h with
-  | term => exact (measurePreserving_eval (fun k => law (I k) v) _).map_eq.symm
-  | top => simpa using law_sheaf (X := (⊤ : L.Sub Unit)) (by simp) v
-  | bot => simpa using law_sheaf (X := (⊥ : L.Sub Unit)) (by simp) v
-  | sup h k a b => exact (two h k a b).1
-  | inf h k a b => exact (two h k a b).2
-  | mul e h k a b =>
-    rw [law_mul (Lies.apart (h.lies l) (k.lies l) (disjoint d e)), a, b]
-    refine (IndepFun.map_add_eq_map_conv_map h.continuous.measurable k.continuous.measurable ?_).symm
-    obtain ⟨⟨f, x, rfl⟩, g, y, rfl⟩ := h.factors, k.factors
-    exact ((iIndepFun_pi (μ := fun k => law (I k) v) fun _ => aemeasurable_id).indepFun_finset _ _ e measurable_pi_apply).comp x y
-
 end Formula
-
-theorem atLeast_eq_sorted {I : ℕ → L.Sheaf Unit} (h : Separate I m) (k) : atLeast (.range m) I k = sorted I m k := by
-  let X i : ((Fin m → ℝ≥0∞) → ℝ≥0∞)ᵒᵈ := OrderDual.toDual fun e => if l : i < m then e ⟨i, l⟩ else 0
-  let R F (φ : ((Fin m → ℝ≥0∞) → ℝ≥0∞)ᵒᵈ) := Formula (fun i : Fin m => I i) .univ F (OrderDual.ofDual φ)
-  have x i (l : i < m) : R (I i) (X i) := by simpa [R, X, l] using Formula.term (I := fun i : Fin m => I i) (Finset.mem_univ ⟨i, l⟩)
-  have a := sorted_rel R .top .bot .sup .inf x k
-  have b : R (atLeast (.range m) I k) (atLeast (.range m) X k) := by
-    simp only [atLeast]
-    have y (t : Finset ℕ) (l : t ⊆ .range m) : R (t.inf I) (t.inf X) := by
-      induction t using Finset.cons_induction with
-      | empty => exact .top
-      | cons i t _ ih => rw [Finset.cons_subset] at l; simp only [Finset.inf_cons]; exact (x i (Finset.mem_range.1 l.1)).inf (ih l.2)
-    refine Finset.induction_on' ((Finset.range m).powersetCard k) .bot fun t _ l _ _ ih => ?_
-    simp only [Finset.sup_insert]; exact (y t (Finset.mem_powersetCard.1 l).1).sup ih
-  have e n k : atLeast (.range n) X k = sorted X n k := by
-    induction n generalizing k with
-    | zero => cases k <;> simp
-    | succ n ih => cases k; simp; rw [Finset.range_add_one, atLeast_insert (by simp), ← Finset.sup_inf_distrib_right, ← atLeast, ih, ih, sorted_succ]
-  have w : words I m k ≤ atLeast (.range m) I k := (words_eq_sup h k).trans_le (Finset.sup_mono_fun fun _ _ => prod_le_inf ..)
-  have u := atLeast_le_sorted I m k
-  have s := (sat.mono u).antisymm ((sat_words h k).ge.trans (sat.mono w))
-  have t := (hiddenLength_anti w (s.trans (sat_words h k).symm).le).trans_eq (hiddenLength_words h k)
-  obtain ⟨S, l, d⟩ := h
-  have d : Pairwise fun i j : Fin m => Disjoint (S i) (S j) := (pairwise_disjoint_on _).2 fun i j => d j j.2 i
-  have y v := (Formula.law_eq (e m k ▸ b) (fun i => l i i.2) d v).trans (Formula.law_eq a (fun i => l i i.2) d v).symm
-  exact eq_of_le u s.ge (by simpa only [hid, locLen, tail, sheafCorank, s, y, sub_le_sub_iff_right] using t)
 
 end GaussianFoundations.Places.Proof

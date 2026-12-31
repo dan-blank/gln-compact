@@ -38,9 +38,4 @@ theorem steep_upper (t : ∀ a, IsThickness (A a)) (p : 0 < w) {C} (c : IsCompac
   obtain ⟨h, k, rfl⟩ := sub m
   simpa [Many.seen, ps, sub_mul, mul_assoc] using @near (h, v * g.1.1) ⟨k, hv.2⟩ a (u * g.1.1)
 
-theorem upper (t : ∀ a, IsThickness (A a)) (p : 0 < w) (e : 0 < ε) : OnThinCells (K := K) fun s g z Z η L => ∀ Y : J → K.Sub Unit,
-    (∀ a, On (L.sites ∪ L.chart.sites)ᶜ (Y a)) →
-      conditions L.toCuts Z z η (thetas L s (s * w)) (s • A) Y ≤ cellUnit L.toCuts Z η * (conditionsAt g z (s * w) (s • A) Y + ε * s ^ 3) :=
-  onThinCells_of_eventually fun _ c ρ => ((steep_const e).eventually (steep_upper K t p c ρ) :)
-
 end SteinbergRankThree.Coordinates.Theta

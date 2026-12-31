@@ -170,7 +170,4 @@ theorem IsToric.hoffman_lemma_toric (a : IsToric D) (b : IsToric D') (pos : 0 �
     · exact (x G ((forall_mem_insert ..).2 ⟨c, g⟩)).trans (by gcongr; omega)
     · exact (y G ((forall_mem_insert ..).2 ⟨by simpa, g⟩)).trans (by gcongr; omega)
 
-theorem IsToric.exists_le_nat_mul_rim (a : IsToric D) {s : Finset E} (h : ∀ G ∈ ParametrisedFamilies.cone s, D G ≤ 0) : ∃ n : ℕ, ∀ G, D G ≤ n * ParametrisedFamilies.unitPoleBound s G :=
-  a.hoffman_lemma_toric (ParametrisedFamilies.isPolytope_coneDefect s).toric (ParametrisedFamilies.boundaryTerm_nonneg s) fun G z => h G (ParametrisedFamilies.coneDefect_eq_zero_iff.1 z)
-
 end Grand

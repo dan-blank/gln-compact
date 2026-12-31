@@ -43,16 +43,6 @@ class HasTwists : Prop where
         ∃ (L' : Lin) (_ : World L') (_ : Integers.Large L') (φ : SitedFieldEmbedding K L') (D : PrimeDivisors L' (Option P)),
           KeepsHeights (φ.toPartialFieldEmb ⊤) ∧ ∀ᶠ p in cofinite, Carries (push j φ) (V p) (D.div (some p))
 
-class HasCodes : Prop where
-  out {L L' : Lin} [World L] [Sheaves L] [Places L] [Integers.Large L] [World L'] [Sheaves L'] [Places L'] [Integers.Large L']
-    {Θ : Integers.Theta L} {Z : Flow} {N : Cover Θ Z} {F : Type} [Field F] [NumberField F] {A : Artin Z F} {div} {j : PartialFieldEmb N.field L'}
-    {D : PrimeDivisors L' (Option (Place F))} : Arithmetic N A div → KeepsHeights j →
-      (∀ᶠ p in cofinite, Carries j ((Module.finrank ℚ F : ℝ) • div p) (D.div (some p))) →
-        ∃ (Θ' : Integers.Theta L') (div' : _), (∀ t, Θ'.A t = j (Θ.A t)) ∧
-          ∀ ⦃Z' : Flow⦄ ⦃N' : Cover Θ' Z'⦄ ⦃f⦄ (e : Extends N N' j f), Arithmetic N' (A.comap f e.onto e.pos) div'
-  euler {L L' : Lin} [World L] [World L'] {Θ : Integers.Theta L} {Θ' : Integers.Theta L'} {Z Z' : Flow} {N : Cover Θ Z} {N' : Cover Θ' Z'} {j f}
-    {W : Weil Z} (e : Extends N N' j f) : W.IsEuler N → (W.comap f e.onto e.pos).IsEuler N'
-
 class HasLifts : Prop where
   out {L L' k K M : Lin} [World L] [Integers.Large L] [World L'] [Integers.Large L'] [Tensor k] [Complete k] [IsRich k] [Tensor K] [Complete K]
     [Tensor M] [Complete M] {Θ : Integers.Theta L} {Θ' : Integers.Theta L'} {Z : Flow} {N : Cover Θ Z} (𝓔 : Enlargement N k K) {i : SitedFieldEmbedding K L'}

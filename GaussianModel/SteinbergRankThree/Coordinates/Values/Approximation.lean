@@ -23,13 +23,6 @@ theorem solJets_mem (h : c.In P) (e' : P E') (x : ∀ a, P (X a)) (y : ∀ a, P 
 theorem map_solJets (j : SitedFieldEmbedding K K') : j (solJets c X Y) = solJets (c.map j) (fun a => j (X a)) fun a => j (Y a) := by
   rw [solJets, Cancel.map_down]; exact congrArg _ (by simp)
 
-theorem dist_solJets_le (X Y X' Y' : J → K.Sub Unit) :
-    dist (solJets c X Y) (solJets c X' Y') ≤ c.n * ∑ a, (dist (X a) (X' a) + dist (Y a) (Y' a)) := by
-  refine (Lin.Map.dist_preimage_le ..).trans ?_
-  rw [dist_left, Nat.card_fin]; gcongr
-  grw [dist_sup_sup, dist_inf_inf]
-  simpa using dist_iInf_iInf_le (fun a => dist_sup_sup (X a) (Y a) (X' a) (Y' a)) (hasSum_fintype _)
-
 theorem excess_solJets_eq_rk_div (x : ∀ a, On c.newᶜ (X a)) (y : ∀ a, On c.newᶜ (Y a)) (o : On (S ∪ c.new)ᶜ Z) :
     exc (solJets c X Y) Z = (rk (E ⊓ ⨅ a, X a ⊔ Y a) - rk ((E ⊓ ⨅ a, X a ⊔ Y a) ⊓ (E' ⊔ Z))) / (rk E - rk E') := by
   rw [solJets, c.excess_down_left_eq_div ((On _).inf (c.off_new c.on_top) (on_iInf fun a => (On _).sup (x a) (y a))) o, pow_unit, pow_unit,
@@ -79,9 +72,6 @@ variable (p : Pattern K) {n : ℕ} [NeZero n] {I : Fin n → K.Sub Unit}
 def slots (n : ℕ) [NeZero n] : Maass.Partition K (Fin n) :=
   p.label.partition (fun t => Fin.ofNat n ⌊n * t⌋₊) fun k =>
     (measurable_from_nat (f := Fin.ofNat n)).comp (measurable_const_mul (n : ℝ)).nat_floor (.singleton k)
-
-variable {p} in
-theorem In.mix_mem (h : p.In P) (i : ∀ k, P (I k)) : P ((p.slots n).mix I) := h.label.partition.mix i
 
 theorem map_mix (j : SitedFieldEmbedding K K') : j ((p.slots n).mix I) = ((p.map j).slots n).mix fun k => j (I k) := (p.slots n).map_mix j.toEmb I
 

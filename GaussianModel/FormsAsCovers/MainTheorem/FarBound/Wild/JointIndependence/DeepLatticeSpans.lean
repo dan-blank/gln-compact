@@ -166,11 +166,4 @@ abbrev ofLat (F : Letters Arr I E Λ Q) (R : Rule Arr B) (P : Lat Λ) : Case K �
 
 end Case
 
-theorem Lat.IsDeep.tendsto_word {l : Filter α} {P : α → Lat Λ} {𝓐} (h : IsDeep l P 𝓐) (F : Letters Arr I E Λ Q) (R : Rule Arr B) (mem : (Finset.range n).sup (F.rings b) ∈ 𝓐) (y) :
-    letI X (i) := Case.ofLat J F R (P i); letI W := Case.spans count b π X (.range n)
-    Alike l (W · |>.type (.image y)) fun i => ‖FreeRing.lift ((X i).values b π n) y‖ * (W i).space.len := by
-  obtain _ | ⟨⟨i⟩⟩ := isEmpty_or_nonempty α; · exact tendsto_of_isEmpty
-  have key (i) := (Case.ofLat J F R (P i)).spans_act (n := n) count b π rfl y
-  exact (h.tendsto_act mem (key i).1).congr fun i => by rw [Pi.sub_apply, Ops.type_image, (key i).2]; rfl
-
 end FormsAsCovers.Summit.Far.Words

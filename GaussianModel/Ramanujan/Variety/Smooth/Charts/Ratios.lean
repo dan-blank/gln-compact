@@ -110,28 +110,6 @@ theorem frac_eq_zero (ha : a ∈ X.deg (n • s.deg)) : s.frac n a = 0 ↔ ∃ m
   rw [eq_comm, s.eq_frac_iff ha, ZeroMemClass.coe_zero, zero_mul, eq_comm, IsLocalization.map_eq_zero_iff (.powers s.val)]
   simp [Submonoid.mem_powers_iff]
 
-theorem frac_eq_frac (ha : a ∈ X.deg (m • s.deg)) (ha' : a' ∈ X.deg (n • s.deg)) :
-    s.frac m a = s.frac n a' ↔ ∃ l, s.val ^ l * (s.val ^ n * a - s.val ^ m * a') = 0 := by
-  rw [← s.frac_eq_zero (n := m + n) (sub_mem (X.mul_mem (X.pow_mem s.mem n) ha (by module)) (X.mul_mem (X.pow_mem s.mem m) ha' (by module))),
-    map_sub, frac_cancel, add_comm, frac_cancel, sub_eq_zero]
-
-theorem isUnit_frac (ha : a ∈ X.deg (n • s.deg)) : IsUnit (s.frac n a) ↔ ∃ m, a ∣ s.val ^ m :=
-  (isUnit_ratioIn (s.isUnit_away_pow n) ha).trans s.isUnit_away_iff
-
-theorem exists_retraction : ∃ r : s.Away →ₗ[k] s.Chart, ∀ z : s.Chart, r z = z := by
-  choose n a e using IsLocalization.Away.surj (S := s.Away) s.val
-  have key {z : s.Away} {m : ℕ} {b : X.A} (h : z * algebraMap X.A _ s.val ^ m = algebraMap X.A _ b) : s.frac (n z) (a z) = s.frac m b := by
-    obtain ⟨l, hl⟩ := IsLocalization.Away.exists_of_eq (S := s.Away) s.val (a := s.val ^ m * a z) (b := s.val ^ n z * b)
-      (by simp only [map_mul, map_pow, ← e, ← h]; ring)
-    rw [← s.frac_cancel m, ← s.frac_cancel l, hl, frac_cancel, add_comm, frac_cancel]
-  refine ⟨⟨⟨fun z => s.frac (n z) (a z), fun z w => ?_⟩, fun c z => ?_⟩, fun z => ?_⟩
-  · rw [key (m := n w + n z) (b := s.val ^ n w * a z + s.val ^ n z * a w) (by simp only [map_add, map_mul, map_pow, ← e]; ring),
-      map_add, frac_cancel, add_comm (n w), frac_cancel]
-  · refine (key (m := n z) (b := c • a z) ?_).trans (map_smul ..)
-    rw [smul_mul_assoc, e]; exact (map_smul (IsScalarTower.toAlgHom k X.A s.Away) ..).symm
-  · obtain ⟨m, b, hb, rfl⟩ := s.exists_frac z
-    exact key (s.frac_spec hb)
-
 def chartIdeal (I : Ideal X.A) : Ideal s.Chart := (I.map (algebraMap X.A s.Away)).comap (algebraMap s.Chart s.Away)
 
 theorem frac_mem_chartIdeal {I : Ideal X.A} (ha : a ∈ X.deg (n • s.deg)) : s.frac n a ∈ s.chartIdeal I ↔ ∃ m, s.val ^ m * a ∈ I := by
@@ -200,8 +178,6 @@ theorem frac_eq_zero (hb : b.val ∉ x.ideal) (ha : a ∈ X.deg b.deg) : x.frac 
 instance : IsLocalRing x.Local := (algebraMap x.Local x.Ring).domain_isLocalRing
 
 abbrev germ (h : s.val ∉ x.ideal) : s.Chart →ₐ[k] x.Local := s.chartTo (x.isUnit_ring_iff.2 h)
-
-theorem germ_frac (h : s.val ∉ x.ideal) (ha : a ∈ X.deg (n • s.deg)) : x.germ h (s.frac n a) = x.frac (s ^ n) a := s.chartTo_frac _ ha
 
 end Point
 

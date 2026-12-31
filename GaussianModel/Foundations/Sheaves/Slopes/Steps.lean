@@ -61,9 +61,6 @@ theorem toSaturated (h : F ⊓ sheaf (sat F') = F') : lattice.Saturated F' F := 
 
 theorem tendsto_H1 (h : F' ≤ F) : Tendsto (H1 F' F) atTop (𝓝 0) := by rw [H1_eq]; exact lattice.tendsto_h1 (toPair h)
 
-theorem tendsto_H0 (h : F ⊓ sheaf (sat F') = F') : Tendsto (H0 F' F) atBot (𝓝 0) := by
-  rw [H0_eq]; exact lattice.tendsto_h0 (toPair (le_of_saturated h)) (toSaturated h)
-
 theorem Step_eq (h : F' ≤ F) : Step F' F = lattice.step F' F := by
   funext a
   have p := toPair h
@@ -80,32 +77,11 @@ theorem below_Step (h : F' ≤ F) (a : ℝ) : Below (Step F' F a) F a := by rw [
 theorem Step_saturated (h : F' ≤ F) (a : ℝ) : F ⊓ sheaf (sat (Step F' F a)) = Step F' F a := (below_Step h a).saturated (Step_le h a)
 theorem Step_eq_right (h : F' ≤ F) : Step F' F a = F ↔ Above F' F a := by rw [Step_eq h, above_eq]; exact lattice.step_eq_right (toPair h)
 
-theorem Step_eq_left (h : F' ≤ F) (H : Below F' F a) (l : a < b) : Step F' F b = F' := by
-  rw [Step_eq h]; exact lattice.step_eq_left (toPair h) (below_eq.1 H) l
-
 theorem Above.le_Step (H : Above G' G a) (h : F' ≤ F) (h' : G' ≤ G) (l' : G' ≤ Step F' F a) (l : G ≤ F) : G ≤ Step F' F a := by
   rw [Step_eq h] at l' ⊢; exact (above_eq.1 H).le_step (toPair h) (toPair h') l' l
 
 theorem H0_Step (h : F' ≤ F) (a : ℝ) : H0 F' F (-a) = height F' - height (Step F' F a) - a * (rk (sat (Step F' F a)) - rk (sat F')) := by
   rw [Step_eq h, H0_eq, lattice.h0_step (toPair h), neg_sub_neg]
-
-theorem H1_Step (h : F' ≤ F) (a : ℝ) : H1 F' F (-a) = height F - height (Step F' F a) + a * (rk (sat F) - rk (sat (Step F' F a))) := by
-  rw [H1, H0_Step h]; ring
-
-theorem H0_sub_H0 (h : F' ≤ F) (v w : ℝ) : H0 F' F w - H0 F' F v = ∫ u in v..w, rk (sat (Step F' F (-u))) - rk (sat F') := by
-  rw [Step_eq h, H0_eq]; exact lattice.h0_sub_h0 (toPair h) v w
-
-theorem mul_Step_le (h : F' ≤ F) (a w : ℝ) : (a + w) * (rk (sat (Step F' F a)) - rk (sat F')) ≤ H0 F' F w := by
-  rw [Step_eq h, H0_eq]; exact lattice.mul_step_le (toPair h) a w
-
-theorem mul_quot_Step_le (h : F' ≤ F) (a w : ℝ) : (-a - w) * (rk (sat F) - rk (sat (Step F' F a))) ≤ H1 F' F w := by
-  rw [Step_eq h, H1_eq]; exact lattice.mul_quot_step_le (toPair h) a w
-
-theorem tendsto_Step_atTop (h : F' ≤ F) : Tendsto (fun a => rk (sat (Step F' F a))) atTop (𝓝 (rk (sat F'))) := by
-  rw [Step_eq h]; exact lattice.tendsto_step_atTop (toPair h)
-
-theorem tendsto_Step_atBot (h : F' ≤ F) : Tendsto (fun a => rk (sat (Step F' F a))) atBot (𝓝 (rk (sat F))) := by
-  rw [Step_eq h]; exact lattice.tendsto_step_atBot (toPair h)
 
 theorem map_Step_le {G' G : L.Sheaf κ} (f : Mat ι κ) (h : F' ≤ F) (h' : G' ≤ G) (l' : F'.map f ≤ G') (l : F.map f ≤ G) (a : ℝ) :
     (Step F' F a).map f ≤ Step G' G a := by
@@ -113,21 +89,6 @@ theorem map_Step_le {G' G : L.Sheaf κ} (f : Mat ι κ) (h : F' ≤ F) (h' : G' 
 
 theorem Step_mono (h : F' ≤ F) (h' : G' ≤ G) (l' : F' ≤ G') (l : F ≤ G) (a : ℝ) : Step F' F a ≤ Step G' G a := by
   simpa using map_Step_le 1 h h' (by simpa) (by simpa) a
-
-theorem Step_map_sup (f : Mat ι κ) (F : L.Sheaf ι) (K : L.Sheaf κ) (a : ℝ) :
-    Step K (F.map f ⊔ K) a = (Step (F ⊓ K.comap f) F a).map f ⊔ K := by
-  have h : K ≤ F.map f ⊔ K := le_sup_right
-  refine le_antisymm ?_ (sup_le (map_Step_le f inf_le_left h (map_le_iff.2 inf_le_right) le_sup_left a) (le_Step h a))
-  have l := le_Step h a
-  have e : (F ⊓ (Step K (F.map f ⊔ K) a).comap f).map f ⊔ K = Step K (F.map f ⊔ K) a := by
-    rw [map_inf_comap, inf_comm, inf_sup_assoc_of_le _ l, inf_eq_left.2 (Step_le h a)]
-  have m := inf_le_inf_left F (comap_mono f l)
-  have H := (above_iff l).1 (above_Step h a)
-  rw [← e, H1_map_sup, inf_assoc, inf_eq_right.2 (comap_mono f l), ← above_iff m] at H
-  exact e.ge.trans (sup_le_sup_right (map_mono f (H.le_Step inf_le_left m (le_Step inf_le_left a) inf_le_left)) K)
-
-theorem Step_map (f : Mat ι κ) (F : L.Sheaf ι) (a : ℝ) : Step ⊥ (F.map f) a = (Step (F ⊓ ker f) F a).map f := by
-  simpa using Step_map_sup f F ⊥ a
 
 theorem H0_prod {G' G : L.Sheaf κ} (h : F' ≤ F) (h' : G' ≤ G) (w : ℝ) : H0 (F'.prod G') (F.prod G) w = H0 F' F w + H0 G' G w := by
   refine ((H0_inf_inf (comap_mono _ h) (comap_mono _ h') w).trans (add_le_add (H0_comap_le _ h w) (H0_comap_le _ h' w))).antisymm ?_
@@ -181,9 +142,6 @@ instance : IsFiniteMeasure (Law F' F) := inferInstanceAs (IsFiniteMeasure (latti
 
 theorem Law_univ (h : F' ≤ F) : (Law F' F).real .univ = rk (sat F) - rk (sat F') := lattice.law_univ (toPair h)
 
-theorem Law_Ici (h : F' ≤ F) (a : ℝ) : (Law F' F).real (.Ici a) = rk (sat (Step F' F a)) - rk (sat F') := by
-  rw [Step_eq h]; exact lattice.law_Ici (toPair h) a
-
 variable (h : F ⊓ sheaf (sat F') = F')
 include h
 
@@ -194,8 +152,5 @@ theorem integral_Law : ∫ x, x ∂Law F' F = height F' - height F :=
 
 theorem H0_eq_integral (w : ℝ) : H0 F' F w = ∫ x, max (x + w) 0 ∂Law F' F := by
   rw [H0_eq]; exact lattice.h0_eq_integral (toPair (le_of_saturated h)) (toSaturated h) w
-
-theorem H1_eq_integral (w : ℝ) : H1 F' F w = ∫ x, max (-x - w) 0 ∂Law F' F := by
-  rw [H1_eq]; exact lattice.h1_eq_integral (toPair (le_of_saturated h)) (toSaturated h) w
 
 end GaussianFoundations.Sheaf

@@ -70,23 +70,6 @@ theorem _root_.FormsAsCovers.Summit.Prime.Yoneda.eventually_close (c : IsConvex 
   rintro a b (rfl | rfl) eq
   exacts [eq ▸ ⟨(abs_sub_comm ..).trans_le up.le, k⟩, eq_sub_of_add_eq eq.symm ▸ down]
 
-theorem _root_.FormsAsCovers.Summit.Prime.Yoneda.eventually_onto (c : IsConvex e.1) (p : 0 < ε) : ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ a b s, a = e ∨ b = e → b = a + θ • 𝐡 →
-    (∀ q, s q ∈ Y.all.sec ↑(b - a)) → IsUnit (Y.seq s) → Rk ⊤ (act L a b (Y.seq s)).range ≤ .ofReal ε := by
-  filter_upwards [eventually_close tidy c (half_pos p), self_mem_nhdsWithin] with θ h z a b s side eq m u
-  obtain ⟨near, k⟩ := h a b side eq
-  have v : IsConvex (θ • 𝐡).1 := Divisors.smul_mem (le_of_lt z) H.2
-  have same := sub_eq_of_eq_add' eq
-  have := E.plain.space a
-  have l := Free.le_Rk_of_lim L (ρ := dim E.M a - ε / 2) (W := (act L a b (Y.seq s)).range) (fun q => Submodule.fg_range (mul E.M a b (s q)).hom)
-    (fun y h => by choose x e using h; exact ⟨_, (act_lim L m (Free.seq_mem m (same ▸ v)) x).trans (congrArg _ (funext e))⟩) fun x l =>
-      ((((tendsto_mk₃ (Y.fn <| s ·)).const_mul (dim E.M a)).sub_const (ε / 2)).eventually_const_le (by rwa [← seq_apply, isUnit_iff_rank.1 u, _root_.mul_one])).mono fun q l =>
-        l.trans (sub_le_iff_le_add.2 (eq ▸ k.le (E.plain.isOver a) v (same ▸ m q)))
-  have e := congrArg ENNReal.toReal (Rk.add_of_le (le_top (a := (act L a b (Y.seq s)).range)) bot_le)
-  have fin {U V : Submodule Y.flat.Cᵐᵒᵖ (L.mod.obj b)} : Rk U V ≠ ⊤ := ne_top_of_le_ne_top (Rk_ne_top Module.Finite.fg_top V) (Rk.mono_left le_top)
-  rw [ENNReal.toReal_add fin fin] at e
-  replace e := e.trans (tendsto_nhds_unique (L.tendsto_dim _) tendsto_const_nhds)
-  rw [ENNReal.le_ofReal_iff_toReal_le fin p.le]; linarith [(abs_le.1 near).1]
-
 variable (h : T.HasPencils)
 include big h
 

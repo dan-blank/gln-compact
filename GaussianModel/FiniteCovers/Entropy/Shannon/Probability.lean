@@ -46,10 +46,6 @@ theorem prob_exists_le₃ [Fintype ι] (E : ι → Ω → Prop) : pr (fun x => �
   simp only [pr, ← Finset.expect_sum_comm]
   exact Finset.expect_le_expect fun x _ => by split_ifs <;> simp_all [Finset.Nonempty]
 
-theorem mul_prob_le_expect₂ {f : Ω → ℝ} (h : ∀ x, 0 ≤ f x) (a : ℝ) : a * pr (a ≤ f ·) ≤ 𝔼 x, f x := by
-  rw [pr, Finset.mul_expect]
-  exact Finset.expect_le_expect fun x _ => by split_ifs <;> simp [*]
-
 theorem prob_mul_eq_expect [DecidablePred E] (a : ℝ) : pr E * a = 𝔼 x, if E x then a else 0 := by simp [prob_eq_expect₂, Finset.expect_mul]
 
 variable {E} in

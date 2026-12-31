@@ -144,8 +144,6 @@ theorem exists_laurent [Module.Free ℤ X.G] (h : s.IsChart) : ∃ e : AddMonoid
       exact (key (g := g - n • s.deg) ⟨n, a, by simpa, by rw [← map_pow]; exact IsLocalization.mk'_spec ..⟩).elim fun _ e => ⟨_, e⟩
     | add a b ha hb => rw [map_add, add_mul]; exact add_mem ha hb
 
-theorem finiteType [Algebra.FiniteType k X.A] (_ : s.IsChart) : Algebra.FiniteType k s.Chart := inferInstance
-
 theorem free [Module.Free ℤ X.G] (h : s.IsChart) : Module.Free s.Chart s.Away := h.exists_laurent.elim fun e _ => .of_equiv e.toLinearEquiv
 
 variable [X.Projective]

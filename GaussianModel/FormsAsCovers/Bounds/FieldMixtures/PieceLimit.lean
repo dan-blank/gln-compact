@@ -122,17 +122,4 @@ theorem exists_action (le : ↑𝒰 ≤ fresh 𝔄) (c : Q.Countable) (m : ∀ i
   rw [mixed_eq, mixed_eq g, ← h]; congr 2
   exact FreeRing.hom_ext (by rintro (a | i) <;> simp; rfl)
 
-namespace IsWild
-
-variable (h : IsWild ρ Q ω)
-include h
-
-theorem exactOff (g f) : ∃ S : Set Site, S.Countable ∧ ExactOff ρ S (mixed ρ ω g f) := by
-  rw [mixed_eq]; generalize FreeRing.map _ f = f
-  obtain ⟨S, s, m, -⟩ := exists_support h.countable h.mem f
-  obtain ⟨T, t, e⟩ := h.exact f
-  exact ⟨_, s.union t, fun x o => ⟨(mem_wildOn.1 m x (o.mono (by simp))).symm, e x (o.mono (by simp))⟩⟩
-
-end IsWild
-
 end FormsAsCovers.Bound.Field

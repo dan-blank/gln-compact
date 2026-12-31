@@ -11,11 +11,6 @@ structure Series (s : ℕ → ℝ) (h n : ℝ → ℝ) (B : ℝ) : Prop where
 
 theorem Series.const {h n : ℝ → ℝ} (l : h B ≤ 0) : Series (fun _ => B) h n 0 := ⟨monotone_const, .of_forall fun _ => sum_nonpos (by simp [l])⟩
 
-theorem Tail.of_le (t : Tail s e) (n : ∀ i, 0 ≤ e' i) (l : ∀ i, e' i ≤ e i) : Tail s e' :=
-  have p (i : ℕ) := sub_nonneg.2 (t.mono (i.le_add_right 1))
-  ⟨t.mono, t.sum.of_nonneg_of_le (fun i => mul_nonneg (p i) (n _)) fun i => mul_le_mul_of_nonneg_left (l _) (p i),
-    squeeze_zero_norm (fun i => by simp only [norm_mul, Real.norm_eq_abs]; gcongr 1; exact abs_le_abs_of_nonneg (n i) (l i)) (tendsto_zero_iff_norm_tendsto_zero.1 t.small)⟩
-
 theorem Tail.add (t : Tail s e) (t' : Tail s e') : Tail s fun i => e i + e' i :=
   ⟨t.mono, by simpa only [mul_add] using t.sum.add t'.sum, by simpa [mul_add] using t.small.add t'.small⟩
 
@@ -54,10 +49,5 @@ theorem Deg.eventually_le {τ : Type*} {l : Filter τ} {g n μ : τ → ℝ} (y 
   obtain ⟨K, k⟩ := D.exists_approxSlopeBoundPrice y q
   filter_upwards [m, h K, (t.const_mul K).eventually_const_le (sub_lt_self _ (half_pos p))] with a m h t
   linarith [mul_le_mul_of_nonneg_left k.h0_bot_le m.1, mul_le_mul_of_nonneg_right m.2 q.le]
-
-theorem Along.exists_chi (X : Along α) {q : ℕ → ℝ} (y : D.Moderate s Y) (t : Tail s fun a => X.h0 ⊥ Y a - a * rk Y - X.d Y)
-    (h : ∀ (a : ℕ) s, q (a + 1) - q a + s * (X.h0 ⊥ Y (a + 1) - X.h0 ⊥ Y a) ≤ D.h0 ⊥ Y s) (low : ∀ᶠ a : ℕ in atTop, B ≤ q a - a * D.d Y) :
-    ∃ χ, Tendsto (fun a : ℕ => q a - a * D.d Y) atTop (𝓝 χ) :=
-  let ⟨_, m, p⟩ := y; t.exists_tendsto m (fun a => by push_cast; linarith [h a (s a), (p a).h0_bot_le]) low
 
 end GaussianFoundations.Points.Construction.Peel

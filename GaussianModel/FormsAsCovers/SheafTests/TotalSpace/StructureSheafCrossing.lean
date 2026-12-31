@@ -76,47 +76,5 @@ theorem satake (two : 2 ≤ frank n) (G : Hecke.Good n N) (t : IsTame N φ) (hα
     funext fun x => (congrArg (· * _) ((pair x.1).zFin_det G.v).symm).trans (G.orders p x).1] at O
   exact ⟨T, χ₀, true, q, O.imp fun O o => ⟨o, fun a χ test => k (by cases true; exact angles _ _ _ rfl) a χ test O⟩⟩
 
-theorem crossing (three : 3 ≤ frank n) (good : (N : 𝓞 (Fld n)) ∉ v.asIdeal) (tame : IsTame N φ) (cusp : IsCuspForm φ) (satake : HasSatake v φ α) (pos : j ≠ 0)
-    (near : IsProfile ψ σ) (mem : ∀ t, ψ t ∈ Set.Icc 0 1) (far : IsProfile ψ' (σ - j * step v)) (mem' : ∀ t, ψ' t ∈ Set.Icc 0 1) (r : IsProfile ρ σ)
-    (r' : IsProfile ρ' (σ - j * step v)) :
-    letI S := {p : P | (pair p).chain.z = 0}
-    letI W := strict N S (fun p => (pair p).chain) (fun p => (pair p).det) ψ
-    letI B (p : S) := band (pair p.1).det ψ'
-    letI z := fibre S (fun p => (pair p).chain) v
-    W ≠ 0 → ∃ T χ, IsComplexes (2 * frank n - 1) T χ ∧ Q T ∧ ∃ (O : T.Formal z) (F : T.Formal (z + B)), IsStructure χ v O ∧ F.cone z = T.cone W (O.cone z) ∧
-      HasSum (fun l => Near.Cross.factor (frank n - 1) * (step v / fdeg n) * √v.asIdeal.absNorm ^ ((frank n - 1) * j) * (∑ i, α i ^ j).re *
-          Near.Cross.mass K (Near.Cross.square N φ fun t => ψ t * (ρ t * ψ' (t - j * step v) * ρ' (t - j * step v))) l)
-        (∑ c ∈ {1, Complex.I}, F.signed B (T.act (T.todd W) (K.net.test T (weight N φ (c * ρ' ·)) (W ⊓ z) (K.net.test T (weight N φ (c * ρ ·)) (W ⊓ z) χ)))) := by
-  intro ne
-  let S := {p : P | (pair p).chain.z = 0}
-  let B (p : S) := band (pair p.1).det ψ'
-  let z := fibre S (fun p => (pair p).chain) v
-  have A := Near.Cross.atPrime (S := S) (fun _ => id) (fun p _ => h.mem p) good
-  obtain ⟨_, -, G⟩ := A.isGood
-  have fin (p m) := (A.finite p m).2
-  have pz : 0 ≤ z := G.nonneg
-  have pB : 0 ≤ B := fun _ => tsum_nonneg fun t => mul_nonneg (Graph.graph_nonneg ..) (mem' t).1
-  have big : Tests.Below z (z + B) := ⟨1, zero_le_one, fun p => by simpa [abs_of_nonneg (pz p)] using pB p⟩
-  have big' : Tests.Below B (z + B) := ⟨1, zero_le_one, fun p => by simpa [abs_of_nonneg (pB p)] using pz p⟩
-  have := (Near.Cross.crossing_number K (fun _ => .rfl) (fun p _ => h.mem p) three good tame cusp satake pos near mem far r r' _ big big').of_complete
-    (mem_div G.flat.1) (strict_concave K.units A.dets fin near.smooth near.compact).1 (add_mem (mem_div G.flat.1) (band_mem_div A.dets fin far.smooth far.compact).1)
-    (fun _ => le_max_right ..) ne (add_nonneg pz pB) big 2 fun p (l : 0 < z p) => by
-      change min (max _ 0) (z p + B p) ≤ (2 : ℕ) * z p
-      by_contra! lt
-      have key {ψ σ} (near : IsProfile ψ σ) (mem : ∀ t, ψ t ∈ Set.Icc 0 1) (lt : z p < band (pair p.1).det ψ) :
-          ∃ t, |t - σ| ≤ 1 / 5 ∧ Real.exp (-t) * ((pair p.1).chain.fieldMirror.zFin v * Graph.step v) = z p :=
-        (exists_band_le_graph near mem (l.trans lt).ne').imp fun t k => ⟨k.1, (A.mass ((l.trans lt).trans_le k.2).ne').2 ((min_le_left ..).trans_lt (lt.trans_le k.2))⟩
-      obtain ⟨x, y⟩ := lt_min_iff.1 lt
-      push_cast at x y
-      obtain ⟨t, a, e⟩ := key near mem (by linarith [(lt_max_iff.1 x).resolve_right (by linarith), (pair p.1).chain.fibreWeight_nonneg N])
-      obtain ⟨t', b, e'⟩ := key far mem' (show z p < B p by linarith)
-      have := Real.exp_injective (mul_right_cancel₀ (right_ne_zero_of_mul (e.trans_ne l.ne')) (e.trans e'.symm))
-      linarith [abs_le.1 a, abs_le.1 b, Real.log_two_gt_d9, G.two.trans (le_mul_of_one_le_left Graph.GraphBandOrders.step_pos.le (Nat.one_le_cast_iff_ne_zero.2 pos))]
-  obtain ⟨T, χ, true, ⟨q, k, d⟩, O, o⟩ := exists_structure h (by omega) v (q.and (this.and (eventually_div (mem_div G.flat.1))))
-  obtain ⟨F, on, e, k⟩ := k O o.complete
-  refine ⟨T, χ, true, q, O, F, o, e, ?_⟩
-  simpa only [mul_one] using k on 1 χ _ _ _ 1 (true.isTest _)
-    (Near.Cross.restricts_todd_of_cone_eq (O.liesOn ⟨d, pz⟩ ⟨1, zero_le_one, fun p => (abs_of_nonneg (pz p)).trans_le (one_mul _).ge⟩) e) o.counts
-
 end Box
 end FormsAsCovers.Tests

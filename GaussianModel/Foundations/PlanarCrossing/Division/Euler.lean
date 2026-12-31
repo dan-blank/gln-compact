@@ -13,11 +13,6 @@ lemma turns_op (op : ZMod 2 → ZMod 2 → ZMod 2) {φ ψ : Port W → ZMod 2} {
   | nil => exact congrArg₂ op h h'
   | cons d v ih => exact ⟨congrArg₂ op h.1 h'.1, ih h.2 h'.2⟩
 
-lemma turns_zero (v : List (Port W)) : Turns 0 0 v 0 := by
-  induction v with
-  | nil => rfl
-  | cons d v ih => exact ⟨rfl, ih⟩
-
 lemma turns_sum {φ : Port W → ZMod 2} {v : List (Port W)} {a b} (h : Turns φ a v b) :
     (v.map fun d => φ d + φ (mate d)).sum = a + b := by
   induction v generalizing a with

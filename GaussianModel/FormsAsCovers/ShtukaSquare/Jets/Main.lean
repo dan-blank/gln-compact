@@ -139,25 +139,5 @@ theorem far_le : ∃ C > 0, ∀ ε > 0, ∃ B, IsCompact B ∧ ∀ δ ν, Curves
   refine ((measureReal_mono (s₂ := {a ∈ K | C * α.mass < tiltHt Λ (s.emb (T.K (α.about a)))} ∪ univ \ K) (by grind)).trans (measureReal_union_le ..)).trans ?_
   linarith [show ν.real (univ \ K) < _ from ENNReal.toReal_lt_of_lt_ofReal tight]
 
-theorem mean_le : ∃ C > 0, ∀ Λ > 0, ∃ δ > 0, ∃ B, IsCompact B ∧ ∀ ν, Curves.Far B δ ν → ∀ α, Fits W α₀ α →
-    ∀ᶠ T in l, Integrable (fun a => tiltHt Λ (s.emb (T.K (α.about a)))) ν ∧ ∫ a, tiltHt Λ (s.emb (T.K (α.about a))) ∂ν ≤ C * α.mass := by
-  obtain ⟨C, C0, bound⟩ := h.far_le line smooth pos
-  have W0 := h.pos
-  refine ⟨C + 2, by positivity, fun Λ q => ⟨W / Λ, by positivity, (bound (W / Λ) (by positivity)).imp fun B => .imp_right fun bound ν far α fits => ?_⟩⟩
-  have := far.prob; have m0 := α.mass_nonneg
-  filter_upwards [bound _ ν far α fits Λ q, h.frame] with T bad ⟨_, w, top⟩
-  have unit : T.unit = W⁻¹ := eq_inv_of_mul_eq_one_left (by simpa [top, w, W0.le] using (T.rk_K 0).symm)
-  have c : Continuous fun a => tiltHt Λ (s.emb (T.K (α.about a))) := (LipschitzWith.of_le_add_mul' Λ (tiltHt_le_add q.le)).continuous.comp <|
-    s.emb.continuous.comp (by simpa [comp_def] using (T.continuous_K α 0).comp shift.continuous)
-  have le a : tiltHt Λ (s.emb (T.K (α.about a))) ≤ Λ / W * α.mass := (Base.tiltHt_le_target q.le _).trans_eq <| by
-    rw [Emb.rk_eq, T.rk_K_of_le (by rw [Divisor.mass_about, w]; linarith [fits.1]), unit, w, Divisor.mass_about]; field
-  have m := measurableSet_lt (measurable_const (a := C * α.mass)) c.measurable
-  have i : Integrable (fun a => tiltHt Λ (s.emb (T.K (α.about a)))) ν := .of_mem_Icc 0 _ c.aemeasurable (.of_forall fun a => ⟨tiltHt_nonneg q.le _, le a⟩)
-  have j := (integrable_const (μ := ν) (Λ / W * α.mass)).indicator m
-  refine ⟨i, (integral_mono i ((integrable_const (C * α.mass)).add j) fun a => ?_).trans ?_⟩
-  · simp only [Pi.add_apply, indicator_apply, mem_ofPred_eq]; split <;> linarith [le a, mul_nonneg C0.le m0]
-  grw [integral_add' (integrable_const _) j, integral_indicator_const _ m, smul_eq_mul, bad]
-  simp only [integral_const, probReal_univ, one_smul]; exact le_of_eq (by field)
-
 end IsThinBase
 end FormsAsCovers.Blur.Thin

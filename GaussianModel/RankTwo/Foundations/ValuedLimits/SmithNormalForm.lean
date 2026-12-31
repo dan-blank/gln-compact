@@ -169,16 +169,6 @@ theorem rk_le_rOn {f'} (h : HasValue ϖ.val f f') (p : 0 < s) : rk (f'.image (ϖ
   obtain ⟨e, k⟩ := exists_value (ϖ.isProj A).pol
   simpa [(ϖ.isProj A).value k, rOn] using ϖ.rk_value_le (h.comp k) p
 
-theorem rankOn_le_add_excess : ϖ.rOn s A f ≤ ϖ.rOn s B f + exc A B := by
-  have a := ϖ.isProj A; have b := ϖ.isProj (A ⊓ B)
-  refine (ϖ.r_le_add_rk s _ ((f.comp (ϖ.proj (A ⊓ B))).comp (ϖ.proj A))).trans
-    (add_le_add ((ϖ.r_comp_right s a.pol).trans (ϖ.le_rOn s f b.pol fun _ => (b.mem _).2)) ?_)
-  rw [show f.comp (ϖ.proj A) - _ = f.comp ((1 - ϖ.proj (A ⊓ B)).comp (ϖ.proj A)) by ext1; simp]
-  grw [rk_comp_le_right, Lin.Map.range, Lin.Map.image_comp, ← Lin.Map.range, a.range, Lin.Map.rk_image, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]
-  exact sub_le_sub_left (rk_mono (le_inf inf_le_left fun u m => by simp [b.fix m])) _
-
-theorem lipschitz_rOn : LipschitzWith 1 (ϖ.rOn s · f) := .of_le_add fun A B => by grw [ϖ.rankOn_le_add_excess s A f B, excess_le_dist₂]
-
 theorem rOn_eq_poles : ϖ.rOn s A f = rk (poles ϖ.val (A.comap .fst ⊓ ((ϖ s)⁻¹ • f).graph)) := by
   have a := ϖ.isProj A
   rw [rOn, r, ← smul_comp, pol]; generalize (ϖ s)⁻¹ • f = f

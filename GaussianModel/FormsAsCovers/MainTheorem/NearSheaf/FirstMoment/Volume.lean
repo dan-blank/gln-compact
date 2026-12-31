@@ -35,9 +35,6 @@ theorem HasBoxes.line {k} {υ : Fin k → Q → ℝ} (h : X.HasBoxes X₀ ρ υ)
   rw [Fin.prod_univ_succ, mul_left_comm, ← h.vol c (p ·.succ), ← X.vol_line_pt (h.convex c (p ·.succ) _) (p 0)]
   exact congrArg _ (funext fun _ => by simp [Fin.sum_univ_succ, Near.Line.pt]; ring)
 
-theorem HasBoxes.reindex (h : X.HasBoxes X₀ ρ υ) (f : J ≃ I) : X.HasBoxes X₀ ρ (υ <| f ·) := ⟨h.1, (h.2 <| f ·), Fintype.card_congr f ▸ h.dim, fun {A t} c p => by
-  simpa only [← f.sum_comp, ← f.prod_comp, f.symm_apply_apply] using h.vol (t := (t <| f.symm ·)) c (p <| f.symm ·)⟩
-
 end Model
 
 namespace Square

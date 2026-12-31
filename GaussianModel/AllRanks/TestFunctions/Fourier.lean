@@ -98,9 +98,6 @@ def transform : Test ι E →ₗ[ℂ] Test ι E := ⟨⟨fun φ => ⟨fun ξ => 
 theorem transform_apply (φ : Test ι E) (ξ) : transform φ ξ = ∫ x, (psi (-(ξ ⬝ᵥ x)) : ℂ) • φ x := rfl
 theorem transform_apply_zero (φ : Test ι E) : transform φ 0 = ∫ x, φ x := by simp [transform_apply]
 
-theorem norm_transform_le (φ : Test ι E) (ξ) : ‖transform φ ξ‖ ≤ ∫ x, ‖φ x‖ :=
-  (norm_integral_le_integral_norm _).trans (by simp [norm_smul, Circle.norm_coe])
-
 theorem transform_cell (f : 𝓢(Euc ι, E)) (q : ℚ) : transform (cell f 0 q) = (|(q : ℝ)| ^ Fintype.card ι)⁻¹ • cell (𝓕 f) 0 q⁻¹ := ext (integral_psi_cell f q)
 theorem transform_translate (a) (φ : Test ι E) : transform (translate a φ) = modulate (-a) (transform φ) := ext (integral_psi_translate a φ)
 

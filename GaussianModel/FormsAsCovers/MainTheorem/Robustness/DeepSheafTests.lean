@@ -60,14 +60,6 @@ structure IsDeepTest (t : ∀ i, (L i).Cx → ℝ) : Prop where
   add : ∀ᶠ i in 𝒰, (L i).κ.IsAdditive (L i).h (t i)
   bound ⦃Q⦄ : IsDeep 𝒰 Q → ∀ ε > 0, ∀ᶠ i in 𝒰, |t i (Q i)| ≤ size (L i).h (Q i) + ε
 
-variable {𝒰} in
-theorem IsDeepTest.of_uniform {t : ∀ i, (L i).Cx → ℝ} {b} (u : ∀ᶠ θ in 𝓝[>] 0, ∀ᶠ i in 𝒰, (L i).κ.IsTest (L i).h θ b (t i)) : IsDeepTest 𝒰 t := by
-  refine ⟨u.exists.choose_spec.mono fun _ k => k.add, fun Q deep ε pos => ?_⟩
-  obtain ⟨θ, ⟨u, d⟩, (p : 0 < θ)⟩ := ((u.and (deep (ε / max b 1) (by positivity))).and self_mem_nhdsWithin).exists
-  filter_upwards [u, d] with i u d
-  exact (u.bound d.1).trans (add_le_add le_rfl ((mul_le_mul (le_max_left b 1) d.2 (add_nonneg (thin_nonneg ..) (mul_nonneg p.le (size_nonneg ..)))
-    (by positivity)).trans_eq (mul_div_cancel₀ _ (by positivity))))
-
 def IsFit (M : ∀ i, (L i).Mod) : Prop := ∃ m, ∀ᶠ i in 𝒰, ∀ n ∈ Icc 1 N, len ((M i).obj (n • (L i).h)) ≤ m ∧ (L i).κ.Inverts (M i) (n • (L i).h)
 
 structure IsRank (σ : (∀ i, (L i).Mod) → ℝ) : Prop where

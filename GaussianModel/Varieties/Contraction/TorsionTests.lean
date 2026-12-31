@@ -11,8 +11,6 @@ variable {Λ M M' : Type} [Ring Λ] [BigLength Λ] [AddCommGroup M] [Module Λ M
 
 def far : ℝ := exc (A.map f) B + exc B (A.map f)
 
-theorem far_nonneg : 0 ≤ far A f B := add_nonneg (lengthExcess_nonneg ..) (lengthExcess_nonneg ..)
-
 variable [FinLen Λ A] [FinLen Λ B]
 
 theorem lengthExcess_map_left : exc (A.map f) B = rlen Λ A - rlen Λ ↥(A ⊓ B.comap f) := by rw [← lengthExcess_comap, exc_eq_rlen_sub_rlen_inf]

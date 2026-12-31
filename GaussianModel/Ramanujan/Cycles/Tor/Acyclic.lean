@@ -96,9 +96,6 @@ theorem like_shift (h : T.Acyclic U V) (s : Short u v) (i : ℕ) : Mod.Like U (T
 
 theorem kernel (hV : T.Acyclic U V) (hW : T.Acyclic U W) (s : Short u v) : T.Acyclic U R := fun i => (hV.like_shift s i).disjoint_iff.1 (hW _)
 
-theorem extension (hR : T.Acyclic U R) (hW : T.Acyclic U W) (s : Short u v) : T.Acyclic U V := fun i =>
-  ((hR i).union_right (hW i)).mono_right (supp_subset_of_exact (T.exact_torMap s _))
-
 theorem cokernel (hR : T.Acyclic U R) (hV : T.Acyclic U V) (s : Short u v) (i : Y.InjOn U (T.map u).hom) : T.Acyclic U W
   | 0 => (hV.like_ker s).disjoint_iff.2 (injOn_iff_disjoint.1 i)
   | i + 1 => (hV.like_shift s i).disjoint_iff.2 (hR i)

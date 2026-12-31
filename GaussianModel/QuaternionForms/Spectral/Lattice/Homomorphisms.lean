@@ -118,10 +118,5 @@ theorem eq_zero (m : ρ.gen.Maps τ.gen f) (d : ρ.measure ⟂ₘ τ.measure) : 
   obtain ⟨ν, p, q, e⟩ := m.exists_measure
   simpa [(Measure.MutuallySingular.self_iff ν).1 (d.mono p q)] using e.symm
 
-theorem measure_exact (m : ρ'.gen.Maps ρ.gen f) (n : ρ.gen.Maps ρ''.gen h) (e : h * f = 0) (r : ‖(ρ' 1 : E)‖ ≤ ‖f‖) (r' : ‖(ρ'' 1 : E)‖ ≤ ‖h‖)
-    (t : ‖(ρ 1 : E)‖ ≤ ‖f‖ + ‖h‖) : ρ.measure = ρ'.measure + ρ''.measure := by
-  obtain ⟨τ', τ'', d, k, ⟨c, p⟩, q⟩ := m.exists_image
-  rw [d.measure, k.measure_eq r q.le, measure_eq (d.gen.maps_quot n (by simp [p, ← mul_assoc, e])) (by linarith [d.rank_unit]) r']
-
 end Maps
 end QuaternionForms.Act

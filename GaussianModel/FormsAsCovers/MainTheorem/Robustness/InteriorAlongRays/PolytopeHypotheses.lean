@@ -25,10 +25,6 @@ structure IsRay (x : ℝ) (D : ι → P₀ → ℝ) : Prop where
 
 variable {χ Θ π 𝒰 C j} {u v : P₀ → ℝ} {W : P → ℝ} {term idx : ι → ℕ} {x κ : ℝ} {D D' : ι → P₀ → ℝ} {Q r ω : Degs C} (h : IsShtukas X₀ χ) (f : X₀.Hom X π)
 
-theorem close_add {y : ℝ} (parts : Parts C Q r) (edge : Slight 𝒰 C fun i => -(C i).e.1) (l : |y| ≤ x) (one : 0 ≤ 1 + y) : Close 𝒰 C x Q fun i => Q i + y • (C i).e :=
-  ⟨.of_forall fun i => show Q i + y • (C i).e ∈ (C i).A.nef by convert add_mem ((C i).A.nef.smul_mem one (C i).e_nef) (flat_nef (parts.theta i) 1) using 1; module,
-    (edge.smul (x := x + y) (by grind)).le fun _ _ => by dsimp; linarith only, (edge.smul (x := x - y) (by grind)).le fun _ _ => by dsimp; linarith only⟩
-
 include f
 
 theorem IsRay.sup (a : IsRay χ Θ π 𝒰 C j x D) (b : IsRay χ Θ π 𝒰 C j x D') : IsRay χ Θ π 𝒰 C j x (D ⊔ D') :=

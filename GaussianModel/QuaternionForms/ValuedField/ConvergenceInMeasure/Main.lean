@@ -52,33 +52,12 @@ theorem _root_.QuaternionForms.Valued.Measure.summable_int [CompleteSpace (𝒪 
   rw [sub_zero, map_sum]
   exact (rks_sum_le ..).trans_lt (w T d)
 
-theorem _root_.QuaternionForms.vComplete_of_int (h : CompleteSpace (𝒪 E)) : VComplete E := by
-  let _ := normed E
-  refine vComplete_iff.2 (NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u k => ?_)
-  obtain ⟨u, rfl⟩ := toMeas.surjective.comp_left u
-  have k : Summable fun n => distInMeasureFromZero (u n) := k.congr fun n => (mnorm_eq (u n)).symm
-  have m (s) : Summable fun n => rks s (u n) :=
-    (k.mul_left _).of_nonneg_of_le (by simp) fun n => (rks_mono _ (Nat.le_ceil s)).trans (rks_le_distInMeasureFromZero ..)
-  choose b p _ r using fun n => exists_le_v_rank 0 (u n)
-  rw [EReal.coe_zero] at p
-  obtain ⟨x, hx⟩ : Summable fun n => u n - b n := .of_norm (by simpa only [r] using m 0)
-  obtain ⟨y, hy⟩ := summable_int (f := fun n => mk (b n) (p n)) fun s => ((m s).add (m 0)).of_nonneg_of_le (by simp) fun n => by
-    grw [← r, ← rks_le_rank s, ← rks_sub_le, sub_sub_cancel, coe_mk]
-  have t := (hx.map toMeas continuous_toMeas).add (hy.map (Valued.Measure.incl E) isometry_incl.continuous)
-  exact ⟨_, (t.congr_fun fun n => by simp [Valued.Measure.incl]).tendsto_sum_nat⟩
-
 @[fun_prop] theorem continuous_rks (s : ℝ) : Continuous fun a : 𝒪 E => rks s (a : E) := continuous_iff_continuousAt.2 fun a => (tendstoM_coe a).rks s
 
 @[fun_prop] theorem continuous_lenTo (s : ℝ) : Continuous fun a : 𝒪 E => lenTo s (a : E) :=
   continuous_iff_continuousAt.2 fun a => (tendstoM_coe a).lenTo s
 
 theorem lowerSemicontinuous_len : LowerSemicontinuous fun a : 𝒪 E => len (a : E) := lowerSemicontinuous_iff_le_liminf.2 fun a => (tendstoM_coe a).len_le
-
-theorem isClosed_le_v (t : EReal) : IsClosed {a : 𝒪 E | t ≤ v (a : E)} :=
-  IsSeqClosed.isClosed fun _ _ m k => (tendsto_iff.1 k).le_v (.of_forall m)
-
-theorem isClosed_lies (S : Set Site) : IsClosed {a : 𝒪 E | Lies S a} :=
-  IsSeqClosed.isClosed fun _ _ m k => lies_coe.1 ((tendsto_iff.1 k).lies (.of_forall fun n => lies_coe.2 (m n)))
 
 theorem tendsto_zero_iff_lenTo {f : α → 𝒪 E} : Tendsto f l (𝓝 0) ↔ ∀ s, 0 < s → Tendsto (fun i => lenTo s (f i : E)) l (𝓝 s) := by
   refine tendsto_iff.trans ⟨fun h s p => by simpa [p.le] using h.lenTo s, fun h s => ?_⟩
@@ -93,14 +72,6 @@ theorem summable [VComplete E] {f : ι → 𝒪 E} (h : ∀ s, Summable fun i =>
 
 theorem summable_of_v [VComplete E] {f : ι → 𝒪 E} (h : ∀ s : ℝ, ∀ᶠ i in cofinite, s ≤ v (f i : E)) : Summable f :=
   summable fun s => summable_of_hasFiniteSupport ((h (s + 1)).mono fun _ k => rks_eq_zero_of_le k (lt_add_one s))
-
-theorem le_v_tsum {f : ι → 𝒪 E} {t : EReal} (h : ∀ i, t ≤ v (f i : E)) : t ≤ v ((∑' i, f i : 𝒪 E) : E) := by
-  by_cases k : Summable f
-  · refine (isClosed_le_v t).mem_of_tendsto k.hasSum (.of_forall fun S => ?_)
-    change t ≤ v (𝒪.incl E _)
-    rw [map_sum]
-    exact le_v_sum fun i _ => h i
-  · simp [tsum_eq_zero_of_not_summable k]
 
 end 𝒪
 

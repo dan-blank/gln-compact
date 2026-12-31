@@ -178,11 +178,6 @@ variable (S : Setup F) [fits : S.Fits 𝒟] {τ : ι → Transport.Test H}
 
 theorem ratio_le (one : 1 ≤ g .slow) (s : ℚ≥0) : (1 + s / g .slow : ℝ) ≤ 1 + s := add_le_add_right (div_le_self s.cast_nonneg (mod_cast one)) _
 
-theorem gap_span (h : 𝒟.Def g I) (m : o ∈ F.wideBox S.w) : gap (g + o) (span o I) (𝒟.span (Dir.one.by (o .one)) I) = 0 := by
-  have a := approx_spec (fits.fine.plain h)
-  have b := (a.tends o).add ((S.split m g).1 ▸ a.tends_span h fits.fine _ _)
-  exact (gap_nonneg ..).antisymm' (ge_of_tendsto' (add_zero (0 : ℝ) ▸ b) fun _ => (gap_le_add ..).trans (add_le_add (gap_comm ..).le le_rfl))
-
 theorem under_fault (h : 𝒟.Def g I) (a : ∀ e, Tends (g + e) N (𝒟.span e I)) {θ t : ℚ≥0} (p : 0 < θ) (l : t + (F.r₁ + 1) * θ ≤ 1) :
     Under (fun k => fault (W.vertex F.first θ) (g + Dir.one.by t) (N k) ⊤) (|S.D F.r₁ 1 θ| * ((F.r₁ + 2) * (|S.C 1| * 𝒟.lack g I))) := by
   obtain ⟨R⟩ := fits.reg.reg one_pos le_rfl

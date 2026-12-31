@@ -97,8 +97,6 @@ theorem germs_ext (h : ∀ x ∈ C.Z, ∀ n γ, φ x n γ = ψ x n γ) : φ = ψ
 
 @[simp] theorem shift_one (φ : C.Germs M) : C.shift 1 φ = φ := by funext x n γ; simp
 
-theorem shift_shift (ε : Γ) (φ : C.Germs M) : C.shift δ (C.shift ε φ) = C.shift (ε * δ) φ := by funext x n γ; simp [mul_assoc]
-
 theorem shift_bind (σ : M →ₗ[X.A] C.Germs N) (φ) : C.shift δ (C.bind σ φ) = C.bind (C.shift δ ∘ₗ σ) (C.shift δ φ) := rfl
 
 theorem shift_mapGerms (l : M →ₗ[X.A] N) (φ) : C.shift δ (C.mapGerms l φ) = C.mapGerms l (C.shift δ φ) := rfl
@@ -130,9 +128,6 @@ theorem bind_add (σ τ : M →ₗ[X.A] C.Germs N) (φ) : C.bind (σ + τ) φ = 
 theorem bind_smul (a : X.A) (σ : M →ₗ[X.A] C.Germs N) (φ) : C.bind (a • σ) φ = a • C.bind σ φ := by
   funext x n γ; simp only [Pi.smul_apply, bind_apply]; induction φ x n γ <;> simp [smul_comm a, *]
 
-theorem mapGerms_add (l l' : M →ₗ[X.A] N) (φ) : C.mapGerms (l + l') φ = C.mapGerms l φ + C.mapGerms l' φ := by
-  simp only [mapGerms_eq_bind, LinearMap.comp_add, bind_add]
-
 theorem mapGerms_smul (a : X.A) (l : M →ₗ[X.A] N) (φ) : C.mapGerms (a • l) φ = a • C.mapGerms l φ := by
   simp only [mapGerms_eq_bind, LinearMap.comp_smul, bind_smul]
 
@@ -161,8 +156,6 @@ theorem mulGerms_eq_bind (β : M →ₗ[X.A] N →ₗ[X.A] P) (φ ψ) : C.mulGer
   induction φ x n γ using germ_induction with
   | one m => simp [mulGerms_apply]
   | smul s z h e => exact (Point.germ_cancel h).1 (by simpa using e)
-
-theorem shift_mulGerms (β : M →ₗ[X.A] N →ₗ[X.A] P) (φ ψ) : C.shift δ (C.mulGerms β φ ψ) = C.mulGerms β (C.shift δ φ) (C.shift δ ψ) := rfl
 
 theorem mul_eq_mulGerms (φ ψ : C.Germs B) : φ * ψ = C.mulGerms (.mul X.A B) φ ψ := by
   funext x n γ; simp only [mulGerms_apply, Pi.mul_apply]; induction φ x n γ with

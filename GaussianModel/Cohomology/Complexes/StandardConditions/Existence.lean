@@ -112,20 +112,4 @@ theorem exists_standard (m : ℕ) : ∃ v, ∀ {k : Type} [Field k] {X : Variety
     ⟨Lines.stab_milnor _, ⟨s.C, by linarith, s.norm_le_mass_lines⟩, _, s.mass_lines_le⟩ (S.exists_keepsSize R).choose_spec (by linarith) (by linarith) (by ring)
   exact ⟨σ, z, t, b _ _, u _ _⟩
 
-namespace Polar.Standard
-variable {S} {s : Scale r} {σ : Stability (FiniteComplexes X R)} (h : S.Standard s σ)
-include h
-
-theorem milnor : σ.Milnor := (S.exists_keepsSize R).choose_spec.milnor (τ := s.lines R) (Lines.stab_milnor _) h.turns_U
-
-theorem complete : σ.Complete σ.mass := by
-  obtain ⟨C, l⟩ := S.exists_esize_le
-  have := s.one_le_C
-  refine h.milnor.complete.of_le (c := C * s.C) (c' := s.C * C) σ.isNorm (fun E => ?_) fun E => ?_
-  · grw [mul_assoc, ← h.size_le]
-    exact (ENNReal.toReal_mono (ENNReal.mul_ne_top (by simp) (KeepsFin.fin (F := S.toLarge R) E.2).ne) (l R E.obj).2).trans (by simp [size])
-  · grw [mul_assoc, h.mass_le]; gcongr
-    exact (ENNReal.toReal_mono (ENNReal.mul_ne_top (by simp) E.2.ne) (l R E.obj).1).trans (by simp [FinPart.norm_def])
-
-end Polar.Standard
 end GaussianCohomology.Cut

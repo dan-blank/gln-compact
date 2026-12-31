@@ -14,16 +14,6 @@ instance Two.hasConst : HasConst (Two L) := ⟨_, _, _, Two.serves⟩
 
 theorem Over.one {c : Const L →+* B} {y : Act (Entire L) B} (h : Over c y) : y 1 = 1 := by simpa using h 1 (by simp)
 
-theorem exists_joint {ρ : Act (Entire L) B⟦X⟧} {y : Act (Entire L) B} {δ : Type*} [MulAction 𝔖 δ] {z : δ} (h : Over (fun q => .C (c q)) ρ)
-    (k : Over c y) (d : y ⫫ ρ) (p : ρ ⫫ z) (q : y ⫫ z) : ∃ χ, χ ⫫ z ∧ Joint ρ y χ := by
-  have e (g : 𝔖) (h : g • y = y) : g • (Series.constHom Unit B).toAct.comp y = (Series.constHom Unit B).toAct.comp y := by simp [h]
-  obtain ⟨χ, a, -, l, r⟩ := RTensor₂.exists_act (entire L).ofConst (entire L).ofConst ρ ((Series.constHom Unit B).toAct.comp y)
-    (Act.agrees_of_apart (ρ, y) fun a m => (h a (by apart!)).trans (congrArg _ (k a (by apart!)).symm)) (d.of e).symm.commutes p (q.of e)
-  obtain ⟨f, o⟩ := exists_frame (χ, ρ, y)
-  refine ⟨χ, a, f, fun b m => ?_⟩
-  have := o.of_frame m
-  exact ⟨l.apply_hom (by apart!) (by apart!), r.apply_hom (by apart!) (Apart.of (by apart!) e).symm⟩
-
 theorem exists_rank_add {c : k →ᵣ B} (s : c.Serves) (a b : B) : ∃ u w, ∀ x : RankType B, min 1 (x.rank a + x.rank b) ≤ x.rank (a + u * b * w) := by
   obtain ⟨u, g⟩ := s.exists_generic (toFinite {a, b}).countable
   obtain ⟨w, h⟩ := s.exists_generic (toFinite {a, c u * b}).countable

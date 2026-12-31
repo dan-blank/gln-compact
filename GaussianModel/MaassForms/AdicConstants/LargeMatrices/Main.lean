@@ -9,14 +9,6 @@ namespace Maass
 open Filter GaussianFoundations GaussianFoundations.Motives GaussianFoundations.Motives.Fields GaussianFoundations.Motives.Fields.NumberFieldEmbedding Module
 open GaussianFoundations.Theta.Marks (HasCharges)
 
-theorem exists_allFields : ∃ (L : Lin) (_ : World L) (_ : AllFields .factorial L), (Neutral : Class L).HasSwaps ∧ HasReadings L ∧
-    ∃ (B : GaussianFoundations.Statement.BitPermutationGraphs L) (C : ℝ), ∀ ξ, TestsBoundedBy.HasKurtosisBound C (B.q ξ) := by
-  obtain ⟨C, h⟩ := WideGaussian.out
-  choose L _ W B unit kurt swaps read using fun n => h (layer n)
-  obtain ⟨L', _, ⟨Λ⟩⟩ := HasLimits.out _ L (fun n => finrank ℚ (layer n)) (Ultrafilter.of_le atTop) fun _ => mod_cast finrank_pos
-  obtain ⟨𝔸, -⟩ := AllFields.exists_of_layers Λ W (by simp [unit])
-  exact ⟨L', _, 𝔸, Λ.hasSwaps_neutral swaps, ChargedBitReadingsExist.limit Λ.toEquivariantLimit read, limit_bits Λ B kurt⟩
-
 namespace AllFields
 variable {L : Lin} [World L]
 

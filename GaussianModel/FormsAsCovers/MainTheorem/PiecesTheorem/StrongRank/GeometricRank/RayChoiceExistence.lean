@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.TopModel
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.Main
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.GroundFieldSubstitution
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankAgreement.PieceTest
 
 set_option backward.isDefEq.respectTransparency false
@@ -52,55 +51,8 @@ theorem _root_.FormsAsCovers.Summit.Prime.Term.RegularPieceModule.exists_rayChoi
   exact ⟨⟨Θ, Ξ, 𝔸, axes, image, divides, suit, pole⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, fun K _ _ _ => ⟨_, finite.sums K, fun E => (eq_inv_mul_iff_mul_eq₀ l0.ne').1 (test K E) |>.symm⟩,
     fun K _ _ _ => ⟨_, upper.sums K, fun E => (eq_inv_mul_iff_mul_eq₀ l0.ne').1 (high K E) |>.symm⟩⟩
 
-def RaysHaveRanks (X : Summit.Model P d) (R : Generic.PullbackFormula V pr F σ) (ξ : Tests.Poly P) (z W h Φ : Deg H) (K : ℕ) (k a L ε : ℝ) : Prop :=
-  ∀ ⦃D : Generic.Scale ℕ (X.self.all.rich H)⦄ ⦃Ψ β N l o⦄, D.IsOn z W h Ψ β N → 0 < β → 0 < N → 0 ≤ Ψ.1 → Cvx (Ψ - Φ).1 → Dom (X.self.all.rich H) (k • h) o → Twists D z o R.1 ξ l →
-    ∀ x ∈ Set.Icc 0 a, ∀ {B : Prime.Ground} {f} {c : B.Cell tripleUltrafilter} [∀ m, Algebra ℚ (Op (c.Λ m).L)] (O : CellChoice (Y := X.self) f c), Nonempty (O.StrongRankData K D (18 * K ^ 2 + 1) (x * l) L ε Ψ)
-
 end
 
 variable (G : Given)
-
-set_option maxHeartbeats 3200000 in
-theorem eventually_eventuallyHasRankFunctions : ∀ᶠ C : Choices G in choices G, ∀ [C.HasGrids], ∀ᶠ K : ℕ in atTop, ∀ (Θ : Robustness.Polytopes.Thetas G.n) {s : ℚ} (b : ConcaveBand C s), ∀ x ∈ Choices.signs,
-    ∀ {i} (R : Generic.PullbackFormula (C.bandData.B s ∘ C.place 0)⁺ (fun p => C.pr (C.place i p)) (Fibres.weightOf C.N (x • G.φ) (Fibres.cutoffAt G.n C.bandData.ρ s)) (-s))
-    {Z : ℕ → C.T.P → ℝ}, (∀ n, Summit.Exact.IsBase C.o (C.pr · |>.det) 0 (Z n)) → ∀ {ξ : Tests.Poly C.Top} {A}, (∀ u ∈ ξ.vars, u ∈ Deg A) → ∀ r > (0 : ℝ), ∀ k ≥ (0 : ℝ),
-    ∃ a > 0, ∀ᶠ j in atTop, ∃ D : C.T.P → ℝ, Cvx D ∧ ∃ L : ℝ → ℝ → ℝ, ∀ᶠ H in polars C.Top, C.top.IsBig H.1 → (∃ δ > (0 : ℝ), δ • majorant ≤ H.1) →
-    ∀ ⦃z W : Deg H⦄, z.1 = C.fast ∘ C.place 0 → W.1 = (C.bandData.B s ∘ C.place 0)⁺ → ∀ N : ℚ, 0 < N → ∃ t, IsRooted (X := C.top) R (ξ.rename ((N : ℝ) • ·)) z W t ∧
-    ∀ ⦃h⦄, IsAmple (C.top.self.all.rich H) h → (∃ δ > (0 : ℝ), δ • H.1 ≤ h.1) → Cvx (h.1 - r • Θ.Q (fun p => (C.pr p).chain) j ∘ C.place i) → Cvx (h.1 - (2 : ℝ) • (N : ℝ) • A.1) →
-    ∀ ρ > (0 : ℝ), Cvx (h.1 - ρ • D ∘ C.place i) → ∀ L₀ > 0, IsRound C.top.self z W t h L₀ → ∀ ε > 0, ∀ n, ∃ Φ : Deg H,
-      ((∃ u, Sinks C u ∧ Φ.1 = u ∘ C.place 0) ∧ Cvx (Φ.1 - Z n ∘ C.place 0) ∧ 0 ≤ Φ.1 ∧ b.Opens C.top (C.place 0) z Φ) ∧
-      b.Suits C.top (C.place 0) z W Φ ∧ RaysHaveRanks C.top R (ξ.rename ((N : ℝ) • ·)) z W h Φ K k a (L ρ L₀) ε := by
-  filter_upwards [eventually_factor G, eventually_major G, eventually_low G] with C factor ⟨m, major⟩ low _
-  filter_upwards [exists_meter (P := C.Top) (X₀ := C.total) (m := G.n) (M := C.N) (Robustness.Good.dim C.top)] with K meter Θ s b x sign i R Z base ξ A vars r r0 k k0
-  have lift := Summit.Near.Top.lifting C i; have family := lift.family C.family
-  obtain ⟨⟨f⟩, ⟨power⟩, some, fading⟩ := And.intro lift.hom (And.intro C.two.line.line.hasPower (fading_top C i))
-  obtain ⟨T⟩ := factor major Θ s f x sign ⟨family.chains.2, family.chains.3⟩ fading some
-  have mem (n) := mem_basics (base n).basic (major.le_of (base n))
-  have up {u} (k : Cvx u) : Cvx (u ∘ C.place 0) := (Summit.Near.Top.lifting C 0).hom.some.isPull.convex k
-  have fast := sinks_place (major.sinks (mem_basics (u := C.fast) basic_z (leg_le major.unit))) i
-  have supportCondition : C.bandData.B s ∘ C.place i = C.bandData.B s ∘ C.place 0 := funext fun _ => C.bandData.base s (C.T.det_twin _ i 0)
-  have band := supportCondition ▸ T.base.2.1
-  obtain ⟨a, a0, meter⟩ := meter T R ⟨1, fun _ _ => by rw [← supportCondition, one_mul]; rfl⟩ vars r r0 k k0 <| Cone.hasWalls _ (V := C.bandData.B s ∘ C.place 0) band
-    (good := fun H D => (∃ δ > (0 : ℝ), δ • majorant ≤ H.1) →
-    ∀ ⦃z W : Deg H⦄, z.1 = C.fast ∘ C.place 0 → W.1 = (C.bandData.B s ∘ C.place 0)⁺ → ∀ n, ∃ Φ : Deg H, (∃ u, Sinks C u ∧ Φ.1 = u ∘ C.place 0) ∧ Cvx (Φ.1 - D.1 - Z n ∘ C.place 0) ∧ 0 ≤ Φ.1 ∧
-      b.Opens C.top (C.place 0) z Φ ∧ b.Suits C.top (C.place 0) z W Φ) <| by
-    rintro _ ⟨U, mU, (eq : U ∘ C.place i = _)⟩
-    obtain rfl := (sinks_place (major.sinks mU) i).symm.trans eq
-    filter_upwards [eventually_countable_forall.2 fun n => b.eventually_suits major (Summit.Near.Top.lifting C 0) (fading_top C 0).2 low (add_mem mU (mem n))
-      (band.imp fun _ k => ⟨k.1, (sinks_place (major.sinks k.1) i).symm.trans k.2⟩)] with H suits D c dom large z W ez eW n
-    exact (suits n large ez eW (c ⊔ 1)).imp fun _ => .imp_right (.imp_left fun k => ((k.add dom).add (((up (mem n).2.1).const_mul (sub_nonneg.2 (le_max_right c 1))).add
-      (up (mU.2.1.const_mul (sub_nonneg.2 (le_max_left c 1)))))).congr fun _ => by dsimp; ring)
-  refine ⟨a, a0, meter.mono fun j ⟨D, cD, L, meter⟩ => ⟨D, cD, L, ?_⟩⟩
-  have like (N : {N : ℚ // 0 < N}) : Stretches ξ A (ξ.rename ((N : ℝ) • ·)) ⟨(N : ℝ) • A.1, Divisors.smul_mem (Rat.cast_pos.2 N.2).le A.2⟩ := ⟨N, Rat.cast_pos.2 N.2, rfl, rfl⟩
-  filter_upwards [eventually_countable_forall.2 fun N => (meter (like N)).and ((T.eventually_finite R ((like N).vars vars)).and (eventually_root C.top R T.units (ξ := ξ.rename ((N : ℝ) • ·))))]
-    with H each big large z W ez eW N N0
-  obtain ⟨meter, all, root⟩ := each ⟨N, N0⟩
-  have ey := ez.trans fast.symm
-  obtain ⟨t, _, finite⟩ := all large ey eW C.top.self
-  refine ⟨t, ⟨⟨_, finite⟩, fun Y => (all large ey eW Y).imp fun _ => .imp fun _ k => ⟨k, root finite ((T.sees large ey).2 Y) (k.sums _)⟩⟩, fun h am eff poly extra ρ ρ0 long L₀ L0 round ε ε0 n => ?_⟩
-  obtain ⟨E, ⟨cE, covers⟩, meter⟩ := meter big large ey eW finite am eff poly extra ρ ρ0 long L₀ L0 round ε ε0
-  obtain ⟨Φ, sinks, above, Φ0, opens, suits⟩ := covers large ez eW n
-  exact ⟨Φ, ⟨sinks, (above.add cE).congr fun _ => by dsimp; ring, Φ0, opens⟩, suits, fun _ Ψ β N l o on β0 N0 Ψ0 more twist test x small _ _ _ _ O =>
-    meter on β0 N0 Ψ0 (((more.add above).add (up (mem n).2.1)).congr fun _ => by dsimp; ring) twist test x small O fun m => StrongRankDescent.exists_wheel_self power (O.𝕋 m)⟩
 
 end FormsAsCovers.Summit.Prime.Strong

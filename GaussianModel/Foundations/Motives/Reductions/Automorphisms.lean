@@ -45,9 +45,6 @@ theorem ht_emb (h : Bdl X) : ht (emb τ X) = ht X := by simpa [deg, vol_zero] us
 @[simp] theorem vol_emb (D) : ∀ X : L.Sub ι, vol D (emb τ X) = vol D X :=
   eq_of_eq_on_bundle₂ fun X h => by simpa [deg, ht_emb τ h] using deg_emb τ D h
 
-theorem slopesLe_emb {D a} {Y : L.Sub ι} (b : Bdl X) (h : SlopesLe D X Y a) : SlopesLe D (emb τ X) (emb τ Y) a := fun B k l l' => by
-  simpa [deg_emb, b, k] using h (emb τ⁻¹ B) (by simpa) (by simpa using (emb τ⁻¹).mono l) (by simpa using (emb τ⁻¹).mono l')
-
 end
 
 section
@@ -99,9 +96,6 @@ def copy (g : Equiv.Perm Site) : Aut L →* Aut L :=
 
 theorem graph_copy (g) : graph (copy g τ) = perm g (graph τ) := (Hom.map_graph _).symm
 theorem perm_smul (g) (X : L.Sub Unit) : perm g (τ • X) = copy g τ • perm g X := Hom.map_image _
-theorem perm_emb (g) (X : L.Sub ι) : perm g (emb τ X) = emb (copy g τ) (perm g X) := by
-  rw [emb_eq, emb_eq, Hom.map_image, onMap_diagMap]; rfl
-
 section
 variable (y z : L.SubspaceFlag)
 
@@ -114,7 +108,6 @@ theorem isEmb : (toMap τ).IsEmb := ⟨⟨rk_smul τ⟩, smul_inf τ⟩
 @[simp] theorem joint_smul : Flag.joint (τ • y) (τ • z) = Flag.joint y z := (isEmb τ).joint y z
 @[simp] theorem pair_smul : Flag.pair (τ • y) (τ • z) = Flag.pair y z := (isEmb τ).pair y z
 @[simp] theorem d2_smul : Flag.d2 (τ • y) (τ • z) = Flag.d2 y z := (isEmb τ).d2 y z
-theorem smul_shift (c) : τ • y.shift c = (τ • y).shift c := Flag.map_shift ..
 theorem smul_comp {φ} (h : Flag.Score φ) : τ • y.comp φ h = (τ • y).comp φ h := Flag.map_comp ..
 theorem smul_ind (X : L.Sub Unit) : τ • Flag.ind X = Flag.ind (τ • X) := Flag.map_ind ..
 @[simp] protected theorem smul_zero : τ • (0 : L.SubspaceFlag) = 0 := Flag.map_zero _
@@ -183,11 +176,6 @@ theorem onSheaf_eq_self (h : On S (graph τ)) (k : Lies Sᶜ F) : onSheaf τ F =
 @[simp] theorem onSheaf_ideal (V : L.Div) : onSheaf τ (ideal V) = ideal V := onSheaf_eq_self (on_univ _) (by simp)
 @[simp] theorem onSheaf_ideals (V : ι → L.Div) : onSheaf τ (ideals V) = ideals V := onSheaf_eq_self (on_univ _) (by simp)
 @[simp] theorem len_onSheaf : len (onSheaf τ F) (onSheaf τ G) = len F G := by simp only [len, ← Hom.map_sup, height_onSheaf]
-
-theorem onSheaf_ideal_smul (V : L.Div) : onSheaf τ (ideal V • F) = ideal V • onSheaf τ F := by
-  obtain ⟨p, rfl⟩ := exists_pres F
-  have e : onSheaf τ (ideal V • ideals p.V) = _ := onSheaf_eq_self (on_univ _) (Lies.smul (by simp) (by simp))
-  simp [Pres.val, smul_map, inf_comm (sheaf _), smul_inf_sheaf, e]
 
 theorem onSheaf_surjective : Function.Surjective fun F : L.Sheaf ι => onSheaf τ F := fun F => ⟨onSheaf τ⁻¹ F, by simp⟩
 

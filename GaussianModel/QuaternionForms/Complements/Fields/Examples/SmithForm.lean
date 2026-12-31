@@ -123,9 +123,4 @@ instance complexNorm : MatNorm ℂ where
       rw [← mul_one g.1, CStarRing.norm_coe_unitary_mul]; simpa using permMatrix_l2_opNorm_le (𝕜 := ℂ) (1 : Equiv.Perm n)
     let ⟨g, h, e⟩ := exists_singular a; ⟨Unitary.toUnits g, Unitary.toUnits h, _, ⟨l g, l g⁻¹⟩, ⟨l h, l h⁻¹⟩, e⟩
 
-theorem isSmith_singular (a : Matrix n n ℂ) : IsSmith a fun j => singular a j :=
-  have l (g : unitaryGroup n ℂ) : ‖g.1‖ ≤ Real.exp (-0) := by
-    rw [← mul_one g.1, CStarRing.norm_coe_unitary_mul]; simpa using permMatrix_l2_opNorm_le (𝕜 := ℂ) (1 : Equiv.Perm n)
-  let ⟨g, h, e⟩ := exists_singular a; ⟨Unitary.toUnits g, Unitary.toUnits h, ⟨l g, l g⁻¹⟩, ⟨l h, l h⁻¹⟩, e⟩
-
 end QuaternionForms.Text.Examples

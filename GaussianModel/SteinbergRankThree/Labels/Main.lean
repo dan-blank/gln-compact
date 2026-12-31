@@ -27,6 +27,4 @@ theorem Origin.hasLabels (O : Origin) : O.HasLabels := by
   rw [tendsto_nhds_unique tendsto_const_nhds (tests (f j) (fun _ => X j) p), ulim_const_eq_ultrapowerDiagonal, sub_le_iff_le_add'] at l
   exact l.trans (add_le_add (test_le_rk_map _ _ p) le_rfl)
 
-theorem exists_origin : ∃ O : Origin, O.HasLabels := ⟨_, (Classical.arbitrary Origin).hasLabels⟩
-
 end SteinbergRankThree

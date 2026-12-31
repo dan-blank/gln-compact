@@ -106,20 +106,12 @@ theorem ht_values (b : ∀ j k, (W i.1 j).Fin (E j k)) : (M.stages N s i).ht p (
 
 include h'
 
-theorem stage_excess_values_eq_sum : (M.stages N s i).exc (fun j => (M.spot i j).values (s i j) (E j)) (fun j => (M.spot i j).values (s i j) (E' j)) =
-    (W i.1).sum fun j => (∑ k ∈ s i j, exc (E j k) (E' j k)) / (s i j).card :=
-  (Stage.sum_congr (M.stages N s i) fun j => Spot.excess_values_eq_unit_mul_sum (h j) (h' j) (f.room j)).trans (f.sum_eq N _)
-
 variable (b : ∀ j k, (W i.1 j).Fin (E j k)) (b' : ∀ j k, (W i.1 j).Fin (E' j k)) (l : ∀ j k, E j k ≤ E' j k)
 include b b' l
 
 theorem h0_values : (M.stages N s i).h0 p (fun j => (M.spot i j).values (s i j) (E j)) (fun j => (M.spot i j).values (s i j) (E' j)) t =
     (W i.1).sum fun j => (∑ k ∈ s i j, (W i.1 j).h0 p.1 (E j k) (E' j k) t) / (s i j).card :=
   (Stage.sum_congr (M.stages N s i) fun j => piece_h0 N (f.room j) (h j) (b j) (h' j) (b' j) (l j) p t).trans (f.sum_eq N _)
-
-theorem h1_values : (M.stages N s i).h1 p (fun j => (M.spot i j).values (s i j) (E j)) (fun j => (M.spot i j).values (s i j) (E' j)) t =
-    (W i.1).sum fun j => (∑ k ∈ s i j, (W i.1 j).h1 p.1 (E j k) (E' j k) t) / (s i j).card :=
-  (Stage.sum_congr (M.stages N s i) fun j => piece_h1 N (f.room j) (h j) (b j) (h' j) (b' j) (l j) p t).trans (f.sum_eq N _)
 
 end
 
@@ -140,33 +132,15 @@ theorem size_eq : (M.stages N s i).size = (W i.1).size := by
   have := f.rk_Φ N (W.has_top (ι := Unit))
   rw [← funext (M.top_eq s N i)] at this
   simpa using ((M.stages N s i).rk_top.symm.trans this).trans (W i.1).rk_top
-theorem excess_Phi (h : W.Has X) (h' : W.Has Y) : (M.stages N s i).exc (M.Φ s X i) (M.Φ s Y i) = (W i.1).exc (X i.1) (Y i.1) :=
-  (f.stage_excess_values_eq_sum N (fun j _ => M.has_spot h i j) fun j _ => M.has_spot h' i j).trans (f.mean _)
-theorem dist_Φ (h : W.Has X) (h' : W.Has Y) : (M.stages N s i).dist (M.Φ s X i) (M.Φ s Y i) = (W i.1).dist (X i.1) (Y i.1) := by
-  rw [Stage.dist_eq, Stage.dist_eq, f.excess_Phi N h h', f.excess_Phi N h' h]
 theorem ht_Φ (h : W.Fin X) : (M.stages N s i).ht p (M.Φ s X i) = (W i.1).ht p.1 (X i.1) :=
   (f.ht_values N p (fun j _ => M.has_spot h.1 i j) fun j _ => h.piece _ j).trans (f.mean _)
 theorem h0_Φ (h : W.Fin X) (h' : W.Fin Y) (l : X ≤ Y) : (M.stages N s i).h0 p (M.Φ s X i) (M.Φ s Y i) t = (W i.1).h0 p.1 (X i.1) (Y i.1) t :=
   (f.h0_values N p t (fun j _ => M.has_spot h.1 i j) (fun j _ => M.has_spot h'.1 i j) (fun j _ => h.piece _ j) (fun j _ => h'.piece _ j) fun j _ => l _ j).trans (f.mean _)
-theorem h1_Φ (h : W.Fin X) (h' : W.Fin Y) (l : X ≤ Y) : (M.stages N s i).h1 p (M.Φ s X i) (M.Φ s Y i) t = (W i.1).h1 p.1 (X i.1) (Y i.1) t :=
-  (f.h1_values N p t (fun j _ => M.has_spot h.1 i j) (fun j _ => M.has_spot h'.1 i j) (fun j _ => h.piece _ j) (fun j _ => h'.piece _ j) fun j _ => l _ j).trans (f.mean _)
 theorem price_slopeTail_Phi (h : W.Fin X) : (M.stages N s i).price p (M.Φ s X i) t = (W i.1).price p.1 (X i.1) t :=
   (f.price_slopeTail_values_eq_average N p t (fun j _ => M.has_spot h.1 i j) fun j _ => h.piece _ j).trans (f.mean _)
-theorem defect_eq : (M.stages N s i).defect p = (W i.1).defect p.1 := by
-  have l : W.Fin fun n j => (W n j).lo := .of (fun n j => (W n j).fin_lo) W.on_lo
-  have u : W.Fin fun n j => (W n j).hi := .of (fun n j => (W n j).fin_hi) W.on_hi
-  rw [Stage.defect, Stage.defect, Stage.sum_add, Stage.sum_add]
-  have a := f.h0_Φ N p 0 l u fun n j => (W n j).lo_le_hi
-  have b := f.h1_Φ N p 0 l u fun n j => (W n j).lo_le_hi
-  exact congrArg₂ (· + ·) a b
-
 end Fine
 
 theorem HasDegree.best_Φ (d : M.HasDegree s A) (pos : 0 < A) (h : W.Fin X) {p : U × N} (b : W.Best 𝒰 X p.1) : (M.stages N s).Best (M.ultra 𝒰) (M.Φ s X) p :=
   fun ε e => (b ε e).imp fun t k => ((d.fine pos).and (M.tendsto_fst.eventually k)).mono fun _ f => (f.1.price_slopeTail_Phi N p t h).trans_le f.2
-
-theorem HasDegree.tendsto_size (d : M.HasDegree s A) (pos : 0 < A) (h : Tendsto (fun n => (W n).size) 𝒰 (𝓝 1)) :
-    Tendsto (fun i => (M.stages N s i).size) (M.ultra 𝒰 : Filter (M.Index I)) (𝓝 1) :=
-  (h.comp M.tendsto_fst).congr' ((d.fine pos).mono fun _ f => (f.size_eq N).symm)
 
 end GaussianFoundations.Points.Construction.Flat.Master

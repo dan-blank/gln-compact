@@ -16,7 +16,6 @@ theorem coe_sub (x y : Adele) : ((x - y : Adele) : Angle) = (x : Angle) - y := r
 theorem coe_neg (x : Adele) : ((-x : Adele) : Angle) = -(x : Angle) := rfl
 theorem coe_mul (a : FldInt) (x : Adele) : ((a * x : Adele) : Angle) = a • (x : Angle) := rfl
 theorem coe_natCast_mul (k : ℕ) (x : Adele) : ((k * x : Adele) : Angle) = k • (x : Angle) := by rw [← nsmul_eq_mul]; rfl
-theorem coe_intCast_mul (k : ℤ) (x : Adele) : ((k * x : Adele) : Angle) = k • (x : Angle) := by rw [← zsmul_eq_mul]; rfl
 theorem coe_eq_zero_iff : (x : Angle) = 0 ↔ ∃ a : FldInt, (a : Adele) = x := (Submodule.Quotient.mk_eq_zero _).trans Submodule.mem_one
 theorem coe_eq_coe_iff : (x : Angle) = y ↔ ∃ a : FldInt, x + a = y := by
   rw [eq_comm, ← sub_eq_zero, ← coe_sub, coe_eq_zero_iff]; simp only [eq_sub_iff_add_eq']
@@ -100,12 +99,6 @@ theorem volume_ball_le (z : Angle) (r) : volume (closedBall z r) ≤ volume (clo
   · simp [not_exists.1 h]
 instance : NullSingletonClass (volume : Measure Angle) := ⟨fun z => by simpa using (volume_ball_le z 0).1⟩
 
-theorem map_cell (k : ℕ) : (volume.restrict (Adele.cell k)).map (fun x : Adele => (x : Angle)) = (k ^ fldDeg : ℝ≥0∞) • volume := by
-  rw [Adele.restrict_cell, Measure.map_finset_sum (by fun_prop)]
-  simp [Measure.map_map measurable_coe (measurable_add_const _), comp_def, preserving_coe.map_eq, ← Nat.cast_smul_eq_nsmul ℝ≥0∞]
-theorem volume_closedBall : ∃ c > 0, ∀ (z : Angle), ∀ r ∈ Ico 0 (1 / 2), volume.real (closedBall z r) = c * r ^ fldDeg := by
-  obtain ⟨c, p, C, -, h⟩ := Adele.volume_closedBall
-  exact ⟨c, p, fun z r m => by rw [Measure.real, (volume_ball_le z r).2 m.2, ← Measure.real, h 0 r m.1, ite_eq_left (by linarith [m.2])]⟩
 theorem volume_closedBall_le : ∃ C > 0, ∀ (z : Angle), ∀ r ≥ 0, volume.real (closedBall z r) ≤ C * r ^ fldDeg := by
   obtain ⟨c, p, C, -, h⟩ := Adele.volume_closedBall
   refine ⟨max c C, by positivity, fun z r m => (ENNReal.toReal_mono measure_closedBall_lt_top.ne (volume_ball_le z r).1).trans ((h 0 r m).trans_le ?_)⟩
@@ -127,9 +120,6 @@ theorem preserving_lift : MeasurePreserving lift volume (volume.restrict (Adele.
 theorem lift_injective : Injective lift := LeftInverse.injective coe_lift
 theorem integral_cell (f : Angle → E) : ∫ x in Adele.cell 1, f x = ∫ z, f z := by
   simp [← preserving_lift.integral_comp (measurable_lift.measurableEmbedding lift_injective)]
-theorem lintegral_cell (f : Angle → ℝ≥0∞) : ∫⁻ x in Adele.cell 1, f x = ∫⁻ z, f z := by
-  simp [← preserving_lift.lintegral_comp_emb (measurable_lift.measurableEmbedding lift_injective)]
-
 irreducible_def levelBasis : Module.Basis (Fin fldDeg) ℤ datum.N := Module.finBasisOfFinrankEq _ _ <|
   (Ideal.finrank_eq_finrank intBasis _ datum.N_ne_bot).trans (RingOfIntegers.rank Fld)
 theorem toArch_level (a : datum.N) : toArch a.1 = ∑ i, (levelBasis.repr a i : ℝ) • toArch (levelBasis i).1 := by
@@ -246,7 +236,6 @@ theorem char_surjective : Surjective char := QuotientAddGroup.mk_surjective.fora
   have n v : toArch conductor v ≠ 0 := by simp [toArch_apply, conductor_ne_zero]
   simp only [char_ofArch, ArchOf.smul_apply, Complex.real_smul, mul_div_cancel_right₀ _ (n _), Complex.ofReal_re]
   rw [← Finset.sum_mul, ← Nat.cast_sum, InfinitePlace.sum_mult_eq, mul_div_cancel₀ _ (mod_cast fldDeg_pos.ne')]⟩
-theorem preserving_char : MeasurePreserving char := char.measurePreserving continuous_char char_surjective (by simp)
 theorem mode_eq_zero {m : FldInt} (h : ∀ z, char (m • z) = 0) : m = 0 := by_contra fun n => by
   obtain ⟨z, e⟩ := char_surjective.comp (smul_surjective n) (1 / 2 : ℝ)
   have := congrArg norm (e.symm.trans (h z))

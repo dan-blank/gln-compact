@@ -101,15 +101,6 @@ theorem statePower_smul (h : IsWeight ρ) (s0 : 0 < s) (d) : P.statePower (s •
     rw [P.statePower_succ, ih, img, Flag.map_smul]
     exact Existence.Flags.smul_times_smul (P.isWeight_statePower h d) (h.map _) (pow_pos s0 d) s0
 
-theorem statePower_ind (Y : M.Sub Unit) (d) : P.statePower (ind Y) d = ind (P.power Y d) := by
-  induction d with
-  | zero => ext1 t; simp only [P.statePower_zero, P.power_zero, ind_apply, const_apply]; grind
-  | succ d ih =>
-    rw [P.statePower_succ, ih, img, map_ind, P.power_succ]; ext1 t
-    obtain l | l := le_or_gt t 0
-    · rw [((IsWeight.ind _).times (.ind _)).eq_top l, (IsWeight.ind _).eq_top l]
-    rw [times_ind_apply (.ind _) _ l]; simp only [ind_apply, l.not_ge, ite_false]; split <;> simp
-
 theorem exists_event [Finite α] (z : ∀ a, On (P.sites (Ici d))ᶜ (Z a)) (θ : α → ℝ) (s0 : 0 < s) (e0 : 0 < ε) (h0 : 0 < η) :
     ∃ (N : ℕ) (W : L.Sub Unit), On (P.sites (Ici N))ᶜ W ∧
       ∀ {M : Lin} [Tensor M] [Complete M] (φ : Point L M) {ρ : RankOneConstantFlag M}, IsWeight ρ → (∀ t, On (P.sites {0}) (ρ t)) → ρ.mean = s →

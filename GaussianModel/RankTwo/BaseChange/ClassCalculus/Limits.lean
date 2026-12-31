@@ -88,35 +88,6 @@ private theorem poles_below {X : (Fun k).Sub ι} {Y : ∀ j, (Fun (K j)).Sub ι}
 
 end Below
 
-private theorem point_pack {Φ : k.Sub (ι ⊕ Unit)} {Y} (x : Point k k') (p : IsPacking Φ) (q : IsPacking (x Φ)) (i : Indep Y Φ) : pack (x Φ) (x Y) = x (pack Φ Y) := by
-  have r : rk (pack (x Φ) (x Y)) = rk (pack Φ Y) := by rw [p.rk_pack i, q.rk_pack (X := x Y) ((x.toPPoint ⊤).indep trivial trivial i), x.rk_eq]
-  have s {k : Lin} [Tensor k] {Φ : k.Sub (ι ⊕ Unit)} (p : IsPacking Φ) (Y : k.Sub ι) : rk (Φ ⊓ Y.comap .fst) = rk (pack Φ Y) := by
-    rw [← rk_exact .snd, inf_right_comm, p.injective]; simp [pack]
-  have e : x (Φ ⊓ Y.comap .fst) = x Φ ⊓ (x Y).comap .fst :=
-    eq_of_le_of_rk_le ((x.toLax.inf_le ..).trans (inf_le_inf_left _ (x.toLax.comap_le ..))) (by rw [x.rk_eq, s p, s q, r])
-  exact eq_of_le_of_rk_le (by rw [pack, ← e]; exact x.toLax.map_le ..) (by rw [x.rk_eq, r])
-
-theorem IsChange.poles_point {T : Surf k} {T' : Surf k'} {f f'} {x : Point k k'} {Y : (Fun k).Sub ι} (h : S.IsChange T f) (h' : S.IsChange T' f')
-    (e : x.comp f.toPoint = f'.toPoint) (y : T.V.Subsheaf Y) : T'.V.Subsheaf (Fun.point x Y) ∧ (T'.poles (Fun.point x Y)).1 ≤ (T.poles Y).1 ∧
-      ∀ α, Nef α → dot (h'.cl α) (T'.poles (Fun.point x Y)) ≤ dot (h.cl α) (T.poles Y) := by
-  cases isEmpty_or_nonempty ι
-  · simp [eq_bot Y]
-  have point : T.IsPoint T' x := ⟨E, _, _, S, f, f', h, h', e⟩
-  have same {ι : Type} [Finite ι] (Y : (Fun E).Sub ι) : Fun.point x (Fun.map f Y) = Fun.map f' Y := Fun.point_map e Y
-  obtain ⟨Φ, p, c⟩ := S.V.packings ι
-  obtain ⟨g, i⟩ := exists_indep Y (Fun.map f Φ)
-  rw [← SitedFieldEmbedding.map_perm] at i
-  replace p := p.perm g
-  replace c := S.V.const.perm_mem g c
-  generalize perm g Φ = Φ at p c i
-  have q := point_pack (Fun.point x) (p.hom (Fun.map f).toHom) (same Φ ▸ p.hom _) i
-  rw [same] at q
-  have ⟨a, b, d⟩ := poles_below (Y := fun _ => Y) h' (fun _ => h) _ point.below (fun P z => ?_) p c (point.field y.1)
-    (same Φ ▸ ((Fun.point x).toPPoint ⊤).indep trivial trivial i) (fun _ => i) (by simp) (fun _ z => ⟨_, z, by simp [Sys.map_sys, excess_eq_rank_sub_rank_inf₂, q]⟩) (eventually_pure.2 ⟨y, le_rfl⟩)
-  · exact ⟨a, b, fun α n => d α _ n (eventually_pure.2 le_rfl)⟩
-  have s : Fun.sys x (Fun.sys f.toPoint P) = Fun.sys f'.toPoint P := (Sys.map_sys _ trivial trivial).trans (by simp [Sys.map, same])
-  exact ⟨_, h.fixed z, by rw [s]; simp [Sys.map]⟩
-
 variable {J : Type*} {l : Filter J} [l.NeBot] {X : J → (Fun E).Sub ι}
 
 theorem subsheaf_of_tendsto {a : Fin 2 → ℝ} (t : Tendsto X l (𝓝 Y)) (x : ∀ᶠ j in l, S.V.Subsheaf (X j) ∧ (S.poles (X j)).1 ≤ a) : S.V.Subsheaf Y ∧ (S.poles Y).1 ≤ a := by
@@ -153,10 +124,6 @@ theorem dot_poles_le_of_subsheaf (n : Nef α) (t : Tendsto X l (𝓝 Y)) (y : S.
   obtain ⟨j, a, b⟩ := ((t.eventually (eventually_poles_le y e)).and h).exists
   grw [(a b.1).dot n, dot_add_right, dot_smul_right, b.2]
 
-theorem dot_poles_le_of_tendsto {a : Fin 2 → ℝ} (n : Nef α) (t : Tendsto X l (𝓝 Y)) (x : ∀ᶠ j in l, S.V.Subsheaf (X j) ∧ (S.poles (X j)).1 ≤ a)
-    (h : ∀ᶠ j in l, dot α (S.poles (X j)) ≤ v) : dot α (S.poles Y) ≤ v :=
-  dot_poles_le_of_subsheaf n t (subsheaf_of_tendsto t x).1 ((x.mono fun _ => And.left).and h)
-
 theorem isClosed_dot_poles (n : Nef α) (p : 0 < dot α α) (v : ℝ) : IsClosed {Y : (Fun E).Sub ι | S.V.Subsheaf Y ∧ dot α (S.poles Y) ≤ v} := by
   refine IsSeqClosed.isClosed fun X Y h t => ?_
   have y := (subsheaf_of_tendsto (S := S) (a := fun _ => 2 * (α.1 0 + α.1 1) * v / dot α α) t (.of_forall fun j => ⟨(h j).1, fun i => ?_⟩)).1
@@ -188,8 +155,5 @@ private theorem terms_below (τ : Terms S f T U) (x : U.V.field X) (e : τ.toPar
 
 theorem Terms.subsheaf (τ : Terms S f T U) (x : U.V.field X) (e : τ.toPartialFieldEmb X = ulim 𝒰 Y) (y : ∀ᶠ i in 𝒰, (T i).V.Subsheaf (Y i) ∧ ((T i).poles (Y i)).1 ≤ a) :
     U.V.Subsheaf X ∧ (U.poles X).1 ≤ a := (terms_below τ x e y).imp_right And.left
-
-theorem Terms.dot_poles_le (τ : Terms S f T U) (n : Nef α) (x : U.V.field X) (e : τ.toPartialFieldEmb X = ulim 𝒰 Y) (y : ∀ᶠ i in 𝒰, (T i).V.Subsheaf (Y i) ∧ ((T i).poles (Y i)).1 ≤ a)
-    (h : ∀ᶠ i in 𝒰, dot ((τ.term i).cl α) ((T i).poles (Y i)) ≤ v) : dot (τ.limit.cl α) (U.poles X) ≤ v := (terms_below τ x e y).2.2 α v n h
 
 end RankTwoForms.Surf

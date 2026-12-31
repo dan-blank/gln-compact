@@ -112,12 +112,6 @@ theorem congr (m : ∀ i, Measurable (ψ' i))
     (e : ∀ B, ∀ᶠ i in atTop, ∀ᵐ ω ∂weights D, |Real.log ω.1 - ξ i| ≤ B → ψ' i (T.θ ω) = ψ i (T.θ ω)) : T.HasMean ξ ψ' φ :=
   h.of_near m fun B ε p => (e B).mono fun i e => e.mono fun ω e l => by simp [e l, p.le]
 
-theorem integrable_window (a l : ℝ) : ∀ᶠ i in atTop, Integrable (fun ω => ψ i (T.θ ω)) (window D l (ξ i + a)) := by
-  obtain ⟨C, u⟩ := h.3 (|a| + |l|)
-  refine u.mono fun i u => .of_bound ((h.2 i).comp T.measurable_θ).aestronglyMeasurable C ?_
-  rw [window_eq]
-  exact (ae_restrict_iff' (measurable_log measurableSet_Ico)).2 (u.mono fun ω u m => u (by have := m.1; have := m.2; grind))
-
 theorem tendsto_window (a l : ℝ) :
     Tendsto (fun i => ∫ ω, ψ i (T.θ ω) ∂window D l (ξ i + a)) atTop (𝓝 (∫ ζ in Z.pos ⁻¹' Ico a (a + l), φ ζ)) := by
   convert h.tendsto_of_ae (within_abs_add_slab a (a + l)) (ae_continuousAt_slab _ _) using 2 with i
@@ -157,19 +151,6 @@ theorem le (l : ∀ B, ∀ᶠ i in atTop, ∀ᵐ ω ∂weights D, |Real.log ω.1
 
 theorem unique (e : ψ = ψ' := by rfl) : φ =ᵐ[volume] φ' := (h.le h' (by simp [e])).antisymm (h'.le h (by simp [e]))
 
-omit h' in
-theorem sq_le (h' : T.HasMean ξ (fun i θ => ψ i θ ^ 2) φ') : ∀ᵐ ζ, φ ζ ^ 2 ≤ φ' ζ := by
-  have (q : ℚ) := (h.const_mul (2 * q)).le (h'.add (T.hasMean_const h.1 (q ^ 2))) fun _ => .of_forall fun i => .of_forall fun ω _ => by
-    linarith [sq_nonneg (ψ i (T.θ ω) - q)]
-  filter_upwards [ae_all_iff.2 this] with ζ k
-  linarith [Rat.denseRange_cast.induction_on (p := fun q : ℝ => 2 * q * φ ζ ≤ φ' ζ + q ^ 2) (φ ζ) (isClosed_le (by fun_prop) (by fun_prop)) k]
-
 end HasMean
-
-theorem hasMean_sum {J : Type*} (s : Finset J) {ψ : J → ℕ → Z → ℝ} {φ : J → Z → ℝ} (r : Tendsto ξ atTop atTop) (h : ∀ j ∈ s, T.HasMean ξ (ψ j) (φ j)) :
-    T.HasMean ξ (fun i θ => ∑ j ∈ s, ψ j i θ) fun ζ => ∑ j ∈ s, φ j ζ := by
-  induction s using Finset.cons_induction with
-  | empty => exact T.hasMean_const r 0
-  | cons j s n ih => simpa only [Finset.sum_cons] using (h j (by simp)).add (ih fun j m => h j (by simp [m]))
 
 end GaussianFoundations.SlidingFunctions.Tower

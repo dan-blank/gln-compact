@@ -65,11 +65,6 @@ theorem events_in {P : Class L} : u.events.In P ↔ ∀ B, P (u B).graph := by
 theorem events_on [MeasurableSpace.CountablyGenerated T] {S : Set Site} : u.events.In (On S) ↔ Lies S u := by
   simp only [events_in, lies_iff, Op.lies_iff]
 
-theorem events_in_range {u : Label (Op L') T} (σ : SitedFieldEmbedding L L') : u.events.In σ.range.toClass ↔ ∃ v : Label (Op L) T, v.image (.ofFEmb σ) = u := by
-  refine ⟨fun h => ?_, by rintro ⟨v, rfl⟩ B; simp⟩
-  obtain ⟨v, e⟩ := events_surjective.exists.1 (Galois.Label.exists_image σ.toEmb fun B => σ.range_apply.1 (h B))
-  exact ⟨v, events_inj.1 (by simpa)⟩
-
 theorem cuts_events {ι : Type} [Finite ι] {X : L.Sub ι} (b : MeasurableSet B) : u.events.Cuts B X ↔ ∀ v ∈ X, (fun i => u B (v i)) ∈ X := by
   simp only [Galois.Label.Cuts, events_compl b]; simp only [events_apply, Lin.Sub.mem_pow, mem_ker, mem_range_idem (u.idem B)]
   exact ⟨fun h v m => h _ (fun _ => idem_apply (u.idem B)) (v - fun i => u B (v i)) (by simp [idem_apply (u.idem B)]) (by simpa),

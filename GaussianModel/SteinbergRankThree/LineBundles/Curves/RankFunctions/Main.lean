@@ -37,8 +37,4 @@ theorem Factor.pairs (F : Factor M C) (ρ : State M R e) (p : P.Good) {U j} (m :
   · exact funext fun a => (Realise.hilbert_eq _ p a).symm
   · unfold next; exact congrArg (Rank.rk _) ((Realise.push ρ.model.Φ).map_id P)
 
-theorem State.exists_good (ρ : State M R e) (p : P.Good) :
-    ∃ (R' : Type (u + 1)) (_ : Ring R') (_ : Length R') (P' : NefGradedModule M R'), P'.Good ∧ ∀ a, P'.hilbert a = ρ.size (P.shift a) :=
-  ⟨_, _, _, _, Realise.good ρ.model p, Realise.hilbert_eq _ p⟩
-
 end SteinbergRankThree.Bundles.Curves

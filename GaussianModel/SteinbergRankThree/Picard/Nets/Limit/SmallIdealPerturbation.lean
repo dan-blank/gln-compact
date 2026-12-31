@@ -93,9 +93,6 @@ def thick (I : (ι → G) → (ι → Hs) → ℝ≥0) (t : ℝ) : K.Sub Unit :=
 theorem thick_pow (I t) (n : ℕ) : thick T (I ^ n) t = thick T I (n * t) := by
   apply le_antisymm <;> exact Ideals.ideal_mono ((eventually_exponent_nat_mul n t).mono fun _ e _ _ => by simp [e, pow_mul])
 
-theorem thick_anti (h : ∀ g z, I g z ≤ 1) (l : t ≤ u) : thick T I u ≤ thick T I t :=
-  Ideals.ideal_mono ((scaledExponent_mono l).mono fun _ l _ _ => pow_le_pow_right_of_le_one' (h ..) l)
-
 theorem T_eq_ideal {W : ι → ℝ} (p : 0 ≤ W) (q : 0 ≤ u) (e : ∀ a, (T a).w = W a + degree μ a * u) :
     T.label.T T.cocycle (spare W * μ.1.weight u) = T.ideal fun i g z => reduced μ g z ^ expo u i := by
   suffices k : ∀ᶠ i : σ in σ.𝒰, ∀ g z, spare W i g z * μ.1.weight u i g z = T.metric i g z * reduced μ g z ^ expo u i from

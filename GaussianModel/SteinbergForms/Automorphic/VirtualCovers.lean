@@ -120,28 +120,5 @@ theorem mem_span : sums α ∈ Submodule.span ℂ (covers F Θ) := by
   exact Submonoid.closure_induction (fun _ => id) ⟨_, a.one, .of_forall fun _ => by ext; simp [sums, powerSum]⟩
     (fun _ _ _ _ ⟨_, r, e⟩ ⟨_, s, k⟩ => ⟨_, r.tensor s, (e.mul k).trans (.of_eq sums_tensor.symm)⟩) m
 
-theorem isVirtual : SteinbergForms.Statement.IsVirtual Θ α := by
-  obtain ⟨n, c, g, sum⟩ := Submodule.mem_span_set'.1 a.mem_span
-  choose β r e using fun i => (g i).2
-  refine ⟨n, fun i => (c i).re, β, r, ?_⟩
-  filter_upwards [eventually_all.2 e, a.unitary.choose_spec, eventually_all.2 fun i => (isUnitary_of_represents (r i)).choose_spec] with v e u w z
-  obtain rfl | ne := eq_or_ne z 0
-  · simp [Multiset.count_eq_zero.2 (mt (u.2 0) (by simp)), fun i => Multiset.count_eq_zero.2 (mt ((w i).2 0) (by simp))]
-  have poly (P : Polynomial ℂ) : ((α v).map fun z => z * P.eval z).sum = ∑ i, c i * ((β i v).map fun z => z * P.eval z).sum := by
-    induction P using Polynomial.induction_on' with
-    | add P Q h k => simp [mul_add, h, k, sum_add_distrib]
-    | monomial k x =>
-      have := congr(x * $sum v k.succPNat).symm
-      simpa [e, sums, powerSum, mul_sum, mul_left_comm _ x, Multiset.sum_map_mul_left, pow_succ'] using this
-  let T := (α v).toFinset ∪ univ.biUnion fun i => (β i v).toFinset
-  obtain ⟨P, n, zero⟩ : ∃ P : Polynomial ℂ, P.eval z ≠ 0 ∧ ∀ y ∈ T, y ≠ z → P.eval y = 0 :=
-    ⟨∏ y ∈ T.erase z, (.X - .C y), by simp +contextual [Polynomial.eval_prod, prod_eq_zero_iff, sub_eq_zero]⟩
-  have count (s : Multiset ℂ) (m : ∀ y ∈ s, y ∈ T) : (s.map fun z => z * P.eval z).sum = s.count z * (z * P.eval z) :=
-    (Multiset.sum_map_eq_nsmul_single z fun y n k => by simp [zero y (m y k) n]).trans (nsmul_eq_mul ..)
-  have : (α v).count z = ∑ i, c i * (β i v).count z := mul_right_cancel₀ (mul_ne_zero ne n) <| by
-    rw [← count _ (by simp +contextual [T]), poly, sum_mul]
-    exact sum_congr rfl fun i _ => by rw [mul_assoc, count _ fun y m => by simpa [T] using .inr ⟨i, m⟩]
-  simpa using congr(($this).re)
-
 end Virtual
 end SteinbergForms.Analysis

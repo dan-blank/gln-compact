@@ -33,8 +33,6 @@ instance : NormedAddCommGroup (Λ X γ) := inferInstanceAs (NormedAddCommGroup (
 instance : NormedSpace ℝ (Λ X γ) := inferInstanceAs (NormedSpace ℝ (Fin _ → ℝ))
 instance : FiniteDimensional ℝ (Λ X γ) := inferInstanceAs (FiniteDimensional ℝ (Fin _ → ℝ))
 
-theorem Λ.finrank_eq : Module.finrank ℝ (Λ X γ) = Module.finrank ℝ (ClassSpace X R) := Module.finrank_fin_fun ℝ
-
 def Λ.cast (γ' : Germs F' R) : Λ X γ ≃L[ℝ] Λ X γ' := .refl ℝ (Λ X γ)
 
 def Germs.BoundedCl (x : ℕ → ClassSpace X R) : Prop := ∃ C, ∀ᶠ i in γ.filter, e.norm R (S.units (γ.n i)) (x i) ≤ C * S.volAt (γ.n i)

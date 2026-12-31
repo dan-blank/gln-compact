@@ -77,31 +77,4 @@ theorem emb_mem_base {B : Base} (x : B.Point L n) (h : legFunctions _ n X) : B.b
   rw [e] at d'
   linarith [dist_triangle_right ((adelic _ n).σ (c (B.ξ i) * (A i)⁻¹) X) ((adelic _ n).σ (c (B.ξ i) * (A j)⁻¹) X) X']
 
-theorem rawHull_base_le {B : Base} (x : B.Point L n) (l : 0 ≤ Λ) (N A : (Sht (matrices L) n).Sub ι) :
-    rawHull (B.base L) Λ (x.emb N) (x.emb A) ≤ rawHull (legFunctions _ n) Λ N A := le_rawHull fun _ m => (rawHull_le l (emb_mem_base x m)).trans (by simp)
-
-omit [NeZero n] in
-theorem le_rawHull_of_orbit {Ω : Lin} [Tensor Ω] {k : SubField Ω} (y : SitedFieldEmbedding (Sht (matrices L) n) Ω)
-    (h : ∀ C, k C → ∀ γ, exc C (y (Sht.act _ (resGL n (global γ)) A)) ≤ exc C (y A)) (p : 0 < Λ) (J : ℕ) :
-    J * (rawHull (legFunctions _ n) Λ ⊤ A / (J + Λ)) ≤ rawHull k J ⊤ (y A) := le_rawHull fun C m => by
-  have z : 0 < J + Λ := by positivity
-  obtain ⟨γ, le⟩ := ((adelic (matrices L) n).comap global).exists_points (N := ⊤) (A := A) (Class.top _) p.le
-    (div_nonneg (le_rawHull fun _ _ => add_nonneg (exc_nonneg ..) (mul_nonneg p.le (exc_nonneg ..))) z.le) J (mul_div_cancel₀ _ z.ne').le
-  have (s : Finset (Fin J)) : exc C (y (s.inf fun j => Sht.act _ (resGL n (global (γ j))) A)) ≤ s.card * exc C (y A) := by
-    induction s using Finset.cons_induction with
-    | empty => simp [exc]
-    | cons j s _ ih => grw [Finset.inf_cons, y.map_inf, excess_inf_le₂, ih, h C m, Finset.card_cons]; push_cast; linarith
-  rw [← y.excess_hom_eq, y.map_top] at le
-  exact le.trans ((excess_triangle₄ _ C _).trans (add_le_add le_rfl ((this .univ).trans (by simp))))
-
-omit [NeZero n] in
-theorem exists_directions (x : GenericPoint (matrices L) n) (std : ∀ i g, (x.pt i).g * g = g * (x.pt i).g) (v : Sht.HasValues A Y) (l : 0 ≤ Λ) {b : ℝ} (b0 : 0 ≤ b) (J : ℕ)
-    (h : (J + Λ) * b ≤ rawHull (legFunctions _ n) Λ ⊤ A) : ∃ α : Fin J → ℕ → _, (∀ j, Tendsto (fun i => ⟨(x.pt i).g, α j i⟩) x.𝒰 (generic (matrices L) n)) ∧
-      J * b ≤ exc ⊤ (Finset.univ.inf fun j => ulim x.𝒰 fun i => Y ⟨(x.pt i).g, α j i⟩) := by
-  obtain ⟨γ, le⟩ := ((adelic (matrices L) n).comap global).exists_points (Class.top _) l b0 J h
-  choose f t e using fun j => exists_turn L n (γ j)
-  refine ⟨fun j i => f j (x.pt i).α, fun j => tendsto_iff_eventually.2 fun _ k => (x.tendsto.eventually (t j k)).mono fun i k => k (std i), le.trans_eq ?_⟩
-  rw [← x.emb.excess_hom_eq, Finset.apply_inf_eq_inf_comp (x.emb ·) (by simp) (by simp), x.emb.map_top]
-  exact congrArg _ (Finset.inf_congr rfl fun j _ => e j x std v)
-
 end FormsAsCovers.Blur.Dense

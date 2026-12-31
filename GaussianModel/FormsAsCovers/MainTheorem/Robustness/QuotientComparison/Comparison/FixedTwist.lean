@@ -34,12 +34,6 @@ theorem quot_sum {M : Y.Mod H} (S : Products.GradedSubmodules M) (e : b + a = c)
 theorem close_of_eq {M M' : Y.Mod H} {_ : HasLengths M} [HasLengths M'] {n Q x y} (k : IsClose a n x M Q) (e : M = M') (l : x ≤ y) : IsClose a n y M' Q := by
   subst e; exact let ⟨_, u, v, k⟩ := k; ⟨_, u, v, fun i m => ⟨(k i m).1.trans l, (k i m).2.1.trans l, (k i m).2.2.trans l⟩⟩
 
-theorem koszulLength_quotient_twist_le {M : Y.Mod H} (S : Products.GradedSubmodules M) (𝔸 : Axes (Y.all.deg H) d) {h x y : Deg H} {η} (k : 𝔸.h = h)
-    (l : Products.Rough.submoduleKoszulLength 𝔸.cen 𝔸.h (⊤ : Products.GradedSubmodules (Products.GradedSubmodules.quot (twist S y))) b ≤ η) (e : a + c + x = b + y) :
-    Products.Rough.submoduleKoszulLength 𝔸.cen h (⊤ : Products.GradedSubmodules ((Products.GradedSubmodules.quot (twist S x)).twist c)) a ≤ η := by
-  subst k
-  exact (Products.Rough.submoduleKoszulLength_twist (Z := ⊤)).trans_le ((Compare.defect_quot_twist_eq S 𝔸 ..).trans_le (e ▸ (Compare.defect_quot_twist_eq S 𝔸 ..).ge.trans l))
-
 end
 
 omit [NeZero d] in

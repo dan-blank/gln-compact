@@ -87,8 +87,6 @@ theorem exists_value (m : g ∈ span Fᵐᵒᵖ (range S.x)) : ∃ r, (g, r) ∈
 theorem slight_of (w : P.R) (l : ‖w‖ ≤ ε) (h : ∀ g ∈ N, ∃ r, (g, r) ∈ S.values P ∧ w ∣ r) : S.Slight P ε N :=
   fun _ s => ⟨w, l, fun g m => let ⟨_, v, r, e⟩ := h g (s m); ⟨r, e ▸ v⟩⟩
 
-theorem slight_one : S.Slight P 1 (span Fᵐᵒᵖ (range S.x)) := slight_of 1 norm_one.le fun _ m => (exists_value m).imp fun _ => (⟨·, one_dvd _⟩)
-
 theorem slight_left (w : F) (h : N ⊆ span Fᵐᵒᵖ (range S.x)) : S.Slight P ‖w‖ ((S.x w * ·) '' N) := slight_of (P.e w) (by simp) <| forall_mem_image.2 fun _ m =>
   let ⟨r, v⟩ := exists_value (P := P) (h m); ⟨P.e w * r, by simpa using mul_values w 1 v, by simp⟩
 

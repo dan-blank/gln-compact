@@ -147,8 +147,6 @@ theorem exists_act [Nominal δ] {B : Type} [NRing B] [UniformSpace B] [IsUniform
   refine p.wlog (P := fun q => ρ ((entire L).ofConst q) = c q) w (fun g e => by simp [Act.smul_eq_iff.1 e]) fun q p o => ?_
   exact m _ (by simp) (by apart) (by apart) (const q o)
 
-theorem copy_toField (g : 𝔖) (φ : Poly (Const L)) : g • toField φ = toField (g • φ) := by ext; simp
-
 theorem vanishes_copy {T : Kernels α} {m} {a : Fin m → L} {φ : Fin m → Poly (Const L)} {ψ} (h : T.Vanishes (toField ψ - ∑ i, a i • toField (φ i)))
     {g : 𝔖} (e : g • T.frame = T.frame) : T.Vanishes (toField (g • ψ) - ∑ i, (g • a i) • toField (g • φ i)) :=
   (congrArg T.Vanishes (by ext; simp [Finset.smul_sum, smul_sub])).mp (h.copy e)

@@ -77,11 +77,6 @@ theorem contract_eq_zero {J : Ideal A} {χ : O →ₗ[k] k} (h : ∀ a ∈ J, �
   | pure o v => simp [smul_tmul', h a ha]
   | add _ _ a b => simp [a, b]
 
-theorem contract_mul {Λ : Type} [Ring Λ] [Algebra k Λ] (z : O ⊗[A] (A ⊗[k] Λ)) (a : Λ) : contract χ (z * 1 ⊗ₜ (1 ⊗ₜ a)) = contract χ z * a := by
-  induction z using pure_induction with
-  | pure o v => simp
-  | add _ _ a b => simp [add_mul, a, b]
-
 end
 
 variable {X : Variety k} {Γ : Type} [Group Γ] {C : X.Covering Γ}

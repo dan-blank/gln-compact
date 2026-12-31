@@ -145,9 +145,6 @@ theorem IsSat.exists_iso {g : E ⟶ H} (h : IsSat Z f) (h' : IsSat Z g) : ∃ e 
   have := isIso_of_isoOn (f := v) (.of_comp_right (by simpa using h'.near.isoOn) h.near.isoOn.surj) h.saturated h'.saturated
   exact ⟨asIso v, rfl⟩
 
-theorem isIso_toSatOn (s : X.SaturatedOn Z E.el) : IsIso (E.toSatOn Z) :=
-  have := (IsSat.id s).hasSat; isIso_of_isoOn (E.isoNear_toSatOn Z).isoOn s (E.saturated Z)
-
 theorem IsSat.map (h : IsSat Z f) : IsSat Z ((mapCoefficientsFunctor _ T).map f) := ⟨saturated_mod h.saturated T _, h.near.map T⟩
 
 instance [HasSat Z E] : HasSat Z (E.map T) := ((E.isSat Z).map T).hasSat

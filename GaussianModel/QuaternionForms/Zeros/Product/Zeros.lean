@@ -9,37 +9,6 @@ open scoped ENNReal NNReal
 variable {B B' B₁ R R' R₁ ι ι' κ : Type} [NRing B] [NRing B'] [NRing B₁] [NRing R] [NRing R'] [NRing R₁] [Fintype ι] [Fintype ι'] [Fintype κ]
   {Z : Variety B R ι} {Y : Variety B₁ R₁ κ} {P : Variety B' R' ι'}
 
-theorem Products.comap_alg (π : Z.Hom P) (x : Pt R') : (x.comap π.ring).comap Z.alg = (x.comap P.alg).comap π.base := by
-  ext; simp [π.ring_alg]
-
-theorem Variety.lowerSemicontinuousOn_zeros {K : Set (Pt B)} (c : IsClosed K) {n : ι → ℝ≥0} {ψ : ι → Pt R → ℝ≥0∞} {u : Pt R → ℝ≥0∞}
-    (h : ∀ i, IsProper (Z.spaces K) (Z.depth i) (n i) (ψ i)) (p : IsPot (Z.spaces K) u) :
-    LowerSemicontinuousOn (fun y => ∫⁻ x, u x ∂Z.zeros y ψ) {y ∈ K | y.IsAnchored} := by
-  have := Z.hasConst_base
-  obtain ⟨R', _, P, π, b, l⟩ := Z.exists_baseChange (ScalarPolynomialRing.C : B →ᵣ ScalarPolynomialRing ℝ≥0 B) (.refl ι)
-  let L := Pt.comap π.base ⁻¹' K ∩ ⋂ s : ℝ≥0, {y : Pt (ScalarPolynomialRing ℝ≥0 B) | Within s s (y (ScalarPolynomialRing.X s))}
-  have cl : IsClosed L := (c.preimage (by fun_prop)).inter (isClosed_iInter fun _ => Pt.isClosed_within ..)
-  have an : Pt.Anchored L := fun s s' p q => ⟨ScalarPolynomialRing.X ⟨s, p⟩, fun x m => Within.mono (mem_iInter.1 m.2 ⟨s, p⟩) le_rfl q.le⟩
-  have d i x : P.depth i x = Z.depth i (x.comap π.ring) := by simpa [l] using π.depth_eq i x
-  have maps : MapsTo (Pt.comap π.ring) (P.spaces L) (Z.spaces K) := fun x m => ⟨comap_alg π x ▸ m.1.1, fun i => d i x ▸ m.2 i⟩
-  have lsc := (P.isPot_zeros an cl (fun i => (h i).comap π.ring maps (d i)) (p.comap π.ring maps)).lowerSemicontinuousOn
-  have e y (m : y ∈ L) (a : (y.comap π.base).IsAnchored) :
-      ∫⁻ x, u (x.comap π.ring) ∂P.zeros y (fun i x => ψ i (x.comap π.ring)) = ∫⁻ x, u x ∂Z.zeros (y.comap π.base) ψ := by
-    have s : Z.space (y.comap π.base) ⊆ Z.spaces K := fun x k => ⟨(mem_space.1 k).1 ▸ m.1, k.2⟩
-    have t := (p.mono s).aemeasurable (Z.ae_mem_space (ψ := ψ))
-    rw [← π.map_zeros_of_surjective (l ▸ surjective_id) rfl (χ := fun i x => ψ i (x.comap π.ring)) (fun i => (h i).mono s) (by simp [l])] at t ⊢
-    exact (lintegral_map' t (Pt.measurable_comap _).aemeasurable).symm
-  intro y m r lt
-  have k := ((lsc.isCompact_inter_preimage_Iic cl.isCompact r).image (Pt.continuous_comap π.base)).isClosed.compl_mem_nhds (x := y) (by
-    rintro ⟨z, ⟨o, le⟩, rfl⟩
-    exact lt.not_ge ((e z o m.2).ge.trans le))
-  filter_upwards [nhdsWithin_le_nhds k, self_mem_nhdsWithin] with z o m
-  obtain ⟨E, _, _, j, ϖ, f, w, -⟩ := exists_scalars z.Field
-  let φ := ScalarPolynomialRing.lift (j.int.comp z.hom) (fun s : ℝ≥0 => .mk (ϖ s) (le_trans (by simp) (w s).le)) fun g s => 𝒪.ext (f s g)
-  have a : φ.pt.comap π.base = z := by simp [b, φ]
-  have i : φ.pt ∈ L := ⟨mem_preimage.2 (a.symm ▸ m.1), mem_iInter.2 fun s => (Pt.within_pt _).2 (by simpa [φ] using w s)⟩
-  exact not_le.1 fun le => o ⟨φ.pt, ⟨i, (e _ i (a.symm ▸ m.2)).trans_le (a.symm ▸ le)⟩, a⟩
-
 theorem Products.zeros_pair {W : Variety R R' κ} {P : Variety B R' (κ ⊕ ι)} (t : Z.IsTower W P (.refl _)) (τ : Y.Hom W) {β : B₁ →ᵣ B}
     (b : τ.base = Z.alg.comp β) (l : τ.line = .refl κ) {y : Pt B} [y.IsAnchored] [(y.comap β).IsAnchored] {n m ψ θ}
     (h : ∀ i, Y.Proper (y.comap β) i ((n : κ → ℝ≥0) i) ((ψ : κ → _) i)) (k : ∀ i, Z.Proper y i ((m : ι → ℝ≥0) i) ((θ : ι → _) i))

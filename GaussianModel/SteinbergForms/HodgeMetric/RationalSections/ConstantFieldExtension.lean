@@ -95,9 +95,6 @@ def rationalOver : Subring (Frac Y 𝒰) where
   add_mem' h k := (h.mul_add k).2
   mul_mem' h k := (h.mul_add k).1
 
-theorem const_mem_rationalOver {c : ℕ → Bop K} (h : ∀ i, k (Bop.val (c i)).graph) : const Y 𝒰 c ∈ φ.rationalOver 𝒰 k :=
-  ⟨_, fun i => .const (h i), by rw [val_const]; exact Rand.hasGraph_mk.2 .rfl⟩
-
 theorem isRationals : φ.IsRationals (φ.rationalOver 𝒰 k) where
   le _ := isOver_of_rational
   inv := by

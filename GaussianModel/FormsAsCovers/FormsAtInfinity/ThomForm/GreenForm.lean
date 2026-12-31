@@ -109,17 +109,4 @@ theorem IsFlat.green_limit (f : IsFlat F) (hx : x ∈ dom n) (y : yAt x = 0) (z 
     LinearMap.sub_apply, LinearMap.add_apply, Module.End.mul_apply, map_sub]
   linear_combination (norm := abel) -far
 
-theorem IsFlat.green (f : IsFlat F) : ∃ C, ∀ M, ∀ x ∈ dom n, yAt x = 0 → C < 2 ^ M * rho x →
-    value x (source F + d₁ (d₂ (potentialAt M F - potentialAt 0 F + ∑ k ∈ range M, remainder k F))) = 0 := by
-  obtain ⟨C, c⟩ := eventually_far (d_one_d_two_mem_strong scale_mem kappa_maps F)
-  obtain ⟨D, d⟩ := eventually_far (d_one_d_two_mem_strong scale_mem remainder_spec.2 F)
-  refine ⟨max (max C D) 0, fun M x hx y l => ?_⟩
-  simp only [max_lt_iff] at l
-  refine tendsto_nhds_unique (tendsto_const_nhds.congr' ?_) (f.green_limit hx y (pos_of_mul_pos_right l.2 (by positivity)))
-  filter_upwards [eventually_ge_atTop M] with N g
-  rw [← sum_range_sub fun k => potentialAt k F, ← sum_add_distrib]
-  simp only [← f.kappa_eq, map_add, map_sum]
-  refine congrArg _ (sum_subset (range_subset_range.2 (by omega)) fun k _ m => ?_)
-  rw [c M x hx y l.1.1 k (by simpa using m), d M x hx y l.1.2 k (by simpa using m), add_zero]
-
 end FormsAsCovers.Infinity.Thom

@@ -13,11 +13,6 @@ variable {L : Lin} {x y e : Op L}
 theorem Op.graph_of_inverse (h : x * y = 1) (k : y * x = 1) : y.graph = x.graph.relSymm := rel_ext fun v w => by
   simp only [rel_graph, rel_relSymm]; constructor <;> intro e <;> rw [← e, ← mul_apply] <;> simp [h, k]
 
-theorem Op.graph_of_idem (i : e * e = e) : e.graph = e.range.comap .snd ⊓ e.ker.comap (.fst - .snd) := rel_ext fun v w => by
-  rw [rel_graph, rel_inf, rel_comap_snd, mem_range_idem i]
-  simp only [Lin.Sub.Rel, mem_comap, mem_ker, Mat.sub_app, Mat.pull_app, Pi.sub_apply, Sum.elim_inl, Sum.elim_inr, map_sub, sub_eq_zero]
-  exact ⟨fun h => by simp [← h, idem_apply i], fun h => h.2.trans h.1⟩
-
 def opsOf (P : Class L) : Subring (Op L) :=
   have m (n : ℤ) (f : Mat Unit Unit) (h : ∀ v : Unit → L.M, f.app v () = n • v ()) : P (n : Op L).graph := by
     rw [show (n : Op L).graph = relOfMat f from rel_ext (by simp [unit_fun_eq, h])]; exact P.comap P.bot
@@ -78,40 +73,6 @@ theorem exists_matrix_units (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty 
   refine ⟨E, fun i j k l => Op.ext fun a => inj ?_, Op.ext fun a => inj (by ext; simp [e])⟩
   by_cases h : j = k <;> ext <;> simp [e, h]
 
-theorem exists_partialFieldEmb_graph_eq_of_rich [Complete L'] (a : A →+* Op L) (b : A →+* Op L') (k : Op F →+* A) (r : ∀ x, ‖b x‖ = ‖a x‖)
-    (e : ∀ (g : Sym) x, a (k (g • x)) = g • a (k x) ∧ b (k (g • x)) = g • b (k x)) (c : ∀ (g : Sym) x, ∃ y, g • a x = a y ∧ g • b x = b y) :
-    ∃ σ : PartialFieldEmb (generated a) L', ∀ x, σ (a x).graph = (b x).graph := by
-  classical
-  obtain ⟨m, h⟩ := exists_matching a b fun {ι κ} _ _ M => by
-    obtain ⟨E, m, s⟩ := exists_matrix_units F (Option (κ ⊕ ι))
-    obtain ⟨g, p⟩ := exists_apart_copy (E none none) fun k i => (a (M k i), b (M k i))
-    replace p k i := apart_prod.1 ((p.symm.apply k).apply i).symm
-    have key {L : Lin} [Tensor L] (a : A →+* Op L) (e : ∀ (g : Sym) x, a (k (g • x)) = g • a (k x)) (p : ∀ k i, g • E none none ⫫ a (M k i)) :
-        1 - ‖a (flat (fun i j => k (g • E i j)) M)‖ = (Fintype.card κ + 1 + rk (null fun k i => a (M k i))) * ‖a (k (g • E none none))‖ ∧
-          ‖a (k (g • E none none))‖ ≠ 0 := by
-      let φ := (a.comp k).comp (MulSemiringAction.toRingHom Sym (Op F) g)
-      rw [map_flat]
-      refine ⟨rank_flat (E := fun i j => φ (E i j)) (fun _ _ _ _ => by simp only [← map_mul, m, apply_ite φ, map_zero])
-        (by rw [← map_sum, s, _root_.map_one]) fun j i => ((p j i).of fun _ h => (e ..).symm.trans (congrArg (a ∘ k) h)).symm, fun z => ?_⟩
-      have z : φ (E none none) = 0 := let _ := normed (L := L); norm_eq_zero.1 z
-      have z i : φ (E i i) = 0 := by rw [show E i i = E i none * E none none * E none i by simp [m], map_mul, map_mul, z]; simp
-      simpa [z, ← rk_range] using congrArg (‖φ ·‖) s
-    have p₁ := key a (fun g x => (e g x).1) fun k i => (p k i).1
-    have p₂ := (key b (fun g x => (e g x).2) fun k i => (p k i).2).1
-    simpa [r, p₁.1, p₁.2] using p₂.symm
-  obtain ⟨φ, p⟩ := m.exists_pEmb (P := (⊥ : Class L).adjoin fun x => (a x).graph) (Class.adjoin_le.2 ⟨bot_le, fun x => ⟨_, h x⟩⟩)
-  have v x : φ.closure (a x).graph = (b x).graph := (φ.closure_apply (Class.adjoin_self _ (fun x => (a x).graph) x)).trans (p (h x))
-  choose y c d using c
-  have self := Class.span_self ⊥ fun x => (a x).graph
-  have l := generated_le_class (x := a) (Class.closed_span ⊥ fun x => (a x).graph) fun g x => c g x ▸ self _
-  refine ⟨⟨φ.closure.restrict l, fun g X x => ?_⟩, v⟩
-  have s := (Class.Closed.preimage (Class.closed_span ⊥ fun x => (a x).graph) (perm g)).span_le (C := ⊥) (A := fun x => (a x).graph) |>.2
-    ⟨bot_le, fun x => by simpa [← c] using self (y g x)⟩
-  refine PartialRankEmbedding.ext_span (φ.closure.comp ((perm g).toPartialRankEmbedding _) s) ((perm g).compPEmb φ.closure)
-    (fun X h => ((bot_le : ⊥ ≤ PHom.equalizer _ _) h).2) (fun x => ?_) (l x)
-  show φ.closure (perm g _) = perm g (φ.closure _)
-  rw [v, ← graph_smul, ← graph_smul, c, d, v]
-
 variable [Complete F]
 
 instance : ComplementedLattice (F.Sub ι) := ⟨exists_isCompl_of_richOperatorField Inertia.Rich.out⟩
@@ -146,11 +107,6 @@ theorem mem_of_graphs {P : Class F} (h : ∀ x : Op F, P x.graph) (X : F.Sub ι)
 theorem fEmb_ext {σ τ : SitedFieldEmbedding F L} (h : ∀ x : Op F, σ x.graph = τ x.graph) : σ = τ :=
   SitedFieldEmbedding.ext fun _ _ => mem_of_graphs (P := (SubField.equalizer σ τ).toClass) h
 
-theorem le_of_graphs [Complete L] {N N' : SubField L} (h : N.Rich) (l : ∀ x : Op L, N x.graph → N' x.graph) : N ≤ N' := fun _ _ _ m => by
-  have := rich_lin_of_rich h
-  obtain ⟨X, rfl⟩ := N.exists_incl m
-  exact mem_of_graphs (P := (N'.preimage N.incl).toClass) (fun x => by simpa using l (x.map N.incl.toHom)) X
-
 end Rich
 
 def _root_.GaussianFoundations.Galois.SubField.ops (N : SubField (lin R)) : Subring R := (opsOf N.toClass).comap (toOp R).toRingHom
@@ -170,10 +126,5 @@ theorem ops_injective : Injective φ.ops := fun _ _ h => by simpa [graph_ops] us
 
 theorem mem_range_ops [Complete F] : y ∈ φ.range.ops ↔ ∃ x, φ.ops x = y :=
   ⟨fun h => (exists_map φ h).imp fun _ e => (toOp R).injective (toOp_ops.trans e), fun ⟨_, e⟩ => ⟨_, trivial, ops_eq_iff.1 e⟩⟩
-
-theorem isClosed_ops (N : SubField (lin R)) : IsClosed (N.ops : Set R) := (N.closed _).preimage (continuous_graph.comp (toOp R).continuous)
-
-theorem inverse_mem_ops (m : y ∈ N.ops) (h : y * z = 1) (k : z * y = 1) : z ∈ N.ops := by
-  rw [mem_ops, graph_of_inverse (x := toOp R y) (by rw [← map_mul, h, _root_.map_one]) (by rw [← map_mul, k, _root_.map_one])]; exact N.comap m
 
 end GaussianFoundations.Laurent

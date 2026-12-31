@@ -150,10 +150,6 @@ theorem total_le_add (p : Profile ψ) (q : Profile ψ') : Φ.total ψ' R ≤ Φ.
 
 end Family
 
-theorem total_ball (p : 0 ≤ ψ) : Φ.total ψ (fun _ => (ball 0 : Φ.K.Mod ι)) = Nat.card ι * mass ψ := by
-  rw [total, mass, ← integral_const_mul]; congr with u
-  rw [len_ball_ball (Φ.depth_nonneg (p u)), depth]; field [Φ.unit_pos.ne']
-
 theorem total_lat {A : Posn → Φ.K.Sub ι} {r : ℝ} (h : ∀ u, rk (A u) = r) (p : 0 ≤ ψ) : Φ.total ψ (fun u => lat (A u)) = r * mass ψ := by
   rw [total, mass, ← integral_const_mul]; congr with u
   rw [len_lat_ball _ (Φ.depth_nonneg (p u)), depth, h]; field [Φ.unit_pos.ne']

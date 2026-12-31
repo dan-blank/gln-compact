@@ -25,8 +25,6 @@ theorem mem_composed {φ : Y → X} {f} : f ∈ composed φ U ↔ ∃ g ∈ U, (
 theorem scaled_scaled : scaled m (scaled n U) = scaled (m * n) U := by ext; simp [mem_scaled, mul_assoc]
 theorem composed_scaled (φ : Y → X) : composed φ (scaled m U) = scaled (fun p => m (φ p)) (composed φ U) := by
   simp only [composed, scaled, ← Submodule.map_comp]; rfl
-theorem composed_composed (φ : Y → X) (ψ : Z → Y) : composed ψ (composed φ U) = composed (fun p => φ (ψ p)) U := by
-  simp only [composed, ← Submodule.map_comp]; rfl
 theorem scaled_eq_mul : scaled m U = (k ∙ m) * U := by ext; simp [mem_scaled, Submodule.mem_span_singleton_mul]
 theorem scaled_mul_scaled : scaled m U * scaled n W = scaled (m * n) (U * W) := by
   simp only [scaled_eq_mul]; rw [mul_mul_mul_comm, Submodule.span_mul_span, Set.singleton_mul_singleton]

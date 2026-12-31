@@ -9,7 +9,6 @@ def loss : ℝ := rk (φ X ⊓ φ Y) - rk (X ⊓ Y)
 def mapLoss : ℝ := rk (X.map f) - rk ((φ X).map f)
 def relLoss : ℝ := dist (φ (R.relImage X)) ((φ R).relImage (φ X))
 
-theorem loss_comm : φ.loss X Y = φ.loss Y X := by simp only [loss, inf_comm]
 theorem loss_eq_exc_sub_exc : φ.loss X Y = exc X Y - exc (φ X) (φ Y) := by simp [loss, excess_eq_rank_sub_rank_inf₂]
 theorem dist_inf_eq_loss : dist (φ (X ⊓ Y)) (φ X ⊓ φ Y) = φ.loss X Y := by rw [dist_of_le (φ.inf_le X Y), φ.rk_eq, loss]
 theorem dist_sup_eq_loss : dist (φ (X ⊔ Y)) (φ X ⊔ φ Y) = φ.loss X Y := by rw [dist_comm, dist_of_le (φ.sup_le X Y), loss_eq_exc_sub_exc]; simp [exc]
@@ -51,13 +50,6 @@ theorem dist_relImage_le : dist (φ (R.relImage X)) (φ (R.relImage Y)) ≤ dist
   have := dist_relImage (φ R) (φ R) (φ X) (φ Y)
   rw [dist_self] at this; unfold relLoss
   linarith [dist_triangle4_right (φ (R.relImage X)) (φ (R.relImage Y)) ((φ R).relImage (φ X)) ((φ R).relImage (φ Y))]
-
-theorem dist_relImage_le_of_turn (σ : Emb L L) {Z} (r : σ R = R) (z : σ Z = Z) : dist (φ (R.relImage X)) (φ (R.relImage Y)) ≤
-    2 * dist (R.relImage X) Z + dist (φ (σ X)) (φ Y) + φ.relLoss R (σ X) + φ.relLoss R Y := by
-  have := σ.dist_eq (R.relImage X) Z
-  rw [σ.map_relImage, r, z] at this
-  linarith [φ.dist_relImage_le R (σ X) Y, dist_triangle (φ (R.relImage X)) (φ (R.relImage (σ X))) (φ (R.relImage Y)),
-    φ.dist_le (R.relImage X) (R.relImage (σ X)), dist_triangle_right (R.relImage X) (R.relImage (σ X)) Z]
 
 end GaussianFoundations.Spec
 

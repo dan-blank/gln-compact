@@ -80,18 +80,6 @@ end Bundle
 theorem eventually_linear {a b : ℝ} (l : a < b) (c : ℝ) : ∀ᶠ m : ℕ in atTop, c + a * m ≤ b * m :=
   ((tendsto_natCast_atTop_atTop.const_mul_atTop (sub_pos.2 l)).eventually_ge_atTop c).mono fun _ l => by linarith
 
-variable (S f D₀) in
-def slack : ℝ := D₀.lin f + 1
-
-theorem eventually_rows (mf : f ∈ S.cone) (x : D ∈ S.cone) (y : E ∈ S.cone) (l : D ≤ E) : ∀ᶠ m : ℕ in atTop, ∀ B : Bundle S r D₀,
-    B.G (B.row (E + m • f)) (B.row (D + m • f)) ≤ .ofReal ((S.dot (E - D) f + slack S D₀ f) * (m * B.u)) := by
-  filter_upwards [eventually_linear (a := S.dot (E - D) f + D₀.lin f) (b := S.dot (E - D) f + slack S D₀ f) (by simp [slack])
-    ((D₀.square E - S.dot D D) / 2)] with m le B
-  have := B.pos
-  refine (B.gauge_rows (add_mem x (nsmul_mem mf m)) (add_mem y (nsmul_mem mf m)) (by grw [l])).trans (ENNReal.ofReal_le_ofReal ?_)
-  grw [← mul_assoc, ← le, ← Nat.cast_smul_eq_nsmul ℝ]
-  simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, S.comm f, Surface.Offset.square]; linarith
-
 namespace Cross
 variable (X : Cross S f) (B : Bundle S r D₁)
 
@@ -216,16 +204,6 @@ theorem exists_layer (pos : 0 < ε) : ∃ k > (0 : ℕ), ∃ c, c / k < ε ∧ �
     ((X.band.smul k).mono (le_mul_of_one_le_of_le (Nat.one_le_pow' ..) (by omega))).2 (sub_le_self _ (nsmul_nonneg X.U_nonneg k))).mono fun m le B G flat =>
       (layer_le B flat k m).trans ((le B).1.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right ?_ (mul_nonneg m.cast_nonneg B.pos.le))))⟩
   simp only [poles, width, map_sub, map_nsmul, LinearMap.sub_apply, LinearMap.smul_apply, nsmul_eq_mul _ (S.dot _ f)]; push_cast; linarith
-
-variable (X) in
-theorem eventually_layer (k : ℕ) : ∀ᶠ m : ℕ in atTop, ∀ B : Bundle S r D₀, ∀ G ∈ X.flat,
-    B.G (X.hi B G) (X.lo B k m G) ≤ .ofReal ((k * X.width + slack S D₀ f) * (m * B.u)) := by
-  filter_upwards [eventually_rows (r := r) (D₀ := D₀) (E := X.poles r k) X.fast.1 ((X.band.smul k).mono (n := (r + 1) ^ 2 * (k + 1 + 1))
-    (le_mul_of_one_le_of_le (Nat.one_le_pow' ..) (by omega))).2 poles_mem (sub_le_self _ (nsmul_nonneg X.U_nonneg k))] with m le B G flat
-  refine (twist_le B (X.natural_lo B) (fun _ n => X.lo_le_lo B n) le_rfl flat).trans ((B.G.mono_left (layer_spans B k m)).trans ((gauge_sup_le le_rfl).trans
-    ((B.G.anti_right (le_sup_of_le_left (B.row_le_loc _ ((r + 1) ^ 2 * (k + 1 + 1) + m) ?_))).trans ((le B).trans_eq ?_))))
-  · grw [nsmul_le_nsmul_right X.fast.2.2.2 m]; exact le_of_eq (by module)
-  rw [poles, sub_sub_cancel, map_nsmul, LinearMap.smul_apply, nsmul_eq_mul, width]
 
 theorem Spans.area_le (h : X.Spans r b m D) (tame : X.degrees.IsTame 𝓐) (one : 1 ∈ 𝓐) :
     .ofReal (b * X.width * (m * B.u)) ≤ B.G (B.mul 𝓐 (B.row D)) (B.mul 𝓐 (X.rel B b m D)) := le_of_ratios (r := r) fun j => by

@@ -178,9 +178,4 @@ theorem mul {f : Copy V} (t : 𝓕.Tempered κ f.source f.kernel) (o : g.Off f.s
 
 end Tempered
 
-theorem dimOf_pi {N A : α → ℕ → Ω.Sub ι} (p : ∀ n, 0 < κ n) (t : ∀ a, 𝓕.Tempered κ (N a) (A a)) (y : 𝓕.Mild Y) :
-    𝓕.dimOf κ (fun n => .pi (N · n)) (fun n => .pi (A · n)) Y = ∑ a, 𝓕.dimOf κ (N a) (A a) Y :=
-  tendsto_nhds_unique (((Tempered.pi p t).tendsto_hullOf y).congr fun Λ => Sized.hullOf_pi y.over Λ.cast_nonneg p (t · |>.toSized))
-    (tendsto_finsetSum _ fun a _ => (t a).tendsto_hullOf y)
-
 end SteinbergRankThree.Hodge.Family

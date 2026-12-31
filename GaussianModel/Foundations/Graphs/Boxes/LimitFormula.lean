@@ -203,9 +203,5 @@ theorem formula (h : IsProfile ψ) (p' : IsProfile φ') (p : IsProfile φ) : Λ 
   rw [R.formula_of_continuous (k n) (q' n) (q n) (c n) (c' n) (c'' n)] at A
   rw [abs_le] at *; constructor <;> linarith
 
-theorem formula' (h : IsProfile ψ) (p' : IsProfile φ') (p : IsProfile φ) :
-    Λ ψ φ' φ = ∫ σ, ∫ θ, Z.exp σ * ell Λ (ψ σ) ((Z.exp σ)⁻¹ * φ' θ) (φ (σ * θ)) :=
-  (R.formula h p' p).trans (integral_prod _ (R.isForm.integrable h p' p))
-
 end Rules
 end GaussianFoundations.Boxes

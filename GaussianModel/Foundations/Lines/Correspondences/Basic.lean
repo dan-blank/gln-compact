@@ -56,8 +56,6 @@ theorem lies_of (a : g X X') (h : Lies (insert i S) X) : Lies (insert j S) X' :=
   have := g.left_notMem
   have e : span (P \ S) ⊥ X' = X' := (g.eq_iff (g.span a _ _) a).2 ((span_le le_sup_left).antisymm (le_span _ _))
   exact (g.lies_right a).inter (T := (P \ S)ᶜ) (e ▸ lies_span_compl)
-theorem lies_iff (a : g X X') (S : Set Λ) (_hS : S ⊆ P := by legs) : Lies (insert j S) X' ↔ Lies (insert i S) X :=
-  ⟨g.symm.lies_of a, g.lies_of a⟩
 theorem lies_one (a : g X X') (hX : Lies {i} X := by legs) : Lies {j} X' := by simpa using g.lies_of (S := ∅) a (by simpa)
 
 theorem exists_rank_ne_zero (S : Set Λ) : ∃ V : L, FinRank S V ∧ rank S V ≠ 0 := by
@@ -110,14 +108,6 @@ theorem inf_total_eq (S : Set Λ) (fu : Antitone u) (fv : Antitone v) (t : ℝ) 
     simp only [mem_inf, add_sub_right_comm] at hp hq ⊢
     exact ⟨hq.1, add_mem (mem_of_le h₃ (mem_inf.2 ⟨sub_mem hy.1 hp.1.2, (add_mem_cancel_right (mem_of_le h₁ hz)).1 hq.2.2⟩)) hz⟩
 
-theorem inf_total (a : ∀ c, g (E ⊓ u c) (E' ⊓ u' c)) (fu : IsFlag u) (fu' : IsFlag u') (fv : IsFlag v) (t : ℝ)
-    (hE : Lies {i} E := by legs) (hu : ∀ c, Lies {i} (u c) := by legs) (hu' : ∀ c, Lies {j} (u' c) := by legs)
-    (hv : ∀ c, Lies P (v c) := by legs) : g (E ⊓ total u v t) (E' ⊓ total u' v t) := by
-  have := g.left_notMem; have := g.right_notMem
-  have : Lies {j} E' := g.lies_one (X := E) (by simpa [fu.top, fu'.top] using a 0)
-  rw [inf_total_eq {i} fu.anti fv.anti t, inf_total_eq {j} fu'.anti fv.anti t]
-  exact g.iSup fun s => g.inf_passive (a s) _ (hv _)
-
 theorem lies_image (Y : L) : Lies (insert j P) (g.image Y) := lies_sInf fun _ ⟨_, _, h⟩ => g.lies_right h
 macro_rules | `(tactic| lies_atom) => `(tactic| apply Corr.lies_image)
 theorem image_le (a : g X X') (h : Y ≤ X) : g.image Y ≤ X' := sInf_le ⟨X, h, a⟩
@@ -163,28 +153,7 @@ def restrict (S : Set Λ) (hS : S ⊆ P := by legs) : Corr L i j S where
   span' := fun ⟨a, _⟩ l h => ⟨g.span' a (l.trans hS) h, by legs⟩
   excess' a b := g.excess_eq a.1 b.1 S hS a.2 b.2
 
-theorem trans_iff : g.trans f X X'' ↔ ∃ X', g X X' ∧ f X' X'' := Iff.rfl
-theorem restrict_iff {hS} : g.restrict S hS X X' ↔ g X X' ∧ Lies (insert i S) X := Iff.rfl
 @[simp] theorem trans_ratio : (g.trans f).ratio = g.ratio * f.ratio := rfl
 @[simp] theorem restrict_ratio {hS} : (g.restrict S hS).ratio = g.ratio := rfl
-
-theorem exists_relabel (e : Relabel Λ L) (h : e.leg i = j) (hP : ∀ l ∈ P, e.leg l = l) (hi : i ∉ P := by legs) :
-    ∃ g : Corr L i j P, g.ratio = 1 ∧ ∀ X X', g X X' ↔ Lies (insert i P) X ∧ e.map X = X' := by
-  have img {S} (l : S ⊆ P) : e.leg '' S = S := (Set.image_congr fun a m => hP a (l m)).trans (Set.image_id' S)
-  have all : e.leg '' insert i P = insert j P := by rw [Set.image_insert_eq, img le_rfl, h]
-  have fix {V} (l : Lies P V) : e.map V = V := e.fixed (l.mono' hP)
-  exact ⟨{
-    Rel X X' := Lies (insert i P) X ∧ e.map X = X'
-    ratio := 1
-    ratio_pos := one_pos
-    left_notMem := hi
-    right_notMem m := hi (e.leg.injective ((hP j m).trans h.symm) ▸ m)
-    lies_left a := a.1
-    lies_right a := a.2 ▸ e.lies a.1 all.le
-    iSup' a := ⟨lies_iSup fun n => (a n).1, by simp only [e.map.map_iSup, fun n => (a n).2]⟩
-    iInf' a := ⟨lies_iInf fun n => (a n).1, by simp only [e.map.map_iInf, fun n => (a n).2]⟩
-    rel_inf_of_lies a l := ⟨a.1.inf l.mono, by rw [e.map.map_inf, a.2, fix l]⟩
-    span' a l k := ⟨lies_span k a.1.mono, by rw [e.map_span, img l, a.2, fix (k.mono' l)]⟩
-    excess' a b := by rw [← a.2, ← b.2, e.excess_map all a.1 b.1]; simp }, rfl, fun _ _ => .rfl⟩
 
 end GaussianFoundations.Lines.Corr

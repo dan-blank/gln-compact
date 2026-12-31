@@ -14,8 +14,6 @@ def gain (w v : ℝ) := log (1 - exp w + exp v)
 theorem exp_soft (u) : exp (soft u) = 1 + exp u := Real.exp_log (by positivity)
 theorem one_le {w v} (le : w ≤ v) : 1 ≤ 1 - exp w + exp v := by linarith [Real.exp_le_exp.2 le]
 theorem exp_gain {w v} (le : w ≤ v) : exp (gain w v) = 1 - exp w + exp v := Real.exp_log (one_pos.trans_le (one_le le))
-theorem sigmoid_eq (u) : sigmoid u = exp u / (1 + exp u) := by rw [sigmoid, Real.exp_neg]; field_simp; ring
-
 variable (S) in
 def re : (I → P → ℝ) →+ S.C := .mk' (fun f => S.co fun i p => f i p) fun _ _ => by rw [← map_add]; congr; ext; simp
 

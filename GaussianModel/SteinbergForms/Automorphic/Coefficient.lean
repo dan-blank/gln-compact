@@ -74,32 +74,4 @@ def CoefficientIn : Prop := ∃ (Z : Flow) (N : Cover Θ Z) (Λ : Labels N F) (�
 variable (a) in
 def Coefficient : Prop := ∀ (L : Lin) [World L] [Integers.Large L], Equipped L → Reaches L fun _ _ Θ => CoefficientIn Θ a
 
-theorem CoefficientIn.of_likely [Sheaves L] [Places L] [Integers.Large L] {Z : Flow} {N : Cover Θ Z} {Λ : Labels N F} {div : Place F → L.Div} {φ : Λ.group → ℂ}
-    (h : Λ.IsTrue div) (f : Maass.Legs.Factors Θ.primes div) (c : IsCoefficient φ)
-    (val : ∀ᶠ x in likely Θ.primes, ∀ 𝔭, Selects Θ.primes div x.1 x.2 𝔭 → (pnorm 𝔭).Prime →
-      ∀ u : Λ.group, u.1 ∈ N.act.periods x.2 → Z.pos u = Real.log x.1 → ∀ g, φ (g * u * g⁻¹) = a 𝔭) : CoefficientIn Θ a := by
-  refine ⟨Z, N, Λ, φ, c, Maass.Legs.eventually_primesAbove.1 ((f.exists_selects ((Eventually.and h val).and (likely_isFrobenius N))).mono fun p k 𝔭 m one => ?_)⟩
-  obtain ⟨v, -, s, ⟨h, val⟩, ⟨θ, per, pos⟩, -⟩ := k 𝔭 m ∅ (by simp)
-  obtain ⟨u, e, frob⟩ := h 𝔭 s θ per pos
-  rw [primeDegree, ArithmeticFunction.cardFactors_apply_prime one, pow_one] at e
-  exact ⟨u, frob, val 𝔭 s one u (e ▸ per) (e ▸ pos)⟩
-
-theorem CoefficientIn.of_open [Sheaves L] [Places L] [Integers.Large L] {Z : Flow} {N : Cover Θ Z} {S : Subgroup Z} {div : Place F → L.Div} {φ : S → ℂ}
-    (h : HasClassFields Θ div) (o : IsOpen (S : Set Z)) (c : IsCoefficient φ)
-    (val : ∀ g, ∀ᶠ x in likely Θ.primes, ∀ 𝔭, Selects Θ.primes div x.1 x.2 𝔭 → (pnorm 𝔭).Prime →
-      ∀ u ∈ N.act.periods x.2, Z.pos u = Real.log x.1 → ∃ m : u ∈ S, φ (g * ⟨u, m⟩ * g⁻¹) = a 𝔭) : CoefficientIn Θ a := by
-  obtain ⟨⟨Z', N'⟩, ⟨H, M, true, le⟩, above⟩ := (h.eventually_codes.and (Maass.Legs.eventually_le_covers N)).exists
-  obtain ⟨f, r⟩ := Maass.Legs.exists_restricts N' N above
-  have sub : (H.artin h.factors h.fields).group ≤ S.comap f.1 := by
-    obtain ⟨Y, q, A, C, m, -⟩ := H.exists_lie one_ne_zero
-    rw [H.group_eq h.factors h.fields C m]
-    exact SteinbergRankThree.Weil.group_le C h.factors h.fields m (o.preimage f.continuous) <| ((val 1).filter_mono most_le_likely).mono fun x val 𝔭 s u per pos =>
-      (val 𝔭 s.2 (s.1 ▸ x.1.2) _ (r.periods per) ((r.pos_eq u).trans pos)).1
-  obtain ⟨T, span⟩ := c.exists_finset
-  refine .of_likely (Labels.isTrue_ofArtin (H.isTrue h.factors h.fields) true le) h.factors
-    (c.comp ((Automorphic.Tower.restrict f S).comp ⟨Subgroup.inclusion sub, continuous_inclusion sub⟩)) ?_
-  filter_upwards [T.eventually_all.2 fun g _ => val g] with x val 𝔭 s one u per pos g
-  erw [Function.comp_apply, map_mul, map_mul, map_inv]
-  exact span _ _ (fun g m => (val g m 𝔭 s one _ (r.periods per) ((r.pos_eq u).trans pos)).2) _
-
 end SteinbergForms

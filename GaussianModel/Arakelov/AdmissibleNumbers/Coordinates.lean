@@ -1,4 +1,3 @@
-import GaussianModel.Arakelov.Digits.Main
 import GaussianModel.Arakelov.MatrixModules.FreeModuleSections
 
 set_option backward.isDefEq.respectTransparency false
@@ -40,17 +39,5 @@ theorem exists_coords {x : I → Qbar} (h : Digits u x) :
   refine sum_congr rfl fun l m => ?_
   have := congrArg (Rat.cast : ℚ → Qbar) (eq l i)
   rw [← prod_erase_mul _ _ m, map_rat_smul, e, Rat.smul_def]; push_cast at this ⊢; rw [this]; ring
-
-theorem exists_tmul {τ : Maass.Scale} {k A : Type} [CommRing k] [CommRing A] [Algebra k Qbar] [Algebra k A] {f : τ → Qbar ⊗[k] A} (h : Admissible f) :
-    ∃ (L : Type) (_ : Fintype L) (s : L → τ → Qbar) (y : L → τ → A), (∀ l, Admissible (s l) ∧ Admissible (y l)) ∧ ∀ᶠ i in τ.𝒰, f i = ∑ l, s l i ⊗ₜ y l i := by
-  obtain ⟨g, h, eq⟩ := h
-  obtain ⟨V, a, b, few, p, q, e⟩ := h.tensor
-  obtain ⟨s, D, y, ne, d, sum⟩ := exists_coords (digits₁_iff.1 p)
-  refine ⟨s, inferInstance, fun l i => (D : Qbar)⁻¹ ^ (τ.N i + 1) * a _ l.1.2, fun l i => ∑ v, y l ⟨i, v⟩ * b i v, fun l =>
-    ⟨((Digits.power _ (Short.refl.add (.const 1))).mul (.const _)).admissible .refl,
-      (Digits.sum (s := fun _ => univ) ((((d l).map (Int.castRingHom A)).mul (digits₁_iff.1 q)).comp (.map id fun _ => Subtype.val)) few).admissible .refl⟩, eq.mono fun i eq => ?_⟩
-  simp only [show f i = g i by simp [eq], e, tmul_sum, ← zsmul_eq_mul, ← smul_tmul]
-  refine .trans (sum_congr rfl fun v _ => .trans (congrArg (· ⊗ₜ _) ?_) (sum_tmul ..)) sum_comm
-  simp only [zsmul_eq_mul, mul_left_comm (y .. : Qbar), ← mul_sum, ← sum]; simp [ne]
 
 end Arakelov.Good

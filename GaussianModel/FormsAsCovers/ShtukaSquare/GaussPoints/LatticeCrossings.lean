@@ -11,9 +11,6 @@ variable {n : ℕ} [HasField n] {p : Nat.Primes} {σ : Type} [Fintype σ] [Decid
 
 def column {R : Type} [CommRing R] (x : σ → R) : Matrix (σ ⊕ Unit) (σ ⊕ Unit) R := vecMulVec (Sum.elim x 0) (Pi.single (.inr ()) 1)
 
-theorem column_mulVec {R : Type} [CommRing R] (x : σ → R) (v) : column x *ᵥ v = v (.inr ()) • Sum.elim x 0 := by
-  ext; simp [column, mulVec, dotProduct, vecMulVec_apply, mul_comm]
-
 namespace Coords
 variable (E : Coords n (σ ⊕ Unit)) (ρ : 𝓞 (Fld n) →+* ZMod p) {N N' : ℕ}
 

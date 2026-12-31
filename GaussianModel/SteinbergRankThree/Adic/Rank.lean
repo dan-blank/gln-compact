@@ -69,15 +69,6 @@ theorem ordRank_zero (n : ∀ᶠ i in σ.𝒰, Nonempty (κ i)) : (ordRank fun i
 @[simp] theorem ordRank_neg : (ordRank fun i => -a i) = ordRank a := 
   le_antisymm (ordRank_mono fun x _ k => (Adic.Null.neg k).congr (by simp [neg_mulVec])) (ordRank_mono fun x _ k => (Adic.Null.neg k).congr (by simp [neg_mulVec]))
 
-theorem ordRank_sub_comm : (ordRank fun i => a i - b i) = ordRank fun i => b i - a i := by rw [← ordRank_neg]; simp only [neg_sub]
-
-theorem ordRank_smul_le {c : σ → Cl} (h : OrdScalar c := by fun_prop) : (ordRank fun i => c i • a i) ≤ ordRank a := 
-  ordRank_mono fun x _ k => (Adic.Null.smul k h.bounded.choose_spec).congr (by simp [smul_mulVec])
-
-theorem ordRank_smul {c : σ → Cl} (z : ∀ i, c i ≠ 0) (h : OrdScalar c := by fun_prop) (k : OrdScalar fun i => (c i)⁻¹ := by fun_prop) :
-    (ordRank fun i => c i • a i) = ordRank a := 
-  (ordRank_smul_le h).antisymm (by simpa [z] using ordRank_smul_le (a := fun i => c i • a i) k)
-
 theorem ordRank_mul_le_right {b : ∀ i, Matrix (κ i) (μ i) Cl} (h : Ordinary a := by fun_prop) : (ordRank fun i => a i * b i) ≤ ordRank b := 
   ordRank_mono fun x _ k => (h.bounded.null k).congr (by simp)
 
@@ -119,17 +110,6 @@ theorem le_ordRank_mul {b : ∀ i, Matrix (κ i) (κ i) Cl} (h : Ordinary a := b
 theorem ordRank_sub_le (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) : (ordRank fun i => a i - b i) ≤ ordRank a + ordRank b := by
   simpa [sub_eq_add_neg] using ordRank_add_le h k.neg
 
-theorem ordRank_sum_le (n : ∀ᶠ i in σ.𝒰, Nonempty (κ i)) {α : Type*} {s : Finset α} {a : α → ∀ i, Matrix (ι i) (κ i) Cl}
-    (h : ∀ j ∈ s, Ordinary (a j) := by intros; fun_prop) : (ordRank fun i => ∑ j ∈ s, a j i) ≤ ∑ j ∈ s, ordRank (a j) := by
-  induction s using Finset.cons_induction with
-  | empty => simp [ordRank_zero n]
-  | cons j s _ k => rw [Finset.forall_mem_cons] at h; simp only [Finset.sum_cons]; grw [ordRank_add_le h.1 (.sum h.2), k h.2]
-
-theorem ordRank_fromRows_le {b : ∀ i, Matrix (μ i) (κ i) Cl} (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
-    (ordRank fun i => fromRows (a i) (b i)) ≤ ordRank a + ordRank b := by
-  refine (ordRank_congr (.of_forall fun i => by ext (u | u) <;> simp)).trans_le ((ordRank_add_le (h.fromRows .zero) (Ordinary.zero.fromRows k)).trans ?_)
-  gcongr <;> exact ordRank_mono fun x _ k => Adic.null_sum.2 (by simpa [Adic.Null, Adic.Kills, Real.exp_nonneg] using k)
-
 theorem ordRank_reindex (e : ∀ i, μ i ≃ ι i) (f : ∀ i, ν i ≃ κ i) (h : Ordinary a := by fun_prop) :
     (ordRank fun i => (a i).submatrix (e i) (f i)) = ordRank a := by
   simp only [ordRank]
@@ -139,13 +119,6 @@ theorem ordRank_reindex (e : ∀ i, μ i ≃ ι i) (f : ∀ i, ν i ≃ κ i) (h
     fun s p => ?_⟩ (by simpa only [(f _).nonempty_congr] using n)
   obtain ⟨b, o, k⟩ := l s p
   exact ⟨_, o.submatrix (f ·) (e ·), k.mono fun i k => by simp [k, Fintype.card_congr (f _)]⟩
-
-theorem ordRank_transpose {a : ∀ i, Matrix (ι i) (ι i) Cl} (h : Ordinary a := by fun_prop) : (ordRank fun i => (a i)ᵀ) = ordRank a := by
-  wlog n : ∀ᶠ i in σ.𝒰, Nonempty (ι i); · simp [ordRank_of_empty n]
-  have {a : ∀ i, Matrix (ι i) (ι i) Cl} (h : Ordinary a) : (ordRank fun i => (a i)ᵀ) ≤ ordRank a := by
-    obtain ⟨b, -, z, t⟩ := exists_tendsto_ordRank n h
-    exact (ordRank_congr_null (b := fun i => (b i)ᵀ) z.transpose).trans_le (ordRank_le_of_tendsto n (by simpa using t))
-  exact (this h).antisymm (this h.transpose)
 
 theorem ordRank_kronecker {b : ∀ i, Matrix (μ i) (ν i) Cl} (n : ∀ᶠ i in σ.𝒰, Nonempty (κ i)) (n' : ∀ᶠ i in σ.𝒰, Nonempty (ν i))
     (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) : (ordRank fun i => a i ⊗ₖ b i) = ordRank a * ordRank b := by
@@ -164,26 +137,6 @@ theorem ordRank_kronecker {b : ∀ i, Matrix (μ i) (ν i) Cl} (n : ∀ᶠ i in 
   have u : ((c i * a i).rank : ℝ) ≤ card (κ i) := mod_cast rank_le_card_width _
   have := ordRank_nonneg b
   linear_combination ((c i * a i).rank : ℝ) * l' + ordRank b * card (ν i) * l + ε * card (ν i) * u + ε * card (κ i) * card (ν i) * ordRank_le_one b
-
-theorem ordRank_fromBlocks {b : ∀ i, Matrix (μ i) (ν i) Cl} (t : Tendsto (fun i => (card (κ i) / card (κ i ⊕ ν i) : ℝ)) σ.𝒰 (𝓝 r))
-    (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) : (ordRank fun i => fromBlocks (a i) 0 0 (b i)) = r * ordRank a + (1 - r) * ordRank b := by
-  wlog n : ∀ᶠ i in σ.𝒰, Nonempty (κ i ⊕ ν i)
-  · rw [ordRank_of_empty n, ordRank_of_empty (mt (·.mono (by simp +contextual)) n) a, ordRank_of_empty (mt (·.mono (by simp +contextual)) n) b]; ring
-  have key {i} {p : Matrix (κ i) (κ i) Cl} {q : Matrix (ν i) (ν i) Cl} (h : p * p = p) (k : q * q = q) : (fromBlocks p 0 0 q).rank = p.rank + q.rank :=
-    Nat.cast_injective (R := Cl) (by simp [rank_eq_trace_of_mul_self, fromBlocks_multiply, h, k, trace])
-  have mean (i) (x y : ℝ) : (card (κ i) / card (κ i ⊕ ν i) * x + (1 - card (κ i) / card (κ i ⊕ ν i)) * y) * card (κ i ⊕ ν i) = x * card (κ i) + y * card (ν i) := by
-    have := div_mul_cancel_of_imp (a := (card (κ i) : ℝ)) (b := card (κ i ⊕ ν i)) (by norm_cast; simp +contextual)
-    simp only [Fintype.card_sum, Nat.cast_add] at this ⊢; linear_combination (x - y) * this
-  obtain ⟨⟨⟨p, f, o, z, u, e⟩, l⟩, ⟨q, g, o', z', u', e'⟩, l'⟩ := And.intro h.hasOrdRank k.hasOrdRank
-  refine HasOrdRank.eq ⟨⟨_, _, o.fromBlocks .zero .zero o', nullMatrix_iff.2 fun C => ?_, (t.mul u).add ((t.const_sub 1).mul u'),
-    fun i => by rw [mean]; simp [fromBlocks_multiply, key, e, e']⟩, fun s p => ?_⟩ n
-  · filter_upwards [nullMatrix_iff.1 z C, nullMatrix_iff.1 z' C] with i z z'
-    simpa [fromBlocks_multiply, Real.exp_nonneg] using And.intro z z'
-  obtain ⟨ε, p, v⟩ := exists_between (sub_pos.2 p)
-  obtain ⟨⟨c, o, e⟩, d, o', e'⟩ := And.intro (l _ (sub_lt_self _ p)) (l' _ (sub_lt_self _ p))
-  refine ⟨_, o.fromBlocks .zero .zero o', ?_⟩
-  filter_upwards [e, e', ((t.mul_const (ordRank a - ε)).add ((t.const_sub 1).mul_const (ordRank b - ε))).eventually_const_le (u := s) (by linarith)] with i e e' v
-  grw [v, mean]; simpa [fromBlocks_multiply, key, ← Matrix.mul_assoc, e.1, e'.1] using add_le_add e.2 e'.2
 
 variable {K : Lin} [Tensor K] [Complete K] [AdicAction σ K] [∀ i, DecidableEq (ι i)] {a : ∀ i, Matrix (ι i) (ι i) Cl}
 

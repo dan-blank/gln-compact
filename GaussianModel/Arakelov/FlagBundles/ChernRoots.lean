@@ -145,9 +145,6 @@ theorem eventually_sum {α : Type} {m : Multiset α} {x : α → ClassSpace W.va
     ∀ᶠ N in atTop, ((w N).sum fun j t => t • (m.map fun p => exp (x p) ^ 2 ^ j).sum) = (m.map (x · ^ k)).sum := (m.finite_toSet.eventually_all.2 h).mono fun _ e => by
   simp only [← Multiset.map_congr rfl e, Finsupp.sum, Multiset.sum_map_sum, Multiset.smul_sum, Multiset.map_map]; rfl
 
-theorem exp_cancel {x y : ClassSpace W.var R} (a : IsNilpotent x) (b : IsNilpotent y) (e : exp (-x) = exp (-y)) : exp x = exp y :=
-  a.neg.isUnit_exp.mul_right_cancel (by rw [a.exp_mul_exp_neg_self, e, b.exp_mul_exp_neg_self])
-
 theorem exists_matrix {w : X.points Qbar → I → Qbar} (h : ∀ i, (w · i) ∈ ent v) : ∃ N : Matrix I J ℤ, ∃ c ≠ (0 : Qbar), ∀ x, (N.map (↑)).mulVec (v x) = c • w x := by
   choose M e using fun i => (Submodule.mem_span_range_iff_exists_fun ℚ).1 (h i)
   obtain ⟨c, k⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ) M.uncurry
@@ -244,14 +241,6 @@ theorem Chain.cl {m} (h : Chain ⊥ E m) {n : System X → ℕ} {f : System X �
     rw [sub_eq_add_neg, IsNilpotent.exp_add_of_commute (.all ..) (nil_log.smul _) (nil_log.map _).neg, ← Nat.cast_smul_eq_nsmul ℝ _ (log R X), log.eq_1 R X, ← ClassSpace.logLine_nsmul,
       (exp_logLine _).2, ClassSpace.twist_mul, one_mul, d]
 
-theorem sum_pow_eq {α β : Type} {m : Multiset α} {n : Multiset β} {x : α → ClassSpace W.var R} {y : β → _} {c : α → _} {d : β → _}
-    (h : ∀ p ∈ m, Rate γ (x p) (c p)) (k : ∀ p ∈ n, Rate γ (W := W) (y p) (d p))
-    (e : ∀ j, (m.map (exp <| x ·) |>.map (· ^ 2 ^ j)).sum = (n.map (exp <| y ·) |>.map (· ^ 2 ^ j)).sum) (j : ℕ) : (m.map (c · ^ j)).sum = (n.map (d · ^ j)).sum := by
-  obtain ⟨w, -, q⟩ := exists_weights (R := R) j
-  obtain ⟨N, a, b⟩ := ((eventually_sum (w := w) fun p i => q (h p i).1).and (eventually_sum (w := w) fun p i => q (k p i).1)).exists
-  simp only [Multiset.map_map, Function.comp_def] at e
-  exact (lim_sum h j).unique (lim_sum k j) fun _ => by simp only [← a, ← b, e]
-
 variable (γ) in
 def chern (f : Σ Y, Morphism X Y) := Weil.pull γ f.2 (toH γ (ω γ _))
 
@@ -260,33 +249,5 @@ variable (γ) in
 
 unseal chernΛ in
 @[simp] theorem toH_chernΛ (f : Σ Y, Morphism X Y) : toH γ (W := obj X) (chernΛ γ f) = chern γ f := ((rate_log γ _).pull f.2).2.choose_spec.2
-
-unseal chernΛ in
-theorem lim_chernΛ (f : Σ Y, Morphism X Y) : γ.LimCl (fun i => (γ.n i : ℝ) • pullCl f.2 (log R _)) (chernΛ γ f) := ((rate_log γ _).pull f.2).2.choose_spec.1
-
-theorem chern_ident : chern γ ⟨_, Weil.ident X⟩ = toH γ (ω γ X) := Weil.pull_ident γ _
-
-theorem Gives.chern_eq {f g : Σ Y, Morphism X Y} (h : Gives (ent v) f.2) (k : Gives (ent v) g.2) (free : Free (ent v)) : chern γ f = chern γ g := by
-  simpa using! sum_pow_eq (m := {f}) (n := {g}) (fun f _ => (rate_log γ _).pull f.2) (fun f _ => (rate_log γ _).pull f.2) (fun _ => by
-    simpa using congrArg (· ^ _) (exp_cancel (nil_log.map _) (nil_log.map _) ((h.cl (R := R) free).symm.trans (k.cl free)))) 1
-
-theorem chern_segre (X Y) : chern γ ⟨_, Weil.left X Y⟩ = toH γ (ω γ _) - chern γ ⟨_, Weil.right X Y⟩ := by
-  suffices exp (pullCl (Weil.left X Y) (log R _)) = exp (log R _ - pullCl (Weil.right X Y) (log R _)) by
-    simpa using! sum_pow_eq (m := {()}) (n := {()}) (fun _ _ => (rate_log γ _).pull (Weil.left X Y)) (fun _ _ => (rate_log γ _).sub ((rate_log γ _).pull (Weil.right X Y))) (by simp [this]) 1
-  have key {Z} (f : Morphism _ Z) (g) (e : ∀ w, f (image (seg X Y) w) = image g w) : along (seg X Y) (exp (-pullCl f (log R Z))) = ClassSpace.twist (-degree g) 1 := by
-    rw [← cl_morphism, ((IsSub.line Free.linear).back f).along, ← cl_linear]; simp only [cl, Category.comp_id, e]
-  have nil {X} := (rate_log γ X).1
-  refine ((nil.map (pullCl (Weil.left X Y))).neg.isUnit_exp).mul_right_cancel ((nil.map _).exp_mul_exp_neg_self.trans ((segCl R X Y).injective ?_))
-  rw [sub_eq_add_neg, IsNilpotent.exp_add_of_commute (.all ..) nil (nil.map _).neg]
-  change along _ _ = along _ _
-  rw [map_one, map_mul, map_mul, key _ (snd ..) (by simp [Weil.image_seg]), key _ (fst ..) (by simp [Weil.image_seg]), log, (exp_logLine _).2]
-  have := (Weil.map_degree (seg X Y) (𝟙 _)).trans (Weil.degree_seg X Y (𝟙 _))
-  simp only [Category.id_comp] at this
-  simp [this, along, ClassSpace.pull_twist, ClassSpace.twist_mul, ClassSpace.twist_twist]
-
-theorem Chain.sum_pow {m} (h : Chain (⊥ : Family X J) ⊤ m) {n : System X → ℕ} {f : System X → Σ Y, Morphism X Y} (plain : ∀ p ∈ m, p.1 = linear X ^ n p.1 ∧ Gives p.2 (f p.2).2)
-    (k : ℕ) : (m.map fun p => (n p.1 • toH γ (ω γ X) - chern γ (f p.2)) ^ k).sum = Fintype.card J * 0 ^ k := by
-  simpa using! sum_pow_eq (m := m) (n := (univ : Finset J).1) (fun p _ => ((rate_log γ X).nsmul (n p.1)).sub ((rate_log γ _).pull (f p.2).2)) (fun _ _ => (rate_log γ X).nsmul 0)
-    (fun j => by simpa using (h.cl (R := R) plain j).symm.trans (cl_top ..)) k
 
 end Arakelov.Flag

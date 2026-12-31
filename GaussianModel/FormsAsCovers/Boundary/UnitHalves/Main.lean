@@ -169,9 +169,4 @@ theorem exists_dirty_compact (h : HasUnits c) (hw : 0 < w) : ∃ Q ⊆ box (ι :
   simp only [excess, gap_eq, map_sub, map_smul, smul_eq_mul] at key
   linarith
 
-theorem exists_dirty (h : HasUnits c) (hw : 0 < w) : ∃ Q ⊆ box (ι := Fin n) (2 * w) 6⁻¹, IsCompact Q ∧ 0 ∉ Q ∧ ∃ U ∈ 𝓝 (0 : Fin n → 𝔸),
-    ∃ C Z, Tiny c Z ∧ ∀ p b, ((c p).fwd.green (cutRadius (c p) w) b).real U ≤ C * ((c p).fwd.green (cutRadius (c p) w) b).real Q + Z p :=
-  have ⟨Q, s, k, z, U, o, _, H⟩ := exists_dirty_compact h hw
-  ⟨Q, s, k, z, U, o, H⟩
-
 end FormsAsCovers.Boundary

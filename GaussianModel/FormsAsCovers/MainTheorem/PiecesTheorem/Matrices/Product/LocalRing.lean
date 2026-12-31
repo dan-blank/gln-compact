@@ -182,15 +182,8 @@ def SplitsAt.loc (c : B.Cell 𝒮) (m : ℕ) : s.ring →+* Op (c.Λ m).L :=
     map_one' := by simpa using s.loc_mk (c := c) (m := m) 1
     map_mul' := fun a b => c.loc_eq ((s.specialises c m).mul (IsLocal.takes a.2 c m) (IsLocal.takes b.2 c m)) }
 
-theorem SplitsAt.isClosed : IsClosed {x : UltraPower B.E 𝒮 | B.IsLocal x} := IsSeqClosed.isClosed fun _ _ h t c m =>
-  ((s.specialises c m).limit (fun n => IsLocal.takes (h n) c m) t).imp fun _ => .imp_right (.limit fun n => IsLocal.follows (h n) c m)
-
 theorem IsLocal.of_mul (h : B.IsLocal (x * y)) (k : B.IsLocal y) (u : ∀ (c : B.Cell 𝒮) m, IsUnit (c.loc m y)) : B.IsLocal x := fun c m =>
   ⟨_, (s.specialises c m).div (u := (u c m).unit) (k.takes c m) (h.takes c m), (h.follows c m).mul (.inv (k.follows c m))⟩
-
-theorem SplitsAt.fraction {p q : B.seqs J} (e : x * UltraPower.mk 𝒮 q.1 = UltraPower.mk 𝒮 p.1) (h : ∀ m, B.rank 𝒮 m q = 1) : B.IsLocal x :=
-  .of_mul s (e ▸ s.isLocal p) (s.isLocal q) fun c m => let ⟨_, k⟩ := c.below
-    isUnit_iff_rank.2 ((Laurent.rank_le_one _).antisymm (by simpa [h, s.loc_mk] using (k m q).2))
 
 theorem IsLocal.keeps_space {a} (h : B.IsLocal a) (e : x * a = y * x) (m) : Keeps (c.loc m a) (c.space x m) := img_le_iff.2 <| Cell.space_le.2 fun b z => by
   have T := (s.specialises c m).mul (h.takes c m) ((s.specialises c m).base b)

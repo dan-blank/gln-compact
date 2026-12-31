@@ -148,6 +148,4 @@ theorem rigid (ι : Type*) [Finite ι] : ∃ C : Set (ι → SL(3, ℝ)), IsComp
   obtain ⟨z, k, q⟩ := all g _ _ (pow n)
   exact ⟨_, (small k).1, by rwa [← q]⟩
 
-theorem Rigid.holds : Rigid := fun ι _ => rigid ι
-
 end SteinbergRankThree.Separation

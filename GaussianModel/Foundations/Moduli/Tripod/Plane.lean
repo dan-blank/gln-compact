@@ -26,7 +26,6 @@ def grid (n : ℕ) : Finset ℝ := (Finset.range (n + 1)).image fun i : ℕ => i
 theorem mem_grid : s ∈ grid n ↔ ∃ i ≤ n, i * η = s := by simp [grid]
 theorem grid_mem (m : s ∈ grid n) : s ∈ Icc 0 1 := by
   obtain ⟨i, l, rfl⟩ := mem_grid.1 m; exact ⟨by positivity, mul_inv_le_one_of_le₀ (mod_cast l) (by simp)⟩
-theorem zero_mem_grid : 0 ∈ grid n := mem_grid.2 ⟨0, by simp⟩
 theorem sub_mem_grid (p : 0 < n) (m : s ∈ grid n) : 1 - s ∈ grid n := by
   obtain ⟨i, l, rfl⟩ := mem_grid.1 m; exact mem_grid.2 ⟨n - i, by omega, by rw [Nat.cast_sub l]; field_simp⟩
 theorem exists_grid_le (p : 0 < n) (m : t ∈ Icc 0 1) : ∃ s ∈ grid n, s ≤ t ∧ t ≤ s + η :=

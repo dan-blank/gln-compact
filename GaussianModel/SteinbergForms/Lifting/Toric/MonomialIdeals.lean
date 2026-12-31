@@ -94,8 +94,6 @@ theorem signed_weightOf (h : 0 ≤ g.1) : signed (weightOf g) = g.1 := funext fu
 
 theorem weightOf_eq {w} (h : signed w = g.1) : weightOf g = w := by ext1; simp [weightOf, ← h]
 
-theorem weight_nef {w : Fin 2 → ℚ} (h : 0 ≤ w) : (w, 0) ∈ nef n := ⟨_, signed_weightOf (n := n) (g := (w, 0)) h ▸ gives_pure _⟩
-
 instance [NeZero n] : Inhabited (Val n) := ⟨0, fun _ => ⟨0, rfl⟩⟩
 
 theorem nef_nonneg [NeZero n] : g ∈ nef n → 0 ≤ g.1 := fun ⟨_, h⟩ => by
@@ -149,11 +147,6 @@ theorem rees_mul (h : s ∈ rees Y g) (k : t ∈ rees Y g') : s * t ∈ rees Y (
   obtain rfl | ⟨w', q⟩ := rees_cases k; · simp
   rw [rees_eq Y p] at h; rw [rees_eq Y q] at k; rw [rees_eq Y (w := w + w') (by simp [p, q])]
   exact Y.form_anti _ (fun v => Real.toNNReal_add_le) (Y.mul_mem h k)
-
-theorem rees_pow (h : s ∈ rees Y g) (k : ℕ) : s ^ k ∈ rees Y (k • g) := by
-  induction k with
-  | zero => simpa using one_rees Y
-  | succ k p => rw [succ_nsmul, pow_succ]; exact rees_mul p h
 
 theorem rees_generates [NeZero n] {k} {p : Fin (k + 1) → Exp n} (h : Gives (univ.image p) g) {u : Weight} (pos : ∀ k, 0 < u k)
     (big : g' - (k + 1) • g - (signed u, 0) ∈ nef n) (m : s ∈ rees Y (g' + g)) :

@@ -241,15 +241,4 @@ theorem holdsOnQuotients_of_roomy {A : Type} (F : Letters A I E D Q) (b : Words.
   ⟨fun o m => (h o m).fills.mono le_rfl (max_le (le_add_self.trans le) ((le_self_add.trans le_self_add).trans le)),
     fun _ _ _ z o m => (((h o m).move (tame_rings F b o) _).quot z).fills.mono le_rfl (max_le (le_add_self.trans le) le)⟩
 
-open Filter Topology in
-theorem eventually_filled {α : Type*} {l : Filter α} {M : α → Lat D} {𝓐 A j} {e : ℝ≥0} (b : Words.Blocks Q) (deep : Lat.IsDeep l M 𝓐)
-    (mem : ∀ o ∈ (range j).powerset.insertNone, Wide.rings b A o ∈ 𝓐) (pos : 0 < e) : ∀ᶠ i in l, IsFilled (M i) e b A j := (eventually_all_finset _).2 fun o k => by
-  obtain ⟨m, size⟩ := deep.bounded
-  obtain ⟨x, x0, small⟩ := (((by fun_prop : Continuous fun x : ℝ≥0 => x * m + (1 + x) * x + x).tendsto' 0 0 (by simp)).eventually_le_const pos).exists_gt
-  obtain ⟨c, tame⟩ := deep.tame _ (mem o k) (1 + x) (ENNReal.lt_add_right ENNReal.one_ne_top (by positivity))
-  filter_upwards [size, (deep.narrow c).eventually_le_const (ENNReal.coe_pos.2 x0), (deep.pure _ (mem o k)).eventually_le_const (ENNReal.coe_pos.2 x0)] with i u v w
-  exact (Wide.fills_of (P := M i) (A := Wide.rings b A o) (B := Wide.rings b A o) (Ξ := {1}) (s := 1)
-    (fun _ _ _ => QuaternionForms.Gauge.closure_mono _ (times_le.2 fun _ m v i => mem_times m (by simpa using mem_times (φ := (M _).φ) (Set.mem_singleton 1) i)))
-    (tame _ _) (by simpa using D.const c 1) rfl Commute.one_right (by simp) u v w).mono le_rfl small
-
 end FormsAsCovers.Summit.Far.Line

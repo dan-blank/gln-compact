@@ -42,23 +42,6 @@ theorem norm_monom_le (h : ‖ζ‖ ≤ R) (o : 1 ≤ R) : ‖(monom ζ : Arr a)
   rw [monom, norm_mul, norm_pow, norm_pow, Complex.norm_conj, ← pow_add]
   exact (pow_le_pow_left₀ (norm_nonneg _) h _).trans (pow_le_pow_right₀ o (by have := k.1.2; have := k.2.2; omega))
 
-theorem norm_monom_sub_le (h : ‖ζ‖ ≤ R) (h' : ‖ζ'‖ ≤ R) (o : 1 ≤ R) : ‖(monom ζ - monom ζ' : Arr a)‖ ≤ 2 * a * R ^ (2 * a) * ‖ζ - ζ'‖ := by
-  let Q (n : ℕ) (x y : ℂ) : Prop := ‖x‖ ≤ R ^ n ∧ ‖y‖ ≤ R ^ n ∧ ‖x - y‖ ≤ n * R ^ n * ‖ζ - ζ'‖
-  have mul {m n x y x' y'} (p : Q m x y) (q : Q n x' y') : Q (m + n) (x * x') (y * y') := by
-    obtain ⟨p₁, p₂, p₃⟩ := p; obtain ⟨q₁, q₂, q₃⟩ := q
-    refine ⟨by rw [norm_mul, pow_add]; gcongr, by rw [norm_mul, pow_add]; gcongr, ?_⟩
-    rw [show x * x' - y * y' = (x - y) * x' + y * (x' - y') by ring]
-    grw [norm_add_le, norm_mul, norm_mul, p₃, q₁, p₂, q₃]; apply le_of_eq; push_cast; ring
-  have pow {x y} (p : Q 1 x y) (n : ℕ) : Q n (x ^ n) (y ^ n) := by
-    induction n with
-    | zero => simp [Q]
-    | succ n i => simpa only [pow_succ] using mul i p
-  have one : Q 1 ζ ζ' := ⟨by simpa, by simpa, by simpa using le_mul_of_one_le_left (norm_nonneg _) o⟩
-  have bar : Q 1 (conj ζ) (conj ζ') := by simpa only [Q, ← map_sub, Complex.norm_conj] using one
-  refine (pi_norm_le_iff_of_nonempty _).2 fun k => (mul (pow one k.1) (pow bar k.2)).2.2.trans ?_
-  have l : k.1.1 + k.2.1 ≤ 2 * a := by have := k.1.2; have := k.2.2; omega
-  gcongr; exact_mod_cast l
-
 def sigma : Arr a →ₗ[ℝ] ℝ where
   toFun ω := ∑ k, (ω k).re
   map_add' _ _ := by simp [Finset.sum_add_distrib]
@@ -116,10 +99,5 @@ def Vec.arr (x : Vec a N) : Arr a := ofInt fun c => (x c).val
 
 theorem Vec.norm_array_le [NeZero N] (x : Vec a N) : ‖x.arr‖ ≤ 2 * N :=
   norm_le_of_coord fun c => by rw [coord_array_eq_val, Nat.abs_cast]; exact_mod_cast (x c).val_le
-
-theorem Vec.array_add_of_no_overflow [NeZero N] {x : Vec a N} {m} (h : ∀ c, ((x c).val + m c : ℤ) ∈ Set.Ico (0 : ℤ) N) : Vec.arr (x + of m) = x.arr + ofInt m := by
-  rw [arr, arr, ← map_add]; congr 1; ext c
-  rw [show (x + of m : Vec a N) c = (((x c).val + m c : ℤ) : ZMod N) by simp, ZMod.val_intCast]
-  exact Int.emod_eq_of_lt (h c).1 (h c).2
 
 end FiniteCoverTheory.Cost

@@ -45,9 +45,6 @@ def flip (x : Global.Frame n) : Global.Frame n := (gramFrame n)⁻¹ * (dual x.1
   have (R : Type) [CommRing R] : dual (intCastGL R (gram n)) = (intCastGL R (gram n))⁻¹ := by rw [intCastGL, ← Grand.Cusp.map_dual, dual_gram, map_inv]
   simp [flip, gramFrame, this, mul_assoc]
 
-theorem val_flip : (flip x).1⁻¹.1 = (gramFrame n).1⁻¹.1 * x.1.1ᵀ * (gramFrame n).1.1 := by
-  rw [flip, Prod.fst_mul, Prod.fst_mul, _root_.mul_inv_rev, _root_.mul_inv_rev, ← mul_assoc]; rfl
-
 theorem density_flip : density (flip x).1 = (density x.1)⁻¹ := by
   have : GeneralLinearGroup.det (flip x).1 = (GeneralLinearGroup.det x.1)⁻¹ := by simp [flip]
   have := congrArg Units.val this
@@ -97,41 +94,7 @@ theorem toGL_flip (m : x ∈ frames n) : Frame.toGL (flip x) = inverseTransposeO
 
 theorem flip_mem (m : x ∈ frames n) : flip x ∈ frames n := Subgroup.mem_comap.2 (toGL_flip m ▸ inverseTransposeOverField_mem m)
 
-theorem same_flip (f : c.IsFixed) : Same (look (FinitePlaceVanishing.turn x • c.fieldMirror) (gramFrame n)) (sight c.fieldMirror (flip x)) := by
-  obtain ⟨a, e⟩ := exists_scalar n
-  rw [FinitePlaceVanishing.sight_eq]
-  convert (f.isFixed_fieldMirror.same a⁻¹).smul (ratGL (coords n).mat * adelic (flip x))⁻¹ using 1
-  rw [look, smul_smul, smul_smul, map_inv, ← mul_inv_eq_of_eq_mul e]
-  congr 1
-  simp only [FinitePlaceVanishing.turn, flip, map_mul, map_inv, ← dualGL_adelic]
-  nth_rw 1 [← twist_inv]; group
-
 variable (f : c.IsFixed) (s : Stays (sight c x))
 include f s
-
-theorem stays_flip : Stays (sight c.fieldMirror (flip x)) ∧ duration (sight c.fieldMirror (flip x)) = density x.1 * duration (sight c x) ∧
-    ∀ i, left (sight c.fieldMirror (flip x)) i = density x.1 * right (sight c x) i := by
-  obtain ⟨s₁, d₁, a₁⟩ := FinitePlaceVanishing.stays_turn s
-  obtain ⟨s₂, d₂, a₂, -⟩ := change_basis (c := FinitePlaceVanishing.turn x • c.fieldMirror) (x := 1) (y := gramFrame n) (γ := gram n) (by simpa [look] using s₁) (one_mul _).symm
-  obtain ⟨s₃, -, -, -, -, d₃, a₃, -⟩ := same_data (same_flip (x := x) f)
-  have one (c : Chain n) : look c 1 = c := by simp [look]
-  exact ⟨s₃.1 s₂, by rw [← d₃, d₂, one, d₁], fun i => by rw [left, ← a₃, a₂, one, a₁, gram_vec]; rfl⟩
-
-theorem right_flip (i) : right (sight c.fieldMirror (flip x)) i = density x.1 * left (sight c x) i := by
-  have := (stays_flip f.isFixed_fieldMirror (stays_flip f s).1).2.2 i
-  rw [flip_flip, Chain.fmirror_fmirror, density_flip] at this
-  rw [this, mul_inv_cancel_left₀ (density_pos _).ne']
-
-theorem accurate_flip [NeZero N] (a : Accurate (sight c x) N) (l : c.zp N < duration (sight c x)) :
-    Accurate (sight c.fieldMirror (flip x)) N ∧ c.fieldMirror.zp N = density x.1 * c.zp N := by
-  have one (c : Chain n) : look c 1 = c := by simp [look]
-  rw [← FinitePlaceVanishing.zp_auxiliary_chain_eq (c := c) (y := x)] at l ⊢
-  constructor
-  · rw [← (same_data (same_flip (x := x) f)).2.2.2.2.2.2.2]
-    refine (same_tube (x := 1) (Tests.Cusp.span_rat (γ := intCastGL ℚ (gram n)) (by rw [gramFrame, Tests.Cusp.adelic_int, map_one, one_mul])) ?_ ?_).2.1 <;> rw [one]
-    exacts [(FinitePlaceVanishing.stays_turn s).1, FinitePlaceVanishing.accurate_congr s.mirror (FinitePlaceVanishing.stays_turn s).1 FinitePlaceVanishing.stab_turn (a.mirror s (NeZero.ne N) l)]
-  rw [← s.mirror_zp_eq_of_min_lt_duration (NeZero.ne N) (min_lt_of_left_lt l), sight, ← view_toGL, view_mirror_zParameter, fmirror_zp_eq_mirror_zp, ← mul_assoc]
-  have : absDet (Frame.toGL x) = |x.1.1.det| := by simpa [Frame.toGL] using! absDet_joinGL x.1 ⟨x.2, rfl⟩
-  rw [this, density, inv_mul_cancel₀ (abs_ne_zero.2 x.1.det_ne_zero), one_mul]
 
 end FormsAsCovers.Boundary.Long.Mirror

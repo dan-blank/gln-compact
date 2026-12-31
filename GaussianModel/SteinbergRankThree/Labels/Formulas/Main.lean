@@ -66,9 +66,6 @@ theorem solutions (j₀ : p.Index) (s : Finset α) (j : α → p.Index) {X : α 
     p.Gives fun z => (ordMap K p.chart (p.mat j₀ z)).image (s.inf fun a => (ordMap K p.chart (p.mat (j a) z)).preimage (X a)) :=
   (graph j₀).image (finsetInf fun a m => (graph _).preimage (const (h a m)))
 
-theorem exists_formula (h : p.Gives A) (e : ordMap K p.chart (fun _ => 1) = 1) :
-    ∃ F : Formula κ P K, F.chart.sites = p.chart.sites ∧ ∀ z, F.value z = A z := let ⟨x, h⟩ := h; ⟨⟨p, e, x⟩, rfl, h⟩
-
 end Problem.Gives
 
 theorem Formula.dist_move (F : Formula κ P K) {g : Equiv.Perm Site} (f : ∀ s ∈ S, g s = s) {X : K.Sub κ} (o : On S X) (z) :
@@ -100,11 +97,6 @@ theorem of_on (s : S.Countable) (o : ∀ z, On S (A z))
   let ⟨F, d, l⟩ := h ρ ε p
   let ⟨g, f, k⟩ := exists_copy s (Finset.countable_toSet _) t d
   ⟨F.move g, by rwa [Formula.sites_move, Finset.coe_image], fun z m => (F.dist_move f (o z) z).trans_le (l z m)⟩
-
-theorem of_near (h : ∀ ρ, ∀ ε > 0, ∃ B, IsSlow B ∧ ∀ z ∈ region P ρ, dist (B z) (A z) ≤ ε) : IsSlow A := fun S s ρ ε p =>
-  let ⟨B, b, k⟩ := h ρ _ (half_pos p)
-  let ⟨F, d, l⟩ := b S s ρ _ (half_pos p)
-  ⟨F, d, fun z m => by grw [dist_triangle _ (B z), k z m, l z m, add_halves]⟩
 
 theorem const (X : K.Sub κ) : IsSlow fun _ : P => X := fun _ _ _ _ p => ⟨.const P X, by simp, by simp [p.le]⟩
 

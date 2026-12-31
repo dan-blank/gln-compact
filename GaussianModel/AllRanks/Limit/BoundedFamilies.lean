@@ -89,12 +89,6 @@ theorem Bounded.of_exists [Finite κ] {g : κ → ι → F} (hg : ∀ k, Bounded
   obtain ⟨c, hc⟩ := Finite.exists_le C
   exact ⟨c, fun i => let ⟨k, hk⟩ := h i; hk.trans ((hC k i).trans (big_pow_le _ (hc k)))⟩
 
-theorem Negligible.of_exists [Finite κ] {g : κ → ι → F} (hg : ∀ k, Negligible R (g k)) (h : ∀ i, ∃ k, ‖f i‖ ≤ ‖g k i‖) : Negligible R f := by
-  intro K
-  choose M hM using fun k => hg k K
-  obtain ⟨c, hc⟩ := Finite.exists_le M
-  exact ⟨c, fun i => let ⟨k, hk⟩ := h i; (mul_le_mul_of_nonneg_left hk (pow_pos (big_pos _) K).le).trans ((hM k i).trans (hc k))⟩
-
 theorem Bounded.by_cases (p : ι → Prop) (h : Bounded (fun i : {i // p i} => R i) fun i => f i)
     (h' : Bounded (fun i : {i // ¬p i} => R i) fun i => f i) : Bounded R f := by
   obtain ⟨a, ha⟩ := h
@@ -142,8 +136,6 @@ theorem negligible_iff (hR : ∀ i, 1 ≤ R i) : Negligible R f ↔ ∀ K : ℕ,
 
 @[fun_prop] theorem Bounded.norm (hf : Bounded R f) : Bounded R fun i => ‖f i‖ := hf.mono fun _ => (norm_norm _).le
 @[fun_prop] theorem Negligible.norm (hf : Negligible R f) : Negligible R fun i => ‖f i‖ := hf.mono fun _ => (norm_norm _).le
-theorem Bounded.of_norm (hf : Bounded R fun i => ‖f i‖) : Bounded R f := hf.of_le fun _ => le_rfl
-theorem Negligible.of_norm (hf : Negligible R fun i => ‖f i‖) : Negligible R f := hf.of_le fun _ => le_rfl
 @[fun_prop] theorem Bounded.neg (hf : Bounded R f) : Bounded R fun i => -f i := hf.mono fun _ => (norm_neg _).le
 @[fun_prop] theorem Negligible.neg (hf : Negligible R f) : Negligible R fun i => -f i := hf.mono fun _ => (norm_neg _).le
 @[fun_prop] theorem Negligible.zero : Negligible R fun _ => (0 : E) := fun _ => ⟨0, by simp⟩

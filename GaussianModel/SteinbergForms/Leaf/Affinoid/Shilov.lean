@@ -72,18 +72,6 @@ theorem exists_free (m : Y ∈ 𝒰) {h} (o : h ∉ M.centre m) (H : ∀ a ∈ M
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective.comp_left x
   exact ⟨x, (M.free_iff m).2 fun F p e => k F p (by convert! show π (aeval x F) ∈ q from e; convert! (map_aeval_int (E := A ⧸ null Y A) π.toRingHom x F).symm)⟩
 
-include M in
-theorem gap_above : ∃ C > 1, ∀ f ∈ hull Y A, (∀ z ∈ Y, ‖f z‖₊ ≤ C) → ∀ z ∈ Y, ‖f z‖₊ ≤ 1 := by
-  obtain ⟨q, o, Q⟩ := M.gap
-  obtain ⟨C, p, l⟩ := ((tendsto_id (x := 𝓝 1)).const_mul q |>.eventually_lt_const (u := 1) (by simpa)).exists_gt
-  refine ⟨C, p, fun f i b z m => le_of_not_gt fun k => ?_⟩
-  have H (N) : ∀ z ∈ Y, ‖ℓ * f z ^ N‖₊ < 1 := by
-    induction N with
-    | zero => exact fun _ _ => by simpa using inv_ell_lt
-    | succ N H => exact fun z m => by rw [pow_succ, ← mul_assoc]; exact (nnnorm_mul_le_of_le (Q _ (mul_mem (natCast_mem _ ℓ) (pow_mem i N)) H z m) (b z m)).trans_lt l
-  obtain ⟨N, l⟩ := pow_unbounded_of_one_lt (ℓ : ℝ≥0) k
-  exact l.not_gt (by simpa [inv_mul_lt_one₀ ell_pos] using H N z m)
-
 end Rigid.Model
 
 variable {n : ℕ} {s : Stage} {Y : Set (Pt n)} {T U : Set (Pt n → Cl)} {f u : Pt n → Cl} {t g : ι → Pt n → Cl}
@@ -145,65 +133,5 @@ theorem Proper.shilov_exists_max_at_free_vertex (k : Proper Y T) (h : Affinoid Y
   choose w j E using i
   refine ⟨𝒰, _, j, free_iff.2 (by simpa only [E]), ?_⟩
   filter_upwards [y, (M.notMem_centre y (a := ⟨v, i⟩)).1 fun i => ((e z m).2 (red_eq_zero.1 (l i))).not_ge o] with z m o using ⟨m, H z m (not_lt.1 (mt (e z m).1 o.not_lt))⟩
-
-namespace Stage.Affinoid
-
-theorem exists_extend (h : s.Affinoid Y) {A} (M : s.Model Y A) (i : u ∈ A) (m : f ∈ s.sec {z ∈ Y | 1 ≤ ‖u z‖₊} 1) :
-    ∃ (N : ℕ), ∃ g ∈ s.sec Y 1, ∀ z ∈ Y, 1 ≤ ‖u z‖₊ → ‖u z ^ N * f z - g z‖₊ < 1 := by
-  obtain ⟨b, j, e⟩ := ((M.one_le (le_frac i)).mem.2 m.1).2 _ inv_ell_pos
-  have I := M.le_hull i
-  let B : Subalgebra s.1.int (Pt n → Cl) :=
-    { carrier := {b | ∃ k : ℕ, ∃ g ∈ hull Y A, ∀ z, u z ≠ 0 → g z = u z ^ k * b z}
-      algebraMap_mem' c := ⟨0, _, Subalgebra.algebraMap_mem _ c, by simp⟩
-      mul_mem' := fun ⟨j, _, a, x⟩ ⟨k, _, b, y⟩ => ⟨j + k, _, mul_mem a b, fun z p => by simp [x z p, y z p]; ring⟩
-      add_mem' := fun ⟨j, _, a, x⟩ ⟨k, _, b, y⟩ => ⟨j + k, _, add_mem (mul_mem a (pow_mem I k)) (mul_mem b (pow_mem I j)), fun z p => by simp [x z p, y z p]; ring⟩ }
-  obtain ⟨k, g, a, E⟩ := frac_le (B := B) (join_le (fun a m => ⟨0, a, M.le_hull m, by simp⟩) (forall_eq.2 ⟨1, 1, one_mem _, by simp +contextual⟩))
-    ⟨0, _, const_hull (c := (ℓ : Cl)⁻¹) (by simp), by simp⟩ j
-  have U {z} (m) (l : 1 ≤ ‖u z‖₊) := (M.le i z m).antisymm l
-  obtain ⟨C, p, G⟩ := M.gap_above
-  obtain ⟨K, o⟩ := pow_unbounded_of_one_lt (ℓ : ℝ≥0) p
-  obtain ⟨q, l, Q⟩ := (h.one_le (M.mem.1 (mul_mem (natCast_mem _ ℓ) (pow_mem a K)))).affinoid.exists_lt ⟨s, (M.mem.1 I).subset (Set.sep_subset ..)⟩ fun z ⟨y, l⟩ =>
-    lt_of_not_ge fun k => inv_ell_lt.not_ge <| l.trans <| by
-      simpa [E z (ne_of_le one_pos k), U y k, field] using pow_le_one' ((le_iff ((e z ⟨y, k⟩).trans inv_ell_lt.le)).1 (m.2 z ⟨y, k⟩)) K
-  obtain ⟨D, -, d⟩ := a.1
-  obtain ⟨N, l⟩ := (eventually_pow_lt l D p.pos).exists
-  have a := mul_mem (pow_mem I N) a
-  refine ⟨N + k, _, ⟨M.mem.1 a, G _ a fun z m => ?_⟩, fun z m k => ?_⟩
-  · rw [Pi.mul_apply, Pi.pow_apply, nnnorm_mul, nnnorm_pow]
-    obtain k | k := le_total ‖g z‖₊ C; · grw [k, M.le i z m]; simp
-    grw [Q z ⟨m, by simpa [one_le_inv_mul₀ ell_pos] using o.le.trans (pow_le_pow_left' k K)⟩, d z m, l]
-  · simpa [E z (ne_of_le one_pos k), pow_add, mul_assoc, ← mul_sub, U m k] using (e z ⟨m, k⟩).trans_lt inv_ell_lt
-
-theorem exists_vertices (h : s.Affinoid Y) : ∃ P : Finset (Set (Pt n)), (∀ V ∈ P, s.Affinoid V ∧ V ⊆ Y) ∧ (P : Set (Set (Pt n))).PairwiseDisjoint id ∧
-    ∀ (𝒰 : Ultrafilter (Pt n)) (ι : Type) [Finite ι] (t : ι → Pt n → Cl), Nat.card ι = 2 * n - 1 → (∀ i, t i ∈ s.sec Y 1) → Y ∈ 𝒰 → Free (𝒰 : Filter _) t →
-      ∃ V ∈ P, V ∈ 𝒰 ∧ ∀ f, s.Analytic V f → ∀ᶠ y in 𝒰, ∀ z ∈ V, ‖f z‖₊ ≤ ‖f y‖₊ := by
-  obtain ⟨A, M, d⟩ := h.exists_normal
-  replace d {f} (m : f ∈ s.sec Y 1) : ∃ a : A, ∀ z ∈ Y, ‖f z - a.1 z‖₊ < 1 := let ⟨a, i, l⟩ := (d f m).2 _ inv_ell_pos; ⟨⟨a, i⟩, fun z m => (l z m).trans_lt inv_ell_lt⟩
-  have := M.noetherian
-  have an (a : A) := mem_ring.1 (M.le_ring a.2)
-  choose! u o H C using fun q => M.exists_component (q := q)
-  have K {q} (c : q ∈ M.small.minimalPrimes) {a : A} {z} (m : z ∈ Y) (x : 1 ≤ ‖(u q).1 z‖₊) (y : 1 ≤ ‖a.1 z‖₊) : a ∉ q := fun i => (M.mem_small.1 (H q c a i) z m).not_ge (by simpa using one_le_mul x y)
-  refine ⟨(M.small.finite_minimalPrimes_of_isNoetherianRing.image fun q => {z ∈ Y | 1 ≤ ‖(u q).1 z‖₊}).toFinset, ?_⟩
-  simp only [Set.Finite.mem_toFinset, Set.Finite.coe_toFinset, Set.forall_mem_image, Set.exists_mem_image]
-  refine ⟨fun _ _ => ⟨h.one_le (an _), Set.sep_subset ..⟩, .image fun p a q b e => Set.disjoint_left.2 fun z x y => ?_, fun 𝒰 ι _ t c a y F => ?_⟩
-  · have l : q ≤ p := fun v m => (a.1.1.mem_or_mem (a.1.2 (H q b v m))).resolve_left (K a x.1 x.2 y.2)
-    exact e ((a.2 b.1 l).antisymm l)
-  obtain ⟨q, i, l⟩ := Ideal.exists_minimalPrimes_le (M.le_centre y)
-  choose x e using fun i => d (a i)
-  have F := (M.free_iff y).1 (free_congr F fun i => mem_of_superset y (e i))
-  have L {a} (o : a ∉ q) := (M.notMem_centre y (a := a)).1 fun m => by
-    obtain ⟨𝒱, v, rfl⟩ := C q i
-    have := h.1.card_lt v (fun _ => ⟨s, an _⟩) ((M.free_iff v).2 (independent_option l (M.le_centre v M.ell_mem) m o F))
-    rw [Finite.card_option] at this; omega
-  have V : {z ∈ Y | 1 ≤ ‖(u q).1 z‖₊} ∈ 𝒰 := inter_mem y ((L (o q i)).mono fun _ => Eq.ge)
-  refine ⟨q, i, V, fun f a => ?_⟩
-  have N := M.one_le (le_frac (u q).2)
-  obtain ⟨g, a, b, ⟨z, m, o⟩, P⟩ := N.exists_peak (N.mem.2 a) (𝒰.nonempty_of_mem V)
-  obtain ⟨k, w, j, e⟩ := h.exists_extend M (u q).2 ⟨N.mem.1 a, b⟩
-  obtain ⟨a, E⟩ := d j
-  have E (z) (m : z ∈ Y) (l : 1 ≤ ‖(u q).1 z‖₊) : 1 ≤ ‖g z‖₊ ↔ 1 ≤ ‖a.1 z‖₊ := by simpa [(M.le (u q).2 z m).antisymm l] using ((lt_iff (e z m l)).trans (lt_iff (E z m))).not
-  filter_upwards [V, L (K i m.1 m.2 ((E z m.1 m.2).1 o))] with z m e using P z m ((E z m.1 m.2).2 e.ge)
-
-end Stage.Affinoid
 
 end SteinbergForms.Leaf

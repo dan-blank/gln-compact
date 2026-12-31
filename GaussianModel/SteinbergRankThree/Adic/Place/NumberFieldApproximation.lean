@@ -30,23 +30,4 @@ theorem Ordinary.exists_rational (h : Ordinary a) (free : (𝒱 : Filter ℕ) �
   exact (nullMatrix_iff.2 (near (k t)).2).mono 1 ((exists_norm_le_exp _ (.toSpanSingleton ℚ_[ℓ] (b t))).mono fun i l r _ k p =>
     .trans (le_of_eq (congrArg _ (by simp [Algebra.smul_def]; ring))) (l _ _ (k p)))
 
-theorem Ordinary.exists_hat (h : Ordinary a) (num : Qbar →+* Cl) :
-    ∃ (F : Type) (_ : Field F) (_ : NumberField F) (j : F →+* Qbar) (b : ∀ i, Matrix (ι i) (ι i) F), Adic.Levelwise b ∧
-      ∀ {L K : Lin} [World L] [Tensor K] [AdicAction (τ.outer 𝒱) K] {W : AllFields τ L} (D : Deep W 𝒱 K) (R : Chart ι), D.num.comp j = num.comp j →
-        D.hat (ulim 𝒱 fun m => ((W.wide j).act ((R.slice m).kernel fun i => b (m, i))).graph) = (ordMap K R a).graph := by
-  by_cases free : (𝒱 : Filter ℕ) ≤ atTop; swap
-  · exact ⟨ℚ, inferInstance, inferInstance, Rat.castHom _, fun _ => 0, fun _ => .zero, fun D => (free D.free).elim⟩
-  obtain ⟨J, _, c, b, l, le, e⟩ := h.exists_rational free num
-  obtain ⟨F, _, _, j, x, lies⟩ := exists_field c
-  obtain ⟨C, k⟩ := h.bounded
-  have o (t : J) := ordinary_pure ⟨_, le t C k _ (lt_add_one _)⟩ (num (c t))
-  replace l : Levelwise fun i => ∑ t, x t • (b t i).map (algebraMap ℚ F) := fun m => .sum fun t _ => ((l t m).map _).const_smul _
-  refine ⟨F, _, inferInstance, j, _, l, fun D R n => ?_⟩
-  have (i : τ.outer 𝒱) : (∑ t, x t • (b t i).map (algebraMap ℚ F)).map (D.num.comp j) = ∑ t, num (c t) • ((b t i).map (algebraMap ℚ ℚ_[ℓ])).map (algebraMap ℚ_[ℓ] Cl) := by
-    rw [n]; ext; simp [Matrix.sum_apply, lies]
-  rw [e, ← ordMap_sum R fun t _ => o t]
-  have k := D.hat_act j R (fun i => ∑ t, x t • (b t i).map (algebraMap ℚ F)) l
-  rw [funext this] at k
-  exact k (Ordinary.sum fun t _ => o t).bounded
-
 end SteinbergRankThree

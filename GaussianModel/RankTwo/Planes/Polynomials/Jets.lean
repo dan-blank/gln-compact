@@ -89,9 +89,6 @@ theorem rem_mul_of_dvd (p : IsPoly R f) (d : Q.DegLe f r) (e : ∀ᶠ i in τ.�
     𝒜.rem κ m (𝒜.mul κ f x) = 0 := by
   rw [rem, 𝒜.oper_mul q.rem p d h z l, 𝒜.oper_congr (q.rem.comp (.mul p)) (e.mono fun i e p => (modByMonic_eq_zero_iff_dvd (q.1 i)).2 (e.mul_right p))]; simp
 
-theorem quo_mul (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v) (l : v + t ≤ Nat.card κ) : 𝒜.quo κ m (𝒜.mul κ m x) = x := by
-  rw [quo, 𝒜.oper_mul q.quo q.poly q.degLe h z l]; simp [mul_divByMonic_cancel_left _ (q.1 _)]
-
 theorem multiples_eq (l : t ≤ v) (l' : v ≤ Nat.card κ) : 𝒜.multiples κ v m = (𝒜.mul κ m).image (𝒜.polys κ (v - t)) := by
   have z := sub_nonneg.2 l
   ext x; simp only [multiples, Lin.Sub.mem_inf, Lin.Map.mem_preimage, Lin.Sub.mem_bot, Lin.Map.mem_image]
@@ -216,13 +213,6 @@ theorem mem_of_jets (o : 𝒜.Stable Y) (h : x ∈ 𝒜.polys κ (∑ j ∈ s, �
 
 theorem eq_zero_of_jets (h : x ∈ 𝒜.polys κ (∑ j ∈ s, ε j)) (k : ∀ j ∈ s, 𝒜.jet κ (c j) (ε j) x = 0) : x = 0 :=
   𝒜.rem_of_mem (.equation p z) h ▸ (𝒜.rem_equation_eq_zero_iff p z d).2 k
-
-theorem exists_jet_eq (l : ∑ j ∈ s, ε j ≤ Nat.card κ) {y : α → κ → L.M} (h : ∀ j ∈ s, y j ∈ 𝒜.polys κ (ε j)) : ∃ x ∈ 𝒜.polys κ (∑ j ∈ s, ε j),
-    (∀ j ∈ s, 𝒜.jet κ (c j) (ε j) x = y j) ∧ ∀ Y : L.Sub Unit, 𝒜.Stable Y → (∀ j ∈ s, y j ∈ Y.pow κ) → x ∈ Y.pow κ := by
-  obtain ⟨x, a, e, b⟩ := 𝒜.exists_rem_eq (fun j n => .root (p j n) (z j n)) (fun j n k n' e => .root (p j n) (p k n') (d n n' e)) l fun j => 𝒜.affine κ 1 (-c j) (y j)
-  refine ⟨x, a, fun j n => ?_, fun Y o k => b Y o fun j n => 𝒜.oper_mem (.affine .one (p j n).neg) o (k j n)⟩
-  rw [𝒜.jet_eq_rem (p j n) (z j n), e j n, ← 𝒜.jet_eq_rem (p j n) (z j n), 𝒜.jet_eq (p j n), 𝒜.affine_affine .one (p j n) .one (p j n).neg]
-  simpa using 𝒜.mem_polys.1 (h j n)
 
 end
 

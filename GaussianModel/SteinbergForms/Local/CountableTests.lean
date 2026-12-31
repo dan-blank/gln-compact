@@ -16,11 +16,7 @@ abbrev scale (t : Λ → ℝ) : Test k Λ A :=
   { T with degree b := Real.exp (t (T.label b)) * T.degree b, degree_pos b := mul_pos (Real.exp_pos _) (T.degree_pos b),
            order a := Real.exp (t (T.label (T.factor a))) * T.order a }
 
-theorem count_scale (t) : (T.scale t).count j x = T.count j fun l => (x l).scale (t l) := rfl
-
 abbrev split : Test k (Fin T.n) A := { T with label b := b }
-
-theorem count_split : T.split.count j (fun b => x (T.label b)) = T.count j x := rfl
 
 abbrev Param := (Fin T.n → Λ × ℝ) × (Fin T.m → ℝ)
 

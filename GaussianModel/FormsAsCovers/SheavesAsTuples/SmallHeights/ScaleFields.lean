@@ -128,14 +128,6 @@ theorem smallHeights_iff : smallHeights 𝒰 L w A ↔ ∃ X, HasLim X ∧ (∀ 
   obtain ⟨Y, n, rfl⟩ := S.small_eq.le m
   exact S.exists_small n
 
-theorem boundedHeights_iff :
-    boundedHeights 𝒰 L w A ↔ A ∈ closure {A | ∃ X, HasLim X ∧ (∀ i, Bdl (X i)) ∧ (fun i => ht (X i)) =O[𝒰] w ∧ ulim 𝒰 X = A} := by
-  obtain ⟨S⟩ := Heights.nonempty_scale 𝒰 L pos
-  refine ⟨fun m => ?_, fun m => closure_minimal ?_ ((boundedHeights 𝒰 L w).closed ι) m⟩
-  · obtain ⟨Y, -, rfl⟩ := S.bounded_eq.le m
-    exact S.mem_closure Y
-  · rintro _ ⟨X, _, b, h, rfl⟩; exact boundedHeights_ulim_of_isBigO b h
-
 theorem boundedHeights_ulim_iff_tame [HasLim X] : boundedHeights 𝒰 L w (ulim 𝒰 X) ↔ Tame 𝒰 w X := by
   obtain ⟨S⟩ := Heights.nonempty_scale 𝒰 L pos
   obtain ⟨T, c, o⟩ := HasLim.exists_on X

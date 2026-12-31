@@ -14,7 +14,4 @@ theorem Shtukas.isEmpty_zero (Y : Shtukas n) (two : 2 ≤ frank n) : IsEmpty (Ze
 theorem riemannHypothesis_of_shtukas (Y : ∀ (n : ℕ) [HasField n], 2 ≤ frank n → Nonempty (Shtukas n)) : FormsOfAllRanks.Statement.RiemannHypothesis :=
   Cusp.riemannHypothesis_of fun n _ two => (Y n two).elim (·.isEmpty_zero two)
 
-theorem criticalLine_of_shtukas (Y : ∀ (n : ℕ) [HasField n], 2 ≤ frank n → Nonempty (Shtukas n)) : FormsOfAllRanks.Statement.CriticalLine :=
-  Cusp.criticalLine_of fun n _ two => (Y n two).elim (·.isEmpty_zero two)
-
 end Grand

@@ -22,33 +22,6 @@ namespace IntForm
 section
 variable {f : Λ → ℝ}
 
-theorem of_le (h : ∀ t v, f (t + v) + f (t - v) ≤ 2 * f t + 2 * f v) (k : ∀ t, f (t + t) = 4 * f t) : f ∈ intForms Λ := fun t v => by
-  have := h (t + v) (t - v)
-  rw [add_add_sub_cancel, add_sub_sub_cancel, k, k] at this
-  linarith [h t v]
-
-theorem of_ge (h : ∀ t v, 2 * f t + 2 * f v ≤ f (t + v) + f (t - v)) (k : ∀ t, f (t + t) = 4 * f t) : f ∈ intForms Λ :=
-  neg_mem_iff.1 (of_le (fun t v => by simp only [Pi.neg_apply]; linarith [h t v]) (by simp [k]))
-
-theorem induct {p : Λ → Prop} {s : Set Λ} (gen : Submodule.span ℤ s = ⊤) (zero : p 0) (mem : ∀ t ∈ s, p t) (sub : ∀ t v, p t → p v → p (t - v)) (t) : p t :=
-  (Submodule.span_le (p := (AddSubgroup.ofSub {t | p t} ⟨0, zero⟩ fun t a v b => sub_eq_add_neg t v ▸ sub t v a b).toIntSubmodule)).2 mem (gen.ge trivial)
-
-theorem of_ereal {d : Λ → EReal} {s : Set Λ} (top : ∀ t, d t ≠ ⊤) (zero : d 0 ≠ ⊥) (gen : Submodule.span ℤ s = ⊤) (fin : ∀ t ∈ s, d t ≠ ⊥)
-    (h : ∀ t v, 2 * d t + 2 * d v ≤ d (t + v) + d (t - v)) (k : ∀ t, d (t + t) = 4 * d t) : ∃ f ∈ intForms Λ, ∀ t, d t = f t := by
-  have all : ∀ t, d t ≠ ⊥ := induct gen zero fin fun t v a b e => by
-    have := h t v
-    rw [e, ← EReal.coe_toReal (top t) a, ← EReal.coe_toReal (top v) b, EReal.add_bot] at this
-    exact (EReal.bot_lt_coe (2 * (d t).toReal + 2 * (d v).toReal)).not_ge this
-  lift d to Λ → ℝ using fun t => ⟨top t, all t⟩
-  exact ⟨d, of_ge (fun t v => EReal.coe_le_coe_iff.1 (h t v)) fun t => EReal.coe_injective (k t), fun _ => rfl⟩
-
-theorem of_ennreal {d : Λ → ℝ≥0∞} {s : Set Λ} (zero : d 0 ≠ ⊤) (gen : Submodule.span ℤ s = ⊤) (fin : ∀ t ∈ s, d t ≠ ⊤)
-    (h : ∀ t v, d (t + v) + d (t - v) ≤ 2 * d t + 2 * d v) (k : ∀ t, d (t + t) = 4 * d t) : (∀ t, d t ≠ ⊤) ∧ (fun t => (d t).toReal) ∈ intForms Λ := by
-  have all : ∀ t, d t ≠ ⊤ := induct gen zero fin fun t v a b => ne_top_of_le_ne_top (by finiteness) (le_add_self.trans (h t v))
-  refine ⟨all, of_le (fun t v => ?_) (by simp [k])⟩
-  simpa [ENNReal.toReal_add, ENNReal.mul_ne_top, all] using ENNReal.toReal_mono (by simp [ENNReal.mul_ne_top, all]) (h t v)
-
-theorem comp {Λ' : Type*} [AddCommGroup Λ'] (h : f ∈ intForms Λ) (u : Λ' →+ Λ) : (fun t => f (u t)) ∈ intForms Λ' := fun t v => by simpa using h (u t) (u v)
 theorem zero (h : f ∈ intForms Λ) : f 0 = 0 := by have := h 0 0; simp at this; linarith
 theorem neg (h : f ∈ intForms Λ) (t) : f (-t) = f t := by have := h 0 t; simp [zero h] at this; linarith
 
@@ -98,11 +71,6 @@ theorem eval_quad {D : Type*} (P : Mixture D) (u : D → J → ℝ) (h : ∀ i j
   simp only [trace, diag, Matrix.mul_apply, ← h, ← eval_const_mul, ← eval_fun_sum, quad, dotProduct, mulVec, Finset.mul_sum]
   congr! 4; ring
 
-omit [DecidableEq J] in
-theorem exists_of_posSemidef (h : X.PosSemidef) : ∃ P : Mixture (J → ℝ), ∀ i j, (P.eval fun s => s i * s j) = X i j := by
-  obtain ⟨n, v, rfl⟩ := posSemidef_iff_eq_sum_vecMulVec.1 h
-  exact ⟨∑ k, dirac (v k), by simp [Matrix.sum_apply, vecMulVec_apply]⟩
-
 open scoped MatrixOrder in
 theorem exists_sub_posSemidef (h : X.PosDef) : ∃ c : ℝ≥0, 0 < c ∧ (X - (c : ℝ) • 1).PosSemidef := by
   cases subsingleton_or_nontrivial (Matrix J J ℝ)
@@ -122,15 +90,6 @@ end
 
 theorem eval_eq_trace {f} (h : f ∈ intForms _) : P.eval f = (IntForm.matrix f * P.moment).trace := by
   simpa only [IntForm.quad_matrix h] using eval_quad P (fun t i => t i) (X := P.moment) (fun _ _ => rfl) (IntForm.matrix f)
-
-theorem agree_iff_moment : Agree (intForms _) P P' ↔ P.moment = P'.moment := 
-  ⟨fun h => Matrix.ext fun i j => h _ fun t v => by simp; ring, fun h f m => by rw [eval_eq_trace m, eval_eq_trace m, h]⟩
-
-theorem posSemidef_moment : P.moment.PosSemidef := by
-  induction P using induction with
-  | zero => simpa using .zero
-  | add _ _ a b => simpa using a.add b
-  | single t c => rw [moment_smul, moment_dirac]; exact (posSemidef_vecMulVec_self_star fun i => (t i : ℝ)).smul c.2
 
 theorem moment_basis : moment (∑ j : J, dirac (Pi.single j 1)) = 1 := by ext; simp [moment, Pi.single_apply, one_apply]
 
@@ -179,12 +138,6 @@ theorem exists_moment (h : X.PosDef) : ∃ P, Positive (intForms (J → ℤ)) P 
   obtain ⟨P, e⟩ := exists_near k (c := c / 2) (by positivity)
   refine ⟨_, (positive_basis.smul (half_pos p)).add_left P, ?_⟩
   rw [moment_add, moment_smul, moment_basis, e]; push_cast; module
-
-theorem positive_iff_moment : Positive (intForms _) P ↔ P.moment.PosDef := by
-  refine ⟨fun h => ?_, fun h => let ⟨R, p, e⟩ := exists_moment h; p.mono (agree_iff_moment.2 e).le⟩
-  obtain ⟨c, p, R, a⟩ := h.exists_smul_le (∑ j, dirac (Pi.single j 1))
-  rw [agree_iff_moment.1 a, moment_add, moment_smul, moment_basis]
-  exact (PosDef.one.smul (NNReal.coe_pos.2 p)).add_posSemidef posSemidef_moment
 
 end Mixture
 

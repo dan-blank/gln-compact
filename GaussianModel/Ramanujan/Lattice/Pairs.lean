@@ -157,10 +157,6 @@ theorem on_iff_ofSub : z.LiesOnComponent₂ (g • std F.O F.K n) ↔ ∃ (U V :
   simp only [← u, ← v, level_ofSub, ← extend_smul_std, level_map] at e
   exact ⟨U, V, ofSub_le_ofSub.1 (u ▸ v ▸ z.le), frob_ofSub_le.1 (u ▸ v ▸ z.frob_le), by omega, by omega, Pair.ext u v⟩
 
-theorem between_ofSub {l : U ≤ V} {f u v} {P Q : Submodule F.𝔽 (Fin n → F.𝔽)} : (ofSub g l f u v).Between (.ofSub _ g P) (.ofSub _ g Q) ↔
-    .span k ((algebraMap F.𝔽 k ∘ ·) '' P) ≤ U ∧ V ≤ .span k ((algebraMap F.𝔽 k ∘ ·) '' Q) := by
-  simp only [Between, extend_ofSub, ofSub_lower, ofSub_upper, ofSub_le_ofSub]
-
 variable (k) in
 @[simps] def rational (l : A ≤ B) (a : A.level = 0) (b : B.level = 1) : Pair F k n :=
   ⟨A.extend k, B.extend k, by simpa, by simpa, by simpa, by simpa⟩

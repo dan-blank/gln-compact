@@ -108,17 +108,6 @@ theorem Grid.frames [𝓜.S.Smooth] [IsRich N] {K₁ K' : Lin} [Tensor K₁] [Va
     R.two u q both (.mono_left (Set.union_subset_union (sub _) (sub _)) (((own _).union_right (far.mono le_sup_left le_sup_right)).union_left
       ((far.symm.mono le_sup_left le_sup_right).union_right (own _)))) two⟩
 
-theorem Copies.kunneth_diag [𝓜.S.Smooth] [IsRich N] (q : ℚ →+* IntegralOperators K) (int : Integrable e) (symm : ∀ g, e g⁻¹ = e g) {X : Bool → Frames K n} {U : Bool → Set Site}
-    (p : ∀ c, (X c).Path (U c) (ground B (f.comp i))) (rat : ∀ c, (X c).IsRational (W.diag one_pos) (IsLimit f W) (U c) (p c).rel) (count : V.Countable)
-    (off : ∀ c, Disjoint (U c ∪ (p c).sites) V) (apart : Disjoint (U true ∪ (p true).sites) (U false ∪ (p false).sites)) {y : Fin B.r → Terms B i V}
-    (basis : ∀ a, (y a).toCyc = (B.y a).map (.uprod B.𝒰 fun _ => i)) : ∃ z : Bool → Fin B.r → ℝ,
-      (∀ c (y' : Terms B i V), (p c).One B.𝒰 e (threshold 𝓜.S (max (p true).size (p false).size) (p c).path.length y'.size) y'.toCyc (f <| y'.term ·)
-        (∑ a, ∑ b, z c a * B.matrix⁻¹ a b * Cyc.pair ((udiag B.𝒰 N).compPartialFieldEmb (ground B i)) e y'.toCyc (y b).toCyc)) ∧
-      ∀ R : Frames.Box X, R.Two B.𝒰 e (threshold₂ 𝓜.S (max (p true).size (p false).size) (p true).path.length (p false).path.length) (p true) (p false)
-        (∑ a, ∑ b, z true a * B.matrix⁻¹ a b * z false b) :=
-  let ⟨_, _, _, _, _, scales, same, lim, ⟨G⟩⟩ := Γ.exists_grid W
-  G.frames (W.isScalingEmbedding₂ one_pos) scales same Γ.tame.choose_spec.trivialValuation lim q int symm p rat count off apart basis
-
 theorem Copies.kunneth [𝓜.S.Smooth] [IsRich N] (q : ℚ →+* IntegralOperators W.K) (int : Integrable e) (symm : ∀ g, e g⁻¹ = e g) {X : Bool → Frames W.K n} {U : Bool → Set Site}
     (p : ∀ c, (X c).Path (U c) (ground B (((W.diag one_pos).comp f).comp i)))
     (rat : ∀ c, (X c).IsRational (.id _) (IsLimit f W) (U c) (p c).rel) (count : V.Countable)

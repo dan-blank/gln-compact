@@ -72,12 +72,6 @@ theorem exists_tendsto [SemilatticeSup J] (Q : TorsionPair K ι) (m : Monotone Y
 
 end TorsionPair
 
-theorem isComplete_Icc (w : X ≲ Z) : IsComplete (Set.Icc Z X) := by
-  by_cases l : Z ≤ X
-  · convert (TorsionPair.isometry_val (Q := ⟨X, Z, l, w⟩)).isUniformInducing.isComplete_range
-    exact Subtype.range_coe.symm
-  · simpa [Set.Icc_eq_empty l] using isCompact_empty.isComplete
-
 theorem exists_tendsto_of_monotone [SemilatticeSup J] (m : Monotone Y) (h : ∀ j, Y j ≤ X) (i : J) (w : X ≲ Y i := by within) :
     ∃ M, Tendsto Y atTop (𝓝 M) := TorsionPair.exists_tendsto ⟨X, Y i, h i, w⟩ (.inl m) i fun j l => ⟨m l, h j⟩
 
@@ -115,9 +109,6 @@ theorem mem_closure [Nonempty J] (d : Directed (· ≤ ·) Y) : modSup Y ∈ clo
   refine squeeze_zero' (by simp [add_nonneg]) (w.mono fun F w => ?_) ((tendsto_iff_len w).1 y.tendsto)
   rw [len_of_le (k F)]; exact add_le_add (by simp) (len_mono_right _ (l F) w.2)
 
-theorem of_directed [Nonempty J] (d : Directed (· ≤ ·) Y) (c : IsClosed P) (h : ∀ j, Y j ∈ P) : modSup Y ∈ P :=
-  closure_minimal (Set.range_subset_iff.2 h) c (y.mem_closure d)
-
 theorem exists_near [Nonempty J] (d : Directed (· ≤ ·) Y) (e : 0 < ε) : ∃ j, modSup Y ≲ Y j ∧ len (modSup Y) (Y j) < ε := by
   obtain ⟨_, ⟨a, b⟩, j, rfl⟩ := mem_closure_iff_nhds.1 (y.mem_closure d) _ ((eventually_within _).and (eventually_len_lt _ e))
   exact ⟨j, a.2, b.2⟩
@@ -134,13 +125,6 @@ theorem apply (f : K.Mod ι → K.Mod κ) (s : ∀ M N, f (M ⊔ N) = f M ⊔ f 
   exact ⟨⟨_, t⟩, t.limUnder_eq⟩
 
 end HasSup
-
-theorem tendsto_modSup [SemilatticeSup J] (m : Monotone Y) (h : ∀ j, Y j ≤ X) (i : J) (w : X ≲ Y i := by within) :
-    Tendsto Y atTop (𝓝 (modSup Y)) := by
-  have : Nonempty J := ⟨i⟩
-  have y := hasSup_of_le h i w
-  obtain ⟨M, t⟩ := exists_tendsto_of_monotone m h i w
-  rwa [(y.le_iff.2 (m.ge_of_tendsto t)).antisymm (le_of_tendsto' t y.le)]
 
 theorem exists_isGreatest (c : IsClosed P) (s : ∀ M ∈ P, ∀ N ∈ P, M ⊔ N ∈ P) (z : Z ∈ P) (h : ∀ M ∈ P, M ≤ X) (w : X ≲ Z := by within) :
     ∃ M, IsGreatest P M :=
@@ -182,9 +166,6 @@ theorem mem_closure [Nonempty J] (d : Directed (· ≥ ·) Y) : modInf Y ∈ clo
   refine squeeze_zero' (by simp [add_nonneg]) (w.mono fun F w => ?_) ((tendsto_iff_len w).1 y.tendsto)
   rw [len_of_le (k F)]; exact add_le_add (len_mono_left (l F) _ w.1) (by simp)
 
-theorem of_directed [Nonempty J] (d : Directed (· ≥ ·) Y) (c : IsClosed P) (h : ∀ j, Y j ∈ P) : modInf Y ∈ P :=
-  closure_minimal (Set.range_subset_iff.2 h) c (y.mem_closure d)
-
 theorem exists_near [Nonempty J] (d : Directed (· ≥ ·) Y) (e : 0 < ε) : ∃ j, Y j ≲ modInf Y ∧ len (Y j) (modInf Y) < ε := by
   obtain ⟨_, ⟨a, b⟩, j, rfl⟩ := mem_closure_iff_nhds.1 (y.mem_closure d) _ ((eventually_within _).and (eventually_len_lt _ e))
   exact ⟨j, a.1, b.1⟩
@@ -202,13 +183,6 @@ theorem apply (f : K.Mod ι → K.Mod κ) (s : ∀ M N, f (M ⊓ N) = f M ⊓ f 
 
 end HasInf
 
-theorem tendsto_modInf [SemilatticeSup J] (m : Antitone Y) (h : ∀ j, X ≤ Y j) (i : J) (w : Y i ≲ X := by within) :
-    Tendsto Y atTop (𝓝 (modInf Y)) := by
-  have : Nonempty J := ⟨i⟩
-  have y := hasInf_of_le h i w
-  obtain ⟨M, t⟩ := exists_tendsto_of_antitone m h i w
-  rwa [(y.le_iff.2 (m.le_of_tendsto t)).antisymm' (ge_of_tendsto' t y.le)]
-
 theorem exists_isLeast (c : IsClosed P) (s : ∀ M ∈ P, ∀ N ∈ P, M ⊓ N ∈ P) (z : Z ∈ P) (h : ∀ M ∈ P, X ≤ M) (w : Z ≲ X := by within) :
     ∃ M, IsLeast P M :=
   have y := hasInf_of_le (fun M : P => h M.1 M.2) ⟨Z, z⟩ w
@@ -223,13 +197,5 @@ theorem exists_isGreatest_zero {f : K.Mod ι → ℝ} (l : Z ≤ X) (z : f Z ≤
   obtain ⟨M, m, g⟩ := exists_isGreatest (c.preimage_isClosed_of_isClosed isClosed_Icc (isClosed_Iic (a := 0)))
     (fun M m N n => ⟨⟨le_sup_of_le_left m.1.1, sup_le m.1.2 n.1.2⟩, (s M m.1.2 N n.1.2).trans (add_nonpos m.2 n.2)⟩) ⟨⟨le_rfl, l⟩, z⟩ (fun _ m => m.1.2) w
   exact ⟨M, ⟨m.1.2, m.2⟩, fun N n => le_sup_right.trans (g ⟨⟨le_sup_left, sup_le l n.1⟩, (s Z l N n.1).trans (add_nonpos z n.2)⟩)⟩
-
-theorem exists_limit_twist {Y : ℕ → K.Mod ι} {e : ℕ → ℝ} (z : Tendsto e atTop (𝓝 0))
-    (h : ∀ m n, m ≤ n → twist (e m) (Y m) ≤ Y n ∧ twist (e m) (Y n) ≤ Y m) :
-    ∃ M, Tendsto Y atTop (𝓝 M) ∧ ∀ n, twist (e n) (Y n) ≤ M ∧ twist (e n) M ≤ Y n := by
-  have k m n : twist (e m) (Y m) ≤ twist (-e n) (Y n) := (h m _ (le_max_left m n)).1.trans (twist_le_iff.1 (h n _ (le_max_right m n)).2)
-  have y := hasSup_of_le (k · 0) 0 (by simp)
-  have b n := And.intro (y.le n) (twist_le_iff.2 (y.le_iff.2 (k · n)))
-  exact ⟨_, tendsto_of_twist_le z (.of_forall b), b⟩
 
 end RankTwoForms.ValuedField

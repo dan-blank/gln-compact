@@ -140,9 +140,6 @@ theorem Embeds.scale (e : F.Embeds R f) (l : F.IsFar a b s w)
     (h : ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, S.const X → f' (S.const.toLin X) = f (S.const.toLin (S.act (.ofLegs s w) X))) : F.EmbedsAt R f' a b :=
   .asymptotic (by simpa using (embeds_iff.1 e).act _ h) l.asymptotic_fst l.asymptotic_snd
 
-theorem Embeds.exists_at (e : F.Embeds R f) (l : F.IsFar a b s w) : ∃ f', F.EmbedsAt R f' a b :=
-  let ⟨f', h⟩ := exists_comp f _ (S.const_act (.ofLegs s w)); ⟨f', e.scale l h⟩
-
 theorem EmbedsAt.exists_mirror (e : F.EmbedsAt R f a b) : ∃ f', F.EmbedsAt R f' b a :=
   let ⟨f', h⟩ := exists_comp f _ S.const_mirror; ⟨f', e.mirror h⟩
 

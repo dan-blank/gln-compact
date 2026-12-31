@@ -72,24 +72,6 @@ theorem tendsto_far {ξ : Maass.PPoint N.field Ω} (keeps : KeepsRanks (fun X =>
   simp only [eq] at t
   exact tendsto_nhds_unique (lim (𝔽.le b) X) ((tendsto_const_nhds.congr fun z => (𝓔.rk_act_inf z (𝔽.le b) X).symm).congr_dist t)
 
-theorem exists_emb_of_stable {x : Point K Ω} (const : ∀ ⦃ι : Type⦄ [Finite ι] (X : k.Sub ι), x (𝓔.const X) = j X)
-    (keeps : KeepsRanks (fun X => x (𝓔.old X)) (translateRankTests N)) {φ : Z} (ne : Z.pos φ ≠ 0)
-    (stable : ∀ ⦃ι : Type⦄ [Finite ι] (X Y : K.Sub ι), rk (x (𝓔.act φ X) ⊓ x (𝓔.act φ Y)) = rk (x X ⊓ x Y)) :
-    ∃ σ : SitedFieldEmbedding K Ω, ∀ ⦃ι : Type⦄ [Finite ι] (X : K.Sub ι), σ X = x X := by
-  have far : Tendsto (fun n : ℕ => φ ^ n) atTop (cocompact Z) := tendsto_cocompact_of_tendsto_dist_comp_atTop 1 <|
-    tendsto_atTop_mono (fun n => le_trans (by simp) (Z.abs_pos_sub_le _ _)) (tendsto_natCast_atTop_atTop.atTop_mul_const (abs_pos.2 ne))
-  have pairs {ι : Type} [Finite ι] {A : L.Sub ι} (a : N.field A) (X) : rk (x (𝓔.old A) ⊓ j X) = rk (𝓔.old A ⊓ 𝓔.const X) := by
-    have same (n : ℕ) : rk (x (𝓔.old (N.act (φ ^ n) A)) ⊓ j X) = rk (x (𝓔.old A) ⊓ j X) := by
-      induction n with
-      | zero => rw [pow_zero, N.act.one_apply a]
-      | succ n i => rw [← i, ← const, eq_comm, ← stable, 𝓔.act_const, 𝓔.act_original _ (N.act.mem _ a), pow_succ, N.act.mul_apply _ _ a]
-    exact tendsto_const_nhds_iff.1 (((tendsto_far 𝓔 (ξ := (x.toPPoint ⊤).comp 𝓔.old.toPPoint fun _ _ _ _ => trivial) keeps
-      (fun _ _ _ n => (congrArg (x ·) (𝓔.eq_const_base n)).trans (const _)) a X).comp far).congr same)
-  have ranks {ι κ : Type} [Finite ι] [Finite κ] (f : GaussianFoundations.Mat ι κ) (Y) : rk (Y.map f) ≤ rk ((x Y).map f) := le_of_forall_pos_le_add fun ε e => by
-    obtain ⟨α, _, A, C, a, h⟩ := GroundFieldExtension.exists_pair 𝓔 f Y (div_pos e three_pos)
-    exact (h x j (const ·) (by rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, pairs a, x.rk_eq]; linarith)).trans (by linarith)
-  exact ⟨x.toSitedFieldEmbedding fun _ _ X Y => by simpa [← Lin.Sub.sup_eq_map] using ranks (.fst + .snd) (X.prod Y), fun _ _ _ => rfl⟩
-
 def _root_.SteinbergRankThree.Origin.Stretch.stretchRankTests {O : Origin} {Θ : Integers.Theta O.L} (S : O.Stretch) (N : Cover Θ Z) : Set (RankTest S.L) :=
   (fun t => ⟨t.1, t.2.1, t.2.2.1, S.leg N t.2.2.2⟩) '' SteinbergForms.translateRankTests N
 

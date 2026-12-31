@@ -102,7 +102,6 @@ theorem realDim_map_eq₂ (h : ∀ v ∈ A, g v = 0 → v = 0) : rdim Λ (A.map 
 
 theorem excess_eq_zero_of_le₂ (h : A ≤ B) : exc A B = 0 := by rw [exc, inf_of_le_left h, sub_self]
 theorem excess_of_ge₃ (h : B ≤ A) : exc A B = rdim Λ A - rdim Λ B := by rw [exc, inf_of_le_right h]
-theorem excess_le_rdim₂ : exc A B ≤ rdim Λ A := by simp [exc]
 theorem excess_inf₃ : exc A (B ⊓ B') = exc A B + exc (A ⊓ B) B' := by rw [exc, exc, exc, inf_assoc]; ring
 
 section
@@ -153,8 +152,6 @@ theorem rdim_map_form_eq_dim_sub (o : α → C) : rdim Λ ((x.sol W).map (x.form
 theorem loss_nonneg : 0 ≤ x.loss y s g := Finset.sum_nonneg fun _ _ => excess_nonneg₅
 theorem le_loss {j} (h : j ∈ s.insertNone) : exc ((x.part j).map g) (y.part j) ≤ x.loss y s g :=
   Finset.single_le_sum (f := fun j => exc ((x.part j).map g) (y.part j)) (fun _ _ => excess_nonneg₅) h
-theorem loss_mono (h : s ⊆ t) : x.loss y s g ≤ x.loss y t g := Finset.sum_le_sum_of_subset_of_nonneg (Finset.insertNone.monotone h) fun _ _ _ => excess_nonneg₅
-
 theorem loss_comp [FinDim Λ y.top] : x.loss z s (g' ∘ₗ g) ≤ x.loss y s g + y.loss z s g' := by
   rw [loss, loss, loss, ← Finset.sum_add_distrib]; gcongr with j
   grw [map_comp, excess_triangle₅ ((y.part j).map g'), excess_map_le₄]

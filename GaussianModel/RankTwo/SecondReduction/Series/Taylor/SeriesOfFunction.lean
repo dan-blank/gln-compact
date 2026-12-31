@@ -19,9 +19,6 @@ theorem into_Γ {X : L.Sub Unit} (a : Q.curve.Alg X) (o : On G.sitesᶜ X) (p : 
   obtain ⟨δ, d, small⟩ := Taylor.exists_small (· * M) (c := ε) (by simpa)
   exact (into_of_follows (.tr (P := ⊤) (Q.mem_of_alg a)) (fun t => Θ.on_tr t (Q.mem_of_alg a) o) (G.follows_Γ a o d) d.le p fun u => top ⟨u, rfl⟩).mono small.le
 
-theorem into_D (d : Disjoint F.sites G.sites) (q : Profile φ) (p : Profile ψ) (c : Continuous ψ) (e : 0 < ε) : Φ.Into G ψ ε (fun u => lat (Φ.probe F φ u)) (F.D G φ) := by
-  simpa only [F.tr_K q] using! into_Γ (Φ := Φ) (F.alg_K φ) (On.compl (F.on_K φ) d.symm) p c e
-
 theorem isTaylor_Γ {X : L.Sub Unit} (a : Q.curve.Alg X) (o : On G.sitesᶜ X) (p : Profile ψ) (c : Continuous ψ) (l : w ≤ G.width) (e : 0 < ε)
     (h : rk X * mass ψ + h0 ⊥ X (w - mass ψ) ≤ h0 ⊥ X w + ε) : Φ.IsTaylor G ψ ε (fun u => lat (Φ.far (fun t => Θ.tr t X) u)) (G.raw.Γ X ⊓ G.T w) := by
   have f : Q.IsFn ⊤ fun t => Θ.tr t X := .tr (Q.mem_of_alg a)
@@ -45,10 +42,6 @@ theorem isTaylor_D_T (d : Disjoint F.sites G.sites) (t : Q.Tame φ) (p : Profile
   rw [Factor.D_inf_T d]; refine z.congr fun u => ?_
   simp only [(Θ.tr _).map_inf (F.K_mem φ) (F.T_mem w), F.tr_K t.profile, F.tr_T]
   rw [Φ.far_inf (.K (P := ⊤) F t.profile) (.const (P := ⊤) trivial), far_const]
-
-theorem isTaylor_D (d : Disjoint F.sites G.sites) (t : Q.Tame φ) (p : Profile ψ) (c : Continuous ψ) (m : mass φ ≤ F.width)
-    (m' : comass φ + mass ψ ≤ G.width) (e : Q.E φ / F.width < ε) : Φ.IsTaylor G ψ ε (fun u => lat (Φ.probe F φ u)) (F.D G φ) := by
-  simpa using isTaylor_D_T (Φ := Φ) d t p c m le_rfl m' le_rfl e
 
 theorem isTaylor_of_uniform {M m} (a : Q.IsFn P A) (o : ∀ t, On F.sitesᶜ (A t)) (f : F.Follows ε U A) (u : F.Uniform m ε (grk A) U) (e : 0 ≤ ε)
     (p : Profile ψ) (top : ∀ u, ψ u ≤ M) (l : mass ψ ≤ M) (k : mass ψ ≤ m) : Φ.IsTaylor F ψ (ε * M) (fun u => lat (Φ.far A u)) U := by
@@ -96,9 +89,5 @@ protected theorem Analytic.far (a : Q.IsFn P A) (o : ∀ t, On S (A t)) : Φ.Ana
       len (lat (Φ.far A u)) (lat (Φ.far B u) ⊔ ball θ) ≤ ε := by
     grw [Taylor.len_lat_lat _ _ p, reducedExcess_le_excess _ _ p, Φ.excess_far_le a b (n.mono fun _ => (excess_le_dist₂ ..).trans), mul_div_cancel₀ _ p.ne']
   exact ⟨T, _, c, cost_analytic_lat_far b k t, fun u _ => ⟨h a.toTop b near u, h b a.toTop (by simpa only [dist_comm] using near) u⟩⟩
-
-protected theorem Analytic.probe (p : Profile φ) (s : F.sites ⊆ S) : Φ.Analytic S fun u => lat ((Φ.probe F φ u).pow ι) :=
-  have k : Q.IsFn ⊤ fun t => F.K (shift t φ) := .K F p
-  (Analytic.far (k.pow (κ := ι)) fun _ => Class.pow _ (On.mono (F.on_K _) s)).congr fun u => by rw [Φ.far_pow k]
 
 end RankTwoForms.Integers.HugePrime

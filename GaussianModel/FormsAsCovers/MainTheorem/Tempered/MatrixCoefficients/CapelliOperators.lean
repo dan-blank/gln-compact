@@ -57,9 +57,6 @@ theorem commute_rightF {D} (m : D ∈ envelope n) (e a b) : Commute D (rightF e 
 theorem rightF_mixed (ne : e ≠ e') (a b c d : Fin n) : Commute (rightF e a b) (rightF e' c d) :=
   commute_traceless (fun _ _ => (commute_traceless (fun _ _ => (isField_right ..).commute (isField_right ..) (absurd · ne.symm)) a b).symm) c d
 
-theorem commute_leftF_of_ne (ne : e ≠ e') (a b c d : Fin n) : Commute (leftFunDerivation e a b) (leftFunDerivation e' c d) :=
-  commute_traceless (fun _ _ => (commute_traceless (fun _ _ => (isField_left ..).commute (isField_left ..) (absurd · ne.symm)) a b).symm) c d
-
 def flip : Weights n ≃ₗ[ℂ] Weights n := .ofInvolutive
   { toFun f := ⟨fun g => f fun a b => g b a, fun g d => ContDiffAt.comp (g := f) g (f.smooth ((Matrix.det_transpose (.of g)).trans_ne d)) (by fun_prop),
       fun g d => f.eq_zero ((Matrix.det_transpose (.of g)).trans d)⟩

@@ -43,12 +43,6 @@ end
 variable {P P' P₀ A A' 𝔽 : Type} [Divisors P] [Divisors P'] [Divisors P₀] {n : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [IsGauss (Fld n)] [RankOne n]
   {c : P → Chain n} {c' : P' → Chain n} {c₀ : P₀ → Chain n} {ℓ : (P₀ → ℝ) →ₗ[ℝ] P → ℝ} {ℓ' : (P₀ → ℝ) →ₗ[ℝ] P' → ℝ}
 
-theorem posPart_pencil (c : P → Chain n) (𝔭) : (fast c - (Graph.step 𝔭)⁻¹ • Summit.Cover.leg c 𝔭)⁺ = fast c := funext fun p => by
-  have := Graph.GraphBandOrders.step_pos (v := 𝔭)
-  obtain z | z := (Summit.Cover.leg_nonneg c 𝔭 p).eq_or_lt'
-  · simpa [z] using! div_nonneg (c p).z_nonneg (Nat.cast_nonneg _)
-  · simp [fast_eq.2 (Summit.Cover.sharp_of_leg z)]; positivity
-
 variable (c₀) in
 def ArePencils (u v : units P₀) : Prop := ∀ {P : Type} [Divisors P] {c : P → _} {ℓ}, IsAbove c₀ c ℓ → ∀ t > (0 : ℝ), t • (t⁻¹ • ℓ u)⁺ = fast c ∧ t • (t⁻¹ • ℓ v)⁺ = slow c
 
@@ -57,16 +51,6 @@ theorem ArePencils.mem {u v} (h : ArePencils c₀ u v) : -u.1 ∈ polar c₀ ∧
     ⟨u.1⁺ - u.1, g, ⟨⟨pos, sub_nonneg.2 (le_posPart _)⟩, by simp [e]⟩, by rw [e]; abel⟩
   have := h (ℓ := .id) ⟨id, id, ⟨rfl, rfl⟩, fun _ => rfl, fun _ => rfl, fun _ => rfl, id⟩ 1 one_pos
   exact ⟨key (1, 0) (by simp [Prod.le_def]) (by simpa using this.1), key (0, 1) (by simp [Prod.le_def]) (by simpa using this.2)⟩
-
-theorem exists_pencils (k : IsChains c₀) (𝔭 : GaussianFoundations.Ideles.Place (Fld n)) : ∃ u v, ArePencils c₀ u v := by
-  have s := (Graph.GraphBandOrders.step_pos (v := 𝔭)).ne'
-  have unit {c : P₀ → Chain n} (f u) : fast c - (Graph.step 𝔭)⁻¹ • Summit.Cover.leg c 𝔭 ∈ units P₀ :=
-    Set.mem_of_eq_of_mem (funext fun p => by dsimp [fast, Summit.Cover.leg]; field_simp; ring) (neg_mem (Period.Plain.leg_convex (c := c) f u 𝔭).1)
-  refine ⟨⟨_, unit k.fixed (unit_fast k)⟩, (fdeg n : ℝ) • ⟨_, unit (k.fixed · |>.isFixed_fieldMirror) (unit_slow k)⟩, fun {P _ c ℓ} l t pos => ?_⟩
-  have smul {t : ℝ} (p : 0 ≤ t) (u : P → ℝ) : (t • u)⁺ = t • u⁺ := funext fun _ => by simp [posPart_def, mul_max_of_nonneg _ _ p]
-  simp only [smul (inv_nonneg.2 pos.le), smul_inv_smul₀ pos.ne', Submodule.coe_smul, map_smul, map_sub, l.leg, l.leg', l.poles, posPart_pencil, true_and]
-  have e {P : Type} (c : P → Chain n) : fast (c · |>.fieldMirror) = (fdeg n : ℝ)⁻¹ • slow c := funext fun _ => by simp [fast, slow, Chain.fieldMirror_z, inv_mul_eq_div]
-  rw [e, map_smul, l.poles.2, ← e, smul (Nat.cast_nonneg _), posPart_pencil, e, smul_inv_smul₀ (FormsAsCovers.Cover.Link.field_degree_pos (n := n)).ne']
 
 variable [Ring A] [Ring A'] [Ring 𝔽] [Algebra ℚ A] [Algebra ℚ A'] [Algebra ℚ 𝔽] {d d' : ℕ} {F : Tests.Filtration (convex P) d A}
   {F' : Tests.Filtration (convex P') d' A'}

@@ -61,9 +61,6 @@ theorem flat_proj : D.proj.ring.Flat := RingHom.flat_algebraMap_iff.2 inferInsta
 
 instance [X.Projective] : D.cover.Projective := .of_finite D.proj D.finite_proj Function.bijective_id Ideal.le_radical
 
-theorem polarises {g : X.G} (hg : X.Polarises g) : D.cover.Polarises g :=
-  hg.comap D.proj D.finite_proj.to_isIntegral Function.injective_id Ideal.le_radical (hg.ample.comap D.proj Function.surjective_id)
-
 def w : D.cover.A := (⟨0, 1⟩ : QuadraticAlgebra X.A D.Q D.f)
 
 theorem w_mem : D.w ∈ D.cover.deg (D.proj.deg h) := ⟨zero_mem _, show (1 : X.A) ∈ X.deg (h - h) by simpa using X.one_mem⟩

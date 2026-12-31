@@ -29,29 +29,11 @@ theorem antitone_gap (X Y : (lin E).Sub Unit) : Antitone (gap · X Y) := fun _ _
 
 @[fun_prop] theorem measurable_gap (X Y : (lin E).Sub Unit) : Measurable (gap · X Y) := (antitone_gap X Y).measurable
 
-theorem gap_le_one (s X) (Y : (lin E).Sub Unit) : gap s X Y ≤ 1 := by
-  unfold gap; linarith [rk_nonneg X, rksQuot_nonneg s X (exists_int_idem Y).choose]
-
 @[simp] theorem gap_map (φ : E →ᵥ E') : gap s (linEmb φ.toOpHom X) (linEmb φ.toOpHom Y) = gap s X Y := by
   obtain ⟨e, h, i, rfl⟩ := exists_int_idem Y
   rw [gap_eq h i, linEmb_ran, ValuedFieldHom.coe_toOpHom, gap_eq (by simpa) (by rw [← map_mul, i]), rksQuot_map]; simp
 
 @[simp] theorem excess_map (φ : E →ᵥ E') : excess t (linEmb φ.toOpHom X) (linEmb φ.toOpHom Y) = excess t X Y := by simp [excess]
-
-theorem gap_le_add (s X) (Y Y' : (lin E).Sub Unit) : gap s X Y ≤ gap s X Y' + exc Y' Y := by
-  obtain ⟨e, h, i, rfl⟩ := exists_int_idem Y
-  obtain ⟨f, k, j, rfl⟩ := exists_int_idem Y'
-  have a := rksQuot_add_le s X (e * f) ((1 - e) * f)
-  rw [← add_mul, add_sub_cancel, one_mul] at a
-  have b := ((rksQuot_le_rks s X _).trans (rks_le_rank ..)).trans_eq ((projAlong_one_sub h i).rank_mul f)
-  rw [gap_eq h i, gap_eq k j]
-  linarith [rksQuot_le_of_divides (a := e) ⟨f, k, rfl⟩ s X]
-
-theorem gap_anti (l : Y ≤ Y') (s X) : gap s X Y' ≤ gap s X Y := by simpa [excess_eq_zero₂.2 l] using gap_le_add s X Y' Y
-
-theorem excess_anti (l : Y ≤ Y') (t X) : excess t X Y' ≤ excess t X Y := lintegral_mono fun _ => ENNReal.ofReal_le_ofReal (gap_anti l ..)
-
-theorem antitone_excess (X Y : (lin E).Sub Unit) : Antitone (excess · X Y) := fun _ _ l => lintegral_mono_set (Ioi_subset_Ioi l)
 
 theorem exists_splitting (l : 0 ≤ t) (n : excess t X Y ≠ ∞) : ∃ g, Splitting X Y g ∧ poleAt (-t) g ≤ excess t X Y := by
   obtain ⟨e, h, i, rfl⟩ := exists_int_idem Y

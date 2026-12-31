@@ -78,7 +78,6 @@ theorem label_const_mul (c : ℂ) (w : P → ℂ) : lab (fun p => c * w p) = c �
 theorem label_sum (s : Finset A) (w : A → P → ℂ) : lab (fun p => ∑ a ∈ s, w a p) = ∑ a ∈ s, lab (w a) := by ext; simp
 theorem label_prod (s : Finset A) (w : A → P → ℂ) : lab (fun p => ∏ a ∈ s, w a p) = ∏ a ∈ s, lab (w a) := by ext; simp
 
-theorem cut_congr (h : ∀ p, U p = V p) : cut U = cut V := congrArg _ (funext h)
 @[simp] theorem cut_zero : cut (fun _ : P => 0) = 0 := by ext; simp [cut]
 theorem cut_min (U V : P → ℝ) : cut (fun p => min (U p) (V p)) = cut U * cut V := by
   ext; simp only [cut, Pi.mul_apply, lt_min_iff]; split_ifs <;> simp_all

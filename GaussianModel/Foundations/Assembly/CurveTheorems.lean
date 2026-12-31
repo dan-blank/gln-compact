@@ -39,31 +39,9 @@ theorem Code.exists_solution (c : Code L π) : ∃ (G : Family.Solution ⟨L, c.
 theorem Sections.rest [Sheaves L] {C : Constants L} {A : Z → L.Sub Unit} (σ : Sections C A) : RiemannRochSectionProperties σ :=
   ⟨fun _ _ _ => σ.Γ_tens, fun f _ _ _ _ => σ.generation_le f, fun f _ _ _ => σ.exc_weightedSections_map_le_H1 f⟩
 
-theorem Join.theoremA : RiemannRochForLimitCode := fun Z _ L _ c => by
-  obtain ⟨L₁, _, ⟨Λ⟩⟩ := HasLimits.out (hyperfilter ℕ) (fun _ => L) (fun _ => 1) Nat.hyperfilter_le_atTop fun _ => one_pos
-  obtain ⟨φ, -, -, t⟩ := Λ.exists_ext
-  have G := (RiemannRoch.out _ (c.linear Λ fun _ => t _)).some.ofCopies Λ fun _ => t _
-  obtain ⟨c', e⟩ := c.derived G.derived
-  exact ⟨G, c', _, G.sections.some, e, Sections.rest _⟩
-
 namespace Curve
 open Sheaf Places MeasureTheory
 variable [Sheaves L] [Places L] [RegularDivisors L] (c : Curve L Z) [MovingDivisors c] [Graphs c]
-
-theorem areGraphs : AreGraphs c c.K (·.unit) where
-  generic := inferInstance
-  unit_nonneg y := y.unit_nonneg
-  normal := c.normal.mono fun y n => ⟨n.ae_unit_pos.mono fun v h => ⟨fun p => ⟨_, y.pure_of_unit p⟩, fun ⟨s, p⟩ => h ⟨s, trivial, p⟩⟩, n.preserving⟩
-  orders := c.normal.mono fun y n v v' u p p' e ι _ f Y x a => by
-    simpa [tailOf_eq, c.isBundle_of_expr x, c.isBundle_of_expr (c.expr_tr u x)] using n.tailOf_tr p p' e f (c.alg_of_expr x) a
-  sections p := by
-    obtain ⟨I, m, t⟩ := c.movingDiv_graph p
-    obtain ⟨S, s, l⟩ := MovingIn.exists_lies_family m
-    obtain ⟨g, d⟩ := Site.exists_disjoint s c.σ.countable
-    refine ⟨fun n y => move g (I n y), fun n => (m n).move g, ?_⟩
-    filter_upwards [t, l, c.fine, eventually_countable_forall.2 fun n => ((m n).move g).auxiliaryTransform] with y t l f auxiliaryTransform
-    have dom n : c.σ.Dom (move g (I n y)) := ⟨auxiliaryTransform n, Lies.mono (Lies.image (l n) g) d.subset_compl_left⟩
-    exact ⟨dom, t.copy g, fun k => ⟨f.dom_K p k, f.apply_K p k ▸ c.σ.vanLaws.tendsto dom (t.copy g) k⟩⟩
 
 theorem isBump_bump [GraphBoxes c] [GraphHeights c] {t} (l : c.S.t₁ < t) (l' : t < c.S.γ) : c.IsBump (c.S.bump t) := by
   refine ⟨c.S.isProfile_bump l, c.S.continuous_bump l, c.S.integral_bump_pos l l', ?_, 450 * c.S.C₀ ^ 2,
@@ -72,23 +50,5 @@ theorem isBump_bump [GraphBoxes c] [GraphHeights c] {t} (l : c.S.t₁ < t) (l' :
   simp [Flow.adj, (Z.exp_pos _).ne', integral_inv_eq_self]
 
 end Curve
-
-theorem Join.theoremB [CurvesHaveGraphs] : TheoremB := fun Z _ π L _ code lie ind lip f => by
-  obtain ⟨G, code', e, h⟩ := code.exists_solution
-  obtain ⟨c, eC, eA, h⟩ := h f.injective
-  obtain ⟨_, _, _, _, _, _⟩ := CurvesHaveGraphs.out c
-  have good {t} (l : c.S.t₁ < t) (l' : t < c.S.γ) : GoodBump π c.σ c.K c.S.C₀ (c.S.bump t) :=
-    ⟨c.S.isProfile_bump l, c.S.continuous_bump l, c.S.bump_one_pos l l',
-      fun z => (inv_mul_eq_iff_eq_mul₀ (Z.exp_pos z).ne').1 (congrFun (GraphBoxes.adj_bump l) z), fun h p z k w i => GraphHeights.out z l l' p i.1 i.2,
-      (c.isBump_bump l l').weil (h lip).2 (eA ▸ e ▸ (h lip).1.family) lie ind⟩
-  refine ⟨G, code', _, _, c, e, (h lip).1, fun u _ k => c.injective (by simpa [eA, e] using k 1), eA, eC, c.σ.rest, c.K, _, ?_, c.areGraphs,
-    c.B, c.S.C₀, c.S.t₁, c.S.s, c.expr_B, c.ht_B, c.fine.mono fun y f v p h => by simpa [Curve.Point.meet] using f.tail_meet p 1 1 h, ?_⟩
-  · refine ⟨fun _ _ => by simp, fun h _ => c.comap_widen_K h _, fun p _ => c.rk_K_inf_T p, fun k p q => c.K_sup p q k,
-      fun u => ⟨c.tr u, by simp +contextual, by simp, fun k _ p => (c.K_shift p k u).symm⟩, fun V v => ?_⟩
-    obtain ⟨t, l, l', s⟩ := c.S.exists_bump v
-    have b := c.isBump_bump l l'
-    exact ⟨_, b.1, b.2, s, b.3, b.4, ⟨_, (good l l').ht_le⟩, (good l l').weil⟩
-  · rw [c.rk_B, sub_sub_cancel]
-    exact ⟨fun t m => good m.1 m.2, fun V v => (c.S.exists_bump v).imp fun _ => and_assoc.2⟩
 
 end GaussianFoundations

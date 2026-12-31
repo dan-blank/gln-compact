@@ -43,20 +43,9 @@ attribute [instance] Sheaf.group Sheaf.base Sheaf.module Sheaf.tower Sheaf.finit
 
 variable {S}
 
-def Sheaf.IsBundle (E : Sheaf S) : Prop := ∀ i P, Ideal.Quotient.mk _ (X i) ∉ P.asIdeal → P ∈ Module.freeLocus (ring S) E.M
-
-noncomputable def hilbert (E F : Sheaf S) (t : ℤ) : ℕ :=
-  Module.finrank k (Submodule.span k {x | ∃ a b, ∃ m ∈ E.part a, ∃ n ∈ F.part b, a + b = t ∧ m ⊗ₜ[ring S] n = x})
-
 structure Additive (μ : Sheaf S → ℤ → ℝ) : Prop where
   null (E a) : (∀ᶠ t in Filter.atTop, E.part t = ⊥) → μ E a = 0
   exact (E F G : Sheaf S) (a b c) (u : E.M →ₗ[ring S] F.M) (v : F.M →ₗ[ring S] G.M) : Function.Injective u → Function.Exact u v → Function.Surjective v →
     (∀ t, Set.MapsTo u (E.part (t + a)) (F.part (t + b)) ∧ Set.MapsTo v (F.part (t + b)) (G.part (t + c))) → μ F b = μ E a + μ G c
-
-def HodgeSign : Prop :=
-  ∀ (k : Type) [Field k] [IsAlgClosed k] (n m c : ℕ) (S : Set (MvPolynomial (Fin (n + 2 * m + c + 1)) k)), SmoothEquations S c →
-    ∀ (r : ℕ) (E : Fin r → Sheaf S) (x : Fin r → ℝ), (∀ i, (E i).IsBundle) →
-      (∀ μ, Additive μ → (fwdDiff 1)^[n + 1] (fun t => ∑ i, x i * μ (E i) t) 0 = 0) →
-        ∀ᶠ t in Filter.atTop, 0 ≤ (-1) ^ m * (fwdDiff 1)^[n] (fun t => ∑ i, ∑ j, x i * x j * hilbert (E i) (E j) t) t
 
 end GaussianCohomology.Weil

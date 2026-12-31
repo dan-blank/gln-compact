@@ -126,17 +126,5 @@ theorem eventually_div (V : L.Div) : ∀ᶠ Λ in limiterFilter 𝒰 L, (V, V) �
 
 variable {T : Type*} [TopologicalSpace T] [TopologicalSpace.SeparableSpace T]
 
-theorem eventually_forall_to {X : T → ℕ → L.Sub ι} (h : ∀ t, IsTame 𝒰 (X t))
-    (c : ∀ t, ∀ ε > 0, ∀ᶠ s in 𝓝 t, ∀ᶠ n in 𝒰, dist (X s n) (X t n) ≤ ε) : ∀ᶠ Λ in limiterFilter 𝒰 L, ∀ t, Λ.To (X t) (Λ.lim (X t)) := by
-  obtain ⟨S, s, d⟩ := TopologicalSpace.exists_countable_dense T
-  filter_upwards [(eventually_countable_ball s).2 fun t _ => eventually_to (h t)] with Λ k t
-  exact to_lim (Λ.complete fun ε e => let ⟨u, m, a⟩ := d.inter_nhds_nonempty (c t ε e); ⟨_, _, k u m, a⟩)
-
-variable (𝒰) in
-theorem eventually_forall_const {X : T → L.Sub ι} (c : Continuous X) : ∀ᶠ Λ in limiterFilter 𝒰 L, ∀ t, Λ.To (fun _ => X t) (X t) := by
-  obtain ⟨S, s, d⟩ := TopologicalSpace.exists_countable_dense T
-  filter_upwards [(eventually_countable_ball s).2 fun t _ => eventually_const 𝒰 (X t)] with Λ k
-  exact d.induction k ((Λ.closed_fixed ι).preimage c)
-
 end SubspaceLimitRule
 end GaussianFoundations.Motives

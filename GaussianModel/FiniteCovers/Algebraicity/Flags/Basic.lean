@@ -43,8 +43,6 @@ theorem dist_coneAdd_le₂ (y z y' z' : GaussianFoundations.Flag L) : dist (y + 
   apply Flag.d2_add_add_le
 theorem dist_add_left_eq_norm (y z : GaussianFoundations.Flag L) : dist (y + z) y = ‖z‖ :=
   by rw [dist_eq_d2, Flag.d2_add_self]
-theorem dist_add_right_eq_norm (y z : GaussianFoundations.Flag L) : dist (y + z) z = ‖y‖ :=
-  by rw [coneAdd_comm₂, dist_add_left_eq_norm]
 theorem dist_dil (h : 0 ≤ t) (y z : GaussianFoundations.Flag L) : dist (t • y) (t • z) = t * dist y z := by
   simp only [dist_eq_d2, Flag.d2_smul y z h]
 theorem dist_dil_all (t : ℝ) (y z : GaussianFoundations.Flag L) : dist (t • y) (t • z) = max t 0 * dist y z := by
@@ -59,9 +57,6 @@ theorem shift_isometry (t : ℝ) : Isometry fun y : GaussianFoundations.Flag L =
   isometry_iff_dist_eq.mpr fun u v => dist_shift u v t
 theorem dist_shift_self (y : GaussianFoundations.Flag L) (s t : ℝ) : dist (Flag.shift y s) (Flag.shift y t) = √(rk (⊤ : L)) * |s - t| :=
   by rw [dist_eq_d2, Flag.d2_shift_shift, mul_comm]
-theorem dist_to_shift (y : GaussianFoundations.Flag L) (t : ℝ) : dist (Flag.shift y t) y = √(rk (⊤ : L)) * |t| := by
-  have e := dist_shift_self y t 0
-  rwa [Flag.shift_zero, sub_zero] at e
 theorem abs_pair_cross_le (y y' z z' : GaussianFoundations.Flag L) :
     |Flag.pair y z - Flag.pair y' z - Flag.pair y z' + Flag.pair y' z'| ≤ dist y y' * dist z z' := by
   simp only [dist_eq_d2]
@@ -105,12 +100,6 @@ theorem F.continuous_val :
     Continuous fun t => Flag.excess (g t) (f t) (u t) := by
   have e := k.gap (h.shift c)
   exact e.congr fun t => (excess_eq_shift _ _ _).symm
-protected theorem _root_.Filter.Tendsto.call {ι : Type*} {l : Filter ι} {f g : ι → GaussianFoundations.Flag L} {u : ι → ℝ} {y z : GaussianFoundations.Flag L}
-    (h : Tendsto f l (𝓝 y)) (k : Tendsto g l (𝓝 z)) (c : Tendsto u l (𝓝 s)) :
-    Tendsto (fun i => Flag.excess (g i) (f i) (u i)) l (𝓝 (Flag.excess z y s)) := by
-  have e : Continuous fun p : GaussianFoundations.Flag L × GaussianFoundations.Flag L × ℝ => Flag.excess p.2.1 p.1 p.2.2 :=
-    continuous_fst.call continuous_snd.fst continuous_snd.snd
-  exact (e.tendsto (y, z, s)).comp (h.prodMk_nhds (k.prodMk_nhds c))
 scoped instance instContinuousAddFlag : ContinuousAdd (GaussianFoundations.Flag L) := ⟨continuous_fst.cadd continuous_snd⟩
 scoped instance instContinuousSMulFlag : ContinuousSMul ℝ (GaussianFoundations.Flag L) := ⟨continuous_fst.dil continuous_snd⟩
 scoped instance instOrderClosedTopologyF : OrderClosedTopology (GaussianFoundations.Flag L) :=

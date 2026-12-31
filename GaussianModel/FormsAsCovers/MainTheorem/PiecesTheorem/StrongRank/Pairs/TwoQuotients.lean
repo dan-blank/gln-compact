@@ -151,10 +151,6 @@ variable {R}
 theorem mem_relation {v} : v ∈ relation r R ↔ ∃ t ∈ R, ∀ l, (r l).down *ᵥ (T l).val a (v l).1 = (r l).col *ᵥ fun _ => t l :=
   exists_congr fun _ => and_congr_right' (eq_comm.trans funext_iff)
 
-theorem liesOn_relation (g : Weak.ample H a) (few : S.Countable) (fg : R.FG) (k : Stays S R) : LiesOn (.range odd ∪ even '' S) ((relation r R).map (chart T a)) :=
-  liesOn_chart T g few ((saturated_iff_fg.2 (fg.map _)).comap _) fun γ fix _ m _ e => let ⟨t, n, o⟩ := (mem_relation r).1 m; (mem_relation r).2 ⟨_, k γ fix t n, fun l => by
-    rw [e, Inner.Folding.spare_mulVec (r l).odd.1, o, ← Inner.Folding.spare_mulVec (r l).odd.2]; rfl⟩
-
 theorem rank_comap_map_le_of_pairs {V W : Type} [AddCommGroup V] [Module Kᵐᵒᵖ V] [AddCommGroup W] [Module Kᵐᵒᵖ W] {f : V →ₗ[Kᵐᵒᵖ] W} {g : (ι → K) →ₗ[Kᵐᵒᵖ] W} {x y : ι → K} {w : J → ι → K} {R}
     (h : Relates side x y w R η) (j) (keeps : ∀ l, x l ∣ w j l * x l ∧ y l ∣ w j l * y l) (range : f.range = (ideals y).map g) {N : Bool → Submodule Kᵐᵒᵖ V}
     (ker : ∀ {k v t}, g t = f v → (v ∈ N k ↔ ∀ l, side l = k → x l ∣ w j l * t l)) (k) :
@@ -186,15 +182,5 @@ theorem relation_kernel_comparison {w : J → ι → _} (h : Relates side x y w 
   rintro _ ⟨t, m, rfl⟩
   choose v eq using fun l => (r l).onto (t l)
   exact ⟨fun l => ⟨_, ((r l).top _).2 ⟨_, QuaternionForms.mem_img.1 (m l trivial), eq l⟩⟩, funext eq⟩
-
-theorem leak_quotient_defect_le {w : ι → 𝕋.base.C} (r' : ∀ l, (T l).Row (x l) (y l) b) {n : ι → ℕ} (β : ∀ l, Matrix (Fin (n l)) (Fin (r l).n) 𝕋.base.C) (τ : ∀ l, Matrix (Fin (n l)) (Fin (r' l).n) 𝕋.base.C) :
-    Rk ((R.map (cols r)).map (.piMap (Mx.lin <| β ·))) ((R.map (cols r')).map (.piMap (Mx.lin <| τ ·))) ≤
-      ∑ l, .ofReal (Mx.rk (β l * (r l).col - τ l * (r' l).col * diagonal fun _ : Unit => w l)) + Rk (R.map (Mx.lin (diagonal w))) R := by
-  refine (Rk.triangle _ (((R.map (Mx.lin (diagonal w))).map (cols r')).map (.piMap (Mx.lin <| τ ·))) _).trans (add_le_add ?_ ((Rk.map_le ..).trans (Rk.map_le ..)))
-  simp only [← Mx.Rk_img]; rw [← Rk.pi, Submodule.pi_univ_bot]
-  refine (Rk.mono_left ?_).trans ((Rk.sup_self ..).trans_le (Rk.anti_right bot_le))
-  rintro _ ⟨_, ⟨t, m, rfl⟩, rfl⟩
-  refine Submodule.mem_sup.2 ⟨_, fun l _ => ⟨fun _ => t l, ?_⟩, _, ⟨_, ⟨_, ⟨t, m, rfl⟩, rfl⟩, rfl⟩, sub_add_cancel ..⟩
-  rw [Mx.lin_apply, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, show (diagonal (fun _ => w l) *ᵥ fun _ : Unit => t l) = fun _ => (diagonal w *ᵥ t) l by ext; simp [mulVec_diagonal]]; rfl
 
 end FormsAsCovers.Summit.Prime.Pairs

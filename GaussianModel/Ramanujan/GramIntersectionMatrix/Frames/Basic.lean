@@ -30,9 +30,6 @@ theorem same_iff : w.Same w' ↔ ∀ b, (rel w w' b).1.BlockTriangular (block I)
   simp only [triangular_iff, Bool.forall_bool]
   exact ⟨fun h => ⟨⟨h.B, h.B'⟩, h.A, h.A'⟩, fun h => ⟨h.2.1, h.2.2, h.1.1, h.1.2⟩⟩
 theorem same_refl (w : Frame S r r' I) : w.Same w := same_iff.2 fun b => by rw [rel, inv_mul_cancel]; exact blockTriangular_one
-theorem same_symm (h : w.Same w') : w'.Same w := same_iff.2 fun b => by
-  rw [show rel w' w b = (rel w w' b)⁻¹ by simp [rel]]
-  exact triangular_iff.2 ((triangular_iff.1 (same_iff.1 h b)).imp .inv .inv)
 theorem same_trans (h : u.Same w) (h' : w.Same w') : u.Same w' := same_iff.2 fun b => by
   rw [← rel_mul (w := w)]; exact (same_iff.1 h b).mul (same_iff.1 h' b)
 theorem same_map (h : w.Same w') (f : S →+* T) : (w.map f).Same (w'.map f) := same_iff.2 fun b => by

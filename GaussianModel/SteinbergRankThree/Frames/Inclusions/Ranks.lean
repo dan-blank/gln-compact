@@ -83,20 +83,6 @@ theorem into_of_isSub_near (r : k.Rich) (s : X.IsSub k Y) (e : Y.rank ≤ (1 + �
   simp only [Sys.rank_sys] at e lt
   exact h.into r ((exc_nonneg ..).trans_lt lt) (by linarith) (by linarith)
 
-theorem into_of_incl (r : k.Rich) (h : Sys.Incl k ε X Y) (x : 0 < X.rank) : Into k (5 * ε) X Y := by
-  obtain ⟨Q, N, A, N', A', q, z, e, rfl, l, d, s⟩ := h
-  have p : 0 < (sys N A).rank := by simpa [e] using mul_pos x (Copying.rk_pos.2 z)
-  rw [← into_mul_const_left q z, ← e]
-  rw [sup_comm, exc_sup_eq_sub_of_le l] at s
-  simp only [Sys.rank_sys] at p d s
-  have ⟨a, b⟩ := abs_le.1 ((abs_excess_sub_le_dist₃ N A A').trans d)
-  have p' := pos_of_le (c := 1 + ε) (exc_nonneg N' A') p (by linarith [excess_mono₃ l (le_refl A')])
-  have z := nonneg_of_mul_nonneg_left (dist_nonneg.trans d) p'
-  obtain big | small := le_total 1 (5 * ε)
-  · exact (into_one r (by simpa) (by simpa)).mono big
-  have : 3 * exc N' A' ≤ 5 * exc N A := by nlinarith
-  exact (Maps.of_le l d).into r p' (by nlinarith) (by nlinarith)
-
 theorem into_of_dist (r : k.Rich) (p : 0 < exc N A') (d : dist (N ⊓ A) (N ⊓ A') ≤ δ * exc N A) : Into k (2 * δ) (sys N A) (sys N A') :=
   (Maps.of_le le_rfl d).into r p (by linarith [dist_nonneg.trans d]) (by linarith [(abs_le.1 (abs_excess_sub_le_dist₃ N A A')).2])
 
@@ -108,12 +94,6 @@ theorem into_of_dist' (r : k.Rich) (p : 0 < exc N A') (d : dist (N ⊓ A) (N ⊓
   · exact (into_one r (by simpa) (by simpa)).mono big
   have : 2 * exc N A ≤ 3 * exc N A' := by nlinarith
   exact (Maps.of_le le_rfl ((dist_comm ..).trans_le d)).into r p' (by nlinarith) (by nlinarith)
-
-theorem Into.move_right (h : Into k ε X (sys N A)) (r : k.Rich) (p : 0 < exc N A') (d : dist (N ⊓ A) (N ⊓ A') ≤ δ * exc N A) :
-    Into k (ε + 2 * δ) X (sys N A') := h.trans (into_of_dist r p d)
-
-theorem Into.move_left (h : Into k ε (sys N A) Y) (r : k.Rich) (p : 0 < exc N A') (d : dist (N ⊓ A) (N ⊓ A') ≤ δ * exc N A) :
-    Into k (ε + 3 * δ) (sys N A') Y := add_comm ε _ ▸ (into_of_dist' r p d).trans h
 
 theorem into_of_nearIso {J : Type} {A A' : J → Ω.Sub Unit} (r : k.Rich) (h : NearIso k δ N A N' A') (j : J) (l : A j ≤ N) (l' : A' j ≤ N')
     (p : 0 < exc N' (A' j)) (e : δ * rk N ≤ ε * exc N (A j)) : Into k (2 * ε) (sys N (A j)) (sys N' (A' j)) := by

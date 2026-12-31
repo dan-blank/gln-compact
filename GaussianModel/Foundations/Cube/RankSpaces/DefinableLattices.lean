@@ -109,15 +109,6 @@ theorem pull (h : o.IsLat X) (h' : o.IsLat Y) (hf : ∃ z ∈ o.Z, ∀ i j, z * 
 theorem sup (h : o.IsLat X) (h' : o.IsLat X') : o.IsLat (X ⊔ X') := ⟨h.df.sup h'.df, h'.thick.mono le_sup_right⟩
 theorem inf (h : o.IsLat X) (h' : o.IsLat X') : o.IsLat (X ⊓ X') := ⟨h.df.inf h'.df fun _ => h'.thick, h.thick.inf h'.thick⟩
 
-theorem isLat_directSum (h : o.IsLat X) (h' : o.IsLat Y) : o.IsLat (directSumSubgroup X Y) := by
-  classical
-  refine ⟨?_, h.thick.thick_directSum h'.thick⟩
-  convert (h.df.map (f := fromRows (1 : Matrix ι ι Λ) (0 : Matrix ι' ι Λ)) (by simp)).sup
-    (h'.df.map (f := fromRows (0 : Matrix ι ι' Λ) (1 : Matrix ι' ι' Λ)) (by simp))
-  ext x; simp only [mem_directSumSubgroup, AddSubgroup.mem_sup, AddSubgroup.mem_map]; constructor
-  · exact fun h => ⟨_, ⟨_, h.1, rfl⟩, _, ⟨_, h.2, rfl⟩, by ext (i | i) <;> simp⟩
-  · rintro ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, rfl⟩; simpa [Function.comp_def] using ⟨hx, hy⟩
-
 theorem form (h : o.IsLat X) : ∃ (μ κ : Type) (_ : Fintype μ) (_ : Fintype κ) (p : Matrix ι κ Λ) (s : Matrix μ κ Λ),
     o.Open (fromRows p s) ∧ X = o.cut p s := by
   obtain ⟨μ, κ, i, j, p, s, -, -, g⟩ := h.df
@@ -216,13 +207,6 @@ theorem vol_exact (hX : o.IsLat X) (hY : o.IsLat Y) (f : Matrix ι' ι Λ) (t : 
 
 theorem vol_modular (h : o.IsLat X) (h' : o.IsLat X') : v.vol (X ⊔ X') + v.vol (X ⊓ X') = v.vol X + v.vol X' := by
   classical simpa using v.vol_exact h h' 1 (by simpa using (h.inf h').thick)
-
-theorem vol_directSum_eq_add (hX : o.IsLat X) (hY : o.IsLat Y) : v.vol (directSumSubgroup X Y) = v.vol X + v.vol Y := by
-  obtain ⟨μ, κ, _, _, p, s, h, rfl⟩ := hX.form; obtain ⟨μ', κ', _, _, p', s', h', rfl⟩ := hY.form
-  obtain ⟨o1, e⟩ := v.congr (m' := fromRows (fromBlocks p 0 0 p') (fromBlocks s 0 0 s')) (h.diag h') (.sumSumSumComm ..) (.refl _)
-    (by rintro ((_ | _) | _ | _) (k | k) <;> rfl)
-  rw [directSum_cut_eq_cut_fromBlocks, v.vol_cut h, v.vol_cut h', v.vol_cut o1, e, v.add _ _ h h', v.add _ _ (open_rows.1 h).2.open (open_rows.1 h').2.open]
-  ring
 
 theorem vol_span (h : o.Open m) : v.vol (o.span m) = v.fn m := by
   classical

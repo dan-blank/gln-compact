@@ -12,8 +12,6 @@ variable {F : Type} [Field F] [NumberField F] {S : Finset (Place F)} (A : Series
 
 def energy (ψ : Hecke F) (T : ℝ) : ℝ := ∫ t in T..T + 1, ‖A.L ψ (1 / 2 + t * I)‖ ^ 2
 
-theorem energy_nonneg (ψ T) : 0 ≤ energy A ψ T := intervalIntegral.integral_nonneg (by simp) fun _ _ => sq_nonneg _
-
 def blur (Z : ℝ) (ψ : Hecke F) (T : ℝ) : ℝ := ∫ t, rexp (-t ^ 2) * ‖poly Z A.coeff ψ (T + t)‖ ^ 2
 
 theorem blur_nonneg (Z ψ T) : 0 ≤ blur A Z ψ T := by unfold blur; positivity

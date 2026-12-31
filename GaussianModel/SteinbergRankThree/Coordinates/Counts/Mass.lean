@@ -82,12 +82,6 @@ theorem mass_comp_mul (A : Addr → ℝ) (g : Addrˣ) : (mass fun u => A (u * g)
 def massDist (A B : Addr → ℝ) : ℝ := mass (A ⊔ B) - mass (A ⊓ B)
 
 @[simp] theorem massDist_self (A : Addr → ℝ) : massDist A A = 0 := by simp [massDist]
-theorem massDist_comm (A B : Addr → ℝ) : massDist A B = massDist B A := by rw [massDist, massDist, sup_comm, inf_comm]
-theorem massDist_nonneg (hA : IsThickness A) (hB : IsThickness B) : 0 ≤ massDist A B := sub_nonneg.2 (mass_mono (hA.sup hB) inf_le_sup)
-theorem massDist_pull (A B : Addr → ℝ) (g : Addrˣ) (v : Addr) :
-    massDist (fun u => A (u * g + v)) (fun u => B (u * g + v)) = massDist A B / modulus g ^ 3 := by
-  rw [massDist, massDist, sub_div, ← mass_pull _ g v, ← mass_pull _ g v]; rfl
-
 structure IsFamily (A : X → Addr → ℝ) : Prop where
   continuous : Continuous fun p : X × Addr => A p.1 p.2
   compact (x) : ∃ C, IsCompact C ∧ ∀ᶠ y in 𝓝 x, ∀ u ∉ C, A y u ≤ 0
@@ -126,9 +120,6 @@ theorem continuous_mass (hA : IsFamily A) : Continuous fun x => mass (A x) := by
     (s := {y | ∀ u ∉ C, A y u ≤ 0}) (Continuous.continuousOn (by have := hA.continuous; unfold Function.uncurry; fun_prop)) fun y u h n => by simp [h u n]).continuousAt z
 theorem continuous_massDist (hA : IsFamily A) (hB : IsFamily B) : Continuous fun x => massDist (A x) (B x) :=
   (hA.sup hB).continuous_mass.sub (hA.inf hB).continuous_mass
-theorem tendsto_massDist (hA : IsFamily A) (x) : Tendsto (fun y => massDist (A y) (A x)) (𝓝 x) (𝓝 0) :=
-  (hA.continuous_massDist (hA.isThickness x).family).tendsto' x 0 (massDist_self _)
-
 theorem eventually_le (hA : IsFamily A) (x) (h : 0 < c) : ∀ᶠ y in 𝓝 x, ∀ u, A x u - c ≤ max (A y u) 0 ∧ A y u - c ≤ max (A x u) 0 := by
   obtain ⟨C, k, z⟩ := hA.compact x
   filter_upwards [z, k.eventually_forall_of_forall_eventually (x₀ := x) (P := fun y u => |A y u - A x u| < c) fun u _ =>

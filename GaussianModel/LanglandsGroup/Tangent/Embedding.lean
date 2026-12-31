@@ -1,5 +1,5 @@
 import GaussianModel.LanglandsGroup.Tangent.Defs
-import GaussianModel.Foundations.Moduli
+import GaussianModel.Foundations.Moduli.ProperCover.Main
 
 namespace LanglandsGroupTheory
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers GaussianFoundations.Moduli

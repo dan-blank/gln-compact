@@ -14,10 +14,7 @@ theorem j_add (s t) : c.j (s + t) = c.j s * c.j t := by
 
 @[simps! apply] def hom : Multiplicative Posn →* Y := .mk' (c.j ·.toAdd) fun _ _ => c.j_add ..
 
-theorem j_zero : c.j 0 = 1 := c.hom.map_one
 theorem j_nsmul (n : ℕ) (t) : c.j (n • t) = c.j t ^ n := c.hom.map_pow (.ofAdd t) n
-theorem j_real (t) : c.j (t, 0) = Y.real t := by simp [j, c.main_real]
-
 theorem pos_j (t) : Y.pos (c.j t) = t.1 := by rw [j, Y.pos_mul, c.pos_ray, c.pos_main, add_zero]
 
 theorem j_frob (p : RayPrime) : c.j p.frob = q.map (Ideles.primeClass p.ideal) := by

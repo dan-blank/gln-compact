@@ -98,9 +98,6 @@ theorem touches_pt {j} (l : j ≤ w.length) (h : (𝔊.const _ γ)⁻¹ * z.ch j
   ⟨z, ⟨M.pt_mem_Z z, le_rfl, by rw [M.cover.move_self (M.pt_mem_Z z), mul_one]⟩, by
     simpa [z.ch_eq j, mul_assoc] using (within_of_mem h).mul ((G.within_chain _ w z.μ j).mono (Nat.mul_le_mul_left _ l)).inv⟩
 
-theorem sheetAt_pt {j} (l : j ≤ w.length) (h : (𝔊.const _ γ)⁻¹ * z.ch j ∈ G.I (𝔊.disc 𝔊.k)) : M.sheetAt γ (M.germ z).pt = (M.sheet z)⁻¹ :=
-  (touches_pt l h).sheetAt (by have := 𝔖.roomy; omega)
-
 theorem move_sheetAt (h : M.Touches w.length γ x δ) (l : x ≤ y) : M.cover.move x y * M.sheetAt γ y = M.sheetAt γ x := by
   have := 𝔖.roomy
   rw [h.sheetAt (by omega), (h.up l).sheetAt (by omega)]; group

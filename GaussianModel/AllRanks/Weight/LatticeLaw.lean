@@ -41,10 +41,6 @@ theorem antitone_tail (a : 𝒪 E) : Antitone (S.tail a · x) := fun s r l => by
   have := S.unit_pos
   simp only [tail_space]; gcongr
 
-theorem tail_of_neg (l : s < 0) : S.tail a s x = 1 := by
-  obtain ⟨_, _, y, rfl⟩ := x.exists_point
-  simp [tail, rksQuot_eq_zero (a := y.hom a) (r := 0) (by simp) l]
-
 theorem tail_le_of_dvd (h : a ∣ b) : S.tail a s x ≤ S.tail b s x := by
   obtain ⟨_, _, y, rfl⟩ := x.exists_point
   simp only [tail_space]

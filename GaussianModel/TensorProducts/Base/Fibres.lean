@@ -106,9 +106,6 @@ theorem class_fibreAt (h : q ≠ 0) : cl (zp q : P → ℝ) = (log q : ℂ) • 
 theorem cl_zp' (h : q ≠ 0) : cl (zp' q : P → ℝ) = (log q : ℂ) • cl z' := by
   rw [← sub_eq_zero, ← cl_mul, ← cl_sub, cl_unit (zp'_unit h)]
 
-theorem class_fibreSum (h : ∀ q ∈ S, q ≠ 0) : cl (zs S : P → ℝ) = ((∑ q ∈ S, log q : ℝ) : ℂ) • cl z := by
-  rw [← sub_eq_zero, ← cl_mul, ← cl_sub, cl_unit (setFibre_sub_sum_log_mul_mem_units h)]
-
 theorem size_z : BoundedSize R fun _ (p : P) => z p := let ⟨M, h⟩ := (convex_z (P := P)).exists_size; ⟨_, .const M, fun _ => h⟩
 theorem size_z' : BoundedSize R fun _ (p : P) => z' p := let ⟨M, h⟩ := (convex_z' (P := P)).exists_size; ⟨_, .const M, fun _ => h⟩
 theorem boundedSize_zp {q : ι → ℕ} (b : Bounded R fun i => (q i : ℝ)) : BoundedSize R fun i (p : P) => zp (q i) p := (dets P).prime_size b

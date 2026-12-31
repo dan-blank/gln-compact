@@ -51,14 +51,6 @@ theorem op_comm (a c d) : (B.op (a + 1) c).comp (B.op a d) = (B.op (a + 1) d).co
 
 end FrameChainWithNet
 
-theorem exists_frameChainWithNet (L : Label K Hs Γ G) {w d : ℝ} {S : Set Site} (n) (p : 0 < w) (q : 0 < d) (c : S.Countable) :
-    ∃ B : FrameChainWithNet K, (B.frame 0).width = w ∧ rate * B.w = d ∧ B.length = n ∧ Disjoint B.sites S := by
-  have r := rate_pos
-  have f := (Set.finite_Iic n).image fun a : ℕ => (w + a * d) / rate
-  obtain ⟨R, s, h⟩ := exists_roots L Unit f.countable f.bddAbove c
-  choose A e using fun a : ℕ => h (fun _ => (w + (a ⊓ n : ℕ) * d) / rate) (fun _ => by positivity) fun _ => ⟨_, min_le_right a n, rfl⟩
-  exact ⟨⟨R, A, n, d / rate, by positivity, fun l => by simp only [e, inf_eq_left.2 l]; simp; ring⟩, by simp [e]; field, mul_div_cancel₀ _ r.ne', rfl, (s ()).symm⟩
-
 variable (K) in
 structure Bough (J : ℕ) where
   root : Frame K 𝔾 Lam.Point

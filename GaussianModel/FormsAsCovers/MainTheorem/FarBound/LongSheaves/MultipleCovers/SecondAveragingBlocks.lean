@@ -140,12 +140,6 @@ theorem settled_block (z : 0 ≤ c) : Settled B l L (block D (c • H) Z L) := b
   filter_upwards [size, Tendsto.eventually_le_const one_pos (fades_base L k room z B.cone.zero_mem)] with i a b
   rw [add_zero] at b; rw [ENNReal.coe_add]; exact (Gauge.triangle ..).trans (add_le_add b a)
 
-theorem isRows_block [B.deep.NeBot] {𝔅} (spans : B.Spans 𝔅 wide) (f' : ScaledKernel κ' t') (t0 : 0 < t') :
-    IsRows (𝓢 := fun i => f'.scene (L i).host) (H := H) (l := l) fun a => block D ((a / t') • H) Z L :=
-  ⟨κ'.free, k.convex, k.large, fun z => (settled_block L k room (div_nonneg z t0.le)).block_isDeepInProduct spans f', fun {a e _} i _ _ le =>
-    f'.times_le (A := (L i).host) fun z m => (L i).y_raise z ▸ LatticeTranslates.spanned_keeps (show z ∈ secs X _ from f'.flows.secs.1 (sections_mono₂
-      (le.trans_eq (by rw [smul_sub, smul_smul, smul_smul, mul_div_cancel₀ _ t0.ne', mul_div_cancel₀ _ t0.ne', sub_smul])) m))⟩
-
 variable [∀ i, Boxes.Faithful (L i)] (snug : Wide.HasGenericLengths l (f.scene <| A ·) N) (both : IsBaseLattice H l f fun i => Z i ⊓ N i)
 
 include snug both
@@ -174,29 +168,5 @@ theorem settled_meet (z : 0 ≤ c) : Settled B l L fun i => block D (c • H) Z 
 variable [∀ i, LosProperty (L i)] {P₀ ι α K Ψ : Type} [Divisors P₀] [Nonempty P₀] [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α] {d₀ n : ℕ} {X₀ : Summit.Model P₀ d₀}
   {H₀ : (Summit.convex P₀).Convex} [OpField K] [OpField Ψ] [Consts K Ψ] [Serves K Ψ] {Λ : Degrees K Ψ} {π : Lined ι X₀ X} {δ : π.link.Lowering κ'.S Λ}
   {list : Option α → Subquotient₃.Terms X₀ X} {g : Deg H₀}
-
-set_option maxHeartbeats 800000 in
-theorem fades_unlifted (s : Subquotient₃.Script list δ n g H) {f' : ScaledKernel κ' t'} (based : Subquotient₃.IsWide δ f') (t0 : 0 < t') (a0 : 0 ≤ s.a) {Y' V : ∀ i, (L i).host.Sub}
-    (high : ∀ᶠ i in l, Y' i ≤ block D ((2 * s.a / t') • H) Z L i ⊓ block D ((2 * s.a / t' + 1) • H) N L i) (low : ∀ᶠ i in l, block D 0 Z L i ⊓ block D 0 N L i ≤ V i) (r) :
-    TendsToZero l fun i => s.unlifted (f'.scene (L i).host) (fun b => block D ((b.level * s.a / t') • H) Z L i) (Y' i) (V i) r := by
-  have z (b : Subquotient₃.Block α) : 0 ≤ b.level * s.a / t' := by positivity
-  have top : 0 ≤ 2 * s.a / t' + 1 := by positivity
-  have left {E i} : block D E (fun i => Z i ⊓ N i) L i ≤ block D E Z L i := (L i).hull_mono (cover_mono f le_rfl inf_le_left)
-  refine both.fades_unlifted L s based t0 a0 one_pos (E := fun o => D + t • ((Subquotient₃.Block.level (α := α) (o.elim .main .rel) : ℕ) * s.a / t') • H) (hasRoom_add_smul k room top)
-    (fun o => ⟨hasRoom_add_smul k room (z _), ?_⟩) r (fun o => ?_) (fun o => (row_le_block L both room (z (o.elim .main .rel))).of_le (low.mono fun i le => Gauge.anti_right _ ?_)) ?_
-  · rw [add_assoc, ← smul_add, ← add_smul]
-    refine add_le_add le_rfl (smul_le_smul_of_nonneg_left (smul_le_smul_of_nonneg_right ?_ k.large.nonneg) k.pos.le)
-    have := div_nonneg a0 t0.le
-    cases o <;> simp only [Option.elim, Subquotient₃.Block.level, mul_div_assoc, Nat.cast_zero, Nat.cast_one] <;> linarith only [this]
-  · have a := fades_base L k room (z (o.elim .main .rel)) B.cone.zero_mem
-    rw [add_zero] at a
-    exact (fades_trans ((settled_block L k room (z (o.elim .main .rel))).word s based) a).mono fun i => Gauge.anti_right _ ((L i).mono (cover_mono f le_rfl le_top))
-  · cases o; swap; exact left
-    simp only [Option.elim, Subquotient₃.Block.level, Nat.cast_zero, zero_mul, zero_div, zero_smul]
-    exact (le_inf left ((L i).hull_mono (cover_mono f le_rfl inf_le_right))).trans le
-  have a := fades_meet L k room snug both top B.cone.zero_mem
-  rw [add_zero] at a
-  exact (fades_trans ((settled_meet L k room snug both top).word s based) a).of_le (high.mono fun i le => Gauge.mono_left _ (word_mono le_rfl
-    (le.trans (inf_le_inf_right _ (LatticeTranslates.spanned_mono (smul_le_smul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) k.large.nonneg))))))
 
 end FormsAsCovers.Summit.Far.Double

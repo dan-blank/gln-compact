@@ -100,82 +100,10 @@ theorem IsLinear.extend {V : 𝒞.Mod Λ} {F} (h : φ.IsLinear V a D F) (reach :
 
 variable (p : ι → G →+ ℝ)
 
-def _root_.Arakelov.Theta.box (δ : ℝ) : Set G := {d | ∀ i, 0 ≤ p i d ∧ p i d ≤ δ}
-
-def _root_.Arakelov.Theta.narrow : Filter G := ⨅ i, (𝓝[≥] 0).comap (p i)
-
-theorem _root_.Arakelov.Theta.box_mem [Finite ι] {δ} (h : 0 < δ) : box p δ ∈ narrow p :=
-  eventually_all.2 fun i => mem_iInf_of_mem i (preimage_mem_comap (Icc_mem_nhdsGE h))
-
-theorem isNarrow [Fintype ι] (central : ∀ t f, Commute (φ t) f) (neg : ∀ i e, p i e < 0 → 𝒜.deg e = ⊥ ∧ 𝒞.deg e = ⊥)
-    (lower : ∀ i, ∀ᶠ δ in 𝓝[>] 0, ∃ ε > 0, ∀ e, (∀ k, 0 ≤ p k e) → δ < p i e → ∃ u, ε ≤ p i u ∧ (∀ k, 0 ≤ p k u) ∧ φ.Reduces (box p δ) e u) :
-    φ.IsNarrow (narrow p) := by
-  have key {U} (h : U ∈ narrow p) : ∃ δ > 0, box p δ ⊆ U ∧ ∀ e, φ.Reaches (box p δ) e := by
-    obtain ⟨s, m, rfl⟩ := (mem_iInf_of_finite _).1 h
-    have this (i) : ∀ᶠ δ in 𝓝[>] 0, box p δ ⊆ s i := by
-      obtain ⟨b, pos, l⟩ := ((nhdsGE_basis_Icc (a := (0 : ℝ))).comap (p i)).mem_iff.1 (m i)
-      exact mem_of_superset (Ioo_mem_nhdsGT pos) fun δ k d h => l ⟨(h i).1, (h i).2.trans k.2.le⟩
-    obtain ⟨δ, pos, l, lower⟩ := (eventually_mem_nhdsWithin.and ((eventually_all.2 this).and (eventually_all.2 lower))).exists
-    choose ε k lower using lower
-    refine ⟨δ, pos, Set.subset_iInter l, fun e => ?_⟩
-    induction e using (measure fun e => ∑ i, ⌈p i e / ε i⌉₊).wf.induction with | _ e ih
-    by_cases! n : ∃ i, p i e < 0
-    · obtain ⟨i, n⟩ := n; exact .empty (neg i e n).1 fun d h => (neg i _ (by rw [map_sub]; linarith [(h i).1])).2
-    by_cases! b : ∀ i, p i e ≤ δ
-    · exact .mem fun i => ⟨n i, b i⟩
-    obtain ⟨i, b⟩ := b
-    obtain ⟨u, x, y, r⟩ := lower i e n b
-    refine .step r (ih _ (sum_lt_sum (fun j _ => Nat.ceil_mono (div_le_div_of_nonneg_right (by simp [y]) (k j).le)) ⟨i, mem_univ i, ?_⟩))
-    refine (Nat.ceil_mono (b := p i e / ε i - 1) (by rw [map_sub, sub_div]; gcongr; exact (one_le_div (k i)).2 x)).trans_lt ?_
-    simpa using div_pos (pos.trans b) (k i)
-  refine ⟨central, le_iInf fun i => tendsto_iff_comap.1 (by simpa [Tendsto] using pure_le_nhdsWithin (Set.self_mem_Ici (a := (0 : ℝ)))), tendsto_iInf.2 fun i => ?_,
-    fun h e => ?_, fun h _ _ _ _ _ k => ?_⟩
-  · have t := tendsto_nhdsWithin_iff.1 (tendsto_iff_comap.2 (iInf_le _ i : narrow p ≤ _))
-    exact tendsto_comap_iff.2 (tendsto_nhdsWithin_iff.2 ⟨by simpa [Function.comp_def, narrow] using (t.1.comp tendsto_fst).add (t.1.comp tendsto_snd),
-      (t.2.prod_mk t.2).mono fun _ h => by simpa using add_nonneg h.1 h.2⟩)
-  · obtain ⟨δ, -, l, r⟩ := key h
-    exact (r e).generate.trans (AddSubgroup.closure_mono fun _ ⟨d, m, h⟩ => ⟨d, l m, h⟩)
-  obtain ⟨δ, pos, l, r⟩ := key h
-  exact (IsLinear.extend ⟨(k.add <| l ·), fun a b => k.mul (l a) (l b)⟩ r).imp fun _ h => ⟨h.1, mem_of_superset (box_mem p pos) fun _ m b e => h.2 b (e ▸ m)⟩
-
 end Into
 
 open RamanujanBound.Koszul (sign)
 open GaussianVarieties.Jets (kos kos_apply kos_kos)
 variable [LinearOrder σ] {u e : G} {d : Finset σ → G}
-
-theorem exists_boundary {y : σ → A} (m : ∀ j, y j ∈ 𝒜.deg u) (k : ∀ U, d U = e - #Uᶜ • u) (h : 𝒜.self.KoszulExact y d) {z : Finset σ → A}
-    (p : ∀ U, z U ∈ 𝒜.deg (e - #Uᶜ • u)) (q : ∀ U, ∑ j ∈ U, sign j U • (z (U.erase j) * y j) = 0) :
-    ∃ w : Finset σ → A, (∀ U, w U ∈ 𝒜.deg (e - #Uᶜ • u)) ∧ ∀ U, ∑ j ∈ U, sign j U • (w (U.erase j) * y j) = z U := by
-  have this (z U) : (𝒜.self.koszul y d z U).1 = ∑ j ∈ U, sign j U • ((z (U.erase j)).1 * y j) := by
-    rw [Graded.Mod.koszul_apply, AddSubgroup.val_finsetSum]
-    refine sum_congr rfl fun j l => ?_
-    simp only [dite_eq_left (Graded.cast (b := d U - d (U.erase j)) (m j) (by simp [k, l, add_smul]))]; rfl
-  obtain ⟨w, o⟩ := h (x := fun U => ⟨z U, k U ▸ p U⟩) (funext fun U => Subtype.ext ((this ..).trans (q U)))
-  exact ⟨(w · |>.1), fun U => k U ▸ (w U).2, fun U => by rw [← this, o]⟩
-
-theorem generates_of_koszul {y : σ → A} (m : ∀ j, y j ∈ 𝒜.deg u) (k : ∀ U, d U = e - #Uᶜ • u) (h : 𝒜.self.KoszulExact y d) : Generates 𝒜 y u e := fun f l => by
-  obtain ⟨w, p, q⟩ := exists_boundary m k h (z := Pi.single univ f) (fun U => by obtain rfl | n := eq_or_ne U univ <;> simp [*])
-    fun U => sum_eq_zero fun j _ => by rw [Pi.single_eq_of_ne (ne_of_mem_of_not_mem' (mem_univ j) (notMem_erase j U)).symm]; simp
-  exact ⟨fun j => sign j univ • w (univ.erase j), fun j => zsmul_mem (by simpa using p (univ.erase j)) _, by simpa [mul_assoc] using q univ⟩
-
-theorem Into.presents_of_koszul (φ : 𝒞 →ᵍ 𝒜) {y : σ → C} (m : ∀ j, y j ∈ 𝒞.deg u) (k : ∀ U, d U = e - #Uᶜ • u) (h : 𝒜.self.KoszulExact (φ <| y ·) d) :
-    φ.Presents y u e := by
-  refine ⟨m, generates_of_koszul (φ.mem <| m ·) k h, fun {g} l z => ?_⟩
-  have sq (j : σ) (U) : sign j U * sign j U = 1 := prod_mul_distrib.symm.trans (prod_eq_one fun _ _ => by split_ifs <;> rfl)
-  obtain ⟨w, p, q⟩ := exists_boundary (φ.mem <| m ·) k h (z := fun U => ∑ j, if Uᶜ = {j} then sign j univ • g j else 0)
-    (fun U => sum_mem fun j _ => ite_mem.2 ⟨fun e => zsmul_mem (by simpa [e] using l j) _, fun _ => zero_mem _⟩) fun U => by
-      obtain rfl | n := eq_or_ne U univ
-      · simpa [-zsmul_eq_mul, smul_smul, sq, smul_mul_assoc] using z
-      exact sum_eq_zero fun j o => by rw [sum_eq_zero fun i _ => ite_eq_right (by simp [Finset.ext_iff] at n ⊢; grind)]; simp
-  let s (V) := kos (fun j => LinearMap.mulRight ℤ (y j)) (Pi.single V 1)
-  refine Set.mem_of_eq_of_mem (funext fun j => ?_) (AddSubgroup.sum_mem _ (t := univ) fun V _ => AddSubgroup.subset_closure
-    ⟨_, w V, p V, fun j => sign j univ • s V (univ.erase j), fun j => zsmul_mem ?_ _, ?_, rfl⟩)
-  · have := congr(sign j univ • $(q (univ.erase j)))
-    simpa [s, kos_apply, -zsmul_eq_mul, -sum_erase_eq_sub, smul_smul, sq, mul_sum, smul_sum, Pi.single_apply, apply_ite φ.ring, mul_smul_comm, sum_comm (t := univ.erase j)] using this.symm
-  · simp only [s, kos_apply, LinearMap.mulRight_apply, Pi.single_apply, ite_mul, one_mul, zero_mul]
-    exact sum_mem fun i o => zsmul_mem (ite_mem.2 ⟨fun e => Graded.cast (m i) (by simp [← e, (mem_erase.1 o).1, two_smul]), fun _ => zero_mem _⟩) _
-  · exact .trans (by rw [kos_apply]; simp [s, mul_assoc]) (congrFun (kos_kos (x := fun j => LinearMap.mulRight ℤ (y j))
-      (fun _ _ => LinearMap.ext fun _ => mul_right_comm ..) (Pi.single V 1)) univ)
 
 end Arakelov.Theta

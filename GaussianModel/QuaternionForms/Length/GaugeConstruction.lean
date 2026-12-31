@@ -191,10 +191,6 @@ theorem comap_apply (G : Gauge Λ) {φ : Λ →+* Λ'} {P : Type} [AddCommGroup 
   obtain ⟨x, mx, e⟩ := onto _ m
   exact mem_sup.2 ⟨g x, mem_map_of_mem mx, y - g x, e, by simp⟩
 
-theorem comap_apply_restrict (G : Gauge Λ) {φ : Λ →+* Λ'} [Module Λ' M] [SMul Λ Λ'] [IsScalarTower Λ Λ' M] (h : ∀ (c : Λ) (x : M), c • x = φ c • x)
-    (X Y : Submodule Λ' M) : G.comap φ X Y = G (X.restrictScalars Λ) (Y.restrictScalars Λ) :=
-  G.comap_apply (X := X.restrictScalars Λ) ⟨AddHom.id M, h⟩ (fun _ m => mem_sup_left (S := X) m) fun y m => ⟨y, m, by simp⟩
-
 variable (G : Gauge Λ) {X X' Y Y' Z : Submodule Λ M}
 
 def real (X Y : Submodule Λ M) : ℝ := (G X Y).toReal

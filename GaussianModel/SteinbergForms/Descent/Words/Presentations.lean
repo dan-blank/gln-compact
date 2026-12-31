@@ -56,7 +56,6 @@ theorem Apart.sup {P : Λ → Pair Ω} {s : Finset Λ} (h : ∀ a, Apart (P a) B
 
 end Pair
 
-theorem Obj.pair_mul (X Y : Obj Ω) : (X * Y).pair = X.pair.mul Y.pair := rfl
 theorem Obj.In.pair {X : Obj Ω} {C} (h : X.In C) : X.pair.In C := ⟨h.1, h.2⟩
 theorem Obj.pair_injective : Function.Injective (pair : Obj Ω → _) := fun _ _ e => Obj.ext congr($e.1) congr($e.2)
 

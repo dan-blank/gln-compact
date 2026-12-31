@@ -46,8 +46,6 @@ variable (d b θ a) in
 def Faint (C : P → ℝ) : Prop := ∀ᶠ T in (whole P).rich, Exact.Fit (Exact.modelConstantsCost d) T → T.H - b.U ∈ T.Nef →
   ∀ᶠ j in atTop, NormOn T (fun M => T.LiesOn C M ∧ T.mass (T.cone b.z M) = 0) (θ j) a
 
-def LinePolynomialData.Converges (x : LinePolynomialData d b) : Prop := ∃ A, ∀ ε > 0, ∃ π, Broad d b.U ∅ (fun _ => π) A ∧ Faint d b (x.θ · - π) ε (b.V - x.υ ⊔ 0)
-
 theorem faint_zero (p : 0 ≤ a) : Faint d b 0 a C := .of_forall fun T _ _ => .of_forall fun _ _ _ t M _ => by have := t.2; have := T.mass_nonneg M; simp; positivity
 
 variable (k : List (LinePolynomialData d b)) {f g : LinePolynomialData d b → ℕ → Tests.Poly P}
@@ -108,17 +106,6 @@ end
 
 variable (plain : ∀ x ∈ k, x.IsFat 1 x.θ)
 include plain
-
-theorem away_finite (conv : ∀ x ∈ k, x.Converges) (ε0 : 0 < ε) : ∃ π, ∀ᶠ H in polars P,
-    Away d b H (strict k 1) ∅ fun _ χ m => |global k H χ - derive H (Cox.const d 0) π χ 0| ≤ ε * m := by
-  obtain ⟨A₀, big, broad⟩ := exists_broad plain
-  choose! B conv using conv
-  obtain ⟨A, le, all⟩ := ((eventually_ge_atTop A₀).and (k.finite_toSet.eventually_all.2 fun x _ => eventually_ge_atTop (B x))).exists
-  obtain ⟨η, η0, small⟩ := (Hall.Angles.Ordinary.small_mul (A ^ k.length * k.length) ε0).exists_gt
-  choose! π first second using fun x m => conv x m η η0
-  exact ⟨(k.map π).prod, (away_change (g := fun x _ => π x) (b.one_le.trans (big.trans le)) fun x m => ⟨(broad x m).mono le, (first x m).mono (all x m), second x m⟩).mono
-    fun H h _ _ _ _ _ _ _ _ E am u s on => (congrArg (|global k H E.obj.chi - · E.obj.chi|) (product_const (d := d) (k := k) π)).ge.trans
-      ((h am u s on).trans (mul_le_mul_of_nonneg_right small.le (size_nonneg ..)))⟩
 
 theorem exists_finiteTest : ∀ᶠ H in polars P, ∀ ⦃A : Type⦄ [Ring A] (F : Filtration (convex P) d A) (R : Type) [Ring R] [Algebra ℚ R] [BigLength R],
     ∃ t : (F.axes H).Mod R → ℝ, IsGlued k b.z b.V (strict k 1) (global k H) t := by

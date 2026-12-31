@@ -113,32 +113,9 @@ variable (Γ) in
 def Raises (n : ℕ) (c : F) (κ : ℝ) : Prop := 0 ≤ κ ∧ ∀ (E : Free Γ) (T s), E.G (E.row T s) ((E.row T (s + n)).comap (E.φ c)) ≤ .ofReal κ * .ofReal (s * E.u)
 
 omit [Serves K F] [Algebra ℚ F] in
-theorem raises_corner {a} (m : a ∈ Γ.sec t n) (e : K) : Raises Γ n (a * emb K F e) (t * ‖e‖) := ⟨by positivity, fun E T s => by
-  have le (T) : (E.row T s).map (E.φ (emb K F e)) ≤ E.row T s := Submodule.map_le_iff_le_comap.2 fun _ => (E.full T s).mem e
-  have size (T) := E.real_row T s ▸ (E.full T s).rank_const (E.ne_top le_rfl _) e
-  rw [map_mul, Module.End.mul_eq_comp, comap_comp, ← E.G.map_left, ← ENNReal.ofReal_mul (by positivity)]
-  have := E.pos
-  obtain l | l := le_total T t
-  · grw [E.G.anti_right bot_le, E.ofReal_real (le T), size, l]; exact le_of_eq (by ring_nf)
-  obtain ⟨u, rfl⟩ := Nat.exists_eq_add_of_le' l
-  refine (E.G.anti_right (Y' := (E.row u s).map (E.φ (emb K F e))) fun v k => E.keeps m (le u k)).trans_eq ?_
-  rw [E.ofReal_real (le _), E.real_eq (le _), inf_of_le_right (Submodule.map_mono (E.mono (u.le_add_right t) le_rfl)), size, size]; push_cast; ring_nf⟩
-
-omit [Serves K F] [Algebra ℚ F] in
 theorem Raises.add {a b κ μ} (p : Raises Γ n a κ) (q : Raises Γ n b μ) : Raises Γ n (a + b) (κ + μ) := ⟨add_nonneg p.1 q.1, fun E T s => by
   grw [ENNReal.ofReal_add p.1 q.1, add_mul, ← p.2 E T, ← q.2 E T, ← E.G.inf_le_add]
   exact E.G.anti_right fun v m => by simpa using (E.row ..).add_mem m.1 m.2⟩
-
-omit [Algebra ℚ F] in
-theorem Raises.cost_cokernel_length_le_of_raises {c κ μ} (h : Raises Γ n c κ) {T : ℕ} (l : κ + T * (1 - ‖c‖) ≤ μ) : Γ.CokernelLengthLECost T n c μ := fun E s => by
-  have sub : (E.row T s ⊓ (E.row T (s + n)).comap (E.φ c)).map (E.φ c) ≤ E.row T (s + n) := Submodule.map_le_iff_le_comap.2 inf_le_right
-  have pos := E.pos; have := h.1
-  have a : E.G.real _ _ ≤ _ := ENNReal.toReal_le_of_le_ofReal (by positivity) ((h.2 E T s).trans (ENNReal.ofReal_mul h.1).ge)
-  refine (E.G.anti_right (Submodule.map_mono (inf_le_left (b := (E.row T (s + n)).comap (E.φ c))))).trans ?_
-  rw [E.ofReal_real le_rfl, E.real_eq le_rfl, inf_of_le_right sub, Gauge.real.eq_1 _ (Submodule.map ..), E.G.map_bot, ← Gauge.real, E.real_eq inf_le_left, inf_assoc,
-    inf_of_le_right (LinearMap.ker_le_comap _), E.real_row]
-  rw [E.real_eq le_rfl, E.real_row] at a
-  exact ENNReal.ofReal_le_ofReal (by push_cast; linarith [E.ker_le c T s, mul_le_mul_of_nonneg_right l (by positivity : 0 ≤ s * E.u)])
 
 namespace Free
 
@@ -164,46 +141,6 @@ theorem exists_independent (c : F) (e : K) (big : ‖c‖ + ‖e‖ < E.G.real (
   have := (ENNReal.toReal_mono (E.ne_top (inf_le_of_left_le inf_le_right) _) (le_of_null null)).trans (E.leading_le (inf_le_inf_right _ inf_le_right))
   rw [rank_one_sub idem, sub_sub_cancel, ← div_le_iff₀' (by have := E.pos; positivity)] at this
   exact big.not_ge (this.trans small)
-
-theorem exists_columns (pos : 0 < ε) (t : ℕ) : ∃ (f : K), ∃ c ∈ J, ∃ κ, f * f = f ∧ c * emb K F f = c ∧ ‖f‖ ≤ ‖c‖ + t * ε ∧
-    Raises Γ (n + 1) c κ ∧ κ + E.G.real (V ⊓ E.row t n) ⊥ / (n * E.u) ≤ (t + 2) * ‖f‖ + t * ε := by
-  have u0 := E.pos
-  induction t with
-  | zero => exact ⟨0, 0, zero_mem _, 0, by simp, by simp, by simp, by simpa using raises_corner (Γ.one 0 (n + 1)) 0,
-      by simp [Gauge.real, show E.G (V ⊓ E.row 0 n) ⊥ = 0 by simpa [E.vol] using E.G.mono_left (Y := ⊥) (inf_le_right (a := V) (b := E.row 0 n))]⟩
-  | succ t h =>
-    obtain ⟨f, c, mem, κ, idem, on, near, cost, le⟩ := h
-    obtain ⟨a, ha⟩ : ∃ a, E.G.real (V ⊓ E.row (t + 1) n) (E.row t n) / (n * E.u) = a := ⟨_, rfl⟩
-    have split := ha
-    rw [E.real_eq inf_le_right, inf_assoc, inf_of_le_right (E.mono t.le_succ le_rfl), sub_div, sub_eq_iff_eq_add] at split
-    simp only [split, Nat.cast_succ]
-    obtain small | big := le_or_gt (a - ε) ‖f‖
-    · exact ⟨f, c, mem, κ, idem, on, by linarith, cost, by linarith⟩
-    have a1 : a ≤ 1 := ha ▸ div_le_one_of_le₀ (ENNReal.toReal_le_of_le_ofReal (by positivity)
-      (((E.G.mono_left inf_le_right).trans (E.gauge_row t.le_succ le_rfl).le).trans (by simp [add_mul]))) (by positivity)
-    obtain ⟨e, ee, ef, fe, size⟩ : ∃ e : K, e * e = e ∧ e * f = 0 ∧ f * e = 0 ∧ ‖e‖ = a - ε - ‖f‖ := by
-      have room : 0 < 1 - ‖f‖ := by linarith
-      obtain ⟨e, i, size⟩ := exists_idempotent (R := K) (div_nonneg (sub_nonneg.2 big.le) room.le) (div_le_one_of_le₀ (by linarith) room.le)
-      obtain ⟨g, d⟩ := exists_apart_copy e f
-      have d' : 1 - f ⫫ g • e := .sub .one d.symm
-      exact ⟨(1 - f) * g • e, (IsIdempotentElem.one_sub idem).mul_of_commute d'.commute (by rw [IsIdempotentElem, ← smul_mul', i]), by simp [d.commute.right_comm, sub_mul _ _ f, idem],
-        by simp [← mul_assoc, mul_sub, idem], by rw [d'.rank_mul, rank_smul, size, rank_one_sub idem]; field_simp⟩
-    obtain ⟨b, m, new⟩ := E.exists_independent (t := t) n0 dense c e (by linarith [on ▸ rank_mul_le_right c (emb K F f), (emb K F).rank_map f]) pos
-    have p : (c + b * emb K F e) * emb K F f = c := by simp [add_mul, on, mul_assoc, ← map_mul, ef]
-    have q : (c + b * emb K F e) * emb K F e = b * emb K F e := by rw [← on]; simp [add_mul, mul_assoc, ← map_mul, fe, ee]
-    refine ⟨f + e, c + b * emb K F e, add_mem mem (smul_mem _ (op e) m.1), _, by simp [mul_add, add_mul, idem, ee, ef, fe], by rw [map_add, mul_add, p, q], ?_,
-      cost.add (raises_corner m.2 e), by rw [rank_add idem ee fe ef]; push_cast; linarith⟩
-    have := (Rk.sup_left ..).ge.trans (Rk.mono_left (Y := ⊥) (sup_le (img_le_of_dvd ⟨_, p.symm⟩) (img_le_of_dvd ⟨_, q.symm⟩)))
-    grw [sup_bot_eq, ← new, Rk_img, Rk_img, ← ENNReal.ofReal_add_le] at this
-    replace this : ‖c‖ + _ ≤ ‖c + b * emb K F e‖ := (ENNReal.ofReal_le_ofReal_iff (norm_nonneg _)).1 this
-    linarith [rank_add idem ee fe ef]
-
-theorem exists_generator (T : ℕ) : ∃ c ∈ J, Γ.CokernelLengthLECost T (n + 1) c (E.G.real (E.row T n) V / (n * E.u) + 3) := by
-  obtain ⟨ε, pos, small⟩ := exists_pos_mul_lt one_pos ((T + 1) * T : ℝ)
-  obtain ⟨f, c, mem, κ, -, -, near, cost, le⟩ := E.exists_columns n0 dense pos T
-  refine ⟨c, mem, cost.cost_cokernel_length_le_of_raises ?_⟩
-  rw [E.real_eq le_rfl, E.real_row, inf_comm, sub_div, mul_assoc, mul_div_cancel_right₀ _ (by have := E.pos; positivity)]
-  linarith [mul_le_mul_of_nonneg_left near T.cast_nonneg, rank_le_one f]
 
 end Free
 

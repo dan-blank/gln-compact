@@ -11,8 +11,6 @@ theorem theorems (int : IntegerTraces) : Theorems :=
   letI 𝒢 := lift (G.tower E)
   ⟨choices, riemannForMotives 𝒢, riemannForSystems 𝒢, squareRootCancellation 𝒢 int, independenceOfL 𝒢, conductorOfProduct 𝒢, (hasFieldsOfMotives G E).oneGroup⟩
 
-theorem fieldOfMotives : FieldOfMotives := ⟨L, ‹_›, ‹_›, ‹_›, Θ, F, G.large, G.appendix, ⟨Z, E, P.theorems⟩, hasFieldsOfMotives G E⟩
-
 theorem hasLFunctions : LFunctions := lFunctions (lift (G.tower E))
 
 end GaussianFoundations.SlidingFunctions.Consequences

@@ -30,13 +30,4 @@ theorem Supplies.appendix : Appendix Θ F where
 
 end
 
-theorem exists_appendix_ord : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (Θ : Integers.Theta L) (F : Frobenii Θ.primes),
-    Integers.Large L ∧ HasReadings L ∧ Appendix Θ F ∧ ∀ (Z : Flow) (N : Cover Θ Z) (L' : Lin) [World L'] [Sheaves L'] [Places L'] (R : Realisation N L') (p),
-      (R.ext.weak.primes Θ.primes).ord p =ᵐ[MeasureTheory.volume] R.curve.ord p :=
-  let ⟨L, _, _, _, Θ, F, l, r, s⟩ := exists_supplies; ⟨L, _, _, _, Θ, F, l, r, s.appendix, fun _ _ _ _ _ _ R => s.spread.ord_eq R⟩
-
-theorem exists_appendix : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (Θ : Integers.Theta L) (F : Frobenii Θ.primes),
-    Integers.Large L ∧ HasReadings L ∧ Appendix Θ F :=
-  let ⟨L, _, _, _, Θ, F, l, r, s⟩ := exists_supplies; ⟨L, _, _, _, Θ, F, l, r, s.appendix⟩
-
 end GaussianFoundations.Motives

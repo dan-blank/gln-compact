@@ -226,7 +226,6 @@ theorem exists₂ {c : X.H i N} (h : c ∈ (N.H i).deg d) (z : X.mapH i g.hom c 
 theorem exists₃ {c : X.H i P} (h : c ∈ (P.H i).deg d) (z : E.δ i c = 0) : ∃ b ∈ (N.H i).deg d, X.mapH i g.hom b = c :=
   Mod.exists_preimage (Mod.mapH g i) h ((E.exact₃ i c).1 z)
 
-theorem bot₀ (h : (N.H 0).deg d = ⊥) : (M.H 0).deg d = ⊥ := Mod.eq_bot_of_injective (Mod.mapH f 0) E.injective h
 theorem bot₁ (h : (P.H i).deg d = ⊥) (h' : (N.H (i + 1)).deg d = ⊥) : (M.H (i + 1)).deg d = ⊥ :=
   Mod.eq_bot_of_exact (E.delta i) (Mod.mapH f _) (E.exact₁ i) h h'
 

@@ -59,18 +59,4 @@ theorem exists_hull_box {ε c Λ : ℝ} (e : 0 < ε) (p : 0 < c) (l : 0 ≤ Λ) 
   · simp only [Fin.prod_univ_two]; field_simp
   · field_simp
 
-theorem Variety.embeds_mul {Ω : Lin} [Tensor Ω] [Complete Ω] {X Y : Sys Ω} {ε : ℝ} (V : Variety Ω (Fin 2)) {x y z : ℝ} (x0 : 0 < x) (y0 : 0 < y) (l : x + y < z) (e0 : 0 < ε)
-    (e1 : ε ≤ 1) (h : ∀ᶠ p in V.pads x, Sys.Embeds V.const ε X p.1) (h' : ∀ᶠ p in V.pads y, Sys.Embeds V.const ε Y p.1) :
-    ∀ᶠ p in V.pads z, Sys.Embeds V.const (5 * ε) (X * Y) p.1 := by
-  have s := add_pos x0 y0
-  have := V.pads_neBot x0
-  have := V.pads_neBot y0
-  obtain ⟨η, pos, f⟩ := exists_embeds (show 0 < ε / 6 by positivity) ((one_lt_div s).2 l)
-  obtain ⟨p, a, m⟩ := (h.and (V.pads_mul x0 y0 (V.pads_isPad ∅ _ (lt_min (mul_pos pos s) pos)))).exists
-  obtain ⟨q, b, ⟨B, v, e⟩, -⟩ := (h'.and m).exists
-  filter_upwards [f V s (div_mul_cancel₀ z s.ne').le (fun _ => ⟨s.le, le_rfl⟩) (v.mono (min_le_left ..) (min_le_right ..)) .one
-    fun i => (Height.tilt_one _ s.le).trans_le (by positivity)] with r c
-  rw [mul_one, e, mul_comm] at c
-  exact (((a.mul_right Y).trans (mul_comm Y p.1 ▸ b.mul_right p.1) e0.le).trans c (by positivity)).mono (by nlinarith [mul_pos e0 e0])
-
 end Maass

@@ -68,14 +68,4 @@ theorem mem (h : X.Axioms) {D s} (m : s ∈ X.𝒜 D) : UltraPower.map late b.ho
 
 end BaseChange
 
-theorem exists_baseChange (X : Grand.Variety K E d) (j : K →ₒ K') : ∃ Y : Grand.Variety K' E d, Y.numbers = X.numbers ∧ Nonempty (BaseChange j X.toPads Y.toPads) := by
-  obtain ⟨G, _, _, i, _, const, same⟩ := exists_extension X.F j
-  let Y : Pads K' E :=
-    { F := G, finite := X.finite, x := i.toRingHom.toMonoidHom.compAddChar X.x, smul_x := fun g φ => (map_smul i g _).symm.trans (congrArg i (X.smul_x g φ))
-      H := X.H, polytope := X.polytope, absorbs := X.absorbs, grid := X.grid, mem_grid := X.mem_grid, finite_grid := X.finite_grid
-      base := (i '' X.base ·), finite_base := fun n => (X.finite_base n).image i, κ := X.κ, κ_pos := X.κ_pos, κ_top := X.κ_top }
-  let b : BaseChange j X.toPads Y := ⟨i, const, fun _ => rfl, rfl, rfl, fun D n => by rw [Pads.pad, Pads.pad, image_mul, image_image]; rfl, same⟩
-  have h := b.axioms X.axioms rfl
-  exact ⟨⟨Y, h, X.numbers, fun p => (b.vol_eq X.axioms h _).trans (X.vol_eq p)⟩, rfl, ⟨b⟩⟩
-
 end FormsAsCovers.Powers

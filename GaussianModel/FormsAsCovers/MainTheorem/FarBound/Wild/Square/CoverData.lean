@@ -137,13 +137,6 @@ theorem bases {A} (c : IsConvex A) : ∃ W, ∃ x ≥ (0 : ℝ), (B.nearlyExactP
   rw [Submodule.coe_smul, smul_smul, div_mul_cancel₀ _ k0.ne']
   exact l.trans (smul_le_smul_of_nonneg_left (𝔭.ray_mem q).2 z)
 
-include G in
-omit [NeZero d] in
-theorem step (s : ℝ) (a b : ℝ × ℝ) : (min b.1 b.2 / k + s - (min a.1 a.2 / k + s)) • k • R.ray q + 𝔭.row (b.1 - min b.1 b.2, b.2 - min b.1 b.2) q -
-    𝔭.row (a.1 - min a.1 a.2, a.2 - min a.1 a.2) q = 𝔭.row b q - 𝔭.row a q := by
-  have := G.pos
-  simp only [𝔭.eq]; match_scalars <;> field_simp <;> ring
-
 variable (N0 : 0 < N) {𝓑 : Finset (ℝ × ℝ)} (allows : 𝔭.Allows 𝓑) (mem : ∀ t ∈ Finset.Icc 1 N, ((t : ℝ), (t : ℝ)) ∈ 𝓑)
 
 set_option maxHeartbeats 1600000 in

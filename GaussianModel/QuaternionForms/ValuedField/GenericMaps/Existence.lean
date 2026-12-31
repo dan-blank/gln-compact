@@ -77,20 +77,6 @@ theorem exists_generic (s : c.Serves) (n : A.Countable) : ∃ γ, IsGeneric c A 
       fun γ h E _ j X f s => h E j X f fun p m => s p ⟨m.1, fun _ _ => Subsingleton.elim ..⟩
   · exact exists_of_injective s (injective c) n
 
-theorem exists_generic_lies (s : c.Serves) (n : A.Countable) {T : Set Site} (t : T.Countable) (l : ∀ a ∈ A, Lies Tᶜ a) :
-    ∃ γ, IsGeneric c A γ ∧ Lies Tᶜ γ := by
-  obtain ⟨γ, h⟩ := s.exists_generic n
-  have := n.to_subtype
-  obtain ⟨g, e, l⟩ := ((lies_pi (x := members A)).2 fun a => l a a.2).exists_copy t (Nominal.lies γ)
-  exact ⟨_, smul_of_fixed h fun a m => congrFun e ⟨a, m⟩, l⟩
-
-theorem exists_generic_family [Countable ι] (s : c.Serves) {a : ι → R} (h : a ⫫ z) : ∃ γ, IsGeneric c (Set.range a) γ ∧ γ ⫫ z :=
-  h.exists_fresh (s.exists_generic (countable_range a)) fun _ e _ h => smul_of_fixed h (forall_mem_range.2 (congrFun e))
-
-theorem exists_generic_apart [Nominal β] (s : c.Serves) (n : A.Finite) (h : ∀ a ∈ A, a ⫫ z) : ∃ γ, IsGeneric c A γ ∧ γ ⫫ z := by
-  have := n.to_subtype
-  simpa using s.exists_generic_family (a := members A) (pi_apart.2 fun a => h a a.2)
-
 theorem neBot_generic (s : c.Serves) : (generic c).NeBot := forall_mem_nonempty_iff_neBot.1 fun _ m =>
   let ⟨_, n, h⟩ := eventually_generic_iff.1 m; (s.exists_generic n).imp h
 

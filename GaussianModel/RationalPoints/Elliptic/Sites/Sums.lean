@@ -168,9 +168,6 @@ theorem pi_point [Finite σ] {φ : σ → X → M k} (m : ∀ j, Morphism (φ j)
 theorem joint_point [Finite σ] {φ : σ → X → M k} (m : ∀ j, Morphism (φ j)) : Point.Joint fun j => R.point (φ j) := fun j => by
   rw [R.pi_point m, point_map _ _]
 
-theorem comb_point [Fintype σ] {φ : σ → X → M k} (a) (m : ∀ j, Morphism (φ j)) :
-    Point.comb a (fun j => R.point (φ j)) = R.point fun p => M.row a (φ · p) := by rw [Point.comb, R.pi_point m, point_map _ _]
-
 end LPoint
 
 namespace Point
@@ -178,7 +175,6 @@ variable (P Q : Point k L)
 
 theorem smul_apply (a : GaussianInt) (h : Subbundle E) : (a • P) E = P fun p => E (a • p) := P.toL.point_apply h
 theorem nsmul_apply (a : ℕ) (h : Subbundle E) : (a • P) E = P fun p => E (a • p) := P.toL.point_apply h
-theorem zsmul_apply (a : ℤ) (h : Subbundle E) : (a • P) E = P fun p => E (a • p) := P.toL.point_apply h
 theorem neg_apply (h : Subbundle E) : (-P) E = P fun p => E (-p) := P.toL.point_apply h
 
 instance : MulAction GaussianInt (Point k L) where
@@ -222,8 +218,6 @@ theorem pi_in (m : ∀ j, K (P j line)) : (pi P).In K := ⟨by simp, h.lines ▸
 
 protected theorem «exists» : ∃ (R : LPoint (σ → M k) L) (_ : R.Full), P = fun j => R.point (· j) := ⟨pi P, inferInstance, (funext h).symm⟩
 
-theorem comp [Finite τ] (e : τ → σ) : Joint fun l => P (e l) := by obtain ⟨R, _, rfl⟩ := h.exists; exact R.joint_point (by fun_prop)
-
 theorem pi_comp [Finite τ] (e : τ → σ) : pi (fun l => P (e l)) = (pi P).map fun p l => p (e l) := by
   rw [← (pi P).pi_point (φ := fun l p => p (e l)) (by fun_prop)]; simp only [h _]
 
@@ -239,17 +233,9 @@ variable [Fintype σ] (P : σ → Point k L) (a b : σ → GaussianInt)
 
 theorem comb_apply (h : Subbundle E) : comb a P E = pi P fun p => E (M.row a p) := LPoint.point_apply _ h
 theorem comb_add : comb (a + b) P = comb a P + comb b P := by unfold comb; rw [LPoint.add_point _]; congr; ext; simp
-theorem comb_sub : comb (a - b) P = comb a P - comb b P := by unfold comb; rw [LPoint.sub_point _]; congr; ext; simp
-theorem comb_neg : comb (-a) P = -comb a P := by unfold comb; rw [LPoint.neg_point _]; congr; ext; simp
 theorem comb_smul (c : GaussianInt) : comb (c • a) P = c • comb a P := by unfold comb; rw [LPoint.smul_point _ _]; congr; ext; simp
 theorem comb_nsmul (c : ℕ) : comb (c • a) P = c • comb a P := by rw [← natCast_smul, ← comb_smul, Nat.cast_smul_eq_nsmul]
 @[simp] theorem comb_zero : comb 0 P = 0 := by simpa using comb_smul P 0 0
-
-theorem pi_comb [Finite τ] (B : Matrix τ σ GaussianInt) : pi (fun l => comb (B l) P) = (pi P).map (M.rows B) := LPoint.pi_point _ (by fun_prop)
-theorem joint_comb [Finite τ] (B : τ → σ → GaussianInt) : Joint fun l => comb (B l) P := LPoint.joint_point _ (by fun_prop)
-
-theorem comb_comb [Fintype τ] (c) (B : Matrix τ σ GaussianInt) : comb c (fun l => comb (B l) P) = comb (B.vecMul c) P := by
-  rw [comb, pi_comb, LPoint.point_map _ _]; simp only [M.row_rows]; rfl
 
 end
 end Point

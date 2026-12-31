@@ -89,9 +89,6 @@ theorem length_sup_add_inf₂ (A B : Submodule R V) : rlen (A ⊔ B) + rlen (A �
 
 theorem length_sup_le₂ (A B : Submodule R V) : rlen (A ⊔ B) ≤ rlen A + rlen B := by linarith [length_sup_add_inf₂ A B, realLength_nonneg (A ⊓ B)]
 
-theorem length_comap_eq₂ (B : Submodule R V') : rlen (B.comap f) = rlen (ker f) + rlen (range f ⊓ B) := by
-  rw [← length_inf_ker_add_map f, inf_eq_right.2 (ker_le_comap f), map_comap_eq]
-
 theorem length_map_mkQ (A B : Submodule R V) : rlen (A.map B.mkQ) = rlen (A ⊔ B) - rlen B := by
   have := length_inf_ker_add_map B.mkQ A
   rw [ker_mkQ] at this; linarith [length_sup_add_inf₂ A B]
@@ -103,9 +100,6 @@ theorem lenMod_eq_zero : lenMod A B = 0 ↔ rlen (A ⊔ B) ≤ rlen B := by
 
 theorem length_map_sup_sub_le [Short R V'] {B' : Submodule R V'} (h : B.map f ≤ B') (A) : rlen (A.map f ⊔ B') - rlen B' ≤ rlen (A ⊔ B) - rlen B := by
   rw [← length_map_mkQ, ← length_map_mkQ, ← map_comp, ← mapQ_mkQ B B' f (h := map_le_iff_le_comap.1 h), map_comp]; exact length_map_le₂ ..
-
-theorem length_prod_eq_add [Short R V'] (A : Submodule R V) (B : Submodule R V') : rlen (A.prod B) = rlen A + rlen B := by
-  simp only [rlen, len_prod, ENNReal.toReal_add (len_ne_top A) (len_ne_top B)]
 
 theorem realLength_pi {ι : Type} [Fintype ι] (V : ι → Type u) [∀ i, AddCommGroup (V i)] [∀ i, Module R (V i)] [∀ i, Short R (V i)] :
     rlen (⊤ : Submodule R (∀ i, V i)) = ∑ i, rlen (⊤ : Submodule R (V i)) := by simp [rlen, len_pi, ENNReal.toReal_sum]

@@ -77,21 +77,12 @@ theorem act_mul : p.act (g * h) = (p.act h).act g := by simp only [act, pull_sca
 theorem translate_mul : p.translate (g * h) = (p.translate h).translate g := by
   simp only [translate, pull_scale, pull_pull, scale_scale, log_modulus_mul, zero_mul, add_zero, neg_add]
 
-theorem act_eq_scale : p.act h = (p.translate h).scale (Real.log (modulus h)) (Real.log (modulus h)) := by simp [act, translate, scale_scale]
-
-theorem act_scale : (p.scale s t).act h = (p.act h).scale s t := by simp only [act, pull_scale, scale_scale, add_comm]
-
 theorem translate_scale : (p.scale s t).translate h = (p.translate h).scale s t := by simp only [translate, pull_scale, scale_scale, add_comm]
-
-theorem act_eq_pull {h} (e : modulus h = 1) : p.act h = p.pull h 0 := by simp [act, e]
 
 theorem translate_eq_pull {h} (e : modulus h = 1) : p.translate h = p.pull h 0 := by simp [translate, e]
 
 theorem map_pull : (p.pull g u).map j = (p.map j).pull g u := rfl
 theorem map_scale : (p.scale s t).map j = (p.map j).scale s t := rfl
-theorem map_act : (p.act h).map j = (p.map j).act h := rfl
-theorem map_translate : (p.translate h).map j = (p.map j).translate h := rfl
-
 theorem label_ext {a b : Label K ℝ} (e : ∀ V, a V = b V) (l : a.law = b.law) : a = b := by cases a; cases b; congr; exact funext e
 
 theorem map_congr {p : Pattern K} (h : p.In P) {j k : SitedFieldEmbedding K K'} (e : ∀ X : K.Sub Unit, P X → j X = k X) : p.map j = p.map k :=

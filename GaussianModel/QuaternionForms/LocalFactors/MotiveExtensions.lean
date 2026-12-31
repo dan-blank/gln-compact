@@ -1,5 +1,7 @@
 import GaussianModel.QuaternionForms.LocalFactors.ThetaCodeField
-import GaussianModel.QuaternionForms.ModularCurves.Main
+import GaussianModel.QuaternionForms.ModularCurves.CuspForms.Theorems
+import GaussianModel.QuaternionForms.ModularCurves.Galois.TateModule
+import GaussianModel.QuaternionForms.ModularCurves.Galois.Motive
 
 noncomputable section
 namespace QuaternionForms.OpsIn.PresentsCover
@@ -85,10 +87,5 @@ theorem hypothesis : α.Hypothesis := by
       exact sub_eq_zero.1 (.trans (by rw [sq, add_comm, add_sub_right_comm, (e hp).2]) this)⟩
   exact h.gives T U (((frequently_atTop.2 Nat.exists_infinite_primes).and_eventually hasse).mono fun p ⟨hp, l⟩ =>
     ⟨hp, by simpa using (Int.cast_lt (R := ℝ)).2 (l hp)⟩) rel
-
-theorem hasSpin (p : Nat.Primes) : α.HasSpin p := by
-  have := h.integral
-  obtain ⟨a, N, w, d, n, small, _, _, _, _, U, rel⟩ := Modular.hasSteinberg p.2
-  exact (h.gives T U small rel).hasSpin w (by simp) fun | _, rfl => ⟨d, n⟩
 
 end QuaternionForms.OpsIn.PresentsCover

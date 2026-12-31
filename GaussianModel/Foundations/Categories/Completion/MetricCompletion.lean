@@ -87,10 +87,6 @@ def ext : Ext L Λ.closure.lin where
 
 theorem dist_ext (Y) (X : L.Sub ι) : dist Y (Λ.ext X) = dist (Λ.closure.incl Y) (Λ.emb X) := by rw [← incl_into, Class.dist_incl]; rfl
 
-theorem keeps_ext : Λ.ext.Keeps := fun ι _ D w a m R' R p h X b => by
-  have := Λ.keeps p h _ b
-  rwa [← Λ.incl_into, ← Λ.incl_into, Class.excess_incl, Class.excess_incl] at this
-
 theorem deg_incl (D : ι → Λ.closure.lin.Div) (X : Λ.closure.lin.Sub ι) : deg D X = deg (fun i => Λ.emb.div (D i)) (Λ.closure.incl X) := rfl
 
 theorem incl_tens {κ : Type} [Finite κ] (X : Λ.closure.lin.Sub ι) (Y : Λ.closure.lin.Sub κ) :
@@ -129,47 +125,4 @@ instance [Invariant L] [PreModel₂ L] : World Λ.closure.lin where
 
 end Power
 
-variable (L) in
-theorem exists_completion [Invariant L] [PreModel₂ L] : ∃ (L' : Lin) (_ : World L') (e : Ext L L'), e.Keeps ∧
-    ∀ {ι : Type} [Finite ι] {Y : L'.Sub ι}, Bdl Y → ∀ ε > 0, ∃ X, Bdl X ∧ dist (e X) Y < ε ∧ ht X < ht Y + ε := by
-  obtain ⟨L', _, ⟨Λ⟩⟩ := exists_power L
-  exact ⟨_, inferInstance, Λ.ext, Λ.keeps_ext, fun {ι _ Y} b ε p => (Λ.exists_low (Class.incl_mem _ Y) b p).imp fun X h => by
-    rwa [dist_comm, Λ.dist_ext, dist_comm]⟩
-
-theorem _root_.GaussianFoundations.Ext.Keeps.slopesNear_iff {e : Ext L L'} (k : e.Keeps) {Y' Y : L.Sub ι} (q : IsSubbundlePair Y' Y) (a m : ℝ) :
-    SlopesNear (fun _ => 0) (e Y') (e Y) a m ↔ SlopesNear (fun _ => 0) Y' Y a m := by
-  have d {X : L.Sub ι} (b : Bdl X) : deg (fun _ => 0) (e X) = deg (fun _ => 0) X := by simpa using e.deg_eq (fun _ => 0) b
-  refine ⟨fun h X x l l' => by simpa [d x, d q.1] using h (e X) (e.bdl_iff.2 x) (e.mono l) (e.mono l'), fun h X x l l' => le_of_forall_pos_le_add fun ε p => ?_⟩
-  obtain ⟨t, p, b⟩ := exists_bound (D := fun _ => 0) (w := -a) (m := m + deg (fun _ => 0) Y' - a * rk Y') q.1 q.2 q.3
-    (fun X x p q => by linarith [h X x p q]) p
-  have := k p b X x
-  simp only [map_zero, excess_eq_zero₂.2 l, excess_eq_zero₂.2 l'] at this
-  rw [d q.1, e.rk_eq]; linarith
-
 end GaussianFoundations.Limit
-
-namespace GaussianFoundations.Cat
-open CategoryTheory Statement Bridge
-
-theorem completionsExist : CompletionsExist := by
-  intro C P _ _ _ _ _ _ τ
-  obtain ⟨L, _, ⟨K⟩⟩ := exists_colimit (U := factor C) (·.2.2)
-  let _ := K.tensor; let _ := K.atlas.degrees τ; have := K.invariant τ; have := K.incompleteModel_tensor τ
-  obtain ⟨L', _, e, keeps, dense⟩ := GaussianFoundations.Limit.exists_completion L
-  obtain ⟨δ, real⟩ := K.atlas.exists_realizes τ e
-  have r l h : Realizes τ δ ((K.φ l h).comp e.toEmb) := by
-    obtain ⟨a, b, c⟩ := real (K.mem_atlas l h)
-    simp only [Chart.comp, Hom.comp_apply, Chart.pull_apply, push_id] at a b c
-    exact ⟨a, b, c⟩
-  refine ⟨L', _, ⟨⟨fun l h => (K.φ l h).comp e.toEmb, fun h h' X => congrArg (e ·) (K.cons h h' X), fun h' h X c => congrArg (e ·) (K.canon h' h X c)⟩,
-    fun g l h X => (e.map_perm ..).symm.trans (congrArg (e ·) (K.move_apply ..)), fun l h => (r l h).bdl, fun l h => (r l h).ht_eq,
-    fun {ι} _ l h X' X Q a m x' x q => ?_, fun b ε p => ?_⟩, δ, r⟩
-  · have := K.atlas.near_iff τ (K.mem_atlas l h) (fun _ : ι => le_refl 0) (by rwa [ambient_self_eq_top]) (by rwa [ambient_self_eq_top]) q a m
-    simp only [map_zero, sub_zero, Chart.pull_apply, push_id] at this
-    refine (keeps.slopesNear_iff ⟨trivial, trivial, (K.φ l h).mono q.le⟩ a m).trans (.trans ?_ this)
-    exact forall_congr' fun Z => by rw [← K.atlas.deg_eq, ← K.atlas.deg_eq]; exact ⟨fun h => h trivial, fun h _ => h⟩
-  · obtain ⟨X, x, d, low⟩ := dense b ε p
-    obtain ⟨l, h, X, rfl⟩ := K.onto X
-    exact ⟨l, _, ⟨h, X, rfl⟩, d, (e.ht_eq x).trans_lt low⟩
-
-end GaussianFoundations.Cat

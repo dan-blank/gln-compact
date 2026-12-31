@@ -104,10 +104,6 @@ theorem drift_le_rk (a) : c.drift X Y a ≤ rk X ∧ c.drift X Y a ≤ Nat.card 
   rw [e]; refine ⟨(excessAt_le_excess ..).trans (excess_le_rk₂ ..), (excessAt_le_excess ..).trans ?_⟩
   simpa [exc, d] using rk_le_card (X ⊔ y (c.tr (y.offset v) Y))
 
-theorem drift_of_nonpos (l : a ≤ 0) : c.drift X Y a = c.drift X Y 0 := by
-  obtain ⟨y, v, -, p, e⟩ := c.exists_drift hX hY c.normal
-  simp [e, excessAtDepth_of_nonpos _ _ _ (mul_nonpos_of_nonneg_of_nonpos p.le l)]
-
 theorem continuousWithinAt_drift (a) : ContinuousWithinAt (c.drift X Y) (Ici a) a := by
   obtain ⟨y, v, -, p, e⟩ := c.exists_drift hX hY c.normal
   exact e ▸ (continuousWithinAt_excessAtDepth ..).comp (by fun_prop) fun b m => mul_le_mul_of_nonneg_left m p.le

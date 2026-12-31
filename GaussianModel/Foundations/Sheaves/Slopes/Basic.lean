@@ -71,16 +71,8 @@ theorem H1_nonneg (h : F' ≤ F) (w : ℝ) : 0 ≤ H1 F' F w := by simpa using l
 theorem H0_mono (h : F' ≤ F) : Monotone (H0 F' F) := by rw [H0_eq]; exact lattice.h0_mono (toPair h)
 theorem H1_anti (h : F' ≤ F) : Antitone (H1 F' F) := by rw [H1_eq]; exact lattice.h1_anti (toPair h)
 theorem continuous_H0 (h : F' ≤ F) : Continuous (H0 F' F) := by rw [H0_eq]; exact lattice.continuous_h0 (toPair h)
-theorem continuous_H1 (h : F' ≤ F) : Continuous (H1 F' F) := by rw [H1_eq]; exact lattice.continuous_h1 (toPair h)
-
-theorem H0_le_add (h : F' ≤ F) (l : v ≤ w) : H0 F' F w ≤ H0 F' F v + (w - v) * (rk (sat F) - rk (sat F')) := by
-  rw [H0_eq]; exact lattice.h0_le_add (toPair h) l
-
 theorem H0_sub_le (h : F' ≤ G) (h' : G ≤ F) (w : ℝ) : H0 F' G w ≤ H0 F' F w := H0_le h fun _ l l' => le_H0 l (l'.trans h') w
 theorem H1_quot_le (h : F' ≤ G) (h' : G ≤ F) (w : ℝ) : H1 G F w ≤ H1 F' F w := H1_le h' fun _ l l' => le_H1 (h.trans l) l' w
-
-theorem H0_sub_le_add (h : F' ≤ G) (h' : G ≤ F) (l : -w ≤ a) : H0 F' G w ≤ (w + a) * (rk (sat G) - rk (sat F')) + H0 F' F (-a) := by
-  simp only [H0_eq]; exact lattice.h0_sub_le_add (toPair h) (toPair h') l
 
 theorem H0_subadd (h : F' ≤ G) (h' : G ≤ F) (w : ℝ) : H0 F' F w ≤ H0 F' G w + H0 G F w := by
   simp only [H0_eq]; exact lattice.h0_subadd (toPair h) (toPair h') w
@@ -91,9 +83,6 @@ theorem H1_subadd (h : F' ≤ G) (h' : G ≤ F) (w : ℝ) : H1 F' F w ≤ H1 F' 
 theorem H0_inf_inf (h : F' ≤ F) (h' : G' ≤ G) (w : ℝ) : H0 (F' ⊓ G') (F ⊓ G) w ≤ H0 F' F w + H0 G' G w := by
   simp only [H0_eq]; exact lattice.h0_inf_inf (toPair h) (toPair h') w
 
-theorem H1_sup_sup (h : F' ≤ F) (h' : G' ≤ G) (w : ℝ) : H1 (F' ⊔ G') (F ⊔ G) w ≤ H1 F' F w + H1 G' G w := by
-  simp only [H1_eq]; exact lattice.h1_sup_sup (toPair h) (toPair h') w
-
 theorem H0_finsetInf_le {s : Finset β} {F' F : β → L.Sheaf ι} (h : ∀ k ∈ s, F' k ≤ F k) (w : ℝ) :
     H0 (s.inf F') (s.inf F) w ≤ ∑ k ∈ s, H0 (F' k) (F k) w := by
   induction s using Finset.cons_induction with
@@ -102,22 +91,11 @@ theorem H0_finsetInf_le {s : Finset β} {F' F : β → L.Sheaf ι} (h : ∀ k �
     rw [Finset.forall_mem_cons] at h
     simp only [Finset.inf_cons, Finset.sum_cons]; linarith [ih h.2, H0_inf_inf h.1 (Finset.inf_mono_fun h.2) w]
 
-theorem H1_finsetSup_le {s : Finset β} {F' F : β → L.Sheaf ι} (h : ∀ k ∈ s, F' k ≤ F k) (w : ℝ) :
-    H1 (s.sup F') (s.sup F) w ≤ ∑ k ∈ s, H1 (F' k) (F k) w := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons k s _ ih =>
-    rw [Finset.forall_mem_cons] at h
-    simp only [Finset.sup_cons, Finset.sum_cons]; linarith [ih h.2, H1_sup_sup h.1 (Finset.sup_mono_fun h.2) w]
-
 theorem H0_le_of_map (f : Mat ι κ) (h : K' ≤ K) (l : F.map f ≤ K) (e : F ⊓ K'.comap f = F') (w : ℝ) : H0 F' F w ≤ H0 K' K w := by
   simp only [H0_eq]; exact (lattice_mor f).h0_le (toPair (e ▸ inf_le_left)) (toPair h) l e w
 
 theorem H0_comap_le (f : Mat ι κ) (h : K' ≤ K) (w : ℝ) : H0 (K'.comap f) (K.comap f) w ≤ H0 K' K w :=
   H0_le_of_map f h ((gc f).l_u_le K) (inf_eq_right.2 (comap_mono f h)) w
-
-theorem H1_map_le (f : Mat ι κ) (h : F' ≤ F) (w : ℝ) : H1 (F'.map f) (F.map f) w ≤ H1 F' F w := by
-  simp only [H1_eq]; exact (lattice_mor f).h1_le (toPair h) (toPair (map_mono f h)) le_rfl (sup_eq_left.2 (map_mono f h)) w
 
 theorem H0_map_sup (f : Mat ι κ) (F : L.Sheaf ι) (G : L.Sheaf κ) (w : ℝ) : H0 G (F.map f ⊔ G) w = H0 (F ⊓ G.comap f) F w := by
   simp only [H0_eq]
@@ -156,18 +134,11 @@ theorem H1_torsion (h : F' ≤ F) (s : sat F ≤ sat F') (w : ℝ) : H1 F' F w =
   have t := s.trans (sat.mono l)
   rw [t.antisymm (sat.mono l')]; linarith [height_anti l' t]
 
-theorem H0_torsion (h : F' ≤ F) (s : sat F ≤ sat F') (w : ℝ) : H0 F' F w = height F' - height F := by
-  simpa [H1_torsion h s, s.antisymm (sat.mono h)] using H0_sub_H1 F' F w
-
 theorem H1_le_of_sat_le (h : F' ≤ G) (h' : G ≤ F) (s : sat F ≤ sat G) (w : ℝ) : H1 F' F w ≤ H1 F' G w := by
   simpa [H1_torsion h' s] using H1_subadd h h' w
 
 theorem H1_quot_torsion (h : F' ≤ G) (h' : G ≤ F) (s : sat G ≤ sat F') (w : ℝ) : H1 G F w = H1 F' F w :=
   (H1_quot_le h h' w).antisymm (by simpa [H1_torsion h s] using H1_subadd h h' w)
-
-theorem H0_quot_torsion (h : F' ≤ G) (h' : G ≤ F) (s : sat G ≤ sat F') (w : ℝ) : H0 F' F w = height F' - height G + H0 G F w := by
-  have := H1_quot_torsion h h' s w
-  rw [H1, H1, s.antisymm (sat.mono h)] at this; linarith
 
 theorem H1_le_of_map {G' G : L.Sheaf κ} (f : Mat ι κ) (h : F' ≤ F) (h' : G' ≤ G) (l' : F'.map f ≤ G') (l : F.map f ≤ G)
     (s : sat G ≤ (sat F).map f ⊔ sat G') (w : ℝ) : H1 G' G w ≤ H1 F' F w := by
@@ -215,9 +186,6 @@ theorem mono (H : Above F' F a) (l : b ≤ a) : Above F' F b := above_eq.2 ((abo
 theorem quot (H : Above F' F a) (l : F' ≤ G) : Above G F a := fun _ h h' => H _ (l.trans h) h'
 theorem H1_eq (H : Above F' F a) (h : F' ≤ F) (l : 0 ≤ a + w) : H1 F' F w = 0 := by rw [Sheaf.H1_eq]; exact (above_eq.1 H).h1_eq (toPair h) l
 
-theorem H0_eq (H : Above F' F a) (h : F' ≤ F) (l : 0 ≤ a + w) : H0 F' F w = height F' - height F + w * (rk (sat F) - rk (sat F')) := by
-  rw [← H0_sub_H1, H.H1_eq h l, sub_zero]
-
 theorem trans (H : Above F' G a) (H' : Above G F a) (h : F' ≤ G) (h' : G ≤ F) : Above F' F a :=
   above_eq.2 ((above_eq.1 H).trans (above_eq.1 H') (toPair h) (toPair h'))
 
@@ -247,8 +215,5 @@ theorem le_of_below (H : Above G' G b) (H' : Below F' F a) (l : a < b) (h : F' �
 end Above
 
 theorem H0_bot_le (F : L.Sheaf ι) (w : ℝ) : H0 ⊥ F w ≤ max w 0 * rk (sat F) := by simpa [rk_bot] using (below_bot F).H0_le bot_le w
-
-theorem H0_top (F : L.Sheaf ι) (h : 0 ≤ w) : H0 F ⊤ w = height F + w * (Nat.card ι - rk (sat F)) := by
-  simpa using (above_top F).H0_eq (w := w) le_top (by simpa)
 
 end GaussianFoundations.Sheaf

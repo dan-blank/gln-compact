@@ -125,8 +125,6 @@ private theorem tower_eq : G.tower E = (G.exists_tower E).choose := by
     cases T; cases T'; simp +contextual
   exact ext _ _ (G.exists_tower E).choose_spec.1.symm rfl rfl
 
-theorem hasLFunctions : (G.tower E).HasLFunctions := G.tower_eq E ▸ (G.exists_tower E).choose_spec.2.1
-
 theorem exists_tower_curves_belongsTo : ∃ M : Motives.Tower F E.act, (G.tower E).Curves M ∧
     ∀ (Z' : Flow) (q : Onto Z Z') (h), ∃ N, (M.curve q h).BelongsTo N ∧ Restriction E.toCover N q := G.tower_eq E ▸ (G.exists_tower E).choose_spec.2.2
 

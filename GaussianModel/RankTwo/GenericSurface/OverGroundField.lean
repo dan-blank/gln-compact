@@ -52,7 +52,6 @@ def surf : Surf S.const.lin where
     refine map_mem_closure S.toFun.continuous (SubField.adjoin_iff_span.1 x) fun Y y => ⟨⟨Y, trivial, rfl⟩, fun i => ?_⟩
     exact (congrArg (Bdl (L := S.line.L)).Mem ((S.height i).push_emb S.toFun Y)).mpr ((S.subsheaf y).2 i)
 
-theorem surf_const : S.surf.V.const = S.const.image S.toFun := rfl
 theorem surf_field : S.surf.V.field = S.toFun.range := rfl
 theorem surf_height (i) (X : Ω.Sub ι) : (S.surf.V.height i).emb (S.toFun X) = (S.height i).emb X := Height.push_emb ..
 
@@ -67,11 +66,6 @@ def toSurf : Change S.variety S.surf.V where
   skew := by intros; exact congrArg _ (S.surf_height ..)
 
 @[simp] theorem toSurf_apply (X : Ω.Sub ι) : S.toSurf.toPartialFieldEmb X = S.toFun X := rfl
-
-theorem toSurf_const (X : S.const.lin.Sub ι) : S.toSurf.toPartialFieldEmb (S.const.incl X) = Fun.const _ X := S.toFun_incl X
-
-theorem toSurf_member (m) : Fun.map S.const.incl (S.toSurf.toPartialFieldEmb (S.member m)) = ulim _ fun n => S.value (S.generic n) m := by
-  simp [S.toFun_member]
 
 end GenericSurface
 end RankTwoForms

@@ -81,11 +81,6 @@ theorem eventually_single : ∀ᶠ H in polars P, Always d H b.U {inner k C} fun
     ∀ K ≥ (1 : ℝ), (∀ x ∈ k, IsConvex (h - K • (x.υ ⊔ 0))) → K ^ k.length * |single k H β χ| ≤ b.B ^ k.length * m :=
   eventually_norm (Z := fun x : LinePolynomialData d b => x.υ ⊔ 0) b.convex.1 (zero_le_one.trans b.one_le) fun x m => ⟨x.convex, (x.inner good holds m).1⟩
 
-theorem exists_single (low : IsConvex (b.U - b.Z)) {ε : ℝ} (ε0 : 0 < ε) : ∃ π, ∀ᶠ H in polars P,
-    Always d H b.U {inner k C} fun _ χ m => |single k H β χ - derive H (Cox.const d 0) π χ 0| ≤ ε * m :=
-  exists_finite (Z := fun x : LinePolynomialData d b => x.υ ⊔ 0) b.convex.1 (zero_le_one.trans b.one_le) (fun x m => ⟨x.convex, (x.inner good holds m).1⟩)
-    (fun x _ => (low.add x.long).congr fun _ => by simp) (fun x m => (x.inner good holds m).2) ε0
-
 theorem eventually_inner : ∀ᶠ H in polars P, Always d H b.U {inner k C} fun h χ m =>
     ∀ N ≥ (1 : ℝ), IsConvex (h - N • b.Z) → N ^ k.length * |single k H β χ - global k H χ| ≤ b.error k.length w l * m := by
   have B1 := b.one_le; have w0 := good.nonneg

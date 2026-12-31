@@ -60,11 +60,6 @@ theorem gain_add (a : Algebraic V A) (l : A ≤ B) (z : Z.Nonneg) (z' : Z'.Nonne
     gain V A B (Z + Z') (u + v) ≤ gain V A B Z u + gain V A B Z' v :=
   gain_le a l fun _ s => by rw [Cls.deg_add]; linarith [le_gain z s u, le_gain z' s v]
 
-theorem convexOn_gain (a : Algebraic V A) (l : A ≤ B) (z : Z.Nonneg) : ConvexOn ℝ .univ (gain V A B Z) :=
-  ⟨convex_univ, fun u _ v _ x y p q e => by
-    have := gain_add a l (z.smul p) (z.smul q) (x * u) (y * v)
-    rwa [← add_smul, e, one_smul, gain_smul p, gain_smul q] at this⟩
-
 theorem continuous_gain (a : Algebraic V A) (l : A ≤ B) (z : Z.Nonneg) : Continuous (gain V A B Z) :=
   (LipschitzWith.of_le_add_mul' (rk B - rk A) fun u v => by
     have := antitone_gain a l z (show v - |u - v| ≤ u by linarith [neg_abs_le (u - v)])

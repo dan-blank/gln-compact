@@ -10,11 +10,7 @@ variable {E E' K : Type} [VField E] [VField E'] [OpField K] {a b c d e f : E} {s
 
 theorem le_v_sub (h : t ≤ v a) (k : t ≤ v b) : t ≤ v (a - b) := sub_eq_add_neg a b ▸ le_v_add h (by simpa)
 theorem lt_v_add (h : t < v a) (k : t < v b) : t < v (a + b) := (lt_min h k).trans_le (VField.isValuation.add a b)
-theorem lt_v_sub (h : t < v a) (k : t < v b) : t < v (a - b) := sub_eq_add_neg a b ▸ lt_v_add h (by simpa)
 theorem v_sub_comm (a b : E) : v (a - b) = v (b - a) := by rw [← v_neg, neg_sub]
-
-theorem v_add_of_lt (h : v a < v b) : v (a + b) = v a :=
-  le_antisymm (not_lt.1 fun k => by simpa using lt_v_sub k h) (le_v_add le_rfl h.le)
 
 theorem le_v_sum {S : Finset ι} {f : ι → E} (h : ∀ i ∈ S, t ≤ v (f i)) : t ≤ v (∑ i ∈ S, f i) :=
   Finset.sum_induction f (t ≤ v ·) (fun _ _ => le_v_add) (by simp) h
@@ -121,11 +117,6 @@ theorem Within.v_mul_left (h : Within s s a) (b : E) : v (a * b) = s + v b := by
   obtain ⟨x, -, i, p⟩ := exists_inv h
   refine le_antisymm (le_add_of_neg ((add_le_add p le_rfl).trans ?_)) ((add_le_add h.le le_rfl).trans (v_add_v_le a b))
   simpa [← mul_assoc, i] using v_add_v_le x (a * b)
-
-theorem Within.v_mul_right (h : Within s s a) (b : E) : v (b * a) = s + v b := by
-  obtain ⟨x, i, -, p⟩ := exists_inv h
-  refine le_antisymm (le_add_of_neg ((add_le_add p le_rfl).trans ?_)) ((add_le_add h.le le_rfl).trans (add_comm (v a) _ ▸ v_add_v_le b a))
-  simpa [mul_assoc, i, add_comm] using v_add_v_le (b * a) x
 
 @[simp] theorem rks_nonneg (s : ℝ) (a : E) : 0 ≤ rks s a := Real.iInf_nonneg fun _ => norm_nonneg _
 

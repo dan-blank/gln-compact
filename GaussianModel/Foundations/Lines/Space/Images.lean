@@ -54,8 +54,6 @@ theorem pull_push_sup (g : I → J) (X : Ind Ω I) (Y : Ind Ω J) : (X.push g �
 theorem pull_bot (h : g.Injective) : (⊥ : Ind Ω J).pull g = ⊥ :=
   ext_on fun F => by simp [part_bot, h.comp Subtype.val_injective]
 theorem pull_push (h : g.Injective) (X : Ind Ω I) : (X.push g).pull g = X := by simpa [pull_bot h] using pull_push_sup g X ⊥
-theorem push_inf (h : g.Injective) (X Y : Ind Ω I) : (X ⊓ Y).push g = X.push g ⊓ Y.push g := by rw [← push_inf_pull, pull_push h]
-
 theorem push_top (h : g.Surjective) : (⊤ : Ind Ω I).push g = ⊤ :=
   top_unique <| le_trans (by rw [push_push, (rightInverse_surjInv h).comp_eq_id, push_id]) (push_mono g (le_top (a := push (surjInv h) ⊤)))
 

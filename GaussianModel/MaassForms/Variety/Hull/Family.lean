@@ -58,11 +58,6 @@ theorem concaveOn_hullIn (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) : ConcaveOn ℝ
 theorem mul_hullIn_le (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) (t0 : 0 ≤ t) (t1 : t ≤ 1) : t * 𝓕.hullIn X κ Λ ≤ 𝓕.hullIn X κ (t * Λ) := by
   simpa using sum_mul_hullIn_le (s := {()}) x p (fun _ _ => t0) (fun _ _ => l) (by simpa) le_rfl
 
-theorem hullIn_mul_le (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) (t1 : 1 ≤ t) : 𝓕.hullIn X κ (t * Λ) ≤ t * 𝓕.hullIn X κ Λ := by
-  have z : 0 < t := by linarith
-  rw [← inv_mul_le_iff₀ z]
-  exact (mul_hullIn_le x p (by positivity) (by positivity) (inv_le_one_of_one_le₀ t1)).trans (by rw [inv_mul_cancel_left₀ z.ne'])
-
 theorem tendsto_hullIn_of_tendsto {L : I → ℝ} (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (z : ∀ᶠ n in 𝓕.𝒰, 0 ≤ L n) (h : Tendsto (fun n => L n / κ n) 𝓕.𝒰 (𝓝 Λ)) :
     Tendsto (fun n => (X n).hull (𝓕.const n) (L n) / κ n) 𝓕.𝒰 (𝓝 (𝓕.hullIn X κ Λ)) := by
   have l : 0 ≤ Λ := ge_of_tendsto h (z.mono fun n z => div_nonneg z (p n).le)

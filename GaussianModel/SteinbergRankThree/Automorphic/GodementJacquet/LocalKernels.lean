@@ -23,9 +23,6 @@ variable {K : Type} [NormedField K] [ProperSpace K] [Algebra E K] (χ : Char K) 
 
 @[simp] theorem weight_one : weight χ s 1 = 1 := by simp [weight]
 
-theorem weight_mul : weight χ s (g * h) = weight χ s g * weight χ s h := by
-  simp [weight, Complex.mul_cpow_ofReal_nonneg, mul_mul_mul_comm]
-
 theorem weight_add (z) : weight χ (s + z) g = weight χ s g * (‖reducedNorm₂ g.1‖ : ℂ) ^ z := by simp [weight, Complex.cpow_add, mul_assoc]
 
 theorem weight_twist (t : ℝ) : weight (twist χ t) s g = weight χ (s + t * Complex.I) g := by
@@ -101,8 +98,6 @@ theorem contDiffAt_quasi (χ : Char ℝ) (s) {a} (u : IsUnit a) : ContDiffAt ℝ
   rw [quasi_val, quasi_val, map_mul, t u l, Units.val_mul, norm_mul, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _),
     Real.norm_of_nonneg l.le, Complex.cpow_def_of_ne_zero (x := u.1) (by simp), ← Complex.ofReal_log l.le, mul_add, Complex.exp_add]
   simp; ring_nf
-
-theorem Local.e_eq_one {v : Place E} {a : v.adicCompletion E} (h : ‖a‖ ≤ 1) : (prime v).e a = 1 := Automorphic.Tate.psi_adeleAt h
 
 theorem exists_annihilator (v : Place E) : ∃ C, ∀ (a : v.adicCompletion E) (ξ : Alg (v.adicCompletion E)),
     (∀ x, ‖Alg.coords x‖ ≤ ‖a‖ → (Local.prime v).e (trd (x * ξ)) = 1) → ‖a‖ * ‖Alg.coords ξ‖ ≤ C := by

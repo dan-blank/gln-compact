@@ -138,28 +138,6 @@ theorem Flat.of (h : Flat φ K) (k : ∀ j, Nonempty (L.homology j ≅ K.homolog
   · exact (objectLength_congr ((GrMod.eval 𝒜 _ a).mapIso e)).trans_le (h j n a)
   · exact (imageLength_id _).ge.trans (by rw [show 𝟙 ((L.homology j).obj a) = 0 from ((GrMod.eval 𝒜 _ a).map_isZero z).eq_of_src ..]; simp)
 
-open CochainComplex in
-theorem honest_mappingCone_of_flat_of_close (h : Flat φ K) (k : Flat φ L) (c : Close W φ (K.homology 0)) (c' : Close W φ (L.homology 0)) (f : K ⟶ L) :
-    NearlyQuasiIsoOver W (φ + φ + (φ + φ)) (mappingCone f) := by
-  have le {K : GradedComplex 𝒜 R} (h : Flat φ K) : Flat φ (truncLE K 0) := h.of fun j => (le_or_gt j 0).imp
-    (fun l => have := quasiIsoAt_ιTruncLE K 0 j l; ⟨isoOfQuasiIsoAt (ιTruncLE K 0) j⟩) fun l => isZero_of_isLE _ 0 j l
-  have ge {K : GradedComplex 𝒜 R} (h : Flat φ K) : Flat φ (truncGE K 0) := h.of fun j => (le_or_gt 0 j).imp
-    (fun l => have := quasiIsoAt_πTruncGE K 0 j l; ⟨(isoOfQuasiIsoAt (πTruncGE K 0) j).symm⟩) fun l => isZero_of_isGE _ 0 j l
-  have (K : GradedComplex 𝒜 R) := quasiIsoAt_ιTruncLE K 0 0 le_rfl
-  have (K : GradedComplex 𝒜 R) := quasiIsoAt_πTruncGE K 0 0 le_rfl
-  have term {K : GradedComplex 𝒜 R} (c : Close W φ (K.homology 0)) (n) : Close W φ ((truncGE (truncLE K 0) 0).X n) := by
-    have s : IsStrictlyLE (truncGE (truncLE K 0) 0) 0 := by unfold CochainComplex.truncGE; infer_instance
-    obtain l | rfl | l := lt_trichotomy n 0
-    · exact .zero (isZero_of_isStrictlyGE _ 0 n l)
-    · exact c.sub (((truncGE (truncLE K 0) 0).iCyclesIso 0 1 (by simp) ((isZero_of_isStrictlyLE _ 0 1 one_pos).eq_of_tgt ..)).symm ≪≫
-        HomologicalComplex.isoHomologyπ _ (-1) 0 (by simp) ((isZero_of_isStrictlyGE _ 0 (-1) (by simp)).eq_of_src ..) ≪≫
-        (isoOfQuasiIsoAt (πTruncGE _ 0) 0).symm ≪≫ isoOfQuasiIsoAt (ιTruncLE K 0) 0).hom
-    · exact .zero (isZero_of_isStrictlyLE _ 0 n l)
-  obtain ⟨u, p⟩ := exists_cohomologyBoundedBy_mappingCone (ιTruncLE_naturality f 0) ((le h).cohomologyBoundedBy_mappingCone h _) ((le k).cohomologyBoundedBy_mappingCone k _)
-  obtain ⟨v, q⟩ := exists_cohomologyBoundedBy_mappingCone (πTruncGE_naturality (truncLEMap f 0) 0).symm ((le h).cohomologyBoundedBy_mappingCone (ge (le h)) _) ((le k).cohomologyBoundedBy_mappingCone (ge (le k)) _)
-  exact ⟨_, _, splits_cone u, splits_cone v, rfl, rfl, p, q, fun n =>
-    (((term c _).sum (term c' _)).sub (HomologicalComplex.homotopyCofiber.XIsoBiprod (truncGEMap (truncLEMap f 0) 0) n _ rfl).hom).mono fun _ => le_self_add⟩
-
 theorem apply_model (V : Ordinary 𝒜) (e : X.obj ≅ (𝔸.Q R).obj K) : Nonempty ((V.apply X).obj ≅ (𝔸.Q R).obj ((V.operation 𝔸 R).F.obj K)) := by
   induction V generalizing X K with
   | nil => exact ⟨e⟩
@@ -210,27 +188,5 @@ theorem rows_shift (n : ℤ) (X : 𝔸.Mod R) : Nonempty (rows 0 (X⟦n⟧) ≅ 
 theorem Models.elen_homology_eq_len_rows (h : Models 𝔸 K X) (j a) : elen ((K.homology j).obj a) = .ofReal (len ((Rate.rows j X).obj a)) := by
   obtain ⟨f, ⟨e⟩⟩ := h.rows j
   rw [show len ((Rate.rows j X).obj a) = _ from (len_congr ((GrMod.eval 𝒜 _ a).mapIso e)).trans (len_toSpaces f a), ENNReal.ofReal_toReal (f a)]
-
-variable (W) in
-structure IsFineUpToError (φ : G → NNReal) (X : 𝔸.Mod R) : Prop where
-  regular : ∀ j ≠ 0, ∀ a, len ((rows j X).obj a) ≤ φ a
-  near : Within W (φ ·) (rows 0 X)
-
-theorem IsFineUpToError.within (x : IsFineUpToError W φ X) (y : IsFineUpToError W φ Y) (t : IsExt X Y Z) (V : Ordinary 𝒜) (j) :
-    Within W (fun a => 3 * spread V (φ + φ + (φ + φ)) a) (rows j (V.apply Z)) := by
-  obtain ⟨u, _, t⟩ := t
-  replace t := FinPart.isTri_iff.1 t
-  obtain ⟨T, -, ⟨e⟩⟩ := exists_splits t
-  let a := ShortComplex.π₁.mapIso e ≪≫ asIso ((𝔸.Q R).map ((𝔸.toCech R).app T.X₁))
-  let b := ShortComplex.π₂.mapIso e ≪≫ asIso ((𝔸.Q R).map ((𝔸.toCech R).app T.X₂))
-  have sq : u.hom ≫ b.hom = a.hom ≫ (𝔸.Q R).map ((𝔸.cech R).map T.f) := (e.hom.comm₁₂_assoc _).symm.trans <| by
-    simp only [a, Iso.trans_hom, Category.assoc]; exact _ ≫= (Functor.whiskerRight (𝔸.toCech R) (𝔸.Q R)).naturality T.f
-  have of {X K} (x : IsFineUpToError W φ X) (m : Models 𝔸 K X) : Flat φ K ∧ Close W φ (K.homology 0) :=
-    ⟨fun j n a => by grw [m.elen_homology_eq_len_rows, x.regular j n, ENNReal.ofReal_coe_nnreal], (m.rows 0).imp fun _ e => x.near.sub e.some.inv⟩
-  have p := of x ⟨⟨a⟩, 𝔸.saturated_cech _⟩; have q := of y ⟨⟨b⟩, 𝔸.saturated_cech _⟩
-  obtain ⟨_, c⟩ := ((honest_mappingCone_of_flat_of_close p.1 q.1 p.2 q.2 ((𝔸.cech R).map T.f)).apply (𝔸 := 𝔸) V).close j
-  obtain ⟨_, ⟨i⟩⟩ := Models.rows (X := V.apply Z) ⟨apply_model V (t.coneIso.symm ≪≫ (coneCongr a b sq).symm ≪≫ (𝔸.isTri_cone _).coneIso), saturated_apply V fun a =>
-    saturated_mapping _ (𝔸.saturated_cech _ a) (𝔸.saturated_cech _ a)⟩ j
-  exact (c.sub i.hom).mono fun a => by simp; linarith
 
 end FormsAsCovers.Rate.Fast

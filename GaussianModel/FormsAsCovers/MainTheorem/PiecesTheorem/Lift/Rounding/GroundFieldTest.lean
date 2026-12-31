@@ -36,15 +36,4 @@ theorem rounds_ground {V : GrMod (Y.all.deg H) (ModuleCat.{0} R)} {M} {E : (Y.al
   exact (GrMod.restrict_act _ _ (groundMap Y H).alg_mem V (a := a + c) (b := b + c) (by simpa using m) =≫ _).trans ((f.comm ⟨a, sub a.2⟩ ⟨b, sub b.2⟩ ((groundMap Y H).alg_mem _ _ m)).trans
     (_ ≫= congrArg ((isFinite _).ι ⋙ Transport.Frame.points _).map (GrMod.restrict_act _ _ (groundMap Y H).alg_mem M m).symm))
 
-set_option maxHeartbeats 400000 in
-theorem Bounds.BoundedRoundingTestNear.over {β : Bounds (Deg H)} {V : GrMod (Y.all.deg H) (ModuleCat.{0} R)} {t : (X.self.all.axes H).Mod R → ℝ} (k : (β.times ((d + 1) * cost d d)).BoundedRoundingTestNear (kind X.self z W) h (((groundMap Y H).res V).twist c) t η v e)
-    (pz : 0 ≤ z.1) (pW : 0 ≤ W.1) (am : IsAmple (Y.all.rich H) h) :
-    β.BoundedRoundingTestNear (𝔸 := Y.all.axes H) (kind Y z W) h (V.twist c) (fun E => t ((groundProper Y).cx (Tests.Space.polar H).2 E)) η v e := by
-  rintro M E cast near ⟨thin, size⟩
-  obtain ⟨x, y⟩ := rounds_ground pz pW am cast near
-  refine k x y ⟨fun θ m => ?_, size⟩
-  · have := cost_twist_constant_pos d d
-    exact (add_le_add ((groundProper Y).thinOf_directImage_le (Tests.Space.polar H).2 E (h := h) am.nef) (mul_le_mul_of_nonneg_left ((groundProper Y).size_directImage_le (Tests.Space.polar H).2 E (h := h) am.nef) m.1)).trans
-      (.trans (by rw [mul_left_comm θ, ← mul_add]; rfl) (mul_le_mul_of_nonneg_left (thin θ m) (by positivity)))
-
 end FormsAsCovers.Summit.Prime.Lift

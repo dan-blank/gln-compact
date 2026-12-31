@@ -45,13 +45,6 @@ theorem sign_erase (i : σ) {j : σ} {T : Finset σ} (h : j ∈ T) : sign i (T.e
   simp only [sign_erase _ hi, sign_erase _ hj, erase_right_comm (a := j)]
   obtain l | l := n.lt_or_gt <;> simp only [l, l.not_gt, ↓reduceIte] <;> module
 
-theorem coef_compl [Fintype σ] (U T : Finset σ) : coef s Tᶜ Uᶜ = ((∏ i ∈ U, sign i univ) * ∏ i ∈ T, sign i univ) • coef s U T := by
-  simp only [coef, ← sum_filter, smul_sum]
-  refine sum_congr (Finset.ext fun i => by simp only [mem_filter, Finset.ext_iff, mem_erase, mem_compl]; grind) fun i h => ?_
-  obtain ⟨hi, rfl⟩ := mem_filter.1 h
-  rw [← mul_prod_erase _ _ hi, mul_assoc, ← prod_mul_distrib, smul_smul, show sign i univ = sign i Uᶜ * sign i U from (prod_compl_mul_prod ..).symm]
-  simp [sign_mul_self, mul_assoc, sign_insert, hi]
-
 theorem d_comp (f : M →ₗ[R] N) (c : Finset σ → M) : d s (f ∘ c) = f ∘ d s c := by ext; simp [d_apply]
 
 def contract (i : σ) (c : Finset σ → M) (T : Finset σ) : M := if i ∈ T then 0 else sign i T • c (insert i T)

@@ -51,17 +51,8 @@ theorem test_lim_le (h : ∀ᶠ i in 𝒰, t i θ f (X i) ≤ c) (p : 0 < θ := 
 theorem le_test_lim (h : ∀ᶠ i in 𝒰, c ≤ t i θ f (X i)) (p : 0 < θ := by positivity) : c ≤ test θ f (V.lim X) :=
   ge_of_tendsto (V.tendsto_test f X p) h
 
-theorem excMod_lim_le (h : ∀ᶠ i in 𝒰, (t i).exc θ (X i) (Y i) ≤ c) (p : 0 < θ := by positivity) : excMod θ (V.lim X) (V.lim Y) ≤ c :=
-  le_of_tendsto (V.tendsto_excMod X Y p) h
-
-theorem le_excMod_lim (h : ∀ᶠ i in 𝒰, c ≤ (t i).exc θ (X i) (Y i)) (p : 0 < θ := by positivity) : c ≤ excMod θ (V.lim X) (V.lim Y) :=
-  ge_of_tendsto (V.tendsto_excMod X Y p) h
-
 theorem distMod_lim_le (h : ∀ᶠ i in 𝒰, (t i).dist θ (X i) (Y i) ≤ c) (p : 0 < θ := by positivity) : distMod θ (V.lim X) (V.lim Y) ≤ c :=
   le_of_tendsto (V.tendsto_distMod X Y p) h
-
-theorem le_distMod_lim (h : ∀ᶠ i in 𝒰, c ≤ (t i).dist θ (X i) (Y i)) (p : 0 < θ := by positivity) : c ≤ distMod θ (V.lim X) (V.lim Y) :=
-  ge_of_tendsto (V.tendsto_distMod X Y p) h
 
 theorem rk_map_le_iff : rk ((V.lim X).map f) ≤ c ↔ ∀ θ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰, t i θ f (X i) ≤ c + ε := (V.depths_test f X).top_le_iff
 theorem le_rk_map_iff : c ≤ rk ((V.lim X).map f) ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, c ≤ t i θ f (X i) + ε := (V.depths_test f X).le_top_iff
@@ -72,16 +63,12 @@ theorem le_excess_lim_iff : c ≤ exc (V.lim X) (V.lim Y) ↔ ∀ ε > 0, ∃ θ
 theorem dist_le_iff : dist (V.lim X) (V.lim Y) ≤ c ↔ ∀ θ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰, (t i).dist θ (X i) (Y i) ≤ c + ε :=
   (V.depths_dist X Y).top_le_iff
 
-theorem le_dist_iff : c ≤ dist (V.lim X) (V.lim Y) ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, c ≤ (t i).dist θ (X i) (Y i) + ε :=
-  (V.depths_dist X Y).le_top_iff
-
 theorem lim_le_iff : V.lim X ≤ V.lim Y ↔ ∀ θ > 0, Tendsto (fun i => (t i).exc θ (X i) (Y i)) 𝒰 (𝓝 0) := by
   rw [← (V.depths_excess X Y).top_le_iff_tendsto (exc_nonneg ..), (exc_nonneg ..).ge_iff_eq', excess_eq_zero₂]
 
 theorem lim_eq_iff : V.lim X = V.lim Y ↔ ∀ θ > 0, Tendsto (fun i => (t i).dist θ (X i) (Y i)) 𝒰 (𝓝 0) := by
   rw [← (V.depths_dist X Y).top_le_iff_tendsto dist_nonneg, dist_le_zero]
 
-theorem rk_map_red_le_iff : rk ((red (V.lim X)).map f) ≤ c ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, t i θ f (X i) ≤ c + ε := (V.depths_test f X).bot_le_iff
 theorem le_rk_map_red_iff : c ≤ rk ((red (V.lim X)).map f) ↔ ∀ θ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰, c ≤ t i θ f (X i) + ε := (V.depths_test f X).le_bot_iff
 
 theorem excess_red_lim_le_iff : exc (red (V.lim X)) (red (V.lim Y)) ≤ c ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, (t i).exc θ (X i) (Y i) ≤ c + ε :=
@@ -95,9 +82,6 @@ theorem dist_red_le_iff : dist (red (V.lim X)) (red (V.lim Y)) ≤ c ↔ ∀ ε 
 
 theorem le_dist_red_iff : c ≤ dist (red (V.lim X)) (red (V.lim Y)) ↔ ∀ θ > 0, ∀ ε > 0, ∀ᶠ i in 𝒰, c ≤ (t i).dist θ (X i) (Y i) + ε :=
   (V.depths_dist X Y).le_bot_iff
-
-theorem red_lim_le_iff : red (V.lim X) ≤ red (V.lim Y) ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, (t i).exc θ (X i) (Y i) ≤ ε := by
-  rw [← excess_eq_zero₂, ← (exc_nonneg ..).ge_iff_eq', excess_red_lim_le_iff]; simp
 
 theorem red_lim_eq_iff : red (V.lim X) = red (V.lim Y) ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, (t i).dist θ (X i) (Y i) ≤ ε := by
   rw [← dist_le_zero, dist_red_le_iff]; simp
@@ -114,10 +98,6 @@ theorem excess_ulim_le_add (h : ∀ᶠ i in 𝒰, exc (X i) (Y i) ≤ (t i).exc 
 theorem dist_lim_inf_le (h : ∀ᶠ i in 𝒰, exc (X i) (Y i) ≤ (t i).exc θ (X i) (Y i) + c) (p : 0 < θ := by positivity) :
     dist (V.lim fun i => X i ⊓ Y i) (V.lim X ⊓ V.lim Y) ≤ c := by
   rw [lim, ultralimit_inf]; exact (V.point.dist_inf ..).trans_le (V.excess_ulim_le_add h p)
-
-theorem dist_lim_sup_le (h : ∀ᶠ i in 𝒰, exc (X i) (Y i) ≤ (t i).exc θ (X i) (Y i) + c) (p : 0 < θ := by positivity) :
-    dist (V.lim fun i => X i ⊔ Y i) (V.lim X ⊔ V.lim Y) ≤ c := by
-  rw [lim, ultralimit_sup]; exact (V.point.dist_sup ..).trans_le (V.excess_ulim_le_add h p)
 
 theorem lim_map_iff : (V.lim fun i => (X i).map f) = (V.lim X).map f ↔ ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, rk ((X i).map f) ≤ t i θ f (X i) + ε := by
   refine ⟨fun e ε q => ?_, fun h => eq_of_forall_dist_le fun ε q => let ⟨_, p, h⟩ := h ε q; V.dist_lim_map_le h p⟩
@@ -145,18 +125,6 @@ alias ⟨_, lim_sup⟩ := lim_sup_iff
 theorem lim_map_of_rk (h : ∀ᶠ i in 𝒰, rk ((X i).map f) ≤ rk ((V.lim X).map f)) : (V.lim fun i => (X i).map f) = (V.lim X).map f :=
   (eq_of_le_of_rk_le (V.map_lim_le X f) (V.rk_lim_le h)).symm
 
-theorem lim_sup_of_rk (h : ∀ᶠ i in 𝒰, rk (X i ⊔ Y i) ≤ rk (V.lim X ⊔ V.lim Y)) : (V.lim fun i => X i ⊔ Y i) = V.lim X ⊔ V.lim Y :=
-  (eq_of_le_of_rk_le (V.sup_lim_le X Y) (V.rk_lim_le h)).symm
-
-theorem lim_inf_of_rk (h : ∀ᶠ i in 𝒰, rk (V.lim X ⊓ V.lim Y) ≤ rk (X i ⊓ Y i)) : (V.lim fun i => X i ⊓ Y i) = V.lim X ⊓ V.lim Y :=
-  eq_of_le_of_rk_le (V.lim_inf_le X Y) (V.le_rk_lim h)
-
-theorem lim_sup_of_disjoint (h : Disjoint (V.lim X) (V.lim Y)) : (V.lim fun i => X i ⊔ Y i) = V.lim X ⊔ V.lim Y :=
-  V.lim_sup_iff_inf.2 (V.lim_inf_of_rk (by simp [h.eq_bot]))
-
-theorem lim_inf_of_codisjoint (h : Codisjoint (V.lim X) (V.lim Y)) : (V.lim fun i => X i ⊓ Y i) = V.lim X ⊓ V.lim Y :=
-  V.lim_sup_iff_inf.1 (V.lim_sup_of_rk (by simp [h.eq_top, rk_le_card]))
-
 variable (f X) in
 theorem dist_lim_inf_ker : dist (V.lim fun i => X i ⊓ Lin.Sub.ker f) (V.lim X ⊓ Lin.Sub.ker f) =
     dist (V.lim fun i => (X i).map f) ((V.lim X).map f) := by
@@ -165,10 +133,6 @@ theorem dist_lim_inf_ker : dist (V.lim fun i => X i ⊓ Lin.Sub.ker f) (V.lim X 
   rw [lim_bot, ← Lin.Sub.ker] at l
   rw [dist_of_le (le_inf (V.lim_le_lim fun _ => inf_le_left) l), dist_comm, dist_of_le (V.map_lim_le X f)]
   linarith [rk_exact f (V.lim X)]
-
-theorem lim_inf_ker (h : ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, rk ((X i).map f) ≤ t i θ f (X i) + ε) :
-    (V.lim fun i => X i ⊓ Lin.Sub.ker f) = V.lim X ⊓ Lin.Sub.ker f := by
-  rw [← dist_eq_zero, dist_lim_inf_ker, V.lim_map h, dist_self]
 
 theorem dist_lim_comap_le (h : ∀ᶠ i in 𝒰, rk (Lin.Sub.map f ⊤ ⊔ Z i) ≤ t i θ (f.comp .fst + .snd) ((⊤ : (F i).Sub ι).prod (Z i)) + c)
     (p : 0 < θ := by positivity) : dist (V.lim fun i => (Z i).comap f) ((V.lim Z).comap f) ≤ c := by
@@ -182,18 +146,6 @@ theorem dist_lim_comap_le (h : ∀ᶠ i in 𝒰, rk (Lin.Sub.map f ⊤ ⊔ Z i) 
 theorem lim_comap (h : ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, rk (Lin.Sub.map f ⊤ ⊔ Z i) ≤ t i θ (f.comp .fst + .snd) ((⊤ : (F i).Sub ι).prod (Z i)) + ε) :
     (V.lim fun i => (Z i).comap f) = (V.lim Z).comap f :=
   eq_of_forall_dist_le fun ε q => let ⟨_, p, h⟩ := h ε q; V.dist_lim_comap_le h p
-
-theorem dist_lim_relImage_le {θ'} (h : ∀ᶠ i in 𝒰, exc ((X i).comap .fst) (R i) ≤ (t i).exc θ ((X i).comap .fst) (R i) + c)
-    (k : ∀ᶠ i in 𝒰, rk ((R i).relImage (X i)) ≤ t i θ' .snd ((X i).comap .fst ⊓ R i) + c') (p : 0 < θ := by positivity)
-    (q : 0 < θ' := by positivity) : dist (V.lim fun i => (R i).relImage (X i)) ((V.lim R).relImage (V.lim X)) ≤ c' + c := by
-  have a := V.dist_lim_inf_le h p
-  rw [lim_comap_fst] at a
-  exact (dist_triangle ..).trans (add_le_add (V.dist_lim_map_le k q) ((dist_map_le ..).trans a))
-
-theorem lim_relImage (h : ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, exc ((X i).comap .fst) (R i) ≤ (t i).exc θ ((X i).comap .fst) (R i) + ε)
-    (k : ∀ ε > 0, ∃ θ > 0, ∀ᶠ i in 𝒰, rk ((R i).relImage (X i)) ≤ t i θ .snd ((X i).comap .fst ⊓ R i) + ε) :
-    (V.lim fun i => (R i).relImage (X i)) = (V.lim R).relImage (V.lim X) :=
-  (V.lim_map k).trans (by rw [V.lim_inf h, lim_comap_fst]; rfl)
 
 theorem lim_relImage_of_iso (l : ∀ᶠ i in 𝒰, X i ≤ (R i).map .fst) (a : (V.lim R).comap .inl = ⊥) (b : (V.lim R).comap .inr = ⊥) :
     (V.lim fun i => (R i).relImage (X i)) = (V.lim R).relImage (V.lim X) := by

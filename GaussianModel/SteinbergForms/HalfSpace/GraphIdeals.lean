@@ -7,11 +7,6 @@ open SteinbergRankThree.Half SteinbergForms.Hs Function Set Filter
 open scoped NNReal MatrixGroups Matrix
 variable [SteinbergRankThree.Datum] {m : ℕ} 
 
-theorem nef_gap_point {𝕜 : Coef} {x : Hs m} (h : 𝕜.Has x) : Nef 𝕜 fun z => canon z * gap x z := by
-  obtain ⟨γ, e⟩ := exists_logForm_eq x
-  convert (isFn_const (inv_mem ((isFn_logForm γ).apply_mem h))).nef.mul ((nef_gap 𝕜).comp ((isFn_point h).prodMk isFn_id)) using 1
-  ext1 z; simp [e, mul_assoc]
-
 theorem nef_prod_mul_sup {P ι : Type} [Leaf P] [Fintype ι] {𝕜} {w g : ι → P → ℝ≥0} (h : ∀ j, Nef 𝕜 (w j)) (k : ∀ j, Nef 𝕜 fun z => w j z * g j z)
     (a : ι → ℕ) : Nef 𝕜 ((∏ j, w j ^ a j) * fun z => Finset.univ.sup fun j => g j z ^ a j) := by
   classical
@@ -47,23 +42,6 @@ theorem nef_graphs (m) (ι : Type) [Fintype ι] : ∃ (C : ℕ) (K : ℝ≥0), �
     exact le_of_eq (by ring)
   · simp only [← finprod_set_coe_eq_finprod_mem, Pi.mul_apply, Finset.prod_apply, Pi.pow_apply, Fintype.prod_sum_type, Sum.elim_inl, Sum.elim_inr,
       mul_right_comm _ (finprod _), ← Finset.prod_mul_distrib, ← pow_succ, ← pow_add]
-    congr! 3 with j; have := p j; omega
-
-theorem nef_points (m) (ι : Type) [Fintype ι] : ∃ (C : ℕ) (K : ℝ≥0), ∀ (𝕜 : Coef) (S : Set (ι → Hs m)),
-    (S.Pairwise fun x y => ∃ j, K ≤ spread (x j) (y j)) → (∀ x ∈ S, 𝕜.Has x) → ∀ a : ι → ℕ, (∀ j, 0 < a j) → ∀ R, ∃ N > 0,
-    NefOn 𝕜 (region _ R) ((fun z : ι → Hs m => (∏ j, canon (z j) ^ (C * a j)) * ∏ᶠ x ∈ S, Finset.univ.sup fun j => gap (x j) (z j) ^ a j) ^ N) := by
-  refine ⟨2, ℓ ^ 40 + 1, fun 𝕜 S s has a p R => ?_⟩
-  have w (j) : Nef 𝕜 fun z : ι → Hs m => canon (z j) := (nef_canon 𝕜).comp (isFn_apply j)
-  refine ((semiNef_finprod (S := S) (φ := fun j (z : ι → Hs m) => z j) (domain_region 𝕜 R) isFn_apply (Nef.prod (fun j _ => (w j).pow (a j)) R)
-    (by simp [pos_iff_ne_zero, Finset.prod_eq_zero_iff])
-    (fun x => nef_prod_mul_sup w (fun j => (nef_gap_point (x := x.1 j) fun i => has _ x.2 ⟨j, i⟩).comp (isFn_apply j)) a R)
-    fun x x' y _ z _ u v l => by_contra fun n => ?_).mul (.of_nefOn (Nef.prod (s := .univ) (fun j _ => (w j).pow (a j - 1)) R))).congr fun z _ => ?_
-  · obtain ⟨j, h⟩ := s x.2 x'.2 (Subtype.coe_ne_coe.2 n)
-    refine h.not_gt (lt_add_of_le_of_pos ?_ one_pos)
-    grw [spread_triangle _ (y j), spread_le_of_sup_gap u j, spread_triangle _ (z j), l, spread_comm, spread_le_of_sup_gap v j]
-    exact le_of_eq (by ring)
-  · simp only [← finprod_set_coe_eq_finprod_mem, Pi.mul_apply, Finset.prod_apply, Pi.pow_apply, mul_right_comm _ (finprod _), ← Finset.prod_mul_distrib,
-      ← pow_succ, ← pow_add]
     congr! 3 with j; have := p j; omega
 
 end SteinbergForms.Lam

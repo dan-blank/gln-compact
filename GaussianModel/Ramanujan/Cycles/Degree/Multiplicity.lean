@@ -87,13 +87,6 @@ theorem of_sub_sum (o : V.IsCoherentSupportedIn (C.dom ρ c)) (s : Finset X.Poin
   · rw [Finset.sum_eq_zero fun x hx => z x hx (by grind), sub_zero]
     exact twist_mem_below g (gen_mem_below (d y hy m) _)
 
-theorem of_sub_finsum (o : V.IsCoherentSupportedIn (C.dom ρ c)) (d : ∀ x ∈ X.supp V, x.dim ≤ j) :
-    C.of ρ c V - ∑ᶠ (x : X.Point) (_ : x.dim = j), x.mult V • C.gen ρ x (c x) ∈ C.below ρ j := by
-  have F := finite_top_dim o.coherent.isClosed_supp d
-  rw [finsum_cond_eq_sum_of_cond_iff (t := F.toFinset) _ fun {x} n => by
-    simpa using fun _ => by_contra fun h => n (by rw [Point.mult_of_notMem h, zero_smul])]
-  exact of_sub_sum o _ (by simp) fun x hx n => (d x hx).lt_of_ne (by simpa [hx] using n)
-
 theorem of_sub_gen (o : V.IsCoherentSupportedIn (C.dom ρ c)) (s : X.supp V ⊆ .Ici x) : C.of ρ c V - x.mult V • C.gen ρ x (c x) ∈ C.below ρ x.dim := by
   simpa using of_sub_sum (j := x.dim) o {x} (by simp) fun y hy n => Point.dim_lt (lt_of_le_of_ne (s hy) (Ne.symm (by simpa using n)))
 

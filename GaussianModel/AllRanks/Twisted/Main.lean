@@ -45,7 +45,5 @@ theorem hasCross : HasCross (dual O.isGround) H.line 0 := by
   · rw [SitedFieldEmbedding.comp_apply, h.2, General.ofExt_emb, emb]; simp
   · convert S.hasFrames H m; exact SitedFieldEmbedding.ext fun _ _ => e
 
-theorem hasThetas_first : (dual O.isGround).HasThetas fun φ => H.rho 0 (Test.realPartFourierTransform φ) := hasThetas_dual _ O.base (H.hasCross m O emb pt)
-
 end FarHeight
 end Grand

@@ -304,19 +304,6 @@ theorem le_norm_of (m : ∀ ξ ∈ Λ.gen v, moveHom b.J s • ξ ∈ Λ.gen w) 
 
 theorem le_norm (m : s ∈ sec v w) : ‖s‖ * ‖b.act v v 1‖ ≤ ‖b.act v w s‖ := b.le_norm_of fun _ => Λ.smul_gen (Λ.move_mem b.J m)
 
-theorem norm_le_base [Serves K Ψ] {t y} {c : Ψ} (h : ∀ p, moveHom b.J y • b.β p = op c • b.β p) (m : s ∈ sec v w) (k : t ∈ sec v w) :
-    ‖b.act v w (s - t * y)‖ ≤ ‖s - t * y‖ * ‖b.act w w 1‖ := by
-  classical
-  have one : b.vec 1 = b.β := by simp [vec]
-  have vec {s} (m : s ∈ sec v w) : b.vec (b.act v w s) = entry Ψ v w (moveHom b.J s) b.β := by simpa only [mul_one, one] using b.vec_act m 1
-  have e : b.vec (b.act v w s - b.act v w t * b.g • c) = entry Ψ v w (moveHom b.J (s - t * y)) (b.vec 1) := funext fun p => by
-    simp only [map_sub, vec_mul, inv_smul_smul, vec m, vec k, one, Pi.sub_apply, Pi.smul_apply, entry_apply, map_mul, sub_smul, mul_smul, h, smul_comm (moveHom b.J t) (op c)]
-    split_ifs <;> simp [-moveHom_apply, sub_smul (M := U), mul_smul, h, smul_comm (moveHom b.J t) (op c)]
-  obtain ⟨q, ann⟩ := exists_ann (s - t * y)
-  have := b.norm_le (x := b.act v w s - b.act v w t * b.g • c) (v := w) q fun i => by simp only [e, entry_apply, ite_true, smul_smul, ← map_mul, ann.zero, map_zero, zero_smul]
-  rw [mul_sub, ← mul_assoc, b.act_mul w 1 m, b.act_mul w 1 k, one_mul, one_mul, ← b.act_eq e, mul_one, ← ann.norm] at this
-  linarith
-
 theorem norm_le_of_mem_graph [Serves K Ψ] {a y} (m : (0, x) ∈ b.frame.graph u v w a y) : ‖x‖ ≤ ‖y‖ * ‖b.act w w 1‖ := by
   classical
   obtain ⟨q, ann⟩ := exists_ann y

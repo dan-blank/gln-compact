@@ -149,9 +149,6 @@ theorem tay_eq_zero : h.tay n f = 0 ↔ f ∈ h.ideal ^ n := by
     rw [Finset.sum_mul, map_sum]
     exact Finset.sum_eq_zero fun v _ => by rw [mul_comm (c v), mul_assoc, tay_eqn_mul, i (Ideal.mul_mem_left _ _ q), mul_zero]
 
-theorem tay_tay (l : m ≤ n) (f) : h.tay m (h.tay n f) = h.tay m f := by
-  rw [eq_comm, ← sub_eq_zero, ← map_sub, tay_eq_zero]; exact Ideal.pow_le_pow_right l (h.sub_tay_mem n f)
-
 theorem tay_mem (k : f ∈ h.ideal ^ m) (n) : h.tay n f ∈ h.ideal ^ m := by
   obtain l | l := le_total m n
   · simpa using sub_mem k (Ideal.pow_le_pow_right l (h.sub_tay_mem n f))

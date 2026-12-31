@@ -201,8 +201,6 @@ theorem mul_add (p : IsPoly R f) (q : IsPoly R g) : (𝒜.mul κ fun i => f i + 
 theorem mul_sub (p : IsPoly R f) (q : IsPoly R g) : (𝒜.mul κ fun i => f i - g i) = 𝒜.mul κ f - 𝒜.mul κ g := by
   simpa only [mul, sub_mul] using 𝒜.oper_sub (.mul p) (.mul q)
 
-theorem mul_congr (p : IsPoly R f) (e : ∀ᶠ i in τ.𝒰, f i = g i) : 𝒜.mul κ f = 𝒜.mul κ g := 𝒜.oper_congr (.mul p) (e.mono fun _ e _ => by rw [e])
-
 theorem mul_mem (p : IsPoly R f) (s : 𝒜.Stable Y) (m : x ∈ Y.pow κ) : 𝒜.mul κ f x ∈ Y.pow κ := 𝒜.oper_mem (.mul p) s m
 
 theorem oper_C_mul {d} (r : R d) (h : IsOper R T) (x k) :

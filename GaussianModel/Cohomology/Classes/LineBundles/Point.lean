@@ -33,9 +33,6 @@ instance : Unique (point k).Point where
   default := { ideal := ⊥, isPrime := Ideal.isPrime_bot (α := k), relevant := fun h => one_ne_zero (α := k) (h trivial) }
   uniq x := Point.ext (Ideal.eq_bot_of_prime (K := k) x.ideal (h := x.isPrime))
 
-theorem pureDim_point : (point k).PureDim 0 := fun x _ => by
-  rw [Point.dim, Order.coheight_eq_zero.2 (Subsingleton.isMax x)]; rfl
-
 variable {k}
 
 theorem good_point (M : (point k).Mod) (g : (point k).G) : M.Good g :=

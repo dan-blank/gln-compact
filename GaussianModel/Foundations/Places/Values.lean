@@ -11,7 +11,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {ι κ : Type} [Finite ι] [
 theorem on_val (h : On S X) : On S (val v X) := h.imp fun _ h => ⟨h.1, h.2.1, fun g hg => by rw [← val_perm, h.2.2 g hg]⟩
 theorem on_image (h : Lies S F) : On S (image v F) := h.imp fun _ h => ⟨h.1, h.2.1, fun g hg => by rw [← image_move, h.2.2 g hg]⟩
 theorem indep_val (h : Indep X Y) : Indep (val v X) (val v Y) := h.imp fun _ h => ⟨on_val v h.1, on_val v h.2⟩
-theorem indep_image {G : L.Sheaf κ} (h : Sheaf.Apart F G) : Indep (image v F) (image v G) := h.imp fun _ h => ⟨on_image v h.1, on_image v h.2⟩
 theorem dist_val_perm (g) (X X' : L.Sub ι) : dist (val v (perm g X)) (val v (perm g X')) = dist (val v X) (val v X') := by simp [val_perm]
 
 @[simp] theorem image_sup (F G : L.Sheaf ι) : image v (F ⊔ G) = image v F ⊔ image v G := by simp [Lin.Sub.sup_eq_map]
@@ -22,11 +21,6 @@ theorem image_smul {I : L.Sheaf Unit} (h : Sheaf.Apart I F) : image v (I • F) 
 
 theorem image_mul {I I' : L.Sheaf Unit} (h : Sheaf.Apart I I') : image v (I * I') = image v I ⊓ image v I' := by
   rw [mul_def, image_smul v h, pow_unit, inf_comm]
-
-theorem image_words {I : ℕ → L.Sheaf Unit} {m} (h : Separate I m) (k) : image v (words I m k) = sorted (fun i => image v (I i)) m k := by
-  induction m generalizing k with
-  | zero => cases k <;> simp
-  | succ m ih => cases k <;> simp [words_succ, sorted_succ, image_mul v (apart_words h.last _), ih h.init]
 
 theorem val_tens (h : Indep X Y) : val v (X.tens Y) = (val v X).tens (val v Y) :=
   eq_of_le_of_rk_le (by simpa [tens] using (val v).inf_le (X.left κ) (Y.right ι)) (by simp [rk_tens h, rk_tens (indep_val v h)])
@@ -59,8 +53,6 @@ theorem val_comap (h : Neutral Y) : val v (Y.comap f) = (val v Y).comap f := by
   rw [Spec.rk_eq, rk_comap, rk_comap, ← (val v).map_top, ← val_map v f Neutral.top, exc, exc, ← val_sup v (Neutral.map Neutral.top) h]; simp
 
 theorem share_nonneg (F : L.Sheaf ι) (v) : 0 ≤ share F v := sub_nonneg.2 (rk_le_card _)
-theorem share_le_card (F : L.Sheaf ι) (v) : share F v ≤ Nat.card ι := by simp [share]
-theorem share_anti (h : F ≤ G) (v) : share G v ≤ share F v := sub_le_sub_left (rk_mono ((image v).mono h)) _
 @[simp] theorem share_move (g) (F : L.Sheaf ι) : share (move g F) = share F := by ext; simp [share, image_move]
 theorem cork_le_share_apply (F : L.Sheaf ι) (v) : sheafCorank F ≤ share F v := sub_le_sub_left (by simpa using rk_mono (image_le_val v F)) _
 theorem share_map (h : Bdl X) : share ((sheaf X).map f) v = Nat.card κ - rk ((val v X).map f) := by simp [share, h]

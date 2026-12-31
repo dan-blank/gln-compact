@@ -148,12 +148,6 @@ abbrev succ (p : Dense L n) : G.Power (u + 1) where
 
 def all (X : Sys (Sht (matrices L) n)) : Sys P.top.F := ∏ i, sysMap (P.copy i).emb X
 
-theorem over_all {X} (o : X.Over (Sht.consts (matrices L) n) ⊤) : (P.all X).Over P.top.consts ⊤ := .prod fun i _ => over_emb (P.copy i).mem o
-
-theorem all_succ (p X) : (P.succ p).all X = sysMap (udiag p.𝒲 P.top.F) (P.all X) * sysMap (P.top.generic p).emb X := by
-  obtain ⟨N, A, rfl⟩ := X.exists_rep
-  simp only [all, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, map_prod, sysMap_sys]; exact mul_comm ..
-
 def Independent : Prop := ∃ V, Sht.IsTame V ∧ ∃ q > 1, letI X a := P.all ((Sht.scaling _ n).run V q a)
   Fast P.top.consts X ((2 + u * (2 * frank n - 2) - 1 / 2) * q.log) ∧ Fast P.emb.range X ((u * (2 * frank n - 2) - 1 / 2) * q.log)
 
@@ -164,52 +158,6 @@ variable (G)
 def tower (p : Dense L n) : ∀ u, G.Power u
   | 0 => .zero G
   | u + 1 => (tower p u).succ p
-
-theorem fast_tower {B : Base} {x : B.Point L n} {p : Dense L n} (h : p.Above x) {X : ℕ → Sys (Sht (matrices L) n)} {g e : ℝ} (o : ∀ a, (X a).Over (Sht.consts _ n) ⊤) (total : Fast (Sht.consts _ n) X g)
-    (fibre : Fast (B.base L) (sysMap x.emb <| X ·) e) (u : ℕ) :
-    letI P := G.tower p (u + 1); Fast P.top.consts (P.all <| X ·) (g + u * e) ∧ Fast P.emb.range (P.all <| X ·) (e + u * e) := by
-  obtain ⟨η, z, b, big⟩ := fibre
-  have fast (G : Ground L n) : Fast (udiag p.𝒲 G.F).range (sysMap (G.generic p).emb <| X ·) e := ⟨η, z, b, big.mono fun _ l => l.trans (above_le h ..)⟩
-  induction u with
-  | zero =>
-    have eq a : ((Power.zero G).succ p).all (X a) = sysMap (G.generic p).emb (X a) := Fin.prod_univ_one _
-    rw [tower, tower]
-    simp only [eq, Nat.cast_zero, zero_mul, add_zero]
-    exact ⟨total.map (G.generic p).onto, fast G⟩
-  | succ u ih =>
-    rw [tower]
-    generalize G.tower p (u + 1) = P at ih ⊢
-    obtain ⟨a, b⟩ := ih
-    have old a : (sysMap (udiag p.𝒲 P.top.F) (P.all (X a))).Over (P.succ p).top.consts ⊤ := over_emb (by rintro _ _ _ ⟨C, -, rfl⟩; exact ⟨C, trivial, rfl⟩) (P.over_all (o a))
-    have new a := over_emb (P.top.generic p).mem (o a)
-    have := (P.top.pow p.𝒲).exact
-    have := (P.succ p).exact
-    simp only [P.all_succ, Nat.cast_succ, add_one_mul, ← add_assoc]
-    exact ⟨Base.fast_mul (by rintro _ _ _ ⟨C, -, rfl⟩; exact ⟨_, ⟨C, trivial, rfl⟩, rfl⟩) a (fast _) old new,
-      Base.fast_mul (k := (P.succ p).emb.range) (by rintro _ _ _ ⟨C, -, rfl⟩; exact ⟨_, ⟨C, trivial, rfl⟩, rfl⟩) b (fast _)
-        (old · |>.mono (P.succ p).consts_le le_rfl) (new · |>.mono (P.succ p).consts_le le_rfl)⟩
-
-theorem exists_point (𝓖 : Setting L n) (two : 2 ≤ frank n) (u : ℕ) : ∃ (B : Base) (x : B.Point L n), ∀ p : Dense L n, p.Above x → (G.tower p (u + 1)).Independent := by
-  rify at two
-  obtain ⟨ε, ε0, small⟩ := exists_pos_mul_lt (a := (1 / 4 : ℝ)) (by norm_num) (u + 1)
-  have := mul_nonneg u.cast_nonneg ε0.le
-  obtain ⟨q, q1, V, v, h⟩ := ((eventually_gt_atTop 1).and (exists_run_ent 𝓖.isSharp (e := 2 * frank n - ε) (by simpa))).exists
-  have ⟨e, lq⟩ := And.intro (Real.exp_log (one_pos.trans q1)) (Real.log_pos q1)
-  obtain ⟨A, ne, tame, eq⟩ := id v
-  obtain ⟨Y, -, gives⟩ := tame.1
-  obtain ⟨B, -, x, fibre⟩ := Shtuka.exists_fast ne gives ⟨hyperfilter ℕ, _, tendsto_natCast_atTop_atTop.mono_left Nat.hyperfilter_le_atTop⟩ (Sht.finiteOnLegs tame)
-    (e := (2 * frank n - 2 - 2 * ε) * q.log) (g := (2 * frank n - ε) * q.log) lq.le (mul_nonneg (by linarith) lq.le) (by linarith [mul_pos ε0 lq])
-    fun a => by rw [e, eq]; linarith [h a]
-  rw [e, eq] at fibre
-  refine ⟨B, x, fun p above => ?_⟩
-  obtain ⟨a, b⟩ := G.fast_tower above ((Sht.scaling _ _).over_run (Sht.IsTame.over v) q)
-    (fast_of_ent (e' := 2 * frank n - 2 * ε) _ (Sht.IsTame.over v) q1 (by linarith) (by linarith) h) fibre u
-  refine ⟨V, v, q, q1, a.mono ?_, b.mono ?_⟩ <;> push_cast <;> linarith only [mul_lt_mul_of_pos_right small lq]
-
-theorem exists_independent (𝓖 : Setting L n) (two : 2 ≤ frank n) (u : ℕ) : ∃ P : G.Power (u + 1), P.Independent :=
-  have ⟨_, x, h⟩ := G.exists_point 𝓖 two u
-  have ⟨p, l⟩ := exists_dense x
-  ⟨_, h p fun Y => ⟨_, base_rankOne Y, by simp, (l · Y)⟩⟩
 
 end Ground
 end FormsAsCovers.Powers.Points

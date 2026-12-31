@@ -186,12 +186,6 @@ theorem Grids.rowLen_le_add (l : Y ≤ N.lat) (i : α ≤ β) (h : ∀ τ ∈ Se
   simp only [Grid.rowLen, Grid.len, ← mul_add]
   rw [len_eq_of_le_right _ (C.van_mono subset_rfl subset_rfl i) (C.within_van ((l j).trans (lat_le_ball _)).within)]
 
-theorem Grids.rowLen_le (l : Y ≤ N.lat) (i : 0 ≤ Θ) (h : ∀ τ ∈ Set.Icc 0 Θ, G.Determined 𝒰 N Y τ (τ + d)) : ∀ ε > 0, ∀ᶠ i in 𝒰, ∀ᶠ C in G.filter, ∀ r,
-    G.mean (C.rowLen (N.ker i) (Y i) Θ r) ≤ ((∫ τ in 0..Θ, (τ + d)⁺) + ε) * w (N.familySample i).rank := by
-  have (i) (C : Grid K P G.Ω) (r) : C.rowLen (N.ker i) (Y i) 0 r = fun _ => 0 :=
-    funext fun ω => mul_eq_zero_of_right _ (len_of_le (((l i).trans (lat_le_ball _)).trans C.ball_le_van))
-  simpa [this] using rowLen_le_add l i h
-
 namespace Grids.Plain
 variable (h : G.Plain 𝒰 N a b)
 include h

@@ -68,9 +68,6 @@ theorem under_eq {𝔭 : PrimeIndex k} {p} : under 𝔭 = p ↔ 𝔭 ∈ idealsO
 
 theorem under_of_norm {𝔭 : PrimeIndex k} {p : Nat.Primes} (e : normOf 𝔭 = p) : under 𝔭 = p := under_eq.2 (mem_filter.1 (mem_ofNorm.2 e)).1
 
-theorem tendsto_under : Tendsto (under (k := k)) cofinite cofinite :=
-  .cofinite_of_finite_preimage_singleton fun p => (idealsOver k p).finite_toSet.subset fun _ => under_eq.1
-
 theorem eventually_ofNorm {Q : PrimeIndex k → Prop} (h : ∀ᶠ 𝔭 in cofinite, Q 𝔭) : ∀ᶠ p in cofinite, ∀ 𝔭 ∈ ofNorm k p, Q 𝔭 :=
   ((eventually_cofinite.1 h).image under).eventually_cofinite_notMem.mono fun _ n 𝔭 m => by_contra fun q => n ⟨𝔭, q, under_of_norm (mem_ofNorm.1 m)⟩
 

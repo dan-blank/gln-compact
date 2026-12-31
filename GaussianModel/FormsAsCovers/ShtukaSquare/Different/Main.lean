@@ -140,23 +140,4 @@ theorem different {P : Type} [Finite P] {q : P → ℕ} [∀ p, Fact (q p).Prime
       exact ((h p A (b p) M (near p) (sub p) o (mem p o)).mono ((Finset.single_le_sum (fun p _ => pC p) (Finset.mem_univ p)).trans le) le_rfl le_rfl).inter i (pC p) (nonneg t)
   exact ((this .univ).weaken (nonneg _) le).mono le_rfl (by simp [(rad_pos _).le]) (Set.compl_subset_compl.2 fun ω k => inj ω o (by simpa using k))
 
-theorem _root_.FormsAsCovers.Blur.Diagonal.Square.Glues.length_le {Ω : Type} [Fintype Ω] {A : Ω → Set (Label n)} (h : S.Glues θ C A) (sub : ∀ ω, A ω ⊆ β) {D} (d : (C, C) ≤ D) :
-    ∑ ω, S.length (A ω) θ D ≤ S.length β θ ((C, C) + D) := by
-  have fin (D X) : S.G (S.Γ D) X ≠ ⊤ := ne_top_of_le_ne_top (S.finite D) (S.G.anti_right bot_le)
-  simp only [Square.length, Square.rel, S.G.self_inf]
-  rw [← ENNReal.toReal_sum fun _ _ => fin _ _]
-  refine ENNReal.toReal_mono (fin _ _) (le_trans (b := ∑ ω, S.G (S.im (S.theta (C, C)) D) (S.null (A ω) θ)) (Finset.sum_le_sum fun ω _ => ?_) ?_)
-  · rw [Square.im, S.G.map_left]
-    refine S.G.anti_right fun ξ k => ?_
-    have : S.null (A ω) θ ≤ (S.null (A ω) θ).comap (act S (S.theta (-(C, C)))) := iSup₂_le fun f e => iSup_le fun D => Submodule.map_le_iff_le_comap.1 <|
-      le_iSup₂_of_le _ (e.mul_left (mul_mem (Pair.fst_mem _) (Pair.snd_mem _))) (le_iSup_of_le D (im_mul ..).ge)
-    have := this k
-    simp only [Submodule.mem_comap, DistribSMul.toLinearMap_apply, ← mul_smul, ← theta_add, neg_add_cancel] at this
-    simpa [Square.theta] using this
-  rw [← S.G.pi]
-  refine (S.G.triangle ..).trans ((add_le_add (h D d).le (S.G.sup_le_add ..)).trans ?_)
-  have le (A D) : S.ideal A θ D ≤ S.null A θ := iSup_le fun _ => iSup₂_le fun f e => le_iSup₂_of_le f e.2 (le_iSup_of_le _ le_rfl)
-  rw [S.G.eq_zero (Submodule.pi_mono fun ω _ => le (A ω) _), zero_add, add_zero, S.G.map_left]
-  exact S.G.anti_right fun ξ k ω _ => (iSup₂_le fun f e => le_iSup₂_of_le f (e.subset (sub ω)) le_rfl : S.null β θ ≤ S.null (A ω) θ) k
-
 end FormsAsCovers.Blur.Different

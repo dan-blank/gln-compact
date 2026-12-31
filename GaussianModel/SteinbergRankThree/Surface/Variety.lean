@@ -41,9 +41,6 @@ theorem Map.covers (l : ∀ u ∈ s'.level, τ.aut.symm u ∈ s.level) : ∃ C, 
 
 variable [IsRich Ω] [v.Pointed] [IsRich Ω'] [v'.Pointed]
 
-theorem Stage.finite_pad (m : T ∈ v.frames) (f : s.level.Fixes ψ) (w : S.bound * ψ.peak ≤ T.width) (p : 0 < (v.pad T ψ).rank) :
-    s.variety.Finite (v.pad T ψ) := s.toPolarised_eq ▸ v.finite_pad s.small m f w p
-
 theorem Stage.exists_finite (a : s.field A) (e : 0 < ε) :
     ∃ B, s.field B ∧ dist A B < ε ∧ ∀ N, v.const N → 0 < exc N B → s.variety.Finite (sys N B) := by
   rw [s.toPolarised_eq, s.field_eq]; exact v.exists_near_finite s.small (s.field_eq.le a) e
@@ -131,8 +128,6 @@ abbrev towerHom : Variety.Hom v.tower.variety v'.tower.variety := φ.hom v.tower
 end Map
 
 variable (v)
-
-abbrev varietyAt (U : Level G) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) : Variety Ω := (v.stage U u).variety
 
 abbrev variety : Variety Ω := v.tower.variety
 

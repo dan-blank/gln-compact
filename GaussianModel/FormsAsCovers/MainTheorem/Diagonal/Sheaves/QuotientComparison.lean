@@ -191,18 +191,4 @@ theorem joined {N} {C : ℝ≥0} (far : d + N ≤ K) : ∀ {P I κ : Type} [Divi
   have := mem.1
   push_cast at w ⊢; grw [v] at w; linarith only [k, u, w]
 
-variable (d) in
-theorem exists_joined : ∃ N > 0, ∀ K K', d + N ≤ K → ∃ C : ℝ≥0, ∀ {P I κ : Type} [Divisors P] [Nonempty P] [Fintype κ] {X : Model P d} {B : Base X} {wide H β} {l : Filter I} {S : Deep B H l}
-    {T : ∀ i, Test (X.self.all.axes (S.h i))} {g : ∀ i, κ → Deg (S.h i)} {δ σ a : ℝ} {m m' η ζ : ℝ≥0} {ω Φ} {Γ Z : Bool → _} {x : I → Bool → ℝ},
-    HasSmoothings B wide β N K K' → IsConvex H → IsLarge H → (∀ i, 0 ≤ (S.E i).1 ∧ (T i).IsPlain ∧ (T i).γ = (convex P).polar (S.h i)) → HasDeepNorm X l T g a → a ∈ Set.Ioc 0 1 →
-    δ ∈ Set.Ioc 0 1 → 0 < η → Tendsto ω (𝓝 0) (𝓝 0) → S.Rows wide (K + 2) m ω Φ → (∀ k, S.Rows wide (K + 2) m ω (Γ k)) → (∀ k, S.Rows wide (K + 2) m ω (Z k)) →
-    (∀ᶠ i in l, ∀ j, 0 ≤ (g i j).1 ∧ Transport.Dom (X.self.all.rich (S.h i)) ((N : ℝ)⁻¹ • (convex P).polar (S.h i)) (g i j) ∧ (S.E i).1 - g i j ∈ B.cone ∧
-      ∀ k, ∀ t ≥ (0 : ℝ), ∀ s ∈ secs X (t • (S.E i).1 - g i j), Γ k 0 i ≤ (Z k (0, t) i).comap ((S.A i).y (raise s))) →
-    (∀ᶠ i in l, ∃ (W : Bool → _) (ℓ ℓ' : Bool → _), ∀ k, (S.A i).Joins H β K K' δ σ m m' η ζ (T i) (Φ · i) (Γ k · i) (Z k · i) (W k) (W !k) (ℓ k) (ℓ' k) (ℓ' !k) (x i k)) →
-      ∀ᶠ i in l, |x i true - x i false| ≤ C * (η + a * (ζ + η)) + 2 * σ := by
-  obtain ⟨N, C, pN, compare⟩ := exists_related d
-  refine ⟨N, pN, fun K K' far => ⟨4 * C * (K + 5 * K' + 4), fun blurs cv large tests norm mem narrow pos modulus rΦ rΓ => ?_⟩⟩
-  exact joined far blurs cv large tests (fun 𝒰 le _ _ _ _ _ _ _ suits small a z h => compare suits small (norm 𝒰 le _) a z (h.mono fun _ => .mono le_rfl le_rfl le_rfl le_top))
-    (.of_forall fun i k => ⟨(rΓ k).full (a := 0) i ⟨le_rfl, Prod.mk_le_mk.2 ⟨by positivity, by positivity⟩⟩, le_rfl, by simp⟩) mem narrow pos modulus rΦ rΓ
-
 end FormsAsCovers.Summit.Diagonal

@@ -6,8 +6,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology Valued
 
 def blocksAt (c c' : Leg) (δ r : ℝ) (j k : ℕ) : Multiset Member := .replicate j (skew δ r * .ofLegs c c') + .replicate k ((skew δ r).mirror * .ofLegs c c')
 
-theorem blocksAt_eq (c c' δ r j k) : blocksAt c c' δ r j k = (blocks δ r j k).map (· * .ofLegs c c') := by simp [blocksAt, blocks]
-
 @[simp] theorem Legs.ofLegs_one_one : Member.ofLegs 1 1 = 1 := by ext : 1 <;> simp [funext_iff]
 
 theorem Legs.ofLegs_mul (a b c d) : Member.ofLegs a b * .ofLegs c d = .ofLegs (a * c) (b * d) := by ext : 1 <;> simp [funext_iff]

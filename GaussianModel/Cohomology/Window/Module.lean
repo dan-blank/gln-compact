@@ -121,11 +121,6 @@ theorem mat_mat (b : Matrix l m B) (v : l → V) : V.mat a (V.mat b v) = V.mat (
 
 @[simp] theorem mat_zero : V.mat (0 : Matrix m n B) = 0 := LinearMap.ext fun _ => by ext; simp [mat_apply]
 
-theorem mat_comap (φ : B' →ₐ[k] B) (a : Matrix m n B') : (V.comap φ).mat a = V.mat (a.map φ) := rfl
-
-theorem mat_self (ρ : B →ₐ[k] Λ) (v : m → Λ) : (self ρ).mat a v = Matrix.vecMul v (a.map ρ) := by
-  ext; simp [mat_apply, Matrix.vecMul, dotProduct]
-
 variable {V V'} in
 theorem IsHom.mat {f} (h : V.IsHom V' f) (v : m → V) (j : n) : f (V.mat a v j) = V'.mat a (fun i => f (v i)) j := by
   simp [mat_apply, h _ _]

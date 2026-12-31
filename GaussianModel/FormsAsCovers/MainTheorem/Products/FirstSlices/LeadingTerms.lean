@@ -60,8 +60,6 @@ theorem gen_eq (h : k + m = n) : V.gen n Y = V.span (mons e m) n Y := by simp [g
 
 @[simp] theorem gen_self : V.gen k Y = Y := by simp [gen, span, mons, Nat.antidiagonalTuple_zero_right, V.one]
 
-theorem le_span (a : α ∈ A) : Y.map (V.mul k n α) ≤ V.span A n Y := le_sup (f := fun α => Y.map (V.mul k n α)) a
-
 theorem span_mono (l : A ⊆ B) : V.span A n Y ≤ V.span B n Y := sup_mono l
 
 theorem map_span {n'} (a : A ⊆ mons e m) (b : β ∈ mons e j) (h : k + m = n) (l : n + j = n') :
@@ -79,10 +77,6 @@ theorem keeps_gen (Y : Submodule R (V.obj k)) : V.Keeps (V.gen · Y) := fun a b 
     rw [gen_eq rfl, map_span subset_rfl h rfl l, gen_eq (m := j + m) (by omega)]
     exact span_mono (image_subset_iff.2 fun _ i => add_mem_monomials i h)
   · simp [gen, p.not_ge]
-
-theorem Keeps.gen_le (h : V.Keeps N) (l : Y ≤ N k) : V.gen n Y ≤ N n := by
-  unfold gen; split
-  exacts [Finset.sup_le fun _ i => (Submodule.map_mono l).trans (h i (by omega)), bot_le]
 
 theorem Keeps.exists_lead (h : V.Keeps N) (Y : Submodule R (V.obj k)) (T : ℕ) : ∃ u ≤ G Y (N k),
     (∀ ⦃m n A⦄, m ≤ T → k + m = n → A ⊆ mons e m → #A * u ≤ G (V.span A n Y) (N n)) ∧

@@ -83,9 +83,6 @@ theorem short_H (T : IsExt E F G) (d : E.Degrees b {0}) (d' : G.Degrees b {0}) :
 
 theorem iso_H (d : E.Degrees b {0}) : Nonempty (E ≅ (of X R).obj ((H X R 0).obj E)) := nonempty_iso_H fun _ => d.exactAt
 
-theorem degrees_of_exactAt (h : ∀ j > n, E.ExactAt j) : E.Degrees b (Iic (n + X.width + 1)) :=
-  fun _ _ _ l => (polar X).cohomologyLength_eq_zero_of_exactAt (fun i _ _ => h i (by grind)) _
-
 variable (X) in
 theorem exists_cohomologyLength_le_esize (a : X.G) : ∃ C : ℕ, ∀ (R : Type) [Ring R] [Norm R] [Neumann R] [Algebra k R] (E : Cx X R) (j), E.hl a j ≤ C * esize E :=
   ((polar X).axes.exists_tsum_cohomologyLength_le a).imp fun _ h R _ _ _ _ E j => ((polar X).cohomologyDim_toLarge E a j).ge.trans ((ENNReal.le_tsum j).trans (h R _))

@@ -94,12 +94,6 @@ theorem IsStrip.le_graph (h : IsStrip pr S ψ σ V) (bell : IsBell r ψ) (small 
   rw [band_eq_graph_mul (fun _ z => (bell.near z).trans small) (left_ne_zero_of_mul ne) (near.trans small)]
   exact mul_le_of_le_one_right (Graph.graph_nonneg ..) (bell.le _)
 
-theorem IsStrip.exists_inner (h : IsStrip pr S ψ 0 V) (fam : IsFamily pr) (bell : IsBell r ψ) :
-    ∃ u ∈ Grand.Limit.units P, IsConvex (-(V ⊓ u)) ∧ IsInner pr V (V ⊓ u) ∧ ∀ p, IsFinite (pr p).det → V p ≤ u p := by
-  obtain ⟨u, unit, big, finite⟩ := fam.dets.exists_cover bell.smooth.continuous bell.compact
-  exact ⟨u, unit, neg_inf V u ▸ Divisors.sup_mem h.concave (Divisors.unit_mem (neg_mem unit)), ⟨inf_div h.div (Space.mem_div (unit_convex unit)), fun _ => min_le_left ..,
-    fun {p} q => ⟨fun z => (finite p (.inl z) (lt_min_iff.1 q).2).2, fun z => (finite p (.inr z) (lt_min_iff.1 q).2).1⟩⟩, fun p f => le_trans (by simpa using h.le f) (big p f)⟩
-
 namespace IsInner
 
 variable (h : IsInner pr V R)

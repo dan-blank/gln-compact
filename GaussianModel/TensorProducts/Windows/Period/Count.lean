@@ -30,8 +30,6 @@ theorem diag_mem_iff : finite (diag m) ∈ lattice (Fin n) p ↔ red p m = 0 := 
   refine forall_congr' fun i => ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).trans (exists_congr fun _ => ?_)).symm
   rw [eq_comm]; norm_cast
 
-theorem res_diag : Res (diag m) (red p m) := ⟨m, rfl, by simp⟩
-
 theorem res_zero_iff : Res x (0 : Fin n → ZMod p) ↔ finite x ∈ lattice (Fin n) p :=
   ⟨fun ⟨_, a, b⟩ => by simpa using add_mem b (diag_mem_iff.2 a), fun h => ⟨0, by simpa⟩⟩
 

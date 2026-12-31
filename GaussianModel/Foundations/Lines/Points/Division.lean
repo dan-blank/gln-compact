@@ -126,10 +126,6 @@ theorem isCompl_steps (inj : Set.InjOn a s) (hc : ∀ n ∈ s, 0 ≤ c n) :
   rw [rank_sup_of_disjoint _ (d.mono_right (inf_le_right (a := (A.tripod k).deg (max t u)))), H, Graded.rank_deg, Graded.rank_deg, A.unit_eq]
   exact le_trans (by ring_nf; rfl) ENNReal.ofReal_add_le
 
-theorem corank_steps (inj : Set.InjOn a s) (hc : ∀ n ∈ s, 0 ≤ c n) :
-    excess {(r, k)} ⊤ (⨅ n ∈ s, (a n).step k (c n)) = .ofReal (A.unit * ∑ n ∈ s, c n) := by
-  rw [corank_of_isCompl _ (isCompl_steps k s a c inj hc), Graded.rank_deg, A.unit_eq]
-
 theorem step_sup_steps (inj : Set.InjOn a s) {b : A.Point} (hb : ∀ n ∈ s, a n ≠ b) (u : ℝ) :
     b.step k u ⊔ ⨅ n ∈ s, (a n).step k (c n) = ⊤ := by
   classical

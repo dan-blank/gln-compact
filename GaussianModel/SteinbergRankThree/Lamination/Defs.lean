@@ -167,8 +167,6 @@ def sections : L.Sub := ⨅ γ : Γ, LinearMap.eqLocus (L.act j γ) (L.only (γ 
 
 def T (ρ : σ → H → P → ℝ≥0) : L.Sub := L.sections j ⊓ .span _ {s | L.Le s ρ}
 
-def HasSeries (φ s : L.Fun) : Prop := ∀ z, HasSum (fun γ : Γ => L.act j γ φ z) (s z)
-
 end Label
 
 end SteinbergRankThree.Lam

@@ -47,16 +47,6 @@ theorem comass_mul_le_height_of_isProbe : ∃ C ≥ (1 : ℝ), ∀ ⦃w : ℕ⦄
   have u : 0 ≤ exp ξ * mass β * η * sh (P.K w β) Y * (3 + log p) := by positivity
   linarith [mul_le_mul_of_nonneg_right b.comass_le s1, mul_le_mul_of_nonneg_right b.le_comass (show 0 ≤ (3 + log p) * η by positivity)]
 
-theorem rank_sub_le_share_of_isProbe : ∃ C ≥ (1 : ℝ), ∀ ⦃w : ℕ⦄ ⦃β : Z → ℝ⦄ ⦃ξ η : ℝ⦄, 0 < w → P.IsTestProfile β ξ η → ∀ ⦃X : L.Sub Unit⦄, Bdl X → ht X ≤ η * comass β →
-    rk X - C * η ≤ sh (P.K w β) X := by
-  obtain ⟨C, c, H⟩ := P.comass_mul_le_height_of_isProbe
-  refine ⟨C + 3, by linarith, fun w β ξ η n b X x l => le_of_mul_le_mul_left ?_ b.comass_pos⟩
-  obtain ⟨k, h⟩ := P.ht_K_le_of_energy (b.mass_lt n) n (mul_pos b.η_pos b.comass_pos).le b.energy
-  have u := H n b (Bdl.sup x k) le_sup_right
-  have r := (exc_le_jetCorank X _).trans ((b.fibred n).jetCorank_eq_mass_div₂.trans_le ((div_le_self b.pos.le (Nat.one_le_cast.2 n)).trans b.mass_le))
-  rw [sh_sup_self] at u; rw [excess_eq_rank_sub_rank_inf₂] at r
-  linarith [ht_sup_add_inf x k, P.comass_mul_le b.profile (Bdl.inf x k) inf_le_right, mul_le_mul_of_nonneg_left r b.comass_pos.le]
-
 theorem price_cellFlag_bound_restrict_probe : ∃ C ≥ (1 : ℝ), ∀ ⦃w : ℕ⦄ ⦃β β' : Z → ℝ⦄ ⦃ξ η b ε : ℝ⦄ ⦃τ : Z → L.SubspaceFlag⦄, 0 < w → P.IsTestProfile β ξ η → IsOpenProfile β' → β' ≤ β →
     0 < mass β' → P.energy β' ≤ .ofReal (η * comass β) → 0 < b → CellIn P.IsSubspaceOfW τ → P.TruncatedHeightBoundPrice w β b ε (cellFlag (P.K w) β τ) →
     P.TruncatedHeightBoundPrice w β' b (C * (ε + b * η) * (mass β / mass β')) (cellFlag (P.K w) β' τ) := by
@@ -113,52 +103,6 @@ theorem price_cellFlag_bound_restrict_probe : ∃ C ≥ (1 : ℝ), ∀ ⦃w : �
     _ = exp ξ * mass β' * (2 * (C + 3) * (ε + b * η) * (mass β / mass β') / b) := by field_simp
     _ ≤ _ := by gcongr
   linarith [ht_sup_add_inf y k, mul_le_mul_of_nonneg_right hi s0]
-
-theorem priced_cellFlag {ι : Type*} {w : ℕ} {β : Z → ℝ} {ξ η b σ : ℝ} {τ : Z → L.SubspaceFlag} (pw : 0 < w) (h : P.IsTestProfile β ξ η) (pb : 0 < b)
-    (t : CellIn P.ConstW τ) (n : ∀ z, ‖τ z‖ ^ 2 ≤ σ) {s : Finset ι} {U : ι → Set Z} (c : IsPartition β s U)
-    (x : ∀ i ∈ s, ∀ z ∈ U i, ∀ z' ∈ U i, β z ≠ 0 → β z' ≠ 0 → τ z = τ z') (e : ∑ i ∈ s, P.energy ((U i).indicator β) ≤ .ofReal (η * comass β)) :
-    P.TruncatedHeightBoundPrice w β b (σ / b + 3 * b * η) (cellFlag (P.K w) β τ) := by
-  have F := h.fibred pw
-  have sc := (Score.max (-b)).comp (Score.min b)
-  have lat : IsLat P.ConstW := ⟨⟨by simp, F.lat.bot⟩, ⟨by simp, F.lat.top⟩, fun a b => ⟨P.Const.inf a.1 b.1, F.lat.inf a.2 b.2⟩,
-    fun a b => ⟨P.Const.sup a.1 b.1, F.lat.sup a.2 b.2⟩⟩
-  have t' : CellIn P.ConstW fun z => (τ z).comp _ sc := ⟨t.stepwise.comp (·.comp _ sc), fun z => (t.isIn z).comp lat sc⟩
-  have i := t.mono fun _ => And.right
-  have i' := t'.mono fun _ => And.right
-  have η0 := h.η_pos
-  have ν := h.comass_pos
-  have σ0 := (sq_nonneg _).trans (n 1)
-  refine ⟨cellFlag (P.K w) β fun z => (τ z).comp _ sc, le_add_of_le_of_nonneg ?_ (by positivity),
-    F.cellFlag_lawSupportedIn i' fun z => lawSupportedIn_comp _ sc measurableSet_Icc fun x => by simp [pb.le], fun r => ?_⟩
-  · rw [F.dist_cellFlag i i']
-    refine meanOver_le h.profile h.pos (i.stepwise.map₂ i'.stepwise dist) (.of_forall fun z _ => le_trans ?_ (div_le_div_of_nonneg_right (n z) pb.le))
-    rw [dist_comm, dist_comp, Flag.norm_sq, ← integral_div]
-    refine integral_mono_of_nonneg (.of_forall fun _ => abs_nonneg _) ((τ z).integrable_sq.div_const b) (.of_forall fun x => (le_div_iff₀ pb).2 ?_)
-    beta_reduce
-    obtain l | l := le_total b x
-    · rw [min_eq_right l, max_eq_left (by linarith), abs_of_nonpos (by linarith)]; nlinarith
-    obtain k | k := le_total x (-b)
-    · rw [min_eq_left l, max_eq_right k, abs_of_nonneg (by linarith)]; nlinarith
-    · simp [l, k, sq_nonneg]
-  have N := t'.stepwise.comp (· r)
-  obtain ⟨y, l⟩ := P.ht_cellwise_le h.profile (h.mass_lt pw) N (t'.isIn · r) c (fun i m z a z' a' u u' => by rw [x i m z a z' a' u u']) (mul_pos η0 ν).le e
-  rw [Jets.rk_def, F.val_cellFlag i']
-  refine ⟨y, l.trans ?_⟩
-  have k := F.corank_cellwise N (i'.isIn · r)
-  have m := (h.comass_mem ((N.comp (1 - rk ·)).integrable h.profile.profile.integrable)
-    (fun z => mul_nonneg (h.profile.nonneg z) (sub_nonneg.2 (F.rk_top ▸ rk_mono le_top))) fun z e => by simp [e]).2
-  have ge := le_cellwise (P.K w) β fun z => (τ z).comp _ sc r
-  generalize cellwise (P.K w) β (fun z => (τ z).comp _ sc r) = Y at *
-  have c : w * cork Y = mass β * (1 - sh (P.K w β) Y) := by
-    have := F.pos; have := h.pos
-    rw [sh, excess_eq_corank_sub, sup_eq_left.2 ge, F.jetCorank_eq_mass_div₂]; field_simp; ring
-  rw [mass, ← k, c, comass] at m
-  simp only [mul_assoc (Z.exp _)]
-  have s0 := sh_nonneg (P.K w β) Y
-  have s1 := sub_nonneg.2 (sh_le_one (P.K w β) Y)
-  have u : 0 ≤ comass β * (σ / b / b + 2 * η * sh (P.K w β) Y) := by positivity
-  rw [show (σ / b + 3 * b * η) / b = σ / b / b + 3 * η by field_simp]
-  linarith [div_le_self (mul_pos η0 ν).le (Nat.one_le_cast.2 pw), mul_le_mul_of_nonneg_left h.le_comass (show 0 ≤ (1 + 2 * η) * (1 - sh (P.K w β) Y) by positivity)]
 
 end Plane
 end FiniteCoverTheory

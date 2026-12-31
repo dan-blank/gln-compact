@@ -80,9 +80,6 @@ abbrev primes : PrimeDivisors L Nat.Primes := R.ext.weak.primes Θ.primes
 theorem likely_length : ∀ᶠ x in likely R.primes, Flow.line.HasLength (R.curve.stab x.2) (Real.log x.1) :=
   (R.likely_periodic Flow.line.lie R.zeros).mono fun _ ⟨v, e, l⟩ => by rw [← e, ← l, v.stab_eq]; exact Flow.hasLength_zpowers v.pos
 
-theorem hasChar : ∀ᶠ p in atTop, p.Prime → R.smooth.HasChar p :=
-  (eventually_prime (exists_of_likely R.likely_length)).mono fun _ h prime => ⟨prime, (h prime).imp fun _ h => ⟨1, by simpa using h⟩⟩
-
 theorem flow_ext {X : L₀.Sub ι} (m : Θ.field X) (ξ) : R.smooth.flow ξ (R.ext X) = R.ext (Θ.cover.act (Flow.line.real ξ) X) := R.tr_ext m _
 
 theorem field_eq : R.smooth.field = R.smooth.consts ⊔ Θ.field.image R.ext.toFieldEmbedding :=

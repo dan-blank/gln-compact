@@ -13,8 +13,6 @@ def inPhasePairs [NeZero n] (ε : ℝ) (δ₀ : ℂ) : Set (Pair n) := {p ∈ Po
 
 variable [NeZero n] {K K'} {ε : ℝ} {δ₀ : ℂ} {p : Pair n}
 
-theorem inPhasePairs_subset : inPhasePairs K K' ε δ₀ ⊆ Pole.good n ε := fun _ => And.left
-
 theorem phase_eq (m : p ∈ inPhasePairs K K' ε δ₀) {b : BlurredBall n n} {b' : BlurredBall (base n) (base n)} {x q} (hb : (view p.chain 1).IsSmoothedChain b)
     (r : Represents K b.toBallForms x) (ne : detAt x ≠ 0) (small : ‖yAt x‖ ≤ ε) (hb' : (view p.det 1).IsSmoothedChain b')
     (r' : Represents K' b'.toBallForms q) : detAt x ^ 4 = δ₀ * q.1 0 0 ^ 4 := by

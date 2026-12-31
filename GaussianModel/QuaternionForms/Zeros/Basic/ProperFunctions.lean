@@ -11,8 +11,6 @@ variable {E B B' R R' ι ι' κ J : Type} [VField E] [NRing B] [NRing B'] [NRing
 theorem isProper_min_add (p : 0 < n) (q : 0 < ε) (h : IsPot U u) : IsProper U t n fun x => min (n * t x) (ε + u x) := ⟨p, ε, q, u, h, fun _ _ => rfl⟩
 theorem isProper_min_const (p : 0 < n) (q : 0 < ε) : IsProper U t n fun x => min (n * t x) ε := ⟨p, ε, q, _, .const 0, by simp⟩
 theorem isProper_min (q : 0 < ε) : IsProper U t 1 fun x => min (t x) ε := ⟨one_pos, ε, q, _, .const 0, by simp⟩
-theorem isProper_mul (p : 0 < n) : IsProper U t n fun x => n * t x := ⟨p, 1, one_pos, _, .const ∞, by simp⟩
-
 namespace IsProper
 
 theorem congr (h : IsProper U t n ψ) (e : EqOn ψ ψ' U) : IsProper U t n ψ' :=
@@ -60,9 +58,6 @@ theorem add (h : IsProper U (Z.depth i) n ψ) (k : IsProper U (Z.depth i) m ψ')
   rw [e x s, _root_.min_add, add_min, ← min_assoc, add_assoc]
   congr 1
   rw [f x s, add_min, add_left_comm, ENNReal.coe_add, add_mul]
-
-protected theorem min (h : IsProper U (Z.depth i) n ψ) (k : IsProper U (Z.depth i) m ψ') :
-    IsProper U (Z.depth i) (min n m) fun x => min (ψ x) (ψ' x) := h.inf k
 
 theorem scale (h : Z.Proper y i n ψ) (p : 0 < c) : Z.Proper (y.scale c) i n fun x => c * ψ (x.scale c⁻¹) := by
   obtain ⟨o, ε, q, u, k, r⟩ := h

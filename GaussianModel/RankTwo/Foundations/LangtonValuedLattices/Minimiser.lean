@@ -10,9 +10,6 @@ variable {K : Lin} [Tensor K] [ValuedField K] {P ι : Type} [Finite ι] {w : Wei
 
 namespace Weight
 
-theorem isLenMinimiser_self : w.IsLenMinimiser Λ M B M ↔ w.lengthDeficit Λ M B = 0 :=
-  ⟨fun h => by simp [lengthDeficit, ← h.eq], fun h => ⟨le_rfl, .rfl, by simpa using sub_eq_zero.1 h⟩⟩
-
 namespace IsLenMinimiser
 
 variable (h : w.IsLenMinimiser Λ M B J)
@@ -65,10 +62,6 @@ variable (w)
 theorem continuousOn_lenShare (B : P → K.Mod ι) : ContinuousOn (w.lenShare B) {Y | Y ≲ᵤ B} :=
   continuousOn_of_len w.mass fun X _ Y y v _ => by linarith [w.lenShare_le_add_len B X Y v y, mul_nonneg w.mass_nonneg (len_nonneg Y X)]
 
-theorem tendsto_lenShare {α : Type*} {F : Filter α} {X : α → K.Mod ι} (t : Tendsto X F (𝓝 Y)) (B : P → K.Mod ι) (u : Y ≲ᵤ B := by within_all) :
-    Tendsto (fun a => w.lenShare B (X a)) F (𝓝 (w.lenShare B Y)) :=
-  ((w.continuousOn_lenShare B).continuousAt ((eventually_within Y).mono fun _ h => u.of_within h.1)).tendsto.comp t
-
 theorem exists_isLenMinimiser (Λ : ℝ) (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
     ∃ J, IsGreatest {J | w.IsLenMinimiser Λ M B J} J := by
   obtain ⟨t, p, z⟩ := u.exists_pos
@@ -120,65 +113,15 @@ theorem le_lenKer (i : Y ≤ M) (z : w.lenShare B Y ≤ 0) (u : M ≲ᵤ B := by
 
 theorem le_lenKer_of_le (i : Y ≤ M) (z : ∀ z, Y ≤ B z) (u : M ≲ᵤ B := by within_all) : Y ≤ w.lenKer M B := w.le_lenKer i (w.lenShare_eq_zero z).le
 
-theorem within_lenKer (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) : M ≲ w.lenKer M B :=
-  u.exists_pos.imp fun _ h => w.le_lenKer_of_le (twist_le M h.1.le) h.2
-
 @[gcongr] theorem lenKer_mono (i : X ≤ M) (b : ∀ z, B z ≤ C z) (u : M ≲ᵤ B := by within_all) : w.lenKer X B ≤ w.lenKer M C :=
   have k := (w.lenKer_le X B).trans i
   w.le_lenKer k (by simpa using w.lenShare_mono b (le_refl (w.lenKer X B))) (u.mono b)
-
-theorem lenKer_of_le (i : X ≤ M) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) : w.lenKer X B = X ⊓ w.lenKer M B :=
-  eq_of_forall_le_iff fun Y => by rw [le_inf_iff, w.le_lenKer_iff, w.le_lenKer_iff]; grind only [le_trans]
-
-theorem lenKer_inf (M : K.Mod ι) (B C : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) (v : M ≲ᵤ C := by within_all) :
-    w.lenKer M (fun z => B z ⊓ C z) = w.lenKer M B ⊓ w.lenKer M C := by
-  refine le_antisymm (le_inf (w.lenKer_mono le_rfl (by simp) (u.inf v)) (w.lenKer_mono le_rfl (by simp) (u.inf v))) ?_
-  have ⟨i, b⟩ := (w.le_lenKer_iff u).1 (inf_le_left (b := w.lenKer M C))
-  refine w.le_lenKer i ?_ (u.inf v)
-  grw [w.lenShare_inf_le B C _ (u.of_within i.within) (v.of_within i.within), b, ((w.le_lenKer_iff v).1 inf_le_right).2, add_zero]
-
-theorem lenKer_eq_self (u : M ≲ᵤ B := by within_all) : w.lenKer M B = M ↔ w.lenShare B M = 0 := by simp [le_antisymm_iff (b := M), w.le_lenKer_iff u]
-
-theorem move_lenKer (g) (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) :
-    move g (w.lenKer M B) = w.lenKer (move g M) fun z => move g (B z) := eq_of_forall_le_iff fun Y => by
-  rw [← move_move_inv g Y, w.le_lenKer_iff (u.move g), move_le_move_iff, move_le_move_iff, lenShare_move, w.le_lenKer_iff]
 
 theorem twist_lenKer (t) (M : K.Mod ι) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) :
     twist t (w.lenKer M B) = w.lenKer (twist t M) fun z => twist t (B z) := eq_of_forall_le_iff fun Y => by
   obtain ⟨Y, rfl⟩ : ∃ X, twist t X = Y := ⟨twist (-t) Y, by simp⟩
   rw [w.le_lenKer_iff, twist_le_twist_iff, twist_le_twist_iff, w.le_lenKer_iff]
   exact and_congr_right fun _ => by rw [w.lenShare_twist t B Y]
-
-theorem lies_lenKer (c : S.Countable) (m : Lies S M) (b : ∀ z, Lies S (B z)) (u : M ≲ᵤ B := by within_all) : Lies S (w.lenKer M B) :=
-  (lies_iff c).2 fun g f => by simp [w.move_lenKer g M B, Lies.fixed m f, Lies.fixed (b _) f]
-
-theorem lenShare_le_len_lenKer (i : Y ≤ M) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) : w.lenShare B Y ≤ w.mass * len Y (w.lenKer M B) := by
-  have := w.within_lenKer M B; have := w.lenKer_le M B
-  simpa using w.lenShare_le_add_len B Y (w.lenKer M B)
-
-theorem lenHull_le_len_lenKer (Λ : ℝ) (i : Y ≤ M) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) (l : 0 ≤ Λ := by positivity) :
-    w.lenHull Λ Y B ≤ len Y (w.lenKer M B) := by
-  simpa [← w.lenKer_of_le i B] using w.lenHull_le_inf Λ Y B _ (i.trans_within (w.within_lenKer M B))
-
-theorem tendsto_lenHull (i : Y ≤ M) (B : P → K.Mod ι) (u : M ≲ᵤ B := by within_all) :
-    Tendsto (w.lenHull · Y B) atTop (𝓝 (len Y (w.lenKer M B))) := by
-  have v : Y ≲ᵤ B := by within_all
-  have h (n : ℕ) := w.isLenMinimiser n Y B
-  have a : Antitone fun n : ℕ => w.lenMinimiser n Y B := antitone_nat_of_succ_le fun n => (h n).le_of_lt (h (n + 1)) (by simp) le_rfl
-  have k (n) := (h n).le_of_lenShare (w.lenKer_le Y B) (w.lenShare_lenKer Y B)
-  obtain ⟨I, t⟩ := exists_tendsto_of_antitone a k 0 ((h 0).le.trans_within (w.within_lenKer Y B))
-  have le := a.le_of_tendsto t
-  have z : w.lenShare B I ≤ 0 := ge_of_tendsto (tendsto_const_div_atTop_nhds_zero_nat (len Y (w.lenKer M B))) <|
-    (eventually_gt_atTop 0).mono fun n _ => (le_div_iff₀' (by positivity)).2 <| by
-      grw [w.lenShare_le_lenShare B (le n) (v.of_within (h n).le.within), ← w.lenHull_le_len_lenKer n i B, ← (h n).eq]
-      exact le_add_of_nonneg_left (len_nonneg ..)
-  obtain rfl := (w.le_lenKer ((le 0).trans (h 0).le) z v).antisymm (ge_of_tendsto' t k)
-  have t := (tendsto_const_nhds (x := Y)).len t (w.within_lenKer Y B)
-  rw [w.lenKer_of_le i B, len_inf] at t
-  refine tendsto_order.2 ⟨fun c l => ?_, fun c l => (eventually_ge_atTop 0).mono fun Λ _ => (w.lenHull_le_len_lenKer Λ i B).trans_lt l⟩
-  obtain ⟨n, l⟩ := (t.eventually_const_lt l).exists
-  refine (eventually_ge_atTop (n : ℝ)).mono fun Λ p => l.trans_le (.trans ?_ (w.lenHull_mono p le_rfl fun _ => le_rfl))
-  exact (le_add_of_nonneg_right (mul_nonneg n.cast_nonneg (w.lenShare_nonneg _ _ (v.of_within (h n).le.within)))).trans_eq (h n).eq
 
 end Weight
 end RankTwoForms

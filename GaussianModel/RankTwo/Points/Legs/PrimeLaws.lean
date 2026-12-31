@@ -30,19 +30,6 @@ variable {e : ∀ i, P i → PrimePlace L} {t : I → ℝ}
 
 theorem inWindow_window (h : Tendsto t 𝒰 atTop) : InWindow 𝒰 (fun i => window D ℓ (t i)) D fun _ => id := ⟨ℓ, t, 1, by simp, h, by simp⟩
 
-theorem legs_preimage_le {ν : Measure LogLeg} [SFinite ν] [ν.IsAddRightInvariant] (μ : Measure (PrimePlace L)) [SFinite μ] {T : Set LogLeg} (t : MeasurableSet T) (S) :
-    (ν.prod μ).restrict {y | y.1 - y.2.1.leg.log ∈ T} (Prod.snd ⁻¹' S) ≤ ν T * μ S := by
-  have m := measurableSet_toMeasurable μ S
-  have k : MeasurableSet {y : LogLeg × PrimePlace L | y.1 - y.2.1.leg.log ∈ T} :=
-    t.preimage (measurable_fst.sub ((Measurable.of_discrete (f := fun p : RayPrime => p.leg.log)).comp measurable_snd.fst))
-  refine (measure_mono (preimage_mono (subset_toMeasurable μ S))).trans_eq ?_
-  rw [Measure.restrict_apply' k, Measure.prod_apply_symm ((measurable_snd m).inter k), ← measure_toMeasurable S, ← lintegral_indicator_const m]
-  refine lintegral_congr fun x => ?_
-  by_cases s : x ∈ toMeasurable μ S
-  · rw [indicator_of_mem s, ← measure_preimage_add_right ν (-x.1.leg.log) T]
-    congr 1; ext y; simp only [mem_preimage, mem_inter_iff, s, true_and, ← sub_eq_add_neg]; rfl
-  simp [preimage, s]
-
 theorem exists_bad (h : ∀ᶠ F in typicalFar W, q F) (same : ∀ p, D.div p = W.primes.div p) {δ : ℝ≥0∞} (e : 0 < δ) :
     ∃ bad, (∀ᶠ t in atTop, window D 1 t bad ≤ δ) ∧ ∀ F : Far W, (∀ᶠ i in F.𝒰, (F.p i, F.v i) ∉ bad) → q F := by
   obtain rfl : D = W.primes := by cases D; congr; exact funext same

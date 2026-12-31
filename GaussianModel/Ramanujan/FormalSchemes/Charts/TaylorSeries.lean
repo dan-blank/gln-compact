@@ -137,12 +137,6 @@ theorem mem_of_jets (c : 𝔛.IsChart U) {J : Ideal (𝔛.O U)} (hJ : J.IsHomoge
 theorem mem_of_series (c : 𝔛.IsChart U) {J : Ideal (𝔛.O U)} (hJ : J.IsHomogeneous (𝔛.deg U)) {f : 𝔛.O U} (m : f ∈ 𝔛.deg U n)
     (e : ∀ x (h : x ∈ U), 𝔛.series h f ∈ J.map (𝔛.series h)) : f ∈ J := 𝔛.mem_of_jets c hJ m fun x h _ => Ideal.mem_sup_left (e x h)
 
-theorem mem_of_series₀ (c : 𝔛.IsChart U) {J : Ideal (𝔛.deg U 0)} {f : 𝔛.deg U 0}
-    (e : ∀ x (h : x ∈ U), 𝔛.series h f ∈ J.map (𝔛.series₀ h)) : f ∈ J := by
-  have := 𝔛.noetherian c
-  simpa using 𝔛.one_mem_of_forall c (J.colon {f}) fun x h =>
-    let ⟨s, ne, i⟩ := (𝔛.isTaylor c h).exists_mul_mem fun _ => Ideal.mem_sup_left (e x h); ⟨s, Submodule.mem_colon_singleton.2 i, by simpa using ne⟩
-
 theorem exists_res_eq_zero (h : x ∈ U) {f : 𝔛.O U} (m : f ∈ 𝔛.deg U n) (e : 𝔛.series h f = 0) :
     ∃ V, ∃ l : V ≤ U, x ∈ V ∧ 𝔛.res l f = 0 := by
   obtain ⟨V, l, c, v⟩ := 𝔛.exists_chart h
@@ -197,14 +191,6 @@ theorem isPBasis_iff (c : 𝔛.IsChart U) {y : Fin 𝔛.d → 𝔛.deg U 0} :
 
 theorem isPBasis_res (l : V ≤ U) (c : 𝔛.IsChart U) (c' : 𝔛.IsChart V) {y : Fin 𝔛.d → 𝔛.deg U 0} (h : IsPBasis p y) :
     IsPBasis p fun i => 𝔛.res₀ l (y i) := (𝔛.isPBasis_iff c').2 fun x v => by simpa using (𝔛.isPBasis_iff c).1 h x (l v)
-
-theorem exists_isPBasis (h : x ∈ U) {y : Fin 𝔛.d → 𝔛.deg U 0} (e : linearDet (fun i => 𝔛.series h (y i)) ≠ 0) :
-    ∃ V, ∃ l : V ≤ U, 𝔛.IsChart V ∧ x ∈ V ∧ IsPBasis p fun i => 𝔛.res₀ l (y i) := by
-  obtain ⟨V, l, c, v⟩ := 𝔛.exists_chart h
-  obtain ⟨j, -, b⟩ := 𝔛.exists_det c fun i => 𝔛.res₀ l (y i)
-  have c' := 𝔛.isChart_basic c j.2
-  refine ⟨_, (𝔛.basic_le _).trans l, c', (𝔛.mem_basic j.2).2 ⟨v, (b x v).1 (by simpa using e)⟩, (𝔛.isPBasis_iff c').2 fun z w => ?_⟩
-  simpa using (b z _).2 ((𝔛.mem_basic j.2).1 w).2
 
 def IsGerm (n : ℤ) (x : 𝔛.Z) (F : 𝔛.Z → 𝔛.Series) : Prop := ∃ U : Opens 𝔛.Z, x ∈ U ∧ ∃ f ∈ 𝔛.deg U n, ∀ y (h : y ∈ U), 𝔛.series h f = F y
 

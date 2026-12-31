@@ -191,8 +191,4 @@ theorem IsSub.old (h : X.IsSub Y) [y : Y.HasMeanExchangeableKernel w] : X.HasMea
 
 end Samp
 
-theorem _root_.Maass.Sys.values_definedOverBase {k F : SubField K} (h : k.Rich) {σ : PartialFieldEmb k K'} {x : P → Maass.PPoint F K'} (ext : ∀ z, (x z).Extends σ) {X : Sys K}
-    (f : F X.kernel) (o : old k X.kernel) (w : Weight P) : (X.values σ x).HasMeanExchangeableKernel w :=
-  have := hasLim_values x f; have := Weight.IsMeanExchangeable.values (w := w) h ext f o; Samp.sampled_old_iff_old_inf.2 inferInstance
-
 end RankTwoForms

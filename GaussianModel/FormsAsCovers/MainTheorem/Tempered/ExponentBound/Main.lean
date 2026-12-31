@@ -106,14 +106,4 @@ theorem quarter (two : finrank ℚ E = 2) (g : Cusp E) (e i) : |(A.arch g e i).2
 
 end Invariants.ExponentBoundHypotheses
 
-theorem KnownAtInfinity.exists_isBelow (H : KnownAtInfinity) [IsTotallyComplex E] (two : finrank ℚ E = 2) {n N : ℕ} [NeZero n]
-    {ι : GL (Fin n) ℂ ≃ₜ* GL (Fin n) (mixedEmbedding.mixedSpace E)} (e : ∀ w g a b, (ι g a b).2 w = g a b) {S α φ} (form : Grand.Cusp.IsForm S α φ) (ne : φ ≠ 0)
-    (pos : N ≠ 0) (level : Infinity.True.ResonantSeries.IsCuspFormOfLevel N φ) (smooth : ∀ D ∈ envelope n, ∃ ψ, Takes ι D φ ψ ∧ Grand.Cusp.Decays ψ) :
-    ∃ σ ∈ Set.Ico 0 4⁻¹, IsBelow ι σ φ := by
-  obtain ⟨A, H⟩ := H
-  let f : Cusp E := ⟨n, NeZero.pos n, φ, S, α, Grand.Cusp.isCuspForm_iff.2 ⟨ne, form.1⟩, form.satake⟩
-  obtain ⟨σ, m, h⟩ := (Eventually.and (Ico_mem_nhdsLT (show (0 : ℝ) < 4⁻¹ by simp)) (eventually_all.2 fun e => eventually_all.2 fun i =>
-    Ioo_mem_nhdsLT (show |(A.arch f e i).2.re| / 2 < 4⁻¹ by linarith [H.quarter two f e i]))).exists
-  exact ⟨σ, m, H.coefficient f ι two e ⟨N, pos, level⟩ smooth σ fun e i => by linarith [(h e i).1]⟩
-
 end FormsAsCovers.Summit.Tempered

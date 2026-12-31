@@ -1,6 +1,9 @@
 import GaussianModel.AllRanks.ModeratePlaces.BoundedFamilyField
 import GaussianModel.AllRanks.ModeratePlaces.MeasurableLaws
-import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Main
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Cover
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Ultrapower
+import GaussianModel.Foundations.Main
 
 noncomputable section
 

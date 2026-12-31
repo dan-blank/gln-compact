@@ -118,9 +118,6 @@ theorem Resolved.submatrix (h : d.Resolved k a) (e : m' ≃ m) (f : n' ≃ n) : 
 variable (d d') in
 def Respects (φ : B →ₐ[k] B') : Prop := ∀ ⦃Λ : Type⦄ [Ring Λ] [Algebra k Λ] ⦃V : WindowAlgebraModule k Λ B'⦄, d'.Regular V → d.Regular (V.comap φ)
 
-theorem respects_left : d.Respects (d.prod k d') (Algebra.TensorProduct.includeLeft (S := k)) := fun _ _ _ _ h => (regular_prod.1 h).1
-theorem respects_right : d'.Respects (d.prod k d') Algebra.TensorProduct.includeRight := fun _ _ _ _ h => (regular_prod.1 h).2
-
 variable {φ : B →ₐ[k] B'}
 
 theorem Pure.map (h : d.Pure k a) (r : d.Respects d' φ) : d'.Pure k (a.map φ) :=

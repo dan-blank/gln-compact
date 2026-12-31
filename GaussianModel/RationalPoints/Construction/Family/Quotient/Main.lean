@@ -15,14 +15,6 @@ private theorem deg_le (y : Fam.Fin t Y) (a : ℕ) : 0 ≤ count t Y a - a * rk 
 namespace FibreDeg
 variable [CharZero k] {B B' : FibreDeg k L}
 
-theorem Good.fast (y : B.Good Y) {K : ℝ} (h : ∀ S, B.All S → S ≤ Y → Fam.deg t S ≤ Fam.deg t Y + K * (rk Y - rk S)) : Fast t Y := by
-  refine tendsto_const_nhds.congr' ?_
-  filter_upwards [eventually_gt_atTop 0, tendsto_natCast_atTop_atTop.eventually_ge_atTop K] with a pos l
-  have := y.h0_le (t := t) (e := a) (r := Fam.deg t Y + a * rk Y) ⟨Class.bot _, bot_le, fun _ => Class.bot _⟩ bot_le (by omega) fun S s _ o => by
-    simp only [Fam.deg_bot, rk_bot, Int.cast_natCast]; nlinarith [h S s o, rk_mono o]
-  rw [h0_bot pos] at this
-  rw [(deg_le (y.all.3 t) a).antisymm' (by linarith), mul_zero]
-
 variable (B) in
 structure Piece (t : J → ℤ) (Y Y' : (Fam (J → M k) L).Sub ι) (g I : ℝ) : Prop where
   lo : B.Good Y
@@ -48,10 +40,6 @@ private theorem h0_high {e : ℤ} (h : ∀ S, B.All S → Y ≤ S → S ≤ Y' �
 
 theorem h0_le (e : ℤ) : Fam.h0 t Y Y' e ≤ (max (e + g) 0 + 1) * (rk Y' - rk Y) + 2 * √(I * (rk Y' - rk Y)) := p.h0_low fun S a b c => by
   nlinarith [p.spread.le_sqrt a b c, rk_mono b, rk_mono c, le_max_left (e + g) 0, le_max_right (e + g) 0]
-
-theorem rk_le (h : IsBasis w a) (S : Finset (M k)) :
-    rk (Γ t w Y' ⊓ cut t w S Y) - rk (Γ t w Y) ≤ (max (a - S.card + g) 0 + 1) * (rk Y' - rk Y) + 2 * √(I * (rk Y' - rk Y)) :=
-  (sub_le_iff_le_add'.2 (rk_cut_le h (p.lo.all.3 t) S Y')).trans (by simpa using p.h0_le (a - #S))
 
 theorem tails : ∃ f : ℕ → ℝ, 0 ≤ f ∧ (∀ m, ∑ i ∈ range m, f i ≤ 4 * (I + (rk Y' - rk Y))) ∧
     ∀ (e : ℤ) (i : ℕ), i ≤ |e + g| → Fam.h0 t Y Y' e ≤ (rk Y' - rk Y) * max (e + g) 0 + f i := by

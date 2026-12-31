@@ -76,8 +76,6 @@ theorem exactSwaps : Λ.Strict.ExactSwaps := fun g R r f ι _ A => by
       simpa [each] using congrArg (perm (k n) ·) (s n).takes⟩
   rwa [← (k n).injective (q n _ (l e))]
 
-theorem hasSwaps_strict : Λ.Strict.HasSwaps := (Λ.exactSwaps h).hasSwaps
-
 include Λ in
 theorem hasSwaps_neutral : (Neutral : Class K).HasSwaps := ((Λ.exactSwaps h).mono Λ.strict_le).hasSwaps
 

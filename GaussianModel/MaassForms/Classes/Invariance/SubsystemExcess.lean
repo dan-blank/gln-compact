@@ -56,21 +56,6 @@ theorem Lacks.out (h : Lacks k X (sys N A) c θ) :
   refine ⟨perm g C, perm g J, by simp, k.perm_mem g c, k.perm_mem g j, ?_, ?_, by simpa⟩ <;> rw [← GaussianFoundations.Hom.map_sup]
   exacts [(perm g).mono l, by simpa [-GaussianFoundations.Hom.map_sup]]
 
-theorem lacks_of_isSub [Complete Ω] (h : X.IsSub k R) (r : R.Over k F) (l : 0 < Λ) :
-    Lacks k X R (R.hull k (2 * Λ) - X.rank / R.rank * X.hull k Λ) ((R.hull k (2 * Λ) - R.hull k Λ) / Λ) := by
-  obtain ⟨K, s, e, -, t⟩ := Sys.exists_minimiser (Λ := 2 * Λ) r.source (by positivity)
-  have t := t Λ l.le
-  have p := r.pos
-  rw [div_mul_eq_mul_div, Sys.rank_mul_hull h.source l.le]
-  obtain ⟨N, A, rfl⟩ := R.exists_rep
-  obtain ⟨C, c, lc, rfl⟩ := Sys.isSub_sys_iff.1 h
-  obtain ⟨J, j, lj, rfl⟩ := Sys.isSub_sys_iff.1 s
-  simp only [Sys.hull_sys, Sys.raw_sys_eq_unnormalisedHull, Sys.rank_sys, Sys.size_sys] at e t p ⊢
-  refine ⟨N, A, rfl, C, J, rfl, c, j, sup_le lc lj, ?_, ?_⟩
-  · rw [← sub_div, div_mul_cancel₀ _ p.ne', sup_comm, exc_sup_eq_sub_of_le lc, excess_of_ge₂ lj]
-    nlinarith [rawHull_le (N := C) (A := A) l.le j, exc_nonneg J A]
-  · rw [← sub_div, div_right_comm, div_mul_cancel₀ _ p.ne', le_div_iff₀ l]; linarith
-
 theorem Lacks.map {k' : SubField Ω'} (h : Lacks k X R c θ) (σ : PartialFieldEmb F Ω') (le : k ≤ F) (into : ∀ K : Ω.Sub Unit, k K → k' (σ K)) (r : R.Over k F) :
     Lacks k' (X.map σ.toPPoint) (R.map σ.toPPoint) c θ := by
   obtain ⟨N, A, rfl, C, J, rfl, c, j, l, p, q⟩ := h
@@ -79,25 +64,6 @@ theorem Lacks.map {k' : SubField Ω'} (h : Lacks k X R c θ) (σ : PartialFieldE
   refine ⟨σ N, σ A, (Sys.map_sys σ.toPPoint (le n) a).symm, σ C, σ J, (Sys.map_sys σ.toPPoint (le c) a).symm, into _ c, into _ j, ?_⟩
   rw [← σ.map_sup (le c) (le j), σ.exc_apply_apply (le n) s, σ.exc_apply_apply (le n) a, σ.exc_apply_apply (le j) a]
   exact ⟨σ.mono s (le n) l, p, q⟩
-
-theorem Lacks.freeze (h : Lacks k X (E * R) c θ) (s : Stable k E δ) (l : k ≤ k') (e : E.Over k k') (r : R.Over k F) :
-    Lacks k' X (E * R) (c / (E.size / E.rank) + δ * (R.size / R.rank)) θ := by
-  obtain ⟨M, B, rfl⟩ := R.exists_rep
-  obtain ⟨S, t, m, b⟩ := Sys.exists_sites M B
-  obtain ⟨N, A, T, -, d, n, a, rfl, st⟩ := s S t
-  replace m : On Tᶜ M := by sites
-  replace b : On Tᶜ B := by sites
-  rw [sys_mul n a m b] at h ⊢; rw [Sys.over_sys] at e r
-  obtain ⟨C, J, rfl, x, j, le, p, q⟩ := h.out
-  refine ⟨_, _, rfl, C, J ⊔ N ⊓ M ⊓ A, rfl, l x, k'.sup (l j) (k'.inf (l (k.inf e.1 r.1)) e.2.1), sup_assoc C .. ▸ sup_le le inf_le_left, ?_,
-    (excess_sup_le₂ ..).trans (by rwa [excess_eq_zero₂.2 (inf_le_right.trans le_sup_left), add_zero])⟩
-  have s := st M ⊥ _ m (by simp) r.1 (by simp) (k.sup x j) le
-  rw [excess_inf_sup_of_on_compl₂ n a m b] at p ⊢
-  rw [excess_of_ge₂ le, Indep.rk_inf (by sites)] at p
-  rw [← sup_assoc, sup_comm, exc_sup_eq_sub_of_le le, excess_self_inf₃, excess_inf_right_of_le₂ le, excess_inf_eq_mul_rk₂ n a m]
-  have u := e.2.2; have v := r.2.2; have w := u.trans_le (excess_le_rk₂ ..)
-  simp only [excess_bot₂, sup_bot_eq, Sys.size_sys, Sys.rank_sys] at s ⊢
-  field_simp at s ⊢; nlinarith
 
 def HasSmallMeanMultiplicity (k : SubField Ω) (R : Sys Ω) (c θ : ℝ) : Prop := ∃ X : Sys Ω, X.source = ⊥ ∧ Lacks k X R c θ
 
@@ -141,33 +107,5 @@ end
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {X R T : ∀ n, Sys (Ω n)} {a : ι → ℝ} {κ c θ : I → ℝ} {C Λ : ℝ}
-
-theorem hull_le_of_lacks (t : 𝓕.IsPad T κ a) (r : 𝓕.Over R) (x : 𝓕.Over X) (l : 0 ≤ Λ) (h : ∀ᶠ n in 𝓕.𝒰, Lacks (𝓕.const n) (X n) (T n * R n) (c n) (θ n))
-    (hc : ∀ᶠ n in 𝓕.𝒰, c n ≤ C * κ n) (hθ : Tendsto θ 𝓕.𝒰 (𝓝 0)) (share : Tendsto (fun n => (X n).rank / (T n * R n).rank) 𝓕.𝒰 (𝓝 1)) :
-    𝓕.hull R Λ ≤ 𝓕.hull X Λ + C := by
-  have o : ∀ᶠ n in 𝓕.𝒰, (T n * R n).Over _ _ := t.box.even.over.mul r
-  obtain ⟨K, h⟩ : ∃ K : ∀ n, Sys (Ω n), ∀ᶠ n in 𝓕.𝒰, ((K n).IsSub (𝓕.const n) (T n * R n) ∧ (T n * R n).size - (K n).size ≤ C * κ n * (T n * R n).rank) ∧
-      (X n).rank ≤ (K n).rank ∧ Sys.Covers (𝓕.const n) (2 * θ n) (X n) (K n) := by
-    refine (skolem (P := fun n (K : Sys (Ω n)) => (K.IsSub _ _ ∧ _ - K.size ≤ _) ∧ _ ≤ K.rank ∧ Sys.Covers _ _ _ K)).1 ?_
-    filter_upwards [h, hc, o, share.eventually_const_lt (u := 2⁻¹) (by norm_num)] with n ⟨N, A, e, B, J, e', b, j, le, p, q⟩ hc o s
-    have r := o.pos
-    rw [← e, ← e'] at s ⊢; simp only [← e, Sys.rank_sys, Sys.size_sys] at s r ⊢; rw [lt_div_iff₀ r] at s
-    have mono : exc B A ≤ exc (B ⊔ J) A := excess_mono₃ le_sup_left le_rfl
-    refine ⟨_, ⟨Sys.isSub_sys (Class.sup _ b j) le A, by rw [Sys.size_sys, ← excess_of_ge₂ le]; nlinarith⟩, by simpa, fun M m Λ l => ?_⟩
-    have raw : (sys (B ⊔ J) A * M).raw (𝓕.const n) Λ ≤ (sys B A * M).raw (𝓕.const n) Λ + Λ * (exc J A * M.rank) := by
-      obtain ⟨P, Q, S, ob, oa, oj, -, op, oq, rfl⟩ := M.exists_apart₄ B A J J
-      rw [sys_mul (Class.sup _ ob oj) oa op oq, sys_mul ob oa op oq, Sys.raw_sys_eq_unnormalisedHull, Sys.raw_sys_eq_unnormalisedHull, Sys.rank_sys, ← excess_inf_sup_of_on_compl₂ oj oa op oq,
-        Indep.sup_inf (by sites) (by sites)]
-      grw [unnormalisedHull_sup_le l, unnormalisedHull_le_mul (Class.inf _ j (Sys.over_sys.1 m).1) l]
-    have := div_le_div_of_nonneg_right raw m.pos.le
-    rw [add_div, ← Sys.excess_mul_hull_mul (Class.sup _ b j) m l, ← Sys.excess_mul_hull_mul b m l, ← mul_assoc, mul_div_cancel_right₀ _ m.pos.ne'] at this
-    have z : 0 ≤ θ n := nonneg_of_mul_nonneg_left ((exc_nonneg ..).trans q) r
-    refine le_of_mul_le_mul_left (a := exc (B ⊔ J) A) ?_ (by linarith)
-    nlinarith [Sys.hull_nonneg (X := sys B A * M) (k := 𝓕.const n) l, mul_nonneg z l]
-  have k : 𝓕.Over K := by filter_upwards [h, o, x] with n h o x using h.1.1.over o (x.pos.trans_le h.2.1)
-  have : 𝓕.Covers X K := fun ε p => by filter_upwards [h, hθ.eventually_le_const (half_pos p)] with n h l using h.2.2.mono (by linarith)
-  grw [t.hull_le_sub (σ := 1) r l (h.mono fun _ => And.left), one_mul, this.hull_le x k l]
-  refine share.squeeze' tendsto_const_nhds (h.mono fun _ h => ?_) (h.mono fun _ h => div_le_one_of_le₀ h.1.1.rank_le (Sys.rank_nonneg _))
-  exact div_le_div_of_nonneg_right h.2.1 (Sys.rank_nonneg _)
 
 end Maass.Invariance

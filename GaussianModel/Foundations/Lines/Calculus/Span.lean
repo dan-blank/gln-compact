@@ -44,8 +44,6 @@ theorem span_le_iff (hK : Lies S K := by legs) (hZ : Lies Sᶜ Z := by legs) : s
 theorem span_eq_bot (hK : Lies S K := by legs) : span S K X = ⊥ ↔ X ≤ K := by
   simpa using span_le_iff (X := X) hK lies_bot
 @[simp] theorem span_bot : span S K (⊥ : L) = ⊥ := le_bot_iff.1 (span_le bot_le)
-theorem span_sup_self : span S K (X ⊔ K) = span S K X := by simp [span]
-
 theorem span_eq_of (h : ∀ Z, Lies Sᶜ Z → (X ≤ Z ⊔ K ↔ W ≤ Z)) (hW : Lies Sᶜ W := by legs) : span S K X = W :=
   (span_le ((h W hW).2 le_rfl)).antisymm (le_sInf fun Z m => (h Z m.1).1 m.2)
 
@@ -53,12 +51,6 @@ theorem span_sup (hK : Lies S K := by legs) : span S K (X ⊔ Y) = span S K X �
   span_eq_of fun Z hZ => by simp only [sup_le_iff, span_le_iff hK hZ]
 theorem span_iSup {X : ι → L} (hK : Lies S K := by legs) : span S K (⨆ n, X n) = ⨆ n, span S K (X n) :=
   span_eq_of fun Z hZ => by simp only [iSup_le_iff, span_le_iff hK hZ]
-theorem span_prod (n : ¬V ≤ K) (hK : Lies S K := by legs) (hV : Lies S V := by legs) (hX : Lies Sᶜ X := by legs) :
-    span S K (X ⊓ V) = X :=
-  span_eq_of fun Z hZ => by rw [Exact.inf_le_sup_iff Sᶜ, or_iff_left n]
-theorem span_of_lies (n : K ≠ ⊤) (hK : Lies S K := by legs) (hX : Lies Sᶜ X := by legs) : span S K X = X := by
-  simpa using span_prod (V := ⊤) (by simpa) hK lies_top hX
-
 theorem span_inf (T : Set Λ) (d : Disjoint S T := by legs) (hK : Lies S K := by legs) (hX : Lies Tᶜ X := by legs)
     (hV : Lies T V := by legs) : span S K (X ⊓ V) = span S K X ⊓ V := by
   refine span_eq_of fun Z hZ => ⟨(span_spec (R := (S ∪ T)ᶜ) (by legs) hX.mono hK).2.2.1 V Z hV.mono hZ, fun l => ?_⟩
@@ -70,36 +62,11 @@ theorem span_proj (h : IsCompl C K') (hK : Lies S K := by legs) (hC : Lies Sᶜ 
   rw [proj_le_iff h, proj_le_iff h, span_le_iff, inf_comm, Exact.inf_mixed Sᶜ, sup_assoc, sup_comm _ K', Exact.sup_mixed Sᶜ hK' hC,
     h.symm.sup_eq_top, top_inf_eq, sup_assoc, inf_comm]
 
-theorem span_bot_proj (h : IsCompl C K) (hC : Lies S C := by legs) (hK : Lies S K := by legs) :
-    span S ⊥ (proj C K X) = span S K X := span_eq_of fun Z hZ => by
-  rw [proj_le_iff h, span_le_iff, sup_bot_eq, sup_comm, inf_comm, Exact.sup_mixed S, h.symm.sup_eq_top, top_inf_eq, sup_comm]
-
-theorem span_span (d : Disjoint S T := by legs) (hK : Lies S K := by legs) (hK' : Lies T K' := by legs) :
-    span S K (span T K' X) = span (S ∪ T) (K ⊔ K') X :=
-  (span_eq_of (fun Z hZ => by rw [span_le_iff, span_le_iff, sup_assoc]) (lies_span hK lies_span_compl.mono)).symm
-theorem span_comm (d : Disjoint S T := by legs) (hK : Lies S K := by legs) (hK' : Lies T K' := by legs) :
-    span S K (span T K' X) = span T K' (span S K X) := by rw [span_span, span_span, Set.union_comm, sup_comm]
-
-theorem excess_le_span (R S U : Set Λ) (K Z : L) (l : X ≤ V) (d : Disjoint R S := by legs) (e : R ∪ S = U := by legs)
-    (hX : Lies U X := by legs) (hV : Lies S V := by legs) (hK : Lies S K := by legs) (hZ : Lies R Z := by legs) :
-    excess U X (Z ⊔ K) ≤ excess R (span S K X) Z * excess S V K := by
-  rw [← excess_mul R S d e, ← excess_sup_self U (X := _ ⊓ _)]
-  refine excess_mono U ((le_inf l (le_span_sup S K X)).trans ?_) le_rfl
-  rw [sup_comm, Exact.inf_mixed S, inf_comm V (span ..)]; order
-
-theorem corank_span_le (R S U : Set Λ) (K X Z V : L) (d : Disjoint R S := by legs) (e : R ∪ S = U := by legs)
-    (hX : Lies U X := by legs) (hV : Lies S V := by legs) (hK : Lies S K := by legs) (hZ : Lies R Z := by legs) :
-    excess R Z (span S K X) * excess S V K ≤ excess U (Z ⊓ V) (X ⊔ K) := by
-  rw [← excess_mul R S d e]; exact excess_mono U le_rfl (sup_le (le_span_sup S K X) le_sup_right)
-
 theorem span_approx (R : Set Λ) (l : W ≤ span S K X) {η : ℝ≥0} (p : 0 < η) (d : Disjoint R S := by legs)
     (hX : Lies (R ∪ S) X := by legs) (hK : Lies S K := by legs) (hW : FinRank R W := by legs) :
     ∃ C : ℝ≥0, ∀ {T} {V Z : L}, Disjoint (R ∪ S) T → Lies T V → Lies (R ∪ T) Z →
       excess (R ∪ T) (W ⊓ V) Z ≤ η * rank T V + C * excess (R ∪ S ∪ T) (X ⊓ V) (Z ⊔ K) :=
   (span_spec d hX hK).2.2.2 W l hW.1 hW.2 η p
-
-theorem isGround_lies (T : Set Λ) : IsGround (Lies T : L → Prop) :=
-  ⟨lies_sSup, lies_sInf, fun hK _ hX => lies_span hK hX.mono⟩
 
 namespace Exact
 variable (S)

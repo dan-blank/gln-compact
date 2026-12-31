@@ -151,12 +151,6 @@ protected theorem Even.times (n : 𝓢.Even N.familySample) : 𝓢.Even (N.times
 variable (y : ∀ i, Lies (S i) (Y i))
 include y
 
-theorem share_times (l : Y ≤ N.lat) (m) : 𝓢.share 𝒰 (N.times E) (Y ⊓ fun i => lat (E i)) m = 𝓢.share 𝒰 N Y m :=
-  Fam.times_eq_mul (N := N) ▸ (even_spectator r).share_mul o (Fam.on_constantFactorSystem v) y l m
-
-theorem gaussShare_times (l : Y ≤ N.lat) (k) : 𝓢.gaussShare 𝒰 (N.times E) (Y ⊓ fun i => lat (E i)) k = 𝓢.gaussShare 𝒰 N Y k :=
-  Fam.times_eq_mul (N := N) ▸ (even_spectator r).gaussShare_mul o (Fam.on_constantFactorSystem v) y l k
-
 protected theorem Has.times (h : 𝓢.Has 𝒰 N Y m k) : 𝓢.Has 𝒰 (N.times E) (Y ⊓ fun i => lat (E i)) m k :=
   Fam.times_eq_mul (N := N) ▸ h.mul_lat (even_spectator r) o (Fam.on_constantFactorSystem v) y
 

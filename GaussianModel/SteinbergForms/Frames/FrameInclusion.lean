@@ -37,9 +37,6 @@ theorem of_forall (h : ∀ δ > ε, v.Has δ w α X) : v.Has ε w α X :=
 theorem trans (h : v.Has ε w α X) (i : Into v.const δ X Y) (y : Y.Over v.const v.field) : v.Has (ε + δ) w α Y :=
   ⟨y, h.ne_zero, fun η l => let ⟨T, m, e, f, j⟩ := h.into (η - δ) (by linarith); ⟨T, m, e, f, by simpa using j.trans i⟩⟩
 
-theorem trans_forall (h : v.Has ε w α X) (i : ∀ η > δ, Into v.const η X Y) (y : Y.Over v.const v.field) : v.Has (ε + δ) w α Y :=
-  of_forall fun η l => by simpa using h.trans (i (η - ε) (by linarith)) y
-
 theorem move (h : v.Has ε w α (sys N A)) (a : v.field A') (p : 0 < exc N A') (d : dist (N ⊓ A) (N ⊓ A') ≤ δ * exc N A) :
     v.Has (ε + 2 * δ) w α (sys N A') := h.trans (into_of_dist v.rich p d) (Sys.over_sys.2 ⟨(Sys.over_sys.1 h.over).1, a, p⟩)
 

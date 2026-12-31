@@ -293,18 +293,4 @@ theorem extend_special (z : b ≠ 0) : extend b ∈ special n := by
   have d := Matrix.det_transvection_of_ne k l ne t
   rw [add_rightField, add_rightField, retracted_apply b W (rightBy_mem d hx), retract_rightBy hx d]
 
-theorem extend_graph (W : Forms n) (hx : x ∈ dom n) (d : detAt x = b) (y : yAt x = 0) :
-    dyWedgeOperator false (dyWedgeOperator true (extend b W - W)) x = 0 := by
-  have e : extend b W x = strip W x := by
-    rw [extend_apply b W hx, retract_self hx d y, jac_apply, ← d, div_self hx.2]; simp
-  have s := congrArg (fun B : FormOperator n => B W x) dy_mul_dy_mul_strip
-  simp only [Module.End.mul_apply, dy_eq_wedgeOp, wedgeOp_apply] at s
-  have t (V : Forms n) : dyWedgeOperator false (dyWedgeOperator true V) x = (detAt x * conj (detAt x)) • dy false (dy true V) x := by
-    rw [dyWedgeOperator_eq, dyWedgeOperator_eq, dy_eq_wedgeOp false]
-    simp only [Module.End.mul_apply, Newton.mul_apply, wedgeOp_apply, map_smul, smul_comm _ (detCoef.bar true x),
-      ← smul_sum]
-    simp [smul_smul, mul_comm]
-  rw [map_sub, map_sub, Forms.sub_apply, t, t]
-  simp only [dy_eq_wedgeOp, wedgeOp_apply, e, s, sub_self]
-
 end FormsAsCovers.Infinity.Capelli

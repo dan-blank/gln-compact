@@ -213,9 +213,6 @@ variable {Y Y' : Set P} {ρ ρ' : P → ℝ≥0}
 
 theorem Sec_mono (s : Y' ⊆ Y) (l : ∀ z ∈ Y', ρ z ≤ ρ' z) : Sec 𝕜 Y ρ ≤ Sec 𝕜 Y' ρ' := fun _ h => ⟨h.1, fun z m => (h.2 z (s m)).trans (l z m)⟩
 theorem Sec_congr (e : EqOn ρ ρ' Y) : Sec 𝕜 Y ρ = Sec 𝕜 Y ρ' := (Sec_mono .rfl fun _ m => (e m).le).antisymm (Sec_mono .rfl fun _ m => (e m).ge)
-theorem Sec_union : Sec 𝕜 (Y ∪ Y') ρ = Sec 𝕜 Y ρ ⊓ Sec 𝕜 Y' ρ := by ext; simp only [Submodule.mem_inf, mem_Sec]; grind
-theorem Sec_inf : Sec 𝕜 Y (ρ ⊓ ρ') = Sec 𝕜 Y ρ ⊓ Sec 𝕜 Y ρ' := by ext; simp only [Submodule.mem_inf, mem_Sec, Pi.inf_apply, le_inf_iff]; grind
-
 theorem mul_mem_Sec (a : f ∈ Sec 𝕜 Y ρ) (b : g ∈ Sec 𝕜 Y ρ') : f * g ∈ Sec 𝕜 Y (ρ * ρ') :=
   ⟨a.1.mul b.1, fun z m => (nnnorm_mul (f z) (g z)).trans_le (mul_le_mul' (a.2 z m) (b.2 z m))⟩
 

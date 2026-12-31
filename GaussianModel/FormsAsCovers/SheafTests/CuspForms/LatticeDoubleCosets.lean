@@ -84,9 +84,6 @@ theorem lattice_rat {γ} (e : rep n g * ratGL γ = adelic x) : lattice N g = spa
 
 theorem lattice_frame (e : rep n g = adelic x) : lattice N g = span N x := lattice_rat (γ := 1) (by simpa)
 
-theorem lattice_toGL (m : x ∈ frames n) : lattice N ((resEquiv n).symm ⟨Frame.toGL x, m⟩) = span N x :=
-  lattice_frame (rep_eq_adelic.2 (restrictScalarsGL_symm ..))
-
 theorem lattice_global (γ) : lattice N (g * global γ) = lattice N g := by
   obtain ⟨x, δ, e⟩ := exists_global (g * global γ)
   exact (lattice_rat (by rwa [map_mul, rep_global] at e)).trans (lattice_rat (by rwa [mul_assoc, ← map_mul global, map_mul, rep_global] at e)).symm

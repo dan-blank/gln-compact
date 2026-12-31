@@ -38,9 +38,6 @@ theorem SameOn.integral (h : SameOn H μ μ') {F : G k n → ℂ} (hF : Measurab
 theorem SameOn.integrable (h : SameOn H μ μ') {F : G k n → ℂ} (hF : Measurable F) (inv : LeftInv H F) :
     Integrable F μ ↔ Integrable F μ' := (h.identDistrib hF inv).integrable_iff
 
-theorem SameOn.eLpNorm (h : SameOn H μ μ') {F : G k n → ℂ} (hF : Measurable F) (inv : LeftInv H F) (p : ℝ≥0∞) :
-    eLpNorm F p μ = eLpNorm F p μ' := (h.identDistrib hF inv).eLpNorm_eq p
-
 namespace Haar
 
 theorem lintegral_mconv_symm [SFinite ν] [SFinite μ] {F : G k n → ℝ≥0∞} (hF : Measurable F) :

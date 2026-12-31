@@ -60,8 +60,6 @@ theorem mem_frac : f ∈ frac E ↔ ∀ᶠ n : ℕ in atTop, (ℓ : 𝕜.int) ^ 
 
 theorem le_frac : E ≤ frac E := fun _ m => .of_forall fun _ => E.smul_mem m _
 
-theorem frac_mono {E'} (l : E ≤ E') : frac E ≤ frac E' := fun _ m => (mem_frac.1 m).mono fun _ m => l m
-
 theorem smul_mem_frac (k : c ∈ 𝕜) (m : f ∈ frac E) : c • f ∈ frac E := by
   rw [← smul_one_mul]
   refine mul_mem ((eventually_mul_le ‖c‖₊ one_pos).mono fun n l => ?_) m

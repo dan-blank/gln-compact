@@ -32,9 +32,6 @@ theorem cellAt_mul {a b : Deg H'} (le : a.1 ≤ b.1) : cellAt f T b * cellAt f T
   have e := cell_low (f := f) T (a := a) (b := b) (x := X'.self.all.of (b - a) 1) (of_mem ..)
   rwa [low_one (g := b - a) (sub_nonneg.2 le), one_mul] at e
 
-theorem IsLong.weaken (l : IsLong n k h T δ) (le : δ' ∈ Set.Icc δ (T : ℕ)) : IsLong n k h T δ' :=
-  ⟨l.1, l.2, ⟨l.mem.1.trans le.1, le.2⟩, l.product.imp fun _ => .imp_right fun b i => (b i).imp_right fun b => by grw [b, le.1], l.period⟩
-
 theorem abs_share_le (l : f.lines.Within T h) (l' : f.lines.Within T h') {x : ℝ} (near : ∀ i, |f.lines.breadth i h' - f.lines.breadth i h| ≤ x) :
     |f.lines.share T h' - f.lines.share T h| ≤ Fintype.card ι * (x / (T : ℕ)) := by
   have one {a} (w : f.lines.Within (H' := H') T a) (i) : |f.lines.breadth i a / (T : ℕ)| ≤ 1 := by
@@ -58,18 +55,6 @@ def strip (j : ℕ) : Φ := F.act (ρ.row j) (ρ.row j) (cellAt f T (j • h') -
 
 variable (h' T) in
 def strips : Φ := ρ.strip h' T (d' + 1) + ρ.strip h' T (numbers d').b
-
-theorem strip_mem : ρ.strip h' T j ∈ F.ring := F.mem (sub_mem (cellOf_mem f T ..) (cellOf_mem f T ..))
-
-theorem strips_mem : ρ.strips h' T ∈ F.ring := add_mem ρ.strip_mem ρ.strip_mem
-
-theorem commute_strips {x : Φ} {J} (comm : ∀ v w t, QuaternionForms.move J t ∈ sectionsOfDegree X H (deg w - deg v) → Commute x (F.act v w (QuaternionForms.move J t))) :
-    Commute x (QuaternionForms.move (evenMap J) (ρ.strips h' T)) := by
-  have one (j : ℕ) : Commute x (QuaternionForms.move (evenMap J) (ρ.strip h' T j)) := by
-    have m : cellAt f T (j • h') - cellAt f T (j • h) ∈ sectionsOfDegree X H (deg (ρ.row j) - deg (ρ.row j)) := sub_mem (cellOf_mem f T ..) (cellOf_mem f T ..)
-    obtain ⟨γ, e⟩ := QuaternionForms.exists_move_eq J (cellAt f T (j • h') - cellAt f T (j • h))
-    rw [strip, move_act F m]; exact comm _ _ _ (e ▸ Diagonal.smul_mem_sections₃ γ m)
-  rw [strips, ← QuaternionForms.moveHom_apply, map_add]; exact (one _).add_right (one _)
 
 theorem rank_cell (w : IsWord F φ W) (l : IsLong n k h T δ) (le : j ≤ n) : rank (onPairs W W (φ (F.act (ρ.row j) (ρ.row j) (cellAt f T (j • h))))) =
     f.lines.share T (j • h) * rank (onPairs W W (φ (F.act (ρ.row j) (ρ.row j) 1))) := by

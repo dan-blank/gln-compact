@@ -134,9 +134,6 @@ theorem generic_one : generic j φ 1 = 1 := by rw [generic_apply, change_one (ch
 theorem map_generic (ψ : R' →ₐ[K] S) (a : ClassSpace X R) : map ψ (generic j φ a) = generic j ((ψ.restrictScalars k).comp φ) a := by
   rw [generic_apply, map_pull, map_change (changes φ)]; rfl
 
-theorem pull_generic (g : Map Y' Y) [g.Linear] [g.FiniteTor] (a : ClassSpace X R) : pull g (generic j φ a) = generic (j.comp g) φ a := by
-  rw [generic_apply, pull_pull, toExtend_comp]; rfl
-
 theorem generic_pull (f : Map X W) [f.Linear] [f.FiniteTor] [(f.baseChange K).FiniteTor] (a : ClassSpace W R) : generic j φ (pull f a) = generic (f.comp j) φ a := by
   rw [generic_apply, change_pull (changes φ) (changes φ) f (f.baseChange K) (Map.extendMap_toExtend _).symm, pull_pull, baseChange_toExtend]; rfl
 
@@ -155,20 +152,11 @@ namespace RamanujanBound.Variety.Map.GenericFibre
 variable [Finite σ] (h : j.GenericFibre x t)
 include h
 
-theorem generic_ord {V : X.Mod} (c : X.Coherent V) : ClassSpace.generic j φ (.ord R V) = .ord R' (j.pull V) := by
-  have := h.finiteTor
-  rw [ClassSpace.generic_apply, ClassSpace.change_ord (changes φ) c, ClassSpace.pull_ord_of_acyclic _ (c.pull _) (h.acyclic V), ClassSpace.ord_congr ((X.extendMap K).pullComp V _ j.extendMap_toExtend)]
-
 theorem generic_push (h' : j'.GenericFibre x' t) {f : Map X' X} {f' : Map Y' Y} [f.Linear] [f'.Linear] (w : f.comp j' = j.comp f')
     (d : x'.deg = f.deg x.deg) (r : ∀ a, x'.val a = f.ring (x.val a)) (a : ClassSpace X' R) : ClassSpace.generic j φ (ClassSpace.push f a) = ClassSpace.push f' (ClassSpace.generic j' φ a) := by
   have := h.finiteTor
   rw [ClassSpace.generic_apply, ClassSpace.change_push (changes φ) (changes φ) f (f.baseChange K) (extendMap_toExtend _).symm,
     ClassSpace.pull_push (h.cartesian h' w d r) (h.independent f)]; rfl
-
-theorem generic_push_of_disjoint (f : Map X' X) [f.Linear] (n : ∀ y z, j.pt y ≠ f.pt z) (a : ClassSpace X' R) : ClassSpace.generic j φ (ClassSpace.push f a) = 0 := by
-  have := h.finiteTor
-  rw [ClassSpace.generic_apply, ClassSpace.change_push (changes φ) (changes φ) f (f.baseChange K) (extendMap_toExtend _).symm, ClassSpace.pull_push_of_disjoint]
-  exact fun y z e => n y ((X'.extendMap K).pt z) (by simpa only [← pt_comp, extendMap_toExtend] using congrArg (X.extendMap K).pt e)
 
 theorem exists_chi (a : ClassSpace X R) : ∃ c : Fin (Nat.card σ + 1) → ℝ, ClassSpace.chi (ClassSpace.generic j φ a) = ∑ i, c i ∧
     ∀ u : ℤ, ClassSpace.chi (ClassSpace.twist (u • x.deg) a) = ∑ i, c i * (Ring.choose (u + (i + Nat.card σ : ℤ)) (Nat.card σ) : ℤ) := by

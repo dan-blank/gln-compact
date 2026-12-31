@@ -69,11 +69,6 @@ theorem excess_le (k : BddFlags m') (j : BddReal c) :
   rw [integral_add (k.mean.add j).integrable e.integrable, integral_add k.mean.integrable i] at l
   simpa using l
 
-theorem dist_le (k : BddFlags m') : dist (M.avg m) (M.avg m') ≤ ∫ ω, dist (m ω) (m' ω) ∂M.μ := by
-  simp only [RampLaws.dist_eq_excess]
-  rw [integral_add (bddReal_excess h k (.const 0)).integrable (bddReal_excess k h (.const 0)).integrable]
-  simpa using add_le_add (M.excess_le h k (.const 0)) (M.excess_le k h (.const 0))
-
 theorem map_eq {f : Flag.Map (L.Sub Unit) (L.Sub Unit)} (e : f.IsSpec) (onto : Function.Surjective f) (b : ∀ X, Bdl (f X) ↔ Bdl X)
     (k : ∀ X, Bdl X → ht (f X) = ht X) (r : ∀ v a (y z : L.SubspaceFlag), response v a (y.map f) (z.map f) = response v a y z) :
     M.avg (fun ω => (m ω).map f) = (M.avg m).map f := by
@@ -135,19 +130,8 @@ end
 
 theorem avg_const (n : R.In (Neutral ·)) : M.avg (fun _ => R) = M.μ.real univ • R := by simpa using M.d2_add_sq (.const 0) n
 
-theorem resp_const_le (n : R.In (Neutral ·)) (f : z.height ≠ ∞) : M.resp (fun _ => R) z ≤ M.μ.real univ * pair R z + z.height.toReal / M.scale := by
-  simpa [M.avg_const n, gain, pair_smul_left _ _ measureReal_nonneg] using (M.isAverage (.const R)).le f
-
 variable (h : BddFlags m)
 include h
-
-theorem lawSupportedIn_avg {a b : ℝ} (l : ∀ᵐ ω ∂M.μ, (m ω).LawSupportedIn (Icc a b)) : (M.avg m).LawSupportedIn (Icc (M.μ.real univ * a) (M.μ.real univ * b)) := by
-  have e (y : L.SubspaceFlag) (a b) : y.LawSupportedIn (Icc a b) ↔ excess 0 y (-a) ≤ 0 ∧ excess y 0 b ≤ 0 := by
-    simp only [RampLaws.lawSupportedIn_Icc_iff₄, excess_nonpos_iff, Flag.le_def, shift_apply, const_apply, Flag.zero_apply, sub_nonpos]
-    exact and_congr_left' ((Equiv.subRight a).forall_congr (by simp))
-  have x := (M.excess_le (.const 0) h (.const (-a))).trans (integral_nonpos_of_ae (l.mono fun _ l => ((e ..).1 l).1))
-  have y := (M.excess_le h (.const 0) (.const b)).trans (integral_nonpos_of_ae (l.mono fun _ l => ((e ..).1 l).2))
-  exact (e ..).2 ⟨by simpa using x, by simpa using y⟩
 
 theorem cost_youngFunctional_avg_le {φ κ} (k : BddFlags m') (y : IsYoung φ) (b : BddReal κ) (p : ∀ ω, 0 ≤ κ ω)
     (l : ∫ ω, κ ω ∂M.μ ≤ 1) : cost φ (M.avg fun ω => κ ω • m ω) (M.avg fun ω => κ ω • m' ω) ≤
@@ -220,24 +204,5 @@ theorem flat (c : IsFlatCone C) (k : ∀ ω, m ω ∈ C) (i : y ∈ C) (e : ∀ 
         fun _ => le_of_abs_le (abs_pair_sub_le ..)
   have := le_of_tendsto_of_tendsto' ((Converges.const _).pair l) ((Converges.const y).pair l) fun n => u (flat_finite M h c k (g n)).1
   exact eq_of_le_pair (by simp only [← pair_self]; linarith [e y i, le_pair M h (c.neutral i), Flag.pair_comm y (M.avg m)])
-
-theorem bessel {A : Type} [Fintype A] [DecidableEq A] {j : Ω → A} {ϱ} {x : A → L.SubspaceFlag} (n : ∀ ω, (m ω).In (Neutral ·)) (o : IsOrthogonalStaircase ϱ x)
-    (u : ∀ a, MeasurableSet {ω | j ω = a}) (f : z.height ≠ ∞) :
-    M.gain m z ≤ (√(∑ a, M.μ.real {ω | j ω = a} ^ 2) + ∫ ω, d2 (m ω + ϱ) (x (j ω) + ϱ) ∂M.μ) * ‖z‖ := by
-  let : MeasurableSpace A := ⊤
-  have J : Measurable j := measurable_to_countable' u
-  obtain ⟨C, c, r, Y⟩ := o.flat
-  obtain ⟨y, X, e⟩ := c.exists_sum Y (a := fun a => M.μ.real {ω | j ω = a}) (by simp) .univ
-  have b := (BddFlags.of_finite x).comp J
-  refine (M.gain_le_of_add (y := y) h b n (c.neutral r) (M.flat (b.add (.const ϱ)) c (fun _ => c.add (Y _) r) (c.add X (c.smul (by simp) r)) fun v l => ?_) f).trans
-    (mul_le_mul_of_nonneg_right (add_le_add (Real.le_sqrt_of_sq_le ?_) le_rfl) (by simp))
-  · simp only [c.pair_add l (Y _) r]
-    rw [c.pair_add l X (c.smul (by simp) r), pair_smul_left _ _ (by simp), integral_add (b.pair (.const v)).integrable (integrable_const _), e v l,
-      ← integral_map (f := fun a => pair (x a) v) J.aemeasurable .of_discrete, integral_fintype .of_finite]
-    simp [map_measureReal_apply J, preimage]
-  · rw [← pair_self, e y X]
-    refine Finset.sum_le_sum fun i _ => ?_
-    rw [Flag.pair_comm, e _ (Y i), Fintype.sum_eq_single i fun _ n => by simp [o.pair_eq n], pair_self, ← mul_assoc, ← sq]
-    exact mul_le_of_le_one_right (sq_nonneg _) (pow_le_one₀ (by simp) (o.norm_le i))
 
 end FiniteCoverTheory.MarkedPlaceFamily

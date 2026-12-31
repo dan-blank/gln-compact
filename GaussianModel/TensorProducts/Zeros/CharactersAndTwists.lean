@@ -21,9 +21,6 @@ def characters : Submonoid (Primes → ℂ) where
   one_mem' := ⟨1, by simp, .of_forall fun _ => by simp⟩
   mul_mem' := fun ⟨ω, a, b⟩ ⟨ω', a', b'⟩ => ⟨ω * ω', by simp [a, a'], (b.and b').mono fun _ h u e => by simp [h.1 u e, h.2 u e]⟩
 
-theorem inv_mem_characters : χ ∈ characters → χ⁻¹ ∈ characters
-  | ⟨ω, a, b⟩ => ⟨ω⁻¹, fun x => inv_eq_one.2 (a x), b.mono fun _ h u e => congrArg (·⁻¹) (h u e)⟩
-
 theorem det_mem : (fun p => ∏ j, f.α p j) ∈ characters := by
   have c := isForm_of_eigenform f
   obtain ⟨ω, e⟩ := exists_character f.S f.α
@@ -109,27 +106,6 @@ theorem trace_mem : (fun p => ∑ j, f.α p j) ∈ algebra := by
 def conjugate : Eigenform n ℚ :=
   have c := (isForm_of_eigenform f).conjugate
   ⟨_, f.S, _, isCuspForm_iff.2 ⟨by simpa [funext_iff] using f.cusp.ne_zero, c.1⟩, c.satake⟩
-
-theorem symmetric_mem (le : n ≤ 3) {F : MvPolynomial (Fin n) ℂ} (s : F.IsSymmetric) : (fun p => F.eval (f.α p)) ∈ algebra := by
-  obtain ⟨G, e⟩ := (MvPolynomial.esymmAlgHom_fin_bijective ℂ n).2 ⟨F, s⟩
-  obtain rfl := (MvPolynomial.esymmAlgHom_apply G).symm.trans (congrArg Subtype.val e)
-  clear e s
-  induction G using MvPolynomial.induction_on with
-  | C z => simp; exact algebra.algebraMap_mem z
-  | add _ _ a b => simp only [map_add]; exact add_mem a b
-  | mul_X G i h =>
-    simp only [map_mul, MvPolynomial.aeval_X]
-    refine algebra.mul_mem h ?_
-    obtain e | e | ⟨rfl, e⟩ : i.1 = 0 ∨ i.1 + 1 = n ∨ n = 3 ∧ i.1 + 1 = 2 := by omega
-    · simpa [e] using trace_mem f
-    · have := Finset.powersetCard_self (.univ : Finset (Fin n))
-      rw [Finset.card_fin] at this
-      simpa [e, MvPolynomial.esymm, this] using char_mem (det_mem f)
-    obtain ⟨F, h⟩ := exists_twist (conjugate f) (det_mem f)
-    refine Algebra.subset_adjoin (.inr ⟨3, by simp, F, f.S.eventually_cofinite_notMem.mono fun p o => ?_⟩)
-    have u (j) : f.α p j * conj (f.α p j) = 1 := by simp [Complex.mul_conj', norm_satake f o]
-    simp +decide [h, conjugate, e, MvPolynomial.esymm, show Finset.powersetCard 2 (.univ : Finset (Fin 3)) = {{0, 1}, {0, 2}, {1, 2}} by decide, Fin.sum_univ_three, Fin.prod_univ_three]
-    linear_combination f.α p 1 * f.α p 2 * u 0 + f.α p 0 * f.α p 2 * u 1 + f.α p 0 * f.α p 1 * u 2
 
 theorem exists_bound (h : a ∈ algebra) : ∃ A, ∀ p, ‖a p‖ ≤ A := by
   have ev {a : Primes → ℂ} (A) (h : ∀ᶠ p in cofinite, ‖a p‖ ≤ A) : ∃ A, ∀ p, ‖a p‖ ≤ A :=

@@ -61,9 +61,6 @@ theorem sup_add_inf_right (h : X ≤ Z) : G Z (X ⊔ Y) + G Z (X ⊓ Y) = G Z X 
 theorem swap (h : Z ≤ X) (k : Z ≤ Y) : G X Y + G Y Z = G Y X + G X Z := by
   rw [← G.sup_self X Y, ← G.self_sup Y X, G.add_of_le le_sup_right k, G.add_of_le le_sup_left h]
 
-theorem swap_right (h : X ≤ Z) (k : Y ≤ Z) : G Z X + G X Y = G Z Y + G Y X := by
-  rw [← G.self_inf X Y, ← G.inf_self Y X, G.add_of_le h inf_le_left, G.add_of_le k inf_le_right]
-
 theorem sum_chain {X : ℕ → Submodule Λ M} (h : Antitone X) (n : ℕ) : ∑ i ∈ .range n, G (X i) (X (i + 1)) = G (X 0) (X n) := by
   induction n with
   | zero => simp
@@ -149,18 +146,6 @@ theorem top_map_le (Y : Submodule Λ M) : G ⊤ (Y.map f) ≤ G ⊤ f.range + G 
     have l : (s.sup fun j => (X j).map (LinearMap.single Λ M j)) ⊔ .pi .univ Y ≤ (Y i).comap (.proj i) :=
       sup_le (Finset.sup_le fun j m => map_le_iff_le_comap.2 fun x _ => by simp [(ne_of_mem_of_not_mem m n).symm]) fun x m => m i trivial
     exact le_antisymm (fun x m => by simpa using l m) fun x m => mem_sup_right (le_comap_single_pi Y m)
-
-theorem add_le_top_comp {N' : Type} [AddCommGroup N'] [Module Λ N'] (a : M →ₗ[Λ] M) (b : N' →ₗ[Λ] M) (h : X.map a ≤ X)
-    (fin : G (⊤ : Submodule Λ M) ⊥ ≠ ∞) : G X (X.map a) + G ⊤ (X ⊔ b.range) ≤ G ⊤ (a ∘ₗ b).range := by
-  refine le_trans ?_ (G.anti_right (show _ ≤ (X ⊔ b.range).map a by rw [LinearMap.range_comp]; exact map_mono le_sup_right))
-  rw [← ENNReal.add_le_add_iff_right (ne_top_of_le_ne_top fin (G.mono le_top bot_le) : G (X ⊔ b.range) X ≠ ∞), add_assoc,
-    G.add_of_le le_top le_sup_left, add_comm, G.add_of_le le_top h]
-  exact (G.triangle _ _ _).trans (add_le_add le_rfl (G.map_le ..))
-
-theorem self_map_eq {a : M →ₗ[Λ] M} (i : Injective a) (l : Y ≤ X) (h : X.map a ≤ X) (k : Y.map a ≤ Y) (fin : G X Y ≠ ∞) :
-    G X (X.map a) = G Y (Y.map a) := by
-  have := G.add_of_le h (map_mono l)
-  rwa [G.map_eq i, ← G.add_of_le l k, add_comm, ENNReal.add_right_inj fin] at this
 
 theorem iSup_left {X : ι → Submodule Λ M} (d : Directed (· ≤ ·) X) (Y) : G (⨆ i, X i) Y = ⨆ i, G (X i) Y := by
   cases isEmpty_or_nonempty ι

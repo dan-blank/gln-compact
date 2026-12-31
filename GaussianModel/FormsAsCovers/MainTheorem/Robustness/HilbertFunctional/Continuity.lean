@@ -22,11 +22,6 @@ variable (X l p t a B) in
 def HasLinear : Prop := ∀ θ ∈ Set.Ioc (0 : ℝ) 1, ∀ᶠ i in l, ∀ ⦃Y : X.Over⦄ ⦃R : Type⦄ [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R] ⦃E : (Y.all.axes (H i)).Mod R⦄, IsAlong E →
   |t i E.obj.chi| ≤ a * Transport.size (p i) E + B * thinOf (p i) (θ / 2) E
 
-theorem HasLinear.hasDeep (h : HasLinear X l p t a B) (pos : 0 < B) (Z) : HasDeep X l p Z t a := fun _ _ _ lim _ _ _ _ _ deep mem _ z =>
-  let ⟨θ, thin, m⟩ := ((deep.thin (div_pos z pos)).and (Ioc_mem_nhdsGT one_half_pos)).exists
-  ((lim.eventually (h (θ * 2) ⟨mul_pos m.1 two_pos, (le_div_iff₀ two_pos).1 m.2⟩)).and (mem.and thin)).mono fun _ k =>
-    (k.1 k.2.1.along).trans (add_le_add le_rfl ((le_div_iff₀' pos).1 (by rw [mul_div_cancel_right₀ _ two_ne_zero]; exact k.2.2)))
-
 theorem HasLinear.deep (h : HasLinear X l p t a B) (pos : 0 < B) (nef : ∀ i, IsConvex (p i).1) (Z) : Transport.Deep X l t Z p a := .of_linear fun _ z =>
   ⟨B * (1 + cost d 1), fun θ m => (h θ m).mono fun i k _ E f =>
   (k (Belongs.along (Z := ∅) (belongs_iff.2 ⟨f.thick, fun _ => False.elim⟩))).trans (add_le_add (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right z.le) (Transport.size_nonneg ..))

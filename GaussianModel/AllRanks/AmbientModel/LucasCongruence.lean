@@ -139,16 +139,6 @@ theorem Fermat.of_den (z : 0 ≤ V) (d : V ≤ r • W.splitting.div p) {y : ℚ
   have := fact_infty z d
   .rat p.2 (by simpa using Powers.of_den z d (y := (y.den : ℚ)⁻¹) (by simpa))
 
-theorem Frame.motion_prime [Q.Linear] (F : Frame W Q) (o : PosDiv V) (z : 0 ≤ θ) (d : V ≤ (θ * Q.scale * Real.log p) • W.splitting.div p)
-    (h : ∀ t ∈ S, Powers (W.Integral V) (s' t) ∧ ∃ a, Powers (W.Integral V) a ∧ s t = s' t + (p : ℕ) * a) :
-    distAt V (F.model w S s ψ) (F.model w S s' ψ) ≤ 2 * θ * #S := by
-  have := fact_infty o.nonneg d
-  have int t (m : t ∈ S) : Powers (W.Integral V) (s t) := let ⟨o, a, b, e⟩ := h t m; e ▸ o.add ((Powers.nat p).mul b)
-  rw [distAt_eq o, F.red_model int, F.red_model fun t m => (h t m).1]
-  refine (F.mod V).motion int (fun t m => (h t m).1) z fun t m => ?_
-  obtain ⟨-, a, b, e⟩ := h t m
-  simpa only [e, add_sub_cancel_left] using F.kills_prime p o z d b
-
 theorem Frame.lucas [Q.Linear] [Q'.Linear] {F : Frame W Q} {F' : Frame W Q'} {n : ℕ} (c : F.Coarser F'.toActs (p ^ n)) (o : PosDiv V) (z : 0 ≤ θ)
     (d : V ≤ (θ * Q.scale * Real.log p) • W.splitting.div p)
     (h : ∀ t ∈ S, Powers (W.Integral V) (s' t) ∧ ∃ a, Powers (W.Integral V) a ∧ s' t ^ (p : ℕ) ^ n = s t + (p : ℕ) * a) :

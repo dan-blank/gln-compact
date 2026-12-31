@@ -87,11 +87,6 @@ theorem commute (k : Y.IsIso Y' n) (ab : a ⫫ b) : (m a b).Commute (n a b) := b
 
 end IsIso
 
-theorem comp_of_isIso {X : ι → Cover R G} {m : ι → Link R G} (h : ∀ i, (X i).IsIso Y (m i)) (i j k) :
-    Comp (m i * (m j)⁻¹) (m j * (m k)⁻¹) (m i * (m k)⁻¹) := by
-  convert ((h i).mul (h j).inv).comp ((h j).mul (h k).inv) using 1
-  rw [(h i).mul_assoc (h j).inv ((h j).mul (h k).inv), ← (h j).inv.mul_assoc (h j) (h k).inv, (h j).inv_comp.eq, (h k).inv.left.eq]
-
 theorem exists_joint [Finite ι] (Y : Cover R G) {a : ι → Frame} (s : Pairwise (a · ⫫ a ·)) :
     ∃ P : Label R (ι → G), ∀ i j, i ≠ j → Y (a i) (a j) = P.map fun x => x i * (x j)⁻¹ := Link.exists_joint (fun _ _ _ => Y.comp) s
 
@@ -135,21 +130,6 @@ theorem prod_push_snd : (Y.prod Z).push (.snd G H) ≋ Z := by
   convert (Z.isIso_reframe ⟨Frame.snd, by simp⟩).iso using 1
   refine Cover.ext fun a b h => ?_
   simpa [h] using! Commute.pair_snd (u := Y a.fst b.fst) (v := Z a.snd b.snd) (m := measurable_snd) (Apart.labels (by apart))
-
-theorem iso_prod_push (X : Cover R (G × H)) : X ≋ (X.push (.fst G H)).prod (X.push (.snd G H)) := by
-  refine ⟨.of fun a b => ((X a b.fst).map Prod.fst).pair ((X a b.snd).map Prod.snd), fun a b c ab ac bc => ?_, fun a b c ab ac bc => ?_⟩
-  · obtain ⟨P, e⟩ := X.exists_joint (a := ![a, b, c.fst, c.snd]) (by frames_apart)
-    have := And.intro (e 0 1) (And.intro (e 0 2) (And.intro (e 0 3) (And.intro (e 1 2) (e 1 3))))
-    simp at this; simp [ac, bc, this, isMul_iff, Prod.mul_def]
-  · obtain ⟨P, e⟩ := X.exists_joint (a := ![a, b.fst, b.snd, c.fst, c.snd]) (by frames_apart)
-    have := And.intro (e 0 1) (And.intro (e 0 2) (And.intro (e 0 3) (And.intro (e 0 4) (And.intro (e 1 3) (e 2 4)))))
-    simp at this; simp [ab, ac, bc, this, isMul_iff]
-
-theorem iso_iff_parts {X X' : Cover R (G × H)} : X ≋ X' ↔ X.push (.fst G H) ≋ X'.push (.fst G H) ∧ X.push (.snd G H) ≋ X'.push (.snd G H) :=
-  ⟨fun h => ⟨h.push _, h.push _⟩, fun h => X.iso_prod_push.trans ((h.1.prod h.2).trans X'.iso_prod_push.symm)⟩
-
-theorem iso_prod_iff {X : Cover R (G × H)} : X ≋ Y.prod Z ↔ X.push (.fst G H) ≋ Y ∧ X.push (.snd G H) ≋ Z :=
-  ⟨fun h => ⟨(h.push _).trans prod_push_fst, (h.push _).trans prod_push_snd⟩, fun h => X.iso_prod_push.trans (h.1.prod h.2)⟩
 
 variable {u u' : Frame →[Sym] Label R G}
 

@@ -25,8 +25,6 @@ theorem spec : (∀ l, (A.coeff a l).On (A.sites a)) ∧ Fam Y (A.sites a) (A.fa
 
 noncomputable def cut (I : K.Mod (Fin (Y.dim (level s n (k + ε * k))))) := univ.sup fun a => sub (Generate.ideal Y s (A.coeff a) (A.family a) _) ⊓ I
 
-theorem cut_le (I) : A.cut I ≤ I := Finset.sup_le fun _ _ => inf_le_right
-
 theorem lies_cut {I} (c : U.Countable) (d : Disjoint Y.sites U) (l : Y.sites ∪ U ⊆ S) (o : Lies S I) : Lies S (A.cut I) :=
   Class.finsetSup _ fun a _ => Class.inf _ (lies_sub.2 (On.mono (on_ideal ((A.spec a).2.1.mono (A.subset a)) c d fun l => ((A.spec a).1 l).mono (A.subset a)) l)) o
 

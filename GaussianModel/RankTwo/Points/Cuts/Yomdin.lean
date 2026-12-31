@@ -133,21 +133,5 @@ theorem yomdin (h : X.SampledCutSharesBounded w V d (γ ^ 4)) (low : (1 - γ ^ 2
   field_simp at main
   nlinarith [sq_pos_of_pos g, pow_pos g 5]
 
-theorem le_hull (h : X.SampledCutSharesBounded w V d (γ ^ 2)) (low : (1 - γ) * Λ * w X.rank ≤ X.hull w Λ) (price : d * ν ≤ γ * Λ)
-    (g : 0 < γ := by positivity) (l : 0 < Λ := by positivity) (n0 : 0 < ν := by positivity) :
-    (1 - 4 * γ) * ν * w (X * V).rank ≤ (X * V).hull w ν := by
-  have h0 : 0 ≤ (X * V).hull w ν := w.hull_nonneg ..
-  obtain e | pos := (show 0 ≤ w (X * V).rank from w.share_nonneg ..).eq_or_lt
-  · rwa [← e, mul_zero]
-  obtain large | small := le_or_gt 1 (4 * γ)
-  · nlinarith [mul_pos n0 pos]
-  have main := sum_le rank h g (by linarith) l pos low (α := Unit) (p := fun _ => 1 / ν ^ 2) (ν := fun _ => ν) (fun _ => by positivity)
-    (fun _ => n0.le) n0 fun u u0 => by
-      rw [Fintype.sum_unique]; field_simp; rcases min_cases u ν with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] <;> nlinarith
-  have k : 0 < 1 - γ := by linarith
-  rw [← le_div_iff₀ pos]; by_contra! lt
-  grw [Fintype.sum_unique, lt.le, (le_div_iff₀ n0).2 price] at main
-  field_simp at main; nlinarith
-
 end Samp.SampledCutSharesBounded
 end RankTwoForms

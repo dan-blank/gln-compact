@@ -40,9 +40,6 @@ theorem view_top (h : 𝒜.Frame c) (l : w ≤ k) : τ.view (w := w) c k ⊤ = (
   rw [view, spread_top, c.map_left, ← τ.chart l, ← h.base ((Pad.right t.spec).chart c).spec, Pad.apply_sim]; congr 2
   exact im_eq_im (ι.map (β_ _ _).hom) (by simp [n, -Functor.map_braiding])
 
-theorem map_n (h : w ⟶ w') (i) : ι.map (τ.T.map h ▷ V) ≫ ι.map (τ.n w' V i) = ι.map (τ.n w V i) := by
-  rw [← ι.map_comp]; congr 1; simp [n, ← τ.map_m h]
-
 end Widths
 
 namespace Atlas
@@ -144,23 +141,6 @@ theorem H_eq {E G} (f : 𝒜.Frame c) (m : Match c (Pad.right t.spec F) G) (q : 
   obtain ⟨_, q, e⟩ := (Pad.right t.spec).isQuot (sat_bot (bundle V) ⊤) q
   rw [Lax.map_bot] at q; simp only [m.H0_eq f.keeps q, m.H1_eq f.keeps q, h₀, h₁, e, and_self]
 
-theorem riemann_roch {E} (q : IsQuot ⊥ F E) : rnk X = h₀ E w := by
-  obtain ⟨c, f⟩ := 𝒜.exists_frame h.spec
-  obtain ⟨k, l⟩ := exists_nat_ge w
-  obtain ⟨G, m, d, e⟩ := h.view f l
-  rw [← τ.rk_view (c := c) X l, e, σ.rk_Γw d w.coe_nonneg l, (H_eq f m q w).1]
-
-theorem generation {E} (g : Mat κ ν) (i : w' ⟶ w) (q : IsQuot ⊥ F E) :
-    ((w : ℝ) - w') * rnk (F.map g) - (rnk (X.map g) - rnk (X.map g ⊓ push (ι.map (τ.T.map i ▷ V)) ⊤)) ∈ Set.Icc 0 (h₁ E w') := by
-  obtain ⟨c, f⟩ := 𝒜.exists_frame h.spec
-  obtain ⟨k, l⟩ := exists_nat_ge w
-  obtain ⟨G, m, d, e⟩ := h.view f l
-  have r : rnk (F.map g) = rk ((Sheaf.sat G).map g) := by rw [m.sat_eq f.keeps, ← c.map_map, ← Hom.map_map, c.rk_eq, Pad.rank_apply_eq_strict]
-  have a : τ.view c k (push (ι.map (τ.T.map i ▷ V)) ⊤) = (σ.T k w').left ν := by
-    simp only [← τ.view_top 𝒜 f (i.le.trans l), Widths.view, spread_push, τ.map_n]
-  rw [← τ.excess_view_eq_rank_sub _ _ c l, τ.view_map, e, a, r, ← (H_eq f m q w').2]
-  exact ⟨sub_nonneg.2 (σ.generation_le g d w'.2 i.le l), sub_le_comm.1 (σ.generation g d w'.2 i.le l)⟩
-
 theorem exactness {E Y} {g : Mat κ ν} (h' : 𝒜.Γ τ w (F.map g) Y) (q : IsQuot ⊥ (F ⊓ ker g) E) : rnk Y - rnk (Y ⊓ X.map g) ≤ h₁ E w := by
   obtain ⟨c, f⟩ := 𝒜.exists_frame h.spec
   obtain ⟨k, l⟩ := exists_nat_ge w
@@ -180,44 +160,6 @@ theorem map (g : Mat κ ν) (i : F ⊓ ker g = ⊥) : 𝒜.Γ τ w (F.map g) (X.
     (strict_sat (Class.map _ h.strict)).le_of_excess (by simpa [excess_eq, h₁, z] using h.exactness (E := E) k (by rwa [i]))
 
 end Γ
-
-variable (𝒜) in
-def onSums {Z : Flow} {A' : Z → Subobject (ι.obj W)} (spec : Spectator (ι.obj W)) (code : ∀ z, 𝒜.Reg W (auxiliaryTransform (A' z))) : OnSums ι A' where
-  T := τ.T
-  increasing {_ w} h := mono_of_ev (f := fun i : Fin ⌈w⌉₊ => ι.map (τ.m w i)) <| by
-    simpa only [← ι.map_comp, τ.map_m] using τ.inj (h.le.trans (Nat.le_ceil w))
-  rank_T w := by rw [← size_im rank (τ.inj (Nat.le_ceil w)), ← sim, ← t.rk_eq, τ.chart (Nat.le_ceil w)]; exact σ.rk_T w.2 (Nat.le_ceil w)
-  Reg := 𝒜.Reg
-  spec := spec
-  reg_code := code
-  reg_sim m _ := reg_strict (strict_sim m)
-  reg_closed := reg_closed
-  reg_step _ r' r s' x s q q' ge lt c f :=
-    have k := (Pad.right t.spec).keeps f.keeps
-    (congrArg (C.regular A ·) (k.step_eq s' x s q q' ge lt)).mp (C.regular_step (k.isSubbundlePair_of_le (q.le.trans q'.le)) (r' c f) (r c f) _)
-  regular_tensor := regular_tensor
-  reg_iso e _ r := by rw [← Pad.of_apply]; exact reg_pad _ r
-  Γ w := 𝒜.Γ τ w
-  exists_Γ f v r x := by
-    obtain ⟨Q, s, Y, h⟩ := exists_sec f v r x
-    refine ⟨Q, s, fun w => (h.exists_Γ τ w).elim fun X k => ?_⟩
-    rw [← im_epi (ι.map (𝟙 Q)), ← sim, subobjectTensor_sim s]; exact ⟨_, k.tens (.constant w _ h.spec)⟩
-  strict := Γ.strict
-  mono := Γ.mono
-  inf := Γ.inf
-  comap f h := h.comap f
-  map f h := h.map f
-  product m s h := h.product m s
-  iso e h := h.iso e
-  constant := Γ.constant
-  width {_ _ w w' V X F} i := fun ⟨Y, h, e⟩ => by
-    obtain ⟨X', e'⟩ := h.exists_cuts τ w
-    refine ⟨X', ⟨Y, h, e'⟩, ?_⟩
-    ext; simp only [mem_push, Lin.Sub.mem_inf, e' _ (i.le.trans (Nat.le_ceil _)) _, e _ (Nat.le_ceil _) _, ← τ.map_n i, elementMap_comp₂]
-    exact ⟨fun ⟨x, h, e⟩ => ⟨e ▸ h, x, trivial, e⟩, by rintro ⟨h, x, -, rfl⟩; exact ⟨x, h, rfl⟩⟩
-  riemann_roch h := h.riemann_roch
-  generation f i h := h.generation f i
-  exactness h := h.exactness
 
 end Atlas
 end GaussianFoundations.Cat.Frames

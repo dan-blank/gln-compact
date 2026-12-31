@@ -21,16 +21,11 @@ theorem slopes_univ : (W.slopes x Y' Y).real .univ = rk Y - rk Y' := by rw [← 
 theorem integrable_slopes : Integrable (fun s => s) (W.slopes x Y' Y) := GaussianFoundations.integrable_slopes h.ev
 theorem integral_slopes : ∫ s, s ∂W.slopes x Y' Y = W.ht x Y' - W.ht x Y := GaussianFoundations.integral_slopes h.ev
 theorem h0_eq_integral (a : ℝ) : W.h0 x Y' Y a = ∫ s, max (s + a) 0 ∂W.slopes x Y' Y := GaussianFoundations.h0_eq_integral h.ev a
-theorem h1_eq_integral (a : ℝ) : W.h1 x Y' Y a = ∫ s, max (-s - a) 0 ∂W.slopes x Y' Y := GaussianFoundations.h1_eq_integral h.ev a
-
 theorem slopes_eq {m : Measure ℝ} [IsFiniteMeasure m] (i : Integrable (fun s => s) m) (e : ∀ a, W.h0 x Y' Y a = ∫ s, max (s + a) 0 ∂m) : W.slopes x Y' Y = m :=
   GaussianFoundations.slopes_eq h.ev i e
 
 theorem h0_eq_zero_iff : W.h0 x Y' Y a = 0 ↔ ∀ᵐ s ∂W.slopes x Y' Y, s ≤ -a := by
   rw [← (W.h0_nonneg h a).ge_iff_eq', FlatSheaf.slopes, ← slopesLe_iff_ae h.ev, slopesLe_iff h.ev, neg_neg]; rfl
-
-theorem h1_eq_zero_iff : W.h1 x Y' Y a = 0 ↔ ∀ᵐ s ∂W.slopes x Y' Y, -a ≤ s := by
-  rw [← (W.h1_nonneg h a).ge_iff_eq', FlatSheaf.slopes, ← slopesGe_iff_ae h.ev, slopesGe_iff h.ev, neg_neg]; rfl
 
 end
 
@@ -59,12 +54,6 @@ theorem fin_lax (f : W.Fin x X) : W'.Fin x (Q.lax X) := by
   have s := h.isBundleQuotientAlong_raise (W'.isBundleQuotientAlong_bot (x := x) (Class.top (ι := ι) _))
   rw [Q.raise_bot, Q.raise_top] at s
   rw [h.fin, Q.raise_lax]; exact Class.sup _ (Class.inf _ f s.2) s.1
-
-theorem ht_lax_le (n : W.Neutral x Q.bot) (t : W.Neutral x Q.top) (f : W.Fin x X) :
-    Q.size * W'.ht x (Q.lax X) ≤ W.ht x (X ⊓ Q.top.pow ι) - W.ht x (X ⊓ Q.bot.pow ι) := by
-  have := W.ht_sup_add_inf (Class.inf _ f (Class.pow _ t.1)) (Class.pow _ n.1)
-  rw [inf_assoc, inf_eq_right.2 (pow_mono (κ := ι) Q.lt.le), W.ht_of_neutral (Class.pow _ n), ← Q.raise_lax, h.ht n (h.fin_lax f)] at this
-  linarith
 
 theorem neutral_lax (n : W.Neutral x Q.bot) (t : W.Neutral x Q.top) (f : W.Neutral x X) : W'.Neutral x (Q.lax X) := by
   rw [h.neutral_iff n, Q.raise_lax]; in_class
@@ -105,31 +94,7 @@ theorem h0_tens (a : ℝ) :
   refine (integral_conv i).trans ?_
   simp only [W₂.h0_eq_integral t, Pi.add_apply, add_assoc, add_left_comm]
 
-theorem h0_tens_eq_zero (e : W₁.h0 (f₁ x) X' X a = 0) (e' : W₂.h0 (f₂ x) Y' Y b = 0) :
-    W.h0 x ((l X').tens (r Y) ⊔ (l X).tens (r Y')) ((l X).tens (r Y)) (a + b) = 0 := by
-  rw [W.h0_eq_zero_iff (h.isBundleQuotientAlong_tens s t), h.slopes s.1 s.2 s.3 t.1 t.2 t.3, Measure.conv, ae_map_iff (by fun_prop) measurableSet_Iic]
-  filter_upwards [Measure.quasiMeasurePreserving_fst.ae ((W₁.h0_eq_zero_iff s).1 e), Measure.quasiMeasurePreserving_snd.ae ((W₂.h0_eq_zero_iff t).1 e')]
-    with _ _ _ using by linarith
-
-theorem h1_tens_eq_zero (e : W₁.h1 (f₁ x) X' X a = 0) (e' : W₂.h1 (f₂ x) Y' Y b = 0) :
-    W.h1 x ((l X').tens (r Y) ⊔ (l X).tens (r Y')) ((l X).tens (r Y)) (a + b) = 0 := by
-  rw [W.h1_eq_zero_iff (h.isBundleQuotientAlong_tens s t), h.slopes s.1 s.2 s.3 t.1 t.2 t.3, Measure.conv, ae_map_iff (by fun_prop) measurableSet_Ici]
-  filter_upwards [Measure.quasiMeasurePreserving_fst.ae ((W₁.h1_eq_zero_iff s).1 e), Measure.quasiMeasurePreserving_snd.ae ((W₂.h1_eq_zero_iff t).1 e')]
-    with _ _ _ using by linarith
-
-theorem ht_sub : W.ht x ((l X).tens (r Y)) - W.ht x ((l X').tens (r Y) ⊔ (l X).tens (r Y')) =
-    (rk Y - rk Y') * (W₁.ht (f₁ x) X - W₁.ht (f₁ x) X') + (rk X - rk X') * (W₂.ht (f₂ x) Y - W₂.ht (f₂ x) Y') := by
-  have i := W.integrable_slopes (h.isBundleQuotientAlong_tens s t); have e := W.integral_slopes (h.isBundleQuotientAlong_tens s t)
-  rw [h.slopes s.1 s.2 s.3 t.1 t.2 t.3] at i e
-  simp only [integral_conv i, integral_add (integrable_const _) (W₂.integrable_slopes t), integral_const, smul_eq_mul] at e
-  rw [integral_add ((W₁.integrable_slopes s).const_mul _) (integrable_const _), integral_const_mul, integral_const, W₁.integral_slopes s,
-    W₂.integral_slopes t, W₁.slopes_univ s, W₂.slopes_univ t, smul_eq_mul] at e
-  linarith
-
 end
-
-theorem ht_tens (s : W₁.Fin (f₁ x) X) (t : W₂.Fin (f₂ x) Y) : W.ht x ((l X).tens (r Y)) = rk Y * W₁.ht (f₁ x) X + rk X * W₂.ht (f₂ x) Y := by
-  simpa using h.ht_sub (W₁.isBundleQuotientAlong_bot s) (W₂.isBundleQuotientAlong_bot t)
 
 theorem subquotient_left (s : W₁.IsBundleQuotientAlong (f₁ x) X' X) : W.IsBundleQuotientAlong x (l X') (l X) := ⟨h.fin_left s.1, h.fin_left s.2, l.mono s.3⟩
 

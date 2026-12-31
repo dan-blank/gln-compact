@@ -91,10 +91,6 @@ theorem conj (g : G) : Y.HasGroup (Γ.map (conjHom g : G →ₜ* G)) := (h.push 
 theorem exists_image (φ : R →ₒ R') : ∃ N ≤ Γ, (Y.image φ).HasGroup N := by
   obtain ⟨f, k, rfl⟩ := h.exists_hom; refine ⟨_, ?_, (k.image φ).hasGroup⟩; exact fun _ ⟨_, e⟩ => ⟨_, e⟩
 
-theorem exists_section_iff : (∃ s : Frame →[Sym] Label R T, Y.IsSection s) ↔ ∃ t : T, ∀ g ∈ Γ, g • t = t := by
-  obtain ⟨f, ⟨u, k⟩, rfl⟩ := h.exists_hom
-  exact ⟨fun ⟨_, s⟩ => (k.exists_point s).imp fun _ e => forall_mem_range.2 e.1, fun ⟨_, e⟩ => (k.exists_section (forall_mem_range.1 e)).imp fun _ => And.left⟩
-
 end HasGroup
 
 theorem Reduces.exists_group (h : Y.Reduces N) : ∃ Γ ≤ N, Y.HasGroup Γ :=
@@ -121,12 +117,6 @@ theorem Reduces.of_surjective (h : (Y.image φ).Reduces N) (s : Surjective φ) :
   obtain ⟨ψ, -, e⟩ := φ.exists_inverse s; simpa [e] using h.image ψ
 
 theorem hasGroup_image_of_surjective (s : Surjective φ) : (Y.image φ).HasGroup Γ ↔ Y.HasGroup Γ := hasGroup_image_iff fun _ h => h.of_surjective s
-
-theorem HasGroup.exists_of_image (h : (Y.image φ).HasGroup N) : ∃ Γ ≥ N, Y.HasGroup Γ := by
-  obtain ⟨Γ, k⟩ := Y.exists_group
-  obtain ⟨N, l, j⟩ := k.exists_image φ
-  obtain ⟨g, rfl⟩ := j.unique h
-  exact ⟨_, Subgroup.map_mono l, k.conj g⟩
 
 theorem hasGroup_bot : Y.HasGroup ⊥ ↔ Y ≋ 1 := by
   refine ⟨fun h => ?_, fun i => MonoidHom.range_one (G := AbsGal R) (N := G) ▸ (hasHom_one.of_iso i.symm).hasGroup⟩

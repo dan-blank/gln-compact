@@ -69,8 +69,6 @@ theorem growth_le_of_mem {R y} (h : y ∈ region AffineLeaf R) : growth y ≤ 3 
 
 @[simp] theorem weight_slide (i : σ) (x a y) : weight w₀ w i x (slide a y) = weight w₀ w i x y := by simp [weight]
 
-theorem weight_pos (i : σ) (x y) : 0 < weight w₀ w i x y := mul_pos (pow_pos (canon_pos _) _) (by simp [Real.exp_pos])
-
 theorem weight_eq (i : σ) (x y) : weight w₀ w i x y = canon y.1 ^ expo w₀ i * Lam.size (w * growth y / Real.log ℓ) i := by
   have := (Real.log_pos RowVol.one_lt).ne'
   rw [weight]; congr 1; ext; rw [size_eq_exp, Real.coe_toNNReal _ (Real.exp_nonneg _)]; congr 1; field_simp
@@ -87,17 +85,12 @@ theorem isMetric_weight (w₀ w) : IsMetric (weight (σ := σ) w₀ w) := by
     ⟨⟨fun _ => .const _, fun R _ => (k R).imp fun t h => .of_forall fun i y m => Lam.size_mono (abs_le.1 (h y m)).2⟩,
       fun R _ => (k R).elim fun t h => ⟨-t, .of_forall fun i y m => Lam.size_mono (abs_le.1 (h y m)).1⟩⟩
 
-theorem bundle_apply (a : Aff) (i : σ) (y) : bundle w₀ a i y = canonical w₀ a.lin i y.1 := rfl
-
 @[simp] theorem bundle_ofShift (a : D) (i : σ) (y) : bundle w₀ (.ofShift a) i y = 1 := (canonical w₀).one i _
 
 theorem keeps_weight (w₀ w) : (bundle (σ := σ) w₀).Keeps (weight w₀ w) := fun a => (keeps_metric w₀ a.lin).mono fun i h x y => by
   rw [weight, growth_smul, ← mul_assoc]; exact congrArg (· * _) (h x.1 y.1)
 
 variable {L : Lam.Label K AffineLeaf Aff AffineTransversal} {s : L.Fun}
-
-theorem act_ofShift (a : D) : L.act (bundle w₀) (.ofShift a) = L.push (.ofShift a) := by
-  rw [Lam.Label.act, show bundle (σ := σ) w₀ (.ofShift a) = fun _ => 1 from funext₂ (bundle_ofShift a), Jets.mul_one', one_mul]
 
 theorem mem_thetas : s ∈ thetas L w₀ w ↔ s ∈ L.sections (bundle w₀) ∧ ∃ t, L.Le s fun i x y => Lam.size t i * weight w₀ w i x y :=
   Lam.Label.mem_T (isMetric_weight ..).1

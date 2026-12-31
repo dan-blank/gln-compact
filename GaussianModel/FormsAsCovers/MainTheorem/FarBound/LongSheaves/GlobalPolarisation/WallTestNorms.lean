@@ -71,9 +71,6 @@ def round (w : ℕ) : P → ℝ := (W.S + (w : ℝ) • W.Z) ∘ f.stretch (w : 
 
 theorem convex_round [f.IsPerfect] (pos : 0 < w) : IsConvex (W.round w) := (f.frobenius (by positivity)).hom.isPull.convex (W.nef.1.add (W.nef.2.const_mul w.cast_nonneg))
 
-theorem round_middle (p) : W.round w (middle f p) = W.S (middle f p) + w * W.Z (middle f p) := by
-  simp only [round, Function.comp, Line.Product.stretch, f.fst_pair, f.υ_pair, Pi.zero_apply, mul_zero]; rfl
-
 theorem eventually_round : ∀ᶠ M in atTop, ∀ w > 0, ∀ p, |W.round w p - (W.S (middle f p) + w * W.Z (middle f p))| ≤ M * tips f p := by
   obtain ⟨M, M0, x, y⟩ := ((eventually_ge_atTop 0).and ((eventually_near f W.nef.1).and (eventually_near f W.nef.2))).exists
   filter_upwards [eventually_ge_atTop (M + M)] with M' le w pos p
@@ -120,34 +117,5 @@ def fixed (M : ℝ) : P → ℝ := W.S ∘ middle f + M • tips f
 def poles : P → ℝ := b.z + ((W.Z ∘ middle f)⁺ + (-b.V)⁺)
 
 theorem convex_fixed {M} (M0 : 0 ≤ M) : IsConvex (W.fixed M) := (convex_middle f W.nef.1).add ((convex_tips f).const_mul M0)
-
-theorem convex_poles : IsConvex W.poles := b.convex_z.add (((convex_middle f W.nef.2).max .zero).add (b.concave.max .zero))
-
-theorem exists_poles : ∃ C, ∀ p, 0 < b.V p → W.poles p ≤ C * b.z p := W.low.elim fun C le => ⟨1 + C, fun p l => by
-  change b.z p + (max (W.Z (middle f p)) 0 + max (-b.V p) 0) ≤ _
-  grw [max_eq_right (neg_nonpos.2 l.le), max_le (le_abs_self _) (abs_nonneg (W.Z (middle f p))), le p l]; linarith⟩
-
-theorem exists_top [f.IsPerfect] : ∃ M ≥ 0, ∀ R > 0, ∀ᶠ B in atTop, ∀ c > (0 : ℝ), ∀ᶠ j : ℕ in atTop, ∀ K ∈ Set.Icc 1 (exp (j / 16)), ∀ w > (0 : ℕ), ∀ ⦃C⦄, b.Under j (w / 2) C (Scales.lines k) →
-    ∃ g ∈ Set.Icc 0 ((exp (-(16 * W.e : ℝ)⁻¹ * j) * w) • W.poles), IsConvex (c • W.fixed M + g) ∧ ∀ᶠ H in polars P, W.Bounded w H C (c • W.fixed M + g) R K B := by
-  obtain ⟨⟨M, M0, near⟩, ⟨A, low⟩, ⟨s, s0, -, onto⟩, r, r0, points⟩ := And.intro ((eventually_ge_atTop 0).and W.eventually_round).exists (And.intro W.low (And.intro W.lines W.exists_points))
-  obtain ⟨L, L1, first, second⟩ := ((eventually_ge_atTop 1).and ((eventually_ge_atTop A).and (eventually_ge_atTop (2 * M * Fintype.card ι / s)))).exists
-  have := b.one_le; have z0 p : 0 ≤ b.z p := (le_sup_right.trans b.eq.le) p
-  refine ⟨M, M0, fun R R0 => (eventually_ge_atTop (16 ^ Tests.Cox.const d 0 * (4 * b.B) ^ Fintype.card ι * cost d (2 * (R + r * R)))).mono fun B large c c0 => ?_⟩
-  filter_upwards [Long.eventually_flat (U := W.U) (O := (W.Z ∘ middle f)⁺ + (-b.V)⁺) k W.pos (one_pos.trans_le L1) c0 (W.convex_fixed M0) (add_nonneg (posPart_nonneg _) (posPart_nonneg _))]
-    with j flat K mem w pos C under
-  have K1 := mem.1
-  refine (flat K mem w (Nat.one_le_cast.2 pos) (F := W.round w) (fun x m => (W.each x m).pure pos) (W.convex_round pos) under (fun p => ?_) fun p l inside => ?_).imp fun g ⟨range, cv, k⟩ => ⟨range, cv,
-    k.mono fun H l _ _ _ _ _ _ _ h E am u thick on x y => (always_scale (R := 2 * (R + r * R)) l (by positivity) (by positivity) am u thick on ?_).trans
-      (mul_le_mul_of_nonneg_right (by grw [← large, W.card, div_pow]; apply le_of_eq; ring) (size_nonneg ..))⟩
-  · change _ ≤ W.S (middle f p) + M * tips f p + L * w * (b.V p + b.z p + (max (W.Z (middle f p)) 0 + max (-b.V p) 0))
-    grw [← show max (W.Z (middle f p)) 0 ≤ b.V p + b.z p + (max (W.Z (middle f p)) 0 + max (-b.V p) 0) by linarith [z0 p, le_max_left (-b.V p) 0], ← L1, ← le_max_left]
-    linarith [le_of_abs_le (near w pos p)]
-  · have : tips f p ≤ Fintype.card ι * (w * b.V p / s) := (Finset.sum_le_card_nsmul _ _ _ fun i _ => by
-      obtain ⟨x, m, e⟩ := onto i
-      exact (le_div_iff₀' s0).2 (by simpa [← e, abs_of_pos s0] using inside x m)).trans_eq (nsmul_eq_mul ..)
-    have z := z0 p
-    change W.S (middle f p) + M * tips f p ≤ _
-    linear_combination neg_le_of_abs_le (near w pos p) + 2 * M * this + (w * 1 : ℝ) * neg_le_of_abs_le (low p l) + w * b.z p * first + w * b.V p * second
-  exact ((((x.add (y.const_mul r0)).add (points.const_mul (zero_le_one.trans K1))).const_mul zero_le_two).add cv).congr fun _ => by dsimp; ring
 
 end FormsAsCovers.Summit.Far.Global.Walls

@@ -15,9 +15,6 @@ theorem fin_general (h : V.SubsheafClass.fam X Y) (l : Y ≤ const X (V.amb.pow 
   refine (quadratic π h (a ▸ l) (top_unique (gen.ge.trans (Probe.span_le (fun x m => ?_) fun z _ => Probe.shift_mem_span z))) f x).1
   exact Submodule.span_le.2 Probe.subset_span (e.ge (Submodule.subset_span m))
 
-theorem famFin_of_span (h : V.SubsheafClass.fam X Y) (l : Y ≤ const X (V.amb.pow ι)) (gen : Probe.span s = ⊤) (fin : ∀ x ∈ s, (V.Fin (π x)).fam X Y) (x) :
-    V.FamFin (π x) Y := famFin_iff.2 ⟨(fin_general h l gen fin).mono fun _ h => h x, l⟩
-
 theorem exists_famForm (h : ∀ x, V.FamFin (π x) Y) : ∃ g : Form E, (∀ x, V.famDeg (π x) Y = g x) ∧
     ∀ᶠ p in general X, V.form π (Y.fibre p) = g ∧ ∀ x, V.Fin (π x) (Y.fibre p) ∧ V.deg (π x) (Y.fibre p) = g x := by
   let b := (Module.finBasis ℝ E).equivFun

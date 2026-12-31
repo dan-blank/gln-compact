@@ -94,13 +94,6 @@ theorem subst_swap {R : Type} [NRing R] (T : SeriesSpace F) (c : Const F →ᵣ 
     T.subst 1 (.var 0 : Arg 2 c) (T.pair ((ConfigurationRing.var F 1).pair (ConfigurationRing.var F 0) a)) = T.subst 0 (.var 1 : Arg 2 c) (T.pair a) := by
   rw [T.subst_pair (by simp) (NHom.apart _ h), T.subst_pair (by simp) h, T.arg₂_swap _ _ h]
 
-omit [VComplete F] in
-theorem swap_move (σ : D) : (ConfigurationRing.var F 1).pair (ConfigurationRing.var F 0) ((ConfigurationRing.var F 0).pair (S.move σ (ConfigurationRing.var F 1)) ((ConfigurationRing.var F 1).pair (ConfigurationRing.var F 0) a)) =
-    (S.move σ (ConfigurationRing.var F 0)).pair (ConfigurationRing.var F (1 : Fin 2)) a := by
-  simp only [← NHom.comp_apply]; congr 1; ext i
-  · simp
-  · fin_cases i <;> simp
-
 end Equations
 
 open Equations PreDisc
@@ -112,10 +105,6 @@ theorem PreDisc.Vanishes.swap {Δ : PreDisc S} (h : Δ.Vanishes P a) : Δ.Vanish
     ← Δ.subst_dvd_iff (e := 𝒪.ofConst F) (e ▸ (Δ.isKernel _).colattice) (one_ne_zero (α := Fin 2)), subst_swap _ _ p, ← mem_img,
     ← SeriesSpace.IsKernel.ideal_eq e l, ← 𝒦, ← Δ.𝒦_adj zero_ne_one]
   exact (Δ.isKernel P).subst_mem (h g p) _
-
-theorem PreDisc.Vanishes.move_left {Δ : PreDisc S} (h : Δ.Vanishes P a) (σ : D) :
-    Δ.Vanishes (P.sharp σ) ((S.move σ (ConfigurationRing.var F 0)).pair (ConfigurationRing.var F 1) a) := by
-  simpa only [swap_move, Profile.adj_shift, Profile.adj_adj] using (h.swap.move_right σ).swap
 
 namespace Disc
 
@@ -131,9 +120,6 @@ theorem spans_swap (h : Δ.Spans P a) : Δ.Spans P.adj ((ConfigurationRing.var F
     rw [← 𝒦, ← Δ.𝒦_adj zero_ne_one, 𝒦, (Δ.isKernel _).ideal_eq_push] at this
     simpa only [RIdeal.push_img, img_le, subst_swap _ _ p] using RIdeal.push_mono _ (h g p) this
   exact fun u m => mem_img.2 (dvd_of_truncations (isUnit_constantCoeff _ (pow_one (X : (𝒪 F)⟦X⟧) ▸ key 1)) (key · m))
-
-theorem spans_move_left (h : Δ.Spans P a) (σ : D) : Δ.Spans (P.sharp σ) ((S.move σ (ConfigurationRing.var F 0)).pair (ConfigurationRing.var F 1) a) := by
-  simpa only [swap_move, Profile.adj_shift, Profile.adj_adj] using Δ.spans_swap ((Δ.spans_swap h).move_right σ)
 
 end Disc
 end QuaternionForms

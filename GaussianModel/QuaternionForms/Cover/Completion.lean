@@ -186,7 +186,4 @@ def hat : Scaling (Hat L) D := S.exists_hat.choose
 
 @[simp] theorem hat_of : ∀ σ a, S.hat σ (Hat.of L a) = Hat.of L (S σ a) := S.exists_hat.choose_spec
 
-theorem extend_hat {x : L →ₒ E} (p : Scales t x) (σ : D) (q : Scales t' (x.comp (S σ))) (a) : Hat.extend p (S.hat σ a) = Hat.extend q a :=
-  DFunLike.congr_fun (Hat.ext ((Hat.scales_extend p).comp ⟨expPosition_pos σ, S.hat.v_apply σ⟩) (Hat.scales_extend q) (by simp) (by simp)) a
-
 end QuaternionForms.Scaling

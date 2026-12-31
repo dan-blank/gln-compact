@@ -68,8 +68,6 @@ def tangent : Submodule ℝ A where
   add_mem' {X Y} x y t := (isCompact_range c).isClosed.closure_subset <| exp_mem_of_hasDerivAt (γ := fun t => exp (t • X) * exp (t • Y))
     (fun t => (MonoidHom.mrange π).mul_mem (x t) (y t)) (by simp) (by simpa using (hasDerivAt_line X).fun_mul (hasDerivAt_line Y)) t
 
-theorem mem_tangent : X ∈ tangent c ↔ ∀ t : ℝ, ∃ g, π g = exp (t • X) := .rfl
-
 theorem conj_mem_tangent (g : G) (x : X ∈ tangent c) : π g * X * π g⁻¹ ∈ tangent c := fun t =>
   have ⟨a, e⟩ := x t
   ⟨g * a * g⁻¹, by rw [← smul_mul_assoc, ← mul_smul_comm, exp_conj_eq, ← e, map_mul, map_mul]⟩

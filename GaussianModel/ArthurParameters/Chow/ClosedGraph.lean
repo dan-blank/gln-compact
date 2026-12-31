@@ -137,12 +137,6 @@ theorem isClosed (m : IsMap S f) (c : IsClosed S) (d : IsClosed T) : IsClosed (S
   obtain ⟨z, g, rfl⟩ := m.exists_graph a.1
   exact ⟨z, ⟨⟨a.1, g⟩, mem_of_eq_of_mem (s := T) (m.snd_eq ⟨a.1, g⟩) a.2⟩, rfl⟩
 
-theorem isClosed_image (m : IsMap S f) (c : IsClosed S) : IsClosed (f '' S) := by
-  convert (Y.snd X).isClosedMap _ (m.isClosed_graph c) using 1
-  refine subset_antisymm (image_subset_iff.2 fun y a => ?_) (image_subset_iff.2 fun z g => ⟨_, g.1, (m.snd_eq g).symm⟩)
-  obtain ⟨z, g, rfl⟩ := m.exists_graph a
-  exact ⟨z, ⟨a, g⟩, m.snd_eq ⟨a, g⟩⟩
-
 theorem isUpperSet (m : IsMap S f) (u : IsUpperSet T) : IsUpperSet (S ∩ f ⁻¹' T) := fun _ _ l a => ⟨m.1 l a.1, u (m.le a.1 l) a.2⟩
 
 theorem exists_cover (m : IsMap S f) (p : Map W Y) [p.Linear] (a : p.pt w ∈ S) : ∃ (V : Variety k) (_ : V.Projective) (r : Map V W) (_ : r.Linear)

@@ -146,23 +146,6 @@ theorem IsStar.energy {f : ∀ j, κ → A j → ℝ} {c : J → κ → (∀ j, 
   simp only [starForm_sum, Finset.sum_comm (γ := κ) (α := J)]
   rfl
 
-theorem IsStar.d_eq {j} (n : j ≠ o) : ∀ᵐ y ∂G.μ, (∀ j, π j y ∈ V j) → G.d (η j ∘ π o) y = G.d (η' j ∘ π j) y := by
-  refine ae_of_compact (IsRegion.isOpen (H := H) fun y m => eventually_all.2 fun j => (e.pulls j).isRegion (Z j).isRegion y (m j)) fun L s l => ?_
-  replace s (j) : π j '' L ⊆ V j := image_subset_iff.2 fun _ m => s m j
-  have k (j) := l.image (e.pulls j).1
-  refine ae_restrict_of_ae_restrict_of_subset (by exact fun y m j _ => ⟨y, m, rfl⟩) <| d_eq_of_Ω (K := (fun y j => π j y) ⁻¹' univ.pi (π · '' L)) G
-    (e.proper.isCompact_preimage (isCompact_univ_pi k)) (fun _ m => e.subset fun j => s j (m j trivial))
-    (fun _ m => (e.pulls o).smoothAt ((e.smooth n).1 _ (s o (m o trivial)))) (fun _ m => (e.pulls j).smoothAt ((e.smooth n).2 _ (s j (m j trivial)))) ?_
-  have t (j) := test_indicator (k j) (k j).measurableSet subset_rfl (s j)
-  let f := Function.update η' o (η j)
-  have a : SmoothOn (B o) (f o) (tsupport ((π o '' L).indicator (1 : A o → ℝ))) := fun x m => by simpa [f] using (e.smooth n).1 x ((t o).2 m)
-  have b : SmoothOn (B j) (f j) (tsupport ((π j '' L).indicator (1 : A j → ℝ))) := fun x m => by simpa [f, n] using (e.smooth n).2 x ((t j).2 m)
-  rw [show η j = f o by simp [f], show η' j = f j by simp [f, n], indicator_pi, e.Ω_eq o o t a a, e.Ω_eq j j t b b, e.Ω_eq o j t a b]
-  simp only [starForm, n, ite_true, ite_false, show η j = f o by simp [f], show f j = η' j by simp [f, n]]
-  rw [Quaternion.star_eq_self.1 ((Z o).star_Ω (t o) a a), ← Finset.prod_erase_mul {o, o, o}ᶜ _ (a := j) (by simpa), ← Finset.compl_insert]
-  simp [Finset.pair_comm j o]
-  ring
-
 theorem IsStar.integral {u : (∀ j, A j) → ℝ} {K : ∀ j, Set (A j)} {f g : ∀ j, A j → ℝ} (j k) (s : ∀ j, IsCompact (K j) ∧ K j ⊆ V j)
     (n : Measurable u) (b : ∀ p, |u p| ≤ r) (z : Function.support u ⊆ univ.pi K) (a : SmoothOn (B j) (f j) (K j)) (a' : SmoothOn (B k) (g k) (K k)) :
     Y.Ω (fun y => u (π · y)) (f j ∘ π j) (g k ∘ π k) = ∫ p, u p • starForm (fun j f g => herm ((F j).d f (p j)) ((F j).d g (p j))) o η η' f g j k

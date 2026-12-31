@@ -18,16 +18,6 @@ variable {P P₀ ι I : Type} [Divisors P] [Divisors P₀] {d d₀ : ℕ} {X : S
 
 local notation "𝔽" => X.self.Fn
 
-namespace Steps
-variable {l : Filter I} {A : I → Native X} {U : Bool → ∀ i, (A i).Sub} (h : Steps l A 𝔅 U)
-include h
-
-theorem of_span (sub : 𝔅' ⊆ span X.self.Cᵐᵒᵖ 𝔅) : Steps l A 𝔅' U := ⟨h.full, fun g _ m => Submodule.span_induction (h.out g) (.of_forall (by simp))
-  (fun _ _ _ _ a b => (a.and b).mono fun _ k _ m => by simpa using add_mem (Submodule.mem_comap.1 (k.1 m)) (k.2 m))
-  (fun c s _ a => a.mono fun i k _ m => by simpa [show c • s = s * emb X.self.C 𝔽 c.unop from rfl, smul_mul'] using k (h.full false i (g • c.unop) m)) (sub m)⟩
-
-end Steps
-
 theorem Left.of_under : True.Under X.k ε N M → Left η 𝔅 M → Left (ε + η) (span X.self.Cᵐᵒᵖ 𝔅 : Set 𝔽) N := by
   rintro ⟨σ, y, u, n, h⟩ ⟨τ, z, v, m, k⟩
   obtain ⟨w, first, second, small⟩ := exists_share X (τ * X.self.embed y) z

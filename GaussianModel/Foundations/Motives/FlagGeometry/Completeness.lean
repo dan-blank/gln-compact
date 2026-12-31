@@ -68,9 +68,4 @@ instance : CompleteSpace (Sq α) := Metric.complete_of_cauchySeq_tendsto fun y c
 theorem exists_converges (h : ∀ ε > 0, ∃ N, ∀ n ≥ N, d2 (y n) (y N) < ε) : ∃ z, Converges y atTop z :=
   let ⟨z, t⟩ := cauchySeq_tendsto_of_complete ((Metric.cauchySeq_iff' (u := fun n => Sq.mk (y n))).2 h); ⟨z.1, converges_iff.2 t⟩
 
-theorem exists_converges_of_summable {e : ℕ → ℝ} (s : Summable e) (h : ∀ n, d2 (y n) (y (n + 1)) ≤ e n) :
-    ∃ z, Converges y atTop z ∧ ∀ n, d2 (y n) z ≤ ∑' m, e (n + m) :=
-  let ⟨z, t⟩ := cauchySeq_tendsto_of_complete (cauchySeq_of_dist_le_of_summable (f := fun n => Sq.mk (y n)) e h s)
-  ⟨z.1, converges_iff.2 t, dist_le_tsum_of_dist_le_of_tendsto (f := fun n => Sq.mk (y n)) e h s t⟩
-
 end GaussianFoundations.Flag

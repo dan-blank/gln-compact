@@ -212,9 +212,6 @@ theorem mem_formalDeg (H : ∀ n, ∀ x ∈ X.zeros I, ∃ s : X.Form, s.val ∉
   rw [smul_sub, ← proj_add_smul ((M.modIdeal (I ^ n)).H 0) s.mem, e, sub_eq_zero]
   exact proj_of_mem _ (toFormal_mem hm n)
 
-theorem mapFormal_mem_add {f : M →ₗ[X.A] N} (hf : f ∈ M.homDeg N h) (hF : F ∈ M.formalDeg I g) : X.mapFormal I f F ∈ N.formalDeg I (g + h) :=
-  mem_formalDeg fun n x _ => (exists_approx hF n x).imp fun _ ⟨a, m, hm, e⟩ => ⟨a, _, add_assoc _ g h ▸ hf _ m hm, e.map f⟩
-
 theorem mapFormal_mem (f : M ⟶ N) (hF : F ∈ M.formalDeg I g) : X.mapFormal I f.hom F ∈ N.formalDeg I g :=
   mem_formalDeg fun n x _ => (exists_approx hF n x).imp fun _ ⟨a, _, hm, e⟩ => ⟨a, _, f.map_mem hm, e.map _⟩
 

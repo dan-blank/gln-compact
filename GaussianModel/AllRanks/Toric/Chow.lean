@@ -103,13 +103,6 @@ theorem of_posPart_sq (φ : E) : of (fun G : Val E => max (G φ) 0) ^ 2 = 0 := b
   nth_rw 1 [← of_sub_unit (by fun_prop) φ]
   exact of_mul_of_eq_zero fun G => by rcases le_total (G φ) 0 with h | h <;> simp [h]
 
-theorem of_abs_sq (φ : E) : of (fun G : Val E => |G φ|) ^ 2 = 0 := by
-  rw [← of_posPart_sq (φ + φ), ← of_add_unit (by fun_prop) φ]
-  congr 2; ext G
-  rcases le_total (G φ) 0 with h | h
-  · simp [abs_of_nonpos h, add_nonpos h h]
-  · simp [abs_of_nonneg h, h]
-
 @[elab_as_elim] theorem induction {p : Chow E → Prop} (x : Chow E) (add : ∀ x y, p x → p y → p (x + y))
     (prod : ∀ (c : ℝ) (k : ℕ) (P : Fin k → Val E → ℝ), (∀ i, IsPolytope (P i)) → p (c • ∏ i, of (P i))) : p x := by
   obtain ⟨f, rfl⟩ := mk_surjective x
@@ -156,8 +149,6 @@ def map (f : E →+ E') : Chow E →ₐ[ℝ] Chow E' :=
     ⟨fun a b => of_add (a.comp f) (b.comp f), fun φ => of_unit (f φ), fun _ _ _ h => prod_eq_zero fun G => by simpa using h _⟩
 
 theorem map_of (f : E →+ E') (a : IsToric D) : map f (of D) = of fun G : Val E' => D (G.comp f) := Obeys.lift_of _ a
-
-theorem map_of_eq_zero_of_not_isToric (f : E →+ E') (a : ¬IsToric D) : map f (of D) = 0 := by simp [of_eq_zero_of_not_isToric a]
 
 @[simp] theorem map_id : map (.id E) = .id ℝ _ := algHom_ext fun _ p => map_of _ p.toric
 

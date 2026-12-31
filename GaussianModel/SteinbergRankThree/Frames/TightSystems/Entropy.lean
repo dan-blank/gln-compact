@@ -34,8 +34,6 @@ private theorem integral_le_log {f : ℝ → ℝ} {κ ρ a : ℝ} (i : IntervalI
 
 variable (v)
 
-theorem jetVar_nonneg (E X) : 0 ≤ v.jetVar E X := div_nonneg (v.acts_nonneg ..) (Sys.rank_nonneg X)
-
 theorem jetVar_mul_le (e : S.IsCell E) (x : X.Over v.const v.field) (y : Y.Over v.const v.field) :
     v.jetVar E (X * Y) ≤ v.jetVar E X + v.jetVar E Y := by
   obtain ⟨N, A, N', A', R, -, oN, oA, oN', oA', rfl, rfl⟩ := X.exists_pair Y
@@ -53,9 +51,6 @@ theorem jetVar_pow_le (e : S.IsCell E) (x : X.Over v.const v.field) (m : ℕ) : 
   induction m with
   | zero => rw [_root_.pow_zero, Sys.one_def, jetVar_sys e v.field.bot]; simp [v.acts_bot e v.field.bot]
   | succ m h => rw [_root_.pow_succ]; push_cast; linarith [v.jetVar_mul_le e (x.pow m) x]
-
-theorem jetEnt_nonneg (E X) : 0 ≤ v.jetEnt E X := intervalIntegral.integral_nonneg zero_le_one fun _ t =>
-  div_nonneg (Real.iInf_nonneg fun _ => add_nonneg (exc_nonneg ..) (mul_nonneg (inv_nonneg.2 t.1) (v.acts_nonneg ..))) (Sys.rank_nonneg X)
 
 theorem jetEnt_le_mul (e : S.IsCell E) (x : X.Over v.const v.field) (y : Y.Over v.const v.field) : v.jetEnt E X ≤ v.jetEnt E (X * Y) :=
   jetEnt_le_of_into e x (x.mul y) (into_mul v.rich (v.rich.swaps_iff_le_exchangeable.2 v.field_le_overfield_const) X y)

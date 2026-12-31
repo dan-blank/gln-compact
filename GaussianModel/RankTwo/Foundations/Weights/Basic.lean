@@ -34,7 +34,6 @@ protected theorem congr (h : ∀ z, f z = g z) : w f = w g := congrArg w (funext
 @[gcongr] theorem mono' (b : Bdd f) (b' : Bdd g) (h : ∀ z, f z ≤ g z) : w f ≤ w g := w.mono h b b'
 
 theorem le_mass_mul (h : ∀ z, f z ≤ c) (b : Bdd f := by fun_prop) : w f ≤ w.mass * c := by simpa using w.mono h
-theorem mass_mul_le (h : ∀ z, c ≤ f z) (b : Bdd f := by fun_prop) : w.mass * c ≤ w f := by simpa using w.mono h
 theorem abs_le_mass_mul (h : ∀ z, |f z| ≤ c) : |w f| ≤ w.mass * c := have b : Bdd f := ⟨c, h⟩; (w.abs_le b).trans (w.le_mass_mul h b.abs)
 theorem le_const [w.IsMean] (h : ∀ z, f z ≤ c) (b : Bdd f := by fun_prop) : w f ≤ c := by simpa using w.mono h
 theorem const_le [w.IsMean] (h : ∀ z, c ≤ f z) (b : Bdd f := by fun_prop) : c ≤ w f := by simpa using w.mono h
@@ -71,9 +70,6 @@ theorem prob_inter_add_diff (s t : Set P) : w.prob (s ∩ t) + w.prob (s \ t) = 
 
 @[simp] theorem prob_le_mass (s : Set P) : w.prob s ≤ w.mass := w.prob_univ ▸ w.prob_mono s.subset_univ
 @[simp] theorem prob_le_one [w.IsMean] (s : Set P) : w.prob s ≤ 1 := (w.prob_le_mass s).trans_eq IsMean.mass_eq
-
-theorem le_prob_inter (s t : Set P) : w.prob s - w.prob tᶜ ≤ w.prob (s ∩ t) := by
-  linarith [w.prob_inter_add_diff s t, w.prob_mono (s := s \ t) (t := tᶜ) fun _ => And.right]
 
 theorem prob_biUnion_le (u : Finset α) (s : α → Set P) : w.prob (⋃ k ∈ u, s k) ≤ ∑ k ∈ u, w.prob (s k) :=
   u.apply_union_le_sum w.prob_empty (w.prob_union_le _ _)
@@ -131,8 +127,6 @@ theorem prob_mono_ae (h : ∀ᶠ z in w.ae, z ∈ s → z ∈ t) : w.prob s ≤ 
 theorem restrict_mono (h : ∀ z ∈ s, f z ≤ g z) (b : Bdd f := by fun_prop) (b' : Bdd g := by fun_prop) : w.restrict s f ≤ w.restrict s g :=
   mono_ae _ (w.ae_restrict_iff.2 (.of_forall h))
 
-theorem restrict_congr (h : ∀ z ∈ s, f z = g z) : w.restrict s f = w.restrict s g := by simp only [restrict_apply, Set.indicator_congr h]
-
 theorem le_of_forall_pos (h : ∀ ε > 0, ∀ᶠ z in w.ae, f z ≤ g z + ε) (b : Bdd f := by fun_prop) (b' : Bdd g := by fun_prop) : w f ≤ w g := by
   refine le_of_forall_pos_le_add fun ε e => ?_
   obtain ⟨δ, d, lt⟩ := exists_pos_mul_lt e w.mass
@@ -154,14 +148,6 @@ variable [w.IsMean]
 
 theorem frequently_lt_const (h : w f < c) (b : Bdd f := by fun_prop) : ∃ᶠ z in w.ae, f z < c := w.frequently_lt (by simpa)
 theorem frequently_const_lt (h : c < w f) (b : Bdd f := by fun_prop) : ∃ᶠ z in w.ae, c < f z := w.frequently_lt (by simpa)
-
-theorem frequently_forall_lt [Fintype α] {f : α → P → ℝ} {c : α → ℝ} (p : ∀ k z, 0 ≤ f k z) (pos : ∀ k, 0 < c k) (h : ∑ k, w (f k) / c k < w.prob s)
-    (b : ∀ k, Bdd (f k) := by fun_prop) : ∃ᶠ z in w.ae, z ∈ s ∧ ∀ k, f k z < c k := fun k => h.not_ge <|
-  (w.prob_mono_ae (by simpa using k)).trans ((w.prob_exists_le fun k z => c k ≤ f k z).trans (Finset.sum_le_sum fun k _ => w.prob_ge_le (p k) (pos k) (b k)))
-
-theorem frequently_forall_lt_const [Fintype α] {f : α → P → ℝ} (p : ∀ k z, 0 ≤ f k z) (h : ∑ k, w (f k) < c) (b : ∀ k, Bdd (f k) := by fun_prop) :
-    ∃ᶠ z in w.ae, ∀ k, f k z < c :=
-  (w.frequently_lt_const ((w.map_sum ..).trans_lt h) (.sum _ b)).mono fun z h k => (Finset.single_le_sum (fun k _ => p k z) (Finset.mem_univ k)).trans_lt h
 
 end Weight
 end RankTwoForms

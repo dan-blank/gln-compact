@@ -77,8 +77,6 @@ variable {Y Z : M.Noise (int I)}
 @[gcongr] theorem Model.Noise.conj_mono (h : Y ≤ Z) : Y.conj X ≤ Z.conj X :=
   le_iff.2 fun _ k => mem_conj.2 fun σ => h (mem_conj.1 k σ)
 
-theorem Model.Noise.conj_inf : (Y ⊓ Z).conj X = Y.conj X ⊓ Z.conj X := by ext; simp [forall_and]
-
 theorem Model.Noise.conj_eq_sup : Y.conj X = Finset.univ.sup fun σ => Y.map (Conj.put σ) := by
   refine le_antisymm (le_iff.2 fun x h => ?_) (Finset.sup_le fun σ _ => map_le_iff.2 fun x h => mem_conj.2 fun τ => ?_)
   · rw [← Conj.sum_put_get_eq x]
@@ -113,9 +111,5 @@ theorem Model.Rank.gap_conj_le (r : M.Rank) (W : M.Noise (Conj I X)) :
 
 @[simp] theorem Theory.hat_conj (T : Theory I X) (Y : T.gen.Noise (int I)) : T.hat (Y.conj X) = (T.hat Y).conj X :=
   T.hat_pi (Y := fun _ => Y)
-
-theorem Pretheory.Ht.conj {T : Theory I X} {Y : T.gen.Noise (int I)} {ξ H} (h : T.Ht ξ Y H) :
-    T.Ht ξ (Y.conj X) (Fintype.card X.G * H) :=
-  (Ht.pi (Y := fun _ => Y) (H := fun _ => H) fun _ _ => h).mono (by simp [N.sum])
 
 end FiniteCoverTheory.DivisibilityMarkings

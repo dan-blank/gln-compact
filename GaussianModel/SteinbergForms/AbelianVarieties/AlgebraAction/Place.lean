@@ -147,15 +147,4 @@ theorem Over.norms (o : P.Over c) (f : P.Frobenius 1 fr) {π : F} (v : ∀ τ : 
 
 end QPlace
 
-theorem exists_over (c : Col) : ∃ (e : Qbar →+* PadicAlgCl ℓ) (h : _), (∀ a, e (embeddingQbar c.1 (algebraMap F M a)) = algebraMap ℚ_[ℓ] _ (embL 0 a)) ∧
-    ∀ K, (QPlace.ofEmb e ℓ h K).Over c := by
-  obtain ⟨e, h⟩ : ∃ e : Qbar →+* PadicAlgCl ℓ, ∀ a, e (embeddingQbar c.1 (algebraMap F M a)) = algebraMap ℚ_[ℓ] _ (embL 0 a) := by
-    have : Algebra.IsAlgebraic ℚ Qbar := AlgebraicClosure.isAlgebraic ℚ
-    let := ((embeddingQbar c.1).comp (algebraMap F M)).toAlgebra
-    let := ((algebraMap ℚ_[ℓ] (PadicAlgCl ℓ)).comp (embL 0)).toAlgebra
-    have : Algebra.IsAlgebraic F Qbar := .tower_top (K := ℚ) F
-    exact ⟨_, (IsAlgClosed.lift : Qbar →ₐ[F] PadicAlgCl ℓ).commutes⟩
-  exact ⟨e, by rw [← map_natCast (algebraMap ℚ_[ℓ] _), norm_algebraMap']; exact Padic.norm_p_lt_one, h,
-    fun _ => ⟨rfl, fun a => (congrArg nnnorm (h a)).trans (nnnorm_algebraMap' ..)⟩⟩
-
 end SteinbergForms.Abelian

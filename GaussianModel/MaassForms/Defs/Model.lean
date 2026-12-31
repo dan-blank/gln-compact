@@ -25,10 +25,6 @@ structure Curve.IsModular (C : Curve k (𝔾 ℓ) P) : Prop where
   noCrossing : ∃ M, ¬ℓ ∣ M ∧ ∀ ψ ψ' : Profile (𝔾 ℓ),
     (∀ g ∈ tsupport ψ, ∀ g' ∈ tsupport ψ', ∃ r, ∃ u ∈ U ℓ M, IsRotation r ∧ g⁻¹ * g' = real r * u) → C.NoCrossing ψ ψ'
 
-variable (ℓ) in
-structure MovesOrdinary (M p : ℕ) (f : P → P) (x : P) : Prop where
-  neighbour : ∃ t ∈ heckeSet ℓ M p, f x = t • x
-  rotation (g : G ℓ) : ∃ n > 0, ∃ r, ∃ u ∈ U ℓ M, (∀ m > 0, IsRotation (r ^ m)) ∧ f^[n] (g • x) = (real r * u) • g • x
 end
 
 variable {L : Lin} [World L] {Θ : Integers.Theta L} {Z : Flow}
@@ -59,8 +55,5 @@ structure Model (N : Cover Θ Z) where
     ∀ E E' : Divisor (𝔾 ℓ) P, (∀ x, E' (τ z x) = Z.exp z * E x) → T'.K E' = N.act z (T.K E)
 
 attribute [instance] Model.action Model.points
-
-def Model.OrdinaryAt {N : Cover Θ Z} (𝓜 : Model ℓ N) (s : Set ℕ) : Prop := ∀ M, ¬ℓ ∣ M → ∀ᶠ p in atTop, p.Prime → p ∈ s →
-  ∀ z, IsFrobenius N p z → ∃ x, MovesOrdinary ℓ M p (𝓜.τ z) x
 
 end Maass

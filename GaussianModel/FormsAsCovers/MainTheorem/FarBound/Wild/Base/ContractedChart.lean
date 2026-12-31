@@ -19,14 +19,4 @@ theorem legs_mild {A : (chained T full).counted.Atlas} (Y slow mem) : (legs A G 
     sup_mild ⟨(convex_val k φ).2, fun p f => neg_nonpos.2 (l p f), hasPole_legs G _ m⟩ (zero_mem _)
   add_mem (plus (fun _ f => (legs_nonneg k G f).1) (.inr (.inr rfl))) (plus (fun _ f => (legs_nonneg k G f).2) (.inr (.inl rfl)))
 
-theorem exists_chart {ι : Type} [Finite ι] {E} {s : ι → Option ℝ} {W : ∀ i, Witness G E (s i)} (h : ∀ i, (W i).IsLayered) : letI deg φ := -orders (chain T full) φ
-    ∃ D ∈ mild (chain T full), ∀ i, (∀ φ ∈ insert (W i).u (insert (W i).z (Set.range (W i).w)), deg φ ≤ D) ∧
-      ∀ {A : (chained T full).counted.Atlas} (sub : E ≤ exponents A) (Y slow mem) {D'} (c l), D ≤ D' →
-        letI x (φ : regular E) := ((monomials A Y).x ⟨φ, sub φ.2.1⟩).1; ((legs_over A G Y slow mem).wider (D := D') c l).Cuts (x (W i).u) (x (W i).z) (x <| (W i).w ·) := by
-  choose D m le cuts using fun i => h i (isChains T full)
-  refine (exists_mild (Set.finite_range D) (Set.range_subset_iff.2 m)).imp fun _ => .imp_right fun top i => ?_
-  refine ⟨fun φ k => (le i φ k).trans (top _ ⟨i, rfl⟩), fun {A} sub Y slow mem _ c l k => ?_⟩
-  have is (φ : regular E) := (monomials A Y).is ⟨φ, sub φ.2.1⟩
-  exact cuts i ((legs_over A G Y slow mem).over_wider c l) rfl rfl (le_sup_of_le_right ((top _ ⟨i, rfl⟩).trans k)) (is _) (is _) fun _ => is _
-
 end FormsAsCovers.Summit.Far.Wild.Base

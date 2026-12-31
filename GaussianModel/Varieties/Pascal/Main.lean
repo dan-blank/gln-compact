@@ -53,14 +53,6 @@ theorem tendsto_rank (A : Matrix α β (Λ × Qbar × ℝ ⊕ ℤ)) : ∃ r : �
 
 def good : Filter (L.Place × Z) := sSup {l | IsGood germs gal l}
 
-theorem isGood : IsGood germs gal good where
-  fixes := eventually_sSup.2 fun _ h => h.fixes
-  one_le := eventually_sSup.2 fun _ h => h.one_le
-  acts n := eventually_sSup.2 fun _ h => h.acts n
-  vanishes n := eventually_sSup.2 fun _ h => h.vanishes n
-  lossless a b _ m := mem_sSup.2 fun _ h => h.lossless a b m
-  lines A u _ _ b e := eventually_sSup.2 fun _ h => h.lines A u b e
-
 theorem le_good {l} (h : IsGood germsOf (galOf ·) l) : l ≤ good := le_sSup (by rwa [Set.mem_ofPred, germs, funext gal_eq])
 
 theorem exists_frobenius : ∀ᶠ x in likely Θ.primes, ∃ z, modulus z = x.1 ∧ Fixes z x.2 := eventually_period.mono fun x h => by
@@ -68,18 +60,9 @@ theorem exists_frobenius : ∀ᶠ x in likely Θ.primes, ∃ z, modulus z = x.1 
   refine ⟨(.ofAdd (Real.log x.1), g), Real.exp_log (prime_pos _), fun _ _ B m => ?_⟩
   simpa [act_apply, ← galExt.mul_apply _ _ m, galExt.one_apply m] using e (galExt.mem g⁻¹ m)
 
-theorem tendsto_frobenius : Tendsto (fun x : (PrimePlace L × Z) × ℕ => (x.1.1.2, x.1.2 ^ x.2)) (frobenius ×ˢ ⊤) good := le_good isGood_frobenius
-
 theorem congruent_frobenius (s : Finset Qbar) : ∀ᶠ x in frobenius, ∃ O : Subring Qbar, ActsAt x.1.2 O ∧
     ∀ a ∈ s, ∀ j : ℕ, gal (x.2 ^ j) a ∈ O ∧ ∃ c ∈ O, gal (x.2 ^ j) a ^ (x.1.1 : ℕ) ^ j = a + (x.1.1 : ℕ) * c := by
   simp only [gal_eq]
   exact (eventually_part s (Q := fun _ _ O v => ActsAt v O) fun _ _ _ h => h.ae_value.mono fun _ h p => actsAt_of (h p)).mono fun _ ⟨_, h⟩ => h
-
-theorem exists_giant {P : L.Place × Z → Prop} (h : ∀ᶠ x in good, P x) : ∃ v t, IsLargePrimePlace v t ∧ t < 1 ∧ (∀ d ≠ 0, ActsAt v (away d)) ∧ P (v, 1) := by
-  obtain ⟨I, f, _, v, calm, giant⟩ := exists_lossless_remote_places
-  obtain ⟨i, h⟩ := (eventually_map.1 (h.filter_mono (le_good (isGood_of_lossless_remote calm giant)))).exists
-  obtain ⟨remote, a, pos, k⟩ := giant i
-  obtain ⟨t, m, k⟩ := k.exists_ratio remote
-  exact ⟨v i, t, ⟨pos.trans_le m.1, fun δ p => by simpa [primeIntervalProduct] using (vanishesAt_iff admissible_primeIntervalProduct).2 (k δ p)⟩, by linarith [m.2], fun _ _ => remote.actsAt _, h⟩
 
 end GaussianVarieties.Ground

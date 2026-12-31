@@ -68,8 +68,6 @@ abbrev slight : (square S).Slight where
   right w _ := Amalgam.slight_right w
   poly := Amalgam.Slight.poly
 
-theorem thick_eq : (slight S R).Thick 4⁻¹ = Resists S R := rfl
-
 theorem exists_lift (i) : ∃ φ : Op (SquareField L n) →ₒ S.G, ∀ s, φ (sqX L n s) = S.x (B.T.f i s) ∧ φ (emb 𝔽 _ s) = S.y (B.T.f i s) := by
   obtain ⟨φ, a, b⟩ := (isPair_sq 𝓖).exists_hom (a' := (S.x.comp (B.T.f i)).toRingHom) (c' := (S.y.comp (B.T.f i)).toRingHom) (isAmenable 𝓖 B.two)
     ⟨fun a => let ⟨b, e⟩ := B.T.legs i a; by simpa [e] using S.agree b, free_hom _, fun {z _ _} p h t => by

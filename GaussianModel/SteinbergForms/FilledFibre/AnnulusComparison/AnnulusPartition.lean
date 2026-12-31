@@ -76,9 +76,6 @@ theorem OfLabels.null_slice (i : OfLabels (leafLattice P) J (· ∈ A)) (z : haa
   change k⁻¹ * (flip (flip.symm ((1, k) : Pos P))).2 ∈ Points.level n J
   simp
 
-theorem _root_.SteinbergForms.Crossing.IsForm.isOpen_labels {a φ} (f : Crossing.IsForm a φ) (j s) : IsOpen (Crossing.labels P φ j s) :=
-  have := f.continuous; isOpen_lt continuous_const (by fun_prop)
-
 theorem _root_.SteinbergForms.Filling.Stokes.Passage.cuts_labels {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ K] {Λ : FilledFibreOverMultiple.Leaves P K} {S : Shared Λ.setting} {𝒦 X j}
     {Y : Fin 2 → Stokes.Built 𝒦 S} (p : Passage Y X) (kind : ∀ y ∈ X.A.set 0, HasKind j y) (big : (10 * n) ^ 6 ≤ ℓ) (o : IsOpen A)
     (inv : ∀ {J}, j ∈ J → OfLabels (leafLattice P) J (· ∈ A)) (null : haar P (frontier A) = 0) :

@@ -104,32 +104,6 @@ theorem cell_anti (m : MeasurableSet Z) (m' : MeasurableSet Z') (a : Measurable 
   box_eq_zero_of_le (mem_cell.1 h r) u (measurableSet_above m' a' r)
     (fun x i => ⟨l (v x i.1).1, (le_max_iff.1 ((v x i.1).2.trans (k _))).resolve_right p.not_ge⟩) e le_rfl
 
-theorem full_cell : Lam.Full (cell L Z z η A) := .iInf fun _ => .ker _
-
-theorem cell_iUnion [Finite ι] {Z : ι → Set G} (m : ∀ k, MeasurableSet (Z k)) (a : Measurable A) : cell L (⋃ k, Z k) z η A = ⨅ k, cell L (Z k) z η A := by
-  have := Fintype.ofFinite ι
-  exact le_antisymm (le_iInf fun k => cell_anti (m k) (.iUnion m) a a (Set.subset_iUnion ..) le_rfl (by simp)) fun s h => mem_cell.2 fun r =>
-    box_eq_zero_of_cover (F := .univ) (measurableSet_above (.iUnion m) a r) (fun k _ => measurableSet_above (m k) a r) (by simp [Set.iUnion_prod_const])
-      fun k _ => mem_cell.1 ((Submodule.mem_iInf _).1 h k) r
-
-theorem cell_union (m : MeasurableSet Z) (m' : MeasurableSet Z') (a : Measurable A) : cell L (Z ∪ Z') z η A = cell L Z z η A ⊓ cell L Z' z η A := by
-  rw [Set.union_eq_iUnion, cell_iUnion (by simp [m, m']) a, iInf_bool_eq]; rfl
-
-theorem cell_sup (m : MeasurableSet Z) (a : Measurable A) (a' : Measurable A') : cell L Z z η (A ⊔ A') = cell L Z z η A ⊓ cell L Z z η A' :=
-  le_antisymm (le_inf (cell_anti m m a (a.sup a') le_rfl le_rfl (by simp)) (cell_anti m m a' (a.sup a') le_rfl le_rfl (by simp))) fun s h =>
-    mem_cell.2 fun r => box_eq_zero_of_cover (F := .univ) (T := fun b => Z ×ˢ {u | r ≤ cond b A A' (-u)}) (measurableSet_above m (a.sup a') r)
-      (by simp [measurableSet_above, m, a, a']) (fun x ⟨⟨p, q⟩, _⟩ => by simpa [p, or_comm] using q)
-      (by rintro ⟨⟩ _; exacts [mem_cell.1 h.2 r, mem_cell.1 h.1 r])
-
-theorem only_mem_cell (h : s ∈ cell L Z z η A) (m : MeasurableSet Z) (a : Measurable A) (k : MeasurableSet S) : L.only S s ∈ cell L Z z η A :=
-  mem_cell.2 fun r => by
-    have u := measurableSet_above m a r
-    rw [box_only u k, Set.inter_comm, ← only_box k u, mem_cell.1 h, map_zero]
-
-theorem only_mem_cell_iff (m : MeasurableSet Z) (m' : MeasurableSet Z') (a : Measurable A) :
-    L.only (Z' ×ˢ .univ) s ∈ cell L Z z η A ↔ s ∈ cell L (Z ∩ Z') z η A := by
-  simp only [mem_cell, box_only (measurableSet_above m a _) (m'.prod .univ), Set.prod_inter_prod, Set.inter_univ]
-
 theorem cell_eq_iInf (m : MeasurableSet Z) (a : Measurable A) {F : Finset ℝ} (h : ∀ u, 0 < A u → A u ∈ F) :
     cell L Z z η A = ⨅ r ∈ F, LinearMap.ker (box L (Z ×ˢ {u | A (-u) = r}) z η r) := by
   have k := measurableSet_layer m a

@@ -71,8 +71,6 @@ structure IsSlower (C : H.base.Small) {A₀ : W.Atlas} (R : Footed 𝓖 A₀.mod
 
 abbrev charts (A₀ A : W.Atlas) : Charts A.model.line := letI X := A₀.model.line; @Charts.mk _ _ _ _ X.E X.group X.module X.chart X.val X.unit X.mono X.dense X.vol_eq
 
-theorem charts_model (A₀ A : W.Atlas) : (charts A₀ A).model = A₀.model.line := rfl
-
 theorem eventually_exponent {A : W.Atlas} {ψ} : ψ ∈ exponents A ↔ ∀ᶠ m in atTop, ψ ∈ (A.piece m).V :=
   (Submodule.mem_iSup_of_directed _ A.mono.directed_le).trans ⟨fun h => eventually_atTop.2 (h.imp fun _ i _ l => A.mono l i), (·.exists)⟩
 

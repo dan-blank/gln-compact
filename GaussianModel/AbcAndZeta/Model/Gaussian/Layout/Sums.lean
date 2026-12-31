@@ -62,12 +62,6 @@ namespace Gaussian.Layout
 
 variable [Fintype Ω] [Fintype ι] [DecidableEq ι] {L : Layout Ω} {μ : Ω → K} {b : ℝ}
 
-theorem size_ite_graph {L : Layout (Ω × ι)} {μ : Ω × ι → K} (f : Ω → ι) :
-    L.size F (fun s => if s.2 = f s.1 then μ s else 0) =
-      (L.comap fun ω => (ω, f ω)).size F fun ω => μ (ω, f ω) :=
-  size_eq_of_injective F (fun _ _ => congrArg Prod.fst) (fun s hs => ⟨s.1, by grind⟩) (by simp)
-    fun _ _ _ _ _ => .rfl
-
 omit [DecidableEq ι] in
 variable (L ι) in
 abbrev indexed : Layout (Ω × ι) := L.prod (constOn L.support ⊥)

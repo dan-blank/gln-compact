@@ -45,13 +45,6 @@ theorem hull_mono (A : Ω.Sub Unit) (l : 0 ≤ Λ) (h : Λ ≤ Λ') : hull A Λ 
 theorem hull_anti (h : A ≤ B) (l : 0 ≤ Λ) : hull B Λ ≤ hull A Λ :=
   le_hull fun K n => (cost_hull_le_hullFunctional B l n).trans (by unfold cost; gcongr)
 
-theorem concaveOn_hull (A : Ω.Sub Unit) : ConcaveOn ℝ (.Ici 0) (hull A) :=
-  ⟨convex_Ici 0, fun x hx y hy a b ha hb e => le_hull fun K n => by
-    have u := mul_le_mul_of_nonneg_left (cost_hull_le_hullFunctional A hx n) ha
-    have v := mul_le_mul_of_nonneg_left (cost_hull_le_hullFunctional A hy n) hb
-    simp only [cost, smul_eq_mul] at *
-    linear_combination u + v + (1 - rk K) * e⟩
-
 @[simp] theorem hull_perm (g : Equiv.Perm Site) (A : Ω.Sub Unit) : hull (perm g A) = hull A := by
   ext Λ
   let f (K : {K : Ω.Sub Unit // Neutral K}) : {K : Ω.Sub Unit // Neutral K} := ⟨perm g K.1, by simpa using K.2⟩
@@ -81,14 +74,9 @@ theorem hull_le (l : 0 ≤ Λ') : hull A Λ' ≤ hull A Λ + (Λ' - Λ) * exc K 
   have := cost_hull_le_hullFunctional A l k.neutral
   rw [← k.valueEqHullCost]; unfold cost at *; linarith
 
-theorem corank_le : 1 - rk K ≤ hull A Λ := k.valueEqHullCost ▸ le_add_of_nonneg_right (mul_nonneg k.nonneg (exc_nonneg ..))
-
 theorem excess_le_mul_excess_sup (n : Neutral X) : exc X K ≤ Λ * exc X (K ⊔ A) := by
   have := k.le (Neutral.sup n k.neutral)
   simp only [cost, exc, sup_assoc] at *; linarith
-
-theorem excess_le_mul_excess_of_neutral (n : Neutral X) : exc X K ≤ Λ * exc X A :=
-  (k.excess_le_mul_excess_sup n).trans (mul_le_mul_of_nonneg_left (excess_mono₃ le_rfl le_sup_right) k.nonneg)
 
 theorem mul_sub_le_excess (n : Neutral X) : Λ * (exc K A - exc (K ⊓ X) A) ≤ exc K X := by
   have := k.le (Neutral.inf k.neutral n)
@@ -104,11 +92,6 @@ theorem anti (k' : IsMinimiser A Λ' K') (l : Λ < Λ') : K' ≤ K := by
   exact excess_eq_zero₂.1 (e.antisymm (exc_nonneg ..))
 
 end IsMinimiser
-
-theorem exists_minimiser_off {T : Set Site} (c : T.Countable) (o : On Tᶜ A) (l : 0 ≤ Λ) : ∃ K, IsMinimiser A Λ K ∧ On Tᶜ K := by
-  obtain ⟨K, k⟩ := exists_minimiser A l
-  obtain ⟨g, e, h⟩ := exists_perm_off c o K
-  exact ⟨_, e ▸ k.perm g, h⟩
 
 theorem HasMultiplicity.perm {ε m : ℝ} (h : HasMultiplicity ε A m) (g : Equiv.Perm Site) : HasMultiplicity ε (perm g A) m :=
   ⟨by simpa using h.le_hull, by simpa using h.hull_le⟩

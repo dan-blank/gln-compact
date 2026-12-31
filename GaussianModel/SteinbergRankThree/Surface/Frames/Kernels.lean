@@ -40,9 +40,6 @@ theorem tendsto_K {l : Filter I} {φ : I → Profile G} (t : Tendsto (fun i => (
 theorem continuous_K_smul (ψ) : Continuous fun g : G => T.K (g • x) ψ := by
   simp only [T.K_smul]; exact continuous_iff_continuousAt.2 fun g => T.tendsto_K x (ψ.tendsto_areaDist_about g)
 
-theorem continuous_K_translate (ψ : Profile G) : Continuous fun g : G => T.K x (g • ψ) :=
-  continuous_iff_continuousAt.2 fun g => T.tendsto_K x (ψ.tendsto_areaDist_translate g)
-
 theorem tendsto_K_lower (ψ : Profile G) : Tendsto (fun δ => T.K x (ψ.lower δ)) (𝓝 0) (𝓝 (T.K x ψ)) := by
   simpa using T.tendsto_K x (ψ.tendsto_areaDist_lower 0)
 
@@ -51,9 +48,6 @@ theorem eventually_K_lower (ψ : Profile G) (e : 0 < ε) : ∀ᶠ δ in 𝓝 0, 
 
 theorem eventually_K_smul (ψ) (e : 0 < ε) : ∀ᶠ g : G in 𝓝 1, ∀ x, dist (T.K (g • x) ψ) (T.K x ψ) < ε := by
   simpa [T.K_smul] using T.eventually_K (ψ.tendsto_areaDist_about 1) e
-
-theorem eventually_K_translate (ψ : Profile G) (e : 0 < ε) : ∀ᶠ g : G in 𝓝 1, ∀ x, dist (T.K x (g • ψ)) (T.K x ψ) < ε := by
-  simpa using T.eventually_K (ψ.tendsto_areaDist_translate 1) e
 
 theorem K_smul_of_fixes {U : Level G} (f : U.Fixes ψ) {u} (m : u ∈ U) : T.K (u • x) ψ = T.K x ψ := by rw [T.K_smul, Level.fixes_iff_about.1 f u m]
 

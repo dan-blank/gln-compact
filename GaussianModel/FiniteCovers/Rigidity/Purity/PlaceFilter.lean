@@ -42,9 +42,6 @@ theorem usual_of_primes {P : PrimePlace L → Prop} (r : Tendsto ξ atTop atTop)
   let ⟨a, k⟩ := eventually_log h
   usual_of_ae ((r.eventually_gt_atTop (a + B)).mono fun j l p m => k p (by linarith [neg_le_of_abs_le m]))
 
-theorem usual_shift {ξ' B'} {P : ℕ × PrimePlace L → Prop} (h : ∀ᶠ x in usual D ξ B, P x) (l : ∀ j, |ξ' j - ξ j| + B' ≤ B) : ∀ᶠ x in usual D ξ' B', P x :=
-  usual_iff.2 <| rarely_mono (usual_iff.1 h) fun j ω => .imp_left fun k => by linarith [l j, abs_sub_le (Real.log ω.1) (ξ' j) (ξ j)]
-
 theorem finite_log_le (a : ℝ) : {p : Nat.Primes | Real.log p ≤ a}.Finite :=
   ((Set.finite_le_nat ⌊Real.exp a⌋₊).preimage Nat.Primes.coe_nat_injective.injOn).subset fun p h =>
     Nat.le_floor ((Real.log_le_iff_le_exp (mod_cast p.2.pos)).1 h)

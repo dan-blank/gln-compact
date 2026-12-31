@@ -19,17 +19,6 @@ theorem stronglyMeasurable_of_chain (c : ∀ s t, A s ≤ A t ∨ A t ≤ A s) (
   funext t
   rw [← dist_eq_zero, d, e]; exact dist_self _
 
-theorem _root_.Continuous.stronglyMeasurable_of_separable [TopologicalSpace T] [OpensMeasurableSpace T] [TopologicalSpace.SeparableSpace T]
-    (c : Continuous A) : StronglyMeasurable A := by
-  borelize α
-  exact stronglyMeasurable_iff_measurable_separable.2 ⟨c.measurable, TopologicalSpace.isSeparable_range c⟩
-
-theorem _root_.Continuous.stronglyMeasurable_of_sigmaCompact [TopologicalSpace T] [OpensMeasurableSpace T] [SigmaCompactSpace T]
-    (c : Continuous A) : StronglyMeasurable A := by
-  borelize α
-  obtain ⟨K, k, e⟩ := isSigmaCompact_range c
-  exact stronglyMeasurable_iff_measurable_separable.2 ⟨c.measurable, e ▸ .iUnion fun n => (k n).isSeparable⟩
-
 variable [TopologicalSpace T] [BorelSpace T] [LinearOrder T] [OrderClosedTopology T]
 
 theorem _root_.Monotone.stronglyMeasurable (h : Monotone A) : StronglyMeasurable A :=
@@ -128,15 +117,7 @@ protected theorem finsetSup {s : Finset β} {A : T → β → L.Sub ι} {X : β 
   | cons a s _ k => simpa only [Finset.sup_cons] using (h a (by simp)).sup (k fun a m => h a (by simp [m]))
 
 theorem rk_inf (h : u.HasIntegral A X) (o : u.Off Y) : rk (X ⊓ Y) = ∫ t, rk (A t ⊓ Y) ∂u.law := (h.inf (hasIntegral_const o)).rk_eq
-theorem exc_left_eq_integral (h : u.HasIntegral A X) (o : u.Off Y) : exc X Y = ∫ t, exc (A t) Y ∂u.law := h.exc_eq_integral (hasIntegral_const o)
 theorem exc_right_eq_integral (h : u.HasIntegral A X) (o : u.Off Y) : exc Y X = ∫ t, exc Y (A t) ∂u.law := (hasIntegral_const o).exc_eq_integral h
-theorem dist_left (h : u.HasIntegral A X) (o : u.Off Y) : dist X Y = ∫ t, dist (A t) Y ∂u.law := h.dist_eq (hasIntegral_const o)
-
-theorem rk_eq_const (h : u.HasIntegral A X) (e : ∀ t, rk (A t) = c) : rk X = c := by simp [h.rk_eq, e]
-
-theorem exc_le_of_ae_le (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (l : ∀ᵐ t ∂u.law, exc (A t) (B t) ≤ c) : exc X Y ≤ c := by
-  simpa [h.exc_eq_integral k] using integral_mono_ae (integrable_excess₃ h.measurable k.measurable) (integrable_const c) l
-
 theorem dist_le (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (l : ∀ᵐ t ∂u.law, dist (A t) (B t) ≤ c) : dist X Y ≤ c := by
   simpa [h.dist_eq k] using integral_mono_ae (integrable_dist h.measurable k.measurable) (integrable_const c) l
 
@@ -197,25 +178,6 @@ protected theorem point (h : u.HasIntegral A X) (ξ : Point L L') {v : Label L' 
     (law_eq_of_rk_eq fun V => e V ▸ ξ.rk_eq _) (fun t V => e V ▸ (h.apart t V).imp fun _ => .imp ξ.on ξ.on)
     fun _ _ _ _ => ξ.map_mix (fun _ => e _) fun _ => off_partition (h.off _)
 
-theorem fubini {v : Label L U} {i} {A : T × U → L.Sub ι} (h : (u.prod v i).HasIntegral A X) (o : u.In (On S)) (o' : v.In (On Sᶜ))
-    (a : ∀ p, On Sᶜ (A p)) (a' : ∀ p, v.Off (A p)) : u.HasIntegral (fun t => v.integral fun s => A (t, s)) X := by
-  classical
-  obtain ⟨C, -, l, x, r⟩ := h.exists_seq
-  have r n : ∀ Z ∈ (C n).range, On Sᶜ Z ∧ v.Off Z := SimpleFunc.forall_mem_range.2 fun p => let ⟨s, e⟩ := r n p; e ▸ ⟨a s, a' s⟩
-  have k t := hasIntegral_of_off (u := v) (A := fun s => A (t, s)) (h.measurable.comp_measurable measurable_prodMk_left) fun _ => a' _
-  let Y n t := (C n).range.sup fun Z => Z ⊓ (v (Prod.mk t ⁻¹' C n ⁻¹' {Z})).pow ι
-  have outer n : u.HasIntegral (Y n) ((u.prod v i).sum (C n)) :=
-    .finsetSup fun Z m => (hasIntegral_on o (r n Z m).1).inf (u.hasIntegral_prod v i ((C n).measurableSet_fiber Z)).pow
-  have inner n t : v.HasIntegral (fun s => C n (t, s)) (Y n t) := by
-    refine .congr (.finsetSup (A := fun s Z => Z ⊓ if s ∈ Prod.mk t ⁻¹' C n ⁻¹' {Z} then ⊤ else ⊥) fun Z m =>
-      (hasIntegral_const (r n Z m).2).inf (v.hasIntegral_event (measurable_prodMk_left ((C n).measurableSet_fiber Z)))) fun s => ?_
-    exact le_antisymm (Finset.sup_le fun Z _ => by split_ifs with e; exacts [inf_le_left.trans (ge_of_eq e), by simp])
-      (Finset.le_sup_of_le ((C n).mem_range_self (t, s)) (by simp))
-  have l t := (k t).tendsto (inner · t) fun _ => l _
-  have j := hasIntegral (stronglyMeasurable_of_tendsto _ (fun n => (outer n).measurable) (tendsto_pi_nhds.2 l)) o
-    fun t => (k t).mem (On.closed _) o' fun _ => a _
-  exact ⟨j.1, tendsto_nhds_unique (j.tendsto outer l) x⟩
-
 theorem mem_of_ae (h : u.HasIntegral A X) (c : P.Closed) (p : u.In P) (a : ∀ᵐ t ∂u.law, P (A t)) : P X := by
   classical
   borelize (L.Sub ι)
@@ -243,10 +205,6 @@ theorem mem_iff {F : SubField L} (h : u.HasIntegral A X) (p : u.In F.toClass) : 
   refine measure_mono_null (fun t n => ?_) ((measure_biUnion_null_iff c).2 fun s _ => e s s.2)
   obtain ⟨s, m, l⟩ := mem_iUnion₂.1 (i.ge (mem_iUnion.2 ⟨⟨t, n⟩, Metric.mem_ball_self (e0 t n)⟩))
   exact mem_iUnion₂.2 ⟨s, m, l⟩
-
-theorem mem_iff_of_continuous [TopologicalSpace T] {F : SubField L} (h : u.HasIntegral A X) (p : u.In F.toClass) (c : Continuous A)
-    (o : u.law.IsOpenPosMeasure) : F X ↔ ∀ t, F (A t) :=
-  ⟨fun x t => ((F.closed ι).preimage c).closure_subset (Measure.dense_of_ae ((h.mem_iff p).1 x) t), h.mem F.closed p⟩
 
 end HasIntegral
 end GaussianFoundations.Galois.Label

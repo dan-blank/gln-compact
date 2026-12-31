@@ -14,12 +14,6 @@ theorem main : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (Θ : 
   obtain ⟨_, E, _⟩ := G.exists_of_finally G.finally_packets
   exact ⟨L, _, _, _, Θ, F, l, s.appendix, G.mainTheorems, Consequences.hasFieldsOfMotives G E, fun _ _ _ _ _ _ R => s.spread.ord_eq R⟩
 
-theorem field_of_motives : Consequences.FieldOfMotives :=
-  let ⟨L, _, _, _, Θ, F, l, a, m, f, _⟩ := main
-  let ⟨Z, M, h⟩ := m.extensions
-  let ⟨⟨E, e⟩, t⟩ := h Z M le_rfl
-  ⟨L, _, _, _, Θ, F, l, a, ⟨Z, E, t E e⟩, f⟩
-
 private theorem all : IntegerTraces ∧ Weights ∧ Consequences.Theorems ∧ Consequences.LFunctions := by
   obtain ⟨L, _, _, _, Θ, F, G⟩ := exists_ground
   obtain ⟨i, -, w⟩ := G.sections

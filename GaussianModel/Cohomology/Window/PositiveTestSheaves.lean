@@ -114,13 +114,6 @@ theorem exists_universal {E : Type} [Ring E] [Algebra k E] (G : Window X E) : �
       rw [← against_diagonal, ← diag]
       exact congrArg _ (congrArg _ q)
 
-variable (W) in
-theorem exists_positive : ∃ n : ℕ, ∃ ε > (0 : ℝ), ∀ (R : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R], Full R → ∀ x : ClassSpace X R, ‖x‖ ≤ ε →
-    ∃ a : Matrix (Fin (2 * n)) (Fin (2 * n)) (R ⊗[k] B), W.Positive a n x := by
-  obtain ⟨E, _, _, _, G, ε, pos, ex⟩ := exists_complete X
-  obtain ⟨n, -, a, h⟩ := W.exists_universal G
-  exact ⟨n, ε, pos, fun R _ _ _ _ f x l => let ⟨γ, r, e⟩ := ex R f x l; ⟨_, e ▸ h R γ r⟩⟩
-
 theorem Positive.compress {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι] {a : Matrix ι ι (R ⊗[k] B)} {c : ℝ} {x : ClassSpace X R}
     (H : W.Positive a (Fintype.card ι * c) ((Fintype.card ι : ℝ) • x)) {T} (e : IsConjugateToScalar a T) : W.Positive (.of fun _ _ : Unit => T) c x := by
   have n : (Fintype.card ι : ℝ) ≠ 0 := by simp

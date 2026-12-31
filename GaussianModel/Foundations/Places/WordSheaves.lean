@@ -20,8 +20,6 @@ theorem words_rel (R : L.Sheaf Unit → L.Sheaf Unit → Prop) (top : R ⊤ ⊤)
     cases k
     exacts [top, sup (ih _) (mul (ih _) (h m (by omega)))]
 
-theorem words_congr (h : ∀ i < m, I i = I' i) (k) : words I m k = words I' m k := words_rel Eq rfl rfl (congrArg₂ _) (congrArg₂ _) h k
-
 @[simp] theorem move_words (g) (I : ℕ → L.Sheaf Unit) (m k) : move g (words I m k) = words (fun i => move g (I i)) m k :=
   words_rel (move g · = ·) (by simp) (by simp) (by simp +contextual) (by simp +contextual) (fun _ _ => rfl) k
 
@@ -33,11 +31,6 @@ theorem apart_words (h : ∀ i < m, Sheaf.Apart (I i) F) (k) : Sheaf.Apart (word
 
 theorem apart_sorted (h : ∀ i < m, Sheaf.Apart (I i) F) (k) : Sheaf.Apart (sorted I m k) F :=
   sorted_induction (Sheaf.Apart · F) (by simp) (by simp) .sup_left .inf_left h k
-
-theorem words_eq_bot (I : ℕ → L.Sheaf Unit) (h : m < k) : words I m k = ⊥ := by
-  induction m generalizing k with
-  | zero => cases k <;> simp_all
-  | succ m ih => obtain _ | k := k; omega; rw [words_succ, ih (by omega), ih (by omega)]; simp
 
 theorem words_le_sorted (I : ℕ → L.Sheaf Unit) (m k) : words I m k ≤ sorted I m k := by
   induction m generalizing k with
@@ -72,23 +65,6 @@ theorem separate_iff : Separate I m ↔ ∀ j < m, ∀ i < j, Sheaf.Apart (I i) 
 
 theorem Separate.last (h : Separate I (m + 1)) : ∀ i < m, Sheaf.Apart (I i) (I m) := separate_iff.1 h m m.lt_succ_self
 
-theorem exists_separate (I : L.Sheaf Unit) (F : L.Sheaf ι) (m) :
-    ∃ g : ℕ → Equiv.Perm Site, Separate (fun i => move (g i) I) m ∧ ∀ i < m, Sheaf.Apart (move (g i) I) F := by
-  induction m with
-  | zero => exact ⟨1, by simp [separate_iff]⟩
-  | succ m ih =>
-    obtain ⟨g, s, a⟩ := ih
-    obtain ⟨S, c, l⟩ := exists_lies_family fun i => move (g i) I
-    obtain ⟨S', c', l'⟩ := exists_lies F
-    obtain ⟨T, d, k⟩ := exists_lies I
-    obtain ⟨h, -, e⟩ := Lies.exists_move (F := (⊤ : L.Sheaf Unit)) (S := ∅) (by simp) (c.union c') (by simp) d
-    refine ⟨fun i => if i < m then g i else h, separate_iff.2 fun j hj i hi => ?_, fun i _ => ?_⟩ <;> dsimp only
-    · rw [ite_eq_left (show i < m by omega)]
-      split_ifs with c
-      exacts [separate_iff.1 s j c i hi, Lies.apart (Lies.inl (l i)) (Lies.image k h) e]
-    · split_ifs with c
-      exacts [a i c, (Lies.apart (Lies.inr l') (Lies.image k h) e).symm]
-
 theorem sat_sorted (I : ℕ → L.Sheaf ι) (m k) : sat (sorted I m k) = sorted (fun i => sat (I i)) m k :=
   map_sorted (fun F : L.Sheaf ι => sat F) (by simp) (by simp) (by simp) (by simp) I m k
 
@@ -113,17 +89,9 @@ theorem prod_le_words (h : Separate I m) {t : Finset ℕ} (ht : t ⊆ range m) (
   rw [words_eq_sup h]
   exact le_sup_of_le (mem_powersetCard.2 ⟨l.trans ht, e⟩) (prod_anti l)
 
-theorem words_antitone (h : Separate I m) : Antitone (words I m) := fun j k l => by
-  rw [words_eq_sup h]
-  exact Finset.sup_le fun t ht => prod_le_words h (mem_powersetCard.1 ht).1 (l.trans (mem_powersetCard.1 ht).2.ge)
-
 variable {e : Fin m → ℝ≥0∞} {a : ℝ≥0∞}
 
 theorem le_wordOrder_iff : a ≤ wordOrder k e ↔ ∀ t : Finset (Fin m), #t = k → a ≤ ∑ i ∈ t, e i := by simp [wordOrder]
-
-theorem wordOrder_le {t : Finset (Fin m)} (h : k ≤ #t) : wordOrder k e ≤ ∑ i ∈ t, e i := by
-  obtain ⟨s, l, c⟩ := exists_subset_card_eq h
-  exact (le_wordOrder_iff.1 le_rfl s c).trans (sum_le_sum_of_subset l)
 
 @[simp] theorem wordOrder_zero (e : Fin m → ℝ≥0∞) : wordOrder 0 e = 0 := by simp [wordOrder]
 theorem wordOrder_eq_top (h : m < k) : wordOrder k e = ∞ := by rw [wordOrder, powersetCard_eq_empty.2 (by simpa), inf_empty]

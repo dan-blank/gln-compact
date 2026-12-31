@@ -95,9 +95,6 @@ theorem mono (le : 𝓢' ≤ 𝓢) : IsDirect Q mem y ν τ 𝓢' Φ := ⟨le.tr
 
 theorem zero (m : f ∈ 𝓢.sec (b - a)) (l : τ < first y a ∨ τ < first y b) : Φ a b f = 0 := h.comes.zero m l
 
-theorem truncate (l : τ' ≤ τ) : IsDirect Q mem y ν τ' 𝓢 fun a b f => if first y b ≤ τ' then Φ a b f else 0 :=
-  ⟨h.le, h.comes.truncate (fun m l => graded_eq_zero (h.le _ m) ((first_sub ..).trans_lt (sub_neg.2 l))) l⟩
-
 theorem isRep : IsRep 𝓢 Φ := h.comes.isRep fun m l => graded_eq_zero (h.le _ m) ((first_sub ..).trans_lt (sub_neg.2 l))
 
 theorem mem_sec (m : f ∈ 𝓢.sec (b - a)) : Φ a b f ∈ (sections M.X.Lim).sec (second y b - second y a) := by
@@ -119,8 +116,6 @@ theorem one_eq (a) : ∃ e ∈ consts M.X.Lim, Φ a a 1 = od e := let ⟨c, e, _
 theorem other (m : (Q.square mem).side (!y) s ∈ 𝓢.sec (b - a)) (e : first y a = first y b) : Φ a b ((Q.square mem).side (!y) s) = ev s * Φ a a 1 := by
   obtain ⟨c, eq, -, k⟩ := h.comes.exists_one a
   cases y <;> exact (k (ζ := s) m e).trans (congrArg _ eq.symm)
-
-theorem copy (g : 𝔖) (m : f ∈ 𝓢.sec (b - a)) (m' : g • f ∈ 𝓢.sec (b - a)) : Φ a b (g • f) = GaussianFoundations.TestsBoundedBy.spare g • Φ a b f := h.comes.copy g m m'
 
 theorem exists_model (le : 𝓡 ≤ sections M.X.Lim) (sub : onto Q mem y 𝓡.all ⊆ 𝓢.all) :
     ∃ π, IsModel M.X ν τ 𝓡 π ∧ ∀ a b T, ∀ s ∈ 𝓡.sec (b - a), Φ (both y a T) (both y b T) ((Q.square mem).side y s) = π a b s := by

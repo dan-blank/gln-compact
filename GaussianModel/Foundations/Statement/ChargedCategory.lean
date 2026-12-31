@@ -23,7 +23,4 @@ structure BitPermutationGraphs (L : Lin) [World L] where
   move_q {I : Finset Site} {g : Perm Site} {γ : Perm (Site → Bool)} (ξ t) : (∀ s ∉ I, g s = s) → (∀ x, γ x ∘ g = x) →
     ∀ x ∈ q ξ t, (fun i => gate γ (x i)) ∈ q (ξ.equivMapDomain g) t
 
-def BitModelWithMatricesExists : Prop := ∀ (K : Type) [Field K] [NumberField K],
-  ∃ (L : Lin) (_ : World L), Nonempty (LargeMatrices K L) ∧ Nonempty (BitPermutationGraphs L)
-
 end GaussianFoundations.Statement

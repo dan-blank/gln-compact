@@ -91,14 +91,6 @@ theorem actual_fibreAt (b : Bounded R fun i => (q i : ℝ)) (k : ∀ i, q i ≠ 
   have a := h.actual_z.const_mul (Base.bounded_log b)
   ((Actual.unit (fun i => zp_sub_log_mul_z_mem_units (k i)) ((boundedSize_zp b).sub a.size)).add a).congr fun _ _ => sub_add_cancel ..
 
-theorem actual_zp' (b : Bounded R fun i => (q i : ℝ)) (k : ∀ i, q i ≠ 0) : 𝒯.Actual fun i p => zp' (q i) p :=
-  have a := h.actual_z'.const_mul (Base.bounded_log b)
-  ((Actual.unit (fun i => zp'_unit (k i)) ((size_zp' b).sub a.size)).add a).congr fun _ _ => sub_add_cancel ..
-
-theorem actual_fibreSum {S : ι → Finset ℕ} (b : Bounded R c) (k : ∀ i, ∀ q ∈ S i, q.Prime ∧ q ≤ c i) : 𝒯.Actual fun i p => zs (S i) p :=
-  .sum_finset (u := fun _ q p => zp q p) (Base.bounded_card b fun i q m => (k i q m).2) <|
-    (h.comp (Sigma.fst (β := fun i => S i))).actual_fibreAt ((b.comp Sigma.fst).of_nonneg (fun _ => Nat.cast_nonneg _) fun x => (k _ _ x.2.2).2) fun x => (k _ _ x.2.2).1.ne_zero
-
 theorem band_plateau_null_of_le (d : 0 < δ) (l : ∀ i, -L i ≤ a i ∧ a i ≤ b i ∧ b i ≤ L i) (le : ∀ i (p : P), tauFunctional (plateau (a i) (b i) δ) p ≤ ceiling (L i) p) :
     𝒯.Slim (fun i => tauFunctional (plateau (a i) (b i) δ)) ∧ ∀ {U}, 𝒯.Slim U → (∀ i, ∀ p ∈ 𝒯.good i, U i p ≠ 0 → z' p = 0) →
       𝒯.Null fun i => cut (U i) * dv (tauFunctional (plateau (a i) (b i) δ)) := by

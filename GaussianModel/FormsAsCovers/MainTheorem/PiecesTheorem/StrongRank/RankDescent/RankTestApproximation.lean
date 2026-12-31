@@ -37,10 +37,6 @@ theorem gauge_back [NeZero d] {Q : Y.Cx H} {𝒵 𝒱 θ} (c : Covers.Cvx h) (n 
 
 theorem chi_shift (Q : Y.Cx H) {a b g : Deg H} (e : a + g = b) : ((tw _ _ g).obj Q).obj.chi a = Q.obj.chi b := by simp [← e, Axes.Large.chi]
 
-theorem twist_none (M : GrMod (Y.all.deg H) (Spaces Lᵐᵒᵖ)) : Nonempty (M.twist (0 • h) ≅ M) := ⟨GrMod.isoMk (fun g => eqToIso (congrArg M.obj (by simp))) fun a b x => by
-  have k {a' b'} (p : a' = a) (q : b' = b) : M.act a' b' x ≫ eqToHom (congrArg M.obj q) = eqToHom (congrArg M.obj p) ≫ M.act a b x := by subst p q; simp
-  exact k (by simp) (by simp)⟩
-
 theorem exists_axes_kos_le_on_ray {𝕋 : Summit.Near.EvenSiteBaseChange Y} {Γ : Values.Bed H 𝕋} {D M δ} (c : Values.Covers Γ D h n δ M) (le : k ≤ n) (l : δ ≤ η) :
     ∃ 𝔸 : Axes (Y.all.deg H) d, 𝔸.h = h ∧ ∀ a ∈ ray h k, kos Rk ((rowModuleFunctor _ _).obj M) 𝔸.cen h a ≤ .ofReal η := by
   obtain ⟨𝔸, rfl, reg⟩ := c.flaw
@@ -92,40 +88,5 @@ theorem exists_value (d k : ℕ) [NeZero d] : ∃ n : ℕ, ∃ C ≥ (0 : ℝ), 
     exact (k.and each).mono fun i k => ⟨k.2.2.2, (gauge_back (s i).nef (2 * (d + 1) + 3) (le_of_lt z)).trans (k.2.2.1 ▸ (le_div_iff₀' (Transport.cost_twist_constant_pos ..)).1 k.1)⟩
   rw [← k.2.2, k.2.1.2.1]
   exact le_of_eq_of_le (congrArg (|t i · - _|) (funext fun c => chi_shift _ (by module))) k.1
-
-set_option maxHeartbeats 800000 in
-theorem exists_close (d : ℕ) [NeZero d] : ∀ᶠ N : ℕ in atTop, ∃ C ≥ (0 : ℝ), ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {Y : X.Over} {H H'} [Fact (X.IsBig H.1)] [Fact (X.line.IsBig H'.1)]
-    {D₀ : Scales ι (X.self.all.rich H)} {D₁ : Scales ι (X.line.self.all.rich H')} {t l₀ l₁ ε} (Λ : Lined Y D₀ D₁ N 0 t l₀ l₁) (s : ∀ i, SmallSlopeLinePolarisation (D₀.h i) (D₁.h i) N ε)
-    {𝕋 : ι → Summit.Near.EvenSiteBaseChange Y} {T : ∀ i, ShiftRepresentation (𝕋 i).base.flat} (_ : ∀ i, Wheel (T i)) (κ : ι → Ranks.Kind (Y.all.deg H)), ε ∈ Set.Icc 0 1 →
-    (∀ᶠ i in D₀.𝒰, (∃ δ > (0 : ℝ), δ • H'.1 ≤ (D₁.h i).1) ∧ Transport.AreSmall X.line.self (Subtype.val '' Λ.𝒵₁ i) ((N : ℝ)⁻¹ • D₁.h i)) →
-    (∀ e : ℤˣ, Transport.Deep X.line D₀.𝒰 (H := fun _ => H') (((e : ℤ) : ℝ) • t) (Subtype.val '' Λ.𝒵₁ ·) D₁.h 1) →
-    ∃ τ : ℤˣ → Values.Ground (fun _ => H) 𝕋 → ℝ, (∀ e, Ranks.IsRank D₀.𝒰 (L := fun i => Values.stage (𝕋 i) (D₀.ample i) (κ i)) N (τ e)) ∧
-      ∀ ⦃M : Values.Ground (fun _ => H) 𝕋⦄ ⦃Γ⦄ ⦃E : ∀ i, (Y.all.axes H).Mod (𝕋 i).base.Cᵐᵒᵖ⦄ ⦃η m⦄, 0 < η → Values.IsUniform D₀.𝒰 D₀.h N Γ →
-      (∀ δ > 0, ∀ᶠ θ in 𝓝[>] 0, ∀ᶠ i in D₀.𝒰, (Generic.kind Y Λ.z (Λ.B i)).Has (D₀.h i) (E i) ∧ (Generic.kind Y Λ.z (Λ.B i)).gauge (D₀.h i) θ (E i) ≤ δ) →
-      (∀ᶠ i in D₀.𝒰, Values.Covers (Γ i) (zeroSlices (Subtype.val '' Λ.𝒵₁ i)) (D₀.h i) N η (M i) ∧ ∀ n ∈ Set.Icc 1 N, len ((M i).obj (n • D₀.h i)) + η ≤ m) →
-      (∀ᶠ i in D₀.𝒰, Joins ((rowModuleFunctor _ _).obj (M i)) (rowsOf (E i)) (ray (D₀.h i) N) η ∧ ∀ a ∈ ray (D₀.h i) N, irreg (E i) a ≤ η) →
-      |τ 1 M + τ (-1) M| ≤ 2 * N ^ 2 * (η + ε * m) ∧ ∀ e : ℤˣ, ∀ᶠ i in D₀.𝒰, |τ e M - (e : ℤ) *
-        (l₀ * (width (s i).L (slopes (Λ.a i)) * D₀.t i ((root Y H).cx ((tw _ _ ((2 * d + 3) • D₀.h i)).obj (E i)))))| ≤ (N ^ 2 + (|l₀| + |l₁|) * C) * (η + ε * m) := by
-  obtain ⟨n, C, C0, link⟩ := exists_value d 0
-  filter_upwards [exists_meter d n, eventually_gt_atTop n] with N main lt
-  refine ⟨C * N ^ 2, by positivity, fun {P ι} _ X Y H H' _ _ D₀ D₁ t l₀ l₁ ε Λ s 𝕋 T w κ mem small norm => ?_⟩
-  obtain ⟨σ, rank, near⟩ := main D₀.𝒰 (H := fun _ => H) (H' := fun _ => H') 𝕋 s T D₀.ample κ mem D₁.ample small
-  refine ⟨fun e => σ (((e : ℤ) : ℝ) • t), fun e => rank _ (norm e), fun M Γ E η m pos uniform deep cover joins => ?_⟩
-  obtain ⟨Q, value, J, ⟨low, high⟩, q, conv⟩ := near pos uniform cover
-  clear main near rank
-  replace value (e : ℤˣ) : ∀ᶠ i in D₀.𝒰, |σ (((e : ℤ) : ℝ) • t) M - (e : ℤ) * t i (Q i).obj.chi| ≤ N ^ 2 * (η + ε * m) := value _ (norm e)
-  refine ⟨?_, fun e => ?_⟩
-  · obtain ⟨i, x, y⟩ := ((value 1).and (value (-1))).exists
-    rw [abs_le] at x y ⊢; push_cast at x y ⊢; constructor <;> linarith only [x.1, x.2, y.1, y.2]
-  have m0 : 0 ≤ ε * m := mul_nonneg mem.1 (cover.exists.elim fun _ k => (add_nonneg (len_nonneg _) pos.le).trans (k.2 1 ⟨le_rfl, lt.pos⟩))
-  have one : (1 : ℝ) ≤ N := Nat.one_le_cast.2 lt.pos
-  have r₀ : N * (η + ε * m) ≤ N * (N * (η + ε * m)) := le_mul_of_one_le_left (by positivity) one
-  have r₁ : N * η ≤ _ := r₀.trans' (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right m0) N.cast_nonneg)
-  have r₂ := (le_mul_of_one_le_left pos.le one).trans r₁
-  have r₃ : J * (N * (η + ε * m)) ≤ N * (N * (η + ε * m)) := by gcongr
-  filter_upwards [link (m := N * m) Λ s w lt.le low (pos.trans_le r₂) r₂ r₁ r₃ (r₀.trans' (by nlinarith only [pos, one])) q.deep
-    (conv.mono fun _ => .imp fun M' k => ⟨M', k.imp fun _ => .intro (twist_none M')⟩) deep (cover.mono fun _ k => ⟨_, _, k.1⟩) joins, value e] with i x y
-  simp only [zero_smul, sub_zero] at x
-  grw [abs_sub_le _ ((e : ℤ) * t i (Q i).obj.chi), y, ← mul_sub, abs_mul, x, abs_unit_intCast]; exact le_of_eq (by ring)
 
 end FormsAsCovers.Summit.Prime.StrongRankDescent

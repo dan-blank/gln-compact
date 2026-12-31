@@ -155,11 +155,6 @@ theorem coeff_cut (a : Qbar) (r : ℝ) (k : ℕ) : coeff k (cut a r).1 = if k �
 
 def Agrees (φ : Qbar⟦X⟧ˣ) (α : Qbar) (r : ℝ) : Prop := X ^ (⌊r⌋₊ + 1) ∣ (φ * onePlus α).1 - 1
 
-theorem agrees_iff : Agrees φ α r ↔ ∀ k ≤ ⌊r⌋₊, coeff k φ.1 = Ring.choose (-α) k := by
-  have : (onePlus α)⁻¹ = onePlus (-α) := by simpa using (onePlus_mul_int α (-1)).symm
-  rw [Agrees, Units.val_mul, ← (onePlus α).inv_mul, ← sub_mul, Units.dvd_mul_right, this, X_pow_dvd_iff]
-  simp only [Nat.lt_succ_iff, map_sub, sub_eq_zero, coeff_onePlus]
-
 theorem agrees_inv_iff : Agrees φ⁻¹ α r ↔ ∀ k ≤ ⌊r⌋₊, coeff k φ.1 = Ring.choose α k := by
   rw [Agrees, Units.val_mul, ← φ.inv_mul, ← mul_sub, Units.dvd_mul_left, dvd_sub_comm, X_pow_dvd_iff]
   simp only [Nat.lt_succ_iff, map_sub, sub_eq_zero, coeff_onePlus]
@@ -201,10 +196,6 @@ theorem Agrees.leads (h : Agrees φ α (S / W)) (hS : 0 < S) (hW : 0 < W) (m : �
 
 theorem Agrees.mem_polys (h : Agrees φ α (S / W)) (hS : 0 < S) (hW : 0 < W) (hm : m ∈ triangle S W) : basisF φ m ∈ polys α S W :=
   (h.leads hS hW m).mem_polys hS hW hm
-
-theorem Agrees.polys_eq (h : Agrees φ α (S / W)) (hS : 0 < S) (hW : 0 < W) : polys α S W = .span Qbar (basisF φ '' triangle S W) :=
-  (polys_le_of_leads hS hW fun m hm => ⟨_, by simp [Nat.factorial_ne_zero], _, Submodule.subset_span (Set.mem_image_of_mem _ hm), h.leads hS hW m⟩).antisymm
-    (Submodule.span_le.2 (Set.image_subset_iff.2 fun _ => h.mem_polys hS hW))
 
 variable {R : Subring Qbar}
 

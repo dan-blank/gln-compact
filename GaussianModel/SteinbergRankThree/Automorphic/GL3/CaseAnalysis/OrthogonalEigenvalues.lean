@@ -7,8 +7,6 @@ open Automorphic ComplexConjugate Filter Finset
 
 variable {G : Type} [Group G] [TopologicalSpace G] (frob : ℕ → G) (a : ℕ → ℂ) (η : G → ℂ)
 
-def IsDense : Prop := ∀ f : G → ℂ, Virtual f → (∀ g, 0 ≤ (f g).re) → Density (fun p => (f (frob p)).re) 0 → ∀ g, (f g).re = 0
-
 def Small (x : ℕ → ℂ) : Prop := ∀ ε > 0, ∀ᶠ p in large, η (frob p) = 1 → ‖x p‖ ≤ ε * (1 + ‖a p‖)
 
 structure Solves (ω Φ : G → ℂ) (n : ℕ) : Prop where
@@ -40,34 +38,6 @@ theorem Solves.untwist {θ ω Φ : G → ℂ} {n} (c : IsChar 1 θ) (h : Solves 
 
 variable {frob a η} {ω Φ : G → ℂ} {n : ℕ} (h : Solves frob a η ω Φ n)
 include h
-
-theorem Solves.cubes (dense : IsDense frob) (square : Density (‖a ·‖ ^ 2) 1)
-    (orth : ∀ f : G → ℂ, Virtual f → Density (fun p => (a p * conj (f (frob p))).re) 0) (g) (m : η g = 1) : Φ (g ^ 3) = n * ω g := by
-  have e : Virtual fun g => 1 + η g + η g ^ 2 := .char ((isChar_one.add h.char).add (isChar_pow h.char 2))
-  have le (g) : ‖conj (ω g) * Φ (g ^ 3)‖ ≤ n := by simpa [h.central.norm_eq] using h.cover.norm_le _
-  have w := (Virtual.char h.central).star
-  have zero := dense _ (e.mul ((Virtual.const n).sub (w.mul (virtual_cube h.cover)))) (fun g => ?_) ?_ g
-  · have := eq_of_re (le g) (by norm_num [m] at zero ⊢; linarith)
-    linear_combination (norm := (push_cast; ring)) ω g * this - Φ (g ^ 3) * mul_conj_eq (h.central.norm_eq g)
-  · obtain ⟨-, e⟩ | e := cubic_cases (h.cube g)
-    · rw [e, Complex.re_ofReal_mul]; exact mul_nonneg three_pos.le (sub_nonneg.2 ((Complex.re_le_norm _).trans (le g)))
-    · simp [e]
-  refine (orth _ (e.mul ((Virtual.char h.cover).star.sub (w.mul (virtual_square h.cover)))).star).near
-    (((Density.const 1).add square).smul (6 * n)) fun ε o => (h.roots ε o).mono fun p r => ?_
-  obtain ⟨m, e⟩ | e := cubic_cases (h.cube (frob p))
-  swap; · simp only [e, zero_mul, map_zero, mul_zero, sub_self, abs_zero]; positivity
-  obtain ⟨κ, s, z, rfl, sum, r⟩ := r m
-  have b := (Complex.abs_re_le_norm _).trans <| norm_mul_le_of_le (h.central.star.norm_eq (frob p)).le <| norm_sum_le_of_le s fun i m => (r i m).2
-  have one := sum 1 one_pos
-  simp only [pow_one] at one
-  simp only [sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum 2 two_pos, ← sum 3 three_pos, ← one, sum_const, nsmul_eq_mul] at b
-  rw [mul_sub, mul_add, show star ω (frob p) * (conj (a p) * ω (frob p) * Φ (frob p)) = conj (a p) * Φ (frob p) by
-    linear_combination (norm := (simp; ring)) conj (a p) * Φ (frob p) * mul_conj_eq (h.central.norm_eq (frob p)),
-    show star ω (frob p) * (#s * ω (frob p)) = #s by linear_combination (norm := (simp; ring)) #s * mul_conj_eq (h.central.norm_eq (frob p)),
-    ← abs_neg] at b
-  rw [e, Complex.conj_conj, mul_left_comm (a p), Complex.re_ofReal_mul, Complex.re_ofReal_mul, ← mul_sub, abs_mul, abs_of_pos three_pos]
-  refine (mul_le_mul_of_nonneg_left (le_of_eq_of_le (congrArg _ (by simp; ring)) b) three_pos.le).trans ?_
-  linarith [show 0 ≤ #s * ε * ((‖a p‖ - 1 / 4) ^ 2 + 7 / 16) by positivity]
 
 theorem Solves.cases [IsTopologicalGroup G] (cubes : ∀ g, η g = 1 → Φ (g ^ 3) = n * ω g) : ∃ χ, IsChar 1 χ ∧
     ((∃ g, η g = 1 ∧ χ g ≠ 1) ∧ Small frob a η (fun p => χ (frob p) * a p - a p) ∨ Small frob a η fun p => χ (frob p) ^ 2 * a p - conj (a p)) := by

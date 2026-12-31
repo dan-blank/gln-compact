@@ -42,9 +42,6 @@ structure Filtration (𝓦 : Graded 𝓒) where
 
 def Filtration.sec {𝓦 : Graded 𝓒} (𝔞 : Filtration 𝓦) (j t : ℕ) : Set (I → F) := {c | 𝓒.Sub (single c) (𝔞.X j t)}
 
-def Filtration.HasLong {d : ℕ} {𝓦 : Polar 𝓒 d} (𝔞 : Filtration 𝓦.toGraded) (b : I → F) : Prop :=
-  ∀ R : ℕ, ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ᶠ Λ in atTop, Loses 𝓒 Λ b ((R + 4) * n) (𝓦.W n) (𝔞.X (R * n) (8 * n)) (ε * n ^ d)
-
 end
 
 section

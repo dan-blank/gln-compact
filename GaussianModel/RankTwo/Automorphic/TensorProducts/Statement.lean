@@ -13,6 +13,4 @@ def Tensors (f : Fin n → Eigenform F) : Prop := ∀ m, ∃ (L : ℂ → ℂ) (
     (L s / (poles.map fun τ : ℝ => s - (1 + τ * Complex.I)).prod)) ∧
       ∀ s : ℂ, 0 < s.re → L s = 0 → s.re = 1 / 2
 
-def TensorClaim : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (f : Fin n → Eigenform F), Tensors f
-
 end RankTwoForms.Statement

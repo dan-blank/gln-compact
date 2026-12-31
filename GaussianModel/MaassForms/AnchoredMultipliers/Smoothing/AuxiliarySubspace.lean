@@ -9,21 +9,8 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Filter Topology
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] {ι κ : Type} [Finite ι] [Finite κ] {S : Set Site} {U K : Ω.Sub Unit} {X Y : Ω.Sub ι} (c : Cancel S ⊥ U)
 
-theorem map_sup_eq (f : Mat ι κ) (X : Ω.Sub ι) (Y : Ω.Sub κ) : X.map f ⊔ Y = (X.prod Y).map ((Mat.fst + .snd).comp (f.prod (1 : Mat κ κ))) := by
-  rw [← Lin.Sub.map_map, Lin.Sub.sup_eq_map, ← prod_map, Lin.Sub.map_one]
-
 @[simp] theorem down_pow (K : Ω.Sub Unit) : c.down (K.pow ι) = (c.down K).pow ι := by
   ext; simp only [c.mem_down, pow_bot, sup_bot_eq, mem_pow]; exact forall_comm
-
-theorem down_inf (X Y : Ω.Sub ι) : c.down (X ⊓ Y) = c.down X ⊓ c.down Y := c.down_inf (by simp) _
-
-theorem down_sup_pow (y : On (S ∪ c.new)ᶜ Y) (k : On S K) : c.down (Y ⊔ K.pow ι) = Y ⊔ (c.down K).pow ι := by
-  have i {K : Ω.Sub Unit} (k : On S K) : Indep Y K := (On.indep_compl (On.inl k) y).symm
-  have e := sup_pow_iInf (Y := Y) (R := fun b => cond b K U) (Bool.rec (i c.on_top) (i k))
-  simp only [iInf_bool_eq, cond] at e
-  rw [← down_pow, ← c.down_inf_source (K.pow ι), sup_comm Y (c.down _), ← pow_inf,
-    ← c.down_sup_off (c.off_new (Class.pow _ (Class.inf _ k c.on_top))) y (pow_mono inf_le_right), sup_comm _ Y, e, down_inf, left_eq_inf]
-  exact le_top.trans (c.down_source.ge.trans (c.down_mono le_sup_right))
 
 theorem down_mix {α : Type} [Fintype α] {Q : Partition Ω α} (o : Q.In (On (S ∪ c.new)ᶜ)) {X : α → Ω.Sub ι} (x : ∀ a, Q.Off (X a)) :
     (Q.mix fun a => c.down (X a)) = c.down (Q.mix X) := by
@@ -60,20 +47,6 @@ theorem ht_map_le (x : v.Subbundle₃ X) (f : Mat ι κ) : v.ht (X.map f) ≤ v.
 theorem ht_relImage_le {R : Ω.Sub (ι ⊕ κ)} (r : v.const R) (x : v.Subbundle₃ X) : v.ht (R.relImage X) ≤ v.ht X :=
   (ht_map_le (Class.inf _ (Class.comap _ x) (bundle_of_const₂ r)) _).trans ((ht_inf_le (Class.comap _ x) r).trans (v.ht_comap_le x _))
 
-theorem ht_inf_pow (x : v.Subbundle₃ X) (k : v.Subbundle₃ K) (i : Indep X K) : v.ht (X ⊓ K.pow ι) = rk K * v.ht X + rk X * v.ht K := by
-  obtain ⟨L, _, _, Q, _, _, ⟨W⟩⟩ := v.exists_small
-  obtain ⟨X, a, rfl⟩ := exists_small W x
-  obtain ⟨K, b, rfl⟩ := exists_small W k
-  simpa [← W.ht_eq] using GaussianFoundations.ht_inf_pow a b (by simpa [Indep] using i)
-
-theorem ht_pow (k : v.Subbundle₃ K) : v.ht (K.pow ι) = Nat.card ι * v.ht K := by
-  simpa [ht_const (Class.top _)] using ht_inf_pow (X := (⊤ : Ω.Sub ι)) (Class.top _) k .top_left
-
-theorem ht_left (x : v.Subbundle₃ X) : v.ht (X.left κ) = Nat.card κ * v.ht X := by
-  obtain ⟨L, _, _, Q, _, _, ⟨W⟩⟩ := v.exists_small
-  obtain ⟨X, a, rfl⟩ := exists_small W x
-  simpa [← W.ht_eq] using GaussianFoundations.ht_left (κ := κ) a
-
 theorem Below.inf_pow {R : Ω.Sub Unit} (h : Below v K U s) (k : v.Subbundle₃ K) (u : v.Subbundle₃ U) (l : K ≤ U) (r : v.const R) (i : Indep (K.prod U) R) :
     Below v ((K ⊓ R).pow κ) ((U ⊓ R).pow κ) s := by
   obtain ⟨L, _, _, Q, _, _, ⟨W⟩⟩ := v.exists_small
@@ -90,16 +63,6 @@ variable {c} (h : c.In v.const.toClass)
 include h
 
 theorem bundle_down (x : v.Subbundle₃ X) : v.Subbundle₃ (c.down X) := (h.mono fun _ _ _ => bundle_of_const₂).down (Class.bot _) x
-
-theorem ht_down_le (x : v.Subbundle₃ X) (o : On c.newᶜ X) : v.ht (c.down X) ≤ v.ht X / rk U := by
-  have r := c.range_along (κ := ι); have n := c.scale; have p := c.pos
-  simp only [pow_bot, sup_bot_eq, bot_sup_eq, rk_bot, sub_zero] at r n p
-  have e : c.down X = (c.along ι).graph.relSymm.relImage ((X ⊓ c.Q.pow ι).left _) := by
-    rw [relImage_relSymm, ← Lin.Map.preimage, left_inf, Lin.Map.preimage_inf, Cancel.down, pow_bot, sup_bot_eq, left_eq_inf, pow_left]
-    exact le_top.trans (Lin.Map.image_le_iff.1 (r.le.trans (pow_mono inf_le_right)))
-  have b : v.Subbundle₃ (X ⊓ c.Q.pow ι) := Class.inf _ x (Class.pow _ (bundle_of_const₂ h.2))
-  grw [e, ht_relImage_le (Class.relSymm _ h.along) (Class.left _ b), ht_left b, v.ht_inf_pow x h.2 (On.indep_compl c.on_Q o).symm]
-  rw [le_div_iff₀ p, Nat.card_fin]; linear_combination v.ht X * n
 
 theorem Below.down (k : Below v K U s) (b : v.Subbundle₃ K) (u : v.const U) (l : K ≤ U) (o : On S K) : Below v (c.down K) ⊤ s := by
   have big := k.inf_pow (κ := Fin c.n) b (bundle_of_const₂ u) l h.2 (On.indep (Class.prod _ o c.on_top) c.on_Q c.disjoint)

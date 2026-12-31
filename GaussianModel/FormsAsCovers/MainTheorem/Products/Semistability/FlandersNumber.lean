@@ -23,23 +23,6 @@ theorem Close.low (a : Close A A' 0) (x : Close X X' 0) : Low w A X e ↔ Low w 
     have := h (le_sup_left (b := N))
     rwa [(x.sup_right _).eq, sup_left_comm, (a.sup l).eq, (a.sup (l.trans le_sup_right)).eq] at this⟩
 
-theorem IsGeneral.covers (s : IsGeneral S) (size : ∀ X Y : L', len X - len Y < k * ζ) : Covers S k ζ := fun A X l => by
-  by_contra bad
-  suffices ∀ i ≤ k, ∃ Z, S A ≤ Z ∧ Z ≤ S X ∧ len (S A) + i * ζ ≤ len Z ∧ ∀ ⦃w e⦄, Low w A X e → Low w (S A) Z (i * e) by
-    obtain ⟨Z, -, -, c, -⟩ := this k le_rfl
-    linarith [size Z (S A)]
-  intro i
-  induction i with
-  | zero => exact fun _ => ⟨S A, le_rfl, s.mono l, by simp, fun _ _ _ => by simpa using Low.of_le le_rfl⟩
-  | succ i ih =>
-    intro lt
-    obtain ⟨Z, a, b, long, low⟩ := ih (by omega)
-    obtain ⟨f, le, gen⟩ := s.general X Z
-    have next ⦃w e⦄ (h : Low w A X e) : Low w (S A) (f.map X ⊔ Z) ((i + 1 : ℕ) * e) := ((h.map f (le A)).sup (low h)).mono le_rfl (by push_cast; linarith)
-    exact ⟨_, a.trans le_sup_right, sup_le (le X) b, not_lt.1 fun short => bad ⟨_, le_inf l (f.gc.le_u ((le A).trans a)), inf_le_left,
-      by push_cast at short; linarith [f.len_eq X Z], fun w e h => ⟨_, le_sup_left, sup_le (s.mono inf_le_left) (sup_le (le X) b),
-        (((Close.refl _).low gen).1 (next h)).mono le_rfl (mul_le_mul_of_nonneg_right (mod_cast lt) h.nonneg)⟩⟩, next⟩
-
 theorem Covers.comp {S : L' → L''} (c : Covers S k ζ) (mono : Monotone S) {n : ℕ} (f : Fin (n + 1) → Map L L') {Γ : L → L'} (h : ∀ X Y, Γ X ≤ Y ↔ ∀ i, (f i).map X ≤ Y) :
     Covers (S ∘ Γ) (k * (n + 1)) ((n + 1) * ζ) := fun A X l => by
   have le X := (h X _).1 le_rfl
@@ -66,29 +49,5 @@ structure Drift (T : L → L') (z : Map L L') (A B : L) (η : ℝ) : Prop where
   left : ex (T A) (z.map A) ≤ η
   right : ex (T B) (z.map B) ≤ η
   into : ex (B ⊓ z.comap (z.map A)) A ≤ η
-
-namespace Drift
-
-variable {T : L → L'} {z : Map L L'} {B Y : L} {η : ℝ} (t : Drift T z A B η)
-
-include t
-
-theorem le_len (a : A ≤ Y) (b : Y ≤ B) : len Y - len A ≤ ex (z.map Y) (T A) + 2 * η := by
-  have := z.le_ex le_rfl b (a.trans b) le_rfl
-  rw [sup_idem, ex_of_ge a] at this
-  linarith [t.into, t.left, ex_trans (z.map Y) (T A) (z.map A)]
-
-theorem len_le (a : A ≤ Y) : len (T Y) - len (T A) ≤ len Y - len A + ex (T Y) (z.map Y) := by
-  linarith [len_le_ex (T Y) (z.map Y), len_le_ex (z.map Y) (z.map A), z.ex_le Y A, ex_of_ge a, len_mono (t.le A)]
-
-theorem abs_len (a : A ≤ Y) (b : Y ≤ B) : |len (T Y) - len (T A) - (len Y - len A)| ≤ ex (T Y) (z.map Y) + 2 * η := by
-  rw [abs_le]; constructor <;>
-    linarith [t.le_len a b, t.len_le a, ex_mono (t.le Y) (le_refl (T A)), ex_of_ge (t.mono a), ex_nonneg (T Y) (z.map Y), (ex_nonneg ..).trans t.left]
-
-theorem kernel {T' : L → L''} {z' : Map L L''} (t' : Drift T' z' A B η) (y : Map L' L'') (eq : y.map (z.map B) = z'.map B) (l : A ≤ B) :
-    len (T B ⊓ y.comap (T' A)) - len (T A) ≤ 3 * η := by
-  linarith [y.ex_eq (T B) (T' A), ex_eq (T B) (y.comap (T' A)), t'.le_len l le_rfl, t.len_le l, t.right, ex_mono (eq.ge.trans (y.mono (t.le B))) (le_refl (T' A))]
-
-end Drift
 
 end FormsAsCovers.Summit.Products

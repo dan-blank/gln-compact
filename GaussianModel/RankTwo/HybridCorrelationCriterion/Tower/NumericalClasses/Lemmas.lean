@@ -94,9 +94,6 @@ theorem tendsto_neronSeveri {l : Filter α} {x : α → NS (A.scaled u n)} (h : 
 
 theorem continuousOn_neronSeveri : ContinuousOn f.ns {ξ : NS (A.scaled u n) | ξ.Nef} := fun _ _ => f.tendsto_neronSeveri self_mem_nhdsWithin nhdsWithin_le_nhds
 
-theorem curve_powCurve (ξ : NS (A.scaled u n)) : f.curve (powCurve ξ) = powCurve (f.ns ξ) := by
-  ext t; simp [curve, powCurve]
-
 end Hom
 
 omit [NeZero n] in
@@ -225,9 +222,6 @@ theorem pullback_rulings (j : Fin n) (a) : A.pullback u j (a, 0) = ∑ i, a i �
   · fin_cases i <;> simp
   · simp
 theorem sum_pullback_one : ∑ j, A.pullback u j (1, 0) = NS.H (A.scaled u n) := by simp [pullback_rulings pos, NS.H_eq, Fintype.sum_prod_type]
-
-set_option linter.unusedSectionVars false in
-theorem lift_of_isLine {ξ a} (h : IsLine a ξ) : A.lift u j ξ = A.pullback u j a := (pullback_eq h).symm
 
 omit [NeZero n] in
 theorem isLine_one (S : Surf A.k) : IsLine (1, 0) (S.V.family.scale u).rulings := by

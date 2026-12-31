@@ -111,19 +111,6 @@ theorem le_quot {r} (y : V.Moderate x P Y r) (y' : V.Moderate x P Y' r) (φ : σ
 variable (o : b.Off V Y Y') (n : d.fits.wide.New F w) (e : w = a + b.order + V.ν D) (o₁ : On F.sitesᶜ Y) (o₂ : On F.sitesᶜ Y') (o₃ : On F.sitesᶜ b.B)
 include o e o₁ o₂ o₃
 
-theorem deg_pole_le (y : (V.mix ι P).C Y) (y' : (V.mix ι P).C Y') (φ : σ → c.spectrum.N)
-    (k : Series s (fun s => (V.mix ι P).h0 Y Y' (-s)) (fun i => V.h0 x Y Y' (a - i)) B)
-    (sh : n.vars.SubsheafClass S) (fin : ∀ i, n.vars.Fin (Function.update (P.v i) F (φ i)) S)
-    (l : F.Γ (V.ev D Y) ⊓ (F.T w).pow ι ≤ S) (l' : S ≤ F.Γ (b.sheaf (V.ev D Y) (V.ev D Y')) ⊓ (F.T w).pow ι) :
-    2 * ∑ i, P.p i * (F.width * n.vars.deg (Function.update (P.v i) F (φ i)) S - n.q (V.ev D Y) (P.v i) (φ i)) ≤
-      s 0 * (2 * F.width * (rk S - rk (F.Γ (V.ev D Y) ⊓ (F.T w).pow ι))) + B := by
-  obtain ⟨U, dis, M⟩ := d.moving_off h o n o₁ o₂ o₃
-  have le := l'.trans (n.Γ_le_ambient_pow (by simpa using (Fibres.one M.moving_grid).2.2))
-  have := (Direction.deg_le (R := P.dir ι V.axes φ) (σ := s) (B := B) (T := S) le_rfl M ((Fibres.single_off b).2 o) dis n e)
-  simp only [P.dir_base φ le_rfl, P.dir_new φ n (s := V.axes) rfl, Fibres.single_sec, Fibres.single_ev, Fibres.single_moving, Fibres.single_h0] at this
-  refine le_of_eq_of_le ?_ (this y y' k (mix_C.2 ⟨sh, le, fin⟩) l l').2
-  simp only [mix_d, New.q, ← sum_sub_distrib, mul_sum]; exact sum_congr rfl fun _ _ => by ring
-
 theorem h0_pole_le (y : V.IsFiniteDegreeSubquotient v Y Y') (φ : c.spectrum.N) (k : Series s (fun s => V.h0 v Y Y' (-s)) (fun i => V.h0 x Y Y' (a - i)) B)
     (fin : n.vars.Fin (Function.update v F φ) (F.Γ (b.sheaf (V.ev D Y) (V.ev D Y')) ⊓ (F.T w).pow ι)) :
     2 * F.width * n.vars.h0 (Function.update v F φ) (F.Γ (V.ev D Y) ⊓ (F.T w).pow ι) (F.Γ (b.sheaf (V.ev D Y) (V.ev D Y')) ⊓ (F.T w).pow ι) (-s 0) ≤ B := by

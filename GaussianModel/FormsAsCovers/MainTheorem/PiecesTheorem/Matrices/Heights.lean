@@ -22,29 +22,6 @@ theorem onto_lim [Fintype α] {a b : Deg H} {x : α → Y.Ring} (m : ∀ j, x j 
     rw [← funext e, ← Finset.sum_fn, map_sum]
     exact Submodule.sum_mem_iSup fun j => ⟨_, (act_lim L (fun _ => m j) (steady_mem (m j)) (t · j)).trans (congrArg _ (funext (k · j)))⟩
 
-variable (L) in
-theorem NearSectionPair.onto_pencil (reg : IsRegular M) {a δ : Deg H} (c : Grand.Limit.IsConvex a.1) {z : Fin 2 → _} {w r s : ℝ × ℝ} (div : Products.Lat.Divides Y z (T.deg w) δ) (pos : 0 ≤ w)
-    (l : w ≤ r) (e : r + w = s) : (∀ j, Y.steady (z j) ∈ Y.wideSec ↑(a + T.deg s - (a + T.deg r))) ∧ ⨆ j, (act L (a + T.deg r) (a + T.deg s) (Y.steady (z j))).range = ⊤ := by
-  have k : T.deg w = a + T.deg s - (a + T.deg r) := by simp [← e]
-  rw [k] at div
-  exact ⟨(steady_mem <| div.mem ·), onto_lim div.mem <| div.spans reg (by rw [← k, one_smul, add_sub_assoc, ← map_sub]; exact c.add (T.isConvex (sub_nonneg.2 l)))
-    (k ▸ T.isConvex pos) (add_sub_cancel ..)⟩
-
-theorem onto_mul {a b c : Deg H} {x y : α → Y.flat.Fn} (p : (∀ j, x j ∈ Y.wideSec ↑(b - a)) ∧ ⨆ j, (act L a b (x j)).range = ⊤)
-    (q : (∀ j, y j ∈ Y.wideSec ↑(c - b)) ∧ ⨆ j, (act L b c (y j)).range = ⊤) : ⨆ j : α × α, (act L a c (y j.1 * x j.2)).range = ⊤ := by
-  rw [← q.2, iSup_prod]
-  refine iSup_congr fun i => ?_
-  rw [← Submodule.map_top (act L b c _), ← p.2, Submodule.map_iSup]
-  exact iSup_congr fun j => .trans (congrArg _ (LinearMap.ext fun _ => (act_act L (p.1 j) (q.1 i) _).symm)) (LinearMap.range_comp ..)
-
-theorem NearSectionPair.HasPencils.doubles (h : T.HasPencils) (reg : IsRegular M) {a : ρ → Deg H} (c : ∀ i, Grand.Limit.IsConvex (a i).1) : T.Doubles L a := fun n p => by
-  obtain ⟨⟨x, _, _, u, -⟩, y, _, _, v, -⟩ := h (t := n) (mod_cast p)
-  rw [Rat.cast_natCast] at u v
-  refine ⟨fun j => ![1, y] j.1 * ![1, x] j.2, fun j => by simpa [← Submodule.coe_add, ← map_add] using Y.all.mul (v.mem j.1) (u.mem j.2), fun i => ?_⟩
-  simp only [Subring.coe_mul, map_mul]
-  exact onto_mul (x := (Y.steady <| ![1, x] ·)) (y := (Y.steady <| ![1, y] ·)) (T.onto_pencil L reg (c i) (r := (n, n)) (s := (↑(2 * n), n)) u (by simp [Prod.le_def]) (by simp) (by simp [two_mul]))
-    (T.onto_pencil L reg (c i) (s := (↑(2 * n), ↑(2 * n))) v (by simp [Prod.le_def]) (by simp) (by simp [two_mul]))
-
 variable [Serves Y.C F] {B : Ground} {A : B.Tame tripleUltrafilter} [Fintype ρ] [DecidableEq ρ] {deg : ρ → Deg H} {N : Sites T A} {k : Deg H → ℕ}
   {R : ∀ a : Deg H, Grand.Limit.IsConvex a.1 → N.Row L (a + o) (k a)} (G : (Sites.inner R).Folding deg) {W Ω : Lin} [World W] [Arith W] {C : CoverField W} [IsCover C] [Tensor Ω]
   [Complete Ω] [Products Ω] {K : SubField Ω} {σ : SitedFieldEmbedding C.Sq Ω} {h : IsGeneric K σ} (ψ : UltraPower B.E tripleUltrafilter →+* Op (Maass.FieldUltrapower tripleUltrafilter Ω))

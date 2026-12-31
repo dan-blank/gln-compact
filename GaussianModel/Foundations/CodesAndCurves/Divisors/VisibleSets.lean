@@ -48,10 +48,6 @@ theorem visible_locDist (p : 0 ≤ V) {c : ℝ} (q : 0 ≤ c) (X Y : L.Sub ι) :
   exact (((measurable_mean (fun v => mul_nonneg q (order_nonneg V v))
     (fun t => by simpa only [mul_assoc] using visible_tail _ p (t * c)) _).const_mul _).sub_const _).sub_const _
 
-theorem visible_dist_val (X Y : L.Sub ι) : Measurable[visible L] fun v => dist (val v X) (val v Y) :=
-  visible_of_ae (visible_locDist (le_refl 0) le_rfl X Y) (continuous_dist_val X Y).measurable <|
-    (ae_tailOf_zero (.fst + .snd) (X.prod Y)).mono fun v e => by simp [locDist, e, dist_eq_two_mul_excess, exc, Lin.Sub.sup_eq_map]; ring
-
 theorem good_support (h : Good f) (k : Good g) (p : ∀ v, 0 ≤ g v) : Good ({v | 0 < f v}.indicator g) := by
   have (m : ℕ) : Good (m • f) := by induction m with | zero => simpa using .zero | succ m ih => exact succ_nsmul f m ▸ ih.add h
   refine .of_dominated (fun m => ((this m).sup .zero).inf k) k.integrable (fun m v => by simp; grind) fun v => tendsto_const_nhds.congr' ?_

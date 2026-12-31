@@ -43,8 +43,6 @@ theorem heckeAll_prime (q : p.Prime) (z) : heckeAll N p F z = fold p F z + if p.
 
 theorem heckeAll_smul (c : ℂ) : heckeAll N n (c • F) = c • heckeAll N n F := by ext; simp [heckeAll, fold, mul_sum]
 
-theorem heckeAll_add (F') : heckeAll N n (F + F') = heckeAll N n F + heckeAll N n F' := by ext; simp [heckeAll, fold, ← sum_filter, sum_add_distrib]
-
 theorem heckeAll_mul (h : Periodic F 1) (q : p.Prime) (n) :
     heckeAll N p (heckeAll N n F) = heckeAll N (p * n) F + (if p.Coprime N ∧ p ∣ n then p else 0 : ℂ) • heckeAll N (n / p) F := funext fun z => by
   let t (a : ℕ) := if a.Coprime N then fold p (fold (n / a) F <| a * ·) z else 0

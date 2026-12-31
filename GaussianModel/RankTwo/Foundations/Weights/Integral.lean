@@ -81,26 +81,15 @@ theorem controlled_of_monotoneOn (h : ∀ z, MonotoneOn (f z) s) (b : ∀ t ∈ 
     exact ((r _ ⟨x, mem_iUnion.2 ⟨q, .inl k⟩, rfl⟩).eventually_lt_const ((u q k).2.trans l₂)).mono fun n =>
       (mono _ (fun z => h z m (u q k).1 le) (b t m) (b _ (u q k).1)).trans_lt
 
-theorem controlled_of_antitoneOn (h : ∀ z, AntitoneOn (f z) s) (b : ∀ t ∈ s, Bdd (f · t)) : w.Controlled f s := by
-  simpa using (w.controlled_of_monotoneOn (h · |>.neg) (b · · |>.neg)).neg
-
 theorem setIntegral_of_monotoneOn {ν : Measure ℝ} {B : ℝ → ℝ} (h : ∀ z, MonotoneOn (f z) s) (m : MeasurableSet s) (int : IntegrableOn B s ν)
     (le : ∀ t ∈ s, ∀ z, |f z t| ≤ B t) : (w fun z => ∫ t in s, f z t ∂ν) = ∫ t in s, w (f · t) ∂ν :=
   (w.controlled_of_monotoneOn h fun t m => ⟨_, le t m⟩).integral (fun z => (aemeasurable_restrict_of_monotoneOn m (h z)).aestronglyMeasurable) int
     (ae_restrict_of_forall_mem m fun t m => ⟨m, le t m⟩)
 
-theorem setIntegral_of_antitoneOn {ν : Measure ℝ} {B : ℝ → ℝ} (h : ∀ z, AntitoneOn (f z) s) (m : MeasurableSet s) (int : IntegrableOn B s ν)
-    (le : ∀ t ∈ s, ∀ z, |f z t| ≤ B t) : (w fun z => ∫ t in s, f z t ∂ν) = ∫ t in s, w (f · t) ∂ν := by
-  simpa [integral_neg] using w.setIntegral_of_monotoneOn (h · |>.neg) m int (by simpa)
-
 theorem integral_of_monotoneOn {C : ℝ} (ab : a ≤ b) (h : ∀ z, MonotoneOn (f z) (Ioo a b)) (le : ∀ t ∈ Ioo a b, ∀ z, |f z t| ≤ C) :
     (w fun z => ∫ t in a..b, f z t) = ∫ t in a..b, w (f · t) := by
   simp only [intervalIntegral.integral_of_le ab, integral_Ioc_eq_integral_Ioo]
   exact w.setIntegral_of_monotoneOn h measurableSet_Ioo (integrable_const C) le
-
-theorem integral_of_antitoneOn {C : ℝ} (ab : a ≤ b) (h : ∀ z, AntitoneOn (f z) (Ioo a b)) (le : ∀ t ∈ Ioo a b, ∀ z, |f z t| ≤ C) :
-    (w fun z => ∫ t in a..b, f z t) = ∫ t in a..b, w (f · t) := by
-  simpa using w.integral_of_monotoneOn (C := C) ab (h · |>.neg) (by simpa only [abs_neg])
 
 theorem integral_of_monotone (h : ∀ z, Monotone (f z)) (a b : ℝ) (k : ∀ t, Bdd (f · t) := by fun_prop) :
     (w fun z => ∫ t in a..b, f z t) = ∫ t in a..b, w (f · t) := by

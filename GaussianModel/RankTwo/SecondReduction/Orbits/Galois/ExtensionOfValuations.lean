@@ -17,16 +17,6 @@ variable {τ : Scale} {Ω : Lin} [Tensor Ω] {𝒜 : Line τ Ω} {E N : SubField
 
 theorem Line.Within.mono (h : 𝒜.Within E) (l : E ≤ N) : 𝒜.Within N := ⟨fun _ _ _ => l (h.zeros ..), fun _ _ => l (h.polys ..), fun _ _ _ _ => l (h.mulBy ..)⟩
 
-theorem Line.Within.exists_part (h : 𝒜.Within N) (f : 𝒜.sites.Finite) : ∃ E ≤ N, IsPart E ∧ 𝒜.Within E := by
-  refine ⟨⨆ (v) (α), .gen (𝒜.zeros v α) ⊔ .gen (𝒜.polys v) ⊔ ⨆ w, .gen fun ε => (𝒜.mulBy v w α ε).graph,
-    by simp [SubField.gen_le, h.zeros, h.polys, h.mulBy], .iSup fun v => .iSup fun α => .sup (.sup ?_ ?_) (.iSup fun _ => .gen fun _ => ⟨_, f, 𝒜.on_mulBy ..⟩), ?_⟩
-  · exact .of_separable (Antitone.stronglyMeasurable fun _ _ => 𝒜.zeros_anti).isSeparable_range fun _ => ⟨_, f, 𝒜.on_zeros ..⟩
-  · exact .of_separable (Monotone.stronglyMeasurable fun _ _ => 𝒜.polys_mono).isSeparable_range fun _ => ⟨_, f, 𝒜.on_polys ..⟩
-  suffices ∀ E : SubField Ω, _ ≤ E → 𝒜.Within E from this _ le_rfl
-  intro E l
-  simp only [iSup_le_iff, sup_le_iff, SubField.gen_le] at l
-  exact ⟨fun v α => (l v α).1.1, fun v => (l v 0).1.2, fun v w α => (l v α).2 w⟩
-
 variable [Complete Ω] [GaloisValuations] [LabelClaim] (g : IsGaloisExt E N) (rich : E.Rich)
 include g rich
 

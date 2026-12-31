@@ -49,10 +49,6 @@ structure Multiplier (N N' : Space ℋ.K ℋ.Q.P) (R : ℋ.K.Sub Unit) (H η c :
   fills : N.Fills N' R H c
   fills' : N'.Fills N R H c
 
-theorem Link.multiplier {N : Bool → Space ℋ.K ℋ.Q.P} (h : ℋ.Link (N true) (N false) A H η) (m : M.Valid) (d : Disjoint M.sites (N true).sites) (p : 0 ≤ H)
-    (r : On (M * N true).sites R) (s : ∀ v ∈ ℋ.means, v.share (fun z => M.kernel z ⊔ A z) R ≤ η * (M * N true).rank)
-    (f : ∀ k, (M * N k).Fills (M * N !k) R H c) : ℋ.Multiplier (M * N true) (M * N false) R H η c := ⟨p, ⟨_, h.mul m d p, s⟩, r, f true, f false⟩
-
 namespace Multiplier
 variable (h : ℋ.Multiplier N N' R H η c)
 include h
@@ -113,12 +109,6 @@ theorem lenHull_le (i : v ∈ ℋ.means) (o : ∀ z, m z ∈ Icc 0 H) (x : X ≤
   have k := (a.carries v i).1.lenHull_le (R := R) h.valid' a.le x x' h.nonneg o l
   rw [← h.rank_eq, ← len_carry x'] at k
   linarith [mul_le_mul_of_nonneg_left (s v i) (mul_nonneg l h.nonneg)]
-
-theorem lenHull_lat_le (i : v ∈ ℋ.means) (o : ∀ z, m z ∈ Icc 0 H) (l : 0 ≤ μ) :
-    v.lenHull μ N'.lat (N'.vanish m) ≤ v.lenHull μ N.lat (N.vanish m) + (c + 2 * η * H * μ) * N.rank := by
-  have := h.fills.len_carry_le h.nonneg (Within.refl N.lat)
-  rw [len_self, ← h.rank_eq] at this
-  linarith [h.lenHull_le i o le_rfl le_rfl l]
 
 end Multiplier
 end RankTwoForms.Heights.Huge

@@ -50,11 +50,6 @@ theorem ht_kcomap_le (f : Matrix ι κ k) (h : W.Fin x Y) : W.ht x (Y.scalarComa
 theorem ht_prod (h : W.Fin x Y) (e : W.Fin x E) : W.ht x (Y.prod E) = W.ht x Y + W.ht x E := by
   simpa [FlatSheaf.ht, h, e] using GaussianFoundations.ht_prod (W.bundle_eval_of_fin h) (W.bundle_eval_of_fin e)
 
-theorem ht_reindex (e : ι ≃ κ) (h : W.Fin x Y) : W.ht x (Y.reindex e) = W.ht x Y := by simpa [FlatSheaf.ht, h] using GaussianFoundations.ht_reindex e (W.bundle_eval_of_fin h)
-
-theorem ht_pi {κ : Type} [Fintype κ] {Y : κ → K.Sub ι} (h : ∀ j, W.Fin x (Y j)) : W.ht x (pi Y) = ∑ j, W.ht x (Y j) := by
-  simpa [FlatSheaf.ht, h] using GaussianFoundations.ht_pi fun j => W.bundle_eval_of_fin (h j)
-
 theorem ht_left (h : W.Fin x Y) : W.ht x (Y.left κ) = Nat.card κ * W.ht x Y := by simpa [FlatSheaf.ht, h] using GaussianFoundations.ht_left (κ := κ) (W.bundle_eval_of_fin h)
 theorem ht_right (h : W.Fin x Y) : W.ht x (Y.right κ) = Nat.card κ * W.ht x Y := by simpa [FlatSheaf.ht, h] using GaussianFoundations.ht_right (κ := κ) (W.bundle_eval_of_fin h)
 theorem ht_pow {Q : K.Sub Unit} (h : W.Fin x Q) : W.ht x (Q.pow κ) = Nat.card κ * W.ht x Q := by simpa [FlatSheaf.ht, h] using GaussianFoundations.ht_pow (ι := κ) (W.bundle_eval_of_fin h)
@@ -96,8 +91,6 @@ theorem neutral_iff : W.Neutral x Y ↔ W.Fin x Y ∧ W.ht x Y = 0 := and_congr_
 theorem neutral_iff_le : W.Neutral x Y ↔ W.Fin x Y ∧ W.ht x Y ≤ 0 := W.neutral_iff.trans (and_congr_right fun h => ((W.ht_nonneg h).ge_iff_eq').symm)
 theorem fin_of_neutral (h : W.Neutral x Y) : W.Fin x Y := (W.neutral_iff.1 h).1
 theorem ht_of_neutral (h : W.Neutral x Y) : W.ht x Y = 0 := (W.neutral_iff.1 h).2
-theorem neutral_ev (h : W.Neutral x Y) : Neutral (W.ev x Y) := h.2
-
 instance : (W.Neutral x).HasScalars k := ⟨fun a => ⟨W.fin_scalar x a, show Neutral _ from (W.view x).ev_scalar a ▸ Neutral.scalar a⟩⟩
 
 theorem closed_neutral : (W.Neutral x).Closed := fun _ _ => by simp only [neutral_iff_le]; exact W.closed x 0
@@ -107,9 +100,6 @@ theorem ht_sup_neutral (h : W.Fin x X) (n : W.Neutral x Y) : W.ht x (X ⊔ Y) �
 
 theorem form_nonneg (Y : K.Sub ι) (x) : 0 ≤ W.form Y x := (W.exists_form Y).choose_spec.1 x
 theorem form_eq (h : W.Fin x Y) : W.form Y x = W.ht x Y := (W.exists_form Y).choose_spec.2 x h
-
-theorem fin_neg (h : W.Fin x Y) : W.Fin (-x) Y := by simpa using W.fin_smul (-1) h
-theorem fin_sub (h : W.Fin x Y) (h' : W.Fin v Y) : W.Fin (x - v) Y := sub_eq_add_neg x v ▸ W.fin_add h (W.fin_neg h')
 
 @[simp] theorem ht_zero : W.ht 0 Y = 0 := by simp [← W.form_eq (W.fin_zero Y)]
 theorem ht_smul (t : ℝ) (h : W.Fin x Y) : W.ht (t • x) Y = t ^ 2 * W.ht x Y := by simp [← W.form_eq h, ← W.form_eq (W.fin_smul t h)]
@@ -146,13 +136,9 @@ def kernel : Submodule ℝ U := ⟨⟨⟨{x | W.Neutral x Y}, W.neutral_add⟩, 
 
 theorem fin_of_span {s : Set U} (h : ∀ v ∈ s, W.Fin v Y) (m : x ∈ Probe.span s) : W.Fin x Y := Probe.span_le (U := W.domain Y) h (fun z _ => W.fin_shift z) m
 
-theorem neutral_of_span {s : Set U} (h : ∀ v ∈ s, W.Neutral v Y) (m : x ∈ Probe.span s) : W.Neutral x Y :=
-  Probe.span_le (U := W.kernel Y) h (fun z _ => W.neutral_shift z) m
-
 instance [FiniteDimensional ℝ U] : IsProbeSpace (W.domain Y) := ⟨inferInstance, fun z _ => W.fin_shift z⟩
 instance [FiniteDimensional ℝ U] : IsProbeSpace (W.kernel Y) := ⟨inferInstance, fun z _ => W.neutral_shift z⟩
 
-theorem fin_mul [FiniteDimensional ℝ U] (φ : S.N) (h : W.Fin x Y) : W.Fin (Probe.mul x φ) Y := IsProbeSpace.mul_mem (U := W.domain Y) h φ
 theorem neutral_mul [FiniteDimensional ℝ U] (φ : S.N) (h : W.Neutral x Y) : W.Neutral (Probe.mul x φ) Y := IsProbeSpace.mul_mem (U := W.kernel Y) h φ
 
 protected structure IsBundleQuotientAlong (x : U) (Y' Y : K.Sub ι) : Prop where
@@ -179,7 +165,6 @@ theorem h1_nonneg (h : W.IsBundleQuotientAlong x Y' Y) (a : ℝ) : 0 ≤ W.h1 x 
 theorem h0_mono (h : W.IsBundleQuotientAlong x Y' Y) : Monotone (W.h0 x Y' Y) := GaussianFoundations.h0_mono h.ev
 theorem h1_anti (h : W.IsBundleQuotientAlong x Y' Y) : Antitone (W.h1 x Y' Y) := GaussianFoundations.h1_anti h.ev
 theorem continuous_h0 (h : W.IsBundleQuotientAlong x Y' Y) : Continuous (W.h0 x Y' Y) := GaussianFoundations.continuous_h0 h.ev
-theorem continuous_h1 (h : W.IsBundleQuotientAlong x Y' Y) : Continuous (W.h1 x Y' Y) := GaussianFoundations.continuous_h1 h.ev
 theorem tendsto_h0 (h : W.IsBundleQuotientAlong x Y' Y) : Tendsto (W.h0 x Y' Y) atBot (𝓝 0) := GaussianFoundations.tendsto_h0 h.ev
 theorem tendsto_h1 (h : W.IsBundleQuotientAlong x Y' Y) : Tendsto (W.h1 x Y' Y) atTop (𝓝 0) := GaussianFoundations.tendsto_h1 h.ev
 theorem h0_eq_zero (h : W.IsBundleQuotientAlong x Y' Y) (e : W.h0 x Y' Y b = 0) (l : a ≤ b) : W.h0 x Y' Y a = 0 := ((W.h0_mono h l).trans e.le).antisymm (W.h0_nonneg h a)
@@ -243,9 +228,6 @@ theorem h0_eq_of_bijective {f : Matrix κ ι k} (h : W.IsBundleQuotientAlong x Y
   simp only [s, i] at r
   constructor <;> linarith [W.h0_sub_h1 h a, W.h0_sub_h1 h' a]
 
-theorem h0_kcomap_le (f : Matrix ι κ k) (h : W.IsBundleQuotientAlong x Y' Y) (a : ℝ) : W.h0 x (Y'.scalarComap f) (Y.scalarComap f) a ≤ W.h0 x Y' Y a :=
-  W.h0_le_of_injective ⟨Class.kcomap _ h.1, Class.kcomap _ h.2, scalarComap_mono f h.3⟩ h (scalarMap_le_iff_le_scalarComap.2 le_rfl) (inf_eq_right.2 (scalarComap_mono f h.3)) a
-
 theorem h1_scalarMap_le (f : Matrix κ ι k) (h : W.IsBundleQuotientAlong x Y' Y) (a : ℝ) : W.h1 x (Y'.scalarMap₂ f) (Y.scalarMap₂ f) a ≤ W.h1 x Y' Y a :=
   W.h1_le_of_surjective h ⟨Class.kmap _ h.1, Class.kmap _ h.2, scalarMap₂_mono f h.3⟩ le_rfl (sup_eq_left.2 (scalarMap₂_mono f h.3)) a
 
@@ -254,15 +236,6 @@ theorem h0_prod (h : W.IsBundleQuotientAlong x Y' Y) (e : W.IsBundleQuotientAlon
 
 theorem h1_prod (h : W.IsBundleQuotientAlong x Y' Y) (e : W.IsBundleQuotientAlong x E' E) (a : ℝ) : W.h1 x (Y'.prod E') (Y.prod E) a = W.h1 x Y' Y a + W.h1 x E' E a := by
   simpa [FlatSheaf.h1, h.1, h.2, e.1, e.2] using GaussianFoundations.h1_prod h.ev e.ev a
-
-theorem h0_pi {κ : Type} [Fintype κ] {Y' Y : κ → K.Sub ι} (h : ∀ j, W.IsBundleQuotientAlong x (Y' j) (Y j)) (a : ℝ) : W.h0 x (pi Y') (pi Y) a = ∑ j, W.h0 x (Y' j) (Y j) a := by
-  simpa [FlatSheaf.h0, (h _).1, (h _).2] using GaussianFoundations.h0_pi (fun j => (h j).ev) a
-
-theorem h1_pi {κ : Type} [Fintype κ] {Y' Y : κ → K.Sub ι} (h : ∀ j, W.IsBundleQuotientAlong x (Y' j) (Y j)) (a : ℝ) : W.h1 x (pi Y') (pi Y) a = ∑ j, W.h1 x (Y' j) (Y j) a := by
-  have := W.h0_sub_h1 (Y' := pi Y') (Y := pi Y) ⟨Class.pi _ fun j => (h j).1, Class.pi _ fun j => (h j).2, fun _ m => mem_pi.2 fun j => (h j).3 (mem_pi.1 m j)⟩ a
-  have s := Finset.sum_congr (s₁ := .univ) rfl fun j _ => W.h0_sub_h1 (h j) a
-  simp only [W.h0_pi h, W.ht_pi fun j => (h j).1, W.ht_pi fun j => (h j).2, rk_pi, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum] at this s
-  linarith
 
 theorem h0_neutral (h' : W.Neutral x Y') (h : W.Neutral x Y) (l : Y' ≤ Y) (a : ℝ) : W.h0 x Y' Y a = max a 0 * (rk Y - rk Y') := by
   rw [← (W.ev x).rk_eq h.1, ← (W.ev x).rk_eq h'.1]; exact GaussianFoundations.h0_neutral h'.2 h.2 ((W.ev x).mono h'.1 h.1 l) a

@@ -48,10 +48,6 @@ theorem lat_mono (l : ∀ᶠ i in σ.𝒰, ∀ g z, ρ i g z ≤ τ i g z) : L.l
 
 theorem lat_close (h : Close δ ρ τ) : L.lat j ρ ≤ L.lat j (bulk δ * τ) := lat_mono (Eventually.mono h fun _ h g z => (h g z).1)
 
-theorem lat_bulk_mono (l : v ≤ w) : L.lat j (bulk v * ρ) ≤ L.lat j (bulk w * ρ) := lat_mono (.of_forall fun _ _ _ => mul_le_mul_left (size_mono l) _)
-
-theorem lat_bulk_le (l : t ≤ 0) : L.lat j (bulk t * ρ) ≤ L.lat j ρ := by simpa using lat_bulk_mono (L := L) (j := j) (ρ := ρ) l
-
 theorem lat_congr (e : j.Same k) (a : Akin ρ τ) : L.lat j ρ = L.lat k τ := by
   lamination_instances P Γ H
   have {j k : Cocycle σ P Γ} {ρ τ} (e : j.Same k) (a : Akin ρ τ) : L.lat j ρ ≤ L.lat k τ := fun s ⟨m, t, p, l⟩ =>
@@ -79,11 +75,6 @@ theorem mem_T_iff_lat (w : IsWeight τ) (c : Close δ ρ τ) : s ∈ L.T j τ �
   lamination_instances P Γ H
   simp only [mem_T w, mem_lat_bulk, exists_and_left]
   exact and_congr_right fun _ => ⟨fun ⟨t, l⟩ => ⟨_, _, lt_add_one _, Cuts.Le.close (v := t) l c.symm le_rfl⟩, fun ⟨_, _, _, l⟩ => ⟨_, l.close c le_rfl⟩⟩
-
-theorem eq_zero_of_lat (w : IsNearWeight ρ) (m : ∀ t, s ∈ L.lat j (bulk t * ρ)) : s = 0 := by
-  lamination_instances P Γ H
-  obtain ⟨τ, w, c⟩ := w 1 one_pos
-  exact Cuts.eq_zero_of_le w fun t => (le_of_mem_lat (m (t - 1))).close c (by simp)
 
 theorem exists_mem_lat {κ : Type*} [Finite κ] {x : κ → L.Fun} {j : κ → Cocycle σ P Γ} {ρ : κ → σ → H → P → ℝ≥0}
     (m : ∀ S, x S ∈ L.lat (j S) (ρ S)) : ∃ δ > 0, ∀ S, x S ∈ L.lat (j S) (bulk (-δ) * ρ S) :=
@@ -152,10 +143,6 @@ theorem raises_mul_of_null {f : σ → P → Cl} (h : IsMult f) (w : IsNearWeigh
     refine ⟨by rw [Cuts.only_mul _ h, m.1], fun γ => ?_⟩
     rw [act_mul (j := j) (j' := k) (by simp [mul_comm]) h, m.2, Cuts.only_mul _ h, Jets.mul_eq_of_null (h.orbit k γ) h (e γ)]
   · grw [l g m z r]; exact le_of_eq (by simp only [Pi.mul_apply, bulk_apply]; ring)
-
-theorem raises_mul {f : σ → P → Cl} (h : IsMult f) (w : IsNearWeight τ) (e : ∀ γ : Γ, ∀ᶠ i in σ.𝒰, k.orbit f γ i = f i)
-    (l : ∀ R, ∀ ε > 0, ∀ᶠ i in σ.𝒰, ∀ g, ∀ z ∈ region P R, ‖f i z‖₊ ≤ size ε i * τ i g z) : L.Raises (L.mul f) k τ :=
-  raises_mul_of_null h w (fun γ => IsNull.zero.congr ((e γ).mono fun _ e => by simp [e])) fun R ε p => (l R ε p).mono fun _ l g _ => l g
 
 theorem raises_scalar {Z : α → Set H} {f} (h : IsScalar Z f) (w : IsWeight τ) (e : k.Permutes Z f)
     (l : ∀ a R, ∀ᶠ i in σ.𝒰, ∀ g ∈ Z a, ∀ z ∈ region P R, ‖f a i z‖₊ ≤ τ i g z) : L.Raises (L.scalar Z f) k τ := by

@@ -129,20 +129,4 @@ theorem IsSymmetricOfDegree.exists_euler (t : IsSymmetricOfDegree d T) : ∃ T',
     (h.left (B := eulerOp e) (smooth_mild (fibred_le t.mem)) (clOp_diffOps false e _) W x R p).unique <|
       (hasDerivAt_const R 0).congr_of_eventuallyEq ((lt_mem_nhds p).mono fun R p => congr($(((t.fine R p).leaf k W w).2 e) x))
 
-theorem newton_fibred (r : ℝ) : (fun R => P (r * R)) ∈ fibred n ∧ (fun R => K (r * R)) ∈ fibred n := by
-  have k : (fun R => K₀ (r * R)) ∈ fibred n := Algebra.subset_adjoin (.inr (.inr ⟨mild_dilate K₀_mild r, fun _ _ _ h _ _ => h.commute_K₀ _⟩))
-  have p : (fun _ => d₁) ∈ fibred n := Algebra.subset_adjoin (.inl rfl)
-  have q : (fun _ => d₂) ∈ fibred n := Algebra.subset_adjoin (.inr (.inl rfl))
-  have s : (fun R => 1 - hat (K₀ (r * R))) ∈ fibred n :=
-    sub_mem (one_mem _) (sub_mem (add_mem (sub_mem (mul_mem (mul_mem p q) k) (mul_mem (mul_mem p k) q)) (mul_mem (mul_mem q k) p)) (mul_mem (mul_mem k q) p))
-  exact ⟨pow_mem s _, by convert mul_mem k (sum_mem (t := .range (2 * n + 1)) fun i _ => pow_mem s i) using 1; ext1; simp only [K, Pi.mul_apply, Finset.sum_apply, Pi.pow_apply]⟩
-
-theorem neat_zero_P : IsSymmetricOfDegree 0 (P (n := n)) := ⟨by simpa using (newton_fibred 1).1, fun R _ => (Fine.newton R).1, fun R _ => (Thom.P_good R).1.1⟩
-
-theorem neat_neg_one_K : IsSymmetricOfDegree (-1) (K (n := n)) := ⟨by simpa using (newton_fibred 1).2, fun R _ => (Fine.newton R).2, fun R _ => (Thom.K_good R).1.1⟩
-
-attribute [local irreducible] Newton.P Newton.K in
-theorem neat_neg_one_S : IsSymmetricOfDegree (-1) (S (n := n)) := ⟨sub_mem (mul_mem neat_zero_P.mem (newton_fibred 2).2) (mul_mem neat_neg_one_K.mem (newton_fibred 2).1),
-  fun _ _ => ((Fine.newton _).1.mul (Fine.newton _).2).sub ((Fine.newton _).2.mul (Fine.newton _).1), fun R _ => (Thom.S_good R).1.1⟩
-
 end FormsAsCovers.Summit.Tempered.Series

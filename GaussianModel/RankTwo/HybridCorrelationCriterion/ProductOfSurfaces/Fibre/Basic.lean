@@ -101,28 +101,8 @@ theorem dot_cls_fibre {Y} (y : (A.S j).Fixed Y) (X) : dot ((A.S j).cls Y) (A.fib
   by_cases x : (A.scaled u n).Rational X
   exacts [dot_isFibre (isFibre p x j) y, by simp [fibre_of_not x, Varieties.cls_of_not x]]
 
-theorem exists_fibre (A : Multi) (j : Fin n) : ∃ q : (A.scaled u n).Cl →ₗ[ℝ] (A.S j).SystemClass₂, (∀ X, q ((A.scaled u n).cls X) = A.fibre u X j) ∧ ∀ ξ η, ξ ≤ η → q ξ ≼ q η := by
-  have : NeZero n := j.neZero
-  obtain ⟨q, h⟩ := exists_linear (S := A.S j) (fun Y => (A.line u ((Fun.value A.k j).sysMap Y)).toChow * rest (A.scaled u n) fun i : Fin 2 => (j, i))
-    fun X _ => ⟨A.fibre u X j, fun Y y => by rw [dot_cls_fibre p y, mul_right_comm]⟩
-  refine ⟨q, fun X => ext_fixed fun Y y => by rw [← h _ Y y, dot_cls_fibre p y, mul_right_comm], fun ξ η l => ?_⟩
-  have k {γ} (n : Nef γ) : dot γ (q ξ) ≤ dot γ (q η) := n.induction (isClosed_le (by fun_prop) (by fun_prop)) fun Y y => by
-    rw [← h _ Y y, ← h _ Y y, mul_comm, mul_comm _ η.toChow, rest_slice]
-    exact Varieties.inter_mul_mono l (.mul (.of (.cls _)) (.prod fun _ _ => .of (.cls _)))
-  exact ⟨Fin.forall_fin_two.2 ⟨by simpa using k ((A.S j).nef_rulings (Pi.single_nonneg (i := 1) |>.2 zero_le_one)),
-    by simpa using k ((A.S j).nef_rulings (Pi.single_nonneg (i := 0) |>.2 zero_le_one))⟩, k⟩
-
-theorem fibre_mul (x : (A.scaled u n).Rational X) (y : (A.scaled u n).Rational Y) (j) : A.fibre u (X * Y) j = A.fibre u X j + A.fibre u Y j := by
-  obtain ⟨q, h, -⟩ := exists_fibre p A j
-  simp only [← h, Varieties.cls_mul x y, map_add]
-
 theorem fibre_map (f : A.Hom B) (x : (A.scaled u n).Rational X) (j : Fin n) : B.fibre u (fun i => f.sys (X i)) j = f.cl j (A.fibre u X j) :=
   ext_fixed fun _ y => by rw [dot_cls_fibre p y, rest_slice, (isFibre p x j).inter f y]
-
-theorem fibre_value {X} (x : ((A.S j).V.family.scale u).Rational X) :
-    A.fibre u (fun i => (Fun.value A.k j).sysMap (X i)) j = project u _ (((A.S j).V.family.scale u).cls X) := ext_fixed fun Y y => by
-  rw [dot_cls_fibre p y, dot_project p y]
-  exact ((A.pull u j).inter (c := (Varieties.cls _ fun i => Y ^ u i).toChow * (Varieties.cls _ X).toChow) (by simp [x, rational_line y u])).trans (by simp)
 
 theorem fibre_eq_zero (h : ∀ i, (A.scaled u n).deg X (j, i) = 0) : A.fibre u X j = 0 := by
   have : NeZero n := j.neZero
@@ -138,21 +118,6 @@ theorem inter_fibre {ξ : ((A.S j).V.family.scale u).Cl} {c : (A.scaled u n).Cho
   obtain ⟨σ, h, -⟩ := A.exists_slice j
   by_cases x : (A.scaled u n).Rational X
   exacts [(inter_slice p h l e x).trans (h.dot_fibre p x α), by simp [fibre_of_not x, Varieties.cls_of_not x]]
-
-theorem dot_fibre_curryLast {X} (x : (A.scaled u (n + 1)).Rational X) (j : Fin n) (α) :
-    dot ((A.diag (hyperfilter ℕ)).cl j α) ((A.upow _).fibre u (fun i => (MultiSurfaceFunctions.front n A.k).sysMap (X i)) j) = dot α (A.fibre u X j.castSucc) := by
-  have : NeZero n := j.neZero
-  refine dot_of_fixed _ (fun Y y => .trans ?_ (dot_cls_fibre (j := j.castSucc) p y X).symm) α
-  have e : (MultiSurfaceFunctions.front n A.k).sysMap ((Fun.value A.k j.castSucc).sysMap Y) = (Fun.value _ j).sysMap ((Fun.map (Fun.const A.k)).sysMap Y) := by
-    obtain ⟨N, M, rfl⟩ := Y.exists_rep; simp only [SitedFieldEmbedding.sysMap_sys, MultiSurfaceFunctions.curryLast_value_castSucc]
-  rw [← cls_map _ y, dot_cls_fibre p (fixed_map ((A.diag _).change j) y), rest_slice, rest_slice]
-  have k {c c'} (e : (A.front u n).chow c = num _ c') := (congrArg _ (mul_one c')).symm.trans (rest_id ((A.upow (hyperfilter ℕ)).scaled u n) ▸ (A.front u n).inter e)
-  refine (k (c := (A.line u ((Fun.value A.k j.castSucc).sysMap Y)).toChow * (Varieties.cls _ X).toChow *
-    ∏ i : Fin n × Fin 2 with i.1 ≠ j, (Varieties.ruling _ (i.1.castSucc, i.2)).toChow) ?_).trans (congrArg _ ?_)
-  · simp only [map_mul, map_prod, (A.front u n).chow_ruling, Arrow.chow_cls _ x, Arrow.chow_cls _ (rational_line (fixed_value (j := j.castSucc) y) u), map_pow, e]; rfl
-  rw [mul_assoc, rest_eq _ {i | i.1 = Fin.last n} fun ⟨i, a⟩ => by induction i using Fin.lastCases <;> fin_cases a <;> simp]
-  simp only [Finset.prod_filter, Fintype.prod_prod_type, Fin.prod_univ_castSucc (n := n)]
-  simp [(Fin.castSucc_ne_last j).symm]
 
 end Multi
 end RankTwoForms.Hybrid

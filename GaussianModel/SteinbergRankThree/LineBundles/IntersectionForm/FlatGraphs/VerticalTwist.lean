@@ -46,11 +46,6 @@ theorem logb_sup {a b : ℝ≥0} (p : 0 < a) (q : 0 < b) : Real.logb ℓ (a ⊔ 
   · rw [max_eq_right l, max_eq_right ((logb_le_iff p q).2 l)]
   · rw [max_eq_left l, max_eq_left ((logb_le_iff q p).2 l)]
 
-theorem logb_inf {a b : ℝ≥0} (p : 0 < a) (q : 0 < b) : Real.logb ℓ (a ⊓ b : ℝ≥0) = Real.logb ℓ a ⊓ Real.logb ℓ b := by
-  obtain l | l := le_total a b
-  · rw [min_eq_left l, min_eq_left ((logb_le_iff p q).2 l)]
-  · rw [min_eq_right l, min_eq_right ((logb_le_iff q p).2 l)]
-
 abbrev Row : Type := {a : Fin 3 → ℚ_[ℓ] // a ≠ 0}
 
 instance : Inhabited Row := ⟨Pi.single 2 1, by simp⟩

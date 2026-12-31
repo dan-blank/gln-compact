@@ -9,9 +9,6 @@ def stretch {R : Type} [CommRing R] (i : κ) : R →* Matrix κ κ R := (diagona
 
 theorem stretch_apply {R : Type} [CommRing R] (i : κ) (x : R) : stretch i x = diagonal (Pi.mulSingle i x) := rfl
 
-theorem map_stretch {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (i : κ) (x : R) : (stretch i x).map f = stretch i (f x) := by
-  simp [stretch_apply, Pi.mulSingle_apply, apply_ite f]
-
 def coordinateScalingGL {R : Type} [CommRing R] (i : κ) : Rˣ →* GL κ R := Units.map (stretch i)
 
 theorem coordinateScalingGL_eq (i j : κ) (u : Fˣ) :

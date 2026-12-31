@@ -63,21 +63,6 @@ theorem toHyper_mem_irr {a : X.A} (h : a ∈ X.irr) (i : σ) : S.toHyper (.C a *
     rw [map_mul, ofPoly_C, ofPoly_X]
     exact Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ h) (Ideal.mem_map_of_mem _ (irr_space.ge Ideal.mem_span_range_self))
 
-theorem isRegular_universal (x : (X.prod (space k σ)).Point) : IsRegular (algebraMap _ x.Ring S.universal.val) := by
-  obtain ⟨i, n⟩ := (S.pullback (X.fst _)).exists_val_notMem x
-  refine isRegular_iff_mem_nonZeroDivisors.2 (mem_nonZeroDivisors_iff_left.2 fun r z => ?_)
-  obtain ⟨a, b, rfl⟩ := IsLocalization.exists_mk'_eq x.ideal.primeCompl r
-  rw [IsLocalization.mul_mk'_eq_mk'_of_mul, IsLocalization.mk'_eq_zero_iff] at z
-  obtain ⟨c, z⟩ := z
-  obtain ⟨G, e⟩ := (ofPoly X σ).surjective (c * a)
-  rw [mul_left_comm, ← e, ← ofPoly_linear, ← map_mul, EmbeddingLike.map_eq_zero_iff] at z
-  obtain ⟨j, h⟩ := exists_dvd_of_away (S.val i) (F := 0) (G := G) <| by
-    rw [map_zero, zero_dvd_iff]
-    exact isRegular_linear (w := fun j => algebraMap _ _ (S.val j)) (IsLocalization.Away.algebraMap_isUnit (S.val i))
-      (by rw [← map_linear, ← map_mul, z, map_zero])
-  refine (IsLocalization.mk'_eq_zero_iff ..).2 ⟨⟨_, n⟩ ^ j * c, ?_⟩
-  simpa [e, mul_assoc, ofPoly_C] using congr(ofPoly X σ $(zero_dvd_iff.1 h))
-
 theorem smoothAlong_hyper [X.Projective] {I : Ideal X.A} [X.Homog I] (h : X.SmoothAlong I) : S.hyper.SmoothAlong (I.map S.hyperMap.ring) := by
   classical
   have := Projective.noetherian X

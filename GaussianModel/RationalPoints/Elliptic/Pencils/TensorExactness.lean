@@ -38,7 +38,6 @@ def box : (X → k) →ₗ[k] (Y → k) →ₗ[k] Z → k := (LinearMap.mul k _)
 @[simp] theorem box_apply (f g p) : S.box f g p = f (S.pt p).1 * g (S.pt p).2 := rfl
 @[simp] theorem box_swap (f g) : S.swap.box g f = S.box f g := funext fun _ => mul_comm ..
 @[simp] theorem deg_swap : S.swap.deg d = (S.deg d).swap := rfl
-theorem box_mul (f g f' g') : S.box f g * S.box f' g' = S.box (f * f') (g * g') := funext fun _ => mul_mul_mul_comm ..
 theorem mul_box (f : X → k) (f' g) : (fun p => f (S.pt p).1) * S.box f' g = S.box (f * f') g := funext fun _ => (mul_assoc ..).symm
 
 theorem forall_boxes {φ : ι → Dual Z V} {W : Submodule k (ι → V)} :

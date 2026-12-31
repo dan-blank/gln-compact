@@ -199,11 +199,4 @@ theorem test_le {C} (τ : V.Test C) (k : ∀ i, V.IsTrue c' (Z j i)) (top : V.Is
 
 end Setting.Lifted
 
-theorem lift_of_signs {V : Tuple A} {C} (O : Frame V) (τ : V.Test C) {𝒰 : Ultrafilter I} {π} (h : 𝒰.map π = tripleUltrafilter) (c : B.Cell 𝒰) {ε φ a b β : ℝ} (le : b + ε * β ≤ a)
-    (k : ∀ s ∈ [1, (-1 : ℝ)], ∃ (c' : B.Cell 𝒰) (P : _), c.Embeds c' ∧ V.IsLift c' h P ∧ O.tilt (c'.along π h) (limit P) + ε * τ.t (c'.along π h) ⊥ P ≤ b - (a + s * ε * φ)) :
-    ∃ (c' : B.Cell 𝒰) (P : _), c.Embeds c' ∧ V.IsLift c' h P ∧ O.tilt (c'.along π h) (limit P) + ε * (τ.t (c'.along π h) ⊥ P + β + |φ|) ≤ 0 := by
-  obtain ⟨s, m, e⟩ : ∃ s ∈ [1, (-1 : ℝ)], |φ| = s * φ := by simpa using abs_choice φ
-  obtain ⟨c', P, x, y, l⟩ := k s m
-  exact ⟨c', P, x, y, by rw [e]; linarith only [l, le]⟩
-
 end FormsAsCovers.Summit.Prime.Lift

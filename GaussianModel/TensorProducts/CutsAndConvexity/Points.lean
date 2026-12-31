@@ -113,9 +113,6 @@ theorem mem_points (T : y ∈ c.times 1) (m : u ∈ points c y) (k : N • u ∈
 
 end Ages.Off
 
-theorem close_of_real_eq (pos : 0 < c.zp q) (a : N ∈ away c) (T : t ∈ c.times 1) (m : v ∈ c.group 1 t) (m' : v' ∈ c.group 1 t)
-    (i : finite v - finite v' ∈ lattice (Fin n) 1) (e : real v = real v') : Close N 0 v v' := (off pos a).close T m m' i e
-
 theorem Clean.mono (h : Clean c w x) (a : w' ≤ w) (b : y ≤ x) : Clean c w' y := fun t l => (h t (l.trans_le b)).imp_right fun k u m s => k u m (s.trans a)
 
 theorem Dirty.mono (h : Dirty c w x) (a : w ≤ w') (b : x ≤ y) : Dirty c w' y := fun T =>
@@ -207,10 +204,6 @@ theorem ages_eq_zero (h : ∀ u, 0 < ageOf c x u → φ (located c u) = 0) : age
 theorem ages_eq_single (h : ∀ u', 0 < ageOf c x u' → φ (located c u') ≠ 0 → u' = u) : ages c x φ = φ (located c u) * ageOf c x u :=
   tsum_eq_single u fun u' ne => mul_eq_zero.2 ((ageOf_nonneg ..).lt_or_eq'.imp_left fun l => not_imp_comm.1 (h u' l) ne)
 
-theorem exists_of_ages_ne_zero (h : ages c x φ ≠ 0) : ∃ t < x, ∃ v ∈ c.group 1 t, finite v ∈ lattice (Fin n) 1 ∧ real v ≠ 0 ∧ φ v ≠ 0 := by
-  contrapose! h
-  exact ages_eq_zero fun u a => h _ (sub_lt_self x a) _ (located_mem_of_ageOf a).2 (located_mem_of_ageOf a).1 (ne_zero_of_ageOf a)
-
 theorem IsRough.eq (h : IsRough N r B φ) (k : Close N 0 v v') : φ v = φ v' := by simpa [sub_eq_zero] using h.lipschitz k
 
 theorem IsRough.located (h : IsRough N r B φ) (o : Off c N) (T : t ∈ c.times 1) (m : v ∈ c.group 1 t) (i : finite v ∈ lattice (Fin n) 1) :
@@ -218,10 +211,6 @@ theorem IsRough.located (h : IsRough N r B φ) (o : Off c N) (T : t ∈ c.times 
   by_cases z : real v = 0
   · simp [z]
   rw [h.eq (o.located T m i z)]
-
-theorem IsRough.le_ages (h : IsRough N r B φ) (pos : 0 < c.zp q) (a : N ∈ away c) (k : Clean c w x) (wp : 0 < w) (z : ∀ v, 0 ≤ φ v) (l : t < x)
-    (m : v ∈ c.group 1 t) (i : finite v ∈ lattice (Fin n) 1) : φ v * ageOf c x (real v) ≤ ages c x φ :=
-  h.located (off pos a) (k t l).1 m i ▸ (k.summable_mul wp h.support id rfl).le_tsum _ fun _ _ => mul_nonneg (z _) (ageOf_nonneg ..)
 
 theorem IsRough.ages_eq (h : IsRough N r B φ) (pos : 0 < c.zp q) (a : N ∈ away c) (T : t ∈ c.times 1) (m : v ∈ c.group 1 t) (i : finite v ∈ lattice (Fin n) 1)
     (only : ∀ s < x, ∀ v' ∈ c.group 1 s, finite v' ∈ lattice (Fin n) 1 → real v' ≠ 0 → φ v' ≠ 0 → real v' = real v) :

@@ -54,24 +54,4 @@ variable [Boxes] [HasFlows] [Squares] [Frozen] [TwoLines] [Reciprocity] [Sheaves
   (primes : ∀ p, Θ.primes.div p = W.splitting.div p)
 include primes
 
-theorem eventually_reciprocity (im : Q.tr ^ 2 < 4 * Q.nm) (line : IsLine Q 𝒞.adic (·.1) C) :
-    ∃ (F : Type) (_ : Field F) (_ : NumberField F) (D : AutomorphicFormDictionary Q F), ∀ᶠ N in covers Θ, ∃ A : Artin F N.2 ℓ, HasReciprocity 𝒞.emb C N.2 (D.rel A) := by
-  obtain ⟨F, _, _, i, D, b⟩ := exists_classicalToAdelicEigenforms W 𝒞 im line
-  obtain ⟨c, p, h⟩ := Unstable.out (W.wide i) D.finrank pat
-  obtain ⟨P, balanced, big⟩ := h (c ^ 2 / 2) (by positivity) {D.real.toContinuousLinearMap} isCompact_singleton (by simpa using D.real.bijective)
-  let S : Theta.Setting Q (W.wide i) 𝒞.hat 𝒞.emb C := ⟨D, le, b, fun _ _ => 𝒞.hat_const, P, _, balanced⟩
-  have lt : S.δ < c ^ 2 := half_lt_self (by positivity)
-  exact ⟨F, _, ‹_›, D, (S.eventually_rational line p.le (big D.real rfl) lt (factors W primes i)).mono fun _ => .imp fun A h =>
-    S.hasReciprocity line p.le (big D.real rfl) lt h (D.mem_rel A)⟩
-
-theorem exists_reciprocity [ConstantOrbits] {I : Type} [Countable I] (Q : I → Quadratic ℓ E) (C : I → Curve 𝒞.k (Shift ℓ) (Plane ℓ))
-    (im : ∀ i, (Q i).tr ^ 2 < 4 * (Q i).nm) (line : ∀ i, IsLine (Q i) 𝒞.adic (·.1) (C i)) :
-    ∃ (Z : Flow) (N : Cover Θ Z) (χ : Cyclotomic ℓ Z) (R : ∀ i, Subgroup (Z × (Q i).ideles)), (∀ i, IsAction (Q i) χ (IsFrobenius N) (R i)) ∧
-      (∀ i, HasReciprocity 𝒞.emb (C i) N (R i)) ∧ ((∀ p : Away ℓ, ∃ i, SplitsAt (Q i) p) → ⨆ i, (R i).map (.fst _ _) = ⊤) := by
-  choose F _ _ D h using fun i => eventually_reciprocity W 𝒞 le pat primes (im i) (line i)
-  obtain ⟨⟨Z, N⟩, h⟩ := (eventually_countable_forall.2 h).exists
-  choose A h using h
-  obtain ⟨χ, a⟩ := exists_cyclotomic ℓ E N
-  exact ⟨Z, N, χ, _, fun i => a _ _ (D i) (A i), h, iSup_group D A⟩
-
 end Maass.Legs

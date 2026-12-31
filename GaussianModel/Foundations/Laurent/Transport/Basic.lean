@@ -61,15 +61,6 @@ theorem IsIso.eq_between_of_coeff (i : (Y.image φ).IsIso (Y.image ψ) M) (v : �
 omit e in
 theorem between_self : Y.between φ φ = Y.toLink.image φ := ((isIso _).eq_between d d (d.value_link _)).symm
 
-theorem inv_between : (Y.between φ ψ)⁻¹ = Y.between ψ φ :=
-  (Y.isIso_between d e).inv.eq_between e d (by rw [(Y.poles_between d e).bounded.value_inv, value_between d e, ← Link.image_inv, toLink_inv])
-
-theorem comp_between (f : Deforms χ ρ) : Comp (Y.between φ ψ) (Y.between ψ χ) (Y.between φ χ) := by
-  have i := Y.isIso_between d e; have j := Y.isIso_between e f
-  have := (i.comp j).value (Y.poles_between d e).bounded (Y.poles_between e f).bounded
-  rw [value_between d e, value_between e f] at this
-  exact (i.mul j).eq_between d f (this.unique (Y.comp.image ρ)) ▸ i.comp j
-
 theorem between_push (π : G →ₜ* H) : (Y.push π).between φ ψ = (Y.between φ ψ).push π := .symm <|
   IsIso.eq_between d e (by simpa using (Y.isIso_between d e).push π) (by simp [(Y.poles_between d e).bounded.value_push, value_between d e])
 
@@ -132,10 +123,6 @@ theorem poles_transport : Y.transport.Poles 0 := Y.poles_between deforms_taylor 
 theorem map_transport (ι : Ser F →ₒ K) : Y.transport.image (Ser.map ι) = Y.between ((Ser.map ι).comp taylor) (C.comp ι) := by
   simp [transport, map_between deforms_taylor deforms_C]
 
-theorem subst_transport (u) : Y.transport.image (subst u) = Y.between ((subst u).comp taylor) C := by simp [transport, subst_between deforms_taylor deforms_C]
-
-theorem between_shift : Y.between shift C = Y.transport.image (dilate (t F)⁻¹) := (Y.subst_transport _).symm
-
 @[simp] theorem transport_map (φ : F →ₒ F') : (Y.image (Ser.map φ)).transport = Y.transport.image (Ser.map (Ser.map φ)) := by
   rw [map_transport, transport, between_image, taylor_comp_map]
 
@@ -146,32 +133,6 @@ theorem transport_subst {s : Scalar (Ser F)} {u} (p : 0 < ord s) (q : 0 < ord u)
 
 variable {Y} in
 theorem IsIso.transport_eq {Y' m} (h : Y.IsIso Y' m) : Y.transport = m.image taylor * Y'.transport * (m.image C)⁻¹ := h.between_eq deforms_taylor deforms_C
-
-def _root_.GaussianFoundations.Laurent.Ser.corner : Fin 4 → Ser F →ₒ Ser (Ser (Ser F)) := ![C.comp C, C.comp taylor, (Ser.map C).comp taylor, (Ser.map taylor).comp taylor]
-
-theorem isIso₁₀ : (Y.image (corner 1)).IsIso (Y.image (corner 0)) (Y.transport.image C) := by simpa [corner] using Y.isIso_transport.image C
-
-theorem isIso₂₀ : (Y.image (corner 2)).IsIso (Y.image (corner 0)) (Y.transport.image (Ser.map C)) := by
-  simpa [corner] using Y.isIso_transport.image (Ser.map C)
-
-theorem isIso₃₁ : (Y.image (corner 3)).IsIso (Y.image (corner 1)) (Y.transport.image (Ser.map taylor)) := by
-  simpa [corner] using Y.isIso_transport.image (Ser.map taylor)
-
-theorem _root_.GaussianFoundations.Laurent.Ser.under_comp_C : (under taylor).comp C = (Ser.map C).comp (taylor (F := F)) := OpHom.ext fun _ => deforms_taylor.under_C
-
-theorem isIso₃₂ : (Y.image (corner 3)).IsIso (Y.image (corner 2)) (Y.transport.image (under taylor)) := by
-  simpa [corner, under_comp_taylor, under_comp_C] using Y.isIso_transport.image (under taylor)
-
-theorem comp₃₁₀ : Comp (Y.transport.image (Ser.map taylor)) (Y.transport.image C) (Y.transport.image groupLaw) := by
-  have := Y.isIso_transport.between_mul deforms_groupLaw deforms_C
-  have e : groupLaw.comp C = C.comp (C (F := Ser F)) := by ext; simp
-  rw [between_image, between_image, groupLaw_comp_taylor, ← map_transport, ← e, between_self (deforms_groupLaw.comp C), ← Link.image_image] at this
-  exact this.trans (Y.isIso_transport.right.image groupLaw).eq ▸ Y.isIso₃₁.comp Y.isIso₁₀
-
-theorem comp₃₂₀ : Comp (Y.transport.image (under taylor)) (Y.transport.image (Ser.map C)) (Y.transport.image groupLaw) := by
-  have := Y.isIso_transport.between_mul (φ := under taylor) (by simpa using (deforms_taylor (F := F)).under) deforms_C
-  rw [between_image, between_image, under_comp_taylor, under_comp_C, ← map_transport, ← map_transport, Y.comp₃₁₀.eq] at this
-  exact this ▸ Y.isIso₃₂.comp Y.isIso₂₀
 
 end Cover
 end GaussianFoundations.Laurent

@@ -41,9 +41,6 @@ instance : (Tors (C := C) S).IsSerreClass where
 
 theorem kills_map {I} (h : N.Kills I) (F : C ⥤ D) [F.Additive] : (N.map F).Kills I := fun a d s m => by simp [h a d s m]
 
-theorem kills_sub {S : A.Parts} {p} (h : N.Kills (S.ideal p)) (u : M ⟶ N) [Mono u] : M.Kills (S.ideal p) :=
-  fun a d s m => Mod.act_eq_zero_of_mono u (Forms.mem_hom ((S.isIdeal p).le d m)) (h a d s m)
-
 section
 variable [SemiLength C] {M : A.Mod D}
 

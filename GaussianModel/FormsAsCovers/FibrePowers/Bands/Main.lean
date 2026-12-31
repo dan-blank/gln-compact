@@ -25,33 +25,6 @@ theorem exists_spectrum : ∃ S : Zeros.Spectrum Z, S.Gives R.curve.square.energ
 
 abbrev profiles : Submodule ℝ (Z → ℝ) := balanced R.curve.square
 
-theorem dense_profiles {ψ : Z → ℝ} (c : Continuous ψ) (k : HasCompactSupport ψ) (p : 0 < ε) : ∃ θ ∈ profiles R, ∀ z, |θ z - ψ z| ≤ ε * Real.exp (-Z.pos z / 2) :=
-  exists_balanced (exists_spectrum R).choose_spec c k p
-
-theorem exists_below {ψ : Z → ℝ} (c : Continuous ψ) (k : HasCompactSupport ψ) (p : 0 < ε) :
-    ∃ θ θ', IsTheta R.curve.square θ ∧ IsTheta R.curve.square θ' ∧ ∀ z, θ z - θ' z ∈ Set.Icc (ψ z - ε * Real.exp (-Z.pos z / 2)) (ψ z) :=
-  exists_theta_below (exists_spectrum R).choose_spec c k p
-
-theorem HasDiv.le_ht {D} {A : L'.Sub (Unit ⊕ Unit)} (h : HasDiv D A δ) (n : NearIso A ε) (l : 3 * ε ≤ 1) : ((∫ v, |D v|) - δ) / 2 * (1 - 3 * ε) ≤ ht A + δ := by
-  obtain ⟨b, i, J, J', j, j', e, h⟩ := h
-  have d : ddeg |wide j - wide j'| = ∫ v, |J v - J' v| :=
-    integral_congr_ae ((Motives.GaloisCurveConstruction.names_self_value (L := L') (show (Wide L').Div from |wide j - wide j'|)).unique (.self fun v => |J v - J' v|))
-  have z : ddeg (wide j - wide j') = 0 := by simp [ddeg_wide_eq_integral, e]
-  have t := twist_eq j j' A
-  generalize wide j - wide j' = E at *
-  rw [← posPart_add_negPart, map_add] at d
-  rw [← posPart_sub_negPart E] at z t
-  rw [map_sub, sub_eq_zero] at z
-  have k : ddeg E⁺ * (rk (A.map .fst) + rk (A.map .snd) - rk A) ≤ ht A + twist J J' A :=
-    (Theta.le_ht_of_disjoint (L := Wide L') (posPart_nonneg E) (negPart_nonneg E) z (posPart_inf_negPart_eq_zero E) b).trans_eq (congrArg _ t.symm)
-  have ii := j.regular.integrable.sub j'.regular.integrable
-  have a := HasDiv.integral_abs_le (f := D) (i.sub ii) ii (by simp)
-  simp only [Pi.sub_apply] at a
-  have p : 0 ≤ ∫ v, |D v - (J v - J' v)| := by positivity
-  have q : 0 ≤ ∫ v, |J v - J' v| := by positivity
-  exact (mul_le_mul (by linarith [twist_nonneg j j' e b]) (by linarith [n.1, n.2.1, n.2.2, rk_map_fst_add (R := A), rk_map_snd_add (R := A)])
-    (by linarith) (by linarith)).trans (k.trans (by linarith))
-
 variable {R}
 
 theorem Eqn.Cuts.change {e : Eqn R.curve} (h : e.Cuts θ δ) (i : Integrable θ) (i' : Integrable θ') (l : δ + ∫ z, |(θ' - θ) z| ≤ ε) : e.Cuts θ' ε := fun z z' => by
@@ -82,15 +55,6 @@ theorem exists_eqns (rich : (consts R.curve).Rich) : ∃ e : ℕ × ℕ → Eqn 
   have s := size_add_le (i.sub k) (i'.sub k').neg
   rw [show size (-(θ' - b j)) = size (θ' - b j) by simp only [size, Pi.neg_apply, abs_neg], show θ - a j + -(θ' - b j) = θ - θ' - (a j - b j) by abel] at s
   linarith
-
-theorem exists_units (rich : (consts R.curve).Rich) : ∃ e : profiles R → ℕ → Eqn R.curve, (∀ θ n, (e θ n).IsFor θ (1 / (n + 1))) ∧ ∀ᶠ p in R.ext.copies,
-    Volume.IsUnits (𝔽).sqScaling (𝔽).sqSizes (hyperfilter ℕ) (fun θ n => (e θ n).matrix p) ∧ ∀ h ∈ (𝔽).sqSizes, ∀ θ,
-      h.matrixSizes.Agree ((hyperfilter ℕ).toFilter ×ˢ (hyperfilter ℕ).toFilter) (fun n => (e θ n.1).matrix p) fun n => (e θ n.2).matrix p := by
-  obtain ⟨e, h⟩ := exists_eqns rich
-  choose s j near bound using fun θ : profiles R => h θ θ.2
-  exact ⟨fun θ n => e (j θ n), near, (obeys rich e).mono fun p o => Obeys.isUnits o (profiles R).subtype.toAddMonoidHom (j := j)
-    (fun θ δ q => Nat.hyperfilter_le_atTop ((tendsto_one_div_add_atTop_nhds_zero_nat.eventually_le_const q).mono fun n => (near θ n).mono))
-    fun θ => ⟨_, .of_forall (bound θ)⟩⟩
 
 instance instNeBotCopyCopiesExt : R.ext.copies.NeBot := R.ext.neBot_copies R.keeps R.swaps
 end FormsAsCovers.Powers.Bands

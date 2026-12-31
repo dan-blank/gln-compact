@@ -74,14 +74,6 @@ theorem Unipotent.factor (h : Unipotent J) (l : J ≤ J') (ζ) : Ideal.Quotient.
   AlgHom.congr_fun (MvPolynomial.algHom_ext (f := (Ideal.Quotient.factorₐ ℝ l).comp (logMap J)) fun g => by
     simpa using map_nilLog (Ideal.Quotient.factor l) (h.nil g)) ζ
 
-theorem Unipotent.exists_eq (h : Unipotent J) (c) : ∃ ζ, Ideal.Quotient.mk J c = logMap J ζ := by
-  induction c using AddMonoidAlgebra.induction_on with
-  | of g =>
-    obtain ⟨⟨n, z⟩, e⟩ := nilLog_spec (h.nil g)
-    exact ⟨∑ k ∈ range n, (k.factorial : ℚ)⁻¹ • X g ^ k, e.symm.trans (by simp [exp_eq_sum z, map_rat_smul])⟩
-  | add _ _ a b => obtain ⟨⟨x, a⟩, y, b⟩ := And.intro a b; exact ⟨x + y, by simp only [map_add, a, b]⟩
-  | smul r _ a => obtain ⟨x, a⟩ := a; exact ⟨r • x, by rw [map_smul (logMap J), ← a]; rfl⟩
-
 def ann (P : G → ℝ) : Ideal (AddMonoidAlgebra ℝ G) where
   carrier := {c | shifts G c P = 0}
   zero_mem' := by simp

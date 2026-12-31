@@ -57,11 +57,6 @@ def HasFull (a : ℝ) : Prop := ∀ᶠ i in l, ∀ ⦃R : Type⦄ [Ring R] [Alge
 def HasDeep (a : ℝ) : Prop := ∀ ⦃ι : Type⦄ ⦃𝒰 : Filter ι⦄ ⦃s : ι → I⦄, Tendsto s 𝒰 l → ∀ (R : ι → Type) [∀ i, Ring (R i)] [∀ i, Algebra ℚ (R i)] [∀ i, BigLength (R i)],
   HasNorm (Y := fun _ => X.self) (R := R) 𝒰 (fun i => p (s i)) (fun i => Belongs (Z (s i))) (fun i E => t (s i) E.obj.chi) a
 
-structure IsGood (𝓦 : Set (P → ℝ)) (β : Set (P → P)) (a Δ ε : ℝ) : Prop where
-  full : HasFull X l p t a
-  boundary : ∀ W ∈ 𝓦, HasDeep X l p (fun i => insert W (Z i)) t Δ
-  steady : ∀ ρ ∈ β, HasDeep X l (fun i => p i + relabel ρ (p i)) Z (fun i => t i - moved ρ (t i)) ε
-
 variable {X l p Z t}
 
 theorem HasFull.deep (h : HasFull X l p t a) (Z) : HasDeep X l p Z t a := fun _ _ _ lim _ _ _ _ _ _ mem _ z =>

@@ -59,12 +59,6 @@ theorem box_iff (h : A.HasGraph A') (d : (A.tripod k).IsGraph (A'.tripod l) D) {
 @[simp] theorem equiv_one (h : A.HasGraph A') : equiv h 1 = 1 := (@h 0 1 (by decide)).elim fun _ d => (box_iff h d).1 d.box
 @[simp] theorem equiv_refl (h : A.HasGraph A) (a) : equiv h a = a := equiv_eq h (a.matching (k := 0) (l := 1) (by decide))
 
-theorem equiv_symm (h : A.HasGraph A') : equiv (HasGraph.symm h) = (equiv h).symm := by unfold equiv; rfl
-
-theorem equiv_trans (h : A.HasGraph A') (h' : A'.HasGraph A'') (a) : equiv (HasGraph.trans h h') a = equiv h' (equiv h a) :=
-  equiv_eq (k := 0) (l := 2) _
-    ((matching (l := 1) h a (by simp)).trans (matching h' _ (by simp)).symm (HasGraph.trans h h' (by decide)))
-
 end HasGraph
 
 structure Acts (g : Corr L (r, k) (r', l) P) (φ : A.Point → A'.Point) : Prop where

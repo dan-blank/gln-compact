@@ -77,7 +77,6 @@ theorem gap : IsLattice.Gap (Cover.Points.flip.toMonoidHom.comp P.diag) fun s : 
 
 abbrev filled : Filled (leafLattice P) B.V B.out B.pt := B.filled
 
-theorem filled_fibre : (filled B).toFibre = B.fibre := rfl
 theorem stationary : (filled B).Stationary := B.stationary
 theorem bumps : (filled B).Bumps := B.bumps
 

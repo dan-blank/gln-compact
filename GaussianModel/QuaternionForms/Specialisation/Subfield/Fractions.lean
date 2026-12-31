@@ -157,19 +157,6 @@ end SubAux
 namespace ConstSubfield
 open SubAux
 
-theorem coe_adjoin_eq_fractions (R : CSubring L) : (adjoin (R : Set L) : Set L) =
-    closure {a | ∃ (n : ℕ) (b c : Fin n → L) (d : L), (∀ i, b i ∈ R ∧ c i ∈ R) ∧ d ∈ R ∧ IsUnit d ∧ a = ∑ i, b i * Ring.inverse d * c i} := by
-  let Q : CSubring L := ⟨(rat ⟨R.toSubring, R.smul_mem'⟩).toSubring, fun _ m => .of_mem (R.const_mem m), NSubring.smul_mem' _⟩
-  have i (a) (m : a ∈ Q) : Ring.inverse a ∈ Q := by
-    by_cases u : IsUnit a
-    exacts [IsRat.inv m (Ring.mul_inverse_cancel _ u) (Ring.inverse_mul_cancel _ u), by simp [Ring.inverse_non_unit _ u]]
-  refine Subset.antisymm (Subset.trans ((adjoin_le (K := close Q i)).2 fun _ m => subset_closure (.of_mem m)) (closure_mono fun a m => ?_))
-    (closure_minimal ?_ (isClosed _))
-  · obtain ⟨n, x, y, d, d', m, u, e⟩ := IsRat.exists_sum m (Const.incl L).toNHom R.coe_const_mem
-    exact ⟨n, (x ·), (y ·), d, by simp, m, .of_mul_eq_one _ u, by rwa [show Ring.inverse d = d' from Ring.inverse_unit (.mkOfMulEqOne _ _ u)]⟩
-  · rintro _ ⟨n, b, c, d, h, m, -, rfl⟩
-    exact sum_mem fun i _ => mul_mem (mul_mem (subset_adjoin (h i).1) (inverse_mem _ (subset_adjoin m))) (subset_adjoin (h i).2)
-
 attribute [local instance] pairs in
 theorem exists_extend {x : R →ᵣ L} (l : ↑(consts L) ⊆ range x) (t : adjoin (range x) = ⊤) (y : R →ᵣ E) (r : ∀ a, ‖y a‖ = ‖x a‖) :
     ∃ φ : L →ₒ E, ∀ a, φ (x a) = y a := by

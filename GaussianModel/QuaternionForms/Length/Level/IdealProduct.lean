@@ -91,7 +91,6 @@ instance : (above E s).IsTwoSided := ⟨fun {a} c h => le_antisymm ((rks_mul_int
 end Levels
 open Levels
 
-theorem mem_rad : x ∈ rad X ↔ ∃ c : 𝒪 E, rks 0 (c : E) = 0 ∧ ∃ y ∈ X, op c • y = x := mem_times (J := above E 0)
 theorem rad_le (X : Submodule (𝒪 E)ᵐᵒᵖ M) : rad X ≤ X := times_le (J := above E 0)
 @[gcongr] theorem rad_mono (h : X ≤ Y) : rad X ≤ rad Y := times_mono (J := above E 0) (J' := above E 0) le_rfl h
 theorem rad_sup : rad (X ⊔ Y) = rad X ⊔ rad Y := times_sup (J := above E 0)
@@ -100,8 +99,6 @@ theorem map_rad : (rad X).map f = rad (X.map f) := map_times (J := above E 0) f
 
 @[simp] theorem mem_rad_top_pi [Finite ι] {x : ι → 𝒪 E} : x ∈ rad (⊤ : Submodule (𝒪 E)ᵐᵒᵖ _) ↔ ∀ i, rks 0 (x i : E) = 0 :=
   mem_times_pi (J := above E 0)
-
-theorem Saturated.inf_rad (h : Saturated Y) : Y ⊓ rad X = rad (Y ⊓ X) := inf_times (J := above E 0) h
 
 theorem nakayama (g : X.FG) (h : X ≤ rad X ⊔ Y) : X ≤ Y := by
   induction X, g using fg_induction generalizing Y with

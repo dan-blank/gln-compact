@@ -1,5 +1,7 @@
-import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.CuspFormTest
-import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.WholeBoundary
+import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.FinitePlaces
+import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.SumOverCharts
+import GaussianModel.Ramanujan.BaseChange.SpectralTheory.CompactConvolution
+import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.Main
 
 noncomputable section
 
@@ -59,15 +61,5 @@ open scoped ContDiff
 
 variable {n m : ℕ} [Divisors P] [HasField n] [NeZero n] [NeZero m] [IsPrincipalIdealRing (𝓞 (Fld n))] [HasField m] [Graph.RankOne m] [Graph.IsGauss (Fld m)]
   [IsPrincipalIdealRing (𝓞 (Fld m))] (Ω : Set P) [Divisors Ω] (c : P → Chain n) (d : P → Chain m)
-
-structure AreSharp : Prop where
-  same : space Ω = allPlaces Ω
-  chains : IsChains fun p : Ω => c p
-  dets : IsChains d ∧ IsChains fun p : Ω => d p
-  finite : ∀ p ∈ Ω, Graph.IsFinite (c p) ∧ Graph.IsFinite (d p)
-  tropical : ∀ p ∈ Ω, Tube.Tropical (c p) (graph (d p))
-  whole : ∀ p ∈ Ω, Bars.Whole (c p)
-  lower : ∃ a : GL (Fin n) ℚ, (∀ i j, Bars.block i ≠ Bars.block j → a i j = 0) ∧ ∀ g (ψ : ℝ → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ → 0 ≤ ψ →
-    0 < ψ (-RamanujanBound.Change.detPos g) → ∃ ε > 0, ∃ R, ∀ p ∈ Ω, ∀ x, Bars.Long ((Grand.𝔸.ratGL a * Grand.resGL n g) • c p) ε 2 x → x ≤ R * band (d p) ψ
 
 end FormsAsCovers.Boundary.Long

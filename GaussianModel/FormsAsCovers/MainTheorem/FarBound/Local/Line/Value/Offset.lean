@@ -35,20 +35,7 @@ end
 section
 variable {r N : ℕ} {l : Stage r} {M M' : l.Mod} {Q : l.Cx} {η : ℝ}
 
-theorem IsNearlyRegularModule.of_iso (h : IsNearlyRegularModule l N M η) (i : M ≅ M') : IsNearlyRegularModule l N M' η := by
-  have e a b s : M'.act a b s = i.inv.app a ≫ M.act a b s ≫ i.hom.app b := by rw [i.hom.comm, ← GrMod.comp_app_assoc]; simp
-  have size c : len (M.obj c) = len (M'.obj c) := len_congr ((GrMod.eval _ _ c).mapIso i)
-  refine ⟨fun y m n k => by rw [e, h.kill y m n k]; simp, fun ε p => (h.thick ε p).mono fun _ h s u m c x y => ?_, by simpa only [size] using h.bounded, fun n m => ?_⟩
-  · rw [e, rank_epi_comp, rank_comp_mono, ← size]; exact h s u m c x y
-  exact (defect_le_add_of_isoError_le (η := 0) i.hom fun _ _ => by rw [isoError_eq_sub, rank_of_mono, size]; linarith).2.trans (by simpa using h.flaw n m)
-
 theorem flaw_eq_of_iso_twist {g} (i : M' ≅ M.twist g) (c) : koszulHomologyLength₃ l.ample.axes M' c = koszulHomologyLength₃ l.ample.axes M (c + g) := (koszulHomologyLength_eq_of_iso i).trans (Robustness.Hodge.koszulHomologyLength_twist (M := M) (g := g))
-
-theorem IsNearlyRegularModule.of_twist {g m} (i : M' ≅ M.twist g) (kill : ∀ y ∈ l.κ.kill, ∀ a c, M.act a c y.x = 0)
-    (thick : ∀ ε > 0, ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ s ∈ l.κ.U, s ∈ l.𝒜 (θ • l.h) → ∀ c ∈ l.window N, c + θ • l.h ∈ l.window N →
-      len (M.obj (c + θ • l.h + g)) ≤ rank (M.act (c + g) (c + θ • l.h + g) s) + ε)
-    (size : ∀ c ∈ l.window N, len (M.obj (c + g)) ≤ m) (reg : ∀ n ∈ Icc 1 N, Robustness.Ranks.koszulHomologyLength₃ l.ample.axes M' (n • l.h) ≤ η) : IsNearlyRegularModule l N M' η :=
-  (IsNearlyRegularModule.mk (M := M.twist g) (fun y m _ _ => kill y m ..) thick ⟨m, size⟩ fun n m => (koszulHomologyLength_eq_of_iso i).symm.trans_le (reg n m)).of_iso i.symm
 
 theorem has_tw (h : l.κ.Has l.h Q) (none : l.κ.unit = ∅) (g) : l.κ.Has l.h ((tw _ _ g).obj Q) := by
   obtain ⟨K, d⟩ := (l.ample.eventually g).exists
@@ -135,21 +122,6 @@ theorem Late.corner_defect_le_error {j} (mem : j ∈ Ico 1 (2 * z.N + z.L)) : ko
     rw [map_add, map_nsmul, nsmul_eq_mul]
     constructor <;> nlinarith only [mem, l.breadth i, L.breadth_offset small i, pow_pos (four_pos (α := ℝ)) n]
   exact .of_le L.nef_mid (((Dom.refl L.nef_mid).smul j.cast_nonneg).congr rfl (by rw [map_add, L.fits.mid_offset, map_nsmul, mid_pol]; module)) (Nat.cast_le.2 (mem_Ico.1 mem).2.le)
-
-theorem Late.corner_mem_class_defect_le : IsNearlyRegularModule (L.stage R n) (2 * z.N) (S.cornerAt L.fits (z.period n) c W).mod (z.error n m η) := by
-  have top : 2 * z.N + 1 ≤ z.M := by have := z.le; have := z.pos; omega
-  have dom {a} (u : a ∈ (L.stage R n).window (2 * z.N)) : Dom (Y.wide.rich H) (((z.M : ℕ) : ℝ) • L.fits.mid L.h) (L.fits.mid (a + L.fits.offset c)) := by
-    rw [map_add, L.fits.mid_offset, add_zero]; exact dom_of_window (window_mono (by omega) u)
-  have within {a : Deg H'} (h : a ∈ (L.stage R n).window (2 * z.N)) : f.Within (z.period n) (a + L.fits.offset c) := fun i => by
-    have u : 0 ≤ f.breadth i (a - L.pol n) := f.width i h.1
-    have v := ((l.isRow h).breadth i).2
-    have : ((2 * z.N : ℕ) + 1 : ℝ) ≤ (z.M : ℕ) := mod_cast top
-    simp only [map_sub, map_add, z.cast_period] at u ⊢
-    constructor <;> nlinarith only [u, v, this, l.breadth i, L.breadth_offset small i, (2 * z.N).cast_nonneg (α := ℝ), pow_pos (four_pos (α := ℝ)) n]
-  refine .of_twist (l := L.stage R n) (M := S.free L.fits (z.period n) W) (g := L.fits.offset c) (S.nonempty_iso L.fits _ c W).some (fun y m => Shift.free_kill (w.kill y m))
-    (fun ε p => (w.covers (z.period n) n p).mono fun θ h s e mem a u v => ?_) (fun a u => (S.len_free_le L.fits _).trans (w.len_le (dom u)))
-    fun j m => l.corner_defect_le_error w small (mem_Ico.2 ⟨(mem_Icc.1 m).1, Nat.add_le_add (mem_Icc.1 m).2 z.pos.2⟩)
-  obtain rfl := eq_of_equation e mem; exact h (add_right_comm ..) (within u) (within v) (dom u)
 
 theorem Late.offset_le {a t σ γ} (k : IsTestValue (L.stage R n) z.N a t σ) (pos : 0 ≤ a * γ)
     (steady : ∀ ⦃E⦄, L.Has E → |t ((tw _ _ (L.fits.offset c)).obj E) - t E| ≤ a * γ * size (L.pol n) E) :

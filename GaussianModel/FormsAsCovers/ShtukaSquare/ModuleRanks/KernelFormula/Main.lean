@@ -11,13 +11,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 :
   {ι : H →* 𝔾} {C : ℝ} {c : ℝ≥0}
 set_option maxHeartbeats 3200000
 
-theorem macaulay (hom : M.X.geometry.Uniform (ℕ → 𝔾) C) (pos : 0 < c) : ∃ θ > (0 : ℚ), ∀ᶠ 𝓡 in (sections M.X.Lim).large,
-    ∀ ⦃Λ : Type⦄ [Ring Λ] ⦃G 𝒢 m⦄ ⦃N : SubquotientModule₂ ℚ M.X.Lim Λ⦄, N.Thick 𝓡 G M.X.geometry.toSpace 𝒢 m →
-      ∀ T T', T ≤ T' → (∀ g ∈ 𝒢, T' - T ≤ θ * (T - g)) → N.len G T' ≤ (1 + c) * N.len G T := by
-  obtain ⟨C', lC, one⟩ := exists_bound C
-  obtain ⟨θ, pθ, grows⟩ := (sized M.X (M.X.symmetric 𝔾).1 (M.X.symmetric 𝔾).2 hom lC one).grows pos
-  exact ⟨θ, pθ, (eventually_comap.1 (grows .empty)).mono fun _ h _ _ _ _ _ _ thick => by simpa [ThickModuleData.quo_empty] using h ⟨thick⟩ rfl⟩
-
 theorem macaulay_far (hom : M.X.geometry.Uniform (ℕ → 𝔾) C) (k : ℚ) : ∃ B : ℝ≥0, ∀ᶠ 𝓡 in (sections M.X.Lim).large,
     ∀ ⦃Λ : Type⦄ [Ring Λ] ⦃G 𝒢 m⦄ ⦃N : SubquotientModule₂ ℚ M.X.Lim Λ⦄, N.Thick 𝓡 G M.X.geometry.toSpace 𝒢 m →
       ∀ T T', T ≤ T' → (∀ g ∈ 𝒢, g ≤ T ∧ T' - T ≤ k * (T - g)) → N.len G T' ≤ B * N.len G T := by

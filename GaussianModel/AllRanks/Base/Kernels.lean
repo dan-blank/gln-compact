@@ -47,13 +47,6 @@ theorem exists_frames (p : 0 < t) (m : ∀ᶠ i in l, T i ∈ v.frames) : ∃ U 
 variable {h} {ρ : Test (Fin n) ℝ → InvertibleMatrixClass h.L} (thetas : h.height.HasThetas ρ) (free : Function.Injective fun g : FarGroup n => g • h.var.base)
 include thetas free
 
-theorem IsBase.size_kernel (b : h.IsBase c l T) (m : ∀ᶠ i in l, T i ∈ v.frames) (f : φ.Pointed) (k : h.hom.Takes v.base h.var.base) {ψ} (x : ψ ∈ smooth n) :
-    ∃ s, ∀ t > 0, ∀ δ > 0, ∀ᶠ i in l, h.height.Size (h.hom.emb (φ.emb t ((T i).K (ψ.about v.base)))) (t * s) δ ∧
-      h.height.Size (h.hom.emb (φ.emb t ((T i).K (ψ.about v.pt)))) (t * s) δ := (thetas.size_kernel (l := l) free x c 1).imp fun s size t p δ q => by
-  obtain ⟨U, u⟩ := h.exists_frames p m
-  filter_upwards [size t p U ((mul_one t).symm ▸ b p u) δ q, u, m] with i size u m
-  rwa [← level_profile p, ← u.2.K, ← ((h.takes_after f k p).maps m u.1 u.2).K] at size
-
 theorem hasKernels [C.IsLine] (full : C.IsFull) (tame : ∀ X : Ω.Sub Unit, v.field X → ∀ ε > 0, ∃ Y s, dist Y X ≤ ε ∧ h.Tame Y s) : h.height.HasKernels (smooth n) := by
   obtain ⟨E, ⟨s, e⟩, ne⟩ := exists_of_dense (Q := fun Y => ∃ s, h.Tame Y s) fun X x ε p => let ⟨Y, s, d, t⟩ := tame X x ε p; ⟨Y, d, s, t⟩
   obtain ⟨l, le, _, base⟩ := exists_base (𝓗 := {h}) full (fun X x ε p => let ⟨Y, s, d, t⟩ := tame X x ε p; ⟨Y, t.1, d, by simpa using ⟨s, t⟩⟩) e.1 ne

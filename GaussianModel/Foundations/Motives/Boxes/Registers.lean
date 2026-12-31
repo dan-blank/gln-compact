@@ -49,8 +49,6 @@ def gate : Gate I A := by
 
 @[simp] theorem read_gate_apply (x) : K.read ((K.gate φ h).1 x) = φ x (K.read x) := K.read_write ..
 theorem gate_apply_of_notMem_digits (x) (m : i ∉ K.digits) : (K.gate φ h).1 x i = x i := K.write_apply _ _ m
-theorem Off.gate {K : Register I A V} (k : K.Off f) (φ h x) : f ((K.gate φ h).1 x) = f x := k.write ..
-
 variable (G : Type) [Group G]
 
 def act [MulAction G V] : G →* Gate I A := .mk' (fun g => K.gate (fun _ => MulAction.toPerm g) (.const _)) fun g g' =>

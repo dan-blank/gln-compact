@@ -103,9 +103,6 @@ theorem fits (ξ : E) : Fits v y ξ (ofVector v y ξ) := by
 
 theorem pair_eq (ξ η : E) : pair (ofVector v y ξ) (ofVector v y η) = ⟪ξ, η⟫ := h.pair_fits span (h.fits span ξ) (h.fits span η)
 theorem norm (ξ : E) : ‖ofVector v y ξ‖ = ‖ξ‖ := by simpa using h.pair_eq span ξ ξ
-theorem d2_eq (ξ η : E) : d2 (ofVector v y ξ) (ofVector v y η) = ‖ξ - η‖ := by
-  simp [Flag.d2_eq, h.norm span, h.pair_eq span, ← norm_sub_sq_real]
-
 theorem eq (f : Fits v y ξ w) : ofVector v y ξ = w :=
   eq_of_le_pair (by rw [h.pair_fits span (h.fits span ξ) f, h.norm span, real_inner_self_eq_norm_sq]; linarith [f.norm])
 

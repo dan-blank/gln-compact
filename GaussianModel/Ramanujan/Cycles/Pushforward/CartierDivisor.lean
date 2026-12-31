@@ -105,11 +105,5 @@ theorem isDivisor_cut (r : X.InjOn C.Z (LinearMap.lsmul X.A X.A s.val)) : (C.hom
 
 theorem isDivisor_cut_of_regular (r : IsRegular s.val) : (C.hom (X.cutMap (.span {s.val}))).IsDivisor s := C.isDivisor_cut (.of_injective r.1)
 
-theorem isDivisor_cut_of_integral [h : X.Integral] {x : X.Point} (n : s.val ∉ x.ideal) : (C.hom (X.cutMap (.span {s.val}))).IsDivisor s := by
-  obtain ⟨η, l⟩ := h
-  refine C.isDivisor_cut (.of_null fun a (e : s.val * a = 0) => l ((η.isPrime.mem_or_mem_of_mul_eq_zero e).resolve_left fun m => ?_))
-  obtain ⟨t, n', e⟩ := mem_torsion_iff_forms.1 (l m) x
-  exact (x.isPrime.mem_or_mem_of_mul_eq_zero e).elim n' n
-
 end Covering
 end RamanujanBound.Variety

@@ -17,8 +17,6 @@ theorem tw_apply : tw x = (twist n).1 *ᵥ x := rfl
 theorem tw_dot : tw x ⬝ᵥ y = x ⬝ᵥ tw y := by
   simp only [tw_apply, twist_mulVec, dotProduct]; exact Finset.sum_congr rfl fun _ _ => by ring
 
-theorem tw_dot_comm : tw x ⬝ᵥ y = tw y ⬝ᵥ x := (tw_dot x y).trans (dotProduct_comm ..)
-
 @[fun_prop] theorem continuous_tw : Continuous (tw (n := n)) := tw.continuous
 
 theorem integral_tw [NormedSpace ℝ E] (f : (Fin n → 𝔸) → E) : ∫ x, f (tw x) = ∫ x, f x := (integral_mulVec (twist n) f).trans (by simp)

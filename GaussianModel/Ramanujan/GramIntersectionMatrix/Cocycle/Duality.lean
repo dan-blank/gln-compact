@@ -26,9 +26,6 @@ theorem map_frobeniusGL [IsFrobenius S r] [IsFrobenius T r] (f : S →+* T) : (f
 def dualGL : GL ι S →* GL ι S :=
   .mk' (fun A => ⟨A⁻¹.1ᵀ, A.1ᵀ, by simp [← transpose_mul], by simp [← transpose_mul]⟩) fun _ _ => Units.ext (transpose_mul ..)
 
-theorem dualGL_apply (i j) : (dualGL A).1 i j = A⁻¹.1 j i := rfl
-theorem frobeniusGL_dualGL [IsFrobenius S r] : frobeniusGL r (dualGL A) = dualGL (frobeniusGL r A) := rfl
-
 theorem keeps_dual : Keeps Iᶜ (dualGL A).1 ↔ Keeps I A.1 :=
   ⟨fun h => Keeps.inv (A := A⁻¹) fun i a j b => h j (by simpa) i (by simpa), fun h i a j b => h.inv j (by simpa using b) i (by simpa using a)⟩
 

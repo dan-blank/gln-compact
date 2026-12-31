@@ -11,19 +11,6 @@ open scoped ENNReal
 section
 variable {R M : Type} [Ring R] [AddCommGroup M] [Module R M] (G : Gauge R) {K F Γ Γ' Z N W : Submodule R M} {c π σ τ : Module.End R M}
 
-theorem almost (left : ∀ v ∈ Γ, v ∈ Γ' ∧ τ v = σ v) (right : ∀ v ∈ Γ, π v ∈ Γ' ∧ τ (π v) = σ (c v)) (keeps : K ≤ K.comap π) (low : Z ≤ F ⊓ N) (high : F ≤ Γ) (dead : N ≤ W.comap σ) :
-    G ((F ⊓ K).map c) (F ⊓ K ⊔ N) ≤ G (F.map c) (F ⊔ N) + G (Γ ⊓ (K ⊔ Γ' ⊓ W.comap τ)) (K ⊔ Z) := by
-  refine (G.triangle _ ((F ⊓ K).map c ⊓ (F ⊔ N)) _).trans (add_le_add ((G.self_inf ..).trans_le (G.mono_left (map_mono inf_le_left))) ?_)
-  have key : (F ⊓ K).map c ⊓ (F ⊔ N) ≤ F ⊓ (Γ ⊓ (K ⊔ Γ' ⊓ W.comap τ)) ⊔ N := by
-    rintro _ ⟨⟨k, m, rfl⟩, s⟩
-    obtain ⟨x, a, n, b, e⟩ := mem_sup.1 s
-    obtain ⟨u, v⟩ := And.intro (left x (high a)) (right k (high m.1))
-    refine mem_sup.2 ⟨x, ⟨a, high a, mem_sup.2 ⟨π k, keeps m.2, x - π k, ⟨Γ'.sub_mem u.1 v.1, mem_comap.2 ?_⟩, add_sub_cancel ..⟩⟩, n, b, e⟩
-    rw [map_sub, u.2, v.2, ← e, map_add, sub_add_cancel_left]; exact W.neg_mem (dead b)
-  refine (G.mono key (sup_le (show F ⊓ (K ⊔ Z) ≤ _ from ?_) le_sup_right)).trans ((G.sup_sup ..).trans ?_)
-  · rw [← inf_sup_assoc_of_le _ (low.trans inf_le_left)]; exact sup_le_sup_left (low.trans inf_le_right) _
-  simpa using G.inf_inf F (Γ ⊓ (K ⊔ Γ' ⊓ W.comap τ)) F (K ⊔ Z)
-
 theorem gauge_square (σ : Module.End R M) (U V : Submodule R M) : G (U ⊓ V.comap σ) ⊥ + G (U.map σ ⊔ V) ⊥ = G U ⊥ + G V ⊥ := by
   rw [← G.add_of_le (le_sup_right : V ≤ U.map σ ⊔ V) bot_le, G.sup_self, ← G.map_add_comap (f := σ) (Y' := V) bot_le U]; ring
 
@@ -104,15 +91,5 @@ theorem HasGenericLengths.of (free : S.IsFree) (h : Pairing.IsDeep l U) : HasGen
 theorem HasGenericLengths.inf (a : HasGenericLengths l 𝓢 U) (b : HasGenericLengths l 𝓢 V) (comm : ∀ i (φ : S.Φ) v, σ i (φ • v) = φ • σ i v) : HasGenericLengths l 𝓢 fun i => U i ⊓ (V i).comap (σ i) := fun _ cv ε pos =>
   have half := ENNReal.half_pos pos.ne'
   ((a cv half).and (b cv half)).mono fun i k => (exists_over _ (comm i)).elim fun _ h => (k.1.square k.2 h).1.mono (ENNReal.add_halves ε).le
-
-theorem HasGenericLengths.sup (a : HasGenericLengths l 𝓢 U) (b : HasGenericLengths l 𝓢 V) : HasGenericLengths l 𝓢 fun i => U i ⊔ V i := fun _ cv ε pos =>
-  have half := ENNReal.half_pos pos.ne'
-  ((a cv half).and (b cv half)).mono fun i k => by simpa using (k.1.square k.2 (σ := .id) (τ := .id) ⟨fun _ _ => rfl, fun _ _ => rfl⟩).2.1
-
-theorem HasGenericLengths.inside (free : S.IsFree) (a : HasGenericLengths l 𝓢 U) (b : ∀ i, S.IsFull (V i)) (cv : IsConvex D) (h : Inside l U V) :
-    Inside (𝓢 := 𝓢) l (fun i => (𝓢 i).row D (U i)) fun i => (𝓢 i).row D (V i) := ENNReal.tendsto_nhds_zero.2 fun ε pos =>
-  have half := ENNReal.half_pos pos.ne'
-  ((a cv half).and (ENNReal.tendsto_nhds_zero.1 (mul_zero (Rk (S.gen D) ⊥) ▸ ENNReal.Tendsto.const_mul h (.inr (free.finite cv))) _ half)).mono fun i k =>
-    (k.1.row_le (b i)).trans ((add_le_add_left k.2 _).trans (ENNReal.add_halves ε).le)
 
 end FormsAsCovers.Summit.Far.Wide

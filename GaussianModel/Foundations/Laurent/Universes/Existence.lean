@@ -254,17 +254,4 @@ instance : IsUniverse (BlockUniverse F) where
 
 end Blocks
 
-theorem nonempty_universe (K : Type) [Field K] : Nonempty (Universe K) := by
-  obtain ⟨F, _, _, ⟨k⟩⟩ : ∃ (F : Type) (_ : OpField F), IsAlgClosed (Scalar F) ∧ Nonempty (K →+* Scalar F) := by
-    have := perfect_of_sequences (Example.ofNumbers_surjective (K := AlgebraicClosure K))
-    have := (Example.Perfect.closure (F := Example.Matrices (AlgebraicClosure K)) { char := ringChar.charP _ }).perfect
-    exact ⟨AlgClosure (Example.Matrices (AlgebraicClosure K)), inferInstance, IsSepClosed.isAlgClosed_of_perfectField _,
-      ⟨(AlgClosure.emb _).scalar.comp (Example.ofNumbers.comp (algebraMap K _))⟩⟩
-  let _ : Algebra (Scalar F) (Blocks.BlockUniverse F) := RingHom.toAlgebra' (S := Blocks.BlockUniverse F)
-    ((algebraMap (Scalar F) F).codRestrict (Blocks.all F) fun _ => Blocks.mem_all (J := ∅) (.of_fixed (by simp)))
-    fun c a => Blocks.eq_iff.2 (Algebra.commutes c (Blocks.incl a))
-  refine ⟨Blocks.BlockUniverse F, Scalar F, k, fun a => ⟨?_, fun h => ?_⟩⟩
-  · rintro ⟨c, rfl⟩ g; exact Blocks.eq_iff.2 (smul_scalar _ c)
-  · exact (exists_scalar fun g => (Blocks.lies_incl.1 (.of_fixed (S := ∅) h)).fixed (by simp [Blocks.blocks])).imp fun _ => Blocks.eq_iff.2
-
 end GaussianFoundations.Laurent.Companion

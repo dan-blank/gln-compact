@@ -77,8 +77,6 @@ theorem member_eq (s w : Leg) : Y.member (.ofPoint g.g s w g.sheet) m = Θ.tr (p
 theorem tr_fn_eq {σ t} (a : posn s.log = σ) (b : posn w.log = σ + t) : Θ.tr σ (Y.fn g m t) = Y.member (.ofPoint g.g s w g.sheet) m := by
   rw [member_eq Y g m Q, a, b, add_sub_cancel_left]
 
-theorem tr_fn (s t) : Θ.tr s (Y.fn g m t) = Y.member (.ofPoint g.g (.exp s.lift) (.exp (s + t).lift) g.sheet) m := tr_fn_eq Y g m Q (position_lift _) (position_lift _)
-
 theorem mirror_fn_position (s : Leg) : mirror Θ (Y.fn g m) (posn s.log) = Y.member (.ofPoint g.g s 1 g.sheet) m := tr_fn_eq Y g m Q rfl (by simp [-posn_apply])
 
 theorem scale_fn (a b : Leg) : scale Θ (posn a.log) (posn b.log) (Y.fn g m) = Y.fn ⟨g.g * dil (b / a), g.sheet + (b / a).cls⟩ (m * .ofLegs a b) := by

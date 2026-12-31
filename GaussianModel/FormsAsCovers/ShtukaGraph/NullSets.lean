@@ -78,8 +78,5 @@ theorem Made.almost_nonneg (n : Nef x) (a : IsDivisor u) (h : ∀ᶠ p in almost
   rw [cl_parts, sub_mul, map_sub, deg_eq_zero (a.neg.max .zero) (by simp) (by simpa), sub_zero]
   exact n.nonneg (a.max .zero) (by simp)
 
-theorem Made.almost_mono (n : Nef x) (a : IsDivisor u) (b : IsDivisor v) (h : ∀ᶠ p in almost P, u p ≤ v p) : deg (cl u * x) ≤ deg (cl v * x) := by
-  simpa [cl_sub, sub_mul] using n.almost_nonneg (b.sub a) (by simpa)
-
 end
 end FormsAsCovers.Graph

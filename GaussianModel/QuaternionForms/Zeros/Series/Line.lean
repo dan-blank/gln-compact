@@ -17,9 +17,6 @@ theorem scalar_cases {a : E} (h : ∀ g : 𝔖, g • a = a) : a = 0 ∨ ∃ s :
 theorem len_scalar {a : E} (h : ∀ g : 𝔖, g • a = a) : len a = (v a).toENNReal := by
   obtain rfl | ⟨s, -, e, l⟩ := scalar_cases h <;> simp [*]
 
-theorem within_scalar {a : E} {s : ℝ} (h : ∀ g : 𝔖, g • a = a) (e : v a = s) : Within s s a := by
-  obtain rfl | ⟨r, w, k, -⟩ := scalar_cases h <;> simp_all
-
 theorem fixed_at {a : R} (h : ∀ g : 𝔖, g • a = a) (x : Pt R) (g : 𝔖) : g • x a = x a := by simp only [← 𝒪.coe_smul, ← map_smul, h]
 
 theorem continuous_len_scalar {a : R} (h : ∀ g : 𝔖, g • a = a) : Continuous fun x : Pt R => x.len a := by

@@ -13,8 +13,6 @@ def co (Z : Ω.Sub Unit) (xs : List (Ω.Sub Unit)) : ℝ := exc Z (meets Z xs)
 
 theorem meets_le_iff : meets Z xs ≤ E ↔ ∀ x ∈ xs, Z ⊓ x ≤ E := by induction xs <;> simp [*]
 theorem le_meets (m : x ∈ xs) : Z ⊓ x ≤ meets Z xs := meets_le_iff.1 le_rfl x m
-theorem co_comm : co Z (xs ++ ys) = co Z (ys ++ xs) := by rw [co, co, meets_append, meets_append, sup_comm]
-
 theorem co_cons : co Z (x :: xs) = co Z xs - co (Z ⊓ x) xs + exc (Z ⊓ x ⊓ meets Z xs) (meets (Z ⊓ x) xs) := by
   rw [excess_of_ge₂ (le_inf (meets_le _) (meets_mono inf_le_left _))]; rw [co, co, co, excess_of_ge₂ (meets_le Z), excess_of_ge₂ (meets_le Z), excess_of_ge₂ (meets_le (Z ⊓ x))]
   rw [meets, pow_unit]; linarith [rk_sup_add_inf (Z ⊓ x) (meets Z xs)]

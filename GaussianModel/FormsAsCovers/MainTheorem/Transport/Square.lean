@@ -17,9 +17,4 @@ theorem hasCompanionCharts_square (k : h.Above A B) {n₀ : ℕ} {p} (s : HasCom
 
 theorem IsSpare.square (s : IsSpare B.model) (k : h.Above A B) : IsSpare k.model := ⟨s.hard, fun n r m j => hasCompanionCharts_square k (s.spare n r m j)⟩
 
-variable (h A) in
-theorem exists_spare_square : ∃ (B : h.counted.Atlas) (k : h.Above A B), IsSpare k.model :=
-  let ⟨B, k, s⟩ := ((h.eventually_above A).and ((eventually_isSpare h.counted).filter_mono Counted.aligned_le)).exists
-  ⟨B, k, IsSpare.square s k⟩
-
 end FormsAsCovers.Summit.Transport

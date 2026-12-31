@@ -41,9 +41,6 @@ theorem finite_cosets (a : GL (Fin n) (v.adicCompletion E)) : (MulAction.orbit (
 def cosetOp (a : GL (Fin n) (v.adicCompletion E)) (φ : GA n E → ℂ) (g : GA n E) : ℂ :=
   ∑ᶠ x ∈ MulAction.orbit (maximalCompact n v) (a : _ ⧸ maximalCompact n v), φ (g * matrixAt v x.out)
 
-theorem cosetOp_eq (a : GL (Fin n) (v.adicCompletion E)) (φ : GA n E → ℂ) (g) :
-    cosetOp a φ g = ∑ x ∈ (finite_cosets a).toFinset, φ (g * matrixAt v x.out) := finsum_mem_eq_finite_toFinset_sum ..
-
 theorem cosetOp_translate (u : IsUnramified v φ) (a : GL (Fin n) (v.adicCompletion E)) {h : GA n E} (m : comp v h ∈ maximalCompact n v) (g) :
     cosetOp a (fun g => φ (g * h)) g = cosetOp a φ (g * h) := by
   let k : maximalCompact n v := ⟨_, m⟩
@@ -123,13 +120,6 @@ theorem isCuspidal (c : Continuous φ) (left : ∀ γ g, φ (global γ * g) = φ
   (isCuspidal_iff (k.continuous_conv c.locallyIntegrable) fun γ g => by simp only [conv, mul_assoc, left]).2 fun j p q =>
     k.constant_term c.locallyIntegrable (.of_forall ((isCuspidal_iff c left).1 z j p q))
 
-theorem cosetOp_conv (i : LocallyIntegrable φ haar) (away : ∀ h, f h ≠ 0 → comp v h ∈ maximalCompact n v) (u : IsUnramified v φ)
-    (a : GL (Fin n) (v.adicCompletion E)) (g) : cosetOp a (conv f φ) g = conv f (cosetOp a φ) g := by
-  refine (cosetOp_eq ..).trans ((integral_finsetSum _ fun x _ => k.integrable i _).symm.trans (congrArg _ (funext fun h => ?_)))
-  by_cases z : f h = 0
-  · simp [z]
-  · rw [← cosetOp_translate u a (away h z), cosetOp_eq, Finset.smul_sum]
-
 end IsKernel
 
 theorem isUnramified_conv (away : ∀ h, f h ≠ 0 → comp v h ∈ maximalCompact n v) (u : IsUnramified v φ) : IsUnramified v (conv f φ) := by
@@ -138,11 +128,6 @@ theorem isUnramified_conv (away : ∀ h, f h ≠ 0 → comp v h ∈ maximalCompa
   · simp [z]
   · rw [← u _ (mul_mem (mul_mem (inv_mem (away h z)) m) (away h z)) (g * h), mul_assoc g h, mul_matrixAt h]
     simp [mul_assoc]
-
-theorem IsKernel.hasSatake (k : IsKernel f) (i : LocallyIntegrable φ haar) (away : ∀ h, f h ≠ 0 → comp v h ∈ maximalCompact n v)
-    (s : HasSatake v φ α) : HasSatake v (conv f φ) α := by
-  refine ⟨isUnramified_conv away s.1, fun ϖ e j p q g => (k.cosetOp_conv i away s.1 _ g).trans ?_⟩
-  simp only [conv, cosetOp, s.hecke ϖ e j p q, ← integral_const_mul, mul_smul_comm]
 
 structure IsBump (V : Set (GA n E)) (f : GA n E → ℝ) : Prop extends IsKernel f where
   nonneg : 0 ≤ f

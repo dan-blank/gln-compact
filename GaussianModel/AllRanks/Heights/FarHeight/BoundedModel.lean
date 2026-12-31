@@ -200,8 +200,5 @@ variable (H) in
   le := le_top
   neutral := by rintro _ _ _ ⟨C, -, rfl⟩; exact show Neutral (H.emb _) from H.emb_const C ▸ H.neutral_coeff C
 
-variable (H A) in
-theorem height_emb : H.height.emb A = H.emb A := rfl
-
 end FarHeight
 end Grand

@@ -12,7 +12,6 @@ def realPart₂ : Addr →+ RealAddress := .mk' (fun u w i j => realMat u w i j)
 def addrFinitePart : Addr →+ Addr := .id _ - re.comp realPart₂
 
 theorem size_eq (u) : size u = ‖realPart₂ u‖ := rfl
-theorem realPart₂_apply (u w i j) : realPart₂ u w i j = realMat u w i j := rfl
 theorem addrFinitePart_apply (u) : addrFinitePart u = u - re (realPart₂ u) := rfl
 theorem realMat_re (v) : realMat (re v) = fun w => .of (v w) := realMat_realAddr _
 theorem realPart₂_eq_iff : realPart₂ u = realPart₂ f ↔ realMat u = realMat f := .rfl
@@ -24,7 +23,6 @@ theorem realPart₂_eq_zero : realPart₂ u = 0 ↔ u ∈ Addr.finite := realMat
 @[simp] theorem addrFinitePart_realAddress (v) : addrFinitePart (re v) = 0 := by simp [addrFinitePart_apply]
 theorem addrFinitePart_mem (u) : addrFinitePart u ∈ Addr.finite := realPart₂_eq_zero.1 (realPart₂_addrFinitePart u)
 theorem addrFinitePart_of_mem (h : f ∈ Addr.finite) : addrFinitePart f = f := by simp [addrFinitePart_apply, realPart₂_eq_zero.2 h]
-theorem exists_re_add (u) : ∃ v, ∃ f ∈ Addr.finite, re v + f = u := ⟨_, _, addrFinitePart_mem u, realAddress_add_addrFinitePart u⟩
 theorem re_injective : Function.Injective re := Function.LeftInverse.injective realPart₂_realAddress
 
 @[fun_prop] theorem continuous_re : Continuous re := continuous_realAddr
@@ -42,7 +40,6 @@ theorem exists_re_mem {V : Set Addr} (h : V ∈ 𝓝 0) : ∃ r > 0, ∀ v, ‖v
 theorem size_eq_zero : size u = 0 ↔ u ∈ Addr.finite := norm_eq_zero.trans realPart₂_eq_zero
 theorem size_sub_comm (u v) : size (u - v) = size (v - u) := by rw [← size_neg, neg_sub]
 theorem size_add_le (u v) : size (u + v) ≤ size u + size v := by simpa [size_eq] using norm_add_le ..
-theorem size_sub_le (u v) : size (u - v) ≤ size u + size v := by simpa [size_eq] using norm_sub_le ..
 theorem size_le_iff {r} : size u ≤ r ↔ ∀ w i j, |realMat u w i j| ≤ r := by simp [size, pi_norm_le_iff_of_nonempty]
 theorem size_one_le : size 1 ≤ 1 := size_le_iff.2 fun w i j => by by_cases h : i = j <;> simp [h]
 
@@ -75,15 +72,6 @@ theorem realPart₂_mul_right (u μ) : realPart₂ (u * μ) = reRight μ (realPa
 @[simp] theorem reRight_reRight (μ ν v) : reRight ν (reRight μ v) = reRight (μ * ν) v := re_injective (by simp [mul_assoc])
 theorem norm_reLeft_le (μ v) : ‖reLeft μ v‖ ≤ 3 * size μ * ‖v‖ := size_re v ▸ size_mul_le μ (re v)
 theorem norm_reRight_le (μ v) : ‖reRight μ v‖ ≤ 3 * size μ * ‖v‖ := (size_mul_le (re v) μ).trans_eq (by rw [size_re, mul_right_comm])
-
-theorem exists_re_mul_eq (h : size (μ - 1) ≤ 1 / 6) (v) : ∃ v', ‖v'‖ ≤ 2 * ‖v‖ ∧ re v' * μ = re v := by
-  have k x : ‖x‖ ≤ 2 * ‖reRight μ x‖ := by
-    have a := norm_sub_le (reRight μ x) (reRight (μ - 1) x)
-    rw [show reRight μ x - reRight (μ - 1) x = x from re_injective (by simp [mul_sub])] at a
-    grw [norm_reRight_le (μ - 1), h] at a; linarith
-  obtain ⟨x, rfl⟩ := LinearMap.surjective_of_injective (f := (reRight μ).toLinearMap)
-    ((injective_iff_map_eq_zero _).2 fun x (e : reRight μ x = 0) => by simpa [e] using k x) v
-  exact ⟨x, k x, by simp⟩
 
 @[simp] theorem re_mem_multiples (v N) : re v ∈ Addr.multiples N :=
   Addr.mem_multiples_iff_fin.2 fun p h => by simp [show Addr.fin p h (re v) = 0 from Addr.fin_realAddr ..]

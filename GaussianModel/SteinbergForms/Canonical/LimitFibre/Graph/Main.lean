@@ -117,26 +117,4 @@ theorem Stable.partition (s : Stable Γ U A) (null : ∀ k, ∀ᵐ g ∂μ, (g, 
   disjoint := by intro p q; cases p <;> cases q <;> first | exact (· rfl |>.elim) | exact fun _ => Set.disjoint_left.2 fun x a b => by grind [subset_closure]
   ae k := (null k).mono fun _ h => (not_and_or.1 (mt ((frontier_eq_closure_inter_closure (s := A)).ge ·) h)).elim (⟨true, ·⟩) (⟨false, ·⟩)
 
-variable (j) in
-theorem eventually_separated (big : (10 * n) ^ 6 ≤ ℓ) : ∀ᶠ M : ℝ in atTop, ∀ {I O : Type} {𝒰 : Ultrafilter I} {K : Lin} [Tensor K] [ValuedField K] {V : ValuedPow 𝒰 1 K}
-    {out : I → O} {y} {Y : Filled Γ V out y} {A} {Z : Y.Pt → Bool}, Tubular Y {j} → Circle 𝒰 (fun i => (ℓ : ℚ_[ℓ])⁻¹ ^ j • y (out i)) M → OfLabels Γ {j} (· ∈ A) →
-      (∀ k, ∀ᵐ g ∂μ, (g, k) ∉ frontier A) → (∀ᶠ x in Y.gauss.mean.ae, label Y {j} x ∉ frontier A ∧ (Z x ↔ label Y {j} x ∈ A)) → Y.toric.Separated Z (ℓ ^ j) (M / 20) := by
-  filter_upwards [eventually_isNearGraph big (det_step (j := j)) ((Cover.Points.isOpen_level (J := {j})).mem_nhds (one_mem _))]
-    with M ⟨s, U, sub, cU, le, nigh⟩ I O 𝒰 K _ _ V out y Y A Z t circle inv null side δ p k
-  have st : Stable Γ U A := fun γ a u b w => (inv γ a u (sub b) w).mpr
-  replace nigh := nigh t.bumps (by simpa [Cover.Points.step] using circle)
-  obtain ⟨e, peaks, H⟩ := nigh.exists_forms (.of t.lattice t.faithful) cU (st.partition null) k p
-  rw [Fintype.sum_bool] at peaks
-  refine ⟨e, fun b => ⟨(H b).1, _, rfl, ?_⟩, fun b => peaks.deep fun j i => (b j i).trans (by linarith), fun l => peaks.unit ⟨l.1, by linarith [l.2]⟩⟩
-  have core := t.core (r := 0) (.inl rfl)
-  simp only [Cover.Points.deep, Pi.zero_apply, ite_self] at core; erw [Y.toric.vertex_zero] at core
-  filter_upwards [side, core, Y.gauss.ae_le (H b).2, Y.gauss.ae_le (H b).1.lattice_le, Y.toric.vertex_zero ▸ ord_vertex (Y := Y) 0] with x side core far int o
-  choose _ _ o using o
-  simp only [weight_term, o, Pi.zero_apply, sub_zero, mul_zero, add_zero, neg_zero] at far int
-  split_ifs with z; swap; · exact Bop.deep_iff.2 int
-  refine (far fun w spot m => ?_).mono (by gcongr; exact le_trans (by linarith [s.cast_nonneg (α := ℝ)]) (le_mul_of_one_le_right s.cast_nonneg (Nat.one_le_cast.2 NeZero.one_le)))
-  rw [t.apply_eq inv (t.at_label core) (spot.toAt t core nigh.big), t.apply_eq inv.frontier (t.at_label core) (spot.toAt t core nigh.big), z] at side
-  rw [closure_compl] at m
-  cases b <;> exact m (interior_mono subset_closure ((self_sdiff_frontier _).le ⟨by simpa using side.2, by simpa using side.1⟩))
-
 end SteinbergForms.Canonical.Graph

@@ -54,20 +54,7 @@ theorem IsVertex.spread_eq_one (p : IsVertex y) (q : IsVertex z) (l : spread y z
   simp only [e, f, ← nnnorm_mul, one_mul] at h k
   exact l.not_ge (le_of_mul_le_mul_left (((mul_ell_le k).trans h).trans_eq (mul_comm ..)) (pos_of_mul_pos_right (k.pos.trans_le h) zero_le))
 
-theorem _root_.SteinbergForms.Hs.Orth.spread_sl_smul_eq_one (p : z.Orth) : spread (δ • z) z = 1 ↔ ∀ i j, ‖δ i j‖₊ * ‖z.vec j‖₊ ≤ ‖z.vec i‖₊ := by
-  rw [sl_smul, p.spread_smul_eq_one]; simp [eq_comm (a := (1 : ℝ≥0)), pow_eq_one_iff_of_nonneg]
-
-
 theorem smul_mem_region_zero (h : z ∈ region (Hs m) 0) : γ • z ∈ region (Hs m) 0 ↔ ∃ c, ‖γ.1.det‖₊ = c ^ (m + 1) ∧ ∀ i j, ‖γ i j‖₊ ≤ c := by
   simp only [← spread_eq_one_of_mem h, (orth_of_mem (region_zero_subset h)).spread_smul_eq_one, nnnorm_vec_eq_one h, mul_one]
-
-theorem sl_smul_mem_region_zero (h : z ∈ region (Hs m) 0) : δ • z ∈ region (Hs m) 0 ↔ ∀ i j, ‖δ i j‖₊ ≤ 1 := by
-  simp only [← spread_eq_one_of_mem h, (orth_of_mem (region_zero_subset h)).spread_sl_smul_eq_one, nnnorm_vec_eq_one h, mul_one]
-
-theorem spread_eq_one_of_iwahori (h : ∀ i j, ‖δ i j‖₊ ≤ 1 ∧ (i < j → ‖δ i j‖₊ < 1)) (M : z ∈ chamber) : spread (δ • z) z = 1 := by
-  refine (orth_of_mem M).spread_sl_smul_eq_one.2 fun i j => ?_
-  obtain l | l := lt_or_ge i j
-  · grw [vec_le_ell_mul M j i, ← mul_assoc, mul_ell_le (b := 1) (((h i j).2 l).trans_eq nnnorm_one.symm), nnnorm_one, one_mul]
-  · exact mul_le_of_le_one_of_le (h i j).1 (vec_mono M l)
 
 end SteinbergForms.Lam

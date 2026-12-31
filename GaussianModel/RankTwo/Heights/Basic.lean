@@ -69,16 +69,10 @@ protected theorem reindex (e : ι ≃ κ) : 𝒮.Sized i H (X.reindex e) := h.co
 protected theorem prod (k : 𝒮.Sized i H' Y) : 𝒮.Sized i (H + H') (X.prod Y) := (h.comap _).inf (k.comap _)
 protected theorem sup (k : 𝒮.Sized i H' X') : 𝒮.Sized i (H + H') (X ⊔ X') := by rw [Lin.Sub.sup_eq_map]; exact (h.prod k).map _
 protected theorem relImage {R : (Fun E).Sub (ι ⊕ κ)} (k : 𝒮.Sized i H' R) : 𝒮.Sized i (H + H') (R.relImage X) := ((h.comap _).inf k).map _
-protected theorem relPreimage {R : (Fun E).Sub (κ ⊕ ι)} (k : 𝒮.Sized i H' R) : 𝒮.Sized i (H + H') (R.relPreimage X) := ((h.comap _).inf k).map _
 theorem neutral_inf (n : 𝒮.neutral N) : 𝒮.Sized i H (Fun.const E N ⊓ X) := ((𝒮.of_neutral n i).inf h).mono (zero_add _).le
 theorem sup_neutral (n : 𝒮.neutral N) : 𝒮.Sized i H (X ⊔ Fun.const E N) := (h.sup (𝒮.of_neutral n i)).mono (add_zero _).le
 
 end
-
-protected theorem relSymm {R : (Fun E).Sub (ι ⊕ κ)} (h : 𝒮.Sized i H R) : 𝒮.Sized i H R.relSymm := h.comap _
-
-protected theorem relComp {μ : Type} [Finite μ] {R : (Fun E).Sub (κ ⊕ μ)} {R' : (Fun E).Sub (ι ⊕ κ)} (h : 𝒮.Sized i H R) (k : 𝒮.Sized i H' R') :
-    𝒮.Sized i (H + H') (R.relComp R') := by rw [add_comm]; exact ((k.comap _).inf (h.relSymm.comap _)).map _
 
 @[simp] theorem perm_iff {g} : 𝒮.Sized i H (GaussianFoundations.perm g X) ↔ 𝒮.Sized i H X := ⟨fun h => by simpa using h.perm g⁻¹, (·.perm g)⟩
 
@@ -87,19 +81,11 @@ protected theorem finsetInf {s : Finset β} {X : β → (Fun E).Sub ι} {H : β 
   | empty => exact .top
   | cons a s _ k => rw [Finset.forall_mem_cons] at h; rw [Finset.sum_cons, Finset.inf_cons]; exact h.1.inf (k h.2)
 
-protected theorem finsetSup {s : Finset β} {X : β → (Fun E).Sub ι} {H : β → ℝ} (h : ∀ a ∈ s, 𝒮.Sized i (H a) (X a)) : 𝒮.Sized i (∑ a ∈ s, H a) (s.sup X) := by
-  induction s using Finset.cons_induction with
-  | empty => exact .bot
-  | cons a s _ k => rw [Finset.forall_mem_cons] at h; rw [Finset.sum_cons, Finset.sup_cons]; exact h.1.sup (k h.2)
-
 protected theorem inter [Fintype α] {X : α → (Fun E).Sub ι} {H : α → ℝ} (h : ∀ a, 𝒮.Sized i (H a) (X a)) : 𝒮.Sized i (∑ a, H a) (inter X) := by
   unfold inter; convert Sized.finsetInf (s := .univ) fun a _ => h a
 
 protected theorem pi [Fintype α] {X : α → (Fun E).Sub ι} {H : α → ℝ} (h : ∀ a, 𝒮.Sized i (H a) (X a)) : 𝒮.Sized i (∑ a, H a) (.pi X) :=
   .inter fun a => (h a).comap _
-
-protected theorem sigma [Fintype α] {ι : α → Type} [∀ a, Finite (ι a)] {X : ∀ a, (Fun E).Sub (ι a)} {H : α → ℝ} (h : ∀ a, 𝒮.Sized i (H a) (X a)) :
-    𝒮.Sized i (∑ a, H a) (.sigma X) := .inter fun a => (h a).comap _
 
 theorem inter_const {X : κ → (Fun E).Sub ι} (h : ∀ a, 𝒮.Sized i H (X a)) : 𝒮.Sized i (Nat.card κ * H) (inter X) := by
   cases nonempty_fintype κ; simpa using Sized.inter h
@@ -172,8 +158,6 @@ protected theorem comap (f : Mat κ ι) : 𝒮.BothSizesLeCost H (X.comap f) := 
 protected theorem perm (g) : 𝒮.BothSizesLeCost H (GaussianFoundations.perm g X) := fun i => by simpa using h i
 protected theorem reindex (e : ι ≃ κ) : 𝒮.BothSizesLeCost H (X.reindex e) := h.comap _
 protected theorem prod (k : 𝒮.BothSizesLeCost H' Y) : 𝒮.BothSizesLeCost (H + H') (X.prod Y) := (h.comap _).inf (k.comap _)
-protected theorem relImage {R : E.Sub (ι ⊕ κ)} (k : 𝒮.BothSizesLeCost H' R) : 𝒮.BothSizesLeCost (H + H') (R.relImage X) := ((h.comap _).inf k).map _
-protected theorem relPreimage {R : E.Sub (κ ⊕ ι)} (k : 𝒮.BothSizesLeCost H' R) : 𝒮.BothSizesLeCost (H + H') (R.relPreimage X) := ((h.comap _).inf k).map _
 protected theorem left (κ) [Finite κ] : 𝒮.BothSizesLeCost (Nat.card κ * H) (X.left κ) := fun i => by simpa using (h i).left κ
 protected theorem right (κ) [Finite κ] : 𝒮.BothSizesLeCost (Nat.card κ * H) (X.right κ) := fun i => by simpa using (h i).right κ
 
@@ -188,11 +172,6 @@ theorem sup_pow {Z : E.Sub Unit} (k : 𝒮.BothSizesLeCost H' Z) (x : On T X) (z
 
 end
 
-protected theorem relSymm {R : E.Sub (ι ⊕ κ)} (h : 𝒮.BothSizesLeCost H R) : 𝒮.BothSizesLeCost H R.relSymm := h.comap _
-
-protected theorem relComp {μ : Type} [Finite μ] {R : E.Sub (κ ⊕ μ)} {R' : E.Sub (ι ⊕ κ)} (h : 𝒮.BothSizesLeCost H R) (k : 𝒮.BothSizesLeCost H' R') :
-    𝒮.BothSizesLeCost (H + H') (R.relComp R') := by rw [add_comm]; exact ((k.comap _).inf (h.relSymm.comap _)).map _
-
 protected theorem pow {X : E.Sub Unit} (h : 𝒮.BothSizesLeCost H X) (κ) [Finite κ] : 𝒮.BothSizesLeCost (Nat.card κ * H) (X.pow κ) := fun i => by simpa using (h i).pow κ
 
 protected theorem pi [Fintype α] {X : α → E.Sub ι} {H : α → ℝ} (h : ∀ a, 𝒮.BothSizesLeCost (H a) (X a)) : 𝒮.BothSizesLeCost (∑ a, H a) (.pi X) := fun i => by
@@ -200,9 +179,6 @@ protected theorem pi [Fintype α] {X : α → E.Sub ι} {H : α → ℝ} (h : �
 
 protected theorem finsetInf {s : Finset β} {X : β → E.Sub ι} {H : β → ℝ} (h : ∀ a ∈ s, 𝒮.BothSizesLeCost (H a) (X a)) : 𝒮.BothSizesLeCost (∑ a ∈ s, H a) (s.inf X) := fun i => by
   simpa [Function.comp_def] using Sized.finsetInf (h · · i)
-
-protected theorem finsetSup {s : Finset β} {X : β → E.Sub ι} {H : β → ℝ} (h : ∀ a ∈ s, 𝒮.BothSizesLeCost (H a) (X a)) : 𝒮.BothSizesLeCost (∑ a ∈ s, H a) (s.sup X) := fun i => by
-  simpa [Function.comp_def] using Sized.finsetSup (h · · i)
 
 end BothSizesLeCost
 

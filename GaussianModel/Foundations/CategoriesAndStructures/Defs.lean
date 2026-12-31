@@ -21,13 +21,4 @@ def IsLipschitz : Prop := ∃ c, ∀ h > 0, ∀ᶠ p in cofinite, ∀ z, ∀ j �
 
 def IsFaithful : Prop := ∀ u, Z.pos u = 0 → (∀ z, A (z * u) = A z) → u = 1
 
-def HasCode : Prop :=
-  ∃ (C : Type) (_ : SmallCategory C) (_ : Abelian C) (_ : MonoidalCategory C) (_ : SymmetricCategory C) (_ : Numbers C) (_ : Rules C)
-    (τ : Twists C π.P) (W : C) (A : Z → Subobject W), IsCode π τ A ∧ IsLipschitz π τ A ∧ IsFaithful A
-
-def CategoriesGiveWeil : Prop :=
-  ∀ (C : Type) [SmallCategory C] [Abelian C] [MonoidalCategory C] [SymmetricCategory C] [Numbers C] [Rules C]
-    (Z : Flow) [IsMulCommutative Z] (π : Primes Z) (τ : Twists C π.P) (W : C) (A : Z → Subobject W),
-    Z.Lie → π.Independent → IsCode π τ A → IsLipschitz π τ A → IsFaithful A → π.WeilInequality
-
 end GaussianFoundations.Statement

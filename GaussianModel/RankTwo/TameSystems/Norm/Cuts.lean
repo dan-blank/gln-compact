@@ -119,9 +119,6 @@ theorem LowerLe.le_dim_box (x : 𝓕.LowerLe X b) (y : 𝓕.UpperLe X c) (v : �
   grw [← y.le_dim_above lo v fun _ => t0, ← l]
   apply le_of_eq; field_simp; ring
 
-theorem NormLe.abs_dim_sub_le (x : 𝓕.NormLe X b) (v : 𝓕.Box V fun _ => t) : |𝓕.dim (V * X) - t ^ 2 - t * (𝓕.deg X 0 + 𝓕.deg X 1)| ≤ b ^ 2 := by
-  rw [abs_le]; constructor <;> linarith [x.upperLe.dim_box_le v, x.lowerLe.le_dim_box x.upperLe v, sq_nonneg b]
-
 theorem LowerLe.le_fibre (x : 𝓕.LowerLe X b) (y : 𝓕.UpperLe X c) (v : 𝓕.Box V fun _ => t) (t0 : 0 < t) (i) (e : 0 < ε) :
     ∀ᶠ Λ in atTop, t + 𝓕.deg X i - b ^ 2 / (2 * t) - ε ≤ 𝓕.hullOver {i} (V * X) Λ := by
   obtain ⟨q, lo, l⟩ := x.split

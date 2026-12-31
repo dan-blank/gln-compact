@@ -45,17 +45,10 @@ theorem eval_mul_const (c : ℝ) : (P.eval fun x => f x * c) = P.eval f * c := b
 @[simp] theorem eval_fun_zero : (P.eval fun _ => 0) = 0 := map_zero P.eval
 theorem eval_fun_sum (s : Finset I) (f : I → D → ℝ) : (P.eval fun x => ∑ i ∈ s, f i x) = ∑ i ∈ s, P.eval (f i) := by rw [← map_sum, Finset.sum_fn]
 
-theorem eval_comm (P' : Mixture D') (f : D → D' → ℝ) : (P.eval fun x => P'.eval (f x)) = P'.eval fun y => P.eval (f · y) := by
-  simp only [P'.eval_eq, eval_fun_sum, eval_const_mul]
-
 @[gcongr] theorem eval_mono {f g : D → ℝ} (h : ∀ x, f x ≤ g x) : P.eval f ≤ P.eval g := by rw [eval_eq, eval_eq]; gcongr; exact h _
 theorem eval_nonneg {f : D → ℝ} (h : ∀ x, 0 ≤ f x) : 0 ≤ P.eval f := by simpa using P.eval_mono h
 
 variable (Q : Submodule ℝ (D → ℝ))
-
-theorem eval_mem (P : Mixture D') {f : D' → D → ℝ} (h : ∀ y, f y ∈ Q) : (fun x => P.eval (f · x)) ∈ Q := by
-  convert Q.sum_mem (t := P.support) fun y _ => Q.smul_mem (P y : ℝ) (h y) using 1
-  ext; simp [eval_eq]
 
 def Agree (P P' : Mixture D) : Prop := ∀ f ∈ Q, P.eval f = P'.eval f
 

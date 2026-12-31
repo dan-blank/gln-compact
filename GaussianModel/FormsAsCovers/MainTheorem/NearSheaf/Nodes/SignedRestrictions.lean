@@ -19,8 +19,6 @@ variable {P ι : Type} {T : Sheaves P} {Y : Space P} {G D Z z w : P → ℝ} {M 
 variable (T w) in
 def signedRestriction : Module.End ℝ (T.Ob → ℝ) := T.res (w ⊔ 0) - T.res (w ⊔ 0 - w)
 
-theorem signedRes_eq_formal (z) : signedRestriction T w t M = (T.formal z M).signed w t := rfl
-
 theorem signedRes_eq_op {Q} (q : T.IsThick Q) (s : T.Small z w) (a : T.Additive Q t) (m : Q M) : signedRestriction T w t M = T.op (X w) t M := by
   have := q.op_X_add a m s.div s.neg.1.1
   rw [add_sub_cancel, ← q.res_eq_op s.pos.1 a m, ← q.res_eq_op s.neg.1 a m] at this

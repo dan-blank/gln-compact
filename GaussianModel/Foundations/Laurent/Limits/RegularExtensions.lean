@@ -12,11 +12,6 @@ def Regular (φ : K →ₒ L) : Prop := φ.algebraic ⊆ range φ
 theorem exists_toClosure_comp (σ : L →ₒ E) (φ : K →ₒ L) : ∃ d, ∀ y, σ.toClosure (φ.toClosure y) = (σ.comp φ).toClosure (action K d y) :=
   ((galois K).conjugate (σ.comp φ).toClosure (σ.toClosure.comp φ.toClosure) (by ext; simp)).imp fun _ => OpHom.ext_iff.1
 
-theorem algebraic_comp (σ : L →ₒ E) : σ x ∈ (σ.comp φ).algebraic ↔ x ∈ φ.algebraic := by
-  obtain ⟨d, e⟩ := exists_toClosure_comp σ φ
-  refine ((action K).surjective d).exists.trans (exists_congr fun y => ?_)
-  rw [← e, ← toClosure_emb, σ.toClosure.injective.eq_iff]
-
 theorem exists_conjugates (h : x ∈ φ.algebraic) (χ : K →ₒ E) : ∃ S ⊆ χ.algebraic, IsCompact S ∧ ∀ σ : L →ₒ E, σ.comp φ = χ → σ x ∈ S := by
   obtain ⟨y, h⟩ := h
   refine ⟨emb E ⁻¹' range (χ.toClosure ∘ (action K · y)), preimage_mono (range_comp_subset_range ..),

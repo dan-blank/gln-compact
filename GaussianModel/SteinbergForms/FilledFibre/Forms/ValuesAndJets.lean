@@ -161,10 +161,6 @@ theorem act_congr (h : Y.Acts D E a) (k : Y.Acts D E b) (e : a =ᶠ[Y.large] b) 
   refine Lin.Map.graph_injective (dist_le_zero.1 ?_)
   grw [Lin.Map.dist_graph, this]; simp [List.rank]
 
-include v in
-theorem eq_of_act_eq (p : Ample D) (h : Y.Acts D E a) (k : Y.Acts D E b) (e : Y.act D E a = Y.act D E b) : a =ᶠ[Y.large] b :=
-  eventuallyEq_iff_sub.2 <| List.Vanishes.eq_zero fun _ => v.vanishes_of_act_le p (h.sub k) (by simp [h.act_sub k, e])
-
 theorem rank_eq (h : a ∈ Y.forms D) : v.rank a = w.rank a := by
   have := v.neZero
   suffices k : ∀ v w : Y.Vertex, v.rank a ≤ w.rank a from (k v w).antisymm (k w v)

@@ -65,12 +65,7 @@ theorem Ω_eq (S) : y.Ω S = y.Ω univ ∩ y.offset ⁻¹' S :=
   Set.ext fun _ => ⟨fun h => ⟨y.Ω_mono (subset_univ _) h, offset_mem h⟩, fun h => ⟨_, h.2, pure_offset h.1⟩⟩
 
 @[simp] theorem Ω_empty : y.Ω ∅ = ∅ := by simp [Ω]
-theorem Ω_union (S S') : y.Ω (S ∪ S') = y.Ω S ∪ y.Ω S' := by rw [y.Ω_eq, y.Ω_eq S, y.Ω_eq S']; grind
-theorem Ω_inter (S S') : y.Ω (S ∩ S') = y.Ω S ∩ y.Ω S' := by rw [y.Ω_eq, y.Ω_eq S, y.Ω_eq S']; grind
-theorem Ω_diff (S S') : y.Ω (S \ S') = y.Ω S \ y.Ω S' := by rw [y.Ω_eq, y.Ω_eq S, y.Ω_eq S']; grind
 theorem Ω_iUnion {α : Sort*} (S : α → Set Z) : y.Ω (⋃ a, S a) = ⋃ a, y.Ω (S a) := by ext; simp [Ω]; tauto
-theorem disjoint_Ω (h : Disjoint S S') : Disjoint (y.Ω S) (y.Ω S') := by rw [disjoint_iff_inter_eq_empty, ← Ω_inter, h.inter_eq, Ω_empty]
-
 theorem isClosed_pure : IsClosed {p : Z × L.Place | y.Pure p.2 p.1} := by
   simp only [Pure, ← dist_eq_zero (x := val _ (c.A _)), ofPred_forall]
   exact isClosed_iInter fun z => isClosed_eq

@@ -15,59 +15,7 @@ theorem stable_of_one_le {J : K.Sub ι} {M} (l : 1 ≤ r) (p : 0 ≤ δ * θ) : 
   simp only [ball_smul, twist_zero]
   nlinarith [len_mono_right M (le_sup_left : Y ≤ Y ⊔ sub J), len_nonneg M Y]
 
-theorem Stable.transport {E : Lin} [Tensor E] [Complete E] {k : SubField E} (rich : k.Rich) (all : ⊤ ≤ old k) {e : SitedFieldEmbedding E K} {e' : SitedFieldEmbedding E K'}
-    (n : Hall.Neutral k e) (same : ∀ X Y : E.Sub ι, excMod θ (e' X) (e' Y) = excMod θ (e X) (e Y)) {J : E.Sub ι}
-    (h : Stable T (ball 0) (e J) r δ θ (ball 0)) (c : T.Countable) (lo : 0 ≤ r) (p : 0 < θ) : Stable T (ball 0) (e' J) r δ θ (ball 0) := by
-  have le {K : Lin} [Tensor K] [ValuedField K] : (ball θ : K.Mod ι) ≤ ball 0 := ball_le_ball p.le
-  rcases le_total 1 r with hi | hi
-  · exact stable_of_one_le hi (by simpa [len_of_le] using h (ball 0) le_rfl (by simp) (by simpa using le))
-  have test {K : Lin} [Tensor K] [ValuedField K] (G J : K.Sub ι) :
-      len (ball 0) (lat G ⊔ (sub J ⊔ ball θ)) = θ * (excMod θ ⊤ J - excMod θ G J) := by
-    rw [excMod, excMod, lat_top, len_eq_of_le_left (lat_le_ball G) (sub J ⊔ ball θ)]; field_simp; ring
-  refine fun Y i y l => le_of_forall_pos_le_add fun ε pos => ?_
-  obtain ⟨S, s, o⟩ := Site.exists_large (eventually_on (e' J))
-  obtain ⟨G, Q, -, d, -, g, -, rfl, hall⟩ := exists_hall_uniform (K := K) (N := ⊤) rich all (Class.top _) (Class.top _) c s lo (by simpa) (div_pos pos p)
-    fun _ : Unit => (J.comap (.snd - .fst) : E.Sub (ι ⊕ ι))
-  replace hall := hall e () (ball 0) (ball θ) (sub (e J) ⊔ ball θ) θ n (by simp) (by simp)
-    (by rw [sup_comm]; ext; simp [mem_sup, Lin.Sub.Rel, ← eq_sub_iff_add_eq']) p.le (by simp)
-  simp only [Lax.map_top, lat_top, smul_ball_eq, twist_zero, ← lat_pow] at hall
-  have low := IsPencil.le_hallLen (T := T) (S := ball 0) (X := ball 0) (J := sub (e J) ⊔ ball θ) (r := rk G)
-    (c := len (ball 0) (sub (e J) ⊔ ball θ) - δ * θ) ⟨c, by simp only [ball_smul]; within, by simp, by simp⟩ fun Y i w y => by
-      have a := h (Y ⊔ ball θ) (sup_le i le) (by sites) (by simp)
-      simp only [ball_smul, twist_zero, sup_right_comm Y (ball θ), sup_assoc Y] at a ⊢
-      linear_combination a + len_eq_of_le_left i (sub (e J) ⊔ ball θ) + rk G * len_mono_right (ball 0) (le_sup_left : Y ≤ Y ⊔ ball θ)
-  have := stable_of_len (G := e' G) (Q := Q) (M := ball 0) (J := e' J) (δ := δ + ε / θ) (θ := θ) c (by simpa) (by simp) (by sites) (by
-    have a := test (e (G.pow ι)) (e J)
-    rw [← e.map_top, ← same, ← same, e'.map_top, ← test, Lax.map_pow, Lax.map_pow] at a
-    rw [twist_ball, add_zero, inf_comm, ← Lax.map_pow, ← lat, sup_assoc]
-    linarith [len_eq_of_le_left (lat_le_ball ((e G).pow ι)) (sub (e J) ⊔ ball θ)]) Y i y l
-  rwa [e'.rk_eq, add_mul, div_mul_cancel₀ _ p.ne', ← add_assoc] at this
-
 variable {σ : PartialFieldEmb P K'}
-
-theorem stable_map_iff (h : IsValued P) (v : σ.IsValued) {J : K.Sub ι} (j : P J) (c : T.Countable) (lo : 0 ≤ r) (p : 0 < θ) :
-    Stable T (ball 0) (σ J) r δ θ (ball 0) ↔ Stable T (ball 0) J r δ θ (ball 0) := by
-  obtain ⟨k, l, rich, o, n⟩ := h.const
-  obtain ⟨J, rfl⟩ := P.exists_incl j
-  let i := P.toLin.restrict l
-  let e := σ.after P.incl fun _ _ => P.incl_mem
-  have all : ⊤ ≤ old i.range := fun _ _ X _ => by
-    simpa using rich.compatible_with_map (k' := i.range) P.toLin l (fun _ _ X m => ⟨X, m, rfl⟩) (P.incl_mem X) (o (P.incl_mem X))
-  have n : Hall.Neutral i.range P.incl := by
-    rintro ι _ _ _ ⟨X, x, rfl⟩ ⟨Y, y, rfl⟩
-    change red (P.incl (P.toLin X) ⊔ P.incl (P.toLin Y)) = red (P.incl (P.toLin X)) ⊔ red (P.incl (P.toLin Y))
-    rw [P.incl_toLin (l x), P.incl_toLin (l y), n x y]
-  have same {ι : Type} [Finite ι] {θ} (p : 0 < θ) (X Y : P.lin.Sub ι) : excMod θ (e X) (e Y) = excMod θ (P.incl X) (P.incl Y) :=
-    v.excMod_eq (P.incl_mem X) (P.incl_mem Y)
-  refine ⟨fun s => Stable.transport (e := e) (rich.range i) all (fun ι _ X Y x y => ?_) (fun X Y => (same p X Y).symm) s c lo p,
-    fun s => s.transport (rich.range i) all n (same p) c lo p⟩
-  have a := tendsto_nhds_unique_of_eventuallyEq (tendsto_excMod_zero (e X) (e Y)) (tendsto_excMod_zero (P.incl X) (P.incl Y))
-    (eventually_nhdsWithin_of_forall fun _ p => same p X Y)
-  rw [exc, exc, ← n x y, ← Hom.map_sup] at a
-  refine (eq_of_le_of_rk_le (sup_le (Lax.mono _ le_sup_left) (Lax.mono _ le_sup_right)) ?_).symm
-  rw [← Hom.map_sup]
-  simp only [red.rk_eq, e.rk_eq, P.incl.rk_eq] at a ⊢
-  linarith
 
 theorem exists_presentation (h : IsValued P) {M : K.Mod ι} (m : ModOver P M) (z : core M = ⊥) (c : S.Countable) (o : Lies Sᶜ M) :
     ∃ a : K.Map ι ι, P a.graph ∧ On Sᶜ a.graph ∧ a.act (ball 0) = M := by
@@ -169,30 +117,5 @@ theorem PencilOver.exists_in (d : PencilOver P T B J X) (h : IsValued P) : ∃ p
   obtain ⟨a, ma, oa, ea⟩ := exists_presentation h (Class.pi _ mX) (core_eq_bot (by simpa using Within.pi wX)) c (by
     generalize Lin.Sub.pi X = Y at *; sites)
   exact ⟨⟨_, π, C, a, b, ⟨by sites, by sites, by sites, ker, oB, by sites⟩, c, by simpa [excess_of_ge₂, rk] using lt, oa, by sites, ea, eb⟩, mπ, mC, ma, mb⟩
-
-theorem submoduleClass_of_modOver {M : K.Mod ι} : ModOver P M → P.mods M := by
-  rintro ⟨_, _, R, r, rfl⟩; exact Class.relImage _ (Class.submoduleClass_sub r) (Class.submoduleClass_ball 0)
-
-theorem lies_mod (v : σ.IsValued) {M : K.Mod ι} (m : P.mods M) : Lies S M → Lies S (v.mod M) :=
-  Exists.imp fun _ ⟨a, b, c⟩ => ⟨a, b, fun g f => by rw [← v.mod_move g m, c g f]⟩
-
-theorem PencilOver.semistable_mod_iff (d : PencilOver P T B J X) (h : IsValued P) (v : σ.IsValued) (lo : 0 ≤ r) (t : 0 < θ) :
-    Semistable T (v.mod B) (σ J) r δ θ (fun a => v.mod (X a)) ↔ Semistable T B J r δ θ X := by
-  obtain ⟨p, i⟩ := d.exists_in h
-  have b := submoduleClass_of_modOver d.base.1
-  have act {ι κ : Type} [Finite ι] [Finite κ] {a : K.Map ι κ} (h : P.HasMap a) {M} (m : P.mods M) : v.mod (a.act M) = (σ.onMap a).act (v.mod M) := by
-    rw [act_eq_relImage, act_eq_relImage, σ.graph_onMap h]; exact v.mod_eq ((v.sameBallImagePresentation_mod m).relImage h)
-  have o {ι κ : Type} [Finite ι] [Finite κ] {a : K.Map ι κ} {S} (h : P.HasMap a) (o : On S a.graph) : On S (σ.onMap a).graph := by
-    rw [σ.graph_onMap h]; exact σ.on h o
-  let q : Presentation T (v.mod B) (σ J) fun a => v.mod (X a) := ⟨p.Q, σ.onMap p.π, σ p.C, σ.onMap p.a, σ.onMap p.b,
-    ⟨p.packs.disjoint, o i.π p.packs.on_map, σ.on i.C p.packs.on_ker, by simpa [Lin.Map.ker, i.π, i.C] using congr(σ $p.packs.ker),
-      lies_mod v b p.packs.lies, σ.on d.kernel p.packs.off⟩, p.countable, by simpa [excess_of_ge₂, i.C] using p.pos, o i.a p.on_a, o i.b p.on_b,
-    by simpa [act i.a, fun a => submoduleClass_of_modOver (d.terms a).1] using congr(v.mod $p.act_a),
-    by simpa [act i.b, act i.π (Class.right _ b), b] using congr(v.mod $p.act_b)⟩
-  have j : P (J.comap (contract (α := α))) := P.comap d.kernel
-  rw [p.semistable_iff lo t.le, q.semistable_iff lo t.le, ← stable_map_iff h v (i.a.preimage (i.packed d.kernel)) p.countable (mul_nonneg p.pos.le lo) t,
-    σ.map_preimage i.a (i.packed d.kernel), Presentation.packed, Presentation.packed, σ.map_preimage (hasMap_each i.b) ((hasMap_along i.π).image j),
-    σ.map_image (hasMap_along i.π) j]
-  simp [q, each, along, excess_of_ge₂, i.C, d.kernel, i.b, i.π, i.b.right, i.π.right, Class.HasMap.comp]
 
 end RankTwoForms.Integers.Frames

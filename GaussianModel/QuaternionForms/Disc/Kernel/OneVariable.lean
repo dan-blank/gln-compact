@@ -66,11 +66,6 @@ theorem lies_ker (x : Point c) : Lies (range Δ.frame) (Δ.ker P x) := (Δ.isKer
 theorem actOver_mem_stab (x : Point c) {a : 𝒪 F} (h : a ⫫ Δ.frame) : Δ.actOver c a ∈ RIdeal.stab (Δ.ker P x) := by
   simpa [SeriesSpace.actOver_apply, ker] using mem_stab_push x.hom.series ((Δ.isKernel P).stable h)
 
-theorem level_shift : SLen ⊤ (Δ.K (P.shift σ) ⊔ Δ.orderOver (𝒪.ofConst F) r ⊔ deep (expo σ * s)) =
-    .ofReal (expo σ) * SLen ⊤ (Δ.K P ⊔ Δ.orderOver (𝒪.ofConst F) r ⊔ deep s) := by
-  rw [← len_push S σ S.len_apply, RIdeal.push_sup, RIdeal.push_sup, push_deep, K_shift, SeriesSpace.orderOver,
-    RIdeal.push_push _ _ (𝒪.ofConst F).series fun _ => by ext; simp]
-
 variable {x : Point e}
 
 theorem _root_.QuaternionForms.DiscKernel.lat_ker (P) (h : x.depth ≠ 0) : Lat (Δ.ker P x) ∧ SRk ⊤ (Δ.ker P x) = .ofReal P.mass := by
@@ -97,9 +92,6 @@ theorem _root_.QuaternionForms.DiscKernel.K_sup : Δ.K (P ⊔ Q) = Δ.K P ⊓ Δ
   refine add_le_add (setLIntegral_mono (by fun_prop) fun σ h => ?_) (setLIntegral_mono (by fun_prop) fun σ h => ?_)
   · simpa using h.2
   · exact ENNReal.ofReal_le_ofReal (max_le (not_lt.1 fun l => h ⟨Profile.mem_tsupport ((Q.nonneg σ).trans_lt l), l.le⟩) le_rfl)
-
-theorem rk_ker_le (h : x.depth ≠ 0) : SRk (Δ.ker P x) (Δ.ker Q x) ≤ .ofReal (Q - P).mass := by
-  rw [Profile.mass_sub, ← rk_layer Δ h le_sup_right]; exact SRk.anti_right (Δ.ker_anti x le_sup_left)
 
 theorem _root_.QuaternionForms.DiscKernel.len_layer (h : x.depth ≠ 0) (l : P ≤ Q) (k : r ≤ s) :
     SLen (Δ.ker P x ⊔ deep r) (Δ.ker Q x ⊔ deep s) = .ofReal s * .ofReal Q.mass - .ofReal r * .ofReal P.mass := by

@@ -84,17 +84,6 @@ theorem Within.trans (h : Within δ e e') (h' : Within ε e' e'') (a : Unions e)
         ((excess_triangle₄ ..).trans (add_le_add (h V c).1 (h' _ isClosed_cthickening).1))
   ⟨k h h' b, add_comm ε δ ▸ k h'.symm h.symm a⟩
 
-theorem exists_within_comap [CompactSpace T] {f : T → U} (c : Continuous f) (p : 0 < ε) : ∃ δ > 0, δ ≤ ε ∧ ∀ {L : Lin} [Ranked L]
-    {e e' : Set T → L.Sub Unit}, Unions e → Unions e' → Within δ e e' → Within ε (fun V => e (f ⁻¹' V)) fun V => e' (f ⁻¹' V) := by
-  obtain ⟨η, q, k⟩ := Metric.uniformContinuous_iff.1 (CompactSpace.uniformContinuous_of_continuous c) ε p
-  refine ⟨min (η / 2) ε, by positivity, min_le_right .., fun {L _ e e'} a b h V v => ?_⟩
-  have s {e : Set T → L.Sub Unit} (a : Unions e) : e (cthickening (min (η / 2) ε) (f ⁻¹' V)) ≤ e (f ⁻¹' cthickening ε V) :=
-    a.mono isClosed_cthickening.measurableSet (isClosed_cthickening.preimage c).measurableSet fun x m =>
-      let ⟨y, m, l⟩ := mem_thickening_iff.1 (cthickening_subset_thickening' q (min_lt_of_left_lt (half_lt_self q)) _ m)
-      mem_cthickening_of_dist_le _ (f y) _ _ m (k l).le
-  replace h := h _ (v.preimage c)
-  exact ⟨(excess_mono₃ le_rfl (s b)).trans (h.1.trans (min_le_right ..)), (excess_mono₃ le_rfl (s a)).trans (h.2.trans (min_le_right ..))⟩
-
 theorem within_map {A : Type*} [MeasurableSpace A] (w : Label L A) {f f' : A → T} (m : Measurable f) (m' : Measurable f')
     (h : w.law.real {x | ε < dist (f x) (f' x)} ≤ ε) : Within ε (w.map f m) (w.map f' m') := fun V c =>
   have k {f f' : A → T} (m : Measurable f) (m' : Measurable f') (h : w.law.real {x | ε < dist (f x) (f' x)} ≤ ε) :

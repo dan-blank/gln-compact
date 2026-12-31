@@ -24,10 +24,6 @@ theorem exists_same : ∃ σ : Same C.V ⟨C.k, T⟩, (∀ (ι : Type) [Finite �
 theorem same_fst (a i) : ((R.same f c).cl a).1 i = f.cl (R.N (1 - i)) ⬝ a := by rw [same_eq]; exact (R.link f c).cl_fst a i
 theorem same_N (i) : (R.same f c).cl (f.cl (R.N i)) = (Pi.single i 1, 0) := by rw [same_eq]; exact (R.link f c).cl_N i
 
-theorem same_hull {u} (top : Tendsto u (hyperfilter ℕ) atTop) {X} {Λ : ℝ} (x : (Compare.scaled C.toBase top).Over X) (l : 0 ≤ Λ) :
-    (T.V.family.scale u).hull (fun n => (X n).map (R.same f c).emb.toPPoint) Λ = (Compare.scaled C.toBase top).hull X (2 * Λ) / 2 := by
-  rw [same_eq]; exact (R.link f c).hull_eq top x l
-
 theorem same_emb {g : C.Hom E} {h : B.Hom E} {U : RankTwoForms.Surf E.k} (_ : T.IsChange U g.emb) (c' : R.surf.IsChange U h.emb) (e : g.comp f = h)
     {X : C.Ω.Sub ι} (x : C.v.field X) : (R.same h c').emb (g.fn.emb X) = Fun.map g.emb ((R.same f c).emb X) := by
   refine Over.Hom.emb_ext ((R.same h c').emb.comp g.fn.emb fun _ _ _ => g.fn.field) ((Fun.map g.emb).compPartialFieldEmb (R.same f c).emb)

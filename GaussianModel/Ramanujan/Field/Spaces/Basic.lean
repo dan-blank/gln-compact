@@ -31,11 +31,5 @@ theorem exists_retract {X Y : Space K R} (h : len X ≤ len Y) : ∃ (i : X ⟶ 
   have : ∃ i : X ⟶ Y, Mono i := (Spaces.nonempty K R).some.exists_mono h
   let ⟨i, _⟩ := this; ⟨i, IsSplit.exists_retraction i⟩
 
-theorem nonempty_iso {X Y : Space K R} (h : len X = len Y) : Nonempty (X ≅ Y) := by
-  obtain ⟨i, p, e⟩ := exists_retract h.le
-  have := mono_of_mono_fac e
-  have := isIso_of_mono_of_len_le i h.ge
-  exact ⟨asIso i⟩
-
 end Space
 end RamanujanBound

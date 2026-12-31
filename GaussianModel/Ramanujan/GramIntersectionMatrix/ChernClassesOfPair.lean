@@ -78,17 +78,6 @@ theorem twist_eq_sum : twist q u v t k = ∑ i ∈ Finset.range (k + 1), fall q 
     refine Finset.sum_congr rfl fun i h => ?_
     rw [mul_assoc, ← pow_succ]; congr 2; grind
 
-theorem coeff_eq_fall (hq : 1 < q) {P : R[X]} (one : P.coeff 0 = 1)
-    (h : P.comp (C (algebraMap ℚ R q) * X) * (1 - C v * X) = P * (1 - C u * X)) : P.coeff k = fall q u v k := by
-  induction k with
-  | zero => exact one
-  | succ k ih =>
-    have := congr(($h).coeff (k + 1))
-    simp only [mul_sub, mul_one, ← mul_assoc, coeff_sub, coeff_mul_X, coeff_mul_C, comp_C_mul_X_coeff] at this
-    rw [fall, ← ih, eq_inv_smul_iff₀ (one_sub_ne k hq)]
-    simp only [Algebra.smul_def, map_sub, map_pow, map_one]
-    linear_combination -this
-
 def homog (d : ℕ) : ℚ[X] →ₗ[ℚ] R := (MvPolynomial.aeval ![u, v]).toLinearMap ∘ₗ homogenizeLM d
 
 def IsForm (d : ℕ) (P : ℚ[X]) (x : R) : Prop := P.natDegree ≤ d ∧ homog u v d P = x

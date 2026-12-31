@@ -186,18 +186,5 @@ theorem Enlarges.energy {f : κ → X → ℝ} {c : κ → X → ℍ} (m : ∀ a
   have w := (tsupport_indicator (φ := 1) (k n).isClosed s).trans (l n)
   exact e.Ω_eq ⟨isTest_indicator t s (k n), fun _ m => (w m).1⟩ (fun _ m => (w m).2 i) fun _ m => (w m).2 j
 
-theorem Enlarges.ae_iff {f : κ → X → ℝ} {c : κ → X → ℍ} {S} (m : ∀ a, StronglyMeasurable (c a)) (n : MeasurableSet S)
-    (s : ∀ x ∈ S, x ∈ U ∧ ∀ a, SmoothAt H (f a) x) :
-    (∀ᵐ y ∂G'.μ, π y ∈ S → ∑ a, G'.d (f a ∘ π) y <• θ (c a (π y)) = 0) ↔ ∀ᵐ x ∂G.μ, x ∈ S → ∑ a, G.d (f a) x <• c a x = 0 := by
-  have i := (measurable_one (α := ℝ≥0∞)).indicator n
-  have q := e.pulls.1.measurable
-  have M {X : Type} [MeasurableSpace X] {v : κ → X → Vec} {c : κ → X → ℍ} (n : ∀ a, Measurable (v a)) (m : ∀ a, StronglyMeasurable (c a)) :
-      Measurable fun x => ‖∑ a, v a x <• c a x‖ₑ ^ 2 := (Finset.measurable_sum _ fun a _ =>
-    ((MulOpposite.continuous_op.comp_stronglyMeasurable (m a)).smul (n a).stronglyMeasurable).measurable).enorm.pow_const 2
-  have := congr($(e.energy G G' m i fun x n => s x (mem_of_indicator_ne_zero n)) = 0)
-  rw [lintegral_eq_zero_iff (i.fun_mul (M (by fun_prop) m)), lintegral_eq_zero_iff ((i.fun_comp q).fun_mul (M (by fun_prop) fun a => by
-    exact θ.toLinearMap.continuous_of_finiteDimensional.comp_stronglyMeasurable ((m a).comp_measurable q)))] at this
-  simpa [EventuallyEq, imp_iff_not_or] using this
-
 end Cut
 end QuaternionForms.Walls

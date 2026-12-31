@@ -30,7 +30,6 @@ theorem mem_order_of_principal {u} (h : u ∈ principal ℓ M) : u.1 ∈ order �
   have k i : u.1 i i ∈ Zhat ℓ := by simpa using add_mem (box_le_Zhat (h i i)) (one_mem _)
   ⟨k 0, by simpa using h 0 1, by simpa using h 1 0, k 1⟩
 
-theorem V_anti (h : M ∣ M') : V ℓ M' ≤ V ℓ M := Subgroup.map_mono fun _ k i j => box_anti h (k i j)
 theorem V_le_U : V ℓ M ≤ U ℓ M := fun _ ⟨u, h, e⟩ => mem_level.2 ⟨u, mem_order_of_principal h, e⟩
 
 theorem isClosed_box (M : ℚ) : IsClosed (box ℓ M : Set (Af ℓ)) :=
@@ -47,7 +46,6 @@ theorem isOpen_order (b : B ≠ 0) (c : C ≠ 0) : IsOpen (order ℓ B C : Set (
 
 theorem isCompact_level : IsCompact (level ℓ B C : Set (G ℓ)) :=
   (SpecialLinearGroup.isClosedEmbedding_toGL.isCompact_preimage (Submonoid.units_isCompact isCompact_order)).image continuous_fin
-theorem isCompact_diagonalModLevelUnits : IsCompact (DiagonalModLevelUnits ℓ M : Set (GL (Fin 2) (Af ℓ))) := Submonoid.units_isCompact isCompact_order
 theorem isOpen_diagonalModLevelUnits (h : M ≠ 0) : IsOpen (DiagonalModLevelUnits ℓ M : Set (GL (Fin 2) (Af ℓ))) := Submonoid.isOpen_units (isOpen_order h h)
 
 theorem isCompact_principal : IsCompact (principal ℓ M : Set SL(2, Af ℓ)) :=

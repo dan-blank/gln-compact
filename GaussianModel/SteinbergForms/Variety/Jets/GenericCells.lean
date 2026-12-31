@@ -12,9 +12,6 @@ theorem dom_K (m : T' ∈ v.frames) (d : Disjoint T.sites T'.sites) (ψ) : v.dom
 
 theorem closed_dom (T) : (v.dom T).Closed := v.field.closed.inf (On.closed _)
 
-theorem isSection_bot (T) (A : Ω.Sub ι) : v.IsSection T ⊥ A :=
-  ⟨Class.bot _, bot_le, fun p => .of_forall fun α => by rw [excess_eq_zero₂.2 bot_le]; exact mul_nonneg p.le α.area_nonneg⟩
-
 theorem isSection_const (m : T ∈ v.frames) (c : v.const X) : v.IsSection T (X ⊓ T.space.pow ι) X :=
   ⟨Class.inf _ c (Class.pow _ (v.const_space m)), inf_le_right,
     fun p => .of_forall fun α => (excess_eq_zero₂.2 le_sup_right).trans_le (mul_nonneg p.le α.area_nonneg)⟩

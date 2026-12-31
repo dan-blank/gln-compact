@@ -47,13 +47,6 @@ class Hermitian (N : Type) extends Moves N where
 
 def blocks [Moves N] (p : Site → α) : Set N := {x | ∀ ε > 0, ∃ y ∈ ⨆ a, alg (p ⁻¹' {a}), ‖x - y‖₂ < ε}
 
-def IsExpectation [Moves N] (p : Site → α) (x y : N) : Prop := y ∈ blocks p ∧ ∀ z ∈ blocks p, τ (star z * (x - y)) = 0
-
-class Neumann (N : Type) [Hermitian N] : Prop where
-  universal (A : Type) [TracialVonNeumannAlgebra A] : τ (1 : A) = 1 → (∃ d : ℕ → A, ∀ x, ∀ ε > 0, ∃ n, ‖x - d n‖₂ < ε) → ∃ f : A →⋆ₐ[ℂ] N, ∀ x, τ (f x) = τ x
-  square {α β : Type} [Finite α] [Finite β] (p : Site → α) (q : Site → β) {x y z : N} :
-    IsExpectation q x y → IsExpectation p y z → IsExpectation (fun s => (p s, q s)) x z
-
 def _root_.GaussianFoundations.Mat.over (f : Mat ι κ) (N : Type) [Ring N] : Matrix κ ι N := .of fun k i => f.row k i
 
 class Constants (N : Type) [Hermitian N] where

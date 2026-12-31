@@ -63,10 +63,6 @@ protected theorem Steady.perm (h : w.Steady A) (g) : w.Steady fun z => perm g (A
   obtain ⟨X, rfl⟩ : ∃ Y, perm g Y = X := ⟨perm g⁻¹ X, by simp⟩
   simpa [limShare] using h X
 
-theorem steady_map {e : Q → P} {w : Weight Q} : (w.map e).Steady A ↔ w.Steady fun z => A (e z) := .rfl
-
-theorem allSteady_map {e : Q → P} {w : Weight Q} : (w.map e).SteadyUnderRelations A ↔ w.SteadyUnderRelations fun z => A (e z) := .rfl
-
 namespace SteadyUnderRelations
 
 theorem of_near (h : ∀ ε > 0, ∃ A' : P → K.Sub ι, w.SteadyUnderRelations A' ∧ (w fun z => dist (A z) (A' z)) ≤ ε) : w.SteadyUnderRelations A := fun _ _ R =>

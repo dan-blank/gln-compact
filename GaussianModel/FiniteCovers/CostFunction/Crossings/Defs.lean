@@ -122,12 +122,6 @@ variable {N N'} {M M' : L.Sub Unit}
 theorem span_mono (h : N ≤ M) (k : N' ≤ M') : X.span p N N' ≤ X.span p M M' :=
   integral_mono (X.integrable _ _ m) (X.integrable _ _ m) fun v => by dsimp only; gcongr
 
-theorem share_mono (h : N ≤ M) : X.share p N ≤ X.share p M := X.span_mono m h h
-
-theorem beyond_mono (h : N ≤ M) (k : M' ≤ N') : X.beyond p N N' ≤ X.beyond p M M' := by
-  simp only [X.beyond_eq _ _ m]
-  exact integral_mono (X.integrable_excess_hat _ _ m) (X.integrable_excess_hat _ _ m) fun v => by dsimp only; gcongr
-
 variable (N N' M M')
 
 theorem span_le_one : X.span p N N' ≤ 1 := by simpa using X.span_mono m le_rfl (N := N) (le_top (a := N'))

@@ -10,7 +10,6 @@ variable [Datum] {N M : ℕ} {r s : ℝ} {i j : ℤ} {u u' : Addr} {c : Set Addr
 
 def levelCell (N : ℕ) (r : ℝ) : Set Addr := {u | u ∈ Addr.multiples N ∧ size u < r}
 
-theorem unitCell_eq : unitCell = levelCell 1 1 := rfl
 theorem isOpen_levelCell (h : N ≠ 0) : IsOpen (levelCell N r) := (Addr.isOpen_multiples h).and (isOpen_lt continuous_size continuous_const)
 theorem zero_mem_levelCell (p : 0 < r) : 0 ∈ levelCell N r := by simpa [levelCell]
 theorem levelCell_mem_nhds (h : N ≠ 0) (p : 0 < r) : levelCell N r ∈ 𝓝 0 := (isOpen_levelCell h).mem_nhds (zero_mem_levelCell p)
@@ -20,7 +19,6 @@ theorem levelCell_subset_unitCell (l : r ≤ 1) : levelCell N r ⊆ unitCell := 
 @[simp] theorem neg_mem_levelCell : -u ∈ levelCell N r ↔ u ∈ levelCell N r := by simp [levelCell]
 theorem add_mem_levelCell (a : u ∈ levelCell N r) (b : u' ∈ levelCell N s) : u + u' ∈ levelCell N (r + s) :=
   ⟨add_mem a.1 b.1, (size_add_le ..).trans_lt (add_lt_add a.2 b.2)⟩
-theorem isOpen_unitCell : IsOpen unitCell := isOpen_levelCell one_ne_zero
 theorem unitCell_mem_nhds : unitCell ∈ 𝓝 0 := levelCell_mem_nhds one_ne_zero one_pos
 theorem isCompact_closedCell (N r) : IsCompact {u | u ∈ Addr.multiples N ∧ size u ≤ r} := by
   convert ((isCompact_closedBall 0 r).image continuous_re).add (Addr.isCompact_lattice (N := N))
@@ -44,7 +42,6 @@ theorem volume_levelCell_pos (h : N ≠ 0) (p : 0 < r) : 0 < volume.real (levelC
 
 def dilSet (k : ℤ) (c : Set Addr) : Set Addr := {u | u * (dil ^ k).1.1 ∈ c}
 
-theorem mem_dilSet : u ∈ dilSet i c ↔ u * (dil ^ i).1.1 ∈ c := .rfl
 @[simp] theorem dilSet_zero (c) : dilSet 0 c = c := by simp [dilSet]
 theorem isOpen_dilSet (k) (h : IsOpen c) : IsOpen (dilSet k c) := h.preimage (continuous_mul_const _)
 theorem mem_dilSet_levelCell : u ∈ dilSet i (levelCell N r) ↔ u ∈ Addr.multiples N ∧ ‖dilRe i (realPart₂ u)‖ < r :=

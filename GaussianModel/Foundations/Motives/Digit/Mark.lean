@@ -64,9 +64,6 @@ theorem moment_mark {φ} (Y : IsYoung φ) : ∫⁻ t, .ofReal (φ t) ∂(M.mark 
 theorem d2_mark_le (h' : VariesOn K.u x') (e : ∀ ω, dist (x ω) (x' ω) ≤ ε) : d2 (M.mark K x) (M.mark K x') ≤ M.C * ε ^ (3⁻¹ : ℝ) :=
   (M.random h).d2_bary_le_of_le (M.random h') (.of_forall fun a => M.d2_c_le (h.shift a).isVariable (h'.shift a).isVariable (by simpa [Control.shift]))
 
-theorem half_le_mark (r : Reads k n) (f : x.FactorsThrough k) (u : K.u.FactorsThrough k) : 2⁻¹ ≤ pair (M.mark K x) (R.flag k) :=
-  (M.random h).le_pair_bary_of_le (.of_forall fun a => M.half_le_c r (h.shift a).isVariable fun _ _ e => by simp only [Control.shift, f e, u e])
-
 omit h in
 theorem pair_mark_nonneg (r : Reads k n) (v : VariesOn (fun ω => (K.u ω, k ω)) x) : 0 ≤ pair (M.mark K x) (R.flag k) := by
   have h : VariesOn K.u x := v.of_factors fun _ _ => congrArg Prod.fst
@@ -89,19 +86,6 @@ theorem mark_add_flag (f : α → UnitAddCircle) (r : Reads k n) (d : DependsOn 
     (u : ∀ ω, K.u (γ.1 ω) = K.u ω) (e : ∀ ω, k (γ.1 ω) = k ω ∧ x (γ.1 ω) = x ω + f (k ω)) :
     M.mark K (fun ω => x ω + f (k ω)) + R.flag k = M.mark K x + R.flag k := by
   rw [eq_inv_smul_iff.2 (M.carry_mark h f r d l d' u e), ← map_inv, Aut.smul_add, ← M.mark_comp h u, ← R.flag_comp_eq_gate_inv_smul r]; simp only [comp_def, e]
-
-theorem d2_mark_c : d2 (M.mark K x) (M.c x) ≤ M.C * K.U⁻¹ ^ (3⁻¹ : ℝ) :=
-  (M.random h).d2_bary_le_const <| (ae_cond_mem measurableSet_Icc).mono fun a m => M.d2_c_le (h.shift a).isVariable h.isVariable fun ω => by
-    have p := K.U_pos
-    have := K.dist_shift x a 0 ω
-    grw [K.shift_zero, sub_zero, abs_of_nonneg m.1] at this; grw [this, m.2]; simp [field]
-
-theorem d2_mark_shift (δ : ℝ) : d2 (M.mark K (K.shift x δ)) (M.mark K x) ≤ 2 * K.U ^ 2 * |δ| := by
-  have p := K.U_pos
-  simpa [mark, add_comm δ, mul_right_comm] using d2_bary_interval (M.converges h) (fun _ => M.norm_c_le _) (a := (K.U ^ 2)⁻¹) (by positivity) δ
-
-theorem d2_mark_shifts (a b : ℝ) : d2 (M.mark K (K.shift x a)) (M.mark K (K.shift x b)) ≤ 2 * K.U ^ 2 * |a - b| := by
-  simpa using M.d2_mark_shift (h.shift b) (a - b)
 
 end Lead
 end GaussianFoundations.Motives

@@ -19,9 +19,6 @@ theorem part_fst (i) (f : G → ℝ) : (𝒯.part i U fun z => f z.1) = (mean (�
   rw [Weight.restrict_apply, Weight.restrict_apply]
   exact Weight.congr (mean _) fun g => ultrafilterLimitMean_eq (tendsto_const_nhds (x := (neighbour (F.p i) ⁻¹' U).indicator f g))
 
-theorem mass_part (m : MeasurableSet U) (i) : (𝒯.part i U).mass = volume.real U :=
-  (𝒯.part_fst i 1).trans ((Weight.mass_restrict ..).trans (𝒯.prob_neighbour m i))
-
 theorem ae_plane (m : MeasurableSet U) : ∀ᶠ g in (Weight.ulim F.𝒰 fun i => mean (𝒯.radii i)).ae,
     (∀ᶠ i in F.𝒰, neighbour (F.p i) (g i) ∈ U) → F.plane (F.ofBasis g) ∈ U := by
   refine (Weight.ae_iff _).2 <| (Weight.prob_nonneg ..).antisymm' <| le_of_forall_gt_imp_ge_of_dense fun ε e => ?_

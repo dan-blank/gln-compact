@@ -1,4 +1,6 @@
-import GaussianModel.Ramanujan.Automorphic.BoundedForms.Main
+import GaussianModel.Ramanujan.Automorphic.BoundedForms.AlmostEverywhere
+import GaussianModel.Ramanujan.Automorphic.BoundedForms.ModerateGrowth
+import GaussianModel.Ramanujan.Automorphic.BoundedForms.SquareIntegrable
 import GaussianModel.Ramanujan.Automorphic.QuadraticExtension
 import GaussianModel.Ramanujan.Automorphic.Spectrum.Existence
 import GaussianModel.Ramanujan.Automorphic.Spectrum.Main

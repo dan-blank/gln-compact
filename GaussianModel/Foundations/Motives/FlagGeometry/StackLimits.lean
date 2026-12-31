@@ -98,14 +98,5 @@ theorem recover_stack {y y' : L.SubspaceFlag} (a : y.In fun X => On S X) (a' : y
   exact ⟨g, m, k, (h (a t) (a s) (inf_le_stack ..) (stack_le_sup ..)).trans (by linarith),
     e ▸ (h (a' t) (a' s) (inf_le_stack ..) (stack_le_sup ..)).trans (by linarith)⟩
 
-theorem recover (c : ∀ X : L.Sub Unit, Neutral X → N X ∧ σ X = X) {y y' : I → L.SubspaceFlag} (a : ∀ i, (y i).In fun X => On S X)
-    (a' : ∀ i, (y' i).In fun X => On S X) (n : N (K.sum y)) (e : σ (K.sum y) = K.sum y') (i t) : N (y i t) ∧ σ (y i t) = y' i t := by
-  obtain ⟨q, f⟩ := c _ (K.neutral_part i)
-  refine And.elim (K.recover_stack σ (a i) (a' i) · · t) (recover_of_sorted σ (N.toClass.inf n q) fun ε p => ?_)
-  obtain ⟨g, m, k, h⟩ := exists_sorted K.countable (K.on_part i) (On _).bot (rk_strictMono (K.part_ne_bot i).bot_lt) p
-  rw [σ.map_inf n q, e, f]; simp only [sum, directSum_inf K.supIndep]
-  have r {y : L.SubspaceFlag} (a : y.In fun X => On S X) := h (K.on_stack a) (K.on_stack a) le_rfl (by simp)
-  exact ⟨g, m, k, by simpa using r (a i), by simpa using r (a' i)⟩
-
 end IndependentSpectators
 end GaussianFoundations.Flag

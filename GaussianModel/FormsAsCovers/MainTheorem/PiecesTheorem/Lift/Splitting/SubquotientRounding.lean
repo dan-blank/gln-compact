@@ -188,55 +188,9 @@ theorem exists_spread (r K : ℕ) [NeZero r] : ∃ L > 0, ∃ D ≥ (0 : ℝ), �
 
 theorem plane_mono {L N : ℕ} (l : L ≤ N) : plane c h L ⊆ plane c h N := fun _ ⟨i, j, p, q, e⟩ => ⟨i, j, p.trans l, q.trans l, e⟩
 
-theorem plane_trans {L N : ℕ} (p : a ∈ plane c h N) (q : b ∈ plane c h N) : plane a b L ⊆ plane c h (2 * (L * N)) := by
-  rintro _ ⟨i, j, x, y, rfl⟩
-  obtain ⟨⟨k, l, _, _, rfl⟩, m, n, _, _, rfl⟩ := And.intro p q
-  refine ⟨i * k + j * m, i * l + j * n, ?_, ?_, by module⟩ <;> grw [Int.natAbs_add_le, Int.natAbs_mul, Int.natAbs_mul, two_mul] <;> gcongr
-
 theorem IsEven.mono {Γ Γ'} (e : IsEven A M Γ η) (s : Γ' ⊆ Γ) (l : η ≤ δ) : IsEven A M Γ' δ := fun 𝔹 _ n m c k => (e 𝔹 n (s m) c (s k)).trans l
 
 theorem inverts_twist (k : κ.Inverts M (c + a)) : κ.Inverts (M.twist a) c := fun y m => by
   change IsIso (M.act (c - y.g + a) (c + a) y.x); rw [sub_add_eq_add_sub]; exact k y m
-
-structure IsInside (l : Stage r) (N : ℕ) (F : l.Cx) (M : l.Mod) : Prop where
-  small : l.κ.Small l.A ((N : ℝ)⁻¹ • l.h)
-  spares : ∀ y ∈ l.κ.unit, Spares l.A l.h y
-  has : l.κ.Has l.h F
-  neg : ∀ c ∈ l.A.nef, ∀ j < 0, F.obj.hl c j = 0
-  inverts (c : l.G) : c - l.h ∈ l.A.nef → l.κ.Inverts M c
-  sub : ∃ (Y : l.Mod) (φ : Y ⟶ coh 0 F) (p : Y ⟶ M), Mono φ ∧ Epi p ∧ ∀ c, l.κ.Inverts Y c
-
-theorem eventually_nearComplexInRow (r K : ℕ) [NeZero r] : ∀ᶠ N : ℕ in atTop, ∀ (l : Stage r) {F M η}, IsInside l N F M → IsEven l.A M (plane 0 l.h N) η →
-    ∃ (E : l.Cx) (Z : _) (u : Z ⟶ M.twist (2 • l.h)) (v : Z ⟶ coh 0 E), l.κ.Has l.h E ∧ (∀ θ ∈ Set.Icc 0 1, l.κ.gauge l.h θ E ≤ N * l.κ.gauge l.h θ F) ∧
-      ∀ c ∈ l.A.nef, K • l.h - c ∈ l.A.nef → IsEven l.A M (plane c l.h N) η → NearComplexInRow l.κ u v c (N * η) := by
-  obtain ⟨L, L0, D, D0, spread⟩ := exists_spread r (K + 2)
-  obtain ⟨n, round, n0⟩ := ((Generic.eventually_isNear r L).and (eventually_gt_atTop 0)).exists
-  have large (x : ℝ) := tendsto_natCast_atTop_atTop.eventually_ge_atTop x
-  have := cost_twist_constant_pos r 1
-  filter_upwards [eventually_ge_atTop (n + 2 * (L * 2)), large (D * n), large (cost r 1 * (cost r 1 * (D * n)))] with N l₀ l₁ l₂ l F M η k even
-  obtain ⟨Y, φ, p, _, _, inv⟩ := k.sub
-  have nef := l.ample.nef
-  have ray (j : ℕ) (m : j ≤ N) := even l.ample.axes nef ⟨0, 1, by omega, by omega, show _ = l.h by module⟩ (j • l.h) ⟨0, j, by omega, by omega, by module⟩
-  have pos := koszulHomologyLength_nonneg₂.trans (ray 0 (by omega))
-  have small {j : ℕ} (m : 0 < j ∧ j ≤ N) : l.κ.Small l.A ((j : ℝ)⁻¹ • l.h) := k.small.mono nef (inv_anti₀ (mod_cast m.1) (mod_cast m.2))
-  obtain ⟨Q, near, first⟩ := round l l.ample.axes rfl (small (by omega)) φ p k.has fun j m =>
-    ⟨k.neg _ (nsmul_mem nef j), ⟨inv _, k.inverts _ (nef_of (nef_sub nef (mem_Icc.1 m).1))⟩, ray j (by rw [mem_Icc] at m; omega)⟩
-  obtain ⟨E, Z, u, v, has, second, ties⟩ := spread l (small (by omega)) k.spares k.inverts near
-  have next {E : l.Cx} (e : l.κ.Has l.h E) := (Robustness.Hodge.like_tw (Dom.refl nef) E).has nef k.small e
-  have third (E : l.Cx) {θ} (m : θ ∈ Set.Icc (0 : ℝ) 1) : l.κ.gauge l.h θ ((tw _ _ l.h).obj E) ≤ cost r 1 * l.κ.gauge l.h θ E :=
-    (Robustness.Hodge.under_tw (Dom.refl nef) E).thin m.1 m.2 (Dom.refl (l.A.nef.smul_mem m.1 nef)) _
-  obtain ⟨e⟩ : Nonempty (coh 0 ((tw _ _ (l.h + l.h)).obj E) ≅ (coh 0 E).twist (l.h + l.h)) := Rate.Fast.rows_tw 0 (l.h + l.h) E
-  have i : (tw _ _ (l.h + l.h)).obj E ≅ (tw _ _ l.h).obj ((tw _ _ l.h).obj E) := by first | exact FormsAsCovers.Shear.twAdd rfl E | exact (FormsAsCovers.Shear.twAdd rfl E).symm
-  rw [two_smul]
-  refine ⟨_, Z.twist _, (GrMod.twistF _ _ (l.h + l.h)).map u, (GrMod.twistF _ _ (l.h + l.h)).map v ≫ e.inv ≫ cohMap i.hom, next (next has), fun θ m => ?_, fun c lo hi ev => ?_⟩
-  · have := Kind.gauge_nonneg (κ := l.κ) (h := l.h) (X := F) m.1
-    grw [third _ m, third _ m, second θ m, first θ m, ← l₂]; exact le_of_eq (by ring)
-  have t := ties (c + (l.h + l.h)) (nef_of lo) (nef_of hi) (ev.mono ((plane_trans (N := 2) ⟨1, 2, by omega, by omega, by module⟩ ⟨0, 1, by omega, by omega, by module⟩).trans
-    (plane_mono (by omega))) (le_mul_of_one_le_left pos (mod_cast n0)))
-  have le : D * (n * η) ≤ N * η := by grw [← l₁, mul_assoc]
-  have : IsIso (cohMap i.hom) := ⟨cohMap i.inv, by simp [← cohMap_comp], by simp [← cohMap_comp]⟩
-  refine ⟨inverts_twist t.1, t.2.trans le, ?_, by rw [Frame.irreg_tw, Frame.irreg_tw, add_assoc]; exact t.4.trans le⟩
-  grw [GrMod.comp_app, isoError_comp_le, isoError_eq_zero_iff.2 ((GrMod.isIso_iff (e.inv ≫ cohMap i.hom)).1 inferInstance c), add_zero]
-  exact t.3.trans le
 
 end FormsAsCovers.Summit.Prime.Split

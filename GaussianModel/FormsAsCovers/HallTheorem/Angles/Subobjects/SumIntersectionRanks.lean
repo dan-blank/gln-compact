@@ -37,11 +37,6 @@ theorem desc (t : IsTri n q) (u : Y ⟶ X) : F.r (biprod.desc n u) = F.r n + F.r
   rw [F.of_fac' t biprod.inl (biprod.inl_desc n u)]
   exact congrArg _ (le_antisymm (F.le_of_right biprod.snd (by ext <;> simp [t.zero])) (F.le_of_right biprod.inr))
 
-theorem le_lift (h : n ≫ q = 0) (u : X ⟶ Y) : F.r q + F.r (n ≫ u) ≤ F.r (biprod.lift q u) := by
-  obtain ⟨_, k, t⟩ := IsTri.cocone q
-  obtain ⟨v, rfl⟩ := t.lift n h
-  simpa [F.lift t] using F.right v _
-
 end RankFn
 
 variable [IsTriangulated D] (σ : Stability D) {θ a b η ε : ℝ}
@@ -61,10 +56,6 @@ theorem rk_le_of_below (h : σ.below a X) (p : 0 ≤ η) (l : a ≤ θ - π / 2 
     ((σ.ae_of_below h).mono fun t k => arch_le p (le_abs.2 (.inr (by linarith))))).trans (by simp [mul_comm])
 
 variable {σ}
-
-theorem rank_le_of_coneLE (h : ConeLE σ.mass n ε) (v : X ⟶ Y) : (σ.rankFn θ).r v ≤ (σ.rankFn θ).r (n ≫ v) + ε := by
-  obtain ⟨C, g, t, l⟩ := h
-  linarith [(σ.rankFn θ).sylvester n v, (σ.rankFn θ).exact t, (σ.rankFn θ).le_tgt g, dim_rankFn σ θ C, σ.rk_le_mass θ C]
 
 theorem rank_comp_hi (q : X ⟶ Q) (l : a ≤ θ - π / 2 := by angles) : (σ.rankFn θ).r (q ≫ σ.hiπ a Q) = (σ.rankFn θ).r q :=
   RankFn.comp_inj _ _ (RankFn.inj _ (σ.isTri a Q) (by rw [dim_rankFn]; exact σ.rk_of_below (σ.below_lo a Q)))

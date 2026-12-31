@@ -15,9 +15,6 @@ structure IsBasis (ξ u z : End E) : Prop where
 
 theorem IsBasis.symm (h : IsBasis ξ u z) : IsBasis ξ z u := ⟨h.2, h.1, h.3.symm, fun t p => and_comm.trans (h.4 t p)⟩
 
-theorem isBasis_add {K : Type*} [Semiring K] [Linear K C] (ξ : E ⟶ E) (a : K) (h : IsIso (ξ + a • 𝟙 E)) :
-    IsBasis (E := E) ξ (𝟙 E) (ξ + a • 𝟙 E : E ⟶ E) := ⟨IsIso.id E, h, by simp, fun t p => by simp +contextual⟩
-
 structure IsSpan (ι : X ⟶ E) (u z : End E) (p q : X ⟶ S) (j : S ⟶ E) : Prop where
   mono : Mono j
   left : p ≫ j = ι ≫ u

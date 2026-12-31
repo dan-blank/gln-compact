@@ -61,9 +61,6 @@ theorem move_add (h : K.Off e) (h' : K.Off e') : K.move (e + e') = K.move e * K.
 
 @[simp] theorem move_zero : K.move 0 = 1 := by simpa using K.move_add (e := 0) (e' := 0) (.const _) (.const _)
 
-theorem move_neg (h : K.Off e) : K.move (-e) = (K.move e)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← move_add (e := -e) (h.comp _) h]; simp)
-
 theorem move_on (s : DependsOn e S) (l : ↑K.digits ⊆ S) : GateOn S (K.move e).1 := by
   by_cases h : K.Off e
   · refine GateOn.inv (γ := (K.move e)⁻¹.1) ⟨fun x i m => move_apply e x (mt (@l i) m), fun {x y} q i m => show pull _ x i = pull _ y i from ?_⟩
@@ -148,7 +145,6 @@ private theorem onControls_on {γ : Equiv.Perm (Controls ℓ)} (h : GateOn S γ)
 def control : Gate ℕ (Fin ℓ) →* Gate Digit (Fin ℓ) :=
   (onControls.comp (Subgroup.subtype _)).codRestrict _ fun ⟨_, _, f, h⟩ => ⟨_, f.image _, onControls_on h⟩
 
-theorem control_on {γ : Gate ℕ (Fin ℓ)} (h : GateOn S γ.1) : GateOn (.inr '' S) (control γ).1 := onControls_on h
 @[simp] theorem control_inl (γ : Gate ℕ (Fin ℓ)) (x i) : pull (control γ) x (.inl i) = x (.inl i) := rfl
 @[simp] theorem control_inr (γ : Gate ℕ (Fin ℓ)) (x) : pull (control γ) x ∘ .inr = pull γ (x ∘ .inr) := rfl
 

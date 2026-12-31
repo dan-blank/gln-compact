@@ -6,26 +6,6 @@ open scoped BoundedContinuousFunction Pointwise
 variable {Z : Flow} {φ ψ χ f : Z → ℝ}
 
 namespace lipschitzCompactSupport
-theorem ae_eq_zero (i : LocallyIntegrable f) (h : ∀ φ ∈ lipschitzCompactSupport Z, ∫ z, φ z * f z = 0) : f =ᵐ[volume] 0 := by
-  refine ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero' i fun s k => ?_
-  obtain rfl | ne := s.eq_empty_or_nonempty
-  · simp
-  let φ (r : ℝ) (z : Z) := max (1 - r * infDist z s) 0
-  have m {r} (l : 1 ≤ r) : φ r ∈ lipschitzCompactSupport Z := ⟨⟨_, ((LipschitzWith.const 1).sub ((lipschitzWith_smul r).comp (lipschitz_infDist_pt s))).max_const 0⟩,
-    .intro (k.cthickening (r := 1)) fun z n => max_eq_right <| sub_nonpos.2 <| one_le_mul_of_one_le_of_one_le l <| not_lt.1 fun l =>
-      n (thickening_subset_cthickening _ _ ((mem_thickening_iff_infDist_lt ne).2 l))⟩
-  rw [← integral_indicator k.measurableSet]
-  have far := eventually_ge_atTop (1 : ℝ)
-  refine tendsto_nhds_unique (tendsto_integral_filter_of_dominated_convergence (F := fun r z => φ r z * f z) _
-    (far.mono fun r l => (integrable (m l) i).1) (far.mono fun r l => .of_forall fun z => ?_) (integrable (m le_rfl) i).norm
-    (.of_forall fun z => tendsto_nhds_of_eventually_eq ?_)) (tendsto_nhds_of_eventually_eq (far.mono fun r l => h _ (m l)))
-  · simp only [norm_mul, φ, Real.norm_of_nonneg (le_max_right _ _)]
-    gcongr; exact infDist_nonneg
-  by_cases n : z ∈ s
-  · simp [φ, n, infDist_zero_of_mem n]
-  filter_upwards [(tendsto_id.atTop_mul_const ((k.isClosed.notMem_iff_infDist_pos ne).1 n)).eventually_ge_atTop 1] with r (l : 1 ≤ r * _)
-  simp [φ, n, l]
-
 theorem abs_mean_sub_le (m : φ ∈ lipschitzCompactSupport Z) (p : ∀ z, 0 ≤ φ z) (o : ∫ z, φ z = 1) (c : Continuous f) {a ε : ℝ} (h : ∀ z ∈ tsupport φ, |f z - a| ≤ ε) :
     |(∫ z, φ z * f z) - a| ≤ ε := by
   have i (a : ℝ) := integrable m (locallyIntegrable_const a)

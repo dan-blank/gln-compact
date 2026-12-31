@@ -89,15 +89,6 @@ theorem Rational.sum_steps_le (y0 : 0 ≤ y) (d : 0 < δ) (n : ℕ) :
       linarith [mul_le_mul_of_nonneg_left (add_le_add (min_le_right r (y + (l + 1) * δ)) (min_le_right r (y + l * δ))) p]
   · rw [abel]; obtain e | e := e <;> simp [sq, ← mul_assoc, e]
 
-theorem Rational.hull_sub_le_upper (r0 : 0 ≤ r) (l : r ≤ R) :
-    𝓕.hull X (R ^ 2 * (a 0 * a 1)) - 𝓕.hull X (r ^ 2 * (a 0 * a 1)) ≤ a 0 * a 1 * ((r + R) * 𝓕.meanUpper X a r) := by
-  obtain rfl | l := l.eq_or_lt
-  · have := x.sum_steps_le a0 r0 one_pos 0
-    rw [sum_range_zero] at this; linarith [mul_nonneg r0 this]
-  have := x.sum_steps_le a0 r0 (sub_pos.2 l) 1
-  simp only [sum_range_one, Nat.cast_zero, zero_add, mul_zero, one_mul, add_sub_cancel, zero_mul, add_zero] at this
-  linarith [(div_le_iff₀ (by linarith)).1 this]
-
 theorem Rational.hull_sub_le_riemannSum_meanUpper (y0 : 0 ≤ y) (d : 0 < δ) (n : ℕ) : 𝓕.hull X ((y + n * δ) ^ 2 * (a 0 * a 1)) - 𝓕.hull X (y ^ 2 * (a 0 * a 1)) ≤
     a 0 * a 1 * (δ * 𝓕.meanUpper X a y + riemannLowerSum y δ n (𝓕.meanUpper X a)) := by
   let H (y : ℝ) := 𝓕.hull X (y ^ 2 * (a 0 * a 1))

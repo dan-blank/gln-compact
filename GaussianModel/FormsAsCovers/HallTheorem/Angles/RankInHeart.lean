@@ -194,9 +194,6 @@ variable {σ θ} {f : A ⟶ B} {g : B ⟶ C} {a : ℝ}
 theorem rank_of_above (t : IsTri f g) (h : σ.above a C) (l : θ - π / 2 ≤ a := by angles) : (σ.rankFn θ).r f = (σ.rankFn θ).dim A :=
   RankFn.inj' _ t (by rw [dim_rankFn]; exact σ.rk_of_above (h.shift (θ := θ + π / 2) _))
 
-theorem rank_of_above' (t : IsTri f g) (h : σ.above a A) (l : θ + π / 2 ≤ a := by angles) : (σ.rankFn θ).r g = (σ.rankFn θ).dim B :=
-  RankFn.inj _ t (by rw [dim_rankFn]; exact σ.rk_of_above h)
-
 theorem rank_of_below (t : IsTri f g) (h : σ.below a C) (l : a ≤ θ - π / 2 := by angles) : (σ.rankFn θ).r f = (σ.rankFn θ).dim B :=
   RankFn.onto _ t (by rw [dim_rankFn]; exact σ.rk_of_below h)
 

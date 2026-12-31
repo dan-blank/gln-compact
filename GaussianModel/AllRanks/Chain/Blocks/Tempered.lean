@@ -42,11 +42,6 @@ theorem tendsto_integral_green {f : (Fin n → 𝔸) → ℝ} (i : ∀ s, Integr
   dsimp only
   rw [← S.early_add l, integral_add_measure (i a) ((i s).mono_measure (S.green_le_early le_rfl)), add_sub_cancel_left]
 
-theorem map_smul_early (S : Radii n) {k : ℚ} (z : k ≠ 0) (s) : (S.early s).map (k • ·) = S.early (S.scale k s) := Measure.ext_of_lintegral _ fun f m => by
-  refine tendsto_nhds_unique ?_ ((S.tendsto_lintegral_early f _).comp (S.scale k).tendsto_atBot)
-  simp only [Function.comp_def, ← S.map_smul z, lintegral_map m (continuous_const_smul k).measurable]
-  exact S.tendsto_lintegral_early _ s
-
 namespace Begins
 
 theorem exists_majorant (h : S.Begins) {K} (k : IsCompact K) (z : N ≠ 0) (s) : ∃ F, Integrable F (S.early s) ∧ (∀ x, 0 ≤ F x) ∧

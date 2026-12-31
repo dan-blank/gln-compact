@@ -117,18 +117,6 @@ abbrev cover : Inner.Cover X where
 
 include w
 
-theorem kills {z : Deg H} (m : z.1 ∈ 𝒵) (pos : 0 ≤ z.1) (small : In 1 g.p z) (D) : (S.lattice J).row D ≤ (S.kernel J j).row (D + z) := fun v h => by
-  refine ⟨gen_mono (fun x => by have := pos x; simp at this ⊢; linarith) h, (S.mem_vanishingSubmodule J j).2 fun s k => ?_⟩
-  have K0 := c.K0
-  have d0 := d.cast_nonneg (α := ℝ)
-  have x := w.cvx (D := (c.K + 1) • g.p - z) ((g.cp.smul K0).add small.2).congr
-  have y := w.cvx (g.cp.smul (x := c.K + 1) (by positivity))
-  refine (S.side j).shows.kills (ample_of g.ample c.quarter x Y') (ample_of g.ample c.quarter y Y') (S.deep j).plain (by simpa using pos) ?_
-    ((S.lattice_eq J x).le (S.broad_lattice J (k.mono (le_of_eq (by push_cast; module))) x h))
-  rw [sub_add_cancel, sub_add_cancel]
-  exact (S.deep j).kills _ m pos _ _ ((in_range (k := c.K + 2) x small.1.congr (by positivity)).mono g.cp (by nlinarith))
-    ((in_range (k := c.K + 1) y Cvx.zero.congr (by positivity)).mono g.cp (by nlinarith)) (sub_add_cancel ..)
-
 theorem grows {κ} (vol : X.vol g.p ≤ κ * X.vol g.u) (x : Cvx D) (y : Cvx (k • g.p - D)) (k0 : 0 ≤ k) : letI f D := (Rk ((S.lattice J).row D) ⊥).toReal
     f D ≤ c.m * κ * (2 * (k + 1) + 1) ^ d ∧ ∀ θ ∈ Set.Icc 0 k, ∀ ⦃a⦄, Cvx a → Cvx (θ • g.p - a) → f (D + a) ≤ f D + c.m * κ * (2 * (k + 1) + 1) ^ d * θ := by
   have pos := vol_pos g.big g.ample
@@ -206,10 +194,6 @@ variable {ι : Type} {𝒰 : Ultrafilter ι} {Y Y' : ι → X.Over} {H : ι → 
   {R : ∀ i a, Submodule (Y i).Cᵐᵒᵖ ((total (M i)).obj a)} (S : ∀ i, Level (g i) c (δ i) (𝒵 i) (R i) (Y' i) 0 (26 * c.range d) c.ω) (J : Site ↪ Site) (j : Bool)
   (w : ∀ i, Window (g i) c.T) {κ C η : ℝ} {K : ℕ} {E : ∀ i, (X.self.all.axes (H i)).Mod (Y' i).Cᵐᵒᵖ}
 
-theorem deeply (h : ∀ i, (S i).Complex J j C (E i)) : Hodge.HasDeepSizeBound (Y := fun _ => X.self) 𝒰 (g · |>.p) E := fun ε z => by
-  filter_upwards [((tendsto_modulus c.lim d c.s).add ((tendsto_id.mono_left nhdsWithin_le_nhds).mul_const c.s)).eventually_le_const (u := ε) (by simpa), Ioc_mem_nhdsGT one_pos]
-    with θ l m using .of_forall fun i => (add_le_add ((h i).thin θ m) (mul_le_mul_of_nonneg_left (h i).size m.1.le)).trans l
-
 variable (X K) in
 theorem eventually_fits (z : 0 < η) : ∀ᶠ ε in 𝓝[>] 0, ∀ {c : Numbers} {Y Y' H} {g : Degrees X H} {δ 𝒵 n} {M : Bool → Over.Mod Y H} {R : ∀ a, Submodule Y.Cᵐᵒᵖ ((total M).obj a)}
     {S : Level g c δ 𝒵 R Y' n (26 * c.range d) c.ω} {J j C E} (w), S.Complex J j C E → c.η ≤ ε → c.s ≤ 1 → K + d + 4 ≤ c.K → (S.cover J j w).Fits K η :=
@@ -234,21 +218,5 @@ theorem isCover (z : 0 < η) (fits : ∀ᶠ i in 𝒰, ((S i).cover J j (w i)).F
   have sub : ((S i).lattice J).row D ≤ ((S i).lattice J).row (D + θ • (w i).q) := gen_mono fun x => by simpa using mul_nonneg m.1.le ((w i).nonneg x)
   rw [← Rk.add_of_le sub bot_le, ENNReal.toReal_add (fin _ _) (fin _ _)] at le
   exact (ENNReal.le_ofReal_iff_toReal_le (fin _ _) z.le).2 (by linarith)⟩
-
-theorem kernelCover_growth : ∀ k > (0 : ℝ), ∃ m > (0 : ℝ), ∀ᶠ i in 𝒰, ∀ ⦃D⦄, ((S i).cover J j (w i)).InNefDegreeRange 0 k D → letI f D := (Rk (((S i).lattice J).row D) ⊥).toReal
-    f D ≤ m ∧ ∀ θ ∈ Set.Icc 0 k, ∀ ⦃a⦄, ((S i).cover J j (w i)).InNefDegreeRange 0 θ a → f (D + a) ≤ f D + m * θ := fun k z => have := c.m0
-  ⟨c.m * max κ 1 * (2 * (k + 1) + 1) ^ d, by positivity, vol.mono fun i l D m => ((S i).grows J (w i) (l.trans (mul_le_mul_of_nonneg_right (le_max_left ..) (vol_pos (g i).big (g i).ample).le))
-    (Cvx.of (a := D - (0 : ℝ) • (w i).q) m.low).congr m.high z.le).imp_right fun h θ k a n => h θ k (Cvx.of (a := a - (0 : ℝ) • (w i).q) n.low).congr n.high⟩
-
-omit vol in
-include w in
-theorem row_le_comap_kernel_row (small : ∀ᶠ i in 𝒰, Transport.AreSmall X.self (𝒵 i) ((K : ℝ)⁻¹ • (g i).p)) : ∀ᶠ i in 𝒰, ∀ y ∈ ExactTestTheory.forms X.self (H i) (𝒵 i),
-    Dom (X.self.all.rich (H i)) ((K : ℝ)⁻¹ • (g i).p) y.g ∧ ∀ D, ((S i).lattice J).row D ≤ (((S i).kernel J j).row (D + y.g)).comap ((S i).act J y.x) := small.mono fun i h => by
-  rintro _ ⟨z, m, rfl⟩
-  obtain ⟨pos, _, e, k⟩ := h _ m
-  obtain rfl := Subtype.ext e
-  refine ⟨k, fun D => ((S i).kills J j (w i) m pos (In.mono k (g i).cp K.cast_inv_le_one) D).trans fun v h => ?_⟩
-  rwa [Submodule.mem_comap, RingHom.comp_apply, show X.self.all.value ((X.self.all.cox (H i)).form _).x = 1 from
-    (congrArg _ (ite_eq_left pos)).trans (value_of (X.self.all.one pos)), map_one]
 
 end FormsAsCovers.Summit.Robustness.Covers

@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.TameSystems.Perturbation.TameSubsheaves
+import GaussianModel.RankTwo.TameSystems.Perturbation.ClassSemicontinuity
+import GaussianModel.RankTwo.TameSystems.Sheaf.HeightConvergence
 import GaussianModel.MaassForms.Variety.Roof.Taylor
 
 noncomputable section

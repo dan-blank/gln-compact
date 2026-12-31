@@ -42,38 +42,6 @@ theorem integrates_Ioc {a b : ℝ} (l : a ≤ b) (c : ℝ) : Integrates ((Ioc a 
 theorem integrates_rk_shift (y : GaussianFoundations.Flag α) (c : ℝ) : Integrates (fun t => rk (y t) - rk (y (t + c))) (rk (⊤ : α) * c) :=
   (integrates_rk_sub y (y.shift (-c))).congr (by simp) (by simp)
 
-theorem dist_const (y : GaussianFoundations.Flag α) (c : ℝ) : dist y (const c) = (y.comp _ (.max c)).mean - (y.comp _ (.min c)).mean := by
-  rw [Flag.dist_def, integral_joint_const y c fun p => |p.1 - p.2|, mean_comp, mean_comp,
-    ← integral_sub (((Score.max c).memLp y).integrable one_le_two) (((Score.min c).memLp y).integrable one_le_two)]
-  congr 1 with x; grind
-
-theorem dist_induce_const {A B : α} (l : A ≤ B) (y : GaussianFoundations.Flag α) (c : ℝ) : dist (y.map (induce A B)) (const c) =
-    (y.comp _ (.max c)).meanOn B - (y.comp _ (.max c)).meanOn A - ((y.comp _ (.min c)).meanOn B - (y.comp _ (.min c)).meanOn A) := by
-  rw [dist_const, ← Flag.map_comp, ← Flag.map_comp, mean_induce l, mean_induce l]
-
-theorem pair_le_graded (m : Monotone W) (a : W 0 = ⊥) (b : W n = ⊤) {V : GaussianFoundations.Flag α} {c : ℝ} (s : V.LawSupportedIn (Icc (-c) c)) (y : GaussianFoundations.Flag α) (x : ℕ → ℝ) :
-    pair V y ≤ ∑ i ∈ .range n, x i * (V.meanOn (W (i + 1)) - V.meanOn (W i)) + c * ∑ i ∈ .range n, dist (y.map (induce (W i) (W (i + 1)))) (const (x i)) := by
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine ((grades_chain m a b).pair_le V y).trans (Finset.sum_le_sum fun i _ => ?_)
-  have := le_of_abs_le (abs_pair_sub (s.map (induce (W i) (W (i + 1)))) (y.map (induce _ _)) (const (x i)))
-  rw [pair_const_right, mean_induce (m i.le_succ)] at this; linarith
-
 variable {K : (Z → ℝ) → α} {ψ : Z → ℝ} {w : ℝ} {P : α → Prop} {τ : Z → GaussianFoundations.Flag α}
-
-theorem sum_dist_induce (h : Fibred K ψ w P) (c : CellIn P τ) (m : Monotone W) (p : ∀ i, P (W i)) (x : ℕ → ℝ) (n) :
-    ∑ i ∈ .range n, dist ((cellFlag K ψ τ).map (induce (jet _ (W i)) (jet _ (W (i + 1))))) (const (x i)) =
-      meanOver ψ fun z => ∑ i ∈ .range n, dist ((τ z).map (induce (W i) (W (i + 1)))) (const (x i)) := by
-  have e {φ} (s : Score φ) (i) : ((cellFlag K ψ τ).comp φ s).meanOn (jet _ (W i)) = meanOver ψ fun z => ((τ z).comp φ s).meanOn (W i) := by
-    rw [← h.cellFlag_comp c, ← h.meanOn_cellFlag ⟨c.stepwise.comp (·.comp φ s), fun z => (c.isIn z).comp h.lat s⟩ (.const (W i)) fun _ => p i, h.cellwise_const]
-    congr 1; ext; simp
-  have sub (F G : GaussianFoundations.Flag α → ℝ) := meanOver_sub h.profile (c.stepwise.comp F) (c.stepwise.comp G)
-  rw [meanOver]; simp only [Finset.mul_sum]
-  rw [integral_finsetSum _ fun i _ => (c.stepwise.comp fun y => dist (y.map (induce (W i) (W (i + 1)))) (const (x i))).integrable h.profile.profile.integrable,
-    Finset.sum_div]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have d {φ} (s : Score φ) := sub (fun y => (y.comp φ s).meanOn (W (i + 1))) fun y => (y.comp φ s).meanOn (W i)
-  rw [← meanOver, dist_induce_const ((jet _).mono (m i.le_succ))]; simp only [dist_induce_const (m i.le_succ), e, ← d]
-  exact (sub (fun y => (y.comp _ (.max (x i))).meanOn (W (i + 1)) - (y.comp _ (.max (x i))).meanOn (W i))
-    fun y => (y.comp _ (.min (x i))).meanOn (W (i + 1)) - (y.comp _ (.min (x i))).meanOn (W i)).symm
 
 end FiniteCoverTheory.Probes

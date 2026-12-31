@@ -45,11 +45,6 @@ theorem fam_sup : fam (fun q => X q ⊔ Y q) = fam X ⊔ fam Y := by ext; simp [
 theorem fam_span (x : ∀ q, V q) : fam (fun q => S q ∙ x q) = (∀ q, S q) ∙ x := by ext; simp [mem_span_singleton, funext_iff, Classical.skolem]
 theorem fam_map (u : ∀ q, V q →ₗ[S q] V' q) : fam (fun q => (X q).map (u q)) = (fam X).map (famMap u) := by ext; simp [funext_iff, Classical.skolem, forall_and]
 
-theorem fam_span_finite {s : Set (∀ q, V q)} (h : s.Finite) : fam (fun q => span (S q) ((· q) '' s)) = span _ s := by
-  induction s, h using Set.Finite.induction_on with
-  | empty => simp
-  | insert _ _ h => simp only [Set.image_insert_eq, span_insert, fam_sup, fam_span, h]
-
 theorem exists_spanning {C M : Type} [OpField C] [AddCommGroup M] [Module Cᵐᵒᵖ M] {X : Submodule Cᵐᵒᵖ M} (h : X.FG) (n : ℕ) (Y : Submodule Cᵐᵒᵖ M) :
     ∃ x : Fin n → M, (∀ i, x i ∈ X) ∧ min (n * 2⁻¹ : ℝ≥0∞) (Rk X Y) ≤ Rk (span Cᵐᵒᵖ (.range x)) Y := by
   have one {M : Type} [AddCommGroup M] [Module Cᵐᵒᵖ M] (s : Saturated (⊥ : Submodule Cᵐᵒᵖ M)) (X : Submodule Cᵐᵒᵖ M) (h : X.FG) :
@@ -160,8 +155,6 @@ theorem lim_sup : T.lim (fun q => X q ⊔ Y q) = T.lim X ⊔ T.lim Y := by simp 
 @[simp] theorem lim_bot : T.lim (fun q => (⊥ : Submodule (S q) (V q))) = ⊥ := by simp [lim]
 @[gcongr] theorem lim_mono (h : ∀ q, X q ≤ Y q) : T.lim X ≤ T.lim Y := map_mono (fam_mono h)
 theorem lim_map (u : ∀ q, V q →ₗ[S q] V' q) : T.lim (fun q => (X q).map (u q)) = (T.lim X).map (T.map u) := by simp only [lim, fam_map, ← map_comp]; rfl
-theorem lim_span (x : ∀ q, V q) : T.lim (fun q => S q ∙ x q) = (∀ q, S q) ∙ T.cls x := by rw [lim, fam_span, map_span, Set.image_singleton]
-
 theorem lim_biSup {ι : Type*} {s : Set ι} (h : s.Finite) (X : ι → ∀ q, Submodule (S q) (V q)) : T.lim (fun q => ⨆ i ∈ s, X i q) = ⨆ i ∈ s, T.lim (X i) := by
   induction s, h using Set.Finite.induction_on with
   | empty => simp
@@ -175,9 +168,5 @@ theorem closed_bot : T.G.Closed (⊥ : Submodule _ (T.Space V)) := fun Z z => by
   obtain ⟨Z, rfl⟩ := map_surjective_of_surjective T.cls_surjective Z
   exact Submodule.map_le_iff_le_comap.2 (by simpa [T.G.map_left, T.G.le_closure_iff] using z)
 
-theorem exists_lim {Z : Submodule _ (T.Space V)} (h : Z.FG) : ∃ X, T.lim X = Z := by
-  induction Z, h using fg_induction with
-  | singleton x => obtain ⟨x, rfl⟩ := T.cls_surjective x; exact ⟨_, T.lim_span x⟩
-  | sup _ _ _ _ a b => obtain ⟨⟨X, rfl⟩, Y, rfl⟩ := And.intro a b; exact ⟨_, T.lim_sup⟩
 end Limit
 end FormsAsCovers.Summit.Robustness.Bridge

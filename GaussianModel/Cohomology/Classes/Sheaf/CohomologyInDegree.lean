@@ -79,9 +79,6 @@ theorem long (g : X.G) : Nonempty (Long E F G g) := by
   exact ⟨_, _, _, (y 0).injective.comp (l.inj.comp (x 0).symm.injective), fun i => key (l.ab i) (x i) (y i) (z i),
     fun i => key (l.bδ i) (y i) (z i) (x (i + 1)), fun i => key (l.δa i) (z i) (x (i + 1)) (y (i + 1))⟩
 
-theorem bot₁ (a : G.cohomologyDegreePart i g = ⊥) (b : F.cohomologyDegreePart (i + 1) g = ⊥) : E.cohomologyDegreePart (i + 1) g = ⊥ :=
-  degreeCohomology_eq_bot_iff.2 (Space.subsingleton ((s.long g).some.δa i) (degreeCohomology_eq_bot_iff.1 a) (degreeCohomology_eq_bot_iff.1 b))
-
 theorem bot₂ (a : E.cohomologyDegreePart i g = ⊥) (b : G.cohomologyDegreePart i g = ⊥) : F.cohomologyDegreePart i g = ⊥ :=
   degreeCohomology_eq_bot_iff.2 (Space.subsingleton ((s.long g).some.ab i) (degreeCohomology_eq_bot_iff.1 a) (degreeCohomology_eq_bot_iff.1 b))
 
@@ -206,12 +203,6 @@ theorem fine_ker (s : X.ShortExact u.mod.hom v.mod.hom) (a : F.Fine g) (b : G.Fi
     refine degreeCohomology_eq_bot_iff.2 (subsingleton_of_forall_eq 0 fun x => ?_)
     obtain ⟨y, rfl⟩ := (l.δa 0 x).1 ((degreeCohomology_eq_bot_iff.1 (a.higher 0)).elim ..)
     exact (l.bδ 0 y).2 (onto y)
-
-theorem Short.space₁ (s : E.Short F G) (a : ∀ i, Space Λ ((F.H i).Part g)) (b : ∀ i, Space Λ ((G.H i).Part g)) (i : ℕ) : Space Λ ((E.H i).Part g) :=
-  let ⟨l⟩ := s.long g
-  match i with
-  | 0 => .left l.inj (l.ab 0) (a 0) (b 0)
-  | i + 1 => .five (l.bδ i) (l.δa i) (l.ab _) (a i).1 (b i) (a _) (b _)
 
 theorem Short.fine₂ (s : E.Short F G) (a : E.Fine g) (b : G.Fine g) : F.Fine g :=
   let ⟨l⟩ := s.long g

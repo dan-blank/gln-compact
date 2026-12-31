@@ -81,9 +81,6 @@ theorem freeRk_eq (M : K.Mod ι) (w : M ≲ ball 0 := by within) : freeRk M = rk
 theorem freeRk_sup_sub (M : K.Mod ι) (A : K.Sub ι) (w : M ≲ ball 0 := by within) : freeRk (M ⊔ sub A) = exc (span M) A := by
   simp [freeRk, core_eq_bot w, exc]
 
-theorem freeRk_sup_add_inf (M N : K.Mod ι) : freeRk (M ⊔ N) + freeRk (M ⊓ N) = freeRk M + freeRk N := by
-  simp only [freeRk, Hom.map_sup, Hom.map_inf]; linarith [rk_sup_add_inf (span M) (span N), rk_sup_add_inf (core M) (core N)]
-
 theorem freeRk_exact (f : Mat ι κ) (M : K.Mod ι) : freeRk (M ⊓ Lin.Sub.ker f) + freeRk (M.map f) = freeRk M := by
   simp only [freeRk, Hom.map_map, Hom.map_inf, Hom.map_comap, Lax.map_bot]; linarith [rk_exact f (span M), rk_exact f (core M)]
 

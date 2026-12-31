@@ -90,10 +90,5 @@ theorem Rational.cls_sup_le (k : 𝓕.IsSubsystem N A K 1) (r : 𝓕.IsSubsystem
       𝓕.cls (fun n => sys (K n) (A n)) + σ • 𝓕.cls fun n => sys (R n) (A n) := by
   simpa using x.cls_submodular k r r' (by simpa using k.sup r) l
 
-theorem Rational.cls_sup_add_inf (k : 𝓕.IsSubsystem N A K 1) (r : 𝓕.IsSubsystem N A R 1) (i : 𝓕.IsSubsystem N A (K ⊓ R) 1) :
-    𝓕.cls (fun n => sys (K n ⊔ R n) (A n)) + 𝓕.cls (fun n => sys (K n ⊓ R n) (A n)) ≤
-      𝓕.cls (fun n => sys (K n) (A n)) + 𝓕.cls fun n => sys (R n) (A n) := by
-  simpa using x.cls_sup_le k r i (.of_forall fun _ => le_rfl)
-
 end Varieties
 end Maass

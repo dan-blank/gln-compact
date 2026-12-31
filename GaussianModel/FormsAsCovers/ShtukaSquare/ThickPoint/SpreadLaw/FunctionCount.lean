@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Pencils
+import GaussianModel.AllRanks.Heights.Size
 import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Schwarz
 
 noncomputable section
@@ -140,15 +140,5 @@ theorem Thin.exists_grid [Fintype σ] (a : Thin W T 𝒢 q D h ε Z) (ample : Is
   refine ⟨U.inf Z, inf_induction (Class.top _) (fun _ x _ => Class.inf _ x) fun t _ => a.on t, ?_, fun i => (k i).2 _ fun _ => inf_le⟩
   have := a.nonneg.1
   grw [excess_finsetInf_le₃, sum_le_card_nsmul _ _ q fun t u => by simpa [exc] using (a.rank ((k (Classical.arbitrary α)).1 t u)).2, nsmul_eq_mul, few, Nat.cast_pow]
-
-theorem Thin.isPencil (a : Thin W T .univ q D h 0 Z) (c : T.Countable) (D0 : 0 < D) {N δ : ℝ} (N0 : 0 < N) (l : D * h ≤ δ ^ 2 * N) (x d) : IsPencil W q D N δ fun c => Z (x + c • d) := by
-  obtain ⟨Y, -, bd, size, r, near⟩ := a.out (x := x) trivial d
-  have q0 := a.nonneg.1
-  have : q ≤ 1 - rk Y := Pencil.Line.le_of_forall_mul (h := q * h) fun θ p => by
-    have := le_of_abs_le ((abs_rk_sub_le ..).trans (near 0 trivial θ p))
-    simp only [Spec.rk_eq, Emb.rk_eq, zero_smul, add_zero] at this
-    linarith [(a.rank (x := x) trivial).1]
-  refine ⟨T, Y, ∅, c, fun _ => a.on _, bd, size, by simp [Gauss.corank₃, r.antisymm this]; positivity, by simp [N0.le], fun c _ => ?_⟩
-  grw [distAt_eq ((line W).posDiv c (by positivity)), near c trivial _ (by positivity), add_zero, ← mul_div_assoc, mul_comm h, l, mul_div_cancel_right₀ _ N0.ne']
 
 end FormsAsCovers.Blur.Thick.Slides

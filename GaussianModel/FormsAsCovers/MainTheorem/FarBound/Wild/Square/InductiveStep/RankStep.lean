@@ -57,7 +57,4 @@ theorem Data.HasReads.hasRanks (reads : D.HasReads slack) : D.HasRanks slack := 
   exact ⟨near.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by simp) e0) r0.le), fun j i =>
     (irr_congr (𝕋 := W.values) (funext eq) (Γ.level · |>.ample) (p.plain_ample scales) j _).trans_le ((reg j i).trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left e0 (by simp)) r0.le))⟩
 
-theorem Data.HasReads.step (reads : D.HasReads slack) (alone : D.other ≠ 0 ∨ D.rest = 0) :
-    Far.WingBlurStep.Step X (D.slowFactor slack) ((𝓝 1 ⊓ 𝓟 (D.footed.labels univ)).map D.turns) (D.π majorant) D.rest D.footed.size := reads.hasRanks.step alone
-
 end FormsAsCovers.Summit.Robustness.Whole.SquareSetting

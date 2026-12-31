@@ -147,10 +147,6 @@ theorem comb_unit (P : Point k L) (a) : comb (fun _ : Unit => a) (fun _ => P) = 
 theorem canonical_smul (p : Bdl (P line)) (a : GaussianInt) : (a • P).canonical = ‖(a : ℂ)‖ ^ 2 * P.canonical := by
   rw [← comb_unit, canonical_comb (fun _ => p) Subsingleton.pairwise]; simp [degree_apply, Complex.sq_norm, Complex.normSq_apply]
 
-theorem canonical_nsmul (p : Bdl (P line)) (n : ℕ) : (n • P).canonical = n ^ 2 * P.canonical := by simp [← natCast_smul, canonical_smul p]
-
-theorem canonical_neg (p : Bdl (P line)) : (-P).canonical = P.canonical := by simp [← Point.neg_one_smul, canonical_smul p]
-
 theorem degree_eq (P : σ → Point k L) (N) : degree P N = (∑ j, ∑ l, N j l * (P j).pairing (P l)).re + ∑ j, (N j j).re * (P j).variance := by
   classical
   simp only [degree_apply, Complex.re_sum, ← Finset.sum_add_distrib]
@@ -166,10 +162,6 @@ theorem variance_nonneg (p : Bdl (P line)) : 0 ≤ P.variance := by
   rw [canonical_sub p (bundle_copy_line p g) i, canonical_copy p, pairing_copy_right p p] at this; rw [variance]; linarith
 
 theorem variance_copy (p : Bdl (P line)) (g) : (P.copy g).variance = P.variance := by rw [variance, variance, canonical_copy p, pairing_copy p p]
-
-theorem canonical_copies (p : Bdl (P line)) {g : σ → Equiv.Perm Site} (d : OnDistinctSites fun j => P.copy (g j)) :
-    (comb 1 fun j => P.copy (g j)).canonical = Fintype.card σ ^ 2 * (P.pairing P).re + Fintype.card σ * P.variance := by
-  simp [canonical_comb (fun _ => bundle_copy_line p _) d, degree_eq, pairing_copy p p, variance_copy p, sq, mul_assoc]
 
 theorem pairing_nonneg {P : σ → Point k L} (h : ∀ j, Bdl (P j line)) (a : σ → GaussianInt) : 0 ≤ (∑ j, ∑ l, conj (a j : ℂ) * a l * (P j).pairing (P l)).re := by
   refine ge_of_tendsto (add_zero (Complex.re _) ▸ (tendsto_const_div_atTop_nhds_zero_nat (∑ j, (star (a j) * a j).re * (P j).variance)).const_add _) ?_

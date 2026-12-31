@@ -115,11 +115,6 @@ theorem gens (pos : 0 < ε) : Gens (fun f => liftNat (B.ratio f)) L.y (fun A a =
     dsimp only [Gen.size]
     linarith [rank_le_src F.u]
 
-theorem hasGens {I : Type*} (𝒰 : Ultrafilter I) [Errors 𝒰] : HasGens (eval 𝒰 O.O O.O) (B.act 𝒰) fun _ => L.y := by
-  obtain ⟨ε, pos, small⟩ := Errors.out (𝒰 := 𝒰)
-  exact hasGens_ultra (J := fun _ => Formulas.eval O.O O.O) (E := fun _ => Formulas.eval B.T B.T) (act := fun _ f => liftNat (B.ratio f))
-    (fun i => gens B O thick (pos i)) small pos small fun f X => evalNat_app ..
-
 omit thick in
 open GenericFibreTheory.Rational in
 theorem HasGens.limit {K K' S I : Type*} [Category K] [Abelian K] [SemiLength K] [Category K'] [Abelian K'] [SemiLength K'] {J : K ⥤ C} {E : K' ⥤ C} [J.Additive]

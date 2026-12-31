@@ -27,9 +27,6 @@ def all (S : β → Sizes M) : Sizes M where
   one := ⟨le_rfl, le_rfl, fun b => (S b).one⟩
   mul := fun ⟨_, _, h⟩ ⟨_, _, k⟩ => ⟨by positivity, by positivity, fun b => (S b).mul (h b) (k b)⟩
 
-theorem all_iff [Nonempty β] {S : β → Sizes M} {X} : all S X s δ ↔ ∀ b, S b X s δ :=
-  ⟨fun h => h.2.2, fun h => ⟨(S _).size_nonneg (h (Classical.arbitrary _)), (S _).error_nonneg (h (Classical.arbitrary _)), h⟩⟩
-
 def comap (S : Sizes M') (f : M →* M') : Sizes M where
   Has X := S (f X)
   size_nonneg := S.size_nonneg
@@ -52,12 +49,6 @@ variable {S l X} {Y : I → M}
 
 theorem within_zero : S.Within l X 0 ↔ S.Negligible l X := by simp [Within, Negligible]
 
-theorem within_all [Finite β] [Nonempty β] {S : β → Sizes M} : (all S).Within l X s ↔ ∀ b, (S b).Within l X s := by
-  simp only [Within, all_iff, eventually_all]; tauto
-
-theorem negligible_all [Finite β] [Nonempty β] {S : β → Sizes M} : (all S).Negligible l X ↔ ∀ b, (S b).Negligible l X := by
-  simp only [← within_zero, within_all]
-
 namespace Within
 
 theorem eventually (h : S.Within l X s) (lt : s < t) (p : 0 < δ) : ∀ᶠ i in l, S (X i) t δ :=
@@ -79,8 +70,6 @@ theorem of_tendsto {u v : I → ℝ} (h : ∀ᶠ i in l, S (X i) (u i) (v i)) (a
 
 theorem const {X : M} (h : S X s 0) : S.Within l (fun _ => X) s := of_tendsto (.of_forall fun _ => h) tendsto_const_nhds tendsto_const_nhds
 
-theorem of_forall_lt (h : ∀ t > s, S.Within l X t) : S.Within l X s := fun ε p => (h (s + ε / 2) (by linarith)).eventually (by linarith) p
-
 protected theorem mul (h : S.Within l X s) (k : S.Within l Y t) : S.Within l (fun i => X i * Y i) (s + t) := fun ε p => by
   have a : ∀ᶠ η in 𝓝 0, (s + η) * (1 + η) + (t + η) * (1 + η) < s + t + ε := ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simpa)
   have b : ∀ᶠ η in 𝓝 0, η + η + η * η < ε := ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simpa)
@@ -99,10 +88,6 @@ end Within
 
 namespace Bounded
 
-theorem exists_ge (h : S.Bounded l X) (t : ℝ) : ∃ s ≥ t, ∀ δ > 0, ∀ᶠ i in l, S (X i) s δ :=
-  have ⟨s, h⟩ := h
-  ⟨max t (s + 1), by simp, fun _ => h.eventually (by simp)⟩
-
 theorem comp {l' : Filter J} {f : J → I} (h : S.Bounded l X) (t : Tendsto f l' l) : S.Bounded l' fun j => X (f j) := h.imp fun _ h => h.comp t
 
 protected theorem one : S.Bounded l fun _ => 1 := ⟨0, .const S.one⟩
@@ -115,12 +100,6 @@ protected theorem prod {A : Finset β} {X : β → I → M} (h : ∀ a ∈ A, S.
   choose! s h using h; exact ⟨_, .prod h⟩
 
 end Bounded
-
-theorem bounded_all [Finite β] [Nonempty β] {S : β → Sizes M} : (all S).Bounded l X ↔ ∀ b, (S b).Bounded l X := by
-  refine ⟨fun ⟨s, h⟩ b => ⟨s, within_all.1 h b⟩, fun h => ?_⟩
-  choose s h using h
-  obtain ⟨t, le⟩ := Finite.exists_le s
-  exact ⟨t, within_all.2 fun b => (h b).mono (le b)⟩
 
 namespace Negligible
 

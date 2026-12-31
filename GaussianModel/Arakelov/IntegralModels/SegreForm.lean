@@ -11,9 +11,6 @@ abbrev comap (g : Morphism Y X) (h : ∃ f : Morphism X Y, LeftInverse f g) : Mo
     map i := Weil.comp (𝒳.map i) g
     embeds := have ⟨i, e, k⟩ := 𝒳.embeds; have ⟨f, h⟩ := h; ⟨i, Weil.comp f e, fun y => (congrArg f (k _)).trans (h y)⟩ }
 
-theorem ideal_comap {g : Morphism Y X} (h) (s : Surjective g) : (𝒳.comap g h).ideal = 𝒳.ideal :=
-  Ideal.ext fun _ => mem_ideal.trans (.trans (s.forall (p := fun x => ∀ t : 𝒳.ι → Qbar, aeval (fun s : 𝒳.Var => t s.1 * (𝒳.map s.1 x).1.rep s.2) _ = 0)).symm mem_ideal.symm)
-
 structure Segre where
   Z : Factor
   dim : Z.d = X.d
@@ -37,8 +34,5 @@ attribute [instance] Segre.linear
 
 variable {𝒳} in
 abbrev Segre.model (S : 𝒳.Segre) : Model S.Z := 𝒳.comap S.inv ⟨_, S.right⟩
-
-variable {𝒳} in
-theorem Segre.ideal (S : 𝒳.Segre) : S.model.ideal = 𝒳.ideal := 𝒳.ideal_comap _ S.left.surjective
 
 end Arakelov.Statement.Model

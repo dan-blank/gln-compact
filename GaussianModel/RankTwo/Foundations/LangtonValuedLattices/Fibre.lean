@@ -62,11 +62,6 @@ theorem tendsto_limShare (A : P → K.Sub ι) (X) : Tendsto (fun θ => w fun z =
   MonotoneOn.tendsto_nhdsGT (fun s p t q h => w.mono (fun _ => excMod_mono _ _ h p) (bdd_excMod s _ _ p) (bdd_excMod t _ _ q))
     ⟨_, Set.forall_mem_image.2 fun θ p => w.share_red_le_excMod θ A X p⟩
 
-theorem limShare_le_add (A : P → K.Sub ι) (X X') : w.limShare A X ≤ w.limShare A X' + w.mass * exc (red X) (red X') :=
-  le_of_tendsto_of_tendsto (w.tendsto_limShare A X) ((w.tendsto_limShare A X').add ((tendsto_excMod_zero X X').const_mul _)) <|
-    eventually_nhdsWithin_of_forall fun θ (p : 0 < θ) => by
-      dsimp only; rw [w.mean_excMod θ A X, w.mean_excMod θ A X', excMod_eq_excess X X']; exact w.share_le_add_mass_mul_excess ..
-
 theorem steady_iff : w.Steady A ↔ ∀ X, Tendsto (fun θ => w fun z => excMod θ X (A z)) (𝓝[>] 0) (𝓝 (w.share (fun z => red (A z)) (red X))) :=
   forall_congr' fun X => ⟨fun h => h.antisymm (w.share_red_le_limShare A X) ▸ w.tendsto_limShare A X,
     fun h => (tendsto_nhds_unique (w.tendsto_limShare A X) h).le⟩
@@ -128,9 +123,6 @@ theorem Steady.tendsto_hullAt (h : w.Steady A) (a : ∀ z, A z ≤ N) (l : 0 ≤
   have m := w.isMinimiser Λ (red N) fun z => red (A z)
   obtain ⟨X, i, e⟩ := exists_red_le m.le
   exact w.tendsto_hullAt_of_minimiser a i (e ▸ m) (h X)
-
-theorem Steady.le_hull_red (h : w.Steady A) (a : ∀ z, A z ≤ N) (k : ∀ θ > 0, c ≤ w.hullAt θ Λ (lat N) A) (l : 0 ≤ Λ := by positivity) :
-    c ≤ w.hull Λ (red N) fun z => red (A z) := ge_of_tendsto (h.tendsto_hullAt a l) (eventually_nhdsWithin_of_forall k)
 
 end Weight
 end RankTwoForms

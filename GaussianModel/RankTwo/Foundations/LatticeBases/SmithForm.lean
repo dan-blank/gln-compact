@@ -63,11 +63,6 @@ theorem lead_inf (l : s ≤ t) : lead s (Y ⊓ sub X) = lead s Y := by
   · exact h.red_eq ▸ red_le_fib (twist_le_iff.1 (le_inf h.low (by simp)))
   · exact lead_le_of_le_sup_ball h.high l
 
-theorem inf_ball (l : s ≤ t) : Y ⊓ ball s ≤ twist s (lat X) ⊔ Y ⊓ ball t := fun x m => by
-  obtain ⟨a, p, b, q, rfl⟩ := Lin.Sub.mem_sup.1 (h.high m.1)
-  rw [twist_lat]
-  exact Lin.Sub.mem_sup.2 ⟨a, ⟨p.2, (add_mem_cancel_right (ball_le_ball l q)).1 m.2⟩, b, ⟨(add_mem_cancel_left (H := Y) p.1).1 m.1, q⟩, rfl⟩
-
 protected theorem trans (k : IsStage s (Y ⊓ sub X) C) (l : s ≤ t) : IsStage s Y C :=
   ⟨k.red_eq.trans (h.lead_inf l), k.low.trans inf_le_left,
     h.high.trans (sup_le (k.high.trans (by gcongr; exact inf_le_left)) (le_sup_of_le_right (ball_le_ball l)))⟩
@@ -102,16 +97,6 @@ theorem exists_stages {e : ℕ → ℝ} (m : Monotone e) (n : ℕ) (Y : K.Mod ι
     obtain o | rfl := Nat.lt_succ_iff_lt_or_eq.1 o
     · simpa [o] using h.trans (k i o) (m o.le)
     · simpa
-
-theorem exists_smith_form {e : ℕ → ℝ} (m : Monotone e) (l : Y ≤ ball (e 0)) (n : ℕ) : ∃ X : ℕ → K.Sub ι, Monotone X ∧ (∀ i ≤ n, IsStage (e i) Y (X i)) ∧
-    Y ≤ ((Finset.range n).sup fun i => twist (e i) (lat (X (i + 1)))) ⊔ Y ⊓ ball (e n) := by
-  obtain ⟨X, x, -, h⟩ := exists_stages m (n + 1) Y
-  refine ⟨X, x, by grind, ?_⟩
-  induction n with
-  | zero => simpa
-  | succ n ih =>
-    refine (ih (by grind)).trans ?_
-    grw [(h (n + 1) (by simp)).inf_ball (m n.le_succ), Finset.range_add_one, Finset.sup_insert, ← sup_assoc, sup_comm (Finset.sup ..)]
 
 theorem exists_within_near (l : span Y ≤ span M) (c : core Y ≤ core M) (p : 0 < ε) : ∃ A ≤ span Y, exc (span Y) A < ε ∧ Y ⊓ sub A ≲ M := by
   obtain ⟨E, -, ⟨b⟩⟩ := exists_basis Y

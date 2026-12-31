@@ -32,9 +32,6 @@ abbrev sum (U V : Coloured 𝒞 C) : Coloured 𝒞 C :=
   ⟨U.obj ⊞ V.obj, fun B => biprod.map (U.e B) (V.e B), U.rules.biprod V.rules, U.density + V.density,
     fun B => by simpa [add_mul] using add_le_add (U.rank_le B) (V.rank_le B)⟩
 
-theorem density_sum_le (U V : Coloured 𝒞 C) : (sum U V).density ≤ U.density + V.density :=
-  density_le fun B => by simpa [add_mul] using add_le_add (U.rank_le B) (V.rank_le B)
-
 section
 variable {ι : Type*} [Fintype ι] (U : ι → Coloured 𝒞 C) [HasBiproduct fun i => (U i).obj]
 
@@ -133,16 +130,6 @@ instance : Scales (forget 𝒞 C) 1 := ⟨fun _ => (one_mul _).symm⟩
 instance {C : Type*} [Category C] [Abelian C] [Length C] : Length (Coloured 𝒞 C) :=
   ⟨fun {U} h => (IsZero.iff_id_eq_zero _).2 (hom_ext ((isZero_of_len (X := U.obj) h).eq_of_src ..))⟩
 
-theorem len_eq (U : Coloured 𝒞 C) : len U = len U.obj := rfl
-theorem rank_eq (f : U ⟶ V) : rank f = rank f.f := (rank_map_eq_len (forget 𝒞 C) f).symm
-theorem exact_iff (S : ShortComplex (Coloured 𝒞 C)) : S.Exact ↔ (S.map (forget 𝒞 C)).Exact := (S.exact_map_iff_of_faithful _).symm
-
-theorem density_le_of_mono (f : U ⟶ V) [Mono f.f] : U.density ≤ V.density :=
-  density_le fun B => le_trans (by rw [← rank_comp_mono _ f.f, f.comm]; exact rank_comp_le_right ..) (V.rank_le B)
-
-theorem density_le_of_epi (f : U ⟶ V) [Epi f.f] : V.density ≤ U.density :=
-  density_le fun B => le_trans (by rw [← rank_epi_comp f.f, ← f.comm]; exact rank_comp_le_left ..) (U.rank_le B)
-
 theorem isAdditive_rank (B : 𝒞) : IsAdditive fun U : Coloured 𝒞 C => rank (U.e B) := fun S s => by
   have := s.mono_f; have := s.epi_g
   have l (B) : rank (S.X₁.e B) + rank (S.X₃.e B) ≤ rank (S.X₂.e B) := by
@@ -152,11 +139,6 @@ theorem isAdditive_rank (B : 𝒞) : IsAdditive fun U : Coloured 𝒞 C => rank 
     simpa using h
   have c (U : Coloured 𝒞 C) : rank (U.e Bᶜ) = len U - rank (U.e B) := U.rules.rank_compl B
   linarith [l B, l Bᶜ, c S.X₁, c S.X₂, c S.X₃, len_add S s]
-
-theorem density_le_add {S : ShortComplex (Coloured 𝒞 C)} (s : S.Exact) : S.X₂.density ≤ S.X₁.density + S.X₃.density :=
-  density_le fun B => by
-    linarith [(isAdditive_rank B).homology S, (isAdditive_rank B).of_isZero (S.exact_iff_isZero_homology.1 s),
-      density_le_iff.1 (density_le_of_epi (factorThruImage S.f)) B, density_le_iff.1 (density_le_of_mono (image.ι S.g)) B]
 
 section
 variable (𝒞) (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] [Scales F c]
@@ -178,15 +160,6 @@ instance : PreservesFiniteColimits (map 𝒞 F) :=
   have : PreservesFiniteColimits (map 𝒞 F ⋙ forget 𝒞 D) := comp_preservesFiniteColimits (forget 𝒞 C) F
   preservesFiniteColimits_of_reflects_of_preserves _ (forget 𝒞 D)
 
-variable {𝒞} in
-theorem density_map_le (hc : 0 ≤ c) (U : Coloured 𝒞 C) : ((map 𝒞 F).obj U).density ≤ c * U.density :=
-  density_le fun B => (rank_map F _).trans_le (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (U.rank_le B) hc)
-
-abbrev _root_.RamanujanBound.LenFunctor.coloured (F : LenFunctor R C D c) : LenFunctor R (Coloured 𝒞 C) (Coloured 𝒞 D) c where
-  toFunctor := map 𝒞 F.toFunctor
-
-variable {𝒞} in
-abbrev forgetful : LenFunctor R (Coloured 𝒞 C) C 1 where toFunctor := forget 𝒞 C
 end
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ Ω] [𝒞.Invariant Γ] {γ δ : Γ} {f f' : U.obj ⟶ V.obj} {g : V.obj ⟶ W.obj}
@@ -221,8 +194,6 @@ protected theorem inv [IsIso f] (h : IsMap γ U V f) : IsMap γ⁻¹ V U (inv f)
 protected theorem map (h : IsMap γ U V f) (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] [Scales F c] :
     IsMap γ ((map 𝒞 F).obj U) ((map 𝒞 F).obj V) (F.map f) := fun B => by simp only [← F.map_comp, h B]
 
-theorem block (h : IsMap γ U V f) {A B : 𝒞} (d : Disjoint (γ • A) B) : U.e A ≫ f ≫ V.e B = 0 := by
-  rw [reassoc_of% h A, V.rules.disjoint d, comp_zero]
 end IsMap
 
 end RamanujanBound.Coloured

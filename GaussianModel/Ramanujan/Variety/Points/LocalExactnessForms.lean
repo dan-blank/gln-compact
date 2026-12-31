@@ -32,12 +32,6 @@ theorem injOn_univ : X.InjOn .univ f.hom ↔ X.Null f.hom.ker := by rw [injOn_if
 theorem surjOn_univ : X.SurjOn .univ f.hom ↔ X.Null (N ⧸ f.hom.range) := by rw [surjOn_iff_disjoint, Set.univ_disjoint, (coker f).null_iff]
 theorem isoOn_univ : X.IsoOn .univ f.hom ↔ X.Null f.hom.ker ∧ X.Null (N ⧸ f.hom.range) := by rw [isoOn_iff, injOn_univ, surjOn_univ]
 
-private def toKer (h : ∀ m, g (f m) = 0) : M ⟶ ker g := ⟨f.hom.codRestrict g.hom.ker h, f.map_mem⟩
-
-theorem exactOn_univ (h : ∀ m, g (f m) = 0) :
-    X.ExactOn .univ f.hom g.hom ↔ ∀ n, g n = 0 → ∀ a ∈ X.irr, ∃ (i : ℕ) (m : M), f m = a ^ i • n :=
-  (exactOn_iff_surjOn h).trans <| (surjOn_univ (toKer f g h)).trans <| null_quotient.trans <| by simp [toKer, Subtype.ext_iff, LinearMap.codRestrict]
-
 variable {s : X.Form} (hs : s.val ∈ X.irr.radical)
 
 include hs in
@@ -48,10 +42,6 @@ include hs in
 theorem surjOn_chart : X.SurjOn s.chart f.hom ↔ ∀ n, ∃ (i : ℕ) (m : M), f m = s.val ^ i • n :=
   surjOn_iff_disjoint.trans <| ((coker f).disjoint_chart_supp hs).trans <| (Submodule.Quotient.mk_surjective _).forall.trans <|
     forall_congr' fun _ => exists_congr fun _ => Submodule.Quotient.mk_eq_zero _
-
-include hs in
-theorem exactOn_chart (h : ∀ m, g (f m) = 0) : X.ExactOn s.chart f.hom g.hom ↔ ∀ n, g n = 0 → ∃ (i : ℕ) (m : M), f m = s.val ^ i • n :=
-  (exactOn_iff_surjOn h).trans <| (surjOn_chart (toKer f g h) hs).trans <| by simp [toKer, Subtype.ext_iff, LinearMap.codRestrict]
 
 theorem disjoint_supp_iff (M : X.Mod) [Module.Finite X.A M] :
     Disjoint S (X.supp M) ↔ ∃ I, X.Homog I ∧ Disjoint S (X.zeros I) ∧ ∀ a ∈ I, ∀ m : M, a • m = 0 :=
@@ -66,10 +56,6 @@ theorem surjOn_iff_ideal [Module.Finite X.A N] :
     X.SurjOn S f.hom ↔ ∃ I, X.Homog I ∧ Disjoint S (X.zeros I) ∧ ∀ a ∈ I, ∀ n, ∃ m, f m = a • n :=
   surjOn_iff_disjoint.trans <| (coker f).disjoint_supp_iff.trans <| by
     simp only [(Submodule.Quotient.mk_surjective _).forall, ← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, LinearMap.mem_range]
-
-theorem exactOn_iff_ideal [IsNoetherianRing X.A] [Module.Finite X.A N] (h : ∀ m, g (f m) = 0) :
-    X.ExactOn S f.hom g.hom ↔ ∃ I, X.Homog I ∧ Disjoint S (X.zeros I) ∧ ∀ a ∈ I, ∀ n, g n = 0 → ∃ m, f m = a • n :=
-  (exactOn_iff_surjOn h).trans <| (surjOn_iff_ideal (toKer f g h)).trans <| by simp [toKer, Subtype.ext_iff, LinearMap.codRestrict]
 
 theorem coherent_of_surjOn (h : X.SurjOn .univ f.hom) (hM : X.Coherent M) : X.Coherent N := hM.of_null_coker f.hom ((surjOn_univ f).1 h)
 

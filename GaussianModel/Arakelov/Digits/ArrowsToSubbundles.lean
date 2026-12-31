@@ -135,15 +135,6 @@ theorem Family.unique (F G : S.Family) : ∀ᶠ w in S.windows, ∀ r p q, F.Val
     ⟨h.1.imp fun _ h => h.mp (e.mono fun _ e => e ▸ id)⟩
   exact (w.congr _ a).symm.trans ((h r s (x.1.mp (a.mono fun _ e => e ▸ id)) (x.2.imp (small _ a) (small _ a)) (y.2.imp (small _ b) (small _ b))).trans (w.congr (fun i => G.P.f i * G.P.g i) b))
 
-theorem of_joint {P : S.Window → Prop} (h : ∀ᶠ w in S.joint, P w.1) : ∀ᶠ w in S.windows, P w := by
-  obtain ⟨A, a, B, b, sub⟩ := mem_inf_iff_superset.1 h
-  obtain ⟨s, fin, le⟩ := (hasBasis_iInf_principal_finite _).mem_iff.1 b
-  filter_upwards [eventually_comap.1 a, fin.eventually_all.2 fun F _ => fin.eventually_all.2 fun G _ => F.unique G] with w x unique
-  let R (r) (O : Germ w.l.1 S.Obj) (y) := ∃ F ∈ s, ∃ p, F.Valid w.l r p ∧ .ofFun (F.O <| p ·) = O ∧ y = F.P.value w r p
-  refine @sub ⟨w, fun r O => Classical.epsilon (R r O), fun e => by rw [Germ.coe_eq.2 e]⟩ ⟨x _ rfl, le (Set.mem_iInter₂.2 fun F m r p valid => ?_)⟩
-  obtain ⟨G, m', q, v, e, eq⟩ := Classical.epsilon_spec (p := R r (.ofFun (F.O <| p ·))) ⟨_, F, m, p, valid, rfl, rfl⟩
-  exact eq.trans (unique G m' F m r q p v valid (Germ.coe_eq.1 e))
-
 theorem to_joint {P : S.Window → Prop} (h : ∀ᶠ w in S.windows, P w) : ∀ᶠ w in S.joint, P w.1 := (h.comap _).filter_mono inf_le_left
 
 theorem Presentation.agrees (P : Presentation n U W O) :

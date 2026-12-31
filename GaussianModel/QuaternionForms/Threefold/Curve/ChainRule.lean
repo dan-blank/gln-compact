@@ -120,32 +120,5 @@ theorem mul (f g) : ∀ᵐ x ∂G.μ, SmoothAt H f x → SmoothAt H g x → G.d 
   filter_upwards [chain_global G (f * g) ![f, g] (Φ := fun y => y 0 * y 1) (by fun_prop)] with x h a b
   simpa [partialDeriv_mul_fin_two, partialDeriv_coord₂, add_comm, two_mul, real_inner_comm] using h (Fin.forall_fin_two.2 ⟨a, b⟩) .rfl
 
-theorem exists_weighted {Y₁ : Cut H U} (k : SmoothOn H w U) (p : ∀ x ∈ U, 0 ≤ w x ∧ w x ≤ r) (e : ∀ φ f g, Y₁.Ω φ f g = Y.Ω (φ * w) f g)
-    (e' : ∀ φ f, Y₁.Δ φ f = Y.Δ (φ * w) f) : ∃ G₁ : Y₁.Gradient, G₁.μ = G.μ.withDensity (fun x => .ofReal (w x)) ∧ G₁.d = G.d ∧ G₁.Δ = G.Δ := by
-  let μ := G.μ.withDensity fun x => .ofReal (w x)
-  have c : μ ≪ G.μ := withDensity_absolutelyContinuous _ _
-  have l : μ ≤ ENNReal.ofReal r • G.μ :=
-    (withDensity_mono (G.ae_mem.mono fun x m => ENNReal.ofReal_le_ofReal (p x m).2)).trans_eq (withDensity_const _)
-  have L (K) := (Measure.restrict_mono (subset_refl K) l).trans_eq (Measure.restrict_smul _ _ _)
-  have := G.μ.smul_finite (ENNReal.ofReal_ne_top (r := r))
-  have := isFiniteMeasure_of_le _ l
-  have : μ.InnerRegular := ⟨fun S m r l => by
-    obtain ⟨K, k, e⟩ := exists_compacts G.μ m
-    obtain ⟨n, l⟩ := lt_iSup_iff.1 ((l.trans_le (measure_mono_ae (c.ae_le (e.mono fun _ e m => mem_iUnion.2 (e m))))).trans_eq
-      measure_iUnion_eq_iSup_accumulate)
-    exact ⟨_, iUnion₂_subset fun n _ => (k n).2, isCompact_accumulate (fun n => (k n).1) n, l⟩⟩
-  have I {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : X → ℝ) (u : X → E) : ∫ x, (φ * w) x • u x ∂G.μ = ∫ x, φ x • u x ∂μ := by
-    have := (continuousOn_smooth k).aemeasurable (μ := G.μ) Y.isRegion.isOpen.measurableSet
-    rw [Measure.restrict_eq_self_of_ae_mem G.ae_mem] at this
-    rw [integral_withDensity_eq_integral_toReal_smul₀ this.ennreal_ofReal (by simp)]
-    exact integral_congr_ae (G.ae_mem.mono fun x m => by simp [(p x m).1, smul_smul, mul_comm])
-  exact ⟨{
-    μ, d := G.d, Δ := G.Δ, ae_mem := c.ae_le G.ae_mem, minimal := c.ae_le G.minimal, measurable_d := G.measurable_d, measurable_Δ := G.measurable_Δ
-    junk := G.junk
-    memLp_d k s a := (G.memLp_d k s a).of_measure_le_smul (by simp) (L _)
-    integrableOn_Δ k s a := Integrable.of_measure_le_smul (by simp) (L _) (G.integrableOn_Δ k s a)
-    Ω_eq t a b := by rw [e, G.Ω_eq (test_mul t fun x m => k x (t.2 m)) (smoothOn_mul a) (smoothOn_mul b), I]
-    Δ_eq t a := (e' _ _).trans ((G.Δ_eq (test_mul t fun x m => k x (t.2 m)) (smoothOn_mul a)).trans (I _ _)) }, rfl, rfl, rfl⟩
-
 end Cut.Gradient
 end QuaternionForms.Walls

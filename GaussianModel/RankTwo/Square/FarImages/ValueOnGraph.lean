@@ -152,58 +152,16 @@ theorem value_mem (ξ) (k : Θ.field ≤ P := by field_le) : P (Q.value A ξ) :=
 theorem tendsto_taylorDist (ξ) : Tendsto (fun θ => Q.taylorDist θ ξ A fun _ => Q.value A ξ) (𝓝[>] 0) (𝓝 0) :=
   have ⟨_, _, t⟩ := a.toTop.exists_value le_top ξ; (a.value_eq t).1 ▸ t
 
-theorem rk_value (ξ) : rk (Q.value A ξ) = grk A := (a.value_eq (a.tendsto_taylorDist ξ)).2.1
-
-theorem taylor_shallow (b : Q.IsFn P' B) (ξ) : Tendsto (Q.taylor · ξ A B) (𝓝[>] 0) (𝓝 (exc (Q.value A ξ) (Q.value B ξ))) := by
-  refine tendsto_iff_dist_tendsto_zero.2 <| squeeze_zero' (by simp) (eventually_nhdsWithin_of_forall fun θ p => ?_)
-    (add_zero (0 : ℝ) ▸ (a.tendsto_taylorDist ξ).add (b.tendsto_taylorDist ξ))
-  generalize Q.value A ξ = X, Q.value B ξ = Y
-  rw [← Q.taylor_const (ξ := ξ) p, Real.dist_eq, abs_le, taylorDist, taylorDist]
-  constructor <;> linarith [a.taylor_triangle (ξ := ξ) (fn X) p b, (fn X).taylor_triangle (ξ := ξ) (fn Y) p b, (fn X).taylor_triangle (ξ := ξ) a p (fn Y),
-    a.taylor_triangle (ξ := ξ) b p (fn Y), a.taylor_nonneg (ξ := ξ) (fn X) p, (fn X).taylor_nonneg (ξ := ξ) a p, b.taylor_nonneg (ξ := ξ) (fn Y) p,
-    (fn Y).taylor_nonneg (ξ := ξ) b p]
-
-theorem exc_value_le_taylor (b : Q.IsFn P' B) (p : 0 < θ) (ξ) : exc (Q.value A ξ) (Q.value B ξ) ≤ Q.taylor θ ξ A B :=
-  le_of_tendsto (a.taylor_shallow b ξ) (mem_of_superset (Ioc_mem_nhdsGT p) fun _ m => a.taylor_mono_depth b m.1 m.2)
-
-theorem dist_value_le (b : Q.IsFn P' B) (h : ∀ᶠ t in cocompact Posn, dist (A t) (B t) ≤ ε) (ξ) : dist (Q.value A ξ) (Q.value B ξ) ≤ ε := by
-  grw [dist_eq_excess_add_excess, a.exc_value_le_taylor b one_pos, b.exc_value_le_taylor a one_pos, a.taylor_le_genericExcess b one_pos, b.taylor_le_genericExcess a one_pos]
-  exact le_of_tendsto (a.tendsto_dist b) h
-
 omit a in
 @[simp] theorem _root_.RankTwoForms.Square.value_const (X : L.Sub ι) (ξ) : Q.value (fun _ => X) ξ = X :=
   ((fn X).value_eq (by simpa [taylorDist, Q.taylor_of_le] using tendsto_const_nhds)).1
 
-theorem dist_value_le_drift (p : 0 < h) (t) : dist (Q.value A t) (A t) ≤ Q.drift h A t := by
-  have p := mul_pos p (exp_pos t.1)
-  simpa [dist_eq_excess_add_excess, drift] using add_le_add (a.exc_value_le_taylor (fn (A t)) p t) ((fn (A t)).exc_value_le_taylor a p t)
-
-theorem value_mono (b : Q.IsFn P' B) (l : ∀ᶠ t in cocompact Posn, A t ≤ B t) (ξ) : Q.value A ξ ≤ Q.value B ξ :=
-  excess_eq_zero₂.1 (((a.exc_value_le_taylor b one_pos ξ).trans (a.taylor_le b one_pos (l.mono fun _ h => (excess_eq_zero₂.2 h).le))).antisymm (by simp))
-
-theorem map_value_le (f : Mat ι κ) (ξ) : (Q.value A ξ).map f ≤ Q.value (fun t => (A t).map f) ξ := by
-  refine excess_eq_zero₂.1 (le_antisymm ?_ (by simp))
-  simpa using le_of_tendsto_of_tendsto ((fn _).taylor_shallow (a.toTop.map f) ξ) ((fn _).taylor_shallow a ξ)
-    (eventually_nhdsWithin_of_forall fun _ p => a.taylor_map_le p f (Q.value A ξ))
-
 theorem value_perm (g ξ) : Q.value (fun t => perm g (A t)) ξ = perm g (Q.value A ξ) :=
   ((a.toTop.perm g).value_eq (by simpa only [taylorDist, taylor_perm] using a.tendsto_taylorDist ξ)).1
-
-theorem value_add_const (s ξ) : Q.value (fun t => A (t + s)) ξ = Q.value A (ξ + s) :=
-  ((a.add_const s).value_eq (by simpa only [taylorDist, ← taylor_add_const] using a.tendsto_taylorDist (ξ + s))).1
-
-theorem value_prod {B : Posn → L.Sub κ} (b : Q.IsFn P' B) (ξ) : Q.value (fun t => (A t).prod (B t)) ξ = (Q.value A ξ).prod (Q.value B ξ) := by
-  refine ((a.toTop.prod b.toTop).value_eq (.congr' ?_ (add_zero (0 : ℝ) ▸ (a.tendsto_taylorDist ξ).add (b.tendsto_taylorDist ξ)))).1
-  filter_upwards [self_mem_nhdsWithin] with θ p
-  simp only [taylorDist, a.taylor_prod (fn _) p b.toTop (fn _), (fn _).taylor_prod a p (fn _) b.toTop]; ring
 
 theorem on_value (o : ∀ t, On S (A t)) (ξ) : On S (Q.value A ξ) :=
   have ⟨T, c, k⟩ := a.sites
   ⟨S ∩ T, inter_subset_left, c.mono inter_subset_right, fun g f => by simp only [← a.value_perm, On.fixed (On.inter (o _) (k _)) f]⟩
-
-theorem uniformContinuous_value : UniformContinuous (Q.value A) := Metric.uniformContinuous_iff_le.2 fun ε e =>
-  (a.uniform e).imp fun δ => .imp_right fun h s t d => by
-    simpa [a.value_add_const] using (a.add_const s).dist_value_le (a.add_const t) (((tendsto_add_cocompact t).eventually h).mono fun u h => h _ (by simpa [← dist_eq_norm])) 0
 
 end IsFn
 end RankTwoForms.Square

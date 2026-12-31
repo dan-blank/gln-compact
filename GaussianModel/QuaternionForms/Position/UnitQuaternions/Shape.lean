@@ -35,9 +35,6 @@ theorem newton_rot (m : (σ, q) ∈ S.graph) (a b : ℍ) : newton S.H a (b * (S.
 theorem newton_rot_mul (σ τ : D) (a b : ℍ) :
     newton S.H a (b * (S.rot (σ * τ)).1⁻¹) = newton S.H a (b * (S.rot τ).1⁻¹ * (S.rot σ).1⁻¹) := by simp [S.newton_rot (S.rot_mul_mem σ τ), mul_assoc]
 
-theorem newton_rot_inv (σ : D) (a b : ℍ) : newton S.H a (b * (S.rot σ⁻¹).1⁻¹) = newton S.H b (a * (S.rot σ).1⁻¹) := by
-  rw [S.newton_rot (S.rot_inv_mem σ), S.newton_rot_left σ, newton_comm]; simp
-
 theorem continuous_comp_rot {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → S3 → Y} {σ : X → D} (c : Continuous ↿f) (cσ : Continuous σ)
     (i : ∀ x q, (σ x, q) ∈ S.graph → f x q = f x (S.rot (σ x))) : Continuous fun x => f x (S.rot (σ x)) := continuous_iff_isClosed.2 fun C k => by
   convert isClosedMap_fst_of_compactSpace _ ((S.closed.preimage (cσ.prodMap continuous_id)).inter (k.preimage c))
@@ -64,7 +61,6 @@ def ofHom (f : D →* S3) (c : Continuous f) : Shape D := ⟨f.graph, isClosed_e
 
 theorem H_le_image (N : Subgroup D) : S.H ≤ S.image N := fun _ m => S.mem_image.2 ⟨1, N.one_mem, m⟩
 theorem image_le_normalizer (N : Subgroup D) : S.image N ≤ normalizer S.H := fun _ m => S.mem_normalizer (S.mem_image.1 m).choose_spec.2
-theorem image_mono (l : N ≤ M) : S.image N ≤ S.image M := fun _ m => S.mem_image.2 ((S.mem_image.1 m).imp fun _ => .imp_left (l ·))
 @[simp] theorem image_bot : S.image ⊥ = S.H := by ext; simp [mem_image]
 theorem rot_mem_image (m : σ ∈ N) : S.rot σ ∈ S.image N := S.mem_image.2 ⟨σ, m, S.rot_mem σ⟩
 
@@ -108,8 +104,6 @@ variable (π : D' →* D) (c : Continuous π)
 @[simp] theorem comap_H : (S.comap π c).H = S.H := by ext; simp
 @[simp] theorem comap_image (N : Subgroup D') : (S.comap π c).image N = S.image (N.map π) := by ext; simp [mem_image]
 
-theorem newton_comap (σ : D') (a b : ℍ) :
-    newton (S.comap π c).H a (b * ((S.comap π c).rot σ).1⁻¹) = newton S.H a (b * (S.rot (π σ)).1⁻¹) := by rw [newton_rot (q := S.rot (π σ))] <;> simp
 end
 
 def map (π : D →* D') (c : IsProperMap π) (s : Surjective π) : Shape D' :=

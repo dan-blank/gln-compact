@@ -46,8 +46,6 @@ def toGL : GL ι 𝔸 ≃ₜ* GL ι (Adele ℚ) := ⟨Units.mapEquiv (toAdele.ma
   Units.continuous_map (continuous_id.matrix_map continuous_toAdele), Units.continuous_map (continuous_id.matrix_map continuous_toAdele_symm)⟩
 
 theorem val_toGL (g : GL ι 𝔸) : (toGL g).1 = g.1.map toAdele := rfl
-theorem val_toGL_symm (g : GL ι (Adele ℚ)) : (toGL.symm g).1 = g.1.map toAdele.symm := rfl
-
 @[simp] theorem inorm_det_toGL (g : GL ι 𝔸) : GaussianFoundations.Ideles.inorm (toGL g).det = absDet g :=
   congrArg GaussianFoundations.Ideles.inorm (Units.ext (toAdele.map_det g.1).symm)
 
@@ -68,13 +66,6 @@ theorem mul_mem_integral_of_adelicTest_ne_zero {φ : Test ι E} (h : φ.level �
   have := (toAdele_mem_integral (x := φ.level * toAdele.symm (z i))).2 ((mem_multiples_inv φ.level_ne_zero).1 (mem_lattice.1 (φ.hasLevel.support m) i))
   exact Tate.integral_of_dvd (by rwa [map_mul, map_natCast, toAdele.apply_symm_apply] at this) h
 
-theorem adelicTest_add_of_mem_small {φ : Test ι E} (h : φ.level ∣ N) (z u : ι → Adele ℚ) (m : ∀ i, u i ∈ GaussianFoundations.Ideles.small ℚ N 0) : φ.old (z + u) = φ.old z := by
-  refine φ.hasLevel.periodic (PiLp.ext fun i => ?_) (mem_lattice.2 fun i => ?_)
-  · have := (m i).1
-    rw [← toAdele.apply_symm_apply (u i), norm_arch_toAdele] at this
-    simpa using this
-  · simpa [← toAdele_mem_multiples φ.level_ne_zero] using GaussianFoundations.Ideles.multiples_le h (m i).2
-
 open Classical in
 theorem pow_mul_norm_adelicTest_le_seminorm (φ : Test ι E) (k z) : (1 + ‖fun i => arch (z i)‖) ^ k * ‖φ.old z‖ ≤ φ.seminorm k := by
   refine le_trans ?_ (φ.le_seminorm k fun i => toAdele.symm (z i))
@@ -93,17 +84,6 @@ theorem transform_adelicTest (φ : Test ι ℂ) : Tate.transform φ.old = (trans
   ext; simp only [adelicTest_transform_eq_integral, Tate.transform, smul_eq_mul, mul_comm]
 
 theorem bruhat_adelicTest (φ : Test ι ℂ) : Tate.Bruhat φ.old := ⟨φ.rapid_adelicTest, φ.transform_adelicTest ▸ rapid_adelicTest _⟩
-
-open Classical in
-theorem exists_adelicFunction_eq {Φ : (ι → Adele ℚ) → E} (n : N ≠ 0) (s : ∀ z, Φ z ≠ 0 → ∀ i, N * z i ∈ GaussianFoundations.Ideles.integral ℚ)
-    (p : ∀ z u, (∀ i, u i ∈ GaussianFoundations.Ideles.small ℚ N 0) → Φ (z + u) = Φ z)
-    (h : ∀ z : ι → Adele ℚ, ∃ f : 𝓢(Euc ι, E), ∀ u : Euc ι, Φ (fun i => withArch (algebraMap ℝ _ (u i)) (z i)) = f u) : ∃ φ : Test ι E, φ.level ∣ N ∧ φ.old = Φ := by
-  have l : HasLevel (fun x : ι → 𝔸 => Φ fun i => toAdele (x i)) N := by
-    refine ⟨n, fun {x} z => mem_lattice.2 fun i => (mem_multiples_inv n).2 ((toAdele_mem_integral (x := N * x i)).1 ?_), fun {x y} a b => ?_⟩
-    · rw [map_mul, map_natCast]; exact s _ z i
-    · simpa [Pi.add_def] using p (toAdele <| y ·) (fun i => toAdele (x i - y i)) fun i =>
-        ⟨(norm_arch_toAdele _).trans_le (by simpa [sub_eq_zero] using congr($a i)), (toAdele_mem_multiples n).2 (mem_lattice.1 b i)⟩
-  exact ⟨⟨_, ⟨N, l⟩, fun y => h fun i => toAdele (0, y i)⟩, HasLevel.dvd l, by ext; simp [old]⟩
 
 end Test
 

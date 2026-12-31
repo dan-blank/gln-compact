@@ -144,8 +144,6 @@ def map : Wide τ K L' where
     rw [Matrices.graph_map, ← 𝓦.deg_graph R h s, ← φ.deg_eq _ (𝓦.bdl_graph R h)]
     congr 1; funext k; cases k <;> simp [Finsupp.apply_linearCombination, Function.comp_def]
 
-theorem map_toMatrices : (𝓦.map φ).toMatrices = 𝓦.toMatrices.map ⟨φ.toEmb, φ.map_perm⟩ := rfl
-
 @[simp] theorem map_act (k) : (𝓦.map φ).act k = φ.onMap (𝓦.act k) := rfl
 
 theorem graph_map (k) : ((𝓦.map φ).act k).graph = φ (𝓦.act k).graph := Matrices.graph_map ..

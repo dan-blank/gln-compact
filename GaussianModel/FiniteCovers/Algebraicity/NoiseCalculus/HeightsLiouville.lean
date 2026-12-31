@@ -45,18 +45,11 @@ protected theorem sup (h : T.Ht ξ Y H) (k : T.Ht ξ Y' H') : T.Ht ξ (Y ⊔ Y')
   let ⟨_, _, a, b, le⟩ := h.split (.id A) k; map_id (Y := Y) ▸ b.mono (by linarith [a.nonneg])
 protected theorem inf (h : T.Ht ξ Y H) (k : T.Ht ξ Y' H') : T.Ht ξ (Y ⊓ Y') (H + H') := h.pull (.id A) k
 protected theorem prod (h : T.Ht ξ Y H) (k : T.Ht ξ V H') : T.Ht ξ (Y.prod V) (H + H') := (h.map _).sup (k.map _)
-theorem of_prod (h : T.Ht ξ (Y.prod V) H) : ∃ H₁ H₂, T.Ht ξ Y H₁ ∧ T.Ht ξ V H₂ ∧ H₁ + H₂ ≤ H := by
-  obtain ⟨H₂, H₁, a, b, le⟩ := h.split (.fst A B) .bot
-  rw [show (Y.prod V).pull (.fst A B) ⊥ = .prod ⊥ V from Noise.ext fun _ => by simp; grind [zero_mem]] at a
-  exact ⟨H₁, H₂, by simpa using b, by simpa using a.map (.snd A B), by linarith⟩
-
 section
 variable {Y : I.N → T.gen.Noise A} {H : I.N → I.K}
 
 protected theorem pi (h : ∀ j < n, T.Ht ξ (Y j) (H j)) (hY : Internal Y := by fun_prop) (hH : Internal H := by fun_prop) :
     T.Ht ξ (.pi n Y) (n.sum H) := (T.ht_pi hY).2 ⟨H, hH, h, le_rfl⟩
-protected theorem iSup (h : ∀ j < n, T.Ht ξ (Y j) (H j)) (hY : Internal Y := by fun_prop) (hH : Internal H := by fun_prop) :
-    T.Ht ξ (.iSup n Y) (n.sum H) := map_total hY ▸ (Ht.pi h).map _
 protected theorem iInf (k : T.Ht ξ Y' H') (h : ∀ j < n, T.Ht ξ (Y j) (H j)) (hY : Internal Y := by fun_prop)
     (hH : Internal H := by fun_prop) : T.Ht ξ (Y'.iInf n Y) (H' + n.sum H) := k.pull _ (.pi h)
 
@@ -77,9 +70,7 @@ end Ht
 
 namespace Neutral
 
-protected theorem bot : T.Neutral (⊥ : T.gen.Noise A) := fun _ => .bot
 protected theorem β (w) : T.Neutral (T.gen.β w) := fun _ => .β w
-protected theorem box (w : A.Widths) (t) : T.Neutral (T.gen.box w t) := fun _ => .box w t
 protected theorem map (h : T.Neutral Y) (f : A.Hom B) : T.Neutral (Y.map f) := fun ξ => (h ξ).map f
 protected theorem smul (h : T.Neutral Y) (N : I.Z) : T.Neutral (N • Y) := h.map _
 protected theorem pull (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) : T.Neutral (Y.pull f V) :=
@@ -89,21 +80,6 @@ protected theorem inf (h : T.Neutral Y) (k : T.Neutral Y') : T.Neutral (Y ⊓ Y'
 protected theorem prod (h : T.Neutral Y) (k : T.Neutral V) : T.Neutral (Y.prod V) := (h.map _).sup (k.map _)
 protected theorem pi (h : T.Neutral Y) (n) : T.Neutral (.pi n fun _ => Y) :=
   fun ξ => by simpa using Ht.pi (n := n) (Y := fun _ => Y) (H := fun _ => 0) fun _ _ => h ξ
-
-theorem loss_le (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) (p γ δ) : T.loss p γ δ f Y V ≤ 0 :=
-  (T.loss_le_none ..).trans <| mul_nonpos_of_nonneg_of_nonpos (by simp) <| by
-    simpa using (h δ).liouville f (k δ) (c := 1) (δ := δ) (s := .single p) (by simp)
-
-theorem hat_map_sup (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) : T.hat (Y.map f ⊔ V) = (T.hat Y).map f ⊔ T.hat V :=
-  (T.eq_of_le_of_mrk_dim_le (sup_le (T.hat_map le_sup_left) (T.hat_mono le_sup_right)) (by simpa [loss] using h.loss_le f k)).symm
-
-theorem hat_map (h : T.Neutral Y) (f : A.Hom B) : T.hat (Y.map f) = (T.hat Y).map f := by
-  simpa using h.hat_map_sup f .bot
-theorem hat_pull (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) : T.hat (Y.pull f V) = (T.hat Y).pull f (T.hat V) :=
-  T.eq_of_le_of_mrk_dim_le (T.hat_pull_le ..) (by simpa [T.loss_eq_pull, Rank.gap_of_ge _ (T.hat_pull_le ..)] using h.loss_le f k)
-theorem hat_sup (h : T.Neutral Y) (k : T.Neutral Y') : T.hat (Y ⊔ Y') = T.hat Y ⊔ T.hat Y' := by
-  simpa using h.hat_map_sup (.id A) k
-theorem hat_inf (h : T.Neutral Y) (k : T.Neutral Y') : T.hat (Y ⊓ Y') = T.hat Y ⊓ T.hat Y' := h.hat_pull (.id A) k
 
 end Neutral
 
@@ -187,10 +163,6 @@ theorem mean_gap (h : T.Typical s δ Y Z) (k : T.Typical s δ Y' Z') (γ) :
     s.family.mean (fun p => (T.marking₂ p γ δ).gap Z Z') = T.rk.gap Y Y' := by
   have : ∀ᶠ p in s.family.ae, (T.marking₂ p γ δ).gap Z Z' = T.rk.gap Y Y' := (h.gap_eq k).mono fun _ h => h γ δ le_rfl
   rw [s.family.mean_congr_ae this, Family.mean_const]
-
-theorem gap_le (h : T.Typical s δ Y Z) (k : T.Typical s δ Y' Z') (le : ∀ p ∈ s, (T.marking₂ p none δ).gap Z Z' ≤ c) :
-    T.rk.gap Y Y' ≤ c :=
-  h.mean_gap k none ▸ s.family.mean_le (by simpa)
 
 end Typical
 end FiniteCoverTheory.DivisibilityMarkings.Pretheory

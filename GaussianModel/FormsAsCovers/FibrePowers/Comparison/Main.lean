@@ -125,23 +125,5 @@ theorem exists_leading (e : 𝓢.D = ((𝓕 i).d + d : ℕ)) (base : 𝓚.HasBas
   dsimp only
   rw [hull_along_mul 𝓢 e (by positivity) r0 (by positivity), eq, ← min_div_div_right (by positivity), mul_div_cancel_right₀ _ (by positivity), div_div, mul_comm (a _) (_ ^ _)]
 
-theorem exists_lengths (const : ∀ {ι : Type} [Finite ι] {A : F.Sub ι}, k₀ A → k (σ A)) (same : ∀ j (A : (𝓕 j).F.Sub Unit), σ (𝓚₀.emb j A) = 𝓚.emb j A)
-    (inside : ∀ A : (𝓕 i).F.Sub Unit, k (𝓚.emb i A)) (base : 𝓚₀.HasBase i d) (total : 𝓢₀.D = ((𝓕 i).d + d : ℕ)) (fibre : 𝓢.D = d) (pos : 0 < (𝓕 i).d + d) :
-    ∃ c > 0, ∀ {P N r Λ η}, 𝓚₀.smallness.Negligible late P → 0 < r → IsPart k₀ late N (P * φ₀.along r (𝓚₀.ruler R)) → (r : ℝ) ^ d ≤ Λ → 0 < η →
-      ∀ᶠ s in 𝓝[>] 0, ∀ᶠ t : ℕ in atTop, |𝓢₀.hull (𝓚₀.image i ((R i).along t) * (φ₀.along s (𝓚₀.ruler R) * N)) (Λ * (c * t ^ (𝓕 i).d)) / (c * t ^ (𝓕 i).d) -
-        𝓢.hull (famMap σ N) Λ| ≤ η := by
-  obtain ⟨c, c0, lim⟩ := exists_leading 𝓢₀ total base pos
-  refine ⟨c, c0, fun neg r0 part big η0 => eventually_abs_le const 𝓢 (𝓚₀.isRuler R) (fun t p => ?_)
-    ((eventually_gt_atTop 0).mono fun (t : ℕ) t0 => 𝓢₀.isCount (X := 𝓚₀.image i ((R i).along t)) (u := c * t ^ (𝓕 i).d) (negligible_map const same)
-      (𝓚₀.systems_image ((R i).bounded.systems.flow _ _)) ?_ (by positivity)) (by simpa only [fibre, Real.rpow_natCast] using lim)
-    (𝓚.isRuler R).bounded neg r0 part (by simpa [fibre]) η0⟩
-  · rw [𝓚₀.along_family p, 𝓚.along_family p]; exact funext fun _ => sysMap_prod same _
-  have : ∀ᶠ n in late, (famMap σ (𝓚₀.image i ((R i).along t)) n).Over k k := ((R i).bounded.systems.flow (𝓕 i).φ (t : ℚ)).mono fun n x => by
-    refine ⟨(over_emb const (over_emb (𝓚₀.const i) x)).source, ?_, (over_emb const (over_emb (𝓚₀.const i) x)).pos⟩
-    rw [famMap_apply, image_apply, ← ((R i).along t n).sys_source]
-    simpa only [sysMap_sys, same, Sys.kernel_mem_sys] using inside _
-  exact Smallness.Negligible.one.under (this.mono fun _ h => h.top) <| .of_zero <| this.mono fun n x M m Λ l => by
-    rw [mul_comm _ M, Sys.hull_mul_const 𝓢.rich m.source x l]; simp
-
 end Compositum
 end FormsAsCovers.Powers

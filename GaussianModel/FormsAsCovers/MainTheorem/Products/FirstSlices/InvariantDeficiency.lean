@@ -177,8 +177,6 @@ end IsLowInEveryCopy
 
 namespace Stays
 
-theorem isLowInEveryCopy_of_stays (h : Stays K Δ g u T I γ) : IsLowInEveryCopy K Δ g u I γ := fun _ c prep => let ⟨_, _, _, a, b⟩ := h c prep; ⟨_, a, b.lows⟩
-
 theorem best (h : Stays K Δ g u T I γ) (prep : c.IsPrepared) : Best Δ (K.family E') g u ((copy K c).map g T) ((copy K c).map g I) γ := by
   obtain ⟨_, _, t, a, b⟩ := h c prep
   exact ⟨(copy K c).isDef a.1, a.agree.1.trans (b.2.trans t.agree.2), fun N n s =>

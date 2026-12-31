@@ -43,9 +43,6 @@ theorem along_sup : along f (X ⊔ Y) = along f X ⊔ along f Y := Lin.Sub.ext f
 theorem along_inf (i : Injective (ev f)) : along f (X ⊓ Y) = along f X ⊓ along f Y :=
   Lin.Sub.ext fun x => SetLike.ext_iff.1 (AddSubgroup.map_inf X.group Y.group ((ev f).comp (Pi.evalAddMonoidHom _ ())) fun _ _ h => funext fun _ => i h) x
 
-theorem along_act (I : UnitSubobject C) : along f (act I Y) = act I (along f Y) := by
-  obtain ⟨⟨_, _, rfl⟩, _, _, rfl⟩ := And.intro (exists_im_unit Y) (exists_im_unit I); simp [im_act, along_im]
-
 theorem IsQuot.along (h : IsQuot X Y Q) (i : Injective (ev f)) : IsQuot (along f X) (along f Y) Q := by
   obtain ⟨l, B, g, q, hg, rfl, s, hq⟩ := h
   refine ⟨fun _ => .imp fun _ => .imp_left (@l _), B, _, q, fun a b e => hg (funext fun _ => i (by simpa using e)), (along_im (g ())).symm, s, fun a => ?_⟩
@@ -64,33 +61,5 @@ variable {τ} [World L] {δ : PrimeDivisors L P} {U : C}
 
 theorem Embeds.dist_eq {φ : Subobject U → L.Sub ι} (h : Embeds τ δ φ) (Y Y') : dist (φ Y) (φ Y') = distance Y Y' := by
   rw [dist_eq_rk, ← h.map_sup, ← h.map_inf, h.rk_eq, h.rk_eq, distance]
-
-theorem exists_embeds (all : ∀ {W : C}, Spectator W → ∃ c : Chart L W, Realizes τ δ c) (h : IsConstant U) :
-    ∃ (n : ℕ) (φ : Subobject U → L.Sub (Fin n)), Embeds τ δ φ := by
-  obtain ⟨S, W, n, f, s, w, i⟩ := exists_embedding h
-  obtain ⟨c, r⟩ := all w
-  let j (Y : SumSubobject U Unit) := along f (up S Y)
-  have sup X Y : j (X ⊔ Y) = j X ⊔ j Y := (congrArg _ (times_sup ..)).trans along_sup
-  have inf X Y : j (X ⊓ Y) = j X ⊓ j Y := (congrArg _ ((upHom s h.1).map_inf X Y)).trans (along_inf i)
-  have e χ [Adds χ] Y : size χ (j Y) = size χ (up S Y) := by
-    obtain ⟨B, g, k, e⟩ := exists_im (up S Y)
-    simp only [j, ← e]; rw [along_im (g ()), size_im χ k, size_im χ fun a b e => k (funext fun _ => i (by simpa using e))]
-  have d Y := (e degree Y).trans (degree_up₂ s h.1 Y)
-  have top : Sat (j ⊤) ⊤ := ⟨le_top, fun Z _ _ _ => (dgr_nonpos_of_isConstant w.const Z).trans (by simp [d, (constant_iff.1 h).2.1])⟩
-  have sat {Y : Subobject U} (b : IsSubbundle Y) : Sat (j (auxiliaryTransform Y)) ⊤ :=
-    .trans ((((isQuot_top S).times s.bundle h.1 (isQuot_ofSubobject_cokernel Y)).along i).bundle_iff.1 (Rules.bundle_tensor s.bundle b)) top
-  refine ⟨n, fun Y => c (j (auxiliaryTransform Y)), by simp [(auxiliaryTransform (W := U)).map_sup, sup], by simp [(auxiliaryTransform (W := U)).map_inf, inf], by simp [e, subobjectRank_up s h.1],
-    fun _ => r.bdl _, fun b => by rw [r.ht_eq (sat b), d, size_ofSubobject, height], fun p Δ a b pos => ?_⟩
-  rw [r.distAt_eq p (sat a) (sat b) pos, distance_eq_gap, ← ideal_prime τ p pos]
-  have v : 0 ≤ Δ • prime p := fun q => mul_nonneg pos.le (Finsupp.single_nonneg.2 zero_le_one q)
-  have t : j (act (ideal τ (Δ • prime p)) ⊤) = j ⊤ ⊓ act (ideal τ (Δ • prime p)) ⊤ := by
-    refine ((congrArg _ (times_act ..)).trans (along_act _)).trans (le_antisymm (le_inf (act_le ..) (act_mono le_rfl le_top)) ?_)
-    exact c.le_of_sat (top.act w.bundle _) inf_le_right ((c.mono inf_le_left).trans (c.map_act τ v).ge)
-  generalize ideal τ (Δ • prime p) = I at t
-  have k Y : dgr (j Y ⊔ act I ⊤) = dgr (Y ⊔ act I ⊤) + dgr (act I ⊤ : SumSubobject W (Fin n)) - dgr (act I ⊤ : SumSubobject U Unit) := by
-    have := d (Y ⊓ act I ⊤)
-    rw [inf, t, ← inf_assoc, ← inf, inf_top_eq] at this
-    linarith [size_modular degree (j Y) (act I ⊤), size_modular degree Y (act I ⊤), d Y]
-  simp only [gap_eq, ← sup, k]; ring
 
 end GaussianFoundations.Bridge

@@ -94,43 +94,7 @@ theorem lies_of_outer {u : I → U.F} {x} (l : ∀ q, Lies (h.outer U Λ dom (M 
 
 variable [IsChain Y deg]
 
-theorem mem_level {D : ℕ} {u : I → U.F} {x} (t : Tendsto ((U.along _ e₀).ι <| u ·) tripleUltrafilter ((f.under Y).nearby (poles (marked H₀) (D, D)))) (l : ∀ q, Lies (h.outer U Λ dom (M := M) z count apart inf) (u q))
-    (e : (M.tame z count apart).ι x = (h.sites U Λ dom E z count apart inf).Φ (mk₃ u)) : x ∈ Sites.level Γ.1 Φ D := by
-  obtain ⟨z, j⟩ := Γ.jets D _ t (lies_pi.2 fun q => (U.along _ e₀).ι.lies_iff.2 ((l q).mono fun t n m => n ((h.placing U Λ dom (C := M.ground z count apart) inf).rest t m)))
-  exact Set.mem_of_eq_of_mem ((congrArg (· * x) Φ.fold.map_one).trans (one_mul x)).symm (Sites.Entry.mem Φ ⟨1, x, _, z, lies_of_outer l e, e, up_mk (U.along _ e₀).ι u ▸ j⟩)
-
 def Divided {Ω : Type} [OpField Ω] {ψ : U.F →ₒ Ω} (Γ : Standard Λ.exchange ψ (h.baseComparison₂ U Λ dom).reserved) (ε : ℝ) (C : ℕ) : Prop := ∀ ⦃s : ℕ⦄, 0 < s → ∀ ⦃x⦄ ⦃y : I → Op M.Ω⦄, Lies rowsᶜ x →
   (M.tame z count apart).ι x = UltraPower.mk tripleUltrafilter y → (∀ᶠ j in tripleUltrafilter, Spanned M.k E.σ s ![y j]) → IsFrac (Sites.level Γ Φ (C * s)) ε x
-
-set_option maxHeartbeats 600000 in
-theorem isFrac {C s : ℕ} (div : Divides H₀ A ε C) (pos : 0 < s) {x} {y : I → Op M.Ω} (off : Lies rowsᶜ x) (e : (M.tame z count apart).ι x = UltraPower.mk tripleUltrafilter y)
-    (small : ∀ᶠ j in tripleUltrafilter, Spanned M.k E.σ s ![y j]) : IsFrac (Sites.level Γ.1 Φ (C * s)) ε x := fun T few => by
-  classical
-  obtain ⟨n, m⟩ := Γ.base.units
-  have rows' := count.mono Set.subset_union_left
-  obtain ⟨V, a, b, t, mem, near⟩ := div (f.under Y) n m s pos E.generic small _ (few.union rows')
-  have entry (c) (i : c ∈ [a, b]) (g : 𝔖) (l : ∀ᶠ j in tripleUltrafilter, Lies rowsᶜ (g • c j)) : ∃ w ∈ Sites.level Γ.1 Φ (C * s), (M.tame z count apart).ι w = g • UltraPower.mk tripleUltrafilter c := by
-    obtain ⟨w, e⟩ := (range_graph_iff (M.hosts.isGeneric.whole tripleUltrafilter).incl (y := ultraproductOpHom tripleUltrafilter c)).1 ((SubField.range_incl _).ge (M.hosts.isGeneric.inner_le F _ (E.seqs_eq.le (mem c i).1)))
-    replace e : (M.tame z count apart).ι (g • w) = g • UltraPower.mk tripleUltrafilter c := (OpHom.map_smul' ..).trans (congrArg _ ((congrArg (toUltra tripleUltrafilter) e).trans (toUltra_ultraproductOpHom ..)))
-    have : Nonempty {u : U.F // Lies (h.outer U Λ dom (M := M) z count apart inf) u} := ⟨0, .of_fixed smul_zero⟩
-    obtain ⟨u, k⟩ := Eventually.choice (r := fun j (u : {u : U.F // Lies (h.outer U Λ dom (M := M) z count apart inf) u}) =>
-        placed (B := M.ground z count apart) E.ψ (h.placing U Λ dom (C := M.ground z count apart) inf).J u.1 = g • c j ∧ ∃ γ : 𝔖, γ • u.1 ∈ span Y.Cᵐᵒᵖ (U.change.hom '' V j)) <|
-      (l.and (mem c i).2).mono fun j ⟨l, γ, m⟩ =>
-        let ⟨u, a, b, c⟩ := E.exists_pull (h.placing U Λ dom (C := M.ground z count apart) inf).onto (V := V j) (g := γ * g⁻¹) l (by rwa [mul_smul, inv_smul_smul]); ⟨⟨u, b⟩, a, c⟩
-    refine ⟨_, mem_level Φ Γ (u := (u ·)) (fun N v => ?_) (u · |>.2) (e.trans (.trans ((UltraPower.smul_mk ..).trans (UltraPower.mk_congr _ (k.mono fun _ k => k.1.symm)))
-      (limHom_mk (placed (B := M.ground z count apart) E.ψ _) (u · |>.1)).symm)), e⟩
-    rw [mem_map]
-    filter_upwards [k, t.eventually (eventually_pull (D := C * s) (N := N) (U.along _ e₀) m v)] with j k all using all (V j) rfl (u j).1 k.2
-  have far : Lies (T ∪ rows)ᶜ (UltraPower.mk tripleUltrafilter b) := by
-    rw [← UltraPower.mk_congr _ (near.mono fun j k => show (if Lies (T ∪ rows)ᶜ (b j) then b j else 0) = b j from ite_eq_left k.2.1)]
-    exact UltraPower.lies_mk _ fun j => by split; exacts [‹_›, .of_fixed smul_zero]
-  obtain ⟨g, fix, away⟩ := Lies.exists_copy ((lying _ _).mul_mem ((M.tame z count apart).ι.lies_iff.2 off) (far.mono (by simp))) rows' (Nominal.lies a)
-  obtain ⟨⟨p, mp, ep⟩, q, mq, eq⟩ := And.intro (entry a (by simp) g (.of_forall away.apply)) (entry b (by simp) 1 (near.mono fun _ k => (one_smul 𝔖 (b _)).symm ▸ k.2.1.mono (by simp)))
-  rw [one_smul] at eq
-  have z : 0 ≤ ε := near.exists.elim fun _ k => (norm_nonneg _).trans k.2.2
-  refine ⟨q, (OpHom.lies_iff _).1 (eq ▸ far.mono (by simp)), ?_, ⟨q, mq, by simpa⟩, p, mp, ?_⟩ <;> rw [← (Ground.Tame.ι _).rank_map]
-  · rw [eq]; exact ge_of_tendsto (UltraPower.tendsto_rank ..) (near.mono fun _ k => by rw [isUnit_iff_rank.1 k.1]; linarith)
-  rw [map_sub, map_mul, eq, ep, ← fix, ← smul_sub, Laurent.rank_smul, e, ← map_mul, ← map_sub]
-  exact le_of_tendsto (UltraPower.tendsto_rank ..) (near.mono fun _ k => k.2.2)
 
 end FormsAsCovers.Summit.Prime.Yoneda.IsBase

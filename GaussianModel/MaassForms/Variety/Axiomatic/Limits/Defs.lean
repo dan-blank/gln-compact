@@ -20,8 +20,6 @@ abbrev refinement {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] (𝓕 : Var
 def glue (X : ∀ k n, Sys (Ω k n)) (p : Σ k, I k) : Sys (Ω p.1 p.2) := X p.1 p.2
 
 @[simp] theorem glue_apply (X : ∀ k n, Sys (Ω k n)) (k n) : glue X ⟨k, n⟩ = X k n := rfl
-theorem glue_mul (X Y : ∀ k n, Sys (Ω k n)) : glue X * glue Y = glue fun k => X k * Y k := rfl
-theorem glue_pow (X : ∀ k n, Sys (Ω k n)) (m : ℕ) : glue X ^ m = glue fun k => X k ^ m := rfl
 theorem glue_surjective : Function.Surjective (glue (Ω := Ω)) := fun X => ⟨fun k n => X ⟨k, n⟩, rfl⟩
 
 namespace Sequence
@@ -87,9 +85,6 @@ theorem box_limit (x : ∀ᶠ k in S.𝒱, (S.term k).Box (X k) (d k)) (t : ∀ 
 theorem tendsto_hullIn {κ : (Σ k, I k) → ℝ} (x : S.limit.Over (glue X)) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) [∀ k n, Complete (Ω k n)] :
     Tendsto (fun k => (S.term k).hullIn (X k) (fun n => κ ⟨k, n⟩) Λ) S.𝒱 (𝓝 (S.limit.hullIn (glue X) κ Λ)) :=
   (tendsto_limit ((over_limit.1 x).mono fun _ x => Varieties.tendsto_hullIn x (fun _ => p _) l)).1 (Varieties.tendsto_hullIn x p l)
-
-theorem incl_limit (h : ∀ᶠ k in S.𝒱, (S.term k).Incl (X k) (Y k)) : S.limit.Incl (glue X) (glue Y) :=
-  fun ε e => S.eventually_limit.2 (h.mono fun _ h => h ε e)
 
 theorem covers_limit (h : ∀ᶠ k in S.𝒱, (S.term k).Covers (X k) (Y k)) : S.limit.Covers (glue X) (glue Y) :=
   fun ε e => S.eventually_limit.2 (h.mono fun _ h => h ε e)

@@ -37,7 +37,6 @@ def raiseMod (V : (K.Red θ).Sub ι) : K.Mod ι := (subquot K θ).raise V
 variable (V W : (K.Red θ).Sub ι)
 
 @[simp] theorem fibMod_raiseMod : fibMod θ (raiseMod V) = V := (subquot K θ).lax_raise V
-theorem fibMod_surjective : (fibMod (K := K) θ).Surjective := (subquot K θ).lax_surjective
 @[simp] theorem raiseMod_le_iff {V W : (K.Red θ).Sub ι} : raiseMod V ≤ raiseMod W ↔ V ≤ W := (subquot K θ).raise_le_iff
 @[simp] theorem raiseMod_inj {V W : (K.Red θ).Sub ι} : raiseMod V = raiseMod W ↔ V = W := (subquot K θ).raise_inj
 @[gcongr] theorem raiseMod_mono {V W : (K.Red θ).Sub ι} (h : V ≤ W) : raiseMod V ≤ raiseMod W := raiseMod_le_iff.2 h

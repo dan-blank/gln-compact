@@ -139,13 +139,6 @@ theorem Tends.dist_le (h : Tends T Z S l m X s) (k : Tends T Z S l m Y s') (x : 
   rw [← sub_div, abs_div, abs_of_pos (pos i), div_le_iff₀ (pos i)]
   exact ((e _ _ h).unique sw test k).trans_eq (by ring)
 
-theorem Tends.hasMean (h : Tends T Z S l m X s) (k : Tends T Z S l m X s') (x : HasMean l m s δ v) : HasMean l m s' δ v := by
-  obtain ⟨⟨η, p, h⟩, η', q, k⟩ := And.intro h k
-  refine Tendsto.congr_dist x (squeeze_zero' (.of_forall fun _ => dist_nonneg) ?_ (by simpa using (p.add q).const_mul (a * (1 + 4 * T.cost 1))))
-  filter_upwards [h, k] with i h k
-  rw [Real.dist_eq, ← sub_div, abs_div, abs_of_pos (pos i), div_le_iff₀ (pos i)]
-  exact (h.unique sw test k).trans_eq (by ring)
-
 theorem Tends.exists_mean (h : Tends T Z S l m X s) (e : ∀ᶠ i in l, T.LiesOn S (X i) ∧ T.mass (X i) ≤ c * m i) : ∃ v, HasMean l m s δ v ∧
     |v| ≤ a * (1 + 4 * T.cost 1) * (1 + c) := by
   obtain ⟨η, p, h⟩ := h

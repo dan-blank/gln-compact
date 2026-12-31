@@ -52,17 +52,6 @@ theorem bijective_hom (h : H.N.field = constants H.L ⊔ H.emb.range) : Function
 
 end Host
 
-theorem exists_family {F : SubField L} (h : IsPart F) :
-    ∃ A : Nullstellensatz.Family (fun _ => ℕ) L, (∀ n i, finitary (A n i)) ∧ A.field = F := by
-  obtain ⟨s, c, fin, rfl⟩ := SteinbergRankThree.isPart_iff.1 h
-  choose A e using fun n => ((c.preimage (sigma_mk_injective (i := n))).insert ⊤).exists_eq_range (Set.insert_nonempty ..)
-  have m (n i) : A n i = ⊤ ∨ ⟨n, A n i⟩ ∈ s := (e n).ge ⟨i, rfl⟩
-  refine ⟨A, fun n i => ?_, le_antisymm (Nullstellensatz.Family.field_le.2 fun n i => ?_) (iSup₂_le fun X x => SubField.single_le.2 ?_)⟩
-  · exact (m n i).elim (· ▸ Class.top _) fun h => have ⟨S, o⟩ := fin _ h; ⟨S, S.finite_toSet, o⟩
-  · exact (m n i).elim (· ▸ Class.top _) fun h => SubField.single_le.1 (le_iSup₂_of_le _ h le_rfl)
-  · obtain ⟨i, h⟩ := (e X.1).le (.inr x)
-    exact h ▸ Nullstellensatz.Family.mem_field (B := A) _ i
-
 variable [KeepsPrimes] [KeepsSteps] [HasSteadyGenerators] [NoNewCovers] [Integers.Large L]
 
 theorem no_new_covers (a : IsAbsolute N) (fin : ∀ t, finitary (Θ.A t)) (hard : Hard (constants L)) :
@@ -108,18 +97,5 @@ theorem transfer (Θ : Integers.Theta L) (hard : Hard (constants L)) : ∃ k ≤
   obtain ⟨_, g⟩ := ConstantsDecide.out e' (e'.range_le.2 n') a₂ a₃
   obtain ⟨_, i⟩ := same' a' a₃
   exact same.trans (.of_morphisms a₂ a' f (g.comp i))
-
-theorem theorem1_of_claims : Statement.HardFieldTransfer := fun L _ _ Θ hard => by
-  obtain ⟨k, l, part, -, h⟩ := transfer Θ hard
-  obtain ⟨A, fin, rfl⟩ := exists_family part
-  refine ⟨A, fun n i => ⟨l (A.mem_field n i), fin n i⟩, fun L' _ _ Θ' _ _ _ c => ?_⟩
-  obtain ⟨A', neutral, type⟩ := Spectator.exists_copy c
-  obtain ⟨j, e⟩ := Nullstellensatz.Family.exists_partialFieldEmb_of_type_eq type
-  have : A.field ≤ ((constants L').preimage j.toSitedFieldEmbedding).image A.field.incl := A.field_le.2 fun n i =>
-    have ⟨Y, y⟩ := SubField.exists_incl _ (A.mem_field n i)
-    ⟨Y, show Neutral (j (A.field.incl Y)) by rw [y, e]; exact neutral n i, y⟩
-  refine h Θ' ⟨j, fun _ _ _ x => ?_⟩
-  obtain ⟨Y, y, rfl⟩ := this x
-  exact y
 
 end LanglandsGroupTheory

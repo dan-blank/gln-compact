@@ -80,10 +80,6 @@ theorem euler_eq_fwdDiff (fin : ∀ k ≤ r + 1, T.length μ (a + k • x.unit) 
 
 variable {T}
 
-theorem Regular.fwdDiff {W} (h : T.Regular x W) (m : a ∈ W) (fin : ∀ k ≤ r + 1, T.length μ (a + k • x.unit) ≠ ⊤) :
-    (fwdDiff x.unit)^[r + 1] (T.len μ) a = 0 := by
-  simpa [-iterate_succ, T.euler_eq_fwdDiff μ fin] using (T.euler_le μ).trans_eq (h.koszulDefect_eq_zero_of_regular μ m)
-
 theorem euler_add {φ : S.Hom T} {ψ : T.Hom U} (dd : ∀ m, T.koszul s d (T.koszul s d m) = 0) (h : ∀ V, Short φ ψ (d V))
     (a : S.homology μ s d ≠ ⊤) (b : T.homology μ s d ≠ ⊤) (c : U.homology μ s d ≠ ⊤) : T.euler μ s d = S.euler μ s d + U.euler μ s d := by
   let g : (∀ V, S (d V)) →ₗ[Λ] ∀ V, T (d V) := .pi fun V => φ _ ∘ₗ .proj V

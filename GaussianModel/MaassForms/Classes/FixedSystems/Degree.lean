@@ -124,19 +124,12 @@ private theorem of_rational (x : V.family.Rational fun _ => X) (i) :
 
 theorem Fixed.rational (x : V.Fixed X) : V.family.Rational fun _ => X := x.bounded.rational
 
-theorem fixed_iff_rational : V.Fixed X ↔ V.family.Rational fun _ => X := ⟨Fixed.rational, fun x =>
-  let ⟨_, o⟩ := x.over.exists
-  ⟨o, V.finiteHeight_iff₂.2 ⟨V.field.inf (V.const_le o.source) o.kernel, fun i => (of_rational x i).1⟩⟩⟩
-
 @[simp] theorem height_products (X : Sys Ω) (i) : V.products.height (fun _ => X) i = fun _ => (V.var i).degree X :=
   funext fun _ => div_one ((V.var i).degree X)
 
 theorem Fixed.deg_eq (x : V.Fixed X) (i) : V.family.deg (fun _ => X) i = (V.var i).degree X := by
   refine le_antisymm (by simpa using x.bounded.deg_le i) ?_
   rw [Curve.Var.degree, div_le_iff₀ x.over.pos]; exact (of_rational x.rational i).2
-
-theorem Fixed.tight (x : V.Fixed X) : V.products.Tight fun _ => X :=
-  ⟨x.rational, x.bounded.fixed, fun i => show Tendsto (V.products.height (fun _ => X) i) _ _ by rw [height_products, x.deg_eq]; exact tendsto_const_nhds⟩
 
 theorem degree_cls (x : V.Fixed X) (i) : V.family.degree i (V.cls X) = (V.var i).degree X :=
   have : Nonempty ι := ⟨i⟩; (Varieties.degree_cls x.rational i).trans (x.deg_eq i)
@@ -149,16 +142,6 @@ theorem cls_prod {α : Type*} {s : Finset α} {X : α → Sys Ω} (x : ∀ a ∈
   induction s using Finset.cons_induction with
   | empty => simp
   | cons a s n h => rw [Finset.forall_mem_cons] at x; rw [Finset.prod_cons, Finset.sum_cons, cls_mul x.1 (.prod x.2), h x.2]
-
-theorem cls_mix {α : Type} [Fintype α] {p : α → ℝ} {Z : α → Sys Ω} (h : X.IsMix V.const p Z) (r : 0 < X.rank) (z : ∀ a, V.Fixed (Z a)) :
-    V.cls X = ∑ a, p a • V.cls (Z a) := Varieties.cls_mix (fun a => (z a).rational) (.of_forall fun _ => h) tendsto_const_nhds
-
-theorem Fixed.exists_smul (x : V.Fixed X) {t : ℝ} (h : 0 ≤ t) :
-    ∃ Y, V.Fixed Y ∧ V.cls Y = t • V.cls X ∧ ∀ F, V.const ≤ F → X.Over V.const F → Y.Over V.const F := by
-  obtain ⟨m, l⟩ := exists_nat_gt t
-  obtain ⟨Y, y, e, -⟩ := x.exists_rpow h l
-  refine ⟨Y, y, ?_, fun F l o => e.over l fun _ => o.pow _⟩
-  rw [cls_mix e y.over.pos fun _ => x.pow _]; simp [cls_pow x, smul_smul, div_mul_cancel₀ _ (h.trans_lt l).ne']
 
 end Product
 end Maass

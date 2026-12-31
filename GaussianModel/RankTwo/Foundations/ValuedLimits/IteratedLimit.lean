@@ -70,9 +70,5 @@ theorem top_le_iff_tendsto (n : c ≤ a) : b ≤ c ↔ ∀ θ > 0, Tendsto (g ·
   ⟨fun e _ p => ((h.le_top p).trans e).antisymm (n.trans (h.bot_le p)) ▸ h.tendsto p,
     fun e => h.top_le_iff.2 fun θ p _ q => (e θ p).eventually_le_const (by linarith)⟩
 
-theorem le_bot_iff_tendsto (n : b ≤ c) : c ≤ a ↔ ∀ θ > 0, Tendsto (g · θ) l (𝓝 c) :=
-  ⟨fun e _ p => ((h.le_top p).trans n).antisymm (e.trans (h.bot_le p)) ▸ h.tendsto p,
-    fun e => h.le_bot_iff.2 fun θ p ε q => ((e θ p).add_const ε).eventually_const_le (by linarith)⟩
-
 end Depths
 end RankTwoForms

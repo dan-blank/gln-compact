@@ -55,8 +55,6 @@ theorem exists_scaling (k : ρ'.Obeys 𝒯) :
     | true => ⟨s', fun e => n ((Scaling.app_bijective _).1 (e.trans (Scaling.app_zero _).symm))⟩) A c
   exact ⟨Y, (e false).trans (congrArg (ρ.v.shade · c _) (Scaling.one_app _)), e true⟩
 
-theorem exists_agrees (k : ρ'.Obeys 𝒯) : ∃ τ : Scaling G, (∀ g, τ.aut (ρ.aut g) = ρ'.aut g) ∧ ρ.Agrees ρ' τ := (h.exists_scaling k).imp fun _ => And.right
-
 theorem agrees_conj (φ) : ∃ τ : Scaling G, τ.scale = (𝓕.scaling φ).scale ∧ (∀ g, τ.aut (ρ.aut g) = ρ.aut ((𝓕.scaling φ).aut g)) ∧ ρ.Agrees (ρ.conj φ) τ :=
   (h.exists_scaling (h.conj φ)).imp fun τ k => ⟨scale_of_fails (ρ := ρ) τ.scale_pos fun t p => congrFun₂ (k.1 t p), k.2⟩
 

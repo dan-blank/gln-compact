@@ -34,9 +34,6 @@ theorem atLegs_base (h : R.base X) : R.atLegs t X = udiag 𝒰 L (R.emb X) := by
 @[simp] theorem atLegs_value {e} (g m) : R.atLegs t (S.value g m e) = ulim 𝒰 fun i => Y.member (.ofPoint g (l i).1 (l i).2 e) m := by
   unfold atLegs; exact (R.exists_atLegs t).choose_spec.2 g m e
 
-theorem atLegs_fixed {e} (g) : R.atLegs t (S.fixed g e) = ulim 𝒰 fun i => Y.val (.ofPoint g (l i).1 (l i).2 e) := by
-  rw [← S.value_one, atLegs_value]; simp [Rules.member, Member.problem, Problem.ofPoint]
-
 theorem atLegs_act (u : Member) (e : ∀ᶠ i in 𝒰, l' i = (u.leg 0 * (l i).1, u.leg 1 * (l i).2)) (c : S.const X) :
     R.atLegs t (S.act u X) = R.atLegs t' X := by
   refine R.ext_const ((R.atLegs t).comp ((S.act u).toPartialFieldEmb _) fun _ _ _ => S.const_act u) _ (fun X x => ?_) (fun g m _ => ?_) c
@@ -59,9 +56,6 @@ theorem atLegs_mirror (e : ∀ᶠ i in 𝒰, l' i = (l i).swap) (c : S.const X) 
   rw [e, ← flip_ofPoint]
   exact Y.val_eq (near_flip m rfl)
 
-theorem atLegs_congr (e : ∀ᶠ i in 𝒰, l' i = l i) (c : S.const X) : R.atLegs t X = R.atLegs t' X := by
-  simpa using R.atLegs_act t t' 1 (by simpa using e) c
-
 end
 
 variable (t : Tendsto P 𝒰 (genericLimit B))
@@ -74,9 +68,6 @@ theorem exists_atProblems : ∃ σ : SitedFieldEmbedding Ω (FieldUltrapower �
 
 @[irreducible] def atProblems : SitedFieldEmbedding Ω (FieldUltrapower 𝒰 L) := (R.exists_atProblems t).choose
 
-theorem atProblems_base (h : R.base X) : R.atProblems t X = udiag 𝒰 L (R.emb X) := by
-  unfold atProblems; exact (R.exists_atProblems t).choose_spec.1 ι X h
-
 @[simp] theorem atProblems_letter (x) : R.atProblems t (S.letter x) = ulim 𝒰 fun i => Y.letter (P i) x := by
   unfold atProblems; exact (R.exists_atProblems t).choose_spec.2 x
 
@@ -84,12 +75,5 @@ theorem atProblems_base (h : R.base X) : R.atProblems t X = udiag 𝒰 L (R.emb 
 
 protected instance hasLim (e : R.Expr ι) : HasLim fun i => R.eval e (P i) :=
   (hasLim_eval (s := fun _ => Unit) (E := fun _ => L) (j := fun _ => R.emb) (B := fun i => Y.letter (P i)) e :)
-
-theorem atProblems_generic (e : R.Expr ι) : R.atProblems t (R.generic e) = ulim 𝒰 fun i => R.eval e (P i) :=
-  map_eval (j := fun _ => R.emb) _ (fun _ _ _ x => by simp [R.atProblems_base t x]) (R.atProblems_letter t) e
-
-theorem atProblems_const (t' : Tendsto (fun i => ((P i).s, (P i).w)) 𝒰 genericLegs) (c : S.const X) : R.atProblems t X = R.atLegs t' X :=
-  R.ext_const ((R.atProblems t).toPartialFieldEmb _) _ (fun _ x => (R.atProblems_base t x).trans (R.atLegs_base t' x).symm)
-    (fun g m e => (R.atProblems_letter t (some ⟨g, e⟩, m)).trans (R.atLegs_value t' g m).symm) c
 
 end RankTwoForms.Members.Realises

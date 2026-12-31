@@ -75,25 +75,6 @@ theorem exists_far (two : 2 ≤ n) (hx : x ∈ dom n) (C) : ∃ a, yAt (x.1, x.2
   · rw [yAt_eq]; simp only [b]; exact mul_eq_zero_of_right _ k
   · rw [div_mul_cancel₀ _ r.ne']; linarith [le_abs_self C]
 
-theorem Bdd.retract {V : ι → Forms n} (h : Bdd (dom n) w fun i => V i) {K L} (c : IsCompact K) (s : K ⊆ dom n) (l : IsCompact L)
-    (z : ∀ b ∈ L, b ≠ 0) : ∃ C ≥ 0, ∀ i, ∀ b ∈ L, ∀ x ∈ K, ‖V i x - V i (Capelli.retract b x)‖ ≤ C * |w i| * (‖detAt x - b‖ + ‖yAt x‖) := by
-  have o : ContinuousOn (fun z : ℂ × Point n => Capelli.retract z.1 z.2) (L ×ˢ K) :=
-    fun z m => (Capelli.contDiffAt_retract (z := z) (s m.2)).continuousAt.continuousWithinAt
-  obtain ⟨C, p, a⟩ := h.lipschitz (c.union ((l.prod c).image_of_continuousOn o))
-    (Set.union_subset s (by rintro _ ⟨y, m, rfl⟩; exact Capelli.retract_mem (s m.2) (z _ m.1)))
-  let u (x : Point n) : Point n := (fun i k => (invDetCoef * pC i * Capelli.qRowCoef k : Coef n) x, 0, fun k => Capelli.qRowCoef k x)
-  have k (h : Coef n) : ContinuousOn h K := fun x m => (h.smooth x (s m)).continuousAt.continuousWithinAt
-  obtain ⟨D, d⟩ := c.exists_bound_of_continuousOn (f := u)
-    ((continuousOn_pi.2 fun _ => continuousOn_pi.2 fun _ => k _).prodMk (continuousOn_const.prodMk (continuousOn_pi.2 fun _ => k _)))
-  refine ⟨C * |D|, by positivity, fun i b m x hx => (a i x (.inl hx) _ (.inr ⟨(b, x), ⟨m, hx⟩, rfl⟩)).trans ?_⟩
-  have e : x - Capelli.retract b x = (detAt x - b) • ((u x).1, 0) + yAt x • (0, (u x).2) := by
-    have := (s hx).2
-    ext <;> simp [Capelli.retract_eq, u]; field_simp; ring
-  have t := norm_prod_le_iff.1 ((d x hx).trans (le_abs_self D))
-  have : ‖x - Capelli.retract b x‖ ≤ ‖detAt x - b‖ * |D| + ‖yAt x‖ * |D| := by
-    grw [e, norm_add_le, norm_smul, norm_smul]; gcongr <;> simp [t.1, t.2]
-  grw [this]; linarith
-
 variable [NeZero n]
 
 theorem trimmed_maps : trimmed T ∈ maps n scale rate := Maps.mk fun j _ _ f => by
@@ -153,15 +134,6 @@ theorem normal_tube : Bdd (dom n) (fun a : ι × ℕ => w a.1 * rate a.2)
     ← s.summable.sum_add_tsum_nat_add a.2, sum_sub_distrib, sum_congr rfl e, thomAt, Module.End.mul_apply, mul_inv_cancel₀ (scale_ne _), dil_one]
   abel
 
-theorem residue_bdd : Bdd (dom n) w fun i => residue T (V i) (F i) :=
-  ((v.sub (h.op (thom_mem IsForm.diffOps))).sub ((normal_tube (T := T) v h f).index (·, 0) 1 (by simp [rate]))).congr
-    fun i x _ => by simp [normal, greenForm]
-
-theorem normal_bdd : Bdd (dom n) (fun a : ι × ℕ => w a.1) fun a => dil (scale a.2) (normal T (V a.1) (F a.1) a.2) :=
-  ((((h.op (thom_mem IsForm.diffOps)).add (residue_bdd (T := T) v h f)).reindex Prod.fst).add ((normal_tube (T := T) v h f).index id 1 fun a => by
-    simpa [abs_of_pos (rate_pos _)] using mul_le_of_le_one_right (abs_nonneg (w a.1))
-      (show rate a.2 ≤ 1 from pow_le_one₀ (by norm_num) (by norm_num)))).congr fun i x _ => by simp
-
 end
 
 theorem value_normal {V F : Forms n} (f : IsFlat F) (W : Wide T F) (M) (hx : x ∈ dom n) (v : V - source F ∈ ideal n (detAt x) 0)
@@ -197,30 +169,5 @@ theorem IsFlat.residue_eq {V F : Forms n} (f : IsFlat F) (W : Wide T F) (two : 2
     rw [← dil_residue (T := T) V F 0, discardDyTerms_dil_zero]; simp [dil_apply, zoom_apply]
   refine norm_le_zero_iff.1 (ge_of_tendsto' (mul_zero D ▸ summable_rate.tendsto_atTop_zero.const_mul D) fun M => ?_)
   simpa [z (value_normal f W M m v y l), z (value_thom m y (by linarith [W.1]) F), e, abs_of_pos (rate_pos _)] using d ((), M)
-
-theorem normal_near (two : 2 ≤ n) {V F : ι → Forms n} {b : ι → ℂ} {L} (v : Bdd (dom n) w fun i => V i) (h : Bdd (dom n) w fun i => F i)
-    (f : ∀ i, IsFlat (F i)) (l : IsCompact L) (z : ∀ b ∈ L, b ≠ 0) (m : ∀ i, b i ∈ L) (g : ∀ i, V i - source (F i) ∈ ideal n (b i) 0)
-    (W : ∀ i, Wide T (F i)) : ∀ K ⊆ dom n, IsCompact K → ∃ C, ∀ i M, ∀ x ∈ K,
-      ‖dil (scale M) (normal T (V i) (F i) M) x - thom (F i) x‖ ≤ C * |w i| * (‖detAt x - b i‖ + rate M) ∧
-      (T + 1 < rho (Capelli.retract (b i) x) → ‖discardDyTerms (dil (scale M) (normal T (V i) (F i) M)) x‖ ≤ C * |w i| * (‖detAt x - b i‖ + ‖yAt x‖)) := by
-  intro K s c
-  obtain ⟨A, a0, a⟩ := (normal_tube (T := T) v h f).base.le K c s
-  obtain ⟨B, r0, r⟩ := (residue_bdd (T := T) v h f).retract (c.image (zoom 0).continuous) (by rintro _ ⟨x, k, rfl⟩; exact (zoom_mem ..).2 (s k)) l z
-  obtain ⟨C, d0, d⟩ := ((normal_bdd (T := T) v h f).op discardDyTerms_diffOps).retract c s l z
-  refine ⟨max (max A B) C, fun i M x hx => ⟨?_, fun u => ?_⟩⟩
-  · have o : zoom 0 x ∈ dom n := (zoom_mem ..).2 (s hx)
-    have r := r i _ (m i) _ ⟨x, hx, rfl⟩
-    have a := a (i, M) x hx
-    rw [(f i).residue_eq (W i) two (Capelli.retract_mem o (z _ (m i))) (by rw [Capelli.detAt_retract o]; exact g i),
-      show residue T (V i) (F i) (zoom 0 x) = residue T (V i) (F i) x by rw [← dil_residue (T := T) _ _ 0]; simp [dil_apply, zoom_apply]] at r
-    simp only [sub_zero, detAt_zoom, yAt_zoom, Complex.ofReal_zero, zero_mul, norm_zero, add_zero, abs_mul, abs_of_pos (rate_pos _),
-      Forms.sub_apply, ← mul_assoc] at a r
-    have := (rate_pos M).le
-    grw [norm_le_norm_add_norm_sub' _ (residue T (V i) (F i) x), a, r, mul_add]
-    gcongr <;> simp
-  · have d := d (i, M) _ (m i) x hx
-    rw [show discardDyTerms _ (Capelli.retract (b i) x) = 0 from iY_eq_zero_of_eq_zero _ (iY_eq_zero_of_eq_zero _ (value_normal (f i) (W i) M (Capelli.retract_mem (s hx) (z _ (m i)))
-      (by rw [Capelli.detAt_retract (s hx)]; exact g i) (Capelli.yAt_retract (s hx) (z _ (m i))) u)), sub_zero] at d
-    exact d.trans (by gcongr; simp)
 
 end FormsAsCovers.Infinity.Thom

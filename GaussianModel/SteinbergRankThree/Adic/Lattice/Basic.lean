@@ -15,10 +15,6 @@ theorem ordLat_congr (e : ∀ᶠ i in σ.𝒰, Y i = Z i) : ordLat K R Y = ordLa
 
 theorem lies_ordLat (Y : ∀ i, Submodule 𝕜.int (n i → Cl)) : Lies R.sites (ordLat K R Y) := Lies.act (lies_ball ..) (on_blockMap ..)
 
-theorem move_ordLat (g) (Y : ∀ i, Submodule 𝕜.int (n i → Cl)) : move g (ordLat K R Y) = ordLat K (R.move g) Y := by simp [ordLat, move_act]
-
-theorem ordLat_within_ball (Y : ∀ i, Submodule 𝕜.int (n i → Cl)) : ordLat K R Y ≲ ball 0 := Bop.act_toMap_within _
-
 variable [∀ i, Fintype (ι i)] [∀ i, Fintype (n i)]
 
 theorem act_blockMap_mono {b : ∀ i, Matrix (m i) (l i) Cl} (h : Ordinary a) (k : ∀ᶠ i in σ.𝒰, 𝕜.columns (b i) ≤ 𝕜.columns (a i)) :
@@ -102,21 +98,6 @@ theorem ordLat_inf_comap (y : IsOrdLat Y) (w : IsOrdLat W) (h : OrdOver 𝕜 a) 
     (key (k.mono fun _ k => ⟨k.1, k.2.2.1⟩) ((mem_act _).2 ⟨_, int ((mem_act _).2 ⟨_, s, rfl⟩), rfl⟩))
   rw [split]; simpa using this
 
-theorem ordLat_inf (y : IsOrdLat Y) (z : IsOrdLat Z) (d : DiscreteMod Y Z) : (ordLat K R fun i => Y i ⊓ Z i) = ordLat K R Y ⊓ ordLat K R Z := by
-  classical
-  have e (i) : 𝕜.lin (1 : Matrix (n i) (n i) Cl) = .id := LinearMap.ext (by simp)
-  refine (le_inf (ordLat_mono R y (by simp)) (ordLat_mono R z (by simp))).antisymm ?_
-  have := ordLat_inf_comap (K := K) R y z .one (by simpa [e])
-  simp only [e, Submodule.comap_id] at this
-  rw [this]; exact inf_le_inf_left _ (act_le_iff.1 (act_ordLat_le R z z .one (by simp)))
-
-theorem ordLat_smul (y : IsOrdLat Y) (k : ∀ i, c i ∈ 𝕜) (e : ‖scalarOp K c‖ = (ℓ : ℝ) ^ (-t)) (h : ∀ᶠ i in σ.𝒰, ∀ w, w ∈ Z i ↔ ∃ v ∈ Y i, c i • v = w)
-    (o : OrdScalar c := by fun_prop) : ordLat K R Z = twist t (ordLat K R Y) := by
-  obtain ⟨a, b, f⟩ := y.exists_columns
-  rw [ordLat_eq R b f, ← act_blockMap_smul R e _ o b.ordinary]
-  refine ordLat_eq R (b.smul o k) (h.mp (f.mono fun i f h => ?_))
-  ext; simp [h, ← f, mem_columns, smul_mulVec]
-
 theorem twist_ordLat_le (y : IsOrdLat Y) (z : IsOrdLat Z) (k : ∀ i, c i ∈ 𝕜) (e : ‖scalarOp K c‖ = (ℓ : ℝ) ^ (-t))
     (h : ∀ᶠ i in σ.𝒰, ∀ v ∈ Y i, c i • v ∈ Z i) (o : OrdScalar c := by fun_prop) : twist t (ordLat K R Y) ≤ ordLat K R Z := by
   obtain ⟨a, b, f⟩ := y.exists_columns
@@ -128,11 +109,6 @@ theorem ellPow_natCast (C : ℕ) (i : σ) : ellPow C i = ℓ ^ (C * σ.N i) := b
 theorem ordLat_within (y : IsOrdLat Y) (z : IsOrdLat Z) (d : DiscreteMod Y Z) : ordLat K R Y ≲ ordLat K R Z :=
   let ⟨C, h⟩ := d.exists_smul y
   ⟨_, twist_ordLat_le R y z (by simp) (norm_scalarOp_ellPow C) (by simpa [ellPow_natCast, Subring.smul_def] using h)⟩
-
-theorem ordLat_le_ball (y : IsOrdLat Y) (h : ∀ᶠ i in σ.𝒰, ∀ v ∈ Y i, ∀ u, ‖v u‖ ≤ ((ℓ : ℝ) ^ (-t)) ^ σ.N i) : ordLat K R Y ≤ ball t := by
-  obtain ⟨a, b, f⟩ := y.exists_columns
-  rw [ordLat_eq R b f]
-  exact Bop.act_toMap_le (norm_ordBlocks_le R (by positivity) (h.mp (f.mono fun i f h u v => h ((a i).col v) (f.le (col_mem _ v)) u)))
 
 theorem ordLat_cube [∀ i, DecidableEq (ι i)] (one : ordOp K R (fun _ => 1) = 1) (k : ∀ i, c i ∈ 𝕜) (e : ‖scalarOp K c‖ = (ℓ : ℝ) ^ (-t))
     (o : OrdScalar c := by fun_prop) : (ordLat K R fun i => 𝕜.cube (n i) (c i)) = ball t := by

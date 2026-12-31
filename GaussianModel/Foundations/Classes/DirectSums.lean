@@ -37,7 +37,6 @@ theorem inter_le (X : α → L.Sub ι) (a : α) : inter X ≤ X a := fun _ h => 
 theorem inter_eq_inf [Fintype α] (X : α → L.Sub ι) : inter X = Finset.univ.inf X := by ext; simp
 @[gcongr] theorem inter_mono {X Y : α → L.Sub ι} (h : ∀ a, X a ≤ Y a) : inter X ≤ inter Y :=
   le_inter_iff.2 fun a => (inter_le X a).trans (h a)
-theorem comap_inter (f : Mat κ ι) (X : α → L.Sub ι) : (inter X).comap f = inter fun a => (X a).comap f := by ext; simp
 theorem comap_finsetInf (f : Mat κ ι) (s : Finset β) (X : β → L.Sub ι) : (s.inf X).comap f = s.inf fun a => (X a).comap f := by ext; simp
 theorem map_finsetSup (f : Mat ι κ) (s : Finset β) (X : β → L.Sub ι) : (s.sup X).map f = s.sup fun a => (X a).map f := by
   induction s using Finset.cons_induction <;> simp [*, map_sup]
@@ -97,7 +96,6 @@ theorem map_copair_prod (f : Mat ι μ) (g : Mat κ μ) : (X.prod Y).map (f.copa
   simp only [prod_eq_sup, map_sup, map_map]; congr 2 <;> ext <;> simp
 theorem prod_map (f : Mat ι ι') (g : Mat κ κ') : (X.map f).prod (Y.map g) = (X.prod Y).map (f.prod g) := by
   simp only [prod_eq_sup, map_sup, map_map]; congr 2 <;> ext <;> simp
-theorem prod_comap (f : Mat ι' ι) (g : Mat κ' κ) : (X.comap f).prod (Y.comap g) = (X.prod Y).comap (f.prod g) := by ext; simp
 theorem prod_comm : (X.prod Y).reindex (.sumComm ι κ) = Y.prod X := by ext; simp [and_comm]
 theorem inf_eq_comap : X ⊓ X' = (X.prod X').comap (.pair 1 1) := by ext; simp
 variable {X X' Y Y'}
@@ -117,7 +115,6 @@ theorem sigma_inf : (sigma fun a => X a ⊓ Y a) = sigma X ⊓ sigma Y := by ext
 theorem sigma_sup : (sigma fun a => X a ⊔ Y a) = sigma X ⊔ sigma Y := by
   ext x; simp only [mem_sigma, mem_sup_iff_sub]
   exact ⟨fun h => by choose y h h' using h; exact ⟨fun p => y p.1 p.2, h, h'⟩, fun ⟨y, h, h'⟩ a => ⟨_, h a, h' a⟩⟩
-theorem sigma_comap (f : ∀ a, Mat (κ a) (ι a)) : (sigma fun a => (X a).comap (f a)) = (sigma X).comap (.sigma f) := by ext; simp
 theorem sigma_map (f : ∀ a, Mat (ι a) (κ a)) : (sigma fun a => (X a).map (f a)) = (sigma X).map (.sigma f) := by
   ext x; simp only [mem_sigma, mem_map]
   exact ⟨fun h => by choose y h h' using h; exact ⟨fun p => y p.1 p.2, h, by simp [h']⟩, fun ⟨y, h, h'⟩ a => ⟨_, h a, by simp [← h']⟩⟩
@@ -147,7 +144,6 @@ theorem pi_map (f : α → Mat ι κ) : (pi fun a => (X a).map (f a)) = (pi X).m
   exact ⟨fun h => by choose y h h' using h; exact ⟨fun p => y p.1 p.2, h, by simp [h']⟩, fun ⟨y, h, h'⟩ a => ⟨_, h a, by simp [← h']⟩⟩
 @[simp] theorem map_pull_pi (a : α) : (pi X).map (.pull (a, ·)) = X a := by
   rw [pi_eq_sigma, map_reindex_eq, ← map_pull_sigma X a]; congr 1; ext; simp
-theorem comap_tuple_pi (f : α → Mat κ ι) : (pi X).comap (.tuple f) = inter fun a => (X a).comap (f a) := by ext; simp
 theorem inter_eq_comap : inter X = (pi X).comap (.pull Prod.snd) := by ext; simp
 theorem map_sumFst_pi [Fintype α] : (pi X).map (.sumFst α) = Finset.univ.sup X := by
   ext x; simp only [mem_pi, mem_map, mem_finsetSup, Mat.sumFst_app, Finset.sum_fn]
@@ -182,10 +178,6 @@ theorem left_inf : (X ⊓ X').left κ = X.left κ ⊓ X'.left κ := by simp only
 theorem left_sup : (X ⊔ X').left κ = X.left κ ⊔ X'.left κ := by simp only [left_eq_right, right_sup, reindex_sup]
 theorem pow_inf : (Q ⊓ Q').pow κ = Q.pow κ ⊓ Q'.pow κ := by simp only [pow_eq_right, right_inf, reindex_inf]
 theorem pow_sup : (Q ⊔ Q').pow κ = Q.pow κ ⊔ Q'.pow κ := by simp only [pow_eq_right, right_sup, reindex_sup]
-theorem right_finsetInf (X : β → L.Sub ι) : (s.inf X).right κ = s.inf fun a => (X a).right κ := by
-  induction s using Finset.cons_induction <;> simp [*, right_inf]
-theorem right_finsetSup (X : β → L.Sub ι) : (s.sup X).right κ = s.sup fun a => (X a).right κ := by
-  induction s using Finset.cons_induction <;> simp [*, right_sup]
 theorem left_finsetInf (X : β → L.Sub ι) : (s.inf X).left κ = s.inf fun a => (X a).left κ := by
   induction s using Finset.cons_induction <;> simp [*, left_inf]
 theorem left_finsetSup (X : β → L.Sub ι) : (s.sup X).left κ = s.sup fun a => (X a).left κ := by

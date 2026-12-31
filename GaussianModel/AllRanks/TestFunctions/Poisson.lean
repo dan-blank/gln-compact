@@ -65,11 +65,6 @@ end
 theorem summable_rat {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : Test ι E) : Summable fun t => ‖φ (rat t)‖ :=
   ((summable_ratHeight ι).mul_right _).of_nonneg_of_le (fun _ => norm_nonneg _) φ.norm_rat_le
 
-variable (ι E) in
-theorem tsum_rat_le [NormedSpace ℝ E] : ∃ C > 0, ∀ φ : Test ι E, ∑' t, ‖φ (rat t)‖ ≤ C * φ.gauge (Fintype.card ι * 4) :=
-  ⟨max (∑' t : ι → ℚ, (ratHeight t ^ 4)⁻¹) 1, by simp, fun φ => (hasSum_le φ.norm_rat_le φ.summable_rat.hasSum ((summable_ratHeight ι).hasSum.mul_right _)).trans
-    (mul_le_mul_of_nonneg_right (le_max_left ..) (φ.gauge_nonneg _))⟩
-
 theorem summable_affine [NormedSpace ℝ E] [DecidableEq ι] (φ : Test ι E) (g : GL ι 𝔸) (v) : Summable fun t => ‖φ (g.1 *ᵥ rat t + v)‖ := by
   simpa using (g⁻¹ • translate (-v) φ).summable_rat
 

@@ -11,7 +11,6 @@ def en (h : C(X, ℝ)) : ℝ := √(Δ h h)
 
 theorem energyNorm_nonneg (h : C(X, ℝ)) : 0 ≤ en h := Real.sqrt_nonneg _
 theorem energyNorm_sq (d : h ∈ D X) : en h ^ 2 = Δ h h := Real.sq_sqrt (Δ_nonneg d)
-theorem energyNorm_smul (c : ℝ) (h : C(X, ℝ)) : en (c • h) = |c| * en h := by simp [en, ← mul_assoc, Real.sqrt_mul (mul_self_nonneg c), Real.sqrt_mul_self_eq_abs]
 theorem Δ_apply_one (d : h ∈ D X) : Δ h 1 = 0 := by simp [Δ_symm d one_mem_D]
 
 theorem abs_Δ_le (a : g ∈ D X) (b : h ∈ D X) : |Δ g h| ≤ en g * en h :=

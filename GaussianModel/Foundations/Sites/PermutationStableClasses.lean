@@ -108,15 +108,6 @@ theorem of_inf_pow (i : Indep X Q) (n : Q ≠ ⊥) (m : P (X ⊓ Q.pow ι)) : P 
 
 theorem of_sup_pow (i : Indep X Q) (n : Q ≠ ⊤) (m : P (X ⊔ Q.pow ι)) : P X := h.of_layer .top_right i n.lt_top (by simpa [sup_comm] using m)
 
-theorem of_tens (i : Indep X Y) (n : Y ≠ ⊥) (m : P (X.tens Y)) : P X := by
-  obtain ⟨k, n⟩ : ∃ k, Y.map (.pull fun _ : Unit => k) ≠ ⊥ := by
-    contrapose! n
-    exact le_bot_iff.1 fun y m => mem_bot.2 (funext fun k => by simpa using congrFun (mem_bot.1 ((n k).le ⟨y, m, rfl⟩)) ())
-  refine h.of_inf_pow (by indep) n ?_
-  rw [← tens_unit, tens_map i]; in_class
-
-theorem of_tens_right (i : Indep X Y) (n : X ≠ ⊥) (m : P (X.tens Y)) : P Y := h.of_tens i.symm n (tens_comm X Y ▸ P.reindex m)
-
 end Class.IsCopyClosedClass
 
 namespace Class.Ample

@@ -35,30 +35,6 @@ theorem isProj_linEmb [Fintype ι] (φ : R →ₒ E) {X : (lin R).Sub ι} {e : M
   · obtain ⟨c, l⟩ := mem_line.1 (linEmb_line φ (a i) ▸ l)
     ext j; rw [← l, ← congrFun (fix _ (line_le.1 (Finset.le_sup (f := fun i => line (a i)) m))) j]; simp [mulVec, dotProduct, ← l, Finset.sum_mul, mul_assoc]
 
-theorem lat_mono {X Y : (lin E).Sub ι} (l : X ≤ Y) : lat X ≤ lat Y := fun x m => by rw [mem_lat] at m ⊢; exact l m
-
-theorem lat_linEmb_sup {φ : R →ₒ E} (int : ∀ a, 0 ≤ v (φ a)) (X Y : (lin R).Sub ι) : lat (linEmb φ (X ⊔ Y)) = lat (linEmb φ X) ⊔ lat (linEmb φ Y) := by
-  have := Fintype.ofFinite ι
-  obtain ⟨e, mem, fix⟩ := exists_projection (X ⊔ Y)
-  have h := isProj_linEmb φ (fun _ _ => int _) mem fix
-  choose a p b q sum using fun j => Lin.Sub.mem_sup.1 (mem j)
-  have part {Z : (lin R).Sub ι} {a : ι → ι → R} (p : ∀ j, a j ∈ Z) (x : ι → 𝒪 E) : ∃ y ∈ lat (linEmb φ Z), ∀ i, (y i : E) = ∑ j, φ (a j i) * x j := by
-    refine ⟨fun i => .mk (∑ j, φ (a j i) * x j) (le_v_sum fun j _ => v_mul_nonneg (int _) (x j).v_nonneg), ?_, fun _ => rfl⟩
-    rw [mem_lat]; exact mulVec_mem (e := .of fun i j => φ (a j i)) (fun j => mem_linEmb φ (p j)) fun j => x j
-  refine le_antisymm (fun x m => ?_) (sup_le (lat_mono ((linEmb φ).mono le_sup_left)) (lat_mono ((linEmb φ).mono le_sup_right)))
-  obtain ⟨y, p, r⟩ := part p x
-  obtain ⟨z, q, s⟩ := part q x
-  rw [mem_lat] at m
-  rw [Submodule.mem_sup]; refine ⟨y, p, z, q, funext fun i => 𝒪.ext (.trans ?_ (congrFun (h.fix m) i))⟩
-  simp [r, s, mulVec, dotProduct, ← fun j => congrFun (sum j) i, add_mul, Finset.sum_add_distrib]
-
-theorem exact_linEmb {φ : R →ₒ E} (int : ∀ a, 0 ≤ v (φ a)) : Exact (linEmb φ) := fun θ ι _ X Y => by
-  have k := excess_reduction_eq_len (θ := θ) (linEmb φ (X ⊔ Y)) (linEmb φ Y)
-  rw [lat_linEmb_sup int, Len.sup_left, Len.eq_zero (show lat (linEmb φ Y) ≤ lat (linEmb φ X) ⊔ (mulϖ θ.1 ⊤ ⊔ lat (linEmb φ Y)) from
-    le_sup_of_le_right le_sup_right), add_zero, ← excess_reduction_eq_len,
-    ENNReal.ofReal_eq_ofReal_iff (mul_nonneg θ.2.le (exc_nonneg ..)) (mul_nonneg θ.2.le (exc_nonneg ..)), mul_right_inj' θ.2.ne'] at k
-  rw [← k, excess_of_ge₂ ((red θ).mono ((linEmb φ).mono le_sup_right))]; simp only [Spec.rk_eq, Emb.rk_eq]; rfl
-
 theorem exc_red_linEmb_of_scales {c : Far.Pos} {φ : E →ₒ F} (s : Scales c φ) (X Y : (lin E).Sub ι) :
     exc (red θ (linEmb φ X)) (red θ (linEmb φ Y)) = exc (red (c⁻¹ * θ) X) (red (c⁻¹ * θ) Y) := by
   classical

@@ -11,7 +11,6 @@ scoped notation "𝓤ₙ" => ((hyperfilter ℕ : Ultrafilter ℕ) : Filter ℕ)
 theorem excess_comap_eq (f : Mat ι κ) (X : L.Sub ι) (Y : L.Sub κ) : exc X (Y.comap f) = exc (X.map f) Y := by
   rw [excess_eq_rank_sub_rank_inf₂, exc]; linarith [rk_fibre f X Y]
 
-theorem excess_inf_self (X Y : L.Sub ι) : exc X (X ⊓ Y) = exc X Y := by simp [excess_eq_rank_sub_rank_inf₂]
 theorem excess_inf_of_le₃ {Z : L.Sub ι} (l : X ≤ Z) : exc X (Y ⊓ Z) = exc X Y := by rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]; congr 2; order
 
 theorem sup_pow_inf (i : Indep X Q) (i' : Indep X Q') : X ⊔ (Q ⊓ Q').pow ι = (X ⊔ Q.pow ι) ⊓ (X ⊔ Q'.pow ι) := by

@@ -43,9 +43,6 @@ theorem OnArc.torsion (o : OnArc B a N) (arc : IsArc a) : Torsion (eqns 𝒜 B) 
   rw [Function.comp_apply, ← map_pow]
   exact ((Fam.ev U).congr_map (pow d b c)).trans (by rw [(Fam.ev U).map_smul, hx, mul_smul, kill])
 
-theorem OnArc.killed (o : OnArc B a N) (arc : IsArc a) (t : Thin U) (v b c) : (red N U).act b c (B.eqn v) = 0 :=
-  ((Fam.val U).congr_map (o v b c)).trans (by rw [Fam.val_smul t, arc.zero, zero_smul])
-
 abbrev redMap (q : L ⟶ N) (U : Tors (C n)) : red L U ⟶ red N U := underMap ((GrMod.mapCoefficientsFunctor _ (Fam.val U)).map q)
 
 variable (L B h) in

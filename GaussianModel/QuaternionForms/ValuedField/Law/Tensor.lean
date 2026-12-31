@@ -130,11 +130,6 @@ theorem mul_le_rks_mul (h : a ⫫ b) (s r : ℝ) : rks s a * rks r b ≤ rks (s 
   rw [← ENNReal.ofReal_le_ofReal_iff (rks_nonneg ..), rks_mul_eq_law h, ENNReal.ofReal_mul (rks_nonneg ..), ← law_Iic, ← law_Iic, ← Measure.prod_prod]
   exact measure_mono fun e h => add_le_add (α := EReal) h.1 h.2
 
-theorem rks_mul_le_of_apart (h : a ⫫ b) (s r : ℝ) : rks (s + r) (a * b) ≤ 1 - (1 - rks s a) * (1 - rks r b) := by
-  rw [le_sub_comm, ← ENNReal.ofReal_le_ofReal_iff (by simp), ENNReal.ofReal_mul (by simp)]
-  simp only [← law_Ioi, ← Measure.prod_prod, law_mul h]
-  exact le_trans (measure_mono fun e h => EReal.add_lt_add h.1 h.2) (Measure.le_map_apply (by fun_prop) _)
-
 theorem rks_mul_le_mul (h : a ⫫ b) (p : s ≤ v a) (q : r ≤ v b) (u : ℝ) : rks u (a * b) ≤ rks (u - r) a * rks (u - s) b := by
   rw [← ENNReal.ofReal_le_ofReal_iff (by simp [mul_nonneg]), rks_mul_eq_law h, ENNReal.ofReal_mul (rks_nonneg ..), ← law_Iic, ← law_Iic,
     ← Measure.prod_prod]

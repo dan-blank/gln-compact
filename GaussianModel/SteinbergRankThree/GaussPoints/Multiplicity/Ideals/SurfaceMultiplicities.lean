@@ -9,6 +9,4 @@ variable {F : Lin} [Tensor F] [Complete F] [IsRich F] {G : HaarGroup} {P : Type}
 
 theorem whole (top : v.field = ⊤) : Whole v.variety := ⟨top, dense_finite_top top, fun o => v.slow (top ▸ o)⟩
 
-theorem nonempty_multiplicity (top : v.field = ⊤) : Nonempty (Multiplicity v.variety) := ⟨(v.whole top).multiplicity⟩
-
 end SteinbergRankThree.Surface.Var

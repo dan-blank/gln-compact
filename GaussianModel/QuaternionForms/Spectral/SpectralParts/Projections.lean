@@ -116,38 +116,19 @@ theorem rank_proj (m : MeasurableSet V) : ‖ρ.proj V‖ = ρ.measure.real V :=
   obtain ⟨ρ', ρ'', d, h, k⟩ := exists_exact ρ m
   exact rank_sub d h k ▸ (rank_le_of_dvd ((on_iff_sub d h k).1 (on_proj ρ m))).antisymm (rank_le_of_dvd ⟨_, (((on_iff_sub d h k).2 dvd_rfl).fixed m).symm⟩)
 
-theorem proj_congr (m : MeasurableSet V) (n : MeasurableSet W) (e : ∀ᵐ x ∂ρ.measure, x ∈ V ↔ x ∈ W) : ρ.proj V = ρ.proj W :=
-  proj_eq_map (.id E) m n rfl (fun _ o => o.mono n (e.mono fun _ => Iff.mpr)) fun _ o => o.mono n.compl (e.mono fun _ i => mt i.1)
-
 theorem smul_proj (m : MeasurableSet V) (g : 𝔖) : g • ρ.proj V = (g • ρ).proj V :=
   have h {V} (f) : IsSpectrallySupportedOn ρ V f → IsSpectrallySupportedOn (g • ρ) V (g • f) := fun ⟨τ, u, n, k, y, e⟩ => ⟨g • τ, _, maps_smul n g, by simpa, g • y, by simp [e]⟩
   (proj_eq_map (DistribSMul.toAddMonoidHom E g) m m (by simp [smul_apply]) h h).symm
 
-set_option linter.unusedSectionVars false in
-theorem proj_apart (m : MeasurableSet V) (p : ρ ⫫ z) : ρ.proj V ⫫ z := p.of fun g e => by rw [smul_proj m, e]
-
 theorem commute_proj (m : MeasurableSet V) (p : a ⫫ ρ) : Commute (ρ.proj V) (ρ a) :=
   have _ := p
   Eq.symm <| Maps.mul_proj (.of a (by simp) fun b q => by simp only [gen_apply, ← 𝒪.coe_mul, ← map_mul, q.comm.eq]) m
-
-theorem Maps.range_eq_proj (h : τ.gen.Maps ρ.gen f) (r : ‖(τ 1 : E)‖ ≤ ‖f‖) (m : MeasurableSet V) :
-    τ.measure = ρ.measure.restrict V ↔ f ∣ ρ.proj V ∧ ρ.proj V ∣ f := by
-  refine ⟨fun e => ?_, fun ⟨u, w⟩ => ?_⟩
-  · have d : ρ.proj V ∣ f := ⟨f, (IsSpectrallySupportedOn.fixed m ⟨τ, f, h, by simp [e, m], dvd_rfl⟩).symm⟩
-    exact ⟨dvd_of_rank d (by simpa [rank_proj m, ← real_univ, e] using r), d⟩
-  · obtain ⟨ρ', ρ'', d, e, -, p, q, -⟩ := ρ.exists_part m apart_unit
-    exact e ▸ (d.gen.maps_sub h ((unit_dvd.2 q).trans w)).measure_eq r (rank_le_of_dvd (u.trans ⟨_, p.symm⟩))
 
 theorem proj_comap {τ : Act R' (𝒪 E)} {φ : R →ᵣ R'} (e : ∀ a, a ⫫ z → ρ a = τ (φ a)) (m : MeasurableSet V) :
     ρ.proj V = τ.proj (Pt.comap φ ⁻¹' V) :=
   have h {V} (m : MeasurableSet V) (f) : IsSpectrallySupportedOn τ (Pt.comap φ ⁻¹' V) f → IsSpectrallySupportedOn ρ V f := fun ⟨σ, u, n, k, d⟩ =>
     ⟨σ.comp φ.toAct, u, maps_congr (τ := τ.comp φ.toAct) (n.pull φ) e, by rwa [measure_comp_toAct, Measure.map_apply (by fun_prop) m.compl], d⟩
   proj_eq_map (.id E) m (Pt.measurable_comap φ m) (by simp [e 1 one_apart]) (h m) (h m.compl)
-
-theorem map_proj [VComplete E'] (j : E →ᵥ E') (m : MeasurableSet V) : j (ρ.proj V) = (j.int.toAct.comp ρ).proj V :=
-  have h {V} (f) : IsSpectrallySupportedOn ρ V f → IsSpectrallySupportedOn (j.int.toAct.comp ρ) V (j f) := fun ⟨τ, u, n, k, d⟩ =>
-    ⟨j.int.toAct.comp τ, j u, n.push j.toNHom.toAct, by simpa, map_dvd j d⟩
-  (proj_eq_map (j : E →+ E') m m rfl h h).symm
 
 theorem proj_rescale [VComplete E'] {j : E →ₒ E'} {y : 𝒪 E →ᵣ 𝒪 E'} (p : 0 < c) (i : ∀ a, (y a : E') = j a) (e : ∀ s a, rks s (j a) = rks (s / c) a)
     (m : MeasurableSet V) : (y.toAct.comp ρ).proj V = j (ρ.proj (Pt.scale c ⁻¹' V)) :=

@@ -62,23 +62,5 @@ theorem exists_far (S : Finset ℂ_[ℓ]) : ∃ z, ‖z‖ ≤ 1 ∧ ∀ x ∈ S
   · exact ((norm_prod_eq_one fun x m => sub_le l (b m)).1 e x (by simp [T, m, k])).ge
   · rw [norm_sub_rev, sub_eq (l.trans_lt k)]; exact k.le
 
-theorem norm_frobenius_sub (h : ‖z‖ ≤ 1) : ‖z ^ ℓ - z - ∏ j : Fin ℓ, (z - j)‖ < 1 := by
-  have l := (Fact.out : ℓ.Prime).one_lt
-  have r := FiniteField.roots_X_pow_card_sub_X (ZMod ℓ)
-  rw [ZMod.card] at r
-  have e := prod_multiset_X_sub_C_of_monic_of_roots_card_eq (p := (X ^ ℓ - X : (ZMod ℓ)[X])) (monic_X_pow_sub (by simpa))
-    (by simp [r, FiniteField.X_pow_card_sub_X_natDegree_eq _ l])
-  have b : Function.Bijective fun j : Fin ℓ => (j.1 : ZMod ℓ) :=
-    (Fintype.bijective_iff_surjective_and_card _).2 ⟨fun x => ⟨⟨x.val, x.val_lt⟩, by simp⟩, by simp⟩
-  rw [r, ← Finset.prod_eq_multiset_prod, ← b.prod_comp] at e
-  obtain ⟨P, e⟩ : C (ℓ : ℤ) ∣ X ^ ℓ - X - ∏ j : Fin ℓ, (X - (j.1 : ℤ[X])) := (C_dvd_iff_dvd_coeff _ _).2 fun i => by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, ← eq_intCast (Int.castRingHom _), ← coeff_map]
-    simp [Polynomial.map_prod, ← e]
-  replace e := congrArg (aeval z) e
-  simp only [map_sub, map_pow, aeval_X, map_prod, map_natCast, map_mul] at e
-  rw [e, norm_mul, norm_ell, aeval_eq_sum_range]
-  refine (inv_mul_lt_one₀ ell_pos).2 (one_lt_ell.trans_le' (norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_))
-  exact (IsUltrametricDist.norm_zsmul_le _ _).trans (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) h)
-
 end Tree
 end Maass.Lamination

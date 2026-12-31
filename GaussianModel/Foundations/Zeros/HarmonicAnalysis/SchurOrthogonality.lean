@@ -74,7 +74,6 @@ abbrev prod : URep Z := ⟨σ.ι × ρ.ι, ⟨⟨fun z => σ.hom z ⊗ₖ ρ.hom
   continuous_matrix fun _ _ => (σ.continuous_entry ..).mul (ρ.continuous_entry ..),
   by simp [star_eq_conjTranspose, conjTranspose_kronecker, conjTranspose_hom], by simp⟩
 
-theorem bar_apply (i j) : σ.bar.hom z i j = conj (σ.hom z i j) := rfl
 @[simp] theorem one_char : (one Z).char = 1 := by ext; simp [char]
 @[simp] theorem bar_char : σ.bar.char = star σ.char := by ext; simp [char, Matrix.trace]
 @[simp] theorem sum_char : (σ.sum ρ).char = σ.char + ρ.char := by ext; simp [char, Matrix.trace]

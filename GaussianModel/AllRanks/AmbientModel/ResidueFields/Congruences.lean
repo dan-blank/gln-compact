@@ -61,8 +61,6 @@ instance : SumClosed (Null τ num) where
 theorem eventually_le_exp (b : ℝ) : ∀ᶠ i : deepScale τ p in (deepScale τ p).𝒰, b ≤ Real.exp (1 * τ.N i.2) :=
   tendsto_deep (f := fun i => Real.exp (1 * τ.N i.2)) (fun _ => by simpa using τ.tendsto_cast) (eventually_ge_atTop b)
 
-theorem moderate_const (c : Qbar) : Moderate τ num fun _ => c := (exists_mem_layer c).imp fun _ m => ⟨1, (eventually_le_exp _).mono fun _ h => ⟨m, h⟩⟩
-
 theorem moderate_pow (h : ‖num c‖ ≤ 1) (n : deepScale τ p → ℕ) : Moderate τ num fun i => c ^ n i :=
   (exists_mem_layer c).imp fun _ m => ⟨0, .of_forall fun _ => ⟨pow_mem m _, by simpa using pow_le_one₀ (norm_nonneg _) h⟩⟩
 

@@ -125,11 +125,6 @@ variable {z : P} {i : σ}
 theorem actOn_jets_const (a : ∀ i, Matrix (ι i) (ι' i) Cl) : actOn (fun i => jetMul (o i) z) (fun _ => a) i = 1 ⊗ₖ a i := by
   ext; simp [actOn, mul_comm]
 
-theorem actOn_jets_add (h : IsFnMat m) (k : IsFnMat m') : actOn (fun i => jetMul (o i) z) (fun y i => m y i + m' y i) i =
-    actOn (fun i => jetMul (o i) z) m i + actOn (fun i => jetMul (o i) z) m' i := by
-  obtain ⟨⟨_, h⟩, _, k⟩ := And.intro h k
-  ext; simp [actOn, jetMul_add (h _ _ _) (k _ _ _)]
-
 theorem actOn_jets_sub (h : IsFnMat m) (k : IsFnMat m') : actOn (fun i => jetMul (o i) z) (fun y i => m y i - m' y i) i =
     actOn (fun i => jetMul (o i) z) m i - actOn (fun i => jetMul (o i) z) m' i := by
   obtain ⟨⟨_, h⟩, _, k⟩ := And.intro h k

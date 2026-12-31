@@ -119,8 +119,6 @@ theorem canons_pos (k g z) : 0 < (canonicalPowerProduct ι k).1.ω g z := canons
 theorem canons_single [DecidableEq ι] (a : ι) (k : Fin 2 → ℕ) : (canonicalPowerProduct ι (Pi.single a k)).1 = ∑ j, k j • PiLine.canon a j := by
   rw [coe_canons, Fintype.sum_eq_single a (by simp +contextual), Pi.single_eq_same]
 
-theorem canons_peakDeg : (canonicalPowerProduct ι fun _ _ => peakDeg m).1 = .polar _ (piPolar ι) := by simp only [coe_canons, polar_eq, smul_sum]
-
 theorem wide_canons {k : ι → Fin 2 → ℕ} (h : 1 ≤ k) : (canonicalPowerProduct ι k).1.Wide (piPolar ι) := by
   obtain ⟨k, rfl⟩ := exists_add_of_le h
   rw [map_add]

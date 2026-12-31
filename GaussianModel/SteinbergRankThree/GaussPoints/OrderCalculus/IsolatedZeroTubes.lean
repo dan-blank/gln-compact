@@ -22,11 +22,6 @@ theorem eventually_most {s : ℕ → Finset I} {P : I → Prop} [DecidablePred P
     (∀ᶠ i in most s, P i) ↔ ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, #{i ∈ s n | ¬P i} ≤ ε * #(s n) := by
   simp only [← Set.ncard_coe_finset (filter ..), coe_filter]; rfl
 
-theorem most_neBot {s : ℕ → Finset I} (h : ∃ᶠ n in atTop, (s n).Nonempty) : (most s).NeBot := ⟨fun e => by
-  obtain ⟨n, p, l⟩ := (h.and_eventually (eventually_most.1 (eventually_false_iff_eq_bot.2 e) _ one_half_pos)).exists
-  have : (0 : ℝ) < #(s n) := mod_cast p.card_pos
-  simp at l; linarith⟩
-
 variable {F : Lin} [Tensor F] [Complete F] {V : Hodge.Variety F} {M : Multiplicity V} {B : Fibre V.const} {A : F.Sub Unit} {δ δ' : ℝ} {d : Letters F}
 
 theorem Multiplicity.Fills.add_le {Δ : Cell F} {m} (fills : M.Fills Δ m) (v : Δ.Valid V.toPolarised) (pk : B.HasPackings) {z z' : B.Pt}

@@ -24,10 +24,6 @@ theorem tiltHt_flow (p : 0 ≤ Λ) : tiltHt (exp ξ * Λ) (H.emb (Sht.flow _ n �
 theorem hasSize_flow : HasSize (H.emb (Sht.flow _ n ξ A)) (exp ξ * s) δ ↔ HasSize (H.emb A) s δ :=
   hasSize_of_scale (exp_pos ξ) fun _ => H.tiltHt_flow A ξ
 
-theorem size_flow (X : InvertibleMatrixClass (Sht (matrices L) n)) :
-    (InvertibleMatrixClass.emb H.emb (InvertibleMatrixClass.emb (Sht.flow _ n ξ) X)).Size (exp ξ * s) δ ↔ (InvertibleMatrixClass.emb H.emb X).Size s δ := by
-  rw [← InvertibleMatrixClass.emb_comp, InvertibleMatrixClass.size_emb, InvertibleMatrixClass.size_emb]; exact H.hasSize_flow ..
-
 variable {H H'} in
 theorem tiltHt_act {g : GL (Fin n) 𝔸} (m : g ∈ linearGL n) (u : H'.𝒰 = H.𝒰) (e : ∀ᶠ k in H.𝒰, H'.pt k = ⟨g⁻¹ * (H.pt k).g, (H.pt k).α⟩) (c0 : 0 < c)
     (t : Tendsto (fun k => H'.unit k / H.unit k) H.𝒰 (𝓝 c)) (p : 0 ≤ Λ) : tiltHt (c * Λ) (H.emb (Sht.act _ g A)) = c * tiltHt Λ (H'.emb A) := by

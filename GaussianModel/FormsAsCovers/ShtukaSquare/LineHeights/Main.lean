@@ -83,8 +83,4 @@ theorem hasLineRatios : Sound.HasLineRatios M.X (Variety.emb (Op (Sht (matrices 
   exact l.trans_eq (by ring)
 end
 
-theorem hasFrames {M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A} (S : HodgeSquare M) {γ : ℕ → V} (mem : ∀ i, (γ i).1 ∈ thetas n)
-    (gen : Powers.Generates (Op (ground 𝓖).k.lin) A) (le : 𝔾 ≤ special n) {c : ℝ} (hom : M.X.geometry.Uniform (ℕ → 𝔾) c) : Equation.HasFrames (S.square mem) 𝓖 :=
-  Sound.true_hasFrames S mem (le.trans special_le) (fun g m => absDet_special g (le m)) hom (hasLineRatios M gen)
-
 end FormsAsCovers.Blur.Lines

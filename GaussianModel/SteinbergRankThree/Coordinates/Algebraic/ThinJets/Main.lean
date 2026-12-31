@@ -152,10 +152,4 @@ theorem steep_abs_length_le [Finite J] {A₁ : J → Addr → ℝ} (t₁ : ∀ a
     Thin.eventually_thin_le Y z (w := s * (w + -δ)) η₀ l (mul_pos s₀ (by linarith)) (by linarith) (gap'.seen s₀ g)
       (Thin.isThickness_seen (T down) s₀ g) (by linarith [(near down).1])⟩
 
-theorem abs_length_le [Finite J] (t : ∀ a, IsThickness (A a)) (p : 0 < w) (e : 0 < ε) {C : Set G} (_ : IsCompact C) (ρ : ℕ) :
-    ∃ η₀ > 0, ∀ s > 0, ∀ g ∈ C, ∀ z ∈ region Hs ρ, ∀ η ∈ Set.Ioc 0 (s * η₀), ∀ Y : J → K.Sub Unit, ∀ᶠ M in atTop, ∀ᶠ m in atTop,
-      |(s * w) ^ 3 * Many.length Y M (thinJetTests σ z η m (s * w) (Many.seen g (s • A))) / M - conditionsAt g z (s * w) (s • A) Y| ≤ ε * s ^ 3 :=
-  let ⟨η, h, q⟩ := (((steep_const e).eventually (steep_abs_length_le K t p w)).and self_mem_nhdsWithin).exists
-  ⟨η, q, fun s s₀ g _ z _ => h A t le_rfl w ⟨le_rfl, le_rfl⟩ s s₀ g z⟩
-
 end SteinbergRankThree.Coordinates.Theta

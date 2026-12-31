@@ -44,14 +44,6 @@ theorem forLarge {Q : Sheaves P × Sheaves Ω → Prop} (q : ∀ᶠ T in (total 
   obtain ⟨u, v, e, a, b, c⟩ := legs 𝔭 o
   rw [e]; exact Cox.IsLeg.hasAngles a b c
 
-theorem frequently (ex : Stage.Exist 𝕂 P) (R : Type) [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R] : ∃ᶠ T in (total P).rich ×ˢ (space Ω).rich,
-    ∃ (X : ℕ → Stage 𝕂 P) (big : _) (H : _), T.1 = (Stage.tower X big).whole.sheaves H R ∧
-      (∃ ρ χ, D.Localises Subtype.val ((Stage.tower X big).whole.sheaves H R) T.2 ρ χ euler) ∧ (∃ b, HasSummands T.1 b) ∧
-        ∀ 𝔭 ∉ S, T.2.HasAngles (D.special 𝔭 ∘ Subtype.val) := fun q =>
-  let ⟨X, b, H, k⟩ := (forLarge 𝕂 h primes big q).exists ex
-  let ⟨_, ρ, χ, q, l, s⟩ := k R
-  q ⟨X, b, H, rfl, ⟨ρ, χ, l⟩, s⟩
-
 end
 
 variable {L L' : Lin} [World L] [GaussianFoundations.Sheaves L] [GaussianFoundations.Places L] [GaussianFoundations.Integers.Large L] [World L'] [GaussianFoundations.Sheaves L'] [GaussianFoundations.Places L']

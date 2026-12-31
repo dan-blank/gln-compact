@@ -27,7 +27,6 @@ abbrev chain (v w : Model R S n) := M.stem 𝒰 v ⊓ (M.nth (.last l)).diag �
 theorem chain_eq (v w) : M.chain 𝒰 v w = (⨅ k, (M.nth k).deg 𝒰 fun _ => (a + a : ℕ)) ⊓ path (Model.diag 𝒰) v (.ofFn M.nth ++ [w]) := by
   rw [chain, stem, List.ofFn_succ_last, path_concat, inf_assoc]
 
-theorem countable : M.sites.Countable := (Set.countable_iUnion fun _ => M.base.countable.image _).union (Set.countable_range _)
 theorem subset (k) : (M.nth k).sites ⊆ M.sites := fun _ m => .inl (Set.mem_iUnion_of_mem k m)
 end Middle
 

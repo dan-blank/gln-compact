@@ -75,53 +75,5 @@ theorem splits (h : (toric R r).Splits c a b e f d) : ∀ᶠ S in large R, (tori
   refine ⟨maps h.1, maps h.2, ext (by rw [Matrix.map_mul, x, y, h.3]; simp), fun j => ⟨_, _, maps (p j), maps (q j), ext ?_⟩⟩
   rw [Matrix.map_add _ (map_add _), Matrix.map_mul, Matrix.map_mul, x, y, x', y', w]; simp [Scale.pow, up]
 
-theorem exists_closed {I : Type} [Countable I] {U V : I → Idx} {P : ∀ i, Matrix (U i) (V i) (Toric R r) → Subalgebra Qbar R → Prop} {Q : Subalgebra Qbar R → Prop}
-    (p : ∀ i m, ∀ᶠ S in large R, P i m S) (q : ∀ᶠ S in large R, Q S) :
-    ∃ S : Subalgebra Qbar R, Countable S ∧ Q S ∧ ∀ i (m : Matrix (U i) (V i) _), P i (m.map (up S)) S := by
-  have key {Q : Subalgebra Qbar R → Prop} (q : ∀ᶠ S in large R, Q S) : ∃ S : {S : Subalgebra Qbar R // Countable S}, ∀ T ≥ S.1, Q T := by
-    obtain ⟨X, l, c, h⟩ := mem_countableGenerate_iff.1 q
-    choose t e using fun s : X => l s.2
-    have := c.to_subtype
-    have : Cardinal.mk Qbar ≤ .aleph0 := (Algebra.IsAlgebraic.cardinalMk_le_max ℚ Qbar).trans (by simp)
-    refine ⟨⟨Algebra.adjoin Qbar (Set.range t), Cardinal.mk_le_aleph0_iff.1 ((Algebra.cardinalMk_adjoin_le ..).trans (by simp [Set.countable_range, this]))⟩, fun T l => h fun s m => ?_⟩
-    exact (e ⟨s, m⟩).le (l (Algebra.subset_adjoin ⟨_, rfl⟩))
-  have next (S : {S : Subalgebra Qbar R // Countable S}) : ∀ᶠ T in large R, S.1 ≤ T ∧ ∀ i (m : Matrix (U i) (V i) _), P i (m.map (up S.1)) T :=
-    have := S.2
-    have := (Heart.mono S.1 (r := r)).repr.injective.countable
-    (eventually_countable_forall.2 fun t : S.1 => show ∀ᶠ T in large R, t.1 ∈ T from CountableGenerateSets.basic ⟨t.1, rfl⟩).mono (fun _ h t m => h ⟨t, m⟩) |>.and
-      (eventually_countable_forall.2 fun i => (eventually_countable_forall (ι := U i → V i → Toric S.1 r)).2 fun _ => p ..)
-  choose F h using fun S => key (next S)
-  obtain ⟨S, k⟩ := key q
-  let T (n : ℕ) : {S : Subalgebra Qbar R // Countable S} := n.rec S fun _ => F
-  have mono : Monotone (T · |>.1) := monotone_nat_of_le_succ fun n => (h _ _ le_rfl).1
-  have e := Subalgebra.coe_iSup_of_directed mono.directed_le
-  refine ⟨⨆ n, (T n).1, (e ▸ Set.countable_iUnion (T · |>.2) : Set.Countable _), k _ (le_iSup (T · |>.1) 0), fun i m => ?_⟩
-  have this (f : Toric ↥(⨆ n, (T n).1) r) : ∀ᶠ n in atTop, up (⨆ n, (T n).1) f ∈ (up (T n).1).range := by
-    induction f using TensorProduct.inductionOn with
-    | add _ _ p q => exact (p.and q).mono fun _ h => by rw [map_add]; exact add_mem h.1 h.2
-    | tmul t p =>
-      obtain ⟨n, h⟩ := Set.mem_iUnion.1 (e.le t.2)
-      exact (eventually_ge_atTop n).mono fun _ l => ⟨⟨t, mono l h⟩ ⊗ₜ p, rfl⟩
-  obtain ⟨n, u⟩ := (eventually_all.2 fun i => eventually_all.2 fun j => this (m i j)).exists
-  choose u w using u
-  exact (Matrix.ext w : Matrix.map u (up (r := r) (T n).1) = m.map (up (⨆ n, (T n).1))) ▸ (h (T n) _ (le_iSup (T · |>.1) (n + 1))).2 i u
-
 end Descent
-open Descent in
-theorem Tate.IsHereditary.countable {Θ : Tate R r} {n} (h : Θ.IsHereditary k n) : ∃ (S : Subalgebra Qbar R) (Θ : Tate S r), Countable S ∧ Θ.IsHereditary k n := by
-  let P (q g) (z : Matrix (Θ.L.V 0) (Θ.T.V (q + 1)) (Toric R r)) (y : Matrix (Θ.L.V 0) (Θ.T.V q) (Toric R r)) := (toric R r).Maps (-1 - (min 0 (r + 2) : ℕ)) g y ∧ Θ.L.d 0 * y = 0 ∧ y * Θ.T.d q = z
-  obtain ⟨S, count, ⟨a, b, c, d, u, v⟩, closed⟩ := exists_closed (I := ℕ × ℤ) (P := fun i z S => (∃ y, P i.1 i.2 z y) → ∃ y, P i.1 i.2 z y ∧ Descent.Has S y)
-    (fun _ _ => eventually_imp_distrib_left.2 fun ⟨y, h⟩ => (has y).mono fun _ k => ⟨y, h, k⟩)
-    ((eventually_countable_forall.2 (splits <| Θ.resolves.splits ·)).and ((eventually_countable_forall.2 (splits <| Θ.T.splits ·)).and
-      ((splits Θ.first).and ((splits Θ.second).and ((has (Θ.L.d 0)).and (eventually_countable_forall.2 (has <| Θ.T.d ·)))))))
-  let Ξ : Tate S r := ⟨⟨⟨Θ.L.V, _, (a · |>.2), (a · |>.3)⟩, ⟨Θ.resolves.1, a, Θ.resolves.3, Θ.resolves.4⟩, Θ.rank⟩, ⟨Θ.T.V, _, b⟩, _, Θ.le, c, d⟩
-  have this {k} {a : ℤ} (l : Θ.bound ≤ a) (h : ((line R r 0).dual Θ.L 0).Fine k a Θ.T) := (fine_iff Ξ.1 Ξ.T l).2 fun q (p : q ≥ k) g o z m x y => by
-    obtain ⟨w, ⟨m, x, y⟩, e : _ = _⟩ := closed (q, g) z ((fine_iff _ _ l).1 h q p g o _ (fun i j => changeCoefficients_mem S.val.toLinearMap (m i j))
-      ((congrArg (· * _) u).symm.trans (Matrix.map_mul.symm.trans ((congrArg (Matrix.map · (up S)) x).trans (by simp))))
-      ((congrArg (_ * ·) (v _)).symm.trans (Matrix.map_mul.symm.trans ((congrArg (Matrix.map · (up S)) y).trans (by simp)))))
-    exact ⟨_, maps m, Descent.ext (Matrix.map_mul.trans ((congrArg₂ (· * ·) u e).trans (x.trans (by simp)))),
-      Descent.ext (Matrix.map_mul.trans ((congrArg₂ (· * ·) e (v q)).trans y))⟩
-  have l := h.high
-  exact ⟨S, Ξ, count, l, this (a := Θ.t - n) (by omega) h.two, this (a := Θ.t + k) (by omega) h.one⟩
-
 end Arakelov.Theta.Core

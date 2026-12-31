@@ -161,7 +161,6 @@ theorem add (m' : IsVector f S φ') : IsVector f S (φ + φ') :=
 
 theorem smul (c : ℂ) : IsVector f S (c • φ) := m.imp ((Vectors.smooth F).smul_mem c m.smooth) fun 𝔫 => (eigen f 𝔫).smul_mem c
 theorem mono (s : S ⊆ T) : IsVector f T φ := ⟨m.smooth, m.level.imp fun _ ⟨a, b, e⟩ => ⟨a, fun v o => b v (mt (s ·) o), e⟩⟩
-protected theorem der (X) : IsVector f S (der X φ) := m.imp (smooth_der X φ) fun _ e => e.der m.smooth X
 protected theorem lie (σ X) : IsVector f S (lie σ X φ) := m.imp (smooth_lie σ X φ) fun _ e => e.lie m.smooth σ X
 
 theorem right (i : ∀ v ∉ S, ¬v.asIdeal ∣ f.level → map (ev v) h ∈ localLevel v ⊤) : IsVector f S (rightBy h φ) := by

@@ -10,10 +10,6 @@ theorem arch_add (am : Measurable a) (ha : ∀ ξ, ‖a ξ‖ ≤ d) (am' : Meas
     (hs : 0 < s.re) : arch k1 (a + a') s = arch k1 a s + arch k1 a' s := by
   simpa only [arch, Pi.add_apply, add_mul] using integral_add (dom_k1.integrable_mul am ha hs) (dom_k1.integrable_mul am' ha' hs)
 
-theorem arch_sub (am : Measurable a) (ha : ∀ ξ, ‖a ξ‖ ≤ d) (am' : Measurable a') (ha' : ∀ ξ, ‖a' ξ‖ ≤ d')
-    (hs : 0 < s.re) : arch k1 (a - a') s = arch k1 a s - arch k1 a' s := by
-  simpa only [arch, Pi.sub_apply, sub_mul] using integral_sub (dom_k1.integrable_mul am ha hs) (dom_k1.integrable_mul am' ha' hs)
-
 theorem norm_arch_sub_le (am : Measurable a) (ha : ∀ ξ, ‖a ξ‖ ≤ 1) (hs : 2 ≤ s.re) {R : ℝ} (hR : ‖s - 2‖ ≤ R) :
     ‖arch k1 a s - arch k1 a 2‖ ≤ 2 * Real.log (1 + R) + 1 := by
   have h0 := (norm_nonneg _).trans hR

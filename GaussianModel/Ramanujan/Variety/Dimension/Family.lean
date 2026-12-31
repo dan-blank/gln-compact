@@ -117,14 +117,6 @@ theorem den_notMem {c : ι → k} {x : P.Point} (h : x ∈ P.zeros (F.ideal c)) 
   obtain ⟨j, e, n⟩ := F.free i x m
   exact n (by simpa [e] using add_mem (F.mem_zeros.1 h j) (x.ideal.smul_of_tower_mem (c j) m))
 
-theorem form_comap [Algebra k k'] (f : Map Q P) [f.Linear] (c : ι → k) (i : ι) :
-    ((F.comap f).form (fun i => algebraMap k k' (c i)) i).val = f.ring (F.form c i).val := by
-  simp only [form_val, comap_num, comap_den, Algebra.smul_def, map_sub, map_mul, Map.Linear.commutes]
-
-theorem ideal_comap [Algebra k k'] (f : Map Q P) [f.Linear] (c : ι → k) :
-    (F.comap f).ideal (fun i => algebraMap k k' (c i)) = (F.ideal c).map f.ring := by
-  simp only [ideal, form_comap, Ideal.map_span, ← Set.range_comp, comp_def]
-
 theorem ideal_le_ker {E : Type} [CommRing E] (g : P.A →+* E) {c : ι → k} (h : ∀ i, g (F.num i) = g (algebraMap k _ (c i)) * g (F.den i)) :
     F.ideal c ≤ RingHom.ker g := Ideal.span_le.2 (Set.range_subset_iff.2 fun i => by simp [Algebra.smul_def, h])
 

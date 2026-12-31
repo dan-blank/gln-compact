@@ -139,23 +139,6 @@ theorem slow_theta (F : Test (Fin n × Fin k) B) : Slow (‖theta F.mat ·‖ₑ
   slow_of_le (K := K) (C := C) fun γ m => by simpa using ENNReal.ofReal_le_ofReal (h γ m)
 
 omit [HasField n] in
-open scoped Kronecker in
-theorem gauge_slide_le (F : Test (Fin n × Fin k) B) {N : ℕ} (ne : N ≠ 0) (l : ℕ) : ∃ C, ∀ g : GL (Fin n) 𝔸,
-    (∀ i j, (g.1 i j).2 ∈ multiples (N : ℚ)⁻¹ ∧ (g⁻¹.1 i j).2 ∈ multiples (N : ℚ)⁻¹) → (F.slide g 1).gauge l ≤ C * lsize g ^ (2 * l) := by
-  refine ⟨N ^ l * (1 + n * k * (n * k)) ^ (2 * l) * F.gauge l, fun g m => ?_⟩
-  let P (g : GL (Fin n) 𝔸) := g.1 ⊗ₖ (1 : Matrix (Fin k) (Fin k) 𝔸)
-  have b {g : GL (Fin n) 𝔸} (m : ∀ i j, (g.1 i j).2 ∈ multiples (N : ℚ)⁻¹) (i j) : (P g i j).2 ∈ multiples (N : ℚ)⁻¹ ∧ |(P g i j).1| ≤ lsize g := by
-    by_cases e : i.2 = j.2 <;> simp [P, one_apply, e, m, abs_entry_le_leftSize, (leftSize_pos g).le]
-  have o := one_le_leftSize g
-  have := F.gauge_nonneg l
-  refine ((Test.LevelSeminormBound.of_entries (P := P g) (Q := P g⁻¹) (fun x => by simp [P, ← mul_kronecker_mul]) ne (b (m · · |>.1)) (leftSize_inv g ▸ b (m · · |>.2))).gauge_le
-    (φ := F) (ψ := F.slide g 1) (fun x => congrArg F (funext fun p => by simp [P, mulVec, dotProduct, Fintype.sum_prod_type, one_apply, mul_apply])) l).trans ?_
-  rw [mul_pow, ← pow_mul, mul_right_comm _ (F.gauge l), mul_assoc _ _ (lsize g ^ _), ← mul_pow]
-  gcongr
-  simp only [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
-  exact max_le (one_le_mul_of_one_le_of_one_le (le_add_of_nonneg_right (by positivity)) o) (by linarith)
-
-omit [HasField n] in
 theorem exists_split (F : Test (Fin n × Fin (k + 1)) B) : ∃ G : Test (Fin n × Fin k ⊕ Fin n) B,
     ∀ (X : Matrix (Fin n) (Fin k) 𝔸) v, G (Sum.elim (fun p => X p.1 p.2) v) = F.mat (of fun a => Fin.snoc (X a) (v a)) :=
   ⟨F.comp (LinearMap.funLeft 𝔸 𝔸 fun p : Fin n × Fin (k + 1) => p.2.lastCases (.inr p.1) fun j => .inl (p.1, j))

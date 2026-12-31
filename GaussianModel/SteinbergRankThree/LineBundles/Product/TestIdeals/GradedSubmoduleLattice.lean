@@ -22,14 +22,9 @@ instance : OrderBot (Pieces φ) where
 
 variable {A B : Pieces φ}
 
-theorem le_def : A ≤ B ↔ ∀ a, A.obj a ≤ B.obj a := .rfl
 @[simp] theorem obj_inf (a) : (A ⊓ B).obj a = A.obj a ⊓ B.obj a := rfl
 @[simp] theorem obj_sup (a) : (A ⊔ B).obj a = A.obj a ⊔ B.obj a := rfl
 @[simp] theorem obj_bot (a) : (⊥ : Pieces φ).obj a = ⊥ := rfl
-
-structure Saturated (N A : Pieces φ) : Prop where
-  le : N ≤ A
-  out (a t) : deep t (N.obj a) ⊓ A.obj a ≤ N.obj a
 
 end
 

@@ -28,12 +28,6 @@ theorem freeRank_of_le (hy : y ∈ S) (l : x ≤ y) : x.freeRank M = y.freeRank 
   obtain ⟨u, i⟩ := h.exists_isoOn hy
   rw [← (i.generise (T := {x}) (by simpa)).freeRank_eq rfl, x.freeRank_basis Finsupp.basisSingleOne, Fintype.card_fin]
 
-theorem eventually_freeRank [IsNoetherianRing X.A] (hx : x ∈ S) : ∀ᶠ y in nhds x, y.freeRank M = x.freeRank M := by
-  obtain ⟨u, i⟩ := h.exists_isoOn hx
-  have e (y) : X.IsoOn {y} u ↔ y ∉ X.supp u.ker ∪ X.supp (M ⧸ u.range) := by simp [isoOn_iff, injOn_iff_disjoint, surjOn_iff_disjoint]
-  filter_upwards [((isClosed_supp _).union (isClosed_supp _)).isOpen_compl.mem_nhds ((e x).1 i)] with y m
-  rw [← ((e y).2 m).freeRank_eq rfl, y.freeRank_basis Finsupp.basisSingleOne, Fintype.card_fin]
-
 theorem freeRank_add [Module.Finite X.A P] (h' : X.FlatOn S P) (i : X.InjOn S f) (e : X.ExactOn S f g) (s : X.SurjOn S g) (hx : x ∈ S) :
     x.freeRank N = x.freeRank M + x.freeRank P := by
   have := h.free hx; have := h'.free hx
@@ -56,9 +50,6 @@ theorem bundleOfRank_ring : X.BundleOfRank X.A 1 := ⟨bundle_of_flat, fun x => 
 
 theorem bundleOfRank_free (ι : Type) [Fintype ι] : X.BundleOfRank (ι →₀ X.A) (Fintype.card ι) :=
   ⟨bundle_of_flat, fun x => x.freeRank_basis Finsupp.basisSingleOne⟩
-
-theorem Bundle.isLocallyConstant [IsNoetherianRing X.A] (h : X.Bundle M) : IsLocallyConstant fun x : X.Point => x.freeRank M :=
-  have := h.finite; (IsLocallyConstant.iff_eventually_eq _).2 fun _ => h.flat.eventually_freeRank trivial
 
 theorem Bundle.exists_rank [X.Integral] (h : X.Bundle M) : ∃ r, X.BundleOfRank M r := by
   have := h.finite
@@ -101,17 +92,9 @@ theorem hom [IsNoetherianRing X.A] (h : X.BundleOfRank M r) (h' : X.BundleOfRank
 variable (i : X.InjOn .univ f) (e : X.ExactOn .univ f g) (s : X.SurjOn .univ g)
 include i e s
 
-theorem extension [Module.Finite X.A N] (hM : X.BundleOfRank M r) (hP : X.BundleOfRank P r') : X.BundleOfRank N (r + r') :=
-  have := hM.finite; have := hP.finite
-  ⟨⟨‹_›, hM.flat.extension hP.flat i e s⟩, fun x => by rw [hM.flat.freeRank_add hP.flat i e s trivial, hM.rank, hP.rank]⟩
-
 theorem kernel [Module.Finite X.A M] (hN : X.BundleOfRank N r) (hP : X.BundleOfRank P r') : X.BundleOfRank M (r - r') :=
   have := hP.finite; have h := hN.flat.kernel hP.flat i e s
   ⟨⟨‹_›, h⟩, fun x => by rw [← hN.rank x, h.freeRank_add hP.flat i e s trivial, hP.rank, Nat.add_sub_cancel]⟩
-
-theorem cokernel (hM : X.BundleOfRank M r') (hN : X.BundleOfRank N r) (hP : X.Bundle P) : X.BundleOfRank P (r - r') :=
-  have := hM.finite; have := hP.finite
-  ⟨hP, fun x => by rw [← hN.rank x, hM.flat.freeRank_add hP.flat i e s trivial, hM.rank, Nat.add_sub_cancel_left]⟩
 
 end BundleOfRank
 end RamanujanBound.Variety

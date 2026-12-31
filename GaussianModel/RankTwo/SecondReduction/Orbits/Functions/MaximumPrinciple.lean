@@ -30,9 +30,6 @@ abbrev most : Filter (Angle × 𝔸) := cofinite.comap Prod.snd
 theorem eventually_most {p : Angle × 𝔸 → Prop} : (∀ᶠ z in most 𝔸, p z) ↔ ∀ᶠ a in cofinite, ∀ θ, p (θ, a) := by
   rw [eventually_comap]; exact eventually_congr (.of_forall fun a => ⟨fun h θ => h _ rfl, fun h z e => by subst e; exact h _⟩)
 
-theorem dist_angle_le (s t : Adele) : dist (s : Angle) t ≤ ‖s - t‖ := by
-  rw [dist_eq_norm, ← Angle.coe_sub]; exact Angle.norm_coe_le _
-
 theorem exists_nodes {U : Set Adele} (o : IsOpen U) (p : 0 < volume.restrict (Adele.cell 1) U) :
     ∃ δ > (0 : ℝ), ∀ᶠ d : ℕ in atTop, ∃ B ⊆ range d, δ / 2 * d ≤ #B ∧ ∀ r ∈ B, Angle.node d r ∈ U := by
   classical

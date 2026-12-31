@@ -8,8 +8,6 @@ variable {σ τ ρ : Type}
 def block (e : τ → σ) : Herm σ →+ Herm τ := .mk' (fun N => ⟨fun j l => N (e j) (e l), fun _ _ => N.star_eq ..⟩) fun _ _ => rfl
 
 @[simp] theorem block_apply (e : τ → σ) (N j l) : block e N j l = N (e j) (e l) := rfl
-theorem block_square (e : τ → σ) (a) : block e (square a) = square (a ∘ e) := rfl
-
 variable [Fintype σ] [Fintype τ] [Fintype ρ]
 
 @[simp] theorem push_inl_apply (N : Herm σ) (a b : σ ⊕ τ) : push inl N a b = a.elim (fun j => b.elim (N j) 0) 0 := by

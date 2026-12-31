@@ -44,26 +44,6 @@ theorem exists_shade (g : M ⟶ W) (p : M ⟶ N) (onto : ∀ a ∈ T, Function.S
   refine ⟨⟨fun a => ModuleCat.ofHom (f a), fun a b s _ => ModuleCat.hom_ext (LinearMap.ext ((onto a a.2).forall.2 fun v => ?_))⟩, val⟩
   exact (congrArg (f b) (Products.Rough.hom_act g s v).symm).trans ((val b _).trans ((Products.Rough.hom_act p s v).trans (congrArg _ (val a v).symm)))
 
-theorem clear_of_kos {x : Fin (d + 1) → Subring.center Y.Ring} (mem : ∀ i, (x i).1 ∈ Y.all.sec h) (pos : 0 ≤ η) (l : ∀ i < n, kos Rk M (Y.all.cen h <| x ·) h (a + i • h) ≤ .ofReal η)
-    (cv : Cvx (b - a)) (near : Cvx (n • h - (d + 1) • (b - a))) : Clear M a b ((d + 2) ^ n * η) := by
-  obtain ⟨y, chart, -⟩ := Y.all.params cv
-  refine ⟨(Y.all.of (b - a) <| y ·), fun _ => Tests.Filtration.of_mem .., (Rk.mono_left (le_socle (Products.Spans.divides_of_isChart _ chart) near (add_sub_cancel a b))).trans ?_⟩
-  rw [ENNReal.ofReal_mul' pos, show ENNReal.ofReal ((d + 2) ^ n) = (d + 2) ^ n by norm_cast]
-  clear near chart cv
-  induction n generalizing a with
-  | zero =>
-    rw [zero_smul, socle, add_zero]
-    exact (Rk.eq_zero (iInf_le_of_le ⟨1, Y.all.one le_rfl⟩ (by simp [hit, Tests.Filtration.of_one, M.act_one]))).trans_le zero_le
-  | succ n ih =>
-    replace ih := ih (a := a + h) fun i k => by rw [add_assoc, ← succ_nsmul']; exact l _ (by omega)
-    have first : Rk (⨅ i, (hit M a (a + h) (x i)).ker) ⊥ ≤ .ofReal η := by
-      simp only [hit, add_sub_cancel_left]; exact (Prime.StrongRankDescent.socle_le_kos (Y.all.cen h <| x ·) (by simp) (by simp)).trans (l 0 n.succ_pos)
-    refine (Rk.triangle ..).trans ((add_le_add (rk_iInf (U' := ⊥) (hit M a (a + h) <| x ·) fun i => (Rk.mono_left ?_).trans ih)
-      (le_mul_of_one_le_of_le (one_le_pow₀ (a := (d + 2 : ENNReal)) (n := n) (le_add_left one_le_two)) first)).trans_eq (by push_cast; ring))
-    rw [Submodule.map_le_iff_le_comap, socle, succ_nsmul', ← add_assoc]
-    exact fun v k => (Submodule.mem_iInf _).2 fun s => (sectionAction_sectionAction (Summit.Model.Over.mem_step (mem i) a) (Summit.Model.Over.mem_step s.2 _) v).trans
-      ((Submodule.mem_iInf _).1 k ⟨_, Y.sec_le (add_comm ..).le (Y.all.mul s.2 (mem i))⟩)
-
 end
 
 variable {𝕋 : Summit.Near.EvenSiteBaseChange X.self} {O : Order X H} {W V : Bool → GrMod (X.self.all.deg H) (ModuleCat.{0} 𝕋.base.Cᵐᵒᵖ)} {F : Finset (Deg H)}

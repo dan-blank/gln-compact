@@ -78,16 +78,6 @@ theorem mem_points {v} : v ∈ 𝒳.points Qbar ↔ ∃ x, ∀ i, (∃ j, v ⟨i
   ⟨fun h => (𝒳.exists_covers_rat h).imp fun _ ⟨_, _, o⟩ i => ⟨exists_ne h i, o i⟩,
     fun ⟨x, h⟩ => ⟨fun i => have ⟨j, n⟩ := (h i).1; ⟨⟨i, j⟩, rfl, n⟩, fun _ m => mem_ideal_on.1 m x v (h · |>.2)⟩⟩
 
-variable {K} in
-theorem exists_covers {v} (h : v ∈ 𝒳.points K) : ∃ c : 𝒳.Chart, c.Covers v := by
-  by_contra! n
-  refine one_ne_zero ((map_one _).symm.trans (aeval_int_of_vanishes (b := Sigma.fst) (S := {f | aeval v f = 0}) ⟨h.1, fun _ => id⟩ fun w k => ?_))
-  obtain ⟨_, c, ⟨p, l, q⟩, -⟩ := 𝒳.exists_covers_rat ⟨k.1, fun f m => k.2 f (h.2 f m)⟩
-  choose j p using p
-  have := mt (k.2 (c.g l * ∏ i, aeval c.g (c.f ⟨i, j i⟩)))
-  simp only [Set.mem_ofPred, map_mul, map_prod, mul_ne_zero_iff, Finset.prod_ne_zero_iff, Finset.mem_univ, true_imp_iff, ← ne_eq] at this
-  exact (n c ⟨fun i => ⟨_, (this ⟨q, p⟩).2 i⟩, l, (this ⟨q, p⟩).1⟩).elim
-
 theorem mem_ideal_of_points {f} (h : ∀ v ∈ 𝒳.points Qbar, aeval v f = 0) : f ∈ 𝒳.ideal := mem_ideal.2 fun x t => by
   have e (t : 𝒳.ι → Qbar) : eval t (aeval (fun s : 𝒳.Var => .X s.1 * C (𝒳.coords x s)) f) = aeval (fun s => t s.1 * 𝒳.coords x s) f := by simp [Weil.map_aeval_int, -map_aeval]
   rw [← e, MvPolynomial.funext_set (p := aeval _ f) (q := 0) (fun _ => {0}ᶜ) (fun _ => (Set.finite_singleton _).infinite_compl), map_zero]
@@ -103,64 +93,6 @@ theorem mem_idealOver [IsAlgClosed K] {f} : f ∈ 𝒳.idealOver K ↔ ∀ v ∈
   · rw [Int.cast_smul_eq_zsmul, ← map_zsmul, ← q (), MvPolynomial.map_map]; congr 2; exact Subsingleton.elim ..
   rw [← aeval_map_algebraMap ℚ, q, map_zsmul]; exact smul_eq_zero_of_right c (k v m)
 
-variable {K} in
-theorem exists_chart {v} (h : v ∈ 𝒳.points K) : ∃ (n : 𝒳.ι → ℕ) (a : 𝒳.ι → ℤ) (f : 𝒳.Var → MvPolynomial X.Var ℤ) (g : X.Var → 𝒳.Poly ℤ),
-    (∀ s, (f s).IsHomogeneous (n s.1)) ∧ (∀ j, g j ∈ 𝒳.forms ℤ a) ∧ (∀ i, ∃ j, aeval v (aeval g (f ⟨i, j⟩)) ≠ 0) ∧ (∃ j, aeval v (g j) ≠ 0) ∧
-    (∀ w ∈ 𝒳.points K, (∀ p ∈ X.eqs, aeval w (aeval g p) = 0) ∧ ∀ i, ∃ c, ∀ j, aeval w (aeval g (f ⟨i, j⟩)) = c * w ⟨i, j⟩) ∧
-    ∀ x : X.Var → K, x ≠ 0 → (∀ p ∈ X.eqs, aeval x p = 0) →
-      (∀ p ∈ 𝒳.ideal, aeval x (aeval f p) = 0) ∧ ∃ c, ∀ j, aeval x (aeval f (g j)) = c * x j := by
-  obtain ⟨c, k⟩ := 𝒳.exists_covers h
-  refine ⟨c.n, c.a, c.f, c.g, fun s => (c.formula _).1 _, c.mem, k.1, k.2, fun _ => c.inverse, fun x n z => ?_⟩
-  have key (p : MvPolynomial X.Var ℤ) (h : ∀ y u, LiesOnLine₂ u y → aeval u p = 0) : aeval x p = 0 :=
-    aeval_int_of_vanishes (b := fun _ => ()) ⟨by simpa using Function.ne_iff.1 n, z⟩ fun u m => h _ u (exists_on (by simpa using m.1) m.2).choose_spec
-  refine ⟨fun p m => key _ fun y u o => (comp_aeval_apply ..).trans (mem_ideal_on.1 m y _ fun i => ((c.formula i).on o).1), exists_ratio (fun j l => ?_) (Function.ne_iff.1 n)⟩
-  simpa only [map_sub, map_mul, aeval_X, sub_eq_zero] using key (aeval c.f (c.g j) * .X l - aeval c.f (c.g l) * .X j) fun y u o => by
-    simpa only [map_sub, map_mul, aeval_X, sub_eq_zero, comp_aeval_apply] using (c.on (v := (aeval u <| c.f ·)) fun i => ((c.formula i).on o).1).minor o j l
-
 variable (V : Variety Qbar) {m : Bool} [e : Embedded V (X.blocks m)]
-
-theorem toRing_eq : 𝒳.toRing V = aeval fun s => aeval (e.system ()).val ((𝒳.formula s.1).val s.2) := by
-  ext; simp only [toRing, subst, AlgHom.comp_apply, aeval_X]; exact aeval_map_algebraMap Qbar ..
-
-theorem toRing_mem {a f} (h : f ∈ 𝒳.forms Qbar a) : 𝒳.toRing V f ∈ V.deg (e.degree fun _ => 𝒳.twist a) := by
-  rw [toRing, subst, comp_aeval]
-  refine V.aeval_mem (e.degree.toAddMonoidHom.comp ((Pi.constAddMonoidHom ..).comp 𝒳.twist)) (fun s => ?_) h
-  convert Weil.aeval_mem (e.system ()).mem (((𝒳.formula s.1).homogeneous s.2).map (Int.castRingHom _))
-  exact (congrArg e.degree (by ext; simp [twist, Pi.single_apply])).trans (map_nsmul ..)
-
-theorem toRing_eq_zero {a f} (h : f ∈ 𝒳.forms Qbar a) : 𝒳.toRing V f = 0 ↔ f ∈ 𝒳.idealOver Qbar := by
-  have val (v : V.Coords Qbar) : v.eval (𝒳.toRing V f) = aeval (fun s : 𝒳.Var => aeval (v.eval <| (e.system ()).val ·) ((𝒳.formula s.1).val s.2)) f := by
-    simp only [toRing_eq, comp_aeval_apply, Weil.map_aeval_int v.eval]
-  refine ⟨fun z => (𝒳.mem_idealOver _).2 fun v k => ?_, fun k => eq_of_coords (𝒳.toRing_mem V h) (zero_mem _) fun v => ?_⟩; swap
-  · obtain ⟨x, o⟩ := exists_on (P := X) (v := (v.eval <| (e.system ()).val ·))
-      (not_forall.1 fun z => v.relevant ((e.irr_le_iff (h := RingHom.ker_isPrime _)).2 ⟨(), z⟩)) fun p m => by rw [← Weil.map_aeval_int v.eval, e.aeval_system () p m, map_zero]
-    rw [val, map_zero]
-    exact Ideal.map_le_iff_le_comap (K := RingHom.ker (eval _)) |>.2 (fun g m => (eval_map ..).trans
-      (mem_ideal_on.1 m x _ fun i => (IsFormula.on ⟨(𝒳.formula i).homogeneous, (𝒳.formula i).on⟩ o).1)) k
-  have same {x} {u : 𝒳.Var → Qbar} (o : ∀ i, (∃ j, u ⟨i, j⟩ ≠ 0) ∧ LiesOnLine₂ (u ⟨i, ·⟩) (𝒳.map i x)) : aeval u f = 0 ↔ aeval (𝒳.coords x) f = 0 := by
-    choose n t q using o
-    have n (i) : t i ≠ 0 := left_ne_zero_of_mul ((q i _).symm.trans_ne (n i).choose_spec)
-    rw [show u = fun s => t s.1 * 𝒳.coords x s from funext fun s => q .., forms.scale h n, mul_eq_zero_iff_left (Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (n i))]
-  have dense (s : Finset 𝒳.ι) : ∀ {n} (p : MvPolynomial X.Var Qbar), p.IsHomogeneous n →
-      (∀ x : X.points Qbar, (∀ i ∈ s, ∃ j, aeval x.1.rep ((𝒳.formula i).val j) ≠ 0) → eval x.1.rep p = 0) → ∀ x : X.points Qbar, eval x.1.rep p = 0 := by
-    induction s using Finset.induction with
-    | empty => simp
-    | insert i s _ ih =>
-      refine fun p d z => (𝒳.formula i).dense p d fun x j => ?_
-      have := ih _ ((((𝒳.formula i).homogeneous j).map (algebraMap ..)).mul d)
-      simp only [map_mul, eval_map, ← aeval_def] at this
-      exact this (fun x k => mul_eq_zero.2 ((em _).imp_right fun n => z x ((Finset.forall_mem_insert ..).2 ⟨⟨j, n⟩, k⟩))) x
-  obtain ⟨x, o⟩ := 𝒳.mem_points.1 k
-  obtain ⟨n, p⟩ := (eventually_all.2 fun i => eventually_formula (𝒳.map i) x).exists
-  choose F p j q using p
-  let G (s : 𝒳.Var) := MvPolynomial.map (algebraMap ℤ Qbar) (F s.1 s.2)
-  have := dense .univ ((∏ i, G ⟨i, j i⟩) * aeval G f) (.mul (.prod _ _ _ fun i _ => ((p i).1 _).map _) ((forms.isHomogeneous h).aeval G fun s => ((p _).1 _).map _))
-  have ev (u) : eval u (aeval G f) = aeval (eval u <| G ·) f := comp_aeval_apply G (aeval u) f
-  simp only [map_mul, map_prod, ev, mul_eq_zero, Finset.prod_eq_zero_iff, Finset.mem_univ, true_and, true_imp_iff, or_iff_not_imp_left, not_exists] at this
-  simp only [G, eval_map, ← aeval_def] at this
-  refine (same o).2 ((same fun i => ⟨⟨_, q i⟩, (p i).2 x⟩).1 (this (fun y k l => (same (x := y) fun i => ⟨⟨_, l i⟩, (p i).2 y⟩).2 ?_) x q))
-  obtain ⟨w, r⟩ := exists_coords e (y.1.rep ·.2) (fun _ => exists_rep y) fun _ => y.2
-  refine (same (u := fun s => aeval y.1.rep ((𝒳.formula s.1).val s.2)) fun i => ⟨k i, (𝒳.formula i).on y⟩).1 ?_
-  simpa only [z, map_zero, Embedded.system, r] using (val w).symm
 
 end Arakelov.Statement.Model

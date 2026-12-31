@@ -67,12 +67,6 @@ theorem Sec.eq_zero_of_notMem (h : f ∈ Sec τ 0 c) (hc : c ∉ periods τ) : f
   simp only [add_re, mul_re, intCast_re, intCast_im, τ.coe_re]; push_cast
   linear_combination hb - τ.re * ha
 
-theorem Sec.exists_zero (h : f ∈ Sec τ d c) (hd : d ≠ 0) : ∃ a, f a = 0 := by
-  by_contra! n
-  rcases hd.lt_or_gt with l | l
-  · exact n 0 (congrFun (Sec.eq_zero_of_neg h l) 0)
-  · exact inv_ne_zero (n 0) (congrFun (Sec.eq_zero_of_neg ⟨h.1.inv n, h.2.inv⟩ (by omega)) 0)
-
 theorem Sec.of_mul {d' : ℤ} {c' : ℂ} {s g : ℂ → ℂ} (h : f ∈ Sec τ d c) (k : s ∈ Sec τ d' c') (n : s ≠ 0) (hg : Differentiable ℂ g)
     (e : ∀ y, f y = s y * g y) : g ∈ Sec τ (d - d') (c - c') := by
   refine ⟨hg, fun p => congrFun (entire_cancel k.1 n (Differentiable.continuous (𝕜 := ℂ) (by fun_prop))

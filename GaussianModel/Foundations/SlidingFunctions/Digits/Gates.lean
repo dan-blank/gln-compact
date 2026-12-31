@@ -26,10 +26,6 @@ def number (r n i : ℕ) (x : State ℓ) : ℕ := numeral (fun a => x (.inl (r, 
 
 variable [Fact ℓ.Prime] {b b' : Fin s → ℤ_[ℓ]} {x y : State ℓ}
 
-theorem number_modEq : (∀ i : Fin s, number r (j + m) i x ≡ number r (j + m) i y [MOD ℓ ^ m]) ↔ EqOn x y (block r s j (j + m)) := by
-  simp only [number, numeral_modEq, eqOn_block]
-  exact forall_congr' fun i => ⟨fun h a p q => by simpa [p] using h (a - j) (by omega), by grind⟩
-
 theorem coordinate_eq (r n i) (x : State ℓ) : coordinate r n i x = number r n i x / ℓ ^ n := by
   unfold coordinate number
   induction n with
@@ -85,9 +81,6 @@ theorem coefficient_eq (r n) (b : Fin s → ℤ_[ℓ]) (x) : coefficient r n b x
 theorem coefficient_eq_read (r n) (b : Fin s → ℤ_[ℓ]) (x) : coefficient r n b x = (residue n b ⬝ᵥ (register ℓ r s n).read x).toAddCircle := by
   simp [coefficient_eq, fracPow_apply, dotProduct, residue_apply, register_read]
 
-theorem coefficient_add (b b' : Fin s → ℤ_[ℓ]) (x) : coefficient r n (b + b') x = coefficient r n b x + coefficient r n b' x := by
-  simp [coefficient_eq]
-
 theorem coefficient_congr (h : residue n b = residue n b') : coefficient r n b = coefficient r n b' := by ext; simp [coefficient_eq_read, h]
 
 theorem dependsOn_coefficient (r n) (b : Fin s → ℤ_[ℓ]) : DependsOn (coefficient r n b) (block r s 0 n) := fun _ _ e => by
@@ -104,10 +97,6 @@ theorem coefficient_eq_of_block {s' n'} (h : ∀ i ∉ block r s' 0 n', x i = y 
 
 section
 variable {e : State ℓ → Fin s → ZMod (ℓ ^ n)}
-
-theorem coefficient_move (h : (register ℓ r s n).Off e) (x) :
-    coefficient r n b (pull ((register ℓ r s n).move e) x) = coefficient r n b x + (residue n b ⬝ᵥ e x).toAddCircle := by
-  simp [coefficient_eq_read, Boxes.Register.read_move h]
 
 theorem coefficient_move_ne {s'} {b : Fin s' → ℤ_[ℓ]} (d : r' ≠ r) (x) :
     coefficient r' m b (pull ((register ℓ r s n).move e) x) = coefficient r' m b x :=
@@ -139,13 +128,6 @@ theorem push_add (h : Finitary e) (h' : Finitary e') : push r n (e + e') = push 
 @[simp] theorem push_zero : push r n (0 : Controls ℓ → Fin s → ℤ_[ℓ]) = 1 := by
   simpa using push_add (ℓ := ℓ) (r := r) (s := s) (n := n) (e := 0) (e' := 0) (.const _) (.const _)
 
-theorem push_neg (h : Finitary e) : push r n (-e) = (push r n e)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← push_add (e := -e) (h.map (-·)) h]; simp)
-theorem push_congr (h : ∀ u, residue n (e u) = residue n (e' u)) : push r n e = push r n e' := by simp [push, h]
-
-theorem push_on {S} (h : DependsOn e S) : GateOn (block r s 0 n ∪ .inr '' S) (push r n e).1 :=
-  Boxes.Register.move_on ((dependsOn_controls (dependsOn_map h _)).mono subset_union_right) subset_union_left
-
 variable (ℓ) in
 def mix (s n : ℕ) : Gate Digit (Fin ℓ) := (register ℓ 0 s n).move (register ℓ 1 s n).read
 
@@ -158,9 +140,6 @@ theorem read_mix (x) : (register ℓ 0 s n).read (pull (mix ℓ s n) x) = (regis
 @[simp] theorem coefficient_mix_ne (d : r ≠ 0) (x) : coefficient r m b (pull (mix ℓ s n) x) = coefficient r m b x := coefficient_move_ne d x
 @[simp] theorem mix_inr (x) : pull (mix ℓ s n) x ∘ .inr = x ∘ .inr := move_inr x
 theorem mix_apply (x) {i} (h : i ∉ block 0 s 0 n) : pull (mix ℓ s n) x i = x i := Boxes.Register.move_apply _ x h
-
-theorem mix_on : GateOn (block 0 s 0 n ∪ block 1 s 0 n) (mix ℓ s n).1 :=
-  Boxes.Register.move_on ((register ℓ 1 s n).dependsOn.mono subset_union_right) subset_union_left
 
 theorem push_mul_mix (h : Finitary e) : push 1 n e * mix ℓ s n = mix ℓ s n * push 1 n e * push 0 n e := gate_ext fun x => by
   have a := off_register (ℓ := ℓ) (s := s) (n := n) (s' := s) (n' := n) zero_ne_one
@@ -203,17 +182,9 @@ theorem linear_on (g : GL (Fin s) ℤ_[ℓ]) : GateOn (block r s 0 n) (linear r 
 theorem linear_apply (g : GL (Fin s) ℤ_[ℓ]) (x) {i} (h : i ∉ block r s 0 n) : pull (linear r n g) x i = x i := (linear_on g).inv.writes x i h
 @[simp] theorem linear_inr (g : GL (Fin s) ℤ_[ℓ]) (x) : pull (linear r n g) x ∘ .inr = x ∘ .inr := funext fun _ => linear_apply g x (by simp)
 
-theorem coefficient_linear_ne (d : r' ≠ r) (g : GL (Fin s) ℤ_[ℓ]) (x) : coefficient r' m b (pull (linear r n g) x) = coefficient r' m b x :=
-  coefficient_eq_of_block (fun _ => linear_apply g x) d
-
 theorem linear_eq_one {g : GL (Fin s) ℤ_[ℓ]} (h : (PadicInt.toZModPow n).mapMatrix g.1 = 1) : linear r n g = 1 := by
   rw [← inv_eq_one, ← map_inv]
   exact gate_ext fun x => (register ℓ r s n).ext (by rw [read_linear, inv_inv, h]; simp) fun _ => linear_apply _ x
-
-theorem linear_mul_push (h : Finitary e) (g : GL (Fin s) ℤ_[ℓ]) : linear r n g * push r n e = push r n (g.1 *ᵥ e ·) * linear r n g :=
-  gate_ext fun x => (register ℓ r s n).ext
-    (by simp only [pull_mul, read_linear, read_push h, read_push (h.map (g.1 *ᵥ ·)), mulVec_add, ← residue_mulVec]; simp)
-    fun _ m => by simp only [pull_mul, linear_apply _ _ m, push_apply _ m]
 
 @[simp] theorem coefficient_control (γ : Gate ℕ (Fin ℓ)) (x) : coefficient r n b (pull (control γ) x) = coefficient r n b x := rfl
 

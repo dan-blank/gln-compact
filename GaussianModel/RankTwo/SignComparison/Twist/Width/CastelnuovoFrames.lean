@@ -20,9 +20,6 @@ theorem copies_mono {l' : Filter (Samp K P × ℝ)} (h : l ≤ l') : copies l �
 theorem after_le_pairs (h : l ≤ 𝓕.late a b) : after 𝓕 l ≤ 𝓕.pairs a b := fun _ s =>
   (eventually_after 𝓕).2 (((Frames.eventually_pairs 𝓕).1 s).mono fun _ s => copies_mono h s)
 
-theorem tendsto_fst_after : Tendsto Prod.fst (after 𝓕 l) (copies l) := fun _ s =>
-  (eventually_after 𝓕).2 (.of_forall fun _ => Eventually.mono s fun _ h => .of_forall fun _ _ => h)
-
 end
 
 variable {Ω E : Lin} [Tensor Ω] [GaussianFoundations.Complete Ω] [Tensor E] {S : GenericSurface Ω} {j : SitedFieldEmbedding S.const.lin E} (ℋ : Huge S j) {a b : ℝ}

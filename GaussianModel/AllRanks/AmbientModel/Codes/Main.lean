@@ -151,26 +151,6 @@ theorem tiltHt_frob (h : intClosure L X) {Λ : ℝ} (z : 0 ≤ Λ) (t) : tiltHt 
   rwa [e, (closedFlow L).neutral t n, tiltHt_pack z φ n (On.indep_compl o o'),
     tiltHt_pack (by positivity) φ n (On.indep_compl ((frob L t).on h o) o'), ← mul_div_assoc, div_left_inj' (mod_cast Nat.card_pos.ne')] at this
 
-theorem precode_frob (h : intField L X) : Precode (matrices L) P fun ξ => frob L ξ X := by
-  let F : SubField L :=
-    { Mem X := intClosure L X ∧ Precode (matrices L) P fun ξ => frob L ξ X
-      top := ⟨by simp, by simpa using Precode.const Neutral.top⟩
-      inf h k := ⟨(intClosure L).inf h.1 k.1, by simpa [h.1, k.1] using h.2.inf k.2⟩
-      map h := ⟨(intClosure L).map h.1, by simpa [h.1] using h.2.map _⟩
-      comap h := ⟨(intClosure L).comap h.1, by simpa [h.1] using h.2.comap _⟩
-      perm_mem g _ h := ⟨(intClosure L).perm_mem g h.1, by simpa only [PartialFieldEmb.map_perm _ _ h.1] using h.2.perm g⟩
-      closed ι _ := isClosed_of_closure_subset fun X h =>
-        have m := closure_minimal (fun _ h => h.1) ((intClosure L).closed ι) h
-        ⟨m, .of_near fun ε e => let ⟨_, y, d⟩ := Metric.mem_closure_iff.1 h ε e; ⟨_, y.2, fun ξ => ((frob L ξ).dist_eq m y.1).trans_le d.le⟩⟩ }
-  refine ((Integers.fieldOf_le (F := F)).2 ⟨fun _ _ X n => ⟨intField_le_closure L ((thetaCode L).constants_le n), by
-    simpa only [(closedFlow L).neutral _ n] using .const n⟩, fun t => ⟨intField_le_closure L (Integers.fieldOf_self _ t), ?_⟩⟩ h).2
-  suffices Precode (matrices L) P (thetaCode L).A by simpa only [(closedFlow L).theta, add_comm t] using this.shift t
-  refine ⟨fun _ e => (thetaCode L).ht_le.imp fun _ h ξ => ⟨_, (h ξ).1, (dist_self _).trans_le e.le, (h ξ).2⟩, fun ε e => ?_⟩
-  obtain ⟨C, k⟩ := (thetaCode L).congruent
-  obtain ⟨h, z, l⟩ := exists_pos_mul_lt e C
-  refine ⟨h, z, fun ξ => ((k h z).filter_mono mostPrimes_le).mono fun p k _ => le_trans (le_of_eq ?_) ((k (ξ - log (p : ℕ)) 1 le_rfl).trans l.le)⟩
-  rw [Arith.primes_eq, Nat.cast_one, one_mul, sub_add_cancel, exp_sub, exp_log (Integers.prime_pos p)]; congr 2; ring
-
 namespace Precode
 
 theorem eq_frob (h : Precode (matrices L) P A) (p : HasPositivePrimeWeight P) (u : UniformContinuous A) (ξ) :

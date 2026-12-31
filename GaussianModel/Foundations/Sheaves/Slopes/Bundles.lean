@@ -50,14 +50,6 @@ theorem H0_sheaf (h : IsSubbundlePair X' X) (w : ℝ) : H0 (sheaf X') (sheaf X) 
 theorem H1_sheaf (h : IsSubbundlePair X' X) (w : ℝ) : H1 (sheaf X') (sheaf X) w = h1 X' X w := by rw [H1_eq, (scales_sheaf h).toAlike.h1_eq, one_mul, h1]
 theorem H0_bot_sheaf (h : Bdl X) (w : ℝ) : H0 ⊥ (sheaf X) w = h0 ⊥ X w := by simpa using H0_sheaf (isSubbundlePair_bot h) w
 theorem H1_bot_sheaf (h : Bdl X) (w : ℝ) : H1 ⊥ (sheaf X) w = h1 ⊥ X w := by simpa using H1_sheaf (isSubbundlePair_bot h) w
-theorem Law_sheaf (h : IsSubbundlePair X' X) : Law (sheaf X') (sheaf X) = slopes X' X := by simpa [Law] using (scales_sheaf h).toAlike.law_eq
-
-theorem Step_sheaf (h : IsSubbundlePair X' X) (a : ℝ) : Step (sheaf X') (sheaf X) a = sheaf (step X' X a) := by
-  rw [Step_eq (sheaf_mono h.right h.le)]; exact (scales_sheaf h).step_eq a
-
-theorem below_sheaf (h : IsSubbundlePair X' X) : Below (sheaf X') (sheaf X) a ↔ SlopesLe 0 X' X a :=
-  below_eq.trans ⟨((scales_sheaf h).toAlike.symm one_ne_zero).le, (scales_sheaf h).toAlike.le⟩
-
 theorem above_sheaf (h : IsSubbundlePair X' X) : Above (sheaf X') (sheaf X) a ↔ SlopesGe 0 X' X a :=
   above_eq.trans ⟨((scales_sheaf h).toAlike.symm one_ne_zero).ge, (scales_sheaf h).toAlike.ge⟩
 
@@ -68,11 +60,6 @@ private theorem subq_inf_ker : IsSubbundlePair (X ⊓ ker f) X := ⟨by in_class
 private theorem sheaf_inf_ker : sheaf X ⊓ ker f = sheaf (X ⊓ ker f) := by rw [sheaf_inf h (by in_class), sheaf_ker]
 
 theorem H0_map_sheaf (w : ℝ) : H0 ⊥ ((sheaf X).map f) w = h0 (X ⊓ ker f) X w := by rw [H0_map, sheaf_inf_ker f h, H0_sheaf (subq_inf_ker f h)]
-theorem H1_map_sheaf (w : ℝ) : H1 ⊥ ((sheaf X).map f) w = h1 (X ⊓ ker f) X w := by rw [H1_map, sheaf_inf_ker f h, H1_sheaf (subq_inf_ker f h)]
-
-theorem Step_map_sheaf (a : ℝ) : Step ⊥ ((sheaf X).map f) a = (sheaf (step (X ⊓ ker f) X a)).map f := by
-  rw [Step_map, sheaf_inf_ker f h, Step_sheaf (subq_inf_ker f h)]
-
 omit h in
 theorem images_Step {P : Class L} (hP : ∀ {ι : Type} [Finite ι] {Y' Y : L.Sub ι}, IsSubbundlePair Y' Y → P Y' → P Y → P (step Y' Y a))
     {F' F : L.Sheaf ι} (l : F' ≤ F) (h' : P (sat F')) (h : images P F) : images P (Step F' F a) := by

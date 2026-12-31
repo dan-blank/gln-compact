@@ -100,6 +100,4 @@ theorem hasLift (h : HasFixed 𝓛) (poised : 𝓛.Q.Poised 𝓛.Q.w) (seeds : �
   exact ⟨η, η0, fun X Z box eq err v => ⟨_, Fin.forall_fin_two.2 ⟨(by positivity : 0 ≤ c * (z + e)), (by positivity : 0 ≤ c' * (z + e))⟩, e, e0, k X Z box eq,
     (mul_le_mul_of_nonneg_right (by linarith) (exc_nonneg ..)).trans err, few.trans (le_trans (by simp [mult]; linarith) v)⟩⟩
 
-theorem hasDemands (h : HasFixed 𝓛) (poised : 𝓛.Q.Poised 𝓛.Q.w) (seeds : 𝓛.HasSeeds) : HasDemands 𝓛 := (hasLift h poised seeds).hasDemands
-
 end RankTwoForms.Lift.Near

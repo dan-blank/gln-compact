@@ -35,22 +35,10 @@ theorem hullAt_relImage (h : GraphIso R ⊥ N F E) (θ Λ : ℝ) (i : M ≤ sub 
 
 variable (b : Basis M E)
 
-theorem lenShare_down (A : P → K.Sub ι) (m : P → ℝ) (Y) (v : Y ≲ M := by within) :
-    w.lenShare (vanish (lat E) (fun z => b.rel.relPreimage (A z)) m) (b.down Y) = w.lenShare (vanish M A m) Y :=
-  (w.lenShare_vanish_lat (by simp) (by simp) m).trans <| w.congr fun z => by simpa [vanish, sup_comm] using b.len_down_sup_ball Y (sub (A z)) (m z)
-
 theorem hullAt_down (θ Λ : ℝ) (A : P → K.Sub ι) : w.hullAt θ Λ (lat E) (fun z => b.rel.relPreimage (A z)) = w.hullAt θ Λ M A := by
   rw [← w.hullAt_relImage b.iso θ Λ (lat_le_sub E), ← Basis.up, b.up_lat, ← w.hullAt_inf_kernel θ Λ (le_sub_span M) A, hullAt, hullAt]
   congr 2; funext z
   rw [vanish, b.iso.relImage_relPreimage, Hom.map_sup, sup_left_comm, sup_of_le_left (sub_le_twist.2 (sub_core_le M)), sup_comm, inf_comm, vanish]
-
-theorem down_deep (A : P → K.Sub ι) (m : P → ℝ) (d : Bdd m := by fun_prop) :
-    b.down (w.deep M A m) = w.deep (lat E) (fun z => b.rel.relPreimage (A z)) m := by
-  refine le_antisymm ((w.le_deep_iff).2 ⟨b.down_self ▸ b.down_mono (w.deep_le ..), by simp [w.lenShare_down b A m _ (w.deep_le ..).within]⟩) ?_
-  have i := w.deep_le (lat E) (fun z => b.rel.relPreimage (A z)) m
-  have e := (b.down_up _).trans (inf_of_le_left (i.trans (lat_le_sub E)))
-  have j := (b.up_mono i).trans_eq b.up_lat
-  exact e.ge.trans (b.down_mono ((w.le_deep_iff).2 ⟨j, by rw [← w.lenShare_down b A m _ j.within, e, lenShare_lenKer]⟩))
 
 end Weight
 end RankTwoForms

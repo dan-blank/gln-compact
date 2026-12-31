@@ -52,28 +52,6 @@ theorem spansAt (u : Y.unit = Y'.unit) {T A U} (p : M.SpansAt T A (σ U) Λ m) :
 
 end Restricts
 
-theorem exists_witnesses (M : Y'.Meaning f') {α : Type} [Countable α] {s : α → Multiset Member} {ρ Λ m : α → ℝ} (p : ∀ a, M.Spans (s a) (ρ a) (Λ a) (m a)) :
-    ∃ U : α → k'.Sub Unit, ∀ {k : Lin} [Tensor k] {σ : SitedFieldEmbedding k k'} {Y f} (h : M.Restricts σ Y f), Y.unit = Y'.unit → ∀ a, (∃ X, σ X = U a) →
-      h.meaning.Spans (s a) (ρ a) (Λ a) (m a) := by
-  choose T A U t d a o e r p using p
-  refine ⟨U, fun {k _ σ Y f} h u i ⟨X, x⟩ => ?_⟩
-  obtain ⟨g, y, d'⟩ := exists_copy Y'.countable (t i) Y.countable (d i)
-  exact ⟨_, _, _, (t i).image g, d', On.image (a i) g, On.image (σ.on_iff.1 (x ▸ o i)) g, by simpa [e] using sys_perm g ⊤ (A i),
-    by simpa [← x] using r i, h.spansAt u (by simpa [x] using SpansAt.perm (p i) y)⟩
-
-section
-variable {Y' : Presented k S} {M : Y'.Meaning f} (h : M.Restricts (.id k) Y f) (u : Y.unit = Y'.unit)
-include u
-
-theorem Restricts.spans (p : M.Spans s ρ Λ m) : h.meaning.Spans s ρ Λ m :=
-  (M.exists_witnesses fun _ : Unit => p).elim fun _ w => w h u () ⟨_, rfl⟩
-
-theorem Restricts.generates (p : M.Generates) : h.meaning.Generates := fun ε e => (p ε e).mono fun _ ⟨s, ρ, b, p⟩ => ⟨s, ρ, b, h.spans u p⟩
-
-theorem Restricts.hasHull (p : M.HasHull μ ν) : h.meaning.HasHull μ ν := fun ε e => (p ε e).mono fun _ ⟨s, b, p⟩ => ⟨s, b, h.spans u p⟩
-
-end
-
 @[simps] def extend (M : Y.Meaning f) (σ : SitedFieldEmbedding k k') (c : σ.comp f = f') : (Y.map σ.toPoint).Meaning f' where
   Takes J A δ := ∃ X, J ≤ σ X ∧ M.Takes X A δ
   off := fun ⟨_, _, t⟩ => M.off t

@@ -25,11 +25,6 @@ theorem relLaw_Iic (M N : K.Mod ι) (t) (w : N ≲ M := by within) : relLaw M N 
 theorem real_relLaw_Iic (M N : K.Mod ι) (t) (w : N ≲ M := by within) : (relLaw M N).real (Iic t) = rkLead M t N := by
   simp [Measure.real, relLaw_Iic M N t w]
 
-theorem relLaw_univ (M N : K.Mod ι) (w : M ≋ N := by within) : relLaw M N univ = .ofReal (freeRk M) :=
-  ((leadFunction M N).measure_univ (tendsto_rkLead_zero w.2.core_le) (tendsto_rkLead_atTop M N)).trans (by simp [← w.span_eq, excess_of_ge₂, freeRk])
-
-theorem real_relLaw_univ (M N : K.Mod ι) (w : M ≋ N := by within) : (relLaw M N).real univ = freeRk M := by simp [Measure.real, relLaw_univ M N w]
-
 theorem ae_relLaw_ge (l : N ≤ twist s M) : ∀ᵐ e ∂relLaw M N, s ≤ e := by
   have h (q : ℚ) : ∀ᵐ e : ℝ ∂relLaw M N, q < s → q < e := eventually_imp_distrib_left.2 fun h => by
     simpa [ae_iff, rkLead_eq_zero l h, Iic] using relLaw_Iic M N q
@@ -56,12 +51,6 @@ theorem integrable_relLaw {f : ℝ → ℝ} (c : Continuous f) (w : M ≋ N := b
 
 @[simp] theorem relLaw_move (g) (M N : K.Mod ι) : relLaw (move g M) (move g N) = relLaw M N := by simp [relLaw, leadFunction]
 
-theorem relLaw_twist_right (t) (M N : K.Mod ι) : relLaw M (twist t N) = (relLaw M N).map (· + t) := Measure.ext_of_Ioc _ _ fun a b _ => by
-  simp [Measure.map_apply (measurable_add_const t), relLaw_Ioc]
-
-theorem relLaw_twist_left (t) (M N : K.Mod ι) : relLaw (twist t M) N = (relLaw M N).map (· - t) := Measure.ext_of_Ioc _ _ fun a b _ => by
-  simp [Measure.map_apply (measurable_sub_const t), relLaw_Ioc]
-
 @[simp] theorem relLaw_twist (t) (M N : K.Mod ι) : relLaw (twist t M) (twist t N) = relLaw M N := by simp [relLaw, leadFunction]
 
 @[simp] theorem relLaw_self (M : K.Mod ι) : relLaw M M = ENNReal.ofReal (freeRk M) • .dirac 0 := Measure.ext_of_Iic _ _ fun t => by
@@ -70,25 +59,7 @@ theorem relLaw_twist_left (t) (M N : K.Mod ι) : relLaw (twist t M) N = (relLaw 
   · simp [h, rkLead_eq_freeRk (twist_le M h)]
   · simp [h, rkLead_eq_zero (twist_zero M).ge h]
 
-theorem relLaw_prod (M N : K.Mod ι) (P Q : K.Mod κ) : relLaw (M.prod P) (N.prod Q) = relLaw M N + relLaw P Q := Measure.ext_of_Ioc _ _ fun a b h => by
-  simp only [Measure.add_apply, relLaw_Ioc, rkLead_prod, add_sub_add_comm]
-  exact ENNReal.ofReal_add (sub_nonneg.2 (monotone_rkLead M N h.le)) (sub_nonneg.2 (monotone_rkLead P Q h.le))
-
 @[simp] theorem Basis.relLaw_down {E : K.Sub κ} (b : Basis M E) (N : K.Mod ι) : relLaw (ball 0) (b.down N) = relLaw M N := by simp [relLaw, leadFunction]
-
-theorem relLaw_inf_twist (t) (M N : K.Mod ι) (w : N ≲ M := by within) : relLaw M (N ⊓ twist t M) = (relLaw M N).map (max · t) := by
-  refine Measure.ext_of_Iic _ _ fun s => ?_
-  rw [relLaw_Iic M _ s, Measure.map_apply (by fun_prop) measurableSet_Iic]
-  obtain h | h := le_or_gt t s
-  · simp [h, ← relLaw_Iic M N s w, Iic]
-  · simp [h.not_ge, rkLead_eq_zero (M := M) (inf_le_right (a := N)) h, Iic]
-
-theorem relLaw_sup_twist (t) (M N : K.Mod ι) (w : M ≋ N := by within) : relLaw M (N ⊔ twist t M) = (relLaw M N).map (min · t) := by
-  refine Measure.ext_of_Iic _ _ fun s => ?_
-  rw [relLaw_Iic M _ s, Measure.map_apply (by fun_prop) measurableSet_Iic]
-  obtain h | h := le_or_gt t s
-  · simp [h, relLaw_univ M N w, rkLead_eq_freeRk (le_sup_of_le_right (antitone_twist M h)), Iic]
-  · simp [h, h.not_ge, ← relLaw_Iic M N s w.2, Iic]
 
 theorem len_twist_right_eq_law (t) (M N : K.Mod ι) (w : N ≲ M := by within) : len N (twist t M) = ∫ e, max (t - e) 0 ∂relLaw M N := by
   obtain ⟨c, p, l⟩ := (w.trans (within_twist t M)).exists_pos
@@ -110,64 +81,6 @@ theorem len_eq_law' (M N : K.Mod ι) (w : N ≲ M := by within) : len N M = ∫ 
 theorem vol_eq_law (M N : K.Mod ι) (w : M ≋ N := by within) : vol M N = ∫ e, e ∂relLaw M N := by
   rw [vol, len_eq_law M N, len_eq_law' M N, ← integral_sub (integrable_relLaw (by fun_prop)) (integrable_relLaw (by fun_prop))]; simp
 
-theorem len_add_len_eq_law (M N : K.Mod ι) (w : M ≋ N := by within) : len M N + len N M = ∫ e, |e| ∂relLaw M N := by
-  rw [len_eq_law M N, len_eq_law' M N, ← integral_add (integrable_relLaw (by fun_prop)) (integrable_relLaw (by fun_prop))]; simp
-
 def divisor (M N : K.Mod ι) (u : ℝ) : ℝ := sInf {t | u ≤ rkLead M t N}
-
-theorem divisor_le_iff (h : u ∈ Ioc 0 (freeRk M)) (w : M ≋ N := by within) : divisor M N u ≤ t ↔ u ≤ rkLead M t N := by
-  obtain ⟨c, -, a, b⟩ := w.exists_pos
-  refine ⟨fun l => ge_of_tendsto (tendsto_rkLead M N t) (eventually_nhdsWithin_of_forall fun s k => ?_),
-    fun l => csInf_le ⟨-c, fun s k => not_lt.1 fun l => (h.1.trans_le k).ne' (rkLead_eq_zero (twist_le_iff.1 b) l)⟩ l⟩
-  obtain ⟨r, m, l⟩ := exists_lt_of_csInf_lt (s := {t | u ≤ rkLead M t N}) ⟨c, h.2.trans (rkLead_eq_freeRk a).ge⟩ (l.trans_lt k)
-  exact le_trans m (monotone_rkLead M N l.le)
-
-theorem monotoneOn_divisor (M N : K.Mod ι) (w : M ≋ N := by within) : MonotoneOn (divisor M N) (Ioc 0 (freeRk M)) :=
-  fun _ a _ b l => (divisor_le_iff a w).2 (l.trans ((divisor_le_iff b w).1 le_rfl))
-
-theorem aemeasurable_divisor (M N : K.Mod ι) (w : M ≋ N := by within) : AEMeasurable (divisor M N) (volume.restrict (Ioc 0 (freeRk M))) :=
-  aemeasurable_restrict_of_monotoneOn measurableSet_Ioc (monotoneOn_divisor M N)
-
-theorem map_divisor (M N : K.Mod ι) (w : M ≋ N := by within) : (volume.restrict (Ioc 0 (freeRk M))).map (divisor M N) = relLaw M N := by
-  refine Measure.ext_of_Iic _ _ fun t => ?_
-  rw [Measure.map_apply_of_aemeasurable (aemeasurable_divisor M N) measurableSet_Iic, Measure.restrict_apply' measurableSet_Ioc, relLaw_Iic M N t,
-    ← sub_zero (rkLead ..), ← Real.volume_Ioc]
-  congr 1; ext u
-  exact ⟨fun h => ⟨h.2.1, (divisor_le_iff h.2 w).1 h.1⟩, fun h => have m := Set.Ioc_subset_Ioc_right (rkLead_le_freeRk ..) h; ⟨(divisor_le_iff m w).2 h.2, m⟩⟩
-
-theorem integral_relLaw {f : ℝ → ℝ} (c : Measurable f) (M N : K.Mod ι) (w : M ≋ N := by within) :
-    ∫ e, f e ∂relLaw M N = ∫ u in Ioc 0 (freeRk M), f (divisor M N u) := by
-  rw [← map_divisor M N, integral_map (aemeasurable_divisor M N) c.aestronglyMeasurable]
-
-theorem integrableOn_divisor {f : ℝ → ℝ} (c : Continuous f) (M N : K.Mod ι) (w : M ≋ N := by within) :
-    IntegrableOn (fun u => f (divisor M N u)) (Ioc 0 (freeRk M)) :=
-  Integrable.comp_aemeasurable (map_divisor M N ▸ integrable_relLaw c w) (aemeasurable_divisor M N)
-
-theorem vol_eq_divisor (M N : K.Mod ι) (w : M ≋ N := by within) : vol M N = ∫ u in Ioc 0 (freeRk M), divisor M N u :=
-  (vol_eq_law M N).trans (integral_relLaw measurable_id M N)
-
-theorem divisor_le_add (l : twist t N ≤ P) (h : u ∈ Ioc 0 (freeRk M)) (w : M ≲ N := by within) (w' : P ≲ M := by within) :
-    divisor M P u ≤ divisor M N u + t := (divisor_le_iff h).2 (((divisor_le_iff (N := N) h).1 le_rfl).trans (rkLead_le_of_twist_le M l _))
-
-theorem divisor_anti (l : N ≤ P) (h : u ∈ Ioc 0 (freeRk M)) (w : M ≲ N := by within) (w' : P ≲ M := by within) : divisor M P u ≤ divisor M N u := by
-  simpa using divisor_le_add ((twist_zero N).trans_le l) h
-
-theorem integral_abs_divisor_sub_le (M N P : K.Mod ι) (w : M ≋ N := by within) (w' : M ≋ P := by within) :
-    ∫ u in Ioc 0 (freeRk M), |divisor M N u - divisor M P u| ≤ len N P + len P N := by
-  have a := integrableOn_divisor continuous_id' M (N ⊓ P); have b := integrableOn_divisor continuous_id' M (N ⊔ P)
-  have e : vol M (N ⊓ P) - vol M (N ⊔ P) = len N P + len P N := by
-    rw [← vol_add_vol M N (N ⊔ P), ← vol_add_vol M N (N ⊓ P), vol_of_le (le_sup_left : N ≤ _), vol_of_ge (inf_le_left : _ ≤ N)]; simp
-  rw [← e, vol_eq_divisor M _, vol_eq_divisor M _, ← integral_sub a b]
-  refine integral_mono_of_nonneg (.of_forall fun _ => abs_nonneg _) (a.sub b) (ae_restrict_of_forall_mem measurableSet_Ioc fun u h => ?_)
-  exact abs_sub_le_iff.2 ⟨sub_le_sub (divisor_anti inf_le_left h) (divisor_anti le_sup_right h),
-    sub_le_sub (divisor_anti inf_le_right h) (divisor_anti le_sup_left h)⟩
-
-theorem abs_integral_relLaw_sub_le {f : ℝ → ℝ} {C} (c : LipschitzWith C f) (M N P : K.Mod ι) (w : M ≋ N := by within) (w' : M ≋ P := by within) :
-    |∫ e, f e ∂relLaw M N - ∫ e, f e ∂relLaw M P| ≤ C * (len N P + len P N) := by
-  have k := c.continuous
-  rw [integral_relLaw k.measurable M N, integral_relLaw k.measurable M P, ← integral_sub (integrableOn_divisor k M N) (integrableOn_divisor k M P)]
-  grw [← integral_abs_divisor_sub_le M N P]; rw [← integral_const_mul, ← Real.norm_eq_abs]
-  exact norm_integral_le_of_norm_le (((integrableOn_divisor continuous_id' M N).sub (integrableOn_divisor continuous_id' M P)).abs.const_mul _)
-    (.of_forall fun _ => c.dist_le_mul ..)
 
 end RankTwoForms.ValuedField

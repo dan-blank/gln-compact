@@ -84,16 +84,6 @@ theorem exists_crowd (h : IsHall S Q N G ε C) (e : 0 ≤ ε) (w : On (S ∪ Q)�
   rw [rk_inf_comap, rk_inf_comap K (Hall.crowd ..)]
   linarith [dist_map_le f K K', mul_le_mul_of_nonneg_left (rk_map_le f W) e]
 
-theorem hall_le_of_comap (h : IsHall S Q N G ε C) (e : 0 ≤ ε) (w : On (S ∪ Q)ᶜ W) (f : Mat ι κ) (l : K ≤ W ⊓ (N.pow κ).comap f) (c : C K') (le : G' ≤ N)
-    (o : On (S ∪ Q') G') (r : rk G' = rk G) (k : On Q'ᶜ K) : rk (K ⊓ (G.pow κ).comap f) ≤ rk (K ⊓ (G'.pow κ).comap f) + ε * rk W + dist K K' := by
-  obtain ⟨Z, z, b⟩ := exists_crowd h e w f l c
-  have z := z _ k
-  have n := h.on_base
-  have := (excess_mono₃ (a := K ⊓ Z.comap f) (c := (Z ⊓ N.pow κ).comap f) (fun v m => ⟨m.2, (l m.1).2⟩)
-    (Lin.Sub.comap_mono f (inf_le_right : Z ⊓ G'.pow κ ≤ _))).trans (excess_comap_le₄ ..)
-  rw [exc_inf_pow_eq_rk_mul (by sites) (by sites), excess_of_ge₂ le, excess_eq_rank_sub_rank_inf₂, r] at this
-  linarith [rk_mono (inf_le_inf_right ((G'.pow κ).comap f) (inf_le_left : K ⊓ Z.comap f ≤ K))]
-
 omit [Complete Ω] in
 theorem Crowds.mono {δ} (h : Crowds S Q N G ε K) (a : Q ⊆ Q') (b : ε ≤ δ) : Crowds S Q' N G δ K := fun _ o q l =>
   (h (On.mono o (by gcongr)) q l).imp fun _ => .imp_right (·.trans (by gcongr))
@@ -143,10 +133,6 @@ theorem exists_flag {k : SubField Ω} {R : Set Site} {r r'} (rich : k.Rich) (c :
   rw [inf_assoc (J.sub ⊓ X), inf_eq_right.2 (by gcongr; exact b.le : (G.pow J.ι).comap (mask p) ≤ (G'.pow _).comap (mask p))] at u
   rw [inf_right_comm (J.sub ⊓ X)] at v; rw [Lin.Sub.comap_inf, ← inf_assoc]
   nlinarith [rk_mono (inf_le_left : Z ⊓ Z' ≤ Z), rk_mono (inf_le_right : Z ⊓ Z' ≤ Z'), rk_mono a.le, rk_mono b.le]
-
-theorem hall_le (h : IsHall S Q N G ε C) (e : 0 ≤ ε) (w : On (S ∪ Q)ᶜ W) (l : K ≤ W ⊓ N.pow ι) (c : C K') (f : Mat ι κ) (le : G' ≤ N)
-    (o : On (S ∪ Q') G') (r : rk G' = rk G) (k : On Q'ᶜ K) : rk (K ⊓ (G.pow κ).comap f) ≤ rk (K ⊓ (G'.pow κ).comap f) + ε * rk W + dist K K' :=
-  hall_le_of_comap h e w f (l.trans (inf_le_inf_left _ (pow_le_comap N f))) c le o r k
 
 structure Room (U : I → Set Site) (N : I → Ω.Sub Unit) : Prop where
   countable (i) : (U i).Countable

@@ -216,10 +216,6 @@ theorem norm_le_gauge (φ : Test ι E) (k x) : ‖φ x‖ ≤ φ.gauge k := (φ.
 @[simp] protected theorem gauge_zero (k) : (0 : Test ι E).gauge k = 0 := by simp [Test.gauge]
 @[simp] protected theorem gauge_neg (φ : Test ι E) (k) : (-φ).gauge k = φ.gauge k := by simp [Test.gauge]
 
-protected theorem gauge_pos (h : φ ≠ 0) (k) : 0 < φ.gauge k :=
-  have ⟨x, n⟩ := DFunLike.ne_iff.1 h
-  (norm_pos_iff.2 n).trans_le (φ.norm_le_gauge k x)
-
 protected theorem gauge_smul (c : 𝕜) (φ : Test ι E) (k) : (c • φ).gauge k = ‖c‖ * φ.gauge k := by
   obtain rfl | n := eq_or_ne c 0
   · simp

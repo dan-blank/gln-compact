@@ -89,34 +89,4 @@ theorem exists_isProduct_theta [NeZero D] {x : ι → Euc (Fin n)} {χ : ι → 
     simp only [← mul_left_comm (X - y), ← mul_sum]
     linear_combination geom_sum₂_mul X (X - R.cl e) #s - nil
 
-theorem exists_theta [Fintype ι] [Nonempty ι] {v : ι → Fin n → 𝔸} (m : v ∈ domain S c w l) : ∃ (r : ℝ) (D : ℕ) (χ : ι → Test (Fin n) ℝ)
-    (U : ι → Set (Fin n → 𝔸)) (e : P → ℝ), (∀ M ≠ 0, Nonempty (AtomFamily c w r D M)) ∧
-    (∀ i, IsPlateau r D (real (v i)) (χ i) ∧ U i ∈ 𝓝 (v i) ∧ ∀ y ∈ U i, χ i y = 1) ∧ e = univ.inf' univ_nonempty (fun i => halves c w (χ i)) ∧
-    ∀ g : ι → Test (Fin n) ℝ, (∀ i y, g i y ≠ 0 → y ∈ U i) → ∀ᶠ M in divisible, ∀ C : AtomFamily c w r D M, I.deg (factors c w univ g + l) =
-      ∑ a ∈ range (Fintype.card ι), I.deg (.replicate a (fun p => cutTime (c p) w) + .replicate (Fintype.card ι - 1 - a) ((fun p => cutTime (c p) w) - e) +
-        ((fun p => tensor g fun i => C.label (real (v i)) p) * e) ::ₘ l) := by
-  classical
-  obtain ⟨U, o, V⟩ := exists_nhds_proper h m
-  obtain ⟨r, hr, D, _, den, cl⟩ := h.exists_clouds (Set.finite_range v).isCompact
-  choose χ pl one sub using fun i => exists_isPlateau hr (ne_zero_of_mem_domain i m) (den _ ⟨i, rfl⟩) (o i)
-  choose U o one flat using fun i => exists_nhds_flat I h cl (pl i) (one i)
-  obtain ⟨e, Q, eq, H, T⟩ := exists_isProduct_theta I h pl univ_nonempty
-  replace V := proper_of_forall_le (V χ sub) H.div H.nonneg (Multiset.forall_mem_map_iff.2 H.le)
-  refine ⟨r, D, χ, U, e, cl, fun i => ⟨pl i, o i, one i⟩, eq, fun g s => ?_⟩
-  filter_upwards [H.eq (fun i _ y z => one i y (s i y z)) V, eventually_all.2 flat, eventually_level univ g, eventually_level univ χ,
-    divisible_dvd (NeZero.ne D)] with M eq flat dg dχ dD C
-  have mem := C.prod_mem dg fun i => mem_image_of_mem fun i => real (v i)
-  replace V := (C.weighs h dD (forall_mem_image.2 fun i m => ⟨_, pl i, dχ i m, H.le i m⟩)).proper (C.isWeights _) H.nonneg mem V
-  obtain ⟨R⟩ : Nonempty (ClassesOn I (((fun p => ∏ i, g i (C.label (real (v i)) p)) * e) ::ₘ l)) := inferInstance
-  obtain ⟨B, b⟩ := mem.1
-  rw [eq C, ← Multiset.add_cons, ← R.num_prod H.rest, (T R (X := R.cl fun p => cutTime (c p) w) V fun i => R.ext fun m d => ?_).2, map_sum]
-  · refine sum_congr rfl fun a _ => .trans (by simp [R.cl_sub V h.isDiv_cutTime H.div]) (R.num_prod fun u x => ?_)
-    obtain x | x := Multiset.mem_add.1 x <;> rw [Multiset.eq_of_mem_replicate x]
-    exacts [h.isDiv_cutTime, h.isDiv_cutTime.sub H.div]
-  have := flat i C |B| (abs_nonneg _) (proper_insert V d) .zero
-    (fun p => by grw [Pi.mul_apply, abs_mul, (b p).trans (le_abs_self B), abs_of_nonneg (H.nonneg p), H.le i (mem_univ _) p]; rfl)
-    fun p z => s i _ (prod_ne_zero_iff.1 (left_ne_zero_of_mul z) i (mem_univ _))
-  rw [sup_of_le_right (pl i).nonneg, inf_of_le_left (pl i).nonneg, zero_add, sub_zero] at this
-  rw [R.num_cons (h.isDiv _) d, R.num_cons h.isDiv_cutTime d, Multiset.add_cons, Multiset.cons_swap, this, Multiset.cons_swap]
-
 end FormsAsCovers.Boundary.Half

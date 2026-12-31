@@ -19,8 +19,6 @@ def Holds : Prop := ∃ (γ : Germs F R) (σ : Z →* Qbar ≃+* Qbar) (T : Equi
 
 end
 
-def Theorems : Prop := ∃ _ : Setting, Holds
-
 def Varieties : Prop := (∀ X Y, ∃ (P : Factor) (p : Morphism P X) (q : Morphism P Y), IsProduct p q) ∧
   ∀ (d c : ℕ) (S : Set (MvPolynomial (Fin (d + c + 1)) ℚ)), GaussianCohomology.Weil.SmoothEquations S c →
     ∃ (X : Factor) (g : Matrix (Fin (d + c + 1)) X.Var ℤ), X.d = d ∧

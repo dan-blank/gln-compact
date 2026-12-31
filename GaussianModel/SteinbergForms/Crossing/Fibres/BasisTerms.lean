@@ -1,5 +1,6 @@
 import GaussianModel.SteinbergForms.Crossing.Fibres.FieldTower
-import GaussianModel.SteinbergForms.Descent.Classes.FinitaryBasis
+import GaussianModel.SteinbergForms.Descent.Classes.Basis
+import GaussianModel.SteinbergForms.Descent.Classes.Finitary
 
 noncomputable section
 namespace SteinbergForms.Crossing.Fibres

@@ -59,39 +59,6 @@ theorem isCompact_frames {K : Set (GL (Fin n) ℝ)} (k : IsCompact K) : IsCompac
     ext; simp [mem_linearGL, commute_iff_eq, eq_comm]
   simpa [prod_univ] using! (this.preimage continuous_toGL).isClosedEmbedding_subtypeVal.isCompact_preimage (k.prod isCompact_univ)
 
-theorem eventually_linear : ∀ᶠ a : GL (Fin n) ℝ in 𝓝 1, ∀ y ∈ frames n, ∀ γ, a = y.1 * intCastGL ℝ γ → (a, 1) ∈ frames n := by
-  let T (a : 𝓞 (Fld n)) := toInt (Tube.coords n).vec (a • 1)
-  let ρ := (Int.castRingHom ℝ).mapMatrix (m := Fin n)
-  have near (a i j) : ∀ᶠ g : GL (Fin n) ℝ in 𝓝 1, |(g⁻¹.1 * ρ (T a) * g.1) i j - T a i j| < 1 :=
-    ((((Units.continuous_coe_inv.mul continuous_const).mul Units.continuous_val).matrix_elem i j).sub continuous_const).abs.continuousAt.eventually_lt
-      continuousAt_const (by simp [ρ])
-  filter_upwards [eventually_all.2 fun k => eventually_all.2 fun i => eventually_all.2 (near ((Tube.coords n).basis k) i)] with g near y m γ e
-  have basis (k) : Commute g.1 (ρ (T ((Tube.coords n).basis k))) := by
-    replace near := near k
-    obtain ⟨b, o⟩ : IsUnit ((Tube.coords n).basis k : Fld n) := by simpa using (Tube.coords n).basis.ne_zero k
-    generalize (Tube.coords n).basis k = a at near o
-    have c := ((Commute.map (mem_linearGL.1 (show reframe (adelic y) ∈ linearGL n from m) b) reframe.symm).units_val).map (RingHom.fst ℝ 𝔸f).mapMatrix
-    rw [reframe.symm_apply_apply, isInt_mult o] at c
-    replace c : Commute y.1.1 (ρ (T a)) := by first | exact c | exact c.symm
-    have int : g⁻¹.1 * ρ (T a) * g.1 = ρ (γ⁻¹.1 * T a * γ.1) := by
-      simp only [e, mul_inv_rev, Units.val_mul, mul_assoc, ← c.left_comm, Units.inv_mul_cancel_left, map_mul]; rfl
-    rw [int] at near
-    rw [show γ⁻¹.1 * T a * γ.1 = T a from Matrix.ext fun i j => sub_eq_zero.1 (Int.abs_lt_one_iff.1 (by
-      have : |(((γ⁻¹.1 * T a * γ.1) i j : ℤ) : ℝ) - T a i j| < 1 := near i j
-      exact mod_cast this)), mul_assoc, Units.inv_mul_eq_iff_eq_mul] at int
-    exact int.symm
-  refine reframe_mem (g := adelic (g, 1)) fun a => ?_
-  have c : Commute g.1 (ρ (T a)) := by
-    rw [← (Tube.coords n).basis.sum_repr a]
-    simp only [T, Finset.sum_smul, smul_assoc, map_sum, map_zsmul]
-    exact .sum_right _ _ _ fun k _ => (basis k).smul_right _
-  have one : (RingHom.snd ℝ 𝔸f).mapMatrix (adelic (g, 1)).1 = 1 := map_one Zhat.subtype.mapMatrix
-  have fst : (RingHom.fst ℝ 𝔸f).mapMatrix ((adelic (g, 1)).1 * (T a).map Int.cast) = (RingHom.fst ℝ 𝔸f).mapMatrix ((T a).map Int.cast * (adelic (g, 1)).1) := by
-    rw [map_mul, map_mul]; exact c
-  have snd : (RingHom.snd ℝ 𝔸f).mapMatrix ((adelic (g, 1)).1 * (T a).map Int.cast) = (RingHom.snd ℝ 𝔸f).mapMatrix ((T a).map Int.cast * (adelic (g, 1)).1) := by
-    rw [map_mul, map_mul, one, one_mul, mul_one]
-  exact Matrix.ext fun i j => Prod.ext (congrFun₂ fst i j) (congrFun₂ snd i j)
-
 variable [NeZero N]
 
 variable (N) in

@@ -35,10 +35,6 @@ theorem pair_flag_of_factors (h : k.FactorsThrough k') : pair (M.flag k) (M.flag
 theorem d2_flag_of_factors (h : k.FactorsThrough k') : d2 (M.flag k) (M.flag k') = √(given k' k) := by
   rw [d2_eq, norm_flag_sq, norm_flag_sq, M.pair_flag_of_factors h, given_of_factors h]; ring_nf
 
-theorem joint_flag_of_info (h : info k k' = 0) : joint (M.flag k) (M.flag k') = (M.flag k).law.prod (M.flag k').law := by
-  obtain ⟨y, -, -, -, -, j, -, d⟩ := M.exists_part k k'
-  rwa [d2_eq_zero.1 ((d.trans (by simp [h])).antisymm (d2_nonneg ..))] at j
-
 theorem flag_add_of_info (h : info k k' = 0) : M.flag k + M.flag k' = M.flag fun x => (k x, k' x) := by
   obtain ⟨y, -, -, -, -, -, a, d⟩ := M.exists_part k k'
   rwa [d2_eq_zero.1 ((d.trans (by simp [h])).antisymm (d2_nonneg ..))] at a
@@ -110,8 +106,6 @@ end Parallel
 
 theorem parallel_flag : M.Parallel (M.flag k) := (M.along_of k (M.neg_eq_hidden _) (M.neg_eq_hidden _)).2
 theorem parallel_total : M.Parallel (M.total t) := by rw [total_eq_line]; exact (along_line M.total_opposite t).2
-theorem parallel_neg : M.Parallel (M.neg k) := (M.parallel_flag k).add (M.parallel_total _)
-
 variable {k k'} in
 theorem neg_congr (e : ∀ x y, k x = k y ↔ k' x = k' y) : M.neg k = M.neg k' := by rw [neg, neg, M.flag_congr e]
 
@@ -145,10 +139,6 @@ theorem pair_neg_total : pair (M.neg k) (M.total t) = -t * given id k := by
 
 theorem pair_flag_neg : pair (M.flag k) (M.neg k') = pair (M.flag k) (M.flag k') - ent k := by
   rw [neg, (M.parallel_flag k).pair_add_total (M.parallel_flag k'), pair_flag_total]; ring
-
-theorem pair_neg : pair (M.neg k) (M.neg k') = pair (M.flag k) (M.flag k') - ent k - ent k' + ent (id : Ω → Ω) := by
-  refine ((M.parallel_neg k).pair_add_total (M.parallel_flag k') _).trans ?_
-  rw [pair_neg_total, Flag.pair_comm, pair_flag_neg, Flag.pair_comm, given_id_eq]; ring
 
 theorem exists_chart {ι : Type} [Fintype ι] {A : ι → Type} (e : Ω ≃ ∀ i, A i) : ∃ q : (ι → ℝ) → L.SubspaceFlag,
     (∀ c, (q c).In (C ·) ∧ (q c).In (On G.sites ·) ∧ (q c).law = gaussianReal 0 (∑ i, c i ^ 2 * ent (e · i)).toNNReal) ∧

@@ -17,9 +17,6 @@ instance instUncountableComplex : Uncountable ℂ := Complex.ofReal_injective.un
 
 theorem cocountable_le_cofinite {X : Type*} : (cocountable : Filter X) ≤ cofinite := fun _ h => mem_cocountable.2 (mem_cofinite.1 h).countable
 
-theorem ae_le_cocountable : MeasureTheory.ae (MeasureTheory.volume (α := ℂ)) ≤ cocountable :=
-  fun _ h => (mem_cocountable.1 h).measure_zero _
-
 variable (X G) in
 structure Flat where
   toFun : X → X → G

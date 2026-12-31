@@ -49,9 +49,6 @@ theorem dim_add (N σ s X) (l : X ≤ N.source := by amb) (h : 0 ≤ σ := by de
   rw [Data.layer, Hom.map_inf, twist_twist, add_neg_cancel, twist_zero, inf_sup_assoc_of_le _ le_sup_right]
   exact e
 
-theorem dim_add_le (N σ s X) (n : 𝒦.Frame N := by amb) (l : X ≤ N.source := by amb) (h : 0 ≤ σ := by degs) (h' : s ∈ Set.Icc 0 𝒦.H := by degs) :
-    𝒦.dim N (σ + s) X ≤ 𝒦.dim N σ X + s * N.vol + 𝒦.η := by linarith [𝒦.dim_add N σ s X, 𝒦.dim_le N s _ n h' (𝒦.layer_le N σ X)]
-
 theorem dim_le_of_layers {c : ℝ} (N θ X) (k : ∀ σ s, 0 ≤ σ → s ∈ Set.Icc 0 ζ → σ + s ≤ θ →
       𝒦.dim N s (𝒦.layer N σ X) ≤ ∑ i, μ i * N.share (𝒦.page i) s (𝒦.layer N σ X) + c * s + e)
     (m : ∀ i, 0 ≤ μ i := by amb) (p : 0 < ζ := by degs) (q : 0 ≤ e := by degs) (n : 𝒦.Frame N := by amb) (l : X ≤ N.source := by amb)

@@ -57,11 +57,6 @@ theorem rk_top (P) : Rk ⊤ (T.K P) = .ofReal P.mass := by
 
 @[simp] theorem K_zero : T.K 0 = ⊤ := top_unique (T.saturated 0 (by simp [rk_top]))
 
-theorem rk_K (P Q) : Rk (T.K P) (T.K Q) = .ofReal (Q - P).mass := by
-  have := Rk.inf_right ⊤ (T.K P) (T.K Q)
-  rw [← T.sup, top_inf_eq, rk_top, rk_top] at this
-  rw [Profile.mass_sub, ENNReal.ofReal_sub _ (by simp), sup_comm, this]; simp
-
 def vanishing : Submodule Lᵐᵒᵖ (Poly L) where
   carrier := {v | T.Vanishes v}
   zero_mem' _ _ := by simp

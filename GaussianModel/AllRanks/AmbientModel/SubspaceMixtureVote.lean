@@ -46,9 +46,6 @@ def sortedMixture (u : Label L ℝ) (n : ℕ) (X : ℕ → L.Sub ι) : L.Sub ι 
 theorem sortedMixture_mem {X : ℕ → L.Sub ι} (h : u.In P) (x : ∀ i, P (X i)) (n) : P (sortedMixture u n X) :=
   Partition.In.mix h.partition fun _ => sorted_induction (P ·) P.top P.bot P.sup P.inf (fun i _ => x i) _
 
-theorem map_sortedMixture (φ : Emb L L') (n) (X : ℕ → L.Sub ι) : φ (sortedMixture u n X) = sortedMixture (u.image φ) n fun i => φ (X i) := by
-  simp only [sortedMixture, Partition.map_mix, map_sorted (fun X : L.Sub ι => φ X) φ.map_top φ.map_bot φ.map_sup φ.map_inf]; rfl
-
 theorem IsUniformDisjointLabel.image (b : IsUniformDisjointLabel u S R) (j : SitedFieldEmbedding L L') : IsUniformDisjointLabel (u.image j.toEmb) S R :=
   ⟨b.uniform.image _, b.shared, b.countable, b.disjoint, fun V => j.on (b.on V)⟩
 
@@ -63,9 +60,6 @@ theorem shadow_copy {g : Equiv.Perm Site} (f : ∀ s ∈ S, g s = s) (X : L.Sub 
   exact this.trans (GaussianFoundations.Flag.ext fun t => On.fixed (shadow_on (Shadow.lawSupportedIn_ind X) S t) f)
 
 theorem vote_mixture_perm {g : Equiv.Perm Site} (f : ∀ s ∈ S, g s = s) (X : L.Sub ι) : subspaceMixtureVote u S (perm g X) = subspaceMixtureVote u S X := by rw [subspaceMixtureVote, shadow_copy f, subspaceMixtureVote]
-
-theorem vote_mixture_congr_inter {S'} (o : On T X) (e : S ∩ T = S' ∩ T) : subspaceMixtureVote u S X = subspaceMixtureVote u S' X := by
-  rw [subspaceMixtureVote, shadow_congr (Shadow.lawSupportedIn_ind X) ((isLat_class _).ind o) e, subspaceMixtureVote]
 
 namespace IsUniformDisjointLabel
 variable (b : IsUniformDisjointLabel u S R)
@@ -90,13 +84,6 @@ theorem dist_subspaceMixtureVote_le (X Y : L.Sub ι) : dist (subspaceMixtureVote
   refine (((integrates_dist ..).unique (RankTwoForms.Planes.Shadow.integrates_Ioc zero_le_one (dist X Y)) fun t => ?_).trans (by simp)).le
   simp only [ind_apply, indicator, mem_Ioc]; split_ifs <;> grind [dist_self]
 
-theorem vote_exc_mixture_le (X Y : L.Sub ι) : exc (subspaceMixtureVote u S X) (subspaceMixtureVote u S Y) ≤ exc X Y := by
-  have := b.dist_subspaceMixtureVote_le X Y
-  simp only [dist_eq_two_mul_excess, b.rk_subspaceMixtureVote] at this; linarith
-
-theorem vote_mixture_mono (l : X ≤ Y) : subspaceMixtureVote u S X ≤ subspaceMixtureVote u S Y :=
-  excess_eq_zero₂.1 (((b.vote_exc_mixture_le X Y).trans (excess_eq_zero₂.2 l).le).antisymm (exc_nonneg ..))
-
 theorem vote_mixture_eq_self_of_on (x : On S X) : subspaceMixtureVote u S X = X :=
   b.uniform.eq (b.hasIntegral X) (Label.hasIntegral_const (b.off x)) fun t m => by
     simp [shadow_eq_self ((isLat_class _).ind x), ind_apply, m.1.not_ge, m.2.le]
@@ -104,10 +91,6 @@ theorem vote_mixture_eq_self_of_on (x : On S X) : subspaceMixtureVote u S X = X 
 theorem vote_dist_self_mixture_le (X : L.Sub ι) : dist X (subspaceMixtureVote u S X) ≤ 2 * distOver S X X := by
   obtain ⟨Z, -, o, d⟩ := SubField.exists_on_dist_le_distOver ⊤ b.shared (X := X) trivial
   linarith [dist_triangle_left X (subspaceMixtureVote u S X) Z, b.vote_mixture_eq_self_of_on o ▸ b.dist_subspaceMixtureVote_le Z X]
-
-theorem rk_inf_le (o : On S Z) (X : L.Sub ι) : rk (X ⊓ Z) ≤ rk (subspaceMixtureVote u S X ⊓ Z) := by
-  rw [b.uniform.rk_inf_eq_meanOn (b.hasIntegral X) (lawSupportedIn_shadow (Shadow.lawSupportedIn_ind X) S) (b.off o), ← meanOn_ind]
-  exact meanOn_le_shadow (Shadow.lawSupportedIn_ind X) (fun _ => on_univ _) o inter_subset_left
 
 theorem map_subspaceMixtureVote (j : SitedFieldEmbedding L L') (X : L.Sub ι) : j (subspaceMixtureVote u S X) = subspaceMixtureVote (u.image j.toEmb) S (j X) := by
   refine ((b.hasIntegral X).image j).unique ((b.image j).hasIntegral _) fun t => ?_

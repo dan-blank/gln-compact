@@ -28,19 +28,6 @@ omit [Algebra ℚ C] [IsScalarTower ℚ C M] in
 theorem point_smul (j : ℕ) (v : M) : point x y j • v = y • v - j • x • v := by
   rw [point, sub_smul, mul_smul, Nat.cast_smul_eq_nsmul]
 
-theorem Pencil.steady (h : Pencil x y V) (h' : Pencil x y V') (f : M' →ₗ[C] M) (m : ∀ {n v}, v ∈ V' n → f v ∈ V n) :
-    Steady x y V fun n => (V' n).map (f.restrictScalars ℚ) where
-  left := h.left
-  right := h.right
-  onto := h.onto
-  into {j n a b} p q := by
-    rintro ⟨u, k, e⟩
-    obtain ⟨s, hs, t, ht, rfl⟩ := h'.onto k
-    simp only [LinearMap.restrictScalars_apply, map_add, map_smul, point_smul] at e
-    obtain ⟨c, hc, e₁, e₂⟩ := h.exact (sub_mem (add_mem p (nsmul_mem q j)) (m hs)) (add_mem q (m ht)) (by linear_combination (norm := module) -e)
-    refine ⟨c, hc, s + j • t, add_mem hs (nsmul_mem ht j), ?_⟩
-    simp only [LinearMap.restrictScalars_apply, map_add, map_nsmul, point_smul, e₁, e₂]; module
-
 namespace Steady
 
 variable {N : ℕ → Submodule ℚ M} (h : Steady x y V N)

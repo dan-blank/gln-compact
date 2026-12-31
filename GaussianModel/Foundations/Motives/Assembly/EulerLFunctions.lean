@@ -11,8 +11,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {Θ : Integers.Theta L} {Z :
 
 def Join.colour (Z : Flow) : Z →* Z.ker := Z.phase.codRestrict _ Z.pos_phase
 
-theorem Curve.colour_eq {D} (c : Curve (L := L) D Z) (x) : c.colour x = Join.colour Z (c.frob x) := rfl
-
 open Polynomial in
 theorem Join.det_ne_zero {G : Type} [Group G] [TopologicalSpace G] [CompactSpace G] {n} (π : G →ₜ* Matrix (Fin n) (Fin n) ℂ) (g)
     (p : Nat.Primes) {s : ℂ} (h : 0 < s.re) : (1 - (p.1 : ℂ) ^ (-s) • π g).det ≠ 0 := fun e => by
@@ -77,8 +75,6 @@ theorem hasLFunctions : c.HasLFunctions := by
   rw [mul_div_right_comm]
   exact (iff ..).2 (this.congr_cofinite₀ (g := a c.good g' s) (fun p _ => ne _ _ (one_pos.trans l) p)
     fun p i => by simp [a, U, g', i, (ht p i).2])
-
-theorem obeysRiemann {S : System ℓ r} : c.HasTraces S → S.ObeysRiemann := (b.hasLFunctions lie).obeysRiemann
 
 end Curve.BelongsTo
 end GaussianFoundations.Motives

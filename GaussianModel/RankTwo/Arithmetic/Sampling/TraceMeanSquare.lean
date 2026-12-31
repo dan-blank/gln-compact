@@ -1,6 +1,5 @@
 import GaussianModel.RankTwo.Arithmetic.Sampling.GenericPositions
 import GaussianModel.Foundations.Zeros.HarmonicAnalysis.PeterWeyl
-import GaussianModel.MaassForms.Representation.FrobeniusDensity
 import GaussianModel.RankTwo.Arithmetic.GeometricHypotheses
 import GaussianModel.RankTwo.Lattices.DegreeOnePrimes
 

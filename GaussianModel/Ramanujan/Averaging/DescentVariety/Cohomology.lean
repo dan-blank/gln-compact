@@ -120,18 +120,6 @@ theorem Lies.H_eq_bot_iff {r : ℕ} (e : ∀ x ∈ I ^ r, ∀ m : M, (R.toBase n
   obtain ⟨c, hc, rfl⟩ := b.surjOn m
   rw [z c hc, map_zero]
 
-theorem Lies.good_iff {r : ℕ} (e : ∀ x ∈ I ^ r, ∀ m : M, (R.toBase n).ring x • m = 0) {b} : M.Good b ↔ N.Good (R.δ G b) := by
-  have v := h.bijOn hu b (R.δ G b)
-  have w := h.bijOn_H hu e 0 b
-  rw [add_sub_cancel] at v
-  generalize (h.period b).symm.toLinearMap.comp u = f at v w
-  have c : (R.stage n).toH M ∘ f = (R.toBase n).mapH 0 f ∘ P.toH N := funext fun m => (Map.mapH_toH ..).symm
-  have : Set.BijOn ((R.stage n).toH M) (M.deg b) ((M.H 0).deg b) ↔ Set.BijOn (P.toH N) (N.deg (R.δ G b)) ((N.H 0).deg (R.δ G b)) := by
-    rw [← v.image_eq, ← Set.bijOn_comp_iff v.injOn, c]
-    exact ⟨fun b => ⟨fun _ => N.toH.map_mem, b.injOn.of_comp, fun c m => (b.surjOn (w.mapsTo m)).imp fun _ e =>
-      ⟨e.1, w.injOn (N.toH.map_mem e.1) m e.2⟩⟩, w.comp⟩
-  exact ⟨fun g => ⟨this.1 g.1, fun i => (h.H_eq_bot_iff hu e).1 (g.2 i)⟩, fun g => ⟨this.2 g.1, fun i => (h.H_eq_bot_iff hu e).2 (g.2 i)⟩⟩
-
 include h' hu' in
 theorem Lies.isoOn_modIdeal {J : Ideal P.A} [P.Homog J] (l : I ≤ J.radical) (f : M ⟶ M') (g : N ⟶ N') (e : ∀ m, u' (g m) = f (u m))
     (i : P.IsoOn (horizontal B I) (Mod.modIdealMap g J).hom) :

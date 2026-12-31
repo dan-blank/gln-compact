@@ -187,8 +187,6 @@ protected theorem min (a : 𝒯.Good u) (b : 𝒯.Good v) (h : 𝒯.Vertical fun
   let ⟨_, x, y⟩ := a; let ⟨_, x', y'⟩ := b; ⟨_, x.min x' (h.near (y.min y').symm), y.min y'⟩
 protected theorem max (a : 𝒯.Good u) (b : 𝒯.Good v) (h : 𝒯.Vertical fun i p => max (u i p) (v i p)) : 𝒯.Good fun i p => max (u i p) (v i p) :=
   let ⟨_, x, y⟩ := a; let ⟨_, x', y'⟩ := b; ⟨_, x.max x' (h.near (y.max y').symm), y.max y'⟩
-theorem max' (a : 𝒯.Good u) (b : 𝒯.Good v) (h : 𝒯.Vertical fun i p => min (u i p) (v i p)) : 𝒯.Good fun i p => max (u i p) (v i p) :=
-  ((a.add b).sub (a.min b h)).congr fun _ _ _ => sub_eq_of_eq_add' (min_add_max ..).symm
 protected theorem abs (a : 𝒯.Good u) (h : 𝒯.Vertical u) : 𝒯.Good fun i p => |u i p| := a.max a.neg (h.max h.neg)
 theorem inf_finset {u : ∀ i, A i → P → ℝ} (ne : ∀ i, (s i).Nonempty) (b : Bounded R fun i => (#(s i) : ℝ)) (h : (𝒯.terms s).Good fun x => u x.1 x.2)
     (v : 𝒯.Vertical fun i p => (s i).inf' (ne i) (u i · p)) : 𝒯.Good fun i p => (s i).inf' (ne i) (u i · p) := by
@@ -371,7 +369,6 @@ protected theorem IsFlat.flow (a : 𝒯.IsFlat U u) : (𝒯.flow t).IsFlat (fun 
     fun p m => (le _ (by simpa [back])).trans (by simp only [back]; nlinarith [w p, one i, abs_nonneg (U i p)])
 protected theorem Flat.flow (a : 𝒯.Flat U u) : (𝒯.flow t).Flat (fun i p => U i (GaussianTensorProducts.flow (t i) p)) fun i p => u i (GaussianTensorProducts.flow (t i) p) :=
   let ⟨_, x, y⟩ := a; ⟨_, x.flow b, IsNegligibleAtGoodPlaces.flow b y⟩
-protected theorem TheoryLe.flow (l : 𝒯.TheoryLe 𝒮) : (𝒯.flow t).TheoryLe (𝒮.flow t) := ⟨fun i => Set.preimage_mono (l.good i), l.roof.flow b, l.hodge.flow b⟩
 end
 
 end GaussianTensorProducts.Theory

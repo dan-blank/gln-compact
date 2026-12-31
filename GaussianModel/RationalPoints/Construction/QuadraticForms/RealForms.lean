@@ -72,8 +72,6 @@ variable (e I) in
 def sumSq : Form (I → e.ideal) := pi fun _ => comap (.subtype _) (normSq S)
 
 @[simp] theorem sumSq_apply : sumSq I e x = ∑ i, ‖(x i).1‖ ^ 2 := by simp [sumSq]
-theorem posDef_sumSq : (sumSq I e).PosDef := .pi fun _ => posDef_normSq.comap Subtype.val_injective
-
 def matrix : Form (I → e.ideal) →ₗ[ℝ] Matrix I I ℝ where
   toFun g := .of fun i j => g.bil (realVectorEmbedding e (Pi.single i 1)) (realVectorEmbedding e (Pi.single j 1))
   map_add' _ _ := by ext; simp
@@ -153,9 +151,6 @@ theorem norm_kappa_rest (h : N.Minimal π e) : ‖(g - g.realPart).kappa (realVe
 theorem bil_sq_le_kappa (h : N.Minimal π e) : (s ⬝ᵥ g.matrix *ᵥ t) ^ 2 / ‖e‖ ^ 2 ≤ ‖g.kappa (realVectorEmbedding e s) (realVectorEmbedding e t)‖ ^ 2 := 
   sub_nonneg.1 ((sq_nonneg _).trans_eq (g.norm_kappa_rest s t h))
 
-theorem kappa_self (h : N.Minimal π e) : g.kappa (realVectorEmbedding e s) (realVectorEmbedding e s) = (quad g.matrix s / ‖e‖ ^ 2) • e := 
-  (eq_smul_minimal h (g.kappa_mem _ s h) (star_kappa ..)).trans (by rw [τ_kappa, bil_self, apply_realVectorEmbedding])
-
 theorem defect_eq (h : N.Minimal π e) : g.defect = ∑ i, ∑ j, ‖(g - g.realPart).kappa (realVectorEmbedding e (Pi.single i 1)) (realVectorEmbedding e (Pi.single j 1))‖ ^ 2 := by
   simp only [defect, norm_kappa_rest _ _ _ h, mulVec_single_one, single_one_dotProduct, col_apply]
 
@@ -177,11 +172,6 @@ theorem sum_sq_le {a b : I → ℝ} {K : I → I → ℝ} {r c : ℝ} (p : 0 ≤
   gcongr
   simpa only [Fintype.sum_prod_type, mul_pow] using Finset.sum_mul_sq_le_sq_mul_sq .univ (fun p : I × I => K p.1 p.2) fun p => a p.1 * b p.2
 
-theorem kappa_sub_realPart (h : N.Minimal π e) : ‖g.kappa x v - g.realPart.kappa x v‖ ^ 2 ≤ g.defect * (sumSq I e x * sumSq I e v) / ‖e‖ ^ 4 := by
-  rw [g.defect_eq h, ← kappa_sub, kappa_eq_sum _ x v h, sumSq_apply, sumSq_apply, pow_mul _ 2 2]
-  refine sum_sq_le (norm_nonneg _) (norm_sum_le_of_le _ fun i _ => norm_sum_le_of_le _ fun j _ => le_of_eq ?_)
-  rw [norm_star_mul h (x i).2 (by rw [← kappa_mul_right]; exact kappa_mem _ _ _ h), norm_kappa_mul _ _ _ h]; ring
-
 theorem sub_realPart (h : N.Minimal π e) : (g x - g.realPart x) ^ 2 ≤ g.defect * sumSq I e x ^ 2 / ‖e‖ ^ 2 := by
   rw [g.defect_eq h, ← sub_apply, ← bil_self, ← τ_kappa, kappa_eq_sum _ x x h, sq (sumSq I e x), sumSq_apply, ← sq_abs, ← Real.norm_eq_abs]
   simp only [map_sum, ← N.inner_eq]
@@ -189,17 +179,5 @@ theorem sub_realPart (h : N.Minimal π e) : (g x - g.realPart x) ^ 2 ≤ g.defec
   rw [norm_kappa_mul _ _ _ h]; ring
 
 end Form
-
-theorem Mixture.exists_real {X : Matrix I I ℝ} (h : X.PosSemidef) : ∃ P : Mixture (I → ℝ), (∀ i j, (P.eval fun s => s i * s j) = X i j) ∧
-    (∀ g : Form (I → e.ideal), (map (realVectorEmbedding e) P).eval g = (g.matrix * X).trace) ∧ (X.PosDef → Positive (forms _) (map (realVectorEmbedding e) P)) := by
-  obtain ⟨P, m⟩ := exists_of_posSemidef h
-  have key {P : Mixture (I → ℝ)} {X : Matrix I I ℝ} (m : ∀ i j, (P.eval fun s => s i * s j) = X i j) (g : Form (I → e.ideal)) :
-      (map (realVectorEmbedding e) P).eval g = (g.matrix * X).trace := by simpa [Form.apply_realVectorEmbedding] using eval_quad P id m g.matrix
-  refine ⟨P, m, key m, fun p => ?_⟩
-  obtain ⟨c, pos, k⟩ := exists_sub_posSemidef p
-  obtain ⟨R, r⟩ := exists_of_posSemidef k
-  refine (positive_real.smul pos).mono ⟨map (realVectorEmbedding e) R, agree_iff.2 fun g => ?_⟩
-  have : g.matrix.trace = ∑ i, g (realVectorEmbedding e (Pi.single i 1)) := Finset.sum_congr rfl fun _ _ => g.bil_self _
-  rw [eval_add, key m, key r]; simp [mul_sub, this]
 
 end GaussianFoundations.Points.Construction

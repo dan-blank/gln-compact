@@ -134,21 +134,6 @@ theorem Mor.step {S : HarderNarasimhanLattice P r d} [S.IsComplete] {P' : β →
   have q : Pair P' (f a) (f (S.step a b t)) := ⟨m.image p.1, m.image p.2, m.gc.monotone_l p.3⟩
   exact (m.ge p q le_rfl (sup_eq_left.2 q.3) (S.ge_step h t)).le_step h' q (ha.trans (T.le_step h' t)) ((m.gc.monotone_l (S.step_le h t)).trans hb)
 
-theorem step_of_between {a' b'} (h' : Pair P a' b') (ha : a ≤ a') (hb : b' ≤ b) (l : a' ≤ S.step a b t) (l' : S.step a b t ≤ b') :
-    S.step a' b' t = S.step a b t :=
-  ((S.ge_step h' t).le_step h (S.pair_step h' t) l ((S.step_le h' t).trans hb)).antisymm
-    (((S.ge_step h t).quot ha).le_step h' ⟨h'.1, S.step_mem h t, l⟩ (S.le_step h' t) l')
-
-theorem step_sub_step (s t : ℝ) : S.step a (S.step a b s) t = S.step a b (max s t) := by
-  obtain l | l := le_total s t
-  · rw [max_eq_right l]; exact S.step_of_between h (S.pair_step h s) le_rfl (S.step_le h s) (S.le_step h t) (S.step_anti h l)
-  · rw [max_eq_left l, S.step_eq_right (S.pair_step h s)]; exact (S.ge_step h s).mono (S.step_mem h s) l
-
-theorem step_quot_step (s t : ℝ) : S.step (S.step a b s) b t = S.step a b (min s t) := by
-  obtain l | l := le_or_gt t s
-  · rw [min_eq_right l]; exact S.step_of_between h (S.step_pair h s) (S.le_step h s) le_rfl (S.step_anti h l) (S.step_le h t)
-  · rw [min_eq_left l.le]; exact S.step_eq_left (S.step_pair h s) (S.le_quot_step h s) l
-
 theorem exists_subgradient : HasSubgradient (S.h0 a b) fun w => r (S.step a b (-w)) - r a := fun w v => by
   have := S.h0_step h (-w)
   rw [neg_neg] at this; linarith [S.le_h0 h (S.step_mem h (-w)) (S.le_step h _) (S.step_le h _) v]
@@ -220,15 +205,6 @@ theorem law_Iio (t : ℝ) : (S.law a b).real (Iio t) = r b - r (S.step a b t) :=
 
 theorem law_Ico (l : t ≤ s) : (S.law a b).real (Ico t s) = r (S.step a b t) - r (S.step a b s) := by
   rw [← Ici_sdiff_Ici, measureReal_sdiff (Ici_subset_Ici.2 l) measurableSet_Ici, S.law_Ici h, S.law_Ici h]; ring
-
-theorem law_step (s : ℝ) : S.law a (S.step a b s) = (S.law a b).restrict (Ici s) :=
-  Measure.ext_of_Ici _ _ fun t => (measureReal_eq_measureReal_iff).1 <| by
-    rw [S.law_Ici (S.pair_step h s), S.step_sub_step h, measureReal_restrict_apply measurableSet_Ici, Ici_inter_Ici, S.law_Ici h, max_comm]
-
-theorem law_quot_step (s : ℝ) : S.law (S.step a b s) b = (S.law a b).restrict (Iio s) :=
-  Measure.ext_of_Ici _ _ fun t => (measureReal_eq_measureReal_iff).1 <| by
-    rw [S.law_Ici (S.step_pair h s), S.step_quot_step h, measureReal_restrict_apply measurableSet_Ici, ← S.law_Ico h (min_le_left ..)]
-    congr 1; grind
 
 variable (sat : S.Saturated a b)
 include sat

@@ -164,12 +164,6 @@ theorem IsCM.map (h : E.IsCM β) (T : C ⥤ D) [T.Additive] [PreservesFiniteLimi
 
 variable [X.Integral]
 
-theorem IsCM.flatOn (h : E.IsCM β) (reg : X.RegularAlong I) : X.FlatOn (X.zeros I) E.el :=
-  h.deep.flatOn β.polarises (isClosed_zeros I) reg h.regular
-
-theorem IsCM.regularNear (h : E.IsCM β) (reg : X.RegularAlong I) : E.RegularNear (X.zeros I) :=
-  have := h.isRegular; E.regularNear_of_flat (h.flatOn reg)
-
 variable (reg : X.RegularAlong I) (β)
 include reg
 

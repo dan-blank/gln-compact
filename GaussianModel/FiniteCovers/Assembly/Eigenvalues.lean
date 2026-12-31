@@ -150,8 +150,4 @@ def toGL (d : ℕ) : Matrix.unitaryGroup (Fin d) ℂ →ₜ* GL (Fin d) ℂ :=
 theorem polynomial_zero {A : Matrix (Fin d) (Fin d) ℂ} {v} (e : A.charpoly.roots = α v) : A.charpoly = polynomial α 0 v := by
   simpa [polynomial, e] using (IsAlgClosed.splits _).eq_prod_roots_of_monic A.charpoly_monic
 
-theorem fromFiniteGroup (e : HasEigenvalues Λ ρ α) (h : (Set.range ρ).Finite) : FromFiniteGroup α d :=
-  ⟨ρ.1.range.map (toGL d).1, (h.image _).to_subtype, (Λ.eventually_exists.and e).mono fun _ ⟨⟨u, f⟩, e⟩ =>
-    ⟨_, ⟨_, ⟨u, rfl⟩, rfl⟩, polynomial_zero (e u f)⟩⟩
-
 end FiniteCoverTheory.Join

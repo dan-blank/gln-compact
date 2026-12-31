@@ -80,8 +80,6 @@ variable (𝒰) (G : ∀ i, A ⥤ C i) (h : ∀ X, isBdd 𝒰 C fun i => (G i).o
   map_id X := hom_ext fun i => (G i).map_id X
   map_comp f g := hom_ext fun i => (G i).map_comp f g
 
-theorem lift_comp_eval (i : ι) : lift 𝒰 G h ⋙ eval 𝒰 C i = G i := rfl
-
 instance [Preadditive A] [∀ i, (G i).Additive] : (lift 𝒰 G h).Additive := ⟨hom_ext fun i => (G i).map_add⟩
 instance [Preadditive A] [Linear K A] [∀ i, (G i).Linear K] : (lift 𝒰 G h).Linear K := ⟨fun _ _ => hom_ext fun i => (G i).map_smul ..⟩
 
@@ -141,11 +139,6 @@ theorem len_lim (X : A) : Tendsto (fun i => len ((G i).obj X)) 𝒰 (𝓝 (len (
 theorem rank_lim (f : X ⟶ Y) : Tendsto (fun i => rank ((G i).map f)) 𝒰 (𝓝 (rank ((lim 𝒰 G h).map f))) :=
   NullSerreQuotient.rank_map ((BddFamily.lift 𝒰 G h).map f) ▸ BddFamily.tendsto_rank ((BddFamily.lift 𝒰 G h).map f)
 
-theorem lim_map_eq_iff {f g : X ⟶ Y} :
-    (lim 𝒰 G h).map f = (lim 𝒰 G h).map g ↔ Tendsto (fun i => rank ((G i).map f - (G i).map g)) 𝒰 (𝓝 0) := map_eq_iff
-
-theorem isIso_lim_iff {f : X ⟶ Y} : IsIso ((lim 𝒰 G h).map f) ↔ Tendsto (fun i => isoError ((G i).map f)) 𝒰 (𝓝 0) := isIso_iff
-
 @[simps] def limNat {G' : ∀ i, A ⥤ C i} (h' : ∀ X, isBdd 𝒰 C fun i => (G' i).obj X) (τ : ∀ i X, (G i).obj X ⟶ (G' i).obj X)
     (n : ∀ {X Y} (f : X ⟶ Y), Tendsto (fun i => rank ((G i).map f ≫ τ i Y - τ i X ≫ (G' i).map f)) 𝒰 (𝓝 0)) : lim 𝒰 G h ⟶ lim 𝒰 G' h' where
   app X := (Q _).map (BddFamily.homMk fun i => τ i X)
@@ -153,15 +146,6 @@ theorem isIso_lim_iff {f : X ⟶ Y} : IsIso ((lim 𝒰 G h).map f) ↔ Tendsto (
 
 variable [Preadditive A] [∀ i, (G i).Additive]
 
-theorem homology_lim (S : ShortComplex A) : Tendsto (fun i => len (S.map (G i)).homology) 𝒰 (𝓝 (len (S.map (lim 𝒰 G h)).homology)) :=
-  tendsto_homology (S.map (BddFamily.lift 𝒰 G h))
-
-theorem exact_lim_iff (S : ShortComplex A) : (S.map (lim 𝒰 G h)).Exact ↔ Tendsto (fun i => len (S.map (G i)).homology) 𝒰 (𝓝 0) :=
-  exact_iff (S.map (BddFamily.lift 𝒰 G h))
-
-theorem exactAt_lim_iff {κ : Type*} {s : ComplexShape κ} (E : HomologicalComplex A s) (j : κ) :
-    (((lim 𝒰 G h).mapHomologicalComplex s).obj E).ExactAt j ↔
-      Tendsto (fun i => len ((((G i).mapHomologicalComplex s).obj E).homology j)) 𝒰 (𝓝 0) := exact_lim_iff 𝒰 G h (E.sc j)
 end
 end Ultra
 

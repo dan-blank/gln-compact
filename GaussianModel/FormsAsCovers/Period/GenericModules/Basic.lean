@@ -52,14 +52,7 @@ theorem K_anti (p : IsProfile φ) (q : IsProfile χ) (l : φ ≤ χ) : B.K χ �
   have := B.rk_K Rules.IsOpenProfile.zero.profile B.profile.1
   exact le_of_mul_le_mul_left (by simp [this]) B.pos
 
-theorem len_layer (h : Layer B.ψ δ σ φ χ) : B.len (B.K χ) (B.K φ) = mass (χ - φ) := by
-  rw [len, mul_sub, B.rk_K h.left h.le', B.rk_K h.right h.le, Rules.mass_sub h.right h.left]; ring
-
 theorem IsMod.len_nonneg (h : B.IsMod P' P) : 0 ≤ B.len P' P := mul_nonneg B.pos.le (sub_nonneg.2 (rk_mono h.le))
-
-theorem len_le (h : Layer B.ψ δ σ φ χ) (l : P ≤ B.K φ) : B.len (B.K χ) P ≤ mass (χ - φ) := by
-  have := B.pos
-  rw [← len_layer h, len, len]; gcongr
 
 variable (B) in
 def cut (P' P : Ω.Sub Unit) (φ : Z → ℝ) : Ω.Sub Unit := P' ⊔ P ⊓ B.K φ

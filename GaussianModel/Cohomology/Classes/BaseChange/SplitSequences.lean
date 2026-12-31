@@ -88,43 +88,4 @@ theorem IsMap.regular {φ : Λ →ₐ[k] N} {E' : X.Rep N} {u : E.toMod ⟶ E'.t
   rw [show g + n • S.deg + ∑ i ∈ T, (S.form i).deg = g + (n + #T) • S.deg by simp [add_smul, add_assoc]]
   exact p _
 
-theorem RegularFrom.map' (r : E.RegularFrom h g) (hh : X.Polarises h) (hg : X.Generated h) (φ : Λ →ₐ[k] N) :
-    (E.map φ).RegularFrom h g ∧ ∀ n : ℕ, ∃ j : (E.H 0).Part (g + n • h) →ₛₗ[(φ : Λ →+* N)] ((E.map φ).H 0).Part (g + n • h), IsInduced j := by
-  have c := (E.H 0).isMap φ
-  have l := ((like_H E).map φ).symm
-  have good := c.regular hh hg (fun n => (r n).good) fun n => (r n).projective
-  refine ⟨fun n => ?_, fun n => ?_⟩
-  · have ⟨_, _, _⟩ := r n
-    exact l.fine (.of_good (good n) (c.induced _).finite (c.induced _).projective)
-  · let e := LinearEquiv.ofBijective _ (bijective_toCohomology_part (good n)) ≪≫ₗ (l.nonempty_cohomology_part_equiv 0 _).some
-    exact ⟨e.toLinearMap.comp (c.part _), (c.induced _).congr (.refl ..) e fun _ => rfl⟩
-
-theorem Short.map' (s : E.Short F G) (hh : X.Ample h) (a : E.RegularFrom h g) (b : G.RegularFrom h g) (φ : Λ →ₐ[k] N) :
-    (E.map φ).Short (F.map φ) (G.map φ) := by
-  obtain ⟨A, B, C, p, q, l₁, l₂, l₃, H⟩ : ∃ (A B C : X.Rep Λ) (p : A ⟶ B) (q : B ⟶ C), E.Like A ∧ F.Like B ∧ G.Like C ∧ ∀ d, E.Fine d → G.Fine d →
-      Module.Projective Λ (C.Part d) ∧ Injective (p.part d) ∧ Exact (p.part d) (q.part d) ∧ Surjective (q.part d) := by
-    obtain ⟨p, q, s⟩ := s.exists_shortExact
-    refine ⟨_, _, _, p, q, like_H E, like_H F, like_H G, fun d a b => ?_⟩
-    have good : (F.H 0).Good d := .of (fun m _ t => (X.torsion_H F).le t) (fun c _ => (X.toH_H_bijective F).2 c) fun i =>
-      s.bot₂ (f := p.mod) (g := q.mod) (a.good.higher i) (b.good.higher i)
-    refine ⟨b.projective, part_injective ((injective_iff_map_eq_zero _).2 fun m z => (X.torsion_H E).le (s.inj m z)) d, fun y => ⟨fun z => ?_, ?_⟩, fun z => ?_⟩
-    · obtain ⟨m, hm, e⟩ := Mod.Good.exact (f := p.mod) (g := q.mod) s a.good good y.2 congr(($z).val)
-      exact ⟨⟨m, hm⟩, Part.ext e⟩
-    · rintro ⟨x, rfl⟩
-      exact Part.ext ((X.torsion_H G).le (s.comp x.val))
-    · obtain ⟨m, hm, e⟩ := Mod.Good.surjOn (f := p.mod) (g := q.mod) s (a.good.higher 0) good b.good z.2
-      exact ⟨⟨m, hm⟩, Part.ext e⟩
-  obtain ⟨p', hp⟩ := (A.isMap φ).exists_hom (B.isMap φ) p
-  obtain ⟨q', hq⟩ := (B.isMap φ).exists_hom (C.isMap φ) q
-  refine (Short.of_ray (g := g) p' q' hh fun n => ?_).congr (l₁.map φ).symm (l₂.map φ).symm (l₃.map φ).symm
-  obtain ⟨_, m, e, o⟩ := H _ (a n) (b n)
-  generalize g + n • h = d at *
-  have i (A : X.Rep Λ) := (A.isMap φ).induced d
-  have wp (x) : p'.part d ((A.isMap φ).part d x) = (B.isMap φ).part d (p.part d x) := Part.ext (hp x.val)
-  have wq (x) : q'.part d ((B.isMap φ).part d x) = (C.isMap φ).part d (q.part d x) := Part.ext (hq x.val)
-  refine ⟨?_, (i A).right_exact (i B) (i C) wp wq e o, (i B).surjective (i C) wq o⟩
-  obtain ⟨r, hr⟩ := (e.splitInjectiveEquiv o).symm (e.splitSurjectiveEquiv m ⟨_, (Module.projective_lifting_property _ .id o).choose_spec⟩)
-  obtain ⟨r', hr'⟩ := (i B).induces.exists_map (i A).induces r
-  exact LinearMap.injective_of_comp_eq_id _ r' ((i A).hom_ext fun x => by rw [LinearMap.comp_apply, wp, hr']; exact congrArg _ congr($hr x))
-
 end RamanujanBound.Variety.Rep

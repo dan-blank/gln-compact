@@ -132,27 +132,4 @@ theorem exists_block (a : α → Deg H) (b : β → Deg H) (x) : ∃ s : β → 
   choose s m e using fun j i => exists_part (F := F) (a i) (b j) (x j i)
   exact ⟨s, m, fun M => by simp only [blockRank, block, e]⟩
 
-theorem widens {X : Summit.Model P d} {Y : X.Over} (R : Weak.Rows K G n Y.all.sec) (W : Weak.Rows _ G n Y.wide.sec) (φ : K →+* K₀) (g : G u)
-    (seq : ∀ {a b : Deg H} {t : _ → Y.Ring}, (∀ q, t q ∈ Y.all.sec ↑(b - a)) → W.act a b (Y.seq t) = limitMatrix fun q => (R.act a b (t q)).map φ) :
-    Widens (Cone.of Y.all R g).module (Cone.of Y.wide W g).module := by
-  refine ⟨Cone.isLat _, fun {α β _ _ a b} x p q => ?_, fun {a b t} p q c m => ?_⟩
-  · obtain ⟨s, m, e⟩ := exists_block a b x
-    rw [e, e, blockRank_res _ _ m, Cone.blockRank_of _ p q m, ← rk_map (diag₃.comp φ)]
-    refine ((Cone.of Y.wide W g).blockRank_of p q fun j i => Over.steady_mem (m j i)).trans (congrArg _ (Matrix.ext fun j i => ?_))
-    exact congrFun₂ (seq fun _ => mem_shift (m j.1 i.1) u) j.2 i.2
-  have mem : Y.seq t ∈ Y.wide.sec ↑(b - a) := (Over.NearSection₂.of_mem X.isBig_first m).mem X.isBig_first c
-  rw [Cone.reach_eq _ p q mem]
-  simp only [Cone.reach_eq _ p q (m _)]
-  simp only [Cone.of, seq fun q => mem_shift (m q) u]
-  exact (tendsto_limitMatrix _).congr fun _ => rk_map ..
-
-theorem seq_flag (f : Weak.Flag K n) (φ : K →+* K₀) (T : _ → Matrix (Fin (n b)) (Fin (n a)) K) :
-    (f.map (diag₃.comp φ)).act (limitMatrix fun q => (T q).map φ) = limitMatrix fun q => (f.act (T q)).map φ := by
-  have map {K L : Type} [Ring K] [Ring L] (ψ : K →+* L) (E : Matrix (Fin (n b)) (Fin (n b)) K) (W B : Matrix (Fin (n a)) (Fin (n a)) K) (M : Matrix (Fin (n b)) (Fin (n a)) K) :
-      ((1 - E) * M * (W * B)).map ψ = (1 - E.map ψ) * M.map ψ * (W.map ψ * B.map ψ) := by
-    simp only [Matrix.map_mul, Matrix.map_sub _ (map_sub ψ), Matrix.map_one _ ψ.map_zero ψ.map_one]
-  let c : K →+* ℕ × ℕ × ℕ → K₀ := (Pi.constRingHom ..).comp φ
-  refine (map mk₃ ((f.E b).map c) ((f.W a).map c) ((f.B a).map c) (.of fun i j q => φ (T q i j))).symm.trans (Matrix.ext fun i j => congrArg mk₃ (funext fun q => ?_))
-  exact congrFun₂ ((map (Pi.evalRingHom _ q) ((f.E b).map c) ((f.W a).map c) ((f.B a).map c) (.of fun i j q => φ (T q i j))).trans (map φ (f.E b) (f.W a) (f.B a) (T q)).symm) i j
-
 end FormsAsCovers.Summit.Robustness.Link.Wide

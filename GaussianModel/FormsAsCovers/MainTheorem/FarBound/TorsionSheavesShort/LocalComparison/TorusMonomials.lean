@@ -19,8 +19,6 @@ variable {P₀ P P' ι I V E : Type} [Divisors P₀] [Divisors P] [Divisors P'] 
 instance isHard_ultraPower {K α : Type} [Countable α] [OpField K] [RamanujanBound.IsHard (lin K)] (U : Ultrafilter α) : RamanujanBound.IsHard (lin (UltraPower K U)) :=
   .map (OpHom.toLin (UltraPower.diag (F := K) U)).toEmb
 
-theorem isHard_over [RamanujanBound.IsHard (lin X.k)] (Y : X.Over) : RamanujanBound.IsHard (lin (ConstantUltraPower Y)) := .map (OpHom.toLin ((UltraPower.diag tripleUltrafilter).comp Y.change.j)).toEmb
-
 variable (X E) in
 structure Torus where
   x : AddChar E X.F
@@ -51,26 +49,12 @@ theorem isMonomial_ring : Lift.IsMonomial Y.all (μ.ord φ) (Transport.fixed Y (
 def fn : AddChar E (Fn Y)ˣ :=
   AddChar.toMonoidHomEquiv.symm ((UltraPower.diag tripleUltrafilter).toRingHom.toMonoidHom.comp (Y.change.hom.toRingHom.toMonoidHom.comp μ.x.toMonoidHom)).toHomUnits
 
-theorem val_fn : (μ.fn Y φ).1 = UltraPower.diag tripleUltrafilter (Y.change.hom (μ.x φ)) := rfl
-
 theorem isMonomial : Wild.Base.IsMonomial Y (-μ.ord φ) (μ.fn Y φ) := by
   obtain ⟨n, v, a, b⟩ := μ.chart φ
   convert Wild.Base.isMonomial Y n v using 1
   exacts [b.symm, Units.ext congr(UltraPower.diag tripleUltrafilter (Y.change.hom $a)).symm]
 
 end Torus
-
-theorem exact_map {Ψ Φ J : Type} [OpField Ψ] [Ring Φ] [Fintype J] (j : Ψ →+* Φ) {A B : Matrix J J Ψ} {u : Ψ}
-    (h : ∀ c : J → Ψ, (∀ i, ∑ k, A i k * c k = 0) → ∃ b : J → Ψ, ∀ i, ∑ k, B i k * b k = u * c i) (c : J → Φ) (z : ∀ i, ∑ k, j (A i k) * c k = 0) :
-    ∃ b : J → Φ, ∀ i, ∑ k, j (B i k) * b k = j u * c i := by
-  classical
-  obtain ⟨R, e, -⟩ := Mx.regular A
-  choose b k using fun l => h ((1 - R * A) · l) fun i => congrFun₂ (show A * (1 - R * A) = 0 by rw [mul_sub, mul_one, ← mul_assoc, e, sub_self]) i l
-  have split : B * .of (fun i l => b l i) = Matrix.diagonal (fun _ => u) * (1 - R * A) := Matrix.ext fun i l => (k l i).trans (Matrix.diagonal_mul (fun _ => u) _ i l).symm
-  replace split := congr((j.mapMatrix $split).mulVec c)
-  simp only [map_mul, map_sub, map_one, ← Matrix.mulVec_mulVec, Matrix.sub_mulVec, Matrix.one_mulVec, show (j.mapMatrix A).mulVec c = 0 from funext z, Matrix.mulVec_zero,
-    sub_zero] at split
-  exact ⟨_, fun i => (congrFun split i).trans (by simp [Matrix.mulVec_diagonal])⟩
 
 theorem isNearly_change (Y : M.Over) {ε D a} (h : M.self.IsNearly ε D (M.self.embed a)) : Y.IsNearly ε D (Y.embed (Y.change.hom a)) := by
   obtain ⟨τ, x, b, y, unit, small⟩ := h
@@ -99,10 +83,6 @@ variable [Module ℚ E] [Fintype I] [Fintype V] {B : Fibration X} {Λ : Degrees 
 variable (B) in
 def IsLinear (act : V → V → X.self.Fn →+ UltraPower B.Ω tripleUltrafilter) : Prop := ∀ x v w s, act v w (s * twice (emb B.Ω X.F) x) = act v w s * ev (raise x)
 
-theorem Rows.IsTrue.isLinear {D : I → P → ℝ} {g : Deg H} {G : Rows B (Line.twists n D g)} {ρ} (h : G.IsTrue ρ) (k) :
-    IsLinear B (Line.rayFrame (D := D) (Line.localFrame (Λ' := Λ) G k)).act := fun x v w s => by
-  rw [Line.sumFrame_act, Line.sumFrame_act, Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => h.mul_base ..
-
 theorem IsLinear.flow {L : Lin} [World L] [Arith L] {n o} [HasField n] [NeZero n] {𝓖 : Grand.Setting L n} {α : Type} [Fintype α] [Fintype ι] {turn : (α → _) → _} {c}
     {R : Seeded o ι 𝓖 X' X turn c} {t : ℚ} (p : 0 < t) {deg deg' : V → Deg H} {F : R.Φ₀.degrees.Frame fun v w => Line.sectionsOfDegree X H (deg' w - deg' v)}
     (h : IsLinear R.B₀.toFibration F.act) {Λ} (eq k) : IsLinear R.B₀.toFibration ((R.flow p).frame (Λ' := Λ) (deg := deg) F eq k).act := fun x v w s => by
@@ -128,13 +108,6 @@ def frame : π.degrees.Frame sec := π.frame U.receives F <| (UltraPower.mk_surj
   rw [emb_mk, emb_mk, UltraPower.map_mk]; exact congrArg _ (funext (B.tower <| a ·))⟩
 
 @[simp] theorem frame_act (v w s) : (U.frame π F).act v w s = UltraPower.map tripleUltrafilter (emb B.Ω X.F) (F.act v w s) := rfl
-
-theorem frame_ring : (U.frame π F).ring = F.ring.map (UltraPower.map tripleUltrafilter (emb B.Ω X.F)).toRingHom := rfl
-
-def ray {deg : V → Deg H} {g} {F : Λ.Frame fun v w => Line.sectionsOfDegree X H (deg w - deg v)} (ρ : Line.Ray n deg g F) : Line.Ray n deg g (U.frame π F) := { ρ with
-  left m u := let ⟨r, e⟩ := ρ.left m u; ⟨UltraPower.map tripleUltrafilter (emb B.Ω X.F) r, (map_mul ..).symm.trans (congrArg (UltraPower.map tripleUltrafilter (emb B.Ω X.F)) e)⟩
-  lies _ _ s m := (UltraPower.map tripleUltrafilter (emb B.Ω X.F)).toNHom.lies (ρ.lies s m)
-  exact l := exact_map (UltraPower.map tripleUltrafilter (emb B.Ω X.F)).toRingHom (ρ.exact l) }
 
 variable (h : IsLinear B F.act)
 
@@ -175,8 +148,6 @@ def scalars : Line.Scalars f E (U.frame π F).act := U.scalarsOf f fun _ => U.ac
 @[simp] theorem scalars_χ (φ) : ((U.scalars π h f).χ φ).1 = μ.fn U.base φ := rfl
 @[simp] theorem scalars_Ω : (U.scalars π h f).Ω = Ω := rfl
 @[simp] theorem scalars_ord (φ) : (U.scalars π h f).ord φ = pull (μ.ord φ) ∘ f.fst := rfl
-
-theorem hasOrders (φ) : IsConvex (-μ.ord φ) ∧ ((U.scalars π h f).χ φ).1 ∈ Wild.Base.sec U.base (-μ.ord φ) := ⟨(μ.isMonomial U.base φ).convex, (μ.isMonomial U.base φ).mem⟩
 
 end Upon
 

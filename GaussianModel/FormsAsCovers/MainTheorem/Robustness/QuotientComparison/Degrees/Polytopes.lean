@@ -29,8 +29,4 @@ theorem exists_corners (h : IsPoly X D) : ∃ (n : ℕ) (κ : Type) (_ : Fintype
   obtain ⟨n, _, ⟨s, ne, rfl⟩, rfl⟩ := h
   exact ⟨n, s, inferInstance, ne.to_subtype, (↑), cv, fun p => ⟨let ⟨a, m, k⟩ := Finset.exists_mem_eq_sup' ne (X.val n p); ⟨⟨a, m⟩, k.symm⟩, forall_mem_range.2 fun i => Finset.le_sup' (X.val n p) i.2⟩⟩
 
-theorem polys {ρ} (f : X₀.Hom X (· ∘ ρ)) {U} (u : IsPoly X₀ U) (h : IsPoly X D) (k : IsPoly X E) {t : ℚ} (m : (t : ℝ) ∈ Icc 0 1) :
-    IsPoly X ((t : ℝ) • U ∘ ρ + D) ∧ IsPoly X (U ∘ ρ + D + E - ((t : ℝ) • U ∘ ρ + D)) :=
-  ⟨poly_add (poly_smul (poly_pull f u) (mod_cast m.1)) h, (congrArg (IsPoly X) (by push_cast; module)).mp (poly_add (poly_smul (poly_pull f u) (t := 1 - t) (sub_nonneg.2 (mod_cast m.2))) k)⟩
-
 end FormsAsCovers.Summit.Robustness.Degrees

@@ -40,8 +40,6 @@ abbrev alg : ToricAlg E where
   mul_mem _ _ := X.mul_mem
   exact := ⟨0, X.exact_alg⟩
 
-theorem mem_alg {D s} : s ∈ X.alg.sec D ↔ s ∈ X.𝒜 D := .rfl
-
 variable {X} in
 def Pads.Hom.alg {Y : Variety K E' d'} {f : E →+ E'} (h : X.Hom Y.toPads f) : X.alg.Hom Y.alg f where
   ring := (UltraPower.map late h.hom).toRingHom

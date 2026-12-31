@@ -213,10 +213,6 @@ theorem graph_of_close (H : ∀ ε > 0, ∃ᶠ F in atTop ×ˢ atTop, (truncate 
 
 omit h h'
 
-theorem lemma32 [Lines.Theory] [a : A.IsLine] [a' : A'.IsLine] : A.HasGraph A' ↔ Test A A' :=
-  ⟨fun ⟨_, g⟩ => test_of_steps a.1 a'.1 fun _ p _ q => let ⟨_, w⟩ := (eventually_view a.1 a'.1 p q).exists
-    ⟨_, _, w, fun _ m => ⟨_, w.isStep ((Lines.Theory.out Ω).straight g) m⟩⟩, hasGraph_of_test a.1 a'.1⟩
-
 theorem truncations [Lines.Theory] : Truncations :=
   ⟨eventually_full, truncate_map, fun {Ω _ _ _ _ a a'} ⟨_, g⟩ _ => close_of_graph a.1 a'.1 ((Lines.Theory.out Ω).straight g), graph_of_close⟩
 

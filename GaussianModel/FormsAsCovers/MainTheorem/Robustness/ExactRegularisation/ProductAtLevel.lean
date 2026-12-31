@@ -32,10 +32,6 @@ variable (Y) in
 def frame (am : IsAmple (Y.all.rich H) k) : Stability (Y.Cx H) := ((exists_frames d).choose_spec.choose_spec.2 Y am).choose
 
 variable (d) in
-theorem frame_sharp : ∃ (C : ℝ) (z : _), ∀ {P : Type} [Divisors P] {X : Summit.Model P d} (Y : X.Over) {H k} (am : IsAmple (Y.all.rich H) k), Frame.IsSharp (Y.all.rich H) k C z (frame Y am) :=
-  ⟨_, _, fun Y _ _ am => ((exists_frames d).choose_spec.choose_spec.2 Y am).choose_spec.1⟩
-
-variable (d) in
 theorem frame_constants : ∃ (C : ℝ) (z : Fin (d + 1) → ℂ), 1 ≤ C ∧ ∑ n, z n = 1 ∧ (∀ (i : Frame.Case d) h, IsAmple i.A h → ∃ σ : Stability (i.𝔸.Mod i.c.R), Frame.IsSharp i.A h C z σ) ∧
     ∀ {P : Type} [Divisors P] {X : Summit.Model P d} (Y : X.Over) {H k} (am : IsAmple (Y.all.rich H) k), Frame.IsSharp (Y.all.rich H) k C z (frame Y am) :=
   have h := (exists_frames d).choose_spec.choose_spec

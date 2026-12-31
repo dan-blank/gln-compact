@@ -68,14 +68,6 @@ def ModulePointProperties : Prop := ∀ (K N : Lin) [Tensor K] [Sited N] [Comple
   ∀ m n (a : Term V m) (f : Mat (Fin m) (Fin n)), B.IsBlock i a →
     Integrable (fun τ : TermValueList V => τ ⟨n, a.map f⟩) (B.measure ⊥ ⊤) ∧ ∫ τ, τ ⟨n, a.map f⟩ ∂B.measure ⊥ ⊤ ≤ rk ((a.eval B).map f)
 
-def Theorem53 : Prop := ∀ (K N : Lin) [Tensor K] [Sited N] [Complete N] (i : SitedFieldEmbedding K N) (V) (B : Family V N), B.IsModule i → ∃ u : Label N (TermValueList V),
-  (∀ W, MeasurableSet W → ∀ X, B.IsPart W X ↔ X = u W) ∧ u.In (On ∅) ∧ u.law = B.measure ⊥ ⊤ ∧
-  (∀ X : N.Sub Unit, B.IsSubmodule X → ∀ W, MeasurableSet W → X = X ⊓ u W ⊔ X ⊓ u Wᶜ) ∧
-  (∀ (U) (f : ∀ n, U n → V n) (F : SubField N) (W : Set (TermValueList U)), MeasurableSet W → (∀ (ι : Type) [Finite ι] (X : K.Sub ι), F (i X)) →
-    (∀ n a, F (B n (f n a))) → F (u (TermValueList.rename f ⁻¹' W))) ∧
-  ∀ (N' : Lin) [Sited N'] [Complete N'] (σ : SitedFieldEmbedding N N') (V') (B' : Family V' N') (f : ∀ n, V n → V' n), B'.IsModule (σ.comp i) →
-    (∀ n a, B' n (f n a) = σ (B n a)) → ∀ W, MeasurableSet W → B'.IsPart (TermValueList.rename f ⁻¹' W) (σ (u W))
-
 def ImitationsAreModules : Prop := ∀ (K L N : Lin) [Tensor K] [Tensor L] [Sited N] (i : SitedFieldEmbedding K N) (τ : SitedFieldEmbedding L N),
   (⊤ : SubField K).HasPackings → FlatExt i → ((Family.ofEmb i.toEmb).join (.ofEmb τ.toEmb)).IsModule i
 

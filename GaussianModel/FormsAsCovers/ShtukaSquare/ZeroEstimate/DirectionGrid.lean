@@ -48,12 +48,6 @@ def slide (T : ℝ) (π : ι → ℂ) : Matrix (ι ⊕ Unit) (ι ⊕ Unit) ℂ :
 
 variable {t t' : ι → ι ⊕ Unit → 𝓞 F} {w w' : ι ⊕ Unit → 𝓞 F}
 
-omit [NumberField F] in
-theorem slide_mul_label (T0 : T ≠ 0) (π) (σ : F →+* ℂ) : slide T (fun j => -σ (π j)) * label T t w π σ = (rows t w).map (σ ·) := by
-  have n : (T : ℂ) ≠ 0 := mod_cast T0
-  have c (x y : ℂ) : T * x * (y / T) = x * y := by field_simp
-  ext (j | j) a <;> simp [slide, label, rows, Matrix.mul_apply, one_apply, n, c, mul_div_cancel₀]
-
 theorem IsShort.eq_of_wedge (h : IsShort T ρ t) (h' : IsShort T ρ t') (one : wedge t w = 1) (small : m * ρ ≤ 1 / 2) (lt : 4 * ρ < 1) {j}
     (z : wedge t (t' j) = 0) : t' j = t j := by
   obtain ⟨c, eq⟩ := vecMul_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det (rows t w)).2 (by simp [← wedge_apply, one])) (t' j - t j)

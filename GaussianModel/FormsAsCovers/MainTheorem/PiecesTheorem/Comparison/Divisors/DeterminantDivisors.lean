@@ -14,9 +14,6 @@ theorem base_ball : ∃ k C, ∀ f p, |(X.T.place p).1.det.G f| ≤ f.gauge k * 
   have tame := X.T.isTame X.target.square.full; let ⟨C, _, ball⟩ := tame.ball
   (X.T.exists_bestSize X.target.square.full).choose_spec.2 ⟨_, ⟨tame.convex, tame.nonneg, tame.le, tame.limit, tame.bound⟩, ball.exists.imp fun _ l => ⟨C, l⟩⟩
 
-theorem base_chains : IsChains (chainOf X.base) := let ⟨k, C, le⟩ := X.base_ball
-  ⟨fun _ => X.T.places.dets.fixed _, (isLow_toBase _).unit, k, C, fun f p => (le f p.1).trans_eq ((mul_left_comm ..).trans (mul_assoc ..).symm)⟩
-
 variable {X} in
 theorem isLimit_of_basic (h : IsBasic (X.T.place · |>.1.det) 0 u) : Counted.IsLimit X.base.val u := by
   have two {f : ℝ → ℝ → ℝ} {u v} (a : Counted.IsLimit X.base.val u) (b : Counted.IsLimit X.base.val v) (lip : ∀ x y x' y', |f x y - f x' y'| ≤ |x - x'| + |y - y'|)

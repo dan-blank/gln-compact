@@ -18,14 +18,10 @@ abbrev Near (𝓢 : Space P R) (u : ι → P → ℝ) : Prop := (near 𝓢).Mem 
 
 protected theorem Space.Mem.near (h : Reg 𝓢 u) : Near 𝓢 u := ⟨h.mild, u, h, .of_eq_zero (by simp)⟩
 
-theorem near_mono (l : 𝓢 ≤ 𝓢') : near 𝓢 ≤ near 𝓢' := fun _ ⟨a, v, b, c⟩ => ⟨a, v, reg_mono l b, c⟩
-
 theorem stable_near (l : thin R S w ≤ 𝓢) : (near 𝓢).Stable S w := by
   rintro σ u v hσ ⟨a, u', b, c⟩ ⟨a', v', b', c'⟩ t
   have e : Thin R all 0 fun i p => σ (u i p) (v i p) - σ (u' i p) (v' i p) := ((c.abs.add c'.abs).smul (.const 2)).le fun _ _ _ => hσ.abs_sub_le ..
   exact ⟨a.op a' hσ, _, stable_reg l hσ b b' (t.sub e.of_zero.on).congr, e⟩
-
-theorem stable_mild : (mild P R).Stable S w := fun _ _ _ h a b _ => a.op b h
 
 def large (𝓢 : Space P R) : Filter (ι → P → ℝ) where
   sets := {s | ∃ H, Std 𝓢 H ∧ ∀ H' : ι → P → ℝ, (∀ i, IsConvex fun p => H' i p - H i p) → H' ∈ s}

@@ -68,10 +68,6 @@ theorem herm_ext (h : ∀ x y, (herm H x y).im = (herm H' x y).im) : H = H' := b
   have e (x y) : herm H x y = herm H' x y := Complex.ext (by simpa using h (Complex.I • x) y) (h x y)
   ext i j; simpa [herm] using e (Pi.single j 1) (Pi.single i 1)
 
-theorem herm_ext_self (a : H.IsHermitian) (b : H'.IsHermitian) (h : ∀ x, (herm H x x).re = (herm H' x x).re) : H = H' := herm_ext fun x y => by
-  have := h (x + Complex.I • y)
-  simp [h, im_herm_comm a y x, im_herm_comm b y x] at this; linarith
-
 @[fun_prop] theorem continuous_herm {X : Type*} [TopologicalSpace X] {u v : X → ι → ℂ} (a : Continuous u) (b : Continuous v) :
     Continuous fun t => herm H (u t) (v t) := by unfold herm; fun_prop
 

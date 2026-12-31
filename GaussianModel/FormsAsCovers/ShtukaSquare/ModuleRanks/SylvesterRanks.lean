@@ -14,18 +14,6 @@ theorem SubquotientModule₂.Over.mod (h : N.Over 𝓡) (a : N.Stable 𝓡 A) (b
 theorem SubquotientModule₂.Over.isHom (h : (N.mod A B).Over 𝓡) (k : (N.mod A' B').Over 𝓡) (a : A ≤ A' ⊔ B') (b : A ⊓ B ≤ B') : (N.mod A B).IsHom (N.mod A' B') 𝓡 fun _ => .id :=
   ⟨h, k, fun x => a _ x, fun x y => b _ ⟨x, y⟩, by simp⟩
 
-theorem isRank_sum (Z : Finset ι) {ρ : ι → SubquotientModule₂ 𝔻 R Λ → ℝ≥0∞} (h : ∀ i, IsRank 𝓡 (ρ i)) : IsRank 𝓡 fun N => ∑ i ∈ Z, ρ i N where
-  onto a b := Finset.sum_le_sum fun i _ => (h i).onto a b
-  iso a b c := Finset.sum_le_sum fun i _ => (h i).iso a b c
-  ext a b c := (Finset.sum_le_sum fun i _ => (h i).ext a b c).trans Finset.sum_add_distrib.le
-  sum a b := Finset.sum_add_distrib.ge.trans (Finset.sum_le_sum fun i _ => (h i).sum a b)
-
-theorem isRank_lim {l : Filter ι} [l.NeBot] {σ : ι → SubquotientModule₂ 𝔻 R Λ → ℝ≥0∞} (h : ∀ i, IsRank 𝓡 (σ i)) (k : ∀ N, Tendsto (σ · N) l (𝓝 (ρ N))) : IsRank 𝓡 ρ where
-  onto a b := le_of_tendsto_of_tendsto' (k _) (k _) fun i => (h i).onto a b
-  iso a b c := le_of_tendsto_of_tendsto' (k _) (k _) fun i => (h i).iso a b c
-  ext a b c := le_of_tendsto_of_tendsto' (k _) ((k _).add (k _)) fun i => (h i).ext a b c
-  sum a b := le_of_tendsto_of_tendsto' ((k _).add (k _)) (k _) fun i => (h i).sum a b
-
 namespace IsRank
 variable (r : IsRank 𝓡 ρ)
 include r

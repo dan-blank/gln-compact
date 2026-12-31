@@ -46,18 +46,8 @@ protected theorem IsOrigin.map (O : IsOrigin o) (e : R →ₒ[k] S) : IsOrigin (
 
 variable [Infinite k] [IsHard (lin R)]
 
-theorem Decomp.bijective_map (D : Decomp X o) (O : IsOrigin o) (e : R →ₒ[k] S) : Bijective (map (X := X) e.alg) :=
-  have := e.isHard
-  ⟨map_injective X e, fun y => ⟨∑ i, (D.c i * map e.alg (D.x i) ⬝ y) • D.x i, by
-    simp only [map_sum, map_smul]; exact (O.map e).expand (D.map e) y⟩⟩
-
 variable [AlgClosed R]
 
 instance ClassSpace.finiteDimensional : FiniteDimensional ℝ (ClassSpace X R) := have ⟨_, _, _, _, O⟩ := exists_isOrigin k R; O.finite X
-
-variable (X) in
-theorem ClassSpace.bijective_map (e : R →ₒ[k] S) : Bijective (map (X := X) e.alg) :=
-  have ⟨_, _, _, _, O⟩ := exists_isOrigin k R
-  (O.nonempty_decomp X).some.bijective_map O e
 
 end GaussianCohomology

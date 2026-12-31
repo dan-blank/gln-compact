@@ -166,8 +166,6 @@ theorem seqLen_row (v) (f : C.seq) : (C.seqLen.row v fun _ : Unit => f) = C.limi
 instance : SMul Laurent.Sym C.Fn := ⟨fun g => Quotient.lift (C.cls <| g • ·) fun _ _ h => C.cls_eq.2 <| by
   simpa only [← smul_sub, seqLen_row, val_smul, Pi.smul_apply, lenIn_smul] using C.cls_eq.1 (Quotient.sound h)⟩
 
-theorem smul_cls (g : Laurent.Sym) (f) : g • C.cls f = C.cls (g • f) := rfl
-
 instance : MulSemiringAction Laurent.Sym C.Fn :=
   { C.cls_surjective.distribMulAction C.cls.toAddMonoidHom fun _ _ => rfl, C.cls_surjective.mulDistribMulAction C.cls.toMonoidHom fun _ _ => rfl with }
 
@@ -216,11 +214,6 @@ theorem norm_mul (x y z : C.Fn) : C.norm (x * y * z) ≤ C.norm y := C.gauss.row
 theorem norm_le (x : C.Fn) : C.norm x ≤ 1 := (C.gauss.le_source ..).trans (by simp [vol])
 @[simp] theorem norm_one : C.norm 1 = 1 := C.gauss.unit 0
 @[simp] theorem norm_zero : C.norm 0 = 0 := C.gauss.zero
-
-theorem le_norm_mul (x y : C.Fn) : C.norm y + C.norm x ≤ 1 + C.norm (x * y) := by
-  convert C.gauss.sylvester (u := fun _ => 0) (v := fun _ => 0) (.of fun _ _ : Unit => x) (C := .of fun _ _ : Unit => y) (by tauto)
-  · simp [vol]
-  · ext; simp [Matrix.mul_apply]
 
 end ChartWithDepth
 end SteinbergForms.Canonical.Forms

@@ -123,18 +123,5 @@ def map : SitedFieldEmbedding 𝓞.F 𝓞'.F := (𝓞.exists_map 𝓞' e h).choo
 
 @[simp] theorem map_const (X : L.Sub ι) : 𝓞.map 𝓞' e h (𝓞.const X) = 𝓞'.const (e X) := (𝓞.exists_map 𝓞' e h).choose_spec.2 X
 
-def varMap : 𝓞.v.Map 𝓞'.v where
-  emb := (𝓞.map 𝓞' e h).toPartialFieldEmb _
-  bound_le := (𝓞'.ext.bound_eq.trans 𝓞.ext.bound_eq.symm).le
-  const c := by obtain ⟨X, rfl⟩ := 𝓞.const.range_apply.1 (𝓞.const_eq.le c); exact (congrArg _ (𝓞.map_const 𝓞' e h X)).mpr (𝓞'.const_self _)
-  frame n := by
-    obtain ⟨T, m, rfl⟩ := 𝓞.frames_eq_image.le n
-    exact ⟨_, 𝓞'.map_mem m, (one_mul _).symm, fun ψ => by rw [Scaling.one_app, ← baseChange_K, ← baseChange_K]; exact 𝓞.map_baseChange₂ 𝓞' e h _⟩
-
-theorem map_act (g) (X : 𝓞.F.Sub ι) : 𝓞.map 𝓞' e h (𝓞.v.act g X) = 𝓞'.v.act g (𝓞.map 𝓞' e h X) :=
-  𝓞.emb_ext ((𝓞.map 𝓞' e h).comp ((𝓞.v.act g).after (.id _) fun _ _ _ => 𝓞.field_eq.ge trivial))
-    ((𝓞'.v.act g).after (𝓞.map 𝓞' e h) fun _ _ _ => 𝓞'.field_eq.ge trivial) (fun X => by simp [Surface.Var.act_const, const_self])
-    (fun X => by simp [act_original]) X
-
 end Gauss.Over
 end SteinbergRankThree

@@ -69,10 +69,6 @@ theorem char_eq_sum : ∃ (κ : Type) (_ : Fintype κ) (ρ : κ → URep Z), (�
   obtain ⟨κ, f, ρ, V, h, e⟩ := σ.decompose
   exact ⟨κ, f, ρ, fun k => (h k).1, by ext z; simp [char, e, trace_mul_cycle (V _), (h _).2]⟩
 
-theorem char_mem_closure : σ.char ∈ AddSubmonoid.closure (Irr Z) := by
-  obtain ⟨κ, _, ρ, h, e⟩ := σ.char_eq_sum
-  exact e ▸ sum_mem fun k _ => AddSubmonoid.subset_closure ⟨_, h k, rfl⟩
-
 end URep
 
 section

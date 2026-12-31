@@ -52,15 +52,6 @@ structure Suits (𝓖 : Setting L n) (𝔾 : Subgroup (GL (Fin n) 𝔸)) : Prop 
 
 variable (two : 2 ≤ frank n) {𝔾 : Subgroup (GL (Fin n) 𝔸)} [Countable 𝔾] (lin : 𝔾 ≤ linearGL n)
 include two lin
-theorem exists_suits (S : Finset (FarHeightComposite L n)) {T : Set (FarHeightComposite L n)} (c : T.Countable) :
-    ∃ 𝓖 : Setting L n, Suits 𝓖 𝔾 ∧ S ⊆ 𝓖.sights ∧ ∀ s ∈ T, ∀ ψ, s.Agrees atTop (𝓖.u ψ) ψ := by
-  classical
-  obtain ⟨𝓗, le, H, μ, small, a, b⟩ := Shtuka.exists_seesLegs L two S
-  obtain ⟨S₀, -, h⟩ := Lower.exists_low two μ
-  obtain ⟨𝓖, e, k⟩ := h (Finset.subset_union_left (s₂ := 𝓗.sights)) (c.union (Set.countable_range fun p : ↥(S₀ ∪ 𝓗.sights) × 𝔾 => p.1.1.act ⟨p.2, lin p.2.2⟩))
-  have sub : 𝓗.sights ⊆ 𝓖.sights := e ▸ Finset.subset_union_right
-  exact ⟨𝓖, ⟨⟨H, μ, small, sub a, sub b⟩, fun g ψ => agrees_of_gap fun s m => (Sight.agrees_comp.1 (k _ (.inr ⟨(⟨s, e ▸ m⟩, g), rfl⟩) ψ) :)⟩, le.trans sub, fun s m => k s (.inl m)⟩
-
 set_option maxHeartbeats 800000 in
 theorem nonempty_of_volume (det : ∀ g ∈ 𝔾, absDet g = 1) (suits : Suits 𝓖 𝔾) {𝓔 : Ground L n} (fix : ∀ g ∈ 𝔾, 𝓔.Fixes g)
     {R} (𝓢 : (𝓔.fibre 𝓖).smallness.Stable late ((𝓔.fibre 𝓖).ruler R))

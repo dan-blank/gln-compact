@@ -21,8 +21,6 @@ theorem sign_erase (h : j ∈ I) : sign (I.erase j) i = if j < i then -sign I i 
 variable (P w s) in
 def kos : Module.End R (∀ I, P.obj (w I)) := .pi fun I => ∑ i ∈ I, sign I i • (P.act (w (I.erase i)) _ (s i) ∘ₗ .proj (I.erase i))
 
-theorem koszul_eq (a μ) : P.koszul a μ s = kos P (fun I => a + #I • μ) s := rfl
-
 theorem kos_apply (x I) : kos P w s x I = ∑ i ∈ I, sign I i • P.act _ _ (s i) (x (I.erase i)) := by simp [kos]
 
 variable (w s) in

@@ -22,9 +22,6 @@ structure Restricts : Prop where
   liesOn {D : P → ℝ} {M : T.Ob} : T.LiesOn B M → T.LiesOn D M → T'.LiesOn (D ∘ i) (ρ M)
   twist {u : P → ℝ} {M : T.Ob} : u ∈ T.Div → T.LiesOn B M → ρ (T.twist u M) = T'.twist (u ∘ i) (ρ M)
 
-theorem restricts_cone (e : T.Eff D) : Restricts id T T B (T.cone D) :=
-  ⟨id, fun t _ _ => T.cone_ext e t, fun _ => (thick_liesOn _).cone e, fun d _ => T.cone_twist e d _⟩
-
 namespace Restricts
 
 variable (h : Restricts i T T' B ρ)

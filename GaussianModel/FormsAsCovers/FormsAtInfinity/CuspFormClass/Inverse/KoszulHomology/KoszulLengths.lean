@@ -112,11 +112,6 @@ theorem kl_le (h : ∀ b k, a - l.length ≤ b → b ≤ a → j ≤ k → k ≤
 
 theorem kl_eq_zero (h : ∀ b k, a - l.length ≤ b → b ≤ a → j ≤ k → k ≤ j + l.length → rl K b k = 0) : kl l K a j = 0 := by simpa using kl_le (c := 0) (K := K) (by simpa using h)
 
-theorem kl_append {m : List _} (h : ∀ b k, a - m.length ≤ b → b ≤ a → kl l K b k ≤ c) : kl (l ++ m) K a j ≤ 2 ^ m.length * c := by
-  induction l generalizing K with
-  | nil => exact kl_le fun b k p q _ _ => h b k p q
-  | cons y l ih => exact ih h
-
 theorem kl_low (h : ∀ b < a, ∀ j, rl K b j = 0) : kl l K a j = rl K a j := by
   induction l generalizing K with
   | nil => rfl
@@ -155,18 +150,5 @@ theorem kl_quotient (p : K ⟶ L) (h : ∀ j a, Injective ((K.X j).act (a + -1) 
     ((GrMod.exact_iff _).2 fun a => (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2 (h j a).2.1)
     ((GrMod.mono_iff _).2 fun a => (ModuleCat.mono_iff_injective _).2 (h j a).1) ((GrMod.epi_iff _).2 fun a => (ModuleCat.epi_iff_surjective _).2 (h j a).2.2))
   exact (tri_cone (CochainComplex.mappingCone.descShortComplex T)).kl_eq fun _ => kl_eq_zero fun _ _ _ _ _ _ => gradedHomologyLength_cone_eq_zero inferInstance
-
-theorem kl_res (φ : B' →+* B) (mem) {l' : List (Subring.center B')} (h : l'.Forall₂ (fun (y' : Subring.center B') (y : Subring.center B) => y'.1 ∈ 𝒜' 1 ∧ φ y' = y.1) l) :
-    kl l' (((GrMod.restrictF (𝒜 := 𝒜) (𝒜' := 𝒜') (ModuleCat.{0} R) (.id ℤ) φ mem).mapHomologicalComplex _).obj K) a j = kl l K a j := by
-  induction h generalizing K with
-  | nil => exact gradedHomologyLength_eq_elength_part.trans (gradedHomologyLength_eq_elength_part (K := K)).symm
-  | @cons y' y _ _ h _ ih =>
-    rw [kl, kl]
-    refine .trans (congrFun₂ (kl_iso (.symm (CochainComplex.mappingCone.mapHomologicalComplexIso (twistMulComplexHom y K)
-      (GrMod.restrictF (𝒜 := 𝒜) (𝒜' := 𝒜') (ModuleCat.{0} R) (.id ℤ) φ mem) ≪≫ coneIso (f' := twistMulComplexHom y' _)
-      (HomologicalComplex.Hom.isoOfComponents (fun j => Axes.Hom.isoMk' (fun _ => .refl _) fun a b x m => ?_) fun _ _ _ => rfl) (.refl _)
-      (hom_ext _ _ fun j => GrMod.hom_ext fun a => ?_)))) a j) (ih (K := koszul y K))
-    · exact (((K.X j).twist (-1)).restrict_act (.id ℤ) φ mem m).trans ((K.X j).restrict_act (.id ℤ) φ mem (a := a + -1) (b := b + -1) (by simpa)).symm
-    · exact (((K.X j).restrict_act (.id ℤ) φ mem (a := a + -1) (b := a) (by simpa using h.1)).trans (congrArg _ h.2)).symm
 
 end FormsAsCovers.Infinity.True.Inverse.Down

@@ -104,8 +104,6 @@ def germs : C.Germs M →+ C.Germs N := .mk' (fun φ y n γ => h.germ C y n (φ 
 
 theorem isRoot_germs : IsRoot X (p ^ e) (h.germs C) := fun a _ => funext₃ fun y n _ => h.isRoot_germ y n a _
 
-theorem shift_germs (γ φ) : C.shift γ (h.germs C φ) = h.germs C (C.shift γ φ) := rfl
-
 theorem smul_germs {φ : C.Germs M} {n γ m} {a : X.A} (H : a ^ p ^ e • φ y (p ^ e * (width p C.I * n)) γ = 1 ⊗ₜ m) :
     a • h.germs C φ y n γ = 1 ⊗ₜ κ m :=
   (h.isRoot_germ y n a _).symm.trans ((congrArg _ H).trans ((h.exists_germ y (pow_width_le p e C.I n)).choose_spec.2 m))

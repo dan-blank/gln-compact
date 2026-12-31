@@ -15,19 +15,6 @@ def Undoes (f g : Mat ι ι) : Prop := ∃ d ≠ (0 : ℤ), ∀ x : ι → L.M, 
 section
 variable {f g : Mat ι ι}
 
-variable (L) in
-theorem exists_undoes (h : Injective (g.app (M := ℤ))) : ∃ f, Undoes L f g := by
-  classical
-  have := Fintype.ofFinite ι
-  let G : Matrix ι ι ℤ := .of fun i j => g.row i j
-  have e {M : Type} [AddCommGroup M] (x : ι → M) : g.app x = fun i => ∑ j, G i j • x j := by
-    ext; simp [Mat.app, Finsupp.linearCombination_apply, Finsupp.sum_fintype, G]
-  refine ⟨.of fun x i => ∑ j, G.adjugate i j • x j, G.det, fun z => ?_, fun x => funext fun i => ?_⟩
-  · obtain ⟨v, n, z⟩ := Matrix.exists_mulVec_eq_zero_iff.2 z
-    exact n (h (by rw [map_zero, e]; exact z))
-  simp only [Mat.of_app, e, Finset.smul_sum, smul_smul]; rw [Finset.sum_comm]
-  simp only [← Finset.sum_smul, ← Matrix.mul_apply, Matrix.adjugate_mul, Matrix.smul_apply, Matrix.one_apply]; simp
-
 omit [Finite ι] in
 theorem Undoes.injects [IsAddTorsionFree L.M] (h : Undoes L f g) : Injects L g := fun x y e =>
   let ⟨_, n, h⟩ := h; zsmul_right_injective n (by simp only [← h, e])
@@ -71,13 +58,6 @@ theorem map_copies_front_eq (s : A ↪ P) (y : SubspaceFlag₂ L (P → Bool)) :
     (front s y).map (copies (B → Bool)) = (y.map (push ((out s).trans (.sumMap .inr (.refl P))))).map (rename triple) :=
   GaussianFoundations.Flag.ext fun _ => (copies_rename _).trans (congrArg _ (push_push ..))
 
-theorem moves_front_le_two_mul_disp (s : A ↪ P) (y : SubspaceFlag₂ L (P → Bool)) [Nonempty κ] {g : Mat (κ × _) _} (h : Injects L g) : moves (front s y) h ≤ 2 * exchangeDisplacement y (range s) := by
-  let x := ((y.map (push .inr)).map (rename (Equiv.sumArrowEquivProdArrow A P Bool))).map (copies κ)
-  have : x.map (h.left _).map = x := GaussianFoundations.Flag.ext fun t => eq_of_le_of_rk_le (by
-    simp only [x, GaussianFoundations.Flag.map_apply, rename_push_inr]; exact map_copies_le ..) ((h.left _).rk_eq _).ge
-  refine (moved_le (h.left _).isEmb _ x).trans_eq ?_
-  rw [this, rootMeanSquare_gap x]; simp [x, copies, front, (apart_out s).symm.gap_eq]
-
 theorem moves_swap (s : A ↪ P) (y : SubspaceFlag₂ L (P → Bool)) (h : Injects L (.pull Prod.swap)) : moves (front s y) h = exchangeDisplacement y (range s) := by
   have (z : SubspaceFlag₂ L _) : (z.map (rename triple)).map (h.left _).map = (z.map (push ((Equiv.sumComm A A).sumCongr (.refl P)).toEmbedding)).map (rename triple) :=
     GaussianFoundations.Flag.ext fun _ => swap_rename _
@@ -85,19 +65,6 @@ theorem moves_swap (s : A ↪ P) (y : SubspaceFlag₂ L (P → Bool)) (h : Injec
   intro p q; clear this
   obtain ⟨p, rfl⟩ | u := em (p ∈ range s) <;> obtain ⟨q, rfl⟩ | v := em (q ∈ range s) <;> simp [out_off, *, -mem_range]
   all_goals grind
-
-theorem moves_le [IsAddTorsionFree L.M] {s : A ↪ P} {e : B ⊕ A ↪ P} (es : ∀ a, e (.inr a) = s a) {y : SubspaceFlag₂ L (P → Bool)} {f g} (h : Undoes L f g)
-    (a : Scales.Lowers y (onBits e g) w) (b : Scales.Lowers y (onBits e f) w) : moves (front s y) h.injects ≤ 2 * exchangeDisplacement y (range fun b => e (.inl b)) + w := by
-  have c := (h.left (P → Bool)).close (y := (y.map (push (out e))).map (rename triple)) (w := w)
-    (fun t => by simpa only [GaussianFoundations.Flag.map_apply] using map_rename_le (a t)) fun t => by simpa only [GaussianFoundations.Flag.map_apply] using map_rename_le (b t)
-  refine (moved_le (h.left _).injects.isEmb _ _).trans (add_le_add ?_ c.symm.rms_gap_le)
-  rw [map_copies_front_eq, gap_rename, Apart.gap_eq]
-  have k p (u : p ∉ range e) : out s p = .inr p := out_off fun ⟨a, h⟩ => u ⟨_, (es a).trans h⟩
-  have j b : out s (e (.inl b)) = .inr (e (.inl b)) := out_off (by simp [← es])
-  have i a : out s (e (.inr a)) = .inl a := by simp [es]
-  intro p q; clear es a b c h
-  obtain ⟨p | p, rfl⟩ | u := em (p ∈ range e) <;> obtain ⟨q | q, rfl⟩ | v := em (q ∈ range e) <;>
-    simp only [Embedding.trans_apply, i, j, out_at] <;> simp (disch := assumption) [k, out_off] <;> grind
 
 end
 

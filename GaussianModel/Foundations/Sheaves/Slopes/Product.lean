@@ -125,10 +125,6 @@ theorem Below.quotProduct (l : F' ≤ F) (l' : G' ≤ G) (H : Below F' F a) (H' 
   rw [below_iff (quotProduct_le hF hG l l'), neg_add]
   simpa [H.H0_eq l, H'.H0_eq l'] using H0_quotProduct_le hF' hF hG' hG (H.saturated l) (H'.saturated l') (-a) (-b)
 
-theorem Above.quotProduct (l : F' ≤ F) (l' : G' ≤ G) (H : Above F' F a) (H' : Above G' G b) : Above (F' ⊠ G ⊔ F ⊠ G') (F ⊠ G) (a + b) := by
-  rw [above_iff (quotProduct_le hF hG l l'), neg_add]
-  simpa [H.H1_eq l, H'.H1_eq l'] using H1_quotProduct_le hF' hF hG' hG l l' (-a) (-b)
-
 end
 
 theorem Law_product : Apart F G → Law ⊥ (F ⊠ G) = Law ⊥ F ∗ Law ⊥ G := fun ⟨_, h, h'⟩ => by
@@ -143,14 +139,6 @@ theorem H1_product_le (F : L.Sheaf ι) (G : L.Sheaf κ) (v w : ℝ) : H1 ⊥ (F 
   by_cases h : Apart F G
   · obtain ⟨S, h, h'⟩ := h; simpa [rk_bot] using H1_quotProduct_le (Class.bot _) h (Class.bot _) h' bot_le bot_le v w
   · rw [product_of_not_apart h, H1_self]; apply add_nonneg <;> exact mul_nonneg (rk_nonneg _) (H1_nonneg bot_le _)
-
-theorem le_H0_product (h : Apart F G) (m : height G ≤ -a * rk (sat G)) (w : ℝ) : rk (sat G) * H0 ⊥ F (w + a) ≤ H0 ⊥ (F ⊠ G) w := by
-  have k : Apart (Step ⊥ F (-(w + a))) G := h.imp fun _ h => ⟨Lies.Step (Class.bot _) h.1 _, h.2⟩
-  refine le_trans ?_ (le_H0 bot_le (product_mono_left h (Step_le bot_le (-(w + a)))) w)
-  have e := H0_Step (bot_le (a := F)) (-(w + a))
-  rw [neg_neg] at e
-  simp only [e, height_product k, rk_product k, height_bot, Lax.map_bot, rk_bot]
-  linarith [mul_le_mul_of_nonneg_left m (rk_nonneg (sat (Step ⊥ F (-(w + a)))))]
 
 theorem Below.product (H : Below ⊥ F a) (H' : Below ⊥ G b) : Below ⊥ (F ⊠ G) (a + b) := by
   rw [below_iff bot_le, neg_add]; simpa [H.H0_eq bot_le, H'.H0_eq bot_le] using H0_product_le F G (-a) (-b)
@@ -195,13 +183,5 @@ theorem below_ideal : Below ⊥ (ideal V) (-ddeg V) := fun G _ l => by
   have := height_anti (le_inf (le_sheaf_sat G) (fun x h => mem_pow.2 fun _ => l h : G ≤ (ideal V).pow Unit)) (by simp)
   rw [height_inf_ideal hV (isBundle_sat G)] at this
   simp only [height_bot, Lax.map_bot, rk_bot]; linarith [ht_nonneg (isBundle_sat G)]
-
-theorem H0_ideal_smul (F : L.Sheaf ι) (w : ℝ) : H0 ⊥ (ideal V • F) w = H0 ⊥ F (w - ddeg V) := by
-  rw [smul_eq_reindex, ← Lin.Sub.map_bot (.pull (Equiv.prodPUnit ι).symm), ← reindex_eq_map, H0_reindex _ bot_le]
-  exact le_antisymm (by simpa [(below_ideal hV).H0_eq bot_le] using H0_product_le F (ideal V) (w - ddeg V) (ddeg V))
-    (by simpa [sub_eq_add_neg] using le_H0_product (F := F) (a := -ddeg V) (.ideal_right (V := V)) (by simp [height_ideal hV]) w)
-
-theorem H1_ideal_smul (F : L.Sheaf ι) (w : ℝ) : H1 ⊥ (ideal V • F) w = H1 ⊥ F (w - ddeg V) := by
-  simp only [H1, H0_ideal_smul hV, height_ideal_smul hV, sat_ideal_smul, Lax.map_bot, rk_bot]; ring
 
 end GaussianFoundations.Sheaf

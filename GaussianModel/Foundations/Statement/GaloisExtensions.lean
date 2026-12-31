@@ -51,7 +51,4 @@ structure Appendix (F : Frobenii Θ.primes) : Prop where
   recurrence {A} : Recurrent Θ.primes A → ∃ (Z : Flow) (M : Cover Θ Z), HasTower F M ∧ LiesAlong M.act A
   allCurves : Nonempty (AllCurves Θ F)
 
-def System.HasExtension (S : System ℓ r) : Prop :=
-  ∃ (Z : Flow) (N : Cover Θ Z) (c : FullCurve Θ.primes Z), Z.Lie ∧ c.BelongsTo N ∧ c.HasAngles S ∧ c.HasTraces S
-
 end GaussianFoundations.Motives

@@ -63,12 +63,6 @@ theorem exists_round {n : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))
   obtain ⟨j, e⟩ := cover k p z z' (mod_cast deep.le) ((mul_le_mul small.le (le_max_of_le_left le) (depth_nonneg _) ε0.le).trans margin)
   exact ⟨⟨k, j⟩, by simp, e⟩
 
-theorem exists_balls {n : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [IsGauss (Fld n)] {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2)
-    {K : Patch.Complexify (base n) 1} (rot : K.rot = Graph.GraphBandOrders.acting (base n) i) {N o ε ψ} {pr : P → Pair n} {A : Exact.TubeFamily N pr ε} (band : A.IsBand o ψ V)
-    (smooth : ContDiff ℝ 1 ψ) (near : ∀ σ, ψ σ ≠ 0 → |σ| ≤ 1 / 5) (one : ψ ≤ 1) : ∃ M ≥ 0, (∃ g, M = fun p => max ((pr p).det.G g) 0) ∧ ∃ C, ∀ l : ℕ,
-      Nonempty (Balls (fun p => (pr p).chain.z) V M (fun p => Exact.graphOf K (pr p).det) (range fun g p => (pr p).det.G g) (exp (-l / 4)) l (l + C)) :=
-  (exists_round hi two rot band smooth near one (fun _ => True) fun _ _ => trivial).imp fun _ => .imp_right <| .imp_right <| .imp fun _ h l => (h l).nonempty
-
 variable {d : ℕ} [NeZero d] {b : Band P} (sub : S ⊆ Limit.units P)
 include sub
 
@@ -91,16 +85,5 @@ theorem Balls.eventually_on (A : Balls b.z b.V M b.graph S w l j) (M0 : 0 ≤ M)
   obtain ⟨low, le, -⟩ := on q pos
   have z := pos.trans_le low
   exact (h q z (by linarith) (by linarith [mul_nonneg j.cast_nonneg z.le])).imp fun _ => .imp_right (low.trans ·.ge)
-
-omit sub in
-open Layers Layers.Family in
-theorem on_of_margin {X : Summit.Model P d} {F : Family X} {m B R δ p D W a} {k : List (Factor d m z V B)} {l} (h : F.IsExact k l R δ) (fits : F.Fits k l R 1 p) (s : F.Small D)
-    (base : ∀ υ ∈ Layers.lines k l, υ ∈ F.base) (B0 : 0 ≤ B) (R0 : 0 ≤ R) (j1 : 1 ≤ j) (mem : W ∈ F.base) (inside : Inside z V W (Layers.lines k l) j) (z0 : 0 ≤ z)
-    (band : V - z ∈ F.base) (a0 : 0 ≤ a) (bound : F.HasDeepNormOnLayer (F.exact k l 1) D (W ⊓ (V - z - ends (Layers.lines k l))) a) : F.HasDeepNormOnLayer (F.exact k l 1) D W (singleCutConstant d * (a + wallNormBoundLeak j R p l k)) := by
-  obtain ⟨mE, wall⟩ := h.walls fits s base B0 R0 j1 mem inside
-  have e0 : 0 ≤ wallNormBoundLeak j R p l k := wallNormBoundLeak_nonneg B0 R0 fits.1.1
-  refine s.on (s.union (bound.mono (le_add_of_nonneg_right e0)) (wall.mono (le_add_of_nonneg_left a0)) (by positivity) (inf_mem mem (sub_mem band mE)) (inf_mem mem mE)) mem 2 fun q => ?_
-  have := fun pos => (inside q pos).2.1.trans (sub_le_sub_left (le_mul_of_one_le_left (z0 q) (Nat.one_le_cast.2 j1)) _)
-  simp only [posPart_def]; dsimp; clear * - this; grind
 
 end FormsAsCovers.Summit.Far.Scales

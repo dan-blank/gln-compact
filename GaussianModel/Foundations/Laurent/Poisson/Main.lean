@@ -1,7 +1,12 @@
 import GaussianModel.Foundations.Statement.Poisson
 import GaussianModel.Foundations.Laurent.Poisson.Characters
-import GaussianModel.Foundations.Laurent.Dirichlet.Main
-import GaussianModel.Foundations.Laurent.Clifford.Main
+import GaussianModel.Foundations.Laurent.Dirichlet.SheetsAtOrigin
+import GaussianModel.Foundations.Laurent.Towers.AnalyticFunctions
+import GaussianModel.Foundations.Laurent.Towers.States
+import GaussianModel.Foundations.Laurent.Dirichlet.Semigroup
+import GaussianModel.Foundations.CompactLieGroups.NearestOrbitPoint
+import GaussianModel.Foundations.CompactLieGroups.RankOne.Main
+import GaussianModel.Foundations.Laurent.Clifford.InvariantMetric
 import GaussianModel.Foundations.Laurent.GaussLemma.Main
 import GaussianModel.Foundations.Laurent.Residue.Main
 
@@ -133,87 +138,8 @@ theorem trace_eq (ρ : Irrep S3) (g) : (ρ.hom g).trace = χ ρ.dim g := by
 variable {r : ℝ} (p : 0 ≤ r) (l : r < 1)
 include p l
 
-theorem coefficients {f : S3 → ℝ} (c : Continuous f) {b : ℕ → ℝ} (z : b 0 = 0) (bd : BddAbove (range (|b ·|)))
-    (h : ∀ n, ∫ g, χ (n + 1) g * ((1 - 2 * r * height g + r ^ 2) * f g) ∂dg = (1 + r ^ 2) * b (n + 1) - r * (b (n + 2) + b n)) (n) :
-    ∫ g, χ n g * f g ∂dg = b n := by
-  let d n := ∫ g, χ n g * f g ∂dg - b n
-  have B : BddAbove (range (|d ·|)) := by
-    obtain ⟨M, k⟩ := bd
-    refine ⟨1 + ∫ g, f g * f g ∂dg + M, forall_mem_range.2 fun n => (abs_sub ..).trans (add_le_add ?_ (k ⟨n, rfl⟩))⟩
-    grw [abs_integral_le_integral_abs, integral_mono (g := fun g => χ n g * χ n g + f g * f g) (Integrable.abs integrable) integrable fun g =>
-      abs_le.2 ⟨by nlinarith [sq_nonneg (χ n g + f g), sq_nonneg (χ n g - f g)], by nlinarith [sq_nonneg (χ n g + f g), sq_nonneg (χ n g - f g)]⟩]
-    rw [integral_add integrable integrable, orthonormal]; split_ifs <;> simp
-  have m := le_ciSup B
-  have : (1 + r ^ 2) * ⨆ n, |d n| ≤ 2 * r * ⨆ n, |d n| := by
-    rw [Real.mul_iSup_of_nonneg (by positivity)]
-    refine ciSup_le fun n => ?_
-    obtain _ | n := n; · rw [show d 0 = 0 by simp [d, z]]; simpa using mul_nonneg (by positivity : 0 ≤ 2 * r) ((abs_nonneg _).trans (m 0))
-    have e : ∫ g, χ (n + 1) g * ((1 - 2 * r * height g + r ^ 2) * f g) ∂dg =
-        (1 + r ^ 2) * ∫ g, χ (n + 1) g * f g ∂dg - r * ∫ g, χ (n + 1) g * (2 * height g * f g) ∂dg := by
-      rw [← integral_const_mul, ← integral_const_mul, ← integral_sub integrable integrable]; congr 1; ext; ring
-    replace e : (1 + r ^ 2) * d (n + 1) = r * (d (n + 2) + d n) := by linear_combination h n - e - r * integral_rec c n
-    rw [← abs_of_nonneg (a := 1 + r ^ 2) (by positivity), ← abs_mul, e, abs_mul, abs_of_nonneg p]
-    nlinarith [abs_add_le (d (n + 2)) (d n), m n, m (n + 2)]
-  exact sub_eq_zero.1 (abs_nonpos_iff.1 ((m n).trans (nonpos_of_mul_nonpos_right (by linarith) (pow_pos (sub_pos.2 l) 2))))
-
-theorem base_pos (g) : 0 < 1 - 2 * r * height g + r ^ 2 := by have : height g ≤ 1 := S3.re_le g; nlinarith
-
-omit p l in
-theorem poisson_eq : poisson r = (dg).withDensity fun g => .ofReal ((1 - r ^ 2) / (1 - 2 * r * height g + r ^ 2) ^ 2) := by
-  unfold poisson; congr! 4 with g
-  rw [pow_mul _ 2 2, sq ‖_‖, ← Quaternion.normSq_eq_norm_mul_self, Quaternion.normSq_def']; congr 1
-  simp [height]; linear_combination r ^ 2 * S3.sum_sq g
-
-theorem integral_poisson (n) : ∫ g, χ n g ∂poisson r = n * r ^ (n - 1) := by
-  have z g := (base_pos p l g).ne'
-  have one := coefficients p l (f := fun g => (1 - 2 * r * height g + r ^ 2)⁻¹) (by fun_prop (disch := exact z)) (b := fun n => if n = 0 then 0 else r ^ (n - 1)) rfl
-    ⟨1, forall_mem_range.2 fun n => by split_ifs <;> simp [abs_of_nonneg p, pow_le_one₀ p l.le]⟩ fun n => by
-      simp only [mul_inv_cancel₀ (z _)]
-      refine .trans (by simp) ((orthonormal (n + 1) 1).trans ?_)
-      cases n <;> simp <;> ring
-  rw [poisson_eq, integral_withDensity_eq_integral_toReal_smul (by fun_prop) (by simp)]
-  simp only [ENNReal.toReal_ofReal (div_nonneg (sub_nonneg.2 (pow_le_one₀ p l.le)) (sq_nonneg _)), smul_eq_mul, mul_comm _ (χ n _)]
-  refine coefficients p l (continuous_const.div (by fun_prop) fun g => pow_ne_zero 2 (z g)) (b := fun n => n * r ^ (n - 1)) (by simp) ?_ (fun n => ?_) n
-  · exact ((Filter.tendsto_add_atTop_iff_nat 1).1 (by
-      simpa [add_mul] using (tendsto_self_mul_const_pow_of_lt_one p l).add (tendsto_pow_atTop_nhds_zero_of_lt_one p l)) :
-      Filter.Tendsto (fun n : ℕ => n * r ^ (n - 1)) _ (nhds 0)).abs.bddAbove_range
-  · trans ∫ g, (1 - r ^ 2) * (χ (n + 1) g * (1 - 2 * r * height g + r ^ 2)⁻¹) ∂dg
-    · congr 1; ext g; have := z g; simp only [Pi.div_apply]; field_simp
-    rw [integral_const_mul, one]; cases n <;> simp <;> ring
-
 variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G] {ν : Measure G}
 
-theorem eq_poisson (π : S3 →* G) (c : Continuous π) (s : Surjective π) (h : Central ν) (e : ∀ ρ, Dirichlet.fourier ρ ν = r ^ (ρ.dim - 1)) :
-    ν = (poisson r).map π := by
-  have : IsProbabilityMeasure (poisson r) := isProbabilityMeasure_iff_real.2 (by simpa using integral_poisson p l 1)
-  refine central_ext h ⟨inferInstance, s.forall.2 fun a => ?_⟩ fun ρ => ?_
-  · refine Measure.ext_of_lintegral _ fun f m => ?_
-    rw [Measure.map_map (by fun_prop) c.measurable, lintegral_map m (by fun_prop), lintegral_map m c.measurable, poisson_eq,
-      lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop), lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)]
-    symm
-    rw [← lintegral_mul_right_eq_self _ a⁻¹, ← lintegral_mul_left_eq_self _ a]
-    simp only [Pi.mul_apply, height, S3.re_conj, comp_apply, map_mul, map_inv]
-  · have t : ∀ g, (ρ.hom (π g)).trace = χ ρ.dim g :=
-      trace_eq ⟨ρ.dim, ρ.hom.comp π, ρ.continuous.comp c, by simp [ρ.star_eq], ρ.dim_pos, fun A h => ρ.schur A (s.forall.2 h)⟩
-    rw [e, Dirichlet.fourier, integral_map c.aemeasurable (ρ.continuous.matrix_trace.div_const _).aestronglyMeasurable]
-    simp [t, integral_div, integral_complex_ofReal, integral_poisson p l, ρ.dim_pos.ne']
-
 omit p l
-
-theorem quaternionsAppear : QuaternionsAppear := fun _ _ _ _ _ _ _ _ _ t s z => ⟨(t.exists_towers s z).choose_spec.trivial_or_SO3 z, exists_named_disc_expand t s z⟩
-
-theorem harmonicIsPoisson : HarmonicIsPoisson := by
-  intro F F' G _ _ _ _ _ _ _ 𝒟 _ φ p q l y
-  have one : 1 < y := (one_lt_div (mod_cast q.pos)).2 (mod_cast l)
-  obtain ⟨j, t, e⟩ := 𝒟.exists_towers
-  have spin {ν} (h : 𝒟.Harmonic p q ν) (ρ : Irrep G) : Dirichlet.fourier ρ ν = (y ^ (-((ρ.dim - 1) / 2) : ℝ) : ℝ) := by
-    rw [e ρ h, t.spin 𝒟.centre, Real.div_rpow (by simp) (by simp)]
-    simp [Complex.ofReal_cpow, Complex.cpow_neg]
-  obtain ⟨ν, h⟩ := 𝒟.exists_harmonic l
-  refine ⟨ν, fun μ => ⟨fun k => central_ext k.toCentral h.toCentral (by simp [spin k, spin h]), (· ▸ h)⟩,
-    by simp [central_entry h.toCentral, spin h, apply_ite Complex.ofReal], fun i => ?_⟩
-  refine eq_poisson (by positivity) (Real.rpow_lt_one_of_one_lt_of_neg one (by simp)) (i.toMonoidHom.comp rot) (i.continuous.comp continuous_rot)
-    (i.surjective.comp rot_surjective) h.toCentral fun ρ => ?_
-  rw [spin h, ← Complex.ofReal_pow, ← Real.rpow_mul_natCast (by positivity), Nat.cast_pred ρ.dim_pos]; congr 2; ring
 
 end GaussianFoundations.Laurent.Poisson

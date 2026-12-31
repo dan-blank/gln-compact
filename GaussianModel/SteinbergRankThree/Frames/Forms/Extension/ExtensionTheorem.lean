@@ -135,10 +135,6 @@ theorem exists_labelled_mul {ρ' μ : σ → (ι → Hs) → ℝ≥0} (n : a ∉
   exact Submodule.add_mem_sup (Submodule.add_mem_sup (mul_mem_Sec y q) (mul_mem_starIdeal z q.1)) ⟨small.1.mul q.1, fun z r => by
     grw [Pi.mul_apply, nnnorm_mul, small.2 z r, (le z r).trans (le_self_add (b := 1))]; simp⟩
 
-theorem exists_labelled (n : a ∉ l) (h : ∀ᶠ 𝕜 in atTop, Extends 𝕜 a l.toFinset t ρ τ) (w : IsWeight fun i (_ : ι → G) => ρ i)
-    (w' : IsWeight fun i (_ : ι → G) => τ i) (m : L.Le s fun i _ => ρ i) :
-    ∃ F, L.Le F (fun i _ => τ i) ∧ (l.map fun b => L.along b (· a) t).prod (F - s) = 0 := exists_congruent n (h.mono fun _ h _ => h) w w' m
-
 omit [DecidableEq ι] in
 theorem Distant.isWeight_moved {H : Type} [TopologicalSpace H] [MeasurableSpace H] (_ : Distant S) :
     IsWeight fun (i : σ) (_ : H) => moved k S a B t u v i := Extension.isWeight_moved ..

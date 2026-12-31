@@ -21,8 +21,6 @@ def Lin.Sub.stabilizerSubalgebra (X : L.Sub ι) [Finite ι] : Subalgebra k (End 
 
 theorem Lin.Sub.mem_keepers [Finite ι] {X : L.Sub ι} {r} : r ∈ X.stabilizerSubalgebra k ↔ ∀ x ∈ X, (fun i => r (x i)) ∈ X := .rfl
 
-theorem Class.ops_mono {C D : Class L} [C.HasScalars k] [D.HasScalars k] (l : C ≤ D) : C.ops k ≤ D.ops k := fun _ ⟨F, a, b⟩ => ⟨F, a.mono l, b⟩
-
 namespace Points.Construction
 variable [Fintype ι] [Fintype κ]
 
@@ -47,9 +45,6 @@ theorem Param.mem_keepers (h : Param A ℓ u) {r} : r ∈ A.stabilizerSubalgebra
   ⟨fun p i => LinearMap.ext fun w => by simpa only [← r.map_smul, ← map_sum r, h.sum, End.mul_apply] using h.eq (p _ (h.mem w)) i, fun c x m => by
     convert h.mem (r (∑ j, ℓ j • x j)) using 2 with i
     rw [← End.mul_apply, c i, End.mul_apply, h.eq m]⟩
-
-theorem Param.keepers_le (h : Param A ℓ u) (G : L.Sub Unit) {w} (m : (fun i => u i w) ∈ G.pow ι) : (fun _ => w) ∈ G :=
-  h.sum w ▸ fun_sum_mem fun i _ => G.smul_mem (ℓ i) (mem_pow.1 m i)
 
 variable [Ranked L]
 

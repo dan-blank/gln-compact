@@ -117,10 +117,5 @@ theorem IdealTo.tendsto : Λ.IdealTo I J →
 theorem IdealTo.sup {I'} (s : Shallow ξ I) : Λ.IdealTo I' J' → Λ.IdealTo I J → Λ.IdealTo (I' ⊔ I) (J' ⊔ J) := by
   rintro ⟨_, ⟨f, -⟩, rfl⟩ ⟨_, k, rfl⟩; exact ⟨_, k.sup s (fun n => (act_top (I n)).le) f, push_sup ..⟩
 
-variable (Λ) in
-theorem exists_idealTo (s : Shallow ξ I) : ∃ J, Λ.IdealTo I J :=
-  have ⟨_, f, m, e⟩ := s.exists_mono (F := 𝟙_ _) fun n => (act_top (I n)).le
-  ⟨_, im fun _ => Λ.lim.map f, by rw [← (funext e : _ = I)]; exact .mk f m, rfl⟩
-
 end LimitCategory
 end GaussianFoundations.Cat

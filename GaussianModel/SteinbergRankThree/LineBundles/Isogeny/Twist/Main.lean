@@ -129,10 +129,6 @@ theorem setup_net [Fintype ι] (h : IsGood p j ρ) {q : ι → L.End} {e : IsNef
   have := kosExact_end.1 (((fits _ (setup_avoid X) h).twist_net n o c).exact 0)
   simp only [← setup_lat] at this; simpa using this
 
-theorem setup_system [Fintype ι] {d} {f : ι → Clˣ → Cl} (k : IsSystem d f) (u : Character P Γ) (h : IsGood p j ρ) (c) :
-    KosExact (fun a => L.fineMul u (f a)) fun S => X.lat (j * u.cocycle d ^ S.card) (ρ * u.weight d ^ S.card) c :=
-  setup_net X h (isNet_system k u h) (fun _ => commutes_fine _ (setup_avoid X) ..) c
-
 theorem koszul_exact_section_lattices (W : BasePointFreeSections P Γ H) (h : IsGood p j ρ) {w} (l : 0 < w) (c) :
     KosExact (fun k => (W.sect k).scalar L.toCuts w) fun S => X.lat (j * W.line.cocycle w ^ S.card) (ρ * W.line.weight w ^ S.card) c :=
   setup_net X h (isNet_lat h (W.nef_line.isFair_of_nef w) (fun _ _ => by apply Sect.commute <;> exact l) (fun a => W.line_sect a ▸ (W.sect a).raises L l) (W.exact_pow L · l))

@@ -82,11 +82,6 @@ theorem incl_congr (m : weights Z A ∈ Y.wideSec ↑(c - p.deg a)) (n : weights
     p.incl W a ≫ by' W _ c (weights Z A) = p.incl W a ≫ by' W _ c (weights Z B) :=
   incl_eq W m n (by rw [← map_mul, ← map_mul]; exact congrArg _ (funext fun v => by by_cases o : v ∈ p.set a <;> simp [o, e]))
 
-theorem congr_proj (m : weights Z A ∈ Y.wideSec ↑(p.deg a - c)) (n : weights Z B ∈ Y.wideSec ↑(p.deg a - c)) (e : ∀ v ∈ p.set a, A v = B v) :
-    by' W c _ (weights Z A) ≫ p.proj W a = by' W c _ (weights Z B) ≫ p.proj W a := by
-  rw [← cancel_mono (p.incl W a), Category.assoc, Category.assoc, proj_incl, by_by W m (indicator_mem ..), by_by W n (indicator_mem ..), ← map_mul, ← map_mul]
-  exact congrArg (by' W _ _ <| weights Z ·) (funext fun v => by by_cases o : v ∈ p.set a <;> simp [o, e])
-
 variable (p q) in
 def map (a : Deg H) (x : Y.flat.Fn) : (p.mod W).obj a ⟶ (q.mod W).obj a := p.incl W a ≫ by' W _ _ x ≫ q.proj W a
 

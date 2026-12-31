@@ -10,8 +10,6 @@ theorem associatedPoints_subset_supp : X.ass M ⊆ X.supp M := fun x h => by
   obtain ⟨m, e⟩ := h.2
   exact mem_supp.2 ⟨m, fun a n z => n (e ▸ Ideal.le_radical (by simpa))⟩
 
-theorem associatedPoints_subset_of_injective (f : M →ₗ[X.A] N) (hf : Injective f) : X.ass M ⊆ X.ass N := fun _ h => h.map_of_injective f hf
-
 theorem associatedPoints_subset_of_exact {f : M →ₗ[X.A] N} {g : N →ₗ[X.A] P} (hf : Injective f) (e : Exact f g) : X.ass N ⊆ X.ass M ∪ X.ass P :=
   fun _ h => associatedPrimes.subset_union_of_exact hf e h
 
@@ -21,18 +19,6 @@ private theorem isAssociatedPrime_iff' {p : Ideal X.A} : IsAssociatedPrime p M �
   simp [isAssociatedPrime_iff, SetLike.ext_iff, Iff.comm]
 
 theorem mem_associatedPoints_iff : x ∈ X.ass M ↔ ∃ m : M, ∀ a, a • m = 0 ↔ a ∈ x.ideal := isAssociatedPrime_iff'.trans (and_iff_right x.isPrime)
-
-theorem associatedPoints_quotient_point (x : X.Point) : X.ass (X.A ⧸ x.ideal) = {x} := by
-  ext y
-  have := associatedPrimes.eq_singleton_of_isPrimary x.isPrime.isPrimary
-  rw [x.isPrime.radical] at this
-  exact (Set.ext_iff.1 this y.ideal).trans Point.ext_iff.symm
-
-theorem InjOn.ass {f : M →ₗ[X.A] N} (h : X.InjOn S f) : S ∩ X.ass M ⊆ X.ass N := fun x ⟨hx, a⟩ => by
-  obtain ⟨m, e⟩ := mem_associatedPoints_iff.1 a
-  refine mem_associatedPoints_iff.2 ⟨f m, fun a => ⟨fun z => ?_, fun z => by rw [← map_smul, (e a).2 z, map_zero]⟩⟩
-  obtain ⟨b, n, z⟩ := injOn_iff.1 h x hx (a • m) (by rwa [map_smul])
-  exact (x.isPrime.mem_or_mem ((e (b * a)).1 (by rwa [mul_smul]))).resolve_left n
 
 theorem Coherent.finite_associatedPoints_of_coherent (h : X.Coherent M) : (X.ass M).Finite := by
   obtain ⟨S, fg, h⟩ := h
@@ -109,9 +95,6 @@ theorem exists_associatedPoint_le (h : x ∈ X.supp M) : ∃ y ∈ X.ass M, y �
   obtain ⟨y, l, _, e⟩ := M.exists_multiple h
   exact ⟨y, Variety.mem_associatedPoints_iff.2 ⟨_, e⟩, l⟩
 
-theorem mem_associatedPoints_of_minimal (h : Minimal (· ∈ X.supp M) x) : x ∈ X.ass M :=
-  (M.exists_associatedPoint_le h.1).elim fun _ e => h.eq_of_le (associatedPoints_subset_supp e.1) e.2 ▸ e.1
-
 theorem injOn_smul_iff {a : X.A} : X.InjOn S (LinearMap.lsmul X.A M a) ↔ ∀ x ∈ S, ∀ y ∈ X.ass M, y ≤ x → a ∉ y.ideal := by
   refine Variety.injOn_iff.trans (forall₂_congr fun x _ => ⟨fun h y hy l ha => ?_, fun h m z => by_contra fun n => ?_⟩)
   · obtain ⟨m, e⟩ := Variety.mem_associatedPoints_iff.1 hy
@@ -129,12 +112,6 @@ theorem mem_torsion_of_regular {a : X.A} (h : ∀ y ∈ X.ass M, a ∉ y.ideal) 
   have := ass.1
   have := M.homog_of_isAssociatedPrime ass
   exact h ⟨p, n⟩ ass (hp.1.2 ((smul_comm ..).trans z))
-
-theorem injOn_of_injOn_associatedPoints {N : X.Mod} (f : M ⟶ N) (h : X.InjOn (X.ass M) f.hom) : X.InjOn S f.hom :=
-  Variety.injOn_iff.2 fun x _ m z => by_contra fun n => by
-    obtain ⟨y, -, c, e⟩ := M.exists_multiple (x := x) (m := m) n
-    obtain ⟨b, n, z⟩ := Variety.injOn_iff.1 h y (Variety.mem_associatedPoints_iff.2 ⟨_, e⟩) (c • m) (by simp [z])
-    exact n ((e b).1 z)
 
 end Mod
 end RamanujanBound.Variety

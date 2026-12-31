@@ -25,16 +25,6 @@ theorem le_ht_K (m : T ∈ v.frames) (ψ : Profile G) : T.unit * (ψ.mass * (T.w
   simp only [sub_self, max_self, T.rk_K, ψ.mass_about] at a b
   linarith [mul_le_mul_of_nonneg_left (le_max_left (T.width - ψ.mass) 0) (mul_nonneg T.unit_pos.le ψ.mass_nonneg)]
 
-theorem h1_K_le (m : T ∈ v.frames) {w} (l : ψ.mass ≤ w) : v.h1 (T.K (ψ.about v.pt)) w ≤ T.unit * (ψ.mass ^ 2 + C.bound * ∫ g, ψ g ^ 2) := by
-  have a := h0_K_le v m ψ w
-  rw [Curve.Var.h1, T.rk_K, ψ.mass_about]
-  obtain z | z := le_total T.width ψ.mass
-  · have : v.ht (T.K (ψ.about v.pt)) = 0 := (v.const_iff.1 (by rw [T.K_eq_bot.2 (by simpa)]; in_class)).2
-    simp only [max_eq_right (sub_nonpos.2 z), this, mul_zero, zero_mul, add_zero, sub_zero] at a ⊢
-    exact a.trans (by have := T.unit_pos; have := C.bound_nonneg; positivity)
-  · simp only [max_eq_left, sub_nonneg, z, l] at a ⊢
-    linarith [v.ht_K_le m (ψ.mass_nonneg.trans z) ψ]
-
 end
 
 section
@@ -66,41 +56,6 @@ theorem thin_vanishes {s : Set (Divisor G P)} (u : Divisor.Uniform s) (p : 0 < �
   obtain ⟨A, l, a, h⟩ := h E e
   exact ⟨A, l, a, fun T m => (K_vanishes W m d (d.mono l) (fun u x p q => (le_min_iff.1 (h u x p q)).1)
     fun x _ => (i x).mono ((subset_tsupport α).trans k)).le (bdl_kernel_of_div W m v.div_zero) (T.K_le _) (T.K_le _)⟩
-
-include W in
-theorem slopes_jets (M : ℝ) (p : 0 < ε) : ∀ᶠ α : Profile G in thin G, ∀ T ∈ v.frames, T.width ≤ M →
-    GaussianFoundations.h0 (T.K (α.about v.pt)) (T.K 0) (-T.width) + GaussianFoundations.h1 (T.K (α.about v.pt)) (T.K 0) (-T.width) ≤ ε * T.unit * α.mass := by
-  have q : 0 < ε / 5 := by positivity
-  obtain ⟨E, d, one, -⟩ := v.exists_div 0 zero_le_one
-  filter_upwards [thin_vanishes W ((Divisor.Uniform.of_finite (Set.finite_singleton E)).smul M) q, Frames.thin_err C q,
-    tendsto_mass_thin.eventually_le_const q] with α h err μ T m w
-  have n := W.neutral_iff.2 (v.const_K_zero m)
-  have s : IsSubbundlePair (T.K (α.about v.pt)) (T.K 0) := ⟨W.bdl_iff.2 (v.subbundle_kernel m α), n.1, T.K_le _⟩
-  have u := T.unit_pos
-  have r : rk (T.K 0) - rk (T.K (α.about v.pt)) ≤ T.unit * α.mass := by simpa [excess_of_ge₂ s.le] using T.excess_kernel_le 0 (α.about v.pt)
-  have a : h1 (T.K (α.about v.pt)) (T.K 0) (-T.width) ≤ 2 * (ε / 5) * (T.unit * α.mass) := h1_le s fun X b l l' => by
-    have z := sub_nonneg.2 (rk_mono l')
-    suffices (T.width - 2 * (ε / 5)) * (rk (T.K 0) - rk X) ≤ ht X by linear_combination this + n.2 + 2 * (ε / 5) * (r + rk_mono l)
-    obtain t | t := le_total T.width α.mass
-    · exact (mul_nonpos_of_nonpos_of_nonneg (by linarith) z).trans (ht_nonneg b)
-    have e : ((T.width - α.mass) • E).mass = T.width - α.mass := by simp [one, t]
-    replace d := d.smul (T.width - α.mass)
-    obtain ⟨A, le, a, h⟩ := h _ (Set.mem_image2_of_mem ((sub_le_self _ α.mass_nonneg).trans w) rfl) d
-    have c := W.neutral_iff.2 (v.const_K m d)
-    have k := (height_anti (sup_le le_sup_left ((h T m).trans (sup_le_sup_right (sheaf_mono b l) _)))
-      (by simpa [b, n.1, c.1] using (K_sup_K T d (by linarith)).ge.trans (sup_le_sup_right l _))).trans (height_sup_le ..)
-    rw [height_sup_ideal W (d.mono le) b n l', height_sheaf b, height_neutral c, add_zero] at k
-    exact (mul_le_mul_of_nonneg_right (by linarith) z).trans k
-  suffices ht (T.K (α.about v.pt)) ≤ T.width * (rk (T.K 0) - rk (T.K (α.about v.pt))) + ε / 5 * (T.unit * α.mass) by
-    linarith [h0_sub_h1 (T.K (α.about v.pt)) (T.K 0) (-T.width), n.2]
-  obtain t | t := le_total T.width α.mass
-  · have := α.mass_nonneg
-    rw [(T.K_eq_bot (E := α.about v.pt)).2 (by simpa), ht_bot, rk_bot, sub_zero]
-    obtain t | t := le_total T.width 0
-    · rw [T.K_eq_bot.2 (by simpa), rk_bot, mul_zero]; positivity
-    · have := rk_nonneg (T.K 0); positivity
-  · rw [rk_jets T t, W.ht_eq]; unfold Frames.err at err
-    linear_combination v.ht_K_le m (α.mass_nonneg.trans t) α + T.unit * (err + sq_nonneg α.mass)
 
 theorem len_jets {s : Set (Divisor G P)} (u : Divisor.Uniform s) (p : 0 < ε) : ∀ᶠ α : Profile G in thin G, ∀ T ∈ v.frames,
     ∀ E ∈ s, v.Div E → E.mass + α.mass ≤ T.width →

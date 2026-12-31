@@ -28,16 +28,6 @@ theorem response_le_pair_hat_add (v : L.Place) (q : 0 < a) (p : 0 < b) (y z : L.
     simp [unit_eq q, map_layerMap_ramp_eq_shift q, pair_shift_left, mul_add, Finset.sum_add_distrib, m]; field_simp
   · rw [rampFlag, add_comm, d2_add_self, norm_hat]; exact mul_le_mul_of_nonneg_right s (by simp)
 
-theorem abs_response_sub_le_dist_hat (v : L.Place) (q : 0 < a) (p : 0 < b) (h : y.LawSupportedIn (Icc (-b) b)) (z z' : L.SubspaceFlag) :
-    |response v a y z - response v a y z'| ≤ b * dist (hat v (2 * a * b) z) (hat v (2 * a * b) z') := by
-  have e (z) := (integrates_rampPairing v a y z).unique (integrates_lenIn b (rampFlag v (2 * a * b) a y 0) z) fun _ => by
-    simp only [← response_ind_eq_lenIn_ramp v q p h, rampPairing_top]
-  rw [e, e, ← mul_sub, abs_mul, abs_of_pos p, dist_eq_excess]
-  generalize rampFlag v _ a y 0 = U
-  have k (z z' : L.SubspaceFlag) := add_le_add (meanOn_sub_le (hat v _ z) (hat v _ z') 0 (bot_le (a := U))) (meanOn_sub_le (hat v _ z') (hat v _ z) 0 (le_top (a := U)))
-  simp only [meanOn_top, meanOn_bot, mean_hat] at k
-  exact mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith [k z' z], by linarith [k z z']⟩) p.le
-
 omit [Places L] in
 theorem mul_inf_sup {F G : L.Sheaf Unit} (f : Lies S F) (g : Lies Sᶜ G) (x : Bdl X) (x' : Bdl X') (i : On S X) (i' : On Sᶜ X') :
     sheaf (X ⊔ X') ⊓ F * G ≤ sheaf X ⊓ F * G ⊔ sheaf X' ⊓ F * G := by
@@ -128,9 +118,5 @@ theorem _root_.GaussianFoundations.Motives.RegularPlace.midRampPairing_add_add :
   simp only [forall_mem_insert, mem_singleton_iff, forall_eq] at k
   rw [show midRampPairing v a = midRampPairing v (unit a) by unfold midRampPairing; rw [unit_eq (unit_pos a)],
     add_fits o (unit_pos a) k.1 k.2.1 k.2.2.1 k.2.2.2 (s n).2 (s' n).2 (t n).2 (t' n).2 (i n).1.bdl (i' n).1.bdl (i n).2 (i' n).2]
-
-theorem _root_.GaussianFoundations.Motives.RegularPlace.midRampPairing_add_add_le (m : z.mean = 0) (m' : z'.mean = 0) :
-    midRampPairing v a (y + w) (y' + w') (z + z') ≤ midRampPairing v a y y' z + midRampPairing v a w w' z' := by
-  simp [r.midRampPairing_add_add a s s' i t t' i', m, m']
 
 end GaussianFoundations.SlidingFunctions.Averages

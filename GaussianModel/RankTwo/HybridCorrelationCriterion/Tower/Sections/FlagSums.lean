@@ -30,8 +30,6 @@ theorem low_mul (a : ι → ℝ) : low (fun j t => a j * c j t) s r = (∏ j ∈
   simp only [low, density, this, mul_sum]
   rw [prod_mul_distrib, ← map_prod]; simp only [coeff_C_mul]
 
-theorem low_congr (h : ∀ j ∈ s, c j = c' j) : low c s r = low c' s r := by rw [low, low, density, density, prod_congr rfl fun j m => by rw [h j m]]
-
 variable [DecidableEq ι]
 
 theorem density_nonneg (m : ∀ j ∈ s, Monotone (c j) ∧ 0 ≤ c j 0) (k) : 0 ≤ coeff k (density c s) := by

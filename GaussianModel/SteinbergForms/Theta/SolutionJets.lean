@@ -20,8 +20,6 @@ variable (c : Config K (Option α)) (Y : α → K.Sub Unit)
 
 def jets : K.Sub Unit := (c.comap some).sol Y ⊔ c.ker none
 
-theorem perm_jets (g) : perm g (c.jets Y) = (c.move g).jets fun a => perm g (Y a) := by simp [jets, sol]
-
 theorem map_jets (j : SitedFieldEmbedding K K') : j (c.jets Y) = (c.map j).jets fun a => j (Y a) := by simp [jets, sol]
 
 variable {Y} in

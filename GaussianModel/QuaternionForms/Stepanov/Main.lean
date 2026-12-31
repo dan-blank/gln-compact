@@ -24,12 +24,6 @@ theorem Stepanov.onto (n : 10 ^ 4 ≤ N) (h : Finite G → 3 * N / 2 < Nat.card 
   exact Params.not_sudden (θ := θ ^ k) (ℓ := ℓ') ⟨one, small, by rwa [expPosition_pow, e], pν, (m 1).ge.trans mass_bump.1,
     mass_bump.2.trans (by norm_num [m, high]), by rwa [expPosition_pow, e, ← mul_assoc]⟩ (fun σ m => (t σ m).pow_left k) ⟨⟨l, x⟩, by positivity, y⟩
 
-theorem stepanov (n : 10 ^ 4 ≤ N) (h : Finite G → 3 * N / 2 < Nat.card G) : ∃ ε > 0,
-    ∀ ⦃F D : Type⦄ [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [Scaled.Discrete D] ⦃S : Scaling F D⦄
-      (Δ : Disc S), Δ.Plain → (inertia D ≃ₜ* G) → ∀ θ : D, expo θ = N → (∀ σ ∈ inertia D, Commute θ σ) →
-        ∀ r ≥ 1, Δ.ram r = inertia D → Δ.ram (r + ε) ≠ ⊥ :=
-  let ⟨ε, p, h⟩ := onto G n h; ⟨ε, p, fun _ _ _ _ _ _ _ _ _ _ Δ _ e => h Δ e e.continuous e.surjective⟩
-
 theorem Stepanov.quotient (n : 10 ^ 4 ≤ N) (h : Finite G → 3 * N / 2 < Nat.card G) : ∃ ε > 0,
     ∀ ⦃F D : Type⦄ [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [Scaled.Discrete D] ⦃S : Scaling F D⦄
       (Δ : Disc S), Δ.Plain → ∀ χ : inertia D →* G, Continuous χ → (χ.ker.map (inertia D).subtype).Normal → ∀ θ : D, expo θ = N →

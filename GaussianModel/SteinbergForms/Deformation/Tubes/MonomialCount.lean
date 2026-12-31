@@ -42,8 +42,6 @@ theorem mem_low {a : ι →₀ ℕ} : a ∈ low w t ↔ a.weight w < t := by
   simp only [low, Finset.mem_filter, Finset.mem_Iic, and_iff_right_iff_imp]
   exact fun h i => Nat.le_floor ((simplex_subset hw (a := fun i => a i) ⟨by simp, weight_eq w a ▸ h⟩).2 i)
 
-theorem low_mono (l : t ≤ t') : low w t ⊆ low w t' := fun _ h => (mem_low hw).2 (((mem_low hw).1 h).trans_le l)
-
 theorem card_low_pos (p : 0 < t) : 0 < (low w t).card := Finset.card_pos.2 ⟨0, by simpa [mem_low hw]⟩
 
 theorem volume_simplex_ne : volume (simplex w t) ≠ ⊤ := measure_ne_top_of_subset (simplex_subset hw) isCompact_Icc.measure_ne_top

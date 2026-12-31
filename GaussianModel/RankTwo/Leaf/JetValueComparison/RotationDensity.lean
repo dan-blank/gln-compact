@@ -20,9 +20,6 @@ theorem Sys.Slow.rot (h : X.Slow d w) (φ) : (X.rot φ).Slow d w := ((tendsto_ad
 theorem exists_spot_add_spot_eq {i j : ℕ} (l : i < j) (l' : j < d) : ∃ k ∈ Ico 1 d, spot d j + spot d k = spot d i :=
   ⟨d + i - j, by grind, by rw [Nat.cast_sub (by omega)]; simp [Angle.spot_sub, Angle.spot_add]⟩
 
-theorem part_le_arc {i : ℕ} (p : 0 < i) (l : i < d) (z) : (T.part d).fn z ≤ T.fn (z + arc d i) := by
-  rw [Sys.part, Sys.all_fn]; exact Finset.inf_le (mem_Ico.2 ⟨p, l⟩)
-
 theorem part_le {i j : ℕ} (l : i < j) (l' : j < d) (z) : (T.part d).fn (z + arc d j) ≤ T.fn (z + arc d i) :=
   have ⟨_, m, e⟩ := exists_spot_add_spot_eq l l'; (Finset.inf_le m).trans (by simp [arc_eq, add_assoc, e])
 

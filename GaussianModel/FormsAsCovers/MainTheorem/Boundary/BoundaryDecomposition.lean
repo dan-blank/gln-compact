@@ -125,12 +125,4 @@ theorem exists_parts_over (h : IsSpecial Z N pr) (fin : ∀ p, 0 < Z p → (pr p
       ((base_convex fam mem).2 p)))
   exact le_trans (le_of_eq (by ring)) (small.trans lε)
 
-variable (d) in
-theorem exists_parts (h : IsSpecial Z N pr) (fin : ∀ p, 0 < Z p → (pr p).chain.mirror.z = 0) (hb : 1 < b) (rapid : IsRapid b f)
-    (short : ∀ j, ∃ σ, IsShort (f j) σ) (ne : g ≠ 0) : ∃ H : P → ℝ, IsConvex H ∧ ∃ e, ∀ φ j, ∀ ε > (0 : ℝ), ∃ E : Fin 3 → P → ℝ,
-      (∀ p, |(view (pr p).chain 1).val φ| ≤ ∑ i, E i p + ε * majorant p) ∧ ∀ i, E i ∈ (whole P).Div ∧
-        ∃ V ∈ base pr, ∃ Ψ ∈ Submodule.span ℝ (range (recurrence Z pr f g)), Clipped Z (E i - V) H d e ((fun T => test pr T (f j) Z) - Ψ) ε :=
-  (exists_parts_over d fam h fin hb rapid short ne).imp fun _ => .imp_right <| .imp fun _ h φ j ε p => (h φ j ε p).imp fun _ => .imp_right fun h i =>
-    ⟨(h i).1, (h i).2 id (fun _ => ⟨rfl, rfl⟩) (h i).1⟩
-
 end FormsAsCovers.Summit.Boundary

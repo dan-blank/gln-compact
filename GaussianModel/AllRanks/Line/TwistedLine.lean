@@ -151,7 +151,5 @@ variable {C} (m : T ∈ C.frames)
 include m
 
 theorem twisted_mem : T.twisted t ∈ (C.twisted t).frames := ((exists_twisted t C).choose_spec.2.2 T m).1
-theorem kernelAtInfty_twisted (e) : (C.twisted t).KernelAtInfinity (T.twisted t) e = udiag 𝒰 k (C.KernelAtInfinity T e) := ((exists_twisted t C).choose_spec.2.2 T m).2 e
-
 end Curve
 end Maass

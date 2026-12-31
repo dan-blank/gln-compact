@@ -180,10 +180,6 @@ theorem Realisation.hasLevel (r : L.Realisation M t R s p) (lt : u < R) (le : (W
   rw [Noise.state_ray, Noise.state_red _ small r.separates]
   exact ((L.isPiece r.realises b.1.le σ ξ).isLayer.red _).le_of_smul_le isSelfPairedNoise_ray (h ξ σ k) (sub_lt_sub_left a _)
 
-theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Model.Noise.ray_le_box {φ ψ : Fibre I} (r : ∀ i, (φ.S i).Hom (ψ.S i))
-    (h : (φ.free.β τ).map α.hom ≤ φ.free.box 0 s) : (ψ.free.β τ).map α.hom ≤ ψ.free.box 0 s := by
-  simpa using (Noise.map_red_le r h).trans (Noise.red_le_box r le_rfl)
-
 theorem HasLevel.depth {σ ξ} {g ε : I.K} (h : L.HasLevel M p γ t u τ α) (free : M.Free p γ) (τ0 : 0 < τ) (g0 : 0 < g) (ε0 : 0 < ε)
     (ε1 : ε ≤ 1) (gen : ((W.gen I).β τ).map α.hom ≤ L.piece (M.turn σ) t ξ (u + g / ε)) :
     (W.marking₂ p (γ.map (· * σ)) (ξ + (ε ^ 2 * g * p.log).log - M.logConductor p)).gap

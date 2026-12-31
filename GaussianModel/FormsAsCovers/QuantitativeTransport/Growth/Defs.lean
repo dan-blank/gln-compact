@@ -87,11 +87,4 @@ theorem IsUniform.grows (u : IsUniform X) (r : ℕ) : ∃ e, ∀ h, Edges r h �
       exact add_le_add ((smul_le_smul_of_nonneg_right (by simpa using small.le) X.H_nonneg).trans low) (by simpa using Finset.sum_le_card_nsmul .univ _ _ fun j _ => a j)
     grw [this, smul_smul, div_mul_cancel₀ _ (by positivity), sub_self]
 
-theorem IsUniform.rays (u : IsUniform X) (r : ℕ) (pos : 0 < δ) : ∃ e : ℕ, ∀ D, Edges r D → Ring.Absorbs X D → ∀ᶠ N in X.sections D,
-    ∃ μ ≥ 1, ∃ R : Ray K X.F e μ δ, excess K (e * μ) (tens N R.prod) ∅ ≤ δ ∧ Narrow X.toPads D δ R.prod := by
-  obtain ⟨e, h⟩ := u.grows r
-  refine ⟨3 ^ e (min δ 1), fun D edges ab => (one_smul ℕ D ▸ h D edges ab _ (lt_min pos one_pos) 1).mono fun N ⟨μ, one, R, a, b⟩ =>
-    ⟨μ, one, Pigeon.raise (R.weaken (min_le_left ..)) (by positivity) (Nat.lt_pow_self (by simp)).le,
-      (excess_mono (by norm_num) le_rfl le_rfl).trans (b.trans (min_le_left ..)), a.mono (smul_le_of_le_one_left ab.nonneg (min_le_right ..)) (min_le_left ..)⟩⟩
-
 end FormsAsCovers.Rate

@@ -158,15 +158,8 @@ theorem slice_tens (o : IsOff L₁.allSites t) (w s) : h.slice w (h.tens t s) = 
 
 theorem symm_slice_tens (o : IsOff L₁.allSites t) (y s) : h.symm.slice y (h.tens t s) = op (s y) • t := Fun.ext fun _ => by simp [h.tens_apply o]
 
-theorem tens_add (o : IsOff L₁.allSites t) (o' : IsOff L₁.allSites t') : h.tens (t + t') = h.tens t + h.tens t' := by
-  ext : 2; simp [h.tens_apply o, h.tens_apply o', h.tens_apply (t := t + t') fun w => (o w).add (o' w), add_mul]
-
 theorem tens_smul (o : IsOff L₁.allSites t) (p : a.On L₁.allSitesᶜ) (s) : h.tens (op a • t) s = h.tens t (L₁.left a s) := Fun.ext fun _ => by
   simp [h.tens_apply o, h.tens_apply (t := op a • t) fun w => (o w).mul p, (L₁.off p).left_apply, mul_assoc]
-
-theorem left_tens (o : IsOff L₁.allSites t) (p : a.On L.allSitesᶜ) (s) : L.left a (h.tens t s) = h.tens (L₂.left a t) s := Fun.ext fun _ => by
-  have k := (L₂.off (p.mono (compl_le_compl h.symm.subset))).left_apply t
-  rw [(L.off p).left_apply, h.tens_apply o, h.tens_apply fun w => k w ▸ (p.mono (compl_le_compl h.subset)).mul (o w), k, mul_assoc]
 
 theorem tens_comm (o : IsOff L₁.allSites t) (p : IsOff L₂.allSites s) (c : ∀ y w, Commute (s y) (t w)) : h.symm.tens s t = h.tens t s :=
   Fun.ext fun _ => by rw [h.tens_apply o, h.symm.tens_apply p]; exact c ..

@@ -63,20 +63,6 @@ theorem eventually_samples {y : I → k.Sub ι} (h : fieldOver F f (ulim 𝒰 y)
   exact samples (s.emb f) q ((flat.map f).mono (by linarith)) (p.mono (by linarith)) c
     (fun _ => f.on (r _).1) (fun _ => o () _) (SitedFieldEmbedding.on _ (on_ultralimit (.of_forall fun n => (r n).1))) (on_ultralimit (.of_forall (o ()))) σ X
 
-theorem tendsto_rk {J : Type*} {l : Filter J} {K : J → Lin} [∀ i, Tensor (K i)] {σ : ∀ i, SitedFieldEmbedding k (K i)} {C : ∀ i, (K i).Sub ι} {y : I → k.Sub ι} {u : I → ℝ} {c : ℝ}
-    (h : fieldOver F f (ulim 𝒰 y)) (t : ∀ n, Tendsto (fun i => rk (C i ⊓ σ i (y n))) l (𝓝 (u n))) (t' : Tendsto u 𝒰 (𝓝 c)) :
-    Tendsto (fun i => rk (udiag 𝒰 _ (C i) ⊓ (σ i).upow 𝒰 (ulim 𝒰 y))) l (𝓝 c) := Metric.tendsto_nhds.2 fun ε e => by
-  have e4 : 0 < ε / 4 := by positivity
-  obtain ⟨m, s, p⟩ := ((S.eventually_samples h e4).and (eventually_ne_atTop 0)).exists
-  have : NeZero m := ⟨p⟩
-  obtain ⟨z, s, near⟩ := (s.and (eventually_forall (Metric.tendsto_nhds.1 t' _ e4))).exists
-  filter_upwards [eventually_all.2 fun a => Metric.tendsto_nhds.1 (t (z a)) _ e4] with i d
-  have s := abs_le.1 (s (σ i) (C i))
-  simp only [Real.dist_eq, abs_lt] at d near ⊢
-  have := Finset.expect_le (f := fun a => rk (C i ⊓ σ i (y (z a)))) (a := c + ε / 2) Finset.univ_nonempty fun a _ => by linarith [d a, near a]
-  have := Finset.le_expect (f := fun a => rk (C i ⊓ σ i (y (z a)))) (a := c - ε / 2) Finset.univ_nonempty fun a _ => by linarith [d a, near a]
-  constructor <;> linarith
-
 theorem swaps [IsRich k] (f : SitedFieldEmbedding E k) : (udiag 𝒰 k).range.Swaps (fieldOver F f) := fun g R c fix ι _ Y h ε e => by
   obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y
   have e5 : 0 < ε / 5 := by positivity
@@ -95,36 +81,5 @@ theorem swaps [IsRich k] (f : SitedFieldEmbedding E k) : (udiag 𝒰 k).range.Sw
   linarith
 
 variable {J : Type} (𝒱 : Ultrafilter J) {K : J → Lin} [∀ i, Tensor (K i)] [∀ i, Complete (K i)] (f : ∀ i, SitedFieldEmbedding E (K i))
-
-theorem exists_exchange : ∃ τ : PartialFieldEmb (fieldOver F (.ulim 𝒱 f)) (FieldUltraproduct 𝒱 fun i => FieldUltrapower 𝒰 (K i)),
-    τ.range ≤ .uprod 𝒱 (fun i => fieldOver F (f i)) ∧
-    (∀ {ι : Type} [Finite ι] (X : ∀ i, (K i).Sub ι) [HasLim X], τ (udiag 𝒰 _ (ulim 𝒱 X)) = ulim 𝒱 fun i => udiag 𝒰 _ (X i)) ∧
-    ∀ {k : Lin} [Tensor k] [Complete k] {g : SitedFieldEmbedding E k} {σ : ∀ i, SitedFieldEmbedding k (K i)} {ι : Type} [Finite ι] {Y : (FieldUltrapower 𝒰 k).Sub ι},
-      (∀ i, (σ i).comp g = f i) → fieldOver F g Y → τ ((SitedFieldEmbedding.ulim 𝒱 σ).upow 𝒰 Y) = ulim 𝒱 fun i => (σ i).upow 𝒰 Y := by
-  have le : F.image ((SitedFieldEmbedding.ulim 𝒱 f).upow 𝒰) ≤ ((SitedFieldEmbedding.ulim 𝒱 f).upow 𝒰).range := (SubField.gc _).monotone_l le_top
-  obtain ⟨τ, c, m⟩ := PartialFieldEmb.exists_sup ((udiag 𝒰 _).transfer (.uprod 𝒱 fun i => udiag 𝒰 (K i)))
-    ((((SitedFieldEmbedding.ulim 𝒱 f).upow 𝒰).transfer (.ulim 𝒱 fun i => (f i).upow 𝒰)).restrict le) (by
-      rintro ι _ _ _ ⟨Y, h, rfl⟩ ⟨C, -, rfl⟩
-      obtain ⟨C, _, rfl⟩ := exists_ultralimit_eq C
-      rw [restrict_apply, SitedFieldEmbedding.transfer_apply, SitedFieldEmbedding.transfer_apply, SitedFieldEmbedding.uprod_ultralimit, SitedFieldEmbedding.ultralimit_apply, inf_comm, ← ultralimit_inf]
-      obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y
-      refine rk_ultralimit_eq (S.tendsto_rk (S.fieldOver_id.ge h) (fun n => tendsto_rk_ultralimit 𝒱 _) ?_)
-      simpa [inf_comm] using tendsto_rk_ultralimit 𝒰 fun n => ulim 𝒱 fun i => C i ⊓ f i (y n))
-  replace c {ι : Type} [Finite ι] (X : ∀ i, (K i).Sub ι) [HasLim X] : τ (udiag 𝒰 _ (ulim 𝒱 X)) = ulim 𝒱 fun i => udiag 𝒰 _ (X i) := by
-    rw [c (SitedFieldEmbedding.range_self ..)]; simp
-  replace m {ι : Type} [Finite ι] {Y : (FieldUltrapower 𝒰 E).Sub ι} (y : F Y) : τ ((SitedFieldEmbedding.ulim 𝒱 f).upow 𝒰 Y) = ulim 𝒱 fun i => (f i).upow 𝒰 Y :=
-    by rw [m ⟨Y, y, rfl⟩, restrict_apply, SitedFieldEmbedding.transfer_apply, SitedFieldEmbedding.ultralimit_apply]
-  refine ⟨τ, range_sup_le τ ?_ ?_, c, fun {k _ _ g σ ι _ Y} e y => ?_⟩
-  · rintro ι _ _ ⟨C, -, rfl⟩
-    obtain ⟨C, _, rfl⟩ := exists_ultralimit_eq C
-    exact c C ▸ SubField.uprod_ultralimit (.of_forall fun _ => fieldOver_const _)
-  · rintro ι _ _ ⟨Y, y, rfl⟩
-    exact m y ▸ SubField.uprod_ultralimit (.of_forall fun _ => fieldOver_map y)
-  refine (PartialFieldEmb.equalizer_apply.1 (fieldOver_le (G := (τ.equalizer (((SitedFieldEmbedding.ulim 𝒱 σ).upow 𝒰).transfer (.ulim 𝒱 fun i => (σ i).upow 𝒰))).preimage ((SitedFieldEmbedding.ulim 𝒱 σ).upow 𝒰))
-    (fun _ _ X => ?_) (fun _ _ Y y => ?_) y)).2.trans (SitedFieldEmbedding.transfer_apply ..) <;>
-    rw [SubField.preimage_apply, PartialFieldEmb.equalizer_apply, SitedFieldEmbedding.transfer_apply, and_iff_left (SitedFieldEmbedding.range_self ..)]
-  · rw [ultrapower_diagonal]; exact ⟨fieldOver_const _, (c _).trans (by simp)⟩
-  · rw [ultrapower_ultrapower_of_comp_eq (show (SitedFieldEmbedding.ulim 𝒱 σ).comp g = .ulim 𝒱 f by ext1; simp [← e])]
-    exact ⟨fieldOver_map y, (m y).trans (by simp only [SitedFieldEmbedding.ultralimit_apply, ultrapower_ultrapower_of_comp_eq (e _)])⟩
 
 end RankTwoForms.Hybrid.MultiSurfaceFunctions.IsFunctions

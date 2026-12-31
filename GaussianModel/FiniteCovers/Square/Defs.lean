@@ -38,8 +38,6 @@ def frame (w : ℕ) : Frame P.c := (Rules.exists_frame P.c (lt_max_of_lt_right (
 
 abbrev F (w : ℕ) : Factor P.c.square := P.c.factor w
 
-theorem F_eq (w) : P.F w = (P.frame w).factor := rfl
-
 @[simp] theorem width (h : 0 < w) : (P.F w).width = w := P.c.width_factor h
 
 theorem frame_k (h : 0 < w) : (P.frame w).k = w := Nat.cast_injective (R := ℝ) (P.width h)

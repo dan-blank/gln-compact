@@ -130,8 +130,6 @@ variable [Averaging L]
 
 theorem norm_avg (t z) : ‖W.avg t z‖ ≤ J := (T.norm_avg_le h.marked t z).trans ((h.total_le z).trans (h.pow_le 8))
 
-theorem pair_avg (t z) : 0 ≤ pair (W.avg t z) W.low := (T.total_nonneg h.pair_mark z).trans (T.le_pair_avg h.marked t z (R.neutral_q _))
-
 theorem inner (t z) : Inner R M.s W.n (W.avg t z) where
   on := T.on_avg h.marked t z fun _ => (R.on_flag (h.reads _) (dependsOn_wide M)).smul (isLat_class _) _
   mean := by simp [T.mean_avg h.marked, h.isMarking.mean_eq]

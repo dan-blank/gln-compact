@@ -37,12 +37,6 @@ theorem onBoundary_units {𝒱} {c : P → Chain n} {h V : P → ℝ} (f : Finse
   gcongr with φ
   simpa [ages, ← (c p).upto_add_mirror s] using abs_add_le ..⟩⟩
 
-theorem onBoundary_theta {𝒱} {c : P → Chain n} {h : P → ℝ} (γ : Test (Fin n) ℝ) (l : ∀ w > 0, ∀ w' > 0, ∃ V ∈ 𝒱, ∀ p s, Clean (c p) w s →
-    Clean (c p).mirror w' (-s) → h p ≤ (c p).G γ - γ 0 * (c p).time 1 s - Test.mirror γ 0 * (c p).mirror.time 1 (-s) + V p) : OnBoundary 𝒱 c h :=
-  ⟨Unit, {()}, fun _ => γ, fun _ => Test.mirror γ, fun w a w' b => (l w a w' b).imp fun V h => ⟨h.1, fun p s x y => by
-    grw [h.2 p s x y, Finset.sum_singleton, Finset.sum_singleton, ← le_abs_self, ← le_abs_self, ages, ages, ← (c p).upto_add_mirror s]
-    linarith⟩⟩
-
 structure Norms (P : Type) (E : Type*) [AddCommGroup E] [Module ℝ E] where
   le : (P → ℝ) → E → ℝ → Prop
   mono {D D' t a a'} : le D t a → D' ≤ D → a ≤ a' → le D' t a'

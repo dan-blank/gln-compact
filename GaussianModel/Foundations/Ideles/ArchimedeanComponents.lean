@@ -71,7 +71,6 @@ theorem continuous_mixed_symm : Continuous (InfiniteAdeleRing.ringEquiv_mixedSpa
 def archIdele : (mixedSpace K)ˣ →* Idele K :=
   Units.map ⟨⟨(withArch · 1), by apply Adele.ext <;> simp⟩, fun _ _ => by apply Adele.ext <;> simp⟩
 
-theorem archIdele_val (y : (mixedSpace K)ˣ) : (archIdele y).1 = withArch y.1 1 := rfl
 @[simp] theorem arch_archIdele (y : (mixedSpace K)ˣ) : arch (archIdele y).1 = y := arch_withArch ..
 @[simp] theorem ev_archIdele (v) (y : (mixedSpace K)ˣ) : ev v (archIdele y).1 = 1 := rfl
 @[simp] theorem fin_archIdele (v) (y : (mixedSpace K)ˣ) : fin v (archIdele y) = 1 := Units.ext rfl

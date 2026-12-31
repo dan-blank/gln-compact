@@ -18,7 +18,6 @@ theorem mono (h : Small c ε a) (l : ε ≤ δ) : Small c δ a := let ⟨q, u, w
 theorem mul_left (h : Small c ε a) (b : B) : Small c ε (b * a) := let ⟨q, u, w, m, e⟩ := h; ⟨q, b * u, w, m, by simp [e, mul_assoc]⟩
 theorem mul_right (h : Small c ε a) (b : B) : Small c ε (a * b) := let ⟨q, u, w, m, e⟩ := h; ⟨q, u, w * b, m, by simp [e, mul_assoc]⟩
 theorem neg (h : Small c ε a) : Small c ε (-a) := by simpa using h.mul_left (-1)
-theorem sub_comm (h : Small c ε (a - b)) : Small c ε (b - a) := by simpa using h.neg
 theorem smul (h : Small c ε a) (g : 𝔖) : Small c ε (g • a) := let ⟨q, u, w, m, e⟩ := h; ⟨g • q, g • u, g • w, by simpa, by simp [e]⟩
 
 theorem map (h : Small c ε a) (φ : B →ᵣ B') {c' : k →ᵣ B'} (e : ∀ q, φ (c q) = c' q) : Small c' ε (φ a) :=
@@ -64,7 +63,6 @@ def hull (J : RIdeal B) : RIdeal B :=
 
 variable {c}
 
-theorem mem_hull : b ∈ hull c J ↔ ∀ ε > 0, ∃ a ∈ J, Small c ε (b - a) := .rfl
 theorem le_hull : J ≤ hull c J := fun b m _ p => ⟨b, m, by simpa using .zero p.le⟩
 @[gcongr] theorem hull_mono (l : I ≤ J) : hull c I ≤ hull c J := fun _ h ε p => (h ε p).imp fun _ x => ⟨l x.1, x.2⟩
 

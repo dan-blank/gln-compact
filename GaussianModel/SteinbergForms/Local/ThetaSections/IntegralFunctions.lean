@@ -53,7 +53,6 @@ theorem bdd_iff (k) : Bdd U ↔ Under U (coordAt k) := under_pi.trans <| .trans 
 
 theorem chr_eq (a) (x : Pt ι) : chr a x = (∑ j, a j • x j) 1 := by simp [chr]
 theorem chr_add (a b) (x : Pt ι) : chr (a + b) x = chr a x * chr b x := by simp [chr, apply_add, Finset.prod_mul_distrib]
-theorem chr_neg (a) (x : Pt ι) : chr (-a) x = (chr a x)⁻¹ := by simp [chr, apply_neg]
 theorem chr_add_pt (a) (x y : Pt ι) : chr a (x + y) = chr a x * chr a y := by simp [chr, Finset.prod_mul_distrib]
 @[simp] theorem chr_zero (x : Pt ι) : chr 0 x = 1 := by simp [chr]
 @[simp] theorem chr_zero_pt (a) : chr a (0 : Pt ι) = 1 := by simp [chr]

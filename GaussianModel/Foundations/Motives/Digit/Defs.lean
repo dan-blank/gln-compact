@@ -27,9 +27,6 @@ structure Lead (R : Readings L ℓ I) where
   carry_c {α : Type} {k : _ → α} {n x S} {γ : Gate I (Fin ℓ)} (f : α → UnitAddCircle) : Reads k n → IsVariable x →
     DependsOn x S → DependsOn k Sᶜ → (∀ ω, k (γ.1 ω) = k ω ∧ x (γ.1 ω) = x ω + f (k ω)) → R.gate γ • (c x + R.flag k) = c x + R.flag k
 
-class HasLead : Prop where
-  out {L : Lin} [World L] {ℓ : ℕ} [Fact (1 < ℓ)] {I : Type} [Infinite I] (R : Readings L ℓ I) : Nonempty (Lead R)
-
 variable (ℓ I) in
 structure Control where
   digits : Finset I

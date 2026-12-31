@@ -65,8 +65,6 @@ variable {m : ℕ} [NeZero m] {τ} (C : ChartWithDepth m τ) {w : Width} {S : Se
 def real : Width →+ Width := .mk' (fun w s => w (C.swap.symm s) * C.steps.step s) fun _ _ => funext fun _ => add_mul ..
 
 @[simp] theorem scaled_real (w) : C.scaled (C.real w) = w := funext fun k => by simp [scaled_apply, real, mul_left_comm, (C.scale_pos k).ne']
-theorem real_eq (T : ℕ+) (a : Fin 2 → ℕ) : C.real (T * a ·) = (C.steps.times T).d a := funext fun _ => by simp [real]; ring
-
 open Classical in
 def ofGerm (g : letI := C.datum; C.Y.Germ) : C.Form := letI := C.datum; C.ofStrict (Function.invFun (fun f : C.strict => (f.1 : C.Y.Germ)) g)
 

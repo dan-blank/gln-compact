@@ -94,7 +94,6 @@ variable [Finite J] {X X' : ∀ j, Submodule (𝒪 E)ᵐᵒᵖ (I × κ j → E�
 
 theorem of_eq (h : Shadow ℱ X) (e : ∀ j, X j = X' j) : Shadow ℱ X' := funext e ▸ h
 theorem of (h : Has ℱ Y) (A) : Shadow ℱ fun j => whole (Y j) (Prod.fst ⁻¹' A) := ⟨I, _, ‹_›, A, Y, _, h, .pull id, fun _ => Submodule.map_id _⟩
-theorem space (h : Has ℱ Y) : Shadow ℱ (Y · |>.restrictScalars _) := (of h ∅).of_eq fun _ => inf_eq_left.2 fun _ _ => nofun
 theorem map (k : Maps ℱ f) : Shadow ℱ X → Shadow ℱ fun j => (X j).map ((f j).restrictScalars _)
   | ⟨_, _, _, A, Y, _, a, b, e⟩ => ⟨_, _, ‹_›, A, Y, _, a, k.comp b, fun j => by simp only [← e, ← Submodule.map_comp]; rfl⟩
 
@@ -124,8 +123,6 @@ theorem iSup [Fintype α] {X : α → ∀ j, Submodule (𝒪 E)ᵐᵒᵖ (I × �
   · rintro _ ⟨x, m, rfl⟩; simpa using Submodule.sum_mem_iSup fun a => Submodule.mem_comap.1 ((Submodule.mem_iInf _).1 m a)
   refine iSup_le fun a x m => ⟨fun p => (Pi.single a x : α → _) p.1.1 (p.1.2, p.2), (Submodule.mem_iInf _).2 fun b => show (Pi.single a x : α → _) b ∈ X b j from ?_, (LinearMap.sum_apply ..).trans (Fintype.sum_pi_single' a x)⟩
   obtain rfl | n := eq_or_ne b a <;> simp [*]
-
-theorem sup (h : Shadow ℱ X) (k : Shadow ℱ X') : Shadow ℱ fun j => X j ⊔ X' j := (iSup (X := (cond · X X')) (Bool.forall_bool.2 ⟨k, h⟩)).of_eq fun _ => iSup_bool_eq
 
 end Shadow
 end

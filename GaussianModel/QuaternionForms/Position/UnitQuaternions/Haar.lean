@@ -85,8 +85,6 @@ theorem haarOn_conjBy (g : S3) : haarOn (conjBy g H) = (haarOn H).map (g * · * 
   rw [MonoidHom.range_comp, H.range_subtype] at this
   rw [haarOn_def (H := H), Measure.map_map c.measurable measurable_subtype_coe]; exact this.symm
 
-theorem map_conj_haarOn (m : g ∈ normalizer H) : (haarOn H).map (g * · * g⁻¹) = haarOn H := by rw [← haarOn_conjBy, conjBy_eq_self.2 m]
-
 theorem Spin.conj_embedding (g : S3) : MeasurableEmbedding (g * · * g⁻¹) := (measurableEmbedding_mulRight g⁻¹).comp (measurableEmbedding_mulLeft g)
 
 theorem lintegral_haarOn_conjBy (g : S3) (f : S3 → ℝ≥0∞) : ∫⁻ q, f q ∂haarOn (conjBy g H) = ∫⁻ q, f (g * q * g⁻¹) ∂haarOn H := by
@@ -155,13 +153,5 @@ theorem integral_haarOn_pin {f : S3 → E} (c : Continuous f) :
     ∫ q, f q ∂haarOn pin = (2⁻¹ : ℝ) • (∫ q, f q ∂haarOn circle + ∫ q, f (J * q) ∂haarOn circle) := by
   rw [haarOn_pin, integral_smul_measure, integral_add_measure integrable_haarOn (c.integrable_of_hasCompactSupport (.of_compactSpace _)),
     (measurableEmbedding_mulLeft J).integral_map]; simp
-
-theorem haarOn_center : haarOn (.center S3) = (2⁻¹ : ℝ≥0∞) • (.dirac 1 + .dirac (-1)) := by
-  refine Measure.ext_of_lintegral _ fun f m => ?_
-  have : ∫⁻ q, f q + f (q * -1) ∂haarOn (.center S3) = f 1 + f (-1) := lintegral_const_on fun q m => by
-    obtain rfl | rfl := mem_center.1 m <;> simp [add_comm]
-  rw [lintegral_add_left m, lintegral_haarOn_mul_right (mem_center.2 (.inr rfl))] at this
-  rw [lintegral_smul_measure, lintegral_add_measure, lintegral_dirac, lintegral_dirac, ← this, ← two_mul, smul_eq_mul,
-    ENNReal.inv_mul_cancel_left (by simp) (by simp)]
 
 end QuaternionForms

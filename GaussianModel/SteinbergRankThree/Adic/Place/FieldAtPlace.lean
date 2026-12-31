@@ -101,11 +101,4 @@ theorem nonempty_fieldAt [HasCopies L] (free : (𝒱 : Filter ℕ) ≤ atTop) (d
   rw [← ordMap_eq R h]
   exact D.divisible (fun t h r => sized t h (e ▸ r)) R h (by simpa only [BoundedBy, mul_assoc, Real.rpow_def_of_pos (show (0 : ℝ) < ℓ from mod_cast ell_pos)] using l)
 
-theorem ae_rk_map_hat {α β : Type} [Finite α] [Finite β] (f : Mat α β) (X : L.Sub α) :
-    ∀ᵐ v ∂placesOf (ellDiv W), ∀ A : FieldAt W 𝒱 v, rk ((A.deep.hat (udiag 𝒱 L X)).map f) = rk (X.map f) := by
-  filter_upwards [(placeLaw_ellDiv W).ae_tendsto_atTop f X] with v h A
-  rw [A.hat_eq, ← ulim_const_eq_ultrapowerDiagonal]
-  refine (A.rk_map_lim_le (by simp)).antisymm (A.le_rk_map_iff.2 fun ε p => ?_)
-  exact ((eventually_gt_atTop 0).and (h.eventually_const_le (sub_lt_self _ p))).exists.imp fun θ l => ⟨l.1, by simpa using l.2⟩
-
 end SteinbergRankThree

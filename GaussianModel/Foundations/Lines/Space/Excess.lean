@@ -40,12 +40,6 @@ theorem inf_le (X Y Z : α) : e X (Y ⊓ Z) ≤ e X Y + e X Z := by
   rw [h.split X inf_le_left, ← h.inf_right (X ⊓ Y), ← inf_assoc, inf_right_idem, h.inf_right]
   exact add_le_add le_rfl (h.mono inf_le_left le_rfl)
 
-theorem sup_sup (X Y X' Y' : α) : e (X ⊔ Y) (X' ⊔ Y') ≤ e X X' + e Y Y' :=
-  (h.sup_le ..).trans (add_le_add (h.mono le_rfl le_sup_left) (h.mono le_rfl le_sup_right))
-
-theorem inf_inf (X Y X' Y' : α) : e (X ⊓ Y) (X' ⊓ Y') ≤ e X X' + e Y Y' :=
-  (h.inf_le ..).trans (add_le_add (h.mono inf_le_left le_rfl) (h.mono inf_le_right le_rfl))
-
 theorem iSup {X : σ → α} (d : Directed (· ≤ ·) X) (Y) : e (⨆ a, X a) Y = ⨆ a, e (X a) Y :=
   (h.sSup Y d.directedOn_range).trans iSup_range
 
@@ -55,10 +49,6 @@ theorem iInf {Y : σ → α} (d : Directed (· ≥ ·) Y) (X) : e X (⨅ a, Y a)
 theorem eq_of_rank_le (l : X ≤ Y) (r : e Y ⊥ ≤ e X ⊥) (f : e X ⊥ ≠ ∞) : X = Y := by
   rw [h.add l bot_le] at r
   exact l.antisymm (h.eq_zero.1 (nonpos_iff_eq_zero.1 (ENNReal.le_of_add_le_add_right f (by rwa [zero_add]))))
-
-theorem eq_of_corank_le (l : X ≤ Y) (r : e ⊤ X ≤ e ⊤ Y) (f : e ⊤ Y ≠ ∞) : X = Y := by
-  rw [h.add le_top l] at r
-  exact l.antisymm (h.eq_zero.1 (nonpos_iff_eq_zero.1 (ENNReal.le_of_add_le_add_left f (by rwa [add_zero]))))
 
 end IsExcess
 end GaussianFoundations.Lines

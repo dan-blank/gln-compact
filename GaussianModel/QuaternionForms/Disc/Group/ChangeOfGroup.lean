@@ -31,11 +31,6 @@ theorem measure_ind (h : IsCompact V) (k : IsOpen V) : (ind V).measure = (haar D
 theorem mass_ind (h : IsCompact V) (k : IsOpen V) : (ind V).mass = (haar D).real V := by
   rw [← measure_real_univ, measure_ind h k]; simp
 
-theorem inside_ind (h : IsCompact V) (k : IsOpen V) (l : a < b) : a • ind V ⋐ b • ind V := by
-  obtain p | p := le_or_gt a 0
-  · simp [smul_of_nonpos p]
-  simp +contextual [Inside, tsupport_smul p, tsupport_ind h k, ind_apply h k, p.le, l]
-
 theorem adj_ind (J : Subgroup D) [CompactSpace J] (h : IsOpen (J : Set D)) : (ind (J : Set D)).adj = ind J := by
   ext σ
   simp only [adj_apply, ind_apply (isCompact_iff_compactSpace.2 ‹_›) h]
@@ -50,33 +45,10 @@ theorem conv_ind (J : Subgroup D) [CompactSpace J] (h : IsOpen (J : Set D)) (k :
   · by_cases n : σ ∈ J <;> simp [ind_apply (isCompact_iff_compactSpace.2 ‹_›) h, J.mul_mem_cancel_left (J.inv_mem (k m)), n]
   · simp [eq_zero_of_notMem m]
 
-theorem fitsInside_ind (J : Subgroup D) [CompactSpace J] (h : IsOpen (J : Set D)) (l : a + b < c) :
-    FitsInside (a • ind (J : Set D)) (b • ind (J : Set D)) (c • ind (J : Set D)) := by
-  have k : IsCompact (J : Set D) := isCompact_iff_compactSpace.2 ‹_›
-  obtain p | p := le_or_gt a 0
-  · simp [smul_of_nonpos p]
-  obtain q | q := le_or_gt b 0
-  · simp [smul_of_nonpos q]
-  rw [FitsInside, tsupport_smul p, tsupport_smul q, tsupport_ind k h]
-  intro σ (m : σ ∈ J) τ (n : τ ∈ J)
-  simp [ind_apply k h, m, n, J.mul_mem m n, p.le, q.le, l, discExp_eq_one_iff_pos_eq_zero.2 (Scaled.le_inertia J m)]
-
 theorem exists_inside_comap (P : Profile D) (π : ScaledHom D D') : ∃ Q : Profile D', P ⋐ Q.comap π :=
   let ⟨Q, e, _⟩ := exists_bump (P.isCompact_tsupport.image π.continuous) isOpen_univ (subset_univ _)
   let ⟨c, _, i⟩ := exists_inside_smul (P := P) (Q := Q.comap π) fun σ m => by simp [e _ ⟨σ, m, rfl⟩]
   ⟨c • Q, i⟩
-
-theorem exists_eq_comap {π : ScaledHom D D'} (h : Surjective π) (k : ∀ τ, π τ = 1 → P.shift τ = P) : ∃ Q : Profile D', P = Q.comap π := by
-  have e (σ : D) : P (surjInv h (π σ)) = P σ := by
-    conv_lhs => rw [← k (σ⁻¹ * surjInv h (π σ)) (by simp [surjInv_eq])]
-    simp
-  refine ⟨⟨P ∘ surjInv h, (π.isOpenQuotientMap h).isQuotientMap.continuous_iff.2 (P.continuous.congr fun σ => (e σ).symm), by simp,
-    .intro (P.isCompact_tsupport.image π.continuous) fun σ n => eq_zero_of_notMem (P := P) fun m => n ⟨_, m, surjInv_eq h σ⟩⟩, ext fun σ => (e σ).symm⟩
-
-theorem comap_conv {π : ScaledHom D' D} (h : Surjective π) (B C : Profile D) : (B.conv C).comap π = (B.comap π).conv (C.comap π) := by
-  ext
-  rw [comap_apply, conv_apply, conv_apply, ← π.map_haar h, integral_map (by fun_prop) (by fun_prop)]
-  simp
 
 variable {π : ScaledHom D D'}
 
@@ -97,15 +69,10 @@ theorem extend_eq (e : IsOpenEmbedding π) {Q : Profile D'} (h : Q.comap π = P)
 
 theorem comap_extend (e : IsOpenEmbedding π) (P : Profile D) : (P.extend π).comap π = P := ext (extend_apply e P)
 
-theorem extend_comap (e : IsOpenEmbedding π) {Q : Profile D'} (h : tsupport Q ⊆ range π) : (Q.comap π).extend π = Q :=
-  extend_eq e rfl fun σ n => eq_zero_of_notMem (mt (@h σ) n)
-
 theorem tsupport_extend (e : IsOpenEmbedding π) (P : Profile D) : tsupport (P.extend π) = π '' tsupport P := by
   refine (congrArg closure (Set.ext fun σ => ?_)).trans (π.isProperMap.isClosedMap.closure_image_eq_of_continuous π.continuous _)
   obtain ⟨σ, rfl⟩ | n := em (σ ∈ range π)
   exacts [by simp [extend_apply e, e.injective.eq_iff], iff_of_false (by simp [P.extend_of_notMem n]) fun m => n (image_subset_range _ _ m)]
-
-theorem extend_zero (e : IsOpenEmbedding π) : (0 : Profile D).extend π = 0 := extend_eq e rfl (by simp)
 
 theorem extend_add (e : IsOpenEmbedding π) (P Q : Profile D) : (P + Q).extend π = P.extend π + Q.extend π :=
   extend_eq e (by simp [comap_extend e]) fun _ n => by simp [extend_of_notMem _ n]
@@ -113,20 +80,11 @@ theorem extend_add (e : IsOpenEmbedding π) (P Q : Profile D) : (P + Q).extend �
 theorem extend_sup (e : IsOpenEmbedding π) (P Q : Profile D) : (P ⊔ Q).extend π = P.extend π ⊔ Q.extend π :=
   extend_eq e (by simp [comap_extend e]) fun _ n => by simp [extend_of_notMem _ n]
 
-theorem extend_inf (e : IsOpenEmbedding π) (P Q : Profile D) : (P ⊓ Q).extend π = P.extend π ⊓ Q.extend π :=
-  extend_eq e (by simp [comap_extend e]) fun _ n => by simp [extend_of_notMem _ n]
-
-theorem extend_smul (e : IsOpenEmbedding π) (c : ℝ) (P : Profile D) : (c • P).extend π = c • P.extend π :=
-  extend_eq e (by simp [comap_extend e]) fun _ n => by simp [extend_of_notMem _ n]
-
 theorem extend_adj (e : IsOpenEmbedding π) (P : Profile D) : P.adj.extend π = (P.extend π).adj :=
   extend_eq e (by simp [comap_extend e]) fun σ n => by simpa using P.extend_of_notMem (π := π) (σ := σ⁻¹) fun ⟨ρ, h⟩ => n ⟨ρ⁻¹, by simp [h]⟩
 
 theorem extend_shift (e : IsOpenEmbedding π) (P : Profile D) (τ : D) : (P.shift τ).extend π = (P.extend π).shift (π τ) :=
   extend_eq e (by simp [comap_extend e]) fun σ n => P.extend_of_notMem fun ⟨ρ, h⟩ => n ⟨ρ * τ, by simp [h]⟩
-
-theorem extend_sharp (e : IsOpenEmbedding π) (P : Profile D) (τ : D) : (P.sharp τ).extend π = (P.extend π).sharp (π τ) := by
-  simpa [← extend_adj e] using congrArg adj (extend_shift e P.adj τ)
 
 theorem extend_mono (e : IsOpenEmbedding π) (h : P ≤ Q) : P.extend π ≤ Q.extend π := by
   rw [← sup_eq_right, ← extend_sup e, sup_eq_right.2 h]
@@ -154,9 +112,6 @@ theorem map_measure (e : IsOpenEmbedding π) (P : Profile D) : P.measure.map π 
       ← setLIntegral_eq_of_support_subset (s := range π) (support_subset_iff'.2 fun _ n => by simp [P.extend_of_notMem n]),
       ← lintegral_smul_measure, ENNReal.ofReal_natCast, ← π.map_haar_of_isOpenMap e.isOpenMap, e.measurableEmbedding.lintegral_map]
     simp [extend_apply e]
-
-theorem mass_extend (e : IsOpenEmbedding π) (P : Profile D) : π.index * (P.extend π).mass = P.mass := by
-  simpa [map_measureReal_apply π.measurable] using congrArg (·.real univ) (map_measure e P).symm
 
 end Profile
 end QuaternionForms

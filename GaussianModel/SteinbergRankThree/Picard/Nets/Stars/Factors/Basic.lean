@@ -95,16 +95,6 @@ theorem space_le (a) : A.source.space ≤ (A.frame a).space := A.framings.space_
 
 @[simp] theorem op_zero : A.op B 0 = 0 := by simp [op]
 
-theorem op_add (h : IsTimes f) (k : IsTimes f') : A.op B (f + f') = A.op B f + A.op B f' := by simp only [op, h.times_add k, LinearMap.add_apply, map_add]
-
-theorem op_sub (h : IsTimes f) (k : IsTimes f') : A.op B (f - f') = A.op B f - A.op B f' := by simp only [op, h.times_sub k, LinearMap.sub_apply, map_sub]
-
-theorem op_sum {α : Type*} {F : Finset α} {f : α → σ → _} (h : ∀ a ∈ F, IsTimes (f a)) : A.op B (∑ a ∈ F, f a) = ∑ a ∈ F, A.op B (f a) := by
-  simp only [op, Cuts.times_sum h, LinearMap.sum_apply, map_sum]
-
-theorem op_congr (h : IsTimes f) (k : IsTimes f') (n : ∀ g, IsNull fun i z => f i g z - f' i g z) : A.op B f = A.op B f' := by
-  rw [op, h.times_eq_of_null k n, op]
-
 theorem code_times {s} (m : s ∈ R.pi.sections A.cocycle) : B.source.code (R.pi.times f s) = A.op B f * A.source.code s := A.source.code_map _ _ m
 
 @[simp] theorem op_mul_proj : A.op B f * A.source.proj = A.op B f := (code_times A.source.sec_mem).symm

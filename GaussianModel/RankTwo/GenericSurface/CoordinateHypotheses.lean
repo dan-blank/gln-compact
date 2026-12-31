@@ -27,7 +27,4 @@ def Rules.HasEntropy : Prop := ∃ C : ℕ, ∀ (α : Type) [Fintype α] (p : α
     (∀ j a, Y.ex ((m a).problem ⟨B j, s, w, 0⟩) ≤ ξ) →
     1 - rk (univ.inf fun j => univ.sup fun a => perm (p a) (Y.member ⟨B j, s, w, 0⟩ (m a))) ≤ (n / K + D 0 * D 1 * K ^ C) / 2 ^ Fintype.card α
 
-def Rules.UniformSwaps : Prop :=
-  ∀ p, ∀ ε > 0, ∃ Θ, Neutral Θ ∧ ∀ P : Problem, P.α = 0 → dist (turn Θ (Y.val P)) (perm p (Y.val P)) < ε
-
 end RankTwoForms.Planes

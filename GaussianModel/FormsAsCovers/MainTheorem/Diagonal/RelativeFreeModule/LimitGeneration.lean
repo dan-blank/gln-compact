@@ -16,8 +16,6 @@ local notation "𝔽" => X.self.Fn
 variable (X n) in
 def monomial : AddChar (X.E n) 𝔽 := X.self.embed.toRingHom.toMonoidHom.compAddChar (X.chart n).x
 
-theorem monomial_apply (φ) : monomial X n φ = X.self.embed ((X.chart n).x φ) := rfl
-
 theorem smul_monomial (φ) (γ : 𝔖) : γ • monomial X n φ = monomial X n φ := (map_smul X.self.embed γ _).symm.trans (congrArg _ ((X.chart n).smul_x γ φ))
 
 theorem commute_monomial (s : 𝔽) (φ) : Commute s (monomial X n φ) := (Apart.of_fixed (smul_monomial φ)).commute.symm

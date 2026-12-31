@@ -70,9 +70,6 @@ theorem under_box {w : A.Widths} : (M.free.box w t).under π = M.finBox w t π :
 theorem under_box_le_iff {w : A.Widths} :
     (M.free.box w t).under π ≤ Z ↔ ∀ j, M.ray (fun i => π i (A.unit i (j i))) (w.val j + t) ≤ Z := finBox_le_iff
 
-theorem under_iSup_le_iff {n} {Y : I.N → M.free.Noise A} (h : Internal Y) : (iSup n Y).under π ≤ Z ↔ ∀ j < n, (Y j).under π ≤ Z :=
-  Sub.im_iSup_le h
-
 theorem faithful (le : Y ≤ M.free.box 0 t) (h : A.Separates π t) : Y.Faithful π := fun _ m => limit_eq_zero (le m) h
 
 end Model.Noise

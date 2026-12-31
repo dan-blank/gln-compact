@@ -115,10 +115,4 @@ instance : IsSimpleGroup SpecialOrthogonalThree where
   eq_bot_or_eq_top_of_normal N _ := or_iff_not_imp_right.2 fun t => N.eq_bot_iff_forall.2 <| rot_surjective.forall.2 fun _ m =>
     rot_eq_one.2 (S3.normal (N.comap rot) (fun e => t (Subgroup.comap_injective rot_surjective e)) m)
 
-theorem SpecialOrthogonalThree.isSimple : IsSimple SpecialOrthogonalThree := ⟨SpecialOrthogonalThree.noncomm, fun _ n _ => n.eq_bot_or_eq_top⟩
-
-theorem SpecialOrthogonalThree.center_eq_bot : Subgroup.center SpecialOrthogonalThree = ⊥ := (Subgroup.Normal.eq_bot_or_eq_top inferInstance).resolve_right fun e =>
-  have ⟨a, b, h⟩ := SpecialOrthogonalThree.noncomm
-  h (Subgroup.mem_center_iff.1 (e ▸ trivial) a)
-
 end GaussianFoundations.Lie

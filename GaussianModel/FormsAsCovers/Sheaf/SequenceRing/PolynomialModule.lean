@@ -25,8 +25,6 @@ theorem times_single (j) (m : M) : times Λ M p (single j m) = ∑ k ∈ p.suppo
   simp
 
 @[simp] theorem times_C (a : A) : times Λ M (C a) u = a • u := by simp [times, eval₂RingHom']
-theorem times_zero (θ : A) : times Λ M (X - C θ) u 0 = -(θ • u 0) := by rw [map_sub]; simp [times, eval₂RingHom', Finsupp.mapDomain, Finsupp.sum]
-
 theorem times_succ (θ : A) (j) : times Λ M (X - C θ) u (j + 1) = u j - θ • u (j + 1) := by
   rw [map_sub]; simp +contextual [times, eval₂RingHom', Finsupp.mapDomain, Finsupp.sum, Finsupp.single_apply]
 
@@ -87,21 +85,7 @@ theorem exists_quotient (h : ∀ m ∈ V, θ • m ∈ V) (m : u ∈ polys (P + 
     convert add_mem (mem_map_of_mem (f := times Λ M (X - C θ)) (single_mem (P := P) (j := j) (by omega) k)) (mem_comap.1 (ih (by omega) _ (h m k))) using 1
     simp [← monomial_one_one_eq_X, pow_succ, mul_smul]
 
-theorem quotient_mem (h : ∀ m, θ • m ∈ V → m ∈ V) (m : ∀ j, times Λ M (X - C θ) v j ∈ V) (j) : v j ∈ V := by
-  induction j with
-  | zero => exact h _ (neg_mem_iff.1 (times_zero (Λ := Λ) (u := v) θ ▸ m 0))
-  | succ j ih => exact h _ ((V.sub_mem_iff_right ih).1 (times_succ (Λ := Λ) (u := v) θ j ▸ m _))
-
 theorem nat_mem (A : Type) [Ring A] [Module A M] (z : ℕ) : ∀ m ∈ V, (z : A) • m ∈ V := fun _ h => by rw [Nat.cast_smul_eq_nsmul]; exact nsmul_mem h z
-
-theorem eq_zero_of_values (unit : ∀ n : ℕ, n ≠ 0 → IsUnit (n : A)) (m : u ∈ polys P V) (h : ∀ z < P, value Λ M (z : A) u = 0) : u = 0 := by
-  induction P generalizing u with
-  | zero => simpa using m
-  | succ P ih =>
-    obtain ⟨v, k, rfl⟩ := exists_quotient (nat_mem A P) m (h P (by omega))
-    rw [ih k fun z l => ?_, map_zero]
-    have := h z (by omega)
-    rwa [value_nat, eval_sub, eval_X, eval_C, ← neg_sub, ← Nat.cast_sub l.le, (unit _ (by omega)).neg.smul_eq_zero] at this
 
 variable (G : Gauge Λ)
 

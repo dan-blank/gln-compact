@@ -88,10 +88,6 @@ theorem fin_sections (n : d.fits.wide.New F w) (o : On F.sitesᶜ Y) (i φ) :
 theorem tendsto_chi : Tendsto (fun a => ∑ i, P.p i * d.fits.q Y a (P.v i) 0 - a * (V.mix ι P).d Y) atTop (𝓝 (d.fits.chi P Y)) := 
   (Moderate.of_bounded b h).exists.elim fun _ m => m.tendsto_chi d
 
-theorem tendsto_increment (i) (μ : ℝ) :
-    Tendsto (fun a => d.fits.q Y a (P.v i) 0 - d.fits.q Y (a - μ) (P.v i) 0) atTop (𝓝 (μ * V.deg (P.v i) Y)) := 
-  (Moderate.of_bounded b h).exists.elim fun _ m => m.tendsto_increment d i μ
-
 end Lifts
 
 theorem Roch.le_chi {χ} (r : V.Roch Y Y' χ) (d : V.Lifts x D) (P : Peel.Mixture c σ) : ∑ i, P.p i * χ x (P.v i) ≤ d.fits.chi P Y' - d.fits.chi P Y := le_of_forall_sub_le fun ε z => by

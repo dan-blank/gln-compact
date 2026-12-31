@@ -89,14 +89,6 @@ theorem add (h : Admissible ℓ Ψ) (h' : Admissible ℓ Ψ') : Admissible ℓ (
   · exact ⟨max A B, fun X z => (k z).elim (fun z => (a X z).mono (le_max_left ..)) fun z => (b X z).mono (le_max_right ..)⟩
   · exact fun i X z => (k z).elim (h.dual i X) (h'.dual i X)
 
-theorem smul (h : Admissible ℓ Ψ) (c : ℂ) : Admissible ℓ (c • Ψ) := by
-  classical
-  apply h.of_mul (one_mem _) (one_mem _) 1 1 <;> simp [mat]
-
-theorem slide [DecidableEq κ] (h : Admissible ℓ Ψ) (m : g ∈ linearGL n) (γ : GL κ 𝔸) : Admissible ℓ (slide g γ Ψ) :=
-  h.of_mul m (inverseTransposeOverField_mem m) (γ.1.map (adeleInclusion n)) ((dualGL γ).1.map (adeleInclusion n)) (fun _ z => by rwa [rmul_adeleInclusion]) fun X z => by
-    rw [fieldFourierTransform_slide] at z; rw [rmul_adeleInclusion]; exact right_ne_zero_of_smul (M := ℝ) z
-
 theorem turn {j : ℕ} {Ψ : Test (Fin n × Fin j) ℂ} (h : Admissible ℓ Ψ) (γ : GA j (Fld n)) : Admissible ℓ (turn γ Ψ) :=
   h.of_mul (one_mem _) (one_mem _) γ.1 (Cusp.dual γ).1 (by simp) fun X z => by
     rw [fieldFourierTransform_turn] at z; rw [Units.val_one, Matrix.one_mul]; exact right_ne_zero_of_smul (M := ℝ) z

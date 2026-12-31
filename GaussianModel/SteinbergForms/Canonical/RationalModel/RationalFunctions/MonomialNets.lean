@@ -115,9 +115,6 @@ theorem len_image_eq (h : ∀ j, Form Y v (s j)) (l : v ≤ w) : len (image Y u 
     simp only [fun j => Y.gauss.act_jet ((h j).acts (u := u) rfl)]
   rw [key h l, key (h · |>.mono l) le_rfl]
 
-theorem image_mul_le (h : ∀ j, Form Y v (s j)) (k : Form Y 0 f) : image Y u (u + v) (s · * f) ≤ image Y u (u + v) s := Finset.sup_mono_fun fun j _ => by
-  rw [((h j).acts rfl).act_mul (k.acts (u := u)), act_comp]; exact act_mono _ (k.act_le.trans (lat_le_ball _))
-
 theorem image_unit (h : ∀ j, Form Y v (s j)) {f g : J → _} (e : ∀ j, Y.Inverse 0 (f j) (g j)) (o : ∀ j, Off Y.sites (f j) ∧ Off Y.sites (g j)) :
     image Y u (u + v) (s * f) = image Y u (u + v) s := Finset.sup_congr rfl fun j _ => by
   have k : Y.Acts (std n u) (std n u) (f j) := ⟨by simpa using (e j).left.mem, (o j).1⟩

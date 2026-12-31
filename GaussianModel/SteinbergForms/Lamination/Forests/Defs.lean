@@ -48,9 +48,6 @@ theorem localSum_inf : localSum L e c ⊓ localSum L e c' ≤ localSum L e fun x
   obtain ⟨k, o, ε, d, h | h⟩ := l (x, y)
   exacts [a k o ⟨ε, d, h⟩, b k o ⟨ε, d, h⟩]
 
-theorem localSum_mono (h : ∀ x, ∃ y, c' y ≤ c x) : localSum L e c ≤ localSum L e c' := fun _ k S δ t => (k S δ t).mono fun _ k l => k fun x =>
-  let ⟨y, h⟩ := h x; (l y).imp fun k => .imp_right (Exists.imp fun _ => .imp_right (h k ·))
-
 variable [DecidableEq V]
 
 variable (L) in

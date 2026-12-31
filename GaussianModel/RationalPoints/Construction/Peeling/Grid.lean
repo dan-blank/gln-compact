@@ -103,7 +103,6 @@ theorem h1_general : ∀ᶠ p in 𝔣.l, V.h1 x (𝔣.fib Y p) (𝔣.fib Y' p) =
 theorem exists_bundle : ∃ (A B : L.Sub ι) (ν : ℝ), IsSubbundlePair A B ∧ (𝔣.h0 V x Y Y' = fun a => h0 A B (a + ν)) ∧ 𝔣.h1 V x Y Y' = fun a => h1 A B (a + ν) :=
   𝔣.general <| by filter_upwards [eventually_subquotient_fibre h k l, h0_general h k l, h1_general h k l] with _ q a b using ⟨_, _, _, (V.lifts x).isFiniteDegreeSubquotient_eval q, a.symm, b.symm⟩
 
-protected theorem h0_nonneg (a) : 0 ≤ 𝔣.h0 V x Y Y' a := let ⟨_, _, _, q, e, _⟩ := exists_bundle h k l; e ▸ h0_nonneg q _
 protected theorem h1_nonneg (a) : 0 ≤ 𝔣.h1 V x Y Y' a := let ⟨_, _, _, q, _, e⟩ := exists_bundle h k l; e ▸ h1_nonneg q _
 protected theorem h1_anti : Antitone (𝔣.h1 V x Y Y') := let ⟨_, _, _, q, _, e⟩ := exists_bundle h k l; e ▸ fun _ _ l => h1_anti q (add_le_add_left l _)
 

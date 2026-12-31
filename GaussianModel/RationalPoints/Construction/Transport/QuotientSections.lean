@@ -107,8 +107,6 @@ def LiftableQuotientSections (ξ : LineBundle (M k)) (Y Y' : M k → L.Sub ι) (
   add_mem' := fun ⟨f, a, b, c, d⟩ ⟨g, a', b', c', d'⟩ => ⟨f + g, add_mem a a', fun q m => add_mem (b q m) (b' q m),
     fun q m => add_mem (c q m) (c' q m), fun s m => by simpa only [Pi.add_apply, add_sub_add_comm] using add_mem (d s m) (d' s m)⟩
 
-theorem mem_quotientSections_of_mem (h : ∀ s ∈ tors k, v s ∈ Y s) : v ∈ LiftableQuotientSections ξ Y Y' Q := ⟨0, zero_mem _, by simp, by simp, by simpa only [Pi.zero_apply, sub_zero]⟩
-
 theorem liftableQuotientSections_mono {Z Z' : M k → L.Sub ι} (h : v ∈ LiftableQuotientSections ξ Y Y' Q) (l : ∀ s, s ∈ tors k ∨ s ∈ Q → Y s ≤ Z s) (l' : ∀ q ∈ poles k, Y' q ≤ Z' q) :
     v ∈ LiftableQuotientSections ξ Z Z' Q :=
   let ⟨f, a, b, c, d⟩ := h; ⟨f, a, fun q m => l' q m (b q m), fun q m => l q (.inr m) (c q m), fun s m => l s (.inl m) (d s m)⟩
@@ -139,8 +137,6 @@ theorem quotientSections_mono_poles (h : v ∈ LiftableQuotientSections ξ Y Y' 
 omit [Uncountable k] in
 theorem map_subset_poles (p : ↑Q ⊆ poles k) (m : s ∈ tors k) : ↑(Q.map (Equiv.subRight s).toEmbedding) ⊆ poles k := fun q h => by
   simpa using add_mem_poles (p (Finset.mem_map_equiv.1 h)) (neg_mem m)
-
-theorem general_add (s : M k) : Tendsto (· + s) (general (M k)) (general (M k)) := Morphism.general (by fun_prop) (add_right_surjective s)
 
 theorem quotientSections_translate_torsion (h : v ∈ LiftableQuotientSections ξ Y Y' Q) (p : ↑Q ⊆ poles k) (m : s ∈ tors k) :
     (fun u => v (u + s)) ∈ LiftableQuotientSections (pull (· + s) (by fun_prop) ξ) (fun u => Y (u + s)) (fun u => Y' (u + s)) (Q.map (Equiv.subRight s).toEmbedding) :=

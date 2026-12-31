@@ -59,7 +59,6 @@ def weight : ℝ := weightOf t.coeff
 theorem eventually_value : ∀ᶠ g in fresh t.Frames, rk (t.input T g ⊓ j t.coeff) = t.value j T := eventually_solCount ..
 theorem value_nonneg : 0 ≤ t.value j T := solCount_nonneg ..
 theorem value_le_rk : t.value j T ≤ rk t.coeff := (solCount_le_rk ..).trans_eq (j.rk_eq _)
-theorem weight_nonneg : 0 ≤ t.weight := weightOf_nonneg _
 theorem value_map (i : SitedFieldEmbedding Ω Ω') : t.value (i.comp j) (fun b l => i (T b l)) = t.value j T := solCount_map _ (j t.coeff) _ i
 
 theorem value_relabel (f : B → B') (h : B → Λ → Λ') (T : B' → Λ' → Ω.Sub Unit) :
@@ -118,9 +117,6 @@ theorem eval_move (π : Perm Site) (g : e.Frames → Perm Site) : (e.move π).ev
   simp [eval, spread, Layout.input, perm_mul]
 
 theorem map_eval (i : SitedFieldEmbedding Ω Ω') (g) : i (e.eval j T g) = e.eval (i.comp j) (fun b l => i (T b l)) g := by simp [eval, spread, Layout.input]
-
-theorem eval_relabel (f : B → B') (h : B → Λ → Λ') (T : B' → Λ' → Ω.Sub Unit) (g) :
-    (e.relabel f h).eval j T g = e.eval j (fun b l => T (f b) (h b l)) g := rfl
 
 theorem gap_relabel (f : B → B') (h : B → Λ → Λ') (T : B' → Λ' → Ω.Sub Unit) :
     (e.relabel f h).gap j T = e.gap j fun b l => T (f b) (h b l) := rfl
@@ -195,9 +191,6 @@ theorem gap_move (π : Perm Site) : (e.move π).gap j T (perm π X) = e.gap j T 
 theorem gap_emb (i : SitedFieldEmbedding Ω Ω') : e.gap (i.comp j) (fun b l => i (T b l)) (i X) = e.gap j T X := by
   obtain ⟨g, a, b⟩ := ((e.eventually_gap j T X).and (e.eventually_gap (i.comp j) (fun b l => i (T b l)) (i X))).exists
   rw [← a, ← b, ← map_eval, Emb.dist_eq]
-
-theorem gap_perm (h : B → Perm Site) : e.gap j (fun b l => perm (h b) (T b l)) X = e.gap j T X := atFresh_eq <| by
-  simpa [spread, eval, Layout.input, perm_mul] using (tendsto_fresh_mul 1 fun a => h (e.kind a)).eventually (e.eventually_gap j T X)
 
 end Formula
 

@@ -36,9 +36,6 @@ def dotL : S.SystemClass₂ →L[ℝ] ℝ := ⟨⟨⟨dot γ, by simp⟩, by sim
 
 @[simp] theorem dot_rulings_left (a : Fin 2 → ℝ) : dot (a, 0) α = a 0 * α.1 1 + a 1 * α.1 0 := by simp [dot]
 @[simp] theorem dot_rulings_right (a : Fin 2 → ℝ) : dot α (a, 0) = a 0 * α.1 1 + a 1 * α.1 0 := by rw [dot_comm, dot_rulings_left]
-theorem dot_prim_left (D : S.Prim) : dot (0, D) α = -2 * ⟪D, α.2⟫ := by simp [dot]
-theorem dot_prim_right (D : S.Prim) : dot α (0, D) = -2 * ⟪α.2, D⟫ := by simp [dot]
-
 theorem abs_dot_le : |dot α β| ≤ 4 * (‖α‖ * ‖β‖) := by
   have h i j : |α.1 i * β.1 j| ≤ ‖α‖ * ‖β‖ := by
     rw [abs_mul]; gcongr <;> exact (norm_le_pi_norm (G := fun _ => ℝ) _ _).trans (norm_fst_le _)

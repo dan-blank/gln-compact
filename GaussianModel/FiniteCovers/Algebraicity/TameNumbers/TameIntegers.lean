@@ -219,12 +219,6 @@ theorem isCoprime_iff_out : IsCoprime M N ↔ ∀ᶠ i in I.𝒰, IsCoprime (M.o
     refine ⟨a, b, e.trans (eq_iff_out.2 ?_)⟩
     filter_upwards [h, M.out_gcd N, out_one I] with i h a b using by simp [a, b, Int.isCoprime_iff_gcd_eq_one.1 h]
 
-theorem bezout_one (h : IsCoprime M N) : ∃ a b : I.Z, a * M + b * N = 1 ∧ a.size ≤ N.size ∧ b.size ≤ M.size := by
-  obtain ⟨a, b, e, sa, sb⟩ := M.bezout N
-  obtain ⟨u, k⟩ := (h.isUnit_of_dvd' (M.gcd_dvd_left N) (M.gcd_dvd_right N)).exists_left_inv
-  have s : u.size ≤ 0 := by simpa using size_le_of_dvd ⟨_, k.symm⟩ one_ne_zero
-  exact ⟨u * a, u * b, by linear_combination u * e + k, by linarith [u.size_mul_le a], by linarith [u.size_mul_le b]⟩
-
 def npow (N : I.Z) (n : I.N) : I.Z := mk fun i => N.out i ^ n.out i
 
 theorem out_npow (N : I.Z) (n : I.N) : ∀ᶠ i in I.𝒰, (N.npow n).out i = N.out i ^ n.out i :=
@@ -251,9 +245,6 @@ theorem npow_ne_zero (h : N ≠ 0) (n : I.N) : N.npow n ≠ 0 :=
 
 @[simp] theorem size_npow (N : I.Z) (n : I.N) : (N.npow n).size = n.val * N.size :=
   (is_size_of (N.out_npow n)).unique (n.is_out.mul N.is_size) (by simp [mul_div_assoc])
-
-theorem isCoprime_npow (h : IsCoprime M N) (n : I.N) : IsCoprime (M.npow n) N :=
-  isCoprime_iff_out.2 (((M.out_npow n).and (isCoprime_iff_out.1 h)).mono fun _ k => k.1 ▸ k.2.pow_left)
 
 end Z
 end Index
@@ -392,14 +383,6 @@ theorem prod_succ (hf : Internal f := by fun_prop) : prod (n + 1) f = prod n f *
     out_mul (prod n f) (f n)] with i a b c d e
   simp only [a, b, c, d, e, Finset.prod_range_succ]
 
-theorem size_sum_le (pos : 0 ≤ t) (h : ∀ j < n, (f j).size ≤ t) (hf : Internal f := by fun_prop) : (sum n f).size ≤ t := by
-  obtain ⟨M, e, le⟩ := exists_longest n (out_list n hf)
-  refine le_trans ?_ (show M.size ≤ t by rcases e with rfl | ⟨j, lt, rfl⟩ <;> simp [*])
-  refine (is_size_of (out_sum n (out_list n hf))).le_of_near M.is_size n.is_out.tame.div_U (le.mono fun i k => ?_)
-  rw [← add_div]
-  refine div_le_div_of_nonneg_right ((log_int_le (abs_sum_le k)).trans ((log_int_mul_le _ _).trans ?_)) (I.U_pos i).le
-  simpa [add_comm] using Real.log_le_self (n.out i).cast_nonneg
-
 theorem prod_ne_zero (h : ∀ j < n, f j ≠ 0) (hf : Internal f := by fun_prop) : prod n f ≠ 0 :=
   n.induction (P := (prod · f ≠ 0)) (by simp) fun j lt k => prod_succ j hf ▸ mul_ne_zero k (h j lt)
 
@@ -410,10 +393,6 @@ theorem size_prod (h : ∀ j < n, f j ≠ 0) (hf : Internal f := by fun_prop) : 
 theorem dvd_prod {j} (lt : j < n) (hf : Internal f := by fun_prop) : f j ∣ prod n f := dvd_iff_out.2 <| by
   filter_upwards [out_prod n (out_list n hf), out_list n hf j lt, N.lt_iff_out.1 lt] with i a b c
   exact a ▸ b ▸ Finset.dvd_prod_of_mem _ (by simpa)
-
-theorem isCoprime_prod (h : ∀ j < n, IsCoprime (f j) D) (hf : Internal f := by fun_prop) : IsCoprime (prod n f) D :=
-  n.induction (P := fun j => IsCoprime (prod j f) D) (by simpa using isCoprime_one_left)
-    fun j lt k => prod_succ j hf ▸ k.mul_left (h j lt)
 
 end Index.Z
 end FiniteCoverTheory.DivisibilityMarkings

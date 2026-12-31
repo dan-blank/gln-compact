@@ -26,8 +26,6 @@ theorem Variable.neg (h : S.Variable ξ) : S.Variable fun j => -ξ j :=
 theorem Variable.C {g : S.J → Fld[X]} (h : ∀ᶠ j in S.𝒰, g j ∈ intPolys (S.q j)) : S.Variable fun j => Polynomial.C (g j) :=
   ⟨fun j => ⟨0, g j, by simp⟩, h.mono fun _ => .C⟩
 
-theorem Variable.fermat (a) : S.Variable fun j => Polynomial.C (fermat (S.q j) (S.t j) a) := .C ((S.eventually_mem_integers_ultrafilter a).mono fun j => fermat_mem (S.q_div_t j))
-
 theorem exists_poles_le {D : τ → ℕ} (s : Short D) : ∃ c > (0 : ℝ), ∀ j, ∀ᶠ i in τ.𝒰, let B := thinBandParameters S.M (S.n j) i
     ((B.n * B.n + (D i + 1) * B.loss : ℕ) : ℝ) ≤ c * S.κ j * τ.N i * B.n := by
   obtain ⟨c, l⟩ := (S.linear.short.add (s.add (.const 1))).mul 2

@@ -99,18 +99,6 @@ theorem Γ_inf (h : M.Good X) (h' : M.Good Y) (o : M.Off X) (o' : M.Off Y) (k) :
   (le_inf ((h.le_Γ o s.1).2 (s.2.mono le_rfl inf_le_left)) ((h'.le_Γ o' s.1).2 (s.2.mono le_rfl inf_le_right))).antisymm
     (((h.inf h').le_Γ (M.Off.inf o o') (Neutral.inf a.1 b.1)).2 ((a.2.mono inf_le_left le_rfl).inf (b.2.mono inf_le_right le_rfl) o o'))
 
-theorem Γ_comap (h : M.Good X) (o : M.Off X) (f : Mat κ ι) (k) : M.Γ k (X.comap f) = (M.Γ k X).comap (f.right _) :=
-  (h.comap f).Γ_eq (M.Off.comap o) ((h.sections o k).comap h.1 o f)
-
-theorem Γ_copy (h : M.Good X) (o : M.Off X) (e : g • M.frame = M.frame) (k) : M.Γ k (perm g X) = perm g (M.Γ k X) :=
-  (h.copy g).Γ_eq (by simpa only [g.image_compl, Site.image_of_fix (Set.forall_mem_range.2 (Laurent.Frame.smul_eq_iff.1 e))] using On.image o g)
-    ((h.sections o k).copy h.1 e)
-
-theorem comap_widen (h : M.Good X) (o : M.Off X) (l : j ≤ k) : (M.Γ k X).comap ((Mat.widen l).left ι) = M.Γ j X :=
-  have s := h.sections o
-  ((h.le_Γ o (Neutral.comap (s k).1)).2 ((Values.widen_iff l o).1 ((s k).2.mono (map_le_iff.2 le_rfl) le_rfl))).antisymm
-    (map_le_iff.1 ((h.le_Γ o (Neutral.map (s j).1)).2 ((Values.widen_iff l o).2 (s j).2)))
-
 end Good
 
 variable (M) in
@@ -119,8 +107,6 @@ theorem good_neutral (n : Neutral X) : M.Good X :=
 
 theorem Good.inter {X : κ → Λ.Sub ι} (h : ∀ a, M.Good (X a)) : M.Good (Lin.Sub.inter X) :=
   Finset.inf_induction (M.good_neutral Neutral.top) (fun _ a _ => a.inf) fun a _ => h a
-
-theorem Γ_neutral (n : Neutral X) (o : M.Off X) (k) : M.Γ k X = X.right _ := (M.good_neutral n).Γ_eq o (.of_neutral n)
 
 theorem Mild.isBundle_curve_kernel (m : M.Mild P) (k) : Bdl (M.curve.K k P) := by
   obtain ⟨f, e, -⟩ := GaussianFoundations.Rules.exists_frame M.curve k.succ_pos Set.countable_empty

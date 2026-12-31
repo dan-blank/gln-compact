@@ -118,10 +118,6 @@ theorem stray_on {T δ δ'} (d : IsDefect T δ) (d' : IsDefect T δ') {a} (le : 
 
 end
 
-theorem size_moved : size h (moved E) = size h E := by
-  rw [size_eq_sum, size_eq_sum]
-  exact Finset.sum_congr rfl fun _ _ => (hasSum_row ..).unique ((hasSum_row ..).congr_fun fun j => by simp only [Language.Thick.len_coh, Rate.Moves.homologyLength_on_obj, add_zero])
-
 set_option maxHeartbeats 800000 in
 theorem rank_moved {s} (m : s ∈ Y.all.sec v) (j a) : rank ((coh j (moved E)).act a (a + v) (Y.all.of v s)) = rank ((coh j E).act a (a + v) (Y.all.of v (Y.toEven s))) :=
   (rank_on (evenMoves Y H) (by simpa using of_mem (F := Y.all) v s) j E).trans (congrArg (fun x => rank ((coh j E).act a (a + v) x)) ((Y.evenMap H).alg_of m))

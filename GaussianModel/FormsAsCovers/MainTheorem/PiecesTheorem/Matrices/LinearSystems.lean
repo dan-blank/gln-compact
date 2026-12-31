@@ -58,15 +58,6 @@ end Defines
 
 def words (G : Set K) : ℕ → Set K | 0 => G | m + 1 => words G m ∪ .image2 (· - ·) (words G m) (words G m) ∪ .image2 (· * ·) (words G m) (words G m)
 
-theorem words_defines (sign : ∀ s : SignType, (s : K) ∈ R) {G} (h : G ⊆ closure {a | Defines R n (a * · = ·)}) (m) : words G m ⊆ closure {a | Defines R ((n + 4) * 2 ^ m - 4) (a * · = ·)} := by
-  induction m with
-  | zero => simpa [words]
-  | succ m ih =>
-  rw [show (n + 4) * 2 ^ (m + 1) - 4 = 2 * ((n + 4) * 2 ^ m - 4) + 4 by have := Nat.le_mul_of_pos_right (n + 4) m.two_pow_pos; rw [pow_succ, ← mul_assoc]; omega]
-  rintro _ ((k | ⟨a, i, b, j, rfl⟩) | ⟨a, i, b, j, rfl⟩)
-  exacts [closure_mono (fun _ => Defines.mono (by omega)) (ih k), map_mem_closure₂ continuous_sub (ih i) (ih j) fun _ h _ => Defines.sub sign h,
-    map_mem_closure₂ continuous_mul (ih i) (ih j) fun _ h _ => Defines.mul sign h]
-
 theorem rk_corner {α β γ δ : Type} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ] (M : Matrix α β K) (f : γ → α) (g : δ → β) (z : ∀ i j, M (f i) (g j) = 0) :
     Mx.rk (M.submatrix f id) + Mx.rk (M.submatrix id g) ≤ Mx.rk M := by
   classical
@@ -153,20 +144,6 @@ theorem dist_pre (a b : Op L) (X Y) : dist (pre a X) (pre b Y) ≤ 2 * ‖a - b�
 
 theorem dist_between (V) {Z} (l : X ≤ Y) (k : Y ≤ Z) : dist V Y ≤ dist V X + dist V Z := by
   simp only [dist_eq_excess_add_excess]; linarith [excess_mono₃ (le_refl V) l, excess_mono₃ k (le_refl V), exc_nonneg X V, exc_nonneg V Z]
-
-theorem built_closure (l : A ⊆ closure R) : FormsAsCovers.Labels.Built A c X → X ∈ closure {Y | FormsAsCovers.Labels.Built R c Y} := by
-  rintro ⟨a, m, rfl⟩
-  choose b mem t using fun w i => mem_closure_iff_seq_limit.1 (l (m w i))
-  refine mem_closure_of_tendsto (b := atTop) (f := fun n => FormsAsCovers.Labels.formula c (b · · n)) ?_ (.of_forall fun _ => ⟨_, fun _ _ => mem .., rfl⟩)
-  clear m mem
-  have k {f : Op L → L.Sub Unit → L.Sub Unit} (h : ∀ a b X Y, dist (f a X) (f b Y) ≤ 2 * ‖a - b‖ + dist X Y) {a : ℕ → _} {X : ℕ → _} {b Y} (s : Tendsto a atTop (𝓝 b))
-      (t : Tendsto X atTop (𝓝 Y)) : Tendsto (fun n => f (a n) (X n)) atTop (𝓝 (f b Y)) := tendsto_iff_dist_tendsto_zero.2 <| squeeze_zero (fun _ => dist_nonneg) (fun _ => h ..) <| by
-    simpa using ((tendsto_iff_norm_sub_tendsto_zero.1 s).const_mul 2).add (tendsto_iff_dist_tendsto_zero.1 t)
-  induction c generalizing a b with
-  | zero => exact tendsto_const_nhds
-  | succ c ih =>
-  replace ih (i) := ih (fun w => a (i :: w)) _ fun _ => t _
-  exact (k dist_img (t [] 0) (ih 0)).sup_nhds (k dist_img (t [] 1) ((ih 1).inf_nhds (k dist_pre (t [] 2) (ih 2))))
 
 def size (n : ℕ) : ℕ → ℕ | 0 => n | c + 1 => 16 * size n c + 60
 

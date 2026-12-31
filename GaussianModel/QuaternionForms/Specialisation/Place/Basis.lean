@@ -76,11 +76,6 @@ theorem exists_image (a : L) : ∃ p : R.Ty, p * a = a ∧ a ∣ p ∧ ∀ (E : 
     grw [norm_sub_le, rank_mul_le_mid, rank_mul_le_mid] at this
     rw [← R.ofConst.comp_apply x, NHom.rank_map, rank_one_sub i] at this; linarith
 
-theorem exists_coimage (a : L) : ∃ q ∈ R, a * q = a ∧ ∃ y, q = y * a := by
-  obtain ⟨y, r⟩ := OpField.regular a
-  obtain ⟨p, e, ⟨t, d⟩, -⟩ := exists_image h (1 - y * a)
-  exact ⟨1 - p, by member, by linear_combination (norm := noncomm_ring) r * t - a * d, (1 - p) * y, by linear_combination (norm := noncomm_ring) -e⟩
-
 theorem rank_map_idem (x : R.Ty →ᵣ E) {p : R.Ty} (i : p * p = p) : ‖x p‖ = ‖(p : L)‖ := by
   have le {p : R.Ty} (i : p * p = p) : ‖(p : L)‖ ≤ ‖x p‖ := by
     obtain ⟨q, -, ⟨y, d⟩, l⟩ := exists_image h (p : L)

@@ -117,15 +117,6 @@ theorem commute_unit (φ : E) (s : X.Lim) : Commute (X.unit φ) s := (Apart.of_f
 theorem algebraMap_mem {k : Type*} [Field k] [Algebra k K] (a : k) : algebraMap k X.Lim a ∈ X.𝒜 0 := by
   convert X.const_mem (UltraPower.diag late (algebraMap k K a)) using 1; exact (UltraPower.map_diag (emb K X.F) _).symm
 
-theorem algebraMap_smul {k : Type*} [Field k] [Algebra k K] (a : k) (ξ : X.Amb) : algebraMap k X.Lim a • ξ = op (algebraMap k (Values K) a) • ξ := by
-  obtain ⟨z, rfl⟩ := Ambient.mk_surjective K _ _ ξ
-  have e : ev (algebraMap k X.F a) = algebraMap k X.F a := by
-    obtain ⟨g, h⟩ := exists_move_eq GaussianFoundations.TestsBoundedBy.even (algebraMap k X.F a)
-    obtain ⟨θ, u, -, e⟩ := OpField.swaps g ∅ (fun _ => algebraMap k X.F a) countable_empty (by simp)
-    exact h.trans (u.mul_left_injective ((e 0).symm.trans (Algebra.commutes a θ).symm))
-  refine (X.mk_smul (fun _ => algebraMap k X.F a) z).trans (.trans ?_ (Ambient.op_smul (fun _ => algebraMap k K a) z).symm)
-  simp only [e, Algebra.commutes]; rfl
-
 theorem tendsto_Rk (f : Rk (X.Γ (D + X.H)) ⊥ ≠ ∞) : Tendsto (fun t : ℝ => Rk (X.Γ (D + t • X.H)) (X.Γ D)) (𝓝[>] 0) (𝓝 0) := by
   have m {s t : ℝ} (l : s ≤ t) : X.Γ (D + s • X.H) ≤ X.Γ (D + t • X.H) := X.Γ_mono fun G => by dsimp; nlinarith [X.H_nonneg G]
   have fin : Rk (X.Γ (D + X.H)) (X.Γ D) ≠ ∞ := ne_top_of_le_ne_top f (Rk.anti_right bot_le)

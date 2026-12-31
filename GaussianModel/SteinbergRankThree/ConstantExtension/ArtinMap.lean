@@ -20,10 +20,6 @@ theorem eventually_arithmetic (factors : Legs.Factors Θ.primes div) (fields : R
   filter_upwards [eventually_countable_forall.2 this, Legs.eventually_le_covers M] with N h le A true
   exact ⟨factors, ⟨M, t, le⟩, fun z => (h _ z).imp fun C m d => ⟨m d, fun _ _ r => true.theta C.isThetaCode m r d⟩⟩
 
-theorem index_comap (f : Z' →ₜ* Z) (onto pos) : (A.comap f onto pos).group.index = A.group.index := by
-  rw [← A.group.index_comap_of_surjective (f := f.1) onto]
-  exact congrArg _ (Subgroup.ext fun z => (Artin.mem_group _).trans (A.mem_group (z := f z)).symm)
-
 namespace Arithmetic
 variable (h : Arithmetic N A div)
 include h

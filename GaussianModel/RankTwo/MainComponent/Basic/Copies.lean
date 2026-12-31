@@ -55,12 +55,6 @@ theorem sample_eq_iff : N.familySample = N'.familySample ↔ ∃ g, N.IsCopy N' 
   choose g a b using fun i => RankTwoForms.sample_eq_iff.1 (congrFun h i)
   exact ⟨g, a, b⟩
 
-variable (N g) in
-def copy : Fam K P I := ⟨fun i => perm (g i) (N.source i), fun i z => perm (g i) (N.kernel i z)⟩
-
-variable (N g) in
-theorem isCopy : N.IsCopy (N.copy g) g := ⟨fun _ => rfl, fun _ _ => Hom.map_inf ..⟩
-
 variable {𝓢 : Surface K P} {Y J : I → K.Mod Unit}
 
 theorem exists_on (N : Fam K P I) (Y : I → K.Mod Unit) : ∃ S : I → Set Site, (∀ i, (S i).Countable) ∧ N.IsSupportedOn S ∧ ∀ i, Lies (S i) (Y i) := by
@@ -98,17 +92,7 @@ theorem gaussShare_eq (l : Y ≤ N.lat) (k) : 𝓢.gaussShare 𝒰 N' (fun i => 
 theorem has (y : 𝓢.Has 𝒰 N Y m k) : 𝓢.Has 𝒰 N' (fun i => move (g i) (Y i)) m k :=
   ⟨h.le_lat y.le, (h.share_eq y.le m).trans y.points, (h.gaussShare_eq y.le k).trans y.gauss⟩
 
-theorem lengthLe_iff : 𝓢.LengthLe 𝒰 κ N' (fun i => move (g i) (Y i)) (fun i => move (g i) (J i)) c ↔ 𝓢.LengthLe 𝒰 κ N Y J c := by
-  simp only [Surface.LengthLe, move_within_iff, len_move, h.sample_eq]
-
-theorem dim_eq (Y : I → K.Mod Unit) (m k) : 𝓢.dim 𝒰 κ N' (fun i => move (g i) (Y i)) m k = 𝓢.dim 𝒰 κ N Y m k :=
-  congrArg sInf <| Set.ext fun _ => ⟨fun ⟨_, j, n⟩ => ⟨_, h.symm.has j, by simpa using h.symm.lengthLe_iff.2 n⟩, fun ⟨_, j, n⟩ => ⟨_, h.has j, h.lengthLe_iff.2 n⟩⟩
-
 end IsCopy
-
-theorem dim_lat_congr (h : N.familySample = N'.familySample) (m k) : 𝓢.dim 𝒰 κ N N.lat m k = 𝓢.dim 𝒰 κ N' N'.lat m k := by
-  obtain ⟨g, h⟩ := sample_eq_iff.1 h
-  simp only [← h.dim_eq, h.lat_eq]
 
 end Fam
 
@@ -118,11 +102,6 @@ include h o s p
 
 theorem exists_block : ∃ V : Fam K P I, V.IsSupportedOn Sᶜ ∧ 𝓢.Rect 𝒰 V.familySample c 0 ∧ 𝓢.IsFrame 𝒰 (N * V).familySample κ (a + c) b := by
   obtain ⟨X, h⟩ := h.exists_fst p
-  obtain ⟨V, v, rfl⟩ := Fam.exists_off X s
-  exact ⟨V, v, o.familySample_mul v ▸ h⟩
-
-theorem exists_mirror : ∃ V : Fam K P I, V.IsSupportedOn Sᶜ ∧ 𝓢.Rect 𝒰 V.familySample 0 c ∧ 𝓢.IsFrame 𝒰 (N * V).familySample κ a (b + c) := by
-  obtain ⟨X, h⟩ := h.exists_snd p
   obtain ⟨V, v, rfl⟩ := Fam.exists_off X s
   exact ⟨V, v, o.familySample_mul v ▸ h⟩
 

@@ -79,11 +79,6 @@ def mat (y : ι → R) (f : ι → (X ⟶ Y)) : T.obj X ⟶ T.obj Y := ∑ i, a.
 
 def map (G : M ⥤ D) [G.Additive] : Action R (T ⋙ G) := ⟨fun X => mapAction (a.ρ X) G, fun f x => by simpa using G.congr_map (a.natural f x)⟩
 
-theorem map_tens (G : M ⥤ D) [G.Additive] (f : X ⟶ Y) (x : R) : (a.map G).tens f x = G.map (a.tens f x) := (G.map_comp ..).symm
-
-theorem map_mat (G : M ⥤ D) [G.Additive] (y : ι → R) (f : ι → (X ⟶ Y)) : (a.map G).mat y f = G.map (a.mat y f) := 
-  (Finset.sum_congr rfl fun _ _ => a.map_tens ..).trans (G.map_sum ..).symm
-
 def gain [SemiLength M] (e : R) (y : ι → R) (f : ι → (X ⟶ Z)) (u : Y ⟶ Z) : ℝ := rankMod (a.mat y f) (a.tens u e)
 
 theorem gain_le [SemiLength M] {e e' : R} {y x : ι → R} {f : κ → R} (f' : κ → R) (hx : ∀ i, e' * x i = x i) (l : ∀ k, e' * f k = f k) (r : ∀ k, f k * e = f k)

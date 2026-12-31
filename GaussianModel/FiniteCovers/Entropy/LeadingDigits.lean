@@ -36,9 +36,6 @@ theorem on_lead : (M.lead B x).In (On G.sites ·) :=
 @[simp] theorem mean_lead : (M.lead B x).mean = 0 :=
   tendsto_nhds_unique_of_eventuallyEq (M.converges_lead B x).mean tendsto_const_nhds ((eventually_fresh M).mono fun _ ⟨_, h⟩ => h.mean_cut B x)
 
-theorem parallel_lead : M.Parallel (M.lead B x) := tendsto_nhds_unique_of_eventuallyEq ((M.converges_lead B x).pair (.const _))
-  ((M.converges_lead B x).pair (.const _)).neg ((eventually_fresh M).mono fun _ ⟨_, h⟩ => h.parallel B x)
-
 theorem lead_restrict (l : Lens Ω A) (x : A → UnitAddCircle) : (M.restrict l).lead B x = M.lead B fun ω => x (l.get ω) := rfl
 
 theorem smul_lead {M' : Model G Ω} {γ : Gates} (h : ∀ s, M'.lens.get (γ.1 s) = M.lens.get s) : G.gate γ • M.lead B x = M'.lead B x := by
@@ -51,21 +48,8 @@ theorem smul_lead {M' : Model G Ω} {γ : Gates} (h : ∀ s, M'.lens.get (γ.1 s
 theorem gate_smul_leadingDigit (γ : Equiv.Perm Ω) : M.gate γ • M.lead B x = M.lead B fun ω => x (γ.symm ω) :=
   M.smul_lead B x (M' := M.restrict (.ofEquiv γ.symm)) (γ := ⟨_, M.perm_mem γ⟩) (by simp [restrict])
 
-theorem lead_add_const (a : UnitAddCircle) : (M.lead B fun ω => x ω + a) = M.lead B x := by
-  obtain ⟨S, w⟩ := M.exists_within
-  refine (M.converges_lead B _).unique ((M.converges_lead B x).of_near (squeeze_zero' (.of_forall fun _ => d2_nonneg ..) ?_
-    ((tendsto_err B tendsto_mesh).trans_eq (by simp))))
-  filter_upwards [avoids S] with n h
-  simpa only [d2_comm, Finset.union_empty, Offset.cut] using
-    d2_cut_proj G B (f := fun _ => a) (V := ∅) (depends_map w.get x) (fun _ _ _ => rfl) (by simp) h (by simp)
-
 theorem norm_lead_le [NeZero B] : ‖M.lead B x‖ ≤ √(Real.logb 2 B) :=
   le_of_tendsto (M.converges_lead B x).norm ((eventually_fresh M).mono fun _ ⟨_, h⟩ => h.norm_cut B x)
-
-theorem moment_lead_le [NeZero B] {φ} (h : IsYoung φ) :
-    ∫⁻ t, .ofReal (φ t) ∂(M.lead B x).law ≤ ∫⁻ t, .ofReal (φ t) ∂gaussianReal 0 (Real.logb 2 B).toNNReal := by
-  rw [← cost_differenceMean_zero _ h.continuous.measurable]
-  exact h.cost_diffMean_le_of_tendsto (M.converges_lead B x).tendsto tendsto_const_nhds ((eventually_fresh M).mono fun _ ⟨_, f⟩ => f.cost_youngFunctional_cut_le_gaussian B x h)
 
 theorem d2_lead_flag_le : d2 (M.lead B x) (M.flag fun ω => Digit.lead B (x ω)) ≤ 2 :=
   le_of_tendsto ((M.converges_lead B x).d2 (.const _)) ((eventually_fresh M).mono fun _ ⟨_, h⟩ => h.cut_near B x)
@@ -77,14 +61,7 @@ theorem d2_lead_le [Fintype Ω] : d2 (M.lead B x) (M.lead B x') ≤ 10 * (B * �
   refine le_of_tendsto_of_tendsto ((M.converges_lead B x).d2 (M.converges_lead B x')) (tendsto_err B tendsto_const_nhds) ((avoids S).mono fun n h => ?_)
   simpa only [Finset.union_empty, Offset.cut] using d2_proj_le G B w h x x' (k := fun _ => Offset.part ∅ 0) fun _ => part_iff.2 (by simp)
 
-theorem pair_lead_nonneg : 0 ≤ pair (M.lead B x) (M.flag k) := ge_of_tendsto ((M.converges_lead B x).pair (.const _)) <|
-  (eventually_fresh M).mono fun _ ⟨P, h⟩ => (h.le_pair B x (h.off_flag k)).trans' (h.flag_eq k ▸ P.pair_flag_nonneg ..)
-
 variable {x k}
-
-theorem le_pair_lead [Fintype Ω] {h : ℝ} (f : x.FactorsThrough k) (l : ∀ a, h ≤ ent fun ω => Digit.lead B (x ω + a)) :
-    3 / 4 * h ≤ pair (M.lead B x) (M.flag k) :=
-  ge_of_tendsto ((M.converges_lead B x).pair (.const _)) ((eventually_fresh M).mono fun _ ⟨_, h⟩ => h.le_pair_cut B f l)
 
 theorem pair_lead_neg (f : x.FactorsThrough k) : pair (M.lead B x) (M.neg k) = 0 := by
   have := M.finite

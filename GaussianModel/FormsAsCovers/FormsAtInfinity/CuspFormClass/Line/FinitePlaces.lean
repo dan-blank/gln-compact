@@ -18,27 +18,6 @@ section
 
 variable {P Λ ι L : Type} [PseudoMetricSpace Λ] {k m : ℕ} {Y : Tests.Space P} {A : Tests.Atlas Y k Λ ι L} {S : Set L} {B H : P → ℝ}
 
-theorem tendsto_act {T : Sheaves P} {Q} (q : T.IsThick Q) {l : Filter ι} {t : ι → T.Ob → ℝ} {s} (h : ∀ M, Q M → Tendsto (t · M) l (𝓝 (s M))) (x) {M} (m : Q M) :
-    Tendsto (fun i => T.act x (t i) M) l (𝓝 (T.act x s M)) := by
-  induction x using AddMonoidAlgebra.induction_linear with
-  | zero => simpa using tendsto_const_nhds
-  | add _ _ a b => simpa using a.add b
-  | single u c => simpa using (h _ (q.twist u m)).const_mul c
-
-theorem null_restrict {X : Type} {Z : Tests.Space X} {φ : P ↪ X} (copy : IsCopy Y Z φ) {ζ B} (h : ζ ∈ Z.null B) (d : B ∈ Z.Div) :
-    ∀ᶠ T in Y.rich, T.Null (B ∘ φ) (rename (· ∘ φ) ζ) := by
-  obtain ⟨s, sub, count, k⟩ := exists_countable_of_eventually_rich (eventually_null h d)
-  have e : ⇑(Copy.move φ one_pos) = (· ∘ φ) := funext fun _ => one_smul ℝ _
-  filter_upwards [(eventually_countable_ball count).2 fun u m => eventually_nef (copy u (sub m))] with T nef c χ t M on
-  have := k (Copy.moved T φ one_pos) (fun u m => show Copy.move _ one_pos u ∈ T.Nef from e ▸ nef u m) (c := c) (χ := χ)
-  rw [Copy.moved_liesOn, Copy.moved_op, e] at this
-  exact this ⟨t.1, t.2, t.3⟩ on
-
-theorem eventually_cycles {κ : Type} {F : Norm.Setup Y} {τ W D G} {u : κ → P → ℝ} {π K B ζ} (h : IsNear F τ W D u π K B ζ)
-    (off : ∀ p, 0 < G p → 0 < W p → F.z p = 0) : ∃ I : ℕ → ℕ, Tendsto I atTop atTop ∧ ∀ j, ζ j - π.upto D (I j) ∈ Y.null G := by
-  choose I late L mem using h.near
-  exact ⟨I, tendsto_atTop_mono late tendsto_id, fun j => Ideal.mem_iInf.1 (mem j) ⟨G, fun p q w => by simp [off p q w, w.le]⟩⟩
-
 theorem tendsto_test (N : A.Net) {a} (h : N.Bounded H m) (b : A.Admits S B a) (cv : Y.ConvexOn {p | 0 < B p} (-B)) {c : ℕ → ℝ} {g : ℕ → L → ℝ} {f}
     (sf : f ∈ A.smooth) (sg : ∀ i, g i ∈ A.smooth ∧ (g i).support ⊆ S) (sum : ∀ x, HasSum (fun i => c i * g i x) (f x))
     (fast : ∀ d, ∃ K : ℕ → ℝ, Summable (fun i => |c i| * K i) ∧ ∀ i, N.Decays (g i) d (K i)) :
@@ -134,94 +113,6 @@ def Extends {X : Type} [Divisors X] {c τ} (K : Charts S (n := n) c τ N) (σ : 
       Tendsto (fun j => T.op (rename (fun u (p : S) => u (σ p)) (ζ j)) χ M) atTop (𝓝 (T.res (fun p => D (σ p)) (K.net.test T F B χ) M))
 
 variable [IsGauss (Fld n)]
-
-theorem admits (K : Charts S (fun p => (pr p).chain) (fun p => graph (pr p).det) N) (off : ∀ p ∈ S, (pr p).chain.z = 0) (V : IsChains fun p => (pr p).det)
-    (trop : ∀ p ∈ S, Tube.Tropical (pr p).chain (graph (pr p).det)) {W d M} (dW : IsDivisor W) (under : IsQuarter pr N d M W) :
-    K.atlas.Admits {x | |spot x| ≤ 1 / 5} (fun p => max (W p) 0) 1 := by
-  refine ⟨Flat.mem_div_iff.2 ⟨_, dW.max .zero, fun _ => rfl⟩, fun _ => le_max_right .., one_pos, fun h p (q : 0 < (K.patch h).e p) core near => ?_⟩
-  obtain ⟨pos, main, -⟩ := K.band_eq_graph_mul₂ (ψ := 0) V trop q (by simp)
-  have band := (under p).finite near pos.ne'
-  have e := (K.of_core q core).1
-  rw [off p p.2, show K.atlas.point = K.point from rfl, Charts.point, Global.spot_span] at band
-  rw [Tube.view_zParameter] at e
-  rw [one_mul]
-  show _ ≤ (K.patch h).e p + (K.patch h).main p
-  exact max_le (by linarith [(K.isChart h).main q, (pr p).chain.fibreWeight_nonneg d]) (by positivity)
-
-def ExtendsAll {c τ} (K : Charts S (n := n) c τ N) (ζ : ℕ → Tests.Poly P) (F : Lattices n N → ℝ) (W D : P → ℝ) : Prop :=
-  letI B (p : S) := max (W p) 0
-  ∀ᶠ T in (space S).rich, ∀ a χ M, Applies T B a χ M →
-    Tendsto (fun j => T.op (rename (fun u (p : S) => u p) (ζ j)) χ M) atTop (𝓝 (T.res (fun p => D p) (K.net.test T F B χ) M))
-
-theorem eventually_extendsAll (K : Charts S (fun p => (pr p).chain) (fun p => graph (pr p).det) N) (off : ∀ p ∈ S, (pr p).chain.z = 0) (V : IsChains fun p => (pr p).det)
-    (trop : ∀ p ∈ S, Tube.Tropical (pr p).chain (graph (pr p).det)) {i C t l} (bases : IsBases i C t l) : ∀ᶠ ε in 𝓝[>] 0, ∀ {j d W D δ M} (A : Tubes j N d pr W D ε δ t l),
-    IsConvex (-W) → IsQuarter pr N d M W → ∀ {Θ ξ η c}, (∀ q : Many n P j, max |A.data.ξ q - ξ q| |A.data.η q - η q| ≤ c * (q.1.size ^ j * (pr q.2).chain.z)) →
-    IsThom (whole _) (frank n) (fun q : Many n P j => q.1.size ^ j * (pr q.2).chain.z) ξ η Θ →
-    ∀ (f : Parts n δ) {F}, (∀ i y, f.w i y ≠ 0 → n * dist y std ≤ min δ ε) → AddsUp N f F → F ∈ K.atlas.smooth → ∀ {s} {ζ : ℕ → Tests.Poly P},
-    (∀ j, ∃ I ≥ j, ζ j - ((A.copies f isWhole s).patches Θ).upto D I ∈ Ideal.span (X '' {v | ∀ p, (pr p).chain.z = 0 → v p = 0})) → ExtendsAll K ζ F W D := by
-  filter_upwards [cycle_res pr K off V trop bases, eventually_parts K] with ε cycle parts j d W D δ M A concavity under Θ ξ η c close thom f F supp sum smooth s ζ near
-  have div : IsDivisor W := isWhole.div.1 (by simpa using neg_mem (Tests.Space.mem_div (Y := whole P) concavity))
-  have adm := admits K off V trop div under
-  obtain ⟨parts, fast⟩ := parts f fun i y ne => (supp i y ne).trans (min_le_right ..)
-  obtain ⟨H, m, bounded⟩ := K.net_bounded
-  choose I late mem using near
-  have copy : IsCopy (space S) (whole _) ⟨fun p => show Many n P j from (default, p), fun _ _ e => Subtype.ext (congrArg Prod.snd e)⟩ := fun u c => ⟨_, c.2 default, rfl⟩
-  filter_upwards [eventually_countable_forall.2 fun i =>
-      cycle (σ := .refl _) (fun _ => id) rfl A div under close thom (f.h i) ((A.copies f isWhole s).w i) (f.gentle i).abs_le (supp i),
-    eventually_countable_forall.2 fun i => K.net.isFar_test adm (parts i).1 (parts i).2.1 (parts i).2.2.1,
-    tendsto_test K.net bounded adm ⟨_, ⟨_, concavity, rfl⟩, fun p (q : 0 < max (W p) 0) => by simpa using (by simpa using q : 0 < W p).le⟩ smooth
-      (fun i => ⟨(parts i).1, (parts i).2.1⟩) sum fast, eventually_div (copy.div A.data.tube.div.1)] with T cycle far lim dD a χ M k
-  refine ((tendsto_act (thick_liesOn _) (t := fun I => ∑ i ∈ range I, f.c i • K.net.test T (partFn N f i) (fun p => max (W p) 0) χ)
-    (by simpa using lim a χ k.1) _ ((liesOn_cone (D := fun p : S => D p) ⟨dD, fun p => A.data.tube.nonneg (default, p)⟩ M).mono
-      (D' := fun p : S => max (W p) 0) fun p _ => A.data.tube.le (default, p))).comp (tendsto_atTop_mono late tendsto_id)).congr fun j => ?_
-  have := (RingHom.sub_mem_ker_iff _).1 <| (Ideal.span_le (I := RingHom.ker (T.op.comp (rename fun u (p : S) => u p)))).2 (by
-    rintro _ ⟨v, z, rfl⟩
-    simp [show (fun p : S => v p) = 0 from funext fun p => z p (off p p.2), op_X, Sheaves.log, shift_zero]) (mem j)
-  refine .trans ?_ congr($this.symm χ M)
-  simp only [AlgHom.comp_apply, Patches.upto, Function.comp_apply, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.sum_apply, Pi.smul_apply, Copies.cycle,
-    MvPolynomial.rename_rename]
-  exact sum_congr rfl fun i _ => congrArg _ (cycle i a χ _ M k ((far i a χ k.1).congr fun p q => (Tests.Atlas.weight_eq (parts i).1 q).trans ((parts i).2.2.2 p q))).symm
-
-theorem eventually_extends (pr : P → Pair n) {P' : Type} [Divisors P'] {S : Set P'} {pr' : P' → Pair n} (K : Charts S (fun p => (pr' p).chain) (fun p => graph (pr' p).det) N)
-    (off : ∀ p ∈ S, (pr' p).chain.z = 0) (V : IsChains fun p => (pr' p).det) (trop : ∀ p ∈ S, Tube.Tropical (pr' p).chain (graph (pr' p).det)) {i C t l} (bases : IsBases i C t l) :
-    ∀ᶠ ε in 𝓝[>] 0, ∀ {σ : P' ↪ P}, (∀ u : P → ℝ, IsConvex u → IsConvex (u ∘ σ)) → pr' = (fun p => pr (σ p)) → ∀ {j d W D δ M} (A : Tubes j N d pr W D ε δ t l), IsConvex (-W) →
-    IsQuarter pr N d M W → ∀ {Θ ξ η c}, (∀ q : Many n P j, max |A.data.ξ q - ξ q| |A.data.η q - η q| ≤ c * (q.1.size ^ j * (pr q.2).chain.z)) →
-    IsThom (whole _) (frank n) (fun q : Many n P j => q.1.size ^ j * (pr q.2).chain.z) ξ η Θ →
-    ∀ (f : Parts n δ) {F}, (∀ i y, f.w i y ≠ 0 → n * dist y std ≤ min δ ε) → AddsUp N f F → F ∈ K.atlas.smooth → ∀ {s} {ζ : ℕ → Tests.Poly P},
-    (∀ j, ∃ I ≥ j, ∃ L, ζ j - ((A.copies f isWhole s).patches Θ).upto D I ∈ shallow (whole P) (fun p => (pr p).chain.z) W L) →
-    IsConvex (fun p => (pr p).chain.z) → Extends K σ ζ F (fun p => (pr p).chain.z) W D := by
-  filter_upwards [cycle_res pr K off V trop bases, eventually_parts K] 
-    with ε cycle parts σ pulls eq j d W D δ M A concavity under Θ ξ η c close thom f F supp sum smooth s ζ near cz G dG away
-  subst eq
-  have div {X : Type} [Divisors X] {W : X → ℝ} (h : IsConvex (-W)) : IsDivisor W := isWhole.div.1 (by simpa using neg_mem (Tests.Space.mem_div (Y := whole X) h))
-  have adm := admits K off V trop (W := W ∘ σ) (div (pulls _ concavity)) (under <| σ ·)
-  obtain ⟨parts, fast⟩ := parts f fun i y ne => (supp i y ne).trans (min_le_right ..)
-  obtain ⟨H, m, bounded⟩ := K.net_bounded
-  choose I late L mem using near
-  have copy : IsCopy (space S) (whole _) ⟨fun p => show Many n P j from (default, σ p), fun _ _ e => Subtype.ext (σ.injective (congrArg Prod.snd e))⟩ :=
-    fun u c => ⟨_, pulls _ (c.2 default), rfl⟩
-  have sub : IsCopy (space S) (whole P) ((Function.Embedding.subtype (· ∈ S)).trans σ) := fun u c => ⟨_, pulls u c, rfl⟩
-  filter_upwards [eventually_countable_forall.2 fun j => (null_restrict sub (Ideal.mem_iInf.1 (mem j) ⟨W - L j • fun p => (pr p).chain.z, fun _ q _ => (sub_pos.1 q).le⟩)
-      (sub_mem (isWhole.div.2 (div concavity)) (Submodule.smul_mem _ _ (Tests.Space.mem_div (Y := whole P) cz)))).and
-      (null_restrict sub (Ideal.mem_iInf.1 (mem j) ⟨G, fun p q w => by simp [away p q, w.le]⟩) (isWhole.div.2 dG)),
-    eventually_countable_forall.2 fun i => cycle pulls rfl A (div concavity) under close thom (f.h i) ((A.copies f isWhole s).w i) (f.gentle i).abs_le (supp i),
-    eventually_countable_forall.2 fun i => K.net.isFar_test adm (parts i).1 (parts i).2.1 (parts i).2.2.1,
-    tendsto_test K.net bounded adm ⟨_, ⟨_, pulls _ concavity, rfl⟩, fun p (q : 0 < max (W (σ p)) 0) => by simpa using (by simpa using q : 0 < W (σ p)).le⟩ smooth
-      (fun i => ⟨(parts i).1, (parts i).2.1⟩) sum fast, eventually_div (copy.div A.data.tube.div.1)] with T null cycle far lim dD a χ M test on
-  have k : Applies T _ a χ M := ⟨test, on.imp_right And.left⟩
-  refine ((tendsto_act (thick_liesOn _) (t := fun I => ∑ i ∈ range I, f.c i • K.net.test T (partFn N f i) (fun p => max (W (σ p)) 0) χ)
-    (by simpa using lim a χ k.1) _ ((liesOn_cone (D := fun p : S => D (σ p)) ⟨dD, fun p => A.data.tube.nonneg (default, σ p)⟩ M).mono
-      (D' := fun p : S => max (W (σ p)) 0) fun p _ => A.data.tube.le (default, σ p))).comp
-      (tendsto_atTop_mono late tendsto_id)).congr fun j => ?_
-  have e : T.LiesOn ((W - L j • fun p => (pr p).chain.z) ∘ (Function.Embedding.subtype (· ∈ S)).trans σ) = T.LiesOn fun p : S => max (W (σ p)) 0 := by
-    rw [← liesOn_sup_zero]; congr 1; ext p; simp [off p p.2]
-  have := on.elim (fun on => (null j).1 (e ▸ test) (M := M) (e ▸ on)) fun on => (null j).2 (on.1.mono (by simp)) on.2
-  rw [map_sub, map_sub, LinearMap.sub_apply, Pi.sub_apply, sub_eq_zero] at this
-  refine .trans ?_ this.symm
-  simp only [Patches.upto, Function.comp_apply, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.sum_apply, Pi.smul_apply, Copies.cycle,
-    MvPolynomial.rename_rename]
-  exact sum_congr rfl fun i _ => congrArg _ (cycle i a χ _ M k ((far i a χ k.1).congr fun p q =>
-    (Tests.Atlas.weight_eq (parts i).1 q).trans ((parts i).2.2.2 p q))).symm
 
 end
 

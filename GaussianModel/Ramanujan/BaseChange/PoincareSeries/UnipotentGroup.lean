@@ -57,11 +57,7 @@ theorem upper_unipotentInv : upper (uinv y) = (upper y)⁻¹ := by
 
 @[simp] theorem det_upper : GeneralLinearGroup.det (upper y) = 1 := Units.ext (det_coe_upper y)
 
-theorem lower_unipotentMul : lower (umul y z) = lower z * lower y := Units.ext (by simp [coe_lower, upper_unipotentMul])
-
 @[simp] theorem lower_zero : lower (0 : Above n → R) = 1 := Units.ext (by simp [coe_lower])
-
-theorem lower_unipotentInv : lower (uinv y) = (lower y)⁻¹ := Units.ext (by rw [coe_lower, upper_unipotentInv]; rfl)
 
 theorem unipotentMul_assoc : umul (umul x y) z = umul x (umul y z) := upper_injective (by simp only [upper_unipotentMul, mul_assoc])
 @[simp] theorem zero_unipotentMul : umul 0 y = y := upper_injective (by simp [upper_unipotentMul])
@@ -195,18 +191,9 @@ theorem integral_unipotentMul_left (F : (Above n → R) → V) : ∫ y, F (umul 
 theorem integral_unipotentMul_right (F : (Above n → R) → V) : ∫ y, F (umul y x) = ∫ y, F y :=
   (measurePreserving_unipotentMul_right x).integral_comp (unipotentMulRight x).measurableEmbedding F
 
-theorem lintegral_unipotentMul_left (F : (Above n → R) → ℝ≥0∞) : ∫⁻ y, F (umul x y) = ∫⁻ y, F y :=
-  (measurePreserving_unipotentMul_left x).lintegral_comp_emb (unipotentMulLeft x).measurableEmbedding F
-
-theorem lintegral_unipotentMul_right (F : (Above n → R) → ℝ≥0∞) : ∫⁻ y, F (umul y x) = ∫⁻ y, F y :=
-  (measurePreserving_unipotentMul_right x).lintegral_comp_emb (unipotentMulRight x).measurableEmbedding F
-
 variable [(volume : Measure R).IsNegInvariant]
 
 theorem integral_unipotentInv (F : (Above n → R) → V) : ∫ y, F (uinv y) = ∫ y, F y :=
   measurePreserving_unipotentInv.integral_comp (MeasurableEquiv.ofInvolutive _ unipotentInv_unipotentInv₂ continuous_unipotentInv.measurable).measurableEmbedding F
-
-theorem lintegral_unipotentInv (F : (Above n → R) → ℝ≥0∞) : ∫⁻ y, F (uinv y) = ∫⁻ y, F y :=
-  measurePreserving_unipotentInv.lintegral_comp_emb (MeasurableEquiv.ofInvolutive _ unipotentInv_unipotentInv₂ continuous_unipotentInv.measurable).measurableEmbedding F
 
 end RamanujanBound.Change

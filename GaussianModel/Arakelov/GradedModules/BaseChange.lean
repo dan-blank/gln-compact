@@ -128,8 +128,6 @@ theorem Ops.koszul_eq (x : 𝒜.Axes r) : o.mod.koszul (x.form · ⊗ₜ 1) (x.f
 
 theorem Ops.koszulDefect_tensor (μ) (x : 𝒜.Axes r) : o.mod.koszulDefect μ (x.tensor R) a = T.koszulDefect μ x a := congrArg (fun d => μ (LinearMap.ker d) d.range) (o.koszul_eq x)
 
-theorem Ops.regular_iff {x : 𝒜.Axes r} {W} : o.mod.Regular (x.tensor R) W ↔ T.Regular x W := by simp only [Mod.regular_iff, koszulDefect_tensor]
-
 @[simps! app] def Hom.ofTensor {S T : (𝒜.tensor R).Mod Λ} (φ : ∀ a, S a →ₗ[Λ] T a)
     (h : ∀ a b, ∀ f ∈ 𝒜.deg (b - a), ∀ t m, φ b (S.act a b (f ⊗ₜ t) m) = T.act a b (f ⊗ₜ t) (φ a m)) : S.Hom T :=
   .of φ fun a b _ k m => tensor_induction (h a b · · · m) (fun _ _ p q u v => by rw [act_add _ p q, act_add _ p q, map_add, u, v]) k

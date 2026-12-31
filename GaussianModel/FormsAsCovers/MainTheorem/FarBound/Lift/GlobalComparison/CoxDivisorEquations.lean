@@ -21,9 +21,6 @@ theorem flattens_form (mem : K.form p ∈ Submonoid.closure (Chart.u '' 𝒰)) (
 theorem Flattens.mul {y z : Axes.Form 𝒜} : Flattens 𝒰 y → Flattens 𝒰 z → Flattens 𝒰 (y * z)
   | ⟨_, m, a, h⟩, ⟨_, i, b, k⟩ => ⟨_, mul_mem m i, mul_dvd_mul a b, fun n pos => let ⟨p, a, e⟩ := h n pos; let ⟨q, b, f⟩ := k n pos; ⟨p * q, mul_dvd_mul a b, by simp [e, f]⟩⟩
 
-theorem flattens_unit {y : Axes.Form 𝒜} (unit : IsUnit y) (h : ∀ n > (0 : ℕ), ∃ p : Axes.Form 𝒜, IsUnit p ∧ p.g = (n : ℝ)⁻¹ • y.g) : Flattens 𝒰 y :=
-  ⟨1, one_mem _, unit.dvd, fun n pos => (h n pos).imp fun _ => .imp_left (·.dvd)⟩
-
 theorem hasRoots_form {c : Chart A} (pos : 0 ≤ K.ord g) (e : c.u = K.form g) (h : ∀ n > (0 : ℕ), ∃ d : Chart A, d.u = K.form ((n : ℝ)⁻¹ • g)) : HasRoots c :=
   (eventually_gt_atTop 0).frequently.mono fun n p => (h n p).imp fun _ k => by
     rw [k, e, ← K.form_smul (by rw [map_smul]; positivity), smul_inv_smul₀ (by positivity)]

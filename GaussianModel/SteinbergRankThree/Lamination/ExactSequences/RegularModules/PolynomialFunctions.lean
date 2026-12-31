@@ -117,40 +117,6 @@ theorem PolySteps.polyOn (h : PolySteps n f) (b : ∀ a ≥ 0, ∃ C, ∀ v ∈ 
 
 variable {ι : Type*} [DecidableEq ι] {S : ι → Set ℝ} {F : (ι → ℝ) → ℝ}
 
-theorem degreeOf_toMvPolynomial_le (p : ℝ[X]) (i j : ι) : (p.toMvPolynomial i).degreeOf j ≤ if j = i then p.natDegree else 0 := by
-  rw [toMvPolynomial, aeval_eq_sum_range]
-  refine (MvPolynomial.degreeOf_sum_le _ _ _).trans (Finset.sup_le fun k m => ?_)
-  grw [MvPolynomial.smul_eq_C_mul, MvPolynomial.degreeOf_C_mul_le, MvPolynomial.degreeOf_pow_le, MvPolynomial.degreeOf_X]
-  grind
-
 variable [Finite ι]
-
-theorem exists_mvPolynomial_of_polyOn (u : ∀ i, (S i).Infinite)
-    (h : ∀ x, (∀ i, x i ∈ S i) → ∀ i, PolyOn n (S i) fun v => F (Function.update x i v)) :
-    ∃ p : MvPolynomial ι ℝ, (∀ i, p.degreeOf i ≤ n - 1) ∧ ∀ x, (∀ i, x i ∈ S i) → F x = MvPolynomial.eval x p := by
-  have := Fintype.ofFinite ι
-  choose y b using fun i => (u i).nonempty
-  suffices ∀ T : Finset ι, ∃ p : MvPolynomial ι ℝ, (∀ i, p.degreeOf i ≤ if i ∈ T then n - 1 else 0) ∧
-    ∀ x, (∀ i, x i ∈ S i) → F (T.piecewise x y) = MvPolynomial.eval x p by simpa using this .univ
-  intro T
-  induction T using Finset.induction_on generalizing y with
-  | empty => exact ⟨.C (F y), by simp, by simp⟩
-  | insert i T o ih =>
-    obtain ⟨t, m, c⟩ := (u i).exists_subset_card_eq n
-    choose! p d e using fun a (l : a ∈ S i) => ih (Function.update y i a) (by grind)
-    refine ⟨∑ a ∈ t, p a * (Lagrange.basis t id a).toMvPolynomial i, fun j => ?_, fun x k => ?_⟩
-    · refine (MvPolynomial.degreeOf_sum_le _ _ _).trans (Finset.sup_le fun a l => ?_)
-      grw [MvPolynomial.degreeOf_mul_le, d a (m l), degreeOf_toMvPolynomial_le, Lagrange.natDegree_basis (injOn_id _) l]
-      grind
-    · rw [Finset.piecewise_insert, map_sum]
-      refine ((h _ (by grind [Finset.piecewise]) i).eq_sum c (injOn_id _) m (k i)).trans (Finset.sum_congr rfl fun a l => ?_)
-      rw [id, Finset.update_piecewise_of_notMem _ _ _ o, e a (m l) x k, map_mul, MvPolynomial.eval_toMvPolynomial]
-
-theorem polyOn_ray (u : ∀ i, (S i).Infinite) (h : ∀ x, (∀ i, x i ∈ S i) → ∀ i, PolyOn n (S i) fun v => F (Function.update x i v))
-    (a b : ι → ℝ) (m : ∀ v ∈ s, ∀ i, a i + b i * v ∈ S i) : ∃ n', PolyOn n' s fun v => F fun i => a i + b i * v := by
-  obtain ⟨p, -, e⟩ := exists_mvPolynomial_of_polyOn u h
-  refine ⟨_, p.aeval fun i => C (a i) + C (b i) * X, degree_le_natDegree.trans_lt (Nat.cast_lt.2 (Nat.lt_add_one _)), fun v k => ?_⟩
-  rw [← coe_aeval_eq_eval, MvPolynomial.comp_aeval_apply]
-  simpa using e _ (m v k)
 
 end SteinbergRankThree.Lam

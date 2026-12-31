@@ -98,9 +98,6 @@ theorem PrimeFibreData.over (B : G.PrimeFibreData 𝔰 γ F) (𝓜 : Model 𝔰)
       have (X : E.Sub κ) : u (i X) = _ := congr($e X)
       simp only [SitedFieldEmbedding.comp_apply, this, act_legs, below_legs, actEmb_apply, ← 𝔰.incl_base, ← Action.mul_apply]; simp [h]⟩
 
-theorem PrimeFibreData.emb_over (B : G.PrimeFibreData 𝔰 γ F) (u : SitedFieldEmbedding E' T.K) : (B.inner.twist B.one).emb.comp (.comp (T.second.act B.w⁻¹) u) = B.inner.emb.comp u :=
-  SitedFieldEmbedding.ext fun _ _ _ => by simp [Sheet.Below.Inner.twist]
-
 theorem PrimeFibreData.act_coord (B : G.PrimeFibreData 𝔰 γ F) (σ : 𝔰.Sym) (c) : 𝔰.act (σ * ⟨_, B.mem⟩) (𝔰.coord c) = 𝔰.act σ (𝔰.coord c) := by simp
 
 theorem exists_twist (b c : (G.below γ).Inner F) : ∃ (w : _) (one : q.f w = 1), c = b.twist one := by

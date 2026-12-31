@@ -83,11 +83,6 @@ theorem mor_act {a} (h : Entries (W.Size D) a) : (F.act a).Mor 0 fun _ => D := b
 theorem mor (h : Entries (W.Size D) a) : (F.op A B a).Mor 0 fun _ => D :=
   have := Fintype.ofFinite κ; .of_entries (fun _ _ => F.mor_act (h.part ..)) (F.op_apply A B)
 
-theorem mor_right (h : Entries (W.Size D) a) : ((F.op A B a).right μ).Mor 0 fun _ => D := .pi fun _ => F.mor A B h
-
-theorem mor_left (h : Entries (W.Size D) a) : ((F.op A B a).left μ).Mor 0 fun _ => D :=
-  .comp (.ofMat fun _ _ h => by simpa using h _ le_rfl) ((F.mor_right A B h).comp (.ofMat fun _ _ h => by simpa using h _ le_rfl))
-
 theorem bdl_hasMap_op (h : Entries Adm a) : Bdl.HasMap (F.op A B a) := (F.mor A B (W.exists_size h).choose_spec.2).bundle_graph₃
 
 theorem neutral_op (h : Entries (W.Size 0) a) : Neutral.HasMap (F.op A B a) := Lin.Map.mor_zero_iff.1 (F.mor A B h)
@@ -101,9 +96,6 @@ theorem _root_.GaussianFoundations.Lin.Map.Mor.ht_ker_add_image {f : L.Map κ κ
 
 theorem ht_ker_add_range (h : Entries (W.Size D) a) : ht (F.sub A ⊓ (F.op A B a).ker) + ht (F.op A B a).range ≤ ddeg D * rk (F.op A B a).range := by
   simpa only [F.image_sub A B h.adm, (F.neutral_sub A).2, zero_add] using (F.mor A B h).ht_ker_add_image (F.neutral_sub A).1
-
-theorem ht_ker_le (h : Entries (W.Size D) a) (p : 0 ≤ D) : ht (F.sub A ⊓ (F.op A B a).ker) ≤ ddeg D * rk (F.sub B) := by
-  nlinarith [F.ht_ker_add_range A B h, ht_nonneg ((F.mor A B h).bundle_image (Class.top _)), divisor_degree_nonneg p, rk_mono (F.range_le_sub A B h.adm)]
 
 theorem ht_range_le (h : Entries (W.Size D) a) (p : 0 ≤ D) : ht (F.op A B a).range ≤ ddeg D * rk (F.sub A) := by
   nlinarith [F.ht_ker_add_range A B h, ht_nonneg (Bdl.inf (F.neutral_sub A).1 ((F.mor A B h).bundle_preimage₂ (Class.bot _))), divisor_degree_nonneg p,
@@ -131,12 +123,8 @@ def move (g : Equiv.Perm Site) : Frame W Q := ⟨F.toActs.map (perm g).toHom, F.
   Lin.Map.graph_injective (by rw [Acts.map_act, F.act_eq e m, ← Matrices.perm_act _ _ g m, Hom.map_graph])⟩
 
 @[simp] theorem sites_map (φ : Ext L L') : (F.map φ).sites = F.sites := rfl
-theorem op_map (φ : Ext L L') : (F.map φ).op A B a = φ.onMap (F.op A B a) := F.map_op A B _
-theorem sub_map (φ : Ext L L') : (F.map φ).sub A = φ (F.sub A) := F.map_sub A _
 @[simp] theorem sites_move (g) : (F.move g).sites = g '' F.sites := Finset.coe_image
 theorem op_move (g) : (F.move g).op A B a = (perm g).onMap (F.op A B a) := F.map_op A B _
-theorem sub_move (g) : (F.move g).sub A = perm g (F.sub A) := F.map_sub A _
-
 private theorem exists_poles (p : 0 ≤ V) (h : Entries (W.SizeAt V D) a) : ∃ U, U ⊓ V = 0 ∧ -U ≤ 0 ∧ Entries (W.Size (U + D)) a := by
   obtain ⟨E, l, h, -⟩ := h.exists_size
   refine ⟨(E - D) ⊔ 0, Subtype.ext <| funext fun z => ?_, neg_nonpos.2 le_sup_right, h.mono fun _ h => h.mono (sub_le_iff_le_add.1 le_sup_left)⟩
@@ -167,14 +155,6 @@ theorem reduces (h : Entries (W.Integral V) a) : Reduction.Reduces (red V) (F.op
     fun l k => F.reduces_act (h.part A B l k)
 
 theorem red_graph (h : Entries (W.Integral V) a) : red V (F.op A B a).graph = ((F.mod V).op A B a).graph := (redMap_eq (F.reduces A B h)).1
-
-theorem reduces_right (h : Entries (W.Integral V) a) : Reduces (red V) ((F.op A B a).right μ) (((F.mod V).op A B a).right μ) := by
-  classical
-  have := Fintype.ofFinite μ
-  simpa only [Acts.op_right] using F.reduces (A.copies μ) (B.copies μ) (Entries.one.kronecker h fun _ _ => RingClosed.mul)
-
-theorem reduces_left (h : Entries (W.Integral V) a) : Reduces (red V) ((F.op A B a).left μ) (((F.mod V).op A B a).left μ) :=
-  (Reduces.mat _).comp ((F.reduces_right A B h).comp (.mat _))
 
 @[simp] theorem red_sub : red V (F.sub A) = (F.mod V).sub A := by
   classical

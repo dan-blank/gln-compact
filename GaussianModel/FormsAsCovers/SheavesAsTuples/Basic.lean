@@ -30,7 +30,6 @@ theorem gc_img (a : Op L) : GaloisConnection (img a) (pre a) := fun _ _ => img_l
 @[gcongr] theorem img_mono (h : X ≤ Y) : img a X ≤ img a Y := (gc_img a).monotone_l h
 @[gcongr] theorem pre_mono (h : X ≤ Y) : pre a X ≤ pre a Y := (gc_img a).monotone_u h
 theorem img_sup : img a (X ⊔ Y) = img a X ⊔ img a Y := (gc_img a).l_sup
-theorem pre_inf : pre a (X ⊓ Y) = pre a X ⊓ pre a Y := (gc_img a).u_inf
 @[simp] theorem img_bot : img a ⊥ = ⊥ := (gc_img a).l_bot
 @[simp] theorem pre_top : pre a ⊤ = ⊤ := (gc_img a).u_top
 @[simp] theorem img_top : img a ⊤ = a.range := by ext; simp

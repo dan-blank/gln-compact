@@ -159,15 +159,7 @@ macro_rules | `(tactic| is_series) => `(tactic| with_reducible (apply eval_mem_s
 protected theorem Val₂.eval (h : X ∈ Val₂ a b) (p : 0 < ord s) (q : 0 < ord u) : eval φ s u X ∈ Val (ord s * a + ord u * b) := by
   simpa [p, q] using eval_mem_val (φ := φ) (s := s) (u := u) h
 
-theorem Val₂.eval_integral (h : X ∈ Val₂ 0 0) : eval φ s u X ∈ Val 0 := by simpa using eval_mem_val (φ := φ) (s := s) (u := u) h
-
 variable (φ s u) in
 theorem adic₂_eval : Adic₂ (eval φ s u) := .of_linear 0 (depth_pos s) (depth_pos u) fun _ _ _ h => by simpa using eval_mem_val h
-
-variable (φ s u) in
-theorem exists_rk_eval_le (a b c : ℝ) : ∃ S : Finset (ℤ × ℤ), ∀ X ∈ Val₂ a b, rk c (eval φ s u X) ≤ ∑ p ∈ S, ‖coeff p.1 (coeff p.2 X)‖ := by
-  obtain ⟨m, k⟩ := exists_int_le (min a b)
-  obtain ⟨n, l⟩ := exists_nat_ge (c - (depth s + depth u) * m)
-  exact ⟨_, fun X h => rk_sum (m := m) (n := n) (Val₂.mono h (by grind) (by grind)) (by linarith)⟩
 
 end GaussianFoundations.Laurent.Ser

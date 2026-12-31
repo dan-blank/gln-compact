@@ -77,8 +77,6 @@ variable [HasLim X] [HasLim Y]
 theorem lim_mono (l : ∀ᶠ i in m.𝒰, X i ≤ Y i) : s.lim X ≤ s.lim Y := s.emb.mono (ultralimit_mono₄ l)
 theorem lim_inf : s.lim X ⊓ s.lim Y = s.lim fun i => X i ⊓ Y i := by simp [lim]
 theorem tendsto_rk : Tendsto (fun i => rk (X i)) m.𝒰 (𝓝 (rk (s.lim X))) := s.emb.rk_eq (ulim m.𝒰 X) ▸ tendsto_rk_ultralimit _ X
-theorem rk_lim (h : Tendsto (fun i => rk (X i)) m.𝒰 (𝓝 t)) : rk (s.lim X) = t := tendsto_nhds_unique s.tendsto_rk h
-
 end
 
 instance : HasLim fun i => ((s.B i).op (a i)).graph := s.hasLim fun _ => Board.on_op ..

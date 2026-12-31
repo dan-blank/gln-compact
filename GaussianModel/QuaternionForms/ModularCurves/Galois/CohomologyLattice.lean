@@ -38,10 +38,6 @@ theorem exists_frame (N : ℕ) [NeZero N] : ∃ r, Nonempty (Frame N r) := by
 namespace Frame
 variable (B : Frame N r) {z : Fin r → ℂ}
 
-theorem eq_sum {φ : Gamma0 N → ℂ} (h : φ ∈ classes N ℂ) (γ) : φ γ = ∑ i, B.coord γ i * φ (B.loop i) := by
-  obtain ⟨M, n, s⟩ := B.spans
-  simpa [n] using! congrArg Multiplicative.toAdd (s (Multiplicative ℂ) (.mk' (fun γ => .ofAdd (φ γ)) h.1) h.2 γ)
-
 theorem coord_upper {γ : Gamma0 N} (h : γ.1 1 0 = 0) : B.coord γ = 0 := by
   have : γ * γ = shift N ^ (2 * γ.1 0 0 * γ.1 0 1) := Subtype.ext <| Subtype.ext <| by
     have d := (Matrix.det_fin_two _).symm.trans γ.1.2
@@ -55,8 +51,6 @@ def torus (z : Fin r → ℂ) (γ : Gamma0 N) : ℂ := ∏ i, z i ^ B.coord γ i
 
 @[simp] theorem torus_loop (i) : B.torus z (B.loop i) = z i := by simp [torus, B.coord_loop, Pi.single_apply]
 
-theorem torus_shift : B.torus z (shift N) = 1 := by simp [torus, B.coord_shift]
-
 theorem torus_pow (m : ℕ) : B.torus z ^ m = B.torus (z ^ m) := funext fun γ => by
   simp only [Pi.pow_apply, torus, ← prod_pow]; simp only [← zpow_natCast, ← zpow_mul, mul_comm]
 
@@ -68,19 +62,6 @@ theorem exists_has (hm : m ≠ 0) (h : z ^ m = 1) : ∃ w, Has (B.torus z) w :=
   have up (γ : Gamma0 N) (h : γ.1 1 0 = 0) : B.torus z γ = 1 := by simp [torus, B.coord_upper h]
   have n (i) : z i ≠ 0 := ne_zero_pow hm ((congrFun h i).trans_ne one_ne_zero)
   Modular.exists_has ⟨⟨B.torus z, up 1 rfl⟩, fun _ _ => by simp [torus, B.coord_mul, zpow_add₀ (n _), prod_mul_distrib]⟩ hm (congrFun (B.torus_order h)) up
-
-theorem exists_conj (hm : m ≠ 0) (h : z ^ m = 1) (σ) : ∃ y, y ^ m = 1 ∧ Conj σ (B.torus z) (B.torus y) := by
-  obtain ⟨M, n, s⟩ := B.spans
-  choose x e using fun i => IsAlgClosed.exists_pow_nat_eq (z i) (Nat.pos_of_ne_zero n)
-  obtain rfl : x ^ M = z := funext e
-  obtain ⟨w, a⟩ := B.exists_has (z := x) (mul_ne_zero n hm) (by rwa [pow_mul])
-  obtain ⟨χ, w', b, c⟩ := a.exists_conj σ
-  have g {χ w} (a : Has χ w) : χ (shift N) = 1 ↔ ex w ∈ grid 1 := by rw [← a.eq_iff, ex_mem_grid, pow_one, one_smul, inv_smul_eq_iff, eq_comm]; rfl
-  have k := Conj.pow ⟨_, _, a, b, c⟩ M
-  rw [show χ ^ M = B.torus (χ ∘ B.loop) ^ M from funext fun γ => by
-    simpa [torus, Has.hom] using congrArg Units.val (s ℂˣ b.hom.toHomUnits (Units.ext ((g b).2 (grid_of_support ((g a).1 B.torus_shift) (by simp [c])))) γ),
-    torus_pow, torus_pow] at k
-  exact ⟨_, funext fun i => by simpa using congrFun ((k.pow m).eq_one (B.torus_order h)) (B.loop i), k⟩
 
 end Frame
 end QuaternionForms.Modular

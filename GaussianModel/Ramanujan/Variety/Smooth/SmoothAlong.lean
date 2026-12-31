@@ -16,9 +16,6 @@ theorem Point.comap_mkₐ [X.Homog J] (y : (X.cut J).Point) : y.ideal.comap (Ide
     exact (X.cut J).O.proj_mem_of_mem (S := y.ideal) h g
   exact (core_eq (I := y.ideal.comap (X.cutMap J).ring)).symm
 
-theorem Point.isSmoothAt_of_equiv (x : X.Point) {t : X.A} (ht : t ∉ x.ideal) {S : Type} [CommRing S] [Algebra k S] [Algebra.FormallySmooth k S]
-    (e : S ≃ₐ[k] Localization.Away t) : IsSmoothAt k x.ideal := Smoothness.of_away ht (.of_equiv e)
-
 variable [X.Projective]
 
 theorem isSmoothAt_iff_point (q : Ideal X.A) [q.IsPrime] (n : ¬ X.irr ≤ q) :
@@ -72,13 +69,6 @@ theorem isSmoothAt (hf : ((algebraMap Y.A y.Ring).comp f.ring).FormallySmooth) (
   let := f.alg.toAlgebra
   have := IsScalarTower.of_algHom f.alg
   exact Smoothness.comp (A := X.A) ((f.isSmoothAt_comap y).2 h) (RingHom.formallySmooth_algebraMap.1 hf)
-
-theorem isSmoothAt_of_equiv {t : Y.A} (ht : t ∉ y.ideal) {S : Type} [CommRing S] [Algebra X.A S] [Algebra.FormallySmooth X.A S]
-    (e : S ≃+* Localization.Away t) (he : ∀ a, e (algebraMap X.A S a) = algebraMap Y.A _ (f.ring a)) (h : IsSmoothAt k (f.pt y).ideal) :
-    IsSmoothAt k y.ideal := by
-  let := f.alg.toAlgebra
-  have := IsScalarTower.of_algHom f.alg
-  exact Smoothness.comp (A := X.A) ((f.isSmoothAt_comap y).2 h) (Smoothness.of_away ht (.of_equiv (.ofRingEquiv (f := e) he)))
 
 end Map
 

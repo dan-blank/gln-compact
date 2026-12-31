@@ -118,9 +118,6 @@ theorem vote_emb_mixture (h : SameCounts j T j' T') : h.emb (e.formulaMixtureVot
 theorem vote_mixture_eq_of_alike {T'} (h : ∀ b, Alike (T b) (T' b)) : e.formulaMixtureVote u S j T = e.formulaMixtureVote u S j T' :=
   eq_mixture_of_gap_le_for_vote b r fun e' _ l => (e'.gap_eq_of_alike j h _).ge.trans (l j T).le
 
-theorem vote_point_mixture {y : Point Ω Ω'} (o : y.Over j j') (h : SameCounts j T j' fun b l => y (T b l)) : y (e.formulaMixtureVote u S j T) = e.formulaMixtureVote u S j' fun b l => y (T b l) :=
-  eq_mixture_of_gap_le_for_vote b r fun e' _ l => (h.gap_point o e' _).trans (l j T).le
-
 theorem vote_ulim_mixture {I : Type} [Countable I] (𝒰 : Ultrafilter I) {E : I → Lin} [∀ i, Tensor (E i)] [∀ i, Complete (E i)] [Complete (FieldUltraproduct 𝒰 E)] (j : ∀ i, SitedFieldEmbedding k (E i))
     (T : ∀ i, B → Λ → (E i).Sub Unit) : (ulim 𝒰 fun i => e.formulaMixtureVote u S (j i) (T i)) = e.formulaMixtureVote u S (.ulim 𝒰 j) fun b l => ulim 𝒰 (T · b l) :=
   eq_mixture_of_gap_le_for_vote b r fun e' _ l => le_of_tendsto' (e'.tendsto_gap 𝒰 j T _) fun _ => (l ..).le

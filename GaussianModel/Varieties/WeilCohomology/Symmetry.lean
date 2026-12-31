@@ -20,7 +20,6 @@ def graph (f : X ⟶ Y) : T.A (X ⊗ Y) := T.pull (lift (fst .. ≫ f) (snd ..))
 
 variable {T}
 
-theorem app_graph (f : X ⟶ Y) (y) : app (of (T.graph f)) y = H.pull f y := by simpa [app_apply, graph] using H.int_Δ (H.pull (snd ..) y) f
 theorem int_graph (f : X ⟶ Y) (y) : T.int (T.graph f * T.pull (snd ..) y) = T.pull f y := by simp [graph, T.int_Δ]
 
 theorem graph_tensor (f : V ⟶ X) (g : W ⟶ Y) :
@@ -102,8 +101,6 @@ namespace Symmetry
 variable (z : T.Symmetry) (a b : T.H X)
 
 theorem keeps_fst (X Y : C) : z.Keeps (fst X Y) := fun x => by simpa [z.act_one] using z.act_box (Y := Y) x 1
-theorem keeps_snd (X Y : C) : z.Keeps (snd X Y) := fun x => by simpa [z.act_one] using z.act_box (X := X) 1 x
-
 theorem act_m' (i j) : z.act (T.m i j (fst _ E ≫ snd X E) (snd ..)) = T.m i j (fst .. ≫ snd ..) (snd ..) := by
   simpa [z.act_m] using z.keeps_right X E (T.m i j (fst ..) (snd ..))
 

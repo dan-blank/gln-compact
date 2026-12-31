@@ -116,8 +116,6 @@ theorem mul_mem_span (f : P.Finite) (m : z ∈ span Kᵐᵒᵖ P) (m' : z' ∈ s
 
 namespace Dim
 
-theorem empty : V.Dim θ P Λ B 0 ∅ := ⟨by simp, fun _ _ => by simpa using .empty⟩
-
 theorem one (s : Z ⊆ span Kᵐᵒᵖ P) : V.Dim θ P Λ B 1 Z := ⟨s, fun _ _ => .one⟩
 
 theorem of_dvd (f : Z.Finite) (s : Z ⊆ span Kᵐᵒᵖ P) (h : ∀ z ∈ Z, w ∣ z) : V.Dim θ P Λ ⊥ ‖w‖ Z := ⟨s, fun {τ} k _ => by

@@ -9,11 +9,6 @@ theorem Tree.im_eq_zero (h : z ∉ 𝔥 ℓ) : im z = 0 := (not_lt.1 h).antisymm
 theorem Tree.im_le_norm (z : ℂ_[ℓ]) : im z ≤ ‖z‖ := by simpa using im_le z 0
 theorem Tree.im_lt {r} : im z < r ↔ ∃ q : ℚ, ‖z - q‖ < r := by simpa using le_im.not
 
-theorem mem_𝔥_iff : z ∈ 𝔥 ℓ ↔ z ∉ range (algebraMap ℚ_[ℓ] ℂ_[ℓ]) := by
-  rw [mem_𝔥, im, ← Metric.infDist_pos_iff_notMem_closure (range_nonempty _), ← image_univ (f := algebraMap _ _), ← (Padic.denseRange_ratCast ℓ).closure_range,
-    ← (algebraMap_isometry ℚ_[ℓ] ℂ_[ℓ]).isClosedEmbedding.closure_image_eq, ← range_comp]
-  simp only [Function.comp_def, map_ratCast]
-
 theorem exists_im_eq (h : z ∈ 𝔥 ℓ) : ∃ q : ℚ, ‖z - q‖ = im z := by
   by_contra! n
   have k (a : ℚ) : ∃ b : ℚ, ‖z - b‖ < ‖z - a‖ ∧ ‖((b - a : ℚ) : ℂ_[ℓ])‖ = ‖z - a‖ :=
@@ -24,12 +19,6 @@ theorem exists_im_eq (h : z ∈ 𝔥 ℓ) : ∃ q : ℚ, ‖z - q‖ = im z := b
   have := discrete (e'.trans_lt (m.trans_eq e.symm))
   grw [e, e', ← im_le z b] at this
   exact l.not_ge this
-
-theorem im_eq_of_lt (h : ‖z - x‖ < im x) : im z = im x := eq_of_forall_le_iff fun r => by
-  have (q : ℚ) : ‖z - q‖ = ‖x - q‖ := norm_eq (by simpa using h.trans_le (im_le x q))
-  simp only [le_im, this]
-
-theorem isOpen_𝔥 : IsOpen (𝔥 ℓ) := isOpen_lt continuous_const (Metric.continuous_infDist_pt _)
 
 theorem smul_def (h : z ∈ 𝔥 ℓ) : γ • z = num γ z / denom γ z := by change moebius γ z = _; simp [moebius, h]
 theorem Tree.smul_of_notMem (h : z ∉ 𝔥 ℓ) : γ • z = z := by change moebius γ z = _; simp [moebius, h]
@@ -52,10 +41,6 @@ theorem im_smul (γ : RationalGLUnitDet ℓ) (z : ℂ_[ℓ]) : im (γ • z) = i
   rw [← smul_def m] at this
   simpa [e] using this
 
-theorem smul_sub_smul (h : z ∈ 𝔥 ℓ) (h' : x ∈ 𝔥 ℓ) : γ • z - γ • x = (γ.1.1.det : ℚ) * (z - x) / (denom γ z * denom γ x) := by
-  rw [smul_def h, smul_def h', div_sub_div _ _ (denom_ne_zero γ h) (denom_ne_zero γ h'), Matrix.det_fin_two]
-  congr 1; push_cast [num, denom]; ring
-
 theorem Tree.exists_scalar (h : rat γ = rat δ) : ∃ c : ℚ, ‖(c : ℂ_[ℓ])‖ = 1 ∧ δ.1.1 = c • γ.1.1 := by
   obtain ⟨c, e⟩ := (rat_eq_one (γ := γ⁻¹ * δ)).1 (by simp [h])
   have := det_unit (γ⁻¹ * δ)
@@ -73,16 +58,7 @@ theorem smul_eq_of_rat_eq (h : rat γ = rat δ) (z : ℂ_[ℓ]) : γ • z = δ 
 theorem field_eq (h : z ∈ 𝔥 ℓ) : field α z = (z - α • z) * denom α z := by rw [smul_def h, sub_mul, div_mul_cancel₀ _ (denom_ne_zero α h), field]
 
 @[simp] theorem slash_one : slash k f 1 = f := by ext; simp [slash]
-theorem slash_mul (h : z ∈ 𝔥 ℓ) : slash k f (γ * δ) z = slash k (slash k f γ) δ z := by simp only [slash, denom_mul h, mul_smul, mul_zpow, mul_assoc]
-theorem size_nonneg : 0 ≤ size k f z := by unfold size; positivity
-
-theorem size_slash (h : z ∈ 𝔥 ℓ) : size k (slash k f γ) z = size k f (γ • z) := by
-  simp [size, slash, im_smul, Real.sqrt_div (le_of_lt h), div_zpow]; ring
-
 theorem above_subset : above ℓ p ⊆ 𝔥 ℓ := fun _ h => (pow_pos ell_pos _).trans_eq h.2.symm
-
-theorem normAt_slash : normAt k (slash k f γ) p δ = normAt k f p (γ * δ) :=
-  iSup_congr fun z => by rw [size_slash (smul_mem_𝔥.2 (above_subset z.2)), mul_smul]
 
 theorem Tree.mem_K : γ ∈ K ℓ p ↔ ‖(γ.1 0 0 : ℂ_[ℓ])‖ ≤ 1 ∧ ‖(γ.1 0 1 : ℂ_[ℓ])‖ ≤ ℓ ^ p.toNat ∧ ‖(γ.1 1 0 : ℂ_[ℓ])‖ * ℓ ^ p.toNat ≤ 1 ∧ ‖(γ.1 1 1 : ℂ_[ℓ])‖ ≤ 1 := by
   change _ ∧ _ ↔ _
@@ -93,23 +69,6 @@ theorem Tree.mem_K_congr (h : rat γ = rat δ) : γ ∈ K ℓ p ↔ δ ∈ K ℓ
   simp [mem_K, e, n]
 
 theorem rat_mem_Γv : rat γ ∈ Γv ℓ p.toInt ↔ γ ∈ K ℓ p := ⟨fun ⟨_, m, e⟩ => (mem_K_congr e).1 m, fun h => ⟨γ, h, rfl⟩⟩
-
-theorem rat_mem_Γe : rat γ ∈ Γe ℓ ↔ ∀ p, γ ∈ K ℓ p :=
-  ⟨fun ⟨_, m, e⟩ => Bool.forall_bool.2 ⟨(mem_K_congr e).1 m.1, (mem_K_congr e).1 m.2⟩, fun h => ⟨γ, ⟨h false, h true⟩, rfl⟩⟩
-
-theorem turn_mem (p e) : turn p e ∈ K ℓ p := adjacentEdgeMatrix_mem p e
-
-theorem existsUnique_turn (h : γ ∈ K ℓ p) : ∃! e, (turn p e)⁻¹ * γ ∈ K ℓ (!p) := by
-  refine (existsUnique_congr fun e => ?_).1 (existsUnique_adjacentEdgeMatrix (rat_mem_Γv.2 h))
-  rw [← map_inv, ← map_mul, rat_mem_Γe, Bool.forall_bool' p]
-  exact and_iff_right (mul_mem (inv_mem (turn_mem p e)) h)
-
-theorem sum_turn {A : Type*} [AddCommMonoid A] {c : RationalGLUnitDet ℓ → A} (h : ∀ γ δ, (∀ q, δ ∈ K ℓ q) → c (γ * δ) = c γ) (m : γ ∈ K ℓ p) :
-    ∑ e, c (γ * turn p e) = ∑ e, c (turn p e) := by
-  choose σ s using fun e => (existsUnique_turn (mul_mem m (turn_mem p e))).exists
-  refine Fintype.sum_bijective σ (Finite.injective_iff_bijective.1 fun a b e => ?_) _ _ fun e => ?_
-  · exact (existsUnique_turn (turn_mem p b)).unique (by simpa [e, mul_assoc] using mul_mem (inv_mem (s a)) (s b)) (by simp)
-  · simpa using h (turn p (σ e)) _ ((Bool.forall_bool' p).2 ⟨mul_mem (inv_mem (turn_mem ..)) (mul_mem m (turn_mem ..)), s e⟩)
 
 theorem Tree.norm_linear (h : ‖z‖ = im z) (a b : ℚ) : ‖a * z + b‖ = max (‖(a : ℂ_[ℓ])‖ * ‖z‖) ‖(b : ℂ_[ℓ])‖ := by
   have l : ‖a * z‖ ≤ ‖a * z + b‖ := by simpa [h] using mul_im_le z a b
@@ -142,9 +101,6 @@ theorem smul_mem_above (h : z ∈ above ℓ p) : γ • z ∈ above ℓ q ↔ p 
     have d : ‖denom γ z‖ = 1 := by nlinarith [norm_nonneg (denom γ z)]
     exact ⟨by simpa [smul_def (above_subset h), d] using a.antisymm (by simpa [d] using this), by simp [im_smul, d, h.2]⟩
 
-theorem mem_above_of_lt (h : x ∈ above ℓ p) (l : ‖z - x‖ < ℓ ^ p.toNat) : z ∈ above ℓ p :=
-  ⟨(norm_eq (h.1 ▸ l)).trans h.1, (im_eq_of_lt (h.2 ▸ l)).trans h.2⟩
-
 theorem Tree.mem_above : z ∈ above ℓ p ↔ ‖z‖ ≤ ℓ ^ p.toNat ∧ ∀ q : ℚ, ℓ ^ p.toNat ≤ ‖z - q‖ := by
   rw [← le_im]; have := im_le_norm z
   change _ ∧ _ ↔ _; grind
@@ -154,16 +110,6 @@ theorem Tree.mem_above_digits (h : ‖z‖ ≤ 1) : z ∈ above ℓ false ↔ �
   refine ⟨fun k j => by simpa using k j, fun k q => le_of_not_gt fun l => ?_⟩
   obtain ⟨j, e⟩ := exists_digit (ℓ := ℓ) (q := q) (by simpa using sub_le h l.le)
   exact (k j).not_gt (by simpa using add_lt l (show ‖(q - j : ℂ_[ℓ])‖ < 1 by nlinarith [one_lt_ell (ℓ := ℓ)]))
-
-theorem mem_above_false : z ∈ above ℓ false ↔ ‖z ^ ℓ - z‖ = 1 := by
-  obtain h | h := le_or_gt ‖z‖ 1
-  · have l (j : Fin ℓ) : ‖z - j‖ ≤ 1 := sub_le h (norm_natCast_le_one ..)
-    have k := norm_frobenius_sub h
-    trans ‖∏ j : Fin ℓ, (z - j)‖ = 1
-    · rw [mem_above_digits h, norm_prod_eq_one fun j _ => l j]; simp [(l _).ge_iff_eq]
-    exact ⟨fun e => (norm_eq (e ▸ k)).trans e, fun e => (norm_eq (by rwa [e, norm_sub_rev])).trans e⟩
-  · have : ‖z‖ < ‖z ^ ℓ‖ := by simpa using lt_self_pow₀ h (Fact.out : ℓ.Prime).one_lt
-    exact iff_of_false (fun m => h.ne' (by simpa using m.1)) (sub_eq this ▸ (h.trans this).ne')
 
 theorem Tree.im_affine (a b : ℚ) (z : ℂ_[ℓ]) : im (a * z + b : ℂ_[ℓ]) = ‖(a : ℂ_[ℓ])‖ * im z := by
   have k (a b : ℚ) (z : ℂ_[ℓ]) : ‖(a : ℂ_[ℓ])‖ * im z ≤ im (a * z + b : ℂ_[ℓ]) := le_im.2 fun q => by simpa [add_sub] using mul_im_le z a (b - q)
@@ -188,10 +134,6 @@ theorem exists_above (p) (S : Finset ℂ_[ℓ]) : ∃ z ∈ above ℓ p, ∀ x �
   exact ⟨z, mem_above_true.2 a, fun x m => by simpa [← mul_sub, norm_ell, one_le_inv_mul₀ (ell_pos (ℓ := ℓ))] using b _ (Finset.mem_image_of_mem _ m)⟩
 
 theorem Tree.nonempty_above (ℓ) [Fact ℓ.Prime] (p) : (above ℓ p).Nonempty := (exists_above p ∅).imp fun _ h => h.1
-
-theorem normAt_mul (h : δ ∈ K ℓ p) : normAt k f p (γ * δ) = normAt k f p γ :=
-  Function.Surjective.iSup_congr (fun z => ⟨δ • z.1, (smul_mem_above z.2).2 ⟨rfl, h⟩⟩)
-    (fun z => ⟨⟨δ⁻¹ • z.1, (smul_mem_above z.2).2 ⟨rfl, inv_mem h⟩⟩, by simp⟩) fun z => by rw [mul_smul]
 
 namespace Tree
 
@@ -245,16 +187,6 @@ end Tree
 theorem exists_smul_mem_above : (∃ p, ∃ γ : RationalGLUnitDet ℓ, γ • z ∈ above ℓ p) ↔ ∃ n : ℤ, im z = ℓ ^ n :=
   ⟨fun ⟨_, γ, h⟩ => let ⟨_, _, e⟩ := exists_norm_denom h γ⁻¹; ⟨_, inv_smul_smul γ z ▸ e⟩, fun ⟨_, e⟩ => let ⟨p, γ, _, h⟩ := exists_sup_above e; ⟨p, γ, h⟩⟩
 
-theorem exists_affine (p) (γ : RationalGLUnitDet ℓ) : ∃ δ ∈ K ℓ p, (γ * δ).1 1 0 = 0 := by
-  have r : (0 : ℝ) < ℓ ^ p.toNat := pow_pos ell_pos _
-  wlog h : ‖(γ.1 1 0 : ℂ_[ℓ])‖ * ℓ ^ p.toNat ≤ ‖(γ.1 1 1 : ℂ_[ℓ])‖ generalizing γ
-  · obtain ⟨δ, m, e⟩ := this (γ * weyl ℓ p) (by simpa [weyl, Matrix.mul_apply, norm_ell, r.ne'] using le_of_not_ge h)
-    exact ⟨_, mul_mem (weyl_mem p) m, by rwa [← mul_assoc]⟩
-  obtain e | n := eq_or_ne (γ.1 1 1) 0
-  · exact ⟨1, one_mem _, by simpa [e, ← le_div_iff₀ r] using h⟩
-  refine ⟨slToRationalGL (lower (-γ.1 1 0 / γ.1 1 1)), ?_, by simp [Matrix.mul_apply, mul_div_cancel₀ _ n]⟩
-  simpa [mem_K, div_mul_eq_mul_div] using div_le_one_of_le₀ h (norm_nonneg _)
-
 theorem K_sup : K ℓ false ⊔ K ℓ true = ⊤ := eq_top_iff.2 fun γ _ => by
   obtain ⟨z, h⟩ := nonempty_above ℓ false
   obtain ⟨n, -, e⟩ := exists_norm_denom h γ
@@ -263,12 +195,5 @@ theorem K_sup : K ℓ false ⊔ K ℓ true = ⊤ := eq_top_iff.2 fun γ _ => by
   exact (Subgroup.mul_mem_cancel_left _ m).1 (Subgroup.mem_sup_left k.2)
 
 theorem Tree.turn_zero (p) : turn p (some 0) = (1 : RationalGLUnitDet ℓ) := by cases p <;> simp [turn, adjacentEdgeMatrix]
-
-theorem vertex_induction {P : Bool → RationalGLUnitDet ℓ → Prop} (same : ∀ p γ, ∀ δ ∈ K ℓ p, P p γ → P p (γ * δ)) (step : ∀ p γ e, P p γ → P (!p) (γ * turn p e))
-    (h : P p γ) (q δ) : P q δ := by
-  have both {p γ} (h : P p γ) : ∀ q, P q γ := (Bool.forall_bool' p).2 ⟨h, by simpa [turn_zero] using step p γ (some 0) h⟩
-  have : γ⁻¹ * δ ∈ ⨆ p, K ℓ p := by rw [iSup_bool_eq, sup_comm, K_sup]; trivial
-  simpa using Subgroup.iSup_induction _ (C := fun δ => ∀ γ, (∀ q, P q γ) → ∀ q, P q (γ * δ)) this (fun p δ m γ h => both (same p γ δ m (h p)))
-    (fun γ h => by rwa [mul_one]) (fun a b A B γ h => mul_assoc γ a b ▸ B _ (A _ h)) γ (both h) q
 
 end Maass.Lamination

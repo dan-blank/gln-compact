@@ -137,10 +137,6 @@ theorem pull_mk (γ : Γ) (x) : pull γ (mk μ l ν x) = mk μ l ν fun i => (x 
   obtain ⟨x, rfl⟩ := RingLim.mk_surjective _ _ x
   rw [pull_mk]; congr 1; ext; simp
 
-theorem pull_mul (γ δ : Γ) (x : Random μ l ν) : pull (γ * δ) x = pull δ (pull γ x) := by
-  obtain ⟨x, rfl⟩ := RingLim.mk_surjective _ _ x
-  simp only [pull_mk]; congr 1; ext; simp [mul_smul]
-
 theorem pull_colour (γ : Γ) {S : Set Ω} (h : MeasurableSet S) : pull γ (colour S : Random μ l ν) = colour ((γ • ·) ⁻¹' S) := by
   rw [colour, pull_mk, colour]; congr 1; ext i ω
   by_cases m : γ • ω ∈ S <;> simp [h, measurable_const_smul γ h, m]

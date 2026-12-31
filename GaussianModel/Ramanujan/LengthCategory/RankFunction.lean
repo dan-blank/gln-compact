@@ -124,9 +124,6 @@ theorem supAttainedRank_sup (U : Ops 𝔅 C) (d : Disjoint A B) : U.supAttainedR
   obtain ⟨u, h, a, b⟩ := v.2.directed w.2
   linarith [a A, b B, h.sup d, h.le (A ⊔ B)]
 
-theorem supAttainedRank_mono (U : Ops 𝔅 C) (l : A ≤ B) : U.supAttainedRank A ≤ U.supAttainedRank B := by
-  rw [← sup_sdiff_cancel_right l, supAttainedRank_sup _ disjoint_sdiff_self_right]; simp
-
 theorem isAdditive_supAttainedRank (B : 𝔅) : IsAdditive fun U : Ops 𝔅 C => U.supAttainedRank B := fun S s => by
   refine le_antisymm (supAttainedRank_le fun v h => ?_) (ciSup_add_ciSup_le fun v w => (Attains.ext s v.2 w.2).le B)
   obtain ⟨a, b, ha, hb, rfl⟩ := h.split s

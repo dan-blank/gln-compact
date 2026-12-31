@@ -88,20 +88,6 @@ theorem FactorDiagonalFamily.formula_vanishes (kit : FactorDiagonalFamily S.curv
   have := (fine.integral_graph j.abs.1).trans_le near
   simp only [Pi.add_apply, add_sub_cancel_left, Curve.Point.graph, abs_mul, abs_of_nonneg (p.unit_nonneg _)] at this ⊢; linarith
 
-theorem FactorDiagonalFamily.units_vanish (kit : FactorDiagonalFamily S.curve) (rich : (consts S.curve).Rich) {D u} (h : FormsAsCovers.Cover.AreEquations S D u) (v) (c : Continuous (D v).1) (i : Integrable (D v).1)
-    (nice : Nice φ) (heavy : 0 < mass φ) (le : φ ≤ (D v).1 ⊔ 0) : ∀ᶠ p in S.ext.copies, ∀ γ > 0, ∀ᶠ i in atTop, ∃ a, Grand.matrixClass a = u p v i ∧
-      ∀ (s : Sight kit p) ⦃χ⦄, IsProfile χ → χ ≤ s.b.ψ → χ ≤ s.g.scale • φ ∘ s.g.q → exc ((s.φ (s.emb a.1.graph)).map .snd) (s.ideal χ) ≤ γ := by
-  obtain ⟨f, h⟩ := h
-  choose j has comp using h v
-  choose ε e van using fun n : ℕ => kit.formula_vanishes rich n.one_div_pos_of_nat
-  filter_upwards [eventually_countable_forall.2 fun k => (f (j k)).tied.choose_spec.1.nearIso (Eventually.mono (has k) fun _ => And.left),
-    eventually_countable_forall.2 fun n => eventually_countable_forall.2 fun k => eventually_countable_forall.2 (van n (has k) · c i nice heavy le)] with p iso van γ pos
-  obtain ⟨n, l⟩ := (FactorDiagonalFamily.eventually_le (half_pos pos)).exists
-  filter_upwards [FactorDiagonalFamily.eventually_le (e n), FactorDiagonalFamily.eventually_le (show 0 < γ / 10 by linarith)] with k x y
-  obtain ⟨a, eq, near⟩ := (comp k p).near (iso k)
-  refine ⟨a, eq, fun s χ q top low => ?_⟩
-  grw [excess_triangle₄ _ ((s.φ (s.emb ((f (j k)).copy p))).map .snd), van n k x s q top low, excess_map_le₃, s.φ.excess_spec_le, Emb.excess_hom_eq, excess_le_dist₂, dist_comm]; linarith
-
 theorem Doubled.exists_terms {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {c : GaussianFoundations.Curve L₁ Z} (D : Doubled Ω c) [Exact D.k] {G : Type} [Group G] [TopologicalSpace G]
     (z : Zone Z G) (x : Op Ω) : ∃ q g h : (D.residues z le_rfl).ring, x * g = h ∧ q * g - h = 1 ∧
       ∀ {m} (b : z.OddSiteBox c m), (Bound.Base.value (b.val D) h.1).range ≤ (b.val D x.graph).map .snd := by

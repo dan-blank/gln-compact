@@ -109,7 +109,4 @@ structure Stage (X : Graded K F I) {ι : Type} (a : ι → F) (θ ε : ℝ) (e :
 
 attribute [instance] Stage.ground Stage.field Stage.consts Stage.serves
 
-def HasPairs (X : Graded K F I) (𝒞 : Contacts F) : Prop := ∃ c > 0, ∀ (a : X.ι → F), ∀ θ > 0, ∀ ε > 0,
-  (∀ E [VField E] y x, 𝒞 E y x → ∀ j, rks θ (y (a j) - x (a j)) ≤ ε) → ∀ γ > 0, ∃ D > 0, ∀ e : Equation K F, e.Holds 𝒞 γ → ∀ᶠ m in atTop, Nonempty (Stage X a θ ε e m c γ D)
-
 end FormsAsCovers.Blur.Dense

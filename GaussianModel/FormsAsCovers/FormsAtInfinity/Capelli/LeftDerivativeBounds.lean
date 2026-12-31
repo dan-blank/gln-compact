@@ -11,11 +11,6 @@ open scoped ContDiff MatrixGroups
 
 variable {n : ℕ} {ι : Type} {w : ι → ℝ} {f : ι → Weights n}
 
-lemma right_toForm (γ : SL(n, ℂ)) (f : Weights n) : right γ (toForm f) = toForm (translate 1 γ f) :=
-  Forms.ext fun x hx => by
-    rw [right_apply, toForm_apply _ hx, toForm_apply _ ((rightAt_mem γ x).2 hx), map_smul, rightF, pull_exteriorUnit]
-    exact congrArg (fun g : Matrix (Fin n) (Fin n) ℂ => f (g * γ.1) • exteriorUnit) (one_mul (Matrix.of x.1)).symm
-
 theorem bdd_toForm (h : ∀ D ∈ envelope n, ∀ K : Set (Mat n), IsCompact K → (∀ g ∈ K, (Matrix.of g).det ≠ 0) →
     ∃ C, ∀ i, ∀ g ∈ K, ‖D (f i) g‖ ≤ C * |w i|) : Bdd (dom n) w fun i => ⇑(toForm (f i)) := by
   have base (D) (d : D ∈ envelope n) : Bdd₀ (dom n) w fun i => ⇑(toForm (D (f i))) :=

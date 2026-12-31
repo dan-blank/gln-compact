@@ -102,15 +102,11 @@ instance instIsScalarTower {K : Type} [CommRing K] [Algebra k K] [∀ i, Algebra
 variable (k R) in
 def lim : (∀ i, R i) →ₐ[k] FieldProd R U := ⟨mk U, fun _ => rfl⟩
 
-theorem lim_apply (x) : lim k R U x = mk U x := rfl
-
 def emb (φ : ∀ i, F →ₒ[k] R i) : F →ₒ[k] FieldProd R U where
   toRingHom := (mk U).comp (RingHom.pi fun i => (φ i).toRingHom)
   map_smul' g x := (congrArg (mk U) (funext fun i => (φ i).map_copy g x)).trans ((isFieldProd R U).map_copy g _)
   norm_map' x := tendsto_nhds_unique (tendsto_rank U fun i => φ i x) (by simp)
   commutes' c := congrArg (mk U) (funext fun i => (φ i).commutes' c)
-
-theorem emb_apply (φ : ∀ i, F →ₒ[k] R i) (x) : emb U φ x = lim k R U fun i => φ i x := rfl
 
 theorem exists_ofPower (φ : ∀ i, F →ₒ[k] R i) :
     ∃ ψ : UltraPower F U →ₒ[k] FieldProd R U, ∀ x, ψ (ultraMk k F U x) = lim k R U fun i => φ i (x i) :=

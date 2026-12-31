@@ -62,7 +62,4 @@ attribute [instance] Indexed.isScaled
 structure Over (Γ : Subgroup (G × SL(n, ℚ_[ℓ]))) {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (F : Sheets.Fibre P) extends Indexed F where
   filled : Filled Γ power.V outer pt
 
-variable (K) in
-def CanFill (Γ : Subgroup (G × SL(n, ℚ_[ℓ]))) : Prop := ∀ {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (F : Sheets.Fibre P), Nonempty (Over Γ F)
-
 end SteinbergForms.Filling

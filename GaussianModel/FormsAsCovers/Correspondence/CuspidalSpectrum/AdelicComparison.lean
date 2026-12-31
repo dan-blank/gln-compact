@@ -38,12 +38,6 @@ theorem adeles_algebraMap (a : k) : adeles k (algebraMap k _ a) = Adelic.princip
 theorem adeles_fst {x} : (adeles k x).1 = 0 ↔ GaussianFoundations.Ideles.arch x = 0 :=
   (exists_complex k).choose.map_eq_zero_iff.trans (InfiniteAdeleRing.ringEquiv_mixedSpace k).map_eq_zero_iff.symm
 
-theorem adeles_real {x} {t : ℝ} (h : GaussianFoundations.Ideles.arch x = algebraMap ℝ _ t) : (adeles k x).1 = t := by
-  have := Complex.ringHom_eq_ofReal_of_continuous
-    (f := (exists_complex k).choose.toRingHom.comp ((InfiniteAdeleRing.ringEquiv_mixedSpace k).symm.toRingHom.comp (algebraMap ℝ _)))
-    (continuous_adeles.comp (GaussianFoundations.Ideles.continuous_withArch (continuous_algebraMap ℝ _) (continuous_const (y := x)))).fst
-  exact (congrArg (exists_complex k).choose ((InfiniteAdeleRing.ringEquiv_mixedSpace k).eq_symm_apply.2 h)).trans congr($this t)
-
 def toG : GA n k →* G k n := Matrix.GeneralLinearGroup.map (adeles k).toRingHom
 def ofG : G k n →* GA n k := Matrix.GeneralLinearGroup.map (adeles k).symm.toRingHom
 
@@ -64,26 +58,6 @@ theorem infPart_toG {g : GA n k} : infPart (toG g) = 1 ↔ RamanujanBound.Cusp.c
 theorem exists_global {g : G k n} : g ∈ global k n → ∃ γ, toG (RamanujanBound.Cusp.global γ) = g := by
   rintro ⟨γ, rfl⟩
   exact ⟨γ, Units.ext (Matrix.ext fun _ _ => adeles_algebraMap _)⟩
-
-theorem exists_scale {g : G k n} : g ∈ scalars k n → ∃ t, toG (Grand.Cusp.scale t) = g := by
-  rintro ⟨z, p, e⟩
-  refine ⟨z.log, Units.ext (((Matrix.diagonal_map (map_zero (adeles k))).trans (congrArg _ (funext fun _ => ?_))).trans e.symm)⟩
-  exact adele_ext (adeles_real ((RamanujanBound.Cusp.arch_dilate _).trans (by rw [Real.exp_log p]))) fun v => RamanujanBound.Cusp.ev_dilate v z.log
-
-open RamanujanBound.Cusp.Spectrum in
-theorem exists_principalCongruenceAdelic {V : Set (G k n)} (m : V ∈ 𝓝 1) : ∃ q ≠ 0, ∀ g ∈ PrincipalCongruenceAdelic k n q, g ∈ V := by
-  obtain ⟨q, ne, h⟩ := exists_principal_subset (V := toG ⁻¹' V) (continuous_toG.tendsto' 1 1 (map_one _) m)
-  have {g : GA n k} (m : toG g ∈ PrincipalCongruenceAdelic k n q) (v : Place k) : RamanujanBound.Cusp.Spectrum.Near q (RamanujanBound.Cusp.comp v g) := fun i j => by
-    have := m.2.2 i j v
-    rw [toG_sub_one, Prod.snd_natCast, fin_natCast_apply] at this
-    rw [comp_sub_one]
-    generalize (g.1 - 1) i j = x at this ⊢
-    exact RingAux.local_norm_le_iff.2 this
-  refine ⟨q, ne, fun g m => ?_⟩
-  obtain ⟨g, rfl⟩ : ∃ h, toG h = g := ⟨_, toG_ofG g⟩
-  refine h (RamanujanBound.Cusp.Spectrum.mem_principal.2 ⟨infPart_toG.1 m.1, fun v => ⟨this m v, ?_⟩⟩)
-  rw [← map_inv]
-  exact this (by rw [map_inv]; exact inv_mem m) v
 
 theorem constant_term {f : GA n k → ℂ} (c : Grand.Cusp.IsCusp f) {r} (h : r ∈ Set.Ioo 0 n) (g : G k n) :
     ∫ u, f (ofG (u * g)) ∂quot (global k n ∩ radical k n r) (radical k n r) = 0 := by

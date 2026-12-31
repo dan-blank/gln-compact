@@ -114,8 +114,6 @@ theorem measurable_coord {X : Type*} [MeasurableSpace X] (F : IntMat → X) : Me
 def altitude (Λ : Lat) : ℝ := size (basis Λ)
 theorem altitude_le (g : G) : altitude g ≤ size g := ((exists_basis.choose_spec.2 g).2 (coord g)).trans_eq (congrArg size (basis_mul_coord g))
 theorem two_le_altitude (Λ) : 2 ≤ altitude Λ := two_le_size _
-theorem altitude_smul_le (g : G) (Λ) : altitude (g • Λ) ≤ size g * altitude Λ := by
-  grw [show g • Λ = (g * basis Λ : G) from congrArg (g • ·) (mk_basis Λ).symm, altitude_le, size_mul_le]; rfl
 @[fun_prop] theorem measurable_altitude : Measurable altitude := by unfold altitude; fun_prop
 theorem isCompact_altitude_le (R : ℝ) : IsCompact {Λ | altitude Λ ≤ R} := by
   convert (isCompact_size_le R).image (QuotientGroup.continuous_mk (N := Γ))
@@ -161,8 +159,5 @@ theorem integrable_altitude_pow : Integrable fun Λ => altitude Λ ^ fldDeg := b
 
 theorem integrable_altitude : Integrable altitude := integrable_altitude_pow.mono' (by fun_prop) <| .of_forall fun Λ =>
   (abs_of_pos (size_pos _)).trans_le (le_self_pow₀ (one_le_two.trans (two_le_altitude Λ)) fldDeg_pos.ne')
-
-theorem integrable_log_altitude : Integrable fun Λ => Real.log (altitude Λ) := integrable_altitude.mono' measurable_altitude.log.aestronglyMeasurable
-  (.of_forall fun Λ => have := two_le_altitude Λ; (abs_of_nonneg (Real.log_nonneg (by linarith))).trans_le (Real.log_le_self (by linarith)))
 
 end RankTwoForms.Lattices

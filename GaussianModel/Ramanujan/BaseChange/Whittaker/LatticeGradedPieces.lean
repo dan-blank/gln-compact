@@ -24,11 +24,6 @@ theorem ball_le : ball O K a ≤ ball O K b ↔ b ≤ a := (Submodule.span_singl
 
 theorem eq_of_ball (h : ∀ t, t ∈ ball O K a ↔ t ∈ ball O K b) : a = b := (ball_le.1 fun t => (h t).2).antisymm (ball_le.1 fun t => (h t).1)
 
-theorem mul_mem_ball (p : s ∈ ball O K a) (q : t ∈ ball O K b) : s * t ∈ ball O K (a + b) := by
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 p
-  rw [smul_mul_assoc]
-  exact Submodule.smul_mem _ _ (pow_mul_mem.2 (by simpa))
-
 theorem mem_diag' : x ∈ (Lat.diag O K μ).sub ↔ ∀ i, x i ∈ ball O K (μ i) := by simp only [mem_diag, mem_ball]
 
 theorem mem_std' : x ∈ (std O K n).sub ↔ ∀ i, x i ∈ ball O K 0 := by rw [← Lat.diag_zero, mem_diag']; rfl

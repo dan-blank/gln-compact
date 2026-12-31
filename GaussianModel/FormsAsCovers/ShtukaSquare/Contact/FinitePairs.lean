@@ -167,17 +167,4 @@ theorem exists_limit [NeZero n] : ∃ h : IsGeneric (matrices L) (J.comp m.const
 
 end Discs
 
-theorem isContact_limit [NeZero n] {x' T'} (exact : ∀ i, Exact (j i)) (d : Discs m j x T) (d' : Discs m.symm j x' T') :
-    ∃ (c : SitedFieldEmbedding (Const L) (lin F)) (h : IsGeneric (matrices L) c (limModel Λ T)) (h' : IsGeneric (matrices L) c (limModel Λ T')),
-      IsContact h.emb (h'.emb.comp (mirror L n)) ∧ (limPoint Λ).Over (.ulim m.𝒰 fun i => (j i).comp (m.𝕜 i).neutral) c := by
-  obtain ⟨J, exact, val⟩ := exists_exact_lim Λ exact
-  replace val {ι : Type} [Finite ι] (X : m.field.Sub ι) : J X = limPoint Λ (SitedFieldEmbedding.uprod m.𝒰 j X) := by obtain ⟨X, _, rfl⟩ := exists_ultralimit_eq X; simp [val]
-  obtain ⟨h, a, near, legs⟩ := d.exists_limit Λ exact val
-  obtain ⟨h', a', near', legs'⟩ := d'.exists_limit (m := m.symm) Λ exact val
-  have e {ι : Type} [Finite ι] (X : Lin.Sub _ ι) : J (m.symm.isGeneric.emb (mirror L n X)) = J (m.isGeneric.emb X) := by rw [← m.emb_apply, mirror_eq, mirror_mirror]
-  refine ⟨_, h, h', ⟨a, a'.comp _, by simp, fun z => ?_, fun z => ?_, fun θ _ _ X => ?_⟩, ⟨by simp [val]⟩⟩
-  · rw [SitedFieldEmbedding.comp_apply, (legs z).1, ← e, mirror_leg₁ z]; exact (legs' z).2.symm
-  · rw [SitedFieldEmbedding.comp_apply, (legs z).2, ← e, mirror_leg₂ z]; exact (legs' z).1.symm
-  · exact (dist_triangle_right ..).trans (add_le_add (near θ X) (by rw [← e]; exact near' θ (mirror L n X)))
-
 end FormsAsCovers.Blur.Contact

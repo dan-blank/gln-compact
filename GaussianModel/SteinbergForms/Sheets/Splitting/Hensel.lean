@@ -47,8 +47,6 @@ theorem mod_act {K' : Lin} [Tensor K'] [ValuedField K'] {j : SitedFieldEmbedding
 
 variable [AdicField σ K] {𝒦 : Ultrafilter ℕ} {P P' : Power K 𝒦} (F : Fibre P) {r s : ℝ}
 
-theorem norm_sample (a : Form K) (i) : ‖(F.sample a).1 i‖ ≤ 1 := (norm_le_one_iff (a := (F.sample a).1 i)).2 ((F.sample a).2.1 i)
-
 theorem norm_value (a : Form K) : ‖F.value a‖ ≤ 1 := (norm_le_one_iff (a := F.value a)).2 (divisible_limOp ..)
 
 theorem value_const (c : Bop K) (h) : Bop.val (F.value (.const c h)) = P.diag.onMap (Bop.val c) :=

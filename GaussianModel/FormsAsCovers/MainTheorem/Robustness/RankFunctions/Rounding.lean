@@ -145,13 +145,6 @@ theorem exists_full [NeZero d] {C₀} (k : Framing d C₀) (K : ℕ) : ∀ᶠ N 
       letI τ := σ.comap (tw _ _ (k.o • h)); ∃ A, IsExt A E.cx Q ∧ τ.below (1 / 5) A ∧ τ.Between (-(1 / 2)) (1 / 5) Q :=
   (exists_rounding_isClose (d := d) (C₀ := C₀) (n₀ := 3 * d + 3) (by omega) k.two k.one k.b k.N K).mono fun _ l _ _ _ _ _ _ _ _ f => l f (k.window f)
 
-theorem exists_close [NeZero d] {C₀} (k : Framing d C₀) (K : ℕ) : ∀ᶠ N : ℕ in atTop, ∀ {P : Type} [Divisors P] {X : Summit.Model P d} {Y : X.Over} {H h z} {σ : Stability (Y.Cx H)}
-    (f : IsSharp (Y.all.rich H) h C₀ z σ) (E : Y.Sheaf H) {M} [HasLengths M] (π : E.M ⟶ M) {D η}, (∀ a, Function.Surjective (π.app a)) → IsThick E.cx → AreSmall Y D ((N : ℝ)⁻¹ • h) → 0 ≤ η →
-    (∀ n ∈ Icc 1 (K + N), Rough.submoduleKoszulLength f.ample.axes.cen h (⊤ : Products.GradedSubmodules M) (n • h) ≤ η ∧ ∀ g : Deg H, g.1 ∈ D → M.act (n • h) (n • h + g) (Y.all.of g 1) = 0) →
-    ∃ Q, (kind Y H D).Has h Q ∧ IsTestObject C₀ h σ ((tw _ _ (k.o • h)).obj Q) ∧ (∀ θ ∈ Set.Icc 0 1, gauge h θ Q ≤ 2 * N * gauge h θ E.cx) ∧ IsClose h K (N * η) M Q ∧
-      letI τ := σ.comap (tw _ _ (k.o • h)); ∃ A, IsExt A E.cx Q ∧ τ.below (1 / 5) A ∧ τ.Between (-(1 / 2)) (1 / 5) Q :=
-  (exists_full k K).mono fun _ l _ _ _ _ _ _ _ _ f E _ _ π _ _ a b c p e => (l f E π a b c p e).imp fun _ => And.right
-
 theorem rank_close {ι : Type} {𝒰 : Ultrafilter ι} {Y : ι → X.Over} {H} (μ : ModuleRankFunction 𝒰 Y H) {M : ∀ i, (Y i).Mod (H i)} [∀ i, HasLengths (M i)] {Q}
     (q : Ranks.IsDeep 𝒰 (L := fun i => own (μ.am i) (μ.κ i)) Q) {S : ∀ i, (own (μ.am i) (μ.κ i)).Mod} (fit : Ranks.IsFit 𝒰 μ.N S) (f : ∀ i, S i ⟶ spaces (M i))
     (iso : ∀ i a, IsIso ((f i).app a)) (c : ∀ᶠ i in 𝒰, IsClose (μ.h i) μ.N η (M i) (Q i)) : |μ.σ S - μ.σ fun i => coh 0 (Q i)| ≤ 2 * μ.N ^ 2 * η := by

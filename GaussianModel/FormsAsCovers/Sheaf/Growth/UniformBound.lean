@@ -28,33 +28,6 @@ theorem Edges.nsmul (n : ℕ) : Edges r h → Edges r (n • h)
 
 variable [Module ℚ E] (X : Variety K E d)
 
-theorem exists_zonotope (r : ℕ) : ∃ e, ∀ φ : Fin r → E, Grows X.toPads (X.H + ∑ j, seg (φ j)) e := by
-  induction r with
-  | zero => simpa using exists_grows X.axioms X.polytope one_pos (one_smul ..).le
-  | succ r ih =>
-    obtain ⟨e, ih⟩ := ih
-    refine (exists_step d e).imp fun _ step φ => ?_
-    rw [Fin.sum_univ_castSucc, ← add_assoc]
-    exact step _ (X.polytope.add (by fun_prop)) ⟨1, one_pos, by simpa using Finset.sum_nonneg fun _ _ => Toric.seg_nonneg _⟩ (ih _)
-
-theorem exists_uniform (r : ℕ) (pos : 0 < t) : ∃ e, ∀ h, Edges r h → t • X.H ≤ h → Grows X.toPads h e := by
-  obtain ⟨e, grows⟩ := exists_zonotope X r
-  obtain ⟨c, big⟩ := exists_nat_gt (t⁻¹ + r)
-  have c0 : (0 : ℝ) < c := big.trans_le' (by positivity)
-  refine ⟨_, fun h ⟨φ, a, z, b⟩ low => (grows φ).compare X.axioms (c := c) (mod_cast c0) ((le_add_of_nonneg_of_le X.H_nonneg b).trans
-    (le_self_nsmul (add_nonneg X.H_nonneg (z.trans b)) (mod_cast c0.ne'))) fun δ p => ⟨1, X.𝒜_mono (a := 0) ?_ (by simpa using X.const_mem 1), isUnit_one⟩⟩
-  have : X.H + ∑ j, seg (φ j) ≤ (c : ℝ) • h := by
-    grw [← big.le, add_smul, (le_inv_smul_iff_of_pos pos).2 low, Finset.sum_le_card_nsmul _ _ _ fun j _ => a j, Nat.cast_smul_eq_nsmul, Finset.card_fin]
-  grw [this, smul_smul, div_mul_cancel₀ _ c0.ne', sub_self]
-
-theorem hasGraphs {G : Type} [AddCommGroup G] [Module ℚ G] [DecidableEq G] [Algebra ℚ K] [hard : RamanujanBound.IsHard (lin K)] {𝒰 : Ultrafilter I} {deg : I → G →+ Val E → ℝ} {H f : G} {φ a₁ a₂ a₃ a₄ a₅}
-    (pos : 0 < t) (h : ∀ᶠ i in 𝒰, Edges r (deg i H) ∧ t • X.H ≤ deg i H) :
-    letI T := Tower.mk 𝒰 K (fun _ => E) d (fun _ => X) deg H f φ a₁ a₂ a₃ a₄ a₅; HasGraphs T.ρ T.Pos atTop T.h T.pencil := by
-  let T := Tower.mk 𝒰 K (fun _ => E) d (fun _ => X) deg H f φ a₁ a₂ a₃ a₄ a₅
-  refine Tower.Grows.hasGraphs (T := T) ((exists_uniform X (r + 1) pos).imp fun e grows => .of_forall fun J => h.mono fun i h => ?_) hard.out.choose_spec
-  rw [map_add, T.deg_smul, Rat.cast_inv, Rat.cast_natCast, ← T.seg_eq]
-  exact grows _ (h.1.add (edges_seg _)) (le_add_of_le_of_nonneg h.2 (Toric.seg_nonneg _))
-
 theorem vol_nsmul_seg (p : IsPolytope h) (φ : E) (n : ℕ) : X.vol (h + n • seg φ) = X.vol h + n * (X.vol (h + seg φ) - X.vol h) := by
   have shift (D) (φ : E) : X.vol (fun G => D G + G φ) = X.vol D := by rw [Pads.vol, ← X.map_Γ, gauge_map_eq _ (injective_act X (X.unit.val_isUnit φ))]; rfl
   induction n using Nat.twoStepInduction with
@@ -98,10 +71,5 @@ variable [Algebra ℚ K]
 
 abbrev Legs.tower : Tower I (ℚ × ℚ) := .of X 𝒰 _ _ (fun _ => by have := X.polytope; fun_prop)
   (fun i => ⟨1, one_pos, (one_smul ..).trans_le (le_add_of_le_of_nonneg (le_self_nsmul X.H_nonneg (c i).ne_zero) (Toric.seg_nonneg _))⟩) (l.huge S fast)
-
-theorem Legs.hasGraphs [RamanujanBound.IsHard (lin K)] : letI T := l.tower S fast; HasGraphs T.ρ T.Pos atTop T.h T.pencil :=
-  have ⟨r, e⟩ := exists_edges X.polytope X.H_nonneg
-  Growth.hasGraphs X (r := r + 1) one_pos <| .of_forall fun i => by
-    simpa using And.intro ((e.nsmul (c i)).add (edges_seg ((S i : ℕ) • ψ))) (le_add_of_le_of_nonneg (le_self_nsmul (a := X.H) X.H_nonneg (c i).ne_zero) (Toric.seg_nonneg ((S i : ℕ) • ψ)))
 
 end FormsAsCovers.Sheaf.Growth

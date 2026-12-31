@@ -139,42 +139,4 @@ theorem inVanishingRange {R : OrderWithModulus F} {μ : ℝ} (hμ : 1 ≤ μ)
 
 variable [HasSmallInterpolants F]
 
-theorem inVanishingRange_top
-    (small : Y ^ (2 ^ 13 * ((s + 3) ^ 2 * a * n)) * (Λ + degreeDiscrError F 2) ≤ H) :
-    InVanishingRange (.top F) a s n Y Λ H := by
-  have one_le := one_le_degreeDiscrError F 2
-  refine inVanishingRange hn hY ha hΛ large one_le (HasSmallInterpolants.top n) small ?_
-  have eight_le : 8 ≤ Y ^ (2 ^ 13 * ((s + 3) ^ 2 * a * n)) := by
-    grw [← Nat.le_self_pow (by positivity [ha.1.pos]), ← hY, pow_add, ← n.one_le_two_pow]
-    norm_num
-  grw [minkowskiThreshold_top, logDegreeRootDiscr_le_mul_degreeDiscrError F two_pos, ← small, ← hΛ,
-    zero_add, ← Nat.cast_pow, ← eight_le, Nat.cast_ofNat]
-
-omit hY ha large in
-theorem inVanishingRange_of_pow_mul_le {b y κ : ℕ} (hb : n + 8 ≤ b) (ha : a ∈ Set.Ioc s b)
-    (hy : 2 ≤ y) (hκ : b ^ 18 ≤ κ) (large : y ^ κ * (Λ + degreeDiscrError F κ) ≤ H) :
-    InVanishingRange (.top F) a s n ((y ^ b) ^ 2) Λ H := by
-  obtain ⟨lt_a, a_le⟩ := ha
-  have nine_le : 9 ≤ b := by omega
-  have pow_le {c} (hc : c ≤ 2 ^ 35) :
-      (((y ^ b) ^ 2 : ℕ) : ℝ) ^ (c * ((s + 3) ^ 2 * a * n)) ≤ y ^ κ := by
-    rw [← pow_mul, Nat.cast_pow, ← pow_mul]
-    exact pow_le_pow_right₀ (mod_cast by omega) <| calc
-      _ ≤ b * 2 * (2 ^ 35 * ((2 * b) ^ 2 * b * b)) := by gcongr <;> omega
-      _ ≤ 9 ^ 13 * b ^ 5 := by linarith [(b ^ 5).zero_le]
-      _ ≤ κ := by grw [Nat.pow_le_pow_left nine_le, ← pow_add, hκ]
-  have exponent_le : logDegreeExponent n ≤ κ :=
-    calc 2 ^ 30 * n ^ 2 ≤ 9 ^ 16 * b ^ 2 := by gcongr ?_ * ?_ ^ 2 <;> omega
-      _ ≤ κ := by grw [nine_le, ← pow_add, hκ]
-  have two_le : 2 ≤ κ := (Nat.one_lt_pow (by omega) (by omega)).trans_le hκ
-  have le_Y : 2 ^ b ≤ (y ^ b) ^ 2 :=
-    (Nat.pow_le_pow_left hy b).trans (Nat.le_self_pow two_ne_zero _)
-  have one_le := one_le_degreeDiscrError F κ
-  refine inVanishingRange_top hn ((Nat.pow_le_pow_right two_pos hb).trans le_Y)
-    ⟨lt_a, a_le.trans (b.lt_two_pow_self.le.trans le_Y)⟩ hΛ ?large ?small
-  case large =>
-    grw [← large, one_add_log_pow_le_degreeDiscrError, degreeDiscrError_mono F exponent_le,
-      pow_le le_rfl, ← hΛ, zero_add]
-  case small => grw [degreeDiscrError_mono F two_le, pow_le (by norm_num), large]
-
 end WittVanishing

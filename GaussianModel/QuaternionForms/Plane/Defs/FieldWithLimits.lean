@@ -66,11 +66,4 @@ instance : CommGroup (Spot E) where
 
 end Spot
 
-open HasLimits in
-structure IsAutomorphism {E : Type} [VField E] [HasLimits E] (σ : E →ᵥ E) : Prop where
-  const {c : E} : c ∈ consts E → σ c = c
-  spot (x : Spot E) : σ (algebraMap _ E x.val) = algebraMap _ E x.val
-  term (L : Stage) : σ '' range (chain.incl L) = range (chain.incl L)
-  lim (L : Stage) (a b : ℕ → (chain (E := E)).term L) : (∀ n, σ (chain.incl L (a n)) = chain.incl L (b n)) → σ (chain.lim L a) = chain.lim L b
-
 end QuaternionForms

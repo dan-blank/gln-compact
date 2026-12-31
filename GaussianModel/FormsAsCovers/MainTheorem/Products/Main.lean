@@ -133,20 +133,4 @@ theorem exists_signal_le : ∃ (B : ℝ) (G : Point) (κ : Type) (_ : Fintype κ
   rw [← mul_assoc β₀, eqβ]
   linarith [best ψ, mul_le_mul_of_nonneg_left large βp.le, mul_le_mul_of_nonneg_left large (mul_nonneg βp.le Bp)]
 
-theorem exists_signed_le : ∃ B ≥ (0 : ℝ), ∃ G : Point, ∀ r : ℕ, ∀ᶠ q in atTop, ∀ A, ∃ C₀ ≥ (1 : ℝ), ∀ᶠ ε in 𝓝[>] 0,
-    ∀ {P ι : Type} [Divisors P] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {𝓢 τ₁ t₂ τ₂ β c ν}, F.r₁ = r → F.IsFull → HasRoofs X F.n₀ →
-      HasPieces F 𝓢 τ₁ t₂ τ₂ β q C₀ ε → 0 < β → (∀ ψ, F.Bounds (grid q 1 0 1) (τ₁ ψ) A) →
-      IsAffineTestFamily F 𝓢 τ₁ t₂ τ₂ → HasLifts F θ m N c ν → ∀ e ≤ d, ∀ C, ∀ᶠ δ in 𝓝[>] 0, ∀ (E : Bool → Stage F) (s : ℝ),
-        (∀ σ, IsCone (E σ) e C δ ∧ IsWellBehaved ν (E σ) t₂ ∧ Sub.size (⊤ : (E σ).Sub) G ≤ s) → ∀ ψ S,
-          (∀ g, Tendsto (fun n => signal ν (E true) (τ₂ ψ) g n - signal ν (E false) (τ₂ ψ) g n) F.𝒰 (𝓝 S)) → |S| ≤ β * B * (1 + (∑ k, |c k|) * s) := by
-  obtain ⟨B, G, κ, _, w, t, Bp, one, h⟩ := exists_signal_le d step m N
-  refine ⟨2 * B, by positivity, G, fun r => (h r).mono fun q h A => (h A).imp fun C₀ => And.imp_right (·.mono fun ε h => ?_)⟩
-  intro P ι _ X H F 𝓢 τ₁ t₂ τ₂ β c ν first full roofs pieces βp bounds tests lifts e low C
-  filter_upwards [h first full roofs pieces βp bounds tests lifts e low C] with δ h E s k ψ S lim
-  choose T a b using fun σ => h (E σ) (k σ).1 (k σ).2.1 ψ
-  have l σ : |∑ i, w i * T σ i| ≤ β * B * (1 + (∑ k, |c k|) * s) := (b σ).trans (by gcongr; exact (k σ).2.2)
-  have eq : S = ∑ i, w i * T true i - ∑ i, w i * T false i := by
-    simp only [← sum_sub_distrib, ← mul_sub, fun i => tendsto_nhds_unique ((a true i).sub (a false i)) (lim _), ← sum_mul, one, one_mul]
-  rw [eq]; linarith [abs_sub (∑ i, w i * T true i) (∑ i, w i * T false i), l true, l false]
-
 end FormsAsCovers.Summit.Products

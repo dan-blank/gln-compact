@@ -186,10 +186,6 @@ theorem ev_comb (l : ‖x‖₊ < 1) (p k A r j) : S.π p ^ k * ev (comb A (S.Y 
 
 theorem val_eq (l : ‖x‖₊ < 1) (p k r c) : S.val k x p (r - pivot (S.kind p) + c) c = (S.mat p k x * (S.P p r).1) r c := by rw [← S.ev_comb l, comb_Y]; rfl
 
-theorem mat_eq (l : ‖x‖₊ < 1) (p k r j) : S.mat p k x r j = ∑ c, (S.P p r)⁻¹.1 c j * S.val k x p (r - pivot (S.kind p) + c) c := by
-  rw [mat, of_apply, Y, comb, ev_sum (fun _ _ => Subalgebra.smul_mem _ (by exact S.L_mem ..) _) l, Finset.mul_sum]
-  congr! 1; rw [ev_smul, mul_left_comm]; rfl
-
 theorem val_rest (l : ‖x‖₊ < 1) {p} (h : S.kind p = none) (k r c) : S.val k x p (r + c) c = S.mat p k x r c := by
   have := S.val_eq l p k r c
   rw [P, (S.exists_rows p r).choose_spec.1 h] at this; simpa [h, pivot] using this

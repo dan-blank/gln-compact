@@ -48,15 +48,6 @@ theorem Cells.box (h : 𝓥.Cells E a) : 𝓥.out.Box E a := fun ε e => by
   exact (h ε e).mono fun n h => ⟨_, (Product.isBox_of_isCell h (by have := 𝓥.unit_pos n; positivity)).mono
     (mul_le_mul_of_nonneg_left (min_le_left ..) e.le) (mul_le_of_le_one_right e.le (min_le_right ..)), by simp⟩
 
-theorem Cells.linear (h : 𝓥.Cells E a) (p : 0 ≤ a) : 𝓥.Linear E := by
-  refine ⟨h.box.even.rational, ∑ i, a i + 1, ?_⟩
-  obtain ⟨C, rfl, h⟩ := h
-  refine (h 1 one_pos).mono fun n h => ?_
-  have := 𝓥.unit_pos n
-  rw [Finset.prod_apply]
-  exact (Product.linear_of_isCell h (fun i => mul_nonneg (p i) this.le) (by positivity)).mono fun i => by
-    dsimp only; grw [min_le_left, Finset.single_le_sum (fun i _ => p i) (Finset.mem_univ i), add_mul]
-
 variable (𝓥) in
 theorem exists_cells_at {α : Type} [Countable α] {X : α → ∀ n, Sys (Ω n)} {Λ : α → ℝ} (x : ∀ j, 𝓥.out.Over (X j)) (l : ∀ j, 0 ≤ Λ j) (p : ∀ i, 0 < a i) :
     ∃ E κ, 𝓥.Cells E a ∧ (∀ n, 0 < κ n) ∧ ∀ j,
@@ -133,16 +124,6 @@ theorem exists_hull_eq (x : 𝓥.out.Over X) (p : ∀ i, 0 < a i) : ∃ E, 𝓥.
 private theorem nef_add_rulings (X : ∀ n, Sys (Ω n)) (p : 0 ≤ a) : Varieties.Nef (𝓥.out.cls X + ∑ i, a i • 𝓥.out.ruling i) :=
   .add (.cls _) (.sum fun i _ => .smul (p i) (𝓥.out.nef_ruling i))
 
-theorem tendsto_hilbert {t : ι → ℝ} (x : 𝓥.out.Over X) (h : ∀ᶠ n in 𝓥.𝒰, (𝓥.term n).Linear (X n) fun i => t i * 𝓥.unit n) (p : 0 ≤ a)
-    (l : ∏ i, (a i + t i) ≤ Λ) :
-    Tendsto (fun n => (𝓥.term n).hilbert (X n) (fun i => a i * 𝓥.unit n) / 𝓥.unit n ^ Fintype.card ι) 𝓥.𝒰 (𝓝 (𝓥.out.hullAt X a Λ)) := by
-  have le n : ∏ i, (a i * 𝓥.unit n + t i * 𝓥.unit n) ≤ Λ * 𝓥.unit n ^ Fintype.card ι := by
-    simpa [← add_mul, Finset.prod_mul_distrib] using mul_le_mul_of_nonneg_right l (pow_pos (𝓥.unit_pos n) _).le
-  have q n : 0 ≤ fun i => a i * 𝓥.unit n := fun i => mul_nonneg (p i) (𝓥.unit_pos n).le
-  obtain ⟨n, k⟩ := h.exists
-  exact (tendsto_hullAt x (nonneg_of_mul_nonneg_left ((k.prod_nonneg (q n)).trans (le n)) (pow_pos (𝓥.unit_pos n) _)) a).congr'
-    (h.mono fun n h => congrArg (· / _) (h.hull_eq (q n) (le n)))
-
 variable [Nonempty ι]
 
 theorem hullAt_pow_le (x : 𝓥.out.Rational X) (p : 0 ≤ a) (l : 0 ≤ Λ) :
@@ -157,29 +138,6 @@ theorem hullAt_pow_le (x : 𝓥.out.Rational X) (p : 0 ≤ a) (l : 0 ≤ Λ) :
     (mul_nonneg l (pow_pos (𝓥.unit_pos n) _).le) (mul_nonpos_of_nonpos_of_nonneg z (𝓥.unit_pos n).le))))).trans (𝓥.out.lim_const 0), zero_pow Fintype.card_ne_zero]
   exact mul_nonneg (Varieties.volume_nonneg n) (by positivity)
 
-theorem hullAt_slow (x : 𝓥.out.Rational X) (p : ∀ i, 0 < a i) : ∀ᶠ k in 𝓥.out.slow, ∀ Λ, 0 ≤ Λ →
-    (𝓥.out.scale k).hullAt (fun n => X n ^ k n) a Λ = min (𝓥.out.vol (𝓥.out.cls X + ∑ i, a i • 𝓥.out.ruling i)) Λ := by
-  have n := nef_add_rulings (𝓥 := 𝓥) X fun i => (p i).le
-  filter_upwards [Varieties.hull_slow_box x, x.slow, Varieties.up_cls x, eventually_all.2 𝓥.out.up_ruling, Varieties.volume_up n] with k h e up r v Λ l
-  obtain ⟨E, b : (𝓥.out.scale k).Box E a, f⟩ := exists_hull_eq (𝓥 := 𝓥.scale k) e.over p
-  refine (f Λ l).symm.trans ?_
-  rw [← Varieties.volume_eq_vol n, ← v]
-  have h := h E a 1 Λ b l
-  rw [pow_one, ← Varieties.volume_eq_vol (.cls _), Varieties.cls_mul e.rational b.even.rational, b.cls_eq] at h
-  simp only [map_add, map_sum, map_smul, up, r]; exact h
-
-theorem tendsto_hullAt_pow (x : 𝓥.out.Rational X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) :
-    Tendsto (fun m : ℕ => 𝓥.out.hullAt (X ^ m) (fun i => a i * m) (Λ * m ^ Fintype.card ι) / m ^ Fintype.card ι) atTop
-      (𝓝 (min (𝓥.out.vol (𝓥.out.cls X + ∑ i, a i • 𝓥.out.ruling i)) Λ)) := by
-  refine (closed_nhds_basis _).tendsto_right_iff.2 fun S ⟨n, c⟩ => ?_
-  have := eventually_of_slow (𝒰 := 𝓥.𝒰) (p := fun m n =>
-    (𝓥.term n).hull (X n ^ m) (fun i => a i * (𝓥.unit n * m)) (Λ * (𝓥.unit n * m) ^ Fintype.card ι) / (𝓥.unit n * m) ^ Fintype.card ι ∈ S) (by
-      filter_upwards [hullAt_slow x p, slow_pos] with k h q
-      have u : ∀ n, (𝓥.scale k).unit n = 𝓥.unit n * k n := 𝓥.out.unit_scale q
-      simp only [← u]; exact (tendsto_hullAt (𝓥 := 𝓥.scale k) (x.over.pows k) l a).eventually_mem (by rwa [out_scale, h Λ l]))
-  exact this.mono fun m h => c.mem_of_tendsto ((tendsto_hullAt (x.over.pow m) (by positivity) _).div_const _) (h.mono fun n h => by
-    simpa only [div_div, mul_assoc, ← mul_pow, mul_comm (m : ℝ), Pi.pow_apply] using h)
-
 end Products
 
 namespace Product
@@ -191,10 +149,6 @@ variable [Nonempty ι]
 
 theorem hull_pow_le (x : V.Fixed X) (p : 0 ≤ a) (l : 0 ≤ Λ) : V.hull X a Λ ^ Fintype.card ι ≤ V.vol X a * Λ ^ (Fintype.card ι - 1) := by
   rw [← family_hullAt]; exact Products.hullAt_pow_le x.rational p l
-
-theorem tendsto_hull_pow (x : V.Fixed X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) :
-    Tendsto (fun m : ℕ => V.hull (X ^ m) (fun i => a i * m) (Λ * m ^ Fintype.card ι) / m ^ Fintype.card ι) atTop (𝓝 (min (V.vol X a) Λ)) := by
-  simp only [← family_hullAt]; exact Products.tendsto_hullAt_pow x.rational p l
 
 end Product
 end Maass

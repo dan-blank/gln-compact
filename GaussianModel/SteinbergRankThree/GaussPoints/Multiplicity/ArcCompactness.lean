@@ -48,8 +48,4 @@ theorem exists_tendsto_arc (𝒰 : Ultrafilter α) (w : α → B.Arc) : ∃ w₀
     Tendsto (fun i => excMod θ ((w i).j Y) ((w i).x A)) 𝒰 (𝓝 (excMod θ (w₀.j Y) (w₀.x A))) := by
   simpa only [mul_one] using exists_tendsto_arc_scaled 𝒰 w (c := fun _ => 1) fun _ => one_pos
 
-theorem Arc.exists_scaled (w : B.Arc) {c : ℝ} (p : 0 < c) :
-    ∃ w₀ : B.Arc, ∀ (A : F.Sub Unit) (Y), ∀ θ > 0, excMod (θ * c) (w.j Y) (w.x A) = excMod θ (w₀.j Y) (w₀.x A) := by
-  simpa only [tendsto_const_nhds_iff] using exists_tendsto_arc_scaled (pure ()) (fun _ => w) fun _ => p
-
 end SteinbergRankThree.Gauss.Fibre

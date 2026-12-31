@@ -71,8 +71,6 @@ instance : One (Stock P) := ⟨Rel.one.st⟩
 
 lemma st_mul (T R : Rel P) : T.st * R.st = (T.mul R).st := rfl
 
-lemma st_one : (1 : Stock P) = Rel.one.st := rfl
-
 instance : CommMonoid (Stock P) where
   mul_assoc := by
     rintro ⟨T⟩ ⟨R⟩ ⟨S⟩

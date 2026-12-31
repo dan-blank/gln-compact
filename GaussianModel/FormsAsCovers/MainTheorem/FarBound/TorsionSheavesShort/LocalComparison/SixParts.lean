@@ -65,8 +65,4 @@ theorem sums_six {L : ℕ} (far : (numbers r).N < L) {𝒰 𝒩} (sub : D.charts
     mul_assoc, ← mul_sum, sum_const, card_univ, Fintype.card_fin]
   ring
 
-theorem below_of_near {u v : ∀ V : Values, 𝔸.Mod V.R → ℝ} (pos : 0 ≤ a) (near : ∀ V Y, D.Has Y → u V Y - v V Y ≤ a * size D.h Y) (x y) :
-    (Worlds.Part.mk D (fun V Y => u V Y - huge r * a * lean D.h Y) x).family.Below (Worlds.Part.mk D v y).family :=
-  Worlds.Part.below _ _ rfl pos fun V Y k => by linarith [near V Y k]
-
 end FormsAsCovers.Summit.Far.Lift

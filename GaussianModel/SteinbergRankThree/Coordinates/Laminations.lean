@@ -63,8 +63,6 @@ instance : Countable Aff := (show Function.Injective fun a : Aff => (a.lin, a.sh
 
 @[simp] theorem ofShift_zero : ofShift 0 = 1 := rfl
 
-theorem ofShift_add (d e : D) : ofShift (d + e) = ofShift d * ofShift e := Aff.ext (by simp) (by simp)
-
 theorem ofLin_mul_ofShift : ofLin a.lin * ofShift a.shift = a := Aff.ext (by simp) (by simp)
 
 instance : SMul Aff AffineTransversal := ⟨fun a x => (a.lin • x.1, addr a.shift * x.1.1 + x.2)⟩

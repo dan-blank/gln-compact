@@ -50,9 +50,6 @@ theorem To.inf (t : A.To Λ W X Y) (t' : A.To Λ W X' Y') : A.To Λ W (fun n => 
 theorem To.mem {P : Class L} (t : A.To Λ W X Y) (a : ∀ n, (A.chart n).ChartInClasses P P) (x : ∀ n j, P (X n j)) : Λ.cls (fun _ => P) Y :=
   ⟨_, t.lim, fun n => Chart.pull_mem _ (a n) (x n)⟩
 
-theorem To.on (t : A.To Λ W X Y) (l : A.sites ⊆ S) (x : ∀ n j, On S (X n j)) : On S Y :=
-  Λ.on_of_to t.lim fun n => Chart.pull_mem _ (Chart.in_on _ (A.sites_eq n ▸ l)) (x n)
-
 namespace Fits
 variable (h : A.Fits 𝒰 K W)
 include h
@@ -105,11 +102,6 @@ theorem of_le' (t : Λ.To Z Y) (l : ∀ n, Z n ≤ (A.chart n).pull (X n)) (x : 
     (r : Tendsto (fun n => (W n).exc (X n) (W n).bot) 𝒰 (𝓝 (rk Y))) : A.To Λ W X Y := h.of_le t l (fun n => (x n).3) x (fun _ => inf_le_left) r
 
 theorem bot : A.To Λ W (fun n => (W n).bot) (⊥ : L'.Sub ι) := h.of_le' Λ.to_bot (by simp) (fun n => (h.off n).has_bot) (by simp [Pieces.exc_eq_zero_of_le₃])
-
-theorem sup (t : A.To Λ W X Y) (t' : A.To Λ W X' Y') : A.To Λ W (fun n => X n ⊔ X' n) (Y ⊔ Y') := by
-  refine h.of_le' (t.lim.sup t'.lim) (fun n => sup_le (Chart.pull_mono _ le_sup_left) (Chart.pull_mono _ le_sup_right)) (fun n => (t.has n).sup (t'.has n)) ?_
-  simp only [← (W _).excess_add₂ (t'.has _).1 le_sup_right]
-  simpa [Pieces.exc, exc] using (h.tendsto_excess₂ t t').add (h.tendsto_rk t')
 
 theorem comap (t : A.To Λ W X Y) (f : Mat κ ι) : A.To Λ W (fun n j => (X n j).comap f ⊓ (W n).top j) (Y.comap f) :=
   ⟨fun n => (t.has n).comap (h.off n) f, inf_top_eq (Y.comap f) ▸ ((t.lim.comap f).inf h.top.lim).congr (.of_forall fun n => by
@@ -201,13 +193,6 @@ theorem exists_best (t : A.To Λ W X Y) (b : ∀ n j, Bdl (X n j)) (l : ∀ᶠ n
   have := (U n).2.tails (h.off n) (η := η / 4) w₀ (by positivity) (le_trans (by linarith) w₁) fun V v k => by
     linarith [low V v (((W n).dist_triangle V (U n).1 _).trans (by linarith))]
   linarith [(f n).le_ht (tU.off n) (U n).2.1 (U n).2.2 (bU n) (z.bdl n) w₀, low _ (U n).2 (by linarith)]
-
-theorem ht_le_iff {B : ℝ} (t : A.To Λ W X Y) (b : ∀ n j, Bdl (X n j)) (l : ∀ᶠ n in 𝒰, (W n).ht (X n) ≤ B) :
-    ht Y ≤ C ↔ ∀ δ > 0, ∀ᶠ n in 𝒰, ∃ Z, (W n).Has (On A.auxᶜ ⊓ Bdl) Z ∧ (W n).dist Z (X n) ≤ δ ∧ (W n).ht Z ≤ C + δ := by
-  refine ⟨fun k δ p => ?_, fun k => (h.ht_le_of_near t k).2⟩
-  obtain ⟨U, u⟩ := h.exists_best t b l
-  filter_upwards [(h.tendsto_dist u.toTo t).eventually_le_const (u := δ) (by simpa), u.tendsto_ht.eventually_le_const (u := C + δ) (by linarith)]
-    with n x y using ⟨_, u.has_on_inf_bundle u.isBundleEntry₂ n, x, y⟩
 
 theorem tendsto_h0 (t' : A.Best Λ W X' Y') (t : A.Best Λ W X Y) (l : X' ≤ X) (s : S.Countable) (o' : ∀ n j, On S (X' n j)) (o : ∀ n j, On S (X n j))
     (w : ℝ) : Tendsto (fun n => (W n).h0 (X' n) (X n) w) 𝒰 (𝓝 (h0 Y' Y w)) := by

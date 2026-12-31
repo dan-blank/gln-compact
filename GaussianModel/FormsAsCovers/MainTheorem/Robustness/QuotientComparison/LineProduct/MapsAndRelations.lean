@@ -44,19 +44,4 @@ end
 
 variable {M : ι → Y.Mod H} {R : ∀ a, Submodule Y.Cᵐᵒᵖ ((total M).obj a)} {𝓑 : Set ℝ} {ε : ℝ}
 
-variable (Y) in
-noncomputable def nearIn (S : Set X.F) (D : P → ℝ) : Filter Y.Fn := Y.nearby D ⊓ 𝓟 (ground Y '' S)
-
-theorem Tied.rel {S S'} (h : Tied R (T.mid p) (T.mid Z) (nearIn Y S <| · • (T.mid Z).1) 𝓑 ε (T.mid a)) (sub : ∀ f ∈ S', T.ψ (Y.line.change.hom f) ∈ Y.change.hom '' S)
-    (t : ∀ b ∈ 𝓑, letI c := T.mid (a + b • Z); (∀ j, tame (M j) c = ⊤) ∧ ∀ k, ∀ v ∈ R c, Over.mul (total M) c c (Y.const (oddConst Y k)) v ∈ R c) :
-    Tied (T.rel R) p Z (nearIn Y.line S' <| · • Z.1) 𝓑 ε a := by
-  have lim (e : ℝ) : Tendsto T.fn (nearIn Y.line S' (e • Z.1)) (nearIn Y S (e • (T.mid Z).1)) := (T.tendsto_fn _).inf <| tendsto_principal_principal.2 <|
-    forall_mem_image.2 fun f m => (sub f m).imp fun _ => .imp_right fun e => (congrArg Y.embed e).trans (T.fn_embed _).symm
-  exact ⟨fun b m j => (T.rift_restrict_relation (t b m).1 ((t b m).2 _) j).trans (h.1 b m j),
-    fun b m b' m' l δ z => (h.2 b m b' m' l δ z).imp fun _ => .imp_right fun k => ((lim _).eventually k).mono fun _ => T.obeys_rel⟩
-
-theorem PolarisedCircleProduct.const_rel {c} (h : ∀ v ∈ R (T.mid a), Over.mul (total M) _ _ (Y.const (ev <| c ·)) v ∈ R (T.mid a)) : ∀ v ∈ T.rel R a, Over.mul _ a a (Y.line.const c) v ∈ T.rel R a :=
-  fun v m => mem_of_eq_of_mem (s := R (T.mid a)) (T.into_mul (const_mem_sub (Y := Y.line) c a) (const_mem_sub (Y := Y) (ev <| c ·) _)
-    (by rw [T.fn_const, ← fn_toEven]; exact congrArg _ (funext fun _ => map_ev ..)) v) (h _ m)
-
 end FormsAsCovers.Summit.Robustness.Link

@@ -80,9 +80,6 @@ theorem tendsto (p : Presents l Y B D F b) (near : Tendsto (fun j => (Y j).gauss
 theorem tendsto_far {x} (k : HasNumber l Y Z q A D x) : Tendsto (fun j => (Y j).far q D E (A j) (Z j)) l (𝓝 x) := by
   obtain ⟨_, _, p, -, t⟩ := k; simpa using t.sub (h.tendsto p).2
 
-theorem hasNumber {x} (t : Tendsto (fun j => (Y j).far q D E (A j) (Z j)) l (𝓝 x)) : HasNumber l Y Z q A D x :=
-  let ⟨_, p, r⟩ := h.out; ⟨_, _, p, r, by simpa using (h.tendsto p).2.add t⟩
-
 theorem near (k : Presented q D F l Y Z B) (t : Tendsto (fun j => (Y j).gauss.mean fun y => dist (B j y) (A j y)) l (𝓝 0)) :
     Tendsto (fun j => (Y j).far q D F (B j) (Z j) - (Y j).far q D E (A j) (Z j)) l (𝓝 0) := by
   obtain ⟨_, p, -⟩ := k.out; simpa using (h.tendsto p t).2.sub (k.tendsto p).2

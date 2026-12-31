@@ -22,9 +22,6 @@ variable (Q c) in
 theorem lift_cases (p) : (∃ q : Q, Limit.chain q = c p ∧ ∀ u, lift c u p = u q) ∨ (¬∃ q : Q, Limit.chain q = c p) ∧ ∀ u : Q → ℝ, lift c u p = 0 :=
   (em _).imp (fun h : ∃ _, _ => h.imp fun _ e => ⟨e, lift_eq e⟩) fun h => ⟨h, fun _ => Function.extend_apply' _ _ _ h⟩
 
-theorem lift_op {ι : Type*} (f : (ι → ℝ) → ℝ) (h : (f fun _ => 0) = 0) (u : ι → Q → ℝ) (p) : lift c (fun q => f (u · q)) p = f fun i => lift c (u i) p := by
-  obtain ⟨_, -, e⟩ | ⟨-, e⟩ := lift_cases Q c p <;> simp only [e, h]
-
 theorem lift_add (u v : Q → ℝ) : lift c (u + v) = lift c u + lift c v := funext fun p => by
   obtain ⟨_, -, e⟩ | ⟨-, e⟩ := lift_cases Q c p <;> simp [e]
 

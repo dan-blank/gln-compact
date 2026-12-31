@@ -25,11 +25,6 @@ theorem IsValue.mono {X : F.Sub ι} {Y δ} (h : IsValue p ε X Y) (l : ε ≤ δ
 theorem emb_inf (σ : SitedFieldEmbedding Ω Ω') {α : Type} (s : Finset α) (X : α → Ω.Sub ι) : σ (s.inf X) = s.inf fun a => σ (X a) :=
   Finset.apply_inf_eq_inf_comp (σ ·) (by simp) (by simp)
 
-theorem emb_meet (σ : SitedFieldEmbedding Ω Ω') (X : J → F.Sub ι) (C) : σ (meet b e X C) = meet (σ.comp b) (σ.comp <| e ·) X C := by simp [meet, emb_inf]
-
-theorem inf_equiv {α : Type*} [SemilatticeInf α] [OrderTop α] (π : J' ≃ J) (f : J → α) : Finset.univ.inf (f <| π ·) = Finset.univ.inf f := by
-  rw [← Finset.univ_map_equiv_to_embedding π, Finset.inf_map]; rfl
-
 def Keeps (p : SitedFieldEmbedding F (FieldUltrapower 𝒲 K)) (α : SitedFieldEmbedding F F) (β : SitedFieldEmbedding K K) : Prop :=
   ∀ ⦃ι : Type⦄ [Finite ι] (X : F.Sub ι) (C), rk (p (α X) ⊓ udiag 𝒲 K (β C)) = rk (p X ⊓ udiag 𝒲 K C)
 
@@ -37,10 +32,6 @@ theorem Keeps.isValue {α β} (h : Keeps p α β) (onto : Function.Surjective fu
   onto.forall.trans (forall_congr' fun C => by rw [h, show rk (β Y ⊓ β C) = rk (β (Y ⊓ C)) from congrArg rk (by simp), β.toEmb.rk_eq])
 
 namespace IsFree
-
-theorem map_iff (σ : SitedFieldEmbedding Ω Ω') : IsFree p (σ.comp b) (σ.comp <| e ·) ↔ IsFree p b e := by
-  have same {ι : Type} [Finite ι] (X : J → F.Sub ι) (C) : rk (meet (σ.comp b) (σ.comp <| e ·) X C) = rk (meet b e X C) := by rw [← emb_meet]; simp
-  constructor <;> exact fun h => ⟨fun v C => by simpa only [same] using h.le v C, fun X C z => by simpa only [same] using h.ge X C z⟩
 
 theorem zero [IsEmpty J] : IsFree p b e := ⟨by simp [meet], fun _ _ z => ⟨isEmptyElim, isEmptyElim, by simp [meet, z.le]⟩⟩
 
@@ -67,13 +58,6 @@ theorem rk_eq (h : IsFree p b e) (h' : IsFree p b' e') (X : J → F.Sub ι) (C) 
   obtain ⟨Y, v, l⟩ := h.ge X C z
   obtain ⟨Y', v', l'⟩ := h'.ge X C z
   exact abs_sub_le_iff.2 ⟨by linarith [h.le v' C], by linarith [h'.le v C]⟩
-
-theorem reindex (h : IsFree p b e) (π : J' ≃ J) : IsFree p b (e <| π ·) := by
-  have same {ι : Type} [Finite ι] (X : J' → F.Sub ι) (C) : meet b (e <| π ·) X C = meet b e (X <| π.symm ·) C := by simp [meet, ← inf_equiv π]
-  refine ⟨fun v C => ?_, fun X C z => ?_⟩
-  · simpa only [same, inf_equiv, Fintype.card_congr π] using h.le (v <| π.symm ·) C
-  · obtain ⟨Y, v, l⟩ := h.ge (X <| π.symm ·) C z
-    exact ⟨(Y <| π ·), fun j => by simpa using v (π j), by rwa [same, inf_equiv]⟩
 
 theorem twist (h : IsFree p b e) {α : J → SitedFieldEmbedding F F} {β : SitedFieldEmbedding K K} (keeps : ∀ j, Keeps p (α j) β) (onto : ∀ {ι : Type} [Finite ι], Function.Surjective fun C : K.Sub ι => β C) :
     IsFree p (b.comp β) fun j => (e j).comp (α j) := by

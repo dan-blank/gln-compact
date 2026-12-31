@@ -140,15 +140,4 @@ theorem _root_.RamanujanBound.Variety.RegularSeq.exists_d_eq {n : ℕ} {s : Fin 
     exact (Koszul.d_comp _ f b').symm.trans ((congrArg _ hu.symm).trans ((map_smul _ u.1 b).trans (congrArg _ e)))
   exact ⟨_, (v * u).2, v.1 • b', by rw [map_smul]; exact hv.trans (mul_smul v.1 u.1 c).symm⟩
 
-theorem _root_.RamanujanBound.Variety.RegularSeq.exactOn_koszulD {n : ℕ} {s : Fin n → X.Form} (h : X.RegularSeq M (.ofFn fun i => (s i).val))
-    (hp : p + 1 ≠ n) : X.ExactOn .univ (M.koszulD s p).hom (M.koszulD s (p + 1)).hom :=
-  (X.exactOn_iff koszulD_koszulD).2 fun x _ c z =>
-    have ⟨a, ha, b, e⟩ := h.exists_d_eq x (koszulD_eq_zero.1 z) (pad_of_ne c (by simpa using hp.symm))
-    ⟨a, ha, exists_koszulD e⟩
-
-theorem _root_.RamanujanBound.Variety.RegularSeq.injOn_koszulD {n : ℕ} {s : Fin n → X.Form} (h : X.RegularSeq M (.ofFn fun i => (s i).val)) (hn : n ≠ 0) :
-    X.InjOn .univ (M.koszulD s 0).hom := X.injOn_iff.2 fun x _ c z =>
-  have ⟨a, ha, b, e⟩ := h.exists_d_eq x (koszulD_eq_zero.1 z) (pad_of_ne c (by simpa))
-  ⟨a, ha, smul_eq_zero_of_d e⟩
-
 end RamanujanBound.Variety.Mod

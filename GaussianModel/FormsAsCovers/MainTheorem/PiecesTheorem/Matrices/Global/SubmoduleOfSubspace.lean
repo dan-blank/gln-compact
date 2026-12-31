@@ -45,12 +45,6 @@ theorem blocks_conj {k : ρ → ℕ} (x y : ∀ r, Matrix (Fin (k r)) (Fin (k r)
   rw [mul_apply, Fintype.sum_sigma, Fintype.sum_eq_single c fun _ n => Finset.sum_eq_zero fun _ _ => by rw [blockDiagonal'_apply_ne _ _ _ n, mul_zero]]
   exact Finset.sum_congr rfl fun i _ => congrArg₂ _ (blockDiagonal'_mulVec x (fun r => m r.1 c r.2 i) r.1 r.2) (blockDiagonal'_apply_eq ..)
 
-theorem conj_pair [DecidableEq κ] {u v π : Matrix κ κ F} {p : Matrix Unit κ F} {q : Matrix κ Unit F} (inv : v * u = π) (idem : π * π = π) (pq : p * q = 1) (qp : q * p = u * π * v) :
-    p * u * (v * q) = 1 ∧ v * q * (p * u) = π := by
-  have e : u * (π * (v * q)) = q := by rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← qp, Matrix.mul_assoc, pq, Matrix.mul_one]
-  refine ⟨?_, by rw [Matrix.mul_assoc, ← Matrix.mul_assoc q, qp, mul_assoc, inv, ← mul_assoc, ← mul_assoc, inv, idem, idem]⟩
-  rw [← e, ← Matrix.mul_assoc v, inv, ← Matrix.mul_assoc π, idem, Matrix.mul_assoc, e, pq]
-
 theorem one_pushMat [Serves Y.C F] {a : ρ → Deg H} {k : ρ → ℕ} {𝒪} (Q : ∀ r, T.Frame L 𝒪 (a r) (k r)) (f) : blockDiagonal' (Q · |>.one) * pushMat Q Q f = pushMat Q Q f :=
   Matrix.ext fun r c => (blockDiagonal'_mulVec (Q · |>.one) (pushMat Q Q f · c) r.1 r.2).trans (congrFun₂ (one_mat (Q c.1) (Q r.1) (f r.1 c.1)) r.2 c.2)
 
@@ -112,57 +106,6 @@ variable {j : J →+* Up W.E} (h : W.Bounds j) {Φ : Up W.E →+* UltraPower B.E
   (const : ∀ c, N.κ c ∈ i.range)
 include h comp e const
 
-set_option maxHeartbeats 400000 in
-theorem exists_unfold : ∃ p q : (Σ r, Fin (k (deg r))) → J, p ⬝ᵥ q = 1 ∧ vecMulVec (j ∘ q) (j ∘ p) = (blockDiagonal' fun r => W.lift (R _ (G.isConvex r)).one) ∧
-    (∀ s u, i u = G.fold s → (j ∘ p) ⬝ᵥ W.lift (secMat (fun r => (R _ (G.isConvex r)).1) s) *ᵥ (j ∘ q) = j u) ∧
-      (N.diag fun r => (R _ (G.isConvex r)).V) *ᵥ (A.ι <| G.V · ()) = (Φ <| j <| q ·) := by
-  have block := ι_block (R := R) G.isConvex
-  have inv := diag_inv (R := R) G.isConvex
-  have mem (x r c) : N.diag (deg := deg) (k := k) x r c ∈ (Φ.comp j).range := by
-    simp only [diag, map_apply, blockDiagonal'_apply]; split; exacts [(h.const _).imp fun _ k => (congrArg Φ k).trans (comp _), N.Φ.map_zero ▸ zero_mem _]
-  obtain ⟨mu, mv⟩ := And.intro (mem fun r => (R _ (G.isConvex r)).U) (mem fun r => (R _ (G.isConvex r)).V)
-  generalize (N.diag fun r => (R _ (G.isConvex r)).U) = u at block inv mu; generalize (N.diag fun r => (R _ (G.isConvex r)).V) = v at block inv mv
-  have old {x} : x ∈ Set.range N.κ → A.ι x ∈ (Φ.comp j).range := fun ⟨c, k⟩ => (const c).imp fun y l => (e y).symm.trans (congrArg _ (l.trans k))
-  have mul {α β γ : Type} [Fintype β] (x : Matrix α β _) (y : Matrix β γ _) := Matrix.map_mul (f := A.ι.toRingHom) (L := x) (M := y)
-  obtain ⟨p, q, m, pq, qp, fold, val⟩ : ∃ (p : Matrix Unit (Σ r, Fin (k (deg r))) _) (q : Matrix (Σ r, Fin (k (deg r))) Unit _), (∀ r, p () r ∈ (Φ.comp j).range ∧ q r () ∈ (Φ.comp j).range) ∧
-      p * q = 1 ∧ q * p = u * (secMat (fun r => (R _ (G.isConvex r)).1) 1).map N.Φ * v ∧
-      (∀ s, A.ι (G.fold s) = (p * (u * (secMat (fun r => (R _ (G.isConvex r)).1) s).map N.Φ * v) * q) () ()) ∧ ∀ r, A.ι (G.V r ()) = q r () :=
-    ⟨G.U.map A.ι, G.V.map A.ι, fun r => (G.const r).imp old old, (mul G.U G.V).symm.trans (by rw [G.UV]; simp), (mul G.V G.U).symm.trans ((congrArg (Matrix.map · A.ι) G.VU).trans (block 1)),
-      fun s => by rw [← block]; exact congrFun₂ ((mul _ G.V).trans (congrArg (· * _) (mul G.U ((inner R).block deg s)))) () (), fun _ => rfl⟩
-  obtain ⟨whole, back⟩ := conj_pair inv (by simp only [secMat_one, ← Matrix.map_mul, ← blockDiagonal'_mul, Letters.Basis.idem]) pq qp
-  choose p' ep using fun c => show (p * u) () c ∈ (Φ.comp j).range from Subring.sum_mem _ (t := .univ) fun r _ => mul_mem (m r).1 (mu r c)
-  choose q' eq using fun r => show (v * q) r () ∈ (Φ.comp j).range from Subring.sum_mem _ (t := .univ) fun c _ => mul_mem (mv r c) (m c).2
-  have inj := (AddMonoidHomClass.isometry_of_norm _ (norm_hom Φ)).injective
-  simp only [RingHom.comp_apply] at ep eq; rw [secMat_one] at back
-  refine ⟨p', q', (AddMonoidHomClass.isometry_of_norm _ (norm_hom j)).injective (inj ?_), Matrix.ext fun r c => inj ?_, fun s t k => inj ?_, funext fun r => ?_⟩
-  · simp only [dotProduct, map_sum, _root_.map_mul, ep, eq, _root_.map_one, ← mul_apply, whole, one_apply_eq]
-  · rw [← blockDiagonal'_map _ _ (map_zero (up W.j)), map_apply, comp, ← map_apply (f := N.Φ) (M := blockDiagonal' _), ← back, mul_apply, Fintype.sum_unique, vecMulVec_apply, Φ.map_mul]; exact congrArg₂ _ (eq r) (ep c)
-  · rw [← e, k, fold, mul_assoc, ← Matrix.mul_assoc p, Matrix.mul_assoc (p * u), Matrix.mul_assoc _ v]
-    simp only [dotProduct, mulVec, map_sum, _root_.map_mul, Function.comp_apply, ep, eq, map_apply, comp]; rfl
-  exact (congrArg (v *ᵥ · <| r) (funext val)).trans (eq r).symm
-
-theorem exists_germ [IsChain Y deg] (clears : T.Clears) (fold : ∀ s, G.fold s ∈ i.range) (x : J) (pos : 0 < ε) : ∃ b z : Op A.L, IsUnit b ∧ ‖i x * b - z‖ ≤ ε ∧
-    ∀ s, ∃ t, (∀ y, t ∣ y ↔ z ∣ y ∧ z ∣ G.fold s * y) ∧ ∀ r, ∃ g : Germ W R (a := deg r) fun l => G.V ⟨r, l⟩ () * t, g.Φ = Φ := by
-  have fresh (s : Prime.blocks Y deg) (r c) : (T.room Set.countable_empty).Fresh (deg c + o) (deg r + o) (QuaternionForms.move T.free (s.1 r c)) :=
-    ⟨(Joins.isFree ⟨G.isConvex c, G.isConvex r, s.2 r c⟩ T o).1, (lies_move _ (Nominal.lies _)).mono fun _ ⟨t, _, e⟩ => not_not.2 ⟨t, id, e⟩, spread_mem s r c⟩
-  obtain ⟨p, q, pq, qp, val, back⟩ := exists_unfold G h comp i e const
-  obtain ⟨b, z, V, unit, near, count, all⟩ := h.exists_matches (fun r => (R _ (G.isConvex r)).1.1) (fun r => (R _ (G.isConvex r)).generates) pq qp clears x pos
-  have key {s u} (k : i u = G.fold s) := congrArg (op · • (j ∘ q)) (val s u k)
-  replace key {s u} (k : i u = G.fold s) := (show W.lift (pushMat _ _ (fresh s · · |>.free.maps M)) *ᵥ (j ∘ q) = _ by
-    rw [← vecMulVec_mulVec, qp, mulVec_mulVec, ← blockDiagonal'_map _ _ (map_zero (up W.j)), ← Matrix.map_mul, secMat_eq _ (fresh s · · |>.free), one_pushMat]).trans (key k)
-  refine ⟨i b, i z, unit.map i, by rwa [← i.map_mul, ← i.map_sub, norm_hom], fun s => ?_⟩
-  obtain ⟨u, val⟩ := fold s
-  obtain ⟨t, trims⟩ := exists_trimmed z u
-  obtain ⟨𝒵, stable, same⟩ := all _ u t (Plane.isLinear (fresh s)) (key val) (trims j)
-  refine ⟨i t, val ▸ trims i, fun r => ⟨⟨G.isConvex r, Φ, comp, fun l => j (q ⟨r, l⟩ * t), funext fun l => ?_, V, count, _, stable.map (Plane.isLinear fun _ : Unit => fresh 1 r), ?_⟩, rfl⟩⟩
-  · have k := congrFun back ⟨r, l⟩
-    rw [diag, blockDiagonal'_map _ _ N.Φ.map_zero, blockDiagonal'_mulVec] at k
-    simp only [Function.comp_apply, _root_.map_mul, ← k, mulVec, dotProduct, Finset.sum_mul, mul_assoc, e]; rfl
-  convert same.map (fun _ : Unit => (R _ (G.isConvex r)).1.1) fun _ c => (fresh 1 r c).free.maps M using 1
-  rw [← Mx.img_mul]; congr 1; ext l
-  have k := congrArg (· ⟨r, l.2⟩ * j t) (key (i.map_one.trans G.fold.map_one.symm))
-  simpa only [mulVec, dotProduct, Finset.sum_mul, mul_assoc, mul_apply, replicateCol_apply, _root_.map_mul, _root_.map_one, op_one, one_smul, pushMat, map_apply, of_apply, Function.comp_apply] using k.symm
-
 end
 
 set_option maxHeartbeats 800000 in
@@ -203,9 +146,6 @@ namespace Germ
 variable {x : Fin (k a) → Op A.L} (g : Germ W R x) (count : U.Countable)
 
 def span : ∀ b, Submodule Y.flat.Cᵐᵒᵖ (L.mod.obj b) := T.generic ((T.room count).span g.𝒵)
-
-omit [Serves Y.C F] in
-theorem saturated (b) : Saturated (g.span count b) := saturated_closure _
 
 omit [Serves Y.C F] in
 theorem torsion_le : T.generic ⊥ ≤ g.span count := generic_mono bot_le

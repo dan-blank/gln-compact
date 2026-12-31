@@ -177,9 +177,6 @@ theorem image {μ : Type} [Finite μ] {Φ : L.Sub μ} (q : V.Coef Φ) (i : Indep
 protected theorem reindex (e : ι ≃ κ) : V.Regular (Y.reindex e) (Y'.reindex e) :=
   h.image (Φ := (⊤ : L.Sub ι)) (Class.top _) .top_right .top_right _ 1 (fun _ => Class.reindex _) (by simp) (by simp [reindex_sup]) (by simp [reindex_inf])
 
-theorem inf_const (q : V.Coef Q) (i : Indep Y Q) (i' : Indep Y' Q) : V.Regular (Y ⊓ Q.pow ι) (Y' ⊓ Q.pow ι) :=
-  h.image q i i' (· ⊓ Q.pow ι) _ (fun _ _ => by in_class) (fun _ => rk_inf_pow) (fun _ _ => sup_inf_pow) fun _ _ _ => inf_right_comm ..
-
 protected theorem pack {Φ} (p : IsPacking Φ) (q : V.Coef Φ) (i : Indep Y Φ) (i' : Indep Y' Φ) : V.Regular (pack Φ Y) (pack Φ Y') :=
   have b {X : L.Sub ι} (i : Indep X Φ) := Indep.symm (Class.packBase (Apart X) i.symm)
   h.image q i i' _ _ (fun _ => Class.pack _ q) (fun _ i => p.packs.rk_pack (b i)) (fun _ _ i j => p.packs.pack_sup (b i) (b j)) fun _ _ i => p.packs.pack_inf_pow i _

@@ -37,8 +37,6 @@ def ofBig [BigLength Λ] : Gauge Λ where
     have := h _ (span_le.2 a) ⟨t, rfl⟩
     rwa [gap, map_span, ← Finset.coe_image, e] at this
 
-theorem ofBig_apply [BigLength Λ] (X Y : Submodule Λ M) : ofBig Λ X Y = gap X Y := rfl
-
 @[simp] theorem ofBig_bot [BigLength Λ] (X : Submodule Λ M) : ofBig Λ X ⊥ = moduleLength Λ X := moduleLength_map₂ _ (LinearMap.ker_eq_bot.1 (ker_mkQ _))
 
 variable (μ : Gauge Λ)

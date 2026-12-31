@@ -79,14 +79,4 @@ theorem Term.injective {K : Type} [OpField K] {size} (t : Term R split k c m f s
   change (t.cone.act a a 1).map _ *ᵥ _ = (t.cone.act a a 1).map _ *ᵥ _
   rw [← key, ← map_mul₂ (f := cornerAddHom Ψ l l) (g := cornerAddHom Ψ l l) _ (by simp [corner_mul_corner]), ← mulVec_mulVec, ← mulVec_mulVec]; exact congrArg _ e
 
-theorem mem_whole_iff [NeZero d'] {p : R'.Poles split} {e} (kept : F.IsKept p c m e) {Z : ∀ a : Deg H', Grand.Limit.IsConvex a.1 → Submodule _ ((R'.cone split c m).Row a)}
-    (rows : ∀ v, Grand.Variety.od e ∣ F.equiv split c m v ↔ ∀ i, v i ∈ (Z _ (F.isConvex i) : Submodule (Op (c.Λ m).L)ᵐᵒᵖ _))
-    (poles : ∀ {u y} (k : p.Mem u y) {a} l v, (R'.cone split c m).step (Model.Over.mem_step (p.sec k) a) v ∈ Z _ (Inner.Poles.joins k l).2 ↔ v ∈ Z a l)
-    {a} (reaches : Inner.Folding.Reaches deg p a) (l v) : v ∈ (F.whole p e).row a ↔ v ∈ Z a l := by
-  obtain ⟨i, u, y, k, rfl⟩ := reaches
-  obtain ⟨v, rfl⟩ := (Inner.Poles.bijective c m k (deg i)).2 v
-  have one (Z : ∀ i, Submodule (Op (c.Λ m).L)ᵐᵒᵖ ((R'.cone split c m).Row (deg i))) : (∀ j, Pi.single (M := fun i => (R'.cone split c m).Row (deg i)) i v j ∈ Z j) ↔ v ∈ Z i :=
-    (Function.forall_update_iff _ fun j x => x ∈ Z j).trans (and_iff_left fun _ _ => zero_mem _)
-  exact (F.step_iff k (F.isConvex i)).trans ((one _).symm.trans (kept.mem_iff.symm.trans ((rows _).trans ((one _).trans (poles k _ v).symm))))
-
 end FormsAsCovers.Summit.Prime.Lift

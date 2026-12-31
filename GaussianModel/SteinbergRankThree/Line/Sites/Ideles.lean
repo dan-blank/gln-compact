@@ -44,8 +44,6 @@ theorem toGL_eq_toGL : toGL v x = toGL v y ↔ arch x.1 = arch y.1 ∧ ∀ w ≠
 theorem toGL_eq_one : toGL v x = 1 ↔ arch x.1 = 1 ∧ ∀ w ≠ v, ev w x.1 = 1 := by simpa using toGL_eq_toGL (v := v) (x := x) (y := 1)
 theorem idele_ext (h : toGL v x = toGL v y) (k : ev v x.1 = ev v y.1) : x = y := Units.ext (adele_ext congr($h.1) k)
 @[simp] theorem toGL_π : toGL v (primeIdele v) = 1 := toGL_eq_one.2 ⟨by simp, fun _ => ev_primeIdele_ne⟩
-theorem lift_smul (t : (Away v)ˣ) (u) : adele (t • u : Away v) = (idele t).1 * adele u := adele_ext (v := v) (by simp [Units.smul_def]) (by simp)
-
 theorem exists_idele (v : Place K) (c : Class K) : ∃ x : Idele K, ‖ev v x.1‖ = 1 ∧ (x : Class K) = c := by
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c
   have z : (uniformiser v : K) ≠ 0 := (v.valuation K).ne_zero_iff.1 (by rw [valuation_uniformiser]; simp)
@@ -59,9 +57,6 @@ theorem isOpen_integral : IsOpen (integral v : Set (Away v)) := Ideles.isOpen_in
 theorem mem_integral_iff : z ∈ Ideles.integral K ↔ ‖ev v z‖ ≤ 1 ∧ proj v z ∈ integral v := by
   refine ⟨fun h => ⟨h v, fun w => ?_⟩, fun h w => ?_⟩ <;> obtain rfl | n := eq_or_ne w v
   exacts [by simp, (congrArg norm (Away.ev_proj n z)).trans_le (h w), h.1, (congrArg norm (Away.ev_proj n z)).ge.trans (h.2 w)]
-
-theorem mul_mem_integral {u' : Away v} (h : u ∈ integral v) (k : u' ∈ integral v) : u * u' ∈ integral v := (Ideles.integral K).mul_mem h k
-theorem addr_mem_integral (n : 𝓞 K) : addr v n ∈ integral v := (mem_integral_iff.1 (algebraMap_mem_integral n)).2
 
 theorem isCompact_integral {C : Set (mixedSpace K)} (h : IsCompact C) : IsCompact {u | Away.inf u ∈ C ∧ u ∈ integral v} :=
   Away.isClosedEmbedding_adele.isCompact_preimage (isCompact_cylinder h)
@@ -81,17 +76,12 @@ theorem adele_realAddr (a) : adele (realAddr v a) = withArch a 0 := adele_ext (A
 theorem realAddr_mem (a) : realAddr v a ∈ integral v := mem_integral.2 fun w => by simp
 @[fun_prop] theorem continuous_realAddr : Continuous (realAddr v) := Away.continuous_proj.comp (f := (withArch · 0)) (by fun_prop)
 
-theorem mul_realAddr (u : Away v) (a) : u * realAddr v a = realAddr v (Away.inf u * a) := Away.ext (by simp [← Away.inf_apply]) (by simp)
-
 variable (t u) (m : ℤ) (a : K)
 
 @[simp] theorem proj_site : proj v (site (idele t * primeIdele v ^ m) (adele u) a) = u + t • addr v a := by
   rw [site, map_add, proj_smul]; simp
 
 theorem arch_site : arch (site (idele t * primeIdele v ^ m) (adele u) a) = arch (adele (u + t • addr v a)) := by rw [← proj_site t u m, Away.arch_proj]
-
-theorem ev_site (h : w ≠ v) : ev w (site (idele t * primeIdele v ^ m) (adele u) a) = ev w (adele (u + t • addr v a)) := by
-  rw [← proj_site t u m, Away.ev_proj h]
 
 theorem norm_site_le : ‖ev v (site (idele t * primeIdele v ^ m) (adele u) a)‖ ≤ 1 ↔ a ∈ disc v m := by
   rw [mem_disc_iff_norm, ← inv_mul_le_one₀ (zpow_pos (pnorm_pos v) m), site, map_add, Away.ev_adele, zero_add, Units.val_mul, map_mul, map_mul, ev_idele,

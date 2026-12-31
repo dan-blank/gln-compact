@@ -52,11 +52,6 @@ theorem stable_ideal {K : Type} [OpField K] {d : ℕ} [NeZero d] {X : True.Polar
 theorem ideal_iSup {ι : Sort*} (N : SubquotientModule₂ 𝔻 R' Λ) (Z : ι → 𝔻 → Submodule Λ N.V) (D) : N.ideal A (fun D => ⨆ i, Z i D) D = ⨆ i, N.ideal A (Z i) D := by
   simp only [SubquotientModule₂.ideal, Submodule.map_iSup]; exact (iSup_congr fun _ => iSup_comm).trans iSup_comm
 
-theorem ideal_conj (k : 𝔻 → consts R) (e : ∀ p ∈ A, ∀ D, k D * π' (D - p.1) D p.2 = π (D - p.1) D p.2 * k (D - p.1)) (Z D) :
-    ((SubquotientModule₂.free const π').ideal A Z D).map (const (k D)) = (SubquotientModule₂.free const π).ideal A (fun D => (Z D).map (const (k D))) D := by
-  simp only [SubquotientModule₂.ideal, Submodule.map_iSup, ← map_comp, ← Module.End.mul_eq_comp, ← map_mul]
-  exact biSup_congr fun p m => by rw [e p m]
-
 theorem ideal_le_of {N : SubquotientModule₂ 𝔻 R' Λ} {Z} (h : N.Stable 𝓢 Z) (sub : A ⊆ 𝓢.all) (D) : N.ideal A Z D ≤ Z D := SubquotientModule₂.ideal_le_iff.2 fun _ m => h (Graded.mem_sub (sub m) D)
 
 end FormsAsCovers.Blur.ModuleRanks.Layer

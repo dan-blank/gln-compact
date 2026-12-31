@@ -167,9 +167,4 @@ theorem exists_card_sites_le (h : IsCompact S) : ∃ C : ℕ, ∀ (r : ℤ) u c 
       fun b _ a x a' y => h u _ _ (m a x.1).2 (m a' y.1).2 (by simpa using sub_mem x.2 y.2)
   · rw [card_centres, ← pow_add]; exact Nat.pow_le_pow_right (one_lt_pnorm v).le (by omega)
 
-theorem Embedding.exists_separated {E : Type} [NormedField E] (F : Embedding v E) (h : IsCompact S) :
-    ∃ δ > 0, ∀ u a b, u + addr v a ∈ S → u + addr v b ∈ S → a ≠ b → δ ≤ ‖F.pos a - F.pos b‖ :=
-  let ⟨r, h⟩ := (eventually_separated h).exists
-  ⟨_, zpow_pos F.base_pos r, fun u a b x y n => le_of_not_ge fun l => n (h u a b x y (F.norm_pos_sub_le.1 l))⟩
-
 end SteinbergRankThree.Line

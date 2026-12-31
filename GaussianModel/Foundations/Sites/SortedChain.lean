@@ -77,11 +77,6 @@ theorem map_sorted (f : α → β) (top : f ⊤ = ⊤) (bot : f ⊥ = ⊥) (sup 
     (X : ℕ → α) (j r) : f (sorted X j r) = sorted (fun i => f (X i)) j r :=
   sorted_rel (f · = ·) top bot (by simp_all) (by simp_all) (fun _ _ => rfl) r
 
-theorem _root_.GaloisConnection.l_sorted_le {l : α → β} {u : β → α} (gc : GaloisConnection l u) (X : ℕ → α) (j r) :
-    l (sorted X j r) ≤ sorted (fun i => l (X i)) j r :=
-  sorted_rel (l · ≤ ·) le_top gc.l_bot.le (fun h k => gc.l_sup.trans_le (sup_le_sup h k))
-    (fun h k => (gc.monotone_l.map_inf_le ..).trans (inf_le_inf h k)) (fun _ _ => le_rfl) r
-
 theorem sum_sorted_le (p : α → Prop) (f : α → ℝ) (sup : ∀ {a b}, p a → p b → p (a ⊔ b)) (inf : ∀ {a b}, p a → p b → p (a ⊓ b))
     (hf : ∀ {a b}, p a → p b → f (a ⊔ b) + f (a ⊓ b) ≤ f a + f b) (h : ∀ i < j, p (X i)) :
     ∑ r ∈ range j, f (sorted X j (r + 1)) ≤ ∑ i ∈ range j, f (X i) := by
@@ -154,12 +149,5 @@ theorem atLeast_map {τ : Type*} (e : τ ↪ σ) (s : Finset τ) : atLeast (s.ma
 theorem atLeast_insert [DecidableEq σ] {i : σ} (h : i ∉ s) :
     atLeast (insert i s) X (k + 1) = atLeast s X (k + 1) ⊔ (s.powersetCard k).sup fun t => t.inf X ⊓ X i := by
   simp [atLeast, powersetCard_succ_insert h, sup_union, Function.comp_def, inf_comm]
-
-theorem atLeast_le_sorted (X : ℕ → α) (j k) : atLeast (range j) X k ≤ sorted X j k := by
-  fun_induction sorted X j k with
-  | case1 | case2 => simp
-  | case3 j k h h' =>
-    rw [range_add_one, atLeast_insert (by simp)]
-    exact sup_le_sup h (Finset.sup_le fun t m => inf_le_inf_right _ ((le_sup (f := fun t => t.inf X) m).trans h'))
 
 end GaussianFoundations

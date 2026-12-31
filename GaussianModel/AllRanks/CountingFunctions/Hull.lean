@@ -76,11 +76,6 @@ theorem hull_sysMap (X : Sys Ω) (Λ : ℝ) : (sysMap σ X).hull k Λ = X.hull k
   · exact iInf_congr fun K => by rw [← σ.toEmb.excess_hom_eq N, ← σ.toEmb.excess_hom_eq _ A]; simp only [c _ K.2]
   · exact σ.toEmb.excess_hom_eq ..
 
-theorem isSub_sysMap (s : K.IsSub k X) : (sysMap σ K).IsSub k (sysMap σ X) := by
-  obtain ⟨C, N, A, m, l, rfl, rfl⟩ := s
-  simp only [sysMap_sys]
-  exact Sys.isSub_sys (by rwa [c C m]) (σ.toLax.mono l) _
-
 end
 
 namespace Scaling
@@ -100,8 +95,6 @@ theorem flow_flow (p : 0 < s) (q : 0 < t) (X : Sys Ω) : φ.flow s (φ.flow t X)
 theorem over_flow (t : ℝ) (x : X.Over k ⊤) : (φ.flow t X).Over k ⊤ := over_sysMap (fun _ => φ.emb_const t) x
 
 @[simp] theorem hull_flow (t : ℝ) (X : Sys Ω) (Λ : ℝ) : (φ.flow t X).hull k Λ = X.hull k Λ := hull_sysMap (fun _ => φ.emb_const t) ..
-
-theorem isSub_flow (t : ℝ) (s : K.IsSub k X) : (φ.flow t K).IsSub k (φ.flow t X) := isSub_sysMap (fun _ => φ.emb_const t) s
 
 theorem ent_flow [Complete Ω] (t : ℝ) (x : X.Over k ⊤) : ent k (φ.flow t X) = ent k X := ent_congr (φ.over_flow t x) x fun _ _ => φ.hull_flow ..
 

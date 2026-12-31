@@ -28,8 +28,6 @@ def exponents : AddSubgroup (Exponent (base n)) where
   neg_mem' := by simp
   add_mem' a b := (a.and b).mono fun _ h => map_add (exponent T full) .. ▸ add_mem h.1 h.2
 
-theorem eventually_mem (φ) : ∀ᶠ A in (chained T full).counted.models, φ ∈ exponents A := Counted.eventually_mem ..
-
 def monomials (Y : A.model.Over) : Monomials Y (chain T full) (exponents A) where
   x := AddChar.toMonoidHomEquiv.symm ((UltraPower.diag tripleUltrafilter).toRingHom.toMonoidHom.comp <| Y.change.hom.toRingHom.toMonoidHom.comp
     ((chained T full).counted.x.compAddMonoidHom ((exponent T full).comp (exponents A).subtype)).toMonoidHom).toHomUnits
@@ -37,8 +35,6 @@ def monomials (Y : A.model.Over) : Monomials Y (chain T full) (exponents A) wher
     obtain ⟨m, i⟩ := φ.2.exists
     convert isMonomial Y m ⟨_, i⟩ using 1
     exacts [funext fun p => (val_exponent T full p _).symm, Units.ext congr(UltraPower.diag tripleUltrafilter (Y.change.hom $((A.piece m).x ⟨_, i⟩))).symm]
-
-theorem val_monomials (Y : A.model.Over) (φ) : ((monomials A Y).x φ).1 = UltraPower.diag tripleUltrafilter (Y.change.hom ((chained T full).counted.x (exponent T full φ))) := rfl
 
 theorem val_half (p j) : T.val p (full.hom.exp (full.holds.half j)) = (T.place p).1.det.val (Total.legs (base n) (Pi.single j 1)) := by
   have e : Total.parts 𝓖 𝓗 S (full.hom.exp (full.holds.exp (Pi.single j 1))) = (0, 0, Pi.single j 1, 0) :=

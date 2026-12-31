@@ -126,16 +126,6 @@ theorem H_eq_zero_of_smul (hs : X.NoZero s) (h : ∀ (T : Finset σ), ∀ j < i,
   let _ := LinearOrder.lift' _ (Fintype.equivFin σ).injective
   (koszulExact_H hs (fun j _ l _ => .of_eq_bot fun T _ => h T j l (by omega)) (by omega)).eq_zero hc z
 
-theorem H_eq_bot_of_diagonal (S : X.System σ) {q : ℕ} (h : ∀ i ≥ q, (M.H i).deg (g - i • S.deg) = ⊥) (hi : q ≤ i) (n : ℕ) :
-    (M.H i).deg (g - i • S.deg + n • S.deg) = ⊥ := by
-  induction n generalizing i with
-  | zero => simpa using h i hi
-  | succ n ih =>
-    refine H_eq_bot_of_sub (s := S.form) S.irr_le fun T j _ e => ?_
-    convert ih (i := j) (by omega) using 2
-    simp only [System.form_deg, sum_const]
-    linear_combination (norm := module) e • S.deg
-
 theorem H_eq_bot_of_box (S : X.System σ) (h : ∀ n < Fintype.card σ, ∀ i, (M.H (i + 1)).deg (g + n • S.deg) = ⊥) (n i : ℕ) :
     (M.H (i + 1)).deg (g + n • S.deg) = ⊥ := by
   induction n using Nat.strong_induction_on generalizing i with | _ n ih =>

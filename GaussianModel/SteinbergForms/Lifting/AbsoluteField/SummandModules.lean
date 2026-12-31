@@ -131,9 +131,6 @@ def Maps (u : R) : Prop := ∀ a b, ∀ s ∈ A.hom a b, ∀ x z, ∑ y, τ.act 
 
 variable {ρ τ} {u : R}
 
-theorem Maps.of_commute (h : ∀ a b x y s, Commute (ρ.act a b x y s) u) : Maps ρ ρ u := fun a b s m x z => by
-  simp only [(h ..).eq, mul_assoc, ← mul_sum, ρ.mul_one m]
-
 variable (E) in
 theorem Maps.exists_hom (h : Maps ρ τ u) : ∃ f : ρ.on E ⟶ τ.on E, ∀ a x, f.app a ≫ (τ.frame E).ι a x = (ρ.frame E).ι a x ≫ E.hom u :=
   Presents.exists_hom _ _ _ fun a b s m x z => by simp [E.hom_comp, ← h a b s m]

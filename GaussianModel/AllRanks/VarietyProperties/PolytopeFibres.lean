@@ -51,19 +51,4 @@ theorem exists_seg : ∃ φ : Exponent n, ∀ c : Chain n, c.IsFixed → seg φ 
     rw [map_neg, ← h c f]
     obtain e | e := c.z_nonneg.lt_or_eq.imp (c.zFin_of_z_pos · v) (c.zInf_of_sharp ·.symm w) <;> simp [e, Chain.zFin_nonneg, Chain.zInf_nonneg]
 
-theorem polytope_zFin : ∃ Z, IsPolytope Z ∧ ∀ c : Chain n, c.IsFixed → Z c.val = c.zFin v :=
-  let ⟨φ, h⟩ := exists_seg v (Classical.arbitrary _); ⟨_, isPolytope_seg φ, fun c f => (h c f).1⟩
-
-theorem polytope_zInf : ∃ Z, IsPolytope Z ∧ ∀ c : Chain n, c.IsFixed → Z c.val = c.zInf w := by
-  obtain _ | ⟨⟨c⟩⟩ := isEmpty_or_nonempty (Chain n)
-  · exact ⟨0, .zero, isEmptyElim⟩
-  obtain ⟨φ, h⟩ := exists_seg c.prime w
-  exact ⟨_, isPolytope_seg (-φ), fun c f => (h c f).2⟩
-
-theorem polytope_z : ∃ Z, IsPolytope Z ∧ ∀ c : Chain n, Z c.val = c.z := by
-  obtain ⟨_, _, -, h⟩ := Limit.Build.exists_exponent (HasField.pos n).ne' 0
-  obtain ⟨φ, -, e⟩ := h (-(Real.log 2)⁻¹ • Chain.shrink 2 (Chain.origin n))
-  refine ⟨_, isPolytope_seg φ, fun c => show max (c.val φ) 0 = _ from ?_⟩
-  rw [← e, Chain.z, ← max_div_div_right (by positivity)]
-  simp [Chain.anomaly, div_eq_inv_mul]
 end Grand.Export

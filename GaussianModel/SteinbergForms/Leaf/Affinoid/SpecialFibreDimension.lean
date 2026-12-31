@@ -29,22 +29,6 @@ theorem exists_field [Algebra R A] (M : Submonoid A) (h : 0 ∉ M) : ∃ (E : Ty
 
 variable [SteinbergRankThree.Datum] [IsDomain R] [Algebra R A] [Algebra.FiniteType R A]
 
-omit [Finite ι] in
-theorem independent_option {q Q : Ideal A} [q.IsPrime] [Q.IsPrime] (l : q ≤ Q) (c : ↑ℓ ∈ q) {a} (m : a ∈ Q) (o : a ∉ q) {x : ι → A}
-    (h : ∀ F : MvPolynomial ι ℤ, F.map (Int.castRingHom (ZMod ℓ)) ≠ 0 → aeval x F ∉ Q) :
-    ∀ F : MvPolynomial (Option ι) ℤ, F.map (Int.castRingHom (ZMod ℓ)) ≠ 0 → aeval (Option.elim · a x) F ∉ q := by
-  have C (q : Ideal A) [q.IsPrime] (c : ↑ℓ ∈ q) : CharP (A ⧸ q) ℓ := (CharP.charP_iff_prime_eq_zero Fact.out).2 (Ideal.Quotient.eq_zero_iff_mem.2 c)
-  have := C q c; have := C Q (l c); let := ZMod.algebra (A ⧸ q) ℓ; let := ZMod.algebra (A ⧸ Q) ℓ
-  simp only [← Ideal.Quotient.eq_zero_iff_mem, map_aeval_int] at h m o ⊢
-  let φ : A ⧸ q →ₐ[ZMod ℓ] A ⧸ Q := ⟨Ideal.Quotient.factor l, RingHom.congr_fun (Subsingleton.elim ((Ideal.Quotient.factor l).comp (algebraMap ..)) _)⟩
-  have h : AlgebraicIndependent (ZMod ℓ) (φ ∘ fun i => x i) := independent_iff.2 (by convert! h)
-  convert! independent_iff.1 (((h.of_comp φ).option_iff_transcendental a).2 fun i => ?_) with F _ i
-  · cases i <;> rfl
-  obtain ⟨⟨r, i⟩, p, d⟩ := i.exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero o)
-  obtain ⟨F, rfl⟩ := (Algebra.adjoin_range_eq_range_aeval ..).le i
-  obtain rfl := h.eq_zero_of_aeval_eq_zero F ((MvPolynomial.comp_aeval_apply _ φ F).symm.trans (zero_dvd_iff.1 (m ▸ map_dvd φ d)))
-  simp [Subtype.ext_iff] at p
-
 theorem exists_independent (q : Ideal A) [q.IsPrime] (l : ↑ℓ ∈ q) {h} (o : h ∉ q) (H : ∀ Q : Ideal A, Q.IsPrime → ↑ℓ ∈ Q → h ∉ Q → q ≤ Q)
     (T : ∀ a ∉ q, ∃ y : ι → A, ∀ (F : MvPolynomial ι R) (m : ℕ), a ^ m * aeval y F = 0 → F = 0) :
     ∃ x : ι → A, ∀ F : MvPolynomial ι ℤ, F.map (Int.castRingHom (ZMod ℓ)) ≠ 0 → aeval x F ∉ q := by

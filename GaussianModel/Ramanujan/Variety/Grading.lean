@@ -42,9 +42,6 @@ theorem proj_eq_ite {m : M} (hm : m ∈ M.deg h) (g : X.G) : M.proj g m = if h =
   exacts [M.proj_of_mem (e ▸ hm), M.proj_of_ne hm e]
 
 theorem mem_iff_proj {m : M} : m ∈ M.deg g ↔ M.proj g m = m := ⟨M.proj_of_mem, fun e => e ▸ M.proj_mem g m⟩
-theorem deg_unique {m : M} (hg : m ∈ M.deg g) (hh : m ∈ M.deg h) (n : m ≠ 0) : g = h :=
-  by_contra fun e => n (by rw [← M.proj_of_mem hh, M.proj_of_ne hg e])
-
 theorem smul_mem' {m : M} {l : X.G} (ha : a ∈ X.deg g) (hm : m ∈ M.deg h) (e : g + h = l := by first | rfl | abel | module) :
     a • m ∈ M.deg l := e ▸ M.smul_mem ha hm
 

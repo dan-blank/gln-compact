@@ -88,42 +88,6 @@ theorem regular_snd {Ω} (a : Affinoid Ω) (sub : ∀ y ∈ Y, P y ⊆ Ω) : ∀
   have := norm_mul_le_of_le (b p m) (near p m)
   rwa [mul_sub, Pi.inv_apply, mul_inv_cancel₀ (norm_pos_iff.1 (one_pos.trans_le (l p m))), mul_div_cancel₀ _ N₀.ne', norm_sub_rev] at this
 
-theorem exists_peak {F} (a : F ∈ regular (total Y P) (coords n u k)) {r : ι → ℝ} (o : ∀ i, r i ∈ Ioc 0 1) {y z} (m : y ∈ Y) (i : z ∈ inner (P y) (ρ y) r)
-    {τ} (p : 0 ≤ τ) (l : τ < ‖F (y, z)‖) : ∀ᶠ N in atTop, ∃ g ∈ regular Y u, τ ^ N < ‖g y‖ ∧
-      ∀ y ∈ Y, ∀ B ≥ 0, (∀ z ∈ inner (P y) (ρ y) r, ‖F (y, z)‖ ≤ B) → ‖g y‖ ≤ B ^ N := by
-  obtain ⟨s, s₀, b, -⟩ := (eventually_least (θ := 1) (by simp) o).exists
-  obtain ⟨Z, A, H⟩ := h.exists_charts s₀ one_pos
-  obtain ⟨K, le, X, -⟩ := ((eventually_ge_atTop k).and H).exists
-  replace a : F ∈ regular (total Y P) (coords n u K) := regular.comp a (mapsTo_id _) fun j => coords_le h.saturated.le (coords_mono le (mem_ring _ j))
-  replace A (y) (m : y ∈ Y) := Agrees.inner (P := P y) (fun i z o => A y m i z (.inl o)) fun i => (b i).1
-  have C₀ := one_pos.trans_le ((X.split y m).one_le s)
-  have F₀ := p.trans_lt l
-  filter_upwards [((tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) ((div_lt_one F₀).2 l)).const_mul (2 * X.C s)).eventually_lt_const (u := 1) (by simp)] with N l
-  rw [div_pow, ← mul_div_assoc, div_lt_one (pow_pos F₀ N)] at l
-  obtain ⟨j, J, big⟩ : ∃ j J, 2 * X.C s * τ ^ N < ‖X.c y j J fun z => (F ^ N) (y, z)‖ * power r J := by
-    by_contra! k
-    refine l.not_ge ?_
-    simpa using (X.split y m).rest (B := 2 * X.C s * τ ^ N) ∅ (fibre_ofLevel (pow_mem a N) m) (by positivity) z i.1 fun j J _ => by
-      grw [power_mono (by simp) ((A y m).ge i).2, k]
-  have r₀ : 0 < power r J / X.C s := div_pos (Finset.prod_pos fun i _ => pow_pos (o i).1 _) C₀
-  obtain ⟨t, t₀, t₁⟩ := Local.exists_norm_btwn Cl (half_pos r₀) (half_lt_self r₀)
-  refine ⟨_, Subalgebra.smul_mem _ (X.regular (pow_mem a N) j J) t, ?_, fun w n B B₀ k => ?_⟩ <;> rw [Pi.smul_apply, norm_smul]
-  · grw [← t₀.le, div_div, div_mul_eq_mul_div, lt_div_iff₀ (by positivity)]; linarith
-  grw [t₁, div_mul_eq_mul_div, div_le_iff₀' C₀, mul_comm]
-  exact (X.split w n).le (fibre_ofLevel (pow_mem a N) n) s₀ b (by positivity) (fun z o => by grw [Pi.pow_apply, norm_pow, k z ((A w n).le o)]) j J
-
 end Pieces
-
-theorem Pieces.exists_analytic {V W : Set (Pt n)} {P} {ρ : Pt n → ι → _} (h : Pieces V (integral V) P ρ) (sub : ∀ y ∈ V, P y ⊆ W) {f g : ν → Pt n → Cl}
-    (a : ∀ k, Analytic V (f k)) (b : ∀ k, Analytic W (g k)) {r : ι → ℝ} (o : ∀ i, r i ∈ Ioc 0 1) {y z} (m : y ∈ V) (i : z ∈ inner (P y) (ρ y) r)
-    {τ ε} (p : 0 ≤ τ) (e : 0 < ε) (l : τ < ‖∑ k, f k y * g k z‖) : ∀ᶠ N in atTop, ∃ G, Analytic V G ∧ τ ^ N < ‖G y‖ ∧
-      ∀ y ∈ V, ∀ B ≥ ε, (∀ z ∈ inner (P y) (ρ y) r, ‖∑ k, f k y * g k z‖ ≤ B) → ‖G y‖ ≤ B ^ N := by
-  obtain ⟨s, b⟩ := (eventually_all.2 fun k => (b k).eventually).exists
-  obtain ⟨K, le, H⟩ := ((eventually_ge_atTop s.2).and h.closed_snd).exists
-  obtain ⟨F, mem, near⟩ := (sum_mem (t := .univ) fun k _ => mul_mem (regular.closed (regular_fst ((regular_integral V).ge (a k)) P K))
-    (H _ (mem_ofLevel.2 ⟨s.1, ((b k).mono (t := (s.1, K)) ⟨le_rfl, le⟩).subset (iUnion₂_subset sub)⟩))).2 _ (lt_min e (half_pos (p.trans_lt l)))
-  simp only [Finset.sum_apply, Pi.mul_apply, le_min_iff] at near
-  exact (h.exists_peak (coords_le h.saturated.le mem) o m i p (l.trans_le (Local.norm_eq_of_near ((near (y, z) ⟨m, i.1⟩).2.trans_lt (half_lt_self (p.trans_lt l)))).ge)).mono
-    fun N => .imp fun G k => ⟨(regular_integral V).le k.1, k.2.1, fun y m B l b => k.2.2 y m B (e.le.trans l) fun z o => le_of_near ((near (y, z) ⟨m, o.1⟩).1.trans l) (b z o)⟩
 
 end SteinbergForms.Filling.Cells

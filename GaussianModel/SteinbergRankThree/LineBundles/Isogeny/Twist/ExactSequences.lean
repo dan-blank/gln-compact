@@ -26,9 +26,6 @@ theorem deg_t (j) : HasDeg T (L.left (D.t j)) 0 := h.deg_left ⟨_, (D.diffuse j
 theorem isPoint (b f) : IsPoint T (L.left (algebraMap Cl _ (param f))) (D.point L.toJets (y ·) b f) (d b) :=
   left_param h.avoid b f ▸ (D.isIsogeny_lift b le_rfl).isPoint (Q := gaussPoint) (commute_homs y h.avoid b) h.deg_left (h.net b).isPencil f
 
-theorem deg_x (b f) : ∀ k, HasDeg T ((D.point L.toJets (y ·) b f).x k) (d b) :=
-  Fin.forall_fin_two.2 ⟨(h.isPoint b f).pencil.left, (h.isPoint b f).pencil.right⟩
-
 theorem deg_η (b f) : HasDeg T (D.point L.toJets (y ·) b f).η (2 • d b) := (h.isPoint b f).deg
 
 theorem isRankOne (j) : IsRankOne T (segreC y h.avoid j) (2 • (d (D.pencil j).a + d (D.pencil j).b)) := by

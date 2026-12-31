@@ -20,9 +20,6 @@ def spreads (h : ℕ → ℝ) : ℕ → Module.End ℝ (Z → ℝ)
   | 0 => 1
   | n + 1 => spreads h n * spread (h n)
 
-theorem spread_slide (y) : spread y (slide x A) = slide x (spread y A) := by
-  ext z; simp only [spread_eq, slide_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, mul_assoc z, Z.real_comm (-x)]; ring
-
 theorem slide_mem (a : A ∈ flowTestFunctions Z) (x) : slide x A ∈ flowTestFunctions Z := slide_eq (A := A) ▸ Submodule.smul_mem _ _ (flowTestFunctions.shift a _)
 theorem spread_mem (a : A ∈ flowTestFunctions Z) (x) : spread x A ∈ flowTestFunctions Z := Submodule.smul_mem _ _ (add_mem (slide_mem a _) (slide_mem a _))
 
@@ -161,38 +158,6 @@ theorem exists_limit (s : Summable (h · ^ 2)) (one : ∑' n, h n ^ 2 ≤ 1) (a 
     fun z => by simpa only [e] using (sum z).hasSum.tendsto_sum_nat.const_add _, fun k n z => ?_⟩
   rw [Pi.sub_apply, e, ← (sum z).sum_add_tsum_nat_add n, add_sub_add_left_eq_sub, add_sub_cancel_left]
   exact tsum_of_norm_bounded ((((summable_nat_add_iff n).2 s).hasSum.mul_left _).mul_right _) fun j => b k (j + n) z
-
-theorem exists_notch (a : A ∈ flowTestFunctions Z) (k : Curved 0 M A) (s : Finset ℝ) (p : 0 < ε) : ∃ B ∈ flowTestFunctions Z, Bound 0 ε (B - A) ∧ Curved 0 (M + ε) B ∧
-    ∀ (σ : URep Z) (t : ℝ), t ∈ s ∨ σ.hat (1 / 2 + t * I) A = 0 → σ.hat (1 / 2 + t * I) B = 0 := by
-  induction s using Finset.cons_induction generalizing ε with
-  | empty => exact ⟨A, a, fun z => by simp; positivity, fun x l => (k x l).mono (by gcongr; linarith), by simp⟩
-  | cons u s _ ih =>
-    obtain ⟨B, b, near, curveThetaIntegral, zero⟩ := ih (half_pos p)
-    obtain ⟨r, inside⟩ := exists_inside (flowTestFunctions.compact b)
-    obtain ⟨K, bound⟩ := exists_bound (flowTestFunctions.continuous b) (flowTestFunctions.compact b)
-    obtain ⟨x, far, m, period⟩ : ∃ x, 2 * (r + 1) < |x| ∧ ∃ m : ℕ, u * x = m * (2 * π) := by
-      obtain rfl | ne := eq_or_ne u 0
-      · exact ⟨_, (lt_add_one _).trans_le (le_abs_self _), 0, by simp⟩
-      obtain ⟨m, l⟩ := exists_lt_nsmul (show 0 < |2 * π / u| by positivity) (2 * (r + 1))
-      exact ⟨m * (2 * π / u), by simpa using l, m, by field_simp⟩
-    obtain ⟨n, pos, l₁, l₂⟩ := ((eventually_gt_atTop 0).and (((tendsto_const_div_atTop_nhds_zero_nat K).eventually_le_const (half_pos p)).and
-      ((tendsto_const_div_atTop_nhds_zero_nat (M + ε / 2)).eventually_le_const (half_pos p)))).exists
-    have w : ∑ j ∈ .range n, slide (j * x) B ∈ flowTestFunctions Z := sum_mem fun _ _ => slide_mem b _
-    refine ⟨B + -(n : ℝ)⁻¹ • ∑ j ∈ .range n, slide (j * x) B, add_mem b (Submodule.smul_mem _ _ w), ?_, fun y l => ?_, fun σ t e => ?_⟩
-    · rw [add_sub_right_comm]
-      exact (near.add ((bound.sum inside (by linarith) n).smul _)).mono (by simp only [abs_neg, abs_inv, Nat.abs_cast, inv_mul_eq_div]; linarith)
-    · convert ((curveThetaIntegral y l).add (((curveThetaIntegral y l).sum (inside.spread l) far n).smul (-(n : ℝ)⁻¹))).mono (M' := (M + ε) * y ^ 2) ?_ using 1
-      · simp only [map_add, map_smul, map_sum, spread_slide, map_sub, Finset.sum_sub_distrib]; module
-      · simp only [abs_neg, abs_inv, Nat.abs_cast, ← mul_assoc, inv_mul_eq_div]; linarith [mul_le_mul_of_nonneg_right l₂ (sq_nonneg y)]
-    rw [σ.hat_add _ (flowTestFunctions.isBdd b) (flowTestFunctions.isBdd (Submodule.smul_mem _ _ w)), σ.hat_smul, σ.hat_sum _ fun _ _ => flowTestFunctions.isBdd (slide_mem b _)]
-    simp only [hat_slide b]
-    rw [Finset.mem_cons, or_assoc] at e
-    obtain rfl | e := e
-    · have (j : ℕ) : Complex.exp ((t * (j * x) : ℝ) * I) = 1 := by
-        rw [mul_left_comm, period, ← Complex.exp_nat_mul_two_pi_mul_I (j * m)]; congr 1; push_cast; ring
-      simp only [this, one_smul, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℝ, neg_smul, inv_smul_smul₀ (Nat.cast_ne_zero.2 pos.ne' : (n : ℝ) ≠ 0),
-        add_neg_cancel]
-    · rw [zero σ t e]; simp
 
 theorem exists_comb (a : A ∈ flowTestFunctions Z) (p : 0 ≤ A) (s : Finset ℝ) : ∃ B ∈ flowTestFunctions Z, A ≤ B ∧
     ∀ (σ : URep Z) (t : ℝ), t ∈ s ∧ t ≠ 0 ∨ σ.hat (1 / 2 + t * I) A = 0 → σ.hat (1 / 2 + t * I) B = 0 := by

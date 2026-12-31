@@ -40,12 +40,6 @@ instance : IsFiniteMeasure (loads D w) := by unfold loads; infer_instance
 theorem loads_eq {S : Finset Nat.Primes} (h : w.support ⊆ S) : loads D w = ∑ p ∈ S, (w p).toNNReal • (placesOver D p).map (Prod.mk p) :=
   Finset.sum_subset h (by simp +contextual)
 
-theorem loads_add (h : ∀ p, 0 ≤ w p) (h' : ∀ p, 0 ≤ w' p) : loads D (w + w') = loads D w + loads D w' := by
-  classical
-  rw [loads_eq Finsupp.support_add, loads_eq (w := w) (Finset.subset_union_left (s₂ := w'.support)),
-    loads_eq (w := w') (Finset.subset_union_right (s₁ := w.support))]
-  simp only [Finsupp.add_apply, Real.toNNReal_add (h _) (h' _), add_smul, Finset.sum_add_distrib]
-
 theorem ae_loads {P : PrimePlace L → Prop} : (∀ᵐ ω ∂loads D w, P ω) ↔ ∀ p, 0 < w p → ∀ᵐ v ∂placesOver D p, P (p, v) := by
   simp only [ae_iff, loads, Measure.coe_finsetSum, Finset.sum_apply, Finset.sum_eq_zero_iff, Measure.smul_apply,
     (measurableEmbedding_prodMk_left _).map_apply]

@@ -31,9 +31,6 @@ def RiemannHypothesis : Prop := ∀ (k : ℕ) (n : Fin k → ℕ) (f : ∀ i, Ei
 
 def PrimeSums : Prop := ∀ (k : ℕ) (n : Fin k → ℕ) (f : ∀ i, Eigenform (n i) ℚ), HasPrimeSums fun p => ∏ i, ∑ j, (f i).α p j
 
-def SmallRanks : Prop := ∀ (k : ℕ) (n m : Fin k → ℕ) (f : ∀ i, Eigenform (n i) ℚ) (F : ∀ i, MvPolynomial (Fin (n i)) ℂ),
-  (∀ i, n i ≤ 3 ∧ (F i).IsSymmetric ∨ F i = ∑ j, .X j) → HasPrimeSums fun p => ∏ i, (F i).eval ((f i).α p) / (∏ j, (f i).α p j) ^ m i
-
 def SymmetricPowers : Prop := ∀ (f : Eigenform 2 ℚ) (m : ℕ),
   let β (p : Primes) (j : Fin (m + 1)) := f.α p 0 ^ (j : ℕ) * f.α p 1 ^ (m - j)
   IsRiemann f.S β ∧ HasNoZeros f.S β

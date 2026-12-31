@@ -97,11 +97,6 @@ theorem mul_val_eq {w : L → EReal} {c : ℝ} (p : 0 < c) (mul : ∀ a b, w a +
 theorem val_eq {w : L → EReal} (mul : ∀ a b, w a + w b ≤ w (a * b)) (fin : ∀ a ∈ z.finite, 0 ≤ w a) (pos : ∀ a, 0 < w a → a ∈ z.finite)
     (has : ∀ s s' τ, S.Has s s' τ → s ≤ w τ) : S.val = w := funext (by simpa using S.mul_val_eq one_pos mul fin pos (by simpa only [one_mul]))
 
-theorem val_map {E' : Type} [OpField E'] {z' : Special L' E'} (S' : z'.Scale) (φ : L →ₒ L') (f : ∀ a, φ a ∈ z'.finite ↔ a ∈ z.finite) {c : ℝ} (p : 0 < c)
-    (has : ∀ s s' τ, S.Has s s' τ → (c * s : ℝ) ≤ S'.val (φ τ)) (a : L) : S'.val (φ a) = c * S.val a :=
-  .symm <| S.mul_val_eq (w := fun a => S'.val (φ a)) p (by simp [val_mul]) (fun a m => S'.val_nonneg ((f a).2 m))
-    (fun a h => (f a).1 (S'.vanishes_of_pos h).1) has a
-
 def bounded : Subring L where
   carrier := {a | ⊥ < S.val a}
   mul_mem' h k := (EReal.bot_lt_add_iff.2 ⟨h, k⟩).trans_le (S.val_mul ..)
@@ -118,8 +113,6 @@ theorem finite_subset_closure (h : a ∈ z.finite) : a ∈ closure {a | ⊥ < S.
 
 theorem coe_tight : (S.tight : Set L) = closure {a | ⊥ < S.val a} := by unfold tight; rfl
 theorem isClosed_tight : IsClosed (S.tight : Set L) := S.coe_tight ▸ isClosed_closure
-theorem finite_le_tight : z.finite ≤ S.tight := fun _ h => S.coe_tight.ge (S.finite_subset_closure h)
-
 theorem exists_pol_lt (h : a ∈ S.tight) {ε : ℝ} (p : 0 < ε) : ∃ s : ℝ, ∀ τ, s ≤ S.val τ → z.pol (a * τ) < ε := by
   obtain ⟨b, m, d⟩ := Metric.mem_closure_iff.1 (S.coe_tight.le h) ε p
   obtain ⟨s, -, l⟩ := EReal.exists_between_coe_real m
@@ -137,9 +130,5 @@ theorem mem_tight : a ∈ S.tight ↔ ∀ ε > 0, ∃ s s' τ, S.Has s s' τ ∧
   have e := Ring.inverse_mul_cancel_right τ b (S.isUnit H)
   refine ⟨b * Ring.inverse τ, (EReal.bot_lt_coe _).trans_le (S.le_val_of_finite H (e.symm ▸ m)), ?_⟩
   rwa [dist_eq_norm, ← rank_mul_unit (S.isUnit H), sub_mul, e, ← dist_eq_norm]
-
-theorem mem_tight_of_inverse {R : CSubring L} (r : R.Resolves) (h : ∀ q ∈ R, IsUnit q → Ring.inverse q ∈ S.tight) (a : L) : a ∈ S.tight := by
-  obtain ⟨γ, m, ρ, n, e⟩ := r a
-  simpa [inverse_eq (mul_eq_one_symm e)] using add_mem (h ρ n (.of_mul_eq_one_right _ e)) (S.tight.const_mem m)
 
 end QuaternionForms.Special.Scale

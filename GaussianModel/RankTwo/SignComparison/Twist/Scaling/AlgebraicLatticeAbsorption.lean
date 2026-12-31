@@ -61,10 +61,6 @@ theorem samp_mem_lattices₂ [HasLim B] (b : (Q.leg s).Values (𝓢.w + 𝓢.g) 
   have ⟨_, t⟩ := exists_tracks (Q := Q) (B := B) (A := A) (y := fun m => fnOver S (legEmb S f s) (S.member m)) (Symmetry.act S (.ofLegs 1 s)).member (type_add F) b
   samp_mem_lattices_of_add t N
 
-theorem isAlg_near {Z r} (l : (Q.leg s).IsLattice (𝓢.w + 𝓢.g) Z Y) (e : ∀ z, Y.rank z = r) (p : 0 < r) : IsAlg 𝓢 Y := by
-  obtain ⟨_, ⟨N, A, B, _, b, -, rfl⟩, i⟩ := l
-  exact .of_rank (mem_of_iso (samp_mem_lattices₂ F b N) i) e p
-
 theorem exists_values (a : fnField S (legEmb S f s) A) (t : T.Countable) (u : (U \ T).Infinite) (n : On T N) (o : On T A) :
     ∃ B, (Q.leg s).Values (𝓢.w + 𝓢.g) A B ∧ ∀ z, On (T ∪ U) (B z) ∧ exc N (B z) = exc (Fun.const K N) A := by
   have h := type_near F s

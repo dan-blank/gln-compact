@@ -20,9 +20,6 @@ protected theorem Class.atLeast (P : Class L) {X : σ → L.Sub ι} (h : ∀ i �
 theorem pow_sorted (B : ℕ → L.Sub Unit) : (sorted B j k).pow ι = sorted (fun i => (B i).pow ι) j k :=
   map_sorted _ pow_top pow_bot Lin.Sub.pow_sup Lin.Sub.pow_inf ..
 
-theorem pow_atLeast (B : σ → L.Sub Unit) : (atLeast s B k).pow ι = atLeast s (fun i => (B i).pow ι) k := by
-  simp [atLeast, pow_finsetSup, pow_finsetInf]
-
 section
 variable [Sited L] {S T : Set Site} {g : σ → Equiv.Perm Site} {X : L.Sub ι} {Y : L.Sub κ}
 
@@ -104,23 +101,6 @@ theorem rk_atLeast (hp : ∀ a ∈ s, rk (B a) = p) (k) : rk (atLeast s B k) = b
 
 variable [DecidableEq σ] (l : t ⊆ s)
 include l
-
-theorem indep_word : ∀ a ∈ s \ t, Indep (t.inf B) (B a) := fun _ m =>
-  .finsetInf fun _ k => h (l k) (mem_sdiff.1 m).1 (ne_of_mem_of_not_mem k (mem_sdiff.1 m).2)
-
-omit h l in
-theorem word_le_sup {u : Finset σ} (l : u ⊆ s) (n : ¬u ⊆ t) : u.inf B ≤ (s \ t).sup B :=
-  let ⟨_, m, n⟩ := not_subset.1 n; (inf_le m).trans (le_sup (mem_sdiff.2 ⟨l m, n⟩))
-
-theorem word_inf_atLeast : t.inf B ⊓ atLeast s B (#t + 1) = t.inf B ⊓ (s \ t).sup B := by
-  refine le_antisymm (inf_le_inf_left _ (atLeast_le_iff.2 fun u l e => word_le_sup l fun m => by have := card_le_card m; omega))
-    (le_inf inf_le_left ((isProduct_inf.flip.finsetSup (indep_word h l)).trans_le (Finset.sup_le fun a m => ?_)))
-  rw [mem_sdiff] at m
-  rw [inf_comm, ← inf_insert]; exact inf_le_atLeast (insert_subset m.1 l) (by simp [m.2])
-
-theorem exc_inf_atLeast_eq_prod_mul_prod : exc (t.inf B) (atLeast s B (#t + 1)) = (∏ a ∈ t, rk (B a)) * ∏ a ∈ s \ t, (1 - rk (B a)) := by
-  rw [excess_eq_rank_sub_rank_inf₂, word_inf_atLeast h l, (Indep.finsetSup fun a m => (indep_word h l a m).symm).symm.rk_inf,
-    rk_finsetInf_indep (h.mono l), rk_finsetSup_indep (h.mono (coe_subset.2 sdiff_subset))]; ring
 
 end
 

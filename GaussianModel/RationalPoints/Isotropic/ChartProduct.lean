@@ -65,12 +65,6 @@ theorem preimage_op_le {X : L.Sub ι} (o : ∀ a ∉ s, On (τ a).sitesᶜ X) : 
   on_f p := hasMap_op τ d p fun a _ => On.mono ((τ a).on_f _) (Set.subset_iUnion_of_subset a le_rfl)
   neutral p := hasMap_op τ d p fun a _ => (τ a).neutral _
 
-theorem pull_le_pi (a : α) {X : J → L.Sub ι} (o : ∀ j b, b ≠ a → On (τ b).sitesᶜ (X j)) : (τ a).pull X ≤ (pi τ d).pull fun j => X (j a) :=
-  fun x m => mem_inter.2 fun p => Lin.Map.preimage_mono _ (by gcongr; exact le_sup (f := fun a => (τ a).lo (p a)) (mem_univ a)) <|
-    preimage_op_le τ d p (s := {a}) (X := X ((τ a).piece (p a)) ⊔ ((τ a).lo (p a)).pow ι)
-      (fun b n => (On _).sup (o _ b (by simpa using n)) ((On _).pow (On.compl ((τ a).in_on le_rfl _).2.1 (d (by simpa using n)))))
-      (by simpa [op] using mem_inter.1 m (p a))
-
 theorem pi_le_pi [Fintype β] (e : β ↪ α) {X : (β → J) → L.Sub ι} (o : ∀ j, ∀ a ∉ Set.range e, On (τ a).sitesᶜ (X j)) :
     (pi (fun b => τ (e b)) (d.comp_of_injective e.injective)).pull X ≤ (pi τ d).pull fun j => X (j ∘ e) :=
   fun x m => mem_inter.2 fun p => Lin.Map.preimage_mono _ 

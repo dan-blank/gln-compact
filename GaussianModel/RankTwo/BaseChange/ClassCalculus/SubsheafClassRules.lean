@@ -96,26 +96,8 @@ theorem poles_exact (f : Mat ι κ) (y : S.V.Subsheaf Y) : S.poles (Y ⊓ ker f)
   rw [← comap_map, (gc f).l_u_l_eq_l, comap_map] at h
   simpa [poles_const c, add_comm] using (h.add (.refl _)).trans (poles_submodular y (subsheaf_const c))
 
-theorem poles_image_exact {f : (Fun k).Map ι κ} (c : S.V.const.HasMap f) (y : S.V.Subsheaf Y) : S.poles (Y ⊓ f.ker) + S.poles (f.image Y) ≼ S.poles Y := by
-  have d : S.V.const f.ker := Class.relPreimage _ c (Class.bot _)
-  have h : S.poles (f.image _) ≼ _ := poles_relImage c (Class.sup _ y (subsheaf_const d))
-  rw [← f.preimage_image, f.gc.l_u_l_eq_l, f.preimage_image] at h
-  simpa [poles_const d, add_comm] using (h.add (.refl _)).trans (poles_submodular y (subsheaf_const d))
-
-theorem poles_image {f : (Fun k).Map ι κ} (c : S.V.const.HasMap f) (i : Function.Injective f) (Y) : S.poles (f.image Y) = S.poles Y :=
-  .symm (poles_congr c rfl ((f.preimage_image Y).trans (by rw [f.injective_iff.1 i, sup_bot_eq])))
-
-theorem poles_preimage {f : (Fun k).Map κ ι} (c : S.V.const.HasMap f) (s : Function.Surjective f) (Y) : S.poles (f.preimage Y) = S.poles Y :=
-  poles_congr c ((f.image_preimage Y).trans (by rw [f.surjective_iff.1 s, top_inf_eq])) rfl
-
 theorem poles_pack {Φ : (Fun k).Sub (ι ⊕ Unit)} (p : IsPacking Φ) (c : S.V.const Φ) (y : S.V.Subsheaf Y) (i : Indep Y Φ) : S.poles Y = (Nat.card ι : ℝ) • S.poles (pack Φ Y) := by
   rw [poles_eq_chern, Chern.poles_eq p c y i]
-
-theorem poles_prod (y : S.V.Subsheaf Y) (z : S.V.Subsheaf Z) : S.poles (Y.prod Z) = S.poles Y + S.poles Z := by
-  refine ((poles_inf_le (Class.comap _ y) (Class.comap _ z)).trans ((poles_comap_le _ y).add (poles_comap_le _ z))).antisymm
-    (.trans (.add ?_ (.of_eq (congrArg _ ?_))) (poles_exact .snd (Class.prod _ y z)))
-  · exact .trans (.of_eq (congrArg _ (by ext; simp [Pi.zero_def]))) (poles_comap_le .inl (by in_class))
-  · ext x; rw [mem_map_snd]; simpa using fun _ => ⟨0, zero_mem _⟩
 
 theorem poles_pi {J : Type} [Fintype J] {Y : J → (Fun k).Sub ι} (y : ∀ j, S.V.Subsheaf (Y j)) : S.poles (.pi Y) = ∑ j, S.poles (Y j) := by
   classical
@@ -157,43 +139,10 @@ theorem poles_inf_pow (y : S.V.Subsheaf Y) (q : S.V.const Q) (i : Indep Y Q) : S
   rw [Chern.poles_eq p c y a, Chern.poles_eq p c (Class.inf _ y (Class.pow _ (subsheaf_const q))) (by sites), p.packs.pack_inf_pow b.symm, Cut.pow_unit,
     Chern.inf_const (Class.pack _ (subsheaf_const c) y) q (by sites), smul_comm]
 
-theorem poles_packs {Ψ : (Fun k).Sub (ι ⊕ κ)} (p : Packs Ψ Q) (c : S.V.const Ψ) (q : S.V.const Q) (y : S.V.Subsheaf Y) (i : Indep Y Q) :
-    S.poles (pack Ψ Y) = rk Q • S.poles Y :=
-  (poles_congr c (by rw [relImage, inf_comm]; exact p.pack_inf_base Y) (by rw [relPreimage, inf_comm]; exact p.unpack_pack Y)).symm.trans (poles_inf_pow y q i)
-
 theorem poles_inf_const (a : S.V.Subsheaf A) (q : S.V.const Q) (i : Indep A Q) : S.poles (A ⊓ Q) = rk Q • S.poles A := by
   simpa using poles_inf_pow a q i
 
-theorem poles_tens_const (y : S.V.Subsheaf Y) (z : S.V.const Z) (i : Indep Y Z) : S.poles (Y.tens Z) = rk Z • S.poles Y := by
-  cases isEmpty_or_nonempty κ
-  · simp [poles_of_isEmpty, show Z = ⊥ from le_bot_iff.1 fun _ _ => mem_bot.2 (Subsingleton.elim ..)]
-  obtain ⟨Φ, p, c, j⟩ := S.V.exists_indep_packing κ (Y.prod Z)
-  have ⟨a, b⟩ := Change.indep_prod.1 j
-  have h := poles_packs (p.along ι) (Class.packAlong _ c) (Class.packBase _ c) (Class.tens _ y (subsheaf_const z)) (.base (by sites))
-  rw [p.pack_tens a, poles_inf_pow y (Class.pack _ c z) (by sites), p.rk_pack b, p.rk_base, div_eq_inv_mul, mul_smul] at h
-  exact (smul_right_injective _ (inv_ne_zero (Nat.cast_ne_zero.2 Nat.card_pos.ne')) h).symm
-
-theorem poles_const_tens (y : S.V.const Y) (z : S.V.Subsheaf Z) (i : Indep Y Z) : S.poles (Y.tens Z) = rk Y • S.poles Z := by
-  rw [← poles_tens_const z y i.symm, ← poles_reindex (.prodComm ι κ)]; congr 1; ext; simp [and_comm]
-
-theorem poles_mix {J : Type*} [Fintype J] {Q : Partition (Fun k) J} {Y : J → (Fun k).Sub ι} (q : Q.In S.V.const.toClass) (y : ∀ j, S.V.Subsheaf (Y j)) (o : ∀ j, Q.Off (Y j)) :
-    S.poles (Q.mix Y) = ∑ j, rk (Q j) • S.poles (Y j) := by
-  classical
-  have z j := Class.inf _ (y j) (Class.pow (κ := ι) _ (subsheaf_const (q j)))
-  unfold Partition.mix
-  induction (Finset.univ : Finset J) using Finset.induction with
-  | empty => simp
-  | insert j s n ih =>
-    have d : Disjoint (Q j) (s.sup Q) := by simpa using Q.disjoint_sup (Finset.disjoint_singleton_left.2 n)
-    rw [Finset.sup_insert, Finset.sum_insert n, ← ih, ← poles_inf_pow (y j) (q j) (o j j)]
-    exact poles_sup_of_disjoint (W' := (s.sup Q).pow ι) (z j) (Class.finsetSup _ fun j _ => z j) (Class.pow _ (q j)) (Class.pow _ (Class.finsetSup _ fun j _ => q j)) inf_le_right
-      (Finset.sup_le fun j m => inf_le_of_right_le fun x h => mem_pow.2 fun i => Finset.le_sup (f := Q) m (mem_pow.1 h i))
-      (disjoint_iff_inf_le.2 fun x h => mem_bot.2 (funext fun i => congrFun (mem_bot.1 (d.le_bot ⟨mem_pow.1 h.1 i, mem_pow.1 h.2 i⟩)) ()))
-
 theorem poles_sup_of_indep (a : S.V.Subsheaf A) (b : S.V.Subsheaf B) (i : Indep A B) : S.poles (A ⊔ B) = (1 - rk B) • S.poles A + (1 - rk A) • S.poles B := by
   simp only [poles_eq_chern, Chern.sup a b i]
-
-theorem poles_inf_of_indep (a : S.V.Subsheaf A) (b : S.V.Subsheaf B) (i : Indep A B) : S.poles (A ⊓ B) ≼ rk B • S.poles A + rk A • S.poles B :=
-  (poles_submodular a b).congr (by rw [poles_sup_of_indep a b i]; module)
 
 end RankTwoForms.Surf

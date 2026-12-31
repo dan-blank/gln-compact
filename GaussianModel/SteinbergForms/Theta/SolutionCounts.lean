@@ -86,9 +86,6 @@ theorem count_eq (o : c.Off Y) : c.count Y = rk (c.sol Y) := by rw [count_eq_mov
   obtain ⟨h, o⟩ := (c.move g).exists_off Y
   rw [count_eq_move o]; rw [move_move] at o ⊢; rw [count_eq_move o]
 
-@[elab_as_elim] theorem induction_of_disjoint_sites {P : Config K J → Prop} (c : Config K J) (s : S.Countable) (move : ∀ c g, P (Config.move c g) → P c)
-    (h : ∀ c, Disjoint c.sites S → P c) : P c := let ⟨g, d⟩ := c.exists_disjoint s; move c g (h _ d)
-
 @[simp] theorem count_nonneg (Y) : 0 ≤ c.count Y := by obtain ⟨g, o⟩ := c.exists_off Y; simp [count_eq_move o]
 
 theorem count_le_one (Y) : c.count Y ≤ 1 := by obtain ⟨g, o⟩ := c.exists_off Y; simp [count_eq_move o, rk_le_one]

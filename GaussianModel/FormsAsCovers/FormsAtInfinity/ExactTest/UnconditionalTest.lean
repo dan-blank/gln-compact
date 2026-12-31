@@ -75,53 +75,7 @@ theorem exists_ready [NeZero n] (L : Labels n P) (y0 : 0 < y₀) : ∃ M ≠ 0, 
   refine atlas.domain ▸ ⟨p, α, right_ne_zero_of_mul u.ne_zero, lt_of_eq_of_lt ?_ (small _ c)⟩
   simp [y_eq, move, Matrix.mul_inv_rev, Matrix.nonsing_inv_mul_cancel_right _ _ (s i).1]
 
-def CuspFormsHaveExactTests (L : Labels (m + 2) P) : Prop := ∃ y₀ > 0, ∃ y₁ > 0, ∃ M ≠ 0, ∀ N ≥ 3, M ∣ N → ∀ κ, ∀ᶠ H in large P, ∀ {Y : Tests.Space P} (F : Setup Y),
-  (∀ u, u ∈ Y.Convex ↔ IsConvex u) → F.z = L.z → F.H = H → ∃ A : Atlas (m + 2) F.toFibre, L.IsAtlas A N κ y₀ ∧ ∀ μ f, Cuspidal N μ f → ∀ l : Line F,
-    ∀ᶠ k in atTop, ∀ b ≠ 0, ∀ D, F.Concave D → Thom.Inside A y₁ D → GivesTest A l D m (closedForm (Newton.seed μ k b (Thom.W f)))
-
 theorem Falls.mono {N a K K'} {c : Point n → ℝ} (f : Falls N a K c) (l : K ≤ K') : Falls N a K' c :=
   ⟨f.1, f.2, fun g u => let ⟨γ, m, R, two, s, h⟩ := f.3 g u; ⟨γ, m, R, two, s, h.mono (by gcongr)⟩⟩
-
-theorem cuspFormsHaveExactTests_holds (L : Labels (m + 2) P) : CuspFormsHaveExactTests L := by
-  obtain ⟨y₀, p₀, atlas⟩ := uniformPolarisationTests_holds L
-  obtain ⟨M, z, y₁, p₁, δ, pos, ready⟩ := exists_ready L p₀
-  refine ⟨y₀, p₀, _, lt_min p₀ p₁, M, z, fun N three dvd κ => ?_⟩
-  obtain ⟨tiny, ready⟩ := ready N three dvd
-  obtain ⟨h, ψ, C, Q, part⟩ := exists_partition tiny pos
-  obtain ⟨S, ready⟩ := ready κ h part.sized
-  filter_upwards [atlas, ready] with H atlas ready Y F hY ez eH
-  obtain ⟨A, i, tests⟩ := atlas F hY ez eH N three κ
-  refine ⟨A, i, fun μ f cusp l => ?_⟩
-  obtain ⟨a, green⟩ := isGreen_harmonic (L := L) (κ := κ) i.crude i.group tiny pos part l S
-  obtain ⟨a', closed⟩ := (Thom.closed_limit i.crude).exists
-  obtain ⟨d, ht, mod, -, bd, red⟩ := cusp.decays a
-  obtain ⟨d', ht', mod', pos', bd', red'⟩ := cusp.decays a'
-  obtain ⟨O, falls, fin, ops⟩ := Thom.enough_finite (enough_falls m)
-  filter_upwards [tests μ f cusp, closed d', fin.eventually_all.2 fun B b => under_newton (ops b) d] with k tests closed under b ne D concave ⟨R, y, y0, lt, le⟩
-  have ins : Thom.Inside A y₀ D := ⟨R, y, y0, (lt_min_iff.1 lt).1, le⟩
-  obtain ⟨w, -, -, sum⟩ := (closed mod' pos' cusp.character bd' (i.group ▸ red') ins (i.group ▸ cusp.fixes) ne _ rfl).imp fun w h =>
-    And.intro trivial (And.intro trivial fun x hx => (h.choose_spec.2 x hx).1)
-  obtain ⟨T, one, big⟩ := exists_ge_ge 1 R
-  let χ : ContDiffBump (0 : ℂ) := ⟨2 * T, 3 * T, by linarith, by linarith⟩
-  let θ : ContDiffBump (0 : ℂ) := ⟨(3 * T)⁻¹, T⁻¹, by positivity, by gcongr; linarith⟩
-  replace falls := falls mod (fun B m => under B m mod cusp.character bd ne) red (fun j γ m => right_newton (cusp.fixes γ m) μ k b j)
-    (β := fun z => χ z * (1 - θ z)) (χ.contDiff.mul (contDiff_const.sub θ.contDiff)) (3 * T) (by linarith) fun _ m =>
-      closure_minimal (t := norm ⁻¹' Set.Icc (3 * T)⁻¹ (3 * T)) (s := Function.support fun z => χ z * (1 - θ z)) (fun z ne => ⟨not_lt.1 fun l => ne (by simp [θ.one_of_mem_closedBall (mem_closedBall_zero_iff.2 l.le)]),
-        not_lt.1 fun l => ne (by simp [χ.zero_of_le_dist (x := z) (by simpa using l.le)])⟩) (isClosed_Icc.preimage continuous_norm) m
-  obtain ⟨⟨K, k, re⟩, K', k', im⟩ := And.intro (falls Complex.reCLM) (falls Complex.imCLM)
-  refine tests b ne l D concave ins (green (β := fun z => χ z * (1 - θ z)) (ready hY ez eH i concave fun x m => (le x m).1.trans (lt_min_iff.1 lt).2.le) ins (fun x m => ?_)
-    (add_pos k k') (fun j => (re j).mono (by linarith)) (fun j => (im j).mono (by linarith)) _ fun x hx => (sum x hx).summable.hasSum)
-  have p := norm_pos_iff.2 (A.ne m.1).2.2
-  have := inv_pos.2 p; have := norm_nonneg (yAt x); have := (le x m).2
-  filter_upwards [χ.eventuallyEq_one_of_mem_ball (x := detAt x) (mem_ball_zero_iff.2 (show _ < 2 * T by linarith)),
-    (continuous_norm.tendsto (detAt x)).eventually_const_le (u := T⁻¹) (inv_lt_of_inv_lt₀ p (by linarith))] with z a b
-  simp [a, θ.zero_of_le_dist (x := z) (by simpa)]
-
-open Grand NumberField Patch in
-theorem exists_labels_cuspFormsHaveExactTests [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {i : 𝓞 (Fld n)} (hi : i * i = -1) (e : n = m + 2 + (m + 2)) :
-    ∃ K : Complexify n (m + 2), ∀ {P : Type} [Divisors P] (c : P → Chain n), (HasUnits fun p => FormsAsCovers.Tube.view (c p) 1) →
-      (∀ p, (c p).IsFixed ∧ (c p).IsPlanar) → ∃ L : Polar.Labels (m + 2) P, (∀ p, L.z p = (c p).z) ∧
-        (∀ p x, detAt x ≠ 0 → ((∃ κ, L.At κ p x) ↔ ∃ κ, Polar.HasLabel K (FormsAsCovers.Tube.view (c p) 1) κ x)) ∧ CuspFormsHaveExactTests L :=
-  (Polar.exists_labels hi e).imp fun _ h _ _ c u f => (h c u f).imp fun L l => ⟨l.1, l.2, cuspFormsHaveExactTests_holds L⟩
 
 end FormsAsCovers.Infinity.Exact

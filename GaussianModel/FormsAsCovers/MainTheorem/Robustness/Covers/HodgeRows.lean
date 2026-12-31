@@ -108,16 +108,6 @@ theorem image_le : (S.side j).Z (r.row t b - c.T • g.u) ≤ S.Ker j (r.row t b
   generalize (S.side j).t = x at *
   exact S.ker_mono j (ample_of (T := x) g.ample (by linarith) (r.pos (t - c.T) (b - c.T) (1 - c.T) (by rw [r.eq]; module)).1 Y') (r.pos (c.T - x) (c.T - x) (c.T - x) (by rw [r.eq]; module))
 
-theorem killed_le (k : r.Kills c.T 𝒵 z) : S.Γ (r.row t b - z) ≤ S.Ker j (r.row t b) := by
-  have w := h.win r
-  have am := ample_of g.ample c.quarter w.low Y'
-  obtain ⟨_, _, ⟨_, _⟩, _, _⟩ := h
-  have := c.mem.1; have := d.cast_nonneg (α := ℝ)
-  have low : IsAmple (Y'.all.rich H) (r.row t b - z) := ample_of r.ample one_pos (k.small.2.add (r.pos t (b - c.T) 0 rfl).1).congr Y'
-  refine (S.side j).shows.kills low am (S.deep j).plain (by simpa using k.nonneg) ((S.deep j).kills _ k.mem k.nonneg _ _ ?_
-    (((In.of (cvx am) w.high).add g.near).mono g.cp (by nlinarith)) (by push_cast; module))
-  exact ((In.of (K := c.K + 3) (cvx low) ((((w.high.add k.small.1).add g.le).add (r.pos 1 (1 - c.T) 1 rfl).1).congr (by rw [r.eq]; module))).add g.near).mono g.cp (by nlinarith)
-
 theorem image_near (k : Good c t b') (l : b' ∈ Set.Icc b (b + c.step d)) : Rk (S.Ker j (r.row t b')) ((S.side j).Z (r.row t b - c.T • g.u)) ≤ 2 * .ofReal c.η := by
   have near := (S.side j).near (a := r.row t b' - (S.side j).t • g.u)
   obtain ⟨⟨_, _, ⟨_, _⟩, _, _⟩, ⟨_, _⟩, _⟩ := And.intro h (S.side j).mem

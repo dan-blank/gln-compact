@@ -22,13 +22,8 @@ theorem commute_of_commute {s t : Matrix (Fin 2) (Fin 2) R} (h : Commute s (F.ma
 
 theorem commute_times (a : Fin 2 → R) : Commute (F.times a) (F.matrix R) := F.commute_matrix_iff.2 ⟨a, rfl⟩
 @[simp] theorem times_mulVec_one (a : Fin 2 → R) : F.times a *ᵥ ![1, 0] = a := by ext i; fin_cases i <;> simp [times]
-theorem times_comm (a b : Fin 2 → R) : F.times a *ᵥ b = F.times b *ᵥ a := by ext i; fin_cases i <;> simp [times, mulVec, dotProduct] <;> ring
-
 theorem map_matrix {S : Type*} [CommRing S] (φ : R →+* S) : (F.matrix R).map φ = F.matrix S := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [matrix]
-
-theorem map_times {S : Type*} [CommRing S] (φ : R →+* S) (a) : (F.times a).map φ = F.times (φ ∘ a) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [times]
 
 theorem pos_times [CharZero E] (a b) : F.pos (F.times a *ᵥ b) = F.pos a * F.pos b := by
   simp [pos_apply, times, mulVec, dotProduct]; linear_combination (-a 1 * b 1 : E) * F.root
@@ -40,10 +35,6 @@ theorem commute_ideles {s t} (h : s ∈ F.ideles) (k : t ∈ F.ideles) : Commute
 
 theorem ratGL_mem_ideles {γ} : rationalAdelicGL γ ∈ F.ideles ↔ Commute γ.1 (F.matrix ℚ) := by
   rw [← commute_map_iff (f := (algebraMap ℚ (𝔸 ℓ)).mapMatrix) (Matrix.map_injective (RingHom.injective _)), RingHom.mapMatrix_apply _ (F.matrix _), map_matrix]; rfl
-
-theorem mem_ideles_of_scalar {t : GL (Fin 2) (𝔸 ℓ)} {x : 𝔸 ℓ} (e : t.1 = x • 1) : t ∈ F.ideles := show Commute _ _ from e ▸ (Commute.one_left _).smul_left x
-theorem mem_ideles_of_natCast {t : GL (Fin 2) (𝔸 ℓ)} {n : ℕ} (e : t.1 = n) : t ∈ F.ideles := show Commute _ _ from e ▸ n.cast_commute _
-theorem scalar_mem_ideles (x) : GeneralLinearGroup.scalar _ x ∈ F.ideles := F.mem_ideles_of_scalar (smul_one_eq_diagonal _).symm
 
 def circle : Subgroup (GL (Fin 2) ℚ) :=
   Subgroup.mk ⟨⟨{t | Commute t.1 (F.matrix _)}, .mul_left⟩, .one_left _⟩ Commute.units_inv_left ⊓ GeneralLinearGroup.det.ker

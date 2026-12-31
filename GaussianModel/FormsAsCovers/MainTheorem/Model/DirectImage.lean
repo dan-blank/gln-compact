@@ -177,19 +177,6 @@ def push (E : 𝐙.Sheaf H') : 𝐘.Sheaf H :=
 
 variable (E : (Over.mk (X := X') K F' c').Sheaf H')
 
-theorem size_push (g) : (e.push dom E).size g = E.size (f.isPull.deg dom g) := rfl
-
-theorem mul_push {a b : Deg H} {s} (m : s ∈ 𝐘.all.sec ↑(b - a)) :
-    Over.mul (e.push dom E).M a b s = Over.mul E.M (f.isPull.deg dom a) (f.isPull.deg dom b) (e.ring s) := (e.map dom).res_act E.M m
-
-theorem thin_push (a v) : Over.thin (e.push dom E).M a v ≤ Over.thin E.M (f.isPull.deg dom a) (f.isPull.deg dom v) := Real.iSup_le (fun s =>
-  le_trans (by rw [Over.loss, e.mul_push dom E (by simpa using s.2.1), ← map_add]; rfl)
-    (Over.loss_le_thin (E.finite _) (E.finite _) (e.mem_sec s.2.1) (s.2.2.map e.ring))) (Over.thin_nonneg ..)
-
-theorem kills_push (p : 0 ≤ u) (h : Over.Kills E.M (pull u)) : Over.Kills (e.push dom E).M u := fun a b l => by
-  rw [e.mul_push dom E (𝐘.all.one (p.trans (le_sub_iff_add_le'.2 l))), map_one]
-  exact h _ _ ((f.isPull.linear.map_add a u).ge.trans (f.isPull.monotone l))
-
 end Hom.Extends
 
 theorem polyFun_ext {p q : PolyFun (Deg H)} (h : ∀ g : Deg H, IsConvex g.1 → p g = q g) : p = q := by
@@ -202,12 +189,6 @@ theorem polyFun_ext {p q : PolyFun (Deg H)} (h : ∀ g : Deg H, IsConvex g.1 →
     have e := ih _ z fun g c => by rw [fwdDiff, k g c, k (g + (convex P).polar H) (Divisors.add_mem c H.2), sub_self]
     exact funext fun g => let ⟨m, c⟩ := (Tests.Space.eventually_convex g).exists
       (Function.Periodic.nsmul (fun g => sub_eq_zero.1 (congrFun e g)) m g).symm.trans (k _ (add_comm g _ ▸ c))
-
-theorem Hom.Extends.hilbert_push [NeZero d] [NeZero d'] {f : X.Hom X' pull} {c : Change X.k X.F K F} {c' : Change X'.k X'.F K F'} (e : f.Extends c c')
-    (dom : pull H.1 ∈ Deg H') (E g) : (e.push dom E).hilbert g = E.hilbert (f.isPull.deg dom g) :=
-  DFunLike.congr_fun (polyFun_ext (q := .mk (E.hilbert <| f.isPull.deg dom ·) fun b => (E.hilbert.exists_iterate (f.isPull.deg dom b)).imp fun n z => funext fun g => by
-      simpa only [fwdDiff_iter_eq_sum_shift, map_add, map_nsmul, Pi.zero_apply] using congrFun z (f.isPull.deg dom g))
-    fun g c => ((e.push dom E).hilbert_eq c).trans (E.hilbert_eq (g := f.isPull.deg dom g) (f.isPull.convex c)).symm) g
 
 def Over.again (Y : X.Over) : (Hom.refl X).Extends Y.change Y.change := ⟨.id _, fun _ => rfl, fun _ => rfl⟩
 

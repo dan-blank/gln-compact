@@ -77,11 +77,4 @@ theorem lintegral_eq {μ : Measure Ω} [SFinite μ] {X : Ω → ℝ} (m : Measur
   rw [lintegral_add_left (Measurable.lintegral_prod_right (by fun_prop))]
   congr 1 <;> exact lintegral_lintegral_swap (by fun_prop)
 
-theorem lintegral_le {μ : Measure Ω} {ν : Measure Ω'} [SFinite μ] [SFinite ν] {X : Ω → ℝ} {Y : Ω' → ℝ} (m : Measurable X) (m' : Measurable Y)
-    (up : ∀ c ≥ 0, ∫⁻ ω, .ofReal (X ω - c) ∂μ ≤ ∫⁻ ω, .ofReal (Y ω - c) ∂ν)
-    (down : ∀ c ≥ 0, ∫⁻ ω, .ofReal (-X ω - c) ∂μ ≤ ∫⁻ ω, .ofReal (-Y ω - c) ∂ν) :
-    ∫⁻ ω, .ofReal (φ (X ω)) ∂μ ≤ ∫⁻ ω, .ofReal (φ (Y ω)) ∂ν := by
-  rw [h.lintegral_eq m, h.lintegral_eq m']
-  exact add_le_add (lintegral_mono_ae (h.ae_nonneg.mono up)) (lintegral_mono_ae (h.neg.ae_nonneg.mono down))
-
 end GaussianFoundations.Flag.IsYoung

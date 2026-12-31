@@ -34,13 +34,6 @@ def pointModel : FarModel 𝕜.k n := fun w l => 𝕜.lim fun k => (x.model (mat
 
 def codeValue (Z : L.Sub ι) : 𝕜.k.Sub ι := 𝕜.lim fun k => frob L ((p : ℕ) ^ k * s).log Z
 
-theorem has_of_hasResidue {N : ℕ} {q : ℚ} {j : ZMod p} (unit : (N : ZMod p) ≠ 0) (h : Mirror.HasResidue N q j) : 𝕜.Has q j := by
-  obtain ⟨a, e, r⟩ := h
-  have small (a : ℤ) : ‖𝕜.num a‖ < 1 ↔ (a : ZMod p) = 0 := by rw [𝕜.norm_intCast, Padic.norm_intCast_lt_one_iff, ZMod.intCast_zmod_eq_zero_iff_dvd]
-  have : ((N * j.val - a : ℤ) : Motives.Qbar) = N * (j.val - q) := by push_cast; rw [mul_sub, ← Rat.cast_intCast a, ← e]; simp
-  have k := (small (N * j.val - a)).2 (by simp [r])
-  rwa [this, map_mul, norm_mul, (𝕜.norm_natCast_le N).antisymm (by simpa [unit] using small N), one_mul] at k
-
 theorem count_le_pointModel (t : FarTest L n) : x.count (matrices L) t ≤ t.value 𝕜.neutral (𝕜.pointModel x s) :=
   𝕜.le_value t _ fun _ => (x.sameCounts_scale _ _ t).ge
 

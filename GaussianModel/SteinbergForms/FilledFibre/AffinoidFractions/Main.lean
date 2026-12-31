@@ -248,13 +248,4 @@ theorem exists_complete (two : 2 ≤ m) (𝒮 : ℝ → Set _) (count : ∀ B, (
   · refine (Eventually.and (big B k) (fractions_iff (p := fun f => ∃ i, p (i + k) ≤ f.2) |>.2 <|
       .of_forall fun _ _ _ _ _ _ _ => .of_forall fun t _ _ => fine t.leaves_mem t.modulus_pos k)).mono fun f ⟨r, i, l⟩ => ⟨i, f, r, 1, by simp, one_smul .., l⟩
 
-variable (A b) in
-theorem exists_countable_fraction_representatives (two : 2 ≤ m) (𝒮 : ℝ → Set _) (count : ∀ B, (𝒮 B).Countable) (large : ∀ B, 𝒮 B ⊆ (fractions A b (low · (|B| • border m) - |B|)).sets) :
-    ∃ Z : AnnulusStageData L A, Z.O = b.home ∧ (∀ B k, ∀ᶠ f in fractions A b (low · (|B| • border m) - |B|), f.1 ∈ Z.Frac B k) ∧ ∀ B, ∀ s ∈ 𝒮 B, ∀ᶠ k in atTop,
-      ∀ a ∈ Z.Frac B k, ∃ f ∈ s, ∃ g : Equiv.Perm Site, (∀ s ∈ L.sites, g s = s) ∧ g • f.1 = a ∧ Z.modulus a B k ≤ f.2 :=
-  (exists_complete A b two 𝒮 count large).imp fun _ => And.right
-
-theorem _root_.SteinbergForms.Filling.Stokes.nonempty_annulusStageData (two : 2 ≤ m) (L : Setting K (m + 1) Γ G) (A) : Nonempty (AnnulusStageData L A) :=
-  (exists_countable_fraction_representatives A (Classical.arbitrary (Back L)) two (fun _ => ∅) (by simp) (by simp)).nonempty
-
 end SteinbergForms.Filling.Stokes.Make

@@ -108,11 +108,5 @@ include h
 theorem exists_mul (h' : IsValuation w') (l : ∀ a, 0 < w a → 0 ≤ w' a) : ∃ t : ℝ, 0 < t ∧ ∀ a, w' a = t * w a :=
   SubAux.exists_mul (h'.toField.comp h.ofField) surjective_id (fun _ => v_const_nonneg (E := h'.Field)) l
 
-theorem exists_separating (h' : IsValuation w') {a : L} (p : 0 < w a) (n : w' a < 0) : ∃ c : Lˣ, 1 < w c ∧ 1 < w' ↑c⁻¹ := by
-  obtain ⟨t, p, l⟩ := EReal.exists_between_coe_real p
-  obtain ⟨n, ⟨u, i, j⟩, m⟩ := ((SubAux.exists_separating h'.toField (fun _ => v_const_nonneg (E := h'.Field)) h.toField
-    (fun _ => v_const_nonneg (E := h.Field)) l.le n 1).and ((tendsto_natCast_atTop_atTop.atTop_mul_const (EReal.coe_pos.1 p)).eventually_gt_atTop 1)).exists
-  exact ⟨u, (EReal.coe_lt_coe_iff.2 m).trans_le i, j⟩
-
 end IsValuation
 end QuaternionForms

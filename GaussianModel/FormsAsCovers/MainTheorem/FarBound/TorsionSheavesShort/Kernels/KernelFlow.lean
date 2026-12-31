@@ -126,11 +126,6 @@ abbrev Thin.flowed : Subquotient₃.ScaledKernel T.kernel t where
 theorem Thin.flowed_fn : ∀ s, (T.flowed p).φ (R.along.link.fn s) = R.along.link.fn (twice (R.Φ₀.hom t) s) :=
   mk₂_surjective.forall.2 fun s => by simp only [twice_mk, R.flow_incl p]
 
-theorem Thin.flowed_j : ∀ x, letI δ := R.along.lowering R.seed₀ (Diagonal.True.Fibred.square R.amalgam); (T.flowed p).ψ (δ.j x) = δ.j (R.back p x) :=
-  (UltraPower.mk_surjective tripleUltrafilter).forall.2 fun a =>
-    show UltraPower.map tripleUltrafilter (R.ready.Φ.hom t⁻¹) (UltraPower.map tripleUltrafilter R.along.baseLink.low _) = UltraPower.map tripleUltrafilter R.along.baseLink.low _ by
-      simp only [UltraPower.map_mk, OpHom.comp_apply, R.Φ₀.emb_onSmall, R.flow_incl (inv_pos.2 p)]
-
 end Far.Seeded
 
 end FormsAsCovers.Summit

@@ -54,9 +54,6 @@ theorem hn_h0_comap_le_of_integral (i : f.Integral D E) (h : IsSubbundlePair Z' 
 theorem hn_h1_map_le_of_integral (i : f.Integral D E) (h : IsSubbundlePair Y' Y) (w : ℝ) : (hn E).h1 (Y'.map f) (Y.map f) w ≤ (hn D).h1 Y' Y w :=
   i.mor.h1_le h (h.map f) le_rfl (sup_eq_left.2 (map_mono f h.3)) w
 
-theorem hn_h0_le_of_divisor_le (l : ∀ i, D i ≤ D' i) (h : IsSubbundlePair Y' Y) (w : ℝ) : (hn D).h0 Y' Y w ≤ (hn D').h0 Y' Y w := by
-  simpa using hn_h0_comap_le_of_integral (.one l) h w
-
 theorem hn_h0_finset_inf_le_sum {s : Finset β} {Y' Y : β → L.Sub ι} (D : ι → L.Div) (h : ∀ k ∈ s, IsSubbundlePair (Y' k) (Y k)) (w : ℝ) :
     (hn D).h0 (s.inf Y') (s.inf Y) w ≤ ∑ k ∈ s, (hn D).h0 (Y' k) (Y k) w := by
   induction s using Finset.cons_induction with
@@ -72,16 +69,6 @@ theorem hn_h1_finset_sup_le_sum {s : Finset β} {Y' Y : β → L.Sub ι} (D : ι
   | cons k s _ ih =>
     rw [Finset.forall_mem_cons] at h
     simp only [Finset.sup_cons, Finset.sum_cons]; linarith [(hn D).h1_sup_sup h.1 (.finsetSup h.2) w, ih h.2]
-
-theorem hn_h0_add_divisor_eq_shift (D : ι → L.Div) (V : L.Div) (Y' Y : L.Sub ι) (w : ℝ) :
-    (hn fun i => D i + V).h0 Y' Y w = (hn D).h0 Y' Y (w + ddeg V) := by
-  simp only [HarderNarasimhanLattice.h0, deg_add_const]; congr! 2; ring
-
-theorem hn_step_add_divisor_eq_shift (D : ι → L.Div) (V : L.Div) (Y' Y : L.Sub ι) (a : ℝ) :
-    (hn fun i => D i + V).step Y' Y a = (hn D).step Y' Y (a - ddeg V) := by
-  have : (hn fun i => D i + V).Best Y' Y a = (hn D).Best Y' Y (a - ddeg V) := by
-    simp only [HarderNarasimhanLattice.Best, hn_h0_add_divisor_eq_shift, deg_add_const, show -(a - ddeg V) = -a + ddeg V by ring]; congr! 6; ring
-  unfold HarderNarasimhanLattice.step; rw [this]
 
 theorem hn_scales_map_of_leftInverse {g : Mat κ ι} (i : f.Integral D E) (j : g.Integral E D) (h : IsSubbundlePair Y' Y) (e : ∀ x ∈ Y, g.app (f.app x) = x) :
     HarderNarasimhanLattice.Scales (hn D) (hn E) Y' Y (map f) 1 := by

@@ -1,5 +1,6 @@
 import GaussianModel.Foundations.Categories.Completion.MetricCompletion
-import GaussianModel.Foundations.Categories.Completion.SectionIndependence
+import GaussianModel.Foundations.Categories.Completion.TensorFactor
+import GaussianModel.Foundations.RiemannRoch.Main
 
 noncomputable section
 namespace GaussianFoundations.Cat
@@ -50,32 +51,5 @@ theorem Completion.Saturated.exists_stage {C : Type} [SmallCategory C] [Abelian 
     fun i => Class.sup _ ⟨_, has₀, fun a m => s₀ ⟨a, m, rfl⟩⟩ ⟨_, has i, fun a m => s₁ i ⟨a, m, rfl⟩⟩, fun A h g o => ?_⟩
   obtain ⟨B, X, b, on, d, l, n, r, e⟩ := h g (On.mono o (Set.compl_subset_compl.2 sub))
   exact ⟨B, X, b, on, d.trans le, l, n, r.trans (by gcongr), (half e).trans (half_le_self u.le)⟩
-
-theorem completionsAreSolved : CompletionsAreSolved := by
-  intro Z F L _ K s spec sat linear robust
-  classical
-  obtain ⟨B, obeys⟩ := linear.obeys
-  obtain ⟨z, dense⟩ := TopologicalSpace.exists_dense_seq Z
-  choose ξ P₀ resolves using fun n => exists_stage_resolves_of_robust obeys robust (div_pos (tolerance_pos₂ n) four_pos) (n + 1) ((Finset.range n).image z)
-  choose P fin keeps using fun n => sat.exists_stage (ξ n).exp_pos (tolerance_pos₂ n) (tolerance_le₂ n) (P₀ n)
-  obtain ⟨S₀, count₀, infinite, -⟩ := GaussianFoundations.Limit.exists_infinite Set.countable_empty
-  obtain ⟨S, count, large, sub⟩ := Site.exists_large <| (Site.eventually_subset count₀).and <|
-    eventually_countable_forall.2 fun n => Site.eventually_subset (P n).countable
-  have word n : K.uses {a | a.1 ∈ (P n).sites} (P n).E := Class.finsetInf _ fun i _ => fin n i
-  choose l has mem using word
-  choose f down using fun n => K.exists_factor (has n) (Neutral.finsetInf fun i _ => (P n).neutral_K i) ((P n).E_lt_top (tolerance_le₂ n))
-    (infinite.mono large) count fun a m => sub n (mem n a m)
-  obtain ⟨L', _, ⟨Λ⟩⟩ := HasLimits.out (hyperfilter ℕ) (fun _ => L) (fun n => (ξ n).exp) Nat.hyperfilter_le_atTop fun _ => Real.exp_pos _
-  let Ω : Tower := ⟨fun _ => L, L', _, Λ, P, S, count, sub, f⟩
-  obtain ⟨A, t, g, r⟩ := Ω.exists_resolved linear (fun _ => .id L) (ξ := ξ) (fun _ => rfl) dense fun n i l =>
-    keeps n _ (resolves n _ (Finset.mem_image_of_mem _ (Finset.mem_range.2 l)))
-  obtain ⟨k, new⟩ := Site.exists_disjoint (Set.countable_singleton s) count
-  obtain ⟨w, thin⟩ := Completion.exists_thin (Ω := Ω) (fun _ => K) (fun _ => sat) (fun n i => (fin n i).imp fun _ => And.left) down
-  exact ⟨{
-    spec, ξ, L', Λ, site := k s, A z := perm k (A z)
-    to_A z := (Λ.to_perm k (t z)).congr (.of_forall fun _ => K.perm_chart ..)
-    σ := Tower.toSections (Ω := Ω) fun x => ⟨g * k⁻¹, by rw [perm_mul]; exact (perm_inv_perm k (A x)).symm ▸ r x⟩
-    off := Set.disjoint_right.1 new ⟨s, rfl, rfl⟩
-    thin := ⟨w, fun k G _ => thin k G⟩ }⟩
 
 end GaussianFoundations.Cat

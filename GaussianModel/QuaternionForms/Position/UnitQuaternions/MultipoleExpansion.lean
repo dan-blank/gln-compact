@@ -28,10 +28,6 @@ theorem spinCoeff_one (ne : H ≠ ⊥) (q : S3) : spinCoeff H 1 q = 0 := by
 @[simp] theorem spinCoeff_bot (n : ℕ) (q : S3) : spinCoeff ⊥ n q = spinChar n q := by simp [spinCoeff]
 theorem spinCoeff_top (n : ℕ) (q : S3) : spinCoeff ⊤ n q = if n = 0 then 1 else 0 := (integral_mul_left_eq_self _ q).trans (integral_spinChar n)
 
-theorem spinCoeff_center (n : ℕ) (q : S3) : spinCoeff (.center S3) n q = if 2 ∣ n then spinChar n q else 0 := by
-  rw [spinCoeff, haarOn_center, integral_smul_measure, integral_add_measure (integrable_dirac (by simp)) (integrable_dirac (by simp))]
-  simp [spinChar_neg, neg_one_pow_eq_ite, even_iff_two_dvd]; split_ifs <;> ring
-
 theorem spinCoeff_circle (n : ℕ) : spinCoeff circle n 1 = if 2 ∣ n then 1 else 0 := by
   have z (n : ℕ) : ∫ h, (h ^ (n + 1)).1.re ∂haarOn circle = 0 := by
     refine integral_re_eq_zero (g := ofCircle (.exp Real.pi)) (continuous_pow _) ⟨.exp (Real.pi / (n + 1)), rfl⟩

@@ -158,8 +158,6 @@ private theorem sub_mem_sum {x y : A} (hx : x ∈ ∑ a ∈ T, Set.range fun n :
 
 variable [Finite A]
 
-theorem IsFree.pow_le (h : IsFree L T) : L ^ T.card ≤ Nat.card A := h ▸ Set.ncard_le_card _
-
 theorem IsFree.cover (h : IsFree L T) (pos : 0 < L) :
     ∃ F : Set A, F.ncard * L ^ T.card ≤ Nat.card A ∧ ∀ x, x ∈ F + ∑ a ∈ T, mults a L := by
   have p : (0 : ℝ) < (L ^ T.card : ℕ) := by positivity

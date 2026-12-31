@@ -1,4 +1,7 @@
-import GaussianModel.RankTwo.GenericSurface.Main
+import GaussianModel.RankTwo.GenericSurface.Bases.Main
+import GaussianModel.RankTwo.GenericSurface.Degree.Main
+import GaussianModel.RankTwo.GenericSurface.FunctionField.Main
+import GaussianModel.RankTwo.GenericSurface.OverGroundField
 import GaussianModel.RankTwo.SecondReduction.Orbits.Galois.CountableParts
 
 namespace RankTwoForms.Generic

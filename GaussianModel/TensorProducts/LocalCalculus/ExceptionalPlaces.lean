@@ -48,8 +48,6 @@ theorem le (a : 𝒯.NullOff S X) (l : 𝒯.TheoryLe 𝒮) : 𝒮.NullOff S X :=
 protected theorem full (a : 𝒯.NullOff S X) : 𝒯.full.NullOff S X := a.imp fun _ => .imp (·.full) (·.full)
 theorem carry {Φ : ι → Change P} (a : 𝒯.NullOff S X) (k : 𝒯.Carries 𝒮 Φ) : 𝒮.NullOff (fun i => (Φ i).place ⁻¹' S i) fun i => (Φ i).loc (X i) :=
   let ⟨_, l, h⟩ := a; ⟨_, l.carry k, (h.carry k).congr fun _ => map_sub ..⟩
-protected theorem flow (b : Bounded R fun i => Real.exp |t i|) (a : 𝒯.NullOff S X) :
-    (𝒯.flow t).NullOff (fun i => GaussianTensorProducts.flow (t i) ⁻¹' S i) fun i => Loc.pull (GaussianTensorProducts.flow (t i)) (X i) := (a.carry (carries_flow b) :)
 protected theorem conj (a : 𝒯.NullOff S X) : 𝒯.NullOff S fun i => Loc.conj (X i) := (a.carry carries_conj :)
 protected theorem integ (a : 𝒯.NullOff S fun i => cut (U i) * X i) (b : 𝒯.Slim U) : 𝒯.NullOff S fun i => integ (cut (U i) * X i) :=
   let ⟨_, l, h⟩ := a; ⟨_, (l.mul_left (.cut b)).integ b, ((h.mul_left (.cut b)).integ b).congr fun _ => by rw [mul_sub, map_sub, ← mul_assoc, cut_mul_self]⟩

@@ -11,8 +11,6 @@ variable {C D : Type*} [Category C] [Abelian C] [SemiLength C] [Category D] [Abe
 
 def exc (j : X ⟶ Z) (h : Y ⟶ Z) : ℝ := rank (h ≫ cokernel.π j)
 
-theorem excess_hom_nonneg (j : X ⟶ Z) (h : Y ⟶ Z) : 0 ≤ exc j h := rank_nonneg _
-
 @[simp] theorem rank_π (j : X ⟶ Z) : rank (cokernel.π j) = len Z - rank j := by rw [rank_of_epi, len_cokernel]
 @[simp] theorem rank_ι (j : X ⟶ Z) : rank (kernel.ι j) = len X - rank j := by rw [rank_of_mono, len_kernel]
 

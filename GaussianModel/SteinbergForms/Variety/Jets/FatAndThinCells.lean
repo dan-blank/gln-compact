@@ -57,10 +57,6 @@ theorem excess_jets_le_of_vanishes (m : T ∈ v.frames) (e : S.Fits T E) (a : v.
     exact le_of_tendsto_of_tendsto' ((((k _).tendsto _).comp (v.tendsto_jets m e a b t)).mul_const _)
       ((((k _).tendsto _).comp (v.tendsto_jets m f a b t)).const_mul _) fun n => h n Y X c l
 
-theorem excess_jets_mul_le (m : T ∈ v.frames) (e : S.Fits T E) (a : v.dom T A) (c : v.const Y) (l : Y ≤ T.space.pow ι) (f : S.Fits T α)
-    (f' : S.Fits T α.star) (i : Margin α.star E E') (s : E'.supp ⊆ S.nhd) : exc Y (v.jets T E A) * α.area ≤ E'.area * exc Y (v.jets T α A) :=
-  v.excess_jets_le_of_vanishes m e a (v.vanishes_of_le c (v.const_le c) le_rfl) l f f' i s
-
 variable (ι) in
 theorem excess_jets_le_area_mul_excess_jets (e : S.Fits T E) (p : 0 < ε) : ∀ᶠ α in G.thin, ∀ v : S.Var,
     T ∈ v.frames → ∀ A Y X : Ω.Sub ι, v.dom T A → v.Vanishes E Y X → Y ≤ T.space.pow ι →

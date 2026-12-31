@@ -9,8 +9,6 @@ variable {I B K Λ J α β γ β' γ' V : Type} [CommRing B] [Field K] [Ring Λ]
 
 def stack (A : V → Matrix β γ Λ) : Matrix (V × β) (V × γ) Λ := of fun p q => if p.1 = q.1 then A p.1 p.2 q.2 else 0
 
-theorem stack_const (A : Matrix β γ Λ) : (1 : Matrix V V Λ) ⊗ₖ A = stack fun _ => A := by ext; simp [stack, one_apply]
-
 theorem range_stack (A : V → Matrix β γ Λ) : Nonempty ((stack A).vecMulLinear.range ≃ₗ[Λ] ∀ v, (A v).vecMulLinear.range) := by
   let i : (∀ v, (A v).vecMulLinear.range) →ₗ[Λ] V × γ → Λ := ⟨⟨fun x p => (x p.1).1 p.2, fun _ _ => rfl⟩, fun _ _ => rfl⟩
   have e (x) : x ᵥ* stack A = i fun v => (A v).vecMulLinear.rangeRestrict (x ⟨v, ·⟩) := by ext; simp [i, stack, vecMul, dotProduct, Fintype.sum_prod_type]

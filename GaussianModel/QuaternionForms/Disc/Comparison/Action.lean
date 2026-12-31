@@ -15,9 +15,6 @@ def lower (M : ℕ → ℕ → R) : Row R := ⟨⟨⟨apply M, fun _ _ => by ext
 theorem lower_apply (M : ℕ → ℕ → R) : ⇑(lower M) = apply M := rfl
 theorem entry_lower (M : ℕ → ℕ → R) (m n) : (lower M).entry m n = if n ≤ m then M m n else 0 := by simp [Row.entry, lower_apply, apply, unit_apply]
 
-theorem lower_mem (M : ℕ → ℕ → R) {φ N} (h : φ ∈ tail N) : lower M φ ∈ tail N :=
-  mem_tail.2 fun i p => Finset.sum_eq_zero (s := .range (i + 1)) (f := fun n => M i n * φ n) fun n q => by rw [mem_tail.1 h n (by grind), mul_zero]
-
 namespace Space
 
 variable (U : Space F) {a b : 𝒪 F} {g h g' h' p : 𝔖} {φ : ℕ → 𝒪 F}
@@ -31,11 +28,6 @@ theorem row_mul (h : a ⫫ U.sites) (k : b ⫫ U.sites) : U.row (a * b) = U.row 
 
 theorem row_const {a : Const F} (h : a ⫫ U.sites) : U.row (𝒪.ofConst F a) = toeplitzHom (.C a) :=
   DFunLike.ext _ _ fun _ => funext fun _ => (U.act_const h ..).trans toeplitz_C.symm
-
-theorem row_one : U.row 1 = 1 := by simpa using U.row_const one_apart
-
-theorem row_pow (h : a ⫫ U.sites) (n : ℕ) : U.row (a ^ n) = U.row a ^ n := by
-  induction n <;> simp [row_one, pow_succ, U.row_mul (pow_apart h) h, *]
 
 theorem row_copy (h : a ⫫ U.sites) (e : g • U.sites = U.sites) : U.row (g • a) = g • U.row a :=
   Row.ext fun _ _ => by simp [row, entry_lower, U.act_copy h e]

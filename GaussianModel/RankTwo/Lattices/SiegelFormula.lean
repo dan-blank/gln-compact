@@ -43,22 +43,6 @@ theorem Width.fold_eq (w : Width H W) (x : G ⧸ H) : ∃ g : marks x → G, (�
     obtain ⟨n, k⟩ := (w.mem _).1 (eq_inv_mul_of_mul_eq e ▸ QuotientGroup.eq.1 (by simp [a]))
     exact ⟨(y, n), by simp [φ, k, mul_assoc, e]⟩
 
-theorem siegel {F : Lat → Plane → ℝ≥0∞} (m : Measurable (uncurry F)) :
-    covol Γ * ∫⁻ x, ∑' y : marks x, F x y = ∫⁻ y, (∫⁻ θ in Adele.cell 1, F (horo y θ) y) ∂markVol := by
-  classical
-  let f (g : G) := if angle g ∈ Adele.cell 1 then F g (mark g) else 0
-  have a : Measurable f := .ite (continuous_angle.measurable Adele.measurableSet_cell) (by fun_prop) measurable_const
-  convert lintegral_fold Γ a using 1
-  · congr 2 with x
-    obtain ⟨g, e, k⟩ := width_one.fold_eq x
-    refine (tsum_congr fun y => ?_).trans (k f).symm
-    have i (n : FldInt) : angle (g y) + n ∈ Adele.cell 1 ↔ n = -Adele.floor (angle (g y)) := by
-      rw [← neg_eq_iff_eq_neg, eq_comm, Adele.floor_eq_iff]; simp
-    rw [← (Submodule.topEquiv (R := FldInt) (M := FldInt)).symm.toEquiv.tsum_eq]; simp [f, angle_mul_slide, i, e]
-  · rw [← preserving_horo.lintegral_comp a, lintegral_prod _ (by fun_prop)]
-    refine lintegral_congr_ae (ae_unimodular.mono fun y n => ?_)
-    simp only [← lintegral_indicator Adele.measurableSet_cell, f, mark_horo n, angle_horo n, indicator_apply]
-
 theorem mark_mul_ofSL (g γ) : mark (g * ofSL γ) = vec g (γ · 1) := rfl
 theorem mark_mul_ofInt (g) (γ : IntMat) : mark (g * ofInt γ) = γ.leg⁻¹.root • vec g (γ · 1) := funext fun i => by
   simp only [mark, mul_entry, ofInt_apply, Pi.smul_apply, vec_entry, smul_eq_mul]; ring
@@ -81,10 +65,6 @@ theorem marks_mk (g : G) : marks (g : Lat) = vec g '' primitive ∪ vec (g * fri
   obtain ⟨δ, m, e⟩ := ofInt_cases γ
   have p : (δ · 1) ∈ primitive := mem_primitive.2 ⟨.of δ (mem_Γ₀.1 m), by simp⟩
   exact e.imp (fun e => ⟨_, p, by rw [← e, mark_mul_ofSL]⟩) fun e => ⟨_, p, by rw [← e, ← mul_assoc, mark_mul_ofSL]⟩
-theorem disjoint_marks (g : G) : Disjoint (vec g '' primitive) (vec (g * fricke) '' primitive) := disjoint_image_image fun _ x _ y e => by
-  obtain ⟨⟨γ, a, rfl⟩, δ, b, rfl⟩ := And.intro (mem_primitive.1 x) (mem_primitive.1 y)
-  rw [← mark_mul_even _ a, ← mark_mul_even _ b, mul_assoc, ← ofInt_fricke, ← map_mul, mark_eq_iff] at e
-  simpa [IntMat.mul_mem_even, a, b] using congrArg (· ∈ IntMat.even) e.choose_spec
 theorem marks_subset (g : G) : marks (g : G ⧸ Γm N) ⊆ marks (g : Lat) := image_mono fun _ e => QuotientGroup.eq.2 (Γm_le N (QuotientGroup.eq.1 e))
 theorem marks_class (g : G) {γ} (x : γ ∈ IntMat.even) : marks ((g * ofInt γ : G) : G ⧸ Γm N) = vec g '' (primitive ∩ residue N (γ · 1)) := by
   let q := Ideal.Quotient.mk N

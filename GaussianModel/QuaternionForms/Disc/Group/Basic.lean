@@ -68,10 +68,6 @@ theorem natCast_smul (n : ℕ) (P : Profile D) : (n : ℝ) • P = n • P := by
 
 theorem smul_le_self (h : c ≤ 1) (P : Profile D) : c • P ≤ P := by simpa using smul_mono h (le_refl P)
 protected theorem smul_ne_zero (h : 0 < c) (k : P ≠ 0) : c • P ≠ 0 := by simpa [Profile.ext_iff, h.le, h.ne'] using k
-protected theorem smul_sup : c • (P ⊔ Q) = c • P ⊔ c • Q := by ext; simp [mul_max_of_nonneg]
-protected theorem smul_inf : c • (P ⊓ Q) = c • P ⊓ c • Q := by ext; simp [mul_min_of_nonneg]
-protected theorem smul_sub : c • (P - Q) = c • P - c • Q := by ext; simp [mul_max_of_nonneg, mul_sub]
-
 @[simp] theorem shift_one : P.shift 1 = P := by ext; simp
 @[simp] theorem shift_shift : (P.shift σ).shift τ = P.shift (σ * τ) := by ext; simp [mul_assoc]
 @[simp] theorem shift_zero : (0 : Profile D).shift τ = 0 := rfl
@@ -92,7 +88,6 @@ protected theorem smul_sub : c • (P - Q) = c • P - c • Q := by ext; simp [
 @[simp] theorem sharp_sup : (P ⊔ Q).sharp τ = P.sharp τ ⊔ Q.sharp τ := by ext; simp [mul_max_of_nonneg]
 @[simp] theorem sharp_inf : (P ⊓ Q).sharp τ = P.sharp τ ⊓ Q.sharp τ := by ext; simp [mul_min_of_nonneg]
 @[simp] theorem sharp_smul : (c • P).sharp τ = c • P.sharp τ := by ext; simp [mul_left_comm]
-theorem sharp_shift : (P.shift σ).sharp τ = (P.sharp τ).shift σ := by ext; simp [mul_assoc]
 @[gcongr] theorem sharp_mono (h : P ≤ Q) (τ : D) : P.sharp τ ≤ Q.sharp τ := fun σ => by simpa using h (τ * σ)
 @[simp] theorem sharp_le_sharp : P.sharp τ ≤ Q.sharp τ ↔ P ≤ Q := ⟨fun h => by simpa using sharp_mono h τ⁻¹, (sharp_mono · τ)⟩
 @[simp] theorem sharp_eq_zero : P.sharp τ = 0 ↔ P = 0 := by simpa using sharp_le_sharp (P := P) (Q := 0) (τ := τ)

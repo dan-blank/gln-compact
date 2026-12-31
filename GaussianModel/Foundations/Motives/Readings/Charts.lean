@@ -48,13 +48,8 @@ theorem exists_gate_of_chart : ∃ (γ : Gate I (Fin ℓ)) (e : (Σ j, Fin (n j)
 def flag (c : J → ℝ) : L.SubspaceFlag :=
   R.gate h.exists_gate_of_chart.choose⁻¹ • R.q (.embDomain h.exists_gate_of_chart.choose_spec.choose (Finsupp.equivFunOnFinite.symm fun a => c a.1))
 
-theorem pair_flag (c c') : pair (h.flag R c) (h.flag R c') = ∑ j, n j * (c j * c' j) := by
-  rw [flag, flag, Aut.pair_smul, R.pair_q, Finsupp.sum_embDomain]; simp [Finsupp.sum_fintype, Fintype.sum_sigma]
-
 theorem law_flag (c) : (h.flag R c).law = gaussianReal 0 (∑ j, n j * c j ^ 2).toNNReal := by
   rw [flag, Aut.law_smul, R.law_q, Finsupp.sum_embDomain]; simp [Finsupp.sum_fintype, Fintype.sum_sigma]
-
-theorem flag_add : Additive (h.flag R) := additive_of_pair (by simp [pair_flag, mul_add, Finset.sum_add_distrib])
 
 theorem level (c : J → ℝ) (τ x y) : EqOn (h.exists_gate_of_chart.choose.1 x) (h.exists_gate_of_chart.choose.1 y)
     {i | τ ≤ (Finsupp.equivFunOnFinite.symm fun a : Σ j, Fin (n j) => c a.1).embDomain h.exists_gate_of_chart.choose_spec.choose i} ↔
@@ -67,12 +62,6 @@ theorem level (c : J → ℝ) (τ x y) : EqOn (h.exists_gate_of_chart.choose.1 x
   by_cases m : i ∈ T
   · obtain ⟨⟨j, a⟩, rfl⟩ := r.ge m; exact (E ..).1 (H.1 j (by simpa using l)) a
   · simpa [g.writes _ i m] using H.2 i m (l.out.trans_eq (z _ m))
-
-theorem gate_smul_chart_flag (h' : IsChart T k' n') {c : J → ℝ} {c' : J' → ℝ} {γ : Gate I (Fin ℓ)} (g : GateOn T γ.1)
-    (e : ∀ τ x y, (∀ j, τ ≤ c j → k j x = k j y) ↔ ∀ j, τ ≤ c' j → k' j (γ.1 x) = k' j (γ.1 y)) : R.gate γ • h.flag R c = h'.flag R c' := by
-  rw [← eq_inv_smul_iff, flag, flag, smul_smul, ← map_inv, ← map_mul, ← mul_inv_rev]
-  refine R.gate_inv_smul_q_eq_of_eqOn_iff fun τ x y => (h.level ..).trans (.trans ?_ (h'.level c' τ (γ.1 x) (γ.1 y)).symm)
-  simp +contextual only [e, g.writes, Finset.mem_coe, not_false_eq_true]
 
 end IsChart
 end GaussianFoundations.Motives

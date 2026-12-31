@@ -49,16 +49,6 @@ structure IsRough (E : ∀ i, (Y i).Cx (L i).H) : Prop where
 def IsSmooth (E : ∀ i, (Y i).Cx (L i).H) : Prop := ∀ ε > 0, IsRough l L w ε E ∧ ∀ᶠ i in l, ∃ (M : (Y i).Mod (L i).H) (u : M ⟶ rowsOf (E i)), Model.Over.IsPlain M ∧
   ∀ g, Dom ((Y i).all.rich (L i).H) (w • (L i).p) g → Exact.off Rk (u.app g).hom ≤ .ofReal ε
 
-variable (d) in
-def Regularises (C K w : ℝ) (z : Fin (d + 1) → ℂ) : Prop := ∀ ⦃P P₀ ι : Type⦄ [Divisors P] [Divisors P₀] ⦃d₀⦄ ⦃X : Summit.Model P d⦄ ⦃X₀ : Summit.Model P₀ d₀⦄ ⦃pull U⦄
-  (f : X₀.Hom X pull) (l : Filter ι) [l.NeBot] (L : ι → Level X pull U) (Y : ι → X.Over), ∃ σ : ∀ i, Stability ((Y i).Cx (L i).H), (∀ i, IsSharp ((Y i).all.rich (L i).H) (L i).p C z (σ i)) ∧
-  ∀ ⦃F : ∀ i, (Y i).Cx (L i).H⦄ ⦃Q : ∀ i, Bool → (Y i).Cx (L i).H⦄ ⦃η m R⦄, 0 < η → Hodge.HasDeepSizeBound l (L · |>.p) F → Akin f l L K η (fun i k => rowsOf (Q i k)) R →
-    (∀ᶠ i in l, IsFine ∅ (L i).p (F i) ∧ ∀ k, IsPart (σ i) (F i) (Q i k) ∧ (Values.kind (Y i) (L i).H (L i).D).Has (L i).p (Q i k) ∧ size (L i).p (Q i k) ≤ m ∧
-      ∀ t ∈ Icc (-K) K, irreg (Q i k) (t • (L i).p) ≤ η) →
-    ∃ (κ : Type) (l' : Filter κ) (s : κ → ι) (Y' : κ → X.Over) (n : ℕ) (c : Fin n → ℝ) (E : Fin n → ∀ j, Bool → (Y' j).Cx (L (s j)).H), l'.NeBot ∧ Tendsto s l' l ∧ ∑ r, |c r| ≤ K ∧
-      (∀ᶠ j in l', ∀ k, (Q (s j) k).obj.chi = ∑ r, c r • (E r j k).obj.chi ∧ ∀ r, size (L (s j)).p (E r j k) ≤ K * m) ∧
-      ∀ r, (∀ k, IsSmooth l' (L <| s ·) w (E r · k)) ∧ ∃ R, Akin f l' (L <| s ·) w (K * η) (fun j k => rowsOf (E r j k)) R
-
 def Decides (t : ∀ i, Test (L i).H) (K ε : ℝ) : Prop := ∀ ⦃κ : Type⦄ ⦃l' : Filter κ⦄ ⦃s⦄, Tendsto s l' l → ∀ ⦃Y : κ → X.Over⦄ ⦃E : ∀ j, Bool → (Y j).Cx (L (s j)).H⦄ ⦃η m R⦄, 0 < η →
   (∀ k, IsSmooth l' (L <| s ·) w (E · k)) → Akin f l' (L <| s ·) w η (fun j k => rowsOf (E j k)) R → (∀ᶠ j in l', ∀ k, size (L (s j)).p (E j k) ≤ m) →
     ∀ᶠ j in l', |value (t (s j)) (E j true) - value (t (s j)) (E j false)| ≤ K * (η + ε * m)

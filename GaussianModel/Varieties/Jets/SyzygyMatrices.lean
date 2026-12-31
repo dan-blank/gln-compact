@@ -80,19 +80,6 @@ theorem eventually_projection : ∀ᶠ a : ℕ in atTop, ∀ᶠ l in atTop, ∃ 
   rw [LinearMap.lsmul_apply, ← key, map_sum]
   exact sum_congr rfl fun w _ => by rw [add_comm _ g, F.proj_add_smul (hf w)]; rfl
 
-theorem bundles_syzygy : ∀ᶠ a : ℕ in atTop, ∀ᶠ l in atTop, ∃ c C, ∀ (z : Sizes S) (m : (z.nth 0).Middle X a),
-    IsBundle ((z.nth 0).axes₂ X) c (C * (z.nth 0).vol ^ l) (z.Ω m l) := by
-  refine (eventually_projection X).mono fun a h => h.mono fun l ⟨c, h⟩ => ?_
-  obtain ⟨C, le⟩ := exists_card_middle X a
-  refine ⟨a + c, C ^ l, fun z m => isBundle_of fun j => ?_⟩
-  obtain ⟨P, maps, mem, eq⟩ := h z m j
-  set x := (z.nth 0).axes₂ X
-  refine ⟨.of (Fin l → m.β), fun w => x.val j ^ (2 * a) • ⟨P w, mem w⟩, fun w => x.val j ^ c • LinearMap.proj (φ := fun _ => (X.prod X).A) w ∘ₗ Submodule.subtype _,
-    by simpa [mul_pow] using pow_le_pow_left₀ (by simp) (le _ m) l, fun w => Mod.mem_pi.2 fun r => (X.prod X).mul_mem ((X.prod X).pow_mem (x.mem j) _) (maps w r)
-      (show (2 * a) • x.deg + (c - 0 : ℤ) • x.deg = (a + c) • x.deg + a • x.deg by module), fun f => Subtype.ext ?_⟩
-  rw [Submodule.coe_sum, Submodule.coe_smul, show 2 * (a + c) = 2 * a + c + c by ring, pow_add, mul_smul, ← eq _ f.2, vecMul_eq_sum, smul_sum]
-  exact sum_congr rfl fun w _ => show (x.val j ^ c * f.1 w) • x.val j ^ (2 * a) • P w = _ by module
-
 theorem splits_syzygy : ∀ᶠ a : ℕ in atTop, ∀ᶠ l in atTop, ∃ (c b : ℕ) (C : ℝ), ∀ (z : Sizes S) (m : (z.nth 0).Middle X a),
     ∃ (ι κ : Idx) (f : Matrix ι (Fin l → m.β) (X.prod X).A) (g : Matrix (Fin l → m.β) κ (X.prod X).A),
       ((z.nth 0).axes₂ X).scale.Splits c (-b) a b f g ∧ card ι ≤ C * (z.nth 0).vol ^ l ∧ card κ ≤ C * (z.nth 0).vol ^ l ∧

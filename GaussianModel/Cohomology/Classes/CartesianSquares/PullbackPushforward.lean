@@ -50,18 +50,6 @@ theorem pull_fst_push (g : Map X' X) [g.Linear] (x : ClassSpace X' R) : pull (X.
 theorem pull_snd_push (g : Map Y' Y) [g.Linear] (y : ClassSpace Y' R) : pull (X.snd Y) (push g y) = push ((Map.id X).prodMap g) (pull (X.snd Y') y) :=
   pull_push (g.cartesian_snd X) ((Map.flatOn_of_ring (flat_snd X Y)).independent g) y
 
-theorem pull_right_push_left (f : Map X' X) (g : Map Y' Y) [f.Linear] [g.Linear] [g.FiniteTor] (z : ClassSpace (X'.prod Y) R) :
-    pull ((Map.id X).prodMap g) (push (f.prodMap (.id Y)) z) = push (f.prodMap (.id Y')) (pull ((Map.id X').prodMap g) z) :=
-  pull_push (f.square_prodMap g).1 (f.square_prodMap g).2 z
-
-theorem pull_left_push_right (f : Map X' X) (g : Map Y' Y) [f.Linear] [g.Linear] [f.FiniteTor] (z : ClassSpace (X.prod Y') R) :
-    pull (f.prodMap (.id Y)) (push ((Map.id X).prodMap g) z) = push ((Map.id X').prodMap g) (pull (f.prodMap (.id Y')) z) :=
-  pull_push (f.square_prodMap g).1.flip (f.square_prodMap g).2.symm z
-
-theorem pull_diagonal_push [X.IsSmooth] (f : Map Y X) [f.Linear] (z : ClassSpace (X.prod Y) R) :
-    pull ((Map.id X).pair (.id X)) (push ((Map.id X).prodMap f) z) = push f (pull (f.pair (.id Y)) z) :=
-  pull_push ((Map.id X).square_graph f).1 ((Map.id X).square_graph f).2 z
-
 theorem pull_graph_push [X.IsSmooth] (f : Map Y X) (e : Map W Y) [f.Linear] [e.Linear] (z : ClassSpace (X.prod W) R) :
     pull (f.pair (.id Y)) (push ((Map.id X).prodMap e) z) = push e (pull ((f.comp e).pair (.id W)) z) :=
   pull_push (f.square_graph e).1 (f.square_graph e).2 z
@@ -88,12 +76,5 @@ theorem _root_.RamanujanBound.Variety.Map.Identifies.pull_push (e : f.Identifies
 
 theorem push_pull_divisor {s : X.Form} (c : f.Cuts (.span {s.val})) (r : X.RegularSeq X.A [s.val]) (x : ClassSpace X R) :
     push f (pull f x) = x - twist (-s.deg) x := Divisor.push_pull_divisor c r x
-
-theorem pull_push_divisor {s : X.Form} (c : f.Cuts (.span {s.val})) (r : X.RegularSeq X.A [s.val]) (y : ClassSpace Y R) :
-    pull f (push f y) = y - twist (-f.deg s.deg) y := Divisor.pull_push_divisor c r y
-
-theorem push_pull_regularSeq {l : List X.Form} (c : f.Cuts (.ofList (l.map Form.val))) (r : X.RegularSeq X.A (l.map Form.val)) (x : ClassSpace X R) :
-    push f (pull f x) = l.foldr (fun s x => x - twist (-s.deg) x) x := Divisor.push_pull_regularSeq c r x
-
 
 end GaussianCohomology.ClassSpace

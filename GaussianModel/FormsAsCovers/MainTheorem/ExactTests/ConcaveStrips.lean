@@ -103,45 +103,6 @@ theorem sect_eq {K : Complexify n k} {κ x} (m : p ∈ Phase.inPhasePairs K K' y
 
 variable {P : Type} [Divisors P] {c : P → Chain (base n)}
 
-include hi two rot in
-theorem exists_strip (h : IsChains c) (β : ℂ) {w : ℝ} (pos : 0 < w) : ∃ S : P → ℝ, IsBasic c 0 (-S) ∧ S.FactorsThrough c ∧ (∀ p, S p ≤ (c p).z) ∧
-    ∀ p, 0 < (c p).mirror.z → (c p).mirror.z ≤ 4 * (c p).z → (0 < S p → ‖graphOf K' (c p) - β‖ ≤ w) ∧ (‖graphOf K' (c p) - β‖ ≤ w / 8 → S p = (c p).z) := by
-  obtain ⟨A, eA⟩ : ∃ f, ∀ c : Chain (base n), c.z = max (c.G f) 0 := ⟨-(Real.log 2)⁻¹ • _, fun c => by
-    rw [Chain.z, Chain.anomaly, div_eq_inv_mul, mul_max_of_nonneg _ _ (by positivity), mul_zero, map_smul, smul_eq_mul, neg_mul, mul_neg]⟩
-  have unit (γ : ℂ) : ∃ f, ∀ p, 0 < (c p).mirror.z → (c p).mirror.z ≤ 4 * (c p).z → |(c p).G f / (c p).z - (3 - (γ * (graphOf K' (c p) - β)).re)| ≤ 1 := by
-    obtain ⟨f, a, d, bump, zero, near⟩ := Phase.exists_sectorialHarmonic γ one_pos
-    obtain ⟨g, eg⟩ : ∃ g, ∀ c : Chain (base n), c.G g = (view c 1).G (Test.cell (K'.schwartz bump) 0 1) := ⟨_, fun c => by rw [view, Chain.smul_G]; simp only [← smul_eq_mul (α := ℝ), ← c.G.map_smul, ← c.G.map_sub]; rfl⟩
-    refine ⟨(3 - d + (γ * β).re) • A - a • g, fun p z' le => ?_⟩
-    have z : 0 < (c p).z := by linarith
-    obtain ⟨b', q, hb', r'⟩ := Phase.base_points hi two rot _ (h.fixed p) z z'
-    obtain ⟨_, b, hb, -, r⟩ := Classical.epsilon_spec (p := fun q : Point 1 => ∃ κ, HasLabel K' (view (c p) 1) κ q) ⟨q, _, b', hb', rfl, r'⟩
-    rw [graphOf]; generalize Classical.epsilon (α := Point 1) _ = q at r
-    have len := (length_eq hb r).2
-    rw [view_one_mirror_z, Tube.view_z, mul_comm, ← eq_div_iff z'.ne'] at len
-    have e : (c p).G g = (c p).z * cellGreen 1 0 f q := by simpa [← Pi.zero_def, eg] using (r.green_eq hb bump zero one_ne_zero 0).2
-    refine le_of_eq_of_le (congrArg _ ?_) (near q (by simpa [funext_iff] using (r.tame hb).p_ne) (by rw [len, le_div_iff₀ z']; linarith))
-    rw [len, Phase.sectorialHarmonic, map_sub, map_smul, map_smul, e, show (c p).G A = (c p).z by have := eA (c p); grind, mul_sub, Complex.sub_re, ← mul_div_assoc, Complex.div_ofReal_re]
-    simp only [smul_eq_mul]; field_simp; ring
-  choose f near using fun γ : ℂ => unit ((8 / w : ℝ) * γ)
-  refine ⟨fun p => min ((c p).G A) (min (min ((c p).G (f 1)) ((c p).G (f (-1)))) (min ((c p).G (f .I)) ((c p).G (f (-.I))))),
-    ((IsBasic.unit (-A)).sup (((IsBasic.unit (-f 1)).sup (.unit (-f (-1)))).sup ((IsBasic.unit (-f .I)).sup (.unit (-f (-.I)))))).congr (by simp [max_neg_neg]),
-    fun _ _ e => by simp only [e], fun p => (min_le_left ..).trans (eA _ ▸ le_max_left ..), fun p z' le => ?_⟩
-  have z : 0 < (c p).z := by linarith
-  replace near γ := abs_le.1 (near γ p z' le)
-  simp only [mul_assoc, Complex.re_ofReal_mul] at near
-  generalize graphOf K' (c p) - β = v at near
-  constructor
-  · have one {γ} (q : 0 < (c p).G (f γ)) : (γ * v).re ≤ w / 2 := le_of_mul_le_mul_left (le_of_le_of_eq (b := 4) (by linarith [(near γ).2, div_pos q z]) (by field_simp; norm_num)) (show 0 < 8 / w by positivity)
-    simp only [lt_min_iff]
-    rintro ⟨-, ⟨a, b⟩, c, d⟩
-    replace a := one a; replace b := one b; replace c := one c; replace d := one d
-    simp at a b c d
-    linarith [Complex.norm_le_abs_re_add_abs_im v, abs_le'.2 ⟨a, b⟩, abs_le'.2 ⟨d, c⟩]
-  intro small
-  have one {γ : ℂ} (e : ‖γ‖ = 1) : (c p).z ≤ (c p).G (f γ) := (one_le_div z).1 (by
-    linarith [(near γ).1, show 8 / w * (γ * v).re ≤ 1 by grw [Complex.re_le_norm, norm_mul, e, small]; apply le_of_eq; field_simp])
-  simp [show (c p).G A = (c p).z by have := eA (c p); grind, one]
-
 include two in
 theorem exists_trim {ψ N d M₁ V} (h : IsChains c) (s : IsStrict c ψ N d M₁ V) (pM : 0 ≤ M₁) (cont : Continuous ψ) (compact : HasCompactSupport ψ) :
     ∃ E ≤ V, IsStrict c ψ N d M₁ E ∧ ∀ p, 0 < E p → ((c p).z = 0 ↔ (c p).mirror.z = 0) := by

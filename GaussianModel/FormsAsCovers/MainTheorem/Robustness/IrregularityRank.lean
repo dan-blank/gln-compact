@@ -43,15 +43,4 @@ theorem Extends.mono {t} (h : Extends 𝒰 N t σ) (l : N ≤ N') : Extends 𝒰
   add_le_add (mul_le_mul (mod_cast l) (sum_le_sum_of_subset_of_nonneg (Icc_subset_Icc_right l) fun _ _ _ => Transport.Frame.irreg_nonneg ..)
     (sum_nonneg fun _ _ => Transport.Frame.irreg_nonneg ..) N'.cast_nonneg) le_rfl⟩
 
-theorem extends_zero : Extends (L := L) 𝒰 N 0 0 := ⟨⟨by simp, by simp, fun _ _ _ e => by
-  simpa using mul_nonneg N.cast_nonneg ((sum_nonneg fun _ _ => isoError_nonneg _).trans e.exists.choose_spec)⟩, fun _ p => .of_forall fun _ => by
-  simpa using add_nonneg (mul_nonneg N.cast_nonneg (sum_nonneg fun _ _ => Transport.Frame.irreg_nonneg ..)) p.le⟩
-
-theorem extends_irr (z : n ≠ 0) (l : n + r < N) (big : 2 ^ (r + 1) ≤ N) : Extends (L := L) 𝒰 N 0 (irr 𝒰 n) := ⟨isRank_irr z l big, fun {Q ε} deep p => by
-  have t := (deep.isFit N).1.tendsto_irr z l
-  filter_upwards [t.eventually_const_lt (sub_lt_self _ p)] with i k
-  rw [Pi.zero_apply, Pi.zero_apply, sub_zero, abs_of_nonneg (ge_of_tendsto' t fun _ => koszulHomologyLength_nonneg₂)]
-  refine sub_le_iff_le_add.1 (k.le.trans ((defect_coh_le_sum_irreg _).trans (mul_le_mul (mod_cast big) ?_ (sum_nonneg fun _ _ => Transport.Frame.irreg_nonneg ..) N.cast_nonneg)))
-  simpa only [add_smul] using! sum_window_le (f := fun n => Transport.Frame.irreg (Q i) (n • (L i).h)) (fun _ => Transport.Frame.irreg_nonneg ..) z l⟩
-
 end FormsAsCovers.Summit.Robustness.Ranks

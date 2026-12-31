@@ -40,11 +40,6 @@ theorem piForm_split {f : ι₁ → ι} {g : ι₂ → ι} (h : Bijective (Sum.e
 
 end
 
-theorem piForm_two (V : Fin 2 → ℕ) {ν : Fin 2 → _} (h : ∀ i, ν i ∈ within κ (V i)) (φ) :
-    piForm V ν φ = ν 0 fun a => ν 1 fun b => φ (inc 0 a + inc 1 b) := by
-  rw [piForm_split (f := fun _ : Unit => 1) (g := fun _ : Unit => 0) _ _ _ (by decide)]
-  simp only [fun i => (piForm_unique (ι := Unit) (fun _ => V i) (fun _ => ν i) · (h i)), pi.push_inc]
-
 abbrev piSides (V : ι → ℕ) (ν : ι → Bool → ((κ → ℕ) → ℝ) →ₗ[ℝ] ℝ) : Sides ι (ι × κ) := fun p => piForm V fun i => ν i (p i)
 
 theorem piSides_le (V : ι → ℕ) (ν : ι → Bool → ((κ → ℕ) → ℝ) →ₗ[ℝ] ℝ) :

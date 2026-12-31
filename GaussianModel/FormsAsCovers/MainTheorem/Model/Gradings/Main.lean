@@ -74,10 +74,6 @@ theorem Torus.exists_same (T : Torus X) {K : Type} [OpField K] (j : X.k →ₒ K
   · rintro _ ⟨ψ, x, _, ⟨b, y, rfl⟩, φ, z, rfl⟩; exact ⟨_, ⟨ψ, x, b, y, φ, z, rfl⟩, eq ψ b φ⟩
   · rintro _ ⟨_, ⟨ψ, x, b, y, φ, z, rfl⟩, rfl⟩; exact ⟨ψ, x, _, ⟨b, y, rfl⟩, φ, z, (eq ψ b φ).symm⟩
 
-theorem Torus.exists_over (T : Torus X) {K : Type} [OpField K] (j : X.k →ₒ K) : ∃ Y : X.Over, (Prime.IsFinal K → Prime.IsFinal Y.K) ∧
-    ∀ {n₀ p} {q : Chart Y.K Y.F (X.E n₀) d → ℕ → Prop}, T.HasCompanionCharts n₀ p → (∀ B e, p B e → q (B.map Y.change) e) → Transport.HasCompanionCharts Y.model n₀ q :=
-  (T.exists_same j).imp fun _ => .imp_left (· @Prime.IsFinal)
-
 variable (X) in
 theorem exists_final_power : ∃ Y : X.Over, (Prime.IsFinal Y.K ∧ Nonempty (UltraPower X.k late →ₒ Y.K)) ∧ (IsSpare X → HasTorus X → IsHardWithSpares Y.model) := by
   obtain ⟨K, _, power, final⟩ := Prime.exists_final (UltraPower X.k late)
@@ -93,9 +89,6 @@ theorem exists_final_power : ∃ Y : X.Over, (Prime.IsFinal Y.K ∧ Nonempty (Ul
         b.H, b.κ, fun D n => (b.pad D n).trans ((congrArg _ (a.pad D n)).trans (Set.image_image ..)),
         fun V f Λ p => (Set.image_image b.hom a.hom V ▸ b.excess _ (f.image a.hom) Λ p :).trans (a.excess V f Λ p)⟩
   exact (Torus.exists_same (X := X) ⟨ℚ, 0, 0, fun j _ _ _ => ⟨j, by simp⟩⟩ j).imp fun _ h => ⟨h.1 good ⟨final, ⟨power⟩⟩, fun _ k => (no k).elim⟩
-
-variable (X) in
-theorem exists_final : ∃ Y : X.Over, Prime.IsFinal Y.K ∧ (IsSpare X → HasTorus X → IsHardWithSpares Y.model) := (exists_final_power X).imp fun _ => .imp_left And.left
 
 end Transport
 

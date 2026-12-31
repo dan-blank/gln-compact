@@ -51,20 +51,12 @@ theorem interp_stairs (f) (z : Pt A B) :
     (stairs A B).interp f z = ∑ k, ∫ t in Ico 0 1, f (.mk (fun a => (Vertex.picking k).pick (z.x a) t) fun b => Torus.picking.pick (z.y b) t) := by
   simp only [stairs, Mesh.interp_total, Picking.interp_mesh]; congr! 4; exact ProductVertex.ext (fun _ => rfl) fun _ => rfl
 
-theorem covers_pull (a : A' → A) (b : B' → B) : (stairs A B).Covers (stairs A' B') 1 (Map.pull a b).leaf (ProductVertex.pull a b) :=
-  ⟨Map.isFn _, one_pos, by simp [interp_stairs, ProductVertex.pull]⟩
-
 variable (B) in
 theorem covers_x (a : A) : (stairs A B).Covers building 3 (·.x a) (·.x a) :=
   ⟨Pt.isFn_x a, three_pos, by simp [interp_stairs, ← Picking.interp_mesh, Vertex.picking]⟩
 
 variable (A) in
 theorem covers_y (b : B) : (stairs A B).Covers Torus.picking.mesh 3 (·.y b) (·.y b) := ⟨Pt.isFn_y b, three_pos, by simp [interp_stairs, Picking.interp_mesh]⟩
-
-theorem interp_stairs_smul (γ : GL (Fin 3) ℚ_[ℓ]) (f x y) :
-    (stairs A B).interp f (.mk (γ • x ·) y) = (stairs A B).interp (fun v => f (.mk (γ • v.x ·) v.y)) (.mk x y) := by
-  simp only [interp_stairs]
-  exact Fintype.sum_equiv (.addRight (γ.1.det.valuation : ZMod 3)) _ _ fun k => setIntegral_congr_fun measurableSet_Ico fun t m => by simp [Vertex.pick_smul γ k _ m]
 
 theorem interp_y (b) (z : Pt A B) : (stairs A B).interp (·.y b) z = 3 * Torus.val (z.y b) := by simpa [Torus.interp_id] using (covers_y A b).interp (↑) z
 

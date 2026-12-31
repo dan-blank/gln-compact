@@ -192,9 +192,6 @@ theorem IsProper.middle_same (h : IsProper c) (e : Same c c') : middle c' = midd
     rw [h.mirror.upto_edge e.mirror, ← e.G] at b
     rw [middle, ← c.upto_sub h.edge_le, ← c'.upto_sub (h.same e).edge_le, h.upto_edge e]; linarith
 
-theorem IsProper.divisor_same (h : IsProper c) (e : Same c c') : divisor c' = divisor c := by
-  ext φ; rw [divisor, h.tail_same e, h.middle_same e, h.mirror.tail_same e.mirror]; rfl
-
 theorem IsProper.period_same (h : IsProper c) (e : Same c c') : period c' = period c := by
   ext φ; rw [period, h.tail_same e, h.upto_edge e]; rfl
 

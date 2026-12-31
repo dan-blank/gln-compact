@@ -109,7 +109,6 @@ theorem le (H : SlopesLe 0 Y' Y a) : SlopesLe 0 Z' Z a := HarderNarasimhanLattic
 theorem ge (H : SlopesGe 0 Y' Y a) : SlopesGe 0 Z' Z a := HarderNarasimhanLattice.Alike.ge k H
 theorem symm (n : C ≠ 0) : Alike Z' Z Y' Y C⁻¹ := HarderNarasimhanLattice.Alike.symm k n
 theorem trans {X' X : L.Sub μ} {C'} (k' : Alike Z' Z X' X C') : Alike Y' Y X' X (C' * C) := HarderNarasimhanLattice.Alike.trans k k'
-theorem rk_step [Complete L] (a : ℝ) : rk (step Z' Z a) - rk Z' = C * (rk (step Y' Y a) - rk Y') := k.rank_step a
 theorem slopes_eq [Complete L] : slopes Z' Z = ENNReal.ofReal C • slopes Y' Y := k.law_eq
 
 end Alike
@@ -119,20 +118,6 @@ theorem alike_of_map (h : IsSubbundlePair Y' Y) (h' : IsSubbundlePair Z' Z) (e :
 theorem alike_of_sup_inf (h : IsSubbundlePair Y' Y) (h' : IsSubbundlePair X' X) (e : Y ⊔ X' = X) (e' : Y ⊓ X' = Y') (d : ht X' - ht X ≤ ht Y' - ht Y) :
     Alike Y' Y X' X 1 := alike_of_map (f := 1) h h' (by simpa) (by simpa) d
 theorem alike_reindex (e : ι ≃ κ) (h : IsSubbundlePair Y' Y) : Alike Y' Y (Y'.reindex e) (Y.reindex e) 1 := (hn_scales_reindex_one e 0 h).toAlike
-
-theorem scales_map_of_injOn (h : IsSubbundlePair Y' Y) (n : Neutral X) (le : Y ≤ X) (inj : X ⊓ ker f = ⊥) : HarderNarasimhanLattice.Scales (hn 0) (hn 0) Y' Y (map f) 1 := by
-  have r Y (l : Y ≤ X) : rk (Y.map f) = rk Y := rk_map_eq fun x hx z => inj.le ⟨l hx, z⟩
-  refine .of_h1 h zero_le_one (fun Z hZ l l' => ⟨Bdl.map hZ, map_mono f l, map_mono f l', ?_⟩) fun w => by simpa using h1_map_le f h w
-  simp [r, l'.trans le, h.3.trans le, ht_map_of_injOn hZ n _ inj, ht_map_of_injOn h.1 n _ inj]
-
-theorem alike_map_of_injOn (h : IsSubbundlePair Y' Y) (n : Neutral X) (le : Y ≤ X) (inj : X ⊓ ker f = ⊥) : Alike Y' Y (Y'.map f) (Y.map f) 1 :=
-  (scales_map_of_injOn h n le inj).toAlike
-
-theorem scales_comap (h : IsSubbundlePair Z' Z) (le : Z ≤ map f ⊤) : HarderNarasimhanLattice.Scales (hn 0) (hn 0) Z' Z (comap f) 1 := by
-  refine .of_h0 h zero_le_one (fun X hX l l' => ⟨Bdl.comap hX, comap_mono f l, comap_mono f l', ?_⟩) fun w => by simpa using h0_comap_le f h w
-  simp [rk_comap, excess_of_ge₂, ht_comap_eq, hX, h.1, l'.trans le, h.3.trans le]
-
-theorem alike_comap (h : IsSubbundlePair Z' Z) (le : Z ≤ map f ⊤) : Alike Z' Z (Z'.comap f) (Z.comap f) 1 := (scales_comap h le).toAlike
 
 section
 variable [Complete L] (h : IsSubbundlePair Y' Y)
@@ -160,11 +145,6 @@ theorem SlopesGe.le_step (H : SlopesGe 0 X' X a) (hX : IsSubbundlePair X' X) (l 
   (hn_ge.2 H).le_step h hX l l'
 theorem step_eq_right : step Y' Y a = Y ↔ SlopesGe 0 Y' Y a := (hn 0).step_eq_right h
 theorem step_eq_left (H : SlopesLe 0 Y' Y a) (l : a < b) : step Y' Y b = Y' := (hn 0).step_eq_left h H l
-theorem step_sub_step (a b : ℝ) : step Y' (step Y' Y a) b = step Y' Y (max a b) := (hn 0).step_sub_step h a b
-theorem step_quot_step (a b : ℝ) : step (step Y' Y a) Y b = step Y' Y (min a b) := (hn 0).step_quot_step h a b
-
-theorem map_step_le (h' : IsSubbundlePair Z' Z) (l' : Y'.map f ≤ Z') (l : Y.map f ≤ Z) (a : ℝ) : (step Y' Y a).map f ≤ step Z' Z a :=
-  Mat.Integral.untwisted.mor.step h h' l' l a
 theorem step_mono (h' : IsSubbundlePair X' X) (l' : Y' ≤ X') (l : Y ≤ X) (a : ℝ) : step Y' Y a ≤ step X' X a := (hn 0).mor_id.step h h' l' l a
 theorem step_reindex (e : ι ≃ κ) (a : ℝ) : step (Y'.reindex e) (Y.reindex e) a = (step Y' Y a).reindex e := (hn_scales_reindex_one e 0 h).step_eq a
 
@@ -189,8 +169,6 @@ theorem tendsto_h1 : Tendsto (h1 Y' Y) atTop (𝓝 0) := (hn 0).tendsto_h1 h
 theorem slopes_Ici (a : ℝ) : (slopes Y' Y).real (.Ici a) = rk (step Y' Y a) - rk Y' := (hn 0).law_Ici h a
 theorem slopes_Iio (a : ℝ) : (slopes Y' Y).real (.Iio a) = rk Y - rk (step Y' Y a) := (hn 0).law_Iio h a
 theorem slopes_univ : (slopes Y' Y).real .univ = rk Y - rk Y' := (hn 0).law_univ h
-theorem slopes_step (a : ℝ) : slopes Y' (step Y' Y a) = (slopes Y' Y).restrict (.Ici a) := (hn 0).law_step h a
-theorem slopes_quot_step (a : ℝ) : slopes (step Y' Y a) Y = (slopes Y' Y).restrict (.Iio a) := (hn 0).law_quot_step h a
 theorem integrable_slopes : Integrable (fun x => x) (slopes Y' Y) := (hn 0).integrable_law h (HarderNarasimhanLattice.saturated _ _ _)
 theorem integral_slopes : ∫ x, x ∂slopes Y' Y = ht Y' - ht Y :=
   ((hn 0).integral_law h (HarderNarasimhanLattice.saturated _ _ _)).trans (by simp only [deg_zero, neg_sub_neg])
@@ -213,9 +191,6 @@ omit h
 theorem h0_pi [Fintype α] {Y' Y : α → L.Sub ι} (h : ∀ k, IsSubbundlePair (Y' k) (Y k)) (w : ℝ) : h0 (pi Y') (pi Y) w = ∑ k, h0 (Y' k) (Y k) w := (hn_h0_and_step_pi 0 h).1 w
 theorem step_pi [Fintype α] {Y' Y : α → L.Sub ι} (h : ∀ k, IsSubbundlePair (Y' k) (Y k)) (a : ℝ) :
     step (pi Y') (pi Y) a = pi fun k => step (Y' k) (Y k) a := (hn_h0_and_step_pi 0 h).2 a
-theorem h0_sigma [Fintype α] {ι : α → Type} [∀ k, Finite (ι k)] {Y' Y : ∀ k, L.Sub (ι k)} (h : ∀ k, IsSubbundlePair (Y' k) (Y k)) (w : ℝ) :
-    h0 (sigma Y') (sigma Y) w = ∑ k, h0 (Y' k) (Y k) w := (hn_h0_and_step_sigma 0 h).1 w
-
 end
 
 theorem SlopesLe.pi [Finite α] {Y' Y : α → L.Sub ι} (H : ∀ k, SlopesLe 0 (Y' k) (Y k) a) (h : ∀ k, IsSubbundlePair (Y' k) (Y k)) :

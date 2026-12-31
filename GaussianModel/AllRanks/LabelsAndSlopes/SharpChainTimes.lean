@@ -121,8 +121,6 @@ theorem timeChange_eq_self : c.modulusChangeTime N.mod M τ = τ := by
   rw [(c.modulusChangeTime_eq_integral N.mod M hτ).2, setIntegral_eq_zero_of_forall_eq_zero, add_zero]
   exact fun t l => sub_eq_zero.2 ((h.of_le l).speed_eq s (c.isLowerSet_times _ l hτ) dv)
 
-theorem mem_times : τ ∈ c.times M := h.timeChange_eq_self s hτ dv ▸ c.timeChange_mem_times N.mod M hτ
-
 theorem group_eq : c.group M τ = c.group N.mod τ := by simpa only [h.timeChange_eq_self s hτ dv] using c.group_timeChange N.mod M hτ
 
 theorem mass_eq (φ) : c.mass M τ φ = c.mass N.mod τ φ := by

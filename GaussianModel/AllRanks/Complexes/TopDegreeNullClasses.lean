@@ -171,13 +171,6 @@ end GradedComplexes
 namespace ToricAlg
 variable {𝒜 : ToricAlg E}
 
-theorem prod_mem_null (p : ∀ i, IsPolytope (L i)) {g : ι → 𝒜.A} (c : ∀ i, g i ∈ 𝒜.cen (L i)) (t : IsToric H)
-    (h : 𝒜.Vanishes H (.range fun i => (L i, g i)) 0 1) : ∏ i, of (L i) ∈ 𝒜.null := by
-  obtain ⟨X, m, l⟩ := ((eventually_mem t).and (eventually_all.2 fun i => eventually_mem (p i).toric)).exists
-  lift L to ι → X.G using l
-  simpa [null] using cls_mem_nullAt (Z := ∅) (prod_mem_nullOn univ (fun i => cenForm (p i) (c i))
-    (SectionsComeFromForms.noZero (Set.forall_mem_range.2 fun i => ⟨_, ⟨i, mem_univ i, rfl⟩, by simp⟩) h m))
-
 theorem mul_prod_mem_null (p : ∀ i, IsPolytope (L i)) (deg : Chow E →ₗ[ℝ] ℝ) (d : IsPolytope Δ) (pos : 0 < deg (of Δ)) (t : IsToric H)
     (h : ∀ S : Finset (Val E → ℝ), (∀ P ∈ S, IsPolytope P) → ∃ g : ι → 𝒜.A, (∀ i, g i ∈ 𝒜.cen (L i)) ∧
       ∀ P ∈ S, ∀ Q ∈ S, deg (of P) ≤ deg (of Q) → 𝒜.Divides (H + ∑ P ∈ S, P) (.range fun i => (L i, g i)) P (Q + Δ))

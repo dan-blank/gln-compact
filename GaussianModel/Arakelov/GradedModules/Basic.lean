@@ -68,9 +68,6 @@ def actHom (a b : G) (m : T a) : 𝒜.deg (b - a) →+ T b := .mk' (T.act a b ·
   by_cases h : f ∈ 𝒜.deg (b - a)
   exacts [(T.actHom a b m).map_neg ⟨f, h⟩, by simp [act_of_notMem, h]]
 
-theorem act_sub (h : f ∈ 𝒜.deg (b - a)) (k : g ∈ 𝒜.deg (b - a)) (m) : T.act a b (f - g) m = T.act a b f m - T.act a b g m :=
-  (T.actHom a b m).map_sub ⟨f, h⟩ ⟨g, k⟩
-
 theorem act_zsmul (h : f ∈ 𝒜.deg (b - a)) (n : ℤ) (m) : T.act a b (n • f) m = n • T.act a b f m := map_zsmul (T.actHom a b m) n ⟨f, h⟩
 
 theorem act_sum {ι : Type} {s : Finset ι} {f : ι → A} (h : ∀ i ∈ s, f i ∈ 𝒜.deg (b - a)) (m) : T.act a b (∑ i ∈ s, f i) m = ∑ i ∈ s, T.act a b (f i) m := by
@@ -132,8 +129,6 @@ variable (T) in
 namespace Sub
 
 instance : PartialOrder T.Sub := .lift obj fun _ _ => Sub.ext
-
-theorem le_def {I J : T.Sub} : I ≤ J ↔ ∀ a, I a ≤ J a := .rfl
 
 theorem le_comap (I : T.Sub) : I a ≤ (I b).comap (T.act a b f) := fun _ => I.mem b f
 
@@ -227,23 +222,9 @@ variable {x : 𝒜.Axes r} {R : Type} [Ring R] {ρ : x.Room R} {𝒦 𝒦' : Set
 
 theorem univ : ρ.Closed (.univ : Set (𝒜.Mod Λ)) := by constructor <;> simp
 
-theorem iInter {ι : Sort*} {𝒦 : ι → Set (𝒜.Mod Λ)} (h : ∀ i, ρ.Closed (𝒦 i)) : ρ.Closed (⋂ i, 𝒦 i) := by
-  constructor <;> simp only [Set.mem_iInter]
-  exacts [fun k i => (h i).pi (k · i), fun e k i => (h i).twist e (k i), fun k i => (h i).copy (k i), fun φ j k i => (h i).sub φ j (k i),
-    fun φ j k i => (h i).quot φ j (k i)]
-
-theorem inter (h : ρ.Closed 𝒦) (k : ρ.Closed 𝒦') : ρ.Closed (𝒦 ∩ 𝒦') := Set.inter_eq_iInter ▸ iInter (Bool.forall_bool.2 ⟨k, h⟩)
-
 theorem mod (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) (I : T.Sub) : I.mod ∈ 𝒦 := h.sub I.incl (I.short · |>.injective) k
 
 theorem quotient (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) (I : T.Sub) : I.quot ∈ 𝒦 := h.quot I.proj (I.short · |>.surjective) k
-
-theorem kills (e : G) {s : Set A} (h : ∀ f ∈ s, ρ.copy f ∈ s) : ρ.Closed {T : 𝒜.Mod Λ | ∀ f ∈ s, T.Kills .univ e f} where
-  pi k f m a t b q _ := funext fun i => k i f m a t b q _
-  twist _ k f m _ _ _ q _ := k f m _ trivial _ (by rw [← q, add_assoc]) _
-  copy k f m a t b q v := by by_cases d : f ∈ 𝒜.deg (b - a) <;> simp [d, k _ (h f m) a t b q]
-  sub φ i k f m a t b q _ := i b (by rw [φ.comm, k f m a t b q, map_zero])
-  quot φ o k f m a t b q := (o a).forall.2 fun _ => by rw [← φ.comm, k f m a t b q, map_zero]
 
 end Axes.Room.Closed
 end Arakelov.Graded

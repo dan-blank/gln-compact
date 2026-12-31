@@ -78,9 +78,4 @@ theorem exists_smul_diagonal {P : (Z → ℝ) → Prop} (h : ∀ᶠ α in c.diag
 
 instance : c.diagonals.NeBot := ⟨fun e => (exists_smul_diagonal (c := c) (P := fun _ => False) (by simp [e])).elim fun _ h => h.exists.elim fun _ => id⟩
 
-theorem Axis.slopesGe_diagonal (F : Axis c) (p : 0 < ε) : ∀ᶠ α in c.diagonals, ∀ w, ε ≤ w → w ≤ F.width → SlopesGe 0 ⊥ (F.K α ⊓ F.T w) (-ε) := by
-  filter_upwards [eventually_margin (half_pos p), diagonals_le (c.square.eventually_mass_le (half_pos p)),
-    diagonals_le (c.square.eventually_diagonal p)] with α ⟨s, m⟩ (small : mass α ≤ _) (d : c.square.Diagonal ε α) w l l'
-  exact (F.slopesGe_K s m (by linarith) l').mono (by linarith [d.comass])
-
 end GaussianFoundations.Points

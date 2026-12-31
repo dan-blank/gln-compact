@@ -194,27 +194,5 @@ end Vanish
 theorem limited_co (o : ∀ i, (φ i).On (C.room 3)) {t} (h : ∀ᶠ i in 𝒰, Deep t ((Z.level i).read v D (φ i))) : Limited 𝒰 fun i => (Z.level i).co v D (φ i) :=
   ⟨⟨_, C.countable 3, fun i => ((Bop.on_power ..).of_mul_eq_one (Units.mul_inv _)).mul (Level.on_read _ v (o i))⟩, _, Z.deep_co v (sub_one_lt _) h⟩
 
-theorem exists_multiple (w : D.support ⊆ W) (a : Ample D) {B : ℝ} {S : Set Site} (c : S.Countable) (o : ∀ i, (φ i).On S)
-    (h : ∀ᶠ i in 𝒰, (Z.plan i).Nice (Z.level i).depth (Z.level i).quality W D B (Z.level i).cut (φ i)) :
-    ∃ A : I → Bop K, Limited 𝒰 A ∧ Z.Vanish W fun i => φ i - op (A i) • (Z.level i).frame D := by
-  classical
-  have d : ∀ᶠ i in 𝒰, Deep (-B - (Z.cross (1, 0) (1, 0) D + 1)) ((Z.level i).read (1, 0) D (φ i)) := by
-    filter_upwards [h, (Z.tight_pieces (1, 0) W).subset Z.tendsto_quality,
-      uniform (p := fun _ z => ordAt z D ≤ Z.cross (1, 0) (1, 0) D + 1) fun z k => (Z.tendsto_ordAt (Z.tight_pieces (1, 0) W z k) w).eventually_le_const
-        (by simp [← Z.cross_eq (1, 0) (1, 0) (x := fun i => (1, z i)) k, limMetric_gauss])] with i h a b
-    rw [Level.read, LinearMap.sum_apply]
-    exact .sum fun j _ => Level.Jets.deep _ j (h.le.mono (by simp) (fun z k => (a z (mem_iUnion.2 ⟨j, k⟩)).1) fun z k => Leaf.negPower_le_negPower.2 <| by
-      linarith [(Z.plan i).rise_eq (a z (mem_iUnion.2 ⟨j, k⟩)).2, b z (mem_iUnion.2 ⟨j, k⟩)])
-  replace d := Z.deep_co _ (sub_one_lt _) d
-  obtain ⟨τ, T, k⟩ := Z.vanish _ w a (B := fun _ => B) h d
-  refine ⟨fun i => if (Z.level i).Ready (1, 0) D then (Z.level i).co (1, 0) D (φ i) else 0, ⟨⟨_, c.union (C.countable 2), fun i => ?_⟩, _,
-    (Z.ready (1, 0) a).mp (d.mono fun _ d r => by rw [ite_eq_left r]; exact d)⟩, τ, T, fun Y y t =>
-      (Z.ready (1, 0) a).mp ((k Y y t).mono fun _ k r => by simpa only [ite_eq_left r] using k)⟩
-  split_ifs with r
-  swap; · exact .zero
-  obtain ⟨R, r⟩ := ((Z.level i).jets _ D).out r
-  rw [Level.co, Level.read, LinearMap.sum_apply]
-  exact ((Bop.on_power ..).of_mul_eq_one (Units.mul_inv _)).mul (.sum fun j _ => r j ▸ (R j).on_read subset_union_right ((o i).mono (by simp [union_assoc])))
-
 end Levels
 end SteinbergForms.Filling.Limit

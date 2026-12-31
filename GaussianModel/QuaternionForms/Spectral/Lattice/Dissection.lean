@@ -91,21 +91,8 @@ include d
 
 theorem gen : ρ.gen.IsSummandQuotient ρ'.gen ρ''.gen := d.push _
 
-theorem rank_unit : ‖(ρ 1 : E)‖ = ‖(ρ' 1 : E)‖ + ‖(ρ'' 1 : E)‖ := by
-  rw [← d.add]; exact rank_add coe_unit_mul coe_unit_mul (congrArg 𝒪.val d.sub_mul_quot) (congrArg 𝒪.val d.quot_mul_sub)
-
 variable (p : a ⫫ ρ) (p' : a ⫫ ρ') (p'' : a ⫫ ρ'')
 include p p' p''
-
-theorem lenTo_le (s : ℝ) : lenTo s (ρ.pad a : E) ≤ lenTo s (ρ'.pad a : E) + lenTo s (ρ''.pad a : E) := by
-  obtain n | n := le_total s 0
-  · simp [lenTo_of_nonpos n]
-  have u : (ρ a : E) * ρ' 1 = ρ' a := mod_cast (d.sub_apply p p').symm
-  have w : (1 - ρ' 1 : E) * ρ a = ρ'' a := mod_cast (d.quot_apply' p p'').symm
-  have h := poleAt_triangular (a := (ρ a : E)) (e := ρ' 1) (by simp) (by simp) (by rw [mul_assoc, u]; simp [sub_mul]) s
-  have k (x : E) := sub_nonneg.2 (QuaternionForms.lenTo_le n x)
-  simp only [u, w, poleAt_eq_sub_lenTo (𝒪.v_nonneg _), ← ENNReal.ofReal_add (k _) (k _), ENNReal.ofReal_le_ofReal_iff (k _)] at h
-  simp only [lenTo_pad n, d.rank_unit]; linarith
 
 theorem len_eq : len (ρ.pad a : E) = len (ρ'.pad a : E) + len (ρ''.pad a : E) := by
   have u : ρ.pad a * ρ' 1 = ρ' a := by simp [pad, add_mul, sub_mul, d.sub.left, ← d.sub_apply p p']

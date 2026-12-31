@@ -50,27 +50,6 @@ theorem crosses_of_zero (d : S ∈ Y.Div) (l : S ≤ Z ⊓ π.piece i j) (b : B 
   have on (N) (n : T.LiesOn S N) : T.LiesOn Z N := n.mono fun p _ => (l p).trans inf_le_left
   exact f.signed_congr (thick_liesOn S) b fun N s _ => (n (test'.mono on) s).trans (n' (test.mono on) s).symm
 
-theorem crosses_of_same (d : S ∈ Y.Div) (l : S ≤ Z ⊓ π.piece i j) (b : B ∈ Y.small .univ z)
-    (h : π.Meets π₀ far w₀ v Z S (-π.a i) (π.b j)) : π.Crosses far ((k : ℝ) • v) w Z z B S i j := by
-  have le (p) : S p ≤ π.e p - max (π.a i p) (π.b j p) := (l p).trans inf_le_right
-  have sq : π.theta i j * (π.theta i j - (k : Poly P) * X (π.a i) ^ (k - 1)) ∈ Y.null S := by
-    have a := null_mono (D' := S) (π.left.pow π.isLabel.div i) fun p _ => (le p).trans (sub_le_sub_left le_sup_left _)
-    have b := null_mono (D' := S) (π.right.pow π.isLabel.div j) fun p _ => (le p).trans (sub_le_sub_left le_sup_right _)
-    obtain ⟨g, e, -⟩ := exists_geom_sub (X (π.a i) : Poly P) (-X (π.b j)) (X (π.a i)) k
-    rw [← geom_sum₂_self, ← geom, theta, e, ← neg_sub, neg_mul_comm, ← mul_assoc, geom_mul, neg_pow]
-    exact Ideal.mul_mem_right _ _ (sub_mem a (Ideal.mul_mem_left _ _ b))
-  have n := mem_null.1 <| π.isLabel.null (D := S) ((π.freezes_form (v * w) i j).mul (π.theta i j - (k : Poly P) * X (π.a i) ^ (k - 1)))
-    (fun p _ => (le p).trans (π.piece_le i j p)) fun x => ⟨_, univ_mem, by simpa only [mul_assoc, Set.preimage_univ, Set.indicator_univ] using Ideal.mul_mem_left _ _ sq⟩
-  have e := toChow_eq.2 (π.form_linear (D := S) (i := i) (j := j) (w := v * w) (w' := 0) k 0)
-  have n' : geom k (-X (-π.a i)) (-X (π.b j)) * π.form (v * w) i j - X (π.a i) ^ (k - 1) * π.form ((k : ℝ) • v * w) i j ∈ Y.null S := by
-    simp only [mem_null, theta, map_mul, map_sub, map_geom, map_neg, map_pow, mk_X, cls_neg (π.left.div i), smul_mul_assoc, smul_zero, add_zero,
-      map_natCast, map_zero, neg_neg, zero_mul] at n e ⊢
-    linear_combination n - Y.cls S (π.a i) ^ (k - 1) * e
-  filter_upwards [h.eventually d (l.trans (inf_le_inf_left _ (π.piece_le i j))) w i j, eventually_null n' d, eventually_small b]
-    with T m n b a χ test ⟨_, add, _, _⟩ F f
-  refine f.signed_congr (thick_liesOn S) b fun N s _ => (m a χ test add N s).trans (sub_eq_zero.1 ?_)
-  simpa only [map_sub, LinearMap.sub_apply, Pi.sub_apply] using n (test.mono fun _ n => n.mono fun p _ => (l p).trans inf_le_left) s
-
 def Compares (T : Sheaves P) (w w' : Weight Λ) (Z : P → ℝ) (t t' : T.Ob → ℝ) : Prop :=
   ∃ χ, (∀ s ∈ [χ, far T χ, t, t'], ∃ a, T.IsTest (T.LiesOn Z) a s) ∧ π.IsFar T w Z (far T χ) t ∧ π.IsFar T w' Z χ t'
 

@@ -63,7 +63,6 @@ theorem exists_move (h : Λ.To X Y) (o : On S Y) (l : S ⊆ F) (i : (F \ S).Infi
 
 def Strict : Class L' := Λ.cls fun _ => Neutral
 
-theorem strict_iff : Λ.Strict Y ↔ ∃ X, Λ.To X Y ∧ ∀ n, Neutral (X n) := .rfl
 theorem strict_le : Λ.Strict ≤ Neutral := fun _ _ _ ⟨_, t, h⟩ => t.neutral h
 theorem closed_strict [Λ.Diagonal] : Λ.Strict.Closed := Λ.closed_cls _
 
@@ -75,12 +74,6 @@ theorem exists_lim_perm (h : Tame 𝒰 c X) (t : T.Countable) :
     ∃ (g : I → Perm Site) (Y : L'.Sub ι), (∀ n, ∀ s ∈ T, g n s = s) ∧ Λ.To (fun n => perm (g n) (X n)) Y :=
   let ⟨g, _, f, a, _, x⟩ := Limit.exists_gather t fun n => on_univ (X n)
   ⟨g, (Λ.exists_lim_of_on a x (h.perm g)).imp fun _ => .intro f⟩
-
-theorem exists_neutral_on (h : Λ.Strict Y) (o : On S Y) (l : S ⊆ F) (i : (F \ S).Infinite) :
-    ∃ X, Λ.To X Y ∧ ∀ n, Neutral (X n) ∧ On F (X n) := by
-  obtain ⟨X, t, h⟩ := h
-  obtain ⟨g, t, o⟩ := Λ.exists_move t o l i
-  exact ⟨_, t, by simp [h, o]⟩
 
 theorem exists_best_on [Λ.Diagonal] (h : Bdl Y) (o : On S Y) (l : S ⊆ F) (i : (F \ S).Infinite) : ∃ X, Λ.Best X Y ∧ ∀ n, On F (X n) := by
   obtain ⟨X, t, b, h⟩ := Λ.exists_best h

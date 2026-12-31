@@ -45,16 +45,9 @@ theorem regularSeq_singleton : X.RegularSeq M [a] ↔ X.InjOn .univ (LinearMap.l
 
 namespace RegularSeq
 
-theorem of_isWeaklyRegular (h : RingTheory.Sequence.IsWeaklyRegular M s) : X.RegularSeq M s := fun x _ =>
-  (isWeaklyRegular_map_algebraMap_iff x.Ring ..).1 (h.of_isLocalizedModule x.Ring x.ideal.primeCompl (LocalizedModule.mkLinearMap _ M))
-theorem nil : X.RegularSeq M [] := fun _ _ => .nil ..
 theorem of_isoOn {f : M →ₗ[X.A] N} (e : X.IsoOn (X.zeros (.ofList s)) f) : X.RegularSeq M s ↔ X.RegularSeq N s :=
   forall₂_congr fun x hx => ((LinearEquiv.ofBijective _ (e x hx)).restrictScalars X.A).isWeaklyRegular_congr s
 theorem of_equiv (h : X.RegularSeq M s) (e : M ≃ₗ[X.A] N) : X.RegularSeq N s := (of_isoOn (f := e.1) (.of_bijective e.bijective)).1 h
-
-theorem append (h : X.RegularSeq M s) (h' : X.RegularSeq (M ⧸ (Ideal.ofList s • ⊤ : Submodule X.A M)) t) : X.RegularSeq M (s ++ t) := by
-  simp only [regularSeq_iff_seqAt, seqAt_append, seqAt_quot, Ideal.ofList_append, zeros_sup, bot_sup_eq, sup_bot_eq] at *
-  exact fun x hx => ⟨h x hx.1, h' x hx.2⟩
 
 theorem of_append (h : X.RegularSeq M (s ++ t)) : X.RegularSeq (M ⧸ (Ideal.ofList s • ⊤ : Submodule X.A M)) t := by
   simp only [regularSeq_iff_seqAt, seqAt_append, seqAt_quot, Ideal.ofList_append, zeros_sup, bot_sup_eq, sup_bot_eq] at *

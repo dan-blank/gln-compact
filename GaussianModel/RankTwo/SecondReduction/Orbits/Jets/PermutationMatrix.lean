@@ -80,14 +80,4 @@ variable {τ : Scale} {Q Z : Width τ} {R : (τ → Qbar) → Prop} {α μ : Typ
 theorem Ordinary.widensRight_res (w : 𝒜'.WidensRight ℬ.toActs) : 𝒜'.res.WidensRight ℬ.res := fun a h => Lin.Map.graph_injective <| by
   rw [← 𝒜'.red_act h, ← w a h]; exact (ℬ.red_act (((Entries.one (P := R)).kronecker h fun _ _ => RingClosed.mul).submatrix ..)).symm
 
-theorem Row.HasJets.image_swap [Q.Linear] [Z.Linear] [Infinite α] {x : Row α 𝒜} {x' : Row α 𝒜'} {A σ} (j : x.HasJets A σ) (j' : x'.HasJets A σ) (pt : x.pt = x'.pt)
-    (e : ∀ i, Nat.card μ * Q i = Z i) (w : 𝒜.Widens ℬ.toActs) (w' : 𝒜'.WidensRight ℬ.toActs) (o : ∀ k, On ℬ.sitesᶜ (A k)) :
-    (ℬ.res.swap e).image (x.jets μ A (Nat.card μ)) = (x'.jets Unit A 1).pow μ := by
-  refine eq_of_le_of_rk_le (Lin.Map.image_le_iff.2 fun y h => Lin.Map.mem_preimage.2 (Lin.Sub.mem_pow.2 fun k => ?_)) ?_
-  · refine j.image_le pt e (HasValue.comp (x := (ValuedField.red (K := K)).toSpec) (.ofMat _) (ℬ.red_op _ _ (Entries.one.submatrix ..))) (w.match_swap e w' k)
-      ((Ordinary.widens_res w).match_swap e (Ordinary.widensRight_res w') k) (fun l y h => ?_) j' (Lin.Map.mem_image.2 ⟨y, h, by simp [Acts.swap]⟩)
-    simpa [Acts.swap] using Lin.Sub.mem_pow.1 (ℬ.op_mem_pow _ _ (Entries.one.submatrix ..) (ℬ.stable (o l)) h) k
-  · rw [Lin.Map.rk_image_eq _ _ ((Ordinary.widens_res w).swap_swap e).injective, j.rk_jets (Nat.cast_nonneg _) le_rfl, rk_pow, j'.rk_jets zero_le_one (by simp)]
-    simp [mul_sub, mul_comm]
-
 end RankTwoForms.Integers.Orbits

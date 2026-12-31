@@ -98,30 +98,4 @@ theorem weaklyContained_iff : WeaklyContained 𝒞 ρ ↔ Square.Dominates (Step
   · exact (e' a (.mk s) ▸ (k ..).2 (b (.mk s)) :)
   · rw [← k, ← e']; exact b _ f.isStep
 
-theorem WeaklyContained.norm_eq (h : WeaklyContained 𝒞 ρ) (γ v) : ‖ρ γ v‖ = ‖v‖ := (weaklyContained_iff.1 h).norm_eq Step.norm_rep γ v
-
-theorem WeaklyContained.of_dense (j : Step 𝒞 →ₗᵢ[ℂ] H) (d : DenseRange j) (c : ∀ γ, Continuous (ρ γ)) (e : ∀ γ f, ρ γ (j f) = j (Step.rep 𝒞 Γ γ f)) :
-    WeaklyContained 𝒞 ρ := weaklyContained_iff.2 fun a b l v => by
-  have : Continuous (ρ.asAlgebraHom a) ∧ ∀ f, ρ.asAlgebraHom a (j f) = j ((Step.rep 𝒞 Γ).asAlgebraHom a f) := by
-    clear l
-    induction a using MonoidAlgebra.induction_linear with
-    | zero => simpa using! continuous_const (y := (0 : H))
-    | add _ _ a b => simpa [a.2, b.2] using! a.1.add b.1
-    | single γ a => simpa [e] using! (c γ).const_smul a
-  exact d.induction_on v (isClosed_le this.1.norm (by fun_prop)) (by simpa [this.2] using l)
-
-theorem L2.weaklyContained : WeaklyContained 𝒞 (L2.rep 𝒞 Γ) :=
-  .of_dense Completion.toComplₗᵢ Completion.denseRange_coe (fun _ => Completion.continuous_map) L2.rep_coe
-
-theorem WeaklyContained.of_Lp (all : ∀ B, MeasurableSet B → B ∈ 𝒞.sets) {ρ : Representation ℂ Γ (Lp ℂ 2 𝒞.μ)}
-    (e : ∀ γ f, ρ γ f =ᵐ[𝒞.μ] fun ω => f (γ⁻¹ • ω)) : WeaklyContained 𝒞 ρ := by
-  have m (γ : Γ) : Measurable (γ • · : Ω → Ω) := fun B h => 𝒞.measurable _ (Colours.preimage_smul_mem γ B (all B h))
-  have p (γ : Γ) : MeasurePreserving (γ • ·) 𝒞.μ 𝒞.μ := ⟨m γ, Measure.ext fun B h => by
-    rw [Measure.map_apply (m γ) h, Set.preimage_smul, Colours.Invariant.measure_smul _ _ (all B h)]⟩
-  have k (γ) : ⇑(ρ γ) = Lp.compMeasurePreserving _ (p γ⁻¹) := funext fun f => Lp.ext ((e γ f).trans (Lp.coeFn_compMeasurePreserving ..).symm)
-  refine .of_dense ⟨Step.toLp, Step.norm_toLp⟩ ((Lp.simpleFunc.denseRange (by simp)).mono (Set.range_subset_iff.2 fun f => ?_))
-    (fun γ => k γ ▸ (Lp.isometry_compMeasurePreserving _).continuous) fun γ _ => congrFun (k γ) _
-  let g := Lp.simpleFunc.toSimpleFunc f
-  exact ⟨.mk ⟨g.finite_range, fun s => all _ (g.measurableSet_preimage s)⟩, Lp.ext ((Step.coe_toLp _).trans (Lp.simpleFunc.toSimpleFunc_eq_toFun f))⟩
-
 end ArthurParameters

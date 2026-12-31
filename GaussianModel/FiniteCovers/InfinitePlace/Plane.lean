@@ -10,7 +10,6 @@ def expUnit (s : ℂ) : ℂˣ := .mk0 (Complex.exp s) (Complex.exp_ne_zero s)
 @[simp] theorem coe_expUnit (s) : (expUnit s).1 = Complex.exp s := rfl
 @[simp] theorem expUnit_zero : expUnit 0 = 1 := Units.ext Complex.exp_zero
 theorem expUnit_add (s t) : expUnit (s + t) = expUnit s * expUnit t := Units.ext (Complex.exp_add s t)
-theorem expUnit_nat_mul (n : ℕ) (s) : expUnit (n * s) = expUnit s ^ n := Units.ext (by simp [Complex.exp_nat_mul])
 theorem expUnit_surjective : Function.Surjective expUnit := fun u => ⟨_, Units.ext (Complex.exp_log u.ne_zero)⟩
 @[fun_prop] theorem continuous_expUnit : Continuous expUnit := Units.isEmbedding_val₀.continuous_iff.2 Complex.continuous_exp
 

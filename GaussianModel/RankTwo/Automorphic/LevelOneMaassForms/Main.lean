@@ -43,20 +43,4 @@ theorem exists_eigenform (h : IsEigenform 1 f a) :
 
 theorem nonempty_eigenform : Nonempty (Eigenform ℚ) := let ⟨_, _, h⟩ := Plain.eigenformExists; (exists_eigenform h).nonempty
 
-theorem classical_claims (c : Claims) (h : IsEigenform 1 f a) : ObeysRiemann a ∧ ∀ p : ℕ, p.Prime → ‖a p‖ ≤ 2 := by
-  obtain ⟨E, -, l, -, e⟩ := exists_eigenform h
-  obtain ⟨⟨L, d, p, z⟩, r, -⟩ := c ℚ E
-  have n (v : Place ℚ) : ¬v.asIdeal ∣ E.level := by rw [l, Ideal.dvd_iff_le, top_le_iff]; exact v.isPrime.ne_top
-  refine ⟨⟨L, d, fun s k => ?_, z⟩, fun p P => ?_⟩
-  · have S := Maass.Automorphic.Series.lSeriesSummable h one_ne_zero s k
-    have := ((Equiv.subtypeUnivEquiv n).trans primesEquiv).hasProd_iff.2 (Maass.Automorphic.Series.hasProd_factor h one_ne_zero S)
-    rw [HasProd.unique (p s k) (this.congr_fun fun v => ?_)]
-    · exact S.LSeriesHasSum
-    change _ = (Maass.Automorphic.Series.factor 1 a (primesEquiv v.1) s)⁻¹
-    rw [← pnorm_rat, eulerFactor, Finset.prod_inv_distrib, inv_inj, Finset.prod_range_succ, Finset.prod_range_one, Maass.Automorphic.Series.factor,
-      ite_eq_right (prime_pnorm _).not_dvd_one, ← (e _).1]
-    linear_combination ((pnorm v.1 : ℂ) ^ (-s)) ^ 2 * (e v).2
-  · obtain ⟨v, rfl⟩ : ∃ v : Place ℚ, pnorm v = p := ⟨primesEquiv.symm ⟨p, P⟩, (pnorm_rat _).trans (congrArg Subtype.val (Equiv.apply_symm_apply ..))⟩
-    grw [← (e v).1, norm_add_le, (r v (n v)).1, (r v (n v)).2, one_add_one_eq_two]
-
 end Automorphic.Example

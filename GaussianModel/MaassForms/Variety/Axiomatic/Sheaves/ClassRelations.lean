@@ -132,36 +132,12 @@ theorem submodular (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u W Z η) (l
   · rw [sup_bot_eq]; exact a.congr i.field (funext fun n => (d n).2)
   · rw [inf_top_eq]; exact b.congr (fun n => Class.sup _ (f n) (t.1.field n)) (funext fun n => by simp [(d n).1])
 
-theorem chain {Y : ℕ → ∀ n, (Ω n).Sub Unit} {ξ : ℕ → 𝓕.Cl} {m : ℕ} (h : HasClass 𝓕 u W Z η) (y : ∀ j, HasClass 𝓕 u W (Y j) (ξ j)) (mono : Monotone Y)
-    (l : ∀ j, Y j ≤ W) (lo : Y 0 ≤ Z) (hi : Z ≤ Y m) :
-    ∃ π : ℕ → 𝓕.Cl, (∀ j, HasClass 𝓕 u W (Z ⊓ Y (j + 1) ⊔ Y j) (π j)) ∧ ξ 0 - η ≤ ∑ j ∈ .range m, (ξ j - π j) := by
-  choose α _ a _ using fun j => h.submodular (y j) (hi.trans (l m)) (l j)
-  choose β π b p le using fun j => (a (j + 1)).submodular (y j) (inf_le_of_right_le (l _)) (l j)
-  refine ⟨π, p, ?_⟩
-  rw [(y 0).unique (inf_of_le_right lo ▸ a 0), h.unique (inf_of_le_left hi ▸ a m), ← Finset.sum_range_sub']
-  refine Finset.sum_le_sum fun j _ => ?_
-  have b := b j
-  rw [inf_assoc, inf_of_le_right (mono j.le_succ)] at b
-  rw [(a j).unique b, sub_le_sub_iff, add_comm (ξ j)]; exact le j
-
 theorem twist (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u W Y' ξ') (s : IsSubspace 𝓕 u' N A) (e : corank 𝓕 u' N A = 1) (x : 𝓕.Rational (system N A))
     (o : Lies S W Y) (o' : Lies S W Y') (off : Lies Sᶜ N A) : ∃ α α', HasClass 𝓕 (u * u') (W ⊓ N) (Y ⊔ A) α ∧ HasClass 𝓕 (u * u') (W ⊓ N) (Y' ⊔ A) α' ∧
       corank 𝓕 (u * u') (W ⊓ N) (Y' ⊔ A) - corank 𝓕 (u * u') (W ⊓ N) (Y ⊔ A) = corank 𝓕 u W Y' - corank 𝓕 u W Y ∧
       α' - α = ξ' - ξ + (corank 𝓕 u W Y' - corank 𝓕 u W Y) • 𝓕.cls (system N A) := by
   have a : HasClass 𝓕 u' N A _ := ⟨s, fun _ => x, rfl⟩
   exact ⟨_, _, h.mul a o off, h'.mul a o' off, by simp [(h.toIsSubspace.mul s o off).2, (h'.toIsSubspace.mul s o' off).2, e], by rw [e]; module⟩
-
-theorem semistable {G : ℚ → ∀ n, Sys (Ω n)} {t : ℚ} (h : HasClass 𝓕 (fun n => exc (N n) (A n)) N Y ξ) (l : A ≤ Y) (g : Ray 𝓕 G) (t0 : 0 < t)
-    (e : G t = system N A) : 𝓕.cls (G t) - ξ ≤ (1 - corank 𝓕 (fun n => exc (N n) (A n)) N Y) • 𝓕.cls (G t) := by
-  rw [sub_smul, one_smul, sub_le_sub_iff_left, ← h.eq]
-  obtain z | p := h.nonneg.eq_or_lt'
-  · simp [z]
-  have x := e ▸ (g.even t0).over
-  obtain ⟨c, c0, lt⟩ := exists_between p
-  obtain ⟨X, -, le, -⟩ := (g.scale t0).divide (U := fun _ => ∅) (W := ⊤) (D := Y) ⟨x, .of_forall fun n => by simp [on_univ, Class.top, l n],
-    ⟨c⁻¹, (h.tendsto.eventually_const_le lt).mono fun n b => by simpa [le_inv_mul_iff₀ c0] using (le_div_iff₀ (h.pos n)).1 b⟩,
-    by simpa using h.rational p⟩ (by simpa [e] using Incl.refl x)
-  exact smul_le_smul_of_nonneg_left (by simpa using le_of_add_le_of_nonneg_right le (Nef.cls X).nonneg) p.le
 
 theorem tensor (h : HasClass 𝓕 u W Y ξ) (h' : HasClass 𝓕 u' W' Z η) (l : Y ≤ W) (l' : Z ≤ W') (o : Lies S W Y) (o' : Lies Sᶜ W' Z)
     (r : Tendsto (fun n => rk (Y n) / u n) 𝓕.𝒰 (𝓝 y)) (r' : Tendsto (fun n => rk (Z n) / u' n) 𝓕.𝒰 (𝓝 z)) :

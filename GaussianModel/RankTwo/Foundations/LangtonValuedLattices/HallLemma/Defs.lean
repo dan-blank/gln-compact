@@ -171,10 +171,4 @@ theorem len_le_of_general (i : G ≤ S) (k : rk (span G) ≤ r) (e : hallLen T S
 
 end IsHallMin
 
-theorem IsPencil.exists_hasRatio (p : IsPencil T S X J) {y η η' : ℝ} (δ : ℝ) (a : len (S • X) J ≤ y * len X Z + η)
-    (b : ∀ Y ≤ X, Lies Tᶜ Y → y * len Y Z ≤ len (S • Y) J + η') (w : X ≲ Z := by within) (y0 : 0 ≤ y := by positivity) (d : 0 ≤ δ := by positivity) :
-    ∃ Y, IsHallMin T S (y + δ) X J Y ∧ HasRatio T S (y + δ) Y J ∧ δ * len X Y ≤ η + η' := by
-  obtain ⟨Y, h⟩ := p.exists_isHallMin (y + δ)
-  exact ⟨Y, h, h.hasRatio, by linear_combination h.eq + p.hallLen_le_len (y + δ) + a + b Y h.le h.off + y * len_triangle X Y Z h.within (h.le.trans_within w)⟩
-
 end RankTwoForms.ValuedField

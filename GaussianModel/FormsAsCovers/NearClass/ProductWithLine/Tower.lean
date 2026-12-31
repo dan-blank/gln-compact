@@ -256,8 +256,6 @@ def hom : (Stage.tower S big).Hom (tower S big) Prod.fst where
 theorem unit_mem (c : ℝ) : c • Prod.snd ∈ (tower S big).space.Convex :=
   let ⟨_, _, _, t⟩ := c.exists_seq_rat_strictAnti_tendsto; ⟨_, Tends.unit (t.mono_left Nat.hyperfilter_le_atTop)⟩
 
-theorem pt_mem : pt ∈ (tower S big).space.Convex := by simpa using! (tower S big).space.sup_mem (unit_mem S big 1) (zero_mem _)
-
 theorem closed (u) : ∀ w ∈ (tower S big).space.Div, (∀ ε > 0, ∃ v ∈ (tower S big).space.Convex, ∀ x, |u x - v x| ≤ ε * w x) → u ∈ (tower S big).space.Convex := by
   intro w m h
   obtain ⟨M, l⟩ : ∃ M, ∀ x, |w x| ≤ M * (weak x.1 + |x.2|) := Submodule.span_induction (s := ((tower S big).space.Convex : Set (P × ℝ → ℝ)))
@@ -269,9 +267,6 @@ theorem closed (u) : ∀ w ∈ (tower S big).space.Div, (∀ ε > 0, ∃ v ∈ (
   obtain ⟨δ, q, s⟩ := exists_pos_mul_lt p M
   obtain ⟨v, ⟨Q, k⟩, e⟩ := h δ q
   exact ⟨v, Q, k, fun x => by have := weight_pos x; grw [e, le_abs_self (w x), l, ← s]; linarith⟩
-
-theorem vol_pt {D} (h : D ∈ (Stage.tower S big).space.Convex) {c : ℝ} (p : 0 ≤ c) : (tower S big).vol (D ∘ Prod.fst + c • pt) = c * volume D :=
-  h.elim fun _ h => size_pt h p
 
 omit [Algebra ℚ K] in
 theorem exists_near {u : P × ℝ → ℝ} (h : IsConvex u) : ∃ s ⊆ (units P : Set (P → ℝ)), s.Countable ∧

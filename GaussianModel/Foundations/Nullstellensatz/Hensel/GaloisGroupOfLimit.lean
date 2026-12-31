@@ -109,56 +109,6 @@ theorem exists_embedding (B : TheoremB) (rich : ∀ i, Rich (K i)) (D : Closure 
   simpa using Label.ext (u := u.image (D.ρ γ).toEmb) (v := u) fun V _ =>
     D.ρ.fixedBy_apply.1 (e.ge (X := u V) (σ.range_apply.2 ⟨v V, congrArg (· V) q.symm⟩)) γ m
 
-theorem theorem89_of (B : TheoremB) : GaloisGroupOfUltraproduct := by
-  intro I 𝒰 _ K _ _ rich C L Ω _ _ _ _ Λ _ Λ' _ D
-  have r := Λ.rich rich
-  obtain ⟨τ, lift⟩ := exists_embedding C Λ Λ' B rich D
-  have ground {ι : Type} [Finite ι] (X : L.Sub ι) : τ (D.j X) = base C Λ Λ' X := congrArg (· X) lift
-  obtain ⟨a, h⟩ : ∃ a : _ → D.Γ, ∀ γ {ι : Type} [Finite ι] (X : D.Ω.Sub ι), act C Λ' γ (τ X) = τ (D.ρ (a γ) X) :=
-    Classical.axiomOfChoice fun γ => D.ρ.conjugate τ.toPoint ((act C Λ' γ).comp τ).toPoint fun _ _ X m => by
-      obtain ⟨X, rfl⟩ := D.j.range_apply.1 (D.fixed ▸ m); simp [ground, act_base]
-  let A := MonoidHom.mk' a fun γ γ' => D.faithful.eq fun _ _ X => τ.eq_iff.1 (by rw [Action.mul_apply, ← h, ← h, ← h, act_mul])
-  refine ⟨τ, A, fun _ _ X s => (ground _).trans (Λ.fEmb_lim Λ' _ s), fun γ _ _ Y X s e => (h γ Y).symm.trans (e ▸ Λ'.fEmb_lim Λ' _ s), ?_,
-    fun G _ _ _ _ lie => ?_⟩
-  · have fix : D.ρ.fixedBy A.range.topologicalClosure = D.ρ.fixedBy (⊤ : Subgroup D.Γ) := by
-      refine SubField.ext fun _ _ X => ⟨fun m => ?_, by simp +contextual⟩
-      obtain ⟨Y, e⟩ := mem_base C Λ Λ' (X := τ X) fun γ => by
-        rw [h, D.ρ.fixedBy_apply.1 m (a γ) (A.range.le_topologicalClosure ⟨γ, rfl⟩)]
-      exact D.fixed.ge (D.j.range_apply.2 ⟨Y, τ.eq_iff.1 ((ground Y).trans e)⟩)
-    exact denseRange_iff_closure_range.2 (SetLike.ext'_iff.1
-      ((theorem_A D.ρ D.faithful (topHasPackingsAndExchange_fixed D r)).injOn A.range.isClosed_topologicalClosure isClosed_univ fix))
-  borelize G
-  have key {u : Label D.Ω G} {φ : D.Γ →ₜ* G} {ψ} (p : Acts D.ρ u φ) (q : ActsLim C Λ' (u.image τ.toEmb) ψ) γ :
-      Tendsto (fun i => ψ i (γ i)) 𝒰 (𝓝 (φ (A γ))) := by
-    obtain ⟨x, t, e⟩ := q γ
-    convert t
-    refine Label.translate_injective (.trans ?_ e)
-    rw [← Label.image_map, ← p]; exact Label.ext fun V _ => (h γ _).symm
-  refine ⟨fun φ => ?_, fun ψ => ?_⟩
-  · obtain ⟨u, acts⟩ := exists_acts D r φ
-    obtain ⟨S, s, o⟩ := u.exists_on
-    obtain ⟨g, d⟩ := Site.exists_disjoint s s
-    obtain ⟨c, x, sol⟩ := acts.exists_cocycle o s d
-    obtain ⟨v, ψ, (rfl : _ = v), q⟩ := exists_actsLim C Λ Λ' B lie rich x (.id _) (u' := u.image τ.toEmb) (lift ▸ sol.image τ)
-    exact ⟨ψ, key acts q⟩
-  obtain ⟨S, s, -, room⟩ := Rough.exists_room countable_empty countable_empty
-  obtain ⟨g, d⟩ := Site.exists_disjoint s s
-  have k i : ∃ w, Acts (C i).ρ w (ψ i) ∧ w.In (On S) := by
-    obtain ⟨w, acts⟩ := exists_acts (C i) (rich i) (ψ i)
-    obtain ⟨T, t, o⟩ := w.exists_on
-    obtain ⟨π, -, l⟩ := room T t
-    exact ⟨_, acts.copy π, (o.copy π).subset (empty_union S ▸ l)⟩
-  choose w acts o using k
-  choose v x sol using fun i => (acts i).exists_cocycle (o i) s d
-  obtain ⟨u', tu⟩ := Λ'.exists_tends w s o
-  obtain ⟨c, t⟩ := Λ.exists_tends v (s.union (s.image g)) fun i => (x i).on
-  obtain ⟨u, φ, p, q⟩ := exists_solution D r (t.isCocycle x)
-  have k : u'.Solves (c.image (base C Λ Λ').toEmb) S g :=
-    SitedUltraproduct.Tends.solves (v := fun i => (v i).image (C i).j.toEmb) (t.fEmb fun i => (C i).j) tu (fun i => (x i).image _) sol
-  obtain ⟨y, e⟩ := k.exists_eq_map (u' := u.image τ.toEmb) (lift ▸ p.image τ) d
-  refine ⟨conj φ y⁻¹, fun γ => (((key q (e ▸ (ActsLim.of_tends tu acts).translate y) γ).const_mul y⁻¹⁻¹).mul_const y⁻¹).congr fun i => ?_⟩
-  change y⁻¹⁻¹ * (y⁻¹ * ψ i (γ i) * y) * y⁻¹ = _; group
-
 theorem theorem89Closed_of (B : TheoremB) : UltraproductSeparablyClosed := by
   intro I 𝒰 _ K _ _ rich L _ _ Λ _ closed E galois ι _ X
   have C i := (nonempty_closure (rich i)).some

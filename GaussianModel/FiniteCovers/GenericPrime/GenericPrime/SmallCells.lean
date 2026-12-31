@@ -77,13 +77,6 @@ theorem abs_rk (h : IsCopy T Box R η N) (m : z ∈ T.zone R) : |rk (N z) - rk (
   obtain ⟨τ, -, k⟩ := h.gate z m
   simpa [abs_sub_comm] using (abs_rk_sub_le _ _).trans (k z m 1 (by simp))
 
-theorem abs_rk_box (h : IsCopy T Box R η N) (m : z ∈ T.zone R) {g : GaussianInt} (e : T.χ z = g) : |rk (Box g) - rk (Box 1)| ≤ 2 * η := by
-  obtain ⟨τ, -, k⟩ := h.gate z m
-  have one : (1 : Z) ∈ T.zone R := ⟨one_mem _, by simpa using (abs_nonneg _).trans m.2⟩
-  have := (abs_rk_sub_le _ _).trans (k 1 one g (by rw [← e, ← T.mul _ (one_mem _), one_mul]))
-  rw [Aut.rk_smul] at this
-  linarith [h.abs_rk one, abs_sub_le (rk (Box g)) (rk (N 1)) (rk (Box 1))]
-
 theorem exists_gates (h : IsCopy T Box (5 * b) η N) (f : Fine (5 * b) m N) (l : 1 ≤ b) : ∃ (ι : Type) (k : Z → ι), Fine b (m + 50 * b) k ∧
     ∀ u ∈ T.zone b, (∃ ϖ : GaussianInt, T.χ u = ϖ) → ∀ i, ∃ τ ∈ P.Gate, ∀ z ∈ T.zone b, k z = i → ∀ y ∈ T.H, |Z.pos y - Z.pos z| ≤ 4 * b →
       ∀ g : GaussianInt, T.χ (z * u) = T.χ y * g → dist (τ • Box g) (N y) ≤ 3 * η := by

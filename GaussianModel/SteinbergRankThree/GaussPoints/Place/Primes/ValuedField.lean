@@ -51,8 +51,6 @@ theorem val_eq {X Y : L.Sub ι} (x : N.field X) (y : N.field Y) (e : h.point X =
 
 theorem period (m : z ∈ h.point.periods) : z ∈ N.act.periods v := fun ι _ X x => h.val_eq (N.act.mem z x) x (m ι X x)
 
-theorem point_act (z) (X : N.field.lin.Sub ι) : h.point (N.act z (N.field.incl X)) = ξ (aut N z X) := rfl
-
 theorem aut_eq (m : z ∈ h.point.periods) (X : N.field.lin.Sub ι) : ξ (aut N z X) = ξ X :=
   (m ι _ (N.field.incl_mem X)).trans (congrArg (ξ ·) (N.field.toLin_incl X))
 

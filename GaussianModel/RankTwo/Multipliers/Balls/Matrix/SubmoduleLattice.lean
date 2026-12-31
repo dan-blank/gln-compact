@@ -84,8 +84,4 @@ protected theorem sorted {Z : ℕ → L.Sub Unit} {n} (h : ∀ a < n, ψ.Keeps U
 
 end Keeps
 
-theorem isClosed_keeps : IsClosed {Z | ψ.Keeps U Z} := IsSeqClosed.isClosed fun Z _ h t =>
-  ⟨On.of_tendsto t (.of_forall fun n => (h n).on), fun {Y} y o =>
-    (isClosed_eq (f := fun Z => rk (Z ⊓ ψ Y)) (g := fun Z => rk Z * rk Y) (by fun_prop) (by fun_prop)).mem_of_tendsto t (.of_forall fun n => (h n).rk_inf y o)⟩
-
 end RankTwoForms.Spot

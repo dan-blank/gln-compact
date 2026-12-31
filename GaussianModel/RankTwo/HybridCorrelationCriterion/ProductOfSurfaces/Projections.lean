@@ -45,12 +45,6 @@ variable {n k}
 @[simp] theorem curryLast_value_castSucc (j : Fin n) (Y : (Fun k).Sub ι) : front n k (Fun.value k j.castSucc Y) = Fun.value _ j (Fun.map (Fun.const k) Y) := by
   rw [← init_value, curryLast_init, map_value]
 
-theorem map_init (σ : SitedFieldEmbedding k k') (Y : (MultiSurfaceFunctions n k).Sub ι) : map _ σ (init n k Y) = init n k' (map n σ Y) := by
-  obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y; simp
-
-theorem map_curryLast (σ : SitedFieldEmbedding k k') (Y : (MultiSurfaceFunctions (n + 1) k).Sub ι) : map n (Fun.map σ) (front n k Y) = front n k' (map _ σ Y) := by
-  obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y; simp
-
 theorem map_map (σ : SitedFieldEmbedding k k') (τ : SitedFieldEmbedding k' k'') (Y : (MultiSurfaceFunctions n k).Sub ι) : map n τ (map n σ Y) = map n (τ.comp σ) Y := by
   obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y; simp
 

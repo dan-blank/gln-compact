@@ -29,32 +29,9 @@ theorem IsSharp.hull_le [IsRich Ω] (h : v.IsSharp U A c) (p : 0 ≤ c) {Λ : �
   rw [v.prod_pad d, Sys.hull, ← Sys.raw, Sys.raw_sys_eq_unnormalisedHull, Sys.rank_sys]
   exact div_le_of_le_mul₀ (exc_nonneg ..) p ((rawHull_le l y).trans (by rwa [excess_eq_zero₂.2 k, mul_zero, add_zero]))
 
-theorem IsSharp.enlarges (h : v.IsSharp U A c) (m : ∀ a, U a ∈ v.frames) (e : v.Enlarges v') : v'.IsSharp (e.hom.frame ∘ U) A c := by
-  obtain ⟨g, d, Y, y, k, b⟩ := h
-  have K (a ψ) := v.field_K (v.move_mem (m a) (g a)) ψ
-  have E (a ψ) : e.emb (((U a).move (g a)).K v.pt ψ) = ((e.hom.frame (U a)).move (g a)).K v'.pt ψ :=
-    (e.emb.map_perm _ (v.field_K (m a) ψ)).trans (congrArg _ (e.emb_K (m a) ψ))
-  have T (a) := And.intro (K a 0) (E a 0)
-  simp only [Frame.K_zero] at T
-  have s := v.field.toClass.finsetInf (s := .univ) fun a _ => (T a).1
-  have t := v.field.toClass.finsetSup (s := .univ) fun a _ => K a (A a)
-  refine ⟨g, by simpa [e.hom.sites_eq (m _)] using d, e.emb Y, e.emb_const y ▸ e.hom.const y, ?_⟩
-  simp only [spaces, kernels, Function.comp, ← E, ← (T _).2]
-  rw [← e.emb.map_finsetSup fun a _ => K a (A a), ← e.emb.map_finsetInf fun a _ => (T a).1, e.emb.exc_apply_apply s t, e.emb.exc_apply_apply s (v.const_le y)]
-  exact ⟨e.emb.mono (v.const_le y) t k, b⟩
-
 namespace Wronskians
 variable (w : v.Wronskians κ) {t u : Width}
 include w
-
-theorem eventually_over (p : t.Pos) (q : u.Pos) : ∀ᶠ ψ in G.plateau t ⊔ G.thin, ∀ T ∈ v.frames, T.width = u → (v.pad T ψ).Over v.const v.field := by
-  obtain ⟨V, n, h⟩ := w.onto (q.div p).least
-  have k {ψ : Cell G} (s : ψ.supp ⊆ V) (l : ψ.peak ≤ t) (z : ψ ≠ 0) (T) (m : T ∈ v.frames) (e : T.width = u) : (v.pad T ψ).Over v.const v.field :=
-    Sys.over_sys.2 ⟨v.const_space m, v.field_K m _, (mul_pos T.unit_pos (Cell.area_pos.2 z)).trans_eq (h T m ψ s fun j =>
-      (mul_le_mul (Width.least_le _ j) (l j) (by simp) (q.div p j).le).trans_eq (e ▸ div_mul_cancel₀ _ (p j).ne')).symm⟩
-  refine eventually_sup.2 ⟨?_, ?_⟩
-  · filter_upwards [plateau_support n, plateau_peak p, plateau_ne_zero p] with ψ s l using k s l.le
-  · filter_upwards [Cell.thin_support n, Cell.thin_peak_le p, Cell.thin_ne_zero] with ψ using k
 
 theorem has [IsRich Ω] (c : v.Corrects) (z : 0 < κ) : v.HasWronskians κ where
   onto p q e := by
@@ -77,28 +54,6 @@ theorem has [IsRich Ω] (c : v.Corrects) (z : 0 < κ) : v.HasWronskians κ where
     rw [wide, (u _).2]; exact mul_lt_mul_of_pos_right (half_lt_self (by positivity)) (p j)
   upper a := (w.upper a).mono fun n H t s s' p q r => (H p q r).mono fun ψ H => H.mono fun α ⟨T, m, T', m', e, e', k⟩ => ⟨T, m, T', m', e.ge, e'.ge, fun Λ l => by
     simpa [mul_comm] using k.hull_le (div_nonneg (G.vol_pos (p.smul (by positivity))).le α.area_nonneg) l⟩
-
-theorem enlarges (e : v.Enlarges v') : v'.Wronskians κ := by
-  have wd {T} (m : T ∈ v.frames) : (e.hom.frame T).width = T.width := by simpa using e.hom.width_eq m
-  have sp {T} (m : T ∈ v.frames) := (e.emb_const (v.const_space m)).trans (e.hom.map_space m)
-  have mem {T} (m : T ∈ v.frames) := v.const_le (v.const_space m)
-  refine ⟨fun p => (w.onto p).imp fun V => .imp_right fun h => ?_, fun a b => (w.lower a b).mono fun n H t u p q => ?_,
-    fun a => (w.upper a).mono fun n H t s s' p q r => (H p q r).mono fun ψ H => H.mono fun α ⟨T, m, T', m', a, b, k⟩ =>
-      ⟨_, e.hom.mem m, _, e.hom.mem m', (wd m).trans a, (wd m').trans b, by convert k.enlarges (Option.rec m' fun _ => m) e; ext1 a; cases a <;> rfl⟩⟩
-  · rw [e.frames_eq]; rintro _ ⟨T, m, rfl⟩ ψ s l
-    rw [← sp m, ← e.emb_K m, e.emb.exc_apply_apply (mem m) (v.field_K m ψ), h T m ψ s (wd m ▸ l)]; congr 1
-    simpa [sp m, Frame.rk_space, wd m, (G.vol_pos T.width_pos).ne'] using (e.emb.rk_eq (mem m)).symm
-  obtain ⟨x, y⟩ := eventually_sup.1 (eventually_all.2 fun a => w.eventually_over p (q a))
-  filter_upwards [H p q, x] with ψ H x
-  obtain ⟨_, W, -, pos, -⟩ := H.exists
-  filter_upwards [H, y, (eventually_sup.1 (w.eventually_over p (pos ▸ W.width_pos))).2] with α ⟨W, m, a, U, u, i⟩ y z
-  have pad {T} (m : T ∈ v.frames) (α) : (v.pad T α).map e.emb.toPPoint = v'.pad (e.hom.frame T) α :=
-    (Sys.map_sys _ (mem m) (v.field_K m α)).trans (congrArg₂ sys (sp m) (e.emb_K m α))
-  have o : ∀ a, (v.pad (U a) (Option.elim' α (fun _ => ψ) a)).Over v.const v.field := Option.rec (y _ _ (u _).1 (u _).2) fun _ => x _ _ (u _).1 (u _).2
-  refine ⟨_, e.hom.mem m, (wd m).trans a, _, fun a => ⟨e.hom.mem (u a).1, (wd (u a).1).trans (u a).2⟩, ?_⟩
-  replace i := i.map (k' := v'.const) e.emb v.const_le (fun x => e.emb_const x ▸ e.hom.const x) (z W m a) (.prod fun a _ => o a)
-  rw [Sys.map_prod _ v.const_le fun a _ => o a] at i
-  simpa only [pad m, pad (u _).1] using i
 
 end Wronskians
 end Variety.Var

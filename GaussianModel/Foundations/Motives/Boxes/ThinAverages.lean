@@ -61,13 +61,6 @@ theorem lower : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ B : Box M S, B.Fits j
   filter_upwards [h, (eventually_degree_windowLoads hι.1).far, eventually_gt_atTop 0] with j h k hj B f n hn t ξ A g far
   grw [d2_thin_low B F ι t ξ A g hj.ne' hn.1 (k ξ far), h B f n hn t ξ A g far]
 
-theorem project : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ B : Box M S, B.Fits j → ∀ n ∈ Icc j (2 * j), ∀ t ξ A g, Far j ξ →
-    d2 (B.gal n g • B.thin F ι t n ξ A + B.low j n + B.negLow j n) (B.gal j g • B.thin F ι t j ξ A) ≤ ε j := by
-  obtain ⟨ε, hε, h⟩ := lower M S F hι
-  refine ⟨ε, hε, h.mono fun j h B f n hn t ξ A g far => ?_⟩
-  rw [← (R.factors (B.disjoint_low j n)).add_cancel (B.from_gal_thin F ι t j ξ A g) (B.from_low j n) (R.from_neg_ones _) (R.q_add_neg _)]
-  exact (d2_add_add_le ..).trans (by simpa [Box.negLow] using h B f n hn t ξ A g far)
-
 theorem energy_step : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ B : Box M S, B.Fits j → ∀ n ∈ Icc j (2 * j), ∀ t ξ A, Far j ξ →
     |‖B.thin F ι t n ξ A‖ ^ 2 - ‖B.thin F ι t j ξ A‖ ^ 2| ≤ ε j := by
   obtain ⟨ε, hε, h⟩ := lower M S F hι
@@ -94,24 +87,6 @@ theorem energy : ∃ ε, Tiny ε ∧ ∀ᶠ j in atTop, ∀ B : Box M S, B.Fits 
   filter_upwards [sum, eventually_forall_ge_atTop.2 h] with j sum h B f n hn t ξ A far
   refine sum n hn (fun l x => |‖B.thin F ι t n ξ A‖ ^ 2 - ‖B.thin F ι t l ξ A‖ ^ 2| ≤ x) (by simp) fun l a m b c d x y ih le => ?_
   exact (abs_sub_le ..).trans ((add_le_add ih (h l a B (f.mono a) m ⟨b, c⟩ t ξ A (far.of_le (by omega)))).trans (by linarith))
-
-theorem le_energy : ∀ᶠ J in atTop, ∀ B : Box M S, B.Fits J → B.κ ≤ J → ∀ n ≥ J, ∀ t ξ, Far n ξ → 2 * ((J : ℝ) ^ 2)⁻¹ ≤ ‖B.box F ι t n ξ‖ ^ 2 := by
-  obtain ⟨ε, hε, h⟩ := energy M S F hι
-  filter_upwards [h, hε 2, eventually_bounded L S, (eventually_degree_windowLoads hι.1).far, eventually_ge_atTop 48]
-    with J h small size one hJ B f hκ n hn t ξ far
-  have J0 : J ≠ 0 := by omega
-  have half := (B.avg_thin F ι t J ξ .plain).le_pair (C := 2⁻¹) (R.neutral_q (ones (B.digits J))) <| .of_forall fun ω => by
-    simpa [B.mark_eq _ _ J0] using M.half_le_mark (B.variesOn (F ω) 0 J0) (.digits (B.digits J))
-      (fun _ _ e => B.dependsOn_arg J _ _ (restrict_eq_iff_eqOn.1 e)) fun _ _ e => B.dependsOn_u J (restrict_eq_iff_eqOn.1 e)
-  grw [one ξ (far.of_le hn), one_mul, pair_le, R.norm_ones] at half
-  have card : ((B.digits J).card : ℝ) ≤ J ^ 2 / 12 := by
-    have : (B.digits J).card ≤ B.κ + S.rank B.N * J := (Finset.card_union_le ..).trans (by simp)
-    rw [le_div_iff₀ (by simp)]; norm_cast; nlinarith [(size _ f).1]
-  have : 3 * ((J : ℝ) ^ 2)⁻¹ ≤ ‖B.box F ι t J ξ‖ ^ 2 := by
-    have := pow_le_pow_left₀ (by simp) half 2
-    grw [mul_pow, sq_sqrt (by positivity), card] at this
-    rw [mul_inv_le_iff₀ (by positivity), Box.box, Box.thin]; linarith
-  linarith [neg_le_of_abs_le (h B f n hn t ξ .plain far), le_of_abs_le small]
 
 theorem far_ramps (B : Box M S) {c : ℝ} (hc : 0 < c) : ∃ h > 0, ∀ᶠ n in atTop, ∀ t ξ P, Far n ξ → Far n P →
     ∫ ω, rampDist ω.2 (D.thick h (ξ - t) ω) (B.box F ι t n ξ) (B.upper F ι t n ξ ω 1) ∂window D 1 P ≤ c := by
@@ -184,21 +159,5 @@ theorem crossing (B : Box M S) (ε) (hε : ε > 0) : ∃ h > 0, ∀ᶠ n in atTo
   · rw [integral_add (integrable_const _) I, integral_const, smul_eq_mul]
     simp only [Box.avg_marking, Box.upper_marking]
     grw [H t ξ P far hP, (mass P hP).2]; linarith
-
-theorem exists_rampDist_box_upper_le (B : Box M S) (ε) (hε : ε > 0) : ∃ h > 0, ∀ᶠ n in atTop, ∀ (t ξ) (p : Nat.Primes), S.Good p → Far n ξ → WithError D p ε fun v η =>
-    ∀ k, ∀ a > 0, a ≤ D.thick h (ξ - t) (p, v) → rampDist v a (B.box F ι t n ξ) (B.upper F ι t n ξ (p, v) k) ≤ η := by
-  obtain ⟨b, b0, hb⟩ := ((eventually_gt_atTop (0 : ℝ)).and
-    (((tendsto_pow_atTop two_ne_zero).atTop_mul_const (r := (ε / 4) ^ 2) (by positivity)).eventually_ge_atTop gauss4)).exists
-  have tail {y : L.SubspaceFlag} (h : y.MomentLE gauss4) : √(y.sqTail (b ^ 2)) ≤ ε / 4 :=
-    (sqrt_le_left (by positivity)).2 (sqTail_le (momentLE_mono h hb) (by positivity) (by positivity))
-  obtain ⟨h, h0, H⟩ := crossing M S F hι B ((ε / 4) ^ 2 / b) (by positivity)
-  refine ⟨h / (4 * b), by positivity, H.mono fun n H t ξ p g far => ?_⟩
-  refine withError_affine (H t ξ p g far) ((ε / 4)⁻¹ * b) (3 * (ε / 4)) (by positivity) (le_of_eq (by field_simp; norm_num)) ?_
-  filter_upwards [ae_liesOver D p, ae_thick_pos D p] with v o pos η near k a a0 le
-  have η0 := (flagDist_nonneg ..).trans (near 0)
-  refine (rampDist_le_reduced o.regular (b := D.thick h (ξ - t) (p, v)) _ _ a0 b0 (by grw [le]; unfold PrimeDivisors.thick; field_simp; rfl)).trans ?_
-  grw [tail (B.momentLE_thin ..), tail (by simpa [MomentLE] using B.momentLE_thin F ι t n _ .plain), ← flagDist, near, mul_assoc,
-    sqrt_le_affine (s := ε / 4) (by positivity) (by positivity)]
-  linarith
 
 end GaussianFoundations.Motives.Boxes

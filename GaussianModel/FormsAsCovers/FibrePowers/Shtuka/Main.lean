@@ -17,13 +17,6 @@ theorem mark_spec : Bdl ((intField L).incl (mark L)) ∧ ¬Neutral ((intField L)
   have h := (exists_not_neutral L).choose_spec
   rw [mark, SubField.incl_toLin h.1]; exact h.2
 
-theorem exists_seesLegs (two : 2 ≤ frank n) (S : Finset (FarHeightComposite L n)) : ∃ 𝓖 : Setting L n, S ⊆ 𝓖.sights ∧ 𝓖.SeesLegs := by
-  classical
-  obtain ⟨⟨H, small⟩, ⟨μ⟩⟩ := And.intro (Growth.exists_isSmall L n) (inferInstance : Nonempty (Mirror (matrices L) n))
-  obtain ⟨𝓖, sub, -⟩ := exists_setting two (insert (.second H) (insert (.first μ H) S)) Set.countable_empty
-  simp only [insert_subset_iff] at sub
-  exact ⟨𝓖, sub.2.2, H, μ, small, sub.1, sub.2.1⟩
-
 namespace Base
 variable (B : Base)
 
@@ -103,27 +96,6 @@ theorem dim_total (𝓢 : (total P).smallness.Stable late ((total P).ruler R)) :
   let ⟨N, _, q1, fast, _⟩ := h.exists_run
   dim_eq_of_near 𝓢 (le_dim_of_fast _ 𝓢 N q1 fast) ((Compositum.dim_le_total (P · |>.legs) 𝓢).trans (by rw [h.sum]; simp))
 
-theorem dim_over {k : SubField (B.Field L)} [Volume.Exact k] {φ : Powers.Flow k} {𝓚 : Compositum 𝓕 φ} (𝓢 : 𝓚.smallness.Stable late (𝓚.ruler R))
-    (same : ∀ j, 𝓚.emb j = (P j).emb) (lo : ∀ i, (B.legs L i).Over k k) (hi : k ≤ B.base L) : 𝓢.D = d := by
-  have := h.nonempty
-  obtain ⟨N, q, q1, -, fast⟩ := h.exists_run
-  refine dim_eq_of_near 𝓢 (le_dim_of_fast _ 𝓢 N q1 ?_) ((Compositum.dim_le_fibre (fun j => same j ▸ (P j).legs) 𝓢 lo).trans h.sum.le)
-  simpa only [Compositum.prod_apply, same, sysMap_id] using! fast.map (σ := .id _) (k := k) fun C m => ⟨C, hi m, rfl⟩
-
-theorem dim_fibre (𝓢 : (fibre P).smallness.Stable late ((fibre P).ruler R)) : 𝓢.D = d := by
-  refine h.dim_over 𝓢 (fun _ => rfl) (fun i => ?_) le_rfl
-  obtain ⟨M, l, e⟩ := (P h.nonempty.some).legs
-  have pos : 0 < (B.legs L i).rank := by rw [← e, rank_sysMap]; exact (l.size i).choose_spec.over.pos
-  refine Sys.over_sys.2 ⟨Class.top _, ?_, by rwa [legs, Sys.rank_sys] at pos⟩
-  fin_cases i; exacts [B.base_leg₂ _, B.base_leg₁ _]
-
-theorem exists_models (𝓢₀ : (total P).smallness.Stable late ((total P).ruler R)) (𝓢 : (fibre P).smallness.Stable late ((fibre P).ruler R)) (s : Finset (∀ j, (𝓕 j).E)) :
-    (∃ M : (total P).Model ((total P).numbers 𝓢₀ (h.dim_total 𝓢₀)), ↑s ⊆ Set.range M.f) ∧
-      ∃ M : (fibre P).Model ((fibre P).numbers 𝓢 (h.dim_fibre 𝓢)), ↑s ⊆ Set.range M.f := by
-  obtain ⟨i⟩ : Nonempty I := not_isEmpty_iff.1 fun _ => h.pos.ne' (by simpa using h.copies.symm)
-  let _ := Variety.algebraAlong ℚ ((OpHom.ofFEmb (x i).emb).comp (Variety.emb (Sht.Ground L (r i)) (Op (Sht (matrices L) (r i)))))
-  exact ⟨(total P).exists_model 𝓢₀ _ (by omega) s, (fibre P).exists_model 𝓢 _ h.pos s⟩
-
 theorem hasBase {i : J} (two : (𝓕 i).d = 2) : (total P).HasBase i d :=
   Compositum.hasBase (P · |>.legs) i (by rw [sum_erase _ (by simp [two]), h.sum])
 
@@ -147,26 +119,9 @@ variable {𝓖} (sees : 𝓖.SeesLegs)
 variable (x) in
 def power : ∀ j, B.Part L (factors u 𝓖 𝓜 𝓣 j) | none => B.square 𝓜 𝓣 | some i => (x i).part sees
 
-theorem Independent.expected (h : Independent x) (two : 2 ≤ frank n) (pos : 0 < u) : Expected (power x 𝓜 𝓣 sees) x (u * (2 * frank n - 2)) :=
-  have e : (u * (2 * frank n - 2) : ℝ) = (u * (2 * frank n - 2) : ℕ) := by rw [Nat.cast_mul, Nat.cast_sub (by omega)]; simp
-  ⟨mul_pos pos (by omega), h, fun i V v => ⟨some i, V, v, rfl⟩, by rw [← e, Fintype.sum_option]; simp [factors, mul_sub], Eq.trans (by simp [mul_sub]) e⟩
-
 theorem square_mem {ι : Type} [Finite ι] (A : F.Sq.Sub ι) : B.base L ((B.square 𝓜 𝓣).emb A) :=
   CoverField.mem_of_legs (G := (B.base L).preimage (CoverField.toPow (G := Kbar L) F.le_closure B.far))
     (fun _ _ _ => (congrArg (B.base L ·) (CoverField.toPow_leg₁ ..)).mpr (B.base_leg₁ _)) (fun _ _ _ => (congrArg (B.base L ·) (CoverField.toPow_leg₂ ..)).mpr (B.base_leg₂ _)) A
-
-theorem Expected.exists_lengths (h : Expected (power x 𝓜 𝓣 sees) x d) {R} :
-    letI 𝓚₀ := total (power x 𝓜 𝓣 sees); letI 𝓚 := fibre (power x 𝓜 𝓣 sees)
-    ∀ (𝓢₀ : 𝓚₀.smallness.Stable late (𝓚₀.ruler R)) (𝓢 : 𝓚.smallness.Stable late (𝓚.ruler R)), ∃ c > (0 : ℝ), ∀ {P N} {r : ℚ} {Λ η : ℝ}, 𝓚₀.smallness.Negligible late P → 0 < r →
-      IsPart (B.consts L) late N (P * (B.flow L).along r (𝓚₀.ruler R)) → (r : ℝ) ^ d ≤ Λ → 0 < η → ∀ᶠ s in 𝓝[>] 0, ∀ᶠ t : ℕ in atTop,
-        |𝓢₀.hull (𝓚₀.image none ((R none).along t) * ((B.flow L).along s (𝓚₀.ruler R) * N)) (Λ * (c * t ^ 2)) / (c * t ^ 2) - 𝓢.hull N Λ| ≤ η := fun 𝓢₀ 𝓢 => by
-  have e (N : ℕ → Sys (B.Field L)) : famMap (.id _) N = N := funext fun _ => by simp [famMap_apply]
-  simpa only [e] using! Compositum.exists_lengths (σ := .id _) (i := none) 𝓢₀ 𝓢 (B.consts_le ·) (fun _ _ => rfl) (square_mem 𝓜 𝓣) (h.hasBase rfl) (h.dim_total 𝓢₀) (h.dim_fibre 𝓢)
-    (Nat.add_pos_right _ h.pos)
-
-include sees in
-theorem exists_power (two : 2 ≤ frank n) (u : ℕ) : ∃ (B : Base) (x : Fin (u + 1) → B.Point L n), Expected (power x 𝓜 𝓣 sees) x ((u + 1) * (2 * frank n - 2)) :=
-  let ⟨B, x, h⟩ := exists_independent' fun _ : Fin (u + 1) => 𝓖; ⟨B, x, h.expected 𝓜 𝓣 sees two u.succ_pos⟩
 
 end Base
 end FormsAsCovers.Powers.Shtuka

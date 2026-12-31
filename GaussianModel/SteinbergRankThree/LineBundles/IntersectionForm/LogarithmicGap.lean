@@ -43,8 +43,6 @@ theorem near_inv {a b : Cl} (l : r < 1) (h : ‖a - b‖₊ ≤ r * ‖a‖₊) 
 
 theorem spread_of_logGap (l : logGap y z < 1) : spread y z = 1 := spread_eq_one.2 fun a => nnnorm_eq_of_near l (form_sub_le_logGap l a)
 
-theorem logGap_eq_one (h : spread y z ≠ 1) : logGap y z = 1 := (logGap_le_one y z).eq_of_not_lt (mt spread_of_logGap h)
-
 theorem le_logGap (b : r ≤ 1) (h : logGap y z < 1 → r ≤ logGap y z) : r ≤ logGap y z := (lt_or_ge _ 1).elim h b.trans
 
 @[simp] theorem logGap_self (z) : logGap z z = 0 := by simp [logGap]

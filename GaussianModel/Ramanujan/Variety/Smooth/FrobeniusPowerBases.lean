@@ -139,10 +139,6 @@ theorem Point.exists_coneBasis (h : IsRegularLocalRing x.Ring) : ∃ (d : ℕ) (
     (Nonempty.some (by simpa using D.iterate n))
   exact ⟨_, ⟨_, v, E, fun α => mem _ α _ _, fun α => zero _ α _ _⟩, by simp [x.isPrime.mul_mem_iff_mem_or_mem, sq, nz]⟩
 
-theorem Point.flat_frob (h : IsRegularLocalRing x.Ring) (n : ℕ) : (frob x.Ring p n).Flat :=
-  let ⟨_, _, hv⟩ := RamanujanBound.exists_pBasis p x.Ring
-  (hv.pow n).flat
-
 end
 
 variable {k : Type} [Field k] [PerfectField k] {p d : ℕ} [Fact p.Prime] [CharP k p] {X : Variety k} [X.Projective]

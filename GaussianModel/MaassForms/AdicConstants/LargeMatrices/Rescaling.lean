@@ -97,6 +97,4 @@ def Wide.rescaleDegree : Wide τ K (DegreeRescaled L d) where
 
 @[simp] theorem Wide.rescaleDegree_unit : (𝓦.rescaleDegree d).unit = d * 𝓦.unit := rfl
 @[simp] theorem Wide.div_rescaleDegree (v) : DegreeRescaled.div ((𝓦.rescaleDegree d).div v) = 𝓦.div v := rfl
-theorem Wide.graph_rescaleDegree (k) : DegreeRescaled.val ((𝓦.rescaleDegree d).act k).graph = (𝓦.act k).graph := rfl
-
 end Maass

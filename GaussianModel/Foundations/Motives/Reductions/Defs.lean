@@ -102,9 +102,6 @@ theorem layerAt_perm (g) (Z : (Loc v a).Sub ι) : layerAt v h (perm g Z) = perm 
 theorem IsLayer.trans (h : IsLayer a s b) (k : IsLayer b t c) : IsLayer a (s + t) c :=
   ⟨add_nonneg h.nonneg k.nonneg, k.pos, by linarith [h.le, k.le]⟩
 
-theorem layerAt_layerAt (k : IsLayer b t c) (Z : (Loc v a).Sub ι) : layerAt v k (layerAt v h Z) = layerAt v (h.trans k) Z :=
-  (Locals.model v).layer_layer h k _ Z
-
 variable {v}
 
 theorem rk_tens_redAt {S} {Z : (Loc v a).Sub ι} {Y : L.Sub κ} (z : On S Z) (y : On Sᶜ Y) : rk (Z.tens (redAt v a Y)) = rk Z * rk Y :=

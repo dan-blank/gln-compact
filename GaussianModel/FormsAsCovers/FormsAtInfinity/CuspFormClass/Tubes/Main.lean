@@ -148,15 +148,4 @@ theorem Planar.exists_orbits {ι} (m : Matches K ι) : ∀ᶠ y₀ in 𝓝[>] (0
   rw [Tests.Cusp.weight, value, spot_frameOf, one _ (by rw [abs_neg, abs_mul, abs_two]; exact mul_le_mul_of_nonneg_left narrow two_pos.le), one_mul] at sum
   exact ⟨h, by simp only [eq]; exact sum, covers⟩
 
-theorem Planar.exists_isFibreComponentAtlas {ι} (m : Matches K ι) : ∀ᶠ y₀ in 𝓝[>] (0 : ℝ), ∀ (N : ℕ) [NeZero N], 3 ≤ N → ∀ {φ μ}, Tests.Cusp.IsTame N φ →
-    (∀ x, ∃ f, Capelli.IsOrbit ι φ x f ∧ Capelli.HasCharacter μ f) → (∀ D ∈ Capelli.envelope (frank n), ∃ ψ, Capelli.Takes ι D φ ψ ∧ Grand.Cusp.Decays ψ) →
-    ∃ (I : Type) (_ : Fintype I) (κ : I → S.labels.Cell) (g : I → Capelli.Weights (frank n)), (∀ c, Exact.Cuspidal N μ (g c)) ∧
-      ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ {j d W D δ t l} (T : Near.Copy.Tubes j N d pr W D ε δ t l) {u}, IsTrue K T u → 0 < δ → ∀ (f : Parts n δ) {χ},
-        (∀ i y, f.w i y ≠ 0 → n * dist y std ≤ min δ ε) →
-        (∀ x ∈ frames n, HasSum (fun i => f.c i * push (mark N (f.h i).1) (f.w i) (span N x)) (Tests.Cusp.weight N φ χ (span N x))) →
-        ∀ᶠ H in large P, ∀ {Y : Tests.Space P} (hY : IsWhole Y) (F : Norm.Setup Y), F.z = (fun p => (pr p).chain.z) → F.H = H →
-          ∀ (A : I → Norm.Atlas (frank n) F.toFibre) {τ V η} (s), (∀ c, S.labels.IsAtlas (A c) N (κ c) y₀) → (∀ c, IsSlender (A c).At F.z τ V W y₀ η) →
-            IsDivisor V → IsDivisor W → (∀ σ, |σ| ≤ 2 * η → χ σ = 1) → IsFibreComponentAtlas A τ V W ((T.copies f hY s).patches (polyOf u)) fun c => g c :=
-  (S.exists_orbits m).mono fun _ h N _ three _ _ tame orbits decays => let ⟨I, fin, κ, g, _, h⟩ := h N three tame orbits decays; ⟨I, fin, κ, g, h⟩
-
 end FormsAsCovers.Infinity.True.Tubes

@@ -159,17 +159,4 @@ theorem exists_archIdele (n : N ≠ 0) {c c' : Class K} (h : N * (3 * dist (toFl
     linarith [(abs_le.1 (this ((le_mul_of_one_le_left p.nonneg (mod_cast n.bot_lt)).trans h))).2]
   exact ⟨archPart x, _, mem_level_of (p.2 N n h) (q.2 N n h), by simp [e], p.1.trans l, q.1.trans l⟩
 
-theorem lipschitz_of_arch (n : N ≠ 0) {d : Class K → Class K → ℝ} {B C δ : ℝ} (pos : 0 < δ) (bound : ∀ c c', d c c' ≤ B)
-    (h : ∀ (c) (y : (mixedSpace K)ˣ) (ε : ℝ), ε ≤ δ → ‖y.1 - 1‖ ≤ ε → ‖y⁻¹.1 - 1‖ ≤ ε →
-      ∀ u ∈ level K N, d c (↑(archIdele y * u) * c) ≤ C * ε) :
-    ∃ L > 0, ∀ c c', d c c' ≤ L * dist (toFlow K c) (toFlow K c') := by
-  have p : 0 < min (1 / N / 3 : ℝ) (δ / 6) := by positivity
-  refine ⟨max 1 (max (C * 6) (|B| / min (1 / N / 3 : ℝ) (δ / 6))), by positivity, fun c c' => ?_⟩
-  grw [← le_max_right 1]
-  rcases le_total (dist (toFlow K c) (toFlow K c')) (min (1 / N / 3) (δ / 6)) with l | l
-  · rw [le_min_iff, le_div_iff₀' three_pos, le_div_iff₀' (by positivity)] at l
-    obtain ⟨y, u, m, e, a, b⟩ := exists_archIdele n l.1
-    grw [← le_max_left, mul_assoc, ← h c y _ (by linarith [l.2]) a b u m, ← e]
-  · grw [← le_max_right, ← l, div_mul_cancel₀ _ p.ne', bound, ← le_abs_self]
-
 end GaussianFoundations.Ideles

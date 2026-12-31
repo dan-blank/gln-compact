@@ -12,8 +12,6 @@ theorem boundedElementaryDivisorRank_eq (h : 0 ≤ a) : boundedElementaryDivisor
 
 @[simp] theorem boundedElementaryDivisorRank_zero : boundedElementaryDivisorRank 0 X Y = exc (red X) (red Y) := by simp [boundedElementaryDivisorRank, exc, fib_sup]
 
-theorem boundedElementaryDivisorRank_mono (h : a ≤ b) : boundedElementaryDivisorRank a X Y ≤ boundedElementaryDivisorRank b X Y := sub_le_sub_right (monotone_rk_lead _ h) _
-
 theorem boundedDivisorRank_le_excess (a) : boundedElementaryDivisorRank a X Y ≤ exc X Y := by simpa [boundedElementaryDivisorRank, exc] using rk_lead_le a (lat X ⊔ lat Y)
 
 theorem abs_boundedElementaryDivisorRank_le (a) : |boundedElementaryDivisorRank a X Y| ≤ Nat.card κ :=

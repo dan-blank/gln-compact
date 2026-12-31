@@ -104,9 +104,6 @@ theorem holds (h : Inside B μ r) (s n) : (𝒮.term μ r s n).Holds (τ.extra s
   «on» s := τ.on_sub fun n => by simpa only [Window.roots_sites] using (𝒮.term μ r s n).on_sub _
   le s a := ((𝒮.win s).lim _ a).space ▸ τ.sub_mono fun _ => (Roots.At.sub_le ..).trans (Roots.At.space_le _ a)
 
-theorem width_line (h : Inside B μ r) (a) : (𝒮.line μ r).width a = 2⁻¹ + (degree μ a / r : ℝ) := by
-  simpa [widths, Sheaf.width, rate_pos.ne'] using h.widths_eq 1 a
-
 def op (μ ν : admissible ι) (r : ℕ+) (f : Scalars σ ι) (s : ℝ) : Ω.Map Unit Unit :=
   τ.map fun n => ((𝒮.term μ r s n).op (𝒮.term ν r s n) (f (τ.step s r n))).val
 

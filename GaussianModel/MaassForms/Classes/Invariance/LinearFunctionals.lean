@@ -21,19 +21,6 @@ theorem hasDerivAt_pow (L : R →ₗ[ℝ] ℝ) (x y : R) (m : ℕ) (t : ℝ) :
   | 0 => by simpa using continuous_const
   | m + 1 => continuous_iff_continuousAt.2 fun t => (hasDerivAt_pow L x y m t).continuousAt
 
-theorem polarise {B D : Set R} (ne : B.Nonempty) (add : ∀ x ∈ B, ∀ y ∈ D, ∀ t ≥ (0 : ℝ), x + t • y ∈ B) {c : R} (mem : c ∈ Algebra.adjoin ℝ D)
-    (L : R →ₗ[ℝ] ℝ) (h : ∀ x ∈ B, ∀ m : ℕ, L (x ^ m) = 0) : L c = 0 := by
-  suffices ∀ x ∈ B, ∀ m : ℕ, L (c * x ^ m) = 0 by simpa using this _ ne.some_mem 0
-  induction mem using Algebra.adjoin_induction generalizing L with
-  | mem y d =>
-    intro x b m
-    have := (uniqueDiffWithinAt_Ici 0).eq_deriv _ (hasDerivAt_pow L x y m 0).hasDerivWithinAt
-      ((hasDerivWithinAt_const _ _ (0 : ℝ)).congr_of_mem (fun t p => h _ (add x b y d t p) _) Set.self_mem_Ici)
-    simpa [Nat.cast_add_one_ne_zero] using this
-  | algebraMap r => intro x b m; simp [← Algebra.smul_def, h x b]
-  | add c d _ _ p q => intro x b m; simp [add_mul, p L h x b, q L h x b]
-  | mul c d _ _ p q => simpa [mul_assoc] using q (L ∘ₗ LinearMap.mulLeft ℝ c) (p L h)
-
 theorem add_pow_of_sq {y : R} (z : y ^ 2 = 0) (x : R) : ∀ m : ℕ, (x + y) ^ (m + 1) = x ^ (m + 1) + (m + 1 : ℝ) • (y * x ^ m)
   | 0 => by simp
   | m + 1 => by

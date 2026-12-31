@@ -168,10 +168,6 @@ theorem exists_chain (V : X.Mod) : ∃ L : Y.Chain, (∀ n, g.Acyclic .univ (L.o
 variable [IsNoetherianRing W.A] (b : ∀ᶠ n in atTop, Y.Null (f.tor V n)) (h : ∀ n, FinOn S (g.tor (f.tor V n)))
 include b h
 
-theorem finOn_tor_comp : FinOn S ((f.comp g).tor V) :=
-  let ⟨_, a, p, q⟩ := f.exists_chain g V
-  (finOn_map a (fun n => (h n).of_like (like_tor _ (p n))) (b.mono fun n => (p n).null)).of_like q
-
 theorem altSum_tor_comp (hl : IsAdditive S l) : altSum l ((f.comp g).tor V) = altSum (fun N => altSum l (g.tor N)) (f.tor V) := by
   obtain ⟨_, a, p, q⟩ := f.exists_chain g V
   have h' n := (h n).of_like (like_tor _ (p n))

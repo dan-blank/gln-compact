@@ -81,9 +81,6 @@ theorem error_nonneg (h : H.Size X s δ) : 0 ≤ δ := not_lt.1 fun n => by
 
 theorem mono (h : H.Size X s δ) (l : s ≤ t) (l' : δ ≤ ε) : H.Size X t ε := ⟨h.1, fun Λ p => (h.le Λ p).trans (by gcongr)⟩
 
-theorem frequently_tilt (h : H.Size X s δ) (p : 0 ≤ Λ) (l : s + Λ * δ < t) : ∃ᶠ y in far G P, v.Rational y ∧ H.tilt Λ X y < t :=
-  (H.rational.and_frequently ((h.le Λ p).frequently l)).filter_mono H.le_far
-
 protected theorem frequently (h : H.Size X s δ) (l : 2 * s < t) (l' : 2 * δ < ε) : ∃ᶠ y in H.filter, HasSize (H.emb (v.val y X)) t ε := by
   have p : 0 < t := by linarith [h.size_nonneg]
   have q : 0 < ε := by linarith [h.error_nonneg]
@@ -99,9 +96,6 @@ theorem size_const (c : v.const X) (h : HasSize (H.emb X) s δ) : H.Size X s δ 
   size_of_eventually (v.const_le c) (.of_forall fun y => by rwa [v.val_const y c])
 
 namespace Size
-
-theorem tiltHt_le (h : H.Size X s δ) (c : v.const X) (p : 0 ≤ Λ) : tiltHt Λ (H.emb X) ≤ s + Λ * δ :=
-  H.le_of_const ((h.le Λ p).mono (.of_forall fun y => by rw [tilt, v.val_const y c]))
 
 theorem move (h : H.Size X s δ) (y : v.field Y) (d : dist X Y ≤ ε) : H.Size Y s (δ + ε) := ⟨y, fun Λ p => by
   rw [mul_add, ← add_assoc]

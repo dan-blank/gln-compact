@@ -173,12 +173,6 @@ protected theorem symm : σ.symm.IsValued := ⟨fun ⟨_, x, e⟩ => by simpa [�
 
 theorem test_eq (x : P X) (θ : ℝ) (f : Mat ι κ) : test θ f (σ X) = test θ f X := (h.same x).test_eq f θ
 
-theorem excMod_eq {θ} (x : P X) (y : P Y) (p : 0 < θ := by positivity) : excMod θ (σ X) (σ Y) = excMod θ X Y := by
-  rw [excMod_eq_test _ _ p, excMod_eq_test _ _ p, ← h.test_eq (P.prod x y), σ.map_prod x y, σ.rk_eq y]
-
-theorem distMod_eq {θ} (x : P X) (y : P Y) (p : 0 < θ := by positivity) : distMod θ (σ X) (σ Y) = distMod θ X Y := by
-  rw [distMod, h.excMod_eq x y p, h.excMod_eq y x p, distMod]
-
 theorem hasTwists (t : P.HasTwists) : σ.range.HasTwists := fun s p =>
   have ⟨_, z, e⟩ := t s p; ⟨_, σ.range_self z, map_lat_eq_ball e (mod_cast p.le) fun θ _ => h.test_eq z θ _⟩
 

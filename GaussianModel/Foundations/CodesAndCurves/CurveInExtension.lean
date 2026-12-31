@@ -23,17 +23,4 @@ instance richFamilyGivesCurve_of_riemannRoch [RiemannRoch] : RichFamilyGivesCurv
     sym.map h s.φ u n g z K (C.neutral k)
   exact ⟨X, e, fun n => (hC _).2 (s.covers n), lip⟩
 
-open Integers in
-theorem theoremB [RichFamilyGivesCurve] [ReducedFamilies] {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {Z : Flow}
-    (θ : Classes D Z) {A : Z → L.Sub Unit} (code : θ.IsCode A) (finite : FiniteHeight A) (moves : ∃ z, ¬Neutral (A z)) :
-    ∃ (Z' Z'' : Flow) (i : Z' →ₜ* Z) (q : Z'.Hom Z'') (ρ : Acts Z' (fieldOf A)) (A' : Z'' → L.Sub Unit),
-      Function.Injective i ∧ (∀ u, Z.pos (i u) = Z'.pos u) ∧ Set.range i = symmetries A ∧ (∀ u, q u = 1 ↔ ∀ z, A (z * i u) = A z) ∧
-      (∀ u z, ρ u (A z) = A (z * i u)) ∧ (∀ u z, ρ u (A' z) = A' (z * q u)) ∧ fieldOf A' = fieldOf A ∧
-      ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (X : Curve L' Z''), X.A = (fun z => φ (A' z)) ∧
-        (∀ {ι : Type} [Finite ι] {Y : L.Sub ι}, Neutral Y → X.C (φ Y)) ∧ (θ.Lipschitz A → X.Lipschitz) := by
-  obtain ⟨Z', Z'', i, q, ρ, A', h₁, h₂, h₃, h₄, h₅, h₆, h₇, inj, _, _, φ, b, rich, sym, -, -, lip⟩ := ReducedFamilies.out θ code finite moves
-  obtain ⟨L', _, χ, -, -, H⟩ := RichFamilyGivesCurve.out rich (φ.isometry.injective.comp inj) sym
-  obtain ⟨X, e, const, lip'⟩ := @H inferInstance
-  exact ⟨Z', Z'', i, q, ρ, A', h₁, h₂, h₃, h₄, h₅, h₆, h₇, L', _, χ.comp φ, X, e, fun n => const (φ.neutral_iff.2 n), lip' ∘ lip⟩
-
 end GaussianFoundations.Probe

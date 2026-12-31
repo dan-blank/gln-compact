@@ -163,15 +163,5 @@ theorem abs_error_le (k : m.Closed s) (x v) : |(b.gas m).error s x v| ≤ 20 * �
     field_simp; linarith [show 0 ≤ ‖x i‖ ^ 2 * ‖v i‖ ^ 2 by positivity]
   · simp [card_pair n.symm, abs_div]; linarith [b.abs_error_pair n x v]
 
-theorem chern_real [Fintype I] (h : N.Minimal π e) {t : ℝ} (q : b.cls = t • e) (k : m.Closed s) :
-    Form.comap (.lists e) ((b.gas m).chern s) = Form.ofMatrix e (.of fun i j => ‖e‖ ^ 2 *
-      if i ∉ s then 0 else if m.p i = i then (if j = i then -(m.w i)⁻¹ else 0) else ((if j = m.p i then t else 0) - if j = i then b.a else 0) / b.rank) := by
-  have unit : ∀ x : e.ideal, e * x = x := by rintro ⟨_, y, rfl⟩; simp [← mul_assoc, h.mul_self]
-  ext x
-  simp only [Form.comap_apply, b.chern_bondConfiguration k, Form.ofMatrix_apply, Matrix.of_apply, mul_div_cancel_left₀ _ (norm_sq_pos h).ne', ← Fintype.sum_ite_mem s]
-  refine sum_congr rfl fun i _ => ?_
-  by_cases a : i ∈ s <;> by_cases n : m.p i = i <;>
-    simp [a, n, q, smul_mul_assoc, unit, real_inner_smul_right, div_mul_eq_mul_div, ← sum_div, sub_mul, inv_mul_eq_div, neg_div]
-
 end Bond
 end GaussianFoundations.Points.Construction.WeightedConfiguration

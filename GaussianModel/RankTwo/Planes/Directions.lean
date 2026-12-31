@@ -54,22 +54,6 @@ theorem Exact.of_close (e : K →+* Qbar) (S : Finset (HeightOneSpectrum (𝓞 K
   gcongr 1
   rw [e, Nat.cast_mul, Spot.abs, map_mul]; exact mul_le_of_le_one_right (apply_nonneg ..) (adicAbv_natCast_le_one ..)
 
-theorem abs_prime (p : Nat.Primes) : adicAbv ℚ (ratPrimes p).1 p = (p : ℝ)⁻¹ := by
-  have mem : (p.1 : 𝓞 ℚ) ∈ (ratPrimes p).1.asIdeal := GaussianFoundations.Theta.pnorm_ratPrimes p ▸ Ideal.absNorm_mem _
-  have span : (ratPrimes p).1.asIdeal = .span {(p.1 : 𝓞 ℚ)} :=
-    (((Ideal.isPrime_of_irreducible_absNorm (by rw [Ideal.absNorm_span_natCast]; simpa [RingOfIntegers.rank] using p.2.prime.irreducible)).isMaximal
-      (by simp [p.2.ne_zero])).eq_of_le (ratPrimes p).1.2.ne_top ((Ideal.span_singleton_le_iff_mem _).2 mem)).symm
-  rw [NumberField.HeightOneSpectrum.adicAbv_def, ← map_natCast (algebraMap (𝓞 ℚ) ℚ), HeightOneSpectrum.valuation_of_algebraMap,
-    HeightOneSpectrum.intValuation_singleton _ (by simp [p.2.ne_zero]) span, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero]
-  simp [show Ideal.absNorm _ = _ from GaussianFoundations.Theta.pnorm_ratPrimes p, WithZero.toAdd_unzero_eq_log]
-
-theorem abs_coprime {y : ℤ} (h : IsCoprime (p : ℤ) y) : adicAbv ℚ (ratPrimes p).1 y = 1 := by
-  obtain ⟨a, b, e⟩ := h
-  have := adicAbv_add_le_max ℚ (ratPrimes p).1 (a * p) (b * y)
-  rw [show (a * p + b * y : ℚ) = 1 from mod_cast e, map_one, map_mul, map_mul] at this
-  grw [adicAbv_intCast_le_one ℚ _ a, adicAbv_intCast_le_one ℚ _ b, one_mul, one_mul, abs_prime] at this
-  exact (adicAbv_intCast_le_one ..).antisymm ((le_max_iff.1 this).resolve_left (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 p.2.one_lt)).not_ge)
-
 theorem Exact.zero (δ : IntMat) (l : (w : ℝ) ≤ s) (k : 0 ≤ h) : Exact W 0 h ⟨B, s, w, 0⟩ ⟨B * ofInt δ, s, w, 0⟩ := by
   have any {h} (k : 0 ≤ h) (B) (x y : Fld) : Exact W 0 h ⟨B, s, w, datum.emb x⟩ ⟨B, s, w, datum.emb y⟩ := .directions _ x y ∅ 0 l k (by simp) le_rfl
   obtain ⟨x, n⟩ : ∃ x : FldInt, δ 1 0 * x + δ 1 1 ≠ 0 := by

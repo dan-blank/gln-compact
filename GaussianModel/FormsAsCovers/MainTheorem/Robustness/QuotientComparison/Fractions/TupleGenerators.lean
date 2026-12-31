@@ -69,27 +69,4 @@ def AreLetters (n : ℕ) (u : Deg H) (a : w.Letter → Op A.L) : Prop := (∀ i,
       ∃ r' : (S.leaf m O le).Row _ _ ((n + 1) • Θ.𝔹.h + (b - w.base b)), v (.inl true) = r'.p ∧
         ∀ i k, w.goal i = b → r.Spells r' (w.spelt ((n + 1) • Θ.𝔹.h) u i k) (v (.inr (i, k)))
 
-set_option maxHeartbeats 1000000 in
-theorem exists_letters {n : ℕ} {u : Deg H} (cu : Robustness.Covers.Cvx u) (k : w.IsSupportedOnSites (Q.site ⁻¹' B.sites)) (range : S.HasRow 0 ∧ S.HasRow (n + 1)) (poles : w.poles ⊆ p.degrees)
-    (below : ∀ a ∈ w.rows, Robustness.Covers.Cvx (n • Θ.𝔹.h - (a + u))) : ∃ a, S.AreLetters w n u a := by
-  obtain ⟨⟨i₀, e₀⟩, i₁, e₁⟩ := range
-  choose! z pole using fun b (m : b ∈ w.all) => poles (Wish.base_mem m).2
-  have zero : Limit.IsConvex (0 : Deg H).1 := Robustness.Covers.Cvx.zero
-  have first : 0 + S.o = g i₀ + #(∅ : Finset (Fin (d + 1))) • (𝔸 i₀).h + 0 := by simp [e₀]
-  have last o : (n + 1) • Θ.𝔹.h + o + S.o = g i₁ + #(∅ : Finset (Fin (d + 1))) • (𝔸 i₁).h + o := by rw [e₁, card_empty]; module
-  have cv b m : Limit.IsConvex ((n + 1) • Θ.𝔹.h + (b - w.base b)).1 := Limit.Divisors.add_mem (nef Θ _) (p.isConvex (pole b m))
-  have each (i : w.Word) (j : Fin (d + 1) × Fin (d + 1)) :=
-    exists_lying (S := S) (a := 0) (b := (n + 1) • Θ.𝔹.h + (w.goal i - w.base (w.goal i))) (i := (∅, i₀)) (j := (∅, i₁)) zero (cv _ (k.word i).1) p.one (pole _ (k.word i).1) first (last _)
-      (Tests.Filtration.of_mem _ (w.spelt ((n + 1) • Θ.𝔹.h) u i j))
-      (k.lies i j ((below _ (Wish.base_mem (k.word i).1).1).add (nef Θ 1)).congr cu (a := (n + 1) • Θ.𝔹.h))
-  choose M lies mem val using each
-  refine ⟨Sum.elim (fun b => (F.row (∅, cond b i₁ i₀) * F.col (∅, cond b i₁ i₀)) () ()) fun i => M i.1 i.2 () (), Sum.forall.2 ⟨fun a => ⟨one_mem _,
-    (((lies_mul (F.lies_row _) (F.lies_col _)).apply ()).apply ()).mono Set.subset_union_left⟩, fun i =>
-      ⟨mem .., (lies ..).mono (Set.union_subset Set.subset_union_left (Set.image_preimage_subset ..))⟩⟩,
-    fun {c} O m X Y x y le => ⟨_, ⟨(∅, i₀), zero, first, rfl⟩, rfl, fun b l => ⟨Term.row (S := S) (i := (∅, i₁)) m O x y le (cv b l) (pole b l) (last _), rfl, ?_⟩⟩⟩
-  rintro i j rfl v τ e
-  change _ *ᵥ S.val' m O _ _ = _ at e ⊢
-  rw [S.val'_eq m O zero] at e; rw [S.val'_eq m O (cv _ l)]
-  exact (val i j O m v _ e).trans (congrArg _ (funext fun _ => Fintype.sum_unique fun u : Unit => look m Q O (M i j) () u * τ))
-
 end FormsAsCovers.Summit.Prime.Inner.Folding.Term

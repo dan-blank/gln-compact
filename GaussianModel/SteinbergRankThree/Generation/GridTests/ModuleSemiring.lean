@@ -39,8 +39,6 @@ variable {a b c l m : Mod μ} {N : ℕ}
 theorem le_def : a ≤ b ↔ a.val ≤ μ.A * b.val + μ.Z := .rfl
 theorem of_le_add (h : a.val ≤ b.val + μ.Z) : a ≤ b := h.trans (add_le_add (le_mul_of_one_le_left' μ.one_le) le_rfl)
 theorem of_le (h : a.val ≤ b.val) : a ≤ b := of_le_add (h.trans le_self_add)
-theorem exists_val {a : Q} (h : a * μ.Z ≤ μ.Z) : ∃ b : Mod μ, b.val = a := ⟨⟨a, h⟩, rfl⟩
-
 instance : MulLeftMono (Mod μ) := ⟨fun c a b h => by
   have k : c.val * μ.Z ≤ μ.Z := c.2
   grw [le_def, map_mul, map_mul, le_def.1 h, mul_add, k, mul_left_comm]⟩

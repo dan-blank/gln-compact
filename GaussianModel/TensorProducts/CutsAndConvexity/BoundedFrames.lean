@@ -84,14 +84,6 @@ theorem Chains.exists_pos (h : Chains R c) :
   have := φ.gauge_nonneg k
   grw [b, ← le_big]; linarith
 
-theorem Chains.mirror (h : Chains R c) : Chains R fun i p => (c i p).mirror := by
-  obtain ⟨k, C, a, pos, b⟩ := h.exists_pos
-  obtain ⟨l, D, -, le⟩ := Test.gauge_mirror_le (Fin n) k
-  refine ⟨fun i φ => by simpa only [Chain.mirror_G] using h.unit i _, l, fun i => D * C i, by bounded, fun i φ p => ?_⟩
-  have := majorant_pos p
-  have := pos i
-  grw [Chain.mirror_G, b, le]; linarith
-
 theorem Chains.size (h : Chains R c) {φ : ι → Test (Fin n) ℝ} (b : ∀ k, Bounded R fun i => (φ i).gauge k) : BoundedSize R fun i p => (c i p).G (φ i) :=
   let ⟨k, _, a, _, l⟩ := h.exists_pos; ⟨_, (b k).mul a, fun i p => (l i _ p).trans_eq (mul_assoc ..).symm⟩
 

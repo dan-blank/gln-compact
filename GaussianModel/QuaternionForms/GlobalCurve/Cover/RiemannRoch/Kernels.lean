@@ -11,8 +11,6 @@ variable {Λ : Lin} [World Λ] {Θ : Theta Λ} {Z : GaussianFoundations.Flow} {N
 namespace Basic
 variable {B : Type} [Ring B]
 
-theorem width_mono {v : Poly B} (h : v ∈ width B j) (l : j ≤ k) : v ∈ width B k := mem_width.2 fun n m => mem_width.1 h n (l.trans m)
-
 theorem eventually_width (v : Poly B) : ∀ᶠ k in .atTop, v ∈ width B k :=
   (Filter.eventually_gt_atTop (v.support.sup id)).mono fun _ h => mem_width.2 fun _ l =>
     Finsupp.notMem_support_iff.1 fun m => (Finset.le_sup (f := id) m).not_gt (h.trans_le l)
@@ -108,14 +106,6 @@ theorem mem_K {v : Poly L} (h : v ∈ width L k) : v ∈ (M.kernels p).K P ↔ (
 theorem mem_K' {v : Poly L} (h : v ∈ width L k) : v ∈ (M.kernels p).K' P ↔ (fun i : Fin k => v i) ∈ vecs φ (perm M.swap (M.K k P)) := by
   rw [Kernels.mem_K', M.mem_K p (k := k) (mem_width.2 fun n l => by simp [mem_width.1 h n l]), ← smul_mem_vecs (g := M.swap)]
   simp [Pi.smul_def, smul_smul, M.swap_swap]
-
-theorem rk_jets {V : Submodule Lᵐᵒᵖ (Poly L)} {X : Λ.Sub (Fin k)} (x : N.field X) (h : ∀ v, v ∈ V ↔ v ∈ width L k ∧ (fun i : Fin k => v i) ∈ vecs φ X) (P) :
-    Rk V ((M.kernels p).K P) = .ofReal (exc X (M.K k P)) := by
-  refine (M.rk_kernel fun v m => ((h v).1 m).1).trans (.trans ?_ (p.onto.rk_vecs x (M.field_K ..)))
-  congr 1
-  refine le_antisymm (Submodule.map_le_iff_le_comap.2 fun v m => ((h v).1 m).2) fun u m => ?_
-  obtain ⟨v, l, e⟩ := exists_poly u
-  exact ⟨v, (h v).2 ⟨l, by simpa [e]⟩, funext e⟩
 
 theorem rk_span {v : Poly L} (h : v ∈ width L k) (P) : Rk (Lᵐᵒᵖ ∙ v) ((M.kernels p).K P) = .ofReal (exc (col φ fun i : Fin k => v i) (M.K k P)) :=
   M.rk_span_kernel p h

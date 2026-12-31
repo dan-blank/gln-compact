@@ -185,8 +185,6 @@ def expUnit (τ : ℍ) (a y : ℂ) : ℂ := Complex.exp (π / τ.im * conj a * y
 
 @[simp] theorem expUnit_at_zero (a) : expUnit τ a 0 = 1 := by simp [expUnit]
 
-theorem expUnit_add (a b y) : expUnit τ (a + b) y = expUnit τ a y * expUnit τ b y := by simp [expUnit, mul_add, add_mul, Complex.exp_add]
-
 theorem expUnit_neg (a y) : expUnit τ (-a) y = (expUnit τ a y)⁻¹ := by simp [expUnit, Complex.exp_neg]
 
 theorem expUnit_at_add (a y z) : expUnit τ a (y + z) = expUnit τ a y * expUnit τ a z := by simp [expUnit, mul_add, Complex.exp_add]

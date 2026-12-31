@@ -64,12 +64,6 @@ theorem koszulInexactness_back_eq_axes (M : H.graded.Mod Λ) : (back H M).koszul
 
 theorem regular_back {M : H.graded.Mod Λ} {W} (h : M.Regular H.axes W) : (back H M).Regular x W := regular_iff.2 fun _ i => (koszulInexactness_back_eq_axes ..).trans (h.koszulDefect_eq_zero_of_regular _ i)
 
-def backSub {M : H.graded.Mod Λ} (I : M.Sub) : (back H M).Sub := .of (T := back H M) I.obj fun _ _ _ h _ i => by rw [back_act h]; exact I.mem _ _ i
-
-theorem regular_backSub {M : H.graded.Mod Λ} {I : M.Sub} {W} (h : I.mod.Regular H.axes W) : (backSub I).mod.Regular x W := regular_iff.2 fun _ i =>
-  (Theta.homology_eq_koszulDefect (S := (backSub I).mod) (T := I.mod) H.axes _ x.form (fun _ => .id) (fun _ => bijective_id)
-    fun _ _ j z e => Subtype.ext (LinearMap.congr_fun (back_act (x.maps j e)) z.1)).trans (h.koszulDefect_eq_zero_of_regular _ i)
-
 theorem Stable.back {𝒦 : Set (𝒜.Mod Λ)} (h : Stable 𝒦) : Stable (back H ⁻¹' 𝒦) where
   pi {_ _ U} k := h.sub (.pi fun i => (Hom.eval U i).comap ..) (fun _ => injective_id) (h.pi k)
   twist e k := h.sub (V := (Inner.back H _).twist e) (.of (fun _ => .id) fun _ _ _ m _ => by simp [m]) (fun _ => injective_id) (h.twist e k)
@@ -87,8 +81,6 @@ theorem entries_injective : Injective (entries H T a) := Subtype.val_injective
 theorem generate_surjective : Surjective (generate H T a) := LinearMap.surjective_rangeRestrict _
 
 theorem entries_act (h : f ∈ 𝒜.deg (b - a)) (z i) : entries H T b ((H.mod T).act a b (H.incl f) z) i = T.act _ _ (ρ.copy f) (entries H T a z i) := H.act_incl T h z i
-
-theorem entries_hom (φ : S.Hom T) (z i) : entries H T a (H.hom φ a z) i = φ _ (entries H S a z i) := rfl
 
 theorem hom_generate (φ : S.Hom T) (z) : H.hom φ a (generate H S a z) = generate H T a (φ _ <| z ·) := entries_injective (funext fun _ => Theta.hom_mat ..)
 

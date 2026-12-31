@@ -159,7 +159,4 @@ theorem IsKilledBy.cancel {D} (p : 0 ≤ K.ord g) (a : Avoids (K.form g) M) (e :
   rw [map_add, deg_ord, deg_ord, K.form_add q p, kills_mul] at k
   rw [deg_ord]; exact (this l h.2).eq_zero k
 
-theorem isKilledBy_of_kills (p : 0 ≤ K.ord g) (k : Kills (K.form g) (𝟙 M)) : IsKilledBy K M reg (K.ord g) 0 :=
-  ⟨⟨K.mem_div.2 ⟨g, rfl⟩, p⟩, by simp, by rw [deg_ord]; exact kills_iso (iterZero K M).symm k⟩
-
 end FormsAsCovers.Boundary.Big

@@ -35,19 +35,6 @@ theorem map (g : ∀ q, V q →ₗ[R q] V' q) (comm : ∀ z q, ψ z q ∘ₗ g q
 
 end Climbs
 
-theorem fraction_pair {ν : ℕ} {s : ∀ q, Module.End (R q) (V q)} {s' : ∀ q, Module.End (R q) (V' q)} {a r y : ∀ q, Module.End (R q) ((Fin ν → V q) × V' q)}
-    {U₀ U₁ U} {W₀ W : ∀ q, Submodule (R q) (V' q)} {S S' : ∀ q, Submodule (R q) ((Fin ν → V q) × V' q)} {x x'}
-    (h : ∀ q, a q * ((s q).compLeft (Fin ν)).prodMap (s' q) - r q = y q) (sub : T.len U₀ U₁ = 0)
-    (left : T.len U (fun q => (U₀ q).map (s q)) ≤ x) (right : T.len W (fun q => .map (s' q) (W₀ q)) ≤ x') :
-    T.len (fun q => ((pi .univ fun _ => U q).prod (W q) ⊓ S q).map (a q)) (fun q => S' q ⊔ (y q).range) ≤
-      ν * x + x' + T.len (fun q => ((pi .univ fun _ => U₁ q).prod (W₀ q) ⊓ (S q).comap (((s q).compLeft _).prodMap (s' q))).map (r q)) S' := by
-  grw [← left, ← right, ← add_zero (T.len U _), ← sub]
-  simp only [Limit.len, ← ultralimit_add₂, ← ultralimit_const_mul (ENNReal.natCast_ne_top ν)]
-  refine ultralimit_mono₂ fun q => (defect_le_of_fraction _ ((congrArg LinearMap.range (h q)).trans_le le_sup_right) _ _ _).trans (add_le_add ?_ ((T.ℓ q).anti_right le_sup_left))
-  rw [LinearMap.prodMap_map_prod, QuaternionForms.Gauge.prod, show (pi .univ fun _ : Fin ν => U₁ q).map ((s q).compLeft _) = pi .univ fun _ => (U₁ q).map (s q) by
-    ext; simp [funext_iff, Classical.skolem, forall_and], QuaternionForms.Gauge.pi, Fin.sum_const, nsmul_eq_mul]
-  grw [(T.ℓ q).triangle (U q) ((U₀ q).map (s q)), (T.ℓ q).map_le]
-
 theorem Widths.Lattices.climbs {P : Type} [Divisors P] {d} [NeZero e] {X : Summit.Model P d} {far} {Z : Widths X far} {Q c Γ} {T : Limit R} {f : Y.F →ₒ X.self.Fn}
     {act : ∀ q, X.self.Fn →+* Module.End (R q) (V q)} (L : Z.Lattices Q c T.𝒰 T.ℓ act Γ) (h : Z.Holds f Y.tower Q) :
     Climbs h.good T (fun z q => act q (Terms.seq f z (c.term q))) (c.row Q Γ) fun s t => T.len (c.row Q Γ t) (fun _ => ⊥) - T.len (c.row Q Γ s) fun _ => ⊥ := by
@@ -115,19 +102,5 @@ theorem commutator_le {Λ : Type} [Ring Λ] (A : Robustness.Ambient c.R Λ) (G :
   gcongr
   rw [show ∀ x : c.R, ‖ev (ev x)‖ = ‖x‖ by simp, show s * r - r * s = (a * s - r) * s - s * (a * s - r) by rw [sub_mul, mul_sub, ← mul_assoc, comm.eq]; abel]
   linarith [norm_sub_le ((a * s - r) * s) (s * (a * s - r)), OpField.rank_mul_le_left (a * s - r) s, OpField.rank_mul_le_right s (a * s - r)]
-
-theorem Sheet.IsBuilt.defect (h : S.IsBuilt) {M : Formal _ S.k} (x : Row _ S.k M.Ω) {t e b} {s s'} (a a' r r') (R R' : ∀ _, _)
-    (sub : gap E.T.𝒰 (S.top ⟨0, {x}, ∅⟩ (t - e) b) (S.top M (t - e) b) = 0) (good : s ∈ E.terms.good.sec e ∧ s' ∈ E.terms.good.sec e)
-    (unit : IsUnit (E.terms.limit s) ∧ IsUnit (E.terms.limit s')) : letI φ u v q := S.both M q ν (ev (ev (E.letter u q))) (ev (ev (E.letter v q)))
-    E.T.len (fun q => ((Submodule.pi .univ fun _ => S.top ⟨0, {x}, ∅⟩ t b q).prod (D.row t b q) ⊓ R q).map (φ a' a q)) (fun q => R' q ⊔ (φ (a' * s' - r') (a * s - r) q).range) ≤
-      ν * (S.growth x b t - S.growth x b (t - e)) + (E.T.len (D.row t b) (fun _ => ⊥) - E.T.len (D.row (t - e) b) fun _ => ⊥) +
-        E.T.len (fun q => ((Submodule.pi .univ fun _ => S.top M (t - e) b q).prod (D.row (t - e) b q) ⊓ (R q).comap (φ s' s q)).map (φ r' r q)) R' := by
-  rw [← sub_sub_cancel t e] at good
-  rw [gap_eq E.gauge, E.T.len_lim] at sub
-  refine fraction_pair E.T (fun q => ?_) sub ((h.climbs x b).onto good.2 unit.2) (((((D.lattices b).move even).move even).climbs E.free.holds).onto good.1 unit.1)
-  let ℓ := ((((ev.comp ev).comp ev).comp ev).comp (Pi.evalRingHom _ (E.clock.term q.1))).comp (Bridge.Terms.seq E.f)
-  let ψ := (LinearMap.prodMapRingHom ..).comp (((onColumns (Fin ν) (onColumns M.Ω (D.times q).x)).comp ℓ).prodMap
-    ((((D.times q).y.comp (QuaternionForms.moveHom (even.trans even))).comp (E.S q.1).ι.toRingHom).comp ℓ))
-  exact ((ψ.map_sub ((a', a) * (s', s)) (r', r)).trans (congrArg (· - _) (ψ.map_mul ..))).symm
 
 end FormsAsCovers.Summit.Robustness.Middle.Input

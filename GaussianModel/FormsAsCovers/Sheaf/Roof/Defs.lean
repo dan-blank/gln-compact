@@ -56,9 +56,6 @@ structure Graphs (h : G) (p : Pencil 𝒜) (S : Set G) (𝓓 : Set B) (E m R : �
   graph₀ : ∀ b ∈ S, ∀ t ∈ Set.Icc 1 E, Spans (twisted ρ (t • h)) e (b - m • p.deg)
     {c | ∃ a ∈ S, ∃ d ∈ 𝓓, d ∈ 𝒜 (b - a) ∧ ∃ i, ∀ s, c s = d * g a i s} (twisted ρ (t • h) (𝟙 (cells 𝒜 Unit b)) + η)
 
-def HasGraphs {𝒥 : Type*} (l : Filter 𝒥) (h : 𝒥 → G) (p : 𝒥 → Pencil 𝒜) : Prop :=
-  ∀ S ⊆ Pos, S.Finite → ∀ 𝓓 : Set B, 𝓓.Finite → ∀ E, ∀ η > 0, ∃ R, ∀ m, ∀ᶠ J in l, Nonempty (Graphs ρ Pos (h J) (p J) S 𝓓 E m R η)
-
 def NearGraph {P : Type*} [Category P] (ρ : Ranks P) {N V Q : P} (v : N ⟶ V) (π : V ⟶ Q) (ε : ℝ) : Prop :=
   ρ (𝟙 Q) ≤ ρ (v ≫ π) + ε ∧ ρ v ≤ ρ (𝟙 Q) + ε
 

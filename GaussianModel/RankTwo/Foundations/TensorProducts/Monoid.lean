@@ -101,25 +101,6 @@ protected theorem Within.finsetProd (w : ∀ a ∈ F, I a ≲ J a) (h : Spaced F
 
 theorem finsetProd_le_ball (l : ∀ a ∈ F, I a ≤ ball 0) (h : Spaced F I := by spaced) : ∏ a ∈ F, I a ≤ ball 0 := by simpa using finsetProd_mono l
 
-theorem finsetProd_le_lat (l : ∀ a ∈ F, I a ≤ lat (A a)) (h : Spaced F I := by spaced) : ∏ a ∈ F, I a ≤ lat (F.inf A) := by
-  simp only [le_lat_iff, span_finsetProd] at l ⊢
-  exact ⟨Finset.inf_mono_fun fun a m => (l a m).1, finsetProd_le_ball fun a m => (l a m).2⟩
-
-theorem fib_finsetProd (l : ∀ a ∈ F, I a ≤ ball 0) (h : Spaced F I := by spaced) : fib (∏ a ∈ F, I a) = F.inf fun a => fib (I a) :=
-  Spaced.induction F h (by simp) fun a E n m e _ ih => by
-    rw [Finset.prod_cons, Finset.inf_cons, fib_mul (l a m) (finsetProd_le_ball (fun b k => l b (e k)) (h.mono e)), ih]
-
-theorem inf_le_lead_finsetProd (t : β → ℝ) (h : Spaced F I := by spaced) : (F.inf fun a => lead (t a) (I a)) ≤ lead (∑ a ∈ F, t a) (∏ a ∈ F, I a) :=
-  Spaced.induction F h (by simp) fun a E n _ _ _ ih => by grw [Finset.prod_cons, Finset.inf_cons, Finset.sum_cons, ih, inf_le_lead_mul _ _]
-
-theorem finsetProd_sup_sub (h : Spaced F fun a => (I a).prod (sub (A a)) := by spaced) :
-    ∏ a ∈ F, (I a ⊔ sub (A a)) = ((∏ a ∈ F, I a) ⊔ sub (F.sup A)) ⊓ sub (F.inf fun a => span (I a) ⊔ A a) := by
-  refine Spaced.induction F h (by simp) fun a E n _ _ _ ih => ?_
-  have := congrArg (span ·) ih
-  simp only [span_finsetProd, Hom.map_inf, Hom.map_sup, span_sub, right_eq_inf] at this
-  rw [Finset.prod_cons, Finset.prod_cons, Finset.inf_cons, Finset.sup_cons, ih, mul_inf_sub, sup_sub_mul_sup_sub, inf_assoc, ← Hom.map_inf, inf_assoc,
-    span_finsetProd, inf_of_le_right this]
-
 example {g : ℕ → Equiv.Perm Site} {T} (_ : Copies S T g) {I : K.Mod Unit} (_ : Lies T I) (n) : frk (∏ a ∈ .range n, move (g a) I) = frk I ^ n := by
   rw [fibreRank_finsetProd]; simp
 

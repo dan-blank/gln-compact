@@ -65,14 +65,6 @@ def sheaf (U : β → Submodule R N) : Sub 𝒜 ((τ.act odd).comp ρ.val) where
   stable _ _ _ m := iSup_le fun b => (τ.maps (move_mem_sections_of_mem odd (ρ.mem m)) ((Grand.Variety.lies_range_odd_oddEmbedding _).mono
     (half ▸ (Grand.Variety.disjoint_halves.mono_left (Set.image_subset_range ..)).subset_compl_left))).trans (comap_mono (le_iSup_of_le b (τ.prod_mono (by simp))))
 
-theorem sheaf_coker (ℓ : Gauge R) (U : β → Submodule R N) {a b x} (m : x ∈ 𝒜 (b - a)) : letI F := (τ.sheaf O V ρ half base U).row
-    ℓ (F a) ⊥ ≠ ∞ → ℓ (F b) ((F a).map (τ.act odd (ρ.val x))) + .ofReal ‖ρ.val x‖ * ℓ (F a) ⊥ ≤ ℓ (F b) ⊥ := fun fin => by
-  refine (add_le_add le_rfl ((HasRoom.corner (k := X.self.C) (T := ∅) ℓ ⟨odd, by simp⟩ (τ.act odd) fun c _ => ?_).2 fin _ ((OpField.lies _).mono (by simp)))).trans
-    (ℓ.add_of_le (map_le_iff_le_comap.2 ((τ.sheaf O V ρ half base U).stable m)) bot_le).le
-  change (τ.sheaf O V ρ half base U).row a ≤ ((τ.sheaf O V ρ half base U).row a).comap (τ.act odd (emb _ _ c))
-  exact iSup_le fun b => (τ.maps (move_mem_sections_of_mem odd (emb_const_mem_sections c)) ((Grand.Variety.lies_range_odd_oddEmbedding _).mono
-    (half ▸ (Grand.Variety.disjoint_halves.mono_left (Set.image_subset_range ..)).subset_compl_left))).trans (comap_mono (le_iSup_of_le b (τ.prod_mono (by simp))))
-
 abbrev carrier (f : Y.F →ₒ 𝔽) (term : ℕ) (U : β → Option (Fin k) → Submodule R (Fin k → N)) (nil : β → Submodule R N) : Carrier 𝒜 R (Bridge.Terms f) k where
   V := A
   fn := (τ.act odd).comp ρ.val

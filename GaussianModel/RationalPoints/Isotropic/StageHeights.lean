@@ -35,8 +35,6 @@ theorem comap (h : W.StageInClass P) (f : Mat κ ι) : W.Has P fun j => (X j).co
 
 include y
 theorem inf : W.Has P (X ⊓ Y) := ⟨le_inf x.1 y.1, inf_le_left.trans x.2, fun j => P.inf (x.3 j) (y.3 j)⟩
-theorem sup : W.Has P (X ⊔ Y) := ⟨x.1.trans le_sup_left, sup_le x.2 y.2, fun j => P.sup (x.3 j) (y.3 j)⟩
-
 end Has
 
 variable [Fintype J] (W X Y)

@@ -77,7 +77,6 @@ theorem trans {j' : PartialFieldEmb k' Ω''} {j'' : PartialFieldEmb k Ω''} (h :
 theorem symm {j' : PartialFieldEmb k' Ω} (h : SameType j A A') (e : ∀ {ι : Type} [Finite ι] (X : Ω'.Sub ι), k' X → k (j' X) ∧ j (j' X) = X) :
     SameType j' A' A := fun _ _ p g K c => by rw [← h p g _ (e K c).1, (e K c).2]
 
-theorem symm' {A' : ∀ g, Ω.Sub (s g)} (h : SameType (.refl k) A A') : SameType (.refl k) A' A := h.symm fun _ c => ⟨c, rfl⟩
 theorem trans' {B : ∀ g, Ω.Sub (s g)} (h : SameType (.refl k) B A) (h' : SameType j A A') : SameType j B A' := h.trans h' fun _ c => ⟨c, rfl⟩
 
 theorem rk_eq (h : SameType j A A') (g) : rk (A' g) = rk (A g) := by
@@ -103,14 +102,6 @@ def extend : PartialFieldEmb (k.adjoin A) Ω' := h.exists_emb.choose
 @[simp] theorem extend_const (c : k X) : h.extend X = j X := h.exists_emb.choose_spec.1 X c
 @[simp] theorem extend_gen (g) : h.extend (A g) = A' g := h.exists_emb.choose_spec.2 g
 
-theorem range_extend [Complete Ω] : h.extend.range = j.range.adjoin A' := by
-  simp only [PartialFieldEmb.range_adjoin, extend_gen]
-  congr 1; ext; exact exists_congr fun X => and_congr_right fun c => by simp [c]
-
-theorem continuous_extend [TopologicalSpace T] {B : T → ∀ g, Ω'.Sub (s g)} (h : ∀ t, SameType j A (B t)) (c : ∀ g, Continuous (B · g)) :
-    k.adjoin A X → Continuous fun t => (h t).extend X :=
-  PartialFieldEmb.continuous_adjoin _ (fun X x => by simp [x, continuous_const]) (by simpa)
-
 end SameType
 
 namespace Specialises
@@ -120,13 +111,6 @@ theorem of_tendsto {l : Filter T} [l.NeBot] {B : T → ∀ g, Ω.Sub (s g)} {B' 
   rk_eq g := tendsto_nhds_unique (((continuous_rk.tendsto _).comp (a' g)).congr fun t => (h t).rk_eq g) ((continuous_rk.tendsto _).comp (a g))
   le p g K c := le_of_tendsto_of_tendsto' ((continuous_rk.tendsto _).comp ((tendsto_blockOf a p g).inf_nhds tendsto_const_nhds))
     ((continuous_rk.tendsto _).comp ((tendsto_blockOf a' p g).inf_nhds tendsto_const_nhds)) fun t => (h t).le p g K c
-
-theorem of_dense [TopologicalSpace G] {e : H → G} {A : G → Ω.Sub ι} {A' : G → Ω'.Sub ι} (d : DenseRange e) (c : Continuous A)
-    (c' : Continuous A') (h : Specialises j (fun h => A (e h)) fun h => A' (e h)) : Specialises j A A' where
-  rk_eq g := d.induction_on (p := fun g => rk (A' g) = rk (A g)) g (isClosed_eq (by fun_prop) (by fun_prop)) h.rk_eq
-  le {α} _ p g (K : Ω.Sub (Σ _ : α, ι)) m :=
-    (DenseRange.piMap fun _ : α => d).induction_on (p := fun g => rk (blockOf A p g ⊓ K) ≤ rk (blockOf A' p g ⊓ j K)) g
-      (isClosed_le (continuous_rk_blockOf c ..) (continuous_rk_blockOf c' ..)) fun g => h.le p g K m
 
 theorem of_finset (h : ∀ S : Finset G, Specialises j (fun g : S => A g) fun g => A' g) : Specialises j A A' where
   rk_eq g := (h {g}).rk_eq ⟨g, by simp⟩

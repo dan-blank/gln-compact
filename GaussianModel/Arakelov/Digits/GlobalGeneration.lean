@@ -30,10 +30,6 @@ theorem exists_free [IsNoetherianRing k] [e : Standard X] [Fintype σ] [LinearOr
     (fun _ => .times p) (fun T => ⟨digits₁_iff.1 (hc T).1, fun _ => deg .. ▸ (hc T).2 ..⟩) fun i => by simpa only [pow_mul'] using! z _ i.2
   exact ⟨fun i v => b ⟨i, v⟩, fun T => ⟨digits₁_iff.2 (hb T).1, fun i v => deg .. ▸ (hb T).2 ⟨i, v⟩⟩, fun i v => by simpa only [pow_mul'] using! e ⟨i, v⟩⟩
 
-theorem exists_regular [IsNoetherianRing k] [e : Standard X] [Fintype σ] [LinearOrder σ] (x : X.System σ) (pos : 0 ≤ e.degree x.deg) :
-    ∃ m : ℕ, ∀ {I : Type} (n : I → ℕ+) (Z : I → Type) {a}, (∀ i, m ≤ e.degree a i) → (Coef.free X n Z).Regular x a :=
-  (exists_free x pos).imp fun m H _ n _ a big _ c => good_of_koszulExactOn fun p => H n _ p fun i => by simp; nlinarith [big i, show 0 ≤ e.degree x.deg i from pos i]
-
 section
 variable {V : Type} {h : X.G} {𝒜 : Atlas X h}
 
@@ -54,8 +50,6 @@ variable (F : Frame X d) (g : X.G)
 def coord : (V → X.A) →ₗ[k] V × F.V g → k := .pi fun p => F.cov g p.2 ∘ₗ .proj p.1
 
 def form : (V × F.V g → k) →ₗ[k] V → X.A := .pi fun p => Fintype.linearCombination k (F.vec g) ∘ₗ .funLeft k k (p, ·)
-
-theorem form_apply (y) (p : V) : F.form g y p = ∑ q, y (p, q) • F.vec g q := rfl
 
 theorem form_coord {v : V → X.A} (m : ∀ p, v p ∈ X.deg g) : F.form g (F.coord g v) = v := funext fun p => F.sum (m p)
 
@@ -90,8 +84,6 @@ theorem framed_top : Framed (n ·) fun i => sec (⊤ : S.𝒜.Sub (V i)) ((n i :
 
 variable (S) in
 def kos {V : Type} (n p : ℕ) : Module.End k (Finset S.σ × V → X.A) := .pi fun q => .proj q.1 ∘ₗ (Koszul.d fun j => (S.x.val j ^ n) ^ p).restrictScalars k ∘ₗ .funLeft k _ (·, q.2)
-
-theorem kos_apply {V : Type} (n p : ℕ) (c) (q : _ × V) : S.kos n p c q = Koszul.d (fun j => (S.x.val j ^ n) ^ p) (c ⟨·, q.2⟩) q.1 := rfl
 
 theorem kos_kos {V : Type} (n p : ℕ) (c : _ × V → _) : S.kos n p (S.kos n p c) = 0 := funext fun q => congrFun (Koszul.d_d _ (c ⟨·, q.2⟩)) q.1
 

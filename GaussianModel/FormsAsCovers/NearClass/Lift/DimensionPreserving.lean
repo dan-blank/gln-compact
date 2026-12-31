@@ -26,8 +26,6 @@ theorem up_mono : Monotone f.up := fun _ _ l => Submodule.span_mono (image_mono 
 
 theorem up_span (s) : f.up (span _ s) = span _ (f.Φ '' s) := (f.up_le.2 fun _ => map_mem_span _ _ f.semi).antisymm (Submodule.span_mono (image_mono subset_span))
 
-theorem up_sup : f.up (X ⊔ Y) = f.up X ⊔ f.up Y := by simpa [Submodule.span_union, image_union] using! f.up_span (X ∪ Y)
-
 @[simp] theorem up_bot : f.up ⊥ = ⊥ := by simp [up]
 
 theorem fg (h : X.FG) : (f.up X).FG := let ⟨s, e⟩ := h; e ▸ f.up_span s ▸ Submodule.fg_span (toFinite _)
@@ -60,11 +58,6 @@ theorem seen : Seen (f.up Y) (.range k) := fun ξ m z => by
   have l := h.2
   rw [← h.rank, ← inf_bot_eq (beyond _ k), Rk.inf_right] at l
   exact le_zero_iff.1 ((ENNReal.add_le_add_iff_left (ne_top_of_le_ne_top (h.rank ▸ h.1) (Rk.anti_right bot_le))).1 (l.trans (add_zero _).ge))
-
-theorem Rk_eq (a : X ≤ Y) (b : Z ≤ Y) : Rk (f.up X) (f.up Z) = Rk X Z := by
-  refine (ENNReal.add_left_inj (h.mono b).1).1 ?_
-  nth_rw 1 [← (h.mono b).rank, ← Rk.sup_self X, ← Rk.sup_self (f.up X), Rk.add_of_le le_sup_right bot_le, Rk.add_of_le le_sup_right bot_le, ← up_sup]
-  exact (h.mono (sup_le a b)).rank
 
 theorem comap (c : ∀ v, f.Φ (a v) = x • f.Φ v) (inj : Function.Injective a) (l : X.map a ≤ Y) : f.Sees k X := by
   have := h.mono l

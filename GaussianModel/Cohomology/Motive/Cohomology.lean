@@ -35,8 +35,6 @@ def right (a : CorrespondenceSpace E E R) : Module.End ℝ (oddPart X o) :=
   (comp.flip (a ⊚ 𝔥 o)).toLinearMap.restrict fun _ _ => by simp [mem_oddPart, O.isProj.idem]
 
 @[simp] theorem coe_right (a : CorrespondenceSpace E E R) (u : oddPart X o) : O.right X a u = u.1 ⊚ a ⊚ 𝔥 o := rfl
-theorem appOdd_right (a : CorrespondenceSpace E E R) (φ : CorrespondenceSpace X Y R) (u) : appOdd o φ (O.right X a u) = O.right Y a (appOdd o φ u) := by ext; simp
-
 theorem exists_ample : ∃ g, E.Ample g ∧ ∀ u ∈ oddPart X o, pull (E.fst X) (logLine g) * u = 0 := O.primitive.imp fun g ⟨a, z⟩ => ⟨a, fun u h => by
   rw [← comp_mult, ← mem_oddPart.1 h]; simpa [O.isProj.symm] using congr(u ⊚ $zᵀ)⟩
 
@@ -51,9 +49,6 @@ theorem odd_eq_zero {u : oddPart X o} (h : ∀ v : oddPart X o, u.1 ⬝ v.1 = 0)
 
 theorem expand (D : Decomp X o) (x : ClassSpace X R) : ∑ i, (D.c i * D.x i ⬝ x) • D.x i = x := by
   simpa [O.app_odd (D.comp_𝔥 _), mul_smul] using congr(app $D.Δ_eq.symm x)
-
-theorem expand_odd (D : Decomp X o) (u : oddPart X o) : ∑ i, D.d i • D.u i ⊚ (D.u i)ᵀ ⊚ u.1 = u := by
-  simpa [O.app_transpose_odd] using congr($D.Δ_eq.symm ⊚ u.1)
 
 variable [AlgClosed R]
 

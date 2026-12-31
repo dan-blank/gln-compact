@@ -208,7 +208,6 @@ theorem IsMap.like {φ : Λ →ₐ[k] N} {E' : X.Rep N} {u : E.toMod ⟶ E'.toMo
 
 variable (φ : Λ →ₐ[k] N)
 
-theorem like_map_id (E : X.Rep Λ) : (E.map (.id k Λ)).Like E := (IsMap.id E).like
 theorem like_map_map (E : X.Rep Λ) (ψ : N →ₐ[k] U) : ((E.map φ).map ψ).Like (E.map (ψ.comp φ)) := ((E.isMap φ).comp (isMap _ ψ)).like.symm
 theorem Like.map (e : E.Like F) (φ : Λ →ₐ[k] N) : (E.map φ).Like (F.map φ) := (E.isMap φ).change.like (F.isMap φ).change e
 

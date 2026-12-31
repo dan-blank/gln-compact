@@ -12,8 +12,6 @@ variable {Z Y Y' : GaussianFoundations.Flow}
 variable (Z) in
 def NoSmallConnected : Prop := ∃ V ∈ 𝓝 (1 : Z), ∀ S : Subgroup Z, ↑S ⊆ V → IsPreconnected (S : Set Z) → S = ⊥
 
-theorem NoSmallConnected.of_lie (h : Z.Lie) : NoSmallConnected Z := h.imp fun _ => .imp_right fun h S sub _ => h S sub
-
 theorem NoSmallConnected.finiteDim (h : NoSmallConnected Z) : FiniteDim Z := by
   obtain ⟨V, nhd, h⟩ := h
   obtain ⟨Y, f, lie, small⟩ := Integers.exists_lie_hom nhd
@@ -24,11 +22,6 @@ theorem NoSmallConnected.finiteDim (h : NoSmallConnected Z) : FiniteDim Z := by
   exact ⟨⟨σ.ι, σ.hom.comp f.1.1, σ.continuous.comp f.1.continuous, fun z => (congrArg σ.hom (map_inv f z)).trans (σ.unitary _),
     fun t => (congrArg σ.hom (f.map_real t)).trans (σ.real t)⟩,
     fun T sub => totallyDisconnectedSpace_subtype_iff.1 this T fun z m => faithful _ ((f.pos_map z).trans (sub m).1) (sub m).2⟩
-
-theorem NoSmallConnected.of_pair (a : Z →ₜ* Y) (b : Z →ₜ* Y') (inj : ∀ z, a z = 1 → b z = 1 → z = 1) : NoSmallConnected Y → NoSmallConnected Y' → NoSmallConnected Z
-  | ⟨_, u, h⟩, ⟨_, v, k⟩ => ⟨_, inter_mem (a.continuous.tendsto' 1 1 (map_one a) u) (b.continuous.tendsto' 1 1 (map_one b) v), fun S sub c => eq_bot_iff.2 fun z m =>
-    inj z ((S.map_eq_bot_iff.1 (h (S.map a.1) (image_subset_iff.2 fun _ m => (sub m).1) (c.image _ a.continuous.continuousOn))) m)
-      ((S.map_eq_bot_iff.1 (k (S.map b.1) (image_subset_iff.2 fun _ m => (sub m).2) (c.image _ b.continuous.continuousOn))) m)⟩
 
 section
 variable {K : Type} [Field K] [NumberField K] (f : Ideles.Class K →ₜ* Z)
@@ -74,15 +67,5 @@ theorem noSmall_class (G : Weil (classField L n)) : NoSmallConnected G.Z := by
     (((G.overLeg (base n)).isOpen_of_isClosed_of_finiteIndex (Action.isClosed_fixing ..)).mem_nhds (one_mem _))) fun z m => ?_)
   obtain ⟨c, e⟩ := (mem_overLeg_iff G).1 m
   exact ⟨_, (map_mul ..).trans (eq_div_iff_mul_eq'.1 e)⟩
-
-theorem finiteDim_sup (M : Integers.Cover (Grand.thetaCode L) Z) (N : Integers.Cover (Grand.thetaCode L) Y) (lie : Y.Lie)
-    (e : M.field = (classField L n).field ⊔ N.field) : FiniteDim Z := by
-  rw [← (classGroup L n).eq] at e
-  obtain ⟨a, x⟩ := Maass.Legs.exists_restricts M _ (le_sup_left.trans e.ge)
-  obtain ⟨b, y⟩ := Maass.Legs.exists_restricts M N (le_sup_right.trans e.ge)
-  have fix {Y} {N : Integers.Cover _ Y} {f z} (r : Maass.Legs.Restricts M N f) (one : f z = 1) : N.field ≤ (M.act z).equalizer (.refl ⊤) :=
-    fun _ _ X m => PartialFieldEmb.equalizer_apply.2 ⟨⟨r.le m, trivial⟩, by rw [← r.act_eq z m, one]; exact N.act.one_apply m⟩
-  exact (NoSmallConnected.of_pair a b (fun z p q => M.faithful z (by simp [← x.pos_eq, p]) fun _ _ _ m => (PartialFieldEmb.equalizer_apply.1 (sup_le (fix x p) (fix y q) (e.le m))).2)
-    (noSmall_class _) (.of_lie lie)).finiteDim
 
 end FormsAsCovers.Cover.ClassField

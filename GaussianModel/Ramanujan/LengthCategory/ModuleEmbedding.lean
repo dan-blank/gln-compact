@@ -81,10 +81,6 @@ omit [Abelian C] in
 theorem epi_iff_elements [PreservesFiniteColimits F] (f : X ⟶ Y) : Epi f ↔ Function.Surjective (F.map f) := by
   rw [← ModuleCat.epi_iff_surjective, F.epi_map_iff_epi]
 
-theorem isZero_iff_elements [F.Additive] : IsZero X ↔ Subsingleton (F.obj X) := by
-  rw [← ModuleCat.isZero_iff_subsingleton]
-  exact ⟨F.map_isZero, fun h => (IsZero.iff_id_eq_zero _).2 (F.map_injective (h.eq_of_src ..))⟩
-
 variable [PreservesFiniteLimits F] [PreservesFiniteColimits F]
 
 theorem isIso_iff_elements (f : X ⟶ Y) : IsIso f ↔ Function.Bijective (F.map f) := by

@@ -77,17 +77,6 @@ theorem integral_loss_le_add (X) {B : L.Sub ι} (b : Bdl B) (p : 0 < θ) :
   grw [← h.integral_loss_le f b p]
   exact (integral_mono (i X) ((i B).add (integrable_const _)) fun v => loss_testAt_le_add f V v θ X B).trans_eq (by simp [integral_add (i B)])
 
-theorem measure_loss_le (x : Bdl X) (p : 0 < θ) (e : 0 < ε) :
-    m.real {v | ∃ θ' ≥ θ, ε ≤ rk (X.map f) - testAt V v θ' f X} ≤ ht X / (θ * ddeg V) / ε := by
-  have := h.isProbability
-  grw [le_div_iff₀' e, ← h.integral_loss_le f x p, ← mul_meas_ge_le_integral_of_nonneg (f := fun v => rk (X.map f) - testAt V v θ f X)
-    (.of_forall fun _ => by simp) ((integrable_const _).sub (integrable_testAt ..)) ε]
-  exact mul_le_mul_of_nonneg_left (measureReal_mono fun v ⟨_, l, k⟩ => k.trans (by gcongr)) e.le
-
-theorem integral_excess_sub_testAt_le (x : Bdl X) (y : Bdl Y) (p : 0 < θ) :
-    ∫ v, exc X Y - (testAt V v).exc θ X Y ∂m ≤ (ht X + ht Y) / (θ * ddeg V) := by
-  simpa only [Tests.exc, exc, ← Lin.Sub.sup_eq_map, ht_prod x y, sub_sub_sub_cancel_right] using h.integral_loss_le (.fst + .snd) (Bdl.prod x y) p
-
 theorem ae_tendsto_atTop (X : L.Sub ι) : ∀ᵐ v ∂m, Tendsto (testAt V v · f X) atTop (𝓝 (rk (X.map f))) := by
   obtain ⟨B, b, t⟩ := exists_subbundle_seq_tendsto X
   filter_upwards [ae_all_iff.2 fun n => h.ae_mul_loss_le f (b n)] with v k

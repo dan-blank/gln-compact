@@ -31,18 +31,6 @@ theorem mrank_unit (a b : Unit → G) (s) : mrank a b s V = rank (V.act (a ()) (
   .trans (congrArg rank (show _ = (biproductUniqueIso _).hom ≫ V.act (a ()) (b ()) (s () ()) ≫ (biproductUniqueIso fun j => V.obj (b j)).inv from
     biproduct.hom_ext' _ _ fun _ => biproduct.hom_ext _ _ fun _ => by simp)) ((rank_epi_comp ..).trans (rank_comp_mono ..))
 
-theorem mrank_near (u : Z ⟶ V) : |mrank a b s Z - mrank a b s V| ≤ ∑ i, isoError (u.app (a i)) + ∑ j, isoError (u.app (b j)) := by
-  have err {α : Type} [Fintype α] (a : α → G) : ∑ i, isoError (u.app (a i)) = isoError (biproduct.map fun i => u.app (a i)) := by
-    simp only [isoError_eq, rank_biproduct_map, len_biproduct, sum_sub_distrib, sum_add_distrib, mul_sum]
-  have e : (biproduct.matrix fun i j => Z.act (a i) (b j) (s i j)) ≫ biproduct.map (fun j => u.app (b j)) =
-      biproduct.map (fun i => u.app (a i)) ≫ biproduct.matrix fun i j => V.act (a i) (b j) (s i j) :=
-    biproduct.hom_ext' _ _ fun i => biproduct.hom_ext _ _ fun j => by simp
-  rw [err, err, mrank, mrank]
-  generalize biproduct.map (fun j => u.app (b j)) = q, biproduct.map (fun i => u.app (a i)) = p, (biproduct.matrix fun i j => Z.act (a i) (b j) (s i j)) = f,
-    (biproduct.matrix fun i j => V.act (a i) (b j) (s i j)) = g at e
-  rw [abs_le, isoError_eq, isoError_eq]
-  constructor <;> linarith [congrArg rank e, rank_sylvester f q, rank_sylvester p g, rank_comp_le_left f q, rank_comp_le_right p g, rank_le_src p, rank_le_tgt p, rank_le_src q, rank_le_tgt q]
-
 end
 
 theorem IsNearIsoOn.exists_span : IsNearIsoOn W V M η → ∃ (Z : _) (u : Z ⟶ V) (v : Z ⟶ M), ∀ a ∈ W, isoError (u.app a) = 0 ∧ isoError (v.app a) ≤ η := by

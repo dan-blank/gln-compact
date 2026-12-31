@@ -19,8 +19,6 @@ theorem exists_field (K K' : Subfield Qbar) [NumberField K] [NumberField K'] (α
   exact ⟨E.toSubfield, NumberField.of_module_finite ℚ E, (le_sup_left.trans le_sup_left : f K ≤ E), (le_sup_right.trans le_sup_left : f K' ≤ E),
     (le_sup_right : _ ≤ E) (IntermediateField.mem_adjoin_simple_self ℚ α)⟩
 
-theorem mem_subfieldIntegers_iff₃ {K : Subfield Qbar} {x} : x ∈ subfieldIntegers₃ K ↔ x ∈ K ∧ IsIntegral ℤ x := .rfl
-
 def AreInt (Λ : Submodule FldInt Pt) (α : Qbar) (s w : ℝ) (f : ∀ i, ι i → Pt → Qbar) : Prop :=
   ∃ (K : Subfield Qbar) (_ : NumberField K), ∀ᶠ i in τ.𝒰, ∀ m, IsIntOn Λ K α (s * τ.N i) (w * τ.N i) (f i m)
 

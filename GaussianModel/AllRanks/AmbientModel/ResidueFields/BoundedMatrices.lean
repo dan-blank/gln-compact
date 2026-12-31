@@ -27,8 +27,6 @@ structure Coef where
 
 attribute [instance] Coef.finite
 
-theorem one_lt_ell : (1 : ℝ≥0) < ℓ := mod_cast (Fact.out : ℓ.Prime).one_lt
-theorem ell_pos : (0 : ℝ≥0) < ℓ := one_pos.trans one_lt_ell
 @[simp] theorem nnnorm_ell : ‖(ℓ : PadicAlgebraicClosure₂)‖₊ = (ℓ : ℝ≥0)⁻¹ := (PadicAlgCl.valuation_p ℓ).trans (one_div _)
 @[simp] theorem norm_ell : ‖(ℓ : PadicAlgebraicClosure₂)‖ = (ℓ : ℝ)⁻¹ := by rw [← coe_nnnorm, nnnorm_ell]; simp
 
@@ -79,8 +77,6 @@ def int (𝕜 : Coef) : Subring PadicAlgebraicClosure₂ where
   add_mem' a b := ⟨add_mem a.1 b.1, (IsUltrametricDist.nnnorm_add_le_max ..).trans (max_le a.2 b.2)⟩
   zero_mem' := by simp
   neg_mem' := by simp
-
-theorem mem_int : c ∈ 𝕜.int ↔ c ∈ 𝕜 ∧ ‖c‖₊ ≤ 1 := .rfl
 
 end Coef
 variable {σ : Scale} {ι κ ι' κ' : σ → Type}

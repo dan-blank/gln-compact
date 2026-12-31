@@ -118,9 +118,6 @@ variable {L : Type} [CompleteLattice L] [GaussianFoundations.RankLattice L] [Com
 theorem IsMarking.turn [Group G] (h : IsMarking Split C) (s : ℝ) (σ : G) : IsMarking Split (turn C s σ) :=
   (h.colour (· * σ⁻¹)).map (@HSMul.hSMul ℝ (GaussianFoundations.Flag _) _ instHSMul s)
 
-theorem MarkedAt.turn [Group G] (h : MarkedAt Split Good A C) (s : ℝ) (σ : G) : MarkedAt Split Good A (turn C s σ) :=
-  (h.colour (· * σ⁻¹)).map (@HSMul.hSMul ℝ (GaussianFoundations.Flag _) _ instHSMul s)
-
 theorem turn_one [Group G] (C : ℕ × G → GaussianFoundations.Flag L) (s : ℝ) : turn C s 1 = fun v => ((s : ℝ) • C v) := funext fun v => by simp [turn]
 
 theorem turn_turn [Group G] (C : ℕ × G → GaussianFoundations.Flag L) (hs : 0 ≤ s) (ht : 0 ≤ t) (σ τ : G) :
@@ -184,12 +181,6 @@ theorem abs_J_sub_right (v : ℕ × G) (y m m' : GaussianFoundations.Flag L) : |
 
 theorem abs_J_le (v : ℕ × G) (y m : GaussianFoundations.Flag L) : |J v y m| ≤ ‖y‖ * ‖m‖ := by
   simpa [dist_origin] using abs_J_sub_right v y m 0
-
-theorem continuous_J (v : ℕ × G) : Continuous fun x : GaussianFoundations.Flag L × GaussianFoundations.Flag L => J v x.1 x.2 := by
-  refine continuous_iff_continuousAt.2 fun x => tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-    (g := fun y => dist y.1 x.1 * ‖(y.2 : GaussianFoundations.Flag _)‖ + ‖(x.1 : GaussianFoundations.Flag _)‖ * dist y.2 x.2) (fun y => ?_) (Continuous.tendsto' ?_ _ _ (by simp)))
-  · exact (abs_sub_le _ (J v x.1 y.2) _).trans (add_le_add (abs_J_sub_left ..) (abs_J_sub_right ..))
-  · fun_prop
 
 theorem loc_dil (C : ℕ × G → GaussianFoundations.Flag L) (y : GaussianFoundations.Flag L) (ht : 0 ≤ t) : loc C ((t : ℝ) • y) = t * loc C y := by
   simp only [loc, J_dil _ _ _ ht, mass_const_mul]
@@ -292,14 +283,6 @@ theorem average_shift {b : ℕ × G → ℝ} (h : IsMarking Split C) (k : IsMark
   refine av_eq_of_norm_sq_le_deg m (height_shift (av C) _ ▸ heightAverageNeTop h) ?_ ?_
   · rw [deg_twist h k, deg_shift h, deg_average h, GaussianFoundations.Flag.norm_shift_sq, GaussianFoundations.Flag.mean_shift, rate_one, mean_av h]; linarith
   · rw [deg_twist h k, GaussianFoundations.Flag.pair_shift_right]; linarith [deg_le h (heightAverageNeTop m)]
-
-theorem average_const_eq_const_mass {b : ℕ × G → ℝ} (k : IsMarking Split b) : av (fun v => (GaussianFoundations.Flag.const (b v) : GaussianFoundations.Flag L)) = GaussianFoundations.Flag.const (mass b) := by
-  simpa [shift_origin] using average_shift (L := L) .zero k
-
-theorem av_mem_Icc {a b : ℕ × G → ℝ} (h : IsMarking Split C) (ha : IsMarking Split a) (hb : IsMarking Split b)
-    (k : ∀ v, (C v ∈ Set.Icc (GaussianFoundations.Flag.const (a v)) (GaussianFoundations.Flag.const (b v)))) : av C ∈ Set.Icc (GaussianFoundations.Flag.const (mass a)) (GaussianFoundations.Flag.const (mass b)) :=
-  ⟨average_const_eq_const_mass (L := L) ha ▸ averageMono (ha.map GaussianFoundations.Flag.const) h fun v => (k v).1,
-    average_const_eq_const_mass (L := L) hb ▸ averageMono h (hb.map GaussianFoundations.Flag.const) fun v => (k v).2⟩
 
 theorem av_smul_of_neutral {b : ℕ × G → ℝ} (k : IsMarking Split b) (p : ∀ v, 0 ≤ b v) (n : Neutral y) :
     av (fun v => ((b v : ℝ) • y)) = ((mass b : ℝ) • y) := by

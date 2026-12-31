@@ -16,9 +16,6 @@ structure RiemannRochSectionProperties (σ : Sections C A) : Prop where
   exact {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {k : ℕ} {w : ℝ} {F : L.Sheaf ι} : σ.Dom F → 0 ≤ w → w ≤ k →
     exc (σ.Γ k (F.map f) ⊓ (σ.T k w).left κ) ((σ.Γ k F ⊓ (σ.T k w).left ι).map (f.right (Fin k))) ≤ H1 ⊥ (F ⊓ ker f) w
 
-def RiemannRochForLimitCode : Prop := ∀ (Z : Flow) (π : AnyPrimes Z) (L : Lin) [World L] (c : AnyCode L π),
-  ∃ (G : Family.Solution ⟨L, c.A⟩) (c' : AnyCode G.L π) (_ : Sheaves G.L) (σ : Sections G.Λ.constants G.A), c'.A = G.A ∧ RiemannRochSectionProperties σ
-
 structure HasGraphs (π : Primes Z) (σ : Sections C A) (K : ∀ k : ℕ, (Z → ℝ) → L.Sub (Fin k)) : Prop where
   algebraic {ψ} (k) : IsProfile ψ → C.algebraic A (K k ψ) ∧ On σ.sites (K k ψ)
   comap_widen {ψ j k} (h : j ≤ k) : IsProfile ψ → (K k ψ).comap (.widen h) = K j ψ

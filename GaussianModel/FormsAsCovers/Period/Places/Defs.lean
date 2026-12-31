@@ -81,29 +81,11 @@ def boxes : Boxes F (flow Λ) (Divisor R div) where
   Divides J φ ψ := Divides R.curve J.ord (extendedProfile Λ φ) (extendedProfile Λ ψ)
   of_le _ _ _ a b l := .of_le (within_band_of_profile a).profile (within_band_of_profile b).profile (band_le_band_iff.2 l)
 
-theorem integral_le {J} (h : (boxes Λ R div).Divides J φ ψ) (a : Profile φ) (b : Profile ψ) : ∫ σ, φ σ ≤ ∫ σ, ψ σ := by
-  rw [← integral_band_eq φ, ← integral_band_eq ψ]; exact Divides.mass_le h J.regular J.pos (within_band_of_profile a).profile (within_band_of_profile b).profile
-
 def tame : AddSubmonoid (flow Λ → ℝ) where
   carrier := {ψ | Profile ψ ∧ R.curve.square.energy.Tame (extendedProfile Λ ψ)}
   zero_mem' := ⟨.zero, by convert Zeros.Energy.Tame.zero; ext; simp [extendedProfile, Function.extend_zero]⟩
   add_mem' {φ ψ} a b := ⟨a.1.add b.1, by
     convert a.2.add b.2; ext σ; rw [extendedProfile, ← add_zero (0 : Z → ℝ), Function.extend_add]; exact mul_add ..⟩
-
-theorem isDenseProfileMonoid_tame : IsDenseProfileMonoid (tame Λ R) := ⟨And.left, fun {φ ψ} a b h => by
-  have p := within_band_of_profile a; have q := within_band_of_profile b
-  obtain ⟨η, pos, gap⟩ := p.compact.exists_forall_le' (q.1.sub p.1).continuousOn (a := 0) fun x m => by simpa using band_lt_band_mul_on_tsupport (θ := 1) a (by simpa using h) x m
-  obtain ⟨A, t, le, near⟩ := R.curve.square.energy.exists_tame_le q.1 q.2 q.3 pos
-  obtain ⟨χ, c, rfl⟩ : ∃ χ, Continuous χ ∧ extendedProfile Λ χ = A := by
-    refine ⟨fun σ => A (incl Λ σ)⁻¹ / Module.finrank ℚ F, (t.2.comp (isOpenEmbedding_incl Λ).continuous.inv).div_const _, funext (inv_surjective.forall.2 fun σ => ?_)⟩
-    obtain ⟨σ, rfl⟩ | n := em (σ ∈ range (incl Λ))
-    · rw [band_inv_incl_eq_finrank_mul, mul_div_cancel₀ _ (mod_cast Module.finrank_pos.ne')]
-    · exact (band_eq_zero_of_notMem_range n).trans ((t.nonneg _).antisymm ((le _).trans_eq (band_eq_zero_of_notMem_range n)))
-  replace le := band_le_band_iff.1 le
-  have ge : φ ≤ χ := band_le_band_iff.1 fun x => (em _).elim (fun m => by linarith [show η ≤ extendedProfile Λ ψ x - extendedProfile Λ φ x from gap x m, near x])
-    fun m => (image_eq_zero_of_notMem_tsupport m).trans_le (t.nonneg x)
-  have n σ := (a.nonneg σ).trans (ge σ)
-  exact ⟨χ, ⟨⟨n, c, b.compact.of_isClosed_subset isClosed_closure (Zeros.tsupport_subset_of_le n le)⟩, t⟩, ge, le⟩⟩
 
 def IsRational (V : L.Div) : Prop := ∀ t > (0 : ℝ), ∀ ε > 0, ∃ x, Graph.Base.HasZeros ε (t • V) x ∧ N.field x.1.graph ∧
   ∀ g ∈ Λ.group, Z.pos g = 0 → N.act g x.1.graph = x.1.graph

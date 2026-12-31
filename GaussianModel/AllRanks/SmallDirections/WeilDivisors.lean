@@ -133,8 +133,6 @@ instance : Fact (char (.inr 𝔭)).Prime := ⟨char_prime 𝔭⟩
 
 instance : NeZero (char v) := ⟨by rcases v with _ | 𝔭; exacts [one_ne_zero, (char_prime 𝔭).ne_zero]⟩
 
-theorem char_pos (v : Place K) : (0 : ℝ) < char v := mod_cast NeZero.pos _
-
 theorem abv_lt_one {x : 𝓞 K} : abv (.inr 𝔭) (x : K) < 1 ↔ x ∈ 𝔭.asIdeal := 𝔭.adicAbv_coe_lt_one_iff _ x
 
 theorem abv_int_lt_one {m : ℤ} : abv (.inr 𝔭) (m : K) < 1 ↔ (char (.inr 𝔭) : ℤ) ∣ m := by

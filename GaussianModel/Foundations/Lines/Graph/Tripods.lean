@@ -97,9 +97,6 @@ theorem rank_le_of_disjoint (hX : Lies S X) (d : Disjoint S {j}) (hY : Lies (S �
     rank (S ∪ {j}) Y ≤ rank S X * .ofReal (T'.unit * δ) := by
   rw [← T'.excess_m hX d, ← excess_sup_self (S ∪ {j}) (X := X), ← excess_of_disjoint (S ∪ {j}) l]
   exact excess_mono _ m le_rfl
-theorem rank_le_of_strip (A : Graded L i) (h : i ≠ j) (l : Y ≤ A.strip T'.1 s (s + δ)) (m : Y ≤ X ⊔ T'.m δ)
-    (hX : Lies {i} X := by legs) (hY : Lies {i, j} Y := by legs) : rank {i, j} Y ≤ rank {i} X * .ofReal (T'.unit * δ) :=
-  T'.rank_le_of_disjoint hX (disjoint_singleton.2 h) hY ((T'.disjoint_strip_snd A h (by simp)).mono_left l) m
 theorem deg_le_parallelogram (A : Graded L i) (h : i ≠ j) (l : w ≤ s) (δ) : A.deg w ≤ A.deg w ⊓ A.strip T'.1 s (s + δ) ⊔ T'.m δ := by
   rcases le_total w 0 with p | p
   · simp [A.deg_eq_bot p]
@@ -151,9 +148,6 @@ theorem maps_rescale (hq : 0 < q) : T.grading.Maps (· * q) (T.rescale q hq).gra
   refine Grading.maps_of_nhds _ _ (by fun_prop) fun p u m => ?_
   obtain ⟨a, b, _, m, l⟩ := exists_Icc_mem_subset_of_mem_nhds m
   exact ⟨_, (continuous_mul_const q).continuousAt.preimage_mem_nhds m, le_trans (by simp [preimage_mul_const_Icc₀ a b hq]) (Grading.mono _ l)⟩
-theorem maps_rescale_fst (B : Graded L j) (h : i ≠ j) (hq : 0 < q) :
-    (T.plane B h).Maps (fun p => (p.1 * q, p.2)) ((T.rescale q hq).plane B h) :=
-  ((T.plane_fst B h).trans (T.maps_rescale hq)).prod (T.plane_snd B h) _
 theorem maps_rescale_snd (A : Graded L i) (h : i ≠ j) (hq : 0 < q) :
     (A.plane T'.1 h).Maps (fun p => (p.1, p.2 * q)) (A.plane (T'.rescale q hq).1 h) :=
   (A.plane_fst T'.1 h).prod ((A.plane_snd T'.1 h).trans (T'.maps_rescale hq)) _

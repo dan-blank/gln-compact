@@ -37,9 +37,6 @@ theorem average_map (y : ClassSpace X R) : average X R (map (toClosure k R).alg 
 theorem exists_mean : ∃ y, map (toClosure k R).alg y = ∫ g, map (galois k g).alg x :=
   (exists_rational _ (fun g x => average_galois x g) x).imp fun y => (average_map y).symm.trans
 
-protected theorem mem_range_toClosure : x ∈ Set.range (map (toClosure k R).alg) ↔ ∀ g, map (galois k g).alg x = x :=
-  ⟨by rintro ⟨y, rfl⟩; simp, fun h => by simpa [h] using x.exists_mean⟩
-
 variable [IsHard (lin R)]
 
 variable (X R) in
@@ -70,19 +67,6 @@ theorem chi_mean_mul (y : ClassSpace X R) : chi (mean x * y) = chi (x * map (toC
   simp only [ClassSpace.map_mul, map_map, map_galois_toClosure] at this
   rw [← chi_map (toClosure k R).alg, ClassSpace.map_mul]
   simpa [this] using apply_mean x (chi ∘L (mulL X _).flip (map (toClosure k R).alg y))
-
-theorem mem_range_iff_fixed {Δ : Type} [Group Δ] [TopologicalSpace Δ] [IsTopologicalGroup Δ] [CompactSpace Δ] {ρ : OpAction Δ L} {φ : R →ₒ[k] L}
-    (gal : ρ.Over φ.toOpHom) {σ : Δ → L →ₐ[k] L} (e : ∀ d r, σ d r = ρ d r) {x : ClassSpace X L} : x ∈ Set.range (map φ.alg) ↔ ∀ d, map (σ d) x = x := by
-  refine ⟨fun ⟨y, h⟩ d => ?_, fun h => ?_⟩
-  · rw [← h, map_map, show (σ d).comp φ.alg = φ.alg from AlgHom.ext fun r => (e d _).trans (gal.fixes d r)]
-  obtain ⟨τ, t⟩ : ∃ τ : L →ₒ[k] AlgClosure R, τ.comp φ = toClosure k R :=
-    let ⟨τ, t⟩ := gal.isGalois.exists_lift (AlgClosure.emb R)
-    ⟨⟨τ, fun c => φ.commutes' c ▸ DFunLike.congr_fun t _⟩, Emb.ext fun r => (DFunLike.congr_fun t r :)⟩
-  obtain ⟨y, q⟩ := (map τ.alg x).mem_range_toClosure.2 fun g => by
-    obtain ⟨d, c⟩ := gal.conjugate τ.toOpHom ((galois k g).comp τ).toOpHom (congrArg Emb.toOpHom (t ▸ galois_comp_toClosure (k := k) g))
-    rw [map_map, show (galois k g).alg.comp τ.alg = τ.alg.comp (σ d) from AlgHom.ext fun r => by simpa [e] using DFunLike.congr_fun c r, ← map_map, h]
-  have := φ.isHard
-  exact ⟨y, map_injective X τ (by simpa [← t] using q)⟩
 
 end ClassSpace
 end GaussianCohomology

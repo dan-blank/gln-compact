@@ -78,8 +78,6 @@ def adeleMap₂ : Adele K →+* Adele E := (exists_adeleMap₂ f).choose
 
 @[fun_prop] theorem continuous_adeleMap₂ : Continuous (adeleMap₂ f) := (exists_adeleMap₂ f).choose_spec.1
 @[simp] theorem adeleMap_both (a) : adeleMap₂ f (both K a) = both E (f a.1, f a.2) := (exists_adeleMap₂ f).choose_spec.2 a
-theorem adeleMap_algebraMap₂ (a) : adeleMap₂ f (algebraMap K _ a) = algebraMap E _ (f a) := by simp [← both_self]
-
 theorem arch_adeleMap₂ {x : Adele K} {r : ℝ} (h : arch x = algebraMap ℝ _ r) : arch (adeleMap₂ f x) = algebraMap ℝ _ r := by
   obtain ⟨g, e⟩ := exists_linear f.toRatAlgHom.toLinearMap
   have : ∀ x, arch (adeleMap₂ f x) = g (arch x) := ext_both (by simp [e])

@@ -46,8 +46,6 @@ def d : ℝ := F.d2 G / √(Fintype.card α)
 theorem d_nonneg : 0 ≤ d F G := div_nonneg (by simp) (by positivity)
 theorem d_comm : d F G = d G F := by rw [d, d2_comm, d]
 theorem d_sq : d F G ^ 2 = F.d2 G ^ 2 / Fintype.card α := by simp [d, div_pow]
-theorem d_triangle (H) : d F H ≤ d F G + d G H := by rw [d, d, d, ← add_div]; gcongr; apply d2_triangle
-
 theorem norm_ofFun : ‖(ofFun f : GaussianFoundations.Flag (L.Sub α))‖ = √(∑ a, f a ^ 2) := by
   let : MeasurableSpace α := ⊤
   rw [← Real.sqrt_sq (Flag.norm_nonneg _), norm_sq, show (ofFun f).law = Measure.count.map f from law_ofVar .., integral_map .of_discrete (by fun_prop), integral_count]
@@ -146,23 +144,5 @@ def seminorm : Seminorm ℝ (α → ℝ) := .ofSMulLE (mix F) (by simpa [← Pi.
 theorem coe_seminorm : ⇑(seminorm F) = mix F := rfl
 theorem mix_nonneg : 0 ≤ mix F f := apply_nonneg (seminorm F) f
 theorem mix_smul (c : ℝ) : mix F (c • f) = |c| * mix F f := map_smul_eq_mul (seminorm F) c f
-
-theorem sum_abs_incr_le (i : Injective r) : ∑ a, |incr (F.meanOn ∘ summands) r a - incr (G.meanOn ∘ summands) r a| ≤ dist F G := by
-  have mono {H} (l : F ⊓ G ≤ H) (a) : incr ((F ⊓ G).meanOn ∘ summands) r a ≤ incr (H.meanOn ∘ summands) r a :=
-    ((integrates_meanOn _ _).sub (integrates_meanOn _ _)).le ((integrates_meanOn _ _).sub (integrates_meanOn _ _)) fun t => by
-      linarith [rectangle (l t) (summands_mono (S := {b | r b < r a}) (T := {b | r b ≤ r a}) fun _ h => le_of_lt (α := β) h)]
-  have sum (H : GaussianFoundations.Flag (L.Sub α)) : H.mean = ∑ a, incr (H.meanOn ∘ summands) r a := by simp [sum_incr _ i univ]
-  rw [dist_eq_inf, sum, sum, sum, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-  gcongr with a; rw [abs_le]; constructor <;> linarith [mono inf_le_left a, mono inf_le_right a]
-
-variable {f} in
-theorem lam_sub_le (i : Injective r) {b : ℝ} (p : 0 ≤ b) (h : ∀ a, |f a| ≤ b) : |lam F r f - lam G r f| ≤ 2 * b * (dist F G / Fintype.card α) := by
-  have := add_le_add (sum_abs_incr_le F G i) (sum_abs_incr_le F G (OrderDual.toDual.injective.comp i))
-  refine le_trans ?_ ((mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ b / Fintype.card α)).trans_eq (by ring))
-  rw [lam_apply, lam_apply, ← sum_sub_distrib, ← sum_add_distrib, mul_sum]
-  refine (abs_sum_le_sum_abs ..).trans (sum_le_sum fun a _ => le_trans ?_ (mul_le_mul (a := |f a / Fintype.card α|) ?_ (abs_sub ..) (by positivity) (by positivity)))
-  · rw [← abs_mul, ← abs_neg]; apply le_of_eq; congr 1
-    simp only [incr, mixSet, Function.comp_apply, OrderDual.toDual_le_toDual, OrderDual.toDual_lt_toDual, Set.compl_def, Set.mem_ofPred_eq, not_le, not_lt]; ring
-  · rw [abs_div, Nat.abs_cast]; gcongr; exact h a
 
 end Maass.HardSubspace₂.SeparatingFlags₂.Mixing

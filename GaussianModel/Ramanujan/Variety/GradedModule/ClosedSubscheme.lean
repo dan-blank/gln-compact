@@ -42,8 +42,5 @@ def pushPullCut : M.modIdeal I ≅ (X.cutMap I).push ((X.cutMap I).pull M) :=
 
 @[simp] theorem toQuot_pushPullCut : M.toQuot _ ≫ (M.pushPullCut I).hom = (X.cutMap I).unit M := rfl
 
-def pullPushCut (N : (X.cut I).Mod) : (X.cutMap I).pull ((X.cutMap I).push N) ≅ N :=
-  isoOfBijective _ ((X.cutMap I).counit_bijective Ideal.Quotient.mk_surjective bijective_id N)
-
 end Mod
 end RamanujanBound.Variety

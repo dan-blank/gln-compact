@@ -11,8 +11,4 @@ variable {k : Type} [Field k] {P : Variety k} [P.Projective] {Γ : Type} [Group 
 def Frames.limit (F : P.Frames p π.I) (l : P.Point → P.Mod → α → ℝ) (x : P.Point) (V : P.Mod) (A : α) : ℝ :=
   limUnder (hyperfilter ℕ) fun n => l x (V.tensor (F.dual n).G) A / ((p : ℝ) ^ n) ^ P.dim
 
-def koszulClass : List P.Form → (P.Point → P.Mod → α → ℝ) → P.Point → P.Mod → α → ℝ
-  | [], l => l
-  | s :: t, l => fun x V => koszulClass t l x V - koszulClass t l x (V.twist (-s.deg))
-
 end RamanujanBound.Variety

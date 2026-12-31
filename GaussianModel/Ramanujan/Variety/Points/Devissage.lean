@@ -6,24 +6,6 @@ namespace RamanujanBound.Variety.Mod
 open Function
 variable {k : Type} [CommRing k] {X : Variety k} [IsNoetherianRing X.A] (M : X.Mod) [Module.Finite X.A M]
 
-theorem exists_prime_filtration : ∃ (n : ℕ) (F : ℕ → Submodule X.A M), (∀ i, M.Homog (F i)) ∧ Monotone F ∧ F 0 = ⊥ ∧ F n = ⊤ ∧
-    ∀ i < n, ∃ g, ∃ m ∈ M.deg g, F (i + 1) = F i ⊔ .span X.A {m} ∧
-      ∃ p : Ideal X.A, p.IsPrime ∧ X.Homog p ∧ ∀ a, a • m ∈ F i ↔ a ∈ p := by
-  suffices ∀ S, M.Homog S → ∃ (n : ℕ) (F : ℕ → Submodule X.A M), (∀ i, M.Homog (F i)) ∧ Monotone F ∧ F 0 = S ∧ F n = ⊤ ∧
-      ∀ i < n, ∃ g, ∃ m ∈ M.deg g, F (i + 1) = F i ⊔ .span X.A {m} ∧
-        ∃ p : Ideal X.A, p.IsPrime ∧ X.Homog p ∧ ∀ a, a • m ∈ F i ↔ a ∈ p from this ⊥ inferInstance
-  intro S hS
-  induction S using WellFoundedGT.induction with | _ S ih
-  by_cases h : S = ⊤
-  · exact ⟨0, fun _ => S, fun _ => hS, monotone_const, rfl, h, by simp⟩
-  obtain ⟨g, m, hm, p, hp, hom, e⟩ := M.exists_prime_step S h
-  have := M.homog_span (s := {m}) fun _ h => ⟨g, h ▸ hm⟩
-  obtain ⟨n, F, hF, mono, z, top, step⟩ := ih (S ⊔ .span X.A {m}) (by simpa using (e 1).not.2 p.one_notMem) inferInstance
-  refine ⟨n + 1, fun | 0 => S | i + 1 => F i, fun | 0 => hS | i + 1 => hF i,
-    monotone_nat_of_le_succ fun | 0 => le_sup_left.trans z.ge | i + 1 => mono i.le_succ, rfl, top, ?_⟩
-  rintro (_ | i) l
-  exacts [⟨g, m, hm, z, p, hp, hom, e⟩, step i (by omega)]
-
 theorem devissage_primes {P : X.Mod → Prop} (zero : ∀ N : X.Mod, Subsingleton N → P N)
     (prime : ∀ (p : Ideal X.A) [X.Homog p], p.IsPrime → Module.annihilator X.A M ≤ p → ∀ g, P ((X.O.quot p).twist g))
     (ext : ∀ (K N Q : X.Mod) [Module.Finite X.A K] [Module.Finite X.A N] [Module.Finite X.A Q] (f : K ⟶ N) (g : N ⟶ Q),

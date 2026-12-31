@@ -65,9 +65,5 @@ theorem distAt_prod (X' Y' : L.Sub κ) : distAt V (X.prod X') (Y.prod Y') = dist
 theorem distAt_pi [Fintype α] (X Y : α → L.Sub ι) : distAt V (pi X) (pi Y) = ∑ a, distAt V (X a) (Y a) := by simp [distAt_eq h]
 theorem distAt_sigma [Fintype α] {ι : α → Type} [∀ a, Finite (ι a)] (X Y : ∀ a, L.Sub (ι a)) :
     distAt V (sigma X) (sigma Y) = ∑ a, distAt V (X a) (Y a) := by simp [distAt_eq h]
-theorem distAt_left : distAt V (X.left κ) (Y.left κ) = Nat.card κ * distAt V X Y := by simp [distAt_eq h]
-theorem distAt_right : distAt V (X.right κ) (Y.right κ) = Nat.card κ * distAt V X Y := by simp [distAt_eq h]
-theorem distAt_pow (Q Q' : L.Sub Unit) : distAt V (Q.pow κ) (Q'.pow κ) = Nat.card κ * distAt V Q Q' := by simp [distAt_eq h]
-
 end
 end GaussianFoundations

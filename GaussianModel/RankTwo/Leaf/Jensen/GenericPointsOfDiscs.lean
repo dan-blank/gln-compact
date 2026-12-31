@@ -29,18 +29,6 @@ theorem max_abs_congr {r : ℝ} (h : V.abs (w - w') ≤ r) (x) : max r (V.abs (w
 
 theorem abs_intCast_le (k : ℤ) : V.abs k ≤ 1 := V.ultra.apply_intCast_le_one (by simp) (by simp) (by simp)
 
-theorem abs_intCast {k : ℤ} (h : k ≠ 0) : V.abs k = V.radius (padicValInt V.p k) := by
-  have := Fact.mk V.prime
-  obtain ⟨m, e⟩ := padicValInt_dvd (p := V.p) k
-  obtain ⟨a, b, c⟩ : IsCoprime (V.p : ℤ) m := (Nat.prime_iff_prime_int.1 V.prime).coprime_iff_not_dvd.2 fun d => by
-    have := (padicValInt_dvd_iff (p := V.p) (padicValInt V.p k + 1) k).1 (by nth_rw 2 [e]; exact mul_dvd_mul_left _ d)
-    omega
-  have l := V.ultra (a * V.p) (b * m)
-  rw [show (a * V.p + b * m : Qbar) = 1 from mod_cast c, map_one, map_mul, map_mul, V.abs_p, le_max_iff] at l
-  have : V.abs m = 1 := (V.abs_intCast_le m).antisymm <| (l.resolve_left ((mul_le_of_le_one_left (by simp) (V.abs_intCast_le a)).trans_lt
-    (inv_lt_one_of_one_lt₀ V.one_lt_p)).not_ge).trans (mul_le_of_le_one_left (by simp) (V.abs_intCast_le b))
-  nth_rw 1 [e]; simp [this, V.abs_p, radius]
-
 def ord (k : FldInt) : ℕ := (V.p.toPadicInt k).valuation
 
 theorem abs_eq_radius {k : FldInt} (h : k ≠ 0) : V.abs (intEmb k) = V.radius (V.ord k) := by
@@ -51,7 +39,6 @@ abbrev ideal : Ideal FldInt := V.p.ideal.asIdeal
 theorem mem_pow_iff {k : FldInt} (h : k ≠ 0) {j : ℕ} : k ∈ V.ideal ^ j ↔ j ≤ V.ord k := by
   rw [V.p.mem_pow_iff_norm, ← V.abs_intEmb, V.abs_eq_radius h, ← Nat.cast_le (α := ℝ), ← V.radius_le_radius (t := j)]; simp [radius]
 
-theorem mem_pow_ord (k) : k ∈ V.ideal ^ V.ord k := by obtain rfl | h := eq_or_ne k 0; exacts [zero_mem _, (V.mem_pow_iff h).2 le_rfl]
 @[simp] theorem ord_one : V.ord 1 = 0 := by simp [ord]
 theorem ord_of_notMem {k} (h : k ∉ V.ideal) : V.ord k = 0 := by simpa [h] using V.mem_pow_iff (k := k) (j := 1) (by rintro rfl; simp at h)
 theorem ord_mul {k m : FldInt} (a : k ≠ 0) (b : m ≠ 0) : V.ord (k * m) = V.ord k + V.ord m := by
@@ -118,14 +105,6 @@ theorem radius_level (w : Qbar) (t : ℚ) (x) : V.radius (V.level w t x) = max (
 
 theorem level_le (w : Qbar) (t : ℚ) (x) : V.level w t x ≤ t := V.radius_le_radius.1 (V.radius_level w t x ▸ le_max_left ..)
 
-theorem level_of_le {t : ℚ} (h : V.abs (w - x) ≤ V.radius t) : V.level w t x = t := by rw [level, ← radius, max_eq_left h]; simp
-
-theorem level_eq_min {t : ℚ} {s : ℝ} (h : V.abs (w - x) = V.radius s) : V.level w t x = min (t : ℝ) s := by
-  rw [level, ← radius, h, ← radius_min]; simp
-
-theorem level_congr {t : ℚ} (h : V.abs (w - w') ≤ V.radius t) (x) : V.level w t x = V.level w' t x := by
-  rw [level, level, ← radius, V.max_abs_congr h]
-
 theorem level_eq_min_level {t t' : ℚ} (h : t ≤ t') (w x) : V.level w t x = min (t : ℝ) (V.level w t' x) := by
   have : V.radius (V.level w t x) = V.radius (min t (V.level w t' x)) := by
     rw [radius_min, radius_level, radius_level, ← max_assoc, max_eq_left (V.radius_le_radius.2 (mod_cast h : (t : ℝ) ≤ t'))]
@@ -135,9 +114,6 @@ def valuation (x : Qbar) : ℝ := -Real.logb V.p (V.abs x)
 
 theorem radius_valuation (h : x ≠ 0) : V.radius (V.valuation x) = V.abs x := by
   rw [valuation, radius, neg_neg]; exact Real.rpow_logb (one_pos.trans V.one_lt_p) V.one_lt_p.ne' (V.abs.pos h)
-
-theorem eventually_valuation (w : Qbar) (t : ℚ) (x) : ∀ᶠ α in V.gauss w t, V.valuation (α - x) = V.level w t x :=
-  (V.eventually_abs w t x).mono fun _ => congrArg (-Real.logb V.p ·)
 
 theorem exists_over (w : Qbar) (t : ℚ) : ∃ P, V.Over P w t := ⟨(Ultrafilter.of (V.gauss w t)).map (0, ·), Ultrafilter.of_le _⟩
 

@@ -76,8 +76,6 @@ abbrev sites : Set Site := ⋃ i, B.R.sites i
 theorem frame_mem (a i) : B.frame a i ∈ frames K := SteinbergForms.Lam.Framing.frame_mem _
 theorem countable : B.sites.Countable := Set.countable_iUnion B.R.countable
 theorem unit_eq (a i) : (B.frame a i).unit = (B.frame 0 i).unit := rfl
-theorem sites_le (a i) : (B.frame a i).sites ⊆ B.R.sites i := (B.A a).subset i
-
 theorem width_eq (l : a ≤ B.length) (i j) : (B.frame a i).width j = (B.frame 0 i).width j + a * ρ i j * (rate * B.w) := by
   simp only [SteinbergForms.Lam.Framing.frame_width, Pi.smul_apply, smul_eq_mul, B.w_eq l]; ring
 
@@ -100,9 +98,6 @@ theorem on_op (a c) : On B.sites (B.op a c).graph := by
 
 theorem image_le (a c X i) : (B.op a c).image X ≤ (B.frame (a + 1) i).space := by
   unfold op; split; exacts [(B.net_maps ‹_› c).image_le X i, by simp]
-
-theorem image_K_le (a c i x ψ) : (B.op a c).image ((B.frame a i).K x ψ) ≤ (B.frame (a + 1) i).K x ψ := by
-  unfold op; split; exacts [(B.net_maps ‹_› c).image_K_le i x ψ, by simp]
 
 theorem op_comm (a c d) : (B.op (a + 1) c).comp (B.op a d) = (B.op (a + 1) d).comp (B.op a c) := by
   by_cases l : a + 1 < B.length

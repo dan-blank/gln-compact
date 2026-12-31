@@ -177,7 +177,6 @@ variable (φ φ' : X.Hom Y)
 @[simp] theorem zero_addr : (0 : X.Hom Y).addr = 0 := rfl
 @[simp] theorem zero_germ : (0 : X.Hom Y).germ = 0 := rfl
 @[simp] theorem add_addr : (φ + φ').addr = φ.addr + φ'.addr := rfl
-theorem add_germ : (φ + φ').germ = Y.law.sum φ.germ φ'.germ := rfl
 @[simp] theorem neg_addr : (-φ).addr = -φ.addr := rfl
 @[simp] theorem sub_addr : (φ - φ').addr = φ.addr - φ'.addr := rfl
 @[simp] theorem nsmul_addr (k : ℕ) : (k • φ).addr = k • φ.addr := addrHom.map_nsmul ..

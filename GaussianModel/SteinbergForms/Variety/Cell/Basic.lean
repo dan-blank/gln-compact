@@ -112,10 +112,6 @@ theorem disjoint_def : Disjoint ψ φ ↔ ∀ u a, (u, a) ∈ ψ → (u, a) ∉ 
 
 theorem about_about (ψ : Cell G) (g h : G) : (ψ.about g).about h = ψ.about (g * h) := by ext; simp [mul_assoc]
 
-theorem about_sup (ψ φ : Cell G) (g : G) : (ψ ⊔ φ).about g = ψ.about g ⊔ φ.about g := rfl
-
-theorem about_sub (ψ φ : Cell G) (g : G) : (ψ - φ).about g = ψ.about g - φ.about g := by ext; simp [mem_sub]
-
 theorem about_lower (ψ : Cell G) (δ) (g : G) : (ψ.lower δ).about g = (ψ.about g).lower δ := by ext; simp
 
 theorem translate_about (g : G) (ψ : Cell G) (h : G) : g • ψ.about h = (g • ψ).about h := by ext; simp [mul_assoc]
@@ -123,8 +119,6 @@ theorem translate_about (g : G) (ψ : Cell G) (h : G) : g • ψ.about h = (g �
 @[gcongr] theorem about_mono (l : ψ ≤ φ) (g : G) : ψ.about g ≤ φ.about g := fun _ h => l h
 
 @[simp] theorem translate_zero (g : G) : g • (0 : Cell G) = 0 := rfl
-
-theorem translate_sup (g : G) (ψ φ : Cell G) : g • (ψ ⊔ φ) = g • ψ ⊔ g • φ := rfl
 
 theorem translate_lower (g : G) (ψ : Cell G) (δ) : g • ψ.lower δ = (g • ψ).lower δ := by ext; simp
 
@@ -135,8 +129,6 @@ theorem translate_lower (g : G) (ψ : Cell G) (δ) : g • ψ.lower δ = (g • 
 @[simp] theorem star_star (ψ : Cell G) : ψ.star.star = ψ := by ext; simp
 
 theorem star_lower (ψ : Cell G) (δ) : (ψ.lower δ).star = ψ.star.lower δ := by ext; simp
-
-theorem star_translate (g : G) (ψ : Cell G) : (g • ψ).star = ψ.star.about g⁻¹ := by ext; simp
 
 @[gcongr] theorem star_mono (l : ψ ≤ φ) : ψ.star ≤ φ.star := fun _ h => l h
 

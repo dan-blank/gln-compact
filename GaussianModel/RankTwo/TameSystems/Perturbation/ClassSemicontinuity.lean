@@ -67,10 +67,6 @@ theorem Move.chern_le (y : 𝓕.Subsheaf Y) (h : SquaresLe (𝓕.slack 𝓕.ruli
   field_simp
   rw [Real.sq_sqrt p.le]; ring
 
-theorem Subsheaf.chern_le_of_squares (y : 𝓕.Subsheaf Y) (p : 0 ≤ b) (h : SquaresLe (𝓕.slack 𝓕.rulings Y) (b ^ 2)) (x : 𝓕.Subsheaf X) :
-    𝓕.chern Y ≼ 𝓕.chern X + (gapConst * b * √(𝓕.gap X Y)) • 𝓕.rulings := (Move.chern_le y h x).weaken (by
-  rw [Real.sqrt_sq p]; gcongr; linarith [gapConst_pos])
-
 variable (𝓕) in
 structure Tames (τ : ℝ) (Z Y : ∀ n, (Ω n).Sub Unit) : Prop where
   nonneg : 0 ≤ τ

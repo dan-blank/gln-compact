@@ -94,10 +94,6 @@ theorem gauss_le_mul (N M : Amb K P) (θ X Y) (n : 𝒦.Frame N := by amb) (m : 
     (a : Apart X Y := by sites) : 𝒦.gauss N θ X ≤ 𝒦.gauss (N * M) θ (X * Y) + 2 * θ * N.tot * M.deficit 𝒦.γ θ Y + 𝒦.H ^ 2 * 𝒦.η :=
   (n.price_length_dimension_bound_of_one_le θ).length_le_mul (f.price_length_dimension_bound_of_one_le θ) X Y
 
-theorem gauss_le_mul_const (N Q : Amb K P) (θ X) (n : 𝒦.Frame N := by amb) (q : Q.IsConst := by amb) (h : 1 ≤ θ := by degs)
-    (b : ∀ i, 2 * θ ≤ N.deg i := by amb) (d : Disjoint N.sites Q.sites := by sites) (x : X ≤ N.source := by amb) (o : Lies Q.sitesᶜ X := by sites) :
-    𝒦.gauss N θ X ≤ 𝒦.gauss (N * Q) θ (X * Q.source) + 𝒦.H ^ 2 * 𝒦.η := (n.price_length_dimension_bound_of_one_le θ).length_le_mul_source ((n.mul_const q d).price_length_dimension_bound_of_one_le θ) X
-
 theorem exists_system_of_generation (g : ℕ) (i) (a b : ℝ) (S : Set Site) (l : g ∈ Set.Icc 1 9 := by degs) (h : a ∈ Set.Icc 0 𝒦.H := by degs)
     (h' : b ∈ Set.Icc 0 𝒦.H := by degs) (c : S.Countable := by amb) :
     ∃ T, 𝒦.Late T ∧ Disjoint S T.sites ∧ T.gen = g ∧ T.deg i = a ∧ T.deg (!i) = b ∧ T.size = a + b + 3 := by

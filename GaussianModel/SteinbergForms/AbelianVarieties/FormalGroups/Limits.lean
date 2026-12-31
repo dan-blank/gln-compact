@@ -14,8 +14,6 @@ variable (P : QPlace) {I : Type*} {l : Filter I} {x y : I → Qbar} {a b : Qbar}
 
 theorem p_ne_zero : (P.p : Qbar) ≠ 0 := mod_cast P.prime.ne_zero
 theorem v_p_pos : 0 < P.v P.p := P.v.pos_iff.2 P.p_ne_zero
-theorem v_natCast_le (k : ℕ) : P.v k ≤ 1 := P.v_le k
-
 def Tends (l : Filter I) (x : I → Qbar) (a : Qbar) : Prop := Tendsto (fun i => P.v (x i - a)) l (𝓝 0)
 
 variable {P}

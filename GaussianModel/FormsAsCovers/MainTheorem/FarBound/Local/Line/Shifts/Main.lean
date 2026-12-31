@@ -107,8 +107,6 @@ def power : AddChar (ι → ℚ) (Subring.center Y.Fn) :=
   ⟨fun w => ⟨ground Y (f.x w), Subring.mem_center_iff.2 fun _ => (Apart.commute (.of_fixed fun g => by rw [← map_smul, f.fixed])).symm⟩,
     Subtype.ext (by simp), fun _ _ => Subtype.ext ((congrArg _ (f.x.map_add_eq_mul ..)).trans (map_mul ..))⟩
 
-theorem power_mem (w) : (f.power Y w).1 ∈ Y.secs (∑ i, (w i : ℝ) • f.υ i) := ⟨_, f.fixed_mem Y w, rfl⟩
-
 def powerOn (J : Finset ι) : AddChar (ι → ℚ) (Subring.center Y.Fn) :=
   (f.power Y).compAddMonoidHom (.mk' (fun w i => if i ∈ J then w i else 0) fun _ _ => funext fun _ => by dsimp; split <;> simp)
 

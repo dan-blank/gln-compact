@@ -105,8 +105,6 @@ def Standard (p : ℕ) (Λ : Submodule ℤ D) : Prop := LeAt p order Λ ∧ LeAt
 
 theorem leAt_refl : LeAt p Λ Λ := fun _ m => Tame.mem_iff.2 ⟨1, by simp, by simpa⟩
 
-theorem standard_order : Standard p order := ⟨leAt_refl, leAt_refl⟩
-
 theorem Standard.mem_iff (h : Standard p Λ) {a} : Λ.mkQ a ∈ tame Λ p ↔ order.mkQ a ∈ tame order p := by
   have k {Λ Λ' : Submodule ℤ D} (l : LeAt p Λ Λ') (m : Λ.mkQ a ∈ tame Λ p) : Λ'.mkQ a ∈ tame Λ' p :=
     let ⟨_, c, m⟩ := Tame.mem_iff.1 m; let ⟨_, d, m⟩ := Tame.mem_iff.1 (l _ m); Tame.mem_iff.2 ⟨_, c.mul_left d, by rwa [mul_nsmul]⟩

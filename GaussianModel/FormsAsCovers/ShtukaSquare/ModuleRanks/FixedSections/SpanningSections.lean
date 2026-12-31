@@ -116,48 +116,6 @@ theorem exists_polynomials {f : ι → (Fin 2 → ℚ) × UltraPower F late} (me
   exact ⟨Fin.append q 0, Fin.append c' 0, Fin.addCases (by simpa only [Fin.append_left] using! mq) (by simp), Fin.addCases (by simpa only [Fin.append_left] using mc') (by simp),
     by simp only [Fin.sum_univ_add, Fin.append_left, Fin.append_right, Pi.zero_apply, map_zero, mul_zero, Finset.sum_const_zero, add_zero]⟩
 
-theorem exists_stencil (ne : 𝔞.Nonempty) (deg : ∀ p ∈ 𝔞, 0 ≤ p.1 ∧ p.1 0 ≤ B) (𝓔 : Finset (Fin 2 → ℚ)) (pos : 0 < r) : ∃ k, ∀ η > 0, ∃ P : Stencil X.Lim k,
-    P.IsFixed (range (diag late)) η ∧ (∀ i, P.deg i ∈ Icc 0 (B + 3)) ∧ ∀ E ∈ 𝓔, gap X₂ 𝔞 (fun i => (![P.deg i, P.deg' i], P.eqn 𝐲 𝐱 i)) E < r := by
-  obtain ⟨S, lt, mem⟩ := ((𝓔.eventually_all.2 fun E _ => tight.eventually_finset E pos).and (eventually_ge_atTop {⟨_, ne.some_mem⟩})).exists
-  have : Nonempty S := ⟨_, Finset.singleton_subset_iff.1 mem⟩
-  obtain ⟨g, lt, all⟩ := h.exists_polynomials tight (fun p : S => p.1.2) (fun p => (deg _ p.1.2).1) lt
-  obtain ⟨k, poly, le⟩ := ((eventually_all.2 (all · |>.2)).and (eventually_ge_atTop (Fintype.card S))).exists
-  obtain ⟨j⟩ := Embedding.nonempty_of_card_le (le.trans (Fintype.card_fin k).ge)
-  obtain ⟨j, onto⟩ : ∃ j : Fin k → S, Surjective j := ⟨_, invFun_surjective j.injective⟩
-  choose q c mq mc eq using fun i => poly (j i)
-  choose a ea using fun i l => UltraPower.mk_surjective late (q i l)
-  choose b eb using fun i l => UltraPower.mk_surjective late (c i l)
-  refine ⟨k, fun ε ε0 => ?_⟩
-  obtain ⟨v, v0, step, v1, vε⟩ := ((tight.step (f := (g <| j ·)) (r := r) ((even.trans even).trans odd) fun E m => by
-    rw [gap, show multiples X₂ (g <| j ·) E = multiples X₂ g E from onto.iSup_comp fun i => X₂.im (g i).2 (real (E - (g i).1))]; exact lt E m).and <|
-    (eventually_lt_nhds one_pos).and ((Rat.continuous_coe_real.tendsto 0).eventually_le_const (u := ε) (by simpa))).exists_gt
-  obtain ⟨s, good, near⟩ := step (fun i s => ∃ q c : Fin k → X.Lim, (∀ l, q l ∈ sec X.Lim ((g (j i)).1 0 + v : ℚ)) ∧ (∀ l, c l ∈ sec X.Lim ((g (j i)).1 1 + v : ℚ)) ∧
-      ∑ l, 𝐲 (od (q l)) * 𝐱 (od (ev (c l))) = s ∧ ∃ σ ∈ sec X.Lim v, IsUnit σ ∧ ∀ l, ∃ a ∈ range (diag late), ‖ev a * od σ - q l‖ ≤ ε)
-    (fun i => ∑ l, (fun m => y (od (a i l m))) * fun m => x (od (ev (b i l m))))
-    (fun i => by simp only [← eq, ← ea, ← eb, ev_mk, oddEmbedding_mk, UltraPower.map_mk, map_sum, map_mul]) fun i η η0 => by
-      have p (l) : Pos ((fun _ : Unit => (g (j i)).1 l) + fun _ => v) := fun _ => add_pos_of_nonneg_of_pos ((all _).1.1 l) v0
-      obtain ⟨δ, δ0, small⟩ := exists_pos_mul_lt (half_pos η0) k
-      filter_upwards [(Tower.terms_range fun l => Tower.terms_of_mem (X := X.tower) (a := fun _ => (g (j i)).1 0) (z := fun m => ev (od (a i l m))) (by
-          rw [← ev_mk, ← oddEmbedding_mk, ea]; exact Image.move_mem _ (Image.move_mem _ (mq i l)))).exact (fun _ => finite_range _) (fun _ => v0) (p 0) (lt_min (half_pos η0) ε0),
-        (Tower.terms_range fun l => Tower.terms_of_mem (X := X.tower) (a := fun _ => (g (j i)).1 1) (z := fun m => od (ev (b i l m))) (by
-          rw [← oddEmbedding_mk, ← ev_mk, eb]; exact Image.move_mem _ (Image.move_mem _ (mc i l)))).exact (fun _ => finite_range _) (fun _ => v0) (p 1) δ0]
-        with m ⟨σ, mσ, iσ, u, nu, hq⟩ ⟨σ', mσ', iσ', u', nu', hc⟩
-      choose q mq hq using fun l => hq _ ⟨l, rfl⟩
-      choose c mc e hc using fun l => hc _ ⟨l, rfl⟩
-      obtain ⟨τ, mτ, iτ, near⟩ := h.split (a := fun l => od (a i l m)) (z := ∑ l, y (od (a i l m)) * x (od (ev (b i l m)))) (c := c) (w := v) mσ mσ' iσ iσ'
-        (nu.trans (min_le_left ..)) hq (by
-          rw [map_sum, map_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
-          refine (norm_sum_le_of_le _ (n := fun _ => δ) fun l _ => le_of_eq_of_le (congrArg _ ?_)
-            ((rank_mul_le_mid (𝐲 (ev (diag late (od (a i l m))))) (𝐱 u') (𝐱 (e l))).trans ((norm_hom (𝐱).toRingHom _).trans_le nu'))).trans (by simpa using small.le)
-          rw [mul_assoc _ (𝐱 u'), ← map_mul 𝐱, ← hc]
-          simp only [map_mul, map_sub, map_ev 𝐱, map_ev 𝐲, UltraPower.map_diag, mul_sub, mul_assoc])
-      exact ⟨τ, mτ, iτ, _, h.sum_mem mq mc, ⟨q, c, mq, mc, rfl, σ, mσ, iσ, fun l => ⟨_, ⟨_, rfl⟩, (hq l).elim fun _ e =>
-        (congrArg _ e).trans_le ((rank_mul_le_left ..).trans (nu.trans (min_le_right ..)))⟩⟩, by rwa [Finset.sum_apply]⟩
-  choose q c mq mc eq fixed using good
-  refine ⟨⟨_, _, q, c, mq, mc⟩, fun i => ⟨v, v0.le, vε, fixed i⟩, fun i => ⟨add_nonneg ((all _).1.1 0) v0.le, by linarith [(all (j i)).1.2, (deg _ (j i).1.2).2]⟩, fun E m => ?_⟩
-  convert near E m using 4 with i
-  exacts [funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩), eq i]
-
 end IsProd
 end Fixed
 end FormsAsCovers.Blur.ModuleRanks

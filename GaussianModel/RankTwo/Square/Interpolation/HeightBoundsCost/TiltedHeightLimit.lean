@@ -9,9 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers
 variable {L : Lin} [World L] [Sheaves L] [Places L] {ι : Type} [Finite ι] {Θ : Integers.Theta L} {Q : Square Θ} {P : SubField L} {A : Posn → L.Sub ι}
   {U Z : L.Sub ι} {φ : Posn → ℝ} {a b c c' r ε H H₁ H₂ : ℝ}
 
-theorem Factor.boundedAtBothEndsCost_kernel_shift (F : Q.Factor) (f : Q.Tame φ) : BoundedAtBothEndsCost Θ.field 0 (comass φ + Q.E φ / F.width) fun t => F.K (shift t φ) :=
-  .of_ht fun t => ⟨F.K_mem _, F.bundle_K (f.shift t), (F.ht_K_le (f.shift t)).trans_eq (by rw [comass_shift, f.E_shift]; ring)⟩
-
 structure Factor.Spans (F : Q.Factor) (φ : Posn → ℝ) (r ε : ℝ) (U : L.Sub ι) (A : Posn → L.Sub ι) : Prop where
   tame : Q.Tame φ
   pos : 0 < mass φ
@@ -123,16 +120,6 @@ theorem IsFn.exists_tiltedHeight_le [ExactField P] (f : Q.IsFn P A) (l : Θ.fiel
   obtain ⟨Z, h⟩ := s.exists_tiltedHeight_le (a := a) (b := b) (c := c') l p z (by linarith [s.tilt_le h, ExactField.tilt_eq u a b])
   exact ⟨F, φ, Z, _, s.tame, div_pos s.pos F.width_pos, s.off, s.corank_shift_eq, h⟩
 
-theorem IsFn.exists_low (f : Q.IsFn P A) (e : 0 < ε) : ∃ C, ∀ᶠ t in Posn.atBot, Low ⊤ ε C (A t) := by
-  obtain ⟨F, φ, U, -, s⟩ := f.toTop.exists_spans le_top (ε := ε / 6) (by positivity)
-  obtain ⟨Z, z, d⟩ := Degrees.dense.exists_dist_lt U (ε := ε / 6) (by positivity)
-  obtain ⟨b, p, k⟩ := ((eventually_gt_atTop 0).and (eventually_gt_atTop (12 * (ht Z + ε) / ε))).exists
-  obtain ⟨Y, -, y, h⟩ := s.exists_tiltedHeight_le (a := b) (b := b) (c := 11 / 12 * (b * ε)) le_top SubField.top_apply z (by
-    grw [perturbedHeight_same, dist_comm, d.le, abs_of_pos p]; linarith [(div_lt_iff₀ e).1 k])
-  refine ⟨b * ε, h.mono fun t h => low_of_tilt p ?_ le_rfl⟩
-  grw [← tilt_le SubField.top_apply (Bdl.sup y (Bdl.pow (F.bundle_K (s.tame.shift t)))), ← mul_tilt_le_sup (F.indep_K (s.off t) _), s.corank_shift_eq] at h
-  linarith [le_of_mul_le_mul_left h (div_pos s.pos F.width_pos), mul_pos p e]
-
 theorem IsFn.eventually_tilt_le (f : Q.IsFn P A) (h : ∃ᶠ t in Posn.atBot, tilt ⊤ a b (A t) ≤ c) (k : c < c') : ∀ᶠ t in Posn.atBot, tilt ⊤ a b (A t) ≤ c' := by
   obtain ⟨F, φ, Z, μ, q, m, o, e, -, z, h⟩ := f.toTop.exists_tiltedHeight_le le_top h k
   refine h.mono fun t h => le_of_mul_le_mul_left ?_ m
@@ -145,25 +132,11 @@ theorem IsFn.tendsto_tilt (f : Q.IsFn P A) (a b) : Tendsto (fun t => tilt ⊤ a 
     (fun _ _ _ _ l ⟨h, k⟩ => k ((f.eventually_tilt_le (h.mono fun _ => le_of_lt) l).mono fun _ => not_lt_of_ge))
     (isBoundedUnder_of ⟨_, fun _ => tilt_le_card ..⟩) (isBoundedUnder_of ⟨0, fun _ => tilt_nonneg ..⟩)
 
-theorem IsFn.cost_firstHeightBound_of_frequently (f : Q.IsFn P A) (h : ∀ η > 0, ∃ᶠ t in Posn.atBot, Low ⊤ η (H + η) (A t)) : HeightApproxAtBotCost ⊤ H A := .of_tilt fun b _ c k => by
-  obtain ⟨η, e, k⟩ := exists_pos_mul_lt (sub_pos.2 k) (1 + |b|)
-  simpa only [exp_zero, one_mul] using f.eventually_tilt_le ((h η e).mono fun _ h => h.tilt_le b) (by linarith)
-
 variable [HasCopies L]
 
 theorem IsFn₂.tendsto_tilt_atTop (f : Q.IsFn₂ A) (a b) :
     Tendsto (fun t : Posn => tilt ⊤ (exp t.1 * a) (exp t.1 * b) (A t) / exp t.1) Posn.atTop (𝓝 (limitTiltedHeight a b (mirror Θ A))) := by
   refine ((f.mirror.tendsto_tilt a b).comp Posn.tendsto_neg_atTop).congr fun t => ?_
   simpa [mirror, exp_neg, div_eq_inv_mul] using tilt_tr (f.mem t) (-t) (exp t.1 * a) (exp t.1 * b)
-
-theorem IsFn₂.cost_secondHeightBound_of_frequently (f : Q.IsFn₂ A) (h : ∀ η > 0, ∃ᶠ t in Posn.atTop, Low ⊤ η ((H + η) * exp t.1) (A t)) : HeightApproxAtTopCost ⊤ H A := .of_tilt fun b _ c k => by
-  obtain ⟨η, e, k⟩ := exists_pos_mul_lt (sub_pos.2 k) (1 + |b|)
-  have t := f.tendsto_tilt_atTop b b
-  have : _ ≤ H + η + |b| * η := le_of_tendsto_of_frequently t ((h η e).mono fun t h => by grw [div_le_iff₀ (exp_pos t.1), h.tilt_le, abs_mul, abs_exp]; linarith)
-  exact (t.eventually_le_const (u := c) (by linarith)).mono fun t => (div_le_iff₀' (exp_pos t.1)).1
-
-theorem IsFn₂.cost_heightBounds_of_frequently (f : Q.IsFn₂ A) (h : ∀ η > 0, ∃ᶠ t in Posn.atBot, Low ⊤ η (H₁ + η) (A t))
-    (k : ∀ η > 0, ∃ᶠ t in Posn.atTop, Low ⊤ η ((H₂ + η) * exp t.1) (A t)) : BoundedAtBothEndsCost Θ.field H₁ H₂ A :=
-  (BoundedAtBothEndsCost.mk (f.cost_firstHeightBound_of_frequently h) (f.cost_secondHeightBound_of_frequently k)).exact f.mem
 
 end RankTwoForms.Square

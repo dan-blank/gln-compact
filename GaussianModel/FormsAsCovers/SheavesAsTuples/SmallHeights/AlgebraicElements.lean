@@ -45,11 +45,6 @@ theorem restrict (h : AlgClosedIn k ⊤) (r : (k ⊓ F).Rich) : AlgClosedIn (k �
 theorem preimage (h : AlgClosedIn k F) (σ : SitedFieldEmbedding Ω₁ Ω) (r : (k.preimage σ).Rich) : AlgClosedIn (k.preimage σ) (F.preimage σ) :=
   fun _ _ X m a => h (X := σ X) m (a.map r σ le_rfl)
 
-theorem iInf_preimage {A : Type*} {L : A → Lin} [∀ a, Tensor (L a)] [∀ a, Complete (L a)] {k : ∀ a, SubField (L a)}
-    (h : ∀ a, AlgClosedIn (k a) ⊤) (σ : ∀ a, SitedFieldEmbedding Ω (L a)) (r : (⨅ a, (k a).preimage (σ a)).Rich) :
-    AlgClosedIn (⨅ a, (k a).preimage (σ a)) ⊤ :=
-  fun _ _ _ _ x => SubField.iInf_apply.2 fun a => h a trivial (x.map r (σ a) (iInf_le _ a))
-
 theorem image (h : AlgClosedIn k F) (σ : SitedFieldEmbedding Ω Ω₁) : AlgClosedIn (k.image σ) (F.image σ) := by
   rintro κ _ _ ⟨X, m, rfl⟩ a
   exact ⟨X, h m (a.of_map σ), rfl⟩

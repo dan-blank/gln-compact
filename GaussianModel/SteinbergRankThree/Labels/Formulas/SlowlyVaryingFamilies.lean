@@ -29,14 +29,6 @@ theorem fst : IsProjection (Prod.fst : P × Q → P) := ⟨⊥, Q, inferInstance
 theorem snd : IsProjection (Prod.snd : P × Q → Q) :=
   ⟨⊥, P, inferInstance, Prod.fst, Prod.swap, isFn_snd, isFn_fst, isFn_snd.prodMk isFn_fst, fun _ => rfl, by simp [add_comm]⟩
 
-theorem apply {α : Type} [Fintype α] {A : α → Type} [∀ a, Leaf (A a)] (a : α) : IsProjection fun z : ∀ a, A a => z a := by
-  classical
-  refine ⟨⊥, ∀ b : {b // b ≠ a}, A b, inferInstance, fun z b => z b, (Equiv.piSplitAt a A).symm, isFn_apply a, isFn_pi fun _ => isFn_apply _,
-    isFn_pi fun b => ?_, (Equiv.piSplitAt a A).symm_apply_apply, by simpa using (Fintype.sum_eq_add_sum_subtype_ne (fun b => card (Var (A b))) a).symm⟩
-  obtain rfl | n := eq_or_ne b a
-  · simpa using isFn_fst
-  · simpa [n] using (isFn_apply (𝕜 := ⊥) (A := fun b : {b // b ≠ a} => A b) ⟨b, n⟩).comp (isFn_snd (P := A a))
-
 end IsProjection
 
 theorem ordinary_onJets_defect {m T : P → ∀ i, Matrix (ι i) (ι i) Cl} {η z} (a : IsAnalytic m) (f : IsFnMat T) (h : Ordinary (onJets η z T)) :

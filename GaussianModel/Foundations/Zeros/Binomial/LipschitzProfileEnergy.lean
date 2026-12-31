@@ -10,8 +10,6 @@ variable {Z : Flow} {𝓔 : Energy Z} {S : Spectrum Z} {A f Φ : ℝ → ℝ} {s
 def plain (Z : Flow) (A : ℝ → ℝ) (z : Z) : ℝ := A (Z.pos z)
 
 theorem mass_plain (A) : mass (plain Z A) = ∫ ξ, A ξ := integral_comp_pos A
-theorem comass_plain (A) : comass (plain Z A) = ∫ ξ, exp ξ * A ξ := integral_comp_pos fun ξ => exp ξ * A ξ
-
 def lap (f : ℝ → ℝ) (s : ℂ) : ℂ := ∫ ξ : ℝ, f ξ * Complex.exp (s * ξ)
 
 theorem lap_add_right (f : ℝ → ℝ) (s : ℂ) (h : ℝ) : lap (fun ξ => f (ξ + h)) s = Complex.exp (-s * h) * lap f s := by

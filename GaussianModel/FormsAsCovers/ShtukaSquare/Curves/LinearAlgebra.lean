@@ -14,57 +14,6 @@ theorem size_frobenius (ia : 0 ≤ v a) (ib : 0 ≤ v b) (d : b ∣ᵥ c) : size
   rw [mul_assoc, ← mul_add] at l
   linarith [le_size_mul (η := η) (v_mul_nonneg ia ib) ik, size_mul_le_left (η := η) iy (a * (b * c)), size_mul_le_left (η := η) (int_add is (v_mul_nonneg ic it)) b]
 
-variable (η N) in
-def Imposes (s : Set ((lin E).Sub Unit)) (r : ℝ) : Prop := ∃ Λ, IsLattice N Λ ∧ rk N - size η Λ ≤ r ∧ ∀ X ∈ s, length η X Λ ≤ 0
-
-theorem imposes_of_factor {s : Set ((lin E).Sub Unit)} {e : E} (h : IsProj e) (i : 0 ≤ v m) (f : ∀ X ∈ s, ∃ p c, ProjAlong X p ∧ 0 ≤ v c ∧ p * e = c * m)
-    (l : size η m < r) : Imposes η (ran e) s r := by
-  obtain ⟨k, y, a, b, ik, -, ia, -, z, lk⟩ := exists_ore (b := 0) η i (by simp) (sub_pos.2 l)
-  simp only [zero_mul, sub_zero, add_zero, size_zero] at z lk
-  refine ⟨e * k, ⟨v_mul_nonneg h.int ik, ran_mul_le ..⟩, ?_, fun X x => ?_⟩
-  · rw [rk_ran]; linarith [le_size_mul (η := η) h.int ik, h.size (η := η), size_mul_le_left (η := η) ia m]
-  obtain ⟨p, c, hp, ic, e⟩ := f X x
-  rw [length_eq hp, ← mul_assoc, e, mul_assoc]; exact (size_mul_le_right ic _).trans z
-
-theorem exists_lattice {ι : Type} [Fintype ι] [Nonempty ι] (X : ι → (lin E).Sub Unit) {k : ℕ} (pk : 0 < k) (f : (Fin k → ι) → ℝ)
-    (h : ∀ x, Imposes η N (range (X ∘ x)) (f x)) (l : 𝔼 x, f x < r) : ∃ Λ, IsLattice N Λ ∧ rk N - size η Λ + k * 𝔼 i, length η (X i) Λ ≤ 2 * r := by
-  by_contra! no
-  have ne (s) : {r | Imposes η N s r}.Nonempty := ⟨rk N, 0, ⟨by simp, by simp⟩, by simp, by simp [length, lenQuot]⟩
-  have pos {s r} : Imposes η N s r → 0 ≤ r := fun ⟨Λ, l, k, _⟩ => le_trans (sub_nonneg.2 (length_le.trans ((excess_le_rk₂ ..).trans (rk_mono l.le)))) k
-  let ρ (s) := sInf {r | Imposes η N s r}
-  have low {s r} (h : Imposes η N s r) : ρ s ≤ r := csInf_le ⟨0, fun _ => pos⟩ h
-  have gain {s Λ} (l : IsLattice N Λ) (z : ∀ X ∈ s, length η X Λ ≤ 0) (Y) : ρ s + length η Y Λ ≤ ρ (insert Y s) := le_csInf (ne _) fun r ⟨Λ', l', c, z'⟩ => by
-    obtain ⟨d, row⟩ := exists_isRow Λ Λ'
-    obtain ⟨x, y, ix, iy, e⟩ := row.span
-    have lat : IsLattice N d := e ▸ ⟨int_add (v_mul_nonneg l.int ix) (v_mul_nonneg l'.int iy), ran_add_le ((ran_mul_le ..).trans l.le) ((ran_mul_le ..).trans l'.le)⟩
-    have := low (s := s) ⟨d, lat, le_rfl, fun X m => by
-      obtain ⟨p, h⟩ := exists_projAlong X
-      grw [length_eq h, e, mul_add, size_add_le, ← mul_assoc, ← mul_assoc, size_mul_le_left ix, size_mul_le_left iy, ← length_eq h, ← length_eq h, z X m, z' X (.inr m), add_zero]⟩
-    obtain ⟨p, h⟩ := exists_projAlong Y
-    have new := z' Y (.inl rfl)
-    rw [length_eq h] at new ⊢
-    linarith [size_frobenius (η := η) h.int lat.int row.right, size_mono (η := η) (row.left.mul_left p).rks_le]
-  have mono (s Y) : ρ s ≤ ρ (insert Y s) := by simpa [length, lenQuot] using gain (s := s) (Λ := 0) ⟨by simp, by simp⟩ (by simp [length, lenQuot]) Y
-  have step (s) : 2 * r - k * (𝔼 i, ρ (insert (X i) s) - ρ s) ≤ ρ s := le_csInf (ne _) fun r ⟨Λ, l, c, z⟩ => by
-    have := Finset.expect_le_expect (s := .univ) fun i _ => gain l z (X i)
-    rw [Finset.expect_add_distrib, Fintype.expect_const] at this
-    linear_combination no Λ l + c + (k : ℝ) * this
-  let F (j : ℕ) := 𝔼 x : Fin j → ι, ρ (range (X ∘ x))
-  have succ (j) : F (j + 1) = 𝔼 x : Fin j → ι, 𝔼 i, ρ (insert (X i) (range (X ∘ x))) := by
-    rw [Finset.expect_comm, ← Finset.expect_product', Finset.univ_product_univ]
-    exact (Fintype.expect_equiv (Fin.consEquiv fun _ => ι) _ _ fun x => congrArg ρ (by simp [range_comp, Fin.consEquiv, image_insert_eq])).symm
-  have up : Monotone F := monotone_nat_of_le_succ fun j => succ j ▸ Finset.expect_le_expect fun _ _ => Finset.le_expect Finset.univ_nonempty fun _ _ => mono ..
-  have top : F k < r := (Finset.expect_le_expect fun x _ => low (h x)).trans_lt l
-  have all (j) (l : j ≤ k) : j * r ≤ k * F j := by
-    induction j with
-    | zero => simpa [F] using mul_nonneg k.cast_nonneg (Finset.expect_nonneg fun x _ => le_csInf (ne _) fun _ => pos : 0 ≤ F 0)
-    | succ j ih =>
-      have : _ ≤ F j := Finset.expect_le_expect fun x _ => step (range (X ∘ x))
-      rw [Finset.expect_sub_distrib, Fintype.expect_const, ← Finset.mul_expect, Finset.expect_sub_distrib, ← succ] at this
-      change _ - _ * (_ - F j) ≤ _ at this
-      push_cast; linarith [ih (by omega), up (show j ≤ k by omega)]
-  exact top.not_ge (le_of_mul_le_mul_left (all k le_rfl) (by simpa))
-
 variable {n : ℕ} [NeZero n] {α : Profile (FarGroup n)} {W : ℝ} {k : ℕ} {J : Jets E α W}
 
 variable (η δ J) in

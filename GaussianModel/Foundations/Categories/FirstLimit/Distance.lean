@@ -162,9 +162,6 @@ theorem IsShortExact.extends {k : A ⟶ B} {q : B ⟶ Q} (h : IsShortExact k q) 
 theorem _root_.GaussianFoundations.Bridge.IsQuot.h₀_eq (h : IsQuot X' X A) (k : IsQuot X' X B) (s : Sat X' X) (w) : h₀ A w = h₀ B w :=
   eq_of_forall_ge_iff fun m => by rw [h₀_le_iff (h.bundle_iff.2 s), h₀_le_iff (k.bundle_iff.2 s), h.near_iff, k.near_iff]
 
-theorem _root_.GaussianFoundations.Bridge.IsQuot.h₁_eq (h : IsQuot X' X A) (k : IsQuot X' X B) (s : Sat X' X) (w) : h₁ A w = h₁ B w := by
-  rw [Cat.h₁_eq (h.bundle_iff.2 s), Cat.h₁_eq (k.bundle_iff.2 s), h.h₀_eq k s, h.size rank, k.size rank, h.size degree, k.size degree]
-
 theorem h₀_mono (b : IsBundle A) : Monotone (h₀ A) := fun v w l => (h₀_le_iff b).2 fun Y => by
   nlinarith [(h₀_le_iff (w := w) b).1 le_rfl Y, Rules.rank_nonneg (Y : C)]
 

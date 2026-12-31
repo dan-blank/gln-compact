@@ -29,23 +29,9 @@ theorem holo_iff : DifferentiableAt ℂ f z ↔ DifferentiableAt ℝ f z ∧ wir
   rw [differentiableAt_complex_iff_differentiableAt_real, wirtingerDeriv₂, ← smul_eq_zero_iff_right I_ne_zero]
   simp [-smul_eq_zero, smul_smul, ← sub_eq_add_neg, sub_eq_zero, eq_comm (a := fderiv ℝ f z I)]
 
-theorem wirtingerDeriv_comp (h : DifferentiableAt ℝ f (a z)) (k : HasDerivAt a c z) : wirtingerDeriv₂ I (f ∘ a) z = conj c • wirtingerDeriv₂ I f (a z) := by
-  have e (L : ℂ →L[ℝ] E) (w : ℂ) : L w = (w.re : ℂ) • L 1 + (w.im : ℂ) • L I := by
-    rw [coe_smul, coe_smul, ← map_smul, ← map_smul, ← map_add]; simp
-  have c' : conj c = c.re - c.im * I := by simp [Complex.ext_iff]
-  simp only [wirtingerDeriv₂, (h.hasFDerivAt.comp z (k.hasFDerivAt.restrictScalars ℝ)).fderiv, ContinuousLinearMap.comp_apply]
-  rw [e, e _ (ContinuousLinearMap.restrictScalars ℝ _ I), c']
-  match_scalars <;> simp [Complex.ext_iff]
-
 theorem contDiffAt_wirtingerDeriv (h : ContDiffAt ℝ ∞ f z) : ContDiffAt ℝ ∞ (wirtingerDeriv₂ c f) z :=
   have := h.fderiv_right (m := ∞) le_rfl
   (this.clm_apply contDiffAt_const).add ((this.clm_apply contDiffAt_const).const_smul c)
-
-theorem wirtinger_comm₂ (h : ContDiffAt ℝ ∞ f z) (c d : ℂ) : wirtingerDeriv₂ c (wirtingerDeriv₂ d f) z = wirtingerDeriv₂ d (wirtingerDeriv₂ c f) z := by
-  have k v := ((h.fderiv_right (m := ∞) le_rfl).differentiableAt (by simp)).hasFDerivAt.clm_apply (hasFDerivAt_const v z)
-  have e c : fderiv ℝ (wirtingerDeriv₂ c f) z = _ := ((k 1).add ((k I).const_smul c)).fderiv
-  rw [wirtingerDeriv₂, wirtingerDeriv₂, e, e]
-  simp [(h.of_le (m := 2) (by decide)).isSymmSndFDerivAt (by simp) I 1]; module
 
 structure Bump (A : Set ℂ) (a : ℂ → ℂ) : Prop where
   smooth : ContDiff ℝ ∞ a
@@ -108,13 +94,6 @@ theorem bump_cut (x : ℂ) (p : 0 < r) : Bump (ball x r) (cut x r) := by
 theorem bump_wirtinger_cutoff (x : ℂ) (p : 0 < r) : Bump (ball x r \ ball x (r / 2)) (wirtingerDeriv₂ c (cut x r)) :=
   have h := (bump_cut x p).bump_wirtingerDeriv c
   ⟨h.1, h.2, fun m => (not_and_or.1 m).elim h.zero fun m => (isOpen_ball.eventually_mem (not_not.1 m)).mono fun _ => wirtinger_cutoff_eq_zero⟩
-
-theorem norm_wirtinger_cutoff_le : ∃ C, ∀ x t, ∀ r > 0, ‖wirtingerDeriv₂ I (cut x r) t‖ ≤ C / r := by
-  have h := bump_cut 0 one_pos
-  obtain ⟨C, b⟩ := (h.bump_wirtingerDeriv I).1.continuous.bounded_above_of_compact_support (h.bump_wirtingerDeriv I).2
-  refine ⟨C, fun x t r p => ?_⟩
-  rw [show cut x r = cut 0 1 ∘ fun t => (t - x) / r by ext; simp [cut], wirtingerDeriv_comp h.diff (((hasDerivAt_id' t).sub_const x).div_const _)]
-  grw [norm_smul, b]; simp [abs_of_pos p, inv_mul_eq_div]
 
 def mass : ℝ := ∫ t : ℂ, 2 / (1 + ‖t‖ ^ 2) ^ 2
 

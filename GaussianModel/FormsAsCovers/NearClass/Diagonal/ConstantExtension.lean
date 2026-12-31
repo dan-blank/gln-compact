@@ -26,21 +26,4 @@ theorem le_excess_iff (p : 0 < Λ) : (‖V‖ - c) / Λ ≤ excess K Λ {x * emb
     grw [← mul_add, sub_add_cancel, mul_one, rank_mul_le_right V a] at this
     rw [div_le_iff₀ p]; linarith
 
-theorem Seed.extends [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G] [HasPoints K F] {C : Cells K F G} (h : Seed C) (j : K →ₒ R) : C.Extends j := by
-  obtain ⟨F', _, _, φ, _, const, same⟩ := Powers.exists_extension F j
-  have rich (t η) (p : 0 < η) : ∀ᶠ i in C.thin, ∀ z, (‖j (C.V t) * z‖ - η) * ‖C.p i‖ ≤ ‖C.V t‖ * ‖φ (C.e i) * emb R F' (j (C.V t) * z)‖ := by
-    filter_upwards [h.rich t η p] with i k
-    have μ := h.pos i
-    obtain e | n := eq_or_ne (C.V t) 0
-    · simp [e]; positivity
-    have q := div_pos (norm_pos_iff.2 n) μ
-    simp only [← le_div_iff₀ μ, mul_div_right_comm ‖C.V t‖] at k ⊢
-    rwa [← le_excess_iff q, ← const, ← map_mul, ← Set.image_singleton, same _ (Set.finite_singleton _) _ q, OpHom.rank_map, le_excess_iff q]
-  refine ⟨F', _, inferInstance, inferInstance, φ, const, h.symmetric.map const fun {z c} _ k => le_of_forall_pos_le_add fun η p => ?_,
-    fun t η p => by simpa only [OpHom.rank_map] using rich t η p⟩
-  obtain ⟨t, e⟩ := h.full
-  obtain ⟨i, k, l⟩ := (k.and (rich t η p)).exists
-  simp only [e, map_one, one_mul, OpField.norm_one] at l
-  linarith [le_of_mul_le_mul_right ((l z).trans k) (h.pos i)]
-
 end FormsAsCovers.Near.Diagonal

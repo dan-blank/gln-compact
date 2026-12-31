@@ -106,9 +106,6 @@ theorem metric_add (a : 0 ≤ v) (b : 0 ≤ w) : ∀ᶠ i : σ in σ.𝒰, ∀ g
   (eventually_all.2 fun j => scaledExponent_add (s := v j) (t := w j) (a j) (b j)).mono fun _ e _ _ => by
     simp only [metric, Pi.add_apply, e, pow_add, Finset.prod_mul_distrib]
 
-theorem cocycle_polarisation (w : ℝ) : (polarisation.cocycle (σ := σ) w).Same (canonical fun _ => peakDeg m * w) := fun _ =>
-  (eventually_exponent_nat_mul (peakDeg m) w).mono fun i e => by ext; simp [e, pow_mul, mul_pow]
-
 theorem weight_polarisation (w : ℝ) : ∀ᶠ i : σ in σ.𝒰, polarisation.weight w i = metric (fun _ => peakDeg m * w) i :=
   (eventually_exponent_nat_mul (peakDeg m) w).mono fun i e => by ext; simp [metric, Polarisation.weight, e, pow_mul, mul_pow]
 

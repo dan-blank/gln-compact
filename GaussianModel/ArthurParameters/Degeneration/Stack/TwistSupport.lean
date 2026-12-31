@@ -51,9 +51,6 @@ theorem twist_twist (g h : X.G) (t : C.Test ρ) : twist g (twist h t) = twist (g
 
 theorem twist_comm (g h : X.G) (t : C.Test ρ) : twist g (twist h t) = twist h (twist g t) := by rw [twist_twist, twist_twist, add_comm]
 
-theorem twist_nsmul (n : ℕ) (g : X.G) : (twist (n • g) : Module.End ℂ (C.Test ρ)) = twist g ^ n := by
-  induction n <;> simp [succ_nsmul, twist_add, pow_succ, *]
-
 theorem twist_sub_of (h : V.IsCoherentSupportedIn (C.dom ρ c)) (s : X.Form) :
     twist s.deg (C.of ρ c V) - C.of ρ c V = C.of ρ c (Mod.coker (V.mul s)) - C.of ρ c (Mod.ker (V.mul s)) := by
   rw [twist_of h, ← neg_sub, ← (C.isAdditive_of ρ c).ker_sub_coker h (h.twist _) (V.mul s), neg_sub]

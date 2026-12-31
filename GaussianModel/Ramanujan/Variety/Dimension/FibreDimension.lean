@@ -5,9 +5,6 @@ namespace RamanujanBound.Variety.Map
 open Function Filter Topology
 variable {k : Type} [Field k] {X Y : Variety k} [X.Projective] [Y.Projective] (f : Map Y X) [f.Linear] {x : X.Point} {y z : Y.Point} {n : ℕ}
 
-theorem surjective_of_isMax (h : ∀ x, IsMax x → ∃ y, f.pt y = x) : Surjective f.pt := fun _ => by_contra fun n =>
-  (Point.exists_isMax_mem f.isClosedMap.isClosed_range.isOpen_compl n).elim fun x c => c.2.2 (h x c.2.1)
-
 theorem dim_pt_le (y : Y.Point) : (f.pt y).dim ≤ y.dim := by
   induction y using WellFoundedGT.induction with | _ y ih =>
   by_contra! h
@@ -60,34 +57,5 @@ theorem dim_le_add (h : f.pt y ≤ x) (H : ∀ z, y ≤ z → f.pt z = x → z.d
   obtain ⟨w, a, -, e, _⟩ := f.exists_fibre_le l
   have := H w a e
   omega
-
-theorem eventually_dim_lt {Z : Set Y.Point} (hZ : IsClosed Z) (h : ∀ z ∈ Z, f.pt z = x → z.dim < x.dim + n) :
-    ∀ᶠ x' in 𝓝 x, ∀ z ∈ Z, f.pt z = x' → z.dim < x'.dim + n := by
-  induction n generalizing Z with
-  | zero =>
-    filter_upwards [(f.isClosedMap _ hZ).isOpen_compl.mem_nhds (x := x) fun ⟨z, m, e⟩ => (h z m e).not_ge (e ▸ f.dim_pt_le z)]
-      with _ n z m e using (n ⟨z, m, e⟩).elim
-  | succ n ih =>
-    obtain ⟨t, e⟩ := exists_finset_generic (hZ.inter ((isClosed_Ici (a := x)).preimage f.continuous_pt))
-    obtain ⟨g, hg⟩ := Y.exists_ample
-    obtain ⟨m, ⟨s, d, -, av, -⟩, m0⟩ := ((hg.exists_chart t.finite_toSet isOpen_univ (by simp)).and (eventually_ne_atTop 0)).exists
-    refine (ih (hZ.sdiff s.isOpen_chart) fun z hz p => ?_).mono ?_
-    · obtain ⟨y, m, l⟩ := (e z).1 ⟨hz.1, p.ge⟩
-      obtain ⟨a, b⟩ := (e y).2 ⟨y, m, le_rfl⟩
-      have := h y a ((p ▸ f.pt_mono l).antisymm b)
-      have := Point.dim_lt (l.lt_of_ne fun e => hz.2 (e ▸ av m))
-      omega
-    rintro _ H z hz rfl
-    by_contra c
-    obtain ⟨w, l, e, m, _⟩ := f.exists_zero (y := z) s (d ▸ hg.nsmul m0) (by omega)
-    have := H w ⟨Point.mem_of_isClosed hZ hz l, not_not.2 m⟩ e
-    omega
-
-theorem exists_general_fibre (y : Y.Point) :
-    ∃ s : X.Form, s.val ∉ (f.pt y).ideal ∧ ∀ z, y ≤ z → s.val ∉ (f.pt z).ideal → z.dim + (f.pt y).dim ≤ y.dim + (f.pt z).dim := by
-  obtain ⟨U, h, o, m⟩ := eventually_nhds_iff.1 <| f.eventually_dim_lt (x := f.pt y) (n := y.dim - (f.pt y).dim + 1) (isClosed_Ici (a := y))
-    fun z l _ => by have := Point.dim_anti l; omega
-  obtain ⟨s, -, n, l⟩ := exists_chart o m
-  exact ⟨s, n, fun z a b => by have := h _ (l b) z a rfl; have := f.dim_pt_le y; omega⟩
 
 end RamanujanBound.Variety.Map

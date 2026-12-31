@@ -143,13 +143,4 @@ theorem exists_close : ∃ k : ℕ, ∃ C > (0 : ℝ), ∀ {H : (convex P).Conve
   refine ⟨A, B, m₁, m₂, fun τ o => ?_⟩
   grw [e₁, e₂, map_smul, map_smul, ← smul_sub, smul_eq_mul, abs_mul, close τ o, NNReal.abs_eq, weight]; exact le_of_eq (by field_simp)
 
-theorem AreClose.value_eq_interior_approx {ray : IsRay 𝒰 m p} {𝒯 τ q K K' f g δ δ₁ δ₂} (k : AreClose L U J h w z z' 𝒰 m p η ray 𝒯 (q • h + o) (q • (h + w) + c) δ) (mem : ∀ᶠ i in 𝒰, τ i ∈ 𝒯 (long h 0 z z' m p i))
-    (x : IsTestValue (T := T) (J := K) h o 0 z z' q τ ray ⊤ (lift L _ U) f η δ₁) (y : IsTestValue (T := T) (J := K') (h + w) c 0 z z' q τ ray ⊤ (lift L _ J) g η δ₂) (s) :
-    |f s - g s| ≤ δ₁ + δ₂ + δ := le_of_forall_pos_le_add fun ε pos => by
-  obtain ⟨ω, lim, k⟩ := k
-  obtain ⟨i, k, mem, x, y⟩ := ((k ε pos).and (mem.and ((x lim).and (y lim)))).exists
-  obtain ⟨Q, Q', a, b, l⟩ := k (K.trans T.free) (K'.trans T.free)
-  replace x := abs_le.1 (x Q a s); replace y := abs_le.1 (y Q' b s); replace l := abs_le.1 (l _ mem)
-  obtain rfl | rfl := Int.units_eq_one_or s <;> push_cast at x y <;> exact abs_le.2 ⟨by linarith, by linarith⟩
-
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement

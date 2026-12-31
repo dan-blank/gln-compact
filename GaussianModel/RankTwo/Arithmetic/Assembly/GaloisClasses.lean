@@ -62,11 +62,6 @@ theorem conjugate {σ τ : G.Hom A} (e : τ.comp i = σ.comp i) : ∃ g : G.Hom 
   obtain ⟨g, rfl⟩ := exists_lift σ τ fun _ _ X => ⟨_, trivial, (k X).symm⟩
   exact ⟨g, hom_ext fun _ _ X => σ.emb.eq_iff.1 congr($(e).emb X), rfl⟩
 
-theorem totallyBounded (a : G.k.Sub ι) : TotallyBounded (.range fun g : {g : G.Hom G // g.comp i = i} => g.1.emb a) := by
-  obtain ⟨_, _, _, _, _, _, ρ, -, f⟩ := h
-  refine (isCompact_range (ρ.continuous a)).totallyBounded.subset (Set.range_subset_iff.2 fun g => ?_)
-  exact (ρ.conjugate (SitedFieldEmbedding.id _).toPoint g.1.emb.toPoint (by rw [f]; rintro _ _ _ ⟨X, -, rfl⟩; exact congr($(g.2).emb X))).imp fun _ k => (k a).symm
-
 theorem compositum {e : E.Hom F} {σ : F.Hom A} {τ : G.Hom A} (c : τ.comp i = σ.comp e) :
     ∃ (B : Coeff S) (u : B.Hom A) (j : F.Hom B) (k : G.Hom B), IsGal j ∧ k.comp i = j.comp e ∧ u.comp j = σ ∧ u.comp k = τ := by
   have r := σ.emb.rich_range
@@ -82,12 +77,6 @@ theorem exists_hom (x : G.Spec A) {σ : E.Hom A} (c : x.comp i.spec = σ.spec) :
   obtain ⟨τ, e⟩ := (SubField.IsGalois.top h).exists_emb_of_point i.emb.rich_range (x.point.toPPoint ⊤) (i.emb.transfer σ.emb)
     (by rintro _ _ _ ⟨X, -, rfl⟩; exact congr($(c).point X).trans (i.emb.transfer_apply _).symm)
   exact ⟨⟨τ.total, SitedFieldEmbedding.ext fun _ _ X => (e _).trans (point_f x X)⟩, spec_ext fun _ _ => e, hom_ext fun _ _ X => (e _).trans congr($(c).point X)⟩
-
-theorem inner_eq {e : E.Hom F} {σ : F.Hom A} {τ : G.Hom A} (c : τ.comp i = σ.comp e) (x : A.Spec B) {σ' : F.Hom B} (k : x.comp σ.spec = σ'.spec) :
-    ∃ τ' : G.Hom B, τ'.spec = x.comp τ.spec ∧ ∀ D X, ⟪σ'.prim D, τ'.prim X⟫ = ⟪σ.prim D, τ.prim X⟫ := by
-  obtain ⟨_, u, j, l, g, -, rfl, rfl⟩ := h.compositum c
-  obtain ⟨v, e, rfl⟩ := g.exists_hom (x.comp u.spec) k
-  exact ⟨v.comp l, congr($(e).comp l.spec), by simp only [Coeff.Hom.prim_comp, LinearIsometry.inner_map_map, implies_true]⟩
 
 end IsGal
 
@@ -110,10 +99,6 @@ theorem nearAlgebraic {f : E.Hom F} {ν : E.Hom N} {far : F.Hom A} {near : N.Hom
   rw [← j'.prim.inner_map_map]
   simp only [← Coeff.Hom.prim_comp, ← comp_assoc, ← q, ← h']
   simpa only [Coeff.Hom.prim_comp, LinearIsometry.inner_map_map]
-
-theorem NearAlgebraic.of_neg {ν : E.Hom N} {η ε} (h : NearAlgebraic ν (-η) ε) : NearAlgebraic ν η ε := fun G B i e κ g c k =>
-  let ⟨X, one, d⟩ := h G B i e κ g c k
-  ⟨-X, by simpa, by simpa using d⟩
 
 theorem dist_le_of_inner {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {x y : H} {ε : ℝ} (a : ‖x‖ ≤ 1) (b : ‖y‖ ≤ 1) (e : 0 ≤ ε)
     (h : 1 - ε ^ 2 / 2 ≤ ⟪x, y⟫) : dist x y ≤ ε := by

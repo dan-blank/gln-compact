@@ -57,13 +57,6 @@ theorem top : e (P.top : L.Sub ι) = P₀.ev x₀ P₀.top ⊓ Q.pow ι := by rw
 
 theorem le_top (f : P.Has X) : e X ≤ P₀.ev x₀ P₀.top := (e.mono f.moving_of_has P.has_top.moving_of_has f.le_top).trans (h.top.trans_le inf_le_left)
 
-theorem saturate (a : Bdl A) (l : e P.bot ≤ A) (l' : A ≤ e P.top) : rk (A ⊔ P₀.ev x₀ P₀.bot) - rk (P₀.bot : L.Sub ι) = rk A - rk (P.bot : L.Sub ι) ∧
-    ht (A ⊔ P₀.ev x₀ P₀.bot) - ht (P₀.ev x₀ (P₀.bot : L.Sub ι)) ≤ ht A - ht (e (P.bot : L.Sub ι)) := by
-  have i : A ⊓ P₀.ev x₀ P₀.bot = e P.bot := by rw [h.bot] at l ⊢; rw [h.top] at l'; order
-  have r := GaussianFoundations.rk_sup_add_inf A (P₀.ev x₀ P₀.bot); have d := GaussianFoundations.ht_sup_add_inf a (P₀.fin_bot.bundle_stage_eval x₀)
-  rw [i] at r d; rw [e.rk_eq P.has_bot.moving_of_has, P₀.has_bot.rk_ev] at r
-  constructor <;> linarith
-
 end
 
 variable (h₁ : P₁.Inside x₁ P₀ x₀ Q₁ ν₁ e₁) (h₂ : P₂.Inside x₂ P₀ x₀ Q₂ ν₂ e₂) (f₁ : P₁.Fin X₁) (f₂ : P₂.Fin X₂) (s₁ : P₁.vars.Mov S₁) (s₂ : P₂.vars.Mov S₂)

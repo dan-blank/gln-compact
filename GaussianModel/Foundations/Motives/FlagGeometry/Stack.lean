@@ -10,20 +10,6 @@ variable {I : Type*} {ε : ℝ}
 section
 variable {α : Type*} [Lattice α] [BoundedOrder α] [RankLattice α] {P R : α → Prop} {y y' z : Flag α} {Q : I → α}
 
-theorem rk_sup_of_supIndep {s : Finset I} (h : s.SupIndep Q) : rk (s.sup Q) = ∑ i ∈ s, rk (Q i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s n ih =>
-    simpa [(h (Finset.subset_cons n) (Finset.mem_cons_self ..) n).eq_bot, ih (h.subset (Finset.subset_cons n))] using rk_sup_add_inf (Q i) (s.sup Q)
-
-theorem dist_sup_le_sum (s : Finset I) (X Y : I → α) : dist (s.sup X) (s.sup Y) ≤ ∑ i ∈ s, dist (X i) (Y i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s n ih => simpa using (dist_sup_sup (X i) _ (Y i) _).trans (add_le_add le_rfl ih)
-
-theorem dist_sup_inf_le (s : Finset I) (Q X Y : I → α) : dist (s.sup fun i => X i ⊓ Q i) (s.sup fun i => Y i ⊓ Q i) ≤ ∑ i ∈ s, dist (X i) (Y i) :=
-  (dist_sup_le_sum ..).trans (Finset.sum_le_sum fun i _ => by simpa using dist_inf_inf (X i) (Q i) (Y i) (Q i))
-
 variable [CompleteSpace α]
 
 theorem inf_le_stack (z y : Flag α) (t) : y t ⊓ z (-t) ≤ stack z y := inf_le_add _ _ (by simp)
@@ -45,24 +31,6 @@ theorem Factors.dist_stack_le (h : Factors P R) (a : y.In P) (a' : y'.In P) (b :
   rw [h.rk_stack (a.sup a' h.left) b, h.rk_stack (a.inf a' h.left) b, ← integral_sub (i _) (i _), ← (integrates_dist y y').2, ← integral_neg_eq_self _ volume]
   simp only [Flag.sup_apply, Flag.inf_apply, ← dist_eq_rk]
   exact integral_mono_measure l (.of_forall (by simp)) (integrates_dist y y').1.comp_neg
-
-theorem eventually_directSum (h : ∀ s : Finset I, s.SupIndep Q) (p : 0 < ε) :
-    ∀ᶠ s : Finset I in atTop, ∀ X, dist (s.sup fun i => X i ⊓ Q i) (directSum Q X) ≤ ε := by
-  classical
-  obtain ⟨u, k⟩ := (summable_of_sum_le (fun i => rk_nonneg (Q i)) fun s => rk_sup_of_supIndep (h s) ▸ rk_le_top _).vanishing (Iic_mem_nhds p)
-  filter_upwards [eventually_ge_atTop u] with s l X
-  refine le_of_tendsto (tendsto_const_nhds.dist (tendsto_lub _)) ((eventually_ge_atTop s).mono fun t m => ?_)
-  rw [← Finset.union_sdiff_of_subset m, Finset.sup_union, dist_of_le le_sup_left]
-  have := rk_sup_of_supIndep (h _) ▸ mem_Iic.1 (k (t \ s) (Finset.sdiff_disjoint.mono_right l))
-  grw [rk_sup_le, Finset.sup_mono_fun (s := t \ s) fun i _ => inf_le_right]; linarith
-
-theorem directSum_inf (h : ∀ s : Finset I, s.SupIndep Q) (X : I → α) (i) : directSum Q X ⊓ Q i = X i ⊓ Q i := by
-  classical
-  have := RankLattice.isModular (α := α)
-  refine tendsto_nhds_unique_of_eventuallyEq ((tendsto_lub _).inf_nhds tendsto_const_nhds) tendsto_const_nhds ((eventually_mem_finset i).mono fun s m => ?_)
-  dsimp only
-  rw [← Finset.insert_erase m, Finset.sup_insert, sup_inf_assoc_of_le _ inf_le_right,
-    ((h s (s.erase_subset i) m (by simp)).symm.mono_left (Finset.sup_mono_fun fun i _ => inf_le_right)).eq_bot, sup_bot_eq]
 
 end
 
@@ -100,9 +68,6 @@ theorem law_le : K.gauss.law ≤ volume := by
   refine (withDensity_mono (g := 1) (.of_forall fun x => ofReal_le_one.2 ?_)).trans_eq withDensity_one
   exact mul_le_one₀ (inv_le_one_of_one_le₀ (Real.one_le_sqrt.2 (by simp; linarith [Real.two_le_pi]))) (by positivity) (by simp; nlinarith)
 
-theorem on_stack (a : y.In fun X => On S X) : On (S ∪ K.sites) (stack K.gauss y) :=
-  In.add (P := fun X => On (S ∪ K.sites) X) (fun t => On.inl (a t)) (fun t => On.inr (K.on_gauss t)) (isLat_class _) (On.closed _ _) 0
-
 theorem dist_stack_le (a : y.In fun X => On S X) (a' : y'.In fun X => On S X) : dist (stack K.gauss y) (stack K.gauss y') ≤ dist y y' :=
   (factors_on K.disjoint).dist_stack_le a a' K.on_gauss K.law_le
 
@@ -115,16 +80,6 @@ theorem eheight_stack_le (a : y.In fun X => On S X) : extendedHeight (stack K.ga
   have : dist w y ≤ d2 w y := by simpa using dist_le_d2 w y
   exact ⟨_, ((f.simple_of_height (ne_top_of_le_ne_top n l)).eheight_stack_le (fun s t => On.indep (b s) (K.on_gauss t) K.disjoint) K.neutral_gauss K.law_le).trans l,
     by linarith [K.dist_stack_le a b, dist_comm w y]⟩
-
-theorem eventually_sum (p : 0 < ε) : ∀ᶠ s : Finset I in atTop, ∀ y : I → L.SubspaceFlag, (∀ i, (y i).In fun X => On S X) →
-    (∃ X, dist X (K.sum y) ≤ ε ∧ extendedHeight X ≤ ∑ i ∈ s, (y i).height) ∧
-      ∀ y' : I → L.SubspaceFlag, (∀ i, (y' i).In fun X => On S X) → dist (K.sum y) (K.sum y') ≤ ε + ∑ i ∈ s, dist (y i) (y' i) := by
-  filter_upwards [eventually_directSum K.supIndep (half_pos p)] with s h y a
-  refine ⟨⟨_, (h _).trans (by linarith), ?_⟩, fun y' a' => ?_⟩
-  · refine (Finset.apply_sup_le_sum eheight_bot (eheight_sup_le _ _) s).trans (Finset.sum_le_sum fun i _ => (eheight_inf_le ..).trans ?_)
-    simpa [eheight_eq_zero.2 (K.neutral_part i)] using K.eheight_stack_le (a i)
-  refine (dist_triangle4 ..).trans ((add_le_add_three ((dist_comm ..).trans_le (h _)) (dist_sup_inf_le ..) (h _)).trans ?_)
-  linarith [Finset.sum_le_sum fun i (_ : i ∈ s) => K.dist_stack_le (a i) (a' i)]
 
 end IndependentSpectators
 end GaussianFoundations.Flag

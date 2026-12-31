@@ -91,15 +91,5 @@ theorem tower (h : T.IsKernel K) (k : T.IsKernel K') {i j : Fin 2} (d : i ≠ j)
     simp only [Finset.mul_sum, (cb ..).left_comm, ← map_mul C] at this
     rw [(cp ..).eq, mul_assoc]; exact D.free _ this m.2
 
-theorem rk_tower (h : T.IsKernel K) (k : T.IsKernel K') {i j : Fin 2} (d : i ≠ j) {y : Arg 2 e} {x : Point e} (o : y.IsSubstitutable₂ i) (o' : x.depth ≠ 0) :
-    SRk ⊤ (T.ideal K i y ⊔ T.ideal K' j (.pt x)) = SRk ⊤ K * SRk ⊤ K' := by
-  obtain ⟨_, _, p, b, l, -, B⟩ := h.exists_section
-  obtain ⟨_, _, p', b', l', -, B'⟩ := k.exists_section
-  simp only [lies_prod] at l l'
-  refine (rk_basis (h.tower k d o o' (by simp only [lies_prod]; tauto) B B')).trans (.trans ?_ (congrArg₂ _ (rk_basis B) (rk_basis B')).symm)
-  rw [← ENNReal.ofReal_mul (by positivity), Finset.sum_mul_sum, Fintype.sum_prod_type]; congr! with m _ m'
-  exact (rank_const e _).trans
-    ((T.lies_perm (l'.2.1.apply m') j).of_frame (T.perm_apart (T.apart_others_of_lies (l.2.1.apply m)) (Fin.val_injective.ne d))).rank_mul |>.trans (by simp)
-
 end SeriesSpace.IsKernel
 end QuaternionForms

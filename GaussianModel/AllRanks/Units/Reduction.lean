@@ -12,8 +12,6 @@ theorem excMod_eq (E : Divisor G P) (A B : Ω.Sub ι) :
     v.excMod E A B = E.mass * exc (red ((𝐊).F.world.div ((𝐊).push E)) ((𝐊).ρ.emb A)) (red _ ((𝐊).ρ.emb B)) := by
   rw [excMod, ex, (𝐊).F.world.divisorDegree_div ((𝐊).div E), Divisor.mass_push]
 
-theorem excMod_nonneg (E : Divisor G P) (A B : Ω.Sub ι) : 0 ≤ v.excMod E A B := v.excMod_eq E A B ▸ mul_nonneg E.mass_nonneg (exc_nonneg ..)
-
 theorem excMod_le (E : Divisor G P) (a : v.field A) (b : v.field B) : v.excMod E A B ≤ E.mass * exc A B :=
   v.excMod_eq E A B ▸ mul_le_mul_of_nonneg_left ((Spec.excess_spec_le ..).trans ((𝐊).ρ.emb.exc_apply_apply a b).le) E.mass_nonneg
 
@@ -21,9 +19,6 @@ theorem le_excMod (E : Divisor G P) (a : v.Subbundle₃ A) (b : v.Subbundle₃ B
   rw [excMod]; let K := 𝐊
   have := le_ex (K.F.world.div_nonneg (K.push E)) (K.F.world.bdl_iff.2 ((K.ρ.subbundle_emb_iff a.1).2 a)) (K.F.world.bdl_iff.2 ((K.ρ.subbundle_emb_iff b.1).2 b))
   simpa [K.F.world.divisorDegree_div (K.div E), K.F.world.ht_eq, K.ρ.ht_eq a.1, K.ρ.ht_eq b.1, K.ρ.emb.exc_apply_apply a.1 b.1] using this
-
-theorem excMod_mono (l : E' ≤ E) (A B : Ω.Sub ι) : v.excMod E' A B ≤ v.excMod E A B := by
-  rw [excMod, excMod]; exact ex_mono ((𝐊).F.world.div_nonneg _) ((𝐊).F.world.div_mono (Divisor.push_mono _ _ l)) ..
 
 theorem excMod_add (j : Disjoint E E') (A B : Ω.Sub ι) : v.excMod (E + E') A B = v.excMod E A B + v.excMod E' A B := by
   simp only [excMod, Pack.push, Divisor.push_add, map_add]
@@ -52,9 +47,6 @@ theorem reduce_le_comap {B : Ω.Sub κ} {f : Mat ι κ} (b : v.dom T B) (l : A �
   rw [← map_le_iff, ← (𝐊).F.ext.emb.le_iff, Hom.map_map]
   exact (v.isRed_reduce m w b).ge ((𝐊).fits m w) fun η p => (((v.isRed_reduce m w a).below η p).map f).mono
     (map_le_iff.2 (Lax.le_comap _ ((𝐊).ρ.emb.toPPoint.le_comap a.1 b.1 l))) le_rfl le_rfl
-
-theorem reduce_mono (b : v.dom T B) (l : A ≤ B) : v.reduce T E A ≤ v.reduce T E B := by
-  simpa using v.reduce_le_comap m w a (f := 1) b (by simpa)
 
 theorem reduce_prod {B : Ω.Sub κ} (b : v.dom T B) : v.reduce T E (A.prod B) = (v.reduce T E A).prod (v.reduce T E B) := by
   have c := Class.prod _ a b
@@ -160,17 +152,6 @@ theorem reduce_sup_K (w : E.mass + E'.mass ≤ T.width) (j : Disjoint E E') : v.
   have l := le_of_add_le_of_nonneg_left w E'.mass_nonneg
   refine (sup_le (v.reduce_le m l a) (pow_mono (T.K_le _))).antisymm (le_trans ?_ (sup_le_sup_right (v.K_le_reduce m l a) _))
   rw [← pow_sup, ← T.K_inf (by rwa [Divisor.sup_eq_add j, Divisor.mass_add]), j.eq_bot]; rfl
-
-theorem reduce_add (w : E.mass + E'.mass ≤ T.width) (j : Disjoint E E') : v.reduce T (E + E') A = v.reduce T E A ⊓ v.reduce T E' A := by
-  have l := le_of_add_le_of_nonneg_left w E'.mass_nonneg
-  have l' := le_of_add_le_of_nonneg_right w E.mass_nonneg
-  have s := (E.mass_add E').trans_le w
-  refine eq_of_le_of_rk_le (le_inf (v.reduce_anti m s a le_self_add) (v.reduce_anti m s a le_add_self)) ?_
-  have x := rk_sup_add_inf (v.reduce T E A) (v.reduce T E' A)
-  have y := rk_mono (sup_le_sup_left (v.K_le_reduce m l' a) (v.reduce T E A))
-  rw [v.reduce_sup_K m a w j, rk_pow, T.rk_K_of_le ((Divisor.mass_mono zero_le).trans l), Divisor.mass_zero] at y
-  rw [v.rk_reduce m l a, v.rk_reduce m l' a] at x
-  rw [v.rk_reduce m s a, Divisor.mass_add]; linarith
 
 theorem reduce_sub (w : E.mass + E'.mass ≤ T.width) (j : Disjoint E E') (d : v.Div E') :
     v.reduce (T.sub E') E A = v.reduce T E A ⊓ (T.K E').pow ι := by
@@ -316,10 +297,5 @@ theorem Hom.reduce_level [MulAction G' P'] [Points G' P'] {C' : Curve Ω' G' P'}
     (indep_K (X := ρ.emb _) (ρ.emb.toPPoint.on f (by sites [v.on_reduce m le a o₂])) _), r, l.mass_profile] at t
   rw [l.mass_profile] at q
   exact le_of_mul_le_mul_right (by linarith) (mul_pos uu q)
-
-theorem Hom.reduce_eq [MulAction G P'] [Points G P'] {C' : Curve Ω' G P'} {v' : C'.Var} (ρ : v.Hom v' (.refl G))
-    {T' : Frame Ω' G P'} (m' : T' ∈ v'.frames) (h : (HaarGroup.Level.refl G).Maps (ρ.emb ·) T v.pt T' v'.pt) (o : On T'.sitesᶜ A) :
-    v'.reduce T' (ψ.about v'.pt) (ρ.emb A) = ρ.emb (v.reduce T (ψ.about v.pt) A) := by
-  simpa using ρ.reduce_level m a w (tendsto_id.congr fun _ => (HaarGroup.Level.profile_refl _).symm) m' h o
 
 end Maass.Curve.Var

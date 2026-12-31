@@ -60,7 +60,6 @@ theorem tilt_sup_add_inf (P a b) (X X' : L.Sub ι) : tilt P a b (X ⊔ X') + til
   sub_le_iff_le_add.1 <| le_tilt fun Z p z => sub_le_comm.1 <| le_tilt fun Z' p' z' => by
     grw [tilt_le (P.toClass.sup p p') (Bdl.sup z z'), tilt_le (P.inf p p') (Bdl.inf z z'), perturbedHeight_sup_add_inf z z']; simp
 
-theorem tilt_sup_le : tilt P a b (X ⊔ X') ≤ tilt P a b X + tilt P a b X' := by linarith [tilt_sup_add_inf P a b X X', tilt_nonneg P a b (X ⊓ X')]
 theorem tilt_inf_le : tilt P a b (X ⊓ X') ≤ tilt P a b X + tilt P a b X' := by linarith [tilt_sup_add_inf P a b X X', tilt_nonneg P a b (X ⊔ X')]
 
 theorem tilt_map_le (f : Mat ι κ) : tilt P a b (X.map f) ≤ tilt P a b X := le_tilt fun Z p z => by

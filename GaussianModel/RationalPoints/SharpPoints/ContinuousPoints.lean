@@ -62,11 +62,6 @@ theorem inner_cls (p : Bdl (P line)) (q : Λ.Continuous Q) : ⟪Λ.cls P, Λ.cls
 
 theorem norm_cls (p : Λ.Continuous P) : ‖Λ.cls P‖ = ‖P.cls‖ := congrArg norm p.coe_cls
 theorem cls_copy (p : Bdl (P line)) (g) : Λ.cls (P.copy g) = Λ.cls P := by rw [cls, Point.cls_copy p, cls]
-theorem cls_smul (p : Bdl (P line)) (a : GaussianInt) : Λ.cls (a • P) = (a : ℂ) • Λ.cls P := by rw [cls, Point.cls_smul p, map_smul, cls]
-
-theorem cls_add (p : Bdl (P line)) (q : Bdl (Q line)) (i : Indep (P line) (Q line)) : Λ.cls (P + Q) = Λ.cls P + Λ.cls Q := by
-  rw [cls, Point.cls_add p q i, map_add]; rfl
-
 variable [c.C.toClass.HasScalars k] [Λ.emb.KeepsScalars k]
 
 theorem move_apply (p : P.Over Λ.K) (E : M k → Submodule k (ι → k)) : Λ.move z P E = Λ.tr z (P E) := push_apply _ (p.mem _)
@@ -139,17 +134,7 @@ theorem copy (h : Λ.Continuous P) (g) : Λ.Continuous (P.copy g) := Λ.continuo
 theorem smul (h : Λ.Continuous P) (a : GaussianInt) : Λ.Continuous (a • P) :=
   Λ.continuous_iff.2 ⟨h.1.smul a, Point.cls_smul h.bdl a ▸ Submodule.smul_mem _ _ (Λ.continuous_iff.1 h).2⟩
 
-theorem add (p : Λ.Continuous P) (q : Λ.Continuous Q) (i : Indep (P line) (Q line)) : Λ.Continuous (P + Q) :=
-  Λ.continuous_iff.2 ⟨p.1.add q.1 (joint_of_indep i), Point.cls_add p.bdl q.bdl i ▸ add_mem (Λ.continuous_iff.1 p).2 (Λ.continuous_iff.1 q).2⟩
-
-theorem comb {σ : Type} [Fintype σ] {P : σ → Point k L'} (h : ∀ j, Λ.Continuous (P j)) (d : OnDistinctSites P) (a) : Λ.Continuous (comb a P) :=
-  Λ.continuous_iff.2 ⟨d.joint.comb_over (fun j => (h j).1) a,
-    cls_comb (fun j => (h j).bdl) d a ▸ sum_mem fun j _ => Submodule.smul_mem _ _ (Λ.continuous_iff.1 (h j)).2⟩
-
 end Continuous
-
-theorem continuous_of_neutral (m : Λ.K (P line)) (n : Neutral (P line)) : Λ.Continuous P :=
-  Λ.continuous_iff.2 ⟨over_iff.2 ⟨m, n.1⟩, cls_of_neutral n ▸ zero_mem _⟩
 
 end Flat
 end GaussianFoundations.Points

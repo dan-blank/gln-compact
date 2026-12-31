@@ -52,7 +52,6 @@ theorem map_le_iff : Y.map f ≤ Y' ↔ ∀ x ∈ Y, f.app x ∈ Y' := by simp [
 theorem mor_iff : Flag.Mor (fun i => f i) Y.flag Y'.flag ↔ Y.map f ≤ Y' := by rw [mor_iff_mem, map_le_iff]
 theorem le_pull_iff : Z ≤ Y.pull f Y' ↔ Z ≤ Y ∧ Z.map f ≤ Y' := by rw [map_le_iff]; simp [le_iff, forall_and]
 theorem pull_le : Y.pull f Y' ≤ Y := (le_pull_iff.1 le_rfl).1
-theorem map_pull : (Y.pull f Y').map f = Y.map f ⊓ Y' := ext_mem (by simp only [mem_map, mem_pull, mem_inf]; grind)
 @[gcongr] theorem map_mono (h : Y ≤ Z) : Y.map f ≤ Z.map f := map_le_iff.2 fun _ m => app_mem_map f (h m)
 @[gcongr] theorem pull_mono (h : Y ≤ Z) (k : Y' ≤ Z') : Y.pull f Y' ≤ Z.pull f Z' := fun _ m => mem_pull.2 ((mem_pull.1 m).imp (h ·) (k ·))
 @[gcongr] theorem prod_mono (h : Y ≤ Z) (k : Y' ≤ Z') : Y.prod Y' ≤ Z.prod Z' := fun _ m => mem_prod.2 ((mem_prod.1 m).imp (h ·) (k ·))
@@ -100,9 +99,6 @@ theorem prod_add_prod : Y.prod Y' + Z.prod Z' = (Y + Z).prod (Y' + Z') := State.
 theorem shift_shift (h : 0 ≤ a) (k : 0 ≤ b) : Y + a • 1 + b • 1 = Y + (a + b) • 1 :=
   State.ext (by simp only [flag_add, flag_smul_one, h, k, add_nonneg h k, Y.isState.add_one_add_one])
 
-theorem shift_add : Y + b • 1 + Z = Y + Z + b • 1 :=
-  State.ext (by simp only [← max_smul (a := b), flag_add, flag_smul_one (le_max_right b 0), Y.isState.add_one_add Z.isState])
-
 theorem add_smul_one_le_iff : Y + b • 1 ≤ Z + b • 1 ↔ Y ≤ Z :=
   ⟨fun h => le_iff_mor.2 (mor_of_shift (f := .id A) (Y := Y) (Y' := Z) (b := b) (le_iff_mor.1 h)), (add_le_add · le_rfl)⟩
 
@@ -145,13 +141,6 @@ theorem shift_sup : Y ⊔ Z + b • 1 = (Y + b • 1) ⊔ (Z + b • 1) := by
   refine le_antisymm ?_ (by simp [add_smul_one_le_iff])
   rw [← e, add_smul_one_le_iff]
   simpa [add_smul_one_le_iff] using e.ge
-
-theorem shift_inf : Y ⊓ Z + b • 1 = (Y + b • 1) ⊓ (Z + b • 1) := by
-  obtain ⟨X, e⟩ := exists_shift (b := b) (Y := (Y + b • 1) ⊓ (Z + b • 1))
-    (le_inf (le_sup_right.trans sup_le_add) (le_sup_right.trans sup_le_add))
-  refine le_antisymm (by simp [add_smul_one_le_iff]) ?_
-  rw [← e, add_smul_one_le_iff]
-  simpa [add_smul_one_le_iff] using e.le
 
 theorem map_eq_moveBy (e : ∀ i, A i ≃+ B i) (h : ∀ i x, f i x = e i x) : Y.map f = Y.moveBy e := ext_mem fun x => by
   rw [mem_moveBy (fun i => (e i).symm) (by simp), mem_map]
@@ -252,23 +241,6 @@ theorem gap_eq_zero : Y.gap Z = 0 ↔ Y ≤ Z :=
 theorem gap_sup_le (X Y Z : φ.State A) : (X ⊔ Y).gap Z ≤ X.gap Z + Y.gap Z := by
   grw [← gap_mono (le_refl X) (le_sup_right (a := Y) (b := Z))]
   simp [gap, sup_assoc]
-
-theorem gap_triangle (X Y Z : φ.State A) : X.gap Z ≤ X.gap Y + Y.gap Z := by
-  grw [← gap_mono (le_refl X) (le_sup_left (a := Y) (b := Z)), gap_mono (le_sup_left (a := X) (b := Y)) (le_refl Z)]
-  simp [gap, sup_assoc]
-
-theorem gap_inf_le (X Y Z : φ.State A) : X.gap (Y ⊓ Z) ≤ X.gap Y + X.gap Z := by
-  grw [← gap_mono (inf_le_left (a := X) (b := Y)) (le_refl Z)]
-  simp [gap_eq, inf_assoc]
-
-theorem gap_map_le (Y Z : φ.State A) (f : A.Hom B) : (Y.map f).gap (Z.map f) ≤ Y.gap Z := by
-  have : Y ⊓ Z ≤ Y.pull f (Z.map f) := le_pull_iff.2 ⟨inf_le_left, map_mono inf_le_right⟩
-  rw [gap, gap_eq]
-  linarith [dim_split Y f (Z.map f), dim_mono this]
-
-theorem sqDist_shear_le_gap (h : Y ≤ b • 1) (hb : 0 ≤ b) (f : A.Hom B) (Z : φ.State B) :
-    ((Y.prod Z).flag.move fun i => gate (f i)).sqDist₂ (Y.prod Z).flag ≤ 2 * b * (Y.map f).gap Z := by
-  simpa only [map_coprod, map_id, gap] using sqDist_shear_le_dim h hb f Z
 
 @[simp] theorem bot_prod_bot : (⊥ : φ.State A).prod (⊥ : φ.State B) = ⊥ := State.ext Flag.zero_oplus_zero
 protected theorem pair_comm (Y Z : φ.State A) : Y.pair Z = Z.pair Y := Flag.pair_comm ..

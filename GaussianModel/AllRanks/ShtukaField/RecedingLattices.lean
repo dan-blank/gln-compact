@@ -79,6 +79,4 @@ def degree (g : GL (Fin n) 𝔸) (ψ : ContinuousProfile n) : ℝ := (∑ t ∈ 
 theorem degree_eq {ψ : ContinuousProfile n} {S : Finset (Fin n → ℚ)} (l : ∀ t, ψ (address g t) ≠ 0 → t ∈ S) : degree g ψ = (∑ t ∈ S, max (ψ (address g t)) 0) / density g :=
   congrArg (· / _) (Finset.sum_subset (fun t m => l t (mem_vectors.1 m)) (by simp +contextual))
 
-theorem degree_nonneg (g : GL (Fin n) 𝔸) (ψ : ContinuousProfile n) : 0 ≤ degree g ψ := div_nonneg (by positivity) (density_pos g).le
-
 end Grand.Far

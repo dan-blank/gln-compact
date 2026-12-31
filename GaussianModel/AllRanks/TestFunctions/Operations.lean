@@ -76,13 +76,6 @@ theorem ofCells_eq_zero {x} (m : finite x ∉ lattice ι d) : ofCells d f x = 0 
   classical
   rw [ofCells_eq, sum_apply]; exact Finset.sum_eq_zero fun t _ => ite_eq_right fun k => m (mem_of_cellPoint k.2)
 
-theorem seminorm_ofCells_le (h : d ≠ 0) {B : ℝ} (b : ∀ t, Schwartz.size k (f t) ≤ B) : (ofCells d f).seminorm k ≤ B := seminorm_le_iff.2 fun y => by
-  by_cases m : y ∈ lattice ι d
-  · obtain ⟨t, m, -⟩ := existsUnique_cellPoint h m M
-    rw [show (ofCells d f).slice y = f t from SchwartzMap.ext fun u => ofCells_apply f h (x := vec u y) m]; exact b t
-  · rw [show (ofCells d f).slice y = 0 from SchwartzMap.ext fun u => ofCells_eq_zero f (x := vec u y) m, Schwartz.size_zero]
-    exact (Schwartz.size_nonneg ..).trans (b 0)
-
 theorem level_ofCells_one : (ofCells 1 f).level ∣ M := by
   classical
   rw [ofCells_eq, one_mul]; exact level_sum_dvd fun t _ => level_cell_dvd _ (one_le_lattice (NeZero.ne M) (cellPoint_mem t)) dvd_rfl

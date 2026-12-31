@@ -45,10 +45,4 @@ theorem exists_rational {α : Place ℚ → Multiset ℂ} (r : LanglandsGroupThe
 theorem exists_rational_forms {α : Place ℚ → Multiset ℂ} (r : LanglandsGroupTheory.Represents Θ α) : ∃ l : Multiset Q.Form, ∀ᶠ p in cofinite, α p = Q.params l (ResidueFieldSize p) :=
   (exists_rational h K r).imp fun _ => And.right
 
-theorem represents_of_mem {l : Multiset Q.Form} (r : LanglandsGroupTheory.Represents Θ fun p : Place ℚ => Q.params l (ResidueFieldSize p)) {π : Q.Form} (m : π ∈ l) :
-    LanglandsGroupTheory.Represents Θ fun p : Place ℚ => Q.α π (ResidueFieldSize p) := by
-  obtain ⟨l', all, e⟩ := exists_rational h K r
-  obtain rfl : l = l' := AutomorphicGLn.Converse.Rational.params_injective K.1 (SteinbergRankThree.Full.Cases.large_iff.1 (SteinbergRankThree.Full.Cases.large_place.2 e))
-  exact all π m
-
 end FormsAsCovers.Close

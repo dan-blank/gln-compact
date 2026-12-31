@@ -178,11 +178,6 @@ theorem eq_test (a : IsAlong E) (core : Scales.Lies x.core E) (inner : Scales.Li
   exact ((s.works _).inner (lies_copy c s.core core) (lies_copy c s.inner inner)).trans (congrArg _ (funext fun a => Eq.trans (by
     simp only [Large.chi, show (Lift.partAlongDirection F).obj.hl a = F.obj.hl a from funext fun _ => Large.cohomologyLength_congr₂ ((ObjectProperty.ι _).mapIso i) ..]) ((c.chi a).trans (one_mul _))))
 
-theorem limit_tilt (l : Scales.Lies x.core E) (t K μ : ℝ) (p) :
-    limitTest (fun _ F => t * (K * x.value k F) - μ * Lift.lean p F) V E = t * (K * lastValue k x V E) - μ * Lift.lean p E :=
-  ((((s.tendsto l).const_mul K).const_mul t).sub (tendsto_nhds_of_eventually_eq ((Lift.Worlds.eventually_copy E).mono fun _ c => by
-    simp [Lift.lean, Lift.charge, c.chi]))).limUnder_eq
-
 end Serves
 end
 

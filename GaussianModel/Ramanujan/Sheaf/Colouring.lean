@@ -74,10 +74,6 @@ def map : Colouring π 𝒞 (E.map T) :=
         rw [secHom_secIso, secHom_secIso_assoc, inv_hom_app_assoc, inv_hom_app, Category.comp_id]
         exact _ ≫= (T.map_comp ..).symm.trans ((T.congr_map (c.isMap h hu B)).trans (T.map_comp ..)) }
 
-theorem map_e [E.RegularNear π.Z] (V : π.Compact) (B : 𝒞) :
-    (c.map T).e V B ≫ (E.secIso V.V T).hom = (E.secIso V.V T).hom ≫ (mapCoefficientsFunctor _ T).map (c.e V B) := by
-  simp only [map, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-
 end GrMod.Colouring
 end
 end RamanujanBound

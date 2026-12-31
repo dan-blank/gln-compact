@@ -90,24 +90,6 @@ variable {L : Set ℂ} {s t : ι → ℂ}
 theorem bdd_extend (h : Bdd (dom n) w fun i => ⇑(W i)) (c : IsCompact L) (z : ∀ b ∈ L, b ≠ 0) (m : ∀ i, t i ∈ L) :
     Bdd (dom n) w fun i => ⇑(extend (t i) (W i)) := (bdd_joint h).slice isOpen_dom c z m
 
-theorem bdd_extend_sub (h : Bdd (dom n) w fun i => ⇑(W i)) (c : IsCompact L) (v : Convex ℝ L) (z : ∀ b ∈ L, b ≠ 0)
-    (ms : ∀ i, s i ∈ L) (mt : ∀ i, t i ∈ L) :
-    Bdd (dom n) (fun i => ‖s i - t i‖ * w i) fun i => ⇑(extend (s i) (W i) - extend (t i) (W i)) := by
-  refine Bdd.coind (α := {F : ι → ℂ × Point n → ExteriorFockSpace (Idx n) // Bdd ({b : ℂ | b ≠ 0} ×ˢ dom n) w F})
-    (fun F i x => F.1 i (s i, x) - F.1 i (t i, x)) (fun ⟨F, f⟩ => ⟨isOpen_dom, ?_, fun K k l => ?_⟩)
-    (fun ⟨F, f⟩ u => ⟨⟨_, f.der (0, u)⟩, fun i x hx => ?_⟩) ⟨_, bdd_joint h⟩
-  · exact ((f.slice isOpen_dom c z ms).sub (f.slice isOpen_dom c z mt)).base.smooth
-  · obtain ⟨C, d⟩ := f.fderiv_le (c.prod k) (prod_mono z l)
-    refine ⟨|C|, abs_nonneg C, fun i x hx => ?_⟩
-    have sub : L ×ˢ {x} ⊆ L ×ˢ K := prod_mono le_rfl (singleton_subset_iff.2 hx)
-    refine ((v.prod (convex_singleton x)).norm_image_sub_le_of_norm_fderiv_le (f := F i)
-      (fun y m => f.base.diff i (prod_mono z l (sub m))) (fun y m => d i y (sub m)) (x := (t i, x)) (y := (s i, x))
-      ⟨mt i, rfl⟩ ⟨ms i, rfl⟩).trans ?_
-    grw [le_abs_self C]
-    simp [abs_mul, mul_assoc, mul_comm]
-  have d {b} (m : b ∈ L) := (f.base.diff i (x := (b, x)) ⟨z b m, hx⟩).hasFDerivAt.comp x (hasFDerivAt_prodMk_right b x)
-  exact congrArg (· u) ((d (ms i)).sub (d (mt i))).fderiv
-
 lemma βC_retract {x : Point n} (hx : x ∈ dom n) (z : b ≠ 0) (i) : βC i (retract b x) = βC i x - yAt x * qC i x := by
   refine Thom.βC_of (s := fun i => βC i x - yAt x * qC i x) (retract_mem hx z) ?_ i
   have o : (fun i => βC i x - yAt x * qC i x) ⬝ᵥ x.2.1 = 0 := Thom.drop_dot hx

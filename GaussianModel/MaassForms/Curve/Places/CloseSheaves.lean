@@ -39,11 +39,6 @@ protected theorem move (g) : Close ε (move g F) (move g G) := ⟨by simp [h.1],
 protected theorem left (κ : Type) [Finite κ] : Close (Nat.card κ * ε) (F.left κ) (G.left κ) :=
   ⟨by simp [h.1], by rw [len_left, len_left, ← mul_add]; gcongr; exact h.2⟩
 
-theorem H0_le (w) : H0 ⊥ F w ≤ H0 ⊥ G w + ε := by
-  have := H0_subadd bot_le (le_sup_right (a := F) (b := G)) w
-  rw [H0_torsion (le_sup_right (a := F)) (by simp [h.1]), ← len] at this
-  linarith [H0_sub_le bot_le (le_sup_left (a := F) (b := G)) w, h.len_le]
-
 end Close
 
 protected theorem Close.pow {I J : Ω.Sheaf Unit} (h : Close ε I J) (κ : Type) [Finite κ] : Close (Nat.card κ * ε) (I.pow κ) (J.pow κ) :=

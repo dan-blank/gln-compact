@@ -38,9 +38,6 @@ theorem length_mono (l : A ⊆ A') (k : θ ≤ θ') (h : D ≤ D') : S.length A 
   rw [length_eq, length_eq, ← d.len_map]
   exact ENNReal.toReal_mono (ne_top le_rfl) (S.G.mono (by simpa [im] using im_le d.mem D) (null_mono l k))
 
-theorem length_le {a b : ℝ} (p : 0 < a) (q : 0 < b) : S.length A θ (a, b) ≤ S.vol * (a * b) ^ S.d :=
-  ENNReal.toReal_le_of_le_ofReal (by have := S.vol_pos; positivity) ((S.G.anti_right bot_le).trans (S.len_eq p q).le)
-
 theorem IsMonomial.mul (h : S.IsMonomial f) (k : S.IsMonomial g) : S.IsMonomial (f * g) :=
   ⟨fun γ => by rw [smul_mul', h.scalar, k.scalar], fun ne => by rw [← map_pow, (h.comm g).mul_pow, map_mul, map_pow, map_pow, h.root ne, k.root ne]⟩
 
@@ -155,27 +152,5 @@ theorem trade (h : S.HasMonomials) (pw : 0 < w) (y : Bool) : ∃ β ∈ 𝓝 (1 
   replace key := ENNReal.toReal_mono (ne_top le_rfl) ((S.G.triangle ..).trans ((add_le_add (gen a b (by linarith) pb).le key).trans (zero_add _).le))
   rw [im, (IsDenom.theta (by cases y <;> simp [bidegree, Prod.le_def, pos])).len_map, ← length_eq, ← length_eq] at key
   exact key.trans (length_mono le_rfl le_rfl ((add_le_add l le_rfl).trans (by cases y <;> constructor <;> simp [bidegree] <;> linarith)))
-
-theorem length_le_trade (h : S.HasMonomials) {c : ℝ} (big : 1 < c) (y : Bool) : ∃ β ∈ 𝓝 (1 : Label n), ∀ θ, ∃ t₀ > 0, ∀ A ⊆ β, ∀ a ≥ 0, ∀ b > 0,
-    S.length A θ (bidegree y a b) ≤ S.length A θ (bidegree y t₀ (b + c * a)) := by
-  obtain ⟨w, pw, one, small⟩ : ∃ w > (0 : ℝ), w < 1 ∧ 1 + w + c * w < c :=
-    ((eventually_lt_nhds one_pos).and ((Continuous.tendsto (by fun_prop) 0).eventually_lt_const (by simpa))).exists_gt
-  refine (trade h pw y).imp fun β k => ⟨k.1, fun θ => ?_⟩
-  obtain ⟨N, step, pos⟩ := ((k.2 θ).and (eventually_gt_atTop 0)).exists
-  refine ⟨w * N + N, by positivity, fun A sub a => ?_⟩
-  have mono {a b a' b' : ℝ} (p : a ≤ a') (q : b ≤ b') : S.length A θ (bidegree y a b) ≤ S.length A θ (bidegree y a' b') :=
-    length_mono le_rfl le_rfl (by cases y <;> simp [bidegree, p, q])
-  have p : 0 < w * N := by positivity
-  obtain ⟨k, l⟩ := Archimedean.arch a (mul_pos (sub_pos.2 one) (Nat.cast_pos.2 pos))
-  induction k generalizing a with
-  | zero => exact fun pa b _ => mono (l.trans (by rw [zero_smul]; positivity)) (by nlinarith)
-  | succ k i =>
-    refine fun pa b pb => (le_or_gt a (w * N + N)).elim (mono · (by nlinarith)) fun large => ?_
-    refine (sub_add_cancel a N ▸ step A sub (a - N) b (by linarith) pb).trans ((i _ (by rw [succ_nsmul] at l; linarith) (by linarith) _ (by positivity)).trans (mono le_rfl ?_))
-    linarith [mul_le_mul_of_nonneg_right small.le N.cast_nonneg]
-
-theorem finite_rank (h : S.HasMonomials) : ∃ β ∈ 𝓝 (1 : Label n), ∀ θ, ∃ μ, ∀ a > 0, ∀ b > 0, S.length β θ (a, b) ≤ μ * (b + 2 * a) ^ S.d :=
-  (length_le_trade h one_lt_two true).imp fun β k => ⟨k.1, fun θ => let ⟨t₀, p, l⟩ := k.2 θ
-    ⟨S.vol * t₀ ^ S.d, fun a pa b pb => (l β le_rfl a pa.le b pb).trans ((length_le p (by positivity)).trans_eq (by rw [mul_pow, mul_assoc]))⟩⟩
 
 end FormsAsCovers.Blur.Diagonal.Square

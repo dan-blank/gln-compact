@@ -95,11 +95,6 @@ theorem T_sup_K (p : Profile φ) (m : mass φ ≤ w) : F.T w ⊔ F.K φ = ⊤ :=
   · simpa using F.K_T_sup_K .zero p p.1 m l
   · simp [F.T_of_width_le l]
 
-theorem tendsto_K {β : Type*} {l : Filter β} {f : β → Posn → ℝ} (p : Profile φ) (q : ∀ᶠ n in l, Profile (f n))
-    (t : Tendsto (fun n => ∫ σ, |f n σ - φ σ|) l (𝓝 0)) : Tendsto (fun n => F.K (f n)) l (𝓝 (F.K φ)) :=
-  tendsto_iff_dist_tendsto_zero.2 <| squeeze_zero' (.of_forall fun _ => dist_nonneg)
-    (q.mono fun _ q => (le_div_iff₀' F.width_pos).2 (F.dist_K_le q p)) (by simpa using t.div_const F.width)
-
 theorem corank_sup_kernel_pow (p : Profile φ) (m : mass φ ≤ F.width) (o : On F.sitesᶜ A) :
     F.width * (Nat.card ι - rk (A ⊔ (F.K φ).pow ι)) = mass φ * (Nat.card ι - rk A) := by
   rw [rk_sup_pow (F.indep_K o φ)]; linear_combination (rk A - Nat.card ι) * F.rk_K p m
@@ -132,21 +127,6 @@ theorem le_rk_marked (o : ∀ a ∈ s, On F.sitesᶜ (A a)) (n : 0 ≤ w) (l : w
     have := (rk_sup_add_inf (A a ⊔ (F.K (φ a)).pow ι) (F.marked s φ A w)).ge.trans (add_le_add_left (rk_le_card _) _)
     linarith [ih p.2 o.2, F.corank_sup_kernel_pow_le p.1 o.1, mul_le_mul_of_nonneg_left this F.width_pos.le]
 
-theorem K_sum_le (m : a ∈ s) : F.K (∑ a ∈ s, φ a) ≤ F.K (φ a) := F.K_anti (p a m) (.sum p) (Finset.single_le_sum (f := φ) (fun a m => (p a m).1) m)
-
-theorem K_T_le_marked : (F.K (∑ a ∈ s, φ a) ⊓ F.T w).pow ι ≤ F.marked s φ A w :=
-  le_inf (pow_mono inf_le_right) (Finset.le_inf fun _ m => le_sup_of_le_right (pow_mono (inf_le_left.trans (F.K_sum_le p m))))
-
-theorem marked_sup_K (q : Profile ψ) (e : ∀ a ∈ s, φ a ⊓ ψ = 0) (m : ∑ a ∈ s, mass (φ a) + mass ψ ≤ w) (l : w ≤ F.width) :
-    F.marked s φ A w ⊔ (F.K ψ).pow ι = ⊤ := by
-  have r := Profile.sum p; have z := sum_inf_eq_zero q.1 e
-  rw [← mass_sum p] at m
-  have := F.K_T_sup r q (by rwa [sup_eq_add z, mass_add r q]) l
-  rw [z, K_zero, top_inf_eq] at this
-  refine top_unique (le_trans ?_ (sup_le_sup_right (F.K_T_le_marked p) _))
-  rw [← pow_sup, ← pow_top, ← F.T_sup_K q (w := w) (by linarith [r.mass_nonneg])]
-  exact pow_mono (sup_le (this.ge.trans (sup_le_sup_left inf_le_left _)) le_sup_right)
-
 variable (d : (s : Set α).Pairwise fun a b => φ a ⊓ φ b = 0)
 include d
 
@@ -158,29 +138,6 @@ theorem K_sum : F.K (∑ a ∈ s, φ a) = s.inf fun a => F.K (φ a) := by
     rw [Finset.sum_cons, Finset.inf_cons, ← ih p.2 (d.mono (by simp)), F.K_add p.1 (.sum p.2)]
     exact (inf_comm ..).trans (sum_inf_eq_zero p.1.1 fun b m => d (by simp [m]) (by simp) (by grind))
 
-theorem rk_marked_any (m : ∑ a ∈ s, mass (φ a) ≤ w) (l : w ≤ F.width) :
-    F.width * rk (F.marked s φ A w) = Nat.card ι * w - ∑ a ∈ s, F.width * (Nat.card ι - rk (A a ⊔ (F.K (φ a)).pow ι)) := by
-  induction s using Finset.cons_induction with
-  | empty => simp [marked, mul_left_comm, F.rk_T m l]
-  | cons a s n ih =>
-    simp only [Finset.forall_mem_cons, Finset.sum_cons] at p m
-    rw [marked, Finset.inf_cons, inf_left_comm, ← marked, Finset.sum_cons, inf_comm]
-    have := congrArg (F.width * ·) (rk_sup_add_inf (F.marked s φ A w) (A a ⊔ (F.K (φ a)).pow ι))
-    rw [sup_left_comm, F.marked_sup_K p.2 p.1 (fun b m => d (by simp [m]) (by simp) (by grind)) (by linarith) l, sup_top_eq, rk_top] at this
-    linarith [ih p.2 (d.mono (by simp)) (by linarith [p.1.mass_nonneg])]
-
-theorem rk_marked (o : ∀ a ∈ s, On F.sitesᶜ (A a)) (m : ∑ a ∈ s, mass (φ a) ≤ w) (l : w ≤ F.width) :
-    F.width * rk (F.marked s φ A w) = Nat.card ι * w - ∑ a ∈ s, mass (φ a) * (Nat.card ι - rk (A a)) := by
-  rw [F.rk_marked_any p d m l, Finset.sum_congr rfl fun a k =>
-    F.corank_sup_kernel_pow (p a k) (((Finset.single_le_sum (fun a m => (p a m).mass_nonneg) k).trans m).trans l) (o a k)]
-
-theorem marked_sup_K_of_mem (m : ∑ a ∈ s, mass (φ a) ≤ w) (l : w ≤ F.width) (k : a ∈ s) :
-    F.marked s φ A w ⊔ (F.K (φ a)).pow ι = A a ⊔ (F.K (φ a)).pow ι := by
-  classical
-  have := F.marked_sup_K (s := s.erase a) (A := A) (fun b m => p b (by grind)) (p a k) (fun b m => d (by grind) k (by grind))
-    ((Finset.sum_erase_add _ _ k).trans_le m) l
-  rw [← Finset.insert_erase k, marked, Finset.inf_insert, inf_left_comm, ← marked, inf_sup_assoc_of_le _ le_sup_right, this, inf_top_eq]
-
 end Factor
 
 variable (Q)
@@ -190,9 +147,6 @@ theorem exists_factor_eq (c : S.Countable) {n : ℕ} (p : 0 < n) : ∃ F : Q.Fac
 
 theorem exists_factor (c : S.Countable) (w : ℝ) : ∃ F : Q.Factor, w ≤ F.width ∧ Disjoint S F.sites :=
   (Q.curve.square.exists_factor c w).elim fun F h => ⟨⟨F⟩, h⟩
-
-theorem exists_factor_off (X : L.Sub ι) (w : ℝ) : ∃ F : Q.Factor, w ≤ F.width ∧ On F.sitesᶜ X :=
-  (exists_on X).elim fun _ ⟨c, o⟩ => (Q.exists_factor c w).imp fun _ h => ⟨h.1, On.compl o h.2.symm⟩
 
 instance : Nonempty Q.Factor := (Q.exists_factor countable_empty 0).nonempty
 

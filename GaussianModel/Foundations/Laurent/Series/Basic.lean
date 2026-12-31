@@ -109,9 +109,6 @@ theorem lies_iff_coeff {S} (h : X ∈ series F) : Lies S X ↔ ∀ n, Lies S (co
 
 theorem coeff_apart (h : X ∈ series F) (a : X ⫫ z) : coeff n X ⫫ z := a.of fun g e => by rw [← coeff_smul h, e]
 
-theorem commute_of_coeff (h : X ∈ series F) (k : Y ∈ series F) (e : ∀ m n, Commute (coeff m X) (coeff n Y)) : Commute X Y := by
-  obtain ⟨⟨P, rfl⟩, Q, rfl⟩ := And.intro h k; exact (Formal.commute (by simpa using e)).map of
-
 def Val (a : ℝ) : AddSubgroup (Ser F) where
   carrier := {X | X ∈ series F ∧ ∀ n : ℤ, n < a → coeff n X = 0}
   zero_mem' := by simp
@@ -130,7 +127,6 @@ protected theorem Val.series (h : X ∈ Val a) : X ∈ series F := (mem_val.1 h)
 theorem Val.coeff_eq_zero (h : X ∈ Val a) (l : n < a) : coeff n X = 0 := (mem_val.1 h).2 n l
 theorem Val.coeff_eq (h : X - Y ∈ Val a) (l : n < a) : coeff n X = coeff n Y := by simpa [sub_eq_zero] using Val.coeff_eq_zero h l
 theorem Val.mono (h : X ∈ Val a) (l : b ≤ a) : X ∈ Val b := mem_val.2 ⟨Val.series h, fun _ k => Val.coeff_eq_zero h (k.trans_le l)⟩
-theorem val_antitone : Antitone (Val (F := F)) := fun _ _ l _ h => Val.mono h l
 theorem exists_val (h : X ∈ series F) : ∃ n : ℤ, X ∈ Val n := by obtain ⟨P, rfl⟩ := h; exact ⟨P.order, by simp [of_mem_val, Formal.mem_order]⟩
 
 theorem Val.succ_of_lt (h : X ∈ Val a) (l : n < a) : X ∈ Val (n + 1) := Val.mono (a := ⌈a⌉) (by simpa) (mod_cast Int.lt_ceil.2 l)
@@ -216,7 +212,6 @@ def mk (m : ℤ) (f : ℤ → F) : Ser F := of (.ofSuppBddBelow (fun n => if m �
 @[simp] theorem mk_mem_series {f : ℤ → F} : mk m f ∈ series F := of_mem_series _
 @[simp] theorem mk_mem_val {f : ℤ → F} : mk m f ∈ Val m := mem_val.2 ⟨mk_mem_series, by simp; grind⟩
 @[simp] theorem smul_mk {f : ℤ → F} : g • mk m f = mk m (g • f) := ext (by simp) (by simp) (by simp)
-theorem mk_apart {f : ℤ → F} (h : f ⫫ z) : mk m f ⫫ z := h.of (by simp +contextual)
 theorem exists_coeff_eq {f : ℤ → F} (h : ∀ n : ℤ, n < a → f n = 0) : ∃ X ∈ Val a, ∀ n, coeff n X = f n :=
   ⟨mk ⌈a⌉ f, val_ceil (F := F) a ▸ mk_mem_val, by simp +contextual [Int.lt_ceil, h]⟩
 

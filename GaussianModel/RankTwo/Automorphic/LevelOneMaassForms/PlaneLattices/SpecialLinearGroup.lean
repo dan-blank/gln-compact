@@ -19,7 +19,6 @@ variable {g h} in
 theorem ext_entries (a : g 0 0 = h 0 0) (b : g 0 1 = h 0 1) (c : g 1 0 = h 1 0) (d : g 1 1 = h 1 1) : g = h := by
   ext i j; fin_cases i <;> fin_cases j <;> assumption
 theorem upper_inv (x : R) : (upper x)⁻¹ = upper (-x) := inv_eq_of_mul_eq_one_right (by simp [← upper_add])
-theorem lower_inv (x : R) : (lower x)⁻¹ = lower (-x) := inv_eq_of_mul_eq_one_right (by simp [← lower_add])
 def quarter : SL(2, R) := ⟨!![0, -1; 1, 0], by simp⟩
 @[simp] theorem coe_quarter : (quarter : SL(2, R)).1 = !![0, -1; 1, 0] := rfl
 end
@@ -37,15 +36,6 @@ theorem exists_dil (p : 0 < r) : ∃ t > 0, r = t ^ 2 ∧ (dil r).1 = !![t, 0; 0
 theorem dil_mul (a : 0 < r) (b : 0 < s) : dil (r * s) = dil r * dil s := by
   entries [coe_dil, a, b, a.le]; ring
 theorem dil_inv (a : 0 < r) : dil r⁻¹ = (dil r)⁻¹ := eq_inv_of_mul_eq_one_left (by simp [← dil_mul, a, a.ne'])
-theorem continuousOn_dil : ContinuousOn dil (Set.Ioi 0) := by
-  refine IsInducing.subtypeVal.continuousOn_iff.2 (continuousOn_pi.2 fun i => continuousOn_pi.2 fun j r (p : 0 < r) => ContinuousAt.continuousWithinAt ?_)
-  fin_cases i <;> fin_cases j <;> simp [dil] <;> fun_prop (disch := positivity)
-theorem dil_mul_upper (a : 0 < r) (x) : dil r * upper x = upper (r * x) * dil r := by
-  obtain ⟨t, p, rfl, e⟩ := exists_dil a
-  entries [e]; field_simp
-theorem lower_mul_dil (a : 0 < r) (x) : lower x * dil r = dil r * lower (r * x) := by
-  obtain ⟨t, p, rfl, e⟩ := exists_dil a
-  entries [e]; field_simp
 theorem dil_mul_quarter (a : 0 < r) : dil r * quarter = quarter * (dil r)⁻¹ := by entries [coe_dil a]
 
 def rot (θ : ℝ) : G := ⟨!![θ.cos, -θ.sin; θ.sin, θ.cos], by simp [← sq]⟩
@@ -96,15 +86,11 @@ theorem size_mul_le (g h : G) : size (g * h) ≤ size g * size h := nrm_mul_le .
 @[simp] theorem size_upper (x : ℝ) : size (upper x) = 2 + |x| := by simp [size_eq]; ring
 @[simp] theorem size_lower (x : ℝ) : size (lower x) = 2 + |x| := by simp [size_eq]; ring
 @[simp] theorem size_mul_quarter (g : G) : size (g * quarter) = size g := by simp [size_eq, Matrix.mul_apply]; ring
-theorem size_dil (p : 0 < r) : size (dil r) = √r + (√r)⁻¹ := by simp [size_eq, coe_dil p, abs_of_nonneg]
 theorem move_nonneg (g : G) : 0 ≤ move g := nrm_nonneg _
 @[simp] theorem move_one : move 1 = 0 := by simp [move_eq]
 @[simp] theorem move_inv (g : G) : move g⁻¹ = move g := by simp [move_eq, adjugate_fin_two]; ring
 @[simp] theorem move_upper (x : ℝ) : move (upper x) = |x| := by simp [move_eq]
 @[simp] theorem move_lower (x : ℝ) : move (lower x) = |x| := by simp [move_eq]
-theorem move_mul_le (g h : G) : move (g * h) ≤ move g + move h + move g * move h := by
-  rw [move, show (g * h).1 - 1 = g.1 - 1 + (h.1 - 1) + (g.1 - 1) * (h.1 - 1) by change g.1 * h.1 - 1 = _; noncomm_ring]
-  grw [nrm_add_le, nrm_add_le, nrm_mul_le]; rfl
 theorem move_conj_le (g h : G) : move (g * h * g⁻¹) ≤ size g ^ 2 * move h := by
   have e : g.1 * g⁻¹.1 = 1 := congrArg Subtype.val (mul_inv_cancel g)
   rw [move, show (g * h * g⁻¹).1 - 1 = g.1 * (h.1 - 1) * g⁻¹.1 by rw [mul_sub, sub_mul, mul_one, e]; rfl]
@@ -117,12 +103,6 @@ theorem isCompact_size_le (R : ℝ) : IsCompact {g : G | size g ≤ R} :=
   have e : IsClosedEmbedding fun (g : G) (i j : Fin 2) => g i j := SpecialLinearGroup.isClosedEmbedding_val
   (e.isCompact_preimage (isCompact_closedBall 0 R)).of_isClosed_subset (isClosed_le continuous_size continuous_const) fun g h =>
     mem_closedBall_zero_iff.2 ((pi_norm_le_iff_of_nonempty _).2 fun i => (pi_norm_le_iff_of_nonempty _).2 fun j => (abs_le_size g i j).trans h)
-
-theorem nhds_one_basis : (𝓝 (1 : G)).HasBasis (0 < ·) fun ε : ℝ => {g | move g ≤ ε} := ⟨fun s => by
-  refine ⟨fun h => ?_, fun ⟨ε, p, h⟩ => mem_of_superset ((continuous_move.tendsto' 1 0 move_one).eventually (eventually_le_nhds p)) h⟩
-  have e : IsClosedEmbedding fun (g : G) (i j : Fin 2) => g i j := SpecialLinearGroup.isClosedEmbedding_val
-  obtain ⟨ε, p, h⟩ := (e.isInducing.basis_nhds Metric.nhds_basis_closedBall).mem_iff.1 h
-  exact ⟨ε, p, fun g m => h ((dist_pi_le_iff p.le).2 fun i => (dist_pi_le_iff p.le).2 fun j => (abs_le_nrm (g.1 - 1) i j).trans m)⟩⟩
 
 abbrev Plane := Fin 2 → ℝ
 
@@ -152,8 +132,6 @@ theorem angle_horo (h : y ≠ 0) (θ) : angle (horo y θ) = θ := by
   have : 0 < g 0 1 ^ 2 + g 1 1 ^ 2 := sq_pos_of_ne (mark_ne_zero g)
   have d := det_eq g
   entries [coe_horo (mark_ne_zero g), mark, angle] <;> field_simp <;> grind
-theorem angle_mul_lower (g : G) (θ) : angle (g * lower θ) = angle g + θ := by
-  simpa [horo_add] using angle_horo (mark_ne_zero g) (angle g + θ)
 @[fun_prop] theorem continuous_mark : Continuous mark := by unfold mark; fun_prop
 @[fun_prop] theorem continuous_angle : Continuous angle := .div (by fun_prop) (by fun_prop) fun g => (sq_pos_of_ne (mark_ne_zero g)).ne'
 theorem measurable_horo : Measurable fun z : Plane × ℝ => horo z.1 z.2 := by

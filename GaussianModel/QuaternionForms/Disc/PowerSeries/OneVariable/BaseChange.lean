@@ -51,8 +51,6 @@ end
 
 variable {K : RIdeal (𝒪 E)⟦X⟧} {p : κ → 𝒪 E} {b : κ → (𝒪 E)⟦X⟧} {f : (𝒪 E)⟦X⟧}
 
-theorem small [VComplete E] (h : IsBasisMod C K p b) : Small h := fun _ _ _ => tendsto_rem h
-
 variable [VComplete E] [UniformSpace W] [IsUniformAddGroup W] [IsTopologicalRing W] [CompleteSpace W] [T2Space W] [Bounded W]
   (h : Division f p b) (φ : 𝒪 E →+* W) (c : Continuous φ)
 include h c
@@ -96,10 +94,6 @@ theorem eq_zero_of_tendsto {z : 𝒪 E} {c : ℕ → 𝒪 E} (l : ∀ n, len (c 
 
 theorem firm_bot_mvPowerSeries : IsStronglyClosed (⊥ : RIdeal (MvPowerSeries σ (𝒪 E))) := fun z c u l m t => (Submodule.mem_bot _).2 <| ext fun n =>
   eq_zero_of_tendsto l (by simpa [(Submodule.mem_bot _).1 (m _)] using (tendsto_iff_coeff_tendsto ..).1 t n)
-
-theorem firm_of_isBasisMod [VComplete E] {K : RIdeal (𝒪 E)⟦X⟧} {p : κ → 𝒪 E} {b} (h : IsBasisMod PowerSeries.C K p b) : IsStronglyClosed K := fun z c u l m t =>
-  h.rem_eq_zero.1 <| funext fun i => eq_zero_of_tendsto l <| by
-    simpa [comp_def, h.rem_eq_zero.2 (m _), show ∀ a, h.rem (z * C a) i = _ from (h.rem_mul z · i)] using (((small h).continuous i).tendsto 0).comp t
 
 variable {J : RIdeal (MvPowerSeries σ (𝒪 E))}
 

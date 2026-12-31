@@ -187,22 +187,6 @@ theorem exists_polar (pos : 0 < δ) (k : ℕ) : ∃ n e, ∀ᶠ M : ℕ in atTop
   (G.exists_polar_under big maj pos k).imp fun _ => .imp fun _ k => k.mono fun _ k w p => (k w p).imp fun _ => .imp_right <| .imp_right <| .imp fun _ k _ _ _ _ _ box about =>
     k box box.shape.convex le_rfl (.of_nonneg (by simpa using smul_nonneg (half_pos p).le about.nonneg)) about
 
-theorem exists_polar_box (pos : 0 < δ) : ∃ n e, ∀ᶠ M : ℕ in atTop, ∀ w > 0, ∃ Z, 0 ≤ Z ∧ Dominates (δ • U) Z ∧ ∃ N : ℝ, ∀ ⦃H⦄ ⦃h F : Deg H⦄ ⦃g : ℕ⦄ ⦃t : Fin r → ℝ⦄ ⦃v⦄,
-    N ≤ g → (∀ j, N ≤ t j) → IsConvex v → 0 ≤ v → X.Effective (w • h.1 + (g : ℝ) • f - v) → h.1 = U + ((g : ℝ) • f + ∑ j, t j • s j) + v → F.1 = (M * g : ℝ) • f →
-      ∃ m : Z ∈ Deg H, Nonempty (Polar X n e w h F ⟨Z, m⟩) := by
-  obtain ⟨k, shape, one⟩ : ∃ k, (∀ x : ℕ × (Fin r → ℝ), X.IsShape k k ((x.1 : ℝ) • f + ∑ j, |x.2 j| • s j)) ∧ 1 ≤ k :=
-    (((G.first.areShapes.smul fun _ => Nat.cast_nonneg _).add (.sum fun j => (G.segment j).areShapes.smul fun _ => abs_nonneg _)).eventually.and (eventually_ge_atTop 1)).exists
-  obtain ⟨n, e, main⟩ := G.exists_polar big maj pos k
-  refine ⟨n, e, main.mono fun M main w w0 => ?_⟩
-  obtain ⟨Z, Z0, dom, N, main⟩ := main w w0
-  refine ⟨Z, Z0, dom, |N|, fun H h F g t v fast long cv v0 eff eq => ?_⟩
-  have t0 j := (abs_nonneg N).trans (long j)
-  have fib := G.first.smul g.cast_nonneg
-  have A0 := add_nonneg fib.1 (sum_nonneg (s := univ) fun j _ => ((G.segment j).smul (t0 j)).1)
-  exact main ⟨by simpa only [abs_of_nonneg (t0 _)] using shape (g, t), le_of_abs_le fast, t, fun j => le_of_abs_le (long j), le_add_of_nonneg_left fib.1,
-    .of_nonneg (sub_nonneg.2 (le_add_of_nonneg_of_le (fun p => (majorant_pos p).le) (le_smul_of_one_le_left A0 (Nat.one_le_cast.2 one))))⟩
-    (eq ▸ .of_add (add_nonneg big.nonneg A0) w0.le fib.1 (convex_add (G.convex_box g.cast_nonneg t0) fib.convex) cv v0 (eq ▸ eff))
-
 theorem arePolar {l : Filter I} {H : I → (convex P).Convex} {h F : ∀ i, Deg (H i)} {g : I → ℕ} {A : I → P → ℝ} (box : ∀ N, ∀ᶠ i in l, X.IsBox k (g i) (A i) f s N)
     (eq : ∀ᶠ i in l, (F i).1 = (g i : ℝ) • f ∧ IsConvex ((h i).1 - U)) (about : ∀ w > 0, ∃ M > (0 : ℕ), ∀ᶠ i in l, X.IsAbout (A i) U ((M * g i : ℝ) • f) w (h i)) :
     ArePolar X l h F := fun w pos => by
@@ -218,25 +202,6 @@ theorem arePolar {l : Filter I} {H : I → (convex P).Convex} {h F : ∀ i, Deg 
 
 end IsGrid
 
-theorem IsGrid.arePolar_slow (G : X.IsGrid f s) {H : (convex P).Convex} (big : X.IsBig H) (maj : majorant ∈ Deg H) {a b : Deg H} (shape : X.AreShapes fun _ : ℕ => a.1)
-    (lo : ∑ j, s j ≤ a) (hi : a.1 ≤ c • ∑ j, s j) (e : b.1 = f) (q : ℕ) {g : ℕ → ℕ} (lim : Tendsto g atTop atTop) :
-    ArePolar X (H := fun _ => H) atTop (fun N => (convex P).polar H + N • a + q • g N • b) (g · • b) := by
-  obtain ⟨k, shape, lc, lq⟩ := (((shape.smul Nat.cast_nonneg).add (G.first.areShapes.smul (c := fun N => q * g N) fun _ => by positivity)).eventually.and
-    ((tendsto_natCast_atTop_atTop.eventually_ge_atTop c).and (eventually_ge_atTop q))).exists
-  have eq (N : ℕ) : ((convex P).polar H + N • a + q • g N • b).1 = H + ((N : ℝ) • a.1 + (q * g N : ℝ) • f) := by ext; simp [e, Tests.Space.polar]; ring
-  have s0 : 0 ≤ ∑ j, s j := sum_nonneg fun j _ => (G.segment j).1
-  refine G.arePolar big maj (k := k) (g := g) (A := fun N => (N : ℝ) • a.1 + (q * g N : ℝ) • f) (fun x => ?_)
-    (.of_forall fun N => ⟨by ext; simp [e], by rw [eq, add_sub_cancel_left]; exact (shape N).convex⟩) fun w z => ⟨1, one_pos, .of_forall fun N => ?_⟩
-  · have late := tendsto_natCast_atTop_atTop.eventually_ge_atTop x
-    filter_upwards [late, lim.eventually late] with N x y
-    refine ⟨shape N, y, fun _ => N, fun _ => x, le_add_of_le_of_nonneg (by rw [← smul_sum]; gcongr) (G.first.smul (by positivity)).1,
-      .of_nonneg (sub_nonneg.2 (le_add_of_nonneg_of_le (fun p => (majorant_pos p).le) ?_))⟩
-    have := G.first.1
-    rw [← smul_sum, smul_add, smul_smul (k : ℝ) _ f, smul_comm (k : ℝ), add_comm]
-    gcongr; grw [hi, lc]
-  have fib := G.first.smul (c := (1 : ℕ) * g N) (by positivity)
-  exact eq N ▸ .refl (add_nonneg big.nonneg (add_nonneg (smul_nonneg N.cast_nonneg (s0.trans lo)) (G.first.smul (by positivity)).1)) z.le fib.1 ((shape N).convex.add fib.convex)
-
 namespace IsGrid
 variable (G : X.IsGrid f ![a])
 include G
@@ -244,9 +209,6 @@ include G
 theorem spans_two : X.Spans 2 (f + a) := by simpa using G.spans
 
 theorem not_negligible : ¬X.Negligible f a := G.spans_two.not_negligible G.first (G.segment 0)
-
-theorem covers (hb : X.IsSegment b) (base : X.Negligible (f + a) b) : X.Covers (f + a) b :=
-  G.spans_two.covers (G.first.convex.add (G.segment 0).convex) hb.convex X.isBig_first (G.spans_two.exists_le G.first (G.segment 0) hb base).choose_spec
 
 theorem exchange (hb : X.IsSegment b) (base : X.Negligible (f + a) b) (free : ¬X.Negligible f b) : X.IsGrid f ![b] ∧ X.Covers (f + b) a := by
   have ha : X.IsSegment a := G.segment 0

@@ -109,7 +109,6 @@ def ser : (ℕ → R) ≃+ R⟦X⟧ := ⟨⟨PowerSeries.mk, fun f n => coeff n 
 variable {f g : R⟦X⟧} {a : R} {I J : RIdeal R⟦X⟧}
 
 @[simp] theorem coeff_ser : coeff n (ser φ) = φ n := PowerSeries.coeff_mk ..
-theorem ser_symm_apply : ser.symm f n = coeff n f := rfl
 @[simp] theorem ser_smul (a : Rᵐᵒᵖ) : ser (a • φ) = ser φ * C a.unop := by ext; simp
 @[simp] theorem ser_unit : ser (unit n : ℕ → R) = X ^ n := by ext; simp [unit_apply, PowerSeries.coeff_X_pow]
 theorem mem_tail_iff_dvd : φ ∈ tail N ↔ X ^ N ∣ ser φ := by simp [mem_tail, PowerSeries.X_pow_dvd_iff]
@@ -127,13 +126,7 @@ def toeplitzHom : R⟦X⟧ →+* Row R :=
 theorem toeplitzHom_apply : toeplitzHom f φ m = coeff m (f * ser φ) := rfl
 @[simp] theorem toeplitz_C : toeplitzHom (C a) φ m = a * φ m := by simp [toeplitzHom_apply]
 theorem entry_toeplitz : (toeplitzHom f).entry m n = if n ≤ m then coeff (m - n) f else 0 := by simp [Row.entry, toeplitzHom_apply, PowerSeries.coeff_mul_X_pow']
-theorem toeplitz_injective : Injective (toeplitzHom (R := R)) := fun f g h => by simpa using congrArg (fun F : Row R => ser (F (unit 0))) h
 @[simp] theorem map_toeplitz (c : R →+* R') : Row.map c (toeplitzHom f) = toeplitzHom (PowerSeries.map c f) := by ext; simp [entry_toeplitz, apply_ite c]
-
-theorem eq_toeplitz_of_commute_X {M : Row R} (h : Commute M (toeplitzHom X)) : M = toeplitzHom (ser (M (unit 0))) := Row.ext fun m n => by
-  have e : unit n = toeplitzHom (X ^ n : R⟦X⟧) (unit 0) := ser.injective (by rw [ser_toeplitz]; simp)
-  refine congrFun (ser.injective ?_) m
-  rw [ser_toeplitz, ser_unit, e, ← Row.mul_apply, map_pow, h.pow_right n, Row.mul_apply, ← map_pow, ser_toeplitz, PowerSeries.commute_X_pow]
 
 def serMap : (ℕ → R) →ₛₗ[(C : R →+* R⟦X⟧).op] R⟦X⟧ := ⟨ser.toAddHom, fun a _ => ser_smul a⟩
 

@@ -53,21 +53,4 @@ theorem Tends.exists_round (h : Λ.Tends y w) {ε : ℝ} (e : 0 < ε) :
   simp only [comp_apply _ s e]
   rw [← this]; simpa using! lim (δ * ⌊(δ : ℝ)⁻¹ * (a + θ)⌋)
 
-theorem exists_coefficients (S : Finset ℝ) (f : ℝ × ℝ → ℝ) : ∃ c : ℝ × ℝ →₀ ℝ, ∀ {α : Type} [Lattice α] [BoundedOrder α] [RankLattice α] {y z : Flag α},
-    y.LawSupportedIn S → z.LawSupportedIn S → ∫ p, f p ∂joint y z = ∑ q ∈ c.support, c q * rk (y q.1 ⊓ z q.2) := by
-  obtain ⟨c, h⟩ : ∃ c : ℝ × ℝ →₀ ℝ, ∀ p ∈ S ×ˢ S, f p = c.sum fun q r => r * (Ici q).indicator 1 p := by
-    induction S ×ˢ S using Finset.induction_on_max_value (f := fun p : ℝ × ℝ => toLex p) with
-    | empty => simp
-    | insert a T n m i =>
-    obtain ⟨c, h⟩ := i
-    refine ⟨c + .single a (f a - c.sum fun q r => r * (Ici q).indicator 1 a), fun p k => ?_⟩
-    rw [Finsupp.sum_add_index' (by simp) (by simp [add_mul]), Finsupp.sum_single_index (by simp)]
-    obtain rfl | k := Finset.mem_insert.1 k
-    · simp
-    · simp [← h p k, show ¬a ≤ p from fun l => n (toLex.injective ((m p k).antisymm (Prod.Lex.toLex_mono l)) ▸ k)]
-  refine ⟨c, fun {_ _ _ _ y z} a b => ?_⟩
-  rw [integral_congr_ae (((ae_fst y z a).and (ae_snd y z b)).mono fun p m => h p (Finset.mem_product.2 m))]
-  refine (integral_finsetSum _ fun _ _ => ((integrable_const 1).indicator measurableSet_Ici).const_mul _).trans (Finset.sum_congr rfl fun q _ => ?_)
-  simp [integral_const_mul, ← joint_quadrant]
-
 end GaussianFoundations.Motives.SubspaceLimitRule

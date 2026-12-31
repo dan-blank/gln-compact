@@ -249,8 +249,6 @@ def loLoIso (l : a ≤ b) (E : D) : σ.lo a (σ.lo b E) ≅ σ.lo a E := ((σ.is
 
 def hiHiIso (l : a ≤ b) (E : D) : σ.hi b (σ.hi a E) ≅ σ.hi b E := ((σ.isExt a E).lo_of_below ((σ.below_lo a E).mono l)).2.some.symm
 
-def sliceIso (a b : ℝ) (E : D) : σ.slice a b E ≅ σ.lo b (σ.hi a E) := ((σ.cuts a E).lo b).hiIso
-
 theorem cuts_lo (l : a ≤ b) (E : D) : σ.Cuts a (σ.lo a E) (σ.lo b E) (σ.slice a b E) := (σ.cuts a _).of_iso (σ.loLoIso l E) (.refl _) (.refl _)
 
 theorem cuts_hi (l : a ≤ b) (E : D) : σ.Cuts b (σ.slice a b E) (σ.hi a E) (σ.hi b E) :=

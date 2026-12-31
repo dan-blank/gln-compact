@@ -32,8 +32,6 @@ def lift : Lift Z.ker where
     change Motives.IsFrobMod p (T.galois (Z.phase _))
     simpa [h] using Packets.isFrobMod_of_inClass (T := T) (p := ⟨p, h⟩) (z := T.cls ⟨p, h⟩) ⟨1, by simp⟩
 
-theorem lift_galois (g) : (lift T).galois g = T.galois g := rfl
-
 theorem lift_frob (p : Nat.Primes) : (lift T).frob p = toKer Z (T.cls p) := congrArg (toKer Z) (dite_eq_left p.2)
 
 theorem exists_near {P : PrimePlace L → Prop} (h : ∀ᶠ p in cofinite, ∀ᵐ v ∂placesOver D p, P (p, v)) {z : Z} {V} (n : V ∈ 𝓝 z) :

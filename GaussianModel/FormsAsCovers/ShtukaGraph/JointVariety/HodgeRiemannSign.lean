@@ -26,6 +26,4 @@ theorem isSteady : Sign.IsSteady J.numbers := fun φ k u => ⟨J.numbers.num (of
   have := (num_mono J.numbers a a.posPart (le_posPart _) x).trans_eq (tendsto_const_nhds_iff.1 z)
   rwa [Chow.of_sub (isToric_seg _) (isToric_seg _), sub_mul, map_sub, sub_nonpos] at this⟩
 
-theorem signed : J.numbers.Signed := Sign.signed (fieldRank_pos n) J.hasPowers J.isSteady
-
 end FormsAsCovers.Graph.Joined

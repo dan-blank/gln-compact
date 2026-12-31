@@ -118,7 +118,6 @@ def up : Roots K →ₗ[ℚ_[ℓ]] Roots ℂ_[ℓ] where
 @[simp] theorem nnnorm_up (x : Roots K) : ‖up x‖₊ = ‖x‖₊ := NNReal.eq x.norm_up
 @[simp] theorem size_up (x : Roots K) : (up x).size = x.size := by simp [size]
 @[simp] theorem up_eq_zero : up x = 0 ↔ x = 0 := by rw [← norm_eq_zero, norm_up, norm_eq_zero]
-theorem up_injective : Function.Injective (up (K := K)) := (injective_iff_map_eq_zero _).2 fun _ => up_eq_zero.1
 @[simp] theorem log_up (x : Roots K) : log (up x) = toC (log x) := tendsto_nhds_unique (up x).tendsto_log <|
   (((AddMonoidHomClass.isometry_of_norm _ (norm_toC (K := K))).continuous.tendsto _).comp x.tendsto_log).congr (by simp)
 

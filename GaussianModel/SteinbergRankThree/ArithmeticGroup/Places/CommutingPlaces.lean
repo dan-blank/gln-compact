@@ -12,7 +12,6 @@ variable {K L : Type} [CommRing K] [TopologicalSpace K] [CommRing L] [Topologica
 
 theorem single_injective : Function.Injective s.single := Function.LeftInverse.injective s.mat_single
 theorem single_one : s.single 1 = algebraMap _ _ s.idem := by rw [← map_one s.mat, single_mat, Algebra.algebraMap_eq_smul_one]
-theorem mat_eq_zero {x} : s.mat x = 0 ↔ s.idem • x = 0 := by rw [← single_mat, map_eq_zero_iff _ s.single_injective]
 theorem smul_single (r : Scal) (m) : r • s.single m = s.single (s.val r • m) := by rw [Algebra.smul_def, mul_single, mat_algebraMap, Algebra.smul_def]
 
 theorem val_eq_zero {r} : s.val r = 0 ↔ s.idem * r = 0 :=
@@ -109,10 +108,6 @@ private theorem sub_one {m : M3 K} {i j} : ‖(m - 1) i j‖ ≤ 1 ↔ ‖m i j�
 
 theorem norm_le_one {h} (l : h ∈ level N) (i j) : ‖s.mat h.1 i j‖ ≤ 1 :=
   sub_one.1 ((a.norm_sub_one_le l i j).trans (IsUltrametricDist.norm_natCast_le_one K N))
-
-theorem norm_det {h} (l : h ∈ level N) : ‖(s.mat h.1).det‖ = 1 := (det_le (a.norm_le_one l)).antisymm <| by
-  have := mul_le_of_le_one_right (norm_nonneg (s.mat h.1).det) (det_le (a.norm_le_one (inv_mem l)))
-  rwa [← norm_mul, ← Matrix.det_mul, ← map_mul, h.mul_inv, map_one, Matrix.det_one, norm_one] at this
 
 theorem gl_mem_level {m : GL (Fin 3) K} (h : ∀ i j, ‖m.1 i j‖ ≤ 1) (d : ‖m.1.det‖ = 1) (n : ‖(N : K)‖ = 1) : s.gl m ∈ level N := by
   simp only [a.gl_mem_level_iff, n, sub_one]

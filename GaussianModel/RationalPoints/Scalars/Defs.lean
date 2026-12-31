@@ -36,7 +36,6 @@ def actₗ : Matrix κ ι k →ₗ[k] (ι → V) →ₗ[k] κ → V :=
     (by intros; ext; simp [act_apply, Finset.sum_add_distrib]) (by intro c _ _; ext; simp [act_apply, Finset.smul_sum, smul_comm c])
 
 @[simp] theorem actₗ_apply : actₗ V f x = act f x := rfl
-theorem coe_actₗ : ⇑(actₗ V f) = act f := rfl
 @[simp] theorem act_add : act f (x + y) = act f x + act f y := map_add (actₗ V f) x y
 @[simp] theorem act_sub : act f (x - y) = act f x - act f y := map_sub (actₗ V f) x y
 @[simp] theorem act_neg : act f (-x) = -act f x := map_neg (actₗ V f) x
@@ -46,8 +45,6 @@ theorem act_sum {β : Type*} (s : Finset β) (x : β → ι → V) : act f (∑ 
 @[simp] theorem sub_act : act (f - g) x = act f x - act g x := (actₗ V).map_sub₂ f g x
 @[simp] theorem neg_act : act (-f) x = -act f x := (actₗ V).map_neg₂ f x
 @[simp] theorem smul_act : act (c • f) x = c • act f x := (actₗ V).map_smul₂ c f x
-theorem sum_act {β : Type*} (s : Finset β) (f : β → Matrix κ ι k) : act (∑ a ∈ s, f a) x = ∑ a ∈ s, act (f a) x := (actₗ V).map_sum₂ s f x
-
 theorem act_natural (g : V →ₗ[k] V') (a : κ) : act f (fun i => g (x i)) a = g (act f x a) := by
   have := Fintype.ofFinite ι
   simp [act_apply]
@@ -132,8 +129,6 @@ variable {f : Matrix κ ι k} {X X' : L.Sub ι} {Y Y' : L.Sub κ}
 
 @[simp] theorem mem_scalarMap {y} : y ∈ X.scalarMap₂ f ↔ ∃ x ∈ X, act f x = y := .rfl
 @[simp] theorem mem_scalarComap {x} : x ∈ Y.scalarComap f ↔ act f x ∈ Y := .rfl
-theorem coe_scalarMap : (X.scalarMap₂ f : Set (κ → L.M)) = act f '' X := rfl
-theorem coe_scalarComap : (Y.scalarComap f : Set (ι → L.M)) = act f ⁻¹' Y := rfl
 theorem scalarMap_le_iff_le_scalarComap : X.scalarMap₂ f ≤ Y ↔ X ≤ Y.scalarComap f := by simp [SetLike.le_def]
 
 variable (f)
@@ -158,9 +153,6 @@ theorem scalarComap_scalarMap : (X.scalarMap₂ f).scalarComap f = X ⊔ scalarK
 
 theorem scalarMap_scalarMap {κ : Type} [Fintype κ] (f : Matrix κ ι k) (g : Matrix μ κ k) (X : L.Sub ι) : (X.scalarMap₂ f).scalarMap₂ g = X.scalarMap₂ (g * f) := by
   ext; simp [act_mul]
-theorem scalarComap_scalarComap {κ : Type} [Fintype κ] (f : Matrix κ ι k) (g : Matrix μ κ k) (X : L.Sub μ) : (X.scalarComap g).scalarComap f = X.scalarComap (g * f) := by
-  ext; simp [act_mul]
-
 end Lin.Sub
 
 variable (k) in

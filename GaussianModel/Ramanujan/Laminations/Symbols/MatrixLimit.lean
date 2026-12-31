@@ -121,8 +121,6 @@ variable (I)
 def map (f : Λ →+* Λ') : Lim Λ I →+* Lim Λ' I :=
   lift ((mk I).comp (RingHom.pi fun e => f.mapMatrix.comp (Pi.evalRingHom _ e))) fun _ h => mk_eq_zero.2 fun ε l => (h ε l).mono fun _ a => RankLE.map a f
 
-theorem map_mk (f : Λ →+* Λ') (x : Mats Λ I) : map I f (mk I x) = mk I fun e => (x e).map f := rfl
-
 def mapₐ {k : Type} [CommRing k] [Algebra k Λ] [Algebra k Λ'] (f : Λ →ₐ[k] Λ') : Lim Λ I →ₐ[k] Lim Λ' I :=
   ⟨map I f, fun c => congrArg (mk I) (funext fun e => (f.mapMatrix (m := I e)).commutes c)⟩
 

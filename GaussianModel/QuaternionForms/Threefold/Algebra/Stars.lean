@@ -120,14 +120,6 @@ variable {Z : Variety B R ι} {Y : Variety B R'' ι''} {π : Z.Hom P} {σ : Y.Ho
   {c' : Multiset (Form (Y.space y))}
 include h s b b'
 
-theorem inter_circle {φ φ' f g f' g'} (t : Tests (Z.coords y) φ (.mul f g ::ₘ c)) (t' : Tests (Y.coords y) φ' (.mul f' g' ::ₘ c')) :
-    P.inter y (φ ∘ π.map e * φ' ∘ σ.map e') (.mul (g ∘ π.map e) (f' ∘ σ.map e') ::ₘ .mul (f ∘ π.map e) (g' ∘ σ.map e') ::ₘ
-      (c.map (.comap (π.map e)) + c'.map (.comap (σ.map e')))) = -(Z.Ω y c φ f g * Y.Ω y c' φ' f' g').re / 2 := by
-  have k : IsPair (V := ⟨Z⟩) (W := ⟨Y⟩) (P := ⟨P⟩) ⟨π, b, e⟩ ⟨σ, b', e'⟩ := .of_cover h s
-  refine ((symbol Z t).Γ_mul (symbol Y t') k).symm.trans ?_
-  rw [← isValue.trace, isValue.mul, map_smul, Ω_eq, Ω_eq]
-  exact (by intro x; simp; ring : ∀ x : ℝ, (-1 / 2 : ℝ) • x = -x / 2) _
-
 theorem isFibreProduct {U U' U'' c'' η η'} (n : c.card + 1 = Fintype.card ι) (o : IsRegion (Z.coords y) U) (p : IsCut (Z.coords y) c U)
     (o' : IsRegion (Y.coords y) U')
     (p' : IsCut (Y.coords y) c' U') (o'' : IsRegion (P.coords y) U'') (p'' : IsCut (P.coords y) c'' U'') (a : SmoothOn (Z.coords y) η U)
@@ -160,29 +152,5 @@ theorem isFibreProduct {U U' U'' c'' η η'} (n : c.card + 1 = Fintype.card ι) 
 
 end Hom.Indep
 
-namespace IsProduct
-variable {J : Type} [Fintype J] [DecidableEq J] {S I : J → Type} [∀ j, NRing (S j)] [∀ j, Fintype (I j)] {Z : ∀ j, Variety B (S j) (I j)}
-  {π : ∀ j, (Z j).Hom P} (h : IsProduct π) (b : ∀ j, (π j).base = .id B) (e : ∀ j, y.comap (π j).base = y) {c : ∀ j, Multiset (Form ((Z j).space y))}
-include h b
-
-theorem isStar {V : ∀ j, Set ((Z j).space y)} {U c'} {m : J} {η : J → (Z m).space y → ℝ} {η' : ∀ j, (Z j).space y → ℝ}
-    (n : ∀ j, (c j).card + 1 = Fintype.card (I j)) (o : ∀ j, IsRegion ((Z j).coords y) (V j)) (p : ∀ j, IsCut ((Z j).coords y) (c j) (V j))
-    (o' : IsRegion (P.coords y) U) (p' : IsCut (P.coords y) c' U)
-    (a : ∀ j ≠ m, SmoothOn ((Z m).coords y) (η j) (V m) ∧ SmoothOn ((Z j).coords y) (η' j) (V j))
-    (k : c' = ({m}ᶜ : Finset J).val.map (fun j => .sq (η j ∘ (π m).map (e m) - η' j ∘ (π j).map (e j))) + ∑ j, (c j).map (.comap ((π j).map (e j))))
-    (l : ∀ x, (∀ j, (π j).map (e j) x ∈ V j) → x ∈ U) :
-    (P.cut o' p').IsStar (fun j => (Z j).cut (o j) (p j)) (fun j => (π j).map (e j)) m η η' := by
-  subst k
-  have := P.hasConst_base
-  have key {φ : ∀ j, (Z j).space y → ℝ} (t : ∀ j, TestOn (φ j) (V j)) (f j) :=
-    (Part.of_isProduct (P := ⟨P⟩) ⟨fun j => ⟨Z j⟩, c, φ, fun j => tests_of_isCut_of_testOn (p j) (t j)⟩ (fun j => ⟨π j, b j, e j⟩) h).star (m := m) (η := η) (η' := η')
-      (j := j) n (fun j z => ⟨fun x i => (a j z).1 x ((t m).2 i), fun x i => (a j z).2 x ((t j).2 i)⟩) f
-  have E (j φ) : (Z j).Ω y (c j) φ = fun f g => value y (circ ⟨Z j⟩ (c j) φ f g) := funext₂ (Ω_eq _ _ _)
-  refine ⟨fun j => (π j).pulls _, h.isProperMap e, l _, a _, fun {φ f g} j k t x w => ?_, fun {φ j f} t x => ?_⟩ <;> simp only [cut_Ω, cut_Δ, E, Ω_eq]
-  · exact (key t f j x).1 k g w
-  · obtain ⟨f, rfl⟩ : ∃ θ : ∀ j, (Z j).space y → ℝ, θ j = f := ⟨update 0 j f, update_self ..⟩
-    exact (key t f j x).2
-
-end IsProduct
 end Variety
 end QuaternionForms

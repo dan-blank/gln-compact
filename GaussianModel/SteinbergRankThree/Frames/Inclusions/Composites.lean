@@ -90,9 +90,6 @@ theorem mono (h : Into k ε X Y) (l : ε ≤ δ) : Into k δ X Y :=
   let ⟨Q, Q', q, q', z, z', e, h⟩ := into_iff.1 h
   into_iff.2 ⟨Q, Q', q, q', z, z', e, h.mono (mul_le_mul_of_nonneg_right l (mul_nonneg X.rank_nonneg (rk_nonneg Q)))⟩
 
-theorem mono_const (h : Into k ε X Y) (l : k ≤ F) : Into F ε X Y :=
-  let ⟨Q, Q', N, A, N', A', f, q, q', z, z', e, e', c, h⟩ := h; ⟨Q, Q', N, A, N', A', f, l q, l q', z, z', e, e', l c, h⟩
-
 theorem rank_pos_iff (h : Into k ε X Y) : 0 < X.rank ↔ 0 < Y.rank := by
   obtain ⟨Q, Q', -, -, z, z', e, -⟩ := into_iff.1 h
   rw [← mul_pos_iff_of_pos_right (Copying.rk_pos.2 z), e, mul_pos_iff_of_pos_right (Copying.rk_pos.2 z')]

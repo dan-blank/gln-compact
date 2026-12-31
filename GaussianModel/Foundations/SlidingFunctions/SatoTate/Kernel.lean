@@ -48,8 +48,6 @@ def core : Submonoid (Mat S.r) := envelope (MonoidHom.mrange (normal S ι w))
 
 variable {S ι w}
 
-theorem point_mul (σ τ) : point S ι (σ * τ) = point S ι σ * point S ι τ := ((S.hom ι).prod (chi ι)).map_mul σ τ
-
 theorem group_eq : group S ι = Units.val '' ((envelope (MonoidHom.mrange ((S.hom ι).prod (chi ι)))).units : Set (Mat S.r × ℂ)ˣ) := by
   ext x; constructor
   · rintro ⟨m, x, rfl⟩; exact ⟨x, ⟨m, envelope.inv_mem m⟩, rfl⟩

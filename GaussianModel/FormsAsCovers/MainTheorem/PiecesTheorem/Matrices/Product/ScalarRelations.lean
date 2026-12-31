@@ -36,16 +36,6 @@ theorem pair_le {A B : ∀ l, Matrix (β l) (α l) K} (W : ∀ l, Matrix (α l) 
   refine le_trans (le_of_eq (congrArg Mx.rk ?_)) ((Mx.rk_mul_le_left (E l * (1 - T l * S l)) (fromCols (A l * W l) (B l * W l))).trans (by linarith))
   rw [Matrix.mul_sub, Matrix.sub_mul]; simp only [Matrix.mul_one, mul_fromCols, ← Matrix.mul_assoc, a, b]
 
-theorem Rk_le_pair {A B : ∀ l, Matrix (β l) (α l) K} {W : ∀ l, Matrix (α l) κ K} {E : ∀ l, Matrix (α l) (α l) K} (w : ∀ l, E l * W l = W l) (b : ∀ l, B l * E l = B l) :
-    Rk (Mx.img (stack fun l => A l * W l)) (Mx.img (stack fun l => B l * W l)) ≤ .ofReal (pair A B W - Mx.rk (stack W) + ∑ l, (Mx.rk (E l) - Mx.rk (B l))) := by
-  classical
-  have sup {α : ι → Type} [∀ l, Fintype (α l)] (U V : ∀ l, Matrix (α l) κ K) : Mx.rk (stack fun l => fromCols (U l) (V l)) = Weak.length (Mx.img (stack U) ⊔ Mx.img (stack V)) :=
-    congrArg Weak.length (Mx.img_fromCols (stack U) (stack V))
-  have := pair_le (fun _ => (1 : Matrix κ κ K)) w w b
-  simp only [pair, sup, Matrix.mul_one, sup_idem] at this ⊢
-  rw [← Rk.sup_self, Weak.Rk_eq_sub le_sup_right]
-  exact ENNReal.ofReal_le_ofReal (by linarith [show Mx.rk (stack W) = Weak.length (Mx.img (stack W)) from rfl])
-
 theorem rk_op_le {α β : Type} [Fintype α] [Fintype β] (x : K) (M : Matrix α β K) : Mx.rk (op x • M) ≤ Mx.rk M := by
   classical exact (congrArg Mx.rk (op_smul_eq_mul_diagonal M x)).trans_le (Mx.rk_mul_le_left ..)
 
@@ -86,79 +76,11 @@ theorem rk_smul_idem {α : Type} [Fintype α] {W : Matrix α κ (Op (c.Λ m).L)}
   exact (congrArg₂ (· * ·) (c.smul m g (a := q) (b := copy g q) rfl) (congrFun₂ (on.fixed (g := spare g) (by
     rintro _ (⟨t, rfl⟩ | ⟨t, n, rfl⟩); exacts [by simp, by simp [f t n]])) i j).symm).trans (smul_mul' ..).symm
 
-set_option maxHeartbeats 600000 in
-theorem rk_pair_le {W : ∀ l, Matrix (α l) κ (Op (c.Λ m).L)} (on : Lies (.range odd ∪ even '' U) (stack W))
-    (keeps : ∀ a : B.seqs I, Lies Uᶜ a.1 → ∃ C : Matrix κ κ (Op (c.Λ m).L), c.ρ m a • stack W = stack W * C) {x y : UltraPower B.E 𝒰} (ox : Lies Uᶜ x) (oy : Lies Uᶜ y)
-    (T : ∀ l, Matrix (β l) (α l) (UltraPower B.E 𝒰)) (M N : ∀ l, Matrix (β l) (α l) h.ring) : pair (M · |>.map (h.loc c m)) (N · |>.map (h.loc c m)) W ≤
-      Mx.rk (stack W) + 2 * ∑ l, (Mx.rk ((M l).map h.ring.subtype - op x • T l) + Mx.rk ((N l).map h.ring.subtype - op y • T l)) := by
-  classical
-  obtain ⟨K, _, j, mem⟩ := B.matrix
-  obtain ⟨V, v, near⟩ := exists_lies ((x, y), fun p : Σ l, β l × α l => ((M p.1 p.2.1 p.2.2).1, (N p.1 p.2.1 p.2.2).1))
-  obtain ⟨near, entries⟩ := lies_prod.1 near
-  obtain ⟨E, S, units, few, d, o⟩ := FormsAsCovers.Hall.exists_units Bool K (u.union v)
-  obtain ⟨d, d'⟩ := Set.disjoint_union_left.1 d
-  obtain ⟨φ, const, lies⟩ : ∃ φ : K →+* B.seqs I, (∀ x i, (φ x).1 i ∈ B.consts) ∧ ∀ a b, Lies S (φ (E a b)).1 := ⟨((Pi.constRingHom I _).comp j.toRingHom).codRestrict (B.seqs I)
-    fun x => B.mem_seqs.2 fun _ => B.le (mem x), fun x _ => mem x, fun a b => lies_pi.2 fun _ => j.lies_iff.2 (o a b)⟩
-  have far a b : B.generic 𝒰 (φ (E a b)) ∈ lying _ Uᶜ := (UltraPower.lies_mk 𝒰 (lies a b).apply).mono d.subset_compl_left
-  obtain ⟨e, off, idem, ⟨zero, small⟩, -⟩ := h.exists_space ((lying _ Uᶜ).add_mem (mul_mem (show x ∈ lying _ Uᶜ from ox) (far true true)) (mul_mem (show y ∈ lying _ Uᶜ from oy) (far true false))) u
-  replace small : ‖B.generic 𝒰 (1 - e)‖ ≤ 2⁻¹ := by
-    have comm {z} (l : Lies V z) b : z * B.generic 𝒰 (φ (E true b)) = B.generic 𝒰 (φ (E true true)) * (B.generic 𝒰 (φ (E true b)) * z) := by
-      rw [← mul_assoc, ← _root_.map_mul, ← _root_.map_mul, units.mul]; exact (l.apart (UltraPower.lies_mk 𝒰 (lies true b).apply) d').commute
-    rw [comm (lies_prod.1 near).1, comm (lies_prod.1 near).2, ← mul_add] at small
-    have := rk_fold units (Matrix.diagonal fun b => cond b 1 0) fun _ _ i j => by cases i <;> cases j <;> simp
-    rw [_root_.map_sub, RingHom.map_one]
-    refine small.trans ((Laurent.rank_mul_le_left ..).trans ((norm_hom ((B.generic 𝒰).comp φ) _).trans_le ?_))
-    simp at this; linarith
-  have half := h.rk_smul_idem c m u on keeps (b := 1 - e) (by rw [_root_.map_mul] at idem; simp only [_root_.map_mul, _root_.map_sub, RingHom.map_one]; exact IsIdempotentElem.one_sub idem)
-    (lies_pi.2 fun i => (lying B.E _).sub_mem (x := 1) (y := e.1 i) (one_mem _) (off.apply i))
-  obtain ⟨up, gen, loc⟩ : ∃ up : B.seqs I → h.ring, (∀ a, h.ring.subtype (up a) = B.generic 𝒰 a) ∧ ∀ a, h.loc c m (up a) = c.ρ m a := ⟨(⟨_, h.isLocal ·⟩), fun _ => rfl, h.loc_mk⟩
-  let Z l := op (up (φ (E true true))) • M l + op (up (φ (E true false))) • N l
-  have comm a b l i k : Commute (c.ρ m (φ (E a b))) (W l i k) := (((c.const m (const _)).inter (Weak.lies_of_spare few fun g f => (c.smul m g ((lies a b).fixed f).symm).symm)).apart
-    (on.of fun _ e => congrFun₂ e ⟨l, i⟩ k) (Set.disjoint_left.2 (by rintro _ ⟨⟨t, rfl⟩, n⟩ k; exact Set.disjoint_left.1 d (by simpa using k) (show t ∈ S by simpa using n)))).commute
-  have two : pair (M · |>.map (h.loc c m)) (N · |>.map (h.loc c m)) W ≤ 2 * Mx.rk (stack fun l => (Z l).map (h.loc c m) ⬝ W l) := by
-    have free {z : h.ring} (l : Lies V z.1) a b : Commute (c.ρ m (φ (E a b))) (h.loc c m z) := loc _ ▸ Commute.map (x := up _) (y := z) (h.ring.subtype_injective (by
-      simp only [_root_.map_mul, gen]; exact (l.apart (UltraPower.lies_mk 𝒰 (lies a b).apply) d').commute.symm)) (h.loc c m)
-    have le b := (rk_smul_le (c.ρ m (φ (E b true))) _).trans (Mx.rk_mul_le_left (stack fun l => (Z l).map (h.loc c m) ⬝ W l)
-      (fromCols (Matrix.diagonal fun _ : κ => c.ρ m (φ (E true b))) (Matrix.diagonal fun _ : κ => c.ρ m (φ (E false b)))))
-    rw [two_mul]
-    refine le_trans (le_of_eq (congrArg Mx.rk (Matrix.ext fun ⟨l, i⟩ k => ?_))) ((Mx.rk_add_le ..).trans (add_le_add (le true) (le false)))
-    have key a k : FormsAsCovers.Hall.entry (fun a b => c.ρ m (φ (E a b))) true a (((Z l).map (h.loc c m) ⬝ W l) i k) = ((cond a (M l) (N l)).map (h.loc c m) ⬝ W l) i k := by
-      rw [mul_apply, mul_apply, map_sum]
-      refine Finset.sum_congr rfl fun t _ => ?_
-      have one {z : h.ring} (o : Lies V z.1) b := ((units.map φ).map (c.ρ m)).entry_mul' (fun a b => (free o a b).mul_right (comm a b l t k)) 1 true b true a
-      obtain ⟨p, q⟩ := lies_prod.1 (entries.apply ⟨l, i, t⟩)
-      simp only [mul_one, ((units.map φ).map (c.ρ m)).entry_one] at one
-      simp only [Z, map_apply, Matrix.smul_apply, Matrix.add_apply, op_smul_eq_mul, _root_.map_mul, map_add, loc, ← (free p _ _).eq, ← (free q _ _).eq, add_mul, mul_assoc, one p, one q]
-      cases a <;> simp
-    simp only [FormsAsCovers.Hall.entry_apply, Fintype.sum_bool, mul_assoc] at key
-    obtain k | k := k <;> simp only [mul_fromCols, Matrix.add_apply, Matrix.smul_apply, fromCols_apply_inl, fromCols_apply_inr, mul_diagonal]
-    exacts [(key true k).symm, (key false k).symm]
-  have rest := rk_stack_near (fun l => (Z l).map (h.loc c m) ⬝ W l) (Z · |>.map (h.loc c m)) fun l => c.ρ m (1 - e) • W l
-  refine two.trans ((mul_le_mul_of_nonneg_left (rest.trans (add_le_add (half.trans (mul_le_mul_of_nonneg_right small (Mx.rk_nonneg _))) (Finset.sum_le_sum fun l _ => ?_))) zero_le_two).trans_eq
-    (by rw [mul_add, mul_inv_cancel_left₀ two_ne_zero]))
-  refine le_trans (le_of_eq (congrArg Mx.rk ?_)) ((Mx.rk_mul_le_left ((op (up e) • Z l).map (h.loc c m)) (W l)).trans ((h.rk_loc_le c m _).trans (le_trans (le_of_eq (congrArg Mx.rk ?_))
-    ((Mx.rk_add_le ..).trans (add_le_add (rk_op_le (B.generic 𝒰 (φ (E true true) * e)) _) (rk_op_le (B.generic 𝒰 (φ (E true false) * e)) _))))))
-  · ext : 1; simp [mul_apply, loc, mul_sub, sub_mul, mul_assoc]
-  refine Matrix.ext fun i k => ?_
-  simp only [Z, map_apply, Matrix.smul_apply, Matrix.add_apply, Matrix.sub_apply, op_smul_eq_mul, _root_.map_mul, map_add, gen]
-  linear_combination (norm := noncomm_ring) T l i k * zero
-
 end Ground.SplitsAt
 
 variable {P : Type} [Limit.Divisors P] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {G : Weak.Degrees H} {n : ι → Deg H → ℕ} {a b : Deg H} {θ r e : ℝ}
 
 local notation "𝐡" => Tests.Space.polar H
-
-open Summit.Near Weak in
-theorem _root_.FormsAsCovers.Summit.Weak.Conversion.commute [Consts Y.C K] (C : Weak.Conversion Y K) {S : Set Site} (s : S.Countable) {x : K} (l : Lies (.range odd ∪ even '' S) x) {z : C.Y'.C}
-    (o : Lies Sᶜ z) : Commute (ev z) (C.values x) := by
-  replace l : Lies (.range odd ∪ even '' S) (mk₃ fun _ => C.mean x : C.Y'.C) := Weak.lies_of_spare s fun g f => (smul_mk₃ ..).trans (congrArg _ (funext fun _ =>
-    (C.isCopy.smul g x).symm.trans (congrArg _ (l.fixed (by rintro _ (⟨t, rfl⟩ | ⟨t, n, rfl⟩); exacts [by simp, by simp [f t n]])))))
-  have := (((lies_move even o).apart l (Set.disjoint_left.2 (by rintro _ ⟨t, n, rfl⟩; simpa using n))).commute.map (moveHom quarter)).map
-    (MulSemiringAction.toRingHom 𝔖 C.Y'.C regroup)
-  convert this using 1
-  · exact (regroup_smul z).1.symm.trans (congrArg _ ((move_move ..).trans ((congrArg (QuaternionForms.move · z) (by ext; simp)).trans (move_move ..).symm)))
-  · exact ((congrArg _ (move_mk₃ ..)).trans (smul_mk₃ ..)).symm
 
 theorem exists_common_den (big : X.IsBig H) {k : ℕ} {w : Fin k → Y.flat.Fn} (m : ∀ i, w i ∈ Y.wideSec ↑(b - a)) (p : 0 < θ) {c} (e : c = b + θ • 𝐡) :
     ∃ σ ∈ Weak.terms Y ↑(c - b), IsUnit (Y.seq σ) ∧ ∀ i, ∃ γ ∈ Weak.terms Y ↑(c - a), Y.seq σ * w i = Y.seq γ := by

@@ -126,26 +126,4 @@ theorem enough_falls (m) : ∀ᶠ S in enough (m + 2), ∀ {d ht N a} {U : ℕ �
   grw [abs_of_nonneg (p.nonneg _), low, ← zero_le_one (α := ℝ), add_zero, mul_pow]
   exact le_of_eq (by field_simp)
 
-theorem under_newton [NeZero n] {B : FormOperator n} (r : B ∈ ops n) (N) : ∀ᶠ k in atTop, ∀ {ht : Capelli.Mat n → ℝ} {μ f b}, IsModerate N ht → Capelli.HasCharacter μ f →
-    BoundedBy ht f → b ≠ 0 → B ∈ under (fun _ => ht) (newtonTerm (seed μ k b (W f))) := by
-  filter_upwards [converges r N 1] with k c ht μ f b mod ch bd z M
-  have y := (isInput_W mod ch bd).ready mod (isCompact_singleton (x := b)) (by simpa) k
-  have grows {V : ℕ → ({b} : Set ℂ) → Forms _} (h : Grows (fun x => ht x.1) (-(1 : ℕ)) fun j b => B (V j b)) :
-      B ∈ under (fun j g => scale j * ht g) (V · ⟨b, rfl⟩) := fun M => (h M).imp fun C l j => by simpa [scale, mul_assoc] using l j ⟨b, rfl⟩
-  obtain ⟨C, l⟩ := made_tame mod.isWeight (Z_made 0) y.tame B r M
-  obtain ⟨E, g⟩ := grows (c mod.isWeight _ y.d₁ y.d₂).step M
-  refine ⟨max C (2 * E), fun j x hx s => ?_⟩
-  have := mod.nonneg x.1
-  obtain _ | j := j <;> rw [newtonTerm]
-  · replace l := l ⟨b, rfl⟩ x hx s
-    simp only [show ∀ (A : FormOperator n) V (i : ({b} : Set ℂ)), each _ A V i = A (V i) from fun _ _ _ => rfl] at l
-    exact l.trans (mul_le_mul_of_nonneg_right (le_max_left ..) this)
-  have := scale_pos (j + 1)
-  rw [map_smul, Forms.smul_apply, Pi.smul_apply, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg this.le]
-  grw [g j x hx s, ← le_max_right]; simp only [← scale_succ j]; exact le_of_eq (by field_simp)
-
-theorem right_newton [NeZero n] {γ : SL(n, ℂ)} {f} (z : Fixes γ f) (μ k b j) : right γ (newtonTerm (seed μ k b (W f)) j) = newtonTerm (seed μ k b (W f)) j := by
-  have t {B : FormOperator n} (c : Commute (right γ) B) (V) : right γ (B V) = B (right γ V) := LinearMap.congr_fun c V
-  obtain _ | j := j <;> simp only [newtonTerm, map_smul, map_sub, t (right_made γ (Z_made _)), t (right_seed ..), z.right W_nice]
-
 end FormsAsCovers.Infinity.Exact

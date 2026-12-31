@@ -20,8 +20,6 @@ namespace Form
 variable (𝓛) in
 @[simps] def const (T : Set Site) (N : E.Sub Unit) : Form 𝓛 := ⟨T, N, ⊥, neutralLat 𝓛 N, fun _ _ => ⊥, 1, rk (span (neutralLat 𝓛 N)), fun _ => 0, 0, 0⟩
 
-theorem amb_const_eq_const_neutralLat (u) : (const 𝓛 T N).amb u = .const T (neutralLat 𝓛 N) := rfl
-
 theorem avoids_emb {L L' : Lin} [Sited L] [Sited L'] {ι : Type} [Finite ι] {u} {X : L.Sub ι} (σ : SitedFieldEmbedding L L') : Sites.Avoids u X → Sites.Avoids u (σ X) :=
   fun ⟨S, s, h⟩ => ⟨S, s, σ.on h⟩
 grind_pattern avoids_emb => Sites.Avoids u (σ X)

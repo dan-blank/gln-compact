@@ -24,8 +24,6 @@ theorem length_split (l : Y ≤ Z) : length 𝒱 U Y = length 𝒱 (U ⊓ Z) Y +
 theorem real_split (fin : length 𝒱 U Y ≠ ⊤) (l : Y ≤ Z) : (length 𝒱 U Y).toReal = (length 𝒱 (U ⊓ Z) Y).toReal + (length 𝒱 U Z).toReal := by
   rw [length_split l] at fin ⊢; exact ENNReal.toReal_add (ENNReal.add_ne_top.1 fin).1 (ENNReal.add_ne_top.1 fin).2
 
-theorem real_eq_sub (fin : length 𝒱 U ⊥ ≠ ⊤) : (length 𝒱).real U Z = (length 𝒱 U ⊥).toReal - (length 𝒱 (U ⊓ Z) ⊥).toReal := eq_sub_of_add_eq' (real_split fin bot_le).symm
-
 theorem sends_id {P' : Pair N 𝒱} (a : P.hi ≤ P'.hi) (b : P.lo ≤ P'.lo) : Sends P P' .id := ⟨a, b⟩
 
 theorem rank_pairs (s : Sends P Q f) : rank (onPairs P Q f) = (length 𝒱 P.hi (Q.lo.comap f)).toReal := s.rank_eq.trans (congrArg _ ((length 𝒱).map_left ..))

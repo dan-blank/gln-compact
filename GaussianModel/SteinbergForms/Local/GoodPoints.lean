@@ -98,21 +98,6 @@ theorem sameTests_smul_of_norm_det_eq_one {𝒱 : Ultrafilter I} {V : ValuedPow 
     rw [T.count_param]; unfold lower; simp [d]
   · rw [T.count_param]; simpa [d, smul_smul] using 𝒮.count_le_smul V (toH δ * g ·) (t.range_smul (mat δ)) δ⁻¹ T j e p
 
-theorem orbit_count {𝒱 : Ultrafilter I} {V : ValuedPow 𝒱 1 K} [Unbounded 𝒱] {z j} (t : Tame (range z)) {G : Subgroup H} {S : Set (G × SL(n, ℚ_[ℓ]))} (d : Dense S)
-    (h : ∀ p ∈ S, HaveSameType j' j x fun l => 𝒮.family V (fun _ => p.1) (p.2.1 • z ·) (e l)) (T : Test k Λ A) :
-    let f (p : G × SL(n, ℚ_[ℓ])) := T.count j fun l => 𝒮.family V (fun _ => p.1) (p.2.1 • z ·) (e l)
-    (∀ p, T.count j' x ≤ f p) ∧ ∀ p ∈ S, Tendsto f (𝓝 p) (𝓝 (T.count j' x)) := by
-  intro f
-  have ge (p) : T.count j' x ≤ f p := le_of_tendsto ((cx.tendsto T).mono_left (nhdsWithin_le_nhds (s := Iio 0))) <|
-    eventually_mem_nhdsWithin.mono fun η l => le_of_forall_pos_le_add fun ε q => by
-      obtain ⟨v, m, o⟩ := d.inter_nhds_nonempty (𝒮.orbit_count_le e V t T j l q p)
-      rwa [mem_ofPred, ← T.count_param, ← h v m, T.count_param, lower_zero] at o
-  refine ⟨ge, fun p m => tendsto_order.2 ⟨fun s l => .of_forall fun v => l.trans_le (ge v), fun s l => ?_⟩⟩
-  obtain ⟨η, o, q⟩ := ((((cx.tendsto T).mono_left (nhdsWithin_le_nhds (s := Ioi 0))).eventually_lt_const l).and self_mem_nhdsWithin).exists
-  filter_upwards [𝒮.orbit_count_le e V t T j q (half_pos (sub_pos.2 o)) p] with v a
-  rw [lower_zero, ← T.count_param, ← h p m, T.count_param] at a
-  exact a.trans_lt (by linarith)
-
 include ce
 
 theorem exists_good (c : 𝒯.Countable) (d : Test.Dense 𝒯) {j : SitedFieldEmbedding k K} {g : H} (h : ∀ T ∈ 𝒯, ∀ z ∈ offGraphs n, 𝒮.pointRank e (T.map j) g z ≤ 1 - T.count j' x ∧

@@ -44,13 +44,5 @@ theorem exists_two (le : legField L n ≤ F.field) : ∃ 𝓣 : F.Two, Graph.Imi
   obtain ⟨x, h⟩ := Graph.exists_imitates L (a := .mk0 (2 : Fld n) two_ne_zero) fun _ _ => by simp [map_ofNat]
   exact (two_of_imitates le h).imp fun _ e => by simpa only [e]
 
-theorem exists_factor (N : Integers.Cover (thetaCode L) Z) (lie : Z.Lie) : ∃ (Z' : GaussianFoundations.Flow) (M : Integers.Cover (thetaCode L) Z'),
-    Z'.Lie ∧ N.field ≤ M.field ∧ legField L n ≤ M.field ∧ Nonempty (of M).Moderate ∧ Nonempty (of M).Two := by
-  obtain ⟨P, G, _, _, _, _, E, _, -, h⟩ := degree_coverField L (embeddingInAlgebraicClosure₂ n)
-  obtain ⟨_, P, -, finite, rfl, -⟩ := (Integers.fieldOfIntegers.2 L (thetaCode L)).1.acts E ⟨{1}, by simp, fun S h => (Subgroup.eq_bot_iff_forall S).2 h⟩
-  obtain ⟨Z', M, _, _, l, -, -, -, e⟩ := Motives.GaloisCurveConstruction.exists_sup N P lie finite
-  have le : legField L n ≤ M.field := fun _ _ _ m => e.ge (SubField.sup_right ((h _ _).1 m).1)
-  exact ⟨Z', M, l, le_sup_left.trans e.ge, le, moderate_of_lie M l, (exists_two (F := of M) n le).nonempty⟩
-
 end CoverField
 end FormsAsCovers.Powers

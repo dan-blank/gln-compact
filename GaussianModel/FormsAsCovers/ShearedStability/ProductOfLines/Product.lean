@@ -40,14 +40,6 @@ def mapAdj {C D : Type*} [Category C] [Preadditive C] [Category D] [Preadditive 
 
 variable {𝒜 ℬ R} (𝔸 : Axes 𝒜 r) (𝔹 : Axes ℬ s)
 
-theorem inverts_both (x : Form 𝒜) (y : Form ℬ) {M : GrMod (deg 𝒜 ℬ) (ModuleCat.{0} R)} (h : Inverts (form x y).g (form x y).x M) :
-    Inverts (form x (one (𝒜 := ℬ))).g (form x (one (𝒜 := ℬ))).x M ∧ Inverts (form (one (𝒜 := 𝒜)) y).g (form (one (𝒜 := 𝒜)) y).x M := by
-  rw [inverts_iff (form x y).mem] at h
-  rw [inverts_iff (form x one).mem, inverts_iff (form one y).mem]
-  have e z := Module.End.isUnit_iff (Pairing.Tot.act M z)
-  refine ((((form x (one (𝒜 := ℬ))).central (1 ⊗ₜ y.x)).map (Pairing.Tot.act M)).isUnit_mul_iff.1 ?_).imp (e _).1 (e _).1
-  rw [← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]; exact (e _).2 h
-
 theorem saturated_cech_map {R' : Type} [Ring R'] (T : GrMod 𝒜 (ModuleCat.{0} R) ⥤ GrMod ℬ (ModuleCat.{0} R')) [T.Additive] [PreservesFiniteLimits T]
     [PreservesFiniteColimits T] (j : Fin (r + 1) → Fin (s + 1)) (h : ∀ i (M : GrMod 𝒜 (ModuleCat.{0} R)), Inverts 𝔸.h (𝔸.x i) M → Inverts 𝔹.h (𝔹.x (j i)) (T.obj M)) (K b) :
     𝔹.Saturated ((T.mapHomologicalComplex _).obj ((𝔸.cech R).obj K)) b :=
@@ -55,21 +47,10 @@ theorem saturated_cech_map {R' : Type} [Ring R'] (T : GrMod 𝒜 (ModuleCat.{0} 
   𝔹.saturated_of_loc ((i _).1 (𝔸.cech_induction ((𝔹.loc R').inverseImage T.mapDerivedCategory)
     (fun k _ c => (i _).2 (𝔹.loc_of_inverts (𝔹.form (j k)) (fun _ t => t _) fun n => h k _ (c n))) K)) b
 
-theorem saturated_slice (K : GradedComplex (deg 𝒜 ℬ) R) (b a) : 𝔸.Saturated (((slice 𝒜 ℬ _ b).mapHomologicalComplex _).obj (((axes 𝔸 𝔹).cech R).obj K)) a :=
-  saturated_cech_map _ _ _ (fun i => (index i).1)
-    (fun _ _ h a a' e => (inverts_both (𝔸.form _) (𝔹.form _) h).1 (a, b) (a', b) (Prod.ext e (zero_add b))) K a
-
-theorem saturated_toValues (K : GradedComplex (deg 𝒜 ℬ) R) (b) : 𝔹.Saturated (((toValues 𝒜 ℬ R).mapHomologicalComplex _).obj (((axes 𝔸 𝔹).cech R).obj K)) b :=
-  saturated_cech_map _ _ _ (fun i => (index i).2) (fun _ M h b b' e => @Functor.map_isIso _ _ _ _ _ _ (whole 𝒜 R) (((curry 𝒜 ℬ _).obj M).act b b' _) <|
-    (GrMod.isIso_iff _).2 fun a => (inverts_both (𝔸.form _) (𝔹.form _) h).2 (a, b) (a, b') (Prod.ext (zero_add a) e)) K b
-
 variable [BigLength R]
 
 theorem mlen_quotient_eq_zero_of_le {W : Type} [AddCommGroup W] [Module R W] {P Q : Submodule R W} (h : moduleLength R (W ⧸ P) = 0) (l : P ≤ Q) : moduleLength R (W ⧸ Q) = 0 :=
   le_zero_iff.1 ((moduleLength_le_of_surjective _ (Submodule.factor_surjective l)).trans h.le)
-
-theorem faint_of_nilp (x : Form 𝒜) {M} (h : nilp R x.x M) : Pairing.faint 𝒜 R x.x M := x.faint_iff.2 fun a =>
-  mlen_quotient_eq_zero_of_le (P := ⊤) (by simp) fun v _ => have ⟨n, e⟩ := h a v; Submodule.mem_iSup_of_mem n (e _)
 
 section
 variable (x : Form 𝒜) (y : Form ℬ)
@@ -91,30 +72,6 @@ theorem faint_ofValues {N} (h : Pairing.faint ℬ (Paths 𝒜 R) y.x N) : Pairin
   rw [act_pow]
   refine Subtype.ext (show (N.act b _ (y.x ^ n)).hom (_ • _ • w) = 0 from ?_)
   rw [map_smul, map_smul, e, smul_zero, smul_zero]
-
-theorem faint_of_slices {M} (h : ∀ b, Pairing.faint 𝒜 R x.x ((slice 𝒜 ℬ _ b).obj M)) : Pairing.faint _ R (form x y).x M :=
-  (form x y).faint_iff.2 fun ⟨a, b⟩ => mlen_quotient_eq_zero_of_le (x.faint_iff.1 (h b) a) <| iSup_mono fun n => by
-    rw [act_pow, ← act_tmul]; exact LinearMap.ker_le_ker_comp ..
-
-theorem faint_slice {M} (h : Pairing.faint _ R (form x y).x M) (i : Inverts (form (one (𝒜 := 𝒜)) y).g (form (one (𝒜 := 𝒜)) y).x M) (b) :
-    Pairing.faint 𝒜 R x.x ((slice 𝒜 ℬ _ b).obj M) :=
-  x.faint_iff.2 fun a => mlen_quotient_eq_zero_of_le ((form x y).faint_iff.1 h (a, b)) <| iSup_mono fun n v e => by
-    rw [act_pow, ← act_tmul] at e
-    refine (totPart_of (M := M) (a := (_, b)) _).symm.trans (.trans (congrArg _ (i.eq_zero (form one y).mem n ?_)) (map_zero _))
-    refine smul_of_eq_zero.2 fun g => ?_
-    obtain rfl | k := eq_or_ne (n • x.g + a, n • y.g + b) g
-    · rw [Algebra.TensorProduct.tmul_pow, one_pow]; exact e
-    · rw [M.act_of_ne ((form one y).pow_mem n rfl) (by simpa using k)]; rfl
-
-theorem faint_away {N} (h : Pairing.faint _ R (form x y).x ((ofValues 𝒜 ℬ R).obj N)) (b) :
-    Pairing.faint 𝒜 R x.x ((slice 𝒜 ℬ _ b).obj ((ofValues 𝒜 ℬ R).obj ((y.away _).obj N))) := by
-  refine faint_slice x y (ObjectProperty.prop_X₂_of_exact _ ((ShortComplex.exact_cokernel (y.toAway N)).map (ofValues 𝒜 ℬ R)) h
-    (faint_ofValues x y (faint_of_nilp y (y.isoModSerre_toAway N).2))) ?_ b
-  rintro ⟨a, b⟩ ⟨a', b'⟩ e
-  obtain ⟨rfl, k⟩ : a = a' ∧ y.g + b = b' := by simpa using e
-  have := y.inverts_away N b b' k
-  change IsIso (((split 𝒜 R).obj _).act a a 1 ≫ ((split 𝒜 R).map (((y.away _).obj N).act b b' y.x)).app a)
-  rw [GrMod.act_one, Category.id_comp]; exact (split 𝒜 R ⋙ GrMod.eval 𝒜 _ a).map_isIso _
 
 end
 
@@ -151,49 +108,5 @@ instance : (spread R 𝔸 𝔹).Full := have ⟨j, _⟩ := exists_spreadAdj R �
 instance : (spread R 𝔸 𝔹).Faithful := have ⟨j, _⟩ := exists_spreadAdj R 𝔸 𝔹; j.fullyFaithfulROfIsIsoCounit.faithful
 
 variable {R 𝔸 𝔹}
-
-def cechIso (E : 𝔸.Large R) : E ≅ (𝔸.Q R).obj ((𝔸.cech R).obj E.cx) := E.complexIso ≪≫ asIso ((𝔸.Q R).map ((𝔸.toCech R).app _))
-
-def rightIso {R' : Type} [Ring R'] [BigLength R'] {T : GrMod 𝒜 (ModuleCat.{0} R) ⥤ GrMod ℬ (ModuleCat.{0} R')} [T.Additive] (D : Right 𝔸 𝔹 T) {E K}
-    (e : E ≅ (𝔸.Q R).obj K) (h : ∀ a, 𝔸.Saturated K a) : D.F.obj E ≅ (𝔹.Q R').obj ((T.mapHomologicalComplex _).obj K) :=
-  D.F.mapIso e ≪≫ (@asIso _ _ _ _ _ (D.isIso h)).symm
-
-def pushIso (b : H) (E : (axes 𝔸 𝔹).Large R) :
-    (push R 𝔸 𝔹 b).obj E ≅ (𝔸.Q R).obj (((slice 𝒜 ℬ _ b).mapHomologicalComplex _).obj (((axes 𝔸 𝔹).cech R).obj E.cx)) :=
-  rightIso _ (cechIso E) (saturated_cech _ _)
-
-theorem homologyLength_pushforward (E : (axes 𝔸 𝔹).Large R) (a b) : ((push R 𝔸 𝔹 b).obj E).hl a = E.hl (a, b) := funext fun j => by
-  rw [cohomologyLength_congr₂ (pushIso b E), cohomologyLength_congr₂ (cechIso E), cohomologyLength_of_saturated₂ (saturated_slice _ _ _ _ _), cohomologyLength_of_saturated₂ (saturated_cech _ _ _)]; rfl
-
-def rowSpread (b : H) (E : (axes 𝔸 𝔹).Large R) : (row 𝔹 _ b).obj ((spread R 𝔸 𝔹).obj E) ≅ (embed 𝔸 R).obj ((push R 𝔸 𝔹 b).obj E) :=
-  rowIso (rightIso (spreadRight R 𝔸 𝔹) (cechIso E) (saturated_cech _ _)) (saturated_toValues _ _ _ _) ≪≫
-    (rightIso (embedRight 𝔸 R) (pushIso b E) (saturated_slice _ _ _ _)).symm
-
-theorem isZero_embedLeftAdjoint {X : 𝔹.Large (Paths 𝒜 R)} (h : IsZero ((derive 𝔹 (axes 𝔸 𝔹) (ofValues 𝒜 ℬ R)).obj X)) (b) :
-    IsZero ((embedLeftAdjoint 𝔸 R).obj ((row 𝔹 _ b).obj X)) := by
-  let T b := ofValues 𝒜 ℬ R ⋙ slice 𝒜 ℬ _ b
-  have i₁ b : PreservesFiniteLimits (T b) := comp_preservesFiniteLimits ..
-  have i₂ b : PreservesFiniteColimits (T b) := comp_preservesFiniteColimits ..
-  let P : ObjectProperty _ := fun N => ∀ b, 𝔸.negligible R ((T b).obj N)
-  have : P.IsSerreClass := isSerreClass_of_exact (fun b => ObjectProperty.prop_of_isZero _ ((T b).map_isZero (isZero_zero _)))
-    fun e h k b => ObjectProperty.prop_X₂_of_exact _ (e.map (T b)) (h b) (k b)
-  have z j := ObjectProperty.prop_of_iso _ ((Serre.homologyIso (ofValues 𝒜 ℬ R) j).app X.cx)
-    (isZero_Q_iff.1 (h.of_iso ((model ..).on X.complexIso).symm) j)
-  have w : Serre.Within P ((𝔹.cech _).obj X.cx) := fun _ => 𝔹.prop_cech P
-    (fun y _ h b i => faint_away (𝔸.form i) y (faint_of_slices _ _ (h · i)) b)
-    fun j m _ _ b i => faint_away (𝔸.form i) (𝔹.form j) (by simpa using z m (index.symm (i, j))) b
-  exact (isZero_Q_iff.2 (w.map (P' := 𝔸.negligible R) (GrMod.eval ℬ _ b ⋙ split 𝒜 R) fun N h => ObjectProperty.prop_of_iso _
-    ((GrMod.eval ℬ _ b).mapIso ((equiv 𝒜 ℬ _).unitIso.app (N.map (split 𝒜 R)))).symm (h b))).of_iso
-      ((model ..).on (rowIso (cechIso X) (saturated_cech _ _ _)))
-
-theorem mem_essImage {X : 𝔹.Large (Paths 𝒜 R)} (h : ∀ n : ℤ, (embed 𝔸 R).essImage ((row 𝔹 _ (n • 𝔹.h)).obj X)) : (spread R 𝔸 𝔹).essImage X := by
-  obtain ⟨j, _⟩ := exists_spreadAdj R 𝔸 𝔹
-  obtain ⟨Y, _, t⟩ := IsTri.cone (j.unit.app X)
-  have z (n : ℕ) : ∀ k, Y.hl (n • 𝔹.h) k = 0 := isZero_row.1 <| by
-    obtain ⟨W, ⟨e⟩⟩ := mem₃ (embed 𝔸 R).essImage (t.isExt.map (row 𝔹 _ (n • 𝔹.h))) (by simpa using h n) ⟨_, ⟨(rowSpread ..).symm⟩⟩
-    exact ((embed 𝔸 R).map_isZero ((isZero_embedLeftAdjoint ((t.map (derive 𝔹 (axes 𝔸 𝔹) (ofValues 𝒜 ℬ R))).isIso_left.1 inferInstance) _).of_iso
-      ((asIso ((embedAdj 𝔸 R).counit.app W)).symm ≪≫ (embedLeftAdjoint 𝔸 R).mapIso e))).of_iso e.symm
-  obtain ⟨e⟩ := t.isExt.nonempty_iso₁₂ (Large.isZero_iff.2 fun a k => have ⟨C, l⟩ := 𝔹.exists_cohomologyLength_le_sum a; by simpa [z] using l _ Y k)
-  exact ⟨_, ⟨e.symm⟩⟩
 
 end FormsAsCovers.Shear.Segre

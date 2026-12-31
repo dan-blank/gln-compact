@@ -79,12 +79,6 @@ theorem transform_prod (Φ : ι → Adele F → ℂ) (ξ) : transform (fun y => 
 theorem transform_unit (Φ : Adele F → ℂ) : transform (fun y => Φ (y ())) = fun ξ => transform₁ Φ (ξ ()) :=
   funext fun ξ => by simpa using transform_prod (fun _ => Φ) ξ
 
-theorem transform₁_translate (Φ : Adele F → ℂ) (z ξ) : transform₁ (fun x => Φ (x + z)) ξ = transform₁ Φ ξ * psi (z * ξ) := by
-  simpa [transform_unit, transform_unit fun x => Φ (x + z), dotProduct] using transform_translate (fun y => Φ (y ())) (fun _ => z) fun _ => ξ
-
-theorem transform₁_modulate (Φ : Adele F → ℂ) (η ξ) : transform₁ (fun x => Φ x * psi (η * x)) ξ = transform₁ Φ (ξ - η) := by
-  simp only [transform₁, mul_assoc, ← coe_psi_add, sub_mul, neg_sub, ← sub_eq_add_neg]
-
 theorem transform₁_dilate (Φ : Adele F → ℂ) (t : Idele F) (ξ) :
     transform₁ (fun x => Φ (t.1 * x)) ξ = (inorm t : ℂ)⁻¹ * transform₁ Φ (t⁻¹.1 * ξ) := by
   rw [← Complex.ofReal_inv, ← Complex.real_smul, transform₁, transform₁, ← integral_idele_mul]
@@ -112,7 +106,6 @@ theorem add (b : Bruhat₁ Φ) (c : Bruhat₁ Ψ) : Bruhat₁ fun x => Φ x + Ψ
 theorem const_mul (b : Bruhat₁ Φ) (c : ℂ) : Bruhat₁ fun x => c * Φ x := Bruhat.const_mul b c
 theorem conjugate (b : Bruhat₁ Φ) : Bruhat₁ fun x => conj (Φ x) := Bruhat.conjugate b
 theorem translate (b : Bruhat₁ Φ) (z) : Bruhat₁ fun x => Φ (x + z) := Bruhat.translate b fun _ => z
-theorem modulate (b : Bruhat₁ Φ) (ξ) : Bruhat₁ fun x => Φ x * psi (ξ * x) := by simpa [dotProduct, Bruhat₁] using Bruhat.modulate b fun _ => ξ
 theorem fourier (b : Bruhat₁ Φ) : Bruhat₁ (transform₁ Φ) := by simpa only [transform_unit, Bruhat₁] using Bruhat.fourier b
 
 theorem dilate (b : Bruhat₁ Φ) (t : Idele F) : Bruhat₁ fun x => Φ (t.1 * x) :=

@@ -148,13 +148,6 @@ private theorem fibre_inter_comap {ι : α → Type} [∀ a, Finite (ι a)] (Y :
     ∀ᶠ p in general X, (inter fun a => (Y a).comap (f a)).fibre p = inter fun a => ((Y a).fibre p).comap (f a) := by
   filter_upwards [fibre_inter fun a => (Y a).comap (f a), eventually_all.2 fun a => fibre_comap (Y a) (f a)] with p a b; simp only [a, b]
 
-theorem fibre_pi (Y : α → (Fam X L).Sub ι) : ∀ᶠ p in general X, (pi Y).fibre p = .pi fun a => (Y a).fibre p := fibre_inter_comap ..
-
-theorem fibre_sigma {ι : α → Type} [∀ a, Finite (ι a)] (Y : ∀ a, (Fam X L).Sub (ι a)) :
-    ∀ᶠ p in general X, (sigma Y).fibre p = sigma fun a => (Y a).fibre p := fibre_inter_comap ..
-
-theorem fibre_reindex (e : ι ≃ κ) : ∀ᶠ p in general X, (Y.reindex e).fibre p = (Y.fibre p).reindex e := fibre_comap ..
-
 variable (κ) in
 theorem fibre_left : ∀ᶠ p in general X, (Y.left κ).fibre p = (Y.fibre p).left κ := fibre_inter_comap ..
 
@@ -272,8 +265,6 @@ variable {P Q : Class L} {Y : (Fam X L).Sub ι}
 
 theorem _root_.GaussianFoundations.Class.fam_apply : P.fam X Y ↔ ∀ᶠ p in general X, P (Y.fibre p) := .rfl
 @[gcongr] theorem _root_.GaussianFoundations.Class.fam_mono (l : P ≤ Q) : P.fam X ≤ Q.fam X := fun _ _ _ h => Eventually.mono h fun _ h => l h
-theorem _root_.GaussianFoundations.Class.fam_inf : (P ⊓ Q).fam X = P.fam X ⊓ Q.fam X := Class.ext fun _ _ _ => eventually_and
-
 @[simp] theorem _root_.GaussianFoundations.Class.fam_const {N : L.Sub ι} : P.fam X (const X N) ↔ P N :=
   (eventually_congr ((fibre_const X N).mono fun _ e => by rw [e])).trans eventually_const
 

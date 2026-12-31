@@ -17,9 +17,6 @@ theorem frames_algebraic : F.frames.Algebraic ℋ.Q.toSample := ExactFrameFilter
 
 theorem frames_blocks : F.frames.Blocks := ExactFrameFilter.frames_blocks F _
 
-include F in
-theorem exactFrameFilterProperties_holds : ExactFrameFilterProperties 𝓢 := (ready F (knives_neBot F)).exactFrameFilterProperties_of_flat
-
 end Huge.Fits
 
 theorem Legs.hasExactBlocks {𝓛 : Legs S j} {𝓢 : Surface 𝓛.K 𝓛.Q.toSample.P} (F : 𝓛.Fits 𝓢) (h : 𝓛.HasFrames) : 𝓛.HasExactBlocks F.frames :=

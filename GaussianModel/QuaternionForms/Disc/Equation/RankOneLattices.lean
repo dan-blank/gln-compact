@@ -21,8 +21,6 @@ theorem along_back (h : IsBlock C I q b) (l : I ≤ J) (G : Gauge Bᵐᵒᵖ) : 
   let f : B →ₛₗ[C.op] Z := ⟨⟨(b * C ·), by simp [mul_add]⟩, by simp [mul_assoc]⟩
   G.comap_apply f (by simp) fun z _ => (block_span h z).imp fun _ m => ⟨trivial, l m⟩
 
-theorem along_along (G : Gauge Aᵐᵒᵖ) (φ : A →+* B) : (G.along φ).along C I J = G.along (C.comp φ) I J := rfl
-
 theorem back_self (h : IsBlock C I q b) : back C b I = img (1 - q) :=
   le_antisymm (fun r m => mem_img.2 ⟨r, by simp [sub_mul, block_free h m]⟩) (by simp [mul_sub, h.mul ()])
 

@@ -31,8 +31,6 @@ theorem _root_.Maass.PPoint.isValue (x : Maass.PPoint v.field L) : v.IsValue fun
 
 theorem _root_.GaussianFoundations.Galois.Point.isValue (x : Galois.Point Ω L) : v.IsValue fun X => x X := (x.toPPoint v.field).isValue
 
-theorem isValue_id : v.IsValue fun X => X := (SitedFieldEmbedding.id Ω).toPoint.isValue
-
 namespace IsValue
 variable (h : v.IsValue x)
 include h

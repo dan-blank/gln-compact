@@ -21,8 +21,6 @@ namespace SameMeanRanks
 
 protected theorem rk (h : SameMeanRanks w v A B) : (w fun z => rk (A z)) = v fun z => rk (B z) := by simpa using h.eq ⊤
 
-theorem mean_excess_right_eq_of_sameMeanRanks (h : SameMeanRanks w v A B) (X) : (w fun z => exc X (A z)) = v fun z => exc X (B z) := by simp [excess_eq_rank_sub_rank_inf₂, inf_comm X, h.eq, h.mass]
-
 protected theorem relImage (h : SameMeanRanks w v A B) (R : L.Sub (ι ⊕ κ)) : SameMeanRanks w v (fun z => R.relImage (A z)) fun z => R.relImage (B z) := ⟨h.mass, fun X => by
   have e (Y) : R.relImage Y ⊓ X = (R ⊓ X.comap .snd).relImage Y := by simp only [relImage, ← inf_assoc, map_inf_comap]
   simp only [e, rk_relImage, Weight.map_add, Weight.map_sub, h.eq, Weight.const, h.mass]⟩

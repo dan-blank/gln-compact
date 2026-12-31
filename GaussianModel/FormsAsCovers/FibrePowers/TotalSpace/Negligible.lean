@@ -32,14 +32,6 @@ theorem frac_of_excess {m : ℕ} (sep : Volume.Sep N A) (one : 1 ∈ A) (l : 0 <
   rw [mul_add, ← (off' s m).commute, show s * g⁻¹ • σ = g⁻¹ • x + g⁻¹ • y * g⁻¹ • t by simpa using congrArg (g⁻¹ • ·) eq.symm, add_assoc, add_sub_cancel_left]
   exact add_mem (u (by simp)) (u' (by simp))
 
-theorem Frac.fresh (h : Frac K ε N A) (R : Finset F) : ∃ (g : Laurent.Sym) (σ y : F), Volume.Sep R (g • A ∪ {σ}) ∧ ‖y‖ ≤ ε ∧ IsDenominator K σ y N (g • A) := by
-  obtain ⟨g, σ, y, a, l, h⟩ := h
-  obtain ⟨j, b⟩ := exists_sep (g • A ∪ {σ}) (N ∪ R)
-  obtain ⟨b, r⟩ := sep_union.1 b.symm
-  obtain ⟨i, fix, e⟩ := exists_fix (sep_union.2 ⟨a.symm, h.sep.symm⟩).symm b
-  rw [← e] at r
-  exact ⟨i * g, i • σ, i • y, by simpa only [Finset.smul_finset_union, Finset.smul_finset_singleton, mul_smul] using r, by simpa, by simpa only [fix, mul_smul] using h.copy i⟩
-
 end
 
 theorem Factor.tilt_prod_le (𝓕 : Factor) {α : Type} (s : Finset α) {X : α → Sys 𝓕.F} {δ : ℝ} (h : ∀ a, (X a).Over 𝓕.k ⊤ ∧ 𝓕.H.tilt (X a) 1 ≤ δ) :
@@ -115,9 +107,6 @@ structure Link (𝓑 : Compositum (fun b => 𝓕 (g b)) φ₀) (𝓚 : Compositu
   const {ι : Type} [Finite ι] {A : F.Sub ι} : k₀ A → k (σ A)
   same (b) {ι : Type} [Finite ι] (A : (𝓕 (g b)).F.Sub ι) : σ (𝓑.emb b A) = 𝓚.emb (g b) A
 
-def Link.weigh {𝓑 : Compositum (fun b => 𝓕 (g b)) φ₀} {𝓚 : Compositum 𝓕 φ} (L : Link g 𝓑 𝓚) {a : J → ℚ} (p : ∀ j, 0 < a j) :
-    Link g (𝓑.weigh fun b => p (g b)) (𝓚.weigh p) := ⟨L.σ, L.const, fun b _ _ _ => L.same b _⟩
-
 end
 
 variable (𝓕) in
@@ -141,74 +130,4 @@ theorem exists_tinySet_map (g : J' → J) (d : 0 < δ) : ∃ η > 0, ∀ {F Ω :
   refine le_of_eq (congrArg (fun X => (X * M).hull k Λ + _) (Finset.prod_congr rfl fun b _ => ?_))
   rw [𝓚.prod_single, ← (N b).sys_source]; simp only [sysMap_sys, L.same]
 
-namespace Compositum
-variable {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {k₀ k : SubField Ω} [Exact k₀] [Exact k] {φ₀ : Flow k₀} {φ : Flow k} (𝓚₀ : Compositum 𝓕 φ₀) (𝓚 : Compositum 𝓕 φ)
-  {a : J → ℚ} {t : ℚ} {X : Sys Ω}
-
-theorem tiny_weigh (p : ∀ j, 0 < a j) (t0 : 0 < t) (l : ∀ j, t ≤ a j) (x : X.Over k ⊤) : 𝓚.Tiny δ (φ.flow (t : ℝ)⁻¹ X) → (𝓚.weigh p).Tiny δ X := fun h@⟨_, N, n, c⟩ => by
-  have q j : (0 : ℝ) < a j := mod_cast p j
-  have r : (0 : ℝ) < t := mod_cast t0
-  refine ⟨x, fun j => (𝓕 j).φ.flow (t / a j) (N j), fun j => ⟨(𝓕 j).φ.over_flow _ (n j).1, ?_⟩, ?_⟩
-  · have := q j
-    grw [Sizes.tilt_flow' (𝓕 j).stable.scales _ (div_pos r this) zero_le_one, Sizes.tilt_le_max _ _ (by positivity), (n j).2,
-      max_eq_left (by simpa [one_le_div r] using l j)]
-    exact le_of_eq (by field_simp)
-  · convert φ.covers_flow r c using 1
-    · simp only [prod_weigh, 𝓚.flow_prod r, fun j => (𝓕 j).φ.flow_flow (q j) (div_pos r (q j)), mul_div_cancel₀ _ (q _).ne']
-    · exact (φ.flow_flow_inv r X).symm
-
-theorem exists_tiny_weigh (t0 : 0 < t) (d : 0 < δ) : ∃ η > 0, ∀ {a : J → ℚ} (p : ∀ j, 0 < a j), (∀ j, t ≤ a j) → ∀ {X}, 𝓚.Tiny η X → (𝓚.weigh p).Tiny δ X :=
-  ⟨δ / max (t : ℝ)⁻¹ 1, by positivity, fun p l _ h => 𝓚.tiny_weigh p t0 l h.1 <|
-    𝓚.smallness.mono (𝓚.smallness.flow h (by positivity)) (mul_div_cancel₀ _ (by positivity)).le⟩
-
-theorem tinySet_of_bounded (h : ∀ X : Sys Ω, X.Over k ⊤ → 𝓚.smallness.Bounded late fun _ => X) (C : Finset (Op Ω)) (d : 0 < δ) :
-    ∃ b, ∀ {a : J → ℚ} (p : ∀ j, 0 < a j), (∀ j, b ≤ a j) → (𝓚.weigh p).smallness.TinySet δ C := by
-  obtain ⟨X, r⟩ := Volume.exists_sys k (insert 1 C)
-  have o := r.over (C.mem_insert_self 1)
-  obtain ⟨t, t0 : 0 < t, small⟩ := (eventually_mem_nhdsWithin.and (h X o δ d)).exists
-  exact ⟨t⁻¹, fun p l => ⟨X, _, r, by simp, by simp, 𝓚.tiny_weigh p (inv_pos.2 t0) l o (by simpa using! (Eventually.exists small).choose_spec)⟩⟩
-
-theorem exists_tinySet_down (le : k₀ ≤ k) (same : 𝓚.emb = 𝓚₀.emb) (g : J' → J) (base : ∀ (C : Finset (Op k.lin)), ∀ δ > 0, ∃ b, ∀ {a : J → ℚ} (p : ∀ j, 0 < a j),
-      (∀ i, b ≤ a (g i)) → (𝓚₀.weigh p).smallness.TinySet δ (C.image (Variety.emb _ (Op Ω)))) (t0 : 0 < t) (d : 0 < δ) :
-    ∃ η > 0, ∀ {R}, 𝓚.smallness.TinySet η R → ∃ b, ∀ {a : J → ℚ} (p : ∀ j, 0 < a j), (∀ j, t ≤ a j) → (∀ i, b ≤ a (g i)) → (𝓚₀.weigh p).smallness.TinySet δ R := by
-  classical
-  obtain ⟨ε, e, grow⟩ := 𝓚₀.exists_tiny_weigh (δ := δ / 2 / 3) t0 (by positivity)
-  refine (exists_frac 𝓕 (δ := min ε (δ / 4)) (by positivity)).imp fun η => .imp_right fun h R ⟨X, A, rep, mem, sub, tiny⟩ => ?_
-  obtain ⟨N, n, frac⟩ := h 𝓚 A ⟨X, A, rep, mem, subset_rfl, tiny⟩
-  have first := 𝓚₀.tiny_prod e.le fun j => ⟨(n j).1, (n j).2.trans (min_le_left ..)⟩
-  obtain ⟨Q, V, const, r, o⟩ := Volume.exists_rep first.1
-  have id (X : Sys Ω) : sysMap (.id Ω) X = X := by rw [← X.sys_source, sysMap_sys]; rfl
-  obtain ⟨γ, q, y, -, small, unit, sep, inc⟩ := frac V ⟨Q, V, const.mono le le,
-    by simpa [id, prod_apply, same, show ⇑(OpHom.id (Op Ω)) = _root_.id from rfl] using rep_emb (σ := .id Ω) (k := k) (le ·) r, o, rfl⟩
-  choose! x span dvd using inc
-  choose! c eq using fun s m => (Submodule.mem_span_finset.1 (span s m)).imp fun _ => And.right
-  obtain ⟨θ, θ0, lt⟩ := exists_pos_mul_lt (show 0 < δ / 2 / 3 by positivity) ((γ • V).card + 1)
-  obtain ⟨ζ, z, again⟩ := exists_frac 𝓕 θ0
-  refine (base (.image₂ (fun s v => (c s v).unop) A (γ • V)) ζ z).imp fun b big a p l l' => ?_
-  obtain ⟨N', n', frac⟩ := again (𝓚₀.weigh p) _ (big p l')
-  have second := (𝓚₀.weigh p).tiny_prod θ0.le n'
-  obtain ⟨Q', V', const', r', o'⟩ := Volume.exists_rep second.1
-  have row' : Row k₀ _ V' := ⟨Q', V', const', r', o', rfl⟩
-  obtain ⟨γ', q', y', apart, small', unit', -, inc⟩ := (frac V' row').fresh (A ∪ γ • V)
-  obtain ⟨w, each, sum⟩ := Variety.exists_dvd_all (γ • V) (· * y')
-  obtain ⟨z, u, u', norm⟩ := Variety.exists_ideal_sup (Op k₀.lin) y w
-  obtain ⟨Y, rep⟩ := Volume.exists_sys k₀ A
-  have card : 0 ≤ (γ • V).card * θ := by positivity
-  have both := (𝓚₀.weigh p).smallness.mul (grow p l first) ((𝓚₀.weigh p).smallness.mono second (by linarith))
-  refine ⟨Y, A, rep, mem, sub, (𝓚₀.weigh p).smallness.covers both (rep.over mem) <| (covers_of_mem (y := z) (rep.over mem) both.1 (.of_rep rep (Finset.one_subset.2 mem))
-    ((Row.copy γ ⟨Q, V, const, r, o, rfl⟩).mul (fun s i t j => apart s (Finset.mem_union_right _ (by simpa [← Finset.mem_coe] using i)) t
-      (Finset.mem_union_left _ (by simpa [← Finset.mem_coe] using j))) (row'.copy γ')) (unit.mul unit') fun s m => ?_).mono ?_⟩
-  · obtain ⟨t, e⟩ := dvd s m
-    rw [← ((sep s m q (by simp)).commute.mul_right (apart s (Finset.mem_union_left _ m) q' (by simp)).commute).eq, ← mul_assoc, eq_add_of_sub_eq' e, ← eq s m, add_mul,
-      Finset.sum_mul]
-    refine add_mem (sum_mem fun v i => ?_) (Submodule.mem_sup_right (u (by simp [mul_assoc])))
-    obtain ⟨x, j, t, e⟩ := inc _ (Finset.mem_image_of_mem _ (Finset.mem_image₂_of_mem m i))
-    rw [Variety.smul_eq, mul_assoc, eq_add_of_sub_eq' e, mul_add, ← mul_assoc]
-    refine Submodule.add_mem_sup ?_ (u' (Variety.mem_ideal.2 ((each v i).mul_right t)))
-    refine Submodule.span_mono ?_ (Submodule.apply_mem_span_image_of_mem_span (Variety.lmul (Op k₀.lin) v) j)
-    exact Set.image_subset_iff.2 fun s j => Set.mul_mem_mul (by simpa [← Finset.mem_coe] using i) (by simpa using j)
-  · grw [Finset.sum_le_card_nsmul _ _ θ fun v _ => (rank_mul_le_right ..).trans small', nsmul_eq_mul] at sum
-    linarith [min_le_right ε (δ / 4)]
-
-end Compositum
 end FormsAsCovers.Powers

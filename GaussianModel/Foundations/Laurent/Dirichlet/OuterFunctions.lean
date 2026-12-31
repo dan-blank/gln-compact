@@ -37,11 +37,6 @@ theorem exists_power [Nominal γ] {P : Label (Ser F) G} (p : P.Poles d) (c : Con
 theorem Above.exists_val {s P} {X : Ser F} (h : Above s P X f e) (c : Continuous f) : ∃ r, X ∈ Val r :=
   let ⟨_, l⟩ := (isCompact_range c).bddBelow; ⟨_, h.val fun g => l ⟨g, rfl⟩⟩
 
-theorem exists_weight {V : Set G} (n : V ∈ 𝓝 1) (p : 0 ≤ r) : ∃ f : G → ℝ, Continuous f ∧ f 1 = 0 ∧ (∀ g, 0 ≤ f g) ∧ ∀ g ∉ V, f g = r := by
-  obtain ⟨f, x, y, b⟩ := exists_continuous_zero_one_of_isClosed (isClosed_singleton (x := 1)) (isOpen_interior (s := V)).isClosed_compl
-    (by simpa [mem_interior_iff_mem_nhds])
-  exact ⟨(r * f ·), by fun_prop, by simp [x rfl], fun g => mul_nonneg p (b g).1, fun g m => by simp [y (mt (interior_subset ·) m)]⟩
-
 namespace Disc
 variable {𝒟 : Disc F G} {a b a' b' : Frame} {Θ Θ' : Side → Ser (Ser F)} {p q : Point φ} {s : Side} {X X' : Ser (Ser F)} {A A' : Set G}
 
@@ -64,9 +59,6 @@ include o
 theorem mem (s) : ∃ r, Θ s ∈ Val₂ 0 r := by cases s; exacts [o.outer.mem, o.outer.inv_mem]
 theorem plane (s) : Θ s ∈ plane F := (o.mem s).elim fun _ => Val₂.plane
 
-theorem copy (g : Sym) : 𝒟.IsOuter f (g • a) (g • b) (g • Θ) :=
-  ⟨o.continuous, o.frames.smul g, o.outer.copy g, fun s => 𝒟.edge.smul g a b ▸ (o.above s).copy g⟩
-
 theorem inv (l : q.n < p.n) (s) : ev p q (Θ s) * ev p q (Θ s.flip) = 1 := by
   rw [← ev_mul l (o.plane _) (o.plane _)]; cases s <;> simp [Side.flip, o.outer.mul_inv, o.outer.inv_mul]
 
@@ -77,19 +69,6 @@ theorem cancel (l : q.n < p.n) (s : Side) (Z) : s.mul (ev p q (Θ s)) (s.mul (ev
 theorem val (h : ∀ g, r ≤ s.sign * f g) : Θ s ∈ Val₂ 0 (r - 3 * 𝒟.D) :=
   (o.mem s).elim fun _ k => mem_val₂.2 ⟨(o.above s).val h, (mem_val₂.1 k).2⟩
 
-theorem ev_val (l : q.n < p.n) (h : ∀ g, r ≤ s.sign * f g) : ev p q (Θ s) ∈ Val (q.n * r - p.n * (3 * 𝒟.D)) :=
-  Dirichlet.ev_val l (Val₂.mono (o.val h) (by linarith [𝒟.one_le]))
-
-theorem notMem (g) : Θ .left ∉ Val (f g + 7 * 𝒟.D) := fun v => by
-  have := o.continuous
-  obtain ⟨B, ⟨m, u⟩, w⟩ := (nhds_basis_opens g).smallSets.eventually_iff.1 ((o.above .right).near (r := -f g - 1) (by fun_prop) (by simp))
-  have e := Val.mul (Val.mul (𝒟.poles_edge a b B) v) (w (mem_powerset .rfl))
-  rw [Side.right_mul, mul_assoc, ← mul_assoc (Θ _), o.outer.mul_inv, one_mul, idem] at e
-  have := Val.idem_eq_zero e (idem ..) (by linarith [𝒟.one_le])
-  have h : 𝒟.Y.IsHaar := Cover.isHaar_image.1 (𝒟.connected (φ := .id F) { c := 1, n := 1 }).isHaar
-  rw [eq_zero_iff _ u.measurableSet, (h.image _).law_isIso 𝒟.isIso_edge o.frames] at this
-  exact u.measure_ne_zero _ ⟨g, m⟩ this
-
 end IsOuter
 
 variable (𝒟) in
@@ -97,10 +76,6 @@ def box (a b a' b' : Frame) (A A' : Set G) : Ser (Ser F) := mulVar (𝒟.Y a a' 
 
 theorem box_val : 𝒟.box a b a' b' A A' ∈ Val₂ (-𝒟.D + 0) (-𝒟.D + -𝒟.D) :=
   Val₂.mul (Val₂.mulVar (𝒟.poles.val ..)) (Val₂.map_C (𝒟.poles.val ..))
-
-theorem ev_box (l : q.n < p.n) : ev p q (𝒟.box a b a' b' A A') = 𝒟.fibre p a a' A * 𝒟.fibre q b' b A' := by
-  have := 𝒟.poles.meromorphic.series
-  rw [box, ev_mul l (by simp [this]) (by simp [this]), ev_mulVar l (this ..), ev_map_C (this ..)]; rfl
 
 theorem _root_.GaussianFoundations.Laurent.Dirichlet.Side.val₂ (s : Side) (h : X ∈ Val₂ d r) (k : X' ∈ Val₂ e e') : s.mul X X' ∈ Val₂ (d + e) (r + e') := by
   cases s; exacts [Val₂.mul h k, Val₂.mono (Val₂.mul k h)]
@@ -113,11 +88,6 @@ variable (𝒟) in
 structure Analytic (s : Side) (a b : Frame) (X : Ser (Ser F)) (f : G → ℝ) (d e : ℝ) : Prop where
   pole : ∃ r, X ∈ Val₂ (-d) r
   above : Above s (𝒟.edge a b) X f e
-
-theorem IsOuter.analytic (o : 𝒟.IsOuter f a b Θ) (s) : 𝒟.Analytic s a b (Θ s) (s.sign * f ·) 0 (3 * 𝒟.D) := ⟨by simpa using o.mem s, o.above s⟩
-
-theorem analytic_one : 𝒟.Analytic s a b 1 (fun _ => 0) 0 (3 * 𝒟.D) :=
-  ⟨⟨0, by simp⟩, above_one ((𝒟.poles_edge a b).mono (by linarith [𝒟.one_le]))⟩
 
 namespace Analytic
 
@@ -134,14 +104,6 @@ theorem mul (h : 𝒟.Analytic s a b X f 0 (3 * 𝒟.D)) (o : 𝒟.IsOuter f' a'
 
 theorem val (h : 𝒟.Analytic s a b X (fun _ => r) d e) : X ∈ Val₂ (-d) (r - e) :=
   h.pole.elim fun _ v => mem_val₂.2 ⟨h.above.val fun _ => le_rfl, (mem_val₂.1 v).2⟩
-
-theorem quotient (h : 𝒟.Analytic s a b X k d e) (o : 𝒟.IsOuter f a b Θ) (c : Continuous k) (w : ∀ g, s.sign * f g - 1 ≤ k g) (l : q.n < p.n)
-    (de : d ≤ e + 4 * 𝒟.D) : s.mul (ev p q (Θ s.flip)) (ev p q X) ∈ Val (-(p.n * (e + 4 * 𝒟.D))) := by
-  obtain ⟨_, u⟩ := h.pole
-  obtain ⟨_, v⟩ := o.mem s.flip
-  have := h.above.pairing (r := 0 - (e + 4 * 𝒟.D)) (o.above s.flip) c fun g => by simp only [Side.flip_sign]; linarith [w g, 𝒟.one_le]
-  rw [← s.ev l v u]
-  exact Val.mono (ev_val l (mem_val₂.2 ⟨this, fun n => Val.mono ((mem_val₂.1 (s.val₂ v u)).2 n) (by linarith)⟩)) (by simp)
 
 end Analytic
 end Disc

@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Rounding.LiftOfRounding
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Tests.FullNorm
 
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false

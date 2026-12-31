@@ -62,9 +62,6 @@ def form (x : X) : Bop K →+ Bop K := C.blow.comp (.mulLeft (τ.inv x))
 theorem form_apply (x a) : τ.form C x a = C.blow (τ.inv x * a) := rfl
 theorem deep_form {r : ℝ} (x) (h : Deep r a) (l : θ ≤ r - δ := by linarith) : Deep θ (τ.form C x a) := C.deep_blow ((τ.deep_inv x).mul h)
 
-theorem small_form {r : ℝ} (x) (h : Small r ε a) (l : θ ≤ r - δ := by linarith) : Small θ (k * ε) (τ.form C x a) :=
-  C.small_blow (h.mul_left (τ.deep_inv x))
-
 theorem len_form_le (x a θ) : (τ.form C x a).len θ ≤ k * a.len (θ + δ) := by
   grw [form_apply, C.len_blow, τ.proj.deep.len_mul_left (θ := θ) (t := θ), τ.proj.deep.len_mul_right (θ := θ) (t := θ),
     (τ.deep_inv x).len_mul_left (θ := θ) (t := θ + δ)]

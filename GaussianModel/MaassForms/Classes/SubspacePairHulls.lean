@@ -58,60 +58,9 @@ structure Test where
   pos : 0 < exc M B
   nonneg : 0 ≤ price
 
-variable (k) in
-def fresh : Filter (Test k) where
-  sets := {s | ∃ R : Set Site, R.Countable ∧ ∀ t : Test k, On Rᶜ t.M → On Rᶜ t.B → t ∈ s}
-  univ_sets := ⟨∅, by simp⟩
-  sets_of_superset h l := h.imp fun _ h => ⟨h.1, fun t m b => l (h.2 t m b)⟩
-  inter_sets := fun ⟨R, c, h⟩ ⟨R', c', h'⟩ => ⟨R ∪ R', c.union c', fun t m b => ⟨h t (by sites) (by sites), h' t (by sites) (by sites)⟩⟩
-
-theorem fresh_off (X : Ω.Sub ι) : ∀ᶠ t in fresh k, Indep X t.M ∧ Indep X t.B :=
-  let ⟨R, _, c, o⟩ := On.exists_countable (on_univ X); ⟨R, c, fun _ m b => ⟨On.indep_compl o m, On.indep_compl o b⟩⟩
-
 def Test.pair (t : Test k) (N A : Ω.Sub ι) : ℝ := rawHull k t.price (N ⊓ t.M.pow ι) (A ⊔ t.B.pow ι) / exc t.M t.B
-
-def Test.system (t : Test k) (X : Sys Ω) : ℝ := (X * sys t.M t.B).hull k t.price
-
-theorem test_unit (N A : Ω.Sub Unit) (p : 0 < exc N A) : ∀ᶠ t in fresh k, exc N A * t.system (sys N A) = t.pair N A := by
-  obtain ⟨R, c, n, a⟩ := Sys.exists_sites N A
-  refine ⟨R, c, fun t m b => ?_⟩
-  have := t.pos
-  simp only [Set.mem_ofPred, Test.system, Test.pair, sys_mul n a m b, Sys.hull_sys, excess_inf_sup_of_on_compl₂ n a m b, pow_unit]; field_simp
-
-theorem test_zero (t : Test k) (n : k N) (l : N ≤ A) : t.pair N A = 0 := by
-  rw [Test.pair, unnormalisedHull_eq_zero (k.inf n (k.pow t.const)) t.nonneg (by order), zero_div]
-
-theorem test_kernel (n : k N) (A) : ∀ᶠ t in fresh k, t.pair N A = t.pair N (N ⊓ A) := by
-  filter_upwards [fresh_off N, fresh_off A] with t i j
-  refine congrArg (· / _) (unnormalisedHull_congr (k.inf n (k.pow t.const)) t.nonneg ?_)
-  rw [inf_sup_pow i.2 j.2]; order
-
-theorem test_map (f : Mat ι κ) (N : Ω.Sub ι) (A' : Ω.Sub κ) : ∀ᶠ t in fresh k, t.pair (N.map f) A' = t.pair N (A'.comap f) := by
-  filter_upwards [fresh_off N, fresh_off A'] with t i j
-  rw [Test.pair, ← map_inf_pow i.1, hull_map t.nonneg, comap_sup_pow j.2]; rfl
-
-theorem test_submodular (N A N' A' : Ω.Sub ι) : ∀ᶠ t in fresh k, t.pair (N ⊔ N') (A ⊔ A') + t.pair (N ⊓ N') (A ⊓ A') ≤ t.pair N A + t.pair N' A' := by
-  filter_upwards [fresh_off N, fresh_off A, fresh_off N', fresh_off A'] with t n a n' a'
-  simp only [Test.pair, ← add_div]
-  refine div_le_div_of_nonneg_right ?_ t.pos.le
-  rw [sup_inf_pow n.1 n'.1, inf_sup_pow a.2 a'.2, sup_sup_distrib_right A, inf_inf_distrib_right N]; exact unnormalisedHull_submodular t.nonneg ..
-
-theorem test_pieces (n : k N) (c : k K) (l : K ≤ N) (A) : ∀ᶠ t in fresh k, t.pair K A + t.pair N (A ⊔ K) ≤ t.pair N A := .of_forall fun t => by
-  simp only [Test.pair, ← add_div]
-  refine div_le_div_of_nonneg_right (le_trans ?_ (unnormalisedHull_add_quot (k.inf c (k.pow t.const)) t.nonneg (inf_le_inf_right _ l) _)) t.pos.le
-  exact add_le_add le_rfl (unnormalisedHull_mono t.nonneg le_rfl le_rfl (by order))
 
 variable [Complete Ω] (r : k.Rich)
 include r
-
-theorem test_inf_pow (n : Indep N Q) (a : Indep A Q) (q : k Q) : ∀ᶠ t in fresh k, t.pair (N ⊓ Q.pow ι) A = rk Q * t.pair N A := by
-  filter_upwards [fresh_off Q] with t ⟨m, b⟩
-  rw [Test.pair, inf_right_comm, hull_inf_pow r t.nonneg (by sites) (by sites) q, Test.pair]; ring
-
-omit r in
-theorem test_pack {Ψ : Ω.Sub (ι ⊕ κ)} (p : Packs Ψ Q) (c : k Ψ) (a : Indep A Q) (N) :
-    ∀ᶠ t in fresh k, t.pair (pack Ψ N) (pack Ψ A) = t.pair (N ⊓ Q.pow ι) A := by
-  filter_upwards [fresh_off Ψ, fresh_off Q] with t i ⟨m, b⟩
-  rw [Test.pair, ← p.pack_inf_pow i.1, ← p.pack_pow i.2, ← p.pack_sup a (by sites), hull_pack t.nonneg p c, inf_right_comm]; rfl
 
 end Maass.Pairs

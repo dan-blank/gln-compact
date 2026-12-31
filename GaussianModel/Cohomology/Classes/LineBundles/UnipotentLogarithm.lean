@@ -83,11 +83,6 @@ theorem associated (h : IsNilpotent (1 - u)) : Associated (1 - u) (unipotentLog 
 
 theorem pow_eq_zero_iff (h : IsNilpotent (1 - u)) : unipotentLog u ^ n = 0 ↔ (1 - u) ^ n = 0 := ((associated h).pow_pow (n := n)).eq_zero_iff.symm
 
-theorem unipotentLog_pow (h : IsNilpotent (1 - u)) (n : ℕ) : IsNilpotent (1 - u ^ n) ∧ unipotentLog (u ^ n) = n • unipotentLog u := by
-  induction n with
-  | zero => simp [unipotentLog]
-  | succ n ih => rw [pow_succ, unipotentLog_mul ih.1 h, ih.2, succ_nsmul]; exact ⟨unipotent_mul ih.1 h, rfl⟩
-
 theorem exp_unipotentLog (h : (1 - u) ^ n = 0) : ∑ j ∈ range n, (j.factorial : ℝ)⁻¹ • unipotentLog u ^ j = u := by
   let _ : Module ℚ A := .compHom A (algebraMap ℚ ℝ)
   have ex {a : A} {n} (h : a ^ n = 0) : IsNilpotent.exp a = ∑ j ∈ range n, (j.factorial : ℝ)⁻¹ • a ^ j :=

@@ -90,9 +90,6 @@ theorem bar_theta (h : ContDiffAt ℝ ∞ u x) : bar (theta u x) = theta u x := 
   · simp [neg_div, map_ofNat]
   simp only [del, bar_ι, show fderiv ℝ (u · : _ → ℂ) y = _ from (ofRealCLM.hasFDerivAt.comp y k.hasFDerivAt).fderiv]; congr 1; ext; simp
 
-theorem theta_congr (h : u =ᶠ[𝓝 x] w) : theta u x = theta w x :=
-  congrArg (fun a : Ext E => (I / (2 * Real.pi)) • a) (d_congr (((h.fun_comp ofReal).fderiv (𝕜 := ℝ)).mono fun _ e => congrArg (ι <| part I ·) e))
-
 theorem theta_add (a : ContDiffAt ℝ ∞ u x) (b : ContDiffAt ℝ ∞ w x) : theta (u + w) x = theta u x + theta w x := by
   simp only [theta, Pi.smul_apply, ← smul_add, ← d_add (smooth_del _ a.complex).diff (smooth_del _ b.complex).diff]
   exact congrArg _ (d_congr ((a.complex.near.and b.complex.near).mono fun _ h => by simp [del, fderiv_fun_add h.1 h.2]))

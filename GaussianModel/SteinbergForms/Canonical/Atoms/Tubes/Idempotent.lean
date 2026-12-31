@@ -161,10 +161,6 @@ theorem wall (k) {f : Fin (m + 1) → ℚ_[ℓ]} (o : ‖f‖ ≤ 1) : Tendsto (
 theorem coord (k) : Tendsto (y · |>.wall k (Pi.single 0 1)) l (𝓝 1) :=
   (h.wall k (by simp [Pi.norm_single])).2 (by simpa [Fin.sum_univ_succ] using h.unit)
 
-theorem of_like (snug : ∀ᶠ i in l, IsNearStandardTorsion (z i)) (near : ∀ᶠ i in l, ((z i).base - unity).height ≤ pw 4) (base : Wee l 1 fun i => (u i)⁻¹ * log (z i).base - 1)
-    (k : Like l u t y z) (p : 0 < t) : Central l u z :=
-  ⟨⟨⟨snug, near, fun i j => (((k i j).mono p.le).add (h.le i j)).congr, (base.mono.add .one).congr⟩, base⟩, ((k 0 0).unit p).2 h.unit⟩
-
 variable (g : Central l u z)
 include g
 

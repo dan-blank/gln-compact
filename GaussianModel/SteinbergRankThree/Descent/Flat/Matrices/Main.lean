@@ -32,10 +32,4 @@ theorem exists_flatCopy (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (e 
     filter_upwards [eventually_all.2 fun i => mem (j i)] with t m
     simpa only [m] using rises t g (fun i => f (j i) t) k z
 
-theorem nonempty_flatCopy (𝒰 : Ultrafilter I) [Unbounded (𝒰 : Filter I)] (e : ∀ i, SitedFieldEmbedding (K i) (F i)) (A : J → ∀ i, (F i).Sub Unit)
-    [∀ j, HasLim (A j)] (s : S.Countable) (inf : S.Infinite) (p : P.Countable) (inf' : P.Infinite) (d : Disjoint S P) (o : ∀ j i, On (S ∪ P) (A j i))
-    (h : ∀ t : Finset J, ∀ ε > 0, ∀ᶠ i in 𝒰, ∃ d : Spread (e i).range S P ε, d.Dense (e i).range ⊤ ∧ ∀ j ∈ t, d.Dense (e i).range (A j i))
-    (j₀ : J) : Nonempty (FlatCopy (SitedFieldEmbedding.uprod 𝒰 e) S P (fun j => ulim 𝒰 (A j)) j₀) :=
-  (exists_flatCopy 𝒰 e A s inf p inf' d (fun _ => subset_rfl) o h j₀).nonempty
-
 end SteinbergRankThree.Descent

@@ -58,9 +58,6 @@ theorem affine_apply (q b) (B : F.K.Sub ι) : (F.affine q b).emb B = F.var.val (
 theorem affine_K {T} (m : T ∈ F.var.frames) (b : F.Rat) (ψ : Profile G) :
     (F.affine 1 b).emb (T.K (ψ.about F.var.pt)) = (T.plus b.1).K (ψ.about F.var.pt) := by simp [affine_apply, F.var.val_K _ m]
 
-theorem plus_mem {T} (m : T ∈ F.var.frames) (b : F.Rat) : T.plus b.1 ∈ F.var.frames :=
-  ⟨Maass.Curve.IsAffine.plus_mem m.1 _, fun ψ => by simpa [Line.base] using b.2 T m ψ⟩
-
 end
 
 variable (F : FunField (lin E) G) [F.Line]

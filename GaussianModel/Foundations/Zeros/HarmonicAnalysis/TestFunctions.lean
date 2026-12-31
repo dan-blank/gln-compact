@@ -118,8 +118,6 @@ theorem translate (x y : Z) : (fun z => A (x * z * y)) ∈ flowTestFunctions Z :
   | add _ _ _ _ h k => exact add_mem h k
 
 protected theorem shift (z : Z) : shift z A ∈ flowTestFunctions Z := by unfold shift; simpa using translate a 1 z⁻¹
-protected theorem leftShift_mem_testFunctions (z : Z) : leftShift₂ z A ∈ flowTestFunctions Z := by unfold leftShift₂; simpa using translate a z⁻¹ 1
-
 protected theorem inv : (fun z => A z⁻¹) ∈ flowTestFunctions Z := by
   induction a using flowTestFunctions.induction with
   | gen φ p d k m => simpa using mem (φ := fun ξ => φ (-ξ)) (by fun_prop) (k.comp_homeomorph (.neg ℝ)) (polys.inv m)

@@ -54,7 +54,4 @@ theorem pow {C : Type 1} [Category C] [Preadditive C] [HasZeroObject C] [HasBina
   | n + 1 => (h.pow n).add h
 end HasCopies
 
-theorem IsSum.nonempty_pow {C : Type 1} [Category C] [Preadditive C] [HasZeroObject C] [HasBinaryBiproducts C] {O A : C} (s : IsSum (Fin n) O A) : Nonempty (A ≅ pow O n) :=
-  let ⟨_, _, t, c⟩ := (HasCopies.self (O := O)).pow n; ⟨s.iso t (Fintype.equivOfCardEq (by simp [c]))⟩
-
 end FormsAsCovers.Summit.Robustness.Exact

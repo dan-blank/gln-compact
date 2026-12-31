@@ -10,13 +10,6 @@ variable {Ω : Lin} [Tensor Ω] [Complete Ω] {A : Flags Ω} {q : ℝ} {p n : �
 theorem Line.Models.rescaled {N : Type} [Finite N] [Nonempty N] {E : N × Fin 8 → Space Ω} [∀ i, Nontrivial (E i).Sub] {r : N}
     {B : Line (Model E) r} (h : B.Models A) (hq : 0 < q) : (B.rescale q hq).Models (A.rescale q) := ⟨fun k => (h.tripod k).rescale q hq⟩
 
-theorem card_pow_eq_self (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (h : 1 < p ^ n) : Nat.card {z : K // z ^ p ^ n = z} = p ^ n := by
-  have s := galois_poly_separable (K := K) p (p ^ n) (dvd_pow_self p (by rintro rfl; simp at h))
-  have c := card_rootSet_eq_natDegree (K := K) s (IsAlgClosed.splits _)
-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq K h, ← Nat.card_eq_fintype_card] at c
-  refine (Nat.card_congr (Equiv.subtypeEquivRight fun z => ?_)).trans c
-  simp [mem_rootSet_of_ne (FiniteField.X_pow_card_sub_X_ne_zero K h), sub_eq_zero]
-
 namespace Flags
 variable [A.IsLine]
 
@@ -140,25 +133,6 @@ theorem Iso.frobenius (g : Iso A (A.rescale q)) (one : 1 < q) :
   refine ⟨p, n, c, e, fun z w => (t z (w.rescale hq)).trans ⟨fun x => ?_, fun x => x ▸ b z⟩⟩
   have := f.injective (((hf ((z ^ p ^ n).rescale hq) z).1 (b z)).trans ((hf ..).1 x).symm)
   exact Point.ext (funext fun c => by simpa [Point.rescale, hq.ne'] using congrArg (·.step (c * q)) this)
-
-variable (A) in
-theorem theorem2 (one : 1 < q) : A.RescalingIsomorphismCriterion q :=
-  have := A.isLine_rescale (one_pos.trans one)
-  { necessary h := h.hasGraph.charP one
-    sufficient rich hp c e := (hasGraph_of_charP hp c e).strict rich
-    frobenius g := let ⟨p, n, _, e, t⟩ := g.frobenius one; ⟨p ^ n, by simpa, fun _ => (t ..).2 rfl⟩
-    fixed h := by
-      obtain ⟨E, ⟨g⟩⟩ : ∃ E : A.Extension, Nonempty (Iso (A.map E.j) ((A.map E.j).rescale q)) := by
-        by_cases rich : (⊤ : SubField Ω).Rich
-        · obtain ⟨_, _, _, j, g, -, r, -⟩ := h.hasGraph.strict rich; exact ⟨A.extension j fun _ => r, ⟨g⟩⟩
-        · obtain ⟨_, _, _, j, g⟩ := h; exact ⟨A.extension j (absurd · rich), g⟩
-      obtain ⟨F, c⟩ := (A.map E.j).exists_isAlgClosed
-      have := (A.isAlgClosed_comp E.j F.j).1 c
-      refine ⟨A.extension (F.j.comp E.j) (F.rich ∘ E.rich),
-        (A.map_map E.j F.j).subst (motive := fun B => Nonempty (Iso B (B.rescale q))) ⟨(g.exists_map F.j).choose⟩, fun g => ?_⟩
-      obtain ⟨p, n, _, e, t⟩ := g.frobenius one
-      simp only [t]
-      rw [card_pow_eq_self _ (by exact_mod_cast e ▸ one), e, Nat.cast_pow] }
 
 end Flags
 end GaussianFoundations.Lines

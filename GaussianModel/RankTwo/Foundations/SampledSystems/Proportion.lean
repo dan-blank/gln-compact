@@ -76,9 +76,4 @@ theorem share_inf_kernel (l : J ≤ N) (A : P → K.Sub ι) : w.share (fun z => 
 
 theorem share_spec_le (x : Spec K K') (A : P → K.Sub ι) (J) : w.share (fun z => x (A z)) (x J) ≤ w.share A J := w.mono fun _ => x.excess_spec_le ..
 
-theorem sum_share_pieces {J : ℕ → K.Sub ι} {m : ℕ} (h : ∀ i < m, J (i + 1) ≤ J i) (A : P → K.Sub ι) :
-    ∑ i ∈ range m, w.share (fun z => A z ⊔ J (i + 1)) (J i) = w.share A (J 0) - w.share A (J m) := by
-  rw [← sum_range_sub' fun i => w.share A (J i)]
-  exact sum_congr rfl fun i p => w.share_quot (h i (mem_range.1 p)) A
-
 end RankTwoForms.Weight

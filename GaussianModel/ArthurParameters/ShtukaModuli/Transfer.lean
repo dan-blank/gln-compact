@@ -174,11 +174,6 @@ theorem exists_close (m : g ∈ G.I (𝔊.disc R)) : ∃ g', Close G 𝔊 0 g g'
   obtain ⟨γ, p, rfl⟩ := exists_preimage hom_fst (fun a => ⟨⟨(a, a.series), a.trunc_eq⟩, rfl⟩) (fun _ u => isUnit_both (u.map _)) m
   exact ⟨_, close_of_mem p⟩
 
-theorem exists_close' (m : g' ∈ G.I (loop R)) : ∃ g ∈ G.I (𝔊.disc R), Close G 𝔊 0 g g' := by
-  obtain ⟨γ, p, rfl⟩ := exists_preimage (hom_snd (𝔊 := 𝔊)) (fun b => have ⟨a, e⟩ := Δ.trunc_surjective (Ideal.Quotient.mk _ b); ⟨⟨(a, b), e⟩, rfl⟩)
-    (fun x u => isUnit_both (res_both x ▸ u.map _)) m
-  exact ⟨_, hom_fst.maps.mem_group G p, close_of_mem p⟩
-
 theorem close_affineRootSL2 (s : C.Node) {μ : SL(2, 𝔊.Δ R)} {m : SL(2, R⟦X⟧)} (e : ∀ a b, (μ a b).trunc = Ideal.Quotient.mk _ (m a b)) :
     Close G 𝔊 G.stride (G.affineRootSL2 (𝔊.disc R) s.aff μ) (G.affineRootSL2 (loop R) s.aff m) :=
   ⟨G.affineRootSL2 (double R 𝔊) s.aff ⟨of fun a b => ⟨(μ a b, m a b), e a b⟩, (det_fin_two _).trans (Subtype.ext (Prod.ext (SL2.det_eq μ) (SL2.det_eq m)))⟩,

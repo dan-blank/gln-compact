@@ -123,7 +123,6 @@ def rules : Rules W :=
     ex_congruent m c := by simp only [ite_eq_left m]; convert (Y.congruent m c).trans (up c.nonneg) using 2; ring
     dist_congruent m c := by simp only [ite_eq_left m]; linarith [Y.dist_le m c, up c.nonneg] }
 
-theorem rules_ex : Y.rules.ex P = Y.count P - Y.least := rfl
 theorem rules_defect {V} (m : Modulus W V) : Y.rules.defect V P = Y.defect V P := ite_eq_left m
 
 end Count

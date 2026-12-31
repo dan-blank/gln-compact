@@ -121,9 +121,6 @@ theorem cellwise_le (n : Stepwise N) {U : Set Z} (o : IsOpen U) (e : ∀ z ∈ U
   exact (glue_le (i := X) (n.finite.mem_toFinset.2 ⟨z, e z m k⟩)).trans
     (sup_le_sup_left (h.anti v (isOpen_cellOf ..) (interior_maximal (fun z m => e z m.1 m.2.ne') v)) _)
 
-theorem le_cellwise_of (n : Stepwise N) (l : ∀ z, X ≤ N z ⊔ K ((cellOf N (N z)).indicator ψ)) : X ≤ cellwise K ψ N := by
-  simpa [h.cellwise_eq n, le_glue_iff] using l
-
 theorem excess_cellwise_kernel (n : Stepwise N) {r : α → ℝ} (e : ∀ z, HasShare K ψ (N z) (r (N z))) :
     w * exc (cellwise K ψ N) (K ψ) = ∫ z, ψ z * r (N z) := by
   rw [h.cellwise_eq n, (h.splits (n.isPartition ψ)).excess_glue, Finset.mul_sum,

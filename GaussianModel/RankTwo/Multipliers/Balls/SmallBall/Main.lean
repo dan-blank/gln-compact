@@ -46,10 +46,6 @@ theorem error_mul_le (t' : Tendsto v (hyperfilter ℕ) atTop) (x : L.OverSub X) 
     linarith)
   simpa only [h.error_hamming_one z T le_rfl, mul_one, sub_self, zero_mul, add_zero, zero_add, ← max_mul_of_nonneg _ _ w.le, mul_le_mul_iff_left₀ w] using this
 
-theorem norm_localShare_le (x : z.Based u X) (f : ∃ C, ∀ᶠ n in hyperfilter ℕ, L.S.Fixed (X n).whole ∧ ‖L.S.cls (X n).whole‖ ≤ C * u n) (e : 0 < ε) :
-    ∀ᶠ n in hyperfilter ℕ, ‖L.S.localShare (O.ideal z B (u n)) (X n)‖ ≤ (√(O.error z B u X * O.weight B) + ε) * u n :=
-  (h.schwarz z t (tied_of_based x f) 1 e).mono fun _ h => by simpa only [one_mul, one_smul, Nat.cast_one] using h.1
-
 theorem abs_error_sub_le (m : B'.members = B.members) (l : B'.radius ≤ B.radius) (x : z.Based u X) :
     |O.error z B u X - O.error z B' u X| ≤ 4 * √(1 - O.weight B' / O.weight B) := by
   obtain ⟨Y, a, y⟩ := exists_tied t x

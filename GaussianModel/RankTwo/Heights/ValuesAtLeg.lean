@@ -42,10 +42,6 @@ theorem values_fn_iff {X : Ω.Sub ι} : ℋ.Values u (fn S j X) B ↔ HasLim B �
   rw [← k ℋ.Q.generic _ (ℋ.emb_comp u), ← k ℋ.generic _ (ℋ.emb_comp u), ← map_fn]
   exact ⟨fun h => ⟨h.1, h.2, h.3⟩, fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
 
-theorem values_act_iff {X : Ω.Sub ι} : ℋ.Values u (fn S j X) B ↔ ℋ.Values 0 (fn S j (S.act (ratio u) X)) B := by
-  have : ratio 0 = 1 := by ext : 1 <;> simp [ratio, funext_iff, Prod.mk_zero_zero]
-  rw [values_fn_iff, values_fn_iff, this]; simp
-
 namespace Values
 
 theorem of_tracks [HasLim B] (h : Tracks (ℋ.Q.w.ae ⊔ ℋ.γ.ae) (fun _ => (Fun.const ℋ.K).invOn) (ℋ.sample u).value
@@ -85,12 +81,7 @@ protected theorem perm (g) : ℋ.Values u (perm g A) fun z => perm g (B z) :=
 
 protected theorem prod {A' : (Fun E).Sub κ} {B'} (k : ℋ.Values u A' B') : ℋ.Values u (A.prod A') fun z => (B z).prod (B' z) := (h.comap _).inf (k.comap _)
 
-protected theorem reindex (e : ι ≃ κ) : ℋ.Values u (A.reindex e) fun z => (B z).reindex e := h.comap _
-
 protected theorem relImage {R : (Fun E).Sub (ι ⊕ κ)} {C} (k : ℋ.Values u R C) : ℋ.Values u (R.relImage A) fun z => (C z).relImage (B z) := ((h.comap _).inf k).map _
-
-protected theorem relPreimage {R : (Fun E).Sub (κ ⊕ ι)} {C} (k : ℋ.Values u R C) : ℋ.Values u (R.relPreimage A) fun z => (C z).relPreimage (B z) :=
-  ((h.comap _).inf k).map _
 
 end
 

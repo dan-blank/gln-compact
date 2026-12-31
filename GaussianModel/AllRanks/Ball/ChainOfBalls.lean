@@ -35,7 +35,6 @@ include b
 
 theorem eq : e + e = e := b
 theorem add_left (x : X) : e + (e + x) = e + x := by rw [← add_assoc, b]
-theorem add_right (x : X) : x + e + e = x + e := by rw [add_assoc, b]
 theorem smul (k : ℚˣ) : IsBall (k • e) := by rw [IsBall, ← smul_add, b]
 theorem add (c : IsBall f) : IsBall (e + f) := by rw [IsBall, add_add_add_comm, b, c]
 theorem T_T (h) : T e (T e h) = T e h := by rw [Ball.T_T, b]

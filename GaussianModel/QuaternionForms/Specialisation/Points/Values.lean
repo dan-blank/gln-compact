@@ -104,12 +104,6 @@ theorem range_eq (h : HasValue x a b) (i : a * a = a) : b.range = x a.range := b
   simp only [x.rk_eq, Op.range_one_sub, i, j, Op.rk_ker] at this
   exact eq_of_le_of_rk_le h.range_le (by simp; linarith)
 
-theorem of_idem (_i : a * a = a) (d : x a.range ⊓ x (1 - a).range = ⊥) : ∃ b, HasValue x a b := by
-  refine exists_iff.2 (bot_unique fun w m => d.le ⟨?_, ?_⟩)
-  · simpa using x.le_comap (f := .snd) (X := a.graph) (Y := a.range) (map_le_iff.1 le_rfl) (mem_comap.1 m)
-  · simpa [Pi.sub_def] using x.le_comap (f := .snd - .fst) (X := a.graph) (Y := (1 - a).range)
-      (fun v m => mem_comap.2 (Op.mem_range.2 ⟨-v (.inl ()), by simpa [mem_iff_rel, neg_add_eq_sub] using m⟩)) (mem_comap.1 m)
-
 theorem rank_eq (h : HasValue x a b) (k : HasValue x a' b') (e : a * a' * a = a) : ‖b‖ = ‖a‖ := by
   have l : a.range ≤ (a * a').range := by simpa [e] using Op.range_mul_le (x := a * a') (y := a)
   exact h.rank_le.antisymm (by simpa using rk_mono ((x.mono l).trans (((h.mul k).range_eq (by rw [← mul_assoc, e])).ge.trans Op.range_mul_le)))

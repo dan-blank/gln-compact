@@ -132,12 +132,6 @@ theorem neg (h : SizeLe a D) : SizeLe (fun i => -a i) D := by simpa [SizeLe] usi
 theorem fromRows {b : ∀ i, Matrix (μ i) (κ i) K} (h : SizeLe a D) (h' : SizeLe b D) : SizeLe (fun i => fromRows (a i) (b i)) D :=
   fun v c l => by simpa using ⟨h v c l, h' v c l⟩
 
-theorem fromCols {b : ∀ i, Matrix (ι i) (μ i) K} (h : SizeLe a D) (h' : SizeLe b D) : SizeLe (fun i => fromCols (a i) (b i)) D := by
-  simpa [transpose_fromRows] using (h.transpose.fromRows h'.transpose).transpose
-
-theorem fromBlocks {p : ∀ i, Matrix (ι i) (ν i) K} {q : ∀ i, Matrix (μ i) (κ i) K} (h : SizeLe a D) (k : SizeLe p D) (k' : SizeLe q D) (h' : SizeLe b D) :
-    SizeLe (fun i => fromBlocks (a i) (p i) (q i) (b i)) D := by simpa using (h.fromCols k).fromRows (k'.fromCols h')
-
 theorem add (h : SizeLe a D) (h' : SizeLe a' D) : SizeLe (fun i => a i + a' i) D := Sums.add.sizeLe (h.fromRows h')
 
 theorem sub (h : SizeLe a D) (h' : SizeLe a' D) : SizeLe (fun i => a i - a' i) D := by simpa only [sub_eq_add_neg] using h.add h'.neg
@@ -182,12 +176,6 @@ theorem fromRows {b : ∀ i, Matrix (μ i) (κ i) K} : Admissible a → Admissib
   | ⟨D, h⟩, ⟨E, h'⟩ => ⟨D ⊔ E, by
     filter_upwards [Below.le h (le_sup_left (b := E)), Below.le h' (le_sup_right (a := D))] with i h h' v
     exact Sum.forall.2 ⟨h v, h' v⟩⟩
-
-theorem fromCols {b : ∀ i, Matrix (ι i) (μ i) K} (h : Admissible a) (h' : Admissible b) : Admissible fun i => fromCols (a i) (b i) := by
-  simpa [transpose_fromRows] using (h.transpose.fromRows h'.transpose).transpose
-
-theorem fromBlocks {p : ∀ i, Matrix (ι i) (ν i) K} {q : ∀ i, Matrix (μ i) (κ i) K} (h : Admissible a) (k : Admissible p) (k' : Admissible q) (h' : Admissible b) :
-    Admissible fun i => fromBlocks (a i) (p i) (q i) (b i) := by simpa using (h.fromCols k).fromRows (k'.fromCols h')
 
 theorem add (h : Admissible a) (h' : Admissible a') : Admissible fun i => a i + a' i := Sums.add.admissible (h.fromRows h')
 
@@ -250,14 +238,6 @@ theorem Below.of_isIntegral {C : ℝ} (h : ∀ᶠ i in τ.𝒰, ∀ u u', IsInte
   · simpa [Spot.abs, FinitePlace.norm_embedding] using! FinitePlace.norm_le_one K p (⟨_, (h u u').1⟩ : 𝓞 K)
 
 variable {ι κ : ℕ → Type} {a : ∀ i, Matrix (ι i) (κ i) K}
-
-theorem Admissible.exists_found (h : Admissible (τ := .factorial) a) : ∃ b, GaussianFoundations.Admissible b ∧ ∀ᶠ i in hyperfilter ℕ, a i = b i := by
-  classical
-  obtain ⟨D, h⟩ := h
-  obtain ⟨S, m, h⟩ := h.exists_mem
-  refine ⟨fun i => if i ∈ S then a i else 0, ⟨D, fun v i u u' => ?_⟩, by filter_upwards [m] with i m using (ite_eq_left m).symm⟩
-  by_cases m : i ∈ S
-  exacts [by simpa [m] using h i m v u u', by simp [m, Real.exp_nonneg]]
 
 end Adic
 end Maass

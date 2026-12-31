@@ -109,34 +109,4 @@ theorem exists_deep (a : ℕ) {s} (m : s ∈ deep n) : ∀ᶠ C in atTop, ∀ c 
     have := height_nonneg a c
     linear_combination (ε * le + height a c * (div_le_iff₀ q).1 l) / 2
 
-theorem exists_collides (a : ℕ) (k : IsCompact K) : ∃ C, ∀ c : Chain n, Legless c → HasHeight a c → ∀ R, ∀ τ > 0, τ + C * height a c < shortTime c R →
-    ∃ u ∈ box R 1, (∀ j : ℕ, 0 < j → j • u ∉ K) ∧ Collides c K τ u := (exists_tail_le a k).imp fun C bound c g h R τ p long => by
-  obtain ⟨ε, q, long⟩ := exists_pos_add_of_lt' long
-  obtain ⟨f, lt, none, sparse, atom⟩ := exists_last g k (half_pos q)
-  by_contra! no
-  have pos : 0 ≤ C * height a c := measureReal_nonneg.trans (bound c h)
-  let Z := {t | t ∈ c.times 1 ∧ ∃ x ∈ c.group 1 t, x ≠ 0 ∧ x ∈ box R 1}
-  suffices key : ∀ s ∈ Z, ∀ t ∈ Z, t - s ≤ τ + C * height a c + ε / 2 by
-    have : shortTime c R ≤ τ + C * height a c + ε / 2 := ENNReal.toReal_le_of_le_ofReal (by positivity)
-      ((Real.volume_le_diam Z).trans (Metric.ediam_le_of_forall_dist_le fun s i t j => abs_sub_le_iff.2 ⟨key t j s i, key s i t j⟩))
-    linarith
-  rintro _ ⟨i, x, m, z, b⟩ _ ⟨j, -⟩
-  obtain ⟨s, A, rfl⟩ := c.exists_time i
-  obtain ⟨t, B, rfl⟩ := c.exists_time j
-  obtain l | l := le_total t s
-  · linarith [(c.timed 1).mono.monotoneOn B A l]
-  rw [A.group_time 1] at m
-  have mono {s s' t t'} (a : s' ≤ s) (b : t ≤ t') : (c.fwd.green s t).real {0} ≤ (c.fwd.green s' t').real {0} :=
-    ENNReal.toReal_mono isCompact_singleton.measure_ne_top (c.fwd.green_mono a b _)
-  have time : c.time 1 t - c.time 1 s ≤ (c.fwd.green s t).real {0} := ((c.beginsSharp h.sharp).time_sub 1 B l).trans_le <|
-    ENNReal.toReal_mono isCompact_singleton.measure_ne_top (measure_mono_ae ((h.ae_green g.first B s).mono fun x e m => e (norm_le_zero_iff.1 m.1)))
-  have last := (h.atomic_iff.1 B).le
-  obtain l | l := le_total f s
-  · linarith [mono l last, bound c h]
-  have short : (c.fwd.green s f).real {0} < τ := not_le.1 fun long => no x b (fun j p i => z (by
-    simpa [← Nat.cast_smul_eq_nsmul ℚ, p.ne'] using none _ (c.stab_mono l (nsmul_mem m j)) i)) ⟨s, f, m, sparse, long⟩
-  have := mono (le_refl s) last
-  rw [← c.fwd.add l lt.le, measureReal_add_apply isCompact_singleton.measure_ne_top isCompact_singleton.measure_ne_top] at this
-  linarith [bound c h]
-
 end FormsAsCovers.Blur.Curves

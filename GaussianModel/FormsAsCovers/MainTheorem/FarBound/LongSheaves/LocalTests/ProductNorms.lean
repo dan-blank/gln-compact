@@ -25,9 +25,6 @@ theorem limit_const (C) (π : Tests.Poly P) : limit H C (fun _ => π) = derive H
   simp only [Module.End.mul_apply, Layers.translate_single, one_smul, add_comm g, zero_add] at this
   exact this.symm
 
-theorem product_const (π : ι → Tests.Poly P) : product d H k (fun i _ => π i) = .proj 0 ∘ₗ derive H (Cox.const d 0) (k.map π).prod := by
-  simp [product, limit_const, map_list_prod, Function.comp_def]
-
 theorem prod_smul (N : ℝ) (f : ι → DegreeFunctionEnd H) : (k.map (N • f ·)).prod = N ^ k.length • (k.map f).prod := by
   induction k with
   | nil => simp
@@ -74,24 +71,5 @@ theorem eventually_norm : ∀ᶠ H in polars P, Always d H U s fun h χ m =>
   obtain ⟨M, e, mass, chi⟩ := S.exists_out thick
   have := S.le (M := M) (.prod fun i m => all i m S rfl u N one (z i m)) fun C m => S.lies.2 (e ▸ on C m)
   simpa [prod_smul, abs_of_pos (one_pos.trans_le one), mass, chi, product] using this
-
-theorem exists_finite (low : ∀ i ∈ k, IsConvex (U - Z i)) (near : ∀ i ∈ k, ∀ ε > 0, ∃ π, HasLimitingNorm d U 0 s (θ i · - π) 0 ε) {ε : ℝ} (ε0 : 0 < ε) : ∃ π, ∀ᶠ H in polars P,
-    Always d H U s fun _ χ m => |product d H k θ χ - derive H (Cox.const d 0) π χ 0| ≤ ε * m := by
-  obtain ⟨η, η0, small, one⟩ := ((Hall.Angles.Ordinary.small_mul (k.length * (a + 1) ^ k.length) ε0).and (Hall.Angles.Ordinary.small_mul 1 one_pos)).exists_gt
-  choose! π near using fun i m => near i m η η0
-  refine ⟨(k.map π).prod, ?_⟩
-  filter_upwards [eventually_stage (d := d) (k.finite_toSet.eventually_all.2 fun i m => ((slim i m).2.mild cU (slim i m).1 a0 le_rfl).and
-    ((near i m).mild cU .zero le_rfl η0.le))] with H all A _ F R _ _ _ h E am u thick on
-  obtain ⟨S, all⟩ := all R am
-  obtain ⟨M, e, mass, chi⟩ := S.exists_out thick
-  have := S.le (M := M) (.change (a := a + 1) (b := η) (l := k) (f := (limit H (Cox.const d 0) <| θ ·)) (g := fun i => limit H (Cox.const d 0) fun _ => π i)
-    (Q := fun M => ∀ C ∈ s, S.T.LiesOn C M) fun i m => by
-      have x := (all i m).1 S rfl u 1 le_rfl ((u.add (low i m)).congr fun _ => by simp)
-      have y := (all i m).2 S rfl u 1 le_rfl (by simpa using u.add cU)
-      rw [one_smul] at x y
-      replace y := limit_sub (H := H) _ (θ i) (fun _ => π i) ▸ y
-      exact ⟨x.mono (by simp), (sub_sub_cancel (limit H _ (θ i)) _ ▸ x.sub y).mono (by linarith), y.mono (by nlinarith)⟩) fun C m => S.lies.2 (e ▸ on C m)
-  rw [mass, chi] at this
-  exact (congrArg (|_ - · E.obj.chi|) (product_const (d := d) (k := k) π)).ge.trans (this.trans (mul_le_mul_of_nonneg_right small.le (size_nonneg h E)))
 
 end FormsAsCovers.Summit.Far.Scales

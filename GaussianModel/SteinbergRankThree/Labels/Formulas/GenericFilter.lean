@@ -72,10 +72,4 @@ theorem tendsto_generic {ψ : Q → P} (h : IsFn ⊥ φ) (k : IsFn ⊥ ψ) (l : 
 theorem tendsto_generic_smul {Γ : Type} [Group Γ] [MulAction Γ P] (h : ∀ γ : Γ, IsFn ⊥ fun z : P => γ • z) (γ : Γ) :
     Tendsto (γ • ·) (generic P) (generic P) := tendsto_generic (h γ) (h γ⁻¹) (by simp) (by simp)
 
-theorem tendsto_generic_fst : Tendsto Prod.fst (generic (P × Q)) (generic P) :=
-  tendsto_generic_of_sections isFn_fst fun _ z h => ⟨(·, z.2), isFn_id.prodMk (isFn_point (isFn_snd.has h)), rfl, fun _ => rfl⟩
-
-theorem tendsto_generic_snd : Tendsto Prod.snd (generic (P × Q)) (generic Q) :=
-  tendsto_generic_of_sections isFn_snd fun _ z h => ⟨(z.1, ·), (isFn_point (isFn_fst.has h)).prodMk isFn_id, rfl, fun _ => rfl⟩
-
 end SteinbergRankThree

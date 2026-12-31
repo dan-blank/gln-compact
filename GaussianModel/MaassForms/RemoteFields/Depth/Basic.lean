@@ -47,7 +47,6 @@ theorem meetAt_le_rk_val : meetAt v a X Y ≤ rk (val v X ⊓ val v Y) := by
 
 @[simp] theorem meetAt_nonneg : 0 ≤ meetAt v a X Y := (rk_nonneg _).trans (rk_le_meetAt ..)
 theorem meetAt_le_left : meetAt v a X Y ≤ rk X := (meetAt_le_rk_val ..).trans ((rk_mono inf_le_left).trans_eq ((val v).rk_eq X))
-theorem meetAt_le_right : meetAt v a X Y ≤ rk Y := (meetAt_le_rk_val ..).trans ((rk_mono inf_le_right).trans_eq ((val v).rk_eq Y))
 theorem meetAt_le_card : meetAt v a X Y ≤ Nat.card ι := (meetAt_le_left ..).trans (rk_le_card X)
 theorem antitone_meetAt : Antitone (meetAt v · X Y) := fun _ _ h => sub_le_sub_left (monotone_rkAt v _ _ h) _
 
@@ -58,10 +57,6 @@ theorem meetAt_le_add_excess : meetAt v a X Y ≤ meetAt v a X' Y' + exc X X' + 
 
 @[gcongr] theorem meetAt_mono {a b : ℝ} {X X' Y Y' : L.Sub ι} (h : b ≤ a) (x : X ≤ X') (y : Y ≤ Y') : meetAt v a X Y ≤ meetAt v b X' Y' :=
   (antitone_meetAt v X Y h).trans (by simpa [excess_eq_zero₂.2 x, excess_eq_zero₂.2 y] using meetAt_le_add_excess v b X X' Y Y')
-
-theorem abs_meetAt_sub_le : |meetAt v a X Y - meetAt v a X' Y'| ≤ dist X X' + dist Y Y' := by
-  have := meetAt_le_add_excess v a X X' Y Y'; have := meetAt_le_add_excess v a X' X Y' Y
-  rw [abs_le, dist_eq_excess_add_excess, dist_eq_excess_add_excess]; constructor <;> linarith [exc_nonneg X X', exc_nonneg X' X, exc_nonneg Y Y', exc_nonneg Y' Y]
 
 @[fun_prop] theorem _root_.Continuous.meetAt {α : Type*} [TopologicalSpace α] {X Y : α → L.Sub ι} (x : Continuous X) (y : Continuous Y) :
     Continuous fun t => meetAt v a (X t) (Y t) := by unfold Remote.meetAt Lin.Sub.prod; fun_prop
@@ -103,9 +98,6 @@ theorem rkAt_lt (k : rk ((red (ulim 𝒱 X)).map f) < c) : ∀ᶠ h in l, ∀ᶠ
   (r.tendsto_rkAt f X).eventually_lt_const k
 theorem lt_meetAt (k : c < rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y))) : ∀ᶠ h in l, ∀ᶠ i in 𝒱, c < meetAt (v i) (h * a i) (X i) (Y i) :=
   (r.tendsto_meetAt X Y).eventually_const_lt k
-theorem meetAt_lt (k : rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)) < c) : ∀ᶠ h in l, ∀ᶠ i in 𝒱, meetAt (v i) (h * a i) (X i) (Y i) < c :=
-  (r.tendsto_meetAt X Y).eventually_lt_const k
-
 theorem le_rk_map (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, c ≤ rkAt (v i) (h * a i) f (X i)) : c ≤ rk ((red (ulim 𝒱 X)).map f) :=
   ge_of_tendsto_of_frequently (r.tendsto_rkAt f X) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
 theorem rk_map_le (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, rkAt (v i) (h * a i) f (X i) ≤ c) : rk ((red (ulim 𝒱 X)).map f) ≤ c :=
@@ -119,29 +111,6 @@ theorem rkAt_lt_of_shallow (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, b i ≤ h * a i
   obtain ⟨h, s, k⟩ := (s.and_eventually (r.rkAt_lt k)).exists
   filter_upwards [s, k] with i s using (monotone_rkAt _ _ _ s).trans_lt
 
-theorem lt_rkAt_of_deep (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, h * a i ≤ b i) (k : c < rk ((red (ulim 𝒱 X)).map f)) : ∀ᶠ i in 𝒱, c < rkAt (v i) (b i) f (X i) := by
-  obtain ⟨h, s, k⟩ := (s.and_eventually (r.lt_rkAt k)).exists
-  filter_upwards [s, k] with i s using (monotone_rkAt _ _ _ s).trans_lt'
-
-theorem lt_meetAt_of_shallow (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, b i ≤ h * a i) (k : c < rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y))) :
-    ∀ᶠ i in 𝒱, c < meetAt (v i) (b i) (X i) (Y i) := by
-  obtain ⟨h, s, k⟩ := (s.and_eventually (r.lt_meetAt k)).exists
-  filter_upwards [s, k] with i s using (antitone_meetAt _ _ _ s).trans_lt'
-
-theorem meetAt_lt_of_deep (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, h * a i ≤ b i) (k : rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)) < c) :
-    ∀ᶠ i in 𝒱, meetAt (v i) (b i) (X i) (Y i) < c := by
-  obtain ⟨h, s, k⟩ := (s.and_eventually (r.meetAt_lt k)).exists
-  filter_upwards [s, k] with i s using (antitone_meetAt _ _ _ s).trans_lt
 end IsReduction
-
-theorem shallow_of_tendsto (p : ∀ᶠ i in 𝒱, 0 < a i) (t : Tendsto (fun i => b i / a i) 𝒱 (𝓝 0)) : ∃ᶠ h in 𝓝[>] 0, ∀ᶠ i in 𝒱, b i ≤ h * a i :=
-  Eventually.frequently <| eventually_nhdsWithin_of_forall fun h k => by
-    filter_upwards [p, t.eventually_le_const k] with i p using (div_le_iff₀ p).1
-
-theorem deep_of_pos (p : ∀ᶠ i in 𝒱, 0 < a i) (k : 0 < c) : ∃ᶠ h in 𝓝[>] 0, ∀ᶠ i in 𝒱, h * a i ≤ c * a i :=
-  Eventually.frequently <| (eventually_nhdsWithin_of_eventually_nhds (eventually_le_nhds k)).mono fun h k => p.mono fun i p => by gcongr
-
-theorem shallow_atTop (p : ∀ᶠ i in 𝒱, 0 < a i) (c : ℝ) : ∃ᶠ h in atTop, ∀ᶠ i in 𝒱, c * a i ≤ h * a i :=
-  Eventually.frequently <| (eventually_ge_atTop c).mono fun h k => p.mono fun i p => by gcongr
 
 end Maass.Remote

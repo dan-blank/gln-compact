@@ -205,16 +205,6 @@ theorem exists_joins.{u} {J : Finset ℝ} (cv : IsConvex H) (large : IsLarge H) 
   obtain ⟨μ, l, ν, q, h⟩ := h 1 one_pos
   exact ⟨t, halves, μ, p.trans_le l, ν, q, fun c e => (h c e).mono fun T h _ _ _ _ A a b G => (h A a b G).imp fun _ => And.imp_left (· · |>.1)⟩
 
-theorem exists_bounds.{u} {J : Finset ℝ} (cv : IsConvex H) (large : IsLarge H) (window : ∀ j ∈ J, 0 ≤ j ∧ j + 1 ≤ τ) (zm : 0 ≤ m) (pos : 0 < ε)
-    (z : Tendsto ω (𝓝 0) (𝓝 0)) : ∃ w > (0 : ℝ), ∀ ⦃S : Pairing X⦄ ⦃C : S.Contacts⦄, S.IsFree → C.Freezes → C.ExchangesWithinBase B → C.EventuallyExchanges X.first 4⁻¹ →
-      C.EventuallyExchanges majorant 1 → (∀ j ∈ J, C.EventuallyExchanges ((j + w) • H) w) → ∃ t₀, C.Halves t₀ ∧ ∃ μ > 0, ∃ ν > 0, ∀ (c : _ → _ → B.cone) (e : ℝ), ∀ᶠ T in atTop,
-        Contacts.Bounds.{u} c H T τ m ε ω C (e • H) J t₀ μ ν := by
-  obtain ⟨w, p, h⟩ := exists_joins.{u} (B := B) cv large window zm pos z
-  refine ⟨w, p.1, fun S C a b c d e f => ?_⟩
-  obtain ⟨t, halves, μ, p, ν, q, h⟩ := h a b c d e f
-  exact ⟨t, halves, μ, p, ν, q, fun c e => (h c e).mono fun T h _ _ _ _ A a b => (h A a b fun _ => ∅).imp fun _ => And.imp_right fun h Z x j y =>
-    (h Z x j y).mono fun _ h => (Gauge.mono_left _ le_sup_left).trans (h ⊥ (by simp))⟩
-
 end Pairing
 
 end FormsAsCovers.Summit.Diagonal

@@ -9,8 +9,6 @@ variable {κ S : Type} [CommRing S] {sec : (κ → ℕ) → AddSubgroup S} {D a 
 theorem mem_image_sup {L : Lin} {ι μ : Type} [Finite ι] [Finite μ] {f : L.Map ι μ} {X Y y} : y ∈ f.image X ⊔ Y ↔ ∃ x ∈ X, y - f x ∈ Y := by
   simp [Lin.Sub.mem_sup, ← eq_sub_iff_add_eq']
 
-theorem rank_nonneg (E : Graded sec D) (a) : 0 ≤ E.rank a := sub_nonneg.2 (rk_mono (E.bot_le a))
-
 theorem act_zero (e : a + d = b) (l : b ≤ D) (m : x ∈ E.top a) : E.act a b 0 x = 0 := by
   simpa using E.act_add e l (zero_mem _) (zero_mem _) m
 

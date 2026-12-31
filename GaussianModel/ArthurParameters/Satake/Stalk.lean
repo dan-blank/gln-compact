@@ -220,12 +220,6 @@ theorem stalkCharacter_cons {q : ℕ} (ne : q ≠ 0) : ch q y (s :: u) d 1 =
     simp +contextual [excess, Half.codim, e, l, this]
     simp [← sub_sub, zpow_sub_one₀ ne, mul_left_comm (q : ℂ), ne]
 
-theorem IsPrimitive.flip {x : Mat u u} (h : IsPrimitive x) : IsPrimitive (flip x) where
-  hom := h.hom.flip.cast
-  idem := by rw [← flip_mul, h.idem]
-  scalar p := (h.scalar p.flip.cast).imp fun c e => by simpa [flip_mul, flip_smul, mul_assoc] using congr(Satake.flip $e)
-  negative p lt := by simpa [flip_mul, mul_assoc, show Satake.flip (0 : Mat u u) = 0 by ext; simp [Satake.flip]] using congr(Satake.flip $(h.negative p.flip (by omega)))
-
 theorem IsPrimitive.dual {x : Mat u u} (h : IsPrimitive x) : IsPrimitive (dual x) := by
   have k := h.hom.keeps
   have key {d ψ} (p : IsHom (H u) (H u) d ψ) : Satake.dual x * Satake.dual ψ * Satake.dual x = Satake.dual (x * ψ * x) := by

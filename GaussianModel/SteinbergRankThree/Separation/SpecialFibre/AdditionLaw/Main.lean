@@ -86,21 +86,6 @@ theorem exists_law (a) (e : 0 < ε) : ∃ (n : ℕ) (I : Type) (_ : Finite I) (_
   · exact .base ⟨(true, .inl i), by simp only [Bool.cond_true, Sum.elim_inl, id]⟩
   · exact .base ⟨(false, .inr (j, i)), funext fun p => by simp only [Bool.cond_false, Sum.elim_inr, re.map_add, id, add_comm p.2]⟩
 
-theorem addition : 𝒞.Addition good := fun a ε e => by
-  obtain ⟨n, I, _, _, w, R₀, k⟩ := exists_law h W a e
-  obtain ⟨N, l, s⟩ := exists_list I n
-  refine ⟨N, fun j => w (l j), R₀, fun P y o => ?_⟩
-  obtain ⟨G, g, k⟩ := k P y o
-  obtain ⟨b, g⟩ := g.gives
-  obtain ⟨e, i, q⟩ := s fun j => (b j).2
-  obtain ⟨B, t⟩ : ∃ B : Addr → I → _, ∀ u i, P.red (𝒞.val a y 0 (u + re (w i))) = B u i := ⟨_, fun _ _ => rfl⟩
-  simp only [t] at g ⊢
-  obtain ⟨X, x⟩ : Gives (fun p : Addr × Addr => (pi fun j => B p.1 (l j)).prod (pi fun j => B p.2 (l j))) G := by
-    refine .trans ?_ (.trans (.select (fun (j : Bool × Fin N) p => B (cond j.1 p.1 p.2) (l j.2)) (e := fun j => ((b j).1, e j))
-      fun _ _ h => i congr(($h).2)) (by simpa only [q]))
-    exact .of_comap (.pull (Sum.elim (fun j => ((true, j.1), ())) fun j => ((false, j.1), ()))) fun _ => by ext; simp [and_comm]
-  exact ⟨X, fun R p R' p' u v => by simpa only [x] using (k v).1 R p R' p' u⟩
-
 theorem translation : 𝒞.Translation good := fun a ε e => by
   obtain ⟨n, I, _, _, w, R₀, k⟩ := exists_law h W a e
   obtain ⟨N, l, s⟩ := exists_list (I × I) n

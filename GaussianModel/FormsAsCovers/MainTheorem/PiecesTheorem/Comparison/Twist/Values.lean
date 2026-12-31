@@ -57,8 +57,6 @@ theorem eventually_isLong (k) : ∀ᶠ N in atTop, IsLong r k N :=
 variable (r) in
 irreducible_def twistCostConstant (k N : ℕ) : ℝ := 3 * reach r ^ 2 * N + 1 + (1 + ∑ j, |twistWeights r k j|) * ((|Scale.slack r| + 1) * (1 + N))
 
-theorem twistCostConstant_nonneg {k} : 0 ≤ twistCostConstant r k N := by rw [twistCostConstant_def]; positivity
-
 variable [HasStandard 𝔸] {D : Scale ι A} {R : ι → Type} [∀ i, Ring (R i)] [∀ i, Algebra ℚ (R i)] [∀ i, BigLength (R i)] {M : Weak N D.𝒰 fun i => D.stage (R i) i} {k : ℕ}
   {X Y Z Z' : M.Parts}
 

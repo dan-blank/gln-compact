@@ -90,14 +90,4 @@ theorem fieldAnomaly_of_z_pos (p : 0 < c.z) (a) : c.fieldAnomaly a = -(c.z * log
   have := smul_left_injective ℝ k.q'_ne_zero ((l.q'_eq a.1).symm.trans (Motion.mult_atoms h k a).1)
   rw [(sq_eq_sq₀ (apply_nonneg ..) (exp_nonneg _)).1 this, log_exp, mul_div_cancel₀ _ p.ne', neg_neg]
 
-theorem shift_of_z_pos (p : 0 < c.z) (a t) : c.shift M a t = t + c.z * log (c.place a.1) := by
-  obtain ⟨j, b, k⟩ := c.exists_isBlurred p
-  obtain ⟨_, -, -, e⟩ := Motion.exists_isBlurred k (multGL n a)
-  rw [shift, e, ← fieldAnomaly, h.fieldAnomaly_of_z_pos p, sub_neg_eq_add]
-
-omit [NeZero M] in
-theorem mass_mult (p : 0 < c.z) (a t φ) : c.mass M t ((multGL n a)⁻¹ • φ) = c.mass M (t + c.z * log (c.place a.1)) φ := by
-  obtain ⟨j, b, k⟩ := c.exists_isBlurred p
-  rw [mass_apply, mass_apply, ← integral_map_mulVec, k.measure_eq, k.measure_eq, Motion.map_flow h k, h.fieldAnomaly_of_z_pos p, neg_neg, add_div]
-
 end Grand.Chain.IsFixed

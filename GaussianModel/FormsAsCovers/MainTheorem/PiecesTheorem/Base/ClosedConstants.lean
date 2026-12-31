@@ -57,15 +57,6 @@ theorem exists_absorbs [IsRich M] (i : SitedFieldEmbedding (Const L) M) :
   refine (ultralimit_congr₄ (((dom (R.curve.C.neutral (const_compatibility R C))).and (same ((constants L).incl C))).mono fun c m => ?_)).trans (ulim_const_eq_ultrapowerDiagonal _)
   exact (eq m.1).trans (by rw [fix, incl_eq_ext_incl, CoverField.incl_const, m.2]; exact congrArg (i ·) ((constants L).toLin_incl C))
 
-variable {R} in
-theorem Absorbs.nonempty_compositum_over_surface {σ : SitedFieldEmbedding (CoverField.of N).Sq Ω} (a : Absorbs R i) (rich : (Bands.consts R.curve).Rich) (h : Closed.IsGeneric k σ) (u : SitedFieldEmbedding M Ω)
-    (le : u.range ≤ k) (e : u.comp i = σ.comp (CoverField.of N).sqConst) : Nonempty (ContainsCurveConstants R h.surface.k h.surface.σ) := by
-  obtain ⟨j, eq⟩ := a
-  obtain ⟨v, m⟩ : ∃ v : SitedFieldEmbedding M (k ⊔ σ.range).lin, ∀ {ι : Type} [Finite ι] (X : M.Sub ι), (k ⊔ σ.range).incl (v X) = u X :=
-    ⟨_, u.incl_codRestrict fun _ _ X => SubField.sup_left (le (u.range_self X))⟩
-  exact ⟨rich, h.surface.generic, h.surface.gen, v.compPartialFieldEmb j, fun _ => (congrArg (k ·) (m _)).mpr (le (u.range_self _)),
-    fun C => (k ⊔ σ.range).incl.eq_iff.1 ((m _).trans (((congrArg (u ·) (eq C)).trans congr($e C)).trans (h.incl_surface _).symm))⟩
-
 theorem exists_square_emb {F : CoverField L} [IsCover F] {k' : SubField Ω'} {σ : SitedFieldEmbedding F.Sq Ω} {σ' : SitedFieldEmbedding F.Sq Ω'} (h : Closed.IsGeneric k σ) (h' : Closed.IsGeneric k' σ')
     (gen : k ⊔ σ.range = ⊤) (j : PartialFieldEmb k Ω') (le : j.range ≤ k') (e : ∀ ⦃ι : Type⦄ [Finite ι] (C : (Const L).Sub ι), σ' (F.sqConst C) = j (σ (F.sqConst C))) :
     ∃ τ : SitedFieldEmbedding Ω Ω', (∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, k X → τ X = j X) ∧ ∀ ⦃ι : Type⦄ [Finite ι] (A : F.Sq.Sub ι), τ (σ A) = σ' A := by

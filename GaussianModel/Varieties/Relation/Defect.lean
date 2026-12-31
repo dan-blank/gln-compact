@@ -191,9 +191,6 @@ theorem gap (h : γ.Approx P W) {P'} (h' : γ.Approx P' W') {x : ℕ → Matrix 
 
 end Approx
 
-theorem le_of_both {f g : _ → ℝ} {a b} (x : Tendsto (fun k => f k / S.volume (γ.n k.2)) (γ.both S) (𝓝 a)) (y : Tendsto (fun k => g k / S.volume (γ.n k.2)) (γ.both S) (𝓝 b))
-    (h : ∀ k, f k ≤ g k) : a ≤ b := le_of_tendsto_of_tendsto' x y fun k => by grw [h]
-
 variable (γ W W') (g : Matrix α β F) (a : S.ι → ℝ)
 
 theorem defect_three : letI e := ∑ T : Finset (Fin (S.width + 1)), γ.gap W g W' (a · + T.card)

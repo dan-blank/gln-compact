@@ -89,21 +89,6 @@ theorem IsHilbert.toNets (h : C.IsHilbert P) : (toNets nets).IsHilbert fun a => 
     ⟨fun a => (rk (A.obj a) - rk (B.obj a)) / u,
       ⟨E, A, B, o, e, k, nofun, u, v, a.mono (by nlinarith), a.sub q (Cox.toNets nets).x_mem, fun _ _ => (mul_div_cancel₀ _ v.ne').symm⟩, h⟩
 
-theorem IsHilbert.fwdDiff_eq_zero {n μ b} {x : Fin n → S} (h : C.IsHilbert P) (net : C.IsNet μ x)
-    (m : b ∈ AddSubmonoid.closure {μ | ∃ (n : ℕ) (x : Fin n → S), C.IsNet μ x}) : (fwdDiff μ)^[n] P b = 0 := by
-  classical
-  obtain ⟨a, T, o, -, rfl⟩ := AddSubmonoid.mem_closure_iff_exists_finset_subset.1 m
-  choose k y m using fun t : T => o t.2
-  have e := (h.toNets (κ := Option T) (l := (·.elim μ (↑))) (n := (·.elim n k)) (x := Option.rec x y) (Option.rec net m)).alternate_eq none
-    (·.elim 0 (a ·))
-  refine Eq.trans ?_ (mul_eq_zero_of_right ((-1) ^ n) e)
-  rw [fwdDiff_iter_eq_sum_shift, alternate, mul_sum]
-  refine sum_congr rfl fun i l => ?_
-  have s : (-1 : ℝ) ^ (n - i) = (-1) ^ n * (-1) ^ i := by
-    have : i ≤ n := mem_range_succ_iff.1 l
-    rw [← pow_add]; exact neg_one_pow_congr (by grind)
-  simp [s, Cox.toNets, sum_attach T fun t => a t • t, mul_assoc, add_comm]
-
 end Cox
 
 end SteinbergRankThree.Picard

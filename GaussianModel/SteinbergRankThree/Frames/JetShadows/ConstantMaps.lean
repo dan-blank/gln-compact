@@ -58,16 +58,6 @@ theorem shade_preimage_inf {f : Ω.Map κ ι} {X} (c : v.const f.graph) (x : v.c
     (fun τ t => le_inf ((v.shade_mono e b p inf_le_left le_rfl).trans (v.shade_preimage_le e a c τ)) (v.shade_le_const e b x inf_le_right t.2)) ?_ t
   rw [v.integral_rk_shade e b, r l, v.integral_affine_shade e a fun τ t => r (v.shade_le_const e a (Class.HasMap.image c x) l t.2)]
 
-theorem shade_preimage {f : Ω.Map κ ι} (c : v.const f.graph) (l : A ≤ f.range) (t : τ ∈ Set.Ico 0 1) :
-    v.shade E τ (f.preimage A) = f.preimage (v.shade E τ A) := by simpa using v.shade_preimage_inf e a c (Class.top _) l t
-
-theorem shade_image {f : Ω.Map ι κ} (c : v.const f.graph) (l : f.ker ≤ A) (t : τ ∈ Set.Ico 0 1) :
-    v.shade E τ (f.image A) = f.image (v.shade E τ A) := by
-  have b := Class.HasMap.image (v.const_le c) a
-  have h := v.shade_preimage e b c (f.image_mono le_top) t
-  rw [f.preimage_image, sup_eq_left.2 l] at h
-  rw [h, f.image_preimage, inf_eq_right.2 (v.shade_le_const e b (Class.HasMap.image c (Class.top _)) (f.image_mono le_top) t.2)]
-
 theorem shade_relImage {Θ : Ω.Sub (ι ⊕ κ)} {X' Z'} (c : v.const Θ) (i : GraphIso Θ X Z X' Z') (lo : X ≤ A) (hi : A ≤ Z) (t : τ ∈ Set.Ico 0 1) :
     v.shade E τ (Θ.relImage A) = Θ.relImage (v.shade E τ A) := by
   have b := Class.relImage _ (v.const_le c) a
@@ -87,51 +77,5 @@ theorem shade_inf_pow (c : v.const Q) (i : Indep A Q) (t : τ < 1) : v.shade E �
   refine IsEnergyMinimisingPair.eq_of_integral (Y := fun τ => v.shade E τ A ⊓ Q.pow ι) (v.monotone_shade e b) ((v.monotone_shade e a).inf monotone_const)
     (v.tendsto_shade e b τ) (fun τ t => le_inf (v.shade_mono e b a inf_le_left le_rfl) (v.shade_le_const e b q inf_le_right t.2)) ?_ ⟨n, t⟩
   simp [v.integral_rk_shade e b, v.integral_rk_shade e a, rk_inf_pow i, fun τ => rk_inf_pow (i.imp fun _ h => ⟨v.on_shade e a h.1 τ, h.2⟩)]
-
-theorem shade_sup_pow (c : v.const Q) (i : Indep A Q) (t : 0 ≤ τ) : v.shade E τ (A ⊔ Q.pow ι) = v.shade E τ A ⊔ Q.pow ι := by
-  have q : v.const (Q.pow ι) := Class.pow _ c
-  have b := Class.sup _ a (v.const_le q)
-  obtain n | n := le_or_gt 1 τ
-  · simp [v.shade_of_one_le e a n, v.shade_of_one_le e b n]
-  refine (IsEnergyMinimisingPair.eq_of_integral (X := fun τ => v.shade E τ A ⊔ Q.pow ι) ((v.monotone_shade e a).sup monotone_const) (v.monotone_shade e b)
-    ((v.tendsto_shade e a τ).sup_nhds tendsto_const_nhds)
-    (fun τ t => sup_le (v.shade_mono e a b le_sup_left le_rfl) (v.const_le_shade e b q le_sup_right t.1)) ?_ ⟨t, n⟩).symm
-  rw [v.integral_rk_shade e b, rk_sup_pow i, v.integral_affine_shade e a fun τ _ => rk_sup_pow (i.imp fun _ h => ⟨v.on_shade e a h.1 τ, h.2⟩)]
-
-omit a in
-def shadowLaxMap₂ (t : τ ∈ Set.Ico 0 1) : Lax v.field.lin Ω where
-  toFun A := v.shade E τ (v.field.incl A)
-  map_top := by intros; rw [Lax.map_top]; exact v.shade_const e (Class.top _) t
-  map_bot := by intros; rw [Lax.map_bot]; exact v.shade_const e (Class.bot _) t
-  le_comap {_ _ _ _ f A B} l := (v.shade_mono e (v.field.incl_mem A) (v.field.incl_mem _) (v.field.incl.mono l) le_rfl).trans <| by
-    simpa using v.shade_preimage_le e (v.field.incl_mem B) (Class.HasMap.ofMat f) τ
-
-theorem shade_prod {B : Ω.Sub κ} (b : v.field B) (τ) : v.shade E τ (A.prod B) = (v.shade E τ A).prod (v.shade E τ B) := by
-  obtain n | n := lt_or_ge τ 0
-  · simp (disch := in_class) [v.shade_of_neg e]
-  obtain t | t := le_or_gt 1 τ
-  · simp (disch := in_class) [v.shade_of_one_le e]
-  obtain ⟨A, rfl⟩ := v.field.exists_incl a
-  obtain ⟨B, rfl⟩ := v.field.exists_incl b
-  rw [← Lax.map_prod]; exact (v.shadowLaxMap₂ e ⟨n, t⟩).map_prod A B
-
-omit a in
-theorem shade_pi {A : κ → Ω.Sub ι} (a : ∀ k, v.field (A k)) (τ) : v.shade E τ (pi A) = pi fun k => v.shade E τ (A k) := by
-  obtain n | n := lt_or_ge τ 0
-  · ext; simp (disch := in_class) [v.shade_of_neg e, funext_iff]
-  obtain t | t := le_or_gt 1 τ
-  · ext; simp (disch := in_class) [v.shade_of_one_le e]
-  choose B h using fun k => v.field.exists_incl (a k)
-  obtain rfl := funext h
-  rw [← Lax.map_pi]; exact (v.shadowLaxMap₂ e ⟨n, t⟩).map_pi B
-
-omit a in
-theorem shade_pow (c : v.field C) (τ) : v.shade E τ (C.pow ι) = (v.shade E τ C).pow ι := by
-  obtain n | n := lt_or_ge τ 0
-  · simp (disch := in_class) [v.shade_of_neg e]
-  obtain t | t := le_or_gt 1 τ
-  · simp (disch := in_class) [v.shade_of_one_le e]
-  obtain ⟨C, rfl⟩ := v.field.exists_incl c
-  rw [← Lax.map_pow]; exact (v.shadowLaxMap₂ e ⟨n, t⟩).map_pow C
 
 end SteinbergRankThree.Surface.Var

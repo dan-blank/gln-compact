@@ -23,9 +23,6 @@ theorem of_comb {x : α → Y.Ring} (m : ∀ i, x i ∈ Y.all.sec g) (z : α →
 
 theorem of_central {x : Subring.center Y.Ring} (_ : x.1 ∈ Y.all.sec g) (y) : Commute (Y.all.of g x) y := (Subring.mem_center_iff.1 (Y.all.cen g x).2 y).symm
 
-theorem exists_coef (U T : Finset (Fin (d + 1))) : ∃ z : _ → ℤ, ∀ {B : Type} [Ring B] (x : _ → Subring.center B), (Koszul.coef x U T).1 = ∑ i, z i • (x i).1 :=
-  ⟨fun i => if i ∈ U then if U.erase i = T then Koszul.sign i U else 0 else 0, fun x => by simp [Koszul.coef, ite_smul, apply_ite Subtype.val, Units.smul_def]⟩
-
 variable {Γ : GrMod (𝕋.base.flat.all.deg H) (Spaces 𝕋.base.flat.Cᵐᵒᵖ)} {W : Deg H → Spaces 𝕋.base.flat.Cᵐᵒᵖ} {φ : ∀ c, Γ.obj c ⟶ W c} {G : Deg H → Deg H → ℝ → Prop}
 
 open GaussianFoundations QuaternionForms Grand Grand.Variety Model Model.Over _root_.FormsAsCovers.Summit.Near in
@@ -109,22 +106,6 @@ theorem chart_koszulDefect_le (am : IsAmple (Y.all.rich H) g) (f : DominatedByMu
   rw [e.1, ← add_assoc, ← mul_one (1 : Y.Ring), of_mul one one rfl, S.act_mul _ _ (of_mem u 1) (add_comm ..)]
   exact ⟨le_add_of_le_of_nonneg ((w.wide n (by nlinarith)).2 am f) w.pos.1.le,
     (isoError_comp_le ..).trans (add_le_add (w.eqn (n.add (f.smul _))) (w.eqn ((n.add (f.smul _)).add w.step)))⟩
-
-theorem shift {x : α → β → _} (m : ∀ i j, x i j ∈ Y.all.deg H (b - a)) (f : DominatedByMultiple X k 2 a) (l : j ≤ d + 2) :
-    len (S.obj a) ≤ len (S.obj (a + j • u)) + j * η ∧ blockMatrixRank (S.act (a + j • u) (b + j • u) <| x · ·) ≤ blockMatrixRank (S.act a b <| x · ·) + Fintype.card α * (j * η) := by
-  induction j with
-  | zero => rw [zero_smul, add_zero, add_zero]; simp
-  | succ j i =>
-    have e := w.eqn (f.add (w.step.smul j))
-    have comm p q : S.act (a + j • u) _ (Y.all.of u 1) ≫ S.act (a + j • u + u) (b + j • u + u) (x p q) = S.act _ (b + j • u) (x p q) ≫ S.act _ _ (Y.all.of u 1) :=
-      (S.act_mul _ _ (of_mem u 1) (by abel)).symm.trans ((of_central (x := 1) (Y.all.one w.big.nonneg) (x p q)).eq ▸ S.act_mul _ _ (m p q) (by abel))
-    have le := blockMatrixRank_le_of_fix (Category.comp_id (S.act (a + j • u) _ (Y.all.of u 1))) fun p q => Category.id_comp (S.act (a + j • u + u) (b + j • u + u) (x p q))
-    simp only [comm, rank_id] at le
-    grw [blockMatrixRank_comp_le] at le
-    rw [succ_nsmul, ← add_assoc, ← add_assoc]; rw [isoError_eq] at e
-    generalize S.act (a + j • u) _ (Y.all.of u 1) = v at e le
-    have := i (by omega); have := (Fintype.card α).cast_nonneg (α := ℝ)
-    push_cast; constructor <;> nlinarith [rank_le_src v, rank_le_tgt v]
 
 variable (cov : IsCover S Γ u o 𝒞 η G φ)
 include cov

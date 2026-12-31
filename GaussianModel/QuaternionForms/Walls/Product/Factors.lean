@@ -192,9 +192,5 @@ theorem IsProduct.isTest (p : IsProduct π) (e : ∀ j, y.comap (π j).base = y)
     IsTest (∏ j, φ j ∘ (π j).map (e j)) ∧ ∀ x ∈ tsupport (∏ j, φ j ∘ (π j).map (e j)), ∀ j, (π j).map (e j) x ∈ tsupport (φ j) :=
   ⟨(tests_prod_comp_projection p e (c := 0) fun j => tests_zero_iff_isTest.2 (t j)).1, fun _ m j => mem_tsupport e m (Finset.mem_univ j)⟩
 
-theorem IsProduct.inter_prod (p : IsProduct π) (e : ∀ j, y.comap (π j).base = y) {φ : ∀ j, (Z j).space y → ℝ} {c : ∀ j, Multiset (Form ((Z j).space y))}
-    (t : ∀ j, Tests ((Z j).coords y) (φ j) (c j)) :
-    P.inter y (∏ j, φ j ∘ (π j).map (e j)) (∑ j, (c j).map (.comap ((π j).map (e j)))) = ∏ j, (Z j).inter y (φ j) (c j) := factors p e t
-
 end Variety
 end QuaternionForms

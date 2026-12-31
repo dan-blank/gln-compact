@@ -67,9 +67,6 @@ theorem half_add (f : N.Fits φ) (g : N.Fits ψ) (h : Converges c N fun B => χ 
 theorem half_sub_cut (h : Converges c N fun B => χ B * B.mass φ) (h' : Converges c N fun B => χ' B * B.mass φ) :
     half (fun B => χ B - χ' B) φ c = half χ φ c - half χ' φ c := by simpa only [half, sub_mul] using (total_sub h h').2
 
-theorem hodge_smul (χ : AtomicBall n N → ℝ) (a : ℝ) (φ : 𝓢(Euc (Fin n), ℝ)) (c) : hodge χ ⇑(a • φ) c = a * hodge χ φ c := by
-  simp [hodge, AtomicBall.zeroMass, integral_const_mul, mul_left_comm _ a, total_mul]
-
 theorem hodge_add {φ ψ : 𝓢(Euc (Fin n), ℝ)} (h : Converges c N fun B => χ B * B.zeroMass φ) (h' : Converges c N fun B => χ B * B.zeroMass ψ) :
     hodge χ ⇑(φ + ψ) c = hodge χ φ c + hodge χ ψ c :=
   (congrArg _ (funext fun B => (congrArg (χ B * ·) (integral_add (φ.toBoundedContinuousFunction.integrable _)
@@ -135,11 +132,6 @@ theorem converges_exact_hodge (m : (chain p).InTube) (N k a) (φ : 𝓢(Euc (Fin
 
 theorem _root_.Grand.Chart.basic_step (U : Chart n N) (k k') : Basic id (fun _ => N) fun _ => U.step k k' :=
   (U.isBounded.exceptional_step (k := fun _ => k) (k' := fun _ => k') (.const _) (.const _)).basic
-
-theorem InReach.half_step (h : InReach n N R k 0) (h' : InReach n N R k' 0) (three : 3 ≤ N.size) (m : chain p ∈ Omega N (reach n N R)) (l : coverHeight n N R ≤ S)
-    (f : N.Fits φ) : half (exactCut N k' 0) φ (chain p) - half (exactCut N k 0) φ (chain p) = ∑ i ∈ indices n N S, half ((Chart.of three i).step k k') φ (chain p) :=
-  have t := inTube_of_mem (Omega_subset m)
-  (half_sub_cut (converges_exact t _ _ f) (converges_exact t _ _ f)).symm.trans (h.total_step h' three m l fun _ => (Chart.basic_step ..).converges_half 0 p f)
 
 theorem InReach.hodge_step (h : InReach n N R k 0) (h' : InReach n N R k' 0) (three : 3 ≤ N.size) (m : chain p ∈ Omega N (reach n N R)) (l : coverHeight n N R ≤ S)
     (φ : 𝓢(Euc (Fin n), ℝ)) :

@@ -64,17 +64,6 @@ theorem exists_factor {S : Set (MvPolynomial (Fin (d + c + 1)) ℚ)} (s : Smooth
   obtain ⟨n, m⟩ := (eq.le m j).exists
   exact eq.ge (gen j (n + 1) f (by rwa [pow_succ, mul_assoc]))
 
-theorem exists_general {S : Set (MvPolynomial (Fin (d + c + 1)) ℚ)} (s : SmoothEquations S c) : ∃ (X : Factor) (g : Matrix (Fin (d + c + 1)) X.Var ℤ), X.d = d ∧
-    Set.BijOn (g.map (↑)).mulVec {x : X.Var → Qbar | x ≠ 0 ∧ ∀ f ∈ X.eqs, aeval x f = 0} {x | x ≠ 0 ∧ ∀ f ∈ S, aeval x f = 0} := by
-  obtain ⟨E, g, z, fin, sm, reg, eq⟩ := exists_factor s
-  have u : IsUnit (g.map ((↑) : ℤ → Qbar)) := by simpa [Matrix.isUnit_iff_isUnit_det, ← Int.cast_det]
-  refine ⟨⟨d, c, E, fin, sm, reg⟩, g, rfl, (Equiv.ofBijective _ ⟨Matrix.mulVec_injective_of_isUnit u, Matrix.mulVec_surjective_iff_isUnit.2 u⟩).bijOn fun x => ?_⟩
-  refine (((Matrix.mulVec_injective_of_isUnit u).ne_iff' (Matrix.mulVec_zero _)).and .rfl).trans (and_congr_right fun n => ?_)
-  have A (f) : aeval x (toℚ f) = aeval x f := aeval_map_algebraMap ℚ x f
-  have B (f) : aeval x (subst (g.map ((↑) : ℤ → ℚ)) f) = aeval (g.map (↑) *ᵥ x) f := by simp [aeval_subst, Function.comp_def]
-  exact ⟨fun h f m => A f ▸ aeval_near (Set.forall_mem_image.2 fun f m => (B f).trans (h f m)) (sat_le n _ (eq.le (subset_span ⟨f, m, rfl⟩))),
-    fun h f m => (B f).symm.trans (aeval_near (Set.forall_mem_image.2 fun f m => (A f).trans (h f m)) (sat_le n _ (le_sat _ (eq.ge (le_sat _ (subset_span ⟨f, m, rfl⟩))))))⟩
-
 theorem exists_points {S : Set (MvPolynomial (Fin (d + c + 1)) ℤ)} (s : SmoothEquations (toℚ '' S) c) : ∃ X : Factor, X.d = d ∧
     ∀ᶠ p in atTop, ∀ (K : Type) [Field K] [CharP K p], (X.points K).ncard = {x : Projectivization K (Fin (d + c + 1) → K) | ∀ f ∈ S, aeval x.rep f = 0}.ncard := by
   obtain ⟨E, g, z, fin, sm, reg, eq⟩ := exists_factor s

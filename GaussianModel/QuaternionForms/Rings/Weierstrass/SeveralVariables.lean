@@ -205,11 +205,6 @@ theorem mvDivision_of_apart {R : Type} [NRing R] [DecidableEq σ] {κ : σ → T
   rintro i j n _ ⟨x, p, rfl⟩ _ ⟨y, q, rfl⟩
   exact (((s n).of p).symm.of q).comm.map _
 
-theorem mvDivision_inVar {R : Type} [NRing R] [DecidableEq σ] {κ : σ → Type} [∀ i, Fintype (κ i)] {a : σ → R⟦X⟧} {e : ∀ i, κ i → R}
-    {ι : ∀ i, κ i → R⟦X⟧} (h : ∀ i, Division (a i) (e i) (ι i)) (s : Pairwise fun i j => (a i, e i, ι i) ⫫ (a j, e j, ι j)) :
-    MvDivision C (fun i => inVar i (a i)) (fun n : ∀ i, κ i => orderedProd₂ fun i => e i (n i)) fun n => orderedProd₂ fun i => inVar i (ι i (n i)) :=
-  mvDivision_of_apart (.id R) h s
-
 theorem isWeierstrass_inVar {R : Type} [NRing R] [DecidableEq σ] {κ : σ → Type} [∀ i, Fintype (κ i)] {a : σ → R⟦X⟧} {e : ∀ i, κ i → R}
     {ι : ∀ i, κ i → R⟦X⟧} (h : ∀ i, Division (a i) (e i) (ι i)) (d : ∀ i, ∃ m, a i ∣ .X ^ m) (s : Pairwise fun i j => (a i, e i, ι i) ⫫ (a j, e j, ι j)) :
     IsWeierstrass (fun i => inVar i (a i)) (fun n : ∀ i, κ i => orderedProd₂ fun i => e i (n i)) fun n => orderedProd₂ fun i => inVar i (ι i (n i)) :=

@@ -61,10 +61,6 @@ theorem T_zero (c : ℂ) (w : M) : Γ.T c 0 w = w := (h.T_spec c w).2
 
 theorem T_T (c a z : ℂ) (w : M) : Γ.T (c + a) z (Γ.T c a w) = Γ.T c (z + a) w := by simpa using h.T_apply (h.shift (h.T_mem c w) a) z
 
-theorem T_neg (c a : ℂ) (w : M) : Γ.T (c + a) (-a) (Γ.T c a w) = w := by simp [h.T_T, h.T_zero]
-
-theorem T_injective (c a : ℂ) : Injective (Γ.T c a) := LeftInverse.injective (h.T_neg c a)
-
 variable [Algebra ℂ S] [IsScalarTower ℂ S M]
 
 theorem lagrange_mem₂ (c : ℂ) (y : α → ℂ) (j : α) (w : M) : (Γ.lag τ c y j · w) ∈ Γ (Fintype.card α) c := by

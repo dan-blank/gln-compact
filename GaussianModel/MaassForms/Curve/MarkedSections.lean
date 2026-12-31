@@ -47,13 +47,8 @@ theorem Γ_markedStep (l : T.width ≤ w) : v.Γ T (v.markedStep M A w) ⊓ T.ma
 end
 
 theorem monotone_h0m (a : v.field A) : Monotone (v.h0m M A) := fun _ _ => Roch.h0m_mono v k le_rfl le_rfl
-theorem convexOn_h0m (a : v.field A) : ConvexOn ℝ .univ (v.h0m M A) := Roch.convexOn_h0m v k a
 theorem h0m_le_add (a : v.field A) (l : w ≤ w') : v.h0m M A w' ≤ v.h0m M A w + (w' - w) * rk A := Roch.h0m_le_add v k a l
 theorem h0m_mono (a : v.field A) (b : v.field B) (s : N ⊆ M) (l : A ≤ B) (w) : v.h0m M A w ≤ v.h0m N B w := Roch.h0m_mono v k s l le_rfl
-theorem h0m_sup_inf (a : v.field A) (b : v.field B) (w) : v.h0m M A w + v.h0m M B w ≤ v.h0m M (A ⊔ B) w + v.h0m M (A ⊓ B) w :=
-  Roch.h0m_sup_inf v k A B w
-theorem markedH0_le_of_excess (a : v.field A) (w) (p : 0 < ε) : ∃ δ > 0, ∀ B, v.field B → exc B A ≤ δ → v.h0m M B w ≤ v.h0m M A w + ε :=
-  (Roch.markedH0_le_add_of_excess v k A w p).imp fun _ => .imp_right fun h B _ => h B
 theorem bddAbove_range_mul_rk_sub_h0m (a : v.Subbundle₃ A) : BddAbove (.range fun w => w * rk A - v.h0m M A w) := by
   obtain ⟨E, d, l⟩ := Roch.exists_above k
   refine ⟨v.ht A + E.mass * rk A, Set.forall_mem_range.2 fun w => ?_⟩
@@ -81,12 +76,9 @@ theorem on_stepm {R : Set Site} (a : v.field A) (o : On R A) (o' : ∀ m ∈ M, 
   Roch.on_stepm v k a o o' w
 theorem stepm_mono (a : v.field A) (b : v.field B) (s : N ⊆ M) (l : A ≤ B) (h : w ≤ w') : v.markedStep M A w ≤ v.markedStep N B w' :=
   Roch.stepm_mono v k a b s l h
-theorem stepm_stepm (a : v.field A) (w w') : v.markedStep M (v.markedStep M A w) w' = v.markedStep M A (min w w') := Roch.stepm_stepm v k a w w'
 theorem h0m_stepm_of_le (a : v.field A) (l : w ≤ w') : v.h0m M (v.markedStep M A w') w = v.h0m M A w := Roch.h0m_stepm_of_le v k a l
 theorem h0m_stepm_of_ge (a : v.field A) (l : w ≤ w') : v.h0m M (v.markedStep M A w) w' = w' * rk (v.markedStep M A w) - v.htm M (v.markedStep M A w) :=
   Roch.h0m_stepm_of_ge v k a l
-theorem markedStep_le_of_h0m (a : v.field A) (x : v.field X) (l : X ≤ A) (h : v.h0m M A w ≤ v.h0m M X w) : v.markedStep M A w ≤ X :=
-  Roch.stepm_le_of_eq v x l ((v.h0m_mono k x a le_rfl l w).antisymm h)
 theorem tendsto_stepm (a : v.Subbundle₃ A) : Tendsto (v.markedStep M A) atTop (𝓝 A) := Roch.tendsto_stepm v k a.1 (v.bddAbove_range_mul_rk_sub_h0m k a)
 theorem tendsto_markedStep_left (a : v.field A) (w) : Tendsto (v.markedStep M A) (𝓝[≤] w) (𝓝 (v.markedStep M A w)) := by
   refine Metric.tendsto_nhds.2 fun ε p => ?_
@@ -106,14 +98,6 @@ theorem tendsto_h0m_sub (n : v.IsMarking N) (a : v.Subbundle₃ A) (r : ℝ) :
 variable (n : v.IsMarking N) (d : v.Div E) (free : ∀ m ∈ M, Disjoint m.1 E) (below : ∀ m ∈ N, m.1 ≤ E)
 include n d free below
 
-theorem h0m_le_union (a : v.field A) (w) : v.h0m M A (w - E.mass) ≤ v.h0m (M ∪ N) A w := by
-  have p := min_le_right w 0
-  simpa [h0m_of_nonpos, p.trans E.mass_nonneg] using (Roch.cost_markedH0_sub_mono v k n d free below (le_refl A) (min_le_left w 0)).2
-theorem markedStep_le_union (a : v.field A) (w) : v.markedStep M A (w - E.mass) ≤ v.markedStep (M ∪ N) A w := by
-  have u := Roch.marking_union k n
-  obtain ⟨T, m, rfl, f, -, o⟩ := Roch.exists_off u A A w
-  refine Roch.stepm_le_stepm v k a m f (fun m i => o m (.inl i)) u a f o d free ?_
-  rw [Roch.marks_union, ← inf_assoc]; exact inf_le_inf_left _ (Roch.K_le_marks below)
 theorem cost_markedHeight_union_sub_sub_mem_Icc (a : v.Subbundle₃ A) (b : v.Subbundle₃ B) (l : A ≤ B) :
     v.htm (M ∪ N) B - v.htm M B - (v.htm (M ∪ N) A - v.htm M A) ∈ Set.Icc 0 (E.mass * (rk B - rk A)) := by
   have u := Roch.marking_union k n

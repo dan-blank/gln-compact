@@ -102,18 +102,4 @@ theorem Branch.Agrees.isSpecial {P : Power 𝔊.K 𝒦} {F : Fibre P} {b : B.Bra
 variable (h : s.Follows (fun l : CM.Label => (sp.idele π * l.1, l.2)) (fun l => (CM.adicAt 𝔊.K 𝔊.deep.num ∅ l.1 sp.frame l.2).comap addr) x)
 include h
 
-theorem exists_special {P : Power 𝔊.K 𝒦} (F : Fibre P) : ∃ b : B.Branch F, Nonempty b.Grid ∧ b.IsSpecial γ sp addr x :=
-  let ⟨_, i⟩ := Closure.exists_idempotent
-  let ⟨_, far⟩ := i.exists_farLeg 𝓔 B.j (Real.log_pos SteinbergRankThree.Bop.one_lt) B.point
-  let ⟨b, ⟨G⟩⟩ := B.exists_grid F
-  let ⟨_, one, same⟩ := b.exists_agrees h far
-  ⟨_, ⟨G.twist one⟩, same.isSpecial first pos far⟩
-
-theorem exists_special_approach {𝒰 : Ultrafilter I} {Q : I → Power 𝔊.K 𝒦} {F : ∀ i, Fibre (Q i)} {R : I → ℝ} (big : Tendsto R 𝒰 atTop)
-    (circle : ∀ᶠ i in 𝒰, (F i).OnCircle (R i)) : ∃ b : ∀ i, B.Branch (F i), (∀ i, (b i).IsSpecial γ sp addr x) ∧
-      ∃ (W : ValuedProd 𝒰 (fun i => (b i).V.Ω) R) (y : SitedFieldEmbedding E W.K), IsDiagonal 𝓔 B.ξ y ∧ ∀ {ι : Type} [Finite ι] (X : E.Sub ι), y X = W.lim fun i => (b i).emb X :=
-  let ⟨_, i⟩ := Closure.exists_idempotent
-  let ⟨_, far⟩ := i.exists_farLeg 𝓔 B.j (Real.log_pos SteinbergRankThree.Bop.one_lt) B.point
-  (exists_approach h far big circle).imp fun _ k => ⟨fun i => (k.1 i).isSpecial first pos far, k.2⟩
-
 end SteinbergForms.Sheets.Sheet.Below

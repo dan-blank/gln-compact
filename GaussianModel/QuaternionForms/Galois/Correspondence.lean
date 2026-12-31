@@ -104,18 +104,6 @@ theorem exists_near (o : ρ.Over φ) {ε : ℝ} (h : ∀ d, ‖ρ d x - x‖ ≤
   obtain ⟨d, w⟩ := s g⁻¹
   simpa only [← q, ← map_sub, j.rank_map, w] using h d
 
-theorem exists_lie (o : ρ.Over φ) (f : ρ.Faithful) (x : L) {ε : ℝ} (p : 0 < ε) {V : Set Δ} (v : V ∈ 𝓝 1) :
-    ∃ (G : Type) (_ : Group G) (_ : MetricSpace G) (_ : MeasurableSpace G) (_ : CGroup G) (_ : IsIsometricSMul G G) (_ : IsIsometricSMul Gᵐᵒᵖ G)
-      (π : Δ →ₜ* G), NoSmallSubgroups G ∧ Surjective π ∧ ∃ y, ‖y - x‖ < ε ∧ ∀ d, π d = 1 → d ∈ V ∧ ρ d y = y := by
-  have := f.t2Space
-  obtain ⟨G, _, _, _, _, _, π, n, c, s, k⟩ := Galois.exists_lie Δ (inter_mem v (Metric.tendsto_nhds.1 ((ρ.continuous x).tendsto 1) _ (half_pos p)))
-  have : CompactSpace π.ker := isCompact_iff_compactSpace.1 (isClosed_singleton.preimage c).isCompact
-  obtain ⟨y, h⟩ := (o.over_ofFixed π.ker).exists_near (x := x) (ε := ε / 2) fun d => le_of_lt (by simpa [dist_eq_norm] using (k d d.2).2)
-  borelize G
-  have := s.compactSpace c
-  exact ⟨G, _, _, _, {}, ‹_›, ‹_›, ⟨π, c⟩, n, s, _, h.trans_lt (half_lt_self p),
-    fun d e => ⟨(k d e).1, (o.mem_range_ofFixed _).1 (mem_range_self y) d e⟩⟩
-
 theorem exists_compositum (o : ρ.Over φ) (f : ρ.Faithful) (τ : L →ₒ Ω) (j : E →ₒ Ω) (l : ∀ x, τ (φ x) ∈ range j) :
     ∃ (N : Type) (_ : OpField N) (σ : L →ₒ N) (i : E →ₒ N) (k : N →ₒ Ω) (H : Subgroup Δ) (ρ' : OpAction H N),
       k.comp σ = τ ∧ k.comp i = j ∧ IsClosed (H : Set Δ) ∧ ρ'.Over i ∧ (∀ d x, ρ' d (σ x) = σ (ρ d x)) ∧
@@ -179,29 +167,5 @@ theorem exists_extension [AlgClosed L] (o : ρ.Over φ) {α : F →ₒ F} (s : S
   obtain ⟨τ, p⟩ := o.isGalois.exists_lift (φ.comp α)
   obtain ⟨τ', q⟩ := o.isGalois.exists_lift (φ.comp β)
   exact ⟨τ, o.surjective_of_extends (τ' := τ') (by simp_all [OpHom.ext_iff]), p⟩
-
-theorem exists_flow (o : ρ.Over φ) (f : ρ.Faithful) (α : OpAction (Multiplicative ℝ) F) :
-    ∃ β : OpAction (Multiplicative ℝ) L, (∀ t x, β t (φ x) = φ (α t x)) ∧ ∀ t d x, β t (ρ d x) = ρ d (β t x) := by
-  have := f.t2Space
-  obtain ⟨γ, p, q⟩ := ρ.toAction.exists_flow (faithful_iff.1 f) o.rich (over_iff.1 o) α.toAction
-  obtain ⟨β, e⟩ := (ofAction γ).exists_restrict (toOp L) fun _ _ => toOp_surjective _
-  replace e t x : (toOp L (β t x)).graph = γ t⁻¹ (toOp L x).graph := by simp [e]
-  refine ⟨β, fun t x => (toOp L).injective (Op.graph_inj.1 ?_), fun t d x => (toOp L).injective (Op.graph_inj.1 ?_)⟩
-  · simpa [e] using p t⁻¹ (toOp F x).graph
-  · simpa [← e] using q t⁻¹ d⁻¹ (toOp L x).graph
-
-theorem flow_unique (o : ρ.Over φ) (f : ρ.Faithful) {β β' : OpAction (Multiplicative ℝ) L} (e : ∀ t x, β' t (φ x) = β t (φ x))
-    (c : ∀ t d x, β t (ρ d x) = ρ d (β t x)) (c' : ∀ t d x, β' t (ρ d x) = ρ d (β' t x)) :
-    ∃ z : Multiplicative ℝ →ₜ* Δ, (∀ t, z t ∈ Subgroup.center Δ) ∧ ∀ t x, β' t x = β t (ρ (z t) x) := by
-  have k s t x : β' s (β t x) = β t (β' s x) := by
-    obtain ⟨d, h⟩ := o.conjugate (β s) (β' s) (OpHom.ext (e s))
-    simp only [h, OpHom.comp_apply, ← c, ← β.mul_apply, mul_comm]
-  let γ : OpAction (Multiplicative ℝ) L := ⟨fun t => (β t⁻¹).comp (β' t), by simp, fun s t x => by simp [-mul_inv_rev, mul_inv, k], fun x =>
-    continuous_iff_continuousAt.2 fun s => tendsto_iff_dist_tendsto_zero.2 <| by
-      refine (((β'.continuous x).dist (β.continuous (β s⁻¹ (β' s x)))).tendsto' s 0 (by simp)).congr fun t => ?_
-      simpa using ((β t⁻¹).isometry.dist_eq (β' t x) (β t (β s⁻¹ (β' s x)))).symm⟩
-  obtain ⟨z, h⟩ := o.exists_restriction f (.id L) γ (by simp [γ, e])
-  replace h t x : ρ (z t) x = β t⁻¹ (β' t x) := (h t x).symm
-  exact ⟨z, fun t => Subgroup.mem_center_iff.2 fun d => f.eq (by simp [h, c, c']), by simp [h]⟩
 
 end GaussianFoundations.Laurent.OpAction.Over

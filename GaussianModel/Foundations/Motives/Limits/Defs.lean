@@ -109,8 +109,6 @@ theorem le' (h : Λ.To X Y) (h' : Λ.To X' Y') (e : ∀ᶠ n in 𝒰, X n ≤ X'
 
 theorem le (h : Λ.To X Y) (h' : Λ.To X' Y') (e : ∀ n, X n ≤ X' n) : Y ≤ Y' := h.le' h' (.of_forall e)
 theorem unique (h : Λ.To X Y) (h' : Λ.To X Y') : Y = Y' := (h.le h' fun _ => le_rfl).antisymm (h'.le h fun _ => le_rfl)
-theorem lim_eq (h : Λ.To X Y) : Λ.lim X = Y := (to_lim ⟨_, h⟩).unique h
-
 theorem of_near (h : ∀ ε > 0, ∃ X' Y', Λ.To X' Y' ∧ (∀ᶠ n in 𝒰, dist (X' n) (X n) ≤ ε) ∧ dist Y' Y ≤ ε) : Λ.To X Y := by
   obtain ⟨Z, z⟩ := Λ.complete fun ε e => let ⟨_, _, t, a, _⟩ := h ε e; ⟨_, _, t, a⟩
   convert z
@@ -127,10 +125,6 @@ theorem congr (h : Λ.To X Y) (e : ∀ᶠ n in 𝒰, X n = X' n) : Λ.To X' Y :=
 theorem ht_le (h : Λ.To X Y) (e : ∀ᶠ n in 𝒰, Bdl (X n) ∧ ht (X n) ≤ C) : Bdl Y ∧ ht Y ≤ C :=
   Λ.ht_le h fun ε p => e.mono fun n e => ⟨X n, e.1, by simpa using p.le, by linarith⟩
 
-theorem ht_le_of_tendsto {a : ℕ → ℝ} (h : Λ.To X Y) (e : ∀ᶠ n in 𝒰, Bdl (X n) ∧ ht (X n) ≤ a n) (t : Tendsto a 𝒰 (𝓝 C)) : Bdl Y ∧ ht Y ≤ C :=
-  Λ.ht_le h fun ε p => (e.and (t.eventually_le_const (lt_add_of_pos_right C p))).mono fun n e =>
-    ⟨X n, e.1.1, by simpa using p.le, e.1.2.trans e.2⟩
-
 theorem neutral (h : Λ.To X Y) (e : ∀ᶠ n in 𝒰, Neutral (X n)) : Neutral Y := neutral_iff_le.2 (h.ht_le (e.mono fun _ => neutral_iff_le.1))
 
 theorem on {S : Set Site} (h : Λ.To X Y) (e : ∀ᶠ n in 𝒰, On S (X n)) : On S Y := by
@@ -142,27 +136,14 @@ theorem tendsto_vol {D : ι → L.Div} {D' : ι → L'.Div} (h : Λ.To X Y) (d :
 
 variable {V : L.Div} {V' : L'.Div}
 
-theorem tendsto_lenAt (h : Λ.To X Y) (d : (V, V') ∈ Λ.divs) (f : Mat ι κ) : Tendsto (fun n => lenAt V f (X n)) 𝒰 (𝓝 (lenAt V' f Y)) :=
-  ((h.map _).tendsto_vol (by rintro (i | i); exacts [zero_mem Λ.divs, neg_mem d])).neg
-
 theorem _root_.GaussianFoundations.Motives.SubspaceLimitRule.degree_eq₂ (d : (V, V') ∈ Λ.divs) : ddeg V = ddeg V' := by
   simpa using Λ.tendsto_vol (ι := Unit) Λ.to_top fun _ => d
-
-theorem tendsto_distAt (h : Λ.To X Y) (h' : Λ.To X' Y') (d : (V, V') ∈ Λ.divs) :
-    Tendsto (fun n => distAt V (X n) (X' n)) 𝒰 (𝓝 (distAt V' Y Y')) := by
-  simp only [distAt, degree_eq₂ d]
-  exact (((((h.prod h').tendsto_lenAt d _).const_mul _).div_const _).sub h.tendsto_rk).sub h'.tendsto_rk
 
 end To
 
 theorem smul_mem_divisors {V : L.Div} {V' : L'.Div} (d : (V, V') ∈ Λ.divs) (c : ℝ) : (c • V, c • V') ∈ Λ.divs := Λ.divs.smul_mem c d
 
 def fixed (Λ : SubspaceLimitRule 𝒰 L L) : Class L := ⟨fun X => Λ.To (fun _ => X) X, Λ.to_top, To.inf, (To.map · _), (To.comap · _)⟩
-
-theorem closed_fixed (Λ : SubspaceLimitRule 𝒰 L L) : Λ.fixed.Closed := fun _ _ => isClosed_of_closure_subset fun _ h => To.of_near fun ε e =>
-  let ⟨_, m, d⟩ := Metric.mem_closure_iff.1 h ε e
-  have d := (dist_comm ..).trans_le d.le
-  ⟨_, _, m, .of_forall fun _ => d, d⟩
 
 end SubspaceLimitRule
 end GaussianFoundations.Motives

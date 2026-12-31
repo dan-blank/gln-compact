@@ -148,7 +148,5 @@ theorem of_support (hp : p.Prime) (pos : 0 < j) {z} (m : z ∈ (slice κ p j).su
     exact ⟨_, ⟨x, rfl⟩, by simpa [mul_assoc] using U.mul_mem l k⟩
   exact ⟨_, s.conj x, by rwa [conj_pow]⟩
 
-theorem trueAt (hp : p.Prime) : TrueAt κ γ (inertia p) p := fun _ pos => mem_of_superset Measure.support_mem_ae fun _ => h.of_support hp pos
-
 end Setting
 end GaussianFoundations.Motives.Conductors

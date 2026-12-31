@@ -24,10 +24,6 @@ theorem forces_all {A : Finset α} {Q : α → Submodule S.Φᵐᵒᵖ S.U → P
     simp only [Finset.forall_mem_insert] at h ⊢
     exact fun t l => let ⟨_, k, x⟩ := h.1 l; let ⟨r, m, y⟩ := i h.2 (l.trans k); ⟨r, k.le.trans m, fun W l => ⟨x W (m.2.1.trans l), y W l⟩⟩
 
-theorem forces (free : S.IsFree) {Q : Submodule S.Φᵐᵒᵖ S.U → Prop}
-    (h : ∀ t ≥ s, ∀ ε > 0, ∃ q : S.Rule, q.RuleLiesOnSites (.range odd \ t.T) ∧ C.Slight ε q.B ∧ ∀ W ≥ (q * t.p).ker, Q W) : s.Forces Q := fun t l =>
-  let ⟨_, o, h, k⟩ := h t l _ (half_pos t.pos); (t.exists_mul free o h (half_pos t.pos) (add_halves _).le).elim fun r e => ⟨r, e.1, e.2.1 ▸ k⟩
-
 variable {I : Type*} {l : Filter I} {𝓢 : I → S.Scene c} {Z Z' : ∀ i, Submodule (𝓢 i).R (𝓢 i).N} {r : I → ℝ≥0∞}
 
 variable (s l D Z r) in

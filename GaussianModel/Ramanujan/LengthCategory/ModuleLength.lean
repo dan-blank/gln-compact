@@ -106,8 +106,6 @@ theorem imageLength_comp_le_left (f : X ⟶ Y) (g : Y ⟶ Z) : erank (f ≫ g) �
 theorem imageLength_add_le (f g : X ⟶ Y) : erank (f + g) ≤ erank f + erank g := (moduleLength_mono (LinearMap.range_add_le f.hom g.hom)).trans (moduleLength_sup_le ..)
 @[simp] theorem imageLength_zero : erank (0 : X ⟶ Y) = 0 := by rw [erank, ModuleCat.hom_zero, LinearMap.range_zero]; simp
 @[simp] theorem imageLength_neg (f : X ⟶ Y) : erank (-f) = erank f := by rw [erank, ModuleCat.hom_neg, LinearMap.range_neg, erank]
-theorem imageLength_sub_le (f g : X ⟶ Y) : erank (f - g) ≤ erank f + erank g := by simpa [sub_eq_add_neg] using imageLength_add_le f (-g)
-
 theorem imageLength_sum_le {ι : Type*} (s : Finset ι) (f : ι → (X ⟶ Y)) : erank (∑ i ∈ s, f i) ≤ ∑ i ∈ s, erank (f i) :=
   Finset.le_sum_of_subadditive erank imageLength_zero.le imageLength_add_le s f
 
@@ -129,9 +127,6 @@ theorem erank_eq_objectLength {f : X ⟶ Z} (e : X ⟶ Y) (m : Y ⟶ Z) [Epi e] 
 theorem objectLength_of_exact {S : ShortComplex (ModuleCat.{0} R)} (h : S.Exact) : elen S.X₂ = erank S.f + erank S.g := by
   rw [erank, h.moduleCat_range_eq_ker]; exact moduleLength_eq_ker_add_range _
 
-theorem objectLength_le_of_exact {S : ShortComplex (ModuleCat.{0} R)} (h : S.Exact) : elen S.X₂ ≤ elen S.X₁ + elen S.X₃ :=
-  (objectLength_of_exact h).trans_le (add_le_add (imageLength_le_src _) (imageLength_le_tgt _))
-
 theorem moduleLength_le_of_ker_le_range {M N L : Type} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup L] [Module R L]
     {f : L →ₗ[R] M} {g : M →ₗ[R] N} (h : g.ker ≤ f.range) : moduleLength R M ≤ moduleLength R L + moduleLength R N :=
   (moduleLength_eq_ker_add_range g).trans_le (add_le_add ((moduleLength_mono h).trans (moduleLength_range_le f)) (moduleLength_submodule_le _))
@@ -145,9 +140,6 @@ theorem imageLength_add_cokernel (f : X ⟶ Y) : erank f + elen (cokernel f) = e
 theorem imageLength_add_elen_homology (S : ShortComplex (ModuleCat.{0} R)) : erank S.f + elen S.homology + erank S.g = elen S.X₂ := by
   rw [objectLength_congr S.homologyIsoCokernelLift, ← elen_kernel_add_imageLength S.g, ← imageLength_add_cokernel (kernel.lift S.g S.f S.zero),
     ← imageLength_comp_mono (kernel.lift ..) (kernel.ι _), kernel.lift_ι]
-
-theorem objectLength_homology_le (S : ShortComplex (ModuleCat.{0} R)) : elen S.homology ≤ elen S.X₂ :=
-  (le_add_self.trans le_self_add).trans (imageLength_add_elen_homology S).le
 
 theorem imageLength_add_imageLength_le {f : X ⟶ Y} {g : Y ⟶ Z} (w : f ≫ g = 0) : erank f + erank g ≤ elen Y :=
   (add_le_add le_self_add le_rfl).trans (imageLength_add_elen_homology (.mk f g w)).le
@@ -174,8 +166,6 @@ theorem objectLength_of_isColimit_filtered {J : Type*} [Category J] [IsFiltered 
 
 theorem objectLength_cofan_le {ι : Type*} {M : ι → ModuleCat.{0} R} {c : Cofan M} (h : IsColimit c) : elen c.pt ≤ ∑' i, elen (M i) :=
   (objectLength_le_of_isColimit h).trans (discreteEquiv.tsum_eq fun i => elen (M i)).le
-
-theorem objectLength_sigma_le {ι : Type*} (M : ι → ModuleCat.{0} R) [HasCoproduct M] : elen (∐ M) ≤ ∑' i, elen (M i) := objectLength_cofan_le (colimit.isColimit _)
 
 theorem objectLength_fan_le {ι : Type} [Countable ι] {M : ι → ModuleCat.{0} R} {c : Fan M} (h : IsLimit c) : elen c.pt ≤ ∑' i, elen (M i) :=
   (objectLength_congr (h.conePointUniqueUpToIso (ModuleCat.productConeIsLimit M))).trans_le (moduleLength_pi_le fun i => M i)

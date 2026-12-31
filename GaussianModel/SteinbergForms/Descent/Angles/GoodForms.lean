@@ -17,8 +17,6 @@ theorem stable_add_const (s : F.weight.IsStable) (c) : (F + const c).weight.IsSt
 theorem Form.on_stretch (F : Form I) (p : 0 < ν.im) (S) : (F.stretch ν).on S = (F.on S).stretch ν := by
   rw [Stretch.eq_tilt p]; funext T; simp [on, tilt, Stretch.ratio, exp_add]
 
-theorem Form.weight_stretch (F : Form I) (p : 0 < ν.im) : (F.stretch ν).weight = F.weight.stretch ν := by simpa using F.on_stretch p ∅
-
 @[simp] theorem Form.stretch_I (F : Form I) : F.stretch Complex.I = F := by
   ext <;> simp [mul_comm Complex.I, Complex.cos_add_sin_I, ← Complex.exp_add]
 

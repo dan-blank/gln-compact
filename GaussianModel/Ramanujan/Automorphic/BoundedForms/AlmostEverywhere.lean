@@ -40,38 +40,6 @@ theorem ae_left {P : GA n E → Prop} (h : ∀ᵐ g ∂haar, P g) (a) : ∀ᵐ g
 theorem conv_congr (e : φ =ᵐ[haar] ψ) : conv f φ = conv f ψ :=
   funext fun g => integral_congr_ae ((ae_left e g).mono fun h e => congrArg (f h • ·) e)
 
-variable (v) in
-theorem exists_conv_ne_zero (i : LocallyIntegrable φ haar) (ne : ¬φ =ᵐ[haar] 0) :
-    ∃ f, IsKernel f ∧ (∀ h, f h ≠ 0 → comp v h ∈ maximalCompact n v) ∧ conv f φ ≠ 0 := by
-  contrapose! ne
-  refine measure_null_of_locally_null _ fun g _ => ?_
-  have o := IsClopen.preimage ⟨isCompact_maximalCompact.isClosed, isOpen_maximalCompact⟩ ((continuous_comp (v := v)).comp' (continuous_const_mul g⁻¹))
-  refine ⟨_, inter_mem_nhdsWithin _ (o.2.mem_nhds (by simp)), (restrict_apply' o.2.measurableSet).symm.trans ?_⟩
-  refine ae_zero_of_forall_integral_smul_eq_zero i o fun f c k z => ?_
-  simpa only [conv_eq, mul_inv_cancel_left, Pi.zero_apply] using
-    congrFun (ne _ (IsKernel.translate ⟨c, k⟩ g) fun h => not_imp_comm.1 fun m => z _ (by simpa using m)) g
-
-theorem exists_unramified (m : Measurable φ) (u : ∀ k ∈ maximalCompact n v, ∀ᵐ g ∂haar, φ (g * matrixAt v k) = φ g) :
-    ∃ ψ, φ =ᵐ[haar] ψ ∧ IsUnramified v ψ := by
-  suffices ∀ (K : Type) [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K] (ρ : K →* GA n E), Continuous ρ →
-      (∀ k, ∀ᵐ g ∂haar, φ (g * ρ k) = φ g) → ∃ ψ, φ =ᵐ[haar] ψ ∧ ∀ k g, ψ (g * ρ k) = ψ g by
-    have c := isCompact_iff_compactSpace.1 (isCompact_maximalCompact (n := n) (v := v))
-    obtain ⟨ψ, e, h⟩ := @this (maximalCompact n v) _ _ _ c ((matrixAt v).comp (Subgroup.subtype _))
-      (continuous_matrixAt.comp continuous_subtype_val) fun k => u k k.2
-    exact ⟨ψ, e, fun k m => h ⟨k, m⟩⟩
-  intro K _ _ _ _ ρ c u
-  borelize K
-  have : IsProbabilityMeasure (haarMeasure (G := K) ⊤) := ⟨haarMeasure_self (K₀ := ⊤)⟩
-  refine ⟨fun g => ∫ k, φ (g * ρ k) ∂haarMeasure ⊤, ?_, fun k g => ?_⟩
-  · filter_upwards [(ae_ae_comm (μ := haarMeasure ⊤) (p := fun k g => φ (g * ρ k) = φ g)
-      (measurableSet_eq_fun (m.comp (measurable_snd.mul (c.measurable.comp measurable_fst))) (m.comp measurable_snd))).1 (.of_forall u)] with g e
-    rw [integral_congr_ae e, integral_const, probReal_univ, one_smul]
-  · simpa only [map_mul, mul_assoc] using integral_mul_left_eq_self (μ := haarMeasure ⊤) (fun k => φ (g * ρ k)) k
-
-theorem cosetOp_congr (e : φ =ᵐ[haar] ψ) (a : GL (Fin n) (v.adicCompletion E)) : cosetOp a φ =ᵐ[haar] cosetOp a ψ := by
-  filter_upwards [(finite_cosets a).eventually_all.2 fun x _ => (quasiMeasurePreserving_mul_right haar (matrixAt v x.out)).ae e] with g e
-  exact finsum_mem_congr rfl e
-
 theorem polish_adele : PolishSpace (Adele E) := by
   let := IsTopologicalAddGroup.rightUniformSpace (Adele E)
   have : IsRightUniformAddGroup (Adele E) := ⟨rfl⟩
@@ -97,18 +65,5 @@ theorem exists_haar [MeasurableSpace (AdeleClass E)] [BorelSpace (AdeleClass E)]
   change x i j + algebraMap E _ z = _ at h
   obtain rfl : z = 0 := (existsUnique_add_mem_domain (x i j)).unique (h ▸ b i j) (by simpa using a i j)
   simpa using h
-
-theorem ae_constant_term (m : Measurable φ) (left : ∀ γ, ∀ᵐ g ∂haar, φ (global γ * g) = φ g) (k) : ∀ᵐ g ∂haar,
-    ∫ x, φ (unipotent k (fun i j => (x i j : AdeleClass E).out) * g) ∂box n E = ∫ x, φ (unipotent k x * g) ∂box n E := by
-  have u : Measurable fun p : _ × GA n E => unipotent k p.1 * p.2 := (continuous_unipotent.measurable.comp measurable_fst).mul measurable_snd
-  have all (γ) := (ae_ae_comm (μ := box n E) (p := fun x g => φ (global γ * (unipotent k x * g)) = φ (unipotent k x * g))
-    (measurableSet_eq_fun (m.fun_comp (u.const_mul _)) (m.fun_comp u))).1 (.of_forall fun x => ae_left (left γ) _)
-  refine (ae_all_iff.2 all).mono fun g h => integral_congr_ae ((ae_all_iff.2 h).mono fun x left => ?_)
-  have (z : Adele E) : ∃ a : E, (z : AdeleClass E).out = algebraMap E _ a + z :=
-    let ⟨⟨_, a, rfl⟩, h⟩ := QuotientAddGroup.mk_out_eq_add (AdeleRing.principalSubgroup (𝓞 E) E) z; ⟨a, h.trans (add_comm ..)⟩
-  choose a h using this
-  dsimp only
-  rw [← left (unipotent k fun i j => a (x i j)), map_unipotent, ← mul_assoc, ← unipotent_add]
-  simp only [h, Pi.add_def]
 
 end RamanujanBound.Cusp.Bounded

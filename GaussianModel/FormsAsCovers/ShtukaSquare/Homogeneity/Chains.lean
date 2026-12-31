@@ -167,41 +167,4 @@ theorem IsPeriod.order {ξ ψ} (P : IsPeriod a L ξ ψ) (l : IsStable L) (small 
   rw [(f.widen p).secondDifference_congr (isAt_sub m (h.isAt A stab (by rw [real_mulVec, re, map_zero]))) (by rw [map_sub, component_multIn]; exact near)]
   exact upto_edge_mirror_secondDifference_eq_zero h.1 A stab
 
-theorem exists_frame {ι : Type} [Fintype ι] {ξ : ι → Vectors v} {ψ : ι → Test (Fin n) ℝ} {B : Set (Vectors v)} (P : ∀ i, IsPeriod a L (ξ i) (ψ i))
-    (l : IsStable L) (b : IsLattice B) (small : ‖FinitePlace.embedding v a.1‖ < 1) (cut : ∀ y, y ∈ B ↔ ∀ i, ‖ξ i ⬝ᵥ y‖ ≤ 1)
-    (fine : B ⊆ FinitePlace.embedding v (a ^ (Fintype.card ι + 2)).1 • L) (k : ℕ) :
-    ∃ C, ∀ c : Chain n, HasLeg c v → HasHeight k c → 0 < c.fieldAnomaly a → ∀ r ∈ Ioc (0 : ℝ) 1,
-      (∀ i, lam v c B - c.fieldAnomaly a - C * r * height k c ≤ c.G (widen r (ψ i))) ∧
-        ∃ i, c.G (widen r (ψ i)) ≤ lam v c B + Fintype.card ι * c.fieldAnomaly a + C * r * height k c := by
-  classical
-  obtain ⟨C, hC⟩ := Finite.exists_le fun i => cost n k * (ψ i).gauge (n + k)
-  refine ⟨2 * C, fun c h H pos r ⟨p, le⟩ => ?_⟩
-  have err (i) : cost n k * (ψ i).gauge (n + k) * r * height k c ≤ C * r * height k c := by have := height_nonneg k c; grw [hC]
-  have ord (i) := (P i).order l small h H p le
-  refine ⟨fun i => ?_, ?_⟩
-  · have sub : B ⊆ L := fine.trans (l.smul_subset (by rw [Units.val_pow_eq_pow_val, map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) small.le))
-    linarith [(ord i).1, err i, h.lam_mono b (l.isStable_integralSublattice (ξ i)).1 fun y m => ⟨sub m, (cut y).1 m i⟩]
-  have far := h.lam_mono b (l.1.smul ((map_ne_zero _).2 (Units.ne_zero _))) fine
-  have pow (j : ℕ) : c.fieldAnomaly (a ^ (j + 1)) = (j + 1) * c.fieldAnomaly a := by
-    induction j with
-    | zero => simp
-    | succ j ih => rw [pow_succ, h.fixed.fieldAnomaly_mul, ih]; push_cast; ring
-  rw [h.lam_smul l.1, pow] at far
-  push_cast at far
-  suffices ∃ i, lam v c (integralSublattice L (ξ i)) ≤ lam v c B + Fintype.card ι * c.fieldAnomaly a from this.imp fun i q => by linarith [(ord i).2 (by linarith), err i]
-  by_contra! all
-  have (S : Finset ι) : ∃ K, IsStable K ∧ (∀ i ∈ S, K ⊆ integralSublattice L (ξ i)) ∧ lam v c B + Fintype.card ι * c.fieldAnomaly a < lam v c K + S.card * c.fieldAnomaly a := by
-    induction S using Finset.induction_on with
-    | empty => exact ⟨L, l, by simp, by simp; linarith⟩
-    | insert i S o ih =>
-      obtain ⟨K, s, sub, lt⟩ := ih
-      have t := l.isStable_integralSublattice (ξ i)
-      refine ⟨K ∩ integralSublattice L (ξ i), ⟨s.1.inter t.1, fun q m => ⟨s.smul_mem q m.1, t.smul_mem q m.2⟩⟩,
-        Finset.forall_mem_insert .. |>.2 ⟨inter_subset_right, fun j m => inter_subset_left.trans (sub j m)⟩, ?_⟩
-      rw [Finset.card_insert_of_notMem o, Nat.cast_succ]
-      obtain q | q := min_le_iff.1 (h.min_lam_le s.1 t.1 small (s.smul_subset small.le) (t.smul_subset small.le)) <;> linarith [all i, show 0 ≤ S.card * c.fieldAnomaly a by positivity]
-  obtain ⟨K, s, sub, lt⟩ := this .univ
-  rw [Finset.card_univ] at lt
-  linarith [h.lam_mono s.1 b fun y m => (cut y).2 fun i => (sub i (Finset.mem_univ i) m).2]
-
 end FormsAsCovers.Blur.Homog

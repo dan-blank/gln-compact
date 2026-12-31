@@ -2,7 +2,7 @@ import GaussianModel.FormsAsCovers.MainTheorem.Model.FibreSquare.GeneratedField
 import GaussianModel.FormsAsCovers.MainTheorem.Model.FibreSquare.DensePlaces
 import GaussianModel.FormsAsCovers.MainTheorem.Model.FibreSquare.VerticalDivisors
 import GaussianModel.FormsAsCovers.MainTheorem.Model.FibreSquare.ChartApproximation
-import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.Existence
 
 noncomputable section
 namespace FormsAsCovers.Summit.Square
@@ -65,12 +65,6 @@ structure HasSquare (T : Total 𝓖 𝓗 S) : Prop where
   keeps : T.Keeps (Square.allowed T)
 
 theorem hasSquare (full : T.IsFull) : T.HasSquare := ⟨full, fun _ => T.spreads⟩
-
-theorem exists_hasSquare {i : 𝓞 (Fld n)} (hi : i * i = -1) (two : fdeg n = 2) (rank : 2 ≤ frank n) {Z : GaussianFoundations.Flow} (N : GaussianFoundations.Integers.Cover (thetaCode L) Z) (lie : Z.Lie) :
-    ∃ (𝓖 : Grand.Setting L n) (𝓗 : _) (S : _) (T : Total 𝓖 𝓗 S), N.field ≤ S.F.field ∧ T.HasSquare := by
-  obtain ⟨G, full⟩ := Ground.exists_isFull L n
-  obtain ⟨_, _, _, T, a, b, le, rfl, -⟩ := nonvacuous n rank N lie G (nonempty_bases hi two).some
-  exact ⟨_, _, _, T, le, hasSquare ⟨full, a, b⟩⟩
 
 namespace HasSquare
 variable (h : T.HasSquare)
@@ -175,9 +169,6 @@ abbrev Above.over : h.square.Over A.model where
   vol _ := by rw [square_eq]
   hom i := ⟨⟨fun x => .inl ⟨π i x, fun _ => rfl⟩, (Twin.convex · i)⟩, (h.hom i).change, fun j => (k i j).exp, fun j => (k i j).chart,
     fun _ φ => funext (val_expo_eq_val_proj · i φ.1), 1, one_pos, fun x => (x.le_weak i).trans (one_mul _).ge⟩
-
-variable (h A) in
-theorem nonempty_over : Nonempty (h.square.Over A.model) := let ⟨_, k⟩ := (h.eventually_above A).exists; ⟨k.over⟩
 
 end HasSquare
 end FormsAsCovers.Summit.Total

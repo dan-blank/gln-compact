@@ -106,11 +106,6 @@ theorem exists_best_le (h : Λ.To X Y) (f : W.Fin X) (b : W.BestOn 𝒰 X B) (l 
   let ⟨_, h', f', b'⟩ := g.exists_best Y'
   ⟨_, fun _ _ => inf_le_right, inf_eq_left.2 l ▸ h'.inf h, f'.inf f, ((b'.mono y).inf_sup b f' f ((h'.le_iff h).1 l)).1⟩
 
-theorem exists_best_ge (h' : Λ.To X' Y') (f' : W.Fin X') (b' : W.BestOn 𝒰 X' B) (l : Y' ≤ Y) (y : ∀ x ∈ B, F.Fin x Y) :
-    ∃ X ≥ X', Λ.To X Y ∧ W.Fin X ∧ W.BestOn 𝒰 X B :=
-  let ⟨_, h, f, b⟩ := g.exists_best Y
-  ⟨_, fun _ _ => le_sup_left, sup_eq_right.2 l ▸ h'.sup h, f'.sup f, (b'.inf_sup (b.mono y) f' f ((h'.le_iff h).1 l)).2⟩
-
 theorem exists_best_pair (s : F.IsBundleQuotientAlong x Y' Y) : ∃ X' X, Λ.To X' Y' ∧ Λ.To X Y ∧ W.Fin X' ∧ W.Fin X ∧ W.Best 𝒰 X' x ∧ W.Best 𝒰 X x ∧ X' ≤ X := by
   obtain ⟨X, h, f, b⟩ := g.exists_best Y
   obtain ⟨X', l, h', f', b'⟩ := g.exists_best_le (B := {x}) h f (b.mono (by simpa using s.2)) s.3 (by simpa using s.1)

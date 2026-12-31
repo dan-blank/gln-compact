@@ -44,7 +44,4 @@ theorem pull_push_diagonal : pull ((Map.id (cubic W)).pair (.id _)) (push ((Map.
     ord_congr (Mod.wedgeZero _), ord_congr (Mod.wedgeOne _), diagConormal_eq W (isAdditive_ord R)]
   simp
 
-theorem diagonal_mul_diagonal : push ((Map.id (cubic W)).pair (.id _)) (1 : ClassSpace (cubic W) R) * push ((Map.id (cubic W)).pair (.id _)) 1 = 0 := by
-  rw [← push_pull_eq_mul, pull_push_diagonal, map_zero]
-
 end GaussianCohomology.Cubic

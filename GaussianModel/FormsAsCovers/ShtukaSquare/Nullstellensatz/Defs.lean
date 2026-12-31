@@ -43,21 +43,4 @@ structure Charts {ι : Type} (x : ι → R) (m : ℕ) : Prop where
   null {F : Set R} {a : R} {w e : ℚ} {T : ℕ} : 0 ≤ w → 0 ≤ e → F.Finite → F ⊆ sec R w → a ∈ sec R (w + e) → (∀ j, a * x j ^ T ∈ multiples F (e + T)) →
     square^[m] a ∈ multiples (double^[m] F) (2 ^ m * (w + e) - w)
 
-theorem mul_mem_multiples {F : Set R} {f b : R} {t : ℝ} (h : f ∈ F) (k : b ∈ sec R t) : f * b ∈ multiples F t :=
-  AddSubgroup.subset_closure (Set.mul_mem_mul h k)
-
-theorem multiples_le {F : Set R} {t : ℝ} {A : AddSubgroup R} (h : ∀ f ∈ F, ∀ b ∈ sec R t, f * b ∈ A) : multiples F t ≤ A :=
-  (AddSubgroup.closure_le _).2 (Set.mul_subset_iff.2 h)
-
-theorem mem_multiples {F : Set R} [Fintype F] {a : R} {t : ℝ} : a ∈ multiples F t ↔ ∃ b : F → R, (∀ f, b f ∈ sec R t) ∧ ∑ f, f.1 * b f = a := by
-  classical
-  refine ⟨fun h => ?_, fun ⟨b, m, e⟩ => e ▸ sum_mem fun f _ => mul_mem_multiples f.2 (m f)⟩
-  induction h using AddSubgroup.closure_induction with
-  | mem _ h =>
-    obtain ⟨f, h, b, k, rfl⟩ := h
-    exact ⟨fun i => if i = ⟨f, h⟩ then b else 0, fun _ => ite_mem.2 ⟨fun _ => k, fun _ => zero_mem _⟩, by simp⟩
-  | zero => exact ⟨0, by simp⟩
-  | add _ _ _ _ h k => obtain ⟨b, m, rfl⟩ := h; obtain ⟨c, n, rfl⟩ := k; exact ⟨b + c, fun f => add_mem (m f) (n f), by simp [mul_add, Finset.sum_add_distrib]⟩
-  | neg _ _ h => obtain ⟨b, m, rfl⟩ := h; exact ⟨-b, fun f => neg_mem (m f), by simp⟩
-
 end FormsAsCovers.Blur

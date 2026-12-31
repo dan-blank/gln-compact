@@ -1,4 +1,4 @@
-import GaussianModel.Arakelov.Digits.Main
+import GaussianModel.Arakelov.Digits.LongChainBundle
 import GaussianModel.Arakelov.MatrixModules.FreeModules
 import GaussianModel.Arakelov.Digits.FormMatrices
 
@@ -112,15 +112,6 @@ theorem entries_of {V W : τ → Type} {P : (τ → R) → Prop} [SumClosed P] {
 theorem Frame.fits (a) : Fits (τ := τ) (fun i => F.V (D.val a i)) (card (Fin d)) :=
   have ⟨C, h⟩ := F.card_le (D.short a)
   ⟨C * 2 ^ d, .of_forall fun i => (h i).trans (by rw [Fintype.card_fin, mul_assoc, ← mul_pow]; gcongr; linarith [τ.N_pos i])⟩
-
-def Frame.expansion (P : (τ → k) → Prop) [RingClosed P] (imp : ∀ {x}, Admissible x → P x) : (Forms.numbers P).Expansion (forms X D) (Fin d) where
-  Γ a i := F.V (D.val a i)
-  place a := (F.fits D a).nonempty.some
-  deg _ := ()
-  mat _ _ _ := F.mat _ _
-  entries {a b x} := fun ⟨⟨y, h, e⟩, _⟩ => entries_of (P := P) (f := fun i => F.mat _ _ (y i))
-    (digits₂_iff.2 (F.mat_digits _ _ ((D.short a).comp _) ((D.short b).comp _) (h.comp _))) (e.mono fun _ => congrArg _) fun _ _ => imp
-  mul {a b _ _ _} h _ := by filter_upwards [h.2, D.sub a b] with i h e using F.mat_mul (e ▸ h) _
 
 def Frame.product {Z : Variety k} [Z.Projective] (p : Map (X.prod Y) Z) (C : Degrees τ H Z.G) (left : H →+ G) (right : H →+ G')
     (eq : ∀ a i, p.deg (C.val a i) = (D.val (left a) i, E.val (right a) i)) : (forms Y E).Expansion (forms Z C) (Fin d) where

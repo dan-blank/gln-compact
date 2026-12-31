@@ -16,18 +16,6 @@ namespace Graded
 variable {G G' A A' K σ : Type} [AddCommGroup G] [AddCommGroup G'] [Ring A] [Ring A'] [Ring K] [LinearOrder σ] {𝒜 : Graded G A} {𝒜' : Graded G' A'}
   {S T U : 𝒜.Mod K} (μ : Gauge K) {φ : S.Hom T} {ψ : T.Hom U}
 
-theorem Mod.homology_retract (φ : S.Hom T) (ψ : T.Hom S) (h : ∀ a m, ψ a (φ a m) = m) (s : σ → A) (d) : S.homology μ s d ≤ T.homology μ s d :=
-  μ.le_of_map (.pi fun V => φ _ ∘ₗ .proj V) (fun m (z : _ = _) => funext fun V => (φ.koszul m V).symm.trans (by simp [z])) fun _ _ ⟨b, e⟩ =>
-    ⟨_, funext fun V => (ψ.koszul b V).symm.trans (e ▸ h ..)⟩
-
-theorem Mod.homology_comap (T : 𝒜.Mod K) (p : 𝒜'.Map 𝒜) (e h) {s : σ → A'} {d} (m : ∀ V, ∀ j ∈ V, s j ∈ 𝒜'.deg (d V - d (Finset.erase V j))) :
-    (T.comap p e h).homology μ s d = T.homology μ (p.ring <| s ·) (e <| d ·) := by
-  have : (T.comap p e h).koszul s d = T.koszul (p.ring <| s ·) (e <| d ·) := congrArg _ (funext fun V => Finset.sum_congr rfl fun j k => by simp [m V j k])
-  rw [homology, this]; rfl
-
-theorem Axes.form_mem {r} (x : 𝒜.Axes r) (a) (V : Finset _) (j) (h : j ∈ V) : x.form j ∈ 𝒜.deg (x.from a V - x.from a (V.erase j)) := by
-  simpa [Axes.from, ← Finset.card_erase_add_one h, -Finset.card_erase_of_mem, add_smul] using x.mem j
-
 namespace Rep
 variable (ρ : 𝒜.Rep 𝒜') {a : G'}
 
@@ -45,10 +33,6 @@ theorem injective (h : Injective (φ (ρ.deg a))) : Injective (ρ.map φ a) := f
 theorem surjective (h : Surjective (φ (ρ.deg a))) : Surjective (ρ.map φ a) := fun _ => ρ.mem_range.2 fun _ => h _
 theorem exact (h : Exact (φ (ρ.deg a)) (ψ _)) : Exact (ρ.map φ a) (ρ.map ψ a) := fun _ =>
   Subtype.ext_iff.trans (funext_iff.trans ((forall_congr' fun _ => h _).trans ρ.mem_range.symm))
-theorem short (h : Mod.Short φ ψ (ρ.deg a)) : Mod.Short (ρ.map φ) (ρ.map ψ) a := ⟨ρ.injective h.1, ρ.exact h.2, ρ.surjective h.3⟩
-
-theorem length_le : (ρ.obj T).length μ a ≤ card (ρ.κ a) * T.length μ (ρ.deg a) := (μ.top_bot_subtype _).trans_le ((μ.mono_left le_top).trans (T.length_rows μ).le)
-
 end Rep
 end Graded
 
@@ -86,26 +70,6 @@ variable (T : C.graded.Mod K) {S : C.graded.Mod K} (μ : Gauge K) (L : Layout Λ
 
 def times : C.graded.Mod K := (L.times C P).obj T
 
-theorem coe_times_act (h : x ∈ C.graded.deg (b - a)) (m) (k) : ((T.times L P).act a b x m).1 k = T.act a b (shift L.spare x) (m.1 k) := by
-  conv_rhs => rw [← show _ = m.1 from m.2]
-  refine (congrFun ((L.times C P).coe_act T h m) k).trans ?_
-  simp only [mat_apply, map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [T.act_act ((L.times C P).maps (Rep.one_mem a) j k) (shift_mem h _)]; simp [(L.commute P P ..).eq]
-
-theorem homology_times [LinearOrder σ] {y : σ → τ → A} {d} (m : ∀ V, ∀ j ∈ V, const (y j) ∈ C.graded.deg (d V - d (Finset.erase V j))) :
-    (T.times L P).homology μ (const <| y ·) d ≤ card P.κ * T.homology μ (const <| y ·) d := by
-  refine (homology_retract μ (T := pi fun _ : P.κ => T.comap (C.shift L.spare) fun a => a) (.of (fun _ => Submodule.subtype _) fun _ _ _ h _ => funext fun _ => ?_)
-    (.of ((L.times C P).proj T) fun a b x h m => Subtype.ext (funext fun k => ?_)) (fun _ => (L.times C P).proj_val) ..).trans ((homology_pi ..).trans ?_)
-  · exact (T.coe_times_act L P h ..).trans (by simp [h])
-  · refine (T.mat_apply ..).trans (.symm ((T.coe_times_act L P h ..).trans ((congrArg _ (T.mat_apply ..)).trans ((map_sum ..).trans (Finset.sum_congr rfl fun j _ => ?_)))))
-    have u (a) := (L.times C P).maps (Rep.one_mem a) j k
-    simp only [h, dite_true, LinearMap.pi_apply, LinearMap.comp_apply, Forms.shift_ring]
-    rw [T.act_act (u a) (shift_mem h _), T.act_act (shift_mem h _) (u b)]; simp [(L.commute P P ..).eq]
-  · simp [homology_comap _ _ _ _ _ m]
-
-theorem koszulDefect_times_le (x : C.Axes r) : (T.times L P).koszulDefect μ x.graded a ≤ card P.κ * T.koszulDefect μ x.graded a := T.homology_times μ L P (x.graded.form_mem a)
-
 open scoped Classical in
 def arrow (a b : G) (f : ∀ i, Matrix (V i) (W i) A) : T.times L P a →ₗ[K] T.times L Q b :=
   if h : Entries (C.deg (b - a)) f then (T.mat a b (P.mat L.legs Q f)).restrict fun m _ =>
@@ -140,37 +104,7 @@ theorem arrow_act (h : Entries (C.deg (b - a)) f) (k : x ∈ C.graded.deg (a' - 
 theorem map_arrow (φ : S.Hom T) (h : Entries (C.deg (b - a)) f) (m) : (L.times C Q).map φ b (S.arrow L P Q a b f m) = T.arrow L P Q a b f ((L.times C P).map φ a m) :=
   Subtype.ext (by rw [Rep.coe_map, coe_arrow h, coe_arrow h, φ.map_mat]; rfl)
 
-theorem length_range (h : Entries (C.deg (b - a)) f) (e : card Λ = n := by simp) : μ (T.arrow L P Q a b f).range ⊥ = T.rank μ n a b f := by
-  rw [T.rank_eq μ L.legs P Q h e]
-  refine le_antisymm (μ.le_of_map (Submodule.subtype _) (by rintro _ ⟨m, rfl⟩; exact ⟨_, (coe_arrow h m).symm⟩) fun _ _ h => Subtype.ext h) (μ.le_of_onto (Submodule.subtype _) ?_ (by simp))
-  rintro _ ⟨m, rfl⟩
-  exact ⟨_, ⟨(L.times C P).proj T a m, rfl⟩, (coe_arrow h _).trans ((T.mat_mat ((L.times C P).maps (Rep.one_mem a)) (P.maps Q h) m).trans (by simp [Place.mat_mul]))⟩
-
-theorem length_times (e : card Λ = n := by simp) : (T.times L P).length μ a = T.rank μ n a a fun i => (1 : Matrix (V i) (V i) A) := by
-  rw [← length_range μ (L := L) (P := P) (Q := P) (Entries.one C.one).cast e, LinearMap.range_eq_top.2 fun m => ⟨m, ?_⟩]
-  simpa [← Pi.one_def] using arrow_smul (y := fun _ => 1) (b := a) (by simpa using C.one) m
-
 @[simp] theorem arrow_one (m) : T.arrow L P P a a (fun _ => 1) m = m := by simpa [← Pi.one_def] using arrow_smul (y := fun _ => 1) (b := a) (by simpa using C.one) m
-
-variable (T L) in
-open Matrix in
-theorem exists_blocks (R : Place Λ fun i => V i ⊕ W i) (P : Place Λ V) (Q : Place Λ W) (b) :
-    ∃ (u : T.times L Q b →ₗ[K] T.times L R b) (v : _ →ₗ[K] T.times L P b), Injective u ∧ Exact u v ∧
-      (∀ {U : τ → Type} [∀ i, Fintype (U i)] [∀ i, DecidableEq (U i)] (O : Place Λ U) {c f}, Entries (C.deg (c - b)) f →
-        T.arrow L R O b c f ∘ₗ u = T.arrow L Q O b c fun i => (f i).toRows₂) ∧
-      ∀ {U : τ → Type} [∀ i, Fintype (U i)] [∀ i, DecidableEq (U i)] (O : Place Λ U) {a f}, Entries (C.deg (b - a)) f →
-        v ∘ₗ T.arrow L O R a b f = T.arrow L O P a b fun i => (f i).toCols₁ := by
-  have e {V : τ → Type} [∀ i, DecidableEq (V i)] : Entries (C.deg (b - b)) fun i => (1 : Matrix (V i) (V i) A) := (Entries.one C.one).cast
-  have u := (Entries.zero (W := V)).fromCols (e (V := W)); have u' := (Entries.zero (V := V)).fromRows (e (V := W))
-  have v := (e (V := V)).fromRows (.zero (V := W)); have v' := (e (V := V)).fromCols (.zero (W := W))
-  refine ⟨T.arrow L Q R b b fun _ => fromCols 0 1, T.arrow L R P b b fun _ => fromRows 1 0,
-    LeftInverse.injective fun m => (arrow_arrow (Q := Q) u u' m).trans (by simp [fromCols_mul_fromRows]), fun m => ⟨fun z => ?_, ?_⟩,
-    fun O c f h => LinearMap.ext fun m => (arrow_arrow u h m).trans ?_, fun O a f h => LinearMap.ext fun m => (arrow_arrow h v m).trans ?_⟩
-  · have := arrow_add (Q := R) (b := b) (v.comp P v') (u'.comp Q u) m
-    rw [← arrow_arrow (P := P) v v', z, map_zero, zero_add, ← arrow_arrow (P := Q) u' u] at this
-    exact ⟨_, this.symm.trans (by simp only [fromRows_mul_fromCols, fromBlocks_add]; simp)⟩
-  · rintro ⟨m, rfl⟩; exact (arrow_arrow u v m).trans (by simp [fromCols_mul_fromRows])
-  all_goals congr 2; ext; simp [mul_apply, one_apply]
 
 variable (T L P Q) in
 def arrowHom (h : Entries (C.deg (b - a)) f) : ((T.times L P).twist a).Hom ((T.times L Q).twist b) :=
@@ -217,16 +151,6 @@ theorem IsExact.splits (h : x.IsExact n a b c g f) : Splits x.graded n (T.arrowH
     exact (arrow_arrow h.left.cast h.right.cast m).trans ((arrow_congr (h.left.comp P h.right) h.zero m).trans (arrow_zero m))
   obtain ⟨p, k, u, v, e⟩ := h.out j
   exact ⟨_, k, u.comp O h.left, v, e, fun _ m => ⟨_, arrow_arrow u.cast h.left.cast m⟩⟩
-
-theorem IsExact.range_le (h : x.IsExact n a b c g f) : (T.arrow L O P a b g).range ≤ (T.arrow L P Q b c f).ker := by
-  rintro _ ⟨m, rfl⟩; exact (arrow_arrow h.left h.right m).trans ((arrow_congr (h.left.comp P h.right) h.zero m).trans (arrow_zero m))
-
-theorem IsExact.gap_le (μ : Gauge K) (h : x.IsExact n a b c g f) : μ (T.arrow L P Q b c f).ker (T.arrow L O P a b g).range ≤
-    Graded.Axes.cost r n * (card P.κ * T.defect μ x.graded (x.graded.near (Graded.Axes.span r n) {b})) := by
-  conv_lhs => rw [← add_zero a, ← add_zero b, ← add_zero c]
-  refine ((h.splits T L O P Q).le μ 0).1.trans (mul_le_mul' le_rfl (iSup₂_le ?_))
-  rintro _ ⟨_, rfl, q, l, rfl⟩
-  exact (koszulDefect_twist ..).trans_le ((T.koszulDefect_times_le μ L P x).trans (mul_le_mul' le_rfl (koszulInexactness_le_defect μ ⟨b, rfl, q, l, by simp⟩)))
 
 end Forms.Axes
 end Arakelov

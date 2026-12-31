@@ -16,12 +16,6 @@ theorem Fibre.Recorded.pair_le (r : D.Recorded η) (free : ∀ ρ t, D.Free (G �
   simp only [z, pair_zero_right, pair_shift_right, sum_add_distrib, ← mul_sum, one_mul] at this m
   rw [m] at this; linarith
 
-theorem Fibre.meanOn_of_law {π} (law : ∀ t, ∑ ρ, rk (G ρ t ⊓ D.summands ρ π) = rk (h.H π) * ∑ ρ, rk (G ρ t)) :
-    ∑ ρ, (G ρ).meanOn (D.summands ρ π) = rk (h.H π) * ∑ ρ, (G ρ).mean :=
-  (Integrates.sum _ fun ρ => (G ρ).integrates_meanOn _).unique ((Integrates.sum _ fun ρ => (G ρ).integrates_mean).mul _) fun t => by
-    have : ∑ ρ, rk (⊤ : D.Member ρ) = Nat.card ι := by simpa using D.grades.rk_eq ⊤
-    simp [law, this, D.sum_weight, mul_sub, mul_comm]
-
 theorem Fibre.moves_F₁ (D : Fibre h ι Λ) (a b) : ∑ ρ, (D.signs ρ).moves (bits a b) (D.F₁ ρ) ^ 2 ≤ Nat.card ι * (8 * C ^ 2 / n) := by
   have e (ρ s) : (D.F₁ ρ).map (D.signs ρ s) = ((h.F.map (Recording.signs Unit h.partition s)).map (powMap ι)).map (D.gr ρ) := by
     refine Flag.ext fun u => Between.ext ?_

@@ -21,9 +21,6 @@ theorem SliceAngleBound.mul {a} (c : ℝ) (h : SliceAngleBound σ κ p X a) (o :
   have ⟨Φ, m, l⟩ := h
   ⟨fun θ => c * Φ θ, fun θ => ⟨mul_nonneg o (m θ).1, mul_le_mul_of_nonneg_left (m θ).2 o⟩, fun θ => (mul_le_mul_of_nonneg_left (l θ) o).trans_eq (mul_sub ..)⟩
 
-theorem bounds_mass_self (o : 0 ≤ κ) (X) : SliceAngleBound σ κ σ.mass X (σ.mass X) := ⟨fun θ => σ.mass (σ.lo θ X), fun θ => by simp [σ.mass_cuts (σ.cuts θ X)],
-  fun θ => by linarith [σ.mass_cuts (σ.cuts_lo (le_add_of_nonneg_right (a := θ) o) X)]⟩
-
 theorem SliceAngleBound.le {c} {Q : D → Prop} (h : SliceAngleBound σ κ p X c) (o : 0 < κ) (x : Q X) (cut : ∀ {θ A X B}, σ.Cuts θ A X B → Q X → Q A ∧ Q B ∧ f X ≤ f A + f B)
     (zero : ∀ X, Q X → IsZero X → f X = 0) (thin : ∀ θ, Q (σ.slice θ (θ + κ) X) → f (σ.slice θ (θ + κ) X) ≤ p (σ.slice θ (θ + κ) X)) :
     f X ≤ c ∧ ∀ θ, f (σ.lo θ X) ≤ c := by
@@ -50,11 +47,6 @@ structure IsConeMassCost : Prop where
   le {A B C : D} : IsExt A B C → p A ≤ p B + p C ∧ p B ≤ p A + p C ∧ p C ≤ p A + p B
   sliceAngleBound₂ {κ : ℝ} : 0 < κ → κ ≤ π / 2 → ∀ X, SliceAngleBound σ κ p X (8 * π / (κ * sin κ) * p X)
 
-theorem isConeMassCost_mass {cn} (h : IsCone σ cn) : IsConeMassCost σ fun X => σ.mass (cn X) where
-  zero z := σ.mass_zero ((IsZero.iff_id_eq_zero _).2 ((h.below (θ := 0) (.zero z)).perp (h.above (θ := π) (.zero z)) (by simp) _))
-  le t := by refine ⟨?_, ?_, ?_⟩ <;> linarith [σ.isNorm.le₁ (h.ext t), σ.isNorm.le_add (h.ext t), σ.isNorm.le₃ (h.ext t)]
-  sliceAngleBound₂ := h.exists_potential
-
 namespace IsConeMassCost
 
 variable (h : IsConeMassCost σ p)
@@ -66,12 +58,6 @@ theorem add (k : IsConeMassCost σ q) : IsConeMassCost σ fun X => p X + q X whe
   le t := by have := h.le t; have := k.le t; grind
   sliceAngleBound₂ a b X := by rw [mul_add]; exact (h.sliceAngleBound₂ a b X).add (k.sliceAngleBound₂ a b X)
 
-open ZeroObject in
-omit [IsTriangulated D] in
-theorem shift (X : D) : p (X⟦(-1 : ℤ)⟧) ≤ p X := by
-  obtain ⟨_, _, t⟩ := (IsExt.id_zero (X⟦(-1 : ℤ)⟧) (isZero_zero D)).rot.iso₃ (shiftNegShift X (1 : ℤ))
-  linarith [(h.le t.isExt).1, h.zero (isZero_zero D)]
-
 omit [IsTriangulated D] in
 theorem nonneg (X) : 0 ≤ p X := by
   obtain ⟨Ψ, m, -⟩ := h.sliceAngleBound₂ pi_div_two_pos le_rfl X
@@ -80,8 +66,6 @@ theorem nonneg (X) : 0 ≤ p X := by
 theorem lo (θ X) : p (σ.lo θ X) ≤ 16 * p X :=
   (((h.sliceAngleBound₂ pi_div_two_pos le_rfl X).le (f := p) (Q := fun _ => True) pi_div_two_pos trivial (fun c _ => ⟨trivial, trivial, (h.le c.1).2.1⟩)
     (fun _ _ => h.zero) fun _ _ => le_rfl).2 θ).trans_eq (by rw [sin_pi_div_two]; field)
-
-theorem kernel (t : IsExt A B C) (θ) : p ((σ.lo θ C)⟦(-1 : ℤ)⟧) ≤ 16 * (p A + p B) := by grw [h.shift, h.lo, (h.le t).2.2]
 
 end IsConeMassCost
 

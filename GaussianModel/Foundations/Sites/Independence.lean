@@ -179,8 +179,6 @@ theorem comap_sup_pow (h : Indep X Q) (f : Mat κ ι) : (X ⊔ Q.pow ι).comap f
 
 theorem rk_layer_tens (h : Indep X Y) (h' : Indep X Y') (l : Y' ≤ Y) :
     rk (Y'.right ι ⊔ X.tens Y) = Nat.card ι * rk Y' + rk X * (rk Y - rk Y') := by simpa using isProduct_tens.rk_layer h h' l
-theorem layer_tens_sup (h : Indep X Y) (k : Indep X' Y) :
-    Y'.right ι ⊔ (X ⊔ X').tens Y = (Y'.right ι ⊔ X.tens Y) ⊔ (Y'.right ι ⊔ X'.tens Y) := by rw [sup_tens h k, sup_sup_distrib_left]
 theorem layer_tens_inf (h : Indep X Y) (h' : Indep X Y') (k : Indep X' Y) (k' : Indep X' Y') (l : Y' ≤ Y) :
     Y'.right ι ⊔ (X ⊓ X').tens Y = (Y'.right ι ⊔ X.tens Y) ⊓ (Y'.right ι ⊔ X'.tens Y) := by simpa using isProduct_tens.layer_inf h h' k k' l
 theorem exc_right_sup_tens (h : Indep X Y) (h' : Indep X Y') (k : Indep X' Y) (k' : Indep X' Y') (l : Y' ≤ Y) :

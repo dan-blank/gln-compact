@@ -132,10 +132,6 @@ theorem mem_of_solves (h : IsSub ℱ Y) (k : IsSub ℱ Z) (ha : a ∈ ops ℱ) (
 theorem inv_mem {u : (∀ j, Matrix (κ j) (κ j) 𝔽)ˣ} (h : u.1 ∈ ops ℱ) : u⁻¹.1 ∈ ops ℱ := mem_of_solves .top .bot h (one_mem _) h h
   (fun j => eq_top_iff.2 fun v _ => Submodule.mem_sup_left ⟨v ᵥ* u⁻¹.1 j, trivial, by simpa using congr(v ᵥ* $u.inv_mul j)⟩) (fun _ _ => by simp) (by simp)
 
-theorem mem_of_inverse (ha : a ∈ ops ℱ) (l : a * x ∈ ops ℱ) (r : x * a ∈ ops ℱ) (e : x * a * x = x) : x ∈ ops ℱ :=
-  mem_of_solves .top .top ha l (sub_mem (one_mem _) r) (zero_mem _) (fun j => eq_top_iff.2 fun v _ =>
-    Submodule.mem_sup.2 ⟨_, ⟨v ᵥ* x j, trivial, rfl⟩, _, ⟨v, trivial, rfl⟩, by simp [vecMul_sub]⟩) (fun _ _ => by simp) fun _ _ => by rw [sub_mul, e]; simp
-
 theorem mem_of_idem (idem : x * x = x) (h : IsSub ℱ (im <| x ·)) (k : IsSub ℱ (ker <| x ·)) : x ∈ ops ℱ :=
   have e (j) : x j * x j = x j := congrFun idem j
   mem_of_solves h k (one_mem _) (one_mem _) (one_mem _) (zero_mem _) (fun j => eq_top_iff.2 fun v _ =>
@@ -146,9 +142,6 @@ def turn (v : (∀ j, Matrix (κ j) (κ j) 𝔽)ˣ) (r : ∀ j, F →+* Matrix (
 theorem turn_apply (v) (r : ∀ j, F →+* Matrix (κ j) (κ j) 𝔽) (j y) : turn v r j y = v⁻¹.1 j * r j y * v.1 j := rfl
 
 variable [Fintype α] {p : α → ∀ j, Matrix (κ j) (κ j) 𝔽} {v : (∀ j, Matrix (κ j) (κ j) 𝔽)ˣ} {d A : α → (∀ j, Matrix (κ j) (κ j) 𝔽)ˣ}
-
-theorem turn_mul {r : ∀ j, F →+* _} {u : (∀ j, Matrix (κ j) (κ j) 𝔽)ˣ} {j y s} (h : r j y * u.1 j = u.1 j * s) : turn v r j y * (v⁻¹ * u).1 j = (v⁻¹ * u).1 j * s := by
-  rw [turn_apply, mul_assoc, ← Pi.mul_apply, Units.val_mul, Units.mul_inv_cancel_left, mul_assoc, h, ← mul_assoc]; rfl
 
 variable (sum : ∑ k, p k = 1) (semi : ∀ k, SemiconjBy (p k) v (d k)) (level : ∀ k, p k ∈ ops ℱ) (mem : ∀ k, (d k * A k).1 ∈ ops ℱ)
 include sum semi level mem

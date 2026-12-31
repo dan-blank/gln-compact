@@ -76,21 +76,6 @@ theorem exists_lower (val : ∀ ε, HasValue φ (v ε) (u ε)) (n : ℤ)
   refine ⟨∑ j, Z j, sum_mem fun j _ => mem j, fun ε c => ?_⟩
   simpa [S.expand v c] using (HasValue.sum .univ fun j _ => e j ε).add (val ε)
 
-theorem exists_generator (p : IsPrimitive x) (val : ∀ ε, HasValue φ (v ε) (u ε)) {m} (one : Pairs φ x v m) (ne : m ≠ 0) :
-    ∃ Y ∈ (H w).L D.length, ∀ (v u : _ → _) b, (∀ ε, HasValue φ (v ε) (u ε)) → Pairs φ x v b →
-      ∃ Z ∈ (H w).L (D.length - 1), ∀ ε, walk w ε.1 = 1 → u ε = b * Satake.val φ (Y ε) + Satake.val φ (Z ε) := by
-  obtain ⟨Y, mem, e⟩ := exists_lower h hw val D.length fun d ψ a l => by
-    simpa using one d (by omega) ψ 0 a (by simpa using p.negative a (by omega)) fun _ => rfl
-  refine ⟨m⁻¹ • Y, Submodule.smul_mem _ _ mem, fun v' u' b val' pair => ?_⟩
-  obtain ⟨Z, mem, f⟩ := exists_lower h hw (v := v' - (b / m) • v) (fun ε => (val' ε).sub ((val ε).smul (b / m))) (D.length - 1) fun d ψ a l => by
-    obtain ⟨c, e, z⟩ : ∃ c : ℂ, x * ψ * x = c • x ∧ (d < 0 → c = 0) := by
-      obtain rfl | l : d = 0 ∨ d < 0 := by omega
-      exacts [by simpa using p.scalar a, ⟨0, by simpa using p.negative a l⟩]
-    convert (pair d (by omega) ψ c a e z).sub ((one d (by omega) ψ c a e z).smul (b / m)) using 1
-    · rw [sub_mul, map_sub, smul_mul_assoc, LinearMap.map_smul_of_tower]
-    · simp [field]
-  exact ⟨Z, mem, fun ε c => by rw [(f ε c).eq, Pi.smul_apply, ((e ε c).smul m⁻¹).eq]; simp; ring⟩
-
 theorem hasValue_bend_weigh (a : IsHom (H D) (H D) d A) (e ε) : HasValue φ (correspondenceCycle (weigh e A) w ε) (e (walk D ε.1) * val φ (correspondenceCycle A w ε)) := by
   have := h
   convert (hasValue_form φ (word_forms ((bend_mem_iff_isHom a.keeps hw).2 a) ε)).smul (e (walk D ε.1)) using 1

@@ -130,15 +130,5 @@ theorem zeros_move (h : Δ.Integrable V y u) : let u' (p : Pt R) := u (p.comap (
   rw [← one_mul (lintegral _ _), ← ofReal_discExp_mul_ofReal_inv (σ := σ), mul_assoc, f, mul_add, ENNReal.coe_mul, ← mul_assoc _ (N : ℝ≥0∞), mul_left_comm,
     ← ENNReal.ofReal, ofReal_discExp_mul_ofReal_inv, mul_one]
 
-theorem gauss_move (h : 0 < s) : (Δ.gauss V y s).map (Pt.comap (V.move S fun _ => σ)) = Δ.gauss V y (expo σ * s) := by
-  have k := mul_pos (expPosition_pos σ) h
-  have a := (Δ.zeros_move V (σ := σ⁻¹) (Δ.integrable_of_hasMass (test_real (y := y) h).hasMass)).2.2
-  have b := (Δ.riesz_const_mul (Δ.integrable_of_hasMass (test_real (V := V) (y := y) k).hasMass) (expo σ⁻¹).toNNReal).2
-  rw [inv_inv, Δ.zeros_min_t h] at a
-  rw [Δ.zeros_min_t k, ENNReal.smul_def, ← ENNReal.ofReal] at b
-  have := congrArg (ENNReal.ofReal (expo σ) • ·) (a.symm.trans (.trans (congrArg _ (funext fun p => by
-    rw [t_mv, mul_min, ← ENNReal.ofReal_mul (by simp)]; simp)) b))
-  simpa only [smul_smul, ofReal_discExp_mul_ofReal_inv, one_smul] using this
-
 end Disc
 end QuaternionForms

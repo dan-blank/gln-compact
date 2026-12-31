@@ -81,12 +81,6 @@ theorem gauge_inf_le_add (a : G V U ≤ ε) (b : G (U ⊓ lo j) r ≤ ε) (le : 
 
 theorem comap_single : (Submodule.pi .univ lo).comap (.single R (fun _ => M) j) = lo j := le_antisymm (fun _ m => by simpa using m j trivial) (Submodule.le_comap_single_pi lo)
 
-theorem gauge_block : G (hi j) (Y j ⊔ lo j) ≤ G (.pi .univ hi) (.pi .univ Y ⊔ .pi .univ lo) := by
-  rw [← comap_single (lo := hi)]
-  refine le_trans (G.anti_right fun v m => ?_) ((G.map_left ..).ge.trans (G.mono_left (Submodule.map_comap_le (.single R (fun _ => M) j) _)))
-  obtain ⟨_, a, _, b, e⟩ := Submodule.mem_sup.1 (Submodule.mem_comap.1 m)
-  exact Submodule.mem_sup.2 ⟨_, a j trivial, _, b j trivial, by simpa using congrFun e j⟩
-
 theorem gauge_proj : G (.pi .univ Y ⊓ .pi .univ lo) (Z.comap (.proj (φ := fun _ => M) j)) ≤ G (Y j ⊓ lo j) Z :=
   (G.map_left ..).ge.trans (G.mono_left (Submodule.map_le_iff_le_comap.2 fun _ m => ⟨m.1 j trivial, m.2 j trivial⟩))
 

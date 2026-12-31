@@ -142,22 +142,4 @@ theorem Spectral.finite (h : IsSmooth ψ) (o : IsOpenProfile ψ) : C.energy ψ �
   obtain ⟨r, -, l⟩ := (o.compact.image Z.continuous_pos).isBounded.exists_pos_norm_lt
   exact (indicator_eq_self (s := Z.pos ⁻¹' Ioo (-r) r)).2 (fun z m => abs_lt.1 (l _ ⟨z, subset_tsupport ψ m, rfl⟩)) ▸ s.finite_strip h o.nonneg (-r) r
 
-theorem Spectral.isTint (h : IsSmooth ψ) (n : 0 ≤ ψ) (e : ∀ z t, ψ (z * Z.real t) = ψ z) : C.IsFiniteEnergyCutoff ψ := ⟨h.continuous, n, e, s.finite_strip h n 0 1⟩
-
-theorem Spectral.quadratic {χ φ α} (a : IsOpenProfile χ) (b : IsOpenProfile φ) (c : IsOpenProfile α) :
-    C.energy (χ + φ + α) + C.energy χ + C.energy φ + C.energy α = C.energy (χ + φ) + C.energy (χ + α) + C.energy (φ + α) := by
-  obtain ⟨𝓔, S, G, e⟩ := s
-  have eq {A} (o : IsOpenProfile A) := e A o ▸ two_mul_energy G o
-  rw [← ENNReal.mul_right_inj two_ne_zero ENNReal.ofNat_ne_top]
-  simp only [mul_add, eq, a, b, c, IsOpenProfile.add, (a.add b).add c, ← ENNReal.tsum_add]
-  refine tsum_congr fun ⟨k, t⟩ => ?_
-  by_cases z : S.m k t = 0; · simp [z]
-  have n {A} (o : IsOpenProfile A) := mul_nonneg (S.zero_le_m k t) (Zeros.Irr.normSq_nonneg (S.irr z) t (toZeros o).isBdd)
-  simp (disch := repeat' first | apply add_nonneg | apply n | assumption | apply IsOpenProfile.add) only [← ENNReal.ofReal_add]
-  obtain ⟨σ, -, rfl⟩ := S.irr z
-  have sq {A} (o : IsOpenProfile A) := σ.normSq_eq_sum t (toZeros o).isBdd
-  have add {A B} (o : IsOpenProfile A) (o' : IsOpenProfile B) s := σ.hat_add s (toZeros o).isBdd (toZeros o').isBdd
-  simp only [sq, add, a, b, c, IsOpenProfile.add, (a.add b).add c, ← mul_add, ← Finset.sum_add_distrib, Matrix.add_apply, Complex.sq_norm, Complex.normSq_apply]
-  congr! 4; simp; ring
-
 end GaussianFoundations.SlidingFunctions.Curves

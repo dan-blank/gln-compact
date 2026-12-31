@@ -120,17 +120,6 @@ theorem app_tensor (h : Separate L s) (o : ∀ a, IsOper (A a)) :
       exact ⟨(o a).onFactor.comp b, h.update_app a (o a), congr($(app_comp (o a).onFactor b) _)⟩
   exact (k _ (Finset.nodup_toList _)).2.2.trans (by simp [t])
 
-theorem mul_tensor (h : Separate L s) {f : ∀ a, σ → P a → Cl} (o : ∀ a, IsMult (f a)) :
-    (Label.pi L d).mul (fun i => outer (f · i)) (d.tensor s) = d.tensor fun a => (L a).mul (f a) (s a) := by
-  refine .trans ?_ (d.app_tensor h fun a => (o a).isOper)
-  exact congr((Label.pi L d).app $(funext₂ fun i g => (onFactors_subst (f · i) (fun _ z => z) g).symm) _)
-
-theorem push_tensor (h : Separate L s) (γ) : (Label.pi L d).push γ (d.tensor s) = d.tensor fun a => (L a).push (γ a) (s a) := Fun.ext fun z => by
-  simp only [d.tensor_apply (h.push γ), Label.push_apply]; exact d.prod_mul_tensor h (fun a => (L a).on_move ..) _
-
-theorem act_tensor (h : Separate L s) (γ) : (Label.pi L d).act (.pi j) γ (d.tensor s) = d.tensor fun a => (L a).act (j a) (γ a) (s a) := by
-  rw [Label.act_eq, d.push_tensor h]; exact d.mul_tensor (h.push γ) fun a => (j a).isMult (γ a)
-
 theorem tensor_mem_sections (h : Separate L s) (m : ∀ a, s a ∈ (L a).sections (j a)) : d.tensor s ∈ (Label.pi L d).sections (.pi j) :=
   d.mem_sections.2 fun a z => d.slice_tensor h a z ▸ Submodule.smul_mem _ _ (m a)
 

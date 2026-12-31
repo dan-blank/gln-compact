@@ -76,9 +76,6 @@ variable {o} {ρ τ : (ι → Hs) → ℝ≥0} {c d : o.R}
 theorem Has.congr (h : o.Has E ρ c) (e : Set.EqOn ρ τ o.v.star) : o.Has E τ c :=
   let ⟨μ, ν, p, q, a, b, x, h⟩ := h; ⟨μ, ν, p, q, a, b, x, h.mono fun _ h z m => e m ▸ h z m⟩
 
-theorem has_line (h : ∀ᶠ g in o.𝒰, Set.EqOn (μ.1.ω g) ρ o.v.star) : o.Has μ ρ (o.line μ) :=
-  ⟨μ, 0, .zero, (· ▸ .zero), .rfl, .rfl, by simp, by simpa [Set.EqOn] using h⟩
-
 theorem has_positive (p : Positive μ) (h : ∀ᶠ g in o.𝒰, Set.EqOn (μ.1.ω g) ρ o.v.star) : o.Has 0 ρ (o.line μ) :=
   ⟨μ, 0, .zero, fun _ => p, .of_positive p .zero, .of_positive .zero p, by simp, by simpa [Set.EqOn] using h⟩
 

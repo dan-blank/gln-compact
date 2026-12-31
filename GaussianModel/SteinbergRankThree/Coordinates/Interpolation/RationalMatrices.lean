@@ -16,9 +16,6 @@ structure IsColumn (z : P → Fin 3 → Cl) : Prop where
 
 theorem isColumn_vec {z : P → Hs} (h : IsFn 𝕜 z) : IsColumn 𝕜 fun p => (z p).vec := ⟨Hs.isFn_form h, Hs.isFn_form_inv h⟩
 
-theorem IsColumn.site (h : IsColumn 𝕜 z) (γ) : IsColumn 𝕜 fun p => site (z p) γ := by
-  constructor <;> intro x <;> simp only [dot_site]; exacts [h.isFn _, h.inv _]
-
 variable (𝕜) in
 def IsFnPol (f : P → Pol Cl) : Prop := ∃ q : Pol (Fn 𝕜 P), ∀ p, f p = q.map ((Pi.evalRingHom _ p).comp (Fn 𝕜 P).val.toRingHom)
 
@@ -61,11 +58,6 @@ theorem IsFnPol.shifted (h : IsFnPol 𝕜 f) (h' : ∀ j, IsFn 𝕜 fun p => v p
 theorem IsColumn.binom₃ (h : IsColumn 𝕜 z) (m k) : IsFnPol 𝕜 fun p => binom₃ (z p) m k := by
   simp only [Coordinates.binom₃, binom, map_prod, map_mul, Polynomial.aeval_sub, Polynomial.aeval_C, Polynomial.aeval_X]
   exact .prod _ fun j => .prod _ fun i => (IsFnPol.C (h.inv _)).mul ((IsFnPol.X j).sub (.C (h.isFn _)))
-
-theorem IsColumn.lagrangeInterpolant (h : IsColumn 𝕜 z) (m j) (h' : IsFnPol 𝕜 f) : IsFnPol 𝕜 fun p => (lagrangeInterpolant (z p) m j).aeval (f p) := by
-  simp only [Coordinates.lagrangeInterpolant, lagrange, Lagrange.basis, Lagrange.basisDivisor, Algebra.smul_def, Polynomial.algebraMap_apply, map_sum, map_prod,
-    map_mul, Polynomial.aeval_sub, Polynomial.aeval_C, Polynomial.aeval_X, ← LinearMap.map_sub]
-  exact .sum _ fun k => (IsFnPol.C (isFn_algebraMap _)).mul (.prod _ fun i => (IsFnPol.C (h.inv _)).mul (h'.sub (.C (h.isFn _))))
 
 theorem IsColumn.coef₃ (h : IsColumn 𝕜 z) (m k) (h' : IsFnPol 𝕜 f) : IsFn 𝕜 fun p => coef₃ (z p) m k (f p) := by
   simp only [Coordinates.coef₃, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, newton]

@@ -69,13 +69,6 @@ protected theorem neg (h : T.IsVector M p γ t u α) : T.IsVector M p γ t u (-�
 protected theorem sub (h : T.IsVector M p γ t u α) (k : T.IsVector M p γ t u α') : T.IsVector M p γ t u (α - α') :=
   sub_eq_add_neg α α' ▸ h.add k.neg
 
-theorem of_chain (n : I.N) (α : I.N → Point A) (h : T.IsVector M p γ t u (α 0))
-    (k : ∀ j < n, T.IsVector M p γ t u (α (j + 1) - α j)) (hα : Internal α := by fun_prop) : T.IsVector M p γ t u (α n) :=
-  of_le h.free fun τ hτ => by
-    simpa [h.lack τ hτ] using n.le_add_mul (fun j => T.lack M p γ (t + τ) u τ (α j)) (c := 0)
-      (fun j lt => by simpa [(k j lt).lack τ hτ] using T.vectors.lack_add (t + τ) u τ (α j) (α (j + 1) - α j) h.free)
-      ((T.vectors.internal_lack _ _ _ h.free).comp hα)
-
 theorem depth (h : T.IsVector M p γ t u α) {σ ξ τ δ} {g ε : I.K} (hτ : 0 ≤ τ) (le : t + τ ≤ t') (hg : 0 < g) (hε : 0 < ε)
     (k : (T.gen.β τ).map α.hom ≤ T.piece (M.turn σ) t' ξ (u + g / ε))
     (hδ : δ ≤ ξ + (ε ^ 2 * g * p.log).log - M.logConductor p) :

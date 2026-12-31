@@ -90,9 +90,6 @@ theorem less_parts (i) : B x l - ((cut x l i)⁺ + (cut x l i)⁻) ∈ 𝐊 :=
   cone_congr (add_mem (size_mem x) (add_mem (O_mem x) (sum_parts x l (univ.erase i)))) <|
     (show ∀ {a b c d e : P → ℝ}, c + e = d → a + (b + c) = a + (b + d) - e by rintro _ _ _ _ _ rfl; abel) (sum_erase_add univ (fun i => (cut x l i)⁺ + (cut x l i)⁻) (mem_univ i))
 
-theorem le_O : (x.T.core x.S.blank.ord 0)⁻ ≤ O x := sup_le (neg_le.2 <| le_inf' _ _ fun _ m => neg_le.1 <|
-  le_sup_left.trans (single_le_sum (f := fun i => (cut x 0 i)⁻) (fun _ _ => negPart_nonneg _) m)) (x.R.mem_cone.1 (O_mem x)).2
-
 theorem lines_mem : (j * exp s / 2) • 𝐭 ∈ 𝐊 := (𝐊).smul_mem (by positivity) (cone_congr (Short.ends_mem x.R) (funext fun _ => Finset.sum_apply ..))
 
 theorem poles_mem : ∀ i, (Ω x l j i)⁻ ∈ 𝐊
@@ -154,9 +151,6 @@ theorem strip_le {p} (pos : 0 < strip w s (flat w s φ) j p) (i) : strip w s (fl
 theorem le (i) : (2⁻¹ : ℝ) • (strip w s (flat w s φ) j)⁺ ≤ (Ω x l j i)⁺ := fun p => (inv_mul_le_iff₀ two_pos).2 <|
   have z := mul_nonneg zero_le_two (le_max_right (Ω x l j i p) 0)
   max_le ((le_or_gt _ 0).elim (·.trans z) fun pos => (strip_le x card deep pos i).trans (mul_le_mul_of_nonneg_left (le_max_left ..) zero_le_two)) z
-
-theorem apart (p) (pos : 0 < strip w s (flat w s φ) j p) : O x p = 0 := (Finset.sum_apply ..).trans <| sum_eq_zero fun i _ =>
-  max_eq_right (neg_nonpos.2 (pos_of_mul_pos_right (pos.trans_le (strip_le x card (l := 0) (by omega) pos (some i))) zero_le_two).le)
 
 end Cuts
 end FormsAsCovers.Summit.Far.Long

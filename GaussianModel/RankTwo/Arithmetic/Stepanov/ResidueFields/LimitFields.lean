@@ -121,8 +121,6 @@ theorem rational_iff : Λ.rational Q P Y ↔ ∃ A, Q.Rational P Λ.𝒰 (fun n 
 
 theorem constants_le_base : (constants L).upow Λ.𝒰 ≤ Λ.base Q P := le_inf (constants_le_rational le) constants_le_far
 
-theorem rich_rationalField [HasCopies L] : (Λ.rational Q P).Rich := rich_of_constants_ultrapower_le (constants_le_rational le)
-
 theorem rich_baseField [HasCopies L] : (Λ.base Q P).Rich := rich_of_constants_ultrapower_le (constants_le_base le)
 
 theorem exists_base {p : ℝ → ℕ → (α → L.Sub ι) → Prop}

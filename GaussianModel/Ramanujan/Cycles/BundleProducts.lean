@@ -74,13 +74,6 @@ theorem times_congr (co' : X.Coherent N') (f : N ⟶ N') (i : X.IsoOn C.Z f.hom)
     rw [times_of co fl o, times_of co' (i.flatOn_iff.1 fl) o]
     exact (C.isAdditive_of ρ c).of_isoOn_supp (o.tensor_right co) (o.tensor_right co') (Mod.tensorMap (𝟙 V) f) ((i.lTensor V).mono fun _ => And.left)
 
-theorem times_exact (co' : X.Coherent N') (co'' : X.Coherent N'') (fl'' : X.FlatOn C.Z N'') (f : N' ⟶ N) (g : N ⟶ N'') (i : X.InjOn C.Z f.hom)
-    (e : X.ExactOn C.Z f.hom g.hom) (s : X.SurjOn C.Z g.hom) : (times N : Module.End ℂ (C.Test ρ)) = times N' + times N'' := hom_ext fun c V _ o => by
-  have l : C.dom ρ c ⊆ C.Z := fun _ => And.left
-  rw [LinearMap.add_apply, times_of co fl o, times_of co' (fl.kernel fl'' i e s) o, times_of co'' fl'' o]
-  exact (C.isAdditive_of ρ c).of_exactOn_supp (o.tensor_right co') (o.tensor_right co) (o.tensor_right co'') (Mod.tensorMap (𝟙 V) f)
-    (Mod.tensorMap (𝟙 V) g) ((fl''.injOn_lTensor_of_coker i e s).mono l) ((e.lTensor V s).mono l) ((s.lTensor V).mono l)
-
 variable (co' : X.Coherent N') (fl' : X.FlatOn C.Z N')
 include co' fl'
 
@@ -93,30 +86,7 @@ theorem times_comm (t : C.Test ρ) : times N' (times N t) = times N (times N' t)
   rintro _ ⟨a, b, v, hv, w, hw, rfl, rfl⟩
   exact (V.tensor N').tmul_mem N (V.tmul_mem N' hv hn rfl) hw
 
-theorem times_tensor : (times (N.tensor N') : Module.End ℂ (C.Test ρ)) = times N * times N' := hom_ext fun c V _ o => by
-  rw [Module.End.mul_apply, ← times_comm co fl co' fl', times_of co fl o, times_of co' fl' (o.tensor_right co),
-    times_of (N := N.tensor N') (co.tensor co') (fl.tensor fl') o]
-  refine (of_tensor_eq (V' := V.tensor (N.tensor N')) ((o.tensor_right co).tensor_right co') (TensorProduct.assoc X.A V N N') fun a b v m n hn => ?_).symm
-  refine (Submodule.span_le (p := ((V.tensor (N.tensor N')).deg (a + b)).comap
-    (((TensorProduct.assoc X.A V N N').toLinearMap ∘ₗ (TensorProduct.mk X.A _ _).flip n).restrictScalars k))).2 ?_ m
-  rintro _ ⟨a, b, v, hv, w, hw, rfl, rfl⟩
-  exact V.tmul_mem (N.tensor N') hv (N.tmul_mem N' hw hn rfl)
-
 end
-
-theorem times_pi {ι : Type} [Fintype ι] {N : ι → X.Mod} (co : ∀ i, X.Coherent (N i)) (fl : ∀ i, X.FlatOn C.Z (N i)) :
-    (times (.pi N) : Module.End ℂ (C.Test ρ)) = ∑ i, times (N i) := hom_ext fun c V _ o => by
-  classical
-  simp only [LinearMap.sum_apply, times_of (co _) (fl _) o]
-  rw [times_of (N := .pi N) (.pi co) (.pi fl) o, ← (C.isAdditive_of ρ c).pi fun i => o.tensor_right (co i)]
-  exact of_tensor_eq (N := .pi N) (V' := .pi fun i => V.tensor (N i)) (o.tensor_right (.pi co)) (piRight X.A X.A V fun i => N i)
-    fun _ _ _ a _ b i m => V.tmul_mem (N i) a (b i m)
-
-theorem times_free {ι : Type} [Fintype ι] (d : ι → X.G) : (times (X.free d) : Module.End ℂ (C.Test ρ)) = ∑ i, twist (d i) := by
-  let e := Finsupp.linearEquivFunOnFinite X.A X.A ι
-  rw [times_congr (N := X.free d) (N' := .pi fun i => X.O.twist (d i)) .of_finite flatOn_of_flat .of_finite
-    ⟨e.toLinearMap, fun m i _ => (Submodule.mem_iInf _).1 m i⟩ (.of_bijective e.bijective), times_pi (fun _ => .of_finite) fun _ => flatOn_of_flat]
-  simp [times_twisted (N := X.O) .of_finite flatOn_of_flat]
 
 theorem times_sub_mem [Module.Finite X.A N] (fl : X.FlatOn C.Z N) {r : ℕ} (rk : ∀ x ∈ C.Z, x.freeRank N = r) (h : t ∈ C.below ρ (j + 1)) :
     times N t - r • t ∈ C.below ρ j := by

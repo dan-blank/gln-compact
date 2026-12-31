@@ -119,8 +119,6 @@ theorem eht_stripVanishing_ne_top : extendedHeight (Q.stripVanishing B) ≠ ∞ 
 
 end Thin
 
-theorem base_comm : Q.base S p p' = Q.base S p' p := by unfold base; simp only [or_comm]
-
 namespace Frame
 variable (h : Q.Frame S p p' c)
 include h

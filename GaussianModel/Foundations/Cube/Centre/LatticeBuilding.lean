@@ -46,7 +46,6 @@ def twIso (a : ℝ) : α ≃o α :=
   Equiv.toOrderIso ⟨tw a, tw (-a), fun _ => by simp, fun _ => by simp⟩ (fun _ _ => tw_mono le_rfl) fun _ _ => tw_mono le_rfl
 
 theorem tw_sup (a : ℝ) (X Y : α) : tw a (X ⊔ Y) = tw a X ⊔ tw a Y := (twIso a).map_sup X Y
-theorem tw_inf (a : ℝ) (X Y : α) : tw a (X ⊓ Y) = tw a X ⊓ tw a Y := (twIso a).map_inf X Y
 theorem tw_anti (X : α) (h : b ≤ a) : tw a X ≤ tw b X := tw_mono h le_rfl
 theorem tw_le (X : α) (h : 0 ≤ a) : tw a X ≤ X := by simpa using tw_anti X h
 theorem le_tw (X : α) (h : a ≤ 0) : X ≤ tw a X := by simpa using tw_anti X h

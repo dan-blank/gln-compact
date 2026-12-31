@@ -17,8 +17,6 @@ theorem norm_char (μ) (χ : ι → ℂˣ) : ‖(char μ χ).1‖ = (pair (expon
 
 @[fun_prop] theorem continuous_exponent : Continuous (exponent (ι := ι)) := continuous_pi fun _ => .log (by fun_prop) (by simp)
 @[fun_prop] theorem continuous_char (μ : ι → ℤ) : Continuous (char (R := ℂ) μ) := continuous_finsetProd _ (by fun_prop)
-@[fun_prop] theorem continuous_pair (μ : ι → ℤ) : Continuous (pair · μ) := by simp only [pair_apply]; fun_prop
-
 theorem pair_sub (x y : ι → ℝ) (μ) : pair (x - y) μ = pair x μ - pair y μ := by simp [pair_apply, mul_sub]
 theorem pair_add (x y : ι → ℝ) (μ) : pair (x + y) μ = pair x μ + pair y μ := by simp [pair_apply, mul_add, sum_add_distrib]
 theorem pair_smul (t : ℝ) (x : ι → ℝ) (μ) : pair (t • x) μ = t * pair x μ := by simp [pair_apply, Finset.mul_sum, mul_left_comm]

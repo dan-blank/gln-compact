@@ -11,9 +11,6 @@ variable {ι : Type} (U : Ultrafilter ι) {E E' E'' : ι → Type} [∀ i, VFiel
 
 theorem HasPure.of_hom [HasPure K] (φ : K →ᵥ F) : HasPure F := ⟨fun s => let ⟨a, h⟩ := HasPure.out (F := K) s; ⟨φ a, by simpa⟩⟩
 
-theorem HasPure.exists_apart [HasPure F] [Nominal γ] (s : ℝ) (z : γ) : ∃ a : F, Within s s a ∧ a ⫫ z :=
-  let ⟨a, h⟩ := HasPure.out (F := F) s; let ⟨g, k⟩ := exists_apart_copy a z; ⟨_, h.smul g, k⟩
-
 variable {U} in
 theorem Lim.hasPure [GaussianFoundations.Unbounded (U : Filter ι)] (Λ : Lim U E F) : HasPure F := ⟨fun s => by
   obtain ⟨ε, p, t, -⟩ := GaussianFoundations.exists_slow_pos (l := U.1) (p := fun _ _ => True) (by simp)
@@ -94,12 +91,6 @@ theorem mem_consts : x ∈ consts (Ultra U E) ↔ ∃ c : ∀ i, Const (E i), Li
 theorem ultralimit_mem_consts {a : ∀ i, E i} (h : ∀ i, a i ∈ consts (E i)) : ulim U a ∈ consts (Ultra U E) :=
   (nonempty_ultraproduct U E).some.lim_mem_consts h
 
-theorem exists_apart (h : x ⫫ z) : ∃ a, Tight U a ∧ a ⫫ z ∧ ulim U a = x := by
-  obtain ⟨a, t, rfl⟩ := x.exists_eq
-  obtain ⟨T, c, l, k⟩ := h.exists_countable
-  obtain ⟨g, e, o⟩ := l.exists_copy c t.lies
-  exact ⟨_, t.smul g, .symm ⟨T, k, o⟩, by simpa⟩
-
 theorem of_near {a b : ∀ i, E i} (t : Tight U a) (l : Lies univ b) (h : Tendsto (fun i => ‖a i - b i‖) U (𝓝 0)) :
     Tight U b ∧ ulim U b = ulim U a := by
   have k s : Tendsto (fun i => rks s (b i - a i)) U (𝓝 0) := squeeze_zero (by simp) (fun _ => (rks_le_rank ..).trans (norm_sub_rev ..).le) h
@@ -145,18 +136,6 @@ theorem exists_unit (h : IsUnit x) :
     (((ulim U).lawTo t).eventually_lt_rank (sub_lt_self _ p)).mono fun i _ => by linarith [(k i).2, isUnit_iff_rank.1 h]⟩
   exact ⟨b, u, ((ulim U).tight_of_isUnit (e ▸ h)).2, fun i => (k i).1, e⟩
 
-theorem exists_idempotent (h : x * x = x) : ∃ a : ∀ i, E i, Tight U a ∧ (∀ i, a i * a i = a i) ∧ ulim U a = x := by
-  obtain ⟨c, l, k⟩ := Family.choice_on countable_empty (fun i => GaussianFoundations.Laurent.exists_idempotent (Const (E i)) (norm_nonneg x) (rank_le_one x))
-    fun g _ _ _ h => ⟨by rw [← smul_mul', h.1], by simp [h]⟩
-  have t : Tight U _ := .ofConst c l
-  have j i : (c i : E i) * c i = c i := congrArg Const.val (k i).1
-  obtain ⟨y, u, e⟩ := exists_conjugate (f := ulim U fun i => (c i : E i)) h (by simp [← Lim.map_mul _ t t, j])
-    (tendsto_nhds_unique (by simp [k]) (((ulim U).lawTo t).tendsto_rank_idem (.of_forall j)))
-  obtain ⟨a, p, q, w, rfl⟩ := exists_unit u
-  refine ⟨_, (p.mul t).mul q, fun i => ?_, ?_⟩
-  · simp only [← mul_assoc, Ring.inverse_mul_cancel_right _ _ (w i)]; rw [mul_assoc (a i), j]
-  · rw [Lim.map_mul _ (p.mul t) q, Lim.map_mul _ p t, ((ulim U).map_inverse p q (.of_forall w)).2, ← e, Ring.mul_inverse_cancel_right _ _ u]
-
 theorem hom_ext {φ ψ : Ultra U E →ᵥ F} (h : ∀ a, Tight U a → φ (ulim U a) = ψ (ulim U a)) : φ = ψ :=
   ValuedFieldHom.ext fun x => let ⟨a, t, e⟩ := x.exists_eq; e ▸ h a t
 
@@ -178,9 +157,6 @@ theorem map_mem_consts {φ : ∀ i, E i →ᵥ E' i} (h : ∀ i, ∀ c ∈ const
     map U φ x ∈ consts _ := by
   obtain ⟨c, -, rfl⟩ := mem_consts.1 m
   rw [map_ultralimit]; exact ultralimit_mem_consts fun i => h i _ (c i).mem
-
-theorem map_eq_self {φ : ∀ i, E i →ᵥ E i} (h : ∀ i, ∀ c ∈ consts (E i), φ i c = c) (m : x ∈ consts _) : map U φ x = x := by
-  obtain ⟨c, -, rfl⟩ := mem_consts.1 m; simp [h]
 
 @[simp] theorem ultralimit_const₃ (c : K) : ulim U (fun _ => c) = diag U c := rfl
 @[simp] theorem map_diag (φ : K →ᵥ L) (c : K) : map U (fun _ => φ) (diag U c) = diag U (φ c) := map_ultralimit _ _
@@ -221,8 +197,6 @@ theorem exists_ofConsts [Countable ι] : ∃ φ : UltraPower (Const K) U →ₒ 
 
 variable (U K) in
 def ofConsts [Countable ι] : UltraPower (Const K) U →ₒ Const (Ultra U fun _ => K) := (exists_ofConsts U K).choose
-
-theorem bijective_ofConsts [Countable ι] : Bijective (ofConsts U K) := (exists_ofConsts U K).choose_spec.1
 
 @[simp] theorem coe_ofConsts [Countable ι] (c : ι → Const K) : (ofConsts U K (UltraPower.mk U c)).val = ulim U fun i => (c i : K) :=
   (exists_ofConsts U K).choose_spec.2 c

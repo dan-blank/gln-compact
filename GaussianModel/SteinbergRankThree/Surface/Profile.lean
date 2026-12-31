@@ -33,9 +33,6 @@ theorem app_smul (c : ℝ) (ψ : Profile G) : τ.app (c • ψ) = c • τ.app �
 
 theorem app_star (ψ : Profile G) : τ.app ψ.star = (τ.app ψ).star := by ext; simp
 
-theorem app_lower (ψ : Profile G) (δ) : τ.app (ψ.lower δ) = (τ.app ψ).lower (τ.scale * δ) := by
-  ext; simp [mul_max_of_nonneg _ _ τ.scale_pos.le, mul_sub]
-
 theorem app_translate (g : G) (ψ : Profile G) : τ.app (g • ψ) = τ.aut g • τ.app ψ := by ext; simp
 
 theorem app_about (g : G) (ψ : Profile G) : τ.app (ψ.about g) = (τ.app ψ).about (τ.aut g) := by ext; simp

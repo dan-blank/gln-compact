@@ -22,11 +22,6 @@ theorem Tame.map (h : Tame μ) (f : D ≃ₜ D) : Tame (μ.map f) := f.surjectiv
   (fun e => by rwa [f.measurableEmbedding.map_apply, ← image_singleton, f.preimage_image])
   fun ⟨V, n, l⟩ => ⟨f '' V, f.isOpenMap.image_mem_nhds n, by rwa [f.measurableEmbedding.map_apply, f.preimage_image]⟩
 
-theorem Tame.withDensity (h : Tame μ) {f : D → ℝ} (c : Continuous f) (p : ∀ σ, 0 < f σ) : Tame (μ.withDensity fun σ => .ofReal (f σ)) := fun σ => by
-  refine (h σ).imp (fun e => by simp [e, p]) fun k => ?_
-  obtain ⟨V, ⟨n, o⟩, l⟩ := k.exists_mem_basis (compact_basis_nhds σ)
-  exact ⟨V, n, by rw [withDensity_apply _ o.measurableSet]; exact setLIntegral_lt_top_of_isCompact l.ne o (by fun_prop)⟩
-
 theorem lintegral_eq_top (h : μ {σ} = ∞) (p : 0 < P σ) : ∫⁻ σ, .ofReal (P σ) ∂μ = ∞ :=
   top_unique (le_trans (by simp [h, p]) (setLIntegral_le_lintegral {σ} _))
 

@@ -201,25 +201,4 @@ theorem exists_extension {w : GA (frank n) (Fld n) → ℂ} (c : Continuous w) {
   · simp [same, z]
   · simp [same, one (Set.mem_image_of_mem _ (h z))]
 
-theorem _root_.FormsAsCovers.Boundary.exists_average {f : GA (frank n) (Fld n) → ℂ} (c : IsCusp f) (d : Cusp.Decays f) {t : AdelicVector n} (nz : t ≠ 0)
-    {U : Set (Frame n (j + 1))} (o : IsOpen U) (mem : ∀ g : GA (frank n) (Fld n), g.1 *ᵥ t = Pi.single 0 1 → rows e g ∈ U) (r : ℝ) (A : ℕ) {ε : ℝ} (p : 0 < ε) :
-    ∃ μ K w, IsKernel μ ∧ IsCompact K ∧ K ⊆ U ∧ IsWeight K w ∧ ∀ g : GA (frank n) (Fld n), g.1 *ᵥ t ∈ Set.range rat → |detPos g| ≤ r →
-      height g ^ A * ‖f g - ∑' γ, Boundary.average μ w (rows e (RamanujanBound.Cusp.global γ * g))‖ ≤ ε := by
-  obtain ⟨μ, ker, m⟩ := exists_isKernel n
-  obtain ⟨w, i, s, near⟩ := exists_whittaker c d (fdiff n).ne_zero nz (eventually_cubes _) r A p
-  obtain ⟨K, k, sub, ext⟩ := exists_extension e i.1
-    (i.2.inter_right (isClosed_eq (Units.continuous_val.matrix_mulVec (continuous_const (y := t))) (continuous_const (y := Pi.single 0 1)))) o
-    (Set.image_subset_iff.2 fun g h => mem g h.2)
-  obtain ⟨W, weight, same⟩ := ext r
-  refine ⟨μ, K, W, ker, k, sub, weight, fun g ⟨ξ, q⟩ det => ?_⟩
-  have eq (y γ) := same (RamanujanBound.Change.upper y * (RamanujanBound.Cusp.global γ * g))
-    (by rwa [detPos_mul, detPos_mul, detPos_global, show detPos (RamanujanBound.Change.upper y) = 0 by simpa using log_detNorm (RamanujanBound.Change.upper y), zero_add, zero_add])
-    fun z => ⟨subset_tsupport _ z, by
-      have := s _ (subset_tsupport _ z)
-      simp only [Set.mem_ofPred_eq, Units.val_mul, ← mulVec_mulVec, ← q, global_mulVec] at this ⊢
-      exact eq_single_of_upper this⟩
-  have := near g ⟨ξ, q⟩ det
-  rw [← tsum_global_congr ((isPartition n).compact_smoothed i.2) i.2 ((isPartition n).sum_smoothed i)] at this
-  simpa only [average_eq e m, smoothed, Function.comp_apply, eq] using this
-
 end FormsAsCovers.Boundary.Whittaker

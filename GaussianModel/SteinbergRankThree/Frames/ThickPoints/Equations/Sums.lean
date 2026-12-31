@@ -36,8 +36,6 @@ section
 variable (e : S.IsCell E) (a : v.field A)
 include e a
 
-theorem leaves_nonneg (Y) : 0 ≤ v.leaves E Y A := sub_nonneg.2 (v.acts_le_excess e a (Class.top _) le_top)
-
 variable (a' : v.field A') (oY : On Z Y) (oA : On Z A) (oA' : On Zᶜ A')
 include a' oY oA oA'
 

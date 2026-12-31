@@ -109,17 +109,6 @@ theorem limit_eq : ∃ w l, Tends p π.Z (fun n => (F.dual n).G) (·.rootEuler p
   refine (((t' x m V o).mul_const _).add ((t.isWeight r upper h).tendsto_cross hz m (fun n => h.tensor upper (r.flat n)) t o (φ ∘ₗ overlap A))).congr fun n => ?_
   simp only [meet, h.cross_tensor hz m o (r.flat n), smul_eq_mul, LinearMap.comp_apply]; ring
 
-theorem isClasses_limit {φ : ℕ → (𝒞 → ℝ) →ₗ[ℝ] ℝ} (small : ∀ n, IsSmall (φ n)) :
-    π.IsClasses fun n => F.limit fun x V A => std V * 𝒞.mass A + φ n (meet p π z x V A) := by
-  obtain ⟨w, l, t, is, e⟩ := limit_eq Λ lef F hz hs
-  obtain ⟨h, b⟩ := is.add (isClasses_cross hz (t.isWeight (isRoots_dual F) upper (isWeight_rootEuler Λ lef)) small)
-  refine ⟨fun n => ⟨fun m o z => ?_, fun f g m o i x s => ?_, fun c m le o => ?_, fun m o d => ?_⟩, fun m o => ?_⟩
-  · rw [e _ _ m _ o]; exact (h n).null m o z
-  · rw [e _ _ m _ o, e _ _ m _ (o.left ⟨f, g, i, x, s⟩), e _ _ m _ (o.right ⟨f, g, i, x, s⟩)]; exact (h n).exact f g m o i x s
-  · rw [e _ _ m _ ⟨o.1, fun a i => o.2 a (le i)⟩, e _ _ (upper le m) _ o]; exact (h n).spec c m le o
-  · rw [e _ _ m _ o]; exact (h n).sup m o d
-  · simp only [e _ _ m _ o]; exact b m o
-
 open Classical in
 theorem remove {B : P.Params} (e : Fin s ≃ B.τ) (H : ∀ δ > 0, ∃ W, ∀ φ, IsSmall φ → π.NearFibre (fun i => B.deg (B.block (e i))) b δ W fun x V c =>
       if x ∈ π.Z ∧ V.Over x then F.limit (fun x V A => std V * 𝒞.mass A + φ (meet p π z x V A)) x V c else 0)

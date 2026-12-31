@@ -138,10 +138,4 @@ theorem livesOn_over {E : Type} [AddCommGroup E] {m d : ℕ} {Y : Numbers E m} {
   have := φ.val.chebNorm_nonneg
   exact mul_assoc M K _ ▸ new (χ := ((0, φ), 0)) (fun a => by simpa using T.variety.mono_right a) (by positivity) (s φ)
 
-theorem _root_.FormsAsCovers.Summit.Total.Core.livesOn_good : LivesOn T.count.numbers (Over.val '' {q | q.1 ∈ good n (radius n)}) :=
-  have := T.variety.algebra
-  (T.variety.sized S.steady).livesOn <| (livesOn_over hi two T (f := .id _) Joined.two_mul_frank (fun U A φ u a l H k => by
-    simpa using (transfers_compositum T.source.𝓚 T.count.𝓢 T.count.dim Joined.two_mul_frank).comap _ φ u a l (k.map (Total.exponent 𝓖 𝓗 S)))
-    (livesOn_round T)).mono fun _ ⟨⟨p, r, e⟩, h⟩ => ⟨p, h p r e, e⟩
-
 end FormsAsCovers.Summit.Square

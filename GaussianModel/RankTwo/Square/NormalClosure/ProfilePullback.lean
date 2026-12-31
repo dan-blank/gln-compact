@@ -61,7 +61,6 @@ theorem pull_ne_zero : O.pull φ z ≠ 0 ↔ z ∈ O.part.S ∧ φ (O.proj z) �
 
 @[simp] theorem pull_zero : O.pull 0 = 0 := by ext; simp [pull]
 theorem pull_add : O.pull (φ + ψ) = O.pull φ + O.pull ψ := by ext; simp only [pull, Pi.add_apply]; grind
-theorem pull_sub : O.pull (φ - ψ) = O.pull φ - O.pull ψ := by ext; simp only [pull, Pi.sub_apply]; grind
 theorem pull_smul : O.pull (c • φ) = c • O.pull φ := by ext; simp only [pull, Pi.smul_apply, smul_eq_mul]; grind
 theorem pull_sup : O.pull (φ ⊔ ψ) = O.pull φ ⊔ O.pull ψ := by ext z; by_cases m : z ∈ O.part.S <;> simp [pull, m, mul_max_of_nonneg]
 theorem pull_inf : O.pull (φ ⊓ ψ) = O.pull φ ⊓ O.pull ψ := by ext z; by_cases m : z ∈ O.part.S <;> simp [pull, m, mul_min_of_nonneg]

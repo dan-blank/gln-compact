@@ -34,8 +34,6 @@ def toCentre (h : π.Exceptional z f) : Map (W.cut (.span {f.val})) (X.cut z.ide
   irr_le := (π.comp (W.cutMap _)).irr_le.trans <| Ideal.radical_mono <| Ideal.map_le_iff_le_comap.2 fun _ m =>
     Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem (Ideal.Quotient.mk z.ideal) m)
 
-theorem comp_toCentre (h : π.Exceptional z f) : (X.cutMap z.ideal).comp h.toCentre = π.comp (W.cutMap _) := rfl
-
 instance (h : π.Exceptional z f) [l : π.Linear] : h.toCentre.Linear := ⟨fun c => congrArg (Ideal.Quotient.mk _) (l.commutes c)⟩
 
 end Map.Exceptional

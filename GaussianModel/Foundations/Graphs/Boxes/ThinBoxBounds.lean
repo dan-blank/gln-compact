@@ -102,8 +102,4 @@ theorem adj_eq (F : IsEven (ell Λ)) (hC : 0 < C) (T : ∀ b > 0, ell Λ 1 1 b �
 
 end Rules
 
-theorem integral_exp_mul (e : Z.adj ψ = ψ) : ∫ σ, Z.exp σ * ψ σ = ∫ σ, ψ σ := by
-  conv_rhs => rw [← e, ← integral_inv_eq_self]
-  simp [Flow.adj]
-
 end GaussianFoundations.Boxes

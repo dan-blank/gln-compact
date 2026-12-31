@@ -14,10 +14,6 @@ namespace Box
 theorem eq_integral (c : Continuous f) (a : B.IsAdditive τ) (k : B.IsContinuous τ) (d : B.HasDensity τ f) (h : B.IsMod P' P) :
     τ P' P = ∫ σ, f σ ∂B.length P' P := a.unique (isAdditive_mean c) k (isContinuous_mean c) d hasDensity_mean h
 
-variable (B) in
-theorem integral_spec (c : Continuous f) : let τ P' P := ∫ σ, f σ ∂B.length P' P; B.IsAdditive τ ∧ B.IsContinuous τ ∧ B.HasDensity τ f :=
-  ⟨isAdditive_mean c, isContinuous_mean c, hasDensity_mean⟩
-
 theorem near (c : Continuous f) (a : B.IsAdditive τ) (k : B.IsContinuous τ) (d : B.HasDensity τ f) (h : B.IsMod P' P) (p : IsProfile φ)
     (le : φ ≤ B.ψ) (kills : B.K φ ≤ P') {r : ℝ} (n : ∀ σ, φ σ ≠ 0 → |f σ - r| ≤ ε) : |τ P' P - r * B.len P' P| ≤ ε * B.len P' P :=
   eq_integral c a k d h ▸ h.integral_near Rules.IsOpenProfile.zero.profile p B.profile.1 le kills (by simp) c fun σ e => n σ e.symm

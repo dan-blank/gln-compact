@@ -57,9 +57,6 @@ protected theorem map (h : P.Has X) (f : Mat ι κ) : P.Has (X.map f ⊔ P.bot) 
 protected theorem comap (h : P.Has X) (f : Mat κ ι) : P.Has (X.comap f ⊓ P.top) :=
   ⟨Class.inf _ (Class.comap _ h.1) P.has_top.1, le_inf ((pow_le_comap ..).trans (comap_mono f h.2)) P.bot_le_top, inf_le_right⟩
 
-protected theorem prod {Y : L.Sub κ} (h : P.Has X) (h' : P.Has Y) : P.Has (X.prod Y) :=
-  ⟨Class.prod _ h.1 h'.1, (pow_sum ..).trans_le (prod_le_prod.2 ⟨h.2, h'.2⟩), (prod_le_prod.2 ⟨h.3, h'.3⟩).trans (pow_sum ..).ge⟩
-
 protected theorem pi {X : α → L.Sub ι} (h : ∀ a, P.Has (X a)) : P.Has (.pi X) :=
   ⟨Class.pi _ fun a => (h a).1, (pow_right ..).ge.trans (pi_le_pi.2 fun a => (h a).2), (pi_le_pi.2 fun a => (h a).3).trans (pow_right ..).le⟩
 
@@ -76,15 +73,8 @@ theorem isSubbundlePair_of_fin (h : P.Fin X) (h' : P.Fin Y) (l : X ≤ Y) (v : U
 protected theorem inf (h : P.Fin X) (h' : P.Fin Y) : P.Fin (X ⊓ Y) := ⟨h.1.inf h'.1, fun v => Class.inf _ (h.2 v) (h'.2 v)⟩
 protected theorem sup (h : P.Fin X) (h' : P.Fin Y) : P.Fin (X ⊔ Y) := ⟨h.1.sup h'.1, fun v => Class.sup _ (h.2 v) (h'.2 v)⟩
 
-protected theorem piece_fin_scalarMap (h : P.Fin X) (f : Matrix κ ι k) : P.Fin (X.scalarMap₂ f ⊔ P.bot) :=
-  ⟨h.1.piece_has_scalarMap f, fun v => Class.sup _ (Class.kmap _ (h.2 v)) (P.fin_bot.2 v)⟩
-
-protected theorem piece_fin_scalarComap (h : P.Fin X) (f : Matrix ι κ k) : P.Fin (X.scalarComap f ⊓ P.top) :=
-  ⟨h.1.piece_has_scalarComap f, fun v => Class.inf _ (Class.kcomap _ (h.2 v)) (P.fin_top.2 v)⟩
-
 protected theorem map (h : P.Fin X) (f : Mat ι κ) : P.Fin (X.map f ⊔ P.bot) := ⟨h.1.map f, fun v => Class.sup _ (Class.map _ (h.2 v)) (P.fin_bot.2 v)⟩
 protected theorem comap (h : P.Fin X) (f : Mat κ ι) : P.Fin (X.comap f ⊓ P.top) := ⟨h.1.comap f, fun v => Class.inf _ (Class.comap _ (h.2 v)) (P.fin_top.2 v)⟩
-protected theorem prod {Y : L.Sub κ} (h : P.Fin X) (h' : P.Fin Y) : P.Fin (X.prod Y) := ⟨h.1.prod h'.1, fun v => Class.prod _ (h.2 v) (h'.2 v)⟩
 protected theorem pi {X : α → L.Sub ι} (h : ∀ a, P.Fin (X a)) : P.Fin (.pi X) := ⟨.pi fun a => (h a).1, fun v => Class.pi _ fun a => (h a).2 v⟩
 protected theorem pow {Q : L.Sub Unit} (h : P.Fin Q) : P.Fin (Q.pow ι) := ⟨h.1.pow, fun v => Class.pow _ (h.2 v)⟩
 protected theorem reindex (h : P.Fin X) (e : ι ≃ κ) : P.Fin (X.reindex e) := ⟨h.1.reindex e, fun v => Class.reindex _ (h.2 v)⟩
@@ -147,16 +137,8 @@ theorem dist_nonneg : 0 ≤ W.dist X Y := W.sum_nonneg (by simp)
 @[simp] theorem dist_self : W.dist X X = 0 := by simp [Stage.dist]
 theorem dist_comm : W.dist X Y = W.dist Y X := W.sum_congr fun _ => _root_.dist_comm ..
 theorem dist_eq : W.dist X Y = W.exc X Y + W.exc Y X := W.sum_add ..
-theorem stage_excess_le_dist : W.exc X Y ≤ W.dist X Y := W.sum_le fun _ => GaussianFoundations.excess_le_dist₂ ..
 theorem stage_excess_eq_rk_sub : W.exc X Y = W.rk X - W.rk fun j => X j ⊓ Y j := by gather_sums; exact W.sum_congr fun j => (W j).excess_eq_piece_rk_sub ..
-theorem stage_excess_triangle : W.exc X Y' ≤ W.exc X Y + W.exc Y Y' := by gather_sums; exact W.sum_le fun _ => GaussianFoundations.excess_triangle₄ ..
 theorem dist_triangle : W.dist X Y' ≤ W.dist X Y + W.dist Y Y' := by gather_sums; exact W.sum_le fun _ => _root_.dist_triangle ..
-
-theorem rk_sub_rk : W.rk X - W.rk Y = W.exc X Y - W.exc Y X := by
-  gather_sums; exact W.sum_congr fun j => by unfold Piece.rk; linarith [excess_swap₂ (X j) (Y j)]
-
-theorem abs_rk_sub_le : |W.rk X - W.rk Y| ≤ W.dist X Y := by
-  rw [rk_sub_rk, dist_eq, abs_le]; constructor <;> linarith [W.stage_excess_nonneg X Y, W.stage_excess_nonneg Y X]
 
 theorem rk_sup_add_inf : W.rk (fun j => X j ⊔ Y j) + W.rk (fun j => X j ⊓ Y j) = W.rk X + W.rk Y := by
   gather_sums; exact W.sum_congr fun j => (W j).rk_sup_add_inf ..
@@ -165,8 +147,6 @@ variable {X Y}
 
 theorem rk_mono (l : X ≤ Y) : W.rk X ≤ W.rk Y := W.sum_le fun j => (W j).rk_mono (l j)
 theorem stage_excess_of_le (l : X ≤ Y) : W.exc X Y = 0 := (W.sum_congr fun j => excess_eq_zero₂.2 (l j)).trans W.sum_zero
-theorem stage_excess_of_ge (l : Y ≤ X) : W.exc X Y = W.rk X - W.rk Y := by rw [rk_sub_rk, W.stage_excess_of_le l, sub_zero]
-theorem dist_of_le (l : X ≤ Y) : W.dist X Y = W.rk Y - W.rk X := by rw [dist_eq, W.stage_excess_of_le l, W.stage_excess_of_ge l, zero_add]
 theorem rk_nonneg (h : ∀ j, (W j).Has (X j)) : 0 ≤ W.rk X := W.sum_nonneg fun j => (h j).rk_nonneg
 theorem rk_le (h : ∀ j, (W j).Has (X j)) : W.rk X ≤ Nat.card ι * W.size := (W.rk_mono fun j => (h j).3).trans W.rk_top.le
 
@@ -210,9 +190,6 @@ protected theorem map (h : W.Has X) (f : Mat ι κ) : W.Has fun n j => (X n j).m
 protected theorem comap (h : W.Has X) (f : Mat κ ι) : W.Has fun n j => (X n j).comap f ⊓ (W n j).top :=
   ⟨fun n j => (h.1 n j).comap f, fun n j => Class.inf _ (Class.comap _ (h.2 n j)) (W.has_top.2 n j)⟩
 
-protected theorem prod {Y : W.Family κ} (h : W.Has X) (h' : W.Has Y) : W.Has fun n j => (X n j).prod (Y n j) :=
-  ⟨fun n j => (h.1 n j).prod (h'.1 n j), fun n j => Class.prod _ (h.2 n j) (h'.2 n j)⟩
-
 protected theorem pi {X : α → W.Family ι} (h : ∀ a, W.Has (X a)) : W.Has fun n j => .pi (X · n j) :=
   ⟨fun n j => .pi fun a => (h a).1 n j, fun n j => Class.pi _ fun a => (h a).2 n j⟩
 
@@ -227,16 +204,8 @@ theorem piece (h : W.Fin X) (n j) : (W n j).Fin (X n j) := ⟨h.has n j, h.fin n
 theorem of (h : ∀ n j, (W n j).Fin (X n j)) (o : ∀ n j, On W.sites (X n j)) : W.Fin X := ⟨⟨fun n j => (h n j).1, o⟩, fun n j => (h n j).2⟩
 protected theorem inf (h : W.Fin X) (h' : W.Fin Y) : W.Fin fun n j => X n j ⊓ Y n j := ⟨h.1.inf h'.1, fun n j => ((h.piece n j).inf (h'.piece n j)).2⟩
 protected theorem sup (h : W.Fin X) (h' : W.Fin Y) : W.Fin fun n j => X n j ⊔ Y n j := ⟨h.1.sup h'.1, fun n j => ((h.piece n j).sup (h'.piece n j)).2⟩
-protected theorem stages_fin_scalarMap (h : W.Fin X) (f : Matrix κ ι k) : W.Fin fun n j => (X n j).scalarMap₂ f ⊔ (W n j).bot := ⟨h.1.stages_has_scalarMap f, fun n j => ((h.piece n j).piece_fin_scalarMap f).2⟩
-
-protected theorem stages_fin_scalarComap (h : W.Fin X) (f : Matrix ι κ k) : W.Fin fun n j => (X n j).scalarComap f ⊓ (W n j).top :=
-  ⟨h.1.stages_has_scalarComap f, fun n j => ((h.piece n j).piece_fin_scalarComap f).2⟩
-
 protected theorem map (h : W.Fin X) (f : Mat ι κ) : W.Fin fun n j => (X n j).map f ⊔ (W n j).bot := ⟨h.1.map f, fun n j => ((h.piece n j).map f).2⟩
 protected theorem comap (h : W.Fin X) (f : Mat κ ι) : W.Fin fun n j => (X n j).comap f ⊓ (W n j).top := ⟨h.1.comap f, fun n j => ((h.piece n j).comap f).2⟩
-
-protected theorem prod {Y : W.Family κ} (h : W.Fin X) (h' : W.Fin Y) : W.Fin fun n j => (X n j).prod (Y n j) :=
-  ⟨h.1.prod h'.1, fun n j => ((h.piece n j).prod (h'.piece n j)).2⟩
 
 protected theorem pi {X : α → W.Family ι} (h : ∀ a, W.Fin (X a)) : W.Fin fun n j => .pi (X · n j) :=
   ⟨.pi fun a => (h a).1, fun n j => (Piece.Fin.pi fun a => (h a).piece n j).2⟩

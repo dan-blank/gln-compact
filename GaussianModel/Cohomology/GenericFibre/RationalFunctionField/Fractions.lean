@@ -122,20 +122,6 @@ theorem IsFrac.regular (f : IsFrac K i x) (pos : 0 < ε) : ∃ y ∈ fractions h
   rw [show A * (x * (B * A)) * (x * B) = A * x * B * (A * x * B) by simp only [mul_assoc], key, E, i.rank_map, rank_mul_quasi reg] at this
   linarith
 
-theorem exists_kill_all (p : ι → R ⊗[k] K) (s : Finset ι) (l : ∑ a ∈ s, ‖ev K i (p a)‖ < ε) :
-    ∃ y q, IsUnit y ∧ (∀ a ∈ s, q * p a = 0) ∧ ‖1 - y * ev K i q‖ < ε := by
-  suffices ∃ q, (∀ a ∈ s, q * p a = 0) ∧ 1 - ‖ev K i q‖ < ε from
-    let ⟨q, z, l⟩ := this; let ⟨y, u, e⟩ := exists_near_inverse (ev K i q); ⟨y, q, u, z, e.trans_lt l⟩
-  induction s using Finset.cons_induction generalizing ε with
-  | empty => exact ⟨1, by simpa using l⟩
-  | cons a s _ ih =>
-    rw [Finset.sum_cons, ← lt_sub_iff_add_lt'] at l
-    obtain ⟨q, z, l⟩ := ih l
-    obtain ⟨q', z', l'⟩ := exists_kill h (q * p a) (sub_pos.2 l)
-    refine ⟨q' * q, by simp +contextual [mul_assoc, z, z'], ?_⟩
-    rw [map_mul] at l' ⊢
-    linarith [rank_sylvester (ev K i q') (ev K i q), rank_mul_le_right (ev K i q) (ev K i (p a))]
-
 variable {N M : Type} [AddCommGroup N] [Module R N] [FinDim R N] [AddCommGroup M] [Module R' M] (V : Submodule k K) [Module.Finite k V]
 
 theorem finrank_mul_realDim_line_le (f : N →ₛₗ[i.alg.toRingHom] M) (m : M) (l : ∀ v ∈ V, algebraMap K R' v • m ∈ range f) :

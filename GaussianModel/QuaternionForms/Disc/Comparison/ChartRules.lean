@@ -24,12 +24,6 @@ theorem included (h : IsProductSubmodule S S' X Y) (k : IsProductSubmodule S S' 
   rw [← e]
   exact sum_mem fun i _ => sum_mem fun j _ => by simpa using ((steady_on₁ _).mul (steady_on₂ _)).mem (k.α i j) (l.mem (h.β i j Φ m))
 
-theorem included' [NeZero m] (h : IsProductSubmodule S S' X Y) (k : IsProductSubmodule S S' X' Y') (e : S.e = 1) (e' : S'.e = 1) (l : X ⊑ X') : Y ⊑ Y' := included_iff.2 fun Φ m => by
-  have : on₂ (S'.β 0) (on₁ (S.β 0 * S.α 0) (on₂ (S'.α 0) Φ)) ∈ hull Y' := by
-    simpa using ((steady_on₂ _).mul (steady_on₁ _)).mem (k.β 0 0) (l.mem (h.α 0 0 Φ m))
-  have : on₂ (S'.β 0 * S'.α 0) Φ ∈ hull Y' := by simpa [S.orth, e] using this
-  simpa [S'.orth, e'] using this
-
 theorem union {Y Y' : Submodule (𝒪 F)ᵐᵒᵖ (ℕ → ℕ → 𝒪 F)} (h : IsProductSubmodule S S' X Y) (k : IsProductSubmodule S S' X' Y') : IsProductSubmodule S S' (X ∪ X') ↑(Y ⊔ Y') := by
   have mono {X Y : Set (ℕ → ℕ → 𝒪 F)} (l : X ⊆ Y) : X ⊑ Y := included_iff.2 fun _ m => subset_hull (l m)
   refine ⟨h.apart, fun i j Φ m => m.elim (fun m => (mono (le_sup_left (a := Y))).mem (h.β i j Φ m))

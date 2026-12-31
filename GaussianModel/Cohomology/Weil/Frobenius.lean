@@ -28,15 +28,6 @@ def restrictSelf (I : Ideal X.A) [X.Homog I] (h : I ≤ I.comap Φ.ring) : Map (
 
 instance [l : Φ.Linear] (I : Ideal X.A) [X.Homog I] (h) : (Φ.restrictSelf I h).Linear := ⟨fun c => congrArg (Ideal.Quotient.mk I) (l.commutes c)⟩
 
-theorem fixed_restrictSelf (I : Ideal X.A) [X.Homog I] (h) : (Φ.restrictSelf I h).fixed = (X.cutMap I).pt ⁻¹' Φ.fixed := by
-  ext y
-  simp only [Set.mem_preimage, mem_fixed]
-  have {g a b} (ha : a ∈ X.deg g) (hb : b ∈ X.deg g) :=
-    (X.cutMap I).mem_pt (y := y) (sub_mem (X.mul_mem ha (Φ.map_mem hb) rfl) (X.mul_mem hb (Φ.map_mem ha) rfl))
-  refine ⟨fun H g a ha b hb => (this ha hb).2 (H g _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩), ?_⟩
-  rintro H g _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
-  exact (this ha hb).1 (H g a ha b hb)
-
 theorem pow_apply_of_pow {A : Type} [Semiring A] {f : A →+* A} {a : A} (h : f a = a ^ q) (n : ℕ) : (f ^ n) a = a ^ q ^ n := by
   induction n with
   | zero => simp
@@ -93,20 +84,5 @@ end IsFrobenius
 end Map
 
 variable {F : Type} [Field F] [Fintype F] (X₀ : Variety F) (k) [Algebra F k]
-
-theorem isFrobenius_qPowerFrobenius : X₀.qPowerFrobenius.IsFrobenius (Fintype.card F) :=
-  ⟨inferInstance, FiniteField.isPrimePow_card F, FiniteField.cast_card_eq_zero F, fun _ => rfl, fun _ _ m => Submodule.subset_span ⟨m, rfl⟩⟩
-
-theorem frob_extendMap (a : X₀.A) : (X₀.frob k).ring ((X₀.extendMap k).ring a) = (X₀.extendMap k).ring a ^ Fintype.card F :=
-  congr(($((X₀.qPowerFrobenius.comp (X₀.extendMap k)).extendMap_toExtend)).ring a).trans (map_pow (X₀.extendMap k).ring a _)
-
-theorem isFrobenius_frob : (X₀.frob k).IsFrobenius (Fintype.card F) where
-  linear := inferInstance
-  primePow := FiniteField.isPrimePow_card F
-  cast_eq := by rw [← map_natCast (algebraMap F k), FiniteField.cast_card_eq_zero, map_zero]
-  deg_eq _ := rfl
-  le_span g := (Submodule.baseChange_eq_span ..).trans_le <| Submodule.span_mono <| by
-    rintro _ ⟨a, ha, rfl⟩
-    exact ⟨(X₀.extendMap k).map_mem ha, frob_extendMap k X₀ a⟩
 
 end RamanujanBound.Variety

@@ -7,8 +7,6 @@ variable {k : Type} [CommRing k] {X : Variety k} {M N P Q : X.Mod} {g : X.G} {ι
 
 local notation:60 f " ⬝ " x:60 => @DFunLike.coe (no_index _) (no_index _) (no_index _) _ f (no_index x)
 
-theorem mem_ihom {u : M →ₗ[X.A] N} : u ∈ (M.ihom N).deg g ↔ ∀ h, ∀ m ∈ M.deg h, u m ∈ N.deg (h + g) := .rfl
-
 def ihomMap [Module.Finite X.A P] (u : P ⟶ M) (v : N ⟶ Q) : M.ihom N ⟶ P.ihom Q :=
   ⟨LinearMap.llcomp X.A P N Q v.hom ∘ₗ LinearMap.lcomp X.A N u.hom, fun h _ _ hm => v.map_mem (h _ _ (u.map_mem hm))⟩
 
@@ -50,25 +48,13 @@ abbrev eval : (M.ihom N).tensor M ⟶ N := tensorDesc (M.ihom N) M N .id fun _ _
   map_smul' _ _ := rfl
   left_inv _ := tensor_ext fun _ _ => rfl
 
-def ihomAdjunction : M.tensorRight ⊣ M.ihomFunctor :=
-  .mkOfHomEquiv ⟨fun P N => (curry M N P).toEquiv, fun _ _ => tensor_ext fun _ _ => rfl, fun _ _ => rfl⟩
-
 @[simps!] def ihomTensor [Module.Finite X.A N] : (M.tensor N).ihom P ≅ M.ihom (N.ihom P) :=
   isoOf _ _ (lift.equiv (.id X.A) M N P).symm fun _ _ h _ _ hm _ _ hn => P.mem_of_eq (h _ _ (M.tmul_mem N hm hn rfl))
 
 @[simps!] def ihomStructureSheafIso : X.O.ihom N ≅ N := isoOf _ _ (LinearMap.ringLmapEquivSelf X.A X.A N) fun _ _ h => by simpa using h _ _ X.one_mem
 
-@[simps!] def ihomTwist (g : X.G) : M.ihom (N.twist g) ≅ (M.ihom N).twist g :=
-  isoOf _ _ (.refl _ _) fun _ _ h _ _ hm => N.mem_of_eq (h _ _ hm)
-
 @[simps!] def twistIhom (g : X.G) : (M.twist g).ihom N ≅ (M.ihom N).twist (-g) :=
   isoOf _ _ (.refl _ _) fun _ _ h l m hm => N.mem_of_eq (h (l - g) m (M.mem_of_eq hm (sub_add_cancel ..).symm))
-
-@[simps!] def ihomProd : (M.ihom N).prod (M.ihom P) ≅ M.ihom (N.prod P) :=
-  isoOf _ _ (LinearMap.prodEquiv X.A) fun _ _ h _ _ hm => ⟨h.1 _ _ hm, h.2 _ _ hm⟩
-
-@[simps!] def prodIhom [Module.Finite X.A N] : (M.ihom P).prod (N.ihom P) ≅ (M.prod N).ihom P :=
-  isoOf _ _ (LinearMap.coprodEquiv X.A) fun _ _ h _ _ hm => add_mem (h.1 _ _ hm.1) (h.2 _ _ hm.2)
 
 def freeIhom [Finite ι] (d : ι → X.G) : (X.free d).ihom N ≅ pi fun i => N.twist (-d i) :=
   isoOf _ _ (Finsupp.llift N X.A X.A ι).symm fun _ _ h => mem_pi.2 fun i => N.mem_of_eq (h _ _ (single_one_mem d i))

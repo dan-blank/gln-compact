@@ -106,41 +106,9 @@ theorem integral_ray (z : (shape D o).H = ⊥) (r : ∀ a, RotatesRayTo o a (ray
     ((continuous_level_smul k.continuous fun _ _ => v.continuousAt).integrable_of_hasCompactSupport (hasCompactSupport_level k.compact).smul_right)]
   simp [integral_level_mul (u i) k, mean_ray (D := D) (F := fun q => part i (F q)) r (by simp [z]) (by fun_prop), integral_mul_const]
 
-theorem eq_top_of_dependent {n : Fin 3 → ℝ} (ne : n ≠ 0) (h : ∀ Y ∈ harm C, ∑ s, n s • J s Y = 0) : (shape D o).H = ⊤ := by
-  have z (Y : harm C) (s) : J s Y.1 = 0 := by
-    ext a
-    have p (s) := congr($(Calculus.nahmEquation s) Y.1 a)
-    have q (s) := congr(J s $(h _ Y.2) a - $(h _ (J_harm Y.2 s)) a)
-    have r := congr($(h _ Y.2) a)
-    have : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 ≠ 0 := fun e => ne (dotProduct_self_eq_zero.1 (by simpa [dotProduct, Fin.sum_univ_three, sq] using e))
-    simp [R_harm Y.2, R_harm (J_harm Y.2 _), Fin.sum_univ_three, Fin.forall_fin_succ] at p q r
-    refine mul_left_cancel₀ this ?_
-    fin_cases s <;> simp only [El.zero_apply, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    · linear_combination n 0 * r - n 2 * q.2.1 + n 1 * q.2.2 - (n 1 ^ 2 + n 2 ^ 2) * p.1 + n 0 * n 1 * p.2.1 + n 0 * n 2 * p.2.2
-    · linear_combination n 1 * r - n 0 * q.2.2 + n 2 * q.1 - (n 2 ^ 2 + n 0 ^ 2) * p.2.1 + n 1 * n 2 * p.2.2 + n 1 * n 0 * p.1
-    · linear_combination n 2 * r - n 1 * q.1 + n 0 * q.2.1 - (n 0 ^ 2 + n 1 ^ 2) * p.2.2 + n 2 * n 0 * p.1 + n 2 * n 1 * p.2.1
-  refine top_unique fun q _ Y => ?_
-  rw [hat_apply, (isOrbit_act Y).unique (G := fun _ => Y.1) ⟨⟨_, Submodule.fg_span_singleton _, fun _ => Submodule.mem_span_singleton_self _⟩,
-    by simp [z, hasDerivAt_const]⟩ (by simp)]
-  simp
-
 end
 
 variable {F D B : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [NRing B] [HasConst B]
   {c : Const F →ᵣ B} {S : Scaling F D} {Δ : Disc S} {Z : Shape D} {y : Pt B}
-
-theorem _root_.QuaternionForms.PreDisc.Obeys.algebra_eq_top (h : Δ.Obeys Z) (n : Z.H ≠ ⊤) (Γ : Ground Δ) {m : Γ.ι → Point c} (e : conf y m = Γ.pt) : y.algebra = ⊤ := by
-  have := Ground.anchored e
-  obtain ⟨Y, G, _, _, ω, l, has⟩ := exists_calculus (Vars.tensor c) e
-  refine top_unique fun q _ => mem_of_functionals (M := y.algebra.toSubmodule) fun Λ z => by_contra fun ne => ?_
-  have one : Λ (unit 0) = 0 := z 1 y.algebra.one_mem
-  have sum (q) : Λ q = ∑ s : Fin 3, Λ (unit s.succ) * part s.succ q := by
-    conv_lhs => rw [← sum_part q, Fin.sum_univ_succ]
-    simp [one, mul_comm]
-  refine n ((obeys_shape (Γ.member Γ.nonempty.some)).top h (eq_top_of_dependent (n := fun s => Λ (unit s.succ))
-    (fun e => ne (by simp [sum q, funext_iff.1 e])) fun f _ => El.ext fun a => ?_))
-  refine .trans ?_ (((sum _).symm.trans (z _ ((has f).mem l.toCovers (fun i => ?_) (fun _ _ _ => ω ▸ Variety.Ω_mem _) a))).trans (El.zero_apply a).symm)
-  · simp [Fin.sum_univ_three]; rfl
-  · fin_cases i; exacts [(has (R f)).1, (has (J 0 f)).1, (has (J 1 f)).1, (has (J 2 f)).1]
 
 end QuaternionForms.Position

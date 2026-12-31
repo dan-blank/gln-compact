@@ -55,9 +55,6 @@ theorem prod_comp (g : E.Hom D) (g' : E'.Hom D') [g.Linear] [g'.Linear] : (f.pro
   | tmul a b => exact ((congrArg _ (prod_ring_tmul ..)).trans (prod_ring_tmul ..)).trans (prod_ring_tmul (f.comp g) (f'.comp g') a b).symm
   | _ => simp only [map_add, *]
 
-theorem prod_id : (Hom.id C).prod (.id C') = .id _ :=
-  Hom.ext ((prod_ring ..).trans (congrArg AlgHom.toRingHom Algebra.TensorProduct.map_id)) (AddMonoidHom.ext (prod_deg _ _))
-
 end
 
 instance [h : f.Onto] [h' : f'.Onto] : (f.prod f').Onto where

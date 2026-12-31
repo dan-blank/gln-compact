@@ -36,9 +36,6 @@ instance [h : Algebra.FiniteType 𝔖.k R] : Algebra.FiniteType 𝔖.k (Root �
   ⟨Subalgebra.fg_def.2 ⟨_, s.finite_toSet.image of, Algebra.eq_top_iff.2 (of.surjective.forall.2 fun _ => mem_adjoin (e ▸ trivial))⟩⟩
 end Root
 
-theorem lies_mono {x : 𝔖.Display S} (l : Q ≤ c) : x.Lies Q → x.Lies c :=
-  fun ⟨_, _, _, i, a, z, h⟩ => ⟨_, _, _, i, a, fun f e => pow_eq_zero_of_le l (z f e), h⟩
-
 theorem lies_of_map {x : 𝔖.Display S} (b : S →ₐ[𝔖.k] T) (k : ∀ f, b f = 0 → f ^ c = 0) : (x.map b).Lies Q → x.Lies (Q * c) :=
   fun ⟨_, _, _, i, a, z, h⟩ => ⟨_, _, _, i, a.comp b, fun f e => pow_mul f Q c ▸ k _ (by simpa using z _ e), h⟩
 

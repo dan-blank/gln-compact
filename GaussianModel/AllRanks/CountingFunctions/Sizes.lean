@@ -42,9 +42,6 @@ theorem tilt_subset (le : H ⊆ H') (X : Sys Ω) (l : 0 ≤ T) : H.tilt X T ≤ 
 
 theorem tilt_one (l : 0 ≤ T) : H.tilt 1 T = 0 := sum_eq_zero fun h _ => h.tilt_one l
 
-theorem tilt_le_card (x : X.Over k ⊤) (l : 0 ≤ T) : H.tilt X T ≤ #H * T := by
-  simpa [tilt] using sum_le_card_nsmul H _ _ fun h _ => h.tilt_le_self x l
-
 theorem tilt_scale (X : Sys Ω) (l : 0 ≤ T) (c1 : 1 ≤ c) : H.tilt X (c * T) ≤ c * H.tilt X T := by
   rw [tilt, tilt, mul_sum]
   refine sum_le_sum fun h _ => ?_

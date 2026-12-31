@@ -71,9 +71,6 @@ theorem cls_neg (p : Bdl (P line)) : (-P).cls = -P.cls := by simp [← Point.neg
 theorem cls_add (p : Bdl (P line)) (q : Bdl (Q line)) (i : Indep (P line) (Q line)) : (P + Q).cls = P.cls + Q.cls := by
   simpa [(joint_of_indep i).comb_pair] using cls_comb (P := ![P, Q]) (by simp [p, q]) (on_distinct_sites_pair.2 i) ![1, 1]
 
-theorem cls_sub (p : Bdl (P line)) (q : Bdl (Q line)) (i : Indep (P line) (Q line)) : (P - Q).cls = P.cls - Q.cls := by
-  rw [sub_def, cls_add p (neg_mem q) (Indep.symm (neg_mem (K := Apart _) i.symm)), cls_neg q, sub_eq_add_neg]
-
 theorem canonical_comb_eq {P : σ → Point k L} (h : ∀ j, Bdl (P j line)) (d : OnDistinctSites P) (a) :
     (comb a P).canonical = ‖∑ j, (a j : ℂ) • (P j).cls‖ ^ 2 + ∑ j, ‖(a j : ℂ)‖ ^ 2 * (P j).variance := by
   rw [canonical_comb h d, degree_eq, norm_sq_eq_re_inner (𝕜 := ℂ), sum_inner]; congr 1

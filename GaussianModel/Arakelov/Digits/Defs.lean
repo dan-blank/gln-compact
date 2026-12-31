@@ -157,22 +157,4 @@ structure IsCount (x : X.System σ) (T : Set X.G) (c : ℕ) (l : Ultrafilter ℕ
     ∃ C, ∀ m r (t : ℝ), Arrow.Fits ⟨a, b, fun n => f (m, n)⟩ x T c r → (∀ᶠ n : ℕ+ in l, card (V (m, n)) + card (W (m, n)) ≤ t * n ^ r) →
       |ν r ⟨a, b, fun n => f (m, n)⟩| ≤ C * t
 
-structure Kernel (x : X.System σ) where
-  ι : Idx
-  coef : ι → ℝ
-  legs : ι → ℕ
-  arrow : ι → Arrow (X.prod X)
-  width : ℕ
-  fits (b) : (arrow b).Fits (box x x) (.range fun m : ℤ × ℤ => (m.1 • x.deg, m.2 • x.deg)) width (legs b)
-
-def Fixes (x : X.System σ) {d} (F : Frame X d) {ι : Type} [Fintype ι] (coef : ι → ℝ) (legs : ι → ℕ) (f : ι → Arrow (X.prod X)) : Prop :=
-  ∀ g, ∀ᶠ m : ℕ in atTop, ∃ (T : Finset X.G) (c : ℕ), (∀ b, ((f b).push F (g + m • x.deg)).Fits x T c (legs b + d)) ∧
-    ∀ l ν, IsCount x T c l ν → ∑ b, coef b * ν (legs b + d) ((f b).push F (g + m • x.deg)) = ν 0 (.line (g + m • x.deg))
-
-structure IsTaylor (x : X.System σ) {d} (F : Frame X d) (c t : ℕ) (g e : X.G) {W : ℕ+ → Type} [∀ n, Fintype (W n)]
-    (f : ∀ n : ℕ+, Matrix (F.V ((n : ℕ) • g)) (W n) X.A) : Prop where
-  zero (n : ℕ+) (v) : F.gather v ∈ diagonal X ^ (t * n) → v ᵥ* f n = 0
-  out (j) : ∃ h : ∀ n : ℕ+, Matrix (W n) (F.V ((n : ℕ) • g)) X.A, Matrices X (↑) (c • x.deg - e) h ∧
-    ∀ (n : ℕ+) p, F.gather ((x.val j ^ (c * n) • 1 - f n * h n : Matrix (F.V ((n : ℕ) • g)) (F.V ((n : ℕ) • g)) X.A) p) ∈ diagonal X ^ (t * n)
-
 end Arakelov.Digit

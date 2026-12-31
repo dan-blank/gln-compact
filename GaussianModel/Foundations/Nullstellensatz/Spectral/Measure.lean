@@ -188,19 +188,6 @@ theorem measure_apply (x : B.IsSubmodule X) (y : B.IsSubmodule Y) (l : X ≤ Y) 
     show spec _ (C.image σ) = _ from spec_eq s b σ, label_eq s b]
   simp only [Label.image_apply, Label.map_apply _ m, ← Hom.map_inf, Emb.rk_eq]
 
-theorem isPart_iff (m : MeasurableSet W) : B.IsPart W X ↔ X = spec i B W := by
-  have bot : B.IsSubmodule (⊥ : L.Sub Unit) := tight_iff.1 (isModule h).tight.bot
-  have key (x : B.IsSubmodule X) : B.measure ⊥ X = (B.measure ⊥ ⊤).restrict W ↔ ∀ U, MeasurableSet U → rk (X ⊓ spec i B U) = rk (spec i B W ⊓ spec i B U) :=
-    Measure.ext_iff.trans <| forall₂_congr fun U u => by
-      rw [Measure.restrict_apply u, measure_apply h bot x bot_le u, measure_apply h bot (tight_iff.1 (isModule h).tight.top) bot_le (u.inter m)]
-      simp [rk_bot, Label.inter _ u m, inf_comm]
-  refine ⟨fun ⟨x, e⟩ => ?_, fun e => ?_⟩
-  · have a := (key x).1 e _ .univ; have b := (key x).1 e W m
-    simp only [Label.univ, inf_top_eq, inf_idem] at a b
-    exact (eq_of_le_of_rk_le inf_le_left (a.trans b.symm).le).symm.trans (eq_of_le_of_rk_le inf_le_right b.ge)
-  have x : B.IsSubmodule X := e ▸ tight_iff.1 (spectral.tight (isModule h) member_self W)
-  exact ⟨x, (key x).2 (by simp [e])⟩
-
 theorem spec_rename {U : ℕ → Type} (f : ∀ n, U n → V n) {W} (m : MeasurableSet W) : spec i B (TermValueList.rename f ⁻¹' W) = spec i (fun n a => B n (f n a)) W :=
   have k := measurable_rename f m
   (spectral.le (isModule h) member_self (fun _ _ => member_self ..) k m (by simp)).antisymm (spectral.le (isModule h) (fun _ _ => member_self ..) member_self m k (by simp))
@@ -240,16 +227,6 @@ theorem proposition52 : ModulePointProperties := by
     linarith [rk_exact f (φ (a.eval B)), g.rk_eq free, rk_mono (inf_le_inf_left (φ (a.eval B)) this)]
   rw [integral_sub' (integrable_const _) (integrable_stone _ r.1 r.2), Term.eval_image, ← Hom.map_map, σ.rk_eq]
   simp [Subquot.size, rk_bot]; linarith [rk_exact f (a.eval B)]
-
-theorem theorem53 : Theorem53 := by
-  intro K N _ _ _ i V B h
-  have k := isModule h
-  refine ⟨spec i B, fun W m X => isPart_iff h m, spectral.on_empty k member_self, Measure.ext fun W m => ?_, fun X x W m => ?_,
-    fun U f F W m a b => spec_rename h f m ▸ spectral.mem k (fun _ _ => member_self ..) a b W, fun N' _ _ σ V' B' f h' e W m => ?_⟩
-  · rw [measure_apply h (tight_iff.1 k.tight.bot) (tight_iff.1 k.tight.top) bot_le m]; simp [rk_bot, Label.rk_eq _ m]
-  · exact le_antisymm (by simpa using! Label.inv_iff.1 (spectral.inv k member_self (tight_iff.2 x)) W m) (by simp)
-  rw [isPart_iff h' (measurable_rename f m), spec_rename h' f m]
-  simp only [e]; exact congrArg (· W) (spectral.image σ k member_self (isModule h') fun n a => e n a ▸ member_self ..)
 
 theorem imitationsAreModules : ImitationsAreModules := by
   intro K L N _ _ _ i τ p f

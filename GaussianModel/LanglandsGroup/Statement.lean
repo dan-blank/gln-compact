@@ -18,17 +18,6 @@ variable {L L' : Lin} [World L] [World L'] {V : ℕ → Type} {J : Type}
   | _, .comap f e => (value b A e).comap f
   | _, .copy g e => perm (b g) (value b A e)
 
-structure IsCopy (u : Site × J ↪ Site) (A : Family V L) (A' : Family V L') : Prop where
-  countable : Countable J
-  neutral (n i) : Neutral (A' n i)
-  on (n i) : ∃ S : Finset Site, On (u '' {p | p.1 ∈ S}) (A' n i)
-  rk_eq {n} (e : Term V n) : rk (value (fun g => Equiv.Perm.viaEmbedding (g.prodCongr (.refl J)) u) A' e) = rk (value id A e)
-
-def HardFieldTransfer : Prop := ∀ (L : Lin) [World L] [Integers.Large L] (Θ : Integers.Theta L), Hard (constants L) →
-  ∃ A : Family (fun _ => ℕ) L, (∀ n i, Neutral (A n i) ∧ ∃ S : Set Site, S.Finite ∧ On S (A n i)) ∧
-    ∀ (L' : Lin) [World L'] [Integers.Large L'] (Θ' : Integers.Theta L') (J : Type) (u : Site × J ↪ Site) (A' : Family _ L'),
-      IsCopy u A A' → SameGroup Θ Θ'
-
 def IsLieCover (K F : SubField L) : Prop := ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G) (_ : CompactSpace G)
   (_ : T2Space G), NoSmallSubgroups G ∧ Nonempty (GalExt K F G)
 
@@ -40,7 +29,5 @@ structure FrobeniusFacts {Θ : Integers.Theta L} {Z : Flow} (N : Cover Θ Z) : P
   conj : IsMorphism N N (.id Z)
   likely [Sheaves L] [Places L] : ∀ᶠ x in likely Θ.primes, (∃ u ∈ N.act.periods x.2, Z.pos u = Real.log x.1) ∧
     ∀ u ∈ N.act.periods x.2, Z.pos u = Real.log x.1 → IsFrobenius N x.1 u
-
-def ExistsHardField : Prop := ∃ (L : Lin) (_ : World L), Integers.Large L ∧ Nonempty (Integers.Theta L) ∧ Hard (constants L)
 
 end LanglandsGroupTheory.Statement

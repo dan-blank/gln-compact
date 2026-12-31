@@ -43,19 +43,6 @@ abbrev Affine.ofSystem (deg : X.G →+ G) (ring : X.A →+* B) (mem : ∀ g, ∀
   ⟨deg, ring, mem, _, S.form, S.irr_le, fun i => ⟨1, Ideal.subset_span ⟨i, by simp [e]⟩⟩,
     fun i => ⟨irr i, by simpa [e] using 𝔸.central i, 1, Ideal.subset_span ⟨i, by simp [e]⟩⟩⟩
 
-variable (𝔸) in
-abbrev Affine.ofAlgebra [Algebra X.A B] (deg : X.G →+ G) (mem : ∀ {g a}, a ∈ X.deg g → algebraMap X.A B a ∈ 𝒜 (deg g))
-    (irr : ∀ i, ∃ n : ℕ, 𝔸.x i ^ n ∈ X.irr • (⊤ : Submodule X.A B))
-    (h : ∀ a ∈ X.irr, ∃ n : ℕ, algebraMap X.A B a ^ n ∈ Ideal.span (.range 𝔸.x)) : 𝔸.Affine X :=
-  ⟨deg, algebraMap _ _, fun _ _ => mem, by
-    obtain ⟨n, s, e⟩ := Variety.exists_forms X.irr_fg
-    have m j : (s j).val ∈ X.irr := e.le (Ideal.subset_span ⟨j, rfl⟩)
-    refine ⟨n, s, e.ge.trans Ideal.le_radical, fun i => (irr i).imp fun _ w => ?_, fun j => ⟨Ideal.le_radical (m j), Algebra.commutes _, h _ (m j)⟩⟩
-    refine Submodule.smul_induction_on w (fun a ha b _ => ?_) fun _ _ => add_mem
-    rw [Algebra.smul_def, Algebra.commutes]
-    exact Ideal.mul_mem_left _ _ ((Ideal.span_le (I := .comap (algebraMap X.A B) (.span (.range fun j => algebraMap X.A B (s j).val)))).2
-      (Set.range_subset_iff.2 fun j => Ideal.subset_span ⟨j, rfl⟩) (e.ge ha))⟩
-
 abbrev Hom.affine (ψ : Hom 𝔸' 𝔸) (h : 𝔸'.Fits) : 𝔸.Affine X :=
   .ofSystem 𝔸 ψ.deg ψ.ring ψ.mem ⟨_, 𝔸'.x, 𝔸'.mem, Ideal.le_radical.trans h.ge⟩ (fun i => h.le (Ideal.le_radical (Ideal.subset_span ⟨i, rfl⟩))) ψ.ring_x
 

@@ -17,8 +17,6 @@ theorem subst_dvd_iff (h : Colattice (img f)) (d : i ≠ j) : T.subst i (.var j 
   rw [← mem_img, ← mem_img, (isSubst T (y := .var j) d.symm).mem_iff B, ← B.rem_eq_zero]
   simp [IsSubst.rem_subst, subst_C, map_eq_zero_iff _ (injective_arg T), funext_iff, smul_eq_zero_iff_eq]
 
-theorem subst_regular (h : Colattice (img f)) {y : Arg n e} (o : y.IsSubstitutable₂ i) {z} : T.subst i y f * z = 0 → z = 0 := let ⟨_, _, _, B⟩ := h; (isSubst T o).regular B
-
 theorem levelClosed_subst (h : Colattice (img f)) {y : Arg n e} (o : y.IsSubstitutable₂ i) : LevelClosed (img (T.subst i y f)) :=
   let ⟨_, _, _, B⟩ := h; ((isSubst T o).firm_img_of_isSubst B).levelClosed
 
@@ -123,12 +121,6 @@ theorem ideal_inf (h : T.IsKernel K) (k : T.IsKernel K') {y : Arg n e} (o : y.Is
   simp only [Mx.push_comap (flat T o t), Mx.push_bot] at this
   have := @this (s.rem D · z) (funext fun r => (s.rem_colon B' D (mem_img.1 fg) r z).symm.trans ((s.mem_iff B').1 m r))
   simpa [funext_iff, Matrix.mulVec_diagonal, s.idem_rem] using this
-
-theorem le_of_ideal_le (h : T.IsKernel K) (k : T.IsKernel K') (d : i ≠ j) (l : T.ideal K i (.var j : Arg n e) ≤ T.ideal K' i (.var j : Arg n e)) :
-    K ≤ K' := fun g m => by
-  obtain ⟨f, rfl, p⟩ := k.exists_img
-  have := l (h.subst_mem m _)
-  rwa [ideal_eq rfl p, mem_img, T.subst_dvd_iff k.lattice d, ← mem_img] at this
 
 end IsKernel
 end SeriesSpace

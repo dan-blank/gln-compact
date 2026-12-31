@@ -122,8 +122,6 @@ theorem times (f : ∀ s ∈ F, ∀ t, cell (s, some t) ∈ A) (g : ∀ s ∈ G,
 theorem times_sdiff (l : F ⊆ G) : Times (dom F) (E.lo F) (E.hi F) (E.lo (G \ F)) (E.hi (G \ F)) (E.lo G) (E.hi G) := by
   simpa only [Finset.union_sdiff_of_subset l] using E.times (F := F) (G := G \ F) (A := dom F) (by simp) (by simp)
 
-theorem mass_sdiff (l : F ⊆ G) : E.mass G = E.mass F * E.mass (G \ F) := (E.times_sdiff l).size
-
 theorem mass_insert {s} (h : s ∉ F) : E.mass (insert s F) = E.mass F * E.size := by
   simpa [mass, Subquot.size] using (E.times (F := F) (G := {s}) (A := dom F) (by simp) (by simpa)).size
 

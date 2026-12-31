@@ -18,27 +18,10 @@ theorem HasNearbySubobjectOfBoundedHeight.mono (h : HasNearbySubobjectOfBoundedH
 theorem constant_iff_h₀ (b : IsBundle Q) : IsConstant Q ↔ h₀ Q 0 + h₁ Q 0 = 0 := by
   rw [constant_iff, ← neg_zero, ← h₀_le_iff b]; grind [h₁_eq b 0, h₀_nonneg Q 0, h₁_nonneg Q 0]
 
-theorem HasNearbySubobjectOfBoundedHeight.of_spectator (s : Spectator Q) (p : 0 < δ) {X} (d : dist X (up Q R) < r + δ) (g : -dgr X < (c + δ) * x.exp) : HasNearbySubobjectOfBoundedHeight R x r c δ :=
-  ⟨Q, s.bundle, by simpa [s.rank], by simpa [(constant_iff_h₀ s.bundle).1 s.const], X, d, (div_lt_iff₀ x.exp_pos).2 g⟩
-
-theorem push_whisker_up (u : Q ⟶ Q') [Epi u] (R : SumSubobject W κ) : push (u ▷ W) (up Q R) = up Q' R := by
-  obtain ⟨A, f, -, rfl⟩ := exists_im R
-  simpa using im_eq_im (u ▷ A) fun i => whisker_exchange u (f i)
-
 variable {L : Lin} [World L] (K : Completion C L) {l : List (Letter C)} (h : l.Nodup) (u : W ⟶ word (factor C) l) [IsIso u]
 
 theorem dist_chart (c : Chart L W) (X Y : SumSubobject W κ) : dist (c X) (c Y) = dist X Y := by
   rw [dist_eq_rk, dist_eq_rank_sup_sub_rank_inf, ← c.rk_eq, ← c.rk_eq, c.map_sup, c.map_inf]
-
-theorem Completion.hasNearbySubobjectOfBoundedHeight_of_dist_le {Y} (b : Bdl Y) (d : dist Y ((K.φ l h).pull u R) ≤ r) (g : ht Y ≤ c * x.exp) (p : 0 < δ) : HasNearbySubobjectOfBoundedHeight R x r c δ := by
-  obtain ⟨m, Y', k, d', g'⟩ := K.dense b _ (lt_min p (mul_pos p x.exp_pos))
-  obtain ⟨s, n, i, j⟩ := Cocone.exists_union l m
-  obtain ⟨_, X, t, rfl⟩ := K.exists_sat (K.has_mono k n j)
-  obtain ⟨Q, f, q, _, e⟩ := Cocone.exists_move (U := factor C) (·.2.2) h n i
-  refine .of_spectator q p (X := push (inv (Q ◁ u ≫ f)) X) ?_ ?_
-  · rw [← dist_chart ((K.φ s n).pull (Q ◁ u ≫ f)), Chart.pull_apply, push_push, IsIso.inv_hom_id, push_id, Chart.pull_apply, ← push_push, ← up_push, e]
-    exact (dist_triangle _ Y _).trans_lt (add_comm δ r ▸ add_lt_add_of_lt_of_le (lt_min_iff.1 d').1 d)
-  · rw [size_push, ← K.ht_eq s n t]; linarith [min_le_right δ (δ * x.exp)]
 
 theorem Completion.exists_placed (q : Spectator Q) (X : SumSubobject (Q ⊗ W) κ) (R) :
     ∃ m Y, K.Has m Y ∧ dist Y ((K.φ l h).pull u R) = dist X (up Q R) ∧ ht Y ≤ -dgr X := by
@@ -57,22 +40,6 @@ include h
 
 theorem up (Q : TameSeq C ξ) : Λ.SumTo (F := Q ⊗ F) (fun n => up (Q.obj n) (R n)) (Bridge.push (μ Λ.lim Q F) (up _ Y)) :=
   (congrArg _ ((pushHom _).map_reindex ..)).mpr (((Λ.sumTo_top (F := Q)).tensor h).reindex (.punitProd κ))
-
-theorem eventually_hasNearbySubobjectOfBoundedHeight (k : HasNearbySubobjectOfBoundedHeight Y x r c δ) : ∀ᶠ n in hyperfilter ℕ, HasNearbySubobjectOfBoundedHeight (R n) (x + ξ n) r c δ := by
-  obtain ⟨M, b, u, v, X, d, g⟩ := k
-  obtain ⟨Q, ⟨e⟩⟩ := Λ.exists_iso b
-  have q := im_epi e.hom ▸ isQuot_im (ev_unit_inj e.hom)
-  rw [← adds_iso rank e.hom] at u
-  rw [← q.h₀_eq (isQuot_top M) (sat_bot b _), ← q.h₁_eq (isQuot_top M) (sat_bot b _)] at v
-  rw [← dist_push_iso (e.inv ▷ _), push_whisker_up, ← dist_push_iso (μ Λ.lim Q F)] at d
-  obtain ⟨X', s, -, d', g'⟩ := exists_saturation (Bridge.push (μ Λ.lim Q F) (Bridge.push (e.inv ▷ _) X))
-  obtain ⟨Z, z⟩ := Λ.exists_best s
-  filter_upwards [((Λ.tendsto_rank_obj Q).dist tendsto_const_nhds).eventually_lt_const u,
-    (((Λ.tendsto_h₀ Q 0).add (Λ.tendsto_h₁ Q 0)).div_const _).eventually_lt_const v,
-    (z.lim.tendsto_dist (h.up Q)).eventually_lt_const ((dist_triangle_left ..).trans_lt (by rw [d', zero_add]; exact d)),
-    (z.tendsto_rescaled_degree.neg.div_const x.exp).eventually_lt_const (lt_of_le_of_lt (by gcongr; simpa only [size_push] using g') g)] with n u v d g
-  rw [add_comm x, HasNearbySubobjectOfBoundedHeight, Real.exp_add]
-  exact ⟨_, Q.2.1 n, u, by simpa [← add_div, div_div] using v, Z n, d, by simpa [neg_div, div_div] using g⟩
 
 theorem exists_spectator (k : ∀ δ > 0, ∀ᶠ n in hyperfilter ℕ, HasNearbySubobjectOfBoundedHeight (R n) (x + ξ n) r c δ) :
     ∃ Q X, Spectator Q ∧ dist X (Bridge.up Q Y) ≤ r ∧ -dgr X ≤ c * x.exp := by

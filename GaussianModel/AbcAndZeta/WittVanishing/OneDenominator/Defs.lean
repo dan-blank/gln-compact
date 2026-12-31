@@ -34,8 +34,6 @@ omit [NumberField F]
 
 theorem k_pos : 0 < D.k := D.mul_lt.pos
 
-theorem one_le_k : (1 : ℝ) ≤ D.k := mod_cast D.k_pos
-
 theorem c_pos : 0 < D.c := (D.denomExponent_mem _).1
 
 theorem c_lt : D.c < D.k := (Nat.le_mul_of_pos_left _ D.g_pos).trans_lt D.mul_lt

@@ -21,9 +21,6 @@ private theorem card_of_bijective [Nontrivial R] (f : R →+* S) {e : ι → S} 
 
 theorem IsFrobBasis.flat [AddPow R Q] (h : IsFrobBasis Q e) : (AddPow.hom R Q).Flat := flat_of_bijective _ h
 
-theorem IsFrobBasis.card_eq [AddPow R Q] [Nontrivial R] {e' : κ → R} (h : IsFrobBasis Q e) (h' : IsFrobBasis Q e') :
-    Fintype.card ι = Fintype.card κ := card_of_bijective (AddPow.hom R Q) h h'
-
 private theorem bijective_comp {T : Type*} [CommRing T] (f : R →+* S) (g : S →+* T) {e : ι → S} {e' : κ → T}
     (h : Function.Bijective fun c : ι → R => ∑ i, f (c i) * e i) (h' : Function.Bijective fun c : κ → S => ∑ i, g (c i) * e' i) :
     Function.Bijective fun c : κ × ι → R => ∑ i, g.comp f (c i) * (g (e i.2) * e' i.1) := by
@@ -117,10 +114,5 @@ theorem IsFrobBasis.exists_dual [IsNoetherianRing R] [F : FFinite R p] (h : IsFr
   · rw [mul_assoc, show s * c i = 0 from congrFun (ker c z) i, mul_zero]
   · obtain ⟨c, hc⟩ := coker a
     exact ⟨s • c, by rw [← frobComb_apply, map_smulₛₗ, hc]; simp only [AddPow.hom_apply, smul_eq_mul]; ring⟩
-
-theorem IsPBasis.exists_dual [DecidableEq ι] [IsNoetherianRing R] [FFinite R p] (h : IsPBasis p fun i => algebraMap R S (e i)) :
-    ∃ s ∈ T, ∀ n, Nonempty (FrobDual (p ^ n) (smallMonomial (Q := p ^ n) e) s) := by
-  obtain ⟨s, hs, ⟨D⟩⟩ := IsFrobBasis.exists_dual (S := S) (p := p) (e := ratioMonomial (Q := p) e 1) T (by simpa [map_smallMonomial] using h)
-  exact ⟨s ^ 2, pow_mem hs 2, by simpa using D.iterate⟩
 
 end RamanujanBound

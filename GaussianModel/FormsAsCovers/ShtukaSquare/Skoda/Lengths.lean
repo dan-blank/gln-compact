@@ -66,10 +66,6 @@ theorem Loses.trans {r r'} (h : Loses 𝓒 Λ b l M U r) (k : Loses 𝓒 Λ b l'
 
 end
 
-theorem exists_frame_apt_single [Countable I] (U : I → Finset F) : ∃ f : Frame, ∀ c : I → F, c ⫫ f → Apt (single c) U :=
-  (exists_frame fun i (x : U i) => x.1).imp fun _ l _ a =>
-    ⟨fun i _ e x n => Finset.mem_singleton.1 e ▸ ((((l.of_frame a).apply i).symm.apart_apply_dependent i).apply ⟨x, n⟩).symm⟩
-
 def fresh (c : I → F) : Filter 𝔖 := .ofCountableInter {S | ∃ f : Frame, ∀ g : 𝔖, g • c ⫫ f → g ∈ S}
   (fun S n h => by
     have := n.to_subtype
@@ -83,20 +79,11 @@ def Takes (𝓒 : Counter K F 𝒰) (c : I → F) (M N : I → Finset F) : Prop 
 
 theorem Takes.trans (h : Takes 𝓒 c M N) (k : 𝓒.Sub N N') : Takes 𝓒 c M N' := Eventually.mono h fun _ l => l.trans k
 
-theorem Takes.finsetSup {ι : Type} {S : Finset ι} {M : ι → I → Finset F} (h : ∀ i ∈ S, Takes 𝓒 c (M i) N) : Takes 𝓒 c (S.sup M) N :=
-  Finset.sup_induction (p := (Takes 𝓒 c · N)) (Eventually.of_forall fun _ => .of_le fun _ => by simp)
-    (fun _ a _ b => (Eventually.and a b).mono fun _ k => by rw [mul_sup']; exact k.1.sup k.2) h
-
 variable [Countable I]
 
 instance (c : I → F) : (fresh c).NeBot := ⟨fun e => let ⟨f, h⟩ : ∅ ∈ fresh c := e ▸ mem_bot; let ⟨g, a⟩ := exists_apart_copy c f; h g a⟩
 
-theorem eventually_apt_single_smul (c : I → F) (U : I → Finset F) : ∀ᶠ g in fresh c, Apt (single (g • c)) U := (exists_frame_apt_single U).imp fun _ h _ => h _
-
 @[simp] theorem takes_one : Takes 𝓒 1 M N ↔ 𝓒.Sub M N := by simp [Takes]
-
-theorem Takes.loses (h : Takes 𝓒 c M N) (q : IsPower b l c) (p : 0 < Λ) : Loses 𝓒 Λ b l M N 0 :=
-  let ⟨_, k, a⟩ := (Eventually.and h (eventually_apt_single_smul c (M ⊔ N))).exists; beyond_eq_zero p k.le ▸ .of p (fun i => (q i).smul _) a
 
 namespace Graded
 variable (𝓦 : Graded 𝓒)
@@ -116,45 +103,18 @@ theorem le_copy (g : I → 𝔖) (s) : 𝓒.Sub (𝓦.W s) (g • 𝓦.W s) := b
 
 variable {𝓦}
 
-theorem sub_smul (h : 𝓒.Sub (single c) (𝓦.W a)) (g : 𝔖) : 𝓒.Sub (single (g • c)) (𝓦.W a) :=
-  (copy_single (fun _ => g) c ▸ h.copy fun _ => g).trans (𝓦.copy _ _)
-
 theorem sub_power (h : 𝓒.Sub (single b) (𝓦.W a)) (q : IsPower b l c) : 𝓒.Sub (single c) (𝓦.W (l * a)) :=
   q.induction (P := fun l c => 𝓒.Sub (single c) (𝓦.W (l * a))) (𝓦.one _) fun l c g k o => by
     rw [map_mul, Nat.succ_mul]; exact 𝓦.mul k ((copy_single g b ▸ h.copy g).trans (𝓦.copy _ _)) o
-
-theorem sub_times (h : 𝓒.Sub N (𝓦.W s)) (a : Apt N X) : 𝓒.Sub (X * N) (𝓦.times X s) :=
-  (h.trans (𝓦.le_copy _ _)).mul_left a (exists_separatedFamilies_smul ..).choose_spec
-
-theorem times_sub (h : 𝓒.Sub X (𝓦.W a)) : 𝓒.Sub (𝓦.times X s) (𝓦.W (a + s)) := 𝓦.mul h (𝓦.copy _ _) (exists_separatedFamilies_smul ..).choose_spec.symm
-
-theorem exists_times (𝓦 : Graded 𝓒) (X U s) : ∃ V, 𝓒.Sub V (𝓦.W s) ∧ Apt V X ∧ Apt V U ∧ 𝓒.Sub (𝓦.times X s) (X * V) :=
-  let ⟨g, a⟩ := exists_separatedFamilies_smul (𝓦.W s) (X ⊔ U)
-  ⟨_, 𝓦.copy g s, (separatedFamilies_sup_right.1 a).1, (separatedFamilies_sup_right.1 a).2, ((𝓦.copy _ _).trans (𝓦.le_copy g s)).mul_left (exists_separatedFamilies_smul ..).choose_spec (separatedFamilies_sup_right.1 a).1⟩
-
-theorem times_mono (h : 𝓒.Sub M N) (l : s ≤ s') : 𝓒.Sub (𝓦.times M s) (𝓦.times N s') :=
-  let ⟨_, v, a, b, k⟩ := 𝓦.exists_times M N s; (k.trans (h.mul_right a.symm b.symm)).trans (sub_times (v.trans (𝓦.mono l)) b)
 
 end
 
 variable {𝓦}
 
-theorem takes_times (h : Takes 𝓒 c M N) : Takes 𝓒 c (𝓦.times M s) (𝓦.times N s) := by
-  filter_upwards [h, eventually_apt_single_smul c M, eventually_apt_single_smul c (𝓦.times M s)] with g h a b
-  obtain ⟨V, v, o, o', k⟩ := 𝓦.exists_times M (N ⊔ single (g • c)) s
-  exact (k.mul_left b.symm (by apt)).trans (mul_assoc _ M V ▸ (h.mul_right (by apt) (by apt)).trans (sub_times v (by apt)))
-
-theorem takes (h : 𝓒.Sub (single c) (𝓦.W a)) : Takes 𝓒 c X (𝓦.times X a) := (eventually_apt_single_smul c X).mono fun g o => o.commute.eq ▸ sub_times (sub_smul h g) o
-
-theorem takes_W (h : 𝓒.Sub (single c) (𝓦.W a)) (k : 𝓒.Sub X (𝓦.W s)) (l : s + a ≤ s') : Takes 𝓒 c X (𝓦.W s') := (takes h).trans ((times_sub k).trans (𝓦.mono l))
-
 end Graded
 
 namespace Filtration
 variable {𝓦 : Graded 𝓒} (𝔞 : Filtration 𝓦)
-
-theorem takes (i a) (c) (h : c ∈ 𝔞.sec i a) (j r) : Takes 𝓒 c (𝔞.X j r) (𝔞.X (j + i) (r + a)) := (eventually_apt_single_smul c (𝔞.X j r)).mono fun g o =>
-  o.commute.eq ▸ 𝔞.mul (.refl _) ((copy_single (fun _ => g) c ▸ Counter.Sub.copy h fun _ => g).trans (𝔞.copy _ _ _)) o.symm
 
 omit [Countable I] in
 theorem mono {j j' t t'} (l : j' ≤ j) (k : j + t ≤ j' + t') : 𝓒.Sub (𝔞.X j t) (𝔞.X j' t') := by

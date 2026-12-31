@@ -27,15 +27,6 @@ variable {𝔹 m} {l : Filter I} {b : I → ℕ} {B : ∀ i, Mod Λ (V i)} {w : 
 theorem Below.total {b w} (h : 𝔹.Below b θ w m) : w 1 0 ≤ m 1 0 + θ := by
   simpa [rate_apply] using h (rate (.proj 0) 1) fun v k => by simpa [rate_apply] using k.total_nonneg 1 0
 
-theorem HasSubbands.below {b w} {s : ℝ} (h : 𝔹.HasSubbands) (two : 2 ≤ b) (gen : 𝔹.IsGeneric b w) (ref : 𝔹.IsGeneric b m) (s0 : 0 ≤ s) (D0 : 0 ≤ D)
-    (θ0 : 0 ≤ θ) (thick : ∀ e, s * w 1 e ≤ D * m 1 e + θ) : 𝔹.Below b θ (s • w) (D • m) := fun f range => by
-  refine le_of_forall_pos_le_add fun δ δ0 => ?_
-  obtain ⟨ε, ε0, small⟩ := exists_pos_mul_lt δ0 (s * w 1 0 + D * m 1 0)
-  obtain ⟨e, t, mem, near⟩ := h b two f range ε ε0
-  simp only [map_smul, smul_eq_mul]
-  linarith [mul_le_mul_of_nonneg_left (le_of_abs_le (near w gen 1 le_rfl)) s0, mul_le_mul_of_nonneg_left (neg_le_of_abs_le (near m ref 1 le_rfl)) D0,
-    mul_le_mul_of_nonneg_left (thick e) mem.1, mul_le_mul_of_nonneg_left mem.2 θ0]
-
 theorem IsWeight.dominated (ref : 𝔹.IsWeight m) {b c c' : ℕ} (two : 2 ≤ b) (le : c ≤ b) (le' : c' ≤ b) {w : ℕ → Λ → ℝ}
     (thick : 𝔹.Below b θ ((b : ℝ) • w) (D • fun c => m (min c b))) {L L' : (Λ → ℝ) →L[ℝ] ℝ} {s : ℝ} (C0 : 0 < C)
     (pos : ∀ v, 𝔹.IsGeneric b v → rate L c v - rate L' c' v + s * v 1 0 ∈ Set.Icc 0 (C * v 1 0)) :

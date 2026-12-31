@@ -13,6 +13,4 @@ def IsIrreducibleCover {F : Type} [Field F] [NumberField F] (α : HeightOneSpect
 
 def TrueCovers : Prop := ∀ (F : Type) [Field F] [NumberField F] (α : HeightOneSpectrum (𝓞 F) → Multiset ℂ), OnAlgebra α → IsIrreducibleCover α
 
-def TrueRationalCovers : Prop := Transfer → ∀ α, OnMatrices α → IsIrreducibleCover α
-
 end SteinbergForms.Statement

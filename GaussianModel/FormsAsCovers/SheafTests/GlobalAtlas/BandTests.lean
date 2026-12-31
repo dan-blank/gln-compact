@@ -57,9 +57,6 @@ theorem strict_concave (U : Flat.IsUnits c) (V : IsChains d) (fin : ∀ p ∈ S,
 
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N]
 
-theorem Charts.alone {τ} (K : Charts S c τ N) {f : Lattices n N → ℝ} {j} (l : ∀ z p, f z ≠ 0 → 0 < (K.patch j).e p → |spot z - spot (K.point j p)| < Real.log 2) :
-    K.atlas.Alone j f := fun _ p a b z => K.point_eq a b (l _ p z b)
-
 variable (K : Charts S c (fun p => graph (d p)) N) (V : IsChains d) (fin : ∀ p ∈ S, (d p).z = 0 ∨ (d p).mirror.z = 0)
   (trop : ∀ p ∈ S, Tropical (c p) (graph (d p)))
 include V trop

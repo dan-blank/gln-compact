@@ -148,19 +148,6 @@ instance : IsProbeSpace (U ⊔ V) := ⟨inferInstance, fun z _ h => by
   rw [map_add]; exact Submodule.add_mem_sup (shift_mem z m) (shift_mem z n)⟩
 instance (e : S.N) : IsProbeSpace e.ideal := ⟨inferInstance, by rintro z _ ⟨a, rfl⟩; exact ⟨_, N.mul_shift e a z⟩⟩
 
-theorem span {s : Set E} (f : s.Finite) (h : ∀ x ∈ s, ∃ u, mul x u = x) : IsProbeSpace (span s) := by
-  refine ⟨?_, fun z _ => shift_mem_span z⟩
-  choose u hu using h
-  have := f.to_subtype
-  refine Submodule.finiteDimensional_of_le (S₂ := ⨆ x : s, (u x x.2).ideal.map (mul x.1)) (Submodule.span_le.2 ?_)
-  rintro _ ⟨x, m, z, rfl⟩
-  exact Submodule.mem_iSup_of_mem ⟨x, m⟩ ⟨_, shift_mem z (N.self_mem_ideal _), (mul_shift z x (u x m)).trans (by rw [hu])⟩
-
-theorem span_lists {s : Set (I → S.N)} (f : s.Finite) (h : ∀ x ∈ s, (Set.range x).Finite) : IsProbeSpace (Probe.span s) := span f fun x m => by
-  have := FiniteDimensional.span_of_finite ℝ (h x m)
-  obtain ⟨u, c, k⟩ := N.exists_central (Submodule.span ℝ (Set.range x))
-  exact ⟨u, funext fun i => (c.comm _).symm.trans (k _ (Submodule.subset_span ⟨i, rfl⟩))⟩
-
 instance pi [Finite I] (U : ∀ i, Submodule ℝ (M i)) [∀ i, IsProbeSpace (U i)] : IsProbeSpace (Submodule.pi Set.univ U) :=
   ⟨Module.Finite.iff_fg.2 (Submodule.fg_pi fun _ => Module.Finite.iff_fg.1 (finite S)), fun z _ h i m => shift_mem z (h i m)⟩
 

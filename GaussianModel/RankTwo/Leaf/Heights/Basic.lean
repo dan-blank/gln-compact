@@ -40,8 +40,6 @@ variable (G : Graded F)
 theorem prod (h : G.Size b A) (k : G.Size b' B) : G.Size (b + b') fun z => (A z).prod (B z) := G.inf (G.comap _ h) (G.comap _ k)
 theorem sup (h : G.Size b A) (k : G.Size b' A') : G.Size (b + b') fun z => A z ⊔ A' z := by simpa only [Lin.Sub.sup_eq_map] using G.map _ (G.prod h k)
 theorem inf_const (h : G.Size b A) (X) : G.Size b fun z => A z ⊓ X := by simpa using G.inf h (G.const X)
-theorem sup_const (h : G.Size b A) (X) : G.Size b fun z => A z ⊔ X := by simpa using G.sup h (G.const X)
-
 theorem finsetInf {s : Finset β} {b : β → ℝ} {A : β → Pt → F.Sub ι} (h : ∀ a ∈ s, G.Size (b a) (A a)) : G.Size (∑ a ∈ s, b a) fun z => s.inf (A · z) := by
   induction s using Finset.cons_induction with
   | empty => exact G.const _
@@ -119,10 +117,6 @@ theorem tendsto : 𝓕.Fn A → Tendsto (fun z => rk (A z)) generic (𝓝 (rank 
 theorem tendsto_excess₂ (h : 𝓕.Fn A) (k : 𝓕.Fn A') : Tendsto (fun z => exc (A z) (A' z)) generic (𝓝 ((rank fun z => A z ⊔ A' z) - rank A')) :=
   (h.sup k).tendsto.sub k.tendsto
 
-theorem tendsto_dist (h : 𝓕.Fn A) (k : 𝓕.Fn A') :
-    Tendsto (fun z => dist (A z) (A' z)) generic (𝓝 ((rank fun z => A z ⊔ A' z) - rank fun z => A z ⊓ A' z)) := by
-  simpa only [dist_eq_rk] using (h.sup k).tendsto.sub (h.inf k).tendsto
-
 theorem near (h : 𝓕.Fn A) (p : 0 < η) : ∀ᶠ z in generic, |rk (A z) - rank A| ≤ η := h.tendsto (Metric.closedBall_mem_nhds _ p)
 theorem rank_le (h : 𝓕.Fn A) (l : ∀ᶠ z in generic, rk (A z) ≤ c) : rank A ≤ c := le_of_tendsto h.tendsto l
 theorem le_rank (h : 𝓕.Fn A) (l : ∀ᶠ z in generic, c ≤ rk (A z)) : c ≤ rank A := ge_of_tendsto h.tendsto l
@@ -169,10 +163,6 @@ theorem on_zeros (v x ε) : On 𝒜.sites (𝒜.zeros v x ε) := by
 theorem on_polys (v c) : On 𝒜.sites (𝒜.polys v c) := by
   obtain ⟨_, _, _, _, e, P, h⟩ := 𝒜.model
   rw [← e.on_iff, h.polys, ← h.sites]; exact P.on_polys
-
-theorem on_mulBy (v v' x ε) : On 𝒜.sites (𝒜.mulBy v v' x ε).graph := by
-  obtain ⟨_, _, _, _, e, P, h⟩ := 𝒜.model
-  rw [← e.on_iff, h.mulBy, ← h.sites]; exact P.on_oper (.mul (.root (.adm _)))
 
 theorem rk_zeros (p : 0 ≤ ε) (l : ε ≤ v) : rk (𝒜.zeros v x ε) = v - ε := by
   obtain ⟨_, _, _, _, e, P, h⟩ := 𝒜.model

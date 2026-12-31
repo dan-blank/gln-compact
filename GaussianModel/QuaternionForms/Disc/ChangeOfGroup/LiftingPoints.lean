@@ -128,21 +128,6 @@ theorem exists_amalgam : ∃ p : Pt (RTensor₂ c (𝒪.ofConst F')), ∀ {E : T
   · rw [Point.eqAt_comap, Point.eqAt_comap] at f
     simpa [u, x, h.comm, ← S.int_mul] using congr($f (S.int (π σ)⁻¹ a))
 
-theorem exists_orbit : ∃ p : Pt (RTensor₂ c (𝒪.ofConst F')), ∀ {E : Type} [VField E] {e : Const F' →ᵣ 𝒪 E} (β : B →ᵣ 𝒪 E) (x : Point e),
-    β.pt = y.pt → (∀ a, x (φ a) = β (z a)) → ∃ (σ : D') (χ : RTensor₂ c (𝒪.ofConst F') →ᵣ 𝒪 E), π σ = 1 ∧ χ.pt = p ∧
-      (∀ b, χ (RTensor₂.inl _ _ b) = β b) ∧ ∀ a, χ (RTensor₂.inr _ _ a) = x (S'.int σ a) := by
-  refine (exists_amalgam Δ' h z k y d).imp fun p H E _ e β x l m => ?_
-  obtain ⟨E', _, j, χ, rfl, f, g⟩ := H β l
-  have o a : β (c a) = e a := let ⟨b, f⟩ := h.fixed (a := 𝒪.ofConst F' a) (by simp); by rw [← k _ _ f, ← m, f, x.const]
-  rw [← ((β.comp z).pt_eq_iff_depth (y.comp z)).1 (congrArg (Pt.comap z) l), ← show x.hom.comp φ = β.comp z from NHom.ext m,
-    φ.depth_comp _ (.inl h.depth_ne_top)] at d
-  obtain ⟨σ, n, s⟩ := Δ'.exists_move h.nearQuot (x := ⟨χ.comp (RTensor₂.inr _ _), by simp [f, o]⟩) (y := x.map j.int)
-    (by simpa [Point.depth, NHom.depth_comp] using left_ne_zero_of_mul d) (by simp [f, g, m])
-  replace o a : β (c a) = (S'.move σ x).hom (𝒪.ofConst F' a) := by simp [o]
-  refine ⟨σ, RTensor₂.lift _ _ o, n, ?_, by simp, by simp⟩
-  rw [← Pt.pt_int_comp _ j]; congr 1
-  exact RTensor₂.hom_ext (by simp [f]) fun a => by simpa using congr($s a).symm
-
 omit Δ' h k d [HasConst B]
 
 @[instance_reducible] def pairs : NRing (𝒪 E × 𝒪 E') where
@@ -156,40 +141,6 @@ attribute [local instance] pairs
 def both (f : B →ᵣ 𝒪 E) (g : B →ᵣ 𝒪 E') : B →ᵣ 𝒪 E × 𝒪 E' := ⟨f.toRingHom.prod g.toRingHom, by simp⟩
 
 @[simp] theorem both_apply (f : B →ᵣ 𝒪 E) (g : B →ᵣ 𝒪 E') (a) : both f g a = (f a, g a) := rfl
-
-def IsGraph (k : Const F' →ᵣ 𝒪 E × 𝒪 E') (Γ : NSubring (𝒪 E × 𝒪 E')) : Prop := ∀ a ∈ Γ, k.Moves a ∧ ∀ s, lenTo s (a.1 : E) = lenTo s (a.2 : E')
-
-omit [VComplete F'] in
-theorem IsGraph.exists_maximal {k : Const F' →ᵣ 𝒪 E × 𝒪 E'} {Γ} (g : IsGraph k Γ) : ∃ M, Γ ≤ M ∧ Maximal (IsGraph k) M :=
-  zorn_le_nonempty₀ {Γ | IsGraph k Γ} (fun c s l Γ m => by
-    have : Nonempty c := ⟨⟨Γ, m⟩⟩
-    have k {a} := Subring.mem_iSup_of_directed (S := fun Γ : c => Γ.1.toSubring) (x := a) l.directedOn.directed_val
-    exact ⟨⟨_, fun g _ m => k.2 ((k.1 m).imp fun Γ => Γ.1.smul_mem' g)⟩, fun a m => (k.1 m).elim fun Γ => s Γ.2 a, fun Γ m _ n => k.2 ⟨⟨Γ, m⟩, n⟩⟩) Γ g
-
-include Δ' h in
-theorem mem_maximal {e : Const F' →ᵣ 𝒪 E} {e' : Const F' →ᵣ 𝒪 E'} {Γ} (g : Maximal (IsGraph (both e e')) Γ) (x : Point e) (x' : Point e')
-    (d : x.depth ≠ 0) (m : ∀ a, (x (φ a), x' (φ a)) ∈ Γ) : ∃ σ, π σ = 1 ∧ ∀ a, (S'.move σ x a, x' a) ∈ Γ := by
-  let c := (both e e').codRestrict Γ fun a => let ⟨b, f⟩ := h.fixed (a := 𝒪.ofConst F' a) (by simp); by simpa [f] using m b
-  have v : c.Serves := NHom.serves_iff.2 fun a f => by
-    obtain ⟨_, b, ⟨θ, rfl⟩, p, k⟩ := (g.1 _ a.2).1 f
-    refine ⟨θ, c θ * a * c ↑θ⁻¹, θ.isUnit, (NHom.apart_iff (φ := Γ.incl) Subtype.val_injective).1 ?_, by simp [mul_assoc, ← map_mul]⟩
-    change both e e' θ * a * both e e' ↑θ⁻¹ ⫫ f
-    rwa [k, mul_assoc, ← map_mul, θ.mul_inv, map_one, mul_one]
-  have := v.hasConst
-  let β : Γ →ᵣ 𝒪 E := NHom.comp ⟨.fst _ _, fun _ _ => rfl⟩ Γ.incl
-  let β' : Γ →ᵣ 𝒪 E' := NHom.comp ⟨.snd _ _, fun _ _ => rfl⟩ Γ.incl
-  obtain ⟨p, H⟩ := exists_orbit Δ' h (c := c) (((both x.hom x'.hom).comp φ).codRestrict Γ m)
-    (fun a b f => Subtype.ext (show (x (φ b), x' (φ b)) = (e a, e' a) by simp [f])) β
-    ((φ.depth_comp x.hom (.inl h.depth_ne_top)).trans_ne (mul_ne_zero d h.depth_ne_zero))
-  obtain ⟨σ, χ, n, rfl, l, r⟩ := H β x rfl fun _ => rfl
-  obtain ⟨σ', χ', n', s, l', r'⟩ := H β' x' (Pt.ext (funext₂ fun s a => ((g.1 _ a.2).2 s).symm)) fun _ => rfl
-  have G : IsGraph (both e e') (both χ χ').range := by
-    rintro _ ⟨a, rfl⟩
-    refine ⟨?_, fun r => congr(($s).lenTo r a).symm⟩
-    convert ((v.trans (RTensor₂.serves_inl c (VField.serves (E := F')))).moves a).map (both χ χ')
-    exact NHom.ext fun b => (Prod.ext (l _) (l' _)).symm
-  exact ⟨σ'⁻¹ * σ, by simp [n, n'], fun a => g.2 G (fun b m => ⟨RTensor₂.inl _ _ ⟨b, m⟩, Prod.ext (l _) (l' _)⟩)
-    ⟨RTensor₂.inr _ _ (S'.int σ'⁻¹ a), by simp [r, r', ← S'.int_mul]⟩⟩
 
 end Change
 
@@ -225,23 +176,6 @@ theorem exists_lift (Δ' : Disc S') (h : S'.IsQuot S φ π) (r : ConstResidue F)
       exact ⟨(RTensor₂.lift _ _ o).pt, Pt.pt_mem_above.2 ⟨j, by simp [l]⟩, by simpa [l, u] using H⟩
   obtain ⟨j, g⟩ := Pt.exists_ground a
   exact ⟨_, _, inferInstance, j, _, fun i => (ConfigurationRing.var F' i).map (p.hom.comp u), by simpa [← g] using m⟩
-
-attribute [local instance] pairs in
-theorem lift_unique (Δ' : Disc S') (h : S'.IsQuot S φ π) (χ : ConfigurationRing F ι →ᵣ ConfigurationRing F' ι) (k : ∀ i a, χ (ConfigurationRing.var F i a) = ConfigurationRing.var F' i (φ a))
-    {p q : Pt (ConfigurationRing F' ι)} (d : ∀ i, (ConfigurationRing.var F' i).depthAt p ≠ 0) (l : p.comap χ = q.comap χ) :
-    ∃ σ : ι → D', (∀ i, π (σ i) = 1) ∧ q = p.comap (ConfigurationRing.lift fun i => S'.move (σ i) (ConfigurationRing.var F' i)) := by
-  obtain _ | ⟨⟨i⟩⟩ := isEmpty_or_nonempty ι
-  · exact ⟨1, by simp, ConfigurationRing.eq_of_depth (by simp)⟩
-  rw [Pt.comap_eq, Pt.comap_eq] at l
-  obtain ⟨Γ, s, g⟩ := IsGraph.exists_maximal (k := both (p.hom.comp (ConfigurationRing.base F' ι)) (q.hom.comp (ConfigurationRing.base F' ι)))
-      (Γ := ((both p.hom q.hom).comp χ).range) <| by
-    rintro _ ⟨a, rfl⟩
-    exact ⟨(ConfigurationRing.serves_base.moves (χ a)).map (both p.hom q.hom), fun s => congr(($l).lenTo s a)⟩
-  choose σ n m using fun i => mem_maximal Δ' h g ((ConfigurationRing.var F' i).map p.hom) ((ConfigurationRing.var F' i).map q.hom) (d i) fun a => s ⟨ConfigurationRing.var F i a, by simp [k]⟩
-  let Q := Γ.toSubring.comap (both (p.hom.comp (ConfigurationRing.lift fun i => S'.move (σ i) (ConfigurationRing.var F' i))) q.hom).toRingHom
-  replace m i a : ConfigurationRing.var F' i a ∈ Q := by simpa [Q] using m i a
-  have all a : a ∈ Q := RTensor.mem (c := fun _ : ι => 𝒪.ofConst F') (fun a => show ConfigurationRing.base F' ι a ∈ Q from (ConfigurationRing.var F' i).const a ▸ m i _) m a
-  exact ⟨σ, n, Pt.ext (funext₂ fun s a => by simpa using ((g.1 _ (all a)).2 s).symm)⟩
 
 end Disc
 end QuaternionForms

@@ -58,12 +58,6 @@ theorem corank_mem_Icc (F : L.Sheaf ι) (v) : P.layerCorank s t F v ∈ Icc (0 :
 theorem integrable_corank₂ (F : L.Sheaf ι) (ν : Measure L.Place) [IsFiniteMeasure ν] : Integrable (P.layerCorank s t F) ν :=
   .of_mem_Icc _ _ (by fun_prop) (.of_forall (P.corank_mem_Icc hs ht F))
 
-theorem layerCorank_anti (l : F ≤ G) (v) : P.layerCorank s t G v ≤ P.layerCorank s t F v := by
-  have p := order_nonneg P.J v
-  simp only [layerCorank_eq, lenTo_sub _ v (mul_nonneg hs p) (by nlinarith : _ ≤ (s + t) * order P.J v)]
-  gcongr _ - ?_ / _
-  exact integral_mono (integrableOn_sub_tail ..) (integrableOn_sub_tail ..) fun a => sub_le_sub_left (tail_anti l v a) _
-
 theorem layerCorank_sheaf (p : 0 < order P.J v) {X : L.Sub ι} (x : Bdl X) : P.layerCorank s t (sheaf X) v = Nat.card ι - rk X := by
   rw [layerCorank_eq, lenTo_sheaf x v (by positivity), lenTo_sheaf x v (by positivity)]; field_simp; ring
 

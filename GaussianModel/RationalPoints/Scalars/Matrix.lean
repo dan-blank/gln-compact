@@ -86,9 +86,6 @@ theorem act_app_comm (f : Matrix κ ι k) (g : Mat ι' κ') (x : ι → ι' → 
 
 theorem scalarComp_eq_mul {ι' : Type} [Fintype ι'] (g : Matrix μ ι' k) (f : Matrix ι' ι k) : scalarComp g f = g * f := ext_act (by simp [act_mul])
 theorem kroneckerOneRight_eq [Finite α] [DecidableEq α] (f : Matrix κ ι k) : kroneckerOneRight α f = f ⊗ₖ 1 := ext_act (by simp [act_kronecker])
-theorem kroneckerOneLeft_eq [Finite α] [DecidableEq α] (f : Matrix κ ι k) : kroneckerOneLeft α f = 1 ⊗ₖ f := ext_act (by simp [act_kronecker])
-theorem kronecker_eq [Finite κ'] (f : Matrix κ ι k) (g : Matrix κ' ι' k) : f ⊗ₖ g = scalarComp (kroneckerOneRight κ' f) (kroneckerOneLeft ι g) := ext_act (by simp [act_kronecker])
-
 end Points
 
 namespace Lin.Sub
@@ -107,23 +104,12 @@ theorem scalarComap_smul {a : k} (h : a ≠ 0) : Y.scalarComap (a • f) = Y.sca
 theorem scalarMap_smul {a : k} (h : a ≠ 0) : X.scalarMap₂ (a • f) = X.scalarMap₂ f := eq_of_forall_ge_iff fun _ => by simp only [scalarMap_le_iff_le_scalarComap, scalarComap_smul _ _ h]
 theorem act_mem_scalarMap {X : L.Sub ι} {x} (h : x ∈ X) : act f x ∈ X.scalarMap₂ f := ⟨x, h, rfl⟩
 theorem le_scalarComap_scalarMap : X ≤ (X.scalarMap₂ f).scalarComap f := (scalarMap_galoisConnection f).le_u_l X
-theorem scalarMap_scalarComap_le : (Y.scalarComap f).scalarMap₂ f ≤ Y := (scalarMap_galoisConnection f).l_u_le Y
-theorem scalarMap_add_le_sup (g : Matrix κ ι k) : X.scalarMap₂ (f + g) ≤ X.scalarMap₂ f ⊔ X.scalarMap₂ g :=
-  scalarMap_le_iff_le_scalarComap.2 fun _ h => mem_scalarComap.2 (mem_sup.2 ⟨_, act_mem_scalarMap f h, _, act_mem_scalarMap g h, by simp⟩)
-
-theorem scalarMap_finsetSup {β : Type*} (s : Finset β) (X : β → L.Sub ι) : (s.sup X).scalarMap₂ f = s.sup fun a => (X a).scalarMap₂ f := by
-  induction s using Finset.cons_induction <;> simp [scalarMap_sup, *]
-theorem scalarComap_finsetInf {β : Type*} (s : Finset β) (Y : β → L.Sub κ) : (s.inf Y).scalarComap f = s.inf fun a => (Y a).scalarComap f := by ext; simp
-theorem scalarComap_inter (Y : α → L.Sub κ) : (inter Y).scalarComap f = inter fun a => (Y a).scalarComap f := by ext; simp
-
 theorem act_mem {X : L.Sub α} {x : ι → α → L.M} (h : ∀ i, x i ∈ X) (b : κ) : (fun a => act f (x · a) b) ∈ X := by
   have := Fintype.ofFinite ι
   convert sum_mem (t := .univ) fun i _ => X.smul_mem (f b i) (h i); simp [act_apply]
 
 theorem pow_le_scalarComap (Q : L.Sub Unit) : Q.pow ι ≤ (Q.pow κ).scalarComap f := fun _ h => mem_scalarComap.2 (mem_pow.2 (act_mem f (mem_pow.1 h)))
 theorem right_le_scalarComap (X : L.Sub α) : X.right ι ≤ (X.right κ).scalarComap (kroneckerOneRight α f) := fun _ h => by simpa using act_mem f (mem_right.1 h)
-theorem left_le_scalarComap (X : L.Sub α) : X.left ι ≤ (X.left κ).scalarComap (kroneckerOneLeft α f) := fun _ h => by simpa using act_mem f (mem_left.1 h)
-
 @[simp] theorem scalarComap_kroneckerOneRight : (Y.left α).scalarComap (kroneckerOneRight α f) = (Y.scalarComap f).left α := by ext; simp
 @[simp] theorem scalarComap_kroneckerOneLeft : (Y.right α).scalarComap (kroneckerOneLeft α f) = (Y.scalarComap f).right α := by ext; simp
 @[simp] theorem scalarComap_scalarPi (f : α → Matrix κ ι k) (Y : α → L.Sub κ) : (pi Y).scalarComap (blockSum₃ f) = pi fun a => (Y a).scalarComap (f a) := by ext; simp
@@ -143,18 +129,5 @@ theorem _root_.GaussianFoundations.Lin.Map.ofMatrix_kprod (g : Matrix κ' ι' k)
 
 theorem scalarComap_inf_pow (Q : L.Sub Unit) : Y.scalarComap f ⊓ Q.pow ι = (Y ⊓ Q.pow κ).scalarComap f ⊓ Q.pow ι := by
   rw [scalarComap_inf, inf_assoc, inf_eq_right.2 (pow_le_scalarComap f Q)]
-theorem scalarComap_tens (Z : L.Sub α) : (Y.scalarComap f).tens Z = (Y.tens Z).scalarComap (kroneckerOneRight α f) ⊓ Z.right ι := by
-  rw [tens, tens, scalarComap_inf, inf_assoc, inf_eq_right.2 (right_le_scalarComap f Z), scalarComap_kroneckerOneRight]
-theorem tens_scalarComap (Z : L.Sub α) : Z.tens (Y.scalarComap f) = Z.left ι ⊓ (Z.tens Y).scalarComap (kroneckerOneLeft α f) := by
-  rw [tens, tens, scalarComap_inf, ← inf_assoc, inf_eq_left.2 (left_le_scalarComap f Z), scalarComap_kroneckerOneLeft]
-
-theorem scalarMap_eq_scalarComap_of_inverse {f : Matrix κ ι k} {g : Matrix ι κ k} (h : ∀ x : ι → k, act g (act f x) = x) (h' : ∀ y : κ → k, act f (act g y) = y)
-    (X : L.Sub ι) : X.scalarMap₂ f = X.scalarComap g := by
-  have e (x : ι → L.M) : act g (act f x) = x := by
-    rw [← act_scalarComp, show scalarComp g f = Mat.toK k 1 from ext_act (by simpa using h)]; simp
-  have e' (y : κ → L.M) : act f (act g y) = y := by
-    rw [← act_scalarComp, show scalarComp f g = Mat.toK k 1 from ext_act (by simpa using h')]; simp
-  exact ext fun y => ⟨by rintro ⟨x, m, rfl⟩; simpa [e] using m, fun m => ⟨_, m, e' y⟩⟩
-
 end Lin.Sub
 end GaussianFoundations

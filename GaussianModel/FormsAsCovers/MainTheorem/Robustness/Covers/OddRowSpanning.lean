@@ -40,11 +40,6 @@ theorem thick_piece (π : A.Piece) (x : 3 * c.T ≤ b ∧ b ≤ c.K) {𝒢} (mem
   have := 𝔠.M.X.tower.v_pos; have := vol.pos; have := π.mem.1
   exact (key.shift mem (by grw [le, π.mem.2])).congr (A.eventually_isLargeIndexLevel.mono fun q h t => congrArg (site γ) (iSup_pos h))
 
-theorem thick_sub (j) (x : 3 * c.T ≤ b ∧ b ≤ c.K) :
-    IsThick E.Z E.Q E.f (action γ (runs E) third (A.S · |>.ρ)) {0, T} (c.thickness d k 𝔠.M.X.tower.v) fun t q => site γ (A.sub j t b q) :=
-  IsThick.sum (fun i => A.thick_piece γ (A.piece j i) x (by cases i <;> simp [piece, whole])) (fun _ _ => .id) (fun _ _ _ _ => rfl) rfl
-    (fun t q => .of_eq (by simp only [Submodule.map_id]; exact ((site γ).map_iSup _).symm)) (by simp [Numbers.thickness])
-
 abbrev row (t : ℚ) (b : ℝ) := E.clock.fst.row E.Q (A.whole.lat b) t
 
 theorem low_le (j i) (l : c.T ≤ b ∧ b ≤ c.K) (q) : (A.piece j i).Z q (b • (A.r q).Z + (A.piece j i).B q) ≤ (A.S q).Ker j ((A.r q).row (A.piece j i).s b) := by

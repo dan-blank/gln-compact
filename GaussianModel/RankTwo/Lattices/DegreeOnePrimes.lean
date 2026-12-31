@@ -69,7 +69,6 @@ theorem ideal_injective : Injective ideal := fun p q e => by
   cases p; cases q; cases v; congr
   exact IsFractionRing.ringHom_ext (A := FldInt) fun a => congrArg Subtype.val <| RingHom.congr_fun
     (PadicInt.toZModPow_eq_iff_ext (hp_prime := ⟨‹_›⟩).1 fun k => ZMod.ringHom_eq_of_ker_eq _ _ (h k)) a
-theorem abv_injective : Injective abv := fun p q e => ideal_injective (by ext; simp only [mem_ideal, residue_eq_zero, ← abv_apply, e])
 theorem exists_ideal_eq {v : HeightOneSpectrum FldInt} (P : v.asIdeal.absNorm.Prime) (u : (v.asIdeal.absNorm : FldInt) ∉ v.asIdeal ^ 2) :
     ∃ p : SplitPrime, p.ideal = v := by
   obtain ⟨w, e⟩ := Ideal.dvd_span_singleton.2 v.asIdeal.absNorm_mem
@@ -108,18 +107,6 @@ instance : Countable SplitPrime := Set.Countable.of_preimage_singleton (f := val
 def upTo (x : ℝ) : Finset SplitPrime := (finite_le x).toFinset
 @[simp] theorem mem_upTo {p x} : p ∈ upTo x ↔ p.1 ≤ x := Set.Finite.mem_toFinset _
 theorem sum_le (S : Finset SplitPrime) {f : ℕ → ℝ} (h : ∀ p ∈ S, 0 ≤ f p.1) : ∑ p ∈ S, f p.1 ≤ fldDeg * ∑ q ∈ S.image val, f q := sum_over_le encard_fibre_le S h
-theorem sum_log_le (S : Finset SplitPrime) (n : a ≠ 0) : ∑ p ∈ S, -Real.log ‖p.toPadic a‖ ≤ Real.log (intNorm a) := by
-  have e (p : SplitPrime) : ‖p.toPadic a‖ = (p.1 ^ (p.toPadicInt a).valuation : ℝ)⁻¹ :=
-    (PadicInt.norm_eq_zpow_neg_valuation (x := p.toPadicInt a) (PadicInt.coe_ne_zero.1 (by rw [coe_toPadicInt]; simpa))).trans (by simp)
-  have : ∏ p ∈ S, p.ideal.asIdeal ^ (p.toPadicInt a).valuation ∣ Ideal.span {a} := Finset.prod_dvd_of_coprime
-    (fun p _ r _ n => (HeightOneSpectrum.isCoprime_of_ne _ _ (ideal_injective.ne n)).pow)
-    fun p _ => by rw [Ideal.dvd_span_singleton, mem_ideal_pow, residuePow_eq_zero, e]
-  have := Nat.le_of_dvd (n := intNorm a) (Nat.pos_of_ne_zero (by simpa)) (map_dvd Ideal.absNorm this)
-  simp only [map_prod, map_pow, absNorm_ideal] at this
-  simp only [e, Real.log_inv, neg_neg]
-  rw [← Real.log_prod fun p _ => by simp [p.2.ne_zero]]
-  exact Real.log_le_log (Finset.prod_pos fun p _ => pow_pos (mod_cast p.2.pos) _) (mod_cast this)
-
 end SplitPrime
 
 namespace RayPrime
@@ -168,20 +155,14 @@ def abv : AbsoluteValue Fld ℝ := p.split.abv
 
 @[simp] theorem coe_toPadicInt (a) : (p.toPadicInt a : ℚ_[p.1]) = p.toPadic a := rfl
 theorem residue_apply (a) : p.residue a = (p.toPadicInt a).toZMod := rfl
-theorem residuePow_apply (k a) : p.residuePow k a = (p.toPadicInt a).toZModPow k := rfl
 theorem abv_apply (x) : p.abv x = ‖p.toPadic x‖ := rfl
 theorem norm_int_le (a : FldInt) : ‖p.toPadic a‖ ≤ 1 := p.split.norm_int_le a
 @[simp] theorem norm_gen : ‖p.toPadic p.gen‖ = (p.1 : ℝ)⁻¹ := p.exists_toPadic.choose_spec.1
 @[simp] theorem ideal_split : p.split.ideal = p.ideal := p.exists_toPadic.choose_spec.2
-theorem split_eq_iff {p q : RayPrime} : p.split = q.split ↔ p.ideal = q.ideal := by rw [← SplitPrime.ideal_injective.eq_iff, ideal_split, ideal_split]
-theorem abv_eq_iff {p q : RayPrime} : p.abv = q.abv ↔ p.ideal = q.ideal := SplitPrime.abv_injective.eq_iff.trans split_eq_iff
-theorem split_injective : Injective split := fun _ _ e => ideal_injective (split_eq_iff.1 e)
-theorem abv_injective : Injective abv := SplitPrime.abv_injective.comp split_injective
 theorem isNonarchimedean_abv : IsNonarchimedean p.abv := fun _ _ => by simpa only [abv_apply, map_add] using Padic.nonarchimedean ..
 
 @[simp] theorem gen_ne_zero : p.gen ≠ 0 := fun e => by simpa [e, p.2.ne_zero] using p.norm_gen.symm
 @[simp] theorem toModN_gen : toModN p.gen = 1 := (congrArg Prod.snd p.val_leg).symm
-theorem intNorm_gen_eq : intNorm p.gen = p.1 * auxNorm p.cls := by simpa [archNorm_int] using p.leg.archNorm_val
 theorem mem_ideal : a ∈ p.asIdeal ↔ p.residue a = 0 := by rw [asIdeal, ← ideal_split]; rfl
 theorem mem_ideal_pow : a ∈ p.asIdeal ^ k ↔ p.residuePow k a = 0 := by rw [asIdeal, ← ideal_split, p.split.mem_ideal_pow]; rfl
 theorem mem_iff_norm : a ∈ p.asIdeal ↔ ‖p.toPadic a‖ < 1 := p.mem_ideal.trans p.split.residue_eq_zero
@@ -196,18 +177,11 @@ theorem isUnit_residuePow (n : a ∉ p.asIdeal) : IsUnit (p.residuePow k a) :=
   (PadicInt.isUnit_iff (z := p.toPadicInt a).2 (p.notMem_iff_norm.1 n)).map (PadicInt.toZModPow k)
 theorem mul_mem_pow_iff {b} (n : b ∉ p.asIdeal) : a * b ∈ p.asIdeal ^ k ↔ a ∈ p.asIdeal ^ k := by
   rw [mem_ideal_pow, mem_ideal_pow, map_mul, (p.isUnit_residuePow n).mul_left_eq_zero]
-theorem div_gen_mem : (a / p.gen : Fld) ∈ auxPow (-p.cls) ↔ a ∈ p.asIdeal := by
-  have n : auxPow p.cls ≠ 0 := fun e => by simpa [mem_auxIdeal, e] using p.gen_mem_auxIdeal
-  have e := congrArg (FractionalIdeal.coeIdeal (S := nonZeroDivisors _) (P := Fld)) p.span_gen_mul
-  rw [FractionalIdeal.coeIdeal_mul, coe_auxIdeal, ← mul_inv_eq_iff_eq_mul₀ n, show (auxPow p.cls)⁻¹ = auxPow (-p.cls) by simp [auxPow]] at e
-  simpa [FractionalIdeal.mem_singleton_mul, ← inv_mul_eq_iff_eq_mul₀, div_eq_inv_mul] using SetLike.ext_iff.1 e (a : Fld)
 theorem gen_mem_iff {p q : RayPrime} : q.gen ∈ p.asIdeal ↔ p = q := by
   refine ⟨fun h => ?_, fun e => e ▸ p.gen_mem⟩
   rw [← Ideal.span_singleton_le_iff_mem, span_gen_mul, p.ideal.isPrime.mul_le] at h
   exact ideal_injective (HeightOneSpectrum.ext (q.ideal.isMaximal.eq_of_le p.ideal.isPrime.ne_top
     (h.resolve_right fun l => p.mu_notMem (p.ideal.isPrime.mem_of_pow_mem _ (l q.mu_pow_mem)))).symm)
-theorem gen_dvd_gen {p q : RayPrime} : p.gen ∣ q.gen ↔ p.ideal = q.ideal :=
-  ⟨fun d => congrArg _ (gen_mem_iff.1 (p.gen_dvd_iff.1 d).1), fun e => ideal_injective e ▸ dvd_rfl⟩
 theorem val_eq_of_ideal {p q : RayPrime} (e : p.ideal = q.ideal) : p.1 = q.1 := congrArg _ (ideal_injective e)
 theorem exists_nat_mem (k : ℕ) (a : FldInt) : ∃ j < p.1 ^ k, a - (j : ℕ) ∈ p.asIdeal ^ k :=
   ⟨_, (p.residuePow k a).val_lt, by rw [mem_ideal_pow, map_sub, map_natCast]; simp⟩
@@ -223,9 +197,7 @@ theorem prime_gen : Prime p.gen := Ideal.prime_span_singleton_iff.1 (p.span_gen 
 @[simp] theorem intNorm_gen : intNorm p.gen = p.1 := (congrArg Ideal.absNorm p.span_gen).trans p.absNorm_ideal
 theorem residue_eq_zero : p.residue a = 0 ↔ p.gen ∣ a := p.mem_ideal.symm.trans p.mem_iff_dvd
 theorem residuePow_eq_zero : p.residuePow k a = 0 ↔ p.gen ^ k ∣ a := p.mem_ideal_pow.symm.trans p.mem_pow_iff_dvd
-theorem pow_dvd_iff : p.gen ^ k ∣ a ↔ ‖p.toPadic a‖ ≤ (p.1 ^ k : ℝ)⁻¹ := p.mem_pow_iff_dvd.symm.trans p.mem_pow_iff_norm
 theorem norm_eq_one_iff : ‖p.toPadic a‖ = 1 ↔ ¬p.gen ∣ a := p.notMem_iff_norm.symm.trans p.mem_iff_dvd.not
-theorem pow_dvd_intCast {j : ℤ} : p.gen ^ k ∣ j ↔ (p.1 : ℤ) ^ k ∣ j := p.mem_pow_iff_dvd.symm.trans p.intCast_mem_pow
 theorem dvd_natCast {j : ℕ} : p.gen ∣ j ↔ p.1 ∣ j := p.mem_iff_dvd.symm.trans p.natCast_mem
 theorem exists_nat (k : ℕ) (a : FldInt) : ∃ j < p.1 ^ k, p.gen ^ k ∣ a - (j : ℕ) := by simpa only [mem_pow_iff_dvd] using p.exists_nat_mem k a
 theorem isCoprime_gen_iff : IsCoprime p.gen a ↔ a ∉ p.asIdeal := ⟨fun h m => p.prime_gen.irreducible.not_isUnit (h.isUnit_of_dvd (p.mem_iff_dvd.1 m)),
@@ -286,16 +258,6 @@ theorem eq_abv_rpow_of_mem {w : AbsoluteValue Fld ℝ} (n : IsNonarchimedean w) 
     simp [u y d, u _ p.nu_notMem, abv_apply, p.notMem_iff_norm.1 d, ← e, Real.rpow_pow_comm a.le]
   obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective FldInt x
   rw [map_div₀, map_div₀, Real.div_rpow (by simp) (by simp)]; exact congrArg₂ _ (k x) (k y)
-theorem eq_abv_rpow [p.Principal] {w : AbsoluteValue Fld ℝ} (n : IsNonarchimedean w) (l : w p.gen < 1) : ∃ c > (0 : ℝ), ∀ x, w x = p.abv x ^ c :=
-  p.eq_abv_rpow_of_mem n fun a m => by
-    obtain ⟨b, rfl⟩ := p.mem_iff_dvd.1 m
-    simpa using (mul_le_of_le_one_right (w.nonneg _) (abv_int_le n b)).trans_lt l
-theorem eq_abv_rpow_of_mu {w : AbsoluteValue Fld ℝ} (n : IsNonarchimedean w) (l : w p.gen < 1) (u : w auxMu = 1) : ∃ c > (0 : ℝ), ∀ x, w x = p.abv x ^ c :=
-  p.eq_abv_rpow_of_mem n fun a m => by
-    obtain ⟨b, e⟩ := p.gen_dvd_iff.2 ⟨Ideal.mul_mem_right _ _ m, Ideal.mul_mem_left _ a p.mu_pow_mem⟩
-    rw [show w a = w p.gen * w b by simpa [u] using congrArg (w ∘ algebraMap _ Fld) e]
-    exact (mul_le_of_le_one_right (w.nonneg _) (abv_int_le n b)).trans_lt l
-
 theorem lift_cls : (rayClass p.cls).lift = p.cls := funext fun i =>
   show ((((p.natCls i : ℤ) : ZMod (datum.ord i)).val : ℕ) : ℤ) = p.natCls i by rw [Int.cast_natCast, ZMod.val_cast_of_lt (p.natCls_lt i)]
 @[simp] theorem lift_frob : p.frob.lift = p.leg.log := Prod.ext rfl <| Prod.ext (funext fun i =>
@@ -306,8 +268,6 @@ theorem principal_iff_frob {p : RayPrime} : p.Principal ↔ p.frob.2.2 = 0 :=
 theorem norm_turn_fst_le : ‖p.leg.log.2.1‖ ≤ 2⁻¹ := p.lift_frob ▸ Leg.norm_lift_fst_le _
 theorem norm_turn_le : ‖p.leg.log.2‖ ≤ Leg.maxTurn := p.lift_frob ▸ Leg.norm_lift_le _
 theorem skew_le : p.leg.skew ≤ Leg.maxSkew := Leg.skew_le_maxSkew p.norm_turn_le
-theorem finite_range_cls : (Set.range cls).Finite := (Set.finite_range RayClass.lift).subset (Set.range_subset_iff.2 fun p => ⟨_, p.lift_cls⟩)
-theorem one_le_auxNorm : 1 ≤ auxNorm p.cls := Real.one_le_exp (by simp only [cls_apply]; positivity)
 theorem norm_gen_le : ‖(p.gen : Adele)‖ ≤ Leg.maxSkew * fldRoot p.1 ^ 2 := by
   grw [← val_leg, Leg.norm_val_le, skew_le, coe_leg, max_eq_right (one_le_pow₀ (one_le_fldRoot (mod_cast p.2.pos)))]
 
@@ -360,18 +320,6 @@ theorem ideal_smul_eq_zero {z : Angle} : (∀ a ∈ p.asIdeal, a • z = 0) ↔ 
 theorem exists_angle_smul {z : Angle} (h : p.gen • z = 0) (m : a ∈ p.auxIdeal) : ∃ j, p.angle j = a • z := p.ideal_smul_eq_zero.1 fun b k => by
   obtain ⟨c, e⟩ := p.gen_dvd_iff.2 ⟨Ideal.mul_mem_right a _ k, Ideal.mul_mem_left _ b m⟩
   rw [smul_smul, e, mul_comm, mul_smul, h, smul_zero]
-theorem gen_smul_eq_zero [p.Principal] {z : Angle} : p.gen • z = 0 ↔ ∃ j, p.angle j = z :=
-  ⟨fun h => by simpa using p.exists_angle_smul (a := 1) h, fun ⟨j, e⟩ => by simp [← e, smul_angle]⟩
-theorem sum_angleCharacter (m : FldInt) : ∑ j, Angle.angleCharacter m (p.angle j) = if p.residue m = 0 then p.1 else 0 := by
-  split_ifs with h
-  · simp [Angle.torusCharacter_apply₂, smul_angle, h]
-  obtain ⟨t, n⟩ : ∃ t, Angle.angleCharacter m (p.angle t) ≠ 1 := by
-    contrapose! h
-    refine p.mem_ideal.1 (p.dvd_mul_nu.1 (Angle.dvd_iff_char.2 fun z k => ?_))
-    obtain ⟨j, e⟩ := p.exists_angle_smul k p.nu_mem
-    rw [mul_smul, ← e, ← Angle.angleCharacter_eq_one_iff, h]
-  rw [Nat.cast_zero]
-  exact eq_zero_of_mul_eq_self_left n (by simpa [Finset.mul_sum, Angle.angleCharacter_apply_add] using Equiv.sum_comp (.addLeft t) fun j => Angle.angleCharacter m (p.angle j))
 theorem angle_spaced : ∃ C > 0, ∀ p : RayPrime, (∀ j ≠ 0, (C * fldRoot p.1 ^ 2)⁻¹ ≤ ‖p.angle j‖) ∧ ∀ z, ∃ j, ‖z - p.angle j‖ ≤ C / fldRoot p.1 ^ 2 := by
   obtain ⟨B, h⟩ := isCompact_univ.elim_directed_cover (fun B : ℕ => Angle.ofArch '' Metric.ball 0 B)
     (fun _ => Angle.isOpenQuotientMap_ofArch.isOpenMap _ Metric.isOpen_ball) (by simp [← Set.image_iUnion, Metric.iUnion_ball_nat, Angle.ofArch_surjective.range_eq])
@@ -412,10 +360,5 @@ theorem eventually_iff {Q : RayPrime → Prop} : (∀ᶠ p in cofinite, Q p) ↔
   ⟨fun h => ((eventually_cofinite.1 h).image val).bddAbove.elim fun P b => ⟨P + 1, fun p l => by_contra fun n => not_lt.2 (b ⟨p, n, rfl⟩) l⟩,
     fun ⟨P, h⟩ => (tendsto_val.eventually_ge_atTop P).mono h⟩
 theorem sum_le (S : Finset RayPrime) {f : ℕ → ℝ} (h : ∀ p ∈ S, 0 ≤ f p.1) : ∑ p ∈ S, f p.1 ≤ classDeg * ∑ q ∈ S.image val, f q := sum_over_le encard_fibre_le S h
-theorem sum_log_le (S : Finset RayPrime) (n : a ≠ 0) : ∑ p ∈ S, -Real.log ‖p.toPadic a‖ ≤ classDeg * Real.log (intNorm a) := by
-  classical
-  exact (sum_over_le (g := split) (fun q => (Set.encard_mono fun _ => congrArg SplitPrime.val).trans (encard_fibre_le q.1)) S (f := fun p => -Real.log ‖p.toPadic a‖)
-    fun p _ => neg_nonneg.2 (Real.log_nonpos (norm_nonneg _) (p.norm_int_le a))).trans (by grw [SplitPrime.sum_log_le _ n])
-
 end RayPrime
 end RankTwoForms

@@ -131,13 +131,6 @@ theorem exists_V_le (h : IsOpenProfile ψ) (w w' : ℝ) (hε : 0 < ε) :
       mul_le_mul_of_nonneg_left (rk_le_one A) m₀.le]
   linarith [mul_le_mul_of_nonneg_left this k.le, mul_div_cancel₀ (ε / 2) k.ne', mul_le_mul_of_nonneg_left e (abs_nonneg b)]
 
-theorem exists_elementary_V (h : IsOpenProfile ψ) (w w' : ℝ) (hε : 0 < ε) : ∃ χ, C.Elementary χ ∧ Within χ ψ ∧ C.V χ w w' ≤ C.V ψ w w' + ε := by
-  obtain ⟨δ, p, k⟩ := C.exists_V_le h w w' hε
-  obtain ⟨φ, i, m, -⟩ := h.exists_within p
-  obtain ⟨χ, e, i₁, i₂⟩ := C.exists_elementary i h
-  refine ⟨χ, e, i₂, k _ _ _ e.isOpen ?_ (by linarith) (by linarith)⟩
-  rw [sup_eq_right.2 (i₂.le h)]; linarith [mass_mono i.1 i₂.1 (i₁.le i₂.isOpen)]
-
 end Square
 
 namespace Factor

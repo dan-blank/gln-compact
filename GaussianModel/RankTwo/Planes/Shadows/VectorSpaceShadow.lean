@@ -18,16 +18,11 @@ theorem supermodular_penalizedRank (p : 0 < z) (I : K.Sub κ) : Supermodular (sc
     simp only [score, ← sub_div, div_mul_eq_mul_div]; gcongr ?_ / _
     simpa [inf_comm, mul_sub] using rectangle (show X.pow κ ≤ Y.pow κ by gcongr) (le_top (a := I))
 
-theorem functional_le_add_error (p : 0 < z) (I I' : K.Sub κ) (X) : score z I X ≤ score z I' X + exc I I' / z := by
-  simp only [score, ← add_div]; gcongr; grw [← excess_inf_right_le I I' (X.pow κ)]; exact rk_le_rk_add_excess ..
-
 def Gen (φ : Spec L K) (S : Set Site) (Z : K.Sub Unit) : Prop :=
   ∀ P : K.Sub Unit → Prop, IsLat P → IsClosed {Z | P Z} → (∀ X, On S X → P (φ X)) → P Z
 
 theorem isLat_gen : IsLat (Gen φ S) :=
   ⟨fun _ p _ _ => p.bot, fun _ p _ _ => p.top, fun x y _ p c h => p.inf (x _ p c h) (y _ p c h), fun x y _ p c h => p.sup (x _ p c h) (y _ p c h)⟩
-
-theorem closed_gen : IsClosed {Z | Gen φ S Z} := isClosed_of_closure_subset fun _ m _ p c h => c.closure_subset_iff.2 (fun Z (z : Gen φ S Z) => z _ p c h) m
 
 theorem gen_of_on {X} (o : On S X) : Gen φ S (φ X) := fun _ _ _ h => h X o
 

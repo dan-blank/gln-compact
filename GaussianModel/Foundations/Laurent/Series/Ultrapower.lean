@@ -125,8 +125,6 @@ theorem hom_ext {φ ψ : UltraPower F U →ₒ F'} (h : ∀ x, φ (mk U x) = ψ 
 @[simp] theorem reindex_comp_reindex {e : μ → κ} {k : Tendsto e W V} : (reindex e k).comp (reindex f h) = reindex (F := F) (f ∘ e) (h.comp k) :=
   hom_ext (by simp)
 
-theorem map_comp_reindex : (map V φ).comp (reindex f h) = (reindex f h).comp (map U φ) := hom_ext (by simp)
-
 instance {p : ℕ} [CharP (Scalar F) p] : CharP (Scalar (UltraPower F U)) p := ((diag U).scalar.charP_iff_charP p).1 ‹_›
 
 end UltraPower

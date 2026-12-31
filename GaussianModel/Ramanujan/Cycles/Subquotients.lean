@@ -43,17 +43,6 @@ theorem layerMap_surjective (h : ∀ w ∈ Q', ∃ v ∈ Q, f v - w ∈ P') : Su
   obtain ⟨v, a, b⟩ := h w w.2
   exact ⟨Submodule.Quotient.mk ⟨v, a⟩, (Submodule.Quotient.eq _).2 b⟩
 
-theorem isExt_layer (a : P ≤ Q) (b : Q ≤ R) : IsExt (V.layer Q P) (V.layer R P) (V.layer R Q) := by
-  refine ⟨layerMap (𝟙 V) b fun _ _ => id, layerMap (𝟙 V) (fun _ => id) fun _ _ h => a h, layerMap_injective _ _ _ fun _ _ => id, fun v => ?_,
-    layerMap_surjective _ _ _ fun w h => ⟨w, h, by simp⟩⟩
-  refine ⟨fun h => ?_, ?_⟩
-  · obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ v
-    rw [layerMap_mk, Submodule.Quotient.mk_eq_zero] at h
-    exact ⟨Submodule.Quotient.mk ⟨v, h⟩, rfl⟩
-  · rintro ⟨v, rfl⟩
-    obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ v
-    exact (Submodule.Quotient.mk_eq_zero _).2 v.2
-
 end
 
 theorem Over.mono (h : V.Over y) (l : x ≤ y) : V.Over x := ⟨h.finite, fun a m => h.kills a (l m)⟩

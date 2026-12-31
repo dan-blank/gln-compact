@@ -28,8 +28,6 @@ theorem agree_self : C.Agree C S := ⟨rfl, by simp⟩
 theorem in_cls (g : G.In (C.within P)) : G.In C.cls := fun n S => (g n S).1
 theorem in_top (g : G.In C.cls) : G.In (C.within ⊤) := fun n S => ⟨g n S, trivial⟩
 
-theorem in_drop (g : G.In (C.within P)) (J) : G.In ((C.drop J).within P) := fun n S => ⟨C.cls_le_drop J S (g n S).1, (g n S).2⟩
-
 theorem one_eq (R : Finset I) : Weight.one R = (delta R).weight := by
   funext S; simp [Weight.one, weight, sum_ite, sdiff_eq_filter, mul_comm]
 

@@ -152,46 +152,4 @@ theorem Factor.eventually_hasScaleTestAfterTwist : ∀ᶠ H in polars P, (∃ δ
   rw [k.swap (𝒵 := {(β * (i + 1)) • W}) _ am (by rw [Link.Wide.kindOf, Set.image_singleton, Set.image_singleton]; exact has_twist am has g) rfl, root k (sees Y) sums am back, ← eq]
   exact Link.Wide.sums_iso sums (Generic.isAway_of am back) (eW ▸ Generic.liesOn_of back (eW ▸ Φ.eff.2)) (Tests.Mods.twAdd E (add_sub_cancel g o))
 
-omit T vars in
-variable (d) in
-set_option maxHeartbeats 1600000 in
-theorem exists_meter : ∀ᶠ K : ℕ in atTop, ∀ {X : Summit.Model P d} {pr : P → Graph.Pair m} {F : Tests.Global.Lattices m M → ℝ} {σ π V z Q 𝒞 B ξ A} (_ : Factor X X₀ pr F σ π V z Q 𝒞)
-    (Φ : Generic.PullbackFormula B pr F σ), (∃ c : ℝ, ∀ p ∈ sharp pr, B p ≤ c * (V (π p))⁺) → (∀ u ∈ MvPolynomial.vars ξ, u ∈ Deg A) → ∀ b > (0 : ℝ), ∀ k ≥ (0 : ℝ),
-    ∀ {good}, HasWalls 𝒞 B good → ∃ a > 0,
-    ∀ᶠ j in atTop, ∃ R, IsConvex (P := P₀) R ∧ ∃ L : ℝ → ℝ → ℝ, ∀ ⦃ξ' A'⦄, Stretches ξ A ξ' A' → ∀ᶠ H in polars P, X.IsBig H.1 → (∃ δ > (0 : ℝ), δ • majorant ≤ H.1) →
-    ∀ ⦃y W : Deg H⦄, y.1 = z ∘ π → W.1 = B → ∀ ⦃t L'⦄, IsFinite X.self L' Φ ξ' y W t → ∀ ⦃h⦄, IsAmple (X.self.all.rich H) h →
-      (∃ δ > (0 : ℝ), δ • H.1 ≤ h.1) → IsConvex (h.1 - b • Q j ∘ π) → IsConvex (h.1 - (2 : ℝ) • A'.1) → ∀ ρ > (0 : ℝ), IsConvex (h.1 - ρ • R ∘ π) →
-      ∀ L₀ > 0, IsRound X.self y W t h L₀ → ∀ ε > 0, ∃ Z : Deg H, (IsConvex Z.1 ∧ good H Z) ∧
-      ∀ ⦃Y : X.Over⦄ ⦃D : Generic.Scale ℕ (Y.all.rich H)⦄ ⦃Ψ β N l o⦄, D.IsOn y W h Ψ β N → 0 < β → 0 < N → 0 ≤ Ψ.1 → IsConvex (Ψ - Z).1 → Dom (X.self.all.rich H) (k • h) o →
-        Twists D y o Φ.1 ξ' l → ∀ x ∈ Set.Icc 0 a,
-        ∀ {B : Prime.Ground} {f} {c : B.Cell tripleUltrafilter} [∀ m, Algebra ℚ (Op (c.Λ m).L)] (O : CellChoice (Y := Y) f c), (∀ i, ∃ T : ShiftRepresentation (O.𝕋 i).base.flat, Nonempty (StrongRankDescent.Wheel T)) →
-          Nonempty (O.StrongRankData K D (18 * K ^ 2 + 1) (x * l) (L ρ L₀) ε Ψ) := by
-  obtain ⟨_, metered⟩ := exists_eventuallyHasRankFunctions d
-  filter_upwards [metered, (eventually_ge_atTop (Generic.reach d)).and (eventually_ge_atTop (Generic.reach (d + 1))), eventually_gt_atTop 0]
-    with K ⟨C, C0, metered⟩ wide K0 X pr F σ π V z Q 𝒞 B ξ A T Φ inside vars b b0 k k0 good late
-  obtain ⟨a, a0, line⟩ := T.exists_line Φ inside vars wide (Rays.delay d) (add_nonneg k0 (2 * d + 3).cast_nonneg) b0 late
-  refine ⟨(3 * K * a)⁻¹, by positivity, line.mono fun j line => ?_⟩
-  obtain ⟨R, cR, l₁, line⟩ := line
-  refine ⟨R, cR, fun ρ L₀ => 9 * K ^ 2 + 7 * ((|a⁻¹ * (L₀ * cost d (k + (2 * d + 3 : ℕ)))| + |a⁻¹ * l₁ ρ|) * C), fun ξ' A' like => ?_⟩
-  filter_upwards [line 0 like, T.eventually_hasScaleTestAfterTwist Φ (ξ := ξ')] with H line tested big large y W ey eW t L finite h am lower poly extra r r0 long L₀ L0 round ε ε0
-  replace tested := tested large ey finite
-  replace line := line big large finite ey am lower poly extra r r0 long L₀ L0 round
-  obtain ⟨δ, δ0, one, tiny⟩ := ((eventually_le_nhds one_pos).and (eventually_mul_le (1 + (|a⁻¹ * (L₀ * cost d (k + (2 * d + 3 : ℕ)))| + |a⁻¹ * l₁ r|) * C) ε0)).exists_gt
-  obtain ⟨Z, ⟨mem, fine⟩, line⟩ := line δ ⟨δ0, one⟩
-  refine ⟨Z, ⟨mem, fine⟩, fun Y D Ψ β N l o on β0 N0 pos above twist sums x ⟨x0, less⟩ _ f c _ O wheels => ?_⟩
-  obtain ⟨Λ, walls⟩ := line (n := fun i => β * (i + 1)) (h := D.h) (fun _ => Nat.le_mul_of_pos_left _ β0) fun i => by
-    rw [on.degree]
-    exact ⟨le_add_of_nonneg_right (nsmul_nonneg pos _), (((above.const_mul N.cast_nonneg).add (mem.const_mul (sub_nonneg.2 (Nat.one_le_cast.2 N0)))).const_mul
-      (β * (i + 1)).cast_nonneg).congr fun _ => by simp; ring⟩
-  obtain ⟨ρ, deep⟩ := Λ.rig₀ (g := fun i => o - (2 * d + 3) • D.h i) fun i => by
-    have more := (above.add mem).const_mul (c := k * (N * (β * (i + 1)))) (by positivity); have nef : IsConvex (D.h i).1 := (D.ample i).nef
-    rw [on.degree] at nef ⊢
-    exact ⟨(more.add twist.1).congr fun _ => by simp; ring, ((more.add twist.2).add (nef.const_mul (c := 2 * (2 * d + 3)) (by positivity))).congr fun _ => by simp; ring⟩
-  have := Fact.mk big; have := Fact.mk Λ.w.above.big
-  rw [show x * l = 3 * K * x * l / (3 * K) by field_simp]
-  replace less : |3 * K * x| ≤ a⁻¹ := by grw [abs_of_nonneg (by positivity), less]; exact le_of_eq (by field_simp)
-  exact (metered Λ (by simp only [abs_mul (3 * K * x), abs_mul a⁻¹]; grw [less, ← le_abs_self a⁻¹]) ρ deep a0.le (by grw [less, inv_mul_cancel₀ a0.ne'])
-    ⟨δ0.le, one⟩ tiny (fun _ => le_rfl) (tested on lower pos sums) rfl
-    (fun u m => (walls u m).mono above) Λ.linePolarisation (fun _ => rfl) O fun i => (wheels i).choose_spec.some).nonempty
-
 end FormsAsCovers.Summit.Prime.Strong

@@ -106,19 +106,6 @@ theorem of_values {X C C'} [HasLim B] (g : Q.IsGeneric w) (g' : Q.IsGeneric v) (
 
 end IsPiece
 
-theorem _root_.RankTwoForms.Points.layerOf_sysOver {X : Sys Ω} {ν ν' : ℝ} (x : X.Over S.const ⊤) (p : 0 < ν) (q : 0 < ν') :
-    layerOf (Fun.const K).range (sysOver S f X) ν ν' = sysOver S f (layerOf S.const X ν ν') := by
-  obtain ⟨g, n, a⟩ := sys_eq_iff.1 (sysOver S f X).sys_source.symm
-  have c {C : Ω.Sub Unit} (c : S.const C) : (Fun.const K).range (perm g (fnOver S f C)) := SubField.perm_mem _ g ⟨_, trivial, (fnOver_const S f c).symm⟩
-  have h {ν : ℝ} (p : 0 < ν) : minimiser (Fun.const K).range ν (perm g (fnOver S f X.source)) (perm g (fnOver S f X.kernel)) =
-      perm g (fnOver S f (minimiser S.const ν X.source X.kernel)) :=
-    have m := isMinimiser x.source p.le X.kernel
-    Jets.minimiser_eq (A := X.kernel) ⟨p.le, c x.source, c m.mem, (perm g).mono ((fnEmb S f).mono m.le),
-      by rw [unnormalisedHull_perm, rawHull_fnOver S f x.source _ p.le]; simpa [← fnEmb_apply] using m.eq⟩ x.source p one_pos
-      (fun _ t => by rw [unnormalisedHull_perm, rawHull_fnOver S f x.source _ t, mul_one]) (by simp [← fnEmb_apply])
-  rw [layerOf, layerOf, ← n, ← a, h p, h q, sysOver_sys]
-  exact (sys_eq_iff.2 ⟨g, rfl, by simp [← fnEmb_apply]⟩).symm
-
 end RankTwoForms.Points.Sample
 
 namespace RankTwoForms.Component.Surface
@@ -145,12 +132,6 @@ protected theorem mul (h : 𝓢.Piece s σ M) (k : 𝓢.Piece t σ' M') : 𝓢.P
 theorem mean_rank (h : 𝓢.Piece s σ M) : 𝓢.w M.rank = σ * (1 / 2) ^ s.card := by rw [funext h.3, Weight.const]; simp
 theorem rank_eq (h : 𝓢.Piece s σ M) (z) : M.rank z = 𝓢.w M.rank := by rw [h.3, h.mean_rank]
 theorem rank_pos (h : 𝓢.Piece s σ M) : 0 < 𝓢.w M.rank := by have := h.2; rw [h.mean_rank]; positivity
-
-theorem share_eq {N J A} [HasLim A] (h : 𝓢.Piece s σ (sampledSystem₂ N A)) (F : 𝓢.Fits Q) (l : J ≤ N) : 𝓢.g.share A J = 𝓢.w.share A J := by
-  obtain ⟨X, a⟩ := (h.1.mono ae_eq.ge).exists_values
-  have e (z) : exc J (N ⊓ A z) = exc J (A z) := (excess_mono₃ le_rfl inf_le_right).antisymm' (by grw [excess_inf_le₂, excess_eq_zero₂.2 l, zero_add])
-  simpa only [Weight.share, e] using
-    (F.gauss.share_eq (a.of_le (le_sup_right.trans ae_eq.le)) J).trans (F.generic.share_eq (a.of_le (le_sup_left.trans ae_eq.le)) J).symm
 
 end Piece
 

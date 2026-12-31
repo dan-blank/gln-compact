@@ -79,9 +79,6 @@ theorem HasMass.const_mul (h : V.HasMass K w n) (k : 0 ≤ s) : V.HasMass K (fun
 
 private theorem min_div (a b t : ℝ≥0∞) : min a b / t = min (a / t) (b / t) := Monotone.map_min fun _ _ h => ENNReal.div_le_div_right h t
 
-protected theorem HasMass.min (h : V.HasMass K u m) (k : V.HasMass K w n) : V.HasMass K (fun p => min (u p) (w p)) (min m n) :=
-  of_ratio (le_min h.1 k.1) (h.2.min k.2) (by simpa only [min_div, ENNReal.ofReal_min] using (ratio h).min (ratio k))
-
 theorem HasMass.hasMass_min_potential (h : V.HasMass K w n) (k : IsPot (V.spaces K) u) (p : 0 < s) (l : ∀ p ∈ V.spaces K, .ofReal s ≤ u p) :
     V.HasMass K (fun p => min (w p) (u p)) n := by
   have a : Tendsto (fun p => ENNReal.ofReal s / V.t p) (edge K V) (𝓝 ∞) := by

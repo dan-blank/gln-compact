@@ -46,8 +46,6 @@ def Sums (x : Point n) (m : ℕ) (w : J → Jet n) (η : Jet n) : Prop := ∀ (E
 
 variable {A} {a b : Jet n} {c d : ℝ} {Z : P → ℝ} {η η' : Point n → Jet n}
 
-theorem sums_of_hasSum {w : J → Jet n} (h : HasSum w a) : A.Sums x m w a := fun _ _ _ Λ _ _ => h.map Λ Λ.continuous_of_finiteDimensional
-
 theorem Small.jetLE (h : A.Small x m w c) : A.JetLE x m (jet w x) c := ⟨h.1, h.2, h.3, h.4⟩
 theorem jetLE_zero : A.JetLE x m 0 0 := ⟨.zero, .zero, .zero, .zero⟩
 theorem JetLE.congr (h : A.JetLE x m a c) (e : b = a) (l : c ≤ d) : A.JetLE x m b d := e ▸ ⟨h.1.of_le l, h.2.of_le l, h.3.of_le l, h.4.of_le l⟩
@@ -74,22 +72,6 @@ theorem limit_of_near (h : ∀ ε > 0, ∃ η', A.Limit Z m η' ∧ ∀ x ∈ A.
   obtain ⟨η', l, a⟩ := h _ (half_pos e)
   obtain ⟨w, p, b⟩ := l _ (half_pos e)
   exact ⟨w, p, fun x m => ((a x m).add (b x m)).congr (by abel) (by simp)⟩
-
-theorem Limit.exists_series (h : A.Limit Z m η) : ∃ (v : _) (w : ℕ → _) (c : ℕ → ℝ), A.Piece m v ∧ (∀ j, A.Piece m (w j)) ∧ 0 ≤ c ∧ Summable c ∧
-    ∀ x ∈ A.points Z, (∀ j, A.JetLE x m (jet (w j) x) (c j)) ∧ A.Sums x m (fun j => jet (w j) x) ((η - jet v) x) := by
-  choose w p le using fun j : ℕ => h ((1 / 2) ^ j) (by positivity)
-  have s := summable_geometric_two.mul_left 2
-  have e (j x) : jet ((-1 : ℂ) • w j + w (j + 1)) x = jet (w (j + 1)) x - jet (w j) x := by rw [jet_linear (p _).1 (p _).1]; module
-  refine ⟨w 0, _, _, p 0, fun j => (p j).linear (p (j + 1)) (-1), fun j => by simp, s, fun x mem => ?_⟩
-  have k (j) : A.JetLE x m (jet (w (j + 1)) x - jet (w j) x) (2 * (1 / 2) ^ j) :=
-    ((le j x mem).sub (le (j + 1) x mem)).congr (by abel) (by rw [pow_succ]; linarith [pow_pos one_half_pos (M₀ := ℝ) j])
-  simp only [e]
-  refine ⟨k, fun E _ _ Λ K b => (hasSum_iff_tendsto_nat_of_summable_norm ((s.mul_right K).of_nonneg_of_le (fun _ => norm_nonneg _) fun j => b _ _ (k j))).2 ?_⟩
-  simp only [← map_sum, Finset.sum_range_sub fun j => jet (w j) x]
-  simp only [Pi.sub_apply, map_sub]
-  refine (tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) (fun j => ?_)
-    (summable_geometric_two.mul_right K).tendsto_atTop_zero)).sub_const _
-  rw [norm_sub_rev, ← map_sub]; exact b _ _ (le j x mem)
 
 end Atlas
 

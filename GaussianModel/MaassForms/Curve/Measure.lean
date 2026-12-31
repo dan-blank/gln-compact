@@ -40,10 +40,6 @@ instance : ContinuousSMul G P := ⟨continuous_iff_continuousAt.2 fun (g, x) => 
 
 theorem isOpen_orbit (x : P) : IsOpen (orbit G x) := (isOpenMap_orbit G x).isOpen_range
 
-theorem isClosed_orbit (x : P) : IsClosed (orbit G x) := isClosed_of_closure_subset fun y h => by
-  obtain ⟨z, a, b⟩ := mem_closure_iff.1 h _ (isOpen_orbit G y) (mem_orbit_self y)
-  exact orbit_eq_iff.1 ((orbit_eq_iff.2 a).symm.trans (orbit_eq_iff.2 b))
-
 theorem isSigmaCompact_orbit (x : P) : IsSigmaCompact (orbit G x) := isSigmaCompact_range (continuous_orbit G x)
 
 instance (x : P) : SecondCountableTopology (orbit G x) :=
@@ -97,9 +93,6 @@ theorem exists_isOpen_injOn (x : P) (g : G) : ∃ V : Set G, IsOpen V ∧ g ∈ 
 omit [LocallyFree G P] in
 theorem isOpenEmbedding {x : P} {V : Set G} (o : IsOpen V) (h : V.InjOn (· • x)) : IsOpenEmbedding fun u : V => u.1 • x :=
   .of_continuous_injective_isOpenMap (by fun_prop) h.injective ((isOpenMap_orbit G x).comp o.isOpenMap_subtype_val)
-
-theorem isLocalHomeomorph (x : P) : IsLocalHomeomorph (· • x : G → P) := isLocalHomeomorph_iff_isOpenEmbedding_restrict.2 fun g =>
-  (exists_isOpen_injOn G x g).imp fun _ ⟨o, m, h⟩ => ⟨o.mem_nhds m, isOpenEmbedding G o h⟩
 
 end PointTopology
 
@@ -191,13 +184,6 @@ theorem Divisor.lintegral_about_mul (ψ : Profile G) (x : P) {f : P → ℝ≥0�
   rwa [lintegral_map m (by fun_prop), lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop),
     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)] at this
 
-theorem Divisor.integral_about_smul {F} [NormedAddCommGroup F] [NormedSpace ℝ F] (ψ : Profile G) (x : P) {f : P → F}
-    (m : AEStronglyMeasurable f (pointMeasure G P)) : ∫ y, ψ.about x y • f y ∂pointMeasure G P = ∫ u, ψ u • f (u • x) := by
-  have := congrArg (∫ y, f y ∂·) (ψ.map_withDensity x).symm
-  rw [integral_map (by fun_prop) (ψ.map_withDensity x ▸ m.mono_ac (withDensity_absolutelyContinuous ..)),
-    integral_withDensity_eq_integral_toReal_smul (by fun_prop) (by simp), integral_withDensity_eq_integral_toReal_smul (by fun_prop) (by simp)] at this
-  simpa using this
-
 variable {x : P} {s : Set G}
 
 theorem pointMeasure_image (m : MeasurableSet s) (h : s.InjOn (· • x)) :
@@ -253,10 +239,6 @@ theorem pointMeasure_image_eq_zero : pointMeasure G P ((· • x) '' s) = 0 ↔ 
   · obtain ⟨N, l, n, z⟩ := exists_measurable_superset_of_null h
     exact measure_mono_null (image_mono (subset_inter l inter_subset_right))
       ((pointMeasure_image (n.inter (o g).measurableSet) ((i g).mono inter_subset_right)).2.trans (measure_mono_null inter_subset_left z))
-
-theorem ae_orbit_iff {p : P → Prop} : (∀ᵐ y ∂(pointMeasure G P).restrict (orbit G x), p y) ↔ ∀ᵐ g : G, p (g • x) := by
-  rw [ae_iff, ae_iff, Measure.restrict_apply' (isOpen_orbit G x).measurableSet, orbit, ← image_preimage_eq_inter_range]
-  exact pointMeasure_image_eq_zero
 
 variable (G) in
 theorem quasiMeasurePreserving_orbit (x : P) : Measure.QuasiMeasurePreserving (· • x : G → P) volume (pointMeasure G P) := by

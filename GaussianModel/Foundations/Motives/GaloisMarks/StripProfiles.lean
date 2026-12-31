@@ -11,9 +11,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Pri
 theorem Strips.profiles (A : Strips D G) (ξ f) (k : Fits w ℓ e) : A.C.Profiles fun g => A.strip ξ ℓ e (g * f) :=
   ⟨fun _ => A.isOpenProfile _ _ _ k.thick.le, fun _ => A.energy_ne_top _ _ k, fun a b => mul_right_cancel ((mem_of_constIndicatorProfile_pos a).2.symm.trans (mem_of_constIndicatorProfile_pos b).2)⟩
 
-theorem Strips.sum_mass_mul [Fintype G] (A : Strips D G) (ξ f) (p : 0 ≤ ℓ) : ∑ g, mass (A.strip ξ ℓ e (g * f)) = e * ℓ := by
-  simpa only [A.mass_eq _ _ _ p] using A.sum_mass ξ e p
-
 abbrev Strips.probe (A : Strips D G) (Ω ξ : ℝ) (g : G) := A.strip ξ (Ω ^ 2)⁻¹ (Ω ^ 5)⁻¹ g
 
 abbrev Strips.StripKernel (A : Strips D G) (w : ℕ) (Ω ξ : ℝ) (g : G) := A.K w ξ (Ω ^ 2)⁻¹ (Ω ^ 5)⁻¹ g

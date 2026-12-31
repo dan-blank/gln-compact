@@ -52,13 +52,4 @@ theorem Levels.Orders.rules [IsTopologicalGroup G] [LocallyCompactSpace G] [Sigm
   have S := (R.twigs centre).stationary V; have P := R.potentials V centre; have T := R.sized V centre
   ⟨P.circles S T, Atom.bernstein M T (e := (Z.outline · |>.slack)) (fun _ => Outline.slack_pos _) Z.slack_arbitrarily_small P.disc (R.poles V centre) S, Atom.tubular S T.off, T.level S⟩
 
-variable (L) in
-theorem exists_rules {𝒦 : Ultrafilter ℕ} {P : Sheets.Power K 𝒦} (two : 2 ≤ m) (dense : DenseRange L.toSL) (M : Atom.SpectralGapData (L.toG.prod L.toSL).range) (F : Sheets.Fibre P) :
-    ∃ X : Over (L.toG.prod L.toSL).range F, X.filled.Stationary ∧ X.filled.Irreducible ∧
-      Atom.Circles X.filled ∧ Atom.Bernstein X.filled ∧ Atom.Tubular X.filled ∧ Atom.Level X.filled := by
-  have := L.topGroup; have := L.locallyCompact; have := L.second; have : (m + 1).AtLeastTwo := ⟨two.step⟩
-  obtain ⟨_, _, h⟩ := exists_common two le_rfl L.isOpen_window L.nonempty_window
-  obtain ⟨X, Z, R, _, e⟩ := h.exists_orders Classical.ofNonempty F
-  exact ⟨⟨X, (R.twigs e).filled _⟩, (R.twigs e).stationary _, R.irreducible e _ dense, R.rules _ e M⟩
-
 end SteinbergForms.Filling.Limit

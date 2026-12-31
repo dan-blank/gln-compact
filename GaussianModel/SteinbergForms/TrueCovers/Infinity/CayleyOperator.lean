@@ -41,8 +41,6 @@ theorem wirtingerLinearPart_comp_mul (L : 𝕜 →ₗ[ℝ] ℂ) (c : 𝕜) : wir
   · simp only [mul_one, RCLike.mul_re, RCLike.mul_im, h, RCLike.I_re]; push_cast
     linear_combination (RCLike.im c * L RCLike.I / finrank ℝ 𝕜) * Complex.I_sq
 
-theorem wirtinger_inclusion : wirtingerLinearPart (inc (𝕜 := 𝕜)) = 1 := by obtain ⟨h, d⟩ | ⟨h, d⟩ := real_or_complex 𝕜 <;> simp [wirtingerLinearPart, inc_apply, h, d]
-
 variable {f g γ : Matrix (Fin n) (Fin n) 𝕜 → ℂ} {A y : Matrix (Fin n) (Fin n) 𝕜} {i j : Fin n} {a b : Fin k → Fin n}
 
 theorem entryDeriv_line {L : 𝕜 → ℂ} (h : ∀ z, HasDerivAt (fun t : ℝ => f (A + t • single i j z)) (L z) 0) : entryDeriv i j f A = wirtingerLinearPart L := by

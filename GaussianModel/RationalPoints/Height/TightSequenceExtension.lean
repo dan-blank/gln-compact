@@ -11,9 +11,6 @@ variable {k : Type} [Field k] [Ground k] {σ X Y : Type} {I : Type*} [Fintype σ
 theorem NearExact.prod {P : I → LPoint X L} {Q : I → LPoint Y L} (p : NearExact P e) (q : NearExact Q e) (s : ∀ i, (P i).Separate (Q i)) :
     NearExact (fun i => (P i).prod (Q i)) e := p.of_isProd q (fun i _ _ _ _ => @s i _ _ _ _) fun i => (s i).commute.isProd
 
-theorem LPoint.Exact.prod {P : LPoint X L} {Q : LPoint Y L} (p : P.Exact) (q : Q.Exact) (s : P.Separate Q) : (P.prod Q).Exact :=
-  (p.nearExact.prod q.nearExact fun _ => s).exact (i := ()) rfl
-
 namespace Point
 
 theorem nearExact_toL {P : I → Point k L} (h : ∀ i, Bdl (P i line)) : NearExact (fun i => (P i).toL) fun i => (P i).slack :=

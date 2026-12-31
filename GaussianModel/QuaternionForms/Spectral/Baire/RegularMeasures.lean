@@ -92,13 +92,6 @@ theorem support_map (c : Continuous f) : (μ.map f).support = f '' μ.support :=
     rintro _ ⟨y, m, rfl⟩ U i o
     exact (m _ i (o.preimage c)).trans_le (Measure.le_map_apply c.aemeasurable U)
 
-theorem measure_le_of_continuous [ν.Regular] (h : ∀ u : Y → ℝ, Continuous u → 0 ≤ u → ∫ y, u y ∂μ ≤ ∫ y, u y ∂ν) : μ ≤ ν := by
-  refine Measure.le_iff.2 fun V m => ?_
-  rw [m.measure_eq_iSup_isCompact μ, m.measure_eq_iSup_isCompact ν]
-  refine iSup₂_mono fun K _ => iSup_mono fun k => ?_
-  rw [k.measure_eq_biInf_integral_hasCompactSupport μ, k.measure_eq_biInf_integral_hasCompactSupport ν]
-  exact iInf₂_mono fun u c => iInf₂_mono fun _ _ => iInf_mono fun p => ENNReal.ofReal_le_ofReal (h u c p)
-
 theorem measure_ext_of_continuous [ν.Regular] (h : ∀ u : Y → ℝ, Continuous u → ∫ y, u y ∂μ = ∫ y, u y ∂ν) : μ = ν :=
   Measure.ext_of_integral_eq_on_compactlySupported fun u => h u u.continuous
 

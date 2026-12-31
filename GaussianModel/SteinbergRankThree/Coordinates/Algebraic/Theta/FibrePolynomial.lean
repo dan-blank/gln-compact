@@ -37,11 +37,6 @@ theorem fibrePol_eq {z} {p : Pol Cl} (h : ∀ ζ, p.eval ζ = f (z, ζ)) : fibre
 
 @[simp] theorem fibrePol_eval (q : Hs → Pol Cl) : (fibrePol fun y => (q y.1).eval y.2) = q := funext fun _ => fibrePol_eq fun _ => rfl
 
-theorem isFn_eval (h : IsFnPol 𝕜 q) : IsFn 𝕜 fun y : AffineLeaf => (q y.1).eval y.2 := by
-  obtain ⟨u, e⟩ := h
-  simp only [e, MvPolynomial.eval_map, MvPolynomial.eval₂_eq']
-  exact .sum fun d _ => ((mem_Fn.1 (u.coeff d).2).comp isFn_fst).mul (by is_fn)
-
 theorem exists_isFnPol (h : IsFn 𝕜 f) : ∃ q : Hs → Pol Cl, IsFnPol 𝕜 q ∧ f = fun y => (q y.1).eval y.2 := by
   induction h using IsFn.induction with
   | const c h => exact ⟨_, .C (isFn_const h), by simp⟩
@@ -60,13 +55,9 @@ theorem isFn_fibreCoeff (h : IsFn 𝕜 f) (e) : IsFn 𝕜 (fibreCoeff e f) := (i
 
 theorem fibrePol_add (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') (z) : fibrePol (f + f') z = fibrePol f z + fibrePol f' z := fibrePol_eq (by simp [eval_fibrePol h, eval_fibrePol k])
 
-theorem fibrePol_sub (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') (z) : fibrePol (f - f') z = fibrePol f z - fibrePol f' z := fibrePol_eq (by simp [eval_fibrePol h, eval_fibrePol k])
-
 theorem fibrePol_mul (h : IsFn 𝕜 f) (k : IsFn 𝕜 f') (z) : fibrePol (f * f') z = fibrePol f z * fibrePol f' z := fibrePol_eq (by simp [eval_fibrePol h, eval_fibrePol k])
 
 theorem fibrePol_smul (h : IsFn 𝕜 f) (c : Cl) (z) : fibrePol (c • f) z = c • fibrePol f z := fibrePol_eq (by simp [eval_fibrePol h])
-
-theorem fibrePol_base (g : Hs → Cl) (z) : fibrePol (fun y => g y.1) z = .C (g z) := fibrePol_eq (by simp)
 
 theorem fibrePol_slide (h : IsFn 𝕜 f) (a z) : fibrePol (fun y => f (slide a y)) z = shifted (site z.vec a) (fibrePol f z) :=
   fibrePol_eq (by simp [eval_shifted, eval_fibrePol h, slide, add_comm])

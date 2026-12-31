@@ -59,18 +59,6 @@ end
 def HasNarrowDenominators [Divisors P] (X : Summit.Model P d) (z : P → ℝ) (Ω : Set P) : Prop :=
   ∀ F ∈ (convex P).Div, (∀ p ∈ Ω, F p = 0) → ∀ δ > (0 : ℝ), ∃ k : ℕ, X.Effective (δ • majorant - (F - k • z)⁺)
 
-theorem fading [Graph.Meets d P] {X : Summit.Model P (d + 1)} {u : P → ℝ} {Ω : Set P} (vol : X.vol = Tests.volume) (big : X.IsBig majorant) (unit : u ∈ units P)
-    (sub : ∀ p, u p ≤ 0 → p ∈ Ω) : HasNarrowDenominators X (u ⊔ 0) Ω := fun F div zero δ p => by
-  obtain ⟨B, b, a⟩ := Tests.mem_span_cone.1 div
-  replace big := big.smul (show 0 < δ / (d + 1 + 1) by positivity)
-  have n : _ ∈ (convex P).Convex := big.1
-  obtain ⟨k, lt⟩ := ((Tests.tendsto_volume_sup unit (add_mem b n) (add_mem a n) fun p l => by simp [zero p (sub p l)]).eventually_lt_const big.3).exists
-  rw [← vol, add_right_comm B _ (k • (u ⊔ 0)), ← sup_add, sub_lt_iff_lt_add'] at lt
-  refine ⟨k, (Model.Effective.of_vol a (add_mem b (nsmul_mem ((convex P).sup_mem (unit_convex unit) (zero_mem _)) k) :) n lt).mono (le_of_eq ?_)⟩
-  congr 1
-  · match_scalars; field
-  · congr 1; abel
-
 open Infinity.True.Inverse in
 theorem isLimit_of_gen [Divisors P] {v : P × ℝ → ℝ} (g : FormsAsCovers.Near.Line.Gen v) : Infinity.True.Inverse.IsLimit (convex P) majorant v := by
   have z (p : P) := (Grand.Limit.majorant_pos p).le

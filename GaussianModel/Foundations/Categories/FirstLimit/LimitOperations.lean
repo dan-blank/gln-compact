@@ -53,8 +53,6 @@ theorem sumTo_im (f : κ → (E ⟶ F)) : Λ.SumTo (fun n => im fun i => (f i).h
 
 theorem exists_sumTo (Y : SumSubobject (Λ.lim.obj F) κ) : ∃ X, Λ.SumTo X Y := let ⟨_, f, _, e⟩ := Λ.exists_maps Y; ⟨_, e ▸ Λ.sumTo_im f⟩
 
-theorem sumTo_bot : Λ.SumTo (F := F) (κ := κ) (fun _ => ⊥) ⊥ := by simpa using Λ.sumTo_im fun _ : κ => (0 : F ⟶ F)
-
 theorem _root_.GaussianFoundations.Cat.im_sum {D : Type} [SmallCategory D] [Abelian D] (Φ : TameSeq C ξ ⥤ D) [Φ.Additive] :
     (im fun i => Φ.map (biproduct.π (fun _ : κ => F) i)) = ⊤ := top_le_iff.1 fun x _ => (ev_map_sum Φ F).2 x
 
@@ -180,9 +178,6 @@ theorem sup (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Λ
 
 theorem img (h : Λ.HasSubobjectLimit X Y) (u : F ⟶ F') : Λ.HasSubobjectLimit (fun n => subobjectImage (u.hom n) (X n)) (subobjectImage (Λ.lim.map u) Y) :=
   to_iff.2 (by simpa only [ofSubobject_img] using h.sum.push u)
-
-theorem preimg (h : Λ.HasSubobjectLimit X Y) (u : F' ⟶ F) : Λ.HasSubobjectLimit (fun n => preimg (u.hom n) (X n)) (preimg (Λ.lim.map u) Y) := by
-  convert h.sum.back fun _ => u <;> exact ext_elems (by simp [mem_ofSubobject_iff])
 
 end HasSubobjectLimit
 end GaussianFoundations.Cat.LimitCategory

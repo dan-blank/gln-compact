@@ -21,7 +21,6 @@ theorem spinChar_add_two' (n : ℕ) (q : S3) : spinChar (n + 2) q = spinChar n q
 
 @[simp] theorem spinChar_at_one (n : ℕ) : spinChar n 1 = n + 1 := by simp [spinChar]
 @[simp] theorem spinChar_inv (n : ℕ) (q : S3) : spinChar n q⁻¹ = spinChar n q := by simp [spinChar, inv_eq]
-theorem spinChar_neg (n : ℕ) (q : S3) : spinChar n (-q) = (-1) ^ n * spinChar n q := by simp [spinChar]
 theorem spinChar_mul_comm (n : ℕ) (p q : S3) : spinChar n (p * q) = spinChar n (q * p) := by unfold spinChar; congr 1; simp; ring
 
 theorem spinChar_ofCircle (n : ℕ) (z : Circle) : (spinChar n (ofCircle z) : ℂ) = ∑ k ∈ .range (n + 1), (z : ℂ) ^ (n - 2 * k : ℤ) := by

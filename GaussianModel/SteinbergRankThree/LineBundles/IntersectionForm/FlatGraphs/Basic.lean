@@ -30,11 +30,6 @@ theorem logWeight_le_one (ψ) (i : σ) (g z) : logWeight a b ψ i g z ≤ 1 :=
 
 theorem keeps_logWeight (ψ) : (1 : Cocycle σ P Δ).Keeps (logWeight a b ψ) := .of_invariant fun _ _ _ _ => logWeight_smul ..
 
-theorem logWeight_comm (ψ : Gt → ℝ) : logWeight (σ := σ) b a (fun u => ψ u⁻¹) = logWeight a b ψ := by
-  funext i g z
-  refine finprod_eq_of_bijective _ inv_bijective fun δ => ?_
-  dsimp only; rw [logGap_comm, ← logGap_smul (unitMat δ)⁻¹]; simp [-logGap_smul, Lam.shift, mul_assoc]
-
 theorem graphTube_mono (h : S ⊆ T) : graphTube a b S ⊆ graphTube a b T := fun _ ⟨δ, m, l⟩ => ⟨δ, h m, l⟩
 
 variable {a b} in
@@ -130,21 +125,12 @@ theorem graphsOf (s : T ⊆ S) {F : Hs → Hs → ℝ≥0} (f : ∀ {y z}, ℓ ^
 
 end Nearest
 
-theorem cut_of_far {y z} (l : ℓ ^ 8 ≤ spread y z) : (1 ⊔ ℓ ⊓ ℓ ^ 5 / spread y z : ℝ≥0) = 1 :=
-  max_eq_left (inf_le_right.trans (div_le_one_of_le₀ ((pow_le_pow_right₀ one_lt_ell.le (by simp)).trans l) zero_le))
-
 end Flat
 
 variable {a b}
 
 theorem isWeight_logWeight (h : IsSimple ψ) (a b : Map P Δ H Hs Γ G) : IsWeight (logWeight (σ := σ) a b ψ) :=
   isWeight_graphProd a b h logGap_le_one logGap_of_far
-
-theorem isWeight_gapWeight (h : IsSimple ψ) (a b : Map P Δ H Hs Γ G) : IsWeight (gapWeight (σ := σ) a b ψ) :=
-  isWeight_graphProd a b h gap_le_one gap_of_far
-
-theorem isLogEdge_inside {ε} (p : 0 < ε) {ψ : Profile 𝔾} (s : Sparse logSpread (support ψ)) : IsLogEdge (inside ε ψ) :=
-  ⟨isSimple_inside p ψ, s.mono le_rfl (support_inside ε ψ)⟩
 
 namespace IsLogEdge
 
@@ -178,41 +164,7 @@ theorem parts (S : Set Gt) (i : σ) (g z) : logWeight a b (S.indicator ψ) i g z
   rw [n.logWeight le_rfl, n.logWeight (by simp), n.logWeight (by simp)]
   by_cases m : Lam.shift (a.base g) (b.base g) δ ∈ S <;> simp [m]
 
-theorem mul_parts (S : Set Gt) : logWeight (σ := σ) a b (S.indicator ψ) * logWeight a b (Sᶜ.indicator ψ) = logWeight a b ψ := by
-  funext i g z; obtain e | e := h.parts a b S i g z <;> simp [e]
-
-theorem inf_parts (S : Set Gt) : logWeight (σ := σ) a b (S.indicator ψ) ⊓ logWeight a b (Sᶜ.indicator ψ) = logWeight a b ψ := by
-  funext i g z; obtain e | e := h.parts a b S i g z <;> simp [e, logWeight_le_one]
-
-theorem sup_parts (S : Set Gt) : logWeight (σ := σ) a b (S.indicator ψ) ⊔ logWeight a b (Sᶜ.indicator ψ) = 1 := by
-  funext i g z; obtain e | e := h.parts a b S i g z <;> simp [e, logWeight_le_one]
-
 theorem isCompact (s : S ⊆ support ψ) : IsCompact (closure S) := h.compact.closure_of_subset (s.trans subset_closure)
-
-theorem isVertical_graphCut (m : MeasurableSet S) (s : S ⊆ support ψ) : IsVertical Δ (graphCut a b S) := by
-  refine isVertical_graphsOf a b m (h.isCompact s) (by simp) (by simp) cut_of_far ?_
-  convert IsTrop.zero.sup (IsTrop.one.inf ((IsTrop.natCast 5).sub toric_spread.isTrop)) using 2 with z
-  have p := spread_pos z.1 z.2
-  have q := div_pos (pow_pos ell_pos 5) p
-  rw [logb_sup one_pos (lt_min ell_pos q), logb_inf ell_pos q]
-  simp [Real.logb_div, p.ne', (Fact.out : ℓ.Prime).ne_zero, Real.logb_pow, Real.logb_self_eq_one one_lt_ell_real]
-
-theorem graphCut_mem (s : S ⊆ support ψ) (g z) : graphCut a b S g z ∈ Icc 0 1 := by
-  obtain ⟨δ, n⟩ := exists_nearest a b h.sparse g z
-  rw [graphCut, n.graphsOf s cut_of_far]; split_ifs
-  · exact ⟨Real.logb_nonneg one_lt_ell_real (NNReal.one_le_coe.2 le_sup_left),
-      ((logb_le_iff (by simp) ell_pos).2 (sup_le one_lt_ell.le inf_le_left)).trans (Real.logb_self_eq_one one_lt_ell_real).le⟩
-  · simp
-
-theorem graphCut_eq_one (s : S ⊆ support ψ) (m : (g, z) ∈ graphTube a b S) : graphCut a b S g z = 1 := by
-  obtain ⟨δ, m, l⟩ := m
-  rw [graphCut, (nearest_of_logGap h.sparse (s m) l).graphsOf s cut_of_far, ite_eq_left m, spread_of_logGap l, div_one,
-    min_eq_left (le_self_pow₀ one_lt_ell.le (by simp)), max_eq_right one_lt_ell.le]
-  exact Real.logb_self_eq_one one_lt_ell_real
-
-theorem graphCut_eq_zero (s : S ⊆ support ψ) (m : (g, z) ∈ graphTube a b (support ψ \ S)) : graphCut a b S g z = 0 := by
-  obtain ⟨δ, m, l⟩ := m
-  rw [graphCut, (nearest_of_logGap h.sparse m.1 l).graphsOf s cut_of_far, ite_eq_right m.2]; simp
 
 end IsLogEdge
 

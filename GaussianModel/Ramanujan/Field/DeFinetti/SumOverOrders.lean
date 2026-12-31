@@ -53,8 +53,6 @@ theorem op_mul (r s : α → Op N) (e f) : op r e * op s f = op (fun a => r a * 
 variable (α) in
 def hom : Op N →+* Op (power N α) := ⟨⟨⟨fun r => op (fun _ => r) id, rfl⟩, fun _ _ => rfl⟩, rfl, fun _ _ => rfl⟩
 
-theorem hom_eq (r : Op N) : hom α r = op (fun _ => r) id := rfl
-
 variable (P Q : α → N.Sub Unit)
 
 theorem sum_sup : sum P ⊔ sum Q = sum fun a => P a ⊔ Q a := by

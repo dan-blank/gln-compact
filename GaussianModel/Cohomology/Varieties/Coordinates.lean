@@ -81,8 +81,6 @@ def ones : X.var.G := ∑ i, (X.system i).deg
 
 theorem system_nonneg (i) : 0 ≤ (X.system i).deg := Finsupp.single_nonneg.2 zero_le_one
 
-theorem ones_nonneg : 0 ≤ X.ones := Finset.sum_nonneg fun i _ => X.system_nonneg i
-
 theorem nsmul_ones (n : ℕ) (i) : DFunLike.coe (F := X.Degree) (n • X.ones) i = n := by
   change (n • ∑ i : X.ι, Finsupp.single i (1 : ℤ)) i = n
   simp [Finsupp.single_apply]
@@ -118,9 +116,6 @@ theorem mem_prod_pow {g : X.Degree} (h : a ∈ X.var.deg g) (n : X.ι → ℕ) (
 
 theorem mem_irr_pow {n : ℕ} (h : a ∈ X.var.deg g) (l : n • X.ones ≤ g) : a ∈ X.var.irr ^ n :=
   (Finset.prod_pow .univ n X.vertex).le (mem_prod_pow h _ fun i => X.nsmul_ones n i ▸ l i)
-
-theorem mem_span_system {i} (h : a ∈ X.var.deg g) (l : (X.system i).deg ≤ g) : a ∈ Ideal.span (.range (X.system i).val) :=
-  (X.vertex_eq i).le (by simpa [-Ideal.one_eq_top] using mem_prod_pow h (fun j => if i = j then 1 else 0) fun j => le_trans (by simp [system, Finsupp.single_apply]) (l j))
 
 theorem eventually_mem {J : Ideal X.var.A} (h : X.var.irr ≤ J.radical) : ∀ᶠ g in atTop, ∀ a ∈ X.var.deg g, a ∈ J :=
   have ⟨n, e⟩ := Ideal.exists_pow_le_of_le_radical_of_fg h X.var.irr_fg

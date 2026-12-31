@@ -42,22 +42,6 @@ theorem ht_emb (h : Keeps t) (s : IsSubbundle X) : ht (τ.emb k X) = Statement.h
 
 end Widths
 
-theorem separable_kernels (k) : TopologicalSpace.IsSeparable (K.K k '' {ψ | IsProfile ψ}) := by
-  have : Fact ((1 : ENNReal) ≠ ⊤) := ⟨by simp⟩
-  obtain ⟨_, l, c, d⟩ := (TopologicalSpace.IsSeparable.of_separableSpace (.range fun ψ : {ψ : Z → ℝ // IsProfile ψ} => ψ.2.2.toL1)).exists_countable_dense_subset
-  choose f e using l
-  have := c.to_subtype
-  refine ⟨_, Set.countable_range fun x => K.K k (f (Subtype.property x)), Set.forall_mem_image.2 fun ψ p => Metric.mem_closure_range_iff.2 fun ε z => ?_⟩
-  obtain ⟨x, m, l⟩ := Metric.mem_closure_iff.1 (d ⟨⟨ψ, p⟩, rfl⟩) ε z
-  refine ⟨⟨x, m⟩, lt_of_le_of_lt (le_of_le_of_eq ?_ (congrArg _ (e m))) l⟩
-  dsimp only; obtain ⟨φ, q⟩ := f m
-  have r {ψ} (p : IsProfile ψ) : rk (K.K k ψ) = max (k - ∫ z, ψ z) 0 := by simpa using K.rk_eq p k.cast_nonneg le_rfl
-  have a : dist p.2.toL1 q.2.toL1 = Z.dist₁ ψ φ := by rw [dist_eq_norm, ← Integrable.toL1_sub, L1.norm_of_fun_eq_integral_norm]; rfl
-  have b : (∫ z, (ψ ⊔ φ) z) + ∫ z, (ψ ⊓ φ) z = (∫ z, ψ z) + ∫ z, φ z := by rw [← integral_add (p.sup q).2 (p.inf q).2, ← integral_add p.2 q.2]; simp
-  have := integral_mono p.2 (p.sup q).2 le_sup_left
-  have := integral_mono q.2 (p.sup q).2 le_sup_right
-  rw [a, Z.dist₁_eq p.2 q.2, dist_eq_two_mul_excess, excess_eq_rank_sub_rank_inf₂, ← K.sup k p q, r p, r q, r (p.sup q)]; grind
-
 structure HasKernels (t : Chart L (ι.obj B)) (A : Z → Subobject (ι.obj W)) : Prop where
   keeps : Keeps t
   near {ψ : Z → ℝ} (k : ℕ) (w : ℝ) : IsProfile ψ → K.K k ψ ⊓ σ.T k w ∈ closure (.range (t ·))
@@ -98,21 +82,5 @@ theorem HasKernels.exists_tendsto : ∃ κ : Kernels ι A τ.T, ∀ {ψ w} {k : 
   · have k := i.le.trans (l w')
     simp only [τ.dist_emb k, τ.emb_preimg k i (l w')]
     exact zero (h _ w p k) ((h _ w' p (l w')).inf_nhds tendsto_const_nhds) (by rw [inf_assoc, inf_eq_right.2 (σ.T_mono _ (NNReal.coe_le_coe.2 i.le))])
-
-theorem HasKernels.exists_kernels : ∃ κ : Kernels ι A τ.T, ∀ ψ, κ.IsBump ψ ↔ IsModelBumpKernel σ K.K ψ := by
-  obtain ⟨κ, h⟩ := H.exists_tendsto τ
-  have key {ψ} (p : IsProfile ψ) {w : ℝ≥0} {k : ℕ} (l : w ≤ k) (a) :
-      (∃ Y, IsSubbundle Y ∧ Tendsto (fun n => distance (κ.K ψ w n) Y) atTop (𝓝 0) ∧ Statement.height Y ≤ a) ↔
-        Bdl (K.K k ψ ⊓ σ.T k w) ∧ ht (K.K k ψ ⊓ σ.T k w) ≤ a := by
-    simp only [τ.dist_emb l, ← tendsto_iff_dist_tendsto_zero]
-    refine ⟨fun ⟨Y, s, e, b⟩ => ?_, fun ⟨b, e⟩ => ?_⟩
-    · rw [tendsto_nhds_unique (h p l) e, τ.ht_emb l Y H.keeps s]; exact ⟨H.keeps.bdl _, b⟩
-    obtain ⟨X, x⟩ := H.bdl k w p b
-    obtain ⟨Y, s, y⟩ := exists_sat_eq t X
-    have s := subbundle_iff.2 (s.back fun i : Fin k => ι.map (τ.m w i))
-    refine ⟨_, s, ?_⟩
-    rw [← τ.ht_emb l _ H.keeps s, τ.emb_back l, y, x, inf_right_idem]; exact ⟨h p l, e⟩
-  exact ⟨κ, fun ψ => ⟨fun ⟨p, a, b, c, d, e⟩ => ⟨p, a, b, c, d, fun h q u k w l => (key ((p.shift u).smul q.le) (w := ⟨w, l.1⟩) l.2 _).1 (e h q u _)⟩,
-    fun ⟨p, a, b, c, d, e⟩ => ⟨p, a, b, c, d, fun h q u w => (key ((p.shift u).smul q.le) (Nat.le_ceil w) _).2 (e h q u _ w ⟨w.2, Nat.le_ceil w⟩)⟩⟩⟩
 
 end GaussianFoundations.Cat.Frames

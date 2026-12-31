@@ -50,8 +50,6 @@ theorem le_excess : len (ball (-D) ⊓ H) (ball D ⊔ sub B) / D / 2 + (rk (B.ma
 theorem loss_le_excess : rk (B.map m) - test D m B ≤ excess H B D m := by
   grw [excess_eq m b h p, ← len_nonneg]; simp
 
-theorem excess_nonneg : 0 ≤ excess H B D m := (sub_nonneg.2 (test_le_rk_map _ _)).trans (loss_le_excess m b h p)
-
 theorem mark_rough (q : 0 < θ) (l : θ ≤ D) {C : K.Mod ι} (big : ball θ ≤ C) :
     |(len (rough H D m) (ball D) - len (rough H D m ⊓ C.comap m) (ball D)) / θ - len (lat (B.map m)) C / θ| ≤ 2 * excess H B D m := by
   have key := le_excess m b h p

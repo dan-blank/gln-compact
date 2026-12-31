@@ -160,9 +160,6 @@ theorem excess_inf_joint_eq_of_parallel (p : Parallel b x y T U X Y) (q : Parall
     exc (Y ⊓ (joint U).pow ι) Y' / ∏ i, (U i).unit = exc (X ⊓ (joint T).pow ι) X' / ∏ i, (T i).unit := by
   rw [GaussianFoundations.excess_eq_rank_sub_rank_inf₂, GaussianFoundations.excess_eq_rank_sub_rank_inf₂, sub_div, sub_div, h.rk_inf_eq p, inf_right_comm Y, h.rk_inf_eq (p.inf q), inf_right_comm]
 
-theorem excess_eq_of_parallel (p : Parallel b x y T U X Y) (q : Parallel b x y T U X' Y') (k : X ≤ (joint T).pow ι) (l : Y ≤ (joint U).pow ι) :
-    exc Y Y' / ∏ i, (U i).unit = exc X X' / ∏ i, (T i).unit := by simpa only [inf_eq_left.2 k, inf_eq_left.2 l] using h.excess_inf_joint_eq_of_parallel p q
-
 theorem le (k : X ≤ X') (l : Y ≤ (joint U).pow ι) (p : Parallel b x y T U X Y) (q : Parallel b x y T U X' Y') : Y ≤ Y' := by
   have := h.excess_inf_joint_eq_of_parallel p q
   rwa [inf_eq_left.2 l, excess_eq_zero₂.2 (inf_le_left.trans k), zero_div, div_eq_iff (prod_pos fun i _ => (U i).unit_pos).ne', zero_mul, excess_eq_zero₂] at this

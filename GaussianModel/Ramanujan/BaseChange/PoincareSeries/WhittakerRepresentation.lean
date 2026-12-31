@@ -150,10 +150,6 @@ theorem IsCompactSeed.isSeed (s : IsCompactSeed a F) : IsSeed a F := Narrow.isSe
 
 theorem IsCompactSeed.continuous_series (s : IsCompactSeed a F) : Continuous (series F) := Narrow.continuous s.compact s.continuous
 
-theorem IsCompactSeed.compact_series (s : IsCompactSeed a F) : ∃ C, IsCompact C ∧ ∀ g, series F g ≠ 0 → ∃ γ, global γ * g ∈ C :=
-  (Narrow.rational s.compact).imp fun _ => .imp_right fun r g => not_imp_comm.1 fun o =>
-    (tsum_congr fun q => not_imp_comm.1 (r g q) fun ⟨γ, m, _⟩ => o ⟨γ, m⟩).trans tsum_zero
-
 theorem hasCompactSupport_whittaker (k : HasCompactSupport f) : HasCompactSupport (whittaker a f) :=
   have ⟨_, c, z⟩ := compact_whittaker k
   .intro c fun g o => integral_eq_zero_of_ae ((z g o).mono fun y e => by simp [e])

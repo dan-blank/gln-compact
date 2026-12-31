@@ -145,41 +145,4 @@ theorem norm_cone_le {u : E ⟶ X} {f : X ⟶ Y} (t : IsTri u f) : ‖Y‖ + 2 *
   grw [ENNReal.le_tsum (f := Large.hrank u.hom _) 0]
   exact le_of_eq (by simp only [Pretriangulated.Triangle.rotate_mor₁, Pretriangulated.Triangle.rotate_mor₂, Pretriangulated.Triangle.mk_mor₂, Pretriangulated.Triangle.mk_mor₃]; ring)
 
-theorem homology_le {M : ℕ → D.Q.FullSubcategory} (reg : ∀ i, D.τ.Between (0 - π / 2) (0 + π / 2) (M i)) (d : ∀ i, M i ⟶ M (i + 1)) (z : ∀ i, d i ≫ d (i + 1) = 0)
-    {i k : ℕ} (l : i + 1 < k) : D.τ.rk 0 (M (i + 1)) - rank ((about D.τ 0).map (d i)) - rank ((about D.τ 0).map (d (i + 1))) ≤
-      2 * s.C * (∑ j ∈ .range (k + 1), ‖(M j).obj‖ - 2 * ∑ j ∈ .range k, lowRank (d j).hom) := by
-  have := s.one_le_C
-  set H := about D.τ 0
-  suffices ∃ (T : _) (e : T ⟶ M (k + 1)), D.τ.below (0 + π / 2) T ∧ e ≫ d _ = 0 ∧ (∃ p, p ≫ e = d k) ∧ rank (H.map e) ≤ rank (H.map (d k)) ∧
-      ‖T.obj‖ ≤ ∑ j ∈ .range (k + 1), ‖(M j).obj‖ - 2 * ∑ j ∈ .range k, lowRank (d j).hom ∧ (k = i + 1 → D.τ.rk 0 (M (i + 1)) - rank (H.map (d i)) ≤ D.τ.rk 0 T) ∧
-      (i + 1 < k → ∃ θ ≤ -π, D.τ.rk 0 (M (i + 1)) - rank (H.map (d i)) - rank (H.map (d (i + 1))) ≤ D.τ.rk θ T) by
-    obtain ⟨T, -, -, -, -, -, x, -, y⟩ := this
-    obtain ⟨θ, -, y⟩ := y l
-    grw [y, D.τ.rk_le_mass, D.mass_le, D.standard.mass_le, x, mul_assoc]
-  clear l
-  induction k with
-  | zero => exact ⟨M 0, d 0, (reg 0).below, z 0, ⟨𝟙 _, by simp⟩, le_rfl, by simp, by simp, by simp⟩
-  | succ k ih =>
-    obtain ⟨T, e, low, zero, ⟨q, eq⟩, le, norm, now, old⟩ := ih
-    obtain ⟨C, p, t⟩ := IsTri.cone e
-    obtain ⟨f, next⟩ := t.desc _ zero
-    refine ⟨C, f, t.isExt.rot.below₂ (reg _).below (low.shift 1), t.cancel_right ((low.shift (θ := 0 - π / 2) 1).perp (reg _).above le_rfl) (by simp [reassoc_of% next, z]), ⟨p, next⟩, ?_, ?_, ?_, fun l => ?_⟩
-    · obtain ⟨_, t⟩ := t.rot
-      have a := rk_le_rank D.τ 0 t
-      have b := rank_sylvester (H.map p) (H.map f)
-      rw [D.τ.rk_of_below (low.shift (θ := -π / 2) 1)] at a; rw [← H.map_comp, next, len_about] at b; linarith
-    · have : lowRank (d k).hom ≤ lowRank e.hom := Finset.sum_le_sum fun n _ => ENNReal.toReal_mono (hrank_ne_top _ _ _) (eq ▸ Large.hrank_comp_le_right ..)
-      rw [Finset.sum_range_succ, Finset.sum_range_succ _ k]
-      rw [Finset.sum_range_succ] at norm ⊢
-      linarith [show ‖C.obj‖ + 2 * lowRank e.hom ≤ ‖T.obj‖ + ‖(M (k + 1)).obj‖ from norm_cone_le (t.map D.Q.ι)]
-    · rintro ⟨⟩; linarith [rk_le_rank D.τ 0 t]
-    obtain rfl | l := (Nat.le_of_lt_succ l).eq_or_lt
-    · obtain ⟨g, t⟩ := t.inv
-      have a := len_of_isTri H t
-      have b := rank_le_src (H.map g)
-      rw [len_about] at a b; rw [D.τ.rk_shift] at b
-      exact ⟨_, by simp, le_trans (by linarith [now rfl]) b⟩
-    obtain ⟨θ, l, x⟩ := old l
-    exact ⟨θ - π, by linarith [pi_pos], x.trans ((D.τ.rk_le₁ t.isExt θ).trans (by rw [D.τ.rk_of_above (reg _).above, zero_add]))⟩
-
 end FormsAsCovers.Summit.Near.Copy

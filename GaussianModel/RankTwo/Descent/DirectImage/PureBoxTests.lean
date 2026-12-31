@@ -125,19 +125,5 @@ theorem holds (h : D.Tests Y f T (A₀ ⊔ A) γ θ) (firm : D.NearlyGeneratesRi
 
 variable {C}
 
-theorem Holds.move {e'} (h : C.Holds R A e) (θ1 : 3 * θ ≤ 1) (s : Y.sites ⊆ T₀) (a : On (Y.sites ∪ C.T ∪ D.T ∪ D.T' ∪ T₂)ᶜ A)
-    (b : On (Y.sites ∪ C.T ∪ D.T ∪ D.T' ∪ T₂)ᶜ B) (le : e + 2 * dist A B ≤ e') : C.Holds R B e' := by
-  intro K δ δ0 kK lK oK rel
-  obtain ⟨-, _, -, -, -, _⟩ := C.facts
-  have h₁ := h K _ (add_nonneg δ0 (exc_nonneg B A)) kK lK oK (rel.move (lK.trans inf_le_right) s (by placed) (by placed))
-  have h₂ := excess_kernel_inf_sup (N := ⊤) (M := C.U ⊓ up f D.N) (B := C.ker) (by simp) ((up f).on a) ((up f).on b) (by placed [D.on_N]) (by placed)
-  have h₃ := excess_triangle₄ K (C.U ⊓ up f D.N ⊓ (C.ker ⊔ up f A)) (C.ker ⊔ up f B)
-  rw [top_inf_eq, top_inf_eq, sup_comm, sup_comm (up f B), Emb.excess_hom_eq] at h₂
-  rw [excess_inf_right_of_le₂ lK, h₂] at h₃
-  have p := mul_nonneg (D.expect_pos Y).le (sub_nonneg.2 (rk_le_one A₀))
-  have r : exc _ C.ker ≤ 2 * _ := C.rank.trans (mul_le_mul_of_nonneg_right (by linarith) p)
-  rw [dist_eq_excess_add_excess] at le
-  linarith [mul_le_mul_of_nonneg_left r (exc_nonneg A B), mul_le_mul_of_nonneg_right le p, mul_nonneg (exc_nonneg B A) p]
-
 end Core
 end RankTwoForms.Descent.Image

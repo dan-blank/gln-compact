@@ -201,9 +201,6 @@ theorem mul_right (h : J.Bdd R t s) (l : ‖a‖ ≤ (ℓ : ℝ) ^ u) : J.Bdd R 
 theorem mul_left (h : J.Bdd R t s) (o : J.Off a) (l : ‖a‖ ≤ (ℓ : ℝ) ^ u) : J.Bdd R (t + u) fun z => a * s z :=
   In.mul_left h o l (by simp [← size_add])
 
-theorem of_forall_gt (h : ∀ u > t, J.Bdd R u s) : J.Bdd R t s := In.of_forall_pos fun ε p => by
-  simpa only [Bdd, size_add] using h (ε + t) (by simpa)
-
 theorem isClosed : IsClosed {s | J.Bdd R t s} := Spanned.isClosed
 
 theorem norm_le (h : J.Bdd R t s) (m : z ∈ region P R) : ‖s z‖ ≤ (ℓ : ℝ) ^ (t + Fintype.card (Var P) * (R + 1)) := by

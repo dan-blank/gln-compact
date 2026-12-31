@@ -173,20 +173,6 @@ theorem Division.map_of_dvd (h : Division a e ι) (φ : B →+* B') (d : a ∣ X
 theorem RingFiltration.mul_left (F : RingFiltration B) {n a} (m : a ∈ F n) (b) : b * a ∈ F n := by simpa using F.mul (F.zero b) m
 theorem RingFiltration.mul_right (F : RingFiltration B) {n a} (m : a ∈ F n) (b) : a * b ∈ F n := F.mul m (F.zero b)
 
-theorem Division.map_of_filtration (h : Division a e ι) (φ : B →+* B') {F : RingFiltration B'} (c : F.Complete)
-    (d : ∀ i j, φ (h.matrix (X ^ m) i j) ∈ F 1) : Division (PowerSeries.map φ a) (fun j => φ (e j)) fun j => PowerSeries.map φ (ι j) := by
-  refine h.map φ (Contracts.of_chain (T := .mk' _ (Matrix.mulVec_add _)) (fun n => .pi .univ fun _ => F n)
-    (fun r m => funext fun i => c.eq_zero (m · i trivial)) (fun r m => ?_) (fun n r m i _ => (F n).sum_mem fun j _ => F.mul_left (m j trivial) _)
-    fun n => ⟨(m + 1) * n, fun r => ?_⟩)
-  · choose b l using fun i => c.exists_limit (r · i) (m · i trivial)
-    exact ⟨b, fun n i _ => l i n⟩
-  induction n with
-  | zero => exact fun _ _ => F.zero _
-  | succ n k =>
-    change ((h.matrix X).map φ).mulVec^[_] r ∈ _
-    rw [add_comm n, mul_one_add, iterate_add_apply, h.iterate_eq]
-    exact fun i _ => (F _).sum_mem fun j _ => F.mul (d i j) ((F n).sum_mem fun l _ => F.mul_left (k l trivial) _)
-
 theorem Division.map_series (h : Division a e ι) (φ : B →+* MvPowerSeries σ B') (ψ : B →+* B') (c : ∀ b, MvPowerSeries.constantCoeff (φ b) = ψ b)
     (k : Division (PowerSeries.map ψ a) (fun j => ψ (e j)) fun j => PowerSeries.map ψ (ι j)) :
     Division (PowerSeries.map φ a) (fun j => φ (e j)) fun j => PowerSeries.map φ (ι j) := by

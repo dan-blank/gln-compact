@@ -34,15 +34,11 @@ theorem commute (h : x ⫫ y) : Commute x y := Subtype.ext (Apart.commute (x := 
 
 theorem res_smul (g : Laurent.Sym) : R.res σ (g • x) = g • R.res σ x := Op.graph_inj.1 (by simp [graph_res, R.val_perm])
 
-theorem res_const (h : k x.1.graph) : R.res σ x = x := Op.graph_inj.1 (by rw [graph_res, R.val_const σ h])
-
 @[fun_prop] theorem continuous_res (x : R.ring) : Continuous (R.res · x) :=
   Op.isUniformEmbedding_graph.isInducing.continuous_iff.2 (by simpa only [Function.comp_def, graph_res] using R.continuous _)
 
 variable (R) in
 def con : Op k.lin →+* R.ring := (Grand.Variety.emb (Op k.lin) (Op Ω)).toRingHom.codRestrict _ fun c => const_mem le_top ((const_iff k).2 ⟨c, rfl⟩)
-
-theorem const_con (c) : k (R.con c).1.graph := (const_iff k).2 ⟨c, rfl⟩
 
 theorem con_smul (g : Laurent.Sym) (c) : R.con (g • c) = g • R.con c := Subtype.ext (map_smul (Grand.Variety.emb (Op k.lin) (Op Ω)) ..)
 

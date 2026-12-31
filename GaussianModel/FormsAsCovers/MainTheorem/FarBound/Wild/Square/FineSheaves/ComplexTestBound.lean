@@ -17,18 +17,6 @@ open Products.Rough (IsTame)
 
 variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {Y : X.Over} {H : (convex P).Convex} {h v : Deg H}
 
-theorem caps_change {t D w} {a k θ : ℝ} (caps : Caps X t D h v ((1 + cost d 1) * k / √θ * √·) a) (u : IsUnder X h v) (top : IsUnder X h w) (one : 1 ≤ k) (θ0 : 0 < θ)
-    (dom : IsConvex (w - θ • v).1) : Caps X t D h w (k * √·) a := fun Y E m fine firm _ => caps fine ⟨firm.1, firm.2, fun y i => by
-  have am : IsAmple (Y.all.rich H) h := u.top
-  have := firm.1; have := cost_twist_constant_pos d 1; have p := div_pos i.1 θ0
-  rw [div_mul_eq_mul_div, mul_div_assoc, ← Real.sqrt_div i.1.le, mul_assoc, mul_left_comm]
-  obtain l | l := le_total (y / θ) 1
-  · have e : (y / θ) • w - y • v = (y / θ) • (w - θ • v) := by rw [smul_sub, smul_smul, div_mul_cancel₀ _ θ0.ne']
-    exact (Long.thin_le_thin am.nef (e ▸ Divisors.smul_mem p.le dom) (e ▸ ((Dom.of_nef (A := Y.all.rich H) (by exact dom)
-      (sub_add h w (θ • v) ▸ add_mem (show _ ∈ (Y.all.rich H).nef from top.2) (u.1.smul θ0).nef)).smul p.le).of_le am.nef l)).trans
-      (mul_le_mul_of_nonneg_left (firm.3 _ ⟨p, l⟩) (by positivity))
-  grw [Long.thin_le_size u.top u ⟨i.1.le, i.2⟩, firm.2, ← one_le_mul_of_one_le_of_one_le one (Real.one_le_sqrt.2 l), mul_one]⟩ trivial
-
 theorem tamed_of_deep {l : Filter ι} {H : ι → _} {h : ∀ i, Deg (H i)} {t D} {ε : ℝ} (deep : Deep X l t D h 1) (p : ε ∈ Set.Ioc 0 1) :
     ∀ᶠ i in l, Tamed X (t i) (D i) (h i) ⟨h i, 1, le_rfl⟩ 2 ε := by
   obtain ⟨J, _, b, y, w, sum, bound⟩ := deep (ω := (2 * √·)) (tendsto_nhdsWithin_of_tendsto_nhds (Continuous.tendsto' (by fun_prop) _ _ (by simp))) _ p.1

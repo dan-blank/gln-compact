@@ -11,8 +11,6 @@ open GaussianFoundations (Flow)
 variable {K L E E' G : Type} [CField K] [CField L] [OpField E] [OpField E'] [Group G] [TopologicalSpace G] {α : Translations K Flow.line} {Z : Flow}
   {β : Translations L G} {i : K →ₒ L} {q : G →* Flow.line} {z : Special L E} {σ τ : G}
 
-theorem line_injective : Injective Flow.line.pos := fun _ _ => id
-
 variable (β) in
 abbrev shift (σ : G) (z : Special L E) : Special L E := z.comp (β σ) fun _ m => (β.const σ m).symm ▸ z.finite.const_mem m
 

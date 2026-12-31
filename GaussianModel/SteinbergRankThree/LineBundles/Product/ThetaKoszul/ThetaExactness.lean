@@ -169,16 +169,6 @@ theorem exact [LinearOrder ι] (h : IsGood p j ρ) :
 
 variable {L} {s : L.Fun}
 
-theorem isometry (h : IsGood p j ρ) (m : s ∈ L.lat j (bulk t * ρ)) (e : ∀ a, L.fineMul u (f a) s ∈ L.lat (j * u.cocycle d) (ρ * u.weight d)) :
-    s ∈ L.lat j ρ :=
-  let _ := IsWellOrder.linearOrder (WellOrderingRel (α := ι))
-  mem_lat_of_exact (fun _ _ => Jets.commute_fine_fine ..) (fun t => y.exact L u (h.bulk t)) m e
-
-theorem middle (h : IsGood p j ρ) {x : ι → L.Fun} (m : ∀ a, x a ∈ L.lat (j * u.cocycle d) (ρ * u.weight d))
-    (e : ∀ a b, L.fineMul u (f a) (x b) = L.fineMul u (f b) (x a)) : ∃ s ∈ L.lat j ρ, ∀ a, L.fineMul u (f a) s = x a := by
-  let _ := IsWellOrder.linearOrder (WellOrderingRel (α := ι))
-  simpa using (y.exact L u h).one (by simpa) e
-
 theorem onto (h : IsGood p j ρ) {n : ℕ} (l : Fintype.card ι ≤ n + 1) (m : s ∈ L.lat (j * u.cocycle d ^ (n + 1)) (ρ * u.weight d ^ (n + 1))) :
     ∃ x : ι → L.Fun, (∀ a, x a ∈ L.lat (j * u.cocycle d ^ n) (ρ * u.weight d ^ n)) ∧ ∑ a, L.fineMul u (f a) (x a) = s := by
   let _ := IsWellOrder.linearOrder (WellOrderingRel (α := ι))

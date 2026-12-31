@@ -11,9 +11,6 @@ variable {K : Lin} [Tensor K] {P : K.Sub Unit → Prop} {d d' : K.Sub Unit → �
 theorem lawSupportedIn_smul₂ (h : y.LawSupportedIn (Icc 0 1)) (m : c ∈ Icc 0 1) : (c • y).LawSupportedIn (Icc 0 1) := by
   rw [y.smul_eq m.1]; exact h.comp _ measurableSet_Icc fun x k => unitInterval.mul_mem m k
 
-theorem isShadow_congr (h : IsShadow P d y) (t : P ⊤) (e : ∀ X, P X → d' X = d X) : IsShadow P d' y :=
-  ⟨h.mem, fun p => e _ p ▸ h.le p, fun t => e _ (h.mem t) ▸ h.eq t, e _ t ▸ h.mean⟩
-
 theorem pair_le_add (h : IsShadow P d y) (h' : IsShadow P d' z) (s : y.LawSupportedIn (Icc 0 1)) (l : ∀ X, P X → d X ≤ d' X + δ) :
     y.pair y ≤ z.pair y + δ := by
   have i : Integrates ((Ioc 0 1).indicator fun _ => δ) δ := ⟨by simp [integrable_indicator_iff], by simp⟩

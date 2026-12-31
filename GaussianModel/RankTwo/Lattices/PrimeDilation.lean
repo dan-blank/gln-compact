@@ -138,15 +138,6 @@ theorem mem_of_carries {γ : G} (h : Carries γ e e') (i j) {t : FldInt} (k : p.
   have : algebraMap _ _ p.gen ^ 2 * x = algebraMap _ _ (auxMu * t ^ 2) := aux_injective (by simp [d, ← k]; ring)
   simpa [p.mem_ideal, residue_mu] using congrArg (res p) this
 
-theorem exists_integral (p : RayPrime) : ∃ (u : Adele) (D : FldInt), D ≠ 0 ∧ u ^ 2 = D ∧ ∀ i j, ∃ t : FldInt, toAdele t = u * hop p.leg i j := by
-  obtain ⟨⟨_, m, rfl⟩, h⟩ := IsLocalization.exist_integer_multiples_of_finite (.powers auxMu) fun z : Fin 2 × Fin 2 => omegaMat p.cls z.1 z.2
-  refine ⟨p.leg.root * toAdele auxMu ^ m, p.gen * (auxMu ^ m) ^ 2, by simp, by simp [mul_pow, Leg.root_sq], fun i j => ?_⟩
-  obtain ⟨t, e⟩ := h (i, j)
-  replace e : toAdele t = toAdele auxMu ^ m * sheetMatrix p.leg.cls i j := by simpa [Algebra.smul_def, sheetMatrix] using congrArg auxAdele e
-  refine ⟨![p.gen, 1] i * t, ?_⟩
-  have := p.leg.root_mul_inv
-  rw [hop, mul_entry]; fin_cases i <;> simp [coe_dil, e, ← p.leg.root_sq.trans p.val_leg] <;> grind only
-
 theorem nu_pow_mem (p : RayPrime) (k : ℕ) : ((p.nu ^ k : FldInt) : Fld) ∈ auxPow (p.leg ^ k).cls := by
   induction k with
   | zero => rw [pow_zero p.leg]; exact in_zero.1 (in_int (p.nu ^ 0))

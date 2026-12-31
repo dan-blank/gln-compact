@@ -78,8 +78,6 @@ def toLine : X.Hom X.line (· ∘ Prod.fst) where
   val n φ := funext fun p => show X.lineVal n p (φ, 0) = _ by simp
   weak := ⟨1, one_pos, by simp⟩
 
-theorem isUniform_line {n} : Rate.IsUniform (X.chart n).variety → Rate.IsUniform (X.line.chart n).variety := (X.slow n).isUniform
-
 variable {X} in
 theorem NearlyContainsPolytopes.line (h : X.NearlyContainsPolytopes) : X.line.NearlyContainsPolytopes := fun D c ε z => by
   have p := div_pos z three_pos
@@ -96,8 +94,6 @@ theorem NearlyContainsPolytopes.line (h : X.NearlyContainsPolytopes) : X.line.Ne
   exact ⟨n, _, .fun_finsetSup' Finset.univ_nonempty fun i _ => ((r i).comp (.inl ..)).fun_add (isPolytope_unit (0, s i)), fun x =>
     ⟨sub_le_iff_le_add.2 (Finset.sup'_le _ _ fun i _ => by linarith [k i x, net.le i x, e i x, l i x.1, w x.1]),
       (net.ge x).elim fun i g => sub_le_iff_le_add.1 (Finset.le_sup'_of_le _ (Finset.mem_univ i) (by linarith [k i x, e i x, l i x.1, w x.1]))⟩⟩
-
-theorem vol_line (h : HasEnds u a b) : X.line.vol u = ∫ t in a..b, X.vol (slice u t) := X.lineVol_eq h
 
 theorem vol_line_max (x : IsConvex A) (y : IsConvex B) (l : a ≤ b) :
     X.line.vol (fun p => max (A p.1 + a * p.2) (B p.1 + b * p.2)) = (b - a) * ∫ s in (0 : ℝ)..1, X.vol ((1 - s) • A + s • B) := X.lineVol_max x y l

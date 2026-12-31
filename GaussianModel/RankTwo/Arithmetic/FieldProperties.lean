@@ -32,9 +32,6 @@ theorem position_fst : Tendsto (fun i => (P.σ i).1 - log (P.p i : ℕ)) P.𝒰 
 theorem tendsto_position_sub_frob : Tendsto (fun i => posn (P.σ i) - (P.p i).frob) P.𝒰 (𝓝 (posn P.ξ)) :=
   ((continuous_toLogPosition.tendsto _).comp P.position).congr fun _ => map_sub posn ..
 
-theorem turn : ∃ C, ∀ᶠ i in P.𝒰, ‖(P.σ i).2‖ ≤ C := ⟨_, (P.position.snd_nhds.norm.eventually_le_const (lt_add_one _)).mono fun i h =>
-  (norm_le_norm_sub_add _ (P.p i).leg.log.2).trans (add_le_add h (norm_turn_le _))⟩
-
 structure Chosen where
   f : SitedFieldEmbedding S.const.lin P.K
   embeds : P.EmbedsAt R f (fun _ => 1) fun i => .exp (P.σ i)

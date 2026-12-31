@@ -23,9 +23,6 @@ variable {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {M V : GrMod (Y.all.d
 theorem Reads.reads_of_roof_of_irreg_le (x : NearCommonModule (bare Y H) h (reach d) M (coh 0 E) η) (y : ∀ n ∈ Icc 1 (reach d), irreg E (n • h) ≤ η) : Reads h ((rowModuleFunctor R _).obj M) E η :=
   ⟨⟨M, ⟨fun _ => Generic.hasRows_rowModule M _, ⟨fun _ => 𝟙 _, by simp⟩, fun n m => le_of_eq_of_le (by rw [Generic.error, imageLength_id]; ring) ((Transport.Frame.irreg_nonneg ..).trans (y n m))⟩, x⟩, y⟩
 
-theorem Reads.of_near (k : IsNear (thicks Y H) h L M E η) (l : reach d ≤ L) : Reads h ((rowModuleFunctor R _).obj M) E η :=
-  let ⟨Z, u, v, x⟩ := k.roof; .reads_of_roof_of_irreg_le ⟨Z, u, v, fun n m => x n (Icc_subset_Icc_right l m)⟩ fun n m => k.irreg n (Icc_subset_Icc_right l m)
-
 theorem isNear_sum (x : IsNear (thicks Y H) h L M E η) (y : IsNear (thicks Y H) h L V F δ) : IsNear (thicks Y H) h L (M ⊞ V) (E ⊞ F) (η + δ) := by
   obtain ⟨⟨Z, u, v, k⟩, Z', u', v', k'⟩ := And.intro x.roof y.roof
   have := preservesBinaryBiproducts_of_preservesBiproducts (Ordinary.spaces (Y.all.axes H) R [] 0)

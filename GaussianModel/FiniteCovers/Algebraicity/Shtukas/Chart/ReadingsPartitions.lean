@@ -20,10 +20,6 @@ theorem isChart_iff {q : ι → Setoid Ω} :
   · obtain ⟨x, e⟩ := h fun k => (a k).out
     exact ⟨x, funext fun k => (Quotient.sound (e k)).trans (a k).out_eq⟩
 
-theorem isChart_of_bijective {A : ι → Type} {e : Ω → ∀ k, A k} (h : Bijective e) :
-    IsChart fun k => Setoid.ker fun x => e x k := isChart_iff.2
-  ⟨fun _ _ k => h.1 (funext k), fun a => (h.2 fun k => e (a k) k).imp fun _ k => congrFun k⟩
-
 theorem isChart_pair {f : Ω → α} {g : Ω → β} (h : Bijective fun x => (f x, g x)) :
     IsChart ![Setoid.ker f, Setoid.ker g] := isChart_iff.2 ⟨fun _ _ k => h.1 (Prod.ext (k 0) (k 1)),
   fun a => by

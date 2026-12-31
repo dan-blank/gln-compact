@@ -153,8 +153,6 @@ include h
 
 theorem miss_eq (X Y : Ω.Sub ι) : miss Θ X Y = dist (carry Θ X) (Y ⊓ M'.pow ι) / rk M' := by rw [miss, h.target]
 
-theorem miss_eq_zero (n : M' ≠ ⊥) : miss Θ X Y = 0 ↔ carry Θ X = Y ⊓ M'.pow ι := by simp [miss_eq h, n]
-
 theorem miss_indep (i : Indep Θ Z) : miss Θ Z Z = 0 := by simp [miss_eq h, carry_indep h i]
 
 theorem miss_inf (X Y X' Y' : Ω.Sub ι) : miss Θ (X ⊓ X') (Y ⊓ Y') ≤ miss Θ X Y + miss Θ X' Y' := by

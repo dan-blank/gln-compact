@@ -169,8 +169,6 @@ theorem dist_shadow_le (h' : C'.LawSupportedIn (Icc a' b')) (T : Set Site) : dis
 
 theorem shadow_smul (k : 0 ≤ c) (T : Set Site) : shadow T (c • C) = c • shadow T C := ((isShadow_shadow h T).flag_smul (isLat_class _) k).shadowOf_eq
 
-theorem shadow_shift (c : ℝ) (T : Set Site) : shadow T (C.shift c) = (shadow T C).shift c := ((isShadow_shadow h T).flag_shift c).shadowOf_eq
-
 theorem shadow_perm (g : Perm Site) (T : Set Site) : shadow (g '' T) (img (perm g) C) = img (perm g) (shadow T C) := by
   refine ((isShadow_shadow h T).map (Map.isEmb_ofEmb _) (fun Y => ?_) ((Map.isEmb_ofEmb _).meanOn C)).shadowOf_eq
   obtain ⟨Y, rfl⟩ : ∃ X, perm g X = Y := ⟨_, perm_perm_inv g Y⟩

@@ -25,8 +25,6 @@ theorem Basis.lead_le (b : Basis M E) (t : ℝ) (Y : K.Mod ι) : lead t (b.down 
 theorem rkLead_lat (A : K.Sub ι) (t : ℝ) (Y : K.Mod ι) : rkLead (lat A) t Y = rk (lead t (Y ⊓ sub A)) := by
   rw [← neg_neg t, ← zero_sub (-t), ← rkLead_twist]; simp [rkLead, gens_lat, lead]
 
-theorem rkLead_le_freeRk (M : K.Mod ι) (t Y) : rkLead M t Y ≤ freeRk M := by simp [rkLead]
-
 @[simp] theorem rkLead_nonneg (M : K.Mod ι) (t Y) : 0 ≤ rkLead M t Y := by obtain ⟨E, -, ⟨b⟩⟩ := exists_basis M; exact b.rk_lead t Y ▸ rk_nonneg _
 
 @[gcongr] theorem rkLead_mono (M : K.Mod ι) (h : s ≤ t) (l : Y ≤ Z) : rkLead M s Y ≤ rkLead M t Z := by
@@ -36,9 +34,6 @@ theorem monotone_rkLead (M Y : K.Mod ι) : Monotone (rkLead M · Y) := fun _ _ h
 
 theorem rkLead_sub (M : K.Mod ι) (t : ℝ) (A : K.Sub ι) : rkLead M t (sub A) = exc (A ⊓ span M) (core M) := by
   obtain ⟨E, -, ⟨b⟩⟩ := exists_basis M; rw [← b.rk_lead, b.down_sub, lead_sub, red.rk_eq, b.rk_relPreimage]
-
-theorem rkLead_le_rk (M : K.Mod ι) (t Y) : rkLead M t Y ≤ rk (span Y) := by
-  grw [rkLead_mono M le_rfl (le_sub_span Y), rkLead_sub, excess_le_rk₂, inf_le_left]
 
 theorem rkLead_eq_zero (l : Y ≤ twist s M) (h : t < s) : rkLead M t Y = 0 := by
   obtain ⟨E, -, ⟨b⟩⟩ := exists_basis M; rw [← b.rk_lead, lead_eq_bot (b.down_le_ball l) h, rk_bot]
@@ -111,20 +106,6 @@ theorem tendsto_rkLead_left (M N : K.Mod ι) (s : ℝ) : Tendsto (rkLead M · N)
     (eventually_nhdsWithin_of_forall fun _ h => le_sub_iff_add_le.2 (rkLead_add_swap_le M N (by simpa using h)))
 
 theorem tendsto_lead_atBot (Y : K.Mod ι) : Tendsto (fun t => rk (lead t Y)) atBot (𝓝 (rk (core Y))) := by simpa using tendsto_rkLead_atBot (ball 0) Y
-
-theorem rkLead_anti (l : M ≤ N) (t : ℝ) (Y : K.Mod ι) (w : N ≲ M := by within) : rkLead N t Y ≤ rkLead M t Y := by
-  have a := le_of_tendsto_of_tendsto' (tendsto_rkLead_left Y M (-t)) (tendsto_rkLead_left Y N (-t)) fun _ => rkLead_mono Y le_rfl l
-  rwa [Comm.freeRk_eq (M := Y ⊓ M) (N := Y ⊓ N) (by within), neg_neg, sub_le_sub_iff_left] at a
-
-theorem rkLead_le_of_twist_le (M : K.Mod ι) (l : twist s Y ≤ Z) (t : ℝ) : rkLead M t Y ≤ rkLead M (t + s) Z := by
-  simpa using rkLead_mono M (le_refl (t + s)) l
-
-theorem rkLead_le_add_excess (M : K.Mod ι) {A : K.Sub ι} (l : Y ⊓ sub A ≤ Z) (t : ℝ) : rkLead M t Y ≤ rkLead M t Z + exc (span Y) A := by
-  refine ge_of_tendsto ((tendsto_rkLead M Z t).add_const _) (eventually_nhdsWithin_of_forall fun u (h : t < u) => ?_)
-  have p := sub_pos.2 h
-  rw [← mul_le_mul_iff_right₀ p, mul_add]
-  refine (mul_rkLead_le M Y h.le).trans ((len_le_add_of_inf A p.le (by simp)).trans (add_le_add ?_ (by gcongr; simp)))
-  exact (len_mono_left (by grw [inf_right_comm, l]) _).trans (le_mul_rkLead M Z h.le)
 
 theorem rkLead_le_add_rk (M : K.Mod ι) {A : K.Sub ι} (l : Y ≤ Z ⊔ sub A) (t : ℝ) : rkLead M t Y ≤ rkLead M t Z + rk A := by
   set P := twist t M ⊓ (Z ⊔ sub A)

@@ -163,8 +163,6 @@ theorem prob_close_le (l : r ≤ B.R) (p : 0 ≤ Δ) : pr (Close r Δ : B.State 
     _ ≤ D * (2 * Δ) * (B.N r : ℝ)⁻¹ := by simp only [Finset.sum_const, Finset.card_product, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, Nat.cast_mul]; gcongr
     _ = _ := by ring
 
-theorem not_cut_top : ¬Cut B.R x := by simp [Cut]
-
 theorem prob_cut_le (r : ℕ) : pr (Cut r : B.State D → Prop) ≤ 4 * D / 2 ^ B.len r := by
   have N := B.cast_N_pos
   have sum (t) (l : r ≤ t) : ∑ s ∈ Finset.Ioc r t, (B.N s : ℝ)⁻¹ + 2 / B.N (t + 1) ≤ 2 / B.N (r + 1) := by

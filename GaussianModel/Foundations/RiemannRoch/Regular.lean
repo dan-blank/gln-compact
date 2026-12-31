@@ -95,12 +95,10 @@ theorem sheaves_const (h : C X) : C.sheaves A (sheaf X) := images_sheaf (regular
 theorem regular_sat (h : C.sheaves A F) : C.regular A (sat F) := sat_of_images h
 theorem sheaves_move (g) (h : C.sheaves A F) : C.sheaves A (move g F) := images_move (fun _ => regular_perm g) h
 @[simp] theorem sheaves_move_iff {g} : C.sheaves A (move g F) ↔ C.sheaves A F := ⟨fun h => by simpa using sheaves_move g⁻¹ h, sheaves_move g⟩
-theorem sheaves_product (h : C.sheaves A F) (h' : C.sheaves A G) : C.sheaves A (F ⊠ G) := images_product (fun g _ => regular_perm g) h h'
 theorem sheaves_smul {G : L.Sheaf Unit} (h : C.sheaves A G) (h' : C.sheaves A F) : C.sheaves A (G • F) := images_smul (fun g _ => regular_perm g) h h'
 theorem sheaves_mul {F G : L.Sheaf Unit} (h : C.sheaves A F) (h' : C.sheaves A G) : C.sheaves A (F * G) := sheaves_smul h h'
 theorem sheaves_mono (h : ∀ j, C.regular A (B j)) : C.sheaves B ≤ C.sheaves A := images_mono (regular_mono h)
 
-theorem sheavesOff_iff : C.sheavesOff A S F ↔ C.sheaves A F ∧ Lies Sᶜ F := .rfl
 theorem sheavesOff_sheaf (h : C.regular A X) (o : On Sᶜ X) : C.sheavesOff A S (sheaf X) := ⟨sheaves_sheaf h, lies_sheaf o⟩
 theorem sheavesOff_anti (l : S' ⊆ S) (h : C.sheavesOff A S F) : C.sheavesOff A S' F := ⟨h.1, Lies.mono h.2 (Set.compl_subset_compl.2 l)⟩
 

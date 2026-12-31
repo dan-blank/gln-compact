@@ -41,40 +41,6 @@ theorem tendsto_union_one {A : ℕ → Set X.F} (h : Tendsto A late (X.sections 
   have one : Tendsto (fun _ : ℕ => (1 : Set X.F)) late (X.sections D) := tendsto_def.2 fun _ u => univ_mem' fun _ => X.one_mem_sections (X.sections_mono z u)
   (X.tendsto_union.comp (h.prodMk one) :)
 
-theorem exists_sections (h : X.Axioms) {N : Set X.F} (f : N.Finite) (z : 0 ≤ Q) (l : D ≤ Q) (l' : D + D ≤ Q) (all : ∀ᶠ i in late, ∃ σ ∈ span Kᵐᵒᵖ (X.pad D i ∪ 1), IsUnit σ ∧
-      ∃ (g : 𝔖) (y : X.F), ‖y‖ ≤ ε ∧ ∀ s ∈ N, ev s * od σ ∈ span Kᵐᵒᵖ ((g • ·) '' X.pad (D + D) i) ⊔ ideal K y) :
-    ∃ σ ∈ X.𝒜 Q, IsUnit σ ∧ ∃ y : X.Lim, ‖y‖ ≤ ε ∧ ∀ s ∈ N, ∃ β ∈ X.𝒜 Q, y ∣ UltraPower.diag late s * σ - β ∧ Commute (UltraPower.diag late s) σ := by
-  obtain ⟨a, all⟩ := Eventually.choice (r := fun i (a : X.F × X.F × (N → X.F × X.F)) => (IsUnit a.1 ∧ ∀ s ∈ N, Commute s a.1) ∧ ‖a.2.1‖ ≤ ε ∧ Spanned K (X.pad D i ∪ 1) a.1 ∧
-    ∀ s, Spanned K (X.pad (D + D) i) (a.2.2 s).1 ∧ s * a.1 - (a.2.2 s).1 = a.2.1 * (a.2.2 s).2) <| all.mono fun i ⟨σ, m, u, g, y, n, h⟩ => by
-      obtain ⟨σ, z, u, e, m, h⟩ := exists_spanned f m u h
-      choose β b w h using h
-      exact ⟨(σ, z, fun s => (β s, w s)), u, e.trans_le n, m, fun s => ⟨b s, h s⟩⟩
-  have mem {A : ℕ → Set X.F} {s : ℕ → X.F} (t : Tendsto A late (X.sections Q)) (m : ∀ᶠ i in late, Spanned K (A i) (s i)) : UltraPower.mk late s ∈ X.𝒜 Q :=
-    X.mk_mem fun U u => ((t.eventually (eventually_spanned u)).and m).mono fun _ h => h.1 _ h.2
-  refine ⟨.mk late (a · |>.1), mem (tendsto_union_one ((h.tendsto_pad D).mono_right (X.sections_mono l)) z) (all.mono fun _ h => h.2.2.1),
-    isUnit_iff_rank.2 (tendsto_nhds_unique (UltraPower.tendsto_rank ..) (tendsto_nhds_of_eventually_eq (all.mono fun _ h => isUnit_iff_rank.1 h.1.1))),
-    .mk late (a · |>.2.1), le_of_tendsto (UltraPower.tendsto_rank ..) (all.mono fun _ h => h.2.1), fun s m =>
-    ⟨_, mem ((h.tendsto_pad _).mono_right (X.sections_mono l')) (all.mono fun _ h => (h.2.2.2 ⟨s, m⟩).1), ⟨.mk late fun i => ((a i).2.2 ⟨s, m⟩).2, ?_⟩,
-      by rw [commute_iff_eq, ← UltraPower.mk_const, ← map_mul, ← map_mul]; exact UltraPower.mk_congr _ (all.mono fun _ h => h.1.2 s m)⟩⟩
-  change UltraPower.mk late (fun _ => s) * _ - _ = _
-  rw [← map_mul, ← map_mul, ← map_sub, ← sub_eq_zero, ← map_sub, ← norm_eq_zero]
-  exact tendsto_nhds_unique (UltraPower.tendsto_rank ..) (tendsto_nhds_of_eventually_eq (all.mono fun _ h => norm_eq_zero.2 (sub_eq_zero.2 (h.2.2.2 ⟨s, m⟩).2)))
-
-theorem IsRatio.exists_sections {N : Set X.F} (r : IsRatio X N) (h : X.Axioms) (f : N.Finite) (e : 0 < ε) :
-    ∃ Q, IsPolytope Q ∧ ∃ σ ∈ X.𝒜 Q, IsUnit σ ∧ ∃ y : X.Lim, ‖y‖ ≤ ε ∧ ∀ s ∈ N, ∃ β ∈ X.𝒜 Q, y ∣ UltraPower.diag late s * σ - β ∧ Commute (UltraPower.diag late s) σ :=
-  have ⟨D, p, all⟩ := r ε e
-  ⟨0 ⊔ D ⊔ (D + D), (IsPolytope.zero.sup p).sup (p.add p), Powers.exists_sections h f (by order) (by order) le_sup_right all⟩
-
-theorem exists_precision (e : 0 < ε) : ∃ δ > 0, ∀ {X : Pads K E} {Q N}, X.Axioms → IsEven X → IsPolytope Q → 0 ≤ Q → 0 < X.vol Q → Set.Finite N → IsNarrow X Q δ N →
-    ∃ σ ∈ X.𝒜 (Q + Q), IsUnit σ ∧ ∃ y : X.Lim, ‖y‖ ≤ ε ∧ ∀ s ∈ N, ∃ β ∈ X.𝒜 (Q + Q), y ∣ UltraPower.diag late s * σ - β ∧ Commute (UltraPower.diag late s) σ := by
-  obtain ⟨m, lt⟩ := exists_nat_one_div_lt (half_pos e)
-  obtain ⟨θ, p, small⟩ := exists_pos_mul_lt (half_pos e) (m + 3)
-  refine ⟨_, half_pos p, fun {X Q N} h even q z v f narrow => exists_sections h f (add_nonneg z z) (le_add_of_nonneg_left z) le_rfl ?_⟩
-  filter_upwards [narrow, (even Q q _ v).eventually_const_le (u := 1 - θ) (by simpa [v.ne'])] with i h full
-  obtain ⟨σ, a, u, g, y, n, b⟩ := exists_unit_denominator f (X.finite_pad Q i) (X.finite_pad (Q + Q) i) (mul_pos (Nat.cast_pos.2 (X.κ_pos i)) v)
-    (h.trans_lt (half_lt_self p)) m.succ_pos
-  exact ⟨σ, a, u, g, y, by push_cast [one_div] at n lt; linarith, b⟩
-
 theorem mem_of_mul_mem (h : X.Axioms) {s : X.Lim} (all : ∀ t > (0 : ℝ), ∃ σ ∈ X.𝒜 (t • X.H), IsUnit σ ∧ s * σ ∈ X.𝒜 (D + t • X.H)) : s ∈ X.𝒜 D := fun D' ξ m => by
   suffices Rk ((X.Γ D').map (X.act s)) (X.Γ (D + D')) ≤ 0 from X.saturated_Γ _ (nonpos_iff_eq_zero.1 this) ⟨ξ, m, rfl⟩
   refine ge_of_tendsto (by simpa using (h.tendsto_Rk D').add (h.tendsto_Rk (D + D'))) (eventually_mem_nhdsWithin.mono fun t p => ?_)

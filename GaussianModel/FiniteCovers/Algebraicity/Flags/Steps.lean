@@ -131,8 +131,6 @@ theorem step_le {s : ℝ} (hs : s < t) : Flag.reg g h.tame t ≤ g s :=
   Flag.reg_le _ hs
 theorem step_eq (t : ℝ) : Flag.reg g h.tame t = ⨅ s < t, g s :=
   le_antisymm (le_iInf₂ fun _ => h.step_le) (le_cut_of_forall_lt fun s p => (iInf₂_le s p).trans (h.le_step s))
-theorem ae_eq : ∀ᵐ t, Flag.reg g h.tame t = g t :=
-  Flag.reg_ae _
 theorem inCap : Flag.reg g h.tame ∈ Set.Icc (Flag.const a) (Flag.const b) := by
   refine ⟨anchor_le_iff.2 (top_unique (le_cut_of_forall_lt fun s p => (h.top s p).ge.trans (h.le_step s))), le_anchor_iff.2 fun t p => ?_⟩
   obtain ⟨s, u, v⟩ := exists_between p

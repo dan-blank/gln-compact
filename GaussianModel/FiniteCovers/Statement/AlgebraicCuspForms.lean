@@ -33,8 +33,6 @@ def IsAlgebraic (f : Eigenform F) (a : ℕ) : Prop := ∀ σ, ∃ h ≤ a, ∃ k
 
 def satake (f : Eigenform F) (v : HeightOneSpectrum (𝓞 F)) : Multiset ℂ := {f.α v, f.β v}
 
-def FiniteGroups : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Eigenform F), IsAlgebraic f 0 → FromFiniteGroup (satake f) 2
-
 def WeilNumbers : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Eigenform F) (a : ℕ), IsAlgebraic f a → IsWeil (satake f) a
 
 def ArtinRepresentations : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Eigenform F), IsAlgebraic f 0 → IsArtin (satake f) 2

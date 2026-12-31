@@ -35,8 +35,6 @@ structure Degrees where
 
 theorem rk_mem {Ω : Lin} [Ranked Ω] (A : Ω.Sub Unit) : rk A ∈ Set.Icc 0 1 := ⟨rk_nonneg A, rk_le_one A⟩
 
-theorem dist_mem (A B : Ω.Sub Unit) : dist A B ∈ Set.Icc 0 1 := ⟨dist_nonneg, by linarith [dist_eq_rk A B, rk_le_one (A ⊔ B), rk_nonneg (A ⊓ B)]⟩
-
 variable {X}
 
 theorem Setup.Built.finsetSup {I : Type} (s : Finset I) {A : I → X.Y → Ω.Sub Unit} (h : ∀ i, X.Built (A i)) : X.Built fun y => s.sup (A · y) := by

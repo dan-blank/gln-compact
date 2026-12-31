@@ -44,10 +44,4 @@ variable [Datum]
 
 theorem Split.mixing (s : Split D' Scal K) : Mixing Γ.diag ((cocompact _).comap fun a => s.slAt a.1) := (DirectFactor.fst.trans s.directFactor).mixing _
 
-theorem mixing_lam (i) : Mixing Γ.diag ((cocompact _).comap fun a => a.2 i) := (lamFactor i).mixing _
-
-theorem mixing_snd : Mixing Γ.diag ((cocompact _).comap Prod.snd) := fun f ψ p m b j => by
-  rw [← coprodᵢ_cocompact, Filter.coprodᵢ, comap_iSup, tendsto_iSup]
-  exact fun i => (mixing_lam i).mono comap_comap.le f ψ p m b j
-
 end SteinbergForms

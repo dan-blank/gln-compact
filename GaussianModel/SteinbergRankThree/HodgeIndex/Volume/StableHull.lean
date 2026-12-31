@@ -46,31 +46,6 @@ theorem hull_mix [Fintype α] {Y : α → ℕ → Sys Ω} {w : ℕ → α → �
   have (τ : ℝ) := (positivePartCovers_mix h y t τ).hull_nonneg (by rintro (_ | a) -; exacts [(Over.mix h y).sourced, (y a).sourced]) l
   exact le_antisymm (by simpa using this (-1)) (by simpa using this 1)
 
-theorem hull_pieces (x : 𝓕.Over fun n => sys (N n) (A n)) (c : ∀ᶠ n in 𝓕.𝒰, V.const (C n) ∧ C n ≤ N n)
-    (share : Tendsto (fun n => exc (C n) (A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 σ)) (l : 0 ≤ Λ) :
-    σ * 𝓕.hull (fun n => sys (C n) (A n)) Λ + (1 - σ) * 𝓕.hull (fun n => sys (N n) (A n ⊔ C n)) Λ ≤ 𝓕.hull (fun n => sys (N n) (A n)) Λ := by
-  have := (positivePartCovers_pieces x c share).hull_nonneg (fun a _ => by
-    fin_cases a
-    exacts [x.sourced, sourced_sys.2 (c.mono fun _ h => h.1), sourced_sys.2 (sourced_sys.1 x.sourced)]) l
-  simp only [Fin.sum_univ_three, Matrix.cons_val] at this
-  linarith
-
-theorem hull_kernel (x : 𝓕.Over fun n => sys (N n) (A n)) (share : Tendsto (fun n => exc (N n) (A' n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 σ))
-    (move : Tendsto (fun n => exc (N n ⊓ A' n) (A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 θ)) (l : 0 ≤ Λ) :
-    𝓕.hull (fun n => sys (N n) (A n)) Λ ≤ σ * 𝓕.hull (fun n => sys (N n) (A' n)) Λ + θ * Λ := by
-  refine le_of_tendsto_of_tendsto (tendsto_term x.sourced l) (((share.comp 𝓕.tendsto_fst_ultrafilter).mul
-    (tendsto_term (sourced_sys.2 (sourced_sys.1 x.sourced)) l)).add ((move.comp 𝓕.tendsto_fst_ultrafilter).mul_const Λ)) ?_
-  filter_upwards [𝓕.tendsto_fst_ultrafilter.eventually x, 𝓕.eventually_over_and_pos] with ⟨n, p⟩ x ⟨o, z⟩
-  have u := mul_pos z (𝓕.sq_unit_pos n)
-  simp only [term, Function.comp, mul_comm p.1, Sys.over_sys] at u x o ⊢
-  generalize p.2 * 𝓕.unit n ^ 2 = κ at u ⊢
-  have l := mul_nonneg u.le l
-  have := o.pos
-  have := x.2.2
-  have e := Sys.excess_mul_hull_mul x.1 o l
-  linear_combination (norm := (apply le_of_eq; field))
-    (Sys.mul_le_add_inf x.1 o.source l (A n) (A' n) / p.1.rank + e (A n) - e (A' n)) / (exc (N n) (A n) * κ)
-
 theorem hull_quotient (x : 𝓕.Over fun n => sys (N n) (A n)) (le : ∀ᶠ n in 𝓕.𝒰, A n ≤ A' n)
     (share : Tendsto (fun n => exc (N n) (A' n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 σ)) (l : 0 ≤ Λ) :
     σ * (Λ - 𝓕.hull (fun n => sys (N n) (A' n)) Λ) ≤ Λ - 𝓕.hull (fun n => sys (N n) (A n)) Λ := by
@@ -82,21 +57,6 @@ theorem hull_quotient (x : 𝓕.Over fun n => sys (N n) (A n)) (le : ∀ᶠ n in
   generalize p.2 * 𝓕.unit n ^ 2 = κ at u ⊢
   have := x.2.2
   linear_combination (norm := (apply le_of_eq; field)) Sys.deficit_mul_quot x.1 o (mul_nonneg u.le l) le / (exc (N n) (A n) * κ)
-
-theorem hull_piece_le (x : 𝓕.Over fun n => sys (N n) (A n)) (c : ∀ᶠ n in 𝓕.𝒰, V.const (C n) ∧ C n ≤ N n ∧ A n ≤ A' n)
-    (share : Tendsto (fun n => exc (C n) (A' n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 σ)) (l : 0 ≤ Λ) :
-    σ * 𝓕.hull (fun n => sys (C n) (A' n)) Λ ≤ 𝓕.hull (fun n => sys (N n) (A n)) Λ := by
-  refine le_of_tendsto_of_tendsto ((share.comp 𝓕.tendsto_fst_ultrafilter).mul (tendsto_term (sourced_sys.2 (c.mono fun _ h => h.1)) l))
-    (tendsto_term x.sourced l) ?_
-  filter_upwards [𝓕.tendsto_fst_ultrafilter.eventually (x.and c), 𝓕.eventually_over_and_pos] with ⟨n, p⟩ ⟨x, c⟩ ⟨o, z⟩
-  have u := mul_pos z (𝓕.sq_unit_pos n)
-  simp only [term, Function.comp, mul_comm p.1, Sys.over_sys] at u x o c ⊢
-  generalize p.2 * 𝓕.unit n ^ 2 = κ at u ⊢
-  have l := mul_nonneg u.le l
-  have := o.pos
-  have := x.2.2
-  linear_combination (norm := (apply le_of_eq; field)) (Sys.unnormalizedHull_mul_mono (k := V.const) l c.2.1 c.2.2 p.1 / p.1.rank +
-    Sys.excess_mul_hull_mul c.1 o l (A' n) - Sys.excess_mul_hull_mul x.1 o l (A n)) / (exc (N n) (A n) * κ)
 
 theorem HasShare.hull_sub_le (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (l : 0 ≤ Λ) (l' : Λ ≤ Λ') :
     σ * (𝓕.hull K Λ' - 𝓕.hull K Λ) ≤ 𝓕.hull X Λ' - 𝓕.hull X Λ := by
@@ -168,13 +128,5 @@ theorem HasShare.tendsto_hull (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (f : 
 
 theorem HasShare.dim_le (h : 𝓕.HasShare K X σ) (x : 𝓕.Over X) (f : 𝓕.FiniteDim X) : σ * 𝓕.dim K ≤ 𝓕.dim X :=
   le_of_tendsto_of_tendsto (h.tendsto_hull x f) (f.tendsto x.sourced) ((eventually_ge_atTop 0).mono fun _ => h.hull_le x)
-
-theorem dim_pieces (x : 𝓕.Over fun n => sys (N n) (A n)) (c : ∀ᶠ n in 𝓕.𝒰, V.const (C n) ∧ C n ≤ N n)
-    (share : Tendsto (fun n => exc (C n) (A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 σ)) (f : 𝓕.FiniteDim fun n => sys (N n) (A n)) :
-    σ * 𝓕.dim (fun n => sys (C n) (A n)) + (1 - σ) * 𝓕.dim (fun n => sys (N n) (A n ⊔ C n)) ≤ 𝓕.dim fun n => sys (N n) (A n) := by
-  have h := hasShare_sys c share
-  refine le_of_tendsto_of_tendsto ((h.tendsto_hull x f).add (tendsto_mul_hull (sourced_sys.2 (sourced_sys.1 x.sourced)) (sub_nonneg.2 h.le_one)
-    fun Λ l => le_trans ?_ (f.hull_le x.sourced l))) (f.tendsto x.sourced) ((eventually_ge_atTop 0).mono fun _ => hull_pieces x c share)
-  linarith [hull_pieces x c share l, mul_nonneg h.nonneg ((isHull_hull h.sourced).nonneg l)]
 
 end SteinbergRankThree.Hodge.Family

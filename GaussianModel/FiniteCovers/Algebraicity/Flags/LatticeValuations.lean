@@ -35,8 +35,6 @@ end
 
 variable {L : Type*} [Lattice L] [BoundedOrder L] [RankLattice L]
 
-variable (L) in
-theorem total_nonneg : 0 ≤ rk (⊤ : L) := rk_nonneg _
 theorem len_eq_total {X : L} : rk X = rk (⊤ : L) ↔ X = ⊤ :=
   ⟨eq_of_le_of_rk_eq le_top, congrArg rk⟩
 
@@ -72,9 +70,6 @@ theorem gap_anti_right {y z : GaussianFoundations.Flag L} (h : y ≤ z) : Flag.e
 @[gcongr] theorem excess_mono {x y z w : GaussianFoundations.Flag L} {a b : ℝ} (h : x ≤ z) (k : w ≤ y) (l : b ≤ a) : Flag.excess x y a ≤ Flag.excess z w b :=
   (Flag.integrates_excess x y a).le (Flag.integrates_excess z w b) fun t =>
     excess_mono₃ ((h _).trans (z.step_le (by linarith))) (k t)
-theorem gap_mono {x y z w : GaussianFoundations.Flag L} (h : x ≤ z) (k : w ≤ y) : Flag.excess x y 0 ≤ Flag.excess z w 0 := excess_mono h k le_rfl
-theorem gap_inf' : Flag.excess x (x ⊓ y) 0 = Flag.excess x y 0 := by
-  rw [gap_eq, gap_eq, inf_left_idem]
 theorem gap_sub_rev : Flag.excess x y 0 - Flag.excess y x 0 = Flag.mean x - Flag.mean y := by
   rw [gap_eq, gap_eq, inf_comm]
   ring
@@ -82,29 +77,17 @@ theorem sub_le_gap : Flag.mean x - Flag.mean y ≤ Flag.excess x y 0 := by
   linarith [gap_sub_rev x y, Flag.excess_nonneg y x 0]
 theorem gap_triangle : Flag.excess x z 0 ≤ Flag.excess x y 0 + Flag.excess y z 0 := by
   simpa only [add_zero] using Flag.excess_triangle x y z 0 0
-theorem gap_inf_right_le : Flag.excess (x ⊓ z) (y ⊓ z) 0 ≤ Flag.excess x y 0 := by
-  have e : x ⊓ z ⊓ (y ⊓ z) = x ⊓ z ⊓ y := by rw [inf_comm y z, ← inf_assoc, inf_right_idem]
-  have := gap_mono_left (inf_le_left : x ⊓ z ≤ x) y
-  rwa [gap_eq (x ⊓ z) y, ← e, ← gap_eq] at this
 theorem gap_sup_right_le : Flag.excess (x ⊔ z) (y ⊔ z) 0 ≤ Flag.excess x y 0 := by
   have e : x ⊔ z ⊔ (y ⊔ z) = x ⊔ (y ⊔ z) := by rw [sup_assoc, sup_eq_right.2 (le_sup_right : z ≤ y ⊔ z)]
   have := gap_anti_right x (le_sup_left : y ≤ y ⊔ z)
   rwa [gap_eq_sup x (y ⊔ z), ← e, ← gap_eq_sup] at this
-theorem gap_inf_left_le : Flag.excess (x ⊓ y) (x ⊓ z) 0 ≤ Flag.excess y z 0 := by
-  simpa only [inf_comm _ x] using gap_inf_right_le y z x
 theorem gap_sup_left_le : Flag.excess (x ⊔ y) (x ⊔ z) 0 ≤ Flag.excess y z 0 := by
   simpa only [sup_comm _ x] using gap_sup_right_le y z x
-theorem gap_inf_le : Flag.excess (x ⊓ y) (z ⊓ w) 0 ≤ Flag.excess x z 0 + Flag.excess y w 0 := by
-  linarith [gap_triangle (x ⊓ y) (x ⊓ w) (z ⊓ w), gap_inf_left_le x y w, gap_inf_right_le x z w]
 theorem gap_sup_le : Flag.excess (x ⊔ y) (z ⊔ w) 0 ≤ Flag.excess x z 0 + Flag.excess y w 0 := by
   linarith [gap_triangle (x ⊔ y) (x ⊔ w) (z ⊔ w), gap_sup_left_le x y w, gap_sup_right_le x z w]
 theorem gap_add_source : Flag.excess (x ⊔ y) z 0 ≤ Flag.excess x z 0 + Flag.excess y z 0 := by
   have := gap_sup_le x y z z
   rwa [sup_idem] at this
-theorem gap_add_target : Flag.excess x (y ⊓ z) 0 ≤ Flag.excess x y 0 + Flag.excess x z 0 := by
-  have := gap_inf_le x x y z
-  rwa [inf_idem] at this
-
 theorem d1_eq : dist₁ x y = Flag.excess x y 0 + Flag.excess y x 0 := by
   rw [Flag.dist_eq_inf, gap_eq, gap_eq, inf_comm y x]
   ring
@@ -121,13 +104,6 @@ theorem d1_triangle : dist₁ x z ≤ dist₁ x y + dist₁ y z := by
   linarith [gap_triangle x y z, gap_triangle z y x]
 theorem gap_le_d1 : Flag.excess x y 0 ≤ dist₁ x y := by
   linarith [d1_eq x y, Flag.excess_nonneg y x 0]
-theorem d1_inf_le : dist₁ (x ⊓ y) (z ⊓ w) ≤ dist₁ x z + dist₁ y w := by
-  simp only [d1_eq]
-  linarith [gap_inf_le x y z w, gap_inf_le z w x y]
-theorem d1_sup_le : dist₁ (x ⊔ y) (z ⊔ w) ≤ dist₁ x z + dist₁ y w := by
-  simp only [d1_eq]
-  linarith [gap_sup_le x y z w, gap_sup_le z w x y]
-
 instance isModular : IsModularLattice (GaussianFoundations.Flag L) :=
   ⟨fun {x} y {z} h => (Flag.eq_of_le_of_mean_le (le_inf (sup_le_sup_left inf_le_left x) (sup_le h inf_le_right)) <| by
     have a := len_val (x ⊔ y) z

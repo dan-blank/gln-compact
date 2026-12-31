@@ -170,15 +170,6 @@ theorem eventually_lt (l : J.Law g g') (o : IsOpen S) (lt : c < μ'.real {v | g'
     · simpa [HasOuterApproxClosed.apprSeq_apply_eq_one o.isClosed_compl k a] using indicator_nonneg (by simp) v
   simp [integral_sub (integrable_const _) l.integrable, integral_indicator m, Measure.real] at this lt ⊢; linarith
 
-theorem eventually_gt (l : J.Law g g') (s : IsClosed S) (m : ∀ n, NullMeasurableSet {v | g n v ∈ S} μ) (lt : μ'.real {v | g' v ∈ S} < c) :
-    ∀ᶠ n in 𝒰, μ.real {v | g n v ∈ S} < c := by
-  have := J.finite.1
-  obtain ⟨k, lt⟩ := ((l.tendsto_apprSeq s).2.eventually_lt_const lt).exists
-  filter_upwards [(l.comp (Φ := fun x => (s.apprSeq k x : ℝ)) (by fun_prop)).eventually_integral (half_pos (sub_pos.2 lt))] with n H
-  have := (H _ ((integrable_const 1).indicator₀ (m n))).1 fun v => by
-    by_cases a : g n v ∈ S <;> simp [a, HasOuterApproxClosed.apprSeq_apply_eq_one s]
-  simp [integral_indicator₀ (m n)] at this; linarith
-
 end Law
 end
 

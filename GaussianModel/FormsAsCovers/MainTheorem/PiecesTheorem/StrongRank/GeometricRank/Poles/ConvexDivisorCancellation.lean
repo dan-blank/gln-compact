@@ -194,13 +194,6 @@ omit [NeZero d] in
 theorem isLoose (lean : (Sites.inner R).IsLean 𝓑) (large : ∃ δ > (0 : ℝ), δ • Limit.majorant ≤ H.1) (each : ∀ k, ∃ g : Deg H, g.1 = G k ∧ Sites.IsOpen g R) :
     IsLoose 𝓑 (Sites.inner R) G := ⟨lean, large, fun k j => (each k).elim fun g e => ⟨j • g, congrArg (j • ·) e.1, (opens_of e.2).nsmul N.splits j⟩⟩
 
-omit [NeZero d] in
-theorem exists_further (mono : ∀ u ∈ 𝒰, ∃ (n : ℕ) (ζ : X.E n), (X.val n · ζ) = u ∧ ∃ x, T.IsMonomial ζ x) :
-    ∃ 𝓑 : ∀ n, Submodule ℚ (X.E n), HasFurther 𝓑 𝒰 ∧ ∀ n, ∀ φ ∈ 𝓑 n, ∃ x, T.IsMonomial φ x := by
-  refine ⟨fun n => 𝒰.comap (AddMonoidHom.pi (X.val n)).toRatLinearMap, fun u m => ?_, fun n φ m => let ⟨_, _, e, x, k⟩ := mono _ m; ⟨x, k.1, k.2, (e ▸ k.3 :)⟩⟩
-  obtain ⟨n, ζ, rfl, -⟩ := mono u m
-  exact (eventually_ge_atTop n).mono fun _ l => (X.mono l).elim fun f k => ⟨f ζ, Set.mem_of_eq_of_mem (s := 𝒰) (funext fun p => congr($(k.2 p) ζ)) m, fun p => congr($(k.2 p) ζ)⟩
-
 variable (bed : IsBaseLattice R)
 include bed
 

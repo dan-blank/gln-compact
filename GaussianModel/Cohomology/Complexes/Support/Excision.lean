@@ -149,23 +149,6 @@ theorem exists_excision_cut : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [Ring R] [Norm
     (∀ w, μ (push (Z.cutMap (J.map f.ring)) w) = 0) → ∃ ν : ClassSpace X R →L[ℝ] ℝ, ‖ν‖ ≤ C * ‖μ‖ ∧ (∀ x, ν (push f x) = μ x) ∧ ∀ y, ν (push (X.cutMap J) y) = 0 :=
   (exists_excision_map f J h).imp fun _ => .imp_right fun H R _ _ _ _ => H R ℝ
 
-theorem exists_infDist_le : ∃ C ≥ (0 : ℝ), ∀ (R : Type) [Ring R] [Norm R] [Neumann R] [Algebra k R] (x : ClassSpace Z R) (y : ClassSpace (X.cut J) R),
-    Metric.infDist x (.range (push (Z.cutMap (J.map f.ring)))) ≤ C * ‖push f x + push (X.cutMap J) y‖ := by
-  obtain ⟨C, p, H⟩ := exists_excision_map.{1} f J h
-  refine ⟨C, p, fun R _ _ _ _ x y => ?_⟩
-  let A := (push (R := R) (Z.cutMap (J.map f.ring))).range.topologicalClosure
-  have : IsClosed (A : Set (ClassSpace Z R)) := isClosed_closure
-  obtain ⟨ν, l, e, o⟩ := H R (ClassSpace Z R ⧸ A) (A.mkQ.mkContinuous 1 fun x => by simpa using Submodule.Quotient.norm_mk_le A x)
-    fun w => (Submodule.Quotient.mk_eq_zero A).2 (subset_closure ⟨w, rfl⟩)
-  grw [LinearMap.mkContinuous_norm_le _ zero_le_one, mul_one] at l
-  refine le_trans ?_ (ν.le_of_opNorm_le l _)
-  rw [map_add, e, o, add_zero, ← Metric.infDist_closure]
-  exact (QuotientAddGroup.norm_mk (S := A.toAddSubgroup) x).ge
-
 end ClassSpace
-
-omit [X.Projective] in
-theorem Cut.supp_ideal_subset {I J : Ideal X.A} (h : J * I ≤ X.torsion X.A) : X.supp I ⊆ X.zeros J := fun x m _ j => by_contra fun n =>
-  notMem_supp_iff_killed.2 (fun i : I => x.killed_of_smul n (x.torsion_le_killed ((map_mem_torsion_iff I.injective_subtype).1 (h (Ideal.mul_mem_mul j i.2))))) m
 
 end GaussianCohomology

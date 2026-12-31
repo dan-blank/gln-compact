@@ -25,14 +25,7 @@ theorem comp_blockMatrixRank (g : T ⟶ U) : blockMatrixRank (g ≫ f · ·) = r
 
 theorem blockMatrixRank_comp_le (g : V ⟶ W) : blockMatrixRank (f · · ≫ g) ≤ blockMatrixRank f := (blockMatrixRank_comp ..).trans_le (rank_comp_le_left ..)
 
-theorem comp_blockMatrixRank_le (g : T ⟶ U) : blockMatrixRank (g ≫ f · ·) ≤ blockMatrixRank f := (comp_blockMatrixRank ..).trans_le (rank_comp_le_right ..)
-
 theorem rank_copies (g : U ⟶ V) : rank (biproduct.map fun _ : α => g) = Fintype.card α * rank g := by simp [rank_biproduct_map]
-
-theorem blockMatrixRank_le_comp (g : V ⟶ W) : blockMatrixRank f ≤ blockMatrixRank (f · · ≫ g) + Fintype.card β * (len V - rank g) := by
-  have := rank_frobenius (biproduct.matrix f) (biproduct.map fun _ => 𝟙 V) (biproduct.map fun _ => g)
-  rw [show biproduct.map (fun _ : β => 𝟙 V) ≫ _ = biproduct.map fun _ => g by ext; simp, ← blockMatrixRank_comp, ← blockMatrixRank_comp, rank_copies, rank_copies] at this
-  simp only [Category.comp_id, rank_id] at this; linarith
 
 variable {f}
 
@@ -99,52 +92,5 @@ end
 
 variable {G B S R : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] [Ring R] [BigLength R]
   [Algebra ℚ R] {Γ : GrMod 𝒜 (Spaces R)} {W : G → Spaces R}
-
-theorem exists_quotient (φ : ∀ a, Γ.obj a ⟶ W a) {𝒞 : Finset G} {D : Finset (Axes.Form 𝒜)} {n : ℕ} (few : #𝒞 ≤ n ∧ #D ≤ n) (pos : 0 < η)
-    (stable : ∀ a ∈ 𝒞, ∀ b ∈ 𝒞, ∀ s, rank (kernel.ι (φ a) ≫ Γ.act a b s ≫ φ b) ≤ η) (kill : ∀ y ∈ D, ∀ b ∈ 𝒞, rank (Γ.act (b + -y.g) b y.x ≫ φ b) ≤ η) :
-    ∃ (N : _) (p : Γ ⟶ N), Epi p ∧ (∀ y ∈ D, ∀ a, p.app a ≫ N.act a (a + y.g) y.x = 0) ∧ ∀ b ∈ 𝒞, len (N.obj b) ≤ rank (φ b) + (n + 1) * η ∧
-      ∀ {α β : Type} [Fintype α] [Fintype β] {U} (f : α → β → (U ⟶ Γ.obj b)), blockMatrixRank (f · · ≫ φ b) ≤ blockMatrixRank (f · · ≫ p.app b) + Fintype.card β * (2 * n * ((n + 1) * η)) := by
-  choose c large zero using fun a : 𝒞 => Wild.exists_corner (G := 𝒞 → B) (η := n * η)
-    (.mk' (fun s => biproduct.lift fun b : 𝒞 => kernel.ι (φ a) ≫ Γ.act a b (s b) ≫ φ b) fun _ _ => biproduct.hom_ext _ _ (by simp))
-    (fun s => by
-      rw [AddMonoidHom.mk'_apply, biproduct.lift_eq]
-      grw [rank_sum_le_card fun b => (rank_comp_le_left ..).trans (stable a a.2 _ b.2 _), Fintype.card_coe, few.1]) pos
-  choose Z i u fac short using fun a : 𝒞 => Lift.exists_generated Γ ((c a).k ≫ kernel.ι (φ a))
-  let m (y : D) : Γ.twist (-y.1.g) ⟶ Γ := GrMod.homMk (fun a => Γ.act _ a y.1.x) fun a b s m => by
-    change Γ.act _ _ s ≫ _ = _
-    exact (Γ.act_mul _ _ m (by abel)).symm.trans ((y.1.central s).eq ▸ Γ.act_mul _ _ y.1.mem (by abel))
-  let all := biprod.desc (biproduct.desc i) (biproduct.desc m)
-  have l a b : (i a).app b ≫ (cokernel.π all).app b = 0 := congrArg (·.app b) (show i a ≫ cokernel.π all = 0 by
-    simpa [all, -cokernel.condition] using (biproduct.ι Z a ≫ biprod.inl) ≫= cokernel.condition all)
-  have r y b : (m y).app b ≫ (cokernel.π all).app b = 0 := congrArg (·.app b) (show m y ≫ cokernel.π all = 0 by
-    simpa [all, -cokernel.condition] using (biproduct.ι _ y ≫ biprod.inr) ≫= cokernel.condition all)
-  refine ⟨_, cokernel.π all, inferInstance, fun y k a => ?_, fun b mem => ⟨?_, fun {α β} _ _ U f => ?_⟩⟩
-  · have : Γ.act (a + y.g + -y.g) _ y.x ≫ _ = 0 := r ⟨y, k⟩ (a + y.g)
-    rwa [add_neg_cancel_right, (cokernel.π all).comm] at this
-  · have := rank_add_rank_le (f := (c ⟨b, mem⟩).k ≫ kernel.ι (φ b)) (g := (cokernel.π all).app b) (by rw [← fac ⟨b, mem⟩, Category.assoc, l, comp_zero])
-    rw [rank_of_mono, rank_of_epi] at this
-    linarith [(large ⟨b, mem⟩).1, len_kernel (φ b)]
-  let e : ∀ j : 𝒞 ⊕ D, Σ T, T ⟶ W b := Sum.elim (fun a => ⟨_, kernel.ι (c a).q ≫ biproduct.π (fun b : 𝒞 => W b) ⟨b, mem⟩⟩) fun y => ⟨_, Γ.act (b + -y.1.g) b y.1.x ≫ φ b⟩
-  let π := cokernel.π (biproduct.desc (e · |>.2))
-  have z j : (e j).2 ≫ π = 0 := by simpa [π, -cokernel.condition] using biproduct.ι (e · |>.1) j ≫= cokernel.condition (biproduct.desc (e · |>.2))
-  have small : len (W b) - rank π ≤ 2 * n * ((n + 1) * η) := by
-    rw [rank_of_epi, len_cokernel, sub_sub_cancel, biproduct.desc_eq]
-    refine (rank_sum_le_card (x := (n + 1) * η) fun j => (rank_comp_le_right ..).trans ?_).trans (by gcongr; norm_cast; simp; omega)
-    obtain a | y := j
-    · exact (rank_le_src _).trans (by linarith! [(large a).2, len_kernel (c a).q, rank_of_epi (c a).q])
-    · exact (kill y y.2 b mem).trans (le_mul_of_one_le_left pos.le (by simp))
-  obtain ⟨g, eq⟩ := CokernelCofork.IsColimit.desc' (isColimitOfHasCokernelOfPreservesColimit (GrMod.eval 𝒜 _ b) all) (φ b ≫ π) <| by
-    have one a : (i a).app b ≫ φ b ≫ π = 0 := rank_eq_zero_iff.1 <| (rank_nonneg _).antisymm' <| by
-      have k s : (u a ≫ (Z a).act a b s) ≫ (i a).app b = ((c a).k ≫ kernel.ι (φ a)) ≫ Γ.act a b s := by rw [Category.assoc, (i a).comm, ← fac, Category.assoc]
-      have h := Lift.reach_comp_le (u a ≫ (Z a).act a b ·) ((i a).app b)
-      simp only [k] at h
-      linarith [short a b, Lift.reach_add_rank (f := (u a ≫ (Z a).act a b ·)) ((i a).app b ≫ φ b ≫ π) fun s => by
-        rw [← Category.assoc, k]; simpa [e] using kernel.lift (c a).q _ ((Category.assoc ..).trans (zero a fun _ => s)) ≫= z (.inl a)]
-    have two y : (m y).app b ≫ φ b ≫ π = 0 := (Category.assoc ..).symm.trans (z (.inr y))
-    change (GrMod.eval 𝒜 _ b).map all ≫ _ = _
-    simp only [all, biprod.desc_eq, biproduct.desc_eq, Functor.map_add, Functor.map_comp, Functor.map_sum]
-    simp [Preadditive.sum_comp, one, two]
-  grw [blockMatrixRank_le_comp _ π, small, ← blockMatrixRank_comp_le (f · · ≫ (cokernel.π all).app b) g]
-  simp only [Category.assoc, ← eq]; rfl
 
 end FormsAsCovers.Summit.Far.Tame

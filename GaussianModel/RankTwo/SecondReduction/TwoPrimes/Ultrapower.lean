@@ -68,6 +68,4 @@ theorem toFar_limit_lim_eq (A : RayPrime → L.Sub ι) : Φ.toFar.limit.lim (fun
   have : HasLim fun i => A (Φ.p i) := .of_on c fun _ => o _
   exact Φ.toFar_diag fun i => A (Φ.p i)
 
-theorem toFar_huge : Tendsto (fun i => (Φ.toFar.p i, Φ.toFar.v i)) Φ.toFar.𝒰 Q.huge := Φ.huge.comp Φ.tendsto_snd
-
 end RankTwoForms.Integers.HugePrime

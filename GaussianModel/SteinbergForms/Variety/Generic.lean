@@ -77,30 +77,6 @@ theorem excess_special_le {s : Set P} (h : s ∈ S.generic) :
   rw [div_right_comm, div_mul_eq_mul_div, le_div_iff₀' (half_pos p)]
   grw [this]; linarith
 
-theorem ncard_special_le {s : Set P} (h : s ∈ S.generic) : ∀ᶠ α in G.thin, ∀ δ > 0, ∃ w, ∀ T ∈ S.frames, w ≤ T.width.least → ∀ (n : ℕ) (x : Fin n → P),
-    T.unit * (n * α.area) ≤ exc T.space (univ.inf fun j => T.K (x j) α) → {j | x j ∉ s}.ncard ≤ δ * G.vol T.width := by
-  classical
-  obtain ⟨C, h⟩ := S.excess_special_le h
-  filter_upwards [h, Cell.thin_ne_zero] with α h z δ p
-  replace z := Cell.area_pos.2 z
-  refine ⟨C / (δ * α.area), fun T m w n x l => ?_⟩
-  have u := T.unit_pos
-  have w₀ := T.width_pos.least
-  have v := G.vol_pos T.width_pos
-  specialize h T m
-  rw [T.rk_space] at h
-  grw [(div_le_iff₀ (by positivity)).1 w] at h
-  rw [mul_div_cancel_left₀ _ w₀.ne'] at h
-  set Q := ⨅ x ∉ s, T.K x α
-  have a j : exc (T.space ⊓ Q) (T.K (x j) α) ≤ T.unit * α.area * (1 - if x j ∉ s then 1 else 0) := by
-    by_cases k : x j ∈ s
-    · simpa [k] using (excess_mono₃ (inf_le_left (b := Q)) le_rfl).trans (T.excess_space_le₂ (x j) α)
-    · rw [excess_eq_zero₂.2 (inf_le_right.trans (iInf₂_le (x j) k))]; simp [k]
-  replace a := excess_iInf_le_sum a (hasSum_fintype _)
-  rw [← inf_univ_eq_iInf, ← mul_sum, sum_sub_distrib, sum_boole, sum_const, card_univ, Fintype.card_fin, nsmul_one] at a
-  rw [Set.ncard_eq_toFinset_card', Set.toFinset_ofPred, ← mul_le_mul_iff_right₀ (mul_pos u z)]
-  linarith [excess_triangle₄ T.space (T.space ⊓ Q) (univ.inf fun j => T.K (x j) α), excess_inf_le₂ T.space T.space Q, excess_self₃ T.space]
-
 private theorem excess_relImage_eq (R : Ω.Sub (ι ⊕ κ)) (A X) : exc (R.relImage A) X = rk (R.relImage A) - rk ((R ⊓ X.comap .snd).relImage A) := by
   rw [excess_eq_rank_sub_rank_inf₂, show R.relImage A ⊓ X = (R ⊓ X.comap .snd).relImage A by ext; simp; tauto]
 
@@ -161,27 +137,6 @@ theorem exists_tendsto_eval (w : ∀ a, S.Wide (T (e.g a)) (ψ (e.g a))) (X) :
     ∃ r, Tendsto (fun x => exc (e.eval (.id k) fun i => (T i).K x (ψ i)) X) S.generic (𝓝 r) := by
   obtain ⟨R, -, h⟩ := exists_relation e
   simp only [h]; exact S.exists_tendsto_relImage w R X
-
-theorem abs_eval (w : ∀ a, S.Wide (T (e.g a)) (ψ (e.g a))) : ∃ C, ∀ T₀ ∈ S.frames, (∀ a, Disjoint T₀.sites (T (e.g a)).sites) → On T₀.sitesᶜ e.K →
-    ∀ X r, On T₀.sitesᶜ X → Tendsto (fun x => exc (e.eval (.id k) fun i => (T i).K x (ψ i)) X) S.generic (𝓝 r) →
-      |exc ((e.eval (.id k) fun i => T₀.D (T i) (ψ i)) ⊓ T₀.space.pow κ) X / rk T₀.space - r| ≤ C / T₀.width.least := by
-  obtain ⟨R, o, h⟩ := exists_relation e
-  simp only [h]; exact (S.abs_relImage w).imp fun C h T₀ m d k X r => h T₀ m d R X r (o k)
-
-variable (T ψ) in
-theorem _root_.SteinbergForms.Frame.thin_eval_le {δ : ℝ} (p : 0 < δ) : ∀ᶠ α in G.thin, ∀ T₀ : Frame Ω G P, (∀ a, Disjoint T₀.sites (T (e.g a)).sites) →
-    On T₀.sitesᶜ e.K → ∀ x, (e.eval (.id k) fun i => T₀.D (T i) (ψ i)) ≤ (e.eval (.id k) fun i => (T i).K x ((ψ i).lower δ)) ⊔ (T₀.K x α).pow κ := by
-  obtain ⟨R, o, h⟩ := exists_relation e
-  simp only [h]
-  exact (eventually_all.2 fun a => thin_inGraphs (ψ (e.g a)) p).mono fun α i T₀ d k => T₀.relImage_diagonals_le d i (o k)
-
-variable (T ψ) in
-theorem _root_.SteinbergForms.Frame.eventually_dist_eval_lower {ε : ℝ} (p : 0 < ε) :
-    ∀ᶠ δ in 𝓝 (0 : ℝ), ∀ x, dist (e.eval (.id k) fun i => (T i).K x ((ψ i).lower δ)) (e.eval (.id k) fun i => (T i).K x (ψ i)) ≤ ε := by
-  obtain ⟨R, -, h⟩ := exists_relation e
-  simp only [h]
-  exact (Frame.eventually_dist_block_lower (fun a => T (e.g a)) (fun a => ψ (e.g a)) p).mono fun δ l x =>
-    (dist_relImage ..).trans (by rw [dist_self, zero_add]; exact l x)
 
 end
 end SteinbergForms.Variety

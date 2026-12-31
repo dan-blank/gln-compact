@@ -99,21 +99,4 @@ theorem Plane.absorbs (𝔭 : Plane (2 * frank n - 2) R) {N0 : 0 < N} {𝓑} {al
   simp only [step, gap]
   rw [ray, ← top, mul_smul]; rfl
 
-theorem _root_.FormsAsCovers.Summit.Robustness.Whole.Net.isBedded [Finite α] {N' m} {η : ℝ} {𝓑 : R.Rows N'} {𝕋 : 𝐐 → Summit.Near.EvenSiteBaseChange X.self} {g : α → 𝐐 → Deg H} (late : N + d ≤ K)
-    (wide : 2 * K + d + 3 ≤ N') (pη : 0 < η) (nonneg : ∀ᶠ q in levels, 0 ≤ (R.h q.1 + R.ray q).1)
-    (small : ∀ᶠ q in levels, Transport.AreSmall X.self (.range (g · q |>.1)) ((N : ℝ)⁻¹ • (R.h q.1 + R.ray q))) :
-    letI := B.consts; letI E := R.scene B (𝕋 · |>.base.C) U Z own 𝓑; letI h q := R.h q.1 + R.ray q
-    ∀ (D : Middle.Input E T m) (S : D.Sheet) (M), S.IsBuilt → E.terms.Good (Formal.gen M) → (∀ x ∈ M.gen, x.src = none) →
-      (∀ q, Nonempty (IsOdd (𝕋 q) (B.nearlyExactPairing q.1.1) (parts D S.ω q))) → (∀ i, ∀ k ∈ Finset.Icc 1 N, D.Absorbs S.ω K k fun q => k • h q + g i q) →
-      (∀ n ∈ Finset.Icc 1 (2 * (K + 1)), ∀ᶠ q in levels, Ranks.koszulHomologyLength₃ (R.ample q).axes (Robustness.Whole.read S M q) (n • h q) ≤ η) →
-      Robustness.Whole.IsAdmissibleSetting N (Robustness.Whole.coverApproxConstantCost d (K + 1) * η) levels (𝕋 := 𝕋) R.ample (⟨U, Z ·, ∅⟩) (fun q => .range (g · q |>.1)) (Robustness.Whole.read S M) := by
-  letI := B.consts
-  intro D S M built good src odd clears reg
-  obtain ⟨F, blocks⟩ := Robustness.Whole.exists_frame_of_absorbs built good src (by omega) fun p : α × Finset.Icc 1 N => clears p.1 _ p.2.2
-  refine Robustness.Whole.Frame.isBedded (𝕋 := 𝕋) (am := R.ample) (κ := (⟨U, Z ·, ∅⟩)) F
-    (fun q => (odd q).some.isBed R.big.nonneg (Robustness.Whole.full_parts D S.ω q) (blocks q).some) (by omega) (by omega) pη (fun _ _ => Robustness.Whole.val_one) (fun q => ?_) nonneg small reg
-  rintro _ ⟨n, k, a, ⟨i, e⟩, rfl⟩
-  obtain rfl := Subtype.ext e
-  exact ⟨(i, ⟨n, k⟩), rfl⟩
-
 end FormsAsCovers.Summit.Robustness.Covers

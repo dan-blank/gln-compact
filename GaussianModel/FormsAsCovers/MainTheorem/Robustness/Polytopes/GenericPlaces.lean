@@ -102,13 +102,6 @@ theorem isShtukas (A : T.counted.Atlas) : IsShtukas A.model 𝔠 := by
   gcongr
   exact (max_le_max (Test.gauge_mono _ (l := n + 6) (by omega)) (Test.gauge_mono _ (l := n + 6) (by omega))).trans (le_mul_of_one_le_left (Build.size_nonneg ..) (one_le_pow₀ (Nat.one_le_cast.2 (Test.level_ne_zero _).bot_lt)))
 
-theorem same_legs (p q : T.P) (e : ((T.place p).1.det, (T.place p).2) = ((T.place q).1.det, (T.place q).2)) : (𝔠 p).z = (𝔠 q).z ∧ (𝔠 p).mirror.z = (𝔠 q).mirror.z := by
-  simp only [← Chain.fieldMirror_z, ← z_eq_of_fieldAnomaly (Pair.first _), ← z_eq_of_fieldAnomaly (Pair.second _), (Prod.mk.inj e).1, and_self]
-
-theorem negligible_flat (A : T.counted.Atlas) {u U : T.P → ℝ} (a : IsDivisor u) (flat : FlatOn {p | IsFinite (T.place p).1.det} U)
-    (le : ∀ p, IsFinite (T.place p).1.det → |u p| ≤ U p) : A.model.Negligible (Robustness.Polytopes.legs 𝔠) |u| :=
-  Model.Negligible.mono (T.areLegs.atMost (X := A.model) rfl a.abs .zero (by simpa using T.along_base a flat le)) fun _ => le_max_of_le_left (sub_zero _).ge
-
 theorem negligible_base (A : T.counted.Atlas) (φ χ) : A.model.Negligible (Robustness.Polytopes.legs 𝔠) |fun p => Over.val (T.place p) ((0, φ), χ)| :=
   Model.Negligible.mono (T.areLegs.atMost (X := A.model) rfl (IsDivisor.of_unit ((T.places.mem_units _).2 ⟨((0, φ), χ), rfl⟩)).abs .zero
     (by simpa using T.along_val ((0, φ), χ))) fun _ => le_max_of_le_left (sub_zero _).ge

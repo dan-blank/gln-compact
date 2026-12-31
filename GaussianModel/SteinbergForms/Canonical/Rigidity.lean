@@ -16,8 +16,6 @@ theorem act_finsetSup {ι κ α : Type} [Finite ι] [Finite κ] (f : K.Map ι κ
 
 def values {P : Type} (a : J → P → Bop K) (y : P) : K.Mod Unit := univ.sup fun j => (a j y).lattice
 
-theorem values_within {P : Type} (a : J → P → Bop K) (y t) : values a y ≲ ball t := finsetSup_within_iff.2 fun _ _ => (Bop.lattice_within _).trans (by simp)
-
 variable [SteinbergRankThree.Datum]
 
 theorem columns_row {m : Type} [Finite m] (V : K.Sub m) (f : J → Bop K) :

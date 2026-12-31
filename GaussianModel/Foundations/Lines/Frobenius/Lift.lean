@@ -17,8 +17,6 @@ macro_rules | `(tactic| lies_rule) => `(tactic| apply lies_lift)
 
 theorem lift_le : lift G T w s δ Y ≤ para G T w s δ := proj_le
 @[gcongr] theorem lift_mono (h : Y ≤ Z) : lift G T w s δ Y ≤ lift G T w s δ Z := proj_mono h
-theorem inf_le_lift₂ : Y ⊓ para G T w s δ ≤ lift G T w s δ Y := inf_le_inf_right _ le_sup_left
-
 theorem disjoint_para_m (h : i ≠ j) : Disjoint (para G T w s δ) (T.m δ) :=
   (T.disjoint_strip_snd G h (by simp)).mono_left inf_le_right
 

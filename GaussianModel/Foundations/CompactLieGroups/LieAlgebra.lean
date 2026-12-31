@@ -67,11 +67,6 @@ theorem star_diff [StarRing A] [StarModule ℝ A] [ContinuousStar A] (u : ∀ g,
 
 theorem diff_injective (i : Injective π) : Injective (diff π) := fun X Y e => eq_of_Exp_eq fun t => i (by simp [map_Exp c, e])
 
-theorem isBigO_diff : (fun X => π (Exp X) - 1 - diff π X) =O[𝓝 0] fun X => ‖X‖ ^ 2 := by
-  have := (((exp_hasFPowerSeriesAt_zero (𝕂 := ℝ) (𝔸 := A)).isBigO_sub_partialSum_pow 2).comp_tendsto
-    ((diff π).continuous.tendsto' 0 0 (map_zero _))).trans (((diff π).isBigO_id _).norm_norm.pow 2)
-  simpa [comp_def, FormalMultilinearSeries.partialSum, Finset.sum_range_succ, expSeries_apply_eq, map_Exp c, sub_sub] using this
-
 end diff
 
 @[simp] theorem diff_Ad_apply (X Y : Alg G) : diff Ad X Y = ⁅X, Y⁆ := mat_injective <|
@@ -86,9 +81,6 @@ theorem commute_Exp (h : ⁅X, Y⁆ = 0) : Commute (Exp X) (Exp Y) := by
 
 theorem lie_eq_zero_iff : ⁅X, Y⁆ = 0 ↔ ∀ t : ℝ, Ad (Exp (t • X)) Y = Y :=
   ⟨fun h t => Ad_eq_iff.2 fun s => commute_Exp (by simp [h]), fun h => (hasDerivAt_Ad X Y).unique (funext h ▸ hasDerivAt_const _ _)⟩
-
-theorem lie_mem_of_Ad {V : Submodule ℝ (Alg G)} (h : ∀ t : ℝ, Ad (Exp (t • X)) Y ∈ V) : ⁅X, Y⁆ ∈ V :=
-  V.closed_of_finiteDimensional.mem_of_tendsto (hasDerivAt_Ad X Y).tendsto_slope_zero (.of_forall fun _ => V.smul_mem _ (sub_mem (h _) (h _)))
 
 theorem isOpen_of_Exp_mem {S : Subgroup G} (h : ∀ X, Exp X ∈ S) : IsOpen (S : Set G) :=
   S.isOpen_of_mem_nhds (g := 1) (map_Exp_nhds (G := G) ▸ mem_map.2 (univ_mem' h))
@@ -121,13 +113,6 @@ theorem differential_injective (i : Injective f) : Injective (dmap f c) := fun X
 
 theorem diff_comp {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] {π : H →* A} (k : Continuous π) (X : Alg G) :
     diff (π.comp f) X = diff π (dmap f c X) := (diff_eq_iff (π := π.comp f) (k.comp c)).2 fun t => by simp [← Exp_differential f c, map_Exp k]
-
-theorem differential_surjective (s : Surjective f) : Surjective (dmap f c) := mem_of_eventually (dmap f c).toLinearMap.range <| by
-  have : ∀ᶠ h : H in 𝓝 1, ∃ X, dmap f c X = Log h := by
-    rw [← f.map_one, ← (f.isOpenMap_of_sigmaCompact s c).map_nhds_eq c.continuousAt, ← map_Exp_nhds, eventually_map, eventually_map]
-    exact (((dmap f c).toLinearMap.continuous_of_finiteDimensional.tendsto' 0 0 (map_zero _)).eventually Log_Exp).mono fun X e =>
-      ⟨X, Exp_differential f c X ▸ e.symm⟩
-  filter_upwards [tendsto_Exp.eventually this, Log_Exp] with Y h e using e ▸ h
 
 end map
 

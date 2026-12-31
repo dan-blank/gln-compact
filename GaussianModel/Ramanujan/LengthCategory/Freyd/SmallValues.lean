@@ -32,10 +32,6 @@ theorem len_homology (h : SameRanks G F) (S : ShortComplex P) : len (S.map G).ho
   rw [RamanujanBound.len_homology, RamanujanBound.len_homology]
   exact congrArg₂ _ (congrArg₂ _ (h.len_obj _) (h _)) (h _)
 
-theorem len_homology' (h : SameRanks G F) {ι : Type*} {s : ComplexShape ι} (L : HomologicalComplex P s) (j : ι) :
-    len (((G.mapHomologicalComplex s).obj L).homology j) = len (((F.mapHomologicalComplex s).obj L).homology j) :=
-  h.len_homology (L.sc j)
-
 theorem exact (h : SameRanks H F) {S : ShortComplex P} (e : (S.map F).Exact) : (S.map H).Exact := by
   rw [ShortComplex.exact_iff_isZero_homology] at *
   exact isZero_of_len ((h.len_homology S).trans (len_of_isZero e))

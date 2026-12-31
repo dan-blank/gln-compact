@@ -9,8 +9,6 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
 
 def RankLE (σ : Stability D) (f : A ⟶ B) (a : ℝ) : Prop := ∃ (K : D) (u : A ⟶ K) (v : K ⟶ B), u ≫ v = f ∧ σ.rk 0 K ≤ a
 
-theorem rk_heart (h : InHeart σ E) : σ.rk 0 E = rank σ E := rank_eq_proj σ ▸ σ.rk_eq_proj (Between.mono h)
-
 namespace RankLE
 
 theorem mono (h : RankLE σ f a) (l : a ≤ b := by linarith) : RankLE σ f b := have ⟨K, u, v, e, k⟩ := h; ⟨K, u, v, e, k.trans l⟩
@@ -55,17 +53,8 @@ theorem ghost (t : IsTri f g) {u : X ⟶ B} {v : B ⟶ Y} : RankLE σ (u ≫ g) 
   rw [biprod.lift_fst] at c
   linarith [σ.rk_le₂ ((ext_cone _).iso₃ (c ≪≫ IsTri.coneIso ⟨_, d'⟩)) 0]
 
-theorem of_pre {v : B ⟶ Y} (h : RankLE σ (f ≫ v) b) (t : IsTri f g) (k : σ.rk 0 C ≤ a) : RankLE σ v (a + b) :=
-  (ghost t (u := 𝟙 B) (tgt _ k) h).congr
-
 theorem of_comp {u : X ⟶ B} (h : RankLE σ (u ≫ g) a) (t : IsTri f g) (k : σ.rk 0 A ≤ b) : RankLE σ u (a + b) :=
   (ghost t (v := 𝟙 B) h (src _ k)).congr
-
-theorem of_pre_cone {v : B ⟶ Y} (h : RankLE σ (f ≫ v) b) (k : σ.mass (cone f) ≤ a) : RankLE σ v (a + b) :=
-  h.of_pre (tri_cone f) ((σ.rk_le_mass ..).trans k)
-
-theorem of_comp_cone {u : X ⟶ B} (h : RankLE σ (u ≫ g) a) (k : σ.mass (cone g) ≤ b) : RankLE σ u (a + b) :=
-  h.of_comp (tri_cone g).inv.choose_spec ((σ.rk_le_mass ..).trans (by simpa))
 
 end RankLE
 end FormsAsCovers.Shear

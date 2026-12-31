@@ -106,9 +106,6 @@ theorem exists_del (u) : ∃ β, Basic β ∧ ∀ x ∈ opens S, del u f x = β 
 
 theorem del_mem (u) : res (del u f) ∈ basic S := (h.exists_del u).imp fun _ => .imp_right fun e => res_congr fun x m => (e x m.1).symm
 
-theorem d_del_mem (u) : res (d (del u f)) ∈ exact S :=
-  (h.exists_del u).imp fun _ => .imp_right fun e => res_congr fun _ m => (d_congr ((isOpen_opens.eventually_mem m.1).mono e)).symm
-
 end Smooth
 
 theorem scale_part {E : Type} [Plane E] {u : ℂ} (sq : u * u = -1) (z : ℂ) (w : E →L[ℝ] ℂ) : Ext.scale z (ι (part u w)) = (z.re - u * z.im) • ι (part u w) := by

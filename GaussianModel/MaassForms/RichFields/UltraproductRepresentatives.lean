@@ -64,8 +64,6 @@ theorem _root_.GaussianFoundations.Class.uprod_apply : Class.uprod 𝒰 P Y ↔ 
 @[simp] theorem _root_.GaussianFoundations.Class.uprod_top (Y : (FieldUltraproduct 𝒰 K).Sub ι) : Class.uprod 𝒰 (fun _ => ⊤) Y :=
   let ⟨X, s, e⟩ := exists_ultralimit_eq Y; ⟨X, s, fun _ => trivial, e⟩
 
-theorem _root_.GaussianFoundations.Class.uprod_toClass : Class.uprod 𝒰 (fun i => (F i).toClass) = (SubField.uprod 𝒰 F).toClass := rfl
-
 section
 variable [∀ i, Complete (K i)]
 
@@ -79,9 +77,6 @@ theorem exists_ultralimit_mem_on (y : SubField.uprod 𝒰 F Y) (o : On S Y) :
 
 theorem exists_ultralimit_on (o : On S Y) : ∃ X, HasLim X ∧ (∀ i, On S (X i)) ∧ ulim 𝒰 X = Y :=
   let ⟨X, s, _, h⟩ := exists_ultralimit_mem_on (F := fun _ => ⊤) (by simp) o; ⟨X, s, h⟩
-
-theorem _root_.GaussianFoundations.Class.uprod_on : Class.uprod 𝒰 (fun _ => On S) Y ↔ On S Y :=
-  ⟨fun ⟨_, _, o, e⟩ => e ▸ on_ultralimit (.of_forall o), exists_ultralimit_on⟩
 
 theorem _root_.GaussianFoundations.Class.uprod_inf_on : Class.uprod 𝒰 (fun i => (F i).toClass ⊓ On S) Y ↔ SubField.uprod 𝒰 F Y ∧ On S Y :=
   ⟨fun ⟨X, s, o, e⟩ => ⟨⟨X, s, fun i => (o i).1, e⟩, e ▸ on_ultralimit (.of_forall fun i => (o i).2)⟩,
@@ -104,46 +99,6 @@ theorem exists_ultralimit_between (l : ∀ i, A i ≤ B i) (lo : ulim 𝒰 A ≤
 theorem exists_ultralimit_le (h : Y ≤ ulim 𝒰 B) : ∃ X, HasLim X ∧ (∀ i, X i ≤ B i) ∧ ulim 𝒰 X = Y :=
   let ⟨X, s, _, h⟩ := exists_ultralimit_between (A := fun _ => ⊥) (by simp) (by simp) h; ⟨X, s, h⟩
 
-theorem exists_ultralimit_ge (h : ulim 𝒰 A ≤ Y) : ∃ X, HasLim X ∧ (∀ i, A i ≤ X i) ∧ ulim 𝒰 X = Y :=
-  let ⟨X, s, l, _, h⟩ := exists_ultralimit_between (B := fun _ => ⊤) (by simp) h (by simp); ⟨X, s, l, h⟩
-
 end
-
-theorem exists_ultralimit_monotone_on [Unbounded (𝒰 : Filter I)] {T : Type*} [Preorder T] {D : Set T} (c : D.Countable)
-    {Y : T → (FieldUltraproduct 𝒰 K).Sub ι} (m : MonotoneOn Y D) (y : ∀ t ∈ D, Class.uprod 𝒰 P (Y t)) : ∃ X : T → ∀ i, (K i).Sub ι,
-      (∀ t, HasLim (X t)) ∧ (∀ t i, P i (X t i)) ∧ (∀ i, Monotone (X · i)) ∧ ∀ t ∈ D, ulim 𝒰 (X t) = Y t := by
-  classical
-  have := c.to_subtype
-  choose R _ p e using fun t : D => y t t.2
-  let X (s : Finset D) (t : T) i := (s.filter (·.1 ≤ t)).sup (R · i)
-  have hX s t : HasLim (X s t) := HasLim.finsetSup (X := fun i d => R d i) _
-  have h (s : Finset D) t (n : t ∈ s) : ulim 𝒰 (X s t) = ulim 𝒰 (R t) := by
-    refine (ultralimit_finsetSup _ fun i d => R d i).trans ?_
-    simp only [e]
-    exact le_antisymm (Finset.sup_le fun d l => m d.2 t.2 (Finset.mem_filter.1 l).2) (Finset.le_sup (f := fun d : D => Y d) (by simpa))
-  obtain ⟨q, hq⟩ := exists_diagonal (l := (𝒰 : Filter I)) (A := fun _ => Finset D)
-    (p := fun (c : D × ℕ) i s => dist (X s c.1 i) (R c.1 i) ≤ 1 / (c.2 + 1)) fun s =>
-      (s.eventually_all.2 fun c n => (ultralimit_eq_iff.1 (h _ _ (s.mem_image_of_mem Prod.fst n))).eventually_le_const
-        (Nat.one_div_pos_of_nat (n := c.2))).mono fun _ h => ⟨_, h⟩
-  have s t := HasLim.splice (X · t) q
-  refine ⟨fun t i => X (q i) t i, s, fun t i => (P i).finsetSup fun _ _ => p _ i,
-    fun i a b l => Finset.sup_mono (Finset.monotone_filter_right _ fun _ _ h => h.trans l), fun t n => eq_of_forall_dist_le fun ε pos => ?_⟩
-  obtain ⟨k, l⟩ := exists_nat_one_div_lt pos
-  have := s t
-  exact e ⟨t, n⟩ ▸ (dist_ultralimit_le (hq (⟨t, n⟩, k))).trans l.le
-
-theorem exists_ultralimit_monotone [Unbounded (𝒰 : Filter I)] {T : Type*} [Preorder T] [Countable T] {Y : T → (FieldUltraproduct 𝒰 K).Sub ι} (m : Monotone Y)
-    (y : ∀ t, Class.uprod 𝒰 P (Y t)) :
-    ∃ X : T → ∀ i, (K i).Sub ι, (∀ t, HasLim (X t)) ∧ (∀ t i, P i (X t i)) ∧ (∀ i, Monotone (X · i)) ∧ ∀ t, ulim 𝒰 (X t) = Y t := by
-  simpa using exists_ultralimit_monotone_on Set.countable_univ (m.monotoneOn _) fun t _ => y t
-
-theorem _root_.GaussianFoundations.Galois.SubField.uprod_udiag_of_iSup [Tensor L] {C : Sort*} {G : C → SubField L} {F : I → SubField L}
-    (h : ∀ c, ∀ᶠ i in 𝒰, G c ≤ F i) {X : L.Sub ι} (x : (⨆ c, G c) X) : SubField.uprod 𝒰 F (udiag 𝒰 L X) :=
-  iSup_le (f := G) (a := (SubField.uprod 𝒰 F).preimage (udiag 𝒰 L))
-    (fun c => by intro ι _ X x; exact SubField.uprod_ultralimit (X := fun _ => X) ((h c).mono fun _ l => l x)) x
-
-theorem _root_.GaussianFoundations.Galois.SubField.uprod_sup_le (F F' : ∀ i, SubField (K i)) :
-    SubField.uprod 𝒰 F ⊔ .uprod 𝒰 F' ≤ .uprod 𝒰 fun i => F i ⊔ F' i :=
-  sup_le (SubField.uprod_mono (.of_forall fun _ => le_sup_left)) (SubField.uprod_mono (.of_forall fun _ => le_sup_right))
 
 end Maass

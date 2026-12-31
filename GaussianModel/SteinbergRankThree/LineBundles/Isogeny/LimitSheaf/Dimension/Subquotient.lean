@@ -37,8 +37,6 @@ instance subquotScalars : Scalars S.lin where
     fun a b => cl_ext S fun t => congrArg (cl S) (add_smul a b t)
   scalar_mem := act_mem S
 
-theorem cls_smul (c : ℂ) (t : ι → S.top) : S.cls (c • t) = c • S.cls t := rfl
-
 variable [Fintype ι] (A : Matrix κ ι ℂ)
 
 theorem cls_matAct (t) : S.cls (matAct A t) = matAct A (S.cls t) := funext fun k => by

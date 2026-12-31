@@ -135,12 +135,6 @@ abbrev map (G : A ⥤ B) [PreservesFiniteLimits G] : (F.map G).Faces (X ⋙ G) :
   ⟨fun v => (h.fork v).map G, fun v => (h.universal v).map G, fun f c => (G.map_comp ..).symm.trans (G.congr_map (h.map_m f c)),
     fun f e => (G.map_comp ..).symm.trans (G.congr_map (h.map_w f e))⟩
 
-theorem nonempty_iso (h : F.Faces X) (k : F.Faces Y) : Nonempty (X ≅ Y) := by
-  choose f m w using fun v => (k.universal v).lift (h.fork v)
-  choose g m' w' using fun v => (h.universal v).lift (k.fork v)
-  exact ⟨NatIso.ofComponents (fun v => ⟨f v, g v, (h.universal v).ext (by simp [m, m']) (by simp [w, w']),
-    (k.universal v).ext (by simp [m, m']) (by simp [w, w'])⟩) fun _ => (k.universal _).ext (by simp [m, map_m]) (by simp [w, map_w])⟩
-
 abbrev top : X.obj .corner ⟶ F.M fun _ => true := (h.fork .corner).m ⟨_, by simp [Face.Has, Cube.corner]⟩
 
 instance : IsIso h.top := by

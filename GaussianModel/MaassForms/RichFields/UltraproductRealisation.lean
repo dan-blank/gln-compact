@@ -23,11 +23,6 @@ theorem exchangeable_ultralimit_of_copy (hS : S.Countable) (o : ∀ i, On S (X i
   rw [dist_comm, ← ultralimit_turn, ← ultralimit_perm]
   exact (dist_ultralimit_le (n.mono fun _ => le_of_lt)).trans_lt (half_lt_self pos)
 
-theorem exchangeable_image_ultralimit_of_copy [Complete L] {k : SubField L} {X : I → L.Sub ι} (hS : S.Countable) (o : ∀ i, On S (X i)) {p : Perm Site}
-    (d : Disjoint S (p '' S)) (h : ∀ ε > 0, ∃ Θ, k Θ ∧ ∀ᶠ i in 𝒰, dist (turn Θ (X i)) (perm p (X i)) < ε) :
-    old (k.image (udiag 𝒰 L)) (ulim 𝒰 X) :=
-  exchangeable_ultralimit_of_copy hS o d fun ε pos => let ⟨Θ, m, n⟩ := h ε pos; ⟨fun _ => Θ, inferInstance, ⟨Θ, m, rfl⟩, n⟩
-
 variable (l c X) in
 def UniformlyExchangeable : Prop := ∃ (S : Set Site) (p : Perm Site), S.Countable ∧ (∀ i, On S (X i)) ∧ Disjoint S (p '' S) ∧
   ∀ ε > 0, ∃ Θ, ∀ᶠ i in l, dist (turn (c i Θ) (X i)) (perm p (X i)) < ε
@@ -36,8 +31,6 @@ theorem UniformlyExchangeable.of_forall [HasLim X] (h : ∀ p, ∀ ε > 0, ∃ �
   let ⟨S, hS, o⟩ := HasLim.exists_on X
   let ⟨p, d⟩ := Site.exists_disjoint hS hS
   ⟨S, p, hS, o, d, h p⟩
-
-theorem UniformlyExchangeable.hasLim : UniformlyExchangeable l c X → HasLim X := fun ⟨_, _, hS, o, _⟩ => .of_on hS o
 
 theorem UniformlyExchangeable.exchangeable_ultralimit_of_uniformlyExchangeable [Complete L] (h : UniformlyExchangeable l c X) (le : 𝒰 ≤ l) : old (SitedFieldEmbedding.ulim 𝒰 c).range (ulim 𝒰 X) :=
   let ⟨_, _, hS, o, d, h⟩ := h
@@ -85,9 +78,6 @@ def TypesConverge : Prop := ∀ ⦃α : Type⦄ [Finite α] (p : α → Perm Sit
 variable (𝒰 c B) in
 theorem hasLimitType_ultralimit [∀ g, HasLim (B · g)] : HasLimitType 𝒰 c B (.ulim 𝒰 c) fun g => ulim 𝒰 (B · g) := fun α _ p g C => by
   simpa [blockOf] using tendsto_rk_ultralimit 𝒰 fun i => blockOf (B i) p g ⊓ c i C
-
-variable (𝒰 c B) in
-theorem typesConverge_ultrafilter [∀ g, HasLim (B · g)] : TypesConverge 𝒰 c B := fun _ _ p g C => ⟨_, hasLimitType_ultralimit 𝒰 c B p g C⟩
 
 theorem TypesConverge.hasLimitType [∀ g, HasLim (B · g)] (h : TypesConverge l c B) (le : 𝒰 ≤ l) :
     HasLimitType l c B (.ulim 𝒰 c) fun g => ulim 𝒰 (B · g) := fun _ _ p g C =>

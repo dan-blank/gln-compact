@@ -28,9 +28,6 @@ structure IsIntervalTripod {E : Space Ω} (P : ℝ → ℝ → E.Sub) (m : ℝ �
 namespace Flags
 variable (A A' : Flags Ω)
 
-def UnitTripodIffIntervalTripod : Prop := A.IsTripod ∧ A.unit = 1 ↔
-  ∃ P, IsIntervalTripod P A.m ∧ (∀ w, A.deg w = P 0 (max w 0)) ∧ ∀ c, A.x c = ⨆ t ≥ max c 0, P (max c 0) t
-
 variable {A A'} in
 def Map.IsStrict (g : Map A A') : Prop := g.S.HasRank A'.unit ∧ g.S'.HasRank A.unit
 
@@ -76,36 +73,7 @@ structure LinePointFieldStructure : Prop where
     IsUltrapower E.j ∧ g.IsStrict ∧ ∀ z : (A.map E.j).Point, g.Takes z.step (E.incl a * z + E.incl b).step
   root (f : Polynomial A.Point) : 0 < f.degree → ∃ (E : A.Extension) (z : (A.map E.j).Point), f.eval₂ E.incl z = 0
 
-structure PointFieldInvariance : Prop where
-  iso (g : Iso A A') : ∃ e : A.Point ≃+* A'.Point, ∀ z, g.Takes z.step (e z).step
-  iso_map {Ω' : Lin} [Tensor Ω'] [Complete Ω'] {j : SitedFieldEmbedding Ω Ω'} (g : Iso (A.map j) (A'.map j)) :
-    ∃ e : A.Point ≃+* A'.Point, ∀ z, g.Takes (fun c => (z.step c).map j) fun c => ((e z).step c).map j
-  rescale {q : ℝ} : 0 < q → ∃ (_ : (A.rescale q).IsLine) (e : A.Point ≃+* (A.rescale q).Point), ∀ z c, (e z).step c = z.step (c / q)
-  invarianceOfHasRank {Q : Space Ω} {q : ℝ} : Q.HasRank q →
-    ∃ (_ : (A.rescaleBy Q q).IsLine) (e : A.Point ≃+* (A.rescaleBy Q q).Point), ∀ z c, (e z).step c = (z.step (c / q)).tens ⊤
-
-structure RescalingIsomorphismCriterion (q : ℝ) : Prop where
-  necessary : Isomorphic A (A.rescale q) → ∃ p n : ℕ, p.Prime ∧ CharP A.Point p ∧ q = p ^ n
-  sufficient {p n : ℕ} : (⊤ : SubField Ω).Rich → p.Prime → CharP A.Point p → q = p ^ n → StrictlyIsomorphic A (A.rescale q)
-  frobenius (g : Iso A (A.rescale q)) : ∃ n : ℕ, q = n ∧ ∀ z : A.Point, g.Takes z.step fun c => (z ^ n).step (c / q)
-  fixed : Isomorphic A (A.rescale q) → ∃ E : A.Extension, Nonempty (Iso (A.map E.j) ((A.map E.j).rescale q)) ∧
-    ∀ g : Iso (A.map E.j) ((A.map E.j).rescale q), Nat.card {z : (A.map E.j).Point // g.Takes z.step fun c => z.step (c / q)} = q
-
-structure RescalingIsoCriterion (Q : Space Ω) (q : ℝ) : Prop where
-  necessary : Isomorphic A (A.rescaleBy Q q) → ∃ p n : ℕ, p.Prime ∧ CharP A.Point p ∧ q = p ^ n
-  sufficient {p n : ℕ} : (⊤ : SubField Ω).Rich → p.Prime → CharP A.Point p → q = p ^ n → StrictlyIsomorphic A (A.rescaleBy Q q)
-  frobenius (g : Iso A (A.rescaleBy Q q)) : ∃ n : ℕ, q = n ∧ ∀ z : A.Point, g.Takes z.step fun c => ((z ^ n).step (c / q)).tens ⊤
-  fixed : (⊤ : SubField Ω).Rich → Isomorphic A (A.rescaleBy Q q) → ∃ E : A.Extension, letI B := A.map E.j
-    (∃ g : Iso B (B.rescaleBy (Q.map E.j) q), g.IsStrict) ∧
-      ∀ g : Iso B (B.rescaleBy (Q.map E.j) q), Nat.card {z : B.Point // g.Takes z.step fun c => (z.step (c / q)).tens ⊤} = q
-
-def LinesOfPrimeCharacteristic : Prop := ∀ p : ℕ, (⊤ : SubField Ω).Rich → p.Prime → CharP A.Point p → CharP A'.Point p →
-  ∃ q > 0, StrictlyIsomorphic A (A'.rescale q) ∧ ∀ Q : Space Ω, Q.HasRank q → StrictlyIsomorphic A (A'.rescaleBy Q q)
-
 end Flags
-
-def Flags.FieldIsUnique (A : Flags Ω) [A.IsLine] : Prop := ∀ P P' : PointFields,
-  (letI := P; A.LinePointFieldStructure) → (letI := P'; A.LinePointFieldStructure) → (P.field A).toCommRing = (P'.field A).toCommRing
 
 variable (Ω) in
 def IsoClass := Quot fun A A' : {A : Flags Ω // A.IsLine} => A.1.Isomorphic A'.1
@@ -121,8 +89,5 @@ structure ClosedOrbits [PointFields] [AddAction ℝ (IsoClass Ω)] : Prop where
   orbit (A A' : Flags Ω) [A.IsLine] [A'.IsLine] {p : ℕ} : p.Prime → CharP A.Point p →
     (A'.isoClass ∈ AddAction.orbit ℝ A.isoClass ↔ CharP A'.Point p)
   length (A : Flags Ω) [A.IsLine] {p : ℕ} : p.Prime → CharP A.Point p → AddAction.stabilizer ℝ A.isoClass = .zmultiples (Real.log p)
-
-def ModelExists [PointFields] : Prop := ∀ (k : Type) [Field k],
-  ∃ (Ω : Lin) (_ : Tensor Ω) (_ : Complete Ω) (A : Flags Ω) (_ : A.IsLine), (⊤ : SubField Ω).Rich ∧ A.unit = 1 ∧ Nonempty (k →+* A.Point)
 
 end GaussianFoundations.Lines

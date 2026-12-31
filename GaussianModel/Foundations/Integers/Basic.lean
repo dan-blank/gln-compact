@@ -35,7 +35,6 @@ def Flow.toLine (Z : Flow) : Z.Hom .line := ⟨⟨Z.posHom, Z.continuous_pos⟩,
 
 def Flow.ofLine (Z : Flow) : Flow.line →ₜ* Z := ⟨Z.realHom, Z.continuous_real⟩
 
-theorem Flow.toLine_apply {Z : Flow} (z : Z) : Z.toLine z = line.real (Z.pos z) := rfl
 @[simp] theorem Flow.ofLine_apply (Z : Flow) (t) : Z.ofLine t = Z.real (line.pos t) := rfl
 
 namespace Integers

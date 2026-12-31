@@ -7,9 +7,6 @@ variable {Ω Ω' : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] [Tensor Ω'] [Comp
   [MulAction G P'] {ι κ : Type} [Finite ι] [Finite κ] {S : Variety Ω G P} {S' : Variety Ω' G P'} (v : S.Var) {T T' : Frame Ω G P}
   {E E' α ψ : Cell G} {A B X Y Z : Ω.Sub ι} {ε : ℝ}
 
-omit [IsRich Ω] in
-theorem dom_iff : v.dom T A ↔ v.field A ∧ On T.sitesᶜ A := .rfl
-
 section
 variable (m : T ∈ v.frames) (e : S.Fits T E)
 include m e
@@ -50,14 +47,6 @@ theorem on_jets {R : Set Site} (a : v.dom T A) (o : On R A) : On (T.sites ∪ R)
 theorem jets_eq_of_le {v' : S.Var} (l : v.toGround.GroundFieldLe v'.toGround) (p : v'.pt = v.pt) (a : v.dom T A) : v'.jets T E A = v.jets T E A := by
   simpa using (v.emb_jets m e (v' := v') (.id _) 1 (l.frames m) (by simpa) (by simp [p]) (l.const ·)
     (fun x => ⟨by rw [field, p]; exact l.adjoin_le _ x.1, x.2⟩) a).symm
-
-theorem hom_jets {v' : S'.Var} {τ} (f : v.toGround.Hom v'.toGround τ) {σ : PartialFieldEmb v.field Ω'}
-    (c : ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, v.const X → σ X = f.emb X)
-    (k : ∀ T ∈ v.frames, ∀ ψ, σ (T.K v.pt ψ) = (f.frame T).K v'.pt (τ.app ψ)) (e' : S'.Fits (f.frame T) (τ.app E)) (a : v.dom T A) :
-    σ (v.jets T E A) = v'.jets (f.frame T) (τ.app E) (σ A) := by
-  have l : v.field ≤ σ.preimage v'.field := v.field_le.2 ⟨fun _ _ _ x => ⟨v.const_le x, v'.const_le (c x ▸ f.const x)⟩,
-    fun T m ψ => ⟨v.field_K m ψ, show v'.field (σ _) from k T m ψ ▸ v'.field_K (f.mem m) _⟩⟩
-  exact v.emb_jets m e σ.toPartialRankEmbedding τ (f.mem m) e' (k T m) (fun x => c x ▸ f.const x) (fun x => ⟨(l x.1).2, f.sites_eq m ▸ on_emb σ x.1 x.2⟩) a
 
 end
 

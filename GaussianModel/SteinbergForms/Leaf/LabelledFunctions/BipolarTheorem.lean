@@ -88,12 +88,6 @@ theorem mem_span_reads (h : φ ∈ L.span s (Λ ·)) {q : J' → _} (a : ∀ k, 
 theorem _root_.SteinbergForms.Leaf.Labelled.Gauge.norm_inv_mul {r c} (g : Gauge (σ := σ) r c) {x : Bop K} (l : ‖x‖ ≤ r) : ‖(scalarOp K fun i => (c i)⁻¹) * x‖ ≤ 1 :=
   (norm_mul_le_of_le (g.norm_inv_le K) l).trans inv_mul_le_one
 
-theorem mem_span_read (h : φ ∈ L.span s (Λ ·)) (a : IsTest s q) {r : ℝ≥0} (p : 0 < r) (b : ‖L.read s q φ‖ ≤ r) :
-    φ ∈ L.span s fun i => {f ∈ Λ i | ∀ u, ‖q i f u‖₊ ≤ r ^ σ.N i} := by
-  obtain ⟨c, g⟩ := exists_gauge σ p
-  refine mem_span_mono (mem_span_reads h (fun _ : Unit => a) g.ord_inv (fun i => inv_mem (g.mem i _)) fun _ => g.norm_inv_mul b) (.of_forall fun i f h => ?_)
-  exact ⟨h.1, fun u => le_trans (by simpa [inv_mul_le_iff₀ (nnnorm_pos.2 (g.ne i))] using h.2 () u) (g.le i)⟩
-
 variable (s) in
 def hull (f : J → L.Row) (i : σ) : Submodule s.1.int (Pt n → Cl) :=
   ⟨(Submodule.span s.1.field (.range fun p : J × L.Idx i => f p.1 i p.2)).toAddSubmonoid, fun c _ => Submodule.smul_mem (R := s.1.field) _ ⟨c, c.2.1⟩⟩

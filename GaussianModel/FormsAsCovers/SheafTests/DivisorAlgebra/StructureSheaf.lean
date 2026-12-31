@@ -9,12 +9,6 @@ open QuaternionForms (Rk)
 open GaussianFoundations.Laurent (OpField)
 open scoped ENNReal
 
-theorem Space.exists_above {P : Type} {Y : Space P} {H : Y.Convex} {U} (u : U ∈ Y.Convex) (l : 0 ≤ H.1 + U) (g : Y.under H) : ∃ V ∈ Y.Convex, g ≤ V := by
-  obtain ⟨c, m, -⟩ := g.2
-  refine ⟨_, add_mem m (Y.Convex.smul_mem (abs_nonneg c) (Y.sup_mem H.2 u)), fun p => ?_⟩
-  have k : |H.1 p| ≤ max (H.1 p) (U p) := by have := l p; dsimp at this; grind
-  dsimp; grw [← k, ← abs_mul]; linarith [neg_abs_le (c * H.1 p)]
-
 open Transport ModuleCat.Algebra in
 theorem Filtration.Mod.exists_complex {P A Λ M : Type} [Ring A] {Y : Space P} {d : ℕ} {F : Filtration Y d A} [Ring Λ] [Algebra ℚ Λ] [AddCommGroup M] [Module Λ M]
     [Module A M] [SMulCommClass A Λ M] (W : F.Mod Λ M) (H : Y.Convex) (ℓ : QuaternionForms.Gauge Λ)
@@ -74,15 +68,6 @@ theorem Rk_ne_top (u : T.Near U Q) (l : ∀ p, D p ≤ U p) : Rk (T.Γ (↑) D) 
   rw [Rk_limΓ (n v), Rk_limΓ (n w), ENNReal.ofReal_le_ofReal_iff (vol_nonneg (n w)), line v, line w,
     show (fun p : S => (V ⊔ U) p) = fun p : S => U p from funext fun x => sup_of_le_right ((p x).trans (l x))] at this
   rw [nsmul_eq_mul] at big; linarith [vol_nonneg v]
-
-theorem exists_complex [Algebra ℚ K] (H : (T.space.onSet S).Convex) (top : ∀ g : Space.under H, ∃ U ∈ (T.space.onSet S).Convex, g ≤ U) :
-    ∃ (R : Type) (_ : _root_.Ring R) (_ : Algebra ℚ R) (_ : BigLength R) (O : (h.filtration.axes H).Mod R),
-      ∀ g : Space.under H, ∀ U ∈ T.space.Convex, g.1 = (fun p : S => U p) → O.obj.chi g = T.vol (z + U) - T.vol U := by
-  obtain ⟨R, _, a, _, O, e⟩ := h.fibreMod.exists_complex H Rk (by rintro D _ ⟨U, ⟨Q, u⟩, rfl⟩; exact h.Rk_ne_top u) top
-  refine ⟨R, _, a, _, O, fun g U ⟨Q, u⟩ k => ?_⟩
-  rw [e g ⟨U, ⟨Q, u⟩, k.symm⟩, k, eq_sub_iff_add_eq, ← ENNReal.toReal_ofReal (vol_nonneg (T.add h.near u)), ← h.Rk_Γ u,
-    ENNReal.toReal_add (h.Rk_ne_top u fun _ => le_rfl) ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal (vol_nonneg u)]
-  rfl
 
 end IsFibre
 

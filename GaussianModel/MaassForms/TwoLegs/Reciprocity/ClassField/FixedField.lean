@@ -192,35 +192,5 @@ theorem artin_frob_near_cls {V : Set Y} (o : V ∈ 𝓝 1) : ∀ᶠ x in most Θ
 
 end
 
-omit [HasCopies L] in
-theorem extension [Integers.Large L] {L' : Lin} [World L'] [Sheaves L'] [Places L'] [Integers.Large L'] (φ : Ext L L') (slopes : φ.KeepsSlopes)
-    (S' : Setup (Θ.map φ.weak) q (φ.div <| div ·)) :
-    S'.LF = constants L' ⊔ S.LF.image φ.toFieldEmbedding ∧ ∀ {ι : Type} [Finite ι] (c) {X : L.Sub ι}, S.LF X → S'.act c (φ X) = φ (S.act c X) := by
-  have up {ι : Type} [Finite ι] {X : L.Sub ι} (m : S.LF X) : S'.LF (φ X) ∧ ∀ c, S'.act c (φ X) = φ (S.act c X) := by
-    have a := S.ours.isCode_map φ S'.ours (S.spread.isCode_act m)
-    simpa only [one_mul, S.act.one_apply m] using And.intro (code_mem a 1) (S'.spread.act_code a · 1)
-  set E := constants L' ⊔ S.LF.image φ.toFieldEmbedding
-  have mem {ι : Type} [Finite ι] {X : L.Sub ι} (m : S.LF X) : E (φ X) := le_sup_right (a := constants L') (b := S.LF.image φ.toFieldEmbedding) ⟨X, m, rfl⟩
-  refine ⟨le_antisymm (S'.le_of_moves ?_ fun g n => ?_) (sup_le S'.act.constants_le fun _ _ _ ⟨X, m, e⟩ => e ▸ (up m).1), fun c _ m => (up m).2 c⟩
-  swap
-  · contrapose! n; exact S.faithful fun X m => φ.eq_iff.1 (((up m).2 g).symm.trans (n _ (up m).1 (mem m)))
-  have lo : (Θ.map φ.weak).field ≤ E := fieldOf_le.2 ⟨le_sup_left, fun t => mem (le_classField (Θ.mem t))⟩
-  refine fun _ _ X m => And.left <| mem_of_fixingSubgroupOfFlow (E := E ⊓ S'.field) (le_inf lo S'.le_field) (inf_le_right.trans S'.field_le) (S'.field_le m) fun g k p => ?_
-  suffices g ∈ S'.group S'.cover from phase_eq p ▸ this _ X m (S'.field_le m)
-  by_contra out
-  refine out ((Subgroup.index_eq_one.1 ?_).ge trivial)
-  rw [S'.index_fixingSubgroupOfFlow S.deg S'.field_le, ← S.index_fixingSubgroupOfFlow S.deg S.field_le, Subgroup.index_eq_one, eq_top_iff]
-  refine fun z _ => mem_fixers.2 fun _ _ X m n => ?_
-  have l := S.field_le_LF m
-  have m' : S'.field (φ X) := S'.fixed_all.le (S'.act.fixed_apply.2 ⟨(up l).1, fun g p => by rw [(up l).2, (S.act.fixed_apply.1 (S.le_fixed m)).2 g p]⟩)
-  have sub : S'.group S'.cover ≤ fixingSubgroupOfFlow S'.cover (E ⊓ S'.field) := fun _ h => mem_fixers.2 fun _ _ X m => h _ X m.2
-  have base := S'.cover.fixed (S'.field_le m') fun h p => phase_eq p ▸ mem_fixers.1 ((em (h ∈ S'.group S'.cover)).elim (sub ·) fun o =>
-    (mul_mem_cancel_left k).1 (sub ((mul_mem_iff (S'.index_dvd S.deg S'.field_le)).2 (iff_of_false out o)))) _ _ ⟨mem l, m'⟩ (S'.field_le m')
-  obtain ⟨Ω, cl⟩ := exists_isClosure Θ
-  obtain ⟨G, _, _, _, _, _, ⟨A⟩⟩ := cl.1
-  obtain ⟨-, A', e⟩ := (fieldOfIntegers.2 L Θ).2.2.2 A cl L' φ slopes
-  have o := le_closure_of_galois cl S.cover.isGaloisExt n
-  exact (S.cover.act.fixed_apply.1 (S.cover.le_fixed (A.fixed_iff.2 ⟨o, fun g => φ.eq_iff.1 ((e _ g X o).symm.trans ((A'.fixed_iff.1 base).2 g))⟩))).2 _ (Flow.pos_phase ..)
-
 end Setup
 end Maass.Legs.ReciprocityClassField.ClassField

@@ -93,8 +93,6 @@ theorem ball_le_van : ball Θ ≤ X.van Θ A S := Finset.le_inf fun _ _ => le_su
 theorem size_union [DecidableEq α] : X.size Θ A n (S ∪ T) = X.size Θ A n S + X.extra Θ A n S T := by
   rw [size, size, extra, ← add_div, ← len_inf_eq _ _ _ (by within [X.ball_le_van Θ A]), van, inf_union]; rfl
 
-theorem extra_nonneg : 0 ≤ X.extra Θ A n S T := div_nonneg (len_nonneg ..) X.pos.le
-
 variable {Θ A n S T} {Y Z : K.Mod Unit}
 
 def jets (a : α) : K.Mod Unit := modulo 0 (X.E a)

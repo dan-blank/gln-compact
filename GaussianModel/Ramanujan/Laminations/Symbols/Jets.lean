@@ -44,10 +44,6 @@ theorem near_mul {φ : C.Germs B} (h : φ ∈ q.near j) (ψ) : φ * ψ ∈ q.nea
 
 theorem mul_near {φ : C.Germs B} (ψ) (h : φ ∈ q.near j) : ψ * φ ∈ q.near j := zero_add j ▸ mul_mem_near (mem_near_zero ψ) h
 
-theorem pow_mem_near {φ : C.Germs B} (h : φ ∈ q.near 1) : ∀ j, φ ^ j ∈ q.near j
-  | 0 => mem_near_zero _
-  | j + 1 => pow_succ φ j ▸ mul_mem_near (pow_mem_near h j) h
-
 theorem exists_spot {x : X.Point} (h : x ∈ C.Z) (γ : Γ) : ∃ q : Spot C, x ≤ q.pt ∧ γ * C.move x q.pt = q.sheet :=
   let ⟨y, l, m⟩ := x.exists_isMax
   ⟨⟨y, γ * C.move x y, mem_zeros_of_le h l, m⟩, l, rfl⟩

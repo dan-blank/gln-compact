@@ -71,19 +71,4 @@ theorem Common.Full.exists_areas (h : C.Full) (b : Stage.Back L) (F : Sheets.Fib
     fun o => ⟨by rw [s]; exact mul_inv_le_one_of_le₀ (by simp) (by positivity)⟩, deeper_diag P 𝒜 𝒮⟩
   exact ⟨indexed 𝒜 𝒮 F V _ eq, Z, R, dp, rfl, e⟩
 
-theorem Common.Full.exists_orders (h : C.Full) (b : Stage.Back L) (F : Sheets.Fibre P) :
-    ∃ (X : Indexed F) (Z : Levels C (uiter 𝒦 X.power.inner) X.outer) (R : Z.Orders), R.back = b ∧ ∀ o, (Z.outline o).area.centre = Roots.up (X.pt o) :=
-  let ⟨X, Z, R, _, h⟩ := h.exists_areas b F; ⟨X, Z, R, h⟩
-
-variable (L) in
-theorem exists_stationary (two : 2 ≤ m) (F : Sheets.Fibre P) : ∃ X : Over (L.toG.prod L.toSL).range F, X.filled.Stationary ∧ X.filled.Bumps :=
-  have := L.topGroup; have := L.locallyCompact; have := L.second; have : (m + 1).AtLeastTwo := ⟨two.step⟩
-  let ⟨_, _, h⟩ := exists_common two le_rfl L.isOpen_window L.nonempty_window
-  let ⟨X, _, R, _, e⟩ := h.exists_orders Classical.ofNonempty F
-  have : Unbounded _ := ⟨_, tendsto_level P X.power.inner⟩
-  ⟨⟨X, (R.twigs e).filled _⟩, (R.twigs e).stationary _, R.bumps _ e⟩
-
-variable (L) in
-theorem canFill (two : 2 ≤ m) : CanFill K (L.toG.prod L.toSL).range := fun F => (exists_stationary L two F).nonempty
-
 end SteinbergForms.Filling.Limit

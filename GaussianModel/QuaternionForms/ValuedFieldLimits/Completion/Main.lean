@@ -65,9 +65,6 @@ theorem comp {ψ : F →ᵥ K} (k : ψ.Dense) (h : φ.Dense) : (ψ.comp φ).Dens
 theorem exists_tendstoM (h : φ.Dense) (x : F) : ∃ a : ℕ → E, TendstoM (fun n => φ (a n)) atTop x := by
   choose a l using fun n : ℕ => h x n
   exact ⟨a, Completing.tendstoM l⟩
-theorem exists_apart (h : φ.Dense) (k : x ⫫ z) (s : ℝ) : ∃ a, s ≤ v (x - φ a) ∧ a ⫫ z :=
-  let ⟨a, l⟩ := h x s; let ⟨g, e, p⟩ := k.exists_copy a; ⟨g • a, by rwa [← e, map_smul, ← smul_sub, v_smul], p⟩
-
 theorem exists_int (h : φ.Dense) (x : 𝒪 F) (s : ℝ) : ∃ a : 𝒪 E, s ≤ v ((x : F) - φ a) :=
   let ⟨a, l⟩ := h x (max s 0)
   ⟨.mk a (by simpa using le_v_sub x.v_nonneg (le_v_of_le l (le_max_right ..))), le_v_of_le l (le_max_left ..)⟩
@@ -204,14 +201,5 @@ theorem scales_extend {ψ : E →ₒ K} (p : Scales c ψ) : Scales c (extend p) 
   ((dense E).exists_scales ((of K).scales.comp p)).choose_spec.2 a
 
 end Completed
-
-theorem vComplete_of_v (h : ∀ a : ℕ → E, (∀ n : ℕ, (n : ℝ) ≤ v (a (n + 1) - a n)) → ∃ b, TendstoM a atTop b) : VComplete E := by
-  refine vComplete_iff.2 (Metric.complete_of_cauchySeq_tendsto fun u k => ?_)
-  have i := Completing.isometry_meas (Completed.of E)
-  obtain ⟨x, t⟩ := cauchySeq_tendsto_of_complete (i.uniformContinuous.comp_cauchySeq k)
-  choose a l using fun n : ℕ => Completed.dense E (toMeas.symm x) n
-  obtain ⟨b, m⟩ := h a fun n => by simpa [← map_sub] using le_v_sub (l n) (le_v_of_le (l (n + 1)) (by simp))
-  obtain rfl : Completing.meas (Completed.of E).toRingHom (toMeas b) = x := ((m.map (Completed.of E)).unique (Completing.tendstoM l) :)
-  exact ⟨_, i.tendsto_nhds_iff.2 t⟩
 
 end QuaternionForms

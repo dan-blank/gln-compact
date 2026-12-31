@@ -157,9 +157,6 @@ theorem Periodic.parseval (p : Periodic f) (q : Periodic g) (c : Continuous f) (
   rw [← integral_cell_unit, ← (Equiv.funUnique Unit F).hasSum_iff]
   simpa only [modes_unit, Function.comp_def] using (p.onTorus c).parseval (q.onTorus d)
 
-theorem Periodic.hasSum_sq (p : Periodic f) (c : Continuous f) : HasSum (fun a => ‖mode f a‖ ^ 2) (∫ x in domain F, ‖f x‖ ^ 2) := by
-  simpa only [Complex.mul_conj', ← Complex.ofReal_pow, integral_complex_ofReal, Complex.hasSum_ofReal] using p.parseval p c c
-
 theorem Periodic.hasSum (p : Periodic f) (c : Continuous f) (s : Summable (mode f)) (x) :
     HasSum (fun a => mode f a * psi (algebraMap F _ a * x)) (f x) := by
   rw [← (Equiv.funUnique Unit F).hasSum_iff]

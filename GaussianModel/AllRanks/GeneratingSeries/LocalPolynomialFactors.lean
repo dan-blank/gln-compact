@@ -124,9 +124,6 @@ theorem mul_congr_patch {w w' : P → ℂ} (h : U.Supports D) (e : ∀ p, chain 
   · simp [h.eq_zero t]
   · simp [e p (U.mem_patch t)]
 
-theorem Slant.relabel {w w' : P → ℂ} {u x : Class P} (h : Slant (timeOf P U) w u x) (e : ∀ p, chain p ∈ U.patch → w p = w' p) : Slant (timeOf P U) w' u x :=
-  ⟨fun _ s => mul_congr_patch s e ▸ h.acts s, fun l s a => mul_congr_patch s e ▸ h.eq l s a⟩
-
 theorem slant_of {w u : P → ℂ} (l : U.IsLabel w) (t : Tame u) (tx : Tame (xFun (P := P) U j)) (h : U.IsTrivial fun p => u p - w p * xFun U j p) :
     Slant (timeOf P U) w (cls u) (xCls P U j) :=
   ⟨fun _ => l.mul, fun c s a => (Chart.slope c s a l t tx.ofReal h).trans (by rw [cls_ofReal]; rfl)⟩

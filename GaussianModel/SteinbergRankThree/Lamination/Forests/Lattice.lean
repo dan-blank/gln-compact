@@ -57,23 +57,6 @@ theorem edge_inf {v a b} (l : a ≤ ψ v) (k : b ≤ ψ v) : edge T up v (a ⊓ 
       simpa using (le_total (a (u v)) (b (u v))).imp (fun l w => by by_cases e : w = v <;> simp [e, l]) fun l w => by by_cases e : w = v <;> simp [e, l]
   simpa only [sup_insert, sup_singleton, monomial_single, inf_idem] using this
 
-open scoped FinsetFamily in
-theorem sup_inf_sup [DecidableEq (V → Profile G)] {A B : Finset (V → Profile G)} (a : ∀ c ∈ A, c ≤ ψ) (b : ∀ c ∈ B, c ≤ ψ) :
-    A.sup (monomial T up) ⊓ B.sup (monomial T up) = (A ⊻ B).sup (monomial T up) := by
-  refine le_antisymm (h f _ _ _ (forall_sups_iff.2 fun x m y n => sup_le (a x m) (b y n)) fun _ _ m _ n => ⟨_, sup_mem_sups m n, fun _ => le_rfl⟩) ?_
-  rw [← inf_idem ((A ⊻ B).sup _)]
-  exact le_inf (h f _ _ _ a fun _ => forall_sups_iff.2 fun x m _ _ _ _ => ⟨x, m, by simp⟩) (h f _ _ _ b fun _ => forall_sups_iff.2 fun _ _ x m _ _ => ⟨x, m, by simp⟩)
-
-theorem distrib {X Y Z} (m : {X, Y, Z} ⊆ latticeClosure {X | ∃ v, ∃ φ ≤ ψ v, edge T up v φ = X}) : X ⊓ (Y ⊔ Z) = X ⊓ Y ⊔ X ⊓ Z := by
-  classical
-  replace m := m.trans (latticeClosure_min (t := {X | ∃ A : Finset _, (∀ c ∈ A, c ≤ ψ) ∧ A.sup (monomial T up) = X})
-    (by rintro _ ⟨v, φ, l, rfl⟩; exact ⟨{Pi.single v φ}, by simpa using! update_le_iff.2 ⟨l, fun _ _ => bot_le⟩, by simp [monomial_single]⟩)
-    ⟨by rintro _ ⟨A, a, rfl⟩ _ ⟨B, b, rfl⟩; exact ⟨A ∪ B, forall_mem_union.2 ⟨a, b⟩, sup_union⟩,
-      by rintro _ ⟨A, a, rfl⟩ _ ⟨B, b, rfl⟩; exact ⟨_, forall_sups_iff.2 fun x m y n => sup_le (a x m) (b y n), (h.sup_inf_sup f a b).symm⟩⟩)
-  simp only [Set.insert_subset_iff, Set.singleton_subset_iff] at m
-  obtain ⟨⟨A, a, rfl⟩, ⟨B, b, rfl⟩, C, c, rfl⟩ := m
-  rw [← sup_union, h.sup_inf_sup f a (forall_mem_union.2 ⟨b, c⟩), h.sup_inf_sup f a b, h.sup_inf_sup f a c, sups_union_right, sup_union]
-
 end Monomials
 
 end Frames

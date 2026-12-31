@@ -8,10 +8,6 @@ open MeasureTheory Filter Topology 𝔸
 
 variable {ι κ E : Type} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] {N : ℕ}
 
-theorem integral_sum_elim [NormedSpace ℝ E] {f : (ι ⊕ κ → 𝔸) → E} (i : Integrable f) : ∫ z, f z = ∫ x, ∫ v, f (Sum.elim x v) :=
-  have p := volume_measurePreserving_sumPiEquivProdPi_symm fun _ : ι ⊕ κ => 𝔸
-  (p.integral_comp' f).symm.trans (integral_prod _ (p.integrable_comp_of_integrable i))
-
 theorem seminorm_restrict_le [NormedSpace ℝ E] (φ : Test (ι ⊕ κ) E) (k) : (restrict φ).seminorm k ≤ φ.seminorm k := Decays.le fun y => by
   let L : Euc ι →ₗᵢ[ℝ] Euc (ι ⊕ κ) := ⟨⟨⟨fun u => WithLp.toLp 2 (Sum.elim u.ofLp 0), fun _ _ => by ext (i | i) <;> simp⟩, fun _ _ => by ext (i | i) <;> simp⟩,
     by simp [EuclideanSpace.norm_eq]⟩
@@ -54,10 +50,6 @@ theorem level_conv_dvd {φ : Test ι ℂ} {ψ : Test ι E} (a : φ.level ∣ N) 
 def marginal : Test (ι ⊕ κ) E →ₗ[ℝ] Test ι E := reflect ∘ₗ transform.restrictScalars ℝ ∘ₗ restrict ∘ₗ transform.restrictScalars ℝ
 
 theorem transform_marginal (φ : Test (ι ⊕ κ) E) : transform (marginal φ) = restrict (transform φ) := transform_reflect_transform _
-
-omit [CompleteSpace E] in
-theorem level_marginal_dvd (φ : Test (ι ⊕ κ) E) : (marginal φ).level ∣ φ.level :=
-  (level_reflect_dvd _).trans ((level_transform_dvd _).trans ((level_restrict_dvd _).trans φ.level_transform_dvd))
 
 omit [CompleteSpace E] in
 theorem integral_tensor (f : (ι → 𝔸) → ℂ) (g : (κ → 𝔸) → E) : ∫ z : ι ⊕ κ → 𝔸, f (z ∘ Sum.inl) • g (z ∘ Sum.inr) = (∫ x, f x) • ∫ v, g v :=
@@ -108,9 +100,5 @@ theorem marginal_apply (φ : Test (ι ⊕ κ) E) (x) : marginal φ x = ∫ v, φ
   rw [show (modulatedWindow j).smulRight (coeff j φ) = (toComplex (modulatedWindow (j.part Sum.inl))).tensor ((modulatedWindow (j.part Sum.inr)).smulRight (coeff j φ)) by
     ext; simp [wave_eq_tensor_inl_inr, mul_smul]]
   simp only [LinearMap.comp_apply, eval_apply, marginal_tensor, mass_apply, fibre_apply, tensor_apply, Sum.elim_comp_inl, Sum.elim_comp_inr, integral_smul]
-
-theorem transform_restrict (φ : Test (ι ⊕ κ) E) : transform (restrict φ) = marginal (transform φ) := transform_injective <| ext fun x => by
-  rw [transform_marginal, transform_transform, restrict_apply, restrict_apply, transform_transform]
-  exact congrArg φ (by ext1 (i | i) <;> simp)
 
 end Grand.Test

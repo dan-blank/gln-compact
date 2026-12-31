@@ -60,14 +60,6 @@ theorem iterate_euler (S : X.System σ) : (fwdDiff S.deg)^[Fintype.card σ] (c.e
 theorem euler_sup {A B : 𝒞} (d : Disjoint A B) : c.euler V (A ⊔ B) = c.euler V A + c.euler V B :=
   (((c.isHilbert V A).add (c.isHilbert V B)).congr (.of_forall fun a => ((c.space V a).rules.rank_sup d).symm)).hilbert_eq
 
-theorem euler_top : c.euler V ⊤ = (E.sec V.V).euler := hilbert_congr (.of_forall fun a => (c.space V a).rules.rank_top)
-
-theorem euler_map [SmallCategory D] [Abelian D] [SemiLength D] (T : C ⥤ D) [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T]
-    {w : ℝ} [Scales T w] : (c.map T).euler V B = w • c.euler V B :=
-  have := c.regular
-  (((c.isHilbert V B).smul w).congr (.of_forall fun a => (rank_map T _).symm.trans
-    (rank_congr (asIso ((E.secIso V.V T).hom.app a)) (asIso ((E.secIso V.V T).hom.app a)) (congr_app (c.map_e T V B) a).symm).symm)).hilbert_eq
-
 variable {V}
 
 theorem euler_of_good (h : (E.sec V.V).el.Good a) : c.euler V B a = rank ((c.e V B).app a) :=
@@ -86,12 +78,6 @@ theorem abs_euler_le (S : X.System σ) {d : ℝ} (p : 0 ≤ d)
   refine Hilbert.abs_le_of_iterate (congrFun (c.iterate_euler V B S) a) (mul_nonneg p (by simp)) fun j l => ?_
   rw [c.euler_of_good B (h j l).1, abs_of_nonneg (rank_nonneg _)]
   exact Coloured.density_le_iff.1 (h j l).2 B
-
-theorem exists_abs_euler_le (V : π.Compact) (a : X.G) : ∃ d, ∀ B, |c.euler V B a| ≤ d * 𝒞.mass B := by
-  have := c.regular
-  obtain ⟨n, S, _, good⟩ := exists_system_large (E.sec V.V).isRegular a
-  exact ⟨_, fun B => c.abs_euler_le B S (Finset.sum_nonneg (by simp)) fun j l => ⟨good _ j.succ_ne_zero,
-    Finset.single_le_sum (f := fun j : ℕ => (c.space V (a + (j + 1) • S.deg)).density) (by simp) (Finset.mem_range.2 l)⟩⟩
 
 theorem euler_congr {u : V.V →ₗ[X.A] W.V} (hu : u ∈ V.V.homDeg W.V g) (m : V.IsMap γ W u) (i : X.IsoOn .univ u) (a : X.G) :
     c.euler V B a = c.euler W (γ • B) (a + g) := by

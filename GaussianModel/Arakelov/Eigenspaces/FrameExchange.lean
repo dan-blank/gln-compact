@@ -25,21 +25,6 @@ abbrev IsLow (h : ℝ) (x : Ops) : Prop := Places.IsNearBoundedHeight 0 h (toMap
 
 theorem IsLow.mul (a : IsLow h x) (b : IsLow h' y) : IsLow (h' + h) (x * y) := by simpa only [IsLow, toMap_mul, ← Lin.Map.graph_comp, add_zero, add_comm h] using! b.relComp a
 
-theorem exists_product [Fintype α] {S : α → Set Site} (apart : Pairwise fun a b => S b ⊆ (S a)ᶜ) {u : α → Opsˣ} (on : ∀ a, Lies (S a) (u a).1) (low : ∀ a, IsLow h (u a)) :
-    ∃ v : Opsˣ, Lies (⋃ a, S a) v.1 ∧ IsLow (card α * h) v ∧ ∀ a x, Lies (S a) x → v * x * v⁻¹.1 = u a * x * (u a)⁻¹.1 := by
-  classical
-  have comm (a b) : Commute (u a) (u b) := (eq_or_ne a b).elim (· ▸ .refl _) fun n => (commute (on a) ((on b).mono (apart n))).units_of_val
-  let v (s : Finset α) := s.noncommProd u fun _ _ _ _ _ => comm ..
-  have k (s) : Lies (⋃ a, S a) (v s).1 ∧ IsLow (s.card * h) (v s) := by
-    induction s using Finset.cons_induction with
-    | empty => simpa [v, IsLow] using .neutral Class.HasMap.one
-    | cons a s _ ih => simpa only [v, Finset.noncommProd_cons, Finset.card_cons, Nat.cast_succ, add_one_mul] using! And.intro ((lying Ops _).mul_mem ((on a).mono (Set.subset_iUnion ..)) ih.1) ((low a).mul ih.2)
-  refine ⟨v .univ, (k _).1, (k _).2, fun a x m => ?_⟩
-  have c : Commute x (v (.erase .univ a)) := Finset.noncommProd_induction _ _ _ (fun u : Opsˣ => Commute x u) (fun _ _ => .mul_right) (.one_right _)
-    fun b n => commute m ((on b).mono (apart (Finset.ne_of_mem_erase n).symm))
-  rw [show v .univ = u a * v (.erase .univ a) from (Finset.mul_noncommProd_erase _ (by simp) ..).symm]
-  simp [mul_assoc, ← c.left_comm]
-
 variable [Plain]
 
 theorem tendsto_rank {V W : τ → Type} [∀ i, Fintype (V i)] [∀ i, Fintype (W i)] (l : Λ ↪ Site) (P : Place Λ V) (Q : Place Λ W) {f} (h : Entries Adm f) :

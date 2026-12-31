@@ -53,8 +53,6 @@ def join (Y : I → Ω.Sub Unit) : Ω.Sub Unit := univ.sup fun i => perm (F.g i)
 
 theorem map_join (σ : SitedFieldEmbedding Ω Ω') (Y : I → Ω.Sub Unit) : σ (F.join Y) = F.join fun i => σ (Y i) := by simp [join, σ.map_perm]
 
-theorem join_mem {G : SubField Ω} (h : ∀ i, G (Y i)) : G (F.join Y) := G.finsetSup fun i _ => G.perm_mem _ (h i)
-
 omit [Fintype I] in
 theorem indep {X : Ω.Sub Unit} (x : On S X) (o : ∀ i, On S (Y i)) {a} {s : Finset I} (n : a ∉ s) :
     Indep (perm (F.g a) X) (s.sup fun i => perm (F.g i) (Y i)) :=

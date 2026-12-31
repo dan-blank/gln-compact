@@ -79,8 +79,6 @@ def ample : Filter (Sheaves X) where
     filter_upwards [h, h', (whole X).eventually_nef c, (whole X).eventually_nef c'] with T h h' c c' n
     exact ⟨h (by convert add_mem n c' using 1; abel), h' (by convert add_mem n c using 1; abel)⟩⟩
 
-theorem ample_le : ample X ≤ (whole X).rich := fun _ h => ⟨0, (whole X).Convex.zero_mem, Eventually.mono h fun _ m _ => m⟩
-
 def ForFinite (P : ∀ S : Sheaves X, (S.Ob → Prop) → ℕ → Prop) : Prop :=
   ∃ t ⊆ ((whole X).Div : Set (X → ℝ)), t.Countable ∧ ∀ᶠ S in ample X, ∀ ⦃Y : Tests.Space X⦄ ⦃Q C⦄, t ⊆ Y.Div → IsFinite Y S Ω Q C → P S Q C
 

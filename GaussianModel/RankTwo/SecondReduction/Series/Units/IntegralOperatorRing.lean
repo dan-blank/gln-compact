@@ -154,15 +154,6 @@ theorem pi {a : μ → Φ.Star.Map ι κ} (h : ∀ i, Φ.IntegralOn S p (a i)) :
 
 end IntegralOn
 
-variable (Φ S p ι) in
-def integralRing : Subring (Φ.Star.Map ι ι) where
-  carrier := {a | Φ.IntegralOn S p a}
-  one_mem' := IntegralOn.one
-  zero_mem' := IntegralOn.zero
-  mul_mem' := IntegralOn.comp
-  add_mem' := IntegralOn.add
-  neg_mem' := IntegralOn.neg
-
 namespace Divisor
 variable {G : Φ.Star.Map ι κ} {H : Φ.Star.Map κ μ}
 

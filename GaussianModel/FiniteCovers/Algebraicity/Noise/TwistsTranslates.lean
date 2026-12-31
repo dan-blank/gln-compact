@@ -102,9 +102,6 @@ theorem average_add_le_add_total : (C.add D).av ξ ≤ D.av ξ + C.weight.total 
   rw [← average_add_twist, average_congr₂ (C := C.add D) (D := D.add C) (.of_forall fun _ _ => add_comm ..)]
   exact State.map_id.ge.trans (Maps.map_av_le_av (D.maps_self.add C.maps_twist D.isTame C.isTame D.isTame (isTame _)))
 
-theorem average_le_average_add : D.av ξ ≤ (C.add D).av ξ := State.map_id.ge.trans <| Maps.map_av_le_av <| by
-  simpa using! C.maps_zero.add D.maps_self (C.weight.isTame Flag.is_zero) D.isTame C.isTame D.isTame
-
 theorem le_of_isLayer (Δ : Weights W I) (h : m.RepresentsState c) (le k) (n : m.IsSelfPairedStateNoise) (l : ((C.add (Δ.marks h le k)).av ξ).IsLayer u N)
     (lt : C.weight.total < u) : N ≤ m := by
   obtain ⟨t, pos, lt⟩ := exists_between (sub_pos.2 lt)
@@ -124,10 +121,6 @@ abbrev _root_.FiniteCoverTheory.DivisibilityMarkings.Laws.reduce (v : I → ℕ 
 variable {C L}
 
 theorem IsSupportedAtGoodPrimes.turn (h : C.IsSupportedAtGoodPrimes L S) (σ : G) : (C.turn σ).IsSupportedAtGoodPrimes L S := Eventually.mono h fun _ h => h.colour (· * σ⁻¹)
-
-theorem IsSupportedAtGoodPrimes.pair_self (h : C.IsSupportedAtGoodPrimes L S) (σ : G) (ξ ξ') : ((C.turn σ).av ξ).pair ((C.turn σ).av ξ) = (C.av ξ').pair (C.av ξ') :=
-  (C.av_turn_is_translateAverage ξ σ).size.unique (C.av_is_translateAverage ξ').size <| (C.neutral.and h).mono fun i ⟨n, h⟩ => by
-    rw [L.norm_translateAverage _ h n (Real.exp_pos _), L.norm_translateAverage _ h n (Real.exp_pos _)]
 
 protected theorem IsSupportedAtGoodPrimes.pair (h : C.IsSupportedAtGoodPrimes L S) (σ : G) (ξ ξ') (k : m.Neutral) : ((C.turn σ).av ξ).pair m = (C.av ξ').pair m :=
   let ⟨_, s, k⟩ := k.flag
@@ -178,13 +171,6 @@ theorem IsSupportedAtGoodPrimes.dim_inf_le (h : C.IsSupportedAtGoodPrimes L S) {
   have b := State.dim_mono ((layer l' lt.le).above_inf_smul_one_le (b := u - u'))
   simp only [slab, inf_assoc, State.dim_smul p.le, h.dim_inf σ ξ' ξ ((k.smul u).inf (State.neutral_one.smul _))] at a b
   exact le_of_mul_le_mul_left (a.trans b) p
-
-theorem IsSupportedAtGoodPrimes.dim_ker_le (h : C.IsSupportedAtGoodPrimes L S) {σ : G} (l : (C.av ξ).IsLayer u N) (l' : ((C.turn σ).av ξ').IsLayer u' N') (lt : u' < u)
-    (f : A.Hom B) : (N.pull f ⊥).dim ≤ (N'.pull f ⊥).dim := by
-  have e {N : (W.generic I).State A} (n : N.IsSelfPairedStateNoise) : N.pull f ⊥ = N ⊓ State.pull 1 f ⊥ :=
-    State.ext_mem fun x => by simpa using fun h _ => n.le_one h
-  rw [e l.isSelfPairedNoise, e l'.isSelfPairedNoise]
-  exact h.dim_inf_le l l' lt (State.neutral_one.pull f State.neutral_bot) (State.isSelfPairedNoise_one.pull f State.isSelfPairedNoise_bot)
 
 theorem IsSupportedAtGoodPrimes.exists_period (h : C.IsSupportedAtGoodPrimes L S) {v : I → ℕ × G} (k : ∀ᶠ i in I.𝒰, L.Good (v i).1 ∧ (v i).1 ∉ S i) (ξ₀ ξ : I → ℝ) (σ : G) :
     ∃ ξ' σ', (∀ᶠ i in I.𝒰, ξ' i ∈ Set.Icc (ξ₀ i) (ξ₀ i + Real.log (v i).1)) ∧ ((∀ᶠ i in I.𝒰, W.Split (v i).1) → σ' = σ) ∧

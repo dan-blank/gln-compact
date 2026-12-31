@@ -92,10 +92,6 @@ variable (P Q : VPoint X V)
 def Descends (g : V →ₗ[k] V') : Prop :=
   ∃ Q : VPoint X V, ∀ ⦃ι : Type⦄ [Finite ι] ⦃E : X → Submodule k (ι → k)⦄, Subbundle E → ∀ x, x ∈ Q E ↔ x ∈ P E ∧ ∀ i, g (x i) = 0
 
-theorem Descends.of_injOn {g : V →ₗ[k] V'} (h : ∀ v ∈ P.base, g v = 0 → v = 0) : P.Descends g :=
-  ⟨⟨⟨⊥, fun _ => ⊥, by simp, by simp [funext_iff], rfl, by simp, by simp⟩, by simp⟩, fun ι _ E _ x =>
-    ⟨by simp +contextual, fun ⟨m, e⟩ => funext fun i => h _ (P.mem_base m i) (e i)⟩⟩
-
 variable {P} in
 theorem Descends.inter {g : V →ₗ[k] V'} (d : P.Descends g) (f : Matrix κ ι k) {F G} (h : Subbundle E) (h' : Subbundle F) (b : Subbundle G)
     (e : ∀ p v, v ∈ G p ↔ v ∈ E p ∧ act f v ∈ F p) {y} (m : x ∈ P E) (m' : y ∈ P F) (c : ∀ a, g (y a) = g (act f x a)) :
@@ -128,8 +124,6 @@ def push (g : V →ₗ[k] V') (d : P.Descends g) : VPoint X V' where
     exact ⟨_, ⟨x, n, rfl⟩, act_linear ..⟩
 
 @[simp] theorem push_base (g : V →ₗ[k] V') (d) : (P.push g d).base = P.base.map g := rfl
-theorem mem_push {g : V →ₗ[k] V'} {d y} : y ∈ P.push g d E ↔ ∃ x ∈ P E, (fun i => g (x i)) = y := .rfl
-
 def comap (g : V' →ₗ[k] V) (j : Function.Injective g) (r : P.base ≤ LinearMap.range g) : VPoint X V' where
   base := P.base.comap g
   pull {ι} _ E := (P E).comap (g.compLeft ι)

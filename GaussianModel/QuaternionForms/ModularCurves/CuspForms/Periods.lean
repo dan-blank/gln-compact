@@ -62,18 +62,6 @@ theorem period_mem (hf : f ∈ cusp N) : period f ∈ classes N ℂ := by
   · rw [h.period_eq hf I, coe_act (by simp)]
     simp [shift, ModularGroup.T, den, Periodic.qParam, mul_add, Complex.exp_add]
 
-theorem period_hecke {t : Gamma0 N → Option (Fin q) → Gamma0 N} {a : ℂ} (hf : f ∈ cusp N) (hq : q.Prime) (hN : ¬ q ∣ N) (ht : IsHecke t)
-    (ha : hecke N q f = a • f) (γ) : ∑ i, period f (t γ i) = a * period f γ := by
-  obtain ⟨P, h⟩ : ∃ P, Prim P f := ⟨_, (exists_prim one_pos hf.1 (periodic_one hf)).choose_spec.2⟩
-  obtain ⟨e, he⟩ := ht γ
-  have h1 : Prim (fun τ => ∑ i, P (gl (heckeMatrix q i) • τ)) (a • f) := fun τ =>
-    (HasDerivAt.fun_sum fun i _ => h.sl (hecke_pos hq i) τ).congr_deriv (by rw [← ha]; simp [hecke_apply, cosets, hN])
-  have h2 : Prim (fun τ => a * P τ) (a • f) := fun τ => (h τ).const_mul a
-  have this (i) : period f (t γ i) = P (gl (heckeMatrix q i) • gl γ.1.1 • I) - P (gl (heckeMatrix q (e i)) • I) := by
-    rw [← mul_smul, ← gl_mul (hecke_pos hq _) (by simp), he, gl_mul (by simp) (hecke_pos hq _), mul_smul, ← h.period_eq hf]
-  simp only [this, Finset.sum_sub_distrib, Equiv.sum_comp e fun i => P (gl (heckeMatrix q i) • I)]
-  linear_combination h1.sub_eq h2 (gl γ.1.1 • I) I - a * h.period_eq hf I γ
-
 theorem const_of_bounded [NeZero N] (hP : MDiff P) (hi : ∀ (γ : Gamma0 N) τ, P (gl γ.1.1 • τ) = P τ)
     (hb : ∀ γ : Mat, γ.det = 1 → IsBoundedAtImInfty fun τ => P (gl γ • τ)) : ∃ c, P = const ℍ c := by
   have e (γ : SL(2, ℤ)) : P ∣[(0 : ℤ)] γ = fun τ => P (gl γ.1 • τ) := by

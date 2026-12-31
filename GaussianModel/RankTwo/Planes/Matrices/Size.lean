@@ -122,8 +122,6 @@ theorem of_le (h : W.SizeAt V D x) (p : 0 ≤ V') (l : V' ≤ V) : W.SizeAt V' D
 theorem of_le_smul {c : ℝ} (h : W.SizeAt V D x) (p : 0 ≤ V') (l : V' ≤ c • V) : W.SizeAt V' D x :=
   of_le (V := c • V) (h.mono_on (fun _ m => right_ne_zero_of_mul m) fun _ _ => le_rfl) p l
 
-theorem vanishes_of_le (h : W.Vanishes V x) (p : 0 ≤ V') (l : V' ≤ V) : W.Vanishes V' x := (h.of_le p l).mono (neg_le_neg l)
-
 theorem integral_of_vanishes (h : W.Vanishes V x) (p : 0 ≤ V) : W.Integral V x := h.mono (neg_nonpos.2 p)
 
 end SizeOn
@@ -132,9 +130,6 @@ instance : RingClosed (W.SizeOn Z 0) := ⟨.const 1, .mul_left⟩
 
 theorem integral_of_isIntegral (d : W.infty ⊓ V = 0) (a : Adm x) (h : ∀ᶠ i in τ.𝒰, IsIntegral ℤ (x i)) : W.Integral V x :=
   ⟨a, fun z m _ l => h.mono fun i h => (W.abs_le_exp ..).2 fun _ => (W.size_nonpos z _ h (eq_zero_of_inf d m)).trans (mul_pos l (N_pos i)).le, fun _ => ⟨0, by simp⟩⟩
-
-theorem integral_pow {c : Qbar} (d : (W.size c ⊔ 0) ⊓ V = 0) (h : Short n) : W.Integral V fun i => c ^ n i :=
-  (SizeOn.pow_le c h.exists_ratio.choose_spec (.of_forall fun _ => le_rfl)).mono_on le_rfl fun _ m => (mul_eq_zero_of_right _ (eq_zero_of_inf d m)).le
 
 theorem infty_inf_of_le {α : Type} {S : Finset α} {U : α → L.Div} {d : α → ℝ} (h : ∀ a, W.infty ⊓ U a = 0) (p : 0 ≤ V) (l : V ≤ ∑ a ∈ S, d a • U a) :
     W.infty ⊓ V = 0 := Subtype.ext <| funext fun z => le_antisymm (by
@@ -148,11 +143,6 @@ theorem infty_inf_of_le_prime {p} {c : ℝ} (z : 0 ≤ V) (l : V ≤ c • W.spl
 theorem vanishes_prime_pow (p : Nat.Primes) (h : (Width.N τ).Ratio n t) (z : 0 ≤ V) (l : V ≤ (t * Real.log p) • W.splitting.div p) :
     W.Vanishes V fun i => ((p : ℕ) : Qbar) ^ n i := (SizeOn.pow _ h).mono_on le_rfl fun w m => by
   simpa [size_prime, eq_zero_of_inf (infty_inf_of_le_prime z l) m, mul_assoc] using l w
-
-theorem vanishes_of_dvd (p : Nat.Primes) (h : (Width.N τ).Ratio n t) (z : 0 ≤ V) (l : V ≤ (t * Real.log p) • W.splitting.div p) (a : Adm x)
-    (d : ∀ᶠ i in τ.𝒰, ∃ y, IsIntegral ℤ y ∧ x i = ((p : ℕ) : Qbar) ^ n i * y) : W.Vanishes V x := by
-  simpa [p.2.ne_zero] using (vanishes_prime_pow p h z l).mul_right (integral_of_isIntegral (infty_inf_of_le_prime z l)
-    ((Adm.pow ((p : ℕ) : Qbar)⁻¹ (.of_ratio h)).mul a) (d.mono fun i ⟨y, h, e⟩ => by simpa [e, p.2.ne_zero]))
 
 private theorem at_primes (e : K →+* Qbar) {y : τ → K} (a : Adm fun i => e (y i)) {S : Finset (HeightOneSpectrum (𝓞 K))} {d f : HeightOneSpectrum (𝓞 K) → ℝ}
     (z : 0 ≤ V) (l : V ≤ ∑ 𝔭 ∈ S, d 𝔭 • (W.wide e).div (some 𝔭)) (h : ∀ 𝔭 ∈ S, ∀ c > f 𝔭, ∀ᶠ i in τ.𝒰, Spot.abs (some 𝔭) (y i) ≤ Real.exp (c * τ.N i)) :
@@ -232,25 +222,10 @@ theorem exists_size {a : ∀ i, Matrix (ι' i) (ι i) Qbar} (h : Entries Adm a) 
 
 variable {L' : Lin} [World L'] (φ : Ext L L')
 
-theorem infty_map : (W.map φ).infty = φ.div W.infty := rfl
-
 private theorem single {P} [SumClosed P] : Entries P (fun i => .of fun _ _ : Unit => x i) ↔ P x := ⟨(·.entry 0 0), (.of_eq · (by simp))⟩
 
 theorem SizeOn.map (h : W.Size D x) : (W.map φ).Size (φ.div D) x :=
   let ⟨_, l, _, h⟩ := (single.2 h).exists_size
   (single.1 (h φ)).mono (by simpa using φ.div_nonneg (sub_nonneg.2 fun z => l z trivial))
-
-theorem SizeOn.map_at (h : W.SizeAt V D x) (p : 0 ≤ V) : (W.map φ).SizeAt (φ.div V) (φ.div D) x := by
-  obtain ⟨E, l, -, h⟩ := (single.2 h).exists_size
-  have : ((E - D) ⊔ 0) ⊓ V = 0 := Subtype.ext <| funext fun z => by
-    have : 0 ≤ V.1 z := p z
-    have : V.1 z ≠ 0 → _ := l z
-    change min (max (E.1 z - D.1 z) 0) (V.1 z) = 0; grind
-  replace := congrArg φ.div this
-  rw [φ.div_inf, φ.div_sup, map_sub, map_zero] at this
-  exact (single.1 (h φ)).mono_on le_top fun z m => sub_nonpos.1 (max_eq_right_iff.1 (eq_zero_of_inf this m))
-
-theorem SizeOn.map_integral (h : W.Integral V x) (p : 0 ≤ V) : (W.map φ).Integral (φ.div V) x := by simpa using h.map_at φ p
-theorem SizeOn.map_vanishes (h : W.Vanishes V x) (p : 0 ≤ V) : (W.map φ).Vanishes (φ.div V) x := by simpa using h.map_at φ p
 
 end Maass.AllFields

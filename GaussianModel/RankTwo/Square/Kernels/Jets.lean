@@ -12,7 +12,6 @@ theorem rk_inf_K (p : mass φ ≠ 0) (U A : L.Sub ι) : F.width * rk (U ⊓ (A �
   rw [F.mass_mul_jets p, excess_eq_rank_sub_rank_inf₂]; ring
 
 theorem jets_of_le (l : U ≤ A ⊔ (F.K φ).pow ι) : F.jets φ U A = 0 := by simp [jets, l]
-theorem jets_eq_zero (p : mass φ ≠ 0) : F.jets φ U A = 0 ↔ U ≤ A ⊔ (F.K φ).pow ι := by simp [jets, p]
 @[simp] theorem jets_self : F.jets φ U U = 0 := F.jets_of_le le_sup_left
 @[simp] theorem bot_jets : F.jets φ ⊥ A = 0 := F.jets_of_le bot_le
 @[simp] theorem jets_top : F.jets φ U ⊤ = 0 := F.jets_of_le (by simp)
@@ -41,10 +40,6 @@ theorem jets_perm {g : Equiv.Perm Site} (h : ∀ s ∈ F.sites, g s = s) (U A : 
 theorem jets_tr (p : Profile φ) (t) (u : Θ.field U) (a : Θ.field A) : F.jets (shift t φ) (Θ.tr t U) (Θ.tr t A) = F.jets φ U A := by
   have k : Θ.field ((F.K φ).pow ι) := Θ.field.pow (F.K_mem φ)
   rw [jets, jets, ← (Θ.tr t).exc_apply_apply u (Θ.field.sup a k), PHom.map_sup _ a k, PHom.map_pow _ (F.K_mem φ), F.tr_K p, mass_shift]
-
-theorem jets_inf_pow {R : L.Sub Unit} (o : On F.sitesᶜ R) (u : Indep U R) (a : Indep A R) : F.jets φ (U ⊓ R.pow ι) A = rk R * F.jets φ U A := by
-  have := (F.indep_K o φ).symm
-  rw [jets, jets, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, inf_right_comm, rk_inf_pow u, rk_inf_pow (by indep)]; ring
 
 variable (p : Profile φ)
 include p

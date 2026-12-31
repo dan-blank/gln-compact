@@ -98,15 +98,6 @@ theorem le_of_deep (k : ∀ s, I ≤ J ⊔ deep s) : I ≤ J := by
 
 end Lat
 
-def scale {Λ : Type} [Ring Λ] (G : Gauge Λ) (p : 0 < s) : Gauge Λ where
-  of X Y := .ofReal s * G X Y
-  map_left _ _ _ := by rw [G.map_left]
-  sup_left _ _ _ := by rw [G.sup_left, mul_add]
-  eq_zero h := by rw [G.eq_zero h, mul_zero]
-  le_of_fg h := by
-    simp only [ENNReal.mul_le_iff_le_inv (ENNReal.ofReal_pos.2 p).ne' ENNReal.ofReal_ne_top] at h ⊢
-    exact G.le_of_fg h
-
 variable {D : Type} [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] (S : Scaling E D) (σ : D)
 
 @[simp] theorem int_inv (a : 𝒪 E) : S.int σ⁻¹ (S.int σ a) = a := by ext; simp
@@ -116,25 +107,5 @@ variable {D : Type} [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D
 
 theorem push_int (I : RIdeal (𝒪 E)⟦X⟧) : I.push (S.int σ).series = I.pull (S.int σ⁻¹).series :=
   le_antisymm ((RIdeal.push_le _).2 (by simp)) fun f m => by simpa using RIdeal.mem_push (S.int σ).series ((RIdeal.mem_pull _).1 m)
-
-theorem push_deep (s : ℝ) : RIdeal.push (S.int σ).series (deep s : RIdeal (𝒪 E)⟦X⟧) = deep (expo σ * s) := by
-  have (σ : D) (s : ℝ) (f : (𝒪 E)⟦X⟧) (h : f ∈ deep s) : (S.int σ).series f ∈ deep (expo σ * s) := fun m => by
-    simpa [S.v_apply] using mul_le_mul_of_nonneg_left (h m) (a := (expo σ : EReal)) (by simp)
-  refine le_antisymm ((RIdeal.push_le _).2 (this σ s)) fun f m => ?_
-  simpa [push_int] using this σ⁻¹ _ f m
-
-theorem len_push (h : ∀ a, len (S σ a) = .ofReal (expo σ) * len a) (I : RIdeal (𝒪 E)⟦X⟧) :
-    SLen ⊤ (I.push (S.int σ).series) = .ofReal (expo σ) * SLen ⊤ I := by
-  have k (I : RIdeal (𝒪 E)) : Len.along (S.int σ⁻¹).toRingHom ⊤ I = .ofReal (expo σ) * Len ⊤ I := by
-    refine (Gauge.along_eq_pull _ le_top fun a _ => ⟨S.int σ a, by simp⟩).trans ((Len_top _).trans ?_)
-    simp only [Len_top, ENNReal.mul_iInf_of_ne (ENNReal.ofReal_pos.2 (expPosition_pos σ)).ne' ENNReal.ofReal_ne_top]
-    rw [← (RightInverse.surjective (int_inv' S σ)).iInf_comp]; simp [h]
-  have k : Len.along (S.int σ⁻¹).toRingHom = scale Len (expPosition_pos σ) := Gauge.ext_cyclic fun I => by
-    simp only [← Gauge.comap_eq _ (f := (opLinearEquiv (𝒪 E)ᵐᵒᵖ (M := 𝒪 E)).toLinearMap) op_surjective]
-    exact k _
-  have c : (S.int σ⁻¹).series.toRingHom.comp (MvPowerSeries.C (σ := Unit)) = MvPowerSeries.C.comp (S.int σ⁻¹).toRingHom := RingHom.ext (by simp)
-  refine push_int S σ I ▸ (SLen.along_eq_pull (φ := (S.int σ⁻¹).series.toRingHom) le_top fun a _ => ⟨(S.int σ).series a, by simp⟩).symm.trans ?_
-  change Len.along ((S.int σ⁻¹).series.toRingHom.comp (MvPowerSeries.C (σ := Unit))) ⊤ I = (scale Len (expPosition_pos σ)).along MvPowerSeries.C ⊤ I
-  rw [c, ← k]; rfl
 
 end QuaternionForms.DiscKernel

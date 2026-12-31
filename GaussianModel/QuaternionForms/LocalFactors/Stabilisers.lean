@@ -22,13 +22,6 @@ variable [α.Integral]
 variable (T) in
 def Largest.localisation (X : α.Extension Z) : Localisation X T.M := (T.holds (eventually_localisation C X)).some
 
-open Cone MeasureTheory in
-theorem crossing_eq {X : α.Extension Z} {κ} (A : Arithmetic X.β κ) {o : Spot → α.Place} (h : ∀ v, (o v).IsOver v) {C : ∀ v, (o v).Completion}
-    (T : ∀ v, Largest (C v)) : κ = .sum fun v : Spot =>
-      conjMean (ENNReal.ofReal v.vol • (((T v).disc.crossing.map ((T v).localisation X).r).restrict {1}ᶜ).map Subtype.val) := by
-  simp only [← Localisation.crossing]
-  exact (A.splits (fun v => ((T v).localisation X).above.isOver.2 (h v)) fun v => ((T v).localisation X).B).sum
-
 variable (T) in
 theorem Extends.nonempty_embedding (x : β.Extends α i (.fst _ G)) : Nonempty (Embedding β i T) := by
   have := x.compactSpace

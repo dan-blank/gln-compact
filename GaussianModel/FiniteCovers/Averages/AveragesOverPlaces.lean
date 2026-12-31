@@ -135,11 +135,6 @@ theorem isSteps : IsSteps M.scale (fun X => M.resp m (ind X)) (M.avg m) := M.avg
 
 theorem avg_eq_of_steps (k : IsSteps M.scale (fun X => M.resp m (ind X)) Y) : M.avg m = Y := (M.avg_eq h).trans ((M.isGain h).eq_flag k).symm
 
-theorem bundle_average (t) : Bdl (M.avg m t) := (M.isSteps h t).1
-
-theorem resp_step (t) : M.resp m (ind (M.avg m t)) = (M.avg m).meanOn (M.avg m t) + ht (M.avg m t) / M.scale := by
-  rw [M.avg_eq h]; exact (M.isGain h).meanOn_step t
-
 theorem mean_eq : (M.avg m).mean = ∫ ω, (m ω).mean ∂M.μ := by simp [M.avg_eq h, IsGain.mean_flag, resp]
 
 end MarkedPlaceFamily

@@ -11,9 +11,6 @@ structure Above (D : Val E → ℝ) (Q : ℕ → Val E → ℝ) : Prop where
   polytope (n) : IsPolytope (Q n)
   lim : ∀ ε > (0 : ℝ), ∀ᶠ n in late, ∀ G, D G ≤ Q n G ∧ Q n G ≤ D G + ε * X.H G
 
-theorem above_self (p : IsPolytope D) : Above X D fun _ => D :=
-  ⟨fun _ => p, fun _ o => .of_forall fun _ G => ⟨le_rfl, le_add_of_nonneg_right (mul_nonneg o.le (X.H_nonneg G))⟩⟩
-
 theorem exists_above (h : ∀ ε > (0 : ℝ), ∃ Q, IsPolytope Q ∧ ∀ G, |Q G - D G| ≤ ε * X.H G) : ∃ Q, Above X D Q := by
   choose Q p l using fun n : ℕ => h (1 / (n + 1)) (by positivity)
   refine ⟨fun n => Q n + ((1 / (n + 1) : ℚ) : ℝ) • X.H, fun n => (p n).add (X.polytope.ratCast_smul (by positivity)), fun ε o => ?_⟩
@@ -41,33 +38,5 @@ theorem Above.smul (h : Above X D Q) {c : ℝ} (p : 0 ≤ c) : ∃ Q, Above X (c
     _ ≤ _ := by grw [b]; nlinarith
 
 theorem vol_mono (l : D ≤ D') : X.vol D ≤ X.vol D' := ENNReal.toReal_mono (by simp [X.Rk_Γ]) (QuaternionForms.Rk.mono_left (X.Γ_mono l))
-
-def tower : Tower K d (Val E) where
-  E _ := E
-  X _ := X
-  Near := Above X
-  polytope := Above.polytope
-  zero := above_self X .zero
-  add h k := ⟨fun n => (h.1 n).add (k.1 n), fun ε o => by
-    filter_upwards [h.2 _ (half_pos o), k.2 _ (half_pos o)] with n a b G
-    dsimp; constructor <;> linarith [a G, b G]⟩
-  sup h k := ⟨fun n => (h.1 n).sup (k.1 n), fun ε o => by
-    filter_upwards [h.2 _ o, k.2 _ o] with n a b G
-    exact ⟨max_le_max (a G).1 (b G).1, (max_le_max (a G).2 (b G).2).trans (max_add_add_right ..).le⟩⟩
-  smul h := h.smul
-  vol := X.vol
-  tendsto {D _} h := tendsto_order.2 ⟨fun _ l => (h.2 1 one_pos).mono fun _ k => l.trans_le (vol_mono X fun G => (k G).1), fun _ l =>
-    let ⟨t, l, o⟩ := (((X.axioms.tendsto_vol D).eventually_lt_const l).and self_mem_nhdsWithin).exists
-    (h.2 t o).mono fun _ k => (vol_mono X fun G => (k G).2).trans_lt l⟩
-  narrow := by
-    refine ⟨fun j => ((1 / (j + 1) : ℚ) : ℝ) • X.H, fun j _ => ((1 / (j + 1) : ℚ) : ℝ) • X.H, fun i j l _ G => mul_le_mul_of_nonneg_right (by gcongr) (X.H_nonneg G),
-      fun j => ⟨above_self X (X.polytope.ratCast_smul (by positivity)), fun _ G => mul_nonneg (by positivity) (X.H_nonneg G), ?_⟩, fun D _ _ => ?_⟩
-    · rw [X.vol_smul X.polytope (by positivity)]; exact mul_pos (by positivity) X.vol_pos
-    · push_cast; simp only [add_comm _ D]
-      exact (X.axioms.tendsto_vol D).comp (tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat, .of_forall fun _ => Set.mem_Ioi.2 Nat.one_div_pos_of_nat⟩)
-
-theorem mem_tower (p : IsPolytope D) : D ∈ (tower X).space.Convex := ⟨_, above_self X p⟩
-
-def polarisation : (tower X).space.Convex := ⟨X.H, mem_tower X X.polytope⟩
 
 end FormsAsCovers.Language

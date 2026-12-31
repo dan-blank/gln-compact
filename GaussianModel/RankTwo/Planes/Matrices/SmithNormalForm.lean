@@ -96,18 +96,6 @@ private theorem rk_mod_pow (p : 0 ≤ V) {d : ℕ} (z : d ≠ 0) (h : (Width.N �
     ddeg V * rk ((F.mod V).act fun i => (d : Qbar) ^ n i • 1).range = ddeg ((V + (t • W.size d) ⊓ 0) ⊔ 0) :=
   F.rk_mod_scalar (y := fun i => (d : Qbar)⁻¹ ^ n i) p (.pow _ h) (by rw [← smul_neg t (W.size d), ← Rat.cast_natCast, ← W.size_rat_inv]; exact .pow _ h) (by simp [z]) l
 
-theorem rk_mod_prime_pow (z : 0 ≤ V) (f : W.infty ⊓ V = 0) (p : Nat.Primes) (h : (Width.N τ).Ratio n t) :
-    ddeg V * rk ((F.mod V).act fun i => ((p : ℕ) : Qbar) ^ n i • 1).range = ddeg V - ddeg (V ⊓ (t * Real.log p) • W.splitting.div p) := by
-  have pos : 0 ≤ t * Real.log p := mul_nonneg (ge_of_tendsto' h fun _ => by positivity) (Real.log_natCast_nonneg _)
-  have key w : ∃ a b, 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ V.1 w ∧ (a = 0 ∨ V.1 w = 0) ∧ t * Real.log p * (W.splitting.div p).1 w = b ∧ t * (W.size (p : ℕ)).1 w = a - b :=
-    ⟨_, _, mul_nonneg pos (W.infty_nonneg w), mul_nonneg pos (W.splitting.div_nonneg p w), z w,
-      (min_eq_iff.1 (congrArg (·.1 w) f)).imp (mul_eq_zero_of_right _ ·.1) (·.1), rfl, by rw [W.size_prime, ← mul_sub, mul_assoc]; rfl⟩
-  rw [rk_mod_pow F z p.2.ne_zero h fun w _ => by obtain ⟨a, b, k⟩ := key w; clear key; grind, ← map_sub]
-  refine congrArg _ (Subtype.ext (funext fun w => ?_))
-  obtain ⟨a, b, _, _, _, _, h, k⟩ := key w
-  change max (V.1 w + min (t * (W.size _).1 w) 0) 0 = V.1 w - min (V.1 w) (t * Real.log p * (W.splitting.div p).1 w)
-  rw [h, k]; clear key h k; grind
-
 variable (A : Space Q ι κ) [∀ i, DecidableEq (ι i)]
 
 theorem rk_mod_smul (h : W.Integral V x) : rk ((F.mod V).op A A fun i => x i • 1).range = rk ((F.mod V).act fun i => x i • 1).range * rk (F.sub A) := by
@@ -208,17 +196,6 @@ theorem tendsto_diagonal : Tendsto (fun i => (∑ j, leaves 𝔭 (θ * τ.N i) (
   grw [low] at a'
   replace b' := b'.trans_le' (div_le_div_of_nonneg_right (Finset.sum_le_sum fun j _ => high i j) (by simp))
   exact abs_lt.2 ⟨by linarith, by linarith⟩
-
-include A u in
-theorem tendsto_smith (B : Space Q ι' κ') (C : Space Q ι'' κ'') {a : ∀ i, Matrix (ι'' i) (ι' i) Qbar} {p : ∀ i, Matrix (ι'' i) (ι i) Qbar}
-    {q : ∀ i, Matrix (ι i) (ι' i) Qbar} {p' : ∀ i, Matrix (ι i) (ι'' i) Qbar} {q' : ∀ i, Matrix (ι' i) (ι i) Qbar} (h : Entries Adm a)
-    (hp : Entries (LocalSize e {𝔭} 0) p) (hq : Entries (LocalSize e {𝔭} 0) q) (hp' : Entries (LocalSize e {𝔭} 0) p') (hq' : Entries (LocalSize e {𝔭} 0) q')
-    (k : ∀ᶠ i in τ.𝒰, p i * (diagonal fun j => e (d i j)) * q i = a i) (k' : ∀ᶠ i in τ.𝒰, p' i * a i * q' i = diagonal fun j => e (d i j)) :
-    Tendsto (fun i => (∑ j, leaves 𝔭 (θ * τ.N i) (d i j)) / Q i) τ.𝒰 (𝓝 (rk ((F.mod V).op B C a).range)) := by
-  have hd := sized (e := e) (𝔭 := 𝔭) (d := d) (t := 0) (by simpa using int)
-  have ha := ((hp.mul hd A.poly).mul hq A.poly).congr k
-  rw [← F.loc_op u B C ha h, (Acts.rk_le_of_factor _ A A B C hd hp hq k).antisymm (Acts.rk_le_of_factor _ B C A A ha hp' hq' k')]
-  exact F.tendsto_diagonal A u full int
 
 end Frame
 end RankTwoForms.Planes

@@ -23,10 +23,6 @@ theorem smul_mem_multiples : (1 - Adelic.realUnit S) • x ∈ Adelic.multiples 
 theorem smul_mem_lattice (h : x ∈ Adelic.multiples D S N) : (1 - Adelic.realUnit S) • x ∈ Adelic.lattice D S N :=
   ⟨Addr.mem_finite.2 (by rw [smul_smul, show Adelic.realUnit S * (1 - Adelic.realUnit S) = 0 from Scal.ext (by simp) (by simp), zero_smul]), smul_mem_multiples.2 h⟩
 
-theorem nsmul_mem_multiples (h : x ∈ Adelic.multiples D S 1) (N : ℕ) : N • x ∈ Adelic.multiples D S N := mem_multiples_iff.2 fun v k i => by
-  rw [map_nsmul, Pi.smul_apply, map_nsmul, nsmul_eq_mul, norm_mul]
-  exact mul_le_of_le_one_right (norm_nonneg _) (by simpa using mem_multiples_iff.1 h v k i)
-
 theorem exists_approx (x : Alg D (Away S)) (z : N ≠ 0) : ∃ d, Alg.of _ d - x ∈ Adelic.multiples D S N := by
   have k (y : Adele F) : ∃ a : F, algebraMap F _ a - y ∈ multiples F N := by
     obtain ⟨a, h⟩ := exists_add_integral (-(algebraMap F _ (N : F)⁻¹ * y))

@@ -109,14 +109,6 @@ variable {X Y X' Y' : L.Sub ι}
 
 @[simp] theorem excessOver₂_nonneg (S : Set Site) (X Y : L.Sub ι) : 0 ≤ excessOver₂ S X Y := exc_nonneg ..
 @[simp] theorem distOver_nonneg (S : Set Site) (X Y : L.Sub ι) : 0 ≤ distOver S X Y := add_nonneg (by simp) (by simp)
-theorem excessOver₂_le_rk (S : Set Site) (X Y : L.Sub ι) : excessOver₂ S X Y ≤ rk X := excess_le_rk₂ ..
-theorem rk_le_add_excessOver₂ (S : Set Site) (X Y : L.Sub ι) : rk X ≤ rk Y + excessOver₂ S X Y := by
-  rw [excessOver₂, exc, Emb.rk_eq, add_sub_cancel]; exact rk_mono le_sup_left
-theorem distOver_comm (S : Set Site) (X Y : L.Sub ι) : distOver S X Y = distOver S Y X := add_comm ..
-theorem excessOver₂_le_distOver (S : Set Site) (X Y : L.Sub ι) : excessOver₂ S X Y ≤ distOver S X Y := by simp [distOver]
-theorem abs_rk_sub_le_distOver (S : Set Site) (X Y : L.Sub ι) : |rk X - rk Y| ≤ distOver S X Y := by
-  rw [abs_le, distOver]; constructor <;> linarith [rk_le_add_excessOver₂ S X Y, rk_le_add_excessOver₂ S Y X, excessOver₂_nonneg S X Y, excessOver₂_nonneg S Y X]
-
 variable (hS : S.Countable)
 include hS
 
@@ -162,79 +154,27 @@ theorem excess_le_excOver_add (X Y Z : L.Sub ι) : exc X Z ≤ excessOver₂ S X
   filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver_eq_exc_perm hS Y Z] with g a b
   rw [a, b]; exact excess_triangle₄ ..
 
-theorem excessOver₂_triangle (X Y Z : L.Sub ι) : excessOver₂ S X Z ≤ excessOver₂ S X Y + excessOver₂ S Y Z := by
-  obtain ⟨g, a, b⟩ := exists_freshPerm hS (eventually_excessOver₂ hS X Z)
-  rw [b, ← excessOver₂_perm_right hS a Y Z]; exact excess_le_excOver_add hS ..
-
 theorem excessOver₂_le_add (X Y X' Y' : L.Sub ι) : excessOver₂ S X Y ≤ exc X X' + excessOver₂ S X' Y' + exc Y' Y := of_fresh hS <| by
   filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver₂ hS X' Y'] with g a b
   linarith [excess_triangle₄ X X' (perm g Y), excess_triangle₄ X' (perm g Y') (perm g Y), (perm g).excess_hom_eq Y' Y]
-
-theorem excessOver₂_mono (h : X ≤ X') (h' : Y' ≤ Y) : excessOver₂ S X Y ≤ excessOver₂ S X' Y' := by
-  simpa [excess_eq_zero₂.2 h, excess_eq_zero₂.2 h'] using excessOver₂_le_add hS X Y X' Y'
-
-theorem excessOver₂_sup_sup (X Y X' Y' : L.Sub ι) : excessOver₂ S (X ⊔ Y) (X' ⊔ Y') ≤ excessOver₂ S X X' + excessOver₂ S Y Y' := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (X ⊔ Y) (X' ⊔ Y'), eventually_excessOver₂ hS X X', eventually_excessOver₂ hS Y Y'] with g a b c
-  simp [a, b, c, excess_sup_sup]
 
 theorem excessOver₂_inf_inf (X Y X' Y' : L.Sub ι) : excessOver₂ S (X ⊓ Y) (X' ⊓ Y') ≤ excessOver₂ S X X' + excessOver₂ S Y Y' := of_fresh hS <| by
   filter_upwards [eventually_excessOver₂ hS (X ⊓ Y) (X' ⊓ Y'), eventually_excessOver₂ hS X X', eventually_excessOver₂ hS Y Y'] with g a b c
   simp [a, b, c, excess_inf_inf]
 
-theorem excessOver₂_prod (X X' : L.Sub ι) (Y Y' : L.Sub κ) : excessOver₂ S (X.prod Y) (X'.prod Y') = excessOver₂ S X X' + excessOver₂ S Y Y' := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (X.prod Y) (X'.prod Y'), eventually_excessOver₂ hS X X', eventually_excessOver₂ hS Y Y'] with g a b c
-  simp [a, b, c]
-
-theorem excessOver₂_pow (X Y : L.Sub Unit) : excessOver₂ S (X.pow ι) (Y.pow ι) = Nat.card ι * excessOver₂ S X Y := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (X.pow ι) (Y.pow ι), eventually_excessOver₂ hS X Y] with g a b
-  simp [a, b]
-
-theorem excessOver₂_apply_le {f : L.Sub ι → L'.Sub κ} {C : ℝ} (e : ∀ g : Perm Site, (∀ s ∈ S, g s = s) → ∀ X, perm g (f X) = f (perm g X))
-    (h : ∀ X Y, exc (f X) (f Y) ≤ C * exc X Y) (X Y : L.Sub ι) : excessOver₂ S (f X) (f Y) ≤ C * excessOver₂ S X Y := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (f X) (f Y), eventually_excessOver₂ hS X Y, eventually_fix S] with g a b c
-  rw [a, b, e g c]; exact h ..
-
-theorem excessOver₂_map_le (f : Mat ι κ) (X Y : L.Sub ι) : excessOver₂ S (X.map f) (Y.map f) ≤ excessOver₂ S X Y := by
-  simpa using excessOver₂_apply_le hS (f := Lin.Sub.map f) (C := 1) (by simp) (by simp [excess_map_le₃]) X Y
-theorem excessOver₂_comap_le (f : Mat κ ι) (X Y : L.Sub ι) : excessOver₂ S (X.comap f) (Y.comap f) ≤ excessOver₂ S X Y := by
-  simpa using excessOver₂_apply_le hS (f := Lin.Sub.comap f) (C := 1) (by simp) (by simp [excess_comap_le₄]) X Y
-theorem _root_.GaussianFoundations.Galois.Point.excOver_le (x : Point L L') (X Y : L.Sub ι) : excessOver₂ S (x X) (x Y) ≤ excessOver₂ S X Y := by
-  simpa using excessOver₂_apply_le hS (f := fun X => x X) (C := 1) (by simp) (by simp [Spec.excess_spec_le]) X Y
-theorem _root_.GaussianFoundations.Galois.SitedFieldEmbedding.excOver_eq (σ : SitedFieldEmbedding L L') (X Y : L.Sub ι) : excessOver₂ S (σ X) (σ Y) = excessOver₂ S X Y := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (σ X) (σ Y), eventually_excessOver₂ hS X Y] with g a b
-  rw [a, b, ← σ.map_perm, σ.excess_hom_eq]
-
-theorem excessOver₂_eq_zero [Complete L] : excessOver₂ S X Y = 0 ↔ ∃ Z, On S Z ∧ X ≤ Z ∧ Z ≤ Y := by
-  obtain ⟨g, a, b⟩ := exists_indepOver hS X Y
-  have e {Z} (o : On S Z) : Z ≤ perm g Y ↔ Z ≤ Y := by rw [← (perm g).le_iff (X := Z) (Y := Y), On.fixed o a]
-  rw [excOver_eq hS a b, excess_eq_zero₂]
-  exact ⟨fun l => (b.exists_between l).imp fun Z ⟨o, x, y⟩ => ⟨o, x, (e o).1 y⟩, fun ⟨Z, o, x, y⟩ => x.trans ((e o).2 y)⟩
-
 theorem IndepOver.distOver_eq (i : IndepOver S X Y) : distOver S X Y = dist X Y := by
   rw [distOver, i.excOver_eq hS, i.symm.excOver_eq hS, dist_eq_excess_add_excess]
 theorem distOver_of_on_left (h : On S X) (Y : L.Sub ι) : distOver S X Y = dist X Y := (IndepOver.of_left h).distOver_eq hS
-theorem distOver_of_on_right (h : On S Y) (X : L.Sub ι) : distOver S X Y = dist X Y := (IndepOver.of_right h).distOver_eq hS
 theorem distOver_perm_left (hg : ∀ s ∈ S, g s = s) (X Y : L.Sub ι) : distOver S (perm g X) Y = distOver S X Y := by
   simp only [distOver, excessOver₂_perm_left hS hg, excessOver₂_perm_right hS hg]
 theorem distOver_perm_right (hg : ∀ s ∈ S, g s = s) (X Y : L.Sub ι) : distOver S X (perm g Y) = distOver S X Y := by
   simp only [distOver, excessOver₂_perm_left hS hg, excessOver₂_perm_right hS hg]
-theorem distOver_image (g : Perm Site) (X Y : L.Sub ι) : distOver (g '' S) (perm g X) (perm g Y) = distOver S X Y := by
-  simp only [distOver, excessOver₂_image hS]
 theorem distOver_eq (hg : ∀ s ∈ S, g s = s) (i : IndepOver S X (perm g Y)) : distOver S X Y = dist X (perm g Y) := by
   rw [← i.distOver_eq hS, distOver_perm_right hS hg]
 theorem eventually_distOver (X Y : L.Sub ι) : ∀ᶠ g in freshPerms S, distOver S X Y = dist X (perm g Y) := by
   filter_upwards [eventually_fix S, eventually_indepOver S X Y] with g using distOver_eq hS
-theorem distOver_eq_two_excessOver₂ (X Y : L.Sub ι) : distOver S X Y = 2 * excessOver₂ S X Y + rk Y - rk X := by
-  rw [distOver, excessOver₂_swap hS X Y]; ring
-theorem distOver_triangle (X Y Z : L.Sub ι) : distOver S X Z ≤ distOver S X Y + distOver S Y Z := by
-  unfold distOver; linarith [excessOver₂_triangle hS X Y Z, excessOver₂_triangle hS Z Y X]
-theorem dist_le_distOver_add (X Y Z : L.Sub ι) : dist X Z ≤ distOver S X Y + distOver S Y Z := by
-  unfold distOver; linarith [excess_le_excOver_add hS X Y Z, excess_le_excOver_add hS Z Y X, dist_eq_excess_add_excess X Z]
 theorem distOver_le_add (X Y X' Y' : L.Sub ι) : distOver S X Y ≤ dist X X' + distOver S X' Y' + dist Y' Y := by
   simp only [distOver, dist_eq_excess_add_excess]; linarith [excessOver₂_le_add hS X Y X' Y', excessOver₂_le_add hS Y X Y' X']
-theorem _root_.GaussianFoundations.Galois.SitedFieldEmbedding.distOver_eq (σ : SitedFieldEmbedding L L') (X Y : L.Sub ι) : distOver S (σ X) (σ Y) = distOver S X Y := by
-  simp only [distOver, σ.excOver_eq hS]
-
 theorem distOver_eq_zero : distOver S X Y = 0 ↔ X = Y ∧ On S X := by
   refine ⟨fun h => ?_, by rintro ⟨rfl, o⟩; simp [distOver_of_on_left hS o]⟩
   obtain ⟨g, a, i⟩ := exists_indepOver hS X Y
@@ -256,46 +196,6 @@ theorem continuous_distOver {α : Type*} [TopologicalSpace α] {X Y : α → L.S
 
 variable {α : Type*} {l : Filter α} {X : α → L.Sub ι}
 
-omit hS in
-theorem tendsto_perm_iff {g : α → Perm Site} (o : On S Y) (hg : ∀ a, ∀ s ∈ S, g a s = s) :
-    Tendsto (fun a => perm (g a) (X a)) l (𝓝 Y) ↔ Tendsto X l (𝓝 Y) := by
-  have e a : dist (perm (g a) (X a)) Y = dist (X a) Y := by rw [← (perm (g a)).dist_eq (X a) Y, On.fixed o (hg a)]
-  simp only [Metric.tendsto_nhds, e]
-
 variable [l.NeBot] [Complete L]
-
-theorem exists_limit_on_of_near (h : ∀ ε > 0, ∃ A, ∀ᶠ a in l, distOver S (X a) A < ε) : ∃ Y, On S Y ∧ Tendsto X l (𝓝 Y) := by
-  obtain ⟨Y, t⟩ := exists_tendsto_of_near (l := l) (X := X) fun ε e => by
-    obtain ⟨A, h⟩ := h _ (half_pos e)
-    obtain ⟨b, k⟩ := h.exists
-    exact ⟨X b, h.mono fun a h => by linarith [dist_le_distOver_add hS (X a) A (X b), distOver_comm S A (X b)]⟩
-  refine ⟨Y, ((distOver_eq_zero hS (Y := Y)).1 (le_antisymm (le_of_forall_pos_le_add fun ε e => ?_) (by simp))).2, t⟩
-  obtain ⟨A, h⟩ := h _ (half_pos e)
-  have : distOver S Y A ≤ ε / 2 :=
-    le_of_tendsto (((continuous_distOver hS continuous_id continuous_const).tendsto Y).comp t) (h.mono fun _ => le_of_lt)
-  linarith [distOver_triangle hS Y A Y, distOver_comm S A Y]
-
-theorem exists_limit_on (h : ∀ ε > 0, ∀ᶠ a in l, ∀ᶠ b in l, distOver S (X a) (X b) < ε) : ∃ Y, On S Y ∧ Tendsto X l (𝓝 Y) :=
-  exists_limit_on_of_near hS fun ε e => let ⟨a, h⟩ := (h ε e).exists; ⟨X a, by simpa only [distOver_comm] using h⟩
-
-theorem exists_limit_on_of_excOver (h : ∀ ε > 0, ∀ᶠ a in l, ∀ᶠ b in l, excessOver₂ S (X a) (X b) < ε) : ∃ Y, On S Y ∧ Tendsto X l (𝓝 Y) :=
-  exists_limit_on_of_near hS fun ε e =>
-    let ⟨a, h⟩ := eventually_both_excesses (fun a => abs_rk_le_card (X a)) (fun _ _ => excessOver₂_swap hS ..) h (by simp) ε e
-    ⟨X a, h⟩
-
-theorem exists_limit_on_of_excOver_swap (h : ∀ ε > 0, ∀ᶠ a in l, ∀ᶠ b in l, excessOver₂ S (X b) (X a) < ε) : ∃ Y, On S Y ∧ Tendsto X l (𝓝 Y) :=
-  exists_limit_on_of_near hS fun ε e => by
-    obtain ⟨a, h⟩ := eventually_both_excesses (r := fun a => -rk (X a)) (fun a => (abs_neg _).trans_le (abs_rk_le_card (X a)))
-      (fun a b => by linarith [excessOver₂_swap hS (X a) (X b)]) h (by simp) ε e
-    exact ⟨X a, h.mono fun b h => by rwa [distOver_comm]⟩
-
-theorem exists_limit_on_of_le_add {e : α → ℝ} (z : Tendsto e l (𝓝 0)) (h : ∀ a b, distOver S (X a) (X b) ≤ e a + e b) :
-    ∃ Y, On S Y ∧ Tendsto X l (𝓝 Y) ∧ ∀ a, dist (X a) Y ≤ e a := by
-  obtain ⟨Y, o, t⟩ := exists_limit_on hS (l := l) (X := X) fun ε p =>
-    have z := z.eventually_lt_const (half_pos p)
-    z.mono fun a x => z.mono fun b y => by linarith [h a b]
-  refine ⟨Y, o, t, fun a => ?_⟩
-  simpa [distOver_of_on_right hS o] using
-    le_of_tendsto_of_tendsto' (((continuous_distOver hS continuous_const continuous_id).tendsto Y).comp t) (z.const_add (e a)) (h a)
 
 end Maass

@@ -159,9 +159,5 @@ theorem exists_nef {a η} (n : Nef ((a, η) : T.SystemClass₂)) : ∃ η', Nef 
   rw [inner_sub_left, ← e, h.prim.inner_map_map, ← inner_sub_left, real_inner_self_eq_norm_sq, h.prim.norm_map] at this
   nlinarith [norm_nonneg (h.prim D - η)]
 
-theorem nef_iff : Nef (h.cl α) ↔ Nef α := ⟨fun n => h.nef_of_dot n (h.dot_cl α), h.nef⟩
-
-theorem isTrue_iff {D : S.Prim} : IsTrue (h.prim D) ↔ IsTrue D := by simp [IsTrue, ← h.nef_iff, cl]
-
 end Surf.IsChange
 end RankTwoForms

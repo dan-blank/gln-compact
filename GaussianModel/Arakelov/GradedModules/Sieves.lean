@@ -42,8 +42,6 @@ def inter (s : Set (Sieve x p h V)) : Sieve x p h V where
 
 theorem inter_le {s} {C : Sieve x p h V} (m : C ∈ s) : inter s ≤ C := fun _ _ k => k.2 C m
 
-theorem le_inter {s} {C : Sieve x p h V} (m : ∀ D ∈ s, C ≤ D) : C ≤ inter s := fun _ _ k => ⟨C.regular k, (m · · k)⟩
-
 theorem congr (C : Sieve x p h V) {φ ψ : P.Hom _} (m : C.has φ) (e : ∀ a z, φ a z = ψ a z) : C.has ψ := Hom.ext (funext fun a => LinearMap.ext (e a)) ▸ m
 
 def comap (C : Sieve x p h V) (f : U.Hom V) : Sieve x p h U where

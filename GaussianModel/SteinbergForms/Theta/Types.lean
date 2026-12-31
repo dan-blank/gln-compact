@@ -84,10 +84,6 @@ end Config
 
 variable {x y : ι → Family K A} {x' : ι → Family K' A} {x'' : ι → Family K'' A} {d : ℕ}
 
-theorem sameTests_comp_map (j : SitedFieldEmbedding k K) (i : SitedFieldEmbedding K K') (x : ι → Family K A) : HaveSameType j (i.comp j) x fun l => (x l).map i := fun T => (T.count_map j x i).symm
-
-theorem sameTests_of_family_equiv [Complete K] [IsRich K] (j : SitedFieldEmbedding k K) (h : ∀ l, ∀ w > 0, (x l w).Equiv (y l w)) : HaveSameType j j x y := fun T => T.count_congr j h
-
 namespace HaveSameType
 variable (h : HaveSameType j j' x x')
 include h

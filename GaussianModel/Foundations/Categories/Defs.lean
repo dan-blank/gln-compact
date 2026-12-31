@@ -117,32 +117,7 @@ def FamiliesHaveLimits : Prop := ∀ (Z : Flow) (F : Family Z) (ξ) (Λ : LimitC
   (∃ c, ∀ z, Statement.height (F.A z) ≤ c * Z.exp z) →
     ∀ z, ∃ A : Subobject (Λ.strict.obj F.copies), IsSubbundle A ∧ Λ.HasSubobjectLimit (fun n => F.A (z * Z.real (ξ n))) A
 
-def LimitsAreSaturated : Prop := ∀ (Z : Flow) (F : Family Z) (G : F.RescaledLimit) (L : Lin) [World L] (K : Completion G.family.C L), K.Saturated
-
-def RescaledLimitExists : Prop := ∀ (Z : Flow) (π : AnyPrimes Z) (F : Family Z) (τ : Twists F.C π.P), F.IsAnyCode π τ →
-  ∃ G : F.RescaledLimit, ∀ (L : Lin) [World L] (K : Completion G.family.C L) (s h), (K.family s h).HasRobustPositions
-
 def CompletionsExist : Prop := ∀ (C P : Type) [SmallCategory C] [Abelian C] [MonoidalCategory C] [SymmetricCategory C] [Numbers C] [Statement.Rules C]
   (τ : Twists C P), ∃ (L : Lin) (_ : World L) (K : Completion C L) (δ : PrimeDivisors L P), ∀ l h, Realizes τ δ (K.φ l h)
-
-def CompletionsAreSolved : Prop := ∀ (Z : Flow) (F : Family Z) (L : Lin) [World L] (K : Completion F.C L) (s h), K.Saturated →
-  (K.family s h).Linear → (K.family s h).HasRobustPositions → Nonempty (Solved F K)
-
-def CodesAreAny : Prop := ∀ (Z : Flow) (π : Primes Z) (F : Family Z) (τ : Twists F.C π.P), IsCode π τ F.A → ∃ π' τ', F.IsAnyCode π' τ'
-
-def LimitsAreLinear : Prop := ∀ (Z : Flow) (π : AnyPrimes Z) (F : Family Z) (τ : Twists F.C π.P) (G : F.RescaledLimit), F.IsAnyCode π τ →
-  ∃ (L : Lin) (_ : World L) (K : Completion G.family.C L) (s : Site) (h : _), (K.family s h).Linear
-
-def LimitsHaveTestObjects : Prop := ∀ (Z : Flow) [IsMulCommutative Z] (π : Primes Z) (F : Family Z) (τ : Twists F.C π.P) (G : F.RescaledLimit),
-  Z.Lie → π.Independent → IsCode π τ F.A → IsLipschitz π τ F.A → IsFaithful F.A →
-    ∃ (L : Lin) (_ : World L) (K : Completion G.family.C L) (s : Site) (h : _),
-      (K.family s h).Linear ∧ ∀ R : Solved G.family K, Nonempty (ModelKernelFamily π R.σ)
-
-def SolvedGivesSums : Prop := ∀ (Z : Flow) (F : Family Z) (L : Lin) [World L] (K : Completion F.C L) (R : Solved F K) (H : F.RescaledLimit),
-  K.Saturated → H.ξ = R.ξ → Nonempty (OnSums H.Λ.strict H.A)
-
-def SolvedGivesKernels : Prop := ∀ (Z : Flow) (π : Primes Z) (F : Family Z) (L : Lin) [World L] (K : Completion F.C L) (R : Solved F K)
-  (H : F.RescaledLimit), K.Saturated → H.ξ = R.ξ → ModelKernelFamily π R.σ → ∃ (σ : OnSums H.Λ.strict H.A) (κ : Kernels H.Λ.strict H.A σ.T),
-    (∀ V ∈ 𝓝 (1 : Z), ∃ ψ, κ.IsBump ψ ∧ tsupport ψ ⊆ V) ∧ ∀ ψ, κ.IsBump ψ → π.Weil ψ
 
 end GaussianFoundations.Cat

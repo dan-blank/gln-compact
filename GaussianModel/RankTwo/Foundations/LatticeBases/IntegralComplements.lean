@@ -64,10 +64,4 @@ theorem exists_lift_graphIso {F : K.Sub κ} {S : K.Res.Sub (ι ⊕ κ)} (h : Gra
     (by rw [Lax.map_prod]; exact le_inf (map_le_iff.1 h.source.le) (map_le_iff.1 h.target.le))
   exact ⟨R, rfl, graphIso_of_red l h⟩
 
-theorem exists_lift_map (b : K.Res.Map ι κ) : ∃ a : K.Map ι κ, HasValue red.toSpec a b := by
-  obtain ⟨R, e⟩ := red_surjective b.graph
-  refine ⟨.ofGraph R (eq_of_le_of_red_le le_top ?_) (eq_of_le_of_red_le bot_le ?_).symm, by simpa [HasValue] using e⟩
-  · exact le_trans (by simp [e]) (red.toLax.map_le R _)
-  · exact (red.toLax.comap_le R _).trans (by simp [e])
-
 end RankTwoForms.ValuedField

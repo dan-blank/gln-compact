@@ -21,8 +21,6 @@ theorem abs_length_sub_le_subspaceDist : |dm A - dm B| ≤ subspaceDist A B := b
 
 theorem subspaceDist_map_le (f : V →ₗ[Kᵐᵒᵖ] W) : subspaceDist (A.map f) (B.map f) ≤ subspaceDist A B := add_le_add (ex_map_le ..) (ex_map_le ..)
 
-theorem subspaceDist_comap_le (f : W →ₗ[Kᵐᵒᵖ] V) : subspaceDist (A.comap f) (B.comap f) ≤ subspaceDist A B := add_le_add (ex_comap_le ..) (ex_comap_le ..)
-
 theorem subspaceDist_iSup_le [Fintype ι] (A B : ι → Submodule Kᵐᵒᵖ V) : subspaceDist (⨆ i, A i) (⨆ i, B i) ≤ ∑ i, subspaceDist (A i) (B i) :=
   have h (A B : ι → Submodule Kᵐᵒᵖ V) := (ex_iSup_le A _).trans (sum_le_sum fun i _ => ex_mono le_rfl (le_iSup B i))
   (add_le_add (h A B) (h B A)).trans sum_add_distrib.ge

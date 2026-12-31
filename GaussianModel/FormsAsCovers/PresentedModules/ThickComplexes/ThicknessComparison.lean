@@ -89,20 +89,6 @@ theorem thick_along [NeZero d] {A R : Type} [Ring A] [MulSemiringAction Laurent.
 
 variable [OpField K] (T : Tower K d P)
 
-theorem exists_scalar : ∀ U ∈ T.space.Convex, ∃ s : Subring.center T.Ring, s.1 ∈ T.sec U ∧ IsUnit s.1 := fun _ ⟨Q, q⟩ => by
-  have k (n : ℕ) : ∃ φ, ∀ v : Grand.Val (T.E n), v φ ≤ Q n v := let ⟨_, ⟨φ, m⟩, e⟩ := T.polytope q n; ⟨φ, fun v => e ▸ Finset.le_sup' v m⟩
-  choose φ l using k
-  exact ⟨Tower.scalar fun n => Sec.cenUnit _ (φ n), (Tower.mem_sec q).2 (.of_mem fun n => (T.X n).unit_mem (l n)),
-    Pi.isUnit_iff.2 fun n => (T.X n).unit.val_isUnit (φ n)⟩
-
 variable {T} [Algebra ℚ K] [NeZero d] {R : Type} [Ring R] [BigLength R]
-
-theorem along_tower {H} {X : (T.whole.axes H).Mod R} (k : (ofTower T H).IsThickComplex X) {γ : Space.under H} (p : 0 ≤ γ.1) :
-    Thickness.Thick (fun δ => (T.whole.cox H).form (δ • γ)) X := thick_along k (exists_scalar T) p
-
-theorem along_large {H} {X : ((large ℕ T).axes H).Mod R} (k : (ofLarge T H).IsThickComplex X) {γ : Space.under H} (p : 0 ≤ γ.1) :
-    Thickness.Thick (fun δ => ((large ℕ T).cox H).form (δ • γ)) X := thick_along k (fun _ m => by
-  choose s m u using fun i => exists_scalar T _ (m i)
-  exact ⟨⟨(s ·), Subring.mem_center_iff.2 fun x => funext fun i => Subring.mem_center_iff.1 (s i).2 (x i)⟩, fun i _ => m i, Pi.isUnit_iff.2 u⟩) p
 
 end FormsAsCovers.Language.Thick

@@ -147,11 +147,6 @@ theorem deep_mono (l : C ≤ S) : 𝒦.deep ψ y t S ≤ 𝒦.deep ψ y t C := s
 
 theorem twist_le_deep {M} (l : M ≤ Λ Y t) (h : C ≤ S) : twist S M ≤ 𝒦.deep ψ y t C := le_sup_of_le_left (twist_le_twist h l)
 
-theorem act_deep (h : Fits Y w a) (s t) (p : 0 < s := by linarith) (l : w ≤ t - s := by linarith) :
-    (op Y s t a).act (𝒦.deep ψ y s S) ≤ 𝒦.deep ψ y t S := by
-  rw [deep, act_sup, act_twist, act_sub]
-  exact sup_le_sup (twist_le_twist le_rfl (h.im_le s t)) (sub.mono (𝒦.stable y ψ p (by linarith [h.1]) (h.acts s t)))
-
 end Kernels
 
 end SteinbergForms.Tame

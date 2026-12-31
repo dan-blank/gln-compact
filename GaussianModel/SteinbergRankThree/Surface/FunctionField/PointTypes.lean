@@ -124,11 +124,6 @@ theorem fieldAt_le_of_fits (c : v.const ≤ N) (u : S.nhd ∈ 𝓝ˢ (U : Set G)
 theorem field_le_of_fits (c : v.const ≤ N) (n : V ∈ 𝓝 (1 : G)) (h : ∀ T ∈ v.frames, ∀ ψ, S.Fits T ψ → tsupport ψ ⊆ V → N (T.K v.pt ψ)) :
     v.field ≤ N := v.field_eq_tiny n 0 ▸ SubField.adjoin_le.2 ⟨c, fun p => h _ p.mem _ p.fits p.small⟩
 
-theorem fieldAt_eq_sup (l : v.toGround.GroundLe F) (g : F.Generic v.pt) (u : S.nhd ∈ 𝓝ˢ (U : Set G)) : fieldAt ⟨F, _, g⟩ U = F.const ⊔ v.fieldAt U :=
-  ((fieldAt_le ⟨F, _, g⟩ (N := F.const ⊔ v.fieldAt U)).2 ⟨le_sup_left, fun _ m _ => (stable_mem le_sup_left v.pt).level l u u 0
-    (fun _ m _ _ i _ _ => SubField.sup_right (v.fieldAt_K m i)) m⟩).antisymm (sup_le (const_le_fieldAt ⟨F, _, g⟩ U)
-      (v.fieldAt_le.2 ⟨l.const.trans (const_le_fieldAt ⟨F, _, g⟩ U), fun _ m _ => fieldAt_K ⟨F, _, g⟩ (l.frames m)⟩))
-
 theorem exists_expr_fits (a : v.field A) (n : V ∈ 𝓝 (1 : G)) {ε : ℝ} (p : 0 < ε) : ∃ (n : ℕ) (T : Fin n → Frame Ω G P)
     (ψ : Fin n → Profile G) (R : Ω.Sub (Fin n × Unit ⊕ ι)), (∀ i, T i ∈ v.frames ∧ S.Fits (T i) (ψ i) ∧ tsupport (ψ i) ⊆ V) ∧ v.const R ∧
       dist A (R.relImage (Frame.block T ψ v.pt)) < ε :=

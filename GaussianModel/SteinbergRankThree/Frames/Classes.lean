@@ -16,13 +16,6 @@ def toMap (φ : W.pairs) : 𝓜.v.Map 𝓜.v (scaling φ.1) where
   const c := (congrArg _ (𝓜.sym_emb φ c)).mp ((𝓜.sym φ).const c)
   frame m := ⟨_, (𝓜.sym φ).mem m, (𝓜.sym φ).width_eq m, 𝓜.act_K φ (𝓜.v.subset m)⟩
 
-theorem hasLevel_pad {T ψ N n} (m : T ∈ 𝓜.v.frames) (f : (G.toLevel N n).Fixes ψ) : 𝓜.HasLevel (𝓜.v.pad T ψ) := ⟨N, n, fun g l _ e =>
-  (𝓜.act_translate (g := G.toGt g) e _).trans (𝓜.v.act_of_mem (G.mem_toLevel.2 ⟨g, l, rfl⟩) (Sys.kernel_mem_sys.2 (𝓜.v.fieldAt_K m f)))⟩
-
-theorem frequently_hasLevel {η} (p : 0 < η) : ∃ᶠ p in 𝓜.v.variety.pads η, 𝓜.HasLevel p.1 := fun h =>
-  let ⟨T, m, w⟩ := 𝓜.v.exists_frame p
-  G.frequently_fixes (Level.thin_bot (G := 𝔾) ▸ (𝓜.v.tower.eventually_pads.1 h T m w).mono fun _ h ⟨_, _, f⟩ => h (𝓜.hasLevel_pad m f))
-
 theorem _root_.SteinbergRankThree.Frobenius.exists_conj_level (h : Addrˣ) {n : ℕ} (n0 : n ≠ 0) : ∃ m ≠ 0, ∀ g ∈ level m, h * g * h⁻¹ ∈ level n := by
   have o : {g : Addrˣ | (h * g * h⁻¹).1 - 1 ∈ Addr.multiples n} ∈ 𝓝 1 :=
     ((Addr.isOpen_multiples n0).preimage (by fun_prop)).mem_nhds (by simp)

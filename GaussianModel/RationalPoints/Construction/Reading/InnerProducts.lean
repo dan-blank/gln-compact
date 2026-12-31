@@ -53,8 +53,5 @@ theorem exists_labelled [DecidableEq σ] (flat : W.IsFlat) (base : ∀ j G, y.Pe
     rw [← ((s a).smul (by positivity) fun _ h => h.eta_one H).unique ((p H a).scale flat)]
     dsimp only; rw [← e, ← row, Label.map_apply _ measurableSet_Iic]; rfl
 
-theorem exists_labelled_of_zero (y : FlatSheafReading Unit W) (flat : W.IsFlat) (z : y.eta 1 1 ⊤ u = 0) : ∃ g, y.Labelled u g :=
-  y.exists_labelled flat fun _ _ p => (p.scale flat).split_of_zero (z.trans (by simp))
-
 end FlatSheafReading
 end GaussianFoundations.Points.Construction

@@ -17,8 +17,6 @@ theorem of_forms {J : Type*} (c : S.Countable) (f : J → M →ₗ[(Bop K)ᵐᵒ
     (l : ∀ j (a : Bop K), a.On Sᶜ → ∀ x, f j (LeftOps.left a x) = a * f j x) : ActsOff K M S :=
   ⟨c, fun n => let ⟨j, n⟩ := not_forall.1 (mt (h _) n); ⟨f j, n, l j⟩⟩
 
-theorem self (c : S.Countable) : ActsOff K (Bop K) S := ⟨c, fun n => ⟨.id, n, fun _ _ _ => rfl⟩⟩
-
 variable (h : ActsOff K M S)
 include h
 
@@ -27,8 +25,6 @@ theorem pi : ActsOff K (α → M) S := ⟨h.countable, fun n =>
 
 theorem ext {x y : M} (e : ∀ f : M →ₗ[(Bop K)ᵐᵒᵖ] Bop K, (∀ a : Bop K, a.On Sᶜ → ∀ x, f (LeftOps.left a x) = a * f x) → f x = f y) : x = y :=
   by_contra fun n => let ⟨f, n, l⟩ := h.forms (sub_ne_zero.2 n); n (by rw [map_sub, e f l, sub_self])
-
-theorem nonsingular : Nonsingular K M := nonsingular_iff.2 fun _ m => h.ext fun f _ => by rw [Nonsingular.map_eq_zero f m, map_zero]
 
 theorem left_zero (m : M) : LeftOps.left (0 : Bop K) m = 0 := h.ext fun f l => by simp [l]
 
@@ -91,9 +87,6 @@ theorem mem_tensorOff {z} : z ∈ tensorOff S N Λ ↔ ∃ (ι : Type) (_ : Fint
 
 theorem tensorOff_sup_right : tensorOff S N (Λ ⊔ Λ₁) = tensorOff S N Λ ⊔ tensorOff S N Λ₁ := by simp only [tensorOff, Submodule.map_sup, iSup_sup_eq]
 
-theorem tensorOff_iSup_right {J : Sort*} (Λ : J → Submodule (UnitBallSubring₆ K) M) : tensorOff S N (⨆ j, Λ j) = ⨆ j, tensorOff S N (Λ j) := by
-  simp only [tensorOff, Submodule.map_iSup]; exact iSup_comm
-
 theorem tensorOff_deep_right : tensorOff S N (deep t Λ) = deep t (tensorOff S N Λ) := by simp only [tensorOff, map_deep, deep_iSup]
 
 theorem tensorOff_latticeInterior_right : tensorOff S N (opn Λ) = opn (tensorOff S N Λ) := by simp only [tensorOff, map_latticeInterior, latticeInterior_iSup]
@@ -123,10 +116,6 @@ theorem fixed [Fintype ι] {v : ι → α → Bop K} (o : ∀ k, IsOff S (v k)) 
   have r {α : Type} {v : ι → α → Bop K} (o : ∀ k, IsOff S (v k)) (a) : f (colMapOn M v m a) = colMap v (fun k => f (m k)) a := by
     rw [colMap_apply]; simp [colMapOn_apply, l _ (o _ _)]
   rw [r p, k.fixed _ (funext fun a => (r o a).symm.trans (by simp [z]))]
-
-theorem exists_kernel [Fintype ι] {v : ι → α → Bop K} (o : ∀ k, IsOff S (v k)) : ∃ e : ι → ι → Bop K, (∀ j, IsOff S (e j)) ∧
-    (∀ j k, ‖e j k‖ ≤ 1) ∧ (∀ j, colMap v (e j) = 0) ∧ (∀ c, colMap v c = 0 → colMap e c = c) ∧ ∀ m, colMapOn M v m = 0 → colMapOn M e m = m :=
-  (exists_isKernel_off h.countable o).imp fun _ ⟨p, k⟩ => ⟨p, k.norm, k.zero, k.fixed, h.fixed o p k⟩
 
 theorem outer_zero (m : M) : outer (0 : α → Bop K) m = 0 := funext fun _ => h.left_zero m
 
@@ -159,10 +148,6 @@ theorem tensor_span (s : StableOff S Λ) {v : ι → α → Bop K} (o : ∀ k, I
 
 theorem tensor_openLat (s : StableOff S Λ) (p : opn Λ = Λ) {v : ι → α → Bop K} (o : ∀ k, IsOff S (v k)) :
     tensorOff S (openLat K v) Λ = ⨆ k, Λ.map (outer (v k)) := by rw [openLat, h.tensorOff_latticeInterior_left, ← tensorOff_latticeInterior_right, p, h.tensor_span s o]
-
-theorem isLat_tensor (s : StableOff S Λ) (n : OffLat S N) (l : IsLat Λ) : IsLat (tensorOff S N Λ) := by
-  obtain ⟨_, v, o, rfl⟩ := n
-  rw [h.tensor_openLat s l.latticeInterior_eq_self_of_isLat o]; exact .iSup fun _ => l.map _
 
 theorem tensor_iSup (s : StableOff S Λ) {J : Sort*} {N : J → Submodule (UnitBallSubring₆ K) (α → Bop K)} (n : ∀ j, GenOff S (N j)) :
     tensorOff S (⨆ j, N j) Λ = ⨆ j, tensorOff S (N j) Λ := le_antisymm
@@ -197,8 +182,6 @@ theorem tensor_inf_comap (e : Extends S N f F) : tensorOff S (N ⊓ P.comap f) �
 theorem tensor_inf_ker (e : Extends S N f F) : tensorOff S (N ⊓ LinearMap.ker f) Λ = tensorOff S N Λ ⊓ LinearMap.ker F :=
   (h.tensor_inf_comap e).trans (by rw [h.tensor_bot]; rfl)
 
-theorem tensor_inf : tensorOff S (N ⊓ N') Λ = tensorOff S N Λ ⊓ tensorOff S N' Λ := h.tensor_inf_comap (f := .id) (F := .id) fun _ _ o => ⟨o, fun _ => rfl⟩
-
 theorem tensor_inf_comap_right (h' : ActsOff K M' S) (s : StableOff S Λ) (s' : StableOff S Λ')
     (c : ∀ a : Bop K, a.On Sᶜ → ∀ m ∈ Λ, g (LeftOps.left a m) = LeftOps.left a (g m)) :
     tensorOff S N (Λ ⊓ Λ'.comap g) = tensorOff S N Λ ⊓ (tensorOff S N Λ').comap (g.compLeft α) := by
@@ -223,9 +206,6 @@ theorem tensor_inf_comap_right (h' : ActsOff K M' S) (s : StableOff S Λ) (s' : 
 theorem tensor_inf_ker_right (h' : ActsOff K M' S) (s : StableOff S Λ) (c : ∀ a : Bop K, a.On Sᶜ → ∀ m ∈ Λ, g (LeftOps.left a m) = LeftOps.left a (g m)) :
     tensorOff S N (Λ ⊓ LinearMap.ker g) = tensorOff S N Λ ⊓ LinearMap.ker (g.compLeft α) :=
   (h.tensor_inf_comap_right h' s .bot c).trans (by rw [tensorOff_bot_right]; rfl)
-
-theorem tensor_inf_right (s : StableOff S Λ) (s' : StableOff S Λ₁) : tensorOff S N (Λ ⊓ Λ₁) = tensorOff S N Λ ⊓ tensorOff S N Λ₁ :=
-  h.tensor_inf_comap_right (g := .id) h s s' fun _ _ _ _ => rfl
 
 end ActsOff
 end SteinbergRankThree.Bundles

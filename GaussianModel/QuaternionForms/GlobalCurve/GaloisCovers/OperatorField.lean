@@ -2,7 +2,9 @@ import GaussianModel.QuaternionForms.GlobalCurve.GaloisCovers.InfiniteProducts
 import GaussianModel.QuaternionForms.GlobalCurve.GaloisCovers.Defs
 import GaussianModel.QuaternionForms.Specialisation.Subfield.Main
 import GaussianModel.Foundations.Laurent.GaloisGroup.OperatorGaloisTheory
-import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Main
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Ultrapower
+import GaussianModel.Foundations.Main
 import GaussianModel.Foundations.Laurent.RichFields.Basic
 
 noncomputable section

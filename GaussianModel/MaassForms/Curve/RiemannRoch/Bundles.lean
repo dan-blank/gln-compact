@@ -47,10 +47,6 @@ theorem Γ_comap (f : Mat κ ι) : v.Γ T (A.comap f) = (v.Γ T A).comap f ⊓ (
 theorem Γ_inf_const (c : v.const X) (o : On T.sitesᶜ X) : v.Γ T (A ⊓ X) = v.Γ T A ⊓ X := by
   rw [Γ_inf v m a o, Γ_const v m o c, ← inf_assoc, inf_right_comm, inf_eq_left.2 (Γ_le v T A)]
 
-theorem Γ_tens (c : v.const Y) (i : Indep A Y) (o : On T.sitesᶜ Y) : v.Γ T (A.tens Y) = (v.Γ T A).tens Y :=
-  le_antisymm ((Γ_inf_const v m (Class.left _ a) (Class.right _ c) (Class.right _ o)).trans_le (inf_le_inf_right _ (Γ_inter_le ..)))
-    (((sec_Γ v m a).tens (indep_Γ v i o) i o).le_Γ (Class.tens _ (const_Γ ..) c) (inf_le_left.trans ((left_mono (Γ_le ..)).trans (pow_left _).le)))
-
 theorem rk_Γ : rk (v.Γ T A) = T.unit * v.h0 A T.width := by simpa [h0m_empty, Γ_le] using rk_Γ_marks v m a marking_empty (by simp)
 
 theorem excess_sections_le_of_jets (p : 0 < ε) : ∃ η > 0, ∀ᶠ α in thin G, ∀ S, v.const S → S ≤ (T.K 0).pow ι →

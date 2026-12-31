@@ -137,16 +137,6 @@ include agree
 theorem exists_spelling {Z q} (h : f.alphabet.Spells (S := S) Z q) : ∃ B : Set (ℕ × ℕ × ℕ → S.E), B.Finite ∧ (∀ j, (q j).B = (· j) '' B) ∧ insert (q · |>.den.1) B ⊆ f.sums S Z :=
   h.B.imp fun _ ⟨sub, fin, e⟩ => ⟨fin, e, insert_subset (f.polys_le agree Z (AddSubmonoid.subset_closure ⟨_, h.σ, _, h.τ, rfl⟩)) (sub.trans (f.polys_le agree Z))⟩
 
-theorem exists_lists {Z q} (h : f.alphabet.Spells (S := S) Z q) (j) : ∃ L : S.E → List (𝔽₀ × 𝔽), (∀ g ∈ entries (q j), total S ((L g).map (Prod.map f.link.fn id)) = g) ∧
-    ∀ g ∈ entries (q j), ∀ p ∈ L g, p.1 ∈ allDegreeSections X₀ ∧ p.2 ∈ allDegreeSections X := by
-  obtain ⟨B, -, e, sub⟩ := f.exists_spelling agree h
-  have : ∀ g ∈ entries (q j), ∃ L : List (𝔽₀ × 𝔽), total S (L.map (Prod.map f.link.fn id)) = g ∧ ∀ p ∈ L, p.1 ∈ allDegreeSections X₀ ∧ p.2 ∈ allDegreeSections X := by
-    rw [entries, e, ← image_insert_eq (f := (· j)) (a := (q · |>.den.1))]
-    exact forall_mem_image.2 fun g m => let ⟨L, h, e⟩ := sub m
-      ⟨_, e j, List.forall_mem_map.2 fun p m => ⟨(h p m).1.1.imp fun _ => .imp_right (· j), (h p m).2.1.imp fun _ => .imp_right (· j)⟩⟩
-  choose! L e m using this
-  exact ⟨L, e, m⟩
-
 variable (δ : f.link.Lowering S B) (Θ : Thaws C) (free : S.IsFree)
 include δ Θ free
 
@@ -214,30 +204,6 @@ theorem exists_words_seq (cH : IsConvex H) (large : IsLarge H) (halves : C.Event
     (ne_top_of_le_ne_top ENNReal.coe_ne_top bound)) (le_trans ?_ len))
   grw [full u s s0, ← full u 0 le_rfl, f.up_zero, Rk_gen, (𝓢 i).le_row _ ((h.deep a0).full i), add_comm]
   exact (Gauge.add_of_le _ ((𝓢 i).T.prod_mono (lat_mono (f.up_zero.ge.trans (f.up_mono le_rfl s0))) le_rfl) bot_le).le
-
-theorem exists_words (cH : IsConvex H) (large : IsLarge H) (halves : C.EventuallyExchanges X.first 4⁻¹) (far : C.EventuallyExchanges majorant 1) :
-    ∃ κ > (0 : ℝ), ∀ θ > 0, ∃ ζ > 0, ∀ η > 0, ∃ e > (0 : ℝ), ∃ M ≠ ∞, ∀ᶠ t : ℝ in atTop, ∀ ⦃c⦄ ⦃I : Type⦄ ⦃l : Filter I⦄ ⦃𝓢 : I → S.Scene (B := E) c⦄ ⦃Z⦄,
-      IsRows (𝓢 := 𝓢) H l Z → (∀ i, Contracts (𝓢 i)) → ∀ ε > 0, ∀ ⦃T₀ : Set Site⦄, T₀.Countable →
-      ∃ (T : Set Site) (q : S.Rule) (L : S.E → List (𝔽₀ × 𝔽)), T.Countable ∧ T ⊆ range TestsBoundedBy.odd \ T₀ ∧ q.RuleLiesOnSites T ∧ C.Slight η q.B ∧
-        (∀ g ∈ entries q, total S ((L g).map (Prod.map f.link.fn id)) = g) ∧ ∀ᶠ a : ℝ in atTop,
-          (∀ g ∈ entries q, ∀ p ∈ L g, p.1 ∈ secs X₀ (a • majorant) ∧ p.2 ∈ secs X (a • H)) ∧
-          ∀ ⦃V : Type⦄ [Fintype V] ⦃deg : V → P₀ → ℝ⦄ ⦃D₀⦄ ⦃cv : ∀ v, IsConvex (deg v + D₀)⦄ (b : (δ.lattices cv).Basis) (u v w : V), (∀ v, f.IsFull S (deg v + D₀)) →
-            (∃ s ≥ 0, a • H ≤ f.up (deg u + D₀) s) → a • majorant ≤ (deg w - deg u) ⊓ (deg w - deg v) → deg v + D₀ ≤ t • majorant →
-              ∀ᶠ i in l, ∀ r : S.Rule, r.RuleLiesOnSites Tᶜ → C.Slight ζ r.B → ∀ τ : X₀.self.Cˣ, (∀ g ∈ entries q ∪ entries (r * q), SemiconjBy (cst S f.link τ) (moveHom b.J g) g) →
-                b.formula (𝓢 i) q L u v w (b.rows (𝓢 i) (Z a i)) ≤ b.pull (𝓢 i) τ v (kernel (𝓢 i) (r * q)) ∧
-                (𝓢 i).G (b.rows (𝓢 i) (Z 0 i) ⊓ b.pull (𝓢 i) τ v (kernel (𝓢 i) (r * q))) (b.formula (𝓢 i) q L u v w (Z a i)) ≤
-                  .ofReal (∑ v, (δ.lattices cv).rank v)⁻¹ * (θ * (𝓢 i).G (Z (κ * t) i) ⊥ + M * (𝓢 i).G (Z (κ * t + e) i) (Z (κ * t) i) + ε) := by
-  refine (f.exists_words_seq (E := E) agree δ Θ free cH large halves far).imp fun κ =>
-    .imp_right fun h θ z => (h θ z).imp fun ζ => .imp_right fun h η z => (h η z).imp fun e => .imp_right <| .imp fun M => .imp_right fun h => ?_
-  filter_upwards [h] with t k c I l 𝓢 Z h contracts ε pos T₀ c₀
-  obtain ⟨T, q, shaped, sub, a₀, k⟩ := k h contracts ε pos c₀
-  obtain ⟨j, slight, k⟩ := k.exists
-  obtain ⟨L, sum, mem⟩ := f.exists_lists agree shaped.spells.choose_spec j
-  refine ⟨T, q j, L, shaped.1, sub, shaped.2.1 j, slight, sum, ?_⟩
-  filter_upwards [eventually_ge_atTop a₀, ((q j).finite.insert _).eventually_all.2 fun g m => (L g).finite_toSet.eventually_all.2 fun p k =>
-    show ∀ᶠ a : ℝ in atTop, p.1 ∈ secs X₀ (a • majorant) ∧ p.2 ∈ secs X (a • H) from let ⟨⟨_, c, x⟩, _, e, y⟩ := mem g m p k
-      ((IsLarge.eventually_le ⟨1, one_pos, (one_smul ..).ge⟩ c).and (large.eventually_le e)).mono fun _ => .imp (sections_mono₂ · x) (sections_mono₂ · y)] with a le mem
-  exact ⟨mem, k a le L sum fun g m p k => (mem g m p k).1⟩
 
 end Lined
 

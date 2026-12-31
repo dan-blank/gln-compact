@@ -18,13 +18,6 @@ theorem Base.exists_limit {L₁ : Lin} [World L₁] (B : Base L₁) :
   obtain ⟨A, code, moves⟩ := exists_fieldCode ψ Λ (term · n) (S.divisorDegree_part_pos n) charges (fun _ => ⟨_, rfl⟩) ne
   exact ⟨_, code.map φ, mt φ.eq_iff.1 moves⟩
 
-theorem exists_trueFrobenius : ∃ (L : Lin) (_ : World L) (_ : Sheaves L) (_ : Places L) (_ : Integers.Large L) (Θ : Integers.Theta L)
-    (N : Cover Θ (.prod GalQ)), TrueFrobenius N := by
-  obtain ⟨_, _, ⟨B⟩⟩ := exists_base
-  obtain ⟨_, _, _, Λ, Θ, h⟩ := B.exists_limit
-  obtain ⟨L, _, φ, -, large⟩ := GaussianFoundations.Large.exists_large Θ.primes (Λ.hasSwaps_neutral fun _ => B.swaps)
-  exact ⟨L, _, inferInstance, inferInstance, large, _, h L φ⟩
-
 instance [GaussianBits] [ChargedBitReadingsExist] : NumberFields where
   out := by
     obtain ⟨_, _, ⟨B⟩⟩ := exists_base

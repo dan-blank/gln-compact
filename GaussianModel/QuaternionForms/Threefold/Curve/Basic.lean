@@ -122,37 +122,5 @@ theorem cauchy (p : 0 ≤ φ) (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g
 
 end
 
-theorem Ω_eq_zero (Y : Cut H U) (a : SmoothOn H f U) (e : ∀ ψ, TestOn ψ U → Continuous ψ → 0 ≤ ψ → (Y.Ω ψ f f).re = 0) (t : TestOn φ U)
-    (b : SmoothOn H g (tsupport φ)) : Y.Ω φ f g = 0 := by
-  have := Boxed.locallyCompact H
-  have o := (isRegion_pair Y f g).isOpen
-  have s (x) (m : x ∈ tsupport φ) := And.intro (t.2 m) (And.intro (a x (t.2 m)) (b x m))
-  refine (Y.measure_Ω f g).ext .zero o t.1 s fun x m => ⟨_, o.mem_nhds (s x m), fun ψ c k p s => ?_⟩
-  have t : TestOn ψ U := ⟨.of_continuous c k, fun x m => (s m).1⟩
-  simpa [e ψ t c p] using Y.cauchy t p (fun x m => (s m).2.1) fun x m => (s m).2.2
-
-theorem exists_weighted (Y : Cut H U) (k : SmoothOn H w U) (p : ∀ x ∈ U, 0 ≤ w x) : ∃ Y₁ : Cut H U, (∀ φ f g, Y₁.Ω φ f g = Y.Ω (φ * w) f g) ∧
-    (∀ φ f, Y₁.Δ φ f = Y.Δ (φ * w) f) ∧ (Y.IsCurve → (∀ φ, TestOn φ U → Y.Ω φ w w = 0) → Y₁.IsCurve) := by
-  have T {φ} (t : TestOn φ U) := test_mul t fun x m => k x (t.2 m)
-  have S {φ : X → ℝ} : tsupport (φ * w) ⊆ tsupport φ := tsupport_mul_subset_left
-  refine ⟨{
-    Ω φ := Y.Ω (φ * w)
-    Δ φ := Y.Δ (φ * w)
-    isRegion := Y.isRegion
-    measure_Ω f g := (Y.measure_Ω f g).mul_continuousOn ((continuousOn_smooth k).mono fun _ m => m.1)
-    measure_Δ f := (Y.measure_Δ f).mul_continuousOn ((continuousOn_smooth k).mono fun _ m => m.1)
-    star_Ω t a b := Y.star_Ω (T t) (smoothOn_mul a) (smoothOn_mul b)
-    nonneg {_ _ φ _} c t n a := Y.nonneg c (T t) (fun x => (eq_or_ne (φ x) 0).elim (fun e => by simp [e]) fun e =>
-      mul_nonneg (n x) (p x (t.2 (subset_closure e)))) fun i => smoothOn_mul (a i)
-    Δ_affine t a := Y.Δ_affine (T t) fun x m => a x (S m)
-    chain t a d e := by
-      have := Y.chain (T t) (fun i => smoothOn_mul (a i)) d fun x m => e x (S m)
-      simpa only [Pi.mul_def, mul_right_comm _ (w _)] using And.intro (fun g b => this.1 g (smoothOn_mul b)) this.2
-    energy_le t b := Y.energy_le (T t) fun x m => b x (S m) }, fun _ _ _ => rfl, fun _ _ => rfl, fun c z φ f g a s b => ?_⟩
-  have t : TestOn φ U := ⟨a.1, s⟩
-  have := c (f := f * w) ⟨a.1, fun x m => (a.smooth x m).mul (k x (s m)), fun n => (a.zero n).mono (by simp +contextual)⟩ s b
-  rwa [Y.Ω_mul t a.smooth (fun x m => k x (s m)) b, Y.Ω_eq_zero k (fun ψ t _ _ => by simp [z ψ t]) (test_mul t a.smooth) (smoothOn_mul b),
-    zero_add] at this
-
 end Cut
 end QuaternionForms.Walls

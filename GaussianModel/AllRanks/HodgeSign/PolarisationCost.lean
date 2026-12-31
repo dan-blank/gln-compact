@@ -9,10 +9,6 @@ variable {n j w : ℕ} {P : Type} [Classes n P] {z H H₀ H₁ H' H'' : P → �
 def admissibleProducts (z : P → ℝ) (w : ℕ) (H₀ H' : P → ℝ) : Set (Class P) :=
   {cls z} * (gen H' * gen H₀ ^ (n - 1)) ∪ cls '' {D | w = 3 ∧ Dominates H' D ∧ ∀ p, 0 ≤ D p ∧ D p ≤ z p} * gen H₀ ^ n
 
-theorem auxiliary_mono (h : IsConvex fun p => H₁ p - H₀ p) (h' : IsConvex fun p => H'' p - H' p) : admissibleProducts z w H₀ H' ⊆ admissibleProducts z w H₁ H'' :=
-  Set.union_subset_union (Set.mul_subset_mul_left (Set.mul_subset_mul (gen_mono h') (gen_pow_mono h _)))
-    (Set.mul_subset_mul (Set.image_mono fun _ a => ⟨a.1, a.2.1.mono h', a.2.2⟩) (gen_pow_mono h _))
-
 theorem star_eq_self_of_mem_polarisationSet (h : y ∈ admissibleProducts z w H₀ H') : star y = y := by
   rcases h with ⟨_, rfl, _, ⟨_, ⟨u, -, rfl⟩, y, hy, rfl⟩, rfl⟩ | ⟨_, ⟨D, -, rfl⟩, y, hy, rfl⟩ <;> simp only [star_mul', star_cl, star_of_mem_gen_pow hy]
 

@@ -44,7 +44,6 @@ theorem transpose_conv : transpose (conv A B) = conv (transpose B) (transpose A)
 @[simp] theorem leftShift₂_one : leftShift₂ 1 A = A := by ext; simp [leftShift₂]
 theorem shift_shift : shift w (shift z A) = shift (z * w) A := by ext; simp [shift, mul_assoc]
 theorem leftShift₂_leftShift₂ : leftShift₂ z (leftShift₂ w A) = leftShift₂ (z * w) A := by ext; simp [leftShift₂, mul_assoc]
-theorem leftShift₂_real : leftShift₂ (Z.real t) A = shift (Z.real t) A := by ext; simp [leftShift₂, shift, ← Z.real_neg, Z.real_comm]
 @[simp] theorem shift_zero : shift z 0 = 0 := rfl
 @[simp] theorem shift_add : shift z (A + B) = shift z A + shift z B := rfl
 @[simp] theorem shift_sub : shift z (A - B) = shift z A - shift z B := rfl
@@ -181,10 +180,6 @@ theorem abs_conv_le {c : ℝ} (a : Integrable A) (b : ∀ z, |B z| ≤ c) (z : Z
   rw [conv_apply', ← integral_mul_const, ← Real.norm_eq_abs]
   exact norm_integral_le_of_norm_le (a.abs.mul_const c) (.of_forall fun y => norm_mul_le_of_le le_rfl (b _))
 
-theorem abs_conv_le' {c : ℝ} (a : ∀ z, |A z| ≤ c) (b : Integrable B) (z : Z) : |conv A B z| ≤ c * ∫ y, |B y| := by
-  rw [conv, ← integral_const_mul, ← Real.norm_eq_abs]
-  exact norm_integral_le_of_norm_le (b.abs.const_mul c) (.of_forall fun y => norm_mul_le_of_le (a _) le_rfl)
-
 section
 variable (a : IsBdd A) (b : IsBdd B) (c : IsBdd C)
 include a b
@@ -207,9 +202,6 @@ theorem conv_add : conv A (B + C) = conv A B + conv A C := by
 
 theorem sub_conv : conv (A - B) C = conv A C - conv B C := by simp [sub_eq_add_neg, add_conv a b.neg c]
 theorem conv_sub : conv A (B - C) = conv A B - conv A C := by simp [sub_eq_add_neg, conv_add a b c.neg]
-
-theorem conv_mono_left (h : A ≤ B) (p : 0 ≤ C) : conv A C ≤ conv B C := by simpa [sub_conv b a c] using conv_nonneg (sub_nonneg.2 h) p
-theorem conv_mono_right (p : 0 ≤ A) (h : B ≤ C) : conv A B ≤ conv A C := by simpa [conv_sub a c b] using conv_nonneg p (sub_nonneg.2 h)
 
 end
 
@@ -254,9 +246,6 @@ theorem mass_conv : mass (conv A B) = mass A * mass B := by
 theorem comass_conv : comass (conv A B) = comass A * comass B := by
   simp only [← mass_transpose, transpose_conv, mass_conv b.transpose a.transpose, mul_comm]
 
-theorem integral_abs_conv_le : ∫ z, |conv A B z| ≤ (∫ z, |A z|) * ∫ z, |B z| :=
-  (mass_mono (a.conv b).abs (a.abs.conv b.abs) fun _ => abs_integral_le_integral_abs.trans (by simp [conv])).trans (mass_conv a.abs b.abs).le
-
 include c in
 theorem conv_assoc : conv (conv A B) C = conv A (conv B C) := by
   ext z
@@ -270,20 +259,4 @@ theorem conv_assoc : conv (conv A B) C = conv A (conv B C) := by
 
 end
 
-section
-variable {ι : Type*} {s : Finset ι} {F : ι → Z → ℝ} (h : ∀ i ∈ s, IsBdd (F i))
-include h
-
-theorem sum_conv (b : IsBdd B) : conv (∑ i ∈ s, F i) B = ∑ i ∈ s, conv (F i) B := by
-  ext z; simp [conv, Finset.sum_mul, integral_finsetSum s fun i m => (h i m).integrable_conv b z]
-
-theorem conv_sum (a : IsBdd A) : conv A (∑ i ∈ s, F i) = ∑ i ∈ s, conv A (F i) := by
-  ext z; simp [conv, Finset.mul_sum, integral_finsetSum s fun i m => a.integrable_conv (h i m) z]
-
-theorem mass_sum : mass (∑ i ∈ s, F i) = ∑ i ∈ s, mass (F i) := by simp [mass, integral_finsetSum s fun i m => (h i m).integrable (μ := volume)]
-
-theorem comass_sum : comass (∑ i ∈ s, F i) = ∑ i ∈ s, comass (F i) := by
-  simp [comass, Finset.mul_sum, integral_finsetSum s fun i m => (h i m).integrable_exp]
-
-end
 end GaussianFoundations.Zeros

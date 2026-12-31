@@ -140,10 +140,6 @@ theorem dist_eq_inf : dist y z = y.mean + z.mean - 2 * (y ⊓ z).mean := by
 protected theorem dist_of_le {y z : Flag α} (h : y ≤ z) : dist y z = z.mean - y.mean := by rw [dist_eq_inf, inf_eq_left.2 h]; ring
 theorem le_shift (h : 0 ≤ c) : y ≤ y.shift c := le_def.2 fun t => by rw [shift_apply]; gcongr; linarith
 
-theorem dist_le_of_le_shift {y z : Flag α} (h : 0 ≤ c) (l : y ≤ z.shift c) : dist y z ≤ 2 * c * rk (⊤ : α) + z.mean - y.mean := by
-  have := dist_triangle_right y z (z.shift c)
-  rw [Flag.dist_of_le l, Flag.dist_of_le (z.le_shift h), mean_shift] at this; linarith
-
 theorem abs_mean_sub_le : |y.mean - z.mean| ≤ dist y z := by
   rw [dist_eq_inf, abs_le]; constructor <;> linarith [mean_mono (inf_le_left : y ⊓ z ≤ y), mean_mono (inf_le_right : y ⊓ z ≤ z)]
 

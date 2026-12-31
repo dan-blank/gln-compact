@@ -22,17 +22,6 @@ theorem lintegral_equiv {D W : Type} [Group D] [TopologicalSpace D] [MeasurableS
 section One
 variable {o : α.Place} {C : o.Completion} {M : C.S.Covering} {X : α.Extension Z}
 
-def localMap {W : Type} [Group W] [TopologicalSpace W] (l : Localisation X M) (w : M.G ≃ₜ* W) : W →ₜ* Z :=
-  ⟨.mk' (fun x => l.r (w.symm x)) (by simp), continuous_subtype_val.comp ((map_continuous l.r).comp w.symm.continuous)⟩
-
-theorem localMap_apply {W : Type} [Group W] [TopologicalSpace W] (l : Localisation X M) (w : M.G ≃ₜ* W) (σ : M.G) :
-    localMap l w (w σ) = (l.r σ).1 :=
-  congrArg (fun τ : M.G => (l.r τ).1) (w.symm_apply_apply σ)
-
-theorem pos_localMap {W : Type} [Group W] [TopologicalSpace W] (l : Localisation X M) (w : M.G ≃ₜ* W) (σ : M.G) :
-    Z.pos (localMap l w (w σ)) = pos σ := by
-  rw [localMap_apply]; exact l.r.pos_map σ
-
 theorem conj_localisation (l : Localisation X M) (e : X.L →ₒ M.L) (r : M.G → Z) (base : ∀ a, e (X.i a) = M.φ (C.ι a))
     (act : ∀ σ a, M.T σ (e a) = e (X.β (r σ) a)) : ∃ g : Z, ∀ σ, r σ = g * (l.r σ).1 * g⁻¹ := by
   obtain ⟨g, -, c⟩ := X.out.conjugate l.e e fun a => by rw [base, l.base]
@@ -54,50 +43,6 @@ theorem lintegral_localisation (l : Localisation X M) (Δ : Disc M.T.hat) (s : S
   exact congrArg _ key
 
 end One
-
-set_option maxHeartbeats 800000 in
-theorem exists_maps [α.Integral] (H : α.Hypothesis) (X : α.Extension Z) :
-    ∃ (ι : WeilReal →ₜ* Z) (j : ∀ p : Nat.Primes, WeilGroup p × S3 →ₜ* Z), (∀ x, Z.pos (ι x) = WeilReal.pos x) ∧
-      (∀ (p : Nat.Primes) (x : WeilGroup p × S3), Z.pos (j p x) = WeilGroup.deg x.1 * Real.log p) ∧
-      (∀ p : Nat.Primes, ∃ o : X.β.Place, o.IsOver p ∧ (∀ x, j p x ∈ o.D) ∧ ∀ z ∈ o.D, ∃ x, j p x = z) ∧
-      ∀ (Y : Flow) (X' : α.Extension Y) (q : Z → Y) (k : X'.L →ₒ X.L), (∀ a, k (X'.i a) = X.i a) →
-        (∀ z a, X.β z (k a) = k (X'.β (q z) a)) → ∀ κ : Measure Y, Cone.Arithmetic X'.β κ →
-          ∀ f : Y → ENNReal, Measurable f → (∀ x y, f (x * y) = f (y * x)) → f 1 = 0 →
-            ∫⁻ y, f y ∂κ = weil ι j fun z => f (q z) := by
-  obtain ⟨κ₀, A⟩ := α.arithmetic
-  choose o h using A.exists_place
-  have C (v : Spot) := (A.nonempty_completion (o v)).some
-  obtain ⟨T₀, w₀, im, u₀⟩ := exists_largest_infinity (C none) H.infinity (h none)
-  obtain ⟨T, rfl⟩ : ∃ T : ∀ v, Largest (C v), T none = T₀ := ⟨Option.rec T₀ fun p => (H.largest _ (h p)).some, rfl⟩
-  obtain ⟨E, numbers : E.IsNumbers⟩ := H.numbers
-  choose w _ rot u _ atPrime using fun p : Nat.Primes => numbers.exists_product (T p) ((T p).localisation E) (h p)
-  have atReal : (ENNReal.ofReal (Spot.vol none) • (T none).disc.crossing).map w₀ = WeilReal.measure := by
-    simpa [Spot.vol, (T none).obeys.crossing_eq ((T _).line (h _)) ((T _).ne_top (h _))] using
-      Stated.map_real ((T _).line (h _)) (T _).bot w₀ u₀
-  have l (v : Spot) := (T v).localisation X
-  refine ⟨localMap (l none) w₀, fun p => localMap (l p) (w p), fun x => ?_, fun p x => ?_, fun p => ?_, ?_⟩
-  · obtain ⟨σ, rfl⟩ := w₀.surjective x
-    exact (pos_localMap (l none) w₀ σ).trans (Factors.pos_eq (u₀ σ)).symm
-  · obtain ⟨σ, rfl⟩ := (w p).surjective x
-    exact (pos_localMap (l p) (w p) σ).trans (Stated.pos_eq_deg (u p σ))
-  · refine ⟨(l p).o, (l p).above.isOver.2 (h p), fun x => ((l p).r ((w p).symm x)).2, fun z m => ?_⟩
-    obtain ⟨σ, e⟩ := (l p).surjective ⟨z, m⟩
-    exact ⟨w p σ, (localMap_apply (l p) (w p) σ).trans (congrArg Subtype.val e)⟩
-  intro Y X' q k base act κ B f m c one
-  have l' (v : Spot) := (T v).localisation X'
-  have key (v : Spot) : ∫⁻ y, f y ∂((l' v).B.measure v) =
-      ∫⁻ σ, f (q ((l v).r σ).1) ∂(ENNReal.ofReal v.vol • (T v).disc.crossing) := by
-    obtain ⟨g, e⟩ := conj_localisation (l' v) ((l v).e.comp k) (fun σ => q ((l v).r σ).1)
-      (fun a => by simp only [OpHom.comp_apply, base, (l v).base])
-      (fun σ a => by simp only [OpHom.comp_apply, (l v).equivariant, act])
-    refine (lintegral_localisation (l' v) (T v).disc v m one).trans (lintegral_congr fun σ => ?_)
-    exact ((congrArg f (e σ)).trans ((c _ _).trans (congrArg f (inv_mul_cancel_left _ _)))).symm
-  have S := B.splits (fun v => (l' v).above.isOver.2 (h v)) fun v => (l' v).B
-  unfold weil
-  refine (S.lintegral_eq m c).trans (tsum_congr fun v => (key v).trans ?_)
-  rcases v with _ | p
-  · exact lintegral_equiv w₀ atReal fun σ => f (q ((l none).r σ).1)
-  · exact lintegral_equiv (w p) (atPrime p) fun σ => f (q ((l p).r σ).1)
 
 end Maps
 
@@ -130,59 +75,3 @@ theorem exists_inclusion {N : Integers.Cover Θ Z} {M : Integers.Cover Θ Y} {q 
 
 end Worlds
 end QuaternionForms.Sig
-
-namespace QuaternionForms.Sig
-open Filter MeasureTheory
-open GaussianFoundations (Flow Lin World)
-
-structure HasFormula {L : Lin} [World L] {Θ : GaussianFoundations.Integers.Theta L} {Z : Flow} (N : GaussianFoundations.Integers.Cover Θ Z)
-    (ι : WeilReal →ₜ* Z) (j : ∀ p : Nat.Primes, WeilGroup p × S3 →ₜ* Z) : Prop where
-  pos_real : ∀ x, Z.pos (ι x) = WeilReal.pos x
-  pos_prime : ∀ (p : Nat.Primes) (x : WeilGroup p × S3), Z.pos (j p x) = WeilGroup.deg x.1 * Real.log p
-  stable : ∀ (p : Nat.Primes) (z z' : Z), LanglandsGroupTheory.IsFrobenius N p z → IsConj z z' → LanglandsGroupTheory.IsFrobenius N p z'
-  unramified : ∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [T2Space H] (f : Z →ₜ* H),
-    GaussianFoundations.Galois.NoSmallSubgroups H → ∀ᶠ p : Nat.Primes in cofinite, (∀ x, Z.pos (j p x) = 0 → f (j p x) = 1) ∧
-      ∃ x, Z.pos (j p x) = Real.log p ∧ ∀ z, LanglandsGroupTheory.IsFrobenius N p z → IsConj (f z) (f (j p x))
-  formula : ∀ V ∈ nhds (1 : Z), ∃ (Y : Flow) (_ : FiniteCoverTheory.Linear Y) (q : Z.Hom Y) (S : GaussianFoundations.Zeros.Spectrum Y) (κ : Measure Y),
-    (∀ z, q z = 1 → z ∈ V) ∧ S.Integral ∧ FiniteCoverTheory.Diffusion.Explicit S κ ∧
-      ∀ f : Y → ENNReal, Measurable f → (∀ x y, f (x * y) = f (y * x)) → f 1 = 0 → ∫⁻ y, f y ∂κ = weil ι j fun z => f (q z)
-
-end QuaternionForms.Sig
-
-namespace FiniteCoverTheory.Sig
-open GaussianFoundations GaussianFoundations.Integers Filter
-
-set_option maxHeartbeats 800000 in
-theorem hasFormula {L : Lin} [World L] [Integers.Large L] {Θ : Integers.Theta L} {Z : Flow} {N : Integers.Cover Θ Z}
-    (equipped : LanglandsGroupTheory.Equipped L) (absolute : LanglandsGroupTheory.IsAbsolute N) : ∃ ι j, QuaternionForms.Sig.HasFormula N ι j := by
-  obtain ⟨L', _, _, _, S, -, same, -⟩ := Join.exists_stage equipped absolute
-  have large := S.ground.large
-  obtain ⟨K, _, α, φ, h⟩ := QuaternionForms.exists_presentsCover S.Θ.cover
-  have integral := h.integral
-  obtain ⟨X, ψ, k, base⟩ := QuaternionForms.Sig.exists_extension h S.E.toCover
-  obtain ⟨ι, j, a, b, stab, parts⟩ := QuaternionForms.Sig.exists_maps (h.hypothesis S.ground.mainTheorems) X
-  refine ⟨ι, j, ⟨a, b, fun _ _ _ f c => f.of_isConj c, ?_, ?_⟩⟩
-  · intro H _ _ _ _ _ f lie
-    obtain ⟨_, _, R, κ, c, A⟩ := Infinity.exists_arithmetic k
-    filter_upwards [Infinity.ae_slice R c f lie, same.frobenius f lie] with p powers agree
-    obtain ⟨o, above, into, onto⟩ := stab p
-    obtain ⟨one, θ, m, e, cls⟩ := A.stabiliser f powers above
-    obtain ⟨x, rfl⟩ := onto θ m
-    refine ⟨fun y => one _ (into y), x, e, fun z frob => ?_⟩
-    obtain ⟨g, eq⟩ := agree z _ frob (LanglandsGroupTheory.isFrobenius_frob S.E.toCover p)
-    have eq' : f (LanglandsGroupTheory.frob S.E.toCover p) = f (g * z * g⁻¹) := eq
-    exact IsConj.trans (isConj_iff.2 ⟨f g, by rw [eq', map_mul, map_mul, map_inv]⟩) cls
-  intro V n
-  obtain ⟨Y₀, f, lie, small⟩ := exists_lie_hom n
-  obtain ⟨Y, linear, g, inj⟩ := exists_linear_of_lie lie
-  obtain ⟨M, r⟩ := Motives.GaloisCurveConstruction.exists_quotient S.E.toCover (.ofHom (g.comp f))
-  obtain ⟨X', ψ', k', base'⟩ := QuaternionForms.Sig.exists_extension h M
-  obtain ⟨i, square, act⟩ := QuaternionForms.Sig.exists_inclusion r k k' fun a => (base' a).trans (base a).symm
-  obtain ⟨_, _, R, κ, c, A⟩ := Infinity.exists_arithmetic k'
-  have U := FiniteCoverTheory.Main.coversHaveVanishingQuadraticPart.out R
-  obtain rfl := Infinity.crosses_unique c U.crosses fun _ fin => ⟨fin, rfl⟩
-  obtain ⟨Sp, gives, int⟩ := U.zeros
-  exact ⟨Y, linear, g.comp f, Sp, _, fun z e => small z (inj (e.trans (map_one g).symm)), int, U.explicit gives,
-    parts Y X' (fun z => g.comp f z) i square act _ A⟩
-
-end FiniteCoverTheory.Sig

@@ -150,10 +150,6 @@ theorem of_le (h : IsInt K α S W f) (l : K ≤ K') : IsInt K' α S W f := ⟨h.
 theorem const (s : 0 < S) (w : 0 < W) (c : x ∈ subfieldIntegers₃ K) : IsInt K α S W fun _ => x :=
   ⟨(polys_eq s w).ge (graded.const x zero_le_one), fun _ => c, mixed.const c.2⟩
 
-theorem monom (l : fldRange ≤ K) (a : α ∈ subfieldIntegers₃ K) (h : m ∈ triangle S W) : IsInt K α S W (monom α m) :=
-  ⟨monom_mem h, fun _ => mul_mem (pow_mem (sub_mem (intEmb_mem l _) (mul_mem a (intEmb_mem l _))) _) (pow_mem (intEmb_mem l _) _),
-    mixed.mul_mem (mixed.pow_mem (mixed.sub_mem (mixed.var 0) (mixed.mul_mem (mixed.const a.2) (mixed.var 1))) _) (mixed.pow_mem (mixed.var 1) _)⟩
-
 theorem mul (h : IsInt K α (d * S) (d * W) f) (k : IsInt K α (d' * S) (d' * W) g) (s : 0 < S) (w : 0 < W) (a : 0 < d) (b : 0 < d') :
     IsInt K α ((d + d') * S) ((d + d') * W) (f * g) :=
   ⟨(polys_mul_eq s w (add_pos a b)).ge (graded.mul ((polys_mul_eq s w a).le h.1) ((polys_mul_eq s w b).le k.1)),

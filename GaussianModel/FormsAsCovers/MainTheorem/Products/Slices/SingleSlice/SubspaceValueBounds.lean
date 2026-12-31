@@ -51,8 +51,6 @@ theorem step (c : Lat.Copy E E') (c' : Lat.Copy E' E'') {I} (a : (K.both K' E).D
 variable (h : Twin t g I I')
 include h
 
-theorem null : gap g I' (t.map g I) = 0 := gap_eq_zero.2 ⟨h.same.le, h.same.ge⟩
-
 protected theorem exc (k : Twin t g J J') : exc g I' J' = exc g I J := (h.same.exc k.same).trans (t.exc h.left k.left)
 
 protected theorem sup (k : Twin t g J J') : Twin t g (I ⊔ J) (I' ⊔ J') :=

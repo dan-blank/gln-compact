@@ -181,7 +181,4 @@ theorem exists_computes {X : α → ∀ n, Sys (Ω n)} (x : ∀ j, 𝓕.Over (X 
 theorem exists_frame {α : Type} [Countable α] {X : α → ∀ n, Sys (Ω n)} (x : ∀ j, 𝓕.Line (X j)) : ∃ T : 𝓕.Frame, ∀ j, T.Counts (X j) :=
   (exists_computes fun j => (x j).over).imp fun _ h j => (h j).counts (x j)
 
-theorem exists_frame_map (e : Changes 𝓕 𝓖) {α : Type} [Countable α] {X : α → ∀ n, Sys (Ω' n)} (x : ∀ j, 𝓖.Line (X j)) :
-    ∃ T : 𝓕.Frame, ∀ j, (T.map e).Counts (X j) := (exists_computes_map e fun j => (x j).over).imp fun _ h j => (h j).counts (x j)
-
 end Maass.Varieties

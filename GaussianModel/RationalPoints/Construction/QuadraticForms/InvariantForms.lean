@@ -95,7 +95,6 @@ def comap (f : ShiftEquivariantMap F E) : Form E →ₗ[ℝ] Form F where
 
 @[simp] theorem comap_apply (f : ShiftEquivariantMap F E) (x) : comap f g x = g (f x) := rfl
 @[simp] theorem comap_id : comap .id g = g := rfl
-theorem comap_comap (f : ShiftEquivariantMap F E) (k : ShiftEquivariantMap G F) : comap k (comap f g) = comap (f.comp k) g := rfl
 @[simp] theorem bil_comap (f : ShiftEquivariantMap F E) (x v) : (comap f g).bil x v = g.bil (f x) (f v) := by simp [bil_eq]
 
 def prod (k : Form F) : Form (E × F) := comap .fst g + comap .snd k
@@ -177,7 +176,6 @@ theorem norm_kappa_comm : ‖g.kappa x v‖ = ‖g.kappa v x‖ := by rw [← st
   rw [← e v, ← mul_rot, kappa_mul_right, kappa_mul_right, N.mul_rot]
 
 @[simp] theorem kappa_shift_right : g.kappa x (shift z v) = N.shift z (g.kappa x v) := by simp [shift_eq, N.shift_apply]
-theorem kappa_shift_left : g.kappa (shift z x) v = star (N.shift z (g.kappa v x)) := by rw [← star_kappa, kappa_shift_right]
 theorem eval_kappa : (g.kappa x v).eval z = g.bil (shift z x) v := by rw [N.eval, star_kappa, ← kappa_shift_right, τ_kappa, bil_comm]
 
 def kappaMap : ShiftEquivariantMap E S.N := ⟨g.kappa x, fun z v => g.kappa_shift_right x v z⟩

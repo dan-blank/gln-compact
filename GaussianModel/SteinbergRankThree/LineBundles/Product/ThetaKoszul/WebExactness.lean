@@ -10,13 +10,6 @@ variable [Datum] {σ : Scale} {K : Lin} [Tensor K] [ValuedField K] [AdicField σ
   [MeasureSpace H] [Group Γ] [MulAction Γ P] [MulAction Γ H] {p : Polarisation P Γ} {j k : Cocycle σ P Γ} {ρ τ : σ → H → P → ℝ≥0} {t v w : ℝ}
   [IsLamination P Γ H] {L : Label K P Γ H} {s : L.Fun}
 
-theorem mem_lat_of_exact [LinearOrder ι] {q : ι → L.End} (c : ∀ a b, Commute (q a) (q b))
-    (h : ∀ t, KosExact q fun S => L.lat (j * k ^ S.card) (bulk t * ρ * τ ^ S.card)) (m : s ∈ L.lat j (bulk t * ρ))
-    (e : ∀ a, q a s ∈ L.lat (j * k) (ρ * τ)) : s ∈ L.lat j ρ := by
-  obtain l | l := le_total t 0
-  · exact L.lat_bulk_le l m
-  simpa using (h t).mem (x := s) (h 0) (fun S x => by simpa only [mul_assoc] using fun m => L.lat_bulk_mono l m) c (by simpa) (by simpa)
-
 namespace BasePointFreeSections
 variable (W : BasePointFreeSections P Γ H)
 
@@ -40,10 +33,6 @@ theorem exact_pow (h : IsGood p j ρ) (pos : 0 < w) : KosExact (fun c => (W.sect
     fun S => L.lat (j * W.line.cocycle w ^ S.card) (ρ * W.line.weight w ^ S.card) := (W.exact L h fun _ => pos).congr fun S =>
   L.lat_congr (fun _ => (eventually_exponent_nat_mul S.card w).mono fun _ e => by ext; simp [e, pow_mul'])
     (.of_eq ((eventually_exponent_nat_mul S.card w).mono fun _ e => by simp [Line.weight, e, pow_mul']))
-
-theorem isometry (h : IsGood p j ρ) (pos : 0 < w) (m : s ∈ L.lat j (bulk t * ρ))
-    (e : ∀ c, (W.sect c).scalar L.toCuts w s ∈ L.lat (j * W.line.cocycle w) (ρ * W.line.weight w)) : s ∈ L.lat j ρ :=
-  mem_lat_of_exact (fun _ _ => Sect.commute _ _ pos pos) (fun t => W.exact_pow L (h.bulk t) pos) m e
 
 theorem onto (h : IsGood p j ρ) (pos : 0 < w) (l : W.m * w ≤ v) (m : s ∈ L.lat (j * W.line.cocycle (v + w)) (ρ * W.line.weight (v + w))) :
     ∃ y : Fin W.m → L.Fun, (∀ c, y c ∈ L.lat (j * W.line.cocycle v) (ρ * W.line.weight v)) ∧ ∑ c, (W.sect c).scalar L.toCuts w (y c) = s := by

@@ -115,9 +115,6 @@ theorem ValuedLimit.diagPoint_apply {L : Lin} [Tensor L] {t : I → Tests L} (V 
 
 variable {K : Lin} [Tensor K] [ValuedField K] {θ : I → ℝ} (f : Mat ι κ) (X : K.Sub ι)
 
-theorem ValuedProd.test_of_atTop (V : ValuedProd 𝒰 (fun _ => K) θ) (h : Tendsto θ 𝒰 atTop) (p : 0 < s := by positivity) :
-    test s f (V.lim fun _ => X) = rk (X.map f) := V.test_lim_eq ((tendsto_test_atTop f X).comp (h.const_mul_atTop p)) p
-
 theorem ValuedProd.test_of_zero (V : ValuedProd 𝒰 (fun _ => K) θ) (h : Tendsto θ 𝒰 (𝓝[>] 0)) (p : 0 < s := by positivity) :
     test s f (V.lim fun _ => X) = rk ((red X).map f) :=
   V.test_lim_eq ((tendsto_test_zero f X).comp (by simpa using TendstoNhdsWithinIoi.const_mul p h)) p

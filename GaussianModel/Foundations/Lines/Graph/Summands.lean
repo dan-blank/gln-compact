@@ -67,8 +67,6 @@ theorem mono_ae (h : s ≤ᵐ[G.μ] t) : G s ≤ G t := by
   have := G.mono (show s ⊆ t ∪ s \ t by grind)
   rwa [G.union, G.eq_bot_iff.2 (ae_le_set.1 h), sup_bot_eq] at this
 theorem congr_ae (h : s =ᵐ[G.μ] t) : G s = G t := (G.mono_ae h.le).antisymm (G.mono_ae h.symm.le)
-theorem finRank (h : Bornology.IsBounded s) : FinRank S (G s) := ⟨G.lies s, G.rank_eq s ▸ h.measure_lt_top.ne⟩
-
 theorem iSup_spanning (s : Set E) : ⨆ n, G (s ∩ spanningSets G.μ n) = G s := by
   rw [← G.iUnion, ← inter_iUnion, iUnion_spanningSets, inter_univ]
 theorem finRank_spanning (s : Set E) (n) : FinRank S (G (s ∩ spanningSets G.μ n)) :=
@@ -128,8 +126,6 @@ theorem splits_part (s t : Set E) (hs : MeasurableSet s := by borel) : G.Splits 
 theorem splits_of_le (l : Y ≤ G s) (hs : MeasurableSet s := by borel) : G.Splits s Y := ⟨hs, le_sup_of_le_left (le_inf le_rfl l)⟩
 theorem splits_of_lies (s : Set E) (Y : L) (hs : MeasurableSet s := by borel) (hY : Lies Sᶜ Y := by legs) : G.Splits s Y :=
   ⟨hs, (proj_le_self_iff (G.isCompl s)).1 (Exact.proj_le S (G.isCompl s).1 le_rfl)⟩
-theorem splits_bot (s : Set E) (hs : MeasurableSet s := by borel) : G.Splits s ⊥ := ⟨hs, bot_le⟩
-theorem splits_top (s : Set E) (hs : MeasurableSet s := by borel) : G.Splits s ⊤ := G.univ ▸ G.splits_part s _
 theorem respects_part (f : E → α) (t : Set E) (hf : Measurable f := by fun_prop) : G.Respects f (G t) :=
   fun _ h => G.splits_part _ _ (hf h)
 theorem respects_of_lies (f : E → α) (Y : L) (hf : Measurable f := by fun_prop) (hY : Lies Sᶜ Y := by legs) : G.Respects f Y :=
@@ -157,18 +153,8 @@ theorem inter (h : G.Splits s Y) (k : G.Splits t Y) : G.Splits (s ∩ t) Y := by
   · exact inf_le_inf inf_le_left (G.mono (by grind))
   · exact inf_le_inf_left _ (G.mono (by grind))
 theorem union (h : G.Splits s Y) (k : G.Splits t Y) : G.Splits (s ∪ t) Y := by simpa [compl_inter] using (h.compl.inter k.compl).compl
-theorem proj_mem₂ (h : G.Splits s Y) {x : ElementGroup L} (m : x ∈ Y) : pr (G.isCompl s h.measurable) x ∈ Y :=
-  mem_of_le (h.proj_le le_rfl) (projection_mem_proj _ m)
-theorem proj_comm_of_splits (h : G.Splits s C) (k : G.Splits s K) (c : IsCompl C K) (x : ElementGroup L) :
-    pr c (pr (G.isCompl s h.measurable) x) = pr (G.isCompl s h.measurable) (pr c x) :=
-  (proj_eq_iff₂ c).2 ⟨h.proj_mem₂ (Lines.proj_mem₂ c x), by rw [← map_sub]; exact k.proj_mem₂ (sub_proj_mem₂ c x)⟩
 theorem sup_inf (h : G.Splits s Y) (k : G.Splits s Z) : (Y ⊔ Z) ⊓ G s = Y ⊓ G s ⊔ Z ⊓ G s := by
   rw [← (h.sup k).proj_eq, proj_sup (G.isCompl s h.1), h.proj_eq, k.proj_eq]
-theorem iSup_inf {Y : ι → L} (h : ∀ n, G.Splits s (Y n)) : (⨆ n, Y n) ⊓ G s = ⨆ n, Y n ⊓ G s := by
-  rcases isEmpty_or_nonempty ι with _ | ⟨⟨n⟩⟩
-  · simp [iSup_of_empty]
-  rw [← (Splits.iSup h (h n).1).proj_eq, proj_iSup (G.isCompl s (h n).1)]
-  exact iSup_congr fun n => (h n).proj_eq
 theorem inf_mixed (h : G.Splits s Y) (k : G.Splits s Z) : Y ⊓ (G s ⊔ Z) = Y ⊓ G s ⊔ Y ⊓ Z := by
   refine ((h.inf ((G.splits_part s s h.1).sup k)).le.trans (sup_le_sup (inf_le_inf_right _ inf_le_left) ?_)).antisymm le_inf_sup
   have := k.compl.proj_le le_rfl
@@ -196,29 +182,6 @@ theorem le_part (h : G.Splits s V) (k : G.Splits s K) (d : Disjoint V K) (l : Y 
   (le_inf l m).trans (by simp [h.inf_mixed k, d.eq_bot])
 theorem proj_le_part (h : G.Splits s C) (k : G.Splits s K) (d : Disjoint C K) (l : Y ≤ G s) : proj C K Y ≤ G s :=
   h.le_part k d inf_le_right (inf_le_left.trans (sup_le_sup_right l _))
-theorem excess_union (h : G.Splits s Y) (k : G.Splits s Z) (U : Set Λ) (d : Disjoint s t) (l : S ⊆ U := by legs)
-    (hY : Lies U Y := by legs) (hZ : Lies U Z := by legs) :
-    excess U (Y ⊓ G (s ∪ t)) Z = excess U (Y ⊓ G s) Z + excess U (Y ⊓ G t) Z := by
-  have e : Y ⊓ G s ⊓ (Y ⊓ G t ⊔ Z) = Y ⊓ G s ⊓ Z := by
-    refine (le_inf inf_le_left (le_trans ?_ (k.proj_le le_rfl))).antisymm (inf_le_inf_left _ le_sup_right)
-    rw [proj, inf_comm, sup_comm]
-    exact inf_le_inf (sup_le_sup_left (inf_le_right.trans (G.mono d.subset_compl_left)) _) inf_le_right
-  rw [h.inf_union, excess_split' U Z (le_sup_right : Y ⊓ G t ≤ Y ⊓ G s ⊔ _), ← excess_self_inf U (X := Y ⊓ G s) (Y := Z), ← e,
-    excess_self_inf U, ← excess_sup_self U (X := Y ⊓ G s ⊔ _), sup_assoc, sup_left_idem, excess_sup_self U]
-theorem excess_iUnion {ι : Type} [Countable ι] {s : ι → Set E} (h : ∀ n, G.Splits (s n) Y) (k : ∀ n, G.Splits (s n) Z) (U : Set Λ)
-    (d : Pairwise fun m n => Disjoint (s m) (s n)) (l : S ⊆ U := by legs) (hY : Lies U Y := by legs) (hZ : Lies U Z := by legs) :
-    excess U (Y ⊓ G (⋃ n, s n)) Z = ∑' n, excess U (Y ⊓ G (s n)) Z := by
-  classical
-  have m : Monotone fun a : Finset ι => G (⋃ n ∈ a, s n) := fun a b l => G.mono (biUnion_subset_biUnion_left l)
-  rw [iUnion_eq_iUnion_finset, G.iUnion, inf_iSup_directed _ m.directed_le,
-    excess_iSup_left U (Monotone.directed_le fun a b l => inf_le_inf_left Y (m l)), ENNReal.tsum_eq_iSup_sum]
-  refine iSup_congr fun a => ?_
-  beta_reduce
-  induction a using Finset.induction with
-  | empty => simpa using excess_of_le U (bot_le (a := Z))
-  | insert n a o ih =>
-    rw [Finset.set_biUnion_insert, Finset.sum_insert o, ← ih]
-    exact (h n).excess_union (k n) U (disjoint_iUnion₂_right.2 fun m hm => d (by grind)) l hY hZ
 end Splits
 
 @[reducible] def sigma (Y : L) : MeasurableSpace E := ⟨(G.Splits · Y), ⟨.empty, by simp⟩, fun _ => .compl, fun _ => .iUnion⟩
@@ -237,8 +200,6 @@ theorem sup (h : G.Respects f Y) (k : G.Respects f Z) : G.Respects f (Y ⊔ Z) :
 theorem inf (h : G.Respects f Y) (k : G.Respects f Z) : G.Respects f (Y ⊓ Z) := fun _ hs => (h hs).inf (k hs)
 theorem iSup {Y : ι → L} (h : ∀ n, G.Respects f (Y n)) (hf : Measurable f := by fun_prop) : G.Respects f (⨆ n, Y n) :=
   fun _ hs => .iSup (h · hs) (hf hs)
-theorem iInf {Y : ι → L} (h : ∀ n, G.Respects f (Y n)) (hf : Measurable f := by fun_prop) : G.Respects f (⨅ n, Y n) :=
-  fun _ hs => .iInf (h · hs) (hf hs)
 theorem span (h : G.Respects f Y) (T : Set Λ) (K : L) (d : Disjoint S T := by legs) (hK : Lies T K := by legs) :
     G.Respects f (span T K Y) := fun s hs => .of_proj (h hs).1 (by
   rw [← span_proj (G.isCompl _ (h hs).1) hK]

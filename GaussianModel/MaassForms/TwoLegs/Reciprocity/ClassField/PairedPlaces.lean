@@ -191,15 +191,6 @@ theorem exists_exceptions (ℓ : ℝ) {ε : ℝ≥0∞} (e : 0 < ε) :
   · have : f _ = 1 := (small (h.1.1.ker.map f.1) fun _ ⟨z, m, e⟩ => e ▸ (ker z m).1).le ⟨_, k, rfl⟩
     simpa only [map_mul, map_inv, inv_mul_eq_one] using this
 
-theorem most_pairs (ℓ) : Tendsto (fun P => ∑ p ∈ primesIn ℓ P, .ofReal (Real.log p / p) *
-    (placesOver Θ.primes p).prod (placesOver Θ.primes p) {y | ¬ν.Swapped M p y.1 y.2}) atTop (𝓝 0) := ENNReal.tendsto_nhds_zero.2 fun ε e => by
-  obtain ⟨B, small, h⟩ := ν.exists_exceptions le two lie ℓ (ENNReal.half_pos e.ne')
-  refine small.mono fun P l => le_trans ?_ ((add_le_add l l).trans (ENNReal.add_halves ε).le)
-  simp only [window_apply, ← Finset.sum_add_distrib, ← mul_add]
-  refine Finset.sum_le_sum fun p _ => mul_le_mul' le_rfl <| le_trans (measure_mono fun y n => ?_)
-    ((measure_union_le ({v | (p, v) ∈ B} ×ˢ Set.univ) (Set.univ ×ˢ {v | (p, v) ∈ B})).trans (by simp))
-  by_contra k; simp at k; exact n (h p _ _ k.1 k.2)
-
 theorem most_partner {Q : PrimePlace L → Prop} (q : ∀ᶠ x in most Θ.primes, Q x) : ∀ᶠ x in most Θ.primes, ∀ 𝔭, x ∈ selecting Θ.primes div 𝔭 →
     ∃ w 𝔮, 𝔭 ≠ 𝔮 ∧ (x.1, w) ∈ selecting Θ.primes div 𝔮 ∧ Q (x.1, w) ∧ ν.Swapped M x.1 x.2 w := most_iff.1 fun ℓ => ENNReal.tendsto_nhds_zero.2 fun ε e => by
   have pos := ENNReal.half_pos (ENNReal.half_pos e.ne').ne'

@@ -51,12 +51,9 @@ namespace Problem
 @[simp] theorem translate_one : P.translate 1 = P := by ext : 1 <;> simp
 theorem translate_translate : (P.translate g).translate v = P.translate (v * g) := by simp [translate, mul_assoc]
 theorem scale_scale : (P.scale s w).scale a b = P.scale (a * s) (b * w) := by simp [scale, mul_assoc]
-theorem translate_scale : (P.scale a b).translate v = (P.translate v).scale a b := rfl
 @[simp] theorem translate_mk {i : DefaultSheet} : translate ⟨B, s, w, α⟩ v = ⟨v * B, s, w, α⟩ := rfl
 @[simp] theorem scale_mk {i : DefaultSheet} : scale ⟨B, s, w, α⟩ a b = ⟨B, a * s, b * w, α⟩ := rfl
 @[simp] theorem translate_ofPoint : (ofPoint g s w e).translate v = ofPoint (v * g) s w e := by simp [ofPoint, mul_assoc]
-
-theorem point_ofPoint : (ofPoint g s w e).point = g := by rw [point, ofPoint_B, ofPoint_s, ofPoint_w, ← inv_div s w, dil_inv, inv_mul_cancel_right]
 
 abbrev stretch (P : Problem) (a b : Leg) : Problem := on (P.sheet + (b / a).cls) (P.B * dil (b / a)) (a * P.s) (b * P.w) 0
 
@@ -196,10 +193,6 @@ theorem scale (n : Near h P Q) (t : Leg) : Near h (P.scale t t) (Q.scale t t) :=
 
 theorem unit_sq {i : DefaultSheet} (k) : Near 0 ⟨B, .unit k ^ 2 * s, w, α⟩ ⟨B, s, w, α⟩ := legs k (by rw [Leg.coe_mul, Leg.coe_pow, Leg.coe_unit, one_pow, one_mul]) (mul_assoc ..)
 
-theorem unit_dil (k) (x : s' = .unit k * s) (y : e' = e - (Leg.unit k).cls := by simp [Leg.unit, Pi.zero_def]) :
-    Near 0 (.on e' (B * (dil (.unit k))⁻¹) s' w 0) (.on e B s w 0) := by
-  simpa [x, y, Problem.stretch, dil_inv, sub_eq_add_neg] using stretch (P := .on e B s w 0) (a := .unit k) (a' := 1) (b := 1) (by simp [-posn_apply]) rfl
-
 theorem scale_of_beside (k : Beside h a b) : Near h (P.scale a a) (P.scale b b) := by
   obtain ⟨u, l⟩ := k
   refine zero_add h ▸ .trans (Q := P.scale (.unit u * a) (.unit u * a)) (.symm (legs u (by rw [mul_assoc, Leg.coe_mul, Leg.coe_unit, one_mul]) ?_)) ?_
@@ -216,10 +209,6 @@ namespace Problem
 theorem Bound.mono (h : P.Bound l) (le : l ≤ l') : P.Bound l' := let ⟨β, ℓ, a, b, c⟩ := h; ⟨β, ℓ, a, b, c.trans le⟩
 theorem Size.mono (h : P.Size l) (le : l ≤ l') : P.Size l' := let ⟨Q, n, b, z⟩ := h; ⟨Q, n, b.mono (mul_le_mul_of_nonneg_left le sizeConst_pos.le), z⟩
 theorem Size.congr (h : P.Size l) (n : Near 0 Q P) : Q.Size l := let ⟨R, m, b⟩ := h; ⟨R, by simpa using n.trans m, b⟩
-
-theorem nonempty_embedding : Nonempty (Qbar →+* ℂ) :=
-  have : Algebra.IsAlgebraic ℚ Qbar := AlgebraicClosure.isAlgebraic ℚ
-  ⟨(IsAlgClosed.lift : Qbar →ₐ[ℚ] ℂ).toRingHom⟩
 
 theorem exists_embedding (φ : Fld →+* ℂ) : ∃ σ : Qbar →+* ℂ, σ.comp datum.emb = φ :=
   letI := datum.emb.toAlgebra
@@ -276,34 +265,11 @@ theorem bound_ordinary {i : DefaultSheet} : Bound ⟨B, s, w, 0⟩ (s * log (2 +
 
 theorem size_ordinary : Size ⟨B, s, w, 0⟩ (s * log (2 + column B 1 / fldRoot (s / w)) + w * log (2 + column B 0 * fldRoot (s / w))) := bound_ordinary.size
 
-theorem size_column : (ofPoint g s w).Size (s * log (2 + column g 1) + w * log (2 + column g 0)) := by
-  obtain ⟨t, e, l, low⟩ : ∃ t : Leg, posn w.log = posn (t * s).log ∧ t.skew ≤ max 1 Leg.maxSkew ∧ IsBoundedSheet t.cls :=
-    ⟨.exp (posn (w.log - s.log)).lift, by simp [-posn_apply], le_max_of_le_right (Leg.skew_le_maxSkew (Leg.norm_lift_le _)), isBoundedSheet_lift _⟩
-  have n : ((t * s : Leg) : ℝ) = w := congrArg (exp ·.1) e.symm
-  have r : fldRoot (s / w) = (fldRoot t)⁻¹ := by rw [← n, Leg.coe_mul, div_mul_cancel_right₀ s.pos.ne', fldRoot, log_inv, neg_div, exp_neg]
-  have o := le_max_left 1 Leg.maxSkew
-  have := t.skew_pos
-  have := column_nonneg g 0
-  have := column_nonneg g 1
-  have := column_nonneg (g * dil t) 0
-  have := column_nonneg (g * dil t) 1
-  refine ⟨ofPoint g s (t * s), .near_ofPoint_of_position_eq rfl e, bound_ordinary.mono ?_, by simpa⟩
-  rw [n, r, mul_div_cancel_right]
-  grw [column_dil_zero, column_dil_one, l]
-  rw [div_inv_eq_mul, div_mul_cancel₀ _ (exp_ne_zero _), mul_inv_cancel_right₀ (exp_ne_zero _)]
-  grw [log_two_add_le o ‹_›, log_two_add_le o ‹_›, sizeConst]; linarith
-
 theorem log_two_add_size (g : G) : log (2 + size g) ≤ 2 * log (size g) := by
   have := two_le_size g
   rw [two_mul, ← log_mul (by positivity) (by positivity)]; gcongr 1; nlinarith
 
 theorem half_le_log_size (g : G) : 1 / 2 ≤ log (size g) := by linarith [log_two_gt_d9, log_le_log two_pos (two_le_size g)]
-
-theorem size_ofPoint : (ofPoint g s w).Size (2 * (s + w) * log (size g)) := by
-  have := column_nonneg g 0
-  have := column_nonneg g 1
-  refine size_column.mono ?_
-  grw [column_le, column_le, log_two_add_size]; linarith
 
 theorem one_le_root (l : (w : ℝ) ≤ s) : 1 ≤ fldRoot (s / w) := one_le_exp (div_nonneg (log_nonneg ((one_le_div w.pos).2 l)) (by positivity))
 

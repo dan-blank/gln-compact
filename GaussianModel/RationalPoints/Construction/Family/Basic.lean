@@ -88,23 +88,8 @@ protected theorem finsetInf {β : Type*} {s : Finset β} {F : β → X → L.Sub
   | empty => exact .const ⊤
   | cons b s _ ih => rw [Finset.forall_mem_cons] at h; simpa only [Finset.inf_cons] using h.1.inf (ih h.2)
 
-protected theorem finsetSup {β : Type*} {s : Finset β} {F : β → X → L.Sub ι} (h : ∀ b ∈ s, IsFamily (F b)) : IsFamily fun p => s.sup (F · p) := by
-  induction s using Finset.cons_induction with
-  | empty => exact .const ⊥
-  | cons b s _ ih => rw [Finset.forall_mem_cons] at h; simpa only [Finset.sup_cons] using h.1.sup (ih h.2)
-
 protected theorem inter {F : κ → X → L.Sub ι} (h : ∀ a, IsFamily (F a)) : IsFamily fun p => inter (F · p) := .finsetInf fun a _ => h a
-protected theorem pi {F : κ → X → L.Sub ι} (h : ∀ a, IsFamily (F a)) : IsFamily fun p => Lin.Sub.pi (F · p) := .inter fun a => (h a).comap _
-
-protected theorem sigma {ι : κ → Type} [∀ a, Finite (ι a)] {F : ∀ a, X → L.Sub (ι a)} (h : ∀ a, IsFamily (F a)) : IsFamily fun p => sigma (F · p) :=
-  .inter fun a => (h a).comap _
-
-protected theorem reindex (h : IsFamily F) (e : ι ≃ κ) : IsFamily fun p => (F p).reindex e := h.comap _
-protected theorem left (h : IsFamily F) : IsFamily fun p => (F p).left κ := .inter fun _ => h.comap _
-protected theorem right (h : IsFamily F) : IsFamily fun p => (F p).right κ := .pi fun _ => h
 protected theorem pow {F : X → L.Sub Unit} (h : IsFamily F) : IsFamily fun p => (F p).pow κ := .inter fun _ => h.comap _
-protected theorem tens {G : X → L.Sub κ} (h : IsFamily F) (h' : IsFamily G) : IsFamily fun p => (F p).tens (G p) := h.left.inf h'.right
-
 protected theorem comp (h : IsFamily F) {φ : X' → X} (m : Morphism φ) (s : φ.Surjective) : IsFamily fun p => F (φ p) := fun ε o =>
   let ⟨κ, _, N, _, a, d⟩ := h ε o; ⟨κ, ‹_›, N, _, a.comp m s, (m.general s).eventually d⟩
 
@@ -171,9 +156,5 @@ theorem excess_le_of_zariskiDense {G : X → L.Sub ι} {N : L.Sub κ} {A : X →
   grw [excess_le_dist₂, dist_comm, e]
 
 end GoodAt
-
-theorem IsFamily.exists_dense (h : IsFamily G) : ∃ S ∈ general X, ∀ {κ : Type} [Finite κ] (N : L.Sub κ) (A : X → Matrix ι κ k) (r : ℝ), Rational A →
-    ZDense {q ∈ S | exc (N.scalarMap₂ (A q)) (G q) ≤ r} → ∀ᶠ q in general X, exc (N.scalarMap₂ (A q)) (G q) ≤ r :=
-  ⟨_, h.goodAt, fun _ _ _ a d => (h.goodAt.and a).mono fun _ h => h.1.excess_le_of_zariskiDense h.2 d⟩
 
 end GaussianFoundations.Points.Construction

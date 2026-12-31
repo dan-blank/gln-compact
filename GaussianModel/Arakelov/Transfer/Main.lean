@@ -77,11 +77,4 @@ theorem eventually_colon (basis : 𝔉.IsBasis) (legs : ∀ t : ℝ, S.vol (S.un
   · generalize (D • S.units (u i) + h i) k = r at n ⊢; rify; grw [← hK k]; linarith [(abs_le.1 n).2]
   · exact n.trans_le (Int.ceil_le.2 (by push_cast; linarith [hK k]))
 
-theorem eventually_solutions (basis : 𝔉.IsBasis) (legs : ∀ t : ℝ, S.vol (S.units t) = t ^ card Λ) (m : J → S.Mark) (a : S.ι → ℝ) : ∀ᶠ b : ℕ in atTop,
-    ∀ {τ : Scale} {𝔽 : Type} [Ring 𝔽] [Norm 𝔽] [Neumann 𝔽] (ρ : Realisation τ γ 𝔽) (l) {g g' : τ → X.G} (P : Place Λ fun i => 𝔉.V (g i)) (Q : Place Λ fun i => 𝔉.V (g' i)) {Z : J → _},
-      HasRates g a → (∀ᶠ i in τ.𝒰, g' i = g i + b • e.degree fun k => (S.units (τ.N i) k : ℕ)) → (∀ j, IsMark ρ.legs l P Q (m j) (Z j)) →
-        (∀ j, Tendsto (fun i => (Module.finrank Qbar (ordinary 𝔉 (m j) (τ.N i) (g' i)) / τ.N i ^ card Λ : ℝ)) τ.𝒰 (𝓝 (rdim 𝔽 (Z j)))) ∧ ∀ {α : Type} [Fintype α] (f : J → α → F),
-          rdim 𝔽 (solutions (colon ρ.legs l P Q b ⊤) (fun j => colon ρ.legs l P Q b (Z j)) (ρ.coef <| f · ·)) = γ.dim (.range fun j => (m j, f j)) a :=
-  (eventually_colon basis legs m a).mono fun _ h _ _ _ _ _ ρ l _ _ P Q _ r e k => (h ρ l P Q r e k).imp_right And.right
-
 end Arakelov.Transfer

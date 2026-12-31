@@ -48,12 +48,4 @@ theorem isNilpotent_push [PerfectField k] {Φ : Map X X} (h : Φ.IsFrobenius q) 
   rw [← ord_O, push_ord_of_le Φ h.affine.out .of_finite]
   exact isNilpotent_ord_sub R (h.bundleOfRank p)
 
-theorem isNilpotent_push_frob {F : Type} [Field F] [Fintype F] [Algebra F k] {X₀ : Variety F} [X₀.Projective] [X₀.IsSmooth] (p : X₀.PureDim d) :
-    IsNilpotent (push (X₀.frob k) (1 : ClassSpace _ R) - (Fintype.card F ^ d : ℕ)) := by
-  let _ := Algebra.compHom R (algebraMap F k)
-  have c : (X₀.extendMap k).Changes (OpHom.id R).toRingHom := (ground_extend k X₀).changes _ fun _ => rfl
-  let T : ClassSpace X₀ R →+* ClassSpace (X₀.extend k) R := .mk' ⟨⟨change (X₀.extendMap k) (OpHom.id R).toRingHom, change_one c⟩, change_mul c⟩ (map_add (change _ _))
-  have := (isNilpotent_push R X₀.isFrobenius_qPowerFrobenius p).map T
-  rwa [map_sub, map_natCast, show T _ = _ from change_push c c X₀.qPowerFrobenius (X₀.frob k) (Map.extendMap_toExtend _).symm 1, change_one c] at this
-
 end GaussianCohomology.Weil

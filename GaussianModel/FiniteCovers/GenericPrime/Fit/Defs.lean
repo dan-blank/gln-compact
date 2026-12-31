@@ -15,8 +15,6 @@ def window (ξ : ℝ) : Finset Nat.Primes := (finite_window ξ (1 / 50)).toFinse
 
 @[simp] theorem mem_window {ξ q} : q ∈ window ξ ↔ q.1 % 4 = 1 ∧ |log q - ξ| < 1 / 50 := by simp [window]
 
-theorem of_mem_window {ξ q} (h : q ∈ window ξ) : q.1 % 4 = 1 ∧ |log q - ξ| ≤ 1 := (mem_window.1 h).imp id fun _ => by linarith
-
 variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} (P : Plane L Z) (S : Finset Nat.Primes) (Δ ε : ℝ)
 
 def MeanLE (f : PrimePlace L → ℝ) : Prop := ∃ δ : Nat.Primes → L.Place → ℝ, (∀ q ∈ S, Integrable (δ q) (placesOver P.D q)) ∧

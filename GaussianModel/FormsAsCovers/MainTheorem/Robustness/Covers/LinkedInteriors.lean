@@ -78,9 +78,6 @@ structure Keeps (θ : ℝ) (t t' : ℚ) (f : ℕ → X.F) : Prop where
   respects : ∀ᶠ q in E.T.𝒰, ∀ b ∈ Set.Icc (2 * c.T - A.y) (c.K - A.y),
     Respects (A.g q).p (A.R q) (2 * θ) ε ((t - A.x) • (A.r q).Q + b • (A.r q).Z) ((t' - A.x) • (A.r q).Q + b • (A.r q).Z) (ev^[7] (f (E.clock.term q.1)))
 
-theorem ratio_one (z : 0 ≤ θ) (l : t ≤ t') (q) : IsRatio (Y := X.self) (A.g q).u θ ((t' - t : ℝ) • (A.r q).Q) 0 (X.self.embed 1) 1 1 :=
-  ⟨Cvx.zero, show Cvx _ from ((A.g q).cu.smul z).congr, X.self.all.one le_rfl, X.self.all.one ((A.r q).pos (t' - t) 0 0 (by module) (sub_nonneg.2 (Rat.cast_le.2 l))).2, by simpa, by simpa⟩
-
 theorem row_add (t b : ℝ) (q) : (A.r q).row t b + (A.g q).h = (t - A.x) • (A.r q).Q + (b - A.y) • (A.r q).Z := by rw [A.polarisation_eq_neg_row]; module
 
 abbrev act (q) (s : X.self.Fn) := onFn 𝐉 (A.S q).ρ s

@@ -52,21 +52,5 @@ theorem inf_off (h : Matched F G R w X X') (o : On F.sitesᶜ Y) (o' : On G.site
 
 variable {k : Type} [Field k] [Module k L.M] [Scalars k L]
 
-omit [Sheaves L] [Places L] in
-private theorem matched_scalarMap_eq_map_snd {Q : L.Sub Unit} (f : Matrix κ ι k) (l : X ≤ Q.pow ι) : X.scalarMap₂ f = (X.prod (Q.pow κ) ⊓ (Lin.Map.ofMatrix f).graph).map .snd := by
-  ext y; rw [mem_map_snd, mem_scalarMap]
-  refine exists_congr fun x => ?_
-  have m := fun h : x ∈ X => pow_le_scalarComap f Q (l h)
-  simp [Lin.Sub.Rel, Lin.Map.mem_graph] at m ⊢; rintro rfl; exact m
-
-theorem matched_scalarMap (h : Matched F G R w X X') (f : Matrix κ ι k) : Matched F G R w (X.scalarMap₂ f) (X'.scalarMap₂ f) := by
-  convert ((h.prod top).inf_off ((On _).hasMap_ofMatrix f) ((On _).hasMap_ofMatrix f)).map .snd using 1
-  exacts [matched_scalarMap_eq_map_snd f h.le.1, matched_scalarMap_eq_map_snd f h.le.2]
-
-theorem inf_kcomap {Y Y' : L.Sub κ} (h : Matched F G R w X X') (m : Matched F G R w Y Y') (f : Matrix κ ι k) :
-    Matched F G R w (X ⊓ Y.scalarComap f) (X' ⊓ Y'.scalarComap f) := by
-  convert ((h.prod m).inf_off ((On _).hasMap_ofMatrix f) ((On _).hasMap_ofMatrix f)).map .fst using 1 <;>
-    (ext; rw [mem_map_fst]; simp [Lin.Sub.Rel, Lin.Map.mem_graph])
-
 end Matched
 end GaussianFoundations.Points

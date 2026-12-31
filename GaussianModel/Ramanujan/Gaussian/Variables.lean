@@ -45,8 +45,6 @@ instance instFinite [Finite Ω] : Finite (Var Ω) :=
 
 theorem of_le_of {k : Ω → α} {k' : Ω → β} : of k ≤ of k' ↔ k.FactorsThrough k' := by simp [le_def, FactorsThrough]
 
-theorem of_eq_of {k : Ω → α} {k' : Ω → β} : of k = of k' ↔ ∀ x y, k x = k y ↔ k' x = k' y := by simp [Var.ext_iff]
-
 theorem of_sup_of (k : Ω → α) (k' : Ω → β) : of k ⊔ of k' = of fun x => (k x, k' x) := by ext; simp
 
 @[simp] theorem of_const (a : α) : of (fun _ : Ω => a) = ⊥ := by ext; simp
@@ -105,10 +103,6 @@ theorem H_sup_le (P Q : Var Ω) : (P ⊔ Q).H ≤ P.H + Q.H := (H_sup P Q).trans
 theorem H_sup_add_le (h : R ≤ P) (h' : R ≤ Q) : (P ⊔ Q).H + R.H ≤ P.H + Q.H := by
   have := ent_le_info (c := R.val) (k := P.val) (k' := Q.val) (fun x y => le_def.1 h x y) fun x y => le_def.1 h' x y
   rw [info_eq, ← H_sup] at this; unfold H at *; linarith
-
-theorem eq_of_le_of_H_le (h : P ≤ Q) (e : Q.H ≤ P.H) : P = Q := by
-  suffices z : given Q.val P.val = 0 from h.antisymm (le_def.2 fun _ _ e => given_eq_zero.1 z e)
-  rw [given_eq, of_val, of_val, sup_eq_left.2 h]; linarith [H_mono h]
 
 theorem H_comap {f : Ω' → Ω} (h : Uniform f) (P : Var Ω) : (P.comap f).H = P.H := by rw [comap, H_of, h.ent_eq]; rfl
 

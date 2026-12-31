@@ -103,8 +103,6 @@ theorem _root_.GaussianFoundations.Points.IsForm.mem_sec {d} (h : IsForm d f) : 
     rw [diagonal_single]
     exact (s.smul (div_mem_stalk (.y j) (((IsForm.pen j a).pow 2).cast (by simp)) n)).congr ((s.near n).mono fun q z => div_mul_cancel₀ _ z)
 
-theorem generated_diagonal (d) : (diagonal X d).Generated := fun p => let ⟨f, h, e⟩ := IsForm.exists_eq_one d p; ⟨f, h.mem_sec, by simp [e]⟩
-
 theorem chart_mem {φ : X → σ → M k} (m : ∀ l, Morphism (φ · l)) (c) : (fun p => chart c (φ p)) ∈ (∏ l, ofMap (φ · l)).sec :=
   mem_cast (prod_mem fun l _ => pencil_comp_mem _ (c l) (m l)) rfl fun p => (chart_eq c (φ p)).symm
 

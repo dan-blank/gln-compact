@@ -97,7 +97,6 @@ def e : AddChar p.K Circle := Automorphic.Tate.psi.compAddMonoidHom p.single.toA
 
 def unit : p.Kˣ →* Idele E := Units.map (byOne p.single)
 
-theorem e_apply (a) : p.e a = Automorphic.Tate.psi (p.single a) := rfl
 @[fun_prop] theorem continuous_e : Continuous p.e := Automorphic.Tate.continuous_psi.comp p.continuous_single
 
 @[fun_prop] theorem continuous_unit : Continuous p.unit :=

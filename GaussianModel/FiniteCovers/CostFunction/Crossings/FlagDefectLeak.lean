@@ -49,9 +49,6 @@ variable {g g' Y} in
 theorem crossingFlagDefectLeak_congr (e : ∀ p ∈ X.S, g p • Y = g' p • Y) : X.crossingFlagDefectLeak g Y = X.crossingFlagDefectLeak g' Y :=
   integral_congr_ae (.of_forall fun t => X.mean_congr fun p m => by rw [← gate_smul_apply, e p m, gate_smul_apply])
 
-theorem defect_leak_one_mem_Icc_le : X.crossingFlagDefectLeak 1 Y ≤ X.crossingFlagDefectLeak g Y := (X.integrates_spill ..).le (X.integrates_spill ..) fun t =>
-  X.mean_mono fun p m => by simpa [beyond] using X.beyond_nonneg (g p • Y t).1 (Y t).1 m
-
 theorem crossingFlagDefectLeak_inv : X.crossingFlagDefectLeak g⁻¹ Y = X.crossingFlagDefectLeak g Y :=
   integral_congr_ae (.of_forall fun t => X.mean_congr fun p m => by rw [← X.span_gate_smul m (g p), span_comm]; simp)
 

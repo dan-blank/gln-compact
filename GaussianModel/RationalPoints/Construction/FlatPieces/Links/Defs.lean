@@ -121,9 +121,6 @@ def gr : Flag.Map ((Fam (s.Pt k) L).Sub s.ι) (s.Graded k ρ) :=
 
 @[simp] theorem val_gr (X) : (s.gr k ρ X).1 = (s.layout k).grade ρ X := rfl
 
-theorem grades : Grades univ (fun _ => 1) (s.gr k) :=
-  ⟨by simp, fun X => by simp only [rk_eq, val_gr, one_mul]; simp only [← below_inf_upper]; exact sum_rk_partial (s.sup_upper k) X⟩
-
 def F₁ : Flag (s.Graded k ρ) := ((s.h.F.map (powMap s.ι)).map (.ofEmb (Fam.const (s.Pt k)))).map (s.gr k ρ)
 
 theorem val_F₁ (u) : (s.F₁ k ρ u).1 = (s.layout k).grade ρ (Fam.const _ ((s.h.F u).pow s.ι)) := rfl

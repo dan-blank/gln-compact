@@ -54,9 +54,6 @@ def emb : SitedFieldEmbedding (k N) (k N') := j.exists_emb.choose
 theorem emb_image (f : Matrix ι κ N) : j.emb (image f) = image (f.map j) := j.exists_emb.choose_spec f
 theorem proj_emb (A : (k N).Sub ι) : proj (j.emb A) = (proj A).map j := by rw [← proj_image_map, ← emb_image, image_proj]
 @[simp] theorem projection_emb (A : Sp N) : pr (j.emb A) = j (pr A) := congrFun₂ (j.proj_emb A) () ()
-theorem emb_im (x : N) : j.emb (im x) = im (j x) := by simpa [image_unit] using j.emb_image (of fun _ _ : Unit => x)
-theorem emb_smul (x : N) (A : Sp N) : j.emb (x • A) = j x • j.emb A := by simp [smul_def, emb_im]
-
 end Embeds
 
 variable [Constants N] [Constants N']
@@ -125,9 +122,6 @@ theorem val_const [Finite ι] (A : (k N).Sub ι) : K.HasVal (K.const A) fun _ =>
 @[simp] theorem along_const [Functions 𝓕'] [Finite ι] (K' : FunctionField N 𝓕') (p c h) (A : (k N).Sub ι) :
     K.along K' p c h (K.const A) = K'.const A :=
   ((K.val_along ..).eq_iff (K'.val_const _)).2 ((Rational.tendsto_cocountable c).eventually (K.val_const A))
-
-theorem along_graph [Functions 𝓕'] (K' : FunctionField N 𝓕') (p c h) {φ} (m : φ ∈ 𝓕) : K.along K' p c h (K.graph φ) = K'.graph (φ ∘ p) :=
-  ((K.val_along ..).eq_iff (K'.val_graph (h φ m))).2 ((Rational.tendsto_cocountable c).eventually (K.val_graph m))
 
 end FunctionField
 end GaussianFoundations.Existence

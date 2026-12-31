@@ -84,9 +84,4 @@ theorem IsCountable.le_span (c : P.IsCountable) (h : P ≤ C.span A) : ∃ D ≤
 theorem IsCountable.isSeparable (c : P.IsCountable) (ι : Type) [Finite ι] : TopologicalSpace.IsSeparable {X : L.Sub ι | P.closure X} :=
   (c ι).isSeparable.closure
 
-theorem span_dense [TopologicalSpace G] {H : Type*} {e : H → G} {A : G → L.Sub ι} (d : DenseRange e) (c : Continuous A) :
-    (C.span fun h => A (e h)) = C.span A :=
-  (span_comp_le (A := A) e).antisymm <| span_le_span fun g =>
-    d.induction_on (p := fun g => C.span (fun h => A (e h)) (A g)) g ((closed_span _ _ ι).preimage c) (C.span_self fun h => A (e h))
-
 end GaussianFoundations.Class

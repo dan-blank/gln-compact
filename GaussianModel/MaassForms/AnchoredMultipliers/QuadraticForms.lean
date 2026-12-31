@@ -26,8 +26,6 @@ def pairing : ℝ := q (axis v) + q (axis w) + 2 * s * coeff q v w
 
 def Unmixed (kind : V → Bool) (q : Form V) : Prop := ∀ v w, kind v ≠ kind w → coeff q v w = 0
 
-theorem coeff_comm : coeff q v w = coeff q w v := by rw [coeff, coeff, QuadraticMap.polar_comm]
-
 @[simp] theorem coeff_self : coeff q v v = q (axis v) := by simp [coeff, QuadraticMap.polar_self]
 
 @[simp] theorem coeff_add : coeff (q + q') v w = coeff q v w + coeff q' v w := by simp [coeff, QuadraticMap.polar]; ring
@@ -43,14 +41,6 @@ theorem coeff_comm : coeff q v w = coeff q w v := by rw [coeff, coeff, Quadratic
 
 theorem apply_two (a b : ℝ) : q (a • axis v + b • axis w) = a ^ 2 * q (axis v) + b ^ 2 * q (axis w) + 2 * a * b * coeff q v w := by
   rw [QuadraticMap.map_add q, q.polar_smul_left, q.polar_smul_right, q.map_smul, q.map_smul, coeff]; simp only [smul_eq_mul]; ring
-
-theorem apply_eq_sum [Fintype V] (ζ : V → ℝ) : q ζ = ∑ v, ∑ w, ζ v * ζ w * coeff q v w := by
-  have e : ζ = ∑ v, ζ v • axis v := by ext; simp [Pi.single_apply]
-  have : q ζ = q.polarBilin ζ ζ / 2 := by simp [QuadraticMap.polar_self]
-  rw [this]; conv_lhs => rw [e]
-  simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_div]
-  refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun w _ => ?_
-  rw [coeff_comm, coeff, QuadraticMap.polarBilin_apply_apply]; ring
 
 theorem pairing_eq : pairing q v w s = (1 + s) / 2 * q (axis v + axis w) + (1 - s) / 2 * q (axis v - axis w) := by
   have a := apply_two q v w 1 1; have b := apply_two q v w 1 (-1)

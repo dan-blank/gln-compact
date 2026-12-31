@@ -72,9 +72,6 @@ variable (R : Recurrence F)
 variable (Fr φ) in
 def Represents (σ : Y) : Prop := ∀ f, R.Holds Fr f → ∫ y, φ y * f y = f σ
 
-theorem Represents.far {R : Recurrence F} {σ} {w : Weights} (h : Represents Fr φ R σ) (r : ∀ f, R.Holds Fr f → w.Recovers f) (c : Continuous φ) (k : HasCompactSupport φ) (L) :
-    Represents Fr (w.far L φ) R σ := fun f m => ((r f m).integral_far m.1 c k L).trans (h f m)
-
 variable (h : IsDense A) (cheb : IsChebotarev Fr) (lie : Y.Lie)
 include h cheb lie
 
@@ -83,21 +80,5 @@ theorem IsDense.exists_represents (σ) : ∃ ψ ∈ A, Represents Fr ψ R σ := 
   obtain ⟨φ, ⟨_, l⟩, k, -, -, eq⟩ := R.exists_profile cheb lie univ_mem
   obtain ⟨_, -, near⟩ := h.exists_moments (R.solutions Fr) (fun _ m => m.1) (continuous_shift l.continuous σ) (compact_shift k σ)
   exact (near 1 one_pos).imp fun ψ h => ⟨h.1, fun f m => (h.2.2.2 f m).trans (eq f σ m)⟩
-
-theorem IsDense.isSmall {b : Place F → ℝ} {B} (le : ∀ v, |b v| ≤ B) (w : Weights) {𝒰 : Filter ℝ} [𝒰.NeBot] (top : 𝒰 ≤ atTop)
-    (small : ∀ σ, ∀ ψ ∈ A, Represents Fr ψ R σ → ∀ᶠ L in 𝒰, mean Fr b (w.far L ψ) ≤ 1 / 4) : IsSmall b := by
-  have := R.finiteDimensional_solutions cheb lie
-  obtain ⟨φ, ⟨_, l⟩, k, -, one, eq⟩ := R.exists_profile cheb lie univ_mem
-  refine fun _ => ⟨Y, Fr, w, φ, 𝒰, cheb.1, l.continuous, k, one, ‹_›, top, fun σ _ => ?_⟩
-  have c := continuous_shift l.continuous σ
-  obtain ⟨r, slab, near⟩ := h.exists_moments (R.solutions Fr) (fun _ m => m.1) c (compact_shift k σ)
-  obtain ⟨η, p, sum⟩ := w.small (ε := 1 / 12) (by simp)
-  obtain ⟨δ, p, close⟩ := (mean_near cheb.1 le r p).exists_gt
-  obtain ⟨ψ, m, s, near, same⟩ := near δ p
-  filter_upwards [top (eventually_all.2 fun j => (w.tendsto_position j).eventually close), small σ ψ m fun f m => (same f m).trans (eq f σ m)] with L close l
-  have := sum L _ fun j => close j (h.1 m).1 c s slab near
-  simp only [mul_sub, Finset.sum_sub_distrib] at this
-  rw [← mean_far cheb.1 w (h.1 m).1 (h.1 m).2, ← mean_far cheb.1 w c (compact_shift k σ), abs_lt] at this
-  linarith
 
 end FormsAsCovers.Summit.Fibres

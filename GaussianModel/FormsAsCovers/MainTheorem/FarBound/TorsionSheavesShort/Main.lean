@@ -123,17 +123,4 @@ theorem on_normalised {s a : ℝ} {S : Scale X} {l D W} (a0 : 0 ≤ a) (small : 
   refine ⟨x, x0, mono (smul h _) (le_of_eq ?_)⟩
   rw [abs_of_pos (by positivity), primeClassSize, ← e, List.length_map, mul_left_comm, ← mul_pow, ← Real.exp_add]; simp
 
-theorem exists_infinite (sound : IsSound w) (middle : IsMiddle w mid) (h : HasPoints w mid) : ∃ e : ℕ, ∀ᶠ x in heavy w, letI s : ℝ := x.1
-    x.2.fits.family.HasDeepNormOnLayer (test w s ((C.bandData.plan w.σ w.l w.spare).classes s) (spare w s) x.2) (fun _ => ∅) (core w s (spare w s) (depth s) ⊓ C.fast ∘ w.σ) (s ^ e) := by
-  obtain ⟨U, cU, j, B, one, A, pos, e, h⟩ := h.infinite sound middle
-  refine ⟨e + 1, (eventually_scaleFilter_iff w).2 ⟨U, cU, ?_⟩⟩
-  filter_upwards [h, eventually_depthError_le w one one_pos j, Eventually.ratCast_atTop ((eventually_ge_atTop (1 : ℝ)).and (eventually_ge_atTop (2 ^ w.l.length * (2 * A))))]
-    with s h ⟨l, eq, late, le⟩ ⟨s1, large⟩
-  filter_upwards [h, eventually_stocks sound s] with S h has fixed heavy
-  have big : 1 ≤ (s : ℝ) ^ e * primeClassSize w s := one_le_mul_of_one_le_of_one_le (one_le_pow₀ s1)
-    (one_le_pow₀ (Real.one_le_exp (by nlinarith only [s1, show (3 : ℝ) ≤ frank G.n from mod_cast G.rank])))
-  refine eq ▸ (on_normalised (a := 2 * A * s ^ e) (by positivity) (fun _ _ => False.elim) (S.fits.family.inf_mem (has.core (fun _ => id) _) has.fast)
-    fun k eq => (h fixed heavy ⟨k, eq⟩ l late).mono ?_).mono (by rw [← mul_assoc, pow_succ' _ e]; gcongr)
-  grw [le, (Real.exp_le_one_iff.2 (by linarith)).trans big]; exact le_of_eq (by ring)
-
 end FormsAsCovers.Summit.Far.Short

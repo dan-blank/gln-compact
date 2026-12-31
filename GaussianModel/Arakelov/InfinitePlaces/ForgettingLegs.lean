@@ -80,8 +80,6 @@ theorem down_of {Y : ∀ j, Submodule Eᵐᵒᵖ (Row E ν σ (b j))} (h : IsSub
   refine (Shadow.of this {_p | A}).of_eq fun j => Submodule.ext fun x => .trans (.and ((Submodule.mem_map_equiv _).trans (by simp [widen]; rfl)) ?_) (mem_copies.trans forall_and).symm
   exact ⟨fun h _ _ => h (_, _), fun h p a => (h (p.2.2 ∘ .inl) (p.2.1, p.2.2 ∘ .inr) a).trans_eq (congrArg (fun c => v (x (p.1, p.2.1, c)).unop) (Sum.elim_comp_inl_inr _))⟩
 
-theorem acts_of {A : ∀ j, Matrix (ν × (σ → Fin (b j))) _ Eᵐᵒᵖ} (h : (spread <| A ·) ∈ ops 𝔉.ℱ) : 𝔉.Acts fun j => (A j).vecMulLinear.restrictScalars _ := ⟨_, h, fun _ => Transfer.sliced_spread _⟩
-
 end Fall
 
 variable {U : Ruler} {𝔖 : Scene J (Spare ⊕ σ) U}

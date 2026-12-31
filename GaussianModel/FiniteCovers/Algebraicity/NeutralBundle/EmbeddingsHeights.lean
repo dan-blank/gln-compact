@@ -65,9 +65,6 @@ theorem map_ind_of_isSpec (h : GaussianFoundations.Flag.Map.IsSpec f) (X : L) : 
 theorem map_smul_of_isSpec (h : GaussianFoundations.Flag.Map.IsSpec f) (a : ℝ) (y : GaussianFoundations.Flag L) : GaussianFoundations.Flag.map ((a : ℝ) • y) f = ((a : ℝ) • GaussianFoundations.Flag.map y f) :=
   GaussianFoundations.Flag.map_smul y _ a
 
-theorem map_clip_of_isSpec (h : GaussianFoundations.Flag.Map.IsSpec f) (y : GaussianFoundations.Flag L) (a b : ℝ) : GaussianFoundations.Flag.map (clip y a b) f = clip (GaussianFoundations.Flag.map y f) a b :=
-  map_clip f y a b
-
 theorem map_shift_of_isSpec (h : GaussianFoundations.Flag.Map.IsSpec f) (y : GaussianFoundations.Flag L) (a : ℝ) : GaussianFoundations.Flag.map (GaussianFoundations.Flag.shift y a) f = GaussianFoundations.Flag.shift (GaussianFoundations.Flag.map y f) a :=
   GaussianFoundations.Flag.map_shift y _ a
 

@@ -18,8 +18,6 @@ theorem std_add : std R (c + d) = std R c + std R d := additive_of_pair (by simp
 theorem std_smul {t : ℝ} (p : 0 ≤ t) : std R (t • c) = t • std R c := (linear_of_pair (dotProductBilin ℝ ℝ) (pair_std R)).2 t p c
 theorem rk_std {v} (p : 0 < v) (e : ∑ i, c i ^ 2 = v) (t) : rk (std R c t) = tail (t / √v) :=
   rk_of_law p (by rw [std, R.law_q, Finsupp.sum_embDomain, Finsupp.sum_fintype] <;> simp [e]) t
-theorem on_std {S : Set ι} (h : ∀ i, c i ≠ 0 → i ∈ S) (t) : On (place.trans R.site '' S) (std R c t) :=
-  On.mono (R.on_q _ t) (by simpa [Set.subset_def] using h)
 end
 
 def bit (z : ZMod (2 ^ T)) (l : Fin T) : Fin 2 := finTwoEquiv.symm (z.val.testBit l)

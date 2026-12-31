@@ -77,8 +77,6 @@ theorem row_eq (h : X.Near U Q) : row Y U = pads Y Q := le_antisymm (iSup₂_le 
 
 theorem Rk_row (c : IsConvex D) : Rk (row Y D) ⊥ = .ofReal (X.vol D) := let ⟨_, h⟩ := X.exists_near c; row_eq Y h ▸ Rk_pads Y h
 
-theorem saturated_row (c : IsConvex D) : Saturated (row Y D) := let ⟨_, h⟩ := X.exists_near c; row_eq Y h ▸ Ambient.saturated_lim _
-
 theorem row_mono (c : IsConvex V) (l : U ≤ V) : row Y U ≤ row Y V := let ⟨_, h⟩ := X.exists_near c; iSup₂_le fun _ k => row_eq Y h ▸ pads_le Y k h l
 
 theorem eventually_absorbs {K F E : Type} [OpField K] [OpField F] [Consts K F] [HasPoints K F] [AddCommGroup E] [Module ℚ E] (A : Chart K F E d) {N V} (n : IsPolytope N)

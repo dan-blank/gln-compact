@@ -59,12 +59,6 @@ theorem of_copy (hX : Lies (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) (hd : Disjoi
   have := inter hX (e ▸ copy hX hg)
   rwa [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
 
-theorem of_copies (hX : Lies (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) (hh : ∀ s ∈ S, h s = s) (hd : Disjoint (g '' T) (h '' T))
-    (e : move g X = move h X) : Lies S X := by
-  have := inter (copy hX hg) (e ▸ copy hX hh)
-  rw [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
-  rwa [move_inj.1 (fixed this hg)] at this
-
 protected theorem twist (hX : Lies S X) (t) : Lies S (twist t X) := by simpa
 protected theorem span : Lies S X → On S (span X) := fun ⟨T, l, c, e⟩ => ⟨T, l, c, fun g f => by rw [← span_move, e g f]⟩
 protected theorem fib : Lies S X → On S (fib X) := fun ⟨T, l, c, e⟩ => ⟨T, l, c, fun g f => by rw [← fib_move, e g f]⟩

@@ -48,9 +48,6 @@ end
 
 variable {n N : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {X : Type} [Divisors X] {pr : X → Pair n} {υ : X → ℝ}
 
-theorem weight_smul [NeZero N] (c : ℂ) (φ : GA (frank n) (Fld n) → ℂ) (χ : ℝ → ℂ) : weight N (c • φ) χ = weight N φ (c * χ ·) := by
-  ext z; simp only [weight, Tests.Cusp.value, Function.extend]; congr 1; split_ifs <;> simp; ring
-
 theorem isHomogeneous_thom {P : Type} {Y : Tests.Space P} {k z ξ η Θ} (h : Near.IsThom Y k z ξ η Θ) : Θ.IsHomogeneous (k - 1) := by
   obtain ⟨γ, -, deg, rfl⟩ := h
   refine .add (.sum _ _ _ fun i m => ?_) deg.rename_isHomogeneous
@@ -84,12 +81,6 @@ structure AreBandCutoffProfiles (η : ℝ) (ψ ρ : ℝ → ℝ) : Prop where
   one (t) : |t| ≤ η → ρ t = 1
   wide (t) : ρ t ≠ 0 → |t| ≤ 2 * η
 
-variable (pr) in
-structure IsTransform (ψ : ℝ → ℝ) (N d : ℕ) (V : X → ℝ) : Prop where
-  concave : IsConvex (-V)
-  order : ∃ M M' : ℝ, ∀ p, letI c := (pr p).det
-    Pole.IsOrder c ψ M (4 * V p + (M * c.mirror.z + M' * c.z + c.zp N + c.zp d)) ∨ V p = 0 ∧ ∀ f, c.G f = 0
-
 variable (pr υ) in
 structure IsClass (C : ℕ) (L B : ℝ) (τ W D Z : X → ℝ) (ζ : ℕ → Tests.Poly X) : Prop where
   basic : IsBasic (fun p => (pr p).det) υ Z
@@ -97,12 +88,6 @@ structure IsClass (C : ℕ) (L B : ℝ) (τ W D Z : X → ℝ) (ζ : ℕ → Tes
   depth : IsDivisor τ
   near : ∃ (F : Setup (whole X)) (π : _) (u : Unit → _), F.z = (fun p => (pr p).chain.z) ∧ F.C = C ∧ IsNear F τ W D u π L B ζ ∧
     ∀ v ∈ {F.z, W ⊔ 0, D} ∪ Set.range u, (whole X).Dominates Z v
-
-noncomputable def halfPoint (υ V : X → ℝ) : X → ℝ := υ ⊓ ((2⁻¹ : ℝ) • V ⊓ V)
-
-variable (pr) in
-def IsSmallOnWall (C : ℕ) (L : ℝ) (τ W D Z E : X → ℝ) (ζ : ℕ → Tests.Poly X) : Prop := ∃ (F : Setup (whole X)) (u : _), F.z = (fun p => (pr p).chain.z) ∧ F.C = C ∧
-  Wall.HasWalls F τ W D L ζ u E ∧ ∀ v ∈ {F.z, W ⊔ 0, D} ∪ Set.range fun _ : Unit => u, (whole X).Dominates Z v
 
 variable (pr N) in
 abbrev FiniteCharts := Charts {p | (pr p).chain.z = 0} (fun p => (pr p).chain) (fun p => graph (pr p).det) N
@@ -127,90 +112,6 @@ theorem IsSmoothCusp.tame {μ φ} (h : IsSmoothCusp ι N μ φ) : IsTame N φ :=
   obtain ⟨_, l, k⟩ := h.level
   obtain ⟨F, rfl⟩ := h.cusp.exists_bounded
   exact (IsTame.of_orbits e h.cusp (fun x m => DFunLike.ext _ _ (k x m)) h.decays fun x => (h.character x).imp fun _ => And.left).mono l
-
-include hi two e in
-set_option maxHeartbeats 800000 in
-theorem exists_class (rank : 2 ≤ frank n) (h : IsFamily pr) (unit : υ ∈ units X) {P : Type} [Divisors P] {pr' : P → Pair n} (h' : IsFamily pr') :
-    ∀ᶠ N in atTop, ∀ [NeZero N] {μ φ}, IsSmoothCusp ι N μ φ → IsAllowed ι μ φ → ∀ (K : FiniteCharts N pr) (K' : FiniteCharts N pr'),
-      ∃ d ≠ 0, ∃ W M, IsDivisor W ∧ IsQuarter pr N d M W ∧ ∀ᶠ η in 𝓝[>] 0, ∀ {ψ ρ}, AreBandCutoffProfiles η ψ ρ → ∃ V ≤ W, IsTransform pr ψ N d V ∧
-        (∀ p q, (pr p).det = (pr q).det → υ p ≠ 0 → υ q ≠ 0 → V p = V q) ∧ ∀ D ∈ ({V ⊔ 0, (υ ⊔ 0) ⊓ (V ⊔ 0), halfPoint υ V ⊔ 0} : Set _), ∀ C L, ∃ B τ Z ζ,
-          (IsClass pr υ C L B τ W D Z ζ ∧ (0 < L ∧ Wall.IsHalf W D (halfPoint υ V) → IsSmallOnWall pr C L τ W D Z (halfPoint υ V) ζ) ∧
-            IsBasic (fun p => (pr p).det) υ (-V)) ∧
-          Extends K id ζ (weight N φ (ρ ·)) (fun p => (pr p).chain.z) W D ∧
-          (∀ σ : P ↪ X, (∀ u : X → ℝ, IsConvex u → IsConvex (u ∘ σ)) → pr' = (fun p => pr (σ p)) → Extends K' σ ζ (weight N φ (ρ ·)) (fun p => (pr p).chain.z) W D) ∧
-          IsConvex (-W) ∧ (∀ j, (ζ j).IsHomogeneous (frank n)) ∧ ExtendsAll K ζ (weight N φ (ρ ·)) W D := by
-  obtain ⟨i, K₀, t, l, hi, bases, same⟩ := Tubes.exists_bases hi two e
-  obtain ⟨y, py, good⟩ := h.good
-  obtain ⟨_, S, pulls, dets, line, zero, basic⟩ := exists_ground h.dets unit
-  have lies : LiesOver (Q := Ground X) pr S id fun p => (pr p).det := ⟨pulls, dets, fun _ _ => rfl, fun p m => (zero p m).2⟩
-  filter_upwards [lies.exists_isNear isWhole hi two rank bases same ⟨h.chains.2, h.chains.3⟩ py good] with N main _ μ φ form free K K'
-  have tame := form.tame e
-  obtain ⟨j, main⟩ := (main tame form.character form.derivatives free).exists
-  obtain ⟨ε, ⟨δ, pδ, d, nd, main⟩, ⟨pε, every⟩, ext, ext'⟩ := (main.and
-    ((eventually_mem_nhdsWithin.and (eventually_extendsAll K (fun _ => id) h.dets (fun p _ => h.tropical p) bases)).and
-    ((eventually_extends pr K (fun _ => id) h.dets (fun p _ => h.tropical p) bases).and (eventually_extends pr K' (fun _ => id) h'.dets (fun p _ => h'.tropical p) bases)))).exists
-  have : NeZero d := ⟨nd⟩
-  obtain ⟨M, main, pM⟩ := (main.and (eventually_ge_atTop 0)).exists
-  let β : ContDiffBump (0 : ℝ) := ⟨1 / 10, 1 / 5, by norm_num, by norm_num⟩
-  have near t (ne : β t ≠ 0) : |t| ≤ 1 / 5 := not_lt.1 fun l => ne (β.zero_of_le_dist (by simpa [β] using l.le))
-  obtain ⟨W, strict, -⟩ := Base.exists_strict N d (n := FormsAsCovers.Graph.base n) (Q := Ground X) two dets β.contDiff β.hasCompactSupport pM le_rfl
-  obtain ⟨τ, dτ, -, main⟩ := main strict near fun _ => β.le_one
-  have quarter := lies.isQuarter strict near fun _ => β.le_one
-  have neg {u : Ground X → ℝ} (c : IsConvex (-u)) : IsConvex (-pull (Q := Ground X) S id u) := (pulls _ c).congr fun p => by by_cases m : p ∈ S <;> simp [pull, m]; rfl
-  obtain ⟨η₀, pη, parts⟩ := Near.Copy.exists_cusp_parts (n := n) N pδ pε
-  refine ⟨d, nd, _, M, pulls.divisor strict.isDivisor, quarter, ?_⟩
-  filter_upwards [Ioo_mem_nhdsGT (half_pos pη), Ioo_mem_nhdsGT β.rIn_pos] with η a b ψ ρ pro
-  have top t (ne : ψ t ≠ 0) : β t = 1 := β.one_of_mem_closedBall (by simpa using (pro.narrow t ne).trans b.2.le)
-  obtain ⟨V, band, le, main⟩ := main (η := η / 2) pro.band (fun t => if z : ψ t = 0 then z.trans_le β.nonneg else (pro.le t).trans (top t z).ge)
-    fun t ne => ⟨by linarith [pro.narrow t ne], top t ne⟩
-  have on {p} (m : p ∈ S) (u : Ground X → ℝ) : pull (Q := Ground X) S id u p = u p := Set.indicator_of_mem m _
-  have off {p} (m : p ∉ S) (u : Ground X → ℝ) : pull (Q := Ground X) S id u p = 0 := Set.indicator_of_notMem m _
-  refine ⟨_, pull_mono le, ⟨neg band.concave, band.order.elim fun _ k => ⟨_, _, fun p => if m : p ∈ S then .inl (on m V ▸ k.2 p) else .inr ⟨off m V, (zero p m).2⟩⟩⟩,
-    fun p q e a b => by rw [on (not_imp_comm.1 (zero p · |>.1) a), on (not_imp_comm.1 (zero q · |>.1) b)]; exact band.base e, fun D mem C L => ?_⟩
-  obtain ⟨D, dD, pD, lD, rfl⟩ : ∃ E : Ground X → ℝ, IsDivisor E ∧ 0 ≤ E ∧ E ≤ V ⊔ 0 ∧ pull (Q := Ground X) S id E = D := by
-    obtain rfl | rfl | rfl := mem
-    on_goal 3 => refine ⟨_, ((IsDivisor.of_unit line).min ((band.isDivisor.const_mul 2⁻¹).min band.isDivisor)).max .zero, fun _ => le_max_right ..,
-      fun _ => max_le_max_right _ (min_le_of_right_le (min_le_right ..)), ?_⟩
-    on_goal 1 => refine ⟨V ⊔ 0, band.isDivisor.max .zero, le_sup_right, le_rfl, ?_⟩
-    on_goal 2 => refine ⟨_, ((IsDivisor.of_unit line).max .zero).min (band.isDivisor.max .zero), fun _ => le_min (le_max_right ..) (le_max_right ..), fun _ => min_le_right .., ?_⟩
-    all_goals
-      ext p; by_cases m : p ∈ S
-      exacts [by simp only [halfPoint, Pi.sup_apply, Pi.inf_apply, Pi.smul_apply, on m]; rfl, by simp [halfPoint, off m]]
-  have smooth : ContDiff ℝ ∞ fun t => (ρ t : ℂ) := Complex.ofRealCLM.contDiff.comp pro.cutoff
-  have wide t (ne : (ρ t : ℂ) ≠ 0) := pro.wide t (Complex.ofReal_ne_zero.1 ne)
-  obtain ⟨f, supp, sum⟩ := parts e tame form.derivatives smooth fun t ne => by linarith [wide t ne, a.2]
-  obtain ⟨T, u, real, main⟩ := main D dD pD lD
-  obtain ⟨Z₀, main, c₀⟩ := ((main f (fun t l => by simp [pro.one t (by linarith)]) supp sum 0 C L (halfPoint υ (pull (Q := Ground X) S id V))).and Polar.eventually_convex).exists
-  obtain ⟨_, main, F, ez, eH, eC⟩ := (main.and (eventually_setup h.chains C)).exists
-  obtain ⟨a, pa, B, ζ, main, wall, plain⟩ := main F ez eH eC
-  obtain ⟨Z, cZ, pZ, dom⟩ := exists_above (X := Ground X) ((((Set.finite_singleton (a • Z₀)).insert D).insert (W ⊔ 0)).insert fun p : Ground X => (pr p).det.z) (by
-    rintro _ (rfl | rfl | rfl | rfl)
-    exacts [(Near.Copy.convex_z (P := Ground X) ⟨dets.2, dets.3⟩).isDivisor, strict.isDivisor.max .zero, dD, c₀.isDivisor.const_mul a])
-  replace dom u (m : u ∈ ({fun p : Ground X => (pr p).det.z, W ⊔ 0, D, a • Z₀} : Set _)) :=
-    one_smul ℝ (pull (Q := Ground X) S id Z) ▸ pulls.dominates isWhole (c := 1) (Z := Z) (u := u) (by rw [one_smul]; exact ⟨(dom u m).1, (dom u m).2⟩)
-  have rapid := tame.isWeight (smooth.of_le (by simp)).locallyLipschitz (.intro (isCompact_closedBall 0 (2 * η)) fun t m => by_contra fun ne => m (by simpa using wide t ne))
-  have adds : AddsUp N f (weight N φ (ρ ·)) := fun x => by
-    by_cases m : x ∈ Tests.Global.span N '' Tests.Global.frames n
-    · simp only [partFn, Set.indicator_of_mem m]; obtain ⟨_, m, rfl⟩ := m; exact sum _ m
-    rw [show weight N φ (ρ ·) x = 0 from by_contra fun ne =>
-      let ⟨g, e⟩ := (rapid.bound 0).choose_spec.support ne; let ⟨_, _, k⟩ := Tests.Cusp.exists_size n N; m ((k g).imp fun _ k => ⟨k.1, k.2.1.trans e⟩)]
-    simp [partFn, Set.indicator_of_notMem m]
-  have cz := Near.Copy.convex_z ⟨h.chains.2, h.chains.3⟩
-  refine ⟨B, _, _, ζ, ⟨⟨basic Z cZ, Set.indicator_nonneg fun p _ => pZ p, pulls.divisor dτ, F, _, _, ez, eC, main, ?all⟩, fun k => ⟨F, _, ez, eC, wall k, ?all⟩,
-    (basic _ band.concave).congr fun p => by by_cases m : p ∈ S <;> simp [pull, m]; rfl⟩,
-    ext (σ := .refl _) (fun _ => id) rfl T (neg strict.concave) quarter real.close.choose_spec real.thom f supp adds (rapid.smooth K) (ez ▸ main.near) cz,
-    fun σ p q => ext' p q T (neg strict.concave) quarter real.close.choose_spec real.thom f supp adds (rapid.smooth K') (ez ▸ main.near) cz, neg strict.concave,
-    fun j => Nat.add_sub_cancel' (one_le_two.trans rank) ▸ (plain j).1 fun _ => (isHomogeneous_thom real.thom).rename_isHomogeneous,
-    every T (neg strict.concave) quarter real.close.choose_spec real.thom f supp adds (rapid.smooth K) fun j => ((ez ▸ plain) j).2⟩
-  rintro _ ((rfl | rfl | rfl) | ⟨_, rfl⟩)
-  · rw [ez, ← lies.pull_z]; exact dom _ (.inl rfl)
-  · convert dom _ (.inr (.inl rfl)) using 1
-    ext p; by_cases m : p ∈ S
-    exacts [by simp only [Pi.sup_apply, on m]; rfl, by simp [off m]]
-  · exact dom _ (.inr (.inr (.inl rfl)))
-  convert dom _ (.inr (.inr (.inr rfl))) using 1
-  ext p; by_cases m : p ∈ S
-  exacts [by simp only [Pi.smul_apply, on m]; rfl, by simp [off m]]
 
 end
 

@@ -260,18 +260,6 @@ theorem integrableOn (k : ContinuousOn F {x | x ∈ U.box}) (c : Chain n) :
   simp only [← h.integrand s, mul_div_cancel₀ _ s.ne', add_sub_cancel] at this
   exact this.integrableOn
 
-theorem E_add (k : ContinuousOn F {x | x ∈ U.box}) (k' : ContinuousOn F' {x | x ∈ U.box}) (c) :
-    U.E (fun x => F x + F' x) c = U.E F c + U.E F' c := by
-  simp only [E, smul_add, integral_add (U.integrableOn k c) (U.integrableOn k' c)]
-
-theorem E_sub (k : ContinuousOn F {x | x ∈ U.box}) (k' : ContinuousOn F' {x | x ∈ U.box}) (c) :
-    U.E (fun x => F x - F' x) c = U.E F c - U.E F' c := by
-  simp only [E, smul_sub, integral_sub (U.integrableOn k c) (U.integrableOn k' c)]
-
-theorem E_sum {A : Type*} {s : Finset A} {F : A → Coord n → V} (k : ∀ a ∈ s, ContinuousOn (F a) {x | x ∈ U.box}) (c) :
-    U.E (fun x => ∑ a ∈ s, F a x) c = ∑ a ∈ s, U.E (F a) c := by
-  simp only [E, Finset.smul_sum, integral_finsetSum s fun a m => U.integrableOn (k a m) c]
-
 theorem norm_E_le {M : ℝ} (h : ∀ t x, U.Meets c t x → ‖F x‖ ≤ M) : ‖U.E F c‖ ≤ M * U.time c := by
   rw [mul_comm, ← smul_eq_mul, ← E_const]
   refine norm_integral_le_of_norm_le (U.integrableOn (F := fun _ => M) continuousOn_const c)

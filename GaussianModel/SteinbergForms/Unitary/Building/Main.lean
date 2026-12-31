@@ -35,15 +35,6 @@ theorem IsForm.smul_eq {φ : Form ι} (h : IsForm φ) (δ : ι → Γ) (g) : φ 
     · simpa [w, mean_apply, -Fintype.sum_option] using congr($(e _ z p).1 x g)
     · simpa using congr($(k _ (inv_mem (x := mats δ) p)).1 q)
 
-theorem IsPair.theta_eq (h : IsPair a b f K) (g v p) : theta a b K.curry g v p =
-    ∑ d : values a b, h.form (cell a b d) 1 g * ∏ i, ExteriorAlgebra.algebraMapInv (d.1 i (p ∘ halves a b i) [v ∘ halves a b i]) := by
-  let ν (d : Fin 2 → Diagonal) := ∏ i, ExteriorAlgebra.algebraMapInv (d i (p ∘ halves a b i) [v ∘ halves a b i])
-  have val (γ) := (sum_cell a b ν (fun d i e => Finset.prod_eq_zero (Finset.mem_univ i) (by simp [e])) _).trans (graphClass_eq a b h.ne γ p v).symm
-  obtain ⟨_, -, mem⟩ := Minors.exists_cosets.choose_spec
-  have k := congrFun (h.form_one (∑ d : values a b, ν d • cell a b d) (t := cosets) fun γ z => (@mem ι a b γ fun e => z (by rw [val, e]; simp)).1) g
-  simp only [val, map_sum, map_smul, Finset.sum_apply] at k
-  exact (theta_apply ..).trans (k.symm.trans (Finset.sum_congr rfl fun _ _ => mul_comm ..))
-
 theorem IsPair.mem_balanced (h : IsPair a b f K) {i j} (μ : Diagonal → ℝ) (p : Pos Bool (Fin n)) (l) (z : i ≠ j) :
     ∑ d : values a b, (μ (d.1 j) • h.form.rangeRestrict (cell a b d)) ⊗ₜ[ℝ] d.1 i p l ∈ balanced ℓ (h.coeffs.e ∘ halves a b i) (p.face ∪ hull l) := by
   refine (Submodule.mem_iInf _).2 fun s => (Submodule.mem_iInf _).2 fun out => LinearMap.mem_eqLocus.2 ?_
@@ -58,14 +49,5 @@ end Building
 open Building
 
 variable [Datum] {ι : Type} [Fintype ι] [DecidableEq ι] {a b : ι} {f : ℕ → LeafGroup → ℝ} {K : LeafGroup × LeafGroup → ℝ}
-
-theorem nonempty_expansion (ne : a ≠ b) (all : ∀ i, i = a ∨ i = b) (rank : K ∈ finiteRank) (bump : ∀ i, Continuous (f i) ∧ HasCompactSupport (f i))
-    (zero : Tendsto (fun i => ∫ u, f i u) atTop (𝓝 0)) (lim : TendstoUniformly (fun i g => kernel (f i) g.1 g.2) K atTop) :
-    Nonempty (Expansion a b K.curry) := by
-  have h : IsPair a b f K := ⟨⟨rank, bump, zero, lim⟩, ne, all⟩
-  choose x e using fun d : values a b => d.2.1
-  replace e (d i) : diagonal id (x d ∘ halves a b i) = d.1 i := congrFun (e d) i
-  refine ⟨⟨h.coeffs, values a b, fun d => h.form.rangeRestrict (cell a b d), fun d i => x d ∘ halves a b i, ?_, ?_⟩⟩ <;> simp only [e]
-  exacts [h.theta_eq, h.mem_balanced]
 
 end SteinbergForms.Unitary

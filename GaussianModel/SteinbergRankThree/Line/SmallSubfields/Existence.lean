@@ -78,9 +78,6 @@ def action : Action Z 𝔽.field.lin where
 
 @[simp] theorem incl_action (z) (X : 𝔽.field.lin.Sub ι) : 𝔽.field.incl (𝔽.action z X) = N.act z (𝔽.field.incl X) := 𝔽.incl_move z X
 
-theorem action_toLin (z) (x : 𝔽.field X) : 𝔽.action z (𝔽.field.toLin X) = 𝔽.field.toLin (N.act z X) :=
-  𝔽.field.incl.eq_iff.1 (by rw [incl_action, SubField.incl_toLin x, SubField.incl_toLin (𝔽.act_mem z x)])
-
 variable [HasCopies L]
 
 theorem exists_ge (p : IsPart F) (l : F ≤ N.field) : ∃ 𝔽 : SmallField N, F ≤ 𝔽.field := by

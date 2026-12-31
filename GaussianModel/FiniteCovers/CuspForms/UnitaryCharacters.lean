@@ -19,8 +19,6 @@ theorem waves_apply (z ν) : waves z ν = (ν.map (unitaryExpCharacter · z)).su
 
 theorem unitaryExpCharacter_add (p q z) : unitaryExpCharacter (p + q) z = unitaryExpCharacter p z * unitaryExpCharacter q z := by simp only [unitaryExpCharacter, ← exp_add, map_mul, map_add]; ring_nf
 
-theorem unitaryExpCharacter_pow (p z) (k : ℕ) : unitaryExpCharacter (k * p) z = unitaryExpCharacter p z ^ k := by simp only [unitaryExpCharacter, ← exp_nat_mul, map_mul, map_natCast]; ring_nf
-
 theorem waves_shift (z q ν) : waves z (Multiset.map (· + q) ν) = waves z ν * unitaryExpCharacter q z := by
   simp [waves_apply, unitaryExpCharacter_add, Multiset.sum_map_mul_right]
 

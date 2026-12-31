@@ -32,7 +32,6 @@ include h
 
 theorem mono (y : F Y) (z : F Z) (l : Y ≤ Z) : f Y ≤ f Z := by simpa [excess_eq_zero₂.2 l] using h.le_add y z
 theorem nonneg (y : F Y) : 0 ≤ f Y := h.bot ▸ h.mono (Class.bot _) y bot_le
-theorem le_rk (y : F Y) : f Y ≤ rk Y := by simpa [h.bot] using h.le_add y (Class.bot _)
 theorem sup_le (y : F Y) (z : F Z) : f (Y ⊔ Z) ≤ f Y + f Z := by linarith [h.sup_add_inf y z, h.nonneg (Class.inf _ y z)]
 
 theorem continuousOn : ContinuousOn f {Y | F Y} :=
@@ -58,16 +57,11 @@ theorem le_flag (y : F Y) (l : Y ≤ N) (m : τ * rk (flag F f N τ) - f (flag F
 theorem mul_excess_flag_le_sub (y : F Y) (l : Y ≤ N) (τ) : τ * exc Y (flag F f N τ) ≤ f (Y ⊔ flag F f N τ) - f (flag F f N τ) := by
   rw [exc]; linarith [h.max (Class.sup _ y (h.mem N τ)) (_root_.sup_le l flag_le) τ]
 
-theorem mul_excess_flag_le (y : F Y) (l : Y ≤ N) (τ) : τ * exc Y (flag F f N τ) ≤ f Y := by linarith [h.mul_excess_flag_le_sub y l τ, h.sup_le y (h.mem N τ)]
-
 theorem sub_le_mul_excess (y : F Y) (N τ) : f (flag F f N τ ⊔ Y) - f Y ≤ τ * exc (flag F f N τ) Y := by
   rw [excess_eq_rank_sub_rank_inf₂]; linarith [h.max (Class.inf _ (h.mem N τ) y) (inf_le_left.trans flag_le) τ, h.sup_add_inf (h.mem N τ) y]
 
 theorem le_flag_of_sub_le (y : F Y) (l : Y ≤ N) (m : f (Y ⊔ flag F f N τ) - f (flag F f N τ) ≤ τ * exc Y (flag F f N τ)) : Y ≤ flag F f N τ :=
   le_sup_left.trans (h.le_flag (Class.sup _ y (h.mem N τ)) (_root_.sup_le l flag_le) (by rw [exc] at m; linarith))
-
-theorem le_flag_of_le (y : F Y) (l : Y ≤ N) (t : 0 ≤ τ) (m : f (Y ⊔ flag F f N τ) ≤ f (flag F f N τ)) : Y ≤ flag F f N τ :=
-  h.le_flag_of_sub_le y l ((sub_nonpos.2 m).trans (mul_nonneg t (exc_nonneg ..)))
 
 theorem flag_le_flag (h' : IsWeight F f') (n : N ≤ N') (t : σ ≤ τ) (i : ∀ Y Z, F Y → F Z → Y ≤ Z → Z ≤ N' → f' Z - f' Y ≤ f Z - f Y) :
     flag F f N σ ≤ flag F f' N' τ :=

@@ -153,10 +153,6 @@ theorem growth {a : ℕ → ℝ} {m : ℝ} (l : 1 ≤ N) (z : a 0 = 0) (p : 0 �
 variable {m : ℝ} (l : 1 ≤ N) (p : 0 ≤ m) (n : ℕ)
 
 include l p in
-theorem nullity_pow (h : ∀ k < n, (K.tw 0 (k * w)).nullity f s ≤ m) : K.nullity f (s.pow n) ≤ n * N ^ n * m :=
-  growth (a := fun n => K.nullity f (s.pow n)) l (nullity_pow_zero ..) p n fun k u => by grw [← h k u, s.pow_succ, nullity_mul]
-
-include l p in
 theorem corank_pow (h : ∀ k < n, (K.tw 0 (k * w)).corank f s ≤ m) : K.corank f (s.pow n) ≤ n * N ^ n * m :=
   growth (a := fun n => K.corank f (s.pow n)) l (corank_pow_zero ..) p n fun k u => by grw [← h k u, s.pow_succ, corank_mul]
 

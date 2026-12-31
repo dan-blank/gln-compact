@@ -74,26 +74,6 @@ theorem exists_factor_int (j : f * f = f) (k : 0 ≤ v f) (l : ‖f‖ ≤ rks 0
   obtain ⟨x, -, xu, vx⟩ := exists_int_inv w
   exact ⟨x, b * e * u, vx, le_v_mid (by simpa using h.inv) ve w.le, by linear_combination (norm := noncomm_ring) x * p * u + x * c + xu * f⟩
 
-theorem Valued.Residue.exists_conj_complete [Fintype ι] {e f : ι → 𝒪 E} (o : CompleteOrthogonalIdempotents e) (o' : OrthogonalIdempotents f)
-    (l : ∀ i, ‖(e i : E)‖ = ‖(f i : E)‖) : ∃ u : (𝒪 E)ˣ, ∀ i, e i * u = u * f i := by
-  classical
-  choose u h using fun i => 𝒪.exists_conj (o.idem i) (o'.idem i) (l i)
-  have p i : e i * ∑ j, u j * f j = u i * f i := by simp [← h, Finset.mul_sum, ← mul_assoc, o.mul_eq]
-  have q i : (∑ j, u j * f j) * f i = u i * f i := by simp [Finset.sum_mul, mul_assoc, o'.mul_eq]
-  obtain ⟨w, k⟩ := IsUnit.of_mul_eq_one (a := ∑ j, u j * f j) (∑ j, f j * ↑(u j)⁻¹) (by
-    simp only [Finset.mul_sum, ← mul_assoc, q]; simpa [← h] using o.complete)
-  exact ⟨w, fun i => by rw [k, p, q]⟩
-
-theorem 𝒪.exists_conj_family [Fintype ι] {e f : ι → 𝒪 E} (o : OrthogonalIdempotents e) (o' : OrthogonalIdempotents f)
-    (l : ∀ i, ‖(e i : E)‖ = ‖(f i : E)‖) : ∃ u : (𝒪 E)ˣ, ∀ i, e i * u = u * f i := by
-  have k {e : ι → 𝒪 E} (o : OrthogonalIdempotents e) : ‖((1 - ∑ i, e i : 𝒪 E) : E)‖ = 1 - ∑ i, ‖(e i : E)‖ := by
-    have o := o.map (incl E).toRingHom
-    rw [← incl_apply, map_sub, map_sum, map_one]
-    exact (rank_one_sub o.isIdempotentElem_sum).trans (congrArg _ (rank_sum o _))
-  obtain ⟨u, h⟩ := exists_conj_complete (.option o) (CompleteOrthogonalIdempotents.option o').toOrthogonalIdempotents
-    (Option.rec ((k o).trans (.trans (by simp [l]) (k o').symm)) l)
-  exact ⟨u, fun i => h (some i)⟩
-
 namespace Valued.Residue
 variable {b c : E} {s : ℝ}
 

@@ -78,12 +78,4 @@ theorem Misses.eq_zero (h : A.Misses B δ) (p : 0 ≤ δ) (t : (A.modulo B).IsTo
   refine (t.eq p w μ).trans (Finset.sum_eq_zero fun I _ => ?_)
   rw [length_modulo p w, add_assoc, add_assoc, relLength_of_le (h _ _ (by simp))]; simp
 
-theorem Misses.top_eq (h : B.Misses C δ) (p : 0 ≤ δ) (k : B.obj ≤ A.obj) (l : C.obj ≤ B.obj) (s : (A.modulo B).IsTop Φ) (t : (A.modulo C).IsTop Ψ) :
-    Φ δ = Ψ δ := Weights.ext_nef fun μ => by
-  obtain ⟨⟨c, h⟩, a, x, y⟩ := And.intro h (M.exists_nef (M.wt δ))
-  have w : ((c + ⟨_, y⟩ : M.nef) - (c + ⟨_, x⟩ : M.nef) : M.Λ) = M.wt δ := by simp
-  simp only [s.eq p w, t.eq p w, length_modulo p w, add_assoc]
-  congr! 4
-  exact le_antisymm (sup_le le_sup_left ((h _ _ (by simp)).trans (sup_le_sup_right (k _) _))) (sup_le_sup_left (l _) _)
-
 end SteinbergRankThree.Bundles.Pieces

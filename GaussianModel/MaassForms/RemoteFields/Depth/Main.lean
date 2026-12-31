@@ -1,6 +1,5 @@
 import GaussianModel.MaassForms.RemoteFields.Depth.LimitField
 import GaussianModel.MaassForms.RemoteFields.Depth.Constants
-import GaussianModel.MaassForms.RemoteFields.Depth.RegularPlaces
 
 namespace Maass.Remote
 open GaussianFoundations Depth Filter Topology

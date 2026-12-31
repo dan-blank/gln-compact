@@ -22,8 +22,6 @@ theorem rspan_mul (m : f ∈ rspan 𝔞 w) (k : s ∈ sec R (w' - w)) : f * s �
 theorem rspan_left (h : ∀ p ∈ 𝔞, c * p.2 ∈ rspan 𝔟 p.1) (m : f ∈ rspan 𝔞 w) : c * f ∈ rspan 𝔟 w :=
   rspan_induction (.mulLeft c) _ (fun p m x k => by simpa [mul_assoc] using rspan_mul (h p m) k) m
 
-theorem rspan_mono (h : 𝔞 ⊆ 𝔟) (m : f ∈ rspan 𝔞 w) : f ∈ rspan 𝔟 w := rspan_induction (.id _) _ (fun _ m _ => mul_mem_rspan (h m)) m
-
 theorem rspan_le (h : ∀ p ∈ 𝔞, p.2 ∈ sec R p.1) (m : f ∈ rspan 𝔞 w) : f ∈ sec R w :=
   rspan_induction (.id _) _ (fun p m _ k => by simpa using mul_mem_sec (h p m) k) m
 
@@ -51,8 +49,6 @@ theorem generatedSubmodule_le_iff {Z} : idealInDegree Y 𝔞 T ≤ Z ↔ ∀ p �
 @[gcongr] theorem generatedSubmodule_mono (h : 𝔞 ⊆ 𝔟) : idealInDegree Y 𝔞 T ≤ idealInDegree Y 𝔟 T := biSup_mono h
 
 theorem generatedSubmodule_union : idealInDegree Y (𝔞 ∪ 𝔟) T = idealInDegree Y 𝔞 T ⊔ idealInDegree Y 𝔟 T := iSup_union
-
-theorem idealInDegree_le (h : ∀ p ∈ 𝔞, p.2 ∈ sec R p.1) : idealInDegree Y 𝔞 T ≤ Y.Γ T := generatedSubmodule_le_iff.2 fun p m _ k => by simpa using Y.smul_mem (h p m) k
 
 theorem rspan_smul (m : f ∈ rspan 𝔞 w) (k : ξ ∈ Y.Γ (T - w)) : f • ξ ∈ idealInDegree Y 𝔞 T :=
   rspan_induction ((smulAddHom R Y.Amb).flip ξ) (idealInDegree Y 𝔞 T).toAddSubgroup (fun p m s h => by simpa [mul_smul] using smul_mem_generatedSubmodule m (by simpa using Y.smul_mem h k)) m

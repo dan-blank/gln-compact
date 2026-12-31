@@ -49,9 +49,6 @@ theorem congr (h : Z.Gen ε D N) (f : N'.Finite) {y : 𝔽} (l : ‖y‖ ≤ δ)
     (h.congr l e).weaken le_rfl s (add_le_add le_rfl s)⟩
 theorem union (h : Z.Gen ε D N) (k : Z.Gen δ D N') : Z.Gen (ε + δ) D (N ∪ N') := ⟨h.1.union k.1, (h.2.and k.2).mono fun _ h => add_smul ε δ (Z.W _) ▸ h.1.sup h.2⟩
 
-protected theorem tens (h : Z.Gen ε D N) (k : Z.Gen δ D' N') : Z.Gen (ε + δ) (D + D') (tens N N') :=
-  ⟨(h.1.image _).mul (k.1.image _), (h.2.and k.2).mono fun j h => by rw [add_smul, Pi.add_apply, add_add_add_comm]; exact h.1.prod h.2⟩
-
 theorem range [Fintype ι] {c : ι → 𝔽} (h : ∀ i, Z.Gen ε D {c i}) : Z.Gen (Fintype.card ι * ε) D (.range c) := by
   rw [← image_univ, ← Finset.coe_univ, ← Finset.card_univ]
   induction (Finset.univ : Finset ι) using Finset.cons_induction with

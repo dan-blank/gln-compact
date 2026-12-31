@@ -57,25 +57,6 @@ theorem seriesRank_union₂ (s : c.series (e W) ∈ J.stab) (m : MeasurableSet V
   have z : e ∅ = 0 := by simpa using e.add .empty .empty (by simp)
   simpa [mul_sub, ← mul_assoc, ← map_mul, e.mul n m, e.mul n n, d.symm.inter_eq, z] using s _ h
 
-theorem exists_measure (p : a ⫫ T.act) (h : SRk ⊤ (img (T.act a)) ≠ ∞) : ∃ μ : Measure (RankType (Entire L)), ∀ V, MeasurableSet V → μ V = e.order a V := by
-  have add {V W} (m : MeasurableSet V) (n : MeasurableSet W) (d : Disjoint V W) := e.seriesRank_union₂ (.id _) (J := img (T.act a)) (by simpa using (e.commute W p).mem_stab) m n d
-  have z : e ∅ = 0 := by simpa using e.add .empty .empty (by simp)
-  simp only [NHom.series_id] at add
-  refine ⟨ENNReal.ofReal T.unit • .ofMeasurable (fun V _ => SRk (img (e V)) (img (T.act a))) (by simp [z]) fun V m d => ?_,
-    fun V m => congrArg (ENNReal.ofReal T.unit * ·) (Measure.ofMeasurable_apply V m)⟩
-  have k n : MeasurableSet (⋃ i ≥ n, V i) := by measurability
-  have s n : SRk (img (e (⋃ i, V i))) (img (T.act a)) = ∑ i ∈ .range n, SRk (img (e (V i))) (img (T.act a)) + SRk (img (e (⋃ i ≥ n, V i))) (img (T.act a)) := by
-    induction n with
-    | zero => simp
-    | succ n i =>
-      rw [i, Finset.sum_range_succ, add_assoc, ← add (m n) (k _) (by simpa using fun i (l : n < i) => d l.ne)]
-      congr 4; ext; simp only [mem_union, mem_iUnion]; grind
-  have t : Tendsto (fun n => SRk (img (e (⋃ i ≥ n, V i))) (img (T.act a))) atTop (𝓝 0) := ENNReal.tendsto_nhds_zero.2 fun δ o =>
-    let ⟨ε, q, l⟩ := e.exists_delta (.id _) (self_mem_img _) h o
-    (ENNReal.tendsto_nhds_zero.1 (tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint (fun i => (m i).nullMeasurableSet) d) ε q).mono
-      fun n x => by simpa using l _ (k n) x
-  simpa using tendsto_nhds_unique (tendsto_const_nhds.congr s) ((ENNReal.tendsto_nat_tsum _).add t)
-
 theorem order_eq_zero (p : a ⫫ T.act) (m : MeasurableSet V) (h : ∀ z ∈ V, z.rank a = 1) : e.order a V = 0 :=
   mul_eq_zero_of_right _ <| Gauge.eq_zero _ <| img_le_img.2 <| dvd_of_isUnit (by simp [e.mul m m]) (e.commute V p) <| by
     rw [e.constantCoeff m]; exact isUnit_event (ρ := T.fibre) m (p.symm.of (by simp +contextual [fibre])).symm (.of_forall h)

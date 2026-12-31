@@ -39,13 +39,6 @@ theorem smul (a b : GaussianInt) : Joint ![a • P, b • Q] := by
 
 theorem neg : Joint ![P, -Q] := by simpa [Point.neg_one_smul] using h.smul 1 (-1)
 
-protected theorem add_comm : P + Q = Q + P := by obtain ⟨R, _, rfl, rfl⟩ := h.exists_pair; to_point; simp only [add_comm]
-
-protected theorem smul_add (a : GaussianInt) : a • (P + Q) = a • P + a • Q := by
-  obtain ⟨R, _, rfl, rfl⟩ := h.exists_pair; to_point; simp only [smul_add]
-
-protected theorem nsmul_add (a : ℕ) : a • (P + Q) = a • P + a • Q := by simp only [← natCast_smul, h.smul_add]
-
 theorem comb_pair (a b : GaussianInt) : comb ![a, b] ![P, Q] = a • P + b • Q := by
   rw [show ![a, b] = Pi.single 0 a + Pi.single 1 b by funext j; fin_cases j <;> simp, comb_add, h.comb_single, h.comb_single]; rfl
 
@@ -62,17 +55,8 @@ end Joint
 
 theorem Joint.pair {P : σ → Point k L} (h : Joint P) (j l) : Joint ![P j, P l] := by obtain ⟨R, _, rfl⟩ := h.exists; exact R.joint_pair
 
-protected theorem Joint.add_assoc {P : σ → Point k L} (h : Joint P) (j l m) : P j + P l + P m = P j + (P l + P m) := by
-  obtain ⟨R, _, rfl⟩ := h.exists; to_point; simp only [add_assoc]
-
-theorem Joint.smul_each {P : σ → Point k L} (h : Joint P) (a : σ → GaussianInt) : Joint fun j => a j • P j := by
-  obtain ⟨R, _, rfl⟩ := h.exists; to_point; exact R.joint_point fun _ => by fun_prop
-
 theorem Joint.pi_smul {P : σ → Point k L} (h : Joint P) (a : σ → GaussianInt) : pi (fun j => a j • P j) = (pi P).map fun p j => a j • p j := by
   rw [← (pi P).pi_point (φ := fun j p => a j • p j) (by fun_prop)]; congr; funext j; rw [← h j, LPoint.smul_point _ _]
-
-theorem Joint.pi_nsmul {P : σ → Point k L} (h : Joint P) (a : ℕ) : pi (fun j => a • P j) = (pi P).map fun p j => a • p j := by
-  simpa only [natCast_smul, Nat.cast_smul_eq_nsmul] using h.pi_smul fun _ => a
 
 section
 variable {σ : Type} [Fintype σ] {P : σ → Point k L} (h : Joint P)

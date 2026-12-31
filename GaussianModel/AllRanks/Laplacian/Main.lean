@@ -59,7 +59,6 @@ def laplacian : Ball.Laplacian n F.Rat F.Space where
 @[simp] theorem laplacian_zero : F.laplacian.zero = F.zero := rfl
 @[simp] theorem laplacian_inf : F.laplacian.inf = F.inf := rfl
 @[simp] theorem laplacian_tor (u) : F.laplacian.tor u = F.tor (Grand.shift u) := rfl
-theorem laplacian_D : F.laplacian.D = F.cappedLattices.domain := rfl
 theorem laplacian_Δ : F.laplacian.Δ = (setting F).Δ := rfl
 
 end Grand.FunField

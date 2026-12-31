@@ -1,6 +1,7 @@
 import GaussianModel.SteinbergForms.TrueCovers.Spin.FrobeniusDensity
 import GaussianModel.SteinbergForms.TrueCovers.Spin.TrivialZeros
-import GaussianModel.SteinbergForms.Automorphic.Consequences
+import GaussianModel.SteinbergForms.Automorphic.Main
+import GaussianModel.Ramanujan.Main
 import GaussianModel.FiniteCovers.Assembly.StageGroups
 import GaussianModel.FiniteCovers.CuspForms.Main
 import GaussianModel.QuaternionForms.LocalFactors.MotiveExtensions

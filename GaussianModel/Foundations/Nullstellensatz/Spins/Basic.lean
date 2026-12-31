@@ -120,8 +120,6 @@ theorem off_congr (o : On (P.sites A)ᶜ X) (h : ∀ n ∉ A, π n = π' n) : pe
 theorem on_congr (o : On (P.sites A) X) (h : ∀ n ∈ A, π n = π' n) : perm (P.move π) X = perm (P.move π') X :=
   P.off_congr (A := Aᶜ) (P.on_compl o) (by simpa)
 
-theorem off_fixed (o : On (P.sites A)ᶜ X) (h : ∀ n ∉ A, π n = n) : perm (P.move π) X = X := On.fixed o (P.move_fix_compl h)
-
 theorem on_fixed (o : On (P.sites A) X) (h : ∀ n ∈ A, π n = n) : perm (P.move π) X = X := On.fixed o (P.move_fix h)
 
 @[simp] theorem copy_zero (X : L.Sub ι) : P.copy 0 X = X := by simp [copy, ← Perm.one_def]
@@ -146,10 +144,6 @@ variable {X : L.Sub Unit}
 theorem power_succ (X : L.Sub Unit) (d) : P.power X (d + 1) = P.power X d ⊓ P.copy d X := by simp [power, Finset.range_add_one, inf_comm]
 
 theorem power_le (X : L.Sub Unit) (h : n < d) : P.power X d ≤ P.copy n X := Finset.inf_le (f := fun n => P.copy n X) (by simpa)
-
-theorem le_power {Y} : Y ≤ P.power X d ↔ ∀ n < d, Y ≤ P.copy n X := by simp [power]
-
-theorem power_anti (X : L.Sub Unit) : Antitone (P.power X) := fun _ _ h => Finset.inf_mono (by simpa)
 
 @[simp] theorem map_power (j : SitedFieldEmbedding L K) (X : L.Sub Unit) (d) : j (P.power X d) = P.power (j X) d := by simp [power]
 

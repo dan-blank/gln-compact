@@ -85,11 +85,6 @@ theorem fibre [NeZero N] : IsFibre N (fun p => (x p).chain) (fun p => graph (x p
 theorem linked_under (σ) : Under (fun p => graph (x p).det) 𝐒 (G.linked Ω x σ) σ := (eventually_ge_atTop (exp (σ + 1))).mono fun _ l _ _ s near pos =>
   (tsum_link_le G.le_step (G.progression h s) near pos).trans (mul_le_mul_of_nonneg_right l pos.le)
 
-theorem le_linked (σ p) : min (exp (σ - step G.v / 2) * 𝐙 p) (𝐙' p) ≤ G.linked Ω x σ p := by
-  obtain s | s := lt_or_ge 0 (𝐒 p)
-  · exact le_tsum_link G.le_step (G.progression h s) ((G.nonneg h).1 p)
-  · exact (min_le_iff.2 ((inf_le_iff.1 s).imp_left (mul_nonpos_of_nonneg_of_nonpos (exp_nonneg _)))).trans (G.linked_nonneg σ p)
-
 theorem linked_eq {σ p} (l : 𝐙' p < exp (σ - step G.v / 2) * 𝐙 p) : G.linked Ω x σ p = 𝐙' p := by
   have pos := pos_of_mul_pos_right (((G.nonneg h).2 p).trans_lt l) (exp_nonneg _)
   obtain z | z := ((G.nonneg h).2 p).lt_or_eq

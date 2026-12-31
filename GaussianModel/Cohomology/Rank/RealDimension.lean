@@ -22,7 +22,6 @@ theorem moduleLength_pi {ι : Type} [Fintype ι] (M : ι → Type) [∀ i, AddCo
 
 namespace FinDim
 theorem of_le [FinDim R N] (h : moduleLength R M ≤ moduleLength R N) : FinDim R M := ⟨ne_top_of_le_ne_top ne_top h⟩
-theorem of_null (h : moduleLength R M = 0) : FinDim R M := ⟨by simp [h]⟩
 theorem of_injective [FinDim R N] (f : M →ₗ[R] N) (i : Injective f) : FinDim R M := of_le (moduleLength_le_of_injective f i)
 theorem of_surjective [FinDim R M] (f : M →ₗ[R] N) (s : Surjective f) : FinDim R N := of_le (moduleLength_le_of_surjective f s)
 
@@ -41,7 +40,6 @@ instance (priority := 90) [Module.Finite R M] : FinDim R M :=
   have : FinDim R R := ⟨by simp⟩
   of_surjective f s
 
-theorem of_exact [FinDim R L] [FinDim R N] {f : L →ₗ[R] M} {g : M →ₗ[R] N} (h : g.ker ≤ f.range) : FinDim R M := of_le ((moduleLength_le_of_ker_le_range h).trans moduleLength_prod.ge)
 end FinDim
 
 variable (R M) in

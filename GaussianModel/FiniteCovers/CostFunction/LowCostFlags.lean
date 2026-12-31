@@ -13,7 +13,6 @@ def flagDefectAtScaleLeak (x : ℝ) (g : Nat.Primes → P.Gates) (Y : T.B.BandFl
 variable {T} {c c' t x η : ℝ} {Y Y' : T.B.BandFlag} {g g' : Nat.Primes → P.Gates} {h : P.Gates}
 
 theorem flagDefectAtScaleLeak_congr (e : ∀ p ∈ T.primes x, g p • Y = g' p • Y) : T.flagDefectAtScaleLeak x g Y = T.flagDefectAtScaleLeak x g' Y := Crossing.crossingFlagDefectLeak_congr _ e
-theorem defect_leak_one_mem_Icc_le : T.flagDefectAtScaleLeak x 1 Y ≤ T.flagDefectAtScaleLeak x g Y := Crossing.defect_leak_one_mem_Icc_le ..
 theorem flagDefectAtScaleLeak_inv : T.flagDefectAtScaleLeak x g⁻¹ Y = T.flagDefectAtScaleLeak x g Y := Crossing.crossingFlagDefectLeak_inv ..
 theorem flagDefectAtScaleLeak_mul_add_one_le : T.flagDefectAtScaleLeak x (g * g') Y + T.flagDefectAtScaleLeak x 1 Y ≤ T.flagDefectAtScaleLeak x g Y + T.flagDefectAtScaleLeak x g' Y := Crossing.crossingFlagDefectLeak_mul_add_one_le ..
 theorem flagDefectAtScaleLeak_gate_eq_conj : T.flagDefectAtScaleLeak x g (h • Y) = T.flagDefectAtScaleLeak x (fun p => h⁻¹ * g p * h) Y := Crossing.crossingFlagDefectLeak_gate_eq_conj ..

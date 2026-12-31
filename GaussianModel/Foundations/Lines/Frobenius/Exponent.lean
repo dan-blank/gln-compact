@@ -105,10 +105,4 @@ theorem eq_zpow (h : HasExponent χ μ 1) (n : χ 1 ≠ 0) : ∃ n : ℤ, μ = n
 
 end HasExponent
 
-theorem hasExponent_iff (n : χ 1 ≠ 0) : (∀ c > 0, HasExponent χ μ c) ↔ ∃ n : ℤ, μ = n ∧ ∀ a ≠ 0, χ a = χ 1 * a ^ n := by
-  refine ⟨fun h => (h 1 one_pos).eq_zpow n, fun ⟨n, e, h⟩ c hc => ?_⟩
-  have : HasExponent (fun _ => χ 1) 0 c := fun η hη =>
-    let ⟨_, _, f⟩ := exists_const (χ 1) hc.le hη; ⟨_, _, f.lies, f.ne, f.terms, fun a _ => f.order a trivial⟩
-  exact (this.zpow n).congr (fun a m => (h a m).symm) (by simp [e])
-
 end GaussianFoundations.Lines.Frobenius

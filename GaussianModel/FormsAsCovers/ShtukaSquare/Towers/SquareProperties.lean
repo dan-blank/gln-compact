@@ -93,15 +93,4 @@ theorem hasScalars : (S.square mem).HasScalars := fun D z a p b q => by
 
 end HodgeSquare
 
-theorem exists_square {𝔾 : Subgroup (GL (Fin n) 𝔸)} [Countable 𝔾] (le : 𝔾 ≤ special n) {T : Set (Grand.Test (Fin n) ℝ)} (count : T.Countable) :
-    ∃ (𝓖 : Setting L n) (V : Submodule ℚ (Grand.Test (Fin n) ℝ)) (stable : _) (A : _) (M : HodgeModel (ground 𝓖) 𝓖 𝔾 V stable A) (S : HodgeSquare M), T ⊆ V ∧
-      Powers.Generates (Op (ground 𝓖).k.lin) A ∧ ∀ (φ : ℕ → V) (m : ∀ i, (φ i).1 ∈ thetas n), (S.square m).HasRatios ∧ (S.square m).HasSwaps ∧ (S.square m).HasScalars := by
-  have two : 2 ≤ frank n := by have := NeZero.pos (2 * frank n - 2); omega
-  have lin := le.trans special_le
-  obtain ⟨𝓖, suits, -⟩ := exists_suits (L := L) two lin ∅ Set.countable_empty
-  obtain ⟨A, c, gen⟩ := (ground 𝓖).exists_generates 𝓖
-  obtain ⟨V, stable, sub, ⟨M⟩⟩ := exists_hodgeModel two (ground 𝓖) lin (fun g m => absDet_special g (le m)) (fun g m => fixes_special g (le m)) suits count c
-  obtain ⟨S⟩ := nonempty_hodgeSquare M le
-  exact ⟨𝓖, V, stable, A, M, S, sub, gen, fun _ m => ⟨S.hasRatios m gen, S.hasSwaps m, S.hasScalars m⟩⟩
-
 end FormsAsCovers.Blur.True

@@ -23,10 +23,6 @@ theorem isQuaternionic_iff : IsQuaternionic G ↔ ∃ f : S3 →* G, Continuous 
   · exact .inr <| .inr <| equiv_of_same_ker f c s S3.equivSU2.toMonoidHom S3.equivSU2.continuous S3.equivSU2.surjective fun q =>
       .trans (by grind) S3.equivSU2.toMulEquiv.map_eq_one_iff.symm
 
-theorem IsQuaternionic.of_surjective (h : IsQuaternionic G) (p : G →* H) (c : Continuous p) (s : Surjective p) : IsQuaternionic H :=
-  have ⟨f, k, t⟩ := isQuaternionic_iff.1 h
-  isQuaternionic_iff.2 ⟨p.comp f, c.comp k, s.comp t⟩
-
 theorem IsQuaternionic.bijective (h : IsQuaternionic G) (p : G →* SU2) (c : Continuous p) {g} (n : p g ≠ 1) : Bijective p := by
   obtain ⟨f, k, s⟩ := isQuaternionic_iff.1 h
   obtain ⟨q, rfl⟩ := s g
@@ -40,41 +36,6 @@ theorem IsQuaternionic.injective (h : IsQuaternionic G) (p : G →* SU2) (c : Co
   (h.bijective p c (g := g) (by simp [e, S3.ext_iff])).1
 
 variable [IsTopologicalGroup G] [CompactSpace G]
-
-theorem SU2.finite_or_surjective (p : G →* SU2) (c : Continuous p) (i : Injective p) (h : IsQuaternionic (connectedComponentOfOne G)) :
-    Finite G ∨ Surjective p := by
-  refine or_iff_not_imp_right.2 fun n => ?_
-  have := IsLie.of_injective p c i
-  have one (g : connectedComponentOfOne G) : p g = 1 := by_contra fun e =>
-    n (.of_comp (h.bijective (p.comp (Subgroup.subtype _)) (c.comp continuous_subtype_val) e).2)
-  have : DiscreteTopology G := discreteTopology_of_isOpen_singleton_one <| isOpen_of_Exp_mem (S := ⊥) fun X =>
-    (map_eq_one_iff p i).1 (one ⟨_, (isPreconnected_range continuous_Exp).subset_connectedComponent ⟨0, Exp_zero⟩ ⟨X, rfl⟩⟩)
-  exact finite_of_compact_of_discrete
-
-theorem SU2.finite_or_eq_top {K : Subgroup SU2} (c : IsClosed (K : Set SU2)) (h : IsQuaternionic (connectedComponentOfOne K)) : Finite K ∨ K = ⊤ :=
-  have : CompactSpace K := isCompact_iff_compactSpace.1 c.isCompact
-  (finite_or_surjective K.subtype continuous_subtype_val Subtype.val_injective h).imp_right fun s => K.range_subtype ▸ MonoidHom.range_eq_top.2 s
-
-theorem commutator_isQuaternionic (h : Subsingleton (G ⧸ center G) ∨ Nonempty (G ⧸ center G ≃ₜ* SpecialOrthogonalThree)) :
-    IsClosed (commutator G : Set G) ∧ IsQuaternionic (commutator G) := by
-  obtain h | ⟨⟨e⟩⟩ := h
-  · rw [(commutator_eq_bot_iff_center_eq_top G).2 (QuotientGroup.subgroup_eq_top_of_subsingleton _ h)]
-    exact ⟨isClosed_singleton, .inl inferInstance⟩
-  obtain ⟨f, c, -, h⟩ := SpecialOrthogonalThree.exists_lift (e.toMonoidHom.comp (QuotientGroup.mk' _)) (e.continuous.comp QuotientGroup.continuous_mk)
-    (e.surjective.comp QuotientGroup.mk_surjective) fun g h => (QuotientGroup.eq_one_iff g).1 (e.toMulEquiv.map_eq_one_iff.1 h)
-  exact h ▸ ⟨(isCompact_range c).isClosed, isQuaternionic_iff.2 ⟨f.rangeRestrict, c.subtype_mk _, f.rangeRestrict_surjective⟩⟩
-
-theorem commutator_eq_top_of_no_circle [ConnectedSpace G] (c : IsClosed (commutator G : Set G))
-    (n : ∀ χ : G →* Circle, Continuous χ → ¬Surjective χ) : commutator G = ⊤ := eq_top_iff.2 fun g _ => by_contra fun h => by
-  let : CommGroup (G ⧸ commutator G) := { mul_comm := mul_comm (G := Abelianization G) }
-  obtain ⟨χ, h⟩ := HeckeCharacters₂.exists_char (a := (g : G ⧸ commutator G)) (mt (QuotientGroup.eq_one_iff g).1 h)
-  have k := χ.continuous.comp QuotientGroup.continuous_mk
-  exact n (χ.toMonoidHom.comp (QuotientGroup.mk' _)) k (char_surjective _ k h)
-
-theorem isQuaternionic_of_no_circle [ConnectedSpace G] (h : Subsingleton (G ⧸ center G) ∨ Nonempty (G ⧸ center G ≃ₜ* SpecialOrthogonalThree))
-    (n : ∀ χ : G →* Circle, Continuous χ → ¬Surjective χ) : IsQuaternionic G :=
-  have ⟨c, q⟩ := commutator_isQuaternionic h
-  q.of_surjective (Subgroup.subtype _) continuous_subtype_val fun g => ⟨⟨g, (commutator_eq_top_of_no_circle c n).ge trivial⟩, rfl⟩
 
 variable [IsLie G]
 
@@ -114,14 +75,5 @@ theorem isOpen_sup_centralizer {K : Subgroup G} (c : IsClosed (K : Set G)) :
   refine mem_subgroupOf.2 ((Subgroup.mul_mem_cancel_left _ (mem_sup_left a.2)).1 (mem_sup_right fun x m => ?_))
   have : z.1 * x * z.1⁻¹ = a.1⁻¹ * x * a := congr($(E.inj (h ⟨x, m⟩)).1)
   simpa [mul_assoc] using congr(a.1 * $this.symm * z.1)
-
-theorem finiteIndex_sup_centralizer {K : Subgroup G} (c : IsClosed (K : Set G)) : ((K ⊔ centralizer K).subgroupOf (normalizer K)).FiniteIndex := by
-  have e : (normalizer (K : Set G) : Set G) = ⋂ k ∈ K, (fun g => g * k * g⁻¹) ⁻¹' K ∩ (fun g => g⁻¹ * k * g) ⁻¹' K := Set.ext fun g =>
-    ⟨fun h => mem_iInter₂.2 fun k m => ⟨(mem_normalizer_iff.1 h k).1 m, (mem_normalizer_iff''.1 h k).1 m⟩,
-      fun h k => ⟨fun m => (mem_iInter₂.1 h k m).1, fun m => by simpa [mul_assoc] using (mem_iInter₂.1 h _ m).2⟩⟩
-  have : IsClosed (normalizer (K : Set G) : Set G) := e ▸ isClosed_biInter fun k _ => (c.preimage (by fun_prop)).inter (c.preimage (by fun_prop))
-  have : CompactSpace (normalizer (K : Set G)) := isCompact_iff_compactSpace.1 this.isCompact
-  have := quotient_finite_of_isOpen _ (isOpen_sup_centralizer c)
-  exact finiteIndex_of_finite_quotient
 
 end GaussianFoundations.Lie

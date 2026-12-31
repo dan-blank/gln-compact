@@ -1,6 +1,12 @@
 import GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.Defs
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Main
-import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Line.Existence
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Projector.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.NewtonSeries.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Means.Diagonal
+import GaussianModel.FormsAsCovers.NearClass.CycleDegrees.Main
+import GaussianModel.FormsAsCovers.SheafTests.Complexes.TestsCommute
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.Main
 import GaussianModel.FormsAsCovers.Correspondence.Main
 
 namespace FormsAsCovers.Summit.Main
@@ -40,12 +46,6 @@ theorem gaussian_cases {p : ∀ (k : Type) [Field k] [NumberField k] (m : ℕ), 
     (IsCyclotomicExtension.Rat.finrank 4 (Fld n))
 
 variable [IsCyclotomicExtension {4} ℚ k] (f : Eigenform m k)
-
-theorem allowed_of_known (known : Tempered.KnownAtInfinity) (rank : 2 ≤ m) : Allowed f := by
-  refine gaussian_cases (p := fun _ _ _ m f => 2 ≤ m → Allowed f) f (by omega) (fun n _ _ _ _ _ i hi two f rank => ?_) rank
-  obtain ⟨⟨ι, w, e, N, pos, μ, φ, ne, form, smooth⟩, -⟩ := Infinity.True.exists_hypotheses hi two rank (Grand.Cusp.isForm_of_eigenform f) f.cusp.ne_zero
-  have coords (v) : ∀ g a b, (ι g a b).2 v = g a b := Subsingleton.elim w v ▸ e
-  exact ⟨ι, coords, N, pos, μ, φ, ne, form, smooth, known.isAllowed two coords pos smooth form ne⟩
 
 theorem geometry_of (h : ∀ {G} {U : Universe G}, U.IsUncorrelated → ¬Persists fun 𝔭 => (∑ i, G.α 𝔭 i).re ^ 2) (rank : 3 ≤ m) (allowed : Allowed f) : Geometry f := by
   refine gaussian_cases (p := fun _ _ _ m f => 3 ≤ m → Allowed f → Geometry f) f (by omega) ?_ rank allowed

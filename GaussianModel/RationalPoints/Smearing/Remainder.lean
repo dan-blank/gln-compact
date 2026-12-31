@@ -18,9 +18,6 @@ def rem (K : L.Sub (Fin w)) (U : L.Sub (Fin w × ι)) : L.Sub ι := (U ⊔ K.lef
 
 theorem rem_mem (P : Class L) (h : P K) (u : P U) : P (rem K U) := by unfold rem; in_class
 
-theorem ht_rem_le [Ranked L] [Degrees L] (h : Bdl K) (u : Neutral U) : ht (rem K U) ≤ Nat.card ι * ht K := by
-  grw [rem, ht_comap_le _ (Bdl.sup u.1 (Bdl.left h)), sup_comm, ht_sup_neutral (Bdl.left h) u, ht_left h]
-
 def up (K : L.Sub (Fin w)) (X : L.Sub ι) : L.Sub (Fin w × ι) := X.map (low w ι) ⊔ K.left ι
 
 def lift (Φ : L.Sub (Fin w ⊕ Unit)) (K : L.Sub (Fin w)) (X : L.Sub ι) : L.Sub ι := pack (packAlong ι Φ) ((up K X).reindex (.prodComm ..))
@@ -48,8 +45,6 @@ include h
 theorem eq_iff {x y} : ρ x () = y ↔ (fun a => x a - if a.1 = 0 then y else 0) ∈ K := by
   have := Lin.Map.rel_graph (f := ρ) (x := x) (y := fun _ => y)
   rw [h] at this; simpa [Lin.Sub.Rel, remGraph, funext_iff, Unique.forall_iff] using this.symm
-
-theorem ker : ρ.ker = K := by ext; simp [funext_iff, Unique.forall_iff, h.eq_iff]
 
 theorem apply_low (y) : ρ (fun a => if a.1 = 0 then y else 0) () = y := by simp [h.eq_iff]
 

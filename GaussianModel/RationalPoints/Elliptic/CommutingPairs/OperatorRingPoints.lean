@@ -137,49 +137,10 @@ theorem mem_span {u : X → ι → k} (m : ∀ i, IsForm d (u · i)) (n : ∀ p,
 theorem mem_line {j v} : v ∈ c.point V (fun p => line (proj p j)) ↔ ∃ w, v = ![c.s j ^ 2 • w, (c.s j * c.t j) • w, c.t j ^ 2 • w, c.y j • w] := by
   simp [line, c.mem_span (.coord j) (by simp), col, ev_coord, funext_iff, Fin.forall_fin_succ]
 
-theorem mem_pencil {j v} : v ∈ c.point V (fun p => pencil (proj p j)) ↔ ∃ w, v = ![c.s j • w, c.t j • w] := by
-  simp [pencil, c.mem_span (.pen j) (by simp), col, st, funext_iff]
-
-theorem smul_mem (a : A) {x} (h : x ∈ c.point V E) : a • x ∈ c.point V E := by
-  by_cases b : Subbundle E <;> simp_all [point, Submodule.smul_mem]
-
 theorem exists_lift {κ : Type} [Fintype κ] {F : X → Submodule k (κ → k)} (h : Subbundle E) (h' : Subbundle F) (f : Matrix κ ι k)
     (e : ∀ p, (E p).map (actₗ k f) = F p) : ∃ s : Matrix ι κ A, ∀ (V : Type) [AddCommGroup V] [Module k V] [Module A V] [IsScalarTower k A V] (y : κ → V),
       (fun i => ∑ a, s i a • y a) ∈ c.point V E ∧ (y ∈ c.point V F → (act f fun i => ∑ a, s i a • y a) = y) := by
   simpa only [c.mem_point h, c.mem_point h'] using c.values_lift h h' f e
-
-theorem exists_idempotent {ι : Type} [Fintype ι] {E : X → Submodule k (ι → k)} (h : Subbundle E) : ∃ e : Matrix ι ι A, e * e = e ∧
-    ∀ (V : Type) [AddCommGroup V] [Module k V] [Module A V] [IsScalarTower k A V] x, x ∈ c.point V E ↔ ∀ i, ∑ l, e i l • x l = x i := by
-  classical
-  obtain ⟨e, s⟩ := c.exists_lift h h 1 fun p => by ext; simp
-  simp only [act_one] at s
-  exact ⟨e, funext₂ fun i l => congrFun ((s A (e · l)).2 (by simpa [Pi.single_apply] using (s A (Pi.single l 1)).1)) i,
-    fun V _ _ _ _ x => ⟨fun m => congrFun ((s V x).2 m), fun r => by simpa only [r] using (s V x).1⟩⟩
-
-theorem flat {B : Submodule k (μ → V)} (h : ∀ a : A, ∀ x ∈ B, a • x ∈ B) : (c.point V).Flat B := fun ι κ _ _ f E F b b' e y m => by
-  have := Fintype.ofFinite κ
-  obtain ⟨s, r⟩ := c.exists_lift b b' f e
-  rw [mem_tensor] at m
-  refine ⟨fun i => ∑ a, s i.1 a • y (a, i.2), mem_tensor.2 ⟨fun b => (r V fun a => y (a, b)).1, fun i => ?_⟩, fun a b => congrFun ((r V _).2 (m.1 b)) a⟩
-  convert sum_mem (t := .univ) fun a _ => h (s i a) _ (m.2 a); simp
-
-theorem commute {Q : VPoint Y V} (h : ∀ a : A, Q.MapsTo Q (Algebra.lsmul k k V a)) : (c.point V).Commute Q where
-  left _ := c.flat fun a _ m => h a m
-  right {μ} _ G g ι κ _ _ f E F b b' e y m := by
-    classical
-    have := Fintype.ofFinite μ
-    obtain ⟨s, r⟩ := c.exists_lift g g 1 fun p => by ext; simp
-    rw [mem_tensor] at m
-    choose x n o using fun l => Q.onto f b b' e (m.1 l)
-    have t l : (fun i => ∑ a, s l a • x a i) = ∑ a, fun i => Algebra.lsmul k k V (s l a) (x a i) := by ext; simp
-    refine ⟨fun i => ∑ a, s i.2 a • x a i.1, mem_tensor.2 ⟨fun l => t l ▸ sum_mem fun a _ => h _ (n a), fun i => (r V (x · i)).1⟩, fun a l => ?_⟩
-    simp only [t, act_sum, act_linear, o]
-    simpa using congrFun ((r V _).2 (m.2 a)) l
-
-theorem map_point {φ : X → Y} (m : Morphism φ) (c' : Coords (Idx Y) A) (l : Idx Y → Idx X) (e : ∀ p j, proj (φ p) j = proj p (l j))
-    (h : ∀ j, c'.s j = c.s (l j) ∧ c'.t j = c.t (l j) ∧ c'.y j = c.y (l j)) : (c.point V).map φ = c'.point V :=
-  VPoint.ext_line (by simp) fun j => by
-    ext; rw [VPoint.map_apply _ _ (Subbundle.line.comp _ (.proj j))]; simp only [e, mem_line, h]
 
 end Coords
 end GaussianFoundations.Points

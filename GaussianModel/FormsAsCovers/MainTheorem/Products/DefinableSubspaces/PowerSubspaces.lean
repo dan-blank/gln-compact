@@ -59,8 +59,6 @@ def endo : W.Endo 0 := ⟨0, Frame.tiny_zero.congr, fun n => still (f n)⟩
 def pow (m : Mult ι) : Still (W.pow m) := fun n => ⟨fun a => ModuleCat.ofHom (((f n).app a).hom.compLeft _), fun a b x =>
   ModuleCat.hom_ext (LinearMap.ext fun v => funext fun j => congr($((f n).comm a b x) (v j)))⟩
 
-theorem endo_pow (m) : f.endo.pow m = (f.pow m).endo := rfl
-
 theorem push_apply (N n a) : (f.endo.push N n).1 a = ((N n).1 a).map ((f n).app a).hom := still_map ..
 
 theorem pull_apply (N n a) : (f.endo.pull N n).1 a = ((N n).1 a).comap ((f n).app a).hom :=

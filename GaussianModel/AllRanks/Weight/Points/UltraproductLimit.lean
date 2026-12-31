@@ -101,14 +101,6 @@ theorem limPoint_ran (t : Tight U a) (h : ∀ i, a i * a i = a i) : limPoint Λ 
   exact (HasValue.range_eq (x := (limPoint Λ).toSpec) ((congrArg _ (e ⟨a, t⟩)).trans (limPoint_graph Λ t))
     ((map_mul ..).symm.trans (congrArg φ (Subtype.ext (funext h))))).symm
 
-theorem ran_le_limPoint (t : Tight U a) {X : ∀ i, (lin (E i)).Sub Unit} [HasLim X] (h : ∀ᶠ i in U, ran (a i) ≤ X i) :
-    ran (Λ a) ≤ limPoint Λ (ulim U X) := by
-  have := hasLim_graph t.lies
-  rw [← range_toOp, Op.range, ← limPoint_graph Λ t]
-  refine ((limPoint Λ).map_le ..).trans ((limPoint Λ).mono ?_)
-  rw [← Maass.ultralimit_map₂]
-  exact Maass.ultralimit_mono₄ (h.mono fun i => (range_toOp _).trans_le)
-
 theorem limPoint_linEmb {φ : ∀ i, K →ₒ E i} {ψ : K →ₒ L} (h : ∀ c, Tight U (φ · c) ∧ ψ c = Λ (φ · c)) (X : (lin K).Sub ι) :
     limPoint Λ (ulim U fun i => linEmb (φ i) X) = linEmb ψ X :=
   point_eq_linEmb (x := (limPoint Λ).comp (SitedFieldEmbedding.ulim U fun i => linEmb (φ i)).toPoint) (fun c => by simp [limPoint_graph Λ (h c).1, (h c).2]) X
@@ -145,12 +137,6 @@ theorem ProjAlong.scales {p} (k : ProjAlong X p) : ProjAlong (linEmb φ X) (φ p
 theorem rksQuot_scales : rksQuot s (linEmb φ X) (φ a) = rksQuot (s / c) X a := by
   obtain ⟨p, k⟩ := exists_projAlong X
   rw [k.rksQuot, (k.scales h).rksQuot, ← map_mul, h.rks_map]
-
-theorem lenQuot_scales : lenQuot s (linEmb φ X) (φ a) = c * lenQuot (s / c) X a := by
-  obtain l | l := le_total s 0
-  · simp [lenQuot_of_nonpos l, lenQuot_of_nonpos (div_nonpos_of_nonpos_of_nonneg l h.pos.le)]
-  obtain ⟨p, k⟩ := exists_projAlong X
-  rw [k.lenQuot (div_nonneg l h.pos.le), (k.scales h).lenQuot l, ← map_mul, h.lenTo_map, mul_sub, mul_div_cancel₀ _ h.pos.ne']
 
 end
 

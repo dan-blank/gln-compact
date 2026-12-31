@@ -66,12 +66,6 @@ theorem proj_pow (j : ∀ i, Option ((A.pow n).J i)) : ∃ k, ∀ᶠ i in I.𝒰
   · obtain rfl : k.out i = a := by simpa [h] using e
     rw [Hom.eval_out lt]; rfl
 
-theorem proj_eval (j : ∀ i, Option (A.J i)) {k} (lt : k < n) : ∃ j' : ∀ i, Option ((A.pow n).J i), ∀ᶠ i in I.𝒰,
-    (j' i).map Prod.snd = j i ∧ ∀ x, (Hom.proj (A.pow n) j').out i x = ((Hom.proj A j).comp (.eval A n k)).out i x := by
-  refine ⟨fun i => if h : k.out i < n.out i then (j i).map (⟨_, h⟩, ·) else none, (N.lt_iff_out.1 lt).mono fun i h => ?_⟩
-  simp only [Hom.comp_out, Hom.proj_out, Hom.eval_out h, h, dite_true]
-  cases j i <;> exact ⟨rfl, fun _ => rfl⟩
-
 theorem short_of_eval {x : ∀ i, (A.pow n) i} (h : ∀ j < n, A.Short fun i => (Hom.eval A n j).out i (x i)) : (A.pow n).Short x :=
   short_of_proj fun j => by
     obtain ⟨k, e⟩ := proj_pow j

@@ -89,27 +89,11 @@ theorem height_member : height (member M y) = height y := let ⟨_, i, e⟩ := e
 
 theorem neutral_member : Neutral (member M y) ↔ Neutral y := let ⟨_, i, e⟩ := exists_up (K := K) M; e y ▸ neutral_map_iff_of_isEmb i _
 
-theorem J_member (v : ℕ × G) : J v (member M y) (member M z) = J v y z := by
-  obtain ⟨_, i, e⟩ := exists_up (K := K) M
-  rw [e, e, J_emb _ _ _ i, Link.J_up]
-
 theorem average_member {m : ℕ × G → (marked Γ K).Flag Ω} (h : IsMarking K.Split m) : av (fun v => member M (m v)) = member M (av m) := by
   obtain ⟨_, i, e⟩ := exists_up (K := K) M
   simp only [e, average_map_embedding i (emb_marking ((link Γ K).embed Ω) h), (link Γ K).average_lift h]
 
 theorem member_move (e : A ≃ Ω) (x : (marked Γ K).Flag A) : member M ((marked Γ K).move e x) = member (M.restrict (.ofEquiv e.symm)) x :=
   (congrArg (member M) ((marked Γ K).toSystem.move_eq e x)).trans (GaussianFoundations.Flag.ext fun t => (generic W).ev_push M (.ofEquiv e.symm) (x t))
-
-theorem member_oplus (P : Model Γ (Ω × A)) (x : (marked Γ K).Flag A) :
-    member P ((marked Γ K).oplus y x) = (member (P.restrict .fst) y + member (P.restrict .snd) x) :=
-  (congrArg (member P) ((marked Γ K).toSystem.oplus_eq_map y x)).trans <| ((embed_subAt P).map_add ..).trans <|
-    congrArg₂ (@HAdd.hAdd (GaussianFoundations.Flag _) _ _ instHAdd) (GaussianFoundations.Flag.ext fun t => (generic W).ev_push P .fst (y t))
-      (GaussianFoundations.Flag.ext fun t => (congrArg (subAt (K := K) P) (congrFun ((generic W).inr_eq Γ) (x t))).trans ((generic W).ev_push P .snd (x t)))
-
-theorem member_chart {ι : Type} [Finite ι] {q : ι → Setoid Ω} (h : IsChart q) (c) :
-    (member M ((marked Γ K).chart q c)) = bits M q (√(Real.log 2) • c) := generic_chart M h c
-
-theorem member_read {q : Setoid Ω} (h : IsEquipartitionReading q) : (member M ((marked Γ K).read q)) = √(Real.log 2) • M.flag (Quotient.mk q) :=
-  (generic W).ev_read M h
 
 end FiniteCoverTheory.Systems

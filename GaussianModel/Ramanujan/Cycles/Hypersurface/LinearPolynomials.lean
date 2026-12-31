@@ -35,10 +35,6 @@ theorem exists_shear (h : IsUnit (w i)) : ∃ e : MvPolynomial σ R ≃ₐ[R] Mv
     (bind₁_X_right ..).trans (by simp), fun j n => (bind₁_X_right ..).trans (by simp [n])⟩ <;>
     refine algHom_ext fun j => ?_ <;> obtain rfl | n := eq_or_ne j i <;> simp [*] <;> grind
 
-theorem isRegular_linear (h : IsUnit (w i)) {G : MvPolynomial σ R} (z : linear w * G = 0) : G = 0 := by
-  obtain ⟨e, h, -⟩ := exists_shear h
-  simpa [← h, isRegular_X.left.mul_left_eq_zero_iff] using congr(e.symm $z)
-
 theorem prime_linear [IsDomain R] (h : IsUnit (w i)) : Prime (linear w) :=
   let ⟨e, h, _⟩ := exists_shear h
   h ▸ (MulEquiv.prime_iff e).2 X_prime

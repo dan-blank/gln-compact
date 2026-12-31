@@ -127,8 +127,6 @@ theorem tendsto_along [FiniteDimensional ℝ E] (h : P.Positive X.forms) (t : Te
 
 def slope (a b : α) : E := (rk b - rk a)⁻¹ • (V.deg b - V.deg a)
 
-theorem chern_eq (j) : V.chern c j = V.slope (c j) (c (j + 1)) := rfl
-
 theorem smul_slope (l : a ≤ b) : (rk b - rk a) • V.slope a b = V.deg b - V.deg a := by
   obtain rfl | l := l.eq_or_lt
   exacts [by simp, smul_inv_smul₀ (sub_pos.2 (rk_strictMono l)).ne' _]

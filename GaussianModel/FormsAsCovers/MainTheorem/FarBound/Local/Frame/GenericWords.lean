@@ -191,23 +191,4 @@ theorem exists_letterIndexData {s : 𝔽} {F G} (t : PointEvaluationData (ground
       (by rw [Prod.fst_sub, Prod.fst_sum]; rfl) (by simp only [Prod.snd_sum, Prod.snd_mul, Prod.snd_sub, ez, mul, ℓ.mul (mα j).1, one_mul, map_sub (ℓ.act u w)]; rw [map_sum]) i
   · exact act (sum_mem (t := .univ) fun j _ => mul_mem (eα j) (ex j)) Prod.fst_sum (by simp only [Prod.snd_sum, Prod.snd_mul, mul, map_sum]) i
 
-theorem generic_of_deep {α : Type*} {l : Filter α} {K J I E : Type} [OpField K] [Consts K Φ] [Serves K Φ] {Λ : Degrees K Φ} {L : α → Words.Lat Λ} {𝓐} (h : Words.Lat.IsDeep l L 𝓐)
-    (mem : A ∈ 𝓐) (t : Λ.IsTame A) {μ : ℝ} (pos : 0 < μ) (large : ∀ᶠ i in l, μ ≤ (L i).base.space.len) (ω : ∀ i, J ⊕ I ⊕ E → _) :
-    Cross.Generic A l (L · |>.base.space.len) (fun i => ⟨((L i).pair t).space, ω i⟩) fun i x => ((L i).pair t).act ((L i).φ x) := by
-  have keeps (i) (x : A) : (L i).φ x ∈ ((L i).pair t).ring := ⟨fun _ => mem_word x.2, fun _ => mem_word x.2⟩
-  refine ⟨fun i => ⟨.mk' ⟨⟨fun x : A => ((L i).pair t).act ((L i).φ x), by simp⟩, fun x y => by simpa using Words.Pair.act_mul (keeps i x) (keeps i y)⟩
-    fun x y => by simpa using Words.Pair.act_add (keeps i x) (keeps i y), fun _ => rfl⟩, fun {x} m => Metric.tendsto_nhds.2 fun ε z => ?_, large.mono fun _ => pos.trans_le⟩
-  filter_upwards [large, Line.eventually_generic t h mem m (half_pos (mul_pos z pos))] with i large near
-  have p := pos.trans_le large
-  rw [Real.dist_eq, div_sub' p.ne', abs_div, abs_of_pos p, div_lt_iff₀ p, mul_comm]
-  refine lt_of_le_of_lt (le_of_eq_of_le ?_ near) ((half_lt_self (mul_pos z pos)).trans_le (by gcongr))
-  rw [Words.Pair.len_eq]
-  rw [(Line.sends_pair t (L i) m).rank_eq, ← Words.Pair.dim_image _ (Submodule.map_le_iff_le_comap.2 (keeps i ⟨x, m⟩).1)]
-  refine congrArg (fun U => |((L i).pair t).space.dim U - _|) (le_antisymm ?_ ?_)
-  · rintro _ ⟨v, rfl⟩
-    obtain ⟨v, rfl⟩ := Words.Pair.cls_surjective _ v
-    exact ⟨_, ⟨v, v.2, rfl⟩, (Words.Pair.act_cls (keeps i ⟨x, m⟩) v).symm⟩
-  · rintro _ ⟨_, ⟨v, k, e⟩, rfl⟩
-    exact ⟨_, (Words.Pair.act_cls (keeps i ⟨x, m⟩) ⟨v, k⟩).trans (congrArg _ (Subtype.ext e))⟩
-
 end FormsAsCovers.Summit.Far

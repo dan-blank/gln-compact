@@ -90,9 +90,6 @@ theorem saturated_rows (h : Y.FG) : Saturated (Y.restrictScalars (𝒪 E)ᵐᵒ�
   let e := LinearEquiv.piCongrRight fun _ : ι => (opLinearEquiv Eᵐᵒᵖ (M := E)).symm
   exact saturated_restrictScalars (Submodule.comap_map_eq_of_injective (f := e.toLinearMap) e.injective Y ▸ (saturated_iff_fg.2 (h.map e.toLinearMap)).comap _)
 
-theorem level_ne_top : level Y A t ≠ ∞ := ne_top_of_le_ne_top (b := .ofReal t * card ι) (by finiteness) <| by
-  grw [level, len_near (t := t) (saturated_rows Submodule.fg_bot) ((mulϖ_ball (c := t) inf_le_right).trans (ball_anti A.subset_univ le_rfl)), rk_card]; simp
-
 theorem level_le (f : Module.End Eᵐᵒᵖ (ι → Eᵐᵒᵖ)) (h : ∀ x ∈ W, f x ∈ Z ∧ (x ∈ ball .univ ε → f x ∈ ball .univ 0) ∧ (f x ∈ ball A t → x ∈ ball A (t - ε))) (l : size (Y ⊔ W) - size W < δ) :
     level Y A t ≤ level Z A t + 2 * (.ofReal ε * card ι) + .ofReal t * .ofReal δ := by
   obtain ⟨V, le, g, l⟩ : ∃ V ≤ W, V.FG ∧ size (Y ⊔ W) - size V < δ := by

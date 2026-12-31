@@ -73,7 +73,6 @@ def lat (Z : Matrix (Fin 2) (Fin 2) Arch) : Pt →+ Fin 2 → Arch :=
 theorem lat_apply (Z a) : lat Z a = Z *ᵥ fun j => toArch (a j : Fld) := rfl
 theorem lat_one (a j) : lat 1 a j = toArch (a j : Fld) := by rw [lat_apply, one_mulVec]
 theorem lat_mul (Z Z' a) : lat (Z * Z') a = Z *ᵥ lat Z' a := by simp only [lat_apply, mulVec_mulVec]
-theorem lat_smul (c : ℝ) (Z a) : lat (c • Z) a = c • lat Z a := by simp only [lat_apply, smul_mulVec]
 theorem coord_lat_one (a j) : coord (lat 1 a) j = intCoord a j := by rw [coord_apply, lat_one]; exact archBasis_repr ..
 
 theorem norm_mulVec_le (Z : Matrix (Fin 2) (Fin 2) Arch) (u) : ‖Z *ᵥ u‖ ≤ (∑ j, ∑ k, ‖Z j k‖) * ‖u‖ := (pi_norm_le_iff_of_nonempty _).2 fun j => by

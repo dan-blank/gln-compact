@@ -43,39 +43,4 @@ theorem Fun.IsBoundedByPow.root {φ : L.Fun} {Z Y w} (h : φ.IsBoundedByPow Z Y 
   refine ((h.inf (l.mono le_top le_top fun _ _ => le_rfl)).mul (isRow_root m b p) ((root_le b p (lt_add_of_pos_right 1 d)).mono fun _ h z _ => h z)).mono (by simp) le_rfl fun z _ => ?_
   rw [Pi.mul_apply, mul_assoc, one_add_mul, Pi.inf_apply]; exact add_le_add (by grw [min_le_left]) (by grw [min_le_right, b, mul_comm, o])
 
-variable (L) in
-theorem exists_bump (three : 3 ≤ n) (m : f ∈ s.fns n) (b : ∀ z, ‖f z‖₊ ≤ C) (p : 0 < k) (supp : Bounded f.support) : ∃ B, Bounded B ∧
-    ∀ (A : Annulus) W c c' μ (v w u : Pt n → ℝ≥0), 0 < c → c < c' → 0 < μ → (∀ k, ∃ l, (k, l) ∈ W) → IsPeriod (A.zone 0 W c) u → Above (A.zone 0 W c) u →
-      (∀ z ∈ A.zone 0 W c, v z * w z ≤ u z) →
-      (∀ Ω ⊆ A.zone 0 W c, Affinoid Ω → ∃ t : Finset (Set (Pt n)), Ω ⊆ ⋃₀ t ∧ ∀ V ∈ t, Affinoid V ∧ (Analytic V f ∨ ∀ z ∈ V, ‖f z‖₊ ≤ v z ^ k)) →
-      ∃ θ₀, ∀ T : L.Fun, T.IsSection (A.zone 0 W c ∩ B) θ₀ → T.IsBoundedByPow .univ (A.zone 0 W c ∩ B) w → ∀ Z Y, MeasurableSet Z → Bounded Y → Y ⊆ A.zone μ W c' → ∀ θ : ℝ, ∀ ε > 0,
-        ∃ (x : Bop K) (S : L.Fun), Shrinks x ε ∧ S.IsSection Y θ ∧ (op x • L.only Z (L.root f k T)).HasSeries Y u S := by
-  have ⟨r, l, d, d0, bd⟩ := supp
-  obtain ⟨⟨q, rq, q1⟩, j, -, jd⟩ := And.intro (exists_negPower_between (Real.toNNReal_lt_one.2 l)) (exists_negPower_between (a := 0) (b := ⟨d, d0.le⟩) d0)
-  have v₁ : Vertical fun z : Pt n => max (pw (q + 1 : ℚ)) ‖z.entry‖₊ := (Runge.vertical_apart (.torsion Cl 0) (q + 1)).congr fun z _ => by
-    rw [show (Shtuka.torsion Cl 0 : Pt n).entry = 0 from funext₂ fun _ _ => zero_smul ℚ_[ℓ] _, sub_zero]
-  have v₂ := vertical_log (n := n) (j + 1)
-  let B := {z : Pt n | ‖z.entry‖₊ ≤ pw q} ∩ {z | pw j ≤ ‖Roots.log z.base‖₊}
-  have int {z} (h : f z ≠ 0) : ‖z.entry‖₊ < pw q ∧ pw j < ‖Roots.log z.base‖₊ := ⟨lt_of_le_of_lt ((bd z h).1.trans r.le_coe_toNNReal) rq, jd.trans_le (bd z h).2⟩
-  refine ⟨B, ⟨_, q1, _, negPower_pos j, fun _ => id⟩, fun A W c c' μ v w u c0 cc μ0 sides per ⟨a, a0, low⟩ le cov => ?_⟩
-  obtain ⟨δ, d, o⟩ := exists_pos_mul_lt a0 (C ^ k⁻¹)
-  obtain ⟨t, l⟩ := exists_nat_negPower_le d
-  refine ⟨t, fun T sec up Z Y mZ bY iY θ ε e => ?_⟩
-  have zero : (L.root f k T).IsBoundedByPow .univ f.supportᶜ 0 := (T.exists_le.choose_spec.root m b p).mono le_top le_top fun z h => by simp [not_not.1 h, p.ne']
-  refine hartogs three c0 cc μ0 sides per ⟨a, a0, low⟩ ⟨_, supp, zero.only mZ⟩
-    (.only (.cover (s := univ) (V := ![B, {z | pw q ≤ ‖z.entry‖₊}, {z | ‖Roots.log z.base‖₊ ≤ pw j}]) fun z _ => ?_) mZ) bY iY θ e
-  obtain x | x := le_total (pw q) ‖z.entry‖₊
-  · exact ⟨1, mem_univ _, x, by simpa [zero_lt_one.not_ge] using (Vertical.pw q).special v₁, (zero.of_zero le_rfl fun _ m h => (int h).1.not_ge m.2).near.locally⟩
-  obtain y | y := le_total ‖Roots.log z.base‖₊ (pw j)
-  · exact ⟨2, mem_univ _, y, by simpa using v₂.special (.pw j), (zero.of_zero le_rfl fun _ m h => (int h).2.not_ge m.2).near.locally⟩
-  refine ⟨0, mem_univ _, ⟨x, y⟩, by simpa [zero_lt_one.not_ge] using (v₁.special (.pw q)).inter ((Vertical.pw j).special v₂), fun Ω i aff => ?_⟩
-  obtain ⟨t, c, H⟩ := cov Ω (i.trans Set.inter_subset_left) aff
-  refine cover_bind c fun V x => ⟨{Ω ∩ V}, by simp, fun _ h => mem_singleton.1 h ▸ ⟨aff.inter (H V x).1, ?_⟩⟩
-  obtain ⟨s', an⟩ | sm := (H V x).2; swap
-  · exact ((up.root m b p).mono le_top (Set.inter_subset_left.trans i) fun z h => (mul_le_mul_left ((NNReal.rpow_inv_le_iff p).2 (sm z h.2)) _).trans (le z (i h.1).1)).near
-  obtain ⟨χ, X, N⟩ := sec.near Ω i aff
-  exact ⟨L.root f k χ, (X.subset Set.inter_subset_left).mul (isRow_root (Stage.functions_mono le_sup_left m) b p)
-    (.of_forall fun _ => ((an.mono le_sup_right).subset Set.inter_subset_right).pow _),
-    map_sub (L.root f k) .. ▸ (N.root m b p).mono le_top Set.inter_subset_left fun z h => by grw [b, l, o, low z (i h.1).1]⟩
-
 end SteinbergForms.Leaf.Setting

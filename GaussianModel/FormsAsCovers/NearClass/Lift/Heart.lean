@@ -123,32 +123,5 @@ theorem exists_sections [Algebra ℚ R] {I : Type} (E : I → Sheaf 𝔽 S) (T :
   exact ⟨rank_eq_zero_iff.1 (by rw [← Φ.map_comp, rk, DeformedStability.rk, T.map_comp, Functor.map_comp, t.zero, Hall.Angles.RankFn.zero]),
     .mk' (exact_of_len_le (by simp [rk, len, b])) (mono f (h.inj _)) ((epi_iff_rank _).2 ((rk g).trans (a.trans (len k).symm)))⟩
 
-theorem abs_corank_le {C L Q : D.Q.FullSubcategory} {u : _ ⟶ C} (t : IsTri (D.functor.map f) u) (e : IsExt L C Q) :
-    |ν F.chi - D.rk f - D.τ.proj 0 Q| ≤ 2 * D.σ.mass (D.σ.hi (-5 / 2) L.obj) + 4 * (D.σ.mass (D.σ.lo (-1) Q.obj) + D.σ.mass (D.σ.hi 1 Q.obj)) := by
-  have := two_le_pi; have := pi_le_four; have := pi_gt_three
-  let lo θ (X : D.Q.FullSubcategory) : D.Q.FullSubcategory := ⟨_, D.lo θ _ X.2⟩
-  let hi θ X : D.Q.FullSubcategory := ⟨_, Pairing.prop_hi D.σ D.lo θ X⟩
-  have le X : D.τ.rk 0 X ≤ 2 * D.σ.mass X.obj := (D.τ.rk_le_mass ..).trans (D.mass_le X)
-  have sub {X Y Z} (e : IsExt X Y Z) : D.τ.rk 0 Y ≤ D.τ.rk 0 X + D.τ.rk 0 Z := by simpa using (D.τ.rankFn 0).dim_le e
-  have pr X := abs_le.1 (((Shear.isTest_proj D.τ 0).bound X).trans ((one_mul _).trans_le (D.mass_le X)))
-  have c : ν F.chi - D.rk f = D.τ.rk 0 C := by
-    rw [← D.dim_eq F, ← Hall.Angles.RankFn.exact _ t, Hall.Angles.rank_of_below' t (D.between_sheaf E).below le_rfl, rk]; simp
-  have low : D.τ.below _ (lo (-5 / 2) L) := D.turns.below (D.σ.below_lo ..)
-  have l : IsExt (lo _ L) L (hi _ L) := (isExt_map_iff D.Q.ι).1 (D.σ.isTri (-5 / 2) L.obj).isExt
-  have l₀ := sub l
-  have l₁ := sub (l.shift 1)
-  rw [D.τ.rk_of_below low] at l₀
-  rw [D.τ.rk_of_below (show D.τ.below (0 - π / 2) _ from low.shift 1)] at l₁
-  have p : IsExt (lo 1 Q) Q (hi 1 Q) := (isExt_map_iff D.Q.ι).1 (D.σ.isTri 1 Q.obj).isExt
-  have q : IsExt (lo (-1) Q) (lo 1 Q) (hi (-1) (lo 1 Q)) := (isExt_map_iff D.Q.ι).1 (D.σ.cuts_lo (a := -1) (b := 1) (by norm_num) Q.obj).isExt
-  have b : (Pairing.subStability D.σ D.lo).Between (-1) 1 (hi (-1) (lo 1 Q)) := have b := D.σ.between_slice (-1) 1 Q.obj; ⟨b.above, b.below⟩
-  have mid : D.τ.rk 0 (hi (-1) (lo 1 Q)) = _ := D.τ.rk_eq_proj ⟨(D.turns.above b.above).mono, (D.turns.below b.below).mono⟩
-  have sh (X : D.Q.FullSubcategory) (n : ℤ) := (D.τ.rk_le_mass 0 (X⟦n⟧)).trans ((D.τ.mass_shift ..).trans_le (D.mass_le X))
-  rw [c, D.τ.proj_additive 0 p, D.τ.proj_additive 0 q]
-  change _ ≤ 2 * D.σ.mass (hi _ L).obj + 4 * (D.σ.mass (lo _ Q).obj + D.σ.mass (hi 1 Q).obj)
-  rw [abs_le]
-  constructor <;> linarith [sub e, sub e.rot, sub p, sub q, sub p.inv, sub q.rot, pr (hi 1 Q), pr (lo (-1) Q), le (hi 1 Q), le (lo (-1) Q),
-    le (hi (-5 / 2) L), sh (hi (-5 / 2) L) 1, sh (hi 1 Q) (-1), sh (lo (-1) Q) 1]
-
 end DeformedStability
 end FormsAsCovers.Near.Lift

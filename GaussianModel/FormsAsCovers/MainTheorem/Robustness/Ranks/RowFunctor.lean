@@ -33,8 +33,6 @@ theorem hrank_eq (f : X ⟶ Y) (a) : hrank f.hom a 0 = .ofReal (rank ((cohMap f)
 
 theorem cohomologyLength_eq (X : 𝔸.Mod R) (a j) : X.obj.hl a j = .ofReal (len ((coh j X).obj a)) := Rate.Roof.hl_eq_len_rows ..
 
-theorem app_eq_zero : (cohMap f).app a = 0 ↔ hrank f.hom a 0 = 0 := by rw [hrank_eq, ENNReal.ofReal_eq_zero, (rank_nonneg _).ge_iff_eq', RamanujanBound.rank_eq_zero_iff]
-
 theorem len_eq_zero (z : X.obj.hl a j = 0) : len ((coh j X).obj a) = 0 := by simp [len_coh, z]
 
 theorem len_tri (t : IsTri f q) (a) : len ((coh 0 Y).obj a) = rank ((cohMap f).app a) + rank ((cohMap q).app a) := by

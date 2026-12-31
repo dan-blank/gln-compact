@@ -192,49 +192,4 @@ theorem spreads_three (big : X.IsBig A) {a b c : ℝ} (a0 : 0 < a) (b0 : 0 < b) 
   obtain ⟨U, l⟩ := T₁.exists_line
   exact (((Spreads.refl (big_box two c0).nonneg).forget S₃ g₃ two c0).forget T₂ (fun w f => l₂ (g₂ w f)) (big_box big a0) b0).forget U (fun w f => l (l₁ (g₁ w f))) big a0
 
-theorem exists_spread (d' l : ℕ) [NeZero d'] [NeZero l] : ∃ K ≥ (1 : ℝ), ∀ ⦃P P' : Type⦄ [Divisors P] [Divisors P'] ⦃d⦄ ⦃X : Summit.Model P d⦄ ⦃X' : Summit.Model P' d'⦄ ⦃π A B⦄
-    ⦃f : Under X X' π⦄, Spreads f l A B →
-    ∀ ⦃Y : X'.Over⦄ ⦃H⦄ ⦃h : Deg H⦄ ⦃D⦄ ⦃E : Y.Cx H⦄, X'.IsBig H → IsAmple (Y.all.rich H) h → (∀ Z ∈ D, 0 ≤ Z) → IsFine D (K • h) E → B ≤ h.1 →
-    ∃ (Y' : X'.Over) (F : Y'.Cx H), IsFine D h F ∧ F.obj.chi = E.obj.chi ∧ size h F = size h E ∧ ∀ x ∈ Set.Ioc (0 : ℝ) 1, ∀ r ≥ 0,
-      (∀ s ∈ (f.under Y).all.sec (x • A), IsUnit s → loss h (x • h) (Y.all.of (x • h) s) E ≤ r) → ∀ R ≥ (1 : ℝ), h.1 ≤ R • B → ∀ n > (0 : ℕ), ∀ y ≥ 0,
-        y * R * (10 * n) ^ l ≤ x → thinAt h y F ≤ K * (r + size h E / n) := by
-  have d0 := d'.cast_nonneg (α := ℝ); have := cost_twist_constant_pos d' (d' + 1); have := slope_pos d'
-  obtain ⟨C, C1, hC⟩ : ∃ C : ℝ, 1 ≤ C ∧ 676 ^ 2 ^ l = C := ⟨_, one_le_pow₀ (by simp), rfl⟩
-  have more := le_mul_of_one_le_left (by positivity : (0 : ℝ) ≤ 2 * (d' + 1)) C1
-  obtain ⟨K, range, steep⟩ := exists_ge_ge (13 * (C * (2 * (d' + 1))) : ℝ) ((d' + 1) * (4 * 2 ^ l * cost d' (d' + 1) + slope d'))
-  refine ⟨K, by linarith, fun P P' _ _ d X X' π A B f spreads Y H h D E big am pos fine low => ?_⟩
-  have B0 := spreads.le.1.trans spreads.le.2
-  obtain ⟨M, scales, lat, o, thick, -⟩ := IsFine.exists_module (h := (K / 13) • h) (D := D) (E := E) (by convert fine using 1; module) (am.smul (by linarith))
-  replace o a (i : Dom (Y.all.rich H) (K • h) a) := o a i.congr
-  obtain ⟨Y', M', keeps, main⟩ := spreads.out big lat (thick _)
-  rw [hC] at keeps
-  have wide := (am.smul (x := d' + 1) (by positivity)).smul two_pos
-  have up {a} (i : Dom (Y.all.rich H) ((13 : ℝ) • C • (2 : ℝ) • (d' + 1 : ℝ) • h) a) : Dom (Y.all.rich H) (K • h) a :=
-    .of_le (x := 13 * (C * (2 * (d' + 1)))) am.nef i.congr range
-  obtain ⟨L⟩ := (keeps.exact wide (fun a i => o a (.of_le (x := C * (2 * (d' + 1))) am.nef i.congr (by linarith)))
-    (ready scales (wide.smul (x := C) (by linarith)) (fine.of_subset @up) fun a i => o a (up i)).2).rounding (am.smul (by positivity))
-      fun a _ => have := keeps.space a; Rk_ne_top Module.Finite.fg_top _
-  obtain ⟨good, chi, same, -⟩ := keeps.fine scales am fine pos o L le_rfl (by linarith)
-  refine ⟨Y', L.cx, good, funext chi, same, fun x ⟨x0, x1⟩ r r0 units R R1 high n n0 y y0 small => ?_⟩
-  have n1 : (1 : ℝ) ≤ n := mod_cast n0
-  have E0 := size_nonneg h E
-  have tiny {z : ℝ} (i : z ≤ (10 * n) ^ l) : y * z ≤ x := small.trans' (by grw [i]; gcongr; exact le_mul_of_one_le_right y0 R1)
-  have yn := tiny (z := n) (.trans (by linarith) (le_self_pow₀ (by linarith) (NeZero.ne l)))
-  have y3 : 0 ≤ (3 ^ l)⁻¹ * x - y := sub_nonneg.2 ((le_inv_mul_iff₀' (by positivity)).2 (tiny (by gcongr; linarith)))
-  refine (L.thinAt_le (r := 2 ^ l * (cost d' (d' + 1) * r + 2 * (cost d' (d' + 1) * size h E) / n)) am le_rfl y0 (by nlinarith only [yn, x1, n1, y0]) (by positivity) fun k i s mem unit => ?_).trans ?_
-  · have k1 : (k : ℝ) ≤ d' := mod_cast Finset.mem_range_succ_iff.1 i
-    have loses := main (a := k • h) (V := x • h) (r := cost d' (d' + 1) * r) (m := cost d' (d' + 1) * size h E) x0 n0 (smul_le_smul_of_nonneg_left low x0.le)
-      fun t ⟨t0, t1⟩ => by
-        have dom : Dom (Y.all.rich H) ((d' + 1 : ℝ) • h) (k • h + t • x • h) :=
-          (Dom.of_abs (x := k + t * x) (y := d' + 1) am.nef (by rw [abs_of_nonneg (by positivity)]; nlinarith)).congr
-        exact ⟨o _ (dom.of_le am.nef (by linarith)), dim_le_size scales am dom, fun s m u => (le_reach (by grw [loss_le_loss scales am dom, units s m u])).1⟩
-    obtain ⟨o, -, loses⟩ := loses 0 (by simp)
-    rw [zero_smul, add_zero] at o loses
-    grw [loses s (Y'.sec_le (by grw [Submodule.coe_smul, high, smul_smul]; exact smul_le_smul_of_nonneg_right ((le_div_iff₀ (by positivity)).2 small) B0) mem) unit,
-      ← Model.reach_mul_le (b := k • h + y • h) (c := k • h + (3 ^ l : ℝ)⁻¹ • x • h) o.finite (by rwa [add_sub_cancel_left])
-        (Y'.all.one ((smul_nonneg y3 (B0.trans low)).trans_eq (by push_cast; module))), one_mul, sub_le_self _ (by positivity)]
-  grw [same, ← steep, show y ≤ 1 / n from (le_div_iff₀ (by positivity)).2 (yn.trans x1), mul_assoc _ (_ + _)]
-  gcongr _ * ?_
-  simp only [div_eq_mul_inv]; linarith only [show 0 ≤ (2 * 2 ^ l * cost d' (d' + 1) + slope d') * r by positivity]
-
 end FormsAsCovers.Summit.Layers

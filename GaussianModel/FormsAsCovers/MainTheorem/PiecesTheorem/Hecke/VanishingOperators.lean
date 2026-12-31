@@ -64,37 +64,4 @@ theorem exists_points (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) (eb : b.1 = B) 
     exact (thick_liesOn Z).isTest_X (k ab am l) (le_max_right ..) ((sized_dom (g := (N : ℝ) • g) am ((ab.dom (G := g) r0 (le_max_right x 0)
       (.of_le nef (show (convex P).Dominates (x • b.1) g by rw [eb]; exact dom) (le_max_left ..))).congr rfl)).mono (le_max_left ..))
 
-theorem mem_vanishing_of_multiple (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) (test : ∀ᶠ H in polars P, ∀ Y : X.Over, ∃ a, (theory H Y).IsTest ((theory H Y).LiesOn Z) a (Φ _ euler))
-    (k : ∀ᶠ H in polars P, X.IsBig H.1 → ∀ ⦃b : Deg H⦄, b.1 = B → ∀ r > 0, ∀ᶠ j : ℕ in atTop, ∀ c > 0, ∀ k : ℕ, Always X b r fun N h Y σ E ε => Above b r (j * N) h →
-      ∀ ⦃I⦄, IsShare σ E I h (supportFrameCostConst d) c (Y.all.rich H) → σ.Between (-(Real.pi / 4)) (1 / 4) I → (theory H Y).Kills (k • N • Z) (ob I) →
-        |(theory H Y).op (points N L) (Φ _ euler) (ob I)| ≤ ε) : Φ ∈ dead X B Z L := Set.mem_ofPred.2 <| by
-  filter_upwards [test, k] with H test k big b eb r r0 c c0 n ω lim ε e
-  have nef : b ∈ nefs H := show b.1 ∈ (convex P).Convex by rw [eb]; exact B.2
-  obtain ⟨j, k, j0⟩ := ((k big eb r r0).and (eventually_gt_atTop 0)).exists
-  filter_upwards [(Nat.tendsto_div_const_atTop j0.ne').eventually ((k c c0 (n * (2 * j)) lim (ε / (2 * j) ^ L.length) (by positivity)).and (eventually_gt_atTop 0))]
-    with N ⟨k, N0⟩ h a Y σ E m F f mod I s narrow z
-  have le : N ≤ 2 * j * (N / j) := by nlinarith [Nat.lt_mul_div_succ N j0]
-  have eq (N') := points_mul (N := N') (test Y).choose_spec (fun υ m => (div_theory H Y).ge (deg_le (by rw [← eb]; exact b.2) (lines υ m)))
-    (z.liesOn.of_le (n * N) (by simp [mul_assoc]))
-  have := k (a.of_le nef r0 (N.div_le_self j)) F f mod (a.of_le nef r0 (N.mul_div_le j)) s narrow <| (theory H Y).kills_mono z fun p q => by
-    simp only [← mul_smul, Pi.smul_apply, mul_assoc n] at q ⊢
-    exact nsmul_le_nsmul_left (not_lt.1 fun l => q.not_ge (nsmul_nonpos l.le _)) (Nat.mul_le_mul_left n le)
-  rw [eq, abs_mul, abs_pow, Nat.abs_cast] at this ⊢
-  grw [Nat.cast_le.2 le, Nat.cast_mul, mul_pow, mul_assoc, this]
-  exact le_of_eq (by push_cast; field)
-
-theorem mem_vanishing_of_approx {ι : Type} [Countable ι] {Ψ : ι → Operator P} (lines : ∀ υ ∈ L, υ ⊔ 0 ∈ Deg B) (mem : ∀ i, Ψ i ∈ dead X B Z L)
-    (near : ∀ᶠ H in polars P, ∀ ε > 0, ∃ i, ∀ Y : X.Over, (theory H Y).IsTest ((theory H Y).LiesOn Z) ε (Φ _ euler - Ψ i _ euler)) : Φ ∈ dead X B Z L :=
-  Set.mem_ofPred.2 <| by
-  filter_upwards [near, eventually_countable_forall.2 fun i => Set.mem_ofPred.1 (mem i)] with H near mem big b eb r r0 c c0 k ω lim ε e
-  obtain ⟨K, K0, norm⟩ := exists_points (X := X) (Z := Z) lines eb r0
-  obtain ⟨η, pos, le⟩ := exists_pos_mul_lt (half_pos e) (K * c)
-  obtain ⟨i, near⟩ := near η pos
-  filter_upwards [mem i big eb r r0 c c0 k lim _ (half_pos e)] with N mem h a Y σ E m F f mod I s n z
-  have m0 := (size_nonneg ..).trans mod.1
-  have : |(theory H Y).op (points N L) (Φ _ euler - Ψ i _ euler) (ob I)| ≤ K * η * size h (ob I).out :=
-    (norm a (a.ample (show b.1 ∈ (convex P).Convex from eb ▸ B.2) r0) (near Y)).le (z.liesOn.of_le (D' := Z) (k * N) (by simp [mul_assoc]))
-  grw [size_out, s.size_le, mod.1, map_sub, Pi.sub_apply, ← abs_sub_abs_le_abs_sub] at this
-  linarith [mem a F f mod s n z, mul_le_mul_of_nonneg_right le.le m0]
-
 end FormsAsCovers.Summit.Hecke

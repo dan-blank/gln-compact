@@ -91,9 +91,6 @@ abbrev pull (π : ScaledHom D' D) : Shape D' := Z.comap (π : D' →* D) π.cont
 @[simp] theorem push_image (π : ScaledHom D D') (s : Surjective π) : (Z.push π s).image (inertia D') = Z.image (inertia D) :=
   (Z.map_image ..).trans (congrArg _ (by ext; simp))
 
-theorem pull_image (π : ScaledHom D' D) (s : Surjective π) : (Z.pull π).image (inertia D') = Z.image (inertia D) :=
-  (Z.comap_image ..).trans (congrArg _ (Eq.trans (congrArg _ (by ext; simp)) (Subgroup.map_comap_eq_self_of_surjective (f := (π : D' →* D)) s _)))
-
 @[fun_prop] theorem continuous_density {X : Type*} [TopologicalSpace X] {a b : X → ℍ} {σ : X → D} (ca : Continuous a) (cb : Continuous b)
     (cσ : Continuous σ) : Continuous fun x => Z.density (a x) (b x) (σ x) := by
   simp only [density_eq]
@@ -134,9 +131,6 @@ theorem density_comm (σ : D) : Z.density b a σ = .ofReal (expo σ) * Z.density
 theorem density_conj (g : S3) : (Z.conj g).density (a * g.1⁻¹) (b * g.1⁻¹) = Z.density a b := by
   ext σ; rw [density_eq, density_eq, ← smul_mul_assoc, newton_conj]
 
-theorem density_pull (π : ScaledHom D' D) (σ : D') : (Z.pull π).density a b σ = Z.density a b (π σ) := by
-  rw [density_eq, density_eq, π.pos_map]; exact Z.newton_comap ..
-
 theorem density_push (π : ScaledHom D D') (s : Surjective π) (σ : D) :
     (Z.push π s).density a b (π σ) = newton (Z.image (π : D →* D').ker) a (b * (Z.u σ)⁻¹) := by
   rw [density_eq, u_inv, mul_smul_comm, ← smul_mul_assoc, π.pos_map]; exact Z.newton_map (π : D →* D') ..
@@ -162,17 +156,6 @@ theorem measure_push (π : ScaledHom D D') (s : Surjective π) : (Z.push π s).m
   simp only [e]
   rw [lintegral_lintegral_swap (Measurable.aemeasurable (by fun_prop))]
   simp [f]
-
-theorem measure_pull (π : ScaledHom D' D) (o : IsOpenEmbedding π) : (Z.pull π).measure a b = (π.index : ℝ≥0∞) • (Z.measure a b).comap π := by
-  ext V m
-  have e := o.measurableEmbedding
-  have m' := e.measurableSet_image.2 m
-  have : ∫⁻ σ in π '' V, Z.density a b σ ∂(haar D').map π = ∫⁻ σ in V, Z.density a b (π σ) ∂haar D' := by
-    rw [setLIntegral_map m' (by fun_prop) e.measurable, o.injective.preimage_image]
-  rw [Measure.smul_apply, e.comap_apply, measure, measure, withDensity_apply _ m, withDensity_apply _ m']
-  simp only [density_pull]
-  rw [← this, π.map_haar_of_isOpenMap o.isOpenMap, Measure.restrict_smul, lintegral_smul_measure,
-    Measure.restrict_restrict_of_subset (image_subset_range ..)]
 
 abbrev base : Shape (D ⧸ inertia D) := Z.push (.quotient (inertia D)) (ScaledHom.surjective_quotient _)
 
@@ -233,7 +216,6 @@ theorem finiteAt_measure {a b : ℍ} (h : Z.density a b σ ≠ ⊤) : (Z.measure
 theorem measure_lt_top {a b : ℍ} (K : Set D) (s : K ⊆ unequal D a b) (c : IsCompact K) : Z.measure a b K < ⊤ :=
   c.measure_lt_top_of_nhdsWithin fun _ m => (Z.finiteAt_measure (Z.density_ne_top (s m))).inf_of_left
 
-theorem u_mul (e : Z.H = ⊥) (σ τ : D) : Z.u (σ * τ) = Z.u σ * Z.u τ := ((rep_u Z σ).mul (rep_u Z τ)).eq_u e
 theorem u_one (e : Z.H = ⊥) : Z.u 1 = 1 := (rep_one Z).eq_u e
 
 theorem continuous_u (e : Z.H = ⊥) : Continuous Z.u := by

@@ -129,8 +129,6 @@ theorem le_cut_mul : cut A (x ::ₘ xs) (a + y.deg) + cut A (y ::ₘ xs) (a + x.
     unfold colength; linarith [realLength_mono k]
   all_goals simp only [total_cons, Sect.deg_mul, b]; abel
 
-theorem deg_prod (p : List (Sect M)) : p.prod.deg = total Sect.deg (p : Multiset _) := by induction p <;> simp [*, ← Multiset.cons_coe]
-
 theorem cut_prod_le (xs a) (p : List (Sect M)) : cut A (p.prod ::ₘ xs) a ≤ cut A xs (a + p.prod.deg) - cut A xs a + along Sect.deg (cut A) xs a p := by
   induction p generalizing a with
   | nil => simp [cut_one]

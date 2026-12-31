@@ -185,20 +185,5 @@ theorem instability_le_of_le (l : c' ≤ c) : V.heat c (X.mix P) - V.mean c' (X.
 theorem instability_le : V.instability c (X.mix P) ≤ V.instability c (X.mix (P + P')) +
     2 * (P'.eval fun x => P.eval (V.disc c χ x)) + P'.eval fun x => P'.eval (V.disc c χ x) := h.instability_le_of_le P P' f le_rfl
 
-theorem bogomolov : 0 ≤ V.instability c (X.mix P) + P.eval fun x => P.eval (V.disc c χ x) := by simpa using h.instability_le 0 P f
-
-theorem centred_le (k : ℕ → E) :
-    let Δ x v := V.disc c χ x v - V.meanFrom c k (X.ch x v)
-    V.instability c (X.mix P) + V.meanFrom c k (X.mix P · ^ 2) ≤ V.instability c (X.mix (P + P')) + V.meanFrom c k (X.mix (P + P') · ^ 2) +
-      2 * (P'.eval fun x => P.eval (Δ x)) + P'.eval fun x => P'.eval (Δ x) := by
-  have A (P : Mixture D) : (P'.eval fun x => P.eval fun v => V.meanFrom c k (X.ch x v)) ≤ V.meanFrom c k fun g => X.mix P' g * X.mix P g := by
-    simp only [meanFrom, eval_fun_sum, eval_const_mul, X.mix_apply, Directions.ch, eval_fun_sub, eval_mul_const]
-    exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (sub_le_self _ (P'.eval_nonneg fun _ => P.eval_nonneg fun _ => X.mixed_nonneg ..))
-      (c.rank_nonneg j)
-  have e : V.meanFrom c k (X.mix (P + P') · ^ 2) = V.meanFrom c k (X.mix P · ^ 2) + 2 * (V.meanFrom c k fun g => X.mix P' g * X.mix P g) +
-      V.meanFrom c k fun g => X.mix P' g * X.mix P' g := by
-    simp only [meanFrom, Finset.mul_sum, ← Finset.sum_add_distrib, X.mix_add, LinearMap.add_apply]; congr! 1; ring
-  simp only [eval_fun_sub]; linarith [A P, A P', h.instability_le P P' f]
-
 end Cools
 end GaussianFoundations.Points.Construction.SlopeInstability.DegreeData

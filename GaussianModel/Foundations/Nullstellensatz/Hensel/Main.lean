@@ -7,8 +7,6 @@ namespace GaussianFoundations.Nullstellensatz
 
 theorem theoremB : TheoremB := Hensel.theoremB_of prop86
 
-theorem theorem89 : GaloisGroupOfUltraproduct := Hensel.theorem89_of theoremB
-
 theorem theorem89Closed : UltraproductSeparablyClosed := Hensel.theorem89Closed_of theoremB
 
 end GaussianFoundations.Nullstellensatz

@@ -56,8 +56,6 @@ def intTrace (p k : ℕ) : ℤ := powerSum (S.χ p) k
 
 theorem eventually_good : ∀ᶠ p : Nat.Primes in cofinite, S.Good p := eventually_primes_iff.2 S.pure
 
-theorem frequently_good : ∃ᶠ p in atTop, S.Good p := (Nat.frequently_atTop_iff_infinite.2 Nat.infinite_setOfPred_prime).mp S.pure
-
 namespace Good
 variable {S} (h : S.Good p)
 include h
@@ -83,9 +81,6 @@ theorem card_aroots (K : Type*) [Field K] [IsAlgClosed K] : ((S.χ p).aroots K).
 
 theorem card_angles : (S.angles p).card = r := (Multiset.card_map ..).trans (h.card_aroots ℂ)
 
-theorem aroots_eq : (S.χ p).aroots ℂ = (S.angles p).map ((((p : ℝ) ^ S.β : ℝ) : ℂ) * ·) := by
-  simp [angles, mul_div_cancel₀ _ (Complex.ofReal_ne_zero.2 (h.rpow_pos S.β).ne')]
-
 theorem norm_angle (a : z ∈ S.angles p) : ‖z‖ = 1 := by
   obtain ⟨z, m, rfl⟩ := Multiset.mem_map.1 a
   rw [norm_div, h.norm_root z m, Complex.norm_of_nonneg (h.rpow_pos _).le, div_self (h.rpow_pos _).ne']
@@ -104,11 +99,6 @@ theorem trace_eq (k : ℕ) : S.trace p k = (S.intTrace p k / (p : ℝ) ^ (k * S.
   rw [mul_comm, Real.rpow_mul_natCast p.cast_nonneg]
   simp [trace, angles, intTrace, cast_powerSum ℂ h.monic, div_pow, Multiset.sum_map_div]
 
-theorem intTrace_eq (k : ℕ) : (S.intTrace p k : ℂ) = ((p : ℝ) ^ (k * S.β) : ℝ) * S.trace p k := by
-  rw [h.trace_eq, ← Complex.ofReal_mul, mul_div_cancel₀ _ (h.rpow_pos _).ne']; simp
-
-theorem intTrace_zero : S.intTrace p 0 = r := Int.cast_injective (α := ℂ) (by simp [h.intTrace_eq, trace, h.card_angles])
-
 theorem norm_trace_le (k : ℕ) : ‖S.trace p k‖ ≤ r := (norm_multiset_sum_le _).trans_eq <| by
   rw [Multiset.map_map, Multiset.map_congr rfl (g := fun _ => 1) fun z m => by simp [h.norm_angle m]]; simp [h.card_angles]
 
@@ -116,19 +106,7 @@ theorem abs_intTrace_le (k : ℕ) : |(S.intTrace p k : ℝ)| ≤ r * (p : ℝ) ^
   have := h.norm_trace_le k
   rwa [h.trace_eq, Complex.norm_real, norm_div, Real.norm_of_nonneg (h.rpow_pos _).le, div_le_iff₀ (h.rpow_pos _)] at this
 
-theorem abs_coeff_zero : |((S.χ p).coeff 0 : ℝ)| = ((p : ℝ) ^ S.β) ^ r := by
-  have := congrArg normHom ((IsAlgClosed.splits _).coeff_zero_eq_prod_roots_of_monic (h.monic.map (algebraMap ℤ ℂ)))
-  rw [map_mul, map_multiset_prod, Multiset.map_congr (f := normHom) rfl h.norm_root, Multiset.map_const', h.card_aroots] at this
-  simpa using this
-
 end Good
-
-theorem beta_nonneg (l : 0 < r) : 0 ≤ S.β := not_lt.1 fun b => by
-  obtain ⟨p, h⟩ := S.frequently_good.exists
-  have u := pow_pos (h.rpow_pos S.β) r
-  have v := pow_lt_one₀ (h.rpow_pos S.β).le (Real.rpow_lt_one_of_one_lt_of_neg (mod_cast h.prime.one_lt) b) l.ne'
-  rw [← h.abs_coeff_zero] at u v
-  norm_cast at u v; omega
 
 end System
 end GaussianFoundations.Motives

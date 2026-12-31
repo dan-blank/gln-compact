@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankAgreement.GroundRingAxes
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Solutions.MainTestSolved
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.EventualTermOfStage
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.DataFromHypotheses
 
 set_option backward.isDefEq.respectTransparency false

@@ -104,9 +104,6 @@ theorem pure_two (g : A.Grid (Fin 2) n) (m i) : g.pure m i = (g.x 0 (i 0) * g.x 
   rw [(g.x_comm ..).mul_pow, ← mono_single, ← mono_single, ← mono_add, pure]
   congr 1; funext k; fin_cases k <;> simp
 
-theorem pure_one [Unique κ] (m i) : g.pure m i = g.x default (i default) ^ m := by
-  rw [← mono_single, pure]; congr 1; funext k; simp [Unique.eq_default k]
-
 structure IsNet (m : ℕ) (a : ℕ → J) (y : Fin r → B) : Prop extends A.IsChain a y where
   generates (i) : ∃ c : Fin r → B, g.pure m i = ∑ k, y k * c k ∧ (∀ k l, Commute (c k) (y l)) ∧
     ∀ k, ∀ j < r, c k ∈ A.hom (a (j + 1)) (g.add (a j) fun _ => m)

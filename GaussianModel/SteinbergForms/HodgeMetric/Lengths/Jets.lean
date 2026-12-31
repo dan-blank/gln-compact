@@ -116,10 +116,4 @@ include b
 theorem excess_tensor_jets : exc (X.tens (Y.gauss.jets E)) (Z.tens (Y.gauss.jets E)) = rk (Y.frame E) * exc X Z := by
   rw [GaussianFoundations.excess_eq_rank_sub_rank_inf₂, GaussianFoundations.excess_eq_rank_sub_rank_inf₂, tens_inf_tens, inf_idem, a.rk_jets, (a.inf b).rk_jets, mul_sub]
 
-theorem sup_jets : X.tens (Y.gauss.jets E) ⊔ Z.tens (Y.gauss.jets E) = (X ⊔ Z).tens (Y.gauss.jets E) :=
-  eq_of_le_of_rk_le (sup_le (by gcongr; simp) (by gcongr; simp)) (by
-    have := a.excess_tensor_jets E b
-    rw [exc, exc, b.rk_jets] at this
-    rw [(a.sup b).rk_jets]; linarith)
-
 end SteinbergForms.Cover.Lengths.Reads

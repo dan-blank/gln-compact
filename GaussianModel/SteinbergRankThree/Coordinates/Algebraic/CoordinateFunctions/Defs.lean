@@ -91,20 +91,12 @@ theorem act_mul : q.act (g * h) = (q.act h).act g := by simp only [act, pull_sca
 theorem translate_mul : q.translate (g * h) = (q.translate h).translate g := by
   simp only [translate, pull_scale, pull_pull, scale_scale, log_modulus_mul, zero_mul, add_zero, neg_add]
 
-theorem act_eq_scale : q.act h = (q.translate h).scale (Real.log (modulus h)) (Real.log (modulus h)) := by simp [act, translate, scale_scale]
-
-theorem act_scale : (q.scale s t).act h = (q.act h).scale s t := by simp only [act, pull_scale, scale_scale, add_comm]
-
 theorem translate_scale : (q.scale s t).translate h = (q.translate h).scale s t := by simp only [translate, pull_scale, scale_scale, add_comm]
-
-theorem act_eq_pull {h} (e : modulus h = 1) : q.act h = q.pull h 0 := by simp [act, e]
 
 theorem translate_eq_pull {h} (e : modulus h = 1) : q.translate h = q.pull h 0 := by simp [translate, e]
 
 theorem map_pull : (q.pull g u).map j = (q.map j).pull g u := rfl
 theorem map_scale : (q.scale s t).map j = (q.map j).scale s t := rfl
-theorem map_act : (q.act h).map j = (q.map j).act h := rfl
-theorem map_translate : (q.translate h).map j = (q.map j).translate h := rfl
 theorem map_map (k : SitedFieldEmbedding K' K'') : (q.map j).map k = q.map (k.comp j) := rfl
 
 theorem map_congr {q : Reader K} (h : q.In P) {j k : SitedFieldEmbedding K K'} (e : ∀ X : K.Sub Unit, P X → j X = k X) : q.map j = q.map k :=

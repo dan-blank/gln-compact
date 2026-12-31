@@ -64,25 +64,4 @@ theorem exists_maps (m : α → Qbar × ℝ) (pb : 0 < b) (pos : 0 < ε) (big : 
   rw [← (translate matrices t σ).dist_eq (by simp [R, idem, Class.inf, Class.comap, k]) (mem a).field, ← (perm g).dist_eq] at close
   exact ((dist_triangle ..).trans (add_le_add (near (graph_remainder 𝔉 _ r) (d (σ, a, false)) (d (σ, a, true))) (close.trans_eq' (by rw [PartialFieldEmb.map_perm _ g (mem a).field]; simp [R, idem, Class.comap, k])))).trans_eq (by ring)
 
-theorem exists_remainders' (m : α → Qbar × ℝ) (pb : 0 < b) (pos : 0 < ε) (big : ¬S.Countable) :
-    ∃ y : α → F, (∀ a, OverNumbers (graphIn (y a)) ∧ Laurent.Lies S (y a)) ∧
-      ∀ (z : Z) {M : Width τ} [M.Linear] (𝔉 : Frame matrices M), M.scale = b * modulus z → 𝔉.sites ⊆ S →
-        ∃ u : Opsˣ, Laurent.Lies S u.1 ∧ Bdl (toMap u).graph ∧ ht (toMap u).graph ≤ ε * modulus z ∧
-          ∀ a, ‖u⁻¹.1 * rows 𝔉 (fun i => Line.rem (M i) (gal z (m a).1) (m a).2) * u - toOps (actOp z (y a))‖ ≤ ε := by
-  obtain ⟨f, num, h⟩ := exists_maps (fun a => ((m a).1, clamp (m a).2)) pb pos big
-  have key a : ∃ y : F, graphIn y = (f a).graph :=
-    let ⟨y, e⟩ := (range_graph_iff Kbar.incl (y := GaussianCohomology.Mirror.of.symm (toMap.symm (f a)))).1 (by simpa [← graph_toMap] using field_le (num a).1.field)
-    ⟨GaussianCohomology.Mirror.of y, (graph_ofFEmb ..).symm.trans (by simp [e, ← graph_toMap])⟩
-  choose y e using key
-  refine ⟨y, by simpa only [Ground.lies_iff, e], fun z M _ 𝔉 scale le => ?_⟩
-  obtain ⟨u, lies, cheap, d⟩ := h z.1.toAdd 𝔉 scale le
-  refine ⟨⟨toMap.symm u, toMap.symm u⁻¹.1, toMap.injective (by simp), toMap.injective (by simp)⟩, ?_, by simp [(smallHeight_zero_iff.1 cheap).1], by simpa using! (smallHeight_zero_iff.1 cheap).2, fun a => ?_⟩
-  · obtain ⟨T, sub, c, fix⟩ := lies
-    exact ⟨T, sub, c, fun g h => toMap.injective (Lin.Map.graph_injective (by simpa [graph_smul] using fix g h))⟩
-  have norm (x y : Ops) : ‖x - y‖ ≤ dist (toMap x).graph (toMap y).graph := by
-    rw [graph_toMap, graph_toMap, Op.dist_graph]; exact le_mul_of_one_le_left (norm_nonneg (x - y)) one_le_two
-  refine (norm ..).trans ((d (galOf z) a _ ((tendsto_nat_ceil_mul_div_atTop (clamp_mem _).1).comp M.tendsto_cast)).trans_eq' ?_)
-  rw [graph_toOps, graphIn_actOp, e, act_eq z (num a).1.field]
-  simp [transpose_rem, gal_eq, mul_assoc]
-
 end Arakelov.Places

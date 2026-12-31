@@ -125,9 +125,4 @@ theorem eventually_excess_le {T} {V : Formula ((A ⊕ K ⊕ J) ⊕ E)} (m : Made
   rw [mul_add (_ : ℝ), ← key, ← key, mul_div_cancel₀ _ (by positivity)] at le
   exact ⟨l, by grw [excess_trans _ _ (R.push ⊤), le, excess_trans _ _ V (R.push ⊤)]; linarith [near l]⟩
 
-theorem Compares.exists_excess_le {𝒰 : Ultrafilter (Tuple G)} {𝒱} {own : Gen K J ℕ (Fin 3 × A) → G} {shared : ℕ → Fin 3 → E → G} (h : Compares (𝒰.map (.comap own)) 𝒱 o)
-    (defined : ∀ s, Defines (view 𝒰 own shared 1) (view 𝒰 own shared 0) (.range .inl) (of (.inr s))) {T V} (m : Made T V) {ε : ℝ} (pos : 0 < ε) :
-    ∃ l, excess (view 𝒰 own shared 0 l) (·.X.im (of (.inl (.inl o)))) V ≤ excess (view 𝒰 own shared 1 l) (·.X.im (of (.inl (.inl o)))) V + ε :=
-  let ⟨δ, k, p⟩ := ((eventually_excess_le m pos).and self_mem_nhdsWithin).exists; k h fun s _ => defined s δ p
-
 end FormsAsCovers.Summit.Far.Orders

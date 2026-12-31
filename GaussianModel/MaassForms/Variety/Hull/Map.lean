@@ -43,8 +43,6 @@ protected theorem map_pow (le : k ≤ F) (h : X.Over k F) (m : ℕ) : (X ^ m).ma
   simpa using Sys.map_prod x (s := .range m) le fun _ _ => h
 
 theorem size_map (le : k ≤ F) (h : X.Over k F) : (X.map x).size = X.size := (size_sys ..).trans (x.rk_eq (le h.source))
-theorem rank_map_le (le : k ≤ F) (h : X.Over k F) : (X.map x).rank ≤ X.rank := (rank_sys ..).trans_le (x.exc_value_le₂ (le h.source) h.kernel)
-
 theorem unnormalizedHull_map_le (le : k ≤ F) (into : ∀ K : Ω.Sub Unit, k K → k' (x K)) (h : X.Over k F) (l : 0 ≤ Λ) : (X.map x).raw k' Λ ≤ X.raw k Λ :=
   (raw_sys_eq_unnormalisedHull ..).trans_le (unnormalisedHull_point_le x le into (le h.source) h.kernel l)
 

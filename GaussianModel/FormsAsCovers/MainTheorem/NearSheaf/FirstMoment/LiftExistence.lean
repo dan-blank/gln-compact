@@ -14,17 +14,6 @@ open Exact (IsBase place moved point)
 
 variable {Q I : Type} [Divisors Q] [Fintype I] [DecidableEq I] {n d : ℕ} {M : Summit.Model Q d}
 
-theorem sum_signs [NeZero d] {H h h' : (convex Q).Convex} (Y Y' : M.Over) (e : Deg h = Deg H) (e' : Deg h' = Deg H) (t t' χ g R) :
-    ∑ a ∈ ({1, -1} : Finset ℝ), ∑ b ∈ ({1, -1} : Finset ℝ), (a * b) • ⇑(convolve (euler Y' e' (regradedTest e' (b • t'))) (convolve (euler Y e (regradedTest e (a • t))) (cut χ g R))) =
-      (4 : ℝ) • lifted t' (lifted t (cut χ (g + polar e + polar e') R)) := by
-  have eq {h} (Y : M.Over) (e : Deg h = Deg H) (a : ℝ) (t χ) : ⇑(convolve (euler Y e (regradedTest e (a • t))) χ) = ⇑(convolve (euler Y e (regradedTest e 0)) χ) + a • lifted t (χ <| · + polar e) :=
-    funext fun g => (euler_regradedTest ..).trans (congr($((add_zero _).symm.trans (euler_regradedTest Y e 0 _).symm) + a * t $(funext fun u => congrArg χ (add_right_comm u (polar e) g))))
-  have ne : (1 : ℝ) ≠ -1 := by norm_num
-  have k : lifted t (cut χ (g + polar e + polar e') R) = (lifted t (cut χ g R <| · + polar e) <| · + polar e') :=
-    funext fun _ => congrArg t (funext fun _ => by simp [cut]; congr 2 <;> abel)
-  have split (f f' : Deg H → ℝ) (a : ℝ) : (fun u => (f + a • f') (u + polar e')) = (f <| · + polar e') + a • (f' <| · + polar e') := rfl
-  simp only [sum_pair ne, eq, split, (lifted t').map_add, (lifted t').map_smul, k]; module
-
 variable [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)]
 
 omit [IsGauss (Fld n)] in

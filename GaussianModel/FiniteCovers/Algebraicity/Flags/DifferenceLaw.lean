@@ -44,10 +44,6 @@ theorem call_sub_rev (s : ℝ) : Flag.excess z y s - Flag.excess y z (-s) = Flag
   have e := gap_sub_rev z (y.shift s)
   rw [call_shift_left, call_shift_right, zero_add, zero_sub, Flag.mean_shift] at e
   linarith
-theorem call_self (s : ℝ) : Flag.excess y y s = rk (⊤ : L) * max (-s) 0 := by
-  unfold Flag.excess
-  rw [Flag.joint_self, integral_map (by fun_prop) (Continuous.aestronglyMeasurable (by fun_prop))]
-  simp
 theorem call_triangle (s t : ℝ) : Flag.excess z x (s + t) ≤ Flag.excess y x s + Flag.excess z y t := by
   have e := Flag.excess_triangle z y x t s
   rw [add_comm t s] at e
@@ -143,8 +139,6 @@ theorem differenceLaw_rev : (differenceLaw y z).map (fun t => -t) = differenceLa
   congr 1
   ext p
   simp
-theorem tail_differenceLaw (t : ℝ) : (differenceLaw 0 y).real (Ici t) = rk (y t) := by
-  rw [differenceLaw_zero_left, Flag.law_Ici]
 theorem differenceLaw_le {y z : GaussianFoundations.Flag L} (h : z ≤ Flag.shift y s) : ∀ᵐ t ∂differenceLaw y z, t ≤ s := by
   have e : strike (differenceLaw y z) s = 0 := by rw [differenceLaw_call, ← zero_add s, ← call_shift_left, gap_of_le h]
   have i : Integrable (fun t => max (t - s) 0) (differenceLaw y z) := ((differenceLaw_int y z).sub (integrable_const s)).pos_part

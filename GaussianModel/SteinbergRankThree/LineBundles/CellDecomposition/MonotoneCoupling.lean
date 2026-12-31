@@ -57,10 +57,6 @@ theorem finsum_eq (a : V → ℝ) (z) : ∑ᶠ v, a v * ((S.hi v z - S.lo v z) �
 
 theorem interp_mesh (a z) : S.mesh.interp a z = ∫ t in Ico 0 1, a (S.pick z t) := (S.mesh.interp_eq_finsum a z).trans (S.finsum_eq a z)
 
-theorem covers {S' : Picking P' Γ' V'} {φ : P → P'} {f : V → V'} (k : IsFn ⊥ φ) (e : ∀ z, ∀ t ∈ Ico 0 1, f (S.pick z t) = S'.pick (φ z) t) :
-    S.mesh.Covers S'.mesh 1 φ f :=
-  ⟨k, one_pos, fun a z => by simpa [interp_mesh] using setIntegral_congr_fun measurableSet_Ico fun t m => congrArg a (e z t m)⟩
-
 variable {ι : Type} [Fintype ι] {P Γ V : ι → Type} [∀ a, Leaf (P a)] [∀ a, Group (Γ a)] [∀ a, MulAction (Γ a) (P a)] [∀ a, MulAction (Γ a) (V a)]
 
 @[simps pick] def pi (S : ∀ a, Picking (P a) (Γ a) (V a)) : Picking (∀ a, P a) (∀ a, Γ a) (∀ a, V a) where

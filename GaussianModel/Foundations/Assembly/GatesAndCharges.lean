@@ -50,42 +50,6 @@ theorem perm_graph (g : Perm Site) (h : IsGate ↑I γ) (copy : ∀ x, δ x ∘ 
   rw [this, On.congr (ρ.on_graph (O.const_gate h).1) e] at l
   exact eq_of_le_of_rk_le l (by simp [(ρ.isGraph _).rk_eq])
 
-theorem exists_bits (S : Steps L) (hS : S.Y = fun ξ t => ρ.fixed (O.e ξ t)) : Nonempty (BitPermutationGraphs L) := by
-  obtain ⟨v, p, pair⟩ := S.exists_pair
-  have move (g : Perm Site) (ξ : Site →₀ ℝ) : (√v)⁻¹ • ξ.equivMapDomain g = ((√v)⁻¹ • ξ).equivMapDomain g := by ext; rfl
-  have maps {I : Finset Site} {γ ξ η} (h : IsGate ↑I γ) (k : ∀ t, O.e η t * (O.gate γ * O.e ξ t) = O.gate γ * O.e ξ t)
-      (r : ∀ t, rk (S.Y η t) ≤ rk (S.Y ξ t)) t : ∀ x ∈ S.flag ξ t, (fun i => ρ.op (O.gate γ) (x i)) ∈ S.flag η t :=
-    (ρ.gate O h (isGate_inv h)).emb_le.1 (S.emb_flag _ (fun t => Auto.emb_eq _ (hS ▸ ρ.maps_fixed (k t)) (r t)) t).le
-  exact ⟨{
-    gate γ := ρ.op (O.gate γ)
-    gate_one := by simp [O.gate_one]
-    gate_mul h h' := by simp [O.gate_mul h h']
-    graph γ := ρ.graph (O.gate γ)
-    mem_graph _ := ρ.isGraph _
-    const_graph h := ⟨ρ.on_graph (O.const_gate h).1, ρ.neutral (O.const_gate h)⟩
-    gatePreservesOfSupportedCompl h o := (ρ.isGraph _).sends.1 (ρ.keeps (O.const_gate h).1 o)
-    perm_graph := ρ.perm_graph O
-    q ξ := S.flag ((√v)⁻¹ • ξ)
-    const_q ξ t := ⟨On.mono (S.on_flag _ t) (Finset.coe_subset.2 support_smul), S.neutral_flag _ t⟩
-    perm_q g ξ := S.emb_flag _ fun t => by rw [hS, move]; exact ρ.perm_fixed O ..
-    q_add ξ η := by rw [smul_add, S.additive]
-    mean_q _ := S.mean_flag _
-    pair_q ξ η := by
-      rw [pair, sum_smul_index (by simp), mul_sum]
-      exact sum_congr fun s _ => by have := Real.sqrt_pos.2 p; simp only [Finsupp.smul_apply, smul_eq_mul]; field_simp; rw [Real.sq_sqrt p.le]
-    gate_q t h k := maps h (O.gateAbsorption · h fun a i b j => by simp [k a i b j]) (fun _ => le_rfl) t
-    move_q {I g γ} ξ t h k := by
-      obtain rfl : bits g = γ := Equiv.ext fun x => (g.comp_symm_eq _ _).2 (k x).symm
-      rw [move]
-      exact maps (isGate_bits h) (O.move_e · ⟨I, h⟩ (by simp)) (fun t => by simp [hS, ← perm_fixed]) t }⟩
-
 end Action
-
-theorem chargedBitModelWithMatricesExists_of_initial [h : FirstChargedBitModelsExist] : BitModelWithMatricesExists := fun K _ _ => by
-  obtain ⟨_, _, _, _, ⟨W⟩⟩ := h.out K
-  obtain ⟨Γ, O, A, good, err, lt⟩ := exists_operators W
-  obtain ⟨L, _, ρ, c, sum, le⟩ := exists_tensorDegreeStructure_hasSum_le A good err O.hasUnits
-  obtain ⟨S, e⟩ := ρ.exists_steps O sum (le.trans_lt lt)
-  exact ⟨L, ‹_›, ⟨ρ.large O⟩, ρ.exists_bits O S e⟩
 
 end GaussianFoundations.TestsBoundedBy

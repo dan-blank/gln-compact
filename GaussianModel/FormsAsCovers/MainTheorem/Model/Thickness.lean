@@ -157,9 +157,6 @@ theorem triClass_slight (a : Deg H) : Tests.IsTriClass fun E : Y.Cx H =>
     (e _ (Pretriangulated.rot_of_distTriang _ t)) ..) ?_
   simpa only [add_zero, mul_zero] using! (((((z _).congr fun _ => (shift _ (-1) j ..).symm).add (x j)).add (z j)).add ((x _).congr fun _ => (shift _ 1 j ..).symm)).const_mul 4
 
-theorem isThickCx_triClass : Tests.IsTriClass (IsThickComplex (Y := Y) (H := H)) :=
-  ⟨fun z a => (triClass_slight a).zero z, fun n k a => (triClass_slight a).shift n (k a), fun t x z a => (triClass_slight a).ext₂ t (x a) (z a)⟩
-
 theorem isoError_tw (E : Y.Cx H) (g a b j x) : isoError ((coh j ((tw g).obj E)).act a b x) = isoError ((coh j E).act (a + g) (b + g) x) := by
   simp only [isoError_eq, Language.Thick.rank_tw, len_coh, ← cohomologyLength_twist₂]; rfl
 

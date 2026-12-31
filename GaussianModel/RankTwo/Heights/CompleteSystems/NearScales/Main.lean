@@ -7,13 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass ValuedField Component 
 variable {Ω K : Lin} [Tensor Ω] [Complete Ω] [Tensor K] [ValuedField K] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin K} {Q : Sample S f}
   {𝓢 : Surface K Q.P} {𝓕 : Complete.Frames 𝓢} {ε y z : ℝ}
 
-omit [Complete Ω] in
-theorem isBox (S : GenericSurface Ω) (e : 0 < ε) (p : 0 < z) :
-    ∀ᶠ b in 𝓝[>] 0, ∀ᶠ n in atTop, ∃ B, Height.IsBox S.height B (fun _ => z) ε ε ∧ ∏ i, B i = S.prod (box z b n) := by
-  filter_upwards [pos, small_id (c := ε / 3)] with b b0 b1
-  filter_upwards [S.isBox_block (lt_min e (div_pos e p))] with n B
-  exact ⟨_, (B _ b ε (fun _ => ⟨p, (le_div_iff₀ p).1 (min_le_right ..)⟩) b0 (by linarith)).mono le_rfl (min_le_left ..), by simp⟩
-
 theorem eventually_frames_mul_samp {a b a' b' : ℝ} {p : Samp K Q.P → ℝ → Prop} (pa : 0 < a) (pb : 0 < b) (qa : 0 < a') (qb : 0 < b')
     (h : ∀ᶠ X in 𝓕.frames (a + a') (b + b'), p X.toSample₂ X.κ) : ∀ᶠ X in 𝓕.frames a b, ∀ᶠ T in 𝓕.frames a' b', p (X.toSample₂ * T.toSample₂) T.κ := by
   filter_upwards [tendsto_pair.eventually (eventually_curry_iff.1 ((𝓕.mul pa pb qa qb).eventually (eventually_copies.1 h))), eventually_valid] with X h x

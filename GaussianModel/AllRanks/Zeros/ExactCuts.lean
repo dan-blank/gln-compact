@@ -177,11 +177,6 @@ def chartTest (U : Chart n (.sym M)) (Ψ : Test (Fin n × Fin k) ℂ) : Test (Fi
 
 variable {U : Chart n (.sym M)} {Ψ : Test (Fin n × Fin k) ℂ} {ℓ : Fin 2 → ℕ}
 
-omit [HasField n] in
-theorem labelTest_apply (h : HasSharp U.box) (m : x ∈ U.box) (t y) :
-    labelTest U.datum (anchor U.box) Ψ (𝔸.vec t y) (of.symm x.g) = pullTest U.datum Ψ (𝔸.vec (act k x.g t) y) :=
-  near_apply ((pullTest U.datum Ψ).slice y) (h.isNear m) t
-
 variable [CompleteSpace B]
 
 theorem uniform_label (U : ι → Chart n (.sym M)) {L : ι → Jet 2 (Mat n) →L[ℂ] B} (b : Bounded (U · |>.height) L) (Ψ : Test (Fin n × Fin k) ℂ) :

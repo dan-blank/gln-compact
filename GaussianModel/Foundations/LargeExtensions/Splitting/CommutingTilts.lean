@@ -13,11 +13,6 @@ section
 variable {A : G → Ω.Sub ι} {X B : Ω.Sub ι} (h : u.HasIntegral A X) (o : u.In (On T))
 include h o
 
-theorem dist_event_le (b : On Tᶜ B) (v : MeasurableSet V) (d : ∀ t ∈ V, dist (A t) B ≤ ε) :
-    dist (X ⊓ (u V).pow ι) (B ⊓ (u V).pow ι) ≤ ε * rk (u V) := by
-  rw [h.dist_inf_event (Label.hasIntegral_on o b) v, u.rk_eq v]
-  exact (le_abs_self _).trans (norm_setIntegral_le_of_norm_le_const (E := ℝ) (by simp) (by simpa using d))
-
 theorem share {F : Ω.Sub Unit} (a : ∀ t, On Tᶜ (A t)) (e : ∀ t, rk (A t) = r) (f : On T F) (i : u.Inv F) : rk (X ⊓ F.pow ι) = r * rk F := by
   obtain ⟨C, c, -, l, k⟩ := h.exists_seq
   refine tendsto_nhds_unique (((Continuous.tendsto (f := fun X => rk (X ⊓ F.pow ι)) (by fun_prop) _).comp l).congr fun n => ?_) tendsto_const_nhds
@@ -66,11 +61,6 @@ theorem inv (k : t.All fun Z => u.Inv (j Z)) (H : ∀ c : Cut L, t.All c.Splits 
   have e {Z : L.Sub ι} (z : On A Z) : u.Inv (j Z) ↔ ∀ V (v : MeasurableSet V), (cut n v).Splits Z := by
     rw [← inv_iff_of_isMul m (Label.inv_of_indep fun V => ⟨A, j.on z, off V⟩), Label.inv_image, inv_iff_splits n]
   exact (e x).2 fun V v => H _ ((o.and k).imp fun Z z => (e z.1).1 z.2 V v)
-
-theorem inv_step (k : t.All fun Z => u.Inv (j Z)) (D s) : u.Inv (j (t.step D s)) := h.inv k fun _ h => (h.splits D s).1
-
-theorem inv_piece (p : IsSubbundlePair X Y) (x : u.Inv (j X)) (y : u.Inv (j Y)) (s) : u.Inv (j (step X Y s)) :=
-  h.inv (t := .cons 0 X (.cons 0 Y .nil)) ⟨x, y, ⟨⟩⟩ fun _ h => h.1.step h.2.1 p s
 
 end HasCocycle
 end GaussianFoundations.Splitting

@@ -149,15 +149,6 @@ theorem exists_form {D B} (l : B ≤ v.lattice D) : ∃ s, v.Integral D s ∧ Of
   exact ⟨s (), (hs _).1, (hs _).2, v.rk_le_of_len l (b () · l), (b () · l), fun {F c t} h => a (b := fun _ => c) fun _ => h⟩
 
 omit x in
-theorem exists_form_near {D F B c} (l : B ≤ v.lattice D) (h : Y.Acts D F c) (t) : ∃ s, v.Integral D s ∧ Off Y.sites s ∧ v.Vanishes F t (c * s) ∧
-    ∀ θ, len B (twist θ (v.lattice D)) ≤ rk (Y.frame D) * v.depth D θ s + len ((Y.act D F c).act B) (twist t (v.lattice F)) := by
-  obtain ⟨s, i, o, -, a, b⟩ := v.exists_form (inf_le_of_left_le (b := (Y.act D F c).submodulePreimage (twist t (v.lattice F))) l)
-  have w := within_twist_iff (t := t).2 ((act_mono _ l).trans_within (v.act_within h))
-  have : B ≲ (Y.act D F c).submodulePreimage (twist t (v.lattice F)) := w.imp fun _ k => by rwa [← act_le_iff, act_twist]
-  refine ⟨s, i, o, b h (act_le_iff.2 inf_le_right), fun θ => ?_⟩
-  grw [len_triangle B (B ⊓ (Y.act D F c).submodulePreimage (twist t (v.lattice F))) _, a, len_inf, len_act_eq _ _ _ w, add_comm]
-
-omit x in
 theorem exists_full {D} {S : Set Site} (p : Ample D) (c : S.Countable) : ∃ s, v.Integral D s ∧ Off S s ∧ ∀ θ ≥ 0, θ ≤ v.depth D θ s := by
   obtain ⟨s, i, -, -, h, -⟩ := v.exists_form (le_refl (v.lattice D))
   obtain ⟨g, o⟩ := Y.exists_off c i.1

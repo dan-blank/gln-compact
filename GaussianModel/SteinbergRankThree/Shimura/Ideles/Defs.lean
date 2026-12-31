@@ -58,11 +58,6 @@ theorem adeleNorm_algebraMap [Algebra K F] (a : F) : adeleNorm (algebraMap K F) 
 theorem adeleNorm_adeleMap [Algebra K F] : ∀ x, adeleNorm (algebraMap K F) (adeleMap₃ (algebraMap K F) x) = x ^ Module.finrank K F :=
   ext_both fun a b => by simp [adeleNorm_both, Algebra.norm_algebraMap, ← map_pow (both K)]
 
-theorem adeleNorm_comp : ∀ x, adeleNorm (g.comp f) x = adeleNorm f (adeleNorm g x) := ext_both fun a b => by
-  algebraize [f, g, g.comp f]
-  show adeleNorm (algebraMap K M) _ = adeleNorm (algebraMap K F) (adeleNorm (algebraMap F M) _)
-  simp only [adeleNorm_both, Algebra.norm_norm]
-
 @[simp] theorem adeleNorm_id : ∀ x, adeleNorm (.id K) x = x := ext_both fun a b => by simpa using adeleNorm_both (K := K) (a, b)
 
 theorem ev_adeleNorm_congr {v : Place K} {x y : Adele F} (h : ∀ w, primeUnder f w = v → ev w x = ev w y) :
@@ -80,8 +75,6 @@ def ideleNorm : Idele F →* Idele K := Units.map (adeleNorm f)
 
 theorem val_ideleNorm (x) : (ideleNorm f x).1 = adeleNorm f x := rfl
 @[fun_prop] theorem continuous_ideleNorm : Continuous (ideleNorm f) := Units.continuous_map (continuous_adeleNorm f)
-theorem ideleNorm_comp (x) : ideleNorm (g.comp f) x = ideleNorm f (ideleNorm g x) := Units.ext (adeleNorm_comp ..)
-
 theorem exists_classNorm : ∃ n : GaussianFoundations.Ideles.Class F →ₜ* GaussianFoundations.Ideles.Class K, ∀ x : Idele F, n x = ideleNorm f x :=
   letI := f.toAlgebra
   Maass.Legs.ReciprocityClassField.ClassField.exists_classMap _ (continuous_adeleNorm f) fun a => ⟨_, adeleNorm_algebraMap a⟩
@@ -104,9 +97,6 @@ def classNorm (f : K →+* F) : GaussianFoundations.Ideles.Class F →ₜ* Gauss
   congr 2; field_simp
 
 @[simp] theorem pos_classNorm (c) : pos (classNorm f c) = pos c := by rw [Maass.Legs.ReciprocityClassField.ClassField.pos_map, classNorm_real, pos_real]
-
-theorem classNorm_comp (c) : classNorm (g.comp f) c = classNorm f (classNorm g c) :=
-  QuotientGroup.induction_on c fun x => by simp [ideleNorm_comp]
 
 @[simp] theorem classNorm_id (c) : classNorm (.id K) c = c :=
   QuotientGroup.induction_on c fun _ => (classNorm_mk ..).trans (congrArg _ (Units.ext (adeleNorm_id _)))

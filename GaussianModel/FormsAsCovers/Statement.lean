@@ -29,12 +29,4 @@ def BaseChange : Prop := ∀ n ≥ 1, ∀ f : Eigenform n ℚ, ∃ l : Multiset 
 def Rational : Prop := ∀ (Q : RationalCuspForms) (F : AllForms), AllSatisfyClassicalTheorems Q F → Complete Q → BaseChange (CyclotomicField 4 ℚ) →
   ∀ n ≥ 1, ∀ f : Eigenform n ℚ, IsCover f
 
-def HasDistinct (f : Eigenform n E) : Prop := ∃ v ∉ f.S, ResidueFieldSize v % 4 = 1 ∧ (params f v).Nodup
-
-def GaussianDistinct : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsCyclotomicExtension {4} ℚ k] (F : Forms k), F.SatisfiesClassicalTheorems →
-  ∀ n ≥ 1, ∀ f : Eigenform n k, HasDistinct f → IsCover f
-
-def RationalDistinct : Prop := ∀ (Q : RationalCuspForms) (F : AllForms), AllSatisfyClassicalTheorems Q F → Complete Q → BaseChange (CyclotomicField 4 ℚ) →
-  ∀ n ≥ 1, ∀ f : Eigenform n ℚ, HasDistinct f → IsCover f
-
 end FormsAsCovers.Statement

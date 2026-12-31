@@ -118,11 +118,4 @@ theorem exists_choices_le (U : Universe G) (usual : (Q U).IsUsual) (usual' : (Q'
   obtain ⟨two, h, above, b⟩ := (h.and ((X.target.square.eventually_above one).and (Counted.aligned_le (Transport.eventually_isSpare X.target.square.counted)))).exists
   exact ⟨_, by exact same, by exact rfl, by exact small, h above ⟨a, b⟩ (tower S).choose_spec.1 (tower S).choose_spec.2⟩
 
-theorem exists_obeying (U : Universe G) (usual : (Q U).IsUsual) {p : Choices G → Prop} (h : ∀ᶠ C in choices G, C.tower.Obeys (Q C.toUniverse) → p C) :
-    ∃ S, ∀ δ > 0, ∃ C : Choices G, C.toUniverse = U ∧ C.S = S ∧ C.η ≤ δ ∧ p C :=
-  exists_choices_le (Q' := fun _ _ _ _ _ _ => True) U usual (by simp [LieCover.SubcoverPredicate.IsUsual]) (h.mono fun _ k a _ => k a)
-
-theorem exists_choices (U : Universe G) {p : Choices G → Prop} (h : ∀ᶠ C in choices G, p C) : ∃ S, ∀ δ > 0, ∃ C : Choices G, C.toUniverse = U ∧ C.S = S ∧ C.η ≤ δ ∧ p C :=
-  exists_obeying (Q := fun _ _ _ _ _ => True) U (by simp [LieCover.BandEquationCondition.IsUsual]) (h.mono fun _ k _ => k)
-
 end FormsAsCovers.Summit.Main

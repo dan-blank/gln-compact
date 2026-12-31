@@ -30,6 +30,4 @@ def ObeysRiemann (a : ℕ → ℂ) : Prop := ∃ L : ℂ → ℂ, Differentiable
 
 def Riemann : Prop := ∀ N ℓ : ℕ, ℓ.Prime → ℓ ∣ N → ¬ℓ ^ 2 ∣ N → ∀ f a, IsNewform N f a → ObeysRiemann a
 
-def NewformsExist : Prop := ∀ ℓ : ℕ, ℓ.Prime → ∃ f a, IsNewform ℓ f a
-
 end Maass.Statement

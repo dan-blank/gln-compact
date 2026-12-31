@@ -29,9 +29,6 @@ theorem into_sub (A : R.At) (J) : into (A.source.sub J) = fullHull ((coxTopSubsp
 theorem code_mem_into {A : R.At} {J : R.pi.Sub} {s} (f : SteinbergRankThree.Lam.Full J) (m : s ∈ coxTopSubspace R (widthsAt A)) : toMap (A.source.code s) ∈ into (A.source.sub J) ↔ s ∈ J :=
   mem_into.trans (A.source.mem_iff f ((scalarSections_widthsAt A).le m)).symm
 
-theorem code_mem_space {A : R.At} {s} (m : s ∈ coxTopSubspace R (widthsAt A)) : toMap (A.source.code s) ∈ into A.source.space :=
-  A.source.sub_top ▸ (code_mem_into .top m).2 trivial
-
 def ActsAs (A B : R.At) (f : functions σ V) (X : K.Map Unit Unit) : Prop :=
   ∀ s ∈ coxTopSubspace R (widthsAt A), (cox R).act f s ∈ coxTopSubspace R (widthsAt B) ∧ toMap (B.source.code ((cox R).act f s)) = X * toMap (A.source.code s)
 

@@ -14,9 +14,6 @@ variable [Finite ι] [Finite κ] (y : GaussianFoundations.Flag (L.Sub ι)) (f g 
 @[simp] theorem width_neg : wid y (-f) = wid y f := by simp [wid, add_comm]
 @[simp] theorem width_zero_left : wid (L := L) 0 f = 0 := by simp [wid]
 
-theorem width_move (e : ι ≃ κ) (f : κ → ℝ) : wid (move e y) f = wid y fun i => f (e i) := by
-  rw [wid, ← move_observable e, ← move_observable e, pair_move, pair_move, ← Nat.card_congr e]; rfl
-
 theorem width_rep_snd [Nonempty κ] : (wid (rep κ y) fun p => f p.2) = wid y f := by
   have := Nat.card_pos (α := κ)
   rw [wid, ← repeat_observable, show (-fun p : κ × ι => f p.2) = fun p => (-f) p.2 from rfl, ← repeat_observable, pair_rep, pair_rep, wid, Nat.card_prod]
@@ -52,12 +49,6 @@ theorem width_sum_le {α : Type*} (s : Finset α) (f : α → ι → ℝ) : (wid
 theorem width_add_le : wid y (f + g) ≤ wid y f + wid y g := by
   obtain ⟨w, e, l⟩ := exists_width_linear y (f + g)
   simp only [e, Pi.add_apply, add_mul, expect_add_distrib]; gcongr <;> exact l _
-
-theorem width_const_mul {c : ℝ} (h : 0 ≤ c) : (wid y fun i => c * f i) = c * wid y f := by
-  obtain ⟨w, e, l⟩ := exists_width_linear y fun i => c * f i
-  obtain ⟨w', e', l'⟩ := exists_width_linear y f
-  refine le_antisymm ?_ (by simpa [e', mul_expect, mul_assoc] using l' fun i => c * f i)
-  simp only [e, mul_assoc, ← mul_expect]; gcongr; exact l f
 
 theorem abs_width_sub_le : |wid y f - wid z f| ≤ 2 * √(𝔼 i, f i ^ 2) * normalisedDist y z := by
   have n (f : ι → ℝ) : ‖obs (L := L) f‖ = √(∑ i, f i ^ 2) := by rw [← norm_observable_sq (L := L), Real.sqrt_sq (by simp)]

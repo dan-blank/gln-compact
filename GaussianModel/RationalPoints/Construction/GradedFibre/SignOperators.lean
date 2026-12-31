@@ -54,9 +54,6 @@ theorem op_sum {σ : Type*} (s : Finset σ) (T : σ → P → L.Map ι κ) : (op
 
 theorem mem_mix {X : P → L.Sub ι} : x ∈ Q.mix X ↔ ∀ a, proj Q a x ∈ X a := by rw [← Q.sum_mem_mix (proj_mem Q · x), sum_proj]
 
-theorem mem_mix_of {X : P → L.Sub ι} (h : x ∈ (Q a).pow ι) : x ∈ Q.mix X ↔ x ∈ X a := by
-  simpa only [Lin.Sub.mem_inf, h, and_true] using SetLike.ext_iff.1 (Q.mix_inf_event X a) x
-
 theorem hasMap_proj {C : Class L} (h : Q.In C) (a) : C.HasMap (proj (ι := ι) Q a) :=
   hasMap_projAlong _ (C.pow (h a)) (C.finsetSup fun b _ => C.pow (h b))
 

@@ -138,9 +138,6 @@ theorem sum_mul {x y : ℕ → Op Ω} (n) (h : ∀ i, x i * G.e i = x i) (k : �
 
 @[simp] theorem e_mul (i) : G.e i * G.e i = G.e i := G.orth.idem i
 
-theorem Alike.nearIso {G : B.Graded} (h : G.Alike s ε H) : NearIso ε G.total H.total (fun a : s => G.act a) fun a => H.act a :=
-  h.imp fun _ h => ⟨h.2.1, by rw [← sum_coe_sort s] at h; exact h.2.2⟩
-
 theorem alike (n : H.n = G.n) (r : ∀ i, rk (G.top i) - rk (G.bot i) = rk (H.top i) - rk (H.bot i)) {σ : ℕ → Z}
     (l : ∑ i ∈ range G.n, (B.stray s (σ i) (G.bot i) (G.top i) + B.stray s (σ i) (H.bot i) (H.top i)) ≤ ε) : G.Alike s ε H := by
   simp only [← (G.splits _).norm_eq, ← (H.splits _).norm_eq] at r
@@ -158,16 +155,6 @@ theorem alike (n : H.n = G.n) (r : ∀ i, rk (G.top i) - rk (G.bot i) = rk (H.to
   exact norm_sum_le ..
 
 end Graded
-
-theorem IsMod.graded (h : B.IsMod P' P) (s : Finset A) (pos : 0 < ε) : ∃ (G : B.Graded) (σ : ℕ → Z),
-    G.top 0 = P ∧ G.top G.n = P' ∧ (∀ i, G.bot i = G.top (i + 1) ∧ 0 < B.ψ (σ i)) ∧
-    ∑ a ∈ s, ‖G.act a - ∑ i ∈ range G.n, G.e i * B.fast (σ i) a‖ ≤ ε := by
-  obtain ⟨S, l⟩ := B.exists_slices s one_pos pos
-  let G := Graded.of S.n (fun i => h.layer (S.layer i)) fun _ => le_rfl
-  refine ⟨G, S.σ, by simp [G, Box.cut, S.zero, h.le], by simp [G, Box.cut, S.last], fun i => ⟨rfl, S.pos i⟩, ?_⟩
-  simp only [Graded.act, ← sum_sub_distrib]
-  grw [sum_le_sum fun _ _ => norm_sum_le .., sum_comm, ← l]
-  exact sum_le_sum fun i _ => (G.splits i).sum_le.trans h.stray_cut
 
 end Box
 end FormsAsCovers.Period.Pieces

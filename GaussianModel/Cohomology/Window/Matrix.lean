@@ -48,8 +48,6 @@ def along (X : Variety k) (ι : Type) {U U' : Type} [AddCommGroup U] [Module k U
 theorem along_apply {U U' : Type} [AddCommGroup U] [Module k U] [AddCommGroup U'] [Module k U'] (f : U →ₗ[k] U') (x) (j : ι) :
     along X ι f x j = f.baseChange X.A (x j) := rfl
 
-theorem act_free [Finite ι] (d : ι → X.G) (r : Λ) (x) : (free V d).act r x = along X ι (Algebra.lsmul k k V r) x := rfl
-
 def gen (i : u.src) : V →ₗ[k] u.tgt → X.A ⊗[k] V := .pi fun j => ∑ p, TensorProduct.mk k _ _ (u.form i j p) ∘ₗ (V.act (u.coef i j p)).restrictScalars k
 
 theorem gen_apply (i v j) : u.gen V i v j = ∑ p, u.form i j p ⊗ₜ V.act (u.coef i j p) v := by simp [gen]
@@ -99,8 +97,6 @@ def elt (i : u.src) : V →ₗ[k] u.rep V := (u.gen V i).codRestrict ((u.lin V).
 @[simp] theorem val_element_eq_gen (i v) : (u.elt V i v).1 = u.gen V i v := rfl
 
 theorem smul_element_mem_deg {i} {a : X.A} (ha : a ∈ X.deg (g + u.ds i)) (v) : a • u.elt V i v ∈ (u.rep V).deg g := u.smul_gen_mem V ha v
-
-theorem val_act (r : Λ) (x : u.rep V) : ((u.rep V).act r x).1 = along X _ (Algebra.lsmul k k V r) x.1 := rfl
 
 theorem act_element_eq_element_smul (r : Λ) (i v) : (u.rep V).act r (u.elt V i v) = u.elt V i (r • v) := Subtype.ext (u.along_gen (f := Algebra.lsmul k k V r) (by simp) i v)
 

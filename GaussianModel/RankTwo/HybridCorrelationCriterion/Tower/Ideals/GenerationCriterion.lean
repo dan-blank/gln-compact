@@ -123,16 +123,4 @@ theorem Flat.hull_le (f : Flat 𝓕 (fun n => (X n).whole) ξ η) (e : 0 ≤ η)
   rw [mul_left_comm, pow_sub_one_mul Fintype.card_ne_zero, ← mul_pow, mul_comm]
   exact pow_le_pow_left₀ (Cyc.deg_mul_nonneg (NS.cls_nonneg Y) m) c _
 
-theorem Flat.hull_le_vol (f : Flat 𝓕 (fun n => (X n).whole) (NS.cls 𝓕 fun n => (X n).whole) 0) (h : IsIdeal 𝓕 K) (x : IsPart 𝓕 X) (nef : ν.Nef)
-    (le : (NS.cls 𝓕 fun n => (X n).whole) - divisor 𝓕 K ≤ ν) (err : localShare 𝓕 K X ≤ 0) (p : 0 < limShare 𝓕 X) (l : 0 ≤ Λ) :
-    𝓕.hull (fun n => (X n).sub) Λ ≤ ν.vol := by
-  have c : Continuous fun t : ℝ => (1 + t) ^ d * (ν + t • NS.H 𝓕).vol + t * Λ :=
-    (Continuous.mul (by fun_prop) (NS.continuous_vol_line ..)).add (by fun_prop)
-  refine ge_of_tendsto (x := 𝓝[>] (0 : ℝ)) ((c.tendsto' 0 _ (by simp)).mono_left nhdsWithin_le_nhds) (eventually_nhdsWithin_of_forall fun t (t0 : 0 < t) => ?_)
-  have n := (NS.nef_H (𝓕 := 𝓕)).smul t0.le
-  have v : 0 < (ν + t • NS.H 𝓕).vol := (n.vol_mono (nef.add n) (le_add_of_nonneg_left nef.nonneg)).trans_lt' (by rw [NS.vol_smul, NS.vol_H]; positivity)
-  replace v := (div_pos_iff_of_pos_right (by positivity)).1 v
-  refine le_of_mul_le_mul_left ((f.hull_le le_rfl h x (nef.add n) (le_add_of_le_of_nonneg le n.nonneg) le_rfl (by simpa) (mul_pos p t0) t0 l ?_).trans_eq (by ring)) p
-  rw [NS.coe_zero, mul_zero, map_zero]; positivity
-
 end RankTwoForms.Hybrid

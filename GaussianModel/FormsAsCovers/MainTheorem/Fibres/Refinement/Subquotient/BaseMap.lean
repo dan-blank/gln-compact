@@ -44,8 +44,6 @@ abbrev base : W'.Base e' := { B' with
 
 def pull : (B.Place → ℝ) →ₗ[ℝ] f.base.Place → ℝ := .funLeft ℝ ℝ Place.val ∘ₗ f.isPull.linear ∘ₗ B.pull
 
-theorem pull_apply (u p) : f.pull u p = π (B.pull u) p.1 := rfl
-
 theorem pulls : IsPull f.pull := by
   refine ⟨fun p => ?_, fun {u} c => ?_⟩
   · obtain ⟨x, k⟩ | k := f.isPull.1 p.1

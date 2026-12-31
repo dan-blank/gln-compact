@@ -93,7 +93,6 @@ def jets : Sys (Fun K.k) → Sys (Fun K.k) := (exists_gives (D.pt T n)).choose
 
 theorem gives : (D.pt T n).Gives (D.jets T n) := Exists.choose_spec _
 theorem tight : (D.pt T n).Tight := (T.tight n).divide _ _
-theorem associatedObject_eq : own T n = sys (D.pt T n).part (T.probe n).kernel := rfl
 theorem excess_part_kernel_pos : 0 < exc (D.pt T n).part (T.probe n).kernel := (T.probe n).pos
 theorem mass_eq : (D.pt T n).mass = D.μ * (O.weight B * T.frame.κ n * exc (D.pt T n).part (T.probe n).kernel) := rfl
 

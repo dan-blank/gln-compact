@@ -61,24 +61,5 @@ def _root_.GaussianFoundations.Laurent.normalHom (g : G) : N →ₜ* N :=
 
 @[simp] theorem _root_.GaussianFoundations.Laurent.normalHom_apply (g : G) (x) : (normalHom N g x : G) = g * x * g⁻¹ := rfl
 
-theorem Isomorphic.exists_coset (i : Z'.push (subHom N) ≋ Z.push (subHom N)) : ∃ g, Z' ≋ Z.push (normalHom N g) := by
-  obtain ⟨f, h⟩ := Z.exists_hom; obtain ⟨f', k⟩ := Z'.exists_hom
-  refine (((k.push _).iso_iff (h.push _)).1 i).imp fun g e => k.iso ?_
-  convert h.push (normalHom N g); ext d
-  have := congr($e d); simp at this; simp [this, mul_assoc]
-
-theorem iso_of_index {σ : R →ₒ R} {Z : ℕ → Cover R N} (s : ∀ n, Z (n + 1) ≋ (Z n).image σ) (i : (Z 1).push (subHom N) ≋ (Z 0).push (subHom N)) :
-    Z N.index ≋ Z 0 := by
-  obtain ⟨g, e⟩ := i.exists_coset
-  have k n : Z n ≋ (Z 0).push (normalHom N (g ^ n)) := by
-    induction n with
-    | zero => rw [show normalHom N (g ^ 0) = .id N by ext; simp, push_id]
-    | succ n h =>
-      refine (s n).trans ((h.image σ).trans ?_)
-      convert ((s 0).symm.trans e).push (normalHom N (g ^ n)) using 1 <;> simp
-      congr 1; ext; simp [pow_succ, mul_assoc]
-  refine (k _).trans ?_
-  convert (Z 0).push_conjHom ⟨_, N.pow_index_mem g⟩⁻¹; ext; simp
-
 end Cover
 end GaussianFoundations.Laurent

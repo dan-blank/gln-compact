@@ -166,22 +166,4 @@ variable {M : Sheet 𝓢.T.A X H (valuesOf 𝓢)} {p : S.Rule} {θ : X.self.Cˣ}
   {Y' Z Z' : Submodule 𝓢.R 𝓢.N} (plain : ArePlain ε 𝓢 s Y Y' Z') (rel : ∀ a, Y (.rel a) = Z) (finds : s.Finds 𝓢 p (Y .main) Z e) {W : Words.Pair (Block α → 𝓢.N) (valuesOf 𝓢)}
   (near : Wide.IsNear ε s Y Y' Z' W (Far.times (φ.comp (moveHom (evenMap even))) F.ring (Y .main)))
 
-include acts real each blur undo same plain rel finds near in
-set_option maxHeartbeats 400000 in
-theorem sound_of_isFormula_of_narrows {h : Deg H'} {ρ : Ray n deg' (L.fits.mid h) F} (big : IsFormula W 𝐲 G ψ) (narrow : Narrows (𝒱 := valuesOf 𝓢) σ ψ 𝐲 ρ) (axes : σ.x = ρ.x)
-    (le : (L.fits.mid h).1 ≤ L.fits.mid L.h) (lo : W.lo ≤ W.hi) (long : 3 * r + d + 6 ≤ n) (act : F.act = (s.frame u fl u').act)
-    (follows : ∀ ⦃v w x⦄, x ∈ sectionsOfDegree X H (deg' w - deg' v) → Follows s fl φ v w x (F.act v w x)) (am)
-    (rows : ∀ j ∈ Icc 1 (2 * r + d + 4), ∃ b : Deg H, (L.fits.mid (j • h)).1 ≤ b.1 ∧ Estimates e 𝓢 ((twists n s.D (t • g) (0, ρ.row (-(r + 2) + j)) + 0) ∘ π.link.fst)
-      (Far.kernel 𝓢 p) (Y .main) (Y .sub) Z' (M.row (L.fits.mid (j • h))) (M.row b))
-    (fair : ∀ j ∈ Icc 2 (2 * r + 2 : ℤ), koszulHomologyLength₃ (ρ.axes am) M.mod.ground (j • L.fits.mid h) ≤ η ∧ len (M.mod.obj (j • L.fits.mid h)) ≤ m)
-    (dead : ∀ x ∈ L.kill, ActsByAnnihilator L.fits G (actingElements ψ W 𝐲) {x | W.hi ≤ W.lo.comap (ψ x)} x) : letI x := 4 * fault s ε e (2 * r + d + 4)
-    IsSound L (L.fits.mid L.h - L.fits.mid h) σ ψ W 𝐲 r (share s * m + x) (share s * η + rayRowConstant d * x) := by
-  have word := isWord_of_le (F := moved F ((-(r + 2) : ℤ) • L.fits.mid h)) big.1 narrow.ring
-  have ranks ⦃x y⦄ (a : x ⟶ y) : (blur.corner undo s.b.off s.b.n).rank a = share s * M.rank a := blur.rank_corner undo s.b.off s.b.n a
-  obtain ⟨c⟩ := codes_of_isWord u u' acts real blur undo same plain rel finds near (shifted ρ (-(r + 2)) (2 * r + d + 4) (by omega)) act
-    (fun _ _ _ m => follows (by rwa [sub_sub_sub_cancel_right] at m)) each word le_rfl rfl rows 1
-  refine IsUnder.sound (ρ := shifted ρ (-(r + 2)) (2 * r + d + 4) (by omega)) ⟨big, narrow.act, fun b _ _ _ m => narrow.comm b (by rwa [sub_sub_sub_cancel_right] at m), le, by omega, fun _ _ => congrFun narrow.row _, word, lo, big.sends, .refl⟩
-    le_rfl axes c am (fun j m => ?_) dead
-  rw [defect_eq_mul_of_rank_eq_mul ranks, len_of_ranks ranks]; exact (fair j m).imp (mul_le_mul_of_nonneg_left · (share s).2) (mul_le_mul_of_nonneg_left · (share s).2)
-
 end FormsAsCovers.Summit.Far.Wide

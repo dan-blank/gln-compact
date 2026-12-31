@@ -16,7 +16,6 @@ theorem zeros_add (n n') : F.zeros (n + n') = F.zeros n * F.zeros n' := Finsupp.
 theorem zeros_sum {I : Type*} (s : Finset I) (n : I → (Fin 2 → ℚ) →₀ ℕ) : F.zeros (∑ i ∈ s, n i) = ∏ i ∈ s, F.zeros (n i) := by
   induction s using Finset.cons_induction <;> simp [zeros_add, *]
 
-theorem zeros_nsmul (j : ℕ) (n) : F.zeros (j • n) = F.zeros n ^ j := by simpa using F.zeros_sum (.range j) fun _ => n
 theorem monic_zeros (n) : (F.zeros n).Monic := monic_prod_of_monic _ _ fun _ _ => (monic_X_sub_C _).pow _
 @[simp] theorem zeros_ne_zero (n) : F.zeros n ≠ 0 := (F.monic_zeros n).ne_zero
 
@@ -39,13 +38,6 @@ theorem zeros_dvd_iff {h : E[X]} : F.zeros n ∣ h ↔ ∀ a, (X - C (F.pos a)) 
   exact Finset.prod_dvd_of_coprime (fun a _ b _ z => (pairwise_coprime_X_sub_C F.pos_injective z).pow) fun a _ => d a
 
 theorem zeros_dvd_zeros : F.zeros n ∣ F.zeros n' ↔ n ≤ n' := by simp [zeros_dvd_iff, ← le_rootMultiplicity_iff, Finsupp.le_def]
-
-theorem zeros_sup_dvd {h : E[X]} : F.zeros (n ⊔ n') ∣ h ↔ F.zeros n ∣ h ∧ F.zeros n' ∣ h := by
-  by_cases z : h = 0; · simp [z]
-  simp [zeros_dvd_iff, ← le_rootMultiplicity_iff z, forall_and]
-
-theorem isCoprime_zeros (h : ∀ a, n a = 0 ∨ n' a = 0) : IsCoprime (F.zeros n) (F.zeros n') :=
-  .prod_left fun a x => .prod_right fun b y => (pairwise_coprime_X_sub_C F.pos_injective (by grind : a ≠ b)).pow
 
 theorem eval_zeros (n) (x : E) : (F.zeros n).eval x = n.prod fun a j => (x - F.pos a) ^ j := by simp [zeros, Finsupp.prod, eval_prod]
 
@@ -86,9 +78,6 @@ theorem exists_orders_le (D : Div ℓ) : ∃ C : ℕ, ∀ r N (g : Shift ℓ) a,
 theorem orders_sup : orders r N (D ⊔ D') = orders r N D ⊔ orders r N D' := by
   ext a; by_cases h : a ∈ disc ℓ r <;> simp [orders_apply, h, max_mul_of_nonneg, Nat.floor_mono.map_max]
 
-theorem orders_inf : orders r N (D ⊓ D') = orders r N D ⊓ orders r N D' := by
-  ext a; by_cases h : a ∈ disc ℓ r <;> simp [orders_apply, h, min_mul_of_nonneg, Nat.floor_mono.map_min]
-
 theorem add_orders_le : orders r N D + orders r N D' ≤ orders r N (D + D') := fun a => by
   by_cases h : a ∈ disc ℓ r
   · rw [orders_of_mem h]; exact Nat.le_floor (by simpa [add_mul] using add_le_add (orders_le (D := D)) (orders_le (D := D')))
@@ -100,23 +89,12 @@ theorem orders_add_le : orders r N (D + D') a ≤ orders r N D a + orders r N D'
     push_cast [Divisor.add_apply]; linarith [Nat.lt_floor_add_one (D (addr ℓ a) * N), Nat.lt_floor_add_one (D' (addr ℓ a) * N)]
   · simp [orders_apply, h]
 
-theorem orders_add (h : Disjoint D D') : orders r N (D + D') = orders r N D + orders r N D' := by
-  ext a; obtain h | h := Divisor.disjoint_def.1 h (addr ℓ a) <;> simp [orders_apply, h]
-
 open Classical in
 theorem filter_orders (l : r ≤ R) (h : c ∈ disc ℓ R) :
     ((orders R N D).filter (· - c ∈ disc ℓ r)).equivMapDomain (.subRight c) = orders r N (shift (-addr ℓ c) • D) := by
   ext a; by_cases m : a ∈ disc ℓ r
   · simp [orders_apply, m, add_mem h (disc_mono l m), add_comm a]
   · simp [orders_apply, m]
-
-theorem exists_degree_orders_le (D : Div ℓ) : ∃ C : ℕ, ∀ r N (g : Shift ℓ), (orders r N (g • D)).degree ≤ C * ℓ ^ (2 * r.toNat) * N := by
-  obtain ⟨B, b⟩ := exists_orders_le D
-  obtain ⟨C, c⟩ := exists_card_sites_le (hasCompactSupport_div D)
-  refine ⟨C * B, fun r N g => (Finset.sum_le_card_nsmul _ _ _ fun a _ => b r N g a).trans ?_⟩
-  grw [smul_eq_mul, c r (shift.symm g⁻¹) 0 _ fun a m => ?_]
-  · exact le_of_eq (by ring)
-  · rw [sub_zero]; exact (of_orders_ne_zero (Finsupp.mem_support_iff.1 m)).imp_right fun p => subset_tsupport D p.ne'
 
 theorem exists_degree_orders (D : Div ℓ) {ε : ℝ} (h : 0 < ε) : ∃ n : ℕ, ∀ r : ℤ, n ≤ r → ∀ N ≥ n, ∀ g : Shift ℓ,
     |((orders r N (g • D)).degree : ℕ) / ((ℓ : ℝ) ^ (2 * r) * N) - D.mass| ≤ ε := by

@@ -15,18 +15,6 @@ theorem exists_fg_H (c : X.H i M) : ∃ S : Submodule X.A M, S.FG ∧ ∃ b, X.m
   obtain ⟨S, hS, y, rfl⟩ := Cech.exists_fg z
   exact ⟨S, hS, X.cls i S ⟨y, Cech.lTensor_injective (ShortExact.sub S).inj (by rwa [← d_lTensor, map_zero])⟩, rfl⟩
 
-theorem exists_fg_H_eq_zero {S : Submodule X.A M} {c : X.H i S} (h : X.mapH i S.subtype c = 0) :
-    ∃ T : Submodule X.A M, T.FG ∧ ∀ (U : Submodule X.A M) (le : S ≤ U), T ≤ U → X.mapH i (Submodule.inclusion le) c = 0 := by
-  cases i with
-  | zero => exact ⟨⊥, Submodule.fg_bot, by simp [(map_eq_zero_iff _ (ShortExact.sub S).injective).1 h]⟩
-  | succ i =>
-    obtain ⟨z, rfl⟩ := cls_surjective c
-    obtain ⟨w, e : _ = S.subtype.lTensor _ z.1⟩ := cls_eq_zero.1 h
-    obtain ⟨T, hT, y, rfl⟩ := Cech.exists_fg w
-    refine ⟨T, hT, fun U le le' => cls_eq_zero.2 ⟨(Submodule.inclusion le').lTensor _ y, (?_ : _ = (Submodule.inclusion le).lTensor _ z.1)⟩⟩
-    refine Cech.lTensor_injective (ShortExact.sub U).inj ?_
-    rwa [← d_lTensor, ← LinearMap.lTensor_comp_apply, ← LinearMap.lTensor_comp_apply]
-
 section
 variable {L : ι → Type} [∀ j, AddCommGroup (L j)] [∀ j, Module X.A (L j)]
 
@@ -208,11 +196,6 @@ theorem exists_isSum_free (X : Variety k) (d : ι → X.G) : ∃ (u : ∀ j, X.O
   refine ⟨fun j => ⟨Finsupp.lsingle j, fun h => (Submodule.mem_iInf _).2 fun l => ?_⟩,
     fun j => ⟨Finsupp.lapply j, fun h => (Submodule.mem_iInf _).1 h j⟩, X.isSum_finsupp X.A ι⟩
   obtain rfl | n := eq_or_ne j l <;> simp [*]
-
-theorem H_prod_eq_bot : ((M.prod N).H i).deg g = ⊥ ↔ (M.H i).deg g = ⊥ ∧ (N.H i).deg g = ⊥ :=
-  ⟨fun h => ⟨eq_bot_of_surjective (mapH (fst M N) i) (fun c => ⟨X.mapH i (.inl ..) c, by simp [mapH_mapH]⟩) h,
-    eq_bot_of_surjective (mapH (snd M N) i) (fun c => ⟨X.mapH i (.inr ..) c, by simp [mapH_mapH]⟩) h⟩,
-    fun h => ShortExact.bot₂ (f := inl M N) (g := snd M N) (.of_exact LinearMap.inl_injective .inl_snd LinearMap.snd_surjective) h.1 h.2⟩
 
 theorem H_pi_eq_bot [Finite ι] : ((pi L).H i).deg g = ⊥ ↔ ∀ j, ((L j).H i).deg g = ⊥ := by
   classical exact (X.isSum_pi fun j => L j).H_eq_bot (u := piIncl L) (p := piProj L)

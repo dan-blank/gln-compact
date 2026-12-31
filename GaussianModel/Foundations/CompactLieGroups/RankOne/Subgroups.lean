@@ -14,12 +14,6 @@ theorem circle_mem {B : Subgroup Circle} (c : IsClosed (B : Set Circle)) {z} (m 
     (AddSubgroup.closure_le _).2 (pair_subset (show Circle.exp _ ∈ B by rwa [Circle.exp_arg]) (show Circle.exp _ ∈ B by simp))
   exact Circle.exp_arg w ▸ closure_minimal l (c.preimage Circle.exp.continuous) (d w.1.arg)
 
-theorem char_surjective {G : Type*} [Group G] [TopologicalSpace G] [CompactSpace G] [ConnectedSpace G] (χ : G →* Circle) (c : Continuous χ)
-    {a} (n : χ a ≠ 1) : Surjective χ := fun w => by_contra fun h => n <| by
-  have e : (χ a).1.re = 1 := cosines_subsingleton (isPreconnected_range (Complex.continuous_re.comp c.subtype_val))
-    (range_subset_iff.2 fun g => by_contra fun k => h (circle_mem (B := χ.range) (isCompact_range c).isClosed ⟨g, rfl⟩ k w)) ⟨a, rfl⟩ ⟨1, by simp⟩
-  exact Circle.ext (Complex.ext e (Complex.abs_re_eq_norm.1 (by simp [e])))
-
 theorem S3.eq_top_or_commute {K : Subgroup S3} (cl : IsClosed (K : Set S3)) (c : IsPreconnected (rot '' K)) :
     K = ⊤ ∨ ∀ a ∈ K, ∀ b ∈ K, Commute a b := by
   have even (f : S3 → S3) (k : Continuous f) (e : ∀ q, f (-q) = f q) : IsPreconnected ((fun q => (f q).1.re) '' K) := by

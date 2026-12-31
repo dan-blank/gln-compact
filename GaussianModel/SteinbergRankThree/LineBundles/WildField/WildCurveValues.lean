@@ -77,7 +77,4 @@ theorem hasModels : (curveTestSystem T₀ f deg).HasModels := fun (I : Finset (C
   rw [Set.disjoint_union_right] at z
   exact Stand.model (Z := ⟨Z, apart, z.2⟩) c off z.1 f deg
 
-theorem exists_wild_values : ∃ (F : Lin) (_ : Tensor F) (_ : Complete F) (_ : IsRich F) (j : Galois.SitedFieldEmbedding K F),
-    Picard.Adic j ∧ Nonempty ((curveTestSystem T₀ f deg).Values j) := (hasModels T₀ f deg).exists_values
-
 end SteinbergRankThree.Bundles

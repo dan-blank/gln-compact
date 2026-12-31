@@ -102,10 +102,6 @@ theorem mul_testAt_sub_mem (l : θ ≤ θ') : θ' * testAt V v θ' f X - θ * te
 theorem mul_loss_testAt_mono (l : θ ≤ θ') : θ * (rk (X.map f) - testAt V v θ f X) ≤ θ' * (rk (X.map f) - testAt V v θ' f X) := by
   nlinarith [(mul_testAt_sub_mem V v f X l).2, rkAt_le_rk v (ord V v * θ') f X]
 
-theorem testAt_le_add_depth (l : θ ≤ θ') (p : 0 < θ') : testAt V v θ' f X ≤ testAt V v θ f X + (1 - θ / θ') * rk (X.map f) := by
-  rw [one_sub_div p.ne', div_mul_eq_mul_div, ← sub_le_iff_le_add', le_div_iff₀ p]
-  nlinarith [mul_loss_testAt_mono V v f X l, testAt_nonneg V v θ f X]
-
 theorem testAt_le_rkAt (p : 0 ≤ θ) : testAt V v θ f X ≤ rkAt v (ord V v * θ) f X :=
   testAt_le_of fun _ m => monotone_rkAt v f X (mul_le_of_le_one_left (mul_nonneg (by simp) p) m.2)
 
@@ -113,16 +109,6 @@ theorem mul_rkAt_le_testAt (p : 0 ≤ θ) (l : θ < θ') : (1 - θ / θ') * rkAt
   have q := p.trans_lt l
   rw [one_sub_div q.ne', div_mul_eq_mul_div, div_le_iff₀ q]
   nlinarith [(mul_testAt_sub_mem V v f X l.le).1, testAt_nonneg V v θ f X]
-
-theorem continuous_mul_testAt : Continuous fun θ => θ * testAt V v θ f X := by
-  simp only [mul_testAt]; exact intervalIntegral.continuous_primitive (intervalIntegrable_rkAt v f X _) 0
-
-theorem continuousAt_testAt_depth (p : 0 < θ) : ContinuousAt (testAt V v · f X) θ :=
-  ((continuous_mul_testAt V v f X).continuousAt.div continuousAt_id p.ne').congr ((eventually_ne_nhds p.ne').mono fun s n => by simp [n])
-
-theorem convexOn_mul_testAt : ConvexOn ℝ .univ fun θ => θ * testAt V v θ f X :=
-  convexOn_of_slope_mono_adjacent convex_univ fun _ _ l m =>
-    ((div_le_iff₀' (sub_pos.2 l)).2 (mul_testAt_sub_mem V v f X l.le).2).trans ((le_div_iff₀' (sub_pos.2 m)).2 (mul_testAt_sub_mem V v f X m.le).1)
 
 end
 
@@ -135,9 +121,6 @@ theorem testAt_eq_sheafTest (b : Bdl X) : testAt V v θ f X = sheafTest V v θ (
 
 theorem sheafTest_sheaf (b : Bdl X) : sheafTest V v θ (sheaf X) = rk X := by
   rw [← testAt_one V v θ X, testAt_eq_sheafTest V v θ _ b, Lin.Sub.map_one]
-
-omit [Places L] in
-theorem map_sheaf_le (b : Bdl X) : (sheaf X).map f ≤ sheaf (X.map f) := (le_sheaf_iff (Bdl.map b)).2 (by simp [b])
 
 variable {V v θ} in
 theorem mul_sheafTest (p : 0 ≤ ord V v * θ) (F : L.Sheaf ι) : ord V v * θ * sheafTest V v θ F = lenTo F v (ord V v * θ) := by
@@ -180,20 +163,6 @@ end
   induction Y using Integers.isBundle_induction with | c => apply isClosed_eq <;> fun_prop | h Y y
   rw [testAt_eq_sheafTest _ _ _ _ x, testAt_eq_sheafTest _ _ _ _ y, testAt_eq_sheafTest _ _ _ _ (Bdl.prod x y), sheaf_prod x y, ← sheafTest_prod,
     Lin.Sub.prod_map]
-
-theorem testAt_comp_le (g : Mat κ μ) : testAt V v θ (g.comp f) X ≤ testAt V v θ f X := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  simpa [testAt_eq_sheafTest _ _ _ _ x, Lin.Sub.map_map] using sheafTest_map_sub_le V v θ g (bot_le (a := (sheaf X).map f))
-
-theorem testAt_comp_le_map (g : Mat κ μ) : testAt V v θ (g.comp f) X ≤ testAt V v θ g (X.map f) := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  rw [testAt_eq_sheafTest _ _ _ _ x, testAt_eq_sheafTest _ _ _ _ (Bdl.map x), ← Lin.Sub.map_map]
-  exact sheafTest_mono _ _ _ (Lin.Sub.map_mono _ (map_sheaf_le f x))
-
-theorem testAt_map_le (g : Mat κ μ) : testAt V v θ g (X.map f) ≤ testAt V v θ (g.comp f) X + (rk (X.map f) - testAt V v θ f X) := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  simp only [testAt_eq_sheafTest _ _ _ _ x, testAt_eq_sheafTest _ _ _ _ (Bdl.map x), ← Lin.Sub.map_map]
-  linarith [sheafTest_map_sub_le V v θ g (map_sheaf_le f x), sheafTest_sheaf V v θ (Bdl.map (f := f) x)]
 
 variable {V v θ}
 

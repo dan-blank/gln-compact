@@ -81,8 +81,6 @@ open Norms
 @[fun_prop] theorem continuous_addMap (f : E →+ F) : Continuous (addMap f) := by unfold addMap; exact (exists_addMap f).choose_spec.1
 @[simp] theorem addMap_pair (f : E →+ F) (x) : addMap f (pair x) = pair (f x.1, f x.2) := by unfold addMap; exact (exists_addMap f).choose_spec.2 x
 @[simp] theorem addMap_algebraMap (f : E →+ F) (x) : addMap f (algebraMap E _ x) = algebraMap F _ (f x) := addMap_pair f (x, x)
-theorem algebraMap_eq_pair (x : E) : algebraMap E 𝔸[E] x = pair (x, x) := rfl
-
 @[irreducible] def adeleMap (f : E →+* F) : 𝔸[E] →+* 𝔸[F] where
   __ := addMap f.toAddMonoidHom
   map_one' := by simpa using addMap_algebraMap f.toAddMonoidHom 1
@@ -153,16 +151,6 @@ theorem archMap_injective : Function.Injective (archMap f) :=
 end
 
 variable [Algebra E F]
-
-theorem sum_addMap_coord {J : Type} [Fintype J] (b : Basis J E F) :
-    ∀ x, ∑ j, adeleMap (algebraMap E F) (addMap (b.coord j).toAddMonoidHom x) * algebraMap F _ (b j) = x :=
-  eq_of_pair (p := continuous_finsetSum _ fun _ _ => ((continuous_adeleMap _).comp' (continuous_addMap _)).mul_const _) fun x y => by
-  simp only [addMap_pair, adeleMap_pair, algebraMap_eq_pair, ← map_mul pair, ← map_sum pair]
-  congr 1; ext <;> simp [Prod.fst_sum, Prod.snd_sum, ← Algebra.smul_def]
-
-theorem addMap_mul_algebraMap (r : F →ₗ[E] E) (y : F) : ∀ x, addMap r.toAddMonoidHom (adeleMap (algebraMap E F) x * algebraMap F _ y) = x * algebraMap E _ (r y) :=
-  eq_of_pair (p := (continuous_addMap _).comp' ((continuous_adeleMap _).mul_const _)) (q := continuous_mul_const _) fun a b => by
-    simp only [addMap_pair, adeleMap_pair, algebraMap_eq_pair, ← map_mul pair]; simp [← Algebra.smul_def]
 
 variable (E) in
 theorem adeleMap_trace [IsGalois E F] : ∀ x, adeleMap (algebraMap E F) (addMap (Algebra.trace E F).toAddMonoidHom x) = ∑ σ : Gal(F/E), adeleMap (σ : F →+* F) x :=

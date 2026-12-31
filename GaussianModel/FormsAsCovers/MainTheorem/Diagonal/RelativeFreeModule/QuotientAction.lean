@@ -78,8 +78,6 @@ theorem _root_.FormsAsCovers.Summit.Diagonal.move_mem_sections {s : 𝔽} (J) (m
 
 def inner : 𝔼 →+* Module.End Φᵐᵒᵖ (Z.AmbientModule₂ S) := (Module.toModuleEnd _ _).comp (ev.comp (ev : 𝔼 →+* 𝔼))
 
-theorem inner_apply (f u) : Z.inner S f u = ev (ev f) • u := rfl
-
 theorem inner_raise (f : S.E) : Z.inner S (raise f) = (Z.pairing S).act (ev f) := LinearMap.ext fun u => congrArg (ev · • u) (map_ev raise f).symm
 
 theorem _root_.FormsAsCovers.Summit.Diagonal.Fibration.Square.raise_y (s : 𝔽) : raise (twice S.y s) = emb Φ 𝔼 (raise s) := by

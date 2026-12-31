@@ -17,23 +17,11 @@ theorem far_iff {T : Type*} {f : Filter T} {l : T → Leg × Leg} : Tendsto l f 
 theorem far_scale (a b : Leg) : Tendsto (fun l => (a * l.1, b * l.2)) farLegs farLegs :=
   far_iff.2 (by simpa only [Leg.coe_mul, div_mul_div_comm, id] using (far_iff.1 tendsto_id).const_mul_atTop (div_pos a.pos b.pos))
 
-theorem pos : ∀ᶠ l in genericLegs, (0 : ℝ) < l.1 ∧ (0 : ℝ) < l.2 := .of_forall fun l => ⟨l.1.pos, l.2.pos⟩
-
 theorem swap : Tendsto Prod.swap genericLegs genericLegs := by
   simp [Tendsto, genericLegs, sup_comm]
 
 theorem scale (a b : Leg) : Tendsto (fun l => (a * l.1, b * l.2)) genericLegs genericLegs :=
   (far_scale a b).sup_sup (tendsto_map'_iff.2 (tendsto_map.comp (far_scale b a)))
-
-theorem eq_comap : genericLegs = comap (fun l => l.1.log.1 - l.2.log.1) (atTop ⊔ atBot) := by
-  have : farLegs = comap (fun l => l.1.log.1 - l.2.log.1) atTop := by
-    conv_rhs => rw [← Real.comap_exp_atTop, comap_comap]
-    simp only [farLegs, Function.comp_def, Real.exp_sub]
-  rw [genericLegs, comap_sup, map_swap_eq_comap_swap, this, ← comap_neg_atTop, comap_comap, comap_comap]
-  simp [Function.comp_def]
-
-theorem far_limit (B) : Tendsto (fun P : Problem => (P.s, P.w)) (genericLimit B) farLegs :=
-  tendsto_iff_eventually.2 fun _ h => eventually_bind.2 (h.mono fun _ m => eventually_map.2 (.of_forall fun _ => m))
 
 theorem limit_pos (B) : ∀ᶠ P in genericLimit B, P.α = 0 := eventually_bind.2 (.of_forall fun _ => .of_forall (f := atTop) fun _ => rfl)
 

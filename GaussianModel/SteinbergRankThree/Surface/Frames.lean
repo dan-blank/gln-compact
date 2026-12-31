@@ -115,13 +115,6 @@ include f f' d
 theorem excess_diagonal_le₅ : exc (T.space ⊓ T'.space) (T.D T' ψ) ≤ T.unit * (T.width + T'.width + S.bound * ψ.peak) ^ 2 * (T'.unit * ψ.area) := by
   simpa [add_assoc] using S.star_le (f.isStar f' d)
 
-theorem le_excess_diagonal₃ : T.unit * (T.width + T'.width - S.bound * ψ.peak) ^ 2 * (T'.unit * ψ.area) ≤ exc (T.space ⊓ T'.space) (T.D T' ψ) := by
-  refine le_of_forall_pos_le_add fun ε e => ?_
-  obtain ⟨δ, p, q⟩ := exists_pos_mul_lt e (T.unit * (T'.unit * ψ.area))
-  obtain ⟨n, x, β, -, -, h⟩ := S.exists_list (f.isStar f' d) p
-  replace h := h.trans (excess_mono₃ le_rfl (Finset.le_inf fun _ _ => le_sup_left))
-  simp only [univ_unique, sum_singleton, prod_singleton, inf_singleton, sup_singleton] at h; linarith
-
 theorem D_inf_le (x) (l : A ≤ C) (i : InGraphs ψ (C - A) B) : T.D T' ψ ⊓ T.K x A ≤ T.K x C ⊓ T'.space ⊔ T.K x A ⊓ T'.K x B := by
   obtain ⟨E, h⟩ := exists_le_on B.hasCompactSupport (C.peak + B.peak)
   exact (inf_le_inf_right _ le_sup_left).trans (S.le_layer f f' d x (E := E) l fun u v p q =>

@@ -21,16 +21,6 @@ instance : (volume : Measure SL(n, ℚ_[p])).IsHaarMeasure := inferInstanceAs (M
 
 instance : (volume : Measure SL(n, ℚ_[p])).IsMulRightInvariant := SteinbergRankThree.Haar.isMulRightInvariant_of_perfect _ SLn.commutator_eq_top
 
-theorem IsLattice.exists_nhds_free {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (f : Gamma B →* H)
-    [IsLattice ((NormOneGroup.of (Away S)).prod f)] {C} (h : IsCompact C) :
-    ∃ V ∈ 𝓝 (1 : NormOneGroup B (Away S)), ∀ γ g s, g⁻¹ * NormOneGroup.of _ γ * g ∈ V → s⁻¹ * f γ * s ∈ C → γ = 1 := by
-  refine ⟨_, eventually_eq (NormOneGroup.of (Away S)) f (φ := fun g => reducedNorm₂ (g.1.1 - 1)) (by fun_prop) (fun g x => ?_) h 1, fun γ g s a b => ?_⟩
-  · rw [show (g * x * g⁻¹).1.1 - 1 = g.1.1 * (x.1.1 - 1) * g⁻¹.1.1 by simp [mul_sub, sub_mul]]
-    simp only [map_mul, G.reducedNorm₂, one_mul, mul_one]
-  · have : reducedNorm₂ (Alg.of (Away S) (γ.1.1 - 1)) = 0 := by simpa using a γ g s rfl b
-    rw [reducedNorm_of₂, map_eq_zero, baseReducedNorm_eq_zero, sub_eq_zero] at this
-    exact Subtype.ext (Units.ext this)
-
 namespace SplitPrime
 
 variable (P : SplitPrime B p)
@@ -48,21 +38,8 @@ instance : (volume : Measure (P.G × SL(n, ℚ_[p]))).IsMulRightInvariant := Mea
 theorem finite {C C'} (h : IsCompact C) (h' : IsCompact C') : {γ | P.toG γ ∈ C ∧ P.toSL γ ∈ C'}.Finite := IsLattice.finite₂ _ _ h h'
 theorem cocompact : ∃ C C', IsCompact C ∧ IsCompact C' ∧ ∀ g s, ∃ γ, P.toG γ * g ∈ C ∧ P.toSL γ * s ∈ C' := IsLattice.cocompact₂ _ _
 
-theorem exists_nhds_free {C} (h : IsCompact C) : ∃ V ∈ 𝓝 (1 : P.G), ∀ γ g s, g⁻¹ * P.toG γ * g ∈ V → s⁻¹ * P.toSL γ * s ∈ C → γ = 1 :=
-  IsLattice.exists_nhds_free _ h
-
-theorem modulus_unitAddr (δ : Bˣ) : modulus (P.unitAddr δ) = ‖(P.mat δ).det‖⁻¹ := by rw [P.removed.modulus_unitOf, Fintype.prod_unique]; rfl
-
-theorem finite_addr {C C'} (h : IsCompact C) (h' : IsCompact C') : {a | P.addr a ∈ C ∧ P.mat a ∈ C'}.Finite :=
-  P.removed.finite h ((Homeomorph.funUnique Unit _).isCompact_preimage.2 h')
-
-theorem exists_compact_mat {V : Set P.Addr} (h : V ∈ 𝓝 0) : ∃ C, IsCompact C ∧ ∀ u s, ∃ a, P.addr a + u ∈ V ∧ P.mat a + s ∈ C :=
-  (P.removed.exists_compact_mat h).elim fun _ k => ⟨_, k.1.image (continuous_apply ()), fun u s => (k.2 u fun _ => s).imp fun _ m => ⟨m.1, _, m.2, rfl⟩⟩
-
 theorem exists_compact_addr {V : Set (Mat ℚ_[p])} (h : V ∈ 𝓝 0) : ∃ C, IsCompact C ∧ ∀ u s, ∃ a, P.addr a + u ∈ C ∧ P.mat a + s ∈ V :=
   (P.removed.exists_compact_addr ((continuous_apply ()).tendsto 0 h)).imp fun _ k => ⟨k.1, fun u s => k.2 u fun _ => s⟩
-
-theorem denseRange_addr : DenseRange P.addr := Alg.denseRange_of (by simp)
 
 theorem denseRange_mat : DenseRange P.mat :=
   (Homeomorph.funUnique Unit _).surjective.denseRange.comp P.removed.denseRange_mat (Homeomorph.continuous _)
@@ -110,21 +87,11 @@ theorem Γ.finite {C : Set G} {C' : Set LocalSL} (h : IsCompact C) (h' : IsCompa
 
 theorem Γ.cocompact : ∃ (C : Set G) (C' : Set LocalSL), IsCompact C ∧ IsCompact C' ∧ ∀ g s, ∃ γ, toG γ * g ∈ C ∧ toSL γ * s ∈ C' := IsLattice.cocompact₂ _ _
 
-theorem Γ.exists_nhds_free {C : Set LocalSL} (h : IsCompact C) : ∃ V ∈ 𝓝 (1 : G), ∀ γ g s, g⁻¹ * toG γ * g ∈ V → s⁻¹ * toSL γ * s ∈ C → γ = 1 :=
-  IsLattice.exists_nhds_free _ h
-
-theorem modulus_unitAddr (δ : D'ˣ) : modulus (unitAddr δ) = (∏ i, ‖(matL i δ).det‖)⁻¹ := removedL.modulus_unitOf δ
-
 theorem finite_addr {C C'} (h : IsCompact C) (h' : IsCompact C') : {a | addr a ∈ C ∧ (matL · a) ∈ C'}.Finite := removedL.finite h h'
 
 theorem exists_compact_addr {V : Set (Fin 2 → Mat ℚ_[ℓ])} (h : V ∈ 𝓝 0) : ∃ C, IsCompact C ∧ ∀ u s, ∃ a, addr a + u ∈ C ∧ (matL · a) + s ∈ V :=
   removedL.exists_compact_addr h
 
-theorem exists_compact_matL {V : Set Addr} (h : V ∈ 𝓝 0) : ∃ C, IsCompact C ∧ ∀ u s, ∃ a, addr a + u ∈ V ∧ (matL · a) + s ∈ C :=
-  removedL.exists_compact_mat h
-
-theorem denseRange_addr : DenseRange addr := Alg.denseRange_of ⟨_, lam_mem 0⟩
-theorem denseRange_otherAlgebraAddr : DenseRange otherAlgebraAddr := agree.surjective.denseRange.comp (Alg.denseRange_of ⟨_, lam_mem 0⟩) (IsModuleTopology.continuous_of_linearMap agree.toLinearMap)
 theorem denseRange_matL : DenseRange fun a i => matL i a := removedL.denseRange_mat
 
 theorem cocompact_units : ∃ (C : Set Addrˣ) (C' : Set LocalGL₂), IsCompact C ∧ IsCompact C' ∧

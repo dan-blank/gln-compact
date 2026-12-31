@@ -167,16 +167,11 @@ instance : Adic (subst s) := by by_cases p : 0 < ord s; exacts [(scales_subst p)
 @[simp] theorem subst_self : subst (t F) = .id _ := hom_ext (by simp) (by simp)
 
 theorem subst_comp_subst (p : 0 < ord s) (q : 0 < ord u) : (subst s).comp (subst u) = subst ((subst s).scalar u) := hom_ext (by simp) (by simp [p, q])
-theorem subst_subst (p : 0 < ord s) (q : 0 < ord u) : subst s (subst u X) = subst ((subst s).scalar u) X := DFunLike.congr_fun (subst_comp_subst p q) X
-
 theorem map_comp_subst (φ : F →ₒ F') (s) : (map φ).comp (subst s) = (subst ((map φ).scalar s)).comp (map φ) := by
   by_cases p : 0 < ord s
   exacts [hom_ext (by simp) (by simp [p]), by rw [subst_of_not_ord_pos p, subst_of_not_ord_pos (by rwa [ord_map])]; rfl]
 
 theorem map_subst (φ : F →ₒ F') (s X) : map φ (subst s X) = subst ((map φ).scalar s) (map φ X) := DFunLike.congr_fun (map_comp_subst φ s) X
-
-theorem coeff_subst (p : 0 < ord s) (h : X ∈ series F) : coeff n (subst s X) = ∑ᶠ i : ℤ, (scalarEquiv (s ^ i)).coeff n • coeff i X := by
-  rw [subst_eq_adicSum p h, coeff_adicSum (converges_monomials p h)]; simp only [Algebra.smul_def, coeff_mul_C scalar_mem_series, coeff_scalar]
 
 theorem coeff_zero_subst (p : 0 < ord s) (h : X ∈ Val 0) : coeff 0 (subst s X) = coeff 0 X := by
   simpa [sub_eq_zero] using Val.coeff_eq_zero (n := 0) ((scales_subst p).val (Val.sub_C h)) (by simpa)
@@ -211,14 +206,6 @@ theorem subst_surjective (e : ord s = 1) : Surjective (subst s) := by
   obtain ⟨n, h⟩ := exists_val (of_mem_series P)
   have := eq_of_val fun m => k m ((s ^ n)⁻¹ • of P) (Val.mono (Val.smul h) (by simp [e]))
   exact ⟨t F ^ n • Y _, by rw [hom_smul, this, map_zpow₀, subst_t p, smul_inv_smul₀ (zpow_ne_zero _ z)]⟩
-
-theorem exists_subst_inverse (e : ord s = 1) : ∃ u, ord u = 1 ∧ (subst s).comp (subst u) = .id _ ∧ (subst u).comp (subst s) = .id _ := by
-  obtain ⟨X, h⟩ := subst_surjective e (algebraMap _ _ (t F))
-  obtain ⟨u, rfl⟩ := exists_scalar (x := X) fun g => (subst s).smul_eq_iff.1 (by simp [h])
-  rw [← scalar_eq_iff] at h
-  have o : ord u = 1 := by simpa [e] using congrArg ord h
-  have k : (subst s).comp (subst u) = .id _ := by rw [subst_comp_subst (by omega) (by omega), h, subst_self]
-  exact ⟨u, o, k, OpHom.ext fun X => (subst s).injective (DFunLike.congr_fun k (subst s X))⟩
 
 def expand (n : ℕ) : Ser F →ₒ Ser F := subst (t F ^ n)
 

@@ -107,20 +107,4 @@ theorem exists_inverse {a b : ℝ} (ne : b ≠ a) (n : ℕ) : ∃ c ≥ 0, ∀ (
       show t X * (b - a) = b * t ((s.T η).obj X) - a * t X - b * (t ((s.T η).obj X) - t X) by ring]
     grw [abs_sub, l, abs_mul, k]; linarith
 
-theorem exists_transfer (n : Narrow r K η) {q : ℚ} (ne : q ≠ 0) (lt : η * q < 1) (C0 : 0 ≤ C) : ∃ C' ≥ 0, ∀ (s : Setting r) (σ τ : Stability s.D) z,
-    Good σ z K → IsStep σ τ η (q : ℝ) → (∀ X, τ.mass X ≤ C * σ.mass X) → (∀ X, σ.mass X ≤ C * τ.mass X) → Transfer σ τ C' := by
-  obtain ⟨a, b, a0, b0, eq⟩ : ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ (a : ℝ) = (1 - η * q) * b := by
-    have p := Rat.num_pos.2 (sub_pos.2 lt); have e := Rat.mul_den_eq_num (1 - η * q)
-    lift (1 - η * q).num to ℕ using p.le with a
-    exact ⟨a, _, by omega, (1 - η * q).pos, mod_cast e.symm⟩
-  obtain ⟨c, c0, inv⟩ := exists_inverse (r := r) (a := a) (b := b) (by simp [eq, b0.ne', n.1.ne', ne]) (r + 1)
-  refine ⟨max ((a + 2 * b) * C) (c * C), by positivity, fun s σ τ z g st ge le e φ ψ t A A0 lt add bd => ?_⟩
-  have small := n.mem ⟨n.1.le, le_rfl⟩
-  have h : RealStep σ τ η a b := ⟨⟨n.1, a0⟩, ⟨_, speed_nonneg r K, g.speed⟩, g.turns _ small, g.mass_twist small, fun θ X => by
-    have x := congrArg Complex.re (st.Z X); have y := congrArg Complex.im (st.Z X)
-    simp at x y; simp only [Stability.proj, eq]; linear_combination b * cos θ * x + b * sin θ * y, st.lower, st.upper⟩
-  exact ⟨_, ((add.comp (s.T η)).const_mul _).sub (add.const_mul _), (h.bound C0 le A0 lt add bd).mono le_rfl (by grw [← le_max_left]),
-    fun M M0 l X => (inv s σ η h.mass t (M * C) (by positivity) (s.dies η add) (fun X => (l X).trans (by grw [ge, mul_assoc])) X).trans
-      (by have := σ.mass_nonneg X; grw [← le_max_right]; linarith)⟩
-
 end FormsAsCovers.Hall.Angles.Regular

@@ -12,18 +12,9 @@ def reMul : RealAddress →L[ℝ] RealAddress →L[ℝ] RealAddress := LinearMap
     map_add' _ _ := ContinuousLinearMap.ext fun w => (reRight (re w)).map_add ..
     map_smul' _ _ := ContinuousLinearMap.ext fun w => (reRight (re w)).map_smul .. }
 
-theorem reMul_apply (v w) : reMul v w = realPart₂ (re v * re w) := rfl
 @[simp] theorem re_reMul (v w) : re (reMul v w) = re v * re w := re_reLeft ..
-theorem norm_reMul_le (v w) : ‖reMul v w‖ ≤ 3 * ‖v‖ * ‖w‖ := size_re v ▸ norm_reLeft_le (re v) w
-
-theorem realPart₂_mul_eq_reMul (u v) : realPart₂ (u * v) = reMul (realPart₂ u) (realPart₂ v) := by
-  rw [reMul_apply, realPart₂_eq_iff, map_mul, map_mul, realPart₂_eq_iff.1 (realPart₂_realAddress (realPart₂ u)), realPart₂_eq_iff.1 (realPart₂_realAddress (realPart₂ v))]
-
 theorem integral_mul_mem_lattice (a : u ∈ Addr.multiples 1) (b : f ∈ Addr.lattice N) : u * f ∈ Addr.lattice N :=
   ⟨mul_mem_finite u b.1, one_mul N ▸ Addr.mul_mem_multiples a b.2⟩
-
-theorem mul_integral_mem_lattice (a : u ∈ Addr.multiples 1) (b : f ∈ Addr.lattice N) : f * u ∈ Addr.lattice N :=
-  ⟨mem_finite_mul b.1 u, mul_one N ▸ Addr.mul_mem_multiples b.2 a⟩
 
 theorem exists_rational_near (h : N ≠ 0) (v : RealAddress) {ε : ℝ} (e : 0 < ε) : ∃ d : Dˣ, addr d ∈ Addr.multiples N ∧ ‖realPart₂ (addr d) - v‖ < ε := by
   obtain ⟨w, m⟩ := (dense_compl_singleton (0 : RealAddress)).inter_open_nonempty (ball v ε) isOpen_ball (nonempty_ball.2 e)

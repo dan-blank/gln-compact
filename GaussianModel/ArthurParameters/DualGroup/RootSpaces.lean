@@ -60,11 +60,6 @@ theorem mem_part_value (m : x ∈ part A S) {c : ℂ} (e : turn A g x = c • x)
 
 theorem eq_zero_of_part (m : x ∈ part A S) (no : ∀ μ, ¬S μ) : x = 0 := by simpa [part, no] using m
 
-theorem height_eq (μ) : height q g μ = ∑ i, μ i * height q g (Pi.single i 1) := by
-  conv_lhs => rw [pi_eq_sum_univ' μ]
-  simp only [map_sum, map_zsmul]
-  simp
-
 variable (big : 1 < q)
 include big
 
@@ -91,41 +86,5 @@ theorem _root_.ArthurParameters.HasArthurForm.triple (h : HasArthurForm b q g) :
     exact ((mem_weight A).1 m g q).1
   exact ⟨fun i => ⟨_, ht i⟩, e, f, by simpa [-Complex.coe_smul] using key (r := 2) (by simp [he, two_smul]) se,
     by simpa [-Complex.coe_smul, zpow_ofNat] using key (r := -2) (by simp [hf, two_smul]) sf, ef⟩
-
-include A in
-theorem _root_.ArthurParameters.HasArthurForm.dynkin (h : HasArthurForm b q g) (dom : ∀ i, 1 ≤ ‖(g i : ℂ)‖) (i) : ∃ d ≤ 2, ‖(g i : ℂ)‖ = √q ^ d := by
-  obtain ⟨int, e, f, he, hf, ef⟩ := h.triple A big
-  replace dom (i) : 0 ≤ height q g (Pi.single i 1) := Real.logb_nonneg (one_lt_sqrt big) (by simpa using dom i)
-  obtain ⟨d, hd⟩ := int i
-  lift d to ℕ using by exact_mod_cast hd ▸ dom i
-  refine ⟨d, not_lt.1 fun lt => ?_, by simpa [hd] using norm_value (g := g) big (Pi.single i 1)⟩
-  have eig := (neutral_lie A q g i).1
-  replace he := (polar A q g he).1
-  replace hf := (polar A q g hf).1
-  simp only [norm_inv, Complex.norm_natCast, Real.logb_inv, logb_sqrt big, hd] at he hf eig
-  have mono {μ : ι → ℤ} (p : 0 ≤ μ) : 0 ≤ height q g μ := height_eq (q := q) (g := g) μ ▸
-    Finset.sum_nonneg fun i _ => mul_nonneg (Int.cast_nonneg (p i)) (dom i)
-  have low : ⁅f, b.e i⁆ ∈ part A (∑ j, · j ≤ 0) :=
-    lie_mem_part A (mem_part_height A (mem_signed A f) hf) (mem_part A (S := (· = _)) (e_mem A i) rfl) (by
-      rintro μ _ ⟨s, h⟩ rfl
-      have no : ¬0 ≤ μ := fun p => by linarith [mono p]
-      have := Fintype.sum_neg (lt_of_le_not_ge (s.resolve_left no) no)
-      simp [Finset.sum_add_distrib]; omega)
-  have up : ⁅f, b.e i⁆ ∈ part A (0 < ∑ j, · j) := part_mono A (fun μ ⟨s, h⟩ => by
-      have no : ¬μ ≤ 0 := fun p => by have := mono (neg_nonneg.2 p); simp [h] at this; omega
-      exact Fintype.sum_pos (lt_of_le_not_ge (s.resolve_right no) no))
-    (mem_part_height A (mem_signed A _) (q := q) (g := g) (r := d - 2) (by
-      rw [leibniz_lie, hf, eig, smul_lie, lie_smul, ← add_smul]; simp [neg_add_eq_sub]))
-  have le (P : ℤ → Prop) : part A (fun μ => P (∑ j, μ j)) ≤
-      ⨆ k ∈ {k | P k}, End.eigenspace (LieAlgebra.ad ℂ L (neutral C b q fun _ => .mk0 (q : ℂ) (by simp; omega))) (k * 2 : ℂ) :=
-    iSup₂_le fun μ p => le_iSup₂_of_le _ p fun x m => End.mem_eigenspace_iff.2 <| ((mem_weight A).1 m _ q).2.trans (by
-      rw [height_eq]; simp [-Complex.coe_smul, height_apply, logb_sqrt big, Finset.sum_mul])
-  have zero := Submodule.disjoint_def.1 (((End.eigenspaces_iSupIndep _).comp (f := fun k : ℤ => (k * 2 : ℂ)) fun _ _ => by simp).disjoint_biSup_biSup
-    (Set.Iic_disjoint_Ioi le_rfl)) _ (le (· ≤ 0) low) (le (0 < ·) up)
-  have t : IsSl2Triple (neutral C b q g) e f := ⟨fun z => by simp [-Complex.coe_smul, z, eq_comm (a := (0 : L)), (b.sl2 i).e_ne_zero] at eig; omega,
-    ef, by simpa [two_smul] using he, by simpa [two_smul] using hf⟩
-  obtain ⟨k, hk⟩ := IsSl2Triple.HasPrimitiveVectorWith.exists_nat (t := t.symm) (μ := -(d : ℂ)) ⟨(b.sl2 i).e_ne_zero, by simp [eig], zero⟩
-  have : -(d : ℤ) = k := by exact_mod_cast hk
-  omega
 
 end ArthurParameters.DualLieAlgebra

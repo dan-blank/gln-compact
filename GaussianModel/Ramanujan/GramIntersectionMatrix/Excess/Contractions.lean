@@ -223,8 +223,6 @@ variable (M) in
 def loc : M →ₛₗ[algebraMap R (Localization T)] LocalizedModule T M :=
   ⟨(LocalizedModule.mkLinearMap T M).toAddHom, fun a m => ((LocalizedModule.mkLinearMap T M).map_smul a m).trans (algebraMap_smul _ a _).symm⟩
 
-theorem loc_apply (m : M) : loc M T m = .mk m 1 := rfl
-
 variable (M) in
 theorem univ_loc : Univ (loc M T) where
   span := by
@@ -237,10 +235,6 @@ theorem univ_loc : Univ (loc M T) where
     exact ⟨h.lift (⟨v.toAddHom, v.map_smulₛₗ⟩ : M →ₗ[R] P), h.lift_eq _⟩
 
 theorem loc_eq_zero {m : M} : loc M T m = 0 ↔ ∃ a ∈ T, a • m = 0 := IsLocalizedModule.mem_ker_iff T (g := LocalizedModule.mkLinearMap T M)
-
-theorem exists_loc (x : LocalizedModule T M) : ∃ a ∈ T, ∃ m, algebraMap R (Localization T) a • x = loc M T m := by
-  obtain ⟨⟨m, a⟩, e⟩ := IsLocalizedModule.surj T (LocalizedModule.mkLinearMap T M) x
-  exact ⟨a, a.2, m, (algebraMap_smul ..).trans e⟩
 
 variable (M) in
 def locPow (n : ℕ) : LocalizedModule T (⋀[R]^n M) ≃ₗ[Localization T] ⋀[Localization T]^n (LocalizedModule T M) :=

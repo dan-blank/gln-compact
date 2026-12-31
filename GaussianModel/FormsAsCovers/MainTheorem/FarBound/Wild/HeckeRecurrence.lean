@@ -98,10 +98,6 @@ theorem closure_after (h : Φ ∈ closure d Z 𝒩) (k : Θ ∈ bounded d Z) (ma
   (Eventually.and (f := large P) h k).mono fun _ h R l _ p => let ⟨a, k⟩ := h.2 R l; let ⟨η, p, lt⟩ := exists_pos_mul_lt p a; let ⟨_, m, n⟩ := h.1 R l η p
     .mono ⟨_, maps m, hasNorm_after n k⟩ (mul_comm a η ▸ lt.le)
 
-theorem cost_test_bound_of_closure : IsNullUpToNormCost Z 𝓣 (closure d Z 𝒩) Φ a → ∀ᶠ H in large P, ∀ R ≥ 1, ∀ ε > 0, IsNullUpToNormCost Z (𝓣 ⊓ above d H R) 𝒩 Φ (ε + a) := fun ⟨Ψ, m, k⟩ =>
-  Eventually.mono (f := large P) m fun _ h R l ε p => let ⟨Θ, m, h⟩ := h R l ε p
-    ⟨Θ + Ψ, by rwa [sub_add_eq_sub_sub_swap], hasNorm_add (mem_inf_of_right h) (mem_inf_of_left k)⟩
-
 variable (d Z U Φ) in
 structure VanishesForLargeExcess : Prop where
   bounded : Φ ∈ bounded d Z

@@ -27,10 +27,6 @@ theorem exists_section [IsLat K V] (π : V →ₗ[Kᵐᵒᵖ] V) {G : Submodule 
 
 variable {S : V →ₗ[Kᵐᵒᵖ] V} {T : U →ₗ[Kᵐᵒᵖ] U} {γ γ' : Type*} {f : γ → V →ₗ[Kᵐᵒᵖ] U}
 
-theorem stray_nonneg (S : V →ₗ[Kᵐᵒᵖ] V) (A) : 0 ≤ stray S A := relLength_nonneg ..
-
-theorem skew_nonneg (S : V →ₗ[Kᵐᵒᵖ] V) (T : U →ₗ[Kᵐᵒᵖ] U) (f) : 0 ≤ skew S T f := relLength_nonneg ..
-
 @[simp] theorem stray_top : stray S ⊤ = 0 := relLength_eq_zero_of_le le_top
 
 @[simp] theorem stray_bot : stray S ⊥ = 0 := relLength_eq_zero_of_le bot_le

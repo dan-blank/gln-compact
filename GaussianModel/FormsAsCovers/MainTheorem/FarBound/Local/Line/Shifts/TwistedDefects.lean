@@ -18,49 +18,7 @@ variable {G B S G' B' S' α β : Type} [AddCommGroup G] [DecidableEq G] [Ring B]
   [AddCommGroup G'] [DecidableEq G'] [Ring B'] [SetLike S' B'] [AddSubgroupClass S' B'] {𝒜' : G' → S'} [GradedRing 𝒜'] {r : ℕ} {𝔸 𝔸₁ 𝔸₂ : Axes 𝒜 r}
   {R : Type} [Ring R] [BigLength R] (M : GrMod 𝒜 (Spaces R)) {a : G} {η : ℝ} [Fintype α]
 
-def commutingSectionsDefect (x : Fin (r + 1) → B) (ρ : ℤ → G) : ℝ≥0∞ :=
-  letI δ (p q : ℤ) := Model.block ((rowModuleFunctor R 𝒜).obj M) (fun _ : Idx r p => ρ p) (fun _ : Idx r q => ρ q) fun U T => signed x U.1 T.1
-  ∑ p ∈ range (r + 2), ParametrisedFamilies.gauge R (δ p (p + 1)).ker (δ (p - 1) p).range
-
-theorem map_coef (φ : B' →+* B) (x : Fin (r + 1) → Subring.center B') (U T) : φ (Koszul.coef x U T).1 = signed (φ <| x ·) U T := by
-  simp [Koszul.coef, signed, ← sum_filter]
-
-theorem block_restrict (deg : G' →+ G) (φ : B' →+* B) (mem) {a b : G'} {x : β → α → B'} (m : ∀ j i, x j i ∈ 𝒜' (b - a)) :
-    Model.block ((rowModuleFunctor R 𝒜').obj (M.restrict deg φ mem)) (fun _ => a) (fun _ => b) x =
-      Model.block ((rowModuleFunctor R 𝒜).obj M) (fun _ => deg a) (fun _ => deg b) fun j i => φ (x j i) :=
-  congrArg LinearMap.pi (funext fun j => sum_congr rfl fun i _ => congr(((Frame.points R).map ($(M.restrict_act deg φ mem (m j i))).hom).hom ∘ₗ _))
-
-theorem flaw_restrict_eq_commutingSectionsDefect (𝔸 : Axes 𝒜' r) (deg : G' →+ G) (φ : B' →+* B) (mem c) :
-    .ofReal (koszulHomologyLength₃ 𝔸 (M.restrict deg φ mem) c) = commutingSectionsDefect M (φ <| 𝔸.x ·) fun p => deg (p • 𝔸.h + c) := by
-  refine (koszulHomologyLength_eq_sum_homology ..).trans (sum_congr rfl fun p _ => ?_)
-  have m {a b} (e : b - a = 𝔸.h) U T : (Koszul.coef 𝔸.cen U T).1 ∈ 𝒜' (b - a) := e ▸ (Family.koszul le_rfl 𝔸.cen 𝔸.mem).mem U T
-  rw [show c + p • 𝔸.h = (p : ℤ) • 𝔸.h + c by module, homol, bounds_eq (sub_add_cancel ..) (a := (p - 1 : ℤ) • 𝔸.h + c) (by module), Robustness.Hodge.cycles,
-    show (p : ℤ) • 𝔸.h + c + 𝔸.h = (p + 1 : ℤ) • 𝔸.h + c by module, delta, delta, block_restrict M deg φ mem fun _ _ => m (by module) ..,
-    block_restrict M deg φ mem fun _ _ => m (by module) ..]
-  simp only [map_coef]
-
 variable {M}
-
-theorem gauge_kos_le (h : ∀ p ≤ r + 1, koszulHomologyLength₃ 𝔸 M (a - p • 𝔸.h) ≤ η) :
-    ParametrisedFamilies.gauge R (kos 𝔸 ((rowModuleFunctor R 𝒜).obj M) a (a + 𝔸.h)).ker (kos 𝔸 ((rowModuleFunctor R 𝒜).obj M) (a - 𝔸.h) a).range ≤ .ofReal ((r + 2) • η) := by
-  refine ((ParametrisedFamilies.gauge R).anti_right (Y' := ⨅ p : Fin (r + 2), (bounds 𝔸 ((rowModuleFunctor R 𝒜).obj M) p.1 a).comap (Robustness.Hodge.part _ _ a)) fun v m => ?_).trans
-    (((ParametrisedFamilies.gauge R).iInf_le_sum ..).trans ((sum_le_card_nsmul _ _ (.ofReal η) fun p _ => ?_).trans (by rw [ENNReal.ofReal_nsmul, card_fin])))
-  · have (p : ℕ) (l : p ≤ r + 1) : ∃ w, ∀ T : KoszulIndex r, #T = p → kos 𝔸 ((rowModuleFunctor R 𝒜).obj M) (a - 𝔸.h) a w T = v T := by
-      obtain ⟨w, e⟩ := (Submodule.mem_iInf _).1 m ⟨p, by omega⟩
-      obtain ⟨w, rfl⟩ := part_surjective _ _ w
-      exact ⟨w, fun T c => congrFun ((delta_part (sub_add_cancel ..) (sub_add_cancel ..) w).symm.trans e) ⟨T, by simpa⟩⟩
-    choose! w e using this
-    refine ⟨fun T => w (#T + 1) T, funext fun T => .trans ?_ (e _ (by simpa using T.card_le_univ) T rfl)⟩
-    rw [kos_apply, kos_apply]; exact sum_congr rfl fun i m => by rw [card_erase_add_one m]
-  have := (homology_le_koszulDefect (𝔸 := 𝔸) (M := M) (c := a - p.1 • 𝔸.h) p).trans (ENNReal.ofReal_le_ofReal (h p p.is_le))
-  rw [sub_add_cancel] at this
-  refine ((ParametrisedFamilies.gauge R).mono_left fun v z => ?_).trans (((ParametrisedFamilies.gauge R).comap_le ..).trans this)
-  exact (delta_part rfl rfl v).trans ((congrArg _ z).trans (map_zero _))
-
-theorem defect_le_of_same_degree [Module ℝ G] {A : Language.Rich 𝔸} [Same 𝔸 𝔸₂] (nef : 𝔸₂.h ∈ A.nef) (e : 𝔸₁.h = 𝔸₂.h) (h : ∀ k ≤ steps r, koszulHomologyLength₃ 𝔸₁ M (a + k • 𝔸₁.h) ≤ η) :
-    koszulHomologyLength₃ 𝔸₂ M a ≤ (flawCostConstant r (r + 1) * (1 + 2 ^ (r + 1) * (r + 2)) : ℕ) * η :=
-  (koszulDefect_larger_polarisation_le (e := 1) nef ((add_zero _).trans e) (fun _ _ _ _ j _ => by
-    rw [show (1 : Axes.Form 𝒜).x ^ j = 1 from one_pow j, isoError_one _ (by rw [e])]; exact koszulHomologyLength_nonneg₂.trans (h 0 (by simp))) h).trans (le_of_eq (by push_cast; ring))
 
 theorem commute_rees {A : Type} [Ring A] {T : G → AddSubgroup A} [SetLike.GradedMonoid T] {x} (o : x ∈ Rees.deg T a) (comm : ∀ m, ∀ a ∈ T m, Commute (Rees.val T x) a) (b) :
     Commute x b := by
@@ -68,32 +26,6 @@ theorem commute_rees {A : Type} [Ring A] {T : G → AddSubgroup A} [SetLike.Grad
   | zero => simp
   | @homogeneous m b => exact Rees.ext (SetLike.mul_mem_graded o b.2) (add_comm m a ▸ SetLike.mul_mem_graded b.2 o) (by simpa using! comm m _ (Rees.val_mem b.2))
   | add _ _ a b => exact a.add_right b
-
-theorem commutingSectionsDefect_le {A : Type} [Ring A] (T : ℤ → AddSubgroup A) [SetLike.GradedMonoid T] (φ : Rees T →+* B) (mem : ∀ m, ∀ b ∈ Rees.deg T m, φ b ∈ 𝒜 (m • 𝔸.h))
-    {x y : Fin (r + 1) → A} (p : ∀ j, x j ∈ T 1) (q : ∀ j, y j ∈ T 1) (eq : ∀ j, φ (.of T 1 _ (q j)) = 𝔸.x j) (central : ∀ j a, Commute (y j) a)
-    (comm : ∀ j m, ∀ a ∈ T m, Commute (x j) a) (sum : ∀ a ∈ T (r + 1), ∃ b : _ → A, (∀ j, b j ∈ T r) ∧ ∑ j, b j * x j = a)
-    (h : ∀ k : ℤ, |k| ≤ steps r → koszulHomologyLength₃ 𝔸 M (k • 𝔸.h) ≤ η) : commutingSectionsDefect M (fun j => φ (.of T 1 _ (p j))) (· • 𝔸.h) ≤ .ofReal (exactFamilyCostConstant r (2 ^ (r + 1)) (r + 1) * (r + 2) • η) := by
-  let 𝔹 : Axes (Rees.deg T) r := ⟨1, fun j => .of T 1 _ (p j), fun _ => Rees.of_mem .., fun j => commute_rees (Rees.of_mem ..) (by simpa using comm j),
-    fun g _ => ⟨0, Ideal.subset_span (Set.mem_iUnion.2 ⟨-g, by simpa using SetLike.one_mem_graded (Rees.deg T)⟩)⟩⟩
-  let F : Family (Rees.deg T) _ := .koszul (g := 1) le_rfl (fun j => ⟨.of T 1 _ (q j), Subring.mem_center_iff.2 fun _ =>
-    (Rees.central (Rees.of_mem ..) (by simpa using central j) _).symm⟩) fun _ => Rees.of_mem ..
-  have e := flaw_restrict_eq_commutingSectionsDefect M 𝔹 (zmultiplesHom _ 𝔸.h) φ mem 0
-  refine le_of_eq_of_le (.trans (by simp [𝔹]) e.symm) (ENNReal.ofReal_le_ofReal ?_)
-  refine (flaw_le_exactFamilyConstant_mul (l := .replicate (r + 1) F) (s := 1) (g := 0) (fun w m => ?_) (nsmul_nonneg (koszulHomologyLength_nonneg₂.trans (h 0 (by simp))) (r + 2)) fun k l =>
-    After.of (Δ := fun j a => a = j) (j := 0) (m := k) (by simp +contextual [F]) ?_ rfl (by simp)).trans (by rw [List.length_replicate])
-  · replace m : w ∈ Rees.deg T (r + 1) := by simpa [F] using m
-    obtain ⟨b, k, e⟩ := sum _ (Rees.val_mem m)
-    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_range_iff_exists_fun.2 ⟨fun j => .of T _ _ (k j),
-      Rees.ext (sum_mem fun _ _ => SetLike.mul_mem_graded (Rees.of_mem ..) (Rees.of_mem ..)) m (by simpa [𝔹])⟩)
-  rintro j o _ rfl p m
-  refine ⟨fun _ m => List.eq_of_mem_replicate m ▸ ?_, by rw [shiftDefect_rowModule_eq_isoError, isoError_one _ (add_zero _).symm]; simp⟩
-  have := gauge_kos_le (𝔸 := 𝔸) (M := M) (a := (j + p • 𝔹.h : ℤ) • 𝔸.h) fun i n => by
-    simpa [𝔹, sub_smul] using h (j + p - i) (by rw [List.length_replicate] at l; rw [steps]; grind)
-  generalize (j + p • 𝔹.h : ℤ) = a at this
-  rw [show a • 𝔸.h + 𝔸.h = (a + 1) • 𝔸.h by module, show a • 𝔸.h - 𝔸.h = (a - 1) • 𝔸.h by module, Frame.kos_eq, Frame.kos_eq] at this
-  have k U T : φ (F.D U T).1 = (Koszul.coef 𝔸.cen U T).1 := (map_coef ..).trans ((congrArg (signed · U T) (funext eq)).trans (map_coef (.id B) 𝔸.cen U T).symm)
-  rw [Family.gap, Family.op, Family.op, block_restrict M _ φ _ (by simpa using F.mem), block_restrict M _ φ _ (by simpa using F.mem)]
-  simpa only [k] using! this
 
 end
 
@@ -146,8 +78,6 @@ variable {f : Product ι X X'} {Y : X'.Over} {Z : Shifts Y.C (ι → ℚ)} (M : 
 
 abbrev twisted (W : WideMod Y H R) : GrMod (X'.self.all.deg H) (Spaces R) := Map.res ⟨.id _, M.ring, M.mem_all⟩ W
 
-def twistCostConstant (r : ℕ) : ℕ := letI c := flawCostConstant r (r + 1) * (1 + 2 ^ (r + 1) * (r + 2)); c * exactFamilyCostConstant r (2 ^ (r + 1)) (r + 1) * (r + 2) * c
-
 def sums {n} (Q : Val (X'.E n) → ℝ) (m : ℤ) : AddSubgroup (UltraPower Y.flat.F late) :=
   .closure {z | ∃ k : ℕ, k = m ∧ ∃ s ∈ (X'.self.variety n).𝒜 (k • Q), ∃ w, ultraMap M.ψ M.norm s * UltraPower.diag late (slides Y.Fn Z w) = z}
 
@@ -159,8 +89,6 @@ theorem commute_slides (s : UltraPower X'.F late) (w) : Commute (ultraMap M.ψ M
     (map_smul (UltraPower.diag late) g _).symm.trans (congrArg _ (smul_central ..)))).symm) (UltraPower.mk late)
 
 variable {n : ℕ} {Q : Val (X'.E n) → ℝ}
-
-theorem mem_sums {k : ℕ} {s} (m : s ∈ (X'.self.variety n).𝒜 (k • Q)) : ultraMap M.ψ M.norm s ∈ M.sums Q k := AddSubgroup.subset_closure ⟨k, rfl, s, m, 0, by simp⟩
 
 theorem mul_mem_sums {i j a b} (p : a ∈ M.sums Q i) (q : b ∈ M.sums Q j) : a * b ∈ M.sums Q (i + j) := by
   refine (AddSubgroup.closure_le ((M.sums Q _).comap (.mulRight b))).2 ?_ p
@@ -226,37 +154,6 @@ theorem exists_charts {D} (cv : IsConvex D) : ∃ (Q : _) (x : ∀ n, Fin (d' + 
   rw [← e, ← f.hom.change.const, M.old, f.scalar, f.commute, map_mul, map_mul, map_mul, M.old, M.new, ← spread_shift Z _ fun _ => _, mul_assoc (ev _), mul_assoc (spread _ Z _),
     ← AddChar.map_add_eq_mul, add_neg_cancel, AddChar.map_zero_eq_one, mul_one, spread_const, ← ev_central, map_ev]
   simp only [Product.powerOn, mem_univ, ite_true]; rfl
-
-set_option maxHeartbeats 800000 in
-theorem flaw_twisted_le {W : WideMod Y H R} {𝔸 : Axes (Y.wide.deg H) d'} {𝔹} [Same (X'.self.all.axes H) 𝔹] (am : IsAmple (Y.wide.rich H) 𝔸.h) (deg : 𝔸.h = 𝔹.h) {c η}
-    (h : ∀ k : ℤ, |k| ≤ 3 * steps d' → koszulHomologyLength₃ 𝔸 W (c + k • 𝔸.h) ≤ η) : koszulHomologyLength₃ 𝔹 (M.twisted W) c ≤ twistCostConstant d' * η := by
-  obtain ⟨Q, x, x', y', near, p, first, ex, second, plain⟩ := M.exists_charts (D := 𝔸.h.1) am.nef
-  obtain ⟨𝔸', e, _, eq⟩ := exists_wideAxes am second
-  have pos := koszulHomologyLength_nonneg₂.trans (h 0 (by simp))
-  refine (defect_le_of_same_degree (A := X'.self.all.rich H) (𝔸₁ := axesOf (Y := X'.self) am x') (deg ▸ am.nef) deg
-    (η := exactFamilyCostConstant d' (2 ^ (d' + 1)) (d' + 1) * (d' + 2) • ((flawCostConstant d' (d' + 1) * (1 + 2 ^ (d' + 1) * (d' + 2)) : ℕ) * η)) fun i o => ?_).trans
-    (le_of_eq (by simp [twistCostConstant]; ring))
-  let T m : AddSubgroup Y.flat.Ring := .pi .univ fun n => M.sums (Q n) m
-  have : SetLike.GradedMonoid T := {
-    one_mem n _ := by simpa using M.mem_sums (Q := Q n) (k := 0) (s := 1) (by simpa using (X'.self.variety n).const_mem 1)
-    mul_mem _ _ _ _ a b n m := M.mul_mem_sums (a n m) (b n m) }
-  have wide m z (k : z ∈ Rees.deg T m) : Y.flat.fn.comp (Rees.val T) z ∈ Y.wide.part H (zmultiplesHom _ 𝔸.h m) := M.sums_mem near (Rees.val_mem k · trivial)
-  let φ : Rees T →+* Y.wide.Alg H := (Ideal.Quotient.mk _).comp (Rees.lift _ _ _ _ wide)
-  have mem m z (k : z ∈ Rees.deg T m) : φ z ∈ Y.wide.deg H (m • 𝔸.h) := ⟨_, Rees.lift_mem _ _ _ _ wide m z k, rfl⟩
-  have val z k : φ (.of T 1 z k) = Y.wide.of 𝔸.h (Y.flat.fn z) := (of_value (one_zsmul 𝔸.h ▸ mem 1 _ (Rees.of_mem 1 z k))).symm.trans <| congrArg _ <|
-    (Rees.val_lift _ _ _ _ wide _).trans (congrArg Y.flat.fn (Rees.val_of ..))
-  have := commutingSectionsDefect_le (𝔸 := 𝔸') (M := W.twist (c + i • 𝔸.h)) T φ (e ▸ mem) (x := fun j n => ultraMap M.ψ M.norm (x n j).1)
-    (fun j n _ => M.mem_sums (k := 1) (by simpa using (p n).mem j)) (fun j n _ => plain j n) (fun j => by rw [val, eq])
-    (fun j _ => (Subring.mem_center_iff.1 (y' j).2 _).symm)
-    (fun j m a k => .pi fun n => M.commute_sums (x n j).2 (k n trivial))
-    (fun a k => by
-      choose b m e using fun n => M.exists_sum (p n) (k n trivial)
-      exact ⟨fun j n => b n j, fun j n _ => m n j, funext fun n => (Finset.sum_apply ..).trans (e n)⟩)
-    fun k l => koszulHomologyLength_twist.trans_le (defect_le_of_same_degree (A := Y.wide.rich H) (e ▸ am.nef) e.symm fun j m =>
-      le_of_eq_of_le (congrArg _ (by rw [e]; module)) (h (k + i + j) (by grind)))
-  refine (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 ((flaw_restrict_eq_commutingSectionsDefect W _ _ _ (Map.alg_mem _) _).trans_le (le_of_eq_of_le ?_ this))
-  simp only [val, e]
-  exact congrArg (commutingSectionsDefect W · _) (funext fun j => (Map.alg_of _ (mem_of_isChart first j)).trans (by rw [ex]; rfl))
 
 end Moving
 end FormsAsCovers.Summit.Far.Line

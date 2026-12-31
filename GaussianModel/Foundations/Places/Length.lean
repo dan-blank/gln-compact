@@ -176,8 +176,6 @@ theorem lenMod_map_sub_le (f : Mat ι κ) (h : F ≤ G) : lenMod J (G.map f) - l
   exact integral_mono ((integrable_lenTo _ hJ).sub (integrable_lenTo _ hJ)) ((integrable_lenTo _ hJ).sub (integrable_lenTo _ hJ))
     fun v => lenTo_map_le f h v _
 
-theorem lenMod_map_le (f : Mat ι κ) (F : L.Sheaf ι) : lenMod J (F.map f) ≤ lenMod J F := by simpa using lenMod_map_sub_le hJ f (bot_le (a := F))
-
 theorem lenMod_sup_sub_le (h : F ≤ G) (H : L.Sheaf ι) : lenMod J (G ⊔ H) - lenMod J (F ⊔ H) ≤ lenMod J G - lenMod J F := by
   simpa [← Lin.Sub.sup_eq_map, lenMod_prod hJ] using
     lenMod_map_sub_le hJ (.fst + .snd) (F := F.prod H) (G := G.prod H) (inf_le_inf_right _ (Lin.Sub.comap_mono _ h))

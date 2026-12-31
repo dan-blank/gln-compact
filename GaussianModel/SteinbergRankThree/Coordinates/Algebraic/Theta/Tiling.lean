@@ -102,9 +102,6 @@ theorem real_tileOver (h : IsTile m T) (z : MeasurableSet Z) : volume.real (tile
   have := density_pos
   rw [Measure.real, volume_tileOver z h.measurable, h.volume_eq, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]; rfl
 
-theorem pairwiseDisjoint (h : IsTile m T) (Z) : {a : D | matL a ∈ matricesWithRowsInSubgroup m}.PairwiseDisjoint fun a => Aff.ofShift a • tileOver Z T :=
-  fun _ a _ b n => Set.disjoint_left.2 fun _ p q => n ((h.cover _).unique ⟨a, (mem_smul_tileOver'.1 p).2⟩ ⟨b, (mem_smul_tileOver'.1 q).2⟩)
-
 theorem exists_mem (h : IsTile m T) (z : x.1 ∈ Z) : ∃ a : D, matL a ∈ matricesWithRowsInSubgroup m ∧ x ∈ Aff.ofShift a • tileOver Z T := by
   simpa only [mem_smul_tileOver', z, true_and] using (h.cover _).exists
 

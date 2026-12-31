@@ -57,20 +57,8 @@ theorem vanishes_jets (m : T ∈ v.frames) (e : S.Fits T E) (f : S.Fits T α) (i
     exact ⟨j, fun C D c l => le_of_tendsto_of_tendsto' ((v.tendsto_jets m e a b t).inf_nhds tendsto_const_nhds)
       (v.tendsto_jets m' c j (fun n => (h n).1) k) fun n => (h n).2 C D c l⟩
 
-theorem thin_vanishes_jets (m : T ∈ v.frames) (e : S.Fits T E) (i : E'.Inside E) :
-    ∀ᶠ α in G.thin, ∀ v' : S.Var, T ∈ v'.frames → ∀ {ι : Type} [Finite ι] {A : Ω.Sub ι}, v'.dom T A →
-      v'.Vanishes E' (v'.jets T E A) (v'.jets T α A) := by
-  filter_upwards [S.thin_fits (v.subset m), i.margin_left] with α f i v' m _ _ _ a using v'.vanishes_jets m e f i a
-
-theorem vanishes_K (m : T ∈ v.frames) (e : S.Fits T E) (f : S.Fits T α) (i : Margin α E' E) : v.Vanishes E' (T.K v.pt E) (T.K v.pt α) := by
-  simpa [v.jets_bot m, e, f] using v.vanishes_jets m e f i (A := (⊥ : Ω.Sub Unit)) (Class.bot _)
-
 namespace Vanishes
 variable {v}
-
-theorem exc_K_mul_area_le₂ {Y A : Ω.Sub Unit} (h : v.Vanishes E' Y A) (m : T ∈ v.frames) (e : S.Fits T E) (l : Y ≤ T.space) (f : S.Fits T α)
-    (f' : S.Fits T α.star) (i : Margin α.star E E') (s : E'.supp ⊆ S.nhd) : exc Y (T.K v.pt E) * α.area ≤ E'.area * exc A (T.K v.pt α) := by
-  simpa [v.jets_bot m, e, f] using v.excess_jets_le_of_vanishes m e (Class.bot _) h (by simpa) f f' i s
 
 theorem le_jets (h : v.Vanishes E Y A) (m : T ∈ v.frames) (e : S.Fits T E) (a : On T.sitesᶜ A) : Y ⊓ T.space.pow ι ≤ v.jets T E A :=
   have c : v.const (T.space.pow ι) := Class.pow _ (v.const_space m)
@@ -98,16 +86,6 @@ theorem mul {Y Y' A A' : Ω.Sub Unit} (h : v.Vanishes E Y A) (k : v.Vanishes E' 
   grw [inf_right_comm, h, v.jets_of_le m e a (D.sub_le _), Lin.Sub.pow_unit,
     (On.indep_compl (v.on_jets m e a r) n).sup_inf (On.indep_compl (On.inl (T.on_K ..)) n), v.jets_sup m e a b]
   exact sup_le_sup inf_le_left (by rwa [inf_comm])
-
-theorem mul_simplex {Y Y' A A' : Ω.Sub Unit} {t : Width} {f g : Profile G} (h : v.Vanishes (t • simplex f) Y A)
-    (k : v.Vanishes (t • simplex g) Y' A') (i : Indep A Y') (p : t.Pos) : v.Vanishes (t • simplex (f + g)) (Y ⊓ Y') (A ⊔ A') :=
-  h.mul k i (scale_sub p .. ▸ scale_mono t (simplex_add_sub_le f g))
-
-theorem mul_cube {Y Y' A A' : Ω.Sub Unit} {t : Width} {f g c : Profile G} (h : v.Vanishes (t • cube f) Y A)
-    (k : v.Vanishes (t • cube g) Y' A') (i : Indep A Y') (p : t.Pos) (l : ∀ u, 2 * c u ≤ f u + g u) : v.Vanishes (t • cube c) (Y ⊓ Y') (A ⊔ A') :=
-  h.mul k i <| (scale_sub p ..).ge.trans <| scale_mono t <| Cell.sub_le_iff.2 fun u a b p q m => by
-    have := p 0; have := p 1; have := q 0; have := q 1; have := l u
-    simp only [mem_cube, p, q, true_and, Fin.forall_fin_two, Pi.add_apply] at m ⊢; grind
 
 end Vanishes
 end SteinbergForms.Variety.Var

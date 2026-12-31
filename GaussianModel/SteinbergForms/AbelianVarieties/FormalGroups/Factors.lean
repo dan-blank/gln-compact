@@ -19,11 +19,6 @@ theorem keep_apply (s i) : (keep s : Germ ι ι R) i = if i ∈ s then .X i else
 theorem keep_comp (s) (x : Germ σ ι R) (i) : (keep s).comp x i = if i ∈ s then x i else 0 := by simp [keep_apply, apply_ite x.pull]
 theorem ofMatrix_diagonal (a : ι → R) (i) : ofMatrix (diagonal a) i = a i • .X i := by simp [ofMatrix_apply, diagonal]
 
-theorem coeff_keep {s : Set ι} {f : MvPowerSeries ι R} {d} (h : coeff d ((keep s).pull f) ≠ 0) (m : i ∈ d.support) : i ∈ s := by
-  contrapose! h
-  rw [pull_eq, show ⇑(keep s : Germ ι ι R) = (fun i => if i ∈ s then (1 : R) else 0) • MvPowerSeries.X by ext1; simp [keep_apply],
-    ← rescale_eq_subst, coeff_rescale, Finsupp.prod, Finset.prod_eq_zero m (by simp_all), zero_mul]
-
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {c : ℕ → K}
 
 theorem axis_typical (i : ι) : (proj fun _ => i).pull (typical p c ()) = typical p c i :=
@@ -124,27 +119,6 @@ theorem Normal.comp_keep (n : α.Normal φ X b c) {s : Set ι} (h : ∀ i k j, �
     ψ.comp (.keep s) = (Germ.keep s).comp ψ := Germ.comp_cancel n.isUnit.2 <| by
   rw [← Germ.comp_assoc, ← Germ.comp_assoc, e, Germ.comp_assoc, α.normalLog_keep h, Germ.comp_assoc, e]
   ext1 i; by_cases m : i ∈ s <;> simp [Germ.ofMatrix_diagonal, Germ.keep_apply, m]
-
-variable (α) in
-theorem isogeny_sub_mem (nx : α.Normal φ X b c) (ny : α.Normal φ Y b' c) {x : κ → M}
-    (e : ∀ k, b k = α.act (x k) (b' k)) {ψ : Germ ι ι P.ring} (l : Y.log.comp (ψ.map P.ring.subtype) = X.log) (i : ι) :
-    ∃ r : P.ring, r.1 = α.type i (x (α.col i)) ∧ ∀ d, coeff d (ψ i - r • .X i) ≠ 0 →
-      P.p ≤ d.degree ∧ ∀ i' ∈ d.support, α.col i' = α.col i ∧ ∃ j, turn φ j (α.type i') = α.type i := by
-  replace l := (nx.lifts_iff ny (T := 1) (ψ := ψ) (by rw [one_mul, funext e, base_mul])).1 (by simpa [Model.Lifts])
-  have o := Germ.sub_mem_of_comp nx.isUnit.2 (x := ψ.map P.ring.subtype) (y := .ofMatrix (diagonal fun i => α.type i (x (α.col i)))) (n := P.p) (fun i => by
-    have m := α.normalLog_sub_mem (φ := φ) (P := P) (c := c) i
-    convert sub_mem (Submodule.smul_of_tower_mem _ (α.type i (x (α.col i))) m) ((Germ.ofMatrix (diagonal fun i => α.type i (x (α.col i)))).pull_deep m) using 1
-    rw [l]; simp [Germ.ofMatrix_diagonal, smul_sub, smul_comm (c _ _)]) i
-  simp only [Germ.ofMatrix_diagonal, mem_deep, map_sub, coeff_smul, Germ.map_apply, coeff_map, sub_eq_zero] at o
-  have r : (coeff (.single i 1) (ψ i)).1 = α.type i (x (α.col i)) := by simpa using o (.single i 1) (by simpa using P.prime.one_lt)
-  refine ⟨_, r, fun d z => ?_⟩
-  have g : P.p ≤ d.degree := not_lt.1 fun g => z (Subtype.ext (by simpa [r, sub_eq_zero, coeff_X, apply_ite Subtype.val] using o d g))
-  refine ⟨g, fun k => Germ.coeff_keep (s := {k | α.col k = α.col i ∧ ∃ j, turn φ j (α.type k) = α.type i}) (f := ψ.map P.ring.subtype i) ?_⟩
-  rw [← Germ.comp_apply, nx.comp_keep _ l, Germ.keep_comp, ite_eq_left ⟨rfl, 0, rfl⟩]
-  · simpa [coeff_X, show d ≠ .single i 1 by rintro rfl; simp [P.prime.one_lt.not_ge] at g] using z
-  · obtain ⟨_ | r, p, t⟩ := exists_turn M φ; · omega
-    refine fun k k' j a b => and_congr (by rw [a]) ⟨fun ⟨m, h⟩ => ⟨m + r * j, ?_⟩, fun ⟨m, h⟩ => ⟨m + j, by rwa [turn_add, b]⟩⟩
-    rw [← b, ← turn_add, add_assoc, ← add_one_mul, turn_add, turn_mul (t _), h]
 
 def _root_.SteinbergForms.Abelian.Germ.axis {R : Type*} [CommRing R] (i : ι) : Germ Unit ι R := (Germ.keep {i}).comp (.proj fun _ => ())
 

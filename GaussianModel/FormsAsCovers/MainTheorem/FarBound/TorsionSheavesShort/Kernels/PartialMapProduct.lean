@@ -76,8 +76,6 @@ instance : Divisors (Ends P e) where
   limit_mem h := ⟨Divisors.limit_mem fun ε z => let ⟨_, m, l⟩ := h ε z; ⟨_, m.1, (l <| old ·)⟩,
     (tends_norm majorant).of_limit fun ε z => (h ε z).imp fun _ => .imp_left And.right⟩
 
-theorem isConvex_iff : IsConvex u ↔ IsConvex (u ∘ old) ∧ Tends u := .rfl
-
 theorem isConvex_affine {w : P → ℝ} (h : IsConvex w) (c : ℝ) : IsConvex (join (e := e) (fun x => w x.1 + c * x.2) (c * ·)) := ⟨(Gen.old h).add (.unit c), tends_affine w c⟩
 
 theorem isConvex_norm {w : P → ℝ} (h : IsConvex w) : IsConvex (join (e := e) (fun x => w x.1 + |x.2|) (|·|)) :=

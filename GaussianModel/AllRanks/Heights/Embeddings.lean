@@ -20,12 +20,6 @@ theorem tiltHt_of_scale (p : 0 < c) (h : ∀ s δ, HasSize X (c * s) δ ↔ HasS
   grw [((h (ht A / c) _).1 ⟨A, a, (mul_div_cancel₀ _ p.ne').ge, le_rfl⟩).tiltHt_le l, ← e]
   exact le_of_eq (by field)
 
-theorem InvertibleMatrixClass.size_emb (σ : SitedFieldEmbedding Ω L) (A : InvertibleMatrixClass Ω) : (InvertibleMatrixClass.emb σ A).Size s δ ↔ HasSize (σ A.graph) s δ := by
-  obtain ⟨g, e⟩ := exists_graph_emb σ A; rw [Size, ← e, hasSize_perm]
-
-theorem InvertibleMatrixClass.size_emb_matrixClass_iff (σ : SitedFieldEmbedding Ω L) (a : Auto Ω) : (InvertibleMatrixClass.emb σ (matrixClass a)).Size s δ ↔ HasSize (σ a.1.graph) s δ := by
-  rw [emb_matrixClass, size_matrixClass, Auto.graph_hom]
-
 theorem InvertibleMatrixClass.tilt_emb (σ : SitedFieldEmbedding Ω L) (A : InvertibleMatrixClass Ω) (Λ : ℝ) : (InvertibleMatrixClass.emb σ A).tilt Λ = tiltHt Λ (σ A.graph) := by
   obtain ⟨g, e⟩ := exists_graph_emb σ A; rw [tilt, ← e, tiltHt_perm]
 
@@ -50,9 +44,5 @@ theorem tiltHt_pack (l : 0 ≤ Λ) (p : IsPacking Φ) (n : Neutral Φ) (i : Inde
   replace h := ((h.comap .fst).inf_neutral (Neutral.packAlong (κ := ι) n)).map .snd
   rw [inf_comm _ (packAlong ι Φ), ← pack, (p.along ι).pack_inf_base, p.pack_left i] at h
   exact (h.tiltHt_le l).trans_eq (by simp [← e]; ring)
-
-theorem hasSize_pack (p : IsPacking Φ) (n : Neutral Φ) (i : Indep X Φ) : HasSize (pack Φ X) (s / Nat.card ι) (δ / Nat.card ι) ↔ HasSize X s δ := by
-  have := p.nonempty
-  simp +contextual only [hasSize_iff_tiltHt, tiltHt_pack _ p n i, mul_div, ← add_div, div_le_div_iff_of_pos_right (Nat.cast_pos.2 (Nat.card_pos (α := ι)) : (0 : ℝ) < _)]
 
 end Grand

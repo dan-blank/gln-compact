@@ -46,19 +46,5 @@ theorem virtual (h : Equipped L) (t : SteinbergForms.Statement.IsTensor α) : Vi
   | sum _ _ a b => exact a.add b
   | dual _ a => exact a.dual
 
-theorem virtualCovers : VirtualCovers := fun _ _ _ Θ h _ _ _ _ t => (geometry.virtual Θ h t).isVirtual
-
-theorem tensors (t : SteinbergForms.Statement.IsTensor α) : LogRiemann α := have ⟨_, _, _, ⟨Θ⟩, h⟩ := exists_equipped; (geometry.virtual Θ h t).logRiemann
-
-theorem riemann (a : Admissible n F D) (st : f.IsSteinberg) (r : f.Ramanujan) : f.Riemann := fun χ => by
-  filter_upwards [(geometry.tensors (.tensor (.character χ) (.form a st r))).zeros, eventually_ge_atTop f.S, eventually_outside r] with S zeros le unit
-  obtain ⟨L, d, σ, e⟩ := (HasStandard.out f a st le unit).entire χ
-  have (z : ℂ) (s) : LanglandsGroupTheory.Statement.tensor {z} s = s.map (z * ·) := by simp [LanglandsGroupTheory.Statement.tensor, SProd.sprod, Multiset.product]
-  simp only [this, Eigenform.satake, Multiset.map_map] at zeros
-  exact ⟨L, d, zeros L σ d.differentiableOn e⟩
-
-theorem claims (ramanujan : ∀ n, RamanujanBound.Statement.Ramanujan n) : Claims :=
-  ⟨geometry.riemann, geometry.tensors, fun ⟨φ, c, e⟩ => e.mono fun v => ramanujan _ _ v φ _ c⟩
-
 end Geometry
 end SteinbergForms.Analysis

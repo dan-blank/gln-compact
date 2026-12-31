@@ -17,20 +17,8 @@ theorem layers_total : ∀ l : List 𝓜, Layers (total l) l
   | [] => .nil (isZero_zero _)
   | N :: l => .cons (ShortComplex.Splitting.ofHasBinaryBiproduct (total l) N).shortExact (layers_total l)
 
-theorem layers_of_chain {F : ℕ → 𝓜} (i : ∀ n, F n ⟶ F (n + 1)) [∀ n, Mono (i n)] (z : IsZero (F 0)) :
-    ∀ n, Layers (F n) ((List.range n).reverse.map fun k => cokernel (i k))
-  | 0 => .nil z
-  | n + 1 => by
-    rw [List.range_succ, List.reverse_append]
-    exact .cons (T := .mk (i n) (cokernel.π _) (by simp)) { exact := ShortComplex.exact_cokernel _ } (layers_of_chain i z n)
-
 variable (P ρ) in
 def IsSubadditive : Prop := ∀ T : ShortComplex 𝓜, T.ShortExact → P T.X₁ → P T.X₂ → P T.X₃ → ρ T.X₂ ≤ ρ T.X₁ + ρ T.X₃
-
-theorem isSubadditive_len {A : Type*} [Category A] [Abelian A] [SemiLength A] (F : 𝓜 ⥤ A) [F.Additive] [PreservesFiniteColimits F] (h : IsAdditive ρ)
-    (p : 0 ≤ C) : IsSubadditive P fun M => C * (len (F.obj M) - ρ M) := fun T t _ _ _ => by
-  have : len (F.obj T.X₂) = rank (F.map T.f) + rank (F.map T.g) := len_of_exact (t.exact.map_of_epi_of_preservesCokernel F t.epi_g inferInstance)
-  rw [← mul_add]; exact mul_le_mul_of_nonneg_left (by linarith [h T t, rank_le_src (F.map T.f), rank_le_tgt (F.map T.g)]) p
 
 variable (P irr t C) in
 structure HasRanks : Prop where

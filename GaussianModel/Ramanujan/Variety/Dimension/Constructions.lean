@@ -78,9 +78,6 @@ instance [IsAlgClosed k] [X.Integral] [Y.Integral] : (X.prod Y).Integral := by
 instance [IsAlgClosed k] [X.Integral] (K : Type) [CommRing K] [IsDomain K] [Algebra k K] : (X.extend K).Integral :=
   X.integral_extend K (Dim.isDomain_tensor ..)
 
-theorem integral_extend_fractions [X.Integral] (σ : Type) [Algebra (MvPolynomial σ k) K] [IsScalarTower k (MvPolynomial σ k) K]
-    [IsFractionRing (MvPolynomial σ k) K] : (X.extend K).Integral := X.integral_extend K (Dim.isDomain_fractions_tensor k _ _ σ)
-
 theorem trdeg_ring [X.Projective] [X.Integral] [IsDomain X.A] : Algebra.trdeg k X.A = (X.dim + Module.finrank ℤ X.G : ℕ) := by
   rw [← dim_generic, ← X.generic.coheight_eq_dim_and_transcendenceDegree_eq.2, ← Dim.trdeg_eq, generic_eq_bot]
   exact (AlgEquiv.quotientBot k X.A).trdeg_eq.symm
@@ -104,9 +101,6 @@ variable [X.Projective] [Y.Projective]
 
 @[simp] theorem dim_pt_cut (I : Ideal X.A) [X.Homog I] (y : (X.cut I).Point) : ((X.cutMap I).pt y).dim = y.dim :=
   (X.cutMap I).dim_pt_eq_iff.2 fun _ _ e => X.pt_cut_injective I e
-
-theorem dim_cut_le_iff (I : Ideal X.A) [X.Homog I] {n : ℕ} : (X.cut I).dim ≤ n ↔ ∀ x ∈ X.zeros I, x.dim ≤ n := by
-  simp only [dim_le_iff, ← range_pt_cut, Set.forall_mem_range, dim_pt_cut]
 
 @[simp] theorem dim_cut_point (x : X.Point) : (X.cut x.ideal).dim = x.dim := by rw [← dim_generic, ← dim_pt_cut, pt_generic_cut]
 

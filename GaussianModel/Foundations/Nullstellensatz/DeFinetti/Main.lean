@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Nullstellensatz.DeFinetti.Decomposition
-import GaussianModel.Foundations.Nullstellensatz.DeFinetti.Example
 import GaussianModel.Foundations.Nullstellensatz.Flat.Main
 
 namespace GaussianFoundations.Nullstellensatz

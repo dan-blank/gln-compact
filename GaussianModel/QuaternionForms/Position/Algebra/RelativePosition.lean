@@ -32,17 +32,6 @@ theorem exp_lev {x : ι → Point d} {a} (h : Δ.PlacesAt Z x p a) (i) : Real.ex
 variable (o : Δ.Obeys Z) (r : Z.Rigid)
 include o r
 
-theorem continuousAt_rel (f : Good p x) (g : Good p z) : ContinuousAt (rel Δ Z · x z) p := by
-  have this (p) : ∃ a, Good p x ∧ Good p z → Δ.PlacesAt Z ![x, z] p a := by
-    by_cases h : Good p x ∧ Good p z; exacts [(exists_placesAt o (x := ![x, z]) (Fin.forall_fin_two.2 h)).imp fun _ h _ => h, ⟨0, (absurd · h)⟩]
-  choose b h using this
-  have n := Eventually.mono (((isOpen_good x).and (isOpen_good z)).mem_nhds ⟨f, g⟩) h
-  refine continuousAt_iff_ultrafilter.2 fun u l => ?_
-  obtain ⟨a, k, t⟩ := Disc.exists_tendsto_places (f := id) (l := u) (x := ![x, z]) l (Fin.forall_fin_two.2 ⟨f.1, g.1⟩) (Fin.forall_fin_two.2 ⟨f.2, g.2⟩) (l n)
-  have e {p a} (k : Δ.PlacesAt Z ![x, z] p a) : rel Δ Z p x z = (a 1)⁻¹ * a 0 := by simpa using rel_eq r k 0 1
-  rw [e k]
-  exact (((t 1).inv₀ (k.ne_zero 1)).mul (t 0)).congr' (l (n.mono fun _ k => (e k).symm))
-
 theorem norm_rel (f : Good p x) (g : Good p z) : ‖rel Δ Z p x z‖ = Real.exp ((lev p z - lev p x) / 2) := by
   obtain ⟨a, h⟩ := exists_placesAt o (x := ![x, z]) (Fin.forall_fin_two.2 ⟨f, g⟩)
   have := (⟨rel_eq r h 0 1, exp_lev h 0, exp_lev h 1⟩ : _ ∧ _ ∧ _)

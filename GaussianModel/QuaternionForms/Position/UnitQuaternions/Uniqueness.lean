@@ -38,25 +38,6 @@ theorem integral_spinChar_newton (z : 0 ≤ r) (l : r ≤ 1) (n : ℕ) (p : S3) 
     gcongr; nlinarith [m.1, (newton H 1 (r • q.1)).toReal_nonneg]
   · exact fin.mono fun q f => ((ENNReal.tendsto_toReal (by simpa using f.ne)).comp (continuous_newton_smul 1 q.1).continuousWithinAt).const_mul _
 
-theorem Spin.integrable_conductor (n : ℕ) : Integrable (fun q => (n + 1 - spinChar n q) / ‖1 - q.1‖ ^ 2) (haarOn ⊤) ∧
-    ∫ q, (n + 1 - spinChar n q) / ‖1 - q.1‖ ^ 2 ∂haarOn ⊤ = (n : ℝ) := by
-  have e n : ∫ q, spinChar n q / ‖1 - q.1‖ ^ 2 ∂haarOn ⊤ = 1 := by
-    simpa [newton_bot, div_eq_mul_inv, Nat.cast_add_one_ne_zero] using integral_spinChar_newton (H := ⊥) zero_le_one le_rfl n 1
-  have i n := integrable_of_integral_eq_one (e n)
-  rw [show (fun q => (n + 1 - spinChar n q) / ‖1 - q.1‖ ^ 2) = fun q => (n + 1) * (spinChar 0 q / ‖1 - q.1‖ ^ 2) - spinChar n q / ‖1 - q.1‖ ^ 2 by
-    ext; rw [spinChar_zero]; ring]
-  exact ⟨((i 0).const_mul _).sub (i n), by rw [integral_sub ((i 0).const_mul _) (i n), integral_const_mul, e, e]; ring⟩
-
-theorem spin_conductor (n : ℕ) : ∫ q, (n + 1 - spinChar n q) / ‖1 - q.1‖ ^ 2 ∂haarOn ⊤ = (n : ℝ) := (integrable_conductor n).2
-
-theorem spin_conductor' (n : ℕ) : ∫⁻ q, .ofReal (n + 1 - spinChar n q) * newton ⊥ 1 q.1 ∂haarOn ⊤ = n := by
-  rw [← ENNReal.ofReal_natCast]
-  conv_rhs => rw [← spin_conductor n]
-  rw [ofReal_integral_eq_lintegral_ofReal (integrable_conductor n).1 (ae_of_all _ fun q => div_nonneg (sub_nonneg.2 (abs_le.1 (abs_spinChar_le n q)).2) (sq_nonneg _))]
-  refine lintegral_congr_ae ((ae_newton_lt_top (H := ⊥) one_ne_zero 1).mono fun q l => ?_)
-  beta_reduce
-  rw [newton_bot, inv_enorm_sq (by simpa [newton_bot] using l.ne), ← ENNReal.ofReal_mul' (by positivity), div_eq_mul_inv]
-
 theorem Spin.expansion_unique {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {f : ℕ → G → E} {g : G} {C : ℝ}
     (c : ∀ m, Continuous (f m)) (bd : ∀ m x, ‖f m x‖ ≤ C * (m + 1)) (z : 0 < r) (l : r < 1)
     (e : ∀ᶠ n : ℕ in atTop, HasSum (fun m => (r ^ n) ^ m • f m (g ^ n)) 0) (m : ℕ) (k : ℤ) : f m (g ^ k) = 0 := by

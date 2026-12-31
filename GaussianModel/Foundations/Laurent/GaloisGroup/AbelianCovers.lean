@@ -45,9 +45,6 @@ theorem cls_push (π : G →ₜ* H) : (Y.push π).cls = CoverClass.push π Y.cls
 @[simp] theorem cls_pow (n) : (Y.push (powHom G n)).cls = Y.cls ^ n :=
   (cls_push _).trans (ContinuousMonoidHom.ext fun d => (ContinuousMonoidHom.pow_apply Y.cls n d).symm)
 
-theorem cls_push_mul (X : Cover R K) (π π' : K →ₜ* G) : (X.push (π * π')).cls = (X.push π).cls * (X.push π').cls := by
-  obtain ⟨f, h⟩ := X.exists_hom; simp only [(h.push _).cls_eq]; rfl
-
 theorem IsHaar.mul (h : Y.IsHaar) (Y' : Cover R G) : ((Y.prod Y').push (.mul G)).IsHaar := h.prod_push Y' fun g => ⟨g, mul_one g⟩
 
 end Cover

@@ -76,11 +76,6 @@ noncomputable def mkScalar : (ι → Scalar R) →+* Scalar (UltraPower R U) :=
 @[simp] theorem algebraMap_mkScalar (s : ι → Scalar R) : algebraMap _ (UltraPower R U) (mkScalar U s) = mk U fun i => algebraMap _ R (s i) := rfl
 @[simp] theorem mkScalar_const (s : Scalar R) : mkScalar U (fun _ => s) = (diag U).scalar s := rfl
 
-theorem mkScalar_eq_iff {s r : ι → Scalar R} : mkScalar U s = mkScalar U r ↔ ∀ᶠ i in U, s i = r i := by
-  rw [← (algebraMap _ (UltraPower R U)).injective.eq_iff, algebraMap_mkScalar, algebraMap_mkScalar]
-  refine ⟨fun h => (((mk_eq_mk U).1 h).eventually_ne zero_ne_one).mono fun i h => ?_, fun h => mk_congr U (h.mono (by simp))⟩
-  contrapose h; rw [← map_sub, rank_scalar (sub_ne_zero.2 h)]
-
 theorem mkScalar_surjective : Surjective (mkScalar (R := R) U) := fun s => by
   obtain ⟨x, e⟩ := mk_surjective U (algebraMap _ (UltraPower R U) s)
   obtain ⟨a, -, l⟩ := (Apart.one (R := R) (z := x)).symm.exists_frame

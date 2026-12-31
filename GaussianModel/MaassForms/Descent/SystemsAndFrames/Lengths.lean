@@ -9,8 +9,6 @@ variable {Ω : Lin} [World Ω] {A B B' U X Y Y' : Ω.Sub Unit}
 theorem excess_sup_indep (i : Indep A B) (i' : Indep A B') : exc (A ⊔ B) (A ⊔ B') = (1 - rk A) * exc B B' := by
   simpa [sup_comm, mul_comm] using excess_sup_pow₂ i.symm i'.symm
 
-theorem excess_indep₃ (i : Indep A X) : exc X A = (1 - rk A) * rk X := by rw [excess_eq_rank_sub_rank_inf₂, i.symm.rk_inf]; ring
-
 theorem excess_sup_eq_mul₂ (l : A ≤ X) (i : Indep X B) (i' : Indep A B) : exc X (A ⊔ B) = (rk X - rk A) * (1 - rk B) := by
   rw [exc, ← sup_assoc, sup_eq_left.2 l, i.rk_sup, i'.rk_sup]; ring
 

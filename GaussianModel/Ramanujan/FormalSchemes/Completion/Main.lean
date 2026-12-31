@@ -81,19 +81,4 @@ theorem Data.full : (D.space p).Full where
 
 end Formal.Example
 
-theorem Variety.Covering.isCarrier_of_cut [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p] [Formal.IsLocallyFinite k p] [X.Projective] [IsDomain X.A]
-    (w : X.G ≃+ ℤ) (ample : X.Ample (w.symm 1)) (smooth : X.SmoothAlong ⊥) {r c : ℕ} (two_le : 2 ≤ r) (dim_eq : X.dim = r + c)
-    (t : Fin c → X.Form) (pos : ∀ j, 0 < w (t j).deg) {Γ : Type} [Group Γ] (C : X.Covering Γ) (span : C.I = .span (.range fun j => (t j).val))
-    (dim_le : ∀ x ∈ C.Z, x.dim ≤ r) [small : C.Small] : C.IsCarrier := by
-  obtain ⟨x, -⟩ := not_forall.1 ((dim_le_iff (X := X) (n := 0)).not.1 (by omega))
-  have := Integral.of_point x
-  let D : Formal.Example.Data X :=
-    { w, r, c, two_le, t, pos, I := C.I, span, dim_eq, dim_le
-      polarises := ample.polarises (by simp [← generic_ideal, generic_eq_bot])
-      smooth x _ := smooth x (by simp)
-      weakLef := Formal.Example.weakLefschetz_of_ample (D := r - 1) smooth.regular ample
-        (fun j => ⟨(w (t j).deg).toNat, by simpa using pos j, w.injective (by simp [(pos j).le])⟩) (by omega)
-        (fun x h => (dim_le x (span.le.trans (Ideal.span_le.2 (Set.range_subset_iff.2 h)))).trans (by omega)) span }
-  exact (D.full p).isCarrier (D.model p) C rfl small
-
 end RamanujanBound

@@ -59,11 +59,6 @@ def IsFree (j : ℕ) : Prop := ∃ l : j < w.length, ¬(path w e (j + 1) • w[j
 
 theorem loopSL_weyl (a) : G.loopSL a SL2.weyl = G.affineRootSL2 (loop R) a SL2.weyl := by simp [loopSL]
 
-theorem affLift_mul_fixed (v : C.AffWeyl) (s : C.Node) (b : Bool) : ∃ z, G.affLift (loop R) v * G.loopSL s.aff (if b then SL2.weyl else 1) =
-    G.affLift (loop R) (v * if b then s.refl else 1) * G.affTorus (loop R) z := by
-  cases b
-  exacts [⟨1, by simp⟩, by simpa [loopSL_weyl] using G.affLift_mul_weyl (loop R) s.aff v]
-
 theorem chamber_chart {H : Subgroup (GL n R⸨X⸩)} (l : j ≤ w.length)
     (h : ∀ i (_ : i < j) x, G.affineRootSL2 (loop R) (-(path w e (i + 1) • w[i].aff)) (SL2.upper (x * .C (c i))) ∈ H) :
     ∃ u ∈ H, ∃ z, G.chamber w (chart e c) j = u * G.affLift (loop R) (path w e j) * G.affTorus (loop R) z := by

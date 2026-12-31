@@ -56,20 +56,6 @@ theorem mapH_mapH (g : Map W Y) (l : Map W X) (hl : ∀ a, g.ring (f.ring a) = l
     rintro ⟨x⟩
     exact congrArg (toNext _ _) ((hullMap_square (τ' := .id _) _ u _ (fun _ => rfl) (fun _ => rfl) v w .id h x).trans (hullMap_id _))
 
-theorem mapH_of_id (f : Map X X) (hf : ∀ a, f.ring a = a) (u : M →ₛₗ[f.ring] M') (p : M →ₗ[X.A] M') (h : ∀ m, u m = p m) (c : X.H i M) :
-    f.mapH i u c = X.mapH i p c := by
-  induction i generalizing M M' with
-  | zero => exact LinearMap.congr_fun (sec_ext (u := f.mapH 0 u) (v := ⟨(X.mapH 0 p).toAddHom, by simp [hf]⟩) fun m => by simp [h]) c
-  | succ i ih =>
-    obtain ⟨c, rfl⟩ := δ_surjective X M i c
-    have s := covers X
-    have e (j) : RingHom.id X.A (gen X j) = gen X j := rfl
-    rw [f.mapH_connecting_nextMap s s fun _ => hf _, (s.exact M).mapH_δ (s.exact M') p _ _ (hullMap_toHull e p) (nextMap_toNext e p), ih]
-    rintro ⟨x⟩
-    have := hullMap_square (fun j => hf (gen X j)) u e e e .id p .id h x
-    rw [hullMap_id, hullMap_id] at this
-    exact congrArg (toNext _ _) this
-
 theorem mapH_mem_of_degree_shift {M : X.Mod} {N : Y.Mod} {d : X.G → Y.G} (hd : ∀ g h, d (g + h) = d g + f.deg h) (u : M →ₛₗ[f.ring] N)
     (hu : ∀ g, ∀ m ∈ M.deg g, u m ∈ N.deg (d g)) {g : X.G} {c : X.H i M} (hc : c ∈ (M.H i).deg g) : f.mapH i u c ∈ (N.H i).deg (d g) := by
   induction i generalizing M N with

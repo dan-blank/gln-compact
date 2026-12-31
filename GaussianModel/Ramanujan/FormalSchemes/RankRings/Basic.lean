@@ -27,7 +27,6 @@ theorem rk_mul_mul_le (a b c : R) : rk (a * b * c) ≤ rk b := (rk_mul_le_left .
   simpa using RankRing.isRank.add (e := (0 : R)) (f := 0) (by simp) (by simp) (by simp) (by simp)
 
 @[simp] theorem rk_nonneg (a : R) : 0 ≤ rk a := by simpa using rk_mul_le_left a 0
-theorem rk_le_rk_one (a : R) : rk a ≤ rk (1 : R) := by simpa using rk_mul_le_left 1 a
 @[simp] theorem rk_eq_zero {a : R} : rk a = 0 ↔ a = 0 := ⟨fun h => by_contra fun n => (rk_pos n).ne' h, fun h => h ▸ rk_zero⟩
 
 theorem rk_add_le (a b : R) : rk (a + b) ≤ rk a + rk b := by

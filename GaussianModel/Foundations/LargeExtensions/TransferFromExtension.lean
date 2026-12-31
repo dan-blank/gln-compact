@@ -117,11 +117,5 @@ theorem mem_of_above [HasCopies L] (k : φ.Keeps) (s : (Neutral : Class L').HasS
   obtain ⟨U, m, -, -, e⟩ := φ.exists_near k s h X
   rwa [show X = U by simpa using e]
 
-theorem exists_ht_le [HasCopies L] (k : φ.Keeps) (s : (Neutral : Class L').HasSwaps) {Y : L'.Sub ι} (h : Bdl Y) (X : L.Sub ι) :
-    ∃ U, Bdl U ∧ ht U ≤ ht Y ∧ dist X U = dist (φ X) Y := by
-  have := φ.neBot_copies k s
-  obtain ⟨c, e, d, d'⟩ := ((φ.eventually_fix X).and ((φ.eventually_dom (φ X)).and (φ.eventually_dom Y))).exists
-  exact ⟨_, (c.ht_le d' h).1, (c.ht_le d' h).2, by rw [← c.emb.dist_eq d d', e]⟩
-
 end Ext
 end GaussianFoundations

@@ -28,8 +28,6 @@ theorem push_smul (h : K (P line)) (a : GaussianInt) : (a • P).push φ = a •
   rw [smul_def, smul_def, toL_push φ h, LPoint.push_point φ _ (toL_in h)]
 
 theorem push_nsmul (h : K (P line)) (a : ℕ) : (a • P).push φ = a • P.push φ := by simp only [← natCast_smul, push_smul φ h]
-theorem push_neg (h : K (P line)) : (-P).push φ = -P.push φ := by simp only [← Point.neg_one_smul, push_smul φ h]
-
 @[simp] theorem push_zero : (0 : Point k L).push φ = 0 := by
   have := s.hasScalars
   simpa using push_smul φ (P := (0 : Point k L)) zero_mem 0
@@ -69,18 +67,10 @@ variable (φ : Hom L L') [φ.KeepsScalars k] {P Q : Point k L}
 @[simp] theorem toL_hom : (P.hom φ).toL = P.toL.hom φ := toL_push (φ.toPHom ⊤) trivial
 @[simp] theorem hom_apply : P.hom φ E = φ (P E) := push_apply (φ.toPHom ⊤) trivial
 
-theorem _root_.GaussianFoundations.Points.LPoint.hom_point (R : LPoint X L) [R.Full] {ψ : X → M k} (m : Morphism ψ := by fun_prop) :
-    (R.point ψ).hom φ = (R.hom φ).point ψ := R.push_point _ _
-
 theorem hom_smul (a : GaussianInt) : (a • P).hom φ = a • P.hom φ := push_smul (φ.toPHom ⊤) trivial a
-theorem hom_nsmul (a : ℕ) : (a • P).hom φ = a • P.hom φ := push_nsmul (φ.toPHom ⊤) trivial a
-theorem hom_neg : (-P).hom φ = -P.hom φ := push_neg (φ.toPHom ⊤) trivial
 @[simp] theorem hom_zero : (0 : Point k L).hom φ = 0 := push_zero _
 protected theorem Joint.hom [Finite σ] {P : σ → Point k L} (h : Joint P) : Joint fun j => (P j).hom φ := h.push (φ.toPHom ⊤) fun _ => trivial
 theorem Joint.pi_hom [Finite σ] {P : σ → Point k L} (h : Joint P) : pi (fun j => (P j).hom φ) = (pi P).hom φ := h.pi_push (φ.toPHom ⊤) fun _ => trivial
-theorem Joint.hom_comb [Fintype σ] {P : σ → Point k L} (h : Joint P) (a) : (comb a P).hom φ = comb a fun j => (P j).hom φ :=
-  h.push_comb (φ.toPHom ⊤) (fun _ => trivial) a
-theorem Joint.hom_pair (h : Joint ![P, Q]) : Joint ![P.hom φ, Q.hom φ] := h.push_pair (φ.toPHom ⊤) trivial trivial
 theorem Joint.hom_add (h : Joint ![P, Q]) : (P + Q).hom φ = P.hom φ + Q.hom φ := h.push_add (φ.toPHom ⊤) trivial trivial
 
 end

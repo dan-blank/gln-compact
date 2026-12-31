@@ -142,9 +142,6 @@ theorem event_mul (m : MeasurableSet V) (n : MeasurableSet W) : ρ.event V * ρ.
   rw [← b, mul_add, (cuts ρ (n.diff m)).mul (cuts ρ m) (by grind), ← a, add_mul, (cuts ρ (m.inter n)).mul (cuts ρ (m.diff n)) (by grind)]
   simp [(cuts ρ (m.inter n)).idem]
 
-theorem event_congr (m : MeasurableSet V) (n : MeasurableSet W) (e : ∀ᵐ x ∂ρ.spectrum, x ∈ V ↔ x ∈ W) : ρ.event V = ρ.event W :=
-  (cuts ρ m).unique ((cuts ρ n).congr m e)
-
 theorem smul_event (m : MeasurableSet V) (g : 𝔖) : g • ρ.event V = (g • ρ).event V := by
   obtain ⟨ρ', ρ'', d, d', e, s, t, -⟩ := (cuts ρ m).exists_isSummandQuotient apart_unit apart_unit
   have k {τ f} (m : Maps τ ρ f) : Maps (g • τ) (g • ρ) (g • f) := let ⟨z, e⟩ := m.exists_frame
@@ -152,8 +149,6 @@ theorem smul_event (m : MeasurableSet V) (g : 𝔖) : g • ρ.event V = (g • 
   rw [eq_of_isEvent ((g • ρ).isEvent_event m) (k d.sub) (k d'.sub) (by simp [smul_apply, ← d.add]) (by simp [s, m]) (by simp [t, m]), e]
 
 theorem event_apart (m : MeasurableSet V) (p : ρ ⫫ z) : ρ.event V ⫫ z := p.of fun g e => by rw [smul_event m, e]
-theorem commute_event (m : MeasurableSet V) (p : a ⫫ ρ) : Commute (ρ.event V) (ρ a) := ((cuts ρ m).comm a).symm
-
 theorem exists_event (m : MeasurableSet V) (p : ρ ⫫ z) : ∃ ρ' ρ'', ρ.IsSummandQuotient ρ' ρ'' ∧ ρ.IsSummandQuotient ρ'' ρ' ∧ ρ' 1 = ρ.event V ∧
     ρ'.spectrum = ρ.spectrum.restrict V ∧ ρ''.spectrum = ρ.spectrum.restrict Vᶜ ∧ ρ' ⫫ z ∧ ρ'' ⫫ z := (cuts ρ m).exists_isSummandQuotient p (event_apart m p)
 

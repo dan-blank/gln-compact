@@ -97,8 +97,6 @@ theorem lenTo_depth_top (h : x.depth = ∞) (p : 0 ≤ s) (a : 𝒪 E) : lenTo s
 theorem lenTo_depth_zero (h : x.depth = 0) (p : 0 ≤ s) (a : 𝒪 E) : lenTo s (x a : E') = s * (1 - ‖(a : E)‖) :=
   lenTo_of_rks p fun _ q => x.rks_depth_zero h q a
 
-theorem v_depth (h : x.depth = .ofReal t) (p : 0 < t) (a : 𝒪 E) : v (x a : E') = t * v (a : E) := v_eq_of_rks p fun s => x.rks_depth h p s a
-
 theorem le_v_depth (h : .ofReal t ≤ x.depth) (p : 0 ≤ t) (k : s ≤ v (a : E)) : (t * s : ℝ) ≤ v (x a : E') := by
   refine le_v_iff_rks.2 fun u l => ?_
   rcases lt_or_ge u 0 with q | q
@@ -167,9 +165,6 @@ theorem exists_vHom (h : x.depth = 1) : ∃ φ : E →ᵥ E', φ.int = x :=
 theorem depth_comp (y : 𝒪 E' →ᵣ 𝒪 E'') (h : x.depth ≠ ∞ ∨ y.depth ≠ 0) : (y.comp x).depth = y.depth * x.depth := depth_eq _ fun a u _ => by
   rw [comp_apply, y.len_depth (h.symm.imp_right fun n => by rwa [isUnit_iff_rank, x.rank_depth n, ← isUnit_iff_rank]), x.len_depth (.inr u), mul_assoc]
 
-theorem depth_comp_top (y : 𝒪 E' →ᵣ 𝒪 E'') (h : x.depth = ∞) : (y.comp x).depth = ∞ :=
-  (depth_eq_top_iff _).2 fun a z => by simp [x.depth_eq_top_iff.1 h a z]
-
 theorem pt_eq_iff_depth (y : 𝒪 E →ᵣ 𝒪 E'') : x.pt = y.pt ↔ x.depth = y.depth := by
   refine ⟨fun h => by simp only [depth, ← len_pt, h], fun h => ?_⟩
   ext s a
@@ -188,8 +183,5 @@ end NHom
 theorem 𝒪.opHom_ext {φ ψ : E →ₒ K} (h : ∀ a : 𝒪 E, φ a = ψ a) : φ = ψ := OpHom.ext fun a => by
   obtain ⟨d, b, u, e⟩ := fraction_left a
   exact (u.map ψ).mul_left_cancel (by simpa [← e, h d] using h b)
-
-theorem ValuedFieldHom.int_injective : Injective (ValuedFieldHom.int : (E →ᵥ E') → 𝒪 E →ᵣ 𝒪 E') := fun φ ψ h =>
-  ValuedFieldHom.ext (OpHom.ext_iff.1 (𝒪.opHom_ext (φ := φ.toOpHom) (ψ := ψ.toOpHom) fun a => congrArg 𝒪.val (DFunLike.congr_fun h a)))
 
 end QuaternionForms

@@ -10,17 +10,12 @@ theorem Bdd.abs_pair_sub (h : z.LawSupportedIn (Icc a b)) (u v : Flag α) : |pai
 
 namespace Random
 
-theorem of_continuous [TopologicalSpace Ω] [SecondCountableTopology Ω] [OpensMeasurableSpace Ω] (c : Continuous y) (h : ∀ ω, (y ω).LawSupportedIn (Icc a b)) : Random y a b :=
-  ⟨c.stronglyMeasurable, h⟩
-
 theorem const (h : z.LawSupportedIn (Icc a b)) : Random (fun _ : Ω => z) a b := ⟨stronglyMeasurable_const, fun _ => h⟩
 
 variable (h : Random y a b)
 include h
 
 theorem comp {f : Ω' → Ω} (m : Measurable f) : Random (fun ω => y (f ω)) a b := ⟨h.measurable.comp_measurable m, fun _ => h.lawSupportedIn₂ _⟩
-theorem widen (l : a' ≤ a) (l' : b ≤ b') : Random y a' b' := ⟨h.measurable, fun _ => (h.lawSupportedIn₂ _).mono (Icc_subset_Icc l l')⟩
-
 theorem map {f : Map α β} (e : f.IsEmb) : Random (fun ω => (y ω).map f) a b :=
   ⟨(Isometry.of_dist_eq e.dist).continuous.comp_stronglyMeasurable h.measurable, fun _ => (h.lawSupportedIn₂ _).map f⟩
 
@@ -36,9 +31,6 @@ theorem inf (k : Random y' a b) : Random (fun ω => y ω ⊓ y' ω) a b :=
     simpa using d z u z v).continuous.comp_stronglyMeasurable (h.measurable.prodMk k.measurable), fun _ => lawSupportedIn_inf (h.lawSupportedIn₂ _) (k.lawSupportedIn₂ _)⟩
 
 theorem measurable_meanOn (A) : Measurable fun ω => (y ω).meanOn A := by simpa using ((Bdd.ind A).continuous_pair.comp_stronglyMeasurable h.measurable).measurable
-
-theorem bary_comp {f : Ω' → Ω} {ν} (m : MeasurePreserving f ν μ) : (bary ν fun ω => y (f ω)) = bary μ y := by
-  simp only [bary, ← m.map_eq, integral_map m.aemeasurable (h.measurable_meanOn _).aestronglyMeasurable]
 
 section
 variable [IsFiniteMeasure μ]
@@ -90,17 +82,12 @@ theorem pair_comp {φ} (k : Score φ) : ∫ ω, pair (y ω) ((bary μ y).comp φ
   h.isShadow.integral_eq (h.integrates (h.bdd_bary.comp k))
     (Nullstellensatz.Shadow.in_comp (P := fun A => ∫ ω, (y ω).meanOn A ∂μ = (bary μ y).meanOn A) h.isShadow.eq (by simp) (by simp [h.mean_bary]) k)
 
-theorem integral_pair_flagLog_barycentre : ∫ ω, pair (y ω) (flagLog (bary μ y)) ∂μ = pair (bary μ y) (flagLog (bary μ y)) := h.pair_comp _
 theorem pair_bary : ∫ ω, pair (y ω) (bary μ y) ∂μ = ‖bary μ y‖ ^ 2 := by simpa using h.pair_comp (μ := μ) .id
 
 theorem bary_mono (k : Random y' a' b') (l : ∀ ω, y ω ≤ y' ω) : bary μ y ≤ bary μ y' := h.isShadow.mono k.isShadow isLat_true h.supermodular fun X Y m => by
   have i := h.integrable_meanOn (μ := μ); have j := k.integrable_meanOn (μ := μ)
   rw [← integral_sub (i Y) (i X), ← integral_sub (j Y) (j X)]
   exact integral_mono ((i Y).sub (i X)) ((j Y).sub (j X)) fun ω => Nullstellensatz.Shadow.meanOn_sub_mono (l ω) m
-
-theorem bary_smul (p : 0 ≤ c) : (bary μ fun ω => c • y ω) = c • bary μ y := by
-  have e (E : Flag α) Z : (c • E).meanOn Z = c * E.meanOn Z := by simpa using E.pair_smul_left (ind Z) p
-  rw [← ((h.isShadow (μ := μ)).smul isLat_true (by simp) p).shadowOf_eq]; simp only [bary, e, integral_const_mul]
 
 theorem dist_bary_le (k : Random y' a b) : dist (bary μ y) (bary μ y') ≤ ∫ ω, dist (y ω) (y' ω) ∂μ := by
   have m := h.inf k
@@ -136,16 +123,6 @@ theorem Random.avg (h : Random y a b) (p : 0 < j) : Random (avg (j := j) y) a b 
 variable [IsProbabilityMeasure μ]
 
 theorem bary_const (z : Flag α) : (bary μ fun _ => z) = z := Nullstellensatz.IsShadow.shadowOf_eq ⟨fun _ => trivial, by simp, by simp, by simp⟩
-
-theorem tendsto_bary {I : Type*} {l : Filter I} [l.IsCountablyGenerated] {x : I → Ω → Flag α} (h : ∀ i, Random (x i) a b) (k : Random y a b)
-    (t : ∀ ω, Tendsto (x · ω) l (𝓝 (y ω))) : Tendsto (fun i => bary μ (x i)) l (𝓝 (bary μ y)) := by
-  refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun i => (h i).dist_bary_le k) ?_)
-  simpa using tendsto_integral_filter_of_dominated_convergence (μ := μ) _ (.of_forall fun i => ((h i).measurable.dist k.measurable).aestronglyMeasurable)
-    (.of_forall fun i => .of_forall fun ω => (abs_dist ..).trans_le (dist_le_width ((h i).lawSupportedIn₂ ω) (k.lawSupportedIn₂ ω))) (integrable_const _)
-    (.of_forall fun ω => tendsto_iff_dist_tendsto_zero.1 (t ω))
-
-theorem continuous_bary {T : Type*} [TopologicalSpace T] [FirstCountableTopology T] {x : T → Ω → Flag α} (h : ∀ t, Random (x t) a b) (c : ∀ ω, Continuous (x · ω)) :
-    Continuous fun t => bary μ (x t) := continuous_iff_continuousAt.2 fun t => tendsto_bary h (h t) fun ω => (c ω).tendsto t
 
 namespace Random
 variable (h : Random y a b)
@@ -215,8 +192,5 @@ theorem map_bary {f : Map α β} (e : f.IsEmb) : (bary μ y).map f = bary μ fun
   simpa only [Flags.avg, k, ← Flag.map_smul, e.dist, dist_self] using h.tendsto_dist (μ := μ) (bary μ y)
 
 end Random
-
-theorem Random.on_bary {L : Lin} [Sited L] [Complete L] {y : Ω → RankOneConstantFlag L} {S} (h : Random y a b) (o : ∀ ω t, On S (y ω t)) : ∀ t, On S (bary μ y t) :=
-  h.in_bary (isLat_class _) (On.closed ..) o
 
 end GaussianFoundations.Existence.Flags

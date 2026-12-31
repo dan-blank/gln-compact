@@ -127,10 +127,6 @@ theorem spans (k e) : B.G B.hi (B.row (𝔹.reach * k) (e * B.m) ⊔ B.lo k e) =
   B.G.zero_trans (B.finite k) <| null_sup (B.G.iSup_eq_zero.2 fun n => B.G.zero_trans (B.G.eq_zero (B.mono le_rfl (n.le_add_right _))) <| null_mono ((B.monic.pow e).divide _ n)
     (sup_le_sup_left (le_sup_of_le_left (map_mono (B.row_le ..))) _)) (B.G.eq_zero (le_sup_of_le_right le_sup_right))
 
-theorem map_lo (j k e) : (B.lo k e).map (B.φ (𝔹.y ^ j)) ≤ B.lo (j + k) e := by
-  grw [lo, Submodule.map_sup, map_comm (B.central ..) (g := B.φ _), ← map_comm ((B.monic.pow e).comm _), lo, add_comm, pow_add, map_mul, Module.End.mul_eq_comp, map_comp]
-  exact sup_le_sup_right (map_mono (le_sup_right.trans (B.lo_le j 0))) _
-
 theorem length_le (b e) : B.G B.hi (B.lo b e) ≤ .ofReal (𝔹.reach * b * (e * B.m * B.u)) := by
   grw [le_of_null (B.spans b e), B.G.sup_self, B.G.anti_right bot_le, B.vol]; simp [mul_assoc]
 
@@ -157,77 +153,6 @@ theorem word_ne (h : B.Lat Z) (k : B.Lat Z') (t : 𝔹.IsTame A) : B.G (B.mul A 
 
 end Lat
 
-theorem grows (t : 𝔹.IsTame A) (b) {e} (pos : 0 < e * B.m) : B.Grows A b (B.G.real (B.mul A B.hi) (B.mul A (B.lo b e)) / (e * B.m * B.u)) := fun S sub fin r lt => by
-  have u0 := B.pos; have monic := B.monic.pow e
-  have box := (ENNReal.ofReal_toReal (B.lat_hi.word_ne (B.lat_lo b e) t)).ge
-  rw [← Nat.cast_mul, gt_iff_lt, div_lt_iff₀ (by positivity), Gauge.real] at lt
-  have s0 := (B.G (B.mul A B.hi) (B.mul A (B.lo b e))).toReal_nonneg
-  generalize ENNReal.toReal _ = s, e * B.m = m at *
-  have all := mul_null (B.finite b) A
-  rw [Space.mul_sup, mul_map (B.central b), (gc _).l_iSup] at all; rw [word_lo] at box
-  have keep {f : Module.End B.R B.N} (c : ∀ a, Commute f (B.φ a)) (l : B.hi.map f ≤ B.hi) : ((B.mul A B.hi).map (B.φ (𝔹.y ^ b))).map f ≤ (B.mul A B.hi).map (B.φ (𝔹.y ^ b)) :=
-    (map_comm (c _)).trans_le (map_mono ((mul_map c).ge.trans (mul_mono l)))
-  generalize (B.mul A B.hi).map (B.φ (𝔹.y ^ b)) = Y at *
-  have own := keep monic.comm (le_sup_left.trans (B.lo_le 0 e))
-  set R := fun n => B.mul A (B.row (𝔹.reach * b) n)
-  have up : Monotone R := fun _ _ l => mul_mono (B.mono le_rfl l)
-  obtain ⟨ε, ε0, small⟩ := exists_pos_mul_lt (sub_pos.2 lt) (m + 2)
-  obtain ⟨n₀, step⟩ : ∃ n, B.G (R m) ((R n).map (B.γ ^ e) ⊔ Y) < .ofReal (s + ε) := by
-    have mono : Monotone fun n => (R n).map (B.γ ^ e) ⊔ Y := fun _ _ l => sup_le_sup_right (map_mono (up l)) _
-    rw [← iInf_lt_iff, ← B.G.iSup_right mono.directed_le (i := 0) (B.word_ne t _ _ _), ← iSup_sup, ← Submodule.map_iSup]
-    refine ((B.G.triangle ..).trans (add_le_add ((B.G.mono_left (mul_mono (B.row_le ..))).trans box)
-      (null_sup (null_mono (null_map all _) (by grw [Submodule.map_sup, own])) (B.G.eq_zero le_sup_right)).le)).trans_lt ?_
-    simpa [ENNReal.ofReal_lt_ofReal_iff_of_nonneg s0]
-  obtain ⟨c, near⟩ : ∃ c, B.G S (R c ⊔ Y) < .ofReal ε := by
-    rw [← iInf_lt_iff, ← B.G.iSup_right (Y := (R · ⊔ Y)) (up.sup monotone_const).directed_le (i := 0) (ne_top_of_le_ne_top fin (B.G.anti_right bot_le)), ← iSup_sup,
-      B.G.zero_trans (B.G.eq_zero sub) all]; simpa
-  obtain ⟨C, hC⟩ := WithTop.ne_top_iff_exists.1 (B.word_ne t (𝔹.reach * b) n₀ Y)
-  have rows (j : ℕ) : B.G (R (n₀ + j * m)) Y ≤ .ofReal (j * (s + ε) + C) := by
-    induction j with
-    | zero => simpa using! hC.ge
-    | succ j h =>
-      have := mul_null (monic.divide (𝔹.reach * b) (n₀ + j * m)) A
-      rw [Space.mul_sup, mul_map monic.comm] at this
-      rw [Nat.succ_mul, ← add_assoc, Nat.cast_succ, add_one_mul, add_comm _ (s + ε), add_assoc (s + ε), ENNReal.ofReal_add (by positivity) (by positivity)]
-      refine (B.G.triangle _ ((R (n₀ + j * m)).map (B.γ ^ e) ⊔ Y) _).trans (add_le_add ?_ ((B.G.sup_self ..).trans_le ((B.G.anti_right own).trans ((B.G.map_le ..).trans h))))
-      refine (le_of_null this).trans ((gauge_sup_le le_sup_left).trans (le_trans ?_ step.le))
-      exact B.G.anti_right (sup_le_sup_right (map_mono (up (by simp))) _)
-  filter_upwards [tendsto_natCast_atTop_atTop.eventually_ge_atTop (((c + m) * (s + ε) + m * C) / ε)] with n big
-  refine (B.G.triangle _ (R (n₀ + ((c + n) / m + 1) * m) ⊔ Y) _).trans ?_
-  grw [B.G.sup_self, rows, B.G.finsetSup_le, Finset.sum_le_card_nsmul _ _ (ENNReal.ofReal ε), ← ENNReal.ofReal_nsmul, ← ENNReal.ofReal_add (by positivity) (by positivity)]
-  · refine ENNReal.ofReal_le_ofReal ?_
-    grw [Finset.card_range, nsmul_eq_mul, Nat.cast_succ, Nat.cast_div_le]; rw [div_le_iff₀ ε0] at big
-    field_simp; push_cast; linarith [mul_le_mul_of_nonneg_left small.le n.cast_nonneg]
-  refine fun j mem => (B.G.anti_right ?_).trans ((B.G.map_le ..).trans near.le)
-  have p := B.toFree.monic.pow j
-  rw [← map_pow] at p; rw [Submodule.map_sup, ← mul_map p.comm]
-  exact sup_le_sup (mul_mono ((p.le ..).trans (B.mono le_rfl (by linarith [Nat.lt_div_mul_add (a := c + n) pos, Finset.mem_range.1 mem]))))
-    (keep p.comm (B.lat_hi.map_le (pow_mem (𝔹.sec_le 𝔹.mem.2) j)))
-
 end Box
-
-theorem Grid.IsTame.exists_fills (t : 𝔹.IsTame A) (pos : 0 < δ) : ∃ n : ℕ, ∀ ⦃B : Box 𝔹⦄ ⦃b e Z⦄, n ≤ b → n ≤ e * B.m → B.Lat Z → B.lo b e ≤ Z →
-    B.G (B.mul A Z) (Z ⊔ B.mul A (B.lo b e)) ≤ .ofReal (δ * b * (e * B.m * B.u)) := by
-  obtain ⟨ε, small, ε0 : 0 < ε⟩ := ((((by fun_prop : Continuous fun ε : ℝ => (1 + ε) * ((𝔹.reach + ε) * (1 + ε)) - 𝔹.reach).tendsto' 0 0 (by simp)).eventually_le_const
-    pos).filter_mono nhdsWithin_le_nhds |>.and (self_mem_nhdsWithin (s := Set.Ioi 0))).exists
-  obtain ⟨c, tame⟩ := t.2 (.ofReal (1 + ε)) (by simpa)
-  refine ⟨⌈c / ε⌉₊, fun B b e Z p q h l => ?_⟩
-  have u0 := B.pos
-  refine (le_of_null (h.spans l)).trans ((gauge_sup_le le_sup_right).trans ?_)
-  rw [← Nat.cast_mul]
-  generalize e * B.m = m at *
-  have sub := B.mono ((𝔹.reach * b).le_add_right c) (m.le_add_right c)
-  have grow : B.mul (𝔹.sec c c) (Z ⊓ B.row (𝔹.reach * b) m) ≤ Z ⊓ B.row (𝔹.reach * b + c) (m + c) := times_le.2 fun a i v j => ⟨h.stable (mem_times (𝔹.sec_le i) j.1), B.keeps i j.2⟩
-  have edge := B.G.inf_right (Z ⊓ B.row (𝔹.reach * b + c) (m + c)) (B.row (𝔹.reach * b) m) ⊥
-  rw [inf_bot_eq, inf_assoc, inf_of_le_right sub] at edge
-  have a := (B.G.add_of_le (le_times t.1) bot_le).trans_le ((tame B.toSpace _).trans (mul_le_mul' le_rfl (B.G.mono_left grow)))
-  rw [add_comm 1 ε, ENNReal.ofReal_add ε0.le zero_le_one, add_mul, ENNReal.ofReal_one, one_mul] at a
-  replace a := ENNReal.le_of_add_le_add_right (B.ne_top inf_le_right _) <| (a.trans (add_le_add (mul_le_mul' le_rfl ((B.G.mono_left inf_le_right).trans (B.vol ..).le))
-    (edge.trans_le (add_le_add ((B.G.mono_left inf_le_right).trans (B.gauge_row (Nat.le_add_right ..) (Nat.le_add_right ..)).le) le_rfl)))).trans (add_assoc ..).ge
-  refine (B.G.anti_right (le_sup_of_le_left inf_le_left)).trans (a.trans ?_)
-  rw [Nat.ceil_le, div_le_iff₀ ε0] at p q
-  rw [← ENNReal.ofReal_mul ε0.le, ← ENNReal.ofReal_add (by positivity) (mul_nonneg (sub_nonneg.2 (by gcongr <;> simp)) u0.le)]
-  have z : (1 + ε) * ((𝔹.reach * b + c) * (m + c) * B.u) ≤ (1 + ε) * ((𝔹.reach * b + b * ε) * (m + m * ε) * B.u) := by gcongr
-  exact ENNReal.ofReal_le_ofReal (by push_cast; linarith [mul_le_mul_of_nonneg_right small (by positivity : 0 ≤ b * m * B.u)])
 
 end FormsAsCovers.Summit.Far.Tiles

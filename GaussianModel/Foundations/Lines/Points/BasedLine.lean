@@ -92,8 +92,6 @@ def about (A : Line L r) (a b : A.Point) (h : a ≠ b) : Line L r :=
 @[simp] theorem about_diag : (A.about a b h).diag = A.diag := rfl
 @[simp] theorem about_toGraded : ((A.about a b h).tripod k).toGraded = a.graded k := rfl
 @[simp] theorem about_m : ((A.about a b h).tripod k).m = b.step k := rfl
-theorem about_zero_one : A.about 0 1 zero_ne_one = A := rfl
-
 def aboutEquiv : A.Point ≃ (A.about a b h).Point where
   toFun z := ⟨z.step, z.flag, z.lies, z.corank, z.box⟩
   invFun z := ⟨z.step, z.flag, z.lies, z.corank, z.box⟩

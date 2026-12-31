@@ -81,16 +81,6 @@ theorem sub_mem_nulls {s τ p v w w'} (ratio : IsRatio (𝕋 := 𝕋) s τ p) (s
   simp only [Pi.add_apply, Pi.sub_apply, Pi.mul_apply, Prod.fst_sub, this, map_sub, map_mul, map_ev, map_oddEmbedding, mul_sub, sub_mul, mul_assoc, (comm (x q) _).left_comm]
   abel
 
-theorem exists_map {V : Submodule 𝕋.base.flat.Cᵐᵒᵖ (FreeAmbientModule 𝕋.base pos)} [IsLat 𝕋.base.flat.C V] (all : ∀ v ∈ V, ∃ w, (v, w) ∈ t.rel σ b) :
-    ∃ φ : V →ₗ[𝕋.base.flat.Cᵐᵒᵖ] _, ∀ v, (v.1, φ v) ∈ t.rel σ b := by
-  obtain ⟨m, l⟩ := ENNReal.exists_nat_gt (Rk.ne_top (⊤ : Submodule 𝕋.base.flat.Cᵐᵒᵖ V) ⊥)
-  obtain ⟨i, p, e⟩ := IsLat.exists_split (A := 𝕋.base.flat.C) (M := V) (N := Fin m → 𝕋.base.flat.C) (by simpa using l.le)
-  choose w k using fun j => all _ (p (Pi.single j 1)).2
-  refine ⟨Free.comb w ∘ₗ i, fun v => (congrArg (· ∈ t.rel σ b) (Prod.ext ?_ ?_)).mp (sum_mem (t := .univ) fun j _ => (t.rel σ b).smul_mem (op (i v j)) (k j))⟩
-  · have : ∑ j, op (i v j) • Pi.single j 1 = i v := by ext; simp [Pi.single_apply]
-    simpa only [Prod.fst_sum, map_sum, map_smul, e] using! congr(V.subtype (p $this))
-  · rw [Prod.snd_sum]; rfl
-
 end Seed
 
 end FormsAsCovers.Summit.Far.Tame

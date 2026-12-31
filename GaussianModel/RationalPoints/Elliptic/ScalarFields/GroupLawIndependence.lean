@@ -67,36 +67,10 @@ theorem zsmul (h : P.Agree P' φ φ') (n : ℤ) : P.Agree P' (fun p => n • φ 
   | succ n e => simpa only [add_smul, one_smul] using e.add h
   | pred n e => simpa only [sub_smul, one_smul] using e.sub h
 
-theorem nsmul (h : P.Agree P' φ φ') (n : ℕ) : P.Agree P' (fun p => n • φ p) fun p => n • φ' p := by simpa using h.zsmul n
-
-theorem zero (b : P.base = P'.base) : P.Agree P' (fun _ => 0) fun _ => 0 := by
-  let f : Mat Unit (Fin 4) := .of fun x i => if i = 2 then x () else 0
-  have e (k : Type) [Field k] : Submodule.map (actₗ k (f.toK k)) ⊤ = line 0 := by
-    have e (x : Unit → k) : f.app x = x () • coord (0 : M k) := by ext i; fin_cases i <;> simp [f]
-    ext v
-    simp only [line, Submodule.mem_map, Submodule.mem_span_singleton, actₗ_apply, act_toK, e]
-    exact ⟨fun ⟨_, _, h⟩ => ⟨_, h⟩, fun ⟨a, h⟩ => ⟨fun _ => a, trivial, h⟩⟩
-  exact ⟨.const 0, .const 0, by rw [P.image _ (.const _) (.const _) fun _ => e k, P'.image _ (.const _) (.const _) fun _ => e k']; simp [b]⟩
-
-theorem sum (b : P.base = P'.base) (s : Finset α) {φ : α → X → M k} {φ' : α → X' → M k'} (h : ∀ a ∈ s, P.Agree P' (φ a) (φ' a)) :
-    P.Agree P' (fun p => ∑ a ∈ s, φ a p) fun p => ∑ a ∈ s, φ' a p := by
-  induction s using Finset.cons_induction with
-  | empty => exact zero b
-  | cons a s _ e => rw [Finset.forall_mem_cons] at h; simpa using h.1.add (e h.2)
-
 variable (i : ∀ v : L.M, (Ground.i : k) • v = (Ground.i : k') • v)
 include i
 
-theorem turn (h : P.Agree P' φ φ') : P.Agree P' (fun p => M.turn (φ p)) fun p => M.turn (φ' p) :=
-  ⟨h.1.turn, h.2.turn, by ext; rw [P.mem_line_turn h.1, P'.mem_line_turn h.2, h.eq, i]⟩
-
-theorem smul (h : P.Agree P' φ φ') (a : GaussianInt) : P.Agree P' (fun p => a • φ p) fun p => a • φ' p := (h.zsmul _).add ((h.turn i).zsmul _)
-
 end Agree
-
-theorem row_congr [Fintype α] {P : LPoint (α → M k) L} {P' : LPoint (α → M k') L} (i : ∀ v : L.M, (Ground.i : k) • v = (Ground.i : k') • v)
-    (b : P.base = P'.base) (h : ∀ j : α, P.lines j = P'.lines j) (a) : (P fun p => line (M.row a p)) = P' fun p => line (M.row a p) :=
-  (Agree.sum b .univ fun j _ => Agree.smul i ⟨.apply j, .apply j, h j⟩ (a j)).eq
 
 end LPoint
 end GaussianFoundations.Points

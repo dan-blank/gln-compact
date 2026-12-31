@@ -11,20 +11,6 @@ open Grand.Volume (Exact)
 open FormsAsCovers.Close (flow Recurrence)
 open GaussianFoundations.Ideles (DegOne)
 
-theorem eventually_image {G K : Type} [Group G] [TopologicalSpace G] [CompactSpace G] [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K] [T2Space K] [Lie.IsLie K]
-    (π : G →* K) (c : Continuous π) {S : ℕ → Subgroup G} (closed : ∀ i, IsClosed (S i : Set G)) (nested : ∀ i, ∀ᶠ j in atTop, S j ≤ S i) :
-    ∀ᶠ j in atTop, ∀ g ∈ S j, ∃ h, π h = π g ∧ ∀ i, h ∈ S i := by
-  have image i : IsClosed ((S i).map π : Set K) := ((closed i).isCompact.image c).isClosed
-  obtain ⟨_, ⟨i, rfl⟩, least⟩ := Lie.wellFounded_closed.has_min (.range fun i => (S i).map π) (Set.range_nonempty _)
-  filter_upwards [nested i] with j le g m
-  have k i := (isClosed_eq c (continuous_const (y := π g))).inter (closed i)
-  refine (IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed _ (fun a b => ((nested a).and (nested b)).exists.imp fun _ =>
-    .imp (Set.inter_subset_inter_right _ ·) (Set.inter_subset_inter_right _ ·)) (fun a => ?_) (k · |>.isCompact) k).imp fun _ m =>
-    ⟨(Set.mem_iInter.1 m 0).1, (Set.mem_iInter.1 m · |>.2)⟩
-  obtain ⟨b, p, q⟩ := ((nested a).and (nested i)).exists
-  obtain ⟨h, n, e⟩ := ((Subgroup.map_mono q).eq_of_not_lt fun l => least _ ⟨b, rfl⟩ ⟨image b, image i, l⟩).ge ⟨g, le m, rfl⟩
-  exact ⟨h, e, p n⟩
-
 section
 variable {B : Ground} {J : Type} [Countable J] {𝒮 : Ultrafilter J} {A : B.Tame 𝒮} [A.IsNormal] {V : Tuple A} {C : ℝ} {c : B.Cell 𝒮}
 
@@ -78,21 +64,6 @@ theorem exists_small (abs : LanglandsGroupTheory.IsAbsolute W) {U} (near : U ∈
   refine (all q lie (small · · |>.2)).imp fun D e g m => interior_subset (by_contra fun n => ?_)
   have each b : (toCover W).hom (cond b g.1.1 g.1.2).1 ∈ V := let ⟨z, k, one⟩ := (p.mem_group H).1 m b; k ▸ (small _ ((e z).1 one)).1
   exact sub (a := f g) ⟨each true, each false⟩ ⟨g, n, rfl⟩
-
-theorem eventually_deep {F : ℕ → LieCover Λ} (nested : ∀ i, ∀ᶠ j in atTop, F i ≤ F j) (D : LieCover Λ) :
-    ∀ᶠ j in atTop, ∀ g ∈ p.group H (F j), ∃ h, h⁻¹ * g ∈ p.group H D ∧ ∀ i, h ∈ p.group H (F i) := by
-  obtain ⟨f, r, e, mem⟩ := D.exists_restricts
-  have : Lie.IsLie D.Y.ker := ⟨Integers.lie_iff.1 D.lie⟩
-  let π : (Weil L).ker →* D.Y.ker := ((f.1.comp (toCover W).hom.1).comp (Weil L).ker.subtype).codRestrict _ fun u =>
-    have : D.Y.pos (f ((toCover W).hom u)) = 0 := by simpa [r.3, (toCover W).3] using u.2
-    by simpa
-  have c : Continuous π := (f.2.comp ((toCover W).hom.2.comp continuous_subtype_val)).subtype_mk _
-  filter_upwards [eventually_image ((π.prodMap π).comp p.symmetries.subtype) ((c.prodMap c).comp continuous_subtype_val) (S := fun j => p.group H (F j)) (fun _ => p.isClosed_group H)
-    fun i => (nested i).mono fun _ => p.group_anti H] with j h g m
-  refine (h g m).imp fun h => .imp_left fun k => (p.mem_group H).2 ?_
-  rw [← inv_mul_eq_one, ← map_inv, ← map_mul] at k
-  have key u (one : π u = 1) : D.Fixed u := have one : f ((toCover W).hom u) = 1 := congr($one.1); ⟨⟨_, (mem _).1 (one ▸ one_mem _)⟩, rfl, Subtype.ext ((e _).trans one)⟩
-  exact Bool.rec (key _ congr($k.2)) (key _ congr($k.1))
 
 variable [Wild k] {rows shared : Set Site} {count : (rows ∪ shared).Countable} {apart : Disjoint rows shared} {J : Type} [Countable J] {𝒮 : Ultrafilter J} {C : ℝ}
   {A : ((H.banded p.zone).ground count apart).Tame 𝒮} [A.IsNormal]

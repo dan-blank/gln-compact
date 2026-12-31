@@ -38,12 +38,6 @@ theorem exists_lim_between (l : ∀ i, A i ≤ B i) (lo : V.lim A ≤ Y) (hi : Y
   obtain ⟨X, h, a, b, rfl⟩ := exists_ultralimit_between l p q
   exact ⟨X, h, a, b, rfl⟩
 
-theorem exists_lim_le (h : Y ≤ V.lim B) : ∃ X, HasLim X ∧ (∀ i, X i ≤ B i) ∧ V.lim X = Y := by
-  simpa using V.exists_lim_between (A := fun _ => ⊥) (fun _ => bot_le) (by simp) h
-
-theorem exists_lim_ge (h : V.lim A ≤ Y) : ∃ X, HasLim X ∧ (∀ i, A i ≤ X i) ∧ V.lim X = Y := by
-  simpa using V.exists_lim_between (B := fun _ => ⊤) (fun _ => le_top) h (by simp)
-
 theorem _root_.RankTwoForms.exists_perm_fresh_families [Countable α] {ι : α → Type} [∀ a, Finite (ι a)] (s : S.Countable) (c : T.Countable)
     (X : ∀ a i, (F i).Sub (ι a)) [∀ a, HasLim (X a)] : ∃ (g : Equiv.Perm Site) (U : Set Site), (∀ s ∈ S, g s = s) ∧ U.Countable ∧
       Disjoint S U ∧ Disjoint T U ∧ ∀ a i, On (S ∪ U) (perm g (X a i)) := by
@@ -62,10 +56,6 @@ theorem exists_lim_between_fresh (s : S.Countable) (c : T.Countable) (y : On S Y
   exact ⟨fun i => perm g (X i), U, inferInstance, u, d, d', o (), fun i => On.fixed (a i) f ▸ (perm g).mono (p i),
     fun i => On.fixed (b i) f ▸ (perm g).mono (q i), by rw [lim_perm, On.fixed y f]⟩
 
-theorem exists_lim_fresh (s : S.Countable) (c : T.Countable) (y : On S Y) : ∃ (X : ∀ i, (F i).Sub ι) (U : Set Site), HasLim X ∧
-    U.Countable ∧ Disjoint S U ∧ Disjoint T U ∧ (∀ i, On (S ∪ U) (X i)) ∧ V.lim X = Y := by
-  simpa using V.exists_lim_between_fresh (A := fun _ => ⊥) (B := fun _ => ⊤) s c y (by simp) (by simp) (by simp) (by simp) (by simp)
-
 theorem exists_lim_between_off (c : T.Countable) (y : On Tᶜ Y) (a : ∀ i, On Tᶜ (A i)) (b : ∀ i, On Tᶜ (B i)) (l : ∀ i, A i ≤ B i)
     (lo : V.lim A ≤ Y) (hi : Y ≤ V.lim B) : ∃ X, HasLim X ∧ (∀ i, On Tᶜ (X i)) ∧ (∀ i, A i ≤ X i) ∧ (∀ i, X i ≤ B i) ∧ V.lim X = Y := by
   obtain ⟨S, s, o⟩ := exists_on Y
@@ -77,9 +67,6 @@ theorem exists_lim_between_off (c : T.Countable) (y : On Tᶜ Y) (a : ∀ i, On 
 
 theorem exists_lim_off (c : T.Countable) (y : On Tᶜ Y) : ∃ X, HasLim X ∧ (∀ i, On Tᶜ (X i)) ∧ V.lim X = Y := by
   simpa using V.exists_lim_between_off (A := fun _ => ⊥) (B := fun _ => ⊤) c y (by simp) (by simp) (by simp) (by simp) (by simp)
-
-theorem exists_red_lim (W : V.K.Res.Sub ι) : ∃ X : ∀ i, (F i).Sub ι, HasLim X ∧ ValuedField.red (V.lim X) = W := by
-  obtain ⟨Y, rfl⟩ := ValuedField.red_surjective W; obtain ⟨X, h, rfl⟩ := V.exists_lim Y; exact ⟨X, h, rfl⟩
 
 variable [∀ i, Complete (F i)] [∀ i, IsRich (F i)]
 

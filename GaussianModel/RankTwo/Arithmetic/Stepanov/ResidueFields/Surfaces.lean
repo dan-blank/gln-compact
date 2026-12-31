@@ -19,13 +19,6 @@ def toNear : SitedFieldEmbedding (Λ.base Q P).lin R.near.lin :=
 
 theorem incl_toNear : R.near.incl.comp R.toNear = R.far.comp (Λ.toFar Q P) := SitedFieldEmbedding.ext fun _ _ _ => SitedFieldEmbedding.incl_codRestrict ..
 
-theorem dense_averaged : Dense {Y | Algebraicity₂.Averaged (Λ.toFar Q P) R.far (R.near.incl Y)} := fun Y => by
-  rw [R.near.incl.isometry.isEmbedding.closure_eq_preimage_closure_image]
-  refine closure_mono ?_ (R.near_iff.1 (R.near.incl_mem Y))
-  rintro _ ⟨X, x, rfl⟩
-  obtain ⟨Z, e⟩ := R.near.exists_incl (R.near_red x)
-  exact ⟨Z, by simpa only [Set.mem_ofPred, e] using R.averaged x, e⟩
-
 variable [HasCopies L] [IsRich (Λ.base Q P).lin] {S : Surf (Λ.base Q P).lin} {T : Surf (Λ.far L).lin} (c : S.IsChange T (Λ.toFar Q P))
 
 abbrev ground : Algebraicity₂.Residue (K := ⟨_, S⟩) (F := ⟨_, T⟩) ⟨_, c⟩ where
@@ -35,7 +28,5 @@ abbrev ground : Algebraicity₂.Residue (K := ⟨_, S⟩) (F := ⟨_, T⟩) ⟨_
   near := ⟨_, (S.isChange R.toNear).cancel (c.trans (T.isChange R.far)) R.incl_toNear⟩
   far := ⟨_, T.isChange R.far⟩
   comm := Ground.Hom.ext R.incl_toNear
-
-theorem averaged_ground : (R.ground c).Averaged := R.dense_averaged
 
 end RankTwoForms.Arithmetic.Legs.Residue

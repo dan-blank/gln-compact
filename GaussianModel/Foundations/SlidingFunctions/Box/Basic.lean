@@ -32,8 +32,6 @@ theorem marks_shifted (h : RealShift δ) : (B.shifted T.galois h).marks c N n T.
 
 theorem marks_style : (B.style T.galois).marks c N n T.galois = T.main c B N n 0 := rfl
 
-theorem narrow_style : T.narrow c N n (B.style T.galois) = T.box c B N n 0 := rfl
-
 theorem norm_natural_le (N n δ i ζ) : ‖T.natural c M N n δ i ζ‖ ≤ 1 := c.norm_mark_le ..
 
 theorem neutral_natural (N n δ i ζ) : (T.natural c M N n δ i ζ).In (Neutral ·) := c.neutral_mark _ _ _ _

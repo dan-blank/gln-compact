@@ -110,11 +110,6 @@ theorem len_mul_add_pole (a b : E) : len (a * b) + pole a + pole b = pole (a * b
     rw [Ring.inverse_mul_cancel_left _ _ (isUnit_of_len h), pole_inverse (isUnit_of_len h)] at y
     exact ⟨⟨h, ne_top_of_le_ne_top (by finiteness) x⟩, k, ne_top_of_le_ne_top (by finiteness) y⟩
 
-theorem len_conj (u : IsUnit e) (c : e * a = b * e) (h : 0 ≤ v a) (k : 0 ≤ v b) (m : HasMean e) : len a = len b := by
-  have := ell_mul m.pole (pole_ne_top (s := 0) h)
-  rw [c, ell_mul (pole_ne_top (s := 0) k) m.pole, m.ell_eq, ell_eq_len h, ell_eq_len k, add_comm] at this
-  exact_mod_cast (EReal.addLECancellable_coe _).inj.1 this.symm
-
 theorem poleAt_add_le (s : ℝ) (a b : E) : poleAt s (a + b) ≤ poleAt s a + poleAt s b := le_of_forall_ofReal fun ε p => by
   obtain ⟨t, w⟩ := exists_within E (lt_add_of_pos_right (-s) p)
   have h x : pole (t * x) ≤ poleAt s x := by simpa [pole_eq_poleAt] using poleAt_mul_le_of_left w.le 0 x
@@ -158,24 +153,10 @@ theorem IsPow.len_eq (p : IsPow a n b) (h : 0 ≤ v a) : len b = n * len a := by
   | zero => simp
   | succ g p _ i => simp [len_mul (b := g • a) (p.v_nonneg h) (by simpa), i, add_mul]
 
-theorem IsPow.hasMean (p : IsPow a n b) (h : HasMean a) : HasMean b ∧ mean b = n * mean a := by
-  induction p with
-  | zero => simp [within_one.hasMean]
-  | succ g _ _ i =>
-    have k : HasMean (g • a) := ⟨by simpa using h.len, by simpa using h.pole⟩
-    simp [i.1.mul k, mean_mul i.1 k, i.2, add_mul]
-
 theorem IsPow.poleAt_le (p : IsPow a n b) (s : ℝ) : poleAt (n * s) b ≤ n * poleAt s a := by
   induction p with
   | zero => simp [← pole_eq_poleAt]
   | succ g _ _ i => push_cast; grw [add_one_mul, add_one_mul, poleAt_mul_le, i, poleAt_smul]
-
-theorem IsPow.mul_le_lenTo (p : IsPow a n b) (h : 0 ≤ v a) (s : ℝ) : n * lenTo s a ≤ lenTo (n * s) b := by
-  rcases le_total s 0 with q | q
-  · simp [lenTo_of_nonpos q]
-  induction p with
-  | zero => simp
-  | succ g p _ i => push_cast; grw [add_one_mul, add_one_mul, ← add_le_lenTo_mul (p.v_nonneg h) (by simpa) (by positivity) q, i, lenTo_smul]
 
 section
 variable {b : ℕ → E} (p : ∀ n, IsPow a n (b n))

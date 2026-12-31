@@ -178,8 +178,6 @@ theorem sampledSystem_times : (N.times E).familySample = fun i => times (N.famil
 
 include r
 
-protected theorem Rect.times (h : 𝓢.Rect 𝒰 N.familySample a b) : 𝓢.Rect 𝒰 (N.times E).familySample a b := sampledSystem_times o v ▸ h.rect_times r
-protected theorem Flat.times (h : 𝓢.Flat 𝒰 N.familySample κ a b) : 𝓢.Flat 𝒰 (N.times E).familySample κ a b := sampledSystem_times o v ▸ h.flat_times₂ r
 protected theorem IsFrame.times (h : 𝓢.IsFrame 𝒰 N.familySample κ a b) : 𝓢.IsFrame 𝒰 (N.times E).familySample κ a b := sampledSystem_times o v ▸ h.isFrame_times r
 
 end Surface

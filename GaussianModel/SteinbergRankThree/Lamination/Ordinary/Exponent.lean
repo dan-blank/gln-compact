@@ -107,8 +107,6 @@ theorem eventually_mul_lt_exponent (h : s < t) : ∀ᶠ i : σ in σ.𝒰, s * �
   · exact .of_forall fun i => (mul_neg_of_neg_of_pos (h.trans_le q) (mod_cast σ.N_pos i)).trans_le (Nat.cast_nonneg _)
   · exact ((tendsto_exponent_div q).eventually_const_lt h).mono fun i => (lt_div_iff₀ (mod_cast σ.N_pos i)).1
 
-theorem eventually_exponent_lt_of_lt_one (h : t < 1) : ∀ᶠ i : σ in σ.𝒰, expo t i < σ.N i := by simpa using eventually_exponent_lt_mul (σ := σ) one_pos h
-
 theorem tendsto_exponent_atTop (h : 0 < t) : Tendsto (expo (σ := σ) t) σ.𝒰 atTop :=
   (tendsto_natCast_atTop_iff (R := ℝ)).1 (tendsto_atTop_mono' _ ((eventually_mul_lt_exponent (half_lt_self h)).mono fun _ => le_of_lt) (σ.tendsto_cast.const_mul_atTop (half_pos h)))
 

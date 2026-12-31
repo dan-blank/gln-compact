@@ -8,34 +8,6 @@ open Hull
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] {ι ι' : Type} [Fintype ι] [Fintype ι'] {V : Product Ω ι} {X Y : Sys Ω} {K K' B : Ω.Sub Unit} {a t t' : ι → ℝ} {i : ι}
   {Λ : ℝ} {T : Frame Ω (V.curve i).G (V.curve i).P}
 
-theorem hilbertOn_sup {A : ι → Ω.Sub Unit} {T : ∀ i, Frame Ω (V.curve i).G (V.curve i).P} (k : V.const K) (x : ∀ i, V.fieldOn {i} (A i))
-    (m : ∀ i, T i ∈ V.frames i) (d : Pairwise fun i j => Indep (A i) (A j)) (d' : Pairwise fun i j => Disjoint (T i).sites (T j).sites)
-    (o : ∀ i, On (T i).sitesᶜ K) (o' : ∀ i j, On (T i).sitesᶜ (A j)) : V.hilbertOn .univ K (Finset.univ.sup A) (fun i => (T i).width) =
-      exc (K ⊓ Finset.univ.inf fun i => (T i).K 0) (Finset.univ.sup fun i => (V.var i).Γ (T i) (A i)) / ∏ i, (T i).unit := by
-  classical
-  suffices ∀ (s : Finset ι) (K N : Ω.Sub Unit), V.const K → V.const N → (∀ i ∈ s, On (T i).sitesᶜ K ∧ On (T i).sitesᶜ N ∧ Indep (A i) N) →
-      V.hilbertOn s K (N ⊔ s.sup A) (fun i => (T i).width) =
-        exc (K ⊓ s.inf fun i => (T i).K 0) (N ⊔ s.sup fun i => (V.var i).Γ (T i) (A i)) / ∏ i ∈ s, (T i).unit by
-    simpa using this .univ K ⊥ k (Class.bot _) (by simpa)
-  clear k o
-  intro s K N k n h
-  induction s using Finset.induction generalizing K N with
-  | empty => simp
-  | insert i s q ih =>
-    obtain ⟨⟨o, _, _⟩, h⟩ := (Finset.forall_mem_insert ..).1 h
-    have : On (T i).sitesᶜ (s.sup A) := Class.finsetSup _ fun j _ => o' i j
-    have := indep_sup d q; have y := const_sup x q; have := V.fieldOn_le _ y; replace x := x i; replace m := m i
-    rw [Finset.sup_insert, sup_left_comm, hilbertOn_insert k (by inside) q m rfl o (by in_class),
-      Γ_sup_const m (by inside) (Class.sup _ (Hull.fieldOn_of_const n) y) (Indep.sup_right ‹_› ‹_›) (o' i i) (by in_class),
-      hilbertOn_congr (A' := (V.var i).Γ (T i) (A i) ⊔ N ⊔ s.sup A) (by order), ih _ _ (by inside) (Class.sup _ (by simpa using V.fieldOn_Γ m x (o' i i)) n),
-      Finset.inf_insert, Finset.sup_insert, Finset.prod_insert q, div_div, mul_comm]
-    · congr 2 <;> order
-    intro j r
-    have ne := ne_of_mem_of_not_mem r q
-    obtain ⟨_, _, _⟩ := h j r
-    have := d ne; have := d' ne; have := o' i j; have := o' j i
-    clear ih o' h; exact ⟨by apart, by apart, by apart⟩
-
 theorem linear_iff : V.Linear (sys K B) t ↔ V.const K ∧ V.field B ∧ ∃ A, Split V A t ∧ K ⊓ B = K ⊓ Finset.univ.sup A := by
   constructor
   · rintro ⟨K, N, A, R, k, d, ⟨B, e, y, f⟩, h⟩
@@ -94,9 +66,6 @@ theorem sub (x : V.Linear (sys K B) t) (k : V.const K') (l : K' ≤ K) : V.Linea
   obtain ⟨-, y, A, h, e⟩ := linear_iff.1 x
   exact linear_iff.2 ⟨k, y, A, h, by order⟩
 
-theorem isSub (x : V.Linear X t) (h : Y.IsSub V.const X) : V.Linear Y t := by
-  obtain ⟨_, _, _, k, l, rfl, rfl⟩ := h; exact x.sub k l
-
 theorem mul (x : V.Linear X t) (y : V.Linear Y t') : V.Linear (X * Y) (t + t') := by
   obtain ⟨K, B, K', B', S, c, o, o', r, r', rfl, rfl⟩ := X.exists_pair Y
   obtain ⟨A', h', e', a'⟩ := y.exists_split c r r'
@@ -142,31 +111,6 @@ theorem push [DecidableEq ι] (x : V.Linear X t) (m : T ∈ V.frames i) : V.Line
     Γ_sup_const m (Hull.field_of_fieldOn (h.mem i)) (const_sup h.mem (by simp)) (indep_sup h.indep (by simp)) (a i) (by in_class), Lin.Sub.pow_unit] at e
   rw [← Finset.insert_compl_self i, Finset.sup_insert, update_self, Finset.sup_congr (g := A) rfl (by simp +contextual)]; order
 
-theorem of_extend {A : ι' → Ω.Sub Unit} (f : ι' ↪ ι) (k : V.const K) (y : V.field B) (p : 0 ≤ t) (d : Pairwise fun i j => Indep (A i) (A j))
-    (m : ∀ i, V.fieldOn {f i} (A i)) (low : ∀ i, Low (V.var (f i)) (A i) (t (f i))) (e : K ⊓ B = K ⊓ Finset.univ.sup A) : V.Linear (sys K B) t := by
-  have c (i : ι) : (∃ j, f j = i) ∨ extend f A ⊥ i = ⊥ := (em _).imp_right (extend_apply' _ _ _)
-  have r := f.injective.extend_apply A ⊥
-  refine linear_iff.2 ⟨k, y, extend f A ⊥, ⟨fun i j n => ?_, fun i => ?_, fun i => ?_⟩, e.trans (congrArg _ ?_)⟩
-  · obtain ⟨i, rfl⟩ | z := c i <;> obtain ⟨j, rfl⟩ | z' := c j <;> simp only [*, Indep.bot_left, Indep.bot_right]
-    exact d (by simpa using n)
-  · obtain ⟨i, rfl⟩ | z := c i
-    · exact r i ▸ m i
-    · simp [z]
-  · obtain ⟨i, rfl⟩ | z := c i
-    · exact r i ▸ low i
-    · exact z ▸ (Low.of_const (Class.bot _)).mono (p i)
-  refine le_antisymm (Finset.sup_le fun i _ => r i ▸ Finset.le_sup (by simp)) (Finset.sup_le fun i _ => ?_)
-  obtain ⟨i, rfl⟩ | z := c i
-  · exact r i ▸ Finset.le_sup (by simp)
-  · simp [z]
-
-theorem of_restrict {f : ι' ↪ ι} (x : (V.restrict f).Linear X (t ∘ f)) (p : 0 ≤ t) : V.Linear X t := by
-  obtain ⟨K, B, rfl⟩ := X.exists_rep
-  obtain ⟨k, y, A, h, e⟩ := linear_iff.1 x
-  have l := (V.restrict_le f).var_const_le
-  exact of_extend f k ((V.restrict_le f).field_le y) p h.indep (fun i => by simpa using h.mem i)
-    (fun i => (h.low i).enlarge (u := V.var (f i)) ⟨l i, Axis.frames_mono (V.axis (f i)).2 (l i)⟩ rfl) e
-
 theorem hilbertOn_le (x : V.Linear (sys K B) t) (p : 0 ≤ a) {B'} (b : V.field B') :
     V.hilbertOn .univ K B a ≤ V.hilbertOn .univ K B' a + (∏ i, (a i + t i)) * exc (K ⊓ B') B := by
   obtain ⟨k, y, A, h, e⟩ := linear_iff.1 x
@@ -184,11 +128,6 @@ theorem hull_eq (x : V.Linear X t) (p : 0 ≤ a) (l : ∏ i, (a i + t i) ≤ Λ)
   rw [hull_sys k y q, hilbert_sys k y]; congr 1
   refine (hullOn_le_hilbertOn k q (by simpa)).antisymm (le_hullOn fun B' b => (x.hilbertOn_le p (Hull.field_of_fieldOn b)).trans ?_)
   gcongr <;> simp
-
-theorem hilbert_le (x : V.Linear X t) (p : 0 ≤ a) : V.hilbert X a ≤ ∏ i, (a i + t i) := by
-  obtain z | r := X.rank_nonneg.eq_or_lt
-  · simpa [hilbert, ← z] using x.prod_nonneg p
-  · exact x.hull_eq p le_rfl ▸ price_hull_le_parameter (x.over r) (x.prod_nonneg p)
 
 end Linear
 end Maass.Product

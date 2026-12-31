@@ -39,8 +39,6 @@ theorem small_of_pow [Module.Finite N.A V] {m n : ℕ} (hu : (chern u ^ (m + 1) 
   · rw [(Blow.commute u v).pow_pow, End.mul_apply, End.pow_map_zero_of_le h hu, map_zero]
   · rw [End.mul_apply, End.pow_map_zero_of_le h hv, map_zero]⟩
 
-theorem Small.mono {i : ℕ} (h : Small u v i V) (l : i ≤ j) : Small u v j V := ⟨h.1, fun a b le => h.2 a b (l.trans le)⟩
-
 theorem Small.notMem (h : Small u v 0 V) (x : N.Point) : x ∉ N.supp V := fun m => by
   have := h.1
   obtain ⟨g, a⟩ := N.exists_ample

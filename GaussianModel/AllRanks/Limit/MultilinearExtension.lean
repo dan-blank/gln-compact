@@ -93,17 +93,8 @@ end LinearAt
 section Waves
 variable {v w : WaveIndex ι → Class P} {φ : Test ι 𝕜}
 
-theorem waveSum_congr (hN : N ≠ 0) (d : φ.level ∣ N) (e : ∀ j : WaveIndex ι, j.Fits N → coeff j φ ≠ 0 → v j = w j) : waveSum v φ = waveSum w φ :=
-  tsum_congr fun j => (eq_or_ne (coeff j φ) 0).elim (fun z => by simp [z]) fun ne => by rw [e j (fits_of_coeff ne d hN) ne]
-
-theorem extension_congr {T S : (κ → Test ι ℝ) → Class P} {Ψ : Test (ι × κ) 𝕜} (hN : N ≠ 0) (d : Ψ.level ∣ N)
-    (e : ∀ φ : κ → Test ι ℝ, (∀ c, (φ c).level ∣ N) → T φ = S φ) : extension T Ψ = extension S Ψ :=
-  waveSum_congr hN d fun _ f _ => e _ fun _ => (f.part _).level_dvd
-
 @[simp] theorem waveSum_toComplex (φ : Test ι ℝ) : waveSum v (toComplex φ) = waveSum v φ :=
   tsum_congr fun j => congrArg (· • v j) (Test.coeff_map j Complex.ofRealCLM φ)
-
-theorem waveSum_neg : waveSum (fun j => -v j) φ = -waveSum v φ := by simp [waveSum, tsum_neg]
 
 variable [NormedAlgebra 𝕜 ℂ] [IsScalarTower 𝕜 ℂ (Class P)]
 
@@ -136,19 +127,6 @@ namespace Grows
 theorem hasSum (g : Grows v N k M) (d : φ.level ∣ N) : HasSum (fun j => coeff j φ • v j) (waveSum v φ) :=
   let ⟨_, _, _, h⟩ := waveSum_bound P ι 𝕜 k; (h g φ d).1.of_norm.hasSum
 
-theorem waveSum_add (g : Grows v N k M) (g' : Grows w N l M') (d : φ.level ∣ N) : waveSum (fun j => v j + w j) φ = waveSum v φ + waveSum w φ :=
-  (((g.hasSum d).add (g'.hasSum d)).congr_fun fun _ => smul_add ..).tsum_eq
-
-theorem waveSum_sub (g : Grows v N k M) (g' : Grows w N l M') (d : φ.level ∣ N) : waveSum (fun j => v j - w j) φ = waveSum v φ - waveSum w φ :=
-  (((g.hasSum d).sub (g'.hasSum d)).congr_fun fun _ => smul_sub ..).tsum_eq
-
-theorem waveSum_sum {v : A → WaveIndex ι → Class P} {s : Finset A} (g : ∀ a ∈ s, ∃ k M, Grows (v a) N k M) (d : φ.level ∣ N) :
-    waveSum (fun j => ∑ a ∈ s, v a j) φ = ∑ a ∈ s, waveSum (v a) φ :=
-  ((hasSum_sum fun a m => let ⟨_, _, g⟩ := g a m; g.hasSum d).congr_fun fun _ => Finset.smul_sum).tsum_eq
-
-theorem waveSum_mul (g : Grows v N k M) (d : φ.level ∣ N) (x : Class P) : waveSum (fun j => x * v j) φ = x * waveSum v φ :=
-  (((g.hasSum d).mul_left x).congr_fun fun j => by simp only [← algebraMap_smul ℂ (coeff j φ), mul_smul_comm]).tsum_eq
-
 end Grows
 
 variable (P ι 𝕜) in
@@ -173,14 +151,6 @@ include g d hN
 theorem bounded_waveSum (hM : Bounded R M) (hφ : ∀ l, Bounded R fun i => (φ i).seminorm l) : Bounded R fun i => waveSum (v i) (φ i) :=
   let ⟨l, C, _, h⟩ := linearAt_waveSum P ι 𝕜 k
   ((((Bounded.const C).mul hM).mul (hN.pow l)).mul ((hφ l).rpow (inv_root_pos P).le)).of_le fun i => (h (g i)).norm_le (d i)
-
-theorem negligible_waveSum (hM : Negligible R M) (hφ : ∀ l, Bounded R fun i => (φ i).seminorm l) : Negligible R fun i => waveSum (v i) (φ i) :=
-  let ⟨l, C, _, h⟩ := linearAt_waveSum P ι 𝕜 k
-  ((((Bounded.const C).mul_negligible hM).mul_bounded (hN.pow l)).mul_bounded ((hφ l).rpow (inv_root_pos P).le)).of_le fun i => (h (g i)).norm_le (d i)
-
-theorem negligible_waveSum_right (hM : Bounded R M) (hφ : ∀ l, Negligible R fun i => (φ i).seminorm l) : Negligible R fun i => waveSum (v i) (φ i) :=
-  let ⟨l, C, _, h⟩ := linearAt_waveSum P ι 𝕜 k
-  ((((Bounded.const C).mul hM).mul (hN.pow l)).mul_negligible ((hφ l).rpow (inv_root_pos P))).of_le fun i => (h (g i)).norm_le (d i)
 
 end Families
 

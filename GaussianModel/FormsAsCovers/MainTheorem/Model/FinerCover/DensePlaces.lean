@@ -25,16 +25,6 @@ theorem approaches_of_units (lim : ∀ u ∈ units P, Tendsto (u <| s ·) atTop 
   ⟨fun _ c => tendsto_of_near le fun δ o => (Meets.dense c δ o).imp fun _ => .imp_left fun ⟨_, ne, m, e⟩ => by
     simp only [e]; exact .finset_sup'_nhds_apply ne fun v i => lim v (m v i), le⟩
 
-theorem approaches_twin {b : P → β} {s : ℕ → Twin b} {x : Twin b} (h : ∀ i, Approaches weak (π i ∘ s) (π i x)) : Approaches Twin.weak s x := by
-  have le : ∀ᶠ k in atTop, (s k).weak ≤ 2 * x.weak := (eventually_all.2 (h · |>.2)).mono fun _ l => (Finset.sum_le_sum fun i _ => l i).trans (Finset.mul_sum ..).ge
-  refine ⟨fun u (c : Twin.Cone u) => ?_, le⟩
-  induction c with
-  | pull i c => exact (h i).lim c
-  | add _ _ a b => exact a.add b
-  | smul _ _ a => exact a.const_mul _
-  | sup _ _ a b => exact a.max b
-  | limit v _ l a => exact tendsto_of_near le fun δ o => ⟨_, a δ o, fun y => (l δ o y).trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun _ _ => le_weak _) o.le)⟩
-
 end Finer
 
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] {𝓖 : Grand.Setting L n}
@@ -113,10 +103,6 @@ theorem exists_approaches (p : T.P) : ∃ s : ℕ → T.Seen, (∀ k, T.under (s
   exact (t ..).congr fun i => (val i ψ).symm
 
 theorem dense : AreDense (Seen.val (T := T)) weak := areDense fun p => (h.exists_approaches full p).imp fun _ => And.right
-
-theorem denseTwin : AreDense (SeenTwin.val (T := T)) Twin.weak := areDense fun x => by
-  choose s same t using fun i => h.exists_approaches full (π i x)
-  exact ⟨fun k => ⟨⟨fun i => (s i k).1, by rw [same, same, x.base 0 1]⟩, fun i => (s i k).2⟩, approaches_twin t⟩
 
 end HasExplicitMajorants
 end Total

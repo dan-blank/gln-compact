@@ -71,9 +71,6 @@ theorem share_le_one (P : Cond E ι) : share P ≤ 1 := share_le zero_le_one fun
 
 theorem share_mono (h : ∀ x, Moderate x → P x → Q x) : share P ≤ share Q := share_le (share_nonneg Q) fun _ w => (w.mono h).dim_le
 
-theorem Within.le_share (h : Within Y P) (l : ∀ c' < c, ∀ᶠ i in σ.𝒰, c' ≤ finrank E (Y i) / card (ι i)) : c ≤ share P :=
-  le_of_forall_lt_imp_le_of_dense fun _ k => (ge_of_tendsto (tendsto_dim Y) (l _ k)).trans h.dim_le
-
 variable {a : ∀ i, Matrix (α i) (ι i) E}
 
 theorem within_kills : Within Y (Kills a) ↔ ∀ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x ∈ Y i, ∀ u, ‖(a i *ᵥ x) u‖ ≤ Real.exp (C * σ.N i) * ‖x‖ := by

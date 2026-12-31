@@ -170,8 +170,6 @@ variable [Complete K] [IsRich K] {x} {x' : ι → Family K A}
 theorem count_le_add (h : ∀ b, (T.part x b).Below (T.part x' b) ε) : T.count j x ≤ T.count j x' + T.n * ε := by
   simpa [count, config_eq] using (Config.Below.tensor h).comap (fun a => (T.factor a, a)) fun a => j (T.mark a)
 
-theorem count_congr (h : ∀ l, ∀ w > 0, (x l w).Equiv (x' l w)) : T.count j x = T.count j x' := Config.Equiv.tensor (fun b => h _ _ (T.degree_pos b)) _ _
-
 omit [Complete K] [IsRich K] in
 theorem exists_mean [Complete k] [IsRich k] [Fintype β] [Nonempty β] (T : β → Test k ι A) : ∃ U : Test k ι A,
     ∀ {K : Lin} [Tensor K] (j : SitedFieldEmbedding k K) (x : ι → Family K A), U.count j x = (∑ b, (T b).count j x) / Fintype.card β := by

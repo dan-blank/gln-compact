@@ -54,20 +54,6 @@ abbrev differentials : X.Mod where
 theorem D_mem {g : X.G} {a : X.A} (h : a ∈ X.deg g) : D k X.A a ∈ X.differentials.deg g :=
   Submodule.subset_span ⟨0, g, 1, X.one_mem, a, h, zero_add g, one_smul ..⟩
 
-theorem exists_eulerField (χ : X.G →+ ℤ) : ∃ u : X.differentials ⟶ X.O, ∀ g, ∀ a ∈ X.deg g, u.hom (D k X.A a) = χ g * a := by
-  obtain ⟨δ, hδ⟩ := X.exists_derivation_of_forms (fun g => χ g • LinearMap.id) fun g h a _ b _ => by simp; ring
-  refine ⟨⟨δ.liftKaehlerDifferential, fun {l _} m => Submodule.span_le (p := (X.deg l).comap (δ.liftKaehlerDifferential.restrictScalars k)) |>.2 ?_ m⟩,
-    fun g a h => by simp [hδ g a h]⟩
-  rintro _ ⟨g, h, a, ha, b, hb, e, rfl⟩
-  simpa [hδ h b hb] using X.mul_mem ha (zsmul_mem hb (χ h)) e
-
-def eulerField (χ : X.G →+ ℤ) : X.differentials ⟶ X.O := (X.exists_eulerField χ).choose
-
-theorem eulerField_D (χ : X.G →+ ℤ) {g : X.G} {a : X.A} (h : a ∈ X.deg g) : (X.eulerField χ).hom (D k X.A a) = χ g * a :=
-  (X.exists_eulerField χ).choose_spec g a h
-
-abbrev cotangent : X.Mod := X.differentials.sub (⨅ χ, (X.eulerField χ).hom.ker)
-
 variable {X} {I : Ideal X.A}
 
 theorem SmoothAlong.flatOn_differentials (h : X.SmoothAlong I) : X.FlatOn (X.zeros I) X.differentials := fun x hx =>
@@ -75,35 +61,5 @@ theorem SmoothAlong.flatOn_differentials (h : X.SmoothAlong I) : X.FlatOn (X.zer
   .of_linearEquiv ((IsLocalizedModule.iso x.ideal.primeCompl (map k k X.A x.Ring)).extendScalarsOfIsLocalization x.ideal.primeCompl x.Ring)
 
 variable [X.Projective] {ι : Type} [Fintype ι]
-
-theorem surjOn_eulerField (γ : Module.Basis ι ℤ X.G) (S : Set X.Point) :
-    X.SurjOn S (LinearMap.pi fun j => (X.eulerField (γ.coord j).toAddMonoidHom).hom) := by
-  classical
-  refine surjOn_iff.2 fun x _ c => ?_
-  obtain ⟨h, P⟩ := Projective.exists_polarises (X := X)
-  obtain ⟨n, H, b, hb, nb⟩ := ((Filter.eventually_all.2 fun j => P.ample x (γ j)).and (P.ample x 0)).exists
-  choose a ha na using H
-  choose t ht using fun j => Finset.dvd_prod_of_mem a (Finset.mem_univ j)
-  refine ⟨b * ∏ j, a j, x.isPrime.mul_notMem nb (x.ideal.primeCompl.prod_mem fun j _ => na j),
-    ∑ j, (t j * c j) • (b • D k X.A (a j) - a j • D k X.A b), funext fun i => ?_⟩
-  have (j : ι) : (X.eulerField (γ.coord i).toAddMonoidHom).hom (b • D k X.A (a j) - a j • D k X.A b) = if j = i then b * a j else 0 := by
-    rw [map_sub, map_smul, map_smul, X.eulerField_D _ (ha j), X.eulerField_D _ hb]
-    split_ifs with e <;> simp [e] <;> ring
-  rw [LinearMap.pi_apply, map_sum, Finset.sum_congr rfl fun j _ => by rw [map_smul, this]]
-  simp [ht i]; ring
-
-theorem SmoothAlong.flatOn_cotangent (h : X.SmoothAlong I) : X.FlatOn (X.zeros I) X.cotangent := by
-  have : Module.Finite ℤ X.G := Module.Finite.iff_addGroup_fg.2 inferInstance
-  let γ := Module.finBasis ℤ X.G
-  refine (h.flatOn_differentials.ker flatOn_of_flat (surjOn_eulerField γ _)).of_equiv (.ofEq _ _ ?_)
-  rw [LinearMap.ker_pi]
-  refine le_antisymm (le_iInf fun χ w m => ?_) (le_iInf fun j => iInf_le _ _)
-  have : (X.eulerField χ).hom = ∑ j, χ (γ j) • (X.eulerField (γ.coord j).toAddMonoidHom).hom := by
-    refine LinearMap.ext_on_range (span_range_derivation k X.A) (X.O.induction (fun g a ha => ?_) fun _ _ a b => by rw [map_add, map_add, map_add, a, b])
-    rw [LinearMap.sum_apply, Finset.sum_congr rfl fun j _ => by rw [LinearMap.smul_apply, X.eulerField_D _ ha], X.eulerField_D _ ha]
-    conv_lhs => rw [← γ.sum_repr g, map_sum]
-    simp [Finset.mul_sum, mul_comm, mul_assoc]
-  rw [LinearMap.mem_ker, this, LinearMap.sum_apply]
-  exact Finset.sum_eq_zero fun j _ => by rw [LinearMap.smul_apply, LinearMap.mem_ker.1 ((Submodule.mem_iInf _).1 m j), smul_zero]
 
 end RamanujanBound.Variety

@@ -38,8 +38,6 @@ theorem exc_map_le₂ : exc (A.map f) (B.map f) ≤ exc A B := lengthExcess_coma
 theorem exc_inf_inf_le₂ : exc (A ⊓ C) (B ⊓ C) ≤ exc A B := by
   rw [exc_eq_rlen_sub_rlen_inf, relLength_eq (show A ⊓ C ⊓ (B ⊓ C) = A ⊓ C ⊓ B by ac_rfl), ← exc_eq_rlen_sub_rlen_inf]; exact lengthExcess_mono inf_le_left le_rfl
 
-theorem rlen_le_add_excess [FinLen Λ B] : rlen Λ A ≤ rlen Λ B + exc A B := by linarith [exc_eq_rlen_sub_rlen_inf A B, realLength_mono (inf_le_right : A ⊓ B ≤ _)]
-
 variable {A B} in
 theorem lengthExcess_of_le (h : B ≤ A) : exc A B = rlen Λ A - rlen Λ B := by rw [exc_eq_rlen_sub_rlen_inf, inf_eq_right.2 h]
 

@@ -33,9 +33,6 @@ instance (n : ℤ) : FiniteDimensional k (𝔛.deg ⊤ n) := by
   exact ne_top_of_le_ne_top (rel_sec_ne_top 𝔛 N n)
     (rel_le_of_comap (.pi fun y => (𝔛.taylor y).toLinearMap) (fun _ m _ => mod_germ (.taylor m)) fun _ => eq_zero_of_deep d)
 
-theorem eventually_deg_eq_bot : ∀ᶠ n in atBot, 𝔛.deg ⊤ n = ⊥ :=
-  (eventually_deep_zero (triv 𝔛 k)).mono fun _ d => eq_bot_iff.2 fun _ m => eq_zero_of_deep d m fun _ => fil_zero.ge trivial
-
 noncomputable def jets (S : Finset 𝔛.Z) (N : ℕ) : 𝔛.O ⊤ →ₗ[k] S → (Fin 𝔛.d → Fin N) → k :=
   .pi fun x => .pi fun α => MvPowerSeries.coeff (Finsupp.equivFunOnFinite.symm fun i => (α i : ℕ)) ∘ₗ (𝔛.taylor x).toLinearMap
 

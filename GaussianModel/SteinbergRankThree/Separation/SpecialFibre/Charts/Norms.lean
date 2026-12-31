@@ -22,8 +22,6 @@ theorem up_copy {Z : L.Sub κ} {M : L.Mod κ} (h : sub Z ⊓ Λ ≤ twist a M) (
 
 namespace SeparatedByTest
 
-theorem of_empty (h : ∀ i j, ¬G i j) : SeparatedByTest G a b δ X := ⟨_, isNorm_ball, _, lt_add_one b, by simp [h]⟩
-
 theorem mono (h : SeparatedByTest G a b δ X) (la : a ≤ a') (lb : b' ≤ b) (ld : δ' ≤ δ) : SeparatedByTest G a' b' δ' X := by
   obtain ⟨Λ, n, θ, t, h⟩ := h
   refine ⟨Λ, n, θ, lb.trans_lt t, fun i g => ?_⟩
@@ -54,8 +52,6 @@ theorem copy (h : SeparatedByTest G a b δ X) (g) : SeparatedByTest G a b δ fun
 
 end SeparatedByTest
 namespace Parted
-
-theorem of_empty (h : ∀ i j, ¬G i j) : Parted G a b e O := ⟨_, isNorm_ball, _, lt_add_one b, by simp [h]⟩
 
 theorem near (h : Parted G a b e O) (d : ∀ i, exc (O' i) (O i) ≤ ε) (l : e + ε ≤ e') : Parted G a b e' O' := by
   obtain ⟨Λ, n, θ, t, h⟩ := h

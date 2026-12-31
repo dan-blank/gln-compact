@@ -46,8 +46,6 @@ namespace Legs.Likely
 
 theorem of_forall (h : ∀ u ∈ legBox 𝓛.lo 𝓛.hi, p u) (e : 0 ≤ η := by positivity) : 𝓛.Likely η p := fun w k => (w.ae_iff.1 (k.ae.mono h)).trans_le e
 
-theorem of_one_le (e : 1 ≤ η) : 𝓛.Likely η p := fun w k => have := k.isMean; (w.prob_le_one _).trans e
-
 theorem nonneg (h : 𝓛.Likely η p) : 0 ≤ η := let ⟨w, k⟩ := exists_isUniform 𝓛.lt; (w.prob_nonneg _).trans (h w k)
 
 theorem mono (h : 𝓛.Likely η p) (k : ∀ u, p u → q u) : 𝓛.Likely η q := fun w m => (w.prob_mono fun u n => mt (k u) n).trans (h w m)

@@ -34,25 +34,6 @@ theorem _root_.FormsAsCovers.Summit.Prime.Term.RegularPieceModule.exists_isBaseL
       Λ.bed.pencils Λ.bed.big high (by simpa using high.add (T.isConvex (v := 1) zero_le_one)) one_pos taut (fun a => (Split.dim_top_quot_eq_row (⊥ : Products.GradedSubmodules Λ.E.M) a).symm.trans (one_mul _).symm) R,
     high, fun k => Nat.ceil_mono ((gen k).limit_eq (R _ k).1.1).le, Λ.bed.deep, Λ.bed.flat⟩
 
-set_option maxHeartbeats 1600000 in
-theorem _root_.FormsAsCovers.Summit.Prime.Interior.Face.casts_raise [Products.Rough.HasLengths M]
-    {U : Products.GradedSubmodules M} (I : Face t U N) (J : Face o U N) (deep : IsDeep S.toTwin N.Φ) {p : I.inner.Poles N.splits} (pole : p.Mem u 1)
-    (eq : u + t = o) (cv : Cv c.1) (cell : B.Cell tripleUltrafilter) (m) [Algebra ℚ (Op A.L)] [Algebra ℚ (Op (cell.Λ m).L)] {κ a} (rows : ∀ b ∈ Generic.window κ h K, Cv (b + a : Deg H).1) :
-    Generic.Casts (((I.inner.twist cv).module N.splits cell m).twist a) (((J.inner.twist cv).module N.splits cell m).twist a) κ h K 0 := by
-  obtain ⟨⟨R, x, -⟩, f, e⟩ := And.intro (Lift.exists_higher I.R (p.isConvex pole) eq) (I.exists_factor J.π fun a => (J.ker a).ge)
-  obtain ⟨π, full⟩ := ((Lift.mapsOnto_raise pole).trans N.splits x).trans N.splits
-    ((Lift.exists_onto R deep J.big I.taut J.taut f (fun a => (J.onto a).forall.2 fun v => ⟨_, e a v⟩) J.R).imp fun _ => And.left)
-  obtain ⟨G, onto, comm, -⟩ := Weak.Cone.Onto.exists_maps
-    (show ((I.inner.twist cv).cone N.splits cell m).Onto ((J.inner.twist cv).cone N.splits cell m) from { π.onto (h := N.splits) cv cell m (RingHom.id _) rfl (full cell m) with })
-  refine ⟨fun i => (Lift.length_cone_module _ (rows _ i)).trans_ne ENNReal.ofReal_ne_top, ⟨fun b => ModuleCat.ofHom (G _ (rows _ b.2)), fun b b' x i =>
-    ModuleCat.hom_ext (LinearMap.ext (comm (rows _ b.2) (rows _ b'.2) (by simpa using i)))⟩, fun n i => ?_⟩
-  have q := rows _ (Generic.rung (κ := κ) (h := h) i).2; have l := q.add cv
-  have := (ModuleCat.epi_iff_surjective (ModuleCat.ofHom (G _ q))).2 (onto _ _)
-  have same (b : Deg H) (l : Cv b.1) : Interior.rank I.inner b b = Interior.rank J.inner b b := (Inner.Poles.rank_eq pole (.one l)).trans
-    (tendsto_nhds_unique (I.tendsto_row (a := b + u) (l.add (p.isConvex pole))) (by rw [add_assoc, eq]; exact J.tendsto_row l))
-  refine le_of_eq_of_le (congrArg (_ - 2 * ENNReal.toReal ·) (RamanujanBound.imageLength_of_epi (ModuleCat.ofHom (G _ q)))) (sub_nonpos.2 ((add_le_add_left ?_ _).trans (two_mul _).ge))
-  exact (((I.inner.twist cv).dim_module N.splits cell m q).trans ((same _ l).trans ((J.inner.twist cv).dim_module N.splits cell m q).symm)).le
-
 variable (taut : IsTaut M) (reg : IsRegular M) (tied : Ends.IsTied Z k E) (zero : 0 ∈ E) (fin : E.Finite) (room : ∀ e ∈ E, Grand.Limit.IsConvex (t + e).1)
   {R : ∀ a : Deg H, Grand.Limit.IsConvex a.1 → N.Row Λ.L (a + t) (ν a)}
 

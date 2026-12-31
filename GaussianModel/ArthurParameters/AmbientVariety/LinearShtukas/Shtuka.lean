@@ -91,8 +91,6 @@ variable (f : 𝔊.Hom R S) (l : J ≤ J'.comap f.toRingHom) (x y : 𝔊.Linear 
   near := by simpa using map_dvd f.disc.mapMatrix x.near
   frob a b := by simpa [diag_const, mul_apply, f.disc_σ] using f.mem_ideal (x.frob a b) l
 
-theorem map_id : x.map (.of (.id _ _)) le_rfl = x := by simp [map, funext Δ.map_id]; rfl
-
 theorem map_map {J'' : Ideal T} (g : 𝔊.Hom S T) (l' : J' ≤ J''.comap g.toRingHom) (h : 𝔊.Hom R T) (l'') (e : g.toRingHom.comp f.toRingHom = h.toRingHom) :
     (x.map f l).map g l' = x.map h l'' := by
   obtain ⟨_, c⟩ := h; subst e

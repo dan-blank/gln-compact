@@ -21,8 +21,6 @@ theorem exists_excess_inf_eq (T : W.Sub Unit) (s : Finset ι) (X : ι → W.Sub 
   rw [R.spec_map _ (Class.top _), Lax.map_top, excess_eq_rank_sub_rank_inf₂ (R.red T), ← this, Reduced.red, Flag.Map.ofSpec_apply, R.spec.rk_eq]
   ring
 
-theorem excess_reduction_le (R : Reduced W) (X Y : W.Sub Unit) : exc (R.red X) (R.red Y) ≤ exc X Y := R.spec.excess_spec_le X Y
-
 variable [Sheaves W] [Places W] {v : W.Place} {D : PrimeDivisors W Nat.Primes} {p : Nat.Primes}
 
 theorem excess_fibre [Finite ι] (A B : W.Sub ι) : exc ((fibreAt v).spec A) ((fibreAt v).spec B) = exc (val v A) (val v B) :=

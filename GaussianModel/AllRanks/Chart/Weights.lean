@@ -253,9 +253,6 @@ theorem total_weight_mul {N : Window} (U : Chart n N) (F : Coord n → ℝ) (W :
     c.total N (fun B => U.weight F B * W B) = U.E (fun x => F x * W (U.datum.ball x)) c := by
   simp only [E_eq_total, weight, ← Datum.sum_mul_ball, mul_assoc]
 
-theorem weight_ball {N : Window} (U : Chart n N) (W : AtomicBall n N → ℝ) (B) : U.weight (fun x => W (U.datum.ball x)) B = U.ω B * W B :=
-  Datum.sum_mul_ball ..
-
 variable (R) in
 structure IsBounded (U : ∀ i, Chart n (N i)) : Prop where
   size : Bounded R fun i => ((N i).size : ℝ)

@@ -53,16 +53,8 @@ include m l
 
 theorem quot (X) : SlopesGe 0 X (F.K φ ⊓ F.T w) (-b) := (h.4 F m l).quot bot_le
 
-theorem h0_layer (f : Q.Tame ψ) (le : φ ≤ ψ) (m' : b ≤ w') : h0 (F.K ψ ⊓ F.T w) (F.K φ ⊓ F.T w) w' =
-    ht (F.K ψ ⊓ F.T w) - ht (F.K φ ⊓ F.T w) + w' * (rk (F.K φ ⊓ F.T w) - rk (F.K ψ ⊓ F.T w)) :=
-  (h.quot F m l _).h0_eq ⟨F.bundle_kernel_inf_truncation f w, F.bundle_kernel_inf_truncation h.1 w, inf_le_inf_right _ (F.K_anti h.1.profile f.profile le)⟩ (by linarith)
-
 variable {F} {G : Q.Factor} (d : Disjoint F.sites G.sites) (l' : w' ≤ G.width)
 include d l'
-
-theorem rk_D (p : mass φ < w) (m' : b ≤ w') : F.width * G.width * rk (F.D G φ ⊓ F.T w ⊓ G.T w') = (w - mass φ) * (w' - comass φ) - Q.E φ := by
-  rw [mul_assoc, Factor.rk_D_eq d _ _ l', (h.4 F m l).h0_eq (isSubbundlePair_bot (F.bundle_kernel_inf_truncation h.1 w)) (by linarith), ht_bot, rk_bot]
-  linear_combination w' * F.rk_K_T h.1.profile p.le l - F.ht_K_T h.1 p l
 
 theorem uniform : G.Uniform (w' - b) 0 (rk (F.K φ ⊓ F.T w)) (F.D G φ ⊓ F.T w ⊓ G.T w') := fun χ ψ p q le => by
   have r {χ} (p : Profile χ) (le : mass χ ≤ w' - b) : G.width * rk (F.D G φ ⊓ F.T w ⊓ G.T w' ⊓ G.K χ) =

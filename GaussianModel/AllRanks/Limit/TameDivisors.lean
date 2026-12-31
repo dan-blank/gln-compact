@@ -81,28 +81,6 @@ theorem of_dominates (h : ∀ i, Dominates (H i) (u i)) (hH : BoundedSize R H) (
 
 theorem of_convex (h : ∀ i, IsConvex (u i)) (hu : BoundedSize R u) : BoundedTame R u := .of_dominates (fun i => (h i).dominates) hu hu
 
-theorem of_approx (C : ℕ) (h : ∀ K : ℕ, ∃ M, ∀ i, ∀ S ≥ M * big (R i), 1 ≤ S → ∃ v, DominatedSizeLE v (M * S ^ C) ∧ SizeLE (fun p => u i p - v p) (M / S ^ K)) :
-    BoundedTame R u := boundedTame_iff.2 fun k => by
-  obtain ⟨M, hM⟩ := h ((C + 1) * k)
-  refine ⟨fun i => big M * big (M * big (R i)) ^ (C + 1), by bounded, fun i J hJ => ?_⟩
-  obtain ⟨j, hj, rfl⟩ : ∃ j, 1 ≤ j ∧ j ^ (C + 1) = J :=
-    ⟨J ^ ((C + 1 : ℕ) : ℝ)⁻¹, Real.one_le_rpow hJ (by positivity), Real.rpow_inv_natCast_pow (by linarith) C.succ_ne_zero⟩
-  have t := one_le_big (M * big (R i))
-  have m := big_pos M
-  have s := one_le_mul_of_one_le_of_one_le t hj
-  obtain ⟨v, a, b⟩ := hM i _ ((le_big _).trans (le_mul_of_one_le_right (big_pos _).le hj)) s
-  refine ⟨v, a.mono ?_, b.mono (div_le_div₀ (by positivity) ((le_big M).trans (le_mul_of_one_le_right m.le (one_le_pow₀ t))) (by positivity) ?_)⟩
-  · rw [mul_assoc, ← mul_pow]; exact mul_le_mul (le_big M) (pow_le_pow_right₀ s C.le_succ) (by positivity) m.le
-  · rw [← pow_mul]; exact pow_le_pow_left₀ (by linarith) (le_mul_of_one_le_left (by linarith) t) _
-
-theorem operation_many {A : ι → Type*} [∀ i, Fintype (A i)] {u : ∀ i, A i → P → ℝ} {M : ι → ℝ} (hw : ∀ i, IsOperation (M i) (u i) (w i))
-    (hM : Bounded R M) (hs : Bounded R fun i => (Fintype.card (A i) : ℝ)) (h : BoundedTame (fun x : Σ i, A i => R x.1) fun x => u x.1 x.2) :
-    BoundedTame R w := boundedTame_iff.2 fun k => by
-  obtain ⟨N, a, -, b⟩ := h.exists_uniform Sigma.fst k
-  have hw' (i) : IsOperation |M i| (u i) (w i) := fun p => (hw i p).imp fun c hc => ⟨fun a => (hc.1 a).trans (le_abs_self _), hc.2⟩
-  exact ⟨fun i => 3 * |M i| * (Fintype.card (A i) * N i), by bounded,
-    fun i => by simpa using (hw' i).tameLE (N := fun _ => N i) (abs_nonneg _) fun a => b ⟨i, a⟩⟩
-
 theorem operation {A : Type*} [Fintype A] {u : A → ι → P → ℝ} {M : ι → ℝ} (hw : ∀ i, IsOperation (M i) (fun a => u a i) (w i))
     (hM : Bounded R M) (h : ∀ a, BoundedTame R (u a)) : BoundedTame R w := boundedTame_iff.2 fun k => by
   choose N a b using fun a => boundedTame_iff.1 (h a) k
@@ -161,9 +139,6 @@ variable {u v H w : P → ℝ}
 @[fun_prop] protected theorem abs (h : Tame u) : Tame fun p => |u p| := h.max h.neg
 @[fun_prop] protected theorem clip (h : Tame u) (h' : Tame v) : Tame fun p => clip (u p) (v p) := h.neg.max (h'.min h)
 @[fun_prop] protected theorem ofReal (h : Tame u) : Tame fun p => (u p : ℂ) := h.fam.ofReal.tame ()
-
-theorem operation {A : Type*} [Fintype A] {u : A → P → ℝ} {M : ℝ} (hw : IsOperation M u w) (h : ∀ a, Tame (u a)) : Tame w :=
-  (BoundedTame.operation (fun _ => hw) (.const M) fun a => (h a).fam).tame ()
 
 end Real
 

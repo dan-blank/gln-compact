@@ -103,21 +103,4 @@ theorem h0_tr (g : G) (a : v.field A) : v.h0 (val v (g • v.pt) A) = v.h0 A := 
   refine mul_left_cancel₀ T.unit_pos.ne' ((v.rk_Γ (Ground.translate_mem m g) ⟨field_tr v g a, PPoint.on _ a o⟩).symm.trans ?_)
   rw [Γ_translate v g m ⟨a, o⟩, v.rk_Γ m ⟨a, o⟩]
 
-theorem smul_pt {g : G} (h : g • v.pt = v.pt) (y : P) : g • y = y := by
-  have k {V : Set G} (n : V ∈ 𝓝 1) : ∃ u ∈ V, u • y = g • y := by
-    obtain ⟨ψ, one, s, -⟩ := exists_profile_nhds n
-    obtain ⟨T, m, w, -⟩ := v.exists_frame (ψ.about y ⊔ ψ.about (g • y)).mass Set.countable_empty
-    have e := val_val v (.refl _) g y (v.field_K m ψ)
-    simp only [h, (isVal v _).2 T m] at e
-    have z := T.K_eq_bot.2 w.le
-    rw [T.K_sup, ← e, inf_idem, T.K_eq_bot, w, ← sub_nonpos, ← Divisor.mass_sub le_sup_left, (Divisor.mass_nonneg _).ge_iff_eq',
-      Divisor.mass_eq_zero, tsub_eq_zero_iff_le] at z
-    obtain ⟨u, p, e⟩ := Divisor.about_pos.1 ((one_pos.trans_eq one.self_of_nhds.symm).trans_le ((ψ.le_about 1 _).trans (le_sup_right.trans z _)))
-    exact ⟨u, s p.ne', by simpa using e⟩
-  obtain ⟨V, n, i⟩ := exists_injOn_smul G P
-  obtain ⟨u, m, e⟩ := k n
-  by_contra z
-  obtain ⟨u', m', e'⟩ := k (inter_mem n (compl_singleton_mem_nhds (x := u) (by rintro rfl; simp [← e] at z)))
-  exact m'.2 (i y m'.1 m (e'.trans e.symm))
-
 end Maass.Values

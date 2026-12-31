@@ -95,12 +95,6 @@ theorem image_ball_gen (z : 0 ≤ θ) : (sub.onMap (𝒜.act fun i => intEmb (F.
   rw [F.act_gen_pow _ s, Hom.onMap_mul, Lin.Map.mul_eq_comp, Lin.Map.image_comp,
     (image_ball_le (𝒜.red_act (.scalar (F.integral_pow F.gen_div_mem s)))).antisymm e, h.image_ball z]
 
-theorem kills_gen (p : 0 < θ) : 𝒜.res.Kills fun i => intEmb (F.p i.1).gen ^ F.low.len θ i :=
-  ⟨F.integral_gen_pow (F.low.short_len θ), by rw [F.act_gen_pow _ (F.low.short_len θ), (h.kills p).2, zero_mul]⟩
-
-theorem invertible_gen (z : 0 ≤ θ) : (fun i : F.scale => intEmb (F.p i.1).gen ^ F.low.len θ i) ∈ invertibles 𝒜.toActs :=
-  ⟨F.integral_gen_pow (F.low.short_len θ), F.act_gen_pow 𝒜.toActs (F.low.short_len θ) ▸ (h.invertible z).2.comp (F.gen_div_unit _ (F.low.short_len θ)).2⟩
-
 end IsLimit
 
 namespace Polys

@@ -43,10 +43,6 @@ theorem IsBundle.tensor (h : IsBundle x c N B) (h' : IsBundle x c' N' B') : IsBu
   · rw [mul_add, pow_add, ← smul_tmul_smul, ← sum, ← sum', sum_tmul, Fintype.sum_prod_type]
     simp only [tmul_sum, smul_tmul_smul, dualDistrib_apply, mul_comm]
 
-theorem IsBundle.of_iso (h : IsBundle x c N B) (i : B ≅ B') : IsBundle x c N B' := isBundle_of fun j =>
-  have ⟨ι, v, φ, le, mem, _, sum⟩ := h j
-  ⟨ι, fun r => i.hom (v r), (φ · ∘ₗ i.inv.hom), le, fun r => i.hom.map_mem (mem r), fun b => by simpa using congrArg i.hom.hom (sum (i.inv b))⟩
-
 theorem IsBundle.pi {κ : Type} [Fintype κ] {B : κ → X.Mod} {N : κ → ℝ} (h : ∀ p, IsBundle x c (N p) (B p)) : IsBundle x c (∑ p, N p) (.pi B) := isBundle_of fun j => by
   classical
   choose ι v φ le mem _ sum using fun p => h p j

@@ -100,7 +100,6 @@ theorem toImage_surjective : Surjective (toImage u).hom := u.hom.surjective_rang
 abbrev modIdealMap (I : Ideal X.A) [X.Homog I] : M.modIdeal I ⟶ N.modIdeal I := quotMap u _ _ (Submodule.smul_top_le_comap_smul_top I u.hom)
 
 theorem mem_sub {m : S} : m ∈ (M.sub S).deg g ↔ m.1 ∈ M.deg g := .rfl
-theorem mem_quot {x : M ⧸ S} : x ∈ (M.quot S).deg g ↔ ∃ m ∈ M.deg g, Submodule.Quotient.mk m = x := .rfl
 theorem mk_mem {m : M} (hm : m ∈ M.deg g) : Submodule.Quotient.mk m ∈ (M.quot S).deg g := ⟨m, hm, rfl⟩
 end
 
@@ -121,7 +120,6 @@ abbrev twistFunctor (g : X.G) : X.Mod ⥤ X.Mod where
 instance : (twistFunctor g).Additive where
 instance : (twistFunctor g).Linear k where
 
-@[simps!] def twistCongr (M : X.Mod) (e : g = h) : M.twist g ≅ M.twist h := isoOf _ _ (.refl _ _) fun _ _ hm => e ▸ hm
 @[simps!] def twistZero (M : X.Mod) : M.twist 0 ≅ M := isoOf _ _ (.refl _ _) fun _ _ hm => M.mem_of_eq hm (add_zero _)
 
 @[simps!] def twistTwist (M : X.Mod) (g h l : X.G) (e : g + h = l := by first | rfl | abel | module) : (M.twist g).twist h ≅ M.twist l :=
@@ -138,9 +136,6 @@ instance : (twistFunctor g).IsEquivalence := (twistEquivalence g).isEquivalence_
 
 instance (S : Submodule X.A M) [M.Homog S] : (M.twist g).Homog S := (M.twist g).homog_of_le fun _ e =>
   M.le_of_homog fun l m hm => e (l - g) m (M.mem_of_eq hm (sub_add_cancel ..).symm)
-
-theorem proj_twist (m : M) : (M.twist g).proj h m = M.proj (h + g) m :=
-  ((M.twist g).proj_comm M (LinearMap.id (R := X.A)) (add_left_injective g) (fun _ _ => id) h m).symm
 
 @[simps] def mulTwist (M : X.Mod) (s : X.Form) (g h : X.G) (e : g + s.deg = h := by first | rfl | abel | module) : M.twist g ⟶ M.twist h :=
   ⟨LinearMap.lsmul X.A M s.val, fun hm => M.smul_mem' s.mem hm (by rw [← e]; abel)⟩
@@ -195,8 +190,6 @@ abbrev piDesc [Fintype ι] (u : ∀ i, F i ⟶ M) : pi F ⟶ M := ∑ i, piProj 
 theorem sum_ext [DecidableEq ι] {u v : sum F ⟶ M} (e : ∀ i, sumIncl F i ≫ u = sumIncl F i ≫ v) : u = v :=
   hom_injective (DirectSum.linearMap_ext _ fun i => congrArg Hom.hom (e i))
 
-@[simps!] def sumIsoPi [Fintype ι] (F : ι → X.Mod) : sum F ≅ pi F :=
-  isoOf _ _ (DirectSum.linearEquivFunOnFintype X.A ι fun i => F i) fun _ _ h => mem_pi.2 (mem_sum.1 h)
 end
 
 end RamanujanBound.Variety.Mod

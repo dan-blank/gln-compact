@@ -18,38 +18,6 @@ theorem exists_unit_off [Consts K F] [Serves K F] {Z : Set Site} {J : Site ↪ S
 theorem le_rank_mul (x y : K) : ‖x‖ + ‖y‖ ≤ 1 + ‖x * y‖ := by
   simpa [Mx.rk_unit, Matrix.mul_apply] using Mx.rk_sylvester (.of fun _ _ : Unit => x) (.of fun _ _ : Unit => y)
 
-theorem isContinuous (L : Flat fun _ => M) (big : X.IsBig H) (thick : AreUniformlyThick tripleUltrafilter.1 fun _ => M) (plain : IsPlain M) (a) : IsContinuous L a := fun b c ε p => by
-  obtain ⟨δ, z, h⟩ := thick a ε p
-  replace h := h.exists.choose_spec
-  have u (t : ℝ) (p : 0 < t) : IsConvex (t • H.1) := (convex P).Convex.smul_mem p.le H.2
-  have vol : 0 < X.vol ((δ / 2) • H.1) := by rw [X.vol_smul H.2 (half_pos z).le]; exact mul_pos (by positivity) big.pos
-  obtain ⟨η, pos, kill⟩ := Y.exists_annihilator (c.add (u _ (half_pos z))) (u _ (half_pos z)) vol (half_pos z)
-  refine ⟨_, half_pos pos, fun y m small => ?_⟩
-  obtain ⟨y, rfl, t⟩ := (mem_wideSec c).1 m
-  obtain ⟨σ, k, null⟩ := exists_slow' (fun _ σ => σ ∈ Y.all.sec (δ • H.1) ∧ 1 - δ ≤ ‖Y.fn σ‖) (fun q σ => ‖y q * Y.fn σ‖)
-    (fun _ => let ⟨σ, m, i, _⟩ := Free.exists_scalar Y (u δ z); ⟨σ, m, by linarith [isUnit_iff_rank.1 (i.map Y.fn)]⟩) fun ε p => by
-      filter_upwards [t.eventually (Y.eventually_fraction c (u _ (half_pos z)) vol (lt_min p (lt_min (half_pos z) (div_pos pos four_pos)))),
-        (tendsto_mk₃ y).eventually_le_const (u := 3 * η / 4) (by linarith)] with q ⟨τ, m, β, n, large, near⟩ l
-      rw [sub_le_comm] at large; simp only [le_min_iff] at large near
-      obtain ⟨s, k, rank, e⟩ := kill β n (by linarith [norm_le_insert (y q * Y.fn τ) (Y.fn β), rank_mul_le_left (y q) (Y.fn τ)])
-      refine ⟨τ * s, ⟨by simpa only [← add_smul, add_halves] using Y.all.mul m k, by rw [map_mul]; linarith [le_rank_mul (Y.fn τ) (Y.fn s)]⟩, ?_⟩
-      grw [← near.1, ← rank_mul_le_left (_ - _) (Y.fn s), sub_mul, ← map_mul, e, map_zero, sub_zero, map_mul, mul_assoc]
-  obtain ⟨o, eq⟩ : ∃ o, a - δ • (convex P).polar H = o := ⟨_, rfl⟩
-  have same : (a - o).1 = δ • H.1 := by rw [← eq, sub_sub_cancel]; rfl
-  have wide := Free.seq_mem (s := σ) (fun q => same.symm ▸ (k q).1 : ∀ q, σ q ∈ Y.all.sec ↑(a - o)) (same ▸ u δ z)
-  have := plain.space
-  have l := Free.le_Rk_of_lim L (ρ := dim M a - ε) (W := (act L a b (mk₃ y)).ker) (fun q => Submodule.fg_range (mul M o a (σ q)).hom) (fun v h => by
-    choose x e using h
-    rw [← funext e, LinearMap.mem_ker, ← act_lim L (same ▸ (k · |>.1)) wide, act_act L wide m, seq_apply, ← RingHom.map_mul, Pi.mul_def, null_iff.2 null]
-    simpa using act_sum L (α := Empty) (b := b) (s := 0) nofun (L.lim o x)) fun x l => .of_forall fun q => by
-      have e := congrArg ENNReal.toReal (Rk.add_of_le (le_top (a := (mul M o a (σ q)).hom.range)) bot_le)
-      rw [ENNReal.toReal_add (Rk_ne_top Module.Finite.fg_top _) (Rk_ne_top (Submodule.fg_range _) _)] at e
-      linarith [e.trans (show _ = dim M a from rfl), le_of_add_le_of_nonneg_right (eq ▸ h δ ⟨z, le_rfl⟩ _ (k q).1 (k q).2 : loss M o a _ ≤ ε) ENNReal.toReal_nonneg]
-  have e := Rk.map_add_ker (act L a b (mk₃ y)) ⊤
-  rw [Submodule.map_top, top_inf_eq, ← ENNReal.ofReal_toReal (Rk_ne_top (X := ⊤) Module.Finite.fg_top _), show (Rk ⊤ ⊥).toReal = _ from tendsto_nhds_unique (L.tendsto_dim a) tendsto_const_nhds] at e
-  refine ENNReal.le_of_add_le_add_right (ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_add_self.trans e.le)) (e.trans_le ?_)
-  grw [← ENNReal.ofReal_le_of_le_toReal l, ← ENNReal.ofReal_add_le, add_sub_cancel]
-
 variable (Y) in
 theorem exists_multiple (c : IsConvex D) (u : IsConvex U) (eff : 0 ≤ U) (big : 0 < X.vol U) (p : 0 < ρ) :
     ∃ m > (0 : ℝ), ∀ η > 0, ∀ᶠ y in Y.nearby D, ∃ τ ∈ Y.all.sec (m • U), ∃ b ∈ Y.all.sec (m • U), 1 - ρ ≤ ‖Y.fn τ‖ ∧ ‖y * Y.fn τ - Y.fn b‖ ≤ η := by

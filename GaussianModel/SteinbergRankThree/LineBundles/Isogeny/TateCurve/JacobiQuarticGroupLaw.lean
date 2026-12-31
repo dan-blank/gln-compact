@@ -20,7 +20,6 @@ omit [Ring R] in @[simp] theorem x_one : P.x 1 = P.x₁ := rfl
 
 @[simp] theorem scale_x (a) : (P.scale c).x a = c * P.x a := by fin_cases a <;> rfl
 @[simp] theorem scale_one : P.scale 1 = P := by ext <;> simp
-theorem add_x (a) : (add t P Q).x a = P.segre Q a 0 := by fin_cases a <;> rfl
 omit [Ring R] [Ring S] in @[simp] theorem map_x (f : R → S) (a) : (P.map f).x a = f (P.x a) := by fin_cases a <;> rfl
 
 theorem scale_map : (P.scale c).map f = (P.map f).scale (f c) := by ext <;> simp

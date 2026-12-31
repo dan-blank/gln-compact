@@ -11,8 +11,6 @@ def powers (B : Subalgebra k S) : Subalgebra k S := adjoin k (.range y ∪ (· ^
 
 theorem pow_mem_powers (h : f ∈ B) : f ^ p ∈ powers p y B := subset_adjoin (.inr ⟨f, h, rfl⟩)
 theorem adjoin_le_powers : adjoin k (.range y) ≤ powers p y B := adjoin_mono Set.subset_union_left
-theorem powers_mono (l : B ≤ C) : powers p y B ≤ powers p y C := adjoin_mono (Set.union_subset_union_right _ (Set.image_mono l))
-
 variable (k y) in
 def Related {n : ℕ} (f : Fin n → S) : Prop := ∃ c : Fin n → S, (∀ i, c i ∈ adjoin k (.range y)) ∧ c ≠ 0 ∧ ∑ i, c i * f i = 0
 

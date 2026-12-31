@@ -220,48 +220,4 @@ structure Maps where
   incl_inert {p : Nat.Primes} {𝔮 : Place E} {v : Place ℚ} : pnorm v = p → pnorm 𝔮 = p.1 ^ 2 → primesAbove E p ⊆ {𝔮} →
     ∃ u ∈ unitsAt E p, incl (primeClass v) = primeClass 𝔮 * u
 
-theorem rat_unique {p} {v w : Place ℚ} (a : v ∈ primesAbove ℚ p) (b : w ∈ primesAbove ℚ p) : v = w :=
-  IsDedekindDomain.HeightOneSpectrum.ext <| Ideal.comap_injective_of_surjective _ (Rat.int_algebraMap_surjective _) <|
-    (Motives.Arithmetic.liesOver p.2 (mem_primesAbove.1 a)).1.symm.trans (Motives.Arithmetic.liesOver p.2 (mem_primesAbove.1 b)).1
-
-theorem nonempty_maps (two : finrank ℚ E = 2) : Nonempty (Maps E) := by
-  obtain ⟨c, n, only, cc, cont, up, rat, ar⟩ := exists_norm two
-  obtain ⟨bar, eb, rb, ub⟩ := exists_class (c : E →+* E)
-  obtain ⟨incl, ei, ri, ui⟩ := exists_class (algebraMap ℚ E)
-  obtain ⟨norm, en⟩ := exists_classMap n cont rat
-  simp only [two, finrank_self, Nat.cast_one, div_one, Nat.cast_ofNat, div_self (two_ne_zero' ℝ), one_mul] at rb ri
-  have pb d : pos (bar d) = pos d := by rw [pos_map, rb, pos_real]
-  have pi d : pos (incl d) = 2 * pos d := by rw [pos_map, ri, pos_real]
-  have comp : ∀ d, incl (norm d) = d * bar d := QuotientGroup.mk_surjective.forall.2 fun x => by
-    rw [en, ei, eb, ← QuotientGroup.mk_mul]; exact congrArg _ (Units.ext (up x))
-  have pn d : pos (norm d) = pos d := by have := pi (norm d); rw [comp, pos_mul, pb] at this; linarith
-  refine ⟨two, bar, norm, incl, QuotientGroup.mk_surjective.forall.2 fun x => ?_, pb, pn, comp, ri, ub,
-    fun _ _ ⟨x, m, e⟩ => ⟨_, adeleMap_mem_level _ m, (eb x).symm.trans (congrArg bar e)⟩, ui, fun p u m => ?_, fun {p 𝔭 𝔮} ne a b => ?_,
-    fun {p 𝔭 v} a b => ?_, fun {p 𝔮 v} a b sub => ?_⟩
-  · have twice : ∀ x, adeleMap₃ (c : E →+* E) (adeleMap₃ (c : E →+* E) x) = x := ext_both (by simp [cc])
-    rw [eb, eb]; exact congrArg _ (Units.ext (twice x))
-  · obtain ⟨x, h, rfl⟩ := mem_unitsAt.1 m
-    refine mem_unitsAt.2 ⟨Units.map n x, ⟨ar _ h.1, (below_surjective (algebraMap ℚ E)).forall.2 fun v => (norm_ev_adeleMap_eq_one_iff _).1 ?_,
-      (below_surjective (algebraMap ℚ E)).forall.2 fun v k => (ev_adeleMap_eq_one_iff _).1 ?_⟩, (en x).symm⟩
-    · simp [up, h.2, norm_ev_adeleMap_eq_one_iff]
-    · rw [Units.coe_map, up, map_mul, h.3 v (by simpa using k), one_mul, ev_adeleMap_eq_one_iff]; exact h.3 _ (by simpa using k)
-  · obtain ⟨g, e⟩ := exists_below two (mem_primesAbove_of_eq b) (mem_primesAbove_of_eq a)
-    obtain rfl | rfl := only g
-    · exact (ne e).elim
-    rw [primeClass, eb]
-    refine exists_unit (mem_primesAbove.1 (mem_primesAbove_of_eq b)) (arch_adeleMap_eq_one _ (arch_primeIdele _)) (fun w k => (ev_adeleMap_eq_one_iff _).2 (ev_primeIdele_ne ?_)) ?_
-    · rintro rfl
-      exact k (e ▸ IsDedekindDomain.HeightOneSpectrum.ext (Ideal.ext fun x => iff_of_eq (congrArg (· ∈ w.asIdeal) (Subtype.ext (cc x).symm))))
-    · rw [← eb, pb, b, ← a]; exact pos_primeClass _
-  · rw [primeClass, en]
-    refine exists_unit (mem_primesAbove.1 (mem_primesAbove_of_eq b)) (ar _ (arch_primeIdele _)) ((below_surjective (algebraMap ℚ E)).forall.2 fun w k => (ev_adeleMap_eq_one_iff _).1 ?_) ?_
-    · replace k : w ∉ primesAbove E p := fun m => k (rat_unique (below_mem.2 m) (mem_primesAbove_of_eq b))
-      rw [Units.coe_map, up, map_mul, ev_primeIdele_ne (ne_of_mem_of_not_mem (mem_primesAbove_of_eq a) k).symm, one_mul, ev_adeleMap_eq_one_iff]
-      exact ev_primeIdele_ne (ne_of_mem_of_not_mem (mem_primesAbove_of_eq a) (mt below_mem.1 k)).symm
-    · rw [← en, pn, b, ← a]; exact pos_primeClass _
-  · rw [primeClass, ei]
-    refine exists_unit (mem_primesAbove.1 (mem_primesAbove_of_pow b)) (arch_adeleMap_eq_one _ (arch_primeIdele _))
-      (fun w k => (ev_adeleMap_eq_one_iff _).2 (ev_primeIdele_ne fun e => k (Finset.mem_singleton.1 (sub (below_mem.1 (e ▸ mem_primesAbove_of_eq a)))))) ?_
-    rw [← ei, pi, ← primeClass]; simp [a, b]
-
 end Maass.Legs.ReciprocityClassField.ClassField

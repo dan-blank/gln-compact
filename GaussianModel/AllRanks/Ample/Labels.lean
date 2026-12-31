@@ -87,8 +87,4 @@ theorem Mem.mul_label (h : S.Mem E') {hE : S.Mem E} {E0} (l : Ord S.R E E') (hf 
   obtain ⟨_, -, -, l⟩ := l.out
   rw [← mul_assoc, mul_div_cancel_of_imp' fun e => by simpa [e] using l i x]
 
-theorem Mem.label_of_le (h : S.Mem E') {hE : S.Mem E} {E0} (h0) (l : Ord S.R E E') (hf : (hE.labels E0).Mem f) : (h.labels h0).Mem f := by
-  refine ⟨hf.1.mono fun i M _ H x e => H x fun e' => e ?_, h.mul_label l hf⟩
-  obtain ⟨_, -, -, l⟩ := l.out
-  simpa [e'] using l i x
 end Grand.Ample.Inner.Regime

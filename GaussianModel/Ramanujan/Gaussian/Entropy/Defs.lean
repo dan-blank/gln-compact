@@ -59,7 +59,5 @@ theorem eq_iff (l : Lens Ω A) {x y} : x = y ↔ l.get x = l.get y ∧ l.rest x 
 
 @[simp] theorem rest_fst_eq_iff {x y : A × B} : fst.rest x = fst.rest y ↔ x.2 = y.2 := by simp [rest_eq_iff, Prod.ext_iff]
 @[simp] theorem rest_snd_eq_iff {x y : A × B} : snd.rest x = snd.rest y ↔ x.1 = y.1 := by simp [rest_eq_iff, Prod.ext_iff]
-theorem perm_trans (l : Lens Ω A) (m : Lens A B) (γ) : (l.trans m).perm γ = l.perm (m.perm γ) := rfl
-
 end Lens
 end RamanujanBound.Entropy

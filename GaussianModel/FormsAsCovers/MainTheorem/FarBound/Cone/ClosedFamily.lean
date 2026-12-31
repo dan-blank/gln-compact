@@ -16,26 +16,6 @@ attribute [local irreducible] length
 variable {K F P G ι : Type} [OpField K] [OpField F] [Consts K F] {Θ : Degrees K F} {A 𝔠 : Subring F} {w q r n a M : ℕ} {x : G → F} {S : Surface K F P} {D₀ D₁ : S.Excess}
   {f s : P → ℝ} {ρ : Reference S r D₀} {W : Word G} {X : Cross S f} {η D e : ℝ}
 
-theorem exists_graded (B : Sheet S r D₁) [h : Variable B.φ] (ext : h.Extends) : ∃ B' : Graded S r D₁ (induced B.φ), B'.rows.u = B.rows.u ∧
-    ∀ n a, B'.rel n a X = graded B.φ fun i => if i < n then X.bot B a a 0 else X.top B 0 := by
-  obtain ⟨L, ext⟩ := ext
-  have len (Z) : length B.V (Submodule.map (into B.φ 0) Z) ⊥ = length B.V Z ⊥ := by
-    rw [Gauge.map_bot, LinearMap.ker_eq_bot.2 (Function.LeftInverse.injective (g := out B.φ 0) fun v => by simp)]
-  have takes {x y Z Z'} (c : y ∘ₗ into B.φ 0 = into B.φ 0 ∘ₗ x) (l : Submodule.map x Z ≤ Z') : (Submodule.map (into B.φ 0) Z).map y ≤ Submodule.map (into B.φ 0) Z' := by
-    rw [← Submodule.map_comp, c, Submodule.map_comp]; exact Submodule.map_mono l
-  refine ⟨⟨⟨fun D => (B.rows.row D).map (into B.φ 0), B.rows.u, B.rows.pos, fun _ _ l => Submodule.map_mono (B.rows.mono l), fun D m s => takes (LinearMap.ext (C_into _)) (B.rows.keeps D m s),
-    fun m => (B.rows.large m).trans (len _).ge, fun m => (len _).trans_le (B.rows.small m), fun a b c => (Submodule.map_mono (B.rows.skoda a b c)).trans (Submodule.map_sup ..).le, fun m => ?_⟩,
-    (into B.φ 0 ∘ₗ out B.φ ·), ?_⟩, rfl, fun n a => iSup_congr fun i => ?_⟩
-  · obtain ⟨x, comm, central, keeps, onto⟩ := B.rows.axes m
-    have eq (i) : L (x i) ∘ₗ into B.φ 0 = into B.φ 0 ∘ₗ x i := (ext _ (central i)).2 0
-    exact ⟨(L <| x ·), fun i j => (comm i j).map L, fun i _ => (ext _ (central i)).1 _, fun i D => takes (eq i) (keeps i D), fun E a b D c =>
-      (Submodule.map_mono (onto E a b D c)).trans_eq (by simp only [Submodule.map_iSup, ← Submodule.map_comp, eq])⟩
-  · rintro m n x D _ ⟨v, -, rfl⟩; by_cases e : m = n <;> simp [var_into, e, -map_pow]
-  have top (D) : (⨆ k : ℕ, (B.rows.row (D + k • X.A)).map (into B.φ 0)).map (induced B.φ (var F ^ i)) = (X.top B D).map (into B.φ i) := by
-    rw [← Submodule.map_iSup, ← Submodule.map_comp]; exact congrArg (Submodule.map · _) (LinearMap.ext fun v => (var_into v).trans (by rw [zero_add]))
-  dsimp only; split_ifs
-  exacts [(Submodule.map_sup ..).trans ((congrArg₂ (· ⊔ ·) (top _) (top _)).trans (Submodule.map_sup ..).symm), top 0]
-
 instance (priority := low) {B : Sheet S r D₁} [Variable B.φ] {N : Type} [AddCommGroup N] [h : Module B.V.R N] : Module (coneOf Θ (square w a X B) n).V.R N := h
 
 theorem Inside.exists_embeds {Y : Lat (degrees (coarse X.degrees (w + 1)) Θ)} {B : Graded S r D₁ Y.φ} (h : Inside n a X η Y B) :

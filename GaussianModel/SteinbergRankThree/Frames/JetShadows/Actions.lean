@@ -68,9 +68,6 @@ theorem abs_acts_sub_le (b : v.field B) (Y Z) : |v.acts E Y A - v.acts E Z B| �
   rw [abs_le, dist_eq_excess_add_excess, dist_eq_excess_add_excess]; constructor <;> linarith [v.acts_le_add e a b Y Z, v.acts_le_add e b a Z Y, exc_nonneg Y Z, exc_nonneg Z Y,
     exc_nonneg A B, exc_nonneg B A]
 
-theorem continuous_acts : Continuous (v.acts E · A) :=
-  (LipschitzWith.mk_one fun Y Z => by simpa [Real.dist_eq] using v.abs_acts_sub_le e a a Y Z).continuous
-
 theorem acts_sup_add_inf (b : v.field B) (Y Z) : v.acts E (Y ⊔ Z) (A ⊔ B) + v.acts E (Y ⊓ Z) (A ⊓ B) ≤ v.acts E Y A + v.acts E Z B := by
   obtain ⟨U, D, oA, oB, y, z⟩ := v.exists_jetEmb_off e A B Y Z
   simp (disch := in_class) only [D.acts_eq, exc]
@@ -155,10 +152,5 @@ theorem acts_preimage {f : Ω.Map κ ι} (c : v.const f.graph) (Y) : v.acts E Y 
 
 theorem acts_comap (f : Mat κ ι) (Y) : v.acts E Y (A.comap f) = v.acts E (Y.map f) A := by
   simpa using v.acts_preimage e a (Class.HasMap.ofMat f) Y
-
-theorem acts_prod {B : Ω.Sub κ} (b : v.field B) (Y Z) : v.acts E (Y.prod Z) (A.prod B) = v.acts E Y A + v.acts E Z B := by
-  obtain ⟨U, D, oA, oB, y, z⟩ := v.exists_jetEmb_off e A B Y Z
-  simp (disch := in_class) only [D.acts_eq]
-  rw [D.emb.map_prod ⟨a, oA⟩ ⟨b, oB⟩, excess_prod₂]
 
 end SteinbergRankThree.Surface.Var

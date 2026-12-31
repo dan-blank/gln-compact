@@ -107,8 +107,6 @@ noncomputable def spot : Spot V (Finset (Fin h)) (Finset (Fin h)) (Finset (Fin h
   acts n := ⟨fun c m => ⟨(X.acts n).mem c m.1, image_le_of_off (X.on_op n _ c) (f.on_source n) (o.disjoint n) (Lin.Map.mem_image.2 ⟨_, m.2, rfl⟩)⟩,
     fun c d m => (X.acts n).comm c d m.1⟩
 
-theorem spot_mul (f : Copy V) (o) : (X.mul f o).spot = X.spot.mul f o := rfl
-
 variable (𝓕 κ) in
 def Tempered : Prop := ∀ a ≤ h, 𝓕.Tempered κ (X.term a).source (X.term a).kernel
 

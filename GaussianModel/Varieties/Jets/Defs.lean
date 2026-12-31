@@ -83,8 +83,6 @@ structure Presents (E : X.Mod) (v : L.V 0 → E) : Prop where
   onto : X.SurjOn .univ (Fintype.linearCombination X.A v)
   exact : X.ExactOn .univ (L.d 0).vecMulLinear (Fintype.linearCombination X.A v)
 
-def Resolves (E : X.Mod) : Prop := (∃ v, L.Presents E v) ∧ ∀ n, L.Exact n
-
 def Frames (B : X.Mod) : Prop := (∃ v, L.tail.Presents B v) ∧ ∀ n, L.Exact n
 
 end Cx
@@ -110,14 +108,7 @@ abbrev outer : Map (X.prod (X.prod Y)) (X.prod Y) := (X.fst _).pair ((X.snd Y).c
 variable (X Y) in
 abbrev inner : Map (X.prod (X.prod Y)) (X.prod X) := (X.fst _).pair ((X.fst Y).comp (X.snd _))
 
-abbrev jetsFst (K : (X.prod Y).Mod) : (X.prod Y).Mod :=
-  (outer X Y).push ((((X.snd (X.prod Y)).pull K).modIdeal (J.map (inner X Y).ring)).twist (a, a, 0))
-
 variable (J : ℕ → Ideal (X.prod X).A) [∀ l, (X.prod X).Homog (J l)]
-
-def smoothing : ℕ → (X.prod X).Mod
-  | 0 => ((X.prod X).O.quot (J 0)).twist (a, a)
-  | l + 1 => jetsFst (J (l + 1)) a (smoothing l)
 
 variable {β : Type} [Fintype β] {a} (b : β → X.deg (a + a))
 
@@ -178,8 +169,6 @@ variable (z : Sizes S)
 abbrev nth (l : ℕ) : Size S := ⟨z.u, z.t l, z.t_pos l, z.le l⟩
 
 variable (X) [e : Embedded X S]
-
-abbrev SmoothingModule (a l : ℕ) : (X.prod X).Mod := smoothing (a • e.unit z.u) (fun i => e.thick (z.t i)) l
 
 variable {X} in
 abbrev Ω {a : ℕ} (m : (z.nth 0).Middle X a) (l : ℕ) : (X.prod X).Mod := syzygy (fun i => e.thick (z.t i)) m.basis l

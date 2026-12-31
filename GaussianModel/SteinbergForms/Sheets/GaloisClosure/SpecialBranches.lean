@@ -43,16 +43,4 @@ theorem exists_section : ∃ (π : Ideles.Idele x.K) (y : _), Ideles.pos (π : I
 variable (first : ∀ {ι : Type} [Finite ι] {X : O.L.Sub ι}, C.N.field X → B.j (B.ξ (C.N.act γ X)) = 𝔊.leg C.N X)
 include first
 
-theorem exists_fixed {P : Power 𝔊.K 𝒦} {F : Fibre P} (off : Off (.range F.pt) Leaf.Roots.up) :
-    ∃ b : B.Branch F, Nonempty b.Grid ∧ b.IsSpecial γ x Subtype.val (fixedFamily c o V) :=
-  let ⟨_, _, pos, follows, h⟩ := exists_section B γ lines fix num
-  (Sheet.Below.exists_special first pos follows F).imp fun _ => .imp_right (h off)
-
-theorem exists_fixed_approach {𝒰 : Ultrafilter I} {Q : I → Power 𝔊.K 𝒦} {F : ∀ i, Fibre (Q i)} {R : I → ℝ} (big : Tendsto R 𝒰 atTop)
-    (circle : ∀ᶠ i in 𝒰, (F i).OnCircle (R i)) (off : ∀ i, Off (.range (F i).pt) Leaf.Roots.up) :
-    ∃ b : ∀ i, B.Branch (F i), (∀ i, (b i).IsSpecial γ x Subtype.val (fixedFamily c o V)) ∧
-      ∃ (W : ValuedProd 𝒰 (fun i => (b i).V.Ω) R) (y : SitedFieldEmbedding E W.K), IsDiagonal 𝓔 B.ξ y ∧ ∀ {ι : Type} [Finite ι] (X : E.Sub ι), y X = W.lim fun i => (b i).emb X :=
-  let ⟨_, _, pos, follows, h⟩ := exists_section B γ lines fix num
-  (Sheet.Below.exists_special_approach first pos follows big circle).imp fun _ => .imp_left fun k i => h (off i) (k i)
-
 end SteinbergForms.Sheets

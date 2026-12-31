@@ -15,8 +15,6 @@ structure Restricts (N : Cover Θ Z) (M : Cover Θ Z') (f : Z →ₜ* Z') : Prop
   pos_eq (u) : Z'.pos (f u) = Z.pos u
   act_eq {ι : Type} [Finite ι] (u) {X : L.Sub ι} : M.field X → M.act (f u) X = N.act u X
 
-theorem Restricts.exp_eq {N : Cover Θ Z} {M : Cover Θ Z'} {f} (h : Restricts N M f) (u) : Z'.exp (f u) = Z.exp u := congrArg Real.exp (h.pos_eq u)
-
 theorem Restricts.periods [Sheaves L] [Places L] {N : Cover Θ Z} {M : Cover Θ Z'} {f} (h : Restricts N M f) {v u} (k : u ∈ N.act.periods v) :
     f u ∈ M.act.periods v := fun _ _ _ m => by rw [h.act_eq u m]; exact k _ _ (h.le m)
 

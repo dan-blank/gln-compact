@@ -44,8 +44,6 @@ theorem Mod.mapH_bijective (h : X.IsoOn .univ f.hom) (i : ℕ) : Bijective (X.ma
 variable (X) (M : Type) [AddCommGroup M] [Module X.A M]
 
 theorem isoOn_toH (S : Set X.Point) : X.IsoOn S (X.toH M) := .mk (.of_null ker_toH.le) (.of_null (X.null_coker_toH M))
-theorem supp_H : X.supp (X.H 0 M) = X.supp M := (X.isoOn_toH M _).supp_eq.symm
-
 variable {X M} in
 theorem Coherent.H (h : X.Coherent M) (i : ℕ) : X.Coherent (X.H i M) := by
   obtain _ | i := i

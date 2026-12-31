@@ -49,14 +49,6 @@ variable (l : q.n < p.n)
 include l
 
 theorem ev_mul (h : X ∈ plane F) (k : X' ∈ plane F) : ev p q (X * X') = ev p q X * ev p q X' := eval_mul (by simpa) (by simp) h k
-theorem ev_mulVar (h : Z ∈ series F) : ev p q (mulVar Z) = p.emb Z := by simp [ev, l, h, Point.emb]
-omit l in theorem ev_map_C (h : Z ∈ series F) : ev p q (Ser.map C Z) = q.emb Z := by simp [ev, h, Point.emb]
-theorem ev_copy (g : Sym) : X ∈ plane F → ev p q (g • X) = g • ev p q X := fun ⟨n, _⟩ => (ev p q).map_smul (n := n) g (by simpa [ev, l])
-theorem ev_apart (h : X ∈ plane F) (k : X ⫫ z) : ev p q X ⫫ z := k.of fun g e => by rw [← ev_copy l g h, e]
-
-theorem ev_val (h : X ∈ Val₂ (-e) (r - e)) : ev p q X ∈ Val (q.n * r - p.n * e) :=
-  Val.mono (Val₂.eval h (by simpa) (by simp)) (le_of_eq (by simp; ring))
-
 end
 
 variable (F G) in
@@ -91,7 +83,6 @@ def Solved (j : Irrep G → ℂ) (K : ℝ) : Prop :=
     𝒟.IsOuter (fun g => (M * ρ.hom g).trace.re) a b Θ → ∀ s, Above s (𝒟.c p q a b) (ev p q (Θ s))
       (fun g => s.sign * (M * ρ.H j (p.n, 1) (q.n, g)).trace.re) (K * p.n)
 
-theorem fibre_apply (a b B) : 𝒟.fibre p a b B = p.emb (𝒟.Y a b B) := rfl
 theorem poles_fibre : (𝒟.fibre p).Poles (p.n * 𝒟.D) := 𝒟.poles.image p.scales
 theorem connected_fibre : (𝒟.fibre p).Connected := 𝒟.connected p
 
@@ -102,12 +93,9 @@ variable {𝒟 p q} in
 theorem c_eq {m} (i : (𝒟.fibre p).IsIso (𝒟.fibre q) m) : 𝒟.c p q = m :=
   (𝒟.connected p).isIso_unique 𝒟.centre (Classical.epsilon_spec ⟨m, i⟩) i
 
-theorem c_self : 𝒟.c p p = (𝒟.fibre p).toLink := c_eq (Cover.isIso _)
-
 variable [𝒟.HasEquivalentFibres]
 
 theorem isIso : (𝒟.fibre p).IsIso (𝒟.fibre q) (𝒟.c p q) := Classical.epsilon_spec (HasEquivalentFibres.out p q)
-theorem c_inv : (𝒟.c p q)⁻¹ = 𝒟.c q p := (c_eq (𝒟.isIso p q).inv).symm
 theorem comp : (𝒟.c p q).Comp (𝒟.c q r) (𝒟.c p r) := c_eq ((𝒟.isIso p q).mul (𝒟.isIso q r)) ▸ (𝒟.isIso p q).comp (𝒟.isIso q r)
 theorem poles_c : (𝒟.c p q).Poles (p.n * 𝒟.D + q.n * 𝒟.D) := (𝒟.isIso p q).poles (𝒟.poles_fibre p) (𝒟.poles_fibre q)
 

@@ -347,11 +347,6 @@ theorem move_oplus {Γ Γ' : Space I} (e : ∀ i, Ω i ≃ Γ i) (e' : ∀ i, Ω
 theorem oplus_comm : (Y.oplus Y').move (Ω' := Ω'.prod Ω) (fun _ => .prodComm _ _) = Y'.oplus Y :=
   ((Y.is_out.oplus Y'.is_out).move _).eq (Y'.is_out.oplus Y.is_out) fun _ => System.oplus_comm ..
 
-theorem oplus_assoc {W : φ.Flag Ω''} :
-    ((Y.oplus Y').oplus W).move (Ω' := Ω.prod (Ω'.prod Ω'')) (fun _ => .prodAssoc _ _ _) = Y.oplus (Y'.oplus W) :=
-  (((Y.is_out.oplus Y'.is_out).oplus W.is_out).move _).eq (Y.is_out.oplus (Y'.is_out.oplus W.is_out))
-    fun i => (φ.S i).oplus_assoc _ _ (φ.exact i) _
-
 theorem oplus_oplus_comm {Γ Γ' : Space I} {W : φ.Flag Γ} {W' : φ.Flag Γ'} :
     ((Y.oplus Y').oplus (W.oplus W')).move (Ω' := (Ω.prod Γ).prod (Ω'.prod Γ')) (fun _ => .prodProdProdComm _ _ _ _) =
       (Y.oplus W).oplus (Y'.oplus W') :=
@@ -373,7 +368,6 @@ theorem oplus_add_oplus : Y.oplus Y' + Z.oplus Z' = (Y + Z).oplus (Y' + Z') :=
 
 @[simp] theorem pair_zero : Y.pair 0 = 0 := (Y.is_out.pair is_zero).unique I.is_zero (by simp)
 @[simp] theorem zero_pair : Flag.pair 0 Y = 0 := by rw [pair_comm, pair_zero]
-theorem pair_self_nonneg (Y : φ.Flag Ω) : 0 ≤ Y.pair Y := by simpa [sqDist₂] using sqDist_nonneg₂ Y 0
 theorem pair_smul_right (h : 0 ≤ a) (Y Z : φ.Flag Ω) : Y.pair (a • Z) = a * Y.pair Z := by rw [pair_comm, pair_smul h, pair_comm]
 
 theorem pair_add_add (Y Z : φ.Flag Ω) : (Y + Z).pair (Y + Z) = Y.pair Y + Z.pair Z + 2 * Y.pair Z :=
@@ -459,10 +453,6 @@ variable {T : Type*} [Plots I T] {Y Z : T → φ.Flag Ω} {Y' : T → φ.Flag Ω
 
 @[fun_prop] theorem internal_oplus (h : Internal Y) (k : Internal Y') : Internal fun x => (Y x).oplus (Y' x) :=
   ⟨fun p => let ⟨y, h⟩ := h.plot p; let ⟨z, k⟩ := k.plot p; ⟨fun i j => (φ.S i).oplus (y i j) (z i j), fun j => (h j).oplus (k j)⟩⟩
-
-theorem internal_move {e : T → ∀ i, Ω i ≃ Ω' i} (h : Internal Y) (k : Indexed e) : Internal fun x => (Y x).move (e x) :=
-  ⟨fun p => let ⟨y, h⟩ := h.plot p; let ⟨g, k⟩ := k.plot p
-    ⟨fun i j => (φ.S i).move (g i j) (y i j), fun j => ((h j).move _).congr ((k j).mono fun i k => by rw [k])⟩⟩
 
 end
 

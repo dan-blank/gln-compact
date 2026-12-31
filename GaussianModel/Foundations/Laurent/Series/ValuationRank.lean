@@ -94,12 +94,6 @@ theorem rk_succ (h : X ∈ Val n) : rk (n + 1) X = ‖coeff n X‖ :=
 
 theorem rk_one (h : X ∈ Val 0) : rk 1 X = ‖coeff 0 X‖ := by simpa using rk_succ (n := 0) (by simpa using h)
 
-theorem rk_C (p : 0 < a) : rk a (C x) = ‖x‖ := le_antisymm (by simpa using rk_le_rank a (C x)) <| by
-  simpa [rk_one] using rk_mono (C x) (show (1 : ℝ) ≤ ⌈a⌉ from mod_cast Int.one_le_ceil_iff.2 p)
-
-theorem rank_idem_le (i : E * E = E) (h : E ∈ Val b) : ‖E‖ ≤ ∑ n ∈ .Icc ⌈b⌉ 0, ‖coeff n E‖ := by
-  simpa [rk_idem i, ← Finset.Ico_add_one_right_eq_Icc] using rk_le_sum_coeff h 1
-
 theorem lipschitzOnWith_coeff (n : ℤ) (a : ℝ) : LipschitzOnWith (n + 1 - ⌈a⌉).toNat (coeff (F := F) n) (Val (F := F) a) :=
   .of_dist_le_mul fun X h Y k => by
     grw [dist_eq_norm, dist_eq_norm, ← map_sub, rank_coeff_le (sub_mem h k) (lt_add_one (n : ℝ)), rk_le_rank]; rfl

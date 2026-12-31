@@ -52,13 +52,6 @@ theorem coe_idele (t) : (D.idele t).1 = D.lift (t.1.1 *ᵥ ![1, 0]) + (1 - D.awa
   have : Continuous fun t => (D.idele t).1 := by simp only [coe_idele]; fun_prop
   exact Units.continuous_iff.2 ⟨this, this.comp continuous_inv⟩
 
-theorem lift_smul (t : Q.ideles) (u) : D.lift (t.1 • u) = (D.idele t).1 * D.lift u := D.adele_ext (by simp [proj_smul]) (by simp)
-
-theorem real_arch_mul (t y) : D.real (arch (D.idele t).1 * y) = t.1.1.map Prod.fst *ᵥ D.real y := by
-  conv_rhs => rw [← D.toGL_idele t, coe_toGL]
-  rw [real_mul]; congr 1
-  exact ((map_times Q (RingHom.fst ℝ (Af ℓ)) _).trans (congrArg _ (funext (D.proj_fst _)))).symm
-
 @[simp] theorem inorm_idele (t) : inorm (D.idele t) = modulus t.1 := by
   let B : Set (Adele F) := Ideles.ev D.place ⁻¹' D.place.adicCompletionIntegers F
   have o : IsOpen B := (Valued.isOpen_valuationSubring _).preimage (Ideles.continuous_ev _)
@@ -135,12 +128,6 @@ theorem toGL_diag {f : Fˣ} (h : D.num a = f) : (D.toGL (Ideles.diag f)).1.1 = (
 
 @[simp] theorem class_diag (f : Fˣ) : (Ideles.diag f : Cl F) = 1 := (QuotientGroup.eq_one_iff _).2 ⟨f, rfl⟩
 
-theorem class_ell (h : t.1.1 = ℓ) : (D.idele t : Cl F) = (D.π : Cl F)⁻¹ := by
-  have : D.idele t * D.π = Ideles.diag (.mk0 (ℓ : F) (NeZero.ne _)) := D.idele_ext (by
-    rw [map_mul, toGL_π, mul_one, toGL_idele]
-    exact Subtype.ext (Units.ext (h.trans (map_natCast (D.mat.comp (algebraMap F _)) ℓ).symm))) (by simp)
-  rw [eq_inv_iff_mul_eq_one, ← QuotientGroup.mk_mul, this, class_diag]
-
 theorem rational_iff : (∃ γ, t.1 = rationalAdelicGL γ) ↔ ∃ f, t = D.toGL (Ideles.diag f) := by
   constructor
   · rintro ⟨γ, h⟩
@@ -198,9 +185,6 @@ theorem proj_site : D.proj (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num
 
 theorem arch_site : arch (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a)) = arch (D.lift (u + t.1 • addr ℓ a)) :=
   (D.proj_eq_iff.1 (by rw [proj_site, proj_lift])).1
-
-theorem ev_site (h : v ≠ D.place) : Ideles.ev v (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a)) = Ideles.ev v (D.lift (u + t.1 • addr ℓ a)) :=
-  (D.proj_eq_iff.1 (by rw [proj_site, proj_lift])).2 v h
 
 theorem norm_site_le : ‖Ideles.ev D.place (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a))‖ ≤ 1 ↔ a ∈ disc ℓ m := by
   have : (0 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).pos

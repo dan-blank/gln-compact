@@ -6,15 +6,6 @@ open NumberField Polynomial Filter
 
 variable (ℓ : ℕ) [hℓ : Fact ℓ.Prime]
 
-def System.trivial (r : ℕ) : System ℓ r where
-  ρ := 1
-  β := 0
-  χ _ := (X - 1) ^ r
-  pure := .of_forall fun p hp => ⟨hp, fun _ => rfl, fun _ => by simp [Matrix.charpoly_one], fun z h => by
-    have := (mem_aroots.1 h).2
-    simp [sub_eq_zero] at this
-    simp [this.1]⟩
-
 theorem Example.cyclotomic_eq {p n : ℕ} (hp : p.Prime) (ne : p ≠ ℓ) {σ : GalQ} {𝔭 : Ideal (𝓞 Qbar)} [𝔭.IsPrime] (m : (p : 𝓞 Qbar) ∈ 𝔭)
     (h : ∀ x, σ • x - x ^ n ∈ 𝔭) : (cyclotomicCharacter Qbar ℓ σ.toRingEquiv).1 = n := by
   refine PadicInt.ext_of_toZModPow.1 fun k => ?_

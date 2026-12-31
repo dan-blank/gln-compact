@@ -15,8 +15,6 @@ theorem Plots.IsPlot.pair {J J'} {p : I.Seq J → X} {q : I.Seq J' → Y} (h : I
 namespace Family
 variable (s : Family X) {f g : X → I.K} {a b ε ε' : I.K} {P Q : X → Prop}
 
-theorem exists_mem : ∃ x, x ∈ s := ⟨_, fun _ => Classical.ofNonempty, rfl⟩
-
 def labels : Family (I.Seq s.J) := ⟨s.J, fun j => j, internal_id.isPlot⟩
 
 def map (k : X → Y) (hk : Internal k := by fun_prop) : Family Y := ⟨s.J, fun j => k (s.val j), hk.plot s.plot⟩
@@ -115,13 +113,6 @@ theorem mean_mono (h : ∀ x ∈ s, f x ≤ g x) (hf : Internal f := by fun_prop
   rw [← sub_nonneg, ← s.mean_sub]
   exact s.mean_nonneg fun x m => sub_nonneg.2 (h x m)
 
-theorem mean_prod (t : Family Y) {F : X × Y → I.K} (h : Internal F := by fun_prop) :
-    (s.prod t).mean F = s.mean fun x => t.mean fun y => F (x, y) :=
-  let ⟨r, e⟩ := h.plot (s.plot_prod t)
-  ((s.prod t).is_expect e).unique (s.is_expect (r := fun i j => 𝔼 k, r i (j, k)) fun j =>
-    t.is_expect (r := fun i k => r i (j i, k)) fun k => e fun i => (j i, k i))
-    (.of_forall fun i => Finset.expect_product .univ .univ (r i))
-
 theorem mean_comm (t : Family Y) {F : X → Y → I.K} (h : (Internal fun z : X × Y => F z.1 z.2) := by fun_prop) :
     (s.mean fun x => t.mean fun y => F x y) = t.mean fun y => s.mean fun x => F x y :=
   let ⟨r, e⟩ := h.plot (s.plot_prod t)
@@ -129,11 +120,6 @@ theorem mean_comm (t : Family Y) {F : X → Y → I.K} (h : (Internal fun z : X 
     t.is_expect (r := fun i k => r i (j i, k)) fun k => e fun i => (j i, k i)).unique
   (t.is_expect (r := fun i k => 𝔼 j, r i (j, k)) fun k =>
     s.is_expect (r := fun i j => r i (j, k i)) fun j => e fun i => (j i, k i)) (.of_forall fun _ => Finset.expect_comm ..)
-
-theorem sq_mean_le (f : X → I.K) (hf : Internal f := by fun_prop) : s.mean f ^ 2 ≤ s.mean fun x => f x ^ 2 :=
-  let ⟨r, e⟩ := hf.plot s.plot
-  ((s.is_expect e).pow 2).le (s.is_expect (r := fun i j => r i j ^ 2) fun j => (e j).pow 2) <|
-    .of_forall fun i => by simpa using Finset.expect_mul_sq_le_sq_mul_sq .univ (r i) 1
 
 theorem exists_min (f : X → I.K) (hf : Internal f := by fun_prop) : ∃ x ∈ s, ∀ y ∈ s, f x ≤ f y := by
   obtain ⟨r, e⟩ := hf.plot s.plot

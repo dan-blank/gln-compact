@@ -69,12 +69,4 @@ def Choices.lower (C : Choices G) : C.total.Lower C.top (· ∘ C.place 0) :=
   (((((((C.atlases.above.over.hom 0).lower.trans C.square.toLine.lower).trans (Model.toLine _).lower).trans (Model.toLine _).lower).trans (Model.toLine _).lower).trans
     (Model.toLine _).lower).trans (Model.toLine _).lower).trans C.two.line.line.finalBaseChange.toModel.lower
 
-theorem eventually_lower {p : ∀ C : Choices G, C.base.counted.Atlas → Prop} (h : ∀ C : Choices G, ∃ A : C.base.counted.Atlas, ∀ atlases, p { C with atlases } A) :
-    ∀ᶠ C in choices G, ∃ A, p C A ∧ Nonempty (A.model.Lower C.top (C.base.pull · ∘ C.place 0)) := by
-  refine eventually_choices.2 fun X => .of_forall fun k => .of_forall fun o => .of_forall fun N => .of_forall fun ε T => .of_forall fun S => .of_forall fun η => .of_forall fun κ K B => ?_
-  obtain n | ⟨⟨Z⟩⟩ := isEmpty_or_nonempty (Atlases X)
-  · exact .of_forall fun _ => .of_forall fun _ a s => n.elim ⟨_, _, a, s⟩
-  obtain ⟨A, h⟩ := h ⟨X, k, o, N, ε, T, η, κ, S, K, B, Z⟩
-  exact (X.base.eventually_hom A).mono fun _ ⟨f, _⟩ => .of_forall fun _ a s => ⟨A, h _, ⟨f.lower.trans (Choices.lower ⟨X, k, o, N, ε, T, η, κ, S, K, B, _, _, a, s⟩)⟩⟩
-
 end FormsAsCovers.Summit.Main

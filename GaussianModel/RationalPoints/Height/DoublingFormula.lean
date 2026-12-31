@@ -70,15 +70,6 @@ theorem coord_mem (a) : (coord · a) ∈ sections k 2 := by
   · exact binary_le _ (binary_mul t_mem t_mem)
   · simpa using y_mul_mem (k := k) one_mem
 
-theorem eval_mem {A : MvPolynomial (Fin 4) k} (h : A.IsHomogeneous n) : (fun p => MvPolynomial.eval (coord p) A) ∈ sections k (2 * n) := by
-  rw [← MvPolynomial.mem_homogeneousSubmodule, ← MvPolynomial.homogeneousSubmodule_one_pow, MvPolynomial.homogeneousSubmodule_one_eq_span_X] at h
-  induction h using Submodule.pow_induction_on_left' with
-  | algebraMap r => convert smul_mem _ r (binary_le _ (one_mem (k := k))); simp
-  | add a b _ _ _ ha hb => simp only [map_add]; exact add_mem ha hb
-  | mem_mul a ha n b _ hb =>
-    obtain ⟨c, rfl⟩ := (mem_span_range_iff_exists_fun k).1 ha
-    convert sections_mul (n := 2 * n.succ) (sum_mem (t := .univ) fun a _ => smul_mem _ (c a) (coord_mem a)) hb; simp
-
 def HasForms (φ : M k → M k) (n : ℕ) : Prop := ∃ S ∈ binary k (n + 1), ∃ T ∈ binary k (n + 1), ∃ g ∈ binary k (2 * n),
   ∀ p, ∃ c ≠ 0, S p = c * s (φ p) ∧ T p = c * t (φ p) ∧ y p * g p = c ^ 2 * y (φ p)
 

@@ -130,70 +130,8 @@ theorem series_limit {A : Atlas n F} (h : A.WeakAtlasBound y₀) (m) : ∀ᶠ a 
     (by have := s.1.one; have := s.1.small; have := p x.1; have := one_le_bulk x; have := scale_pos j; gcongr; simp)
   exact ⟨k 0, k 1, k 2, k 3⟩
 
-def newtonTerm (V : Forms n) : ℕ → Forms n
-  | 0 => Z 0 V
-  | j + 1 => (scale (j + 1) : ℂ)⁻¹ • (Z (j + 1) V - Z j V)
-
-theorem sum_newtonTerm (V : Forms n) (j) : ∑ i ∈ range (j + 1), (scale i : ℂ) • newtonTerm V i = Z j V := by
-  induction j with
-  | zero => simp [newtonTerm]
-  | succ j i => rw [sum_range_succ, i, newtonTerm, smul_inv_smul₀ (by simp), add_sub_cancel]
-
 theorem enough_finite {P : Set (FormOperator n) → Prop} (p : ∀ᶠ S in enough n, P S) : ∃ S, P S ∧ S.Finite ∧ S ⊆ ops n := by
   obtain ⟨s, f, h⟩ := (hasBasis_iInf_principal_finite _).mem_iff.1 p
   exact ⟨Subtype.val '' s, h (Set.mem_iInter₂.2 fun B m => ⟨B, m, rfl⟩), f.image _, by rintro _ ⟨B, -, rfl⟩; exact B.2⟩
-
-theorem closed_limit {A : Atlas (m + 2) F} (h : A.WeakAtlasBound y₀) : ∀ᶠ a in atTop, ∀ N, ∀ᶠ k in atTop, ∀ {ht : Mat (m + 2) → ℝ} {μ f D b}, IsModerate N ht →
-    (∀ g, 0 < ht g) → HasCharacter μ f → BoundedBy ht f → Reduces A.Γ ht a → Inside A y₀ D → (∀ γ ∈ A.Γ, Fixes γ f) → b ≠ 0 →
-    ∀ U, U = newtonTerm (seed μ k b (W f)) → ∃ ω₀ ω : _ → Jet _, A.Limit D (m + 1) ω ∧ ∀ x ∈ dom _,
-      HasSum (fun j => jetOf x ((scale j : ℂ) • harmonic (U j))) (ω₀ x) ∧
-      HasSum (fun j => jetOf x ((scale j : ℂ) • (U j + d₁ (d₂ (primitive (U j)))))) (ω₀ x + ω x) ∧ (ω₀ x + ω x).2 = 0 := by
-  filter_upwards [series_limit h (m + 1)] with a limit N
-  obtain ⟨S, ⟨limit, sum⟩, fin, s⟩ := enough_finite (limit.and (enough_summable _))
-  obtain ⟨R, q, fin, r⟩ := enough_finite ((fin.eventually_all.2 fun B b => (enough_mem (s b)).and ((enough_primitive (s b)).and
-    (enough_primitive (mul_mem (s b) IsDifferentialOfDegree.both.mem)))).and (eventually_all.2 fun k => enough_geometric (isDifferentialOfDegree_partOp k).mem))
-  filter_upwards [fin.eventually_all.2 fun B b => converges (r b) N 1] with k c ht μ f D b mod p ch bd red ins fix z U e
-  have i := isInput_W mod ch bd
-  have y := i.ready mod (isCompact_singleton (x := b)) (by simpa) k
-  replace c (B m) := c B m mod.isWeight _ y.d₁ y.d₂
-  have grows {B : FormOperator (m + 2)} {V : ℕ → ({b} : Set ℂ) → Forms _} (h : Grows (fun x => ht x.1) (-(1 : ℕ)) fun j b => B (V j b)) :
-      B ∈ under (fun j g => scale j * ht g) (V · ⟨b, rfl⟩) := fun M => (h M).imp fun C l j => by simpa [scale, mul_assoc] using l j ⟨b, rfl⟩
-  have u (B) (o : B ∈ R) : B ∈ under (fun _ => ht) U := fun M => by
-    obtain ⟨C, l⟩ := made_tame mod.isWeight (Z_made 0) y.tame B (r o) M
-    obtain ⟨E, g⟩ := grows (c B o).step M
-    refine ⟨max C (2 * E), fun j x hx s => ?_⟩
-    have := p x.1
-    obtain _ | j := j <;> rw [e, newtonTerm]
-    · replace l := l ⟨b, rfl⟩ x hx s
-      simp only [show ∀ (A : FormOperator (m + 2)) V (i : ({b} : Set ℂ)), each _ A V i = A (V i) from fun _ _ _ => rfl] at l
-      exact l.trans (mul_le_mul_of_nonneg_right (le_max_left ..) this.le)
-    have := scale_pos (j + 1)
-    rw [map_smul, Forms.smul_apply, Pi.smul_apply, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg this.le]
-    grw [g j x hx s, ← le_max_right]; simp only [← scale_succ j]; exact le_of_eq (by field_simp)
-  have l (j) : U j ∈ leafForms _ (2 * (m + 1)) := by
-    have := Z_leaf (i.seed_leaf k z)
-    obtain _ | j := j <;> rw [e, newtonTerm]; exacts [this 0, Submodule.smul_mem _ _ (sub_mem (this _) (this _))]
-  have hv (B b) := ((q.1 B b).2.1 mod u).2
-  have v (B) (b : B ∈ S) : B ∈ under (fun _ => ht) fun j => U j + d₁ (d₂ (primitive (U j))) - harmonic (U j) := fun M => by
-    obtain ⟨C, k⟩ := u B (q.1 B b).1 M; obtain ⟨E, l⟩ := ((q.1 B b).2.2 mod u).1 M; obtain ⟨G, o⟩ := hv B b M
-    exact ⟨C + E + G, fun j x hx s => by simpa [add_mul] using norm_sub_le_of_le (norm_add_le_of_le (k j x hx s) (l j x hx s)) (o j x hx s)⟩
-  refine ⟨fun x => ∑' j, jetOf x ((scale j : ℂ) • harmonic (U j)), _, limit p red ins fix v (fun j => ?_) (fun j γ z => ?_) fun j => dil_primitive (l j), fun x hx => ?_⟩
-  · have t {V} (v : V ∈ leafForms (m + 2) (2 * m)) : d₁ (d₂ V) ∈ leafForms _ (2 * (m + 1)) :=
-      ⟨made_isLeafForm (B := d₁ * d₂) d_one_mul_d_two_mem_generated v.1, (IsDegree.d₂ v.2).d₁⟩
-    unfold primitive harmonic
-    exact sub_mem (add_mem (l j) (t ((solve_projective _).leaf (etaPow_leaf m)))) ((berezinMean_projective _ _).leaf (etaPow_leaf _))
-  · have t {B : FormOperator (m + 2)} (c : Commute (right γ) B) (V) : right γ (B V) = B (right γ V) := LinearMap.congr_fun c V
-    have : right γ (U j) = U j := by
-      obtain _ | j := j <;> simp only [e, newtonTerm, map_smul, map_sub, t (right_made γ (Z_made _)), t (right_seed ..), z.right W_nice]
-    simp only [map_sub, map_add, t (right_ops γ d₁_mem), t (right_ops γ d₂_mem), right_primitive, this]
-  have a := (sum mod.nonneg hv x hx).hasSum
-  have t := a.add (sum mod.nonneg v x hx).hasSum
-  simp only [← map_add, ← smul_add, add_sub_cancel] at t
-  have zero (k) {V : ℕ → Forms _} (h : ∀ B ∈ R, B ∈ under (fun j g => scale j * ht g) V) : Tendsto (fun j => partOp k (V j) x) atTop (𝓝 0) :=
-    (q.2 k mod.nonneg h x hx).elim fun C l => squeeze_zero_norm l (hasSum_scale.summable.mul_left C).tendsto_atTop_zero
-  refine ⟨a, t, tendsto_nhds_unique (t.tendsto_sum_nat.comp (tendsto_add_atTop_nat 1)).snd_nhds (((zero 0 fun B o => grows (c B o).d₁).prodMk_nhds
-    ((zero 0 fun B o => grows (c B o).d₂).prodMk_nhds (zero 1 fun B o => grows (c B o).d₂))).congr fun j => ?_)⟩
-  simp only [Function.comp, ← map_sum, smul_add, sum_add_distrib, e, sum_newtonTerm]
-  simp [jetOf, partOp, d₂_d₁_apply]
 
 end FormsAsCovers.Infinity.Thom

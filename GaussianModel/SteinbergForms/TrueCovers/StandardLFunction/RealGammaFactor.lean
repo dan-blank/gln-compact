@@ -51,9 +51,6 @@ theorem corner_apply (A i j) : corner.emb A i j = ofReal (A i j) := rfl
 theorem trace_corner (A) : (corner.emb A).trace = ofReal A.trace := (map_sum ofReal A.diag _).symm
 theorem det_corner (x) : (corner.mat x).det = toReal x.det := (RingHom.map_det ..).symm
 
-theorem ev_corner (v y) : ev v (det (corner.unit y)).1 = 1 := by
-  rw [val_det, ← det_mat, Corner.val_unit, map_add, show mat v (corner.emb _) = 0 from rfl]; simp
-
 variable {S : Finset (Place F)} {P Q : ℕ} {γ : Inf → ℂ} {φ : AdelicMatricesˣ → ℂ} {e : Fin n → ℂ} {s : ℂ}
 
 def spread : Matrix (Fin n) (Fin n) ℝ →L[ℝ] Inf :=
@@ -104,37 +101,6 @@ theorem bump : corner.IsBump (deep S P γ) :=
 variable (l : IsLevel S P Q)
 include l
 
-theorem size_det {g} (c : g ∈ core S) (z : deep S P γ g ≠ 0) : size g = (corner.mat g).det :=
-  (inorm_unit (l.units (z := det g) (fun _ => norm_core c) (l.near z)).1).trans (by rw [val_det, ← det_corner, abs_of_pos (h.3 _ (mem_gather z))])
-
-theorem entire {α x} (f : IsForm S α φ) (ne : ∫ g in core S, term (deep S P γ) (fun g => φ (x * g)) s g ≠ 0) :
-    ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, 1 < s.re → L s = euler S α s := by
-  refine exists_entire (σ := n + 1) (fun _ => differentiableAt_euler f.norm) (by positivity) fun z => ?_
-  let β (u) := γ u * Complex.exp (Real.log (gather u).det * (s - z))
-  have smooth : ContDiff ℝ (⊤ : ℕ∞) fun u => (gather u).det := by
-    simp only [Matrix.det_apply']
-    exact .sum fun σ _ => contDiff_const.mul (contDiff_prod fun i _ =>
-      (line.symm.toLinearMap.toContinuousLinearMap.contDiff.comp (contDiff_apply ℝ _ (σ i, i))).add contDiff_const)
-  have k : IsCap β := ⟨contDiff_iff_contDiffAt.2 fun u => (em (u ∈ tsupport γ)).elim
-    (fun m => h.1.contDiffAt.mul ((Complex.ofRealCLM.contDiff.comp_contDiffAt u (smooth.contDiffAt.log (h.3 _ ⟨u, m, rfl⟩).ne')).mul contDiffAt_const).cexp)
-    fun m => (contDiffAt_const (c := 0)).congr_of_eventuallyEq ((notMem_tsupport_iff_eventuallyEq.1 m).mono fun _ e => mul_eq_zero_of_left e _),
-      h.2.mul_right, fun A m => h.3 A (Set.image_mono tsupport_mul_subset_left m)⟩
-  have b := l.balanced k.schwartz
-  have o := (isOpen_core S).measurableSet
-  refine ⟨_, fun s => ∫ g in core S, term (deep S P β) (fun g => φ (x * g)) s g, differentiable_zeta f.1 b x, ?_, Eq.trans_ne (setIntegral_congr_fun o fun g c => ?_) ne,
-    fun s p => (zeta_eq f.1 b x p).trans (f.euler_direct p x b.1 l.usual)⟩
-  · obtain ⟨r, p, le⟩ := (k.2.image continuous_gather).exists_forall_le' continuous_id.matrix_det.continuousOn k.3
-    have zero (s) : ∀ g ∈ (core S : Set AdelicMatricesˣ) \ (core S ∩ size ⁻¹' .Ici r), term (deep S P β) (fun g => φ (x * g)) s g = 0 := fun g i =>
-      mul_eq_zero_of_left (not_not.1 fun t => i.2 ⟨i.1, (le _ (mem_gather t)).trans (k.size_det l i.1 t).ge⟩) _
-    simp only [fun s => setIntegral_eq_of_subset_of_forall_sdiff_eq_zero (μ := volume) o Set.inter_subset_left (zero s)]
-    exact (f.direct b.1 x).entire (o.inter (continuous_size.measurable measurableSet_Ici)) p fun _ => And.right
-  have : deep S P β g = deep S P γ g * Complex.exp (Real.log (corner.mat g).det * (s - z)) := by
-    simp only [test, base, β, gather_infinite]; split <;> ring
-  rw [term, this, mul_assoc]
-  refine mul_eq_mul_left_iff.2 (or_iff_not_imp_right.2 fun t => ?_)
-  rw [← h.size_det l c t, Complex.ofReal_log (size_pos g).le, ← Complex.cpow_def_of_ne_zero (mod_cast (size_pos g).ne'), mul_left_comm,
-    ← Complex.cpow_add _ _ (mod_cast (size_pos g).ne'), ← add_assoc, sub_add_cancel]
-
 theorem transform_next (ξ) : transform (deep S P (cayleyAt spread γ)) ξ = (-(2 * Real.pi * Complex.I)) ^ n * toReal ξ.det * transform (deep S P γ) ξ := by
   have i {γ} (h : IsCap γ) : Integrable fun x => deep S P γ x * psi (x * ξ).trace := coords.symm.toHomeomorph.measurableEmbedding.integrable_map_iff.2 <| by
     simpa only [sub_zero] using! Automorphic.Tate.Rapid.integrable ((l.balanced h.schwartz).1.rapid.shift 0 (continuous_mul_const ξ).matrix_trace)
@@ -143,27 +109,6 @@ theorem transform_next (ξ) : transform (deep S P (cayleyAt spread γ)) ξ = (-(
   rw [add_mul, Matrix.trace_add, Automorphic.Tate.coe_psi_add, Matrix.trace_mul_comm (corner.emb A), corner.mul_emb, trace_corner, psi_ofReal, Real.fourierChar_apply,
     Matrix.trace_mul_comm A]
   congr 2; simp; ring
-
-theorem direct (f : IsBounded φ) (k : HasExponents corner.emb φ e) (x) (big : n + 1 < s.re) :
-    ∫ g in core S, term (deep S P (cayleyAt spread γ)) (fun g => φ (x * g)) (s + 1) g = (∏ i, -(s + e i)) * ∫ g in core S, term (deep S P γ) (fun g => φ (x * g)) s g := by
-  have o := (isOpen_core S).measurableSet
-  replace k : HasExponents corner.emb (fun g => φ (x * g)) e := corner.hasExponents_iff.2 fun g => by
-    exact (corner.hasExponents_iff.1 k (x * g)).congr (.of_forall fun A => by simp only [SteinbergForms.Statement.around, mul_assoc])
-  replace k := corner.twist (χ := fun g => (size g : ℂ) ^ (s + m / 2)) k (shifts_norm (s + m / 2)) fun g y => by
-    rw [map_mul, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (size_pos _).le (size_pos _).le,
-      show size (corner.unit y) = _ from inorm_unit fun v => by rw [ev_corner, norm_one], val_det, ← det_corner]
-    simp
-  have same : Set.EqOn (term (deep S P (cayleyAt spread γ)) (fun g => φ (x * g)) (s + 1))
-      (fun g => cayleyAt corner.emb (deep S P γ) g.1 * (inc (corner.mat g).det * (φ (x * g) * (size g : ℂ) ^ (s + m / 2)))) (core S) := fun g c => by
-    rw [cayleyAt_deep]
-    refine mul_eq_mul_left_iff.2 (or_iff_not_imp_right.2 fun z => ?_)
-    rw [← h.next.size_det l c z, inc_real, add_right_comm, Complex.cpow_add _ 1 (mod_cast (size_pos g).ne'), Complex.cpow_one]; ring
-  rw [setIntegral_congr_fun o same, corner.integral_cayleyAt o (fun y => mem_core.2 fun v _ => ?_) h.bump k
-    ((f.direct (l.balanced h.schwartz).1 x).integrable big).integrableOn
-    (((f.direct (l.balanced h.next.schwartz).1 x).integrable (big.trans (by simp))).integrableOn.congr_fun same o)]
-  · exact congrArg (· * _) (Finset.prod_congr rfl fun i _ => by push_cast; ring)
-  rw [show comp v (corner.unit y) = 1 from Units.ext (by rw [val_comp, Corner.val_unit, map_add, show mat v (corner.emb _) = 0 from rfl]; simp)]
-  exact one_mem _
 
 theorem dual : ∃ c ≠ (0 : ℂ), ∀ φ s, ∫ g in core S, term (transform (deep S P (cayleyAt spread (cayleyAt spread γ)))) φ s g =
     c * ∫ g in core S, term (transform (deep S P γ)) φ (s + 2) g := by
@@ -180,67 +125,6 @@ theorem dual : ∃ c ≠ (0 : ℂ), ∀ φ s, ∫ g in core S, term (transform (
     Complex.ofReal_pow, Complex.ofReal_mul]
   field_simp
 
-open FiniteCoverTheory.Forms Automorphic.Standard in
-theorem steps {α x} (f : IsForm S α φ) (k : HasExponents corner.emb φ e) (ne : ∫ g in core S, term (deep S P γ) (fun g => φ (x * g)) (n + 2) g ≠ 0)
-    {L : ℂ → ℂ} (d : Differentiable ℂ L) (val : ∀ s : ℂ, n + 1 < s.re → L s = Analysis.Standard.euler S α s) : Steps L (stepPoly (Finset.univ.val.map (-e ·))) := by
-  have b := l.balanced h.schwartz
-  have b' := l.balanced h.next.next.schwartz
-  have Z := differentiable_zeta f.1 b x
-  have Z' := differentiable_zeta f.1 b' x
-  have M := differentiable_mirror d
-  have big : n + 1 < (n + 2 : ℂ).re := by simp
-  obtain ⟨c, z, dual⟩ := h.dual l
-  have A := eq_of_large (a := fun s => zeta (deep S P (cayleyAt spread (cayleyAt spread γ))) φ x (s + 1 + 1) * L s)
-    (b := fun s => (stepPoly (Finset.univ.val.map (-e ·))).eval (s + 1 + 1) * (zeta (deep S P γ) φ x s * L (s + 1 + 1))) (by fun_prop) (by fun_prop) (σ := n + 1) fun s p => by
-      have q : n + 1 < (s + 1).re := p.trans (by simp)
-      have r : n + 1 < (s + 1 + 1).re := q.trans (by simp)
-      have : (stepPoly (Finset.univ.val.map (-e ·))).eval (s + 1 + 1) = (∏ i, -(s + 1 + e i)) * ∏ i, -(s + e i) := by
-        rw [stepPoly, Multiset.map_map, Finset.prod_map_val, Polynomial.eval_prod, ← Finset.prod_mul_distrib]
-        exact Finset.prod_congr rfl fun i _ => by simp; ring
-      rw [zeta_eq f.1 b' x r, zeta_eq f.1 b x p, f.euler_direct r x b'.1 l.usual, f.euler_direct p x b.1 l.usual, h.next.direct l f.1 k x q, h.direct l f.1 k x p,
-        val _ p, val _ r, this]
-      ring
-  have B := eq_of_large (a := fun s => zeta (deep S P (cayleyAt spread (cayleyAt spread γ))) φ x (1 - s) * mirror L (1 - (s + 2)))
-    (b := fun s => c * (zeta (deep S P γ) φ x (1 - (s + 2)) * mirror L (1 - s))) (by fun_prop) (by fun_prop) (σ := n + 1) fun s p => by
-      have r : n + 1 < (s + 2).re := p.trans (by simp)
-      have e {s : ℂ} (p : n + 1 < s.re) : mirror L (1 - s) = Analysis.Standard.euler S α⁻¹ s := by
-        simp only [mirror, map_sub, map_one, sub_sub_cancel]
-        rw [val (conj s) p, ← euler_inv f.norm, Complex.conj_conj]
-      rw [zeta_one_sub f.1 b' x p, zeta_one_sub f.1 b x r, f.euler_dual p x b'.1 (l.usual.transform l.different),
-        f.euler_dual r x b.1 (l.usual.transform l.different), dual, e p, e r]
-      ring
-  have E : Entire (zeta (deep S P γ) φ x) := ⟨Z, n + 2, by
-    rw [zeta_eq f.1 b x big, f.euler_direct big x b.1 l.usual]; exact mul_ne_zero (Complex.exp_ne_zero _) ne⟩
-  refine .of_const ⟨d, _, (val _ big).trans_ne (Complex.exp_ne_zero _)⟩ (monic_stepPoly _) z ?_
-  simp only [← sub_eq_zero (a := _ * c)]
-  refine E.shift.cancel (by fun_prop) fun s => ?_
-  have a := A (s - 2)
-  have b := B (1 - s)
-  rw [show s - 2 + 1 + 1 = s by ring] at a
-  rw [sub_sub_cancel, show 1 - (1 - s + 2) = s - 2 by ring] at b
-  linear_combination mirror L (s - 2) * a - L (s - 2) * b
-
 end IsCap
-
-open FiniteCoverTheory.Forms SteinbergRankThree.Statement in
-theorem IsForm.steps {α x} (f : IsForm S α φ) (ne : φ x ≠ 0) (k : HasExponents corner.emb φ e) : ∃ δ > 0, ∀ {P Q χ}, IsLevel S P Q →
-    (∀ v ∈ S, ‖(Q : v.adicCompletion F)‖ < δ) → (∀ v ∉ S, charAt v χ ≠ 0) → IsDeep P χ → ∃ L, Steps L (stepPoly (Finset.univ.val.map (-e ·))) ∧
-      ∀ s : ℂ, 1 < s.re → L s = Analysis.Standard.euler S (fun v i => charAt v χ * α v i) s := by
-  refine (f.exists_deep ne).imp fun δ narrow => ⟨narrow.1, fun {P Q χ} l small u high => ?_⟩
-  obtain ⟨r, p, pos⟩ := Metric.nhds_basis_closedBall.eventually_iff.1
-    ((continuous_gather.matrix_det.tendsto' 0 1 (by simpa using congr(($(gather_infinite 1)).det))).eventually_const_lt one_pos)
-  let γ : ContDiffBump (0 : Inf) := ⟨_, _, half_pos p, half_lt_self p⟩
-  have cap {γ' : Inf → ℝ} (c : ContDiff ℝ (⊤ : ℕ∞) γ') (e : ∀ u, γ u = 0 → γ' u = 0) : IsCap (γ' ·) :=
-    have le : Function.support (fun u => (γ' u : ℂ)) ⊆ Function.support γ := fun u => mt fun z => Complex.ofReal_eq_zero.2 (e u z)
-    ⟨Complex.ofRealCLM.contDiff.comp c, γ.hasCompactSupport.mono le, Set.forall_mem_image.2 fun _ m => pos (γ.tsupport_eq.subset (closure_mono le m))⟩
-  obtain ⟨t, -, ne⟩ := narrow.2 l small u high γ (cap γ.contDiff fun _ => id).schwartz (fun _ => γ.nonneg)
-    (γ.one_of_mem_closedBall (Metric.mem_closedBall_self γ.rIn_pos.le))
-  replace cap := cap ((contDiff_gauss (t := t)).mul γ.contDiff) fun _ => mul_eq_zero_of_right _
-  obtain ⟨L, d, val⟩ := cap.entire l (f.twist u) ne
-  refine ⟨L, cap.steps l (f.twist u) ?_ ne d fun s p => val s ((le_add_of_nonneg_left n.cast_nonneg).trans_lt p), val⟩
-  simpa only [add_zero] using corner.twist (χ := fun g => GaussianFoundations.HeckeCharacters₂.pull χ (det g)) k shifts_one fun g y => by
-    rw [map_mul, map_mul, Circle.coe_mul, high (det (corner.unit y)) 0 (fun v => by rw [ev_corner, norm_one])]
-    · simp
-    all_goals intro v; simp only [map_sub, ev_corner, map_one, map_zero, sub_self, norm_zero, norm_nonneg]
 
 end SteinbergForms.Actual.Linear

@@ -13,12 +13,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {H : (conve
 variable (d) [NeZero d] in
 def width (σ q : ℕ) : ℕ := Nat.findGreatest (side d σ · + σ < q) q
 
-variable (d) [NeZero d] in
-def centralRows (σ q : ℕ) : Finset ℕ := Icc (start d σ (width d σ q)) (start d σ (width d σ q) + width d σ q)
-
-theorem eventually_width [NeZero d] (σ N) : ∀ᶠ q in atTop, N ≤ width d σ q :=
-  ((eventually_ge_atTop N).and (eventually_gt_atTop (side d σ N + σ))).mono fun _ h => Nat.le_findGreatest h.1 h.2
-
 variable (W) in
 structure Site where
   p : Presented W

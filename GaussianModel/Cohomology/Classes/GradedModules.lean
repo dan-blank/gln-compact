@@ -196,8 +196,6 @@ def actOn : Λ →ₐ[k] Module.End Y.A (T.obj E.toMod) := actOf (fun r => (T.ma
   (fun r s m => by rw [show E.op (r * s) = E.op s ≫ E.op r by ext; simp, T.map_comp]; rfl)
   fun c m => by rw [show E.op (algebraMap k Λ c) = c • 𝟙 _ by ext; simp, T.map_smul, T.map_id]; rfl
 
-theorem actOn_apply (r : Λ) : E.actOn T r = (T.map (E.op r)).hom := rfl
-
 abbrev apply : Y.Rep Λ := ⟨T.obj E.toMod, E.actOn T, fun r => (T.map (E.op r)).map_mem⟩
 
 variable {E F} in
@@ -273,8 +271,6 @@ instance (V : X.Mod) : (tensorFunctor V).Additive := ⟨Mod.hom_injective (map_a
 instance (V : X.Mod) : (tensorFunctor V).Linear k := ⟨fun _ _ => Mod.hom_injective (ext' fun _ _ => rfl)⟩
 
 abbrev tensor (V : X.Mod) : X.Rep Λ := ⟨E.toMod.tensor V, E.actOn (tensorFunctor V), (E.apply (tensorFunctor V)).act_mem⟩
-
-theorem act_tmul (V : X.Mod) (r : Λ) (m : E) (v : V) : (E.tensor V).act r (m ⊗ₜ v) = E.act r m ⊗ₜ v := rfl
 
 variable {E F} in
 abbrev tensorMap {V W : X.Mod} (u : E ⟶ F) (v : V ⟶ W) : E.tensor V ⟶ F.tensor W := ⟨Mod.tensorMap u.mod v, fun r m =>

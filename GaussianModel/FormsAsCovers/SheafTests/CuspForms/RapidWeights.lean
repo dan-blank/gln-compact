@@ -130,8 +130,6 @@ omit [NeZero n]
 
 theorem value : value N φ (lattice N g) = φ g⁻¹ := value_lattice t.left t.level
 
-theorem value_span {x} (m : x ∈ frames n) : Cusp.value N φ (span N x) = φ ((resEquiv n).symm ⟨Frame.toGL x, m⟩)⁻¹ := by rw [← lattice_toGL m, t.value]
-
 theorem exists_ne (ne : φ g ≠ 0) : ∃ x ∈ frames n, spot (span N x) = -detPos g ∧ Cusp.value N φ (span N x) ≠ 0 := by
   obtain ⟨x, γ, e⟩ := exists_global g⁻¹
   exact ⟨x, mem_frames.2 ⟨_, e⟩, by simpa [← lattice_frame e, lattice_global, t.value, spot_lattice]⟩

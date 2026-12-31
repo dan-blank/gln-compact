@@ -50,7 +50,6 @@ theorem part_mul_mul_e (m : a ∈ A) : G.part (i + 1) * (a * G.e i) = a * G.e i 
 @[simp] theorem gr_zero : G.gr 0 = 0 := by simp [gr]
 @[simp] theorem gr_one : G.gr 1 = G.total := by simp [gr, total]
 theorem gr_add : G.gr (a + b) = G.gr a + G.gr b := by simp [gr, mul_add, add_mul, sum_add_distrib]
-theorem gr_sub : G.gr (a - b) = G.gr a - G.gr b := by simp [gr, mul_sub, sub_mul]
 @[simp] theorem total_mul_gr : G.total * G.gr a = G.gr a := by simp [gr, mul_sum, ← mul_assoc]
 @[simp] theorem gr_mul_total : G.gr a * G.total = G.gr a := by simp [gr, sum_mul, mul_assoc]
 

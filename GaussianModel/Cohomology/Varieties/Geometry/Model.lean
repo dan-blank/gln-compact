@@ -70,19 +70,6 @@ structure Model where
 
 attribute [instance] Model.hom_linear Model.inv_linear
 
-theorem exists_model (f : Map V X.var) [f.Linear] (r : Bijective f.ring) (d : Bijective f.deg) (l : X.var.irr ≤ V.irr.comap f.ring) :
-    ∃ m : X.Model V, m.hom = f := by
-  let φ := AlgEquiv.ofBijective f.alg r
-  let δ := AddEquiv.ofBijective f.deg d
-  let g : Map X.var V := ⟨φ.symm, δ.symm, fun {g a} m => by
-    obtain ⟨g, rfl⟩ := δ.surjective g
-    obtain ⟨a, rfl⟩ := φ.surjective a
-    simpa [← r.1 ((V.O.proj_of_mem m).symm.trans (X.var.O.proj_comm V.O f.ring d.1 (fun _ _ => f.map_mem) g a))] using X.var.O.proj_mem g a,
-    fun a m => Ideal.le_radical (Set.mem_of_eq_of_mem (φ.symm_apply_apply a).symm (Ideal.mem_map_of_mem (φ.symm : V.A →+* X.var.A) (l m)))⟩
-  have : g.Linear := ⟨φ.symm.commutes⟩
-  exact ⟨⟨f, g, Map.ext (RingHom.ext φ.symm_apply_apply) (AddMonoidHom.ext δ.symm_apply_apply),
-    Map.ext (RingHom.ext φ.apply_symm_apply) (AddMonoidHom.ext δ.apply_symm_apply)⟩, rfl⟩
-
 namespace Model
 variable (m : X.Model V) (n : Y.Model W)
 

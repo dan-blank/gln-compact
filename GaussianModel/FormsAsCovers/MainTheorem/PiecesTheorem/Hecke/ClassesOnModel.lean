@@ -38,15 +38,6 @@ theorem sized_euler (am : IsAmple (Y.all.rich H) h) : (sized am).IsTest (fun _ =
 
 def points (N : ℕ) (L : List (P → ℝ)) : Tests.Poly P := (L.map fun υ => .X ((N : ℝ) • (υ ⊔ 0))).prod
 
-omit [Divisors P] in
-theorem isTest_points {T : Sheaves P} {χ} (t : T.IsTest (fun _ => True) 1 χ) (one : 1 ≤ r) (k : ∀ υ ∈ L, T.Dom r ((N : ℝ) • (υ ⊔ 0))) :
-    T.IsTest (fun _ => True) (T.price r ^ L.length) (T.op (points N L) χ) := by
-  induction L with
-  | nil => simpa [points]
-  | cons υ L i =>
-    rw [List.forall_mem_cons] at k
-    rw [points, List.map_cons, List.prod_cons, op_mul, List.length_cons, pow_succ']; exact thick_top.isTest_X (i k.2) one k.1
-
 variable (H d) in
 def polyTest (ξ : Tests.Poly P) (L : List (P → ℝ)) (N : ℕ) : Test H := (N : ℝ) • (.proj 0 ∘ₗ derive H (Cox.const d 0) (ξ * points N L))
 
@@ -56,13 +47,6 @@ theorem value_poly {ξ} (E : Y.Cx H) : value (polyTest d H ξ L N) E = N * (theo
 
 theorem killed_liesOn {g : Deg H} {E : Y.Cx H} (p : 0 ≤ g.1) (k : Killed g E) : (theory H Y).LiesOn g.1 (ob E) :=
   Objects.Kills.liesOn (T := theory H Y) (((Y.all.cox H).killed_ord p).2 k)
-
-theorem res_eq_on (d : D ∈ (whole P).Div) (d' : D' ∈ (whole P).Div) (dG : G ∈ (whole P).Div) (p : 0 ≤ D') (l : D' ≤ D) (e : ∀ p, 0 < G p → D p = D' p) :
-    ∀ᶠ T in (whole P).rich, ∀ ⦃t M⦄, T.Additive (fun N => T.LiesOn G N ∧ T.LiesOn D N) t → T.LiesOn G M → T.res D t M = T.res D' t M := by
-  filter_upwards [Space.eventually_div d, Space.eventually_div d', Space.eventually_inf dG (sub_mem d d')] with T d d' inf t M add on
-  refine res_drop (thick_liesOn G) ⟨d', p⟩ ⟨sub_mem d d', sub_nonneg.2 l⟩ add (fun N a b => ?_) on
-  have z := (inf N a b).mass_eq fun p => not_lt.1 fun q => (lt_inf_iff.1 q).2.ne' (sub_eq_zero.2 (e p (lt_inf_iff.1 q).1))
-  exact add.zero ⟨a, (thick_liesOn _).zero z⟩ z
 
 def slow (u υ : P → ℝ) (L : List (P → ℝ)) : P → ℝ := |u| + ((υ :: L).map abs).sum + u ⊔ (υ ⊔ 0)
 

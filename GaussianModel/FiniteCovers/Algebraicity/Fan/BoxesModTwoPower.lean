@@ -29,11 +29,6 @@ theorem shearDisplacement_le : shearDisplacement S y z ≤ shearDisplacement S y
   unfold shearDisplacement
   linarith [S.dist_oplus_le y y' z z']
 
-variable {S} in
-theorem sway_flag_eq_dist {T : System} (f : S.Hom T) (h : S.Exact) :
-    shearDisplacement T (f.flag y) (f.flag z) = dist (f.flag (S.move slide (S.oplus y z))) (f.flag (S.oplus y z)) := by
-  rw [shearDisplacement, f.flag_move, f.flag_oplus _ _ h]
-
 end Sway
 
 def cells {Ω α : Type} (g : Ω → α) : S.Flag Ω := (S.read (Setoid.ker g) + S.whole Ω (-1))
@@ -69,11 +64,6 @@ theorem high_spec (h : t ≤ n) : IsEquipartitionReading (Setoid.ker (high n t))
 theorem box_eq_chart (h : t ≤ n) : ∃ (q : Fin 2 → Setoid (ZMod (2 ^ n))) (c : Fin 2 → ℝ), IsChart q ∧ box S n t = S.chart q c :=
   have c := (high_spec h).1.isChart
   ⟨_, _, c, by rw [box, cells, S.whole_eq_chart c, Spaces.read, S.chart_add_chart c]⟩
-
-variable {S} in
-theorem flag_box {T : System} (f : S.Hom T) (h : t ≤ n) : f.flag (box S n t) = box T n t := by
-  have c := (high_spec h).1.isChart
-  simp only [box, cells, System.whole_eq_chart _ c, Spaces.read, System.chart_add_chart _ c, f.flag_chart c]
 
 theorem size_box (h : t ≤ n) : ‖box S n t‖ ^ 2 = t * log 2 := by
   obtain ⟨r, e⟩ := high_spec h

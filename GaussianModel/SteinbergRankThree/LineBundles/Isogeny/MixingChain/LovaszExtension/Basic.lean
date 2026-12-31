@@ -88,26 +88,9 @@ omit [Fintype A] in
 
 @[fun_prop] theorem modest_charges (ω : A → Matrix (Fin b) (Fin b) ℤ) : Modest fun s => charge ω s := .pi (modest_charge ω)
 
-theorem integrable_lovasz_charge (e : m ∅ = 0) (u : m .univ = 0) (ω : A → Matrix (Fin b) (Fin b) ℤ) :
-    Integrable (fun s => lovasz m (charge ω s)) (gauss (Fin b ⊕ Fin b)) := ((modest_lovasz e u).comp (modest_charges ω)).integrable
-
 theorem exists_weights [Fintype (Set A)] (ω : A → Matrix (Fin b) (Fin b) ℤ) :
     ∃ p : Set A → ℝ, ∀ m : Set A → ℝ, m ∅ = 0 → m .univ = 0 → ∫ s, lovasz m (charge ω s) ∂gauss _ = ∑ S, p S * m S := by
   classical
   refine ⟨fun S => ∫ s, ∑ a, charge ω s a * gain (Pi.single S 1) (charge ω s) a ∂gauss _, fun m e u => ?_⟩
   simp only [← integral_mul_const]; rw [← integral_finsetSum _ fun _ _ => by modest]; congr with s
   simp only [lovasz_eq e u, sum_mul]; rw [sum_comm]; simp [mul_assoc, ← mul_sum, gain, sub_mul, Pi.single_apply]
-
-omit [Fintype A] in
-theorem integral_charge_sq (ω : A → Matrix (Fin b) (Fin b) ℤ) (a) :
-    ∫ s, charge ω s a ^ 2 ∂gauss (Fin b ⊕ Fin b) = (∑ i, ∑ j, (ω a i j : ℝ) ^ 2) / b ^ 2 := by
-  have p := measurePreserving_sumPiEquivProdPi_symm fun _ : Fin b ⊕ Fin b => gaussianReal 0 1
-  have e (x y : Fin b → ℝ) : charge ω ((MeasurableEquiv.sumPiEquivProdPi fun _ => ℝ).symm (x, y)) a = (fun i => (fun j => (ω a i j : ℝ)) ⬝ᵥ y) ⬝ᵥ x / b := by
-    simp only [charge, dotProduct, sum_mul]; congr! 3 with i - j; exact mul_rotate (x i) _ (y j)
-  rw [← p.integral_comp', integral_prod_symm _ (by exact p.integrable_comp_of_integrable ((modest_charge ω a).pow 2).integrable)]
-  simp only [e, div_pow, integral_div, integral_dot_sq]
-  rw [integral_finsetSum _ fun _ _ => (memLp_dot _).integrable_sq]; simp only [integral_dot_sq]
-
-omit [Fintype A] in
-theorem IsCode.integral_charge_sq {ω : A → Matrix (Fin b) (Fin b) ℤ} (h : IsCode ω) (p : 0 < b) (a) : ∫ s, charge ω s a ^ 2 ∂gauss (Fin b ⊕ Fin b) = 1 := by
-  simp only [GaussianMixingBounds.integral_charge_sq, ← Int.cast_pow, h.sq]; simp [_root_.sq, p.ne']

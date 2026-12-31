@@ -187,10 +187,6 @@ theorem div_form_pow (a : s.val ∉ x.ideal) (n : ℕ) : div x (s ^ n) = n • d
 theorem div_rat (m : x ∈ S) (a : s.val ∉ x.ideal) (b : t.val ∉ x.ideal) (e : s.deg = t.deg) : div x s ≡ div x t [SMOD rat S] :=
   SModEq.sub_mem.2 (Submodule.subset_span ⟨x, m, s, t, e, a, b, rfl⟩)
 
-theorem rat_le_on (u : IsUpperSet S) : rat S ≤ on S := Submodule.span_le.2 <| by
-  rintro _ ⟨x, m, s, t, -, a, b, rfl⟩
-  exact on_mono (sub_mem (div_on_Ici a) (div_on_Ici b)) (u.Ici_subset m)
-
 theorem map_rat [Module ℂ B] {N : Submodule ℂ B} (φ : Cycle X →ₗ[ℂ] B) {z'} (r : z ≡ z' [SMOD rat S])
     (h : ∀ x ∈ S, ∀ s t : X.Form, s.val ∉ x.ideal → t.val ∉ x.ideal → s.deg = t.deg → φ (div x s) ≡ φ (div x t) [SMOD N]) : φ z ≡ φ z' [SMOD N] := by
   simp only [SModEq.sub_mem, ← map_sub] at *

@@ -137,9 +137,6 @@ end Equations
 
 open Equations
 
-theorem pair_jetOp [VComplete F] (h : IsConstBasis K p b) (x y : Point c) (i) : x.pair y (jetOp h φ ψ d i) =
-    x (h.rem ((𝒪.ofConst F).series φ) i) - ∑ l, x (h.rem ((𝒪.ofConst F).series (ψ l)) i) * y (d l) := by simp [jetOp]
-
 theorem jetVector_sub_mem [VComplete F] (h : IsConstBasis K p b) (x y : Point c) :
     y.hom.series (jetVector φ ψ d) - ∑ i, c.series (b i) * C (x.pair y (jetOp h φ ψ d i)) ∈ RIdeal.push x.hom.series K := (isJet_jetOp h).pair x y
 

@@ -108,16 +108,6 @@ theorem emb_eq_of_le (x : invariants j T X) (l : ∀ e : Formula k B Λ ι, e.ga
 
 theorem emb_mem (x : invariants j T X) : invariants j' T' (h.emb X) := by simpa only [invariants_iff, h.gap_emb x] using x
 
-theorem emb_emb [Complete Ω''] (h' : SameCounts j' T' j'' T'') (x : invariants j T X) : h'.emb (h.emb X) = (h.trans h').emb X :=
-  h'.emb_eq_of_le (h.emb_mem x) fun e => by rw [h.gap_emb x, gap_emb _ x]
-
-omit h in
-theorem emb_self [Complete Ω] (h : SameCounts j T j T) (x : invariants j T X) : h.emb X = X := h.emb_eq_of_le x fun _ => le_rfl
-
-theorem range_emb [Complete Ω] : h.emb.range = invariants j' T' :=
-  le_antisymm (h.emb.range_le.2 fun _ _ _ => h.emb_mem) fun _ _ Y y => by
-    simpa only [emb_emb _ _ y, emb_self _ y] using h.emb.range_self (h.symm.emb_mem y)
-
 theorem solCount_emb (P : Layout B Λ) {C : Ω.Sub P.Slots} (c : invariants j T C) :
     solCount P.frame (h.emb C) (P.kernels T') = solCount P.frame C (P.kernels T) := eq_of_forall_dist_le fun ε p => by
   obtain ⟨e, a⟩ := c _ (half_pos p)

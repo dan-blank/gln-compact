@@ -44,8 +44,6 @@ variable {S N} {v : S.Coef N}
 theorem cls_surjective : Surjective (S.cls N) := (S.M N).mkQ_surjective
 theorem cls_eq_zero {x} : S.cls N x = 0 ↔ x ∈ S.M N := Submodule.Quotient.mk_eq_zero _
 theorem smul_cls (g : GalQ) (x) : g • S.cls N x = S.cls N (translate g x) := rfl
-theorem value_cls (σ x) : value σ (S.cls N x) = frac (x σ) := rfl
-
 theorem _root_.GaussianFoundations.Motives.value_smul (σ g : GalQ) (v : S.Coef N) : value σ (g • v) = value (σ * g) v := by
   obtain ⟨x, rfl⟩ := cls_surjective v; rfl
 
@@ -85,8 +83,6 @@ theorem Good.value_term (h : S.Good p) (m : IsFrobMod p σ) (k : ℕ) (a : ℤ) 
 theorem vec_apply (a c) : S.vec N a c = S.translateBasisElement N a • S.term N (S.basisDeg N a) c := rfl
 theorem vec_eq_cls (a) (c : ℚ) : S.vec N a c = S.cls N ((c : ℚ_[ℓ]) • S.basis N a) := rfl
 theorem ofInts_apply (x) : S.ofIntCoords N j x = ∑ a, S.vec N a (x a / ℓ ^ j) := rfl
-
-theorem vec_intCast (a) (x : ℤ) : S.vec N a x = 0 := by rw [vec_apply, term_intCast (S.basisDeg_le N a), smul_zero]
 
 theorem vec_mem (a) (x : ℤ) (j : ℕ) : S.vec N a (x / ℓ ^ j) ∈ S.V N j := (smul_mem_V _).2 (term_mem (S.basisDeg_le N a) x j)
 
@@ -185,9 +181,6 @@ theorem digits_eq_iff {v : S.V N j} {d : Fin (S.rank N) → ℕ → Fin ℓ} : S
   exact Eq.congr_right (ofDigits_congr fun a k l => by simp [l])
 
 @[simp] theorem digits_ofDigits (d h a k) : S.digits N j ⟨S.ofDigits N j d, h⟩ a k = d a k := congrFun₂ (digits_eq_iff.2 rfl) a k
-
-theorem coe_digits_symm (d) : ((S.digits N j).symm d).1 = ∑ a, ∑ k : Fin j, S.vec N a (d a k / ℓ ^ (k.1 + 1)) :=
-  show S.ofDigits N j _ = _ by simp [ofDigits, sum_range]
 
 theorem exists_ofDigits (h : v ∈ S.V N j) : ∃ d, S.ofDigits N j d = v := ⟨_, congrArg Subtype.val ((S.digits N j).symm_apply_apply ⟨v, h⟩)⟩
 

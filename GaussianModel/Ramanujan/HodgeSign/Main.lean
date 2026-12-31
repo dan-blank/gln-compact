@@ -62,13 +62,4 @@ theorem sign {m : ℕ} (dim : ∀ i, (z i).dim = m) (total : X.dim = 2 * m) (pri
 
 end
 
-theorem sign_adelic [C.IsCarrier] [Countable Γ] [IsAdelic Γ Ω] (ν : Measure Ω) [IsProbabilityMeasure ν] [SMulInvariantMeasure Γ Ω ν]
-    {f : ι → (borel ν).Coeff} (ne : ∃ i, (borel ν).mean (f i * star (f i)) ≠ 0) {m : ℕ} (dim : ∀ i, (z i).dim = m) (total : X.dim = 2 * m)
-    (primitive : chern h (∑ i, C.cyc ((borel ν).rep Γ) (z i) (f i)) = 0)
-    (eigen : ∀ j, C.against ((borel ν).rep Γ) (z j) (∑ i, C.cyc ((borel ν).rep Γ) (z i) (f i)) = (μ : ℂ) • f j) : 0 ≤ (-1) ^ m * μ :=
-  have := locallyFinite k p
-  have : C.Smooth := ⟨IsCarrier.smooth⟩
-  have := isLamination_of_adelic p C (borel ν) fun _ => id
-  sign hz smooth ample (ne.imp fun _ n => ⟨_, n⟩) dim total primitive eigen
-
 end RamanujanBound.Sign

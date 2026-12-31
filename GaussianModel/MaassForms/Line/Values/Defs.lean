@@ -25,9 +25,6 @@ def Off (A : Divisor G P) (u : P) : Prop := ∀ᶠ g : G in 𝓝 1, A (g • u) 
 
 def Unmarked (u : P) : Prop := ∀ m ∈ M, Off m.1 u
 
-def Weakens (α : Profile G) (B : Divisor G P) (M M' : Problem k G P) : Prop :=
-  ∀ m' ∈ M', m'.1 ≤ B ∨ ∃ m ∈ M, m.2 ≤ m'.2 ∧ ∃ A, Margin α A m.1 ∧ m'.1 ≤ A + B
-
 def Multiplies : Prop := ∀ (α : Profile G) (D D' : ℝ) (R : Set Site), 0 < D → D < D' → R.Countable →
   ∃ T ∈ C.frames, ∃ T' ∈ C.frames, ∃ (X : Frame k G P) (U : k.Sub Unit), T.width = D ∧ T'.width = D' ∧ X.width = D' - D ∧
     Disjoint T.sites R ∧ Disjoint T'.sites R ∧ Disjoint T.sites T'.sites ∧ X.sites = T'.sites ∧ X.unit = T'.unit ∧ (∀ A, X.K A = X.K 0 ⊓ T'.K A) ∧

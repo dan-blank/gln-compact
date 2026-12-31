@@ -134,10 +134,6 @@ theorem tendsto_likely {f : PrimePlace L → ℝ} (i : ∀ p, Integrable (fun v 
   tendsto_order.2 ⟨fun _ n => .of_forall fun x => n.trans_le (h x), fun ε e => likely_iff.2 <|
     tendsto_nhds_bot_mono' (by simpa using ENNReal.tendsto_ofReal (l.div_const ε)) fun p => by simpa using placesOver_lt_le (i p) (fun _ => h _) e⟩
 
-theorem integrable_dist_val {ι : Type} [Finite ι] (X Y : L.Sub ι) (μ : Measure L.Place) [IsFiniteMeasure μ] :
-    Integrable (fun v => dist (val v X) (val v Y)) μ :=
-  .of_bound (continuous_dist_val X Y).aestronglyMeasurable (dist X Y) (.of_forall fun v => by simpa using (val v).dist_le X Y)
-
 @[fun_prop] theorem measurable_depth : Measurable fun x : PrimePlace L => Real.log x.1 / x.1 * order (D.div x.1) x.2 :=
   measurable_from_prod_countable_right fun p => (measurable_order (D.div p)).const_mul (Real.log p / p)
 

@@ -110,7 +110,4 @@ theorem aeval_mem_prod {σ ι : Type} [Fintype ι] {b : σ → ι} {v : X.points
     .trans (Finset.prod_congr rfl fun i _ => by split_ifs with e <;> simp [hyper, e, Int.toNat_add (forms.nonneg d z _), pow_succ]) Finset.prod_mul_distrib
   rw [this]; simpa using! mul_mem_mul p (mem s)
 
-theorem cellular_space (n) : Cellular (space n) := ⟨∑ i ∈ .range (n + 1), .X ^ i, .of_forall fun _ K _ _ _ => by
-  rw [show (space n).points K = .univ from Set.eq_univ_of_forall fun _ _ => False.elim, Set.ncard_univ, Projectivization.card_of_finrank K _ (n := n + 1) (by simp)]; simp⟩
-
 end Arakelov.Flag

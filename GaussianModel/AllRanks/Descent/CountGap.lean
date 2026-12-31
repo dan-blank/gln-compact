@@ -123,10 +123,6 @@ theorem gap_step (w) (p : 0 < ε) : ∀ᶠ α : Profile G in thin G, ∀ y, (∀
   simp only [Function.comp] at r
   nlinarith [α.mass_nonneg]
 
-theorem isValue_step (w) (u : Line.Unmarked M y) : IsValue C M w y (v.val y (v.markedStep M ⊤ w)) := fun ε p => by
-  have := k.finite.to_subtype
-  filter_upwards [gap_step k w p, u.thin] with α h d using h y d
-
 theorem oscLe_step {α : Profile G} {c : ℝ} (p : 0 < α.mass)
     (h : ∃ᶠ y in far G P, v.Rational y ∧ gap C M w (α.about y) (v.val y (v.markedStep M ⊤ w)) ≤ c) : Maass.Descent.HalfOscillationLe v (v.markedStep M ⊤ w) α c := by
   have := k.finite.to_subtype

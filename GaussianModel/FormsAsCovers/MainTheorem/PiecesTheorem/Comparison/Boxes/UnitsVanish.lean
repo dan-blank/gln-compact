@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Base.UnitsOnBand.Poles
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Base.UnitsOnBand.Main
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Base.EffectiveThetas
 
 noncomputable section

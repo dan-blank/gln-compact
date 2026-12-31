@@ -34,22 +34,6 @@ theorem of_mul (x : 𝓕.Rational X) (y : 𝓕.Rational Y) : U.NefSumLe (of (x.m
   simp only [NefSumLe, smul_add, e]
   exact ⟨fun _ _ => (U.bundle_add _ _).1, fun _ _ => (U.bundle_add _ _).2⟩
 
-theorem of_dominates (v : V3 (U.seq 𝓕).limit) (h : Dominates 𝓕 X Y) (x : 𝓕.Rational X) (y : 𝓕.Rational Y) : U.NefSumLe (of y) (of x) := by
-  intro t _ M m Λ l
-  have F : Boxes 𝓕 := Classical.ofNonempty
-  obtain ⟨N, n, c, c'⟩ := exists_tame v m
-  have o {X} (x : 𝓕.Rational X) := (U.even_pow x t).over
-  have r := n.rational.over
-  rw [bundle_of, bundle_of]
-  grw [(c.mul_left (o y)).hull_le ((o y).mul r) ((o y).mul m.over) l, ← (c'.mul_left (o x)).hull_le ((o x).mul m.over) ((o x).mul r) l]
-  have o {X} (x : 𝓕.Rational X) : (U.seq 𝓕).limit.Over (glue fun k => X ^ ⌊U.u k * t⌋₊ * N k) := (o x).mul r
-  have t₁ {X} (x : 𝓕.Rational X) := proposition_16_2_6 (S := U.seq 𝓕) (fun _ => F) v (o x) l
-  have t₂ {X} (x : 𝓕.Rational X) (η) := tendsto_hull (over_cube (S := U.seq 𝓕) (fun _ => F) (o x) η) l
-  rw [glue_mul, glue_mul]
-  refine le_of_tendsto_of_tendsto (t₁ y) (t₁ x) (eventually_mem_nhdsWithin.mono fun η p => le_of_tendsto_of_tendsto (t₂ y η) (t₂ x η) (n.terms.mono fun k n => ?_))
-  simp only [mul_assoc]
-  exact div_le_div_of_nonneg_right (h.pow x y _ _ (n.mul (F.rational_cube (mul_pos (U.pos k) p).le)) _ ((U.seq 𝓕).mul_pow_card_nonneg_for_price k l)) (pow_pos (U.pos k) _).le
-
 theorem of_small (h : ∀ ε : ℝ≥0, 0 < ε → U.NefSumLe ξ' (ξ + ε • ρ)) : U.NefSumLe ξ' ξ := by
   refine fun t p => .of_small (U.rational_bundle _).over fun δ d => ?_
   have : ∀ᶠ ε : ℝ≥0 in 𝓝 0, ∀ i, t * (ε * degs ρ i) ≤ δ := eventually_all.2 fun i => (Continuous.tendsto' (by fun_prop) 0 0 (by simp)).eventually_le_const d
@@ -104,13 +88,6 @@ theorem of_cls (h : toCl ξ' ≤ toCl ξ) : U.NefSumLe ξ' ξ := by
   · rw [bundle_of]
     exact U.dominates .one (fun _ => (NefSum.rational _ _).over) (fun _ => x.over.pow _) fun k => by
       simpa only [power_smul, mul_one, NNReal.coe_natCast] using ξ.power_pow p (Nat.floor_le (mul_nonneg (U.pos k).le t.coe_nonneg))
-
-theorem of_deg (x : 𝓕.Rational X) (h : ∀ i, 𝓕.deg X i = 0) : U.NefSumLe (of x) 0 := of_cls (by simp [cls_eq_zero h])
-
-theorem mixture {α : Type} [Fintype α] {Y : α → ∀ n, Sys (Ω n)} {p : I → α → ℝ} {q : α → ℝ≥0} (x : 𝓕.Rational X) (y : ∀ j, 𝓕.Rational (Y j))
-    (h : ∀ᶠ n in 𝓕.𝒰, (X n).IsMix (𝓕.const n) (p n) (Y · n)) (t : Tendsto p 𝓕.𝒰 (𝓝 (q ·))) :
-    U.NefSumLe (of x) (∑ j, q j • of (y j)) ∧ U.NefSumLe (∑ j, q j • of (y j)) (of x) := by
-  constructor <;> exact of_cls (by simp [cls_mix y h t])
 
 theorem pieces {C : ℕ → ∀ n, (Ω n).Sub Unit} {A : ∀ n, (Ω n).Sub Unit} {m : ℕ} {q : Fin m → ℝ≥0} (x : 𝓕.Rational fun n => sys (C 0 n) (A n))
     (y : ∀ j : {j // q j ≠ 0}, 𝓕.Rational fun n => sys (C j n) (A n ⊔ C (j + 1) n))

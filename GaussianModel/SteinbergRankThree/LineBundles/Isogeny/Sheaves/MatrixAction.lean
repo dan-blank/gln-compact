@@ -83,17 +83,11 @@ variable {X X'} in
 variable {Y Y'} in
 @[gcongr] theorem comapC_mono (h : Y ≤ Y') : comapC A Y ≤ comapC A Y' := (gcC A).monotone_u h
 
-theorem mapC_sup : mapC A (X ⊔ X') = mapC A X ⊔ mapC A X' := (gcC A).l_sup
-
 theorem comapC_inf : comapC A (Y ⊓ Y') = comapC A Y ⊓ comapC A Y' := (gcC A).u_inf
 
 @[simp] theorem mapC_bot : mapC A (⊥ : K.Sub ι) = ⊥ := (gcC A).l_bot
 
 @[simp] theorem comapC_top : comapC A (⊤ : K.Sub κ) = ⊤ := (gcC A).u_top
-
-theorem mapC_mapC (B : Matrix μ κ ℂ) : mapC B (mapC A X) = mapC (B * A) X := by ext; simp [matAct_mul]
-
-theorem comapC_comapC (B : Matrix μ κ ℂ) (Z : K.Sub μ) : comapC A (comapC B Z) = comapC (B * A) Z := by ext; simp [matAct_mul]
 
 @[simp] theorem mapC_one [DecidableEq ι] : mapC 1 X = X := by ext; simp
 
@@ -110,23 +104,9 @@ theorem comapC_comapC (B : Matrix μ κ ℂ) (Z : K.Sub μ) : comapC A (comapC B
 theorem smul_mem_iff {c : ℂ} (n : c ≠ 0) {v} : c • v ∈ X ↔ v ∈ X :=
   ⟨fun h => by simpa [n] using SMulMemClass.smul_mem c⁻¹ h, SMulMemClass.smul_mem c⟩
 
-theorem comapC_smul {c : ℂ} (n : c ≠ 0) : comapC (c • A) Y = comapC A Y := by ext; simp [matAct_smul, smul_mem_iff _ n]
-
-theorem mapC_smul {c : ℂ} (n : c ≠ 0) : mapC (c • A) X = mapC A X := (gcC _).l_unique (gcC A) fun Y => comapC_smul A Y n
-
 theorem mapC_inf_comapC : mapC A (X ⊓ comapC A Y) = mapC A X ⊓ Y := by ext; simp; grind
 
 theorem mapC_comapC : mapC A (comapC A Y) = mapC A ⊤ ⊓ Y := by simpa using mapC_inf_comapC A ⊤ Y
-
-theorem comapC_mapC : comapC A (mapC A X) = X ⊔ comapC A ⊥ := by
-  refine le_antisymm (fun v h => ?_) (sup_le ((gcC A).le_u_l X) (comapC_mono A bot_le))
-  obtain ⟨u, m, e⟩ := (mem_mapC A).1 ((mem_comapC A).1 h)
-  exact mem_sup.2 ⟨u, m, v - u, by simp [e], by simp⟩
-
-variable {A} in
-theorem mapC_eq_comapC [DecidableEq ι] [DecidableEq κ] {B : Matrix ι κ ℂ} (h : B * A = 1) (k : A * B = 1) : mapC A X = comapC B X := by
-  refine le_antisymm (by simp [mapC_le_iff, comapC_comapC, h]) fun w m => (mem_mapC A).2 ⟨_, (mem_comapC B).1 m, ?_⟩
-  simp [← matAct_mul, k]
 
 end
 
@@ -136,8 +116,6 @@ theorem rk_inf_comapC_add_rk_mapC [Ranked K] (X : K.Sub ι) : rk (X ⊓ comapC A
   linarith
 
 variable [Ranked K] (X X' : K.Sub ι) (Y Y' : K.Sub κ)
-
-theorem rk_mapC_le : rk (mapC A X) ≤ rk X := by simp [← rk_inf_comapC_add_rk_mapC A X]
 
 variable {A X} in
 theorem rk_mapC_eq (h : ∀ v ∈ X, matAct A v = 0 → v = 0) : rk (mapC A X) = rk X := by

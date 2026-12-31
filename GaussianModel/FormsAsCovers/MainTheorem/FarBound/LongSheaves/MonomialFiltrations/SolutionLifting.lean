@@ -63,36 +63,12 @@ theorem nearly_pure_row_inf_le {S : Pairing X} {c : _ → _ → B.cone} {𝓢 : 
   calc _ = 𝓢.G (𝓢.row D' U) ⊥ := by rw [← 𝓢.G.self_inf (𝓢.row D' U) (𝓢.row D ⊤)]; exact (gauge_chain _ inf_le_left).symm
     _ ≤ _ := by grw [h.le, eq, gauge_chain Rk (Submodule.span_mono (R := S.Φᵐᵒᵖ) sub), add_mul, out, ← eq, Wide.le_row h.full, add_assoc]
 
-theorem curry_of_isFree_of_isDeep {J : Type} {l' : Filter J} {S : Pairing X} {c : _ → _ → B.cone} {𝓢 : I × J → S.Scene c} {N : ∀ i, Submodule (𝓢 i).R (𝓢 i).N} (free : S.IsFree)
-    (h : ∀ᶠ n in l, IsDeep (𝓢 := fun j => 𝓢 (n, j)) l' fun j => N (n, j)) :
-    Wide.HasGenericLengths (l.curry l') 𝓢 N ∧ ∀ E : B.cone, Inside (𝓢 := 𝓢) (l.curry l') (fun i => S.spread E (N i)) N :=
-  ⟨fun _ cv _ pos => h.mono fun _ k => Wide.HasGenericLengths.of free k cv pos, fun E _ m => h.mono fun _ k => k.base E m⟩
-
 variable (B H l) in
 def IsNarrow (F : I → P → ℝ) : Prop := 0 ≤ F ∧ ∃ E ∈ B.cone, ∃ θ : I → ℝ, Tendsto θ l (𝓝 0) ∧ ∀ᶠ i in l, F i ≤ θ i • H + E
 
 theorem isNarrow_zero : IsNarrow B H l 0 := ⟨le_rfl, 0, zero_mem _, 0, tendsto_const_nhds, by simp⟩
 
 variable {F : I → P → ℝ} {c : ℝ}
-
-theorem fades_twist {N : I → Native X} {M : ∀ i, (N i).Limit} (L : ∀ i, (native f (M i).host).Limit) {Z} (k : IsBaseLattice (A := (M · |>.host)) H l f Z) (room : HasRoom D H) (exchange_hypotheses : KernelExchangeHypotheses f)
-    (narrow : IsNarrow B H l F) {V : ∀ i, (N i).Sub} {b W : I → P → ℝ} (pos : 0 < c)
-    (h : ∀ᶠ i in l, HasHulls (M i) (V i) ∧ IsConvex (b i) ∧ W i ∈ B.cone ∧ 𝔤 ((M i).hull (V i) (b i + c • H + W i)) (Z i) = 0) :
-    TendsToZero l fun i => 𝔤 ((L i).hull (cover f (M i).host D ((M i).hull (V i) (b i))) (F i + W i)) (limitRow (A := (M · |>.host)) D Z L i) := by
-  obtain ⟨-, E, m, θ, lim, le⟩ := narrow
-  refine fades_limitRow_of_higher_rows (A := (M · |>.host)) L k room m fun x p => tendsto_const_nhds.congr' ?_
-  have t0 := k.pos; have H0 := k.large.nonneg
-  obtain ⟨u, u0, small⟩ := exists_between (lt_min pos (show 0 < x / (2 * t + 1) by positivity))
-  rw [lt_min_iff, lt_div_iff₀ (by positivity)] at small
-  filter_upwards [h, le, lim.eventually_le_const u0] with i ⟨fin, cb, mem, null⟩ le less
-  have cu := isConvex_smul k.convex u; have large := large_smul u0 k.large; have cD := room.convex k.convex
-  have first := (exchange_hypotheses.finite fin cb).wide_le (L i) t0.le cD (isConvex_add₂ (isConvex_add₂ cu (B.convex m)) (B.convex mem)) cu large
-  have second := (exchange_hypotheses.trade fin ⟨cu, isConvex_add₂ cD (isConvex_smul (isConvex_add₂ (isConvex_add₂ cu cu) (B.convex m)) t), cb⟩ large mem).1
-  have third := cover_null f (A := (M i).host) (D := D + x • H + t • E)
-    (null_mono null (LatticeTranslates.spanned_mono (add_le_add (add_le_add le_rfl (smul_le_smul_of_nonneg_right small.1.le H0)) le_rfl)) le_rfl)
-  exact .symm (Gauge.zero_trans _ (null_mono first (LatticeTranslates.spanned_mono (add_le_add (le.trans (add_le_add (smul_le_smul_of_nonneg_right less H0) le_rfl)) le_rfl)) le_rfl)
-    (nonpos_iff_eq_zero.1 (((L i).gauge ..).trans (Gauge.zero_trans _ (null_mono second (cover_mono f (le_of_eq (by module)) le_rfl)
-      (cover_mono f (sub_nonneg.1 ((smul_nonneg (sub_nonneg.2 small.2.le) H0).trans_eq (by module))) le_rfl)) third).le)))
 
 variable {A : I → MatrixSequenceModule X} {Z N : ∀ i, (A i).Sub} (L : ∀ i, (native f (A i)).Limit) (k : IsBaseLattice H l f Z) (room : HasRoom D H)
 

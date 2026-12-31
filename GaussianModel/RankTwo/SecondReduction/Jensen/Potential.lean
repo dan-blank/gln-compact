@@ -41,7 +41,6 @@ theorem Potential.add : Potential p j v U → Potential p j w U' → Potential p
     ⟨_, s.disjSum s', Sum.elim b b', Sum.elim μ μ', Sum.elim l l', c + c', by simpa using ⟨h, h'⟩, by simpa using add_le_add le le',
       fun a => by simp [e, e']; ring⟩
 
-theorem close_nonneg : 0 ≤ close p j a b := by unfold close; positivity
 theorem close_le : close p j a b ≤ j := by simpa [close] using card_filter_le (range j) _
 
 theorem Cong.symm (h : Cong p j a b) : Cong p j b a := by rwa [Cong, p.abv.map_sub]

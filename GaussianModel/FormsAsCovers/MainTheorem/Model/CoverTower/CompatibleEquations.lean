@@ -146,37 +146,4 @@ attribute [instance] Equations.world Equations.sheaves Equations.places
 variable {Fr} (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n))
 include abs true
 
-theorem exists_equations (frob : AreFrobenius Λ Fr) (rank : 2 ≤ frank n) [Countable ι] {C : ι → LieCover Λ} (real : ∀ k, (C k).IsStraight) (S) {Q : BandEquationCondition L n} (usual : Q.IsUsual) :
-    ∃ E : Equations 𝓗 Fr C S, ∀ k {X} (f : (E.surface k).Hom X), ∃ (le : (CoverField.of (C k).cover).field ≤ X.F.field) (u : _ → _), Q (C k).labels (Prod.map id u '' E.larger k) ∧
-      ∀ χ, ∀ H ∈ X.F.sqSizes, H.matrixSizes.Agree Variety.late (InvertibleMatrixClass.emb (FormsAsCovers.Cover.ClassField.sqMap le) <| u χ ·) (X.unit (χ.mapDomain f.index)) := by
-  obtain ⟨L', _, _, _, R₀, isRich_base₂⟩ := Powers.Bands.exists_realisation_rich W
-  choose R ext const using fun k => FormsAsCovers.Cover.Link.exists_smaller R₀ (C k).restricts.choose_spec.1
-  have rich (k) : (Powers.Bands.consts (R k).curve).Rich := by
-    rwa [show Powers.Bands.consts (R k).curve = Powers.Bands.consts R₀.curve by simp only [Powers.Bands.consts, const]]
-  replace true := FormsAsCovers.Cover.isTrue_base true
-  choose leg group using fun k => FormsAsCovers.Cover.group_eq_fixing (n := Graph.base n) abs true (C k).restricts
-  choose ρ down using fun i j => exists_descends (C := C i) (D := C j)
-  choose s both few detects using fun i j l => FormsAsCovers.Cover.exists_shared (n := Graph.base n) (Γ := (C i).labels) (group i ▸ FormsAsCovers.Cover.Link.isHalf (leg i)) (R i) (R j)
-    (ρ i j l) (down i j l).pos_eq fun t => congr(ρ i j l $(real j t).1).symm.trans (((down i j l).q _).trans congr($(real i t).1))
-  choose 𝓜 𝓣 two E u eqs given most using fun k => Summit.Cover.exists_isGoodFor_of_follows (n := n) (R k) (S k) (leg k) (group k)
-    (Summit.Cover.isEven (n := Graph.base n) (R k) (Fast.isOrdinary (n := Graph.base n) abs true) frob (C k).restricts (C k).lie) (rich k) (C k).lie rank 𝓗 <|
-      (Set.countable_iUnion fun j => Set.countable_iUnion fun l => (few k j l).image (profileDivisor (n := Graph.base n) (C k).labels ·)).union <|
-        Set.countable_iUnion fun i => Set.countable_iUnion fun l => (few i k l).image (profileDivisor (n := Graph.base n) (C i).labels · ∘ ρ i k l)
-  choose χ x using fun i j l θ m => given i _ (.inl (Set.mem_iUnion₂.2 ⟨j, l, θ, m, rfl⟩)) (both i j l m).1
-  choose χ' y using fun i j l θ m => given j _ (.inr (Set.mem_iUnion₂.2 ⟨i, l, θ, m, rfl⟩)) (both i j l m).2
-  obtain ⟨p, most, same⟩ := ((eventually_countable_forall.2 fun k => ((most k).and (usual (C k).labels (𝓣 k) (rich k) (eqs k))).filter_mono (congrArg (·.copies) (ext k)).ge).and <|
-    eventually_countable_forall.2 fun i => eventually_countable_forall.2 fun j => eventually_countable_forall.2 fun l => (eventually_countable_ball (few i j l)).2 fun θ m =>
-      ((eqs j).agree_cover (eqs i) (down i j l).1 ((ext i).trans (ext j).symm) ((const i).trans (const j).symm) (rich j) (rich i) (C j).lie (C i).lie (both i j l m).2
-        (both i j l m).1 (y i j l θ m) (x i j l θ m)).filter_mono (congrArg (·.copies) (ext j)).ge).exists
-  obtain ⟨most, asked⟩ := forall_and.1 most
-  choose U cauchy steady most using most
-  let X (k) : Total.Surface L n := ⟨_, 𝓜 k, 𝓣 k, two k, u k p, U k, cauchy k, steady k⟩
-  choose l count follows lim using fun k => FormsAsCovers.Cover.Hartogs.exists_universal 𝓗 (X k)
-  choose G good full bounded using fun k => most k (follows k)
-  exact ⟨⟨L', R, rich, X, fun _ => rfl, _, _, G, good, fun r => (lim _ r).eventually (full _), fun k => (bounded k).1, fun k => (bounded k).2,
-    fun {i j} l => ⟨_, down i j l, (down i j l).le, fun ν mod zero =>
-    detects i j l ν mod fun θ m => zero θ (χ i j l θ m) (χ' i j l θ m) ⟨(both i j l m).1, x i j l θ m⟩
-      (by simpa only [Set.mem_ofPred_eq, (down i j l).profileDivisor_comp θ] using And.intro (both i j l m).2 (y i j l θ m)) (same i j l θ m)⟩⟩,
-    fun k _ f => ⟨f.le, u k p, asked k, f.agrees⟩⟩
-
 end FormsAsCovers.Summit.LieCover

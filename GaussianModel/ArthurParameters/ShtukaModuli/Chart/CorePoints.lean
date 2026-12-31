@@ -19,12 +19,6 @@ structure Lies : Prop where
   core : G.last S.word (S.F.gal m) ∈ G.I (loop 𝔊.k)
   close : ∀ j ≤ w.length, ∃ g, Close G 𝔊 (G.stride * (4 * 𝔖.radius)) ((𝔊.const _ γ)⁻¹ * z.ch j) g ∧ (S.ch m 1 j)⁻¹ * g ∈ G.I (loop 𝔊.k)
 
-theorem lies_path (b : Ball 𝔖) (e : b.γ = γ) {l} (h : Over G 𝔊 b.u w l) (core : G.last S.word (S.F.gal m) ∈ G.I (loop 𝔊.k))
-    (same : ∀ j ≤ w.length, (S.ch m 1 j)⁻¹ * G.chamber (b.u ++ w) (l.map (frob 𝔊)) (b.u.length + j) ∈ G.I (loop 𝔊.k)) : S.Lies γ m (b.path h) :=
-  ⟨core, fun j l => ⟨_, by
-    rw [b.path_chamber, Ball.ch, e, inv_mul_cancel_left]
-    exact (close_chamber ..).mono (Nat.mul_le_mul_left _ (by have := b.le; have := 𝔖.roomy; omega)), same j l⟩⟩
-
 theorem exists_lies (h : (𝔊.const _ γ)⁻¹ * z.ch S.front.length ∈ G.I (𝔊.disc 𝔊.k)) : ∃ m, S.Lies γ m z := by
   have := S.lengths
   have short := 𝔖.short le_rfl

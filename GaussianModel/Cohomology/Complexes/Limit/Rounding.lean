@@ -75,30 +75,4 @@ theorem Lim.tendsto_sub {U : Ultrafilter ι} {π : (∀ i, R i) →ₐ[k] L} [Is
 
 open Neumann.Ultra (alg)
 
-theorem exists_ultra_factor (U : Ultrafilter ι) (φ : ∀ i, R i →ₐ[k] S i) (ψ : ∀ i, Λ →ₐ[k] S i) (h : ∀ r, ∃ a : ∀ i, R i, Tendsto (fun i => ‖ψ i r - φ i (a i)‖) U (𝓝 0)) :
-    ∃ (Φ : _ →ₐ[k] _) (χ : Λ →ₐ[k] _), (∀ r, alg U k (fun i => φ i (r i)) = Φ (alg U k r)) ∧ ∀ r, alg U k (ψ · r) = Φ (χ r) := by
-  let f := (alg U k).comp (AlgHom.pi fun i => (φ i).comp (Pi.evalAlgHom k R i))
-  let p := (Neumann.Ultra.mk U).liftOfSurjective (Neumann.Ultra.mk_surjective U) ⟨f.toRingHom, fun r z => (Neumann.Ultra.mk_eq_mk U (x := fun i => φ i (r i)) (y := 0)).2
-    (by simpa [Neumann.norm_map] using (Neumann.Ultra.mk_eq_mk U (y := 0)).1 (.trans z (map_zero _).symm)) |>.trans (map_zero _)⟩
-  have e r : p (alg U k r) = f r := RingHom.liftOfRightInverse_comp_apply ..
-  let Φ : _ →ₐ[k] _ := ⟨p, fun c => (congrArg p ((alg U k).commutes c).symm).trans ((e _).trans (f.commutes c))⟩
-  have i : Injective Φ := (injective_iff_map_eq_zero _).2 fun x z => Neumann.eq_zero (by rw [← Neumann.norm_map Φ, z, Neumann.norm_zero])
-  let χ := ((alg U k).comp (AlgHom.pi ψ)).codRestrict Φ.range fun r => have ⟨a, t⟩ := h r; ⟨alg U k a, (e a).trans ((Neumann.Ultra.mk_eq_mk U).2 t).symm⟩
-  exact ⟨Φ, (AlgEquiv.ofInjective Φ i).symm.toAlgHom.comp χ, fun r => (e r).symm, fun r => congrArg Subtype.val ((AlgEquiv.ofInjective Φ i).apply_symm_apply (χ r)).symm⟩
-
-theorem tendsto_map_sub [Norm Λ] [Neumann Λ] {l : Filter ι} (φ ψ : ∀ i, Λ →ₐ[k] R i) (h : ∀ r, Tendsto (fun i => ‖φ i r - ψ i r‖) l (𝓝 0)) (z : ClassSpace X Λ) :
-    Tendsto (fun i => ‖map (φ i) z - map (ψ i) z‖) l (𝓝 0) := (tendsto_iff_ultrafilter ..).2 fun U le =>
-  (Lim.const (U := U) (π := alg U k) φ ((alg U k).comp (AlgHom.pi ψ)) (fun r => (Neumann.Ultra.mk_eq_mk U).2 ((h r).mono_left le)) z).tendsto_sub (.const ψ _ (fun _ => rfl) z)
-
-variable (X) in
-theorem exists_round : ∃ C ≥ (0 : ℝ), ∀ {ι Λ : Type} {R S : ι → Type} [∀ i, Ring (R i)] [∀ i, Algebra k (R i)] [∀ i, Norm (R i)] [∀ i, Neumann (R i)]
-    [∀ i, Ring (S i)] [∀ i, Algebra k (S i)] [∀ i, Norm (S i)] [∀ i, Neumann (S i)] [Ring Λ] [Algebra k Λ] [Norm Λ] [Neumann Λ] {l : Filter ι}
-    (φ : ∀ i, R i →ₐ[k] S i) (ψ : ∀ i, Λ →ₐ[k] S i), (∀ r, ∃ a : ∀ i, R i, Tendsto (fun i => ‖ψ i r - φ i (a i)‖) l (𝓝 0)) →
-    ∀ z : ClassSpace X Λ, ∀ ε > (0 : ℝ), ∀ᶠ i in l, ∃ x, ‖x‖ ≤ C * ‖z‖ ∧ ‖map (ψ i) z - map (φ i) x‖ ≤ ε := by
-  obtain ⟨C, p, ex⟩ := exists_family X
-  refine ⟨C, p, fun φ ψ h z ε e => mem_iff_ultrafilter.2 fun U le => ?_⟩
-  obtain ⟨Φ, χ, a, b⟩ := exists_ultra_factor U φ ψ fun r => (h r).imp fun _ => (·.mono_left le)
-  obtain ⟨x, l, n⟩ := ex U (alg U k) (map χ z)
-  exact (((Lim.const ψ (Φ.comp χ) b z).tendsto_sub (map_map χ Φ z ▸ l.map φ Φ a)).eventually (ge_mem_nhds e)).mono fun i h => ⟨x i, by grw [n, norm_map_le], h⟩
-
 end GaussianCohomology.ClassSpace

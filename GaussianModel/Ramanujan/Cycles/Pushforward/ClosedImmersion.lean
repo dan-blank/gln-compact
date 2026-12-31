@@ -38,12 +38,6 @@ theorem exists_mem {b : Y.A} (hb : b ∈ Y.deg (f.deg g)) : ∃ a ∈ X.deg g, f
   obtain ⟨a, rfl⟩ := h.surjective b
   exact ⟨_, X.O.proj_mem g a, by rw [← proj_ring, Y.O.proj_of_mem hb]⟩
 
-theorem form_surjective : Surjective f.form := by
-  rintro ⟨g, b, hb⟩
-  obtain ⟨g, rfl⟩ := h.deg_bijective.2 g
-  obtain ⟨a, ha, rfl⟩ := exists_mem f hb
-  exact ⟨⟨g, a, ha⟩, rfl⟩
-
 theorem ideal_pt (y : Y.Point) : (f.pt y).ideal = y.ideal.comap f.ring := core_eq
 
 theorem mem_pt {a : X.A} : a ∈ (f.pt y).ideal ↔ f.ring a ∈ y.ideal := by rw [ideal_pt]; rfl

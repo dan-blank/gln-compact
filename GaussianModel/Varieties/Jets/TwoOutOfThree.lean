@@ -191,10 +191,6 @@ theorem saturated' {Q : Axial σ Λ M} (fin : P.Finite) (axis : Q.axis = P.axis)
   unfold rlen
   nlinarith
 
-theorem saturated {Q : Axial σ Λ M} (fin : P.Finite) (axis : Q.axis = P.axis) (le : ∀ g, Q.deg g ≤ P.deg g)
-    (h : ∀ j, ∀ m ∈ P.deg g, (P.axis j ^ c) m ∈ Q.deg (g + c)) (small : ∀ q ≤ card σ * c, P.defect (g + q) ≤ ε ∧ Q.defect (g + q) ≤ ε) :
-    rlen Λ (P.deg g) ≤ rlen Λ (Q.deg g) + 2 * loss σ c * ε := saturated' fin axis le le_rfl h small
-
 @[simps] def Hom.ker {e} (h : P.Hom Q e f) : Axial σ Λ M :=
   ⟨fun g => P.deg g ⊓ f.ker, P.axis, fun j _ _ ⟨a, (b : _ = _)⟩ => ⟨P.axis_mem j a, by simp [h.comm, b]⟩, P.comm⟩
 

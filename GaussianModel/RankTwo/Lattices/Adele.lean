@@ -138,15 +138,6 @@ theorem volume_closedBall : ∃ c > 0, ∃ C > 0, ∀ (x : Adele), ∀ R ≥ 0, 
   rw [Measure.addHaar_real_closedBall_center, ← Prod.mk_zero_zero, ← closedBall_prod_same, Measure.volume_eq_prod, measureReal_prod_prod,
     Measure.addHaar_real_closedBall' _ _ p, finrank_arch, e]
   split_ifs <;> ring
-theorem map_mul_volume (u : IsUnit x) : volume.map (x * ·) = ENNReal.ofReal (archNorm x.1)⁻¹ • volume := by
-  have d : |(Algebra.lmul ℝ Arch x.1).det| = archNorm x.1 := abs_norm_eq _
-  have a := Measure.map_linearMap_addHaar_eq_smul_addHaar volume (abs_ne_zero.1 (d.trans_ne ((u.map (MonoidHom.fst ..)).map archNorm).ne_zero))
-  have b := AddMonoidHom.measurePreserving (μ := volume) (ν := volume) (f := AddMonoidHom.mulLeft x.2) continuous_of_discreteTopology
-    (IsUnit.isUnit_iff_mulLeft_bijective.1 (u.map (MonoidHom.snd ..))).2 rfl
-  rw [abs_inv, d] at a
-  conv_rhs => rw [Measure.volume_eq_prod, ← Measure.prod_smul_left, ← a, ← b.2, Measure.map_prod_map _ _ (by fun_prop) b.1]
-  rfl
-
 def cell (W : ℝ) : Set Adele := {x | ∀ i, archBasis.repr x.1 i ∈ Ioc 0 W}
 @[measurability] theorem measurableSet_cell : MeasurableSet (cell W) :=
   measurableSet_setOfPred.2 (.forall fun i => measurableSet_Ioc.mem.comp ((archBasis.coord i).continuous_of_finiteDimensional.measurable.comp measurable_fst))
@@ -241,24 +232,6 @@ theorem card_ball_le : ∃ C > 0, ∀ x, ∀ R ≥ (1 : ℝ), (toAdele ⁻¹' cl
   have := cellSize_pos
   refine ⟨C * (1 + cellSize) ^ fldDeg, by positivity, fun x R o => (card_ball_mem x R).2.trans ?_⟩
   rw [h _ _ (by linarith), ite_eq_right (by linarith), mul_assoc, ← mul_pow]; gcongr; nlinarith
-theorem card_ball : ∃ C > 0, ∀ x, ∀ R ≥ (1 : ℝ), |(toAdele ⁻¹' closedBall x R).ncard - volume.real (closedBall x R)| ≤ C * R ^ fldDeg / R := by
-  obtain ⟨c, q, C, p, h⟩ := volume_closedBall
-  have := cellSize_pos
-  obtain ⟨n, e⟩ := Nat.exists_eq_add_one.2 fldDeg_pos
-  rw [e] at h ⊢
-  refine ⟨C * ((cellSize + 1) * (n + 1 : ℕ) * (cellSize + 2) ^ n), by positivity, fun x R o => ?_⟩
-  have k {t : ℝ} (l : |t - R| ≤ cellSize + 1) : |C * t ^ (n + 1) - C * R ^ (n + 1)| ≤ C * ((cellSize + 1) * (n + 1 : ℕ) * (cellSize + 2) ^ n) * R ^ (n + 1) / R := by
-    have := abs_le.1 l
-    grw [← mul_sub, abs_mul, abs_of_pos p, abs_pow_sub_pow_le, l,
-      show max |t| |R| ≤ (cellSize + 2) * R by simp only [max_le_iff, abs_le]; and_intros <;> nlinarith, mul_pow]
-    apply le_of_eq; rw [Nat.add_sub_cancel]; field_simp; ring
-  obtain ⟨a, b⟩ := card_ball_mem x R
-  rw [h _ _ (by linarith), ite_eq_right (by linarith)] at b ⊢
-  refine abs_le.2 ⟨?_, by linarith [le_of_abs_le (@k (R + cellSize) (by simp [abs_of_pos this]))]⟩
-  by_cases l : R - cellSize < 1
-  · exact (abs_le.1 (@k 0 (abs_le.2 ⟨by linarith, by linarith⟩))).1.trans (by simp)
-  · rw [h _ _ (by linarith), ite_eq_right l] at a; linarith [abs_le.1 (@k (R - cellSize) (by simp [abs_of_pos this]))]
-
 end Adele
 
 @[simp] theorem auxNorm_pos (c) : 0 < auxNorm c := Real.exp_pos _
@@ -302,7 +275,6 @@ theorem norm_root_eq (v) : ‖s.root.1 v‖ = Real.exp ((archLog s.log v).re / 2
   rw [Finset.sum_comm]; simp only [mul_left_comm]
 theorem archNorm_root : archNorm s.root.1 = √(s * auxNorm s.cls) := by
   rw [← archNorm_val, ← root_mul_self, Prod.fst_mul, map_mul, Real.sqrt_mul_self (archNorm_nonneg _)]
-theorem map_mul_volume : volume.map (s.val * ·) = ENNReal.ofReal (s * auxNorm s.cls)⁻¹ • volume := by rw [Adele.map_mul_volume s.isUnit_val, archNorm_val]
 @[simp] theorem archLog_real (t : ℝ) (v) : archLog (t, 0) v = (t / fldDeg : ℝ) := by simp [archLog_apply, datum.log_real]
 theorem val_real (r : ℝ) (v) : (real r).val.1 v = (fldRoot r ^ 2 : ℝ) := by simp [val, ← Complex.exp_nat_mul]; ring_nf
 theorem root_real (r : ℝ) (v) : (real r).root.1 v = fldRoot r := by simp [root]; ring_nf
@@ -372,8 +344,6 @@ theorem norm_lift_fst_le (z : Posn) : ‖z.lift.2.1‖ ≤ 2⁻¹ := (pi_norm_le
   abs_le.2 ⟨h.1, h.2.le.trans (by norm_num)⟩
 theorem norm_lift_le (z : Posn) : ‖z.lift.2‖ ≤ maxTurn := max_le_max ((norm_lift_fst_le z).trans (by norm_num)) <|
   (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => le_trans (by simpa [RayClass.lift, -ZMod.natCast_val] using ZMod.val_le _) (norm_le_pi_norm _ i)
-theorem exists_balanced : ∃ k, ‖(s * unit k).log.2‖ ≤ maxTurn :=
-  (position_log_eq_iff (w := .exp (posn s.log).lift)).1 (position_lift _).symm |>.imp fun _ e => by rw [e]; apply norm_lift_le
 theorem exists_balanced_fst : ∃ k, ‖(s * unit (k, 0)).log.2.1‖ ≤ 2⁻¹ :=
   ⟨fun i => -round (s.log.2.1 i), (pi_norm_le_iff_of_nonneg (by simp)).2 fun i => by simpa [unit, sub_eq_add_neg] using abs_sub_round (s.log.2.1 i)⟩
 @[simp] theorem cls_unit_zero (k) : (unit (k, 0)).cls = 0 := funext fun _ => mul_zero _
@@ -398,13 +368,4 @@ theorem exists_balanced_arch {x : Arch} (n : ∀ v, x v ≠ 0) : ∃ k, ∀ v,
   obtain ⟨c, d⟩ := (s * .unit (k, 0)).norm_val_apply v
   grw [l] at c d
   simpa [a, Leg.val_mul, e, mul_comm] using And.intro c d
-theorem exists_balanced (a : FldInt) : ∃ u : FldIntˣ, toModN u = 1 ∧ ‖((u * a : FldInt) : Adele)‖ ≤ Leg.maxSkew * fldRoot (intNorm a) ^ 2 := by
-  obtain rfl | n := eq_or_ne a 0
-  · exact ⟨1, by simp, by have := Leg.one_le_maxSkew; simp; positivity⟩
-  obtain ⟨k, b⟩ := exists_balanced_arch (x := toArch a) fun v => by simpa [toArch_apply]
-  obtain ⟨u, h⟩ := Leg.exists_unit k
-  refine ⟨u, (congrArg Prod.snd h).symm, ?_⟩
-  rw [norm_toAdele, ArchOf.norm_le_iff]
-  exact fun v => by simpa [archNorm_int, h] using (b v).2
-
 end RankTwoForms

@@ -117,13 +117,6 @@ theorem Tends.map {v : ∀ i, Label (K i) T} (h : Λ.Tends (v ·) u) {f : T → 
   · simpa [m] using h.supported _
   · simpa only [Label.junk _ m] using Families.bot _
 
-theorem tends_into [Sited L] (Λ : SitedUltraproduct 𝒰 K Ω) [Λ.Termwise] (σ : ∀ i, SitedFieldEmbedding L (K i)) (u : Label L T) :
-    Λ.Tends (fun i => u.image (σ i).toEmb) (u.image (Λ.into σ).toEmb) :=
-  ⟨fun _ => supported_fEmb σ (Families.supported_const _), fun _ => unions_label _, by simp, fun _ => le_rfl⟩
-
-theorem tends_diagonal [Sited L] (Λ : SitedUltraproduct 𝒰 (fun _ => L) Ω) [Λ.Termwise] (u : Label L T) : Λ.Tends (fun _ => u) (u.image Λ.diagonal.toEmb) :=
-  Λ.tends_into (fun _ => .id L) u
-
 theorem Tends.within_diagonal [Sited L] {Λ : SitedUltraproduct 𝒰 (fun _ => L) Ω} [Λ.Termwise] {v} (h : Λ.Tends v u) {e : Set T → L.Sub Unit} (a : Unions e)
     (k : ∀ᶠ i in 𝒰, Within δ e (v i)) (l : δ < ε) : Within ε (fun V => Λ.diagonal (e V)) u := fun V c => by
   have m {r} {V : Set T} := (isClosed_cthickening (δ := r) (E := V)).measurableSet
@@ -184,13 +177,5 @@ theorem SitedUltraproduct.Tends.exists_diagonal [Sited L] [Complete L] {Λ : Sit
     (k : ∀ ε > 0, ∃ j, ∀ᶠ i in 𝒰, Within ε (v j) (v i)) : ∃ w : Label L T, w.image Λ.diagonal.toEmb = u :=
   Label.exists_image _ fun V => Λ.diagonal.range_apply.1 (in_of_within Λ.diagonal.range.closed (fun _ p =>
     let ⟨j, k⟩ := k _ (half_pos p); ⟨_, fun _ => Λ.diagonal.range_self _, h.within_diagonal (h.unions j) k (half_lt_self p)⟩) V)
-
-theorem exists_label_of_cauchy [Tensor L] [Complete L] (v : ℕ → Label L T) (h : ∀ ε > 0, ∀ᶠ n in atTop, ∀ᶠ m in atTop, Within ε (v n) (v m)) :
-    ∃ u : Label L T, ∀ ε > 0, ∀ᶠ n in atTop, Within ε (v n) u := by
-  obtain ⟨Ω, _, _, Λ, _⟩ := exists_fUltra (.of atTop) fun _ : ℕ => L
-  choose S c o using fun n => (v n).exists_on
-  obtain ⟨u, t⟩ := Λ.exists_tends v (countable_iUnion c) fun n => (o n).subset (subset_iUnion S n)
-  obtain ⟨u, rfl⟩ := t.exists_diagonal fun ε p => (h ε p).exists.imp fun _ k => Ultrafilter.of_le _ k
-  exact ⟨u, fun ε p => (h _ (half_pos p)).mono fun n k => (within_emb _).1 (t.within_diagonal (unions_label _) (Ultrafilter.of_le _ k) (half_lt_self p))⟩
 
 end GaussianFoundations.Nullstellensatz

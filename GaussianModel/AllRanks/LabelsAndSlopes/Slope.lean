@@ -110,8 +110,6 @@ theorem isLabel_point {F : Coord n → 𝕜} (d : ContDiff ℝ 2 F) : U.IsLabel 
 @[simp] theorem isTrivial_ofReal {v : P → ℝ} : U.IsTrivial (fun p => (v p : 𝕜)) ↔ TrivialOn U v := by
   simpa [IsTrivial] using fun _ => Trivial.of_zero fun _ _ => rfl
 
-theorem isTrivial_real {v : P → ℝ} : U.IsTrivial v ↔ TrivialOn U v := isTrivial_ofReal
-
 namespace IsTrivial
 
 protected theorem congr (h : U.IsTrivial u) (e : ∀ p, U.IsSharp (chain p) → u p = v p) : U.IsTrivial v :=

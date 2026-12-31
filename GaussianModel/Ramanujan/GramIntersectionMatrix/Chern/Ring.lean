@@ -46,9 +46,6 @@ def act : MvPolynomial (Bundles X) ℂ →ₐ[ℂ] Module.End ℂ (KGroup X) := 
 
 @[simp] theorem act_X (E : Bundles X) : act (.X E) = times E.1 := exists_act.choose_spec E
 
-theorem act_comm (a b : MvPolynomial (Bundles X) ℂ) (t : KGroup X) : act a (act b t) = act b (act a t) := by
-  simp only [← Module.End.mul_apply, ← map_mul, mul_comm]
-
 variable (X) in
 def relations : Ideal (MvPolynomial (Bundles X) ℂ) where
   carrier := {a | act a (test X.O) = 0}

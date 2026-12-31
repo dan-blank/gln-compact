@@ -82,10 +82,6 @@ def const : SitedFieldEmbedding (Const L) x.field := (udiag x.𝒰 L).comp (cons
 
 def model : FarModel x.field n := fun w l => ulim x.𝒰 fun i => (x.pt i).model W w l
 
-theorem isGeneric_scale (ξ : ℕ → ℝ) : IsGeneric W x.const fun w l => ulim x.𝒰 fun i => ((x.pt i).model W).scale (ξ i) w l := by
-  rw [const, ← SitedFieldEmbedding.ulim_const_eq_udiag_comp]
-  exact isGeneric_ultralimit fun t => ((tendsto_count W t).comp x.tendsto).congr fun i => ((x.pt i).sameCounts_scale W _ t).symm
-
 theorem isGeneric : IsGeneric W x.const x.model := by
   rw [const, ← SitedFieldEmbedding.ulim_const_eq_udiag_comp]; exact isGeneric_ultralimit fun t => (tendsto_count W t).comp x.tendsto
 
@@ -125,8 +121,6 @@ theorem incl_mem ⦃ι : Type⦄ [Finite ι] (X : (Sht W n).Sub ι) : invariants
 theorem gap_nonneg (X : (Sht W n).Sub ι) (e) : 0 ≤ gap X e := e.gap_nonneg ..
 
 theorem exists_gap_lt (X : (Sht W n).Sub ι) (p : 0 < ε) : ∃ e, gap X e < ε := incl_mem X ε p
-
-theorem dist_le_gap (X Y : (Sht W n).Sub ι) (e) : dist X Y ≤ gap X e + gap Y e := ((incl W n).dist_eq X Y).ge.trans (e.dist_le_gap ..)
 
 variable (W n)
 
@@ -282,9 +276,6 @@ theorem continuousOn_act : ContinuousOn (fun g => act W g X) (linearGL n) := con
 @[simp] theorem act_multGL (c : (Fld n)ˣ) : act W (multGL n c) X = X := ext_emb fun x => by
   rw [IsGeneric.emb_act _ (multGL_mem c)]
   exact IsGeneric.emb_alike _ _ _ fun w => Alike.ulim (x.isLinear.mono fun _ l => l.alike_act W c w)
-
-theorem act_scalar (q : ℚˣ) : act W (ratGL (GeneralLinearGroup.scalar (Fin n) q)) X = X := by
-  rw [ratGL, GeneralLinearGroup.map_scalar]; exact multGL_rat n q ▸ act_multGL X _
 
 end Sht
 end Grand

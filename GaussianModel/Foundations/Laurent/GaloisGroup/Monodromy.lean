@@ -109,9 +109,6 @@ theorem iso_iff (k : Y'.Monodromy φ ρ u' f') : Y ≋ Y' ↔ ∃ t, f' = (conjH
   ⟨fun ⟨_, i⟩ => let ⟨_, j, _⟩ := h.of_isIso i.inv; (j.exists_translate k).imp fun _ => And.right,
     fun ⟨t, e⟩ => ((h.translate t).exists_isIso (e ▸ k)).imp fun _ => And.left⟩
 
-theorem iso_of_commute {ψ : R →ₒ R} {τ : L →ₒ L} (e : τ.comp φ = φ.comp ψ) (k : ∀ d x, ρ d (τ x) = τ (ρ d x)) : Y.image ψ ≋ Y :=
-  ((h.image h.1 e (r := .id Δ) k).exists_isIso h).imp fun _ => And.left
-
 end Monodromy
 end Cover
 end GaussianFoundations.Laurent

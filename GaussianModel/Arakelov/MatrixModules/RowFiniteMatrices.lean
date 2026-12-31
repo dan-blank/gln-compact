@@ -74,8 +74,6 @@ theorem single_apply (p q : α) : (single p q).row x y = if x = p ∧ y = q then
   by_cases x = p <;> simp [single, Finsupp.single_apply, @eq_comm _ q, *]
 theorem single_mul_single (p q r s : α) : (single p q * single r s : Rows α A) = if q = r then single p s else 0 := ext fun x => by
   by_cases x = p <;> by_cases q = r <;> simp [single, mul_row, *]
-theorem sum_single [Fintype α] : ∑ p : α, (single p p : Rows α A) = 1 := ext (by simp [single])
-
 structure Lens (α β : Type) where
   get : α → β
   put : α → β → α

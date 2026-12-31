@@ -159,24 +159,5 @@ theorem isGalois_of_normal (h : ∀ {Z : Flow} {N : Cover Θ Z}, S.LF ≤ N.fiel
 include m in
 theorem isGalois : IsGaloisExt Θ.field S.LF := S.isGalois_of_normal fun le _ out _ r => map_one m.bar ▸ S.conj_rel m le out r
 
-theorem rat (S : Setup Θ q₀ div₀) : IsGaloisExt Θ.field S.LF ∧ (S.LF ≤ N.field → S.group N = ⊤ ∧ ∀ t, (Z.real t, Y₀.real t) ∈ S.rel N) := by
-  have top {Z : Flow} {N : Cover Θ Z} (le : S.LF ≤ N.field) : S.group N = ⊤ :=
-    Subgroup.index_eq_one.1 ((S.index_fixingSubgroupOfFlow S.deg (S.field_le_LF.trans le)).trans (Module.finrank_self ℚ))
-  refine ⟨S.isGalois_of_normal fun le => by simp [top le], fun le => ⟨top le, fun t => ?_⟩⟩
-  have r := S.rel_artinMap le (real_mem_fixingSubgroupOfFlow t)
-  have p := Spread.rel_pos r
-  rwa [real_of_connected q₀ (S.continuous_flow le) (by simp [S.artinMap_one le]), ← p, Z.pos_real] at r
-
-omit [HasCopies L] in
-theorem norm_act (S₀ : Setup Θ q₀ div₀) (h : S₀.LF X) : S.LF X ∧ ∀ c, S.act c X = S₀.act (m.norm c) X := by
-  have a : S.θ.IsCode fun c => S₀.act (m.norm c) X := isCode_comp (S₀.spread.isCode_act h) m.norm m.pos_norm fun ε e => most_le_likely <| by
-    filter_upwards [S₀.factors.likely_selects, likely_large (m.norm_prime _ (Metric.ball_mem_nhds 1 e))] with x ⟨v, sel⟩ near g
-    obtain ⟨𝔭, s⟩ := S.ours.given.1 g
-    obtain ⟨f, a, b, d⟩ := exists_pnorm_eq_pow (mem_primesAbove.1 sel.mem)
-    rw [le_antisymm (b.trans (Module.finrank_self ℚ).le) a, pow_one] at d
-    refine ⟨S₀.ours.given.2 ⟨v, d, sel⟩, ?_⟩
-    rw [← dist_div_right _ _ (S₀.θ.cls x), div_self', S.ours.cls s, S₀.ours.cls ⟨d, sel⟩]; exact near 𝔭 v s.1 d
-  simpa only [one_mul, map_one, S₀.act.one_apply h] using And.intro (code_mem a 1) (S.spread.act_code a · 1)
-
 end Setup
 end Maass.Legs.ReciprocityClassField.ClassField

@@ -134,8 +134,6 @@ theorem Keeps.mono {g} (h : Keeps T δ b g) (l : ∀ t y, loss t (a y) ≤ 2 * l
 variable (T) in
 def flags : Filter SL(n, ℚ_[ℓ]) := ⨅ p : Y.ring × Set.Ioi (0 : ℝ), 𝓝 1 ⊓ 𝓟 {b | Keeps T p.2 p.1 b}
 
-theorem flags_le : flags T ≤ 𝓝 1 := iInf_le_of_le (0, ⟨1, by simp⟩) inf_le_left
-
 theorem eventually_keeps (h : a ∈ Y.ring) (e : 0 < ε) : ∀ᶠ b in flags T, Keeps T ε a b := by
   have (p : Y.ring × Set.Ioi (0 : ℝ)) : ∀ᶠ b in flags T, Keeps T p.2 p.1 b := mem_iInf_of_mem p (mem_inf_of_right (mem_principal_self _))
   simpa only using this (⟨a, h⟩, ⟨ε, e⟩)

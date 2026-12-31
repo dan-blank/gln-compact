@@ -94,11 +94,6 @@ theorem move_add₂ : S.move e (y + z) = (S.move e y + S.move e z) := by
   simp only [S.move_eq]; exact (S.embed_map e).map_add y z
 theorem move_dil (t : ℝ) : S.move e ((t : ℝ) • y) = ((t : ℝ) • S.move e y) := by
   simp only [S.move_eq]; exact GaussianFoundations.Flag.map_smul y (S.mapM e) t
-theorem move_shift (t : ℝ) : S.move e (GaussianFoundations.Flag.shift y t) = GaussianFoundations.Flag.shift (S.move e y) t := by
-  simp only [S.move_eq]; exact GaussianFoundations.Flag.map_shift y (S.mapM e) t
-theorem move_truncate (a b : ℝ) : S.move e (clip y a b) = clip (S.move e y) a b := by
-  simp only [S.move_eq]; exact map_clip (S.mapM e) y a b
-theorem move_mono : Monotone (S.move e) := fun _ _ h => by simp only [S.move_eq]; exact GaussianFoundations.Flag.map_mono (S.mapM e) h
 @[simp] theorem len_move : GaussianFoundations.Flag.mean (S.move e y) = GaussianFoundations.Flag.mean y := by
   simp only [S.move_eq]; exact ((S.embed_map e).scales.mean y).trans (one_mul _)
 @[simp] theorem pair_move : GaussianFoundations.Flag.pair (S.move e y) (S.move e z) = GaussianFoundations.Flag.pair y z := by
@@ -147,15 +142,6 @@ theorem dil_oplus (t : ℝ) : ((t : ℝ) • S.oplus y y') = S.oplus ((t : ℝ) 
     (GaussianFoundations.Flag.map_smul y (S.inlFlagMap Γ) t).symm
     (GaussianFoundations.Flag.map_smul y' (S.inrFlagMap Ω) t).symm
 
-theorem oplus_shift (a b : ℝ) : S.oplus (GaussianFoundations.Flag.shift y a) (GaussianFoundations.Flag.shift y' b) = GaussianFoundations.Flag.shift (S.oplus y y') (a + b) := by
-  simp only [S.oplus_eq_map]; exact (congrArg₂ (@HAdd.hAdd (GaussianFoundations.Flag _) _ _ instHAdd) (GaussianFoundations.Flag.map_shift y (S.inlFlagMap Γ) a)
-    (GaussianFoundations.Flag.map_shift y' (S.inrFlagMap Ω) b)).trans (shift_add_shift _ _ _ _)
-
-variable {y z y' z'} in
-theorem oplus_mono (h : y ≤ z) (h' : y' ≤ z') : S.oplus y y' ≤ S.oplus z z' := by
-  simp only [S.oplus_eq_map]; exact add_le_add (GaussianFoundations.Flag.map_mono (S.inlFlagMap Γ) h)
-    (GaussianFoundations.Flag.map_mono (S.inrFlagMap Ω) h')
-
 @[simp] theorem len_oplus : GaussianFoundations.Flag.mean (S.oplus y y') = GaussianFoundations.Flag.mean y + GaussianFoundations.Flag.mean y' := by
   simp only [S.oplus_eq_map]; exact (GaussianFoundations.Flag.mean_add _ _).trans <| congrArg₂ _
     (((S.embed_inl Ω Γ).scales.mean y).trans (one_mul _))
@@ -179,9 +165,6 @@ theorem oplus_comm : S.move (.prodComm Ω Γ) (S.oplus y y') = S.oplus y' y := b
   congr 1 <;> refine GaussianFoundations.Flag.ext fun t => ?_
   · rw [cut_move, cut_oplus_zero, cut_zero_oplus, Spaces.inr_apply]; exact (S.map_trans _ _ _).symm.trans (S.map_refl _)
   · rw [cut_move, cut_oplus_zero, cut_zero_oplus]; rfl
-
-theorem oplus_unit : S.move (.prodPUnit Ω) (S.oplus y (0 : S.Flag Unit)) = y :=
-  GaussianFoundations.Flag.ext fun t => by rw [cut_move, cut_oplus_zero]; exact S.unit _
 
 variable (h : S.Exact)
 include h
@@ -258,8 +241,6 @@ theorem cut_flag (t : ℝ) : (f.flag y) t = f.sub (y t) := by simp only [f.flag_
 theorem flag_dil (t : ℝ) : f.flag ((t : ℝ) • y) = ((t : ℝ) • f.flag y) := by simp only [f.flag_eq_map]; exact GaussianFoundations.Flag.map_smul y f.subFlagMap t
 theorem flag_shift (t : ℝ) : f.flag (GaussianFoundations.Flag.shift y t) = GaussianFoundations.Flag.shift (f.flag y) t := by
   simp only [f.flag_eq_map]; exact GaussianFoundations.Flag.map_shift y f.subFlagMap t
-theorem flag_truncate (a b : ℝ) : f.flag (clip y a b) = clip (f.flag y) a b := by
-  simp only [f.flag_eq_map]; exact map_clip f.subFlagMap y a b
 theorem flag_mono : Monotone (f.flag : S.Flag Ω → _) := fun _ _ h => by simp only [f.flag_eq_map]; exact GaussianFoundations.Flag.map_mono f.subFlagMap h
 @[simp] theorem len_flag : GaussianFoundations.Flag.mean (f.flag y) = GaussianFoundations.Flag.mean y := by simp only [f.flag_eq_map]; exact ((f.grade Ω).scales.mean y).trans (one_mul _)
 @[simp] theorem size_flag : ‖f.flag y‖ = ‖y‖ := by

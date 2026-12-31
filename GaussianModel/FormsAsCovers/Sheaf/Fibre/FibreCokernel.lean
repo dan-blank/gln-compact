@@ -66,12 +66,6 @@ def φ (h : L.IsChart a) : (lift L.O).obj A ⟶ L.fib F := h.ex.choose
 
 @[reassoc (attr := simp)] theorem w (h : L.IsChart a) : (liftNat L.p).app A ≫ h.φ = (lift L.W₂).map a ≫ cokernel.π _ := h.ex.choose_spec
 
-theorem map_φ {b : B ⟶ F'} (h : L.IsChart a) (k : L.IsChart b) {i : A ⟶ B} {f : F ⟶ F'} (e : i ≫ b = a ≫ f) :
-    (lift L.O).map i ≫ k.φ = h.φ ≫ L.fibMap f := by
-  have := h.epi
-  have : Epi ((liftNat L.p).app A) := epi_of_epi_fac (f := (liftNat L.y₁).app A) (h := (liftNat (L.y₁ ≫ L.p)).app A) (by simp)
-  rw [← cancel_epi ((liftNat L.p).app A), ← NatTrans.naturality_assoc, w, ← Functor.map_comp_assoc, e]; simp
-
 theorem comp (h : L.IsChart a) (f : F ⟶ F') : L.IsChart (a ≫ f) := ⟨h.epi, h.φ ≫ L.fibMap f, by simp⟩
 
 theorem desc (h : L.IsChart a) (k : L.IsChart b) : L.IsChart (biprod.desc a b) where
@@ -137,23 +131,6 @@ theorem IsChart.exists_near (flat : L.IsFlat) (h : L.IsChart a) {q : B ⟶ F} (e
   rw [len_congr (PreservesKernel.iso _ _), len_kernel] at m
   rw [len_congr (PreservesCokernel.iso (lift L.W₁) _), len_cokernel, Functor.map_comp, rank_comp_mono]
   linarith
-
-theorem exists_generators {τ : P ⥤ P} [τ.Additive] (epi : ∀ V, Epi ((L.y₁ ≫ L.p).app (τ.obj V))) (flat : FlatOn (τ ⋙ L.W₀) fun _ => True) (F : Formula P) (pos : 0 < ε) :
-    ∃ (A : Formula P) (a : A ⟶ (lift (τ ⋙ Formula.of P)).obj F), L.IsChart a ∧ len (cokernel ((lift L.W₀).map a)) ≤ ε := by
-  obtain ⟨N, q, -, l⟩ := flat.exists_onto F pos
-  let i : (lift (τ ⋙ Formula.of P)).obj ((Formula.of P).obj N) ≅ (Formula.of P).obj (τ.obj N) := (Formula.liftIso (τ ⋙ Formula.of P)).app N
-  refine ⟨_, i.inv ≫ (lift _).map q, .of (epi N) _, ?_⟩
-  let T := lift (τ ⋙ Formula.of P) ⋙ lift L.W₀
-  have _l : PreservesFiniteLimits T := comp_preservesFiniteLimits ..
-  have _r : PreservesFiniteColimits T := comp_preservesFiniteColimits ..
-  let e : Formula.of P ⋙ T ≅ τ ⋙ L.W₀ := Functor.isoWhiskerRight (Formula.liftIso (τ ⋙ Formula.of P)) (lift L.W₀) ≪≫ Functor.isoWhiskerLeft τ (Formula.liftIso L.W₀)
-  obtain ⟨f, h⟩ := exists_kernels (cokernel q)
-  have k := (h _ (isAdditive_len.comp T)).trans <| .trans (Finset.sum_congr rfl fun j _ => congrArg _ <| by
-    rw [len_lift_kernel (τ ⋙ L.W₀), len_congr (PreservesKernel.iso T _), len_kernel, (τ ⋙ L.W₀).map_id, rank_id]
-    exact congrArg₂ _ (len_congr (e.app _)) (rank_congr (e.app _) (e.app _) (e.hom.naturality (f j).hom).symm)) (h _ (isAdditive_lift (τ ⋙ L.W₀))).symm
-  rw [len_congr (PreservesCokernel.iso T q), len_congr (PreservesCokernel.iso (lift (τ ⋙ L.W₀)) q), len_cokernel, len_cokernel] at k
-  rw [len_cokernel, Functor.map_comp, rank_epi_comp]
-  exact k.trans_le (by linarith)
 
 end Point
 

@@ -53,17 +53,4 @@ theorem exists_presentation : ∃ (D : Type) (_ : DivisionRing D) (_ : Algebra F
 
 end Hasse
 
-theorem Statement.exists_admissible {n ℓ N : ℕ} (h : 3 ≤ n) (p : ℓ.Prime) (z : N ≠ 0) (ω : DirichletCharacter ℂ N) (one : ω ℓ = 1) :
-    ∃ (F : Type) (_ : Field F) (_ : NumberField F) (_ : IsCMField F) (D : Type) (_ : DivisionRing D) (_ : Algebra F D),
-      Admissible n F D ∧ Nonempty (Presentation n ℓ F D) ∧ ∀ᶠ v : HeightOneSpectrum (𝓞 F) in .cofinite, ω v.asIdeal.absNorm = 1 := by
-  have := NeZero.mk z
-  have := Fact.mk p
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  obtain ⟨F, _, _, ab, imag, deg, ⟨I⟩, -, char⟩ := exists_fields ℓ m.succ_pos {ℓ} (by simpa) (by simp) ω (by simpa)
-  have : IsTotallyComplex F := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.1 fun r => by
-    obtain ⟨x, d, z, e⟩ := imag
-    simpa [← map_pow, e, z] using sq_nonneg (InfinitePlace.embedding_of_isReal r x)⟩
-  obtain ⟨D, _, a, c, d, P⟩ := @exists_presentation (I.base (by omega) imag (exists_over F ℓ).choose_spec)
-  exact ⟨F, _, _, inferInstance, D, _, a, ⟨h, c, d, inferInstance, ab, imag, deg, ℓ, P⟩, P, (finite_over F z).eventually_cofinite_notMem.mono char⟩
-
 end SteinbergForms

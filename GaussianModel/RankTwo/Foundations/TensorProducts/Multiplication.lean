@@ -109,9 +109,6 @@ theorem inf_sub_smul (h : Apart I Y := by sites) (h' : Apart (sub Q) Y := by sit
   have := smul_le_span I Y
   rw [inf_smul_eq]; simp; order
 
-theorem smul_inf_ker (f : Mat ι κ) (h : Apart I Y := by sites) : I • (Y ⊓ Lin.Sub.ker f) = I • Y ⊓ Lin.Sub.ker f := by
-  simpa using smul_inf_sub (X := Lin.Sub.ker f) h
-
 theorem smul_relImage {R : K.Sub (ι ⊕ κ)} (h : Apart I Y := by sites) (r : Apart I (sub R) := by sites) :
     I • (sub R).relImage Y = (sub R).relImage (I • Y) ⊓ (sub (span I)).pow κ := by
   ext w

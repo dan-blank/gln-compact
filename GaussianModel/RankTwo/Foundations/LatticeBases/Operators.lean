@@ -111,12 +111,7 @@ theorem act_inf (M N : K.Mod ι) : a.act (M ⊓ N) = a.act M ⊓ a.act N := act_
 theorem act_le_act_iff : a.act M ≤ a.act N ↔ M ≤ N := by rw [act_le_iff, preact_act, a.injective_iff.1 i]; simp
 theorem act_within_act_iff : a.act M ≲ a.act N ↔ M ≲ N := exists_congr fun _ => by rw [← act_twist, act_le_act_iff i]
 theorem len_act (M N : K.Mod ι) (w : M ≲ N := by within) : len (a.act M) (a.act N) = len M N := len_act' (by simp [a.injective_iff.1 i])
-theorem vol_act (M N : K.Mod ι) (w : M ≋ N := by within) : vol (a.act M) (a.act N) = vol M N := vol_act' (by simp [a.injective_iff.1 i])
-theorem freeRk_act (M : K.Mod ι) : freeRk (a.act M) = freeRk M := by simp [freeRk, a.rk_image_eq _ i]
-
 theorem gens_act (M N : K.Mod ι) : gens (a.act M) (a.act N) = gens M N := gens_eq_of_len fun t _ => by rw [← act_twist, ← act_sup, len_act i _ _]
-theorem rkLead_act (M : K.Mod ι) (t N) : rkLead (a.act M) t (a.act N) = rkLead M t N := by rw [rkLead, ← act_twist, gens_act i, freeRk_act i, rkLead]
-
 end
 
 theorem pol_eq_rk_fib (a : K.Map ι κ) : pol red.toSpec a = Nat.card ι - rk (fib (a.submodulePreimage (ball 0))) := by
@@ -139,9 +134,6 @@ theorem fib_act (h : HasValue red.toSpec a a') (l : M ≤ ball 0) : fib (a.act M
   have g := rel_le_iff.1 ((fib_le_red (Y := G) inf_le_left).trans h.le)
   rw [← s, fib_map _ b]; conv_rhs => rw [← f, fib_map _ b]
   ext; simp only [Lin.Map.mem_image, mem_map_fst, mem_map_snd, Lin.Map.rel_graph] at g ⊢; grind
-
-theorem image_lead_le (h : HasValue red.toSpec a a') (t) (M : K.Mod ι) : a'.image (lead t M) ≤ lead t (a.act M) := by
-  rw [lead, ← fib_inf_ball, ← fib_act h inf_le_right, lead, ← act_twist]; gcongr; exact inf_le_left
 
 theorem act_ball_eq_iff (h : HasValue red.toSpec a a') : a.act (ball 0) = ball 0 ↔ Function.Surjective a' := by
   rw [← (act_le_ball h le_rfl).ge_iff_eq, ← fib_eq_top, fib_act h le_rfl]; simp [a'.surjective_iff]

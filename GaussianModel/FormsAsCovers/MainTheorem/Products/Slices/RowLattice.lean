@@ -35,13 +35,9 @@ theorem len_eq (I : Δ.At 𝒟 g) : len I = I.1.size g - 𝒟.bot.size g := exce
 
 theorem ex_val (I J : Δ.At 𝒟 g) : ex I J = exc g I.1 J.1 := by simp [ex, len_eq, exc]
 
-theorem len_sub_le (I J : Δ.At 𝒟 g) : len I - len J ≤ exc g ⊤ 𝒟.bot := (len_le_ex I J).trans ((ex_val I J).trans_le (excess_mono₂ le_top (bot_le J) g))
-
 theorem wide_eq (z) (h : g + Dir.two.by 1 = g') (I : Δ.At 𝒟 g) : wide I = len (Δ.span _ z h I) := by cases h; rfl
 
 theorem span_mono (z) (h : g + e = g') : Monotone (Δ.span (𝒟 := 𝒟) e z h) := fun _ _ l => 𝒟.span_mono e l
-
-theorem span_sup (z) (h : g + e = g') (I J : Δ.At 𝒟 g) : Δ.span e z h (I ⊔ J) = Δ.span e z h I ⊔ Δ.span e z h J := Deform.At.ext (𝒟.span_sup ..)
 
 theorem grow_sub (i : Dir) (l : I ≤ J) : 𝒟.grow i g J.1 - 𝒟.grow i g I.1 = exc (g + i.by 1) (𝒟.span (i.by 1) J.1) (𝒟.span (i.by 1) I.1) := by
   simp only [Family.grow, excess_eq_size_sub_size_of_le (𝒟.span_mono _ l), excess_eq_size_sub_size_of_le (show 𝒟.bot ≤ 𝒟.span _ _ from le_sup_right)]; ring
@@ -106,11 +102,6 @@ def times (x : W.Scalar e) (has : 𝒟.Has g) (z : e .slow = 0) (h : g + e = g')
 def moved (I : Δ.At 𝒟 g) : Δ.At 𝒟 (g + Dir.fast.by (R * u)) := ⟨_, moved_def b I.2⟩
 
 def generatedRow (v : ℚ≥0) (h : g + Dir.fast.by (R * u) + Dir.fast.by v = g') (I : Δ.At 𝒟 g) : Δ.At 𝒟 g' := Δ.span _ rfl h (moved b I)
-
-theorem covers_moved {k : ℕ} (z) (has : 𝒟.Has g) (h : g + Dir.fast.by (R * u) + e = g') (size : exc g' ⊤ 𝒟.bot < k * ζ) :
-    Covers (Δ.span e z h ∘ moved b) (k * (R + 1)) ((R + 1) * ζ) :=
-  ((isGeneral z h).covers fun I J => (len_sub_le I J).trans_lt size).comp (span_mono z h) (fun i => Δ.map (b.op_γ i) has rfl rfl) fun I J => by
-    simp only [le_iff, moved, Bridge.moved, iSup_sup, iSup_le_iff]; rfl
 
 variable {b}
 

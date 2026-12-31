@@ -22,13 +22,6 @@ theorem Glue.exists_cover {σ : Slicing D} (x : σ.below (a + π) X) (y : σ.bel
 theorem len_of_isTri (F : D ⥤ C) [F.IsHomological] {f : X ⟶ Y} {g : Y ⟶ Z} (t : IsTri f g) : len (F.obj Y) = rank (F.map f) + rank (F.map g) :=
   len_of_exact (F.map_distinguished_exact _ t.choose_spec)
 
-theorem Gluing.IsGeneric.of_homological {K : Type*} [Ring K] [Linear K C] [Linear K C'] {F : D ⥤ C} {F' : D ⥤ C'} [F.IsHomological] [F'.Additive]
-    {g : Gluing K F F'} (h : g.IsGeneric) {c : ℝ} (l : ∀ {T} (t : T ⟶ V), c + rank (F.map t) ≤ len (F.obj V) + rank (F'.map t)) : c ≤ rank (g.app V) := by
-  refine (h.of_weakKernels (fun b => ?_) (𝟙 _) (𝟙 (F'.obj V)) fun t => ?_).trans (by simp)
-  · obtain ⟨M, i, t⟩ := IsTri.cocone b
-    exact ⟨M, i, t.zero, F.map_distinguished_exact _ t.choose_spec⟩
-  · rw [Category.id_comp, Category.comp_id, rank_of_epi, len_cokernel]; linarith [l t]
-
 variable [IsTriangulated D]
 
 @[reducible] def cohomology (σ : Slicing D) (a : ℝ) : D ⥤ σ.Heart a where
@@ -83,72 +76,7 @@ theorem exists_factor (a : ℝ) (f : X ⟶ Y) : ∃ (I : D) (p : X ⟶ I) (i : I
 
 variable {σ σ'} {F : D ⥤ C}
 
-theorem rank_le_of_below (l : a ≤ α) (h : ∀ I, σ.below α I → len (F.obj I) ≤ σ.rk (a + π / 2) I) (b : σ.below α X) (f : X ⟶ Y) :
-    rank (F.map f) ≤ rank ((cohomology σ.toSlicing a).map f) := by
-  obtain ⟨I, p, i, rfl, e, k, -⟩ := exists_factor σ a f
-  rw [e, F.map_comp]; exact (rank_comp_le_mid ..).trans (h I (k α l b))
-
-theorem rank_le_of_above (l : α ≤ a + π) (h : ∀ I, σ.above α I → len (F.obj I) ≤ σ.rk (a + π / 2) I) (b : σ.above α Y) (f : X ⟶ Y) :
-    rank (F.map f) ≤ rank ((cohomology σ.toSlicing a).map f) := by
-  obtain ⟨I, p, i, rfl, e, -, k⟩ := exists_factor σ a f
-  rw [e, F.map_comp]; exact (rank_comp_le_mid ..).trans (h I (k α l b))
-
-namespace Gluing.IsGeneric
-
-variable {K : Type*} [Ring K] [Linear K C] [Linear K D] [F.IsHomological]
-
-theorem mono_of_above {g : Gluing K F (cohomology σ.toSlicing a)} (gen : g.IsGeneric) (l : α ≤ a + π)
-    (h : ∀ I, σ.above α I → len (F.obj I) ≤ σ.rk (a + π / 2) I) (b : σ.above α V) : Mono (g.app V) :=
-  (mono_iff_rank _).2 ((rank_le_src _).antisymm (gen.of_homological fun t => by rw [len_obj g.J.toFunctor]; linarith [rank_le_of_above l h b t]))
-
-theorem epi_of_below {g : Gluing K (cohomology σ.toSlicing a) F} (gen : g.IsGeneric) (l : a ≤ α)
-    (h : ∀ I, σ.below α I → len (F.obj I) ≤ σ.rk (a + π / 2) I) (b : σ.below α V) : Epi (g.app V) :=
-  (epi_iff_rank _).2 ((rank_le_tgt _).antisymm (gen.of_homological fun t => by
-    obtain ⟨_, f, s⟩ := IsTri.cone t
-    rw [len_obj g.J'.toFunctor]; linarith [rank_le_of_below l h b f, len_of_isTri F s, len_of_isTri (cohomology σ.toSlicing a) s]))
-
-end Gluing.IsGeneric
-
-theorem rank_eq_cohomology [F.IsHomological] (h : ∀ E, len (F.obj E) = σ.rk (a + π / 2) E) (f : X ⟶ Y) :
-    rank (F.map f) = rank ((cohomology σ.toSlicing a).map f) := by
-  have le {X Y} (f : X ⟶ Y) := have ⟨α, b⟩ := σ.exists_below X; rank_le_of_below (le_max_left a α) (fun I _ => (h I).le) (b.mono (le_max_right ..)) f
-  obtain ⟨_, g, t⟩ := IsTri.cone f
-  linarith [le f, le g, len_of_isTri F t, len_of_isTri (cohomology σ.toSlicing a) t, h Y, len_cohomology σ (a := a) Y]
-
 variable {θ φ η : ℝ}
-
-theorem Glue.proj_le_rk (h : σ.Between (φ - 3 * π / 2) (φ + 3 * π / 2) X) : σ.proj φ X ≤ σ.rk φ X := by
-  have x := σ.proj_nonneg (θ := φ + π) (h.below.between_hi (φ + π / 2)).mono
-  have y := σ.proj_nonneg (θ := φ - π) (h.above.between_lo (φ - π / 2)).mono
-  rw [σ.proj_add_pi] at x; rw [σ.proj_sub_pi] at y
-  linarith [σ.rk_eq_sub φ X, σ.proj_additive φ (σ.isExt (φ + π / 2) X)]
-
-theorem proj_le_of_test {c ψ w : ℝ} (pos : 0 ≤ δ) (l : w ≤ π) (x : c * cos φ = cos θ + δ * cos ψ) (y : c * sin φ = sin θ + δ * sin ψ)
-    (h : σ'.proj θ X ≤ σ.proj θ X + δ * (σ.mass X * cos w)) (b : σ.Between (ψ - w) (ψ + w) X) : σ'.proj θ X ≤ c * σ.proj φ X := by
-  grw [h, σ.mass_mul_cos_le b l]
-  exact le_of_eq (by unfold Stability.proj; linear_combination -(σ.Z X).re * x - (σ.Z X).im * y)
-
-theorem rk_le_of_below (near : σ.Turns σ'.toSlicing id η) (pos : 0 ≤ η) (small : |φ - θ| + η ≤ π) (l : α + η ≤ θ + π / 2) {c : ℝ} (c0 : 0 ≤ c)
-    (h : ∀ Q, σ.Between (θ - π / 2 - η) (α + 2 * η) Q → σ'.proj θ Q ≤ c * σ.proj φ Q) (b : σ.below α X) : σ'.rk θ X ≤ c * σ.rk φ X := by
-  have := le_abs_self (φ - θ); have := neg_abs_le (φ - θ)
-  have down {s E} (b : σ'.below s E) : σ.below (s + η) E := below_imp_iff.2 (fun _ u => (near.above u).mono) E b
-  have up {s E} (b : σ'.above s E) : σ.above (s - η) E := below_imp_iff.1 (fun _ u => (near.below u).mono) E b
-  have q' : σ'.Between _ _ (σ'.hi _ X) := (near.below b).between_hi (θ - π / 2)
-  have q : σ.Between (θ - π / 2 - η) (α + 2 * η) _ := ⟨up q'.above, (down q'.below).mono⟩
-  rw [← σ'.rk_hi (θ := θ) (a := θ - π / 2) X, σ'.rk_eq_proj (θ := θ) q'.mono]
-  refine (h _ q).trans (mul_le_mul_of_nonneg_left ((Glue.proj_le_rk q.mono).trans ?_) c0)
-  simpa [σ.rk_of_below (θ := φ + π) (down (σ'.below_lo (θ - π / 2) X))] using σ.rk_le₃ (σ'.isExt (θ - π / 2) X) φ
-
-theorem rk_le_of_above (near : σ.Turns σ'.toSlicing id η) (pos : 0 ≤ η) (small : |φ - θ| + η ≤ π) (l : θ - π / 2 ≤ α - η) {c : ℝ} (c0 : 0 ≤ c)
-    (h : ∀ Q, σ.Between (α - 2 * η) (θ + π / 2 + η) Q → σ'.proj θ Q ≤ c * σ.proj φ Q) (b : σ.above α X) : σ'.rk θ X ≤ c * σ.rk φ X := by
-  have := le_abs_self (φ - θ); have := neg_abs_le (φ - θ)
-  have down {s E} (b : σ'.below s E) : σ.below (s + η) E := below_imp_iff.2 (fun _ u => (near.above u).mono) E b
-  have up {s E} (b : σ'.above s E) : σ.above (s - η) E := below_imp_iff.1 (fun _ u => (near.below u).mono) E b
-  have q' : σ'.Between _ _ (σ'.lo _ X) := (near.above b).between_lo (θ + π / 2)
-  have q : σ.Between (α - 2 * η) (θ + π / 2 + η) _ := ⟨(up q'.above).mono, down q'.below⟩
-  rw [← σ'.rk_lo (θ := θ) (a := θ + π / 2) X, σ'.rk_eq_proj (θ := θ) q'.mono]
-  refine (h _ q).trans (mul_le_mul_of_nonneg_left ((Glue.proj_le_rk q.mono).trans ?_) c0)
-  simpa [σ.rk_of_above (θ := φ - π) (up (σ'.above_hi (θ + π / 2) X))] using σ.rk_le₁ (σ'.isExt (θ + π / 2) X) φ
 
 end
 

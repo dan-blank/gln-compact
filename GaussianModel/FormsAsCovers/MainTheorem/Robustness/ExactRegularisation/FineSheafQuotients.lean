@@ -22,9 +22,6 @@ theorem act_of_sec {x g} {X : 𝔸.Mod R} (z : sec x g X = 0) (a) : (Language.Th
   obtain ⟨_, e⟩ := Ranks.exists_twist X (a := a) (g := g) rfl
   rw [← e, z]; simp
 
-theorem Across.spaces (f : ∀ i, M i ⟶ N i) : letI e a : ℝ≥0∞ := 2 * ∑ i, .ofReal (isoError ((f i).app a)); letI M' i := (rowModuleFunctor R 𝒜).obj (M i); letI N' i := (rowModuleFunctor R 𝒜).obj (N i)
-    Across M' N' e (fun c a σ => 2 * (spill M' c a σ + spill N' c a σ)) ∧ Across N' M' e 0 :=
-  near ((rowModuleFunctor R 𝒜).map <| f ·) (fun _ => mul_le_mul_right (sum_le_sum fun _ _ => (off_points _).le) 2) fun _ _ _ => kernelCokernelLength_le₂ _
 end
 
 variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {Y : X.Over} {H : (convex P).Convex} [NeZero d] [Fintype ι] {k a : Deg H} {D : Set (P → ℝ)}

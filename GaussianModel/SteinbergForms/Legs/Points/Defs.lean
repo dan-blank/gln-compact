@@ -94,9 +94,6 @@ abbrev Special.std : Special where
   eigen x := by ext j; by_cases h : 0 = j <;> simp [algebraicMatrixRep, matM_ofM, vecMul_diagonal, one_apply, h]; simp [← h]
   isDiag x := by simp [algebraicMatrixRep, matM_ofM]
 
-theorem exists_adele {K : Type} [Field K] [NumberField K] (f : K →+* D) : ∃ φ : Ideles.Adele K →+* Full D, Continuous φ ∧ ∀ x, φ (algebraMap K _ x) = Alg.of FullAdeleRing (f x) :=
-  ⟨adele f, continuous_adele f, adele_algebraMap f⟩
-
 def Special.idele (x : Special) : Idele x.K →* (Full D)ˣ := Units.map (adele x.incl.toRingHom).toMonoidHom
 
 theorem Special.val_idele (x : Special) (u) : (x.idele u).1 = adele x.incl.toRingHom u.1 := rfl

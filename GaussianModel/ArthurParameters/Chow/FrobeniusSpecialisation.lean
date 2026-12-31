@@ -1,5 +1,6 @@
 import GaussianModel.ArthurParameters.Chow.FrobeniusThickeningGraph
-import GaussianModel.ArthurParameters.Degeneration.FormalChart.SpecialisationDegree
+import GaussianModel.ArthurParameters.Degeneration.Specialisation.Main
+import GaussianModel.ArthurParameters.Degeneration.ReesDegeneration.SmoothDivisors
 
 set_option linter.unusedSectionVars false
 noncomputable section

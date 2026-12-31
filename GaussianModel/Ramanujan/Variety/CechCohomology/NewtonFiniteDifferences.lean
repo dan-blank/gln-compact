@@ -57,20 +57,4 @@ theorem exists_polynomial {e : G} (h : (fwdDiff e)^[r + 1] F = 0) (g : G) :
     · simp [coeff_eq_zero_of_natDegree_lt ((natDegree_binom i).trans_lt (Finset.mem_range.1 hi))]
   · simp [formula h, eval_finsetSum, eval_binom, mul_comm]
 
-theorem exists_mvPolynomial (h : ∀ l : List G, r < l.length → l.foldr fwdDiff F = 0) {ι : Type*} (t : Finset ι) (g : G) (e : ι → G) :
-    ∃ P : MvPolynomial ι ℚ, P.totalDegree ≤ r ∧ ∀ n : ι → ℤ, F (g + ∑ j ∈ t, n j • e j) = P.eval fun j => (n j : ℚ) := by
-  induction t using Finset.cons_induction generalizing F r with
-  | empty => exact ⟨.C (F g), (MvPolynomial.totalDegree_C _).trans_le r.zero_le, by simp⟩
-  | cons j t _ ih =>
-    choose P d hP using fun i => ih (F := (fwdDiff (e j))^[i] F) (r := r - i) fun l hl => by
-      rw [← foldr_replicate, ← List.foldr_append]; exact h _ (by simp; omega)
-    refine ⟨∑ i ∈ .range (r + 1), (∑ l ∈ .range (i + 1), (binom i).coeff l • .X j ^ l) * P i,
-      MvPolynomial.totalDegree_finsetSum_le fun i hi => (MvPolynomial.totalDegree_mul ..).trans ?_, fun n => ?_⟩
-    · refine (add_le_add (MvPolynomial.totalDegree_finsetSum_le (d := i) fun l hl => (MvPolynomial.totalDegree_smul_le ..).trans ?_) (d i)).trans ?_
-      · simpa using hl
-      · simp at hi; omega
-    · rw [Finset.sum_cons, add_comm (n j • e j), ← add_assoc, formula (r := r + 1) (by rw [← foldr_replicate]; exact h _ (by simp)), map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp [hP, ← eval_binom, eval_eq_sum_range' (Nat.lt_succ_of_le (natDegree_binom i))]
-
 end RamanujanBound.Newton

@@ -82,11 +82,6 @@ theorem denseRange_SL_of {R : Type} [CommRing R] [TopologicalSpace R] [IsTopolog
   obtain ⟨a, b, c, e⟩ := exists_unipotents g k
   exact e ▸ S.mul_mem (mul_mem (mul_mem (l _) (u a)) (l b)) (u c)
 
-theorem denseRange_SL : DenseRange fun γ : SL(2, ℚ) => γ.map (algebraMap ℚ (𝔸 ℓ)) := denseRange_SL_of denseRange_rat fun e =>
-  have ⟨x, h⟩ := exists_isUnit_field (congrArg Prod.fst e)
-  have ⟨y, k⟩ := Af.exists_isUnit (congrArg Prod.snd e)
-  ⟨(x, y), Prod.isUnit_iff.2 ⟨h, k⟩⟩
-
 theorem denseRange_SL_finite : DenseRange fun γ : SL(2, ℚ) => (γ.map (algebraMap ℚ (Af ℓ)), γ.map (algebraMap ℚ ℚ_[ℓ])) := by
   have d := denseRange_SL_of (denseRange_rat_finite (ℓ := ℓ)) fun e =>
     have ⟨x, h⟩ := Af.exists_isUnit (congrArg Prod.fst e)

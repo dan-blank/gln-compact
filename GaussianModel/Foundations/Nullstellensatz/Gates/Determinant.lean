@@ -98,32 +98,10 @@ theorem block_half : block I (half M) = (2⁻¹ : ℝ) • (1 + block I M.toLine
 
 @[simp] theorem halfDet_one : halfDet 1 = 1 := by simpa using (Changes.half (I := ∅) (M := 1) fun _ _ _ => rfl).hasDet.halfDet_eq
 
-theorem halfDet_comm (M N) : halfDet (M * N) = halfDet (N * M) := by
-  have e (M N : Aut ℝ) (c) (h : HasDet (half (M * N)) c) : HasDet (half (N * M)) c := by convert h.conj N; exact LinearMap.ext (by simp [half_apply])
-  exact congrArg Classical.epsilon (funext fun c => propext ⟨e M N c, e N M c⟩)
-
-theorem halfDet_mul {S c d} (h : HasDet M.toLinearMap c) (k : HasDet N.toLinearMap d) (a : Within S M) (b : Within Sᶜ N) : halfDet (M * N) = halfDet M * halfDet N := by
-  refine HasDet.halfDet_eq ?_
-  convert h.halfDet.mul k.halfDet
-  exact LinearMap.ext fun x => by simp [half_apply, a.mul_apply b]; module
-
 theorem Signed.twist {c} (s : Signed M) (h : HasDet M.toLinearMap c) : c * halfDet M = halfDet M := by
   obtain ⟨I, ⟨-, rfl⟩, ⟨i, -⟩, -, e⟩ := (h.and (h.inv.and h.halfDet)).exists
   rw [← e, block_half, ← Matrix.det_transpose (_ • _), ← Matrix.det_mul, Matrix.det_transpose]; congr 1
   rw [Matrix.transpose_smul, Matrix.transpose_add, ← s.inv.2, Matrix.mul_smul, mul_add, ← i.block_mul, ← LinearEquiv.coe_toLinearMap_mul, mul_inv_cancel]
   simp [← Module.End.one_eq_id, add_comm]
-
-theorem exists_gram (I : Finset Pt) : ∃ (n : ℕ) (v : Aut ℝ → Fin n → ℝ), ∀ M N, Signed M → Changes I M⁻¹.toLinearMap → Changes I N.toLinearMap →
-    halfDet (M⁻¹ * N) = ∑ i, v M i * v N i := by
-  let w (M : Aut ℝ) (i : Fin I.card) : EuclideanSpace ℝ (I ⊕ I) :=
-    √2⁻¹ • .toLp 2 (Sum.elim ((1 : Matrix I I ℝ) · (I.equivFin.symm i)) (block I M.toLinearMap · (I.equivFin.symm i)))
-  let b := stdOrthonormalBasis ℝ (⋀[ℝ]^I.card (EuclideanSpace ℝ (I ⊕ I)))
-  refine ⟨_, fun M => (b.repr (exteriorPower.ιMulti ℝ _ (w M))).ofLp, fun M N s h k => ?_⟩
-  refine .trans ?_ (b.repr.inner_map_map (exteriorPower.ιMulti ℝ _ (w N)) (exteriorPower.ιMulti ℝ _ (w M))).symm
-  rw [exteriorPower.inner_ιMulti_ιMulti, (Changes.half (I := I) (M := M⁻¹ * N) fun x p n => (h _ p n).trans (k x p n)).hasDet.halfDet_eq, block_half,
-    LinearEquiv.coe_toLinearMap_mul, k.block_mul, s.inv.2, ← Matrix.det_submatrix_equiv_self I.equivFin.symm]
-  congr 1; ext i j
-  simp only [w, Matrix.of_apply, real_inner_smul_left, real_inner_smul_right, ← mul_assoc, Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2⁻¹)]
-  simp [PiLp.inner_apply, Matrix.mul_apply, Matrix.one_apply, mul_add, eq_comm]
 
 end GaussianFoundations.Nullstellensatz.Gates

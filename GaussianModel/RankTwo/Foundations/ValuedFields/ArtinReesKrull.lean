@@ -6,46 +6,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 
 variable {K : Lin} [Tensor K] [ValuedField K] {ι : Type} [Finite ι] {J : Type*} {A : K.Sub ι} {Y Z : K.Mod ι} {s t : ℝ}
 
-theorem len_eq_sum_of_antitone {Y : ℕ → K.Mod ι} (m : Antitone Y) (n : ℕ) (w : Y 0 ≲ Y n := by within) :
-    len (Y 0) (Y n) = ∑ i ∈ .range n, len (Y i) (Y (i + 1)) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, ← ih (Within.trans_le w (m n.le_succ)), len_add (m n.le_succ) (m n.zero_le) w]
-
-theorem len_eq_sum_of_monotone {Y : ℕ → K.Mod ι} (m : Monotone Y) (n : ℕ) (w : Y n ≲ Y 0 := by within) :
-    len (Y n) (Y 0) = ∑ i ∈ .range n, len (Y (i + 1)) (Y i) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, ← ih ((m n.le_succ).trans_within w), ← len_add (m n.zero_le) (m n.le_succ) w, add_comm]
-
-theorem len_inf_eq_sum {F : ℕ → K.Mod ι} (m : Antitone F) (Y Z : K.Mod ι) (n : ℕ) (w : Y ≲ Z := by within) :
-    len (Y ⊓ F 0) Z = ∑ i ∈ .range n, len (Y ⊓ F i) (Y ⊓ F (i + 1) ⊔ Z) + len (Y ⊓ F n) Z := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, ih, len_eq_of_le_left (inf_le_inf_left Y (m n.le_succ)) Z, add_assoc]
-
-theorem red_finsetSup_of_chain {X : J → K.Sub ι} (c : ∀ i j, X i ≤ X j ∨ X j ≤ X i) (F : Finset J) : red (F.sup X) = F.sup fun j => red (X j) := by
-  obtain rfl | n := F.eq_empty_or_nonempty
-  · simp
-  obtain ⟨j, m, h⟩ := F.exists_max_image (fun j => rk (X j)) n
-  exact (red.finsetSup_le F X).antisymm' <| Finset.le_sup_of_le m <| red.mono <|
-    Finset.sup_le fun i k => (c i j).elim id fun l => (eq_of_le_of_rk_le l (h i k)).ge
-
-theorem lead_finsetSup_of_chain {X : J → K.Sub ι} (c : ∀ i j, X i ≤ X j ∨ X j ≤ X i) (e : J → ℝ) (F : Finset J) (t : ℝ) :
-    lead t (F.sup fun j => twist (e j) (lat (X j))) = red ({j ∈ F | e j ≤ t}.sup X) := by
-  refine le_antisymm ?_ ?_
-  · have h : ∀ᶠ s in 𝓝[>] t, ∀ j ∈ F, t < e j → s ≤ e j :=
-      F.eventually_all.2 fun j _ => eventually_imp_distrib_left.2 fun h => (eventually_le_nhds h).filter_mono nhdsWithin_le_nhds
-    obtain ⟨s, h, l⟩ := (h.and eventually_mem_nhdsWithin).exists
-    refine lead_sub t (Finset.sup _ X) ▸ lead_le_of_le_sup_ball (Finset.sup_le fun j m => ?_) l
-    obtain k | k := le_or_gt (e j) t
-    · exact le_sup_of_le_left (twist_le_sub.2 (lat_le_sub_iff.2 (Finset.le_sup (by simp [m, k]))))
-    · exact le_sup_of_le_right (twist_lat _ (X j) ▸ inf_le_of_right_le (ball_le_ball (h j m k)))
-  · rw [red_finsetSup_of_chain c]
-    refine Finset.sup_le fun j m => ?_
-    rw [Finset.mem_filter] at m
-    exact lead_lat (X j) (sub_nonneg.2 m.2) ▸ lead_twist _ _ (lat (X j)) ▸ lead_mono le_rfl (Finset.le_sup_of_le m.1 le_rfl)
-
 theorem intervalIntegrable_excess_lead (Y Z : K.Mod ι) (s t : ℝ) : IntervalIntegrable (fun u => exc (lead u Y) (lead u Z)) MeasureTheory.volume s t :=
   (rk_strictMono.monotone.comp ((monotone_lead Y).sup (monotone_lead Z))).intervalIntegrable.sub (intervalIntegrable_rk_lead Z s t)
 

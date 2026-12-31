@@ -71,14 +71,6 @@ def cuspidal : Submodule ℂ (Forms (k + 2)) where
   add_mem' p q B b H a t e c := by simp only [map_add, smul_add, p B b H a t e c, q B b H a t e c]
   smul_mem' z _ p B b H a t e c := by rw [map_smul, map_smul, smul_comm, p B b H a t e c, smul_comm]
 
-theorem cuspidal_of {U : Forms (k + 2)} (h : ∀ e, HasParameters (rightD e) (μ e) U) (L) : rightDerivWord L U ∈ cuspidal μ := fun B b H a t => by
-  rw [← rightDerivWord_comm (rightD_comm (ops_le_special b))]
-  induction L with
-  | nil => exact fun e c => (capAt_pair (tied_right a t e) c _).symm.trans <| .trans (congrArg _ <|
-    (LinearMap.congr_fun (mem_centralizer_singleton.1 (capAt_mem _ (fun _ _ => mem_centralizer_singleton.2 (rightD_comm (ops_le_special b) e _ _).symm) c)).eq U).symm.trans
-      ((congrArg B (h e c)).trans (B.map_smul ..))) (map_smul ..)
-  | cons q L p => exact hasCharacter_iff.1 ((congrArg _ (tied_right a t q.1 q.2.1 q.2.2 _)).mpr (hasCharacter_right (hasCharacter_iff.2 p) (rightF_mem _ _ _)))
-
 variable (ι σ μ) in
 def sources : Submodule ℂ (ι → Forms (k + 2)) where
   carrier := {U | U ∈ tame (harish σ ·.1) ι ∧ (∃ r, ∀ i, U i ∈ within _ r) ∧ 
@@ -88,18 +80,6 @@ def sources : Submodule ℂ (ι → Forms (k + 2)) where
     fun i => add_mem (c i) (c' i)⟩
   smul_mem' z _ := fun ⟨a, ⟨r, b⟩, c⟩ => ⟨Submodule.smul_mem _ z a, ⟨r, fun i => Submodule.smul_mem _ z (b i)⟩,
     fun i => Submodule.smul_mem _ z (c i)⟩
-
-theorem sources_op {B U} (b : B ∈ ops (k + 2)) (h : U ∈ sources ι σ μ) : (fun i => B (U i)) ∈ sources ι σ μ :=
-  ⟨tame_op h.1 b, (diff_spreads (ops_le b) h.2.1.choose).imp fun _ s i => by simpa using s 1 le_rfl _ (by simpa using h.2.1.choose_spec i), 
-    fun i A a => h.2.2 i (A * B) (mul_mem a b)⟩
-
-theorem loses_op {B j} (b : B ∈ ops (k + 2)) : Loses (sources ι σ μ) j fun _ => B := loses_of (fun _ => rightD_comm (ops_le_special b)) fun _ => sources_op b
-
-theorem solid_sources : Solid (sources (κ × Datum k H) σ μ) := fun U ⟨a, ⟨r, b⟩, c⟩ f bd => by
-  obtain ⟨C, bd⟩ := isBigO_top.1 bd
-  refine ⟨fun B m M => ?_, ⟨r, fun i => Submodule.smul_mem _ _ (b i)⟩, fun i => Submodule.smul_mem _ _ (c i)⟩
-  obtain ⟨D, a⟩ := a B m M
-  exact ⟨C * D, fun i x p q => by simpa [mul_assoc] using norm_mul_le_of_le (bd i.2) (a i x p q)⟩
 
 theorem isCoef_slice (o : 0 ≤ σ) {U} (h : U ∈ smooth (sources ι σ μ) N) (j : κ → ι) (a : κ → Datum k H) (t : κ → _) :
     IsCoef σ μ N fun i => slice (a i) (t i) (U (j i)) := by
@@ -123,27 +103,6 @@ theorem isCoef_slice (o : 0 ≤ σ) {U} (h : U ∈ smooth (sources ι σ μ) N) 
 
 def view : Forms (k + 2) →ₗ[ℂ] Weights (k + 2) :=
   Capelli.translate ⟨(cols a)ᵀ, rows a, mul_eq_one_comm.1 (Matrix.ext (rows_cols a)), Matrix.ext (rows_cols a)⟩ ⟨_, _, lat_mul a, mul_eq_one_comm.1 (lat_mul a)⟩ ∘ₗ slice a t
-
-theorem view_apply (U h) : view a t U h = U (spot a t ((cols a)ᵀ * of h * lat a)) ∅ := rfl
-
-theorem rgt_rightF_mem_tied (i j) : (rgt a i j, rightF false i j) ∈ tied (view a t) := fun U => by
-  have this (i j U) : slice a t (rightD false i j U) = rightF false i j (slice a t U) := tied_right a t false i j U
-  simp only [view, LinearMap.comp_apply]; rw [← Module.End.mul_apply (rightF ..), rightF_translate]
-  simp [rgt, between, this]
-
-theorem tied_lat : (latOp, leftFunDerivation false 0 0) ∈ tied (view a t) := fun U => by
-  simp only [view, LinearMap.comp_apply]; rw [← Module.End.mul_apply (leftFunDerivation ..), leftF_mul_translate, Module.End.mul_apply]
-  refine congrArg _ (Weights.ext fun g h => ?_)
-  change _ = between (cols a) (rows a)ᵀ (leftFunDerivation false) 0 0 _ g
-  rw [leftFunDerivation, traceless, between_less (cols_rows a), slice_apply, latOp_apply _ (spot_mem a t h)]
-  have : ∑ i, ∑ j, (a.x.2.1 i * tau a.x j) • leftField i j g + (-((k + 2 : ℕ) : ℂ)⁻¹) • ∑ i, leftField i i g =
-      of.symm (vecMulVec a.x.2.1 (tau a.x ᵥ* of g) + (-((k + 2 : ℕ) : ℂ)⁻¹) • of g) := by
-    ext; simp [leftField, vecMulVec_apply, vecMul, dotProduct, mul_sum, mul_assoc]
-  refine .trans (b := wirtingerDeriv false (slice a t U) g _) ?_ ((congrArg _ this.symm).trans (by
-    simp only [wirtinger_add_right, wirtinger_sum_right, wirtinger_smul_right]; simp [less, between, leftDer_apply h, ← sub_eq_add_neg]; rfl))
-  rw [wirtinger_slice_eq a t U _ h, Equiv.apply_symm_apply, latField, ← beta_gm (spot_mem a t h), ← tauCovector_eq_tau, ← tauCovector_eq_tau]; generalize beta _ = β
-  refine congrArg (wirtingerDeriv _ U _ · ∅) ?_
-  apply point_ext₂ <;> simp [spot, vecMul_add, vecMul_neg, vecMul_smul, vecMul_vecMulVec, -smul_of, -neg_smul]
 
 theorem bd_le {M : Datum k H → Mat (k + 2)} (h : ∀ j, Bd (M · j)) : ∀ᶠ C in Filter.atTop, ∀ i j a, ‖M a i j‖ ≤ C :=
   Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => let ⟨C, h⟩ := isBigO_top.1 (h i j)

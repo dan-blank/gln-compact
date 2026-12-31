@@ -206,9 +206,6 @@ theorem map_mulVec_volume (g : GL ι 𝔸) : volume.map (g.1 *ᵥ ·) = ENNReal.
 theorem integral_mulVec (g : GL ι 𝔸) (f : (ι → 𝔸) → E) : ∫ x, f (g.1 *ᵥ x) = (absDet g)⁻¹ • ∫ x, f x := by
   rw [← (measurableEmbedding_mulVec g).integral_map, map_mulVec_volume, integral_smul_measure, ENNReal.toReal_ofReal (inv_pos.2 (absDet_pos g)).le]
 
-theorem lintegral_mulVec (g : GL ι 𝔸) (f : (ι → 𝔸) → ENNReal) : ∫⁻ x, f (g.1 *ᵥ x) = .ofReal (absDet g)⁻¹ * ∫⁻ x, f x := by
-  rw [← (measurableEmbedding_mulVec g).lintegral_map, map_mulVec_volume, lintegral_smul_measure]; rfl
-
 theorem scalar_mulVec (a : 𝔸ˣ) (x : ι → 𝔸) : (GeneralLinearGroup.scalar ι a).1 *ᵥ x = a.1 • x := funext fun _ => mulVec_diagonal ..
 
 omit [DecidableEq ι] in

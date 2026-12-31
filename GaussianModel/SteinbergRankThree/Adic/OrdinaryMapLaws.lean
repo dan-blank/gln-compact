@@ -124,17 +124,6 @@ theorem ordMap_inside [∀ i, Fintype (ι i)] [∀ i, Fintype (κ i)] [∀ i, De
 theorem ordMap_comap [∀ i, Fintype (ι i)] [∀ i, Fintype (κ i)] [∀ i, DecidableEq (ι i)] (e : ∀ i, κ i ↪ ι i) {a : ∀ i, Matrix (κ i) (κ i) Cl} (h : Ordinary a := by fun_prop) :
     ordMap K (R.comap e) a = ordMap K R fun i => (Adic.incl Cl (e i) * a i * (Adic.incl Cl (e i))ᵀ :) := ordMap_inside (R.comap_inside e)
 
-theorem ordMap_fst [∀ i, DecidableEq (κ i)] (R : Chart fun i => ι i × κ i) (h : Ordinary a := by fun_prop) :
-    ordMap K R.fst a = ordMap K R fun i => a i ⊗ₖ 1 := by
-  rw [ordMap_eq _ h, ordMap_eq _ (by fun_prop)]; congr 1; ext i x y
-  by_cases k : ∃ u v w, R.Links (i := i) (u, w) (v, w) x y
-  · obtain ⟨u, v, w, k⟩ := k
-    have : R.fst.Links u v x y := let ⟨e, c, k⟩ := k; ⟨e, (w, c), k⟩
-    simp [k.kernel, this.kernel]
-  rw [Chart.kernel_eq_zero fun u v ⟨e, c, l⟩ => (k ⟨u, v, c.1, e, c.2, l⟩).elim, Chart.kernel_eq_zero]
-  rintro ⟨u, w⟩ ⟨v, w'⟩ l
-  simp [show w ≠ w' by rintro rfl; exact k ⟨u, v, w, l⟩]
-
 variable [∀ i, DecidableEq (ι i)] [∀ i, DecidableEq (κ i)] {R R'}
 
 variable (K) in

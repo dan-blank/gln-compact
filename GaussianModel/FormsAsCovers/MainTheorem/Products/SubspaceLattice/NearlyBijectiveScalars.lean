@@ -10,8 +10,6 @@ open Summit.Model (dim)
 variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {e g : Point} {W : Stage F} {a δ : ι → Deg H}
   {κ : Type} [Fintype κ] {N A : W.Sub}
 
-theorem Frame.Null.add' {f f' : ι → ℝ} (h : F.Null f) (k : F.Null f') : F.Null (f + f') := by simpa using! h.add k
-
 theorem Frame.null_sum {f : κ → ι → ℝ} (h : ∀ k, F.Null (f k)) : F.Null fun n => ∑ k, f k n := by simpa using tendsto_finsetSum .univ fun k _ => h k
 
 namespace Stage

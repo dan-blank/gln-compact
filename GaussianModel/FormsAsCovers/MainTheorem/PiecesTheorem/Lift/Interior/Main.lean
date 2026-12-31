@@ -154,14 +154,6 @@ theorem Halved.loss_le (f : Halved o T S ρ σ Γ t D δ) (j : Face o (S.ker (ρ
   le_of_frequently ((((j.tendsto_row (p.add ct)).add (j.tendsto_row (c.add ct))).sub ((j.tendsto_bar (p.add ct) (c.add ct) (by simpa using i.1)).const_mul 2)).congr
     fun _ => by rw [Split.loss]; ring) (f.mono fun _ h => (h a m).2 e i c)
 
-theorem Odd.bar_rest {y s : Sect Y H} (pos : 0 ≤ D) (eq : σ * y = ⟨D, 1, Y.all.one pos⟩ * s) (h : b + s.e = a) : bar (S.rest ρ σ) a (a + D) ≤ dim M a - reach M b a s.s := by
-  have deg : b + y.e + σ.e = a + D := by have e : σ.e + y.e = D + s.e := congrArg Sect.e eq; linear_combination (norm := abel) h + e
-  rw [Split.bar_eq, ← S.rank (s.mem_of h.le), ex_eq, top_inf_eq]
-  refine sub_le_sub_left (dim_submodule_mono ?_) _
-  rintro _ ⟨v, rfl⟩
-  exact Submodule.mem_sup_left (((S.shift σ).map_apply deg ⊤).ge ⟨S.app y.s b _ v, trivial, (S.comp (y.mem_of le_rfl) (σ.mem_of deg.le) v).trans <|
-    congr(S.app ($eq).s b _ v).trans <| (S.comp (s.mem_of h.le) (Y.all.one (by simpa)) v).symm.trans (S.central 1 (Y.all.one (by simpa)) _)⟩)
-
 theorem exists_round (d : ℕ) : ∃ C : ℕ, ∀ {P F : Type} [Divisors P] [OpField F] {X : Summit.Model P d} {Y : X.Over} {H} [Consts Y.C F] [Serves Y.C F] {E}
     {T : NearSectionPair (Y := Y) (F := F) H E} {B} {A : Ground.Tame B tripleUltrafilter} {Z : Sites T A} {M : Y.Mod H} [HasLengths M] {S : Odd M} {ρ σ Γ} {o t D a p : Deg H} {δ} (q : Face o (S.ker ρ) Z),
     Halved o T S ρ σ Γ t D δ → Commute ρ σ → 0 < δ → Cvx t.1 → IsAmple (Y.all.rich H) p → (∀ n : ℤ, |n| ≤ C → a + n • p ∈ Γ ∧ Cvx (a + n • p).1 ∧ IsRound q.inner p (a + n • p + t) δ) →

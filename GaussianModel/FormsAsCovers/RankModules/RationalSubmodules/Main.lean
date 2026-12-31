@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.RankModules.RationalSubmodules.InvariantFormulas
-import GaussianModel.FormsAsCovers.RankModules.RationalSubmodules.CompleteConditions
+import GaussianModel.FormsAsCovers.RankModules.RationalSubmodules.LowerPartClosure
 import GaussianModel.FormsAsCovers.RankModules.WildModules.Defs
 
 noncomputable section
@@ -23,9 +23,6 @@ namespace Acting
 variable (S : Acting P W M)
 
 def Commutes (u : W.total M ⟶ W.total M) : Prop := ∀ ⦃a b⦄ (s : S.sec a b), S.total s ≫ (P.T b).map u = (P.T a).map u ≫ S.total s
-
-def Preserves (B : W.Good M) : Prop :=
-  ∀ ⦃a b⦄, 0 ≤ a → b ≤ 1 → ∀ s ∈ S.sec a b, (σ.rankFn 0).r ((P.T a).map B.ι ≫ s ≫ (P.T b).map B.p) = 0
 
 variable {S} {u v : W.total M ⟶ W.total M} in
 theorem Commutes.closed (h : S.Commutes u) (k : S.Commutes v) : S.Commutes (-u) ∧ S.Commutes (u + v) ∧ S.Commutes (v ≫ u) :=
@@ -60,15 +57,6 @@ def lifted (𝓕 : Filter (Acting P W M)) : Formulas (W.total M) where
     simp only [← Functor.map_comp_assoc, ← q]
     simp [← reassoc_of% e', (t.map (P.T b)).zero]
 
-theorem preserves (fit : P.Fits σ β' steps) (complete : Shear.IsComplete σ) (bdd : ∀ b, ∃ C, ∀ E, σ.mass ((P.T b).obj E) ≤ C * σ.mass E)
-    (last : W.T W.last = P.T 1) {𝓕 : Filter (Acting P W M)} {B} (h : IsClosure (lifted 𝓕) B) : ∀ᶠ S in 𝓕, S.Preserves B := by
-  obtain ⟨A, f, m, θ, lt, least⟩ := h
-  refine Eventually.mono m fun S k a b p q s m => S.r_closure fit (rightCont complete) bdd (y := f ≫ W.head M)
-    (fun s m => (k ⟨s, m⟩).imp fun v e => by simp [reassoc_of% e, S.head]) last lt (fun C => ?_) p q m
-  have e : W.unit.hom.app M ≫ C.p = _ := (W.unit.hom.naturality C.p).symm
-  rw [least, ← Preadditive.IsIso.comp_right_eq_zero _ (W.unit.hom.app C.quot)]
-  simp only [Twists.head, Category.assoc, e]
-
 end Acting
 
 variable {k N : Lin} [Tensor k] [Complete k] [Products k] [Sited N] {ι I : Type} {𝒱 : Filter I} [𝒱.NeBot]
@@ -86,20 +74,4 @@ structure IsPure (Φ : LimChart (W.total M) N σ 𝒱) (K : Kron k ι) (j : Site
   sec {a b} (s) : (∀ i, s i ∈ W.sec a b) → ∃ x ∈ own K.toMod, x.map j.toHom = oper Φ s
   full : ∀ x ∈ off K.ring K.spare, ∃ u : I → _, (∀ i, ∀ᶠ S in 𝓕, S.Commutes (u i)) ∧ Φ.op u = x.map j.toHom
 
-namespace IsPure
-variable {Φ : LimChart (W.total M) N σ 𝒱} {K : Kron k ι} {j : SitedFieldEmbedding k N} {𝓕 : Filter (Acting P W M)} (h : IsPure Φ K j 𝓕) (hl : 1 / 4 ≤ K.l)
-  (low : ∀ C : W.Good M, -γ ≤ W.tilt K.l C.obj / σ.rk 0 (W.total M)) {Y : k.Sub Unit} (y : K.Rational Y)
-include h hl low y
-
-theorem exists_sheaf (pos : 0 < ζ) : ∃ B : I → W.Good M, (∀ i, ∀ᶠ S in 𝓕, S.Preserves (B i)) ∧
-    K.growth j (space Φ B) ∈ Set.Icc (-γ) (K.growth j (j Y) + ζ) ∧ dist (j Y) (space Φ B) ≤ spread J β size * (K.growth j (j Y) + γ + ζ) := by
-  obtain ⟨_, _, fit⟩ := h.fit
-  simp only [Kron.growth, h.p, h.q]
-  refine (exists_near Φ (𝔽 := Acting.lifted 𝓕) h.regular ⟨hl, K.l_mem.2⟩ low h.first_mem h.sec_mem
-    (Chart.definable_mem Φ (fun _ m => m) (y.definable.map j.toEmb h.full)) (fun s m => ?_) pos).imp fun B k =>
-      ⟨fun i => Acting.preserves fit h.complete h.bdd h.last (k.1 i), k.2⟩
-  obtain ⟨x, o, e⟩ := h.sec s m
-  exact e ▸ (y.keeps o).map j.toHom
-
-end IsPure
 end FormsAsCovers.Labels

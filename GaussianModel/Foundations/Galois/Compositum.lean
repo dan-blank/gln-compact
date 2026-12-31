@@ -87,9 +87,6 @@ theorem rich_of_intermediate {F : SubField L} (l : K ≤ F) (k : F ≤ N) : F.Ri
 
 end IsGaloisExt
 
-theorem isGaloisExt_iff_splits (rich : K.Rich) : IsGaloisExt K N ↔ K.Splits N :=
-  ⟨fun h => ⟨h.le, fun _ _ k _ _ _ x => let ⟨_, r, m, all⟩ := h.hasRoots_self rich le_rfl x; k r all _ m⟩, (·.isGaloisExt rich.1)⟩
-
 theorem Action.fixing_fixedBy (ρ : Action G L) (f : ρ.Faithful) {H : Subgroup G} (c : IsClosed (H : Set G)) : ρ.fixing (ρ.fixedBy H) = H := by
   refine le_antisymm (fun g m => ?_) fun g m _ _ _ x => ρ.fixedBy_apply.1 x g m
   have : CompactSpace H := isCompact_iff_compactSpace.1 c.isCompact

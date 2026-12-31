@@ -86,13 +86,4 @@ theorem isDomain_tensor [IsAlgClosed k] [IsDomain A] [IsDomain B] : IsDomain (A 
     exact tensor_mul_ne_zero z.1 z.2⟩
   exact NoZeroDivisors.to_isDomain _
 
-variable (A B) in
-theorem isDomain_fractions_tensor (σ : Type) [Algebra (MvPolynomial σ k) A] [IsScalarTower k (MvPolynomial σ k) A] [IsFractionRing (MvPolynomial σ k) A]
-    [IsDomain B] : IsDomain (A ⊗[k] B) := by
-  let R := MvPolynomial σ k
-  have : IsDomain (R ⊗[k] B) := ((Algebra.TensorProduct.comm k R B).toMulEquiv.trans (MvPolynomial.algebraTensorAlgEquiv k B).toMulEquiv).isDomain
-  have := IsLocalization.isDomain_of_le_nonZeroDivisors ((R ⊗[k] B) ⊗[R] A) (M := Algebra.algebraMapSubmonoid (R ⊗[k] B) (nonZeroDivisors R))
-    (map_le_nonZeroDivisors_of_injective (algebraMap R (R ⊗[k] B)) (includeLeft_injective (S := k) (algebraMap k B).injective) le_rfl)
-  exact ((cancelBaseChange k R R A B).symm.trans (Algebra.TensorProduct.comm ..)).toMulEquiv.isDomain
-
 end RamanujanBound.Dim

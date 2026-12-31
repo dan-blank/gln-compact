@@ -55,8 +55,6 @@ theorem Chart.natural_op (o j i) : L.Natural X 0 fun M => d.co M j ∘ₗ (K.pro
     rw [map_mul, Module.End.mul_apply, ← eval_pure, ← eval_op, map_mul]
     exact congrArg (M.eval _) ((eval_op (Q := (K.half M).toValue) ..).trans (congrArg _ (eval_pure ..)))
 
-theorem Chart.natural_one (j i) : L.Natural X 0 fun M => d.co M j ∘ₗ 1 ∘ₗ c.re M i := by simpa only [map_one] using c.natural_op d 1 j i
-
 theorem Chart.natural_act {𝔣 : G.Frame} [G.Has 𝔣] {H H' m} (a : K.bounds.Adm H) (b : (e.bounds L.u).Adm H')
     (k : Entries (fun i => tens₂ (tens₂ (L.whole X n i) (H i)) (H' i)) m) (j i) : L.Natural X n fun M => d.co M j ∘ₗ (K.prod M E).act (𝔣.ker m) ∘ₗ c.re M i :=
   have a := Bounds.adm_tens (𝓑 := L.integral X) ⟨n, le_rfl⟩ a

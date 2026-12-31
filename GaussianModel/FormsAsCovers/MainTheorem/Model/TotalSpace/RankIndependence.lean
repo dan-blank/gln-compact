@@ -127,9 +127,6 @@ variable [OpField F] [Consts K F] [HasPoints K F] {A : Chart K F E d} {B : Chart
 variable (A B f C) in
 abbrev Paired := IsPair (UltraPower F late) A.variety.Γ fun D => B.variety.Γ fun G => (D + C) (G.comp f)
 
-theorem paired_Γ (D) : Paired A B f C (A.variety.Γ D) (B.variety.Γ fun G => (D + C) (G.comp f)) :=
-  ⟨⟨Unit, Empty, fun _ => D, Empty.elim, 1⟩, by and_intros <;> ext <;> simp [SectionFormula.mem_eval, (Equiv.funUnique Unit _).exists_congr_left]⟩
-
 variable (h : A.Maps B id f) (same : ∀ {Q}, IsPolytope Q → (B.variety.vol fun G => Q (G.comp f)) = A.variety.vol Q)
 include h
 

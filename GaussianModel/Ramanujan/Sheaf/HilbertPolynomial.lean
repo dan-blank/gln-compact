@@ -47,9 +47,6 @@ theorem hilbert_eq (H : X.IsHilbert f P) : X.hilbert f = P := unique (Classical.
 
 end Variety.IsHilbert
 
-theorem Variety.hilbert_congr (e : f =ᶠ[X.large] f') : X.hilbert f = X.hilbert f' :=
-  congrArg Classical.epsilon (funext fun _ => propext ⟨(·.congr e), (·.congr e.symm)⟩)
-
 namespace GrMod
 variable {C : Type} [SmallCategory C] [Abelian C] {E F : X.Sheaf C} {σ : Type} [Fintype σ] [LinearOrder σ]
 
@@ -129,11 +126,6 @@ variable {E}
 theorem euler_of_good (c : E.el.Good g) : E.euler g = len (E.obj g) := by
   obtain ⟨P, H, e, _⟩ := exists_hilbert E
   rw [euler, H.hilbert_eq, e g c]
-
-theorem euler_congr [F.IsRegular] (u : E ⟶ F) (i : X.IsoOn .univ u.el.hom) : E.euler = F.euler := hilbert_congr <| by
-  filter_upwards [E.isRegular, F.isRegular] with a x y
-  have := isIso_app_of_good i x y
-  exact len_congr (asIso (u.app a))
 
 variable {e : E ⟶ E} (i : e ≫ e = e)
 include i

@@ -73,14 +73,6 @@ theorem isPow_sec (n : ℕ) (e : n • L.deg = g) (E : 𝔸.Mod R) : (point R L)
     rw [pow_succ']
     exact ObjectProperty.hom_ext _ ((𝔸.toTwist_comp R L.x _ E.obj L.x_mem).symm.trans (_ ≫= (𝔸.toTwist_twist R _ E.obj k).symm))
 
-theorem descends_of_line {σ : Stability (𝔸.Mod R)} (t : σ.Turns σ.toSlicing (tw 𝔸 R L.deg).obj (π / 6)) {T O P M : 𝔸.Mod R} (p : O ⟶ P) (q : O ⟶ M)
-    {ι : Type*} [Fintype ι] (γ : ι → (T ⟶ O)) (z : ι → Subring.center B) {n : ℕ} {η w m : ℝ}
-    (kills : Faint σ (∑ k, γ k ≫ p ≫ sec (z k) (n • L.deg) P) η) (hw : w ∈ Ioc 0 (1 / 2)) (hm : σ.mass M ≤ m)
-    (h : σ.mass (cone p) + η + σ.mass (cone (∑ k, γ k ≫ q ≫ sec (z k) (n • L.deg) M)) +
-      n * (σ.mass (cone (sec L.x L.deg M)) + σ.mass (cone (sec L.x L.deg P))) ≤ w ^ 2 * m) :
-    (point R L).Descends σ M (σ.mass M + 1000 * w * m) (1000 * w * m) :=
-  Point.descends (L := point R L) t (natural_sec _ _) (isPow_sec L n rfl) (fun k => natural_sec (z k) _) p q γ kills hw hm h
-
 def move (j : ℕ) : 𝔸.Line :=
   { L with
     x := L.x + j • L.y
@@ -140,27 +132,5 @@ theorem perp_move [Algebra ℚ R] {i j : ℕ} (n : i ≠ j) (X Y : 𝔸.Large R)
   simp only [map_pow, Polynomial.aeval_X, za] at this
   have _ := (isUnit_iff_isIso _).1 (c.isUnit.pow m)
   exact (cancel_mono (c.1 ^ m)).1 (this.trans (zero_comp.trans zero_comp.symm))
-
-theorem slight_of_line [Algebra ℚ R] {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-    [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D] [IsTriangulated D] (ι : D ⥤ 𝔸.Large R) [ι.CommShift ℤ] [ι.IsTriangulated] [ι.Full]
-    [ι.Faithful] {σ : Stability D} {up far : D → D} {n : ℕ} {C : ℝ} (p : 0 < n) (e : ∀ E, ι.obj (up E) ≅ (𝔸.twist R L.deg).obj (ι.obj E))
-    (e' : ∀ E, ι.obj (far E) ≅ (𝔸.twist R (n • L.deg)).obj (ι.obj E)) (h : ∀ E, σ.mass (far E) ≤ C * σ.mass E) : Slight σ up ((1 + C) / n) := by
-  let x j E : E ⟶ up E := ι.preimage (times (move L j).x L.deg _ ≫ (e E).inv)
-  have c j E : ι.obj (cone (x j E)) ≅ cone (times (move L j).x L.deg (ι.obj E)) := (coneMap ..).symm ≪≫ coneCongr (.refl _) (e E).symm (by simp [x])
-  refine slight_of_pencil x (fun j E => ⟨ι.preimageIso (c .. ≪≫ coneIso _ _ (e E).symm ≪≫ koszul (move L j) _ ≪≫ (c ..).symm)⟩)
-    (fun i j l A B => (Perp.map_iff ι).1 ((perp_move L l.ne' _ _).of_iso (c ..).symm
-      (coneShift _ _ 1 _ ≪≫ Functor.mapIso _ (c ..).symm ≪≫ ((ι.commShiftIso (1 : ℤ)).app _).symm))) p fun E => ?_
-  suffices ∀ n, Nonempty (ι.obj (up^[n] E) ≅ (𝔸.twist R (n • L.deg)).obj (ι.obj E)) from
-    (σ.mass_iso (ι.preimageIso ((this n).some ≪≫ (e' E).symm))).trans_le (h E)
-  intro n
-  induction n with
-  | zero => rw [zero_smul]; exact ⟨((𝔸.twistZero R).app _).symm⟩
-  | succ n ih =>
-    rw [Function.iterate_succ_apply']
-    exact ⟨e _ ≪≫ Functor.mapIso _ ih.some ≪≫ (𝔸.twistAdd R _ _ _ (succ_nsmul ..).symm).app _⟩
-
-theorem slight_tw [Algebra ℚ R] {σ : Stability (𝔸.Mod R)} {n : ℕ} {C : ℝ} (p : 0 < n) (h : ∀ E, σ.mass ((tw 𝔸 R (n • L.deg)).obj E) ≤ C * σ.mass E) :
-    Slight σ (tw 𝔸 R L.deg).obj ((1 + C) / n) :=
-  slight_of_line L (isFin _).ι p (fun _ => .refl _) (fun _ => .refl _) h
 
 end FormsAsCovers.Shear

@@ -37,9 +37,6 @@ theorem AllFin.inf (h : V.AllFin p Y) (h' : V.AllFin p Y') : V.AllFin p (Y ⊓ Y
   ⟨fun x => by filter_upwards [h.1 x, h'.1 x, Fam.fibre_inf Y Y'] with _ a b e using e ▸ ⟨Class.inf _ a.1 b.1, inf_le_of_left_le a.2⟩,
     fun t => Class.inf _ (h.2 t) (h'.2 t)⟩
 
-theorem AllFin.bot : V.AllFin p (⊥ : (Fam (J → M k) L).Sub ι) :=
-  ⟨fun _ => (Fam.fibre_bot _ ι L).mono fun _ e => e ▸ ⟨Class.bot _, bot_le⟩, fun _ => Class.bot _⟩
-
 variable [c.C.toClass.HasScalars k] [c.spectrum.Growth] [FiniteDimensional ℝ U]
 
 theorem AllFin.ev (h : V.AllFin p Y) (x) : (sides U (J → ℤ)).ev x (V.bothForms p Y) = V.dirDeg p x Y := by
@@ -94,8 +91,6 @@ def data : DegreeData (Between S.lo S.hi) (sides U (J → ℤ)) where
       ⟨a, fun x => (e a x).2 (x.rec (fun x => (h x).2) fun t => (k t).2)⟩⟩
 
 variable {S} {X : Between S.lo S.hi}
-
-theorem data_fin : S.data.Fin X ↔ S.vars.AllFin S.probe X.1 := .rfl
 
 theorem ev_deg (h : S.data.Fin X) (x) : (sides U (J → ℤ)).ev x (S.data.deg X) = S.vars.dirDeg S.probe x X.1 - S.vars.dirDeg S.probe x S.lo := by
   rw [← Vars.AllFin.ev h, ← S.fin_lo.ev, ← map_sub]; rfl

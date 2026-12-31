@@ -83,9 +83,6 @@ theorem down_le_iff : b.down Y ≤ V ↔ Y ⊓ sub (span M) ≤ b.up V := by
 theorem down_le_down_iff : b.down Y ≤ b.down Z ↔ Y ⊓ sub (span M) ≤ Z ⊔ sub (core M) := by
   rw [down_le_iff, up_down, sup_comm, ← sup_inf_assoc_of_le _ (by simp), sup_comm]; simp
 
-theorem down_within_down_iff : b.down Y ≲ b.down Z ↔ Y ⊓ sub (span M) ≲ Z ⊔ sub (core M) :=
-  exists_congr fun t => by rw [← down_twist, down_le_down_iff]; simp
-
 theorem len_down' (Y Z : K.Mod ι) (w : Y ⊓ sub (span M) ≲ Z ⊔ sub (core M) := by within) :
     len (b.down Y) (b.down Z) = len (Y ⊓ sub (span M)) (Z ⊔ sub (core M)) := by simpa [down] using b.sub_iso.symm.len_relImage' Y Z w
 
@@ -97,10 +94,6 @@ theorem len_up (l : U ≤ sub E) (w : U ≲ V := by within) : len (b.up U) (b.up
 theorem len_down_ball (Y : K.Mod ι) (t : ℝ) (w : Y ≲ M := by within) : len (b.down Y) (ball t) = len Y (twist t M) := by
   rw [← b.len_down w.span_le (by simp), down_twist, down_self, twist_lat, inf_comm, len_inf_of_le (b.down_le Y)]
 
-theorem len_down_sup_ball (Y Z : K.Mod ι) (t : ℝ) (w : Y ≲ M := by within) : len (b.down Y) (b.down Z ⊔ ball t) = len Y (Z ⊔ twist t M) := by
-  rw [← b.len_down w.span_le (by simp), down_sup_twist, twist_lat, inf_comm, ← sup_inf_assoc_of_le _ (b.down_le Z), len_inf_of_le (b.down_le Y)]
-
-theorem lies_down (o : On S b.rel) (y : Lies S Y) : Lies S (b.down Y) := (Lies S).relPreimage (lies_sub.2 o) y
 theorem lies_up (o : On S b.rel) (u : Lies S U) : Lies S (b.up U) := (Lies S).relImage (lies_sub.2 o) u
 
 @[simps] def copy (g : Equiv.Perm Site) {F : K.Sub κ} (m : move g M = N) (e : perm g E = F) : Basis N F where
@@ -108,9 +101,6 @@ theorem lies_up (o : On S b.rel) (u : Lies S U) : Lies S (b.up U) := (Lies S).re
   source := by rw [← Hom.map_map, b.source, e]
   kernel := by rw [← Hom.map_comap, b.kernel, Lax.map_bot]
   image := by simpa [m] using congr(move g $b.image)
-
-theorem down_copy (g) {F : K.Sub κ} (m : move g M = N) (e : perm g E = F) (Y : K.Mod ι) : (b.copy g m e).down (move g Y) = move g (b.down Y) := by
-  simp [down]
 
 end Basis
 
@@ -139,13 +129,6 @@ theorem exists_basis_off {A : Set Site} (r : rk E = freeRk M) (c : A.Countable) 
   obtain ⟨S', l', n', e⟩ := On.exists_countable e
   obtain ⟨b, T, -, -, d, o⟩ := exists_basis_fresh r (n.union n') c (Lies.inl m) (On.inr e)
   exact ⟨b, by sites⟩
-
-theorem exists_basis_indep {X : K.Sub μ} (a : Apart M (sub X)) (w : M ≲ ball 0 := by within) : ∃ b : Basis M (span M), Indep b.rel X := by
-  obtain ⟨S, x, m⟩ := a.symm
-  obtain ⟨A, l, c, x⟩ := On.exists_countable (lies_sub.1 x)
-  have m := Lies.mono m (Set.compl_subset_compl.2 l)
-  obtain ⟨b, o⟩ := exists_basis_off (freeRk_eq M).symm c m (Lies.span m)
-  exact ⟨b, Indep.symm ⟨A, x, o⟩⟩
 
 theorem len_twist_eq_freeRk (M : K.Mod ι) (h : 0 ≤ t) : len M (twist t M) = t * freeRk M := by
   obtain ⟨E, -, ⟨b⟩⟩ := exists_basis M

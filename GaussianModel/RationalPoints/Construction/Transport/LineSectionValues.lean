@@ -89,8 +89,6 @@ def offsets (m : ℕ+) : AddSubgroup (Torus k) := .pi .univ fun _ => torsion k m
 
 variable {m n : ℕ+}
 
-theorem mem_offsets : ω ∈ offsets k m ↔ ∀ j, (m : ℕ) • ω j = 0 := by simp only [offsets, AddSubgroup.mem_pi, Set.mem_univ, true_imp_iff, mem_torsion]
-
 instance : Finite (offsets k m) :=
   .of_injective (fun ω j => (⟨ω.1 j, ω.2 j trivial⟩ : torsion k m)) fun _ _ h => Subtype.ext (funext fun j => congrArg Subtype.val (congrFun h j))
 

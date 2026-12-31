@@ -107,8 +107,6 @@ abbrev coin : Family Ω (Finset I) Λ where
     · simpa [← F.move_add, add_comm a] using F.d_move a (fun i => x (.inr i)) i
   move_mem h l m := mem_prod.2 ⟨(F.tens s.sub).move_mem h (by grw [← l]; rw [add_sub_right_comm]) (mem_prod.1 m).1, F.move_mem h l (mem_prod.1 m).2⟩
 
-theorem twist_coin : (F.coin s k).twist j = (F.arrow s j k).cone := rfl
-
 end
 
 structure Iso where

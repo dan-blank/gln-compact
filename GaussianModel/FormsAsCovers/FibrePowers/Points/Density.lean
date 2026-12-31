@@ -213,7 +213,4 @@ theorem Stretches.exists_dense [NeZero n] {x : B.Point L n} (s : Stretches x) : 
   · rw [← ((rankOne L n B).emb.upow s.𝒲).toEmb.rk_eq]
     simpa only [Hom.map_inf, e, diag] using s.rk_inf_le X Y
 
-theorem exists_dense [NeZero n] (x : B.Point L n) : ∃ p : Dense L n, ∀ (X : (Sht (matrices L) n).Sub Unit) Y,
-    rk (p.emb X ⊓ udiag p.𝒲 _ Y) ≤ rk (x.emb X ⊓ (rankOne L n B).emb Y) := (nonempty_stretches x).elim fun s => s.exists_dense.imp fun _ h X => (h.2 X).2
-
 end FormsAsCovers.Powers.Points

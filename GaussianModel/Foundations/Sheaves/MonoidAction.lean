@@ -59,7 +59,6 @@ theorem Apart.smul_right (h : Apart G I) (h' : Apart G F) : Apart G (I • F) :=
 theorem images_smul {P : Class L} (hP : ∀ {ι : Type} [Finite ι] g (X : L.Sub ι), P X → P (perm g X)) (hI : images P I) (hF : images P F) :
     images P (I • F) := (images P).reindex (images_product hP hI hF)
 
-theorem smul_of_not_apart (h : ¬Apart I F) : I • F = ⊥ := by simp [smul_def, product_of_not_apart h]
 theorem sat_smul (h : Apart I F) : sat (I • F) = sat F ⊓ (sat I).pow ι := by simp [smul_eq_reindex, sat_product h.symm, tens_unit]
 theorem rk_smul (h : Apart I F) : rk (sat (I • F)) = rk (sat I) * rk (sat F) := by simp [smul_def, rk_product h]
 theorem height_smul (h : Apart I F) : height (I • F) = rk (sat F) * height I + rk (sat I) * height F := by simp [smul_def, height_product h]
@@ -117,11 +116,6 @@ theorem len_smul_left (h : Apart I F) (h' : Apart I' F) (s : sat I ≤ sat I') :
   (len_reindex ..).trans (len_product_left h h' s)
 theorem len_smul_right (h : Apart I F) (h' : Apart I F') (s : sat F ≤ sat F') : len (I • F) (I • F') = rk (sat I) * len F F' :=
   (len_reindex ..).trans (len_product_right h h' s)
-theorem smul_le_iff_left (h : Apart I F) (h' : Apart I' F) (n : F ≠ ⊥) : I • F ≤ I' • F ↔ I ≤ I' :=
-  reindex_le_reindex.trans (product_le_iff_left h h' n)
-theorem smul_le_iff_right (h : Apart I F) (h' : Apart I F') (n : I ≠ ⊥) : I • F ≤ I • F' ↔ F ≤ F' :=
-  reindex_le_reindex.trans (product_le_iff_right h h' n)
-
 @[simp] theorem top_mul (I : L.Sheaf Unit) : ⊤ * I = I := one_mul I
 @[simp] theorem mul_top (I : L.Sheaf Unit) : I * ⊤ = I := mul_one I
 @[simp] theorem bot_mul (I : L.Sheaf Unit) : ⊥ * I = ⊥ := bot_smul I
@@ -179,10 +173,7 @@ private theorem many [DecidableEq β] (h : (s : Set β).Pairwise fun a b => Apar
 variable (h : (s : Set β).Pairwise fun a b => Apart (I a) (I b))
 include h
 
-theorem sat_finsetProd : sat (∏ a ∈ s, I a) = s.inf fun a => sat (I a) := by classical exact (many h).1
 theorem rk_finsetProd : rk (sat (∏ a ∈ s, I a)) = ∏ a ∈ s, rk (sat (I a)) := by classical exact (many h).2.1
-theorem height_finsetProd [DecidableEq β] : height (∏ a ∈ s, I a) = ∑ a ∈ s, (∏ b ∈ s.erase a, rk (sat (I b))) * height (I a) := (many h).2.2
-
 end
 
 theorem ideal_add (h : 0 ≤ V) (h' : 0 ≤ V') : ideal (V + V') = ideal V * ideal V' := by

@@ -148,9 +148,6 @@ theorem frac_mul (v x a b) : κ.frac v x (a * b) = κ.frac (g • b * v) x a := 
 theorem deep_frac (x) (i : Deep 0 v) (h : Deep r a) (l : θ ≤ r - δ := by linarith) : Deep θ (κ.frac v x a) :=
   κ.small.deep_form _ x ((κ.proj_cut.deep.mul (h.perm g) le_rfl).mul i le_rfl)
 
-theorem small_frac (x) (i : Deep 0 v) (o : a.On Zᶜ) (h : Small r (η * μ) a) (l : θ ≤ r - δ := by linarith) : Small θ η (κ.frac v x a) :=
-  (κ.small.small_form _ x ((κ.small_cut o h).mul_right i le_rfl)).mono le_rfl (by rw [mul_left_comm, κ.size_mul, mul_one])
-
 theorem on_frac (x) (o : (g • a).On T) (p : v.On T) (l : Z ⊆ T) : (κ.frac v x a).On T :=
   κ.small.on_form κ.on_copies x (((κ.on_cut.mono (sdiff_subset.trans l)).mul o).mul p) l
 

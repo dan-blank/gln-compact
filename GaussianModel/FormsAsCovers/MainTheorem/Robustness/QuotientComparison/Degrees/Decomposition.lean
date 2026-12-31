@@ -98,14 +98,6 @@ theorem isPlaced {L : ℕ} {ζ} (l : 2 * ((L + 1) * δ) < ζ) : IsPlaced (S.aim 
   replace le : t ≤ 1 := by linarith only [le, (Exact.plan (d + 1)).le]
   exact ⟨S.nef.1.smul z.le, show Cvx (S.k - t • S.e) from (S.nef.2.1.add (S.nef.1.smul (sub_nonneg.2 le))).congr, 0, le_rfl, (e.smul z.le).mono (by simp) (by nlinarith only [le, δ0])⟩
 
-noncomputable def linePolarisation {h : Deg H} {N : ℕ} {ζ : ℝ} (L : ℕ+) (polar : (H'.1 ⟨·, 0⟩) = H.1) (mid : (S.k.1 ⟨·, 0⟩) = h.1) (flat : h.1 ∘ Prod.fst ∈ Deg H') (ends : (|·.2|) ∈ Deg H')
-    (slight : 2 * δ ≤ ζ * L) (long : N * (2 * (S.t + δ)) ≤ L) : SmallSlopeLinePolarisation h S.k N ζ where
-  L := L; polar := polar; mid := mid; u := ⟨_, flat⟩; g := (S.t : ℝ) • ⟨_, ends⟩; flat _ := rfl; rest := S.cut
-  ends := ⟨S.t, S.pos.1.le, fun _ => rfl⟩
-  le x := (congrFun mid x.1).ge.trans (le_sub_comm.1 (S.lean.1 x).1)
-  slight := (IsLean.breadth_le (t := 0) (δ := δ) fun x => by obtain ⟨_, _⟩ := S.lean.1 x; constructor <;> simp <;> linarith).trans (by simpa)
-  short := by grw [S.lean.1.breadth_le, long]
-
 end Shape
 
 end FormsAsCovers.Summit.Robustness.Degrees

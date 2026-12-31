@@ -15,8 +15,6 @@ structure Almost (k : SubField Ω) (ν e : ℝ) (N B D : Ω.Sub Unit) : Prop whe
   le : D ≤ N
   cost : exc N D + ν * exc D B ≤ rawHull k ν N B + e
 
-theorem almost (m : IsMinimiser k ν N B D) : Almost k ν 0 N B D := ⟨m.1, m.2, m.3, m.4, by simp [m.eq]⟩
-
 theorem excess_sup_right_eq_sub (l : D ≤ N) (B) : exc N (B ⊔ D) = exc N B - exc D B := by
   simp only [exc, sup_comm B, ← sup_assoc, sup_of_le_left l]; ring
 
@@ -31,8 +29,6 @@ theorem mono (l : e ≤ e') : Almost k ν e' N B D := { a with cost := by linari
 theorem cost_excess_add_mul_excess_le (y : k Y) : exc N D + ν * exc D B ≤ exc N Y + ν * exc Y B + e := by grw [a.cost, rawHull_le a.1 y]
 
 theorem error_nonneg : 0 ≤ e := by linarith [a.cost_excess_add_mul_excess_le a.mem]
-
-theorem compare (b : Almost k ν' e' N B D') : (ν' - ν) * (exc D' B - exc D B) ≤ e + e' := by linarith [a.cost_excess_add_mul_excess_le b.mem, b.cost_excess_add_mul_excess_le a.mem]
 
 theorem restrict (y : k Y) (lo : D ≤ Y) (hi : Y ≤ N) : Almost k ν e Y B D :=
   ⟨a.1, y, a.mem, lo, by linarith [a.cost, rawHull_le_add_excess (k := k) a.1 N Y B, excess_eq_rank_sub lo, excess_eq_rank_sub hi, excess_eq_rank_sub a.le]⟩

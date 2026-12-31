@@ -71,9 +71,6 @@ theorem Fits.add (h : V.Fits x) (k : h.wide.Fits v) : V.Fits (x + v) := ⟨fun m
 theorem Fits.of_add (h : V.Fits x) (s : ∀ F ∈ V.axes, Smooth (v F)) (k : V.Fits (x + v)) : h.wide.Fits v :=
   ⟨s _, fun {F} (m : F ∈ V.axes) => by simpa [h.wide_w m, (h.profile m).mass_add (s F m).profile, add_assoc] using k.lt m⟩
 
-theorem Fits.wide_add (h : V.Fits x) (k : h.wide.Fits v) : (h.add k).wide = k.wide :=
-  ext rfl fun F (m : F ∈ V.axes) => by rw [k.wide_w m, h.wide_w m, Fits.wide_w _ m, Pi.add_apply, (h.profile m).mass_add (k.profile m), add_assoc]
-
 @[simp] theorem New.vars_axes (h : V.New F w) : h.vars.axes = insert F V.axes := rfl
 @[simp] theorem New.vars_w (h : V.New F w) : h.vars.w = Function.update V.w F w := rfl
 theorem New.vars_sites (h : V.New F w) : h.vars.sites = F.sites ∪ V.sites := by simp [sites]
@@ -116,8 +113,6 @@ theorem ambient_eq_inf_of_axes_union {W : Vars c} (l : V ≤ W) (l' : V' ≤ W) 
   le_antisymm (le_inf (ambient_anti l) (ambient_anti l')) <| Finset.le_inf fun F m => by
     rcases Finset.mem_union.1 (e ▸ m) with m | m
     exacts [inf_le_of_left_le ((l m).2 ▸ ambient_le_T m), inf_le_of_right_le ((l' m).2 ▸ ambient_le_T m)]
-
-theorem union_ambient (h : Disjoint V.sites V'.sites) : (V.union V' h).amb = V.amb ⊓ V'.amb := ambient_eq_inf_of_axes_union (le_union_left h) (le_union_right h) rfl
 
 structure Copy (V V' : Vars c) (g : Equiv.Perm Site) (e : Axis c → Axis c) : Prop where
   axes : V'.axes = V.axes.image e

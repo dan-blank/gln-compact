@@ -35,36 +35,6 @@ theorem Tail.poleAt_le (h : Tail C κ a) (p : 0 < κ) (q : 0 ≤ s) : poleAt (-s
     (.of_forall fun _ => by positivity), integral_const_mul, integral_exp_mul_Iic p]
   ring_nf; rfl
 
-theorem TendstoM.tail {l : Filter α} [l.NeBot] {f : α → E} (h : TendstoM f l a) (k : ∀ᶠ i in l, Tail C κ (f i)) : Tail C κ a :=
-  fun s p => le_of_tendsto (h.rks _) (k.mono fun _ h => h s p)
-
-theorem exists_tail_of_approx (M : ℝ) (k : ℕ) (p : 0 < κ) : ∃ C' κ', 0 < C' ∧ 0 < κ' ∧ ∀ (a : E) (b : ℕ → E),
-    (∀ n : ℕ, 0 < n → ‖a - b n‖ ≤ M / n ∧ Tail (M * n ^ k) κ (b n)) → Tail C' κ' a ∧ ∀ n, 0 < n → Tail C' κ' (b n) := by
-  have q : 0 < κ / (k + 1) := by positivity
-  refine ⟨|M| * 2 ^ k + 2 * |M| + 1, κ / (k + 1), by positivity, q, fun a b h => ?_⟩
-  have o : 0 ≤ M := by simpa using (h 1 one_pos).2.nonneg
-  rw [abs_of_nonneg o]
-  suffices ∀ s, 0 ≤ s → ∀ c, (c = a ∨ ∃ n, 0 < n ∧ c = b n) → rks (-s) c ≤ (M * 2 ^ k + 2 * M + 1) * Real.exp (-(κ / (k + 1)) * s) from
-    ⟨fun s p => this s p _ (.inl rfl), fun n l s p => this s p _ (.inr ⟨n, l, rfl⟩)⟩
-  intro s z c m
-  rw [neg_mul, Real.exp_neg]
-  have e : Real.exp (-κ * s) = (Real.exp (κ / (k + 1) * s) ^ (k + 1))⁻¹ := by rw [← Real.exp_nat_mul, ← Real.exp_neg]; push_cast; field_simp
-  have l := Real.one_le_exp (mul_nonneg q.le z)
-  generalize Real.exp (κ / (k + 1) * s) = x at *
-  have x0 : 0 < x := by linarith
-  have N0 := Nat.ceil_pos.2 x0
-  have small (n) (p : 0 < n) (u : n ≤ ⌈x⌉₊) : rks (-s) (b n) ≤ M * 2 ^ k * x⁻¹ := by
-    have : (n : ℝ) ≤ 2 * x := by grw [u, Nat.ceil_lt_add_one x0.le]; linarith
-    grw [(h n p).2 s z, e, this, mul_pow, pow_succ]; field_simp; rfl
-  have large (n) (u : ⌈x⌉₊ ≤ n) : |rks (-s) a - rks (-s) (b n)| ≤ M * x⁻¹ := by
-    grw [abs_rks_sub_le, rks_le_rank, (h n (N0.trans_le u)).1, ← Nat.ceil_le.1 u]; rfl
-  have h1 := small _ N0 le_rfl; have h2 := abs_le.1 (large _ le_rfl); have := inv_pos.2 x0; have := mul_nonneg o this.le
-  obtain rfl | ⟨n, p, rfl⟩ := m
-  · linarith
-  obtain u | u := le_total n ⌈x⌉₊
-  · linarith [small n p u]
-  · linarith [abs_le.1 (large n u)]
-
 theorem Moderate.mono (h : Moderate A) (l : B ⊆ A) : Moderate B := let ⟨C, κ, p, q, h⟩ := h; ⟨C, κ, p, q, fun a m => h a (l m)⟩
 
 theorem Moderate.union (h : Moderate A) (k : Moderate B) : Moderate (A ∪ B) := by
@@ -89,12 +59,6 @@ theorem Moderate.exists_poleAt_le (h : Moderate A) {ε : ℝ≥0∞} (p : 0 < ε
   have := ENNReal.tendsto_ofReal ((Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (neg_neg_of_pos q))).const_mul (C / κ))
   obtain ⟨s, l, z⟩ := ((this.eventually_le_const (u := ε) (by simpa)).and (eventually_ge_atTop 0)).exists
   exact ⟨-s, fun a m => ((h a m).poleAt_le q z).trans l⟩
-
-theorem Moderate.poleAt_bounded (h : Moderate A) (s : ℝ) : ∃ C : ℝ, ∀ a ∈ A, poleAt s a ≤ .ofReal C := by
-  obtain ⟨r, h⟩ := h.exists_poleAt_le one_pos
-  refine ⟨1 + |s - r|, fun a m => ?_⟩
-  grw [poleAt_le_add r, h a m, ENNReal.ofReal_add zero_le_one (abs_nonneg _), ENNReal.ofReal_one]
-  gcongr; nlinarith [le_abs_self (s - r), abs_nonneg (s - r), rks_nonneg s a, rks_le_one s a]
 
 theorem Moderate.poleAt_le_of_rks (h : Moderate A) (s : ℝ) {ε : ℝ≥0∞} (p : 0 < ε) : ∃ δ > 0, ∀ a ∈ A, rks s a ≤ δ → poleAt s a ≤ ε := by
   obtain ⟨η, -, z, l⟩ := ENNReal.lt_iff_exists_real_btwn.1 (ENNReal.half_pos p.ne')
@@ -129,14 +93,9 @@ theorem LocBounded.copy (h : LocBounded U a) (g : 𝔖) : LocBounded U fun y => 
 theorem LocBounded.comp (h : LocBounded U a) {V : Set Y} {f : Y → X} (c : ContinuousOn f V) (m : MapsTo f V U) : LocBounded V fun y => a (f y) :=
   fun K s k => by simpa using h (f '' K) (m.mono_left s).image_subset (k.image_of_continuousOn (c.mono s))
 
-theorem LocBounded.isFun (h : LocBounded U a) (c : ∀ y ∈ U, TendstoM a (𝓝[U] y) (a y)) : IsFun U a :=
-  ⟨c, fun K s c => let ⟨_, h⟩ := h K s c; .of_le_v (forall_mem_image.2 h)⟩
-
 theorem IsFun.continuousOn (h : IsFun U a) : ContinuousOn (fun y => toMeas (a y)) U := fun y m => tendstoM_iff.1 (h.cont y m)
 theorem IsFun.const {c : E} (h : Moderate {c}) : IsFun U fun _ => c := ⟨fun _ _ => tendstoM_const, fun _ _ _ => h.mono (by grind)⟩
 theorem IsFun.const_of_le_v {c : E} (h : s ≤ v c) : IsFun U fun _ => c := .const (.of_le_v (s := s) (by simpa))
-theorem IsFun.moderate_apply (h : IsFun U a) (m : y ∈ U) : Moderate {a y} := by simpa using h.moderate {y} (by simpa) isCompact_singleton
-
 theorem IsFun.comp (h : IsFun U a) {V : Set Y} {f : Y → X} (c : ContinuousOn f V) (m : MapsTo f V U) : IsFun V fun y => a (f y) :=
   ⟨fun y n => (h.cont _ (m n)).comp ((c y n).tendsto_nhdsWithin m),
     fun K s k => by simpa [image_image] using h.moderate (f '' K) (m.mono_left s).image_subset (k.image_of_continuousOn (c.mono s))⟩
@@ -166,30 +125,6 @@ theorem IsFun.copy (h : IsFun U a) (g : 𝔖) : IsFun U fun y => g • a y :=
 theorem IsFun.map (h : IsFun U a) (φ : E →ᵥ E') : IsFun U fun y => φ (a y) :=
   ⟨fun y m => (h.cont y m).map φ, by simpa [Moderate, Tail] using h.moderate⟩
 
-theorem IsFun.of_local [LocallyCompactSpace X] (h : ∀ y ∈ U, ∃ V ∈ 𝓝 y, IsFun V a) : IsFun U a := by
-  refine ⟨fun y m => ?_, fun K s c => c.induction_on (p := fun K => Moderate (a '' K)) (.of_le_v (s := 0) (by simp))
-    (fun _ _ l h => h.mono (image_mono l)) (fun _ _ h k => image_union .. ▸ h.union k) fun y m => ?_⟩
-  · obtain ⟨V, n, h⟩ := h y m
-    exact tendstoM_iff.2 (h.continuousOn.continuousAt n).continuousWithinAt
-  · obtain ⟨V, n, h⟩ := h y (s m)
-    obtain ⟨W, n, l, c⟩ := local_compact_nhds n
-    exact ⟨W, nhdsWithin_le_nhds n, h.moderate W l c⟩
-
-theorem IsFun.poleAt_ne_top (h : IsFun U a) (m : y ∈ U) (s : ℝ) : poleAt s (a y) ≠ ∞ :=
-  let ⟨_, h⟩ := (h.moderate_apply m).poleAt_bounded s; ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h _ rfl)
-
-theorem IsFun.tendstoMean [FirstCountableTopology X] (h : IsFun U a) (m : y ∈ U) : TendstoMean a (𝓝[U] y) (a y) := fun s => by
-  rw [← map_nhds_subtype_val (⟨y, m⟩ : U), tendsto_map'_iff]
-  refine tendsto_of_seq_tendsto fun x t => ENNReal.tendsto_nhds_zero.2 fun ε p => ?_
-  have k := h.comp (V := univ) continuous_subtype_val.continuousOn fun (y : U) _ => y.2
-  have c := k.moderate _ (subset_univ _) t.isCompact_insert_range
-  obtain ⟨δ, q, l⟩ := (c.sub c).poleAt_le_of_rks s p
-  filter_upwards [((k.cont ⟨y, m⟩ trivial).comp (by simpa using t) s).eventually_le_const q] with n
-  exact l _ (mem_image2_of_mem ⟨x n, by simp, rfl⟩ ⟨⟨y, m⟩, by simp, rfl⟩)
-
-theorem IsFun.continuousOn_poleAt [FirstCountableTopology X] (h : IsFun U a) (s : ℝ) : ContinuousOn (fun y => (poleAt s (a y)).toReal) U :=
-  fun _ m => (ENNReal.tendsto_toReal (h.poleAt_ne_top m s)).comp ((h.tendstoMean m).poleAt s)
-
 theorem exists_uniform_rks {X : Type*} [MetricSpace X] {K : Set X} {a : X → E} (h : ContinuousOn (fun y => toMeas (a y)) K) (c : IsCompact K)
     (s : ℝ) {ε : ℝ} (p : 0 < ε) : ∃ δ > 0, ∀ y ∈ K, ∀ y' ∈ K, dist y y' < δ → rks s (a y - a y') ≤ ε := by
   obtain ⟨δ, q, l⟩ := Metric.uniformContinuousOn_iff.1 (c.uniformContinuousOn_of_continuous h) (ε / 2 ^ ⌈s⌉₊) (by positivity)
@@ -204,28 +139,5 @@ theorem IsFun.uniform {X : Type*} [MetricSpace X] {K : Set X} {a : X → E} (h :
   exact ⟨δ, q, fun y m y' m' d => l _ (mem_image2_of_mem ⟨y, m, rfl⟩ ⟨y', m', rfl⟩) (u y m y' m' d)⟩
 
 variable [SecondCountableTopology X]
-
-theorem exists_dense_of_continuous (h : ContinuousOn (fun y => toMeas (a y)) U) :
-    ∃ D ⊆ U, D.Countable ∧ ∀ y ∈ U, (𝓝[D] y).NeBot ∧ TendstoM a (𝓝[D] y) (a y) := by
-  obtain ⟨D, c, s, d⟩ := TopologicalSpace.exists_countable_dense_subset U
-  exact ⟨D, s, c, fun y m => ⟨mem_closure_iff_nhdsWithin_neBot.1 (d m), tendstoM_iff.2 ((h y m).mono s)⟩⟩
-
-theorem lies_of_continuous (h : ContinuousOn (fun y => toMeas (a y)) U) (k : ∀ y ∈ U, Lies S (a y)) : Lies S (U.domRestrict a) := by
-  obtain ⟨D, s, c, d⟩ := exists_dense_of_continuous h
-  have := c.to_subtype
-  obtain ⟨T, u, c, l⟩ := (lies_pi.2 fun y : D => k y (s y.2)).exists_countable
-  refine (Family.lies_of_countable c fun y => ?_).mono u
-  obtain ⟨_, t⟩ := d y y.2
-  exact t.lies (eventually_nhdsWithin_of_forall fun y m => l.apply ⟨y, m⟩)
-
-theorem exists_frame_of_continuous (h : ContinuousOn (fun y => toMeas (a y)) U) : ∃ f : Frame, Lies (range f) (U.domRestrict a) :=
-  (Apart.exists_frame (z := ()) ⟨_, lies_of_continuous h fun _ _ => Nominal.lies _, .of_fixed fun _ => rfl⟩).imp fun _ h => h.2
-
-theorem exists_hull_of_continuous (h : ContinuousOn (fun y => toMeas (a y)) U) :
-    ∃ D ⊆ U, D.Countable ∧ a '' U ⊆ swapHull (Const.incl E).toNHom (a '' D) := by
-  obtain ⟨D, s, c, d⟩ := exists_dense_of_continuous h
-  refine ⟨D, s, c, image_subset_iff.2 fun y m p k => ?_⟩
-  obtain ⟨_, t⟩ := d y m
-  exact ((tendstoM_const.mul t).congr (eventually_nhdsWithin_of_forall fun y m => k.2 _ ⟨y, m, rfl⟩)).unique ((t.smul _).mul tendstoM_const)
 
 end QuaternionForms

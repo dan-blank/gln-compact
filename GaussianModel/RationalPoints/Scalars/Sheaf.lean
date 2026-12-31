@@ -41,7 +41,6 @@ variable (f : Matrix κ ι k)
 
 theorem sheaf_kcomap (h : Bdl Y) : sheaf (Y.scalarComap f) = (sheaf Y).scalarComap f :=
   eq_of_forall_le_iff fun F => by rw [← scalarMap_le_iff_le_scalarComap, le_sheaf_iff h, le_sheaf_iff (Bdl.kcomap h), Hom.map_scalarMap, scalarMap_le_iff_le_scalarComap]
-theorem sheaf_scalarMap (h : Neutral X) : sheaf (X.scalarMap₂ f) = (sheaf X).scalarMap₂ f := neutralSheaf.map_scalarMap_of_class f h
 @[simp] theorem sheaf_scalarKer : sheaf (scalarKer f : L.Sub ι) = scalarKer f := by simp [sheaf_kcomap]
 theorem scalarMap_sheaf_le (h : Bdl X) : (sheaf X).scalarMap₂ f ≤ sheaf (X.scalarMap₂ f) := by simp [le_sheaf_iff (Bdl.kmap h), sat_sheaf h]
 
@@ -53,23 +52,6 @@ theorem height_kexact (F : L.Sheaf ι) : height (F ⊓ scalarKer f) + height (F.
   have e := height_exact ((Mat.sumFst ι).comp .snd) (entries _ f ⊓ F.comap .fst)
   rwa [← scalarMap_eq_map_entries, ← height_entries, map_inf_comap, t, top_inf_eq, inf_right_comm, inf_assoc, ← height_entries, ← inf_assoc,
     map_inf_comap, ← scalarComap_eq_entries, inf_comm] at e
-
-theorem height_kfibre (F : L.Sheaf ι) (G : L.Sheaf κ) : height (F ⊓ G.scalarComap f) + height (F.scalarMap₂ f ⊔ G) = height F + height G := by
-  have e := height_kexact f (F ⊓ G.scalarComap f)
-  rw [scalarMap_inf_scalarComap, inf_assoc, inf_eq_right.2 (scalarComap_mono f bot_le)] at e
-  linarith [height_kexact f F, height_sup_add_inf (F.scalarMap₂ f) G]
-
-theorem height_scalarMap_le₂ (F : L.Sheaf ι) : height (F.scalarMap₂ f) ≤ height F := by linarith [height_kexact f F, height_nonneg (F ⊓ scalarKer f)]
-theorem height_kcomap (G : L.Sheaf κ) : height (G.scalarComap f) = height G - height (scalarMap₂ f ⊤ ⊔ G) := eq_sub_of_add_eq (by simpa using height_kfibre f ⊤ G)
-theorem height_kcomap_le (G : L.Sheaf κ) : height (G.scalarComap f) ≤ height G := by simp [height_kcomap]
-
-variable {f} in
-theorem sheaf_height_scalarMap_eq (h : ∀ x ∈ F, act f x = 0 → x = 0) : height (F.scalarMap₂ f) = height F := by
-  simpa [show F ⊓ scalarKer f = ⊥ from le_bot_iff.1 fun x m => h x m.1 m.2] using height_kexact f F
-
-theorem length_scalarMap_eq_length_scalarComap (F : L.Sheaf ι) (G : L.Sheaf κ) : len (F.scalarMap₂ f) G = len F (G.scalarComap f) := by rw [len, len_eq]; linarith [height_kfibre f F G]
-theorem length_scalarMap_le (s : sat F ≤ sat F') : len (F.scalarMap₂ f) (F'.scalarMap₂ f) ≤ len F F' := length_scalarMap_eq_length_scalarComap f F _ ▸ len_mono le_rfl (le_scalarComap_scalarMap ..) s
-theorem len_kcomap_le (s : sat G ≤ sat G') : len (G.scalarComap f) (G'.scalarComap f) ≤ len G G' := length_scalarMap_eq_length_scalarComap f _ G' ▸ len_mono (scalarMap_scalarComap_le ..) le_rfl s
 
 theorem scalarMap_product {H : L.Sheaf μ} (h : Apart F H) : F.scalarMap₂ f ⊠ H = (F ⊠ H).scalarMap₂ (kroneckerOneRight μ f) := by
   have e : sheaf (entries L f) = entries _ f := neutralSheaf.map_entries fun _ _ => PHom.KeepsScalars.keeps _

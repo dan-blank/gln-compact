@@ -102,11 +102,6 @@ structure Tends (𝒢 : Gauss V.K Q P c) where
   emb {ι : Type} [Finite ι] (X : E.Sub ι) : 𝒢.emb X = V.lim (emb · X)
   val (y : P) {ι : Type} [Finite ι] (X : F.Sub ι) : 𝒢.val y X = V.lim fun i => 𝒴.φ i (pt y i) X
 
-theorem exists_gauss {e : SitedFieldEmbedding E V.K} (h : ∀ {ι : Type} [Finite ι] (X : E.Sub ι), e X = V.lim (emb · X)) {m : Weight P} {pt : P → ∀ i, (𝒴.Y i).Pt}
-    (mean : m.map pt = .ulim 𝒰 fun i => (𝒴.Y i).gauss.mean) : ∃ (𝒢 : Gauss V.K Q P c) (t : 𝒴.Tends V 𝒢), 𝒢.emb = e ∧ 𝒢.mean = m ∧ t.pt = pt :=
-  ⟨⟨e, m, fun y => (𝒰.map fun i => 𝒴.pos i (pt y i)).lim, fun y => V.point.comp (SitedFieldEmbedding.ulim 𝒰 fun i => 𝒴.φ i (pt y i)).toPoint, fun y _ _ X => by
-    simp [h, ValuedLimit.lim, ← 𝒴.φ_const _ (pt y _)]⟩, ⟨pt, mean, fun _ => Ultrafilter.le_nhds_lim (𝒰.map _), h, by simp [ValuedLimit.lim]⟩, rfl, rfl, rfl⟩
-
 omit [CompactSpace Q] in
 variable {𝒴 V} in
 theorem Tends.remez {𝒢 : Gauss V.K Q P c} (t : 𝒴.Tends V 𝒢) (L : Lines Z c coord emb M) (big : Tendsto M 𝒰 atTop) {q O}

@@ -127,45 +127,4 @@ theorem HasBase.eventually_kernels {𝓩} {G : Deg H} {n : ℕ} {v : Fin n → D
     rw [len, len, flat ca t0 rfl, flat (ca.add (cG.smul θ0.le)) (t := t + θ * m) (by positivity) (by module)]; linarith only [l₁, l₃, grow]) s sec unit
   exact (Weak.Action.rk_map ..).trans_le (this.trans (add_le_add (Weak.Action.rk_map ..).ge (by grw [count, Nat.cast_succ, few]; linarith only [lt])))
 
-set_option maxHeartbeats 1000000 in
-theorem HasBase.exists_uniform_modulus_cells {𝓩} {Z G g : Deg H} (k : R.HasBase h f 𝓩) (base : Z ∈ 𝓩)
-    (consts : ∀ x, f x ∈ B.consts) (am : Weak.ample H G) (eff : ∃ δ > (0 : ℝ), δ • H.1 ≤ G.1) (cg : Cvx g) (N r : ℝ) :
-    ∃ V, ∀ ω > 0, ∀ᶠ θ : ℝ in 𝓝[>] 0, ∀ (c : B.Cell tripleUltrafilter) (O : CellChoice f c), c.Within r → ∀ᶠ m : ℕ in atTop, ∀ x ∈ Icc 1 N, ∀ t ≥ (0 : ℝ), ∀ a, x • (G + m • Z) + g + t • Z = a →
-      letI T := (R.rows h c m).map (O.φ m); T.dim a ≤ V ∧ Weak.StrongHallCondition (O.χ m) T a (θ ^ 3 • (G + m • Z)) ω := by
-  by_cases any : ∃ c : B.Cell tripleUltrafilter, Nonempty (CellChoice f c); swap; · exact ⟨0, fun _ _ => .of_forall fun _ c O => (any ⟨c, ⟨O⟩⟩).elim⟩
-  obtain ⟨⟨c₀, ⟨O₀⟩⟩, Y', R', z, W, Φ, y, π, β, suit, S, len, -, scaled, K, each⟩ := And.intro any k
-  have cG : Cvx G := Weak.isConvex_of_ample am
-  obtain ⟨poles, Z0, le⟩ := each Z base
-  have cZ {t : ℝ} (p : 0 ≤ t) : Cvx (t • Z) := π.isConvex (poles t p).choose_spec
-  have good {x t : ℝ} (p : 0 < x) (q : 0 ≤ t) : Weak.ample H (x • G + g + t • Z) :=
-    (Weak.ample H).add ((Weak.ample H).add (Transport.IsAmple.smul (A := Y.all.rich H) am p) cg) (cZ q)
-  have flat {x t : ℝ} (p : 0 ≤ x) (q : 0 ≤ t) {a} (e : x • G + g + t • Z = a) : R.length a = R'.length (x • G + g) :=
-    e ▸ (len _).trans (Poles.length_add (poles t q).choose_spec c₀ ((cG.smul p).add cg))
-  obtain ⟨V, size⟩ := suit.bounded cG cg N
-  replace size {x} (i : x ∈ Icc 0 N) : R'.length (x • G + g) ≤ V := by have := size 0 x i; rwa [zero_smul, add_zero] at this
-  refine ⟨V, fun ω ω0 => ?_⟩
-  obtain ⟨⟨ε, ε0, lt⟩, D, D0, bound⟩ := And.intro (exists_pos_mul_lt ω0 ((r + 1) * 13)) (S.exists_bound V)
-  have deep := eventually_deep suit scaled each O₀.V am cg N ε0
-  filter_upwards [Ioc_mem_nhdsGT one_half_pos, deep, (tendsto_pos (φ := (· ^ 3)) (by fun_prop) (by simp) fun _ _ => by positivity).eventually deep,
-    (tendsto_pos (φ := fun x => x + x ^ 3) (by fun_prop) (by simp) fun _ _ => by positivity).eventually deep,
-    (tendsto_pos (φ := (3 ^ d * · * D)) (by fun_prop) (by simp) fun _ _ => by positivity).eventually (Ioc_mem_nhdsGT ε0)] with θ i k₁ k₂ k₃ small c O within
-  obtain ⟨⟨θ0, half⟩, n, few, covered⟩ := And.intro i within.1
-  obtain ⟨U, count⟩ := Ground.Cell.exists_cover covered
-  let O' : CellChoice f c := { O with V := U, plain := O.plain_of consts U }
-  replace lt : (O'.V.k : ℝ) * 13 * ε < ω := by grw [show O'.V.k = n + 1 from count, Nat.cast_succ, few]; exact lt
-  filter_upwards [k₁, k₂, k₃] with m k₁ k₂ k₃ x ⟨lo, hi⟩ t t0 a e
-  have i : x ∈ Icc (1 / 2 : ℝ) N := ⟨by linarith, hi⟩; have j : x - θ ∈ Icc (1 / 2 : ℝ) N := ⟨by linarith, by linarith⟩
-  have x0 := one_pos.trans_le lo; have y0 := one_half_pos.trans_le j.1
-  have p : 0 ≤ x * m + t := by positivity
-  have q : 0 ≤ (x - θ) * m + t := by positivity
-  obtain rfl : x • G + g + (x * m + t) • Z = a := by rw [← e]; module
-  have cv : Cvx (G + m • Z) := (cG.add (cZ m.cast_nonneg)).congr; have cv' := cv.smul (x := θ ^ 3) (by positivity)
-  have grow := (flat (x := x + θ ^ 3) (t := (x + θ ^ 3) * m + t) (by positivity) (by positivity) (a := x • G + g + (x * m + t) • Z + θ ^ 3 • (G + m • Z)) (by module)).trans_le
-    ((k₂ x i).1.trans_eq (congrArg (· + ε) (flat x0.le p rfl).symm))
-  exact ⟨((Weak.Action.rk_map ..).trans ((R.dim_rows h c m (good x0 p)).trans (flat x0.le p rfl))).trans_le (size ⟨x0.le, hi⟩), hall O' h S (good x0 p) cv'
-    (let _ := O.consts m; fun s n u => (((S.cut O'.V (O'.plain m)).2.snd.2 (good x0 p) cv' ((k₂ x i).2 Z base _ p _ rfl) ε0.le).2 grow s n u).trans (by gcongr; linarith))
-    (kernels_new O' h S (good y0 q) cv (eff.imp fun _ => .imp_right (le_add_of_le_of_nonneg · (nsmul_nonneg Z0 m))) ⟨θ0, by linarith⟩ D0
-      (bound _ (good y0 q) ((flat y0.le q rfl).trans_le (size ⟨y0.le, j.2⟩))) ε0 small.2 ((k₃ _ j).2 Z base _ q _ rfl) (by module)
-      (by rw [flat x0.le p rfl, flat y0.le q rfl]; simpa only [sub_add_cancel] using (k₁ _ j).1) grow) (by linarith)⟩
-
 end FormsAsCovers.Summit.Prime.Inner

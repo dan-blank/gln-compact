@@ -232,8 +232,6 @@ theorem fmirror_fmirror (x) : realPartFourierTransform (realPartFourierTransform
 theorem fmirror_act (g : GL (Fin n) 𝔸) (φ : Test (Fin n) ℝ) : realPartFourierTransform (g • φ) = absDet g • inverseTransposeOverField g • realPartFourierTransform φ := by
   rw [fmirror_eq, inverseTransposeOverField_eq, mul_smul, mul_smul, twist_fmirror, mirror_act, smul_comm]
 theorem fmirror_multGL (c) (φ : Test (Fin n) ℝ) : realPartFourierTransform (multGL n c • φ) = multGL n c⁻¹ • realPartFourierTransform φ := by simp [fmirror_act]
-theorem realPartFourierTransform_dilate (a : 𝔸ˣ) (φ : Test (Fin n) ℝ) : realPartFourierTransform (dilate a φ) = inorm a ^ n • dilate a⁻¹ (realPartFourierTransform φ) := by
-  ext x; simp [fmirror_apply, mirror_dilate, mulVec_smul]
 theorem level_realPartFourierTransform : (realPartFourierTransform φ).level = (mirror φ).level := by rw [fmirror_eq, level_twist]
 theorem seminorm_realPartFourierTransform (k) : (realPartFourierTransform φ).seminorm k = (mirror φ).seminorm k := by rw [fmirror_eq, seminorm_twist]
 theorem gauge_realPartFourierTransform (k) : (realPartFourierTransform φ).gauge k = (mirror φ).gauge k := by rw [fmirror_eq, gauge_twist]
@@ -247,9 +245,6 @@ end Test
 namespace Exponent
 def exponentFieldMirror : Exponent n →ₗ[ℝ] Exponent n := ⟨⟨fun φ => ⟨Test.realPartFourierTransform φ.1, by simp, by simp⟩, fun _ _ => ext (map_add ..)⟩, fun _ _ => ext (map_smul ..)⟩
 @[simp] theorem val_exponentFieldMirror (φ : Exponent n) : (exponentFieldMirror φ).val = Test.realPartFourierTransform φ.val := rfl
-theorem fmirror_eq (φ : Exponent n) : exponentFieldMirror φ = twist n • mirror φ := ext (Test.fmirror_eq _)
-theorem fmirror_eq' (φ : Exponent n) : exponentFieldMirror φ = mirror (twist n • φ) := ext (Test.fmirror_eq' _)
-theorem fmirror_fmirror_eq (φ : Exponent n) : exponentFieldMirror (exponentFieldMirror φ) = mirror (mirror φ) := ext (Test.fmirror_fmirror_eq _)
 theorem fmirror_act (g : GL (Fin n) 𝔸) (φ : Exponent n) : exponentFieldMirror (g • φ) = absDet g • inverseTransposeOverField g • exponentFieldMirror φ := ext (Test.fmirror_act ..)
 theorem fmirror_multGL (c) (φ : Exponent n) : exponentFieldMirror (multGL n c • φ) = multGL n c⁻¹ • exponentFieldMirror φ := ext (Test.fmirror_multGL ..)
 end Exponent

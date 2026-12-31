@@ -141,6 +141,4 @@ theorem d2_add_le : d2 (y + z) (y' + z) ≤ d2 y y' := by
 variable {y y' z}
 
 theorem pair_add_pair_nonpos (h : y + y' = 0) (z : Flag α) : pair y z + pair y' z ≤ 0 := by simpa [h] using le_pair_add_left y y' z
-theorem meanOn_add_meanOn_nonpos (h : y + y' = 0) (Z : α) : y.meanOn Z + y'.meanOn Z ≤ 0 := by simpa [h] using le_meanOn_add y y' Z
-
 end GaussianFoundations.Flag

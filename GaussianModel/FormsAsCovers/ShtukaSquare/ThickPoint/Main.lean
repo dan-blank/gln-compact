@@ -18,8 +18,4 @@ theorem isThick (gen : Q.IsGenerated) (mem : ∀ i, (γ i).1 ∈ thetas n) (cell
     ∃ (E : Type) (_ : QuaternionForms.VField E) (z : Q.F →ₒ E), ∃ h ∈ β ∩ Subtype.val ⁻¹' special n, Q.pair.IsContact z h :=
   Embed.isThick (fun _ => exists_isSharp (by have := NeZero.ne (2 * frank n - 2); omega) 𝓖) gen mem cell
 
-omit [NeZero (2 * frank n - 2)] in
-theorem isThick_mono {S : Diagonal.Square L n} {β' : Set (Diagonal.Label n)} (l : β ⊆ β') : S.IsThick β → S.IsThick β'
-  | ⟨t, p, c, q, h⟩ => ⟨t, p, c, q, h.mono fun _ h => h.trans (Diagonal.Square.length_mono l le_rfl le_rfl)⟩
-
 end FormsAsCovers.Blur.Thick

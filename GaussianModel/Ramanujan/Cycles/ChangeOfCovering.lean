@@ -38,10 +38,6 @@ theorem recolour_of (o : V.IsCoherentSupportedIn (C.dom ρ c)) : recolour R (C.o
   ((C.isAdditive_of ρ c).map (recolour R)).eq ((C'.isAdditive_of ρ' _).mono R.dom_subset) o fun x s g => by
     rw [of_eq_symbol (o.2 s) (x.over.twist g), of_eq_symbol (R.dom_subset (o.2 s)) (x.over.twist g), recolour_symbol R (o.2 s).1 (x.over.twist g)]
 
-theorem recolour_smul {a b : ℂ} (h : ∀ x ∈ C.Z, ∀ m, R.map x (a • m) = b • R.map x m) (t : C.Test ρ) : recolour R (a • t) = b • recolour R t := by
-  refine symbol_induction (by simp) (fun _ _ p q => by simp [p, q]) (fun x z V o m => ?_) t
-  rw [← map_smul, recolour_symbol R z o, recolour_symbol R z o, h x z, map_smul]
-
 theorem recolour_twist (g : X.G) (t : C.Test ρ) : recolour R (twist g t) = twist g (recolour R t) := by
   refine induction (by simp) (fun _ _ p q => by simp [p, q]) (fun _ _ _ _ _ o => ?_) t
   rw [twist_of o, recolour_of R o, recolour_of R (o.twist g), twist_of (o.mono R.dom_subset)]

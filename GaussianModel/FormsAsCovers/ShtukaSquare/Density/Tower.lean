@@ -17,24 +17,6 @@ theorem excess_halves {A B : Set F} {s : F} {S} (a : A.Finite) (b : B.Finite) (h
   rw [← excess_copy g, tens, image_singleton, ← p s rfl, one_smul, ← image_congr fun x m => q x (.inl m), ← image_congr fun x m => q x (.inr m)]
   simp only [singleton_mul, image_image, smul_mul']
 
-theorem Graded.exists_common [Countable I] (X : Graded K F I) {𝓐 : Set F} (copy : ∀ g : 𝔖, ∀ a ∈ 𝓐, g • a ∈ 𝓐) {w : ℝ}
-    (h : ∀ j, ∃ τ ∈ X.sec w, IsUnit τ ∧ ∃ a ∈ 𝓐, ∃ σ ∈ X.sec w, ∀ᶠ q in X.l, ‖X.u j q * τ q - a * σ q‖ ≤ ε) (J : Finset X.ι) :
-    ∃ τ ∈ X.sec (J.card * w), IsUnit τ ∧ ∀ j ∈ J, ∃ a ∈ 𝓐, ∃ σ ∈ X.sec (J.card * w), ∀ᶠ q in X.l, ‖X.u j q * τ q - a * σ q‖ ≤ ε := by
-  induction J using Finset.cons_induction with
-  | empty => exact ⟨1, by simpa using X.one_mem, isUnit_one, by simp⟩
-  | cons j J _ ih =>
-    obtain ⟨T, mT, uT, ih⟩ := ih
-    obtain ⟨τ, mτ, uτ, a, ma, σ, mσ, near⟩ := h j
-    obtain ⟨g, ap⟩ := exists_apart_copy τ T
-    rw [Finset.card_cons, Nat.cast_succ, add_mul, one_mul]
-    refine ⟨T * g • τ, X.mul_mem mT (X.copy_mem g mτ), uT.mul (uτ.map (MulDistribMulAction.toMonoidHom _ g)), (Finset.forall_mem_cons ..).2
-      ⟨⟨_, copy g a ma, g • σ * T, add_comm w _ ▸ X.mul_mem (X.copy_mem g mσ) mT, near.mono fun q l => ?_⟩, fun i m => ?_⟩⟩
-    · refine le_trans (le_of_eq ?_) ((rank_mul_le_left (g • (X.u j q * τ q - a * σ q)) (T q)).trans (by generalize X.u j q * τ q - a * σ q = x at l; simpa))
-      rw [smul_sub, smul_mul', smul_mul', show g • X.u j q = _ from congrFun (X.fixed j g) q, sub_mul, mul_assoc, mul_assoc]
-      exact congrArg (‖_ * · - _‖) ((ap.apply q).symm.apply q).commute.eq
-    obtain ⟨a, ma, σ, mσ, near⟩ := ih i m
-    exact ⟨a, ma, _, X.mul_mem mσ (X.copy_mem g mτ), near.mono fun q l => by simpa only [Pi.mul_apply, sub_mul, mul_assoc] using (rank_mul_le_left _ ((g • τ) q)).trans l⟩
-
 local notation "δ" => UltraPower.diag late
 
 structure Origin (X : Tower K F late Unit d) where
@@ -99,10 +81,6 @@ theorem const_mem (z : 0 ≤ a) (c : UltraPower K late) : emb _ (UltraPower F la
 
 theorem mono (h : s ∈ O.sec a) (l : a ≤ b) : s ∈ O.sec b := by simpa using mul_mem h (const_mem (sub_nonneg.2 l) 1)
 
-theorem div_mem (h : s ∈ X.𝒜 fun _ => a) : δ (O.Θ (-a)) * s ∈ O.sec a := by
-  show δ (O.Θ a) * _ ∈ X.𝒜 _
-  rw [← mul_assoc, ← map_mul, ← AddChar.map_add_eq_mul]; simpa
-
 variable [Serves K F]
 
 theorem copy_mem (g : 𝔖) (h : s ∈ O.sec a) : g • s ∈ O.sec a := by
@@ -137,71 +115,9 @@ theorem copy_mem (g : 𝔖) (h : s ∈ O.sec a) : g • s ∈ O.sec a := by
       simpa only [tens, only, image_singleton, Pi.mul_apply, Pi.pow_apply, map_mul, map_pow, (h.scalar _).ev_eq, ← mul_assoc, singleton_mul_singleton]
         using inside_of_le (s := fun _ => O.Θ (-(8 * m : ℕ))) (h.le p) }
 
-theorem Generates.exists_near (h : O.Generates u) {𝓐 : Set F} (copy : ∀ g : 𝔖, ∀ a ∈ 𝓐, g • a ∈ 𝓐)
-    (ratio : ∀ j, ∀ w > (0 : ℚ), ∀ ε > 0, ∃ b, IsUnit b ∧ u j * b ∈ 𝓐 ∧ X.IsRatio (fun _ => w) ε b) (p : 0 < ε) :
-    ∃ τ ∈ h.graded.sec (1 / 8), IsUnit τ ∧ ∀ j, ∃ a ∈ 𝓐, ∃ σ ∈ h.graded.sec (1 / 8), ∀ᶠ q in iteratedPairUltrafilter, ‖u j * τ q - a * σ q‖ ≤ ε := by
-  obtain ⟨w, w0, lt⟩ := exists_pos_mul_lt (by norm_num : (0 : ℚ) < 1 / 8) (Fintype.card ι)
-  have le : Fintype.card ι * (w : ℝ) ≤ 1 / 8 := by simpa using Rat.cast_le (K := ℝ).2 lt.le
-  suffices _ from (h.graded.exists_common (w := w) (ε := ε) copy this .univ).imp fun τ ⟨m, i, k⟩ =>
-    ⟨h.graded.mono le m, i, fun j => let ⟨a, i, σ, m, l⟩ := k j (Finset.mem_univ _); ⟨a, i, σ, h.graded.mono le m, l⟩⟩
-  intro j
-  obtain ⟨b, ub, mb, s, ms, q, mq, us, near⟩ := ratio j w w0 (ε / 3) (by positivity)
-  obtain ⟨g, (eg : od s = _)⟩ := exists_move_eq GaussianFoundations.TestsBoundedBy.odd s
-  obtain ⟨g', (eg' : ev (u j * b) = _)⟩ := exists_move_eq GaussianFoundations.TestsBoundedBy.even (u j * b)
-  obtain ⟨τ, eτ⟩ := UltraPower.mk_surjective late (δ (O.Θ (-w)) * q)
-  obtain ⟨σ, eσ⟩ := UltraPower.mk_surjective late (δ (O.Θ (-w)) * od s)
-  choose c nc unit using fun n => exists_isUnit_add K (τ n)
-  have one := UltraPower.tendsto_rank late ((fun _ => ev b) * σ)
-  have two := UltraPower.tendsto_rank late ((fun _ => ev b) * σ - τ)
-  rw [map_mul, UltraPower.mk_const, eσ, isUnit_iff_rank.1 (((ub.map ev).map δ).mul (((O.scalar _).isUnit.map δ).mul (us.map od)))] at one
-  rw [map_sub, map_mul, UltraPower.mk_const, eσ, eτ, ← (comm ..).left_comm, ← mul_sub, map_ev] at two
-  refine ⟨fun q => τ q.1 + emb K F (c q.1), ⟨w, τ + fun n => emb K F (c n), le_rfl, ?_, rfl⟩, Pi.isUnit_iff.2 fun _ => unit _, ev (u j * b), eg' ▸ copy g' _ mb, (σ ·.1), ⟨w, σ, le_rfl, ?_, rfl⟩, ?_⟩
-  · rw [map_add, eτ, ← emb_mk]; exact add_mem (div_mem mq) (const_mem w0.le _)
-  · rw [eσ, eg, ← ((O.scalar _).map δ).fixed g, ← smul_mul']; exact copy_mem g (div_mem ms)
-  refine (tendsto_fst_pairFilter.eventually ((one.eventually_const_lt (by linarith : 1 - ε / 5 < 1)).and
-    (two.eventually_lt_const (u := 2 * ε / 5) ((rank_mul_le_right ..).trans_lt (by linarith))))).mono fun q ⟨x, y⟩ => ?_
-  dsimp only [Pi.mul_apply, Pi.sub_apply] at x y ⊢
-  grw [map_mul, (h.scalar j).ev_eq, mul_assoc, ← mul_sub, rank_mul_le_right, add_sub_right_comm, norm_add_le, norm_sub_rev]
-  linarith [nc q.1, OpHom.rank_map (emb K F) (c q.1), norm_le_norm_sub_add (ev b * σ q.1) (τ q.1)]
-
 variable (X) in
 def _root_.FormsAsCovers.Blur.Dense.Valuations.IsThick (𝓥 : Valuations K F Φ) : Prop := ∀ t > 0, ∃ γ > 0, ∃ μ > 0, ∀ t' > (0 : ℚ), ∀ᶠ i in late, ∀ Z w, Z.Finite → 𝓥.Vanishes γ Z → ‖w‖ ≤ γ →
   .ofReal (μ * t' ^ d * X.κ i ^ 2) ≤ Rk (span Kᵐᵒᵖ (tens (𝓥.y '' X.pad (fun _ => t) i) (𝓥.x '' X.pad (fun _ => t') i))) (span Kᵐᵒᵖ Z ⊔ ideal K w)
-
-theorem Generates.isThick [Serves K Φ] (h : O.Generates u) {𝓥 : Valuations K F Φ} (𝒯 : h.graded.Tame 𝓥.contacts)
-    (pairs : HasPairs h.graded 𝓥.contacts) : 𝓥.IsThick X := by
-  have top := tendsto_unit X
-  obtain ⟨m, m0, γ, γ0, μ, μ0, key⟩ := positive_rank (top.comp tendsto_snd_pairFilter) 𝒯 pairs
-  intro t t0
-  have pt : Pos fun _ : Unit => t := fun _ => t0
-  have pm : Pos fun _ : Unit => (m : ℚ) := fun _ => Nat.cast_pos.2 m0
-  obtain ⟨A, A0, sA⟩ : ∃ A > 0, IsStable K late X.κ (X.pad fun _ => t) A := ⟨_, mul_pos X.v_pos (pt.monomial d), X.stable pt⟩
-  obtain ⟨V, V0, sV⟩ : ∃ V > 0, ∀ᶠ i in late, excess K (X.κ i * (V + 1)) (X.pad ((fun _ => t) + fun _ => (m : ℚ)) i) ∅ < γ / 2 :=
-    ((eventually_gt_atTop 0).and (((tendsto_atTop_add_const_right _ 1 tendsto_id).const_div_atTop _).eventually_lt_const (half_pos γ0))).exists.imp fun V k =>
-      ⟨k.1, (X.stable (pt.add pm) _ (add_pos k.1 one_pos)).eventually_lt_const (min_lt_of_right_lt k.2)⟩
-  have v0 := X.v_pos
-  obtain ⟨c, c0, eq⟩ : ∃ c > 0, ∀ κ : ℝ, μ * (κ * A) / (V + 1) = 2 * (κ * c) := ⟨μ * A / (V + 1) / 2, by positivity, fun _ => by ring⟩
-  refine ⟨γ / 6, by positivity, c * X.v * (γ / 6), by positivity, fun t' z => ?_⟩
-  have pos : 0 < X.v * (t' : ℝ) ^ d := by positivity
-  filter_upwards [stable_lower sA A0 le_rfl (sub_lt_self 1 (half_pos γ0)), X.mul pt pm (half_pos γ0), (top.atTop_mul_const c0).eventually_ge_atTop 1,
-    stable_lower (X.stable (t := fun _ => t') fun _ => z) pos (by simp [monomial]) (by linarith : 1 - γ / 6 < 1)] with n many mul big many' Z w fin thin nw
-  have κ0 : (0 : ℝ) < X.κ n := Nat.cast_pos.2 (X.κ_pos n)
-  by_contra! lt
-  obtain ⟨e, r, card, holds⟩ := 𝓥.exists_equation (k := ⌈X.κ n * c⌉₊) (X.finite ..) (X.finite ..) fin (mul_pos κ0 pos) (by positivity) many' thin nw <| lt.trans_le <| by
-    rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
-    exact ENNReal.ofReal_le_ofReal (le_of_eq_of_le (by ring) (mul_le_mul_of_nonneg_right (Nat.le_ceil (X.κ n * c)) (by positivity)))
-  have := key e (by convert holds; ring) _ (mul_pos κ0 A0) (V + 1) (by positivity) (by rwa [r, ← image_empty ev, excess_ev (X.finite ..) finite_empty]) <|
-    tendsto_snd_pairFilter.eventually (mul.and sV) |>.mono fun q k => by
-      obtain ⟨g, a⟩ := exists_move_on GaussianFoundations.TestsBoundedBy.even (X.finite (fun _ => t) n).countable
-      obtain ⟨g', b⟩ := exists_move_on GaussianFoundations.TestsBoundedBy.odd (X.finite (fun _ => m) q.2).countable
-      have comm {Λ} (A B : Set F) : excess K Λ (tens A B) ∅ = excess K Λ (tens B A) ∅ := by simpa using excess_comm (K := K) (Λ := Λ) A B ∅ ∅
-      rw [r, show h.graded.Γ m q = (O.Θ (-m) * ·) '' (od '' X.pad (fun _ => m) q.2) by simp only [tens, image_singleton, (O.scalar _).ev_eq, singleton_mul],
-        (O.scalar _).tens_right, ← image_empty (O.Θ (-m) * ·), (O.scalar _).excess_eq, image_congr (f := ev) a, image_congr (f := od) b,
-        excess_copy_tens (X.finite ..).countable ((X.finite ..).image _).countable, comm, excess_copy_tens (X.finite ..).countable (X.finite ..).countable, comm]
-      refine (excess_triangle ..).trans_lt ((add_lt_add_of_le_of_lt ((excess_mono (le_mul_of_one_le_right (Nat.cast_nonneg _) (by linarith)) subset_rfl subset_rfl).trans k.1) ?_).trans_eq (add_halves γ))
-      rw [← image_empty od, excess_image_oddEmbedding (X.finite ..) finite_empty]; exact k.2
-  rw [eq] at this
-  linarith [Nat.cast_le (α := ℝ).2 card, Nat.ceil_lt_add_one (mul_pos κ0 c0).le]
 
 end Origin
 end FormsAsCovers.Blur.Dense

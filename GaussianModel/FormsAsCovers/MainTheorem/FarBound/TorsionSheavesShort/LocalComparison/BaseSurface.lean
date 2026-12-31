@@ -52,8 +52,6 @@ theorem pull_exponent : C.chained.pull ((torusOf A).ord ⟨_, m⟩) = fun p => (
   refine (pull_ord _).trans (funext fun p => ?_)
   exact (congrArg (fun ψ => -C.T.val p (C.target.square.full.hom.exp ψ)) e).trans ((congrArg Neg.neg (C.T.val_lowExp C.target.square.full p (-φ) 0)).trans (by simp))
 
-theorem fn_exponent (Y) : (torusOf A).fn Y ⟨_, m⟩ = (Wild.Base.monomials A Y).x ⟨φ, mem_reached.1 m⟩ := Units.ext rfl
-
 variable (A) in
 structure Bases {small} (K : Kernels C small) where
   one : Upon K.one.ready.B.toFibration K.one.ready.Φ.degrees (torusOf A) (small.V.comap (reached A).subtype) C.chained.pull

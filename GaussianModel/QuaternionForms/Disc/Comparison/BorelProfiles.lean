@@ -80,12 +80,6 @@ theorem IsProfile.exists_approx (h : IsProfile P) : ∃ Q, Approx Q P ∧ Approx
   exact ⟨fun n => .of (g n), ⟨by simpa [excess] using t (w := 1) (by simp) a, by simpa [excess] using t (w := 1) (by simp) b⟩,
     by simpa only [d, e] using t (w := expo) (by simp) a, by simpa only [d, e] using t (w := expo) (by simp) b⟩
 
-theorem inside_of_fits {B C P : Profile D} (h : B.FitsInside C P) : Inside (composite B C) P := by
-  obtain ⟨δ, p, V, m, h⟩ := Profile.fitsInside_iff.1 h
-  refine ⟨δ, p, V, m, fun ρ l α a β b => le_sub_iff_add_le.1 (csSup_le (nonempty_iff_ne_empty.2 fun e => ?_) ?_)⟩
-  · rw [composite, e] at l; simp at l
-  · rintro _ ⟨σ, τ, rfl, p, q, rfl⟩; linarith [h σ τ p q α a β b, inv_mul_eq_div (expo σ) (C τ)]
-
 theorem exists_envelope (h : ∃ b, ∀ σ, P σ ≤ b) {Ω : D × D → Prop} (k : ∀ σ, ∀ᶠ p in 𝓝 (σ, σ), Ω p) :
     ∃ f : C(D, ℝ), ∀ σ, P σ ≤ f σ ∧ ∀ b < f σ, ∃ τ, Ω (σ, τ) ∧ b < P τ := by
   let := TopologicalSpace.metrizableSpaceMetric D

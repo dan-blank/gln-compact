@@ -14,8 +14,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [
 def DependsOnlyOnPieceData (s : M.Part) : Prop :=
   ∀ i j j', (W i.1 j).vars = (W i.1 j').vars → (W i.1 j).probe = (W i.1 j').probe → M.round i.1 j = M.round i.1 j' → s i j = s i j'
 
-theorem few_firstGridPart (A) : M.DependsOnlyOnPieceData (M.first A) := fun _ _ _ _ _ _ => rfl
-
 namespace Cover
 variable (i : M.Index I) {m : Member c U Unit} (o : m.IsChainOnSites W.sites)
 

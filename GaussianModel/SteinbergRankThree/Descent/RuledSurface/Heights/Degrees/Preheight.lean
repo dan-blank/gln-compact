@@ -22,10 +22,6 @@ variable (P : Preheight k)
 
 theorem fin_const (c : k X) : P.fin X := P.cost.le c
 
-include P in
-theorem exists_packing (κ : Type) [Finite κ] [Nonempty κ] {R : Set Site} (c : R.Countable) : ∃ Φ : L.Sub (κ ⊕ Unit), IsPacking Φ ∧ k Φ ∧ On Rᶜ Φ :=
-  let ⟨Φ, p, n⟩ := P.cost.rich.packings κ; let ⟨g, o⟩ := exists_on_compl c Φ; ⟨_, p.perm g, k.perm_mem g n, o⟩
-
 open Classical in
 def t (Y : L.Sub ι) : ℝ := if h : ∃ Φ : L.Sub (ι ⊕ Unit), IsPacking Φ ∧ k Φ ∧ Indep Y Φ then Nat.card ι * P.c (pack h.choose Y) else 0
 

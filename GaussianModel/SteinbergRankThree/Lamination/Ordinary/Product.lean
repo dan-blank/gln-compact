@@ -41,9 +41,6 @@ theorem pi_mul : pi (fun a => j a * k a) = pi j * pi k := by ext; simp [Finset.p
 
 @[simp] theorem pi_one : pi (fun a => (1 : Cocycle σ (P a) (Γ a))) = 1 := by ext; simp
 
-theorem pi_mulSingle [DecidableEq ι] (a : ι) (j : Cocycle σ (P a) (Γ a)) : pi (Pi.mulSingle a j) = eval P Γ a j := by
-  ext; exact (Fintype.prod_eq_single a fun b n => by simp [n]).trans (by simp)
-
 protected theorem Same.pi (h : ∀ a, (j a).Same (k a)) : (pi j).Same (pi k) := fun γ =>
   (eventually_all.2 fun a => h a (γ a)).mono fun _ e => by ext; simp [e]
 

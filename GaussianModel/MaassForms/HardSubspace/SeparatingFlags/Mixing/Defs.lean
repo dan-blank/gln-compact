@@ -55,12 +55,4 @@ structure Separates [Fintype ι] [DecidableEq ι] (n : ℕ) (c C : ℝ) (π : α
   mixes : c ≤ 𝔼 y : ι × Fin n → Bool, 𝔼 x : ι × Fin n → Bool, mix F (charge π (sgn ∘ x) (sgn ∘ y))
   still : displacement F (unimodular_permute π) ≤ C / √n
 
-def HasSeparatingPermutations (P : Class L) : Prop := ∃ c > (0 : ℝ), ∃ C > (0 : ℝ), ∀ᶠ n : ℕ in atTop,
-  ∃ (ι α : Type) (_ : Fintype ι) (_ : DecidableEq ι) (_ : Nonempty ι) (_ : Fintype α) (_ : Nonempty α) (π : α → Perm ι) (F : GaussianFoundations.Flag (L.Sub α)),
-    (∀ t, P (F t)) ∧ Separates n c C π F
-
-class Claim : Prop where
-  out {L : Lin} [Ranked L] [Complete L] (two : ∀ v : L.M, v + v = 0 → v = 0) {P : Class L} :
-    P.Closed → HasSeparatingFlags P → HasSeparatingPermutations P
-
 end Maass.HardSubspace₂.SeparatingFlags₂.Mixing

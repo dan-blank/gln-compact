@@ -22,8 +22,4 @@ variable {L L' : Lin} [World L] [World L'] [Arith L]
     ⟨φ X, φ.neutral_iff.2 x, by simpa only [HardSubspace₂.moved, ← φ.map_right, ← φ.map_map, φ.excess_hom_eq] using h⟩⟩
   dvd := Arith.dvd
 
-variable (L) in
-theorem Arith.hardSubspaces : HardSubspace₂.HardSubspaces (Integers.constants L) :=
-  HardSubspace₂.Separating.hardSubspaces (Arith.separating (L := L)) (Integers.hasPackings le_rfl) (HardSubspace₂.halves (matrices L).rat)
-
 end Grand

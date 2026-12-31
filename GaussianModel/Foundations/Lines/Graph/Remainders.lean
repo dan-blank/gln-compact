@@ -106,11 +106,7 @@ theorem eq_graph : D = T.graph T' := funext fun c => by
   have l := T.le_graph T' h.ne (h.hom c) (h.le_total_m c)
   refine l.antisymm (Graph.le_of_compl l (le_top.trans (h.isCompl c).2.top_le) ?_)
   simpa [T.flag_x.top] using T.disjoint_of_hom T' h.ne (T.hom_graph T' h.ne c) (fun δ _ => by simpa using T.box_graph T' (c - δ) δ) (sub_zero c).le
-theorem le_of_hom (a : T.Hom T'.1 Y) (l : Y ≤ total T.m T'.m c) : Y ≤ D c := h.eq_graph ▸ T.le_graph T' h.ne a l
 theorem unique (k : IsGraph T T' D') : D = D' := h.eq_graph.trans k.eq_graph.symm
-theorem le_of_forall_lt (l : ∀ δ > 0, Y ≤ D (c - δ)) : Y ≤ D c :=
-  (le_iInf₂ l).trans (h.le_of_hom ((T.hom_iff _ h.ne).2 (.iInf fun _ => .iInf fun _ => h.respects _))
-    (T.flip.le_total_x T'.flip.1 h.ne fun δ p => iInf₂_le_of_le δ p (h.le_total_m _)))
 theorem le_of_forall_gt (l : ∀ δ > 0, D (c + δ) ≤ Y) : D c ≤ Y := by
   rcases lt_or_ge c 0 with p | p
   · exact (le_top.trans (h.flag.top (by simp)).ge).trans (l (-c) (by linarith))
@@ -187,9 +183,6 @@ theorem box_three : Box D D₁ D₂ := fun a b => le_sup_right.trans
   (Graph.le_of_compl le_sup_left (le_top.trans (h.isCompl_three h₁ h₂ a b).2.top_le) (h.disjoint_three h₁ h₂ a b))
 theorem proj_proj_eq_proj_three (a b) (x : ElementGroup L) : pr (h₁.isCompl a) (pr (h₂.isCompl b) x) = pr (h.isCompl_three h₁ h₂ a b) x :=
   ((proj_eq_iff₂ _).2 (h.projection_projection_mem h₁ h₂ a b x)).symm
-theorem proj_comm_graph (a b) (x : ElementGroup L) : pr (h₁.isCompl a) (pr (h₂.isCompl b) x) = pr (h₂.isCompl b) (pr (h₁.isCompl a) x) := by
-  rw [h.proj_proj_eq_proj_three h₁ h₂, proj_eq_iff₂, inf_comm, sup_comm]
-  exact h.symm.projection_projection_mem h₂ h₁ b a x
 theorem rem_rem (a b) (Y : L) : proj (T.deg a) (D₁ a) (proj (T'.deg b) (D₂ b) Y) = proj (T.deg a ⊓ T'.deg b) (D₁ a ⊔ D₂ b) Y :=
   SetLike.ext fun x => by
     simp only [mem_proj (h₁.isCompl a), mem_proj (h₂.isCompl b), mem_proj (h.isCompl_three h₁ h₂ a b), exists_exists_and_eq_and, h.proj_proj_eq_proj_three h₁ h₂]

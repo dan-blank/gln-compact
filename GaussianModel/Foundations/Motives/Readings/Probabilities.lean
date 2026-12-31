@@ -37,7 +37,6 @@ theorem Gate.exists_finset (γ : Gate I A) : ∃ T : Finset I, GateOn T γ.1 := 
 namespace Finitary
 
 theorem const (a : α) : Finitary fun _ : I → A => a := ⟨∅, fun _ _ _ => rfl⟩
-theorem digit (i : I) : Finitary fun x : I → A => x i := ⟨{i}, fun _ _ e => e i (by simp)⟩
 theorem digits (T : Finset I) : Finitary (T.restrict : (I → A) → _) := ⟨T, dependsOn_digits T⟩
 theorem of_factors (h : Finitary k) (e : k'.FactorsThrough k) : Finitary k' := h.imp fun _ d _ _ s => e (d s)
 theorem map (h : Finitary k) (F : α → β) : Finitary fun x => F (k x) := h.imp fun _ d => dependsOn_map d F

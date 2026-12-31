@@ -34,11 +34,6 @@ theorem Short.cokernel_comp (f : X ⟶ Y) (g : Y ⟶ Z) [Mono g] : Short (cokern
   ⟨_, _, _, .mk' (h.exact 3) ((h.exact 2).mono_g ((isZero_kernel_of_mono g).eq_of_src ..))
     (epi_of_epi_fac ((cokernel.π_desc (f ≫ g) (𝟙 Z ≫ cokernel.π g) (by simp)).trans (Category.id_comp _)))⟩
 
-theorem Short.kernel_comp (f : X ⟶ Y) (g : Y ⟶ Z) [Epi f] : Short (kernel f) (kernel (f ≫ g)) (kernel g) :=
-  have h := kernelCokernelCompSequence_exact f g
-  ⟨_, _, _, .mk' (h.exact 0) (mono_of_mono_fac ((kernel.lift_ι (f ≫ g) (kernel.ι f ≫ 𝟙 X) (by simp)).trans (Category.comp_id _)))
-    ((h.exact 1).epi_f ((isZero_cokernel_of_epi f).eq_of_tgt ..))⟩
-
 attribute [local simp] pullback.lift_fst pullback.lift_snd in
 theorem shortExact_pullback (f : X ⟶ Y) (g : A ⟶ Y) : (ShortComplex.mk (pullback.lift (f := f) (g := g) (kernel.ι f) 0)
     (kernel.lift (g ≫ cokernel.π f) (pullback.snd f g) (by simp [← pullback.condition_assoc])) (by ext; simp)).ShortExact := by
@@ -151,26 +146,10 @@ def orbit (ξ : End X) (p : X ⟶ Y) : ∀ l, X ⟶ copies Y l
   | 0 => p
   | l + 1 => biprod.lift (orbit ξ p l) (ξ ≫ orbit ξ p l)
 
-theorem rank_orbit {ξ : End X} {p : X ⟶ Y} (ι : A ⟶ X) [Mono ι] (z : ι ≫ p = 0) (h : RamanujanBound.rank (ι ≫ ξ ≫ cokernel.π ι) ≤ b) :
-    ∀ l, RamanujanBound.rank (ι ≫ orbit ξ p l) ≤ (2 ^ l - 1) * b
-  | 0 => by show RamanujanBound.rank (ι ≫ p) ≤ _; simp [z]
-  | l + 1 => by
-    have e : ι ≫ biprod.lift (orbit ξ p l) (ξ ≫ orbit ξ p l) = (ι ≫ orbit ξ p l) ≫ biprod.inl + ((ι ≫ ξ) ≫ orbit ξ p l) ≫ biprod.inr := by ext <;> simp
-    refine (congrArg RamanujanBound.rank e).trans_le ((rank_add_le ..).trans ((add_le_add (rank_comp_le_left ..) (rank_comp_le_left ..)).trans ?_))
-    rw [← Category.assoc] at h
-    rw [pow_succ]
-    linarith [rank_orbit ι z (by simpa using h) l, rank_ghost (fun t z => ⟨_, Abelian.monoLift_comp ι t z⟩) (ι ≫ ξ) (orbit ξ p l)]
-
 omit [SemiLength C]
 
 theorem comp_orbit_succ {ξ : End X} {p : X ⟶ Y} {t : A ⟶ X} {l} : t ≫ orbit ξ p (l + 1) = 0 ↔ t ≫ orbit ξ p l = 0 ∧ t ≫ ξ ≫ orbit ξ p l = 0 :=
   show t ≫ biprod.lift (orbit ξ p l) (ξ ≫ orbit ξ p l) = 0 ↔ _ by simp [biprod.ext_to_iff]
-
-theorem comp_orbit {ξ : End X} {p : X ⟶ Y} : ∀ {l} {t : A ⟶ X}, t ≫ orbit ξ p l = 0 → ∀ i ≤ l, t ≫ (ξ ^ i : End X) ≫ p = 0
-  | 0, t, h, 0, _ => (t ≫= Category.id_comp p).trans h
-  | _ + 1, _, h, 0, _ => comp_orbit (comp_orbit_succ.1 h).1 0 (by simp)
-  | l + 1, t, h, i + 1, k => by
-    simpa [pow_succ] using comp_orbit (l := l) (t := t ≫ ξ) ((Category.assoc ..).trans (comp_orbit_succ.1 h).2) i (by omega)
 
 theorem Floor.copies (add : IsAdditive δ) (h : Floor δ b X) : ∀ l, Floor δ (2 ^ l * b) (copies X l)
   | 0 => h.mono

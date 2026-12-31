@@ -106,11 +106,6 @@ theorem mean_dist (a : Q.Values w X A) (b : Q.Values w Y B) : (w fun z => dist (
 theorem values_iff (a : Q.Values w X A) : Q.Values w X B ↔ (w fun z => dist (B z) (A z)) = 0 :=
   ⟨fun b => (h.mean_dist b a).trans (dist_self X), fun e => Tracks.of_dist a ((tendsto_ae_iff).2 (by simpa))⟩
 
-theorem eq_of_values (a : Q.Values w X A) (b : Q.Values w Y A) : X = Y := by simpa [eq_comm] using h.mean_dist a b
-
-theorem le_of_values (a : Q.Values w X A) (b : Q.Values w Y B) (l : ∀ z, A z ≤ B z) : X ≤ Y := by
-  rw [← excess_eq_zero₂, ← h.mean_excess₂ a b]; simp [excess_eq_zero₂.2 (l _)]
-
 theorem share_eq (a : Q.Values w X A) (J) : w.share A J = exc (Fun.const K J) X := h.mean_excess₂ (Q.values_const w J) a
 
 theorem type_const : TendsToType w.ae (fun _ => f.compPartialFieldEmb S.const.toLin) Q.value S.member := fun _ _ p m C c => by
@@ -144,10 +139,6 @@ theorem tendsto_excMod (a : Q.Values w X A) (b : Q.Values w Y B) : Tendsto (fun 
 
 theorem tendsto_test (a : Q.Values w X A) (φ : Mat ι κ) : Tendsto (fun θ => w fun z => test θ φ (A z)) atTop (𝓝 (rk (X.map φ))) := by
   simpa [h.mean_rk (Tracks.map a φ)] using (h.tendsto_loss_test a φ).const_sub (rk (X.map φ))
-
-theorem loss (p : α → Perm Site) (m : α → Member) (C) :
-    Tendsto (fun θ => w fun z => exc (blockOf (Q.value z) p m) C - excMod θ (blockOf (Q.value z) p m) C) atTop (𝓝 0) :=
-  h.tendsto_loss (Tracks.sigma fun a => Tracks.copy (Q.values_member w (m a)) (p a)) (Q.values_const w C)
 
 end IsGeneric
 end Sample

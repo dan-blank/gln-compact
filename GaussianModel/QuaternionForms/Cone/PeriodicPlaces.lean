@@ -1,6 +1,7 @@
 import GaussianModel.QuaternionForms.Cone.ZetaOrbits
 import GaussianModel.QuaternionForms.Completion.Theorems
-import GaussianModel.QuaternionForms.Position.Main
+import GaussianModel.QuaternionForms.Statement.Newton
+import GaussianModel.QuaternionForms.Disc.Comparison.Theorems
 import GaussianModel.QuaternionForms.Tree.Results
 import GaussianModel.QuaternionForms.Disc.GreenMeasure.Theorems
 

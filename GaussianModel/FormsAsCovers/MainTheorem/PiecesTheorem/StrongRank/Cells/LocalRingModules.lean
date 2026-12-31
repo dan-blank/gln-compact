@@ -169,8 +169,6 @@ def act (a b : Deg H) (s : 𝕐.Ring) := (R.act a b fun _ => QuaternionForms.mov
 variable (p : Cvx a.1) (q : Cvx b.1) (k : s ∈ 𝕐.all.sec ↑(b - a))
 include p q k
 
-theorem joins : Joins a b fun _ : I => QuaternionForms.move Λ.J s := let ⟨g, e⟩ := exists_move_eq Λ.J s; ⟨p, q, fun _ => e ▸ 𝕐.hasSwaps.copy g k⟩
-
 theorem move_act {S} (count : S.Countable) (l : Lies S s) (g : 𝔖) {E : Site ↪ Site} (rows : ∀ t ∈ B.rows, E t = t) (on : ∀ t ∈ S, E (R.site t) = Λ.w (even (g t))) (i j) :
     QuaternionForms.move E (A.ι (R.act a b (fun _ => s) i j)) = Λ.act a b (g • s) i j := by
   obtain ⟨γ, e⟩ := Site.exists_extend count (g.toEmbedding.trans Λ.J).injective.injOn

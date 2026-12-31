@@ -47,20 +47,9 @@ noncomputable def extend (f : M →ₗ[k] N) : R ⊗[ℤ] M →ₗ[R ⊗[ℤ] k]
 theorem extend_comp (g : N →ₗ[k] P) (f : M →ₗ[k] N) : extend R (g ∘ₗ f) = extend R g ∘ₗ extend R f :=
   LinearMap.ext fun x => by induction x <;> simp_all
 @[simp] theorem extend_zero : extend R (0 : M →ₗ[k] N) = 0 := LinearMap.ext fun x => by induction x <;> simp_all
-theorem extend_add (f g : M →ₗ[k] N) : extend R (f + g) = extend R f + extend R g :=
-  LinearMap.ext fun x => by induction x <;> simp_all [tmul_add, add_add_add_comm]
-
 theorem extend_injective {f : M →ₗ[k] N} (h : Injective f) : Injective (extend R f) :=
   let ⟨g, e⟩ := f.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 h)
   LinearMap.injective_of_comp_eq_id _ (extend R g) (by rw [← extend_comp, e, extend_id])
-
-theorem extend_surjective {f : M →ₗ[k] N} (h : Surjective f) : Surjective (extend R f) := LinearMap.lTensor_surjective R (g := f.restrictScalars ℤ) h
-
-theorem extend_exact {f : M →ₗ[k] N} {g : N →ₗ[k] P} (h : Exact f g) : Exact (extend R f) (extend R g) := by
-  have : Exact (extend R f) (extend R g.rangeRestrict) := lTensor_exact R (f := f.restrictScalars ℤ) (g := g.rangeRestrict.restrictScalars ℤ)
-    (fun y => Subtype.ext_iff.trans (h y)) g.surjective_rangeRestrict
-  rw [show extend R g = _ from extend_comp g.range.subtype g.rangeRestrict]
-  exact this.comp_injective (extend R g.range.subtype) (extend_injective g.range.injective_subtype) (map_zero _)
 
 open Classical in
 variable (R) in
@@ -77,8 +66,5 @@ noncomputable def extendBasis (b : Basis ι k M) : Basis ι (R ⊗[ℤ] k) (R �
 instance instFreeTensorProductInt : Free (R ⊗[ℤ] k) (R ⊗[ℤ] M) := .of_basis (extendBasis R (Free.chooseBasis k M))
 
 instance instFinitePresentationTensorProductIntOfFiniteDimensional [FiniteDimensional k M] : FinitePresentation (R ⊗[ℤ] k) (R ⊗[ℤ] M) := .of_equiv (extendBasis R (finBasis k M)).equivFun.symm
-
-theorem dim_extend [RankRing (R ⊗[ℤ] k)] : dim (R ⊗[ℤ] k) (R ⊗[ℤ] M) = dim k M * .ofReal (rk (1 : R ⊗[ℤ] k)) := by
-  rw [dim_of_basis (extendBasis R (Free.chooseBasis k M)), dim_of_basis (Free.chooseBasis k M), dim_self, dim_self]; simp [rk]
 
 end RamanujanBound.Formal

@@ -22,12 +22,6 @@ theorem legs_apply (s : Finset Λ) (f : Matrix M M R) : legs s f = kron fun l =>
 theorem legs_map {R' F : Type} [CommRing R'] [FunLike F R R'] [RingHomClass F R R'] (φ : F) (s : Finset Λ) (f : Matrix M M R) : (legs s f).map φ = legs s (f.map φ) := by
   simp [legs_apply, kron_map, apply_ite (Matrix.map · φ)]
 
-theorem legs_comm {s t : Finset Λ} (h : Disjoint s t) (f g : Matrix M M R) : Commute (legs s f) (legs t g) := by
-  simp only [legs_apply]; exact Commute.map (funext fun l => by by_cases m : l ∈ s <;> simp [m, disjoint_left.1 h]) _
-
-theorem legs_insert {s : Finset Λ} {j} (h : j ∉ s) (f : Matrix M M R) : legs (insert j s) f = legs s f * legs {j} f := by
-  simp only [legs_apply, ← map_mul]; exact congrArg _ (funext fun l => by by_cases m : l = j <;> simp [m, h])
-
 theorem legs_entry (s : Finset Λ) (f : Matrix M M R) (p q) : legs s f p q = if ∀ l ∉ s, p l = q l then ∏ l ∈ s, f (p l) (q l) else 0 := by
   simp [legs_apply, kron, show ∀ (c) [Decidable c] (f g : Matrix M M R) a b, (if c then f else g) a b = if c then f a b else g a b by intros; split <;> rfl, prod_ite (p := (· ∈ s)), Matrix.one_apply, prod_boole]
 
@@ -99,42 +93,6 @@ abbrev power (s : ∀ i, Finset (Λ i)) := S.glued fun α β i => legs (s i) (N 
 
 include h
 
-set_option maxHeartbeats 600000 in
-theorem Cocycle.cube (s : ∀ i, Finset (Λ i)) (ψ : ∀ i, S.𝒜.ι ↪ Λ i) (out : ∀ i j, ψ i j ∉ s i) (ha : ∀ q : ℕ, Twist n b fun i => a i + q • w i) :
-    ∀ᶠ ν in S.counts b, ∀ r p, Path ν.l n p → ∀ [Small ν.l r fun m => S.𝒜.ι × (Λ (p m) → M (p m))],
-      ∑ T, (-1) ^ #T * ν.at r p (S.power N fun i => s i ∪ T.map (ψ i)) (fun i => a i + #T • w i) = 0 := by
-  have := slim_family_pi (M := M) short
-  have pow (T : Finset _) := h.power (fun i => s i ∪ T.map (ψ i)) short
-  let m (j i) : Matrix (S.𝒜.ι × _) (S.𝒜.ι × _) X.A := .of fun p q => if p.1 = q.1 then legs {ψ i j} (N j q.1 i) p.2 q.2 else 0
-  have one (j β) := (h.power ({ψ · j}) short).maps j β
-  have key {i α j} {T : Finset S.𝒜.ι} {v : S.𝒜.ι × (Λ i → M i) → S.R α} {y} (new : j ∉ T) (e : ∀ β, (v ⟨β, ·⟩) = y ᵥ* (legs (s i ∪ T.map (ψ i)) (N α β i)).map (S.π α)) {U}
-      (eq : ∀ β, (N j β i).map (S.π α) = U * (N α β i).map (S.π α)) (β) :
-      (S.𝒜.lin α (m j i) v ⟨β, ·⟩) = y ᵥ* legs {ψ i j} U ᵥ* (legs (s i ∪ (insert j T).map (ψ i)) (N α β i)).map (S.π α) := by
-    have new : ψ i j ∉ s i ∪ T.map (ψ i) := by simp [out, new]
-    trans (v ⟨β, ·⟩) ᵥ* (legs {ψ i j} (N j β i)).map (S.π α)
-    · ext; simp [m, vecMul, dotProduct, Fintype.sum_prod_type, apply_ite (S.π α)]
-    simp only [e, legs_map, vecMul_vecMul, map_insert, union_insert]
-    rw [legs_insert new, eq, map_mul, (legs_comm (disjoint_singleton_right.2 new) ..).left_comm]
-  refine count_edges (m := m) (pow · |>.bundle) ha (fun j => ⟨.of fun φ p q => .ite (Digits.cases (fun β => (one j β).1.seq φ (p · |>.2) (q · |>.2)) (q · |>.1)) (.const 0),
-    fun i p q => ite_mem.2 ⟨fun _ => by simpa using (one j q.1).2 i p.2 q.2, fun _ => zero_mem _⟩⟩) (fun i j l => ?_)
-    (fun i T j new α v mem => have ⟨_, e⟩ := (pow T).mem.1 mem; (pow _).mem.2 ⟨_, key new e (((h.out α).choose_spec.2 i).2 j)⟩) fun α => ?_
-  · obtain rfl | ne := eq_or_ne j l
-    · rfl
-    ext p q
-    simpa [m, mul_apply, Fintype.sum_prod_type] using congr(if p.1 = q.1 then $((legs_comm (s := {ψ i j}) (t := {ψ i l}) (by simpa) (N j q.1 i) (N l q.1 i)).eq) p.2 q.2 else 0)
-  choose H hH eq using fun T => (pow (insert α T)).out α
-  let back (T : Finset _) (i) := S.𝒜.lin α (.of fun p (q : S.𝒜.ι × _) => legs (s i ∪ T.map (ψ i)) (N α q.1 i) p q.2) ∘ₗ (H T i).vecMulLinear ∘ₗ .funLeft _ _ (α, ·)
-  have inv {T i v y} (e : (v ⟨α, ·⟩) = y ᵥ* (legs (s i ∪ (insert α T).map (ψ i)) (N α α i)).map (S.π α)) (β) :
-      (back T i v ⟨β, ·⟩) = y ᵥ* (legs (s i ∪ T.map (ψ i)) (N α β i)).map (S.π α) :=
-    congrArg (· ᵥ* (legs (s i ∪ T.map (ψ i)) (N α β i)).map (S.π α)) ((congrArg (· ᵥ* H T i) e).trans
-      ((vecMul_vecMul ..).trans ((congrArg _ (mul_eq_one_comm.1 (eq T i).1)).trans (vecMul_one y))))
-  replace key {i T v y} (new e β) := @key i α α T v y new e 1 (by simp) β
-  simp only [map_one, vecMul_one] at key
-  refine ⟨α, back, fun T => ⟨(Tidy.vecMul (.map (.blocks ((pow T).maps α · |>.1) fun i p (q : S.𝒜.ι × (Λ i → M i)) => ⟨q.1, p, q.2, rfl⟩) _)).comp ((Tidy.vecMul (hH T)).comp (.index _)),
-    fun new i => ⟨fun v mem => ?_, fun v mem => ?_⟩⟩⟩ <;> obtain ⟨y, e⟩ := (pow _).mem.1 mem
-  · exact funext fun p => congrFun ((inv (key new e α) p.1).trans (e _).symm) p.2
-  · exact ⟨(pow T).mem.2 ⟨y, inv (e α)⟩, funext fun p => congrFun ((key new (inv (e α)) p.1).trans (e _).symm) p.2⟩
-
 theorem Cocycle.same (s t : ∀ i, Finset (Λ i)) (eq : ∀ i, #(s i) = #(t i)) (ha : Twist n b a) :
     ∀ᶠ ν in S.counts b, ∀ r p, Path ν.l n p → ∀ [Small ν.l r fun m => S.𝒜.ι × (Λ (p m) → M (p m))], ν.at r p (S.power N s) a = ν.at r p (S.power N t) a := by
   have := slim_family_pi (M := M) short
@@ -146,21 +104,6 @@ theorem Cocycle.same (s t : ∀ i, Finset (Λ i)) (eq : ∀ i, #(s i) = #(t i)) 
   refine (h.power t short).mem.trans (.trans (((φ i).arrowCongr (.refl _)).exists_congr fun y => forall_congr' fun β => ?_).symm (h.power s short).mem.symm)
   simp only [funext_iff, legs_map]
   exact (φ i).forall_congr fun q => by simp [← this]; rfl
-
-theorem Cocycle.empty (ha : Twist n b a) : ∀ᶠ ν in S.counts b, ∀ r p t, Path ν.l n p → Tendsto (fun m : ℕ+ => (card (Λ (p m) → M (p m)) / m ^ r : ℝ)) ν.l (𝓝 t) →
-    ν.at r p (S.power (Λ := Λ) N fun _ => ∅) a = t * ν.at (V := fun _ => Unit) 0 p (fun _ => ⊤) a := by
-  have := slim_family_pi (M := M) short
-  have pow := h.power (Λ := Λ) (fun _ => ∅) short
-  have mem {i α v} : v ∈ S.power (Λ := Λ) N (fun _ => ∅) i α ↔ ∃ y, ∀ β, (v ⟨β, ·⟩) = y := pow.mem.trans (by simp [legs_apply, ← Pi.one_def])
-  filter_upwards [(Rule.times (V := fun _ => Unit) (fun i => Λ i → M i) .top ha).holds, count_iso (V := fun i => Unit × (Λ i → M i)) (K := fun _ => ⊤)
-    ⟨by simp, fun i α v _ => mem.2 ⟨(v ⟨(), ·⟩), fun _ => by rw [lin_index]; rfl⟩, fun α => ⟨fun _ => .funLeft _ _ fun p => (α, p.2), .index _, fun i v m => ⟨trivial, by
-      obtain ⟨y, e⟩ := mem.1 m
-      rw [lin_index]; exact sub_eq_zero.2 (funext fun p => congrFun ((e α).trans (e p.1).symm) p.2)⟩⟩⟩
-    (Maps.one.submatrix (fun _ => id) fun i (p : S.𝒜.ι × (Λ i → M i)) => ((), p.2)).cast .top pow.bundle ha ha fun i α v _ z => funext fun p => congrFun ((lin_index ..).symm.trans z) (α, p.2)]
-    with ν x y r p t path lim
-  have := Small.of_tendsto lim
-  have top (L) : copies (⊤ : S.𝒜.Sub Unit) L = ⊤ := eq_top_iff.2 fun _ _ _ => mem_copies.2 fun _ => trivial
-  exact (y r p path).symm.trans (by simpa only [top, zero_add] using x 0 r p t path inferInstance lim)
 
 theorem Cocycle.single (l : ∀ i, Λ i) (ha : Twist n b a) : ∀ᶠ ν in S.counts b, ∀ r s p t, Path ν.l n p → Small ν.l r (M <| p ·) →
     Tendsto (fun m : ℕ+ => (card ({j // j ≠ l (p m)} → M (p m)) / m ^ s : ℝ)) ν.l (𝓝 t) → ν.at (r + s) p (S.power N ({l ·})) a = t * ν.at r p (S.glued N) a := by
@@ -190,72 +133,8 @@ variable {n u : ℕ × J → ℕ+} {a w : ℕ × J → X.G} {M : ℕ × J → Ty
 variable (S J) in
 abbrev Steps := {i : (ℕ × J) × ℕ // i.2 ≤ card S.𝒜.ι * (i.1.1 + 1) + 1}
 
-theorem Twist.steps (ha : Twist n b a) (hw : ShortDeg (n ·) fun i => (i.1 + 1) • w i) (pos : ∀ i, 0 ≤ e.degree (w i)) (q : ℕ) (φ : I → S.Steps J) :
-    Twist (fun i => n (φ i).1.1) b fun i => a (φ i).1.1 + (φ i).1.2 • w (φ i).1.1 + q • w (φ i).1.1 := by
-  simp only [add_assoc, ← add_smul]
-  refine ⟨(ha.1.comp _).add fun f => (((hw f).mul (card S.𝒜.ι + 1 + q)).comp _).mono fun i => ?_, fun i => (ha.2 _).trans ?_⟩
-  · simp only [map_nsmul, nsmul_eq_mul, Int.natAbs_mul, Int.natAbs_natCast, ← mul_assoc]; gcongr; nlinarith [(φ i).2, Nat.zero_le (q * (φ i).1.1.1)]
-  · rw [map_add, map_nsmul]; exact le_add_of_nonneg_right (nsmul_nonneg (pos _) _)
-
 variable (ha : Twist n b a) (hw : ShortDeg (n ·) fun i => (i.1 + 1) • w i) (pos : ∀ i, 0 ≤ e.degree (w i))
 include ha hw pos
-
-theorem narrow_twist : ∀ᶠ ν in S.counts b, ∀ p : ℕ → ℕ+ → J, (∀ q, Path ν.l n (q, p q ·)) →
-    Tendsto (fun q => ν.at (V := fun _ => Unit) 0 (q, p q ·) (fun _ => ⊤) (a + w) - ν.at (V := fun _ => Unit) 0 (q, p q ·) (fun _ => ⊤) a) atTop (𝓝 0) := by
-  have tw := ha.steps (S := S) hw pos 0 id
-  have top := IsBundle.top (𝒜 := S.𝒜.1) (n := fun i : S.Steps J => n i.1.1) (V := fun _ => Unit)
-  obtain ⟨ε, lim, slow⟩ := exists_slow (card S.𝒜.ι)
-  filter_upwards [count_twist (w := (w ·.1.1)) top tw (by simpa using (ha.steps hw pos 1 id).1.sub tw.1) fun _ => pos _, (Rule.bounded top tw).holds] with ν h ⟨C, le⟩ p path
-  refine squeeze_zero_norm (fun q => ?_) (by simpa using lim.const_mul C)
-  simpa [Count.at] using slow q (fun t => ν.at (V := fun _ => Unit) 0 (q, p q ·) (fun _ => ⊤) fun i => a i + t • w i) C
-    (isPoly fun t l => by simpa [Count.at, add_smul, add_assoc] using h 0 (fun m => ⟨((q, p q m), t), by dsimp; omega⟩) (path q))
-    fun t l => by simpa [Count.at] using le 0 (fun m => ⟨((q, p q m), t), l⟩) 1 (path q)
-
-theorem Cocycle.narrow [∀ i, DecidableEq (M i)] [slim : CardHasFewDigits (u ·) M] {N : _ → _ → ∀ i, Matrix (M i) (M i) X.A} (h : S.Cocycle u w N) (short : Short (n ·) fun i => (i.1 + 1) * u i) :
-    ∀ᶠ ν in S.counts b, ∀ r (p : ℕ → ℕ+ → J) (ρ : ℕ → ℝ), (∀ q, Path ν.l n (q, p q ·)) → (∀ q, 0 < ρ q) → (∀ q, Tendsto (fun m : ℕ+ => (card (M (q, p q m)) / m ^ r : ℝ)) ν.l (𝓝 (ρ q))) →
-      Tendsto (fun q => ν.at r (q, p q ·) (S.glued N) (a + w) / ρ q - ν.at (V := fun _ => Unit) 0 (q, p q ·) (fun _ => ⊤) a) atTop (𝓝 0) := by
-  let D := card S.𝒜.ι
-  let Λ (q : ℕ) := Fin (D * (q + 1) + D + 1)
-  have := slim.comp fun i : S.Steps J => i.1.1
-  replace h : S.Cocycle (fun i : S.Steps J => u i.1.1) (w ·.1.1) (N · · ·.1.1) :=
-    ⟨fun α β => ⟨(h.1 α β).1.comp _, fun _ => (h.1 α β).2 _⟩, fun α => have ⟨_, a, b⟩ := h.2 α; ⟨_, a.comp _, fun _ => b _⟩⟩
-  replace short : Short (fun i : S.Steps J => n i.1.1) fun i => card (Λ i.1.1.1) * (u i.1.1 + 1) := ((short.mul (2 * (2 * D + 1))).comp _).mono fun i =>
-    (Nat.mul_le_mul (show _ ≤ (2 * D + 1) * (i.1.1.1 + 1) by rw [Fintype.card_fin]; nlinarith [Nat.zero_le (D * i.1.1.1)]) (Nat.add_le_add_left (u _).pos _)).trans_eq (by ring)
-  choose! s size using fun q t (l : t ≤ D * (q + 1) + D + 1) => (exists_subset_card_eq (s := (univ : Finset (Λ q))) (n := t) (by simpa [Λ])).imp fun _ => And.right
-  choose ψ out using fun q t (l : t ≤ D * (q + 1) + 1) => Function.Embedding.exists_of_card_le_finset (α := S.𝒜.ι) (s := (s q t)ᶜ)
-    (by rw [card_compl, size q t (by omega), Fintype.card_fin]; omega)
-  have tw (q) := ha.steps (S := S) hw pos q id
-  have := slim_family_pi (M := fun i : S.Steps J => M i.1.1) short
-  have size' (i : S.Steps J) := size i.1.1.1 i.1.2 (i.2.trans (by simp [D]))
-  obtain ⟨ε, lim, slow⟩ := exists_slow D
-  choose l one using fun q => card_eq_one.1 (size q 1 (by simp))
-  filter_upwards [h.cube short _ (fun i => ψ _ _ i.2) (fun i j => mem_compl.1 (out _ _ i.2 ⟨j, rfl⟩)) tw, h.empty short (tw 0), h.single short (l ·.1.1.1) (tw 0),
-    (Rule.bounded (h.power (fun i => s i.1.1.1 i.1.2) short).bundle (tw 0)).holds,
-    eventually_all.2 fun T : Finset S.𝒜.ι => h.same short (fun i => s _ i.1.2 ∪ T.map (ψ _ _ i.2)) (fun i => s _ (i.1.2 + #T)) (fun i => by
-      rw [card_union_of_disjoint (disjoint_right.2 fun _ m => mem_compl.1 (out _ _ i.2 (coe_map_subset_range _ T m))), size', card_map,
-        size _ _ ((add_le_add i.2 T.card_le_univ).trans_eq (add_right_comm ..))]) (tw #T)] with ν cube empty single ⟨C, le⟩ same r p ρ path pos' hρ
-  have power (q j) : Tendsto (fun m : ℕ+ => (card (M (q, p q m)) ^ j / m ^ (r * j) : ℝ)) ν.l (𝓝 (ρ q ^ j)) := by simpa only [div_pow, pow_mul] using (hρ q).pow j
-  refine squeeze_zero_norm (fun q => ?_) (by simpa using lim.const_mul (C * (D * 2)))
-  let L := D * (q + 1) + D
-  have all : Tendsto (fun m : ℕ+ => (card (Λ q → M (q, p q m)) / m ^ (r + r * L) : ℝ)) ν.l (𝓝 (ρ q ^ (L + 1))) := by simpa [Λ, L, mul_add_one r, add_comm r] using power q (L + 1)
-  have := Small.of_tendsto all
-  have := pos' q
-  let P (t) (l : t ≤ D * (q + 1) + 1) (m : ℕ+) : S.Steps J := ⟨((q, p q m), t), l⟩
-  let f (t : ℕ) := ν.at (r + r * L) (q, p q ·) (S.power N fun i => s i.1 t) fun i => a i + t • w i
-  have key := slow q f (C * (D * (2 * ρ q ^ (L + 1))))
-    (isPoly fun t l => .trans (sum_congr rfl fun T _ => congrArg _ (.trans (by simp only [f, add_smul, ← add_assoc]; rfl) (same T _ (P t (by omega)) (path q)).symm))
-      (cube (r + r * L) (P t (by omega)) (path q)))
-    fun t l => by
-      simpa only [zero_smul, add_zero] using! le (r + r * L) (P t l) (D * (2 * ρ q ^ (L + 1))) (path q) <|
-        (all.eventually_le_const (lt_two_mul_self (by positivity))).mono fun m h => by
-          rw [Fintype.card_prod, Nat.cast_mul, mul_assoc]; gcongr; exact (div_le_iff₀ (by have := m.pos; positivity)).1 h
-  rw [show f 0 = ρ q ^ (L + 1) * ν.at (V := fun _ => Unit) 0 (q, p q ·) (fun _ => ⊤) a by
-      simpa only [f, Count.at, P, id, zero_smul, add_zero, card_eq_zero.1 (size _ 0 (Nat.zero_le _))] using! empty _ (P 0 (by simp)) _ (path q) all,
-    show f 1 = ρ q ^ L * ν.at r (q, p q ·) (S.glued N) (a + w) by
-      simpa only [f, Count.at, P, id, zero_smul, add_zero, one_smul, one] using! single r (r * L) (P 1 (by simp)) _ (path q) (.of_tendsto (hρ q))
-        (by simpa [Λ, P, L] using power q L)] at key
-  refine le_of_mul_le_mul_left (.trans (le_of_eq ?_) (key.trans_eq (by ring))) (pow_pos this (L + 1))
-  rw [← abs_of_pos (pow_pos this (L + 1)), Real.norm_eq_abs, ← abs_mul, abs_of_pos (pow_pos this _)]; congr 1; field_simp; ring
 
 end Setup
 end Arakelov.Digit

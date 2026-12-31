@@ -1,4 +1,3 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Divisors.ConvexDivisorDegree
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Divisors.DeterminantDivisors
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.PolesAndLegs
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.ConcreteModel.BaseModels

@@ -24,8 +24,6 @@ theorem map_thin : H.thin.map f.push = G.thin := f.comap_thin ▸ map_comap_of_m
   ((Cell.thin_support (f.isOpenEmbedding.2.mem_nhds ⟨1, map_one _⟩)).mono fun _ s => ⟨_, f.push_pull fun _ _ m => s (Cell.mem_supp m)⟩)
 
 theorem eventually_thin {p : Cell G → Prop} : (∀ᶠ α in G.thin, p α) ↔ ∀ᶠ α in H.thin, p (f.push α) := f.map_thin ▸ .rfl
-theorem frequently_thin {p : Cell G → Prop} : (∃ᶠ α in G.thin, p α) ↔ ∃ᶠ α in H.thin, p (f.push α) := f.map_thin ▸ .rfl
-
 theorem volume_image (s : Set H) : volume.real (f '' s) = volume.real s := by
   rw [Measure.real, ← f.isOpenEmbedding.measurableEmbedding.comap_apply, f.comap_volume]; rfl
 

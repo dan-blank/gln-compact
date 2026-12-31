@@ -10,9 +10,6 @@ variable {H : Subgroup S3} [IsClosed (H : Set S3)] {a b : ℍ} {r : ℝ}
 
 theorem newton_bot (a b : ℍ) : newton ⊥ a b = (‖a - b‖ₑ ^ 2)⁻¹ := by simp [newton]
 
-theorem newton_center (a b : ℍ) : newton (.center S3) a b = 2⁻¹ * ((‖a - b‖ₑ ^ 2)⁻¹ + (‖a + b‖ₑ ^ 2)⁻¹) := by
-  simp [newton, haarOn_center, mul_add]
-
 theorem newton_finite [Fintype H] (a b : ℍ) : newton H a b = (Fintype.card H : ℝ≥0∞)⁻¹ * ∑ h : H, (‖a - b * h.1.1‖ₑ ^ 2)⁻¹ := by
   simp [newton, haarOn_finite]
 
@@ -82,13 +79,5 @@ theorem newton_eq_top_iff (ne : H ≠ ⊤) : newton H a b = ⊤ ↔ ∃ h ∈ H,
   · simp only [newton_top]; fun_prop
 
 theorem continuous_newton_smul (a b : ℍ) : Continuous fun s : ℝ => newton H a (s • b) := by fun_prop
-
-theorem lowerSemicontinuous_newton {X : Type*} [TopologicalSpace X] {a b : X → ℍ} (ca : Continuous a) (cb : Continuous b) :
-    LowerSemicontinuous fun x => newton H (a x) (b x) := (continuous_newton ca cb).lowerSemicontinuous
-
-theorem tendsto_newton {X : Type*} {l : Filter X} {u v : X → ℍ} (ta : Tendsto u l (𝓝 a)) (tb : Tendsto v l (𝓝 b)) (_ : ∀ h ∈ H, a ≠ b * h.1) :
-    Tendsto (fun x => newton H (u x) (v x)) l (𝓝 (newton H a b)) :=
-  have := ((continuous_newton (H := H) continuous_fst continuous_snd).tendsto (a, b)).comp (ta.prodMk_nhds tb)
-  this
 
 end QuaternionForms

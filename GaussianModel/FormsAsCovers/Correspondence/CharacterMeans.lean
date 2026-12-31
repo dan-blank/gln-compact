@@ -31,9 +31,6 @@ theorem haar_re {f : Z.ker → ℂ} (c : Continuous f) : ∫ g, (f g).re ∂haar
 
 @[fun_prop] theorem continuous_shift (c : Continuous φ) (σ) : Continuous (Z.shift σ φ) := by unfold Flow.shift; fun_prop
 
-theorem mean_smul (r : ℝ) : mean Fr b (r • φ) = r * mean Fr b φ := by
-  simp only [mean, classMean, Pi.smul_apply, smul_eq_mul, integral_const_mul, ← tsum_mul_left]; congr! 2; ring
-
 variable (pos : ∀ v, Z.pos (Fr v) = Real.log (pnorm v.1))
 include pos
 
@@ -47,17 +44,6 @@ theorem mean_add (c : Continuous φ) (k : HasCompactSupport φ) (c' : Continuous
   refine (tsum_congr fun v => ?_).trans ((summable_mean pos k _).tsum_add (summable_mean pos k' _))
   simp only [classMean_eq, Pi.add_apply]
   rw [integral_add (integrable_haar (by fun_prop)) (integrable_haar (by fun_prop)), mul_add]
-
-theorem mean_sum {ι : Type} (s : Finset ι) {φ : ι → Z → ℝ} (c : ∀ i, Continuous (φ i)) (k : ∀ i, HasCompactSupport (φ i)) :
-    mean Fr b (∑ i ∈ s, φ i) = ∑ i ∈ s, mean Fr b (φ i) := by
-  refine (tsum_congr fun v => ?_).trans (Summable.tsum_finsetSum fun i _ => summable_mean pos (k i) _)
-  simp only [classMean_eq, Finset.sum_apply]
-  rw [integral_finsetSum _ fun i _ => integrable_haar (by fun_prop), Finset.mul_sum]
-
-theorem mean_far (w : Weights) (c : Continuous φ) (k : HasCompactSupport φ) (L) :
-    mean Fr b (w.far L φ) = ∑ j, w.c L j * mean Fr b (Z.shift (Z.real ((j.1 + 1) * L)) φ) := by
-  rw [Weights.far, mean_sum pos _ (fun _ => by fun_prop) fun _ => compact_smul (compact_shift k _) _]
-  simp only [mean_smul]
 
 theorem mean_near (le : ∀ v, |b v| ≤ B) (R : ℝ) {ε : ℝ} (e : 0 < ε) : ∀ᶠ δ in 𝓝 0, ∀ᶠ x in atTop, ∀ ⦃φ ψ : Z → ℝ⦄, Continuous φ → Continuous ψ →
     SupportedInSlab R φ → SupportedInSlab R ψ → (∀ z, |φ z - ψ z| ≤ δ) → |mean Fr b (Z.shift (Z.real x) φ) - mean Fr b (Z.shift (Z.real x) ψ)| ≤ ε := by

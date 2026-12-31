@@ -98,8 +98,6 @@ theorem trace_graph (f : Map X X) [f.Linear] : trace (graph f : CorrespondenceSp
   rw [← dot_Δ, graph, push_dot, dot_def, one_mul]
 theorem pull_prodMap (g : Map X' Y') [g.Linear] (c : CorrespondenceSpace Y Y' R) : pull (f.prodMap g) c = (graph g)ᵀ ⊚ c ⊚ graph f := by
   simp [comp_graph, transpose_graph_comp, Map.prodMap]
-theorem push_prodMap (g : Map X' Y') [g.Linear] (c : CorrespondenceSpace X X' R) : push (f.prodMap g) c = graph g ⊚ c ⊚ (graph f)ᵀ := by
-  simp [graph_comp, comp_transpose_graph, Map.prodMap]
 end CorrespondenceSpace
 
 namespace IsProj

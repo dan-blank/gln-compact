@@ -1,4 +1,6 @@
-import GaussianModel.FormsAsCovers.NearClass.RealPlaces.FinitePlaces
+import GaussianModel.FormsAsCovers.NearClass.RealPlaces.Main
+import GaussianModel.FormsAsCovers.NearClass.CrossingNumbers.Node
+import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.BandTests
 import GaussianModel.FormsAsCovers.SheafTests.CrossingNumbers.WeightedCycles
 
 namespace FormsAsCovers.Infinity.True
@@ -124,45 +126,6 @@ theorem void_move {g : P → Λ} (h : Y.IsLabel e g) (du : u ∈ Y.Div) (dv : v 
     exact ⟨fun p q => op_mul ▸ (thick_top.isTest_X (thick_top.isTest_X t big ((dom p q).2 R dH'.2)) big ((dom p q).1 R dH.2)).le trivial, (zero · c χ t M)⟩
   have e (u : P → ℝ) : weigh g 1 u = u := funext fun _ => one_mul _
   rwa [eβ w₁.1, eβ w₂.1, e, e, ← Pi.sub_apply, ← LinearMap.sub_apply, ← map_sub] at this
-
-theorem res_eq_of_part (π : Patch Y k Λ) (w : Weight Λ) (one : ∀ x, |w x| ≤ 1) {ξ η} (de : e ∈ Y.Div) (pe : 0 ≤ e) (le : e ≤ π.e) (dB : B ∈ Y.Div) (dD : D ∈ Y.Div)
-    (pD : 0 ≤ D) (low : D ≤ B) (h : Hyperplanes (Near.Cross.clip π de pe) ξ η) (cover : ∀ p, 0 < π.e p → w (π.label p) ≠ 0 → 0 ≤ π.main p ∧ (B p ≤ e p ∨ B p ≤ π.main p)) :
-    ∀ᶠ T in Y.rich, ∀ a χ t, T.IsTest (fun _ => True) a χ → π.IsFar T w B χ t → ∀ M, T.op (X (weigh π.label w (D ⊓ e)) * theta k ξ η) χ M = T.res D t M := by
-  obtain ⟨G, g⟩ := (Near.Cross.clip π de pe).exists_split (inf_div dD de) (le_inf pD pe) (.of_le (le_inf pD pe) (inf_le_right.trans (le_inf le le_rfl)))
-  have sub i j : (Near.Cross.clip π de pe).piece i j ≤ π.piece i j := fun p => (le_or_gt _ 0).elim (·.trans (π.piece_nonneg i j p)) ((Near.Cross.clip_piece_le_and_form_sub_mem_null π de pe w i j).1 p)
-  have g' : π.IsSplit (D ⊓ e) G := ⟨g.div, g.nonneg, fun x => (g.below x).trans (.of_le (Patch.piece_nonneg _ _ _) (sub _ _)), g.sum⟩
-  have part : π.IsPart w D (D ⊓ e) := ⟨dD, inf_le_left, 1, zero_le_one, fun p q ne => by
-    have := cover p q ne; have a : D p ≤ B p ∧ 0 ≤ e p := ⟨low p, pe p⟩
-    rw [Pi.inf_apply]; clear * - this a; grind⟩
-  have bG x : Below (G x) π.e := (g'.below x).trans (.of_le (π.piece_nonneg _ _) (π.piece_le _ _))
-  have dG x := π.isLabel.weigh_div w (g.div x) (bG x)
-  have key : X (weigh π.label w (D ⊓ e)) * theta k ξ η - π.cycle w G ∈ void Y := by
-    rw [← Ideal.Quotient.eq, ← g.sum, show weigh π.label w (∑ x, G x) = ∑ x, weigh π.label w (G x) by ext; simp [weigh, mul_sum], map_mul, void_sum dG, sum_mul,
-      Patch.cycle, map_sum]
-    refine sum_congr rfl fun ⟨i, j⟩ _ => ?_
-    obtain ⟨c, pc, l⟩ := g.below (i, j)
-    have same : theta k ξ η - π.theta i j ∈ Y.null ((Near.Cross.clip π de pe).piece i j) := by
-      have on p (q : 0 < (Near.Cross.clip π de pe).piece i j p) : min (π.a i p) (e p) = π.a i p ∧ min (π.b j p) (e p) = π.b j p := by
-        have : min (π.a i p) (e p) < min (π.e p) (e p) ∧ min (π.b j p) (e p) < min (π.e p) (e p) := (Patch.piece_pos _).1 q
-        clear * - this; grind
-      rw [← toChow_eq, h.theta le_rfl]
-      simp only [Patch.theta, geom, map_sum, map_mul, map_pow, map_neg, mk_X, 
-        Space.cls_congr (u := (Near.Cross.clip π de pe).a i) (on · · |>.1) ((Near.Cross.clip π de pe).left.div i) (π.left.div i),
-        Space.cls_congr (u := (Near.Cross.clip π de pe).b j) (on · · |>.2) ((Near.Cross.clip π de pe).right.div j) (π.right.div j)]
-    have x := void_mul (dG (i, j)) (null_of_le same (c + 1) fun p _ => by
-      have : 0 ≤ (Near.Cross.clip π de pe).piece i j p := Patch.piece_nonneg _ i j p
-      grw [Pi.abs_apply, weigh, abs_mul, one, l]; linarith)
-    have y := void_move π.isLabel (g.div (i, j)) (π.left.div i) (bG _) (π.below_a i) one
-    have z := void_move π.isLabel (g.div (i, j)) (π.right.div j) (bG _) (π.below_b j) one
-    have split : π.theta i j = X (π.a i) * geom (k - 1) (X (π.a i)) (-X (π.b j)) - X (π.b j) * (-X (π.b j)) ^ (k - 2) := by
-      obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' π.two_le
-      rw [Patch.theta, geom, sum_range_succ', geom, mul_sum, sub_eq_add_neg]
-      exact congrArg₂ _ (sum_congr rfl fun _ _ => by simp; ring) (by simp; ring)
-    simp only [← Ideal.Quotient.eq_zero_iff_mem, Patch.form, split, map_mul, map_sub] at x y z ⊢
-    linear_combination x + Ideal.Quotient.mk _ (geom (k - 1) (X (π.a i)) (-X (π.b j))) * y - Ideal.Quotient.mk _ ((-X (π.b j)) ^ (k - 2)) * z
-  filter_upwards [mem_void.1 key, g'.res_eq_cycle part dB] with T key res a χ t test far M
-  rw [res _ a χ t thick_top (fun _ _ on => on.mono fun p _ => low p) test.additive (test.mono (by simp)) far M trivial, ← sub_eq_zero]
-  simpa only [map_sub, LinearMap.sub_apply, Pi.sub_apply] using key a χ test M
 
 end
 

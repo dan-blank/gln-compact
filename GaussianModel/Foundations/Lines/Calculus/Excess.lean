@@ -47,10 +47,6 @@ theorem rank_sup_add_rank_inf (X Y : L) (hX : Lies S X := by legs) (hY : Lies S 
     rank S (X ⊔ Y) + rank S (X ⊓ Y) = rank S X + rank S Y := by
   rw [← excess_add_rank S X Y, ← excess_add_rank_inf S X Y, add_right_comm]
 
-theorem corank_sup_add_corank_inf (l : X ≤ Z) (m : Y ≤ Z) (hX : Lies S X := by legs) (hY : Lies S Y := by legs)
-    (hZ : Lies S Z := by legs) : excess S Z (X ⊔ Y) + excess S Z (X ⊓ Y) = excess S Z X + excess S Z Y := by
-  rw [excess_add S l (inf_le_left (b := Y)), excess_self_inf S, excess_split' S Y l, add_left_comm]
-
 theorem excess_of_disjoint (d : Disjoint X Y) (hX : Lies S X := by legs) (hY : Lies S Y := by legs) :
     excess S X Y = rank S X := by rw [← excess_self_inf S hX hY, d.eq_bot]
 theorem rank_sup_of_disjoint (d : Disjoint X Y) (hX : Lies S X := by legs) (hY : Lies S Y := by legs) :
@@ -98,29 +94,11 @@ theorem excess_sup_le (X Y Z : L) (hX : Lies S X := by legs) (hY : Lies S Y := b
 theorem excess_inf_le (X Y Z : L) (hX : Lies S X := by legs) (hY : Lies S Y := by legs) (hZ : Lies S Z := by legs) :
     excess S X (Y ⊓ Z) ≤ excess S X Y + excess S X Z := by simpa using excess_inf_inf_le_add S X X Y Z
 
-theorem excess_proj_le (C K X Y : L) (hC : Lies S C := by legs) (hK : Lies S K := by legs) (hX : Lies S X := by legs)
-    (hY : Lies S Y := by legs) : excess S (proj C K X) (proj C K Y) ≤ excess S X Y :=
-  (excess_inf_inf_le S _ _ _).trans (excess_sup_sup_le S _ _ _)
-
-theorem excess_proj (h : IsCompl C K) (hC : Lies S C := by legs) (hK : Lies S K := by legs) (hX : Lies S X := by legs)
-    (hZ : Lies S Z := by legs) : excess S (proj C K X) Z = excess S X (Z ⊓ C ⊔ K) := by
-  have a : proj C K X ⊓ (Z ⊓ C ⊔ K) = proj C K X ⊓ Z := by
-    have := proj_of_le h.disjoint (inf_le_right (a := Z))
-    unfold proj at *; rw [inf_right_comm, inf_assoc, this]; ac_rfl
-  have b : proj C K X ⊔ (Z ⊓ C ⊔ K) = X ⊔ (Z ⊓ C ⊔ K) := by rw [sup_left_comm, proj_sup_ker h, sup_left_comm]
-  rw [← excess_self_inf S (Y := Z), ← a, excess_self_inf S, ← excess_sup_self S, b, excess_sup_self S]
-
 theorem rank_proj' (d : Disjoint C K) (l : X ≤ C ⊔ K) (hC : Lies S C := by legs) (hK : Lies S K := by legs)
     (hX : Lies S X := by legs) : rank S (proj C K X) = excess S X K := by
   rw [← excess_of_disjoint S (d.mono_left proj_le), ← excess_sup_self S, proj_sup_ker' l, excess_sup_self S]
 theorem rank_proj (h : IsCompl C K) (hC : Lies S C := by legs) (hK : Lies S K := by legs) (hX : Lies S X := by legs) :
     rank S (proj C K X) = excess S X K := rank_proj' S h.disjoint (by simp [h.sup_eq_top])
-
-theorem excess_layers (X : L) {u : ℕ → L} (a : Antitone u) (n : ℕ) (hX : Lies S X := by legs) (hu : ∀ k, Lies S (u k) := by legs) :
-    excess S X (u n) = excess S X (u 0) + ∑ k ∈ Finset.range n, excess S (X ⊓ u k) (u (k + 1)) := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [excess_split S X (a n.le_succ), ih, Finset.sum_range_succ, add_assoc]
 
 theorem excess_biSup_le (s : Finset α) (X : α → L) (Y : L) (hX : ∀ n ∈ s, Lies S (X n) := by legs) (hY : Lies S Y := by legs) :
     excess S (⨆ n ∈ s, X n) Y ≤ ∑ n ∈ s, excess S (X n) Y := by
@@ -141,23 +119,6 @@ theorem excess_biInf_le (s : Finset α) (X : L) (Y : α → L) (hX : Lies S X :=
     obtain ⟨ha, hs⟩ := (Finset.forall_mem_insert ..).1 hY
     rw [Finset.iInf_insert, Finset.sum_insert n]
     exact (excess_inf_le S _ _ _).trans (add_le_add le_rfl (ih hs))
-
-theorem gap_comm (X Y : L) : gap S X Y = gap S Y X := add_comm ..
-theorem excess_le_gap (X Y : L) : excess S X Y ≤ gap S X Y := le_self_add
-theorem gap_eq_zero (hX : Lies S X := by legs) (hY : Lies S Y := by legs) : gap S X Y = 0 ↔ X = Y := by
-  rw [gap, add_eq_zero, excess_eq_zero S, excess_eq_zero S, le_antisymm_iff]
-theorem gap_self (hX : Lies S X := by legs) : gap S X X = 0 := (gap_eq_zero S).2 rfl
-theorem gap_of_le (l : X ≤ Y) (hX : Lies S X := by legs) (hY : Lies S Y := by legs) : gap S X Y = excess S Y X := by
-  rw [gap, excess_of_le S l, zero_add]
-theorem gap_triangle (X Y Z : L) (hX : Lies S X := by legs) (hY : Lies S Y := by legs) (hZ : Lies S Z := by legs) :
-    gap S X Z ≤ gap S X Y + gap S Y Z :=
-  (add_le_add (excess_triangle S X Y Z) (excess_triangle S Z Y X)).trans_eq (by unfold gap; ring)
-theorem gap_sup_le (X X' Y Y' : L) (hX : Lies S X := by legs) (hX' : Lies S X' := by legs) (hY : Lies S Y := by legs)
-    (hY' : Lies S Y' := by legs) : gap S (X ⊔ X') (Y ⊔ Y') ≤ gap S X Y + gap S X' Y' :=
-  (add_le_add (excess_sup_sup_le_add S X X' Y Y') (excess_sup_sup_le_add S Y Y' X X')).trans_eq (add_add_add_comm ..)
-theorem gap_inf_le (X X' Y Y' : L) (hX : Lies S X := by legs) (hX' : Lies S X' := by legs) (hY : Lies S Y := by legs)
-    (hY' : Lies S Y' := by legs) : gap S (X ⊓ X') (Y ⊓ Y') ≤ gap S X Y + gap S X' Y' :=
-  (add_le_add (excess_inf_inf_le_add S X X' Y Y') (excess_inf_inf_le_add S Y Y' X X')).trans_eq (add_add_add_comm ..)
 
 variable (T)
 theorem excess_mul (d : Disjoint S T := by legs) (e : S ∪ T = U := by legs) (hX : Lies S X := by legs) (hY : Lies S Y := by legs)

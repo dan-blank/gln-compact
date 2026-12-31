@@ -107,12 +107,8 @@ theorem mix_sigma {ι : μ → Type} [∀ c, Finite (ι c)] (X : α → ∀ c, L
     (Q.mix fun a => .sigma (X a)) = .sigma fun c => Q.mix (X · c) := by simp only [Lin.Sub.sigma, mix_inter, mix_comap]
 theorem mix_reindex (e : ι ≃ κ) (X : α → L.Sub ι) : (Q.mix fun a => (X a).reindex e) = (Q.mix X).reindex e := Q.mix_comap ..
 theorem mix_left (X : α → L.Sub ι) : (Q.mix fun a => (X a).left κ) = (Q.mix X).left κ := by simp only [left, mix_inter, mix_comap]
-theorem mix_right (X : α → L.Sub ι) : (Q.mix fun a => (X a).right κ) = (Q.mix X).right κ := Q.mix_pi _
 theorem mix_pow (X : α → L.Sub Unit) : (Q.mix fun a => (X a).pow κ) = (Q.mix X).pow κ := by
   simp only [Lin.Sub.pow, mix_inter, mix_comap]
-theorem mix_tens (X : α → L.Sub ι) (Y : α → L.Sub κ) : (Q.mix fun a => (X a).tens (Y a)) = (Q.mix X).tens (Q.mix Y) := by
-  simp only [tens, mix_inf, mix_left, mix_right]
-
 theorem mix_single [DecidableEq α] (a) (Z : L.Sub ι) : (Q.mix fun b => if b = a then Z else ⊥) = Z ⊓ (Q a).pow ι :=
   le_antisymm (Q.mix_le_iff'.2 fun b => by split_ifs with e <;> simp [e]) (le_trans (by simp) (Q.inf_le_mix _ a))
 
@@ -124,13 +120,8 @@ theorem mix_single [DecidableEq α] (a) (Z : L.Sub ι) : (Q.mix fun b => if b = 
 @[simp] theorem mix_inf_event_unit (X : α → L.Sub Unit) (a) : Q.mix X ⊓ Q a = X a ⊓ Q a := by
   simpa only [pow_unit] using Q.mix_inf_event X a
 
-theorem mix_mix (X : α → α → L.Sub ι) : (Q.mix fun a => Q.mix (X a)) = Q.mix fun a => X a a := sup_congr rfl fun _ _ => Q.mix_inf_event ..
-
 @[fun_prop] theorem continuous_mix {U : Type*} [TopologicalSpace U] {X : U → α → L.Sub ι} (h : ∀ a, Continuous (X · a)) :
     Continuous fun t => Q.mix (X t) := Continuous.finset_sup_apply fun a _ => (h a).inf continuous_const
-
-theorem tendsto_mix {l : Filter γ} {Y : γ → α → L.Sub ι} (h : ∀ a, l.Tendsto (Y · a) (nhds (X a))) :
-    l.Tendsto (fun n => Q.mix (Y n)) (nhds (Q.mix X)) := .finset_sup_nhds_apply fun a _ => (h a).inf_nhds tendsto_const_nhds
 
 theorem map_mix (φ : Emb L L') (X : α → L.Sub ι) : φ (Q.mix X) = (Q.image φ).mix fun a => φ (X a) := by simp [mix]
 
@@ -268,10 +259,6 @@ theorem mix_le_mix_iff (x : ∀ a, Q.Off (X a)) (y : ∀ a, Q.Off (Y a)) : Q.mix
   rw [mix_inf_event, mix_inf_event] at this
   exact this.trans inf_le_left
 
-theorem mix_inj (x : ∀ a, Q.Off (X a)) (y : ∀ a, Q.Off (Y a)) : Q.mix X = Q.mix Y ↔ ∀ a, Q a ≠ ⊥ → X a = Y a :=
-  ⟨fun h a n => ((Q.mix_le_mix_iff x y).1 h.le a n).antisymm ((Q.mix_le_mix_iff y x).1 h.ge a n), Q.mix_congr⟩
-theorem mix_le_iff (x : ∀ a, Q.Off (X a)) (z : Q.Off Z) : Q.mix X ≤ Z ↔ ∀ a, Q a ≠ ⊥ → X a ≤ Z := by
-  rw [← Q.mix_le_mix_iff x fun _ => z, Q.mix_const z]
 theorem le_mix_iff (z : Q.Off Z) (x : ∀ a, Q.Off (X a)) : Z ≤ Q.mix X ↔ ∀ a, Q a ≠ ⊥ → Z ≤ X a := by
   rw [← Q.mix_le_mix_iff (fun _ => z) x, Q.mix_const z]
 
@@ -354,8 +341,6 @@ theorem mix_comm (i : R.In Q.Off) (X : α → β → L.Sub ι) : (Q.mix fun a =>
 protected theorem In.map (h : Q.In P) (f : α → β) : (Q.map f).In P := fun _ => P.finsetSup fun a _ => h a
 protected theorem In.prod (h : Q.In P) (h' : R.In P) : (Q.prod R i).In P := fun _ => P.inf (h _) (h' _)
 theorem off_map (z : Q.Off Z) (f : α → β) : (Q.map f).Off Z := fun _ => (Indep.finsetSup fun a _ => (z a).symm).symm
-theorem off_prod (z : Q.Off Z) (z' : R.Off Z) : (Q.prod R i).Off Z := fun _ => (z _).inf_right (z' _)
-
 end Partition
 
 def _root_.GaussianFoundations.Galois.Label.partition [Ranked L] {U : Type*} [MeasurableSpace U] (u : Label L U) (f : U → α)

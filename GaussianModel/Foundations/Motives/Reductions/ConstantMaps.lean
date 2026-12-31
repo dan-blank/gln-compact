@@ -35,16 +35,6 @@ theorem mapAt_twistAt (n : Neutral.HasMap f) (t) : (mapAt v a f).image ((twistAt
   have := Lin.Map.mem_graph.1 m.1
   simp_all [funext_iff, eq_comm]
 
-theorem mapAt_layerAt (n : Neutral.HasMap f) (h : IsLayer a s b) (Z : (Loc v a).Sub ι) :
-    (mapAt v b f).image (layerAt v h Z) ≤ layerAt v h ((mapAt v a f).image Z) := by
-  refine Local.image_le (layerAt v h) (R := (mapAt v a f).graph ⊓ (Z ⊓ (twistAt v a s).pow ι).comap .fst)
-    ((Lax.mono _ inf_le_left).trans (by simp [graph_mapAt n])) ?_ (le_trans (by gcongr; exact inf_le_left) (Local.graph_inf_le _ Z))
-  rw [← layerAt_map, map_inf_comap, Lin.Map.graph_total, top_inf_eq, layerAt_inf_top]
-  intro z m
-  have x := (mem_comap.1 m.2).2
-  have y := mapAt_twistAt n s (Local.graph_inf_le _ _ ⟨m.1, x⟩)
-  exact mem_pow.2 (Sum.rec (by simpa using mem_pow.1 x) (by simpa using mem_pow.1 y))
-
 namespace Aut
 open Lin.Map
 variable (τ : Aut L) (Z Z' : (Loc v a).Sub Unit)
@@ -83,12 +73,6 @@ theorem loc_smul_eq {α : Type*} [MulAction (Aut L) α] (φ : α → (Loc v a).S
   have h (τ : Aut L) : τ • twistAt v a t ≤ twistAt v a t := by simpa only [pow_unit, smul_loc] using mapAt_twistAt (v := v) (a := a) τ.2.1 t
   (h τ).antisymm ((loc_smul_le τ⁻¹).1 ((h _).trans_eq (inv_smul_smul ..).symm))
 
-theorem smul_layerAt (h : IsLayer a s b) : τ • layerAt v h Z = layerAt v h (τ • Z) :=
-  loc_smul_eq τ (fun Z : (Loc v a).Sub Unit => layerAt v h Z) (fun τ => mapAt_layerAt τ.2.1 h) Z
-
-theorem on_loc_smul {τ : Aut L} {Z : (Loc v a).Sub Unit} (o : On S (graph τ)) (z : On S Z) : On S (τ • Z) :=
-  Class.HasMap.image (by rw [Class.HasMap, graph_mapAt τ.2.1]; exact on_redAt o) z
-
 variable (v a) in
 def locMap : Flag.Map ((Loc v a).Sub Unit) ((Loc v a).Sub Unit) := .ofRk (τ • ·) (locIso v a τ).monotone (loc_smul_top τ) (rk_loc_smul τ)
 
@@ -110,14 +94,4 @@ def permAt (g : Equiv.Perm Site) : Flag.Map ((Loc v a).Sub Unit) ((Loc v a).Sub 
 variable (v a) in
 theorem isEmb_permAt (g) : (permAt v a g).IsEmb := ⟨⟨by simp⟩, by simp⟩
 
-namespace RegularPlace
-variable (r : RegularPlace v) (p : 0 < a) (τ : Aut L)
-include r p
-
-theorem locDist_smul (X Y : L.Sub Unit) : Integers.locDist v a (τ • X) (τ • Y) = Integers.locDist v a X Y := by
-  simp only [r.locDist_eq p, ← Aut.smul_redAt, Aut.dist_loc_smul]
-
-theorem flagDist_smul (y z : L.SubspaceFlag) : flagDist v a (τ • y) (τ • z) = flagDist v a y z := by simp [flagDist, r.locDist_smul p]
-
-end RegularPlace
 end GaussianFoundations.Motives

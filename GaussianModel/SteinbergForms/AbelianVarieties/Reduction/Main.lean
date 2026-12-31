@@ -49,19 +49,6 @@ variable (A Λ) in
 theorem eventually_model : ∃ N, ∀ P : QPlace, N < P.p → Nonempty (Model A Λ P) :=
   QPlace.exists_bound ((eventually_triv A Λ).mono fun _ ⟨X, S⟩ => (S.exists_model (X.sys ·) fun _ => rfl).nonempty)
 
-theorem Ample.exists_Θ_pow (h : A.Ample Λ H) : ∃ c : ℕ, 0 < c ∧ ∀ k ≥ c, ∀ n > 0, A.Θ Λ (n • k • H) = A.Θ Λ (k • H) ^ n := by
-  refine ⟨1, one_pos, fun k l n p => ?_⟩
-  replace h := h.nsmul l
-  generalize k • H = K at h
-  induction n, p using Nat.le_induction with
-  | base => simp
-  | succ n p ih =>
-    rw [pow_succ', ← ih]
-    obtain _ | _ | n := n
-    · omega
-    · rw [zero_add, one_nsmul, h.Θ_sq]
-    rw [h.Θ_mul (h.nsmul p) (by rw [succ_nsmul, add_sub_cancel_right]; exact (h.nsmul n.succ_pos).1), succ_nsmul']
-
 theorem Ample.exists_denominator (h : A.Ample Λ H) (m : F ∈ A.Θ Λ H) : ∃ N : ℕ, 0 < N ∧ ∀ a, IsIntegral ℤ (N * constantCoeff (F a)) := isIntegral_values h m
 
 theorem Θ_le_mul {r : ℕ} {H : Fin r → Matrix ι ι ℂ} (h : ∀ i, A.Ample Λ (H i)) :
@@ -70,11 +57,6 @@ theorem Θ_le_mul {r : ℕ} {H : Fin r → Matrix ι ι ℂ} (h : ∀ i, A.Ample
   rw [add_comm, mul_comm, (h j).Θ_mul (ample_sum h (j := j) (by omega))]
   obtain ⟨d, rfl⟩ := le_iff_exists_add'.1 (show Pi.single j 1 ≤ k from update_le_iff.2 ⟨by omega, by simp⟩)
   simpa [add_nsmul, Finset.sum_add_distrib, Pi.single_apply, -nsmul_eq_mul] using (ample_sum h (k := d) (j := j) (by simp at l; omega)).1
-
-theorem Ample.Θ_separates (h : A.Ample Λ H) {a b : V} (n : a - b ∉ Λ) : ∃ F ∈ A.Θ Λ H, constantCoeff (F a) = 0 ∧ constantCoeff (F b) ≠ 0 := by
-  obtain ⟨P, ⟨X, -⟩, s, t⟩ := ((eventually_triv A Λ).and ((eventually_tame Λ a).and (eventually_tame Λ b))).exists
-  obtain ⟨F, m, zero, one⟩ := X.unram.separates h s t (by rwa [sub_mem_comm_iff])
-  exact ⟨F, m.1, zero, by simp [one]⟩
 
 theorem Ample.Θ_exists_jet (h : A.Ample Λ H) (a : V) (c : ι → Qbar) :
     ∃ F ∈ A.Θ Λ H, constantCoeff (F a) = 0 ∧ ∀ j, coeff (.single j 1) (F a) = c j := by

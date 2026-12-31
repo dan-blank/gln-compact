@@ -58,17 +58,6 @@ theorem polesOf_mem (φ) : polesOf T full φ ∈ units _ := ⟨_, funext (Wild.B
 omit [Subsingleton (InfinitePlace (Fld n))] in
 theorem IsFast.poles (h : IsFast φ) : (polesOf T full φ)⁺ = (𝐜 · |>.z) := funext fun p => h ((Wild.Base.isChains T full).fixed p)
 
-omit [Subsingleton (InfinitePlace (Fld n))] in
-theorem IsFast.pencils (h : IsFast φ) {M : Model (Wild.Base.chained T full).Place 2} (Y : M.Over) : letI e := (polesOf T full φ)⁻; letI z := (𝐜 · |>.z)
-    IsPencil (Wild.Base.surface Y ⊤) e z ∧ IsPencil (Wild.Base.surface Y ⊤) z e ∧ e ⊓ z = 0 := by
-  rw [← h.poles T full]
-  exact ⟨by simpa only [posPart_neg, negPart_neg] using isPencil (Y := Y) (neg_mem (polesOf_mem T full φ)), isPencil (polesOf_mem T full φ),
-    (inf_comm ..).trans (posPart_inf_negPart_eq_zero _)⟩
-
-omit [Subsingleton (InfinitePlace (Fld n))] in
-theorem poles_slow (one : 1 < m) : (polesOf T full (-(natExp _ m).exponentFieldMirror))⁺ = fun p => (log m)⁻¹ * (𝐜 p).mirror.zp m := funext fun p => by
-  rw [← Chain.fmirror_zp_eq_mirror_zp, ← (parts_natExp one _).1, Chain.fieldMirror_val]; exact congrArg (·⁺) (show -(𝐜 p).val (-(natExp _ m).exponentFieldMirror) = _ by rw [map_neg, neg_neg])
-
 include G in
 theorem IsFast.meets (h : IsFast φ) (k : IsFast ψ) : 0 < deg (cl (polesOf T full (-ψ.exponentFieldMirror))⁺ * cl (polesOf T full φ)⁺) := by
   obtain ⟨t, pos, good⟩ := exists_isFast G

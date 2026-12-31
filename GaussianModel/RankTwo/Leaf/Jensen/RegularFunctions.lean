@@ -102,8 +102,6 @@ theorem continuous_value : Continuous (value P f) := Metric.continuous_iff.2 fun
 
 theorem integrable_value : MeasureTheory.Integrable (value P f) := (h.continuous_value p).integrable_of_hasCompactSupport (.of_compactSpace _)
 
-theorem value_comp {φ : ℝ → ℝ} (c : Continuous φ) : value P (fun z => φ (f z)) θ = φ (value P f θ) := ultrafilterLimitMean_eq ((c.tendsto _).comp (h.tendsto_value p θ))
-
 theorem eventually_near (e : 0 < η) : ∀ᶠ z in P, ∀ θ, |f (z + (θ, 0)) - value P f θ| ≤ η := by
   have e : 0 < η / 3 := by positivity
   obtain ⟨δ, d, c⟩ := h.continuous _ e
@@ -117,16 +115,5 @@ theorem eventually_near (e : 0 < η) : ∀ᶠ z in P, ∀ θ, |f (z + (θ, 0)) -
 include k
 
 theorem value_min : value P (fun z => min (f z) (g z)) θ = min (value P f θ) (value P g θ) := ultrafilterLimitMean_eq ((h.tendsto_value p θ).min (k.tendsto_value p θ))
-theorem value_max : value P (fun z => max (f z) (g z)) θ = max (value P f θ) (value P g θ) := ultrafilterLimitMean_eq ((h.tendsto_value p θ).max (k.tendsto_value p θ))
-theorem value_mul : value P (fun z => f z * g z) θ = value P f θ * value P g θ := ultrafilterLimitMean_eq ((h.tendsto_value p θ).mul (k.tendsto_value p θ))
-
-theorem value_mono (l : ∀ᶠ z in P, f (z + (θ, 0)) ≤ g (z + (θ, 0))) : value P f θ ≤ value P g θ :=
-  le_of_tendsto_of_tendsto (h.tendsto_value p θ) (k.tendsto_value p θ) l
-
-theorem value_le_value (l : ∀ᶠ z in generic, f z ≤ g z) : value P f θ ≤ value P g θ := h.value_mono k p θ (p ((tendsto_add _).eventually l))
-
-theorem abs_value_sub_le (l : ∀ᶠ z in generic, |f z - g z| ≤ η) : |value P f θ - value P g θ| ≤ η :=
-  le_of_tendsto ((h.tendsto_value p θ).sub (k.tendsto_value p θ)).abs (p ((tendsto_add _).eventually l))
-
 end Regular
 end RankTwoForms.Leaf

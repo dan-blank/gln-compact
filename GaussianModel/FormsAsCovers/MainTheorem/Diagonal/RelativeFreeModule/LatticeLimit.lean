@@ -120,9 +120,6 @@ theorem const_mul_wide {φ} (c) : φ ∈ B.wide b → emb (UltraPower X.k triple
     (fun _ m => (h.eventually (Seeds.eventually_const _ m)).mono fun q h => h (c q)) fun _ => subset_span (.inr ⟨_, rfl, rfl⟩), ?_⟩
   rw [emb_mk, ← map_mul]; simp [B.tower, Pi.mul_def]
 
-theorem smul_wide {φ} (γ : 𝔖) : φ ∈ B.wide b → γ • φ ∈ B.wide b := fun ⟨p, h, e⟩ =>
-  ⟨(γ • p ·), fun _ m => (h.eventually (Free.eventually_copy m)).mono fun _ h => by simpa using h γ, by simp [← e, UltraPower.smul_mk, map_smul]⟩
-
 namespace Square
 
 theorem x_emb (c : X.k) : S.x (emb X.k X.F c) = S.y (emb X.k X.F c) := let ⟨a, e⟩ := B.ground_le ⟨c, rfl⟩; e ▸ S.agree a

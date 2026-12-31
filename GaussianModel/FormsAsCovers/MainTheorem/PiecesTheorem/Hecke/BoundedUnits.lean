@@ -43,47 +43,6 @@ theorem exists_finite : ∃ l, ∀ M > 0, ∃ C, ∀ S : Set (Exponent n), (∀ 
     (((sum.abs.mul_left 2).of_norm_bounded (b _ _)).hasSum.mul_right _)).trans (mul_le_mul_of_nonneg_right l.le (majorant_pos p).le)⟩
   grw [← sub_mul, le_abs_self ((_ - _) * _), abs_mul, size, ← mul_assoc]
 
-theorem fills_unit (S φ) : Fills c S fun p => (c p).val φ :=
-  (Divisors.exists_le (Divisors.unit_mem (k.unit φ))).imp fun _ l _ e => ⟨{φ}, by simpa [SizeLE] using l,
-    fun p _ => ⟨φ, by simpa using (mul_pos e (majorant_pos p)).le⟩⟩
-
 variable [NeZero n] [IsPrincipalIdealRing (𝓞 (Fld n))] [RankOne n] [IsGauss (Fld n)]
-
-open scoped ContDiff in
-theorem fills_band_of_contDiff (smooth : ContDiff ℝ ∞ ψ) (compact : HasCompactSupport ψ) (nn : 0 ≤ ψ) : Fills c {p | IsFinite (c p)} fun p => band (c p) ψ := by
-  obtain ⟨l, net⟩ := exists_finite k
-  obtain ⟨A, A0, loc⟩ := exists_local (n := n) l
-  obtain ⟨B, B0, sum⟩ := exists_sum_le n
-  obtain ⟨D, D0, act⟩ := Test.gauge_act_le (E := ℝ) (squareFrame n) l
-  obtain ⟨M, d⟩ := exists_decays smooth compact (2 * l + 1)
-  have M0 := d.nonneg
-  obtain ⟨C, net⟩ := net (D * (A * M * B + 1)) (by positivity)
-  obtain ⟨size, net⟩ := net {φ | Sized l (A * M * B) φ ∧ ∀ p, IsFinite (c p) → (c p).val φ ≤ band (c p) ψ} fun φ ⟨⟨a, b⟩, _⟩ => by
-    have := act ((squareFrame n)⁻¹ • φ.val)
-    rw [smul_inv_smul] at this
-    refine this.trans ?_
-    grw [Test.gauge, Nat.dvd_one.1 a, b]; simp; nlinarith
-  refine ⟨C, fun ε ε0 => ?_⟩
-  obtain ⟨t, net⟩ := net _ (half_pos ε0)
-  refine ⟨t.map (.subtype _), Finset.forall_mem_map.2 fun φ _ => ⟨size _ φ.2, φ.2.2⟩, fun p z => ?_⟩
-  have S (p) : HasSum _ (band (c p) ψ) := (summable_graph (k.fixed p) (C := M) fun σ => (d.abs_le σ).trans (by
-    gcongr; push_cast; nlinarith [abs_nonneg σ, neg_abs_le σ, l.cast_nonneg (α := ℝ)])).hasSum
-  obtain ⟨s, near⟩ := (Tendsto.eventually_const_lt (sub_lt_self _ (mul_pos (half_pos ε0) (majorant_pos p)))
-    ((hasSum_subtype_iff_of_support_subset (s := {σ | graph (c p) σ ≠ 0}) (Function.support_mul_subset_left ..)).2 (S p))).exists
-  choose φ size eq le using fun h : {σ | graph (c p) σ ≠ 0} => loc M ψ d nn (c p) h (k.fixed p) h.2
-  obtain ⟨χ, m, l⟩ := net (∑ h ∈ s, (1 : ℝ) • φ h) <| by
-    refine ⟨.sum s size ?_, fun q z => ?_⟩
-    · simp only [abs_one, one_mul, ← Finset.mul_sum]; gcongr; exact sum _ (k.fixed p) s
-    choose θ sum le using fun h => le h (c q) (k.fixed q) z
-    simp only [one_smul, map_sum]
-    refine hasSum_le (fun σ => ?_) (hasSum_sum fun h _ => sum h) (S q)
-    rw [← Finset.mul_sum]
-    refine mul_le_mul_of_nonneg_left ((Finset.sum_le_sum fun h _ => le h σ).trans ?_) (graph_nonneg ..)
-    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
-    exact mul_le_of_le_one_left (nn σ) (mod_cast Finset.card_le_one.2 fun a i b j => Subtype.ext (graph_apart (k.fixed p) a.2 b.2 (by
-      linarith [(Finset.mem_filter.1 i).2, (Finset.mem_filter.1 j).2, abs_sub_le a.1 σ b, abs_sub_comm σ a])))
-  specialize l p
-  simp only [one_smul, map_sum, eq, Function.comp] at l near
-  exact ⟨χ, Finset.mem_map_of_mem _ m, by linarith⟩
 
 end FormsAsCovers.Summit.Hecke

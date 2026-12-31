@@ -14,8 +14,6 @@ def HasCoef (f : ℍ → ℂ) (c : ℕ → ℂ) : Prop := ∀ τ, HasSum (fun n 
 
 def coef (f : ℍ → ℂ) (n : ℕ) : ℂ := (qExpansion 1 f).coeff n
 
-theorem hasCoef (hf : f ∈ cusp N) : HasCoef f (coef f) := hasSum_qExpansion one_pos (periodic_one hf) hf.1.1 (tame_zero hf.1).isBoundedAtImInfty
-
 theorem HasCoef.eq [NeZero N] (h : HasCoef f c) (hf : f ∈ cusp N) : c = coef f :=
   funext (ModularFormClass.qExpansion_coeff_unique (f := toCuspForm hf) one_pos (by simp) h)
 
@@ -52,41 +50,5 @@ theorem HasCoef.down (h : HasCoef f c) (hp : 0 < p) : HasCoef (∑ b, sl (heckeM
     simp
 
 def heckeSeq (N q : ℕ) (c : ℕ → ℂ) (n : ℕ) : ℂ := c (q * n) + if q ∣ n then (if q ∣ N then 0 else q : ℂ) * c (n / q) else 0
-
-theorem HasCoef.hecke (h : HasCoef f c) (hq : 0 < q) : HasCoef (hecke N q f) (heckeSeq N q c) := fun τ => by
-  by_cases hN : q ∣ N
-  · simpa [heckeSeq, hN, hecke_apply, cosets, Finset.sum_filter] using h.down hq τ
-  · simpa [heckeSeq, hN, hecke_apply, cosets, add_mul, add_comm] using (h.down hq τ).add (h.up hq τ)
-
-theorem hecke_comm (hp : p.Prime) (hq : q.Prime) (hf : f ∈ cusp N) : hecke N p (hecke N q f) = hecke N q (hecke N p f) := by
-  rcases eq_or_ne p q with rfl | h
-  · rfl
-  have c := (Nat.coprime_primes hp hq).2 h
-  suffices heckeSeq N p (heckeSeq N q (coef f)) = heckeSeq N q (heckeSeq N p (coef f)) from
-    funext fun τ => ((((hasCoef hf).hecke hq.pos).hecke hp.pos) τ).unique (this ▸ (((hasCoef hf).hecke hp.pos).hecke hq.pos) τ)
-  ext n
-  unfold heckeSeq
-  generalize (if p ∣ N then 0 else p : ℂ) = x, (if q ∣ N then 0 else q : ℂ) = y
-  by_cases h1 : p ∣ n <;> by_cases h2 : q ∣ n <;>
-    simp [h1, h2, c.dvd_mul_left, c.symm.dvd_mul_left, Nat.mul_div_assoc, Nat.dvd_div_iff_mul_dvd, Nat.div_div_eq_div_mul, mul_comm q p, mul_left_comm q p,
-      show p * q ∣ n ↔ p ∣ n ∧ q ∣ n by rw [← c.lcm_eq_mul, Nat.lcm_dvd_iff]]
-  ring
-
-theorem exists_eigenform [NeZero N] (V : Submodule ℂ (ℍ → ℂ)) (hV : V ≤ cusp N) (h0 : V ≠ ⊥) (hT : ∀ q, q.Prime → ∀ f ∈ V, hecke N q f ∈ V) :
-    ∃ f ∈ V, f ≠ 0 ∧ ∃ a : ℕ → ℂ, ∀ q, q.Prime → hecke N q f = a q • f := by
-  induction hn : Module.finrank ℂ V using Nat.strong_induction_on generalizing V with | _ n ih =>
-  have := Submodule.finiteDimensional_of_le hV
-  have := Submodule.nontrivial_iff_ne_bot.2 h0
-  by_cases! h : ∀ q, q.Prime → ∃ a, V ≤ (hecke N q).eigenspace a
-  · choose! a h using h
-    obtain ⟨f, hf, h0⟩ := V.ne_bot_iff.1 h0
-    exact ⟨f, hf, h0, a, fun q hq => Module.End.mem_eigenspace_iff.1 (h q hq hf)⟩
-  obtain ⟨p, hp, h⟩ := h
-  obtain ⟨a, ha⟩ := Module.End.exists_eigenvalue ((hecke N p).restrict (hT p hp))
-  obtain ⟨v, hv⟩ := ha.exists_hasEigenvector
-  refine (ih _ (hn ▸ Submodule.finrank_lt_finrank_of_lt (inf_lt_left.2 (h a))) _ (inf_le_left.trans hV) ?_ ?_ rfl).imp fun f h => ⟨h.1.1, h.2⟩
-  · exact (Submodule.ne_bot_iff _).2 ⟨v, ⟨v.2, Module.End.mem_eigenspace_iff.2 (congrArg Subtype.val hv.apply_eq_smul)⟩, by simpa using hv.2⟩
-  · simp only [Submodule.mem_inf, Module.End.mem_eigenspace_iff]
-    exact fun q hq f hf => ⟨hT q hq f hf.1, by rw [hecke_comm hp hq (hV hf.1), hf.2, map_smul]⟩
 
 end QuaternionForms.Modular.Forms

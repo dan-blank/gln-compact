@@ -54,9 +54,6 @@ theorem share_sup_le : share (X ⊔ X') Y ≤ share X Y + share X' Y := by
   refine (share_triangle _ (X' ⊔ Y) _).trans (add_le_add ?_ share_sup_self.le)
   exact (share_mono (sup_le_sup_left le_sup_left X) le_rfl).trans (share_sup_self.trans_le (share_mono le_rfl le_sup_right))
 
-theorem share_inf_le : share X (Y ⊓ Y') ≤ share X Y + share (X ⊓ Y) Y' := by
-  simpa only [← inf_assoc, share_self_inf] using share_self_inf.ge.trans (share_triangle X (X ⊓ Y) (X ⊓ (Y ⊓ Y')))
-
 theorem share_iSup {X : α → Submodule (𝒪 E)ᵐᵒᵖ M} (d : Directed (· ≤ ·) X) : share (⨆ i, X i) Y = ⨆ i, share (X i) Y := by
   cases isEmpty_or_nonempty α
   · simp [iSup_of_empty, share_eq_zero]
@@ -73,8 +70,6 @@ theorem Rk_le_share : Rk X Y ≤ share X Y := by
   rw [← Rk.closure_right, ← Saturated.share_eq (Rk.closed_closure Y)]; exact share_mono le_rfl (Rk.le_closure Y)
 
 theorem Levels.share_top_le [IsLat (𝒪 E) M] : share X Y ≤ Rk (⊤ : Submodule (𝒪 E)ᵐᵒᵖ M) ⊥ := (share_mono le_top bot_le).trans_eq saturated_bot.share_eq
-theorem share_span_le (x : M) (Y) : share ((𝒪 E)ᵐᵒᵖ ∙ x) Y ≤ 1 := by grw [← map_gen_top, share_map_left, share_top_le, Rk_top]
-
 theorem share_ne_top (g : X.FG) : share X Y ≠ ∞ := by
   obtain ⟨n, f, rfl⟩ := exists_onto g
   rw [share_map_left]; exact ne_top_of_le_ne_top (by simp) share_top_le
@@ -127,13 +122,6 @@ theorem concaveOn_lev (g : X.FG) : ConcaveOn ℝ (.Ici 0) fun s => (lev s X Y).t
   exact le_trans (add_le_add (smul_le_smul_of_nonneg_left (l s i) hu) (smul_le_smul_of_nonneg_left (l t i) hw))
     (((concaveOn_lenTo (a i)).smul n.cast_nonneg).2 p q hu hw h)
 
-theorem continuous_lev (g : X.FG) : Continuous (lev · X Y) := continuous_iff_continuousAt.2 fun s => by
-  have h s t : lev t X Y ≤ lev s X Y + Len (mulϖ s X) (mulϖ t X) := by grw [lev, Len.triangle X (mulϖ s X ⊔ Y), Len.sup_sup]; simp [lev]
-  refine (ENNReal.tendsto_nhds (lev_ne_top g)).2 fun ε p => ?_
-  filter_upwards [ENNReal.tendsto_nhds_zero.1 (tendsto_Len_near g tendsto_id tendsto_const_nhds) ε p,
-    ENNReal.tendsto_nhds_zero.1 (tendsto_Len_near g tendsto_const_nhds tendsto_id) ε p] with t a b
-  exact ⟨tsub_le_iff_right.2 ((h t s).trans (add_le_add le_rfl a)), (h s t).trans (add_le_add le_rfl b)⟩
-
 theorem lev_div (g : X.FG) (p : 0 ≤ s) (q : 0 < t) : (lev t (mulϖ s X) Y / .ofReal t).toReal = slope (fun s => (lev s X Y).toReal) s (s + t) := by
   rw [slope_def_field, ← Gauge.toReal_of_add (lev_add p q.le).symm (lev_ne_top g)]; simp [q.le]
 
@@ -154,33 +142,10 @@ theorem tendsto_lev (g : X.FG) : Tendsto (fun t => lev t X Y / .ofReal t) (𝓝[
 
 end Levels
 
-theorem Len_level_eq_lintegral (g : X.FG) (t : ℝ) : Len X (mulϖ t X ⊔ Y) = ∫⁻ s in Set.Ioc 0 t, share (mulϖ s X) Y := by
-  obtain p | p := le_total t 0
-  · rw [← lev, lev_of_nonpos p]; simp [p]
-  have i : IntervalIntegrable (fun s => (share (mulϖ s X) Y).toReal) MeasureTheory.volume 0 t :=
-    Antitone.intervalIntegrable fun _ _ _ => ENNReal.toReal_mono (share_mulϖ_ne_top g) (by gcongr)
-  have := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le (f := fun s => (lev s X Y).toReal) p
-    (ENNReal.continuousOn_toReal.comp (continuous_lev g).continuousOn fun _ _ => lev_ne_top g) (fun s m => ?_) i
-  · have e := MeasureTheory.ofReal_integral_eq_lintegral_ofReal i.1 (.of_forall fun _ => ENNReal.toReal_nonneg)
-    rw [← intervalIntegral.integral_of_le p, this] at e
-    rw [← lev]; simpa [lev_of_nonpos, lev_ne_top g, share_mulϖ_ne_top g] using e
-  rw [hasDerivWithinAt_iff_tendsto_slope' (by simp), ← congrArg (𝓝[>] ·) (add_zero s), ← Filter.map_add_left_nhdsGT, tendsto_map'_iff]
-  exact ((ENNReal.tendsto_toReal (share_mulϖ_ne_top g)).comp (tendsto_lev_mulϖ g m.1.le)).congr' (eventually_nhdsWithin_of_forall fun _ => lev_div g m.1.le)
-
-theorem share_level (g : X.FG) (p : 0 < s) : share X (mulϖ s X ⊔ Y) = share X Y := by
-  refine tendsto_nhds_unique_of_eventuallyEq (tendsto_lev g) (tendsto_lev g) ?_
-  filter_upwards [Ioo_mem_nhdsGT p] with t m
-  rw [lev, lev, ← sup_assoc, sup_of_le_left (a := mulϖ t X) (mulϖ_mono m.2.le (le_refl X))]
-
 theorem Levels.share_eq_iSup (s : ℝ) : share (mulϖ s X) Y = ⨆ Z : {Z // Z ≤ X ∧ Z.FG}, share (mulϖ s Z.1) Y := by
   refine le_antisymm (share_le fun W l g t _ => ?_) (iSup_le fun Z => by grw [Z.2.1])
   obtain ⟨Z, l, g, k⟩ := exists_fg_le_mulϖ g l
   grw [← le_iSup _ ⟨Z, l, g⟩]; exact lev_le_share k t
-
-theorem mul_share_le_Len (s : ℝ) : .ofReal s * share (mulϖ s X) Y ≤ Len X Y := by
-  rw [share_eq_iSup, ENNReal.mul_iSup]
-  refine iSup_le fun ⟨Z, l, g⟩ => le_trans ?_ ((Len_level_eq_lintegral g s).ge.trans (Len.mono l le_sup_right))
-  exact le_trans (by simp [mul_comm]) (MeasureTheory.setLIntegral_mono' measurableSet_Ioc fun _ m => share_mono (mulϖ_mono m.2 le_rfl) le_rfl)
 
 theorem share_prod (X' Y' : Submodule (𝒪 E)ᵐᵒᵖ N) : share (X.prod X') (Y.prod Y') = share X Y + share X' Y' := by
   refine le_antisymm (by grw [LinearMap.prod_eq_sup_map X, share_sup_le, share_map_left, share_map_left, prod_comap_inl, prod_comap_inr]) ?_
@@ -211,34 +176,5 @@ theorem share_mulϖ_img (p : 0 ≤ s) (a : 𝒪 E) : share (mulϖ s ⊤) (img a)
     exact le_share q (by grw [e q, ← ENNReal.ofReal_mul q.le, add_sub_cancel, le_lenTo_sub p (le_of_lt l)])
 
 @[simp] theorem share_top_img (a : 𝒪 E) : share ⊤ (img a) = .ofReal (1 - rks 0 (a : E)) := by simpa using share_mulϖ_img le_rfl a
-
-theorem Levels.Len_shift (h : Saturated (⊥ : Submodule (𝒪 E)ᵐᵒᵖ M)) (p : 0 ≤ s) (q : 0 ≤ t) : Len (mulϖ t X) (mulϖ (s + t) Y) = Len X (mulϖ s Y) := by
-  simpa [h.Len_mulϖ_eq] using (Len_twice (Z := mulϖ t X) (X := Y) (Y := ⊥) p q).symm
-
-theorem share_img_mulϖ (s : ℝ) (a : 𝒪 E) : share (img a) (mulϖ s ⊤) = ⨆ r < s, .ofReal (rks r (a : E)) := by
-  have e {t} (p : 0 ≤ t) (l : t ≤ s) : poleAt s (a : E) = poleAt (s - t) (a : E) + lev t (img a) (mulϖ s ⊤) := by
-    rw [← Len_img_mulϖ, ← Len_img_mulϖ, ← Len_shift saturated_bot (sub_nonneg.2 l) p, sub_add_cancel, lev, ← Len.sup_left, sup_eq_right.2 (mulϖ_le ..)]
-  have n {r} : poleAt r (a : E) ≠ ∞ := poleAt_ne_top.2 (by simp)
-  refine le_antisymm ?_ (iSup₂_le fun r l => ?_)
-  · obtain p | p := le_or_gt s 0
-    · simp [mulϖ_of_nonpos p, share_eq_zero]
-    refine le_of_tendsto (tendsto_lev (X := img a) (fg_span_singleton a)) ?_
-    filter_upwards [Ioo_mem_nhdsGT p] with t ⟨q, l⟩
-    refine ENNReal.div_le_of_le_mul' (ENNReal.le_of_add_le_add_left n ((e q.le l.le).ge.trans ?_))
-    rw [poleAt, ← Set.Iio_union_Ico_eq_Iio (sub_le_self s q.le)]
-    refine (MeasureTheory.lintegral_union_le ..).trans (add_le_add le_rfl ((MeasureTheory.setLIntegral_mono' measurableSet_Ico fun r m =>
-      le_iSup₂ (f := fun r (_ : r < s) => ENNReal.ofReal (rks r (a : E))) r m.2).trans (by simp [mul_comm])))
-  · obtain p | p := lt_or_ge r 0
-    · simp [rks_eq_zero_of_le (r := 0) a.v_nonneg p]
-    have h := add_le_poleAt l.le (a : E)
-    rw [e (sub_nonneg.2 l.le) (by simpa), sub_sub_cancel, ENNReal.add_le_add_iff_left n, ENNReal.ofReal_mul (sub_nonneg.2 l.le)] at h
-    exact le_share (sub_pos.2 l) h
-
-theorem le_of_share_eq_zero [Module.FinitePresentation (𝒪 E)ᵐᵒᵖ (M ⧸ Y)] (h : share X Y = 0) : X ≤ Y :=
-  closed_of_quotient <| gauge_eq_zero.2 fun x m => by
-    obtain ⟨a, e⟩ := exists_comap_gen Y x
-    have k := share_mono ((span_singleton_le_iff_mem ..).2 m) (le_refl Y)
-    rw [h, ← map_gen_top, share_map_left, e] at k
-    rw [gauge_span, e, Len_top_img, len_eq_zero_iff]; exact (rks_le_one ..).antisymm (by simpa using k)
 
 end QuaternionForms

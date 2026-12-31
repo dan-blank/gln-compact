@@ -20,8 +20,6 @@ variable (𝒰) in
 @[simps] def ultralimitOn (c : ∀ i, Config (K i) J) (s : S.Countable) (h : ∀ i, (c i).sites ⊆ S) : Config (FieldUltraproduct 𝒰 K) J :=
   ⟨S, s, fun a => Maass.ulim 𝒰 fun i => (c i).ker a, fun a => have := hasLim s h a; on_ultralimit (.of_forall fun i => On.mono ((c i).on a) (h i))⟩
 
-theorem isLimit_ultralimitOn (c : ∀ i, Config (K i) J) (s : S.Countable) (h) : IsLimit 𝒰 c (ultralimitOn 𝒰 c s h) := ⟨1, by simpa using h, by simp⟩
-
 variable (𝒰) in
 theorem exists_isLimit (c : ∀ i, Config (K i) J) : ∃ C, IsLimit 𝒰 c C := by
   obtain ⟨u, inj, -⟩ := Site.exists_new ℕ Set.countable_empty

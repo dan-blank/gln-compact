@@ -116,8 +116,6 @@ abbrev times (V : ℕ × ℕ → Set X.F) (q : I) : Set X.F := tens (V (outer q)
 
 abbrev lim (V : I → Set X.F) : Submodule (UltraPower X.F tripleUltrafilter)ᵐᵒᵖ (Z.AmbientModule₂ S) := Ambient.of _ _ _ (S.x '' V ·)
 
-theorem lim_mono {V W : I → Set X.F} (h : ∀ q, V q ⊆ W q) : Z.lim S V ≤ Z.lim S W := Ambient.lim_mono fun q => by gcongr; exact image_mono (h q)
-
 theorem vec_mem {V : I → Set X.F} {w : I → X.F} (m : ∀ q, w q ∈ span X.kᵐᵒᵖ (ev '' V q)) : Z.vec S (S.x <| w ·) ∈ Z.lim S V :=
   S.mem_of.2 ⟨_, fun q => by simpa only [image_image, map_ev] using S.mem_span (span_tower B.ground_le (m q)), rfl⟩
 
@@ -177,13 +175,6 @@ theorem exists_hasBases (c : IsConvex D) (p : 0 < ε) : ∃ b, (Z.pairing S).Has
   obtain ⟨w, m, rfl⟩ := Z.exists_terms S (sub i)
   obtain ⟨c, wide, eq⟩ := coef w fun q => Submodule.span_mono (image_mono (tens_mono subset_union_left le_rfl)) (m q)
   exact ⟨c, wide, eq.trans (same c (eq ▸ subset_span i))⟩
-
-theorem exists_isFlat (E : Base X) (m : B.Z ∈ E.cone) : ∃ c : (P → ℝ) → ℝ → E.cone, ∀ {R N : Type} [Ring R] [AddCommGroup N] [Module R N] [Module (Z.pairing S).Φ N]
-    [SMulCommClass (Z.pairing S).Φ R N] (G : Gauge R), ((Z.pairing S).product R N).IsFlat G E c := by
-  choose! b h using fun D (ε : ℝ) (c : IsConvex D) (p : 0 < ε) => Z.exists_hasBases S c (half_pos p)
-  exact ⟨fun D ε => ⟨_, E.cone.smul_mem (b D ε).cast_nonneg m⟩, fun G => (Z.isPlain S).isFlat G (Z.finite_gen S) E fun c p L sub f =>
-    let ⟨n, u, e, sum, k⟩ := h _ _ c p L sub f
-    ⟨n, u, e, sum, fun v m => (k v m).imp fun _ k => ⟨fun j => mem_iUnion₂.2 ⟨_, le_rfl, k.1 j⟩, k.2⟩⟩⟩
 
 end Fibration.Seed
 

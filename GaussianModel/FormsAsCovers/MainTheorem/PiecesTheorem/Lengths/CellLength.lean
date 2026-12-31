@@ -101,14 +101,4 @@ theorem isAverage (meas : Measurable f) (le : ∀ σ, |f σ| ≤ D) : IsAverage 
     have := (h meas (meas.comp (continuous_const_smul g⁻¹).measurable) le fun _ => le _).trans (mul_le_mul_of_nonneg_left (sub m) r.2)
     rw [mean_twist c t, ← sub_le_iff_le_add']; exact this.trans small.le
 
-theorem exists_alike (x : B.ring) (b : ℕ) (p : 0 < ε) : ∃ f : C(Z, ℝ), (∀ g, B.act g x = x → ∀ σ, f (g • σ) = f σ) ∧
-    ∀ {I : Type} {𝒰 : Ultrafilter I} (c : Ground.Cell 𝔅 𝒰) {r}, (∀ m, B.Below r m (c.slow m)) → ∀ᶠ m in late, |graded (term c m).ρ m b x - B.mean f c.slow| ≤ r * ε := by
-  refine (B.exists_density x b (half_pos p)).imp fun f => .imp_right fun h I 𝒰 c r low => ?_
-  have r0 := one_pos.trans_le (low 0).one_le
-  have small := (((tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (b + 1 : ℝ)).const_add (ε / 2)).const_mul r).mono_left Nat.hyperfilter_le_atTop
-  filter_upwards [Nat.hyperfilter_le_atTop (eventually_ge_atTop b),
-    (small.add ((B.tendsto_mean f.norm_coe_le_norm c.slow).sub_const (B.mean f c.slow)).abs).eventually_le_const (u := r * ε) (by simpa [r0])] with m l j
-  rw [mul_one_div] at j
-  exact (abs_sub_le ..).trans ((add_le_add (h (M := term c m) (low m) l) le_rfl).trans j)
-
 end FormsAsCovers.Summit.Prime.Banded

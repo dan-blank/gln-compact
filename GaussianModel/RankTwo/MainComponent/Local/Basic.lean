@@ -138,7 +138,6 @@ theorem exists_cols (h : AtMost R.l t y) (p : 0 ≤ x) : ∃ t' : R.ColSet, (∀
 theorem van_mono (i : s' ≤ s) (k : t' ≤ t) (l : σ ≤ τ) : R.van N s t τ ≤ R.van N s' t' σ := fun j _ => Grid.van_mono _ (i j) (k j) l
 theorem van_level (l : σ ≤ τ := by linarith) : R.van N s t τ ≤ R.van N s t σ := van_mono le_rfl le_rfl l
 theorem tw_van : tw u (R.van N s t Θ) = R.van N s t (u + Θ) := funext₂ fun _ _ => Grid.twist_van _
-theorem van_sup : R.van N (s ⊔ s') t Θ = R.van N s t Θ ⊓ R.van N s' t Θ := funext₂ fun _ _ => Grid.van_union _
 theorem van_sup' : R.van N s (t ⊔ t') Θ = R.van N s t Θ ⊓ R.van N s t' Θ := funext₂ fun _ _ => Grid.van_union' _
 theorem of_mono {Z : I → K.Mod Unit} (h : Y ≤ Z) : R.of Y ≤ R.of Z := fun _ _ => h _
 theorem lat_le_van : R.of N.lat ≤ R.van N s t 0 := fun _ _ => (lat_le_ball _).trans (Grid.ball_le_van _)

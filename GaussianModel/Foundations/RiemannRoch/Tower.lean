@@ -80,7 +80,6 @@ theorem point_subset (n i) : (Ω.P n).point i ⊆ Ω.S := ((Ω.P n).point_subset
 theorem on_R (n) : On Ω.S (Ω.P n).R := On.mono (Ω.P n).on_R (Ω.base_subset n)
 theorem on_I (n i) : On Ω.S ((Ω.P n).I i) := On.mono ((Ω.P n).on_I i) (Ω.point_subset n i)
 theorem on_K (n i) : On Ω.S ((Ω.P n).K i) := On.mono ((Ω.P n).on_K i) (Ω.subset n)
-theorem on_K₀ (n) : On Ω.S (Ω.P n).K₀ := On.mono (Ω.P n).on_K₀ (Ω.subset n)
 theorem off_I (n i) : On (Ω.P n).baseᶜ ((Ω.P n).I i) := On.compl ((Ω.P n).on_I i) ((Ω.P n).disjoint i)
 theorem off_base {n} {X : (Ω.L n).Sub ι} (h : On Ω.Sᶜ X) : On (Ω.P n).baseᶜ X := On.mono h (Set.compl_subset_compl.2 (Ω.base_subset n))
 

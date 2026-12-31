@@ -79,9 +79,4 @@ theorem over_toFixed : (o.quotAction H).Over (o.toFixed H) where
     exact o.mem_range
   constants := OpHom.SameConstants.right (ψ := o.ofFixed H) (by simpa using o.constants)
 
-theorem faithful_quotAction [IsTopologicalGroup Δ] [CompactSpace Δ] (f : ρ.Faithful) (c : IsClosed (H : Set Δ)) : (o.quotAction H).Faithful :=
-  QuotientGroup.forall_mk.2 fun d e => (QuotientGroup.eq_one_iff d).2 <| o.mem_of_fixes f c fun x m => by
-    obtain ⟨x, rfl⟩ := (o.mem_range_ofFixed H).2 m
-    rw [← ofFixed_quotAction, e]
-
 end GaussianFoundations.Laurent.OpAction.Over

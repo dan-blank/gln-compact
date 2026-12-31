@@ -9,7 +9,6 @@ open scoped NNReal MatrixGroups Matrix
 variable [SteinbergRankThree.Datum] {m : ℕ} {𝕜 : Coef} {x y z : Hs m} (γ : GL (Fin (m + 1)) ℚ_[ℓ]) {c : ℚ_[ℓ]}
 
 def peakDeg (m : ℕ) : ℕ := 2 * ((m + 1) * (m + 1))
-omit [SteinbergRankThree.Datum] in theorem even_peakDeg (m) : Even (peakDeg m) := even_two_mul _
 omit [SteinbergRankThree.Datum] in @[simp] theorem peakDeg_pos (m) : 0 < peakDeg m := by unfold peakDeg; positivity
 omit [SteinbergRankThree.Datum] in @[simp] theorem peakDeg_ne_zero (m) : peakDeg m ≠ 0 := (peakDeg_pos m).ne'
 
@@ -117,10 +116,6 @@ theorem peak_decay : ∃ c > (0 : ℝ), ∀ z : Hs m, ‖peak z‖₊ ≤ canon 
   refine ⟨1, one_pos, fun z => ?_⟩
   rw [NNReal.rpow_one, ← div_le_iff₀' (by simp)]
   exact le_inf (div_le_one_of_le₀ (peak_le z) zero_le) ((le_div_iff₀ (height_pos z)).2 (peak_mul_height z))
-
-theorem spike_decay : ∃ c > (0 : ℝ), ∀ z : Hs m, ‖standardVertexPeak z‖₊ ≤ canon z ^ peakDeg m * (height z)⁻¹ ^ c := by
-  refine ⟨1, one_pos, fun z => ?_⟩
-  rw [NNReal.rpow_one, ← div_le_iff₀' (by simp), NNReal.le_inv_iff_mul_le (height_pos z).ne']; exact spike_mul_height z
 
 theorem peak_pow_mul_spread (y z) : (‖slash (peakDeg m) γ peak y‖₊ / canon y ^ peakDeg m * (‖slash (peakDeg m) γ peak z‖₊ / canon z ^ peakDeg m)) ^ 2 *
     spread y z ≤ ℓ ^ 4 := by

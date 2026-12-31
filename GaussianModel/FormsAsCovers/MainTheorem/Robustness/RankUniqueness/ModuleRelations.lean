@@ -29,9 +29,6 @@ theorem isZero_of (l : ∀ a, rowLen a (cls U) = 0) : IsZero U := (IsZero.iff_id
 theorem mono_of (f : U ⟶ V) (l : ∀ a, rank (f.app a) = len (U.obj a)) : Mono f :=
   Preadditive.mono_of_isZero_kernel _ (isZero_of fun a => by linarith only [(factor f).1.len a, (factor f).2.2 a, l a, rowLen_cls (U := U) a])
 
-theorem rank_desc (i : U ⟶ V) (p : V ⟶ W) (z) (a) : rank ((cokernel.desc i p z).app a) = rank (p.app a) :=
-  (rank_epi_comp ((GrMod.eval _ _ a).map (cokernel.π i)) _).symm.trans (congrArg (rank <| ·.app a) (cokernel.π_desc i p z))
-
 theorem cls_of_mono (f : U ⟶ V) [Mono f] (l : ∀ a, len (V.obj a) = len (U.obj a)) : cls U = cls V :=
   have := Preadditive.epi_of_isZero_cokernel f (isZero_of fun a => left_eq_add.1 ((l a).symm.trans ((isExt_mono f).len a)))
   have := isIso_of_mono_of_epi f; cls_eq.2 ⟨asIso f⟩

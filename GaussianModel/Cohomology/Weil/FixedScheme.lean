@@ -106,41 +106,4 @@ theorem splits_card : Polynomial.Splits (.X ^ Fintype.card F - .X : Polynomial k
   simpa using (Polynomial.splits_iff_card_roots (f := (.X ^ Fintype.card F - .X : Polynomial F)).2 (by
     rw [FiniteField.roots_X_pow_card_sub_X, FiniteField.X_pow_card_sub_X_natDegree_eq F Fintype.one_lt_card]; rfl)).map (algebraMap F k)
 
-variable {X₀ k} in
-@[elab_as_elim] private theorem extend_induction {g : X₀.G} {P : (X₀.extend k).A → Prop} {a} (h : a ∈ (X₀.extend k).deg g)
-    (mem : ∀ (c : k), ∀ a ∈ X₀.deg g, P (c • (X₀.extendMap k).ring a)) (add : ∀ a b, P a → P b → P (a + b)) : P a :=
-  Submodule.closure_induction (p := fun a _ => P a) (by have := mem 0 0 (zero_mem _); rwa [zero_smul] at this) (fun a b _ _ => add a b)
-    (by rintro c _ ⟨a, m, rfl⟩; exact mem c a m) ((Submodule.baseChange_eq_span ..).le h)
-
-theorem fixed_frob : (X₀.frob k).fixed = (X₀.extendMap k).pt ⁻¹' X₀.qPowerFrobenius.fixed := by
-  ext y
-  rw [Map.mem_fixed, Set.mem_preimage, Map.fixed, mem_zeros, Map.le_pt, Ideal.map_le_iff_le_comap]
-  refine ⟨fun H => Ideal.span_le.2 ?_, fun H g a ha b hb => ?_⟩
-  · rintro _ ⟨g, a, ha, b, hb, rfl⟩
-    simpa [-extendMap_ring, frob_extendMap] using H _ _ ((X₀.extendMap k).map_mem ha) _ ((X₀.extendMap k).map_mem hb)
-  refine extend_induction ha (fun c a ha => extend_induction hb (fun d b hb => ?_) fun _ _ m n => ?_) fun _ _ m n => ?_
-  rotate_left
-  · convert y.ideal.mul_mem_left (algebraMap k _ (c * d)) (Ideal.mem_comap.1 (H (Ideal.subset_span ⟨g, a, ha, b, hb, rfl⟩))) using 1
-    simp [-extendMap_ring, Algebra.smul_def, frob_extendMap, (isFrobenius_frob k X₀).linear.commutes]; ring
-  all_goals convert add_mem m n using 1; rw [map_add]; ring
-
-theorem bijOn_fixed_frob [X₀.Projective] : Set.BijOn (X₀.extendMap k).pt (X₀.frob k).fixed X₀.qPowerFrobenius.fixed := by
-  rw [fixed_frob]
-  suffices ∀ y z, (X₀.extendMap k).pt y ∈ X₀.qPowerFrobenius.fixed → (X₀.extendMap k).pt y = (X₀.extendMap k).pt z → y ≤ z from
-    ⟨fun _ => id, fun y m z n e => (this y z m e).antisymm (this z y n e.symm), (Set.image_preimage_eq _ (X₀.pt_extend_surjective k)).ge⟩
-  refine fun y z hy e => le_of_forms fun s m => ?_
-  obtain ⟨l, ⟨t, ht, nt⟩, c⟩ := ((X₀.extendMap k).pt y).exists_add_mem_cone s.deg
-  obtain ⟨b, hb, nb, H⟩ := X₀.isFrobenius_qPowerFrobenius.exists_generator (splits_card F F) hy c
-  obtain ⟨c, hc⟩ : ∃ c : k, s.val * (X₀.extendMap k).ring t - c • (X₀.extendMap k).ring b ∈ ((X₀.extendMap k).pt y).ideal.map (X₀.extendMap k).ring := by
-    refine extend_induction ((X₀.extend k).mul_mem s.mem ((X₀.extendMap k).map_mem ht) rfl) (fun c a ha => ?_)
-      fun _ _ ⟨c, m⟩ ⟨d, n⟩ => ⟨c + d, by rw [add_smul, add_sub_add_comm]; exact add_mem m n⟩
-    obtain ⟨d, u, n, e⟩ := H a ha
-    refine ⟨c * algebraMap F k d, ?_⟩
-    convert Submodule.smul_of_tower_mem _ c (Ideal.mem_map_of_mem (X₀.extendMap k).ring ((Ideal.IsPrime.mem_or_mem inferInstance (hy e)).resolve_left n)) using 1
-    simp only [Algebra.smul_def, map_sub, map_mul, Map.Linear.commutes]; ring
-  obtain rfl : c = 0 := by_contra fun c0 => nb <| (Map.mem_pt _ hb).2 <| ((y.ideal.restrictScalars k).smul_mem_iff c0).1 <|
-    (Submodule.sub_mem_iff_right y.ideal (Ideal.mul_mem_right _ _ m)).1 ((Map.le_pt _).1 le_rfl hc)
-  rw [zero_smul, sub_zero, e] at hc
-  exact (z.isPrime.mem_or_mem ((Map.le_pt _).1 le_rfl hc)).resolve_right fun m => nt (e ▸ (Map.mem_pt _ ht).2 m)
-
 end RamanujanBound.Variety

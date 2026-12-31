@@ -68,20 +68,6 @@ theorem Means.apart (h : Means T y a b) : b ⫫ T.frames 0 := by induction h <;>
 theorem Means.value (h : Means T y a b) {d : Const F' →ᵣ 𝒪 E} {p' q' : Point d} {e : Const F →ᵣ R} {p q : Point e} (φ : R →ᵣ 𝒪 E)
     (k : ∀ a, p' (y a) = φ (p a)) (l : ∀ a, q' (y a) = φ (q a)) : a.value p' q' = φ (p.pair q b) := by induction h <;> simp [Expr.value, *]
 
-include Γ in
-theorem exists_expr (b : Pair F) : ∃ a : Expr U, Means T y a (fresh (T.frames 0) 0 b) := by
-  have x a : ∃ e : Expr U, Means T y e (ConfigurationRing.var F 0 (fresh (T.frames 0) 0 a)) := ⟨_, .fst (Γ.sites.of_frame (y.hom.apart (fresh_apart _ 0 a))) (by simp)⟩
-  let Q : Subring (Pair F) :=
-    { carrier := {b | ∃ a : Expr U, Means T y a b}
-      zero_mem' := by simpa using x 0
-      one_mem' := by simpa using x 1
-      add_mem' := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, h.add k⟩
-      mul_mem' := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, h.mul k⟩
-      neg_mem' := fun ⟨_, h⟩ => let ⟨_, k⟩ := x (-1); ⟨_, by simpa using k.mul h⟩ }
-  have v i a : fresh (T.frames 0) 0 (ConfigurationRing.var F i a) ∈ Q := by
-    rw [← map_fresh]; fin_cases i; exacts [x a, ⟨_, .snd (Γ.sites.of_frame (y.hom.apart (fresh_apart _ 0 a))) (by simp)⟩]
-  exact RTensor.mem (Q := Q.comap (freshHom (T.frames 0) 0)) (fun a => by have := v 0 (𝒪.ofConst F a); rwa [Point.const] at this) v b
-
 theorem means (h : Means T y a b) : Γ.S.e ⫫ T.pair b ∧
     ∀ i φ, ser ((Γ.S.map c.toRingHom).β i (a.on φ)) = y.hom.series (T.pair b) * ser ((Γ.S.map c.toRingHom).β i φ) := by
   induction h with

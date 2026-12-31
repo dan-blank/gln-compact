@@ -42,10 +42,6 @@ theorem Pulls.affineAt {y} (p : Pulls π H' H) (a : AffineAt H f (π y)) : Affin
   let ⟨_, m, a⟩ := a
   ⟨_, p.tendsto y m, p.affineOn a⟩
 
-theorem Pulls.concaveAt {y} (p : Pulls π H' H) (a : ConcaveAt H f (π y)) : ConcaveAt H' (f ∘ π) y :=
-  let ⟨_, m, a⟩ := a
-  ⟨_, p.tendsto y m, p.concOn a⟩
-
 theorem Pulls.smoothAt {y} (p : Pulls π H' H) (a : SmoothAt H u (π y)) : SmoothAt H' (u ∘ π) y :=
   let ⟨n, _, Φ, d, a, e⟩ := a
   ⟨n, _, Φ, d, fun i => p.affineAt (a i), p.tendsto y e⟩
@@ -81,11 +77,6 @@ theorem isRegion_smoothForms : IsRegion H {x | ∀ q ∈ c, q.SmoothAt H x} := i
   | .hess _, x, a => isRegion_smoothAt x a
   | .mul _ _, x, a => isRegion_smoothAt.inter isRegion_smoothAt x a
 
-theorem isRegion_posForms : IsRegion H {x | ∀ q ∈ c, q.PosAt H x} := isRegion_forms fun
-  | .hess _, x, ⟨n, h, Φ, d, a, e⟩ => by
-    filter_upwards [isRegion_interior x e, eventually_all.2 fun i => isRegion_affineAt x (a i)] with y e a using ⟨n, h, Φ, d, a, e⟩
-  | .mul _ _, x, a => mem_of_superset (isRegion_smoothAt x a.2) fun _ => And.intro a.1
-
 theorem isRegion_hessianForms : IsRegion H {x | ∀ q ∈ c, q.HessianAt H x} := isRegion_forms fun
   | .hess _, x, a => isRegion_smoothAt x a
   | .mul _ _, x, a => isRegion_affineAt.inter isRegion_affineAt x a
@@ -94,41 +85,6 @@ namespace Elem
 
 abbrev ample (H : Set (X → ℝ≥0∞)) : Filter (Set (X → ℝ≥0∞)) := countableGenerate ((fun h => {S | h ∈ S}) '' H)
 
-omit [TopologicalSpace X] in
-theorem ample_mem (m : h ∈ H) : ∀ᶠ S in ample H, h ∈ S := CountableGenerateSets.basic ⟨h, m, rfl⟩
-
-theorem ample_boxes (m : K ∈ boxes H x) : ∀ᶠ S in ample H, K ∈ boxes S x :=
-  boxes_induction (P := fun K => ∀ᶠ S in ample H, K ∈ boxes S x) m (by simp) (fun _ _ a s => a.mono fun _ m => mem_of_superset m s)
-    (by simp +contextual) (fun _ m k _ l => (ample_mem m).mono fun _ m => (tendsto_coord m k).eventually_const_lt l)
-    fun _ m k _ l => (ample_mem m).mono fun _ m => (tendsto_coord m k).eventually_lt_const l
-
-theorem ample_linearOn (m : f ∈ linearOn H K) : ∀ᶠ S in ample H, f ∈ linearOn S K :=
-  linearOn_induction m (.of_forall fun _ => one_mem_linearOn) (fun _ m k n => (ample_mem m).mono fun _ m => coord_mem_linearOn m k n)
-    (fun _ _ a b => b.mp (a.mono fun _ => add_mem)) fun r _ a => a.mono fun _ => Submodule.smul_mem _ r
-
-theorem ample_affineAt (a : AffineAt H f x) : ∀ᶠ S in ample H, AffineAt S f x := by
-  obtain ⟨K, m, a⟩ := a
-  choose l n b using fun n : ℕ => a (1 / (n + 1)) (by positivity)
-  filter_upwards [ample_boxes m, eventually_countable_forall.2 fun i => ample_linearOn (n i)] with S m n
-  exact ⟨K, m, fun ε p => let ⟨i, p⟩ := exists_nat_one_div_lt p; ⟨l i, n i, fun x m => (b i x m).trans p.le⟩⟩
-
-theorem ample_smoothAt (a : SmoothAt H u x) : ∀ᶠ S in ample H, SmoothAt S u x := by
-  obtain ⟨n, h, Φ, d, a, e⟩ := a
-  filter_upwards [ample_boxes e, eventually_all.2 fun i => ample_affineAt (a i)] with S e a using ⟨n, h, Φ, d, a, e⟩
-
-omit [TopologicalSpace X] in
-theorem exists_of_ample {P : Set (X → ℝ≥0∞) → Prop} (a : ∀ᶠ S in ample H, P S) : ∃ S ⊆ H, S.Countable ∧ P S := by
-  obtain ⟨T, t, k, p⟩ := mem_countableGenerate_iff.1 a
-  obtain ⟨S, s, i, rfl⟩ := SurjOn.exists_subset_injOn_image_eq t
-  exact ⟨S, s, countable_of_injective_of_countable_image i k, p (by simp)⟩
-
 end Elem
-
-theorem SmoothOn.exists_countable (a : SmoothOn H u K) (k : IsSigmaCompact K) : ∃ H₁ ⊆ H, H₁.Countable ∧ SmoothOn H₁ u K := by
-  choose! S s c b using fun x m => exists_of_ample (ample_smoothAt (a x m))
-  obtain ⟨T, t, m, o⟩ := k.isLindelof.elim_nhds_subcover (fun x => {y | SmoothAt (S x) u y}) fun x m => nhds_le_boxes (isRegion_smoothAt x (b x m))
-  refine ⟨⋃ x ∈ T, S x, iUnion₂_subset fun x i => s x (m x i), t.biUnion fun x i => c x (m x i), fun y i => ?_⟩
-  obtain ⟨x, i, a⟩ := mem_iUnion₂.1 (o i)
-  exact (Pulls.of_subset (subset_biUnion_of_mem i)).smoothAt a
 
 end QuaternionForms.Walls

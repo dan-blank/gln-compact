@@ -33,9 +33,6 @@ theorem of_moved (s : S.Countable) (t : T.Countable) (d : Disjoint S T) (o : On 
   · rw [f a n]; exact n.elim (Set.disjoint_left.1 d ·) (l ·)
   · exact Set.disjoint_right.1 k ⟨a, ⟨m, n⟩, rfl⟩
 
-theorem on_compl_perm {g : Equiv.Perm Site} (f : ∀ s ∈ S, g s = s) (o : On Sᶜ X) : On Sᶜ (perm g X) := by
-  simpa only [g.image_compl, Site.image_of_fix f] using On.image o g
-
 theorem sup_inf_pow_eq (i : Indep A D) (j : Indep A Q) : (D.pow ι ⊔ A) ⊓ Q.pow ι = (D ⊓ Q).pow ι ⊔ A ⊓ Q.pow ι := by
   refine (eq_of_le_of_rk_le (by rw [pow_inf]; order) ?_).symm
   have a := rk_sup_add_inf (D.pow ι ⊔ A) (Q.pow ι)

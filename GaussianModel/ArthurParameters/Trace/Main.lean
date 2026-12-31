@@ -10,14 +10,6 @@ variable {ι n k : Type} [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq 
   {X X' Y Y' : Variety k} [X.Projective] [X'.Projective] [Y.Projective] [Y'.Projective] {u w : List C.Node} {F : Frob k} {N : ℕ}
   {E M : Type} [AddCommGroup E] [Module ℂ E] [AddCommGroup M] [Module ℂ M]
 
-theorem HasClass.chern {x : Chow.Cycle (G.B w k)} {v} (h : HasClass x v) (g) : ∀ j : ℕ, HasClass ((chern g ^ j : Module.End ℂ _) x) fun ε => bundle ε g ^ j * v ε
-  | 0 => by simpa
-  | j + 1 => (Localises.mul (g := g) (h.chern g j) (by simp [pow_succ', degree_chern])).congr fun _ => by congr! 2; ring!
-
-theorem chern_on {p : X.Point → Prop} {z} (o : z ∈ OnHull p) (g) : ∀ j : ℕ, (chern g ^ j : Module.End ℂ _) z ∈ OnHull p
-  | 0 => o
-  | j + 1 => by rw [pow_succ']; exact Finsupp.supported_mono inter_subset_left ((isMap_id (upper_hull p)).gysin_on (mapsTo_univ ..) (chern_on o g j))
-
 namespace Weight
 variable (W : Weight G F N w (E →ₗ[ℂ] M)) (B : C.Node → Module.End ℂ E)
 

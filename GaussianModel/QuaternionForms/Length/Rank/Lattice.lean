@@ -126,16 +126,6 @@ theorem _root_.QuaternionForms.Saturated.map {f : M →ₗ[Aᵐᵒᵖ] N} (s : S
   rw [← e] at h ⊢
   exact map_mono (s (by rwa [Rk.map_eq i] at h))
 
-theorem of_quotient (Y : Submodule Aᵐᵒᵖ M) [IsLat A Y] [IsLat A (M ⧸ Y)] : IsLat A M :=
-  have := Module.Finite.of_submodule_quotient Y
-  of_saturated (by simpa using saturated_bot.map Y.subtype_injective (by simpa using saturated_of_isLat))
-
-theorem quotient_map {f : M →ₗ[Aᵐᵒᵖ] N} (i : Injective f) (Y : Submodule Aᵐᵒᵖ M) [IsLat A (M ⧸ Y)] [IsLat A (N ⧸ f.range)] : IsLat A (N ⧸ Y.map f) := by
-  have : Module.Finite Aᵐᵒᵖ (f.range.map (Y.map f).mkQ) := by rw [← range_mapQ Y _ f (le_comap_map ..)]; infer_instance
-  have := of_equiv (quotientQuotientEquivQuotient (Y.map f) f.range LinearMap.map_le_range)
-  have := Module.Finite.of_submodule_quotient (f.range.map (Y.map f).mkQ)
-  exact (saturated_of_isLat.map i saturated_of_isLat).isLat
-
 variable [IsLat A M] [IsLat A N]
 
 theorem injective_of_surjective {f : M →ₗ[Aᵐᵒᵖ] N} (s : Surjective f) (h : Rk (⊤ : Submodule Aᵐᵒᵖ M) ⊥ ≤ Rk (⊤ : Submodule Aᵐᵒᵖ N) ⊥) : Injective f :=
@@ -159,28 +149,6 @@ theorem nonempty_equiv (h : Rk (⊤ : Submodule Aᵐᵒᵖ M) ⊥ = Rk (⊤ : Su
 theorem exists_split (h : Rk (⊤ : Submodule Aᵐᵒᵖ M) ⊥ ≤ Rk (⊤ : Submodule Aᵐᵒᵖ N) ⊥) :
     ∃ (i : M →ₗ[Aᵐᵒᵖ] N) (p : N →ₗ[Aᵐᵒᵖ] M), ∀ x, p (i x) = x :=
   let ⟨p, s⟩ := exists_surjective h; let ⟨i, e⟩ := Module.projective_lifting_property p .id s; ⟨i, p, LinearMap.congr_fun e⟩
-
-theorem exists_split_chain [Finite ι] [LinearOrder ι] {X : ι → Submodule Aᵐᵒᵖ M} (m : Monotone X) (s : ∀ i, Saturated (X i)) :
-    ∃ p : ι → Module.End Aᵐᵒᵖ M, (∀ i, (p i).range = X i) ∧ ∀ i j, p i * p j = p (min i j) := by
-  have := Fintype.ofFinite ι
-  have e i : ∃ q : Module.End Aᵐᵒᵖ M, LinearMap.IsProj (X i) q :=
-    let ⟨Y, c, _⟩ := (s i).exists_isCompl; ⟨(X i).projection Y c.symm, by simp, by simp⟩
-  suffices ∀ T : Finset ι, ∃ p : ι → Module.End Aᵐᵒᵖ M, (∀ i, LinearMap.IsProj (X i) (p i)) ∧ ∀ j ∈ T, ∀ i ≤ j, ∀ x, p i (p j x) = p i x by
-    obtain ⟨p, h, k⟩ := this .univ
-    refine ⟨p, fun i => (h i).range, fun i j => LinearMap.ext fun x => ?_⟩
-    obtain l | l := le_total i j
-    · simp [l, k]
-    · simpa [l] using (h i).2 _ (m l ((h j).1 x))
-  intro T
-  induction T using Finset.induction_on_max with
-  | empty => simpa [Classical.skolem] using e
-  | insert a T l r =>
-    obtain ⟨p, h, k⟩ := r
-    have f {i j} (l : j ≤ i) x : p i (p j x) = p j x := (h i).2 _ (m l ((h j).1 x))
-    refine ⟨fun i => if i ≤ a then p i * p a else p i, fun i => ?_, Finset.forall_mem_insert .. |>.2 ⟨by simp +contextual [f], fun j t i c => ?_⟩⟩
-    · dsimp only; split_ifs with c
-      exacts [⟨fun _ => (h i).1 _, fun x t => by simp [(h a).2 x (m c t), (h i).2 x t]⟩, h i]
-    · simp [(l j t).le, c.trans (l j t).le, f, k j t i c]
 
 end IsLat
 
@@ -230,9 +198,5 @@ theorem fg_inf [Module.FinitePresentation Aᵐᵒᵖ M] (g : X.FG) (h : Y.FG) : 
 
 theorem finitePresentation_sup [Module.FinitePresentation Aᵐᵒᵖ (M ⧸ Y)] (g : X.FG) : Module.FinitePresentation Aᵐᵒᵖ (M ⧸ X ⊔ Y) :=
   Module.finitePresentation_of_surjective _ (factor_surjective (le_sup_right : Y ≤ X ⊔ Y)) (by simpa [factor, ker_mapQ] using g.map Y.mkQ)
-
-theorem finitePresentation_inf [Module.FinitePresentation Aᵐᵒᵖ (M ⧸ X)] [Module.FinitePresentation Aᵐᵒᵖ (M ⧸ Y)] [Module.Finite Aᵐᵒᵖ (M ⧸ X ⊓ Y)] :
-    Module.FinitePresentation Aᵐᵒᵖ (M ⧸ X ⊓ Y) :=
-  finitePresentation_of_injective ((X ⊓ Y).liftQ (X.mkQ.prod Y.mkQ) (by simp)) (LinearMap.ker_eq_bot.1 (ker_liftQ_eq_bot _ _ _ (by simp)))
 
 end QuaternionForms

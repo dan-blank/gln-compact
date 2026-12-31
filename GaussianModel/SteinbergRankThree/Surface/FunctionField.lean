@@ -64,12 +64,6 @@ theorem act_of_mem (m : g ∈ U) (a : v.fieldAt U A) : v.act g A = A :=
   (v.act.fixedBy_apply.1 ((v.fieldAt_le (N := v.act.fixedBy U)).2 ⟨fun _ _ _ c => v.act.fixedBy_apply.2 ⟨v.const_le c, fun g _ => v.act_const g c⟩,
     fun T t ψ f => v.act.fixedBy_apply.2 ⟨v.field_K t ψ, fun g m => (v.act_K g t ψ).trans (T.K_smul_of_fixes _ f m)⟩⟩ a)).2 g m
 
-theorem fieldAt_act (h : ∀ u ∈ U', g * u * g⁻¹ ∈ U) (a : v.fieldAt U A) : v.fieldAt U' (v.act g A) := by
-  refine PartialFieldEmb.mem_of_adjoin ((v.act g).restrict (v.fieldAt_le_field U)) (fun X c => ?_) (fun p => ?_) a <;> change v.fieldAt U' (v.act g _)
-  · rw [v.act_const g c]; exact v.const_le_fieldAt _ c
-  · rw [v.act_K g p.1.2, Frame.K_smul]
-    exact v.fieldAt_K p.1.2 fun u m w => by simpa [mul_assoc] using p.2.2 _ (h u m) (w * g⁻¹)
-
 theorem iSup_fieldAt {I : Sort*} {U : I → Level G} (h : ∀ V ∈ 𝓝 (1 : G), ∃ i, (U i : Set G) ⊆ V) : ⨆ i, v.fieldAt (U i) = v.field := by
   refine (iSup_le fun _ => v.fieldAt_le_field _).antisymm (v.field_le.2 ⟨le_iSup_of_le (h _ univ_mem).choose (v.const_le_fieldAt _), fun T m ψ =>
     ((⨆ i, v.fieldAt (U i)).closed Unit).closure_subset (Metric.mem_closure_iff.2 fun ε e => ?_)⟩)

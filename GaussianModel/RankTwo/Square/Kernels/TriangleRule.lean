@@ -59,11 +59,6 @@ theorem fits_strip {ξ' x : Posn} {ℓ' h' m M : ℝ} (n : 0 ≤ h') (a : x.1 �
   simp only [strip_of_mem s', strip_of_mem t', strip_of_mem this] at t ⊢
   exact le_trans (by gcongr; exact this.1.1.le) (l (n.lt_of_ne' t))
 
-theorem fits_strip_sub {ξ' : Posn} {ℓ' h' M : ℝ} (n : 0 ≤ h') (l : 0 < h' → h + exp (ξ'.1 + sideOf ℓ' - ξ.1) * h' ≤ M) :
-    Fits (strip (ξ - ξ' - (sideOf ℓ', 0)) (volOf (sideOf ℓ' + sideOf ℓ)) M) (strip ξ ℓ h) (strip ξ' ℓ' h') := by
-  have e := sideOf_volOf (add_nonneg (sideOf_nonneg ℓ') (sideOf_nonneg ℓ))
-  exact fits_strip n le_rfl (by simp [e]; linarith) (by simp [e]; linarith) fun p => (l p).trans_eq' (by simp; left; ring)
-
 theorem Factor.triangle {F G : Q.Factor} (d : Disjoint F.sites G.sites) (o : OpenProfile ψ) (q₁ : Profile α₁) (q₂ : Profile α₂) (f : Fits ψ α₁ α₂)
     (p₁ : Profile φ₁) (p₂ : Profile φ₂) : F.D G ψ ⊓ F.K φ₁ ⊓ G.K φ₂ ≤ F.K (φ₁ + α₁) ⊔ G.K (φ₂ + α₂) :=
   Rules.Factor.triangle d o q₁.raw q₂.raw (f.raw q₁ q₂) p₁.raw p₂.raw

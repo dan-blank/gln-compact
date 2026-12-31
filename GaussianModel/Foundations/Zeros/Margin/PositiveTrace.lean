@@ -45,10 +45,6 @@ theorem exists_summable_bound : ∃ b, Summable b ∧ ∀ n π, ‖S.terms (f n)
   · exact (le_div_iff₀' (by positivity)).2 (k χ m n t)
   · obtain ⟨σ, i, rfl⟩ := m; simp [h σ i e]
 
-theorem summable_terms (n) : Summable (S.terms (f n)) :=
-  have ⟨_, s, h⟩ := S.exists_summable_bound d
-  s.of_norm_bounded (h n)
-
 theorem tendsto_terms {F : Filter α} (h : ∀ χ t, S.m χ t ≠ 0 → Tendsto (f · χ t) F (𝓝 (g χ t))) :
     Tendsto (fun n => ∑' π, S.terms (f n) π) F (𝓝 (∑' π, S.terms g π)) := by
   obtain ⟨_, s, k⟩ := S.exists_summable_bound d

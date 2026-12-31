@@ -22,21 +22,6 @@ theorem HasSubexponentialMultiplicity₂.prod_pow [Fintype ι] (f : HasSubexpone
 
 variable [Complete Ω]
 
-theorem HasSubexponentialMultiplicity₂.mix_pow [Fintype ι] (f : HasSubexponentialMultiplicity₂ k X) (r : k.Rich) (o : ∀ i, (X i).Over k F) {s : ι → ℝ} (y : Y.IsMix k s X) {q : ℝ} (p : 1 < q) :
-    ∃ C, ∀ (m : ℕ), ∀ Λ ≥ 0, (Y ^ m).hull k Λ ≤ C * q ^ m := by
-  obtain ⟨C, h⟩ := f q p
-  have z := y.over le_top fun i => (o i).top
-  refine ⟨C, fun m Λ n => ?_⟩
-  suffices ∀ w : List ι, (Y ^ m * (w.map X).prod).hull k Λ ≤ C * q ^ (m + w.length) by simpa using this []
-  induction m with
-  | zero => exact fun w => by simpa using h w Λ n
-  | succ m i =>
-    intro w
-    have a : (w.map X).prod.Over k ⊤ := by induction w <;> simp [Sys.Over.mul (o _).top, *]
-    rw [pow_succ', mul_assoc, y.hull_mul r o ((z.pow m).mul a) n, ← one_mul (C * _), ← y.sum_eq z.pos, sum_mul]
-    refine sum_le_sum fun j _ => mul_le_mul_of_nonneg_left ?_ (y.nonneg z.pos j)
-    simpa [mul_left_comm, add_assoc, add_comm 1] using i (j :: w)
-
 theorem exists_relations [Finite ι] {N A : Ω.Sub ι} {c : ℝ} (n : k N) (h : ∀ Λ ≥ 0, rawHull k Λ N A ≤ c) :
     ∃ R, k R ∧ R ≤ N ⊓ A ∧ exc N R ≤ c ∧ ∀ S, On S N → On S A → On S R := by
   have m (j : ℕ) := isMinimiser n j.cast_nonneg A

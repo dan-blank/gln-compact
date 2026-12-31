@@ -109,15 +109,6 @@ theorem Len_span_one (a : E) : Len ((𝒪 E)ᵐᵒᵖ ∙ a) ((𝒪 E)ᵐᵒᵖ 
   obtain ⟨b, i⟩ := (isUnit_of_len n).exists_right_inv
   simpa [mul_assoc, i, pole_eq_zero.2 h, len_eq_pole i] using pole_mul_le (a * c) b
 
-theorem Len_one_span (a : E) : Len ((𝒪 E)ᵐᵒᵖ ∙ 1) ((𝒪 E)ᵐᵒᵖ ∙ a) = len a := by
-  simp only [Len_span, mem_span_field, one_mul, 𝒪.smul_field, unop_op]
-  refine le_antisymm ?_ (le_iInf₂ fun c h => h.len_le)
-  by_cases n : len a = ∞
-  · simp [n]
-  obtain ⟨b, i⟩ := (isUnit_of_len n).exists_right_inv
-  obtain ⟨d, -, p, q, e⟩ := exists_fraction_right b
-  exact iInf₂_le_of_le (.mk d p) ⟨_, q, by simp [← mul_assoc, i]⟩ (e.trans (len_eq_pole i).symm).le
-
 theorem Len_eq_top (h : Rk X Y ≠ 0) : Len X Y = ∞ := by
   contrapose! h
   refine gauge_eq_zero.2 fun x m => ?_

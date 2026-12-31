@@ -14,10 +14,4 @@ theorem artin_representations : ArtinRepresentations := Join.artinRepresentation
 
 theorem artin_at_every_prime : ArtinAtEveryPrime := Forms.AllPrimesCuspForms.artinAtEveryPrime artin_representations
 
-theorem finite_at_every_prime : FiniteAtEveryPrime := Forms.AllPrimesCuspForms.finiteAtEveryPrime artin_representations
-
-theorem six_sizes : SixSizes := Forms.AllPrimesCuspForms.sixSizes artin_representations
-
-theorem maass_forms : MaassForms := Rational.maassForms artin_at_every_prime
-
 end FiniteCoverTheory.Main

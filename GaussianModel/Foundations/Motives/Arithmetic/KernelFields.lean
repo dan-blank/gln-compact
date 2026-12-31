@@ -46,9 +46,6 @@ theorem fixingSubgroup_field : (S.field N j).fixingSubgroup = S.kernel N j := (G
 
 theorem mem_fixingSubgroup_field : g ∈ (S.field N j).fixingSubgroup ↔ ∀ v ∈ S.V N j, g • v = v := by rw [fixingSubgroup_field, mem_kernel]
 
-theorem field_mono : Monotone (S.field N) := fun _ _ l =>
-  IntermediateField.fixedField_le fun _ h => (S.mem_kernel ..).2 fun v m => (S.mem_kernel ..).1 h v (V_mono l m)
-
 variable {S} in
 theorem Good.inertia_le (h : S.Good p) (N j : ℕ) : inertia p ≤ (S.field N j).fixingSubgroup :=
   S.fixingSubgroup_field N j ▸ fun _ m => S.mem_kernel_of_eq_one N j (h.map_inertia m)

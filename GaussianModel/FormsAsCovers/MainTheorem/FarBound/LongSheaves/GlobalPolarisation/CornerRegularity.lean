@@ -85,15 +85,6 @@ theorem offset_eq {r : ℚ} (pos : 0 ≤ r) (F : f.Frobenius r) (dom : H.1 ∘ f
   have corner i : vertex (K * r / 2) s i = vertex (K / 2) s i * r := by unfold vertex; cases s i <;> simp [mul_div_right_comm]
   simp only [offset, Product.back, Lines.Fits.ends, map_add, map_neg, map_nsmul, map_smul, map_sum, tip, corner, Rat.cast_mul, mul_smul, smul_sum]
 
-theorem offset_mem {p a : Deg h} {N j : ℕ} {K : ℚ} (K0 : 0 ≤ K) (nef : p ∈ (X.self.all.rich h).nef) (ends : Dom (X.self.all.rich h) p ((K : ℝ) • k.ends)) (dom : Dom (X.self.all.rich h) ((2⁻¹ : ℝ) • p) a)
-    (le : j ≤ d) (s) : a + offset k p N K j s ∈ upTo (X.self.all.rich h) (2 * N + d + 2) p := by
-  have back : Dom (X.self.all.rich h) ((2⁻¹ : ℝ) • p) (Product.back k (vertex (K / 2) s)) :=
-    ((k.dom_offset (c := fun e => bif e.2 then (vertex (K / 2) s e.1 : ℚ) else 0) (x := 2⁻¹ * K) fun (i, b) => by
-      unfold vertex; cases b <;> cases s i <;> simp [div_eq_inv_mul, K0, abs_of_nonneg]).neg.mono (smul_smul (2⁻¹ : ℝ) K k.ends ▸ (ends.smul (x := 2⁻¹) (by simp)).2)).congr rfl
-        (by simp [Product.back, Lines.Fits.offset, Fintype.sum_prod_type])
-  exact upTo_mono nef (by omega : 2 * N + j + 2 ≤ _) ⟨by convert add_mem (add_mem dom.1 back.1) (add_mem (nsmul_mem ends.1 N) (nsmul_mem nef j)) using 1; unfold offset; module,
-    by convert add_mem (add_mem dom.2 back.2) (nsmul_mem ends.2 N) using 1; unfold offset; module⟩
-
 variable (ι d₀ d) in
 set_option maxHeartbeats 800000 in
 theorem exists_nearlyRegular_corner (W : ℕ) : ∀ᶠ C : ℝ in atTop, ∀ᶠ K in atTop, ∀ {P₀ P I : Type} [Divisors P₀] [Divisors P] [Nonempty P₀] {X₀ : Summit.Model P₀ d₀} {X : Summit.Model P d}

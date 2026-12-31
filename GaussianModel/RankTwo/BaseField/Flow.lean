@@ -41,11 +41,7 @@ instance : IsMulCommutative posFlow := ⟨⟨mul_comm (G := Multiplicative Posn)
 @[simp] theorem of_zero : of 0 = 1 := rfl
 theorem of_add : of (s + t) = of s * of t := rfl
 theorem of_neg : of (-t) = (of t)⁻¹ := rfl
-theorem of_sub : of (s - t) = of s / of t := rfl
-theorem of_nsmul (n : ℕ) : of (n • t) = of t ^ n := rfl
-theorem of_zsmul (n : ℤ) : of (n • t) = of t ^ n := rfl
 @[simp] theorem pos_eq : posFlow.pos z = (out z).1 := rfl
-theorem exp_eq : posFlow.exp z = Real.exp (out z).1 := rfl
 @[simp] theorem exp_of : posFlow.exp (of t) = Real.exp t.1 := rfl
 theorem dist_eq : dist z u = dist (out z) (out u) := rfl
 theorem isometry_of : Isometry of := fun _ _ => rfl

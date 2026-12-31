@@ -29,10 +29,6 @@ theorem zFin_sub_z : (fun p : P => (chain p).zFin v - (fdeg n : ℝ)⁻¹ * z p)
     mul_comm _ ((chain p).zInf _), Chain.sum_zInf]
   rw [inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 (fieldDegree_pos n).ne')]
 
-theorem zInf_sub_z : (fun p : P => (chain p).zInf w - (fdeg n : ℝ)⁻¹ * z p) ∈ units P :=
-  let ⟨p⟩ := Divisors.nonempty P
-  Set.mem_of_eq_of_mem (funext fun _ => by simp) (sub_mem (zFin_sub_z (P := P) (chain p).prime) (zFin_sub_zInf (chain p).prime w))
-
 theorem zFin_or_zInf (c : Chain n) : c.zFin v = 0 ∨ c.zInf w = 0 := c.z_nonneg.lt_or_eq.imp (c.zFin_of_z_pos · v) (c.zInf_of_sharp ·.symm w)
 
 theorem isConvex_zFin : IsConvex fun p : P => (chain p).zFin v :=
@@ -40,19 +36,7 @@ theorem isConvex_zFin : IsConvex fun p : P => (chain p).zFin v :=
   ((IsConvex.of_unit (zFin_sub_zInf v w)).max .zero).congr fun p => by
     rcases zFin_or_zInf v w (chain p) with h | h <;> simp [h, Chain.zFin_nonneg, Chain.zInf_nonneg]
 
-theorem isConvex_zInf : IsConvex fun p : P => (chain p).zInf w :=
-  let ⟨p⟩ := Divisors.nonempty P
-  ((isConvex_zFin (chain p).prime).add (.of_unit (neg_mem (zFin_sub_zInf (chain p).prime w)))).congr fun _ => by simp
-
-theorem isConvex_zFin' : IsConvex fun p : P => (chain p).fieldMirror.zFin v := by simpa using isSymmetry_mirror (isConvex_zFin (P := P) v)
-
-theorem isConvex_zInf' : IsConvex fun p : P => (chain p).fieldMirror.zInf w := by simpa using isSymmetry_mirror (isConvex_zInf (P := P) w)
-
 theorem tame_zFin : Tame fun p : P => (chain p).zFin v := (isConvex_zFin v).tame
-
-theorem tame_zInf : Tame fun p : P => (chain p).zInf w := (isConvex_zInf w).tame
-
-theorem tame_fieldAnomaly (a) : Tame fun p : P => (chain p).fieldAnomaly a := tame_G _
 
 end
 
@@ -62,14 +46,5 @@ variable [Setting n P]
 
 theorem cls_zFin : cls (fun p : P => (chain p).zFin v) = (fdeg n : ℂ)⁻¹ • cls (z : P → ℝ) := by
   rw [cls_eq_of_unit (zFin_sub_z v), cls_real_mul]; simp
-
-theorem cls_zInf : cls (fun p : P => (chain p).zInf w) = (fdeg n : ℂ)⁻¹ • cls (z : P → ℝ) := by
-  rw [cls_eq_of_unit (zInf_sub_z w), cls_real_mul]; simp
-
-theorem cls_zFin' : cls (fun p : P => (chain p).fieldMirror.zFin v) = (fdeg n : ℂ)⁻¹ • cls (z' : P → ℝ) := by
-  rw [← reflect_z, ← map_smul, ← cls_zFin v, reflect_cls]; simp
-
-theorem cls_zInf' : cls (fun p : P => (chain p).fieldMirror.zInf w) = (fdeg n : ℂ)⁻¹ • cls (z' : P → ℝ) := by
-  rw [← reflect_z, ← map_smul, ← cls_zInf w, reflect_cls]; simp
 
 end Grand.Limit

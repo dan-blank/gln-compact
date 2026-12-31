@@ -21,10 +21,4 @@ theorem map_matrix {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian 
     simp [Functor.mapBiproduct_hom, Functor.mapBiproduct_inv, ← F.map_comp]
     erw [biproduct.lift_π]; simp [← F.map_comp]
 
-noncomputable def rankOf (M : GrMod 𝒜 (Spaces R)) (a : α → G) (b : β → G) (s : α → β → B) : ℝ := rank (biproduct.matrix fun i j => M.act (a i) (b j) (s i j))
-
-theorem gauge_range_matrix_eq_rankOf (M : GrMod 𝒜 (Spaces R)) (a : α → G) (b : β → G) (s) : Grand.ParametrisedFamilies.gauge R (matrix ((Frame.rowModuleFunctor R 𝒜).obj M) a b s).range ⊥ = .ofReal (rankOf M a b s) :=
-  (erank_matrix ..).symm.trans ((congrArg erank (map_matrix ((isFinite R).ι ⋙ Frame.points R) fun i j => M.act (a i) (b j) (s i j))).trans
-    (by rw [imageLength_epi_comp, imageLength_comp_mono]; exact Frame.erank_points _))
-
 end FormsAsCovers.Summit.Generic

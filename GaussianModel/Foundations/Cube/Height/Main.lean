@@ -39,9 +39,6 @@ instance : AddCommMonoid (Sums R c) where
   add_zero := by rintro ⟨x⟩; exact Quotient.sound ⟨.sumEmpty _ Empty, by simp⟩
   nsmul := nsmulRec
 
-theorem const_elim (C : ι → J) (C' : κ → J) :
-    (const fun k => c (Sum.elim C C' k)) = (const fun k => c (C k)).prod (const fun k => c (C' k)) := by ext; simp
-
 namespace Lengths
 variable [Ranked L] (Λ : Lengths O (ranks R c)) {Y : L.Sub ι} {Z : L.Sub κ} {t : ℝ}
 

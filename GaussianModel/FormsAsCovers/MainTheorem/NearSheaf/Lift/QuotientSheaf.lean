@@ -76,13 +76,4 @@ def quot : Y.Sheaf H :=
     grw [loss_eq (F.finite _) (F.finite _), reach_le_left (F.finite _)] at l
     exact ⟨θ, pos, (kernels_quotient f inj k).mono (by unfold Sheaf.size; unfold dim at l; linarith)⟩⟩
 
-theorem size_quot (a) : (quot f inj).size a = E.size a - F.size a := (dim_quotient f (E.finite a)).trans (by rw [Rk_range_eq (inj a)]; rfl)
-
-theorem hilbert_quot [NeZero d] : (quot f inj).hilbert = E.hilbert - F.hilbert := polyFun_ext fun _ c => by simp [Sheaf.hilbert_eq _ c, size_quot]
-
-theorem thin_quot (h : IsTorsionFree E.M) (c : IsConvex v.1) : thin (quot f inj).M a v ≤ (E.size (a + v) - E.size a) + (F.size (a + v) - F.size a) := by
-  refine ((kernels_iff ((quot f inj).finite _) ((quot f inj).finite _) c).1 (kernels_quotient f inj (h.kernels a v))).trans_eq ?_
-  change _ + ((quot f inj).size _ - (quot f inj).size _) = _
-  rw [size_quot, size_quot]; ring
-
 end FormsAsCovers.Summit.Near

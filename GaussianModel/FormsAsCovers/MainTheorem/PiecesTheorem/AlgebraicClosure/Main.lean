@@ -71,8 +71,6 @@ theorem bounded_ultralimit_iff_eventually_small (pos : ∀ i, 0 < w i) {X : ∀ 
 
 end
 
-theorem uprod_mono {M : ∀ i, SubField (Ω i)} (l : ∀ i, k i ≤ M i) : .uprod 𝒰 k ≤ SubField.uprod 𝒰 M := fun _ _ _ ⟨X, h, x, e⟩ => ⟨X, h, fun i => l i (x i), e⟩
-
 theorem closed_uprod (r : ∀ i, (k i).Rich) (closed : ∀ i, IsClosure (k i) (k i)) : IsClosure (.uprod 𝒰 k) (.uprod 𝒰 k) := by
   have := fun i => (r i).isRich_lin
   simpa only [SitedFieldEmbedding.range_uprod, SubField.range_incl] using Nullstellensatz.Imaginaries.isClosure_range IsRich.out
@@ -138,17 +136,5 @@ theorem isBounded [IsCover F] {σ : ∀ i, SitedFieldEmbedding F.Sq (Ω i)} (h :
   · obtain ⟨δ, δ0, H⟩ := range_of_small F p
     obtain ⟨C, C0, s⟩ := (bounded_ultralimit_iff_eventually_small 𝒰 h pos).1 m δ δ0
     exact ⟨8 * C, s.mono fun i s => mul_assoc 8 C (w i) ▸ H (h i) (mul_pos C0 (pos i)) s⟩
-
-theorem exists_isBounded [IsCover F] {σ : ∀ i, SitedFieldEmbedding F.Sq (Ω i)} (h : ∀ i, IsGeneric (k i) (σ i)) (pos : ∀ i, 0 < w i) : ∃ J, IsBounded 𝒰 k σ w J :=
-  ⟨_, isBounded 𝒰 h pos⟩
-
-theorem IsBounded.exists_closure {σ : ∀ i, SitedFieldEmbedding (CoverField.closure L).Sq (Ω i)} {J} (b : IsBounded 𝒰 k (fun i => (σ i).comp (toClosure F)) w J)
-    (h : ∀ i, IsGeneric (k i) (σ i)) (closed : ∀ i, IsClosure (k i) (k i)) (E : ∀ i, GalExt (square F (k i) (σ i)) (k i ⊔ (σ i).range) G) :
-    ∃ N ≤ .uprod 𝒰 fun i => k i ⊔ (σ i).range, IsClosure J N ∧ Nullstellensatz.SeparablyClosed N.lin ∧
-      ∃ (Γ : Type) (_ : Group Γ) (_ : TopologicalSpace Γ) (_ : IsTopologicalGroup Γ) (_ : CompactSpace Γ) (_ : T2Space Γ) (D : GalExt J N Γ)
-        (a : (I → G) → Γ), DenseRange a ∧ ∀ {ι : Type} [Finite ι] g (X : ∀ i, (Ω i).Sub ι), (∀ i, (k i ⊔ (σ i).range) (X i)) → N (ulim 𝒰 X) →
-          D (a g) (ulim 𝒰 X) = ulim 𝒰 fun i => E i (g i) (X i) :=
-  let ⟨N, sub, cl⟩ := (closed_uprod 𝒰 (h · |>.sup_property_of_left) fun i => (h i).closed (closed i)).exists_closure_le b.rich (b.le.trans (uprod_mono 𝒰 (E · |>.le)))
-  ⟨N, sub, cl, Remote.separablyClosed (Remote.isClosure_lin cl b.rich), exists_dense 𝒰 b.rich b.le b.closed (fun i => ((h i).restrict F).sup_property_of_left) E cl sub⟩
 
 end FormsAsCovers.Summit.Closed

@@ -198,13 +198,6 @@ theorem exists_full : ∃ w, ∀ T ∈ frames K, w ≤ T.width → ∃ T' ∈ fr
     (by rw [b, a]; exact ENNReal.toReal_mono v.ne ((measure_mono inter_subset_right).trans_eq (measure_smul ..))) r
   exact ⟨_, ⟨F', u, rfl⟩, t, (e.trans (c.trans d).symm).translate u⟩
 
-theorem Label.eventually_full (L : Label K Hs Γ G) : ∀ᶠ w in atTop, ∃ F : Framing K, F.w = w ∧ F.source.space = ⊤ := by
-  obtain ⟨v, h⟩ := exists_full K
-  filter_upwards [eventually_gt_atTop 0, (tendsto_id.const_mul_atTop rate_pos).eventually_ge_atTop v] with w p l
-  obtain ⟨F, rfl, -⟩ := L.exists_framing p
-  obtain ⟨_, ⟨F', u, rfl⟩, t, c⟩ := h _ F.frame_mem l
-  exact ⟨F', mul_left_cancel₀ rate_pos.ne' c.width.symm, t⟩
-
 end Lam
 
 end SteinbergRankThree

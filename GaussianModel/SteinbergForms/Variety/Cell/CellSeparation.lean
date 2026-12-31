@@ -75,8 +75,6 @@ theorem tendsto_star_thin : Tendsto star G.thin G.thin := tendsto_comap_thin inv
 
 theorem tendsto_scale_thin (p : t.Pos) : Tendsto (t • ·) G.thin G.thin := by simp only [scale_eq p]; exact tendsto_comap_thin rfl _ _
 
-theorem tendsto_smul_thin (p : 0 < c) : Tendsto (c • ·) G.thin G.thin := tendsto_scale_thin fun _ => p
-
 theorem tendsto_area_thin : Tendsto area G.thin (𝓝 0) := by
   obtain ⟨V, c, v⟩ := exists_compact_mem_nhds (1 : G)
   refine squeeze_zero' (g := fun α => G.vol α.peak * volume.real V) (.of_forall area_nonneg) ((thin_support v).mono fun α s =>
@@ -118,9 +116,6 @@ theorem InGraphs.scale (i : InGraphs ψ A B) (t : Width) : InGraphs (t • ψ) (
   rw [inGraphs_iff_margin, ← scale_star]; exact (inGraphs_iff_margin.1 i).scale t
 
 theorem InGraphs.smul (i : InGraphs ψ A B) (c : ℝ) : InGraphs (c • ψ) (c • A) (c • B) := i.scale _
-
-theorem inGraphs_scale (p : t.Pos) : InGraphs (t • ψ) (t • A) (t • B) ↔ InGraphs ψ A B :=
-  ⟨fun i => by simpa only [inv_scale p] using i.scale t⁻¹, (·.scale t)⟩
 
 theorem inGraphs_translate (g h : G) : InGraphs ((h • ψ).about g⁻¹) (g • A) (h • B) ↔ InGraphs ψ A B :=
   ⟨fun i u v a b p q => by simpa [mul_assoc] using i (g * u) (h * v) a b (by simpa) (by simpa),
@@ -202,9 +197,6 @@ theorem exists_le_on (c : IsCompact V) (t : Width) : ∃ B : Cell G, ∀ u ∈ V
   obtain ⟨f, h, -⟩ := exists_profile c isOpen_univ (subset_univ _)
   exact ⟨(fun _ => ‖t‖ + 1 : Width) • cube f, fun u m a p l => (mem_scale_cube fun _ => by positivity).2
     ⟨p, fun i => by rw [h u m]; linarith [l i, t.le_norm i]⟩⟩
-
-theorem exists_margin_cell (ψ A : Cell G) : ∃ B, Margin ψ A B := (exists_le_on (ψ.isCompact_supp.mul A.isCompact_supp) (ψ.peak + A.peak)).imp
-  fun _ h _ _ _ _ p q => h _ (mul_mem_mul (mem_supp p) (mem_supp q)) _ ((pos p).add (pos q).le) (add_le_add (le_peak p) (le_peak q))
 
 theorem le_scale_cube (h : ∀ u ∈ ψ.supp, f u = 1) (p : t.Pos) (l : ψ.peak ≤ t) : ψ ≤ t • cube f := le_def.2 fun u _ m =>
   (mem_scale_cube p).2 ⟨pos m, fun i => by simpa [h u (mem_supp m)] using (lt_peak m i).trans_le (l i)⟩

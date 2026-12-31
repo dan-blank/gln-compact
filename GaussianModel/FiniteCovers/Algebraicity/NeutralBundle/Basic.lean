@@ -22,17 +22,6 @@ theorem pair_layers (X : W.Sub Unit) (y : GaussianFoundations.Flag (W.Sub Unit))
   simpa only [J_generic (v := (0, Classical.arbitrary G)) (L := (W.Sub Unit)) _ _ Nat.not_prime_zero, GaussianFoundations.Flag.pair_comm _ (GaussianFoundations.Flag.ind X),
     pair_indic_indic, len_indic] using J_layers (0, Classical.arbitrary G) y (GaussianFoundations.Flag.ind X)
 
-theorem pair_modular (X : W.Sub Unit) (y : GaussianFoundations.Flag (W.Sub Unit)) (a : ℝ) :
-    GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind (X ⊓ y a)) y + GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind (X ⊔ y a)) y = GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) y + GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind (y a)) y := by
-  simp only [(pair_layers _ y).2, ← integral_add (pair_layers _ y).1 (pair_layers _ y).1]
-  refine congrArg _ (funext fun t => ?_)
-  have e := len_modular X (y a)
-  have : GaussianFoundations.rk (X ⊓ y a ⊓ y t) + GaussianFoundations.rk ((X ⊔ y a) ⊓ y t) = GaussianFoundations.rk (X ⊓ y t) + GaussianFoundations.rk (y a ⊓ y t) := by
-    obtain h | h := le_total a t <;> have h := GaussianFoundations.Flag.antitone y h
-    · rw [inf_assoc, inf_eq_right.2 h, inf_eq_right.2 (h.trans le_sup_right)]
-    · rw [sup_comm, sup_inf_assoc_of_le _ h, inf_eq_left.2 h, ← len_modular (X ⊓ _), inf_right_comm, sup_comm]
-  split_ifs <;> linarith
-
 theorem pair_sub_le (h : y a ≤ X) (k : X ≤ Y) : GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind Y) y - GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) y ≤ a * (GaussianFoundations.rk Y - GaussianFoundations.rk X) := by
   suffices GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind Y) (GaussianFoundations.Flag.shift y (-a)) ≤ GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind X) (GaussianFoundations.Flag.shift y (-a)) by
     simp only [GaussianFoundations.Flag.pair_shift_right, len_indic] at this; linarith
@@ -128,9 +117,6 @@ theorem dg_av_apply (h : IsMarking K.Split C) (t : ℝ) : dg C ((av C) t) = Gaus
 theorem degree_supermodular (h : IsMarking K.Split C) (a : extendedHeight X ≠ ∞) (b : extendedHeight Y ≠ ∞) : dg C X + dg C Y ≤ dg C (X ⊓ Y) + dg C (X ⊔ Y) := by
   obtain ⟨S, z⟩ := h.supp
   simpa [dg] using deg_lies h z a b (.zero S Y X)
-
-theorem degree_map_embedding (h : IsEmb φ) (C : ℕ × G → GaussianFoundations.Flag (W.Sub Unit)) (X : W.Sub Unit) : dg (fun v => GaussianFoundations.Flag.map (C v) φ) (φ X) = dg C X := by
-  simp only [dg_eq_loc_sub_eht, loc, ← GaussianFoundations.Flag.map_ind φ, J_emb _ _ _ h, ht_emb h]
 
 theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Av.IsMarking.push (k : IsMarking K.Split C) (h : IsEmb φ) : IsMarking K.Split fun v => GaussianFoundations.Flag.map (C v) φ :=
   k.map (GaussianFoundations.Flag.map · φ) (GaussianFoundations.Flag.map_zero φ)

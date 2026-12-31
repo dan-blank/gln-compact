@@ -70,7 +70,6 @@ theorem push_twist (g : X.G) (t : D.Test ρ) : f.push (twist (f.deg g) t) = twis
     exact (C.isAdditive_of ρ c).of_bijective (f.on_direct h') (f.directTwist V g).hom bijective_id
   | _ => simp [*]
 
-theorem push_todd (g : X.G) (t : D.Test ρ) : f.push (todd (f.deg g) t) = todd g (f.push t) := map_todd _ (f.push_twist g) t
 theorem push_chern (g : X.G) (t : D.Test ρ) : f.push (chern (f.deg g) t) = chern g (f.push t) := map_chern _ (f.push_twist g) t
 
 theorem gysin_twist (d g : X.G) (t : D.Test ρ) : f.gysin d (twist (f.deg g) t) = twist g (f.gysin d t) := by
@@ -96,17 +95,6 @@ theorem push_gen (y : Y.Point) (m : M) : f.push (D.gen ρ y m) = C.gen ρ (f.pt 
 
 theorem push_mem_below {t : D.Test ρ} (h : t ∈ D.below ρ j) : f.push t ∈ C.below ρ j :=
   below_le (H := (C.below ρ j).comap f.push) (fun y _ l m => by simpa [push_gen] using gen_mem_below (by simpa) m) h
-
-theorem gysin_mem_below (g : X.G) {t : D.Test ρ} (h : t ∈ D.below ρ j) : f.gysin g t ∈ C.below ρ j :=
-  (Submodule.sub_mem_iff_left _ (f.push_mem_below h)).1 (todd_sub_mem g (below_mono j.le_succ (f.push_mem_below h)))
-
-theorem exists_push (h : N.IsCoherentSupportedIn (C.dom ρ c)) (s : X.supp N ⊆ X.zeros (RingHom.ker f.ring)) (d : ∀ x ∈ X.supp N, x.dim < j) :
-    ∃ t ∈ D.below ρ j, f.push t = C.of ρ c N := by
-  refine (isRule_of.additive c).mem h ((D.below ρ j).map f.push).toAddSubgroup fun x m g => ?_
-  obtain ⟨y, rfl⟩ := Map.Onto.exists_pt f.toMap (s m)
-  have b : D.gen ρ y (c (f.pt y)) ∈ D.below ρ j := gen_mem_below (by simpa using d _ m) _
-  refine ⟨_, twist_mem_below (f.deg g) b, ?_⟩
-  rw [push_twist, push_gen, ← of_sheaf (h.supp m), twist_of ((Point.over _).on_dom (h.supp m))]
 
 theorem map_below (s : C.Z ⊆ X.zeros (RingHom.ker f.ring)) : (D.below ρ j).map f.push = C.below ρ j := by
   refine le_antisymm (Submodule.map_le_iff_le_comap.2 fun _ => f.push_mem_below) (below_le fun x z l m => ?_)

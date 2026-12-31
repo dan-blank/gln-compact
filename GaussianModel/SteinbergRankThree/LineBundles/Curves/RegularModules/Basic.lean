@@ -52,9 +52,6 @@ theorem right_iff {w} (k : Fits w s) :
   rw [← acyclic_bot, ← acyclic_comap (k.comm v) (by simpa [range_onPi] using Almost.pi fun I => h.surjective (w I))]
   exact ⟨(·.congr i j), (·.congr j i)⟩
 
-theorem regular_left (q : Q.Regular) (r : N.Regular) : P.Regular :=
-  .of_tower fun k => (h.left_iff k.fits).2 (exact_left (Fits.range_le k.fits) (q.tower k) ((h.right_iff k.fits).1 (r.tower k)))
-
 theorem regular_middle (p : P.Regular) (r : N.Regular) : Q.Regular :=
   .of_tower fun k => exact_middle (Fits.range_le k.fits) ((h.left_iff k.fits).1 (p.tower k)) ((h.right_iff k.fits).1 (r.tower k))
 

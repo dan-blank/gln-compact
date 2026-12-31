@@ -14,8 +14,6 @@ def site (x : Idele K) (z : Adele K) (a : K) : Adele K := z + x.1 * algebraMap K
 theorem site_sub (x : Idele K) (z a b) : site x z a - site x z b = x.1 * algebraMap K _ (a - b) := by simp [site, mul_sub]
 theorem site_mul_diag (x : Idele K) (b : Kˣ) (z a) : site (x * diag b) z a = site x z (b * a) := by simp [site, mul_assoc]
 @[fun_prop] theorem continuous_site (x : Idele K) (a) : Continuous (site x · a) := continuous_add_const _
-theorem measurePreserving_site (x : Idele K) (a) : MeasurePreserving (site x · a) := measurePreserving_add_right ..
-
 theorem finite_sites (h : IsCompact C) (x z) : (site x z ⁻¹' C).Finite :=
   finite_of_isCompact (((Homeomorph.smul x).trans (.addLeft z)).isCompact_preimage.2 h)
 
@@ -33,8 +31,6 @@ theorem inorm_shrink (x : Idele K) {i : ℕ} (h : i ≠ 0) : inorm (shrink x i) 
   rw [shrink, map_mul, inorm_realIdele, Real.exp_neg, Real.exp_log (by positivity)]; rfl
 
 theorem shrink_mul (x u : Idele K) (i) : shrink (x * u) i = shrink x i * u := mul_right_comm ..
-theorem mul_shrink (u x : Idele K) (i) : shrink (u * x) i = u * shrink x i := mul_assoc ..
-
 theorem tendsto_shrink (x : Idele K) : Tendsto (shrink x) atTop (fine K) :=
   tendsto_comap_iff.2 ((tendsto_const_div_atTop_nhds_zero_nat (inorm x)).congr' ((eventually_ne_atTop 0).mono fun _ h => (inorm_shrink x h).symm))
 

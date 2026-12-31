@@ -34,14 +34,6 @@ theorem Point.notMem_supp_of_reduced (h : ∀ y, x ≤ y) {y : X.Point} (r : IsR
 theorem Integral.of_reduced (h : ∀ y, x ≤ y) (r : ∀ y : X.Point, IsReduced y.Ring) : X.Integral :=
   ⟨x, null_submodule.1 ((X.O.sub x.ideal).null_iff.2 (Set.eq_empty_of_forall_notMem fun y => Point.notMem_supp_of_reduced h (r y)))⟩
 
-theorem Integral.of_associatedPoint [IsNoetherianRing X.A] (h : X.ass X.A ⊆ {x}) (r : IsReduced x.Ring) : X.Integral := by
-  refine ⟨x, null_submodule.1 ((X.O.sub x.ideal).null_iff.2 (Set.eq_empty_of_forall_notMem fun y m => ?_))⟩
-  obtain ⟨z, m, -⟩ := (X.O.sub x.ideal).exists_associatedPoint_le m
-  obtain rfl : z = x := h (associatedPoints_subset_of_injective _ x.ideal.injective_subtype m)
-  refine Point.notMem_supp_of_reduced (fun y => ?_) r (associatedPoints_subset_supp m)
-  obtain ⟨w, m, l⟩ := X.O.exists_associatedPoint_le (supp_ring.ge (Set.mem_univ y))
-  exact (h m).ge.trans l
-
 theorem Integral.of_connected [IsNoetherianRing X.A] [ConnectedSpace X.Point] (h : ∀ x : X.Point, IsDomain x.Ring) : X.Integral := by
   obtain ⟨x, -, hx⟩ := exists_minimal_le isClosed_univ (Set.mem_univ (Classical.arbitrary X.Point))
   have key {y z} (a : x ≤ z) (b : y ≤ z) : x ≤ y := by
@@ -92,11 +84,6 @@ instance (x : X.Point) : IsDomain x.Ring := by
   exact .of_bot_isPrime _
 
 variable {X}
-
-theorem generic_mem {U : Set X.Point} (hU : IsOpen U) (h : x ∈ U) : X.generic ∈ U := Point.mem_of_isOpen hU h (generic_le x)
-
-theorem injOn_smul_of_generic (h : a ∉ X.generic.ideal) {S : Set X.Point} : X.InjOn S (LinearMap.lsmul X.A X.A a) :=
-  injOn_iff.2 fun x _ _ e => (mem_generic_iff x).1 ((X.generic.isPrime.mem_or_mem_of_mul_eq_zero e).resolve_left h)
 
 theorem Map.pt_generic [Y.Integral] (f : Map Y X) (h : Surjective f.pt) : f.pt Y.generic = X.generic :=
   (h X.generic).elim fun y e => (generic_le _).antisymm' ((f.pt_mono (generic_le y)).trans e.le)

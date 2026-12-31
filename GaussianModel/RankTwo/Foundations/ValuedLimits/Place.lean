@@ -54,8 +54,6 @@ variable {v} {V : L.Div} (N : Numbers V) (o : 0 < ord V v) {s t θ : ℝ}
   le_mul s t := (pol_placePoint ..).trans_le (N.le_mul o s t)
   zero p := by simpa [Numbers.powers] using hasValue_placePoint ((N.powers o).zero p)
 
-theorem ofPlace_point : (ofPlace N o).point = placePoint v := rfl
-
 @[simp] theorem pol_ofPlace (a : L.Map ι κ) : pol (ofPlace N o).point.toSpec a = pol (Places.val v) a := pol_placePoint ..
 
 theorem ofPlace_count (s) (f : Mat ι κ) (X) : (ofPlace N o).count s f X = (N.powers o).rOn s X (.ofMat f) := by

@@ -71,8 +71,6 @@ theorem preserves_of_apart [Nominal γ] (z : γ) (h : ∀ a, a ⫫ z → ρ a �
   simp only [Prod.smul_mk, Prod.mk.injEq, smul_eq_iff] at e
   rw [← smul_mem_stab (g := g), e.2, ← e.1]; exact h _ m
 
-theorem preserves_img_apply (ρ : Act R B) (b : R) : ρ.Preserves (img (ρ b)) := preserves_of_apart b fun _ h => (h.comm.map ρ).mem_stab
-
 theorem preserves_iSup_img {σ : Type} [Countable σ] (ρ : Act R B) (b : σ → R) : ρ.Preserves (⨆ i, img (ρ (b i))) :=
   preserves_of_apart b fun _ h => RIdeal.mem_stab_iSup fun i => ((h.symm.apply i).symm.comm.map ρ).mem_stab
 
@@ -86,11 +84,6 @@ theorem Preserves.sup (h : ρ.Preserves I) (k : ρ.Preserves J) (i : Lies univ I
 theorem Preserves.inf (h : ρ.Preserves I) (k : ρ.Preserves J) (i : Lies univ I) (j : Lies univ J) : ρ.Preserves (I ⊓ J) := by
   obtain ⟨f, l⟩ := exists_frame_of_lies (lies_pair (Nominal.lies ρ) (lies_pair i j))
   exact preserves_of_apart f fun a m => have := l.of_frame m; RIdeal.mem_stab_inf (h (by apart!) (by apart!)) (k (by apart!) (by apart!))
-
-theorem Agrees.preserves (h : ρ.Agrees τ) (k : ρ.Preserves I) : τ.Preserves I := fun a p q => by
-  obtain ⟨f, -, l⟩ := q.symm.exists_frame
-  refine preserves_of_apart (f, ρ, τ) (fun a m => ?_) p q
-  simp only [apart_prod] at m; exact h m.2.1 m.2.2 ▸ k m.2.1 (l.of_frame m.1)
 
 theorem Preserves.mul_idem (h : ρ.Preserves (img e)) (i : e * e = e) {a} (k : a ⫫ ρ) (l : a ⫫ e) : e * ρ a * e = ρ a * e :=
   (mul_assoc ..).trans ((mem_img_idem i).1 (h k (by apart) e (self_mem_img e)))
@@ -117,9 +110,6 @@ theorem smul_rem (h : IsBasisMod C I e ι) (c : ∀ (g : 𝔖) b, g • C b = C 
 theorem smul_matrix (h : IsBasisMod C I e ι) (c : ∀ (g : 𝔖) b, g • C b = C (g • b)) {g : 𝔖} (k : g • (I, e, ι) = (I, e, ι)) (f) :
     g • h.matrix f = h.matrix (g • f) := by
   ext i j; rw [Matrix.smul_apply, matrix_apply, h.smul_rem c k, smul_mul', show g • ι j = ι j from congrArg (·.2.2 j) k, matrix_apply]
-
-theorem rem_apart (h : IsBasisMod C I e ι) (c : ∀ (g : 𝔖) b, g • C b = C (g • b)) {f : Z} (k : (f, I, e, ι) ⫫ z) : h.rem f ⫫ z :=
-  k.of fun _ k => funext fun i => (h.smul_rem c (congrArg (·.2) k) f i).trans (congrArg (h.rem ·.1 i) k)
 
 theorem matrix_apart (h : IsBasisMod C I e ι) (c : ∀ (g : 𝔖) b, g • C b = C (g • b)) {f : Z} (k : (f, I, e, ι) ⫫ z) : h.matrix f ⫫ z :=
   k.of fun _ k => (h.smul_matrix c (congrArg (·.2) k) f).trans (congrArg (h.matrix ·.1) k)

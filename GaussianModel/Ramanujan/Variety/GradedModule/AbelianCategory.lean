@@ -118,16 +118,9 @@ abbrev subComplex (M : X.Mod) (S : Submodule X.A M) [M.Homog S] : ShortComplex X
 theorem shortExact_sub (M : X.Mod) (S : Submodule X.A M) [M.Homog S] : (M.subComplex S).ShortExact :=
   shortExact (u := M.incl S) (v := M.toQuot S) S.injective_subtype _ S.mkQ_surjective
 
-theorem injective_iff_part (u : M ⟶ N) : Function.Injective u.hom ↔ ∀ g, Function.Injective (u.part g) :=
-  ⟨fun i _ _ _ e => Subtype.ext (i congr($e.1)), fun i => (injective_iff u).2 fun g m hm e =>
-    congr($((map_eq_zero_iff _ (i g) (x := ⟨m, hm⟩)).1 (Subtype.ext e)).1)⟩
-
 theorem surjective_iff_part (u : M ⟶ N) : Surjective u.hom ↔ ∀ g, Surjective (u.part g) :=
   ⟨fun s _ n => let ⟨m, h, e⟩ := exists_preimage u n.2 (s n); ⟨⟨m, h⟩, Subtype.ext e⟩,
     fun s => (surjective_iff u).2 fun g n hn => let ⟨m, e⟩ := s g ⟨n, hn⟩; ⟨m, congr($e.1)⟩⟩
-
-theorem bijective_iff_part (u : M ⟶ N) : Bijective u.hom ↔ ∀ g, Bijective (u.part g) := by
-  simp only [Bijective, forall_and, injective_iff_part, surjective_iff_part]
 
 theorem exact_iff_part (u : M ⟶ N) (v : N ⟶ P) : Exact u.hom v.hom ↔ ∀ g, Exact (u.part g) (v.part g) := by
   refine ⟨fun e g n => ⟨fun h => ?_, fun ⟨m, h⟩ => h ▸ Subtype.ext (e.apply_apply_eq_zero _)⟩, fun e => (exact_iff u v).2 ⟨?_, fun g n hn h => ?_⟩⟩

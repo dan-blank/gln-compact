@@ -83,19 +83,4 @@ theorem IsModel.thick_row (h : IsModel X ν τ 𝓐 π) {N : SubquotientModule�
   refine (congrArg (G _ <| _ ⊔ ·) ker).trans ?_
   rw [← G.map_map, eq Set.subset_union_left, eq Set.subset_union_right, G.map_eq (f := W.subtype.compLeft Ω) W.injective_subtype.comp_left]; simp
 
-theorem SubquotientModule₂.Thick.quots {R : Type} [Sections R] {Y : Space R} {𝓡 : Graded ℚ R} {N : SubquotientModule₂ ℚ R Λ} {𝒢 k} {J : Fin k → _} (h : N.Thick 𝓡 G Y 𝒢 m)
-    (j : ∀ i, N.Stable 𝓡 (J i)) : (N.quots J).Thick 𝓡 G Y 𝒢 (k * m) := ⟨h.toOver.quots j, fun Ω _ Gen Rel t mem => by
-  let F (i : Fin k) := (LinearMap.single Λ (fun _ => N.V) i).compLeft Ω
-  have eq (X) : (N.quots J).span X t = ⨆ i, (N.span X t).map (F i) := by
-    have this (x : Ω → Module.End Λ N.V) (i) : (.pi fun ω => (x ω).compLeft (Fin k)) ∘ₗ .single Λ (fun _ => N.V) i = F i ∘ₗ .pi x :=
-      LinearMap.ext fun ξ => funext₂ fun ω => Pi.apply_single (fun _ => x ω) (by simp) i ξ
-    simp only [SubquotientModule₂.span, ← iSup_map_single, Submodule.map_iSup, ← map_comp, this, iSup_subtype']; exact iSup_comm
-  rw [eq, eq]
-  refine (G.iSup_le_sum ..).trans ((Finset.sum_le_sum fun i _ => (G.anti_right ?_).trans ((G.map_le (F i) ..).trans (h.le t mem))).trans (by simp [mul_assoc]))
-  rw [Submodule.map_sup]
-  refine sup_le_sup (le_iSup (fun i => (N.span Rel t).map (F i)) i) (map_le_iff_le_comap.2 fun ξ x ω o l _ => mem_sup_left ?_)
-  obtain rfl | ne := eq_or_ne l i
-  · simpa [F] using x ω o
-  simp [F, ne]⟩
-
 end FormsAsCovers.Blur.ModuleRanks

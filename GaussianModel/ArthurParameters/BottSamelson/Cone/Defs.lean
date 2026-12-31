@@ -95,17 +95,6 @@ theorem exists_wedge (l : j ≤ w.length) (y : F.model.X.Point) : ∃ S, F.wedge
   replace e (S) := (e (F.wedge l S)).trans (F.value_wedge ..).congr_left
   exact ⟨S, mt (e S).1 ne, fun h => not_le.1 fun l => ne (Ideal.mem_of_dvd _ (map_dvd _ (F.contracts.dvd_wedge l)) ((e _).1 h))⟩
 
-open Classical in
-def cell (e : ℕ → Bool) : F.model.X.Point := F.model.face e {j ∈ .range w.length | IsFree w e j}
-
-theorem wedge_mem_cell {e} (one : path w e w.length = 1) {S : ∀ b, G.Rows w k _ b} (pos : 0 < F.ξ (∑ b, G.excess (S b))) : F.wedge le_rfl S ∈ (F.cell e).ideal := by
-  refine (F.model.mem_face e _ (F.wedge_mem_deg le_rfl S)).2 ?_
-  rw [value_wedge, F.gal_chart]
-  refine F.contracts.mem_I_iff.1 ?_ S pos
-  generalize h : (fun j => ite (j < F.len) _ _) = c
-  obtain ⟨u, p, i, q, r⟩ := G.inCell_chart w e (c := c) (by simp +contextual [← h, Tower.Model.general, F.q_ne_zero]) le_rfl
-  rw [r, one]; exact mul_mem (mul_mem p (G.affLift_one _)) q
-
 def lam : F.model.X.G := plain _ _ (∑ b, G.hodge w k F.len b)
 
 theorem smul_lam : F.q • F.lam = F.map.deg F.lam := funext fun j => by

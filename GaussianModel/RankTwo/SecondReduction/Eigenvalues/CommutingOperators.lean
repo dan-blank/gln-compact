@@ -39,8 +39,6 @@ theorem preserves_graph : Preserves a b.graph ↔ ∀ (x : ι → μ → L.M) k 
   simp only [Lin.Map.mem_graph] at m ⊢
   ext n; simp only [h fun i m => x i (.inl m), m]
 
-theorem preserves_symm (h : Preserves a b.graph) : Preserves b a.graph := preserves_graph.2 fun x n k => (preserves_graph.1 h (fun i m => x m i) k n).symm
-
 theorem preserves_iff_comp : Preserves a b.graph ↔ (b.right κ).comp (a.left μ) = (a.left ν).comp (b.right ι) :=
   preserves_graph.trans ⟨fun h => by ext x p; simpa using h (fun i m => x (i, m)) _ _, fun h x k n => by simpa using congr($h (fun p => x p.1 p.2) (k, n))⟩
 

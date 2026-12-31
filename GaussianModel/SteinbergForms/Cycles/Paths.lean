@@ -144,11 +144,6 @@ theorem flat_hang (p : IsPath F v U (T :: l)) (o : On (U ∪ T.sites)ᶜ E) (f :
   refine ⟨L.sup_mem s.1 (s.2 (by simp)), fun D m => ?_⟩
   simpa [pow_inf', inf_assoc] using s.2 (show D ∈ _ by simp at m ⊢; tauto)
 
-theorem flat_along (s : Y.IsSlim F v) (p : IsPath F v U (l ++ l')) (f : Y.Flat (l ++ l')) : (Y.along l).Flat l' := by
-  induction l generalizing Y U with
-  | nil => exact f
-  | cons T l i => exact i (h.hang s p.1 p.2.1) p.1 p.2.2 (h.flat_hang p (Class.top _) f)
-
 end Valid
 end Term
 

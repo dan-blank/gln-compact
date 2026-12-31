@@ -29,9 +29,7 @@ theorem v_one [DecidableEq ι] : 0 ≤ Mx.v (1 : Matrix ι ι E) := le_v_diagona
 @[simp] theorem v_neg : Mx.v (-a) = Mx.v a := by simp [Mx.v]
 @[simp] theorem v_copy (g : 𝔖) : Mx.v (g • a) = Mx.v a := by simp [Mx.v]
 @[simp] theorem v_map (φ : E →ᵥ E') : Mx.v (a.map φ) = Mx.v a := by simp [Mx.v]
-theorem le_v_add (h : t ≤ Mx.v a) (k : t ≤ Mx.v a') : t ≤ Mx.v (a + a') := le_v.2 fun i j => QuaternionForms.le_v_add (le_v.1 h i j) (le_v.1 k i j)
 theorem le_v_sub (h : t ≤ Mx.v a) (k : t ≤ Mx.v a') : t ≤ Mx.v (a - a') := le_v.2 fun i j => QuaternionForms.le_v_sub (le_v.1 h i j) (le_v.1 k i j)
-theorem le_v_smul (h : s ≤ v c) (k : r ≤ Mx.v a) : (s + r : ℝ) ≤ Mx.v (c • a) := le_v.2 fun i j => le_v_mul h (le_v.1 k i j)
 theorem v_add_v_le [Fintype κ] (a : Matrix ι κ E) (b : Matrix κ μ E) : Mx.v a + Mx.v b ≤ Mx.v (a * b) :=
   le_v.2 fun _ _ => le_v_sum fun _ _ => (add_le_add (v_le ..) (v_le ..)).trans (QuaternionForms.v_add_v_le ..)
 theorem le_v_mul [Fintype κ] (h : s ≤ Mx.v a) (k : r ≤ Mx.v b) : (s + r : ℝ) ≤ Mx.v (a * b) := (add_le_add h k).trans (v_add_v_le ..)
@@ -56,7 +54,6 @@ open MatrixLaw
 theorem MatrixLaw.le_rks_add {d : Matrix ι' κ' E} (h : ∀ a' d', s < Mx.v a' → r < Mx.v d' → ε ≤ rk (a - a') + rk (d - d')) : ε ≤ Mx.rks s a + Mx.rks r d :=
   sub_le_iff_le_add.1 <| le_rks fun a' p => sub_le_comm.1 <| le_rks fun d' q => sub_le_iff_le_add'.2 (h a' d' p q)
 
-theorem exists_of_rks_lt (h : Mx.rks s a < ε) : ∃ a', s < Mx.v a' ∧ rk (a - a') < ε := by contrapose! h; exact le_rks h
 theorem rks_le_rk (s : ℝ) (a : Matrix ι κ E) : Mx.rks s a ≤ rk a := by simpa using rks_le (s := s) (a' := 0) (by simp) a
 @[simp] theorem rks_le_rows (s : ℝ) (a : Matrix ι κ E) : Mx.rks s a ≤ card ι := (rks_le_rk ..).trans (rk_le_rows _)
 @[simp] theorem rks_le_cols (s : ℝ) (a : Matrix ι κ E) : Mx.rks s a ≤ card κ := (rks_le_rk ..).trans (rk_le_cols _)
@@ -84,14 +81,6 @@ theorem rks_sum_le (s : ℝ) (S : Finset α) (f : α → Matrix ι κ E) : Mx.rk
 
 theorem abs_rks_sub_le (s : ℝ) (a a' : Matrix ι κ E) : |Mx.rks s a - Mx.rks s a'| ≤ Mx.rks s (a - a') :=
   abs_sub_le_iff.2 ⟨by simpa using rks_add_le s (a - a') a', by simpa [add_comm] using rks_sub_le s a (a - a')⟩
-
-theorem rks_add_of_rks_eq_zero (h : Mx.rks s a' = 0) (a : Matrix ι κ E) : Mx.rks s (a + a') = Mx.rks s a := by
-  simpa [h, sub_eq_zero] using abs_rks_sub_le s (a + a') a
-
-theorem rks_mul_le (s r : ℝ) (a : Matrix ι κ E) (b : Matrix κ μ E) : Mx.rks (s + r) (a * b) ≤ Mx.rks s a + Mx.rks r b := le_rks_add fun d d' p q => by
-  refine (rks_le (a' := d * d') ((EReal.add_lt_add p q).trans_le (v_add_v_le ..)) _).trans ?_
-  rw [show a * b - d * d' = (a - d) * b + d * (b - d') by simp [Matrix.sub_mul, Matrix.mul_sub]]
-  exact (rk_add_le ..).trans (add_le_add (rk_mul_le_left ..) (rk_mul_le_right ..))
 
 theorem MatrixLaw.lt_add {t' : EReal} (p : (s - r : ℝ) < t) (h : r ≤ t') : s < t + t' := by
   have := (EReal.add_lt_add_right_coe p r).trans_le (add_le_add le_rfl h)
@@ -135,31 +124,6 @@ theorem rks_submatrix_le (s : ℝ) (a : Matrix ι κ E) (f : ι' → ι) (g : κ
 @[simp] theorem rks_submatrix (f : ι' ≃ ι) (g : κ' ≃ κ) : Mx.rks s (a.submatrix f g) = Mx.rks s a :=
   (rks_submatrix_le ..).antisymm (by simpa using rks_submatrix_le s (a.submatrix f g) f.symm g.symm)
 
-theorem rks_fromCols_le (s : ℝ) (a : Matrix ι κ E) (d : Matrix ι μ E) : Mx.rks s (fromCols a d) ≤ Mx.rks s a + Mx.rks s d := le_rks_add fun x y p q => by
-  classical
-  refine (rks_le (a' := fromCols x y) (by simp [lt_v, lt_v.1 p, lt_v.1 q]) _).trans ?_
-  rw [show fromCols a d - fromCols x y = (a - x) * fromCols (1 : Matrix κ κ E) (0 : Matrix κ μ E) + (d - y) * fromCols (0 : Matrix μ κ E) (1 : Matrix μ μ E) by
-    ext i (j | j) <;> simp]
-  exact (rk_add_le ..).trans (add_le_add (rk_mul_le_left ..) (rk_mul_le_left ..))
-
-theorem rks_fromRows_le (s : ℝ) (a : Matrix ι κ E) (d : Matrix μ κ E) : Mx.rks s (fromRows a d) ≤ Mx.rks s a + Mx.rks s d := le_rks_add fun x y p q => by
-  classical
-  refine (rks_le (a' := fromRows x y) (by simp [lt_v, lt_v.1 p, lt_v.1 q]) _).trans ?_
-  rw [show fromRows a d - fromRows x y = fromRows (1 : Matrix ι ι E) (0 : Matrix μ ι E) * (a - x) + fromRows (0 : Matrix ι μ E) (1 : Matrix μ μ E) * (d - y) by
-    ext (i | i) j <;> simp]
-  exact (rk_add_le ..).trans (add_le_add (rk_mul_le_right ..) (rk_mul_le_right ..))
-
-theorem rks_smul_le (h : r ≤ v c) (s : ℝ) (a : Matrix ι κ E) : Mx.rks s (c • a) ≤ Mx.rks (s - r) a := by
-  classical rw [smul_eq_diagonal_mul]; exact rks_mul_le_of_left (le_v_diagonal.2 fun _ => h) ..
-
-theorem rks_pure_smul (h : Within r r c) (s : ℝ) (a : Matrix ι κ E) : Mx.rks s (c • a) = Mx.rks (s - r) a :=
-  (rks_smul_le h.le ..).antisymm (by simpa [smul_smul, Ring.inverse_mul_cancel _ h.unit] using rks_smul_le h.inv (s - r) (c • a))
-
-theorem rks_op_pure_smul (h : Within r r c) (s : ℝ) (a : Matrix ι κ E) : Mx.rks s (op c • a) = Mx.rks (s - r) a := by
-  have l {c : E} {r : ℝ} (h : r ≤ v c) (s) (a : Matrix ι κ E) : Mx.rks s (op c • a) ≤ Mx.rks (s - r) a := by
-    classical rw [op_smul_eq_mul_diagonal]; exact rks_mul_le_of_right (le_v_diagonal.2 fun _ => h) ..
-  exact (l h.le ..).antisymm (by simpa [smul_smul, ← op_mul, Ring.mul_inverse_cancel _ h.unit] using l h.inv (s - r) (op c • a))
-
 variable (ι κ μ) in
 theorem exists_fits : ∃ n, Fits (Fin (n + 1)) ι ∧ Fits (Fin (n + 1)) κ ∧ Fits (Fin (n + 1)) μ :=
   ⟨card ι + card κ + card μ, ⟨by simp; omega⟩, ⟨by simp; omega⟩, ⟨by simp; omega⟩⟩
@@ -180,15 +144,10 @@ theorem MatrixLaw.v_slot' : 0 ≤ Mx.v (slot E ι σ)ᵀ := le_v.2 fun _ _ => le
 variable (σ) in
 theorem MatrixLaw.unpad [Fits σ ι] [Fits σ κ] (a : Matrix ι κ A) : (slot A ι σ)ᵀ * pad σ a * slot A κ σ = a := by classical simp [pad, Matrix.mul_assoc]
 
-theorem MatrixLaw.map_pad {B F : Type} [Ring B] [FunLike F A B] [RingHomClass F A B] (φ : F) (a : Matrix ι κ A) : (pad σ a).map φ = pad σ (a.map φ) := by
-  ext; simp only [pad, map_apply, mul_apply, map_sum, _root_.map_mul, slot, transpose_apply, of_apply, apply_ite φ, _root_.map_one, _root_.map_zero]
-
 @[simp] theorem pad_zero : pad σ (0 : Matrix ι κ A) = 0 := by simp [pad]
 theorem pad_add (a a' : Matrix ι κ A) : pad σ (a + a') = pad σ a + pad σ a' := by simp [pad, Matrix.mul_add, Matrix.add_mul]
 theorem pad_sub (a a' : Matrix ι κ A) : pad σ (a - a') = pad σ a - pad σ a' := by simp [pad, Matrix.mul_sub, Matrix.sub_mul]
 theorem pad_mul [Fits σ κ] (a : Matrix ι κ A) (b : Matrix κ μ A) : pad σ (a * b) = pad σ a * pad σ b := by simp [pad, Matrix.mul_assoc]
-theorem pad_injective [Fits σ ι] [Fits σ κ] : Injective (pad σ : Matrix ι κ A → _) := fun a b h => by rw [← unpad σ a, h, unpad]
-
 @[simp] theorem v_pad [Fits σ ι] [Fits σ κ] : Mx.v (pad σ a) = Mx.v a :=
   le_antisymm ((v_mid v_slot' v_slot le_rfl).trans_eq (congrArg _ (unpad σ a))) (v_mid v_slot v_slot' le_rfl)
 

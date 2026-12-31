@@ -69,14 +69,6 @@ theorem coeff_total_mul (h : X.BundleOfRank E e) (hL : X.BundleOfRank L 1) :
   rw [map_total (f.comp f') (fun i => f'.deg (g i) + l 0) fun n => by simp [s.frobenius h.1, t.frobenius hL.1, line_add, Finset.sum_mul]]
   simp [top, root_add, ← sum_coeff_ofRoots]
 
-theorem coeff_total_line (g : X.G) : coeff 1 (total (line g)) = root g := by
-  obtain ⟨P, h⟩ := exists_powers g
-  rw [Character.total_eq (Q := P) fun n => by rw [h, pull_line, frobenius_deg, line_nsmul], h.newton, h.root]
-  simp
-
-theorem coeff_line_add (g h : X.G) : coeff 1 (total (line (g + h))) = coeff 1 (total (line g)) + coeff 1 (total (line h)) := by
-  simp only [coeff_total_line, root_add]
-
 theorem sum_wedge (h : X.BundleOfRank E e) (l : X.dim ≤ e) :
     ∑ i ∈ .range (e + 1), (-1 : ℤ) ^ i • cls (E.wedge i) = (-1 : ℂ) ^ e • coeff e (total (cls E)) := by
   obtain ⟨Y, _, f, y, g, o, d, s⟩ := exists_splits h X.generic

@@ -22,15 +22,11 @@ theorem eventually_slack : ∀ᶠ n in atTop, ∀ N, 10 * N ≤ n → N + M.slac
 
 def gate (r n : ℕ) : GalQ →* Gate Digit (Fin ℓ) := (linear r n).comp M.act.toMonoidHom.toHomUnits
 
-theorem gate_on (g) : GateOn (block r M.s 0 n) (M.gate r n g).1 := linear_on _
 theorem gate_eq_one {g} (h : g ∈ M.level n) : M.gate r n g = 1 := linear_eq_one h
 @[simp] theorem gate_inr (g x) : pull (M.gate r n g) x ∘ .inr = x ∘ .inr := linear_inr _ x
 
 theorem coefficient_gate (i σ g x) : coefficient r n (M.form i σ) (pull (M.gate r n g) x) = coefficient r n (M.form i (σ * g⁻¹)) x :=
   (coefficient_linear _ x).trans (by simp only [form, vecMul_vecMul, map_mul]; rfl)
-
-theorem gate_mul_push {e : Controls ℓ → Fin M.s → ℤ_[ℓ]} (h : Finitary e) (g) :
-    M.gate r n g * push r n e = push r n (M.act g *ᵥ e ·) * M.gate r n g := linear_mul_push h _
 
 theorem residue_form_mul {g} (h : g ∈ M.level n) (i σ) : residue n (M.form i (σ * g)) = residue n (M.form i σ) := by
   rw [form, map_mul, ← vecMul_vecMul, residue_vecMul, show (PadicInt.toZModPow n).mapMatrix (M.act g) = 1 from h, vecMul_one, form]
@@ -60,9 +56,6 @@ theorem marks_eq_zero {ζ} (h : A.strength ζ = 0) : A.marks c N n γ ζ = 0 := 
 
 theorem norm_marks_le (N n γ ζ) : ‖A.marks c N n γ ζ‖ ≤ A.strength ζ :=
   (Flag.norm_smul _ (A.narrow.nonneg ζ)).trans_le (mul_le_of_le_one_right (A.narrow.nonneg ζ) (c.norm_le ..))
-
-theorem on_marks (N n γ) {ζ S} (d : DependsOn (A.shift ζ) S) : (A.marks c N n γ ζ).In (On (R.site '' (block 0 M.s 0 n ∪ .inr '' S)) ·) :=
-  (c.on_mark N n _ d).smul (isLat_class _) _
 
 variable (p : 0 < N) (l : N + M.slack ≤ n) (g : Continuous γ)
 include p l g

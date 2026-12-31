@@ -46,8 +46,6 @@ theorem of_disc (e : ∀ ⦃s : Sight n (Sht (matrices L) n)⦄, s.IsFar → dis
 
 variable [NeZero n]
 
-protected theorem multGL (a) : IsUnitOf l u (multGL n a • φ) := h.of_disc fun _ f => (disc_comm ..).trans (f.disc_mult a φ)
-
 theorem even : IsUnitOf l u φ.exponentFieldMirror.exponentFieldMirror := h.of_disc fun s f => by
   obtain ⟨ψ, rfl⟩ : ∃ ψ, ψ + ψ = φ := ⟨(2⁻¹ : ℝ) • φ, by module⟩
   have e : (ψ + ψ).exponentFieldMirror.exponentFieldMirror.val = Chain.shrink (-1 : ℚˣ) ψ.val + ψ.val := by
@@ -102,9 +100,5 @@ theorem signed : (Place.numbers 𝓖).Signed :=
     simpa only [Place.numbers, Numbers.comap_num, e, LinearMap.smul_apply, smul_eq_mul, mul_zero] using (lim Z b Δ z q r).const_mul c
 
 end Setting
-
-theorem exists_shtukas (F : Type) [Field F] [NumberField F] {k : ℕ} (two : 2 ≤ k) :
-    letI := HasField.of F k (by omega); Nonempty (Shtukas (k * Module.finrank ℚ F)) :=
-  letI := HasField.of F k (by omega); nonempty_shtukas two
 
 end Grand

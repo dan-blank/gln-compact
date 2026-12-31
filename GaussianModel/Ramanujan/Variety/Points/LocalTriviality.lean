@@ -9,7 +9,6 @@ variable {k k' : Type} [CommRing k] [CommRing k'] {X : Variety k} {Y : Variety k
 namespace Piece
 variable {T U : C.Piece}
 
-theorem le_def : T ≤ U ↔ T.pts ⊆ U.pts := .rfl
 theorem mem_base : x ∈ T.base ↔ ∃ γ, (x, γ) ∈ T.pts := .rfl
 theorem isClosed_base (T : C.Piece) : IsClosed T.base := T.closed
 theorem base_subset (T : C.Piece) : T.base ⊆ C.Z := fun _ ⟨_, h⟩ => T.mem_Z h
@@ -18,8 +17,6 @@ theorem base_subset (T : C.Piece) : T.base ⊆ C.Z := fun _ ⟨_, h⟩ => T.mem_
 @[simp] theorem base_bot : (⊥ : C.Piece).base = ∅ := by simp [base]
 @[simp] theorem pts_inf [IsNoetherianRing X.A] : (T ⊓ U).pts = T.pts ∩ U.pts := rfl
 @[simp] theorem base_smul : (δ • T).base = T.base := Set.ext fun x => ((mul_left_surjective δ⁻¹).exists (p := fun γ => (x, γ) ∈ T.pts)).symm
-theorem base_eq_empty : T.base = ∅ ↔ T = ⊥ := by simp [Piece.ext_iff, Set.eq_empty_iff_forall_notMem, mem_base]
-
 theorem eq_of_le (h : T ≤ U) (b : U.base ⊆ T.base) : T = U :=
   h.antisymm fun ⟨_, γ⟩ m => (b ⟨γ, m⟩).elim fun _ n => U.unique (h n) m ▸ n
 
@@ -27,8 +24,6 @@ theorem eq_of_le (h : T ≤ U) (b : U.base ⊆ T.base) : T = U :=
   ⟨fun h ⟨x, γ⟩ m => by simpa using h (a := (x, δ * γ)) (by simpa), fun h _ m => h m⟩
 
 @[simp] theorem smul_bot : δ • (⊥ : C.Piece) = ⊥ := rfl
-theorem smul_inf [IsNoetherianRing X.A] : δ • (T ⊓ U) = δ • T ⊓ δ • U := rfl
-
 theorem disjoint_smul (T : C.Piece) (h : γ ≠ δ) : Disjoint (γ • T).pts (δ • T).pts :=
   Set.disjoint_left.2 fun _ a b => h (by simpa using T.unique a b)
 
@@ -41,8 +36,6 @@ def restrict (T : C.Piece) (S : Set X.Point) (h : IsClosed S) : C.Piece where
 
 @[simp] theorem mem_restrict {h : IsClosed S} : (x, γ) ∈ (T.restrict S h).pts ↔ (x, γ) ∈ T.pts ∧ x ∈ S := .rfl
 @[simp] theorem base_restrict {h : IsClosed S} : (T.restrict S h).base = T.base ∩ S := by ext; simp [base]
-theorem restrict_le {h : IsClosed S} : T.restrict S h ≤ T := fun _ => And.left
-
 def union {ι : Type*} [Finite ι] (T : ι → C.Piece) (h : ∀ i j x γ δ, (x, γ) ∈ (T i).pts → (x, δ) ∈ (T j).pts → γ = δ) : C.Piece where
   pts := {p | ∃ i, p ∈ (T i).pts}
   mem_Z := fun ⟨i, m⟩ => (T i).mem_Z m
@@ -55,8 +48,6 @@ def union {ι : Type*} [Finite ι] (T : ι → C.Piece) (h : ∀ i j x γ δ, (x
 
 @[simp] theorem mem_comap {f : Map Y X} {y : Y.Point} : (y, γ) ∈ (T.comap f).pts ↔ (f.pt y, γ) ∈ T.pts := .rfl
 @[simp] theorem base_comap (f : Map Y X) : (T.comap f).base = f.pt ⁻¹' T.base := rfl
-theorem comap_smul (f : Map Y X) : (δ • T).comap f = δ • T.comap f := rfl
-theorem comap_inf [IsNoetherianRing X.A] [IsNoetherianRing Y.A] (f : Map Y X) : (T ⊓ U).comap f = T.comap f ⊓ U.comap f := rfl
 @[gcongr] theorem comap_mono (f : Map Y X) (h : T ≤ U) : T.comap f ≤ U.comap f := fun _ m => h m
 
 end Piece
@@ -79,14 +70,6 @@ instance instWellFoundedLT : WellFoundedLT C.Piece :=
   StrictMono.wellFoundedLT (f := fun T : C.Piece => (⟨T.base, T.closed⟩ : TopologicalSpace.Closeds X.Point))
     fun _ _ h => lt_of_le_not_ge (base_mono h.le) fun b => h.ne (eq_of_le h.le b)
 
-theorem exists_generic (T : C.Piece) : ∃ t : Finset (X.Point × Γ), ↑t ⊆ T.pts ∧ ∀ y δ, (y, δ) ∈ T.pts → ∃ p ∈ t, p.1 ≤ y ∧ δ = p.2 * C.move p.1 y := by
-  classical
-  obtain ⟨t, ht⟩ := exists_finset_generic T.closed
-  choose! c hc using fun x (h : x ∈ t) => (ht x).2 ⟨x, h, le_rfl⟩
-  refine ⟨t.image fun x => (x, c x), by simpa [Set.subset_def] using hc, fun y δ m => ?_⟩
-  obtain ⟨x, hx, l⟩ := (ht y).1 ⟨δ, m⟩
-  exact ⟨_, Finset.mem_image_of_mem _ hx, l, T.unique m (T.spec (hc x hx) l)⟩
-
 theorem finite_meet (T U : C.Piece) : {δ : Γ | (T.pts ∩ (δ • U).pts).Nonempty}.Finite := by
   obtain ⟨t, ht⟩ := exists_finset_generic (T.closed.inter U.closed)
   choose! c hc using fun x (h : x ∈ t) => ((ht x).2 ⟨x, h, le_rfl⟩).1
@@ -106,24 +89,9 @@ theorem iUnion_base_inf (T U : C.Piece) : ⋃ δ : Γ, (T ⊓ δ • U).base = T
 theorem disjoint_base_inf (T U : C.Piece) (h : γ ≠ δ) : Disjoint (T ⊓ γ • U).base (T ⊓ δ • U).base :=
   Set.disjoint_left.2 fun _ ⟨_, a, b⟩ ⟨_, c, d⟩ => Set.disjoint_left.1 (U.disjoint_smul h) b (T.unique c a ▸ d)
 
-theorem exists_image [IsNoetherianRing Y.A] (f : Map Y X) (T : (C.comap f).Piece) :
-    ∃ t : Finset C.Piece, ∀ y γ, (y, γ) ∈ T.pts → ∃ U ∈ t, (f.pt y, γ) ∈ U.pts := by
-  classical
-  obtain ⟨t, l, ht⟩ := T.exists_generic
-  refine ⟨t.attach.image fun p => C.closure (f.pt p.1.1) (f.le_pt.2 (T.mem_Z (l p.2))) p.1.2, fun y γ m => ?_⟩
-  obtain ⟨p, hp, l, e⟩ := ht y γ m
-  exact ⟨_, Finset.mem_image_of_mem _ (t.mem_attach ⟨p, hp⟩), f.pt_mono l, e⟩
-
 end Piece
 
 variable (C)
-
-theorem exists_pieces (h : IsClosed S) (l : S ⊆ C.Z) : ∃ t : Finset C.Piece, ⋃ T ∈ t, T.base = S := by
-  classical
-  obtain ⟨t, ht⟩ := exists_finset_generic h
-  refine ⟨t.attach.image fun x : t => C.closure x.1 (l ((ht x).2 ⟨x, x.2, le_rfl⟩)) 1, ?_⟩
-  rw [Finset.set_biUnion_finset_image]
-  ext y; simp [ht]
 
 theorem exists_skeleton (h : IsClosed S) : ∃ (t : Finset X.Point) (η : X.Point → X.Point), ∀ x ∈ S,
     η x ∈ t ∧ η x ∈ S ∧ η x ≤ x ∧ ∀ y, x ≤ y → ∃ z ∈ t, η x ≤ z ∧ η y ≤ z ∧ z ≤ y := by
@@ -136,19 +104,6 @@ theorem exists_skeleton (h : IsClosed S) : ∃ (t : Finset X.Point) (η : X.Poin
   obtain ⟨z, hz, l⟩ := (hu (η x) (η y) y).1 ⟨(le x hx).trans l, le y hy⟩
   obtain ⟨a, b⟩ := (hu _ _ z).2 ⟨z, hz, le_rfl⟩
   exact ⟨z, Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨_, mem x hx, Finset.mem_biUnion.2 ⟨_, mem y hy, hz⟩⟩), a, b, l⟩
-
-theorem exists_finite_move : ∃ (c : X.Point → Γ) (t : Finset Γ), ∀ x ∈ C.Z, ∀ y, x ≤ y → c x * C.move x y * (c y)⁻¹ ∈ t := by
-  classical
-  obtain ⟨t, η, h⟩ := exists_skeleton (isClosed_zeros C.I)
-  refine ⟨fun x => C.move (η x) x, (t ×ˢ t ×ˢ t).image fun p => C.move p.1 p.2.2 * (C.move p.2.1 p.2.2)⁻¹, fun x hx y l => ?_⟩
-  obtain ⟨xt, xZ, lx, H⟩ := h x hx
-  obtain ⟨yt, yZ, -⟩ := h y (mem_zeros_of_le hx l)
-  obtain ⟨z, zt, a, b, c⟩ := H y l
-  refine Finset.mem_image.2 ⟨(η x, η y, z), by simp [xt, yt, zt], ?_⟩
-  rw [C.move_mul xZ lx l, ← C.move_mul xZ a c]
-  beta_reduce
-  rw [← C.move_mul yZ b c]
-  group
 
 theorem exists_trivial (x : X.Point) : ∃ (s : X.Form) (c : X.Point → Γ), s.val ∈ X.irr ∧ s.val ∉ x.ideal ∧
     ∀ y ∈ C.Z, ∀ z, y ≤ z → s.val ∉ z.ideal → c y * C.move y z = c z := by

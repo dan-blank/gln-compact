@@ -51,7 +51,6 @@ theorem saturated_restrictScalars {Y : Submodule Eᵐᵒᵖ M} (s : Saturated Y)
 
 end
 
-theorem saturated_bot_field : Saturated (⊥ : Submodule (𝒪 E)ᵐᵒᵖ E) := saturated_restrictScalars (Y := ⊥) saturated_bot
 theorem saturated_bot_pi_field : Saturated (⊥ : Submodule (𝒪 E)ᵐᵒᵖ (ι → E)) := saturated_restrictScalars (Y := ⊥) saturated_bot_pi
 
 end QuaternionForms

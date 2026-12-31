@@ -100,9 +100,6 @@ theorem push_mark {e : Controls ℓ → Fin s → ℤ_[ℓ]} (h : Finitary e) :
 theorem push_mark_ne (e : Controls ℓ → Fin s → ℤ_[ℓ]) (h : r ≠ 0) : R.gate (push r j e) • c.mark N n b δ = c.mark N n b δ :=
   c.digit_lemma1 (by simp [coefficient_push_ne h.symm])
 
-theorem linear_mark (g : GL (Fin s) ℤ_[ℓ]) : R.gate (linear 0 n g) • c.mark N n b δ = c.mark N n (b ᵥ* g⁻¹.1) δ :=
-  c.digit_lemma1 fun x => by rw [coefficient_linear, linear_inr]
-
 theorem control_mark (γ) : R.gate (control γ) • c.mark N n b δ = c.mark N n b fun u => δ (pull γ u) := c.digit_lemma1 (by simp)
 
 theorem d2_mark_le (h : Ample N n b) (F : Finitary δ) (F' : Finitary δ') (e : ∀ u, dist (δ u) (δ' u) ≤ ε) :

@@ -163,18 +163,6 @@ theorem exists_projection (field : IsField k) (J : Ideal X.A) : ∃ P : ℕ → 
   exact ((digits l h).monomials (fun i => (L (t i)).toAddMonoidHom) fun _ _ _ a b => ((Digits.const 0).ite ((Digits.monomial a b).map _)).congr fun _ => (term ..).symm).congr
     fun i => by simpa [sub_eq_zero] using kill (t i) (p i - s (f i)) (by simp [inv, ← q])
 
-theorem exists_idempotent (field : IsField k) (J : Ideal X.A) [X.Homog J] : ∃ E : ∀ g, ℕ → Matrix (F.V g) (F.V g) k,
-    (∀ g t p, ∑ q, E g t p q • F.vec g q ∈ J ^ t) ∧ (∀ g t v, ∑ q, v q • F.vec g q ∈ J ^ t → Matrix.vecMul v (E g t) = v) ∧
-      ∀ (I : Type) (u : I → ℕ) g t, ShortDeg u g → Short u t → Digits₂ u fun i => E (g i) (t i) := by
-  obtain ⟨P, mem, fix, digits⟩ := exists_projection field J
-  refine ⟨fun g t => 1 - .of fun p q => F.cov g q (X.O.proj g ((1 - P t) (F.vec g p))), fun g t p => ?_, fun g t v m => ?_, fun I u g t s l => Digits₂.one.sub <| .of fun e p q =>
-    have h := F.vec_digits p (s.comp e); F.cov_digits q (s.comp e) ((h.sub (digits (l.comp e) h)).proj _)⟩
-  · simp only [Matrix.sub_apply, sub_smul, sum_sub_distrib, Matrix.of_apply, F.sum (X.O.proj_mem g _)]
-    simpa [Matrix.one_apply, X.O.proj_of_mem (F.vec_mem g p)] using X.O.proj_mem_of_mem (mem t (F.vec g p)) g
-  · rw [Matrix.vecMul_sub, Matrix.vecMul_one, sub_eq_self]
-    have : (1 - P t) (∑ q, v q • F.vec g q) = 0 := sub_eq_zero.2 (fix t _ m).symm
-    exact funext fun q => by simpa only [map_sum, map_smul, map_zero] using! congrArg (F.cov g q ∘ₗ X.O.proj g) this
-
 theorem exists_left_inverse (field : IsField k) {z : X.Form} (h : z.val ∈ nonZeroDivisors X.A) : ∃ E : ∀ g g', ℕ → Matrix (F.V g') (F.V g) k,
     (∀ g g' (t : ℕ), g + t • z.deg = g' → F.mat g g' (z.val ^ t) * E g g' t = F.mat g g 1) ∧
       ∀ (I : Type) (u : I → ℕ) g g' t, ShortDeg u g → ShortDeg u g' → Short u t → Digits₂ u fun i => E (g i) (g' i) (t i) := by

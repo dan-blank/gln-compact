@@ -19,14 +19,6 @@ instance : Λ.Cont.HasScalars k := .mono inferInstance Λ.C_le_cont
 theorem cont_emb {A : L.Sub ι} (h : c.Alg A) : Λ.Cont (Λ.emb A) := ⟨Λ.K_emb h, by
   simpa [Λ.tr_emb _ h, Function.comp_def] using ((Λ.emb.continuous.comp (c.continuous_tr A)).tendsto 1).comp (tendsto_comap (f := Flow.Seq.lim))⟩
 
-theorem cont_perm (g) (h : Λ.Cont Y) : Λ.Cont (perm g Y) :=
-  ⟨Λ.K_perm g h.1, (((perm g).continuous.tendsto _).comp h.2).congr fun z => (Λ.tr_perm z g h.1).symm⟩
-
-theorem closed_cont : Λ.Cont.Closed := fun ι _ => by
-  have e := LipschitzWith.uniformEquicontinuous (fun z (Y : {Y : L'.Sub ι | Λ.K Y}) => Λ.tr z Y.1) 1 fun z => (Λ.tr z).lipschitzOn.to_restrict
-  convert (Λ.ample_K.closed ι).isClosedMap_subtype_val _ (e.equicontinuous.isClosed_setOfPred_tendsto (l := comap Flow.Seq.lim (𝓝 1)) continuous_subtype_val)
-  exact Set.ext fun Y => ⟨fun h => ⟨⟨Y, h.1⟩, h.2, rfl⟩, fun ⟨Y, h, e⟩ => e ▸ ⟨Y.2, h⟩⟩
-
 theorem continuous_of_cont (h : Λ.Cont (P line)) (b : Bdl (P line)) : Λ.Continuous P :=
   ⟨over_iff.2 ⟨h.1, b⟩, tendsto_cls_push Λ.dilates ((Z.continuous_exp.tendsto' 1 1 Z.exp_one).comp tendsto_comap) h.1 b h.2⟩
 

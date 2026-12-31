@@ -106,14 +106,5 @@ theorem toPow_flow (t) (A : F.Sq.Sub ι) : toPow le far (F.sqScaling.emb t A) = 
 
 variable {n : ℕ} [HasField n] [NeZero n] (x : GenericPoint (matrices L) n)
 
-theorem _root_.FormsAsCovers.Powers.Cover.tendsto_density : Tendsto (fun i => (Far.density (x.pt i).g).log) x.𝒰 (cocompact ℝ) :=
-  (Real.tendsto_log_atTop.comp (Far.tendsto_density.comp ((Far.tendsto_lattice (matrices L)).comp x.tendsto))).mono_right atTop_le_cocompact
-
-theorem toPow_legs {X : F.lin.Sub ι} (m : legField L n (F.incl X)) :
-    G.incl.upow x.𝒰 (toPow le (Cover.tendsto_density x) (F.leg₁ X)) = x.emb (Sht.leg₁ L n (F.incl X)) ∧
-    G.incl.upow x.𝒰 (toPow le (Cover.tendsto_density x) (F.leg₂ X)) = x.emb (Sht.leg₂ L n (F.incl X)) := by
-  have := HasLim.fEmb (X := fun _ : ℕ => SubField.inclusion le X) fun i => G.flow (Far.density (x.pt i).g).log
-  rw [Sht.emb_leg₁ m, Sht.emb_leg₂ m]; simp
-
 end
 end FormsAsCovers.Powers.CoverField

@@ -74,8 +74,6 @@ theorem point_eq : σ.point k A = σ.vars.amb.pow ι ⊓ ((σ.grid.J k σ.F).pow
 end Has
 
 theorem values_le_ambient_pow : σ.values s X ≤ σ.vars.amb.pow ι := inf_le_left
-theorem values_congr (e : ∀ k ∈ s, X k = Y k) : σ.values s X = σ.values s Y :=
-  congrArg (σ.vars.amb.pow ι ⊓ ·) (Finset.inf_congr rfl fun k m => by rw [e k m])
 theorem values_anti (l : t ⊆ s) : σ.values s X ≤ σ.values t X := inf_le_inf_left _ (Finset.inf_mono l)
 theorem values_union : σ.values (s ∪ t) X = σ.values s X ⊓ σ.values t X := by rw [values, Finset.inf_union, inf_inf_distrib_left]; rfl
 

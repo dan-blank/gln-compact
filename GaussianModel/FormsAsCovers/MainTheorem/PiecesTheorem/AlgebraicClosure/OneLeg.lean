@@ -106,10 +106,6 @@ theorem unique (A : F.lin.Sub ι) (x : k X) (inv : ∀ t, rk (ξ (F.flow t A) �
 
 end IsLeg
 
-theorem isLeg_self (F : CoverField L) : IsLeg F.consts (.id F.lin) := ⟨Exact.rich _, F.const.range_self, by
-  rintro _ _ t A _ ⟨C, -, rfl⟩
-  simpa using (F.flow t).rk_eq (A ⊓ F.const C)⟩
-
 theorem exists_point (F : CoverField L) [IsCover F] : ∃ (I : Type) (𝒰 : Ultrafilter I) (_ : Unbounded (𝒰 : Filter I)) (ξ : SitedFieldEmbedding F.lin (FieldUltrapower 𝒰 (Const L))),
     ∀ ⦃ι : Type⦄ [Finite ι] (C : (Const L).Sub ι), ξ (F.const C) = udiag 𝒰 _ C := by
   obtain ⟨Z, N, rfl⟩ := IsCover.out (F := F)

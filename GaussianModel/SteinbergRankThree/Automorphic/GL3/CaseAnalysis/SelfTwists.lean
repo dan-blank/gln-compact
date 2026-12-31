@@ -58,37 +58,4 @@ theorem exists_twist (h : IsChar 1 η) (cube : ∀ g, η g ^ 3 = 1) (c : IsChar 
     linarith [show 0 ≤ ε * (‖(Q.α π p).sum‖ - 1 / 2) ^ 2 by positivity]
   · simp only [e, zero_mul, norm_zero]; positivity
 
-theorem dichotomy [IsTopologicalGroup G] (dense : IsDense frob) (h : Solves frob (fun p => (Q.α π p).sum) η ω Φ n)
-    (orth : ∀ {d} {f : G → ℂ}, IsChar d f → Density (fun p => ((Q.α π p).sum * conj (f (frob p))).re) 0) :
-    ∃ χ σ, IsChar 1 χ ∧ IsTwist (fun p => χ (frob p)) (Q.α π) (Q.α σ) ∧
-      (σ = π ∧ (∃ᶠ p in large, χ (frob p) ≠ 1) ∨ ∀ᶠ p in large, (Q.α σ p).map conj = Q.α σ p) := by
-  have cubes := h.cubes dense (density_square H tame) fun f v => by
-    induction v with
-    | char c => exact orth c
-    | add _ _ a b => exact (a.add b).of_eq (by simp only [map_add, mul_add, Complex.add_re, implies_true]) (by simp)
-    | smul r _ a => exact (a.smul r).of_eq (fun p => by simp; ring) (by simp)
-  obtain ⟨χ, c, ⟨⟨g, m, ne⟩, small⟩ | small⟩ := h.cases cubes
-  · obtain ⟨j, t⟩ := exists_twist H tame twist h.char h.cube c tame small
-    have k : IsChar 1 fun g => χ g * η g ^ j := c.mul (isChar_pow h.char j)
-    refine ⟨_, π, k, t, .inl ⟨rfl, not_eventually.1 fun e => ne (eq_of_re (c.norm_eq g).le ?_)⟩⟩
-    have := dense _ ((Virtual.const 1).sub (.char k)) (fun g => sub_nonneg.2 ((Complex.re_le_norm _).trans (k.norm_eq g).le))
-      ((Density.const 0).congr (e.mono fun p e => by simp [e])) g
-    symm; simpa [m, sub_eq_zero] using this
-  obtain ⟨π', -, -, dual⟩ := H.dual π
-  replace dual := large_prime.mono dual
-  obtain ⟨j, t⟩ := exists_twist (σ := π') H tame twist h.char h.cube (isChar_pow c 2)
-    (by filter_upwards [dual, tame] with p e t; simpa only [e, ← map_multiset_sum, Multiset.forall_mem_map_iff, Complex.norm_conj] using t)
-    fun ε o => by filter_upwards [dual, small ε o] with p e s; rwa [e, ← map_multiset_sum]
-  have k : IsChar 1 fun g => χ g * (η g ^ j) ^ 2 := c.mul (isChar_pow (isChar_pow h.char j) 2)
-  obtain ⟨σ, s⟩ := twist _ k
-  refine ⟨_, σ, k, s, .inr ?_⟩
-  filter_upwards [s, t, dual] with p s t dual
-  have e := congr(($(dual.symm.trans t)).map (conj (χ (frob p) * (η (frob p) ^ j) ^ 2) * ·))
-  simp only [s, Multiset.map_map, Function.comp_def, ← map_mul] at e ⊢
-  refine e.trans (Multiset.map_congr rfl fun z _ => ?_)
-  have a := mul_conj_eq (k.norm_eq (frob p))
-  have b : (η (frob p) ^ j) ^ 3 = 1 := by rw [pow_right_comm, h.cube, one_pow]
-  generalize η (frob p) ^ j = y at a b
-  clear * - a b; grind
-
 end SteinbergRankThree.Full.Cases

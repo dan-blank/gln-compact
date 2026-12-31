@@ -33,48 +33,11 @@ theorem exists_copy_eq (P : G.Power u) (j) :
 theorem copy_mem (P : G.Power u) (j) (m : legFunctions _ n X) : P.emb.range ((P.copy j).emb X) :=
   let ⟨_, e⟩ := exists_copy_eq P j; ⟨_, trivial, (e m).symm⟩
 
-theorem copy_mem_square (h : Receives n F) (P : h.ground.Power u) (j) (m : legFunctions _ n X) : ∃ A : F.Sq.Sub ι, P.emb A = (P.copy j).emb X :=
-  (SitedFieldEmbedding.range_apply _).1 (copy_mem P j m)
-
 theorem exists_dense_eq (p : Dense L n) (m : legFunctions _ n X) : ∃ Y, p.emb X = udiag p.𝒲 _ Y :=
   let ⟨_, e⟩ := exists_shift_eq p.emb (udiag p.𝒲 _) fun _ _ _ => p.legs; ⟨_, e m⟩
 
-omit [Subsingleton (NumberField.InfinitePlace (Fld n))] in
-theorem tower_eq {Y} (e : p.emb X = udiag p.𝒲 _ Y) : ∀ u j, ((G.tower p u).copy j).emb X = (G.tower p u).top.one Y
-  | 0 => (·.elim0)
-  | u + 1 => Fin.cases (show (G.tower p u).top.one.upow p.𝒲 (p.emb X) = udiag _ _ ((G.tower p u).top.one Y) by simp [e])
-      fun j => congrArg (udiag p.𝒲 _ ·) (tower_eq e u j)
-
 variable {P : G.Power u} (c : IsCanonical p)
 include c
-
-omit [Subsingleton (NumberField.InfinitePlace (Fld n))] in
-theorem copy_eq (h : IsPower p P) (j) {Y} (e : p.emb X = udiag p.𝒲 _ Y) : (P.copy j).emb X = P.top.one Y := by
-  have rank : rk X = rk Y := by simpa using congrArg rk e
-  suffices rk Y ≤ rk ((P.copy j).emb X ⊓ P.top.one Y) from dist_le_zero.1 (by simp only [dist_eq_two_mul_excess, excess_eq_rank_sub_rank_inf₂, Emb.rk_eq]; linarith)
-  have same := IsFree.rk_eq (c.isPower G u) h (fun _ => X) Y
-  rw [Canonical.meet, inf_of_le_right (Finset.le_inf fun j _ => (tower_eq e u j).ge), Emb.rk_eq] at same
-  exact same.trans_le (rk_mono (inf_le_inf_right _ (Finset.inf_le (Finset.mem_univ j))))
-
-theorem sameFibre (h : IsPower p P) (i j) : SameFibre (P.copy i).emb (P.copy j).emb := fun _ _ _ m =>
-  let ⟨_, e⟩ := exists_dense_eq p m; (copy_eq c h i e).trans (copy_eq c h j e).symm
-
-theorem isSquare (h : IsPower p P) {i j} (ne : i ≠ j) : Blur.Dense.IsSquare (P.copy i).emb (P.copy j).emb := by
-  refine ⟨sameFibre c h i j, fun C A γ => ?_⟩
-  simp only [excess_eq_rank_sub_rank_inf₂, Emb.rk_eq]
-  refine sub_le_sub_left (le_of_forall_pos_le_add fun ε pos => ?_) _
-  obtain ⟨δ, d, small⟩ := exists_pos_mul_lt pos u
-  obtain ⟨⟨Y, y, a⟩, Z, z, b⟩ := And.intro (c.uniform C) (c.uniform (Sht.act _ (resGL n (global γ)) A))
-  rw [← p.emb.rk_eq (C ⊓ _), Hom.map_inf, ← y, ← z, ← ultralimit_inf]
-  refine ge_of_tendsto ((tendsto_rk_ultralimit ..).add_const ε) ?_
-  filter_upwards [a δ d, b δ d] with ω a b
-  simp only [IsValue, rk_global c] at b
-  refine (rk_mono ?_).trans ((IsFree.le h (ε := δ) (X := fun k => if k = j then C else if k = i then A else ⊤)
-    (Y := fun k => if k = j then Y ω else if k = i then Z ω else ⊤) (fun k => ?_) ⊤).trans (add_le_add (rk_mono ?_) (by simpa using small.le)))
-  · refine le_inf (Finset.le_inf fun k _ => ?_) (by simp)
-    beta_reduce; split_ifs <;> subst_vars <;> simp
-  · beta_reduce; split_ifs; exacts [a, b, fun _ => by simpa using d.le]
-  · exact inf_le_of_left_le (le_inf ((Finset.inf_le (Finset.mem_univ j)).trans (by simp)) ((Finset.inf_le (Finset.mem_univ i)).trans (by simp [ne])))
 
 omit [Subsingleton (NumberField.InfinitePlace (Fld n))] in
 theorem le_rawHull_dense (l : 0 ≤ Λ) {N : Lin.Sub _ Unit} (m : legFunctions _ n N) {N'} (e : p.emb N = udiag p.𝒲 _ N') (A) :

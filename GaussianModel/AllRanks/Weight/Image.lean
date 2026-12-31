@@ -31,10 +31,6 @@ theorem imageBy_le_iff : imageBy j c A ≤ B ↔ ∀ y ∈ A, (fun i => opOver j
 theorem imageBy_mul (c d : E) (B) : imageBy j (c * d) B = imageBy j c (imageBy j d B) := by
   simp only [imageBy, ← graph_opOver]; simp [Op.graph_mul]
 
-theorem imageBy_add_le (h : imageBy j c A ≤ B) (k : imageBy j d A ≤ B) : imageBy j (c + d) A ≤ B := by
-  rw [imageBy_le_iff] at *
-  exact fun y m => by rw [map_add]; exact add_mem (s := B) (h y m) (k y m)
-
 theorem imageBy_sup (c : E) (A B) : imageBy j c (A ⊔ B) = imageBy j c A ⊔ imageBy j c B := by
   refine le_antisymm ((imageBy_le_iff j).2 fun y m => ?_) (sup_le (imageBy_mono j c le_sup_left) (imageBy_mono j c le_sup_right))
   obtain ⟨a, p, b, q, rfl⟩ := mem_sup.1 m

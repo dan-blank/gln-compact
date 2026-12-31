@@ -53,28 +53,4 @@ theorem exists_hom (f : LaurentSeries F →+* R) (s : ∀ (g : Sym) P, f (g • 
 theorem ext_of {φ ψ : Ser F →ₒ R} (h : ∀ P, φ (of P) = ψ (of P)) : φ = ψ := OpHom.ext_dense denseRange_of h
 theorem ext_series {φ ψ : Ser F →ₒ R} (h : ∀ X ∈ series F, φ X = ψ X) : φ = ψ := ext_of fun _ => h _ (of_mem_series _)
 
-theorem exists_series_lies (c : T.Countable) (l : Lies Tᶜ X) {ε : ℝ} (p : 0 < ε) : ∃ Y ∈ series F, Lies Tᶜ Y ∧ ‖X - Y‖ < ε := by
-  obtain ⟨Y, m, d⟩ := exists_series X p
-  obtain ⟨g, e, k⟩ := l.exists_copy c (Nominal.lies Y)
-  exact ⟨_, copy_mem_series m, k, by rwa [← e, ← smul_sub, rank_smul]⟩
-
-theorem exists_hom_lying (c : T.Countable) {i : A →+* Ser F} (j : Injective i) (r : ∀ X, X ∈ range i ↔ X ∈ series F ∧ Lies Tᶜ X) (f : A →+* R)
-    (h : ∀ P x, i P = C x → ‖f P‖ = ‖x‖) : ∃ φ : lying (Ser F) Tᶜ →+* R, (∀ X, ‖φ X‖ = ‖X.1‖) ∧ ∀ X P, i P = X.1 → φ X = f P := by
-  have n := rank_eq_of_constants c j r f h
-  have d : DenseRange (i.codRestrict (lying (Ser F) Tᶜ) fun P => ((r _).1 ⟨P, rfl⟩).2) := Metric.denseRange_iff.2 fun X ε p => by
-    obtain ⟨Y, m, l, d⟩ := exists_series_lies c X.2 p
-    obtain ⟨P, rfl⟩ := (r Y).2 ⟨m, l⟩
-    exact ⟨P, (dist_eq_norm X.1 (i P)).trans_lt d⟩
-  obtain ⟨φ, k, e⟩ := exists_extension d f fun P Q => by rw [n, map_sub, ← dist_eq_norm]; rfl
-  exact ⟨φ, fun X => d.induction_on X (isClosed_eq k.norm continuous_subtype_val.norm) fun P => by rw [e, n]; rfl,
-    fun X P h => (congrArg φ (Subtype.ext h.symm)).trans (e P)⟩
-
-theorem of_lying (S : Set Site) : Injective (of.comp (Formal.map (lying F S).subtype)) ∧
-    ∀ X, X ∈ range (of.comp (Formal.map (lying F S).subtype)) ↔ X ∈ series F ∧ Lies S X := by
-  refine ⟨fun P Q e => by ext n; simpa using congrArg (coeff n) e, fun X => ⟨?_, fun ⟨m, l⟩ => ?_⟩⟩
-  · rintro ⟨P, rfl⟩; exact ⟨of_mem_series _, (lies_iff_coeff (of_mem_series _)).2 fun n => by rw [coeff_of]; exact (P.coeff n).2⟩
-  · rw [lies_iff_coeff m] at l
-    obtain ⟨P, rfl⟩ := m
-    exact ⟨⟨fun n => ⟨P.coeff n, by simpa using l n⟩, P.isPWO_support.mono fun n h e => h (Subtype.ext e)⟩, congrArg of rfl⟩
-
 end GaussianFoundations.Laurent.Ser

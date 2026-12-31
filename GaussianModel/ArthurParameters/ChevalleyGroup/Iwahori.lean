@@ -251,9 +251,6 @@ theorem I_le_parahoric : G.I D ≤ G.parahoric D s := fun g m => by
   exact mul_mem (mul_mem (G.group_mono (F' := D.ge _) (fun _ => D.pow_anti (Int.ceil_le_floor_add_one _)) q) (G.affineRootSL2_mem_parahoric D s _))
     ((G.affTorus_mem_gauge D 0 (by simp)).2 (by simp))
 
-theorem conj_mem_radical {g u} (hg : g ∈ G.I D ⊔ (G.affineRootSL2 D s.aff).range) (hu : u ∈ G.radical D s) : g * u * g⁻¹ ∈ G.radical D s :=
-  G.conj_mem_group (D.ge_acts _) (sup_le (G.I_le_parahoric D s) (by rintro _ ⟨m, rfl⟩; exact G.affineRootSL2_mem_parahoric D s m) hg) hu
-
 theorem affineRootSL2_mem_iwahori_iff {m} : G.affineRootSL2 D s.aff m ∈ G.I D ↔ D.t ∣ m 1 0 := by
   have up (c) := G.proUnipotentIwahori_le D (G.upper_mem_proUnipotentIwahori D s.pos c)
   have level : (if 0 ≤ (-s.aff).root.wt ⬝ᵥ C.reg then 0 else 1) = (-s.aff).level + (1 : ℕ) := by

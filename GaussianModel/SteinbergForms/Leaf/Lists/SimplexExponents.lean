@@ -33,9 +33,6 @@ theorem mem_exponents (p : ∀ i, 0 < d i) {N J} : J ∈ exponents d N ↔ ∑ i
   simp only [exponents, mem_filter, mem_Iic, and_iff_right_iff_imp]
   exact fun h i => Nat.le_floor ((div_le_iff₀ (p i)).1 ((single_le_sum (f := fun i => J i / d i) (fun i _ => div_nonneg (by simp) (p i).le) (mem_univ i)).trans h.le))
 
-theorem exponents_mono (p : ∀ i, d' i ∈ Set.Ioc 0 (d i)) (N) : exponents d' N ⊆ exponents d N := fun J h =>
-  (mem_exponents fun i => (p i).1.trans_le (p i).2).2 <| lt_of_le_of_lt (by gcongr with i; exacts [(p i).1, (p i).2]) ((mem_exponents fun i => (p i).1).1 h)
-
 theorem lower_exponents (p : ∀ i, 0 < d i) (N) : IsLowerSet (exponents d N : Set (ι →₀ ℕ)) := fun I J l h =>
   (mem_exponents p).2 <| lt_of_le_of_lt (by gcongr with i; exacts [(p i).le, l i]) ((mem_exponents p).1 h)
 

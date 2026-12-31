@@ -27,33 +27,4 @@ theorem Tests.isTest {e} {pos : N ≠ 0} (c : (cylinder U pos).Carries e) (int :
   rw [← toGc_conj, mem_cylinder, mem_cylinder]
   exact ⟨fun k => by simpa using conj_core (inv_mem m) k, conj_core m⟩
 
-theorem exists_isTest (f : IsForm a φ) (ne : φ 1 ≠ 0) : ∃ U e, IsTest U e ∧ act e φ 1 ≠ 0 := by
-  obtain ⟨N, pos, level⟩ := f.level
-  obtain ⟨U, int, unit⟩ := exists_wide pos
-  have o := Full.isOpenQuotientMap_toGc
-  obtain ⟨ψ, val⟩ : ∃ ψ : LeafGroup → ℂ, ∀ g, ψ (Full.toGc g) = φ g := ⟨fun u => φ (surjInv o.surjective u).1, fun g => by
-    simpa using f.unseen (x := g⁻¹ * surjInv o.surjective (Full.toGc g)) (by simp [surjInv_eq]) g⟩
-  have cont : Continuous ψ := o.continuous_comp_iff.1 ((f.continuous.comp continuous_subtype_val).congr fun g => (val g).symm)
-  obtain ⟨C, le⟩ : ∃ C, ∀ u, ‖ψ u‖ ≤ C := by simpa only [o.surjective.forall, val, mul_one] using f.exists_bound 1
-  have b : Bounded fun u => (ψ u / φ 1).re := ⟨by fun_prop, C / ‖φ 1‖, fun u => (Complex.abs_re_le_norm _).trans (by grw [norm_div, le])⟩
-  obtain ⟨e, near, c⟩ := (cylinder U pos).exists_carries
-    (((b.1.comp (map_continuous realFactor.incl)).tendsto 1).eventually_const_lt (u := 0) (by simp [show ψ 1 = φ 1 by simpa using val 1, ne]))
-  obtain ⟨i, big⟩ := near.exists_pos b <| by
-    rintro _ ⟨⟨g, m, rfl⟩, lt⟩
-    obtain ⟨r, s, a, e, l, b, rfl⟩ := exists_of_core m
-    refine lt_of_lt_of_eq lt (congrArg (fun z => (z / φ 1).re) ?_)
-    rw [val, ← Full.toGc_toG, proj_toG, map_mul, map_mul G.realPart, e, G.realPart_of_level b, G.realPart_real, mul_one, mul_one, incl_ofD, Full.toGc_toG, val]
-    exact ((level _ _ b).trans (f.fixed.of_pow (h := s) ⟨fun w x => (congrArg (Commute x ·.1) (congrFun e w)).mpr (.one_right x), mem_silent.1 a⟩ (fun _ _ => ⟨1, by simp⟩) _)).symm
-  refine ⟨U, e i, Tests.isTest (c i) int unit, fun z => big.ne' ?_⟩
-  obtain ⟨k, nz, p⟩ := exists_preserving
-  have j : Integrable fun u => e i u * ψ u := (near.1 i).ofReal.mul_bdd cont.aestronglyMeasurable (.of_forall le)
-  have zero : ∫ u, e i u * ψ u = 0 := by
-    simp only [act, one_mul, ← val] at z
-    replace z := (integral_map p.aemeasurable (p.map_eq ▸ j.smul_measure_nnreal.1)).trans z
-    rw [p.map_eq, integral_smul_nnreal_measure, NNReal.smul_def, Complex.real_smul] at z
-    exact (mul_eq_zero.1 z).resolve_left (mod_cast nz)
-  have := integral_re (j.div_const (φ 1))
-  rw [integral_div, zero] at this
-  simpa [mul_div_assoc] using this
-
 end SteinbergForms.Definite

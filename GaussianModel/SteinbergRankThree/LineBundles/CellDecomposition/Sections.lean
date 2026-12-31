@@ -59,11 +59,7 @@ theorem vert_add (a : IsVertical Γ δ) (b : IsVertical Γ ε) : vert Γ (fun g 
 
 theorem vert_sub (a : IsVertical Γ δ) (b : IsVertical Γ ε) : vert Γ (fun g z => δ g z - ε g z) = vert Γ δ - vert Γ ε := by ext <;> simp [a, b, a.sub b]
 
-theorem vert_neg (a : IsVertical Γ δ) : vert Γ (fun g z => -δ g z) = -vert Γ δ := by ext <;> simp [a, a.neg]
-
 theorem vert_int_mul (a : IsVertical Γ δ) (n : ℤ) : vert Γ (fun g z => n * δ g z) = n • vert Γ δ := by ext <;> simp [a, a.int_mul n]
-
-theorem vert_nat_mul (a : IsVertical Γ δ) (n : ℕ) : vert Γ (fun g z => n * δ g z) = n • vert Γ δ := by simpa using vert_int_mul a n
 
 theorem vert_sum {s : Finset α} {δ : α → H → P → ℝ} (h : ∀ a ∈ s, IsVertical Γ (δ a)) : vert Γ (fun g z => ∑ a ∈ s, δ a g z) = ∑ a ∈ s, vert Γ (δ a) := by
   ext <;> simp +contextual [h, IsVertical.sum h]

@@ -40,7 +40,6 @@ variable (h : Y.IsHaar)
 include h
 
 theorem image (φ : R →ₒ R') : (Y.image φ).IsHaar := h
-theorem reframe (f) : (Y.reframe f).IsHaar := fun a b ab => by simpa [ab] using h (by apart : f a ⫫ f b)
 theorem prod (k : Z.IsHaar) : (Y.prod Z).IsHaar := fun _ _ ab => by rw [law_prod ab, h (by apart), k (by apart), prod_haarLaw]
 theorem push {π : G →ₜ* H} (s : Surjective π) : (Y.push π).IsHaar := fun _ _ ab => by simp [h ab, map_haarLaw π s]
 
@@ -50,9 +49,6 @@ theorem prod_push (Z : Cover R H) {π : G × H →ₜ* K} (s : Surjective fun g 
   rw [← map_mul_right_eq_self (haarLaw K) (π (1, y)), ← map_haarLaw (π.comp (.inl G H)) s, Measure.map_map (by fun_prop) (map_continuous _).measurable]
   congr; ext; simp [← map_mul]
 
-theorem apply_ne_zero (ab : a ⫫ b) {B} (o : IsOpen B) (n : B.Nonempty) : Y a b B ≠ 0 := by
-  rw [Ne, eq_zero_iff _ o.measurableSet, h ab]; exact o.measure_ne_zero _ n
-
 theorem law_solution {u} (s : (Y.image φ).Solves u) (a) : (u a).law = haarLaw G := (s.isHaar_iff a).1 h
 
 theorem law_isIso (i : Y.IsIso Y' m) (ab : a ⫫ b) : (m a b).law = haarLaw G := by
@@ -60,22 +56,7 @@ theorem law_isIso (i : Y.IsIso Y' m) (ab : a ⫫ b) : (m a b).law = haarLaw G :=
   obtain ⟨u, j, e⟩ := k.of_isIso i
   exact congr(($e a b).law).trans (Link.haar_ratio ab (h.law_solution j.2 a))
 
-theorem law_isIso' (i : Y'.IsIso Y m) (ab : a ⫫ b) : (m a b).law = haarLaw G := by
-  rw [← inv_inv (m a b), ← Link.inv_apply, inv_def, law_map, h.law_isIso i.inv ab.symm]; exact Measure.map_inv_eq_self _
-
 variable [MulAction G T] [MeasurableSMul₂ G T] [StandardBorelSpace T] [MulAction.IsPretransitive G T] {s : Frame →[Sym] Label R T}
-
-theorem law_section (k : Y.IsSection s) (t : T) (a) : (s a).law = (haarLaw G).map (· • t) := by
-  obtain ⟨f, u, j⟩ := Y.exists_hom
-  obtain ⟨t', -, e⟩ := j.exists_point k
-  obtain ⟨g, rfl⟩ := MulAction.exists_smul_eq G t t'
-  rw [← map_mul_right_eq_self (haarLaw G) g, Measure.map_map (by fun_prop) (by fun_prop)]
-  simpa [h.law_solution j.2, comp_def, mul_smul] using congr(($(e a)).law)
-
-theorem section_ne_zero [TopologicalSpace T] [OpensMeasurableSpace T] [ContinuousSMul G T] (k : Y.IsSection s) {B} (o : IsOpen B) (n : B.Nonempty) :
-    s a B ≠ 0 := by
-  rw [Ne, eq_zero_iff _ o.measurableSet, h.law_section k n.some, Measure.map_apply (by fun_prop) o.measurableSet]
-  exact (o.preimage (by fun_prop)).measure_ne_zero _ ⟨1, by simpa using n.some_mem⟩
 
 end IsHaar
 end Cover

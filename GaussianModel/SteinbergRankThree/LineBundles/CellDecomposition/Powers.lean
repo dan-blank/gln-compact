@@ -150,9 +150,6 @@ theorem _root_.SteinbergRankThree.Lam.IsScalar.scalar_unit [OpensMeasurableSpace
 theorem scalar_one {δ : H → P → ℝ} (k : IsVertical Γ δ) (p) (h : 0 < w) : (one k p).scalar L w = L.only univ := by
   lamination_instances P Γ H; exact ((one k p).isScalar h).scalar_unit.trans (by simp only [one, one_pow]; erw [Jets.mul_one', mul_one])
 
-theorem scalar_const (n) (h : 0 < w) : (const P Γ H n).scalar L w = L.only univ * L.mul fun i _ => (ℓ ^ (-n)) ^ expo w i := by
-  lamination_instances P Γ H; exact ((const P Γ H n).isScalar h).scalar_unit
-
 end Sect
 
 end SteinbergRankThree.Bundles

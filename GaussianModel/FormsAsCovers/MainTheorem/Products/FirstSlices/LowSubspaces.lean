@@ -107,11 +107,6 @@ theorem top (p : 𝒟.Has g) : IsLowSubspace Δ 𝒟 g (steep d) ⊤ 0 := of_sub
 theorem map (h : IsLowSubspace Δ 𝒟 g u I τ) {f : W.Endo e} (op : 𝒟.Op f) (z : e .slow = 0) : IsLowSubspace Δ 𝒟 (g + e) u (f.map I ⊔ 𝒟.bot) τ :=
   (lows_iff_low_weight ((Δ.map op h.1.has z rfl).map ⟨I, h.1⟩)).2 (((lows_iff_low_weight ⟨I, h.1⟩).1 h).map _ (sup_le (c := 𝒟.bot) (fits.fine.map_bot op) le_rfl))
 
-theorem finsetSup {κ : Type} {I : κ → W.Part} (p : 𝒟.Has g) (h : ∀ k, IsLowSubspace Δ 𝒟 g u (I k ⊔ 𝒟.bot) τ) (s : Finset κ) : IsLowSubspace Δ 𝒟 g u (s.sup I ⊔ 𝒟.bot) (#s * τ) := by
-  induction s using Finset.cons_induction with
-  | empty => rw [sup_empty, bot_sup_eq, card_empty, Nat.cast_zero, zero_mul]; exact bot p
-  | cons k s _ ih => rw [sup_cons, sup_sup_distrib_right, card_cons, Nat.cast_succ, add_one_mul, add_comm]; exact (h k).sup ih
-
 theorem near (h : IsLowSubspace Δ 𝒟 g u I τ) (k : 𝒟.Def g J) (m : u ∈ Set.Icc 0 (steep d)) : IsLowSubspace Δ 𝒟 g u J (τ + steep d * price 𝒟 g I J) := ⟨k, fun N n => by
   have sup g (I J N : W.Part) : exc g (I ⊔ N) (J ⊔ N) ≤ exc g I J := (excess_sup_sup_le₂ ..).trans_eq (by rw [excess_self₂, add_zero])
   have : price 𝒟 g (I ⊔ N) (J ⊔ N) ≤ price 𝒟 g I J := by rw [price, 𝒟.span_sup, 𝒟.span_sup]; exact add_le_add (sup ..) (sup ..)

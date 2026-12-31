@@ -193,35 +193,6 @@ theorem exists_weighs [NeZero D] (hr : 0 < r) (s : Finset (Euc (Fin n))) (d : S.
       ⟨V, cV, ((sE.smul 8).add ((h.small C.tiny).smul A)).of_le fun p => (hV p).trans (le_abs_self _)⟩ zero_le_two)).congr fun p => by dsimp; ring
   exact fun ω m l => ⟨key m l, (key ((C.isWeights s).smul (-1) m) (by simpa)).congr (by simp [sub_eq_add_neg])⟩
 
-theorem exists_dom_compact {K : Set (Fin n → 𝔸)} (k : IsCompact K) (z : 0 ∉ K) :
-    ∃ H, ∀ φ : Test (Fin n) ℝ, (∀ v, φ v ≠ 0 → v ∈ K) → (∀ v, |φ v| ≤ 1) → S.Dom H (halves c w φ) := by
-  suffices ∃ (ω : Test (Fin n) ℝ) (H : P → ℝ), (∀ v, ω v ∈ Icc 0 1) ∧ (∀ v ∈ K, ω v = 1) ∧
-      ∀ φ : Test (Fin n) ℝ, (∀ v, |φ v| ≤ 1) → S.Dom H (halves c w (ω.mul φ)) by
-    obtain ⟨ω, H, -, one, d⟩ := this
-    exact ⟨H, fun φ m l => (show ω.mul φ = φ by ext v; have := m v; have := one v; simp only [Test.mul_apply, smul_eq_mul]; grind) ▸ d φ l⟩
-  have small {a b : ℝ} (m : a ∈ Icc 0 1) (l : |b| ≤ 1) : |a * b| ≤ 1 := by grw [abs_mul, l, abs_of_nonneg m.1, m.2, one_mul]
-  refine k.induction_on ⟨0, 0, by simp, by simp, fun φ _ => ?_⟩ (fun s t l ⟨ω, H, a, b, d⟩ => ⟨ω, H, a, fun v m => b v (l m), d⟩)
-    (fun s t ⟨ω, H, a, b, d⟩ ⟨ω', H', a', b', d'⟩ => ⟨ω + ω' - ω.mul ω', H + H', fun v => ?_, ?_, fun φ l => ?_⟩) fun v m => ?_
-  · rw [show (0 : Test (Fin n) ℝ).mul φ = 0 by ext; simp, map_zero]
-    exact .of_dominates IsConvex.zero.dominates_zero (Small.zero.congr (by simp))
-  · have := Icc.one_sub_mem (unitInterval.mul_mem (Icc.one_sub_mem (a v)) (Icc.one_sub_mem (a' v)))
-    convert this using 1; simp; ring
-  · rintro v (m | m) <;> simp [b v, b' v, m]
-  · convert (d φ l).add (d' (φ - ω.mul φ) fun v => by simpa [sub_mul] using small (Icc.one_sub_mem (a v)) (l v)) using 1
-    rw [← map_add]; congr 1; ext; simp; ring
-  obtain ⟨r, hr, D, _, den, C⟩ := h.exists_clouds k
-  have ne : v ≠ 0 := ne_of_mem_of_not_mem m z
-  obtain ⟨χ, pl, one, -⟩ := exists_isPlateau hr ne (den v m) univ_mem
-  obtain ⟨ω, pl', one, sub⟩ := exists_isPlateau hr ne (den v m) one
-  obtain ⟨H, -, W⟩ := h.exists_weighs (D := D) hr {real v} (h.isDiv χ) pl.nonneg
-  refine ⟨_, mem_nhdsWithin_of_mem_nhds one, ω, H, pl'.mem, fun _ => id, fun φ l => ?_⟩
-  obtain ⟨C⟩ := C (D * χ.level * (ω.mul φ).level) (NeZero.ne _)
-  have dχ := (dvd_mul_left χ.level D).mul_right (ω.mul φ).level
-  have d := W C ((dvd_mul_right ..).mul_right _) (by simpa using ⟨χ, pl, dχ, le_rfl⟩) _
-    (C.label_mem (dvd_mul_left ..) (Finset.mem_singleton_self _)) fun p => small (pl'.mem _) (l _)
-  have s := h.small (C.tiny_mul pl dχ (dvd_mul_left ..) fun y z => sub y (left_ne_zero_of_mul z))
-  exact ⟨d.1.of_small (s.congr (by simp)), d.2.of_small (s.neg.congr (by simp))⟩
-
 theorem exists_flatOn {x v χ} (C : ∀ M ≠ 0, Nonempty (AtomFamily c w r D M)) (pl : IsPlateau r D x χ) (one : ∀ᶠ y in 𝓝 v, χ y = 1) :
     ∃ g : Test (Fin n) ℝ, (∀ y, 0 ≤ g y) ∧ g 0 = 0 ∧ g v = 1 ∧ FlatOn S (halves c w g) ((fun p => cutTime (c p) w) - halves c w χ) := by
   obtain ⟨C⟩ := C _ χ.level_ne_zero

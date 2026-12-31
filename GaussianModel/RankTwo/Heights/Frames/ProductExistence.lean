@@ -59,31 +59,6 @@ theorem split (h : Plain ζ δ a s) : ∃ t : Fin 2 → Multiset Member, s = t 0
   refine ⟨![t, t'], rfl, Fin.forall_fin_two.2 ⟨h.part (by linarith) ?_, (add_comm t t' ▸ h).part (by linarith) ?_⟩⟩ <;>
     simp [abs_le] <;> and_intros <;> linarith
 
-theorem exists_part_single {i A} (h : Plain ζ δ (Pi.single i A) s) (d : 0 ≤ δ) (l : σ ∈ Icc 0 A) : ∃ t t', s = t + t' ∧ Plain (ζ + δ) δ (Pi.single i σ) t := by
-  have z := h.nonneg
-  obtain ⟨t, t', rfl, k⟩ : ∃ t t', s = t + t' ∧ |(t.map (·.scale i)).sum - σ| ≤ ζ + δ := by
-    have q : σ ≤ (s.map (·.scale i)).sum + ζ := by have := h.le_sum i; simp at this; linarith [l.2]
-    replace h := h.scale_le
-    induction s using Multiset.induction with
-    | empty => exact ⟨0, 0, rfl, by simp [abs_of_nonneg l.1] at q ⊢; linarith⟩
-    | cons m s ih =>
-      by_cases c : σ ≤ (s.map (·.scale i)).sum + ζ
-      · obtain ⟨t, t', rfl, k⟩ := ih c fun m x => h m (by simp [x])
-        exact ⟨t, m ::ₘ t', by simp, k⟩
-      · have := h m (by simp) i
-        exact ⟨m ::ₘ s, 0, by simp, by simp [abs_le] at q ⊢; constructor <;> linarith⟩
-  refine ⟨t, t', rfl, h.part (by linarith) fun n => ?_⟩
-  obtain rfl | c := eq_or_ne n i
-  · simpa
-  · have := h.sum_le n
-    simp [c, abs_of_nonneg (sum_nn (·.pos n) t)] at this ⊢; linarith [sum_nn (·.pos n) t']
-
-theorem exists_part (h : Plain ζ δ a s) (d : 0 ≤ δ) (l : ∀ i, b i ∈ Icc 0 (a i)) : ∃ t t', s = t + t' ∧ Plain (4 * ζ + 2 * δ) δ b t := by
-  obtain ⟨s, rfl, p⟩ := h.split
-  choose t t' e k using fun i => (p i).exists_part_single d (l i)
-  refine ⟨t 0 + t 1, t' 0 + t' 1, by rw [e, e]; abel, ((k 0).add (k 1)).near fun i => ?_⟩
-  fin_cases i <;> simp <;> linarith
-
 theorem total_le (h : Plain ζ δ a s) (l : 0 ≤ L) (k : ∀ m ∈ s, m.skew ≤ L) : Member.total s ≤ (a 0 + a 1 + 2 * ζ) * (1 + L) :=
   calc _ ≤ (s.map fun m => (m.scale 0 + m.scale 1) * (1 + L)).sum := Multiset.sum_map_le_sum_map _ _ fun m x => by
         have := m.pos 0; have := m.pos 1; unfold Member.size; gcongr; exact k m x

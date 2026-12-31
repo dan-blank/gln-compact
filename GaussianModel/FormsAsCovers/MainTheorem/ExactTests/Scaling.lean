@@ -22,8 +22,6 @@ theorem scalar_add (a b : ℝ) : scalar n (a + b) = scalar n a * scalar n b :=
 
 theorem scalar_neg : scalar n (-L) = (scalar n L)⁻¹ := eq_inv_of_mul_eq_one_left (by simp [← scalar_add])
 
-theorem scalar_comm (x : Frame n) : scalar n L * x = x * scalar n L := Prod.ext (Units.ext (by simp [scalar_val])) (by simp [scalar])
-
 theorem adelic_scalar_comm (g : GL (Fin n) 𝔸) : g * adelic (scalar n L) = adelic (scalar n L) * g := by
   have : (adelic (scalar n L)).1 = (show 𝔸 from (exp (-L / n), 1)) • 1 := Matrix.ext fun i j => by
     rw [adelic_apply, scalar_val]
@@ -82,9 +80,6 @@ theorem scale_chain : (scale L p).chain = look p.chain (scalar n L) := rfl
 theorem scale_det : (scale L p).det = look p.det (scalar (base n) L) := rfl
 
 @[simp] theorem scale_zero : scale 0 p = p := by ext1 <;> simp [scale_chain, scale_det, look]
-
-theorem scale_view : view (scale L p).chain 1 = look (view p.chain 1) (scalar n L) := by
-  rw [← view_toGL, scalar_toGL]; simpa [scale_chain, look] using view_smul (c := p.chain) (g := (adelic (scalar n L))⁻¹) (h := adelic (scalar n L))
 
 @[simp] theorem scale_z : (scale L p).chain.z = p.chain.z := Chain.smul_z ..
 

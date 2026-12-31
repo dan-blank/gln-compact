@@ -78,44 +78,4 @@ theorem Independent.tendsto {z : Fin m → PartialFieldEmb S.V.field Ω} (h : S.
     rw [SitedFieldEmbedding.uprod_ultralimit, ← ulim_const_eq_ultrapowerDiagonal, ← ultralimit_inf] at x
     simpa using (tendsto_rk_ultralimit (hyperfilter ℕ) _).eventually (o.eventually_mem x)
 
-theorem Independent.tendsto_pi {z : Fin m → PartialFieldEmb S.V.field Ω} (h : S.Independent j F z) {C} {y : Fin m → ℕ → E.Sub ι} (c : F C) (f : ∀ a, S.V.field (ulim _ (y a))) :
-    Tendsto (fun t : Fin m → ℕ => rk (C ⊓ .pi fun a => j (y a (t a)))) (Fun.tuples m) (𝓝 (rk (C ⊓ .pi fun a => z a (ulim _ (y a))))) := by
-  have e (X : Fin m → Ω.Sub ι) : .pi X = inter fun a => (X a).comap (.pull (a, ·)) := by ext; simp
-  simpa only [e, Hom.map_comap, ultralimit_comap, PHom.map_comap _ _ (f _)] using
-    h.tendsto (y := fun a n => (y a n).comap (.pull (a, ·))) c fun a => by rw [ultralimit_comap]; exact Class.comap _ (f a)
-
-variable (S) in
-theorem samples_of_independent {Y : (Fun E).Sub ι} (h : S.V.field Y) (e : 0 < ε) :
-    ∀ᶠ m in atTop, ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] {j : SitedFieldEmbedding E Ω} {F} {z : Fin m → _}, S.Independent j F z → Fun.Samples ε (Fun.map j Y) fun a => z a Y := by
-  have := S.isRich_of_surface
-  obtain ⟨δ, d, rfl⟩ : ∃ δ > 0, 2 * (Nat.card ι + 2) * (3 * δ) = ε := ⟨ε / (6 * (Nat.card ι + 2)), by positivity, by field_simp; ring⟩
-  obtain ⟨R, c, oY⟩ := exists_on Y
-  obtain ⟨A, P, f, flat, -, dis, oA, p⟩ := S.exists_presents (f := .id E) (Y := fun _ : Unit => Y) (by simpa) c d
-  obtain ⟨C, p, -⟩ := p ()
-  replace p : Fun.Presents (3 * δ) A C Y := by simpa using p.mono (δ' := 3 * δ) (by linarith)
-  replace oA := On.compl oA dis
-  obtain ⟨a, rfl, r⟩ := Fun.exists_terms c oA
-  have ρ := sub_pos.2 flat.pos
-  filter_upwards [(tendsto_natCast_atTop_atTop.const_mul_atTop (mul_pos (pow_pos d 2) ρ)).eventually_gt_atTop 9] with m l Ω _ _ j F z i
-  have : NeZero m := ⟨fun e => by norm_num [e] at l⟩
-  intro K _ σ X
-  refine FlatAt.samples (a := fun b => z b (ulim _ a)) ⟨ρ, fun b => by rw [(z b).rk_eq f], ?_⟩ (fun b => ⟨?_, by simpa [(z b).rk_eq h] using p.2⟩)
-    ((flat.map j).mono (by linarith)) (p.emb j) c (fun b => (z b).on f oA) (fun b => (z b).on h oY) (SitedFieldEmbedding.on _ oA) (SitedFieldEmbedding.on _ oY) σ X
-  · obtain ⟨U, u, o⟩ := HasLim.exists_on a
-    obtain ⟨G, -, oG, g, test⟩ := exists_hullTest (K := E) (Fin m) rich_top u ((one_le_inv₀ ρ).2 (by simp)) d
-    have le := hullTest_le (N := ⊤) (by simp) (fun b => (z b).on f (on_ultralimit (.of_forall o))) (j.on oG)
-    rw [Emb.rk_eq, g] at le
-    have e (A : Fin m → Ω.Sub Unit) : hullTest (j G) ⊤ A = (rk (j (.tens (⊤ : E.Sub Unit) G)) - rk (j ((Lin.Sub.tens ⊤ G).reindex (.prodComm ..)) ⊓ .pi A)) / rk (j G) := by
-      rw [hullTest, excess_eq_rank_sub_rank_inf₂, ← rk_reindex (e := .prodComm ..) (_ ⊓ kernels A)]; congr 3 <;> ext <;> simp [kernels]
-    refine le_trans (ge_of_tendsto (f := fun t : Fin m → ℕ => hullTest (j G) ⊤ fun b => j (a (t b))) ?_ ((flat.eventually (fun n => (r n).2) d l).mono fun t s => ?_)) le
-    · simp only [e]
-      exact ((i.tendsto_pi ((show j.range ≤ F by simpa using (i 0).le) (j.range_self _)) fun _ => f).const_sub _).div_const _
-    · have := s.3.trans (test (by simp) fun _ => o _)
-      rw [← hullTest_emb j.toEmb] at this
-      simp at this; linarith
-  · have x := S.const_le (SitedFieldEmbedding.range_self _ C)
-    have := (z b).exc_apply_apply x (Class.sup _ (Class.pow _ f) h)
-    rw [(z b).map_sup (Class.pow _ f) h, (z b).map_pow f] at this
-    exact (i b).const C ▸ this.trans_le p.1
-
 end RankTwoForms.Surf

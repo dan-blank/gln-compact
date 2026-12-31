@@ -36,7 +36,6 @@ section
 variable (D E : (Wide L).Div)
 
 theorem integrable_orders : Integrable (orders D) := integrable_of_signed (value_mem _)
-theorem degree_eq₂ : ddeg D = ∫ v, orders D v := rfl
 theorem orders_add : ∀ᵐ v, orders (D + E) v = orders D v + orders E v := value_add (L := L) D E
 theorem orders_smul (t : ℝ) : ∀ᵐ v, orders (t • D) v = t * orders D v := value_smul (L := L) t D
 theorem orders_neg : ∀ᵐ v, orders (-D) v = -orders D v := by simpa only [neg_one_smul ℝ D, neg_one_mul] using orders_smul D (-1)

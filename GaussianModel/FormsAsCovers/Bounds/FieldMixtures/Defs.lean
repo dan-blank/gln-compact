@@ -43,9 +43,6 @@ noncomputable def piece (p : 𝔄 × 𝔄) : X ⟶ cokernel (act ρ p.2) := act 
 variable (𝔄) in
 def fresh : Filter (𝔄 × 𝔄) := ⨅ (S : Set Site) (_ : S.Countable), .principal {p | Lies Sᶜ p}
 
-def JointImageSmall {ι : Type} [Finite ι] (f : ι → 𝔄) (ε : ℝ) : Prop :=
-  ∀ᶠ p in fresh 𝔄, rank (biproduct.desc (fun i => act ρ (f i)) ≫ piece ρ p) ≤ ε * rank (piece ρ p)
-
 def mixed {ι : Type} (ω : ι → End X) (g : Laurent.Sym) : FreeRing (𝔄 ⊕ ι) →+* End X := FreeRing.lift (Sum.elim (fun a => ρ (g • a)) ω)
 
 structure IsWild {ι : Type} (Q : Set Site) (ω : ι → End X) : Prop where
@@ -68,10 +65,6 @@ namespace Letter
 variable {Y : Pads K E} {W : Words K 𝔄} {S : Set Site} {deg : V → Val E → ℝ} (M M' : Letter Y W S deg)
 
 def one (v : V) : 𝔄 := M.act v v 1
-
-def Acts (u v w : V) (s : Y.Lim) (A : 𝔄) (δ ε : ℝ) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] (α β : ι → Y.Lim) (y : Y.Lim),
-  (∀ i, α i ∈ Y.𝒜 (deg v - deg u)) → (∀ i, β i ∈ Y.𝒜 (deg w - deg u)) → ‖y‖ ≤ δ → (∀ i, y ∣ s * α i - β i) →
-    JointImageSmall ρ (fun i => A * M.act u v (α i) - M.act u w (β i)) ε
 
 def natural : Subring (𝔄 × 𝔄) := .closure ({b | b.1 = b.2 ∧ Lies Sᶜ b.1} ∪
   {b | ∃ (g : Laurent.Sym) (v w : V), ∃ s ∈ Y.𝒜 (deg w - deg v), (∀ t ∈ S, g t = t) ∧ b = (g • M.act v w s, g • M'.act v w s)})

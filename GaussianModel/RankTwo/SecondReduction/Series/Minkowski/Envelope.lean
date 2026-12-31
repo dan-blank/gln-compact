@@ -54,9 +54,6 @@ theorem ht_le (p : 0 ≤ V) : ht R ≤ ht C + ddeg V * rk C := by
   have := deg_mono (D := Sum.elim (fun _ => 0) fun _ => V) (D' := fun _ => V) (by simpa using fun _ => p) R
   rw [h.pole, deg_const, rk_graphIso h.toGraphIso] at this; linarith
 
-theorem ht_relImage_le (p : 0 ≤ V) (b : Bdl X) (l : X ≤ C) : ht (R.relImage X) ≤ ht X + ddeg V * rk X :=
-  (h.restrict b l).ht_eq ▸ (h.restrict b l).ht_le p
-
 protected theorem perm (g) : Envelope V (perm g R) (perm g C) (perm g U) :=
   ⟨by simpa using h.hom (perm g).toHom, by simpa using h.bdl, by rw [deg_perm _ _ h.bdl, ht_perm _ h.between.bundle_of_boundedPoles, h.pole],
     by rw [ht_perm _ h.bdl, ht_perm _ h.between.symm.bundle_of_boundedPoles, h.ht_eq]⟩

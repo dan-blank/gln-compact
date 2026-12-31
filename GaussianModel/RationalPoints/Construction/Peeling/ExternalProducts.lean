@@ -37,8 +37,6 @@ theorem times_self : p.times A A = A ⊓ p.hi.pow ι := sup_eq_left.2 (inf_le_in
 theorem times_bot : p.times A ⊥ = A ⊓ p.lo.pow ι := by simp [times]
 theorem times_le (l : Y ≤ A) : p.times A Y ≤ A ⊓ p.hi.pow ι := p.times_self (A := A) ▸ p.times_mono l
 theorem times_eq (l : Y ≤ A) : p.times A Y = (p.lo.pow ι ⊔ Y ⊓ p.hi.pow ι) ⊓ A := by rw [sup_comm, sup_inf_assoc_of_le _ (inf_le_left.trans l), times, inf_comm A]
-theorem sup_times : p.lo.pow ι ⊔ p.times A Y = p.lo.pow ι ⊔ Y ⊓ p.hi.pow ι := by unfold times; order
-
 theorem on_times (l : p.sites ⊆ S) (a : On S A) (y : On S Y) : On S (p.times A Y) := by
   have := On.mono p.on_lo l; have := On.mono p.on_hi l; unfold times; in_class
 

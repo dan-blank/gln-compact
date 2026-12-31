@@ -21,15 +21,6 @@ theorem Twist.exact_cover {B : L.Sub Unit} (m : N.field B) (b w : ℝ) :
   obtain ⟨z, p, h⟩ := O.exists_lift N M l k u
   rw [← h this, ← h m, e, Flow.exp, p]; rfl
 
-theorem Cover.ht_act (m : N.field B) (b : Bdl B) (u) : Bdl (N.act u B) ∧ ht (N.act u B) = Z.exp u * ht B := by
-  obtain ⟨O⟩ := o
-  obtain ⟨Z', M, l, k⟩ := O.exists_cover N
-  obtain ⟨L', _, _, _, ⟨R⟩⟩ := CoversAreCurves.out M
-  obtain ⟨z, p, h⟩ := O.exists_lift N M l k u
-  have := R.curve.bundle_translate_and_height (R.alg (k m)) (R.ext.bdl_iff.2 b) z
-  rw [R.tr_ext (k m), h m, R.ext.bdl_iff, R.ext.ht_eq b, Flow.exp, p] at this
-  exact ⟨this.1, (R.ext.ht_eq this.1).symm.trans this.2⟩
-
 theorem Cover.exists_mem_class_dist_lt (m : N.field B) (e : 0 < ε) : ∃ A, (N.field A ∧ Bdl A) ∧ dist B A < ε := by
   let P := (N.field.toClass ⊓ Bdl).closure
   suffices P B from Metric.mem_closure_iff.1 this ε e
@@ -48,8 +39,5 @@ theorem Cover.exists_mem_class_dist_lt (m : N.field B) (e : 0 < ε) : ∃ A, (N.
     (On.indep_compl o o').base φ.base_ne_bot ?_
   rw [← φ.packs.unpack_pack]
   exact P.unpack (const n) (unit (N.field.toClass.pack (N.act.constants_le n) m))
-
-theorem Twist.exists_finiteHeight (m : N.field B) (e : 0 < ε) : ∃ A, N.field A ∧ dist B A < ε ∧ FiniteHeight fun u => N.act u A :=
-  (N.exists_mem_class_dist_lt m e).imp fun A ⟨⟨a, b⟩, d⟩ => ⟨a, d, ht A, fun u => (N.ht_act a b u).imp_right fun h => (h.trans (mul_comm ..)).le⟩
 
 end RankTwoForms

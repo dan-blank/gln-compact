@@ -49,11 +49,6 @@ theorem mem_multiples_iff_ev (n : q ≠ 0) : y ∈ multiples q ↔ ∀ (p : ℕ)
 theorem ext_ev (h : ∀ (p : ℕ) [Fact p.Prime], ev p y = ev p z) : y = z :=
   sub_eq_zero.1 (eq_zero_of_multiples fun N n => (mem_multiples_iff_ev (by simpa)).2 fun p _ => by simp [h p])
 
-theorem eventually_norm_ev_le (y : 𝔸f) : ∀ᶠ p : ℕ in cofinite, ∀ [Fact p.Prime], ‖ev p y‖ ≤ 1 := by
-  obtain ⟨N, n, h⟩ := exists_denominator y
-  filter_upwards [Nat.cofinite_eq_atTop ▸ eventually_gt_atTop N] with p l _
-  simpa [Padic.norm_natCast_eq_one_iff.2 (Nat.coprime_of_lt_prime n l Fact.out)] using mem_Zhat_iff.1 h p
-
 theorem norm_toPadic (a) : ‖toPadic p a‖ ≤ 1 ↔ ‖a‖ ≤ 1 := (exists_local p).choose_spec.2 a
 
 theorem exists_adele {K : Type} [Field K] [NumberField K] (b : ∀ v : GaussianFoundations.Ideles.Place K, v.adicCompletion K) (h : ∀ᶠ v in cofinite, ‖b v‖ ≤ 1) :
@@ -101,8 +96,6 @@ theorem ev_single_ne (n : ℓ ≠ p) (a) : ev ℓ (single p a) = 0 := ((exists_s
 theorem single_injective : Function.Injective (single p) := Function.LeftInverse.injective (ev_single p)
 
 theorem mul_single (y a) : y * single p a = single p (ev p y * a) := ext_ev fun ℓ _ => by obtain rfl | n := eq_or_ne ℓ p <;> simp [ev_single_ne, *]
-theorem smul_single (q : ℚ) (a) : q • single p a = single p (q * a) := by rw [Algebra.smul_def, mul_single, ev_algebraMap]
-
 variable {p} in
 theorem single_mem_multiples (n : q ≠ 0) {a} : single p a ∈ multiples q ↔ ‖a‖ ≤ ‖(q : ℚ_[p])‖ := (mem_multiples_iff_ev n).trans
   ⟨fun h => ev_single p a ▸ h p, fun h ℓ _ => by
@@ -116,23 +109,5 @@ theorem single_mem_Zhat {a} : single p a ∈ Zhat ↔ ‖a‖ ≤ 1 := by simpa 
   refine continuous_of_tendsto_nhds_zero (single p) (hasBasis_multiples.tendsto_right_iff.2 fun N n => ?_)
   filter_upwards [tendsto_norm_zero.eventually_le_const (norm_pos_iff.2 (Nat.cast_ne_zero (R := ℚ_[p]).2 n))] with a h
   exact (single_mem_multiples (by simpa)).2 (by rwa [Rat.cast_natCast])
-
-theorem isClosedEmbedding_single : IsClosedEmbedding (single p) := Function.LeftInverse.isClosedEmbedding (ev_single p) (continuous_ev p) (continuous_single p)
-
-theorem hasSum_single (y : 𝔸f) : HasSum (fun p : Nat.Primes => single p (ev p y)) y := by
-  refine tendsto_sub_nhds_zero_iff.1 (hasBasis_multiples.tendsto_right_iff.2 fun N n => ?_)
-  have f := eventually_cofinite.1 (Nat.Primes.coe_nat_injective.tendsto_cofinite.eventually (eventually_norm_ev_le ((N : ℚ)⁻¹ • y)))
-  filter_upwards [eventually_ge_atTop f.toFinset] with S l
-  have (P : Nat.Primes) : ‖ev P ((N : ℚ)⁻¹ • (∑ p ∈ S, single p (ev p y) - y))‖ ≤ 1 := by
-    have z (p : Nat.Primes) (n : p ≠ P) : ev P (single p (ev p y)) = 0 := ev_single_ne (Nat.Primes.coe_nat_injective.ne n.symm) _
-    rw [ev_smul, map_sub, map_sum]
-    by_cases m : P ∈ S
-    · rw [Finset.sum_eq_single_of_mem P m fun p _ => z p]; simp
-    · rw [Finset.sum_eq_zero fun p k => z p (ne_of_mem_of_not_mem k m), zero_sub, mul_neg, norm_neg, ← ev_smul]
-      exact by_contra fun k => m (l (f.mem_toFinset.2 fun h => k h))
-  exact (mem_multiples_iff (by simpa)).2 (mem_Zhat_iff.2 fun p _ => this ⟨p, Fact.out⟩)
-
-theorem mem_closure_int (h : y ∈ Zhat) : y ∈ closure (range ((↑) : ℤ → 𝔸f)) :=
-  closure_mono (by rintro _ ⟨m, q, rfl⟩; obtain ⟨k, rfl⟩ := algebraMap_mem_Zhat.1 m; simp) (denseRange_algebraMap.open_subset_closure_inter isOpen_Zhat h)
 
 end Grand.𝔸

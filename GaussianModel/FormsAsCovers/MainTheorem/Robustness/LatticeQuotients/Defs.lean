@@ -214,7 +214,4 @@ end Input
 
 variable (c X)
 
-def HasSheets : Prop := ∀ (m : ℝ≥0) ⦃T a w τ : ℚ⦄ ⦃δ : ℝ⦄, 0 ≤ T → 0 ≤ a → 0 < w → 0 < δ → ∃ K, ∃ η > 0, ∀ 𝓐, ∃ ν > 0, ∀ ⦃N far⦄ (E : Scene c X N far) (D : Input E T m) (j),
-  ∃ (S : D.Sheet) (M : _), S.Alike M ν j 1 a w τ δ K η 𝓐
-
 end FormsAsCovers.Summit.Robustness.Middle

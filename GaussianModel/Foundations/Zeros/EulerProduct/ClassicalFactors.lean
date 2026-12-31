@@ -28,9 +28,6 @@ theorem factorAt_roots {a : ℝ → ℂ} {p : ℕ} {A : Multiset ℂ} {s : ℂ} 
     rw [exp_add, exp_neg, exp_log (sub_ne_zero.2 fun h => by simp [← h] at hz), ← h2, Multiset.map_cons,
       Multiset.prod_cons, mul_inv]
 
-theorem factorAt_one {p : ℕ} {s : ℂ} (hp : p.Prime) (hs : 0 < s.re) : factorAt 1 p s = (1 - (p : ℂ) ^ (-s))⁻¹ := by
-  simpa using factorAt_roots (a := 1) (A := {1}) hp (by simp) (by simp) hs
-
 namespace LFun
 variable {κ s : ℂ}
 
@@ -120,32 +117,5 @@ theorem factorAtInfinity_exp {κ : ℂ} (hκ : 0 ≤ κ.re) : ∃ B : ℂ, ∀ s
     Finset.prod_ne_zero_iff.2 fun j _ => ne_zero_of_re_pos (by simp; positivity)
   rw [mul_assoc, div_mul_div_cancel₀' h2]
   simp only [← mul_div_assoc, ← mul_assoc, ← exp_add]; congr 3; ring
-
-theorem classical_factors {n : ℕ} (k : Fin n → ℂ) (α : ℕ → Fin n → ℂ) (hk : ∀ i, 0 ≤ (k i).re) (hα : ∀ p i, ‖α p i‖ ≤ 1) :
-    ∃ (a : ℝ → ℂ) (B : ℂ), Measurable a ∧ (∀ ξ, ‖a ξ‖ ≤ n) ∧ ∀ s : ℂ, 0 < s.re →
-      factorAtInfinity a s = exp ((s - 1) * B) * ∏ i, Gamma ((s + k i) / 2) / Gamma ((1 + k i) / 2) ∧
-      ∀ p : ℕ, p.Prime → factorAt a p s = ∏ i, (1 - α p i * (p : ℂ) ^ (-s))⁻¹ := by
-  choose B e using fun i => factorAtInfinity_exp (hk i)
-  let f (x : Nat.Primes × ℕ+) := (x.2 : ℕ) * Real.log x.1.1
-  have inj : f.Injective := fun ⟨p, i⟩ ⟨q, j⟩ h => by
-    simp only [f, ← Real.log_pow] at h
-    obtain ⟨h, h'⟩ := p.2.pow_inj' q.2 i.ne_zero j.ne_zero
-      (mod_cast Real.log_injOn_pos (mem_Ioi.2 (pow_pos (Nat.cast_pos.2 p.2.pos) _)) (mem_Ioi.2 (pow_pos (Nat.cast_pos.2 q.2.pos) _)) h)
-    exact Prod.ext (Subtype.ext h) (PNat.eq h')
-  let a := f.extend (fun x => ∑ i, α x.1 i ^ (x.2 : ℕ)) fun ξ => ∑ i, decay (k i) ξ
-  have few : {ξ | ∑ i, decay (k i) ξ ≠ a ξ}.Countable := (countable_range f).mono fun ξ => not_imp_comm.1 fun h => (f.extend_apply' _ (fun ξ => ∑ i, decay (k i) ξ) _ h).symm
-  refine ⟨a, ∑ i, B i, (Finset.measurable_fun_sum _ fun _ _ => measurable_decay).measurable_of_countable_ne few, fun ξ => ?_, fun s hs => ⟨?_, fun p hp => ?_⟩⟩
-  · simp only [a, Function.extend]
-    split_ifs <;> refine (norm_sum_le_of_le _ (n := 1) fun i _ => ?_).trans (by simp)
-    exacts [(norm_pow _ _).trans_le (pow_le_one₀ (norm_nonneg _) (hα _ _)), norm_decay (hk i) ξ]
-  · simp only [Finset.mul_sum, exp_sum, ← Finset.prod_mul_distrib, ← mul_div_assoc, ← e _ s hs, factorAtInfinity_eq]
-    rw [← exp_sum]; congr 1
-    refine (integral_congr_ae ((few.ae_notMem _).mono fun ξ h => ?_)).trans ((integral_finsetSum .univ fun i _ =>
-      dom_k0.integrable_mul measurable_decay (norm_decay (hk i)) hs).trans (Finset.sum_congr rfl fun i _ =>
-      setIntegral_congr_fun measurableSet_Ioi fun ξ h => by simp [decay, abs_of_pos h.out]))
-    simp only [← not_not.1 h, Finset.sum_mul]
-  · rw [factorAt_roots (A := Finset.univ.val.map (α p)) hp (Multiset.forall_mem_map_iff.2 fun i _ => hα p i)
-      (fun j => (inj.extend_apply _ _ (⟨p, hp⟩, j)).trans (by rw [Multiset.map_map]; rfl)) hs, Multiset.map_map, Finset.prod_inv_distrib]
-    rfl
 
 end GaussianFoundations.Zeros

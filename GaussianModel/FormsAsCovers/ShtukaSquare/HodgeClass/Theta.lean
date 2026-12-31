@@ -119,7 +119,4 @@ theorem hasSum_term_zero (z : a ≠ 0) : HasSum (fun j => term n a j 0) 1 := by
   · ext j; simp [term, integral_spread, mul_assoc]; ring
   · exact (inv_mul_cancel₀ (inv_pos.1 (factor_pos z)).ne').symm
 
-theorem hasSum_integral_term (z : a ≠ 0) : HasSum (fun j => ∫ x, term n a j x) 1 := by
-  simpa only [← Test.mirror_apply_zero, mirror_term] using hasSum_term_zero z
-
 end FormsAsCovers.Blur.Hodge

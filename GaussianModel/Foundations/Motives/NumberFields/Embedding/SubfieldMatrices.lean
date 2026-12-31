@@ -8,8 +8,6 @@ variable {K E F : Type} [Field K] [Field E] [Field F] (f : K →+* E)
 
 def under (w : HeightOneSpectrum (𝓞 E)) : HeightOneSpectrum (𝓞 K) := letI := f.toAlgebra; w.under (𝓞 K)
 
-theorem under_comp (g : E →+* F) : under (g.comp f) = under f ∘ under g := rfl
-
 theorem under_surjective : (under f).Surjective := fun v => by
   let _ := f.toAlgebra
   obtain ⟨P, p, h⟩ := (inferInstance : Nonempty (v.asIdeal.primesOver (𝓞 E)))

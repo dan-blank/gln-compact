@@ -144,12 +144,6 @@ theorem onFactor_onFactor (a : ι) (A B) (f : (∀ a, P a) → Cl) : onFactor a 
 
 theorem onFactor_mul (a : ι) (g : P a → Cl) (f : (∀ a, P a) → Cl) : onFactor a (g * ·) f = fun z => g (z a) * f z := by ext; simp [onFactor]
 
-theorem onFactors_single (a : ι) (A) : onFactors (P := P) (update (fun _ f => f) a A) = onFactor a A := funext fun f => by
-  simpa using onFactors_induction (update (fun _ f => f) a A) (fun s g => g = if a ∈ s then onFactor a A f else f) (f := f) (by simp) fun s b n g e => by
-    obtain rfl | h := eq_or_ne b a
-    · simp [e, n]
-    · simp [e, h, h.symm]
-
 theorem onFactors_subst (g : ∀ a, P a → Cl) (φ : ∀ a, P a → P a) (f) :
     onFactors (fun a f z => g a z * f (φ a z)) f = fun z => outer g z * f fun a => φ a (z a) := by
   simpa [outer] using onFactors_induction (fun a f z => g a z * f (φ a z))
@@ -170,10 +164,6 @@ protected theorem onFactor {a : ι} {A : σ → (P a → Cl) → P a → Cl} (h 
 theorem onFactor_outer {a : ι} {A : σ → (P a → Cl) → P a → Cl} (h : IsOper A) :
     ∀ᶠ i in σ.𝒰, ∀ 𝕜 (f : ∀ a, P a → Cl), IsFn 𝕜 (f a) → onFactor a (A i) (outer f) = outer (update f a (A i (f a))) :=
   h.linear.elim fun _ h => h.mono fun _ h _ _ => Lam.onFactor_outer h
-
-theorem onFactor_mul {a : ι} {A : σ → (P a → Cl) → P a → Cl} (h : IsOper A) :
-    ∀ᶠ i in σ.𝒰, ∀ 𝕜 (f g : (∀ a, P a) → Cl), IsFn 𝕜 f → (∀ z y, g (update z a y) = g z) → onFactor a (A i) (g * f) = g * onFactor a (A i) f :=
-  h.linear.elim fun _ h => h.mono fun _ h _ _ _ => onFactor_mul_left h
 
 theorem onFactor_comm {a b : ι} {A : σ → (P a → Cl) → P a → Cl} {B : σ → (P b → Cl) → P b → Cl} (h : IsOper A) (k : IsOper B) (n : a ≠ b) :
     ∀ᶠ i in σ.𝒰, ∀ 𝕜 (f : (∀ a, P a) → Cl), IsFn 𝕜 f → onFactor a (A i) (onFactor b (B i) f) = onFactor b (B i) (onFactor a (A i) f) := by

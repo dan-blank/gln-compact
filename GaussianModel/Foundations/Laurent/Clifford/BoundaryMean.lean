@@ -34,8 +34,6 @@ theorem sum {ι : Type*} (s : Finset ι) {f : ι → Ω → V} (h : ∀ i, S.Nor
   | empty => exact zero
   | cons i s _ k => exact ((h i).add k).congr (by simp)
 
-theorem smul {K : Type*} [NormedField K] [NormedSpace K V] (h : S.NormSqMem f) (c : K) : S.NormSqMem fun x => c • f x := h.of_le ‖c‖ fun _ => norm_smul_le ..
-
 theorem smul_const [NormedSpace ℝ V] {f : Ω → ℝ} (h : S.NormSqMem f) (v : V) : S.NormSqMem fun x => f x • v := h.of_le ‖v‖ fun _ => by rw [norm_smul, mul_comm]
 
 theorem map [NormedSpace ℝ V] [NormedSpace ℝ W] [FiniteDimensional ℝ V] (h : S.NormSqMem f) (l : V →ₗ[ℝ] W) : S.NormSqMem fun x => l (f x) :=
@@ -94,12 +92,6 @@ theorem add (h : M.Zero f) (k : M.Zero g) : M.Zero fun x => f x + g x := fun l =
 
 theorem sub (h : M.Zero f) (k : M.Zero g) : M.Zero fun x => f x - g x := fun l => by simp only [map_sub]; exact sub_mem (h l) (k l)
 
-theorem smul (h : M.Zero f) (c : ℝ) : M.Zero fun x => c • f x := fun l => by simpa using h (c • l)
-
-theorem sum_eq {ι : Type*} [Fintype ι] {f : ι → Ω → ℝ} {v : ι → V} (h : M.Zero fun x => ∑ i, f i x • v i) : ∑ i, M.E (f i) • v i = 0 := by
-  refine (Module.forall_dual_apply_eq_zero_iff ℝ _).1 fun l => Eq.trans ?_ (LinearMap.mem_ker.1 (h l).2)
-  rw [show (fun x => l (∑ i, f i x • v i)) = ∑ i, l (v i) • f i by ext; simp [mul_comm]]
-  simp [mul_comm]
 end
 
 theorem of_le [NormedSpace ℝ X] [FiniteDimensional ℝ X] {f : Ω → V} {g : Ω → W} (a : M.dom.NormSqMem f) (b : M.null.NormSqMem g) {k : Ω → X} (C : ℝ)
@@ -112,48 +104,7 @@ theorem mul_right (a : M.dom.NormSqMem f) (b : M.null.NormSqMem g) : M.Zero fun 
 
 theorem mul_left (a : M.null.NormSqMem f) (b : M.dom.NormSqMem g) : M.Zero fun x => f x * g x := of_le b a 1 fun _ => (norm_mul_le ..).trans_eq (by ring)
 
-theorem congr_mul (h : M.Zero fun x => f x * g x) (a : M.dom.NormSqMem f) (b : M.dom.NormSqMem g) (c : M.null.NormSqMem fun x => f x - f' x)
-    (d : M.null.NormSqMem fun x => g x - g' x) : M.Zero fun x => f' x * g' x :=
-  ((h.sub (mul_right a d)).sub (mul_left c (b.sub d.1))).congr fun _ => by noncomm_ring
-
 end Zero
-
-theorem exists_of (U : Submodule ℝ (Ω → ℝ)) {p : Ω → ℝ} (p0 : 0 ≤ p) (h : ∀ u ∈ U, ¬p ≤ u) : ∃ M : Mean Ω, U ≤ M.null.set ∧ p ∈ M.dom.set ∧ M.E p = 1 := by
-  let W := U ⊔ ℝ ∙ p
-  let D : Submodule ℝ (Ω → ℝ) :=
-    { carrier := {f | ∃ a ∈ W, ∃ b ∈ W, a ≤ f ∧ f ≤ b}
-      zero_mem' := ⟨0, zero_mem _, 0, zero_mem _, le_rfl, le_rfl⟩
-      add_mem' := fun ⟨_, a, _, b, c, d⟩ ⟨_, a', _, b', c', d'⟩ => ⟨_, add_mem a a', _, add_mem b b', add_le_add c c', add_le_add d d'⟩
-      smul_mem' := fun t _ ⟨_, a, _, b, c, d⟩ => (le_total 0 t).elim
-        (fun s => ⟨_, W.smul_mem t a, _, W.smul_mem t b, smul_le_smul_of_nonneg_left c s, smul_le_smul_of_nonneg_left d s⟩)
-        fun s => ⟨_, W.smul_mem t b, _, W.smul_mem t a, smul_le_smul_of_nonpos_left d s, smul_le_smul_of_nonpos_left c s⟩ }
-  have wd : W ≤ D := fun f m => ⟨f, m, f, m, le_rfl, le_rfl⟩
-  have ud : U ≤ D := le_sup_left.trans wd
-  let q : D := ⟨p, wd (Submodule.mem_sup_right (Submodule.mem_span_singleton_self p))⟩
-  have q0 : q ≠ 0 := fun e => h 0 (zero_mem _) (congrArg Subtype.val e).le
-  let K : PointedCone ℝ D :=
-    { carrier := {f | ∃ u ∈ U, u ≤ f.1}
-      zero_mem' := ⟨0, zero_mem _, le_rfl⟩
-      add_mem' := fun ⟨_, a, c⟩ ⟨_, b, d⟩ => ⟨_, add_mem a b, add_le_add c d⟩
-      smul_mem' := fun t _ ⟨_, a, c⟩ => ⟨_, U.smul_mem t.1 a, smul_le_smul_of_nonneg_left c t.2⟩ }
-  obtain ⟨g, e, n⟩ := riesz_extension K (LinearPMap.mkSpanSingleton q (1 : ℝ) q0)
-    (by
-      rintro ⟨_, m⟩ ⟨u, a, l⟩
-      obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 m
-      rw [LinearPMap.mkSpanSingleton'_apply]
-      by_contra! s
-      have s : t < 0 := by simpa using s
-      exact h _ (U.smul_mem t⁻¹ a) (by simpa [s.ne, q] using smul_le_smul_of_nonpos_left l (inv_nonpos.2 s.le)))
-    (by
-      rintro ⟨f, a, m, b, mb, l, lb⟩
-      obtain ⟨u, mu, _, k, rfl⟩ := Submodule.mem_sup.1 m
-      obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 k
-      exact ⟨⟨-t • q, Submodule.mem_span_singleton.2 ⟨_, rfl⟩⟩, u, mu, fun x => by have := l x; simp [q] at this ⊢; linarith⟩)
-  obtain ⟨E, rfl⟩ := g.exists_extend
-  refine ⟨⟨⟨D, fun ⟨_, _, b, m, _, l⟩ c d => ⟨0, zero_mem _, b, m, c, le_trans d l⟩⟩, E, fun m l => n ⟨_, m⟩ ⟨0, zero_mem _, l⟩⟩,
-    fun u m => ⟨ud m, le_antisymm ?_ (n ⟨u, ud m⟩ ⟨u, m, le_rfl⟩)⟩, q.2, ?_⟩
-  · simpa using n ⟨-u, ud (neg_mem m)⟩ ⟨-u, neg_mem m, le_rfl⟩
-  · exact (e ⟨q, Submodule.mem_span_singleton_self q⟩).trans (LinearPMap.mkSpanSingleton'_apply_self ..)
 
 end Mean
 end GaussianFoundations.Laurent.Clifford

@@ -16,10 +16,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] {Z : GaussianFound
 variable (L n) in
 abbrev ordinary : Place (Fld n) → L.Div := RayClassTheory.primeDiv (matrices L) (embeddingInAlgebraicClosure₂ n)
 
-theorem exists_arith_classFields : ∃ (L : Lin) (_ : World L) (_ : Arith L), ∀ n [HasField n], HasClassFields (thetaCode L) (ordinary L n) :=
-  have ⟨O⟩ : Nonempty SteinbergRankThree.Origin := inferInstance
-  ⟨O.L, _, ⟨O.τ, O.W, O.codes.Θ, O.codes.primes_eq, O.separating, O.dvd⟩, fun _ _ => hasClassFields_ground O.codes _⟩
-
 variable (L) in
 theorem exists_number (𝔭) : ∃ a : (Fld n)ˣ, ∃ c > (0 : ℝ), -(matrices L).size (embeddingInAlgebraicClosure₂ n a) ⊔ 0 = c • ordinary L n 𝔭 := by
   obtain ⟨a, z, h⟩ := Limit.exists_mem_iff_eq 𝔭

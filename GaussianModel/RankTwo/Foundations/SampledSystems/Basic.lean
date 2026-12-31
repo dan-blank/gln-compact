@@ -34,7 +34,6 @@ variable (N A) [HasLim A]
 end
 
 theorem mean_rank : w X.rank = w.share X.kernel X.source := rfl
-theorem deficit_eq (Λ : ℝ) : X.deficit w Λ = w.deficit Λ X.source X.kernel := rfl
 theorem rank_eq : X.rank z = X.size - rk (X.kernel z) := excess_of_ge₂ (X.kernel_le z)
 @[simp] theorem rank_nonneg : 0 ≤ X.rank z := exc_nonneg ..
 @[simp] theorem size_nonneg : 0 ≤ X.size := rk_nonneg _
@@ -74,7 +73,6 @@ theorem hull_le_size (Λ : ℝ) : X.hull w Λ ≤ X.size := w.hull_le_rk ..
 theorem hull_le_mul (Λ : ℝ) : X.hull w Λ ≤ Λ * w X.rank := w.hull_le_mul ..
 @[gcongr] theorem hull_mono (p : Λ ≤ Λ') : X.hull w Λ ≤ X.hull w Λ' := w.hull_mono_left _ p le_rfl
 @[gcongr] theorem deficit_mono (p : Λ ≤ Λ') (l : 0 ≤ Λ := by positivity) : X.deficit w Λ ≤ X.deficit w Λ' := w.deficit_mono p fun _ => le_rfl
-theorem concaveOn_hull : ConcaveOn ℝ Set.univ (X.hull w) := w.concaveOn_hull ..
 @[fun_prop] theorem continuous_hull : Continuous (X.hull w) := w.continuous_hull ..
 @[simp] theorem hull_one (l : 0 ≤ Λ := by positivity) : (1 : Samp K P).hull w Λ = min 1 (Λ * w.mass) := by simp [one_def, l]
 
@@ -94,9 +92,6 @@ theorem map_sampled_of_le [HasLim A] (h : ∀ z, A z ≤ N) : (sampledSystem₂ 
   rw [map, rank_sampledSystem, excess_of_ge₂ (x.mono (X.kernel_le z)), x.rk_eq, x.rk_eq, rank_eq, size]
 
 theorem hull_map_le (l : 0 ≤ Λ := by positivity) : (X.map x).hull w Λ ≤ X.hull w Λ := (hull_sampled _ _ w).trans_le (w.hull_spec_le x.toSpec _ _)
-
-theorem deficit_le_map (l : 0 ≤ Λ := by positivity) : X.deficit w Λ ≤ (X.map x).deficit w Λ := by
-  simp only [deficit, rank_map]; linarith [X.hull_map_le w x l]
 
 @[simp] theorem map_map (y : Galois.Point K' K'') : (X.map x).map y = X.map (y.comp x) := map_sampled_of_le y fun z => x.mono (X.kernel_le z)
 
@@ -135,7 +130,6 @@ instance : HasLim fun z => X.kernel (e z) := .comp X.kernel e
 
 @[simp] theorem size_comp : (X.comp e).size = X.size := size_sampled ..
 @[simp] theorem rank_comp (z) : (X.comp e).rank z = X.rank (e z) := rank_sampledSystem ..
-theorem hull_comp (w : Weight Q) (l : 0 ≤ Λ := by positivity) : (X.comp e).hull w Λ = X.hull (w.map e) Λ := hull_sampled _ _ w
 @[simp] theorem comp_id : X.comp id = X := X.sampled_source_kernel
 @[simp] theorem comp_comp {R : Type} (f : R → Q) : (X.comp e).comp f = X.comp fun z => e (f z) := comp_sampled ..
 @[simp] theorem one_comp : (1 : Samp K P).comp e = 1 := comp_sampled ..

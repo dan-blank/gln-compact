@@ -15,11 +15,6 @@ def point (ℓ : ℕ) (s : ℂ) (n : ℤ) : ℂ := s + (n * (2 * π / Real.log �
 
 theorem point_im (n : ℤ) : (point ℓ s n).im = s.im + n * (2 * π / Real.log ℓ) := by rw [point, add_im, mul_I_im, ofReal_re]
 
-theorem one_sub_point (n : ℤ) : 1 - point ℓ s n = point ℓ (1 - s) (-n) := by
-  simp only [point]
-  push_cast
-  ring
-
 theorem cpow_eq_exp (h : p.Prime) (s : ℂ) : (p : ℂ) ^ s = exp (Real.log p * s) := by
   rw [cpow_def_of_ne_zero (mod_cast h.ne_zero), natCast_log]
 
@@ -83,53 +78,5 @@ theorem hasOrder_gamma (h : ℓ.Prime) (μ s : ℂ) : ∀ᶠ n in cofinite, HasO
       obtain ⟨k, e⟩ := Gammaℝ_eq_zero_iff.1 e
       exact ne (eq_neg_of_add_eq_zero_left (by simpa using congr(im $e))))
   simpa using this.inv
-
-structure Reflects (ℓ m : ℕ) (L : ℂ → ℂ) (c : ℂ) : Prop where
-  norm : ‖c‖ = 1 / √ℓ ^ m
-  order (s : ℂ) : s.re < 0 → ∀ᶠ n in cofinite,
-    meromorphicOrderAt L (point ℓ s n) = meromorphicOrderAt L (1 - point ℓ s n) + (if c * ℓ ^ (-s) = 1 then 1 else 0 : ℤ)
-
-theorem re_of_zero (h : ℓ.Prime) (r : ‖c‖ = 1 / √ℓ ^ m) (e : c * ℓ ^ (-s) = 1) : s.re = -m / 2 := by
-  have pos : (0 : ℝ) < ℓ := mod_cast h.pos
-  have e := congr(Real.log ‖$e‖)
-  rw [norm_mul, r, norm_natCast_cpow_of_pos h.pos, Real.log_mul (by positivity) (by positivity), Real.log_rpow pos, one_div,
-    Real.log_inv, Real.log_pow, Real.log_sqrt pos.le, norm_one, Real.log_one, neg_re] at e
-  exact mul_right_cancel₀ h.log_pos.ne' (by linear_combination -e)
-
-theorem exists_zero (h : ℓ.Prime) (r : ‖c‖ = 1 / √ℓ ^ m) : ∃ s : ℂ, c * ℓ ^ (-s) = 1 := by
-  have pos : (0 : ℝ) < ℓ := mod_cast h.pos
-  have z : c ≠ 0 := norm_pos_iff.1 (by rw [r]; positivity)
-  exact ⟨log c / Real.log ℓ, by rw [cpow_neg, cpow_eq_exp h, mul_div_cancel₀ _ (ofReal_ne_zero.2 h.log_pos.ne'), exp_log z, mul_inv_cancel₀ z]⟩
-
-theorem meromorphic_zeta : Meromorphic riemannZeta := fun s =>
-  MeromorphicAt.congr (f := fun s => (s - 1)⁻¹ * riemannZeta₁ s) (.mul (by fun_prop) (differentiable_riemannZeta₁.analyticAt s).meromorphicAt)
-    (((eventually_cofinite_ne 1).filter_mono (nhdsNE_le_cofinite s)).mono fun _ n => (riemannZeta_eq_inv_sub_mul n).symm)
-
-theorem zeta_ne_zero (k : s.re < 0) (i : s.im ≠ 0) : riemannZeta s ≠ 0 := fun e =>
-  riemannZeta_ne_zero_of_one_lt_re (s := 1 - s) (by simp; linarith) (by
-    rw [riemannZeta_one_sub (fun n e => i (by simp [e])) fun e => i (by simp [e]), e, mul_zero])
-
-theorem isPower_zero (h : N ≠ 0) (a : ℕ → ℂ) : IsPower N a 0 fun s => riemannZeta s * ∏ p ∈ N.primeFactors, (1 - (p : ℂ) ^ (-s)) := by
-  refine ⟨fun s => (meromorphic_zeta s).mul (.fun_prod fun p m =>
-    (analyticAt_const.sub (analyticAt_cpow (Nat.prime_of_mem_primeFactors m) s)).meromorphicAt), 1, fun s k => ?_⟩
-  have z := (hasProd_subtype_iff_mulIndicator (s := {p : ℕ | p.Prime}) (f := fun p : ℕ => (1 - (p : ℂ) ^ (-s))⁻¹)).1
-    (riemannZeta_eulerProduct_hasProd k)
-  have b := hasProd_subtype_iff_mulIndicator.1 (N.primeFactors.hasProd fun p : ℕ => 1 - (p : ℂ) ^ (-s))
-  refine (hasProd_subtype_iff_mulIndicator (s := {p : ℕ | p.Prime ∧ ¬p ∣ N}) (f := symmetricFactor a 0 s)).2 ((z.mul b).congr_fun fun p => ?_)
-  by_cases q : p.Prime
-  · have : 1 - (p : ℂ) ^ (-s) ≠ 0 := fun e => (norm_cpow_lt q k.le).ne (by simp [← sub_eq_zero.1 e])
-    by_cases d : p ∣ N <;> simp [Set.mulIndicator, q, d, h, this, symmetricFactor_eq]
-  · simp [Set.mulIndicator, q]
-
-theorem reflects_zero (h : ℓ.Prime) (N : ℕ) : Reflects ℓ 0 (fun s => riemannZeta s * ∏ p ∈ N.primeFactors, (1 - (p : ℂ) ^ (-s))) 1 := by
-  have ne {p : ℕ} {s : ℂ} (q : p.Prime) (k : s.re ≠ 0) : (p : ℂ) ^ (-s) ≠ 1 := fun e => norm_cpow_ne_one q k (by simp [e])
-  have o {s : ℂ} (k : s.re ≠ 0) (l : s.re ≠ 1) (z : riemannZeta s ≠ 0) :=
-    (HasOrder.zero (analyticOn_riemannZeta s fun e => l congr(re $e)) z).mul (.prod (T := N.primeFactors) (F := fun p s => 1 - (p : ℂ) ^ (-s))
-      fun p m => have q := Nat.prime_of_mem_primeFactors m; .zero (analyticAt_const.sub (analyticAt_cpow q s)) (sub_ne_zero.2 (ne q k).symm))
-  refine ⟨by simp, fun s k => (eventually_im_ne h s 0).mono fun n i => ?_⟩
-  have a : (point ℓ s n).re < 0 := by simpa
-  have b : 1 < (1 - point ℓ s n).re := by simp; linarith
-  rw [(o a.ne (by linarith) (zeta_ne_zero a i)).eq, (o (by linarith) b.ne' (riemannZeta_ne_zero_of_one_lt_re b)).eq]
-  simp [ne h k.ne]
 
 end Maass.Further.Relation

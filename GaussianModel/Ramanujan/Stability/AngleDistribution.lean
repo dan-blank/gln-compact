@@ -122,9 +122,6 @@ theorem mass_mul_cos_le (h : σ.Between (θ - w) (θ + w) E) (l : w ≤ π) : σ
 
 theorem isZero_of_ae (h : ∀ᵐ _ ∂σ.meas E, False) : IsZero E := σ.meas_eq_zero.1 (by simpa using h)
 
-theorem above_of_ae (h : ∀ᵐ t ∂σ.meas E, θ < t) : σ.above θ E := isZero_lo.1 <| σ.isZero_of_ae <| by
-  filter_upwards [ae_mono (σ.meas_lo_le θ E) h, σ.ae_of_below (σ.below_lo θ E)] with t p q using q.not_gt p
-
 theorem below_of_forall_gt (h : ∀ a > θ, σ.below a E) : σ.below θ E := by
   rw [← isZero_hi]; by_contra n
   obtain ⟨z, t, ⟨p, q⟩, e⟩ := σ.proj_sector ((h (θ + π / 2) (by angles)).between_hi θ) n
@@ -161,17 +158,6 @@ theorem meas_lo (h : σ.meas E {θ} = 0) : σ.meas (σ.lo θ E) = (σ.meas E).re
 
 theorem meas_hi (h : σ.meas E {θ} = 0) : σ.meas (σ.hi θ E) = (σ.meas E).restrict (Ioi θ) :=
   (σ.meas_hi_mem θ E).1.antisymm' (Measure.restrict_congr_set (Ioi_ae_eq_Ici' h) ▸ (σ.meas_hi_mem θ E).2)
-
-theorem Z_lo (h : σ.meas E {θ} = 0) : σ.Z (σ.lo θ E) = ∫ t in Iic θ, Complex.exp (t * Complex.I) ∂σ.meas E := by rw [Z_eq_integral, σ.meas_lo h]
-
-private theorem mass_mem {s t : Set ℝ} (h : σ.meas A ∈ Icc ((σ.meas E).restrict s) ((σ.meas E).restrict t)) :
-    σ.mass A ∈ Icc ((σ.meas E).real s) ((σ.meas E).real t) := by
-  rw [← meas_real_univ]
-  exact ⟨ENNReal.toReal_mono (measure_ne_top _ _) (by simpa using h.1 univ), ENNReal.toReal_mono (measure_ne_top _ _) (by simpa using h.2 univ)⟩
-
-theorem mass_lo_mem (θ : ℝ) (E : D) : σ.mass (σ.lo θ E) ∈ Icc ((σ.meas E).real (Iio θ)) ((σ.meas E).real (Iic θ)) := mass_mem σ (σ.meas_lo_mem θ E)
-
-theorem mass_hi_mem (θ : ℝ) (E : D) : σ.mass (σ.hi θ E) ∈ Icc ((σ.meas E).real (Ioi θ)) ((σ.meas E).real (Ici θ)) := mass_mem σ (σ.meas_hi_mem θ E)
 
 theorem meas_map {F : D → D'} {z : ℂ} (h : ∀ ⦃θ A E B⦄, σ.Cuts θ A E B → τ.Cuts (θ + a) (F A) (F E) (F B)) (k : ∀ E, τ.Z (F E) = z * σ.Z E) (E : D) :
     τ.meas (F E) = ‖z‖₊ • (σ.meas E).map (· + a) := τ.meas_unique fun θ => by

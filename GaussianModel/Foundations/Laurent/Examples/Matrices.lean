@@ -49,13 +49,6 @@ def scalarMatrix : K →+* FiniteSiteMatrices K := (onSites ∅).comp (algebraMa
 
 @[simp] theorem smul_scalarMatrix (g : Sym) (c : K) : g • scalarMatrix c = scalarMatrix c := (exists_onSites ∅ _).choose_spec.1.fixed (by simp)
 
-theorem matrix_algebraic (x : FiniteSiteMatrices K) : ∃ P : Polynomial K, P ≠ 0 ∧ P.eval₂ scalarMatrix x = 0 := by
-  obtain ⟨S, m, rfl⟩ := onSites_surjective x
-  obtain ⟨P, o, e⟩ := IsIntegral.of_finite K m
-  have : scalarMatrix = (onSites S).comp (algebraMap K _) := RingHom.ext fun c => Op.ext fun f => funext fun η =>
-    (onSites_apply ..).trans (.trans (by simp [updateFinset_restrict]) (onSites_apply ..).symm)
-  exact ⟨P, o.ne_zero, by rw [this, ← P.hom_eval₂, e, map_zero]⟩
-
 theorem matrix_rank_add {e f : FiniteSiteMatrices K} (i : e * e = e) (j : f * f = f) (p : e * f = 0) (q : f * e = 0) : ‖e + f‖ = ‖e‖ + ‖f‖ := by
   have : e.range ⊓ f.range = ⊥ := bot_unique fun v ⟨a, b⟩ => unit_fun_eq.2 <| by
     rw [← (Op.mem_range_idem i).1 a, ← (Op.mem_range_idem j).1 b, ← Op.mul_apply, p]; rfl
@@ -144,40 +137,5 @@ def preField : PreField (Germs K) := have t := tendsto_germRank (K := K); {
 
 variable (K) in
 abbrev Matrices : Type := (preField K).Completion
-
-def ofSeq : (ℕ → FiniteSiteMatrices K) →+* Matrices K := (preField K).of.comp (Germ.coeRingHom _)
-
-theorem ofSeq_smul (g : Sym) (x : ℕ → FiniteSiteMatrices K) : ofSeq (g • x) = g • ofSeq x := (preField K).of_smul g x
-theorem rank_ofSeq (x : ℕ → FiniteSiteMatrices K) : ‖ofSeq x‖ = germRank (x : Germs K) := (preField K).rank_of x
-
-def ofNumbers : (ℕ → K) →+* Scalar (Matrices K) := (ofSeq.comp (scalarMatrix.compLeft ℕ)).codRestrict (lying _ ∅) fun _ =>
-  Lies.of_fixed fun g => (ofSeq_smul ..).symm.trans (congrArg _ (funext fun _ => smul_scalarMatrix g _))
-
-theorem mem_range_of_near [IsAlgClosed K] {F : Type} [OpField F] {d : FiniteSiteMatrices K →+* F} {ω : K →+* Scalar F} (c : (algebraMap _ F).comp ω = d.comp scalarMatrix)
-    (x r) (h : ‖d x - algebraMap _ F r‖ < 1) : ∃ c, ω c = r := by
-  obtain ⟨P, z, e⟩ := matrix_algebraic x
-  refine (IsAlgClosed.splits P).mem_range_of_isRoot z (by_contra fun n => h.not_ge ?_)
-  obtain ⟨Q, f⟩ := (P.map ω).X_sub_C_dvd_sub_C_eval (a := r)
-  have : (P.map ω).aeval (d x) = 0 := by rw [Polynomial.aeval_def, P.eval₂_map, c, ← P.hom_eval₂, e, map_zero]
-  apply_fun (‖·.aeval (d x)‖) at f
-  simp only [map_sub, map_mul, this, zero_sub, norm_neg, Polynomial.aeval_C, Polynomial.aeval_X, rank_scalar n] at f
-  exact f.trans_le (rank_mul_le_left ..)
-
-theorem ofNumbers_surjective [IsAlgClosed K] : Surjective (ofNumbers (K := K)) := fun s => by
-  obtain ⟨d, ω, c, a, b⟩ : ∃ (d : FiniteSiteMatrices K →+* Matrices K) (ω : K →+* Scalar (Matrices K)), (algebraMap _ _).comp ω = d.comp scalarMatrix ∧
-      (∀ (g : Sym) x, d (g • x) = g • d x) ∧ ∀ x, ‖d x‖ = ‖x‖ :=
-    ⟨ofSeq.comp (Pi.constRingHom ..), ofNumbers.comp (Pi.constRingHom ..), rfl, fun g x => ofSeq_smul g fun _ => x,
-      fun x => (rank_ofSeq fun _ => x).trans (germRank_eq tendsto_const_nhds)⟩
-  have dense : DenseRange (ofSeq (K := K)) := (preField K).denseRange_of.mono (Set.range_subset_iff.2 fun x => x.inductionOn fun x => ⟨x, rfl⟩)
-  obtain ⟨j, e⟩ := OpHom.exists_extension dense ofSeq_smul ((UltraPower.mk 𝒰).comp (d.compLeft ℕ)) (fun g x => by simp [RingHom.compLeft, comp_def, a])
-    fun x => by rw [rank_ofSeq, germRank_eq]; simpa [b] using UltraPower.tendsto_rank 𝒰 (d.compLeft ℕ x)
-  obtain ⟨r, q⟩ := UltraPower.mkScalar_surjective 𝒰 (j.scalar s)
-  obtain ⟨x, l⟩ := dense.exists_dist_lt (algebraMap _ _ s) one_pos
-  rw [dist_comm, dist_eq_norm, ← j.rank_map, map_sub, e, ← j.algebraMap_scalar, ← q, UltraPower.algebraMap_mkScalar, RingHom.comp_apply, ← map_sub] at l
-  choose! f k using mem_range_of_near c
-  refine ⟨fun i => f (x i) (r i), j.scalar.injective (Subtype.ext ((e _).trans ?_))⟩
-  rw [← q]
-  exact UltraPower.mk_congr 𝒰 (((UltraPower.tendsto_rank 𝒰 _).eventually_lt_const l).mono fun i h =>
-    congr($c _).symm.trans (congrArg (algebraMap _ _) (k (x i) (r i) h)))
 
 end GaussianFoundations.Laurent.Example

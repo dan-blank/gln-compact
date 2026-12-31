@@ -127,8 +127,4 @@ theorem mem_overLeg_iff {g} : g ∈ G.overLeg (base n) ↔ ∃ c, artin G c = g 
   obtain ⟨c, e⟩ := (receives_class L n).exists_class G m
   exact ⟨c, eq_of_second G (by simp [G.Z.mem_ker.1 g.2, mem_normOne.1 c.2]) fun _ _ X => by rw [e, emb_shift]⟩
 
-theorem commute_overLeg {a b} (x : a ∈ G.overLeg (base n)) (y : b ∈ G.overLeg (base n)) : Commute a b := by
-  obtain ⟨⟨c, x⟩, d, y⟩ := And.intro ((mem_overLeg_iff G).1 x) ((mem_overLeg_iff G).1 y)
-  exact Subtype.ext (show Commute a.1 b.1 from x ▸ y ▸ (Commute.all c d).map _)
-
 end FormsAsCovers.Cover.ClassField

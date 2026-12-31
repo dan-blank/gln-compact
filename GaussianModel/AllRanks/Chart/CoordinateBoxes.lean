@@ -91,11 +91,6 @@ theorem hasCompactSupport : HasCompactSupport b.ω :=
   let β : ContDiffBump x := ⟨radius n R / 2, radius n R, half_pos (radius_pos h.pos), half_lt_self (radius_pos h.pos)⟩
   ⟨R, x, β, h, β.contDiff, fun _ => β.nonneg, fun z => (mem_ball_iff_norm.1 (β.support_eq.le z)).le⟩
 
-theorem about_eq_one (h : x.HeightLE R) (l : ‖y - x‖ ≤ radius n R / 2) : (about h).ω y = 1 :=
-  ContDiffBump.one_of_mem_closedBall _ (mem_closedBall_iff_norm.2 l)
-
-theorem about_le_one (h : x.HeightLE R) (y) : (about h).ω y ≤ 1 := ContDiffBump.le_one _
-
 def slack : ℝ := 1 + (400 * (n + 1) * b.height ^ 2)⁻¹
 
 theorem one_le_slack : 1 ≤ b.slack := le_add_of_nonneg_right (by positivity)

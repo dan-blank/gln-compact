@@ -13,16 +13,6 @@ def Fun.value (Ω : Lin) [Tensor Ω] (a : Fin m) : SitedFieldEmbedding (Fun Ω) 
 
 @[simp] theorem Fun.value_const (a : Fin m) (X : Ω.Sub ι) : value Ω a (const Ω X) = udiag _ Ω X := by rw [← ulim_const_eq_ultrapowerDiagonal, value_ultralimit, ulim_const_eq_ultrapowerDiagonal]
 
-theorem Fun.mean_pow_eq_mean_mean_pow (a : Fin m) (φ : (Fin m → ℕ) → ℕ → ℝ) (h : ∀ t t', (∀ b > a, t b = t' b) → φ t = φ t') :
-    (mean.pow m fun t => φ t (t a)) = mean fun n => mean.pow m (φ · n) := by
-  induction m with
-  | zero => exact a.elim0
-  | succ m ih =>
-    obtain ⟨ψ, e⟩ : ∃ ψ : (Fin m → ℕ) → _, ∀ n t, φ (Fin.cons n t) = ψ t := ⟨_, fun n t => h _ (Fin.cons 0 t) (Fin.cases (by simp) (by simp))⟩
-    induction a using Fin.cases with
-    | zero => simp [Weight.pow_succ_apply, e]
-    | succ a => simpa [Weight.pow_succ_apply, e] using ih a ψ fun t t' q => by simpa [e] using h (Fin.cons 0 t) (Fin.cons 0 t') (Fin.cases (by simp) (by simpa))
-
 namespace Surf
 variable [Complete E] [Complete Ω] [Complete Ω'] {S : Surf E} {j : SitedFieldEmbedding E Ω} {j' : SitedFieldEmbedding E Ω'} {F : SubField Ω} {F' : SubField Ω'}
 
@@ -89,28 +79,6 @@ theorem extend [Finite α] (h : S.Independent j F z) (h' : S.Independent j' F' z
       (c' (SubField.sup_right (le_iSup₂ (f := fun b (_ : b ∈ s) => (z b).range) b m ((z b).range_self y)))).trans (f b m y)⟩⟩
 
 end Independent
-
-variable (S j) in
-theorem independent_value (m) :
-    S.Independent ((udiag (Fun.tuples m) Ω).comp j) (udiag _ Ω).range fun a : Fin m => ((Fun.value Ω a).comp (Fun.map j)).toPartialFieldEmb _ := by
-  have le : ((udiag (Fun.tuples m) Ω).comp j).range ≤ (udiag _ Ω).range := (SitedFieldEmbedding.range_le _).2 fun _ _ X => SitedFieldEmbedding.range_self _ (j X)
-  refine Independent.comp (α := (Fin m)ᵒᵈ) (z := fun a => ((Fun.value Ω a.ofDual).comp (Fun.map j)).toPartialFieldEmb _) (OrderDual.forall.2 fun a => ?_) le OrderDual.toDual.injective
-  let π (t : Fin m → ℕ) (b : {b // a < b}) := t b
-  have t : Tendsto π (Fun.tuples m) ((Fun.tuples m).map π) := tendsto_map
-  let e := FieldUltraproduct.reindex (fun _ => Ω) t
-  refine Generic.mono (F := e.range) ⟨(SitedFieldEmbedding.range_le _).2 fun _ _ X => ⟨ulim _ fun _ => j X, trivial, (FieldUltraproduct.reindex_ultralimit ..).trans (by simp)⟩, ?_⟩ (le.trans le_sup_left)
-    (sup_le ((SitedFieldEmbedding.range_le _).2 fun _ _ X => ⟨ulim _ fun _ => X, trivial, (FieldUltraproduct.reindex_ultralimit ..).trans (by simp)⟩) (iSup₂_le fun b p => (PartialFieldEmb.range_le _).2 fun _ _ Y _ => ?_))
-  · rintro ι _ _ Y ⟨C, -, rfl⟩ -
-    obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y
-    obtain ⟨x, _, rfl⟩ := exists_ultralimit_eq C
-    change rk (e _ ⊓ Fun.value Ω a (Fun.map j _)) = rk (Fun.const _ (e _) ⊓ _)
-    simp only [e, FieldUltraproduct.reindex_ultralimit, SitedFieldEmbedding.uprod_ultralimit, Fun.value_ultralimit, SitedFieldEmbedding.comp_apply, ← ulim_const_eq_ultrapowerDiagonal, ← ultralimit_inf]
-    have r (X : (Fin m → ℕ) → Ω.Sub ι) := rk_ultralimit_eq (Fun.tendsto_pow (Bdd.rk X))
-    rw [r, ← ultrafilterLimitMean_eq (tendsto_rk_ultralimit ..)]
-    simp only [r]
-    exact Fun.mean_pow_eq_mean_mean_pow a (fun t n => rk (x (π t) ⊓ j (y n))) fun t t' h => by rw [show π t = π t' from funext fun b => h b b.2]
-  · obtain ⟨y, _, rfl⟩ := exists_ultralimit_eq Y
-    exact ⟨ulim _ fun t => j (y (t ⟨b.ofDual, p⟩)), trivial, (FieldUltraproduct.reindex_ultralimit ..).trans (show _ = Fun.value Ω _ (Fun.map j _) by simp [π])⟩
 
 end Surf
 end RankTwoForms

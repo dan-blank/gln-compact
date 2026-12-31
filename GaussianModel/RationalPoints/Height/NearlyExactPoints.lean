@@ -23,9 +23,6 @@ structure LPoint.Exact (P : LPoint X L) : Prop where
 
 variable [Ground k] {P : I → LPoint X L} {e e' : I → ℝ} {E : X → Submodule k (ι → k)} {F : X → Submodule k (κ → k)}
 
-theorem LPoint.Exact.nearExact {P : LPoint X L} (h : P.Exact) : NearExact (fun _ : Unit => P) fun _ => 0 :=
-  ⟨fun _ => h.bdl, fun _ => le_rfl, fun f _ _ a b c => ⟨0, by simp [h.loss_eq f a b c]⟩⟩
-
 namespace NearExact
 
 theorem comp (h : NearExact P e) (u : J → I) : NearExact (fun j => P (u j)) fun j => e (u j) :=
@@ -58,7 +55,5 @@ theorem of_seq (h : ∀ u : ℕ → I, NearExact (fun n => P (u n)) fun n => e (
   exact (hu _).not_ge ((hC ⌈C⌉₊).trans (mul_le_mul_of_nonneg_right (Nat.le_ceil C) ((h (u ·)).nonneg _)))
 
 end NearExact
-
-theorem LPoint.Exact.map {P : LPoint X L} (h : P.Exact) {φ : X → Y} (m : Morphism φ) : (P.map φ).Exact := (h.nearExact.map m).exact (i := ()) rfl
 
 end GaussianFoundations.Points

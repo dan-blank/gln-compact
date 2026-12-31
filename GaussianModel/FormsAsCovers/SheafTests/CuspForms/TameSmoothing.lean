@@ -49,21 +49,6 @@ open ComplexConjugate in
 theorem IsTame.conjugate (t : IsTame N φ) : IsTame N fun g => conj (φ g) :=
   ⟨by simp only [t.1, implies_true], fun h m g => by rw [t.2 h m], by simpa only [IsLip, ← map_sub, Complex.norm_conj] using t.3, t.4.conjugate⟩
 
-theorem IsTame.of_contDiff (left : ∀ γ g, φ (global γ * g) = φ g) (level : ∀ h ∈ Spectrum.principal k N E, ∀ g, φ (g * h) = φ g) (d : Decays φ)
-    (s : ∀ g, ∃ F : (Fin k → Fin k → mixedSpace E) → ℂ, ∀ a, ContDiffAt ℝ 1 F (Matrix.of.symm a.1) ∧ φ (g * archGL a) = F (Matrix.of.symm a.1)) :
-    IsTame N φ := by
-  refine ⟨left, level, fun g => ?_, d⟩
-  obtain ⟨F, s⟩ := s (g⁻¹ * archGL (compArch g))
-  let l := (Matrix.ofLinearEquiv ℝ (m := Fin k) (n := Fin k) (α := mixedSpace E)).symm.toLinearMap.toContinuousLinearMap
-  refine isLip_smooth (F := fun a => F (l (Ring.inverse ((compArch g).1 * a)))) (fun a => ?_) fun a => ?_
-  · refine ContDiffAt.comp (g := F) a.1 ?_ (l.contDiff.contDiffAt.comp a.1
-      (ContDiffAt.comp (f := ((compArch g).1 * ·)) a.1 (contDiffAt_ringInverse ℝ (compArch g * a)) (contDiffAt_const.mul contDiffAt_id)))
-    simp only [← Units.val_mul, Ring.inverse_unit]
-    exact (s (compArch g * a)⁻¹).1
-  · rw [← Units.val_mul, Ring.inverse_unit]
-    refine .trans (congrArg φ ?_) (s (compArch g * a)⁻¹).2
-    exact GA.ext (by simp) (by simp)
-
 variable {V : Set (GA k E)} {β : GA k E → ℝ}
 
 theorem exists_kernel (m : V ∈ 𝓝 1) : ∃ N ≠ 0, ∃ β : GA k E → ℝ, Continuous β ∧ 0 ≤ β ∧ β 1 ≠ 0 ∧ (∀ g, β g ≠ 0 → g ∈ V) ∧
@@ -100,35 +85,5 @@ theorem decays_conv (d : Decays φ) (c : Continuous φ) (b : IsBump V β) (v : I
   rw [← le_div_iff₀' (by positivity), ← sub_zero (conv β φ g)]
   refine b.norm_sub_le c.locallyIntegrable fun h m => ?_
   grw [sub_zero, le_div_iff₀' (by positivity), l g h m, mul_pow, mul_assoc, d]
-
-theorem exists_tame {S α g} (c : IsForm S α φ) (ne : φ g ≠ 0) : ∃ N ≠ 0, ∃ ψ, IsForm S α ψ ∧ IsTame N ψ ∧ ψ g ≠ 0 := by
-  obtain ⟨φ, c, d, one⟩ := c.exists_decays_at ne
-  obtain ⟨V, m, near⟩ := Bounded.exists_conv_near c.continuous g one_half_pos
-  obtain ⟨W, m, sub, w⟩ := local_compact_nhds (inter_mem m ((isOpen_unitsOff (S := ∅)).mem_nhds (one_mem _)))
-  obtain ⟨N, ne, β, cont, pos, nz, supp, level, lip⟩ := exists_kernel m
-  have b := IsKernel.isBump ⟨cont, .intro w fun g => not_imp_comm.1 (supp g)⟩ pos nz supp
-  generalize (∫ h, β h ∂Measure.haar)⁻¹ = r at b
-  have form := c.conv b (sub.trans Set.inter_subset_right)
-  refine ⟨N, ne, _, form, ⟨form.left, fun h m g => by simp only [Bounded.conv_mul, level _ (inv_mem m)], fun g C cpt => ?_,
-    decays_conv d c.continuous b w⟩, fun z => ?_⟩
-  · have K : IsCompact (((g * archGL ·) '' C)⁻¹ * W) := (cpt.image (continuous_archGL.const_mul g)).inv.mul w
-    obtain ⟨R, le⟩ := K.exists_bound_of_continuousOn (f := fun h => (compArch h).1) (Units.continuous_val.comp continuous_compArch).continuousOn
-    obtain ⟨B, bd⟩ := c.bounded
-    have i (y) := c.continuous.locallyIntegrable (μ := .haar) |>.integrable_smul_left_of_hasCompactSupport (b.translate y).1 (b.translate y).2
-    refine ⟨|r| * ‖(compArch g).1‖ * |R| * B * Measure.haar.real (((g * archGL ·) '' C)⁻¹ * W), fun a p a' q => ?_⟩
-    beta_reduce
-    rw [Bounded.conv_eq, Bounded.conv_eq, inv_inv, inv_inv, ← integral_sub (i _) (i _),
-      ← setIntegral_eq_integral_of_forall_compl_eq_zero (s := ((g * archGL ·) '' C)⁻¹ * W) fun h o => ?_]
-    · refine (norm_setIntegral_le_of_norm_le_const (C := |r| * (‖(compArch g).1‖ * ‖a.1 - a'.1‖ * |R|) * B) K.measure_lt_top fun h m => ?_).trans_eq (by ring)
-      rw [← sub_smul, ← mul_sub, _root_.norm_smul, Real.norm_eq_abs, abs_mul]
-      gcongr
-      · refine (lip _ _ (by simp)).trans ?_
-        simpa [mul_sub, sub_mul] using norm_mul_le_of_le (norm_mul_le (compArch g).1 (a.1 - a'.1)) ((le h m).trans (le_abs_self R))
-      · exact bd h
-    · have {a} (p : a ∈ C) : β (g * archGL a * h) = 0 :=
-        by_contra fun z => o ⟨_, Set.inv_mem_inv.2 ⟨a, p, rfl⟩, _, supp _ z, inv_mul_cancel_left ..⟩
-      rw [this p, this q, sub_self]
-  · have := near _ ⟨b.1, b.2, b.3, fun h z => (sub (b.4 h z)).1⟩
-    norm_num [z, one] at this
 
 end FormsAsCovers.Tests.Cusp

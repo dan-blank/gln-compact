@@ -33,31 +33,6 @@ structure Forget (c : Curve L Z) where
 
 variable [Finite Z.ker]
 
-theorem nonempty_forget (c : Curve L Z) : Nonempty (Forget c) := by
-  classical
-  have ne z : c.A z ≠ ⊥ := fun e => by
-    have k := congrArg (c.tr (Z.real 1) ·) e
-    simp only [Curve.tr_code, c.tr_const (Class.bot _)] at k
-    simpa using congrArg Z.pos (c.injective (k.trans e.symm))
-  have all (s : Finset Z.ker) : ∃ B : L.Sub Unit, c.Alg B ∧ Bdl B ∧ B ≠ ⊥ ∧ ∀ P : Class L, P.IsCopyClosedClass → P B → ∀ g ∈ s, P (c.A g) := by
-    induction s using Finset.induction with
-    | empty => exact ⟨_, c.alg_code 1, c.bdl 1, ne 1, by simp⟩
-    | insert g s _ ih =>
-      obtain ⟨B, a, b, n, h⟩ := ih
-      obtain ⟨π, i⟩ := exists_indep B (c.A g)
-      have n' : perm π (c.A g) ≠ ⊥ := by rw [Ne, ← rk_eq_zero, Emb.rk_eq, rk_eq_zero]; exact ne g
-      have both {P : Class L} (k : P.IsCopyClosedClass) (m : P (B ⊓ perm π (c.A g))) : P B ∧ P (c.A g) :=
-        ⟨k.of_inf_pow i n' (by simpa), by simpa using k.perm π⁻¹ (k.of_inf_pow i.symm n (by simpa [inf_comm]))⟩
-      refine ⟨B ⊓ perm π (c.A g), c.Alg.inf a (by simp), Bdl.inf b (Invariant.bdl_perm π (c.bdl _)), ?_, fun P k m =>
-        (Finset.forall_mem_insert ..).2 ⟨(both k m).2, h P k (both k m).1⟩⟩
-      rw [Ne, ← rk_eq_zero, i.rk_inf]
-      exact mul_ne_zero (rk_eq_zero.not.2 n) (rk_eq_zero.not.2 n')
-  have := Fintype.ofFinite Z.ker
-  obtain ⟨B, a, b, -, h⟩ := all .univ
-  obtain ⟨S, n, o⟩ := exists_on_of_continuous (continuous_const (X := ℝ) (y := B))
-  obtain ⟨π, d⟩ := Site.exists_disjoint n c.σ.countable
-  exact ⟨perm π B, by simpa, Invariant.bdl_perm π b, On.compl (On.image (o 0) π) d, fun k m g => h _ k (by simpa using k.perm π⁻¹ m) g (by simp)⟩
-
 theorem real_pure {c : Curve L Z} {y : c.Point} (n : y.Normal) : volume {v | ∃ s, y.Pure v (up Z s)} ≠ 0 := fun h => by
   refine (isOpen_axis (Z := Z)).measure_ne_zero volume ⟨_, up_mem 1⟩ ?_
   rw [← n.preserving.measure_preimage isOpen_axis.nullMeasurableSet, withDensity_apply_eq_zero y.measurable_unit.ennreal_ofReal]
@@ -66,8 +41,6 @@ theorem real_pure {c : Curve L Z} {y : c.Point} (n : y.Normal) : volume {v | ∃
 
 namespace Forget
 variable {c : Curve L Z} (b : Forget c) {X Y : L.Sub ι} {φ φ' ψ : Flow.line → ℝ} {J : L.Place → ℝ}
-
-theorem alg_copy (g z) : c.Alg (perm g (c.tr z b.B)) := c.alg_perm.2 (c.alg_tr z b.alg)
 
 def seed : Seed c := ⟨b.B, b.alg, b.bdl, b.off, fun u u' e =>
   let τ (u : Z) : PartialFieldEmb (⟨c.Alg, c.closed_alg, fun _ _ => c.alg_perm.2⟩ : SubField L) L := ⟨c.tr u, fun g _ _ => c.tr_perm _ g _⟩

@@ -7,11 +7,6 @@ noncomputable section
 namespace RamanujanBound.Variety
 variable {k : Type} [CommRing k] {X : Variety k} (p : ℕ) [hp : Fact p.Prime] [CharDvd k p] {I : Ideal X.A}
 
-theorem RegularAlong.flatOn_frobenius [X.Projective] [FFinite k p] (h : X.RegularAlong I) (n : ℕ) : (X.frobenius p n).FlatOn (X.zeros I) :=
-  Map.flatOn_of_stalks fun x hx => by
-    convert (RingHom.flat_algebraMap_iff.2 (inferInstance : Module.Flat X.A x.Ring)).comp (x.flat_frob p (h x hx) n) using 1
-    ext; simp
-
 instance finite_push_frobenius [X.Projective] [FFinite k p] (n : ℕ) (M : X.Mod) [Module.Finite X.A M] :
     Module.Finite X.A ((X.frobenius p n).push M) := by
   have {Y : Variety k} (f : Map Y X) (N : Y.Mod) [Module.Finite Y.A N] (F : f.ring.Finite) (i : Function.Injective f.deg) :

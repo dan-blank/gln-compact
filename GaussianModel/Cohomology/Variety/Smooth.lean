@@ -51,10 +51,6 @@ theorem PureDim.of_exists (h : ∀ x : X.Point, ∃ y ≤ x, y.dim = d) : X.Pure
   have ⟨_, l, e⟩ := h x
   m.eq_of_le l ▸ e
 
-theorem PureDim.dim_eq [n : Nonempty X.Point] (h : X.PureDim d) : X.dim = d :=
-  have ⟨y, _, e⟩ := h.exists_le n.some
-  (dim_le_iff.2 h.dim_le).antisymm (e ▸ y.dim_le)
-
 variable (X) in
 theorem pureDim_of_integral [X.Integral] : X.PureDim X.dim := .of_exists fun x => ⟨_, generic_le x, dim_generic⟩
 

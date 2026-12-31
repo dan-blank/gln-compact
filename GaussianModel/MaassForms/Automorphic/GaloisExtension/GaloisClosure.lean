@@ -34,11 +34,6 @@ theorem constants_le : constants L ≤ Ω.field := Θ.constants_le.trans Ω.gal.
 
 variable [Integers.Large L]
 
-theorem exists_flow [IsTopologicalGroup G] [CompactSpace G] [T2Space G] : ∃ β, Ω.IsFlow β := by
-  obtain ⟨β, theta, h, -⟩ := (fieldOfIntegers.2 L Θ).2.2.1.automorphisms Ω.gal Ω.closed
-  exact ⟨fun s => ⟨β s, s, fun m => ((h _ _ m).2.2 s).1, fun n => ((h _ _ (Ω.constants_le n)).2.2 s).2.1 n, theta s⟩, fun _ => rfl,
-    fun s t _ m => ((h _ _ m).2.2 s).2.2.1 t, fun s g _ m => ((h _ _ m).2.2 s).2.2.2 g⟩
-
 theorem le (M : Cover Θ Z) : M.field ≤ Ω.field := Ω.closed.le M.galExt.isGaloisExt
 
 namespace Aut
@@ -57,12 +52,6 @@ variable {M}
 
 theorem act_res (m : M.field X) : M.act (σ.res M) X = σ.out X := (σ.exists_res M).choose_spec.2 m
 
-theorem act_mul_res (m : M.field X) (τ : Ω.Aut) : M.act (σ.res M * τ.res M) X = τ.out (σ.out X) := by
-  rw [M.act.mul_apply _ _ m, τ.act_res (M.act.mem _ m), σ.act_res m]
-
-theorem map_res {N : Cover Θ Z'} {f} (r : Legs.Restricts N M f) : f (σ.res N) = σ.res M :=
-  Legs.eq_of_act_eq M (by simp [r.pos_eq]) fun _ _ _ m => by rw [r.act_eq _ m, σ.act_res m, σ.act_res (r.le m)]
-
 end Aut
 
 variable [CompactSpace G] (M : Cover Θ Z)
@@ -75,22 +64,8 @@ theorem exists_hom : ∃ f : G →ₜ* Z, (∀ g, f g = (Ω.aut g).res M) ∧ Se
 
 def res : G →ₜ* Z := (Ω.exists_hom M).choose
 
-theorem res_apply (g) : Ω.res M g = (Ω.aut g).res M := (Ω.exists_hom M).choose_spec.1 g
-
-theorem range_res : Set.range (Ω.res M) = Z.ker := (Ω.exists_hom M).choose_spec.2
-
 variable {Ω} {β : ℝ → Ω.Aut} (h : Ω.IsFlow β)
 include h
-
-omit [CompactSpace G] in
-theorem IsFlow.res_add (s t) : (β (s + t)).res M = (β s).res M * (β t).res M :=
-  Legs.eq_of_act_eq M (by simp [h.pos]) fun _ _ _ m => by rw [Aut.act_res _ m, Aut.act_mul_res _ m, h.add _ _ (Ω.le M m)]
-
-theorem IsFlow.commute (t) (z : Z) : Commute ((β t).res M) z := by
-  obtain ⟨g, e⟩ := (Ω.range_res M).ge (show (Z.real (Z.pos z))⁻¹ * z ∈ Z.ker by simp)
-  rw [← mul_inv_cancel_left (Z.real (Z.pos z)) z, ← e, res_apply]
-  exact .mul_right (Z.real_comm ..).symm <| Legs.eq_of_act_eq M (by simp) fun _ _ _ m => by
-    rw [Aut.act_mul_res _ m, Aut.act_mul_res _ m]; exact (h.comm t g (Ω.le M m)).symm
 
 end Closure
 end Maass.LargestGaloisExtension.Space

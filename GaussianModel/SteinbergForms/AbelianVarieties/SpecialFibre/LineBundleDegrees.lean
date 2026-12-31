@@ -151,16 +151,6 @@ theorem le_of_states (a : X.Regular S) (b : X.Regular S') (h : ∀ d : X.State, 
   rw [pow_mul, pow_mul, mul_nsmul, add_nsmul]
   exact e.trans (.mul (.refl _) (.of_le ((pow_le_pow_left' (X.mul_le m' m') k).trans (X.pow_le (m'.add m') z))))
 
-theorem IsAsymptoticallyLeClass.states (h : X.IsAsymptoticallyLeClass S S') (a : X.Regular S) (b : X.Regular S') (d : X.State) : d S ≤ d S' := by
-  obtain ⟨H, m, -⟩ := a.2
-  by_contra! l
-  obtain ⟨j, l⟩ := exists_lt_nsmul (sub_pos.2 l) (d (X.Θ H))
-  obtain ⟨k, z, e⟩ := h H m j
-  have := d.mono ((a.pow j).pow k) (((b.pow j).pow k).mul (X.regular (m.nsmul z))) e
-  simp only [d.mul ((b.pow j).pow _) (X.regular (m.nsmul z)), d.pow, a, b, a.pow, b.pow, d.Θ_nsmul m z, ← mul_add] at this
-  have := le_of_mul_le_mul_left this (Nat.cast_pos.2 z)
-  rw [nsmul_eq_mul] at l; linarith
-
 theorem Regular.exists_bound (a : X.Regular S) (h : A.Ample Λ H) : ∃ C : ℝ, ∀ d : X.State, d S ≤ C * d (X.Θ H) :=
   let ⟨k, b, z⟩ := ((a.eventually h).and (Filter.eventually_gt_atTop 0)).exists
   ⟨k, fun d => d.Θ_nsmul h z ▸ d.mono a (X.regular (h.nsmul z)) b⟩

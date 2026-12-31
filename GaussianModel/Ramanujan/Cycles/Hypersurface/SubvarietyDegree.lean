@@ -170,9 +170,5 @@ theorem Hom.against_pull [D.Smooth] (f : D.Hom C) [f.Linear] (h : f.Embeds) {y :
   rw [against, LinearMap.comp_apply, ← Hom.pull_comp, degreeOn_pull _ (h.comp (Map.embeds_cut _)) ((D.hom _).mem_Z.2 (by simpa using hy))]
   simp
 
-theorem against_generic [X.Integral] [IsDomain X.A] (h : X.generic ∈ C.Z) : C.against ρ X.generic = C.degreeOn ρ X.generic :=
-  LinearMap.ext fun t => by
-    simpa [Hom.pull_id] using ((Hom.id C).degreeOn_pull (fun g => ⟨g, rfl, fun b m => ⟨b, m, rfl⟩⟩) h t).symm
-
 end Covering
 end RamanujanBound.Variety

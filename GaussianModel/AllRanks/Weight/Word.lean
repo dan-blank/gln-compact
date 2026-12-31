@@ -193,15 +193,6 @@ theorem exists_same (h : Q.sys = M.word.sys) : ∃ N : Letter F, N.word = Q ∧ 
   obtain ⟨g, e⟩ := word_eq.1 h.symm
   exact ⟨g • N, word_smul, (congrArg Letter.B e :)⟩
 
-theorem exists_untwist (h : P.sys = Q.twist) : ∃ R : Word F, R.sys = Q.sys ∧ R.twist = P.twist := by
-  induction Q with | h M =>
-  obtain ⟨N, rfl, e⟩ := exists_same (M := M.twist) h
-  obtain ⟨_, a⟩ := M.within
-  obtain ⟨_, b⟩ := N.within
-  refine ⟨Letter.word ⟨M.B, M.op * N.op, M.bdl, M.ne_top, _, (a.mul b).mono (by simp) le_rfl⟩, rfl, ?_⟩
-  rw [twist_word, twist_word]
-  exact congrArg _ (by simp [Letter.ext_iff, Letter.twist_B, e, ← imageBy_mul, Ring.inverse_mul (.inl M.isUnit)])
-
 def Bounded (Q : Word F) (r : ℝ) : Prop := Q.lift (fun M => Within 0 r (M.op : E)) (by simp [within_iff_rks])
 
 theorem exists_bounded (Q : Word F) : ∃ r, Q.Bounded r := by induction Q with | h M => exact M.within

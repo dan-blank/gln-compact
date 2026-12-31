@@ -87,9 +87,6 @@ theorem ideal_comap (f : Map W V) : (B.comap f).ideal = B.ideal.map f.ring := by
 @[simp] theorem forms_empty : (empty V).forms = [] := by simp [forms]
 theorem forms_comap (f : Map W V) : (B.comap f).forms = B.forms.map f.form := by rw [forms, forms, List.map_map]; rfl
 
-theorem forms_perm {l : List B.τ} (n : l.Nodup) (h : ∀ v, v ∈ l) : B.forms.Perm (l.map B.form) :=
-  .map _ ((List.perm_ext_iff_of_nodup (Finset.nodup_toList _) n).2 (by simpa))
-
 theorem forms_sum : (B.sum B').forms.Perm (B.forms ++ B'.forms) := by
   rw [← Multiset.coe_eq_coe, ← Multiset.coe_add]
   simp only [forms, ← Multiset.map_coe, Finset.coe_toList, ← Finset.univ_disjSum_univ, Finset.val_disjSum, Multiset.map_disjSum]
@@ -105,16 +102,6 @@ def Dominant (f : Map V X) : Prop :=
     G.eval₂ f.ring (Sum.elim B.lead B.eqn) ∈ V.torsion V.A → ∀ m, G.coeff m ∈ X.torsion X.A
 
 variable {B}
-
-theorem transverse_of_derivation {y : V.Point} (l : B.ideal ≤ y.ideal)
-    (h : ∀ v, ∃ D : Derivation k V.A y.ideal.ResidueField, ∀ u, D (B.eqn u) = 0 ↔ u ≠ v) : B.Transverse y := fun a ha v => by
-  obtain ⟨D, hD⟩ := h v
-  have z {b} (hb : b ∈ y.ideal) (r : y.ideal.ResidueField) : b • r = 0 := by simp [Algebra.smul_def, hb]
-  have e : D (∑ v, a v * B.eqn v) = 0 := Submodule.mul_induction_on (C := (D · = 0)) (sq y.ideal ▸ ha)
-    (fun b hb c hc => by simp [z hb, z hc]) (by simp +contextual)
-  simp only [map_sum, Derivation.leibniz, z (B.ideal_le.1 l _), add_zero] at e
-  rw [Fintype.sum_eq_single v fun u n => by simp [(hD u).2 n]] at e
-  simpa [Algebra.smul_def, hD] using e
 
 theorem dominant_of_point {f : Map V X} (y : V.Point)
     (h : ∀ G : MvPolynomial (B.ι ⊕ B.τ) X.A, G.eval₂ f.ring (Sum.elim B.lead B.eqn) ∈ y.ideal → ∀ m, G.coeff m ∈ X.torsion X.A) :

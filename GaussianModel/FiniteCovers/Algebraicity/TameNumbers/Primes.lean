@@ -73,8 +73,6 @@ theorem _root_.FiniteCoverTheory.DivisibilityMarkings.Index.K.is_floor_div (h : 
 theorem size_pow (h : 0 ≤ θ) : (p.pow θ).size = θ * p.log := p.size_of_out (p.out_pow θ) (K.is_floor_div h)
 theorem isPow_pow (θ : I.K) : p.IsPow (p.pow θ) := (p.out_pow θ).mono fun _ e => ⟨_, e⟩
 theorem isPow_val : p.IsPow p.val := p.out_val.mono fun _ e => ⟨1, by simp [e]⟩
-theorem isPow_one : p.IsPow 1 := (Z.out_one I).mono fun _ e => ⟨0, e⟩
-
 theorem pow_mul_dvd (h : 0 ≤ θ) (h' : 0 ≤ θ') : p.pow θ * p.pow θ' ∣ p.pow (θ + θ') := Z.dvd_iff_out.2 <| by
   filter_upwards [p.out_pow θ, p.out_pow θ', p.out_pow (θ + θ'), θ.out_add θ', (p.pow θ).out_mul (p.pow θ'), K.out_nonneg h,
     K.out_nonneg h'] with i a b c d e x y
@@ -105,9 +103,6 @@ theorem ne_zero (h : p.IsPow N) : N ≠ 0 :=
 
 theorem mul (h : p.IsPow M) (k : p.IsPow N) : p.IsPow (M * N) :=
   ((h.and k).and (M.out_mul N)).mono fun _ ⟨⟨⟨m, a⟩, n, b⟩, e⟩ => ⟨m + n, by rw [e, a, b, pow_add]⟩
-
-theorem npow (h : p.IsPow N) (n : I.N) : p.IsPow (N.npow n) :=
-  (h.and (N.out_npow n)).mono fun i ⟨⟨m, a⟩, e⟩ => ⟨m * n.out i, by rw [e, a, pow_mul]⟩
 
 theorem gcd (h : p.IsPow N) (M : I.Z) : p.IsPow (M.gcd N) :=
   ((h.and p.out_prime).and (M.out_gcd N)).mono fun i ⟨⟨⟨m, a⟩, k⟩, e⟩ => by
@@ -178,9 +173,6 @@ theorem Indexed.internalP {k : X → I → ℕ} (h : Indexed k) (e : ∀ x, ∀�
 instance instDiscreteP : Discrete I.P := ⟨_, _, internal_id.indexedP, fun _ _ => P.eq_iff_out.2⟩
 
 theorem Internal.indexedSet {s : X → PrimeSet I} (h : Internal s) : Indexed fun x => (s x).set := ⟨fun p => h.plot p⟩
-
-theorem Indexed.internalPrimeSet {s : X → PrimeSet I} {k : X → I → Finset ℕ} (h : Indexed k)
-    (e : ∀ x, ∀ᶠ i in I.𝒰, (s x).set i = k x i) : Internal s := ⟨fun p => (h.congr e).plot p⟩
 
 namespace Internal
 

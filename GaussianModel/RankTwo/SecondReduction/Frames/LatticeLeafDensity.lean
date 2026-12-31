@@ -214,9 +214,6 @@ theorem eventually_share (s : g.SteadyUnderRelations A) (e : 0 < ε) : ∀ᶠ n 
 variable (y : Lies 𝒜.sitesᶜ Y) (i : Y ≤ ball 0)
 include y i
 
-theorem hasShare {s} (t : Tendsto (g.shareAt · (φ.act (ball 0)) A (φ.act Y)) (𝓝[>] 0) (𝓝 s)) : HasShare x (fun y k => φ.preimage (B y k)) (fib Y) s :=
-  fun _ e => (h.eventually_shareAt o le ge e).mono fun _ a => a.mono fun _ a => a Y i y s t
-
 theorem hasExponent [w.IsMean] {e : Lattices.Lat → ℝ} {b δ} (m : Measurable e) (r : ∀ Λ, e Λ ∈ Set.Icc 0 b)
     (l : w.lenShare (vanish (φ.act (ball 0)) A (e ∘ π)) (φ.act Y) ≤ δ) : HasExponent (fun y k => φ.preimage (B y k)) Y (e ·) δ := fun ε p => by
   obtain ⟨d, d0, deep⟩ := ge.exists_pos

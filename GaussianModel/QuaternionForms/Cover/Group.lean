@@ -194,11 +194,6 @@ theorem surjective_iff : Surjective φ ↔ Injective π := by
   rw [injective_iff_map_eq_one]
   exact ⟨fun s σ e => S'.faithful σ (s.forall.2 (by simp [c.apply_map, e, S.one_apply])), fun i a => c.fixed fun g e => by rw [i g e, S'.one_apply]⟩
 
-theorem exists_section (b : Bijective (pos : D → ℝ)) : ∃ s : ScaledHom D D', (∀ σ, π (s σ) = σ) ∧ ∀ σ τ, Commute (s σ) τ := by
-  obtain ⟨s, k, p, q⟩ := GaussianFoundations.Galois.exists_section (posHom D') Covering.isProperMap_pos fun t =>
-    ((b.2.comp c.surjective) t).imp fun σ e => (π.pos_map σ).symm.trans e
-  exact ⟨⟨⟨s.comp (posHom D), k.comp continuous_pos⟩, fun _ => p _⟩, fun σ => b.1 ((π.pos_map _).trans (p _)), fun _ _ => q ..⟩
-
 theorem exists_tower [VComplete F] {ψ : F →ᵥ M} {π' : ScaledHom D'' D} (d : S''.Covers S ψ π') (j : L →ₒ M) (e : ∀ a, j (φ a) = ψ a) :
     ∃ (i : L →ᵥ M) (r : ScaledHom D'' D'), i.toOpHom = j ∧ π.comp r = π' ∧ S''.Covers S' i r := by
   obtain ⟨i, rfl⟩ : ∃ i : L →ᵥ M, i.toOpHom = j := ⟨⟨j, c.galois.v_eq j (.id L) (by simp [e]) (by simp)⟩, rfl⟩

@@ -55,40 +55,4 @@ theorem hasSum_jets {ψ : ℕ → Point n → ℂ} {u : ℕ → Point n → Exte
 
 variable {P : Type} [Grand.Limit.Divisors P] {Y : Tests.Space P} {F : Setup Y}
 
-theorem isGreen_harmonic {A : Atlas (m + 2) F.toFibre} {L : Labels (m + 2) P} {κ h ψ C Q} (crude : A.WeakAtlasBound y₀) (group : A.Γ = congruence _ N)
-    (tiny : Tiny (m + 2) N δ) (pos : 0 < δ) (p : Partition (n := m + 2) N δ h ψ C Q) (l : Line F) (S : ℕ) : ∃ a, ∀ {D K} {U : ℕ → Forms (m + 2)} {β : ℂ → ℝ},
-    (∀ i : ℕ, Ready A D L N κ δ (p.sized i).frame ((i + 2) ^ S)) → Thom.Inside A y₀ D → (∀ x ∈ A.points D, β =ᶠ[𝓝 (detAt x)] 1) → 0 < K →
-    (∀ j, Falls N a K fun x => β (detAt x) * (coef (U j) x).re) → (∀ j, Falls N a K fun x => β (detAt x) * (coef (U j) x).im) →
-    ∀ w : _ → Jet _, (∀ x ∈ dom _, HasSum (fun j => Thom.jetOf x ((scale j : ℂ) • Thom.harmonic (U j))) (w x)) → IsGreen A l D m w := by
-  obtain ⟨E, bit⟩ := p.exists_bit
-  obtain ⟨E₁, tip⟩ := weighs_volume_mul_cutoff (A := A) (L := L) (κ := κ) m l tiny pos E S
-  obtain ⟨E₂, rest⟩ := weighs_rest crude group tiny pos l m E
-  refine ⟨Q * (E₁ + E₂ + 2), fun {D K U β} ready ins one k re im w sum => ?_⟩
-  have each {c} (f : Falls N (Q * (E₁ + E₂ + 2)) K c) (i j : ℕ) (t : ℂ) (le : ‖t‖ ≤ 1) :
-      Weighs m A l D (volume (m + 1) t fun x => scale j * (c x * ψ i x) * cutoff x) ((((i : ℝ) + 2) ^ 2)⁻¹ * scale j * (2 * K)) := by
-    have s := Thom.scale_pos j
-    have two : (2 : ℝ) ≤ i + 2 := by simp
-    have b := bit f k.le _ s.le i
-    refine ((tip _ two (p.sized i) (ready i) (by positivity) b t le).add (rest _ two (p.sized i) (ready i).concave ins (by positivity) b t le)).congr
-      (fun _ _ => .of_forall fun y => by simp only [Pi.add_apply, volume, ← add_smul]; congr 1; push_cast; ring) ?_
-    grw [pow_le_pow_right₀ (one_le_two.trans two) (Nat.le_add_right E₁ E₂), pow_le_pow_right₀ (one_le_two.trans two) (Nat.le_add_left E₂ E₁)]
-    exact le_of_eq (by field_simp; ring)
-  have all (a : ℕ × ℕ) : Weighs m A l D (fun y => (ψ a.1 y : ℂ) • ((scale a.2 : ℂ) • Thom.harmonic (U a.2)) y) ((((a.1 : ℝ) + 2) ^ 2)⁻¹ * scale a.2 * (4 * K)) := by
-    refine ((each (re a.2) a.1 a.2 1 (by simp)).add (each (im a.2) a.1 a.2 .I (by simp))).congr (fun x mem => ?_) (by linarith)
-    filter_upwards [Polar.continuous_det.tendsto x (one x mem)] with y (e : β _ = 1)
-    simp only [Pi.add_apply, volume, e, Thom.harmonic, Newton.Forms.smul_apply, Newton.mul_apply, smul_smul, ← add_smul]
-    congr 1
-    change _ = _ * (_ * (cutoff y * coef (U a.2) y))
-    conv_rhs => rw [← Complex.re_add_im (coef _ y)]
-    push_cast; ring
-  choose G bound fades presents using all
-  refine ⟨_, inferInstance, G, _, ⟨(ready 0).concave.le, fun _ => Norm.poly_mem _ _, bound, (summable_two.mul_of_nonneg Thom.hasSum_scale.summable
-    (fun _ => by simp only [Pi.zero_apply]; positivity) fun j => (Thom.scale_pos j).le).mul_right _⟩, fades, fun x mem => ⟨_, (presents · x mem), Atlas.sums_of_hasSum ?_⟩⟩
-  have hx : x ∈ dom _ := ⟨(A.ne mem.1).1, (A.ne mem.1).2.2⟩
-  obtain ⟨R, two, s⟩ := exists_sized (h := Matrix.of x.1) hx.2.isUnit
-  obtain ⟨I, -, late⟩ := p.late R two x 1 (one_mem _) (by simpa)
-  refine hasSum_jets (ψ := fun i y => (ψ i y : ℂ)) (u := fun j => ⇑((scale j : ℂ) • Thom.harmonic (U j))) (I := I) (fun i => ?_)
-    (fun j => eventually_of_mem (Newton.isOpen_dom.mem_nhds hx) (Newton.Forms.smooth _)) (late.mono fun _ e => mod_cast e) (by simpa only [Thom.jet_eq hx] using sum x hx)
-  exact ((p.bit i).mild (max (i + 2) (max ‖x‖ R)) (le_max_left ..) x (by simp) (s.mono (by simp))).1.mono fun y s => Complex.ofRealCLM.contDiff.comp_contDiffAt y s
-
 end FormsAsCovers.Infinity.Exact

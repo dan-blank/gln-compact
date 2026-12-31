@@ -45,8 +45,6 @@ variable {T : J → H →L[ℂ] H} {s t : Finset J} {z y : J → ℂ}
 
 def Approx (T : J → H →L[ℂ] H) (s : Finset J) (z : J → ℂ) : Prop := ∀ ε > 0, ∃ x, x ≠ 0 ∧ ∀ j ∈ s, ‖T j x - z j • x‖ < ε * ‖x‖
 
-theorem Approx.mono (h : Approx T s z) (le : t ⊆ s) : Approx T t z := fun ε p => (h ε p).imp fun _ h => ⟨h.1, fun j m => h.2 j (le m)⟩
-
 theorem isClosed_approx : IsClosed {z | Approx T s z} := isClosed_iff_frequently.2 fun z h ε pos => by
   obtain ⟨y, h, near⟩ := (h.and_eventually (s.eventually_all.2 fun j _ => Metric.tendsto_nhds.1 ((continuous_apply j).tendsto z) _ (half_pos pos))).exists
   refine (h _ (half_pos pos)).imp fun x h => ⟨h.1, fun j m => (norm_sub_le_norm_sub_add_norm_sub _ (y j • x) _).trans_lt ?_⟩

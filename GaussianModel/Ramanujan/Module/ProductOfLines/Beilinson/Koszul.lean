@@ -88,9 +88,6 @@ theorem esize_eq (h : BoxCohomologyVanishesBelow c j X) (h' : BoxCohomologyVanis
   refine ite_eq_left ⟨(Finset.Iic r).sup fun m => N (m • 1), fun n l m k => h _ n (lt_of_le_of_lt ?_ l)⟩
   exact Nat.cast_le.2 (Finset.le_sup (f := fun m : ℕ => N (m • 1)) (Finset.mem_Iic.2 k))
 
-theorem le_esize (X : (lines r).Large R) : ∑ m ∈ .range (r + 1), ∑' n, X.hl (m • 1) n ≤ esize X := by
-  dsimp only [esize]; split_ifs; exacts [le_rfl, le_top]
-
 theorem fin (h : isFin _ X) (a) : ∑' n, X.hl a n < ∞ :=
   have ⟨_, l⟩ := (lines r).exists_tsum_cohomologyLength_le a
   (l R X).trans_lt (ENNReal.mul_lt_top (by simp) h)

@@ -112,11 +112,6 @@ theorem newton_one_inv (r : ℝ) (q : S3) : newton H 1 (r • q.1⁻¹) = newton
 
 theorem newton_one_ne_top (l : |r| < 1) (q : S3) : newton H 1 (r • q.1) ≠ ⊤ := newton_ne_top (by simpa [norm_smul] using l.ne')
 
-theorem lintegral_newton_sphere (a b : ℍ) : ∫⁻ g, newton H (g.1 * a) b ∂haarOn ⊤ = newton ⊤ a b := by
-  obtain ⟨r, p, rfl, -⟩ := GaussianFoundations.Lie.S3.polar a
-  rw [newton_comm, ← lintegral_newton (H := H) le_top]
-  simpa [newton_comm H b] using (lintegral_mul_right_eq_self (μ := haarOn ⊤) (fun g => newton H (r • g.1) b) p).trans (lintegral_mul_left_eq_self _ p).symm
-
 theorem Spin.tendsto_newton_one (q : S3) : Tendsto (fun r : ℝ => newton H 1 (r • q.1)) (𝓝[<] 1) (𝓝 (newton H 1 q.1)) := by
   refine tendsto_nhdsWithin_of_tendsto_nhds (tendsto_of_le_liminf_of_limsup_le ?_ ?_)
   · exact (lintegral_congr fun h => (Continuous.tendsto' (by fun_prop) _ _ (by simp)).liminf_eq).ge.trans (lintegral_liminf_le (by fun_prop))

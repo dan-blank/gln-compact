@@ -24,13 +24,6 @@ theorem exists_denominator : ∃ N : ℕ, N ≠ 0 ∧ ∀ v h x, mat (f.ι v h) 
   have := norm_trace_le (mul_mem m (mem_order.1 (k.2 i) v h))
   rwa [← map_mul, trace_mat, mul_smul_comm, map_smul, ← e] at this
 
-theorem exists_multiple : ∃ N : ℕ, N ≠ 0 ∧ ∀ v h x, (∀ i, ‖ev v (Alg.coords x i)‖ ≤ ‖(N : v.adicCompletion E)‖) → mat (f.ι v h) x ∈ whole _ := by
-  refine (exists_smul_mem f (Alg.basis _)).imp fun N k => ⟨k.1, fun v h x l => ?_⟩
-  rw [← (Alg.basis _).sum_repr x, map_sum]
-  refine sum_mem fun i _ => ?_
-  have := smul_mem_whole ((norm_div _ _).trans_le (div_le_one_of_le₀ (l i) (norm_nonneg _))) (mem_order.1 (k.2 i) v h)
-  rwa [mat_smul, smul_smul, map_natCast, div_mul_cancel₀ _ (by simp [k.1]), ← mat_smul] at this
-
 def far : Subgroup AdelicAlgebraˣ := core f ⊓ (Whole.pieces (placesWithInfinite f.S)).ker
 
 variable {f} in

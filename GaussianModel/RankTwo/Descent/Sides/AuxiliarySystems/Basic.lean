@@ -104,12 +104,6 @@ variable {Q}
 theorem deficit_above (r : F.HasRank Q.w x) (u : MeasurableSet U) (Λ) : F.deficit (Q.above U) Λ = Λ * (volume.real U * x) - F.hull (Q.above U) Λ := by
   rw [Samp.deficit, (r.restrict _).mean_eq, Q.mass_above u]
 
-theorem full_iff (r : F.HasRank Q.w x) (u : MeasurableSet U) : Q.Full F x κ U p a b μ ε ↔
-    κ * (x * (S.prod (blocksOf p a b)).rank) * (volume.real U * μ - ε) ≤ (F * Q.blockFibre p a b).hull (Q.above U) (κ * μ) := by
-  rw [Full, deficit_above (r.mul (Q.hasRank_blockFibre ..)) u]; constructor <;> intro <;> linarith
-
-theorem full_zero : Q.Full F x κ U p 0 0 μ ε ↔ F.deficit (Q.above U) (κ * μ) ≤ ε * κ * x := by simp [Full, Q.blockFibre_zero]
-
 theorem Full.mono (h : Q.Full F x κ U p a b μ ε) (u : U' ⊆ U := by simp) (m : μ' ≤ μ := by linarith) (e : ε ≤ ε' := by linarith)
     (m0 : 0 ≤ μ' := by positivity) (k : 0 ≤ κ := by positivity) (x0 : 0 ≤ x := by first | positivity | simp [mul_nonneg, Sys.rank_nonneg]) : Q.Full F x κ U' p a b μ' ε' := by
   have := (S.prod (blocksOf p a b)).rank_nonneg

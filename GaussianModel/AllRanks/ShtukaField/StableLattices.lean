@@ -99,8 +99,6 @@ theorem exists_intertwiner (A : Fld n →ₐ[ℚ] Matrix (Fin n) (Fin n) ℚ) : 
 theorem IsStable.exists_linear (s : IsStable g) : ∃ γ, g * ratGL γ ∈ linearGL n := (exists_intertwiner (multAt g)).imp fun γ e => mem_linearIn.2 fun c => by
   rw [← s.mul_rat_mul, mul_assoc γ⁻¹.1, e, Units.inv_mul_cancel_left, multIn_eq]
 
-theorem IsStable.exists_eq (s : IsStable g) : ∃ h ∈ linearGL n, ∃ γ, h * ratGL γ = g := let ⟨γ, m⟩ := s.exists_linear; ⟨_, m, γ⁻¹, by simp⟩
-
 variable (n) in
 def stableRecedingFilter : Filter (GL (Fin n) 𝔸) := recedingFilter n ⊓ 𝓟 {g | IsStable g}
 
@@ -112,8 +110,5 @@ theorem eventually_isStable : ∀ᶠ g in stableRecedingFilter n, IsStable g := 
 
 theorem tendsto_stableRecedingFilter {I : Type*} {l : Filter I} {f : I → GL (Fin n) 𝔸} : Tendsto f l (stableRecedingFilter n) ↔ Tendsto f l (recedingFilter n) ∧ ∀ᶠ i in l, IsStable (f i) :=
   tendsto_inf.trans (and_congr_right' tendsto_principal)
-
-theorem tendsto_mul_stableRecedingFilter (m : h ∈ linearGL n) : Tendsto (h * ·) (stableRecedingFilter n) (stableRecedingFilter n) :=
-  tendsto_stableRecedingFilter.2 ⟨(tendsto_mul_recedingFilter h).mono_left stableRecedingFilter_le, eventually_isStable.mono fun _ s => s.mul_left m⟩
 
 end Grand.Far

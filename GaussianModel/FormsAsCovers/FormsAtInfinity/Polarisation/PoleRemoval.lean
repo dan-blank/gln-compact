@@ -102,9 +102,6 @@ theorem exists_centred : ∃ k : ℕ, ∀ {ψ : Vec n → ℝ} {c U l ρ R τ} {
   refine ((h (t := 0) s g eτ (by simp) a1 (.inr (.inl pos.le))).1.mono (b.trans ?_)).congr fun y => by simp [centred, pos.not_ge]
   gcongr _ * R ^ ?_ * _ <;> linarith
 
-theorem ball_mul (c : ℝ) : ball a (fun v => c * ψ v) l t τ y = c * ball a ψ l t τ y := by
-  simp only [ball, term, blur, mul_left_comm _ c, integral_const_mul, tsum_mul_left]
-
 theorem exists_ball_bound_natural_coordinates (n N : ℕ) : ∃ C ≥ 0, ∀ {k : Atom n →+ ℤ} {φ ψ β : Vec n → ℝ} {F} {A B : FrequencySpace n → ℝ} {e t y} {l τ c d Z : ℝ},
     HasSpectrum φ F → HasSpectrum ψ (A ·) → HasSpectrum β (B ·) → (∀ ξ, 0 ≤ B ξ) → Odd (k e) → 0 < Z → Z * ‖outer l y (atomVec e) 0‖ ≤ exp τ →
     (Summable fun s => signOf k s * term φ l τ (t + atomVec s) y) → (Summable fun s => signOf k s * term ψ l τ (0 + atomVec s) y) →

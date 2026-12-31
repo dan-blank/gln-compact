@@ -99,8 +99,6 @@ theorem measure_eq_map {τ : Act R' (𝒪 E)} {φ : R' →ᵣ R} (e : ∀ a, a �
 theorem measure_comp_toAct (ρ : Act R (𝒪 E)) (φ : R' →ᵣ R) : (ρ.comp φ.toAct).measure = ρ.measure.map (Pt.comap φ) :=
   measure_eq_map (z := ()) fun _ _ => rfl
 
-theorem measure_congr (e : ∀ a, a ⫫ z → τ a = ρ a) : τ.measure = ρ.measure := (measure_eq_map (φ := .id R) e).trans Measure.map_id
-
 theorem Agrees.measure_eq_map {χ : Act R' (𝒪 E)} {φ : R →ᵣ R'} (e : (χ.comp φ.toAct).Agrees ρ) : ρ.measure = χ.measure.map (Pt.comap φ) :=
   Act.measure_eq_map (z := (χ, ρ)) fun _ p => (e.apply_hom (apart_prod.1 p).1 (apart_prod.1 p).2).symm
 

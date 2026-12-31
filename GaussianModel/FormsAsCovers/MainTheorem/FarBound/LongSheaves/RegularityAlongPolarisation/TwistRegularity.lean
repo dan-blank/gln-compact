@@ -12,11 +12,6 @@ local notation "𝔤" => ParametrisedFamilies.gauge _
 
 variable {P : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H h p : (convex P).Convex} {A : Native X} {N : ℕ} {δ : ℝ} {m η : ℝ≥0} {Z : Deg h → A.Sub}
 
-theorem IsRegular.lower {dom : H.1 ∈ Deg h} (k : IsRegular N δ m η dom Z) (first : H.1 ∈ Deg p) (second : p.1 ∈ Deg h) (le : p.1 ≤ h.1) (pos : 0 ≤ δ) :
-    IsRegular N δ m η first (Z <| lift second ·) := ⟨⟨fun a b => @k.maps (lift second a) (lift second b), fun _ => k.finite _⟩, k.fair, k.later,
-  fun n i => le_trans (Gauge.mono_left _ (k.mono (c := lift dom ((n : ℝ) • (convex P).polar H) + δ • (convex P).polar h)
-    (add_le_add (le_refl ((n : ℝ) • H.1)) (smul_le_smul_of_nonneg_left le pos)))) (k.margin n i), k.bounded⟩
-
 theorem nearlyRegular_of_rounding_rows (dom : H.1 ∈ Deg h) (k : A.Lattice Z) {E : (X.self.all.axes h).Mod A.R} {f e c} (r : Rounds (ρ := (A.action h).hom) 0 Z e E f)
     (rows : ∀ n ≤ N, LatticeTranslates.Row Z η f (lift dom (n • (convex P).polar H) + c)) :
     IsNearlyRegularLattice (X.self.all.axes H) (A.action H).hom N (fun D => Z (lift dom D + c)) (2 ^ (d + 1) * (3 * d + 5) * η) := by

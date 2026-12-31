@@ -18,9 +18,7 @@ variable (a : x.adjoin E A)
 include a
 
 theorem h0_eq : h'.var.h0 A = h.var.h0 A := have := C.rich; Curve.Var.h0_of_le (h.var_le h' l) rfl a
-theorem subbundle_iff_groundField : h'.var.Subbundle₃ A ↔ h.var.Subbundle₃ A := have := C.rich; Curve.Var.bdl_iff_bdl_of_field (h.var_le h' l) rfl a
 theorem ht_eq : h'.var.ht A = h.var.ht A := have := C.rich; Curve.Var.ht_of_le (h.var_le h' l) rfl a
-theorem step_eq : h'.var.step A = h.var.step A := have := C.rich; Curve.Var.step_of_le (h.var_le h' l) rfl a
 theorem val_eq (y) : h'.var.val y A = h.var.val y A := have := C.rich; Curve.Var.val_of_le (h.var_le h' l) rfl a y
 
 theorem Γ_eq (m : T ∈ x.frames E) (o : On T.sitesᶜ A) : h'.var.Γ T A = h.var.Γ T A :=
@@ -56,10 +54,6 @@ section
 variable (h : i ∉ R) (a : V.fieldOn (insert i R) A)
 include a
 
-theorem varOn_h0 : (V.varOn h).h0 A = (V.var i).h0 A := (Axis.Generic.h0_eq _ (V.generic i) (V.fieldOn_le_const h) ((V.varOn_field h).ge a)).symm
-
-theorem varOn_step : (V.varOn h).step A = (V.var i).step A := (Axis.Generic.step_eq _ (V.generic i) (V.fieldOn_le_const h) ((V.varOn_field h).ge a)).symm
-
 theorem varOn_val (y) : (V.varOn h).val y A = (V.var i).val y A :=
   (Axis.Generic.val_eq _ (V.generic i) (V.fieldOn_le_const h) ((V.varOn_field h).ge a) y).symm
 
@@ -80,19 +74,6 @@ theorem fieldOn_Γ (m : T ∈ V.frames i) (a : V.fieldOn R A) (o : On T.sitesᶜ
 
 theorem field_Γ (T) (A : Ω.Sub μ) : V.field ((V.var i).Γ T A) := V.fieldOn_le _ ((V.var i).const_Γ T A)
 
-theorem fieldOn_step (i) (a : V.fieldOn R A) (w) : V.fieldOn R ((V.var i).step A w) := by
-  by_cases h : i ∈ R
-  · have n : i ∉ R \ {i} := by simp
-    have e : (V.varOn n).field = V.fieldOn R := by rw [varOn_field]; simp [h]
-    rw [← V.varOn_step n (V.fieldOn_mono (by simp) a), ← e]; exact ((V.varOn n).subbundle_step (e ▸ a) w).1
-  · have c := V.fieldOn_le_const h a
-    have b := (V.var i).subbundle_step ((V.var i).const_le c) w
-    obtain p | p := le_or_gt w 0
-    · rw [le_bot_iff.1 ((V.var i).step_le_of_h0 ((V.var i).const_le c) (Class.bot _) bot_le (by simp [Curve.Var.h0_of_nonpos, p]))]; exact Class.bot _
-    · have := (V.var i).h0_eq_step ((V.var i).const_le c) w
-      rw [(V.var i).h0_const c, max_eq_left p.le] at this
-      rwa [eq_of_le_of_rk_le ((V.var i).step_le ((V.var i).const_le c) w) (by nlinarith [(V.var i).ht_nonneg b])]
-
 theorem fieldOn_val {y} (r : (V.ground i).Rational y) (a : V.fieldOn R A) : V.fieldOn (R \ {i}) ((V.var i).val y A) := by
   have := (V.curve i).rich
   have n : i ∉ R \ {i} := by simp
@@ -108,10 +89,6 @@ theorem fieldOn_of_const [Finite ι] (a : V.field A) (h : ∀ i ∉ R, (V.var i)
   have := V.fieldOn_val (V.ground i).rational_base b
   rw [(V.var i).val_const _ (h i m)] at this
   exact V.fieldOn_mono (by intro; simp; tauto) this
-
-theorem fieldOn_inter [Finite ι] (R R' : Set ι) : V.fieldOn (R ∩ R') = V.fieldOn R ⊓ V.fieldOn R' := by
-  refine le_antisymm (le_inf (V.fieldOn_mono Set.inter_subset_left) (V.fieldOn_mono Set.inter_subset_right)) fun μ _ A a => ?_
-  exact V.fieldOn_of_const (V.fieldOn_le _ a.1) fun i n => (not_and_or.1 n).elim (V.fieldOn_le_const · a.1) (V.fieldOn_le_const · a.2)
 
 theorem var_bdl_of_notMem (a : V.fieldOn R A) (h : i ∉ R) : (V.var i).Subbundle₃ A := ((V.var i).const_iff.1 (V.fieldOn_le_const h a)).1
 
@@ -131,13 +108,6 @@ theorem finiteHeight_of_const₂ (a : V.const A) : V.FiniteHeight₂ A := (V.bdl
 
 theorem finiteHeight_kernel (m : T ∈ V.frames i) (ψ : Profile _) : V.FiniteHeight₂ (T.K (ψ.about (V.pt i))) :=
   (V.bdl_iff_forall_var_of_fieldOn (V.fieldOn_K m (Set.mem_singleton i) ψ)).2 (by rintro _ rfl; exact (V.var _).subbundle_kernel (V.frames_subset _ m) ψ)
-
-theorem exists_finiteHeight_dist_lt {ε : ℝ} (a : V.fieldOn R A) (p : 0 < ε) : ∃ B, V.fieldOn R B ∧ V.FiniteHeight₂ B ∧ dist A B < ε := by
-  let N : SubField Ω := ⟨((V.fieldOn R).toClass ⊓ V.FiniteHeight₂).closure, fun _ _ => isClosed_closure, fun g _ h =>
-    map_mem_closure (perm g).continuous h fun _ h => ⟨(V.fieldOn R).perm_mem g h.1, (V.finiteHeight_perm g).2 h.2⟩⟩
-  have : V.fieldOn R ≤ N := V.fieldOn_le_of_K (fun _ _ _ c => subset_closure ⟨V.const_le_fieldOn R c, V.finiteHeight_of_const₂ c⟩)
-    fun i h T m ψ => subset_closure ⟨V.fieldOn_K m h ψ, V.finiteHeight_kernel m ψ⟩
-  exact (Metric.mem_closure_iff.1 (this a) ε p).imp fun _ h => and_assoc.1 h
 
 theorem degree_of_notMem (x : X.Over V.const (V.fieldOn R)) (h : i ∉ R) : (V.var i).degree X = 0 :=
   div_eq_zero_iff.2 (.inl (V.ht_eq_zero (Class.inf _ (V.const_le_fieldOn R x.1) x.2) h))
@@ -175,11 +145,7 @@ theorem var_finiteHeight_iff (b) (a : V.field A) : (W.var (e b)).Subbundle₃ A 
   simp only [Curve.Var.subbundle_iff₂, var_field, a, h.field_le a, h.h0_eq b a]
 theorem ht_eq (b) (a : V.field A) : W.ht (e b) A = V.ht b A :=
   (W.var_of_eq (·.ht A) (h.axis b)).trans ((V.generic b).ht_eq _ (h.var_const_le b) ((V.var_field b).ge a))
-theorem step_eq (b) (a : V.field A) : (W.var (e b)).step A = (V.var b).step A :=
-  (W.var_of_eq (·.step A) (h.axis b)).trans ((V.generic b).step_eq _ (h.var_const_le b) ((V.var_field b).ge a))
 theorem finiteHeight_of_subproduct (a : V.field A) (b : W.FiniteHeight₂ A) : V.FiniteHeight₂ A := V.finiteHeight_iff₂.2 ⟨a, fun i => (h.var_finiteHeight_iff i a).1 ((W.finiteHeight_iff₂.1 b).2 _)⟩
-theorem degree_eq (b) (x : X.Over V.const V.field) : (W.var (e b)).degree X = (V.var b).degree X :=
-  congrArg (· / _) (h.ht_eq b (Class.inf _ (V.const_le x.1) x.2))
 theorem fixed (x : X.Over V.const V.field) (f : W.Fixed X) : V.Fixed X := ⟨x, h.finiteHeight_of_subproduct (Class.inf _ (V.const_le x.1) x.2) f.2⟩
 theorem finiteHeight_iff_of_const_le (l : V.const ≤ W.const) (a : V.field A) : W.FiniteHeight₂ A ↔ V.FiniteHeight₂ A :=
   ⟨h.finiteHeight_of_subproduct a, fun b => (W.bdl_iff_forall_var_of_fieldOn (sup_le (l.trans (W.const_le_fieldOn _)) le_rfl (h.fieldOn_le _ a))).2 <| by
@@ -193,17 +159,6 @@ theorem bdl_restrict_iff (e : κ ↪ ι) : (V.restrict e).FiniteHeight₂ A ↔ 
 theorem restrict_fixed (e : κ ↪ ι) : (V.restrict e).Fixed X ↔ X.Over V.const (V.fieldOn (Set.range e)) ∧ V.Fixed X := by
   rw [← restrict_field]; exact ⟨fun x => ⟨x.1, x.1.mono le_rfl (V.restrict_le e).field_le, ((V.bdl_restrict_iff e).1 x.2).2⟩, fun x => (V.restrict_le e).fixed x.1 x.2⟩
 
-theorem restrict_Γ (e : κ ↪ ι) {b} {T} (m : T ∈ V.frames (e b)) (a : V.fieldOn (Set.range e) A) (o : On T.sitesᶜ A) :
-    ((V.restrict e).var b).Γ T A = (V.var (e b)).Γ T A :=
-  (((V.restrict e).generic b).Γ_eq (V.generic (e b)) ((V.restrict_le e).var_const_le b)
-    ((((V.restrict e).var_field b).trans (V.restrict_field e)).ge a) ((V.restrict e).frames_subset b m) o).symm
-
-theorem restrict_push (e : κ ↪ ι) {b} {T} (m : T ∈ V.frames (e b)) (x : X.Over V.const (V.fieldOn (Set.range e))) :
-    ((V.restrict e).var b).push T X = (V.var (e b)).push T X := by
-  obtain ⟨N, A, S, -, d, n, a, rfl⟩ := X.exists_off T.countable
-  refine (Curve.Var.push_sys _ (On.compl n d) (On.compl a d)).trans (.trans ?_ (Curve.Var.push_sys _ (On.compl n d) (On.compl a d)).symm)
-  exact congrArg _ (V.restrict_Γ e m (Sys.over_sys.1 x).2.1 (On.compl a d))
-
 theorem Fixed.fibre {V : Product Ω ι} (x : V.Fixed X) (e : κ ↪ ι) : (V.fibre e).Fixed X :=
   ⟨x.1.mono (V.const_le_fieldOn _) (V.fibre_field e).ge, (finiteHeight_iff₂ _).2 ⟨(V.fibre_field e).ge x.2.1, fun a => V.fibre_var e a ▸ (V.finiteHeight_iff₂.1 x.2).2 (e a)⟩⟩
 
@@ -216,11 +171,6 @@ theorem fixed_iff : S.Fixed X ↔ X.Over S.const S.field ∧ S.FiniteHeightOnBot
   rw [← bdl_toProduct_iff, ← toProduct_field]; exact ⟨fun x => ⟨x.1, x.2⟩, fun x => ⟨x.1, x.2⟩⟩
 
 @[simp] theorem swap_fixed : S.swap.Fixed X ↔ S.Fixed X := by rw [fixed_iff, fixed_iff, swap_field]; exact and_congr .rfl and_comm
-
-theorem toProduct_in (S : Surface C C') : S.In S.toProduct 0 1 := ⟨by simp, rfl, rfl⟩
-
-theorem toProduct_le (l : S.const ≤ S'.const) (ex : S'.x = S.x) (ey : S'.y = S.y) : S.toProduct.IsSubproduct S'.toProduct (.refl _) :=
-  .of_const (Fin.forall_fin_two.2 ⟨congrArg Axis.any ex, congrArg Axis.any ey⟩) l
 
 namespace In
 variable {V : Product Ω ι} {i j : ι} {R : Set ι} (h : S.In V i j R)
@@ -237,14 +187,6 @@ theorem le : S.toProduct.IsSubproduct V h.idx :=
 include h
 
 theorem field_le : S.field ≤ V.field := h.field.trans_le (V.fieldOn_le _)
-theorem ht_left (a : S.field A) : V.ht i A = S.left.ht A := (h.le.ht_eq 0 (S.toProduct_field.ge a)).trans (congrArg (Curve.Var.ht · A) S.toProduct_var_zero)
-theorem ht_right (a : S.field A) : V.ht j A = S.right.ht A := h.swap.ht_left (S.swap_field.ge a)
-theorem degree_left (x : S.Fixed X) : (V.var i).degree X = S.left.degree X := congrArg (· / _) (h.ht_left (S.toProduct_field.le x.2.1))
-theorem degree_right (x : S.Fixed X) : (V.var j).degree X = S.right.degree X := h.swap.degree_left (swap_fixed.2 x)
-
-theorem fixed_of_fixed (x : V.Fixed X) (k : S.field X.kernel) : S.Fixed X :=
-  h.le.fixed ⟨h.const.ge (V.const_le_fieldOn R x.1.1), S.toProduct_field.ge k, x.1.3⟩ x
-
 end In
 
 namespace In
@@ -252,17 +194,12 @@ variable {V : Product Ω ι} {i j : ι} (h : S.In V i j)
 
 theorem toProduct_eq : S.toProduct = V.restrict h.idx := Product.ext (h.const.trans V.fieldOn_empty) (funext h.le.axis).symm
 
-theorem toProduct_eq_fibre (h : S.In V i j {i, j}ᶜ) : S.toProduct = V.fibre h.idx := Product.ext (by simp [h.const]) (funext h.le.axis).symm
-
 include h
 
 theorem const_eq : S.const = V.const := h.const.trans V.fieldOn_empty
 theorem field_eq : S.field = V.fieldOn {i, j} := by simpa using h.field
 theorem fixed_iff : S.Fixed X ↔ X.Over V.const (V.fieldOn {i, j}) ∧ V.Fixed X := by rw [Surface.Fixed, h.toProduct_eq, V.restrict_fixed, range_idx]
 theorem fixed (x : S.Fixed X) : V.Fixed X := (h.fixed_iff.1 x).2
-
-theorem degree_of_ne {l} (x : S.Fixed X) (a : l ≠ i) (b : l ≠ j) : (V.var l).degree X = 0 :=
-  V.degree_of_notMem (h.fixed_iff.1 x).1 (by simp [a, b])
 
 end In
 end Surface

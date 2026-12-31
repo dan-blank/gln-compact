@@ -33,8 +33,6 @@ theorem _root_.GaussianFoundations.Points.ScalesHeights.blur (d : ScalesHeights 
 
 end
 
-theorem bdl_comb_of_onDistinctSites {P : σ → Point k L} (h : ∀ j, Bdl (P j line)) (d : OnDistinctSites P) (a) : Bdl (comb a P line) := d.joint.comb_mem h a
-
 theorem blur_comb {P : σ → Point k L} (h : ∀ j, Bdl (P j line)) (d : OnDistinctSites P) (a) :
     (comb a P).blur = (comb a P).slack + ∑ j, ‖(a j : ℂ)‖ ^ 2 * (P j).variance := by
   rw [blur, slack, canonical_comb_eq h d, cls_comb h d]; ring
@@ -89,9 +87,6 @@ protected theorem comb {P : σ → Point k L} (h : ∀ j, (P j).Sharp) (d : OnDi
   (SharpSeq.comb (fun j => (h j).seq (⊤ : Filter Unit)) (fun _ => d) a).sharp
 
 protected theorem smul (h : P.Sharp) (a : GaussianInt) : (a • P).Sharp := comb_unit P a ▸ Sharp.comb (fun _ => h) Subsingleton.pairwise _
-
-protected theorem add (p : P.Sharp) (q : Q.Sharp) (i : Indep (P line) (Q line)) : (P + Q).Sharp := by
-  simpa [(joint_of_indep i).comb_pair] using Sharp.comb (by simp [p, q]) (on_distinct_sites_pair.2 i) ![1, 1]
 
 variable {P : σ → Point k L} (h : ∀ j, (P j).Sharp)
 include h

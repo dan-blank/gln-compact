@@ -164,8 +164,6 @@ def comap (u : P ⟶ Q) (A : Def F Q) : Def F P := ⟨A.1.comap u, (formula A).m
 @[simp] theorem coe_map (u : P ⟶ Q) (A : Def F P) : (map u A).1 = A.1.map u := rfl
 @[simp] theorem coe_comap (u : P ⟶ Q) (A : Def F Q) : (comap u A).1 = A.1.comap u := rfl
 
-theorem le_def {A B : Def F P} : A ≤ B ↔ ∀ a, ∀ x ∈ A.1.obj a, x ∈ B.1.obj a := .rfl
-
 theorem gc (u : P ⟶ Q) : GaloisConnection (map (F := F) u) (comap u) := fun _ _ => Sub.gc u _ _
 
 end Def

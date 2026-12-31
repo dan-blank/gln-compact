@@ -36,9 +36,6 @@ abbrev prod : Frame (X.prod Y) (d + d') where
   card_le h := have ⟨C, a⟩ := F.card_le (h.map (.fst ..)); have ⟨D, b⟩ := E.card_le (h.map (.snd ..))
     ⟨C * D, fun i => (Fintype.card_prod ..).trans_le ((Nat.mul_le_mul (a i) (b i)).trans_eq (by ring))⟩
 
-theorem prod_mat (a b f g p q) : (F.prod E).mat a b (outer X Y f g) p q = F.mat _ _ f p.1 q.1 * E.mat _ _ g p.2 q.2 :=
-  (congrArg ((F.prod E).cov b q) (Algebra.TensorProduct.tmul_mul_tmul (F.vec _ p.1) f (E.vec _ p.2) g)).trans (cov_outer ..)
-
 end Frame
 
 abbrev Bases.prod (B : Bases Λ X) (C : Bases Λ' Y) : Bases (Λ ⊕ Λ') (X.prod Y) :=
@@ -85,22 +82,6 @@ abbrev frame (F : Frame X d) : Frame X' d where
   vec_digits v h := r.digits (F.vec_digits v (h.map _))
   cov_digits v h f := F.cov_digits v (h.map _) (f.map p.ring)
   card_le h := F.card_le (h.map _)
-
-theorem ring_vec (F : Frame X d) (g v) : p.ring ((r.frame F).vec g v) = F.vec _ v := (r.right _ _ (F.vec_mem ..)).2
-
-theorem frame_mat (F : Frame X d) (a b f) : (r.frame F).mat a b f = F.mat _ _ (p.ring f) :=
-  Matrix.ext fun _ _ => congrArg (F.cov _ _) ((p.ring.map_mul ..).trans (by rw [r.ring_vec]))
-
-abbrev bases (B : Bases Λ X) : Bases Λ X' := ⟨r.frame B.frame, fun _ _ _ => (congrArg (B.frame.cov _ _) (r.ring_vec ..)).trans (B.basis ..),
-  fun g => letI := (B.indexEmbedding (p.deg g)).dec; ⟨(B.indexEmbedding (p.deg g)).κ, fun n => (Equiv.cast (by rw [← map_nsmul])).toEmbedding.trans ((B.indexEmbedding (p.deg g)).emb n)⟩⟩
-
-theorem op_eq [Countable k] [Fintype Λ] {τ} {O : Type} [Ring O] (B : Sections τ O Λ X) (a b) (f : τ → ∀ g h, Matrix (B.frame.V g) (B.frame.V h) k) :
-    Sections.op ⟨r.bases B.1, B.ρ, B.l⟩ a b (f · _ _) = B.op (p.deg a) (p.deg b) (f · _ _) := by
-  have {g g' h h' : ℕ+ → X.G} (e : ∀ n, g n = g' n) (e' : ∀ n, h n = h' n) (P : UniformIndexEmbedding Λ (B.frame.V <| g' ·)) (Q : UniformIndexEmbedding Λ (B.frame.V <| h' ·)) :
-      B.ρ.mat B.l (UniformIndexEmbedding.place (V := (B.frame.V <| g ·)) ⟨P.κ, fun n => (Equiv.cast (by rw [e])).toEmbedding.trans (P.emb n)⟩ τ)
-        (UniformIndexEmbedding.place (V := (B.frame.V <| h ·)) ⟨Q.κ, fun n => (Equiv.cast (by rw [e'])).toEmbedding.trans (Q.emb n)⟩ τ) (f · _ _) = B.ρ.mat B.l (P.place τ) (Q.place τ) (f · _ _) := by
-    obtain rfl := funext e; obtain rfl := funext e'; rfl
-  exact this (fun _ => map_nsmul ..) (fun _ => map_nsmul ..) (B.indexEmbedding _) (B.indexEmbedding _)
 
 end Retract
 end Arakelov.Digit

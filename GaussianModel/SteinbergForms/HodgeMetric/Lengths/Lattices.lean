@@ -29,8 +29,6 @@ abbrev matrixLattice (g : Matrix κ ι (Bop K)) : K.Mod κ := (toMap g).act (bal
 
 @[simp] theorem matrixLattice_within_ball (g : Matrix κ ι (Bop K)) (t) : matrixLattice g ≲ ball t := Bop.act_toMap_within _ |>.trans (ball_within_ball ..)
 
-theorem matrixLattice_within_ball_sup (g : Matrix κ ι (Bop K)) {t Z} : matrixLattice g ≲ ball t ⊔ Z := (matrixLattice_within_ball g t).trans_le le_sup_left
-
 theorem act_diag_pow (a : K.Map Unit Unit) (N : K.Mod Unit) : (diag m a).act (N.pow m) ≤ (a.act N).pow m :=
   act_le_iff.2 fun x h => (mem_preact _).2 (mem_pow.2 fun j => (mem_act _).2 ⟨_, mem_pow.1 h j, by simp [diag_apply]⟩)
 
